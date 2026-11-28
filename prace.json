@@ -2,33 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-28T22:58:23+01:00",
+ "aktualizacja": "2026-11-28T23:08:23+01:00",
  "prace": [
-  {
-   "id": "krainy-lowpoly2",
-   "tytul": "Krainy Las, Bagno, Dzungla w stylu low poly z konturem (D-171)",
-   "stan": "w_toku",
-   "etap": "Przebudowa krain w Studio z finalnych map, kontrola",
-   "start": "2026-11-28T22:36:45+01:00",
-   "koniec_szacowany": "2026-11-29T00:30:00+01:00",
-   "aktualizacja": "2026-11-28T22:57:28+01:00",
-   "obszary": [
-    "studio:LasPas",
-    "studio:BagnoPas",
-    "studio:DzunglaPas",
-    "studio:LasPasGra",
-    "studio:BagnoPasGra",
-    "studio:DzunglaPasGra",
-    "swiat/las_pas/**",
-    "swiat/bagno_pas/**",
-    "swiat/dzungla_pas/**",
-    "swiat/las_pas_gra/**",
-    "swiat/bagno_pas_gra/**",
-    "swiat/dzungla_pas_gra/**"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "smok-mapa2-gra",
    "tytul": "Gra o smoku: mapa v2 w grze — etap płaski, potem teren z wysokościami za przełącznikiem",
@@ -48,10 +23,10 @@
    "id": "teleport-miniatury",
    "tytul": "Miniatury krain w Teleporcie, kuznia dalej od bramy, dymek OPEN",
    "stan": "w_toku",
-   "etap": "Miniatury: kod gotowy, pierwsza budowa w Studio",
+   "etap": "Gotowe: kuznia, dymek, miniatury, proba Play OK",
    "start": "2026-11-28T22:36:48+01:00",
    "koniec_szacowany": "2026-11-28T23:50:00+01:00",
-   "aktualizacja": "2026-11-28T22:52:42+01:00",
+   "aktualizacja": "2026-11-28T23:05:23+01:00",
    "obszary": [
     "studio:TeleportChmury",
     "swiat/teleport_chmury/**",
