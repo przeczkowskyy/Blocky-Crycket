@@ -2,26 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-28T18:34:42+01:00",
+ "aktualizacja": "2026-11-28T18:36:24+01:00",
  "prace": [
-  {
-   "id": "miasto-lowpoly",
-   "tytul": "Miasteczko w stylu low poly (D-168): plac, budynki, sala, tabliczki NPC",
-   "stan": "w_toku",
-   "etap": "Etap 2 gotowy, Studio w Edit",
-   "start": "2026-11-28T17:26:07+01:00",
-   "koniec_szacowany": "2026-11-28T21:26:07+01:00",
-   "aktualizacja": "2026-11-28T18:34:04+01:00",
-   "obszary": [
-    "swiat/miasteczko_bazar",
-    "swiat/miasteczko_bazar_gra",
-    "swiat/npc_gra",
-    "swiat/wybor_klasy",
-    "studio:MiasteczkoBazar"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "smok-mapa2-gra",
    "tytul": "Gra o smoku: mapa v2 w grze — etap płaski, potem teren z wysokościami za przełącznikiem",
