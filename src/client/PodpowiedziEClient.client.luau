@@ -248,3 +248,52 @@ player:GetAttributeChangedSignal("PodpowiedziWlasne"):Connect(function()
 		przejmij(d)
 	end
 end)
+
+-- Tabliczki imion NPC (Paweł 28.11: „okienka z nazwami NPC — tylko napisy, bez tych przezroczystych ramek”).
+-- Tabliczki tworzy skrypt NPC Karola (Workspace/NpcLokalni/<Npc>/Tabliczka/Nazwa); tu, tylko u gracza, znika ciemna
+-- półprzezroczysta ramka, a napisy dostają ciemny obrys, żeby były czytelne na każdym tle. Skrypt Karola bez zmian.
+local function bezRamki(gui: Instance)
+	if not gui:IsA("BillboardGui") or gui.Name ~= "Nazwa" or not wlaczone() then
+		return
+	end
+	for _, d in ipairs(gui:GetDescendants()) do
+		if d:IsA("Frame") then
+			d.BackgroundTransparency = 1
+			for _, s in ipairs(d:GetChildren()) do
+				if s:IsA("UIStroke") then
+					s.Enabled = false
+				end
+			end
+		elseif d:IsA("TextLabel") and not d:FindFirstChild("ObrysNapisu") then
+			local s = Instance.new("UIStroke")
+			s.Name = "ObrysNapisu"
+			s.Thickness, s.Color = 2, TUSZ
+			s.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+			s.Parent = d
+		end
+	end
+end
+local function pilnujNpc(folder: Instance)
+	for _, d in ipairs(folder:GetDescendants()) do
+		bezRamki(d)
+	end
+	folder.DescendantAdded:Connect(function(d)
+		task.defer(function()
+			bezRamki(d)
+			local g = d:FindFirstAncestor("Nazwa")
+			if g then
+				bezRamki(g)
+			end
+		end)
+	end)
+end
+local npc = workspace:FindFirstChild("NpcLokalni")
+if npc then
+	pilnujNpc(npc)
+else
+	workspace.ChildAdded:Connect(function(c)
+		if c.Name == "NpcLokalni" then
+			pilnujNpc(c)
+		end
+	end)
+end
