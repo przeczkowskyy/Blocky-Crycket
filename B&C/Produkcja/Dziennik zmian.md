@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-28 (wieczór) · Claude Code u Karola (miasteczko low poly, ekran walki, tekstury)
+- **Miasteczko (D-168):** generator `swiat/miasteczko_bazar` — nowe `styl.py`, `budowa.py`, budynki „w budowie” (portal, wrota lochów, brama twierdzy), studnia low poly; `uklad.json` v2 (plac 38 × 54 st), Training Center 40 × 33 st (`src/shared/TreningAFKDane.luau` — nowe miejsca mat, wersja w Studio była równa repo), tekstury Lp, kontur `2E2022`; `swiat/npc_gra` (tabliczki, role po angielsku), `swiat/miasteczko_bazar_gra` (napisy po angielsku, ranking „Lv · Power”), `src/client/HighlightySaliWyboru.client.luau` (obrysy sali wyboru tylko w sali). Karol obejrzał etap 1: „OK, dopień resztę”. Sprawdzone: poza ścianami poprawionymi przez Pawła nic nie było przesunięte. Kopia starego miasta usunięta po akceptacji. Agent ok. 1,1 mln tokenów.
+- **Ekran walki (D-169):** `swiat/test_walki2` — wygląd według makiety Pawła, dymki zdarzeń, ekran wyniku, napisy po angielsku (panel tablicy, pasywki, komunikaty). Karol: „OK, dokończ etap 2”; ikona EXP — gwiazda z napisem (wybór Karola, wariant B). Kot w walce nie budowany (pytanie 111). Agent ok. 0,9 mln tokenów.
+- **Higgsfield:** 2 arkusze tekstur 4k, arkusz ikon, 2 warianty EXP — 13 kredytów (zostało ok. 74); wgrane przez Studio po „tak” Karola (34 + 1 obrazów, Approved).
+- **Karol o kotach** (pytanie 111): ludzkie klasy, kot jako Mag — nazwa Blocky & Crycket zostaje. Czeka na Pawła.
+- Raporty w panelu: miasteczko, ekran walki. Notatki: [[Zadania]], [[Pytania otwarte]].
+
 ## 2026-11-28 · Claude Code u Karola (przeróbka Pawła: podpisy i start)
 - **Karol** (po liście Pawła z Telegrama): „Duża przeróbka, lecimy”; w oknach pytań: podpis pod D-168 – D-172 (pytania 122–124 rozstrzygnięte), napisy po angielsku (pytanie 120), Higgsfield na brakujące tekstury low poly i trzy ikony ekranu zwycięstwa (ok. 12 kredytów, wgranie po jego „tak”).
 - **Tempo:** Karol ma 34% limitu tygodniowego zużyte; cała lista to szacunkowo 8–10 mln tokenów (60–90% limitu), więc na start dwaj agenci — miasteczko (D-168) i ekran walki (D-169); brama z kłódką (D-170) i krainy z miniaturami (D-171) po nich, po przeliczeniu limitu.
