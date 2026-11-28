@@ -879,6 +879,7 @@ Uwaga agenta (D-114), zgoda z poprawką: styl z referencji jest czytelny na tele
 Gra: bc
 - Ekran walki: portret gracza w ramce rasy, nazwy i poziomy, natywne paski życia (Frame, nie tekstura), plakietka VS z numerem tury, przyciski tempa ×1/×2/×4, dźwięk, SKIP.
 - Ekran zwycięstwa: okno z banerem VICTORY, kafle nagród (Rybki, diamenty, XP), przyciski NEXT i CLOSE.
+- Dopisek 28.11 (Paweł): portret rasy gracza przenosi się na ekran walki razem z ramką (jak w HUD); przy uderzeniach i zdarzeniach (trafienie, krytyk, unik, blok) wyskakują komiksowe dymki z wyklucia jajka, każde zdarzenie z innym kolorem napisu.
 - Grafiki: dziesięć pustych elementów z jednej generacji Higgsfield (`assets/processed/WalkaUI/`, `tools/walka_ui.py`); makieta obu ekranów: `tools/walka_ui_makieta.py` → `build/walka_makieta.jpg`.
 - Stan: makieta. Elementy nie są wgrane do Roblox (czekają na „tak” Pawła); ekran walki Karola (`swiat/test_walki2`) jest nietknięty. Po wgraniu powstaje jako osobna nakładka po stronie Pawła; do wersji Karola trafia, jeśli Karol się zgodzi — pytanie 123 w [[Pytania otwarte]].
 
