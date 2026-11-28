@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-28T22:47:41+01:00",
+ "aktualizacja": "2026-11-28T22:58:23+01:00",
  "prace": [
   {
    "id": "krainy-lowpoly2",
    "tytul": "Krainy Las, Bagno, Dzungla w stylu low poly z konturem (D-171)",
    "stan": "w_toku",
-   "etap": "Czytanie źródeł i pomiar części krain",
+   "etap": "Przebudowa krain w Studio z finalnych map, kontrola",
    "start": "2026-11-28T22:36:45+01:00",
    "koniec_szacowany": "2026-11-29T00:30:00+01:00",
-   "aktualizacja": "2026-11-28T22:38:24+01:00",
+   "aktualizacja": "2026-11-28T22:57:28+01:00",
    "obszary": [
     "studio:LasPas",
     "studio:BagnoPas",
@@ -48,10 +48,10 @@
    "id": "teleport-miniatury",
    "tytul": "Miniatury krain w Teleporcie, kuznia dalej od bramy, dymek OPEN",
    "stan": "w_toku",
-   "etap": "Kuznia i dymek bramy naprawione, miniatury w toku",
+   "etap": "Miniatury: kod gotowy, pierwsza budowa w Studio",
    "start": "2026-11-28T22:36:48+01:00",
    "koniec_szacowany": "2026-11-28T23:50:00+01:00",
-   "aktualizacja": "2026-11-28T22:45:16+01:00",
+   "aktualizacja": "2026-11-28T22:52:42+01:00",
    "obszary": [
     "studio:TeleportChmury",
     "swiat/teleport_chmury/**",
