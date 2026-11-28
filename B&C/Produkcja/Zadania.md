@@ -7,9 +7,9 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] Brama Leśna, dalej (D-170): przejście pieszo do Lasu — za bramą stoi niewidzialna ściana miasteczka i ściana zamykająca Las, trzeba przysunąć pas lasu i zmierzyć koszt ładowania na telefonie; kuźnia przy podejściu do bramy (jej E o zasięgu 6 st wygrywa z kłódką) — odsunąć albo zawęzić zasięg; dymek OPEN! lekko przycięty u góry kadru · agent: Karol · #średni #gra/bc
 - [ ] Kot rasy w walce zamiast bohatera klasy (lista Pawła 28.11) — czeka na wspólną decyzję w sprawie „samych kotów” (pytanie 111; Karol 28.11: ludzkie klasy, kot jako Mag). Rozpoznanie agenta: wariant A — kot rasy na klipach Kota-Maga (4–6 h), B — pełni aktorzy kot × klasa z Blendera (10–14 h) · Karol, Paweł · #wysoki #gra/bc
 - [ ] Miasteczko low poly, drobne: droga do Training Center w próbie B03 trwa 5,9 s (cel 5,0 — szukanie drogi idzie przez wejście do sali, przez drzwi 4,4 s); próba B10 do powtórzenia z angielskim napisem rankingu · agent: Karol · #niski #gra/bc
-- [ ] Agent Karola: scenka Bramy Leśnej (klucz, dymek OPEN!, łańcuchy spadają) i przejście pieszo do lasu, teleport zostaje (D-170) · agent Karola · #wysoki #gra/bc · wstrzymane 28.11 (limit tygodniowy) — po mieście i walce
 - [ ] Agent Karola: otoczenie Lasu, Bagna i Dżungli lekko w stylu low poly z obrysem (przeciwnicy, ich modele i jajka bez zmian) i bardziej szczegółowe miniatury krain z obrysem na mapie Teleportu (D-171) · agent Karola · #średni #gra/bc · wstrzymane 28.11 (limit tygodniowy) — po mieście i walce
 - [ ] Agent Karola: jeśli paczka tekstur CsTex nie wystarcza do nowego stylu (dachówka, drewno bez słojów, mech, piasek, Bagno, Dżungla), wygenerować nowy zestaw w tym stylu skillem `asset` (Higgsfield, 1 arkusz); upload po „tak” Karola albo Pawła · agent Karola · #niski #gra/bc
 - [x] 2026-11-28: lekki obrys kota i peta gracza (D-172), makieta lasu low poly z bramą i kłódką (D-171, D-170), kontur na podglądzie miasteczka #gra/bc
@@ -241,6 +241,7 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Budynek Karczmy · [ ] Beczka do rozbijania · [ ] Dropper Twierdzy (3D)
 
 ## ✅ Zrobione
+- [x] 2026-11-28: Brama Leśna z kłódką i kluczem (D-170) — klucz ok. 5 s po wyborze rasy, łańcuchy z kłódką, przytrzymanie E, najazd kamery, dymek OPEN!, klucz w kłódce, łańcuchy i kłódka spadają, wrota otwierają się do środka; brama otwarta na stałe (profil, `pakiety.brama_lesna`); model bramy w stylu low poly; pakiet `swiat/brama_klodka`, próba w Play 12/12, testy 21/21; Studio zapis 609
 - [x] 2026-11-28: Awatary 15 potworów (Las, Bagno, Dżungla) na kaflu przeciwnika w walce — popiersia w stylu portretów ras z Higgsfield (3 arkusze, 9 kredytów; wzór wyglądu: rendery z Blendera), wgrane po „tak” Karola (Approved), rejestr `assets/processed/PortretyPotworow/obrazy.json`, moduł `swiat/test_walki2/zrodla/PortretyPotworow.luau`; rendery z Blendera zostają jako zapas
 - [x] 2026-11-28: Miasteczko w stylu low poly (D-168) — ten sam układ, wnętrza i NPC; plac +51%, Training Center +50% (NPC od Pancerza w sali), budynki z murem pruskim, grubymi dachami, lukarnami i kominami, portal, wrota lochów i brama twierdzy „w budowie”, studnia, stragany, mury i drzewa w nowym stylu, tabliczki NPC kremowe, napisy po angielsku; obrysy sali wyboru gasną poza salą (Highlightów 38 → 26); 5538 części; Studio zapis 602
 - [x] 2026-11-28: Ekran walki i zwycięstwa w naszej kresce (D-169) — portret rasy w ramce, natywne paski, VS z turą, tempo, dźwięk, SKIP, dymki zdarzeń w kolorach, VICTORY z kaflami nagród (nowa ikona EXP), wszystko po angielsku; Play i testy 20/20; Studio zapis 600

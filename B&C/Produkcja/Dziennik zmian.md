@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-28 (noc) · Claude Code u Karola (Brama Leśna z kłódką)
+- **D-170 (lista Pawła, podpis Karola):** nowy pakiet `swiat/brama_klodka` (serwer: profil, klucz, zapis otwarcia; klient: łańcuchy, kłódka, podpowiedź „Unlock”, wyskok klucza; scenka: kamera, dymek OPEN!, klucz, pęknięcie kłódki, łańcuchy, wrota), model bramy `swiat/miasteczko_bazar/budynki/brama_lesna.py` w stylu low poly. Klucz: ok. 5 s po wyborze rasy w miasteczku. Zapis w danych pakietu (`pakiety.brama_lesna`), stary profil = brama zamknięta. Teleport do Lasu działa jak dotąd (u gracza z kluczem i zamkniętą bramą chwilowo wyłączony, żeby E otwierało kłódkę). Próba 12/12, testy 21/21. Agent na tańszym modelu, ok. 0,46 mln tokenów (5 uruchomień Play zamiast 2).
+- **Zostaje:** przejście pieszo do Lasu (ściany i pas lasu), kuźnia za blisko bramy ([[Zadania]]).
+
 ## 2026-11-28 (noc) · Claude Code u Karola (awatary potworów; oszczędzanie tokenów)
 - **Karol:** „Musimy dodać do kolejki prac wygenerowane avatary dla każdego potwora” → 15 popiersi w Higgsfield (arkusz na krainę, rendery z Blendera jako wzór; arkusz Dżungli miał błędny pasek u góry — kadry wycięte spod niego), „Tak, wgraj”. Walka bierze najpierw awatar, brakujące — render z Blendera (`swiat/test_walki2/zrodla/InterfejsWalki2.luau`, `zbuduj.py`). `tools/wgraj_obrazy.py`: opcja `--straznik-studio` dla modułów pakietów próbnych. Test 20/20.
 - **Karol o kosztach:** „Czemu te rzeczy kosztują aż tyle. Optymalizuj to” — od teraz proste prace na tańszym modelu albo w sesji głównej, jedna celowana próba w Play, krainy jako podmiana tekstur i konturu; brama z kłódką robiona na tańszym modelu.
