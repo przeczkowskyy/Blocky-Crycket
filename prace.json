@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-28T23:08:23+01:00",
+ "aktualizacja": "2026-11-28T23:08:26+01:00",
  "prace": [
   {
    "id": "smok-mapa2-gra",
@@ -15,23 +15,6 @@
    "obszary": [
     "swiat/ewolucja/**",
     "studio:EwolucjaGra"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "teleport-miniatury",
-   "tytul": "Miniatury krain w Teleporcie, kuznia dalej od bramy, dymek OPEN",
-   "stan": "w_toku",
-   "etap": "Gotowe: kuznia, dymek, miniatury, proba Play OK",
-   "start": "2026-11-28T22:36:48+01:00",
-   "koniec_szacowany": "2026-11-28T23:50:00+01:00",
-   "aktualizacja": "2026-11-28T23:05:23+01:00",
-   "obszary": [
-    "studio:TeleportChmury",
-    "swiat/teleport_chmury/**",
-    "swiat/kowal_proba/**",
-    "swiat/brama_klodka/**"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
