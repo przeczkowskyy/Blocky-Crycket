@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-28 · Claude Code u Pawła (grafiki wgrane: podpowiedzi E i ekran walki; zadania dla agenta Karola)
+- **Wgrane do Roblox za zgodą Pawła** („wgrywamy te podpowiedzi”, „wgraj też Karolowi elementy do ekranu walk”): 5 elementów `PodpowiedzE` i 10 elementów `WalkaUI`; numery obrazów w `assets/manifest.json` (`roblox_image`, status `in_roblox`).
+- **Okienka podpowiedzi zostają rysowane:** Paweł po próbie z grafikami: „wróćmy jednak do tych rysowanych”. Numery grafik są w komentarzu w `src/client/PodpowiedziEClient.client.luau` — wpisanie ich w tabelę `OBRAZY` przywraca wersję z grafikami (9-slice).
+- **Sala wyboru:** zostaje obecna (z odświeżonymi teksturami); podgląd sali low poly usunięty ze Studio na prośbę Pawła, skrypt `tools/studio/sala_lowpoly_podglad.luau` zostaje w repo.
+- **Zadania dla agenta Karola** (do wysłania przez Pawła na Telegram): `build/raport2811/dla_agenta_karola.md` — miasteczko low poly z większym placem, Training Center +50%, portal i wrota lochów/twierdzy „w budowie”, wnętrza w nowym stylu przy tym samym układzie i NPC, scenka Bramy Leśnej (klucz, dymek OPEN!, łańcuchy), przejście pieszo do lasu z zachowanym teleportem, otoczenie krain w nowym stylu bez ruszania przeciwników i jajek, szczegółowe miniatury krain z obrysem na mapie Teleportu, ekran walki i zwycięstwa z grafik `WalkaUI`. Te same zadania w [[Zadania]]; dopisek przy D-170.
+
 ## 2026-11-28 · Claude Code u Pawła (podgląd sali wyboru low poly; lista zadań dla agenta Karola)
 - **Podgląd sali wyboru klasy w stylu low poly (Paweł: „bardziej low poly, lekko inne tekstury; zrób podgląd, na razie nie zmieniaj”):** `tools/studio/sala_lowpoly_podglad.luau` → osobny kontener `Workspace/SalaLowPolyPodglad` (976; 0; −385), 178 części: tynk z łatami cegieł nad kamiennym cokołem zamiast desek, gładkie drewno, kilka grubych belek i gładki strop, podłoga z dużych płyt, okno z nocnym niebem, kominek, regał, lada, stół, podest z trzema manekinami, kontur z trzech grup. Prawdziwa sala `Workspace/WyborKlasy` bez zmian. Pierwsza wersja wyszła ciemna i niebieskawa (strop odcinał światło); druga ma wyłączone cienie ścian i stropu oraz ciepłe lampy — tej drugiej nie widziałem, bo zrzut ekranu Studio wracał czarny.
 - **Okienka podpowiedzi:** Paweł zostaje przy rysowanych ramkach („są okej”); pięć grafik `PodpowiedzE` z Higgsfield zostaje jako podgląd (`build/podpowiedz_e_makieta.jpg`), bez wgrywania.

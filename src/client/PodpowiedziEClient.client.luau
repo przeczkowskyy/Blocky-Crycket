@@ -7,7 +7,8 @@
 -- PromptHidden rysuje naszą tabliczkę. Działanie podpowiedzi (klawisz, zasięg, przytrzymanie, Triggered) zostaje
 -- silnikowe; dotyk i mysz obsługuje przycisk na tabliczce (InputHoldBegin / InputHoldEnd).
 -- Wygląd: kremowa tabliczka z ciemną obwódką, żółty klawisz z literą, nazwa obiektu na ciemnej plakietce nad akcją.
--- Grafiki z Higgsfield (zestaw PodpowiedzE) podmienią rysowane ramki po zgodzie Pawła na wgranie — tabela OBRAZY.
+-- Grafiki z Higgsfield (zestaw PodpowiedzE, wgrane 28.11 za zgodą Pawła) — tabela OBRAZY; gdy pole jest puste,
+-- element rysuje się ramką. Tabliczka i plakietka są 9-slice (zaokrąglone końce się nie rozciągają).
 -- Wyłączenie: atrybut gracza PodpowiedziWlasne = false przywraca bazowe okienka Robloxa.
 local Players = game:GetService("Players")
 local PPS = game:GetService("ProximityPromptService")
@@ -22,7 +23,17 @@ local ZLOTO = Color3.fromRGB(255, 204, 64)
 local DREWNO = Color3.fromRGB(96, 62, 44)
 
 -- po wgraniu grafik: rbxassetid tabliczki, plakietki nazwy, klawisza i przycisku dotyku (puste = rysowane ramki)
+-- Paweł 28.11 (po próbie z grafikami): zostają RYSOWANE ramki. Grafiki są wgrane — żeby wrócić do nich, wpisać ID:
+--   tabliczka 119604360960100, plakietka 124580803192008, klawisz 134291625316207, dotyk 93237524470876
 local OBRAZY = { tabliczka = "", plakietka = "", klawisz = "", dotyk = "" }
+-- wycinek nieprzezroczystej części obrazu 512 × 512 (offset, rozmiar) i środek 9-slice względem wycinka
+type Ciecie = { off: Vector2, roz: Vector2, srodek: Rect?, skala: number? }
+local CIECIE: { [string]: Ciecie } = {
+	tabliczka = { off = Vector2.new(8, 162), roz = Vector2.new(497, 188), srodek = Rect.new(100, 30, 397, 158), skala = 0.32 },
+	plakietka = { off = Vector2.new(7, 167), roz = Vector2.new(498, 178), srodek = Rect.new(90, 30, 408, 148), skala = 0.17 },
+	klawisz = { off = Vector2.new(8, 11), roz = Vector2.new(495, 490) },
+	dotyk = { off = Vector2.new(8, 18), roz = Vector2.new(495, 476) },
+}
 
 local NAZWY_KLAWISZY: { [Enum.KeyCode]: string } = {
 	[Enum.KeyCode.ButtonX] = "X", [Enum.KeyCode.ButtonY] = "Y", [Enum.KeyCode.ButtonA] = "A", [Enum.KeyCode.ButtonB] = "B",
@@ -56,11 +67,19 @@ local function napis(rodzic: Instance, tekst: string, kolor: Color3, obrysTekstu
 	l.Parent = rodzic
 	return l
 end
-local function tlo(rodzic: Instance, obraz: string, kolor: Color3, promien: number): GuiObject
+local function tlo(rodzic: Instance, klucz: string, kolor: Color3, promien: number): GuiObject
+	local obraz = OBRAZY[klucz] or ""
 	if obraz ~= "" then
 		local i = Instance.new("ImageLabel")
 		i.BackgroundTransparency, i.Image, i.ScaleType = 1, obraz, Enum.ScaleType.Stretch
 		i.Size = UDim2.fromScale(1, 1)
+		local c = CIECIE[klucz]
+		if c then
+			i.ImageRectOffset, i.ImageRectSize = c.off, c.roz
+			if c.srodek then
+				i.ScaleType, i.SliceCenter, i.SliceScale = Enum.ScaleType.Slice, c.srodek, c.skala or 1
+			end
+		end
 		i.Parent = rodzic
 		return i
 	end
@@ -95,7 +114,7 @@ local function zbuduj(prompt: ProximityPrompt, wejscie: Enum.ProximityPromptInpu
 		plak.BackgroundTransparency = 1
 		plak.AnchorPoint, plak.Position, plak.Size = Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0), UDim2.new(0.74, 0, 0, 30)
 		plak.Parent = gui
-		tlo(plak, OBRAZY.plakietka, DREWNO, 0.5)
+		tlo(plak, "plakietka", DREWNO, 0.5)
 		local l = napis(plak, prompt.ObjectText, KREM, 0)
 		l.AnchorPoint, l.Position, l.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.88, 0.62)
 	end
@@ -106,17 +125,19 @@ local function zbuduj(prompt: ProximityPrompt, wejscie: Enum.ProximityPromptInpu
 	tab.Text, tab.BackgroundTransparency, tab.AutoButtonColor = "", 1, false
 	tab.AnchorPoint, tab.Position, tab.Size = Vector2.new(0.5, 1), UDim2.fromScale(0.5, 1), UDim2.new(1, -8, 0, 60)
 	tab.Parent = gui
-	tlo(tab, OBRAZY.tabliczka, KREM, 0.32)
+	tlo(tab, "tabliczka", KREM, 0.32)
 	local klawisz = Instance.new("Frame")
 	klawisz.BackgroundTransparency = 1
 	klawisz.AnchorPoint, klawisz.Position, klawisz.Size = Vector2.new(0, 0.5), UDim2.new(0, 8, 0.5, 0), UDim2.fromOffset(46, 46)
 	klawisz.Parent = tab
 	if wejscie == Enum.ProximityPromptInputType.Touch then
-		tlo(klawisz, OBRAZY.dotyk, Color3.fromRGB(64, 196, 204), 0.5)
-		local l = napis(klawisz, "👆", Color3.new(1, 1, 1), 0)
-		l.AnchorPoint, l.Position, l.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.62, 0.62)
+		tlo(klawisz, "dotyk", Color3.fromRGB(64, 196, 204), 0.5)
+		if OBRAZY.dotyk == "" then -- grafika ma już dłoń; bez grafiki rysujemy ją znakiem
+			local l = napis(klawisz, "👆", Color3.new(1, 1, 1), 0)
+			l.AnchorPoint, l.Position, l.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.62, 0.62)
+		end
 	else
-		tlo(klawisz, OBRAZY.klawisz, ZLOTO, 0.24)
+		tlo(klawisz, "klawisz", ZLOTO, 0.24)
 		local kod = if wejscie == Enum.ProximityPromptInputType.Gamepad then prompt.GamepadKeyCode else prompt.KeyboardKeyCode
 		local tekst = NAZWY_KLAWISZY[kod] or UIS:GetStringForKeyCode(kod)
 		if tekst == "" then
