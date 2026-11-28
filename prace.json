@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-28T17:50:22+01:00",
+ "aktualizacja": "2026-11-28T18:01:04+01:00",
  "prace": [
   {
    "id": "miasto-lowpoly",
    "tytul": "Miasteczko w stylu low poly (D-168): plac, budynki, sala, tabliczki NPC",
    "stan": "w_toku",
-   "etap": "Generator: plac i styl budynkow",
+   "etap": "Studio: kopia i budowa miasteczka",
    "start": "2026-11-28T17:26:07+01:00",
    "koniec_szacowany": "2026-11-28T21:26:07+01:00",
-   "aktualizacja": "2026-11-28T17:35:21+01:00",
+   "aktualizacja": "2026-11-28T17:59:08+01:00",
    "obszary": [
     "swiat/miasteczko_bazar",
     "swiat/miasteczko_bazar_gra",
@@ -41,10 +41,10 @@
    "id": "walka-ui",
    "tytul": "Ekran walki i zwycięstwa w naszej kresce (D-169)",
    "stan": "w_toku",
-   "etap": "Wdrozenie ekranu walki do Studio",
+   "etap": "Proba walki w Play w lesie",
    "start": "2026-11-28T17:26:11+01:00",
    "koniec_szacowany": "2026-11-28T20:46:11+01:00",
-   "aktualizacja": "2026-11-28T17:47:46+01:00",
+   "aktualizacja": "2026-11-28T17:50:25+01:00",
    "obszary": [
     "swiat/test_walki2",
     "studio:TestWalki2"
