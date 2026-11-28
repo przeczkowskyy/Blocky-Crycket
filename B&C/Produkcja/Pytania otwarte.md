@@ -934,6 +934,8 @@ Szczegóły: D-142 (Paweł 23.11) mówi „według poziomu, nie według krainy�
 **Odpowiedź:**
 - Karol Balucki (2026-11-25): b
 
+Dopisek 28.11 (noc, Karol): „itemy nie powinny być pod klasę, tylko być ogólne” — propozycja D-173: zbroja wspólna dla wszystkich klas, broń pod klasę. Paweł: zgoda / zostaje pod klasę / inaczej?
+
 ## 95. Katakumby i kolejne lochy: 10 przeciwników po kolei
 - Paweł 24.11: loch „Katakumby”, 10 przeciwników jako modele 3D, E = walka, kolejno bez przeskakiwania; lista przeciwników „bardzo okej” — [[Katakumby — pierwszy loch (propozycja)]]. Lochy 2 i 3 (Zatopiony Galeon 16–26, Psia Twierdza 26–36): [[Lochy 2 i 3 — Zatopiony Galeon i Psia Twierdza (propozycja)]].
 - Agent: liniowa droga z kratami otwieranymi osobno dla gracza zamiast otwartej mapy (otwarta mapa to już las), postęp 4/10 zapisany.
