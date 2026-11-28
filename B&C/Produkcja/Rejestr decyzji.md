@@ -911,3 +911,11 @@ Gra: bc
 - Kod: `src/client/KotRasySwiatClient.client.luau` (plik Pawła); pet to model Karola z `PetyProba/PetyLokalne` — skrypt dokłada mu tylko obrys, niczego w nim nie zmienia.
 - Uwaga agenta (D-114): obrys wszystkich postaci i potworów wymagałby kreski z geometrii albo porządku w limicie Highlightów (sala wyboru klasy zużywa 17 także wtedy, gdy gracz jej nie widzi) — to tania poprawka, warto ją zrobić przed kolejnymi obrysami.
 
+### D-173 Zbroja wspólna dla wszystkich klas, broń pod klasę
+💡 propozycja · game design / przedmioty · 2026-11-28 · źródło: Karol na czacie 28.11 w nocy, po planszach ikon zestawów Lasu („wydaje mi się, że itemy nie powinny być pod klasę, tylko być ogólne. Ale stylowo chyba spoko”) · zaproponował: Karol (bez podpisu — „wydaje mi się”), zapisał: Claude Code
+Gra: bc
+- Hełm, klata, rękawice, pas i buty może założyć każda klasa; bronie zostają pod klasę (miecz, kostur, łuk — od nich zależą ruchy w walce i chwyt, D-156).
+- 40 ikon Lasu z 28.11 (zestawy „Maga” i „Zwiadowcy”) zostają jako 8 zestawów wspólnych.
+- Kolejne krainy: 4 zestawy zbroi na krainę dla wszystkich zamiast 4 na klasę, do tego bronie każdej klasy — ok. 4 arkusze za Bagno i Dżunglę (ok. 12 kredytów) zamiast ok. 8 (ok. 24).
+- Zmienia: notatkę [[Przedmioty — pula Lv 1–10, 5 na slot (propozycja)]] (5 na slot dla każdej klasy, pytanie 94) i regułę roboczą kuźni „przedmioty tylko własnej klasy”.
+- Uwaga agenta (D-114): zgoda z poprawką — wspólna zbroja to mniej grafiki, każdy łup przydaje się każdemu graczowi i prostszy handel; broń musi zostać pod klasę, bo od niej zależą animacje ataku. Ryzyko: wszyscy w jednym najlepszym zestawie — przeciwwaga: zestawy różnią się statystykami (np. zestaw „mądry” daje Inteligencję, „zwinny” Zręczność), więc klasa wybiera swój, choć nie musi. Zestawy według krainy są zgodne z D-142, o ile kraina = przedział poziomów.

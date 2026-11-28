@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-28 (noc) · Claude Code u Karola (ikony zestawów wgrane; zbroja wspólna — propozycja)
+- **Karol:** „Tak, ale wydaje mi się, że itemy nie powinny być pod klasę, tylko być ogólne. Ale stylowo chyba spoko” → 40 ikon zestawów Lasu wgranych do Roblox (`assets/processed/ZestawyIkony/obrazy.json`), numery w `swiat/postacie/ikony_zestawow.json`.
+- **Propozycja D-173** (bez podpisu): zbroja wspólna dla wszystkich klas, broń pod klasę; dopisek pod pytaniem 94. Kolejne krainy wtedy taniej (ok. 12 zamiast ok. 24 kredytów). Notatki: [[Rejestr decyzji]], [[Pytania otwarte]], [[Zadania]].
+
 ## 2026-11-28 (noc) · Claude Code u Karola (ikony zestawów zbroi — Las)
 - **Karol:** „Ikony zestawy 4x na każdy biom + parę wyjątkowych”, w oknie pytania „Najpierw Las” (ok. 6 kredytów, reszta po jego OK).
 - **Zrobione:** Mag i Zwiadowca po 4 zestawy Lasu (zestawy 1–4 z puli, pasujące kolorami do broni z 27.11, D-167), po 5 ikon: hełm albo kaptur, klata, rękawice, pas, buty — 40 ikon 512 px z przezroczystym tłem w stylu Glossy Ink. Dwa arkusze 4k w Higgsfield (6 kredytów, bez poprawek). Pliki `assets/processed/ZestawyIkony/`, rejestr `swiat/postacie/ikony_zestawow.json` (bez numerów obrazów). Nazwy są z notatki-propozycji puli (pytanie 94 czeka). Nic nie wgrane do Roblox — czeka na „tak”.
