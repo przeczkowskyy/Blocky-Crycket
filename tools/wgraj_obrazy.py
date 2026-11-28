@@ -261,8 +261,10 @@ def cmd_moderacja(a):
 def cmd_luau(a):
     d = wczytaj(a.rejestr)
     wiersze = ['\t%s = "rbxassetid://%s",' % (k, e["obraz"]) for k, e in sorted(d.get("obrazy", {}).items()) if e.get("obraz")]
-    tekst = ("--[[\n\tWYGENEROWANE przez tools/wgraj_obrazy.py z %s (nie edytować ręcznie).\n\t%s\n]]\n\nreturn {\n"
-             % (rel(a.rejestr), d.get("opis_zestawu") or "") + "\n".join(wiersze) + "\n}\n")
+    straznik = ('if not game:GetService("RunService"):IsStudio() then\n\treturn {}\nend\n\n'
+                if getattr(a, "straznik_studio", False) else "")
+    tekst = ("--[[\n\tWYGENEROWANE przez tools/wgraj_obrazy.py z %s (nie edytować ręcznie).\n\t%s\n]]\n%sreturn {\n"
+             % (rel(a.rejestr), d.get("opis_zestawu") or "", straznik) + "\n".join(wiersze) + "\n}\n")
     os.makedirs(os.path.dirname(os.path.abspath(a.luau)), exist_ok=True)
     with open(a.luau, "w", encoding="utf-8", newline="\n") as f:
         f.write(tekst)
@@ -277,6 +279,7 @@ def main():
     w.add_argument("--zgoda", required=True)
     w.add_argument("--opis", default="")
     w.add_argument("--luau", default=None)
+    w.add_argument("--straznik-studio", action="store_true", help="moduł pakietu próbnego: strażnik Studio na początku")
     w.add_argument("--sucho", action="store_true")
     w.add_argument("--studio", default=None)
     w.add_argument("pliki", nargs="+")
@@ -286,6 +289,7 @@ def main():
     lu = sub.add_parser("luau")
     lu.add_argument("--rejestr", required=True)
     lu.add_argument("--luau", required=True)
+    lu.add_argument("--straznik-studio", action="store_true", help="moduł pakietu próbnego: strażnik Studio na początku")
     a = ap.parse_args()
     {"wgraj": cmd_wgraj, "moderacja": cmd_moderacja, "luau": cmd_luau}[a.co](a)
 

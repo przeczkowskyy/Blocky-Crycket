@@ -231,13 +231,20 @@ Interfejs.IKONY = IKONY
 -- 27.11.2026: portrety potworów z Blendera (moduł IkonyPotworow obok, wygenerowany przez ikony_potworow.py z
 -- ikony_potworow.json): klucz aktora → "rbxassetid://…". Obraz leży nad portretem z pikseli; piksele znikają
 -- dopiero, gdy obraz się wczyta (ImageLabel.IsLoaded) — brak modułu, brak klucza albo niewczytany obraz = piksele.
+-- 28.11.2026 (Karol: „wygenerowane avatary dla każdego potwora”): najpierw awatary z Higgsfield (moduł
+-- PortretyPotworow, tools/wgraj_obrazy.py z assets/processed/PortretyPotworow/obrazy.json), brakujące klucze z renderów
+-- z Blendera (IkonyPotworow).
 local OBRAZY_PORTRETOW: { [string]: string } = {}
 do
-	local modul = script.Parent:FindFirstChild("IkonyPotworow")
-	if modul and modul:IsA("ModuleScript") then
-		local ok, tabela = pcall(require, modul)
-		if ok and type(tabela) == "table" then
-			OBRAZY_PORTRETOW = tabela
+	for _, nazwa in ipairs({ "IkonyPotworow", "PortretyPotworow" }) do
+		local modul = script.Parent:FindFirstChild(nazwa)
+		if modul and modul:IsA("ModuleScript") then
+			local ok, tabela = pcall(require, modul)
+			if ok and type(tabela) == "table" then
+				for k, v in pairs(tabela) do
+					OBRAZY_PORTRETOW[k] = v
+				end
+			end
 		end
 	end
 end

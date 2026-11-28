@@ -68,6 +68,7 @@ SKRYPTY = [
     ("zrodla/Efekty3D.luau", "ModuleScript", "Moduly/Efekty3D", None),
     # 27.11.2026: portrety potworów (obrazy w Roblox) — wygenerowany przez ikony_potworow.py luau
     ("zrodla/IkonyPotworow.luau", "ModuleScript", "Moduly/IkonyPotworow", None),
+    ("zrodla/PortretyPotworow.luau", "ModuleScript", "Moduly/PortretyPotworow", None),  # awatary z Higgsfield (28.11)
     ("zrodla/InterfejsWalki2.luau", "ModuleScript", "Moduly/InterfejsWalki2", None),
     ("zrodla/WyborWalki2.luau", "ModuleScript", "Moduly/WyborWalki2", None),
     ("zrodla/OdtwarzaczWalki2.luau", "ModuleScript", "Moduly/OdtwarzaczWalki2", None),
