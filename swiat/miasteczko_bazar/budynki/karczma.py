@@ -22,7 +22,7 @@ from swiat.miasteczko_bazar.wspolne import Y_PODLOGI, H_LADY  # noqa: E402
 NAZWA = "Karczma"
 OBRYS = (26, 22)
 WYSOKOSC = 37
-BUDZET = 430
+BUDZET = 500   # 28.11.2026: elewacja low poly (mur pruski na czterech ścianach, dwie lukarny, okna ze skrzynkami) — więcej części z założenia;
 SCIANA, DACH = "tynk_krem", "dach_karczma"
 BARMAN = (-4.5, -7.0)            # stopy barmana (x, z)
 ZB = -11.0 + 1.2                 # lico tylnej ściany od środka

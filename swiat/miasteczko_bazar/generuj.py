@@ -32,6 +32,7 @@ from swiat.krzywe_miasteczko import zestaw  # noqa: E402
 from swiat.krzywe_miasteczko.paleta import PALETA, cien  # noqa: E402
 from swiat.miasteczko_bazar import wspolne  # noqa: E402
 from swiat.miasteczko_bazar import tekstury  # noqa: E402
+from swiat.miasteczko_bazar import styl  # noqa: E402
 
 PLIK_UKLADU = os.path.join(TU, "uklad.json")
 LIMIT, CEL = 12000, 8000
@@ -123,7 +124,9 @@ def budynki(s, U, obrysy):
     raport = {}
     for b in U["budynki"]:
         m = modul(b["modul"])
-        stary = b["modul"].startswith("stare:")
+        # JAK_STARE (28.11.2026): moduły „w budowie” zastępujące stare bramy dostają te same znaczniki interakcji
+        # i wejścia z uklad.json co dawne moduły stare:brama_* (dane pakietów gry bez zmian w kluczach)
+        stary = b["modul"].startswith("stare:") or getattr(m, "JAK_STARE", False)
         y0 = P["stare_y0"] if stary else P["budynki_y0"]
         n0 = len(s.czesci)
         with s.uklad(pos=(b["x"], y0, b["z"]), obrot=(0, b["ry"], 0), grupa=m.NAZWA):
@@ -158,21 +161,18 @@ def domy(s, U, rnd, obrysy):
         if d.get("pominiety"):                                 # np. dom placyku zastąpiony salą Training Center
             continue
         with s.uklad(pos=(d["x"], P["budynki_y0"], d["z"]), obrot=(0, d["ry"], 0), grupa="Domy/" + d["id"]):
-            zestaw.dom_mieszkalny(s, random.Random(100 + i), wariant=d["wariant"], kolor_dachu=d["dach"],
-                                  kolor_sciany=d["sciana"], szer=d["szer"], gl=d["gl"], wys=d["wys"], pochyl=d["pochyl"],
-                                  neon_okna=1, okiennica=None, znak="lata" if i % 2 else "klocek", dym_n=2 if i == 0 else 0)
+            styl.dom(s, random.Random(100 + i), W=d["szer"], D=d["gl"], wys=d["wys"], kolor_dachu=d["dach"],
+                     kolor_sciany=d["sciana"], wariant=d["wariant"], k=i)
         obrysy.append(Obrys(d["id"], d["x"], d["z"], d["ry"], d["szer"], d["gl"], 0.2))
     n1 = len(s.czesci)
     for i, d in enumerate(U["kulisy_domy"]):
         with s.uklad(pos=(d["x"], P["budynki_y0"], d["z"]), obrot=(0, d["ry"], 0), grupa="Kulisy/Domy"):
-            zestaw.dom_mieszkalny(s, random.Random(200 + i), wariant=d["wariant"], kolor_dachu=d["dach"],
-                                  kolor_sciany=d["sciana"], szer=16, gl=14, wys=d["wys"], pochyl=1 if i % 2 else -1,
-                                  neon_okna=1, znak="lata", dym_n=2 if i in (1, 8) else 0)
+            styl.dom(s, random.Random(200 + i), W=16, D=14, wys=d["wys"], kolor_dachu=d["dach"],
+                     kolor_sciany=d["sciana"], wariant=d["wariant"], k=i)
     for i, d in enumerate(U.get("kulisy_domy_2", [])):          # drugi rząd tła: dachy widać nad pierwszym
         with s.uklad(pos=(d["x"], U["poziomy"]["grunt"], d["z"]), obrot=(0, d["ry"], 0), grupa="Kulisy/Domy"):
-            zestaw.dom_mieszkalny(s, random.Random(300 + i), wariant=d["wariant"], kolor_dachu=d["dach"],
-                                  kolor_sciany=d["sciana"], szer=16, gl=14, wys=d["wys"], pochyl=-1 if i % 2 else 1,
-                                  neon_okna=1, znak="klocek", dym_n=2 if i in (2, 5) else 0)
+            styl.dom(s, random.Random(300 + i), W=16, D=14, wys=d["wys"], kolor_dachu=d["dach"],
+                     kolor_sciany=d["sciana"], wariant=d["wariant"], k=i + 3)
     return {"Domy": n1 - n0, "Kulisy/Domy": len(s.czesci) - n1}
 
 
@@ -181,7 +181,7 @@ def stragany(s, U):
     n0 = len(s.czesci)
     for i, st in enumerate(U["stragany"]):
         with s.grupa("Stragany/Stragan%d" % (i + 1)):
-            zestaw.stragan(s, (st["x"], P["budynki_y0"], st["z"]), ry=st["ry"], kolory=tuple(st["kolory"]), towar=st["towar"])
+            styl.stragan(s, (st["x"], P["budynki_y0"], st["z"]), ry=st["ry"], kolory=tuple(st["kolory"]), towar=st["towar"])
     return len(s.czesci) - n0
 
 
@@ -212,7 +212,7 @@ def laczniki_i_mury(s, U, rnd):
         for l in U["laczniki"]:
             wspolne.scianka(s, (l["x"], P["budynki_y0"], l["z"]), l["dl"], wys=10.0, kolor="kamien_cieply", gl=1.6)
         for m in U["mury"]:
-            mur(s, m["a"], m["b"], m["wys"], rnd)
+            styl.mur(s, m["a"], m["b"], m["wys"])                 # 28.11.2026: styl low poly (dawne mur() zostaje)
     return len(s.czesci) - n0
 
 
@@ -231,17 +231,17 @@ def rekwizyty(s, U, rnd):
     y = P["budynki_y0"]
     with s.grupa("Rekwizyty/Latarnie"):
         for l in U["latarnie"]:
-            zestaw.latarnia(s, (l["x"], y, l["z"]), wys=9.0, ry=(-90 if l["strona"] == "pn" else 90), plama_r=3.0)
+            styl.latarnia(s, (l["x"], y, l["z"]), ry=(-90 if l["strona"] == "pn" else 90))
     with s.grupa("Rekwizyty/Girlandy"):
         for g in U["girlandy"]:
             wspolne.girlanda(s, g["a"], g["b"], g["kolory"], ugiecie=1.8, n=11)
     with s.grupa("Rekwizyty/Plac"):
-        trojka(s, rnd, 13.4, -30.0, 10, y)                       # kąt pn.-wsch. placu, przy murze
-        zestaw.lawka(s, (15.0, y, -20.5), ry=-6)
-        zestaw.choragiew(s, (-12.6, y, -33.0), kolor="dach_gildia", wys=13.0, ry=-20)
-        zestaw.choragiew(s, (18.0, y, -33.0), kolor="dach_brama", wys=12.0, ry=200)
-        zestaw.skrzynia(s, (-17.0, y, -30.5), ry=-15, dl=3.4, a=3.0, przechyl=6)
-        zestaw.beczka(s, (-13.6, y, -29.0), "woda", przechyl=(0, -7))
+        trojka(s, rnd, 13.4, -37.0, 10, y)                       # kąt pn.-wsch. placu, przy murze
+        zestaw.lawka(s, (15.0, y, -27.5), ry=-6)
+        zestaw.choragiew(s, (-12.6, y, -40.0), kolor="dach_gildia", wys=13.0, ry=-20)
+        zestaw.choragiew(s, (18.0, y, -40.0), kolor="dach_brama", wys=12.0, ry=200)
+        zestaw.skrzynia(s, (-17.0, y, -37.5), ry=-15, dl=3.4, a=3.0, przechyl=6)
+        zestaw.beczka(s, (-13.6, y, -36.0), "woda", przechyl=(0, -7))
     with s.grupa("Rekwizyty/Placyk"):
         # 26.11.2026 (zlecenie Karola: „ławka przy siłowni przeszkadza”): ławka z (−81; −14,5) stała w otwartym froncie
         # sali Training Center na osi przejścia — obie ławki stoją teraz w południowej części placyku, twarzą do studni
@@ -249,17 +249,17 @@ def rekwizyty(s, U, rnd):
         zestaw.lawka(s, (-76.5, y, 18.0), ry=180)
         zestaw.lawka(s, (-85.5, y, 18.0), ry=180)
         # drzewo z kąta pn.-zach. placyku (−92; −29,5) usunięte 25.11.2026: w tym miejscu stoi sala Training Center
-        zestaw.drzewo_lisciaste(s, (-92.0, y, 29.5), random.Random(12), skala=0.95, owoce=True)
+        styl.drzewo(s, (-90.0, y, 36.5), random.Random(12), skala=0.95, owoce=True)
         zestaw.kwiaty(s, (-92.0, y, -3.0), ry=90, kolory=("czerwien", "biel"))
         zestaw.kwiaty(s, (-92.0, y, 3.0), ry=90, kolory=("dach_sklep", "zloto"))
     with s.grupa("Rekwizyty/Zaulki"):
-        trojka(s, rnd, 61.0, -30.0, -80, y)                     # kąt pn.-wsch. przy Bramie Leśnej
-        trojka(s, rnd, 61.0, 30.0, 100, y)                      # kąt pd.-wsch.
-        zestaw.skrzynia(s, (61.5, y, -21.0), ry=10, dl=3.0, a=2.6, przechyl=8)
-        zestaw.beczka(s, (61.6, y, 22.0), "jablka", przechyl=(0, 5))
-        trojka(s, rnd, -62.0, 30.0, 175, y)                     # za straganami
-        zestaw.skrzynia(s, (-55.0, y, 30.5), ry=4, dl=3.6, a=3.0, przechyl=6)
-        zestaw.kwiaty(s, (27.0, y, 15.4), ry=180, kolory=("czerwien", "zloto"))
+        trojka(s, rnd, 61.0, -37.0, -80, y)                     # kąt pn.-wsch. przy Bramie Leśnej
+        trojka(s, rnd, 61.0, 37.0, 100, y)                      # kąt pd.-wsch.
+        zestaw.skrzynia(s, (61.5, y, -28.0), ry=10, dl=3.0, a=2.6, przechyl=8)
+        zestaw.beczka(s, (61.6, y, 29.0), "jablka", przechyl=(0, 5))
+        trojka(s, rnd, -62.0, 37.0, 175, y)                     # za straganami
+        zestaw.skrzynia(s, (-55.0, y, 37.5), ry=4, dl=3.6, a=3.0, przechyl=6)
+        zestaw.kwiaty(s, (27.0, y, 22.4), ry=180, kolory=("czerwien", "zloto"))
     return len(s.czesci) - n0
 
 
@@ -273,30 +273,31 @@ def kulisy_i_tlo(s, U, rnd):
             k = 0
             while x < 64.0:
                 z = zn * rnd.uniform(56.0, 60.0) if k % 2 else zn * rnd.uniform(71.0, 77.0)
+                z += zn * (7.0 + (9.0 if zn < 0 and x < -45.0 else 0.0))   # 28.11.2026: plac szerszy, sala głębsza
                 if k % 2 and any(abs(x - d["x"]) < 10.0 and d["z"] * zn > 0 for d in U.get("kulisy_domy_2", [])):
                     x += rnd.uniform(7.0, 10.0)
                     k += 1
                     continue
                 if k % 3 == 1:
-                    zestaw.drzewo_iglaste(s, (x, y, z), rnd, skala=rnd.uniform(0.95, 1.15))
+                    styl.swierk(s, (x, y, z), rnd, skala=rnd.uniform(0.95, 1.15))
                 else:
-                    zestaw.drzewo_lisciaste(s, (x, y, z), rnd, skala=rnd.uniform(0.95, 1.15))
+                    styl.drzewo(s, (x, y, z), rnd, skala=rnd.uniform(0.95, 1.15))
                 x += rnd.uniform(7.0, 10.0)
                 k += 1
         # za Bramą Twierdzy — zielony prześwit „działki” zamiast domów
-        for x, z in ((-8.0, 42.0), (6.0, 44.0), (-1.0, 50.0)):
-            zestaw.drzewo_lisciaste(s, (x, y, z), rnd, skala=1.05)
+        for x, z in ((-8.0, 49.0), (6.0, 51.0), (-1.0, 57.0)):
+            styl.drzewo(s, (x, y, z), rnd, skala=1.05)
         for x, z in ((-103.0, -30.0), (-103.0, 0.0), (-103.0, 30.0)):
             # 27.11.2026: drzewo (−103; −30) stałoby w dużej sali Training Center — budowane „na brudno” (scena
             # do kosza), żeby losowania dalszych drzew, pagórków i chmur zostały te same
-            zestaw.drzewo_iglaste(Scena("kosz", paleta=PALETA) if z == -30.0 else s, (x, y, z), rnd, skala=1.1)
+            styl.swierk(Scena("kosz", paleta=PALETA) if z == -30.0 else s, (x, y, z), rnd, skala=1.1)
     with s.grupa("Tlo"), s.cechy(kolizja=False, cien=False):
         # pagórki z trzech klocków (schodkowe, jak w stylu miasteczka) — nic nie schodzi pod grunt (Baseplate pod spodem)
         kol = (("lisc_ciemny", "igla", "lisc"), ("igla", "lisc_ciemny", "lisc_jasny"))
         for i, x in enumerate((-96.0, -70.0, -44.0, -16.0, 12.0, 38.0)):
             for zn in (-1, 1):
                 a = rnd.uniform(18.0, 24.0)
-                with s.uklad(pos=(x + rnd.uniform(-3, 3), U["poziomy"]["grunt"], zn * (88.0 - a * 0.5)),
+                with s.uklad(pos=(x + rnd.uniform(-3, 3), U["poziomy"]["grunt"], zn * (95.0 + (9.0 if zn < 0 and x < -45 else 0.0) - a * 0.5)),
                              obrot=(0, rnd.uniform(-25, 25), 0)):
                     k = kol[(i + (zn > 0)) % 2]
                     for j, (f, h) in enumerate(((1.0, 5.0), (0.68, 4.5), (0.38, 3.5))):
@@ -313,8 +314,11 @@ def niewidzialne(s, U):
     px0, px1 = g["pole_gry_x"]
     pz0, pz1 = g["pole_gry_z"]
     with s.grupa("Niewidzialne"), s.cechy(cien=False):
-        for z in (pz0 - 1.5, pz1 + 1.5):
-            s.blok("Niewidzialna ściana", ((px0 + px1) / 2.0, 30.0, z), (px1 - px0 + 4.0, 60.0, 2.0), "biel", alfa=1.0)
+        # 28.11.2026: tylna część sali Training Center wychodzi za północny brzeg pola — północna ściana biegnie od
+        # wschodniego boku sali (polnocna_sciana_od_x); dalej na zachód pole zamykają ściany sali (z kolizją)
+        pn = g.get("sala_poza_polem", {}).get("polnocna_sciana_od_x", px0 - 2.0)
+        s.blok("Niewidzialna ściana", ((pn + px1 + 2.0) / 2.0, 30.0, pz0 - 1.5), (px1 + 2.0 - pn, 60.0, 2.0), "biel", alfa=1.0)
+        s.blok("Niewidzialna ściana", ((px0 + px1) / 2.0, 30.0, pz1 + 1.5), (px1 - px0 + 4.0, 60.0, 2.0), "biel", alfa=1.0)
         # 27.11.2026: zachodnia część dużej sali Training Center wychodzi za pole gry — zachodnia ściana biegnie od
         # przedniego boku sali (wnętrze sali zamykają jej ściany z kolizją), wschodnia bez zmian
         za = g.get("sala_poza_polem", {}).get("zachodnia_sciana_od_z", pz0 - 2.0)
@@ -495,7 +499,9 @@ def main():
     s, raport = generuj(U)
     # tekstury (D-147): materiały własne z tekstury.json → blok „tekstury” w czesci.json; nakłada je tools/studio_buduj.py
     R = tekstury.wczytaj()
-    blok, brak = tekstury.blok_tekstur(R, tekstury.przypisz(s.czesci, s.grupy, s.materialy, R))
+    przyp = tekstury.przypisz(s.czesci, s.grupy, s.materialy, R)
+    blok, brak = tekstury.blok_tekstur(R, przyp)
+    tekstury.rozjasnij(s.czesci, [w if w not in brak else None for w in przyp], R)   # tekstury Lp (28.11.2026)
     d = s.json()
     d["tekstury"] = blok
     with open(a.wyj, "w", encoding="utf-8", newline="\n") as f:

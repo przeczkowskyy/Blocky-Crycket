@@ -86,12 +86,17 @@ def skorupa(s, rnd, W, D, sciana, dach, H0=15.0, T=1.2, otwor=14.0, otwor_x=0.0,
             posadzka=("drewno_jasne", "WoodPlanks"), hp=7.0, nawis=(2.4, 0.6, 1.0, 0.8), rz_p=5.0, ry_p=4.0,
             dach_h=10.0, rz_d=-9.0, okap=2.4, okap_bok=1.4, podzial=0.62, markiza=None, okna_pietra=("prostokat", "okragle"),
             swiatlo="neon_okno", okna_boczne=(1, 1), szczyt=True, kalenica=None, komin=None, duet="rycerz",
-            na_pietrze=None, na_dachu=None, otwarty_bok=None):
-    """Pusty w środku budynek-sklep (patrz docstring modułu). Zwraca słownik z wymiarami wnętrza i otworu, wysokością
-    szczytu i układem dachu (do szyldów): {"wn": (x0, x1, z0, z1), "otwor": (xa, xb, H_otw), "H0", "front", "W1", "D1",
-    "top", "dach": (pos, obrot, info)}.
+            na_pietrze=None, na_dachu=None, otwarty_bok=None, lukarny=None):
+    """Pusty w środku budynek-sklep w stylu low poly (D-168, 28.11.2026; wcześniej „krzywy” — przechyły rz_p, ry_p,
+    rz_d, podzial, kalenica, duet, okna_pietra i swiatlo zostają w podpisie dla zgodności modułów, ale nie są używane:
+    bryły stoją prosto). Wnętrze, otwór, strop i wszystkie części z kolizją mają TE SAME wymiary co dotąd (wnętrza, NPC,
+    punkty E i kamera bez zmian). Z zewnątrz: kamienny cokół 2,4, parter z tynku z łatami cegieł, słupy narożne
+    i futryna z gładkiego ciemnego drewna, piętro wysunięte o nawis (front, tył, lewy, prawy) z muru pruskiego z oknami
+    i skrzynkami kwiatów, gruby dach w kolorze kodu z wiatrownicami, lukarnami i ceglanym kominem.
+    Zwraca {"wn": (x0, x1, z0, z1), "otwor": (xa, xb, H_otw), "H0", "front", "W1", "D1", "top", "dach": info}.
     otwarty_bok = (sx, z0, z1): bok sx (−1 lewy, 1 prawy) ma przejście od z0 do z1 na wysokość H_otw — ściana i cokół
     tylko poza nim, nad przejściem podciąg (do dobudowanej sali, np. Training Center 25.11.2026); domyślnie pełne boki."""
+    from swiat.miasteczko_bazar import styl
     xa, xb = otwor_x - otwor / 2.0, otwor_x + otwor / 2.0
     zf, zb = D / 2.0, -D / 2.0
     nazwa = s._grupy[-1]
@@ -99,120 +104,97 @@ def skorupa(s, rnd, W, D, sciana, dach, H0=15.0, T=1.2, otwor=14.0, otwor_x=0.0,
              wys=round(H_otw - 0.1 - Y_PODLOGI, 2), budynek=nazwa,
              opis="światło wejścia (szerokość × wysokość nad posadzką) — jedno wejście do budynku")
     xl, xr = -W / 2.0, W / 2.0
-    # --- posadzka, cokół, ściany (kolizja)
-    # spody na różnych wysokościach (−0,15 / −0,05 / −0,1 / 0): żadne dwie płaszczyzny różnych kolorów się nie pokrywają
+    tynk = sciana
+    CK = 2.4                                                   # wysokość kamiennego cokołu
+    # --- posadzka, ściany (kolizja) — wymiary jak dotąd
     s.blok("Posadzka", (0, (Y_PODLOGI - 0.15) / 2.0, 0), (W - 0.2, Y_PODLOGI + 0.15, D - 0.2), posadzka[0], posadzka[1])
-    s.blok("Próg", (otwor_x, 0.125, zf - T / 2.0), (otwor - 0.2, 0.35, T + 0.3), "kamien_cokol", "Cobblestone")
-    s.blok("Cokół", (0, 0.6, zb + T / 2.0), (W + 0.5, 1.4, T + 0.5), "kamien_cokol", "Cobblestone")
+    s.blok("Próg", (otwor_x, 0.125, zf - T / 2.0), (otwor - 0.2, 0.35, T + 0.3), styl.KAMIEN_C, "Cobblestone")
+
     def odcinki_boku(sx, a, b):
-        # odcinki boku sx w zakresie z a…b, z pominięciem przejścia otwarty_bok
         if not otwarty_bok or otwarty_bok[0] != sx:
             return [(a, b)]
         return [(p, q) for p, q in ((a, max(a, otwarty_bok[1])), (min(b, otwarty_bok[2]), b)) if q - p > 0.05]
 
-    for sx in (-1, 1):
-        for a, b in odcinki_boku(sx, -D / 2.0 - 0.25, D / 2.0 + 0.25):
-            s.blok("Cokół", (sx * (W / 2.0 - T / 2.0), 0.6, (a + b) / 2.0), (T + 0.5, 1.4, b - a), "kamien_cokol", "Cobblestone")
-    s.blok("Ściana tył", (0, H0 / 2.0, zb + T / 2.0), (W - 2 * T, H0, T), sciana)
+    s.blok("Ściana tył", (0, H0 / 2.0, zb + T / 2.0), (W - 2 * T, H0, T), tynk)
     for sx in (-1, 1):
         for a, b in odcinki_boku(sx, -D / 2.0, D / 2.0):
-            s.blok("Ściana bok", (sx * (W / 2.0 - T / 2.0), H0 / 2.0, (a + b) / 2.0), (T, H0, b - a), sciana)
+            s.blok("Ściana bok", (sx * (W / 2.0 - T / 2.0), H0 / 2.0, (a + b) / 2.0), (T, H0, b - a), tynk)
     if otwarty_bok:
         sx, a, b = otwarty_bok
-        s.blok("Podciąg", (sx * (W / 2.0 - T / 2.0), (H_otw + H0) / 2.0, (a + b) / 2.0), (T, H0 - H_otw, b - a), sciana)
+        s.blok("Ściana podciąg", (sx * (W / 2.0 - T / 2.0), (H_otw + H0) / 2.0, (a + b) / 2.0), (T, H0 - H_otw, b - a), tynk)
+    filary = []
     for a, b in ((xl + T, xa), (xb, xr - T)):
         if b - a > 0.05:
-            s.blok("Filar", ((a + b) / 2.0, H0 / 2.0, zf - T / 2.0), (b - a, H0, T), sciana)
-            ca, cb = (a - 0.2, b - 0.15) if b <= xa + 1e-6 else (a + 0.15, b + 0.2)      # cokół filara kończy się przed otworem
-            s.blok("Cokół", ((ca + cb) / 2.0, 0.6, zf - T / 2.0), (cb - ca, 1.4, T + 0.5), "kamien_cokol", "Cobblestone")
-    s.blok("Nadproże", (otwor_x, (H_otw + H0) / 2.0, zf - T / 2.0), (otwor, H0 - H_otw, T), sciana)
+            s.blok("Ściana filar", ((a + b) / 2.0, H0 / 2.0, zf - T / 2.0), (b - a, H0, T), tynk)
+            filary.append((a, b))
+    s.blok("Ściana nadproże", (otwor_x, (H_otw + H0) / 2.0, zf - T / 2.0), (otwor, H0 - H_otw, T), tynk)
     s.blok("Strop", (0, H0 - 0.25, 0), (W - 2 * T, 0.5, D - 2 * T), "drewno_jasne", "Wood")
+    # --- kamienny cokół na zewnątrz (bez kolizji, 0,25 przed ścianą — jak dawny cokół)
+    styl.cokol(s, W + 0.5, (0, 0, zb), gl=0.5, wys=CK)
+    for sx in (-1, 1):
+        for a, b in odcinki_boku(sx, -D / 2.0 - 0.25, D / 2.0 + 0.25):
+            styl.cokol(s, b - a, (sx * W / 2.0, 0, (a + b) / 2.0), gl=0.5, wys=CK, ry=90)
+    for a, b in filary:
+        ca, cb = (a - 0.6, b - 0.15) if b <= xa + 1e-6 else (a + 0.15, b + 0.6)
+        styl.cokol(s, cb - ca, ((ca + cb) / 2.0, 0, zf), gl=0.5, wys=CK)
     with s.cechy(kolizja=False):
         for z in (-D / 4.0, D / 4.0):
             s.blok("Belka stropu", (0, H0 - 0.85, z), (W - 2 * T, 0.7, 0.8), "drewno_ciemne", "Wood")
-        # --- tusz: narożniki, rama otworu, rant cokołu, pas cienia
-        for sx in (-1, 1):
+        for sx in (-1, 1):                                     # słupy narożne z gładkiego ciemnego drewna
             for sz in (-1, 1):
-                s.blok("Narożnik", (sx * (W / 2.0 - 0.5), (1.3 + H0 + 0.3) / 2.0, sz * (D / 2.0 - 0.5)), (1.3, H0 - 1.0, 1.3), "tusz")
-        # rama otworu Z KOLIZJĄ: kamera gracza (Poppercam) zatrzymuje się tylko na częściach z kolizją — bez niej słupek
-        # ramy zasłaniał postać, gdy kamera stała za drzwiami (mistrz gier, próba w Studio 17.11.2026)
+                s.blok("Szachulec słup", (sx * (W / 2.0 - 0.3), (CK + H0) / 2.0, sz * (D / 2.0 - 0.3)), (1.0, H0 - CK, 1.0),
+                       styl.DREWNO_CIEMNE)
+        # futryna otworu Z KOLIZJĄ (kamera Poppercam zatrzymuje się tylko na częściach z kolizją — próba 17.11.2026)
         with s.cechy(kolizja=True):
-            for x in (xa - 0.35, xb + 0.35):                  # rama wystaje 0,1 w otwór (inna płaszczyzna niż filar)
-                s.blok("Rama otworu", (x, (Y_PODLOGI + H_otw) / 2.0, zf - T / 2.0), (0.9, H_otw - Y_PODLOGI, T + 0.7), "tusz")
-            s.blok("Rama otworu", (otwor_x, H_otw + 0.35, zf - T / 2.0), (otwor + 1.8, 0.9, T + 0.7), "tusz")
-        with s.cechy(cien=False):
-            s.blok("Pas cienia", (0, H0 - 0.6, zf + 0.1), (W - 2.8, 0.9, 0.2), cien(s, sciana))
-    # --- okna w bocznych ścianach (na zewnątrz) + poświata od środka
+            for x in (xa - 0.35, xb + 0.35):
+                s.blok("Futryna", (x, (Y_PODLOGI + H_otw) / 2.0, zf - T / 2.0), (0.9, H_otw - Y_PODLOGI, T + 0.7), styl.DREWNO_CIEMNE)
+            s.blok("Futryna", (otwor_x, H_otw + 0.35, zf - T / 2.0), (otwor + 1.8, 0.9, T + 0.7), styl.DREWNO_CIEMNE)
+        for sx in (-1, 1):                                     # zastrzały w górnych rogach otworu (łuk)
+            s.blok("Szachulec zastrzał", (otwor_x + sx * (otwor / 2.0 - 0.9), H_otw - 0.6, zf + 0.15), (0.6, 2.6, 0.5),
+                   styl.DREWNO_CIEMNE, rot=(0, 0, sx * -42))
+    # okna na filarach przy otworze (gdy filar ma ≥ 4,4 st) — ze skrzynką kwiatów
+    for i, (a, b) in enumerate(filary):
+        if b - a >= 4.4:
+            styl.okno(s, ((a + b) / 2.0, H_otw * 0.55, zf), min(2.8, b - a - 1.6), 3.2, skrzynka=True, k=i)
+    # --- okna w bocznych ścianach + poświata od środka
     for sx, n in ((-1, okna_boczne[0]), (1, okna_boczne[1])):
         for i in range(n):
             z = (-D * 0.12 if n == 1 else (-D * 0.25 + i * D * 0.32)) + rnd.uniform(-0.8, 0.8)
-            zestaw.okno(s, (sx * W / 2.0, 7.5 + rnd.uniform(-0.4, 0.4), z), 3.0, 4.0, przechyl=sx * rnd.choice((5, 6, 7)),
-                        swiatlo=swiatlo, ry=90 * sx, okiennica=(dach if i == 0 and sx < 0 else None), strona_okiennicy=1)
-            with s.cechy(kolizja=False, cien=False):
-                s.blok("Okno od środka", (sx * (W / 2.0 - T - 0.1), 7.5, z), (0.2, 3.6, 2.6), swiatlo,
-                       "Neon" if swiatlo.startswith("neon_") else "SmoothPlastic")
+            if otwarty_bok and otwarty_bok[0] == sx and otwarty_bok[1] - 2.0 <= z <= otwarty_bok[2] + 2.0:
+                continue
+            with s.uklad(pos=(sx * W / 2.0, 0, z), obrot=(0, 90 * sx, 0)):
+                styl.okno(s, (0, 7.5, 0), 3.0, 3.6, skrzynka=True, okiennice=(styl.OKIENNICE if i == 0 and sx < 0 else None), k=i + 1)
+            with s.uklad(pos=(sx * (W / 2.0 - T), 0, z), obrot=(0, -90 * sx, 0)):   # etap 2: okno od środka
+                styl.okno(s, (0, 7.5, 0), 3.0, 3.6)
+    # --- wnętrze w nowym stylu (28.11.2026): dywan za progiem i półka z garnkami nad głową na lewej ścianie (bez kolizji)
+    styl.dywan(s, (otwor_x, Y_PODLOGI, zf - T - 3.2), min(otwor - 3.0, 9.0), 5.0, kolor=dach)
+    if not (otwarty_bok and otwarty_bok[0] == -1):
+        with s.uklad(pos=(xl + T, 10.4, zf - T - 4.5), obrot=(0, 90, 0)):
+            styl.polka_scienna(s, (0, 0, 0), 5.0, k=len(s.czesci) % 5)
     # --- markiza nad wejściem (spód ≥ 12,4: kamera i głowa przechodzą pod nią)
     if markiza:
         markiza_pasy(s, (otwor_x, H_otw + 1.15, zf + 0.25), otwor + 2.0, 3.2, markiza)
-    # --- piętro: nawis, przechył, skręt (kontra z dachem) — pełna bryła NAD wnętrzem
+    # --- piętro wysunięte o nawis (front, tył, lewy, prawy), prosto, z muru pruskiego
     nf, nb, nl, nr = nawis
     W1, D1 = W + nl + nr, D + nf + nb
     x1, z1 = (nr - nl) / 2.0, (nf - nb) / 2.0
-    # piętro uniesione o e: najniższy punkt jego spodu (strona opuszczona przechyłem) leży 0,05 nad wierzchem ścian, więc
-    # nic z piętra nie wchodzi pod strop do wnętrza; szczelinę nad ścianami po stronie uniesionej wypełnia „kolanko”
-    e = (W1 / 2.0) * math.sin(math.radians(abs(rz_p))) + 0.05
     wynik = {"wn": (xl + T, xr - T, zb + T, zf - T), "otwor": (xa, xb, H_otw), "H0": H0, "front": zf, "W1": W1, "D1": D1}
-    with s.cechy(kolizja=False):
-        s.blok("Kolanko", (0, H0 + e, 0), (W - 0.3, 2.0 * e, D - 0.3), sciana)
-    with s.uklad(pos=(x1, H0 + e, z1), obrot=(0, ry_p, rz_p)):
-        with s.cechy(kolizja=False):
-            s.blok("Wieniec", (0, 0.35, 0), (W1 + 0.6, 0.9, D1 + 0.6), "tusz")
-        s.blok("Piętro", (0, hp / 2.0, 0), (W1, hp, D1), sciana)
-        with s.cechy(kolizja=False):
-            for sx in (-1, 1):
-                for sz in (-1, 1):
-                    s.blok("Narożnik", (sx * (W1 / 2.0 - 0.25), (0.8 + hp + 0.2) / 2.0, sz * (D1 / 2.0 - 0.25)),
-                           (1.2, hp - 0.6, 1.2), "tusz")
-            s.blok("Pas cienia", (0, hp - 0.7, D1 / 2.0 + 0.05), (W1 - 1.6, 1.1, 0.2), cien(s, sciana))
-            # szachulec: belki na froncie piętra (pion przy narożnikach i środku, dwa skosy) — rytm fasady bez napisów
-            zf1 = D1 / 2.0 + 0.12
-            for x in (-W1 * 0.39, W1 * 0.02, W1 * 0.39):
-                s.blok("Belka szachulca", (x, (0.8 + hp - 1.25) / 2.0, zf1), (0.7, hp - 2.05, 0.25), "drewno_ciemne", "Wood")
-            for x0, x1 in ((-W1 * 0.39, -W1 * 0.12), (W1 * 0.39, W1 * 0.12)):
-                s.belka("Belka szachulca", (x0, 0.9, zf1), (x1, hp - 1.35, zf1), 0.6, "drewno_ciemne", "Wood", 0.25)
-            # wiszące banery w kolorze kodu po bokach frontu piętra (Fabric)
-            for zn in (-1, 1):
-                with s.uklad(pos=(zn * (W1 / 2.0 + 0.45), hp * 0.55, D1 / 2.0 - 1.2), obrot=(0, 0, zn * 4)):
-                    s.blok("Baner", (0, 0, 0), (0.3, hp * 0.7, 2.0), dach, "Fabric")
-                    s.klin("Baner ogon", (0, -hp * 0.35 - 0.6, 0), (0.3, 1.2, 2.0), dach, "Fabric", rot=(180, 0, 0))
-        yo = 0.8 + (hp - 0.8) * 0.48
-        for i, k in enumerate(okna_pietra):
-            x = (-0.27 + 0.5 * i) * W1 if len(okna_pietra) > 1 else -0.24 * W1
-            if k == "okragle":
-                zestaw.okno(s, (x, yo, D1 / 2.0), 3.0, ksztalt="okragle", swiatlo=swiatlo, przechyl=0)
-            else:
-                zestaw.okno(s, (x, yo, D1 / 2.0), 3.2, 3.6, przechyl=(-6 if i else 7), swiatlo=swiatlo,
-                            okiennica=(dach if i == 0 else None), strona_okiennicy=-1)
+    styl.belki_nawisu(s, W1 - 1.0, zf + 0.3, H0)
+    with s.uklad(pos=(x1, H0, z1)):
+        styl.pietro(s, W1, D1, hp, tynk, okna_bok=True, k=len(s.czesci) % 4)
         if na_pietrze:
             na_pietrze(s, {"W1": W1, "D1": D1, "hp": hp})
-        ext = (W1 / 2.0) * math.sin(math.radians(abs(rz_d))) + 0.25
-        with s.uklad(pos=(0, hp, 0), obrot=(0, 0, rz_d)):
-            with s.cechy(kolizja=False):
-                s.blok("Kolanko", (0, -ext / 2.0 + 0.05, 0), (W1 - 0.8, ext, D1 - 0.8), sciana)
+        H = dach_h if dach_h > 0 else 0.0
+        with s.uklad(pos=(0, hp, 0)):
             info = None
-            if dach_h > 0:
-                info = zestaw.dach_czapa(s, W1, D1, dach_h, dach, okap=okap, okap_bok=okap_bok, podzial=podzial,
-                                         kalenica=kalenica, szczyt=sciana if szczyt else None)
+            if H > 0:
+                n_luk = lukarny if lukarny is not None else (2 if W1 >= 22 else 1)
+                info = styl.dach(s, W1, D1, H, dach, okap=min(okap, 2.0), okap_bok=okap_bok, szczyt=tynk, lukarny=n_luk,
+                                 komin=komin if komin else (1 if W1 >= 20 else None), kolizja=False)
                 wynik["dach"] = info
-                if komin:
-                    zk = info["z_kalenicy"] - (1 - podzial) * D1 * 0.45
-                    yk = dach_h * (1 - 0.45 * (1 - podzial) * D1 / ((1 - podzial) * D1 + okap)) - 1.6
-                    zestaw.komin(s, (komin * W1 * 0.28, yk, zk), zestaw.KOMIN_DOMU, ("kamien_cokol", None), dym_n=2,
-                                 dym_ksztalt="klocek", dym_kolor=cien(s, "biel", 0.9))
-                if duet:
-                    zestaw.choragiewka_duetu(s, (-0.3 * W1, dach_h - 0.1, info["z_kalenicy"]), duet, przechyl=12)
             if na_dachu:
-                na_dachu(s, {"W1": W1, "D1": D1, "dach_h": dach_h, "okap": okap, "podzial": podzial, "info": info})
+                na_dachu(s, {"W1": W1, "D1": D1, "dach_h": H, "okap": okap, "podzial": 0.5,
+                             "info": info or {"z_kalenicy": 0.0, "wys": 0.0, "kat": 0.0}})
             wynik["swiat_dachu"] = swiat(s, (0, 0, 0))
     wynik["top"] = H0 + hp + dach_h
     return wynik
@@ -318,6 +300,9 @@ def wysiegnik(s, p0, dl, kolor="tusz", grub=0.9):
 
 
 def scianka(s, pos, dl, wys=10.0, ry=0.0, kolor="kamien_cieply", gl=1.6):
+    if gl == 1.6:                                              # 28.11.2026: łączniki w stylu low poly (styl.scianka)
+        from swiat.miasteczko_bazar import styl
+        return styl.scianka(s, pos, dl, wys=wys, ry=ry)
     """Ścianka-łącznik między budynkami (zamyka szczelinę, w którą nie zmieściłby się gracz): korpus z kolizją, cokół,
     czapa tuszem. pos = środek podstawy. Części: 3."""
     with s.uklad(pos=pos, obrot=(0, ry, 0)):

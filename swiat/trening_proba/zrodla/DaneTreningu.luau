@@ -1,7 +1,7 @@
 --[[
 	DaneTreningu — WYGENEROWANE przez swiat/trening_proba/dane.py z ustawienia.json (oraz punktu
 	trenera ze swiat/miasteczko_bazar/znaczniki.json). Nie edytuj ręcznie: zmień ustawienia i uruchom dane.py.
-	Skrót danych: 92adc087004f
+	Skrót danych: 85be0a98d6cd
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -16,7 +16,7 @@ return {
 	bazar = {
 		kontener = "MiasteczkoBazarGra",
 		podpowiedz = "Punkty/E training_center",
-		punkt_zapasowy = { 942.323, 5.1, -729.465 },
+		punkt_zapasowy = { 942.323, 5.1, -736.465 },
 		wybor_od_trenera = false,
 	},
 	arena = {
@@ -3135,5 +3135,5 @@ return {
 			{ 1024, 768, 1.535232383808096 },
 		},
 	},
-	skrot = "92adc087004f",
+	skrot = "85be0a98d6cd",
 }

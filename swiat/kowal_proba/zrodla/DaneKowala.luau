@@ -1561,7 +1561,7 @@ return {
 		zapasSerwera = 4,
 		zasiegOkna = 14,
 		zakres = { min = { 1044.85, 0.3, -695.55 }, max = { 1054.15, 11.75, -686.58 } },
-		odstepyE = { ["las/brama_lesna"] = 11.8, ["lochy/punkt_e"] = 10.4, ["sklepy/zbrojownia"] = 33.9 },
+		odstepyE = { ["las/brama_lesna"] = 11.8, ["lochy/punkt_e"] = 16.5, ["sklepy/zbrojownia"] = 40.8 },
 	},
 	kowal = { rig = "RigKowal", klip = "kucie", klipRadosci = "radosc" },
 	limit = 0.2,
@@ -6049,5 +6049,5 @@ return {
 			},
 		},
 	},
-	skrot = "e36ae15a5f57",
+	skrot = "839479681925",
 }

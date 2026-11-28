@@ -460,17 +460,20 @@ class TestMapy(unittest.TestCase):
             iz, ix = self.S.komorka(bx, bz)
             self.assertFalse(self.S.surowe[iz, ix], st[0])
 
-    def test_6h_npc_pancerza_na_placyku(self):
+    def test_6h_npc_pancerza_w_sali(self):
+        # 28.11.2026 (D-168, lista Pawła p. 1): sala +50% — NPC z pomidorami (11 st przed graczem, skrypt Pawła) stoi
+        # W SALI, w korytarzu między rzędami (wcześniej: na placyku za oknem), na wolnej posadzce, z dala od innych mat
         TC = self.TC
         st = [s for s in TC.STANOWISKA if s[0] == "Pancerz"][0]
         nx, nz = self.lok(st, 0, -11)                                 # 11 st przed graczem (skrypt Pawła)
+        self.assertTrue(TC.SALA_X[0] + 2.0 < nx < TC.SALA_X[1] - 2.0, nx)
+        self.assertTrue(TC.PRZEJSCIE[0] + 1.0 < nz < TC.PRZEJSCIE[1] - 1.0, nz)
+        for s in TC.STANOWISKA:
+            if s[0] != "Pancerz":
+                self.assertGreater(math.hypot(nx - s[1], nz - s[2]), 5.0, s[0])
         bx, bz = self.bazar(nx, nz)
-        g = self.U["granice"]
-        self.assertTrue(g["pole_gry_x"][0] < bx < g["pole_gry_x"][1] and nz > TC.SALA_Z[1], (bx, bz))
-        # tor rzutu przez okno w przednim boku sali
-        self.assertTrue(TC.OKNO_PANCERZA[0] < st[1] < TC.OKNO_PANCERZA[1])
         iz, ix = self.S.komorka(bx, bz)
-        self.assertFalse(self.S.surowe[iz, ix])                      # NPC nie stoi w murze ani w studni
+        self.assertFalse(self.S.surowe[iz, ix])                      # NPC nie stoi w murze ani w sprzęcie
 
     def test_6i_trener_widoczny_z_wejscia(self):
         # linia wzroku na wysokości oczu (5 st) od środka wejścia do sali do głowy trenera: żadna nieprzezroczysta część

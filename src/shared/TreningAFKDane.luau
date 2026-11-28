@@ -30,13 +30,18 @@ D.obrot = 180 -- stopni: obrót stanowiska (gracz patrzy na rekwizyt)
 -- (NPC 11 st przed graczem stoi na placyku), Kondycja i Zręczność bokiem (ławka i bieżnia wzdłuż ściany) — żaden
 -- rekwizyt z kolizją nie wystaje za matę w stronę korytarza. zejscie = gdzie staje gracz po treningu, w układzie
 -- stanowiska (gracz patrzy w −Z, +X po jego prawej): zawsze w korytarz. Bez zejscie — 3 st za matą, jak dotąd.
+-- agent Karola, 28.11 (D-168, lista Pawła p. 1: „miejsce treningu większe o ok. 50%, żeby NPC rzucający pomidorami
+-- mieścił się razem z graczem”): sala 40 × 33 st (było 40 × 22), cały rząd o 7 st na północ (plac szerszy). Tylny
+-- rząd przy tylnej ścianie, korytarz 20,3 st; Pancerz na zachodnim końcu przedniego rzędu twarzą w głąb sali (obrot 3):
+-- NPC 11 st przed graczem stoi w sali, nie na placyku; zejście Pancerza w przód, w korytarz. Zręczność na jego
+-- dawnym miejscu przy wejściu.
 D.miejsca = {
-	Sila = { pozycja = Vector3.new(908.082, 0.5, -731.275), obrot = 3, zejscie = Vector3.new(0, 0, 3.4) },
-	Inteligencja = { pozycja = Vector3.new(899.094, 0.5, -730.804), obrot = 3, zejscie = Vector3.new(0, 0, 3.4) },
-	Szczescie = { pozycja = Vector3.new(890.106, 0.5, -730.333), obrot = 93, zejscie = Vector3.new(-3.4, 0, 0) },
-	Pancerz = { pozycja = Vector3.new(908.799, 0.5, -717.594), obrot = 183, zejscie = Vector3.new(0, 0, 3.4) },
-	Kondycja = { pozycja = Vector3.new(899.811, 0.5, -717.123), obrot = 93, zejscie = Vector3.new(3.4, 0, 0) },
-	Zrecznosc = { pozycja = Vector3.new(890.823, 0.5, -716.652), obrot = 93, zejscie = Vector3.new(3.4, 0, 0) },
+	Sila = { pozycja = Vector3.new(907.506, 0.5, -749.260), obrot = 3, zejscie = Vector3.new(0, 0, 3.4) },
+	Inteligencja = { pozycja = Vector3.new(898.518, 0.5, -748.789), obrot = 3, zejscie = Vector3.new(0, 0, 3.4) },
+	Szczescie = { pozycja = Vector3.new(889.531, 0.5, -748.318), obrot = 93, zejscie = Vector3.new(-3.4, 0, 0) },
+	Pancerz = { pozycja = Vector3.new(890.823, 0.5, -723.652), obrot = 3, zejscie = Vector3.new(0, 0, -3.4) },
+	Kondycja = { pozycja = Vector3.new(899.811, 0.5, -724.123), obrot = 93, zejscie = Vector3.new(3.4, 0, 0) },
+	Zrecznosc = { pozycja = Vector3.new(908.799, 0.5, -724.594), obrot = 93, zejscie = Vector3.new(3.4, 0, 0) },
 }
 -- agent Karola, 27.11: podpowiedź E stanowiska wisi tyle studów nad środkiem maty (na wysokości bioder), nie w macie —
 -- zasięg 4,5 (Paweł 26.11) liczy się wtedy prawie w poziomie: E sięga z krawędzi maty od strony korytarza, a sąsiednia
@@ -50,7 +55,7 @@ D.trener = {
 	miejsce = "training_center", -- id miejsca bazaru (swiat/miasteczko_bazar_gra/miejsca.json); po E przy trenerze
 	-- bazar woła :Fire(miejsce) na zdarzeniu okien w ReplicatedStorage (klient: bindable jak w innych oknach Pawła)
 	punkt = "MiasteczkoBazarGra/Punkty/E training_center", -- część z podpowiedzią E trenera (w Workspace)
-	pozycja = Vector3.new(942.323, 5.1, -729.465), -- zapas, gdy punktu nie ma (znaczniki.json bazaru → training_center)
+	pozycja = Vector3.new(942.323, 5.1, -736.465), -- zapas, gdy punktu nie ma (znaczniki.json bazaru → training_center)
 	zasieg = 16, -- studów w poziomie od punktu E (podpowiedź sięga 10): dalej serwer odmawia, a okno samo się zamyka
 	odstep = 0.5, -- s między prośbami gracza o stanowisko (częstsze serwer pomija)
 }

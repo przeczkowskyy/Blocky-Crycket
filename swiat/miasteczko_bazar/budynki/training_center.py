@@ -41,13 +41,13 @@ if _REPO not in sys.path:
 
 from swiat.krzywe_miasteczko import zestaw  # noqa: E402
 from swiat.krzywe_miasteczko.paleta import cien  # noqa: E402
-from swiat.miasteczko_bazar import postacie, wspolne  # noqa: E402
+from swiat.miasteczko_bazar import postacie, styl, wspolne  # noqa: E402
 from swiat.miasteczko_bazar.wspolne import Y_PODLOGI  # noqa: E402
 
 NAZWA = "TrainingCenter"
 OBRYS = (22, 20)
 WYSOKOSC = 30
-BUDZET = 360
+BUDZET = 460   # 28.11.2026: sala +50% i elewacja low poly (mur pruski, lukarny, okna od środka) — więcej części z założenia
 SCIANA, DACH = "tynk_mieta", "dach_kolo"
 ZB = -10.0 + 1.2
 TRENER = (7.4, -5.6)
@@ -56,13 +56,17 @@ STATYSTYKI = ("sila", "kondycja", "inteligencja", "zrecznosc", "szczescie", "pan
 # 27.11.2026: x −35,2 → −51,0 (dom zachodni i róg placyku), front z 6,8 → 8,8 (szerszy korytarz; front budynku z = 10).
 # Tył bez zmian (−13,2: 0,9 st dalej okap domu z kulis, za salą niewidzialna ściana pola gry).
 SALA_X = (-51.0, -11.0)
-SALA_Z = (-13.2, 8.8)
-H_SALI = (16.4, 14.4)           # wysokość ściany tylnej i belki frontu (dach szklany opada ku frontowi)
+SALA_Z = (-24.2, 8.8)
+# 28.11.2026 (D-168, lista Pawła p. 1: „miejsce treningu większe o ok. 50%, żeby NPC rzucający pomidorami mieścił się
+# razem z graczem”): sala głębsza o 11 st w tył (22 → 33 st, 40 × 33 = +50%); tylny rząd z nią (−8,7 → −19,7), korytarz
+# 20,3 st. Pancerz przeszedł na zachodni koniec przedniego rzędu, twarzą w głąb sali: NPC 11 st przed graczem stoi
+# w środku sali (z −6), z dala od drogi z przedsionka; Zręczność przeszła na jego dawne miejsce (−27).
+H_SALI = (17.4, 14.4)           # wysokość ściany tylnej i belki frontu (dach szklany opada ku frontowi)
 T_SALI = 1.2
 WEJSCIE_SALI = (-22.5, -11.0)   # przedsionek: otwór w przednim boku sali od placyku (x), pod belką
-OKNO_PANCERZA = (-30.0, -24.0, 3.0, 10.8)    # okno przed stanowiskiem Pancerza: x od … do, parapet i nadproże (y)
+OKNO_PANCERZA = (-30.0, -24.0, 3.0, 10.8)    # okno w przednim boku (do 27.11 przed Pancerzem, od 28.11 przed Zręcznością)
 # rzędy: środek mat (z) i korytarz między krawędziami mat (mata z rantem 4,4 × 4,4)
-RZAD_TYL, RZAD_PRZOD = -8.7, 5.0
+RZAD_TYL, RZAD_PRZOD = -19.7, 5.0
 MATA_POL = 2.2
 PRZEJSCIE = (RZAD_TYL + MATA_POL, RZAD_PRZOD - MATA_POL)      # −6,5 … 2,8 → 9,3 st
 # stanowiska treningu AFK: (id z TreningAFKDane, x, z, obrót względem budynku w stopniach, zejście). Obrót: 0 = twarzą do
@@ -70,11 +74,12 @@ PRZEJSCIE = (RZAD_TYL + MATA_POL, RZAD_PRZOD - MATA_POL)      # −6,5 … 2,8 �
 # zakończeniu, w układzie stanowiska (x, z; gracz patrzy w −Z, +X po jego prawej) — zawsze w korytarz.
 STANOWISKA = (("Sila", -27.0, RZAD_TYL, 0, (0.0, 3.4)), ("Inteligencja", -36.0, RZAD_TYL, 0, (0.0, 3.4)),
               ("Szczescie", -45.0, RZAD_TYL, 90, (-3.4, 0.0)),
-              ("Pancerz", -27.0, RZAD_PRZOD, 180, (0.0, 3.4)), ("Kondycja", -36.0, RZAD_PRZOD, 90, (3.4, 0.0)),
-              ("Zrecznosc", -45.0, RZAD_PRZOD, 90, (3.4, 0.0)))
+              ("Zrecznosc", -27.0, RZAD_PRZOD, 90, (3.4, 0.0)), ("Kondycja", -36.0, RZAD_PRZOD, 90, (3.4, 0.0)),
+              ("Pancerz", -45.0, RZAD_PRZOD, 0, (0.0, -3.4)))
 # obwiednie rekwizytów z kolizją w układzie stanowiska (x0, x1, z0, z1) bez maty — przepisane z REKWIZYTY w
 # src/server/TreningAFK.server.luau (27.11.2026); test pilnuje, żeby nic nie wystawało za matę w stronę korytarza
-# i nie wchodziło w ściany ani w sąsiednie stanowiska. Pancerz: NPC (bez kolizji) stoi 11 st przed graczem, za oknem.
+# i nie wchodziło w ściany ani w sąsiednie stanowiska. Pancerz: NPC (bez kolizji) stoi 11 st przed graczem — od 28.11.2026
+# w sali, w korytarzu (wcześniej na placyku za oknem).
 REKWIZYTY = {
     "Sila": (2.6, 4.2, -2.8, 1.6),
     "Kondycja": (-2.075, 2.075, -3.05, 3.05),
@@ -228,17 +233,28 @@ def _sala(s):
     # okna: przedni bok nad Zręcznością (od strony poza polem gry) i zachodnia ściana na osi korytarza; od środka poświata.
     # Nad tylnym rzędem tylko poświata od środka (tylna ściana patrzy na kulisy — okno z zewnątrz byłoby niewidoczne)
     for x, k, okiennica in OKNA_FRONTU:
-        zestaw.okno(s, (x, 7.5, z1), 3.0, 4.0, przechyl=k, swiatlo="neon_okno", ry=0, okiennica=okiennica,
-                    strona_okiennicy=1)
+        styl.okno(s, (x, 7.5, z1), 3.0, 3.6, skrzynka=True)
     zw, kw, okw = OKNA_ZACHOD
-    zestaw.okno(s, (x0, 7.5, zw), 3.0, 4.0, przechyl=kw, swiatlo="neon_okno", ry=-90, okiennica=okw, strona_okiennicy=1)
+    with s.uklad(pos=(x0, 0, zw), obrot=(0, -90, 0)):
+        styl.okno(s, (0, 7.5, 0), 3.0, 3.6, skrzynka=True, okiennice=styl.OKIENNICE)
+    # 28.11.2026: nad tylnym rzędem okna od środka z ramą i krzyżem (dotąd same świecące płytki na ścianie)
+    for id_, x, z, _, _ in STANOWISKA:
+        if z < 0:
+            styl.okno(s, (x, 9.6, z0 + T), 2.6, 3.0)
+    # 28.11.2026: dywan wzdłuż korytarza (bez kolizji) i półki nad tylnym rzędem (wysoko, bez kolizji)
+    styl.dywan(s, ((x0 + x1) / 2.0 - 2.0, Y_PODLOGI, LAMPY_SALI[0]), x1 - x0 - 10.0, 6.0, kolor=DACH)
+    for x in (-31.5, -40.5):
+        styl.polka_scienna(s, (x, 11.2, z0 + T), 4.0, k=int(-x))
+    styl.beczki(s, (x0 + T + 1.4, Y_PODLOGI, z0 + T + 1.4))
     with s.cechy(kolizja=False, cien=False):
-        for x, _, _ in OKNA_FRONTU:
-            s.blok("Okno od środka", (x, 7.5, z1 - T - 0.1), (2.6, 3.6, 0.2), "neon_okno", "Neon")
-        s.blok("Okno od środka", (x0 + T + 0.1, 7.5, zw), (0.2, 3.6, 2.6), "neon_okno", "Neon")
-        for id_, x, z, _, _ in STANOWISKA:
-            if z < 0:
-                s.blok("Okno od środka", (x, 9.6, z0 + T + 0.1), (2.6, 3.0, 0.2), "neon_okno", "Neon")
+        pass
+    # etap 2 (28.11.2026): okna od środka z ramą i krzyżem zamiast świecących płytek
+    for x, _, _ in OKNA_FRONTU:
+        with s.uklad(pos=(x, 0, z1 - T), obrot=(0, 180, 0)):
+            styl.okno(s, (0, 7.5, 0), 3.0, 3.6)
+    with s.uklad(pos=(x0 + T, 0, zw), obrot=(0, 90, 0)):
+        styl.okno(s, (0, 7.5, 0), 3.0, 3.6)
+
     # koniec korytarza: wielka hantla na zachodniej ścianie nad oknem (widać ją z przedsionka)
     with s.uklad(pos=(x0 + T + 1.7, 12.0, zw), obrot=(0, 90, -8), skala=0.7), s.cechy(kolizja=False):
         _hantla(s)

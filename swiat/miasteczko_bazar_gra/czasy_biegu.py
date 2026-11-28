@@ -89,10 +89,13 @@ def punkty_przy_scianach(D):
     # stoi (na południe od przedniego boku sali); inaczej marsz na zachód szedłby w głąb sali
     w_polu = xs >= g["pole_gry_x"][0]
     od_z = g.get("sala_poza_polem", {}).get("zachodnia_sciana_od_z", g["pole_gry_z"][0]) + 3.0
+    # 28.11.2026: sala urosła też w tył (za północny brzeg pola) — „północ” tylko tam, gdzie stoi północna niewidzialna
+    # ściana (na wschód od wschodniego boku sali); inaczej marsz na północ wchodził przedsionkiem w głąb sali
+    od_x = g.get("sala_poza_polem", {}).get("polnocna_sciana_od_x", g["pole_gry_x"][0]) + 3.0
     wynik = {}
     for nazwa, do_sciany, maska in (("zachod", xs - g["pole_gry_x"][0], w_polu & (zs >= od_z)),
                                     ("wschod", g["pole_gry_x"][1] - xs, w_polu),
-                                    ("polnoc", zs - g["pole_gry_z"][0], w_polu),
+                                    ("polnoc", zs - g["pole_gry_z"][0], w_polu & (xs >= od_x)),
                                     ("poludnie", g["pole_gry_z"][1] - zs, w_polu)):
         i = int(np.argmin(np.where(maska, do_sciany, np.inf)))
         wynik[nazwa] = [round(float(xs[i] + X0), 2), st[1], round(float(zs[i] + Z0), 2)]

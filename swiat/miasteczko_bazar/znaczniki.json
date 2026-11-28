@@ -37,19 +37,19 @@
    "typ": "sklep",
    "id": "karczma",
    "swiat": [
-    957.517,
+    957.483,
     0.5,
-    -725.557
+    -732.085
    ],
    "stoisko": [
-    957.517,
+    957.483,
     0.5,
-    -725.557
+    -732.085
    ],
    "podpowiedz": [
-    957.726,
+    957.065,
     5.1,
-    -731.553
+    -738.071
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/Karczma/_Interakcja",
    "czesc_stoiska": "Punkt E karczma",
@@ -60,43 +60,43 @@
    "postac": "barman",
    "model": "Workspace/MiasteczkoBazar/Karczma/Barman",
    "kier": [
-    -0.0349,
+    0.0698,
     0.0,
-    0.9994
+    0.9976
    ],
    "bazar": [
-    -36.483,
+    -36.517,
     0.5,
-    -25.557
+    -32.085
    ],
    "stoisko_bazar": [
-    -36.483,
+    -36.517,
     0.5,
-    -25.557
+    -32.085
    ],
    "podpowiedz_bazar": [
-    -36.274,
+    -36.935,
     5.1,
-    -31.553
+    -38.071
    ]
   },
   {
    "typ": "sklep",
    "id": "mistrz_gier",
    "swiat": [
-    967.927,
+    968.125,
     0.5,
-    -722.792
+    -730.423
    ],
    "stoisko": [
-    967.927,
+    968.125,
     0.5,
-    -722.792
+    -730.423
    ],
    "podpowiedz": [
-    968.192,
+    967.595,
     4.9,
-    -730.387
+    -738.005
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/Karczma/_Interakcja",
    "czesc_stoiska": "Punkt E mistrz_gier",
@@ -107,43 +107,43 @@
    "postac": "mistrz_gier",
    "model": "Workspace/MiasteczkoBazar/Karczma/MistrzGier",
    "kier": [
-    -0.0349,
+    0.0698,
     0.0,
-    0.9994
+    0.9976
    ],
    "bazar": [
-    -26.073,
+    -25.875,
     0.5,
-    -22.792
+    -30.423
    ],
    "stoisko_bazar": [
-    -26.073,
+    -25.875,
     0.5,
-    -22.792
+    -30.423
    ],
    "podpowiedz_bazar": [
-    -25.808,
+    -26.405,
     4.9,
-    -30.387
+    -38.005
    ]
   },
   {
    "typ": "sklep",
    "id": "sklep_magiczny",
    "swiat": [
-    1022.301,
+    1022.303,
     0.5,
-    -724.035
+    -731.052
    ],
    "stoisko": [
-    1022.301,
+    1022.303,
     0.5,
-    -724.035
+    -731.052
    ],
    "podpowiedz": [
-    1022.72,
+    1022.93,
     5.1,
-    -730.02
+    -737.019
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/SklepMagiczny/_Interakcja",
    "czesc_stoiska": "Punkt E sklep_magiczny",
@@ -154,24 +154,24 @@
    "postac": "mag",
    "model": "Workspace/MiasteczkoBazar/SklepMagiczny/Mag",
    "kier": [
-    -0.0698,
+    -0.1045,
     0.0,
-    0.9976
+    0.9945
    ],
    "bazar": [
-    28.301,
+    28.303,
     0.5,
-    -24.035
+    -31.052
    ],
    "stoisko_bazar": [
-    28.301,
+    28.303,
     0.5,
-    -24.035
+    -31.052
    ],
    "podpowiedz_bazar": [
-    28.72,
+    28.93,
     5.1,
-    -30.02
+    -37.019
    ]
   },
   {
@@ -180,17 +180,17 @@
    "swiat": [
     1044.899,
     0.5,
-    -724.026
+    -730.974
    ],
    "stoisko": [
     1044.899,
     0.5,
-    -724.026
+    -730.974
    ],
    "podpowiedz": [
-    1044.585,
+    1045.213,
     5.1,
-    -730.018
+    -736.966
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/Zbrojownia/_Interakcja",
    "czesc_stoiska": "Punkt E zbrojownia",
@@ -201,24 +201,24 @@
    "postac": "zbrojmistrz",
    "model": "Workspace/MiasteczkoBazar/Zbrojownia/Zbrojmistrz",
    "kier": [
-    0.0523,
+    -0.0523,
     0.0,
     0.9986
    ],
    "bazar": [
     50.899,
     0.5,
-    -24.026
+    -30.974
    ],
    "stoisko_bazar": [
     50.899,
     0.5,
-    -24.026
+    -30.974
    ],
    "podpowiedz_bazar": [
-    50.585,
+    51.213,
     5.1,
-    -30.018
+    -36.966
    ]
   }
  ],
@@ -228,17 +228,17 @@
   "swiat": [
    938.013,
    0.5,
-   -725.734
+   -732.734
   ],
   "stoisko": [
    938.013,
    0.5,
-   -725.734
+   -732.734
   ],
   "podpowiedz": [
    942.323,
    5.1,
-   -729.465
+   -736.465
   ],
   "grupa_zaczepu": "Workspace/MiasteczkoBazar/TrainingCenter/_Interakcja",
   "czesc_stoiska": "Punkt E training_center",
@@ -264,17 +264,17 @@
   "bazar": [
    -55.987,
    0.5,
-   -25.734
+   -32.734
   ],
   "stoisko_bazar": [
    -55.987,
    0.5,
-   -25.734
+   -32.734
   ],
   "podpowiedz_bazar": [
    -51.677,
    5.1,
-   -29.465
+   -36.465
   ]
  },
  "zagroda": {
@@ -282,19 +282,19 @@
    "typ": "zagroda",
    "id": "zagroda_petow",
    "swiat": [
-    954.632,
+    956.361,
     0.3,
-    -692.153
+    -685.834
    ],
    "stoisko": [
-    954.632,
+    956.361,
     0.3,
-    -692.153
+    -685.834
    ],
    "podpowiedz": [
-    954.172,
+    955.483,
     4.9,
-    -688.134
+    -681.886
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/ZagrodaPetow/_Interakcja",
    "czesc_stoiska": "Punkt E zagroda_petow",
@@ -305,24 +305,24 @@
    "postac": "opiekunka",
    "model": "Workspace/MiasteczkoBazar/ZagrodaPetow/Opiekunka",
    "kier": [
-    -0.0349,
+    0.0698,
     0.0,
-    -0.9994
+    -0.9976
    ],
    "bazar": [
-    -39.368,
+    -37.639,
     0.3,
-    7.847
+    14.166
    ],
    "stoisko_bazar": [
-    -39.368,
+    -37.639,
     0.3,
-    7.847
+    14.166
    ],
    "podpowiedz_bazar": [
-    -39.828,
+    -38.517,
     4.9,
-    11.866
+    18.114
    ]
   },
   "miejsca_petow": [
@@ -330,120 +330,120 @@
     "typ": "miejsce_peta",
     "id": "zagroda_miejsce_1",
     "swiat": [
-     969.835,
+     970.301,
      0.5,
-     -680.876
+     -673.031
     ],
     "opis": "miejsce na odstawionego peta (Zagroda petów)",
     "bazar": [
-     -24.165,
+     -23.699,
      0.5,
-     19.124
+     26.969
     ]
    },
    {
     "typ": "miejsce_peta",
     "id": "zagroda_miejsce_2",
     "swiat": [
-     953.844,
+     954.34,
      0.5,
-     -680.318
+     -674.147
     ],
     "opis": "miejsce na odstawionego peta (Zagroda petów)",
     "bazar": [
-     -40.156,
+     -39.66,
      0.5,
-     19.682
+     25.853
     ]
    },
    {
     "typ": "miejsce_peta",
     "id": "zagroda_miejsce_3",
     "swiat": [
-     970.016,
+     969.939,
      0.5,
-     -675.68
+     -667.843
     ],
     "opis": "miejsce na odstawionego peta (Zagroda petów)",
     "bazar": [
-     -23.984,
+     -24.061,
      0.5,
-     24.32
+     32.157
     ]
    },
    {
     "typ": "miejsce_peta",
     "id": "zagroda_miejsce_4",
     "swiat": [
-     954.026,
+     953.978,
      0.5,
-     -675.121
+     -668.96
     ],
     "opis": "miejsce na odstawionego peta (Zagroda petów)",
     "bazar": [
-     -39.974,
+     -40.022,
      0.5,
-     24.879
+     31.04
     ]
    },
    {
     "typ": "miejsce_peta",
     "id": "zagroda_miejsce_5",
     "swiat": [
-     970.198,
+     969.576,
      0.5,
-     -670.483
+     -662.656
     ],
     "opis": "miejsce na odstawionego peta (Zagroda petów)",
     "bazar": [
-     -23.802,
+     -24.424,
      0.5,
-     29.517
+     37.344
     ]
    },
    {
     "typ": "miejsce_peta",
     "id": "zagroda_miejsce_6",
     "swiat": [
-     954.207,
+     953.615,
      0.5,
-     -669.924
+     -663.772
     ],
     "opis": "miejsce na odstawionego peta (Zagroda petów)",
     "bazar": [
-     -39.793,
+     -40.385,
      0.5,
-     30.076
+     36.228
     ]
    },
    {
     "typ": "miejsce_peta",
     "id": "zagroda_miejsce_7",
     "swiat": [
-     965.593,
+     965.001,
      0.5,
-     -670.522
+     -663.176
     ],
     "opis": "miejsce na odstawionego peta (Zagroda petów)",
     "bazar": [
-     -28.407,
+     -28.999,
      0.5,
-     29.478
+     36.824
     ]
    },
    {
     "typ": "miejsce_peta",
     "id": "zagroda_miejsce_8",
     "swiat": [
-     958.798,
+     958.218,
      0.5,
-     -670.285
+     -663.651
     ],
     "opis": "miejsce na odstawionego peta (Zagroda petów)",
     "bazar": [
-     -35.202,
+     -35.782,
      0.5,
-     29.715
+     36.349
     ]
    }
   ]
@@ -455,17 +455,17 @@
    "swiat": [
     994.0,
     0.5,
-    -720.5
+    -727.5
    ],
    "stoisko": [
     994.0,
     0.5,
-    -720.5
+    -727.5
    ],
    "podpowiedz": [
     994.0,
     5.1,
-    -726.0
+    -733.0
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/PortalKrain/_Interakcja",
    "czesc_stoiska": "Punkt E portal_krain",
@@ -480,17 +480,17 @@
    "bazar": [
     0.0,
     0.5,
-    -20.5
+    -27.5
    ],
    "stoisko_bazar": [
     0.0,
     0.5,
-    -20.5
+    -27.5
    ],
    "podpowiedz_bazar": [
     0.0,
     5.1,
-    -26.0
+    -33.0
    ]
   },
   {
@@ -499,7 +499,7 @@
    "swiat": [
     994.0,
     8.9,
-    -728.8
+    -735.8
    ],
    "kier": [
     0.0,
@@ -511,7 +511,7 @@
    "bazar": [
     0.0,
     8.9,
-    -28.8
+    -35.8
    ]
   }
  ],
@@ -521,17 +521,17 @@
   "swiat": [
    994.0,
    0.27,
-   -686.0
+   -679.0
   ],
   "stoisko": [
    994.0,
    0.27,
-   -686.0
+   -679.0
   ],
   "podpowiedz": [
    994.0,
    4.87,
-   -685.0
+   -678.0
   ],
   "grupa_zaczepu": "Workspace/MiasteczkoBazar/BramaTwierdzy/_Interakcja",
   "czesc_stoiska": "Punkt interakcji",
@@ -544,17 +544,17 @@
   "bazar": [
    0.0,
    0.27,
-   14.0
+   21.0
   ],
   "stoisko_bazar": [
    0.0,
    0.27,
-   14.0
+   21.0
   ],
   "podpowiedz_bazar": [
    0.0,
    4.87,
-   15.0
+   22.0
   ]
  },
  "lochy": {
@@ -562,58 +562,58 @@
    "typ": "lochy",
    "id": "brama_lochow",
    "swiat": [
-    1038.5,
+    1037.523,
     0.27,
-    -690.0
+    -682.966
    ],
    "stoisko": [
-    1038.5,
+    1037.523,
     0.27,
-    -690.0
+    -682.966
    ],
    "podpowiedz": [
-    1038.5,
+    1037.593,
     4.87,
-    -689.0
+    -681.968
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/BramaLochow/_Interakcja",
    "czesc_stoiska": "Punkt interakcji",
    "nazwa": "Wrota lochów z kłódką → hala portali do dungeonów (D-042)",
    "kier": [
+    -0.0698,
     0.0,
-    0.0,
-    -1.0
+    -0.9976
    ],
    "bazar": [
-    44.5,
+    43.523,
     0.27,
-    10.0
+    17.034
    ],
    "stoisko_bazar": [
-    44.5,
+    43.523,
     0.27,
-    10.0
+    17.034
    ],
    "podpowiedz_bazar": [
-    44.5,
+    43.593,
     4.87,
-    11.0
+    18.032
    ]
   },
   "blokada": {
    "typ": "blokada",
    "id": "lochy_klodka",
    "swiat": [
-    1038.5,
+    1037.949,
     6.87,
-    -683.9
+    -676.881
    ],
    "grupa": "Workspace/MiasteczkoBazar/BramaLochow/Blokada",
    "opis": "kłódka i łańcuchy (D-042): widoczne osobno dla każdego gracza, znikają po odblokowaniu",
    "bazar": [
-    44.5,
+    43.949,
     6.87,
-    16.1
+    23.119
    ]
   }
  },
@@ -624,7 +624,7 @@
    "swiat": [
     979.518,
     5.9,
-    -718.158
+    -725.158
    ],
    "normalna": [
     0.1392,
@@ -639,7 +639,7 @@
    "bazar": [
     -14.482,
     5.9,
-    -18.158
+    -25.158
    ]
   },
   {
@@ -648,17 +648,17 @@
    "swiat": [
     980.096,
     0.5,
-    -714.049
+    -721.049
    ],
    "stoisko": [
     980.096,
     0.5,
-    -714.049
+    -721.049
    ],
    "podpowiedz": [
     979.539,
     4.3,
-    -718.01
+    -725.01
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/Tablica/_Interakcja",
    "czesc_stoiska": "Punkt E tablica",
@@ -673,17 +673,17 @@
    "bazar": [
     -13.904,
     0.5,
-    -14.049
+    -21.049
    ],
    "stoisko_bazar": [
     -13.904,
     0.5,
-    -14.049
+    -21.049
    ],
    "podpowiedz_bazar": [
     -14.461,
     4.3,
-    -18.01
+    -25.01
    ]
   }
  ],
@@ -761,7 +761,7 @@
    "swiat": [
     937.022,
     0.3,
-    -714.066
+    -721.066
    ],
    "kier": [
     0.0523,
@@ -775,65 +775,65 @@
    "bazar": [
     -56.978,
     0.3,
-    -14.066
+    -21.066
    ]
   },
   {
    "typ": "wejscie",
    "id": "wejscie_Karczma",
    "swiat": [
-    960.117,
+    961.271,
     0.3,
-    -714.059
+    -720.922
    ],
    "kier": [
-    -0.0349,
+    0.0698,
     0.0,
-    0.9994
+    0.9976
    ],
    "szer": 14.8,
    "wys": 12.7,
    "budynek": "Karczma",
    "opis": "światło wejścia (szerokość × wysokość nad posadzką) — jedno wejście do budynku",
    "bazar": [
-    -33.883,
+    -32.729,
     0.3,
-    -14.059
+    -20.922
    ]
   },
   {
    "typ": "wejscie",
    "id": "wejscie_SklepMagiczny",
    "swiat": [
-    1021.604,
+    1021.257,
     0.3,
-    -714.059
+    -721.107
    ],
    "kier": [
-    -0.0698,
+    -0.1045,
     0.0,
-    0.9976
+    0.9945
    ],
    "szer": 11.8,
    "wys": 12.3,
    "budynek": "SklepMagiczny",
    "opis": "światło wejścia (szerokość × wysokość nad posadzką) — jedno wejście do budynku",
    "bazar": [
-    27.604,
+    27.257,
     0.3,
-    -14.059
+    -21.107
    ]
   },
   {
    "typ": "wejscie",
    "id": "wejscie_Zbrojownia",
    "swiat": [
-    1045.423,
+    1044.376,
     0.3,
-    -714.04
+    -720.988
    ],
    "kier": [
-    0.0523,
+    -0.0523,
     0.0,
     0.9986
    ],
@@ -842,9 +842,9 @@
    "budynek": "Zbrojownia",
    "opis": "światło wejścia (szerokość × wysokość nad posadzką) — jedno wejście do budynku",
    "bazar": [
-    51.423,
+    50.376,
     0.3,
-    -14.04
+    -20.988
    ]
   },
   {
@@ -853,7 +853,7 @@
    "swiat": [
     994.0,
     0.27,
-    -678.0
+    -671.0
    ],
    "kier": [
     0.0,
@@ -867,30 +867,30 @@
    "bazar": [
     0.0,
     0.27,
-    22.0
+    29.0
    ]
   },
   {
    "typ": "wejscie",
    "id": "wejscie_BramaLochow",
    "swiat": [
-    1038.5,
+    1038.081,
     0.27,
-    -682.0
+    -674.985
    ],
    "kier": [
+    -0.0698,
     0.0,
-    0.0,
-    -1.0
+    -0.9976
    ],
    "szer": 12.0,
    "wys": 14.0,
    "budynek": "BramaLochow",
    "opis": "przejście bramy (karta budynku w swiat/krzywe_miasteczko/PROJEKT.md)",
    "bazar": [
-    44.5,
+    44.081,
     0.27,
-    18.0
+    25.015
    ]
   }
  ],
@@ -940,27 +940,27 @@
  ],
  "czesci_na_budynek": {
   "Teren": 2,
-  "TrainingCenter": 259,
-  "Karczma": 318,
-  "PortalKrain": 54,
+  "TrainingCenter": 440,
+  "Karczma": 489,
+  "PortalKrain": 77,
   "Tablica": 41,
-  "SklepMagiczny": 237,
-  "Zbrojownia": 212,
+  "SklepMagiczny": 328,
+  "Zbrojownia": 352,
   "ZagrodaPetow": 121,
-  "BramaTwierdzy": 229,
-  "BramaLochow": 271,
-  "StudniaPomnik": 77,
+  "BramaTwierdzy": 98,
+  "BramaLochow": 112,
+  "StudniaPomnik": 35,
   "BramaLesna": 39,
-  "Domy": 130,
-  "Kulisy/Domy": 1149,
-  "Stragany": 75,
-  "Mury": 80,
-  "Rekwizyty": 290,
-  "Kulisy i tło": 266,
+  "Domy": 211,
+  "Kulisy/Domy": 1929,
+  "Stragany": 87,
+  "Mury": 86,
+  "Rekwizyty": 308,
+  "Kulisy i tło": 308,
   "Niewidzialne": 4,
-  "Uliczka (bruk)": 284,
+  "Uliczka (bruk)": 399,
   "Start": 7,
-  "Uliczka (kody)": 57
+  "Uliczka (kody)": 65
  },
  "wszystkie": [
   {
@@ -969,7 +969,7 @@
    "swiat": [
     937.022,
     0.3,
-    -714.066
+    -721.066
    ],
    "kier": [
     0.0523,
@@ -983,7 +983,7 @@
    "bazar": [
     -56.978,
     0.3,
-    -14.066
+    -21.066
    ]
   },
   {
@@ -992,17 +992,17 @@
    "swiat": [
     938.013,
     0.5,
-    -725.734
+    -732.734
    ],
    "stoisko": [
     938.013,
     0.5,
-    -725.734
+    -732.734
    ],
    "podpowiedz": [
     942.323,
     5.1,
-    -729.465
+    -736.465
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/TrainingCenter/_Interakcja",
    "czesc_stoiska": "Punkt E training_center",
@@ -1028,59 +1028,59 @@
    "bazar": [
     -55.987,
     0.5,
-    -25.734
+    -32.734
    ],
    "stoisko_bazar": [
     -55.987,
     0.5,
-    -25.734
+    -32.734
    ],
    "podpowiedz_bazar": [
     -51.677,
     5.1,
-    -29.465
+    -36.465
    ]
   },
   {
    "typ": "wejscie",
    "id": "wejscie_Karczma",
    "swiat": [
-    960.117,
+    961.271,
     0.3,
-    -714.059
+    -720.922
    ],
    "kier": [
-    -0.0349,
+    0.0698,
     0.0,
-    0.9994
+    0.9976
    ],
    "szer": 14.8,
    "wys": 12.7,
    "budynek": "Karczma",
    "opis": "światło wejścia (szerokość × wysokość nad posadzką) — jedno wejście do budynku",
    "bazar": [
-    -33.883,
+    -32.729,
     0.3,
-    -14.059
+    -20.922
    ]
   },
   {
    "typ": "sklep",
    "id": "karczma",
    "swiat": [
-    957.517,
+    957.483,
     0.5,
-    -725.557
+    -732.085
    ],
    "stoisko": [
-    957.517,
+    957.483,
     0.5,
-    -725.557
+    -732.085
    ],
    "podpowiedz": [
-    957.726,
+    957.065,
     5.1,
-    -731.553
+    -738.071
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/Karczma/_Interakcja",
    "czesc_stoiska": "Punkt E karczma",
@@ -1091,43 +1091,43 @@
    "postac": "barman",
    "model": "Workspace/MiasteczkoBazar/Karczma/Barman",
    "kier": [
-    -0.0349,
+    0.0698,
     0.0,
-    0.9994
+    0.9976
    ],
    "bazar": [
-    -36.483,
+    -36.517,
     0.5,
-    -25.557
+    -32.085
    ],
    "stoisko_bazar": [
-    -36.483,
+    -36.517,
     0.5,
-    -25.557
+    -32.085
    ],
    "podpowiedz_bazar": [
-    -36.274,
+    -36.935,
     5.1,
-    -31.553
+    -38.071
    ]
   },
   {
    "typ": "sklep",
    "id": "mistrz_gier",
    "swiat": [
-    967.927,
+    968.125,
     0.5,
-    -722.792
+    -730.423
    ],
    "stoisko": [
-    967.927,
+    968.125,
     0.5,
-    -722.792
+    -730.423
    ],
    "podpowiedz": [
-    968.192,
+    967.595,
     4.9,
-    -730.387
+    -738.005
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/Karczma/_Interakcja",
    "czesc_stoiska": "Punkt E mistrz_gier",
@@ -1138,24 +1138,24 @@
    "postac": "mistrz_gier",
    "model": "Workspace/MiasteczkoBazar/Karczma/MistrzGier",
    "kier": [
-    -0.0349,
+    0.0698,
     0.0,
-    0.9994
+    0.9976
    ],
    "bazar": [
-    -26.073,
+    -25.875,
     0.5,
-    -22.792
+    -30.423
    ],
    "stoisko_bazar": [
-    -26.073,
+    -25.875,
     0.5,
-    -22.792
+    -30.423
    ],
    "podpowiedz_bazar": [
-    -25.808,
+    -26.405,
     4.9,
-    -30.387
+    -38.005
    ]
   },
   {
@@ -1164,17 +1164,17 @@
    "swiat": [
     994.0,
     0.5,
-    -720.5
+    -727.5
    ],
    "stoisko": [
     994.0,
     0.5,
-    -720.5
+    -727.5
    ],
    "podpowiedz": [
     994.0,
     5.1,
-    -726.0
+    -733.0
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/PortalKrain/_Interakcja",
    "czesc_stoiska": "Punkt E portal_krain",
@@ -1189,17 +1189,17 @@
    "bazar": [
     0.0,
     0.5,
-    -20.5
+    -27.5
    ],
    "stoisko_bazar": [
     0.0,
     0.5,
-    -20.5
+    -27.5
    ],
    "podpowiedz_bazar": [
     0.0,
     5.1,
-    -26.0
+    -33.0
    ]
   },
   {
@@ -1208,7 +1208,7 @@
    "swiat": [
     994.0,
     8.9,
-    -728.8
+    -735.8
    ],
    "kier": [
     0.0,
@@ -1220,7 +1220,7 @@
    "bazar": [
     0.0,
     8.9,
-    -28.8
+    -35.8
    ]
   },
   {
@@ -1229,7 +1229,7 @@
    "swiat": [
     979.518,
     5.9,
-    -718.158
+    -725.158
    ],
    "normalna": [
     0.1392,
@@ -1244,7 +1244,7 @@
    "bazar": [
     -14.482,
     5.9,
-    -18.158
+    -25.158
    ]
   },
   {
@@ -1253,17 +1253,17 @@
    "swiat": [
     980.096,
     0.5,
-    -714.049
+    -721.049
    ],
    "stoisko": [
     980.096,
     0.5,
-    -714.049
+    -721.049
    ],
    "podpowiedz": [
     979.539,
     4.3,
-    -718.01
+    -725.01
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/Tablica/_Interakcja",
    "czesc_stoiska": "Punkt E tablica",
@@ -1278,59 +1278,59 @@
    "bazar": [
     -13.904,
     0.5,
-    -14.049
+    -21.049
    ],
    "stoisko_bazar": [
     -13.904,
     0.5,
-    -14.049
+    -21.049
    ],
    "podpowiedz_bazar": [
     -14.461,
     4.3,
-    -18.01
+    -25.01
    ]
   },
   {
    "typ": "wejscie",
    "id": "wejscie_SklepMagiczny",
    "swiat": [
-    1021.604,
+    1021.257,
     0.3,
-    -714.059
+    -721.107
    ],
    "kier": [
-    -0.0698,
+    -0.1045,
     0.0,
-    0.9976
+    0.9945
    ],
    "szer": 11.8,
    "wys": 12.3,
    "budynek": "SklepMagiczny",
    "opis": "światło wejścia (szerokość × wysokość nad posadzką) — jedno wejście do budynku",
    "bazar": [
-    27.604,
+    27.257,
     0.3,
-    -14.059
+    -21.107
    ]
   },
   {
    "typ": "sklep",
    "id": "sklep_magiczny",
    "swiat": [
-    1022.301,
+    1022.303,
     0.5,
-    -724.035
+    -731.052
    ],
    "stoisko": [
-    1022.301,
+    1022.303,
     0.5,
-    -724.035
+    -731.052
    ],
    "podpowiedz": [
-    1022.72,
+    1022.93,
     5.1,
-    -730.02
+    -737.019
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/SklepMagiczny/_Interakcja",
    "czesc_stoiska": "Punkt E sklep_magiczny",
@@ -1341,36 +1341,36 @@
    "postac": "mag",
    "model": "Workspace/MiasteczkoBazar/SklepMagiczny/Mag",
    "kier": [
-    -0.0698,
+    -0.1045,
     0.0,
-    0.9976
+    0.9945
    ],
    "bazar": [
-    28.301,
+    28.303,
     0.5,
-    -24.035
+    -31.052
    ],
    "stoisko_bazar": [
-    28.301,
+    28.303,
     0.5,
-    -24.035
+    -31.052
    ],
    "podpowiedz_bazar": [
-    28.72,
+    28.93,
     5.1,
-    -30.02
+    -37.019
    ]
   },
   {
    "typ": "wejscie",
    "id": "wejscie_Zbrojownia",
    "swiat": [
-    1045.423,
+    1044.376,
     0.3,
-    -714.04
+    -720.988
    ],
    "kier": [
-    0.0523,
+    -0.0523,
     0.0,
     0.9986
    ],
@@ -1379,9 +1379,9 @@
    "budynek": "Zbrojownia",
    "opis": "światło wejścia (szerokość × wysokość nad posadzką) — jedno wejście do budynku",
    "bazar": [
-    51.423,
+    50.376,
     0.3,
-    -14.04
+    -20.988
    ]
   },
   {
@@ -1390,17 +1390,17 @@
    "swiat": [
     1044.899,
     0.5,
-    -724.026
+    -730.974
    ],
    "stoisko": [
     1044.899,
     0.5,
-    -724.026
+    -730.974
    ],
    "podpowiedz": [
-    1044.585,
+    1045.213,
     5.1,
-    -730.018
+    -736.966
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/Zbrojownia/_Interakcja",
    "czesc_stoiska": "Punkt E zbrojownia",
@@ -1411,43 +1411,43 @@
    "postac": "zbrojmistrz",
    "model": "Workspace/MiasteczkoBazar/Zbrojownia/Zbrojmistrz",
    "kier": [
-    0.0523,
+    -0.0523,
     0.0,
     0.9986
    ],
    "bazar": [
     50.899,
     0.5,
-    -24.026
+    -30.974
    ],
    "stoisko_bazar": [
     50.899,
     0.5,
-    -24.026
+    -30.974
    ],
    "podpowiedz_bazar": [
-    50.585,
+    51.213,
     5.1,
-    -30.018
+    -36.966
    ]
   },
   {
    "typ": "zagroda",
    "id": "zagroda_petow",
    "swiat": [
-    954.632,
+    956.361,
     0.3,
-    -692.153
+    -685.834
    ],
    "stoisko": [
-    954.632,
+    956.361,
     0.3,
-    -692.153
+    -685.834
    ],
    "podpowiedz": [
-    954.172,
+    955.483,
     4.9,
-    -688.134
+    -681.886
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/ZagrodaPetow/_Interakcja",
    "czesc_stoiska": "Punkt E zagroda_petow",
@@ -1458,144 +1458,144 @@
    "postac": "opiekunka",
    "model": "Workspace/MiasteczkoBazar/ZagrodaPetow/Opiekunka",
    "kier": [
-    -0.0349,
+    0.0698,
     0.0,
-    -0.9994
+    -0.9976
    ],
    "bazar": [
-    -39.368,
+    -37.639,
     0.3,
-    7.847
+    14.166
    ],
    "stoisko_bazar": [
-    -39.368,
+    -37.639,
     0.3,
-    7.847
+    14.166
    ],
    "podpowiedz_bazar": [
-    -39.828,
+    -38.517,
     4.9,
-    11.866
+    18.114
    ]
   },
   {
    "typ": "miejsce_peta",
    "id": "zagroda_miejsce_1",
    "swiat": [
-    969.835,
+    970.301,
     0.5,
-    -680.876
+    -673.031
    ],
    "opis": "miejsce na odstawionego peta (Zagroda petów)",
    "bazar": [
-    -24.165,
+    -23.699,
     0.5,
-    19.124
+    26.969
    ]
   },
   {
    "typ": "miejsce_peta",
    "id": "zagroda_miejsce_2",
    "swiat": [
-    953.844,
+    954.34,
     0.5,
-    -680.318
+    -674.147
    ],
    "opis": "miejsce na odstawionego peta (Zagroda petów)",
    "bazar": [
-    -40.156,
+    -39.66,
     0.5,
-    19.682
+    25.853
    ]
   },
   {
    "typ": "miejsce_peta",
    "id": "zagroda_miejsce_3",
    "swiat": [
-    970.016,
+    969.939,
     0.5,
-    -675.68
+    -667.843
    ],
    "opis": "miejsce na odstawionego peta (Zagroda petów)",
    "bazar": [
-    -23.984,
+    -24.061,
     0.5,
-    24.32
+    32.157
    ]
   },
   {
    "typ": "miejsce_peta",
    "id": "zagroda_miejsce_4",
    "swiat": [
-    954.026,
+    953.978,
     0.5,
-    -675.121
+    -668.96
    ],
    "opis": "miejsce na odstawionego peta (Zagroda petów)",
    "bazar": [
-    -39.974,
+    -40.022,
     0.5,
-    24.879
+    31.04
    ]
   },
   {
    "typ": "miejsce_peta",
    "id": "zagroda_miejsce_5",
    "swiat": [
-    970.198,
+    969.576,
     0.5,
-    -670.483
+    -662.656
    ],
    "opis": "miejsce na odstawionego peta (Zagroda petów)",
    "bazar": [
-    -23.802,
+    -24.424,
     0.5,
-    29.517
+    37.344
    ]
   },
   {
    "typ": "miejsce_peta",
    "id": "zagroda_miejsce_6",
    "swiat": [
-    954.207,
+    953.615,
     0.5,
-    -669.924
+    -663.772
    ],
    "opis": "miejsce na odstawionego peta (Zagroda petów)",
    "bazar": [
-    -39.793,
+    -40.385,
     0.5,
-    30.076
+    36.228
    ]
   },
   {
    "typ": "miejsce_peta",
    "id": "zagroda_miejsce_7",
    "swiat": [
-    965.593,
+    965.001,
     0.5,
-    -670.522
+    -663.176
    ],
    "opis": "miejsce na odstawionego peta (Zagroda petów)",
    "bazar": [
-    -28.407,
+    -28.999,
     0.5,
-    29.478
+    36.824
    ]
   },
   {
    "typ": "miejsce_peta",
    "id": "zagroda_miejsce_8",
    "swiat": [
-    958.798,
+    958.218,
     0.5,
-    -670.285
+    -663.651
    ],
    "opis": "miejsce na odstawionego peta (Zagroda petów)",
    "bazar": [
-    -35.202,
+    -35.782,
     0.5,
-    29.715
+    36.349
    ]
   },
   {
@@ -1604,17 +1604,17 @@
    "swiat": [
     994.0,
     0.27,
-    -686.0
+    -679.0
    ],
    "stoisko": [
     994.0,
     0.27,
-    -686.0
+    -679.0
    ],
    "podpowiedz": [
     994.0,
     4.87,
-    -685.0
+    -678.0
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/BramaTwierdzy/_Interakcja",
    "czesc_stoiska": "Punkt interakcji",
@@ -1627,17 +1627,17 @@
    "bazar": [
     0.0,
     0.27,
-    14.0
+    21.0
    ],
    "stoisko_bazar": [
     0.0,
     0.27,
-    14.0
+    21.0
    ],
    "podpowiedz_bazar": [
     0.0,
     4.87,
-    15.0
+    22.0
    ]
   },
   {
@@ -1646,7 +1646,7 @@
    "swiat": [
     994.0,
     0.27,
-    -678.0
+    -671.0
    ],
    "kier": [
     0.0,
@@ -1660,88 +1660,88 @@
    "bazar": [
     0.0,
     0.27,
-    22.0
+    29.0
    ]
   },
   {
    "typ": "lochy",
    "id": "brama_lochow",
    "swiat": [
-    1038.5,
+    1037.523,
     0.27,
-    -690.0
+    -682.966
    ],
    "stoisko": [
-    1038.5,
+    1037.523,
     0.27,
-    -690.0
+    -682.966
    ],
    "podpowiedz": [
-    1038.5,
+    1037.593,
     4.87,
-    -689.0
+    -681.968
    ],
    "grupa_zaczepu": "Workspace/MiasteczkoBazar/BramaLochow/_Interakcja",
    "czesc_stoiska": "Punkt interakcji",
    "nazwa": "Wrota lochów z kłódką → hala portali do dungeonów (D-042)",
    "kier": [
+    -0.0698,
     0.0,
-    0.0,
-    -1.0
+    -0.9976
    ],
    "bazar": [
-    44.5,
+    43.523,
     0.27,
-    10.0
+    17.034
    ],
    "stoisko_bazar": [
-    44.5,
+    43.523,
     0.27,
-    10.0
+    17.034
    ],
    "podpowiedz_bazar": [
-    44.5,
+    43.593,
     4.87,
-    11.0
+    18.032
    ]
   },
   {
    "typ": "wejscie",
    "id": "wejscie_BramaLochow",
    "swiat": [
-    1038.5,
+    1038.081,
     0.27,
-    -682.0
+    -674.985
    ],
    "kier": [
+    -0.0698,
     0.0,
-    0.0,
-    -1.0
+    -0.9976
    ],
    "szer": 12.0,
    "wys": 14.0,
    "budynek": "BramaLochow",
    "opis": "przejście bramy (karta budynku w swiat/krzywe_miasteczko/PROJEKT.md)",
    "bazar": [
-    44.5,
+    44.081,
     0.27,
-    18.0
+    25.015
    ]
   },
   {
    "typ": "blokada",
    "id": "lochy_klodka",
    "swiat": [
-    1038.5,
+    1037.949,
     6.87,
-    -683.9
+    -676.881
    ],
    "grupa": "Workspace/MiasteczkoBazar/BramaLochow/Blokada",
    "opis": "kłódka i łańcuchy (D-042): widoczne osobno dla każdego gracza, znikają po odblokowaniu",
    "bazar": [
-    44.5,
+    43.949,
     6.87,
-    16.1
+    23.119
    ]
   },
   {
@@ -1877,26 +1877,26 @@
  "trening_afk": {
   "opis": "miejsca sześciu stanowisk treningu AFK w dużej sali Training Center (27.11.2026; środek maty na posadzce, świat Studio; obrot = stopnie obrotu stanowiska w Roblox, gracz patrzy w −Z stanowiska = „przod”; „korytarz” = kierunek od środka maty ku przejściu między rzędami; „zejscie” = gdzie staje gracz po treningu, w układzie stanowiska x, z). Wpisane do src/shared/TreningAFKDane.luau (D.miejsca).",
   "przejscie": {
-   "szer": 9.3,
-   "os_z_modulu": -1.85,
+   "szer": 20.3,
+   "os_z_modulu": -7.35,
    "przedsionek": [
     919.234,
     0.5,
-    -714.335
+    -721.335
    ],
    "koniec": [
-    887.669,
+    887.381,
     0.5,
-    -723.346
+    -735.838
    ]
   },
   "stanowiska": [
    {
     "id": "Sila",
     "pozycja": [
-     908.082,
+     907.506,
      0.5,
-     -731.275
+     -749.26
     ],
     "obrot": 3.0,
     "przod": [
@@ -1918,9 +1918,9 @@
    {
     "id": "Inteligencja",
     "pozycja": [
-     899.094,
+     898.518,
      0.5,
-     -730.804
+     -748.789
     ],
     "obrot": 3.0,
     "przod": [
@@ -1942,9 +1942,9 @@
    {
     "id": "Szczescie",
     "pozycja": [
-     890.106,
+     889.531,
      0.5,
-     -730.333
+     -748.318
     ],
     "obrot": 93.0,
     "przod": [
@@ -1964,17 +1964,17 @@
     "rzad": "tylny"
    },
    {
-    "id": "Pancerz",
+    "id": "Zrecznosc",
     "pozycja": [
      908.799,
      0.5,
-     -717.594
+     -724.594
     ],
-    "obrot": 183.0,
+    "obrot": 93.0,
     "przod": [
-     0.0523,
+     -0.9986,
      0.0,
-     0.9986
+     0.0523
     ],
     "korytarz": [
      -0.0523,
@@ -1982,8 +1982,8 @@
      -0.9986
     ],
     "zejscie": [
-     0.0,
-     3.4
+     3.4,
+     0.0
     ],
     "rzad": "przedni"
    },
@@ -1992,7 +1992,7 @@
     "pozycja": [
      899.811,
      0.5,
-     -717.123
+     -724.123
     ],
     "obrot": 93.0,
     "przod": [
@@ -2012,17 +2012,17 @@
     "rzad": "przedni"
    },
    {
-    "id": "Zrecznosc",
+    "id": "Pancerz",
     "pozycja": [
      890.823,
      0.5,
-     -716.652
+     -723.652
     ],
-    "obrot": 93.0,
+    "obrot": 3.0,
     "przod": [
-     -0.9986,
+     -0.0523,
      0.0,
-     0.0523
+     -0.9986
     ],
     "korytarz": [
      -0.0523,
@@ -2030,8 +2030,8 @@
      -0.9986
     ],
     "zejscie": [
-     3.4,
-     0.0
+     0.0,
+     -3.4
     ],
     "rzad": "przedni"
    }

@@ -206,7 +206,7 @@ function L.liczba(x): string
 end
 
 function L.wiersz(w): string
-	return string.format("%d. %s — poz. %s · moc %s", w.miejsce, w.nazwa, L.liczba(w.poziom), L.liczba(w.moc))
+	return string.format("%d. %s — Lv %s · Power %s", w.miejsce, w.nazwa, L.liczba(w.poziom), L.liczba(w.moc))
 end
 
 ------------------------------------------------------------------ zgodność z lustrem w Pythonie

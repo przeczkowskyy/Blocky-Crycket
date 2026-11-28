@@ -19,10 +19,39 @@ przejściem na działkę, zagrodą petów, tablicą z rankingiem i Bramą Leśn�
 | `tekstury.py` | kafelki z arkusza, mapy do barwienia, wgrywanie do Roblox, raport przypisania, pomiar w emulacji telefonu |
 | `ujecia_tekstury.json`, `podglad/tekstury_*` | cztery kadry przed/po (plac, uliczka, karczma z bliska, całość z góry) i wyniki pomiaru `tekstury_pomiar.json` |
 
-**Liczby:** 4202 części (27.11.2026, duża sala Training Center — 4256 → 4202; 26.11.2026 ok. 22:00, po usunięciu tablicy wyboru mini-gry z Training Center — 4289 → 4256; wcześniej tego wieczoru 4289 po przesunięciu studni i ławek; tuż przed tym generator dawał 4286 — po sprzątaniu mapy; wcześniej 4318 po wydłużeniu sali Training Center, 25.11 po sali i zagrodzie 4312, jeszcze wcześniej 4410; cel ok. 8000, twardy limit 12 000), 84 grupy. Kontener `Workspace/MiasteczkoBazar`.
+**Liczby:** 5480 części (28.11.2026, styl low poly i większy plac — 4202 → 5480; 27.11.2026: duża sala Training Center — 4256 → 4202; 26.11.2026 ok. 22:00, po usunięciu tablicy wyboru mini-gry z Training Center — 4289 → 4256; wcześniej tego wieczoru 4289 po przesunięciu studni i ławek; tuż przed tym generator dawał 4286 — po sprzątaniu mapy; wcześniej 4318 po wydłużeniu sali Training Center, 25.11 po sali i zagrodzie 4312, jeszcze wcześniej 4410; cel ok. 8000, twardy limit 12 000), 84 grupy. Kontener `Workspace/MiasteczkoBazar`.
 Świat = (994 + x; y; −700 + z), bez obrotu: części stoją w pliku już tam, gdzie mają stanąć (X 882…1066,
 Z −790…−610), więc przy budowie i zrzutach **nie podaje się `--przesun`**. Wschodni brzeg (X 1066) to początek pasa
 Lasu. Bazar stoi na wschodnim końcu płyty Baseplate (PROJEKT.md, wybór 1).
+
+## Styl low poly i większy plac (28.11.2026, D-168 — etap 1, do oceny Karola)
+
+Lista Pawła z 28.11 (p. 1), D-168 podpisana przez Karola („Duża przeróbka, lecimy”). Jedno miasto — ten generator.
+
+| Co | Jak |
+|---|---|
+| plac | rząd północny o 7 st na północ, południowy o 7 st na południe: uliczka 28 → 42 st, plac 34 × 40 → 38 × 54 st (+51%); karczma, sklep magiczny, zbrojownia, zagroda i wrota lochów lekko obrócone frontem ku środkowi; kulisy, drzewa i pagórki odsunięte (`uklad.json`, wersja 2) |
+| budynki | `styl.py`: kamienny cokół, parter z tynku z łatami cegieł, słupy i futryny z gładkiego ciemnego drewna, piętro wysunięte nad parter z muru pruskiego, gruby dach (dachówka albo gont wg barwy) z okapem, wiatrownicami i kalenicą, lukarny, ceglany komin, świecące okna z krzyżem i skrzynkami kwiatów. Sklepy: nowa `wspolne.skorupa` — wnętrze, otwór i wszystkie części z kolizją mają te same wymiary co dotąd (punkty E, NPC, kamera bez zmian). Domy i kulisy: `styl.dom` |
+| „w budowie” | `budowa.py`: portal krain (wir zostaje), `budynki/brama_twierdzy_budowa.py`, `budynki/wrota_lochow_budowa.py` (stare moduły `krzywe_miasteczko` bez zmian); fundament i niedokończone filary z kolizją, szkielet, kawałek dachu, rusztowanie, deski, taśma, tabliczka z młotkiem; punkty interakcji, znaczniki i kłódka lochów jak dotąd |
+| Training Center | sala 40 × 22 → 40 × 33 st (+50%, w tył); tylny rząd przy tylnej ścianie, korytarz 20,3 st; Pancerz na zachodnim końcu przedniego rzędu twarzą w głąb sali — NPC z pomidorami (11 st przed graczem) stoi w sali; Zręczność na dawnym miejscu Pancerza. `src/shared/TreningAFKDane.luau` (`D.miejsca`) z nowymi pozycjami. Północna niewidzialna ściana biegnie od wschodniego boku sali (`granice.sala_poza_polem.polnocna_sciana_od_x`), siatka chodzenia obejmuje całą salę |
+| wnętrza | układ i NPC bez zmian; dywan za progiem i półka z garnkami na lewej ścianie każdego sklepu, w sali dywan wzdłuż korytarza, półki nad tylnym rzędem, beczki |
+| tekstury | `tekstury.json`: tekstury Lp z Higgsfield (wgrane 28.11 po „tak” Karola, `assets/processed/LowPolyTextures/obrazy.json`) — dachówka, gont, ciemna belka (mur pruski), tynk krem (piętro), kamień ścieżki (bruk), trawa, ziemia, piasek, kora, liście, strzecha, gładkie drewno (posadzki, deski); to obrazy kolorowe, więc kolor części jest rozjaśniany (`rozjasnij`); parter dalej CsTex03 (tynk z cegłami), cokół CsTex01. Kreska `2E2022` |
+
+**Etap 2 (28.11.2026, po „OK, dopień resztę” Karola):** studnia-pomnik (`budynki/studnia_lowpoly.py`, `styl.studnia`),
+stragany (`styl.stragan`), mury i łączniki (`styl.mur`, `styl.scianka`), drzewa i świerki kulis (`styl.drzewo`,
+`styl.swierk`) w nowym stylu; okna od środka z ramą i krzyżem zamiast świecących płytek (boki sklepów, front i zachodnia
+ściana sali); dachy w trzech rodzinach barw (`styl.rodzaj_dachu`: czerwień → dachówka Lp01, błękit → gont Lp12, róż,
+fiolet, zieleń → dachówka z mapy do barwienia w kolorze budynku) i co trzeci dom z dodatkowym kolorem dachu; kalenica
+leży na połaciach. Budżety: Training Center 460, Karczma 500 (elewacja low poly). Napisy miasteczka po angielsku
+(pytanie 120): podpowiedzi E, dymki, teksty przejść i tablica rankingu (`swiat/miasteczko_bazar_gra/miejsca.json`,
+wiersz rankingu „Lv · Power” w `logika_bazaru.py` i `zrodla/LogikaBazaru.luau`), role i powitania NPC
+(`swiat/npc_gra/ustawienia.json`). Części: 5538; `sprawdz.py` 0 błędów, 2 ostrzeżenia (części wtopione w Baseplate,
+drobiazgi). Kopia zapasowa starego miasta (`ServerStorage/KopiaMiasteczkaBazar_2811`) usunięta po akceptacji Karola.
+
+Kontrola: `sprawdz.py` 0 błędów, 4 ostrzeżenia (budżety modułów TrainingCenter 416 > 360 i Karczma 481 > 430, części
+wtopione w Baseplate, drobiazgi). Części: 4202 → 5480. Czasy biegu ze startu: wszystkie cele spełnione (zbrojownia
+i Training Center 4,5 s, portal 2,0 s). Pakiety gry przeliczone z nowych znaczników: bazar, NPC, trening, sklep, kowal,
+pety (`dane.py` każdego); las, Bagno, Dżungla bez zmian.
 
 ## Polecenia (z głównego folderu repozytorium)
 

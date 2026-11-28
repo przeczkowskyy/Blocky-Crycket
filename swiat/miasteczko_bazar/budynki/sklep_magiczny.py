@@ -42,7 +42,7 @@ def buduj(s, rnd):
 
 def _wieza(s, d):
     """Węższa wieżyczka 12 × 5 × 12 (skręt i przechył w kontrze do piętra) z okrągłym oknem i dach-kapelusz."""
-    with s.uklad(pos=(0.4, 0, 0.5), obrot=(0, 9, 14)):
+    with s.uklad(pos=(0.4, 0, 0.5), obrot=(0, 0, 0)):          # 28.11.2026: prosto (styl low poly)
         s.blok("Wieżyczka", (0, 2.3, 0), (11.0, 5.6, 11.0), SCIANA)
         with s.cechy(kolizja=False):
             s.blok("Wieżyczka wieniec", (0, -0.2, 0), (11.6, 0.8, 11.6), "tusz")

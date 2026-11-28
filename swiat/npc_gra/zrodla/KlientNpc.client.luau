@@ -139,6 +139,17 @@ local function napis(rodzic: Instance, nazwa: string, tekst: string, kolor: stri
 	t.TextColor3 = Color3.fromHex(kolor)
 	t.TextScaled = true
 	t.Font = Enum.Font[T.czcionka]
+	if T.rodzina_czcionki then -- 28.11.2026: Luckiest Guy jak okienka podpowiedzi E (FontFace; Enum.Font = zapas)
+		t.FontFace = Font.new(T.rodzina_czcionki)
+	end
+	if T.obrys then -- ciemna obwódka napisu (bez ramki tła)
+		local s = Instance.new("UIStroke")
+		s.Name = "ObrysNapisu"
+		s.Color = Color3.fromHex(T.obrys)
+		s.Thickness = T.obrys_grubosc or 2
+		s.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+		s.Parent = t
+	end
 	t.Parent = rodzic
 	return t
 end

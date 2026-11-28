@@ -39,7 +39,7 @@ SKRYPTY = [
     ("src/client/TreningAFKClient.client.luau", ("StarterPlayer", "StarterPlayerScripts", "Client", "TreningAFKClient"),
      "LocalScript", "2b28635985ae62c950d052eea54b9628e6581552"),
     ("src/shared/TreningAFKDane.luau", ("ReplicatedStorage", "Shared", "TreningAFKDane"), "ModuleScript",
-     "538832adb2f18fe69f0bae0cbf5e7971aaf2ac98"),
+     "6615b261808aee3c275e487ae2ddda75633a1007"),  # 28.11.2026: przed salą +50% (D-168); 27.11: 538832a…
 ]
 KONIEC = "]======]"
 

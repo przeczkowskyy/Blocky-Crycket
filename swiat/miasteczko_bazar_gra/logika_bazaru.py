@@ -148,7 +148,7 @@ def liczba(x):
 
 
 def wiersz(w):
-    return "%d. %s — poz. %s · moc %s" % (w["miejsce"], w["nazwa"], liczba(w.get("poziom")), liczba(w.get("moc")))
+    return "%d. %s — Lv %s · Power %s" % (w["miejsce"], w["nazwa"], liczba(w.get("poziom")), liczba(w.get("moc")))
 
 
 # ------------------------------------------------------------------------------------------------ porównanie
