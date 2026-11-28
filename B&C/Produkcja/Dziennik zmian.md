@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-28 (noc) · Claude Code u Karola (ikony zestawów zbroi — Las)
+- **Karol:** „Ikony zestawy 4x na każdy biom + parę wyjątkowych”, w oknie pytania „Najpierw Las” (ok. 6 kredytów, reszta po jego OK).
+- **Zrobione:** Mag i Zwiadowca po 4 zestawy Lasu (zestawy 1–4 z puli, pasujące kolorami do broni z 27.11, D-167), po 5 ikon: hełm albo kaptur, klata, rękawice, pas, buty — 40 ikon 512 px z przezroczystym tłem w stylu Glossy Ink. Dwa arkusze 4k w Higgsfield (6 kredytów, bez poprawek). Pliki `assets/processed/ZestawyIkony/`, rejestr `swiat/postacie/ikony_zestawow.json` (bez numerów obrazów). Nazwy są z notatki-propozycji puli (pytanie 94 czeka). Nic nie wgrane do Roblox — czeka na „tak”.
+- **Dalej:** Bagno i Dżungla po 4 zestawy dla trzech klas i zestawy wyjątkowe ([[Zadania]]).
+- **Noc:** ekran wyciemniony czarnym oknem do 07:30 (Karol: „Przycisz monitor, tryb nocny”).
+
 ## 2026-11-28 (noc) · Claude Code u Karola (krainy low poly, miniatury Teleportu)
 - **Karol:** „Leć dalej, tokeny nie ucierpiały” → dwóch agentów na tańszym modelu (ok. 0,34 i 0,42 mln tokenów).
 - **D-171, krainy:** Las, Bagno i Dżungla dostały tekstury low poly (Lp, LpB; MaterialVariant po nazwie części, jak miasteczko) i kontur z ciemnych listew `2E2022` na pniach, głazach, palach, murach — najwyżej 14,5% części krainy, listwy łamiące zasady pasa odrzucane. Styl nakłada `swiat/biomy/styl_lowpoly.py` (reguły `styl_lowpoly.json`) w przycinarce krótkich map, więc przebudowa daje ten sam wynik. Układ, ścieżki, walka, potwory i jajka bez zmian. Części: Las 4858 → 5562, Bagno 4887 → 5595, Dżungla 5162 → 5910.

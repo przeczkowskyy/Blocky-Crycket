@@ -7,6 +7,7 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] Ikony zestawów, dalej (Karol 28.11: „4 zestawy na każdy biom + parę wyjątkowych”): ocena i „tak” na wgranie 40 ikon Lasu (Mag, Zwiadowca); potem Bagno i Dżungla po 4 zestawy dla trzech klas (z bronią) i zestawy wyjątkowe (propozycja: Ucznia, Tropiciela i jeden wojownika), ok. 8 arkuszy, ok. 24 kredyty; następnie modele 3D według ikon (D-167) · Karol, agent Karola · #średni #gra/bc
 - [ ] Napisy po angielsku (pytanie 120) na mapie Teleportu (MIASTECZKO, LAS, BAGNO, DŻUNGLA, PUSTYNIA…) i na tabliczce „DŻUNGLA — WKRÓTCE” w Lesie · agent: Karol · #mały #gra/bc
 - [ ] Brama Leśna, dalej (D-170): przejście pieszo do Lasu — za bramą stoi niewidzialna ściana miasteczka i ściana zamykająca Las, trzeba przysunąć pas lasu i zmierzyć koszt ładowania na telefonie · agent: Karol · #średni #gra/bc
 - [ ] Kot rasy w walce zamiast bohatera klasy (lista Pawła 28.11) — czeka na wspólną decyzję w sprawie „samych kotów” (pytanie 111; Karol 28.11: ludzkie klasy, kot jako Mag). Rozpoznanie agenta: wariant A — kot rasy na klipach Kota-Maga (4–6 h), B — pełni aktorzy kot × klasa z Blendera (10–14 h) · Karol, Paweł · #wysoki #gra/bc
@@ -241,6 +242,7 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Budynek Karczmy · [ ] Beczka do rozbijania · [ ] Dropper Twierdzy (3D)
 
 ## ✅ Zrobione
+- [x] 2026-11-28: Ikony zestawów zbroi Lasu — Mag i Zwiadowca po 4 zestawy (hełm/kaptur, klata, rękawice, pas, buty; nazwy z [[Przedmioty — pula Lv 1–10, 5 na slot (propozycja)]], zestawy 1–4), 40 ikon 512 px w stylu ikon broni z 27.11, 2 arkusze Higgsfield (6 kredytów); `assets/processed/ZestawyIkony/`, rejestr `swiat/postacie/ikony_zestawow.json`; nic nie wgrane do Roblox
 - [x] 2026-11-28: Krainy Las, Bagno, Dżungla w stylu low poly z konturem (D-171) — tekstury Lp/LpB (MaterialVariant) i ciemne listwy konturu na istniejącej geometrii, ok. +14,5% części na krainę, potwory i jajka bez zmian (`swiat/biomy/styl_lowpoly.*`, przycinarka); miniatury Lasu, Bagna i Dżungli na mapie Teleportu szczegółowe, z konturem (`swiat/teleport_chmury/miniatury.py`); E kuźni przesunięte w głąb, zasięg 6 → 5 (kłódka bramy wygrywa na podejściu); dymek OPEN! cały w kadrze; testy i próby Play zielone, Studio zapis 616
 - [x] 2026-11-28: Brama Leśna z kłódką i kluczem (D-170) — klucz ok. 5 s po wyborze rasy, łańcuchy z kłódką, przytrzymanie E, najazd kamery, dymek OPEN!, klucz w kłódce, łańcuchy i kłódka spadają, wrota otwierają się do środka; brama otwarta na stałe (profil, `pakiety.brama_lesna`); model bramy w stylu low poly; pakiet `swiat/brama_klodka`, próba w Play 12/12, testy 21/21; Studio zapis 609
 - [x] 2026-11-28: Awatary 15 potworów (Las, Bagno, Dżungla) na kaflu przeciwnika w walce — popiersia w stylu portretów ras z Higgsfield (3 arkusze, 9 kredytów; wzór wyglądu: rendery z Blendera), wgrane po „tak” Karola (Approved), rejestr `assets/processed/PortretyPotworow/obrazy.json`, moduł `swiat/test_walki2/zrodla/PortretyPotworow.luau`; rendery z Blendera zostają jako zapas
