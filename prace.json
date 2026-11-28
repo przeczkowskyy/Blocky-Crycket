@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-28T17:26:07+01:00",
+ "aktualizacja": "2026-11-28T17:26:11+01:00",
  "prace": [
   {
    "id": "miasto-lowpoly",
@@ -32,6 +32,20 @@
    "obszary": [
     "swiat/ewolucja/**",
     "studio:EwolucjaGra"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "walka-ui",
+   "tytul": "Ekran walki i zwycięstwa w naszej kresce (D-169)",
+   "stan": "w_toku",
+   "start": "2026-11-28T17:26:11+01:00",
+   "koniec_szacowany": "2026-11-28T20:46:11+01:00",
+   "aktualizacja": "2026-11-28T17:26:11+01:00",
+   "obszary": [
+    "swiat/test_walki2",
+    "studio:TestWalki2"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
