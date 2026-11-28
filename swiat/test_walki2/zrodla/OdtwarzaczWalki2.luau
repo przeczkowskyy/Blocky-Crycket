@@ -1528,14 +1528,15 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 	local liczbaWidoczna = Sesja.pokazLiczbe(z)
 	local cel = z.cel
 	if z.typ == "unik" then
-		self.ui:napis(glowa, "UNIK!", "unik", nil, los:NextNumber(-7, 7), nil, cel)
+		-- 28.11 (D-169): dymek po angielsku — unik przeciwnika to „MISS!” gracza, unik gracza „DODGE!”
+		self.ui:napis(glowa, if cel == "wrog" then "MISS!" else "DODGE!", "unik", nil, los:NextNumber(-7, 7), nil, cel)
 		if wbud then
 			self:dzwiek("unik", los:NextNumber(0.95, 1.05))
 		end
 	elseif z.typ == "blok" then
-		-- v3: blok zmniejsza cios (przechodzi czesc_przez_blok) — „BLOK −75%” i liczba tego, co przeszło
-		local zatrzymal = PlanWalki.blokZatrzymuje(self.walka)
-		self.ui:napis(glowa, if zatrzymal >= 100 then "BLOK!" else ("BLOK −" .. tostring(zatrzymal) .. "%"), "blok", nil, -5, nil, cel)
+		-- v3: blok zmniejsza cios (przechodzi czesc_przez_blok); 28.11 (D-169): dymek „BLOCK!”, a liczba obok to to,
+		-- co przeszło przez blok (procent zatrzymania nie mieści się czytelnie w dymku)
+		self.ui:napis(glowa, "BLOCK!", "blok", nil, -5, nil, cel)
 		if liczbaWidoczna then
 			local t, st = self:liczba(z, z.cel)
 			self.ui:napis(glowa, t, st, nil, 4, nil, cel)
@@ -1560,7 +1561,7 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 		end
 		self:wstrzas(0.15)
 	elseif z.krytyk then
-		self.ui:napis(glowa, "KRYTYK!", "krytyk", nil, -6, nil, cel)
+		self.ui:napis(glowa, "CRIT!", "krytyk", nil, -6, nil, cel)
 		if liczbaWidoczna then
 			self.ui:napis(glowa, "−" .. tostring(z.obrazenia), "krytykLiczba", nil, 4, kolorLiczby, cel)
 		end
@@ -1570,6 +1571,11 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 		end
 		self:wstrzas(0.6)
 	else
+		-- 28.11 (D-169): komiksowy dymek „POW!” przy zwykłym trafieniu (bez losowania — ziarna pokazowe bez zmian);
+		-- przy ×4 bez POW! — ciosy lecą gęsto, dymki zostają tylko przy krytyku, bloku i uniku
+		if self.tempo < 4 then
+			self.ui:napis(glowa, "POW!", "pow", nil, if cel == "wrog" then 6 else -6, nil, cel)
+		end
 		if liczbaWidoczna then
 			local t, st = self:liczba(z, z.cel)
 			self.ui:napis(glowa, t, st, nil, los:NextNumber(-8, 8), nil, cel)
@@ -1593,7 +1599,7 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 		self:wstrzas(math.max(0.22, ev.choreo and ev.choreo.wstrzas or 0.24))
 	end
 	if z.pochloniete > 0 then
-		self.ui:napis(glowa, "TARCZA −" .. tostring(z.pochloniete), "efekt", nil, 3, Color3.fromHex("#9FE8FF"), cel)
+		self.ui:napis(glowa, "SHIELD −" .. tostring(z.pochloniete), "efekt", nil, 3, Color3.fromHex("#9FE8FF"), cel)
 		self.fx:wybuch("tarcza", piers, s)
 	end
 	-- dodatki umiejętności
@@ -1879,7 +1885,7 @@ Obsluga.tykniecie = function(self, ev)
 			self.ui:napis(glowa, tekst, "tyk", nil, los:NextNumber(-6, 6), Color3.fromHex(ch.kolor), z.kto)
 		end
 		if z.pochloniete > 0 then
-			self.ui:napis(glowa, "TARCZA −" .. tostring(z.pochloniete), "efekt", nil, 3, Color3.fromHex("#9FE8FF"), z.kto)
+			self.ui:napis(glowa, "SHIELD −" .. tostring(z.pochloniete), "efekt", nil, 3, Color3.fromHex("#9FE8FF"), z.kto)
 		end
 		local o = self.ozdoby[z.kto .. ":" .. z.efekt]
 		if o then
@@ -1939,7 +1945,7 @@ Obsluga.utrata = function(self, ev)
 		if self.pominieto then
 			return
 		end
-		self.ui:napis(self:glowa(z.kto), "TRACI TURĘ!", "efekt", nil, -5, Color3.fromHex("#FFE14A"), z.kto)
+		self.ui:napis(self:glowa(z.kto), "LOSES TURN!", "efekt", nil, -5, Color3.fromHex("#FFE14A"), z.kto)
 		for id in Ch.TRACI_TURE do
 			local o = self.ozdoby[z.kto .. ":" .. id]
 			if o then
@@ -2006,7 +2012,7 @@ Obsluga.wskrzeszenie = function(self, ev)
 		if self.pominieto then
 			return
 		end
-		self.ui:napis(self:glowa(z.kto), "WSKRZESZENIE!", "wskrzeszenie", nil, -4, nil, z.kto)
+		self.ui:napis(self:glowa(z.kto), "REVIVE!", "wskrzeszenie", nil, -4, nil, z.kto)
 		self.ui:napis(self:glowa(z.kto), "+" .. tostring(z.wartosc), "zadane", nil, 4, Color3.fromHex(w.kolor), z.kto)
 		self:wstrzas(0.3)
 	end)
@@ -2916,7 +2922,7 @@ function Sesja:ustawPominiecie(wolno: boolean, powod: string?)
 	else
 		self.ui:ukryjPomin()
 		if not wolno and self.powodPominiecia == "pierwsza_walka" and self.faza == "odtwarzanie" then
-			self.ui:pokazInfoPominiecia("PIERWSZE SPOTKANIE — BEZ POMIJANIA", 2.5)
+			self.ui:pokazInfoPominiecia("FIRST ENCOUNTER — NO SKIP", 2.5)
 		end
 	end
 end
@@ -3097,7 +3103,7 @@ function Sesja:krokSceny(d: number, dt: number)
 	if not self.wstep.pokazany and tau >= 0.1 then
 		self.wstep.pokazany = true
 		if not self.pominieto then
-			self.ui:pokazBaner("WALKA!", K.bialy, K.niebieski)
+			self.ui:pokazBaner("FIGHT!", K.bialy, K.niebieski)
 		end
 	end
 	if self.wstep.pokazany and not self.wstep.schowany and tau >= math.min(0.85, (self.plan[1] and self.plan[1].t or 1) - 0.15) then
@@ -3145,12 +3151,12 @@ function Sesja:krokSceny(d: number, dt: number)
 		self.ui:ukryjDzwiek()
 		self.ui:ukryjUmiejetnosc()
 		if self.zwyciezca == "gracz" then
-			self.ui:pokazBaner("ZWYCIĘSTWO!", K.zolty, K.czerwony, 0.83)
+			self.ui:pokazBaner("VICTORY!", K.zolty, K.czerwony, 0.83)
 			if not self:odcinekZdarzenia("zwyciestwo") then
 				self:melodia("zwyciestwo")
 			end
 		else
-			self.ui:pokazBaner("PORAŻKA!", K.bialy, K.fiolet, 0.83)
+			self.ui:pokazBaner("DEFEAT!", K.bialy, K.fiolet, 0.83)
 			if not self:odcinekZdarzenia("porazka") then
 				self:melodia("porazka")
 			end
@@ -3364,8 +3370,8 @@ function Sesja:pomin(wymus: boolean?)
 		-- D-078: bez zgody serwera (pierwsza walka z gatunkiem) spacja i przycisk nic nie robią — tylko informacja
 		self.odrzuconePominiecia += 1
 		self:atrybut("OstatnieOdrzuconePominiecia", self.odrzuconePominiecia)
-		self.ui:pokazInfoPominiecia(if self.powodPominiecia == "pierwsza_walka" then "PIERWSZE SPOTKANIE — BEZ POMIJANIA"
-			else "TEJ WALKI NIE MOŻNA POMINĄĆ", 2)
+		self.ui:pokazInfoPominiecia(if self.powodPominiecia == "pierwsza_walka" then "FIRST ENCOUNTER — NO SKIP"
+			else "THIS FIGHT CAN'T BE SKIPPED", 2)
 		return
 	end
 	self:zglosPominiecie()

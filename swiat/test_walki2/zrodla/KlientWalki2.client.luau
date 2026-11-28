@@ -57,15 +57,16 @@ local otworzPanel
 -- odmowa serwera po WALCZ / JESZCZE RAZ: krótki komunikat z powodem (zamiast samego zaciemnienia i powrotu).
 -- Przy tablicy wraca panel wyboru z napisem w polu Status; dalej od tablicy — dymek na środku ekranu na 3,5 s.
 local KOMUNIKATY_ODMOWY = {
-	za_daleko = "Za daleko od tablicy — podejdź bliżej i spróbuj jeszcze raz.",
-	walka_trwa = "Poprzednia walka jeszcze trwa — spróbuj za chwilę.",
-	walka_trwa_lokalnie = "Poprzednia walka jeszcze trwa — spróbuj za chwilę.",
-	za_szybko = "Za szybko — spróbuj za chwilę.",
-	zly_wybor = "Serwer nie przyjął tego wyboru — wybierz jeszcze raz.",
-	brak_postaci = "Poczekaj, aż pojawi się twoja postać.",
+	-- 28.11.2026: po angielsku (pytanie 120)
+	za_daleko = "Too far from the board — come closer and try again.",
+	walka_trwa = "The previous fight is still running — try again in a moment.",
+	walka_trwa_lokalnie = "The previous fight is still running — try again in a moment.",
+	za_szybko = "Too fast — try again in a moment.",
+	zly_wybor = "The server didn't accept this choice — pick again.",
+	brak_postaci = "Wait until your character appears.",
 }
 local function pokazOdmowe(powod: string)
-	local tekst = KOMUNIKATY_ODMOWY[powod] or "Serwer nie rozpoczął walki — spróbuj jeszcze raz."
+	local tekst = KOMUNIKATY_ODMOWY[powod] or "The server didn't start the fight — try again."
 	kontener:SetAttribute("OstatniKomunikat", tekst)
 	if przyTablicy() and otworzPanel then
 		otworzPanel()
@@ -161,7 +162,7 @@ task.spawn(function()
 		local p = kontener:FindFirstChild("PodpowiedzWalki2", true)
 		if p and p:IsA("ProximityPrompt") then
 			local zostalo = Odtwarzacz.wolnaZa()
-			local tekst = if zostalo > 0 then string.format("Wybierz walkę (za %d s)", math.ceil(zostalo)) else "Wybierz walkę"
+			local tekst = if zostalo > 0 then string.format("Choose fight (wait %d s)", math.ceil(zostalo)) else "Choose fight"
 			if p.ActionText ~= tekst then
 				p.ActionText = tekst
 			end

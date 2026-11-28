@@ -44,6 +44,42 @@ pasywki), **pomijanie walk (D-078)** z decyzją serwera, **zestawy postaci i lus
 i gotowy skrypt prób w Studio — patrz „Etap 10 — dziennik v3 i pomijanie walk”. **Wdrożone w Studio w nocy
 17.11.2026** (silnik v3 we wszystkich trzech kontenerach, próby w Play) — patrz „Wdrożenie v3 w Studio (17.11.2026, noc)”.
 
+## Ekran walki i zwycięstwa w naszej kresce (28.11.2026, D-169, etap 1 — czeka na ocenę Karola)
+
+Według makiety Pawła (`tools/walka_ui_makieta.py`), napisy po angielsku (pytanie 120). Zmiany tylko w
+`zrodla/InterfejsWalki2.luau` (wygląd) i `zrodla/OdtwarzaczWalki2.luau` (teksty napisów i dymek POW!); silnik, dziennik,
+kamera i logika odtwarzacza bez zmian.
+
+- **Tabliczki:** gracz — ramka z portretem rasy jak w HUD (`ReplicatedStorage.Shared.RacePortraits`, atrybut gracza
+  `Race`; bez rasy pusta ramka HUD z pikselami klasy), nazwa „HUMAN MAGE” (rasa + klasa), „LV n”, natywny pasek życia
+  (Frame) z liczbą, pasek many w torze ramki rasy (tam, gdzie HUD ma pasek doświadczenia). Przeciwnik lustrzanie:
+  kafel `WalkaKafel` z portretem z Blendera, nazwa z tabeli angielskich nazw (jak w Bonk), „LV n · RARE / BOSS / DUEL”,
+  pasek many pod kafelkiem. Ikony efektów pod tabliczkami jak dotąd. Tabliczka ma stałe proporcje (3,6 : 1).
+- **Środek u góry:** plakietka `WalkaVs` z napisem VS, pod nią „TURN n”.
+- **Prawy dolny róg:** ×1 / ×2 / ×4 (`WalkaBtnZolty` aktywny, `WalkaBtnSzary`), dźwięk (`WalkaBtnDzwiek`; wyciszony —
+  przygaszony i przekreślony), SKIP (`WalkaBtnSzerokiZolty`; przy pierwszej walce z gatunkiem w jego miejscu
+  „FIRST ENCOUNTER — NO SKIP”, D-078) — jeden rząd (UIListLayout), ukryty przycisk nie zostawia dziury. Wstęga nazwy
+  umiejętności, gdy spada na dół ekranu (telefon), idzie w lewy dolny róg.
+- **Dymki komiksowe** (grafika `DymekKomiks` z wyklucia jajka, wzór `dymek()` z `JajkoKoroweClient`): POW! przy trafieniu
+  (`E8452C`), CRIT! (`F08A1D`), MISS! (unik przeciwnika) / DODGE! (unik gracza) (`2F9BE8`), BLOCK! (szary), REVIVE!
+  (zielony). Dymek jest pozycją w stosie napisów postaci (ta sama ocena miejsc — nie wchodzi na tabliczki, przyciski,
+  wstęgę ani małą postać), wchodzi z „pop”, po lewej stronie postaci grafika jest odbita (ogonek do postaci).
+  Liczby obrażeń i napisy nad postaciami w Luckiest Guy; minus jako „-”. Napisy efektów po angielsku tłumaczy
+  interfejs (`Choreografie` zostaje z nazwą z danych — pilnuje tego test). Blok częściowy: dymek „BLOCK!” i liczba tego,
+  co przeszło (bez „−75%”).
+- **Wynik:** przyciemnione całe okno, okno `WalkaOkno` (9 części), deska `WalkaBaner` z „VICTORY!” / „DEFEAT”
+  (przygaszona), podtytuł, „REWARDS”, kafle: Rybki (GoldFish), diamenty (Gem), XP (ikona z sesji głównej) — zero =
+  `WalkaKafelSzary` z kreską; żeton krainy (`WalkaIkonaZeton`, moneta z choinką) i odłamek (`WalkaIkonaOdlamek`,
+  kryształ) tylko, gdy walka je daje (numery w `assets/processed/WalkaUI/ikony_nagrod.json`). NEXT = dawne JESZCZE RAZ (ta sama walka, nowe ziarno; przy odpoczynku „WAIT n”), CLOSE = ZAMKNIJ;
+  w lesie (`bezPowtorki`) NEXT schowany, CLOSE na środku. Hierarchia `Kadr.Wynik.Karta.JeszczeRaz.Przycisk` jak dotąd.
+- **Telefon:** sprawdzone emulacją (`EmulacjaEkranu` = 844×390 i 667×375) w Play: nic na siebie nie zachodzi.
+- **Etap 2 (28.11):** po angielsku także zapowiedzi pasywek (`PlanWalki.opisPasywki`, etykiety
+  `Choreografie.MODYFIKATORY`: „+4% HP · +2% damage”, „+2 turns of burn”, kropka dziesiętna), panel tablicy
+  (`WyborWalki2`), komunikaty odmowy i podpowiedź E (`KlientWalki2`, `SerwerWalki2`) oraz napisy tablicy w świecie
+  (`budowa/arena.luau`, `zbuduj.py --skrypty` przepisuje stare). Przy tempie ×4 nie ma dymka POW! (ciosy idą gęsto) —
+  zostają CRIT!, BLOCK!, MISS!/DODGE!, REVIVE!. Próby `testy/test_poprawek_play.py` i `testy/test_v3_play.py`
+  szukają już angielskich napisów.
+
 ## Etap 10 — dziennik v3 i pomijanie walk (17.11.2026, bez Studio)
 
 *Status: propozycja (prototyp, nie kanon). Kod przygotowany i sprawdzony bez Studio; w Studio NIE uruchomiony —
@@ -698,7 +734,7 @@ wczytania zostają piksele. 15 obrazów wgranych 27.11.2026 o 17:10, moderacja �
 | `zestawy.py` | v3: wzorzec zestawów postaci tablicy (wzorcowa / pod manę / pasywki / wskrzeszenie) i lustra dla `Wzorcowe.luau` |
 | `zrodla/Choreografie.luau` | **dane** choreografii: typ zdarzenia → obsługa, umiejętność → styl i dodatki, efekt → wygląd, ikona, kolor |
 | `zrodla/Efekty3D.luau` | efekty z części i wbudowanych efektów: pociski, rozbłyski, fale, pazury, chmura, korzenie, smugi, ozdoby efektów, łup |
-| `zrodla/InterfejsWalki2.luau` | interfejs walki (paski, rangi, ikony efektów, tura, nazwa umiejętności, tempo, POMIŃ, napisy, panel wyniku) |
+| `zrodla/InterfejsWalki2.luau` | interfejs walki (paski, rangi, ikony efektów, tura, nazwa umiejętności, tempo, POMIŃ, napisy, panel wyniku); od 28.11 w kresce makiety Pawła — grafiki WalkaUI, ramka rasy, dymki, angielskie napisy (sekcja „Ekran walki i zwycięstwa w naszej kresce”) |
 | `ikony_potworow.py`, `ikony_potworow.json`, `ikony/`, `zrodla/IkonyPotworow.luau` | portrety potworów z Blendera: obróbka, wgranie przez Studio, rejestr numerów, moduł dla interfejsu (27.11.2026) |
 | `zrodla/WyborWalki2.luau` | panel wyboru przy tablicy |
 | `zrodla/KlientWalki2.client.luau` | podpowiedź → panel → odtwarzacz; komunikat odmowy serwera; haczyki testowe `Sygnaly/PokazAktora`, `Sygnaly/Sterowanie` (m.in. „kadr”, „napisy”) |

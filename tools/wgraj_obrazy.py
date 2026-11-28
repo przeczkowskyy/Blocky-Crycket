@@ -131,6 +131,10 @@ def cmd_wgraj(a):
         e = ob.setdefault(k, {})
         if e.get("sha256") and e["sha256"] != sha(p) and e.get("obraz"):
             print("  %s: plik zmienił się po wgraniu (obraz %s) — wgraj wyśle nową wersję" % (k, e["obraz"]))
+            if not a.sucho:
+                stare = {x: e.pop(x) for x in ("obraz", "decal", "wgrany_sha256", "uzycie_gry", "moderacja",
+                                               "moderacja_decal", "operacja", "operacja_sha256", "wgrano") if x in e}
+                e.setdefault("historia", []).append(stare)
         e.update({"plik": rel(p), "sha256": sha(p)})
     if a.opis:
         d["opis_zestawu"] = a.opis

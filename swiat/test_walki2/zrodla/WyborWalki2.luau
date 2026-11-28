@@ -43,16 +43,29 @@ Panel.__index = Panel
 local otwarty = nil
 local pamiec = { klasa = "wojownik", przeciwnik = "lesny_slime", poziom = "5", zestaw = "wzorcowa" }
 
-local RANGI = { zwykly = { "ZWYKŁY", "#8D93A6" }, rzadki = { "RZADKI", "#2F6FE0" }, straznik = { "STRAŻNIK", "#E8364F" },
-	lustro = { "POJEDYNEK", "#52D273" } }
+-- 28.11.2026: napisy panelu po angielsku (pytanie 120); nazwy klas, potworów i opisy stylu klas przez
+-- Interfejs.poAngielsku / tabelę niżej (dane silnika zostają po polsku)
+local RANGI = { zwykly = { "COMMON", "#8D93A6" }, rzadki = { "RARE", "#2F6FE0" }, straznik = { "BOSS", "#E8364F" },
+	lustro = { "DUEL", "#52D273" } }
+local STYLE_KLAS = {
+	mag = "magic, skills and poison", wojownik = "toughness, Armor and shield block", zwiadowca = "dodge and crits",
+}
 local POZIOMY = { "1", "5", "10" }
 -- zestawy postaci (klucze jak w Wzorcowe.ZESTAWY i swiat/test_walki2/zestawy.py) i ich napisy
-local ZESTAWY = { { "wzorcowa", "WZORCOWA" }, { "mana", "POD MANĘ" }, { "pasywki", "PASYWKI" }, { "wskrzeszenie", "WSKRZESZENIE" } }
+local ZESTAWY = { { "wzorcowa", "STANDARD" }, { "mana", "MANA" }, { "pasywki", "PASSIVES" }, { "wskrzeszenie", "REVIVE" } }
 local NAZWY_ZESTAWOW = {}
 for _, z in ZESTAWY do
 	NAZWY_ZESTAWOW[z[1]] = z[2]
 end
 local LUSTRO = "lustro"
+-- nazwa po angielsku: klasa / potwór z tabeli nazw interfejsu walki (jak tabliczki), inaczej polska nazwa z danych
+local function nazwaEN(klucz: string, wpis: any): string
+	local n = Interfejs.NAZWY_AKTOROW and Interfejs.NAZWY_AKTOROW[klucz]
+	if n then
+		return n
+	end
+	return Interfejs.wielkie(Interfejs.poAngielsku(wpis and wpis.nazwa or "?"))
+end
 
 function Panel:_nowy(klasa: string, w: { [string]: any }, rodzic: Instance?): any
 	local o = Instance.new(klasa)
@@ -161,9 +174,9 @@ function Panel:_odswiez()
 	local wk = Aktorzy.wpis(self.wybor.klasa)
 	local lustro = self.wybor.przeciwnik == LUSTRO
 	local ww = if lustro then wk else Aktorzy.wpis(self.wybor.przeciwnik)
-	self.podsumowanie.Text = string.format("%s (%s) poz. %s  kontra  %s%s poz. %s", wk and wk.nazwa or "?",
-		string.lower(NAZWY_ZESTAWOW[self.wybor.zestaw] or "?"), self.wybor.poziom, if lustro then "lustro: " else "",
-		ww and ww.nazwa or "?", self.wybor.poziom)
+	self.podsumowanie.Text = string.format("%s (%s) LV %s  vs  %s%s LV %s", nazwaEN(self.wybor.klasa, wk),
+		string.lower(NAZWY_ZESTAWOW[self.wybor.zestaw] or "?"), self.wybor.poziom, if lustro then "mirror: " else "",
+		if lustro then nazwaEN(self.wybor.klasa, wk) else nazwaEN(self.wybor.przeciwnik, ww), self.wybor.poziom)
 end
 
 function Panel:_przelicz()
@@ -214,7 +227,7 @@ function Wybor.pokaz(playerGui: Instance, opcje)
 	self:_nowy("UICorner", { CornerRadius = UDim.new(0.2, 0) }, wstega)
 	self:_obrys(wstega, 5)
 	self:_tekst(wstega, { Name = "Tytul", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.92, 0.78),
-		Font = NAGLOWKI, Text = "PRÓBA WALKI — WYBIERZ!", TextColor3 = K.bialy, ZIndex = 4 }, 5)
+		Font = NAGLOWKI, Text = "BATTLE TEST — CHOOSE!", TextColor3 = K.bialy, ZIndex = 4 }, 5)
 
 	-- zamknij (krzyżyk)
 	local x = self:_nowy("TextButton", { Name = "Zamknij", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.975, 0.03),
@@ -233,7 +246,7 @@ function Wybor.pokaz(playerGui: Instance, opcje)
 	-- najmniej ok. 12 punktów wysokości — podpisy idą pełną szerokością przycisku pod nazwą, nie obok ikony.
 	-- KLASA
 	-- v3: cztery rzędy (klasa, przeciwnik, zestaw, poziom) — nagłówki 0,045 karty (ok. 16 pkt na telefonie)
-	self:_naglowekRzedu(karta, "TWOJA KLASA", 0.075)
+	self:_naglowekRzedu(karta, "YOUR CLASS", 0.075)
 	local rzadK = self:_nowy("Frame", { Name = "Klasy", BackgroundTransparency = 1, Position = UDim2.fromScale(0.035, 0.12),
 		Size = UDim2.fromScale(0.93, 0.13), ZIndex = 3 }, karta)
 	local klasy = {}
@@ -245,8 +258,8 @@ function Wybor.pokaz(playerGui: Instance, opcje)
 	end
 	for i, klucz in klasy do
 		local w = Aktorzy.wpis(klucz)
-		local styl = Dane.klasy[klucz] and Dane.klasy[klucz].styl or ""
-		local b = self:_opcja(rzadK, "Klasa_" .. klucz, klucz, Interfejs.wielkie(w.nazwa), styl, {
+		local styl = STYLE_KLAS[klucz] or (Dane.klasy[klucz] and Dane.klasy[klucz].styl) or ""
+		local b = self:_opcja(rzadK, "Klasa_" .. klucz, klucz, nazwaEN(klucz, w), styl, {
 			Position = UDim2.fromScale((i - 1) * 0.3367, 0), Size = UDim2.fromScale(0.315, 1), Rotation = ({ -1, 0.8, -0.6 })[i] or 0 })
 		-- ikona i nazwa u góry, styl klasy pełną szerokością pod spodem (na telefonie obok ikony był za drobny)
 		local ik, t, p = b:FindFirstChild("Ikona"), b:FindFirstChild("Tytul"), b:FindFirstChild("Podpis")
@@ -267,7 +280,7 @@ function Wybor.pokaz(playerGui: Instance, opcje)
 	end
 
 	-- PRZECIWNIK
-	self:_naglowekRzedu(karta, "PRZECIWNIK", 0.262)
+	self:_naglowekRzedu(karta, "OPPONENT", 0.262)
 	local rzadW = self:_nowy("Frame", { Name = "Wrogowie", BackgroundTransparency = 1, Position = UDim2.fromScale(0.035, 0.307),
 		Size = UDim2.fromScale(0.93, 0.24), ZIndex = 3 }, karta)
 	-- pięciu przeciwników lasu z danych silnika + lustro (postać tej samej klasy i zestawu)
@@ -275,12 +288,12 @@ function Wybor.pokaz(playerGui: Instance, opcje)
 	for _, d in Dane.przeciwnicy do
 		table.insert(listaWrogow, { id = d.id, nazwa = d.nazwa, ranga = d.ranga, aktor = true })
 	end
-	table.insert(listaWrogow, { id = LUSTRO, nazwa = "Lustro", ranga = "lustro", aktor = false })
+	table.insert(listaWrogow, { id = LUSTRO, nazwa = "Mirror", ranga = "lustro", aktor = false })
 	local krok = 1 / #listaWrogow
 	for i, d in listaWrogow do
 		local w = if d.aktor then Aktorzy.wpis(d.id) else nil
 		local r = RANGI[d.ranga] or RANGI.zwykly
-		local b = self:_opcja(rzadW, "Wrog_" .. d.id, if w then d.id else (if d.aktor then nil else "gwiazda"), Interfejs.wielkie(d.nazwa), r[1], {
+		local b = self:_opcja(rzadW, "Wrog_" .. d.id, if w then d.id else (if d.aktor then nil else "gwiazda"), nazwaEN(d.id, d), r[1], {
 			Position = UDim2.fromScale((i - 1) * krok, 0), Size = UDim2.fromScale(krok - 0.012, 1),
 			Rotation = ({ 0.8, -0.8, 0.6, -1, 1, -0.6 })[i] or 0 })
 		local pasek = self:_nowy("Frame", { Name = "Ranga", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1),
@@ -308,7 +321,7 @@ function Wybor.pokaz(playerGui: Instance, opcje)
 			self:_nowy("UICorner", { CornerRadius = UDim.new(0.3, 0) }, nalepka)
 			self:_obrys(nalepka, 2)
 			self:_tekst(nalepka, { Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52),
-				Size = UDim2.fromScale(0.92, 0.84), Font = KOMIKS, Text = "ZASTĘPCZY", TextColor3 = K.tusz, ZIndex = 9 }, 0)
+				Size = UDim2.fromScale(0.92, 0.84), Font = KOMIKS, Text = "PLACEHOLDER", TextColor3 = K.tusz, ZIndex = 9 }, 0)
 		end
 		self.wrogowie[d.id] = b
 		table.insert(self.polaczenia, b.Activated:Connect(function()
@@ -318,7 +331,7 @@ function Wybor.pokaz(playerGui: Instance, opcje)
 	end
 
 	-- ZESTAW (v3): co postać ma w slotach i w broni — zestawy buduje serwer (Wzorcowe.zestaw)
-	self:_naglowekRzedu(karta, "ZESTAW POSTACI", 0.56)
+	self:_naglowekRzedu(karta, "CHARACTER SET", 0.56)
 	local rzadZ = self:_nowy("Frame", { Name = "Zestawy", BackgroundTransparency = 1, Position = UDim2.fromScale(0.035, 0.605),
 		Size = UDim2.fromScale(0.93, 0.085), ZIndex = 3 }, karta)
 	for i, z in ZESTAWY do
@@ -332,7 +345,7 @@ function Wybor.pokaz(playerGui: Instance, opcje)
 	end
 
 	-- POZIOM
-	self:_naglowekRzedu(karta, "POZIOM (OBU STRON)", 0.705)
+	self:_naglowekRzedu(karta, "LEVEL (BOTH SIDES)", 0.705)
 	local rzadP = self:_nowy("Frame", { Name = "Poziomy", BackgroundTransparency = 1, Position = UDim2.fromScale(0.035, 0.75),
 		Size = UDim2.fromScale(0.44, 0.085), ZIndex = 3 }, karta)
 	for i, p in POZIOMY do
@@ -360,12 +373,12 @@ function Wybor.pokaz(playerGui: Instance, opcje)
 	self:_nowy("UICorner", { CornerRadius = UDim.new(0.22, 0) }, wb)
 	self:_obrys(wb, 5)
 	self.napisWalcz = self:_tekst(wb, { Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52),
-		Size = UDim2.fromScale(0.86, 0.7), Font = NAGLOWKI, Text = "WALCZ!", TextColor3 = K.zolty, ZIndex = 6 }, 5)
+		Size = UDim2.fromScale(0.86, 0.7), Font = NAGLOWKI, Text = "FIGHT!", TextColor3 = K.zolty, ZIndex = 6 }, 5)
 	self.walcz = wb
 	table.insert(self.polaczenia, wb.Activated:Connect(function()
 		local zostalo = if self.opcje.wolnaZa then self.opcje.wolnaZa() else 0
 		if zostalo > 0 then
-			self:komunikat(string.format("Poprzednia walka jeszcze trwa — za %d s", math.ceil(zostalo)))
+			self:komunikat(string.format("Previous fight is still running — wait %d s", math.ceil(zostalo)))
 			return
 		end
 		pamiec = table.clone(self.wybor)
@@ -380,7 +393,7 @@ function Wybor.pokaz(playerGui: Instance, opcje)
 	self.watek = task.spawn(function()
 		while gui.Parent do
 			local zostalo = if self.opcje.wolnaZa then self.opcje.wolnaZa() else 0
-			self.napisWalcz.Text = if zostalo > 0 then string.format("ZA %d s", math.ceil(zostalo)) else "WALCZ!"
+			self.napisWalcz.Text = if zostalo > 0 then string.format("WAIT %d", math.ceil(zostalo)) else "FIGHT!"
 			wb.BackgroundColor3 = if zostalo > 0 then K.szary else K.czerwony
 			task.wait(0.25)
 		end

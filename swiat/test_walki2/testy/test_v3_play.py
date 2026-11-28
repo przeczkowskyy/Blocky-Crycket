@@ -12,7 +12,7 @@ Przygotowane bez Studio 17.11.2026 i NIEURUCHOMIONE (praca offline). Przed uruch
 
 LISTA KONTROLNA (części, --tylko):
   pomijanie  D-078 — PIERWSZA część (pamięć serwera jest pusta tylko na starcie sesji Play):
-             P1  pierwsza walka z Leśnym Slime'em: brak przycisku POMIŃ, w jego miejscu „PIERWSZE SPOTKANIE…”,
+             P1  pierwsza walka z Leśnym Slime'em: brak przycisku SKIP, w jego miejscu „FIRST ENCOUNTER…”,
                  zgoda serwera = false (atrybut OstatniPowodPominiecia = pierwsza_walka);
              P2  spacja nic nie pomija (OstatnieOdrzuconePominiecia ≥ 1, walka trwa); haczyk "pomin" bez wymuszenia też nie;
              P3  próba oszukania z klienta: Zdalne/PominiecieWalki2:InvokeServer("pomin", "TestWalki2") → ok = false,
@@ -34,10 +34,10 @@ LISTA KONTROLNA (części, --tylko):
              licznik tur z dziennika), krwawienie, spowolnienie (lód, BEZ „TRACI TURĘ!”), ogłuszenie (gwiazdki przy
              trollu i Miażdżącym ciosie, pnącza przy Uścisku korzeni, „TRACI TURĘ!” w turze celu), zdarcie pancerza,
              wzmocnienie (Skupienie), tarcza −N% na 3 tury (Kamienna skóra, Bariera; bez „zapasu”, „TARCZA −n”).
-  blok       blok każdej klasy i każdego potwora: napis „BLOK −75%” (z czesc_przez_blok) i liczba tego, co przeszło;
+  blok       blok każdej klasy i każdego potwora: dymek „BLOCK!” (28.11: bez procentu) i liczba tego, co przeszło;
              Wojownik — iskry przy tarczy, bez łuku parady; pozostali — łuk parady (części „Parada”); zablokowana
              umiejętność bez efektu.
-  wskrzeszenie  gracza, przeciwnika (lustro) i obu: światło (części „Swiatlo”), napis „WSKRZESZENIE!”, pasek życia
+  wskrzeszenie  gracza, przeciwnika (lustro) i obu: światło (części „Swiatlo”), dymek „REVIVE!”, pasek życia
              z 0 do życia z dziennika, pióro legendy szare po użyciu, walka trwa dalej; OstatnieWskrzeszenia = „g/w”.
   pasywki    zapowiedź na starcie (zestaw „pasywki”, każda klasa, poziom 10): karteczki PasywkaGracza z nazwami
              i premiami z danych, OstatniePasywki = sloty + broń; pióro legendy przy zestawie „wskrzeszenie”.
@@ -315,17 +315,18 @@ def test_mana(s, Z):
 def test_statusy(s, Z):
     # (pokaz, efekt, części ozdoby, oczekiwany napis przy nałożeniu (początek), znaczek na ikonie?)
     przypadki = [
-        ("trucizna_stosy", "trucizna", ["OzdobaNosnik"], "TRUCIZNA", "stosy"),
-        ("podpalenie_dluzsze", "podpalenie", ["OzdobaNosnik"], "PODPALENIE", None),
-        ("krwawienie", "krwawienie", ["OzdobaNosnik"], "KRWAWIENIE", None),
-        ("spowolnienie", "spowolnienie", ["Krysztal", "LodStopy"], "SPOWOLNIENIE", None),
-        ("ogluszenie_gwiazdki", "ogluszenie", ["Gwiazdka"], "OGŁUSZENIE", None),
-        ("ogluszenie_miazdzacy", "ogluszenie", ["Gwiazdka"], "OGŁUSZENIE", None),
-        ("ogluszenie_pnacza", "ogluszenie", ["Pnacze", "Lisc"], "OGŁUSZENIE", None),
-        ("zdarcie", "zdarcie_pancerza", ["Pekniecie"], "ZDARTY PANCERZ", None),
-        ("skupienie", "skupienie", ["BlaskKrag"], "SKUPIENIE", None),
-        ("tarcza_kamienna", "kamienna_skora", ["Kamien", "KamiennaPowloka"], "KAMIENNA SKÓRA −", "procent"),
-        ("tarcza_bariera", "bariera", ["Banka"], "BARIERA −", "procent"),
+        # 28.11.2026: napisy po angielsku (InterfejsWalki2 tłumaczy napisy efektów), minus jako „-”
+        ("trucizna_stosy", "trucizna", ["OzdobaNosnik"], "POISON", "stosy"),
+        ("podpalenie_dluzsze", "podpalenie", ["OzdobaNosnik"], "BURN", None),
+        ("krwawienie", "krwawienie", ["OzdobaNosnik"], "BLEED", None),
+        ("spowolnienie", "spowolnienie", ["Krysztal", "LodStopy"], "SLOW", None),
+        ("ogluszenie_gwiazdki", "ogluszenie", ["Gwiazdka"], "STUN", None),
+        ("ogluszenie_miazdzacy", "ogluszenie", ["Gwiazdka"], "STUN", None),
+        ("ogluszenie_pnacza", "ogluszenie", ["Pnacze", "Lisc"], "STUN", None),
+        ("zdarcie", "zdarcie_pancerza", ["Pekniecie"], "ARMOR BREAK", None),
+        ("skupienie", "skupienie", ["BlaskKrag"], "FOCUS", None),
+        ("tarcza_kamienna", "kamienna_skora", ["Kamien", "KamiennaPowloka"], "STONE SKIN -", "procent"),
+        ("tarcza_bariera", "bariera", ["Banka"], "BARRIER -", "procent"),
     ]
     for pokaz, efekt, czesci, napis, znaczek in przypadki:
         o = Z[pokaz]
@@ -363,7 +364,7 @@ def test_statusy(s, Z):
         if efekt == "ogluszenie" and traci is not None:
             przewin(s, d[traci]["t"] + 0.3)
             t2 = napisy(s)
-            ok = ok and "TRACI TURĘ!" in t2
+            ok = ok and "LOSES TURN!" in t2
             zrzut(s, "traci_ture")
             opis += ", utrata tury: %s" % t2
         if efekt == "spowolnienie":
@@ -396,7 +397,8 @@ def test_blok(s, Z):
         cz = czesci_sceny(s, ["Parada", "ParadaBlysk"])
         procent = round((1 - w["czesc_przez_blok"]) * 100)
         tarcza = kto == "wojownik"
-        ok = ("BLOK −%d%%" % procent) in teksty and ("−%d" % z["obrazenia"]) in teksty and ((cz["Parada"] == 0) == tarcza)
+        _ = procent  # 28.11: dymek „BLOCK!” bez procentu zatrzymania
+        ok = "BLOCK!" in teksty and ("-%d" % z["obrazenia"]) in teksty and ((cz["Parada"] == 0) == tarcza)
         zrzut(s, "blok_%s" % kto)
         wynik("blok %s (%s, zd. %d)" % (kto, opis_o(o), idx + 1), ok, "napisy %s, parada %s" % (teksty, cz))
         s.steruj('"pomin", true')
@@ -434,7 +436,7 @@ def test_wskrzeszenie(s, Z):
                 zrzut(s, pokaz)
                 pierwsze = False
             st = przewin(s, z["t"] + z["trwa"] - 0.02)
-            if st.get(pole) != z["wartosc"] or cz["Swiatlo"] == 0 or "WSKRZESZENIE!" not in teksty:
+            if st.get(pole) != z["wartosc"] or cz["Swiatlo"] == 0 or "REVIVE!" not in teksty:
                 zle.append("zd. %d: pasek %s (oczek. %d), światło %s, napisy %s" % (i + 1, st.get(pole), z["wartosc"], cz, teksty))
             leg = s.luau('local g = game:GetService("Players").LocalPlayer.PlayerGui.TestWalki2Cutscenka '
                          'local t = g:FindFirstChild("%s", true) local l = t and t:FindFirstChild("Legenda", true) '

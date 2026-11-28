@@ -602,15 +602,16 @@ class Pokrycie(unittest.TestCase):
                 self.assertTrue(o["linia"], "%s: pusta zapowiedź" % pid)
                 if p.get("wskrzeszenie", 0) > 0:
                     self.assertTrue(o["legendarna"])
-                    self.assertIn("%d%% życia" % round(p["wskrzeszenie"] * 100), o["linia"])
+                    self.assertIn("%d%% HP" % round(p["wskrzeszenie"] * 100), o["linia"])
                 widziane += 1
         self.assertEqual(widziane, len(S.PASYWNE) + len(S.PASYWKI_BRONI))
         # przykłady z danych (bez liczb na sztywno w kliencie — tu sprawdzamy tylko format)
         o = LM.z_luau(wolaj(_I, PLAN, "opisPasywki", dane_l, "kolos", "slot", et_l)[0])
-        self.assertEqual(o["linia"], "+%d%% życia · +%d%% obrażeń" % (round(S.PASYWNE["kolos"]["modyfikatory"]["zycie"] * 100),
+        # 28.11.2026: zapowiedzi pasywek po angielsku (pytanie 120)
+        self.assertEqual(o["linia"], "+%d%% HP · +%d%% damage" % (round(S.PASYWNE["kolos"]["modyfikatory"]["zycie"] * 100),
                                                                     round(S.PASYWNE["kolos"]["modyfikatory"]["cios"] * 100)))
         o = LM.z_luau(wolaj(_I, PLAN, "opisPasywki", dane_l, "ognista_rozdzka", "bron", et_l)[0])
-        self.assertEqual(o["linia"], "+2 tury podpalenia")
+        self.assertEqual(o["linia"], "+2 turns of burn")
 
     def test_aktorzy_portrety_ikony_i_efekty_v3(self):
         klucze = {w["klucz"] for w in A.AKTORZY}

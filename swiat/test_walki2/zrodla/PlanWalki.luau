@@ -453,7 +453,7 @@ function P.liczebnik(n: number, jeden: string, kilka: string, wiele: string): st
 	return tostring(n) .. " " .. forma
 end
 
--- liczba z jedną cyfrą po przecinku tylko wtedy, gdy jest potrzebna („4”, „2,5”)
+-- liczba z jedną cyfrą po kropce tylko wtedy, gdy jest potrzebna („4”, „2.5”; napisy po angielsku — pytanie 120)
 local function ladnie(x: number): string
 	local dz = zaokraglij(math.abs(x) * 10)
 	local calosc = math.floor(dz / 10)
@@ -461,28 +461,29 @@ local function ladnie(x: number): string
 	if reszta == 0 then
 		return string.format("%d", calosc)
 	end
-	return string.format("%d,%d", calosc, reszta)
+	return string.format("%d.%d", calosc, reszta)
 end
 
 local function znak(x: number): string
-	return if x < 0 then "−" else "+"
+	return if x < 0 then "-" else "+"
 end
 
 -- jedna premia: etykieta = { tekst, jednostka = "%" | "pp" | "pkt" | "tury" | "stosy" | "x", odwrot? }
 local function premia(wartosc: number, etykieta: any): string
 	local j = etykieta.jednostka
-	if j == "%" then
+	-- 28.11.2026: po angielsku („+4% HP”, „+2 turns of burn”, „+1 max poison stack”); punkty procentowe (pp)
+	-- pokazujemy jak procent — gracz nie odróżnia ich na karteczce
+	local n = zaokraglij(math.abs(wartosc))
+	if j == "%" or j == "pp" then
 		return znak(wartosc) .. ladnie(wartosc * 100) .. "% " .. etykieta.tekst
-	elseif j == "pp" then
-		return znak(wartosc) .. ladnie(wartosc * 100) .. " pp " .. etykieta.tekst
 	elseif j == "tury" then
-		return znak(wartosc) .. P.liczebnik(zaokraglij(math.abs(wartosc)), "tura", "tury", "tur") .. " " .. etykieta.tekst
+		return znak(wartosc) .. tostring(n) .. (if n == 1 then " turn of " else " turns of ") .. etykieta.tekst
 	elseif j == "stosy" then
-		return znak(wartosc) .. P.liczebnik(zaokraglij(math.abs(wartosc)), "stos", "stosy", "stosów") .. " " .. etykieta.tekst
+		return znak(wartosc) .. tostring(n) .. " max " .. etykieta.tekst .. (if n == 1 then " stack" else " stacks")
 	elseif j == "x" then
 		local setne = zaokraglij(math.abs(wartosc) * 100)
 		local calosc = math.floor(setne / 100)
-		return znak(wartosc) .. string.format("%d,%02d", calosc, setne - calosc * 100) .. " " .. etykieta.tekst
+		return znak(wartosc) .. string.format("%d.%02d", calosc, setne - calosc * 100) .. " " .. etykieta.tekst
 	end
 	return znak(wartosc) .. ladnie(wartosc) .. " " .. etykieta.tekst
 end
@@ -500,7 +501,7 @@ function P.opisPasywki(Dane: any, id: string, zrodlo: string, etykiety: any): an
 	local braki = {}
 	local wsk = liczba(def.wskrzeszenie, 0)
 	if wsk > 0 then
-		table.insert(czesci, "raz na walkę: powrót z " .. ladnie(wsk * 100) .. "% życia")
+		table.insert(czesci, "once per fight: back with " .. ladnie(wsk * 100) .. "% HP")
 	end
 	local mods = def.modyfikatory or {}
 	local uzyte = {}
