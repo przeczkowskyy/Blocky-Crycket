@@ -1104,6 +1104,7 @@ Gra: bc
 
 Szczegóły: do Waszej odpowiedzi agent niczego nie usuwa ani nie zamienia; status D-145 bez zmian (dopisek pod decyzją). Paweł 26.11 wieczorem pracował nad kotami ras i podglądem „kot wybranej rasy jako postać gracza”. Koszt zamiany w świecie i walce (kot-wojownik i kot-zwiadowca z własnymi ruchami): ok. 1–1,5 mln tokenów. Zdanie agenta (D-114): jedna rodzina postaci jest czytelniejsza dla gracza i miniatury niż mieszanka; o tym, która, powinna rozstrzygnąć próba z graczami, nie gust.
 **Odpowiedź:**
+- Karol (2026-11-28, na czacie; zapisał agent): „Ja osobiście byłem za tym, żeby zachować ludzkie klasy, a jedynie kot jest magiem. Wtedy nasza nazwa by została.” Paweł (lista z 28.11): w walce kot wybranej rasy. Do wspólnej decyzji agent nie zamienia ludzi na koty ani w świecie, ani w walce.
 
 ## 112. Gdzie gracz zmienia strój po usunięciu przymierzalni?
 - Przymierzalnia stała w starej wiosce i była jedynym wejściem do okna strojów; zniknęła razem z wioską (D-159).
