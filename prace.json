@@ -2,25 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-28T20:30:34+01:00",
+ "aktualizacja": "2026-11-28T20:33:05+01:00",
  "prace": [
-  {
-   "id": "brama-klodka2",
-   "tytul": "Brama Leśna z kłódką i kluczem (D-170)",
-   "stan": "w_toku",
-   "etap": "Brama gotowa, próba 12/12, README",
-   "start": "2026-11-28T19:54:56+01:00",
-   "koniec_szacowany": "2026-11-28T21:54:56+01:00",
-   "aktualizacja": "2026-11-28T20:30:34+01:00",
-   "obszary": [
-    "swiat/miasteczko_bazar/budynki/brama_lesna.py",
-    "swiat/brama_klodka",
-    "swiat/stan_gracza",
-    "studio:BramaKlodka"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "smok-mapa2-gra",
    "tytul": "Gra o smoku: mapa v2 w grze — etap płaski, potem teren z wysokościami za przełącznikiem",
