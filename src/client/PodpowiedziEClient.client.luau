@@ -1,0 +1,299 @@
+--!strict
+-- Własne okienka podpowiedzi interakcji („E · Zagraj”) zamiast bazowych okienek ProximityPrompt Robloxa
+-- (Paweł 28.11: „okna interakcji pod nasz kreskowy styl, z lekką ciemną obwódką, popodmieniać z tych bazowych”).
+--
+-- Jak to działa: każdy ProximityPrompt w Workspace dostaje u gracza styl Custom (zmiana tylko lokalna, na czas gry —
+-- skrypty i części Karola, które tworzą podpowiedzi, nie są zmieniane), a ProximityPromptService.PromptShown /
+-- PromptHidden rysuje naszą tabliczkę. Działanie podpowiedzi (klawisz, zasięg, przytrzymanie, Triggered) zostaje
+-- silnikowe; dotyk i mysz obsługuje przycisk na tabliczce (InputHoldBegin / InputHoldEnd).
+-- Wygląd: kremowa tabliczka z ciemną obwódką, żółty klawisz z literą, nazwa obiektu na ciemnej plakietce nad akcją.
+-- Grafiki z Higgsfield (zestaw PodpowiedzE, wgrane 28.11 za zgodą Pawła) — tabela OBRAZY; gdy pole jest puste,
+-- element rysuje się ramką. Tabliczka i plakietka są 9-slice (zaokrąglone końce się nie rozciągają).
+-- Wyłączenie: atrybut gracza PodpowiedziWlasne = false przywraca bazowe okienka Robloxa.
+local Players = game:GetService("Players")
+local PPS = game:GetService("ProximityPromptService")
+local UIS = game:GetService("UserInputService")
+local TS = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+local TUSZ = Color3.fromRGB(46, 32, 34)
+local KREM = Color3.fromRGB(252, 236, 200)
+local ZLOTO = Color3.fromRGB(255, 204, 64)
+local DREWNO = Color3.fromRGB(96, 62, 44)
+
+-- po wgraniu grafik: rbxassetid tabliczki, plakietki nazwy, klawisza i przycisku dotyku (puste = rysowane ramki)
+-- Paweł 28.11 (po próbie z grafikami): zostają RYSOWANE ramki. Grafiki są wgrane — żeby wrócić do nich, wpisać ID:
+--   tabliczka 119604360960100, plakietka 124580803192008, klawisz 134291625316207, dotyk 93237524470876
+local OBRAZY = { tabliczka = "", plakietka = "", klawisz = "", dotyk = "" }
+-- wycinek nieprzezroczystej części obrazu 512 × 512 (offset, rozmiar) i środek 9-slice względem wycinka
+type Ciecie = { off: Vector2, roz: Vector2, srodek: Rect?, skala: number? }
+local CIECIE: { [string]: Ciecie } = {
+	tabliczka = { off = Vector2.new(8, 162), roz = Vector2.new(497, 188), srodek = Rect.new(100, 30, 397, 158), skala = 0.32 },
+	plakietka = { off = Vector2.new(7, 167), roz = Vector2.new(498, 178), srodek = Rect.new(90, 30, 408, 148), skala = 0.17 },
+	klawisz = { off = Vector2.new(8, 11), roz = Vector2.new(495, 490) },
+	dotyk = { off = Vector2.new(8, 18), roz = Vector2.new(495, 476) },
+}
+
+local NAZWY_KLAWISZY: { [Enum.KeyCode]: string } = {
+	[Enum.KeyCode.ButtonX] = "X", [Enum.KeyCode.ButtonY] = "Y", [Enum.KeyCode.ButtonA] = "A", [Enum.KeyCode.ButtonB] = "B",
+	[Enum.KeyCode.Return] = "↵", [Enum.KeyCode.Space] = "␣",
+}
+
+local function wlaczone(): boolean
+	return player:GetAttribute("PodpowiedziWlasne") ~= false
+end
+
+local function obrys(rodzic: Instance, grubosc: number, kolor: Color3?)
+	local s = Instance.new("UIStroke")
+	s.Thickness, s.Color = grubosc, kolor or TUSZ
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	s.Parent = rodzic
+end
+local function rog(rodzic: Instance, promien: number)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(promien, 0)
+	c.Parent = rodzic
+end
+local function napis(rodzic: Instance, tekst: string, kolor: Color3, obrysTekstu: number): TextLabel
+	local l = Instance.new("TextLabel")
+	l.BackgroundTransparency = 1
+	l.FontFace, l.TextScaled, l.TextColor3, l.Text = FONT, true, kolor, tekst
+	if obrysTekstu > 0 then
+		local s = Instance.new("UIStroke")
+		s.Thickness, s.Color = obrysTekstu, TUSZ
+		s.Parent = l
+	end
+	l.Parent = rodzic
+	return l
+end
+local function tlo(rodzic: Instance, klucz: string, kolor: Color3, promien: number): GuiObject
+	local obraz = OBRAZY[klucz] or ""
+	if obraz ~= "" then
+		local i = Instance.new("ImageLabel")
+		i.BackgroundTransparency, i.Image, i.ScaleType = 1, obraz, Enum.ScaleType.Stretch
+		i.Size = UDim2.fromScale(1, 1)
+		local c = CIECIE[klucz]
+		if c then
+			i.ImageRectOffset, i.ImageRectSize = c.off, c.roz
+			if c.srodek then
+				i.ScaleType, i.SliceCenter, i.SliceScale = Enum.ScaleType.Slice, c.srodek, c.skala or 1
+			end
+		end
+		i.Parent = rodzic
+		return i
+	end
+	local f = Instance.new("Frame")
+	f.BackgroundColor3, f.BorderSizePixel = kolor, 0
+	f.Size = UDim2.fromScale(1, 1)
+	rog(f, promien)
+	obrys(f, 3)
+	f.Parent = rodzic
+	return f
+end
+
+type Okno = { gui: BillboardGui, skala: UIScale, pasek: Frame?, polaczenia: { RBXScriptConnection } }
+local okna: { [ProximityPrompt]: Okno } = {}
+
+local function zbuduj(prompt: ProximityPrompt, wejscie: Enum.ProximityPromptInputType): Okno
+	local maObiekt = prompt.ObjectText ~= ""
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "PodpowiedzE"
+	gui.AlwaysOnTop, gui.LightInfluence, gui.ResetOnSpawn = true, 0, false
+	gui.Size = UDim2.fromOffset(300, if maObiekt then 96 else 66)
+	gui.SizeOffset = Vector2.new(prompt.UIOffset.X / 300, 0.5 + prompt.UIOffset.Y / 96)
+	gui.Adornee = prompt.Parent
+	gui.Active = true
+	local skala = Instance.new("UIScale")
+	skala.Scale = 0.6
+	skala.Parent = gui
+
+	-- plakietka z nazwą obiektu (nad akcją)
+	if maObiekt then
+		local plak = Instance.new("Frame")
+		plak.BackgroundTransparency = 1
+		plak.AnchorPoint, plak.Position, plak.Size = Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0), UDim2.new(0.74, 0, 0, 30)
+		plak.Parent = gui
+		tlo(plak, "plakietka", DREWNO, 0.5)
+		local l = napis(plak, prompt.ObjectText, KREM, 0)
+		l.AnchorPoint, l.Position, l.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.88, 0.62)
+	end
+
+	-- tabliczka akcji: klawisz po lewej, napis po prawej; cała jest przyciskiem (dotyk i mysz)
+	local tab = Instance.new("TextButton")
+	tab.Name = "Tabliczka"
+	tab.Text, tab.BackgroundTransparency, tab.AutoButtonColor = "", 1, false
+	tab.AnchorPoint, tab.Position, tab.Size = Vector2.new(0.5, 1), UDim2.fromScale(0.5, 1), UDim2.new(1, -8, 0, 60)
+	tab.Parent = gui
+	tlo(tab, "tabliczka", KREM, 0.32)
+	local klawisz = Instance.new("Frame")
+	klawisz.BackgroundTransparency = 1
+	klawisz.AnchorPoint, klawisz.Position, klawisz.Size = Vector2.new(0, 0.5), UDim2.new(0, 8, 0.5, 0), UDim2.fromOffset(46, 46)
+	klawisz.Parent = tab
+	if wejscie == Enum.ProximityPromptInputType.Touch then
+		tlo(klawisz, "dotyk", Color3.fromRGB(64, 196, 204), 0.5)
+		if OBRAZY.dotyk == "" then -- grafika ma już dłoń; bez grafiki rysujemy ją znakiem
+			local l = napis(klawisz, "👆", Color3.new(1, 1, 1), 0)
+			l.AnchorPoint, l.Position, l.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.62, 0.62)
+		end
+	else
+		tlo(klawisz, "klawisz", ZLOTO, 0.24)
+		local kod = if wejscie == Enum.ProximityPromptInputType.Gamepad then prompt.GamepadKeyCode else prompt.KeyboardKeyCode
+		local tekst = NAZWY_KLAWISZY[kod] or UIS:GetStringForKeyCode(kod)
+		if tekst == "" then
+			tekst = kod.Name
+		end
+		local l = napis(klawisz, tekst, Color3.new(1, 1, 1), 2.5)
+		l.AnchorPoint, l.Position, l.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.66, 0.66)
+	end
+	local akcja = napis(tab, if prompt.ActionText ~= "" then prompt.ActionText else "Interact", TUSZ, 0)
+	akcja.AnchorPoint, akcja.Position, akcja.Size = Vector2.new(0, 0.5), UDim2.new(0, 64, 0.5, 0), UDim2.new(1, -78, 0.56, 0)
+	akcja.TextXAlignment = Enum.TextXAlignment.Left
+	local limit = Instance.new("UITextSizeConstraint")
+	limit.MaxTextSize, limit.MinTextSize = 28, 10
+	limit.Parent = akcja
+
+	-- pasek przytrzymania (tylko gdy podpowiedź wymaga przytrzymania)
+	local pasek: Frame? = nil
+	if prompt.HoldDuration > 0 then
+		local tor = Instance.new("Frame")
+		tor.BackgroundColor3, tor.BorderSizePixel = Color3.fromRGB(214, 190, 150), 0
+		tor.AnchorPoint, tor.Position, tor.Size = Vector2.new(0, 1), UDim2.new(0, 64, 1, -7), UDim2.new(1, -80, 0, 6)
+		rog(tor, 0.5)
+		tor.Parent = tab
+		local p = Instance.new("Frame")
+		p.BackgroundColor3, p.BorderSizePixel = Color3.fromRGB(96, 196, 84), 0
+		p.Size = UDim2.fromScale(0, 1)
+		rog(p, 0.5)
+		p.Parent = tor
+		pasek = p
+	end
+
+	local okno: Okno = { gui = gui, skala = skala, pasek = pasek, polaczenia = {} }
+	local function dodaj(c: RBXScriptConnection)
+		table.insert(okno.polaczenia, c)
+	end
+	dodaj(tab.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+			prompt:InputHoldBegin()
+		end
+	end))
+	dodaj(tab.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+			prompt:InputHoldEnd()
+		end
+	end))
+	dodaj(prompt.PromptButtonHoldBegan:Connect(function()
+		TS:Create(skala, TweenInfo.new(0.08), { Scale = 0.94 }):Play()
+		if pasek then
+			pasek.Size = UDim2.fromScale(0, 1)
+			TS:Create(pasek, TweenInfo.new(prompt.HoldDuration, Enum.EasingStyle.Linear), { Size = UDim2.fromScale(1, 1) }):Play()
+		end
+	end))
+	dodaj(prompt.PromptButtonHoldEnded:Connect(function()
+		TS:Create(skala, TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+		if pasek then
+			TS:Create(pasek, TweenInfo.new(0.12), { Size = UDim2.fromScale(0, 1) }):Play()
+		end
+	end))
+	gui.Parent = player:WaitForChild("PlayerGui")
+	TS:Create(skala, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+	return okno
+end
+
+local function zamknij(prompt: ProximityPrompt)
+	local okno = okna[prompt]
+	if not okno then
+		return
+	end
+	okna[prompt] = nil
+	for _, c in ipairs(okno.polaczenia) do
+		c:Disconnect()
+	end
+	local t = TS:Create(okno.skala, TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Scale = 0.5 })
+	t:Play()
+	task.delay(0.12, function()
+		okno.gui:Destroy()
+	end)
+end
+
+PPS.PromptShown:Connect(function(prompt, wejscie)
+	if prompt.Style ~= Enum.ProximityPromptStyle.Custom or not wlaczone() then
+		return
+	end
+	zamknij(prompt)
+	okna[prompt] = zbuduj(prompt, wejscie)
+end)
+PPS.PromptHidden:Connect(zamknij)
+
+-- każda podpowiedź w Workspace dostaje u gracza styl Custom (także te, które powstaną później)
+local function przejmij(d: Instance)
+	if d:IsA("ProximityPrompt") then
+		if wlaczone() then
+			if d.Style == Enum.ProximityPromptStyle.Default then
+				d:SetAttribute("PodpowiedzBazowa", true)
+				d.Style = Enum.ProximityPromptStyle.Custom
+			end
+		elseif d:GetAttribute("PodpowiedzBazowa") then
+			d.Style = Enum.ProximityPromptStyle.Default
+		end
+	end
+end
+for _, d in ipairs(workspace:GetDescendants()) do
+	przejmij(d)
+end
+workspace.DescendantAdded:Connect(przejmij)
+player:GetAttributeChangedSignal("PodpowiedziWlasne"):Connect(function()
+	for _, d in ipairs(workspace:GetDescendants()) do
+		przejmij(d)
+	end
+end)
+
+-- Tabliczki imion NPC (Paweł 28.11: „okienka z nazwami NPC — tylko napisy, bez tych przezroczystych ramek”).
+-- Tabliczki tworzy skrypt NPC Karola (Workspace/NpcLokalni/<Npc>/Tabliczka/Nazwa); tu, tylko u gracza, znika ciemna
+-- półprzezroczysta ramka, a napisy dostają ciemny obrys, żeby były czytelne na każdym tle. Skrypt Karola bez zmian.
+local function bezRamki(gui: Instance)
+	if not gui:IsA("BillboardGui") or gui.Name ~= "Nazwa" or not wlaczone() then
+		return
+	end
+	for _, d in ipairs(gui:GetDescendants()) do
+		if d:IsA("Frame") then
+			d.BackgroundTransparency = 1
+			for _, s in ipairs(d:GetChildren()) do
+				if s:IsA("UIStroke") then
+					s.Enabled = false
+				end
+			end
+		elseif d:IsA("TextLabel") and not d:FindFirstChild("ObrysNapisu") then
+			local s = Instance.new("UIStroke")
+			s.Name = "ObrysNapisu"
+			s.Thickness, s.Color = 2, TUSZ
+			s.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+			s.Parent = d
+		end
+	end
+end
+local function pilnujNpc(folder: Instance)
+	for _, d in ipairs(folder:GetDescendants()) do
+		bezRamki(d)
+	end
+	folder.DescendantAdded:Connect(function(d)
+		task.defer(function()
+			bezRamki(d)
+			local g = d:FindFirstAncestor("Nazwa")
+			if g then
+				bezRamki(g)
+			end
+		end)
+	end)
+end
+local npc = workspace:FindFirstChild("NpcLokalni")
+if npc then
+	pilnujNpc(npc)
+else
+	workspace.ChildAdded:Connect(function(c)
+		if c.Name == "NpcLokalni" then
+			pilnujNpc(c)
+		end
+	end)
+end

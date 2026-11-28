@@ -809,8 +809,12 @@ local function finalWyklucia(j: Jajko, wynik: any, kolor: Color3, kino: Kino?)
 	-- ze słupa światła wyłania się trafiony pet (nazwa nad nim, rzadkość pod nim); słup przygasa, żeby go nie zasłaniał
 	task.wait(0.45)
 	wylonPeta(j, wynik, kolor)
-	TS:Create(j.slup, TweenInfo.new(WZLOT_S), { Transparency = 0.6 }):Play()
-	TS:Create(j.poswiata, TweenInfo.new(WZLOT_S), { Transparency = 0.86 }):Play()
+	-- Paweł 28.11: smuga światła zasłaniała peta przez całą scenkę (słup przygasał tylko do 0,6) — pet ma być widoczny
+	-- w 100%. Słup i jego poświata gasną całkiem, zanim pet skończy się wznosić, a światło rdzenia słabnie, żeby
+	-- nie prześwietlało modelu.
+	TS:Create(j.slup, TweenInfo.new(WZLOT_S * 0.7), { Transparency = 1 }):Play()
+	TS:Create(j.poswiata, TweenInfo.new(WZLOT_S * 0.7), { Transparency = 1 }):Play()
+	TS:Create(j.swiatlo, TweenInfo.new(WZLOT_S), { Brightness = 1.5 }):Play()
 	task.wait(WZLOT_S * 0.75)
 	if kino then
 		dymek(kino.gui, if wynik.nowy then "NEW PET!" else "AGAIN!", 0.79, 0.3, if wynik.nowy then "F08A1D" else "2F9BE8", 0.3, true)

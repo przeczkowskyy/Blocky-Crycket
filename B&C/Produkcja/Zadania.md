@@ -7,6 +7,26 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] Agent Karola (po zgodzie Karola, pytania 122–124): przebudowa miasteczka w stylu low poly z konturem w generatorze — plac większy, Training Center +50% (miejsce na NPC obrony), portal i wrota lochów/twierdzy jako „w budowie”, wnętrza z nowymi elementami przy tym samym układzie i NPC; lista: `build/raport2811/dla_agenta_karola.md` (Paweł wysyła na Telegram) · agent Karola · #wysoki #gra/bc
+- [ ] Agent Karola: scenka Bramy Leśnej (klucz, dymek OPEN!, łańcuchy spadają) i przejście pieszo do lasu, teleport zostaje (D-170) · agent Karola · #wysoki #gra/bc
+- [ ] Agent Karola: otoczenie Lasu, Bagna i Dżungli lekko w stylu low poly z obrysem (przeciwnicy, ich modele i jajka bez zmian) i bardziej szczegółowe miniatury krain z obrysem na mapie Teleportu (D-171) · agent Karola · #średni #gra/bc
+- [ ] Agent Karola: ekran walki i zwycięstwa w naszej kresce z elementów `WalkaUI` (wgrane 28.11), kot wybranej rasy w walce; portret rasy gracza razem z ramką (jak w HUD); komiksowe dymki z wyklucia jajka przy trafieniu, krytyku, uniku i bloku, każde zdarzenie w innym kolorze napisu (D-169) · agent Karola · #średni #gra/bc
+- [ ] Agent Karola: jeśli paczka tekstur CsTex nie wystarcza do nowego stylu (dachówka, drewno bez słojów, mech, piasek, Bagno, Dżungla), wygenerować nowy zestaw w tym stylu skillem `asset` (Higgsfield, 1 arkusz); upload po „tak” Karola albo Pawła · agent Karola · #niski #gra/bc
+- [x] 2026-11-28: lekki obrys kota i peta gracza (D-172), makieta lasu low poly z bramą i kłódką (D-171, D-170), kontur na podglądzie miasteczka #gra/bc
+- [ ] Karol: obejrzeć `MiasteczkoLowPolyPodglad` i `LasLowPolyPodglad` w Studio i odpowiedzieć na pytania 122 (styl miasteczka i lasu), 123 (ekran walki), 124 (brama z kłódką) · Karol · #wysoki #gra/bc
+- [ ] Limit 31 Highlightów: sala wyboru klasy trzyma 17 także poza salą — wyłączać je, gdy gracz jej nie widzi (warunek dla kolejnych obrysów) · agent Pawła albo Karola · #średni #gra/bc
+- [x] 2026-11-28: mistrz gier — kamera za pionkiem, okienko kostki przy rzucie, licznik nad pionkiem, nagroda jako plakietka pod tabliczką; niewidzialne ściany miasteczka z powrotem na miejscach z generatora #gra/bc
+- [ ] Paweł: obejrzeć w Play okienko kostki, licznik nad pionkiem i plakietkę nagrody (wgrane 28.11, nieoglądane) oraz kamerę na trzech dalszych bokach planszy · Paweł · #wysoki #gra/bc
+- [ ] Karol: kamera rzutu z góry (Twoja z 27.11) zastąpiona okienkiem kostki — daj znać, jeśli wolisz inaczej · Karol · #niski #gra/bc
+- [x] 2026-11-28: praca Pawła z 26–28.11 na GitHubie (scalenie z 97 zmianami, konflikty rozwiązane bez strat); kamera mistrza gier pod kątem od przodu, zmierzona w Play #gra/bc
+- [x] 2026-11-28: podgląd stylu low poly miasteczka w Studio (`MiasteczkoLowPolyPodglad`) i makieta ekranu walki — propozycje D-168, D-169 #gra/bc
+- [ ] Karol: obejrzeć podgląd low poly w Studio i odpowiedzieć na pytanie 122 (styl miasteczka) oraz 123 (ekran walki Pawła) · Karol · #wysoki #gra/bc
+- [ ] Paweł: obejrzeć makietę ekranu walki i powiedzieć „tak” na wgranie 10 elementów `WalkaUI`; potem nakładka ekranu walki i zwycięstwa po stronie Pawła (D-169) · Paweł, agent Pawła · #średni #gra/bc
+- [ ] Po odpowiedzi na pytanie 122: styl i większy plac w generatorze miasteczka albo usunięcie podglądu `MiasteczkoLowPolyPodglad` · agent Karola albo Pawła · #średni #gra/bc
+- [x] 2026-11-26: zakładka SKILLS (3 sloty, kłódki, lista umiejętności z drzewka), podpowiedź przedmiotu, lupa porównania, rybka przy cenie, losowy towar sklepu — wdrożone, sprawdzone w Play na komputerze (bez telefonu); losowanie po odświeżeniu sprawdzić ręcznie — [[Okno Index i podpowiedź przedmiotu (propozycja)]] (Paweł)
+- [ ] Sprawdzić w Play przeciąganie umiejętności z zakładki SKILLS na pas slotów, strony plecaka w EQ i sklepie, wygląd na telefonie; potwierdzić przypisanie umiejętności drzewka do walki — [[Okno Index i podpowiedź przedmiotu (propozycja)]] · Paweł · #wysoki
+- [ ] Karol: zapis `SkillLoadout` (wybrane umiejętności w slotach) w stanie gracza i odczyt w silniku walki; losowanie towaru na serwerze sklepu (dziś losuje klient) · agent Karola · #średni
+- [x] 2026-11-26: Okno Index (pety według krain, przedmioty klasy z ikonami), awans z konfetti, 80 ikon przedmiotów Karola w grze — [[Okno Index i podpowiedź przedmiotu (propozycja)]] (Paweł)
 - [ ] Paweł: w Studio agent Karola dopisał 27.11 (zgoda Karola) bronie puli do trzech Twoich skryptów, których nie ma na GitHubie — `IkonyPrzedmiotow` (+10 ikon), `IndeksPrzedmioty` (+10 wpisów), `KotRasySwiatClient` (kot trzyma założoną broń z puli, slot „1” z jej ikoną). Przed wgraniem swoich wersji weź je ze Studio; `tools/indeks_dane.py` ma czytać też `swiat/postacie/bronie_klas_sklep.json`. Kot niesie broń prawie poziomo (Twoja poza dla wszystkich broni) — kostur wygląda jak włócznia · Paweł · #wysoki #gra/bc
 - [ ] Kostur Ucznia bywał w Play szary (tekstura się nie wczytywała); 27.11 grze nadane prawo „Use” do 36 tekstur i siatek broni (wcześniej tylko do modeli) — sprawdzić w Play; `swiat/postacie/bronie_klas_roblox.py` ma nadawać „Use” także teksturom i siatkom z importu GLB · agent: Karol · #średni #gra/bc
 - [ ] Bronie puli, do decyzji: liczby robocze (poziomy 1–10, ceny 35–725 Rybek, Broń +1…+3 i Int/Szczęście), etykieta puli na karcie sklepu (dziś „FOREST”), łuki w slocie broni czy w drugiej ręce (Zwiadowca może dziś nosić dwa łuki), chwyt Wałka; symulacja balansu D-165 nie widzi broni puli · Karol, Paweł · #średni #gra/bc
@@ -59,9 +79,13 @@ tags: [produkcja, zadania]
 - [ ] Karol: ocenić na słuch nową muzykę miasteczka w grze (A „targ kotów” i B „psotny” grają od 26.11; pętle po ok. 52 s, bo to próbki 60-sekundowe — dłuższe wersje wymagają nowego generowania) · Karol · #średni #gra/bc
 - [ ] Responsywność: lag przy otwieraniu sklepu i ekwipunku — pomiar i poprawka według odpowiedzi na pytanie 101 · agent Karola albo Pawła · #wysoki
 - [ ] Ekran ładowania z kotami zamiast ludzików (D-145; napis tytułu — pytanie 97) · agent Karola · #średni
-- [ ] HUD: usunąć na razie przycisk gildii i przerobić przyciski na podłużne (ikona po lewej, napis po prawej) według referencji Karola (Paweł 25.11, „na ostatnie zadanie”) · agent Pawła · #średni
-- [ ] Koty ras: dopracować modele do referencji z Higgsfield; elf i mroczny elf z jedną parą uszu, goblin zostaje (Paweł 25.11) · agent Pawła (Blender) · #średni
+- [ ] Modele 3D tarcz do pięciu zestawów wojownika według arkusza Pawła `assets/refs/przedmioty_rycerz/tarcze_zestawow.png` (pokrywka, wieko beczki, dno bańki w łaty, szalka wagi, tarcza giermka; opis w `CZYTAJ.md`) · agent Karola · #średni
+- [x] 2026-11-26: HUD — gildie ukryte, pięć podłużnych przycisków jeden pod drugim (ikona po lewej, napis po prawej), napisy w stylu z Figmy; sprawdzone w Play na komputerze, telefon do sprawdzenia — [[HUD]] (Paweł 25–26.11)
+- [ ] Koty ras, dalsze rundy: pasma włosów elfów, łaty na szacie goblina, pręgi orka i półboga; ujednolicić koty klas z nową bazą (pytanie 121) · agent Pawła · #średni
+- [x] 2026-11-25: koty ras bliżej referencji — nowa baza (uszy, rondo, oczy) i dodatki ras, w Studio i w wyborze rasy ([[Rasy jako koty — referencje]])
 - [ ] Figma: dokończyć makiety „MistrzGier — stół” (58:115) i „OknoQuestow — tablica” (58:130) na stronie „HUD Buttons”, gdy odnowi się limit wywołań planu Starter · agent Pawła · #niski
+- [ ] Mistrz gier, plansza „Treasure Loop”: ocena Pawła w grze (wielkość pól, kamera, stolik z tacą), test na telefonie, decyzja o układzie nagród (pytanie 37) · Paweł · #gra/bc
+- [x] 2026-11-26: mistrz gier — plansza 3D i kostka przeniesione z artefaktu Pawła „Treasure Loop” (pętla 36 pól, kot-czarodziej, taca z kostką); interfejs bez zmian · agent Pawła · #gra/bc
 - [x] 2026-11-25: [[Tablica questów (propozycja)]] (dzienne, osiągnięcia, szuflada), kowal z zakładkami ITEMS / INGREDIENTS, mistrz gier z planszą 3D na stole i własnym interfejsem, drzewko bez zakładki fortecy; 18 grafik wgranych po „tak” Pawła — w Studio, sprawdzone w Play (Paweł; pytania 98, 99, 105)
 - [x] 2026-11-25: HUD — przyciski po lewej w dwóch rzędach, Index zamiast Quests, szuflada questów, [[Okno petów (propozycja)]] pod przyciskiem Pets (Paweł; czeka na Karola: pytania 102 i 103)
 - [x] 2026-11-24: trening AFK na `main` i w Studio (Paweł po rozmowie z Karolem); koty w ikonach ras, ramkach XP, selektorze klas; sklepy z NPC Karola — wgrane i sprawdzone w Play
@@ -103,6 +127,10 @@ Karol 25.11: „Okej, wracamy do pracy. Ostateczną decyzją jest powrót do B&C
 - [ ] Paweł: ocenić kartą w panelu Pet Arenę i Super Kitty Brawlers (Karol ocenił Pet Arenę na 28/30) i potwierdzić albo zmienić D-116–D-118 · Paweł · #wysoki
 
 ## 🔁 Blocky & Crycket: zadania wracają po D-139 (od 2026-11-25, do przejrzenia)
+- [ ] Połączyć lokalny folder Pawła z GitHubem (97 zmian do tyłu, niezapisane zmiany z 25–28.11; kolizje w dzienniku, pytaniach, rejestrze, zadaniach i manifeście) · agent Pawła z Pawłem · #wysoki #gra/wspolne
+- [ ] Ekran walki w naszej kresce: przyciski, okno zwycięstwa, ikony nagród, paski życia natywne, ramki ras zamiast pikselowych portretów; model wybranego kota zamiast starego Kota-Maga — pakiet walki Karola (`swiat/test_walki2`), grafiki w `assets/processed/WalkaUI/` · do uzgodnienia z Karolem · #gra/bc
+- [ ] Miasteczko: plac +50%, modele low poly, Brama Leśna z kłódką i przejście do lasu pieszo — [[Miasteczko — większy plac i Brama Leśna z kłódką (propozycja)]] · strona Karola po decyzji · #gra/bc
+- [ ] Paweł: obejrzeć w grze poprawki z 28.11 (mistrz gier z góry, sklepy, jajko w gnieździe, wyklucie bez smugi) · Paweł · #gra/bc
 Wstrzymane od 20.11 („większość jest już zupełnie nieaktualna” — Karol). Po D-139 trzeba je przejrzeć: nieaktualne przenieść do „Zrobione” albo skreślić z dopiskiem, aktualne przenieść do „Teraz”.
 Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky & Crycket czekają na wybór kierunku w [[00 Wytwórnia pomysłów]] (D-115) — nie są skasowane; wracają do „Teraz”, jeśli B&C zostanie wybrane do dalszej budowy.
 
