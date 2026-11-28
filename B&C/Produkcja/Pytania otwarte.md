@@ -1193,6 +1193,9 @@ Gra: bc
 
 Szczegóły: D-045 mówi „angielski z tłumaczeniami”. Zdanie agenta (D-114): (a) — gra idzie do szerokiego rynku, a mieszanka języków wygląda na niedokończoną.
 **Odpowiedź:**
+- Karol (2026-11-28, na czacie po liście Pawła: „Duża przeróbka, lecimy”, wybory w oknach pytań agenta; zapisał agent): angielski — napisy walki, potworów i ekranu zwycięstwa po angielsku, jak HUD.
+
+Rozstrzyga: D-045
 
 ## 121. Karol: nowa baza kota (większe uszy, szersze rondo) — do `kot_mag.py`?
 - Paweł 25.11 kazał zbliżyć koty ras do referencji z Higgsfield: uszy są większe i wystają poza rondo, rondo szersze, oczy większe.
@@ -1212,6 +1215,9 @@ Gra: bc
 Szczegóły: propozycja D-168, notatka [[Miasteczko — większy plac i Brama Leśna z kłódką (propozycja)]], źródło podglądu `tools/studio/miasteczko_lowpoly_podglad.luau`. Zdanie agenta (D-114): jedno miasto w generatorze, nie dwie wersje; który styl — to wybór Was obu, podgląd jest po to, żeby ocenić go w silniku.
 Dopisek 28.11 (wieczór): podgląd ma już nasze tekstury i ciemny kontur (wersja 3), obok stoi makieta lasu w tym samym stylu (`Workspace/LasLowPolyPodglad`, D-171), a kot i pet Pawła mają lekki obrys (D-172). Paweł: „wygląda to bardzo dobrze”. Pytanie do Ciebie: czy Ci się podoba i czy przebudowujemy miasteczko i las pod ten wygląd?
 **Odpowiedź:**
+- Karol (2026-11-28, na czacie po liście Pawła: „Duża przeróbka, lecimy”, wybory w oknach pytań agenta; zapisał agent): tak — low poly z ciemnym konturem wchodzi do generatora miasteczka i krain (jedno miasto).
+
+Rozstrzyga: D-168, D-171
 
 ## 123. Karol: ekran walki Pawła — przyjąć do Twojej wersji?
 - Paweł 28.11 chce ekranu walki i zwycięstwa w naszej kresce: portret w ramce rasy, natywne paski życia, przyciski tempa, baner VICTORY, kafle nagród.
@@ -1221,6 +1227,9 @@ Gra: bc
 
 Szczegóły: propozycja D-169; elementy w `assets/processed/WalkaUI/`, makieta `tools/walka_ui_makieta.py`. Język napisów zależy od pytania 120.
 **Odpowiedź:**
+- Karol (2026-11-28, na czacie po liście Pawła: „Duża przeróbka, lecimy”, wybory w oknach pytań agenta; zapisał agent): tak — ekran walki i zwycięstwa Pawła wchodzi do ekranu walki Karola (`swiat/test_walki2`), z elementami `WalkaUI`.
+
+Rozstrzyga: D-169
 
 ## 124. Karol: brama z kłódką i przejście pieszo do lasu?
 - Paweł chce: przy pierwszym wejściu kłódka na Bramie Leśnej, scenka z kluczem, potem brama otwarta na stałe.
@@ -1230,4 +1239,7 @@ Gra: bc
 
 Szczegóły: propozycja D-170, notatka [[Miasteczko — większy plac i Brama Leśna z kłódką (propozycja)]]; brama z kłódką stoi poglądowo na makiecie lasu. Zdanie agenta (D-114): scenka z kluczem to tani, zapamiętywany moment pierwszej minuty gry — warto; przejście pieszo zależy od kosztu ładowania lasu na telefonie, to trzeba zmierzyć.
 **Odpowiedź:**
+- Karol (2026-11-28, na czacie po liście Pawła: „Duża przeróbka, lecimy”, wybory w oknach pytań agenta; zapisał agent): tak — scenka z kluczem; teleport zostaje, przejście pieszo do lasu dodatkowo, po pomiarze kosztu ładowania lasu na telefonie.
+
+Rozstrzyga: D-170
 

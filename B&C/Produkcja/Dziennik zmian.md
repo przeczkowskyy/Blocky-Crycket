@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-28 · Claude Code u Karola (przeróbka Pawła: podpisy i start)
+- **Karol** (po liście Pawła z Telegrama): „Duża przeróbka, lecimy”; w oknach pytań: podpis pod D-168 – D-172 (pytania 122–124 rozstrzygnięte), napisy po angielsku (pytanie 120), Higgsfield na brakujące tekstury low poly i trzy ikony ekranu zwycięstwa (ok. 12 kredytów, wgranie po jego „tak”).
+- **Tempo:** Karol ma 34% limitu tygodniowego zużyte; cała lista to szacunkowo 8–10 mln tokenów (60–90% limitu), więc na start dwaj agenci — miasteczko (D-168) i ekran walki (D-169); brama z kłódką (D-170) i krainy z miniaturami (D-171) po nich, po przeliczeniu limitu.
+- **Kopia robocza** wyrównana z GitHubem (praca Pawła 26–28.11, 271 plików); niezapisane wiersze panelu zostały.
+- Notatki: [[Rejestr decyzji]], [[Pytania otwarte]], [[Zadania]].
+
 ## 2026-11-28 · Claude Code u Pawła (grafiki wgrane: podpowiedzi E i ekran walki; zadania dla agenta Karola)
 - **Wgrane do Roblox za zgodą Pawła** („wgrywamy te podpowiedzi”, „wgraj też Karolowi elementy do ekranu walk”): 5 elementów `PodpowiedzE` i 10 elementów `WalkaUI`; numery obrazów w `assets/manifest.json` (`roblox_image`, status `in_roblox`).
 - **Tabliczki imion NPC bez ramek (Paweł: „tylko napisy, bez tych przezroczystych ramek”):** `PodpowiedziEClient` u gracza wyłącza ciemną półprzezroczystą ramkę tabliczek `NpcLokalni/<Npc>/Tabliczka/Nazwa` i daje napisom ciemny obrys; skrypt NPC Karola bez zmian. Sprawdzone w Play na wszystkich 7 tabliczkach i na zrzucie (karczma, mistrz gier).
