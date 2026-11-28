@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-28 (noc) · Claude Code u Karola (awatary potworów; oszczędzanie tokenów)
+- **Karol:** „Musimy dodać do kolejki prac wygenerowane avatary dla każdego potwora” → 15 popiersi w Higgsfield (arkusz na krainę, rendery z Blendera jako wzór; arkusz Dżungli miał błędny pasek u góry — kadry wycięte spod niego), „Tak, wgraj”. Walka bierze najpierw awatar, brakujące — render z Blendera (`swiat/test_walki2/zrodla/InterfejsWalki2.luau`, `zbuduj.py`). `tools/wgraj_obrazy.py`: opcja `--straznik-studio` dla modułów pakietów próbnych. Test 20/20.
+- **Karol o kosztach:** „Czemu te rzeczy kosztują aż tyle. Optymalizuj to” — od teraz proste prace na tańszym modelu albo w sesji głównej, jedna celowana próba w Play, krainy jako podmiana tekstur i konturu; brama z kłódką robiona na tańszym modelu.
+
 ## 2026-11-28 (wieczór) · Claude Code u Karola (miasteczko low poly, ekran walki, tekstury)
 - **Miasteczko (D-168):** generator `swiat/miasteczko_bazar` — nowe `styl.py`, `budowa.py`, budynki „w budowie” (portal, wrota lochów, brama twierdzy), studnia low poly; `uklad.json` v2 (plac 38 × 54 st), Training Center 40 × 33 st (`src/shared/TreningAFKDane.luau` — nowe miejsca mat, wersja w Studio była równa repo), tekstury Lp, kontur `2E2022`; `swiat/npc_gra` (tabliczki, role po angielsku), `swiat/miasteczko_bazar_gra` (napisy po angielsku, ranking „Lv · Power”), `src/client/HighlightySaliWyboru.client.luau` (obrysy sali wyboru tylko w sali). Karol obejrzał etap 1: „OK, dopień resztę”. Sprawdzone: poza ścianami poprawionymi przez Pawła nic nie było przesunięte. Kopia starego miasta usunięta po akceptacji. Agent ok. 1,1 mln tokenów.
 - **Ekran walki (D-169):** `swiat/test_walki2` — wygląd według makiety Pawła, dymki zdarzeń, ekran wyniku, napisy po angielsku (panel tablicy, pasywki, komunikaty). Karol: „OK, dokończ etap 2”; ikona EXP — gwiazda z napisem (wybór Karola, wariant B). Kot w walce nie budowany (pytanie 111). Agent ok. 0,9 mln tokenów.
