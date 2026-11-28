@@ -1,0 +1,696 @@
+{
+ "_opis": "Reguły stylu „kreskówka low poly” krain Las, Bagno i Dżungla (D-171, Karol 28.11.2026). Czyta je swiat/biomy/styl_lowpoly.py; przycinarka woła go tuż przed zapisem krótkich map. Format reguł tekstur jak w swiat/miasteczko_bazar/tekstury.json (pierwsza pasująca reguła wygrywa; nazwa: dokładnie, 'X*' = początek, '*X' = koniec, '*X*' = zawiera; kolor: lista RRGGBB; grupa: człon ścieżki grupy). Część bez reguły dostaje wariant wg materiału (sekcja materialy) albo zostaje gładka. Zmiana wyglądu = edycja tego pliku + python -B swiat/biomy/przycinarka.py + python -B tools/studio_buduj.py swiat/<kraina>_pas/krotki/czesci.json --paczka 300 --czekaj 20 + atrybuty streamingu (swiat/biom_las/studio_atrybuty.py).",
+ "tusz": "2E2022",
+ "min_wym": 1.5,
+ "_opis_min_wym": "Część, której największy wymiar jest mniejszy (stud), zostaje gładka: tekstura i tak by jej nie pokazała, a kolor zostaje czysty.",
+ "pomin": {
+  "materialy": [
+   "Neon",
+   "Glass",
+   "ForceField"
+  ],
+  "grupy": [
+   "Niewidzialne"
+  ],
+  "nazwy": [
+   "Dym",
+   "Płomień",
+   "Ogień",
+   "Blask",
+   "Blik",
+   "Bąbel",
+   "Kryształ*",
+   "Lampion",
+   "Lampion daszek",
+   "Chorągiewka*",
+   "Punkt interakcji",
+   "Szczelina",
+   "Oko*",
+   "Oczodół",
+   "Kropka",
+   "Pasek",
+   "Czapa*",
+   "Kość",
+   "Czaszka-klocek",
+   "Galareta",
+   "Mgła bagna",
+   "Mgiełka",
+   "Piana",
+   "Plama światła",
+   "Znak*",
+   "Kaskada"
+  ]
+ },
+ "_opis_warianty": "obraz_lp = klucz w assets/processed/LowPolyTextures/obrazy.json (wgrane i zatwierdzone 28.11.2026); studs = wielkość jednego powtórzenia; rozjasnij = o ile kolor części zbliża się do bieli (kolor mnoży obraz; większa liczba = jaśniejszy, wierniejszy obraz).",
+ "warianty": {
+  "LpKora": {
+   "obraz_lp": "Lp09_KoraSosny",
+   "studs": 5,
+   "wzor": "Regular",
+   "rozjasnij": 0.55
+  },
+  "LpLiscie": {
+   "obraz_lp": "Lp10_Liscie",
+   "studs": 8,
+   "wzor": "Organic",
+   "rozjasnij": 0.68
+  },
+  "LpMech": {
+   "obraz_lp": "Lp04_Mech",
+   "studs": 6,
+   "wzor": "Organic",
+   "rozjasnij": 0.7
+  },
+  "LpTrawa": {
+   "obraz_lp": "Lp08_Trawa",
+   "studs": 10,
+   "wzor": "Organic",
+   "rozjasnij": 0.75
+  },
+  "LpZiemia": {
+   "obraz_lp": "Lp07_Ziemia",
+   "studs": 8,
+   "wzor": "Organic",
+   "rozjasnij": 0.7
+  },
+  "LpPiasek": {
+   "obraz_lp": "Lp05_Piasek",
+   "studs": 8,
+   "wzor": "Organic",
+   "rozjasnij": 0.8
+  },
+  "LpKamien": {
+   "obraz_lp": "Lp06_KamienSciezki",
+   "studs": 7,
+   "wzor": "Regular",
+   "rozjasnij": 0.8
+  },
+  "LpGlaz": {
+   "obraz_lp": "Lp14_GlazMech",
+   "studs": 8,
+   "wzor": "Organic",
+   "rozjasnij": 0.75
+  },
+  "LpDrewno": {
+   "obraz_lp": "Lp02_DrewnoGladkie",
+   "studs": 6,
+   "wzor": "Regular",
+   "rozjasnij": 0.7
+  },
+  "LpBelka": {
+   "obraz_lp": "Lp03_BelkaCiemna",
+   "studs": 4,
+   "wzor": "Regular",
+   "rozjasnij": 0.75
+  },
+  "LpMuchomor": {
+   "obraz_lp": "Lp13_Muchomor",
+   "studs": 12,
+   "wzor": "Organic",
+   "rozjasnij": 0.6
+  },
+  "LpStrzecha": {
+   "obraz_lp": "Lp11_Strzecha",
+   "studs": 5,
+   "wzor": "Regular",
+   "rozjasnij": 0.8
+  },
+  "LpBloto": {
+   "obraz_lp": "LpB01_BlotoBagna",
+   "studs": 8,
+   "wzor": "Organic",
+   "rozjasnij": 0.75
+  },
+  "LpWoda": {
+   "obraz_lp": "LpB02_WodaBagna",
+   "studs": 10,
+   "wzor": "Organic",
+   "rozjasnij": 0.7
+  },
+  "LpDeski": {
+   "obraz_lp": "LpB03_DeskiGnijace",
+   "studs": 6,
+   "wzor": "Regular",
+   "rozjasnij": 0.7
+  },
+  "LpKamienB": {
+   "obraz_lp": "LpB04_KamienBagna",
+   "studs": 6,
+   "wzor": "Regular",
+   "rozjasnij": 0.8
+  },
+  "LpTrzcina": {
+   "obraz_lp": "LpB05_Trzcina",
+   "studs": 4,
+   "wzor": "Regular",
+   "rozjasnij": 0.7
+  },
+  "LpGrzybienie": {
+   "obraz_lp": "LpB06_Grzybienie",
+   "studs": 4,
+   "wzor": "Organic",
+   "rozjasnij": 0.7
+  },
+  "LpTorf": {
+   "obraz_lp": "LpB07_Torf",
+   "studs": 8,
+   "wzor": "Organic",
+   "rozjasnij": 0.8
+  },
+  "LpKoraHuba": {
+   "obraz_lp": "LpB08_KoraHuba",
+   "studs": 5,
+   "wzor": "Regular",
+   "rozjasnij": 0.65
+  },
+  "LpMonstera": {
+   "obraz_lp": "LpB09_LiscieMonstery",
+   "studs": 8,
+   "wzor": "Organic",
+   "rozjasnij": 0.68
+  },
+  "LpBambus": {
+   "obraz_lp": "LpB10_Bambus",
+   "studs": 4,
+   "wzor": "Regular",
+   "rozjasnij": 0.7
+  },
+  "LpSwiatynia": {
+   "obraz_lp": "LpB11_KamienSwiatyni",
+   "studs": 6,
+   "wzor": "Regular",
+   "rozjasnij": 0.8
+  },
+  "LpLiany": {
+   "obraz_lp": "LpB12_Liany",
+   "studs": 8,
+   "wzor": "Organic",
+   "rozjasnij": 0.65
+  },
+  "LpGlina": {
+   "obraz_lp": "LpB13_GlinaCzerwona",
+   "studs": 8,
+   "wzor": "Organic",
+   "rozjasnij": 0.86
+  },
+  "LpPiaskowiec": {
+   "obraz_lp": "LpB14_Piaskowiec",
+   "studs": 6,
+   "wzor": "Regular",
+   "rozjasnij": 0.8
+  },
+  "LpKoraLiany": {
+   "obraz_lp": "LpB15_KoraLiany",
+   "studs": 5,
+   "wzor": "Regular",
+   "rozjasnij": 0.6
+  },
+  "LpRzeczny": {
+   "obraz_lp": "LpB16_KamienRzeczny",
+   "studs": 6,
+   "wzor": "Regular",
+   "rozjasnij": 0.8
+  },
+  "LpMechB": {
+   "obraz_lp": "Lp04_Mech",
+   "studs": 6,
+   "wzor": "Organic",
+   "rozjasnij": 0.42
+  },
+  "LpLisciB": {
+   "obraz_lp": "Lp10_Liscie",
+   "studs": 8,
+   "wzor": "Organic",
+   "rozjasnij": 0.52
+  }
+ },
+ "biomy": {
+  "las": {
+   "kontener": "BC_LasPas",
+   "prefiks": "BC_Las_",
+   "pomin_grupy": [],
+   "pomin_nazwy": [
+    "Woda",
+    "Brzeg wody",
+    "Kałuża*",
+    "Trzcina",
+    "Pałka"
+   ],
+   "materialy": {
+    "Grass": "LpTrawa",
+    "LeafyGrass": "LpMech",
+    "Ground": "LpZiemia",
+    "Mud": "LpZiemia",
+    "Rock": "LpGlaz",
+    "Slate": "LpKamien",
+    "Cobblestone": "LpKamien",
+    "Pebble": "LpKamien",
+    "Wood": "LpDrewno",
+    "WoodPlanks": "LpDrewno",
+    "Fabric": "LpLiscie"
+   },
+   "reguly": [
+    {
+     "wariant": "LpMuchomor",
+     "nazwa": [
+      "Kapelusz",
+      "Kapelusz czubek",
+      "Chatka kapelusz",
+      "Chatka kapelusz czubek"
+     ]
+    },
+    {
+     "wariant": "LpBelka",
+     "nazwa": [
+      "Wrota*",
+      "Belka bramy",
+      "Pień bramy*"
+     ]
+    },
+    {
+     "wariant": "LpKora",
+     "nazwa": [
+      "Pień",
+      "Pień suchy",
+      "Konar*",
+      "Pal",
+      "Pniak",
+      "Korzeń*",
+      "Kłoda*"
+     ],
+     "kolor": [
+      "8B5A2E",
+      "5C3A22",
+      "6B5848"
+     ]
+    },
+    {
+     "wariant": "LpLiscie",
+     "nazwa": [
+      "Kulisa pień"
+     ],
+     "kolor": [
+      "3F7F4A"
+     ]
+    },
+    {
+     "wariant": "LpKora",
+     "nazwa": [
+      "Kulisa pień"
+     ],
+     "kolor": [
+      "5C3A22"
+     ]
+    },
+    {
+     "wariant": "LpLiscie",
+     "nazwa": [
+      "Korona",
+      "Korona wierzch",
+      "Korona spód",
+      "Korona boczna",
+      "Igły",
+      "Kulisa korona",
+      "Krzak",
+      "Czubek",
+      "Żywopłot",
+      "Jeżyna*",
+      "Ściana jeżyn",
+      "Paproć"
+     ]
+    },
+    {
+     "wariant": "LpMech",
+     "nazwa": [
+      "Mech",
+      "Mech cień",
+      "Kępa*"
+     ]
+    },
+    {
+     "wariant": "LpKamien",
+     "nazwa": [
+      "Menhir",
+      "Menhir rant",
+      "Menhir czubek",
+      "Filar",
+      "Krąg posadzka*"
+     ]
+    },
+    {
+     "wariant": "LpGlaz",
+     "nazwa": [
+      "Głaz",
+      "Głaz wierzch",
+      "Skała muru*",
+      "Kamień",
+      "Kamień brodu",
+      "Most łuk",
+      "Płyta kamienna"
+     ]
+    },
+    {
+     "wariant": "LpDrewno",
+     "nazwa": [
+      "Płot żerdź",
+      "Most pomost",
+      "Most słupek",
+      "Furtka",
+      "Tabliczka słup",
+      "Stos drewna",
+      "Polano",
+      "Skrzynia*",
+      "Beczka",
+      "Beczka brzuch",
+      "Lampion kij",
+      "Lampion ramię",
+      "Gniazdo dno",
+      "Korzeń gniazda"
+     ]
+    },
+    {
+     "wariant": "LpTrawa",
+     "nazwa": [
+      "Płyta",
+      "Bruzda",
+      "Plama laka"
+     ]
+    }
+   ],
+   "kontur": {
+    "limit_proc": 14.5,
+    "srodek_z": -700.0,
+    "reguly": [
+     {
+      "nazwa": [
+       "Menhir",
+       "Głaz",
+       "Skała muru",
+       "Wrota słup",
+       "Wrota belka",
+       "Pień bramy",
+       "Belka bramy",
+       "Filar",
+       "Pniak"
+      ],
+      "prio": 1,
+      "min_wym": 1.5
+     },
+     {
+      "nazwa": [
+       "Pal"
+      ],
+      "prio": 2,
+      "min_wym": 3.0
+     },
+     {
+      "nazwa": [
+       "Pień",
+       "Pień suchy"
+      ],
+      "prio": 3,
+      "min_wym": 3.5,
+      "max_odl": 70
+     }
+    ]
+   }
+  },
+  "bagno": {
+   "kontener": "BC_BagnoPas",
+   "prefiks": "BC_Bagno_",
+   "pomin_grupy": [],
+   "pomin_nazwy": [],
+   "materialy": {
+    "Grass": "LpMechB",
+    "Ground": "LpTorf",
+    "Mud": "LpBloto",
+    "Rock": "LpKamienB",
+    "WoodPlanks": "LpDeski",
+    "Wood": "LpDeski"
+   },
+   "reguly": [
+    {
+     "wariant": "LpWoda",
+     "nazwa": [
+      "Woda",
+      "Toń",
+      "Kałuża woda"
+     ]
+    },
+    {
+     "wariant": "LpGrzybienie",
+     "nazwa": [
+      "Lilia",
+      "Rzęsa"
+     ]
+    },
+    {
+     "wariant": "LpDeski",
+     "nazwa": [
+      "Kładka deska",
+      "Pomost deska",
+      "Most pomost",
+      "Wiszący most deska"
+     ]
+    },
+    {
+     "wariant": "LpStrzecha",
+     "nazwa": [
+      "Strzecha"
+     ]
+    },
+    {
+     "wariant": "LpKoraHuba",
+     "nazwa": [
+      "Pień",
+      "Pień suchy",
+      "Konar suchy",
+      "Zwalony pień",
+      "Kłoda",
+      "Palma pień",
+      "Pal bramy",
+      "Wieża pal",
+      "Chata pal",
+      "Latarnia słup",
+      "Talerz korzeni",
+      "Sęk",
+      "Korzeń",
+      "Pniak"
+     ]
+    },
+    {
+     "wariant": "LpKoraHuba",
+     "nazwa": [
+      "Kulisa pień"
+     ]
+    },
+    {
+     "wariant": "LpLiany",
+     "nazwa": [
+      "Mech zwis",
+      "Korona zwis"
+     ]
+    },
+    {
+     "wariant": "LpLisciB",
+     "nazwa": [
+      "Korona",
+      "Korona wierzch",
+      "Korona spód",
+      "Kulisa korona",
+      "Liść olbrzym",
+      "Palma liść"
+     ]
+    },
+    {
+     "wariant": "LpMechB",
+     "nazwa": [
+      "Mech",
+      "Mech cień",
+      "Kępa",
+      "Kępa brzeg",
+      "Bruzda"
+     ]
+    },
+    {
+     "wariant": "LpKamienB",
+     "nazwa": [
+      "Głaz",
+      "Głaz wierzch",
+      "Kamień",
+      "Komin"
+     ]
+    }
+   ],
+   "kontur": {
+    "limit_proc": 14.5,
+    "srodek_z": -700.0,
+    "reguly": [
+     {
+      "nazwa": [
+       "Głaz",
+       "Kamień",
+       "Wrota słup",
+       "Wrota belka",
+       "Pal bramy",
+       "Wieża pal",
+       "Latarnia słup",
+       "Zwalony pień",
+       "Kłoda"
+      ],
+      "prio": 1,
+      "min_wym": 1.5
+     },
+     {
+      "nazwa": [
+       "Kładka deska"
+      ],
+      "prio": 2,
+      "tryb": "gora2",
+      "min_wym": 2.0,
+      "max_odl": 14
+     },
+     {
+      "nazwa": [
+       "Pień",
+       "Pień suchy"
+      ],
+      "prio": 3,
+      "min_wym": 3.5,
+      "max_odl": 70
+     }
+    ]
+   }
+  },
+  "dzungla": {
+   "kontener": "BC_DzunglaPas",
+   "prefiks": "BC_Dzungla_",
+   "pomin_grupy": [],
+   "pomin_nazwy": [
+    "Woda"
+   ],
+   "materialy": {
+    "Grass": "LpMech",
+    "Ground": "LpGlina",
+    "Slate": "LpSwiatynia",
+    "Rock": "LpRzeczny",
+    "Wood": "LpKoraLiany",
+    "WoodPlanks": "LpDrewno",
+    "Sand": "LpPiasek",
+    "LeafyGrass": "LpMech"
+   },
+   "reguly": [
+    {
+     "wariant": "LpMonstera",
+     "nazwa": [
+      "Korona",
+      "Korona wierzch",
+      "Korona spód",
+      "Korona boczna",
+      "Kulisa korona",
+      "Liść olbrzym",
+      "Paproć",
+      "Krzak",
+      "Żywopłot",
+      "Palma liść"
+     ]
+    },
+    {
+     "wariant": "LpBambus",
+     "nazwa": [
+      "Bambus",
+      "Bambus kolanko"
+     ]
+    },
+    {
+     "wariant": "LpKoraLiany",
+     "nazwa": [
+      "Pień",
+      "Palma pień",
+      "Kulisa pień",
+      "Korzeń",
+      "Korzeń skrzydło"
+     ]
+    },
+    {
+     "wariant": "LpSwiatynia",
+     "nazwa": [
+      "Płyta ścieżki",
+      "Posadzka",
+      "Dróżka kamienna",
+      "Mur ruin",
+      "Mur bramy",
+      "Filar kręgu",
+      "Kolumna*",
+      "Posąg*",
+      "Schody stopień"
+     ]
+    },
+    {
+     "wariant": "LpRzeczny",
+     "nazwa": [
+      "Skała kaskady",
+      "Kamień brzegu",
+      "Kamień brodu",
+      "Głaz",
+      "Głaz wierzch",
+      "Kamyk"
+     ]
+    },
+    {
+     "wariant": "LpDrewno",
+     "nazwa": [
+      "Wiszący most deska"
+     ]
+    },
+    {
+     "wariant": "LpMech",
+     "nazwa": [
+      "Mech",
+      "Mech cień",
+      "Bruzda",
+      "Polanka",
+      "Polanka brzeg"
+     ]
+    }
+   ],
+   "kontur": {
+    "limit_proc": 14.5,
+    "srodek_z": -700.0,
+    "reguly": [
+     {
+      "nazwa": [
+       "Mur ruin",
+       "Mur bramy",
+       "Filar kręgu",
+       "Kolumna bęben",
+       "Kolumna trzon",
+       "Głaz",
+       "Skała kaskady"
+      ],
+      "prio": 1,
+      "min_wym": 1.5
+     },
+     {
+      "nazwa": [
+       "Schody stopień",
+       "Wiszący most deska"
+      ],
+      "prio": 2,
+      "tryb": "gora2",
+      "min_wym": 2.0
+     },
+     {
+      "nazwa": [
+       "Pień",
+       "Palma pień"
+      ],
+      "prio": 3,
+      "min_wym": 3.5,
+      "max_odl": 70
+     }
+    ]
+   }
+  }
+ }
+}

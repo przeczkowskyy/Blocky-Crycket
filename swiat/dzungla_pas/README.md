@@ -1,5 +1,7 @@
 # swiat/dzungla_pas — Dżungla jako odcinek wąskiego pasa (plan z klocków)
 
+> **Styl low poly (D-171, 28.11.2026).** Krótka mapa gry (`krotki/czesci.json`) dostaje po przycięciu tekstury Lp, tusz 2E2022 i listwy konturu (`swiat/biomy/styl_lowpoly.py`, reguły `swiat/biomy/styl_lowpoly.json`, woła je `swiat/biomy/przycinarka.py`) — generator tego pakietu i plik-projekt bez zmian. Po zmianie reguł: `python -B swiat/biomy/przycinarka.py`, potem `python -B swiat/biomy/styl_lowpoly.py` (raport) i budowa jak niżej (`tools/studio_buduj.py swiat/dzungla_pas/krotki/czesci.json`, potem `studio_atrybuty.py` na `krotki/znaczniki.json`); dane gry: `python -B swiat/dzungla_pas_gra/generuj_dane.py` (skrót zmienia się z mapą).
+
 Status: **propozycja** (18.11.2026) — nic tu nie jest kanonem i **w Studio nic nie jest zbudowane**. Plan, generator,
 kontrola i podglądy offline, tak jak Bagno-pas (`swiat/bagno_pas/`). Wymagania: D-061 (las → bagno → dżungla → …), D-075
 (pas biomów), D-076 (inkubator, przegrody, strażnik otwiera następny biom), D-077 (przelot kamery), D-069 (wymagany build

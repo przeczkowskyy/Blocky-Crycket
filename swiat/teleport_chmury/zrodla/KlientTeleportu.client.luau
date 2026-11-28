@@ -61,7 +61,7 @@ end
 ------------------------------------------------------------------ makieta (Persistent — przychodzi po dołączeniu)
 local makieta: Model? = nil
 local makietaPivot = CFrame.identity
-type Kraina = { id: string, indeks: number, model: Model, baza: CFrame, x: number, czesci: { any },
+type Kraina = { id: string, indeks: number, model: Model, baza: CFrame, x: number, czesci: { any }, tekstury: { any },
 	klodka: { BasePart }, napis: TextLabel?, zamknieta: boolean, podniesienie: number, odmowaOd: number?,
 	ostatnie: CFrame? }
 local krainy: { Kraina } = {}
@@ -100,7 +100,7 @@ local function przygotujMakiete(): boolean
 			return false
 		end
 		local k: Kraina = { id = dk.id, indeks = i, model = model, baza = model:GetPivot(), x = M.srodki_x[i],
-			czesci = {}, klodka = {}, napis = nil, zamknieta = not dk.od_poczatku, podniesienie = 0 }
+			czesci = {}, tekstury = {}, klodka = {}, napis = nil, zamknieta = not dk.od_poczatku, podniesienie = 0 }
 		for _, d in model:GetDescendants() do
 			if d:IsA("BasePart") then
 				if d:GetAttribute("Klodka") then
@@ -108,6 +108,8 @@ local function przygotujMakiete(): boolean
 				elseif typeof(d:GetAttribute("KolorJasny")) == "Color3" then
 					table.insert(k.czesci, { czesc = d, jasny = d:GetAttribute("KolorJasny"), neon = d:GetAttribute("Neon") == true })
 				end
+			elseif d:IsA("Texture") and typeof(d:GetAttribute("KolorJasny")) == "Color3" then
+				table.insert(k.tekstury, { tekstura = d, jasny = d:GetAttribute("KolorJasny") })
 			elseif d:IsA("TextLabel") and d.Name == "Napis" then
 				k.napis = d
 			end
@@ -139,6 +141,9 @@ local function ustawZamkniecie(k: Kraina, zamknieta: boolean)
 		if w.neon then
 			w.czesc.Material = if zamknieta then Enum.Material.SmoothPlastic else Enum.Material.Neon
 		end
+	end
+	for _, w in k.tekstury do
+		w.tekstura.Color3 = if zamknieta then ciemny(w.jasny) else w.jasny
 	end
 	for _, p in k.klodka do
 		p.Transparency = if zamknieta then 0 else 1

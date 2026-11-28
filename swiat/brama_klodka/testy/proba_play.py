@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Próba pakietu swiat/brama_klodka w Roblox Studio (Play, MAGAZYN PRÓBY — nigdy prawdziwy zapis człowieka), D-170:
 
-    python -B swiat/brama_klodka/testy/proba_play.py <folder wyników POZA repo> [--studio <id>] [--bez-zrzutow]
+    python -B swiat/brama_klodka/testy/proba_play.py <folder wyników POZA repo> [--studio <id>] [--bez-zrzutow] [--pomiar-przed]
 
 Dwa Play jeden po drugim na tym samym magazynie próby (BC_StanGracza_v1_Studio_Proba; rekord kasowany na początku i na końcu):
   Play 1: nowy profil → brama zamknięta, na wrotach łańcuchy z kłódką (część lokalna klienta), klucz jeszcze nie dany →
@@ -17,7 +17,9 @@ Lista kontrolna: P01 serwer i klient gotowe, zgodność logiki; P02 nowy profil 
 i brak podpowiedzi bez klucza, teleport włączony; P04 klucz po wyborze rasy, wyskok; P05 podpowiedź kłódki jest, teleport
 wyłączony; P06 scenka zagrana (zegar doszedł do końca, kamera wróciła); P07 po scence: otwarta, bez łańcuchów, teleport
 włączony, skrzydła obrócone; P08 profil w Play 1 ma wpis; P09 drugie otwarcie odrzucone; P10 rekord po Stop; P11 Play 2:
-otwarta od razu, bez łańcuchów, klucz nie dany ponownie; P12 konsola bez błędów BramaKlodka.
+otwarta od razu, bez łańcuchów, klucz nie dany ponownie; P12 konsola bez błędów BramaKlodka;
+P13 (28.11) podejście do bramy: na osi z = -700 od x = 1048 pokazana tylko podpowiedź kłódki, przy kuźni jej własna (pomiar przed
+i po przesunięciu punktu E kuźni, podpowiedzi_e w wyniki.json); P14 mapa Teleportu z miniaturami (zrzuty 04–07, rezygnacja wraca do gry).
 """
 import importlib.util
 import io
@@ -96,6 +98,21 @@ KOD = {
     "pauza": K + 'if K then K:SetAttribute("ScenaPauza", %s) end return "ok"',
     "ukryj_gui": ('local SG = game:GetService("StarterGui") pcall(function() SG:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false) '
                   'SG:SetCoreGuiEnabled(Enum.CoreGuiType.Chat, false) end) return "ok"'),
+    # D-171 (28.11): podpowiedzi E widziane przez gracza na podejściu do bramy (kuźnia kontra kłódka) — nasłuch zdarzeń
+    # ProximityPromptService (PromptShown / PromptHidden) po stronie klienta i ustawianie postaci na punktach podejścia
+    "sledz_e": ('local PPS = game:GetService("ProximityPromptService") local H = game:GetService("HttpService") '
+                'local lp = game:GetService("Players").LocalPlayer local poka = {} '
+                'local function zapisz() local l = {} for p in poka do table.insert(l, p.Name) end table.sort(l) '
+                'lp:SetAttribute("TestPodpowiedzi", H:JSONEncode(l)) end '
+                'PPS.PromptShown:Connect(function(p) poka[p] = true zapisz() end) '
+                'PPS.PromptHidden:Connect(function(p) poka[p] = nil zapisz() end) lp:SetAttribute("TestPodpowiedzi", "[]") return "ok"'),
+    "odczyt_e": 'return game:GetService("Players").LocalPlayer:GetAttribute("TestPodpowiedzi") or "[]"',
+    "kuznia_e": ('local e = workspace.KowalProba:FindFirstChild("E", true) e.CFrame = CFrame.new(%s, %s, %s) '
+                 'e.Podpowiedz.MaxActivationDistance = %s return tostring(e.Podpowiedz.Enabled)'),
+    "stan_na": GR + ('local r = gracz.Character.HumanoidRootPart r.AssemblyLinearVelocity = Vector3.zero '
+                     'r.CFrame = CFrame.lookAt(Vector3.new(%s, 3.6, %s), Vector3.new(%s + 5, 3.6, %s)) return "ok"'),
+    "tp_stan": H + 'local k = workspace:FindFirstChild("TeleportChmury") return H:JSONEncode(k.Sygnaly.SterowanieKlienta:Invoke("stan"))',
+    "tp_polecenie": 'local k = workspace:FindFirstChild("TeleportChmury") k.Sygnaly.SterowanieKlienta:Invoke(%s) return "ok"',
     "kamera_k1": ('local c = workspace.CurrentCamera c.CameraType = Enum.CameraType.Scriptable c.FieldOfView = 55 '
                   'c.CFrame = CFrame.lookAt(Vector3.new(1047, 9, -705), Vector3.new(1057.5, 6.2, -700.5)) return "ok"'),
     "kamera_domyslna": 'workspace.CurrentCamera.CameraType = Enum.CameraType.Custom workspace.CurrentCamera.FieldOfView = 70 return "ok"',
@@ -132,6 +149,9 @@ def main():
     argv = sys.argv[1:]
     if not argv or argv[0].startswith("--"):
         sys.exit(__doc__)
+    for strumien in (sys.stdout, sys.stderr):
+        if hasattr(strumien, "reconfigure"):
+            strumien.reconfigure(encoding="utf-8", errors="replace")
     wyj = os.path.abspath(argv[0])
     try:
         w_repo = os.path.commonpath([os.path.normcase(wyj), os.path.normcase(REPO)]) == os.path.normcase(REPO)
@@ -324,6 +344,31 @@ def main():
         punkt("P05", st.get("prompt") is True and st.get("teleportWlaczony") is False,
               "podpowiedź „Unlock” przy kłódce: %s; podpowiedź teleportu do Lasu u tego gracza: włączona=%s" % (st.get("prompt"), st.get("teleportWlaczony")))
 
+        # --- D-171 (28.11): która podpowiedź E jest pokazana na podejściu do bramy — kuźnia (przed i po poprawce) czy kłódka
+        luau(KOD["sledz_e"], "Client")
+        PODEJSCIE = [(x, -700.0) for x in (1043.0, 1045.0, 1046.5, 1048.0, 1049.0, 1050.5, 1052.0, 1054.0)] +                     [(x, -697.5) for x in (1046.0, 1048.0, 1049.0, 1050.5)] + [(1047.5, -696.2)]
+        wyn_e = {}
+        tryby_e = (("przed_6", (1046.1, 1.5, -696.15, 6)),) if "--pomiar-przed" in argv else ()   # stary układ kuźni, do porównania
+        for tryb_e, (ex, ey, ez, zas) in tryby_e + (("po_5", (1045.6, 1.5, -694.35, 5)),):
+            luau(KOD["kuznia_e"] % (ex, ey, ez, zas), "Server")
+            time.sleep(1.0)
+            tab = []
+            for (px, pz) in PODEJSCIE:
+                luau(KOD["stan_na"] % (px, pz, px, pz), "Server")
+                time.sleep(0.9)
+                tab.append({"x": px, "z": pz, "pokazane": js(KOD["odczyt_e"], "Client")})
+            wyn_e[tryb_e] = tab
+            log("podpowiedzi E (%s): %s" % (tryb_e, [(t["x"], t["z"], t["pokazane"]) for t in tab]))
+        zapisz("podpowiedzi_e", wyn_e)
+        def _pok(t):
+            return t["pokazane"] if isinstance(t["pokazane"], list) else []
+        po = wyn_e["po_5"]
+        os_ok = all("OtworzBrame" in _pok(t) and "Podpowiedz" not in _pok(t) for t in po if t["z"] == -700.0 and t["x"] >= 1048.0)
+        przy_kuzni = [t for t in po if t["x"] == 1047.5 and t["z"] == -696.2]
+        punkt("P13", os_ok and bool(przy_kuzni) and "Podpowiedz" in _pok(przy_kuzni[0]),
+              "po poprawce: na osi podejścia (z = -700, x od 1048) pokazana tylko podpowiedź kłódki %s; przy kuźni (x 1047,5) podpowiedź kuźni %s" % (
+                  os_ok, ("Podpowiedz" in _pok(przy_kuzni[0])) if przy_kuzni else None))
+
         luau(KOD["pod_brame"], "Server")
         time.sleep(1.5)
         luau(KOD["kamera_k1"], "Client")
@@ -372,6 +417,23 @@ def main():
         zapisz("p1_profil", stan_serwera)
         pr = stan_serwera.get("profil") or {}
         punkt("P08", pr.get("klucz") is True and pr.get("otwarta") is True, "profil gracza (pakiet %s): %s" % (D["pakiet"], pr))
+        # --- D-171 (28.11): mapa Teleportu z miniaturami krain — zrzuty z prawdziwego przejścia (kamera gry)
+        luau(KOD["tp_polecenie"] % '"otworz"', "Client")
+        czekaj_na(lambda: ((js(KOD["tp_stan"], "Client").get("biezacy") or {}).get("faza") == "wybor"), 20, 0.4)
+        time.sleep(2.5)
+        zrzut("04_mapa_teleportu")
+        luau(KOD["tp_polecenie"] % '"kursor", "las"', "Client")
+        time.sleep(1.2)
+        zrzut("05_mapa_las")
+        luau(KOD["tp_polecenie"] % '"kursor", "bagno"', "Client")
+        time.sleep(1.2)
+        zrzut("06_mapa_bagno")
+        luau(KOD["tp_polecenie"] % '"kursor", "dzungla"', "Client")
+        time.sleep(1.2)
+        zrzut("07_mapa_dzungla")
+        luau(KOD["tp_polecenie"] % '"rezygnuj"', "Client")
+        czekaj_na(lambda: js(KOD["tp_stan"], "Client").get("trwa") is False, 20, 0.5)
+        punkt("P14", js(KOD["tp_stan"], "Client").get("trwa") is False, "mapa Teleportu otwarta, 3 zrzuty miniatur, rezygnacja wróciła do gry")
         stop()
 
         # ============================================================ po Stop: rekord w magazynie próby
@@ -395,7 +457,8 @@ def main():
                   sv.get("otwarta"), sv.get("klucze") or 0, st.get("zamek"), st.get("prompt"), kl.get("leweX", 0), kl.get("praweX", 0), st.get("teleportWlaczony")))
         r = call("get_console_output", {}, timeout=60)
         txt = r.get("text", "") if isinstance(r, dict) else str(r)
-        bledy = [l for l in txt.split("\n") if ("BramaKlodka" in l or "ScenkaBramy" in l or "KlientBramy" in l or "SerwerBramy" in l)
+        bledy = [l for l in txt.split("\n") if ("BramaKlodka" in l or "ScenkaBramy" in l or "KlientBramy" in l or "SerwerBramy" in l
+                                    or "TeleportChmury" in l or "KlientTeleportu" in l)
                  and ("error" in l.lower() or "warn" in l.lower() or "[BramaKlodka]" in l)]
         zapisz("konsola_bramy", bledy[:20])
         punkt("P12", not bledy, "konsola: %d linii z błędami lub ostrzeżeniami pakietu%s" % (len(bledy), (" — " + bledy[0][:160]) if bledy else ""))

@@ -331,7 +331,7 @@ function S.odtworz(D, b, zamek, opcje)
 	kam.CameraType = Enum.CameraType.Scriptable
 
 	-- ujęcia: K1 przed bramą z boku (z dala od kuźni po prawej), K2 — najazd na otwierające się wrota
-	local cel1 = R * Vector3.new(0, 6.1, 0.6)
+	local cel1 = R * Vector3.new(0, SC.kamera.cel_y, 0.6) -- cel_y 8.0: dymek (do y ≈ 14) mieści się w kadrze także na wąskim 16:9 i szerokim 19.5:9
 	local k1poz = R * Vector3.new(-SC.kamera.w_bok, 6.2 + SC.kamera.wysokosc, SC.kamera.odleglosc)
 	local K1 = CFrame.lookAt(k1poz, cel1)
 	local k2poz = R * Vector3.new(-SC.kamera.w_bok * 0.45, 6.4 + SC.kamera.wysokosc * 0.6, SC.kamera.odleglosc * 0.62)

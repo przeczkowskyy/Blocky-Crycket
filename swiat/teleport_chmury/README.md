@@ -98,7 +98,9 @@ potworów nie musi nic wiedzieć o teleporcie.
 | Plik | Co robi |
 |---|---|
 | `krainy.json` | **jedyne źródło liczb**: kolejność, nazwy, napisy, kolory, obszary krain w świecie, punkty przybycia, stan zamknięcia, makieta, kamera, czasy, chmury, limity serwera, sterowanie |
-| `makieta.py` | geometria makiety z klocków: płytki, akcent każdej krainy, tabliczki, kłódki, obłoki, strzałka, chorągiewka „tu jesteś” |
+| `makieta.py` | geometria makiety z klocków: płytki, akcenty krain (miasteczko, pustynia, góry, lodowiec, wulkan, kryształ), tabliczki, kłódki, obłoki, strzałka, chorągiewka „tu jesteś” |
+| `miniatury.py` | Las, Bagno i Dżungla w stylu „kreskówka low poly” (D-171, 28.11.2026): świerki-ostrosłupy, brama z kłódką, polana, staw, pomosty, kępy, monstery, ruiny świątyni, liany; nasze tekstury Lp / LpB i kontur z geometrii (niżej) |
+| `geom.py` | podstawy geometrii wspólne dla `makieta.py` i `miniatury.py` (macierze, `Rama`, `Zbior` części) |
 | `zbuduj.py` | budowa i usunięcie kontenera; generuje `zrodla/Dane.luau`; kontrola na sucho |
 | `zrodla/Dane.luau` | wygenerowany z `krainy.json` — nie edytować ręcznie |
 | `zrodla/SerwerTeleportu.server.luau` | serwer: odblokowanie gracza, kontrole, przeniesienie, haczyk `SterowanieSerwera` |
@@ -112,7 +114,7 @@ potworów nie musi nic wiedzieć o teleporcie.
 ## Budowa i usunięcie
 
 ```
-python -B swiat/teleport_chmury/zbuduj.py --sucho     # bez Studio: dane, Dane.luau, makieta (561 części), kontrola Luau
+python -B swiat/teleport_chmury/zbuduj.py --sucho     # bez Studio: dane, Dane.luau, makieta (961 części), kontrola Luau
 python -B swiat/teleport_chmury/zbuduj.py             # buduje / odbudowuje Workspace/TeleportChmury (Studio w trybie Edit)
 python -B swiat/teleport_chmury/zbuduj.py --skrypty   # tylko Dane + dwa skrypty (makieta zostaje)
 python -B swiat/teleport_chmury/zbuduj.py --usun      # usuwa kontener
@@ -126,7 +128,29 @@ historii. Miejsca nie zapisuje i nie publikuje. Oświetlenie tylko czyta: obrót
 słońce świeciło zza kamery.
 
 Zmiana krain, kolorów, czasów albo kamery to edycja `krainy.json` i ponowna budowa. Nowa kraina potrzebuje do tego
-funkcji akcentu w `makieta.py`.
+funkcji akcentu w `makieta.py` (albo `miniatury.py`).
+
+## Miniatury Lasu, Bagna i Dżungli (D-171, 28.11.2026)
+
+Styl „kreskówka low poly” jak w podglądzie lasu Pawła (`Workspace/LasLowPolyPodglad`): proste bryły, czyste kolory, ostrosłupy
+z czterech `CornerWedgePart`, nasze tekstury z paczki `assets/processed/LowPolyTextures` (Lp: las i miasto; LpB01–08 bagno;
+LpB09–16 dżungla) półprzezroczyste na kolorze części. Numery obrazów bierze `zbuduj.py` z rejestru `obrazy.json` (pole `obraz`,
+moderacja `Approved`; brak wpisu = błąd w `--sucho`). W części `tex` to lista `(kod, ściana, studów na kafelek, przezroczystość)`;
+„Front” w `miniatury.py` oznacza ścianę zwróconą do kamery makiety (w Roblox `Back`), a na walcu płaska podstawa to `Right`.
+
+**Kontur z geometrii, nie Highlight** (silnik rysuje naraz najwyżej 31 Highlightów, a gra ma ich już ponad 30): za każdą ważną bryłą
+stoi jej ciemna kopia (tusz `2E2022`) powiększona o 0,16 st i przesunięta o 2,4 × 0,16 st od kamery makiety. Ściany zwrócone do
+kamery chowają się za kolorową bryłą, na krawędziach sylwetki zostaje ciemny pasek ok. 0,3 st. Przesunięcie mniejsze niż ok. 1,7 grubości
+daje z-fighting na przednich ścianach (sprawdzone 28.11). Płaskie plamy (stawy, polana) dostają ciemny krążek tuż pod spodem.
+Części cieńsze niż 0,45 st (liście, źdźbła) nie dostają konturu — mają go w teksturze.
+
+**Zamknięte krainy** (Bagno, Dżungla) są przyciemniane jak dotąd (`makieta.przyciemnienie`); tekstury też: `zbuduj.py` i klient
+(`ustawZamkniecie`) ściemniają `Texture.Color3` według atrybutu `KolorJasny` tekstury. Kolory Bagna i Dżungli są z góry
+rozjaśnione (mnożnik w `Pedzel`), żeby po przyciemnieniu elementy dało się rozpoznać. Dachy ze skosem do kamery mają materiał
+`Concrete` (SmoothPlastic odbijał słońce zza kamery białą plamą).
+
+Liczba części (przed → po): Las 46 → 248, Bagno 48 → 177, Dżungla 64 → 133, razem w makiecie 561 → 961. Są to części bez kolizji i
+bez zapytań do fizyki, w jednym modelu `Persistent`; pozostałe sześć krain (miasteczko, pustynia, góry, lodowiec, wulkan, kryształ) bez zmian.
 
 ## Przycisk TELEPORT w HUD (Paweł)
 
@@ -230,7 +254,7 @@ ekranu, jak zapisano w nocy — i nie jest miarodajne dla telefonu; przy oknie S
 
 ## Znane słabości
 
-- **Makieta zawsze wczytana.** To model `Persistent` (561 części) daleko na niebie, w (−5000; 300; 5000), więc jest
+- **Makieta zawsze wczytana.** To model `Persistent` (961 części) daleko na niebie, w (−5000; 300; 5000), więc jest
   wczytany u każdego gracza przez całą grę.
 - **Mało miejsca na telefonie.** Na poziomym ekranie (ok. 844 pt) płytka ma ok. 85–90 pt, a napisy ok. 10–12 pt. Krainy
   rozpoznaje się raczej po kształcie i kolorze niż po napisie.

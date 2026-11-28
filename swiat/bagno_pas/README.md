@@ -1,5 +1,7 @@
 # swiat/bagno_pas — Bagno jako odcinek wąskiego pasa (plan z klocków)
 
+> **Styl low poly (D-171, 28.11.2026).** Krótka mapa gry (`krotki/czesci.json`) dostaje po przycięciu tekstury Lp, tusz 2E2022 i listwy konturu (`swiat/biomy/styl_lowpoly.py`, reguły `swiat/biomy/styl_lowpoly.json`, woła je `swiat/biomy/przycinarka.py`) — generator tego pakietu i plik-projekt bez zmian. Po zmianie reguł: `python -B swiat/biomy/przycinarka.py`, potem `python -B swiat/biomy/styl_lowpoly.py` (raport) i budowa jak niżej (`tools/studio_buduj.py swiat/bagno_pas/krotki/czesci.json`, potem `studio_atrybuty.py` na `krotki/znaczniki.json`); dane gry: `python -B swiat/bagno_pas_gra/generuj_dane.py` (skrót zmienia się z mapą).
+
 Status: **propozycja** (17.11.2026) — nic tu nie jest kanonem i **w Studio nic nie jest zbudowane**. Ten etap to plan,
 generator, kontrola i podglądy offline, tak jak było z lasem-pasem (`swiat/las_pas/`). Budowa w Studio dopiero po
 akceptacji człowieka. Wymagania: D-061 (las → bagno → …), D-075 (pas biomów), D-076 (inkubator, przegrody, strażnik

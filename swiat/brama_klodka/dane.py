@@ -48,7 +48,7 @@ USTAWIENIA = {
         "dojazd": [0.0, 1.8], "dymek": [1.8, 3.6], "klucz_lot": [2.3, 3.3], "klucz_wsunieciu": [3.3, 3.7],
         "klucz_obrot": [3.7, 4.3], "pekniecie": 4.5, "lancuchy": [4.7, 6.2], "wrota": [6.4, 8.2],
         "najazd": [6.4, 8.8], "trzymanie_do": 9.2, "powrot": [9.2, 10.7], "koniec": 10.9, "kat_otwarcia": 88.0,
-        "kamera": {"odleglosc": 11.5, "w_bok": 5.0, "wysokosc": 2.2, "fov": 55.0},
+        "kamera": {"odleglosc": 13.5, "w_bok": 5.0, "wysokosc": 2.2, "fov": 58.0, "cel_y": 8.0},   # 28.11: dymek OPEN! cały w kadrze (16:9 i 19.5:9)
         "sprzatanie_po_s": 4.0,
     },
     "scena_test": {"atrybut_pauzy": "ScenaPauza"},     # haczyk próby: zatrzymuje zegar scenki w podanej sekundzie

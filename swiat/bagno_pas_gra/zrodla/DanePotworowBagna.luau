@@ -13,7 +13,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "e69e1fa74ed6",
+	skrot = "7fb345c4ccf8",
 	biom = {
 		nazwa = "BagnoPas",
 		srodek = { 1100, 0, -700 },
