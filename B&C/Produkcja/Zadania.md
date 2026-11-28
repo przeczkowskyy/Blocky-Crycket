@@ -7,6 +7,10 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] Agent Karola (po zgodzie Karola, pytania 122–124): przebudowa miasteczka w stylu low poly z konturem w generatorze — plac większy, Training Center +50% (miejsce na NPC obrony), portal i wrota lochów/twierdzy jako „w budowie”, wnętrza z nowymi elementami przy tym samym układzie i NPC; lista: `build/raport2811/dla_agenta_karola.md` (Paweł wysyła na Telegram) · agent Karola · #wysoki #gra/bc
+- [ ] Agent Karola: scenka Bramy Leśnej (klucz, dymek OPEN!, łańcuchy spadają) i przejście pieszo do lasu, teleport zostaje (D-170) · agent Karola · #wysoki #gra/bc
+- [ ] Agent Karola: otoczenie Lasu, Bagna i Dżungli lekko w stylu low poly z obrysem (przeciwnicy, ich modele i jajka bez zmian) i bardziej szczegółowe miniatury krain z obrysem na mapie Teleportu (D-171) · agent Karola · #średni #gra/bc
+- [ ] Agent Karola: ekran walki i zwycięstwa w naszej kresce z elementów `WalkaUI` (wgrane 28.11), kot wybranej rasy w walce (D-169) · agent Karola · #średni #gra/bc
 - [x] 2026-11-28: lekki obrys kota i peta gracza (D-172), makieta lasu low poly z bramą i kłódką (D-171, D-170), kontur na podglądzie miasteczka #gra/bc
 - [ ] Karol: obejrzeć `MiasteczkoLowPolyPodglad` i `LasLowPolyPodglad` w Studio i odpowiedzieć na pytania 122 (styl miasteczka i lasu), 123 (ekran walki), 124 (brama z kłódką) · Karol · #wysoki #gra/bc
 - [ ] Limit 31 Highlightów: sala wyboru klasy trzyma 17 także poza salą — wyłączać je, gdy gracz jej nie widzi (warunek dla kolejnych obrysów) · agent Pawła albo Karola · #średni #gra/bc

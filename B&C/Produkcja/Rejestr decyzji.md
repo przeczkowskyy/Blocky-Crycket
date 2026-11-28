@@ -887,6 +887,7 @@ Gra: bc
 Gra: bc
 - Przy pierwszym wejściu na Bramie Leśnej wisi kłódka; gracz przytrzymuje E, kamera kinowa najeżdża na bramę, klucz wchodzi w kłódkę i się przekręca, kłódka spada, wrota się otwierają. Brama zostaje otwarta na stałe dla tego gracza (zapis w profilu).
 - Do lasu przechodzi się pieszo przez otwartą bramę, bez teleportu — las przysunięty do muru miasteczka.
+- Dopisek 28.11 (Paweł, dokładniej): gracz wcześniej dostaje klucz; po przytrzymaniu E kamera kinowa przechodzi na bramę, nad kłódką kreskówkowy dymek „OPEN!”, klucz przekręca się w kłódce, łańcuchy spadają z wrót, wrota się otwierają i widać przejście do lasu. Teleport zostaje — przejście pieszo jest dodatkowe, żeby gracz nie musiał iść przez wszystkie krainy. Model bramy poprawiamy przy przebudowie miasteczka.
 - Stan: nic w grze. Brama z kłódką i kluczem stoi tylko na makiecie lasu (`Workspace/LasLowPolyPodglad`, D-171), żeby było widać pomysł.
 - Co wymaga Karola: przejście pieszo to przysunięcie pasa lasu (`LasPas`, jego generator) do muru i sprawa niewidzialnych ścian oraz ładowania lasu. Samą scenkę z kluczem da się zrobić na dzisiejszej bramie bez zmian w jego plikach.
 - Notatka: [[Miasteczko — większy plac i Brama Leśna z kłódką (propozycja)]]. Pytanie 124 w [[Pytania otwarte]].
