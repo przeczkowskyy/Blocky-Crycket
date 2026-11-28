@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-28T19:54:56+01:00",
+ "aktualizacja": "2026-11-28T20:06:15+01:00",
  "prace": [
   {
    "id": "brama-klodka2",
    "tytul": "Brama Leśna z kłódką i kluczem (D-170)",
    "stan": "w_toku",
+   "etap": "Model bramy low poly przebudowany w generatorze, buduję w Studio",
    "start": "2026-11-28T19:54:56+01:00",
    "koniec_szacowany": "2026-11-28T21:54:56+01:00",
-   "aktualizacja": "2026-11-28T19:54:56+01:00",
+   "aktualizacja": "2026-11-28T20:03:56+01:00",
    "obszary": [
     "swiat/miasteczko_bazar/budynki/brama_lesna.py",
     "swiat/brama_klodka",
