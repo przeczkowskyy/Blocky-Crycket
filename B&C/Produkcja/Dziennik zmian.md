@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-28 (noc) · Claude Code u Karola (krainy low poly, miniatury Teleportu)
+- **Karol:** „Leć dalej, tokeny nie ucierpiały” → dwóch agentów na tańszym modelu (ok. 0,34 i 0,42 mln tokenów).
+- **D-171, krainy:** Las, Bagno i Dżungla dostały tekstury low poly (Lp, LpB; MaterialVariant po nazwie części, jak miasteczko) i kontur z ciemnych listew `2E2022` na pniach, głazach, palach, murach — najwyżej 14,5% części krainy, listwy łamiące zasady pasa odrzucane. Styl nakłada `swiat/biomy/styl_lowpoly.py` (reguły `styl_lowpoly.json`) w przycinarce krótkich map, więc przebudowa daje ten sam wynik. Układ, ścieżki, walka, potwory i jajka bez zmian. Części: Las 4858 → 5562, Bagno 4887 → 5595, Dżungla 5162 → 5910.
+- **D-171, Teleport:** miniatury Lasu (brama, świerki, polana, chata, staw), Bagna (pomosty, chata na palach, bajora) i Dżungli (świątynia, totem, monstery, liany) w stylu low poly z konturem; cała makieta 561 → 961 części. Pozostałe krainy bez zmian.
+- **Brama (D-170), poprawki:** E kuźni przesunięte w głąb, zasięg 6 → 5 st — na podejściu do bramy aktywna jest tylko kłódka; kamera sceny otwarcia dalej i wyżej, dymek OPEN! cały w kadrze.
+- **Zostaje:** przejście pieszo do Lasu; napisy na mapie Teleportu i tabliczka „DŻUNGLA — WKRÓTCE” są po polsku (pytanie 120: angielski) ([[Zadania]]).
+
 ## 2026-11-28 (noc) · Claude Code u Karola (Brama Leśna z kłódką)
 - **D-170 (lista Pawła, podpis Karola):** nowy pakiet `swiat/brama_klodka` (serwer: profil, klucz, zapis otwarcia; klient: łańcuchy, kłódka, podpowiedź „Unlock”, wyskok klucza; scenka: kamera, dymek OPEN!, klucz, pęknięcie kłódki, łańcuchy, wrota), model bramy `swiat/miasteczko_bazar/budynki/brama_lesna.py` w stylu low poly. Klucz: ok. 5 s po wyborze rasy w miasteczku. Zapis w danych pakietu (`pakiety.brama_lesna`), stary profil = brama zamknięta. Teleport do Lasu działa jak dotąd (u gracza z kluczem i zamkniętą bramą chwilowo wyłączony, żeby E otwierało kłódkę). Próba 12/12, testy 21/21. Agent na tańszym modelu, ok. 0,46 mln tokenów (5 uruchomień Play zamiast 2).
 - **Zostaje:** przejście pieszo do Lasu (ściany i pas lasu), kuźnia za blisko bramy ([[Zadania]]).
