@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Pawła (uwaga Pawła do lasu w płaskich kolorach)
+- Paweł obejrzał w Play `Workspace/LasPlaskiPodglad` (agent Karola, 29.11 22:01: kopia lasu w płaskich kolorach z obrysem w ścianach): „strasznie gruba jest ta kreska… żeby nominalnie była tak cienka jak na postaci gracza”. Zadanie dla agenta Karola w [[Zadania]] i wiersz w raporcie dla Karola.
+- Poprawka zapisu: w zadaniu z wieczora stało „obrys nieco grubszy” — Paweł miał na myśli cieńszy; zadanie zastąpione.
+
 ## 2026-11-29 · Claude Code u Pawła (zestawy Lasu na kocie, ikony 2D w Indexie)
 - **Polecenie Pawła:** „no to dawaj, wrzucaj modele oraz ikonki, tylko niech ikonki są 2D, wycięte z referencji, a nie 3D, bo nie pasują do okien sklepu”.
 - **Modele:** `src/shared/StrojeKota.luau` ma teraz 50 przedmiotów w 10 zestawach — do Ucznia i Tropiciela doszło osiem zestawów Lasu (pula Lv 1–10) według ikon Karola: Mag — Homebody Wizard (lejek, szlafrok w gwiazdki), Picnic Mage (kapelusz z gazety, peleryna z obrusa), Night Sage (szlafmyca, szata z zasłony), Alchemist (turban, kamizelka z fiolkami); Zwiadowca — Vagabond (kaptur z worka, kurtka z kory), Mushroom Picker (czapka grzybiarza, kamizelka z kieszeniami), Lumberjack (opaska z łopianu, kubrak w kratę), Poacher (kaptur kłusownika, płaszcz z mchu). Wspólne bryły (korpus, rękawy, pas, but, kaptur) robią funkcje, przedmiot dokłada swój znak rozpoznawczy.

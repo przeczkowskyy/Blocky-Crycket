@@ -73,7 +73,7 @@ tags: [produkcja, zadania]
 - [x] 2026-11-29: osiem zestawów Lasu (40 części) jako stroje na kota z ikonami 2D; Index pokazuje nowe zestawy Maga i Zwiadowcy z przymiarką na kocie #gra/bc
 - [ ] Paweł: obejrzeć zestawy Lasu — okno Index → ITEMS (klik przymierza na kocie) i `Workspace/KotyZestawyPodglad`; wskazać, które części poprawić · Paweł · #mały #gra/bc
 - [ ] Agent Karola: kamera scenki otwierania bramy — oddalić, tryb kinowy z czarnymi pasami jak przy jajku; dziś w pewnej chwili kamera patrzy na kota zamiast na bramę (Paweł 29.11); klucz ze Strażnika i ta sama scenka przy każdej bramie — D-181 · agent Karola · #wysoki #gra/bc
-- [ ] Las poglądowo bez tekstur: sam kolor na obiekt, obrys jako część modelu (nie Highlight), nieco grubszy — do porównania z wersją z teksturami (Paweł 29.11: „z tymi teksturami to jest masakra”) · agent Pawła · #średni #gra/bc
+- [ ] Agent Karola: `Workspace/LasPlaskiPodglad` (las w płaskich kolorach z obrysem w ścianach) — kreska jest za gruba (atrybut `Kreska` 0,24); ma być tak cienka jak obrys postaci gracza (D-172). Uwaga Pawła 29.11 po przejściu lasu w Play: „strasznie gruba jest ta kreska… żeby była tak cienka jak na postaci gracza” · agent Karola · #wysoki #gra/bc
 - [ ] Paweł: obejrzeć `Workspace/KotyZestawyPodglad` (kapelusz i kaptur na czterech rasach) i w Play przymierzyć zestaw (atrybut gracza `StrojKotaProba` = „uczen” albo „tropiciel”) · Paweł · #mały #gra/bc
 - [ ] Stroje na kocie: sprawdzić w walce, na treningu AFK i u drugiego gracza; zbroja z nogawkami wchodzi w nogi w chodzie — ocenić · #średni #gra/bc
 - [x] 2026-11-29: stroje na kocie — moduł `StrojeKota`, zestawy Ucznia i Tropiciela, podgląd i przymiarka w grze (D-183) #gra/bc
