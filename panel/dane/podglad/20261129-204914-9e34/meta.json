@@ -1,0 +1,189 @@
+{
+ "id": "20261129-204914-9e34",
+ "tytul": "Miasteczko po sesji 29.11: plac treningowy, wyższe budynki, portal, zagroda",
+ "opis": "Stan Workspace/MiasteczkoBazar po łatce z 29.11 wieczorem",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-29T20:49:14+01:00",
+ "zrodlo": "studio",
+ "czesci": 7416,
+ "grupy": [
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/BramaLesna",
+   "czesci": 65
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/BramaLesna/WrotaLewe",
+   "czesci": 9
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/BramaLesna/WrotaPrawa",
+   "czesci": 9
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/BramaLochow",
+   "czesci": 103
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/BramaLochow/Blokada",
+   "czesci": 8
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/BramaTwierdzy",
+   "czesci": 97
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Chmury",
+   "czesci": 20
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Domy/dom_placyk_pd",
+   "czesci": 186
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Domy/dom_zachod_pd",
+   "czesci": 78
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Karczma",
+   "czesci": 510
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Karczma/Barman",
+   "czesci": 47
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Karczma/MistrzGier",
+   "czesci": 44
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Kulisy/Domy",
+   "czesci": 2661
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Kulisy/Drzewa",
+   "czesci": 244
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Mury",
+   "czesci": 83
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/PortalKrain",
+   "czesci": 178
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Rekwizyty/Girlandy",
+   "czesci": 45
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Rekwizyty/Latarnie",
+   "czesci": 100
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Rekwizyty/Plac",
+   "czesci": 18
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Rekwizyty/Placyk",
+   "czesci": 29
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Rekwizyty/Zaulki",
+   "czesci": 78
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Rekwizyty/Zielsko",
+   "czesci": 297
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/SklepMagiczny",
+   "czesci": 363
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/SklepMagiczny/Mag",
+   "czesci": 43
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Start",
+   "czesci": 6
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Stragany/Stragan1",
+   "czesci": 25
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Stragany/Stragan3",
+   "czesci": 29
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/StudniaPomnik",
+   "czesci": 71
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Tablica",
+   "czesci": 39
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Teren",
+   "czesci": 1
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Tlo",
+   "czesci": 36
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Tlo/Miasto",
+   "czesci": 469
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/TrainingCenter",
+   "czesci": 652
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/TrainingCenter/Trener",
+   "czesci": 33
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Uliczka/Bruk",
+   "czesci": 1
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Uliczka/Kody",
+   "czesci": 65
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/ZagrodaPetow",
+   "czesci": 190
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/ZagrodaPetow/Opiekunka",
+   "czesci": 41
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Zbrojownia",
+   "czesci": 407
+  },
+  {
+   "sciezka": "Workspace/MiasteczkoBazar/Zbrojownia/Zbrojmistrz",
+   "czesci": 36
+  }
+ ],
+ "zrzuty": [],
+ "zakres": {
+  "min": [
+   394.0,
+   -0.209,
+   -1295.0
+  ],
+  "max": [
+   1706.0,
+   112.73,
+   50.0
+  ]
+ },
+ "miejsce": {
+  "placeId": 129485428021967,
+  "nazwa": "Blocky&Crycket (placeId: 129485428021967)"
+ },
+ "korzen": "Workspace/MiasteczkoBazar"
+}
