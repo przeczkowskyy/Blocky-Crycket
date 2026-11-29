@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T11:14:29+01:00",
+ "aktualizacja": "2026-11-29T11:24:41+01:00",
  "prace": [
   {
    "id": "balans-2911",
    "tytul": "Balans statystyk: bronie puli, zestawy zbroi, potwory",
    "stan": "w_toku",
+   "etap": "Symulator z bronia puli i zestawami, liczenie wariantow A i B",
    "start": "2026-11-29T10:51:06+01:00",
    "koniec_szacowany": "2026-11-29T13:00:00+01:00",
-   "aktualizacja": "2026-11-29T10:51:06+01:00",
+   "aktualizacja": "2026-11-29T11:23:23+01:00",
    "obszary": [
     "swiat/przejscie_gry/**"
    ],
@@ -21,9 +22,10 @@
    "id": "las-pieszo-2911",
    "tytul": "Przejscie pieszo z miasteczka do Lasu za Brama Lesna",
    "stan": "w_toku",
+   "etap": "Etap 2: przejscie przez sciane zamykajaca lasu (generatory)",
    "start": "2026-11-29T11:14:29+01:00",
    "koniec_szacowany": "2026-11-29T14:45:00+01:00",
-   "aktualizacja": "2026-11-29T11:14:29+01:00",
+   "aktualizacja": "2026-11-29T11:24:00+01:00",
    "obszary": [
     "swiat/miasteczko_bazar/**",
     "swiat/miasteczko_bazar_gra/**",
