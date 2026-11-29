@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T20:35:26+01:00",
+ "aktualizacja": "2026-11-29T20:37:58+01:00",
  "prace": [
   {
    "id": "bramy-2911",
@@ -64,10 +64,10 @@
    "id": "pety-2911",
    "tytul": "Pety: limit czesci, plansze z Blendera, pety Lasu i Bagna, rzadkie",
    "stan": "w_toku",
-   "etap": "Proba Play: pety, efekty rzadkosci, scenka jajka",
+   "etap": "Wypchniete: pety Lasu i Bagna, popis i efekty; wdrazam poprawke",
    "start": "2026-11-29T19:35:03+01:00",
-   "koniec_szacowany": "2026-11-29T23:25:27+01:00",
-   "aktualizacja": "2026-11-29T20:25:27+01:00",
+   "koniec_szacowany": "2026-11-29T22:37:58+01:00",
+   "aktualizacja": "2026-11-29T20:37:58+01:00",
    "obszary": [
     "swiat/pety_proba",
     "swiat/postacie/przebudowa_dane/*",
