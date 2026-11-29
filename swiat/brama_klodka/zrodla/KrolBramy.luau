@@ -236,16 +236,28 @@ function K.graj(D, b, krol, opcje)
 	krol.wykrzyknik.Enabled = false
 	krol.imie.Enabled = false
 	etap(kont, "start")
+	local t0 = os.clock()
+	local czasy = {}
+	local function znacz(n)
+		table.insert(czasy, string.format("%s %.2f", n, os.clock() - t0))
+		if kont then
+			kont:SetAttribute("KrolCzasy", table.concat(czasy, ", "))
+		end
+	end
 	local schowaneGui = Kot.schowajGui()
+	znacz("gui")
 	opcje.sterowanie(false)
+	znacz("sterowanie")
 	hum:MoveTo(hrp.Position)
 	local kam = workspace.CurrentCamera
 	local stareFov = kam.FieldOfView
 	kam.CameraType = Enum.CameraType.Scriptable
 	local u = krol.u
 	local ruch = Kot.ruch(kont)
+	znacz("ruch")
 	local klucz = S.klucz(D, krol.folder)
 	klucz.ustawPunkt(CFrame.new(0, -500, 0))
+	znacz("klucz")
 	local polaczenia = {}
 	local function laczenie(c)
 		table.insert(polaczenia, c)
@@ -299,6 +311,7 @@ function K.graj(D, b, krol, opcje)
 			krol.cf = zwrot0:Lerp(zwrot1, S.wolno(a))
 			RigNpc.ustaw(u, krol.cf)
 		end)
+		znacz("zwrot")
 		-- 2. rzut: sięga za plecy, pokazuje klucz, zamach, krok i rzut
 		etap(kont, "rzut")
 		local Z = RIG.zdarzenia

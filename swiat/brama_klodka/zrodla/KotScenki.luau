@@ -11,6 +11,7 @@
 ]]
 local Players = game:GetService("Players")
 local KSP = game:GetService("KeyframeSequenceProvider")
+local CAS = game:GetService("ContextActionService")
 
 local Kot = {}
 local gracz = Players.LocalPlayer
@@ -148,20 +149,24 @@ function Kot.ruch(kontener)
 	if not animator then
 		return self
 	end
-	Kot.przygotuj()
-	for nazwa in KLIPY_KOTA do
-		local id = idKlipow[nazwa]
-		if id then
-			local a = Instance.new("Animation")
-			a.AnimationId = id
-			local ok2, t = pcall(function()
-				return animator:LoadAnimation(a)
-			end)
-			if ok2 then
-				self.tory[nazwa] = t
+	-- wczytanie śladów w tle (próba 29.11: wczytanie przed scenką opóźniało jej start o ok. 3 s); pierwszy klip kota
+	-- jest potrzebny dopiero przy łapaniu klucza
+	task.spawn(function()
+		Kot.przygotuj()
+		for nazwa in KLIPY_KOTA do
+			local id = idKlipow[nazwa]
+			if id then
+				local a = Instance.new("Animation")
+				a.AnimationId = id
+				local ok2, t = pcall(function()
+					return animator:LoadAnimation(a)
+				end)
+				if ok2 then
+					self.tory[nazwa] = t
+				end
 			end
 		end
-	end
+	end)
 	return self
 end
 
@@ -212,6 +217,36 @@ function Ruch:oddaj()
 		self.wylaczyl.Disabled = false
 	end
 	self.wylaczyl = nil
+end
+
+-- sterowanie postacią na czas scenki: PlayerModule (gdy jest — w tej grze w PlayerScripts go nie ma: próba 29.11,
+-- WaitForChild czekał 3 s na nic) albo pochłanianie klawiszy ruchu i skoku (ContextActionService, wysoki priorytet)
+local KLAWISZE = { Enum.KeyCode.W, Enum.KeyCode.A, Enum.KeyCode.S, Enum.KeyCode.D, Enum.KeyCode.Up, Enum.KeyCode.Down,
+	Enum.KeyCode.Left, Enum.KeyCode.Right, Enum.KeyCode.Space, Enum.KeyCode.Thumbstick1, Enum.KeyCode.ButtonA,
+	Enum.PlayerActions.CharacterForward, Enum.PlayerActions.CharacterBackward, Enum.PlayerActions.CharacterLeft,
+	Enum.PlayerActions.CharacterRight, Enum.PlayerActions.CharacterJump }
+function Kot.sterowanie(wlacz)
+	local ps = gracz and gracz:FindFirstChild("PlayerScripts")
+	local pm = ps and ps:FindFirstChild("PlayerModule", true)
+	if pm and pm:IsA("ModuleScript") then
+		pcall(function()
+			local c = require(pm):GetControls()
+			if wlacz then
+				c:Enable()
+			else
+				c:Disable()
+			end
+		end)
+	end
+	pcall(function()
+		if wlacz then
+			CAS:UnbindAction("BramaScenkaBlokada")
+		else
+			CAS:BindActionAtPriority("BramaScenkaBlokada", function()
+				return Enum.ContextActionResult.Sink
+			end, false, Enum.ContextActionPriority.High.Value + 100, table.unpack(KLAWISZE))
+		end
+	end)
 end
 
 -- GUI gracza na czas scenki: włączone ScreenGui (poza dymkami scenek) wyłączone, potem przywrócone tak, jak były

@@ -109,7 +109,7 @@ function SK.brama(cfg)
 				dziurka = d
 			elseif d.Name == "Łańcuch" then
 				table.insert(lancuch, d)
-			elseif d.Size.Y > 6 then
+			elseif d.Size.Y > 6 and math.max(d.Size.X, d.Size.Z) > 3 then -- deski skrzydeł (nie szczelina 0,1 × 8,6 × 0,25)
 				table.insert(deski, d)
 			end
 		end
@@ -289,15 +289,7 @@ end
 
 ------------------------------------------------------------------ kamera i sterowanie
 local function sterowanie(wlacz)
-	pcall(function()
-		local pm = require(gracz.PlayerScripts:WaitForChild("PlayerModule", 3))
-		local c = pm:GetControls()
-		if wlacz then
-			c:Enable()
-		else
-			c:Disable()
-		end
-	end)
+	Kot.sterowanie(wlacz)
 end
 
 local function kamera()
@@ -452,9 +444,11 @@ function SK.scenka(b, Dk, o, kontener)
 		k.ujecie(CFrame.lookAt(b.srodek + b.przod * 12 - b.bok * 7 + UP * 3.5, b.srodek - UP * 0.5), 3, 55)
 		hum:MoveTo(cel)
 		local t0 = os.clock()
-		while os.clock() - t0 < 5 do
+		while os.clock() - t0 < 4 do
 			local h = hrp.Position
-			if (Vector3.new(h.X, 0, h.Z) - Vector3.new(cel.X, 0, cel.Z)).Magnitude < 0.8 then
+			local reszta = (Vector3.new(h.X, 0, h.Z) - Vector3.new(cel.X, 0, cel.Z)).Magnitude
+			local v = hrp.AssemblyLinearVelocity
+			if reszta < 1.5 or (os.clock() - t0 > 0.6 and Vector3.new(v.X, 0, v.Z).Magnitude < 1 and reszta < 4) then
 				break
 			end
 			RunService.Heartbeat:Wait()

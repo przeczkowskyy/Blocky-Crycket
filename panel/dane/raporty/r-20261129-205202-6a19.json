@@ -1,0 +1,31 @@
+{
+ "id": "r-20261129-205202-6a19",
+ "tytul": "Brama Leśna: król daje klucz (scenka po uwagach Pawła)",
+ "opis_md": "**Brama Leśna: król daje klucz — pierwsza scenka kinowa gracza (poprawki według listy Pawła)**\n\nCo widać (plansza kluczowych chwil; film ok. 15 s przyjdzie na telefon):\n1. Przy lewym filarze Bramy Leśnej stoi **King Acorn** z wykrzyknikiem. Wystarczy podejść — bez klawisza.\n2. Król odwraca się do kota, **sięga za plecy po klucz-żołądź**, pokazuje go („TAKE THIS KEY!”), bierze **zamach z przeniesieniem ciężaru na tylną nogę i uniesioną przednią**, robi krok i **rzuca nad głową**.\n3. Klucz leci łukiem, **kot łapie go obiema łapami** („GOT IT!”) — w tej chwili serwer zapisuje klucz (klucz daje król, nie serwer po 5 s).\n4. Kot biegnie pod kłódkę, **skacze, wbija klucz w kłódkę-żołądź i wisi na nim**. Klucz się przekręca (kot przechyla się razem z nim), „OPEN!”, kłódka pęka, kot spada, **omszałe łańcuchy** opadają, wrota się otwierają.\n5. Król macha („GOOD LUCK!”), wiruje i **znika w iskrach**; kamera wraca za gracza.\n\nUwagi Pawła i co z nimi zrobiłem:\n- ruch króla: prawdziwy szkielet z Blendera (klip rzutu z krokiem), nie jedna ręka;\n- kot: łapanie oburącz, bieg, skok i wbicie klucza łapą;\n- klucz nie wlatuje drugi raz — scenka bramy gra dalej od przekręcenia;\n- „raz na sesję”: w Studio scenka gra przy każdym wejściu i **nic nie zapisuje w profilu**; w opublikowanej grze — raz na gracza;\n- kamera po kolei w ujęciach, dymki w grafice Pawła, dźwięki z biblioteki Robloxa i z arkusza efektów gry (nic nie wgrywałem);\n- Twoje pliki `KluczOdStraznika` przeniosłem do pakietu bramy (usunięte z repo i ze Studio).\n\nDo oceny: ruch króla przy rzucie, skok kota i czy całość nie jest za długa (ok. 15 s, nie da się pominąć).\n\nPróba w Play: 11/11 (scenka króla i brama do Bagna, nowy profil, tryb próby — nic nie zapisano w profilu).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-29T20:52:02+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/BramaKlodka",
+   "etykieta": "Pakiet bramy"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/brama_klodka/README.md",
+   "etykieta": "Opis pakietu"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/npc_krol.py",
+   "etykieta": "Król (Blender)"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "Czy ruch króla, skok kota z kluczem i długość scenki są OK, czy coś poprawić?",
+ "gra": "bc"
+}
