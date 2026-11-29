@@ -19,7 +19,8 @@ Model w kontenerze (nazwa = id): MeshPart „Siatka” (zakotwiczony wzór, bez 
 „Punkt” w punkcie (0, 0, 0) modelu z Blendera, obrócony tak, że LookVector = lico (przód +Z w Blenderze), UpVector =
 góra (+Y), RightVector = prawa strona patrząc na lico (−X w Blenderze): klucz — środek chwytu (główka w górę, czubek
 KLUCZ_CZUBEK studa w dół, zęby ku LeftVector), kłódka — dziurka na przedniej ściance, ogniwo — środek ogniwa.
-Scenka ustawia model tak: siatka.CFrame = cel * Punkt.CFrame:Inverse(). Atrybuty: Wygenerowane, Zrodlo, IdModelu,
+Scenka ustawia model tak: siatka.CFrame = cel * Punkt.CFrame:Inverse(). Kolor: mapa koloru z importu jako TextureID
+(SurfaceAppearance z błędną mapą emisji jest usuwana — inaczej model w grze jest szary). Atrybuty: Wygenerowane, Zrodlo, IdModelu,
 Nazwa, Kraina, Rodzaj (klucz/klodka/ogniwo), ZasobModelu, ObrotImportu, CzubekKlucza; ognik latarenki Bagna i oczy
 bożka Dżungli dostają słabe PointLight „Poswiata”.
 
@@ -162,6 +163,16 @@ if P.poswiata then
 	l.Range = 6
 	l.Shadows = false
 	l.Parent = mp
+end
+-- kolory: importer dokłada SurfaceAppearance z błędną mapą emisji (rbxassetid://5) — Studio nie składa wtedy paczki
+-- tekstur i model jest szary; mapa koloru idzie na TextureID, SurfaceAppearance znika (jak roblox_import_kolory.py)
+for _, d in mp:GetChildren() do
+	if d:IsA("SurfaceAppearance") and d.ColorMap ~= "" then
+		mp:SetAttribute("ImportColorMap", d.ColorMap)
+		mp.TextureID = d.ColorMap
+		mp.Color = Color3.new(1, 1, 1)
+		d:Destroy()
+	end
 end
 mp.Parent = m
 m.PrimaryPart = mp
