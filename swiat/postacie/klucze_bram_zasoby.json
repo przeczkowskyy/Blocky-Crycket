@@ -1,0 +1,218 @@
+{
+  "klucz_las": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/klucze_bram/przedmioty/klucz_las.glb",
+    "sha256": "84040ed7f0f9e46a425664a57b08025f8b8d50f271eb8e55cc2f3cc4c595663c",
+    "czas": "2026-11-29 20:15",
+    "operacja": "fde281b9-32a5-4767-b7e0-e69d3650e46c",
+    "asset": "77050984190211",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/KluczeBram/klucz_las",
+    "punkt": {
+      "pos": [
+        0.064,
+        -0.311,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klodka_las": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/klucze_bram/przedmioty/klodka_las.glb",
+    "sha256": "6e1e02e7f35d87349ffa6576e17dc73f67aa70af04bd6d1cee825a90638bfdf3",
+    "czas": "2026-11-29 20:15",
+    "operacja": "786bbd52-2b40-489d-899e-8377094971ce",
+    "asset": "99527923206295",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/KluczeBram/klodka_las",
+    "punkt": {
+      "pos": [
+        0.0,
+        -0.305,
+        -0.5
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "ogniwo_las": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/klucze_bram/przedmioty/ogniwo_las.glb",
+    "sha256": "93c879a3b54ed7d9ecf30601f334998ae73cfe5cb39478809c17b92de46dd1ea",
+    "czas": "2026-11-29 20:15",
+    "operacja": "5ce93ea4-893a-4c4d-9f5e-ab85de4ee0a3",
+    "asset": "103244530356295",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/KluczeBram/ogniwo_las",
+    "punkt": {
+      "pos": [
+        0.0,
+        0.0,
+        0.014
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klucz_bagno": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/klucze_bram/przedmioty/klucz_bagno.glb",
+    "sha256": "109ee3d4cd3fa06ea099e10335d7fe7bfa1f6feb241131566da3d647816578e4",
+    "czas": "2026-11-29 20:15",
+    "operacja": "32e461df-6033-41b9-9872-aebe410bcf1e",
+    "asset": "105113378838265",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/KluczeBram/klucz_bagno",
+    "punkt": {
+      "pos": [
+        0.0,
+        -0.16,
+        0.0725
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klodka_bagno": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/klucze_bram/przedmioty/klodka_bagno.glb",
+    "sha256": "f556df7350499a183cb70f50cd3e4de71efcbc2f0ccba74cfe97bb988de19000",
+    "czas": "2026-11-29 20:15",
+    "operacja": "c4991a46-758b-4511-a9c7-ace4ad476888",
+    "asset": "110709942508860",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/KluczeBram/klodka_bagno",
+    "punkt": {
+      "pos": [
+        0.0,
+        -0.285,
+        -0.47
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "ogniwo_bagno": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/klucze_bram/przedmioty/ogniwo_bagno.glb",
+    "sha256": "9fc62adf195b9d0463e804b4f8c88707ae67cdde6a5f62c8b5b1c5e645d9bfb0",
+    "czas": "2026-11-29 20:15",
+    "operacja": "d94acbc8-89dc-4f8f-8d60-7ad1f14785ba",
+    "asset": "77599347435943",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/KluczeBram/ogniwo_bagno",
+    "punkt": {
+      "pos": [
+        0.0,
+        0.1605,
+        0.004
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klucz_dzungla": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/klucze_bram/przedmioty/klucz_dzungla.glb",
+    "sha256": "ce1650dfc53d2de9ea971d19d67caeefc233ca2be0498d34a3d4aac5f51e19b8",
+    "czas": "2026-11-29 20:16",
+    "operacja": "13beff67-e3d2-4817-8bbd-6f64f73dc06a",
+    "asset": "113858903421243",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/KluczeBram/klucz_dzungla",
+    "punkt": {
+      "pos": [
+        0.0575,
+        -0.425,
+        0.035
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klodka_dzungla": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/klucze_bram/przedmioty/klodka_dzungla.glb",
+    "sha256": "6bc3f657b2dd7b5957b0f9f0db935c6dded32e84b33c55354b5ac4d5d1a05432",
+    "czas": "2026-11-29 20:16",
+    "operacja": "cc73b755-4262-4576-842a-d2c248ae565a",
+    "asset": "104857517637195",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/KluczeBram/klodka_dzungla",
+    "punkt": {
+      "pos": [
+        0.0,
+        -0.166,
+        -0.4125
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "ogniwo_dzungla": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/klucze_bram/przedmioty/ogniwo_dzungla.glb",
+    "sha256": "bed21305ef858e5dfdec9ac24ae8c90dd8e4b323b1c7941fd9d43db5c1508358",
+    "czas": "2026-11-29 20:16",
+    "operacja": "4370ab06-d202-423d-b097-40083cc5a1f0",
+    "asset": "84244709237930",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/KluczeBram/ogniwo_dzungla",
+    "punkt": {
+      "pos": [
+        0.0,
+        0.0,
+        0.0015
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "opis": "Zasoby Model kluczy, kłódek i ogniw bram (GLB z wynik/klucze_bram/przedmioty) wgrane do Roblox przez Studio. Pisze swiat/postacie/klucze_bram_roblox.py — nie edytować ręcznie.",
+  "zgoda": "Karol 2026-11-14: modele i materiały do gry B&C bez pytania, póki gra jest w testach",
+  "_import": {
+    "obrot": "Y180",
+    "glosy": {
+      "Y180": 7
+    },
+    "sprawdzono": "2026-11-29 20:17"
+  }
+}

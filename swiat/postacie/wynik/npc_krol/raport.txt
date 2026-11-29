@@ -1,0 +1,56 @@
+RAPORT — npc_krol
+KRÓL PRZY BRAMIE LEŚNEJ — NPC scenki „król daje klucz” (swiat/brama_klodka, polecenie Pawła 29.11.2026).
+
+Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
+Źródło: swiat/postacie/npc_krol.py · wygenerowano 29.11.2026 poleceniem:
+  python -B swiat/postacie/przebuduj.py npc_krol
+Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
+
+PODSUMOWANIE
+- modele z kośćmi: npc_krol
+- przedmioty (akcesoria): 0
+- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 6 plików, zgodnych 6
+- ostrzeżenia z raportu: 1; uwagi podglądu: 0
+
+ZNANE SŁABOŚCI
+- Rekwizyt to bryły na kościach dłoni (nie osobne akcesorium) — w FBX postaci jest częścią dłoni.
+- Strój, zarost i ręce to sztywne bryły na kościach: przy dużych ruchach (machanie, gest) lekko się przenikają.
+- Klipy to szkice (1–2 s), nie gotowa animacja; obrót głowy ku graczowi dokłada dopiero gra (swiat/npc_gra).
+- Klucz nie jest częścią rigu: scenka bramy (swiat/brama_klodka) trzyma go przy prawej dłoni od klatki „chwyt” do „puszczenie” klipu rzutu — w filmie z Blendera dłoń jest pusta.
+- Peleryna i tunika są sztywne: przy pochyleniu w rzucie peleryna odchyla się razem z tułowiem.
+- Krok w rzucie to przesunięcie bioder (LowerTorso) — stopy nie są przypięte do ziemi (bez IK), więc lewa stopa lekko się ślizga przy lądowaniu kroku.
+
+MODEL npc_krol „Król” (r15)
+  wymiary ciała: 4,24 × 6,06 × 3,21; z akcesoriami: 4,24 × 6,06 × 3,21
+  trójkąty: 3292 (siatek: 15)
+  budżety ciała R15: Head 1252/4000, Torso 632/1750, LeftArm 572/1248, RightArm 308/1248, LeftLeg 264/1248, RightLeg 264/1248
+  kości (17): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot
+  klipy: spoczynek 60 kl. 2,00 s pętla, powitanie 48 kl. 1,60 s jednorazowy, gest 40 kl. 1,33 s jednorazowy, rzut 84 kl. 2,80 s jednorazowy
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment
+  OSTRZEŻENIE: ciało Head: wys 3.09 poza 0.50…2.00 studa (limit części ciała awatara)
+
+KONTROLA EKSPORTÓW
+- npc_krol.fbx: siatki 34, kości 17, trójkąty 3520, wzrost 6.06 st., akcje brak -> ZGODNE
+- npc_krol__spoczynek.fbx: siatki 34, kości 17, trójkąty 3520, wzrost 6.06 st., akcje npc_krol|Scene 1-61 -> ZGODNE
+- npc_krol__powitanie.fbx: siatki 34, kości 17, trójkąty 3520, wzrost 6.06 st., akcje npc_krol|Scene 1-49 -> ZGODNE
+- npc_krol__gest.fbx: siatki 34, kości 17, trójkąty 3520, wzrost 6.06 st., akcje npc_krol|Scene 1-41 -> ZGODNE
+- npc_krol__rzut.fbx: siatki 34, kości 17, trójkąty 3520, wzrost 6.06 st., akcje npc_krol|Scene 1-85 -> ZGODNE
+- npc_krol.glb: siatki 34, kości 17, trójkąty 3520, wzrost 6.06 st., akcje gest 0-40, powitanie 0-48, rzut 0-84, spoczynek 0-60 -> ZGODNE
+
+PLIKI
+- npc_krol.blend
+- npc_krol.fbx
+- npc_krol.glb
+- npc_krol__gest.fbx
+- npc_krol__powitanie.fbx
+- npc_krol__rzut.fbx
+- npc_krol__spoczynek.fbx
+- npc_krol_bohater.jpg
+- npc_krol_ikona.png
+- npc_krol_plansza.jpg
+- npc_krol_tekstury/
+- npc_krol_rzut.mp4
+- npc_krol_rzut_klatki.jpg
+- npc_krol_rzut_z_filmu.jpg
+- raport.json
+- raport.txt
