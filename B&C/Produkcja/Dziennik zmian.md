@@ -6,6 +6,68 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Pawła (trzy zadania dla agenta Karola)
+- **Polecenie Pawła:** „dodaj taski dla agenta Karola: animacja bram, żeby została dopracowana — można użyć Claude Design, żeby była jak najlepsza — tak samo animacja trafiania rzadkich petów oraz animacje tych rzadkich petów”.
+- **Zadania.md:** zadanie o scence króla rozszerzone na całą animację Bramy Leśnej; dwa nowe — animacja trafienia rzadkich petów w `JajkoKoroweClient` (plik Pawła, zgoda Pawła na zmiany) i animacje rzadkich petów (klipy + efekty rzadkości w grze). Z zadania o planszach petów Dżungli wypadł dublujący się fragment o efektach.
+- **Raport dla Karola 2026-11-29:** te trzy zadania na początku sekcji 2.
+- **Dopisek (Paweł: „dodaj jeszcze animacje pozostałych bram w zadaniach dla jego agenta”):** czwarte zadanie — animacje otwierania pozostałych bram między krainami; dopisane też w raporcie.
+- **Arkusze kluczy (Paweł: „dorzuć mu to jeszcze jako referencje do budowania kluczy”):** trzy arkusze Pawła w `assets/refs/klucze/` (Las, Bagno, Dżungla — klucz w czterech widokach, kłódka, ogniwo łańcucha) z opisem w `CZYTAJ.md`; piąte zadanie dla agenta Karola — zbudować je i użyć w animacjach bram.
+
+## 2026-11-29 · Claude Code u Pawła (pety Dżungli dopracowane i wgrane do gry; dźwięki i komiksowy pokaz wyklucia)
+- **Polecenie Pawła:** „popraw te pety z jajka dżungli, ulepsz je i potem zaimplementuj zmienione pety do gry… wygeneruj sobie dźwięki crackowania jajka, ewentualnie zabierz skądś, oraz dźwięki przy animacji tych najrzadszych petów… żeby efekty były bardziej komiksowe, może zbuduj ją sobie w Claude Designie”; potem: „przed wgraniem petów popraw jeszcze… tukan żeby miał troszkę krótszy ten nos… wszystkie je ulepsz… i wtedy dopiero je wgrywasz”.
+- **Ocena agenta (D-114):** zgoda z poprawką — efekt komiksowy zrobiony od razu w Robloxie (w Claude Design trzeba by go pisać drugi raz, a grafiki z projektu wymagałyby wgrywania); dźwięki z darmowej biblioteki Robloxa zamiast generowania i wgrywania własnych.
+- **Pety dopracowane** (`tools/studio/pety_dzungli_podglad.luau`, 557 części w podglądzie):
+  - Pineapplet — wyższy owoc w łuskach dookoła (także z tyłu), oczy znad okularów w czerwonych oprawkach, szeroki uśmiech z zębami, gęstsza korona;
+  - Lazy Sloth — większa głowa, rumieńce, uszy, szlafmyca z gwiazdkami, poduszka w paski z rogami, grubsze łapy z długimi pazurami, ciemny grzbiet;
+  - Toucanet — krótszy, gładki dziób (zielona nasada, pomarańczowy środek, czerwony czubek, linia zamknięcia), plecak ze zwiniętą mapą, pióra ogona, palce;
+  - Ruin Idol — złota opaska, kolczyki, bransolety i klamra z klejnotem, runy na plecach i z tyłu głowy, świecące pęknięcia, pióropusz z czerwonymi końcami;
+  - Jaguar Cub — żywsze złoto, większe rozety (także na łapach i grzbiecie) ze świecącym środkiem, wąsy, kosmyki policzków, ogon w paski; stoi na czterech łapach (zamach łapą tylko przy skoku).
+- **Pety w grze:** `tools/pety_dzungli_eksport.py` zapisuje bryły z podglądu do `swiat/postacie/przebudowa_dane/<id>.json`; `swiat/postacie/przebudowa_pawla.py` robi z nich zwykłą `Postac` (te same kości i klipy co dotąd). W pięciu modelach Karola (`ananasik`, `leniwczyk`, `tukanik`, `posazek`, `jaguarek`) doszedł przełącznik: są dane przebudowy → nowe bryły, nie ma → stare klocki (`zbuduj_klocki`, kod nietknięty). Potem `dane_petow.py` (pięć nowych rigów) i `zbuduj.py --skrypty` (moduły w `Workspace/PetyProba`). Powrót do starych: usunąć plik JSON i powtórzyć dwa ostatnie kroki.
+- **Dźwięki scenki jajka** (`src/client/JajkoKoroweClient.client.luau`, tabela `DZWIEKI`; zasoby Pro Sound Effects, APM Music i Daily Sounds z biblioteki Robloxa — nic nie wgrane): trzask skorupy przy każdym kliknięciu, pyknięcie dymków, huk przy pęknięciu, błysk przy wyłonieniu peta; legendarny — narastanie i bicie serca w chwili napięcia, fanfara i pyknięcia liter; epicki — werbel. Kupujący słyszy je bez miejsca, gracze obok — trzask i huk z miejsca jaja.
+- **Bardziej komiksowy pokaz:** linie skupienia od brzegów kadru, ramka kadru komiksu (legendarny), wybuch z grafiki dymka w kolorze rzadkości za petem, drugi kolorowy błysk po białym, iskry-romby z obrysem, napis na ukośnej banderoli z rastrem z kropek i cieniem liter; napięcie przed legendarnym wydłużone do 1,7 s.
+- **Sprawdzone:** pięć petów zbudowanych modułem gry `RigPetow` z klipem chodu (zrzuty), próba wyklucia jaguara przy jaju Dżungli — zapis stanu co 0,35 s pokazał wszystkie dźwięki i nowe elementy, bez błędów w konsoli. **Nie widziałem na zrzucie** nowych elementów komiksowych (zrzut spóźnił się dwa razy) — do obejrzenia przez Pawła.
+- **Testy pakietu petów:** 52 z 54 przechodzą. `test_2a` pada na limicie Karola 45 części na peta (nowe mają 54–132) — limitu nie zmieniłem, pytanie 129. `test_2c` (pliki z Blendera) pada na tym komputerze niezależnie od zmiany — eksportów GLB nie ma w repo.
+- **Do zrobienia przez Karola / Blender:** plansze i ikony pięciu petów (`przebuduj.py`) — okno PETS i Index pokazują jeszcze stare obrazki, jeśli z nich korzystają.
+
+## 2026-11-29 · Claude Code u Pawła (pety Dżungli — podgląd ze stopniami ruchu; pokaz rzadkości przy wykluciu)
+- **Polecenie Pawła:** „przerób mi jeszcze pety dżungli; legendarne i epickie pety niech mają jakieś fajne animacje świadczące o ich rzadkości — legendarne lepsze, epickie mniejsze, pozostałe tylko niezbędne animacje ruchu; zróbmy też jakąś zajebistą kreskówkową animację przy trafieniu legendarnego peta i trochę słabszą dla epickiego”.
+- **Ocena agenta (D-114):** zgoda z poprawką — chwila trafienia rzadkiego peta jest ważniejsza niż ruch petów na postumentach, więc pokaz zrobiłem od razu w prawdziwej scence jajka (plik Pawła), a pety jako podgląd.
+- **Pety Dżungli — podgląd** (`tools/studio/pety_dzungli_podglad.luau` → `Workspace/PetyDzungliPodglad`, rząd (950…1002; −394) przed petami Lasu, 410 części, bez szkieletu; pety w grze bez zmian):
+  - Pineapplet (pospolity) — ananas-urlopowicz: okulary na czole, parasolka w liściach, kubek soku; samo kołysanie.
+  - Lazy Sloth (niepospolity) — śpi na stojąco: szlafmyca, poduszka, ślinka; wolne kołysanie i „Z z z”.
+  - Toucanet (rzadki) — odkrywca w hełmie, dziób na podpórce z kółkiem; kołysanie, kiwanie głową, mruganie.
+  - Ruin Idol (epicki) — głowa lewituje nad tułowiem, wąsy z mchu, tabliczka „DO NOT TOUCH”; głowa unosi się i rozgląda, cztery kamienie z runami krążą, oczy i runy pulsują, co 7 s pełny obrót głowy i mała fala.
+  - Jaguar Cub (legendarny) — krąg mocy, świecące tropy, rozety świecące falą, kwiaty, snopy światła, wir liści, świetliki; ogon, uszy, mruganie; co 6 s przysiad, skok z zamachem łapą, fala po lądowaniu, dymek „ROAR!”, a po nim mały „mew”.
+- **Pokaz rzadkości przy wykluciu** (`src/client/JajkoKoroweClient.client.luau`, wgrany do Studio; działa dla jajek Lasu, Bagna i Dżungli, bo to jedna scenka) — propozycja D-176, pytanie 128:
+  - legendarny: po pierwszym kawałku skorupy ekran ciemnieje i kamera najeżdża (dymki „?!”, „!!!”), potem biały błysk, mocny wstrząs kamery, za jajem wirujące komiksowe słońce z 14 promieni, trzy fale po ziemi, gwiazdki; po wyłonieniu peta napis „LEGENDARY!” spada litera po literze i faluje, dymki „WOW!” i „JACKPOT!”, 70 kawałków konfetti; scenka dłuższa o ok. 2,6 s;
+  - epicki: błysk w kolorze rzadkości, krótki wstrząs, mniejsze słońce z 9 promieni, jedna fala, napis „EPIC!”; dłuższa o 0,7 s;
+  - słońce, fale i gwiazdki widzi każdy przy jaju, błysk, napis i konfetti tylko kupujący.
+- **Próba bez zakupu (Studio):** u klienta `workspace:SetAttribute("JajkoTestPokazu", "jajko_lesne:jelonek_gaju")` (albo `…:swietlikowka` dla epickiego) — gracz nic nie dostaje i nic nie płaci.
+- **Przy okazji:** snopy światła jelonka (`pet_lasu_podglad.luau`) przestawione za jego plecy — z przodu wybielały figurkę.
+- **Sprawdzone w Play:** stan części petów (skok jaguara, zamach łapy, dymek, obrót głowy bożka, kamienie), zrzut jaguara z „ROAR!”; oba pokazy odegrane przy leśnym jaju — zapis stanu co 0,4 s (cień, słońce, fale, 10 liter, 70 konfetti, dymki, powrót kamery) i po jednym zrzucie. Bez dźwięku — w grze nie ma jeszcze dźwięków do tej scenki. Pineappleta, leniwca i tukana z bliska nie obejrzałem (okno Studio przestało wtedy oddawać obraz).
+
+## 2026-11-29 · Claude Code u Pawła (Grove Fawn: gniazdo między rogami, lepsze efekty i animacje)
+- **Polecenie Pawła:** „daj gniazdo jelonka między jego rogami na głowie, ulepsz te efekty, może zrób animacje, pokaż mi je; lisek i ślimak są git”. Ślimak i lisek bez zmian.
+- **Gniazdo:** przeniesione z boku poroża na czubek głowy, między rogi (rogi rozstawione szerzej); w gnieździe gałązki dookoła i pisklę w koronce ze skrzydełkami.
+- **Efekty:** osiem złotych run krążących po obwodzie kręgu, fala światła rozchodząca się po ziemi, wir liści i płatków wznoszący się spiralą, dwa motyle wokół poroża, duszki na pochylonych orbitach, okrągłe snopy światła.
+- **Animacje (tylko w Play, skrypt `RuchPeta` w kontenerze):** głowa się przechyla, uszy strzygą, oczy mrugają, ogonek merda, pisklę podskakuje i macha skrzydełkami; co 5 s jelonek uderza uniesionym kopytkiem — krąg rozbłyska, po ziemi idzie fala, kwiaty na chwilę rosną, runy podskakują. Części do ruchu mają atrybuty `Anim`, `Nr`, `Glowa`.
+- **Gdzie:** `tools/studio/pet_lasu_podglad.luau` → `Workspace/PetLasuPodglad`, 438 części. Nadal model poglądowy bez szkieletu — ruch jest liczony skryptem, nie klipami; pety w grze bez zmian.
+- **Sprawdzone:** w Play części zmieniają położenie (pisklę, duszek, runa, motyl), brak błędów skryptu w konsoli, zrzuty z bliska. Jelonek nadal wychodzi dość blady od poświaty kręgu i snopów.
+
+## 2026-11-29 · Claude Code u Pawła (komplet pięciu petów jajka Lasu — podgląd przebudowy)
+- **Polecenie Pawła:** „mieczyk możemy zapożyczyć z v2, tylko żeby był mniejszy… zostawiamy wersję 1, przebudowując w ten sposób resztę petów jajka lasu”.
+- **Acorny (wersja 1):** dostał gruby, zabawkowy mieczyk z wariantu v2, krótszy (ok. 3,5 studa w skali podglądu), trzymany jak dotąd — do przodu i lekko w dół. Kontener wariantu v2 usunięty ze Studio; `tools/studio/pet_acorny_v2.luau` zostaje w repo.
+- **Trzy nowe przebudowy w tym samym duchu** (to, co na arkuszach `assets/refs/pety_las/`, plus poza i jeden żart):
+  - **Mossy Snail** (niepospolity) — ślimak-wyścigowiec: uniesiony przód, gogle na czole, język na wierzchu, czułki odchylone od pędu; z tyłu muszli dopalacz z szyszki, z którego zamiast ognia lecą jesienne liście.
+  - **Leaf Fox** (rzadki) — lis-ninja: łapa uniesiona, półprzymknięte zadowolone oczy i kieł, maska z liścia z powiewającymi końcami, miecz z patyka na plecach; świeci tylko liść na końcu ogona.
+  - **Grove Fawn** (legendarny) — książę gaju: dumna poza z uniesioną nogą, wielkie oczy z rzęsami, kryształowe poroże z kwiatkami, naszyjnik z klejnotem, złote iskry; w porożu gniazdo z pisklęciem w koronce.
+- **Gdzie:** `tools/studio/pet_lasu_podglad.luau` → `Workspace/PetLasuPodglad`, pięć postumentów w rzędzie (950…1002; −416), przed rzędem petów Bagna; 340 części. Modele bez szkieletu, pety w grze bez zmian.
+- **Poprawka po zrzucie:** poroże jelonka z Neonu przepalało się na biało i wybielało całą figurkę — teraz jest ze szkła z połyskiem i słabszym światłem.
+- **Dopracowanie (Paweł: „dopracuj ślimaka oraz liska oraz dodaj jakieś efekty jelonkowi, skoro jest legendarny”):**
+  - ślimak: pasek gogli był szeroką ciemną deską na głowie — teraz wąska obręcz, gogle na czole; krępa pierś i większa głowa, obłe czułki, więcej mchu, biały pas wyścigowy przez muszlę i flaga w szachownicę na tyczce; stoi mniej obrócony, żeby było widać twarz;
+  - lisek: opaska ninja na czole zamiast wąskiej obręczy na oczach, duże oczy z rudą powieką (mina zadowolona, nie zła), mniejsze policzki i pyszczek, otwarty uśmieszek z kłem i językiem, mniejszy kołnierz;
+  - jelonek: świetlisty krąg pod kopytkami z unoszącymi się złotymi iskrami, wianek kwiatów i kępek trawy wokół kopytek, trzy snopy światła z góry, różowe płatki sypiące się z poroża, trzy świetliste duszki (w Play krążą wokół niego, poroże i klejnot pulsują — skrypt `RuchPeta`). Lampę kręgu wyłączyłem, bo znów wybielała figurkę.
+- **Obejrzane:** zrzuty z trybu Edit — cząsteczek, krążenia duszków i pulsowania tam nie widać, są do obejrzenia w Play; boków i tyłu nie porównywałem z arkuszami.
 ## 2026-11-29 · Claude Code u Karola (Telegram: /promot dla agentów)
 - **Karol:** „Zrobię też taką komendę na Telegramie jak /promot Karol albo /promot Pawel i będziemy mogli promptować przez Telegram swoim agentom i dawać uwagi… Twórz instrukcje .md dla agenta Pawła”.
 - **Kod (agent):** `panel/bc/promoty.py` (kolejka, odpowiedzi na telefon bez tokenów i ścieżek), `panel/bc/telegram.py` (`/promot`, `/prompt`, `/kolejka`, `/uruchom`, `/usun`, `/pomoc`, wątek odpowiedzi agenta, nazwa bota z getMe), `panel/bc/rdzen.py` (sekcja `telegram_agent` tylko lokalna), Ustawienia → Telefon (włącznik), konsola `panel/narzedzia/promoty.py`, test `panel/testy/test_telegram_promot.py`; README i INSTALACJA (drugi bot, prywatność). Testy panelu 724 OK. Panel u Karola zrestartowany, `/promot` u Karola włączony (uwagi innych: kolejka).

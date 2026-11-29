@@ -25,6 +25,14 @@
 	i blaskiem steruje ten skrypt, poza scenką tamten (jeden „pisarz” CFrame); w chwili BOOM KolorRzadkosci i Final += 1
 	(ozdoby grają finał). Leśnym jajem ten skrypt rusza zawsze, jak dotąd. Bez modelu jajko jest pomijane; ze
 	StreamingEnabled modele mogą przychodzić później — co sekundę sprawdzamy, co stoi w świecie.
+
+	29.11 (Paweł: „zajebista kreskówkowa animacja przy trafieniu legendarnego peta i trochę słabsza dla epickiego”):
+	pokaz rzadkości — sekcja „pokaz rzadkości” niżej. Próba bez zakupu (Studio): u klienta
+	workspace:SetAttribute("JajkoTestPokazu", "<id jajka>:<id peta>"), np. "jajko_lesne:jelonek_gaju".
+	Tego samego dnia (Paweł: „dźwięki crackowania jajka… oraz dźwięki przy animacji tych najrzadszych petów… żeby
+	efekty były bardziej komiksowe”): dźwięki z darmowej biblioteki Robloxa (tabela DZWIEKI — nic nie jest wgrywane)
+	i komiksowe dodatki pokazu: linie skupienia, ramka kadru, wybuch z grafiki dymka za petem, napis na banderoli
+	z cieniem, iskry-romby.
 ]]
 
 local Players = game:GetService("Players")
@@ -32,6 +40,8 @@ local RS = game:GetService("ReplicatedStorage")
 local TS = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
 local UIS = game:GetService("UserInputService")
+local SoundService = game:GetService("SoundService")
+local ContentProvider = game:GetService("ContentProvider")
 
 if not RunService:IsStudio() then
 	return
@@ -47,6 +57,12 @@ local TYTULY = { jajko_lesne = "FOREST EGG", jajko_bagienne = "SWAMP EGG", jajko
 local RYBKA = "rbxassetid://76704302626777" -- GoldFish
 local KARTA = "rbxassetid://84906898270329" -- KartaPetowJajka (1723 × 2274)
 local DYMEK = "rbxassetid://105383434661458" -- DymekKomiks (grafika Pawła, 855 × 650)
+-- Dźwięki scenki — darmowe zasoby z biblioteki Robloxa (Pro Sound Effects, APM Music, Daily Sounds), nic własnego:
+-- trzaski skorupy przy kliknięciach, pyknięcie dymka, narastanie i bicie serca (napięcie przed legendarnym),
+-- huk przy pęknięciu, błysk przy wyłonieniu peta, fanfara (legendarny) i werbel (epicki).
+local DZWIEKI: { [string]: number } = { trzask1 = 9113959343, trzask2 = 9113959332, trzask3 = 9113959071, trzask4 = 9113958797,
+	pyk = 106984966606682, narastanie = 94077390731779, huk = 94978851787238, serce = 132163421525060, blysk = 130378474223829,
+	fanfara = 9045751375, werbel = 9042819908 }
 
 type Lot = { czesc: BasePart, pos: Vector3, obrot: CFrame, v: Vector3, w: Vector3, t0: number }
 type PokazPeta = { model: Model?, kotwica: BasePart, gui: BillboardGui, zywy: boolean }
@@ -90,6 +106,53 @@ local function wielkie(t: string): string
 	end
 	return t
 end
+
+------------------------------------------------------------------ dźwięki
+-- zrodlo = część w świecie (dźwięk słychać z miejsca jaja — dla graczy obok) albo nil (dźwięk kupującego, bez miejsca)
+local function dzwiek(nazwa: string, glosnosc: number, predkosc: number?, zrodlo: Instance?, od: number?): Sound?
+	local id = DZWIEKI[nazwa]
+	if not id then
+		return nil
+	end
+	local snd = Instance.new("Sound")
+	snd.Name = "JajkoDzwiek_" .. nazwa
+	snd.SoundId = "rbxassetid://" .. tostring(id)
+	snd.Volume = glosnosc
+	snd.PlaybackSpeed = predkosc or 1
+	if zrodlo then
+		snd.RollOffMode = Enum.RollOffMode.Linear
+		snd.RollOffMinDistance = 12
+		snd.RollOffMaxDistance = 70
+	end
+	snd.Parent = zrodlo or SoundService
+	if od then
+		snd.TimePosition = od
+	end
+	snd:Play()
+	snd.Ended:Once(function()
+		snd:Destroy()
+	end)
+	task.delay(9, function()
+		if snd.Parent then
+			snd:Destroy()
+		end
+	end)
+	return snd
+end
+task.spawn(function() -- wczytanie z wyprzedzeniem, żeby pierwszy trzask nie spóźniał się o pobieranie
+	local lista = {}
+	for _, id in pairs(DZWIEKI) do
+		local snd = Instance.new("Sound")
+		snd.SoundId = "rbxassetid://" .. tostring(id)
+		table.insert(lista, snd)
+	end
+	pcall(function()
+		ContentProvider:PreloadAsync(lista)
+	end)
+	for _, snd in ipairs(lista) do
+		snd:Destroy()
+	end
+end)
 
 ------------------------------------------------------------------ model
 local function neon(nazwa: string, ksztalt: Enum.PartType, rodzic: Instance): Part
@@ -778,9 +841,581 @@ local function sygnalPetow(co: string, skad: Vector3?)
 	end
 end
 
+------------------------------------------------------------------ pokaz rzadkości (Paweł 29.11)
+-- Trafienie epickiego albo legendarnego peta dostaje własny kreskówkowy pokaz; legendarny jest wyraźnie mocniejszy.
+--   legendarny: po pierwszym kawałku skorupy ekran ciemnieje i kamera najeżdża na jajo (chwila napięcia), potem biały
+--     błysk, mocny wstrząs kamery, za jajem wyrasta wirujące komiksowe słońce z promieni, po ziemi idą trzy fale,
+--     sypią się gwiazdki; gdy pet się wyłoni — napis LEGENDARY! spada litera po literze i faluje, wyskakują dymki
+--     i przez kilka sekund leci konfetti;
+--   epicki: błysk w kolorze rzadkości, krótki wstrząs, mniejsze i wolniejsze słońce, jedna fala, napis EPIC!.
+-- Słońce, fale i gwiazdki są w świecie (widzi je każdy przy jaju); błysk, napis, dymki i konfetti tylko u kupującego.
+local POZIOMY: { [string]: number } = { epicki = 1, legendarny = 2 }
+type Pokaz = { poziom: number, model: Model, polaczenie: RBXScriptConnection?, gasnie: number?, iskry: ParticleEmitter?,
+	wybuch: Part? }
+
+-- wstrząs kamery: co klatkę przesunięcie względem tego, co ustawiła scenka (tween albo ostatnie ujęcie), gasnące do zera
+local function wstrzas(sila: number, czas: number)
+	local cam = workspace.CurrentCamera
+	if not cam then
+		return
+	end
+	local t0 = os.clock()
+	local baza = cam.CFrame
+	local ostatnia: CFrame? = nil
+	local nazwa = "WstrzasJajka" .. tostring(t0)
+	RunService:BindToRenderStep(nazwa, Enum.RenderPriority.Camera.Value + 2, function()
+		local c = cam.CFrame
+		if ostatnia and c == ostatnia then
+			c = baza -- nikt inny nie ruszył kamery od naszej klatki: wracamy do miejsca sprzed przesunięcia
+		end
+		baza = c
+		local u = (os.clock() - t0) / czas
+		if u >= 1 then
+			cam.CFrame = baza
+			RunService:UnbindFromRenderStep(nazwa)
+			return
+		end
+		local a = sila * (1 - u) ^ 2
+		local nowa = c * CFrame.new((math.random() - 0.5) * a, (math.random() - 0.5) * a, 0) * CFrame.Angles(0, 0, (math.random() - 0.5) * a * 0.05)
+		ostatnia = nowa
+		cam.CFrame = nowa
+	end)
+end
+
+-- komiksowe słońce: promienie-trójkąty (po dwa kliny na promień) na płaszczyźnie za jajem, zwróconej do kamery scenki
+local function slonce(j: Jajko, kolor: Color3, poziom: number): (Model, (number, number) -> ())
+	local s = j.skala
+	local lv = j.korzen.CFrame.LookVector
+	local przod = Vector3.new(lv.X, 0, lv.Z).Unit
+	local bok = przod:Cross(Vector3.yAxis)
+	local srodek = j.korzen.Position + Vector3.new(0, 2.7 * s, 0) - przod * 2.4 * s
+	local ile = if poziom >= 2 then 14 else 9
+	local R = (if poziom >= 2 then 11 else 5.6) * s
+	local m = Instance.new("Model")
+	m.Name = "SlonceRzadkosci"
+	local promienie: { { w: WedgePart, i: number, strona: number } } = {}
+	for i = 1, ile do
+		for _, strona in ipairs({ -1, 1 }) do
+			local w = Instance.new("WedgePart")
+			w.Anchored, w.CanCollide, w.CanTouch, w.CanQuery, w.CastShadow = true, false, false, false, false
+			w.Material = Enum.Material.Neon
+			w.Color = if i % 2 == 0 then kolor else kolor:Lerp(Color3.new(1, 1, 1), 0.5)
+			w.Transparency = if poziom >= 2 then 0.45 else 0.6
+			w.Size = Vector3.new(0.05, 0.05, 0.05)
+			w.CFrame = CFrame.new(srodek)
+			w.Parent = m
+			table.insert(promienie, { w = w, i = i, strona = strona })
+		end
+	end
+	m.Parent = workspace
+	local function ustaw(kat: number, skala: number)
+		for _, pr in ipairs(promienie) do
+			local a = kat + pr.i * 2 * math.pi / ile
+			local d = bok * math.cos(a) + Vector3.yAxis * math.sin(a)
+			local n = (bok * -math.sin(a) + Vector3.yAxis * math.cos(a)) * pr.strona
+			local dl = math.max(R * skala * (if pr.i % 2 == 0 then 1 else 0.76), 0.05)
+			local szer = math.max(dl * math.tan(math.pi / ile * 0.5), 0.05)
+			-- klin: ostry koniec w środku słońca, kąt prosty na obwodzie (oś Z klina = kierunek promienia)
+			pr.w.Size = Vector3.new(0.08 * s, szer, dl)
+			pr.w.CFrame = CFrame.fromMatrix(srodek + d * (dl / 2) + n * (szer / 2), n:Cross(d), n, d)
+		end
+	end
+	return m, ustaw
+end
+
+-- fala po ziemi: płaski krąg rozchodzący się od jaja
+local function falaSwiatla(j: Jajko, kolor: Color3, zasieg: number, czas: number)
+	local f = neon("FalaRzadkosci", Enum.PartType.Cylinder, workspace)
+	f.Color = kolor:Lerp(Color3.new(1, 1, 1), 0.3)
+	f.Size = Vector3.new(0.12 * j.skala, 1, 1)
+	f.CFrame = j.korzen.CFrame * CFrame.new(0, 0.25 * j.skala, 0) * CFrame.Angles(0, 0, math.rad(90))
+	f.Transparency = 0.25
+	local t = TS:Create(f, TweenInfo.new(czas, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ Size = Vector3.new(0.12 * j.skala, zasieg * 2, zasieg * 2), Transparency = 1 })
+	t:Play()
+	t.Completed:Once(function()
+		f:Destroy()
+	end)
+end
+
+local function gwiazdki(j: Jajko, kolor: Color3, ile: number, stale: number): ParticleEmitter
+	local e = Instance.new("ParticleEmitter")
+	e.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	e.Color = ColorSequence.new(Color3.new(1, 1, 1), kolor)
+	e.LightEmission = 0.9
+	e.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(0.25, 0.9 * j.skala), NumberSequenceKeypoint.new(1, 0) })
+	e.Speed = NumberRange.new(6 * j.skala, 16 * j.skala)
+	e.SpreadAngle = Vector2.new(180, 180)
+	e.Lifetime = NumberRange.new(0.9, 1.8)
+	e.Rotation, e.RotSpeed = NumberRange.new(0, 360), NumberRange.new(-180, 180)
+	e.Drag = 2.5
+	e.Rate = stale
+	e.Parent = j.rdzen
+	e:Emit(ile)
+	return e
+end
+
+local function przyciemnij(k: Kino): Frame
+	local f = Instance.new("Frame")
+	f.Name = "Cien"
+	f.BackgroundColor3 = Color3.new(0, 0, 0)
+	f.BackgroundTransparency = 1
+	f.BorderSizePixel = 0
+	f.Size = UDim2.fromScale(1, 1)
+	f.ZIndex = 1
+	f.Parent = k.gui
+	TS:Create(f, TweenInfo.new(0.5), { BackgroundTransparency = 0.45 }):Play()
+	return f
+end
+
+local function blysk(k: Kino, kolor: Color3, start: number, czas: number)
+	local f = Instance.new("Frame")
+	f.Name = "Blysk"
+	f.BackgroundColor3 = kolor
+	f.BackgroundTransparency = start
+	f.BorderSizePixel = 0
+	f.Size = UDim2.fromScale(1, 1)
+	f.ZIndex = 9
+	f.Parent = k.gui
+	local t = TS:Create(f, TweenInfo.new(czas, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 })
+	t:Play()
+	t.Completed:Once(function()
+		f:Destroy()
+	end)
+end
+
+-- linie skupienia (jak w komiksie): cienkie kreski od brzegów kadru ku środkowi, co chwilę innej długości
+local function linieSkupienia(k: Kino, kolor: Color3, ile: number, czas: number)
+	local pole = Instance.new("Frame")
+	pole.Name = "LinieSkupienia"
+	pole.BackgroundTransparency = 1
+	pole.AnchorPoint = Vector2.new(0.5, 0.5)
+	pole.Position = UDim2.fromScale(0.5, 0.5)
+	pole.Size = UDim2.fromScale(1.25, 1.35)
+	pole.ZIndex = 4
+	pole.Parent = k.gui
+	local ab = k.gui.AbsoluteSize
+	local polX, polY = ab.X * 1.25 / 2, ab.Y * 1.35 / 2
+	local linie: { { f: Frame, a: number, promien: number } } = {}
+	for i = 1, ile do
+		local a = (i + math.random() * 0.6) * 2 * math.pi / ile
+		local dx, dy = math.cos(a) * polX, math.sin(a) * polY
+		local l = Instance.new("Frame")
+		l.BorderSizePixel = 0
+		l.BackgroundColor3 = if i % 4 == 0 then kolor else Color3.fromRGB(20, 16, 14)
+		l.AnchorPoint = Vector2.new(0.5, 0.5)
+		l.Rotation = math.deg(math.atan2(dy, dx)) + 90
+		l.ZIndex = 4
+		l.Parent = pole
+		table.insert(linie, { f = l, a = a, promien = math.sqrt(dx * dx + dy * dy) })
+	end
+	local t0 = os.clock()
+	task.spawn(function()
+		while pole.Parent and os.clock() - t0 < czas do
+			local zanik = math.clamp((czas - (os.clock() - t0)) / 0.3, 0, 1)
+			for _, q in ipairs(linie) do
+				local dl = 0.2 + math.random() * 0.22 -- długość jako ułamek wysokości pola
+				local u = 1 - (dl * polY) / q.promien -- środek kreski: zewnętrzny koniec zostaje na brzegu pola
+				q.f.Size = UDim2.fromScale(0.003 + math.random() * 0.006, dl)
+				q.f.Position = UDim2.fromScale(0.5 + math.cos(q.a) * 0.5 * u, 0.5 + math.sin(q.a) * 0.5 * u)
+				q.f.BackgroundTransparency = 1 - zanik * (0.55 + math.random() * 0.4)
+			end
+			task.wait(0.06)
+		end
+		pole:Destroy()
+	end)
+end
+
+-- ramka kadru komiksu: gruby ciemny obrys z cienką kreską w kolorze rzadkości (znika razem z kinem)
+local function ramkaKomiksu(k: Kino, kolor: Color3)
+	local f = Instance.new("Frame")
+	f.Name = "RamkaKomiksu"
+	f.BackgroundTransparency = 1
+	f.AnchorPoint = Vector2.new(0.5, 0.5)
+	f.Position = UDim2.fromScale(0.5, 0.5)
+	f.Size = UDim2.new(1, -28, 0.82, -22)
+	f.ZIndex = 4
+	local st = Instance.new("UIStroke")
+	st.Thickness = 9
+	st.Color = Color3.fromRGB(26, 20, 16)
+	st.Parent = f
+	local srodek = Instance.new("Frame")
+	srodek.BackgroundTransparency = 1
+	srodek.AnchorPoint = Vector2.new(0.5, 0.5)
+	srodek.Position = UDim2.fromScale(0.5, 0.5)
+	srodek.Size = UDim2.new(1, -22, 1, -22)
+	srodek.ZIndex = 4
+	local st2 = Instance.new("UIStroke")
+	st2.Thickness = 4
+	st2.Color = kolor
+	st2.Parent = srodek
+	srodek.Parent = f
+	local sc = Instance.new("UIScale")
+	sc.Scale = 1.2
+	sc.Parent = f
+	f.Parent = k.gui
+	TS:Create(sc, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+end
+
+-- iskra-romb z ciemnym obrysem: wyskakuje, obraca się i znika
+local function iskraKomiksu(k: Kino, x: number, y: number, rozmiar: number, kolor: Color3, opoznienie: number)
+	task.delay(opoznienie, function()
+		if not k.gui.Parent then
+			return
+		end
+		local f = Instance.new("Frame")
+		f.Name = "IskraKomiksu"
+		f.BackgroundColor3 = kolor
+		f.BorderSizePixel = 0
+		f.AnchorPoint = Vector2.new(0.5, 0.5)
+		f.Position = UDim2.fromScale(x, y)
+		f.Size = UDim2.fromScale(rozmiar, rozmiar)
+		f.SizeConstraint = Enum.SizeConstraint.RelativeYY
+		f.Rotation = 45
+		f.ZIndex = 5
+		local st = Instance.new("UIStroke")
+		st.Thickness = 3
+		st.Color = Color3.fromRGB(26, 20, 16)
+		st.Parent = f
+		local srodek = Instance.new("Frame")
+		srodek.BackgroundColor3 = Color3.new(1, 1, 1)
+		srodek.BorderSizePixel = 0
+		srodek.AnchorPoint = Vector2.new(0.5, 0.5)
+		srodek.Position = UDim2.fromScale(0.5, 0.5)
+		srodek.Size = UDim2.fromScale(0.45, 0.45)
+		srodek.ZIndex = 5
+		srodek.Parent = f
+		local sc = Instance.new("UIScale")
+		sc.Scale = 0
+		sc.Parent = f
+		f.Parent = k.gui
+		TS:Create(sc, TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+		TS:Create(f, TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Rotation = 225 }):Play()
+		task.wait(0.5)
+		local zn = TS:Create(sc, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Scale = 0 })
+		zn:Play()
+		zn.Completed:Wait()
+		f:Destroy()
+	end)
+end
+
+-- komiksowy wybuch w świecie: grafika dymka (biała plama z czarnym obrysem) zabarwiona kolorem rzadkości, między
+-- słońcem a petem — pet wyłania się na jej tle
+local function wybuchKomiksowy(j: Jajko, kolor: Color3, poziom: number): (Part, UIScale, ImageLabel)
+	local s = j.skala
+	local lv = j.korzen.CFrame.LookVector
+	local przod = Vector3.new(lv.X, 0, lv.Z).Unit
+	local srodek = j.korzen.Position + Vector3.new(0, 3.3 * s, 0) - przod * 1.3 * s
+	local bok = (if poziom >= 2 then 7.2 else 5.2) * s
+	local cz = Instance.new("Part")
+	cz.Name = "WybuchKomiksowy"
+	cz.Anchored, cz.CanCollide, cz.CanTouch, cz.CanQuery, cz.CastShadow = true, false, false, false, false
+	cz.Transparency = 1
+	cz.Size = Vector3.new(bok * 1.3154, bok, 0.05)
+	cz.CFrame = CFrame.lookAt(srodek, srodek + przod)
+	local sg = Instance.new("SurfaceGui")
+	sg.Face = Enum.NormalId.Front
+	sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	sg.PixelsPerStud = 24
+	sg.LightInfluence = 0
+	local im = Instance.new("ImageLabel")
+	im.BackgroundTransparency = 1
+	im.AnchorPoint = Vector2.new(0.5, 0.5)
+	im.Position = UDim2.fromScale(0.5, 0.5)
+	im.Size = UDim2.fromScale(1, 1)
+	im.Image = DYMEK
+	im.ImageColor3 = kolor:Lerp(Color3.new(1, 1, 1), 0.3)
+	local sc = Instance.new("UIScale")
+	sc.Scale = 0
+	sc.Parent = im
+	im.Parent = sg
+	sg.Parent = cz
+	cz.Parent = workspace
+	return cz, sc, im
+end
+
+-- napis rzadkości u dołu kadru na komiksowej banderoli: legendarny — litery spadają po kolei z dużej skali i potem
+-- falują; epicki — jedno „pyk”. Każda litera ma ciemny cień przesunięty w dół i w prawo.
+local function tytulRzadkosci(k: Kino, tekst: string, kolor: Color3, poziom: number)
+	local litery: { string } = {}
+	for _, kod in utf8.codes(tekst) do
+		table.insert(litery, utf8.char(kod))
+	end
+	local n = #litery
+	local f = Instance.new("Frame")
+	f.Name = "TytulRzadkosci"
+	f.BackgroundTransparency = 1
+	f.AnchorPoint = Vector2.new(0.5, 0.5)
+	f.Position = UDim2.fromScale(0.5, 0.79)
+	f.Size = UDim2.fromScale(0.9, if poziom >= 2 then 0.17 else 0.125)
+	f.ZIndex = 6
+	local ar = Instance.new("UIAspectRatioConstraint")
+	ar.AspectRatio = n * 0.66
+	ar.Parent = f
+	f.Parent = k.gui
+	-- banderola: ukośny pas z grubym obrysem i rastrem z kropek
+	local pas = Instance.new("Frame")
+	pas.Name = "Banderola"
+	pas.BackgroundColor3 = if poziom >= 2 then Color3.fromHex("E8452C") else kolor:Lerp(Color3.fromRGB(40, 20, 80), 0.55)
+	pas.BorderSizePixel = 0
+	pas.AnchorPoint = Vector2.new(0.5, 0.5)
+	pas.Position = UDim2.fromScale(0.5, 0.52)
+	pas.Size = UDim2.fromScale(1.1, 1.05)
+	pas.Rotation = -2.5
+	pas.ZIndex = 5
+	local rog = Instance.new("UICorner")
+	rog.CornerRadius = UDim.new(0.14, 0)
+	rog.Parent = pas
+	local obr = Instance.new("UIStroke")
+	obr.Thickness = if poziom >= 2 then 6 else 5
+	obr.Color = Color3.fromRGB(26, 20, 16)
+	obr.Parent = pas
+	for i = 1, 9 do -- raster: kropki malejące ku środkowi, po obu końcach pasa
+		for _, strona in ipairs({ 0, 1 }) do
+			for rzad = 0, 1 do
+				local d = Instance.new("Frame")
+				d.BackgroundColor3 = Color3.new(1, 1, 1)
+				d.BackgroundTransparency = 0.55
+				d.BorderSizePixel = 0
+				d.AnchorPoint = Vector2.new(0.5, 0.5)
+				local x = 0.02 + i * 0.022 + rzad * 0.011
+				d.Position = UDim2.fromScale(if strona == 0 then x else 1 - x, 0.3 + rzad * 0.4)
+				local sr = 0.3 * (1 - i / 11)
+				d.Size = UDim2.fromScale(sr, sr)
+				d.SizeConstraint = Enum.SizeConstraint.RelativeYY
+				d.ZIndex = 5
+				local kolo = Instance.new("UICorner")
+				kolo.CornerRadius = UDim.new(1, 0)
+				kolo.Parent = d
+				d.Parent = pas
+			end
+		end
+	end
+	local skalaPasa = Instance.new("UIScale")
+	skalaPasa.Scale = 0
+	skalaPasa.Parent = pas
+	pas.Parent = f
+	TS:Create(skalaPasa, TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+	local ramki: { Frame } = {}
+	local zwloka = 0.16
+	for i, znak in ipairs(litery) do
+		local ramka = Instance.new("Frame")
+		ramka.BackgroundTransparency = 1
+		ramka.AnchorPoint = Vector2.new(0.5, 0.5)
+		ramka.Position = UDim2.fromScale((i - 0.5) / n, 0.5)
+		ramka.Size = UDim2.fromScale(1.3 / n, 1)
+		ramka.Rotation = math.random(-7, 7)
+		ramka.Visible = false
+		ramka.ZIndex = 6
+		local function napis(cien: boolean): TextLabel
+			local l = Instance.new("TextLabel")
+			l.BackgroundTransparency = 1
+			l.Size = UDim2.fromScale(1, 1)
+			l.Position = if cien then UDim2.fromScale(0.07, 0.09) else UDim2.fromScale(0, 0)
+			l.Text = znak
+			l.TextScaled = true
+			l.TextColor3 = if cien then Color3.fromRGB(26, 20, 16) else Color3.new(1, 1, 1)
+			l.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+			l.ZIndex = if cien then 6 else 7
+			local st = Instance.new("UIStroke")
+			st.Thickness = if poziom >= 2 then 5 else 4
+			st.Color = Color3.fromRGB(26, 20, 16)
+			st.Parent = l
+			l.Parent = ramka
+			return l
+		end
+		napis(true)
+		local g = Instance.new("UIGradient")
+		g.Rotation = 90
+		g.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.new(1, 1, 1)),
+			ColorSequenceKeypoint.new(0.45, kolor:Lerp(Color3.new(1, 1, 1), 0.35)),
+			ColorSequenceKeypoint.new(1, kolor),
+		})
+		g.Parent = napis(false)
+		local sc = Instance.new("UIScale")
+		sc.Scale = if poziom >= 2 then 4 else 1.9
+		sc.Parent = ramka
+		ramka.Parent = f
+		table.insert(ramki, ramka)
+		task.delay(zwloka + (if poziom >= 2 then (i - 1) * 0.07 else (i - 1) * 0.02), function()
+			if not ramka.Parent then
+				return
+			end
+			ramka.Visible = true
+			TS:Create(sc, TweenInfo.new(if poziom >= 2 then 0.28 else 0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+			if poziom >= 2 then
+				wstrzas(0.12, 0.12) -- każda litera „uderza” w ekran
+				dzwiek("pyk", 0.45, 0.75 + i * 0.06)
+			end
+		end)
+	end
+	task.spawn(function()
+		local t0 = os.clock()
+		while f.Parent do
+			local t = os.clock() - t0
+			for i, ramka in ipairs(ramki) do
+				if poziom >= 2 then
+					ramka.Position = UDim2.fromScale((i - 0.5) / n, 0.5 + 0.07 * math.sin(t * 5 - i * 0.6))
+				else
+					ramka.Position = UDim2.fromScale((i - 0.5) / n, 0.5 + 0.03 * math.sin(t * 3 - i * 0.5))
+				end
+			end
+			pas.Rotation = -2.5 + 0.8 * math.sin(t * 2.2)
+			RunService.RenderStepped:Wait()
+		end
+	end)
+end
+
+local function konfetti(k: Kino, kolor: Color3, ile: number, czas: number)
+	local kolory = { kolor, Color3.new(1, 1, 1), Color3.fromRGB(64, 224, 208), Color3.fromRGB(255, 111, 176), Color3.fromRGB(255, 214, 74),
+		Color3.fromRGB(120, 220, 110) }
+	local kawalki: { { f: Frame, x: number, y: number, vy: number, faza: number, obr: number } } = {}
+	for i = 1, ile do
+		local f = Instance.new("Frame")
+		f.Name = "Konfetti"
+		f.BorderSizePixel = 0
+		f.BackgroundColor3 = kolory[i % #kolory + 1]
+		f.AnchorPoint = Vector2.new(0.5, 0.5)
+		f.Size = UDim2.fromScale(0.014 + math.random() * 0.012, 0.022 + math.random() * 0.02)
+		f.SizeConstraint = Enum.SizeConstraint.RelativeYY
+		f.Position = UDim2.fromScale(0.5, -0.2)
+		f.ZIndex = 4
+		local st = Instance.new("UIStroke")
+		st.Thickness = 1.5
+		st.Color = Color3.fromRGB(26, 20, 16)
+		st.Parent = f
+		f.Parent = k.gui
+		table.insert(kawalki, { f = f, x = math.random(), y = -0.05 - math.random() * 0.9, vy = 0.35 + math.random() * 0.4,
+			faza = math.random() * 6.28, obr = (math.random() - 0.5) * 720 })
+	end
+	local t0 = os.clock()
+	local c: RBXScriptConnection
+	c = RunService.RenderStepped:Connect(function(dt)
+		local t = os.clock() - t0
+		if t > czas or not k.gui.Parent then
+			c:Disconnect()
+			for _, q in ipairs(kawalki) do
+				q.f:Destroy()
+			end
+			return
+		end
+		for _, q in ipairs(kawalki) do
+			q.y += q.vy * dt
+			q.f.Position = UDim2.fromScale(q.x + 0.03 * math.sin(t * 3 + q.faza), q.y)
+			q.f.Rotation = q.obr * t
+			if t > czas - 0.5 then
+				q.f.BackgroundTransparency = 1 - (czas - t) / 0.5
+			end
+		end
+	end)
+end
+
+-- chwila pęknięcia: słońce, fale, gwiazdki (świat) + błysk i wstrząs (kupujący)
+local function pokazStart(j: Jajko, kolor: Color3, poziom: number, kino: Kino?): Pokaz
+	local model, ustaw = slonce(j, kolor, poziom)
+	local wybuch, skalaWybuchu, obrazWybuchu = wybuchKomiksowy(j, kolor, poziom)
+	local p: Pokaz = { poziom = poziom, model = model, polaczenie = nil, gasnie = nil, iskry = nil, wybuch = wybuch }
+	local t0 = os.clock()
+	local predkosc = if poziom >= 2 then 0.55 else 0.25
+	p.polaczenie = RunService.RenderStepped:Connect(function()
+		local t = os.clock() - t0
+		local u = math.clamp(t / 0.45, 0, 1) - 1
+		local skala = (1 + 2.7 * u ^ 3 + 1.7 * u ^ 2) * (1 + 0.04 * math.sin(t * 7)) -- wyskok z odbiciem, potem lekkie tętno
+		if p.gasnie then
+			skala *= math.clamp(1 - (os.clock() - p.gasnie) / 0.4, 0, 1)
+		end
+		ustaw(t * predkosc, skala)
+		skalaWybuchu.Scale = skala * (1 + 0.05 * math.sin(t * 9))
+		obrazWybuchu.Rotation = 4 * math.sin(t * 2.3)
+	end)
+	local s = j.skala
+	if poziom >= 2 then
+		for i = 0, 2 do
+			task.delay(i * 0.18, falaSwiatla, j, kolor, (9 + i * 3) * s, 0.8)
+		end
+		p.iskry = gwiazdki(j, kolor, 90, 22)
+		if kino then
+			local kn = kino
+			blysk(kn, Color3.new(1, 1, 1), 0, 0.7)
+			task.delay(0.1, function() -- drugi, kolorowy błysk tuż po białym (stroboskop jak w kreskówce)
+				if kn.gui.Parent then
+					blysk(kn, kolor, 0.35, 0.45)
+				end
+			end)
+			wstrzas(0.45 * s, 0.9)
+			linieSkupienia(kn, kolor, 36, 1.7)
+			ramkaKomiksu(kn, kolor)
+			for i = 1, 7 do
+				iskraKomiksu(kn, 0.1 + math.random() * 0.8, 0.16 + math.random() * 0.5, 0.05 + math.random() * 0.05,
+					if i % 2 == 0 then kolor else Color3.fromRGB(255, 240, 170), 0.15 + i * 0.16)
+			end
+		end
+	else
+		falaSwiatla(j, kolor, 6.5 * s, 0.6)
+		p.iskry = gwiazdki(j, kolor, 35, 0)
+		if kino then
+			blysk(kino, kolor, 0.45, 0.4)
+			wstrzas(0.18 * s, 0.35)
+			linieSkupienia(kino, kolor, 20, 0.7)
+			for i = 1, 3 do
+				iskraKomiksu(kino, 0.15 + math.random() * 0.7, 0.18 + math.random() * 0.4, 0.045 + math.random() * 0.03, kolor, 0.1 + i * 0.18)
+			end
+		end
+	end
+	return p
+end
+
+-- pet już widoczny: napis rzadkości, a przy legendarnym dodatkowe dymki i konfetti
+local function pokazTytul(p: Pokaz, kino: Kino, wynik: any, kolor: Color3)
+	tytulRzadkosci(kino, wielkie(tostring(wynik.rzadkoscNazwa or "")) .. "!", kolor, p.poziom)
+	if p.poziom >= 2 then
+		dzwiek("fanfara", 0.75)
+		linieSkupienia(kino, kolor, 30, 1.0)
+		konfetti(kino, kolor, 70, 4.6)
+		task.delay(0.5, function()
+			if kino.gui.Parent then
+				dymek(kino.gui, "WOW!", 0.2, 0.3, "E8452C", 0.3, true)
+				dzwiek("pyk", 0.6, 0.9)
+			end
+		end)
+		task.delay(1.0, function()
+			if kino.gui.Parent then
+				dymek(kino.gui, "JACKPOT!", 0.19, 0.58, "3FAE4F", 0.3, true)
+				dzwiek("pyk", 0.6, 1.15)
+			end
+		end)
+	else
+		dzwiek("werbel", 0.7)
+	end
+end
+
+local function pokazKoniec(p: Pokaz)
+	p.gasnie = os.clock()
+	if p.iskry then
+		p.iskry.Rate = 0
+	end
+	task.delay(0.45, function()
+		if p.polaczenie then
+			p.polaczenie:Disconnect()
+		end
+		p.model:Destroy()
+		if p.wybuch then
+			p.wybuch:Destroy()
+		end
+	end)
+	task.delay(2.2, function()
+		if p.iskry then
+			p.iskry:Destroy()
+		end
+	end)
+end
+
 -- finał jak w artefakcie: całe jajo -> kawałki; prawa górna część odlatuje, po chwili lewa; rdzeń, słup, iskry
+-- (epicki i legendarny pet: dodatkowo pokaz rzadkości — wyżej)
 local function finalWyklucia(j: Jajko, wynik: any, kolor: Color3, kino: Kino?)
 	j.trzesienie, j.blask = 0.05, 1.65
+	dzwiek("trzask4", if kino then 1 else 0.8, 0.85, if kino then nil else j.rdzen)
 	j.jajo.Transparency = 1
 	for c in pairs(j.domy) do
 		c.Transparency = 0
@@ -792,13 +1427,43 @@ local function finalWyklucia(j: Jajko, wynik: any, kolor: Color3, kino: Kino?)
 	j.rdzen.Transparency = 0
 	j.swiatlo.Color = kolor
 	j.swiatlo.Brightness = 3
+	local poziom = POZIOMY[tostring(wynik.rzadkosc)] or 0
 	odlot(j, "ShellTopRight", 3.4, 2.3)
 	iskry(j, kolor, 18)
-	task.wait(0.95)
+	local cien: Frame? = nil
+	if poziom >= 2 then
+		-- legendarny: chwila napięcia — jajo trzęsie się mocniej, ekran ciemnieje, kamera najeżdża
+		j.trzesienie = 0.09
+		if kino then
+			local kn = kino
+			cien = przyciemnij(kn)
+			kamera(ujecie(j, 0.82, 0, 0), 1.5, Enum.EasingStyle.Sine)
+			dzwiek("narastanie", 0.8, 1, nil, 1.35) -- końcówka narastania trafia w chwilę pęknięcia
+			dzwiek("serce", 0.9, 1.25)
+			task.delay(0.35, function()
+				if kn.gui.Parent then
+					dymek(kn.gui, "?!", 0.26, 0.34, "F08A1D", 0.26)
+				end
+			end)
+			task.delay(0.75, function()
+				if kn.gui.Parent then
+					dymek(kn.gui, "!!!", 0.75, 0.32, "E8452C", 0.28)
+				end
+			end)
+		end
+		task.wait(1.7)
+	else
+		task.wait(0.95)
+	end
 	odlot(j, "ShellTopLeft", 3.2, 2.7)
+	dzwiek("huk", if poziom >= 2 then 1 elseif poziom == 1 then 0.7 else 0.35, if poziom >= 2 then 0.9 else 1.1, if kino then nil else j.rdzen)
 	slup(j, kolor)
 	iskry(j, kolor, 45)
 	j.swiatlo.Brightness = 6
+	local pokaz: Pokaz? = if poziom > 0 then pokazStart(j, kolor, poziom, kino) else nil
+	if cien then
+		TS:Create(cien, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play()
+	end
 	if kino then
 		-- odjazd i wyżej: nad jajem musi się zmieścić pet z nazwą
 		kamera(ujecie(j, 1.5, 0.45, 0), 0.7, Enum.EasingStyle.Back)
@@ -809,6 +1474,9 @@ local function finalWyklucia(j: Jajko, wynik: any, kolor: Color3, kino: Kino?)
 	-- ze słupa światła wyłania się trafiony pet (nazwa nad nim, rzadkość pod nim); słup przygasa, żeby go nie zasłaniał
 	task.wait(0.45)
 	wylonPeta(j, wynik, kolor)
+	if kino then
+		dzwiek("blysk", 0.6, if poziom >= 2 then 0.8 else 1)
+	end
 	-- Paweł 28.11: smuga światła zasłaniała peta przez całą scenkę (słup przygasał tylko do 0,6) — pet ma być widoczny
 	-- w 100%. Słup i jego poświata gasną całkiem, zanim pet skończy się wznosić, a światło rdzenia słabnie, żeby
 	-- nie prześwietlało modelu.
@@ -818,9 +1486,16 @@ local function finalWyklucia(j: Jajko, wynik: any, kolor: Color3, kino: Kino?)
 	task.wait(WZLOT_S * 0.75)
 	if kino then
 		dymek(kino.gui, if wynik.nowy then "NEW PET!" else "AGAIN!", 0.79, 0.3, if wynik.nowy then "F08A1D" else "2F9BE8", 0.3, true)
+		dzwiek("pyk", 0.6)
 		sygnalPetow("odsloniety") -- napis pakietu petów „Wykluł się: … — premia” dopiero teraz, razem z „NEW PET!”
+		if pokaz then
+			pokazTytul(pokaz, kino, wynik, kolor)
+		end
 	end
-	task.wait(3.1)
+	task.wait(3.1 + (if poziom >= 2 then 2.2 elseif poziom == 1 then 0.7 else 0))
+	if pokaz then
+		pokazKoniec(pokaz)
+	end
 	-- wygaszenie słupa
 	TS:Create(j.slup, TweenInfo.new(0.5), { Transparency = 1 }):Play()
 	TS:Create(j.poswiata, TweenInfo.new(0.5), { Transparency = 1 }):Play()
@@ -866,6 +1541,8 @@ local function wyklucie(j: Jajko, wynik: any, zKinem: boolean?)
 			czekajNaKlik(k)
 			-- szarpnięcie jaja, jaśniejsze żyły, stałe drżenie rośnie z każdym kliknięciem
 			j.szarpniecie = os.clock()
+			dzwiek("trzask" .. tostring((i - 1) % 3 + 1), 0.7, 0.95 + 0.07 * i)
+			dzwiek("pyk", 0.5, 1 + 0.08 * i)
 			j.trzesienie = 0.008 * i
 			j.blask = 0.55 + 0.28 * i
 			iskry(j, j.kolorZyl, 4 + 2 * i)
@@ -886,6 +1563,7 @@ local function wyklucie(j: Jajko, wynik: any, zKinem: boolean?)
 			k.zachecacz = nil
 		end
 		j.szarpniecie = os.clock()
+		dzwiek("pyk", 0.7, 0.7)
 		dymek(k.gui, "BOOM!", 0.5, 0.26, "E8452C", 0.4)
 		finalWyklucia(j, wynik, kolor, k)
 	end)
@@ -993,6 +1671,33 @@ Z.OnClientEvent:Connect(function(rodzaj, a, b)
 		end
 	elseif rodzaj == "odmowa" then
 		komunikat(tostring(a), if type(b) == "string" then b else nil)
+	end
+end)
+
+-- próba pokazu bez zakupu (cały skrypt działa tylko w Studio): atrybut Workspace.JajkoTestPokazu = "<id jajka>:<id peta>"
+-- ustawiony u klienta odgrywa scenkę wyklucia tego peta; gracz nic nie dostaje i nic nie płaci
+workspace:GetAttributeChangedSignal("JajkoTestPokazu"):Connect(function()
+	local v = workspace:GetAttribute("JajkoTestPokazu")
+	if type(v) ~= "string" or v == "" then
+		return
+	end
+	local idJ, idP = string.match(v, "^([%w_]+):([%w_]+)$")
+	local j = if idJ then jajkoPoId(idJ) else nil
+	if not (j and idJ and idP) then
+		warn("[JajkoKorowe] próba pokazu: nie ma takiego jajka w świecie — " .. v)
+		return
+	end
+	local ok, w = pcall(function()
+		return F:InvokeServer("info", idJ)
+	end)
+	if not (ok and type(w) == "table" and w.ok) then
+		return
+	end
+	for _, sz in ipairs(w.szanse) do
+		if sz.pet == idP then
+			task.spawn(wyklucie, j, { pet = sz.pet, nazwa = sz.nazwa, rzadkosc = sz.rzadkosc, rzadkoscNazwa = sz.rzadkoscNazwa,
+				kolor = sz.kolor, nowy = true, kopie = 1, jajko = idJ }, true)
+		end
 	end
 end)
 

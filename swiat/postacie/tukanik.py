@@ -15,6 +15,7 @@ import math
 
 from swiat.postacie.biblioteka.postac import Postac
 from swiat.postacie.pety_lesne import klip_radosc, klip_wyklucie, oczy
+from swiat.postacie import przebudowa_pawla
 
 ID = "tukanik"
 
@@ -30,6 +31,14 @@ GLOWA = (0.78, 0.72, 0.74)
 
 
 def zbuduj():
+    """Od 29.11.2026 (Paweł): bryły z przebudowy w Studio (przebudowa_pawla.py, przebudowa_dane/tukanik.json), kości
+    i klipy jak dotąd. Bez pliku danych — dotychczasowe klocki (zbuduj_klocki)."""
+    if przebudowa_pawla.jest(ID):
+        return przebudowa_pawla.zbuduj(ID, "Tukanik", _klipy, PALETA)
+    return zbuduj_klocki()
+
+
+def zbuduj_klocki():
     p = Postac(ID, "Tukanik", typ="stwor", skala=1.0, faza=0.07, paleta=PALETA)
     w, h, d = TULOW
     p.kosc("Tulow", "Root", staw=(0, Y_TULOWIA, 0), czesc=TULOW, srodek=(0, h / 2, 0))

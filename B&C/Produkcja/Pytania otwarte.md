@@ -1276,3 +1276,21 @@ Gra: bc
 
 Szczegóły: sprzeciw agenta (D-114) przy chowaniu okna; przełącznik `pokaz_okno` w `swiat/pety_proba/ustawienia.json` przywraca dawne okno. Balans 29.11 (pytanie 125) pokazał, że na końcu gry zostaje ok. 15% nieużytych Rybek — pochłaniacze są potrzebne.
 **Odpowiedź:**
+
+## 128. Karol: pokaz przy legendarnym i epickim pecie — zostaje?
+- Paweł zlecił 29.11 kreskówkowy pokaz przy trafieniu legendarnego peta i słabszy przy epickim; stoi w Studio w scence jajka (D-176).
+- Do wyboru: (a) zostaje jak jest, (b) zostaje z poprawkami — napisz jakimi, (c) wyłączamy.
+- Osobno: pety Dżungli w podglądzie `PetyDzungliPodglad` (stopnie ruchu według rzadkości) — czy przenosisz je do swojego pipeline'u razem z leśnymi?
+Gra: bc
+
+Szczegóły: próba bez zakupu u klienta w Studio: `workspace:SetAttribute("JajkoTestPokazu", "jajko_lesne:jelonek_gaju")`. Opis pokazu i petów: [[Dziennik zmian]], wpis z 29.11 „pety Dżungli — podgląd ze stopniami ruchu; pokaz rzadkości przy wykluciu”. Brakuje dźwięku.
+**Odpowiedź:**
+
+## 129. Karol: nowe pety Dżungli w grze i limit 45 części?
+- Paweł kazał 29.11 wgrać do gry dopracowane pety Dżungli (D-177); stoją w Studio, stare klocki zostały w kodzie modeli.
+- Nowe modele mają 54–132 części, a Twój test `test_2a` dopuszcza 45 — testu nie zmieniłem, pada.
+- Do wyboru: (a) podnosisz limit (do ilu?), (b) odchudzamy modele do limitu, (c) wracamy do starych klocków.
+Gra: bc
+
+Szczegóły: przełącznik to pliki `swiat/postacie/przebudowa_dane/<id>.json` — usunięcie pliku i `dane_petow.py` + `zbuduj.py --skrypty` przywraca stary model. Części: ananasik 106, leniwczyk 75, tukanik 54, posazek 84, jaguarek 132. Plansze i ikony z Blendera (`przebuduj.py`) nie zostały odświeżone. Pet Arena i BONK czytają te same modele — ich budowę trzeba sprawdzić.
+**Odpowiedź:**
