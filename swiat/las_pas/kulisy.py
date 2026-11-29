@@ -9,6 +9,8 @@ Rzędy (od pola gry na zewnątrz):
 - głąb    |v| 48–58      wysokie kulisy (pień + czapa, bez kolizji), w Lasku grzyby-olbrzymy;
 - tło     |v| 63–78      sylwetki jaśniejące ku horyzontowi (perspektywa powietrzna), bez kolizji i cienia.
 Kolizję zamyka niewidzialna ściana na |v| = 38 (od u −4 do 964) i ściana za bramą Pniaków (u −4).
+Przejście pieszo z miasteczka (D-170, 29.11.2026): w ścianie zamykającej jest korytarz |v| ≤ PRZEJSCIE_POL na osi pasa
+— od Bramy Leśnej miasteczka (świat X 1058,5) do bramy Pniaków; bok korytarza zamykają niewidzialne ściany.
 Drzewo, które łamie zasady (korona nad placem walki albo w otwarciu przejścia, nad ścieżką, w przelocie kamery), jest
 wycofywane i próbowane dalej od pola gry albo mniejsze (zasady.postaw).
 
@@ -25,10 +27,21 @@ if _REPO not in sys.path:
 
 from swiat.biom_las import rosliny, skaly  # noqa: E402
 from swiat.biom_las.paleta import cien  # noqa: E402
-from swiat.las_pas.kontekst import U_MAX, U_MIN, WIDOCZNA_SCIANA  # noqa: E402
-from swiat.las_pas.zasady import postaw  # noqa: E402
+from swiat.biom_las.teren import dysk, wstega, Y_SCIEZKA  # noqa: E402
+from swiat.las_pas.kontekst import SZER_SCIEZKI, U_MAX, U_MIN, WIDOCZNA_SCIANA, v_sciezki  # noqa: E402
+from swiat.las_pas.zasady import aabb, postaw  # noqa: E402
 
 ODCINEK_KULIS = 64.0
+# Przejście pieszo z miasteczka (D-170, 29.11.2026). Brama Leśna miasteczka stoi na osi pasa tuż przed ścianą zamykającą
+# (otwarcie wrót |v| < 7,5). Korytarz: wolne |v| ≤ PRZEJSCIE_POL od brzegu pasa (u −34 = świat X 1066; od niewidzialnej
+# ściany miasteczka do X 1066 boki korytarza stawia generator miasteczka) do ściany za bramą Pniaków (u −4). Zapory w korytarzu nie ma: zamknięte wrota bramy mają kolizję, a otwiera je
+# klient tylko u gracza, który otworzył kłódkę (swiat/brama_klodka) — kolizję postaci liczy klient.
+PRZEJSCIE_POL = 6.5
+PRZEJSCIE_U = (U_MIN, -4.0)
+PRZEJSCIE_ZAPAS = 1.6          # bryła ściany zamykającej kończy się tyle za brzegiem korytarza (|v| 8,1 > rdzeń 8
+                               # krótkiej mapy — przycinarka nie ściska jej wtedy ku osi; swiat/biomy/wymiary_pasa.json)
+PRZEJSCIE_PIEN = 9.5           # pień kulisy co najmniej tak daleko od osi (korona bez kolizji może wisieć nad ścieżką)
+PRZEJSCIE_OS = 4.0             # skała albo kamień ze środkiem bliżej osi znika (zamiast stać na ścieżce)
 # zasięg korony ku polu gry (≈ pół przekątnej korony · k) — pierwsze przybliżenie; ostatnie słowo mają zasady na częściach
 R_KOR = {"okraglak": 7.2, "dab": 10.0, "sosna": 7.1, "smukly": 4.4, "sosna_smukla": 5.2, "swierk": 6.4, "suchy": 5.2,
          "brzozka": 5.4, "brzozka_podwojna": 6.2, "jarzebina": 5.0, "grzyb": 6.4, "glaz": 3.6, "kulisa": 6.4}
@@ -303,6 +316,7 @@ def sciana_zamykajaca(s, K, Z):
             h = rnd.uniform(9.0, 12.0) if abs(vc) < 20 else rnd.uniform(15.0, 24.0)
             u = rnd.uniform(-15.0, -11.0)
             kol = "kamien_cieply" if rnd.random() < 0.6 else cien(s, "kamien_cieply", 0.85)
+            i0 = len(s.czesci)
             with s.uklad(pos=(u, 0, vc), obrot=(rnd.uniform(-6, 6), rnd.uniform(-15, 15) + 90, rnd.uniform(-8, 8))):
                 s.blok("Skała muru", (0, h / 2.0 - 1.0, 0), (szer + 1.0, h + 2.0, rnd.uniform(9, 12)), kol)
                 with s.cechy(kolizja=False):
@@ -312,28 +326,82 @@ def sciana_zamykajaca(s, K, Z):
                         with s.cechy(cien=False):
                             s.blok("Mech", (rnd.uniform(-2, 2), h + 0.2, rnd.uniform(-1, 1)), (szer * 0.5, 0.45, 3.5), "mech",
                                    rot=(0, rnd.uniform(-15, 15), 0))
+            _zwolnij_przejscie(s, K, i0, "skala")
             v += szer * rnd.uniform(0.82, 0.95)
         for k in range(13):
             vv = -38.0 + 6.2 * k + rnd.uniform(-1.5, 1.5)
             uu = rnd.uniform(-5.5, -3.8)
+            i0 = len(s.czesci)
             with s.cechy(kolizja=False):
                 if k % 2:
                     rosliny.krzak(s, rnd, (uu, 0.0, vv), rnd.uniform(0.9, 1.3), jagoda=rnd.choice((None, "czerwien")))
                 else:
                     skaly.kanciak(s, rnd, (uu, 0.0, vv), rnd.uniform(1.0, 1.5), rnd.uniform(0, 360), kolizja=False)
+            _zwolnij_przejscie(s, K, i0, "drobne")
         for k in range(12):
             vv = -60.0 + 10.5 * k + rnd.uniform(-2, 2)
+            i0 = len(s.czesci)
             with s.cechy(kolizja=False):
                 rosliny.kulisa(s, rnd, (rnd.uniform(-25.0, -22.0), 0.0, vv), rnd.uniform(1.0, 1.2), rnd.uniform(0, 90),
                                "sylweta_1" if k % 2 else cien(s, "sylweta_1", 0.85), "drewno_ciemne", wys=rnd.uniform(26, 34))
+            _zwolnij_przejscie(s, K, i0, "kulisa")
+
+
+def _zwolnij_przejscie(s, K, i0, rodzaj):
+    """Element ściany zamykającej (części s.czesci[i0:], już wylosowane — los generatora i reszta mapy bez zmian) nie
+    wchodzi w korytarz przejścia z miasteczka: skała albo kamień ze środkiem przy osi (|v| < PRZEJSCIE_OS) znika, a
+    reszta odsuwa się w bok — bryła tak, by kończyła się PRZEJSCIE_ZAPAS za brzegiem korytarza, kulisa tak, by jej pień
+    stał co najmniej PRZEJSCIE_PIEN od osi (korona bez kolizji może wisieć nad ścieżką, wysoko nad głową)."""
+    el = s.czesci[i0:]
+    if not el:
+        return
+    vc = el[0][4] - K.Z0
+    if rodzaj == "kulisa":
+        if abs(vc) >= PRZEJSCIE_PIEN:
+            return
+        dv = (PRZEJSCIE_PIEN if vc >= 0 else -PRZEJSCIE_PIEN) - vc
+    else:
+        if abs(vc) < PRZEJSCIE_OS:
+            del s.czesci[i0:]
+            return
+        pudla = [aabb(c) for c in (el[:1] if rodzaj == "skala" else el)]
+        lo = min(p[0][2] for p in pudla) - K.Z0
+        hi = max(p[1][2] for p in pudla) - K.Z0
+        brzeg = PRZEJSCIE_POL + PRZEJSCIE_ZAPAS
+        if lo >= brzeg or hi <= -brzeg:
+            return
+        dv = (brzeg - lo) if vc > 0 else (-brzeg - hi)
+    for c in el:
+        c[4] = round(c[4] + dv, 3)
 
 
 def niewidzialne_sciany(s, K):
     """Niewidzialne ściany (przezroczystość 1, z kolizją, bez cienia): wzdłuż pasa na |v| = 38 (od u −4 do 964) i w
-    poprzek za bramą Pniaków (u −4). Za bramą Bagna zamyka ZapowiedzBagna (u 965)."""
+    poprzek za bramą Pniaków (u −4) — z przerwą |v| < PRZEJSCIE_POL na przejście z miasteczka (D-170), którego boki
+    zamykają dwie ściany wzdłuż korytarza (u −34…−4; od niewidzialnej ściany miasteczka do u −34 — generator miasteczka). Za bramą Bagna zamyka
+    ZapowiedzBagna (u 965)."""
     w = WIDOCZNA_SCIANA
     u0, u1 = -4.0, 964.0
+    p = PRZEJSCIE_POL
+    ka, kb = PRZEJSCIE_U
     with s.grupa("Kulisy/Niewidzialne"), s.cechy(cien=False):
         for zn in (-1, 1):
             s.blok("Niewidzialna ściana", ((u0 + u1) / 2.0, 40.0, zn * w), (u1 - u0, 80.0, 2.0), "biel", alfa=1.0)
-        s.blok("Niewidzialna ściana", (u0 - 1.0, 40.0, 0.0), (2.0, 80.0, 2 * w + 2.0), "biel", alfa=1.0)
+        for zn in (-1, 1):
+            s.blok("Niewidzialna ściana", (u0 - 1.0, 40.0, zn * (p + w + 1.0) / 2.0), (2.0, 80.0, w + 1.0 - p), "biel",
+                   alfa=1.0)
+        for zn in (-1, 1):
+            s.blok("Niewidzialna ściana", ((ka + kb) / 2.0, 40.0, zn * (p + 1.0)), (kb - ka, 80.0, 2.0), "biel", alfa=1.0)
+
+
+def sciezka_przejscia(s, K):
+    """Dróżka z bruku od Bramy Leśnej miasteczka (v 0) przez korytarz do początku ścieżki pasa (u 0) — ta sama
+    szerokość, grubość i czapki na stykach co ścieżka pasa (grunt.sciezka). Bez losowania."""
+    pts = [(U_MIN + 0.05, 0.0), (-23.0, 0.0), (-12.0, 0.35 * v_sciezki(0.0)), (0.0, v_sciezki(0.0))]
+    with s.grupa("Sciezka/Przejscie"), s.cechy(cien=False):
+        for i, ((ua, va), (ub, vb)) in enumerate(zip(pts, pts[1:])):
+            dy = 0.01 * (i % 2)
+            wstega(s, "Ścieżka", (ua, Y_SCIEZKA + dy, va), (ub, Y_SCIEZKA + dy, vb), SZER_SCIEZKI, 0.5, "bruk")
+        for ua, va in pts[1:-1]:
+            dysk(s, "Ścieżka", ua, Y_SCIEZKA - 0.012, va, SZER_SCIEZKI / 2.0, 0.5, "bruk")
+    return len(pts) - 1

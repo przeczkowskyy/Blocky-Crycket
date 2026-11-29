@@ -1445,7 +1445,7 @@
    ]
   }
  ],
- "niewidzialne_sciany": "Kulisy/Niewidzialne (|v| = 38 od u −4 do 964, u −5 w poprzek), ZapowiedzBagna (u 965)",
+ "niewidzialne_sciany": "Kulisy/Niewidzialne (|v| = 38 od u −4 do 964, u −5 w poprzek z przerwą |v| < 6,5 na przejście z miasteczka i ściany korytarza u −34…−4), ZapowiedzBagna (u 965)",
  "grupy_stale_wczytane": {
   "ModelStreamingMode": "Persistent",
   "grupy": [
@@ -1517,7 +1517,7 @@
   "dlaczego": "kulisy i tło widać z daleka jako uproszczoną bryłę poza promieniem streamingu"
  },
  "statystyka": {
-  "czesci": 4858,
+  "czesci": 4862,
   "uwaga": "mapa przycięta przez swiat/biomy/przycinarka.py (D-096) — liczby na odcinek: projekt"
  },
  "wymiary": {

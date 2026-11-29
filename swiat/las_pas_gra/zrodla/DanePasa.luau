@@ -20,7 +20,7 @@ return {
 		grupaPalisady = "BramaBagna/Palisada",
 		zapowiedz = "ZapowiedzBagna",
 	},
-	wejscie = { x1 = 1056, x2 = 1553.92, z1 = -760, z2 = -640 },
+	wejscie = { x1 = 1061.5, x2 = 1553.92, z1 = -760, z2 = -640 },
 	przybycie = { punkt = { 1114, 0, -700 }, patrz = { 1139, 0, -700 }, wysokosc = 3.2 },
 	przedBrama = { punkt = { 1504, 0, -700 }, patrz = { 1514, 0, -700 } },
 	zaBrama = { punkt = { 1526, 0, -700 }, patrz = { 1554, 0, -700 } },

@@ -10,8 +10,9 @@ swój stan bramy. Za wrotami zaczyna się ścieżka z płyt bruku i krzaki (wida
 
 Tego, co robi E, ten moduł nie zmienia: punkt E „Brama Leśna — do Lasu” (typ „las”, teleport przez uchwyt pasa Lasu)
 stoi tam, gdzie stał (przed wrotami, 4,6 st nad ziemią); zamek z kłódką i łańcuchami dokłada klient, osobno dla
-każdego gracza. Pieszo dalej niż 5 st za bramą się nie przejdzie (niewidzialna ściana miasteczka, ściana zamykająca
-Lasu) — przysunięcie pasa Lasu do muru to osobna sprawa Karola (D-170).
+każdego gracza. Przejście pieszo do Lasu (D-170, 29.11.2026): za wrotami niewidzialna ściana miasteczka ma przerwę,
+a korytarz przez ścianę zamykającą Lasu prowadzi do bramy Pniaków (generuj.niewidzialne, swiat/las_pas/kulisy.py).
+Gracza z zamkniętą bramą zatrzymują wrota (z kolizją); otwiera je klient tylko u tego, kto otworzył kłódkę.
 """
 import math
 import os

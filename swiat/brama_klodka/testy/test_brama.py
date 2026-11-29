@@ -349,5 +349,75 @@ class TestModelu(unittest.TestCase):
         self.assertEqual([round(v, 1) for v in z[0]["swiat"]], [1052.5, 0.5, -700.0])
 
 
+# ====================================================================================== 6. przejście pieszo do Lasu
+class TestPrzejscia(unittest.TestCase):
+    """Przejście pieszo z miasteczka do Lasu (D-170, 29.11.2026) na plikach części obu map, które stoją w grze
+    (miasteczko + krótki las): korytarz wolny, boki szczelne, podłoga ciągła, zamknięte wrota zamykają otwarcie."""
+    OS_Z, X_WROT, X_POLANY = -700.0, 1058.5, 1114.0
+
+    @classmethod
+    def setUpClass(cls):
+        from swiat.las_pas.zasady import aabb
+        cls.bryly = []                                    # (nazwa, grupa, lo, hi, kolizja) w okolicy bramy
+        for sciezka in (("miasteczko_bazar", "czesci.json"), ("las_pas", "krotki", "czesci.json")):
+            with open(os.path.join(REPO, "swiat", *sciezka), encoding="utf-8") as f:
+                d = json.load(f)
+            for c in d["czesci"]:
+                lo, hi = aabb(c)
+                if hi[0] < 1040 or lo[0] > 1130 or hi[2] < -760 or lo[2] > -640:
+                    continue
+                kol = not (int(c[15]) & 1) if len(c) > 15 else True
+                cls.bryly.append((c[14], d["grupy"][c[1]], lo, hi, kol))
+
+    def pelne_w(self, x, y, z):
+        return [b for b in self.bryly if b[4] and all(b[2][i] - 1e-6 <= p <= b[3][i] + 1e-6 for i, p in enumerate((x, y, z)))]
+
+    def test_6a_ta_sama_szerokosc_w_obu_generatorach(self):
+        from swiat.las_pas import kulisy
+        from swiat.miasteczko_bazar import generuj as miasto
+        from swiat.miasteczko_bazar.budynki import brama_lesna
+        self.assertEqual(kulisy.PRZEJSCIE_POL, miasto.PRZEJSCIE_POL)
+        self.assertLess(kulisy.PRZEJSCIE_POL, brama_lesna.X_ZAWIASU)       # korytarz w świetle bramy
+
+    def test_6b_korytarz_wolny_od_wrot_do_polany(self):
+        p = 6.5 - 0.3
+        for nazwa, grupa, lo, hi, kol in self.bryly:
+            if not kol or hi[1] <= 0.65:                                    # podłogi: grunt, bruk, próg, ścieżka
+                continue
+            if lo[0] < self.X_POLANY and hi[0] > self.X_WROT + 1.0 and lo[2] < self.OS_Z + p and hi[2] > self.OS_Z - p \
+                    and lo[1] < 7.0:
+                self.fail("w korytarzu stoi „%s” (%s) x %.1f…%.1f, z %.1f…%.1f" % (nazwa, grupa, lo[0], hi[0], lo[2], hi[2]))
+
+    def test_6c_boki_korytarza_szczelne(self):
+        for zn in (-1, 1):
+            for i in range(66):                                             # od ściany miasteczka do ściany u −5
+                x = 1062.6 + 0.5 * i
+                for y in (1.0, 4.0, 9.0):
+                    self.assertTrue(self.pelne_w(x, y, self.OS_Z + zn * 7.5), "szpara w boku korytarza x %.1f, strona %+d" % (x, zn))
+            for i in range(56):                                             # ściana u −5 od korytarza do ściany boku pasa
+                v = 6.6 + 0.5 * i
+                self.assertTrue(self.pelne_w(1095.0, 4.0, self.OS_Z + zn * v), "szpara w ścianie u −5 przy |v| %.1f" % v)
+
+    def test_6d_podloga_ciagla(self):
+        for i in range(111):
+            x = 1059.0 + 0.5 * i
+            podl = [b for b in self.bryly if b[4] and b[2][0] <= x <= b[3][0] and b[2][2] <= self.OS_Z <= b[3][2]
+                    and -0.3 <= b[3][1] <= 0.65]
+            self.assertTrue(podl, "brak podłogi z kolizją na osi przy x %.1f" % x)
+
+    def test_6e_zamkniete_wrota_zamykaja_otwarcie(self):
+        for y in (1.5, 4.0, 8.0, 12.0):
+            pokryte = sorted((b[2][2], b[3][2]) for b in self.bryly if b[4] and b[2][0] <= self.X_WROT <= b[3][0]
+                             and b[2][1] <= y <= b[3][1] and "BramaLesna" in b[1])
+            z, dziury = -708.0, []
+            for a, b_ in pokryte:
+                if a > z:
+                    dziury.append((z, a))
+                z = max(z, b_)
+            if z < -692.0:
+                dziury.append((z, -692.0))
+            self.assertFalse([d for d in dziury if d[1] - d[0] >= 1.0], "szpara w zamkniętej bramie na wys. %.1f: %s" % (y, dziury))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

@@ -114,7 +114,11 @@ LeafyGrass, Fabric po ok. 1%, Neon, Cobblestone, Pebble, Mud, Metal poniżej 1%.
 ## Co gdzie stoi (krótko)
 
 - **Ściana zamykająca** (u −34…0): skały „muru” niższe na osi (nad nimi startuje przelot kamery), krzaki, wysokie kulisy;
-  niewidzialna ściana na u −5. **Brama Pniaków** (u 4, pnie v ±10, ok. 22 wys.) z lampionem i chorągiewkami duetu.
+  niewidzialna ściana na u −5. **Przejście pieszo z miasteczka (D-170, 29.11.2026):** na osi korytarz |v| ≤ 6,5 —
+  skała i kamień z osi usunięte, sąsiednie skały, krzaki i dwie kulisy odsunięte w bok (`kulisy._zwolnij_przejscie`, bez
+  zmiany losu generatora), ściana u −5 z przerwą, dwie niewidzialne ściany wzdłuż korytarza (u −34…−4) i dróżka z bruku
+  od brzegu pasa do początku ścieżki (`Sciezka/Przejscie`). Za korytarzem, w miasteczku, stoi Brama Leśna; gracza z
+  zamkniętą bramą zatrzymują jej wrota (opis: `swiat/brama_klodka/README.md`). **Brama Pniaków** (u 4, pnie v ±10, ok. 22 wys.) z lampionem i chorągiewkami duetu.
 - **Polana Przybycia**: kamienny krąg przybycia z rombem światła na ścieżce i krąg grzybków, **stanowisko jajka**
   (podest 12 × 12, puste gniazdo z korzeni, punkt E, wiaderka farby, lampion), **Kamień Powrotu** (głaz z rombem Neon,
   punkt E, ognisko), drogowskaz z pięcioma ramionami-rekwizytami kolejnych przegród, beczka, skrzynka, kosz, lampiony.

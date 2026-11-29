@@ -10,7 +10,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "f0a71a94b737",
+	skrot = "1110f68a8ad2",
 	kontener = "CutscenkaBiomu",
 	blokada = "BlokadaWalki",
 	serwer = {
@@ -145,7 +145,7 @@ return {
 			mapa = "LasPas",
 			atrybut = "WidzialPrzelotLasu",
 			prostokat = {
-				x1 = 1056,
+				x1 = 1061.5,
 				x2 = 1514,
 				z1 = -760,
 				z2 = -640,
