@@ -123,13 +123,13 @@ def losuj(D, j, r):
 
 
 def procent(szansa):
-    """0.5 → „50%”, 0.02 → „2%”, 0.005 → „0,5%”."""
+    """0.5 → „50%”, 0.02 → „2%”, 0.005 → „0.5%” (angielski zapis: kropka dziesiętna od 29.11.2026)."""
     p = szansa * 100.0
     calk = math.floor(p + 0.5)
     if abs(p - calk) < 1e-9:
         return "%d%%" % calk
     dz = math.floor(p * 10 + 0.5)
-    return "%d,%d%%" % (dz // 10, dz % 10)
+    return "%d.%d%%" % (dz // 10, dz % 10)
 
 
 def _proc(v):
@@ -137,10 +137,10 @@ def _proc(v):
 
 
 def _lista(nazwy):
-    """["Siły"] → „Siły”; ["Siły", "Zręczności", "Inteligencji"] → „Siły, Zręczności i Inteligencji”."""
+    """["Strength"] → „Strength”; ["Strength", "Dexterity", "Luck"] → „Strength, Dexterity and Luck” (od 29.11.2026 po angielsku)."""
     if len(nazwy) == 1:
         return nazwy[0]
-    return ", ".join(nazwy[:-1]) + " i " + nazwy[-1]
+    return ", ".join(nazwy[:-1]) + " and " + nazwy[-1]
 
 
 def czesci_skilla(D, p):
@@ -374,17 +374,17 @@ def przychod_s(D, lista):
 
 
 def opis_przychodu(D, stawka_s):
-    """Rybki na sekundę → „+2,4 Rybki/min”, „+3 Rybki/min”, „+12 Rybek/min” (do 10 na minutę z jednym miejscem po
-    przecinku, wyżej całe; przy ułamku dopełniacz liczby pojedynczej „Rybki”, przy całej liczbie odmiana jak zwykle)."""
+    """Rybki na sekundę → „+2.4 fish/min”, „+3 fish/min”, „+12 fish/min” (od 29.11.2026 po angielsku: do 10 na minutę z jednym
+    miejscem po kropce, wyżej całe; formy słowa „fish” z ustawień są jednakowe, ale mechanizm odmiany zostaje)."""
     dobra = isinstance(stawka_s, (int, float)) and not isinstance(stawka_s, bool) and stawka_s > 0
     v = stawka_s * 60.0 if dobra else 0.0
     if v >= 10:
         t = "%d" % int(math.floor(v + 0.5))
     else:
         dz = int(math.floor(v * 10 + 0.5))
-        t = "%d" % (dz // 10) if dz % 10 == 0 else "%d,%d" % (dz // 10, dz % 10)
+        t = "%d" % (dz // 10) if dz % 10 == 0 else "%d.%d" % (dz // 10, dz % 10)
     T = D["teksty"]
-    slowo = T["formy_rybki_dopelniacz"][0] if "," in t else forma(T["formy_rybki"], int(t))
+    slowo = T["formy_rybki_dopelniacz"][0] if "." in t else forma(T["formy_rybki"], int(t))
     return T["przychod_min"] % (t, slowo)
 
 

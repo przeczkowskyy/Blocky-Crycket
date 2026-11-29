@@ -168,7 +168,7 @@ function L.procent(szansa: number): string
 		return string.format("%d%%", calk)
 	end
 	local dz = math.floor(p * 10 + 0.5)
-	return string.format("%d,%d%%", math.floor(dz / 10), dz - 10 * math.floor(dz / 10))
+	return string.format("%d.%d%%", math.floor(dz / 10), dz - 10 * math.floor(dz / 10))
 end
 
 local function proc(v: number): number
@@ -183,7 +183,7 @@ local function lista(nazwy): string
 	for i = 2, #nazwy - 1 do
 		t = t .. ", " .. nazwy[i]
 	end
-	return t .. " i " .. nazwy[#nazwy]
+	return t .. " and " .. nazwy[#nazwy]
 end
 
 -- części opisu skilla (D-101): żywioł, premie do statystyk (równe razem), premia do łupu
@@ -484,11 +484,11 @@ function L.opisPrzychodu(D, s): string
 	else
 		local dz = math.floor(v * 10 + 0.5)
 		t = if dz % 10 == 0 then string.format("%d", math.floor(dz / 10))
-			else string.format("%d,%d", math.floor(dz / 10), dz % 10)
+			else string.format("%d.%d", math.floor(dz / 10), dz % 10)
 	end
-	-- przy ułamku dopełniacz liczby pojedynczej („+2,4 Rybki/min”), przy całej liczbie odmiana („+3 Rybki”, „+12 Rybek”)
+	-- przy ułamku dopełniacz liczby pojedynczej („+2.4 fish/min”), przy całej liczbie odmiana (po angielsku jednakowa: „+3 fish”)
 	local T = D.teksty
-	local slowo = if string.find(t, ",", 1, true) then T.formy_rybki_dopelniacz[1]
+	local slowo = if string.find(t, ".", 1, true) then T.formy_rybki_dopelniacz[1]
 		else L.forma(T.formy_rybki, tonumber(t) or 0)
 	return string.format(T.przychod_min, t, slowo)
 end

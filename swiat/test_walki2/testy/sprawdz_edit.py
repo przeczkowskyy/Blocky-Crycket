@@ -5,7 +5,7 @@
   2. Moduly/Wzorcowe (serwer) + kopia silnika dają dla wyborów z listy i ziaren TEN SAM dziennik co port w Pythonie
      (tools/walka/wzorcowe.py + tools/walka/silnik.py) — podpis: wynik, tury, liczba zdarzeń, czas, życie stron, łup;
   3. funkcje pomocnicze z poprawek po przeglądzie: liczba obrażeń przy trafieniu w całości w tarczę (bez „−0”),
-     odmiana liczebników w panelu wyniku (1 tura / 3 tury / 5 tur, w 1 turze), wygląd spowolnienia zależny od umiejętności.
+     odmiana liczebników w panelu wyniku (1 tura / 3 tury / 5 tur; od 29.11.2026 „in 1 turn” / „in 3 turns” po angielsku), wygląd spowolnienia zależny od umiejętności.
 
     python -B swiat/test_walki2/testy/sprawdz_edit.py [--studio <id>]
 """
@@ -105,7 +105,7 @@ return HS:JSONEncode(w)
 OCZEKIWANE = {
     "liczba": [False, True, True, True],
     "odmiana": ["1 tura", "2 tury", "3 tury", "4 tury", "5 tur", "11 tur", "12 tur", "14 tur", "21 tur", "22 tury",
-                "25 tur", "33 tury", "104 tury", "112 tur", "w 1 turze", "w 3 turach", "1 zdarzenie", "23 zdarzenia"],
+                "25 tur", "33 tury", "104 tury", "112 tur", "in 1 turn", "in 3 turns", "1 zdarzenie", "23 zdarzenia"],
     "wyglad": ["lod", "pnacza", "gwiazdki", "gwiazdki", "babelki", "lod"],
     "zestawy": [],
     "pamiec": [False, False, True, True],

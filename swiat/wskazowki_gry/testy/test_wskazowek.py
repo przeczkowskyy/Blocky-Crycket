@@ -80,6 +80,8 @@ class TestDanych(unittest.TestCase):
         for kid, k in D["kroki"].items():
             self.assertIsNone(DANE.TWORCY.search(k["tekst"]), (kid, k["tekst"]))
             self.assertLessEqual(len(k["tekst"]), 64, kid)
+            # 29.11.2026 (pytanie 120): podpowiedzi celu po angielsku, z nazwami krain i potworów jak w reszcie gry
+            self.assertIsNone(re.search(r"[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]|Strażnik|Rybek|Kamień|Bagn|Dżungl|Pustyn", k["tekst"]), (kid, k["tekst"]))
         napisy = re.findall(r'"([^"\n]*)"', bez_komentarzy(KLIENT))
         for t in napisy:
             if " " in t:  # zdania (nazwy instancji i atrybutów nie mają spacji)
@@ -113,8 +115,8 @@ class TestLogiki(unittest.TestCase):
                    for t in (False, True)]:
             w = LW.krok(D, st)
             self.assertNotIn(w["id"], {"c_poziomy", "c_poziomy_miasto", "d_trening", "d_trening_miasto"}, st)
-            self.assertNotIn("poziomy", w["tekst"].lower(), st)
-            self.assertNotIn("trener", w["tekst"].lower(), st)
+            self.assertNotIn("level up", w["tekst"].lower(), st)
+            self.assertNotIn("trainer", w["tekst"].lower(), st)
 
     def test_2c_nic_gdy_ukryte_wylaczone_bez_klasy(self):
         for k in ({"ukryte": True}, {"wylaczone": True}, {"klasa": False}):
@@ -138,7 +140,7 @@ class TestLogiki(unittest.TestCase):
         self.assertEqual(self.kid(straznik=True, bagno=True), "e_bagno_miasto")
         self.assertEqual(self.kid(**bag), "b_potwor")
         self.assertEqual(self.kid(wygrane=1, ostatni="wygrana", stan_gracza=True, poziom=12, **bag), "c_poziomy_bagno")
-        self.assertIn("Topieli", LW.krok(D, s(wygrane=1, ostatni="wygrana", **bag))["tekst"])
+        self.assertIn("Mire Guardian", LW.krok(D, s(wygrane=1, ostatni="wygrana", **bag))["tekst"])
         self.assertEqual(self.kid(straznik_bagna=True, **bag), "e_brama_dzungla")
         self.assertEqual(self.kid(kraina="bagno", miejsce="za_brama", straznik=True, straznik_bagna=True, bagno=True),
                          "e_koniec_bagno")
@@ -148,22 +150,22 @@ class TestLogiki(unittest.TestCase):
         # przy zagrodzie — w lesie znacznik nad Kamieniem Powrotu, w mieście nad jajkiem
         las = LW.krok(D, s(miejsce="las", kraina="las", wygrane=2, ostatni="wygrana", jajko=True))
         self.assertEqual((las["id"], las["cel"]), ("f_jajko", "kamien"))
-        self.assertIn("jajko", las["tekst"])
-        self.assertIn("Kamień Powrotu", las["tekst"])
+        self.assertIn("egg", las["tekst"])
+        self.assertIn("Return Stone", las["tekst"])
         miasto = LW.krok(D, s(wygrane=2, ostatni="wygrana", jajko=True, kupione=0))
         self.assertEqual((miasto["id"], miasto["cel"]), ("f_jajko_miasto", "jajko"))
-        self.assertIn("zagrod", miasto["tekst"])
+        self.assertIn("Pet Pen", miasto["tekst"])
         teksty = " ".join(k["tekst"] for k in D["kroki"].values())
         self.assertNotIn("inkubator", teksty.lower(), "starych inkubatorów nie ma (26.11.2026)")
         # 17.11 wieczór: jajko Bagna — w Bagnie znacznik nad inkubatorem Bagna, dopóki gracz nie kupi jajka Bagna
         bag = LW.krok(D, s(kraina="bagno", miejsce="las", straznik=True, bagno=True, jajko=True, kupione=0))
         self.assertEqual((bag["id"], bag["cel"]), ("f_jajko_bagno", "jajko"))
-        self.assertIn("Bagna", bag["tekst"])
+        self.assertIn("Swamp", bag["tekst"])
         # 18.11: jajko Dżungli — w Dżungli znacznik nad inkubatorem Dżungli (Taras Przybycia)
         dz = {"straznik": True, "straznik_bagna": True, "bagno": True, "dzungla": True}
         dzj = LW.krok(D, s(kraina="dzungla", miejsce="las", jajko=True, kupione=0, **dz))
         self.assertEqual((dzj["id"], dzj["cel"]), ("f_jajko_dzungla", "jajko"))
-        self.assertIn("Dżungli", dzj["tekst"])
+        self.assertIn("Jungle", dzj["tekst"])
         self.assertNotEqual(LW.krok(D, s(kraina="dzungla", miejsce="las", jajko=True, kupione=1, **dz))["id"],
                             "f_jajko_dzungla")
         b = next(x for x in D["zrodla"]["biomy"] if x["id"] == "dzungla")
@@ -185,7 +187,7 @@ class TestLogiki(unittest.TestCase):
         self.assertEqual((m["id"], m["cel"]), ("g_kowal_zapas", "kowal"))
         las = LW.krok(D, s(miejsce="las", wygrane=2, ostatni="wygrana", **kow))
         self.assertEqual((las["id"], las["cel"]), ("g_kowal_zapas_las", "kamien"))
-        self.assertIn("Kamień Powrotu", las["tekst"])
+        self.assertIn("Return Stone", las["tekst"])
         u = LW.krok(D, s(miejsce="las", wygrane=1, ostatni="wygrana", kowal=True, kowal_ulepsz=True))
         self.assertEqual(u["id"], "g_kowal_ulepsz_las")
         # ważniejsze kroki nowego gracza zostają: TELEPORT, pierwsza walka, jajko, trening po przegranej, brama

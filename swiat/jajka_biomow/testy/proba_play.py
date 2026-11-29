@@ -26,7 +26,7 @@ LISTA (OK / BŁĄD / ?):
   x7 pet: napis nad petem = nazwa z wyklucia, model peta ze słupa, pet z puli TEGO jajka, cena zakupu = cena jajka
   x8 koniec: Wyklucie zdjęte, kino zamknięte, kamera Custom, ruch przywrócony, jajo z powrotem całe
   x9 (Bagno, Dżungla) ozdoby grają finał (odchylenie liści / trzcin, błysk kryształów, bąble)
-  xA zakup „bez pokazu”: żadnej animacji pakietu petów (inkubatorów od 26.11 nie ma), napis „Wykluł się…” dopiero po wyłonieniu peta
+  xA zakup „bez pokazu”: żadnej animacji pakietu petów (inkubatorów od 26.11 nie ma), napis „Hatched…” dopiero po wyłonieniu peta
   xB po scence aktywny pet idzie za graczem (model „Pet <PetAktywny>” bliżej niż 12 st)
   xZ zrzuty: jajo świeci / pęka, rozpad ze słupem, pet (ocena człowieka: „?”)
   K01 konsola bez błędów skryptów jajek (JajkoKorowe*, JajkaBiomow*)
@@ -326,7 +326,7 @@ table.insert(pol, RunService.RenderStepped:Connect(function()
 	local pk = pg and pg:FindFirstChild("PetyProba")
 	local kom = pk and pk:FindFirstChild("Komunikat")
 	if kom and kom:IsA("TextLabel") and kom.Visible and not o.tNapisPetow
-		and (string.find(kom.Text, "Wykluł się", 1, true) or string.find(kom.Text, "Kopia peta", 1, true)) then
+		and (string.find(kom.Text, "Hatched", 1, true) or string.find(kom.Text, "Pet copy", 1, true)) then
 		o.tNapisPetow, o.napisPetow = t, kom.Text
 	end
 	local kp = workspace:FindFirstChild("PetyProba")
