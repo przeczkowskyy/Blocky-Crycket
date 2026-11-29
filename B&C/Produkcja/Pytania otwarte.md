@@ -1246,3 +1246,21 @@ Szczegóły: propozycja D-170, notatka [[Miasteczko — większy plac i Brama Le
 
 Rozstrzyga: D-170
 
+## 125. Balans 29.11: wariant A czy B?
+- Dziś sprzęt prawie nic nie daje (cały sklep +12 pp ze Strażnikiem), Strażnicy Bagna i Dżungli za łatwi (83–84% za pierwszym razem), seria jednego potwora 18–19 walk.
+- **A (zalecane):** bronie puli Broń +3…+12, 8 zestawów wspólnych dla klas (D-173), mocniejsi Strażnicy, „litość” (Strażnik słabnie po porażce gracza), mieszane zagrody — 79 min, Strażnik 56 / 69 / 64%, seria 8 walk, sklep +22 pp.
+- **B:** sprzęt ×4–7 i mocniejsze zwykłe potwory Bagna i Dżungli — sklep +36 pp, ale gracz bez zakupów utyka u Topieli i Węża w 16–24%.
+- Do wyboru: A, B, albo najpierw tylko tania część (bronie puli, Strażnicy, litość, mieszane zagrody).
+Gra: bc
+
+Szczegóły: raport `swiat/przejscie_gry/BALANS_2911.md` (symulator `symulacja_przejscia.py`, warianty `balans_2911.py`, testy 28/28). Liczone offline, gry nie zmieniono. Oba warianty wymagają rzeczy, których jeszcze nie ma: modeli 3D części zestawów, 4 mieczy Wojownika (puli) i zmiany w kowalu (dziś każdy przedmiot ma jedną klasę). Zdanie agenta (D-114): cel „każdy zakup wyraźnie przyspiesza grę” nie zadziała dla pojedynczych części (+1–2 pp); lepiej „każdy zakup widać” — przycisk „kup komplet” i w sklepie „szansa ze Strażnikiem 41% → 58%”. 60–90 min to dobra długość testu, ale miarą sukcesu jest powrót gracza następnego dnia. D-165–D-173 czekają na Pawła.
+**Odpowiedź:**
+
+## 126. Silnik walki: Inteligencja Maga i Pancerz przedmiotów za słabe?
+- W silniku walki Inteligencja daje Magowi najmniej ze wszystkich statystyk (ok. 0,35 pp szansy na punkt; Siła Wojownikowi ok. 0,9 pp).
+- Pancerz z przedmiotów daje ok. 0,2 pp na punkt i nic przeciw potworom magicznym.
+- Do wyboru: poprawić wzory w silniku (osobna praca i nowe liczenie balansu) albo zostawić do bety.
+Gra: bc
+
+Szczegóły: wynik symulatora z 29.11 (`swiat/przejscie_gry/BALANS_2911.md`). To pytanie o wzory silnika, nie o ceny — liczby wariantów A/B (pytanie 125) przyjmują dzisiejszy silnik. Powiązane: [[Walka v2 — silnik, klasy i umiejętności]].
+**Odpowiedź:**
