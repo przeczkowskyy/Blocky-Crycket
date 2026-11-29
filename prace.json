@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T11:39:11+01:00",
+ "aktualizacja": "2026-11-29T12:07:06+01:00",
  "prace": [
   {
    "id": "las-pieszo-2911",
    "tytul": "Przejscie pieszo z miasteczka do Lasu za Brama Lesna",
    "stan": "w_toku",
-   "etap": "Proba Play 1: przejscie pieszo",
+   "etap": "Czekam na wolne Studio (trwa cudzy Play), potem proba 2",
    "start": "2026-11-29T11:14:29+01:00",
    "koniec_szacowany": "2026-11-29T14:45:00+01:00",
-   "aktualizacja": "2026-11-29T11:38:43+01:00",
+   "aktualizacja": "2026-11-29T12:07:06+01:00",
    "obszary": [
     "swiat/miasteczko_bazar/**",
     "swiat/miasteczko_bazar_gra/**",
