@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T19:35:03+01:00",
+ "aktualizacja": "2026-11-29T19:37:48+01:00",
  "prace": [
   {
    "id": "bramy-2911",
@@ -27,9 +27,10 @@
    "id": "miasto-sesja-2911",
    "tytul": "Miasteczko po sesji: sklep magiczny, silownia na placu, wyzsze budynki, portal, niebo, tekstury Lasu, dzwieki",
    "stan": "w_toku",
+   "etap": "Sklep magiczny: przywrocenie, potem plac treningowy i budynki",
    "start": "2026-11-29T19:34:22+01:00",
-   "koniec_szacowany": "2026-11-30T00:34:22+01:00",
-   "aktualizacja": "2026-11-29T19:34:22+01:00",
+   "koniec_szacowany": "2026-11-30T00:30:00+01:00",
+   "aktualizacja": "2026-11-29T19:37:47+01:00",
    "obszary": [
     "swiat/miasteczko_bazar",
     "studio:MiasteczkoBazar",
