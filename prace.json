@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T12:59:54+01:00",
+ "aktualizacja": "2026-11-29T13:00:15+01:00",
  "prace": [
   {
    "id": "miasto-wyglad-2911",
@@ -17,6 +17,26 @@
     "swiat/miasteczko_bazar_gra/**",
     "studio:MiasteczkoBazar",
     "studio:MiasteczkoBazarGra"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "pety-napisy-2911",
+   "tytul": "Okno TWOJE PETY schowane, reszta napisow po angielsku",
+   "stan": "w_toku",
+   "start": "2026-11-29T13:00:15+01:00",
+   "koniec_szacowany": "2026-11-29T15:45:00+01:00",
+   "aktualizacja": "2026-11-29T13:00:15+01:00",
+   "obszary": [
+    "swiat/pety_proba/**",
+    "swiat/wskazowki_gry/**",
+    "swiat/cutscenka_biomu/**",
+    "swiat/kowal_proba/**",
+    "swiat/jajka_biomow/**",
+    "studio:PetyProba",
+    "studio:CutscenkaBiomu",
+    "studio:KowalProba"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
