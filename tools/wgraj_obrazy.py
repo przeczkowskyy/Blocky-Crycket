@@ -147,7 +147,11 @@ def cmd_wgraj(a):
         e.update({"plik": rel(p), "sha256": sha(p)})
     if a.opis:
         d["opis_zestawu"] = a.opis
-    d["zgoda"] = a.zgoda
+    # 29.11.2026: rejestr z kilku partii — nie gub poprzedniej zgody (dopisz), a zgodę zapisz też przy każdym wgranym obrazie
+    if d.get("zgoda") and a.zgoda not in d["zgoda"]:
+        d["zgoda"] = d["zgoda"] + " | " + a.zgoda
+    else:
+        d["zgoda"] = a.zgoda
     lista = [k for k, e in ob.items() if not (e.get("obraz") and e.get("wgrany_sha256") == e["sha256"])]
     print("do wgrania / dokończenia: %d" % len(lista))
     if a.sucho:
@@ -201,7 +205,7 @@ def cmd_wgraj(a):
                             if etap == "nie_wyslano":
                                 raise SystemExit("Studio nie przyjęło pliku z folderu wyników postaci — przerywam.")
                             continue
-                        e.update({"operacja": op, "operacja_sha256": sha(plik), "wgrano": time.strftime("%Y-%m-%d %H:%M")})
+                        e.update({"operacja": op, "operacja_sha256": sha(plik), "wgrano": time.strftime("%Y-%m-%d %H:%M"), "zgoda": a.zgoda})
                         zapisz(a.rejestr, d)
                     stan = {"asset": ""}
                     koniec = time.time() + 120
