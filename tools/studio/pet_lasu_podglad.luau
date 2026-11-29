@@ -309,33 +309,34 @@ end
 -- Zostaje z arkusza: jasnozielony ślimak, brązowa muszla ze spiralą, mech i muchomor na wierzchu, czułki.
 -- Dochodzi: poza „na start” (uniesiony przód), gogle wyścigowe na czole, zacięta mina z językiem na wierzchu;
 -- żart — dopalacz z szyszki przywiązany z tyłu muszli, a zamiast ognia lecą z niego jesienne liście.
-nowyPet("Mossy Snail", 1, C(110, 196, 110), "UNCOMMON · FOREST EGG", -38)
+nowyPet("Mossy Snail", 1, C(110, 196, 110), "UNCOMMON · FOREST EGG", -24)
 do
 	local SKORA, SKORA_J, MUSZLA, MUSZLA_J, MECH, TUSZ = C(160, 214, 150), C(204, 238, 190), C(128, 84, 56), C(176, 124, 82), C(96, 170, 80), C(60, 40, 34)
 	K("Noga", 2.7, 1.1, 6.2, 0, 0.55, -0.5, SKORA)
 	K("Koniec ogona", 1.7, 0.8, 1.8, 0, 0.45, -3.5, SKORA)
-	K("Pierś", 2.5, 3.3, 2.3, 0, 2.0, 1.8, SKORA, RX(-14))
-	K("Brzuszek", 1.8, 2.3, 0.8, 0, 1.9, 2.75, SKORA_J, RX(-14))
-	K("Głowa", 3.5, 3.1, 3.1, 0, 4.1, 2.3, SKORA)
+	K("Pierś", 3.1, 3.2, 2.8, 0, 1.9, 1.7, SKORA, RX(-14))
+	K("Brzuszek", 2.2, 2.3, 0.9, 0, 1.8, 2.9, SKORA_J, RX(-14))
+	K("Głowa", 3.9, 3.3, 3.3, 0, 4.05, 2.3, SKORA)
 	K("Połysk", 0.7, 0.4, 0.3, -1.0, 5.1, 3.3, SKORA_J)
 	for _, s in ipairs({ -1, 1 }) do
 		oczko(s * 0.8, 4.25, 3.72, 0.5, C(70, 110, 60))
 		B("Brew", 0.95, 0.22, 0.22, s * 0.8, 5.0, 3.72, C(70, 120, 66), RZ(s * -20))
 		K("Rumieniec", 0.6, 0.34, 0.2, s * 1.35, 3.6, 3.45, C(255, 160, 160))
 		-- czułki odchylone do tyłu jak od pędu
-		B("Czułek", 0.5, 1.7, 0.5, s * 1.0, 6.1, 1.7, SKORA, CFrame.Angles(math.rad(-30), 0, math.rad(s * -10)))
+		K("Czułek", 0.6, 2.0, 0.6, s * 1.0, 6.05, 1.7, SKORA, CFrame.Angles(math.rad(-30), 0, math.rad(s * -10)))
 		K("Czułek kulka", 1.0, 1.0, 1.0, s * 1.15, 7.0, 1.25, SKORA_J)
 		K("Czułek kropka", 0.4, 0.4, 0.3, s * 1.15, 7.05, 1.68, TUSZ)
 		-- gogle wyścigowe zsunięte na czoło
-		W("Gogle oprawka", 1.25, 0.45, s * 0.78, 5.45, 3.5, C(96, 62, 44), RX(78))
-		W("Gogle szkło", 0.95, 0.5, s * 0.78, 5.47, 3.54, C(170, 220, 240), RX(78))
+		W("Gogle oprawka", 1.15, 0.45, s * 0.62, 5.3, 3.28, C(96, 62, 44), RX(70))
+		W("Gogle szkło", 0.85, 0.5, s * 0.62, 5.32, 3.32, C(170, 220, 240), RX(70))
 		-- spirala na bokach muszli
 		W("Spirala", 2.5, 0.2, s * 1.92, 3.0, -1.3, MUSZLA_J, RZ(90))
 		W("Spirala", 1.6, 0.24, s * 1.94, 3.0, -1.3, MUSZLA, RZ(90))
 		W("Spirala", 0.8, 0.28, s * 1.96, 3.0, -1.3, MUSZLA_J, RZ(90))
-		K("Mech zwis", 0.9, 1.2, 0.9, s * 1.5, 4.4, -1.3 + s * 0.6, MECH)
+		K("Mech zwis", 1.2, 1.7, 1.2, s * 1.55, 4.3, -1.3 + s * 0.7, MECH)
+		K("Mech zwis", 0.9, 1.2, 0.9, s * 1.3, 4.35, -2.5 + s * 0.3, C(120, 190, 96))
 	end
-	B("Pasek gogli", 3.6, 0.45, 3.2, 0, 5.3, 2.25, C(96, 62, 44))
+	W("Pasek gogli", 2.6, 0.4, 0, 5.2, 2.3, C(96, 62, 44))
 	B("Uśmiech", 1.2, 0.16, 0.14, 0, 3.3, 3.82, TUSZ, RZ(-6))
 	K("Język", 0.5, 0.6, 0.3, 0.55, 3.1, 3.82, C(255, 130, 140), RZ(20))
 	K("Muszla", 3.9, 3.9, 3.3, 0, 3.0, -1.3, MUSZLA)
@@ -345,6 +346,13 @@ do
 	K("Muchomor", 1.8, 1.0, 1.8, 0.4, 6.4, -1.5, C(220, 64, 58))
 	for _, q in ipairs({ { 0.1, 6.82, -1.1 }, { 0.85, 6.7, -1.7 }, { 0.2, 6.75, -2.0 } }) do
 		K("Kropka", 0.36, 0.2, 0.36, q[1], q[2], q[3], BIALY)
+	end
+	B("Pas wyścigowy", 0.7, 0.14, 3.2, 0, 4.98, -1.3, BIALY)
+	B("Tyczka flagi", 0.3, 4.0, 0.3, 1.5, 6.6, -2.6, C(138, 94, 60))
+	for w = 0, 1 do
+		for k = 0, 2 do
+			B("Flaga", 0.6, 0.6, 0.16, 1.5 - 0.45 - k * 0.6, 8.3 - w * 0.6, -2.6, if (w + k) % 2 == 0 then C(40, 36, 44) else BIALY)
+		end
 	end
 	-- dopalacz z szyszki i „płomień” z jesiennych liści
 	K("Szyszka", 1.7, 1.7, 1.4, 0, 2.6, -3.2, C(120, 78, 50))
@@ -380,28 +388,30 @@ do
 	-- głowa
 	K("Głowa", 4.1, 3.5, 3.5, 0, 5.1, 1.7, RUDY)
 	K("Połysk", 0.8, 0.4, 0.3, -1.2, 6.3, 2.7, C(255, 190, 120))
-	K("Pyszczek", 2.0, 1.5, 1.5, 0, 4.4, 3.1, KREM)
-	K("Nos", 0.55, 0.42, 0.42, 0, 4.85, 3.86, TUSZ)
-	B("Uśmieszek", 0.8, 0.13, 0.13, 0.35, 4.1, 3.78, TUSZ, RZ(22))
-	B("Kieł", 0.22, 0.34, 0.14, 0.62, 3.95, 3.74, BIALY)
+	K("Pyszczek", 1.7, 1.2, 1.3, 0, 4.3, 3.05, KREM)
+	K("Nos", 0.5, 0.38, 0.38, 0, 4.68, 3.66, TUSZ)
+	K("Uśmieszek", 0.85, 0.5, 0.3, 0.12, 4.0, 3.6, TUSZ, RZ(12))
+	K("Języczek", 0.4, 0.22, 0.2, 0.15, 3.88, 3.68, C(255, 130, 140))
+	B("Kieł", 0.18, 0.26, 0.14, 0.4, 4.12, 3.72, BIALY)
 	-- maska ninja z liścia dookoła głowy, końce powiewają z boku
-	K("Maska", 4.25, 1.15, 3.65, 0, 5.55, 1.7, LISC_C)
-	B("Maska koniec", 0.5, 1.9, 0.3, -2.2, 5.3, 0.6, LISC_C, CFrame.Angles(math.rad(20), 0, math.rad(-58)))
-	B("Maska koniec", 0.5, 1.5, 0.3, -2.35, 4.75, 0.3, LISC, CFrame.Angles(math.rad(10), 0, math.rad(-80)))
-	K("Węzeł maski", 0.8, 0.8, 0.7, -2.0, 5.5, 1.0, LISC_C)
+	W("Opaska", 3.75, 0.75, 0, 6.05, 1.7, LISC_C)
+	W("Opaska brzeg", 3.8, 0.2, 0, 6.05, 1.7, LISC)
+	B("Opaska koniec", 0.55, 2.0, 0.3, -2.3, 5.75, 0.7, LISC_C, CFrame.Angles(math.rad(20), 0, math.rad(-62)))
+	B("Opaska koniec", 0.5, 1.6, 0.3, -2.45, 5.2, 0.4, LISC, CFrame.Angles(math.rad(10), 0, math.rad(-82)))
+	K("Węzeł opaski", 0.85, 0.85, 0.75, -1.9, 6.0, 1.1, LISC_C)
 	for _, s in ipairs({ -1, 1 }) do
 		-- półprzymknięte, zadowolone oczy w otworach maski
-		K("Oko", 1.05, 0.62, 0.3, s * 0.95, 5.5, 3.3, BIALY)
-		K("Źrenica", 0.42, 0.5, 0.25, s * 0.85, 5.48, 3.42, TUSZ)
-		B("Powieka", 1.15, 0.2, 0.3, s * 0.95, 5.85, 3.32, LISC_C, RZ(s * -10))
-		K("Policzek", 1.5, 1.3, 1.1, s * 1.75, 4.35, 2.1, KREM)
+		oczko(s * 0.95, 5.15, 3.18, 0.48, C(120, 70, 30))
+		K("Powieka", 1.2, 0.62, 0.7, s * 0.95, 5.55, 3.12, RUDY, RZ(s * -8))
+		K("Policzek", 1.1, 0.9, 0.9, s * 1.85, 4.45, 2.0, KREM, RZ(s * 25))
+		K("Policzek kosmyk", 0.7, 0.5, 0.6, s * 2.15, 4.15, 1.9, KREM, RZ(s * 40))
 		-- uszy z liści
 		K("Ucho-liść", 1.6, 2.6, 0.55, s * 1.45, 7.4, 1.5, LISC, RZ(s * -18))
 		B("Ucho żyłka", 0.18, 2.0, 0.6, s * 1.45, 7.35, 1.52, LISC_C, RZ(s * -18))
 	end
 	for i = 0, 5 do -- kołnierz z listków
 		local a = i * math.pi / 3
-		czesc("Listek kołnierza", Vector3.new(1.0, 0.5, 1.5), CFrame.new(math.sin(a) * 1.5, 3.75, 1.2 + math.cos(a) * 1.3) * CFrame.Angles(0, a, 0) * RX(25), if i % 2 == 0 then LISC else LISC_C, "kula")
+		czesc("Listek kołnierza", Vector3.new(0.9, 0.45, 1.2), CFrame.new(math.sin(a) * 1.25, 3.55, 1.2 + math.cos(a) * 1.1) * CFrame.Angles(0, a, 0) * RX(35), if i % 2 == 0 then LISC else LISC_C, "kula")
 	end
 	-- miecz z patyka na plecach
 	B("Miecz na plecach", 0.5, 0.5, 4.6, 0.3, 4.4, -0.9, C(206, 170, 120), CFrame.Angles(math.rad(-52), 0, math.rad(20)))
@@ -484,6 +494,58 @@ do
 	for _, x in ipairs({ -0.2, 0, 0.2 }) do
 		B("Ząbek koronki", 0.14, 0.24, 0.14, 1.75 + x, 12.98, 2.1, ZLOTO)
 	end
+	-- EFEKTY LEGENDARNEGO PETA (Paweł 29.11: „dodaj jakieś efekty jelonkowi, skoro jest legendarny”)
+	-- 1. świetlisty krąg pod kopytkami, z którego unoszą się złote iskry
+	local krag = W("Krąg światła", 7.0, 0.1, 0, 0.05, 0.3, C(255, 226, 130), nil, NEON)
+	krag.Transparency, krag.CastShadow = 0.72, false
+	local wznoszace = Instance.new("ParticleEmitter")
+	wznoszace.Rate, wznoszace.Lifetime, wznoszace.Speed = 16, NumberRange.new(1.8, 2.8), NumberRange.new(1.5, 3)
+	wznoszace.EmissionDirection, wznoszace.SpreadAngle = Enum.NormalId.Right, Vector2.new(12, 12) -- oś walca: w górę
+	wznoszace.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(0.3, 0.4), NumberSequenceKeypoint.new(1, 0) })
+	wznoszace.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 1) })
+	wznoszace.Color, wznoszace.LightEmission = ColorSequence.new(C(255, 232, 150), C(190, 255, 190)), 1
+	wznoszace.Parent = krag
+	-- 2. tam, gdzie stanie, kwitną kwiaty: wianek kwiatków i kępek trawy wokół kopytek
+	for i = 0, 9 do
+		local a = i * math.pi / 5 + 0.3
+		local r = if i % 2 == 0 then 2.9 else 2.5
+		local x, z = math.sin(a) * r, 0.2 + math.cos(a) * r
+		B("Łodyżka", 0.14, 0.6, 0.14, x, 0.3, z, LISC)
+		K("Kwiat", 0.6, 0.4, 0.6, x, 0.7, z, if i % 3 == 0 then BIALY elseif i % 3 == 1 then ROZ else C(190, 170, 255))
+		K("Kwiat środek", 0.25, 0.25, 0.25, x, 0.85, z, C(255, 226, 110))
+		K("Kępka", 0.5, 0.35, 0.5, x + 0.4, 0.18, z + 0.2, C(120, 196, 96))
+	end
+	-- 3. snopy światła z góry
+	for _, q in ipairs({ { -1.6, 0.6, 8 }, { 1.4, -0.8, -6 }, { 0.2, 2.2, 3 } }) do
+		local snop = B("Snop światła", 1.5, 15, 1.5, q[1], 8, q[2], C(255, 244, 200), RZ(q[3]), NEON, 0.92)
+		snop.CastShadow = false
+	end
+	-- 4. płatki sypiące się z poroża
+	for _, d in ipairs(m:GetChildren()) do
+		if d.Name == "Poroże" then
+			local platki = Instance.new("ParticleEmitter")
+			platki.Rate, platki.Lifetime, platki.Speed = 2.5, NumberRange.new(2.5, 3.5), NumberRange.new(0.4, 1)
+			platki.SpreadAngle, platki.Acceleration = Vector2.new(180, 180), Vector3.new(0, -1.4, 0)
+			platki.Rotation, platki.RotSpeed = NumberRange.new(0, 360), NumberRange.new(-90, 90)
+			platki.Size = NumberSequence.new(0.32)
+			platki.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.8, 0.1), NumberSequenceKeypoint.new(1, 1) })
+			platki.Color, platki.LightEmission = ColorSequence.new(ROZ), 0.3
+			platki.Parent = d
+		end
+	end
+	-- 5. trzy świetliste duszki krążące wokół (ruch nadaje im skrypt RuchPeta przez atrybut „Orbita”)
+	for i = 0, 2 do
+		local a = i * 2 * math.pi / 3
+		local duszek = K("Duszek", 0.55, 0.55, 0.55, math.sin(a) * 3.4, 6 + i * 1.3, 0.2 + math.cos(a) * 3.4, C(190, 240, 255), nil, NEON)
+		duszek.CastShadow = false
+		duszek:SetAttribute("Orbita", i)
+		swiatlo(duszek, C(170, 230, 255), 4, 0.35)
+		local slad = Instance.new("ParticleEmitter")
+		slad.Rate, slad.Lifetime, slad.Speed = 12, NumberRange.new(0.5, 0.8), NumberRange.new(0, 0.2)
+		slad.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.35), NumberSequenceKeypoint.new(1, 0) })
+		slad.Color, slad.LightEmission, slad.LockedToPart = ColorSequence.new(C(170, 230, 255)), 1, false
+		slad.Parent = duszek
+	end
 end
 m.WorldPivot = o
 
@@ -495,11 +557,28 @@ for i, m in ipairs(script.Parent:WaitForChild("Pety"):GetChildren()) do
 		table.insert(lista, { m = m, cf = m:GetPivot(), faza = i * 1.7 })
 	end
 end
+local duszki, pulsujace = {}, {}
+for _, p in ipairs(lista) do
+	for _, d in ipairs(p.m:GetDescendants()) do
+		if d:IsA("BasePart") and d:GetAttribute("Orbita") ~= nil then
+			table.insert(duszki, { p = d, i = d:GetAttribute("Orbita"), srodek = p.cf.Position })
+		elseif d:IsA("PointLight") and (d.Parent.Name == "Poroże" or d.Parent.Name == "Klejnot") then
+			table.insert(pulsujace, { swiatlo = d, moc = d.Brightness, faza = #pulsujace })
+		end
+	end
+end
 local t = 0
 RunService.Heartbeat:Connect(function(dt)
 	t += dt
 	for _, p in ipairs(lista) do
 		p.m:PivotTo(p.cf * CFrame.new(0, 0.14 * math.abs(math.sin(t * 2.4 + p.faza)), 0) * CFrame.Angles(0, math.rad(9) * math.sin(t * 1.1 + p.faza), math.rad(3) * math.sin(t * 2 + p.faza)))
+	end
+	for _, d in ipairs(duszki) do -- krążą wokół jelonka i falują w górę i w dół
+		local a = t * 1.4 + d.i * 2.0944
+		d.p.CFrame = CFrame.new(d.srodek + Vector3.new(math.sin(a) * 3.6, 5.5 + d.i * 1.2 + 0.6 * math.sin(t * 2 + d.i), math.cos(a) * 3.6))
+	end
+	for _, l in ipairs(pulsujace) do
+		l.swiatlo.Brightness = l.moc * (0.75 + 0.35 * math.sin(t * 2.2 + l.faza))
 	end
 end)
 ]]
