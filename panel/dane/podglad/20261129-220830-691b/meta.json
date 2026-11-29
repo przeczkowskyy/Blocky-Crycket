@@ -1,0 +1,265 @@
+{
+ "id": "20261129-220830-691b",
+ "tytul": "Las płaski (bez tekstur, obrys w ścianach) — podgląd",
+ "opis": "Kopia krótkiej mapy Lasu obok (Z -800): sam kolor na bryłach, bez tekstur, grubsza ramka obrysu wpisana w ściany klocków. Podgląd 3D panelu nie pokazuje ramek ani tekstur — do porównania służą zrzuty w raporcie.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-29T22:08:30+01:00",
+ "zrodlo": "studio",
+ "czesci": 4854,
+ "grupy": [
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Arena/Krag",
+   "czesci": 34
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Arena/Odlamki",
+   "czesci": 8
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/BramaBagna/Palisada",
+   "czesci": 67
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/BramaBagna/Wrota",
+   "czesci": 17
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Detale/Arena",
+   "czesci": 104
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Detale/Bagno",
+   "czesci": 4
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Detale/Jezynowe_zwezenie",
+   "czesci": 4
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Detale/Lasek",
+   "czesci": 121
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Detale/Leze",
+   "czesci": 157
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Detale/Plot_z_furtka",
+   "czesci": 3
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Detale/Wejscie",
+   "czesci": 148
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Detale/Zagroda",
+   "czesci": 116
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Detale/Zarosla",
+   "czesci": 113
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Domy/m1",
+   "czesci": 18
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Domy/s1",
+   "czesci": 8
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Domy/t1",
+   "czesci": 10
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Domy/w1",
+   "czesci": 18
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Kulisy/Lewa",
+   "czesci": 1261
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Kulisy/Prawa",
+   "czesci": 1249
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Kulisy/ScianaZamykajaca",
+   "czesci": 85
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Lasek/Grzybki",
+   "czesci": 8
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Lasek/Grzyby",
+   "czesci": 16
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Lasek/Lampiony",
+   "czesci": 3
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Lasek/Zarodniki",
+   "czesci": 10
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Leze/Glazy",
+   "czesci": 28
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Leze/Kosci",
+   "czesci": 11
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Leze/Lupy",
+   "czesci": 26
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Leze/Pniaki",
+   "czesci": 14
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Piny/Ogniska",
+   "czesci": 10
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Polana/KragPrzybycia",
+   "czesci": 33
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Polana/Rekwizyty",
+   "czesci": 9
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Przedbramie",
+   "czesci": 13
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Przejscia/BramaMenhirow",
+   "czesci": 22
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Przejscia/JezynoweZwezenie",
+   "czesci": 42
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Przejscia/KamiennyProg",
+   "czesci": 33
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Przejscia/PlotZFurtka",
+   "czesci": 58
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Przejscia/Strumyk",
+   "czesci": 141
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Punkty/BramaMenhirow",
+   "czesci": 8
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Punkty/BramaPniakow",
+   "czesci": 29
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Punkty/FilarKrysztal",
+   "czesci": 7
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Punkty/GlazyLegowiska",
+   "czesci": 20
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Punkty/KamienPowrotu",
+   "czesci": 5
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Punkty/StanowiskoJajka",
+   "czesci": 19
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Sciezka",
+   "czesci": 83
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Sciezka/Przejscie",
+   "czesci": 5
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Teren/Grunt",
+   "czesci": 1
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Teren/Plamy",
+   "czesci": 129
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Teren/Polanki",
+   "czesci": 72
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Teren/Tropy",
+   "czesci": 60
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Tlo/Lewa",
+   "czesci": 145
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Tlo/Prawa",
+   "czesci": 140
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Zagroda/Kaluze",
+   "czesci": 16
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Zagroda/Koryta",
+   "czesci": 5
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Zagroda/Plot",
+   "czesci": 54
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Zagroda/Przegrodki",
+   "czesci": 10
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Zagroda/Rekwizyty",
+   "czesci": 3
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Zarosla/Igliwie",
+   "czesci": 5
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Zarosla/Ostrzezenia",
+   "czesci": 8
+  },
+  {
+   "sciezka": "Workspace/LasPlaskiPodglad/Zarosla/Wykroty",
+   "czesci": 8
+  }
+ ],
+ "zrzuty": [],
+ "zakres": {
+  "min": [
+   1066.001,
+   -3.053,
+   -1585.945
+  ],
+  "max": [
+   1543.918,
+   47.663,
+   -1414.103
+  ]
+ },
+ "miejsce": {
+  "placeId": 129485428021967,
+  "nazwa": "Blocky&Crycket (placeId: 129485428021967)"
+ },
+ "korzen": "Workspace/LasPlaskiPodglad"
+}

@@ -24,6 +24,9 @@
 		                               naObrot(a), naPekniecie() — haczyki dla kota wiszącego na kluczu.
 	Jedna oś czasu (sekundy od początku, czasy w D.scena); wszystko liczone z jednego zegara, który haczyk próby
 	(atrybut ScenaPauza na kontenerze) potrafi zatrzymać w podanej sekundzie — zrzuty z próby są wtedy powtarzalne.
+	Tryb kinowy (Paweł 29.11, przez Telegram: „kamera… trochę ją oddali… tryb kinowy… dwa paski czarne”): czarne pasy
+	(KotScenki.kino) i kadr odsunięty mnożnikami KINO od wartości w D.scena.kamera (dane.py — do przeniesienia tam przy
+	następnej zmianie danych; w tej sesji generator danych nie mógł być uruchomiony).
 ]]
 local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
@@ -31,7 +34,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 
+local Kot = require(script.Parent:WaitForChild("KotScenki"))
+
 local S = {}
+
+-- kadr kinowy: kamera dalej od bramy niż w D.scena.kamera (odleglosc × 1.3, w bok × 1.15, wyżej o 0.8 st, cel niżej o 0.4 st)
+local KINO = { odleglosc = 1.3, w_bok = 1.15, wysokosc = 0.8, cel_y = -0.4 }
 
 local TUSZ = Color3.fromHex("2E2022")
 local ZLOTO = Color3.fromHex("F2B030")
@@ -536,12 +544,16 @@ function S.odtworz(D, b, zamek, opcje)
 		opcje.przed()
 	end
 	kam.CameraType = Enum.CameraType.Scriptable
+	-- czarne pasy: w samodzielnej scence (podpowiedź „Unlock”) tutaj; w dalszym ciągu scenki króla pasy ma już KrolBramy
+	local kino = if (not dalej and opcje.kino ~= false) then Kot.kino() else nil
 
-	-- ujęcia: K1 przed bramą z boku (z dala od kuźni po prawej), K2 — najazd na otwierające się wrota
-	local cel1 = R * Vector3.new(0, SC.kamera.cel_y, 0.6) -- cel_y 8.0: dymek (do y ≈ 14) mieści się w kadrze także na wąskim 16:9 i szerokim 19.5:9
-	local k1poz = R * Vector3.new(-SC.kamera.w_bok, 6.2 + SC.kamera.wysokosc, SC.kamera.odleglosc)
+	-- ujęcia: K1 przed bramą z boku (z dala od kuźni po prawej), K2 — najazd na otwierające się wrota; kadr kinowy (KINO)
+	local KM = SC.kamera
+	local odl, wBok, wys = KM.odleglosc * KINO.odleglosc, KM.w_bok * KINO.w_bok, KM.wysokosc + KINO.wysokosc
+	local cel1 = R * Vector3.new(0, KM.cel_y + KINO.cel_y, 0.6) -- dymek OPEN! (do y ≈ 14) mieści się w kadrze nad górnym pasem
+	local k1poz = R * Vector3.new(-wBok, 6.2 + wys, odl)
 	local K1 = CFrame.lookAt(k1poz, cel1)
-	local k2poz = R * Vector3.new(-SC.kamera.w_bok * 0.45, 6.4 + SC.kamera.wysokosc * 0.6, SC.kamera.odleglosc * 0.62)
+	local k2poz = R * Vector3.new(-wBok * 0.45, 6.4 + wys * 0.6, odl * 0.62)
 	local K2 = CFrame.lookAt(k2poz, R * Vector3.new(0, 5.2, -3.5))
 
 	-- ruchome elementy
@@ -727,8 +739,12 @@ function S.odtworz(D, b, zamek, opcje)
 		kam.CFrame = K1:Lerp(K2, wolno(a))
 	end)
 
-	-- 7. kamera wraca do gracza (bez powrotu: kamera zostaje — dalej gra pożegnanie króla)
+	-- 7. kamera wraca do gracza (bez powrotu: kamera zostaje — dalej gra pożegnanie króla); pasy znikają z powrotem kamery
 	if not opcje.bezPowrotu then
+		raz(SC.powrot[1], function()
+			Kot.kinoKoniec(kino)
+			kino = nil
+		end)
 		track(SC.powrot[1], SC.powrot[2], function(a)
 			local e = wolno(a)
 			kam.CFrame = K2:Lerp(stare.cf, e)
@@ -777,6 +793,7 @@ function S.odtworz(D, b, zamek, opcje)
 	-- sprzątanie: wrota otwarte na stałe, kamera i sterowanie wracają, klucz i dymek znikają, szczątki zostają chwilę
 	S.ustawKat(b, 1)
 	b.alfa = 1
+	Kot.kinoKoniec(kino) -- (gdy scenka urwała się przed powrotem kamery)
 	if not opcje.bezPowrotu then
 		kam.CFrame = stare.cf
 		kam.FieldOfView = stare.fov

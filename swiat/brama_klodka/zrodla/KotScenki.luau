@@ -8,14 +8,68 @@
 		Kot.kotGracza() → model kota (albo nil), prawa łapa (BasePart), głowa
 		Kot.ruch(kontener) → r; r:graj(nazwa, przejscie), r:oddaj() (Animate wraca); klipy: lapie, skok, wisi, machanie
 		Kot.W_PIESCI — klucz w pięści względem części łapy (główka wzdłuż −Z, lico wzdłuż −Y)
+		Kot.kino() → k; Kot.kinoKoniec(k) — tryb kinowy: dwa czarne pasy u góry i u dołu ekranu (jak przy otwieraniu
+		jajka, Paweł 29.11: „taki tryb kinowy… dwa paski czarne”); nazwa GUI zaczyna się od „Brama”, więc schowajGui go nie chowa
 ]]
 local Players = game:GetService("Players")
 local KSP = game:GetService("KeyframeSequenceProvider")
 local CAS = game:GetService("ContextActionService")
+local TweenService = game:GetService("TweenService")
 
 local Kot = {}
 local gracz = Players.LocalPlayer
 Kot.W_PIESCI = CFrame.new(0, -0.05, 0) * CFrame.Angles(-math.pi / 2, 0, 0)
+Kot.PASEK = 0.09 -- wysokość jednego pasa (ułamek ekranu) — ta sama co w scence jajka (JajkoKoroweClient)
+
+------------------------------------------------------------------ tryb kinowy: czarne pasy
+function Kot.kino()
+	local pg = gracz and gracz:FindFirstChildOfClass("PlayerGui")
+	if not pg then
+		return nil
+	end
+	local stary = pg:FindFirstChild("BramaKino")
+	if stary then
+		stary:Destroy()
+	end
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "BramaKino"
+	gui.IgnoreGuiInset = true
+	gui.DisplayOrder = 45
+	gui.ResetOnSpawn = false
+	local pasy = {}
+	for _, gora in { true, false } do
+		local f = Instance.new("Frame")
+		f.Name = if gora then "Gora" else "Dol"
+		f.BackgroundColor3 = Color3.new(0, 0, 0)
+		f.BorderSizePixel = 0
+		f.AnchorPoint = Vector2.new(0, if gora then 0 else 1)
+		f.Position = UDim2.fromScale(0, if gora then 0 else 1)
+		f.Size = UDim2.fromScale(1, 0)
+		f.ZIndex = 3
+		f.Parent = gui
+		table.insert(pasy, f)
+		TweenService:Create(f, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Size = UDim2.fromScale(1, Kot.PASEK) }):Play()
+	end
+	gui.Parent = pg
+	return { gui = gui, pasy = pasy }
+end
+
+function Kot.kinoKoniec(k)
+	if not (k and k.gui and k.gui.Parent) then
+		return
+	end
+	local ost = nil
+	for _, f in k.pasy do
+		ost = TweenService:Create(f, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Size = UDim2.fromScale(1, 0) })
+		ost:Play()
+	end
+	task.delay(0.32, function()
+		if k.gui then
+			k.gui:Destroy()
+		end
+	end)
+end
 
 ------------------------------------------------------------------ kot gracza: model kota ras (Paweł) albo awatar
 function Kot.kotGracza()

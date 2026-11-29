@@ -245,6 +245,7 @@ function K.graj(D, b, krol, opcje)
 		end
 	end
 	local schowaneGui = Kot.schowajGui()
+	local kino = Kot.kino() -- czarne pasy na całą scenkę (Paweł 29.11: tryb kinowy jak przy jajku)
 	znacz("gui")
 	opcje.sterowanie(false)
 	znacz("sterowanie")
@@ -290,10 +291,18 @@ function K.graj(D, b, krol, opcje)
 			kam.FieldOfView += (stan.fovCel - kam.FieldOfView) * a
 		end
 	end))
-	local function ujecie(cf, tempo, fov)
+	-- ujęcie: płynny dojazd (tempo) albo cięcie (ciecie = true): kamera staje od razu w kadrze, odrobinę dalej, i powoli
+	-- dojeżdża — zamiast przelotu przez pół placu między dwoma odległymi ujęciami (Paweł 29.11: kamera „zbugowana…
+	-- zwrócona nie na bramę”; kadry dalej, brama w kadrze)
+	local function ujecie(cf, tempo, fov, ciecie)
 		stan.kamCel = cf
 		stan.kamTempo = tempo or 4
 		stan.fovCel = fov or stan.fovCel
+		if ciecie then
+			kam.CFrame = cf * CFrame.new(0, 0, 1.1)
+			kam.FieldOfView = stan.fovCel
+			stan.kamTempo = tempo or 0.7
+		end
 	end
 	local wynik = false
 	local ok, blad = pcall(function()
@@ -303,7 +312,8 @@ function K.graj(D, b, krol, opcje)
 		local prawo = kierunek:Cross(UP)
 		hrp.CFrame = CFrame.lookAt(P, P + kierunek)
 		local glowaKrola = krol.cf.Position + UP * (5.6 * KR.skala)
-		ujecie(CFrame.lookAt(P - kierunek * 4.2 + prawo * 2.2 + UP * 2.6, glowaKrola - UP * 1.2), 3.5, 46)
+		-- 1. zza ramienia kota na króla (brama za królem), dalej niż dotąd
+		ujecie(CFrame.lookAt(P - kierunek * 6.0 + prawo * 3.2 + UP * 3.6, glowaKrola - UP * 1.6), 3.0, 50)
 		stan.patrz = P + UP * 2
 		local zwrot0 = krol.cf
 		local zwrot1 = CFrame.lookAt(krol.cf.Position, Vector3.new(P.X, krol.cf.Position.Y, P.Z))
@@ -324,8 +334,9 @@ function K.graj(D, b, krol, opcje)
 			end
 		end
 		local lice = poziomo(P - krol.cf.Position)
-		local bokKrola = lice:Cross(UP)
-		ujecie(CFrame.lookAt(krol.cf.Position + lice * 8.5 - bokKrola * 3.5 + UP * 4.6, glowaKrola - UP * 1.2), 3, 50)
+		local bokKrola = lice:Cross(UP) -- (od strony gracza: bok króla przeciwny do bramy)
+		-- 2. cięcie: król z bliska, kamera po stronie przeciwnej do bramy — filar bramy zostaje za plecami króla
+		ujecie(CFrame.lookAt(krol.cf.Position + lice * 9.5 + bokKrola * 4.2 + UP * 5.0, glowaKrola - UP * 1.6), nil, 52, true)
 		doChwili(Z.chwyt)
 		stan.kluczW = "krol"
 		S.dzwiek(D, "brzdek")
@@ -334,10 +345,10 @@ function K.graj(D, b, krol, opcje)
 		local dlonKrola = cfKosci(u, RIG.dlon).Position
 		iskry(kotwica(krol.folder, CFrame.new(dlonKrola)), 10, Color3.fromRGB(255, 226, 120), 0.7, 5)
 		doChwili(Z.pokaz + 0.55)
-		-- ujęcie z boku na obu: król po lewej, kot po prawej
+		-- 3. cięcie: z góry zza kota na obu (kot bliżej, król dalej) — brama w głębi kadru, a nie za plecami kamery
 		local srodek = (krol.cf.Position + P) / 2
 		local dl = (krol.cf.Position - P).Magnitude
-		ujecie(CFrame.lookAt(srodek - bokKrola * (dl * 0.75 + 7) + lice * 2.5 + UP * 3.4, srodek + UP * 2.4), 4.5, 55)
+		ujecie(CFrame.lookAt(P + lice * (dl * 0.45 + 6) + bokKrola * (dl * 0.35 + 5) + UP * (dl * 0.3 + 5), srodek + UP * 2.2), nil, 56, true)
 		doChwili(Z.puszczenie)
 		-- 3. lot klucza łukiem do łap kota
 		etap(kont, "lot")
@@ -378,7 +389,8 @@ function K.graj(D, b, krol, opcje)
 		if glowaKota then
 			S.dymek(D, glowaKota, D.teksty.kot_klucz, NIEBIESKI, 2.0, 1.3, 2.6)
 		end
-		ujecie(CFrame.lookAt(P - kierunek * -5.2 + prawo * 2.2 + UP * 2.4, P + UP * 1.4), 5, 50)
+		-- 4. cięcie: trzy czwarte zza prawego ramienia kota (dotąd kamera stała przed kotem, odwrócona od bramy)
+		ujecie(CFrame.lookAt(P - kierunek * 3.8 + prawo * 7.0 + UP * 3.6, P + kierunek * 1.5 + UP * 1.7), nil, 52, true)
 		stan.patrz = P + UP * 2
 		task.spawn(opcje.prosOKlucz)
 		task.wait(1.25)
@@ -392,11 +404,15 @@ function K.graj(D, b, krol, opcje)
 		hum.WalkSpeed = math.max(predkosc, 16)
 		hum:MoveTo(cel)
 		local tm = os.clock()
+		local zaKotem = poziomo(cel - hrp.Position)
 		while os.clock() - tm < 3.0 do
 			local h = hrp.Position
-			local zaKotem = poziomo(cel - h)
-			ujecie(CFrame.lookAt(h - zaKotem * 7 + zaKotem:Cross(UP) * 3 + UP * 4, h + zaKotem * 4 + UP * 2), 4, 55)
 			local reszta = (Vector3.new(h.X, 0, h.Z) - Vector3.new(cel.X, 0, cel.Z)).Magnitude
+			if reszta > 2 then
+				zaKotem = poziomo(cel - h) -- tuż przy celu kierunek by się kręcił — zostaje ostatni
+			end
+			-- 5. płynnie za kotem w biegu, kadr dalej i wyżej; cel ujęcia = kłódka przed kotem
+			ujecie(CFrame.lookAt(h - zaKotem * 9.5 + zaKotem:Cross(UP) * 3.5 + UP * 5, h + zaKotem * 5 + UP * 2.6), 4, 55)
 			local v = hrp.AssemblyLinearVelocity
 			if reszta < 1.5 or (os.clock() - tm > 0.6 and Vector3.new(v.X, 0, v.Z).Magnitude < 1 and reszta < 4) then
 				break
@@ -410,7 +426,8 @@ function K.graj(D, b, krol, opcje)
 		etap(kont, "skok")
 		local start = CFrame.lookAt(Vector3.new(cel.X, hrp.Position.Y, cel.Z), Vector3.new(cel.X, hrp.Position.Y, cel.Z) + b.las)
 		hrp.CFrame = start
-		ujecie(CFrame.lookAt(b.ramka * Vector3.new(-2.2, 3.6, 10.5), b.ramka * Vector3.new(0.5, 5, 1.2)), 4, 55)
+		-- 6. cięcie: z boku przedbramia na skok i kłódkę, dalej niż dotąd
+		ujecie(CFrame.lookAt(b.ramka * Vector3.new(-3.4, 4.4, 13.8), b.ramka * Vector3.new(0.5, 5.4, 1.2)), nil, 55, true)
 		ruch:graj("skok", 0.08)
 		task.wait(0.2)
 		S.dzwiek(D, "skok")
@@ -490,8 +507,9 @@ function K.graj(D, b, krol, opcje)
 		hrp.CFrame = CFrame.lookAt(Pk, Pk + doKrola)
 		stan.patrz = Pk + UP * 1.5
 		local miedzy = (krol.cf.Position + Pk) / 2
-		local doCelu = krol.cf.Position:Lerp(Pk, 0.35) + UP * 3.6
-		ujecie(CFrame.lookAt(Vector3.new(miedzy.X, krol.cf.Position.Y, miedzy.Z) + b.przod * 16 + UP * 5, doCelu), 3.2, 52)
+		local doCelu = krol.cf.Position:Lerp(Pk, 0.35) + UP * 3.4
+		-- 8. cięcie: od strony placu na króla, kota i otwartą bramę za nimi, dalej niż dotąd
+		ujecie(CFrame.lookAt(Vector3.new(miedzy.X, krol.cf.Position.Y, miedzy.Z) + b.przod * 20 + UP * 6.5, doCelu), nil, 52, true)
 		local z1 = krol.cf
 		local z2 = CFrame.lookAt(krol.cf.Position, Vector3.new(Pk.X, krol.cf.Position.Y, Pk.Z))
 		czekaj(0.35, function(a)
@@ -549,6 +567,7 @@ function K.graj(D, b, krol, opcje)
 		ruch:oddaj()
 		hrp.Anchored = false
 	end)
+	Kot.kinoKoniec(kino) -- pasy znikają razem z powrotem kamery
 	if hrp.Parent then
 		local h = hrp.CFrame
 		local za = CFrame.lookAt(h.Position - h.LookVector * 11 + UP * 5, h.Position + UP * 1.5)
