@@ -1360,3 +1360,13 @@ Rozstrzyga: D-184
 
 Szczegóły: zmiana dotyka silnika walki (`tools/walka`, `src/server/Walka`), stanu gracza i kowala — każdy ma lustro w Pythonie i wzorce zgodności. Najtańsza droga: modyfikator `rozrzut` i pasywki broni, które przedmiot kowala już umie nieść; silnik używa tego samego rzutu co dziś. Opis w [[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]].
 **Odpowiedź:**
+
+## 136. Karol: losowe statystyki przedmiotów — który wariant?
+- Paweł 30.11: statystyki przedmiotu mają się losować, z przedziału zależnego od poziomu przedmiotu (D-186).
+- Dziś kowal pamięta jeden wpis na rodzaj przedmiotu, drugi taki sam idzie do zapasu na ulepszenia.
+- Do wyboru: (a) rzut przy zdobyciu, kolejny taki sam losuje od nowa i zostaje lepszy; (b) pełne egzemplarze — dwa takie same o różnych liczbach; (c) stałe statystyki jak dziś.
+Gra: bc
+Rozstrzyga: D-186
+
+Szczegóły: (a) to nowe pole rzutu przy wpisie przedmiotu, zmiana `L.statystyki` w logice kowala i jej lustrze oraz wiersza oferty (przedział przed kupnem, wylosowane liczby po). (b) zmienia model danych kowala, zapis w stanie gracza, sklep, przymierzalnię i okna Pawła. Agent Pawła niczego tu nie zmieniał.
+**Odpowiedź:**

@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-30 · Claude Code u Pawła (stare przedmioty schowane w ekwipunku; propozycja losowych statystyk)
+- **Polecenie Pawła:** „usuń stare przedmioty z ekwipunku, bo tam się na razie pokazują” oraz „żeby statystyki itemów nie były z góry przypisane, tylko losowo dobierane… zależne od tieru biomu albo poziomu przedmiotu… dwa takie same itemy, ale różne statystyki”.
+- **Ekwipunek:** `src/client/EkwipunekStan.luau` — gdy klasa gracza ma nowe zbroje, stare przedmioty katalogu na ciało ludzika nie trafiają do slotów ani plecaka, a leżące tam znikają. To widok: serwer dalej je pamięta. Sprawdzone w Play (Mag): w plecaku został tylko nowy przedmiot, sloty pokazują nowe zbroje.
+- **Losowe statystyki:** Paweł wybrał „na razie tylko zapisz” — propozycja D-186 i pytanie 136 do Karola, bez kodu. Powód: kowal pamięta jeden wpis na rodzaj przedmiotu, więc dwa takie same przedmioty o różnych statystykach wymagają przebudowy jego danych, zapisu, sklepu i okien.
+
 ## 2026-11-30 · Claude Code u Pawła (opis przedmiotu: kolory statystyk, ikony, jeden wiersz obrażeń broni)
 - **Polecenia Pawła (noc 29/30.11), po kolei:** „zamiast napisów ikonka i liczba w kolorze statystyki” → po obejrzeniu ikon z panelu treningu „słabo to widać, zróbmy dalej napis w kolorze statystyki” → „po cyfrze jeszcze ikonka z panelu atrybutów” → „wygeneruj sobie takie ikony w Higgsfield i je tam wrzuć… nazwa, cyfra, odstęp i dopiero ikonka; przy broni nie powielać napisu”.
 - **Stan końcowy (`src/client/PodpowiedzPrzedmiotu.luau`):** wiersz statystyki = nazwa i liczba w kolorze statystyki, za nimi ikonka. Broń ma jeden wiersz „Damage 64–78” z mieczykiem (osobnego „Damage +N” już nie ma). Ikonka stoi kilka pikseli za końcem napisu — pozycja liczona z szerokości tekstu z poprawką na skalę okienka (pierwsza wersja nie dzieliła przez skalę i ikonka wchodziła na napis).

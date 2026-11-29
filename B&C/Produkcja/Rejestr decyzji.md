@@ -1013,3 +1013,11 @@ Gra: bc
 - Trening zawsze w tym samym tempie; punkty ponad pasmo 2 × poziom działają coraz słabiej (zmienia limit „10 razy wolniej” z D-165).
 - Strażnik strojony pod gracza wytrenowanego do pasma; Pancerz jako procent zamiast stałej liczby z sufitem 75%.
 - Liczby i wyniki prób: [[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]]. Dopiski pod pytaniami 125 i 126.
+
+### D-186 Losowe statystyki przedmiotów
+💡 propozycja · game design / przedmioty · 2026-11-30 · źródło: Paweł w Claude Code 30.11 („żeby statystyki nie były z góry przypisane, tylko losowo dobierane… wielkość zależna od tieru biomu albo poziomu przedmiotu… dwa takie same itemy, ale dawały różne statystyki”) · zaproponował: Paweł, zapisał: Claude Code
+Gra: bc
+- Statystyki przedmiotu losują się przy zdobyciu, z przedziału zależnego od poziomu przedmiotu (np. zbroja z 6. poziomu: Armor 3–6); opis w sklepie pokazuje przedział, opis posiadanego przedmiotu — wylosowane liczby.
+- Dwa warianty: (a) rzut przy zdobyciu w dzisiejszym kowalu — jeden wpis na rodzaj przedmiotu, kolejny taki sam losuje od nowa i zostaje lepszy; (b) pełne egzemplarze — każdy przedmiot osobno, można mieć dwa takie same o różnych liczbach.
+- Stan: niewdrożone. Pytanie 136 w [[Pytania otwarte]].
+- Uwaga agenta (D-114): zgoda z kierunkiem — losowy rzut daje powód do kolejnej walki i zakupu (jak w Shakes & Fidget). Zalecam zacząć od (a): mieści się w dzisiejszych danych i zapisie, a (b) to przebudowa kowala, sklepu i okien. Przy małych liczbach (1–4) przedział musi być szeroki, inaczej rzut nic nie zmienia — do przeliczenia razem z „Balans 29.11”.
