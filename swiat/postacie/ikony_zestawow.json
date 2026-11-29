@@ -1,5 +1,5 @@
 {
-  "opis": "Ikony zbroi zestawów 1–4 Maga i Zwiadowcy (pula Lv 1–10, jeden zestaw = hełm/kaptur, klata, rękawice, pas, buty; 20 ikon na klasę). Nazwy i zestawy to propozycja z notatki puli przedmiotów, nie kanon; zestaw 5 (Ucznia, Tropiciela) czeka na później. Ikony 512 px z przezroczystym tłem, wycięte z arkuszy Higgsfield (styl Glossy Ink, Nano Banana 2.1, 4k 5:4, po jednym arkuszu na klasę: siatka 4 zestawy × 5 slotów); surowe arkusze w assets/raw/ZestawyKlas/ (poza gitem). Pola obraz/decal/operacja puste: NIC nie wgrano do Roblox (wgranie dopiero po zgodzie Karola).",
+  "opis": "Ikony przedmiotów zestawów, 512 px z przezroczystym tłem, wycięte z arkuszy Higgsfield (styl Glossy Ink, Nano Banana 2.1, 4k); surowe arkusze w assets/raw/ZestawyKlas/ (poza gitem). 28.11: zestawy 1–4 Maga i Zwiadowcy z puli Lv 1–10 (Las, 40 ikon) — wgrane do Roblox po zgodzie Karola (pola obraz/decal). 29.11 (Karol: „Leć wszystko”): zbroja wspólna dla wszystkich klas (propozycja D-173) — Bagno (pula Lv 11–20) i Dżungla (Lv 21–30) po 4 zestawy, bronie każdej klasy do obu pul (stopnie 1–4), zestawy wyjątkowe Ucznia, Tropiciela i Kartonowy Bohater (79 ikon) — NIE wgrane (obraz/decal puste, wgranie po zgodzie). Nazwy: nazwa (PL, sejf) i nazwa_en (gra, pytanie 120) to propozycja, nie kanon; liczby (statystyki, ceny) dobierze balans.",
   "generacja": {
     "data": "2026-11-28",
     "model": "nano_banana_2_1",
@@ -1014,6 +1014,1638 @@
       "uzycie_gry": false,
       "moderacja": "Approved",
       "moderacja_sprawdzona": null
+    },
+    "Zestaw_Bagno1_Helm": {
+      "nazwa": "Kapelusz Wędkarza",
+      "nazwa_en": "Angler's Bucket Hat",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 1,
+      "zestaw_nazwa": "Wędkarz z Bajora",
+      "zestaw_nazwa_en": "Pond Angler",
+      "slot": "hełm",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno1_Helm.png",
+      "sha256": "578d2124ed8dbd648c7fc13630e41b371d3c23cbcbb4fc45930d4eb3119d3ecf",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 1
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno1_Klata": {
+      "nazwa": "Ceratowy Płaszcz",
+      "nazwa_en": "Oilskin Coat",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 1,
+      "zestaw_nazwa": "Wędkarz z Bajora",
+      "zestaw_nazwa_en": "Pond Angler",
+      "slot": "klata",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno1_Klata.png",
+      "sha256": "95478e2eff0ad12749c2e241008c4d248905b6cd695a964c38823822fa853659",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 2
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno1_Rekawice": {
+      "nazwa": "Rękawice Rybaka",
+      "nazwa_en": "Fisher's Mitts",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 1,
+      "zestaw_nazwa": "Wędkarz z Bajora",
+      "zestaw_nazwa_en": "Pond Angler",
+      "slot": "rękawice",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno1_Rekawice.png",
+      "sha256": "f8fac8c17d721a6a56914858a62e186dbf4c63c0b371b51c431f69dba22a17ea",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 3
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno1_Pas": {
+      "nazwa": "Pas z Puszką Robaków",
+      "nazwa_en": "Worm Can Belt",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 1,
+      "zestaw_nazwa": "Wędkarz z Bajora",
+      "zestaw_nazwa_en": "Pond Angler",
+      "slot": "pas",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno1_Pas.png",
+      "sha256": "5c3f6734405c5f4ab12949f08c6fa15db3a76895600a62b46e89c1b889617f18",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 4
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno1_Buty": {
+      "nazwa": "Dziurawe Kalosze",
+      "nazwa_en": "Leaky Wellies",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 1,
+      "zestaw_nazwa": "Wędkarz z Bajora",
+      "zestaw_nazwa_en": "Pond Angler",
+      "slot": "buty",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno1_Buty.png",
+      "sha256": "9fd391fe8734688a575ef5137de1899a549cbb67ac0aaf8c2fe3915ff1a34412",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 5
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno2_Helm": {
+      "nazwa": "Kapelusz Muchomor",
+      "nazwa_en": "Toadstool Cap",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 2,
+      "zestaw_nazwa": "Grzybiarz z Moczar",
+      "zestaw_nazwa_en": "Bog Forager",
+      "slot": "hełm",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno2_Helm.png",
+      "sha256": "5ed8e1c06f86ba12d9388d9b68c6a66e0138d94103b4abc0a2aea0e595be0914",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 1
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno2_Klata": {
+      "nazwa": "Wiklinowa Kamizelka",
+      "nazwa_en": "Wicker Vest",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 2,
+      "zestaw_nazwa": "Grzybiarz z Moczar",
+      "zestaw_nazwa_en": "Bog Forager",
+      "slot": "klata",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno2_Klata.png",
+      "sha256": "2f210bbeb6232c6826d0581fe5df7aa464b5d07ba4f462a1a7397a23a49b0112",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 2
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno2_Rekawice": {
+      "nazwa": "Omszałe Rękawice",
+      "nazwa_en": "Mossy Gloves",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 2,
+      "zestaw_nazwa": "Grzybiarz z Moczar",
+      "zestaw_nazwa_en": "Bog Forager",
+      "slot": "rękawice",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno2_Rekawice.png",
+      "sha256": "fea25d0dc17404f3bd8045c3251c4381167d6ee93570f77ad0d1507dbaa294bb",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 3
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno2_Pas": {
+      "nazwa": "Pas z Koszykiem",
+      "nazwa_en": "Basket Belt",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 2,
+      "zestaw_nazwa": "Grzybiarz z Moczar",
+      "zestaw_nazwa_en": "Bog Forager",
+      "slot": "pas",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno2_Pas.png",
+      "sha256": "11bec7ec3db714346032052ccb483761237843b245c013a76eaf5c1b6845e5a7",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 4
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno2_Buty": {
+      "nazwa": "Buty ze Ślimakiem",
+      "nazwa_en": "Snail Boots",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 2,
+      "zestaw_nazwa": "Grzybiarz z Moczar",
+      "zestaw_nazwa_en": "Bog Forager",
+      "slot": "buty",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno2_Buty.png",
+      "sha256": "0839dbf74fe14db2c726e1178c61c036bf1724f30396c01c5b9a55e61f7cf9e7",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 5
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno3_Helm": {
+      "nazwa": "Kapelusz z Moskitierą",
+      "nazwa_en": "Net Veil Hat",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 3,
+      "zestaw_nazwa": "Łowca Komarów",
+      "zestaw_nazwa_en": "Mosquito Hunter",
+      "slot": "hełm",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno3_Helm.png",
+      "sha256": "80b52710cb5e146f5117ee9d26e9609beb2e3ffb34cbcdcfc370b86a3fbd1568",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 1
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno3_Klata": {
+      "nazwa": "Kamizelka z Packą",
+      "nazwa_en": "Swatter Vest",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 3,
+      "zestaw_nazwa": "Łowca Komarów",
+      "zestaw_nazwa_en": "Mosquito Hunter",
+      "slot": "klata",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno3_Klata.png",
+      "sha256": "9ec36e4870b5a0d0d5937de678c0b86c74857677e33d4efcfa42eb5c3ca7aa2a",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 2
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno3_Rekawice": {
+      "nazwa": "Siatkowe Rękawice",
+      "nazwa_en": "Mesh Gloves",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 3,
+      "zestaw_nazwa": "Łowca Komarów",
+      "zestaw_nazwa_en": "Mosquito Hunter",
+      "slot": "rękawice",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno3_Rekawice.png",
+      "sha256": "a250138718d9ea95c1c21a5aef54f178565503e3373e72573d0ad01103cc0dc9",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 3
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno3_Pas": {
+      "nazwa": "Pas ze Świetlikiem",
+      "nazwa_en": "Firefly Belt",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 3,
+      "zestaw_nazwa": "Łowca Komarów",
+      "zestaw_nazwa_en": "Mosquito Hunter",
+      "slot": "pas",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno3_Pas.png",
+      "sha256": "27b3e9880f0261e94955bf0b67fa1df479970d9d8b3927eae710a29fa0ff7763",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 4
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno3_Buty": {
+      "nazwa": "Trzewiki Ważki",
+      "nazwa_en": "Dragonfly Boots",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 3,
+      "zestaw_nazwa": "Łowca Komarów",
+      "zestaw_nazwa_en": "Mosquito Hunter",
+      "slot": "buty",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno3_Buty.png",
+      "sha256": "65020fd5fb759381906f02bdf2ed0ace128cf6610712eb8db481445d3b6f6fc5",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 5
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno4_Helm": {
+      "nazwa": "Hełm ze Skorupy",
+      "nazwa_en": "Turtle Shell Cap",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 4,
+      "zestaw_nazwa": "Strój Topielca",
+      "zestaw_nazwa_en": "Bog Diver",
+      "slot": "hełm",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno4_Helm.png",
+      "sha256": "7c16236230f8e31af40b857037e566ff746123cb9cc6577e1adcf7517235fff8",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 4,
+        "kolumna": 1
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno4_Klata": {
+      "nazwa": "Napierśnik z Grzybieni",
+      "nazwa_en": "Lily Pad Plate",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 4,
+      "zestaw_nazwa": "Strój Topielca",
+      "zestaw_nazwa_en": "Bog Diver",
+      "slot": "klata",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno4_Klata.png",
+      "sha256": "1ec9474eb82677df0cf9b3a066ff0b1ab3e8678bb3ec3d7ef1cf855b150ae665",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 4,
+        "kolumna": 2
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno4_Rekawice": {
+      "nazwa": "Żabie Chwytaki",
+      "nazwa_en": "Froggy Grippers",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 4,
+      "zestaw_nazwa": "Strój Topielca",
+      "zestaw_nazwa_en": "Bog Diver",
+      "slot": "rękawice",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno4_Rekawice.png",
+      "sha256": "a69f85fc9feb0bb1d34c57df02a35480b1d9cdd4fa16b26ac755a1de9b127722",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 4,
+        "kolumna": 3
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno4_Pas": {
+      "nazwa": "Trzcinowy Pas z Przekąską",
+      "nazwa_en": "Reed Belt of Snacks",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 4,
+      "zestaw_nazwa": "Strój Topielca",
+      "zestaw_nazwa_en": "Bog Diver",
+      "slot": "pas",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno4_Pas.png",
+      "sha256": "84ca0bf09629f04f554bde980e20b3166f0c0ab859a362022a4237bd5449f5e7",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 4,
+        "kolumna": 4
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Bagno4_Buty": {
+      "nazwa": "Bagienne Wodery",
+      "nazwa_en": "Bog Waders",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Bagno, Lv 11–20",
+      "zestaw": 4,
+      "zestaw_nazwa": "Strój Topielca",
+      "zestaw_nazwa_en": "Bog Diver",
+      "slot": "buty",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Bagno4_Buty.png",
+      "sha256": "798f0126e18a8ba37f2e921bc0172af167f14d7f5a1d60bb2cbdbb6b12a8def6",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bagno.png",
+      "komorka_arkusza": {
+        "wiersz": 4,
+        "kolumna": 5
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla1_Helm": {
+      "nazwa": "Hełm z Wiatraczkiem",
+      "nazwa_en": "Fan Pith Helmet",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 1,
+      "zestaw_nazwa": "Turysta w Dżungli",
+      "zestaw_nazwa_en": "Jungle Tourist",
+      "slot": "hełm",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla1_Helm.png",
+      "sha256": "3c0d66eabc4ee080cc914e202ed320231b48afe53e1a47c10cea3a5b23ecc950",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 1
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla1_Klata": {
+      "nazwa": "Koszula w Ananasy",
+      "nazwa_en": "Pineapple Shirt",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 1,
+      "zestaw_nazwa": "Turysta w Dżungli",
+      "zestaw_nazwa_en": "Jungle Tourist",
+      "slot": "klata",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla1_Klata.png",
+      "sha256": "cd8ba3fdc038bea1259043094b7e161687a75948c102aa4fa0f17284c9ad23d0",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 2
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla1_Rekawice": {
+      "nazwa": "Rękawiczki Turysty",
+      "nazwa_en": "Tourist Gloves",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 1,
+      "zestaw_nazwa": "Turysta w Dżungli",
+      "zestaw_nazwa_en": "Jungle Tourist",
+      "slot": "rękawice",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla1_Rekawice.png",
+      "sha256": "a3b4d50c9c678f61ab61c496478e8e123ecbf7a46bbd5816fe66c20e0ee514c0",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 3
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla1_Pas": {
+      "nazwa": "Saszetka na Biodro",
+      "nazwa_en": "Snack Fanny Pack",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 1,
+      "zestaw_nazwa": "Turysta w Dżungli",
+      "zestaw_nazwa_en": "Jungle Tourist",
+      "slot": "pas",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla1_Pas.png",
+      "sha256": "7ae0a2a55903715ffa2f4800def6b01221a6df46652069f6dbc5b336aa634740",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 4
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla1_Buty": {
+      "nazwa": "Sandały ze Skarpetami",
+      "nazwa_en": "Socks and Sandals",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 1,
+      "zestaw_nazwa": "Turysta w Dżungli",
+      "zestaw_nazwa_en": "Jungle Tourist",
+      "slot": "buty",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla1_Buty.png",
+      "sha256": "0abf6c1e3e99949b7fd74f542c82d823904bca66448b488b0ab921c46f38a3e9",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 5
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla2_Helm": {
+      "nazwa": "Kokosowy Hełm",
+      "nazwa_en": "Coconut Helm",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 2,
+      "zestaw_nazwa": "Owocowy Wojak",
+      "zestaw_nazwa_en": "Fruit Warrior",
+      "slot": "hełm",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla2_Helm.png",
+      "sha256": "b5a4756e27f25e22f7b9f6e155f7865344426b42293492aa387a723a9514d369",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 1
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla2_Klata": {
+      "nazwa": "Kamizelka z Liści Palmy",
+      "nazwa_en": "Palm Leaf Vest",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 2,
+      "zestaw_nazwa": "Owocowy Wojak",
+      "zestaw_nazwa_en": "Fruit Warrior",
+      "slot": "klata",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla2_Klata.png",
+      "sha256": "97885b2cbc13db4c24e6e03e83ddd3f500c550b318def4fbfa27ffb36a05aaff",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 2
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla2_Rekawice": {
+      "nazwa": "Rękawice z Bananów",
+      "nazwa_en": "Banana Peel Gloves",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 2,
+      "zestaw_nazwa": "Owocowy Wojak",
+      "zestaw_nazwa_en": "Fruit Warrior",
+      "slot": "rękawice",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla2_Rekawice.png",
+      "sha256": "61429fdaade06787fb0d5d2131c397b73fe326ef980e11abcd51795017c4eb77",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 3
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla2_Pas": {
+      "nazwa": "Pas z Ananasową Klamrą",
+      "nazwa_en": "Pineapple Belt",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 2,
+      "zestaw_nazwa": "Owocowy Wojak",
+      "zestaw_nazwa_en": "Fruit Warrior",
+      "slot": "pas",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla2_Pas.png",
+      "sha256": "0ead74bf7dbdd34e56acec6541f9829c68aeaedd29faf70ceee1de98f7ebdb5a",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 4
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla2_Buty": {
+      "nazwa": "Kokosowe Buty",
+      "nazwa_en": "Coconut Boots",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 2,
+      "zestaw_nazwa": "Owocowy Wojak",
+      "zestaw_nazwa_en": "Fruit Warrior",
+      "slot": "buty",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla2_Buty.png",
+      "sha256": "be3a43e603ce350a5d6e5688ee27654193762a465133044574a7e2b776d12794",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 5
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla3_Helm": {
+      "nazwa": "Papuzia Czapka",
+      "nazwa_en": "Parrot Cap",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 3,
+      "zestaw_nazwa": "Papuzi Strój",
+      "zestaw_nazwa_en": "Parrot Plumage",
+      "slot": "hełm",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla3_Helm.png",
+      "sha256": "bfeb4297d1a842fa67fb891eedf2289b3d2a9fb06c5f11d21d82af471f3b3a9f",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 1
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla3_Klata": {
+      "nazwa": "Pierzasta Peleryna",
+      "nazwa_en": "Feather Mantle",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 3,
+      "zestaw_nazwa": "Papuzi Strój",
+      "zestaw_nazwa_en": "Parrot Plumage",
+      "slot": "klata",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla3_Klata.png",
+      "sha256": "58a4c8c2eeac634c0578791f405974d103b023be8ab63d26ae5335292c27929e",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 2
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla3_Rekawice": {
+      "nazwa": "Pierzaste Rękawice",
+      "nazwa_en": "Feather Gloves",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 3,
+      "zestaw_nazwa": "Papuzi Strój",
+      "zestaw_nazwa_en": "Parrot Plumage",
+      "slot": "rękawice",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla3_Rekawice.png",
+      "sha256": "d3ebc346a0fde59ba41934cd13470b9f89f264a5de2ce72a6909182224d2dd0b",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 3
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla3_Pas": {
+      "nazwa": "Pas z Piórami",
+      "nazwa_en": "Feather Bead Belt",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 3,
+      "zestaw_nazwa": "Papuzi Strój",
+      "zestaw_nazwa_en": "Parrot Plumage",
+      "slot": "pas",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla3_Pas.png",
+      "sha256": "3f05af00cfbdfe79d4ecd6d37498143b34ba9648cd767772825ac5d08d5c2bc7",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 4
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla3_Buty": {
+      "nazwa": "Buty z Pazurkami",
+      "nazwa_en": "Claw Boots",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 3,
+      "zestaw_nazwa": "Papuzi Strój",
+      "zestaw_nazwa_en": "Parrot Plumage",
+      "slot": "buty",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla3_Buty.png",
+      "sha256": "b1ed1defb9325a1526fcab01742fad160e91ebf8cb378eb142252c3dd4b5d2f4",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 5
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla4_Helm": {
+      "nazwa": "Hełm Strażnika Świątyni",
+      "nazwa_en": "Temple Guardian Helm",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 4,
+      "zestaw_nazwa": "Strażnik Świątyni",
+      "zestaw_nazwa_en": "Temple Guardian",
+      "slot": "hełm",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla4_Helm.png",
+      "sha256": "cfb5a9920c11edcd3711e5d30f33a6d43168a88e147c6ec5c591a77e869ca838",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 4,
+        "kolumna": 1
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla4_Klata": {
+      "nazwa": "Napierśnik Złotego Bożka",
+      "nazwa_en": "Golden Idol Cuirass",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 4,
+      "zestaw_nazwa": "Strażnik Świątyni",
+      "zestaw_nazwa_en": "Temple Guardian",
+      "slot": "klata",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla4_Klata.png",
+      "sha256": "afd8988486980283f2b6d8114ff5f8412ce0bbdae301bc5656a1d866c83dc8cb",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 4,
+        "kolumna": 2
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla4_Rekawice": {
+      "nazwa": "Rękawice Jaguara",
+      "nazwa_en": "Jaguar Claw Gauntlets",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 4,
+      "zestaw_nazwa": "Strażnik Świątyni",
+      "zestaw_nazwa_en": "Temple Guardian",
+      "slot": "rękawice",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla4_Rekawice.png",
+      "sha256": "89f751141417e1d85f9e2376a631f696084a5ace2850459656cf4018659874bc",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 4,
+        "kolumna": 3
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla4_Pas": {
+      "nazwa": "Pas Słonecznego Bożka",
+      "nazwa_en": "Sun Idol Belt",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 4,
+      "zestaw_nazwa": "Strażnik Świątyni",
+      "zestaw_nazwa_en": "Temple Guardian",
+      "slot": "pas",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla4_Pas.png",
+      "sha256": "7bfb9bbaeb2047908bf66ac7220f78c0b2289c4d77fd5fca94ca1ceec8f13bc3",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 4,
+        "kolumna": 4
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Dzungla4_Buty": {
+      "nazwa": "Buty z Pnączy",
+      "nazwa_en": "Vine Runner Boots",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "Dżungla, Lv 21–30",
+      "zestaw": 4,
+      "zestaw_nazwa": "Strażnik Świątyni",
+      "zestaw_nazwa_en": "Temple Guardian",
+      "slot": "buty",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Dzungla4_Buty.png",
+      "sha256": "eaeeddf4a37018c4f21ec973137e958bb0b6bca72597819f6bea5b81b2efa620",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_dzungla.png",
+      "komorka_arkusza": {
+        "wiersz": 4,
+        "kolumna": 5
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Bagno1_Wojownik": {
+      "nazwa": "Miecz z Wiosła",
+      "nazwa_en": "Oar Sword",
+      "klasa": "wojownik",
+      "pula": "Bagno, Lv 11–20",
+      "stopien": 1,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Bagno1_Wojownik.png",
+      "sha256": "2f4835360942557f809458e9b80ad80ddbad01f113f48b80cfe8f30bb924d087",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 1
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Bagno1_Mag": {
+      "nazwa": "Wędka Czarodzieja",
+      "nazwa_en": "Fishing Rod Wand",
+      "klasa": "mag",
+      "pula": "Bagno, Lv 11–20",
+      "stopien": 1,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Bagno1_Mag.png",
+      "sha256": "a9e7363c0f7d69522615e76f47a8df67f7479e3bab4e5310f72e77911360384a",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 2
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Bagno1_Zwiadowca": {
+      "nazwa": "Proca z Wyrzuconego Drewna",
+      "nazwa_en": "Driftwood Slingshot",
+      "klasa": "zwiadowca",
+      "pula": "Bagno, Lv 11–20",
+      "stopien": 1,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Bagno1_Zwiadowca.png",
+      "sha256": "dddd6df7cbd1393fca68fb5539731bb3fb4b0f201c30b3531e78b0c700840733",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 3
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Dzungla1_Wojownik": {
+      "nazwa": "Maczeta Turysty",
+      "nazwa_en": "Tourist Machete",
+      "klasa": "wojownik",
+      "pula": "Dżungla, Lv 21–30",
+      "stopien": 1,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Dzungla1_Wojownik.png",
+      "sha256": "2db8e742f2ee258ca0cd66485c160550b646066f0991d51a4d5bc39a699ad805",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 4
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Dzungla1_Mag": {
+      "nazwa": "Kij do Selfie",
+      "nazwa_en": "Selfie Stick Wand",
+      "klasa": "mag",
+      "pula": "Dżungla, Lv 21–30",
+      "stopien": 1,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Dzungla1_Mag.png",
+      "sha256": "bdaa6f00a551ab709900ff6b442a9e80113e27dae4e66a4aca2248c0d91ac942",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 5
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Dzungla1_Zwiadowca": {
+      "nazwa": "Łuk z Mapą Skarbów",
+      "nazwa_en": "Treasure Map Bow",
+      "klasa": "zwiadowca",
+      "pula": "Dżungla, Lv 21–30",
+      "stopien": 1,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Dzungla1_Zwiadowca.png",
+      "sha256": "0d54269aa13e22043f11a8cc781c3ad3e6a3e82fdee7f320a1459eedb81bc079",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 6
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Bagno2_Wojownik": {
+      "nazwa": "Miecz z Huby",
+      "nazwa_en": "Fungus Blade",
+      "klasa": "wojownik",
+      "pula": "Bagno, Lv 11–20",
+      "stopien": 2,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Bagno2_Wojownik.png",
+      "sha256": "df0624df6a499bf1d92235c99633dbab0d353fd2df158fab86305d40b6672509",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 1
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Bagno2_Mag": {
+      "nazwa": "Kostur Zarodników",
+      "nazwa_en": "Spore Staff",
+      "klasa": "mag",
+      "pula": "Bagno, Lv 11–20",
+      "stopien": 2,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Bagno2_Mag.png",
+      "sha256": "0a33bd675101384930a12c4ddbc9ad40848fcdcc3d2f7657fba4bcb7eb27540e",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 2
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Bagno2_Zwiadowca": {
+      "nazwa": "Trzcinowy Łuk",
+      "nazwa_en": "Reed Bow",
+      "klasa": "zwiadowca",
+      "pula": "Bagno, Lv 11–20",
+      "stopien": 2,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Bagno2_Zwiadowca.png",
+      "sha256": "8153cb25c8bd15696a4b64f12fc69e51ea7c645086b53582163bb386f2e81bc8",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 3
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Dzungla2_Wojownik": {
+      "nazwa": "Ananasowy Miecz",
+      "nazwa_en": "Pineapple Sword",
+      "klasa": "wojownik",
+      "pula": "Dżungla, Lv 21–30",
+      "stopien": 2,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Dzungla2_Wojownik.png",
+      "sha256": "79e5f97afba2d85a021be6bc182c59e3c1ace5100c39d215bdd7c879de3a0130",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 4
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Dzungla2_Mag": {
+      "nazwa": "Kokosowa Laska",
+      "nazwa_en": "Coconut Staff",
+      "klasa": "mag",
+      "pula": "Dżungla, Lv 21–30",
+      "stopien": 2,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Dzungla2_Mag.png",
+      "sha256": "8388f2fe119c81d888e5cb807ed9713b05b1ccec4c0f8ce0c041ef9ef0029349",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 5
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Dzungla2_Zwiadowca": {
+      "nazwa": "Bananowy Łuk",
+      "nazwa_en": "Banana Bow",
+      "klasa": "zwiadowca",
+      "pula": "Dżungla, Lv 21–30",
+      "stopien": 2,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Dzungla2_Zwiadowca.png",
+      "sha256": "c39053a74526e48cdd5019030576397ae14c4c8235ea283c665ec3cb9e709bed",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 6
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Bagno3_Wojownik": {
+      "nazwa": "Komarza Szpada",
+      "nazwa_en": "Mosquito Rapier",
+      "klasa": "wojownik",
+      "pula": "Bagno, Lv 11–20",
+      "stopien": 3,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Bagno3_Wojownik.png",
+      "sha256": "7fa688cdc1c98227d8e1e8313bc3ab4eadfed1a4cc3a5974a5888b848171783b",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 1
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Bagno3_Mag": {
+      "nazwa": "Kostur z Siatką na Świetliki",
+      "nazwa_en": "Firefly Net Staff",
+      "klasa": "mag",
+      "pula": "Bagno, Lv 11–20",
+      "stopien": 3,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Bagno3_Mag.png",
+      "sha256": "a450b92d9413b8b25930b8ae0d19793a77bff7c896e5f75f5bba00f7a3beab60",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 2
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Bagno3_Zwiadowca": {
+      "nazwa": "Łuk Ważki",
+      "nazwa_en": "Dragonfly Bow",
+      "klasa": "zwiadowca",
+      "pula": "Bagno, Lv 11–20",
+      "stopien": 3,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Bagno3_Zwiadowca.png",
+      "sha256": "7d21cd99a6ac0b014ca3ce97294f24995422b6684dc4f4faa0f361fcd1ff76bb",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 3
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Dzungla3_Wojownik": {
+      "nazwa": "Pierzasta Szabla",
+      "nazwa_en": "Feather Sabre",
+      "klasa": "wojownik",
+      "pula": "Dżungla, Lv 21–30",
+      "stopien": 3,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Dzungla3_Wojownik.png",
+      "sha256": "a8d30fbae798e20bc2eb7b6aaec2cb5c6a24769d813b6bb258be209e905a08b6",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 4
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Dzungla3_Mag": {
+      "nazwa": "Papuzi Kostur",
+      "nazwa_en": "Parrot Staff",
+      "klasa": "mag",
+      "pula": "Dżungla, Lv 21–30",
+      "stopien": 3,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Dzungla3_Mag.png",
+      "sha256": "bf85c827ac8506168da902524b29ff9b6eef2480cadbb0547c2a120d4f96b35b",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 5
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Dzungla3_Zwiadowca": {
+      "nazwa": "Tęczowy Łuk",
+      "nazwa_en": "Rainbow Feather Bow",
+      "klasa": "zwiadowca",
+      "pula": "Dżungla, Lv 21–30",
+      "stopien": 3,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Dzungla3_Zwiadowca.png",
+      "sha256": "f9187ae7933caf913f9ebe073d0351b48296adc1e19469bf41ffe86aaf7b0fdf",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 6
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Bagno4_Wojownik": {
+      "nazwa": "Szabla Węgorza",
+      "nazwa_en": "Eel Saber",
+      "klasa": "wojownik",
+      "pula": "Bagno, Lv 11–20",
+      "stopien": 4,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Bagno4_Wojownik.png",
+      "sha256": "7a029db82f965c497a1f72ff7063ff624e0407f945fbec3fb0c830c00872147e",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 4,
+        "kolumna": 1
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Bagno4_Mag": {
+      "nazwa": "Kostur Topieli",
+      "nazwa_en": "Mire Staff",
+      "klasa": "mag",
+      "pula": "Bagno, Lv 11–20",
+      "stopien": 4,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Bagno4_Mag.png",
+      "sha256": "34af08ace0bfa1d669ba8a71614a98b7f31367d40a03ba3977b6067c308f7f33",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 4,
+        "kolumna": 2
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Bagno4_Zwiadowca": {
+      "nazwa": "Ościany Łuk",
+      "nazwa_en": "Fishbone Bow",
+      "klasa": "zwiadowca",
+      "pula": "Bagno, Lv 11–20",
+      "stopien": 4,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Bagno4_Zwiadowca.png",
+      "sha256": "aedbf0174ebce04b8b290744a42c0a21ea001e1fcc7974a9b31d284d213664b5",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 4,
+        "kolumna": 3
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Dzungla4_Wojownik": {
+      "nazwa": "Ostrze Słonecznego Kamienia",
+      "nazwa_en": "Sunstone Blade",
+      "klasa": "wojownik",
+      "pula": "Dżungla, Lv 21–30",
+      "stopien": 4,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Dzungla4_Wojownik.png",
+      "sha256": "a500cb080134752a01f26b80d437bcd9cb2db0ec5dfe54f9a0b724e3c69bd292",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 4,
+        "kolumna": 4
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Dzungla4_Mag": {
+      "nazwa": "Kostur Złotego Słońca",
+      "nazwa_en": "Golden Sun Staff",
+      "klasa": "mag",
+      "pula": "Dżungla, Lv 21–30",
+      "stopien": 4,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Dzungla4_Mag.png",
+      "sha256": "a7b866dcb0d9dd8e451d3100f5ae39b5b6325ba23c912ad8806973a909feb667",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 4,
+        "kolumna": 5
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Bron_Dzungla4_Zwiadowca": {
+      "nazwa": "Łuk Jaguara",
+      "nazwa_en": "Jaguar Bow",
+      "klasa": "zwiadowca",
+      "pula": "Dżungla, Lv 21–30",
+      "stopien": 4,
+      "slot": "broń",
+      "plik": "assets/processed/ZestawyIkony/Bron_Dzungla4_Zwiadowca.png",
+      "sha256": "fe80188dab008973c6ace22cd3f8d68e8c8a5b6881a605a9fc2603b66559f101",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
+      "komorka_arkusza": {
+        "wiersz": 4,
+        "kolumna": 6
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Uczen_Helm": {
+      "nazwa": "Kapelusz Ucznia",
+      "nazwa_en": "Apprentice Hat",
+      "klasa": "mag",
+      "pula": "wyjątkowe",
+      "zestaw_nazwa": "Zestaw Ucznia",
+      "zestaw_nazwa_en": "Apprentice Set",
+      "bron_ikona": "ItemApprenticeStaff",
+      "slot": "hełm",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Uczen_Helm.png",
+      "sha256": "7dc4c478e48c0a766064489e470ea0d120df8dabb147a2ed82f308096eba51cf",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_wyjatkowe.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 1
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Uczen_Klata": {
+      "nazwa": "Szata Ucznia",
+      "nazwa_en": "Apprentice Robe",
+      "klasa": "mag",
+      "pula": "wyjątkowe",
+      "zestaw_nazwa": "Zestaw Ucznia",
+      "zestaw_nazwa_en": "Apprentice Set",
+      "bron_ikona": "ItemApprenticeStaff",
+      "slot": "klata",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Uczen_Klata.png",
+      "sha256": "3231fadb9e55bf0a69090dfe958ea8c9f3e624a47357b9bf0fbbd6ce014a1f1f",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_wyjatkowe.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 2
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Uczen_Rekawice": {
+      "nazwa": "Rękawiczki Ucznia",
+      "nazwa_en": "Apprentice Gloves",
+      "klasa": "mag",
+      "pula": "wyjątkowe",
+      "zestaw_nazwa": "Zestaw Ucznia",
+      "zestaw_nazwa_en": "Apprentice Set",
+      "bron_ikona": "ItemApprenticeStaff",
+      "slot": "rękawice",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Uczen_Rekawice.png",
+      "sha256": "c094d6f5cc2c2ff7fcb38f4380ef11219279ed7ef488234f4cecd3d4f4ae9a90",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_wyjatkowe.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 3
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Uczen_Pas": {
+      "nazwa": "Szarfa z Księgą",
+      "nazwa_en": "Spellbook Sash",
+      "klasa": "mag",
+      "pula": "wyjątkowe",
+      "zestaw_nazwa": "Zestaw Ucznia",
+      "zestaw_nazwa_en": "Apprentice Set",
+      "bron_ikona": "ItemApprenticeStaff",
+      "slot": "pas",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Uczen_Pas.png",
+      "sha256": "9133797b00594080197438702153479b9c4b0f8320f0c7dd567362ef720715dc",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_wyjatkowe.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 4
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Uczen_Buty": {
+      "nazwa": "Trzewiki z Gwiazdkami",
+      "nazwa_en": "Star Buckle Shoes",
+      "klasa": "mag",
+      "pula": "wyjątkowe",
+      "zestaw_nazwa": "Zestaw Ucznia",
+      "zestaw_nazwa_en": "Apprentice Set",
+      "bron_ikona": "ItemApprenticeStaff",
+      "slot": "buty",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Uczen_Buty.png",
+      "sha256": "5e719431d8b2126349408029e6d9c184dd92a632ad6742cd98ffdc8cd80de0c6",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_wyjatkowe.png",
+      "komorka_arkusza": {
+        "wiersz": 1,
+        "kolumna": 5
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Tropiciel_Helm": {
+      "nazwa": "Kaptur Tropiciela",
+      "nazwa_en": "Tracker Hood",
+      "klasa": "zwiadowca",
+      "pula": "wyjątkowe",
+      "zestaw_nazwa": "Zestaw Tropiciela",
+      "zestaw_nazwa_en": "Tracker Set",
+      "bron_ikona": "ItemTrackerBow",
+      "slot": "hełm",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Helm.png",
+      "sha256": "4e04459a2da96fb833b13ca05135fee7898b6f5cbb6c2d7e9f8a4345ce5237aa",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_wyjatkowe.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 1
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Tropiciel_Klata": {
+      "nazwa": "Kaftan Tropiciela",
+      "nazwa_en": "Tracker Jerkin",
+      "klasa": "zwiadowca",
+      "pula": "wyjątkowe",
+      "zestaw_nazwa": "Zestaw Tropiciela",
+      "zestaw_nazwa_en": "Tracker Set",
+      "bron_ikona": "ItemTrackerBow",
+      "slot": "klata",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Klata.png",
+      "sha256": "5b005cee5ddb4911204968413258fe6f4f7129b19197c2a442219418d6e2d88e",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_wyjatkowe.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 2
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Tropiciel_Rekawice": {
+      "nazwa": "Karwasze Tropiciela",
+      "nazwa_en": "Tracker Bracers",
+      "klasa": "zwiadowca",
+      "pula": "wyjątkowe",
+      "zestaw_nazwa": "Zestaw Tropiciela",
+      "zestaw_nazwa_en": "Tracker Set",
+      "bron_ikona": "ItemTrackerBow",
+      "slot": "rękawice",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Rekawice.png",
+      "sha256": "9015393c0fd822937a38a595d352b7bb4b29932e0fb47a6944dd1e9619457527",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_wyjatkowe.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 3
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Tropiciel_Pas": {
+      "nazwa": "Pas z Lunetą",
+      "nazwa_en": "Spyglass Belt",
+      "klasa": "zwiadowca",
+      "pula": "wyjątkowe",
+      "zestaw_nazwa": "Zestaw Tropiciela",
+      "zestaw_nazwa_en": "Tracker Set",
+      "bron_ikona": "ItemTrackerBow",
+      "slot": "pas",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Pas.png",
+      "sha256": "031706510f26ab64bda98b788a1a5cea9574333bbf7aa3d1d08eba2455319bff",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_wyjatkowe.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 4
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Tropiciel_Buty": {
+      "nazwa": "Buty Tropiciela",
+      "nazwa_en": "Tracker Boots",
+      "klasa": "zwiadowca",
+      "pula": "wyjątkowe",
+      "zestaw_nazwa": "Zestaw Tropiciela",
+      "zestaw_nazwa_en": "Tracker Set",
+      "bron_ikona": "ItemTrackerBow",
+      "slot": "buty",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Buty.png",
+      "sha256": "47c777db856d9ff7aa19c3eab4811c4bca5f0fe8ee8ed20f615aad5e43b0cbcc",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_wyjatkowe.png",
+      "komorka_arkusza": {
+        "wiersz": 2,
+        "kolumna": 5
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Karton_Helm": {
+      "nazwa": "Hełm z Pudła",
+      "nazwa_en": "Box Helm",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "wyjątkowe",
+      "zestaw_nazwa": "Kartonowy Bohater",
+      "zestaw_nazwa_en": "Cardboard Hero",
+      "bron_ikona": null,
+      "slot": "hełm",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Karton_Helm.png",
+      "sha256": "9b551e37741397ea3d67a5c4482659a53ea55ab820f2fae3cdf6602132d8180a",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_wyjatkowe.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 1
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Karton_Klata": {
+      "nazwa": "Kartonowy Pancerz",
+      "nazwa_en": "Cardboard Armor",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "wyjątkowe",
+      "zestaw_nazwa": "Kartonowy Bohater",
+      "zestaw_nazwa_en": "Cardboard Hero",
+      "bron_ikona": null,
+      "slot": "klata",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Karton_Klata.png",
+      "sha256": "8301d5a274b48b2f8a06de0f6eb36ea60bb77c35d6003c01394004f56ee369be",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_wyjatkowe.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 2
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Karton_Rekawice": {
+      "nazwa": "Rękawice z Rolek",
+      "nazwa_en": "Tube Gauntlets",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "wyjątkowe",
+      "zestaw_nazwa": "Kartonowy Bohater",
+      "zestaw_nazwa_en": "Cardboard Hero",
+      "bron_ikona": null,
+      "slot": "rękawice",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Karton_Rekawice.png",
+      "sha256": "0366dc21d719bc2935b363af57e11ede542bcbc66df77ed8b8ff7a101cf24930",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_wyjatkowe.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 3
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Karton_Pas": {
+      "nazwa": "Pas z Taśmy",
+      "nazwa_en": "Duct Tape Belt",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "wyjątkowe",
+      "zestaw_nazwa": "Kartonowy Bohater",
+      "zestaw_nazwa_en": "Cardboard Hero",
+      "bron_ikona": null,
+      "slot": "pas",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Karton_Pas.png",
+      "sha256": "72ce776bf014e755a541b86e277e936259b4b1f8c41b57eb88d3c8230b613c90",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_wyjatkowe.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 4
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
+    },
+    "Zestaw_Karton_Buty": {
+      "nazwa": "Buty z Chusteczników",
+      "nazwa_en": "Tissue Box Boots",
+      "klasa": "wszystkie (D-173, propozycja)",
+      "pula": "wyjątkowe",
+      "zestaw_nazwa": "Kartonowy Bohater",
+      "zestaw_nazwa_en": "Cardboard Hero",
+      "bron_ikona": null,
+      "slot": "buty",
+      "plik": "assets/processed/ZestawyIkony/Zestaw_Karton_Buty.png",
+      "sha256": "ebe968e9b5a8e21c7ed18c601ecba11feaff9adf12e1fc9d75f2c59751687d9d",
+      "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_wyjatkowe.png",
+      "komorka_arkusza": {
+        "wiersz": 3,
+        "kolumna": 5
+      },
+      "obraz": null,
+      "decal": null,
+      "moderacja": null,
+      "uzycie_gry": false
     }
+  },
+  "generacja_2911": {
+    "data": "2026-11-29",
+    "model": "nano_banana_2_1",
+    "rozdzielczosc": "4k",
+    "proporcje": {
+      "bagno": "5:4",
+      "dzungla": "5:4",
+      "bronie": "3:2",
+      "wyjatkowe": "3:2"
+    },
+    "seed": 291101,
+    "wariantow": 1,
+    "koszt_kredytow": 12,
+    "zadania_higgsfield": {
+      "bagno": "2bd7d6a3-cb31-4d0d-a381-9d05b94da2ec",
+      "dzungla": "10ffbb86-378a-414c-816d-04025f966eae",
+      "bronie": "2375d968-c85a-496a-a461-3682fec55b8b",
+      "wyjatkowe": "66d9cdea-6cb8-4909-a9a5-45496338b799"
+    },
+    "obrobka": "cięcie wg siatki, usunięcie tła, jasna poświata na zewnątrz konturu półprzezroczysta"
   }
 }
