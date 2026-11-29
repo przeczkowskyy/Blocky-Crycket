@@ -1,0 +1,9607 @@
+{
+ "meta": {
+  "data": "2026-11-29",
+  "przebiegow": 40,
+  "sposoby_gry": {
+   "afk_duzo": {
+    "kowal": true,
+    "nazwa": "Gracz AFK (20 min na godzinę, wszystko)",
+    "pety": true,
+    "sklep": true,
+    "sklep_trenera": true,
+    "styl": "zwykly",
+    "trening_min_na_h": 20
+   },
+   "afk_przeskok": {
+    "kowal": false,
+    "nazwa": "AFK 20 min/h i przeskakiwanie zagród (pytanie 117)",
+    "pety": false,
+    "sklep": false,
+    "sklep_trenera": true,
+    "styl": "pcha",
+    "trening_min_na_h": 20
+   },
+   "niecierpliwy": {
+    "kowal": false,
+    "nazwa": "Niecierpliwy (pomija walki, pcha do przodu)",
+    "pety": false,
+    "sklep": false,
+    "sklep_trenera": false,
+    "styl": "niecierpliwy",
+    "trening_min_na_h": 0
+   },
+   "typowy_sila": {
+    "kowal": true,
+    "nazwa": "Wszystko + sklep, dalej, gdy wygrywa łatwo (29.11)",
+    "pety": true,
+    "sklep": true,
+    "sklep_trenera": true,
+    "styl": "zwykly_sila",
+    "trening_min_na_h": 10
+   },
+   "walki": {
+    "kowal": false,
+    "nazwa": "Tylko walki",
+    "pety": false,
+    "sklep": false,
+    "sklep_trenera": false,
+    "styl": "zwykly",
+    "trening_min_na_h": 0
+   },
+   "walki_afk": {
+    "kowal": false,
+    "nazwa": "Walki + trening AFK (10 min na godzinę)",
+    "pety": false,
+    "sklep": false,
+    "sklep_trenera": false,
+    "styl": "zwykly",
+    "trening_min_na_h": 10
+   },
+   "wszystko": {
+    "kowal": true,
+    "nazwa": "Walki + AFK + sklep trenera + pety + kowal",
+    "pety": true,
+    "sklep": false,
+    "sklep_trenera": true,
+    "styl": "zwykly",
+    "trening_min_na_h": 10
+   },
+   "ze_sklepem": {
+    "kowal": true,
+    "nazwa": "Wszystko + sklep z przedmiotami",
+    "pety": true,
+    "sklep": true,
+    "sklep_trenera": true,
+    "styl": "zwykly",
+    "trening_min_na_h": 10
+   }
+  },
+  "swiat_wariantu": {
+   "A": {
+    "domieszka": {
+     "udzial": 0.35
+    },
+    "litosc": {
+     "maks": 0.4,
+     "za_przegrana": 0.1
+    },
+    "potwor": {
+     "straznik_lasu": {
+      "bron": 1.15,
+      "statystyki": {
+       "sila": 1.15
+      }
+     },
+     "straznik_topieli": {
+      "bron": 1.3,
+      "statystyki": {
+       "sila": 1.3
+      }
+     },
+     "waz_stu_lian": {
+      "bron": 1.35,
+      "statystyki": {
+       "sila": 1.35
+      },
+      "zycie": 0.3
+     }
+    }
+   },
+   "B": {
+    "domieszka": {
+     "udzial": 0.35
+    },
+    "litosc": {
+     "maks": 0.4,
+     "za_przegrana": 0.1
+    },
+    "potwor": {
+     "bagno": {
+      "bron": 1.1,
+      "statystyki": {
+       "sila": 1.1
+      }
+     },
+     "dzungla": {
+      "bron": 1.15,
+      "statystyki": {
+       "sila": 1.15
+      }
+     },
+     "straznik_lasu": {
+      "bron": 1.25,
+      "statystyki": {
+       "sila": 1.25
+      },
+      "zycie": 0.1
+     },
+     "straznik_topieli": {
+      "bron": 1.25,
+      "statystyki": {
+       "sila": 1.25
+      },
+      "zycie": 0.25
+     },
+     "waz_stu_lian": {
+      "bron": 1.3,
+      "statystyki": {
+       "sila": 1.3
+      },
+      "zycie": 0.35
+     }
+    }
+   }
+  },
+  "wzory": {
+   "A": {
+    "bron_c": 2,
+    "bron_k": 1.0,
+    "cena_broni": 60,
+    "cena_broni_c": -10,
+    "cena_wyzsze": 1.0,
+    "cena_zestawu": 100,
+    "cena_zestawu_c": 20,
+    "druga_c": -0.3,
+    "druga_k": 0.35,
+    "komplet_c": 0,
+    "komplet_k": null,
+    "krok_udzial": 0.06,
+    "krok_wyzsze": 0.6,
+    "luk_udzial": 0.45,
+    "nazwa": "A — sprzęt ×2–4, mocniejsi Strażnicy, litość, mieszane zagrody",
+    "pancerz_c": 2,
+    "pancerz_k": 0.6,
+    "pancerz_wyzsze": 1.5,
+    "waga_a": 0.75,
+    "waga_b": 0.08333333333333333,
+    "zestaw_c": 5,
+    "zestaw_k": 2.5
+   },
+   "B": {
+    "bron_c": 3.6,
+    "bron_k": 1.8,
+    "cena_broni": 70,
+    "cena_broni_c": -15,
+    "cena_wyzsze": 1.15,
+    "cena_zestawu": 115,
+    "cena_zestawu_c": 25,
+    "druga_c": 0.2,
+    "druga_k": 0.55,
+    "komplet_c": 0,
+    "komplet_k": null,
+    "krok_udzial": 0.05,
+    "krok_wyzsze": 0.6,
+    "luk_udzial": 0.45,
+    "nazwa": "B — sprzęt ×4–7 jako główna nagroda, mocniejsze potwory, litość, mieszane zagrody",
+    "pancerz_c": 2,
+    "pancerz_k": 1.0,
+    "pancerz_wyzsze": 2.0,
+    "waga_a": 0.75,
+    "waga_b": 0.08333333333333333,
+    "zestaw_c": 8,
+    "zestaw_k": 4.0
+   }
+  }
+ },
+ "minuta_afk": {
+  "A": 0.41,
+  "B": 0.55,
+  "stan": 0.48,
+  "stan_mieszane": 0.44
+ },
+ "przedmioty": {
+  "A": [
+   {
+    "baza": {
+     "bron": 3
+    },
+    "cena": 50,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "bron": 1
+     },
+     "cena": 50,
+     "krok": {
+      "Intelligence": 1,
+      "bron": 1
+     }
+    },
+    "klasa": "mag",
+    "krok": {
+     "Intelligence": 1,
+     "bron": 1
+    },
+    "nazwa": "Różdżka z Patyka",
+    "poziom": 1,
+    "waga": 1.46
+   },
+   {
+    "baza": {
+     "Intelligence": 1,
+     "bron": 5
+    },
+    "cena": 170,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "Intelligence": 1,
+      "bron": 1
+     },
+     "cena": 175,
+     "krok": {
+      "Intelligence": 1,
+      "bron": 1
+     }
+    },
+    "klasa": "mag",
+    "krok": {
+     "Intelligence": 1,
+     "bron": 1
+    },
+    "nazwa": "Kostur z Miotły",
+    "poziom": 3,
+    "waga": 1.75
+   },
+   {
+    "baza": {
+     "Intelligence": 1,
+     "bron": 7
+    },
+    "cena": 290,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "Intelligence": 1,
+      "bron": 2
+     },
+     "cena": 325,
+     "krok": {
+      "Intelligence": 1,
+      "bron": 1
+     }
+    },
+    "klasa": "mag",
+    "krok": {
+     "Intelligence": 1,
+     "bron": 1
+    },
+    "nazwa": "Wałek Czarodziejski",
+    "poziom": 5,
+    "waga": 2.04
+   },
+   {
+    "baza": {
+     "Intelligence": 2,
+     "bron": 9
+    },
+    "cena": 410,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "Intelligence": 2,
+      "bron": 2
+     },
+     "cena": 500,
+     "krok": {
+      "Intelligence": 1,
+      "bron": 1
+     }
+    },
+    "klasa": "mag",
+    "krok": {
+     "Intelligence": 1,
+     "bron": 1
+    },
+    "nazwa": "Różdżka ze Świeczki",
+    "poziom": 7,
+    "waga": 2.33
+   },
+   {
+    "baza": {
+     "Intelligence": 3,
+     "bron": 12
+    },
+    "cena": 590,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "Intelligence": 3,
+      "bron": 3
+     },
+     "cena": 725,
+     "krok": {
+      "Intelligence": 1,
+      "bron": 1
+     }
+    },
+    "klasa": "mag",
+    "krok": {
+     "Intelligence": 1,
+     "bron": 1
+    },
+    "nazwa": "Kostur Ucznia",
+    "poziom": 10,
+    "waga": 2.77
+   },
+   {
+    "baza": {
+     "bron": 3
+    },
+    "cena": 50,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "bron": 1
+     },
+     "cena": 35,
+     "krok": {
+      "bron": 1
+     }
+    },
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Proca z Gałęzi",
+    "poziom": 1,
+    "waga": 0.83
+   },
+   {
+    "baza": {
+     "Luck": 1,
+     "bron": 5
+    },
+    "cena": 170,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "Luck": 1,
+      "bron": 1
+     },
+     "cena": 125,
+     "krok": {
+      "bron": 1
+     }
+    },
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Łuk z Wieszaka",
+    "poziom": 3,
+    "waga": 1.0
+   },
+   {
+    "baza": {
+     "Luck": 1,
+     "bron": 7
+    },
+    "cena": 290,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "Luck": 1,
+      "bron": 2
+     },
+     "cena": 225,
+     "krok": {
+      "bron": 1
+     }
+    },
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Nóż do Masła",
+    "poziom": 5,
+    "waga": 1.17
+   },
+   {
+    "baza": {
+     "Luck": 2,
+     "bron": 9
+    },
+    "cena": 410,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "Luck": 2,
+      "bron": 2
+     },
+     "cena": 350,
+     "krok": {
+      "bron": 1
+     }
+    },
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Sztylet z Szyszki",
+    "poziom": 7,
+    "waga": 1.33
+   },
+   {
+    "baza": {
+     "Luck": 3,
+     "bron": 12
+    },
+    "cena": 590,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "Luck": 2,
+      "bron": 3
+     },
+     "cena": 550,
+     "krok": {
+      "bron": 1
+     }
+    },
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Łuk Tropiciela",
+    "poziom": 10,
+    "waga": 1.58
+   },
+   {
+    "baza": {
+     "bron": 3
+    },
+    "cena": 50,
+    "co": "bron",
+    "dzis": null,
+    "klasa": "wojownik",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Miecz ze Sztachety (nowy)",
+    "poziom": 1,
+    "waga": 0.83
+   },
+   {
+    "baza": {
+     "Strength": 1,
+     "bron": 5
+    },
+    "cena": 170,
+    "co": "bron",
+    "dzis": null,
+    "klasa": "wojownik",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Tasak Rzeźnika Bolka (nowy)",
+    "poziom": 3,
+    "waga": 1.0
+   },
+   {
+    "baza": {
+     "Strength": 1,
+     "bron": 7
+    },
+    "cena": 290,
+    "co": "bron",
+    "dzis": null,
+    "klasa": "wojownik",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Pogrzebacz z Kominka (nowy)",
+    "poziom": 5,
+    "waga": 1.17
+   },
+   {
+    "baza": {
+     "Strength": 2,
+     "bron": 9
+    },
+    "cena": 410,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "bron": 2
+     },
+     "cena": 350,
+     "krok": {
+      "bron": 1
+     }
+    },
+    "klasa": "wojownik",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Liściasty Miecz Gaju",
+    "poziom": 7,
+    "waga": 1.33
+   },
+   {
+    "baza": {
+     "Strength": 3,
+     "bron": 12
+    },
+    "cena": 590,
+    "co": "bron",
+    "dzis": null,
+    "klasa": "wojownik",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Miecz Giermka (nowy)",
+    "poziom": 10,
+    "waga": 1.58
+   },
+   {
+    "cena": 115,
+    "co": "zestaw",
+    "czesci": [
+     {
+      "baza": {
+       "Constitution": 1,
+       "Intelligence": 1
+      },
+      "cena": 25,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Szpiczasty Lejek",
+      "slot": "Helmet"
+     },
+     {
+      "baza": {
+       "Constitution": 1,
+       "Intelligence": 1,
+       "pancerz": 3
+      },
+      "cena": 30,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Szlafrok w Gwiazdki",
+      "slot": "Chest"
+     },
+     {
+      "baza": {
+       "Constitution": 1
+      },
+      "cena": 20,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Rękawice do Zmywania",
+      "slot": "Gloves"
+     },
+     {
+      "baza": {
+       "Constitution": 1
+      },
+      "cena": 20,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Sznur od Szlafroka",
+      "slot": "Belt"
+     },
+     {
+      "baza": {
+       "Constitution": 1
+      },
+      "cena": 20,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Kapcie z Pomponem",
+      "slot": "Boots"
+     }
+    ],
+    "linia": "Mag",
+    "nr": 1,
+    "poziom": 1,
+    "premia": 0,
+    "waga": 0.83
+   },
+   {
+    "cena": 325,
+    "co": "zestaw",
+    "czesci": [
+     {
+      "baza": {
+       "Constitution": 2,
+       "Intelligence": 1
+      },
+      "cena": 70,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Kapelusz z Gazety",
+      "slot": "Helmet"
+     },
+     {
+      "baza": {
+       "Constitution": 2,
+       "Intelligence": 1,
+       "pancerz": 4
+      },
+      "cena": 85,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Peleryna z Obrusa",
+      "slot": "Chest"
+     },
+     {
+      "baza": {
+       "Constitution": 1,
+       "Intelligence": 1
+      },
+      "cena": 60,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Mitenki w Gwiazdki",
+      "slot": "Gloves"
+     },
+     {
+      "baza": {
+       "Constitution": 1,
+       "Intelligence": 1
+      },
+      "cena": 50,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Szarfa w Gwiazdki",
+      "slot": "Belt"
+     },
+     {
+      "baza": {
+       "Constitution": 1,
+       "Intelligence": 1
+      },
+      "cena": 60,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Sandały Pielgrzyma",
+      "slot": "Boots"
+     }
+    ],
+    "linia": "Mag",
+    "nr": 2,
+    "poziom": 3,
+    "premia": 0,
+    "waga": 1.0
+   },
+   {
+    "cena": 525,
+    "co": "zestaw",
+    "czesci": [
+     {
+      "baza": {
+       "Constitution": 2,
+       "Intelligence": 2
+      },
+      "cena": 115,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Szlafmyca Mędrca",
+      "slot": "Helmet"
+     },
+     {
+      "baza": {
+       "Constitution": 3,
+       "Intelligence": 2,
+       "pancerz": 5
+      },
+      "cena": 135,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Szata z Zasłony",
+      "slot": "Chest"
+     },
+     {
+      "baza": {
+       "Constitution": 2,
+       "Intelligence": 1
+      },
+      "cena": 95,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Rękawiczki Kuglarza",
+      "slot": "Gloves"
+     },
+     {
+      "baza": {
+       "Constitution": 2,
+       "Intelligence": 1
+      },
+      "cena": 85,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Pas z Fiolkami",
+      "slot": "Belt"
+     },
+     {
+      "baza": {
+       "Constitution": 2,
+       "Intelligence": 1
+      },
+      "cena": 95,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Pantofle z Zawijasem",
+      "slot": "Boots"
+     }
+    ],
+    "linia": "Mag",
+    "nr": 3,
+    "poziom": 5,
+    "premia": 0,
+    "waga": 1.17
+   },
+   {
+    "cena": 720,
+    "co": "zestaw",
+    "czesci": [
+     {
+      "baza": {
+       "Constitution": 3,
+       "Intelligence": 2
+      },
+      "cena": 160,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Turban z Ręcznika",
+      "slot": "Helmet"
+     },
+     {
+      "baza": {
+       "Constitution": 3,
+       "Intelligence": 3,
+       "pancerz": 6
+      },
+      "cena": 185,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Kamizelka Alchemika",
+      "slot": "Chest"
+     },
+     {
+      "baza": {
+       "Constitution": 2,
+       "Intelligence": 2
+      },
+      "cena": 130,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Rękawice Alchemika",
+      "slot": "Gloves"
+     },
+     {
+      "baza": {
+       "Constitution": 2,
+       "Intelligence": 2
+      },
+      "cena": 115,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Pas Alchemika",
+      "slot": "Belt"
+     },
+     {
+      "baza": {
+       "Constitution": 2,
+       "Intelligence": 2
+      },
+      "cena": 130,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Filcowe Buty",
+      "slot": "Boots"
+     }
+    ],
+    "linia": "Mag",
+    "nr": 4,
+    "poziom": 7,
+    "premia": 0,
+    "waga": 1.33
+   },
+   {
+    "cena": 115,
+    "co": "zestaw",
+    "czesci": [
+     {
+      "baza": {
+       "Dexterity": 1,
+       "Strength": 1
+      },
+      "cena": 25,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Kaptur z Worka po Ziemniakach",
+      "slot": "Helmet"
+     },
+     {
+      "baza": {
+       "Dexterity": 1,
+       "Strength": 1,
+       "pancerz": 3
+      },
+      "cena": 30,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Kurtka z Kory",
+      "slot": "Chest"
+     },
+     {
+      "baza": {
+       "Strength": 1
+      },
+      "cena": 20,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Rękawiczki bez Palców",
+      "slot": "Gloves"
+     },
+     {
+      "baza": {
+       "Strength": 1
+      },
+      "cena": 20,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Pasek z Pnącza",
+      "slot": "Belt"
+     },
+     {
+      "baza": {
+       "Strength": 1
+      },
+      "cena": 20,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Trampki Wiewiórki",
+      "slot": "Boots"
+     }
+    ],
+    "linia": "Zwiadowca",
+    "nr": 1,
+    "poziom": 1,
+    "premia": 0,
+    "waga": 0.83
+   },
+   {
+    "cena": 325,
+    "co": "zestaw",
+    "czesci": [
+     {
+      "baza": {
+       "Dexterity": 1,
+       "Strength": 2
+      },
+      "cena": 70,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Czapka Grzybiarza",
+      "slot": "Helmet"
+     },
+     {
+      "baza": {
+       "Dexterity": 1,
+       "Strength": 2,
+       "pancerz": 4
+      },
+      "cena": 85,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Kamizelka z Kieszeniami",
+      "slot": "Chest"
+     },
+     {
+      "baza": {
+       "Dexterity": 1,
+       "Strength": 1
+      },
+      "cena": 60,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Rękawice Zbieracza Jagód",
+      "slot": "Gloves"
+     },
+     {
+      "baza": {
+       "Dexterity": 1,
+       "Strength": 1
+      },
+      "cena": 50,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Pas Zbieracza z Woreczkami",
+      "slot": "Belt"
+     },
+     {
+      "baza": {
+       "Dexterity": 1,
+       "Strength": 1
+      },
+      "cena": 60,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Łapcie z Łyka",
+      "slot": "Boots"
+     }
+    ],
+    "linia": "Zwiadowca",
+    "nr": 2,
+    "poziom": 3,
+    "premia": 0,
+    "waga": 1.0
+   },
+   {
+    "cena": 525,
+    "co": "zestaw",
+    "czesci": [
+     {
+      "baza": {
+       "Dexterity": 2,
+       "Strength": 2
+      },
+      "cena": 115,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Opaska z Łopianu",
+      "slot": "Helmet"
+     },
+     {
+      "baza": {
+       "Dexterity": 2,
+       "Strength": 3,
+       "pancerz": 5
+      },
+      "cena": 135,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Kubrak Drwala",
+      "slot": "Chest"
+     },
+     {
+      "baza": {
+       "Dexterity": 1,
+       "Strength": 2
+      },
+      "cena": 95,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Opaski Łucznika",
+      "slot": "Gloves"
+     },
+     {
+      "baza": {
+       "Dexterity": 1,
+       "Strength": 2
+      },
+      "cena": 85,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Pas z Szyszkami",
+      "slot": "Belt"
+     },
+     {
+      "baza": {
+       "Dexterity": 1,
+       "Strength": 2
+      },
+      "cena": 95,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Mokasyny z Liści",
+      "slot": "Boots"
+     }
+    ],
+    "linia": "Zwiadowca",
+    "nr": 3,
+    "poziom": 5,
+    "premia": 0,
+    "waga": 1.17
+   },
+   {
+    "cena": 720,
+    "co": "zestaw",
+    "czesci": [
+     {
+      "baza": {
+       "Dexterity": 2,
+       "Strength": 3
+      },
+      "cena": 160,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Kaptur Kłusownika",
+      "slot": "Helmet"
+     },
+     {
+      "baza": {
+       "Dexterity": 3,
+       "Strength": 3,
+       "pancerz": 6
+      },
+      "cena": 185,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Płaszcz z Mchu",
+      "slot": "Chest"
+     },
+     {
+      "baza": {
+       "Dexterity": 2,
+       "Strength": 2
+      },
+      "cena": 130,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Rękawice z Pajęczyny",
+      "slot": "Gloves"
+     },
+     {
+      "baza": {
+       "Dexterity": 2,
+       "Strength": 2
+      },
+      "cena": 115,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Pas Kłusownika",
+      "slot": "Belt"
+     },
+     {
+      "baza": {
+       "Dexterity": 2,
+       "Strength": 2
+      },
+      "cena": 130,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Buty Kłusownika",
+      "slot": "Boots"
+     }
+    ],
+    "linia": "Zwiadowca",
+    "nr": 4,
+    "poziom": 7,
+    "premia": 0,
+    "waga": 1.33
+   },
+   {
+    "baza": {
+     "Constitution": 2,
+     "tarcza": 0.02
+    },
+    "cena": 200,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 1,
+      "tarcza": 0.02
+     },
+     "cena": 200,
+     "krok": {
+      "tarcza": 0.01
+     }
+    },
+    "id": "rycerz_las_tarcza",
+    "klasa": "wojownik",
+    "krok": {
+     "tarcza": 0.01
+    },
+    "nazwa": "Dębowa Tarcza",
+    "poziom": 5,
+    "slot": "OffHand",
+    "waga": 1.17
+   },
+   {
+    "baza": {
+     "Constitution": 6,
+     "pancerz": 6
+    },
+    "cena": 450,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 4,
+      "pancerz": 4
+     },
+     "cena": 450,
+     "krok": {
+      "Constitution": 2
+     }
+    },
+    "id": "rycerz_bagno_helm",
+    "klasa": "wojownik",
+    "krok": {
+     "Constitution": 2
+    },
+    "nazwa": "Hełm Topielca",
+    "poziom": 13,
+    "slot": "Helmet",
+    "waga": 1.83
+   },
+   {
+    "baza": {
+     "Constitution": 6,
+     "pancerz": 12
+    },
+    "cena": 800,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "pancerz": 8
+     },
+     "cena": 800,
+     "krok": {
+      "pancerz": 4
+     }
+    },
+    "id": "rycerz_bagno_zbroja",
+    "klasa": "wojownik",
+    "krok": {
+     "Constitution": 1,
+     "pancerz": 6
+    },
+    "nazwa": "Łuskowa Zbroja Topieli",
+    "poziom": 14,
+    "slot": "Chest",
+    "waga": 1.92
+   },
+   {
+    "baza": {
+     "Constitution": 5
+    },
+    "cena": 250,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 4
+     },
+     "cena": 250,
+     "krok": {
+      "Constitution": 2
+     }
+    },
+    "id": "rycerz_bagno_pas",
+    "klasa": "wojownik",
+    "krok": {
+     "Constitution": 2
+    },
+    "nazwa": "Pas z Kłami",
+    "poziom": 10,
+    "slot": "Belt",
+    "waga": 1.58
+   },
+   {
+    "baza": {
+     "Strength": 6
+    },
+    "cena": 250,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Strength": 6
+     },
+     "cena": 250,
+     "krok": {
+      "Strength": 2
+     }
+    },
+    "id": "rycerz_bagno_rekawice",
+    "klasa": "wojownik",
+    "krok": {
+     "Strength": 2
+    },
+    "nazwa": "Kolczaste Rękawice Topieli",
+    "poziom": 11,
+    "slot": "Gloves",
+    "waga": 1.67
+   },
+   {
+    "baza": {
+     "Dexterity": 6
+    },
+    "cena": 250,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Dexterity": 6
+     },
+     "cena": 250,
+     "krok": {
+      "Dexterity": 2
+     }
+    },
+    "id": "rycerz_bagno_buty",
+    "klasa": "wojownik",
+    "krok": {
+     "Dexterity": 2
+    },
+    "nazwa": "Łuskowe Buty z Kolcem",
+    "poziom": 12,
+    "slot": "Boots",
+    "waga": 1.75
+   },
+   {
+    "baza": {
+     "bron": 17
+    },
+    "cena": 850,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "bron": 4
+     },
+     "cena": 850,
+     "krok": {
+      "bron": 2
+     }
+    },
+    "id": "rycerz_bagno_miecz",
+    "klasa": "wojownik",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Kościany Tasak Topieli",
+    "poziom": 15,
+    "slot": "Weapon",
+    "waga": 2.0
+   },
+   {
+    "baza": {
+     "Constitution": 5,
+     "tarcza": 0.04
+    },
+    "cena": 450,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 2,
+      "tarcza": 0.04
+     },
+     "cena": 450,
+     "krok": {
+      "tarcza": 0.01
+     }
+    },
+    "id": "rycerz_bagno_tarcza",
+    "klasa": "wojownik",
+    "krok": {
+     "tarcza": 0.01
+    },
+    "nazwa": "Tarcza ze Skorupy",
+    "poziom": 13,
+    "slot": "OffHand",
+    "waga": 1.83
+   },
+   {
+    "baza": {
+     "Constitution": 9,
+     "pancerz": 9
+    },
+    "cena": 750,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 6,
+      "pancerz": 6
+     },
+     "cena": 750,
+     "krok": {
+      "Constitution": 3
+     }
+    },
+    "id": "rycerz_dzungla_helm",
+    "klasa": "wojownik",
+    "krok": {
+     "Constitution": 3
+    },
+    "nazwa": "Hełm Słońca z Pióropuszem",
+    "poziom": 20,
+    "slot": "Helmet",
+    "waga": 2.42
+   },
+   {
+    "baza": {
+     "Constitution": 9,
+     "pancerz": 18
+    },
+    "cena": 1250,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "pancerz": 12
+     },
+     "cena": 1250,
+     "krok": {
+      "pancerz": 5
+     }
+    },
+    "id": "rycerz_dzungla_zbroja",
+    "klasa": "wojownik",
+    "krok": {
+     "Constitution": 1,
+     "pancerz": 8
+    },
+    "nazwa": "Złota Zbroja Słońca",
+    "poziom": 21,
+    "slot": "Chest",
+    "waga": 2.5
+   },
+   {
+    "baza": {
+     "Constitution": 8
+    },
+    "cena": 400,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 6
+     },
+     "cena": 400,
+     "krok": {
+      "Constitution": 3
+     }
+    },
+    "id": "rycerz_dzungla_pas",
+    "klasa": "wojownik",
+    "krok": {
+     "Constitution": 3
+    },
+    "nazwa": "Pas z Jadeitowym Dyskiem",
+    "poziom": 17,
+    "slot": "Belt",
+    "waga": 2.17
+   },
+   {
+    "baza": {
+     "Strength": 9
+    },
+    "cena": 400,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Strength": 9
+     },
+     "cena": 400,
+     "krok": {
+      "Strength": 3
+     }
+    },
+    "id": "rycerz_dzungla_rekawice",
+    "klasa": "wojownik",
+    "krok": {
+     "Strength": 3
+    },
+    "nazwa": "Rękawice z Jadeitem",
+    "poziom": 18,
+    "slot": "Gloves",
+    "waga": 2.25
+   },
+   {
+    "baza": {
+     "Dexterity": 9
+    },
+    "cena": 400,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Dexterity": 9
+     },
+     "cena": 400,
+     "krok": {
+      "Dexterity": 3
+     }
+    },
+    "id": "rycerz_dzungla_buty",
+    "klasa": "wojownik",
+    "krok": {
+     "Dexterity": 3
+    },
+    "nazwa": "Złote Buty z Jadeitem",
+    "poziom": 19,
+    "slot": "Boots",
+    "waga": 2.33
+   },
+   {
+    "baza": {
+     "bron": 24
+    },
+    "cena": 1250,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "bron": 6
+     },
+     "cena": 1250,
+     "krok": {
+      "bron": 3
+     }
+    },
+    "id": "rycerz_dzungla_miecz",
+    "klasa": "wojownik",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Zębaty Miecz Słońca",
+    "poziom": 22,
+    "slot": "Weapon",
+    "waga": 2.58
+   },
+   {
+    "baza": {
+     "Constitution": 7,
+     "tarcza": 0.06
+    },
+    "cena": 750,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 3,
+      "tarcza": 0.06
+     },
+     "cena": 750,
+     "krok": {
+      "tarcza": 0.01
+     }
+    },
+    "id": "rycerz_dzungla_tarcza",
+    "klasa": "wojownik",
+    "krok": {
+     "tarcza": 0.01
+    },
+    "nazwa": "Tarcza Słońca",
+    "poziom": 20,
+    "slot": "OffHand",
+    "waga": 2.42
+   },
+   {
+    "baza": {
+     "Luck": 2,
+     "bron": 2
+    },
+    "cena": 200,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Luck": 2,
+      "bron": 2
+     },
+     "cena": 200,
+     "krok": {
+      "bron": 1
+     }
+    },
+    "id": "zwiadowca_las_luk",
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Łuk Gaju z Kołczanem",
+    "poziom": 5,
+    "slot": "OffHand",
+    "waga": 1.17
+   },
+   {
+    "baza": {
+     "Dexterity": 6,
+     "pancerz": 6
+    },
+    "cena": 450,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Dexterity": 6,
+      "pancerz": 4
+     },
+     "cena": 450,
+     "krok": {
+      "Luck": 2
+     }
+    },
+    "id": "zwiadowca_bagno_kaptur",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Luck": 2
+    },
+    "nazwa": "Kaptur z Wężowej Łuski",
+    "poziom": 13,
+    "slot": "Helmet",
+    "waga": 1.83
+   },
+   {
+    "baza": {
+     "Constitution": 6,
+     "pancerz": 12
+    },
+    "cena": 800,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "pancerz": 8
+     },
+     "cena": 800,
+     "krok": {
+      "pancerz": 4
+     }
+    },
+    "id": "zwiadowca_bagno_kurtka",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Constitution": 1,
+     "pancerz": 6
+    },
+    "nazwa": "Łuskowy Kirys Topieli",
+    "poziom": 14,
+    "slot": "Chest",
+    "waga": 1.92
+   },
+   {
+    "baza": {
+     "Constitution": 5
+    },
+    "cena": 250,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 4
+     },
+     "cena": 250,
+     "krok": {
+      "Constitution": 2
+     }
+    },
+    "id": "zwiadowca_bagno_pas",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Constitution": 2
+    },
+    "nazwa": "Pas z Mosiężną Klamrą",
+    "poziom": 10,
+    "slot": "Belt",
+    "waga": 1.58
+   },
+   {
+    "baza": {
+     "Strength": 6
+    },
+    "cena": 250,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Strength": 6
+     },
+     "cena": 250,
+     "krok": {
+      "Strength": 2
+     }
+    },
+    "id": "zwiadowca_bagno_rekawice",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Strength": 2
+    },
+    "nazwa": "Rękawice z Kolcami",
+    "poziom": 11,
+    "slot": "Gloves",
+    "waga": 1.67
+   },
+   {
+    "baza": {
+     "Dexterity": 6
+    },
+    "cena": 250,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Dexterity": 6
+     },
+     "cena": 250,
+     "krok": {
+      "Dexterity": 2
+     }
+    },
+    "id": "zwiadowca_bagno_buty",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Dexterity": 2
+    },
+    "nazwa": "Buty Brodzące",
+    "poziom": 12,
+    "slot": "Boots",
+    "waga": 1.75
+   },
+   {
+    "baza": {
+     "Luck": 4,
+     "bron": 4
+    },
+    "cena": 450,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Luck": 4,
+      "bron": 4
+     },
+     "cena": 450,
+     "krok": {
+      "bron": 2
+     }
+    },
+    "id": "zwiadowca_bagno_luk",
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 2
+    },
+    "nazwa": "Kościany Łuk z Kołczanem",
+    "poziom": 13,
+    "slot": "OffHand",
+    "waga": 1.83
+   },
+   {
+    "baza": {
+     "bron": 17
+    },
+    "cena": 850,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "bron": 4
+     },
+     "cena": 850,
+     "krok": {
+      "bron": 2
+     }
+    },
+    "id": "zwiadowca_bagno_sztylet",
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Kieł Topielca",
+    "poziom": 15,
+    "slot": "Weapon",
+    "waga": 2.0
+   },
+   {
+    "baza": {
+     "Dexterity": 9,
+     "pancerz": 9
+    },
+    "cena": 750,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Dexterity": 9,
+      "pancerz": 6
+     },
+     "cena": 750,
+     "krok": {
+      "Luck": 3
+     }
+    },
+    "id": "zwiadowca_dzungla_kaptur",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Luck": 3
+    },
+    "nazwa": "Pióropusz Jaguara",
+    "poziom": 20,
+    "slot": "Helmet",
+    "waga": 2.42
+   },
+   {
+    "baza": {
+     "Constitution": 9,
+     "pancerz": 18
+    },
+    "cena": 1250,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "pancerz": 12
+     },
+     "cena": 1250,
+     "krok": {
+      "pancerz": 5
+     }
+    },
+    "id": "zwiadowca_dzungla_kurtka",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Constitution": 1,
+     "pancerz": 8
+    },
+    "nazwa": "Kirys ze Złotym Pektorałem",
+    "poziom": 21,
+    "slot": "Chest",
+    "waga": 2.5
+   },
+   {
+    "baza": {
+     "Constitution": 8
+    },
+    "cena": 400,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 6
+     },
+     "cena": 400,
+     "krok": {
+      "Constitution": 3
+     }
+    },
+    "id": "zwiadowca_dzungla_pas",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Constitution": 3
+    },
+    "nazwa": "Pas Jaguara",
+    "poziom": 17,
+    "slot": "Belt",
+    "waga": 2.17
+   },
+   {
+    "baza": {
+     "Strength": 9
+    },
+    "cena": 400,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Strength": 9
+     },
+     "cena": 400,
+     "krok": {
+      "Strength": 3
+     }
+    },
+    "id": "zwiadowca_dzungla_rekawice",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Strength": 3
+    },
+    "nazwa": "Rękawice z Jadeitową Bransoletą",
+    "poziom": 18,
+    "slot": "Gloves",
+    "waga": 2.25
+   },
+   {
+    "baza": {
+     "Dexterity": 9
+    },
+    "cena": 400,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Dexterity": 9
+     },
+     "cena": 400,
+     "krok": {
+      "Dexterity": 3
+     }
+    },
+    "id": "zwiadowca_dzungla_buty",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Dexterity": 3
+    },
+    "nazwa": "Złote Buty Jaguara",
+    "poziom": 19,
+    "slot": "Boots",
+    "waga": 2.33
+   },
+   {
+    "baza": {
+     "Luck": 6,
+     "bron": 6
+    },
+    "cena": 750,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Luck": 6,
+      "bron": 6
+     },
+     "cena": 750,
+     "krok": {
+      "bron": 3
+     }
+    },
+    "id": "zwiadowca_dzungla_luk",
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 3
+    },
+    "nazwa": "Łuk Słońca z Kołczanem",
+    "poziom": 20,
+    "slot": "OffHand",
+    "waga": 2.42
+   },
+   {
+    "baza": {
+     "bron": 24
+    },
+    "cena": 1250,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "bron": 6
+     },
+     "cena": 1250,
+     "krok": {
+      "bron": 3
+     }
+    },
+    "id": "zwiadowca_dzungla_sztylet",
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Jadeitowy Sierp",
+    "poziom": 22,
+    "slot": "Weapon",
+    "waga": 2.58
+   },
+   {
+    "baza": {
+     "Constitution": 4,
+     "Intelligence": 6
+    },
+    "cena": 650,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 4,
+      "Intelligence": 6
+     },
+     "cena": 650,
+     "krok": {
+      "Constitution": 2,
+      "Intelligence": 2
+     }
+    },
+    "id": "kot_mag_bagno_kapelusz",
+    "klasa": "mag",
+    "krok": {
+     "Constitution": 2,
+     "Intelligence": 2
+    },
+    "nazwa": "Rogaty Czepiec Szamana",
+    "poziom": 13,
+    "slot": "Helmet",
+    "waga": 3.0
+   },
+   {
+    "baza": {
+     "Constitution": 5,
+     "pancerz": 15
+    },
+    "cena": 1000,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 4,
+      "pancerz": 10
+     },
+     "cena": 1000,
+     "krok": {
+      "Constitution": 2,
+      "pancerz": 4
+     }
+    },
+    "id": "kot_mag_bagno_szata",
+    "klasa": "mag",
+    "krok": {
+     "Constitution": 2,
+     "pancerz": 6
+    },
+    "nazwa": "Szata Szamana Topieli",
+    "poziom": 14,
+    "slot": "Chest",
+    "waga": 3.0
+   },
+   {
+    "baza": {
+     "Constitution": 4,
+     "Strength": 4
+    },
+    "cena": 550,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 4,
+      "Strength": 4
+     },
+     "cena": 550,
+     "krok": {
+      "Constitution": 2,
+      "Strength": 2
+     }
+    },
+    "id": "kot_mag_bagno_pas",
+    "klasa": "mag",
+    "krok": {
+     "Constitution": 2,
+     "Strength": 2
+    },
+    "nazwa": "Szarfa z Kłem",
+    "poziom": 10,
+    "slot": "Belt",
+    "waga": 2.77
+   },
+   {
+    "baza": {
+     "Intelligence": 5,
+     "bron": 17
+    },
+    "cena": 1100,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Intelligence": 4,
+      "bron": 4
+     },
+     "cena": 1100,
+     "krok": {
+      "Intelligence": 2,
+      "bron": 2
+     }
+    },
+    "id": "kot_mag_bagno_kostur",
+    "klasa": "mag",
+    "krok": {
+     "Intelligence": 1,
+     "bron": 1
+    },
+    "nazwa": "Kostur z Czaszką",
+    "poziom": 15,
+    "slot": "Weapon",
+    "waga": 3.0
+   },
+   {
+    "baza": {
+     "Constitution": 6,
+     "Intelligence": 9
+    },
+    "cena": 1050,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 6,
+      "Intelligence": 9
+     },
+     "cena": 1050,
+     "krok": {
+      "Constitution": 3,
+      "Intelligence": 3
+     }
+    },
+    "id": "kot_mag_dzungla_kapelusz",
+    "klasa": "mag",
+    "krok": {
+     "Constitution": 3,
+     "Intelligence": 3
+    },
+    "nazwa": "Tiara Słońca",
+    "poziom": 20,
+    "slot": "Helmet",
+    "waga": 3.0
+   },
+   {
+    "baza": {
+     "Constitution": 8,
+     "pancerz": 22
+    },
+    "cena": 1550,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 6,
+      "pancerz": 15
+     },
+     "cena": 1550,
+     "krok": {
+      "Constitution": 3,
+      "pancerz": 5
+     }
+    },
+    "id": "kot_mag_dzungla_szata",
+    "klasa": "mag",
+    "krok": {
+     "Constitution": 3,
+     "pancerz": 8
+    },
+    "nazwa": "Szata Kapłana Słońca",
+    "poziom": 21,
+    "slot": "Chest",
+    "waga": 3.0
+   },
+   {
+    "baza": {
+     "Constitution": 6,
+     "Strength": 6
+    },
+    "cena": 850,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 6,
+      "Strength": 6
+     },
+     "cena": 850,
+     "krok": {
+      "Constitution": 3,
+      "Strength": 3
+     }
+    },
+    "id": "kot_mag_dzungla_pas",
+    "klasa": "mag",
+    "krok": {
+     "Constitution": 3,
+     "Strength": 3
+    },
+    "nazwa": "Szarfa z Jadeitem",
+    "poziom": 17,
+    "slot": "Belt",
+    "waga": 3.0
+   },
+   {
+    "baza": {
+     "Intelligence": 7,
+     "bron": 24
+    },
+    "cena": 1750,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Intelligence": 6,
+      "bron": 6
+     },
+     "cena": 1750,
+     "krok": {
+      "Intelligence": 3,
+      "bron": 3
+     }
+    },
+    "id": "kot_mag_dzungla_kostur",
+    "klasa": "mag",
+    "krok": {
+     "Intelligence": 1,
+     "bron": 1
+    },
+    "nazwa": "Berło Słońca",
+    "poziom": 22,
+    "slot": "Weapon",
+    "waga": 3.0
+   }
+  ],
+  "B": [
+   {
+    "baza": {
+     "Intelligence": 1,
+     "bron": 5
+    },
+    "cena": 55,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "bron": 1
+     },
+     "cena": 50,
+     "krok": {
+      "Intelligence": 1,
+      "bron": 1
+     }
+    },
+    "klasa": "mag",
+    "krok": {
+     "Intelligence": 1,
+     "bron": 1
+    },
+    "nazwa": "Różdżka z Patyka",
+    "poziom": 1,
+    "waga": 1.46
+   },
+   {
+    "baza": {
+     "Intelligence": 2,
+     "bron": 9
+    },
+    "cena": 195,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "Intelligence": 1,
+      "bron": 1
+     },
+     "cena": 175,
+     "krok": {
+      "Intelligence": 1,
+      "bron": 1
+     }
+    },
+    "klasa": "mag",
+    "krok": {
+     "Intelligence": 1,
+     "bron": 1
+    },
+    "nazwa": "Kostur z Miotły",
+    "poziom": 3,
+    "waga": 1.75
+   },
+   {
+    "baza": {
+     "Intelligence": 3,
+     "bron": 13
+    },
+    "cena": 335,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "Intelligence": 1,
+      "bron": 2
+     },
+     "cena": 325,
+     "krok": {
+      "Intelligence": 1,
+      "bron": 1
+     }
+    },
+    "klasa": "mag",
+    "krok": {
+     "Intelligence": 1,
+     "bron": 1
+    },
+    "nazwa": "Wałek Czarodziejski",
+    "poziom": 5,
+    "waga": 2.04
+   },
+   {
+    "baza": {
+     "Intelligence": 4,
+     "bron": 16
+    },
+    "cena": 475,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "Intelligence": 2,
+      "bron": 2
+     },
+     "cena": 500,
+     "krok": {
+      "Intelligence": 1,
+      "bron": 1
+     }
+    },
+    "klasa": "mag",
+    "krok": {
+     "Intelligence": 1,
+     "bron": 1
+    },
+    "nazwa": "Różdżka ze Świeczki",
+    "poziom": 7,
+    "waga": 2.33
+   },
+   {
+    "baza": {
+     "Intelligence": 6,
+     "bron": 22
+    },
+    "cena": 685,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "Intelligence": 3,
+      "bron": 3
+     },
+     "cena": 725,
+     "krok": {
+      "Intelligence": 1,
+      "bron": 1
+     }
+    },
+    "klasa": "mag",
+    "krok": {
+     "Intelligence": 1,
+     "bron": 1
+    },
+    "nazwa": "Kostur Ucznia",
+    "poziom": 10,
+    "waga": 2.77
+   },
+   {
+    "baza": {
+     "Luck": 1,
+     "bron": 5
+    },
+    "cena": 55,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "bron": 1
+     },
+     "cena": 35,
+     "krok": {
+      "bron": 1
+     }
+    },
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Proca z Gałęzi",
+    "poziom": 1,
+    "waga": 0.83
+   },
+   {
+    "baza": {
+     "Luck": 2,
+     "bron": 9
+    },
+    "cena": 195,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "Luck": 1,
+      "bron": 1
+     },
+     "cena": 125,
+     "krok": {
+      "bron": 1
+     }
+    },
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Łuk z Wieszaka",
+    "poziom": 3,
+    "waga": 1.0
+   },
+   {
+    "baza": {
+     "Luck": 3,
+     "bron": 13
+    },
+    "cena": 335,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "Luck": 1,
+      "bron": 2
+     },
+     "cena": 225,
+     "krok": {
+      "bron": 1
+     }
+    },
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Nóż do Masła",
+    "poziom": 5,
+    "waga": 1.17
+   },
+   {
+    "baza": {
+     "Luck": 4,
+     "bron": 16
+    },
+    "cena": 475,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "Luck": 2,
+      "bron": 2
+     },
+     "cena": 350,
+     "krok": {
+      "bron": 1
+     }
+    },
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Sztylet z Szyszki",
+    "poziom": 7,
+    "waga": 1.33
+   },
+   {
+    "baza": {
+     "Luck": 6,
+     "bron": 22
+    },
+    "cena": 685,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "Luck": 2,
+      "bron": 3
+     },
+     "cena": 550,
+     "krok": {
+      "bron": 1
+     }
+    },
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Łuk Tropiciela",
+    "poziom": 10,
+    "waga": 1.58
+   },
+   {
+    "baza": {
+     "Strength": 1,
+     "bron": 5
+    },
+    "cena": 55,
+    "co": "bron",
+    "dzis": null,
+    "klasa": "wojownik",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Miecz ze Sztachety (nowy)",
+    "poziom": 1,
+    "waga": 0.83
+   },
+   {
+    "baza": {
+     "Strength": 2,
+     "bron": 9
+    },
+    "cena": 195,
+    "co": "bron",
+    "dzis": null,
+    "klasa": "wojownik",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Tasak Rzeźnika Bolka (nowy)",
+    "poziom": 3,
+    "waga": 1.0
+   },
+   {
+    "baza": {
+     "Strength": 3,
+     "bron": 13
+    },
+    "cena": 335,
+    "co": "bron",
+    "dzis": null,
+    "klasa": "wojownik",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Pogrzebacz z Kominka (nowy)",
+    "poziom": 5,
+    "waga": 1.17
+   },
+   {
+    "baza": {
+     "Strength": 4,
+     "bron": 16
+    },
+    "cena": 475,
+    "co": "bron",
+    "dzis": {
+     "baza": {
+      "bron": 2
+     },
+     "cena": 350,
+     "krok": {
+      "bron": 1
+     }
+    },
+    "klasa": "wojownik",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Liściasty Miecz Gaju",
+    "poziom": 7,
+    "waga": 1.33
+   },
+   {
+    "baza": {
+     "Strength": 6,
+     "bron": 22
+    },
+    "cena": 685,
+    "co": "bron",
+    "dzis": null,
+    "klasa": "wojownik",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Miecz Giermka (nowy)",
+    "poziom": 10,
+    "waga": 1.58
+   },
+   {
+    "cena": 135,
+    "co": "zestaw",
+    "czesci": [
+     {
+      "baza": {
+       "Constitution": 2,
+       "Intelligence": 1
+      },
+      "cena": 30,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Szpiczasty Lejek",
+      "slot": "Helmet"
+     },
+     {
+      "baza": {
+       "Constitution": 2,
+       "Intelligence": 1,
+       "pancerz": 3
+      },
+      "cena": 35,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Szlafrok w Gwiazdki",
+      "slot": "Chest"
+     },
+     {
+      "baza": {
+       "Constitution": 1,
+       "Intelligence": 1
+      },
+      "cena": 25,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Rękawice do Zmywania",
+      "slot": "Gloves"
+     },
+     {
+      "baza": {
+       "Constitution": 1,
+       "Intelligence": 1
+      },
+      "cena": 20,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Sznur od Szlafroka",
+      "slot": "Belt"
+     },
+     {
+      "baza": {
+       "Constitution": 1,
+       "Intelligence": 1
+      },
+      "cena": 25,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Kapcie z Pomponem",
+      "slot": "Boots"
+     }
+    ],
+    "linia": "Mag",
+    "nr": 1,
+    "poziom": 1,
+    "premia": 0,
+    "waga": 0.83
+   },
+   {
+    "cena": 365,
+    "co": "zestaw",
+    "czesci": [
+     {
+      "baza": {
+       "Constitution": 2,
+       "Intelligence": 2
+      },
+      "cena": 80,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Kapelusz z Gazety",
+      "slot": "Helmet"
+     },
+     {
+      "baza": {
+       "Constitution": 3,
+       "Intelligence": 2,
+       "pancerz": 5
+      },
+      "cena": 95,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Peleryna z Obrusa",
+      "slot": "Chest"
+     },
+     {
+      "baza": {
+       "Constitution": 2,
+       "Intelligence": 2
+      },
+      "cena": 65,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Mitenki w Gwiazdki",
+      "slot": "Gloves"
+     },
+     {
+      "baza": {
+       "Constitution": 2,
+       "Intelligence": 1
+      },
+      "cena": 60,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Szarfa w Gwiazdki",
+      "slot": "Belt"
+     },
+     {
+      "baza": {
+       "Constitution": 2,
+       "Intelligence": 2
+      },
+      "cena": 65,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Sandały Pielgrzyma",
+      "slot": "Boots"
+     }
+    ],
+    "linia": "Mag",
+    "nr": 2,
+    "poziom": 3,
+    "premia": 0,
+    "waga": 1.0
+   },
+   {
+    "cena": 600,
+    "co": "zestaw",
+    "czesci": [
+     {
+      "baza": {
+       "Constitution": 3,
+       "Intelligence": 3
+      },
+      "cena": 130,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Szlafmyca Mędrca",
+      "slot": "Helmet"
+     },
+     {
+      "baza": {
+       "Constitution": 4,
+       "Intelligence": 3,
+       "pancerz": 7
+      },
+      "cena": 155,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Szata z Zasłony",
+      "slot": "Chest"
+     },
+     {
+      "baza": {
+       "Constitution": 3,
+       "Intelligence": 2
+      },
+      "cena": 110,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Rękawiczki Kuglarza",
+      "slot": "Gloves"
+     },
+     {
+      "baza": {
+       "Constitution": 2,
+       "Intelligence": 2
+      },
+      "cena": 95,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Pas z Fiolkami",
+      "slot": "Belt"
+     },
+     {
+      "baza": {
+       "Constitution": 3,
+       "Intelligence": 2
+      },
+      "cena": 110,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Pantofle z Zawijasem",
+      "slot": "Boots"
+     }
+    ],
+    "linia": "Mag",
+    "nr": 3,
+    "poziom": 5,
+    "premia": 0,
+    "waga": 1.17
+   },
+   {
+    "cena": 835,
+    "co": "zestaw",
+    "czesci": [
+     {
+      "baza": {
+       "Constitution": 4,
+       "Intelligence": 4
+      },
+      "cena": 185,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Turban z Ręcznika",
+      "slot": "Helmet"
+     },
+     {
+      "baza": {
+       "Constitution": 5,
+       "Intelligence": 4,
+       "pancerz": 9
+      },
+      "cena": 215,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Kamizelka Alchemika",
+      "slot": "Chest"
+     },
+     {
+      "baza": {
+       "Constitution": 3,
+       "Intelligence": 3
+      },
+      "cena": 150,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Rękawice Alchemika",
+      "slot": "Gloves"
+     },
+     {
+      "baza": {
+       "Constitution": 3,
+       "Intelligence": 3
+      },
+      "cena": 135,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Pas Alchemika",
+      "slot": "Belt"
+     },
+     {
+      "baza": {
+       "Constitution": 3,
+       "Intelligence": 3
+      },
+      "cena": 150,
+      "krok": {
+       "Constitution": 1
+      },
+      "nazwa": "Filcowe Buty",
+      "slot": "Boots"
+     }
+    ],
+    "linia": "Mag",
+    "nr": 4,
+    "poziom": 7,
+    "premia": 0,
+    "waga": 1.33
+   },
+   {
+    "cena": 135,
+    "co": "zestaw",
+    "czesci": [
+     {
+      "baza": {
+       "Dexterity": 1,
+       "Strength": 2
+      },
+      "cena": 30,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Kaptur z Worka po Ziemniakach",
+      "slot": "Helmet"
+     },
+     {
+      "baza": {
+       "Dexterity": 1,
+       "Strength": 2,
+       "pancerz": 3
+      },
+      "cena": 35,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Kurtka z Kory",
+      "slot": "Chest"
+     },
+     {
+      "baza": {
+       "Dexterity": 1,
+       "Strength": 1
+      },
+      "cena": 25,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Rękawiczki bez Palców",
+      "slot": "Gloves"
+     },
+     {
+      "baza": {
+       "Dexterity": 1,
+       "Strength": 1
+      },
+      "cena": 20,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Pasek z Pnącza",
+      "slot": "Belt"
+     },
+     {
+      "baza": {
+       "Dexterity": 1,
+       "Strength": 1
+      },
+      "cena": 25,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Trampki Wiewiórki",
+      "slot": "Boots"
+     }
+    ],
+    "linia": "Zwiadowca",
+    "nr": 1,
+    "poziom": 1,
+    "premia": 0,
+    "waga": 0.83
+   },
+   {
+    "cena": 365,
+    "co": "zestaw",
+    "czesci": [
+     {
+      "baza": {
+       "Dexterity": 2,
+       "Strength": 2
+      },
+      "cena": 80,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Czapka Grzybiarza",
+      "slot": "Helmet"
+     },
+     {
+      "baza": {
+       "Dexterity": 2,
+       "Strength": 3,
+       "pancerz": 5
+      },
+      "cena": 95,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Kamizelka z Kieszeniami",
+      "slot": "Chest"
+     },
+     {
+      "baza": {
+       "Dexterity": 2,
+       "Strength": 2
+      },
+      "cena": 65,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Rękawice Zbieracza Jagód",
+      "slot": "Gloves"
+     },
+     {
+      "baza": {
+       "Dexterity": 1,
+       "Strength": 2
+      },
+      "cena": 60,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Pas Zbieracza z Woreczkami",
+      "slot": "Belt"
+     },
+     {
+      "baza": {
+       "Dexterity": 2,
+       "Strength": 2
+      },
+      "cena": 65,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Łapcie z Łyka",
+      "slot": "Boots"
+     }
+    ],
+    "linia": "Zwiadowca",
+    "nr": 2,
+    "poziom": 3,
+    "premia": 0,
+    "waga": 1.0
+   },
+   {
+    "cena": 600,
+    "co": "zestaw",
+    "czesci": [
+     {
+      "baza": {
+       "Dexterity": 3,
+       "Strength": 3
+      },
+      "cena": 130,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Opaska z Łopianu",
+      "slot": "Helmet"
+     },
+     {
+      "baza": {
+       "Dexterity": 3,
+       "Strength": 4,
+       "pancerz": 7
+      },
+      "cena": 155,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Kubrak Drwala",
+      "slot": "Chest"
+     },
+     {
+      "baza": {
+       "Dexterity": 2,
+       "Strength": 3
+      },
+      "cena": 110,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Opaski Łucznika",
+      "slot": "Gloves"
+     },
+     {
+      "baza": {
+       "Dexterity": 2,
+       "Strength": 2
+      },
+      "cena": 95,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Pas z Szyszkami",
+      "slot": "Belt"
+     },
+     {
+      "baza": {
+       "Dexterity": 2,
+       "Strength": 3
+      },
+      "cena": 110,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Mokasyny z Liści",
+      "slot": "Boots"
+     }
+    ],
+    "linia": "Zwiadowca",
+    "nr": 3,
+    "poziom": 5,
+    "premia": 0,
+    "waga": 1.17
+   },
+   {
+    "cena": 835,
+    "co": "zestaw",
+    "czesci": [
+     {
+      "baza": {
+       "Dexterity": 4,
+       "Strength": 4
+      },
+      "cena": 185,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Kaptur Kłusownika",
+      "slot": "Helmet"
+     },
+     {
+      "baza": {
+       "Dexterity": 4,
+       "Strength": 5,
+       "pancerz": 9
+      },
+      "cena": 215,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Płaszcz z Mchu",
+      "slot": "Chest"
+     },
+     {
+      "baza": {
+       "Dexterity": 3,
+       "Strength": 3
+      },
+      "cena": 150,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Rękawice z Pajęczyny",
+      "slot": "Gloves"
+     },
+     {
+      "baza": {
+       "Dexterity": 3,
+       "Strength": 3
+      },
+      "cena": 135,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Pas Kłusownika",
+      "slot": "Belt"
+     },
+     {
+      "baza": {
+       "Dexterity": 3,
+       "Strength": 3
+      },
+      "cena": 150,
+      "krok": {
+       "Strength": 1
+      },
+      "nazwa": "Buty Kłusownika",
+      "slot": "Boots"
+     }
+    ],
+    "linia": "Zwiadowca",
+    "nr": 4,
+    "poziom": 7,
+    "premia": 0,
+    "waga": 1.33
+   },
+   {
+    "baza": {
+     "Constitution": 3,
+     "tarcza": 0.02
+    },
+    "cena": 230,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 1,
+      "tarcza": 0.02
+     },
+     "cena": 200,
+     "krok": {
+      "tarcza": 0.01
+     }
+    },
+    "id": "rycerz_las_tarcza",
+    "klasa": "wojownik",
+    "krok": {
+     "tarcza": 0.01
+    },
+    "nazwa": "Dębowa Tarcza",
+    "poziom": 5,
+    "slot": "OffHand",
+    "waga": 1.17
+   },
+   {
+    "baza": {
+     "Constitution": 11,
+     "pancerz": 8
+    },
+    "cena": 520,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 4,
+      "pancerz": 4
+     },
+     "cena": 450,
+     "krok": {
+      "Constitution": 2
+     }
+    },
+    "id": "rycerz_bagno_helm",
+    "klasa": "wojownik",
+    "krok": {
+     "Constitution": 3
+    },
+    "nazwa": "Hełm Topielca",
+    "poziom": 13,
+    "slot": "Helmet",
+    "waga": 1.83
+   },
+   {
+    "baza": {
+     "Constitution": 11,
+     "pancerz": 16
+    },
+    "cena": 920,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "pancerz": 8
+     },
+     "cena": 800,
+     "krok": {
+      "pancerz": 4
+     }
+    },
+    "id": "rycerz_bagno_zbroja",
+    "klasa": "wojownik",
+    "krok": {
+     "Constitution": 1,
+     "pancerz": 8
+    },
+    "nazwa": "Łuskowa Zbroja Topieli",
+    "poziom": 14,
+    "slot": "Chest",
+    "waga": 1.92
+   },
+   {
+    "baza": {
+     "Constitution": 8
+    },
+    "cena": 290,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 4
+     },
+     "cena": 250,
+     "krok": {
+      "Constitution": 2
+     }
+    },
+    "id": "rycerz_bagno_pas",
+    "klasa": "wojownik",
+    "krok": {
+     "Constitution": 2
+    },
+    "nazwa": "Pas z Kłami",
+    "poziom": 10,
+    "slot": "Belt",
+    "waga": 1.58
+   },
+   {
+    "baza": {
+     "Strength": 9
+    },
+    "cena": 290,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Strength": 6
+     },
+     "cena": 250,
+     "krok": {
+      "Strength": 2
+     }
+    },
+    "id": "rycerz_bagno_rekawice",
+    "klasa": "wojownik",
+    "krok": {
+     "Strength": 2
+    },
+    "nazwa": "Kolczaste Rękawice Topieli",
+    "poziom": 11,
+    "slot": "Gloves",
+    "waga": 1.67
+   },
+   {
+    "baza": {
+     "Dexterity": 10
+    },
+    "cena": 290,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Dexterity": 6
+     },
+     "cena": 250,
+     "krok": {
+      "Dexterity": 2
+     }
+    },
+    "id": "rycerz_bagno_buty",
+    "klasa": "wojownik",
+    "krok": {
+     "Dexterity": 2
+    },
+    "nazwa": "Łuskowe Buty z Kolcem",
+    "poziom": 12,
+    "slot": "Boots",
+    "waga": 1.75
+   },
+   {
+    "baza": {
+     "bron": 31
+    },
+    "cena": 975,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "bron": 4
+     },
+     "cena": 850,
+     "krok": {
+      "bron": 2
+     }
+    },
+    "id": "rycerz_bagno_miecz",
+    "klasa": "wojownik",
+    "krok": {
+     "bron": 2
+    },
+    "nazwa": "Kościany Tasak Topieli",
+    "poziom": 15,
+    "slot": "Weapon",
+    "waga": 2.0
+   },
+   {
+    "baza": {
+     "Constitution": 7,
+     "tarcza": 0.04
+    },
+    "cena": 520,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 2,
+      "tarcza": 0.04
+     },
+     "cena": 450,
+     "krok": {
+      "tarcza": 0.01
+     }
+    },
+    "id": "rycerz_bagno_tarcza",
+    "klasa": "wojownik",
+    "krok": {
+     "tarcza": 0.01
+    },
+    "nazwa": "Tarcza ze Skorupy",
+    "poziom": 13,
+    "slot": "OffHand",
+    "waga": 1.83
+   },
+   {
+    "baza": {
+     "Constitution": 15,
+     "pancerz": 12
+    },
+    "cena": 860,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 6,
+      "pancerz": 6
+     },
+     "cena": 750,
+     "krok": {
+      "Constitution": 3
+     }
+    },
+    "id": "rycerz_dzungla_helm",
+    "klasa": "wojownik",
+    "krok": {
+     "Constitution": 5
+    },
+    "nazwa": "Hełm Słońca z Pióropuszem",
+    "poziom": 20,
+    "slot": "Helmet",
+    "waga": 2.42
+   },
+   {
+    "baza": {
+     "Constitution": 16,
+     "pancerz": 24
+    },
+    "cena": 1440,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "pancerz": 12
+     },
+     "cena": 1250,
+     "krok": {
+      "pancerz": 5
+     }
+    },
+    "id": "rycerz_dzungla_zbroja",
+    "klasa": "wojownik",
+    "krok": {
+     "Constitution": 2,
+     "pancerz": 10
+    },
+    "nazwa": "Złota Zbroja Słońca",
+    "poziom": 21,
+    "slot": "Chest",
+    "waga": 2.5
+   },
+   {
+    "baza": {
+     "Constitution": 12
+    },
+    "cena": 460,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 6
+     },
+     "cena": 400,
+     "krok": {
+      "Constitution": 3
+     }
+    },
+    "id": "rycerz_dzungla_pas",
+    "klasa": "wojownik",
+    "krok": {
+     "Constitution": 4
+    },
+    "nazwa": "Pas z Jadeitowym Dyskiem",
+    "poziom": 17,
+    "slot": "Belt",
+    "waga": 2.17
+   },
+   {
+    "baza": {
+     "Strength": 14
+    },
+    "cena": 460,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Strength": 9
+     },
+     "cena": 400,
+     "krok": {
+      "Strength": 3
+     }
+    },
+    "id": "rycerz_dzungla_rekawice",
+    "klasa": "wojownik",
+    "krok": {
+     "Strength": 3
+    },
+    "nazwa": "Rękawice z Jadeitem",
+    "poziom": 18,
+    "slot": "Gloves",
+    "waga": 2.25
+   },
+   {
+    "baza": {
+     "Dexterity": 15
+    },
+    "cena": 460,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Dexterity": 9
+     },
+     "cena": 400,
+     "krok": {
+      "Dexterity": 3
+     }
+    },
+    "id": "rycerz_dzungla_buty",
+    "klasa": "wojownik",
+    "krok": {
+     "Dexterity": 3
+    },
+    "nazwa": "Złote Buty z Jadeitem",
+    "poziom": 19,
+    "slot": "Boots",
+    "waga": 2.33
+   },
+   {
+    "baza": {
+     "bron": 43
+    },
+    "cena": 1440,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "bron": 6
+     },
+     "cena": 1250,
+     "krok": {
+      "bron": 3
+     }
+    },
+    "id": "rycerz_dzungla_miecz",
+    "klasa": "wojownik",
+    "krok": {
+     "bron": 2
+    },
+    "nazwa": "Zębaty Miecz Słońca",
+    "poziom": 22,
+    "slot": "Weapon",
+    "waga": 2.58
+   },
+   {
+    "baza": {
+     "Constitution": 11,
+     "tarcza": 0.06
+    },
+    "cena": 860,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 3,
+      "tarcza": 0.06
+     },
+     "cena": 750,
+     "krok": {
+      "tarcza": 0.01
+     }
+    },
+    "id": "rycerz_dzungla_tarcza",
+    "klasa": "wojownik",
+    "krok": {
+     "tarcza": 0.01
+    },
+    "nazwa": "Tarcza Słońca",
+    "poziom": 20,
+    "slot": "OffHand",
+    "waga": 2.42
+   },
+   {
+    "baza": {
+     "Luck": 3,
+     "bron": 3
+    },
+    "cena": 230,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Luck": 2,
+      "bron": 2
+     },
+     "cena": 200,
+     "krok": {
+      "bron": 1
+     }
+    },
+    "id": "zwiadowca_las_luk",
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 1
+    },
+    "nazwa": "Łuk Gaju z Kołczanem",
+    "poziom": 5,
+    "slot": "OffHand",
+    "waga": 1.17
+   },
+   {
+    "baza": {
+     "Dexterity": 11,
+     "pancerz": 8
+    },
+    "cena": 520,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Dexterity": 6,
+      "pancerz": 4
+     },
+     "cena": 450,
+     "krok": {
+      "Luck": 2
+     }
+    },
+    "id": "zwiadowca_bagno_kaptur",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Luck": 2
+    },
+    "nazwa": "Kaptur z Wężowej Łuski",
+    "poziom": 13,
+    "slot": "Helmet",
+    "waga": 1.83
+   },
+   {
+    "baza": {
+     "Constitution": 11,
+     "pancerz": 16
+    },
+    "cena": 920,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "pancerz": 8
+     },
+     "cena": 800,
+     "krok": {
+      "pancerz": 4
+     }
+    },
+    "id": "zwiadowca_bagno_kurtka",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Constitution": 1,
+     "pancerz": 8
+    },
+    "nazwa": "Łuskowy Kirys Topieli",
+    "poziom": 14,
+    "slot": "Chest",
+    "waga": 1.92
+   },
+   {
+    "baza": {
+     "Constitution": 8
+    },
+    "cena": 290,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 4
+     },
+     "cena": 250,
+     "krok": {
+      "Constitution": 2
+     }
+    },
+    "id": "zwiadowca_bagno_pas",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Constitution": 2
+    },
+    "nazwa": "Pas z Mosiężną Klamrą",
+    "poziom": 10,
+    "slot": "Belt",
+    "waga": 1.58
+   },
+   {
+    "baza": {
+     "Strength": 9
+    },
+    "cena": 290,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Strength": 6
+     },
+     "cena": 250,
+     "krok": {
+      "Strength": 2
+     }
+    },
+    "id": "zwiadowca_bagno_rekawice",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Strength": 2
+    },
+    "nazwa": "Rękawice z Kolcami",
+    "poziom": 11,
+    "slot": "Gloves",
+    "waga": 1.67
+   },
+   {
+    "baza": {
+     "Dexterity": 10
+    },
+    "cena": 290,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Dexterity": 6
+     },
+     "cena": 250,
+     "krok": {
+      "Dexterity": 2
+     }
+    },
+    "id": "zwiadowca_bagno_buty",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Dexterity": 2
+    },
+    "nazwa": "Buty Brodzące",
+    "poziom": 12,
+    "slot": "Boots",
+    "waga": 1.75
+   },
+   {
+    "baza": {
+     "Luck": 6,
+     "bron": 6
+    },
+    "cena": 520,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Luck": 4,
+      "bron": 4
+     },
+     "cena": 450,
+     "krok": {
+      "bron": 2
+     }
+    },
+    "id": "zwiadowca_bagno_luk",
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 2
+    },
+    "nazwa": "Kościany Łuk z Kołczanem",
+    "poziom": 13,
+    "slot": "OffHand",
+    "waga": 1.83
+   },
+   {
+    "baza": {
+     "bron": 31
+    },
+    "cena": 975,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "bron": 4
+     },
+     "cena": 850,
+     "krok": {
+      "bron": 2
+     }
+    },
+    "id": "zwiadowca_bagno_sztylet",
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 2
+    },
+    "nazwa": "Kieł Topielca",
+    "poziom": 15,
+    "slot": "Weapon",
+    "waga": 2.0
+   },
+   {
+    "baza": {
+     "Dexterity": 15,
+     "pancerz": 12
+    },
+    "cena": 860,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Dexterity": 9,
+      "pancerz": 6
+     },
+     "cena": 750,
+     "krok": {
+      "Luck": 3
+     }
+    },
+    "id": "zwiadowca_dzungla_kaptur",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Luck": 3
+    },
+    "nazwa": "Pióropusz Jaguara",
+    "poziom": 20,
+    "slot": "Helmet",
+    "waga": 2.42
+   },
+   {
+    "baza": {
+     "Constitution": 16,
+     "pancerz": 24
+    },
+    "cena": 1440,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "pancerz": 12
+     },
+     "cena": 1250,
+     "krok": {
+      "pancerz": 5
+     }
+    },
+    "id": "zwiadowca_dzungla_kurtka",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Constitution": 2,
+     "pancerz": 10
+    },
+    "nazwa": "Kirys ze Złotym Pektorałem",
+    "poziom": 21,
+    "slot": "Chest",
+    "waga": 2.5
+   },
+   {
+    "baza": {
+     "Constitution": 12
+    },
+    "cena": 460,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 6
+     },
+     "cena": 400,
+     "krok": {
+      "Constitution": 3
+     }
+    },
+    "id": "zwiadowca_dzungla_pas",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Constitution": 4
+    },
+    "nazwa": "Pas Jaguara",
+    "poziom": 17,
+    "slot": "Belt",
+    "waga": 2.17
+   },
+   {
+    "baza": {
+     "Strength": 14
+    },
+    "cena": 460,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Strength": 9
+     },
+     "cena": 400,
+     "krok": {
+      "Strength": 3
+     }
+    },
+    "id": "zwiadowca_dzungla_rekawice",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Strength": 3
+    },
+    "nazwa": "Rękawice z Jadeitową Bransoletą",
+    "poziom": 18,
+    "slot": "Gloves",
+    "waga": 2.25
+   },
+   {
+    "baza": {
+     "Dexterity": 15
+    },
+    "cena": 460,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Dexterity": 9
+     },
+     "cena": 400,
+     "krok": {
+      "Dexterity": 3
+     }
+    },
+    "id": "zwiadowca_dzungla_buty",
+    "klasa": "zwiadowca",
+    "krok": {
+     "Dexterity": 3
+    },
+    "nazwa": "Złote Buty Jaguara",
+    "poziom": 19,
+    "slot": "Boots",
+    "waga": 2.33
+   },
+   {
+    "baza": {
+     "Luck": 9,
+     "bron": 9
+    },
+    "cena": 860,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Luck": 6,
+      "bron": 6
+     },
+     "cena": 750,
+     "krok": {
+      "bron": 3
+     }
+    },
+    "id": "zwiadowca_dzungla_luk",
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 3
+    },
+    "nazwa": "Łuk Słońca z Kołczanem",
+    "poziom": 20,
+    "slot": "OffHand",
+    "waga": 2.42
+   },
+   {
+    "baza": {
+     "bron": 43
+    },
+    "cena": 1440,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "bron": 6
+     },
+     "cena": 1250,
+     "krok": {
+      "bron": 3
+     }
+    },
+    "id": "zwiadowca_dzungla_sztylet",
+    "klasa": "zwiadowca",
+    "krok": {
+     "bron": 2
+    },
+    "nazwa": "Jadeitowy Sierp",
+    "poziom": 22,
+    "slot": "Weapon",
+    "waga": 2.58
+   },
+   {
+    "baza": {
+     "Constitution": 5,
+     "Intelligence": 8
+    },
+    "cena": 745,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 4,
+      "Intelligence": 6
+     },
+     "cena": 650,
+     "krok": {
+      "Constitution": 2,
+      "Intelligence": 2
+     }
+    },
+    "id": "kot_mag_bagno_kapelusz",
+    "klasa": "mag",
+    "krok": {
+     "Constitution": 2,
+     "Intelligence": 2
+    },
+    "nazwa": "Rogaty Czepiec Szamana",
+    "poziom": 13,
+    "slot": "Helmet",
+    "waga": 3.0
+   },
+   {
+    "baza": {
+     "Constitution": 10,
+     "pancerz": 20
+    },
+    "cena": 1150,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 4,
+      "pancerz": 10
+     },
+     "cena": 1000,
+     "krok": {
+      "Constitution": 2,
+      "pancerz": 4
+     }
+    },
+    "id": "kot_mag_bagno_szata",
+    "klasa": "mag",
+    "krok": {
+     "Constitution": 3,
+     "pancerz": 8
+    },
+    "nazwa": "Szata Szamana Topieli",
+    "poziom": 14,
+    "slot": "Chest",
+    "waga": 3.0
+   },
+   {
+    "baza": {
+     "Constitution": 4,
+     "Strength": 4
+    },
+    "cena": 630,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 4,
+      "Strength": 4
+     },
+     "cena": 550,
+     "krok": {
+      "Constitution": 2,
+      "Strength": 2
+     }
+    },
+    "id": "kot_mag_bagno_pas",
+    "klasa": "mag",
+    "krok": {
+     "Constitution": 2,
+     "Strength": 2
+    },
+    "nazwa": "Szarfa z Kłem",
+    "poziom": 10,
+    "slot": "Belt",
+    "waga": 2.77
+   },
+   {
+    "baza": {
+     "Intelligence": 8,
+     "bron": 31
+    },
+    "cena": 1265,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Intelligence": 4,
+      "bron": 4
+     },
+     "cena": 1100,
+     "krok": {
+      "Intelligence": 2,
+      "bron": 2
+     }
+    },
+    "id": "kot_mag_bagno_kostur",
+    "klasa": "mag",
+    "krok": {
+     "Intelligence": 1,
+     "bron": 2
+    },
+    "nazwa": "Kostur z Czaszką",
+    "poziom": 15,
+    "slot": "Weapon",
+    "waga": 3.0
+   },
+   {
+    "baza": {
+     "Constitution": 8,
+     "Intelligence": 12
+    },
+    "cena": 1210,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 6,
+      "Intelligence": 9
+     },
+     "cena": 1050,
+     "krok": {
+      "Constitution": 3,
+      "Intelligence": 3
+     }
+    },
+    "id": "kot_mag_dzungla_kapelusz",
+    "klasa": "mag",
+    "krok": {
+     "Constitution": 3,
+     "Intelligence": 3
+    },
+    "nazwa": "Tiara Słońca",
+    "poziom": 20,
+    "slot": "Helmet",
+    "waga": 3.0
+   },
+   {
+    "baza": {
+     "Constitution": 14,
+     "pancerz": 30
+    },
+    "cena": 1780,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 6,
+      "pancerz": 15
+     },
+     "cena": 1550,
+     "krok": {
+      "Constitution": 3,
+      "pancerz": 5
+     }
+    },
+    "id": "kot_mag_dzungla_szata",
+    "klasa": "mag",
+    "krok": {
+     "Constitution": 4,
+     "pancerz": 10
+    },
+    "nazwa": "Szata Kapłana Słońca",
+    "poziom": 21,
+    "slot": "Chest",
+    "waga": 3.0
+   },
+   {
+    "baza": {
+     "Constitution": 6,
+     "Strength": 6
+    },
+    "cena": 975,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Constitution": 6,
+      "Strength": 6
+     },
+     "cena": 850,
+     "krok": {
+      "Constitution": 3,
+      "Strength": 3
+     }
+    },
+    "id": "kot_mag_dzungla_pas",
+    "klasa": "mag",
+    "krok": {
+     "Constitution": 3,
+     "Strength": 3
+    },
+    "nazwa": "Szarfa z Jadeitem",
+    "poziom": 17,
+    "slot": "Belt",
+    "waga": 3.0
+   },
+   {
+    "baza": {
+     "Intelligence": 12,
+     "bron": 43
+    },
+    "cena": 2010,
+    "co": "wyzsze",
+    "dzis": {
+     "baza": {
+      "Intelligence": 6,
+      "bron": 6
+     },
+     "cena": 1750,
+     "krok": {
+      "Intelligence": 3,
+      "bron": 3
+     }
+    },
+    "id": "kot_mag_dzungla_kostur",
+    "klasa": "mag",
+    "krok": {
+     "Intelligence": 1,
+     "bron": 2
+    },
+    "nazwa": "Berło Słońca",
+    "poziom": 22,
+    "slot": "Weapon",
+    "waga": 3.0
+   }
+  ]
+ },
+ "wyniki": {
+  "A": {
+   "afk_duzo": {
+    "mag": {
+     "afk": 32.4,
+     "aktywne": 57.7,
+     "biomy": {
+      "bagno": 30.1,
+      "dzungla": 31.8,
+      "las": 27.8
+     },
+     "czas": 90.1,
+     "czas_p10": 88.0,
+     "czas_p90": 92.5,
+     "kupione": 16.5,
+     "kupione_las": 11.0,
+     "min_walk": 16.7,
+     "n": 40,
+     "nagrody_60": 51.0,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 5.0,
+      "poziom": 16.0,
+      "przedmiot": 14.5,
+      "zagroda": 11.0
+     },
+     "pierwszy_zakup": 1.3,
+     "poziom": 24.0,
+     "przerwa_60": 12.6,
+     "seria": 8.0,
+     "seria_p90": 12.0,
+     "stracone": 127.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 70,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 85,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 55,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 14.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 5927.5,
+      "przedmioty": 5352.5,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21609.0,
+     "zloto": 3226.5,
+     "zloto_max": 3960.0
+    },
+    "wojownik": {
+     "afk": 37.8,
+     "aktywne": 62.4,
+     "biomy": {
+      "bagno": 31.7,
+      "dzungla": 34.9,
+      "las": 27.9
+     },
+     "czas": 100.1,
+     "czas_p10": 92.0,
+     "czas_p90": 108.1,
+     "kupione": 22.5,
+     "kupione_las": 11.0,
+     "min_walk": 20.4,
+     "n": 40,
+     "nagrody_60": 52.0,
+     "nagrody_60_rodzaje": {
+      "lup": 3.0,
+      "pet": 5.0,
+      "poziom": 15.0,
+      "przedmiot": 17.0,
+      "zagroda": 10.0
+     },
+     "pierwszy_zakup": 1.3,
+     "poziom": 24.0,
+     "przerwa_60": 11.1,
+     "seria": 8.0,
+     "seria_p90": 12.0,
+     "stracone": 141.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 75,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 68,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 72,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 15.5,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 5890.0,
+      "przedmioty": 6952.5,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21928.0,
+     "zloto": 2052.5,
+     "zloto_max": 3843.5
+    },
+    "zwiadowca": {
+     "afk": 32.4,
+     "aktywne": 60.6,
+     "biomy": {
+      "bagno": 30.7,
+      "dzungla": 33.6,
+      "las": 27.8
+     },
+     "czas": 93.0,
+     "czas_p10": 89.1,
+     "czas_p90": 106.9,
+     "kupione": 20.0,
+     "kupione_las": 11.0,
+     "min_walk": 18.5,
+     "n": 40,
+     "nagrody_60": 52.0,
+     "nagrody_60_rodzaje": {
+      "lup": 3.0,
+      "pet": 5.0,
+      "poziom": 16.0,
+      "przedmiot": 16.0,
+      "zagroda": 11.0
+     },
+     "pierwszy_zakup": 1.4,
+     "poziom": 24.0,
+     "przerwa_60": 12.0,
+     "seria": 8.5,
+     "seria_p90": 10.1,
+     "stracone": 158.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 60,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 58,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 75,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 17.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6235.0,
+      "przedmioty": 6152.5,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 22233.0,
+     "zloto": 2774.0,
+     "zloto_max": 3854.5
+    }
+   },
+   "afk_przeskok": {
+    "mag": {
+     "afk": 21.8,
+     "aktywne": 22.9,
+     "biomy": {
+      "bagno": 8.3,
+      "dzungla": 18.5,
+      "las": 16.8
+     },
+     "czas": 44.7,
+     "czas_p10": 42.8,
+     "czas_p90": 48.3,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 4.0,
+     "n": 40,
+     "nagrody_60": 35.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 17.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 18.0,
+     "przerwa_60": 12.3,
+     "seria": 6.0,
+     "seria_p90": 8.2,
+     "stracone": 2669.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 0,
+       "utknelo": 42
+      },
+      "dzungla": {
+       "pierwszy": 0,
+       "utknelo": 52
+      },
+      "las": {
+       "pierwszy": 0,
+       "utknelo": 28
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 1000.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 6075.0,
+     "zloto": 2575.5,
+     "zloto_max": 2914.5
+    },
+    "wojownik": {
+     "afk": 21.8,
+     "aktywne": 24.3,
+     "biomy": {
+      "bagno": 8.8,
+      "dzungla": 20.4,
+      "las": 16.8
+     },
+     "czas": 46.1,
+     "czas_p10": 43.1,
+     "czas_p90": 52.2,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 4.9,
+     "n": 40,
+     "nagrody_60": 35.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 17.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 18.0,
+     "przerwa_60": 12.1,
+     "seria": 7.0,
+     "seria_p90": 10.0,
+     "stracone": 2643.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 0,
+       "utknelo": 45
+      },
+      "dzungla": {
+       "pierwszy": 0,
+       "utknelo": 52
+      },
+      "las": {
+       "pierwszy": 0,
+       "utknelo": 15
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 1000.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 5841.5,
+     "zloto": 2429.5,
+     "zloto_max": 2662.0
+    },
+    "zwiadowca": {
+     "afk": 21.8,
+     "aktywne": 22.5,
+     "biomy": {
+      "bagno": 8.3,
+      "dzungla": 19.0,
+      "las": 16.5
+     },
+     "czas": 44.2,
+     "czas_p10": 31.5,
+     "czas_p90": 47.9,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 4.9,
+     "n": 40,
+     "nagrody_60": 35.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 17.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 18.0,
+     "przerwa_60": 12.1,
+     "seria": 6.0,
+     "seria_p90": 12.0,
+     "stracone": 2487.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 2,
+       "utknelo": 38
+      },
+      "dzungla": {
+       "pierwszy": 0,
+       "utknelo": 42
+      },
+      "las": {
+       "pierwszy": 0,
+       "utknelo": 18
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 1000.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 5863.0,
+     "zloto": 2548.5,
+     "zloto_max": 2820.5
+    }
+   },
+   "niecierpliwy": {
+    "mag": {
+     "afk": 0.0,
+     "aktywne": 39.4,
+     "biomy": {
+      "bagno": 13.3,
+      "dzungla": 16.0,
+      "las": 9.5
+     },
+     "czas": 39.4,
+     "czas_p10": 37.4,
+     "czas_p90": 41.6,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.2,
+     "n": 40,
+     "nagrody_60": 41.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 23.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 3.1,
+     "seria": 11.0,
+     "seria_p90": 15.0,
+     "stracone": 7640.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 0,
+       "utknelo": 18
+      },
+      "dzungla": {
+       "pierwszy": 2,
+       "utknelo": 25
+      },
+      "las": {
+       "pierwszy": 18,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 17964.0,
+     "zloto": 10197.5,
+     "zloto_max": 10283.5
+    },
+    "wojownik": {
+     "afk": 0.0,
+     "aktywne": 40.9,
+     "biomy": {
+      "bagno": 14.0,
+      "dzungla": 16.5,
+      "las": 10.1
+     },
+     "czas": 40.9,
+     "czas_p10": 38.1,
+     "czas_p90": 43.2,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.7,
+     "n": 40,
+     "nagrody_60": 40.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 22.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 23.0,
+     "przerwa_60": 3.2,
+     "seria": 10.0,
+     "seria_p90": 15.1,
+     "stracone": 8090.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 8,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 8,
+       "utknelo": 10
+      },
+      "las": {
+       "pierwszy": 10,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 17016.5,
+     "zloto": 9263.5,
+     "zloto_max": 9263.5
+    },
+    "zwiadowca": {
+     "afk": 0.0,
+     "aktywne": 40.9,
+     "biomy": {
+      "bagno": 13.4,
+      "dzungla": 16.6,
+      "las": 10.0
+     },
+     "czas": 40.9,
+     "czas_p10": 38.4,
+     "czas_p90": 42.9,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.6,
+     "n": 40,
+     "nagrody_60": 40.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 22.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 23.0,
+     "przerwa_60": 3.2,
+     "seria": 11.0,
+     "seria_p90": 15.0,
+     "stracone": 8111.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 5,
+       "utknelo": 5
+      },
+      "dzungla": {
+       "pierwszy": 5,
+       "utknelo": 22
+      },
+      "las": {
+       "pierwszy": 10,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 17089.5,
+     "zloto": 8944.0,
+     "zloto_max": 9080.5
+    }
+   },
+   "typowy_sila": {
+    "mag": {
+     "afk": 17.4,
+     "aktywne": 56.3,
+     "biomy": {
+      "bagno": 23.5,
+      "dzungla": 25.7,
+      "las": 23.3
+     },
+     "czas": 73.7,
+     "czas_p10": 70.7,
+     "czas_p90": 76.9,
+     "kupione": 16.0,
+     "kupione_las": 11.0,
+     "min_walk": 16.9,
+     "n": 40,
+     "nagrody_60": 57.0,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 6.0,
+      "poziom": 19.0,
+      "przedmiot": 14.5,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": 1.4,
+     "poziom": 23.0,
+     "przerwa_60": 8.5,
+     "seria": 7.0,
+     "seria_p90": 10.1,
+     "stracone": 259.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 50,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 52,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 48,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 13.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 5395.0,
+      "przedmioty": 5390.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21153.0,
+     "zloto": 2707.0,
+     "zloto_max": 3986.0
+    },
+    "wojownik": {
+     "afk": 17.4,
+     "aktywne": 59.3,
+     "biomy": {
+      "bagno": 25.3,
+      "dzungla": 27.7,
+      "las": 22.6
+     },
+     "czas": 76.7,
+     "czas_p10": 73.2,
+     "czas_p90": 81.4,
+     "kupione": 21.0,
+     "kupione_las": 10.0,
+     "min_walk": 20.0,
+     "n": 40,
+     "nagrody_60": 61.5,
+     "nagrody_60_rodzaje": {
+      "lup": 4.0,
+      "pet": 6.0,
+      "poziom": 18.0,
+      "przedmiot": 18.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": 1.4,
+     "poziom": 23.0,
+     "przerwa_60": 6.5,
+     "seria": 7.0,
+     "seria_p90": 10.0,
+     "stracone": 217.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 60,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 65,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 72,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 14.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 4915.0,
+      "przedmioty": 6050.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21012.0,
+     "zloto": 2725.5,
+     "zloto_max": 3803.5
+    },
+    "zwiadowca": {
+     "afk": 17.4,
+     "aktywne": 58.1,
+     "biomy": {
+      "bagno": 23.4,
+      "dzungla": 27.8,
+      "las": 24.8
+     },
+     "czas": 75.5,
+     "czas_p10": 72.3,
+     "czas_p90": 79.2,
+     "kupione": 20.5,
+     "kupione_las": 11.0,
+     "min_walk": 18.2,
+     "n": 40,
+     "nagrody_60": 62.0,
+     "nagrody_60_rodzaje": {
+      "lup": 4.0,
+      "pet": 6.0,
+      "poziom": 19.0,
+      "przedmiot": 18.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": 1.5,
+     "poziom": 24.0,
+     "przerwa_60": 6.9,
+     "seria": 7.0,
+     "seria_p90": 11.0,
+     "stracone": 258.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 70,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 48,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 52,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 15.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 5312.5,
+      "przedmioty": 5655.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21387.0,
+     "zloto": 2922.0,
+     "zloto_max": 3914.5
+    }
+   },
+   "walki": {
+    "mag": {
+     "afk": 0.0,
+     "aktywne": 62.7,
+     "biomy": {
+      "bagno": 20.1,
+      "dzungla": 24.9,
+      "las": 16.9
+     },
+     "czas": 62.7,
+     "czas_p10": 59.2,
+     "czas_p90": 66.5,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 24.3,
+     "n": 40,
+     "nagrody_60": 40.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 23.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 25.0,
+     "przerwa_60": 4.4,
+     "seria": 9.0,
+     "seria_p90": 14.1,
+     "stracone": 6805.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 12,
+       "utknelo": 2
+      },
+      "dzungla": {
+       "pierwszy": 2,
+       "utknelo": 5
+      },
+      "las": {
+       "pierwszy": 20,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21798.0,
+     "zloto": 15388.5,
+     "zloto_max": 15388.5
+    },
+    "wojownik": {
+     "afk": 0.0,
+     "aktywne": 68.0,
+     "biomy": {
+      "bagno": 22.8,
+      "dzungla": 26.9,
+      "las": 17.9
+     },
+     "czas": 68.0,
+     "czas_p10": 63.1,
+     "czas_p90": 72.5,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 30.0,
+     "n": 40,
+     "nagrody_60": 37.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 22.0,
+      "przedmiot": 0.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 25.0,
+     "przerwa_60": 4.7,
+     "seria": 9.0,
+     "seria_p90": 11.1,
+     "stracone": 7031.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 2,
+       "utknelo": 5
+      },
+      "dzungla": {
+       "pierwszy": 8,
+       "utknelo": 10
+      },
+      "las": {
+       "pierwszy": 12,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20912.0,
+     "zloto": 13974.5,
+     "zloto_max": 14045.5
+    },
+    "zwiadowca": {
+     "afk": 0.0,
+     "aktywne": 67.2,
+     "biomy": {
+      "bagno": 22.7,
+      "dzungla": 26.7,
+      "las": 17.0
+     },
+     "czas": 67.2,
+     "czas_p10": 63.1,
+     "czas_p90": 72.5,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 29.0,
+     "n": 40,
+     "nagrody_60": 38.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 22.0,
+      "przedmiot": 0.0,
+      "zagroda": 14.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 25.0,
+     "przerwa_60": 4.7,
+     "seria": 9.5,
+     "seria_p90": 13.1,
+     "stracone": 6953.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 15,
+       "utknelo": 8
+      },
+      "dzungla": {
+       "pierwszy": 2,
+       "utknelo": 10
+      },
+      "las": {
+       "pierwszy": 30,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21398.0,
+     "zloto": 14273.5,
+     "zloto_max": 14273.5
+    }
+   },
+   "walki_afk": {
+    "mag": {
+     "afk": 17.4,
+     "aktywne": 56.4,
+     "biomy": {
+      "bagno": 24.4,
+      "dzungla": 28.5,
+      "las": 20.5
+     },
+     "czas": 73.8,
+     "czas_p10": 70.6,
+     "czas_p90": 77.8,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 22.2,
+     "n": 40,
+     "nagrody_60": 36.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 21.0,
+      "przedmiot": 0.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 25.0,
+     "przerwa_60": 8.9,
+     "seria": 9.0,
+     "seria_p90": 12.0,
+     "stracone": 3827.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 18,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 12,
+       "utknelo": 2
+      },
+      "las": {
+       "pierwszy": 22,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 22914.5,
+     "zloto": 19173.0,
+     "zloto_max": 19173.0
+    },
+    "wojownik": {
+     "afk": 17.4,
+     "aktywne": 61.7,
+     "biomy": {
+      "bagno": 27.9,
+      "dzungla": 29.1,
+      "las": 21.2
+     },
+     "czas": 79.1,
+     "czas_p10": 73.8,
+     "czas_p90": 83.3,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 27.4,
+     "n": 40,
+     "nagrody_60": 33.5,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 19.5,
+      "przedmiot": 0.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.7,
+     "seria": 9.0,
+     "seria_p90": 12.0,
+     "stracone": 4097.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 18,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 20,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 38,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21765.5,
+     "zloto": 17806.0,
+     "zloto_max": 17806.0
+    },
+    "zwiadowca": {
+     "afk": 17.4,
+     "aktywne": 58.3,
+     "biomy": {
+      "bagno": 26.0,
+      "dzungla": 27.6,
+      "las": 21.0
+     },
+     "czas": 75.7,
+     "czas_p10": 72.2,
+     "czas_p90": 79.4,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 24.9,
+     "n": 40,
+     "nagrody_60": 35.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 20.0,
+      "przedmiot": 0.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.4,
+     "seria": 9.0,
+     "seria_p90": 12.1,
+     "stracone": 3895.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 35,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 25,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 50,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21856.5,
+     "zloto": 17956.5,
+     "zloto_max": 17956.5
+    }
+   },
+   "wszystko": {
+    "mag": {
+     "afk": 17.6,
+     "aktywne": 60.8,
+     "biomy": {
+      "bagno": 27.0,
+      "dzungla": 29.0,
+      "las": 23.0
+     },
+     "czas": 78.5,
+     "czas_p10": 75.5,
+     "czas_p90": 82.9,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 19.4,
+     "n": 40,
+     "nagrody_60": 40.0,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 6.0,
+      "poziom": 18.5,
+      "przedmiot": 0.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.2,
+     "seria": 9.0,
+     "seria_p90": 11.0,
+     "stracone": 977.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 30,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 30,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 40,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 12.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6320.0,
+      "przedmioty": 0.0,
+      "trener": 300.0,
+      "zagroda": 1000.0
+     },
+     "zarobione": 22801.0,
+     "zloto": 6806.0,
+     "zloto_max": 6867.0
+    },
+    "wojownik": {
+     "afk": 17.6,
+     "aktywne": 66.7,
+     "biomy": {
+      "bagno": 29.0,
+      "dzungla": 30.1,
+      "las": 24.1
+     },
+     "czas": 84.2,
+     "czas_p10": 80.6,
+     "czas_p90": 88.9,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 23.6,
+     "n": 40,
+     "nagrody_60": 40.0,
+     "nagrody_60_rodzaje": {
+      "lup": 3.0,
+      "pet": 6.0,
+      "poziom": 17.0,
+      "przedmiot": 0.0,
+      "zagroda": 11.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.3,
+     "seria": 8.0,
+     "seria_p90": 12.0,
+     "stracone": 657.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 42,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 55,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 50,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 21.5,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6950.0,
+      "przedmioty": 0.0,
+      "trener": 300.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 22025.5,
+     "zloto": 7327.0,
+     "zloto_max": 7320.0
+    },
+    "zwiadowca": {
+     "afk": 17.6,
+     "aktywne": 65.3,
+     "biomy": {
+      "bagno": 27.2,
+      "dzungla": 31.0,
+      "las": 25.0
+     },
+     "czas": 82.9,
+     "czas_p10": 77.2,
+     "czas_p90": 88.1,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 23.1,
+     "n": 40,
+     "nagrody_60": 42.0,
+     "nagrody_60_rodzaje": {
+      "lup": 4.5,
+      "pet": 6.0,
+      "poziom": 18.0,
+      "przedmiot": 0.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 8.9,
+     "seria": 8.0,
+     "seria_p90": 12.0,
+     "stracone": 1073.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 42,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 35,
+       "utknelo": 2
+      },
+      "las": {
+       "pierwszy": 42,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 21.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6300.0,
+      "przedmioty": 0.0,
+      "trener": 300.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 22611.0,
+     "zloto": 6737.0,
+     "zloto_max": 6729.5
+    }
+   },
+   "ze_sklepem": {
+    "mag": {
+     "afk": 17.4,
+     "aktywne": 60.1,
+     "biomy": {
+      "bagno": 25.4,
+      "dzungla": 28.3,
+      "las": 24.1
+     },
+     "bron_czas_proc": -4.2,
+     "bron_szansa_pp": 4.2,
+     "czas": 77.5,
+     "czas_p10": 74.0,
+     "czas_p90": 82.0,
+     "kupione": 16.0,
+     "kupione_las": 11.0,
+     "min_walk": 17.7,
+     "n": 40,
+     "nagrody_60": 55.0,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 6.0,
+      "poziom": 19.0,
+      "przedmiot": 14.5,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": 1.4,
+     "poziom": 24.0,
+     "przerwa_60": 8.0,
+     "seria": 8.0,
+     "seria_p90": 11.1,
+     "stracone": 266.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 65,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 60,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 45,
+       "utknelo": 0
+      }
+     },
+     "szansa_suma_pp": 43.3,
+     "ukonczylo": 100.0,
+     "ulepszen": 15.0,
+     "wizyt_z_zakupem": 363,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6357.5,
+      "przedmioty": 5655.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zakup_czas_proc": -0.2,
+     "zakup_odczuwalny": 33,
+     "zakup_szansa_pp": 1.7,
+     "zarobione": 22035.0,
+     "zloto": 2698.5,
+     "zloto_max": 3910.0
+    },
+    "wojownik": {
+     "afk": 17.4,
+     "aktywne": 62.2,
+     "biomy": {
+      "bagno": 26.6,
+      "dzungla": 28.9,
+      "las": 23.4
+     },
+     "bron_czas_proc": -6.3,
+     "bron_szansa_pp": 4.2,
+     "czas": 79.6,
+     "czas_p10": 76.3,
+     "czas_p90": 83.9,
+     "kupione": 22.0,
+     "kupione_las": 10.0,
+     "min_walk": 20.0,
+     "n": 40,
+     "nagrody_60": 60.0,
+     "nagrody_60_rodzaje": {
+      "lup": 4.0,
+      "pet": 6.0,
+      "poziom": 18.0,
+      "przedmiot": 19.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": 1.4,
+     "poziom": 24.0,
+     "przerwa_60": 6.4,
+     "seria": 8.0,
+     "seria_p90": 11.1,
+     "stracone": 185.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 82,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 72,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 60,
+       "utknelo": 0
+      }
+     },
+     "szansa_suma_pp": 56.7,
+     "ukonczylo": 100.0,
+     "ulepszen": 15.0,
+     "wizyt_z_zakupem": 465,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 5422.5,
+      "przedmioty": 6302.5,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zakup_czas_proc": -0.9,
+     "zakup_odczuwalny": 35,
+     "zakup_szansa_pp": 1.7,
+     "zarobione": 21756.0,
+     "zloto": 2935.0,
+     "zloto_max": 3837.0
+    },
+    "zwiadowca": {
+     "afk": 17.4,
+     "aktywne": 61.4,
+     "biomy": {
+      "bagno": 25.7,
+      "dzungla": 28.7,
+      "las": 23.1
+     },
+     "bron_czas_proc": -5.1,
+     "bron_szansa_pp": 5.0,
+     "czas": 78.8,
+     "czas_p10": 75.3,
+     "czas_p90": 82.4,
+     "kupione": 20.0,
+     "kupione_las": 11.0,
+     "min_walk": 19.1,
+     "n": 40,
+     "nagrody_60": 60.0,
+     "nagrody_60_rodzaje": {
+      "lup": 4.0,
+      "pet": 6.0,
+      "poziom": 19.0,
+      "przedmiot": 17.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": 1.4,
+     "poziom": 24.0,
+     "przerwa_60": 7.1,
+     "seria": 8.0,
+     "seria_p90": 12.0,
+     "stracone": 234.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 60,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 60,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 62,
+       "utknelo": 0
+      }
+     },
+     "szansa_suma_pp": 47.1,
+     "ukonczylo": 100.0,
+     "ulepszen": 17.0,
+     "wizyt_z_zakupem": 423,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6122.5,
+      "przedmioty": 5697.5,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zakup_czas_proc": -1.2,
+     "zakup_odczuwalny": 33,
+     "zakup_szansa_pp": 1.7,
+     "zarobione": 21929.0,
+     "zloto": 2680.5,
+     "zloto_max": 3886.5
+    }
+   }
+  },
+  "B": {
+   "afk_duzo": {
+    "mag": {
+     "afk": 32.4,
+     "aktywne": 58.6,
+     "biomy": {
+      "bagno": 30.6,
+      "dzungla": 32.2,
+      "las": 27.8
+     },
+     "czas": 91.0,
+     "czas_p10": 88.4,
+     "czas_p90": 106.2,
+     "kupione": 17.0,
+     "kupione_las": 11.0,
+     "min_walk": 16.7,
+     "n": 40,
+     "nagrody_60": 51.0,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 5.0,
+      "poziom": 16.0,
+      "przedmiot": 15.0,
+      "zagroda": 11.0
+     },
+     "pierwszy_zakup": 1.3,
+     "poziom": 24.0,
+     "przerwa_60": 11.8,
+     "seria": 9.0,
+     "seria_p90": 12.0,
+     "stracone": 236.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 52,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 60,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 55,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 13.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 5157.5,
+      "przedmioty": 6657.5,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21969.5,
+     "zloto": 2635.0,
+     "zloto_max": 3898.0
+    },
+    "wojownik": {
+     "afk": 32.4,
+     "aktywne": 59.8,
+     "biomy": {
+      "bagno": 31.2,
+      "dzungla": 33.1,
+      "las": 27.3
+     },
+     "czas": 92.2,
+     "czas_p10": 89.4,
+     "czas_p90": 107.5,
+     "kupione": 24.5,
+     "kupione_las": 10.5,
+     "min_walk": 19.0,
+     "n": 40,
+     "nagrody_60": 55.5,
+     "nagrody_60_rodzaje": {
+      "lup": 4.0,
+      "pet": 5.0,
+      "poziom": 16.0,
+      "przedmiot": 19.5,
+      "zagroda": 11.0
+     },
+     "pierwszy_zakup": 1.3,
+     "poziom": 24.0,
+     "przerwa_60": 10.8,
+     "seria": 8.0,
+     "seria_p90": 12.0,
+     "stracone": 111.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 75,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 72,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 75,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 12.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 3945.0,
+      "przedmioty": 7910.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21966.0,
+     "zloto": 2532.5,
+     "zloto_max": 4026.0
+    },
+    "zwiadowca": {
+     "afk": 32.4,
+     "aktywne": 59.0,
+     "biomy": {
+      "bagno": 30.1,
+      "dzungla": 32.5,
+      "las": 27.5
+     },
+     "czas": 91.4,
+     "czas_p10": 88.5,
+     "czas_p90": 105.1,
+     "kupione": 24.0,
+     "kupione_las": 11.0,
+     "min_walk": 17.6,
+     "n": 40,
+     "nagrody_60": 57.0,
+     "nagrody_60_rodzaje": {
+      "lup": 4.0,
+      "pet": 5.0,
+      "poziom": 16.0,
+      "przedmiot": 20.0,
+      "zagroda": 11.0
+     },
+     "pierwszy_zakup": 1.4,
+     "poziom": 24.0,
+     "przerwa_60": 10.7,
+     "seria": 8.5,
+     "seria_p90": 11.0,
+     "stracone": 170.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 55,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 65,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 75,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 14.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 4532.5,
+      "przedmioty": 7752.5,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 22034.5,
+     "zloto": 2832.5,
+     "zloto_max": 3852.0
+    }
+   },
+   "afk_przeskok": {
+    "mag": {
+     "afk": 21.8,
+     "aktywne": 25.9,
+     "biomy": {
+      "bagno": 10.8,
+      "dzungla": 18.5,
+      "las": 17.6
+     },
+     "czas": 47.7,
+     "czas_p10": 44.6,
+     "czas_p90": 52.6,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 4.3,
+     "n": 40,
+     "nagrody_60": 36.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 18.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 19.0,
+     "przerwa_60": 12.4,
+     "seria": 7.0,
+     "seria_p90": 10.2,
+     "stracone": 2993.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 0,
+       "utknelo": 72
+      },
+      "dzungla": {
+       "pierwszy": 0,
+       "utknelo": 55
+      },
+      "las": {
+       "pierwszy": 0,
+       "utknelo": 60
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 1000.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 6424.5,
+     "zloto": 2590.0,
+     "zloto_max": 2877.5
+    },
+    "wojownik": {
+     "afk": 21.8,
+     "aktywne": 28.0,
+     "biomy": {
+      "bagno": 10.8,
+      "dzungla": 20.2,
+      "las": 17.0
+     },
+     "czas": 49.7,
+     "czas_p10": 45.1,
+     "czas_p90": 56.7,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.4,
+     "n": 40,
+     "nagrody_60": 37.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 19.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 20.0,
+     "przerwa_60": 12.6,
+     "seria": 7.5,
+     "seria_p90": 11.0,
+     "stracone": 3649.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 2,
+       "utknelo": 55
+      },
+      "dzungla": {
+       "pierwszy": 0,
+       "utknelo": 75
+      },
+      "las": {
+       "pierwszy": 0,
+       "utknelo": 42
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 1000.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 7392.5,
+     "zloto": 2851.5,
+     "zloto_max": 3109.5
+    },
+    "zwiadowca": {
+     "afk": 21.8,
+     "aktywne": 26.1,
+     "biomy": {
+      "bagno": 8.8,
+      "dzungla": 20.0,
+      "las": 16.9
+     },
+     "czas": 47.8,
+     "czas_p10": 41.8,
+     "czas_p90": 51.1,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.1,
+     "n": 40,
+     "nagrody_60": 36.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 18.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 19.0,
+     "przerwa_60": 12.8,
+     "seria": 6.0,
+     "seria_p90": 10.0,
+     "stracone": 2785.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 0,
+       "utknelo": 65
+      },
+      "dzungla": {
+       "pierwszy": 2,
+       "utknelo": 52
+      },
+      "las": {
+       "pierwszy": 0,
+       "utknelo": 32
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 1000.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 6724.5,
+     "zloto": 2883.5,
+     "zloto_max": 3102.5
+    }
+   },
+   "niecierpliwy": {
+    "mag": {
+     "afk": 0.0,
+     "aktywne": 42.2,
+     "biomy": {
+      "bagno": 14.0,
+      "dzungla": 17.5,
+      "las": 10.2
+     },
+     "czas": 42.2,
+     "czas_p10": 38.9,
+     "czas_p90": 45.5,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.2,
+     "n": 40,
+     "nagrody_60": 41.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 23.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 3.3,
+     "seria": 11.0,
+     "seria_p90": 14.0,
+     "stracone": 9778.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 0,
+       "utknelo": 45
+      },
+      "dzungla": {
+       "pierwszy": 0,
+       "utknelo": 48
+      },
+      "las": {
+       "pierwszy": 5,
+       "utknelo": 5
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 16766.0,
+     "zloto": 7070.0,
+     "zloto_max": 7429.0
+    },
+    "wojownik": {
+     "afk": 0.0,
+     "aktywne": 44.2,
+     "biomy": {
+      "bagno": 15.0,
+      "dzungla": 18.4,
+      "las": 10.3
+     },
+     "czas": 44.2,
+     "czas_p10": 41.1,
+     "czas_p90": 48.0,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.8,
+     "n": 40,
+     "nagrody_60": 41.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 23.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 3.5,
+     "seria": 11.0,
+     "seria_p90": 14.1,
+     "stracone": 10625.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 0,
+       "utknelo": 35
+      },
+      "dzungla": {
+       "pierwszy": 2,
+       "utknelo": 50
+      },
+      "las": {
+       "pierwszy": 2,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 16253.0,
+     "zloto": 5965.5,
+     "zloto_max": 6560.0
+    },
+    "zwiadowca": {
+     "afk": 0.0,
+     "aktywne": 44.5,
+     "biomy": {
+      "bagno": 14.7,
+      "dzungla": 18.3,
+      "las": 10.6
+     },
+     "czas": 44.5,
+     "czas_p10": 40.9,
+     "czas_p90": 46.3,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.8,
+     "n": 40,
+     "nagrody_60": 41.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 23.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 3.4,
+     "seria": 11.0,
+     "seria_p90": 15.0,
+     "stracone": 10291.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 2,
+       "utknelo": 30
+      },
+      "dzungla": {
+       "pierwszy": 2,
+       "utknelo": 40
+      },
+      "las": {
+       "pierwszy": 5,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 16777.0,
+     "zloto": 6886.0,
+     "zloto_max": 7174.5
+    }
+   },
+   "typowy_sila": {
+    "mag": {
+     "afk": 17.4,
+     "aktywne": 55.2,
+     "biomy": {
+      "bagno": 22.8,
+      "dzungla": 26.1,
+      "las": 22.6
+     },
+     "czas": 72.6,
+     "czas_p10": 69.0,
+     "czas_p90": 76.8,
+     "kupione": 17.0,
+     "kupione_las": 10.0,
+     "min_walk": 15.8,
+     "n": 40,
+     "nagrody_60": 58.5,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 6.0,
+      "poziom": 20.0,
+      "przedmiot": 15.0,
+      "zagroda": 14.0
+     },
+     "pierwszy_zakup": 1.4,
+     "poziom": 24.0,
+     "przerwa_60": 7.2,
+     "seria": 7.0,
+     "seria_p90": 10.0,
+     "stracone": 258.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 55,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 45,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 62,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 12.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 5037.5,
+      "przedmioty": 6202.5,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21495.0,
+     "zloto": 2431.5,
+     "zloto_max": 3837.0
+    },
+    "wojownik": {
+     "afk": 17.4,
+     "aktywne": 56.8,
+     "biomy": {
+      "bagno": 23.4,
+      "dzungla": 27.3,
+      "las": 23.4
+     },
+     "czas": 74.2,
+     "czas_p10": 71.7,
+     "czas_p90": 78.2,
+     "kupione": 24.0,
+     "kupione_las": 11.0,
+     "min_walk": 18.1,
+     "n": 40,
+     "nagrody_60": 65.0,
+     "nagrody_60_rodzaje": {
+      "lup": 4.0,
+      "pet": 6.0,
+      "poziom": 19.0,
+      "przedmiot": 21.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": 1.4,
+     "poziom": 23.0,
+     "przerwa_60": 6.0,
+     "seria": 7.0,
+     "seria_p90": 9.0,
+     "stracone": 247.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 75,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 68,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 55,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 11.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 3515.0,
+      "przedmioty": 7255.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20770.5,
+     "zloto": 2767.5,
+     "zloto_max": 3603.5
+    },
+    "zwiadowca": {
+     "afk": 17.4,
+     "aktywne": 55.2,
+     "biomy": {
+      "bagno": 23.8,
+      "dzungla": 25.4,
+      "las": 22.9
+     },
+     "czas": 72.6,
+     "czas_p10": 70.6,
+     "czas_p90": 76.7,
+     "kupione": 24.0,
+     "kupione_las": 11.0,
+     "min_walk": 16.6,
+     "n": 40,
+     "nagrody_60": 67.0,
+     "nagrody_60_rodzaje": {
+      "lup": 4.0,
+      "pet": 6.0,
+      "poziom": 19.0,
+      "przedmiot": 21.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": 1.5,
+     "poziom": 23.5,
+     "przerwa_60": 5.9,
+     "seria": 7.5,
+     "seria_p90": 11.1,
+     "stracone": 297.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 35,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 55,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 60,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 12.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 3822.5,
+      "przedmioty": 7247.5,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20960.5,
+     "zloto": 2770.5,
+     "zloto_max": 3615.5
+    }
+   },
+   "walki": {
+    "mag": {
+     "afk": 0.0,
+     "aktywne": 66.4,
+     "biomy": {
+      "bagno": 22.0,
+      "dzungla": 25.7,
+      "las": 17.5
+     },
+     "czas": 66.4,
+     "czas_p10": 61.2,
+     "czas_p90": 70.5,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 25.8,
+     "n": 40,
+     "nagrody_60": 39.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 22.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 25.0,
+     "przerwa_60": 4.6,
+     "seria": 10.0,
+     "seria_p90": 15.1,
+     "stracone": 8680.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 0,
+       "utknelo": 25
+      },
+      "dzungla": {
+       "pierwszy": 5,
+       "utknelo": 18
+      },
+      "las": {
+       "pierwszy": 8,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20920.0,
+     "zloto": 12322.5,
+     "zloto_max": 12322.5
+    },
+    "wojownik": {
+     "afk": 0.0,
+     "aktywne": 73.3,
+     "biomy": {
+      "bagno": 24.9,
+      "dzungla": 28.2,
+      "las": 19.0
+     },
+     "czas": 73.3,
+     "czas_p10": 66.1,
+     "czas_p90": 77.9,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 31.5,
+     "n": 40,
+     "nagrody_60": 36.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 21.0,
+      "przedmiot": 0.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 25.0,
+     "przerwa_60": 5.1,
+     "seria": 9.0,
+     "seria_p90": 13.0,
+     "stracone": 8901.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 2,
+       "utknelo": 10
+      },
+      "dzungla": {
+       "pierwszy": 0,
+       "utknelo": 32
+      },
+      "las": {
+       "pierwszy": 12,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20417.0,
+     "zloto": 11703.5,
+     "zloto_max": 11794.0
+    },
+    "zwiadowca": {
+     "afk": 0.0,
+     "aktywne": 71.5,
+     "biomy": {
+      "bagno": 23.6,
+      "dzungla": 29.7,
+      "las": 17.6
+     },
+     "czas": 71.5,
+     "czas_p10": 65.1,
+     "czas_p90": 78.2,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 30.5,
+     "n": 40,
+     "nagrody_60": 36.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 21.0,
+      "przedmiot": 0.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 25.0,
+     "przerwa_60": 5.1,
+     "seria": 9.5,
+     "seria_p90": 13.0,
+     "stracone": 9271.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 15,
+       "utknelo": 12
+      },
+      "dzungla": {
+       "pierwszy": 2,
+       "utknelo": 22
+      },
+      "las": {
+       "pierwszy": 22,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20527.5,
+     "zloto": 11528.5,
+     "zloto_max": 11528.5
+    }
+   },
+   "walki_afk": {
+    "mag": {
+     "afk": 17.4,
+     "aktywne": 56.9,
+     "biomy": {
+      "bagno": 25.1,
+      "dzungla": 28.3,
+      "las": 21.9
+     },
+     "czas": 74.3,
+     "czas_p10": 71.1,
+     "czas_p90": 79.4,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 22.4,
+     "n": 40,
+     "nagrody_60": 35.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 20.0,
+      "przedmiot": 0.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 25.0,
+     "przerwa_60": 9.1,
+     "seria": 9.0,
+     "seria_p90": 13.0,
+     "stracone": 4965.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 15,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 15,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 8,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21611.5,
+     "zloto": 16945.0,
+     "zloto_max": 16945.0
+    },
+    "wojownik": {
+     "afk": 17.4,
+     "aktywne": 64.2,
+     "biomy": {
+      "bagno": 28.5,
+      "dzungla": 30.7,
+      "las": 23.1
+     },
+     "czas": 81.6,
+     "czas_p10": 77.3,
+     "czas_p90": 85.4,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 28.5,
+     "n": 40,
+     "nagrody_60": 33.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 19.0,
+      "przedmiot": 0.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 25.0,
+     "przerwa_60": 9.6,
+     "seria": 10.0,
+     "seria_p90": 12.1,
+     "stracone": 5674.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 5,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 18,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 20,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 22146.0,
+     "zloto": 16298.0,
+     "zloto_max": 16298.0
+    },
+    "zwiadowca": {
+     "afk": 17.4,
+     "aktywne": 61.5,
+     "biomy": {
+      "bagno": 26.9,
+      "dzungla": 29.1,
+      "las": 22.1
+     },
+     "czas": 78.9,
+     "czas_p10": 73.1,
+     "czas_p90": 84.2,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 25.5,
+     "n": 40,
+     "nagrody_60": 35.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 20.0,
+      "przedmiot": 0.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 25.0,
+     "przerwa_60": 9.6,
+     "seria": 9.5,
+     "seria_p90": 14.0,
+     "stracone": 5589.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 22,
+       "utknelo": 2
+      },
+      "dzungla": {
+       "pierwszy": 18,
+       "utknelo": 5
+      },
+      "las": {
+       "pierwszy": 35,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21716.5,
+     "zloto": 16067.5,
+     "zloto_max": 16067.5
+    }
+   },
+   "wszystko": {
+    "mag": {
+     "afk": 17.6,
+     "aktywne": 63.3,
+     "biomy": {
+      "bagno": 27.0,
+      "dzungla": 28.7,
+      "las": 24.3
+     },
+     "czas": 80.8,
+     "czas_p10": 77.6,
+     "czas_p90": 84.1,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 20.2,
+     "n": 40,
+     "nagrody_60": 40.5,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 6.0,
+      "poziom": 18.0,
+      "przedmiot": 0.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.2,
+     "seria": 8.0,
+     "seria_p90": 10.1,
+     "stracone": 1167.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 20,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 15,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 12,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 12.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6320.0,
+      "przedmioty": 0.0,
+      "trener": 300.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 22675.0,
+     "zloto": 6859.0,
+     "zloto_max": 6855.5
+    },
+    "wojownik": {
+     "afk": 17.4,
+     "aktywne": 69.6,
+     "biomy": {
+      "bagno": 29.0,
+      "dzungla": 31.5,
+      "las": 25.5
+     },
+     "czas": 87.0,
+     "czas_p10": 83.7,
+     "czas_p90": 90.5,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 24.9,
+     "n": 40,
+     "nagrody_60": 39.0,
+     "nagrody_60_rodzaje": {
+      "lup": 4.0,
+      "pet": 5.5,
+      "poziom": 17.0,
+      "przedmiot": 0.0,
+      "zagroda": 11.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.4,
+     "seria": 10.0,
+     "seria_p90": 14.0,
+     "stracone": 1236.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 32,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 35,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 30,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 21.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6950.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 22396.5,
+     "zloto": 6896.5,
+     "zloto_max": 6882.0
+    },
+    "zwiadowca": {
+     "afk": 17.6,
+     "aktywne": 69.1,
+     "biomy": {
+      "bagno": 28.8,
+      "dzungla": 30.7,
+      "las": 25.3
+     },
+     "czas": 86.6,
+     "czas_p10": 81.8,
+     "czas_p90": 90.0,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 24.2,
+     "n": 40,
+     "nagrody_60": 41.0,
+     "nagrody_60_rodzaje": {
+      "lup": 4.5,
+      "pet": 6.0,
+      "poziom": 17.0,
+      "przedmiot": 0.0,
+      "zagroda": 11.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.5,
+     "przerwa_60": 8.6,
+     "seria": 8.0,
+     "seria_p90": 11.0,
+     "stracone": 1644.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 30,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 18,
+       "utknelo": 5
+      },
+      "las": {
+       "pierwszy": 35,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 21.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6300.0,
+      "przedmioty": 0.0,
+      "trener": 300.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 22777.0,
+     "zloto": 7084.5,
+     "zloto_max": 7075.5
+    }
+   },
+   "ze_sklepem": {
+    "mag": {
+     "afk": 17.4,
+     "aktywne": 60.2,
+     "biomy": {
+      "bagno": 25.4,
+      "dzungla": 27.7,
+      "las": 23.9
+     },
+     "bron_czas_proc": -6.6,
+     "bron_szansa_pp": 5.0,
+     "czas": 77.6,
+     "czas_p10": 74.9,
+     "czas_p90": 80.6,
+     "kupione": 17.0,
+     "kupione_las": 10.0,
+     "min_walk": 17.1,
+     "n": 40,
+     "nagrody_60": 56.0,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 6.0,
+      "poziom": 19.0,
+      "przedmiot": 15.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": 1.4,
+     "poziom": 24.0,
+     "przerwa_60": 8.2,
+     "seria": 8.5,
+     "seria_p90": 13.0,
+     "stracone": 298.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 45,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 48,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 42,
+       "utknelo": 0
+      }
+     },
+     "szansa_suma_pp": 54.5,
+     "ukonczylo": 100.0,
+     "ulepszen": 12.0,
+     "wizyt_z_zakupem": 383,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 5100.0,
+      "przedmioty": 6475.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zakup_czas_proc": 0.0,
+     "zakup_odczuwalny": 39,
+     "zakup_szansa_pp": 1.7,
+     "zarobione": 22139.0,
+     "zloto": 2674.5,
+     "zloto_max": 3902.0
+    },
+    "wojownik": {
+     "afk": 17.4,
+     "aktywne": 60.8,
+     "biomy": {
+      "bagno": 26.3,
+      "dzungla": 28.1,
+      "las": 22.3
+     },
+     "bron_czas_proc": -10.0,
+     "bron_szansa_pp": 8.3,
+     "czas": 78.2,
+     "czas_p10": 75.6,
+     "czas_p90": 81.6,
+     "kupione": 25.0,
+     "kupione_las": 11.0,
+     "min_walk": 19.1,
+     "n": 40,
+     "nagrody_60": 64.0,
+     "nagrody_60_rodzaje": {
+      "lup": 4.0,
+      "pet": 6.0,
+      "poziom": 19.0,
+      "przedmiot": 22.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": 1.4,
+     "poziom": 24.0,
+     "przerwa_60": 6.7,
+     "seria": 9.0,
+     "seria_p90": 11.1,
+     "stracone": 154.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 70,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 72,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 75,
+       "utknelo": 0
+      }
+     },
+     "szansa_suma_pp": 71.7,
+     "ukonczylo": 100.0,
+     "ulepszen": 12.0,
+     "wizyt_z_zakupem": 477,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 4157.5,
+      "przedmioty": 7955.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zakup_czas_proc": -1.0,
+     "zakup_odczuwalny": 48,
+     "zakup_szansa_pp": 2.5,
+     "zarobione": 21796.5,
+     "zloto": 2615.0,
+     "zloto_max": 3759.0
+    },
+    "zwiadowca": {
+     "afk": 17.4,
+     "aktywne": 59.6,
+     "biomy": {
+      "bagno": 25.1,
+      "dzungla": 27.8,
+      "las": 22.9
+     },
+     "bron_czas_proc": -8.9,
+     "bron_szansa_pp": 7.1,
+     "czas": 77.0,
+     "czas_p10": 74.1,
+     "czas_p90": 81.4,
+     "kupione": 24.0,
+     "kupione_las": 11.0,
+     "min_walk": 17.5,
+     "n": 40,
+     "nagrody_60": 64.0,
+     "nagrody_60_rodzaje": {
+      "lup": 4.0,
+      "pet": 6.0,
+      "poziom": 19.0,
+      "przedmiot": 21.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": 1.4,
+     "poziom": 24.0,
+     "przerwa_60": 6.1,
+     "seria": 8.0,
+     "seria_p90": 11.0,
+     "stracone": 193.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 70,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 65,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 60,
+       "utknelo": 0
+      }
+     },
+     "szansa_suma_pp": 62.4,
+     "ukonczylo": 100.0,
+     "ulepszen": 13.5,
+     "wizyt_z_zakupem": 469,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 4605.0,
+      "przedmioty": 7397.5,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zakup_czas_proc": -1.0,
+     "zakup_odczuwalny": 37,
+     "zakup_szansa_pp": 1.7,
+     "zarobione": 21927.5,
+     "zloto": 3024.5,
+     "zloto_max": 3882.5
+    }
+   }
+  },
+  "stan": {
+   "afk_duzo": {
+    "mag": {
+     "afk": 32.4,
+     "aktywne": 59.2,
+     "biomy": {
+      "bagno": 30.8,
+      "dzungla": 32.3,
+      "las": 28.0
+     },
+     "czas": 91.6,
+     "czas_p10": 89.6,
+     "czas_p90": 94.3,
+     "kupione": 7.0,
+     "kupione_las": 4.0,
+     "min_walk": 17.6,
+     "n": 40,
+     "nagrody_60": 39.5,
+     "nagrody_60_rodzaje": {
+      "lup": 1.0,
+      "pet": 5.0,
+      "poziom": 16.0,
+      "przedmiot": 6.0,
+      "zagroda": 11.0
+     },
+     "pierwszy_zakup": 11.9,
+     "poziom": 24.0,
+     "przerwa_60": 13.2,
+     "seria": 18.0,
+     "seria_p90": 19.0,
+     "stracone": 133.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 78,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 95,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 80,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 14.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6937.5,
+      "przedmioty": 3650.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21670.0,
+     "zloto": 4052.0,
+     "zloto_max": 4503.5
+    },
+    "wojownik": {
+     "afk": 43.2,
+     "aktywne": 63.3,
+     "biomy": {
+      "bagno": 33.4,
+      "dzungla": 44.9,
+      "las": 27.5
+     },
+     "czas": 106.6,
+     "czas_p10": 93.3,
+     "czas_p90": 108.9,
+     "kupione": 13.0,
+     "kupione_las": 6.0,
+     "min_walk": 21.5,
+     "n": 40,
+     "nagrody_60": 41.0,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 4.0,
+      "poziom": 15.0,
+      "przedmiot": 10.0,
+      "zagroda": 9.0
+     },
+     "pierwszy_zakup": 12.4,
+     "poziom": 24.0,
+     "przerwa_60": 12.5,
+     "seria": 18.0,
+     "seria_p90": 19.0,
+     "stracone": 118.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 95,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 98,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 82,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 25.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 7425.0,
+      "przedmioty": 4275.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21673.5,
+     "zloto": 2198.5,
+     "zloto_max": 3502.0
+    },
+    "zwiadowca": {
+     "afk": 32.4,
+     "aktywne": 61.1,
+     "biomy": {
+      "bagno": 30.9,
+      "dzungla": 34.1,
+      "las": 27.9
+     },
+     "czas": 93.5,
+     "czas_p10": 90.6,
+     "czas_p90": 106.1,
+     "kupione": 14.5,
+     "kupione_las": 7.0,
+     "min_walk": 19.2,
+     "n": 40,
+     "nagrody_60": 48.0,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 5.0,
+      "poziom": 16.0,
+      "przedmiot": 13.0,
+      "zagroda": 11.0
+     },
+     "pierwszy_zakup": 11.9,
+     "poziom": 24.0,
+     "przerwa_60": 12.5,
+     "seria": 18.0,
+     "seria_p90": 19.0,
+     "stracone": 187.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 88,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 92,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 80,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 24.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 7050.0,
+      "przedmioty": 4130.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21671.5,
+     "zloto": 2480.5,
+     "zloto_max": 3989.0
+    }
+   },
+   "afk_przeskok": {
+    "mag": {
+     "afk": 21.8,
+     "aktywne": 25.4,
+     "biomy": {
+      "bagno": 11.2,
+      "dzungla": 16.0,
+      "las": 18.9
+     },
+     "czas": 47.2,
+     "czas_p10": 44.7,
+     "czas_p90": 49.9,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 4.6,
+     "n": 40,
+     "nagrody_60": 36.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 18.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 19.0,
+     "przerwa_60": 12.1,
+     "seria": 4.5,
+     "seria_p90": 9.0,
+     "stracone": 2765.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 0,
+       "utknelo": 82
+      },
+      "dzungla": {
+       "pierwszy": 12,
+       "utknelo": 45
+      },
+      "las": {
+       "pierwszy": 0,
+       "utknelo": 80
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 1000.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 7182.5,
+     "zloto": 3373.0,
+     "zloto_max": 3509.5
+    },
+    "wojownik": {
+     "afk": 21.8,
+     "aktywne": 26.7,
+     "biomy": {
+      "bagno": 10.9,
+      "dzungla": 18.6,
+      "las": 18.5
+     },
+     "czas": 48.5,
+     "czas_p10": 45.2,
+     "czas_p90": 52.2,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.7,
+     "n": 40,
+     "nagrody_60": 37.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 19.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 20.0,
+     "przerwa_60": 12.0,
+     "seria": 4.0,
+     "seria_p90": 8.1,
+     "stracone": 2904.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 0,
+       "utknelo": 88
+      },
+      "dzungla": {
+       "pierwszy": 12,
+       "utknelo": 65
+      },
+      "las": {
+       "pierwszy": 0,
+       "utknelo": 82
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 1000.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 7074.5,
+     "zloto": 3211.0,
+     "zloto_max": 3395.5
+    },
+    "zwiadowca": {
+     "afk": 21.8,
+     "aktywne": 24.6,
+     "biomy": {
+      "bagno": 7.7,
+      "dzungla": 19.3,
+      "las": 18.3
+     },
+     "czas": 46.4,
+     "czas_p10": 41.6,
+     "czas_p90": 48.9,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.3,
+     "n": 40,
+     "nagrody_60": 36.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 18.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 19.0,
+     "przerwa_60": 12.3,
+     "seria": 5.0,
+     "seria_p90": 8.0,
+     "stracone": 2723.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 12,
+       "utknelo": 52
+      },
+      "dzungla": {
+       "pierwszy": 0,
+       "utknelo": 45
+      },
+      "las": {
+       "pierwszy": 0,
+       "utknelo": 85
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 1000.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 7234.5,
+     "zloto": 3420.5,
+     "zloto_max": 3512.0
+    }
+   },
+   "niecierpliwy": {
+    "mag": {
+     "afk": 0.0,
+     "aktywne": 37.5,
+     "biomy": {
+      "bagno": 12.6,
+      "dzungla": 15.4,
+      "las": 9.9
+     },
+     "czas": 37.5,
+     "czas_p10": 35.1,
+     "czas_p90": 42.3,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.0,
+     "n": 40,
+     "nagrody_60": 40.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 22.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 23.0,
+     "przerwa_60": 3.0,
+     "seria": 20.0,
+     "seria_p90": 23.0,
+     "stracone": 7049.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 15,
+       "utknelo": 42
+      },
+      "dzungla": {
+       "pierwszy": 25,
+       "utknelo": 25
+      },
+      "las": {
+       "pierwszy": 10,
+       "utknelo": 12
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 17242.5,
+     "zloto": 10522.5,
+     "zloto_max": 10532.0
+    },
+    "wojownik": {
+     "afk": 0.0,
+     "aktywne": 40.9,
+     "biomy": {
+      "bagno": 14.6,
+      "dzungla": 16.1,
+      "las": 9.5
+     },
+     "czas": 40.9,
+     "czas_p10": 37.7,
+     "czas_p90": 44.3,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.7,
+     "n": 40,
+     "nagrody_60": 40.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 22.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 23.0,
+     "przerwa_60": 3.2,
+     "seria": 20.5,
+     "seria_p90": 24.0,
+     "stracone": 8572.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 15,
+       "utknelo": 40
+      },
+      "dzungla": {
+       "pierwszy": 8,
+       "utknelo": 25
+      },
+      "las": {
+       "pierwszy": 25,
+       "utknelo": 8
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 16778.5,
+     "zloto": 8240.5,
+     "zloto_max": 8401.0
+    },
+    "zwiadowca": {
+     "afk": 0.0,
+     "aktywne": 40.3,
+     "biomy": {
+      "bagno": 14.0,
+      "dzungla": 15.9,
+      "las": 10.1
+     },
+     "czas": 40.3,
+     "czas_p10": 36.8,
+     "czas_p90": 43.6,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.7,
+     "n": 40,
+     "nagrody_60": 40.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 22.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 23.0,
+     "przerwa_60": 3.1,
+     "seria": 22.0,
+     "seria_p90": 24.1,
+     "stracone": 8098.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 18,
+       "utknelo": 35
+      },
+      "dzungla": {
+       "pierwszy": 18,
+       "utknelo": 25
+      },
+      "las": {
+       "pierwszy": 18,
+       "utknelo": 8
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 17209.5,
+     "zloto": 9079.0,
+     "zloto_max": 9116.0
+    }
+   },
+   "typowy_sila": {
+    "mag": {
+     "afk": 17.4,
+     "aktywne": 56.9,
+     "biomy": {
+      "bagno": 25.4,
+      "dzungla": 26.1,
+      "las": 22.7
+     },
+     "czas": 74.3,
+     "czas_p10": 72.3,
+     "czas_p90": 77.5,
+     "kupione": 7.0,
+     "kupione_las": 3.0,
+     "min_walk": 17.3,
+     "n": 40,
+     "nagrody_60": 47.5,
+     "nagrody_60_rodzaje": {
+      "lup": 1.0,
+      "pet": 6.0,
+      "poziom": 19.0,
+      "przedmiot": 6.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": 7.2,
+     "poziom": 23.0,
+     "przerwa_60": 8.2,
+     "seria": 22.0,
+     "seria_p90": 31.0,
+     "stracone": 254.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 82,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 90,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 70,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 13.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6102.5,
+      "przedmioty": 3437.5,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20597.0,
+     "zloto": 3856.5,
+     "zloto_max": 4135.5
+    },
+    "wojownik": {
+     "afk": 17.4,
+     "aktywne": 62.6,
+     "biomy": {
+      "bagno": 27.9,
+      "dzungla": 27.9,
+      "las": 23.9
+     },
+     "czas": 80.0,
+     "czas_p10": 76.6,
+     "czas_p90": 83.2,
+     "kupione": 12.0,
+     "kupione_las": 5.0,
+     "min_walk": 21.5,
+     "n": 40,
+     "nagrody_60": 51.0,
+     "nagrody_60_rodzaje": {
+      "lup": 2.5,
+      "pet": 5.5,
+      "poziom": 18.0,
+      "przedmiot": 10.5,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": 7.8,
+     "poziom": 23.0,
+     "przerwa_60": 8.4,
+     "seria": 26.0,
+     "seria_p90": 33.0,
+     "stracone": 204.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 88,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 80,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 62,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 21.5,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 5750.0,
+      "przedmioty": 3825.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20831.5,
+     "zloto": 3969.0,
+     "zloto_max": 4028.0
+    },
+    "zwiadowca": {
+     "afk": 17.4,
+     "aktywne": 60.2,
+     "biomy": {
+      "bagno": 24.9,
+      "dzungla": 26.5,
+      "las": 25.1
+     },
+     "czas": 77.7,
+     "czas_p10": 73.0,
+     "czas_p90": 83.1,
+     "kupione": 14.0,
+     "kupione_las": 8.0,
+     "min_walk": 19.1,
+     "n": 40,
+     "nagrody_60": 54.0,
+     "nagrody_60_rodzaje": {
+      "lup": 3.0,
+      "pet": 6.0,
+      "poziom": 18.0,
+      "przedmiot": 13.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": 7.3,
+     "poziom": 23.0,
+     "przerwa_60": 7.7,
+     "seria": 22.0,
+     "seria_p90": 26.0,
+     "stracone": 313.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 65,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 72,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 48,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 21.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 5900.0,
+      "przedmioty": 3760.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20801.0,
+     "zloto": 3281.0,
+     "zloto_max": 3995.5
+    }
+   },
+   "walki": {
+    "mag": {
+     "afk": 0.0,
+     "aktywne": 61.4,
+     "biomy": {
+      "bagno": 21.4,
+      "dzungla": 23.9,
+      "las": 16.0
+     },
+     "czas": 61.4,
+     "czas_p10": 56.9,
+     "czas_p90": 65.6,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 24.2,
+     "n": 40,
+     "nagrody_60": 40.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 23.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 4.4,
+     "seria": 20.0,
+     "seria_p90": 23.2,
+     "stracone": 6287.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 20,
+       "utknelo": 12
+      },
+      "dzungla": {
+       "pierwszy": 28,
+       "utknelo": 10
+      },
+      "las": {
+       "pierwszy": 38,
+       "utknelo": 2
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21351.5,
+     "zloto": 15074.0,
+     "zloto_max": 15074.0
+    },
+    "wojownik": {
+     "afk": 0.0,
+     "aktywne": 67.0,
+     "biomy": {
+      "bagno": 25.0,
+      "dzungla": 24.7,
+      "las": 16.4
+     },
+     "czas": 67.0,
+     "czas_p10": 60.1,
+     "czas_p90": 74.9,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 30.3,
+     "n": 40,
+     "nagrody_60": 36.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 21.0,
+      "przedmiot": 0.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.5,
+     "przerwa_60": 5.0,
+     "seria": 19.0,
+     "seria_p90": 22.0,
+     "stracone": 6612.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 10,
+       "utknelo": 12
+      },
+      "dzungla": {
+       "pierwszy": 32,
+       "utknelo": 12
+      },
+      "las": {
+       "pierwszy": 35,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20459.5,
+     "zloto": 14034.5,
+     "zloto_max": 14034.5
+    },
+    "zwiadowca": {
+     "afk": 0.0,
+     "aktywne": 66.1,
+     "biomy": {
+      "bagno": 23.7,
+      "dzungla": 25.4,
+      "las": 17.1
+     },
+     "czas": 66.1,
+     "czas_p10": 61.2,
+     "czas_p90": 73.6,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 29.4,
+     "n": 40,
+     "nagrody_60": 38.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 22.0,
+      "przedmiot": 0.0,
+      "zagroda": 14.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 4.8,
+     "seria": 20.0,
+     "seria_p90": 22.1,
+     "stracone": 6384.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 32,
+       "utknelo": 18
+      },
+      "dzungla": {
+       "pierwszy": 30,
+       "utknelo": 25
+      },
+      "las": {
+       "pierwszy": 28,
+       "utknelo": 5
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20705.5,
+     "zloto": 14562.5,
+     "zloto_max": 14562.5
+    }
+   },
+   "walki_afk": {
+    "mag": {
+     "afk": 17.4,
+     "aktywne": 53.4,
+     "biomy": {
+      "bagno": 23.5,
+      "dzungla": 25.0,
+      "las": 20.9
+     },
+     "czas": 70.8,
+     "czas_p10": 61.9,
+     "czas_p90": 73.5,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 21.3,
+     "n": 40,
+     "nagrody_60": 36.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 21.0,
+      "przedmiot": 0.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.0,
+     "seria": 19.0,
+     "seria_p90": 20.1,
+     "stracone": 3124.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 40,
+       "utknelo": 2
+      },
+      "dzungla": {
+       "pierwszy": 62,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 38,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20744.0,
+     "zloto": 17892.0,
+     "zloto_max": 17892.0
+    },
+    "wojownik": {
+     "afk": 17.4,
+     "aktywne": 59.1,
+     "biomy": {
+      "bagno": 27.0,
+      "dzungla": 28.5,
+      "las": 20.6
+     },
+     "czas": 76.5,
+     "czas_p10": 73.4,
+     "czas_p90": 79.3,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 26.6,
+     "n": 40,
+     "nagrody_60": 33.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 19.0,
+      "przedmiot": 0.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.4,
+     "seria": 19.5,
+     "seria_p90": 21.0,
+     "stracone": 3509.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 55,
+       "utknelo": 10
+      },
+      "dzungla": {
+       "pierwszy": 72,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 52,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20642.0,
+     "zloto": 17293.0,
+     "zloto_max": 17293.0
+    },
+    "zwiadowca": {
+     "afk": 17.4,
+     "aktywne": 56.7,
+     "biomy": {
+      "bagno": 26.9,
+      "dzungla": 26.5,
+      "las": 21.1
+     },
+     "czas": 74.1,
+     "czas_p10": 71.3,
+     "czas_p90": 77.5,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 24.7,
+     "n": 40,
+     "nagrody_60": 35.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 20.0,
+      "przedmiot": 0.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.5,
+     "seria": 20.0,
+     "seria_p90": 21.0,
+     "stracone": 3681.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 38,
+       "utknelo": 2
+      },
+      "dzungla": {
+       "pierwszy": 65,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 55,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20600.5,
+     "zloto": 17157.5,
+     "zloto_max": 17157.5
+    }
+   },
+   "wszystko": {
+    "mag": {
+     "afk": 17.6,
+     "aktywne": 58.9,
+     "biomy": {
+      "bagno": 26.1,
+      "dzungla": 27.9,
+      "las": 22.4
+     },
+     "czas": 76.5,
+     "czas_p10": 73.6,
+     "czas_p90": 80.8,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 19.1,
+     "n": 40,
+     "nagrody_60": 40.5,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 6.0,
+      "poziom": 18.0,
+      "przedmiot": 0.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.2,
+     "seria": 18.5,
+     "seria_p90": 20.0,
+     "stracone": 461.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 62,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 82,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 55,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 12.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6320.0,
+      "przedmioty": 0.0,
+      "trener": 300.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21380.5,
+     "zloto": 6110.0,
+     "zloto_max": 6163.0
+    },
+    "wojownik": {
+     "afk": 17.6,
+     "aktywne": 65.4,
+     "biomy": {
+      "bagno": 29.2,
+      "dzungla": 29.9,
+      "las": 23.4
+     },
+     "czas": 82.9,
+     "czas_p10": 79.7,
+     "czas_p90": 86.8,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 23.9,
+     "n": 40,
+     "nagrody_60": 39.0,
+     "nagrody_60_rodzaje": {
+      "lup": 4.0,
+      "pet": 6.0,
+      "poziom": 17.0,
+      "przedmiot": 0.0,
+      "zagroda": 11.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.7,
+     "seria": 19.0,
+     "seria_p90": 21.1,
+     "stracone": 478.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 72,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 75,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 55,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 21.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6300.0,
+      "przedmioty": 0.0,
+      "trener": 300.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21727.0,
+     "zloto": 7036.0,
+     "zloto_max": 7025.0
+    },
+    "zwiadowca": {
+     "afk": 17.6,
+     "aktywne": 62.4,
+     "biomy": {
+      "bagno": 27.5,
+      "dzungla": 28.6,
+      "las": 24.0
+     },
+     "czas": 79.8,
+     "czas_p10": 76.3,
+     "czas_p90": 84.2,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 21.9,
+     "n": 40,
+     "nagrody_60": 43.0,
+     "nagrody_60_rodzaje": {
+      "lup": 4.0,
+      "pet": 6.0,
+      "poziom": 18.0,
+      "przedmiot": 0.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.1,
+     "seria": 19.0,
+     "seria_p90": 20.0,
+     "stracone": 676.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 52,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 78,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 50,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 20.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6050.0,
+      "przedmioty": 0.0,
+      "trener": 300.0,
+      "zagroda": 1000.0
+     },
+     "zarobione": 21419.5,
+     "zloto": 6529.0,
+     "zloto_max": 6524.0
+    }
+   },
+   "ze_sklepem": {
+    "mag": {
+     "afk": 17.4,
+     "aktywne": 61.0,
+     "biomy": {
+      "bagno": 25.5,
+      "dzungla": 28.1,
+      "las": 23.4
+     },
+     "bron_czas_proc": -1.4,
+     "bron_szansa_pp": 0.0,
+     "czas": 78.4,
+     "czas_p10": 75.3,
+     "czas_p90": 81.1,
+     "kupione": 7.0,
+     "kupione_las": 4.0,
+     "min_walk": 18.3,
+     "n": 40,
+     "nagrody_60": 46.0,
+     "nagrody_60_rodzaje": {
+      "lup": 1.0,
+      "pet": 6.0,
+      "poziom": 18.0,
+      "przedmiot": 6.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": 7.0,
+     "poziom": 24.0,
+     "przerwa_60": 8.6,
+     "seria": 18.0,
+     "seria_p90": 19.0,
+     "stracone": 267.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 78,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 88,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 58,
+       "utknelo": 0
+      }
+     },
+     "szansa_suma_pp": 33.8,
+     "ukonczylo": 100.0,
+     "ulepszen": 14.0,
+     "wizyt_z_zakupem": 273,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 7197.5,
+      "przedmioty": 3725.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zakup_czas_proc": -0.8,
+     "zakup_odczuwalny": 27,
+     "zakup_szansa_pp": 1.7,
+     "zarobione": 21540.0,
+     "zloto": 3479.5,
+     "zloto_max": 4023.0
+    },
+    "wojownik": {
+     "afk": 17.4,
+     "aktywne": 63.9,
+     "biomy": {
+      "bagno": 28.0,
+      "dzungla": 29.1,
+      "las": 24.4
+     },
+     "bron_czas_proc": -4.0,
+     "bron_szansa_pp": 5.0,
+     "czas": 81.3,
+     "czas_p10": 79.0,
+     "czas_p90": 86.8,
+     "kupione": 12.0,
+     "kupione_las": 6.0,
+     "min_walk": 21.8,
+     "n": 40,
+     "nagrody_60": 49.5,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 5.0,
+      "poziom": 18.0,
+      "przedmiot": 11.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": 7.5,
+     "poziom": 24.0,
+     "przerwa_60": 8.6,
+     "seria": 18.0,
+     "seria_p90": 19.0,
+     "stracone": 210.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 90,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 88,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 60,
+       "utknelo": 0
+      }
+     },
+     "szansa_suma_pp": 40.3,
+     "ukonczylo": 100.0,
+     "ulepszen": 25.0,
+     "wizyt_z_zakupem": 327,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 7125.0,
+      "przedmioty": 3775.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zakup_czas_proc": -1.6,
+     "zakup_odczuwalny": 37,
+     "zakup_szansa_pp": 3.3,
+     "zarobione": 21456.5,
+     "zloto": 3125.5,
+     "zloto_max": 3624.5
+    },
+    "zwiadowca": {
+     "afk": 17.4,
+     "aktywne": 62.3,
+     "biomy": {
+      "bagno": 26.3,
+      "dzungla": 29.1,
+      "las": 23.9
+     },
+     "bron_czas_proc": -2.7,
+     "bron_szansa_pp": 0.8,
+     "czas": 79.7,
+     "czas_p10": 75.7,
+     "czas_p90": 83.4,
+     "kupione": 14.0,
+     "kupione_las": 7.0,
+     "min_walk": 19.7,
+     "n": 40,
+     "nagrody_60": 54.0,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 6.0,
+      "poziom": 18.0,
+      "przedmiot": 13.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": 7.0,
+     "poziom": 24.0,
+     "przerwa_60": 7.5,
+     "seria": 19.0,
+     "seria_p90": 20.0,
+     "stracone": 349.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 80,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 75,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 65,
+       "utknelo": 0
+      }
+     },
+     "szansa_suma_pp": 36.1,
+     "ukonczylo": 100.0,
+     "ulepszen": 24.0,
+     "wizyt_z_zakupem": 326,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 7325.0,
+      "przedmioty": 3740.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zakup_czas_proc": -2.6,
+     "zakup_odczuwalny": 31,
+     "zakup_szansa_pp": 2.5,
+     "zarobione": 21570.0,
+     "zloto": 2781.5,
+     "zloto_max": 3684.5
+    }
+   }
+  },
+  "stan_mieszane": {
+   "afk_duzo": {
+    "mag": {
+     "afk": 32.4,
+     "aktywne": 59.4,
+     "biomy": {
+      "bagno": 31.0,
+      "dzungla": 32.6,
+      "las": 27.9
+     },
+     "czas": 91.8,
+     "czas_p10": 89.8,
+     "czas_p90": 94.0,
+     "kupione": 7.0,
+     "kupione_las": 4.0,
+     "min_walk": 17.6,
+     "n": 40,
+     "nagrody_60": 40.0,
+     "nagrody_60_rodzaje": {
+      "lup": 1.0,
+      "pet": 5.0,
+      "poziom": 16.0,
+      "przedmiot": 6.0,
+      "zagroda": 11.0
+     },
+     "pierwszy_zakup": 12.0,
+     "poziom": 24.0,
+     "przerwa_60": 13.2,
+     "seria": 8.0,
+     "seria_p90": 12.0,
+     "stracone": 137.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 88,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 100,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 70,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 14.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 7200.0,
+      "przedmioty": 3262.5,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21618.0,
+     "zloto": 3702.0,
+     "zloto_max": 4113.5
+    },
+    "wojownik": {
+     "afk": 43.2,
+     "aktywne": 63.3,
+     "biomy": {
+      "bagno": 33.0,
+      "dzungla": 34.3,
+      "las": 28.0
+     },
+     "czas": 106.5,
+     "czas_p10": 92.4,
+     "czas_p90": 109.2,
+     "kupione": 12.0,
+     "kupione_las": 6.0,
+     "min_walk": 21.0,
+     "n": 40,
+     "nagrody_60": 41.0,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 4.0,
+      "poziom": 15.0,
+      "przedmiot": 9.0,
+      "zagroda": 10.0
+     },
+     "pierwszy_zakup": 12.5,
+     "poziom": 24.0,
+     "przerwa_60": 13.2,
+     "seria": 8.5,
+     "seria_p90": 11.0,
+     "stracone": 149.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 85,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 98,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 78,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 25.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 7300.0,
+      "przedmioty": 4225.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21718.5,
+     "zloto": 2446.5,
+     "zloto_max": 3887.0
+    },
+    "zwiadowca": {
+     "afk": 32.4,
+     "aktywne": 61.3,
+     "biomy": {
+      "bagno": 30.7,
+      "dzungla": 33.8,
+      "las": 28.2
+     },
+     "czas": 93.7,
+     "czas_p10": 90.3,
+     "czas_p90": 106.7,
+     "kupione": 14.0,
+     "kupione_las": 7.0,
+     "min_walk": 18.8,
+     "n": 40,
+     "nagrody_60": 48.0,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 5.0,
+      "poziom": 16.0,
+      "przedmiot": 12.0,
+      "zagroda": 11.0
+     },
+     "pierwszy_zakup": 12.0,
+     "poziom": 24.0,
+     "przerwa_60": 12.4,
+     "seria": 8.0,
+     "seria_p90": 10.1,
+     "stracone": 184.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 82,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 90,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 70,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 24.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 7150.0,
+      "przedmioty": 3680.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21656.5,
+     "zloto": 2970.5,
+     "zloto_max": 3968.5
+    }
+   },
+   "afk_przeskok": {
+    "mag": {
+     "afk": 21.8,
+     "aktywne": 25.2,
+     "biomy": {
+      "bagno": 10.2,
+      "dzungla": 16.6,
+      "las": 19.1
+     },
+     "czas": 47.0,
+     "czas_p10": 44.3,
+     "czas_p90": 50.1,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 4.2,
+     "n": 40,
+     "nagrody_60": 36.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 18.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 19.0,
+     "przerwa_60": 12.3,
+     "seria": 4.0,
+     "seria_p90": 7.0,
+     "stracone": 2705.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 0,
+       "utknelo": 85
+      },
+      "dzungla": {
+       "pierwszy": 5,
+       "utknelo": 42
+      },
+      "las": {
+       "pierwszy": 0,
+       "utknelo": 92
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 1000.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 7131.0,
+     "zloto": 3425.5,
+     "zloto_max": 3653.5
+    },
+    "wojownik": {
+     "afk": 21.8,
+     "aktywne": 25.4,
+     "biomy": {
+      "bagno": 10.2,
+      "dzungla": 17.4,
+      "las": 18.8
+     },
+     "czas": 47.2,
+     "czas_p10": 43.7,
+     "czas_p90": 51.3,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.5,
+     "n": 40,
+     "nagrody_60": 36.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 18.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 19.0,
+     "przerwa_60": 12.3,
+     "seria": 5.5,
+     "seria_p90": 8.1,
+     "stracone": 2773.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 2,
+       "utknelo": 75
+      },
+      "dzungla": {
+       "pierwszy": 12,
+       "utknelo": 28
+      },
+      "las": {
+       "pierwszy": 0,
+       "utknelo": 90
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 1000.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 7003.0,
+     "zloto": 3091.5,
+     "zloto_max": 3258.5
+    },
+    "zwiadowca": {
+     "afk": 21.8,
+     "aktywne": 23.9,
+     "biomy": {
+      "bagno": 8.7,
+      "dzungla": 17.0,
+      "las": 18.8
+     },
+     "czas": 45.7,
+     "czas_p10": 43.7,
+     "czas_p90": 48.8,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.1,
+     "n": 40,
+     "nagrody_60": 36.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 18.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 19.0,
+     "przerwa_60": 12.1,
+     "seria": 5.0,
+     "seria_p90": 8.0,
+     "stracone": 2583.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 2,
+       "utknelo": 68
+      },
+      "dzungla": {
+       "pierwszy": 15,
+       "utknelo": 35
+      },
+      "las": {
+       "pierwszy": 0,
+       "utknelo": 85
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 1000.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 7133.5,
+     "zloto": 3244.0,
+     "zloto_max": 3498.5
+    }
+   },
+   "niecierpliwy": {
+    "mag": {
+     "afk": 0.0,
+     "aktywne": 38.6,
+     "biomy": {
+      "bagno": 13.6,
+      "dzungla": 14.6,
+      "las": 10.0
+     },
+     "czas": 38.6,
+     "czas_p10": 34.6,
+     "czas_p90": 41.8,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.1,
+     "n": 40,
+     "nagrody_60": 40.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 22.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 23.0,
+     "przerwa_60": 3.0,
+     "seria": 10.0,
+     "seria_p90": 12.0,
+     "stracone": 7338.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 15,
+       "utknelo": 35
+      },
+      "dzungla": {
+       "pierwszy": 18,
+       "utknelo": 18
+      },
+      "las": {
+       "pierwszy": 28,
+       "utknelo": 18
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 17442.0,
+     "zloto": 10111.0,
+     "zloto_max": 10111.0
+    },
+    "wojownik": {
+     "afk": 0.0,
+     "aktywne": 39.8,
+     "biomy": {
+      "bagno": 14.1,
+      "dzungla": 15.2,
+      "las": 10.2
+     },
+     "czas": 39.8,
+     "czas_p10": 37.2,
+     "czas_p90": 43.2,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.7,
+     "n": 40,
+     "nagrody_60": 40.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 22.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 23.0,
+     "przerwa_60": 3.2,
+     "seria": 10.0,
+     "seria_p90": 15.0,
+     "stracone": 7365.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 15,
+       "utknelo": 25
+      },
+      "dzungla": {
+       "pierwszy": 38,
+       "utknelo": 8
+      },
+      "las": {
+       "pierwszy": 25,
+       "utknelo": 10
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 16936.5,
+     "zloto": 9460.0,
+     "zloto_max": 9561.0
+    },
+    "zwiadowca": {
+     "afk": 0.0,
+     "aktywne": 40.4,
+     "biomy": {
+      "bagno": 13.4,
+      "dzungla": 16.3,
+      "las": 10.3
+     },
+     "czas": 40.4,
+     "czas_p10": 37.1,
+     "czas_p90": 43.8,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 5.6,
+     "n": 40,
+     "nagrody_60": 40.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 22.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 23.0,
+     "przerwa_60": 3.2,
+     "seria": 11.0,
+     "seria_p90": 15.0,
+     "stracone": 8181.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 2,
+       "utknelo": 28
+      },
+      "dzungla": {
+       "pierwszy": 20,
+       "utknelo": 32
+      },
+      "las": {
+       "pierwszy": 20,
+       "utknelo": 5
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 17071.0,
+     "zloto": 9316.0,
+     "zloto_max": 9325.5
+    }
+   },
+   "typowy_sila": {
+    "mag": {
+     "afk": 17.4,
+     "aktywne": 56.8,
+     "biomy": {
+      "bagno": 24.1,
+      "dzungla": 26.1,
+      "las": 24.4
+     },
+     "czas": 74.2,
+     "czas_p10": 72.4,
+     "czas_p90": 78.4,
+     "kupione": 7.0,
+     "kupione_las": 4.0,
+     "min_walk": 17.8,
+     "n": 40,
+     "nagrody_60": 47.0,
+     "nagrody_60_rodzaje": {
+      "lup": 1.0,
+      "pet": 6.0,
+      "poziom": 18.0,
+      "przedmiot": 6.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": 7.1,
+     "poziom": 23.0,
+     "przerwa_60": 8.6,
+     "seria": 7.0,
+     "seria_p90": 11.0,
+     "stracone": 230.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 78,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 95,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 42,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 13.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 5800.0,
+      "przedmioty": 3200.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20598.0,
+     "zloto": 3956.0,
+     "zloto_max": 4202.0
+    },
+    "wojownik": {
+     "afk": 17.4,
+     "aktywne": 63.1,
+     "biomy": {
+      "bagno": 28.1,
+      "dzungla": 27.3,
+      "las": 23.6
+     },
+     "czas": 80.5,
+     "czas_p10": 77.4,
+     "czas_p90": 83.9,
+     "kupione": 12.0,
+     "kupione_las": 5.0,
+     "min_walk": 21.8,
+     "n": 40,
+     "nagrody_60": 51.0,
+     "nagrody_60_rodzaje": {
+      "lup": 3.0,
+      "pet": 6.0,
+      "poziom": 17.0,
+      "przedmiot": 10.5,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": 7.8,
+     "poziom": 23.0,
+     "przerwa_60": 7.7,
+     "seria": 8.0,
+     "seria_p90": 10.1,
+     "stracone": 226.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 82,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 95,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 70,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 21.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 5850.0,
+      "przedmioty": 3437.5,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20602.0,
+     "zloto": 3859.0,
+     "zloto_max": 4162.0
+    },
+    "zwiadowca": {
+     "afk": 17.4,
+     "aktywne": 60.3,
+     "biomy": {
+      "bagno": 24.5,
+      "dzungla": 26.7,
+      "las": 24.7
+     },
+     "czas": 77.7,
+     "czas_p10": 72.8,
+     "czas_p90": 80.8,
+     "kupione": 14.0,
+     "kupione_las": 7.0,
+     "min_walk": 19.3,
+     "n": 40,
+     "nagrody_60": 55.0,
+     "nagrody_60_rodzaje": {
+      "lup": 3.0,
+      "pet": 6.0,
+      "poziom": 18.0,
+      "przedmiot": 13.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": 7.1,
+     "poziom": 23.0,
+     "przerwa_60": 7.4,
+     "seria": 9.0,
+     "seria_p90": 12.1,
+     "stracone": 314.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 72,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 85,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 48,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 22.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6375.0,
+      "przedmioty": 3085.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20646.0,
+     "zloto": 3387.5,
+     "zloto_max": 3795.0
+    }
+   },
+   "walki": {
+    "mag": {
+     "afk": 0.0,
+     "aktywne": 61.9,
+     "biomy": {
+      "bagno": 22.0,
+      "dzungla": 23.8,
+      "las": 16.6
+     },
+     "czas": 61.9,
+     "czas_p10": 56.9,
+     "czas_p90": 68.6,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 24.9,
+     "n": 40,
+     "nagrody_60": 40.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 22.0,
+      "przedmiot": 0.0,
+      "zagroda": 15.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.5,
+     "przerwa_60": 4.4,
+     "seria": 10.0,
+     "seria_p90": 13.1,
+     "stracone": 6182.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 12,
+       "utknelo": 22
+      },
+      "dzungla": {
+       "pierwszy": 30,
+       "utknelo": 18
+      },
+      "las": {
+       "pierwszy": 30,
+       "utknelo": 2
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21533.0,
+     "zloto": 15410.0,
+     "zloto_max": 15410.0
+    },
+    "wojownik": {
+     "afk": 0.0,
+     "aktywne": 65.6,
+     "biomy": {
+      "bagno": 21.0,
+      "dzungla": 24.6,
+      "las": 18.2
+     },
+     "czas": 65.6,
+     "czas_p10": 59.9,
+     "czas_p90": 71.0,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 28.6,
+     "n": 40,
+     "nagrody_60": 38.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 22.0,
+      "przedmiot": 0.0,
+      "zagroda": 14.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 4.8,
+     "seria": 8.5,
+     "seria_p90": 13.0,
+     "stracone": 6127.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 30,
+       "utknelo": 12
+      },
+      "dzungla": {
+       "pierwszy": 48,
+       "utknelo": 2
+      },
+      "las": {
+       "pierwszy": 25,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20383.0,
+     "zloto": 14372.5,
+     "zloto_max": 14372.5
+    },
+    "zwiadowca": {
+     "afk": 0.0,
+     "aktywne": 64.5,
+     "biomy": {
+      "bagno": 22.1,
+      "dzungla": 24.1,
+      "las": 16.7
+     },
+     "czas": 64.5,
+     "czas_p10": 58.6,
+     "czas_p90": 69.9,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 27.8,
+     "n": 40,
+     "nagrody_60": 38.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 22.0,
+      "przedmiot": 0.0,
+      "zagroda": 14.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 4.7,
+     "seria": 9.0,
+     "seria_p90": 13.0,
+     "stracone": 6364.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 28,
+       "utknelo": 5
+      },
+      "dzungla": {
+       "pierwszy": 35,
+       "utknelo": 5
+      },
+      "las": {
+       "pierwszy": 42,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20256.5,
+     "zloto": 14092.0,
+     "zloto_max": 14092.0
+    }
+   },
+   "walki_afk": {
+    "mag": {
+     "afk": 17.4,
+     "aktywne": 53.5,
+     "biomy": {
+      "bagno": 24.4,
+      "dzungla": 26.4,
+      "las": 20.6
+     },
+     "czas": 70.9,
+     "czas_p10": 63.3,
+     "czas_p90": 74.3,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 21.1,
+     "n": 40,
+     "nagrody_60": 36.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 21.0,
+      "przedmiot": 0.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 8.9,
+     "seria": 8.0,
+     "seria_p90": 11.1,
+     "stracone": 3335.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 48,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 50,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 35,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20988.5,
+     "zloto": 17863.0,
+     "zloto_max": 17863.0
+    },
+    "wojownik": {
+     "afk": 17.4,
+     "aktywne": 58.3,
+     "biomy": {
+      "bagno": 26.6,
+      "dzungla": 27.1,
+      "las": 21.1
+     },
+     "czas": 75.7,
+     "czas_p10": 73.6,
+     "czas_p90": 79.8,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 26.1,
+     "n": 40,
+     "nagrody_60": 33.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 19.0,
+      "przedmiot": 0.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.7,
+     "seria": 9.0,
+     "seria_p90": 13.0,
+     "stracone": 3702.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 42,
+       "utknelo": 2
+      },
+      "dzungla": {
+       "pierwszy": 75,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 50,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 20677.0,
+     "zloto": 16939.5,
+     "zloto_max": 16939.5
+    },
+    "zwiadowca": {
+     "afk": 17.4,
+     "aktywne": 57.0,
+     "biomy": {
+      "bagno": 25.6,
+      "dzungla": 27.1,
+      "las": 20.6
+     },
+     "czas": 74.4,
+     "czas_p10": 71.0,
+     "czas_p90": 78.6,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 24.2,
+     "n": 40,
+     "nagrody_60": 35.0,
+     "nagrody_60_rodzaje": {
+      "lup": 0.0,
+      "pet": 0.0,
+      "poziom": 20.0,
+      "przedmiot": 0.0,
+      "zagroda": 13.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.4,
+     "seria": 9.0,
+     "seria_p90": 11.0,
+     "stracone": 3712.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 55,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 40,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 60,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 0.0,
+     "wydane_na": {
+      "jajka": 0.0,
+      "kowal": 0.0,
+      "przedmioty": 0.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21473.5,
+     "zloto": 17738.5,
+     "zloto_max": 17738.5
+    }
+   },
+   "wszystko": {
+    "mag": {
+     "afk": 17.6,
+     "aktywne": 59.1,
+     "biomy": {
+      "bagno": 26.2,
+      "dzungla": 27.3,
+      "las": 22.8
+     },
+     "czas": 76.7,
+     "czas_p10": 74.0,
+     "czas_p90": 79.9,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 18.8,
+     "n": 40,
+     "nagrody_60": 40.0,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 6.0,
+      "poziom": 19.0,
+      "przedmiot": 0.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.2,
+     "seria": 9.0,
+     "seria_p90": 12.2,
+     "stracone": 631.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 65,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 95,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 58,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 12.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6320.0,
+      "przedmioty": 0.0,
+      "trener": 300.0,
+      "zagroda": 500.0
+     },
+     "zarobione": 21431.5,
+     "zloto": 6134.0,
+     "zloto_max": 6143.5
+    },
+    "wojownik": {
+     "afk": 17.6,
+     "aktywne": 65.2,
+     "biomy": {
+      "bagno": 28.7,
+      "dzungla": 29.5,
+      "las": 23.4
+     },
+     "czas": 82.7,
+     "czas_p10": 79.2,
+     "czas_p90": 86.1,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 22.7,
+     "n": 40,
+     "nagrody_60": 40.0,
+     "nagrody_60_rodzaje": {
+      "lup": 3.0,
+      "pet": 6.0,
+      "poziom": 17.0,
+      "przedmiot": 0.0,
+      "zagroda": 11.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.3,
+     "seria": 8.5,
+     "seria_p90": 12.0,
+     "stracone": 567.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 75,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 88,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 78,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 21.0,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6825.0,
+      "przedmioty": 0.0,
+      "trener": 300.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21527.5,
+     "zloto": 6522.0,
+     "zloto_max": 6516.0
+    },
+    "zwiadowca": {
+     "afk": 17.6,
+     "aktywne": 63.4,
+     "biomy": {
+      "bagno": 26.4,
+      "dzungla": 29.7,
+      "las": 24.9
+     },
+     "czas": 80.9,
+     "czas_p10": 78.0,
+     "czas_p90": 86.7,
+     "kupione": 0.0,
+     "kupione_las": 0.0,
+     "min_walk": 21.7,
+     "n": 40,
+     "nagrody_60": 42.0,
+     "nagrody_60_rodzaje": {
+      "lup": 5.0,
+      "pet": 6.0,
+      "poziom": 18.0,
+      "przedmiot": 0.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": null,
+     "poziom": 24.0,
+     "przerwa_60": 9.0,
+     "seria": 9.0,
+     "seria_p90": 11.1,
+     "stracone": 874.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 65,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 65,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 50,
+       "utknelo": 0
+      }
+     },
+     "ukonczylo": 100.0,
+     "ulepszen": 20.5,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6300.0,
+      "przedmioty": 0.0,
+      "trener": 300.0,
+      "zagroda": 0.0
+     },
+     "zarobione": 21657.5,
+     "zloto": 6560.5,
+     "zloto_max": 6555.0
+    }
+   },
+   "ze_sklepem": {
+    "mag": {
+     "afk": 17.4,
+     "aktywne": 61.3,
+     "biomy": {
+      "bagno": 25.8,
+      "dzungla": 28.2,
+      "las": 23.7
+     },
+     "bron_czas_proc": -1.4,
+     "bron_szansa_pp": 0.0,
+     "czas": 78.7,
+     "czas_p10": 75.1,
+     "czas_p90": 81.2,
+     "kupione": 7.0,
+     "kupione_las": 3.0,
+     "min_walk": 18.5,
+     "n": 40,
+     "nagrody_60": 45.0,
+     "nagrody_60_rodzaje": {
+      "lup": 1.0,
+      "pet": 6.0,
+      "poziom": 18.0,
+      "przedmiot": 6.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": 7.0,
+     "poziom": 24.0,
+     "przerwa_60": 8.3,
+     "seria": 9.5,
+     "seria_p90": 13.0,
+     "stracone": 249.0,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 85,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 88,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 62,
+       "utknelo": 0
+      }
+     },
+     "szansa_suma_pp": 32.1,
+     "ukonczylo": 100.0,
+     "ulepszen": 14.0,
+     "wizyt_z_zakupem": 267,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 7332.5,
+      "przedmioty": 3562.5,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zakup_czas_proc": -0.6,
+     "zakup_odczuwalny": 26,
+     "zakup_szansa_pp": 0.8,
+     "zarobione": 21573.5,
+     "zloto": 3423.5,
+     "zloto_max": 4022.0
+    },
+    "wojownik": {
+     "afk": 17.4,
+     "aktywne": 65.2,
+     "biomy": {
+      "bagno": 28.1,
+      "dzungla": 30.2,
+      "las": 23.8
+     },
+     "bron_czas_proc": -4.2,
+     "bron_szansa_pp": 5.0,
+     "czas": 82.6,
+     "czas_p10": 78.5,
+     "czas_p90": 84.1,
+     "kupione": 12.0,
+     "kupione_las": 6.0,
+     "min_walk": 21.8,
+     "n": 40,
+     "nagrody_60": 50.0,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 6.0,
+      "poziom": 18.0,
+      "przedmiot": 11.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": 7.6,
+     "poziom": 24.0,
+     "przerwa_60": 7.8,
+     "seria": 9.0,
+     "seria_p90": 12.1,
+     "stracone": 227.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 92,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 95,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 70,
+       "utknelo": 0
+      }
+     },
+     "szansa_suma_pp": 39.9,
+     "ukonczylo": 100.0,
+     "ulepszen": 24.0,
+     "wizyt_z_zakupem": 324,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6850.0,
+      "przedmioty": 3825.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zakup_czas_proc": -1.7,
+     "zakup_odczuwalny": 35,
+     "zakup_szansa_pp": 2.5,
+     "zarobione": 21576.0,
+     "zloto": 2885.0,
+     "zloto_max": 3676.0
+    },
+    "zwiadowca": {
+     "afk": 17.4,
+     "aktywne": 62.1,
+     "biomy": {
+      "bagno": 26.3,
+      "dzungla": 28.7,
+      "las": 23.7
+     },
+     "bron_czas_proc": -2.6,
+     "bron_szansa_pp": 1.7,
+     "czas": 79.5,
+     "czas_p10": 75.2,
+     "czas_p90": 83.2,
+     "kupione": 14.0,
+     "kupione_las": 7.0,
+     "min_walk": 19.4,
+     "n": 40,
+     "nagrody_60": 53.5,
+     "nagrody_60_rodzaje": {
+      "lup": 2.0,
+      "pet": 6.0,
+      "poziom": 18.0,
+      "przedmiot": 13.0,
+      "zagroda": 12.0
+     },
+     "pierwszy_zakup": 7.0,
+     "poziom": 24.0,
+     "przerwa_60": 7.9,
+     "seria": 9.0,
+     "seria_p90": 12.0,
+     "stracone": 251.5,
+     "straznicy": {
+      "bagno": {
+       "pierwszy": 88,
+       "utknelo": 0
+      },
+      "dzungla": {
+       "pierwszy": 85,
+       "utknelo": 0
+      },
+      "las": {
+       "pierwszy": 72,
+       "utknelo": 0
+      }
+     },
+     "szansa_suma_pp": 36.6,
+     "ukonczylo": 100.0,
+     "ulepszen": 23.0,
+     "wizyt_z_zakupem": 317,
+     "wydane_na": {
+      "jajka": 7200.0,
+      "kowal": 6850.0,
+      "przedmioty": 3810.0,
+      "trener": 0.0,
+      "zagroda": 0.0
+     },
+     "zakup_czas_proc": -2.5,
+     "zakup_odczuwalny": 32,
+     "zakup_szansa_pp": 2.5,
+     "zarobione": 21888.5,
+     "zloto": 3633.5,
+     "zloto_max": 3947.5
+    }
+   }
+  }
+ }
+}

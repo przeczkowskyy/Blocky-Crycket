@@ -18,7 +18,11 @@ liczby gry są czytane z plików gry przy każdym uruchomieniu — po zmianach d
     (D-164: ulepszenia stanowisk, wzmacniacz)
   • kowal (przedmioty, ulepszanie, łup)  — swiat/kowal_proba/dane.py + logika_kowala.py
   • jajka, pety, zagroda (Rybki/s, D-153) — swiat/pety_proba/dane_petow.py + logika_petow.py
-  • sklep w trzech stopniach             — plik z listy KATALOG_SKLEPU (opis formatu: wczytaj_katalog)
+  • sklep zbrojmistrza (od 29.11.2026)   — jak w grze: przedmioty kowala (sklep_przedmioty.json + bronie puli
+    bronie_klas_sklep.json, D-167), kupno LogikaKowala.kup, kupione da się ulepszać (SKLEP_Z_KOWALA; stary katalog
+    z pliku KATALOG_SKLEPU, bez ulepszeń, zostaje do porównań — opis formatu: wczytaj_katalog)
+  • propozycje przedmiotów (zestawy zbroi wspólne dla klas, D-173; nowe liczby broni puli; premia za komplet) —
+    tylko na kopii danych: zastosuj_zmiany(„przedmioty”, „komplety”); mieszane zagrody: „domieszka”
 Stare mini-gry Training Center nie mają już wejścia w grze (D-141, D-162) — symulacja ich nie liczy.
 W tym pliku są tylko ZAŁOŻENIA o graczu i o czasie (CZAS, STYLE, TRYBY) oraz dwa warianty świata (WARIANTY).
 """
@@ -125,6 +129,10 @@ STYLE = {
              "margines_poziomu": 3, "zapas_wejscia": -99, "zapas_straznika": -99, "przegrane_do_cofniecia": 2,
              "farma_po_strazniku": 1, "poziomy_po_strazniku": 0, "skill_check": 0.5, "jajek_na_biom": 1},
 }
+# 29.11.2026: „zwykły, który idzie dalej, gdy wygrywa łatwo” — do następnej zwykłej zagrody wchodzi też poniżej jej
+# poziomu (najwyżej wejscie_ponizej), gdy w 24 próbnych walkach z jej najsłabszym potworem wygrywa ≥ wejscie_szansa
+# (silniejszy sprzęt = wcześniej dalej). Strażnik jak w „zwykly” (pierwsza próba na jego poziomie).
+STYLE["zwykly_sila"] = dict(STYLE["zwykly"], wejscie_szansa=0.75, wejscie_ponizej=2)
 
 # Sposoby gry (kolejność = kolejność w raporcie). trening_min_na_h = minut na stanowiskach AFK na godzinę gry (--afk-min
 # zmienia to we wszystkich sposobach, które trenują); sklep_trenera = kupuje ulepszenia stanowisk i wzmacniacze (D-164)
@@ -140,6 +148,8 @@ TRYBY = {
     # sklep liczy się tylko wtedy, gdy istnieje plik katalogu (KATALOG_SKLEPU); bez pliku = to samo co „wszystko”
     "ze_sklepem": {"nazwa": "Wszystko + sklep z przedmiotami", "styl": "zwykly", "trening_min_na_h": 10, "pety": True,
                    "kowal": True, "sklep": True, "sklep_trenera": True},
+    "typowy_sila": {"nazwa": "Wszystko + sklep, dalej, gdy wygrywa łatwo (29.11)", "styl": "zwykly_sila",
+                    "trening_min_na_h": 10, "pety": True, "kowal": True, "sklep": True, "sklep_trenera": True},
     "afk_duzo": {"nazwa": "Gracz AFK (20 min na godzinę, wszystko)", "styl": "zwykly", "trening_min_na_h": 20,
                  "pety": True, "kowal": True, "sklep": True, "sklep_trenera": True},
     "ostrozny": {"nazwa": "Ostrożny (bez sklepu, z zapasem poziomu)", "styl": "ostrozny", "trening_min_na_h": 15,
@@ -167,6 +177,23 @@ KATALOG_SKLEPU = [
     "swiat/postacie/sklep_liczby.json",          # powstaje 19.11 (swiat/postacie/sklep_ceny.py)
     "swiat/przejscie_gry/katalog_sklepu.json",   # własny plik próbny, gdyby był potrzebny
 ]
+
+# Od 29.11.2026 sklep w symulacji = zbrojmistrz z gry: kupno przez kowala (wszystkie przedmioty klasy z DaneKowala, także
+# bronie puli Lv 1–10), kupione da się ulepszać u kowala. False = stary katalog z pliku (KATALOG_SKLEPU, bez ulepszeń).
+SKLEP_Z_KOWALA = True
+# Jak gracz ocenia przedmiot (ZAŁOŻENIE o graczu, nie liczba gry): punkty procentowe szansy wygranej za 1 punkt —
+# pomiar 29.11.2026 portem silnika (bohater na poziomie 5 / 12 / 20 bez przedmiotów, potwory zagród fizyczne i magiczne
+# na poziomie +1, +5 punktów, 1000 walk na wspólnych ziarnach). Gracz kupuje, zakłada i ulepsza to, co mu naprawdę
+# pomaga (jak przy przymierzalni); „tarcza” liczona za 0,01 bloku.
+WARTOSC_PUNKTU = {
+    "wojownik": {"bron": 0.87, "pancerz": 0.23, "tarcza": 0.6, "Strength": 0.69, "Constitution": 0.64,
+                 "Intelligence": 0.9, "Dexterity": 0.6, "Luck": 0.6},
+    "zwiadowca": {"bron": 0.69, "pancerz": 0.19, "tarcza": 0.0, "Strength": 0.53, "Constitution": 0.61,
+                  "Intelligence": 0.65, "Dexterity": 0.37, "Luck": 0.59},
+    "mag": {"bron": 0.66, "pancerz": 0.23, "tarcza": 0.0, "Strength": 0.52, "Constitution": 0.8,
+            "Intelligence": 0.35, "Dexterity": 0.53, "Luck": 0.38},
+}
+PLIK_USTAWIEN_KOWALA = os.path.join(SWIAT, "kowal_proba", "ustawienia.json")   # koszty ulepszeń nowych przedmiotów
 
 BIOMY = [  # kolejność krain i ich pliki (dane gry)
     {"id": "las", "pakiet": "las_pas_gra", "potwory": "DanePotworowPasa.luau", "pas": "DanePasa.luau", "przeciwnicy": None},
@@ -269,6 +296,14 @@ def wczytaj_katalog(sciezki=None):
     return None
 
 
+def katalog_z_kowala(Dk):
+    """Sklep zbrojmistrza jak w grze (29.11.2026): oferta = wszystkie przedmioty klasy z danych kowala, kupno
+    LogikaKowala.kup. Liczba pozycji tylko do opisu (ceny i statystyki są w Dk przy każdym uruchomieniu)."""
+    pule = sum(1 for p in Dk["przedmioty"].values() if p.get("pula"))
+    return {"plik": "kowal: sklep_przedmioty.json + bronie_klas_sklep.json (%d przedmiotów, %d broni puli)"
+                    % (len(Dk["przedmioty"]), pule), "kowal": True, "przedmioty": []}
+
+
 def _stala_luau(sciezka, nazwa, domyslna):
     try:
         with open(sciezka, encoding="utf-8") as f:
@@ -329,8 +364,14 @@ def baza():
     Dp = _modul("dane_petow_przejscie", os.path.join(SWIAT, "pety_proba", "dane_petow.py")).dane_z_przypadkami()
     if not isinstance(Dp, dict):
         Dp = next(x for x in Dp if isinstance(x, dict))
+    with open(PLIK_USTAWIEN_KOWALA, encoding="utf-8") as f:
+        Uk = json.load(f)["ulepszenie"]
     _BAZA.update({
-        "Ds": Ds, "biomy": biomy, "afk": wczytaj_afk(), "Dk": Dk, "Dp": Dp, "katalog": wczytaj_katalog(),
+        "Ds": Ds, "biomy": biomy, "afk": wczytaj_afk(), "Dk": Dk, "Dp": Dp,
+        "katalog": katalog_z_kowala(Dk) if SKLEP_Z_KOWALA else wczytaj_katalog(),
+        "kowal_koszt": {"zloto": list(Uk["zloto"]), "materialy": list(Uk["materialy"]),
+                        "zaokraglenie": Uk.get("zaokraglenie_zlota", 5)},
+        "komplety": {}, "domieszka": None, "litosc": None,
         "punkty": "gra",
         "przeciwnicy": copy.deepcopy(silnik.PRZECIWNICY),
         "final_s": silnik.STALE["czas_finalu"] / 100.0,
@@ -355,10 +396,30 @@ def zastosuj_zmiany(G, zmiany):
         "afk": {"czas_powtorzenia": 3.0, "limit_na_poziom": 3, …}     — pola treningu AFK (wczytaj_afk): powtorzen,
                czas_powtorzenia, przyrost, przyrost_co_poziomow, premia, ceny, cena_w; propozycja limitu: wytrenowane
                w statystyce ≥ limit_baza + limit_na_poziom × poziom → pasek ÷ ponad_limit (0 = trening stoi)
-        "punkty": "d140"                                              — pula statystyk za poziom (PUNKTY)"""
+        "punkty": "d140"                                              — pula statystyk za poziom (PUNKTY)
+        "przedmioty": {"usun": [id…], "zmien": {id: {"cena": 90, "baza": {…}, "krok": {…}, "poziom": 3, "waga": 1}},
+                       "dodaj": [{"id", "nazwa", "slot", "klasa" ("*" = każda klasa, D-173), "stopien", "nrStopnia",
+                                  "poziom", "cena", "waga", "baza", "krok", "zestaw"?}]}
+                                       — przedmioty kowala / sklepu (usunięty znika z oferty, łup go nie daje)
+        "komplety": {"zestaw_1": {"czesci": 5, "mod": {"statystyki": {"Constitution": 4}}}}
+                                       — premia za komplet (w grze jej nie ma): wszystkie części założone → mod
+        "domieszka": {"udzial": 0.3}   — mieszane zagrody (w grze ich nie ma): tyle miejsc zwykłej zagrody zajmuje
+                                         gatunek sąsiedniej zagrody tej krainy (na poziomach tej zagrody)
+        "litosc": {"za_przegrana": 0.06, "maks": 0.3} — Strażnik słabnie po porażkach (w grze tego nie ma): po każdej
+                                         przegranej z nim −6% życia (od modyfikatora) i −6% ciosu (Broń i Siła),
+                                         najwyżej −30%; liczone dla tego gracza do wygranej"""
     for k in zmiany:
-        if k not in ("krzywa_a", "krzywa_b", "poziomy", "potwor", "lup", "cena_jajka", "kara_procent", "afk", "punkty"):
+        if k not in ("krzywa_a", "krzywa_b", "poziomy", "potwor", "lup", "cena_jajka", "kara_procent", "afk", "punkty",
+                     "przedmioty", "komplety", "domieszka", "litosc"):
             raise ValueError("nieznana zmiana: %s" % k)
+    if "przedmioty" in zmiany:
+        zmien_przedmioty(G, zmiany["przedmioty"])
+    for z, v in (zmiany.get("komplety") or {}).items():
+        G["komplety"][z] = {"czesci": int(v["czesci"]), "mod": copy.deepcopy(v["mod"])}
+    if zmiany.get("domieszka"):
+        G["domieszka"] = dict(zmiany["domieszka"])
+    if zmiany.get("litosc"):
+        G["litosc"] = dict(zmiany["litosc"])
     if "punkty" in zmiany:
         if zmiany["punkty"] not in PUNKTY:
             raise ValueError("nieznana pula punktów: %r" % (zmiany["punkty"],))
@@ -403,10 +464,59 @@ def zastosuj_zmiany(G, zmiany):
     return G
 
 
+def _koszt_ulepszen(G, waga):
+    """Koszt pięciu ulepszeń przedmiotu o wadze `waga` — wzór generatora kowala (swiat/kowal_proba/dane.py, _wpis)."""
+    K = G["kowal_koszt"]
+    zr = K["zaokraglenie"]
+    return {"zloto": [int(zr * math.floor(x * waga / zr + 0.5)) for x in K["zloto"]],
+            "materialy": [int(math.floor(x * waga + 0.5)) for x in K["materialy"]]}
+
+
+def zmien_przedmioty(G, Z):
+    """Zmiana „przedmioty” (zastosuj_zmiany) na kopii danych kowala G["Dk"]. Przedmiot wspólny („klasa”: "*", D-173)
+    dostaje kopię dla każdej klasy (id@klasa) — logika kowala zna tylko przedmioty jednej klasy."""
+    Dk = G["Dk"]
+    for pid in Z.get("usun") or []:
+        if pid not in Dk["przedmioty"]:
+            raise ValueError("nieznany przedmiot: %s" % pid)
+        for K in Dk["klasy"].values():
+            for pole in ("wszystkie", "przedmioty", "podstawowe"):
+                if pid in K[pole]:
+                    if pole == "podstawowe":
+                        raise ValueError("przedmiot podstawowy %s nie może zniknąć" % pid)
+                    K[pole] = [q for q in K[pole] if q != pid]
+    for pid, pola in (Z.get("zmien") or {}).items():
+        P = Dk["przedmioty"].get(pid)
+        if P is None:
+            raise ValueError("nieznany przedmiot: %s" % pid)
+        for k, v in pola.items():
+            if k not in ("cena", "poziom", "baza", "krok", "waga"):
+                raise ValueError("przedmiot %s: nie zmienia się pola %s" % (pid, k))
+            P[k] = copy.deepcopy(v)
+        P["koszt"] = _koszt_ulepszen(G, P["waga"])
+    for it in Z.get("dodaj") or []:
+        for pole in ("id", "slot", "klasa", "poziom", "cena", "baza", "krok"):
+            if pole not in it:
+                raise ValueError("nowy przedmiot bez pola %s: %s" % (pole, it))
+        klasy = list(Dk["klasy"]) if it["klasa"] == "*" else [it["klasa"]]
+        for klasa in klasy:
+            pid = it["id"] + ("@" + klasa if it["klasa"] == "*" else "")
+            if pid in Dk["przedmioty"]:
+                raise ValueError("przedmiot %s już jest" % pid)
+            waga = it.get("waga", 1)
+            Dk["przedmioty"][pid] = {"id": pid, "nazwa": it.get("nazwa", it["id"]), "slot": it["slot"], "klasa": klasa,
+                                     "podstawowy": False, "waga": waga, "baza": dict(it["baza"]),
+                                     "krok": dict(it["krok"]), "koszt": _koszt_ulepszen(G, waga),
+                                     "cena": it["cena"], "poziom": it["poziom"], "stopien": it.get("stopien", "las"),
+                                     "nrStopnia": it.get("nrStopnia", 1), "zestaw": it.get("zestaw")}
+            Dk["klasy"][klasa]["wszystkie"].append(pid)
+
+
 def gra(zmiany=None):
     """Kopia danych gry (ze zmianami albo bez) gotowa do symulacji. Ustawia też potwory w porcie silnika."""
     B = baza()
-    G = {k: (copy.deepcopy(v) if k in ("Ds", "biomy", "Dp", "przeciwnicy", "afk") else v) for k, v in B.items()}
+    G = {k: (copy.deepcopy(v) if k in ("Ds", "biomy", "Dp", "przeciwnicy", "afk", "Dk", "komplety") else v)
+         for k, v in B.items()}
     if zmiany:
         zastosuj_zmiany(G, zmiany)
     silnik.PRZECIWNICY.clear()
@@ -505,9 +615,10 @@ def _czysty(G, mod, skad):
     return c
 
 
-def _miejsca(strefa, W, los):
+def _miejsca(strefa, W, los, domieszka=None):
     """Potwory zagrody dla jednego gracza: [{poziom, od}] (od = od kiedy potwór jest na miejscu) i czas odrodzenia.
-    Liczba potworów i skracanie odrodzenia: prawdziwe wzory swiat/las_potwory/logika.py."""
+    Liczba potworów i skracanie odrodzenia: prawdziwe wzory swiat/las_potwory/logika.py. domieszka = (gatunek, udział)
+    — propozycja mieszanej zagrody: co któreś miejsce zajmuje inny gatunek (pole „gatunek” miejsca)."""
     naraz, maks, odr, stale = strefa["naraz"], strefa["max"], strefa["odrodzenie"], strefa["stale"]
     if strefa["straznik"]:
         odr = W["straznik_odrodzenie_s"] if W["straznik_odrodzenie_s"] is not None else odr
@@ -523,9 +634,14 @@ def _miejsca(strefa, W, los):
     for i in range(n):
         pz = strefa["od"] + (i % zakres) if strefa["po_miejscach"] else los.randint(strefa["od"], strefa["do"])
         w.append({"poziom": pz, "od": 0.0})
+    if domieszka and n > 1:
+        # każde odrodzenie losuje gatunek: z szansą „udział” gatunek sąsiedniej zagrody (losowanie po wygranej)
+        for mj in w:
+            if los.random() < domieszka[1]:
+                mj["gatunek"] = domieszka[0]
     if not stale:
         odr = LPOT.czas_odrodzenia(odr, CZAS["graczy_na_serwerze"])
-    return {"lista": w, "odrodzenie": odr}
+    return {"lista": w, "odrodzenie": odr, "domieszka": domieszka if n > 1 else None}
 
 
 def _wybierz(miejsca, L, margines, czas):
@@ -533,13 +649,45 @@ def _wybierz(miejsca, L, margines, czas):
     if not dost:
         return None
     dobre = [m for m in dost if m["poziom"] <= L + margines]
-    return max(dobre, key=lambda m: m["poziom"]) if dobre else min(dost, key=lambda m: m["poziom"])
+    # najwyższy poziom w zasięgu; przy równych — potwór, który czeka najdłużej (29.11: ważne przy mieszanej zagrodzie)
+    return max(dobre, key=lambda m: (m["poziom"], -m["od"])) if dobre else min(dost, key=lambda m: m["poziom"])
 
 
-def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_min=None):
+def _domieszki(G):
+    """Mieszane zagrody (propozycja „domieszka”): dla każdej zwykłej zagrody (bio, si) → (gatunek sąsiedniej zwykłej
+    zagrody tej krainy: poprzedniej, a w pierwszej — następnej; udział)."""
+    D = G.get("domieszka")
+    w = {}
+    if not D:
+        return w
+    for bi, b in enumerate(G["biomy"]):
+        zwykle = [si for si, s in enumerate(b["strefy"]) if not s["straznik"] and s["ranga"] == "zwykly"]
+        for n, si in enumerate(zwykle):
+            sas = zwykle[n - 1] if n > 0 else (zwykle[1] if len(zwykle) > 1 else None)
+            if sas is not None:
+                w[(bi, si)] = (b["strefy"][sas]["gatunek"], D["udzial"])
+    return w
+
+
+def wartosc(klasa, staty):
+    """Ile przedmiot daje graczowi tej klasy (WARTOSC_PUNKTU: punkty procentowe szansy wygranej)."""
+    Wp = WARTOSC_PUNKTU[klasa]
+    s = 0.0
+    for k, v in staty.items():
+        if k == "statystyki":
+            s += sum(Wp.get(a, 0.5) * x for a, x in v.items())
+        elif k == "tarcza":
+            s += Wp["tarcza"] * 100 * v
+        else:
+            s += Wp.get(k, 0.5) * v
+    return s
+
+
+def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_min=None, efekt_zakupow=0):
     """Jeden gracz od 1. poziomu do wygranej ze Strażnikiem ostatniej krainy (albo do limitu czasu) → słownik wyników.
     sledz = lista, do której trafia zapis każdej walki (testy); afk_min = minut treningu AFK na godzinę zamiast tej
-    z TRYBY (tylko w sposobach gry, które trenują)."""
+    z TRYBY (tylko w sposobach gry, które trenują); efekt_zakupow = tyle walk (wspólne ziarna) przed i po każdej wizycie
+    w sklepie / u kowala z zakupem, z potworem obecnej zagrody na poziomie gracza + 1 → pole „zakupy” (wolniej)."""
     T, W = dict(TRYBY[tryb]), WARIANTY[wariant]
     if afk_min is not None and T["trening_min_na_h"] > 0:
         T["trening_min_na_h"] = afk_min
@@ -549,11 +697,13 @@ def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_m
     limit_s = (limit_min if limit_min is not None else CZAS["limit_min"]) * 60.0
     v = CZAS["predkosc"]
     biomy = G["biomy"]
-    M = [[_miejsca(s, W, los) for s in b["strefy"]] for b in biomy]
+    dom = _domieszki(G)
+    M = [[_miejsca(s, W, los, dom.get((bi, si))) for si, s in enumerate(b["strefy"])] for bi, b in enumerate(biomy)]
     tempo_blokady = max(1.0, W["tempo_blokady"] if W["tempo_blokady"] is not None else G["tempo_blokady"])
 
     L, xp, zloto = 1, 0, 0
     zarobione = wydane = stracone = 0
+    zloto_max = 0
     wydane_na = {"przedmioty": 0, "kowal": 0, "jajka": 0, "trener": 0, "zagroda": 0}
     zarobione_zagroda, reszta_zagrody = 0, 0.0
     gemy = 0
@@ -574,15 +724,64 @@ def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_m
     rzadkosc_nr = {r["id"]: i for i, r in enumerate(Dp["rzadkosci"])}
     sklep = {}
     katalog = G["katalog"] if T["sklep"] else None
+    sklep_kowala = bool(katalog and katalog.get("kowal"))
+    if sklep_kowala:
+        katalog = None                  # zakupy idą przez kowala (stary katalog z pliku nie gra)
+        if kowal is None:
+            kowal = LK.podstawowe(Dk, LK.nowe(Dk), klasa)[0]
+    kupione = []                        # [(minuta, poziom, id, cena)] — zakupy u zbrojmistrza (sklep kowala)
+    zakupy_efekt = []                   # efekt_zakupow: [{min, poziom, rybki, szansa_przed/po, czas_przed/po}]
+    zdarzenia = []                      # [(minuta, rodzaj)] nagrody: poziom, przedmiot, lup, pet, zagroda, straznik
+    komplety = G.get("komplety") or {}
     pocz = Ds["poczatek"]["procent"]
     pamiec = {"klucz": None, "opis": None, "lup": None}
     wersja = [0]
+    szacunki = {}
+
+    def wart_przedmiotu(pid, poziom=None):
+        p = kowal["przedmioty"][pid]["poziom"] if poziom is None else poziom
+        return wartosc(klasa, LK.statystyki(Dk, pid, p))
+
+    def zestaw_gracza(posiadane=None, poziomy=None):
+        """Sklep kowala: w każdym slocie posiadany przedmiot o największej wartości dla klasy (gracz zakłada w
+        przymierzalni to, co mu pomaga). posiadane/poziomy — „co by było, gdyby” (zakup, ulepszenie)."""
+        naj = {}
+        for pid in Dk["klasy"][klasa]["wszystkie"]:
+            if pid in (posiadane if posiadane is not None else kowal["przedmioty"]):
+                pz = (poziomy or {}).get(pid, kowal["przedmioty"][pid]["poziom"] if pid in kowal["przedmioty"] else 0)
+                w = wart_przedmiotu(pid, pz)
+                s = Dk["przedmioty"][pid]["slot"]
+                if s not in naj or w > naj[s][0] + 1e-9:
+                    naj[s] = (w, pid)
+        return [naj[s][1] for s in sorted(naj)]
+
+    def premia_kompletow(zal):
+        mody = []
+        if komplety:
+            ile = {}
+            for pid in zal:
+                z = Dk["przedmioty"][pid].get("zestaw")
+                if z:
+                    ile[z] = ile.get(z, 0) + 1
+            for z, K in komplety.items():
+                if ile.get(z, 0) >= K["czesci"]:
+                    mody.append(K["mod"])
+        return mody
+
+    def wartosc_zestawu(zal, poziomy=None):
+        s = sum(wart_przedmiotu(pid, (poziomy or {}).get(pid)) for pid in zal)
+        return s + sum(wartosc(klasa, m) for m in premia_kompletow(zal))
 
     def bohater():
         klucz = (L, wersja[0], wygrane == 0)
         if pamiec["klucz"] != klucz:
             mody = []
-            if kowal is not None:
+            if sklep_kowala:
+                zal = zestaw_gracza()
+                mody.append(_czysty(G, LK.mod(Dk, klasa, kowal, zal), "kowala"))
+                for m in premia_kompletow(zal):
+                    mody.append(_czysty(G, m, "kompletu"))
+            elif kowal is not None:
                 zal = [q for q in LK.zalozone(Dk, klasa, kowal, None) if Dk["przedmioty"][q].get("slot") not in sklep]
                 mk = LK.mod(Dk, klasa, kowal, zal)
                 if Dk["klasy"][klasa]["tarcza"] and "OffHand" in sklep and not any(
@@ -634,7 +833,7 @@ def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_m
     def kamien(nazwa):
         kamienie[nazwa] = {"min": czas / 60.0, "min_aktywne": (czas - t_trening) / 60.0, "poziom": L, "walki": walki,
                            "przegrane": przegrane, "zarobione": zarobione, "wydane": wydane, "zloto": zloto,
-                           "gemy": gemy, "wytrenowane": sum(wytren.values()), "przedmioty": len(sklep)}
+                           "gemy": gemy, "wytrenowane": sum(wytren.values()), "przedmioty": len(sklep) + len(kupione)}
 
     def nalicz_zagrode():
         """Rybki z petów stojących w zagrodzie od ostatniego naliczenia (D-153; tylko w grze — gracz cały czas w grze)."""
@@ -699,6 +898,7 @@ def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_m
         k = gdzie(bi, si)
         if k not in strefy:
             strefy[k] = {"wejscie_min": czas / 60.0, "poziom": L, "walki": 0, "przegrane": 0}
+            zdarzenia.append((czas / 60.0, "zagroda"))
             if len(strefy) > 1:
                 nowosc(poprzednia[0])
             poprzednia[0] = k
@@ -729,10 +929,67 @@ def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_m
                 if it["klasa"] in ("*", klasa) and it["poziom"] <= L and it["cena"] <= zloto
                 and moc(it["mod"]) > moc_slotu(it["slot"])]
 
+    def oferta_kowala():
+        """Sklep kowala: zakupy i ulepszenia, na które gracza stać i które coś mu dają → [(zysk / Rybkę, rodzaj, id,
+        koszt)]. Zysk = wartość założonego zestawu po zmianie − przed (WARTOSC_PUNKTU, z premią za komplet)."""
+        zal = zestaw_gracza()
+        teraz = wartosc_zestawu(zal)
+        w = []
+        mat = kowal["materialy"]
+        for pid in Dk["klasy"][klasa]["wszystkie"]:
+            P = Dk["przedmioty"][pid]
+            if LK.posiada(kowal, pid):
+                if pid not in zal:
+                    continue
+                k = LK.koszt(Dk, pid, kowal["przedmioty"][pid]["poziom"])
+                if k is None or k["zloto"] > zloto or k["materialy"] > mat:
+                    continue
+                po = {pid: kowal["przedmioty"][pid]["poziom"] + 1}
+                zysk = wartosc_zestawu(zal, po) - teraz
+                if zysk > 1e-9:
+                    w.append((zysk / max(k["zloto"], 1), "ulepszenie", pid, k["zloto"]))
+            elif P["poziom"] <= L and P["cena"] <= zloto:
+                pos = set(kowal["przedmioty"]) | {pid}
+                nowy = zestaw_gracza(pos, {pid: 0})
+                zysk = wartosc_zestawu(nowy, {pid: 0}) - teraz
+                if zysk > 1e-9:
+                    w.append((zysk / max(P["cena"], 1), "zakup", pid, P["cena"]))
+        w.sort(key=lambda t: (-t[0], t[2]))
+        return w
+
     def miasto():
-        """Wizyta w miasteczku: kowal (rozbiórka zapasu, ulepszenia od najtańszego) i sklep. → czy coś kupiono."""
+        """Wizyta w miasteczku: kowal (rozbiórka zapasu, ulepszenia od najtańszego) i sklep. → czy coś kupiono.
+        Sklep kowala (SKLEP_Z_KOWALA): zakupy i ulepszenia razem, najpierw to, co daje najwięcej na Rybkę."""
         nonlocal kowal, ulepszen
         kupiono = False
+        if sklep_kowala:
+            for pid in Dk["klasy"][klasa]["przedmioty"]:
+                while LK.posiada(kowal, pid) and kowal["przedmioty"][pid]["zapas"] > 0:
+                    _ok, kowal, _z = LK.rozbierz(Dk, kowal, klasa, pid)
+            przed = pamiec_efektu()
+            while True:
+                of = oferta_kowala()
+                if not of:
+                    break
+                _z, rodzaj, pid, c = of[0]
+                if rodzaj == "zakup":
+                    ok, nowe, _info = LK.kup(Dk, kowal, klasa, L, zloto, pid)
+                    if not ok:
+                        raise ValueError("kupno %s odrzucone: %s" % (pid, nowe))
+                    kowal = nowe
+                    wydaj("przedmioty", c)
+                    kupione.append((round(czas / 60.0, 2), L, pid, c))
+                    zdarzenia.append((czas / 60.0, "przedmiot"))
+                else:
+                    ok, k, _ile = LK.plan_ulepszenia(Dk, kowal, klasa, pid)
+                    wydaj("kowal", k["zloto"])
+                    kowal = LK.ulepsz(Dk, kowal, pid, k)
+                    ulepszen += 1
+                kupiono = True
+            if kupiono:
+                wersja[0] += 1
+                zmierz_efekt(przed)
+            return kupiono
         if kowal is not None:
             for pid in Dk["klasy"][klasa]["przedmioty"]:
                 while LK.posiada(kowal, pid) and kowal["przedmioty"][pid]["zapas"] > 0:
@@ -766,7 +1023,57 @@ def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_m
             wersja[0] += 1
         return kupiono
 
+    def _proba(opis, gat, pz, n):
+        los2 = random.Random("efekt|%s|%d|%d" % (klasa, ziarno, len(zakupy_efekt)))
+        wyg, t = 0, 0.0
+        for _ in range(n):
+            r = silnik.symuluj(opis, {"potwor": gat, "poziom": pz}, los2.randrange(1, 2 ** 31 - 1))
+            wyg += r["wynik"] == "wygrana"
+            t += r["czas"]
+        return wyg / float(n), t / float(n)
+
+    def pamiec_efektu():
+        """Przed wizytą z zakupem: szansa ze Strażnikiem tej krainy (na jego poziomie — cel, do którego gracz idzie;
+        nie nasyca się jak walki w zagrodzie) i czas walki z potworem obecnej zagrody na poziomie gracza + 1."""
+        if efekt_zakupow <= 0:
+            return None
+        s = biomy[b]["strefy"][i]
+        sg = biomy[b]["strefy"][-1]
+        pz = min(max(L + 1, s["od"]), s["do"])
+        opis, _ = bohater()
+        p, _t = _proba(opis, sg["gatunek"], sg["od"], efekt_zakupow)
+        _p, t = _proba(opis, s["gatunek"], pz, efekt_zakupow)
+        return {"min": round(czas / 60.0, 2), "poziom": L, "gatunek": s["gatunek"], "poziom_potwora": pz,
+                "straznik": sg["gatunek"], "poziom_straznika": sg["od"],
+                "szansa_przed": p, "czas_przed": t, "wydane_przed": wydane, "kupione_przed": len(kupione)}
+
+    def zmierz_efekt(przed):
+        if przed is None:
+            return
+        opis, _ = bohater()
+        p, _t = _proba(opis, przed["straznik"], przed["poziom_straznika"], efekt_zakupow)
+        _p, t = _proba(opis, przed["gatunek"], przed["poziom_potwora"], efekt_zakupow)
+        k0 = przed.pop("kupione_przed")
+        przed.update({"szansa_po": p, "czas_po": t, "koszt": wydane - przed.pop("wydane_przed"),
+                      "zakupow": len(kupione) - k0, "kupione": [k[2] for k in kupione[k0:]],
+                      "bron": any(Dk["przedmioty"][k[2]]["slot"] == "Weapon" for k in kupione[k0:])})
+        zakupy_efekt.append(przed)
+
+    def szacuj(strefa):
+        """Styl „wejscie_szansa”: jak pewnie gracz czuje się w następnej zagrodzie — udział wygranych w 24 walkach
+        (stałe ziarna) z jej najsłabszym potworem; pamiętane dla stanu bohatera."""
+        opis, _ = bohater()
+        k = (pamiec["klucz"], strefa["gatunek"], strefa["od"])
+        if k not in szacunki:
+            los3 = random.Random("szacunek|%s|%s|%d" % (klasa, strefa["gatunek"], strefa["od"]))
+            szacunki[k] = sum(silnik.symuluj(opis, {"potwor": strefa["gatunek"], "poziom": strefa["od"]},
+                                             los3.randrange(1, 2 ** 31 - 1))["wynik"] == "wygrana"
+                              for _ in range(24)) / 24.0
+        return szacunki[k]
+
     def stac_na_cos():
+        if sklep_kowala:
+            return bool(oferta_kowala())
         if kowal is not None:
             mat = kowal["materialy"] + Dk["rozbiorka"]["materialy"] * sum(p["zapas"] for p in kowal["przedmioty"].values())
             for pid in LK.zalozone(Dk, klasa, kowal, None):
@@ -826,6 +1133,7 @@ def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_m
                     jajka[j["id"]] = jajka.get(j["id"], 0) + 1
                     pid = LP.losuj(Dp, j, los.random())
                     if pid not in pety:
+                        zdarzenia.append((czas / 60.0, "pet"))
                         nowosc(poprzednia[0])
                     pety[pid] = pety.get(pid, 0) + 1
                     naj = max(pety, key=lambda q: (rzadkosc_nr[LP.pet(Dp, q)["rzadkosc"]], ranga_peta[q]))
@@ -846,7 +1154,7 @@ def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_m
             czas = t
             continue
         cel = biomy[b]["strefy"][cel_i]
-        gat = cel["gatunek"]
+        gat = m.get("gatunek") or cel["gatunek"]
         czas += CZAS["dojscie_s"][cel["ranga"]]
         if czas < wolny_od:                    # blokada po walce oglądanej szybciej niż ×1
             t_blokada += wolny_od - czas
@@ -854,7 +1162,22 @@ def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_m
         # ------------------------------------------------------------ walka (port silnika)
         opis, premia = bohater()
         ziarno_walki = los.randrange(1, 2 ** 31 - 1)
-        r = silnik.symuluj(opis, {"potwor": gat, "poziom": m["poziom"]}, ziarno_walki)
+        lit = G.get("litosc")
+        n_lit = straznicy[biomy[b]["id"]]["przegrane"] if (lit and cel["straznik"]) else 0
+        if n_lit:                              # propozycja „litosc”: osłabiony Strażnik tylko na tę walkę
+            k_lit = min(lit["maks"], lit["za_przegrana"] * n_lit)
+            orig = silnik.PRZECIWNICY[gat]
+            slab = copy.deepcopy(orig)
+            slab["modyfikatory"]["zycie"] = round(slab["modyfikatory"].get("zycie", 0) - k_lit, 4)
+            slab["bron"] = [x * (1 - k_lit) for x in slab["bron"]]
+            slab["statystyki"]["sila"] = [x * (1 - k_lit) for x in slab["statystyki"]["sila"]]
+            silnik.PRZECIWNICY[gat] = slab
+            try:
+                r = silnik.symuluj(opis, {"potwor": gat, "poziom": m["poziom"]}, ziarno_walki)
+            finally:
+                silnik.PRZECIWNICY[gat] = orig
+        else:
+            r = silnik.symuluj(opis, {"potwor": gat, "poziom": m["poziom"]}, ziarno_walki)
         wygrana = r["wynik"] == "wygrana"
         znany = gat in znane
         if cel["straznik"]:
@@ -887,6 +1210,7 @@ def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_m
         xp_walki = lup["doswiadczenie"] + dod["doswiadczenie"]
         L, xp, awanse = LS.awans(Ds, L, xp, xp_walki)
         gemy += Ds["gemy"]["za_poziom"] * awanse
+        zdarzenia.extend([(czas / 60.0, "poziom")] * awanse)
         if awanse:
             if czas - ost_awans > bez_awansu:
                 bez_awansu, bez_awansu_gdzie = czas - ost_awans, gdzie(b, cel_i)
@@ -902,15 +1226,20 @@ def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_m
             zloto_walki = lup["zloto"] + dod["zloto"]
             zloto += zloto_walki
             zarobione += zloto_walki
+            zloto_max = max(zloto_max, zloto)
             gemy += lup.get("gemy", 0)
             if cel["straznik"] and ("straznik_" + biomy[b]["id"]) not in kamienie:
                 gemy += Ds["gemy"]["za_straznika"]      # pierwsze pokonanie Strażnika (serwer stanu)
             m["od"] = czas + M[b][cel_i]["odrodzenie"]
+            dm = M[b][cel_i].get("domieszka")
+            if dm:
+                m["gatunek"] = dm[0] if los.random() < dm[1] else None
             if kowal is not None:
                 kowal, wyn = LK.lup(Dk, kowal, klasa, cel["ranga"], los.random(), los.random())
                 if wyn:
                     lupow += 1
                     if wyn["nowy"]:
+                        zdarzenia.append((czas / 60.0, "lup"))
                         wersja[0] += 1
             if wygrane == 1:
                 kamien("pierwsza_wygrana")
@@ -931,6 +1260,7 @@ def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_m
             z_rzedu = 0
             if cel["straznik"]:
                 kamien("straznik_" + biomy[b]["id"])
+                zdarzenia.append((czas / 60.0, "straznik"))
                 t_od, afk_od = biom_od[biomy[b]["id"]]
                 biom_min[biomy[b]["id"]] = {"min": (czas - t_od) / 60.0,
                                             "min_aktywne": (czas - t_od - (t_trening - afk_od)) / 60.0}
@@ -953,7 +1283,9 @@ def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_m
                 farma -= 1
                 if farma > 0:
                     continue
-            if L >= prog:
+            if L >= prog or (S.get("wejscie_szansa") and not nastepna["straznik"]
+                             and L >= max(nastepna["od"] - S.get("wejscie_ponizej", 2), min_wejscia.get((b, i + 1), 0))
+                             and szacuj(nastepna) >= S["wejscie_szansa"]):
                 czas += abs(nastepna["x"] - x) / v
                 x = nastepna["x"]
                 i += 1
@@ -1003,7 +1335,7 @@ def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_m
         "przegrane": przegrane, "zloto": zloto, "zarobione": zarobione, "wydane": wydane, "stracone": stracone,
         "kamienie": kamienie, "strefy": strefy, "straznicy": straznicy, "utknal_w": gdzie(b, i) if not ukonczone else "",
         "wytrenowane": sum(wytren.values()), "wytrenowane_staty": dict(wytren), "ulepszen": ulepszen,
-        "lupow_przedmiotow": lupow, "jajek": sum(jajka.values()), "pet": aktywny or "", "sklep": len(sklep),
+        "lupow_przedmiotow": lupow, "jajek": sum(jajka.values()), "pet": aktywny or "", "sklep": len(sklep) + len(kupione),
         "min_aktywne": (czas - t_trening) / 60.0, "gemy": gemy, "zarobione_zagroda": zarobione_zagroda,
         "wydane_na": dict(wydane_na), "ulepszen_stanowisk": ulepszen_stanowisk, "wzmacniaczy": wzmacniaczy,
         "zagroda_poziom": zagroda_poz, "biomy_min": biom_min,
@@ -1012,6 +1344,8 @@ def przejscie(G, klasa, tryb, wariant, ziarno, limit_min=None, sledz=None, afk_m
         "bez_awansu_min": bez_awansu / 60.0, "bez_awansu_gdzie": bez_awansu_gdzie,
         "bez_nowosci_min": bez_nowosci / 60.0, "bez_nowosci_gdzie": bez_nowosci_gdzie,
         "seria_potwora": seria_max, "seria_potwora_kto": seria_max_gat, "walki_gatunku": walki_gat,
+        "kupione": kupione, "zakupy": zakupy_efekt, "zdarzenia": [(round(t, 2), r) for t, r in zdarzenia],
+        "zloto_max": zloto_max,
     }
 
 
@@ -1048,7 +1382,8 @@ def podsumuj(wyniki):
          "utknal_w": _najczestszy([w["utknal_w"] for w in wyniki])}
     for pole in ("czas_min", "poziom", "walki", "przegrane", "zarobione", "wydane", "stracone", "zloto", "wytrenowane",
                  "ulepszen", "jajek", "min_trening", "min_miasto", "min_walk", "min_blokady", "min_odrodzenia",
-                 "min_aktywne", "gemy", "zarobione_zagroda", "ulepszen_stanowisk", "wzmacniaczy", "zagroda_poziom"):
+                 "min_aktywne", "gemy", "zarobione_zagroda", "ulepszen_stanowisk", "wzmacniaczy", "zagroda_poziom",
+                 "sklep", "zloto_max"):
         P[pole] = rozklad([w[pole] for w in ok])
     P["wydane_na"] = {k: rozklad([w["wydane_na"][k] for w in ok]) for k in (wyniki[0]["wydane_na"] if wyniki else {})}
     P["biomy_min"] = {}
