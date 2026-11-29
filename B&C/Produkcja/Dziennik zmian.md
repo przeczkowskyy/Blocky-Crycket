@@ -16,6 +16,10 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Gdzie:** `tools/studio/pet_lasu_podglad.luau` → `Workspace/PetLasuPodglad`, pięć postumentów w rzędzie (950…1002; −416), przed rzędem petów Bagna; 340 części. Modele bez szkieletu, pety w grze bez zmian.
 - **Poprawka po zrzucie:** poroże jelonka z Neonu przepalało się na biało i wybielało całą figurkę — teraz jest ze szkła z połyskiem i słabszym światłem.
 - **Obejrzane:** jeden zrzut całego rzędu i dwa z bliska; boków i tyłu nie porównywałem z arkuszami.
+## 2026-11-29 · Claude Code u Karola (Telegram: /promot dla agentów)
+- **Karol:** „Zrobię też taką komendę na Telegramie jak /promot Karol albo /promot Pawel i będziemy mogli promptować przez Telegram swoim agentom i dawać uwagi… Twórz instrukcje .md dla agenta Pawła”.
+- **Kod (agent):** `panel/bc/promoty.py` (kolejka, odpowiedzi na telefon bez tokenów i ścieżek), `panel/bc/telegram.py` (`/promot`, `/prompt`, `/kolejka`, `/uruchom`, `/usun`, `/pomoc`, wątek odpowiedzi agenta, nazwa bota z getMe), `panel/bc/rdzen.py` (sekcja `telegram_agent` tylko lokalna), Ustawienia → Telefon (włącznik), konsola `panel/narzedzia/promoty.py`, test `panel/testy/test_telegram_promot.py`; README i INSTALACJA (drugi bot, prywatność). Testy panelu 724 OK. Panel u Karola zrestartowany, `/promot` u Karola włączony (uwagi innych: kolejka).
+- **Instrukcja dla Pawła:** [[Telegram — polecenia dla agenta (instrukcja dla Pawła)]] (własny bot, prywatność, numery, plik ustawień, włącznik, próba; jak oddać log), wysłana na Telegram. Każdy przebieg idzie na subskrypcji właściciela komputera — dlatego uwagi drugiej osoby domyślnie czekają w kolejce.
 
 ## 2026-11-29 · Claude Code u Pawła (Acorny v2 według wytycznych „chunky toy” — obok starego)
 - **Pytanie Pawła** (z wklejonymi wytycznymi stylu: masywne bryły, głowa 45–55% wysokości, jeden akcent, czyste kolory, porządna hierarchia): „jak byś przebudował go, nie usuwając tego starego?”.

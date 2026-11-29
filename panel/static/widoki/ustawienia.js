@@ -162,7 +162,52 @@ export default {
         przelacz));
       const zadania = await wierszZadanAgenta();
       if (zadania) czesci.push(zadania);
+      const telegramAgent = await wierszTelegramAgenta();
+      if (telegramAgent) czesci.push(telegramAgent);
       c.replaceChildren(...czesci);
+    }
+
+    // Polecenia z Telegrama dla agenta tej osoby (/promot, 29.11.2026): wydają JEJ tokeny Claude, więc włącza je tylko
+    // osoba przy swoim komputerze (konfiguracja lokalna telegram_agent, domyślnie wyłączone). Stary serwer bez trasy
+    // (404) albo bez bota — wiersza nie ma.
+    async function wierszTelegramAgenta() {
+      if (!ctx.jest("telegram")) return null;
+      let ta;
+      try {
+        ta = await ctx.api("/api/telegram/agent");
+      } catch (e) {
+        return null;
+      }
+      const wl = !!ta.wlaczony;
+      const zmien = async (cialo, komunikat) => {
+        try {
+          await ctx.api("/api/telegram/agent", { metoda: "POST", cialo });
+          toast(komunikat, "ok");
+        } catch (e) {
+          toast(e.message || "Nie udało się zmienić ustawienia.", "blad");
+        }
+        rysujTelefon();
+      };
+      const przelacz = el("button", { type: "button", class: "przycisk maly" + (wl ? "" : " glowny"), disabled: !ta.ja },
+        el("span", null, wl ? "Wyłącz" : "Włącz"));
+      przelacz.addEventListener("click", () => {
+        przelacz.disabled = true;
+        zmien({ wlaczony: !wl }, !wl ? "Twój agent przyjmuje polecenia z Telegrama (/promot)." : "Polecenia z Telegrama wyłączone.");
+      });
+      const NAPISY = { kolejka: "do kolejki uwag (uruchamiasz je sam)", uruchom: "uruchamiają agenta od razu", odrzuc: "są odrzucane" };
+      const wybor = el("select", { class: "pole", "aria-label": "Polecenia innych osób", disabled: !ta.ja },
+        ...(ta.od_innych_mozliwe || Object.keys(NAPISY)).map((k) =>
+          el("option", { value: k, selected: k === ta.od_innych },"Polecenia innych osób: " + (NAPISY[k] || k))));
+      wybor.addEventListener("change", () => zmien({ od_innych: wybor.value }, "Zapisano: polecenia innych osób " + (NAPISY[wybor.value] || wybor.value) + "."));
+      const kto = ta.ja ? "/promot " + ta.ja + " … na Telegramie uruchamia Twojego agenta na tym komputerze." : "Panel nie wie, czyj to komputer — ustaw raz: git config bc.osoba \"Imię\" i zrestartuj panel.";
+      const bez = ta.bot_wlaczony ? "" : " Bot Telegram nie jest ustawiony na tym komputerze (plik telegram.json w danych lokalnych, patrz INSTALACJA.md).";
+      return el("div", { class: "wiersz telefon-agent" },
+        el("span", { class: "znacznik " + (wl ? "ok" : "uwaga") }, ikona("agent")),
+        el("span", { class: "wiersz-tekst" },
+          el("strong", null, wl ? "Polecenia z Telegrama: włączone" : "Polecenia z Telegrama: wyłączone"),
+          el("span", { class: "cichy-tekst" }, kto + bez + (ta.kolejka ? " W kolejce uwag: " + ta.kolejka + " (/kolejka)." : "")),
+          wl ? wybor : null),
+        przelacz);
     }
 
     // Zadania przypisane do agenta tej osoby (16.11.2026): samo uruchamianie wydaje JEJ tokeny Claude, więc włącza
