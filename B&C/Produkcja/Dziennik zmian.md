@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Pawła (trzy zadania dla agenta Karola)
+- **Polecenie Pawła:** „dodaj taski dla agenta Karola: animacja bram, żeby została dopracowana — można użyć Claude Design, żeby była jak najlepsza — tak samo animacja trafiania rzadkich petów oraz animacje tych rzadkich petów”.
+- **Zadania.md:** zadanie o scence króla rozszerzone na całą animację Bramy Leśnej; dwa nowe — animacja trafienia rzadkich petów w `JajkoKoroweClient` (plik Pawła, zgoda Pawła na zmiany) i animacje rzadkich petów (klipy + efekty rzadkości w grze). Z zadania o planszach petów Dżungli wypadł dublujący się fragment o efektach.
+- **Raport dla Karola 2026-11-29:** te trzy zadania na początku sekcji 2.
+
 ## 2026-11-29 · Claude Code u Pawła (pety Dżungli dopracowane i wgrane do gry; dźwięki i komiksowy pokaz wyklucia)
 - **Polecenie Pawła:** „popraw te pety z jajka dżungli, ulepsz je i potem zaimplementuj zmienione pety do gry… wygeneruj sobie dźwięki crackowania jajka, ewentualnie zabierz skądś, oraz dźwięki przy animacji tych najrzadszych petów… żeby efekty były bardziej komiksowe, może zbuduj ją sobie w Claude Designie”; potem: „przed wgraniem petów popraw jeszcze… tukan żeby miał troszkę krótszy ten nos… wszystkie je ulepsz… i wtedy dopiero je wgrywasz”.
 - **Ocena agenta (D-114):** zgoda z poprawką — efekt komiksowy zrobiony od razu w Robloxie (w Claude Design trzeba by go pisać drugi raz, a grafiki z projektu wymagałyby wgrywania); dźwięki z darmowej biblioteki Robloxa zamiast generowania i wgrywania własnych.

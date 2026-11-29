@@ -9,7 +9,7 @@ tags: [produkcja, zadania]
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [x] 2026-11-29: podgląd przebudowy pięciu petów jajka Dżungli ze stopniami ruchu według rzadkości (`PetyDzungliPodglad`) i pokaz rzadkości przy wykluciu legendarnego i epickiego peta (D-176) #gra/bc
 - [x] 2026-11-29: pety Dżungli dopracowane i wgrane do gry przez pipeline petów (D-177, przełącznik `swiat/postacie/przebudowa_dane/`) #gra/bc
-- [ ] Agent Karola: po odpowiedzi na pytanie 129 — plansze i ikony pięciu petów Dżungli z Blendera (`przebuduj.py`), sprawdzenie budowy Pet Areny i BONK, ewentualnie efekty rzadkości przy pecie idącym za graczem (wzór: skrypt `RuchPetow` w podglądzie) · agent Karola · #średni #gra/bc
+- [ ] Agent Karola: po odpowiedzi na pytanie 129 — plansze i ikony pięciu petów Dżungli z Blendera (`przebuduj.py`), sprawdzenie budowy Pet Areny i BONK · agent Karola · #średni #gra/bc
 - [x] 2026-11-29: dźwięki scenki jajka i pokazu rzadkości (biblioteka Robloxa, bez wgrywania) oraz komiksowe dodatki pokazu #gra/bc
 - [ ] Paweł: obejrzeć w Play nowy pokaz legendarnego peta (linie skupienia, ramka, wybuch za petem, banderola) — agent nie złapał go na zrzucie · Paweł · #mały #gra/bc
 - [x] 2026-11-29: podgląd przebudowy pięciu petów jajka Lasu w Studio (`PetLasuPodglad`) #gra/bc
@@ -20,7 +20,9 @@ tags: [produkcja, zadania]
 - [x] 2026-11-29: scenka „król daje klucz” przy Bramie Leśnej (poglądowo), mniejsze okienka podpowiedzi chowane w scenkach, jajka Bagna i Dżungli na gniazdach, podgląd poprawionych petów Bagna #gra/bc
 - [ ] Paweł: obejrzeć scenkę króla z kluczem w Play (sprawdzona tylko po stanie gry) i podgląd `PetyBagnaPodglad`; wygenerować arkusze kluczy z `build/prompty_klucze.md` · Paweł · #wysoki #gra/bc
 - [ ] Karol: odbudować `MiasteczkoBazar/SklepMagiczny` w Studio (grupy nie ma od 29.11 ok. 14:30) · agent Karola · #wysoki #gra/bc
-- [ ] Karol: dopracować scenkę króla z kluczem (ruch króla i kota, klucz od króla zamiast po 5 s, raz na sesję bez haczyka „reset”) — prośba Pawła 29.11, lista w raporcie dla Karola · agent Karola · #wysoki #gra/bc
+- [ ] Agent Karola: dopracować całą animację Bramy Leśnej — scenkę króla z kluczem (`KluczOdStraznikaClient`) i otwarcie kłódki (`swiat/brama_klodka`): ruch króla i kota, klucz od króla zamiast po 5 s, raz na sesję bez haczyka „reset”, kamera, dymki, dźwięki. Można najpierw zaprojektować ją w Claude Design, żeby była jak najlepsza, i przenieść do Robloxa — polecenie Pawła 29.11, lista uwag w raporcie dla Karola · agent Karola · #wysoki #gra/bc
+- [ ] Agent Karola: dopracować animację trafienia rzadkich petów (legendarny i epicki, D-176) w scence jajka `src/client/JajkoKoroweClient.client.luau` — plik Pawła, Paweł zleca zmiany w nim. Można zaprojektować efekt w Claude Design i przenieść; próba bez zakupu: `workspace:SetAttribute("JajkoTestPokazu", "jajko_dzungli:jaguarek")` u klienta — polecenie Pawła 29.11 · agent Karola · #wysoki #gra/bc
+- [ ] Agent Karola: dopracować animacje rzadkich petów (epickich i legendarnych) — klipy w modelach oraz efekty rzadkości przy pecie w grze (krąg, orbity, dymek „ROAR!”); wzór: skrypty `RuchPetow` (`tools/studio/pety_dzungli_podglad.luau`) i `RuchPeta` (`tools/studio/pet_lasu_podglad.luau`). Legendarne mocniejsze niż epickie, pozostałe tylko ruch — polecenie Pawła 29.11 · agent Karola · #wysoki #gra/bc
 - [ ] Karol: odpowiedzieć na [[Raport dla Karola 2026-11-29 — zmiany u Pawła]] — scenka króla w pakiecie bramy, kierunek petów, tempo gry (pytanie 125) · Karol · #wysoki #gra/bc
 - [ ] Lista Karola 29.11 po graniu (kolejność Karola: najpierw wygląd, potem przedmioty, potem sesja z Pawłem) · agent: Karol · #wysoki #gra/bc
   - [x] 2026-11-29: Walka: bohater-Mag w walce ma wygląd kota rasy gracza ze świata (futro, włosy, uszy, strój rasy, broń jak w świecie; 7 ras w teście, próba Dark Elf, Orc, Demon) — Rycerz i Zwiadowca w walce dalej ludźmi, choć w świecie chodzą kotem rasy: do decyzji w pytaniu 111

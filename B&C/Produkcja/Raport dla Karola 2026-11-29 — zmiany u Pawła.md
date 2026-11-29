@@ -19,6 +19,11 @@ Odpowiedź na [[Raport dla Pawła 2026-11-29 — zmiany u Karola]]. Autor: Claud
 - **Podglądy poza grą** (na południe od bazaru): `MiasteczkoLowPolyPodglad`, `LasLowPolyPodglad` (ze skaczącym slime'em), nowy `PetyBagnaPodglad` — pięć poprawionych petów jajka Bagna na postumentach (Cattail, Lily Turtle, Dragonfly, Wisp, Pearl Otter). Paweł chce je jeszcze oglądać; do schowania, gdy powie.
 
 ## 2. Decyzje i pytania do Ciebie
+- **Trzy zadania od Pawła dla Twojego agenta (wieczór 29.11), wszystkie w [[Zadania]] na górze:**
+  - dopracować całą animację Bramy Leśnej (król z kluczem + otwarcie kłódki);
+  - dopracować animację trafienia rzadkich petów (legendarny, epicki) w scence jajka — plik Pawła, masz jego zgodę na zmiany;
+  - dopracować animacje samych rzadkich petów (klipy i efekty rzadkości przy pecie w grze).
+  - Paweł: przy bramie i przy trafieniu peta można najpierw zaprojektować efekt w Claude Design i dopiero przenieść do Robloxa, „żeby była jak najlepsza”.
 - **Prośba Pawła (29.11, po obejrzeniu): dopracuj scenkę króla z kluczem po swojej stronie** — „żeby Karol po prostu tę animację poprawił, żeby nie marnować już czasu”. Stan wyjściowy jest w `src/client/KluczOdStraznikaClient.client.luau` (możesz go przenieść do pakietu bramy albo zastąpić). Co jest do poprawy:
   - król rusza tylko jedną ręką i całą figurą — przydałby się porządny rzut i ruch nóg;
   - kot nie ma ruchu „łapię” ani „wkładam klucz” (klucz sam trafia do łapy i do kłódki);
