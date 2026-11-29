@@ -2,6 +2,27 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T10:49:14+01:00",
- "prace": []
+ "aktualizacja": "2026-11-29T10:51:02+01:00",
+ "prace": [
+  {
+   "id": "napisy-ang-2911",
+   "tytul": "Napisy po angielsku w krainach i na mapie Teleportu",
+   "stan": "w_toku",
+   "start": "2026-11-29T10:51:02+01:00",
+   "koniec_szacowany": "2026-11-29T12:15:00+01:00",
+   "aktualizacja": "2026-11-29T10:51:02+01:00",
+   "obszary": [
+    "swiat/las_pas_gra/**",
+    "swiat/bagno_pas_gra/**",
+    "swiat/dzungla_pas_gra/**",
+    "swiat/teleport_chmury/**",
+    "studio:LasPasGra",
+    "studio:BagnoPasGra",
+    "studio:DzunglaPasGra",
+    "studio:TeleportChmury"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
