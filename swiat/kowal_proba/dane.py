@@ -44,6 +44,9 @@ KATALOG_SKLEPU = os.path.join(REPO, "swiat", "postacie", "sklep_przedmioty.json"
 # 27.11.2026 (UI broni, D-167): bronie Maga i Zwiadowcy z puli Lv 1–10 — drugi katalog w tym samym formacie, doklejany
 # do przedmiotów katalogu sklepu (swiat/postacie/bronie_klas_sklep.py; liczby robocze); kilka broni w jednym stopniu
 KATALOG_BRONI = os.path.join(REPO, "swiat", "postacie", "bronie_klas_sklep.json")
+# 29.11.2026 (Paweł: „wgrajmy te nowe itemki do gry”, D-182; agent Pawła): zbroje zestawów Lasu z puli Lv 1–10 — trzeci
+# katalog w tym samym formacie (swiat/postacie/zestawy_sklep.py; liczby robocze), doklejany tak samo jak bronie puli
+KATALOG_ZESTAWOW = os.path.join(REPO, "swiat", "postacie", "zestawy_sklep.json")
 STOPIEN_STARTOWY = "start"
 BAZAR = os.path.join(REPO, "swiat", "miasteczko_bazar")
 ZESTAWY_BOHATEROW = ("rycerz", "zwiadowca", "kot_mag")
@@ -70,6 +73,9 @@ def katalog_sklepu():
         KS = json.load(f)
     if os.path.isfile(KATALOG_BRONI):
         with open(KATALOG_BRONI, encoding="utf-8") as f:
+            KS["przedmioty"] = list(KS["przedmioty"]) + list(json.load(f)["przedmioty"])
+    if os.path.isfile(KATALOG_ZESTAWOW):
+        with open(KATALOG_ZESTAWOW, encoding="utf-8") as f:
             KS["przedmioty"] = list(KS["przedmioty"]) + list(json.load(f)["przedmioty"])
     return KS
 

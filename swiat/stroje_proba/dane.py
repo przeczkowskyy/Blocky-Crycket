@@ -46,6 +46,9 @@ KATALOG_SKLEPU = os.path.join(REPO, "swiat", "postacie", "sklep_przedmioty.json"
 # akcesorium z ReplicatedStorage/BronieKlas (Ubieranie.luau); przymierzalnia zna je, żeby kowal mógł je założyć
 KATALOG_BRONI = os.path.join(REPO, "swiat", "postacie", "bronie_klas_sklep.json")
 EKWIPUNEK_BRONI = os.path.join(REPO, "swiat", "postacie", "wynik", "bronie_klas", "ekwipunek.json")  # korekty kota
+# 29.11.2026 (Paweł: „wgrajmy te nowe itemki do gry”, D-182; agent Pawła): zbroje zestawów Lasu z puli Lv 1–10 — bez brył
+# przymierzalni i bez akcesorium; bryły na kota rysuje klient (src/shared/StrojeKota.luau) z atrybutu stroju
+KATALOG_ZESTAWOW = os.path.join(REPO, "swiat", "postacie", "zestawy_sklep.json")
 ID_PULI = "pula"
 NAZWA_PULI = "broń Lv 1–10"
 ZRODLA = os.path.join(TU, "zrodla")
@@ -339,6 +342,31 @@ def _bronie_puli(klucz, K):
     return wynik
 
 
+def _zbroje_puli(klucz, K):
+    """Zbroje zestawów Lasu z puli Lv 1–10 (zestawy_sklep.json, D-182) → przedmioty bez segmentów i bez akcesorium.
+    Przymierzalnia zna je, żeby kowal mógł je założyć (atrybut stroju gracza); na kocie rysuje je klient
+    (src/shared/StrojeKota.luau). Dochodzą do stopnia „pula” klasy, po broniach."""
+    if not os.path.isfile(KATALOG_ZESTAWOW):
+        return collections.OrderedDict()
+    wpisy = sorted((p for p in _czytaj_json(KATALOG_ZESTAWOW)["przedmioty"] if p["klasa"] == klucz),
+                   key=lambda p: (p["poziom"], p["id"]))
+    wynik = collections.OrderedDict()
+    for p in wpisy:
+        if p.get("czesci") or not p.get("stroj_kota") or p["slot"] == "Weapon":
+            raise BladDanych("zbroja puli %s: bez brył przymierzalni, ze strojem kota, nie broń" % p["id"])
+        wynik[p["id"]] = collections.OrderedDict([
+            ("nazwa", p["nazwa"]), ("slot", p["slot"]), ("kategoria", p["kategoria"]), ("cialo", "dowolne"),
+            ("klasy", list(p["klasy"])), ("czescOd", None), ("ukrywa", []), ("zestaw", None),
+            ("segmenty", []), ("strojKota", p["stroj_kota"])])
+    if wynik:
+        st = next((x for x in K.get("stopnie", []) if x["id"] == ID_PULI), None)
+        if st is not None:
+            st["przedmioty"] = list(st["przedmioty"]) + list(wynik)
+        else:
+            K.setdefault("stopnie", []).append({"id": ID_PULI, "nazwa": NAZWA_PULI, "przedmioty": list(wynik)})
+    return wynik
+
+
 # --------------------------------------------------------------------------------------------- całość
 def zbierz():
     """Słownik danych pakietu (to, co trafia do DaneStrojow.luau) + pomocnicze obiekty Pythona (do testów)."""
@@ -369,6 +397,12 @@ def zbierz():
         for i in P:
             if i in przedmioty:
                 raise BladDanych("broń puli %s powtarza istniejący przedmiot (%s)" % (i, klucz))
+        przedmioty.update(P)
+    for klucz in klasy:
+        P = _zbroje_puli(klucz, klasy[klucz])
+        for i in P:
+            if i in przedmioty:
+                raise BladDanych("zbroja puli %s powtarza istniejący przedmiot (%s)" % (i, klucz))
         przedmioty.update(P)
     for z in U["zestawy_okna"]:
         for klucz, K in klasy.items():

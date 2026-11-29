@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-30 · Claude Code u Pawła (nowe zbroje Lasu jako przedmioty gry: kowal, sklep, ekwipunek)
+- **Polecenie Pawła (noc 29/30.11):** „to weźmy, wgrajmy te nowe itemki do gry, zróbmy to, co nie zostało zrobione” — po moim zastrzeżeniu, że to pakiety Karola (kowal, przymierzalnia, sklep) i liczby będą robocze. Zrobione mimo zastrzeżenia, na wyraźne polecenie (D-114).
+- **Katalog:** `swiat/postacie/zestawy_sklep.py` → `zestawy_sklep.json` — 40 zbroi ośmiu zestawów Lasu (Mag i Zwiadowca) jako przedmioty puli Lv 1–10: wymagany poziom zestawu 1 / 3 / 6 / 9, cena 40–505 Rybek, statystyki według przepisu slotu z katalogu sklepu (liczby robocze). Ten sam tor, którym 27.11 weszły bronie puli.
+- **Pakiety Karola (zmienione na polecenie Pawła):** `swiat/kowal_proba/dane.py` i `swiat/stroje_proba/dane.py` doklejają trzeci katalog; kowal ma 122 przedmioty (358 przypadków wzorcowych), przymierzalnia 130 (nowe bez brył i bez akcesorium, pole `strojKota`). Testy dostosowane do nowych ilości: kowal 36/36, sklep 28/28 (nowy test kupna zbroi puli), przymierzalnia 29/30 — `test_4b` (haczyk w aktorach walki) pada także bez tych zmian. Logiki Luau i jej luster nie zmieniałem.
+- **Okna:** `ShopClient` pokazuje Magowi i Zwiadowcy tylko nowe przedmioty z ikonami 2D (stary katalog zostaje w danych serwera, gracz go nie widzi; Wojownik widzi sklep jak dotąd); `tools/indeks_dane.py --bez-ikon` dopisuje do `IndeksPrzedmioty` 50 przedmiotów puli, więc podpowiedź zna ich statystyki, cenę i poziom.
+- **Sprawdzone w Play (Mag, 15. poziom):** oferta 25 nowych przedmiotów; kupno szlafroka, rękawic, kapci i pasa — założone od razu i widoczne na kocie; hełm z 1. poziomu nie zdjął lepszego starego kapelusza (reguła kowala), po „Załóż” wszedł na kota; okno sklepu z ikonami 2D i kartą ze statystykami (zrzut w panelu). **Nie sprawdzone:** Zwiadowca w sklepie, ulepszanie nowych zbroi u kowala, drugi gracz.
+- **Znane:** stare przedmioty kupione wcześniej leżą jeszcze w plecaku gracza; liczby nowych zbroi nie przeszły przez symulator przejścia; przy próbie klawisz E obok stoiska odpalił scenkę Bramy Leśnej (brama i stoisko są blisko siebie).
+
 ## 2026-11-29 · Claude Code u Pawła (uwaga Pawła do lasu w płaskich kolorach)
 - Paweł obejrzał w Play `Workspace/LasPlaskiPodglad` (agent Karola, 29.11 22:01: kopia lasu w płaskich kolorach z obrysem w ścianach): „strasznie gruba jest ta kreska… żeby nominalnie była tak cienka jak na postaci gracza”. Zadanie dla agenta Karola w [[Zadania]] i wiersz w raporcie dla Karola.
 - Poprawka zapisu: w zadaniu z wieczora stało „obrys nieco grubszy” — Paweł miał na myśli cieńszy; zadanie zastąpione.

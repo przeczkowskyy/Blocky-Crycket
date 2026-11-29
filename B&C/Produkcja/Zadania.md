@@ -70,7 +70,8 @@ tags: [produkcja, zadania]
   - [x] 2026-11-29: Fontanna — fontanna życzeń zamiast studni (niecka z wodą, złote rybki-monety, strumienie, złota ryba na szczycie), front wolny pod podpowiedź E; funkcja w propozycji D-174
 
 - [ ] Balans 29.11, wdrożenie po wyborze Karola (pytanie 125): liczby broni puli i zestawów, Strażnicy, „litość” Strażnika, mieszane zagrody; wcześniej modele 3D części zestawów, miecze Wojownika puli, kowal: przedmiot dla każdej klasy · agent: Karol · #wysoki #gra/bc
-- [ ] Agent Karola: razem z „Balans 29.11” podmienić katalog przedmiotów na nowe zestawy z `ikony_zestawow.json` i arkuszy Wojownika, stary katalog na ciało ludzika wychodzi z gry (D-182, pytanie 134) — polecenie Pawła 29.11 · agent Karola · #wysoki #gra/bc
+- [ ] Agent Karola: „Balans 29.11” dla nowych przedmiotów — 40 zbroi Lasu jest już w kowalu i sklepie z roboczymi liczbami (`swiat/postacie/zestawy_sklep.py`, 30.11); przeliczyć je symulatorem przejścia, usunąć stary katalog do końca (wzory startowe, łup), dodać zestawy Wojownika (D-182, pytanie 134) · agent Karola · #wysoki #gra/bc
+- [x] 2026-11-30: 40 zbroi zestawów Lasu jako przedmioty gry — kowal, przymierzalnia, sklep z ikonami 2D; kupno i założenie widać na kocie (D-182) #gra/bc
 - [ ] Agent Karola: pozostałe zestawy jako stroje na kota — Wojownik (pięć zestawów z `pula_wojownika_*.py`), Bagno, Dżungla, Kartonowy Bohater; wzór brył i sposób na uszy w `src/shared/StrojeKota.luau` (D-183), id przedmiotów w atrybucie `StrojProba_<klasa>` · agent Karola · #wysoki #gra/bc
 - [x] 2026-11-29: osiem zestawów Lasu (40 części) jako stroje na kota z ikonami 2D; Index pokazuje nowe zestawy Maga i Zwiadowcy z przymiarką na kocie #gra/bc
 - [ ] Paweł: obejrzeć zestawy Lasu — okno Index → ITEMS (klik przymierza na kocie) i `Workspace/KotyZestawyPodglad`; wskazać, które części poprawić · Paweł · #mały #gra/bc

@@ -10,6 +10,8 @@
 Plików Karola nie zmienia — tylko czyta. Użycie: python tools/indeks_dane.py
 """
 import json
+import sys
+import re
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -67,9 +69,29 @@ def main():
             f"stopien = {lua_str(x['stopien'])}, poziom = {x.get('poziom', 1)}, cena = {x.get('cena', 0)}, "
             f"sprzedawany = {'true' if x.get('sprzedawany') else 'false'}, "
             f"baza = {lua_tab(x.get('baza') or {})}, krok = {lua_tab(x.get('krok') or {})} }},")
+    # 29.11.2026 (Paweł, D-182): przedmioty puli Lv 1–10 — bronie Maga i Zwiadowcy (bronie_klas_sklep.json) i zbroje
+    # zestawów Lasu (zestawy_sklep.json) — żeby podpowiedź w sklepie i ekwipunku znała ich statystyki. Zbroje mają
+    # w grze nazwy angielskie z src/shared/StrojeKota.luau (tabela OPISY). Ikon tu nie ma: są 2D w Shared.Items.
+    en = dict(re.findall(r'^\t(\w+) = \{ "([^"]+)", "[^"]+", "rbxassetid://\d+", "\w+" \},$',
+                         (ROOT / "src/shared/StrojeKota.luau").read_text(encoding="utf-8"), re.M))
+    pula = []
+    for plik in ("bronie_klas_sklep.json", "zestawy_sklep.json"):
+        sciezka = ROOT / "swiat/postacie" / plik
+        if sciezka.exists():
+            pula += json.loads(sciezka.read_text(encoding="utf-8"))["przedmioty"]
+    for x in pula:
+        klasy = x.get("klasy") or [x["klasa"]]
+        linie.append(
+            f"\t\t{{ id = {lua_str(x['id'])}, nazwa = {lua_str(en.get(x['id'], x['nazwa']))}, "
+            f"klasy = {{ {', '.join(lua_str(KLASA_GRY.get(k, k)) for k in klasy)} }}, slot = {lua_str(x['slot'])}, "
+            f"stopien = {lua_str(x['stopien'])}, poziom = {x.get('poziom', 1)}, cena = {x.get('cena', 0)}, "
+            f"sprzedawany = true, pula = true, "
+            f"baza = {lua_tab(x.get('baza') or {})}, krok = {lua_tab(x.get('krok') or {})} }},")
     linie += ["\t},", "}", ""]
     LUAU.write_text("\n".join(linie), encoding="utf-8")
-    print("ok", LUAU.relative_to(ROOT), len(it), "przedmiotów")
+    print("ok", LUAU.relative_to(ROOT), len(it), "przedmiotów katalogu +", len(pula), "z puli")
+    if "--bez-ikon" in sys.argv:   # same dane (bez ponownego przycinania ikon z renderów Blendera)
+        return
 
     IKONY.mkdir(parents=True, exist_ok=True)
     gotowe = []

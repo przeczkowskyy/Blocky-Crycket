@@ -279,14 +279,34 @@ end
 ------------------------------------------------------------ prawa strona: towar
 local KOLEJNOSC_STANU = { kup = 1, za_drogie = 2, za_niski_poziom = 3, masz = 4, zalozone = 5 }
 
+-- Paweł 29.11 (D-182: „żeby tych starych itemów w ogóle nie było, tylko same te nowe”, „ikonki 2D, a nie 3D”):
+-- nowe przedmioty mają wpis z ikoną 2D w Shared.Items (bronie puli Karola i zbroje zestawów z Shared.StrojeKota).
+-- Gdy oferta klasy gracza zawiera nowe zbroje, lada pokazuje TYLKO nowe przedmioty; stary katalog (rendery 3D)
+-- zostaje w danych serwera, ale gracz go nie widzi. Klasa bez nowych zbroi (dziś Wojownik) widzi sklep jak dotąd.
+local okNowe, ItemsNowe = pcall(function()
+	return require(RS:WaitForChild("Shared"):WaitForChild("Items"))
+end)
+local function nowyPrzedmiot(id: any): boolean
+	return okNowe and type(id) == "string" and (ItemsNowe :: any)[id] ~= nil
+end
+local function klasaMaNoweZbroje(): boolean
+	for _, w in ipairs(oferta) do
+		if type(w) == "table" and w.slot ~= "Weapon" and nowyPrzedmiot(w.id) then
+			return true
+		end
+	end
+	return false
+end
+
 local function towarNaLadzie(): { any }
 	local s = otwarte and SKLEPY[otwarte]
 	if not (s and s.towar) then
 		return {}
 	end
 	local lista = {}
+	local tylkoNowe = klasaMaNoweZbroje()
 	for _, w in ipairs(oferta) do
-		if type(w) == "table" and type(w.id) == "string" and (w.cena or 0) > 0 then
+		if type(w) == "table" and type(w.id) == "string" and (w.cena or 0) > 0 and (not tylkoNowe or nowyPrzedmiot(w.id)) then
 			table.insert(lista, w)
 		end
 	end
@@ -308,10 +328,10 @@ local function definicjaTowaru(w: any)
 		return require(RS:WaitForChild("Shared"):WaitForChild("IkonyPrzedmiotow"))
 	end)
 	return {
-		name = tostring(w.nazwa or w.id),
+		name = if nowyPrzedmiot(w.id) then tostring((ItemsNowe :: any)[w.id].name) else tostring(w.nazwa or w.id),
 		slot = w.slot,
 		category = Stan.kategoriaSlotu(w.slot or ""),
-		icon = (okIk and Ikony[w.id]) or "",
+		icon = (if nowyPrzedmiot(w.id) then (ItemsNowe :: any)[w.id].icon else nil) or (okIk and Ikony[w.id]) or "", -- 2D przed renderem 3D
 		kolor = Stan.KOLORY_STOPNI[w.stopien or ""] or Stan.KOLORY_STOPNI.start,
 		poziom = tonumber(w.ulepszenie) or 0,
 	}
