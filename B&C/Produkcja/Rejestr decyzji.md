@@ -947,3 +947,4 @@ Gra: bc
 - Kości, klipy, statystyki i szanse bez zmian — zmienia się tylko wygląd.
 - Stan: wgrane do Studio przez pipeline petów (przełącznik w modelach, stare klocki zostają w kodzie). Czeka na Karola — pytanie 129 w [[Pytania otwarte]].
 - Uwaga agenta (D-114): modele mają 54–132 części przy limicie 45 w teście pakietu — do zmierzenia na telefonie, zanim wejdzie na stałe.
+- Dopisek 29.11 (zapis agenta Karola z sesji głównej 18:59, nie podpis): Karol: „niechaj wgra wszystkie te pety, które zrobiłeś i przygotowałeś, bez problemu” — limit części peta w teście podniesiony do 150, plansze z Blendera odświeżone; status zmienia tylko podpis w panelu.
