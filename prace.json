@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T20:19:05+01:00",
+ "aktualizacja": "2026-11-29T20:19:08+01:00",
  "prace": [
   {
    "id": "bramy-2911",
@@ -85,19 +85,6 @@
    "aktualizacja": "2026-11-29T20:16:57+01:00",
    "obszary": [
     "model:jaguarek"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "przebudowa-perlowa_wydra",
-   "tytul": "Przebudowa modelu perlowa_wydra",
-   "stan": "w_toku",
-   "start": "2026-11-29T20:16:53+01:00",
-   "koniec_szacowany": "2026-11-29T21:01:53+01:00",
-   "aktualizacja": "2026-11-29T20:16:53+01:00",
-   "obszary": [
-    "model:perlowa_wydra"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
