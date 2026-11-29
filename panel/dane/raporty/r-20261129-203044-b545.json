@@ -1,0 +1,25 @@
+{
+ "id": "r-20261129-203044-b545",
+ "tytul": "Klucze, kłódki i łańcuchy bram z arkuszy Pawła (Blender)",
+ "opis_md": "**Klucze, kłódki i łańcuchy bram — z arkuszy Pawła do gry (przez Blendera)**\n\nPaweł dał 29.11 trzy arkusze (Las, Bagno, Dżungla). Zrobiłem z nich 9 modeli 3D w Blenderze — po kluczu, kłódce i ogniwie łańcucha na każdą krainę — i wgrałem je do Roblox tą samą drogą co bronie klas.\n\n- **Las:** klucz z gałązki z żołędziem w rozwidleniu i złotą obrączką, kłódka-żołądź ze złotą czapeczką i srebrnym pałąkiem, ciemne ogniwo z mchem.\n- **Bagno:** omszały trzon, główka-liść lilii z latarenką (turkusowy ognik), pałki wodne, kapiący szlam; kłódka-żaba z wyłupiastymi oczami; zardzewiałe ogniwo ze szlamem.\n- **Dżungla:** złota głowa bożka z turkusowymi oczami i pióropuszem, kamienny trzon z lianą, zęby jak schodki piramidy; kamienna kłódka owinięta złotym wężem; złote ogniwo z zygzakiem.\n\nNa planszy: z lewej arkusz Pawła, z prawej modele z Blendera.\n\nW grze: kłódka-żołądź, omszały łańcuch i klucz-żołądź wiszą już na Bramie Leśnej; żaba i wąż — na bramach do Bagna i Dżungli (osobny raport).\n\nCzego nie ma: arkusza Pustyni (brama do Pustyni ma na razie złoty klucz z klocków).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-29T20:30:44+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/klucze_bram.py",
+   "etykieta": "Moduł kluczy (Blender)"
+  },
+  {
+   "typ": "plik",
+   "cel": "assets/refs/klucze/CZYTAJ.md",
+   "etykieta": "Arkusze Pawła"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Czy modele kluczy i kłódek są dość blisko arkuszy, czy coś poprawić (np. żołądź, latarenka, wąż)?",
+ "gra": "bc"
+}
