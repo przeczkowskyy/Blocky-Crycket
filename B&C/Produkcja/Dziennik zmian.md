@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Karola (przejście pieszo do Lasu)
+- **D-170, przejście pieszo** (agent): pomiar — StreamingEnabled włączony, wszystkie krainy stale w Workspace (ok. 5,6 tys. części każda), pas Lasu zaczyna się tuż za murem (od wrót do kręgu przybycia ok. 3,5 s marszu), więc przejście nie dokłada pamięci. Zmiany przez generatory: `swiat/las_pas/kulisy.py`, `generuj.py`, `sprawdz.py` (korytarz, przerwa w ścianie, dróżka; reszta lasu identyczna), `swiat/miasteczko_bazar/generuj.py` (przerwa we wschodniej ścianie za bramą), `swiat/las_pas_gra/generuj_dane.py` (`wejscie_od_u` — cutscenka dopiero za bramą), przeliczone dane i krótkie mapy (Bagno i Dżungla bez zmian), nowe `swiat/brama_klodka/przejscie_studio.py` i `testy/proba_przejscia.py`. Próba w Play 8/8, zapis Studio 622. Do decyzji, jeśli przeszkadza: gracz, który przyszedł Teleportem przy zamkniętej bramie, dojdzie korytarzem do wrót od strony lasu (ślepy koniec ok. 35 st).
+- Uwaga: moduł cutscenki w Studio ma jeszcze polskie nazwy krain (angielskie są w repo) — w zadaniu napisów.
+
 ## 2026-11-29 · Claude Code u Karola (lista Karola po graniu w Studio)
 - **Karol** (zrzuty z gry): „gra zaczyna w końcu przybierać jakichś kolorów”, ale do poprawy: podłoga miasteczka („jakby ktoś nakleił jakiś obrazek na podłogę”), zagroda petów (prawie niewidoczna, trawa losowo), okno „TWOJE PETY” do schowania („już mamy zastępstwo”), w walce inny skin niż ten, którym gra, otoczenie miasteczka i krain („nie chcę, żeby to była po prostu platforma zabudowana budynkami”, las ma się ciągnąć daleko). Pomysły: teleport do punktów w krainie (propozycja D-175) i fontanna za Rybki z historią, przedmiotem i zadaniami (propozycja D-174). Kolejność: „Na razie zajmujemy się samym takimi wizualnymi rzeczami. Potem skręcimy w itemy i potem sobie zrobimy jeszcze sesję z Pawłem, podsumowującą”. Lista w [[Zadania]]; zaczęta poprawka skinu w walce.
 
