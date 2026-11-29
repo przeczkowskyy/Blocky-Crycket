@@ -2,24 +2,28 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T20:12:52+01:00",
+ "aktualizacja": "2026-11-29T20:13:00+01:00",
  "prace": [
   {
    "id": "bramy-2911",
    "tytul": "Bramy: scenka krola z kluczem, klucze z Blendera, kolejne bramy",
    "stan": "w_toku",
-   "etap": "Kod gotowy: krol, klucze z Blendera, bramy krain; czekam na wolne Studio",
-   "start": "2026-11-29T19:34:25+01:00",
+   "start": "2026-11-29T20:13:00+01:00",
    "koniec_szacowany": "2026-11-29T23:30:00+01:00",
-   "aktualizacja": "2026-11-29T20:12:52+01:00",
+   "aktualizacja": "2026-11-29T20:13:00+01:00",
    "obszary": [
     "swiat/brama_klodka",
+    "swiat/bramy_krain",
     "src/client/KluczOdStraznika*",
     "src/server/KluczOdStraznika*",
     "studio:BramaLesna",
-    "model:klucz_las",
-    "model:klucz_bagno",
-    "model:klucz_dzungla"
+    "studio:BramaKlodka",
+    "studio:BramyKrain",
+    "studio:KluczeBram",
+    "model:npc_krol",
+    "model:klucze_bram",
+    "swiat/postacie/klucze_bram*",
+    "swiat/postacie/npc_krol.py"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
