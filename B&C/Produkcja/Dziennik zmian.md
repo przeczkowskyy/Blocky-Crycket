@@ -6,6 +6,9 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Karola (skin w walce)
+- **Walka w wyglądzie rasy** (agent): przyczyna — wygląd kota rasy składa w świecie tylko klient (skrypt Pawła `KotRasySwiatClient`, wzory `KotyRasSwiat.Race_<rasa>`), a walka brała szablon Kota-Maga. Poprawka w `swiat/test_walki2/zrodla/Aktorzy.luau`: bryły wzoru rasy przenoszone na kości aktora walki (ten sam szkielet, klipy bez zmian), broń jak w świecie (od kowala albo startowa), bez rasy albo przy innym szkielecie — wygląd jak dotąd. Plików Pawła nie zmieniano. Test `testy/test_rasy_edit.py` (7 ras × 3 klasy), próby Play: Dark Elf, Orc, Demon. Rycerz i Zwiadowca w walce dalej ludźmi — dopisek pod [[Pytania otwarte]] #111.
+
 ## 2026-11-29 · Claude Code u Karola (przejście pieszo do Lasu)
 - **D-170, przejście pieszo** (agent): pomiar — StreamingEnabled włączony, wszystkie krainy stale w Workspace (ok. 5,6 tys. części każda), pas Lasu zaczyna się tuż za murem (od wrót do kręgu przybycia ok. 3,5 s marszu), więc przejście nie dokłada pamięci. Zmiany przez generatory: `swiat/las_pas/kulisy.py`, `generuj.py`, `sprawdz.py` (korytarz, przerwa w ścianie, dróżka; reszta lasu identyczna), `swiat/miasteczko_bazar/generuj.py` (przerwa we wschodniej ścianie za bramą), `swiat/las_pas_gra/generuj_dane.py` (`wejscie_od_u` — cutscenka dopiero za bramą), przeliczone dane i krótkie mapy (Bagno i Dżungla bez zmian), nowe `swiat/brama_klodka/przejscie_studio.py` i `testy/proba_przejscia.py`. Próba w Play 8/8, zapis Studio 622. Do decyzji, jeśli przeszkadza: gracz, który przyszedł Teleportem przy zamkniętej bramie, dojdzie korytarzem do wrót od strony lasu (ślepy koniec ok. 35 st).
 - Uwaga: moduł cutscenki w Studio ma jeszcze polskie nazwy krain (angielskie są w repo) — w zadaniu napisów.

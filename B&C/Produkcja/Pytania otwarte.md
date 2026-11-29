@@ -1108,6 +1108,8 @@ Szczegóły: do Waszej odpowiedzi agent niczego nie usuwa ani nie zamienia; stat
 **Odpowiedź:**
 - Karol (2026-11-28, na czacie; zapisał agent): „Ja osobiście byłem za tym, żeby zachować ludzkie klasy, a jedynie kot jest magiem. Wtedy nasza nazwa by została.” Paweł (lista z 28.11): w walce kot wybranej rasy. Do wspólnej decyzji agent nie zamienia ludzi na koty ani w świecie, ani w walce.
 
+Dopisek z 2026-11-29 (agent Karola, po zgłoszeniu Karola „w walce… nie pokazuje się skin, którym gram”): w walce Mag ma już wygląd kota rasy gracza ze świata (pakiet `swiat/test_walki2`, wygląd z wzorów ras Pawła). Rycerz i Zwiadowca w walce zostali ludźmi, bo w świecie skrypt Pawła pokazuje ich jako koty ras, a w walce mają ludzki szkielet — zgodnie z Twoim dopiskiem z 26.11 nic nie zamieniałem. Do wyboru: (a) w walce też koty ras (koci Rycerz i Zwiadowca, klipy na kocim szkielecie), (b) w świecie ludzie dla Rycerza i Zwiadowcy, (c) zostaje rozjazd do decyzji o kotach.
+
 ## 112. Gdzie gracz zmienia strój po usunięciu przymierzalni?
 - Przymierzalnia stała w starej wiosce i była jedynym wejściem do okna strojów; zniknęła razem z wioską (D-159).
 - Stroje z walk i od kowala zakładają się dalej same; ręcznie przebrać się nie ma gdzie.

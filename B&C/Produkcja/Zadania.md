@@ -8,11 +8,13 @@ tags: [produkcja, zadania]
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [ ] Lista Karola 29.11 po graniu (kolejność Karola: najpierw wygląd, potem przedmioty, potem sesja z Pawłem) · agent: Karol · #wysoki #gra/bc
-  - [ ] Walka: bohater gracza w walce ma wygląd jego postaci (rasa, strój), nie domyślnego kota klasy — w toku 29.11
+  - [x] 2026-11-29: Walka: bohater-Mag w walce ma wygląd kota rasy gracza ze świata (futro, włosy, uszy, strój rasy, broń jak w świecie; 7 ras w teście, próba Dark Elf, Orc, Demon) — Rycerz i Zwiadowca w walce dalej ludźmi, choć w świecie chodzą kotem rasy: do decyzji w pytaniu 111
+
   - [ ] Podłoga miasteczka: tekstura wygląda „jak naklejony obrazek” (kafle bruku z widocznymi szwami i plamami) — w toku 29.11 razem z zagrodą, tłem miasta i fontanną
 
   - [ ] Zagroda petów: prawie niewidoczna, trawa położona losowymi prostokątami — do przerobienia
-  - [ ] Okno „TWOJE PETY (PRÓBA)” z pakietu próbnego schować — jest już zastępstwo (okno PETS)
+  - [ ] Okno „TWOJE PETY (PRÓBA)” z pakietu próbnego schować — w toku 29.11 razem z resztą polskich napisów (podpowiedzi celu, cutscenka, kuźnia, jajka)
+
   - [ ] Otoczenie: za miasteczkiem dalsze miasto w tle (gracz ma czuć, że jest w środku miasta, nie na platformie); w krainach las ciągnący się daleko po bokach zamiast pustki — oszczędnie dla telefonu (bryły tła, mgła)
   - [ ] Teleport do punktów w krainie (propozycja D-175)
   - [ ] Fontanna: poprawić wygląd; funkcja w propozycji D-174
