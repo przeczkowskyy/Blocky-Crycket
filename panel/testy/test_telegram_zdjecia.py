@@ -131,6 +131,27 @@ class TestWysylki(Baza):
         self.assertEqual(self.wywolania[2][3]["photo"][1], JPG)
         self.assertEqual(len(linie), 2)
 
+    def test_5_dokument_md_po_zdjeciach_z_nazwa_ascii(self):
+        with open(os.path.join(self.kat, "Raport dla Pawła — 29.11.md"), "w", encoding="utf-8") as f:
+            f.write("# Raport\nZażółć gęślą jaźń\n")
+        plan = tz.wczytaj_plan(self.plan({"tekst": "Wstęp", "grupy": [{"zdjecia": ["a.jpg"]}],
+                                          "dokumenty": [{"plik": "Raport dla Pawła — 29.11.md", "podpis": "Log zmian"}]}))
+        self.assertEqual(plan["dokumenty"][0]["nazwa"], "Raport_dla_Pawla_-_29.11.md")
+        wynik = tz.wyslij(plan, ustaw=USTAW, pisz=lambda *_: None)
+        self.assertEqual([w[1] for w in self.wywolania], ["sendMessage", "sendPhoto", "sendDocument"])
+        dok = self.wywolania[2]
+        self.assertEqual(dok[2]["caption"], "Log zmian")
+        nazwa, dane, typ = dok[3]["document"]
+        self.assertEqual((nazwa, typ), ("Raport_dla_Pawla_-_29.11.md", "text/markdown"))
+        self.assertIn("Zażółć".encode("utf-8"), dane)
+        self.assertEqual(wynik["dokumenty"], 1)
+        # zły typ i brak pliku
+        for d in ({"plik": "a.jpg"}, {"plik": "brak.md"}, {"podpis": "bez pliku"}):
+            with self.assertRaises(tz.Blad):
+                tz.wczytaj_plan(self.plan({"dokumenty": [d]}))
+        # sam dokument to poprawny plan
+        self.assertEqual(len(tz.wczytaj_plan(self.plan({"dokumenty": [{"plik": "Raport dla Pawła — 29.11.md"}]}))["dokumenty"]), 1)
+
     def test_2_bot_wylaczony_albo_bez_grupy_nic_nie_wysyla(self):
         plan = tz.wczytaj_plan(self.plan({"tekst": "Wstęp"}))
         for ustaw in (dict(USTAW, wlaczony=False, token=None), dict(USTAW, grupy={})):

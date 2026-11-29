@@ -10,7 +10,10 @@ czyta tak samo jak panel — z danych lokalnych poza repozytorium. Token i numer
 plan.json:
     {"tekst": "wstęp zwykłym tekstem (do 3500 znaków, może być pusty)",
      "grupy": [{"podpis": "1. Miasto: …", "zdjecia": ["a.jpg", "b.jpg"]}, …],
+     "dokumenty": [{"plik": "raport.md", "podpis": "…", "nazwa": "raport.md"}, …],
      "koniec": "opcjonalna wiadomość na koniec"}
+Dokumenty (29.11.2026): pliki .md, .txt, .pdf, .json do 9 MB, każdy osobną wiadomością (sendDocument) po zdjęciach;
+„nazwa” = nazwa pliku widoczna na Telegramie (domyślnie nazwa pliku zamieniona na znaki ASCII).
 
 Ścieżki zdjęć: bezwzględne albo względem folderu z planem. Każda grupa zdjęć idzie jako jedna wiadomość: jedno zdjęcie
 z podpisem albo album (2–10 zdjęć) z podpisem przy pierwszym zdjęciu. Podpis do 1000 znaków.
@@ -38,6 +41,7 @@ MAKS_PODPIS = 1000
 MAKS_ZDJEC_W_GRUPIE = 10
 MAKS_PLIK_B = 9 * 1024 * 1024
 TYPY = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
+TYPY_DOK = {".md": "text/markdown", ".txt": "text/plain", ".pdf": "application/pdf", ".json": "application/json"}
 PRZERWA_S = 1.5
 KONIEC_WIERSZA = b"\r\n"
 
@@ -56,7 +60,8 @@ def wczytaj_plan(sciezka):
     if not isinstance(d, dict):
         raise Blad("Plan ma być obiektem JSON.")
     baza = os.path.dirname(os.path.abspath(sciezka))
-    plan = {"tekst": str(d.get("tekst") or "").strip(), "koniec": str(d.get("koniec") or "").strip(), "grupy": []}
+    plan = {"tekst": str(d.get("tekst") or "").strip(), "koniec": str(d.get("koniec") or "").strip(), "grupy": [],
+            "dokumenty": []}
     for nazwa in ("tekst", "koniec"):
         if len(plan[nazwa]) > MAKS_TEKST:
             raise Blad("Pole „%s” ma %d znaków, najwyżej %d." % (nazwa, len(plan[nazwa]), MAKS_TEKST))
@@ -85,9 +90,39 @@ def wczytaj_plan(sciezka):
                 raise Blad("Grupa %d: plik %s jest większy niż 9 MB." % (nr, os.path.basename(p)))
             pliki.append(p)
         plan["grupy"].append({"podpis": podpis, "zdjecia": pliki})
-    if not plan["tekst"] and not plan["grupy"] and not plan["koniec"]:
+    dokumenty = d.get("dokumenty") or []
+    if not isinstance(dokumenty, list):
+        raise Blad("Pole „dokumenty” ma być listą.")
+    for nr, g in enumerate(dokumenty, 1):
+        if not isinstance(g, dict) or not g.get("plik"):
+            raise Blad("Dokument %d ma być obiektem z polem „plik”." % nr)
+        p = str(g["plik"])
+        if not os.path.isabs(p):
+            p = os.path.join(baza, p)
+        roz = os.path.splitext(p)[1].lower()
+        if roz not in TYPY_DOK:
+            raise Blad("Dokument %d: dozwolone pliki %s (%s)." % (nr, ", ".join(sorted(TYPY_DOK)), os.path.basename(p)))
+        if not os.path.isfile(p):
+            raise Blad("Dokument %d: brak pliku %s." % (nr, os.path.basename(p)))
+        if os.path.getsize(p) > MAKS_PLIK_B:
+            raise Blad("Dokument %d: plik %s jest większy niż 9 MB." % (nr, os.path.basename(p)))
+        podpis = str(g.get("podpis") or "").strip()
+        if len(podpis) > MAKS_PODPIS:
+            raise Blad("Podpis dokumentu %d ma %d znaków, najwyżej %d." % (nr, len(podpis), MAKS_PODPIS))
+        plan["dokumenty"].append({"plik": p, "podpis": podpis, "nazwa": nazwa_ascii(g.get("nazwa") or os.path.basename(p))})
+    if not plan["tekst"] and not plan["grupy"] and not plan["koniec"] and not plan["dokumenty"]:
         raise Blad("Plan jest pusty.")
     return plan
+
+
+def nazwa_ascii(nazwa):
+    """Nazwa pliku do nagłówka multipart (tylko ASCII): polskie litery bez ogonków, reszta → „_”."""
+    import unicodedata
+    zam = {"ł": "l", "Ł": "L", "—": "-", "–": "-", " ": "_"}
+    s = "".join(zam.get(c, c) for c in str(nazwa))
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
+    s = "".join(c if (c.isalnum() or c in "._-") else "_" for c in s)
+    return s or "plik"
 
 
 def wieloczesciowe(pola, pliki):
@@ -179,6 +214,18 @@ def wyslij(plan, ustaw=None, pisz=print):
             wynik["zdjecia"] += len(g["zdjecia"])
             pisz("  grupa zdjęć %d z %d wysłana (%d zdj.)" % (nr, len(plan["grupy"]), len(g["zdjecia"])))
             time.sleep(PRZERWA_S * max(1, len(g["zdjecia"])))
+        for nr, g in enumerate(plan["dokumenty"], 1):
+            pola = {"chat_id": czat}
+            if g["podpis"]:
+                pola["caption"] = g["podpis"]
+            with open(g["plik"], "rb") as f:
+                dane = f.read()
+            _wywolaj(token, "sendDocument", pola,
+                     {"document": (g["nazwa"], dane, TYPY_DOK[os.path.splitext(g["plik"])[1].lower()])})
+            wynik["wiadomosci"] += 1
+            wynik["dokumenty"] = wynik.get("dokumenty", 0) + 1
+            pisz("  dokument %d z %d wysłany (%s)" % (nr, len(plan["dokumenty"]), g["nazwa"]))
+            time.sleep(PRZERWA_S)
         if plan["koniec"]:
             _wywolaj(token, "sendMessage", {"chat_id": czat, "text": plan["koniec"], "disable_web_page_preview": True})
             wynik["wiadomosci"] += 1
@@ -195,8 +242,8 @@ def main(argv=None):
     try:
         plan = wczytaj_plan(a.plan)
         zdjec = sum(len(g["zdjecia"]) for g in plan["grupy"])
-        print("Plan: tekst %d znaków, grup zdjęć %d, zdjęć %d, koniec %d znaków"
-              % (len(plan["tekst"]), len(plan["grupy"]), zdjec, len(plan["koniec"])))
+        print("Plan: tekst %d znaków, grup zdjęć %d, zdjęć %d, dokumentów %d, koniec %d znaków"
+              % (len(plan["tekst"]), len(plan["grupy"]), zdjec, len(plan["dokumenty"]), len(plan["koniec"])))
         if a.sucho:
             u = telegram.ustawienia()
             print("Na sucho — nic nie wysłano. Bot włączony: %s, grup zespołu: %d"
