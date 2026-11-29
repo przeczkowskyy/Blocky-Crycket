@@ -165,45 +165,45 @@ class TestDanych(unittest.TestCase):
         for k, t in D["teksty"].items():
             for x in (t if isinstance(t, list) else [t]):
                 self.assertFalse(zle.search(x), "tekst %s: %r" % (k, x))
-        self.assertIn("PRÓBA", D["teksty"]["tytul"])
+        # 29.11.2026 (pytanie 120): napisy kuźni po angielsku, bez znacznika „próba”, jak szyld BLACKSMITH w miasteczku
+        self.assertEqual((D["teksty"]["tytul"], D["teksty"]["szyld"]), ("BLACKSMITH", "BLACKSMITH"))
+        pl = re.compile(r"[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]|Rybk|Rybek|\bpróba|\bKuźn|\bKowal\b")
+        widoczne = [x for t in D["teksty"].values() for x in (t if isinstance(t, list) else [t])]
+        widoczne += list(D["nazwyKlas"].values()) + [s["nazwa"] for s in D["statystyki"]] + list(D["sloty"].values())
+        for x in widoczne:
+            self.assertIsNone(pl.search(x), "polski napis dla gracza: %r" % x)
 
     def test_1f_odmiana_przy_liczbie(self):
-        oczek = {0: ("materiałów", "materiałów"), 1: ("materiał", "materiału"), 2: ("materiały", "materiałów"),
-                 3: ("materiały", "materiałów"), 4: ("materiały", "materiałów"), 5: ("materiałów", "materiałów"),
-                 11: ("materiałów", "materiałów"), 12: ("materiałów", "materiałów"), 14: ("materiałów", "materiałów"),
-                 21: ("materiałów", "materiałów"), 22: ("materiały", "materiałów"), 24: ("materiały", "materiałów"),
-                 25: ("materiałów", "materiałów"), 104: ("materiały", "materiałów"), 112: ("materiałów", "materiałów")}
+        # od 29.11.2026 po angielsku: 1 material, każda inna liczba (z 0) materials; mechanizm odmiany (1 / 2–4 / 5+) zostaje
+        oczek = {n: ("material" if n == 1 else "materials",) * 2 for n in (0, 1, 2, 3, 4, 5, 11, 12, 14, 21, 22, 24, 25, 104, 112)}
         for n, (m, d) in oczek.items():
             self.assertEqual(LK.ile_materialow(D, n), "%d %s" % (n, m))
             self.assertEqual(LK.ile_materialow_dop(D, n), "%d %s" % (n, d))
         self.assertEqual(LK.komunikat(D, "za_malo_materialow", 1),
-                         "Brakuje ci 1 materiału — rozbierz zapasowe przedmioty z walk.")
+                         "You need 1 material more — break down spare items from fights.")
         # w oknie: koszt i rozbiórka z odmianą, bez skrótu „mat.”
         s = _zestaw("wojownik", 0)
         s["przedmioty"][D["klasy"]["wojownik"]["przedmioty"][0]]["zapas"] = 1
         for w in LK.widok(D, s, "wojownik", LK.zalozone(D, "wojownik", s, None), 0, "")["wiersze"]:
             for pole in ("koszt", "powod", "rozbiorka"):
                 self.assertNotIn("mat.", w[pole])
-                self.assertIsNone(re.search(r"\b1 materiałów|\b[2-4] materiałów\b(?! —)|\b1 materiały", w[pole]), w[pole])
+                self.assertIsNone(re.search(r"\b1 materials|\b(0|[2-9]) material\b", w[pole]), w[pole])
         teksty = [t for t in D["teksty"].values() if isinstance(t, str)]
         self.assertFalse(any(re.search(r"%d (materia|mat\.)", t) for t in teksty), "liczba przy rzeczowniku bez odmiany")
 
     def test_1g_rybki_przy_liczbie(self):
-        """Waluta to Rybki (D-146, atrybut Gold): odmiana przy liczbie, dopełniacz po „Brakuje ci”, bez „Złota”."""
-        oczek = {0: ("Rybek", "Rybek"), 1: ("Rybka", "Rybki"), 2: ("Rybki", "Rybek"), 4: ("Rybki", "Rybek"),
-                 5: ("Rybek", "Rybek"), 11: ("Rybek", "Rybek"), 12: ("Rybek", "Rybek"), 14: ("Rybek", "Rybek"),
-                 21: ("Rybek", "Rybek"), 22: ("Rybki", "Rybek"), 25: ("Rybek", "Rybek"), 100: ("Rybek", "Rybek"),
-                 101: ("Rybek", "Rybek"), 102: ("Rybki", "Rybek"), 112: ("Rybek", "Rybek")}
+        """Waluta to Rybki (D-146, atrybut Gold), po angielsku „fish” (HUD): jedna forma, bez „Złota”/„gold”."""
+        oczek = {n: ("fish", "fish") for n in (0, 1, 2, 4, 5, 11, 12, 14, 21, 22, 25, 100, 101, 102, 112)}
         for n, (m, d) in oczek.items():
             self.assertEqual(LK.ile_rybek(D, n), "%d %s" % (n, m))
             self.assertEqual(LK.ile_rybek_dop(D, n), "%d %s" % (n, d))
-        self.assertEqual(LK.komunikat(D, "za_malo_zlota", 1), "Brakuje ci 1 Rybki.")
-        self.assertEqual(LK.komunikat(D, "za_malo_zlota", 150), "Brakuje ci 150 Rybek.")
-        self.assertEqual(LK.komunikat(D, "za_malo_zlota", 22), "Brakuje ci 22 Rybek.")
-        self.assertEqual(D["teksty"]["zloto"] % 150, "Rybki: 150")
-        self.assertEqual(D["teksty"]["koszt"] % (LK.ile_rybek(D, 22), LK.ile_materialow(D, 2)), "Koszt: 22 Rybki + 2 materiały")
+        self.assertEqual(LK.komunikat(D, "za_malo_zlota", 1), "You need 1 fish more.")
+        self.assertEqual(LK.komunikat(D, "za_malo_zlota", 150), "You need 150 fish more.")
+        self.assertEqual(LK.komunikat(D, "za_malo_zlota", 22), "You need 22 fish more.")
+        self.assertEqual(D["teksty"]["zloto"] % 150, "Fish: 150")
+        self.assertEqual(D["teksty"]["koszt"] % (LK.ile_rybek(D, 22), LK.ile_materialow(D, 2)), "Cost: 22 fish + 2 materials")
         teksty = [x for t in D["teksty"].values() for x in (t if isinstance(t, list) else [t])]
-        self.assertFalse([t for t in teksty if re.search(r"złot|Złot|ZŁOT", t)], "waluta to Rybki, nie Złoto")
+        self.assertFalse([t for t in teksty if re.search(r"złot|Złot|ZŁOT|\bgold\b|\bcoins?\b", t, re.I)], "waluta to fish, nie gold")
         self.assertFalse(any(re.search(r"%d Ryb", t) for t in teksty), "liczba przy Rybkach bez odmiany")
 
 

@@ -333,7 +333,7 @@ def main():
                 klik("TestWalki2Cutscenka.Kadr.Tempo.Tempo4.Przycisk")
                 czekaj_na(lambda: widoczny("TestWalki2Cutscenka.Kadr.Wynik.Karta.Zamknij.Przycisk"), 90, 0.8)
                 klik("TestWalki2Cutscenka.Kadr.Wynik.Karta.Zamknij.Przycisk")
-                premia = czekaj_na(lambda: (lambda x: x if "od peta" in str(x.get("komunikat")) else None)(js(KOD["pety"])),
+                premia = czekaj_na(lambda: (lambda x: x if "from pet" in str(x.get("komunikat")) else None)(js(KOD["pety"])),
                                    10, 0.3)
                 if premia:
                     zrzut("L08_premia_przy_lupie")
@@ -365,17 +365,22 @@ def main():
             okno = czekaj_na(lambda: widoczny("PetyProbaOkno.Ramka"), 5, 0.4)
             time.sleep(0.6)
             zrzut("L10_okno_zagrody")
-            klik("PetyProbaOkno.Ramka.Odstaw")
-            time.sleep(1.2)
-            odst = klient().get("aktywny")
-            pet = po.get("aktywny")
-            klik("PetyProbaOkno.Ramka.Lista.Wiersz_%s.Wybierz" % pet)
-            time.sleep(1.2)
-            wyb = klient().get("aktywny")
-            zrzut("L11_okno_po_wyborze")
-            klik("PetyProbaOkno.Ramka.Zamknij")
-            punkt("L08", bool(okno) and odst is None and wyb == pet,
-                  "okno po E opiekunki %s, po „Odstaw” aktywny %s, po „Wybierz” %s" % (bool(okno), odst, wyb))
+            if D["zagroda"].get("pokaz_okno") is False:
+                # 29.11.2026: okno „YOUR PETS” schowane (zastępstwo: okno PETS Pawła) — E opiekunki ma go NIE otworzyć
+                punkt("L08", not okno and klient().get("aktywny") == po.get("aktywny"),
+                      "okno schowane po E opiekunki: otwarte %s, aktywny pet bez zmian" % bool(okno))
+            else:
+                klik("PetyProbaOkno.Ramka.Odstaw")
+                time.sleep(1.2)
+                odst = klient().get("aktywny")
+                pet = po.get("aktywny")
+                klik("PetyProbaOkno.Ramka.Lista.Wiersz_%s.Wybierz" % pet)
+                time.sleep(1.2)
+                wyb = klient().get("aktywny")
+                zrzut("L11_okno_po_wyborze")
+                klik("PetyProbaOkno.Ramka.Zamknij")
+                punkt("L08", bool(okno) and odst is None and wyb == pet,
+                      "okno po E opiekunki %s, po „Odstaw” aktywny %s, po „Wybierz” %s" % (bool(okno), odst, wyb))
             out = call("get_console_output")["text"]
             zle = [l for l in out.splitlines() if "PetyProba" in l and ("rror" in l or "Script '" in l)]
             zapisz("L09", zle[:30])

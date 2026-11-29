@@ -685,6 +685,15 @@ def uklad_stale(U):
                       "tekst": K["pomin"]["tekst"], "tekstMin": K["pomin"]["tekst_min"]}}
 
 
+def angielska(U, nazwa):
+    """Nazwa strażnika albo przegrody z planu mapy (po polsku) → angielska nazwa dla gracza (ustawienia.nazwy_angielskie,
+    pytanie 120, 29.11.2026). Nazwy spoza tabeli to błąd danych — nowy biom nie dostanie polskiego napisu po cichu."""
+    tabela = U.get("nazwy_angielskie") or {}
+    if not isinstance(nazwa, str) or nazwa.startswith("_") or nazwa not in tabela:
+        raise BladDanych("brak angielskiej nazwy dla %r w ustawienia.json → nazwy_angielskie" % (nazwa,))
+    return tabela[nazwa]
+
+
 def tabela_danych(D):
     U = D["U"]
     S, O, Z = U["serwer"], U["oprawa"], U["zaleznosci"]
@@ -696,9 +705,12 @@ def tabela_danych(D):
             "wymaganie": b["wymaganie"], "prostokat": b["prostokat"], "yMin": b["yMin"],
             # wersaliki liczy Python: string.upper w Luau nie zmienia polskich liter (ż, ą…)
             "napis": b["nazwa"].upper(),
-            "straznik": dict({k: b["straznik"][k] for k in ("nazwa", "klip", "gatunek", "poz", "wys")},
-                             napis=b["straznik"]["nazwa"].upper()),
-            "przystanki": [{"t": p["t"], "nazwa": p["nazwa"]} for p in tr["przystanki"] if p["rola"] != "inkubator"],
+            # nazwa strażnika i przystanków po angielsku (tabela w ustawieniach); wersaliki liczy Python (string.upper w Luau
+            # nie zmienia polskich liter, a angielskie napisy i tak są ASCII)
+            "straznik": dict({k: b["straznik"][k] for k in ("klip", "gatunek", "poz", "wys")},
+                             nazwa=angielska(U, b["straznik"]["nazwa"]), napis=angielska(U, b["straznik"]["nazwa"]).upper()),
+            "przystanki": [{"t": p["t"], "nazwa": angielska(U, p["nazwa"])} for p in tr["przystanki"]
+                           if p["rola"] != "inkubator"],
             "strumien": b["strumien"],
             "trasa": {"krok": tr["krok"], "czas": tr["czas"], "lot": tr["lot"], "n": tr["n"], "poz": tr["poz"],
                       "patrz": tr["patrz"]},
