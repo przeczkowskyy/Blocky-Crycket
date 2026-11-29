@@ -32,6 +32,15 @@ Komendy (w grupie i prywatnie): /czeka — decyzje, które czekają na potwierdz
 z przyciskami, najwyżej 5 naraz, przycisk „Następne”); /pomoc — krótki opis; /start — czy bot zna tę osobę.
 Brak zgody: bot prosi o krótki powód; odpowiedź na tę wiadomość w ciągu 15 minut trafia do wiersza
 „Uzasadnienie sprzeciwu — Imię, data: …” (zapis.dopisz_powod_sprzeciwu).
+
+Polecenia dla agenta (29.11.2026): /promot <osoba> <treść> (alias /prompt), /kolejka, /uruchom <n>, /usun <n>.
+Każda osoba ma WŁASNEGO bota (własny token) w tej samej grupie, a ten panel obsługuje tylko agenta osoby tego
+komputera (właściciela, bc/promoty.py: wlasciciel()). Polecenie do agenta drugiej osoby: w grupie cisza (odpowie jej
+bot), prywatnie — krótka informacja. Właściciel uruchamia agenta (agent.uruchom_polecenie, tryb Praca, zdalnie),
+polecenie od innej osoby — według `telegram_agent.od_innych` (kolejka / uruchom / odrzuc; konfiguracja tylko lokalna,
+domyślnie wszystko wyłączone). Odpowiedź agenta po zakończeniu przebiegu wraca jako odpowiedź na wiadomość z komendą
+(wątek `telegram-promoty` sprawdza co PROMOTY_CO_S sekund). Komenda agenta z `@nazwa_bota` jest przyjmowana tylko,
+gdy bot zna swoją nazwę (pole „bot” w ustawieniach albo getMe), inaczej nie wiadomo, czy jest do niego.
 """
 import html
 import json
@@ -43,7 +52,7 @@ import time
 import urllib.error
 import urllib.request
 
-from . import rdzen, sejf, zapis
+from . import promoty, rdzen, sejf, zapis
 from .rdzen import BladHTTP
 
 API_TELEGRAMA = "https://api.telegram.org"
@@ -63,6 +72,12 @@ RX_DANE_PRZYCISKU = re.compile(r"^p:(D-\d{1,4}):([znr]):([0-9a-f]{8})$")
 RX_DANE_NASTEPNE = re.compile(r"^c:(\d{1,3})$")
 RX_TOKEN = re.compile(r"^\d{3,20}:[A-Za-z0-9_-]{20,100}$")
 RX_NAZWA_BOTA = re.compile(r"^[A-Za-z0-9_]{3,64}$")
+RX_KOMENDA = re.compile(r"^(/[A-Za-z0-9_]{1,64})(?:@([A-Za-z0-9_]{1,64}))?(?=\s|$)\s*(.*)$", re.S)
+KOMENDY_AGENTA = ("/promot", "/prompt", "/kolejka", "/uruchom", "/usun")
+PROMOTY_CO_S = 5                                               # sprawdzanie, czy przebieg agenta z Telegrama skończył
+POMOC_PROMOT = ("Polecenie dla agenta: /promot Imię treść — np. „/promot Karol sprawdź ostatni raport”. Treść może "
+                "mieć kilka linii. Każda osoba ma swojego bota, a polecenie dla agenta danej osoby obsługuje jej bot. "
+                "Polecenie od innej osoby trafia do kolejki uwag właściciela agenta (/kolejka).")
 _RX_UZASADNIENIE = re.compile(r"^\s*Uzasadnienie\s+—\s+([^,:\n]{1,60}),\s*(\d{4}-\d{2}-\d{2})\s*:\s*(.+?)\s*$")
 
 
@@ -268,6 +283,7 @@ class Bot:
         self.odbior_dziala = False
         self._ostatnie_ponowienie = 0.0
         self._offset = None                                    # ostatni offset getUpdates (pamięć; plik = zapas)
+        self._nazwa_getme = None                               # (token, nazwa z getMe), gdy w ustawieniach brak „bot”
 
     # ------------------------------------------------------------------ rozmowa z API
     def _wywolaj(self, metoda, pola, czas=15, ustaw=None):
@@ -559,11 +575,18 @@ class Bot:
         tekst = str(msg.get("text") or "").strip()
         kto = ustaw["osoby"].get(uid)
         if tekst.startswith("/"):
-            polecenie, _, _ = tekst.partition(" ")
-            polecenie, _, adresat = polecenie.partition("@")
-            if adresat and ustaw["bot"] and adresat.lower() != ustaw["bot"].lower():
+            m = RX_KOMENDA.match(tekst)
+            if not m:
+                return
+            polecenie, adresat, reszta = m.group(1).lower(), m.group(2) or "", m.group(3) or ""
+            nazwa = self.nazwa_bota(ustaw)
+            if adresat and nazwa and adresat.lower() != nazwa.lower():
                 return                                         # komenda do innego bota w tej grupie
-            return self._komenda(polecenie.lower(), czat, uid, kto, ustaw)
+            if polecenie in KOMENDY_AGENTA:
+                if adresat and not nazwa:
+                    return                                     # bot nie zna swojej nazwy — może to do drugiego bota
+                return self._komenda_agenta(polecenie, reszta, msg, czat, kto, bool(adresat), ustaw)
+            return self._komenda(polecenie, czat, uid, kto, ustaw)
         klucz = (czat.get("id"), uid)
         czeka = self._powody.get(klucz)
         if not kto or not czeka or not tekst:
@@ -596,7 +619,11 @@ class Bot:
             return self._wyslij(cid, "Jestem botem zespołu B&C. Gdy ktoś zatwierdzi albo odrzuci decyzję w panelu, "
                                 "pytam drugą osobę: Zgoda, Brak zgody albo Przedyskutuj. Decyzja z jednym podpisem "
                                 "to robocze ustalenie, z dwoma — obowiązuje.\n/czeka — co czeka na Twoje "
-                                "potwierdzenie\n/start — czy Cię znam", html_tak=False)
+                                "potwierdzenie\n/start — czy Cię znam\n"
+                                "/promot Imię treść — polecenie dla agenta tej osoby (alias /prompt; każda osoba ma "
+                                "swojego bota, polecenie od innej osoby trafia do kolejki uwag)\n"
+                                "/kolejka — uwagi czekające na Twojego agenta\n"
+                                "/uruchom N — uruchom uwagę nr N\n/usun N — usuń uwagę nr N", html_tak=False)
         if polecenie == "/czeka":
             if not kto:
                 return self._wyslij(cid, "Nie znam Cię — poproś o dopisanie w ustawieniach bota.", html_tak=False)
@@ -626,6 +653,228 @@ class Bot:
             self._wyslij(czat, "Czeka jeszcze: %d." % reszta, {"inline_keyboard": [[
                 {"text": "Następne ▶", "callback_data": "c:%d" % (od + NA_RAZ)}]]}, html_tak=False)
 
+    # ------------------------------------------------------------------ polecenia dla agenta (/promot, bc/promoty.py)
+    def nazwa_bota(self, ustaw=None):
+        """Nazwa tego bota: pole „bot” w ustawieniach albo nazwa z getMe (pamiętana dla tego samego tokenu)."""
+        ustaw = ustaw or ustawienia()
+        if ustaw.get("bot"):
+            return ustaw["bot"]
+        n = self._nazwa_getme
+        return n[1] if n and n[0] == ustaw.get("token") else ""
+
+    def _poznaj_nazwe(self, ustaw):
+        """getMe raz na token, gdy w ustawieniach nie ma pola „bot” — przy dwóch botach w grupie komenda
+        `/promot@nazwa_bota` musi trafić tylko do właściwego."""
+        znana = self._nazwa_getme and self._nazwa_getme[0] == ustaw.get("token")
+        if not ustaw.get("wlaczony") or ustaw.get("bot") or znana:
+            return
+        try:
+            r = self._wywolaj("getMe", {}, ustaw=ustaw)
+        except BladTelegrama as e:
+            return self._blad(e)
+        n = str(r.get("username") or "") if isinstance(r, dict) else ""
+        self._nazwa_getme = (ustaw.get("token"), n if RX_NAZWA_BOTA.match(n) else "")
+
+    def _odp(self, czat, nr, tekst):
+        """Zwykły tekst (bez tokenów i ścieżek z komputera) jako odpowiedź na wiadomość `nr`."""
+        return self._wyslij(czat, promoty.na_telefon(tekst, limit=3900), html_tak=False, odpowiedz_na=nr)
+
+    @staticmethod
+    def _bez_wlasciciela():
+        return ("Panel na tym komputerze nie wie, czyj to agent (czyje tokeny). Osoba przy tym komputerze ustawia "
+                "to raz w repozytorium: git config bc.osoba \"Imię\", potem restart panelu.")
+
+    @staticmethod
+    def _wylaczony(wlasc):
+        return ("Agent %s nie przyjmuje poleceń z Telegrama. Włącza to %s przy swoim komputerze: panel → Ustawienia "
+                "→ Telefon → „Polecenia z Telegrama” (albo w konfiguracji lokalnej panelu: telegram_agent.wlaczony "
+                "= true)." % (promoty.dopelniacz(wlasc), wlasc))
+
+    NIE_ZNAM = "Nie znam Cię. Osoba przy komputerze z panelem musi dopisać Cię w ustawieniach bota."
+
+    def _komenda_agenta(self, polecenie, reszta, msg, czat, kto, do_mnie, ustaw):
+        """/promot, /prompt, /kolejka, /uruchom N, /usun N. W grupie są dwa boty (każda osoba ma swojego), więc
+        odpowiada tylko ten, którego to dotyczy: /promot <osoba> — bot tej osoby; komendy kolejki — bot osoby,
+        która pisze; pomoc — bot osoby, która pisze. Prywatnie (albo `/komenda@ten_bot`) bot odpowiada zawsze."""
+        cid = czat.get("id")
+        prywatna = czat.get("type") == "private"
+        nr = msg.get("message_id") if isinstance(msg.get("message_id"), int) else None
+        wlasc = promoty.wlasciciel()
+        pisze_wlasciciel = promoty.ta_sama_osoba(kto, wlasc)
+        sam = prywatna or do_mnie                              # tylko ten bot dostał tę komendę
+        odp = lambda t: self._odp(cid, nr, t)                  # noqa: E731
+        kogo = promoty.dopelniacz(wlasc)
+
+        if polecenie in ("/promot", "/prompt"):
+            slowo, tresc = promoty.podziel(reszta)
+            osoba = promoty.osoba_z_tekstu(slowo)
+            if not osoba:
+                if sam or pisze_wlasciciel or (kto and not wlasc):
+                    return odp(("Nie znam osoby „%s”. " % promoty.skrot(slowo, 30) if slowo else "") + POMOC_PROMOT)
+                return None
+            if not wlasc:
+                return odp(self._bez_wlasciciela()) if sam else None
+            if not promoty.ta_sama_osoba(osoba, wlasc):
+                if prywatna:
+                    return odp("Ten bot obsługuje agenta %s. Polecenie dla agenta %s obsługuje bot %s — napisz "
+                               "w grupie zespołu albo prywatnie do jego bota." % (kogo, promoty.dopelniacz(osoba),
+                                                                                promoty.dopelniacz(osoba)))
+                return None                                    # grupa: odpowie bot drugiej osoby
+            if not kto:
+                return odp(self.NIE_ZNAM)
+            if not tresc:
+                return odp(POMOC_PROMOT)
+            if len(tresc) > promoty.max_tresc():
+                return odp("Polecenie jest za długie (najwyżej %d znaków)." % promoty.max_tresc())
+            cfg = promoty.ustawienia()
+            if not cfg["wlaczony"]:
+                return odp(self._wylaczony(wlasc))
+            if pisze_wlasciciel:
+                return self._uruchom_agenta(cid, nr, wlasc, kto, tresc, prywatna)
+            if cfg["od_innych"] == "odrzuc":
+                return odp("Agent %s nie przyjmuje poleceń od innych osób z Telegrama (tak ustawił %s). Napisz do "
+                           "niego wprost." % (kogo, wlasc))
+            if cfg["od_innych"] == "uruchom":
+                return self._uruchom_agenta(cid, nr, wlasc, kto, tresc, prywatna, od=kto)
+            return self._do_kolejki(cid, nr, wlasc, kto, tresc, prywatna, ustaw)
+
+        # /kolejka, /uruchom N, /usun N — tylko właściciel agenta
+        if not pisze_wlasciciel:
+            if not sam:
+                return None                                    # grupa: to komenda do bota piszącego
+            if not kto:
+                return odp(self.NIE_ZNAM)
+            if not wlasc:
+                return odp(self._bez_wlasciciela())
+            return odp("Ten bot obsługuje agenta %s — kolejkę jego uwag przegląda i uruchamia %s." % (kogo, wlasc))
+        if polecenie == "/kolejka":
+            return odp(self._tekst_kolejki(wlasc))
+        m = re.match(r"^\s*(\d{1,3})\s*$", reszta)
+        if not m:
+            return odp("Podaj numer uwagi z listy, np. %s 1 (/kolejka — lista)." % polecenie)
+        n = int(m.group(1))
+        w = promoty.wpis(n)
+        if not w:
+            return odp("Nie ma uwagi nr %d. /kolejka — lista." % n)
+        if polecenie == "/usun":
+            promoty.usun(w["id"])
+            rdzen.log("telegram: %s usuwa uwagę od %s z kolejki agenta" % (kto, w.get("kto") or "?"))
+            return odp("Usunąłem uwagę nr %d (od %s): „%s”." % (n, promoty.dopelniacz(w.get("kto")),
+                                                              promoty.skrot(w["tekst"], 80)))
+        if not promoty.ustawienia()["wlaczony"]:
+            return odp(self._wylaczony(wlasc))
+        return self._uruchom_agenta(cid, nr, wlasc, kto, w["tekst"], prywatna, od=w.get("kto"), z_kolejki=w)
+
+    def _tekst_kolejki(self, wlasc, ile=20):
+        lista = promoty.kolejka()
+        kogo = promoty.dopelniacz(wlasc)
+        if not lista:
+            return "Kolejka uwag dla agenta %s jest pusta." % kogo
+        linie = ["Uwagi dla agenta %s: %d" % (kogo, len(lista))]
+        for i, w in enumerate(lista[:ile], 1):
+            linie.append("%d. %s, %s: %s" % (i, w.get("kto") or "?", promoty.czas_krotki(w.get("czas")),
+                                             promoty.skrot(w["tekst"], 100)))
+        if len(lista) > ile:
+            linie.append("… i jeszcze %d (pełna lista: narzedzia/promoty.py lista)." % (len(lista) - ile))
+        linie += ["", "/uruchom N — uruchom, /usun N — usuń."]
+        return "\n".join(linie)
+
+    def _uruchom_agenta(self, cid, nr, wlasc, kto, tresc, prywatna, od=None, z_kolejki=None):
+        """Przebieg agenta właściciela (nowy wątek, tryb Praca, zdalnie). Agent zajęty (409): polecenie trafia do
+        kolejki (uwaga z kolejki zostaje w niej). Odpowiedź agenta wyśle sprawdz_przebiegi()."""
+        from . import agent
+        kogo = promoty.dopelniacz(wlasc)
+        tytul_watku = promoty.tytul(tresc)
+        try:
+            r = agent.uruchom_polecenie(promoty.polecenie_dla_agenta(tresc, kto, wlasc, od=od, z_kolejki=bool(z_kolejki)),
+                                        kto, tytul=tytul_watku, tryb="praca", zdalnie=True)
+        except BladHTTP as e:
+            if e.status != 409:
+                rdzen.log("telegram: agent %s nie ruszył (%s)" % (wlasc, e.status))
+                return self._odp(cid, nr, "Nie uruchomiłem agenta %s: %s" % (kogo, e.komunikat))
+            if z_kolejki:
+                return self._odp(cid, nr, "Agent %s jest teraz zajęty (pracuje nad innymi poleceniami). Uwaga zostaje "
+                                          "w kolejce — spróbuj za chwilę." % kogo)
+            try:
+                n, _ = promoty.dodaj(od or kto, wlasc, tresc, cid, nr, prywatna)
+            except promoty.PelnaKolejka:
+                return self._odp(cid, nr, "Agent %s jest teraz zajęty, a kolejka uwag jest pełna — spróbuj za chwilę."
+                                 % kogo)
+            return self._odp(cid, nr, "Agent %s jest teraz zajęty (pracuje nad innymi poleceniami). Zapisałem "
+                                      "polecenie w kolejce jako nr %d — uruchom je później: /uruchom %d." % (kogo, n, n))
+        promoty.dodaj_przebieg(r["watek"], cid, nr, kto, tytul_watku)
+        if z_kolejki:
+            promoty.usun(z_kolejki["id"])
+        rdzen.log("telegram: polecenie z Telegrama dla agenta %s (%s%s, wątek %s)"
+                  % (wlasc, kto, (", uwaga od " + od) if od and od != kto else "", r["watek"]))
+        limit = int((rdzen.konfiguracja().get("agent") or {}).get("limit_czasu_min") or 30)
+        co = "uwagę od %s" % promoty.dopelniacz(od) if od and not promoty.ta_sama_osoba(od, wlasc) else "polecenie"
+        return self._odp(cid, nr, "Przyjąłem %s — agent %s pracuje (tryb Praca). Odpowiedź przyślę tutaj, gdy "
+                                  "skończy (najwyżej ok. %d min)." % (co, kogo, limit))
+
+    def _do_kolejki(self, cid, nr, wlasc, kto, tresc, prywatna, ustaw):
+        """Uwaga od innej osoby → kolejka właściciela; właściciel dostaje powiadomienie (w grupie wzmianka,
+        po rozmowie prywatnej — wiadomość prywatna, a gdy się nie da — do grup zespołu)."""
+        kogo = promoty.dopelniacz(wlasc)
+        try:
+            n, _ = promoty.dodaj(kto, wlasc, tresc, cid, nr, prywatna)
+        except promoty.PelnaKolejka:
+            return self._odp(cid, nr, "Kolejka uwag dla agenta %s jest pełna (%d) — %s musi ją przejrzeć (/kolejka)."
+                             % (kogo, promoty.MAX_KOLEJKA, wlasc))
+        rdzen.log("telegram: uwaga od %s dla agenta %s w kolejce (nr %d)" % (kto, wlasc, n))
+        uid_wl = next((i for i, v in ustaw["osoby"].items() if promoty.ta_sama_osoba(v, wlasc)), None)
+        instrukcja = "/uruchom %d — uruchom, /usun %d — usuń, /kolejka — lista." % (n, n)
+        zapisalem = "Zapisałem uwagę od %s dla agenta %s (nr %d w kolejce)." % (promoty.dopelniacz(kto), kogo, n)
+        if not prywatna:                                       # grupa: wzmianka właściciela — Telegram go powiadomi
+            e = html.escape
+            wolany = ('<a href="tg://user?id=%d">%s</a>' % (uid_wl, e(wlasc))) if uid_wl else e(wlasc)
+            try:
+                return self._wyslij(cid, "%s\n%s: %s" % (e(zapisalem), wolany, e(instrukcja)), odpowiedz_na=nr)
+            except BladTelegrama as b:
+                if b.kod != 400:
+                    raise
+                return self._odp(cid, nr, "%s\n%s: %s" % (zapisalem, wlasc, instrukcja))
+        self._odp(cid, nr, "%s %s dostanie powiadomienie." % (zapisalem, wlasc))
+        powiadomienie = promoty.na_telefon("%s zostawił uwagę dla Twojego agenta (nr %d w kolejce): „%s”\n%s"
+                                           % (kto, n, promoty.skrot(tresc, 300), instrukcja), limit=3500)
+        if uid_wl is not None:
+            try:
+                return self._wyslij(uid_wl, powiadomienie, html_tak=False)
+            except BladTelegrama as b:                        # np. 403: właściciel nie zaczął rozmowy z botem
+                self._blad(b)
+        self.wyslij_do_grup(powiadomienie, ustaw)
+
+    def sprawdz_przebiegi(self, ustaw=None):
+        """Przebiegi agenta zlecone z Telegrama: po zakończeniu ostatnia odpowiedź (albo krótki błąd) idzie jako
+        odpowiedź na wiadomość z komendą. Błąd sieci = ponowna próba w następnym obiegu (najwyżej MAX_PROB_WYSYLKI).
+        → liczba wysłanych odpowiedzi."""
+        from . import agent
+        lista = promoty.przebiegi()
+        if not lista:
+            return 0
+        ustaw = ustaw or ustawienia()
+        if not ustaw["wlaczony"]:
+            return 0
+        wlasc = promoty.wlasciciel()
+        wyslane = 0
+        for p in lista:
+            s = agent.stan_watku(p["watek"])
+            if s and s.get("trwa"):
+                continue
+            czat = p.get("czat")
+            if isinstance(czat, int) and not isinstance(czat, bool):
+                try:
+                    self._wyslij(czat, promoty.wynik_przebiegu(s, wlasc, p.get("tytul")), html_tak=False,
+                                 odpowiedz_na=p.get("wiadomosc") if isinstance(p.get("wiadomosc"), int) else None)
+                    wyslane += 1
+                except BladTelegrama as e:
+                    self._blad(e)
+                    if ((e.kod is None or e.kod >= 500 or e.kod == 429)
+                            and promoty.nieudana_wysylka(p["watek"]) < promoty.MAX_PROB_WYSYLKI):
+                        continue
+            promoty.usun_przebieg(p["watek"])
+        return wyslane
+
     # ------------------------------------------------------------------ wątki
     def _petla_odbioru(self):
         przerwa = 0
@@ -637,6 +886,7 @@ class Bot:
                 continue
             try:
                 self.odbior_dziala = True
+                self._poznaj_nazwe(ustaw)
                 self.odbierz_raz(ustaw=ustaw)
                 przerwa = 0
                 if (_czytaj_stan().get("zalegle") and time.time() - self._ostatnie_ponowienie > PONOWIENIE_CO_S):
@@ -660,11 +910,20 @@ class Bot:
                 continue
             self._zadanie(z)
 
+    def _petla_promotow(self):
+        while not self._stop.wait(PROMOTY_CO_S):
+            try:
+                self.sprawdz_przebiegi()
+            except Exception as e:                             # nic nie może zatrzymać tego wątku
+                rdzen.log("telegram: błąd sprawdzania poleceń agenta (%s)" % e.__class__.__name__)
+
     def uruchom(self):
-        """Wątki odbioru i wysyłki (raz na proces). Bez ustawień bota wątek odbioru tylko co 5 s sprawdza plik."""
+        """Wątki odbioru, wysyłki i odpowiedzi agenta (raz na proces). Bez ustawień bota wątek odbioru tylko co 5 s
+        sprawdza plik."""
         if self._watki:
             return
-        for nazwa, cel in (("telegram-odbior", self._petla_odbioru), ("telegram-wysylka", self._petla_wysylki)):
+        for nazwa, cel in (("telegram-odbior", self._petla_odbioru), ("telegram-wysylka", self._petla_wysylki),
+                           ("telegram-promoty", self._petla_promotow)):
             w = threading.Thread(target=cel, name=nazwa, daemon=True)
             w.start()
             self._watki.append(w)
@@ -693,8 +952,34 @@ def _t_stan(z):
     return BOT.stan()
 
 
+def _stan_agenta():
+    cfg = promoty.ustawienia()
+    return dict(cfg, ja=promoty.wlasciciel(), bot_wlaczony=ustawienia()["wlaczony"], kolejka=len(promoty.kolejka()),
+                w_toku=len(promoty.przebiegi()), od_innych_mozliwe=list(promoty.OD_INNYCH))
+
+
+def _t_agent(z):
+    """Polecenia z Telegrama dla agenta tej osoby (/promot): stan i przełączniki — tylko przy komputerze z panelem
+    (wydają tokeny właściciela; konfiguracja lokalna `telegram_agent`)."""
+    if not z.lokalny:
+        raise BladHTTP(403, "To ustawienie widać i zmienia się tylko na komputerze, na którym działa panel")
+    if z.metoda == "POST":
+        d = z.json if isinstance(z.json, dict) else {}
+        wl, od = d.get("wlaczony"), d.get("od_innych")
+        if (wl is None and od is None) or (wl is not None and not isinstance(wl, bool)) or \
+                (od is not None and od not in promoty.OD_INNYCH):
+            raise BladHTTP(400, "Oczekiwano {\"wlaczony\": true|false} i/lub {\"od_innych\": \"kolejka\"|\"uruchom\"|"
+                                "\"odrzuc\"}")
+        promoty.zapisz_ustawienia(wlaczony=wl, od_innych=od)
+        opis = ([("włączone" if wl else "wyłączone")] if wl is not None else []) + (["od innych: " + od] if od else [])
+        rdzen.log("Ustawienia: polecenia z Telegrama dla agenta — %s (%s)" % (", ".join(opis), z.kto))
+    return _stan_agenta()
+
+
 def zarejestruj(app):
     app.dodaj("GET", "/api/telegram/stan", _t_stan)
+    app.dodaj("GET", "/api/telegram/agent", _t_agent)
+    app.dodaj("POST", "/api/telegram/agent", _t_agent)
     zapis.dodaj_sluchacza(BOT.zdarzenie)
 
 
