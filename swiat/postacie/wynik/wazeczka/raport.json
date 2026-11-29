@@ -9,199 +9,199 @@
     {
      "nazwa": "Tulow_Geo",
      "kosc": "Tulow",
-     "trojkaty": 160,
-     "wierzcholki": 96,
+     "trojkaty": 1028,
+     "wierzcholki": 540,
      "wymiary": [
-      0.5,
-      0.702,
-      0.62
+      0.965,
+      0.83,
+      0.588
      ],
      "min": [
-      -0.25,
-      0.868,
-      -0.31
+      -0.401,
+      0.695,
+      -0.243
      ],
      "max": [
-      0.25,
-      1.57,
-      0.31
+      0.564,
+      1.525,
+      0.345
      ]
     },
     {
      "nazwa": "Glowa_Geo",
      "kosc": "Glowa",
-     "trojkaty": 440,
-     "wierzcholki": 240,
+     "trojkaty": 1336,
+     "wierzcholki": 708,
      "wymiary": [
-      0.88,
-      0.59,
-      0.63
+      1.092,
+      1.031,
+      0.868
      ],
      "min": [
-      -0.44,
-      1.12,
-      0.28
+      -0.546,
+      1.469,
+      -0.388
      ],
      "max": [
-      0.44,
-      1.71,
-      0.91
+      0.546,
+      2.5,
+      0.48
      ]
     },
     {
      "nazwa": "Odwlok_Geo",
      "kosc": "Odwlok",
-     "trojkaty": 176,
-     "wierzcholki": 96,
+     "trojkaty": 360,
+     "wierzcholki": 186,
      "wymiary": [
-      0.28,
-      0.28,
-      0.9
+      0.267,
+      0.607,
+      0.243
      ],
      "min": [
-      -0.14,
-      1.16,
-      -1.2
+      -0.146,
+      0.267,
+      -0.146
      ],
      "max": [
-      0.14,
-      1.44,
-      -0.3
+      0.121,
+      0.874,
+      0.097
      ]
     },
     {
      "nazwa": "Ogon_Geo",
      "kosc": "Ogon",
-     "trojkaty": 88,
-     "wierzcholki": 48,
+     "trojkaty": 600,
+     "wierzcholki": 310,
      "wymiary": [
-      0.26,
-      0.2,
-      0.71
+      0.759,
+      0.571,
+      0.316
      ],
      "min": [
-      -0.13,
-      1.2,
-      -1.91
+      -0.789,
+      0.036,
+      -0.182
      ],
      "max": [
-      0.13,
-      1.4,
-      -1.2
+      -0.03,
+      0.607,
+      0.134
      ]
     },
     {
      "nazwa": "SkrzydloPrzodL_Geo",
      "kosc": "SkrzydloPrzodL",
-     "trojkaty": 36,
-     "wierzcholki": 24,
+     "trojkaty": 208,
+     "wierzcholki": 110,
      "wymiary": [
-      1.34,
-      0.055,
-      0.56
+      0.981,
+      0.554,
+      0.052
      ],
      "min": [
-      0.2,
-      1.52,
-      -0.16
+      0.214,
+      1.131,
+      -0.163
      ],
      "max": [
-      1.54,
-      1.575,
-      0.4
+      1.195,
+      1.685,
+      -0.111
      ]
     },
     {
      "nazwa": "SkrzydloPrzodP_Geo",
      "kosc": "SkrzydloPrzodP",
-     "trojkaty": 36,
-     "wierzcholki": 24,
+     "trojkaty": 208,
+     "wierzcholki": 110,
      "wymiary": [
-      1.34,
-      0.055,
-      0.56
+      0.981,
+      0.554,
+      0.052
      ],
      "min": [
-      -1.54,
-      1.52,
-      -0.16
+      -1.195,
+      1.131,
+      -0.163
      ],
      "max": [
-      -0.2,
-      1.575,
-      0.4
+      -0.214,
+      1.685,
+      -0.111
      ]
     },
     {
      "nazwa": "SkrzydloTylL_Geo",
      "kosc": "SkrzydloTylL",
-     "trojkaty": 36,
-     "wierzcholki": 24,
+     "trojkaty": 164,
+     "wierzcholki": 86,
      "wymiary": [
-      1.334,
-      0.055,
-      0.564
+      0.732,
+      0.438,
+      0.052
      ],
      "min": [
-      0.203,
-      1.52,
-      -0.522
+      0.217,
+      0.801,
+      -0.163
      ],
      "max": [
-      1.537,
-      1.575,
-      0.042
+      0.949,
+      1.239,
+      -0.111
      ]
     },
     {
      "nazwa": "SkrzydloTylP_Geo",
      "kosc": "SkrzydloTylP",
-     "trojkaty": 36,
-     "wierzcholki": 24,
+     "trojkaty": 164,
+     "wierzcholki": 86,
      "wymiary": [
-      1.334,
-      0.055,
-      0.564
+      0.732,
+      0.438,
+      0.052
      ],
      "min": [
-      -1.537,
-      1.52,
-      -0.522
+      -0.949,
+      0.801,
+      -0.163
      ],
      "max": [
-      -0.203,
-      1.575,
-      0.042
+      -0.217,
+      1.239,
+      -0.111
      ]
     }
    ],
-   "trojkaty_razem": 1008,
+   "trojkaty_razem": 4068,
    "tekstury": {
     "rozmiar_px": 32,
-    "kolory_materialy": 11
+    "kolory_materialy": 14
    },
    "typ": "stwor",
    "skala": 1.0,
    "wymiary_ciala": [
-    3.08,
-    0.842,
-    2.82
+    2.39,
+    2.464,
+    0.868
    ],
    "wymiary_z_akcesoriami": [
-    3.08,
-    0.842,
-    2.82
+    2.39,
+    2.464,
+    0.868
    ],
    "zakres_z_akcesoriami": [
     [
-     -1.54,
-     0.868,
-     -1.91
+     -1.195,
+     0.036,
+     -0.388
     ],
     [
-     1.54,
-     1.71,
-     0.91
+     1.195,
+     2.5,
+     0.48
     ]
    ],
    "kosci": [
@@ -257,15 +257,13 @@
    "ostrzezenia": []
   }
  ],
- "uwagi_podgladu": [
-  "wazeczka: najniższy punkt na y = 0.87 — postać nie stoi na ziemi (y = 0)"
- ],
+ "uwagi_podgladu": [],
  "kontrola": [
-  "wazeczka.fbx: siatki 10, kości 9, trójkąty 1032, wzrost 0.84 st., akcje brak -> ZGODNE",
-  "wazeczka__spoczynek.fbx: siatki 10, kości 9, trójkąty 1032, wzrost 0.84 st., akcje wazeczka|Scene 1-61 -> ZGODNE",
-  "wazeczka__chod.fbx: siatki 10, kości 9, trójkąty 1032, wzrost 0.84 st., akcje wazeczka|Scene 1-21 -> ZGODNE",
-  "wazeczka__radosc.fbx: siatki 10, kości 9, trójkąty 1032, wzrost 0.84 st., akcje wazeczka|Scene 1-37 -> ZGODNE",
-  "wazeczka__wyklucie.fbx: siatki 10, kości 9, trójkąty 1032, wzrost 0.84 st., akcje wazeczka|Scene 1-31 -> ZGODNE",
-  "wazeczka.glb: siatki 10, kości 9, trójkąty 1032, wzrost 0.84 st., akcje chod 0-20, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE"
+  "wazeczka.fbx: siatki 10, kości 9, trójkąty 4092, wzrost 2.46 st., akcje brak -> ZGODNE",
+  "wazeczka__spoczynek.fbx: siatki 10, kości 9, trójkąty 4092, wzrost 2.46 st., akcje wazeczka|Scene 1-61 -> ZGODNE",
+  "wazeczka__chod.fbx: siatki 10, kości 9, trójkąty 4092, wzrost 2.46 st., akcje wazeczka|Scene 1-21 -> ZGODNE",
+  "wazeczka__radosc.fbx: siatki 10, kości 9, trójkąty 4092, wzrost 2.46 st., akcje wazeczka|Scene 1-37 -> ZGODNE",
+  "wazeczka__wyklucie.fbx: siatki 10, kości 9, trójkąty 4092, wzrost 2.46 st., akcje wazeczka|Scene 1-31 -> ZGODNE",
+  "wazeczka.glb: siatki 10, kości 9, trójkąty 4092, wzrost 2.46 st., akcje chod 0-20, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE"
  ]
 }

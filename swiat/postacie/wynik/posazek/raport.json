@@ -229,6 +229,13 @@
      "fps": 30,
      "sekundy": 1.0,
      "petla": false
+    },
+    {
+     "n": "popis",
+     "dlugosc": 48,
+     "fps": 30,
+     "sekundy": 1.6,
+     "petla": false
     }
    ],
    "akcesoria": [],
@@ -242,6 +249,7 @@
   "posazek__chod.fbx: siatki 9, kości 8, trójkąty 5696, wzrost 2.91 st., akcje posazek|Scene 1-25 -> ZGODNE",
   "posazek__radosc.fbx: siatki 9, kości 8, trójkąty 5696, wzrost 2.91 st., akcje posazek|Scene 1-37 -> ZGODNE",
   "posazek__wyklucie.fbx: siatki 9, kości 8, trójkąty 5696, wzrost 2.91 st., akcje posazek|Scene 1-31 -> ZGODNE",
-  "posazek.glb: siatki 9, kości 8, trójkąty 5696, wzrost 2.91 st., akcje chod 0-24, radosc 0-36, spoczynek 0-72, wyklucie 0-30 -> ZGODNE"
+  "posazek__popis.fbx: siatki 9, kości 8, trójkąty 5696, wzrost 2.91 st., akcje posazek|Scene 1-49 -> ZGODNE",
+  "posazek.glb: siatki 9, kości 8, trójkąty 5696, wzrost 2.91 st., akcje chod 0-24, popis 0-48, radosc 0-36, spoczynek 0-72, wyklucie 0-30 -> ZGODNE"
  ]
 }

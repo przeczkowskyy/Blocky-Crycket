@@ -19,6 +19,7 @@ Klipy: spoczynek (rozgląda się, świetliki krążą), chod (trzepocze i unosi 
 import math
 
 from swiat.postacie.biblioteka.postac import Postac
+from swiat.postacie import przebudowa_pawla
 from swiat.postacie.pety_lesne import klip_radosc, klip_wyklucie, lata, model
 
 ID = "swietlikowka"
@@ -45,6 +46,15 @@ def _twarz(p, nazwa, x, y, size, kolor, mat="matowy", wysun=0.0, obrot=0.0):
 
 
 def zbuduj():
+    """Od 29.11.2026 (Karol: „niechaj wgra wszystkie te pety…”): bryły z podglądu Pawła tools/studio/pet_lasu_podglad.luau („wersja 1”) —
+    przebudowa_pawla.py, przebudowa_dane/swietlikowka.json (tools/pety_przebudowa_eksport.py); kości i klipy jak dotąd.
+    Bez pliku danych — dotychczasowe klocki (zbuduj_klocki)."""
+    if przebudowa_pawla.jest(ID):
+        return przebudowa_pawla.zbuduj(ID, "Świetlikówka", _klipy, PALETA)
+    return zbuduj_klocki()
+
+
+def zbuduj_klocki():
     p = Postac(ID, "Świetlikówka", typ="stwor", skala=1.0, faza=0.07, paleta=PALETA)
     (tx, ty, tz), (tw, th, td) = TULOW
     (gx, gy, gz), (gw, gh, gd) = GLOWA
@@ -158,6 +168,34 @@ def _klipy(p):
 
     klip_radosc(p, "Tulow", wysokosc=0.9, dodatki=lambda k: skrzydla(k, 15, 36))
     klip_wyklucie(p, "Tulow", glebokosc=1.25, wyskok=1.0, dodatki=lambda k: skrzydla(k, 12, 30))
+    _popis(p)
+
+
+
+def _popis(p):
+    """Popis epickiego (29.11.2026, Paweł): sówka rozkłada skrzydła jak peleryna, podfruwa z trzepotem (kl. 18 —
+    w grze mała fala światła), świetliki krążą szybciej, głowa przechyla się w pozie bohatera."""
+    k = p.klip("popis", 42, petla=False)
+    for s, zn in (("L", 1), ("P", -1)):
+        k.klucz(0, "Skrzydlo" + s, obrot=(0, 0, 0))
+        k.klucz(8, "Skrzydlo" + s, obrot=(0, 0, zn * 100))
+        k.klucz(12, "Skrzydlo" + s, obrot=(0, 0, zn * 55))
+        k.klucz(16, "Skrzydlo" + s, obrot=(0, 0, zn * 100))
+        k.klucz(20, "Skrzydlo" + s, obrot=(0, 0, zn * 55))
+        k.klucz(28, "Skrzydlo" + s, obrot=(0, 0, zn * 90))
+        k.klucz(42, "Skrzydlo" + s, obrot=(0, 0, 0))
+        k.klucz(0, "Piorko" + s, obrot=(0, 0, 0))
+        k.klucz(18, "Piorko" + s, obrot=(0, 0, zn * 18))
+        k.klucz(30, "Piorko" + s, obrot=(0, 0, 0))
+    k.klucz(0, "Tulow", przes=(0, 0, 0))
+    k.klucz(18, "Tulow", przes=(0, 0.45, 0))
+    k.klucz(30, "Tulow", przes=(0, 0.05, 0))
+    k.klucz(42, "Tulow", przes=(0, 0, 0))
+    k.klucz(0, "Glowa", obrot=(0, 0, 0))
+    k.klucz(18, "Glowa", obrot=(-10, 0, 10))
+    k.klucz(32, "Glowa", obrot=(-6, 0, 8))
+    k.klucz(42, "Glowa", obrot=(0, 0, 0))
+    _swietliki(k, 42, 2)
 
 
 def _swietliki(k, dl, obroty):

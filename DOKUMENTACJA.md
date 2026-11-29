@@ -270,7 +270,7 @@ Blocky&Crycket/
 │   ├── pet_arena/             💡 Pet Arena (D-118): samowystarczalna gra we własnym miejscu Roblox — wrzucasz peta do dołu-areny, bitka o złoty środek, jajka i kolekcja, boss; kontener Workspace/PetArenaGra (BONK porzucony 20.11, D-117)
 │   ├── ewolucja/              💡 Monster Evolution (D-129): próbka gry o ewolucji potwora — jesz, rośniesz po drabinie ośmiu form do Olbrzyma, zdobyte formy zarabiają w legowisku; kontener Workspace/EwolucjaGra; etapy 1–3 i przeróbka na smoka (osiem stadiów z generatora klocków), wersja prywatna (22.11.2026)
 │   └── postacie/              💡 postacie, pety i ekwipunek z kodu: Blender (siatki, animacje) i postacie z klocków w Studio; od 18.11 modele ras z rzutów Pawła (D-104, `RASY.md`) i ich wystawa w Studio (`swiat/rasy_proba/`, `Workspace/RasyProba`)
-│                              (29.11: pety Dżungli z przebudowy Pawła — `przebudowa_pawla.py` + `przebudowa_dane/*.json`, propozycja D-177)
+│                              (29.11: pety Dżungli, Lasu i Bagna z podglądów Pawła — `przebudowa_pawla.py` + `przebudowa_dane/*.json`, eksport `tools/pety_przebudowa_eksport.py`; klip „popis” i efekty rzadkich petów — propozycje D-177, D-179, D-180)
 ├── tools/walka/               💡 silnik walki w Pythonie (od 17.11 wersja 3: mana, statusy, blok, pasywki): symulacja, testy, tabela balansu, model tempa, kalkulator progresji (`progresja.py`, wyniki `BALANS_1711.md`), zgodność z Luau
 ├── tools/ekran_zaciemnienie.py  czarne okno na wszystkie monitory na czas nocnej pracy w Studio (uśpiony ekran zatrzymuje rysowanie)
 ├── tools/studio/              skrypty Luau uruchamiane w Studio (rzeczy spoza Rojo)

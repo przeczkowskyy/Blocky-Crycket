@@ -1288,6 +1288,8 @@ Gra: bc
 
 Szczegóły: próba bez zakupu u klienta w Studio: `workspace:SetAttribute("JajkoTestPokazu", "jajko_lesne:jelonek_gaju")`. Opis pokazu i petów: [[Dziennik zmian]], wpis z 29.11 „pety Dżungli — podgląd ze stopniami ruchu; pokaz rzadkości przy wykluciu”. Brakuje dźwięku.
 **Odpowiedź:**
+- Claude Code (2026-11-29, polecenie Karola 19:30: „Leć od razu wszystko po kolei”): (b) — pokaz zostaje z poprawkami: epicki i legendarny pet po wyłonieniu robi swój popis (klip „popis” z modelu — jaguar skacze z zamachem łapą i ryczy, w dymku „ROAR!”, po nim „mew”), w chwili uderzenia fala światła i dźwięk; brakujące dźwięki z arkusza efektów gry (świst słońca, czar przy epickim, brzdęk iskier, pyknięcia konfetti, dżingiel „JACKPOT!”, ryk jaguara — zasób już wgrany, nic nowego). Pety Dżungli — tak, w pipeline Blendera (plansze 29.11), razem z leśnymi i Bagna. Zapis agenta z polecenia.
+- Próba Play 29.11 ok. 20:33 (`swiat/pety_proba/testy/proba_play.py --dzungla`, znacznik próby): przy rzadkich petach widać krąg, kulki i poświatę (zrzuty `swiat/pety_proba/klatki/dz09`–`dz11`), zakup jajka Dżungli wylosował epickiego bożka — scenka z popisem przeszła bez błędów naszych skryptów w konsoli; B02 pada na tekście odmowy (po angielsku od 29.11 — nie od tej pracy). Popisu jaguara w scence nie złapałem na zrzucie.
 
 ## 129. Karol: nowe pety Dżungli w grze i limit 45 części?
 - Paweł kazał 29.11 wgrać do gry dopracowane pety Dżungli (D-177); stoją w Studio, stare klocki zostały w kodzie modeli.
