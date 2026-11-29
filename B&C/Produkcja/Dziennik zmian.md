@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Karola (ikony Bagna, Dżungli, broni i zestawów wyjątkowych)
+- **Karol:** „Leć wszystko” (po liście: ikony Bagna i Dżungli ok. 12 kredytów, napisy po angielsku, przejście do Lasu, balans statystyk). Ikony według jego propozycji D-173 (zbroja wspólna, broń pod klasę) — D-173 czeka na Pawła; gdyby ją odrzucił, zestawy zbroi da się przypisać klasom bez nowych arkuszy.
+- **79 ikon** z 4 arkuszy Higgsfield (Nano Banana 2.1, 4k, 12 kredytów): Bagno = pula Lv 11–20 i Dżungla = Lv 21–30 zgodnie z D-142 (pule według poziomu; motywy krain jak w [[Przedmioty — zestawy v1]] — Strój Topielca i Strażnik Świątyni są czwartymi zestawami), 24 bronie klas (stopnie 1–4 jak zestawy), zestawy wyjątkowe Ucznia i Tropiciela (do istniejących broni ItemApprenticeStaff i ItemTrackerBow) oraz Kartonowy Bohater. Jasna poświata świecących broni zamieniona na półprzezroczystą (na ciemnym kaflu nie robi białej plamy). Nazwy PL do sejfu i EN do gry (pytanie 120) — propozycja. Pliki: `assets/processed/ZestawyIkony/` (Zestaw_Bagno*, Zestaw_Dzungla*, Bron_*, Zestaw_Uczen*, Zestaw_Tropiciel*, Zestaw_Karton*), `swiat/postacie/ikony_zestawow.json`. Do Roblox po „tak” ([[Zadania]]).
+- Rano: wygaszanie monitora wróciło do 15 min; stara praca „smok-mapa2-gra” zamknięta (wisiała od 23.11).
+
 ## 2026-11-28 (noc) · Claude Code u Karola (ikony zestawów wgrane; zbroja wspólna — propozycja)
 - **Karol:** „Tak, ale wydaje mi się, że itemy nie powinny być pod klasę, tylko być ogólne. Ale stylowo chyba spoko” → 40 ikon zestawów Lasu wgranych do Roblox (`assets/processed/ZestawyIkony/obrazy.json`), numery w `swiat/postacie/ikony_zestawow.json`.
 - **Propozycja D-173** (bez podpisu): zbroja wspólna dla wszystkich klas, broń pod klasę; dopisek pod pytaniem 94. Kolejne krainy wtedy taniej (ok. 12 zamiast ok. 24 kredytów). Notatki: [[Rejestr decyzji]], [[Pytania otwarte]], [[Zadania]].
