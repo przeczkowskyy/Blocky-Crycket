@@ -231,7 +231,7 @@ KONFIG = {
         NAZWA="Jajko Bagna", IMPORT="JajkoBagnaImport", JAJKO_ID="jajko_bagienne", MASKA="bagno_jajo_blask.png",
         MANIFEST="JajkoBagnaBlask", KOLOR_ZYL="Color3.fromRGB(155, 255, 79)", KOLOR_BLASKU='Color3.fromHex("F4FFD2")',
         STANOWISKO="Workspace/BagnoPas/Punkty/StanowiskoJajka", ZNACZNIKI="swiat/bagno_pas/krotki/znaczniki.json",
-        ZAPAS="1548.88, 0, -680", PRZESUNIECIE="-16, 0, -2", PRZOD="0, 0, -1", CIEN="MudBed",
+        ZAPAS="1548.88, 0, -680", PRZESUNIECIE="0, 0, 0", PRZOD="0, 0, -1", CIEN="MudBed",
         MIEJSCE_UWAGA="Sprawdzone na mapie 25.11 (Studio): +9 Z stawiało jajo za starym gniazdem (15,6 × 15,9), z dala od "
         "drogi; po +X płynie rów z wodą (Przejscia/Rowy/Toń, X 1560–1568). -16 X: twardy grunt (Teren/Grunt), bez wody, "
         "obok tylko pojedyncza trzcina; droga (kładka) biegnie po -Z, więc przód -Z.",
@@ -248,7 +248,7 @@ KONFIG = {
         NAZWA="Jajko Dżungli", IMPORT="JajkoDzungliImport", JAJKO_ID="jajko_dzungli", MASKA="dzungla_jajo_blask.png",
         MANIFEST="JajkoDzungliBlask", KOLOR_ZYL="Color3.fromRGB(255, 95, 168)", KOLOR_BLASKU='Color3.fromHex("FFE6F3")',
         STANOWISKO="Workspace/DzunglaPas/Punkty/StanowiskoJajka", ZNACZNIKI="swiat/dzungla_pas/krotki/znaczniki.json",
-        ZAPAS="1968.88, 0, -680", PRZESUNIECIE="-13, 0, -2", PRZOD="0, 0, -1", CIEN="StoneBase",
+        ZAPAS="1968.88, 0, -680", PRZESUNIECIE="0, 0, 0", PRZOD="0, 0, -1", CIEN="StoneBase",
         MIEJSCE_UWAGA="Sprawdzone na mapie 25.11 (Studio): +9 Z stawiało jajo za starym gniazdem (15 × 15,3), z dala od "
         "drogi; po +X płynie strumień (Przejscia/Strumienie/Woda). -13 X: twardy grunt, bez wody i bez kolizji; droga "
         "biegnie po -Z, więc przód -Z.",

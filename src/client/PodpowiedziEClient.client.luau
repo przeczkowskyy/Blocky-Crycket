@@ -40,6 +40,12 @@ local NAZWY_KLAWISZY: { [Enum.KeyCode]: string } = {
 	[Enum.KeyCode.Return] = "↵", [Enum.KeyCode.Space] = "␣",
 }
 
+-- Paweł 29.11: okienka były za duże („połowę modelu NPC zasłania”) — wszystkie wymiary w pikselach mnoży K.
+local K = 0.62
+local function px(n: number): number
+	return math.floor(n * K + 0.5)
+end
+
 local function wlaczone(): boolean
 	return player:GetAttribute("PodpowiedziWlasne") ~= false
 end
@@ -87,7 +93,7 @@ local function tlo(rodzic: Instance, klucz: string, kolor: Color3, promien: numb
 	f.BackgroundColor3, f.BorderSizePixel = kolor, 0
 	f.Size = UDim2.fromScale(1, 1)
 	rog(f, promien)
-	obrys(f, 3)
+	obrys(f, 2)
 	f.Parent = rodzic
 	return f
 end
@@ -100,7 +106,7 @@ local function zbuduj(prompt: ProximityPrompt, wejscie: Enum.ProximityPromptInpu
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "PodpowiedzE"
 	gui.AlwaysOnTop, gui.LightInfluence, gui.ResetOnSpawn = true, 0, false
-	gui.Size = UDim2.fromOffset(300, if maObiekt then 96 else 66)
+	gui.Size = UDim2.fromOffset(px(300), px(if maObiekt then 96 else 66))
 	gui.SizeOffset = Vector2.new(prompt.UIOffset.X / 300, 0.5 + prompt.UIOffset.Y / 96)
 	gui.Adornee = prompt.Parent
 	gui.Active = true
@@ -112,7 +118,7 @@ local function zbuduj(prompt: ProximityPrompt, wejscie: Enum.ProximityPromptInpu
 	if maObiekt then
 		local plak = Instance.new("Frame")
 		plak.BackgroundTransparency = 1
-		plak.AnchorPoint, plak.Position, plak.Size = Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0), UDim2.new(0.74, 0, 0, 30)
+		plak.AnchorPoint, plak.Position, plak.Size = Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0), UDim2.new(0.74, 0, 0, px(30))
 		plak.Parent = gui
 		tlo(plak, "plakietka", DREWNO, 0.5)
 		local l = napis(plak, prompt.ObjectText, KREM, 0)
@@ -123,12 +129,12 @@ local function zbuduj(prompt: ProximityPrompt, wejscie: Enum.ProximityPromptInpu
 	local tab = Instance.new("TextButton")
 	tab.Name = "Tabliczka"
 	tab.Text, tab.BackgroundTransparency, tab.AutoButtonColor = "", 1, false
-	tab.AnchorPoint, tab.Position, tab.Size = Vector2.new(0.5, 1), UDim2.fromScale(0.5, 1), UDim2.new(1, -8, 0, 60)
+	tab.AnchorPoint, tab.Position, tab.Size = Vector2.new(0.5, 1), UDim2.fromScale(0.5, 1), UDim2.new(1, -px(8), 0, px(60))
 	tab.Parent = gui
 	tlo(tab, "tabliczka", KREM, 0.32)
 	local klawisz = Instance.new("Frame")
 	klawisz.BackgroundTransparency = 1
-	klawisz.AnchorPoint, klawisz.Position, klawisz.Size = Vector2.new(0, 0.5), UDim2.new(0, 8, 0.5, 0), UDim2.fromOffset(46, 46)
+	klawisz.AnchorPoint, klawisz.Position, klawisz.Size = Vector2.new(0, 0.5), UDim2.new(0, px(8), 0.5, 0), UDim2.fromOffset(px(46), px(46))
 	klawisz.Parent = tab
 	if wejscie == Enum.ProximityPromptInputType.Touch then
 		tlo(klawisz, "dotyk", Color3.fromRGB(64, 196, 204), 0.5)
@@ -147,10 +153,10 @@ local function zbuduj(prompt: ProximityPrompt, wejscie: Enum.ProximityPromptInpu
 		l.AnchorPoint, l.Position, l.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.66, 0.66)
 	end
 	local akcja = napis(tab, if prompt.ActionText ~= "" then prompt.ActionText else "Interact", TUSZ, 0)
-	akcja.AnchorPoint, akcja.Position, akcja.Size = Vector2.new(0, 0.5), UDim2.new(0, 64, 0.5, 0), UDim2.new(1, -78, 0.56, 0)
+	akcja.AnchorPoint, akcja.Position, akcja.Size = Vector2.new(0, 0.5), UDim2.new(0, px(64), 0.5, 0), UDim2.new(1, -px(78), 0.56, 0)
 	akcja.TextXAlignment = Enum.TextXAlignment.Left
 	local limit = Instance.new("UITextSizeConstraint")
-	limit.MaxTextSize, limit.MinTextSize = 28, 10
+	limit.MaxTextSize, limit.MinTextSize = px(28), 8
 	limit.Parent = akcja
 
 	-- pasek przytrzymania (tylko gdy podpowiedź wymaga przytrzymania)
@@ -158,7 +164,7 @@ local function zbuduj(prompt: ProximityPrompt, wejscie: Enum.ProximityPromptInpu
 	if prompt.HoldDuration > 0 then
 		local tor = Instance.new("Frame")
 		tor.BackgroundColor3, tor.BorderSizePixel = Color3.fromRGB(214, 190, 150), 0
-		tor.AnchorPoint, tor.Position, tor.Size = Vector2.new(0, 1), UDim2.new(0, 64, 1, -7), UDim2.new(1, -80, 0, 6)
+		tor.AnchorPoint, tor.Position, tor.Size = Vector2.new(0, 1), UDim2.new(0, px(64), 1, -px(7)), UDim2.new(1, -px(80), 0, math.max(3, px(6)))
 		rog(tor, 0.5)
 		tor.Parent = tab
 		local p = Instance.new("Frame")
@@ -225,6 +231,20 @@ PPS.PromptShown:Connect(function(prompt, wejscie)
 	okna[prompt] = zbuduj(prompt, wejscie)
 end)
 PPS.PromptHidden:Connect(zamknij)
+
+-- Paweł 29.11: przy scence wykluwania jajka podpowiedź „Buy egg” zasłaniała pół ekranu. Na czas każdej scenki
+-- kinowej (kamera skryptowa: wyklucie jajka, otwieranie bramy, plansza mistrza gier) nasze okienka są schowane.
+task.spawn(function()
+	while true do
+		local kino = workspace.CurrentCamera.CameraType == Enum.CameraType.Scriptable
+		for _, okno in pairs(okna) do
+			if okno.gui.Enabled == kino then
+				okno.gui.Enabled = not kino
+			end
+		end
+		task.wait(0.1)
+	end
+end)
 
 -- każda podpowiedź w Workspace dostaje u gracza styl Custom (także te, które powstaną później)
 local function przejmij(d: Instance)

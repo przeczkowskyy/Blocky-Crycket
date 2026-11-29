@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Pawła (król z kluczem, podpowiedzi mniejsze, jajka na gniazdach, pety Bagna — podgląd, tempo gry)
+- **Scenka „król daje klucz” (poglądowo):** nowy `src/client/KluczOdStraznikaClient.client.luau`. Król z koroną (własna figura z klocków, lokalna) stoi cały czas przy lewym filarze Bramy Leśnej, przodem do placu, z wykrzyknikiem, gdy gracz ma klucz i zamkniętą bramę. Podejście na 11 studów zaczyna jedną scenkę bez przytrzymywania klawisza: kamera kinowa → król sięga za siebie i rzuca klucz → postać łapie → sama dochodzi do kłódki → klucz w kłódce i przekręcenie → scenka otwarcia Karola (haczyk `SterowanieKlienta` → „wcisnij”; jego pliki bez zmian). Sprawdzone w Play po stanie gry (klucz od króla do gracza, gracz do bramy, scenka bramy, brama otwarta, kamera wraca); obrazu nie widziałem — zrzuty okna 3D wracały czarne. Pierwsza wersja z klonem maga ze sklepu została wycofana.
+- **Okienka podpowiedzi:** mniejsze o ok. 40% (Paweł: „połowę modelu NPC zasłaniają”) i chowane na czas każdej scenki kinowej (podpowiedź „Kup jajko” zasłaniała pół ekranu przy wykluciu).
+- **Jajka Bagna i Dżungli na gniazdach** (Paweł; zgodne z D-160): `tools/studio/jajka_biomow_na_gniazda.luau` przesunął modele i punkty podpowiedzi w kontenerze Karola `JajkaBiomowPodglad`; w `swiat/jajka_biomow/studio_skrypty.py` `PRZESUNIECIE` = 0. Zgłoszone Karolowi w raporcie.
+- **Pety Bagna — podgląd:** `tools/studio/pety_bagna_podglad.luau` → `Workspace/PetyBagnaPodglad` (976; 0; −438): pięć nowych wersji na postumentach w kolorach rzadkości, z konturem i kołysaniem. Pety z gry bez zmian.
+- **Tempo gry:** notatka [[Tempo gry — trening, klucze i bossowie (propozycja)]] i dopisek pod pytaniem 125.
+- **Klucze do bram:** prompty na arkusze wzorcowe pięciu kluczy z kłódkami w `build/prompty_klucze.md` (plik lokalny) — Paweł generuje obrazy sam.
+- **Zauważone:** w Studio nie ma budynku `MiasteczkoBazar/SklepMagiczny` (stan z ok. 14:30; nasze skrypty go nie dotykają) — zgłoszone w [[Raport dla Karola 2026-11-29 — zmiany u Pawła]].
+- Pliki: `src/client/KluczOdStraznikaClient.client.luau`, `src/client/PodpowiedziEClient.client.luau` (oba wdrożone w Studio), `tools/studio/jajka_biomow_na_gniazda.luau`, `tools/studio/pety_bagna_podglad.luau`, `swiat/jajka_biomow/studio_skrypty.py`.
+
 ## 2026-11-29 · Claude Code u Karola (raport dla Pawła)
 - **Karol:** „Zdaj raport Pawłowi i stwórz plik .md i wyślij go na telegram z logiem zmian. Następnie Paweł wykorzysta to i po jego pracach zda jego log na telegram” → [[Raport dla Pawła 2026-11-29 — zmiany u Karola]] (co zobaczy w grze, decyzje do niego, jego pliki do zmiany, zasady dla jego Claude Code, jak oddać log), wysłany na grupę zespołu na Telegramie. `panel/narzedzia/telegram_zdjecia.py` wysyła teraz też pliki (`dokumenty`, sendDocument), test 12/12.
 

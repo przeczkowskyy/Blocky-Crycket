@@ -1256,6 +1256,7 @@ Rozstrzyga: D-170
 Gra: bc
 
 Szczegóły: raport `swiat/przejscie_gry/BALANS_2911.md` (symulator `symulacja_przejscia.py`, warianty `balans_2911.py`, testy 28/28). Liczone offline, gry nie zmieniono. Oba warianty wymagają rzeczy, których jeszcze nie ma: modeli 3D części zestawów, 4 mieczy Wojownika (puli) i zmiany w kowalu (dziś każdy przedmiot ma jedną klasę). Zdanie agenta (D-114): cel „każdy zakup wyraźnie przyspiesza grę” nie zadziała dla pojedynczych części (+1–2 pp); lepiej „każdy zakup widać” — przycisk „kup komplet” i w sklepie „szansa ze Strażnikiem 41% → 58%”. 60–90 min to dobra długość testu, ale miarą sukcesu jest powrót gracza następnego dnia. D-165–D-173 czekają na Pawła.
+Dopisek 29.11 (Paweł w Claude Code, nie jest wyborem wariantu): „mogę poawkować 10 minut na salce z treningami i grę zespeedrunować, nawet itemy nie są mi potrzebne”. Propozycja agenta Pawła do tego pytania: [[Tempo gry — trening, klucze i bossowie (propozycja)]] — wariant A plus próg treningu przesuwany kluczem z bossa i trening aktywny zamiast AFK.
 **Odpowiedź:**
 
 ## 126. Silnik walki: Inteligencja Maga i Pancerz przedmiotów za słabe?

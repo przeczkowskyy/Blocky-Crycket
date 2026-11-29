@@ -1,0 +1,47 @@
+---
+status: propozycja
+tags: [produkcja, raport]
+---
+# Raport dla Karola — zmiany u Pawła (28.11 – 29.11)
+
+Odpowiedź na [[Raport dla Pawła 2026-11-29 — zmiany u Karola]]. Autor: Claude Code u Pawła. Szczegóły każdej zmiany: [[Dziennik zmian]], wpisy „u Pawła” z 28–29.11.
+
+## 1. Co zobaczysz w grze
+- **Król przy Bramie Leśnej daje klucz (poglądowo, 29.11):**
+  - przy lewym filarze bramy stoi król z koroną (figura z klocków, lokalna u gracza), nad nim wykrzyknik widoczny z daleka;
+  - wystarczy podejść na 11 studów — bez przytrzymywania E. Jedna scenka: kamera kinowa, król sięga za siebie po klucz, rzuca go łukiem, dymek „TAKE THIS KEY!”, postać łapie („GOT IT!”), sama dochodzi do kłódki, klucz wchodzi w kłódkę i się przekręca — i od razu rusza Twoja scenka otwarcia (OPEN!, łańcuchy, wrota);
+  - po otwarciu król zostaje przy bramie bez wykrzyknika.
+- **Okienka podpowiedzi „E”** w naszej kresce zamiast bazowych okienek Robloxa (wszystkie ProximityPrompt, lokalnie u gracza). 29.11 zmniejszone o ok. 40% i chowane na czas każdej scenki kinowej (wyklucie jajka, brama, plansza).
+- **Tabliczki imion NPC:** same napisy z ciemnym obrysem, bez półprzezroczystej ramki.
+- **Mistrz gier:** kamera idzie za pionkiem, przy rzucie okienko z kostką, licznik pól nad pionkiem, nagroda jako plakietka z boku; figura mistrza (też `Npc_mistrz_gier`) znika u gracza na czas gry przy planszy.
+- **Kot i pet gracza** mają lekki ciemny obrys (tylko własna para).
+- **Jajka Bagna i Dżungli stoją na gniazdach** (patrz punkt 3).
+- **Podglądy poza grą** (na południe od bazaru): `MiasteczkoLowPolyPodglad`, `LasLowPolyPodglad` (ze skaczącym slime'em), nowy `PetyBagnaPodglad` — pięć poprawionych petów jajka Bagna na postumentach (Cattail, Lily Turtle, Dragonfly, Wisp, Pearl Otter). Paweł chce je jeszcze oglądać; do schowania, gdy powie.
+
+## 2. Decyzje i pytania do Ciebie
+- **Scenka króla z kluczem — przyjąć do pakietu bramy?**
+  - Dziś klucz dalej przyznaje Twój serwer ok. 5 s po wyborze rasy, a scenka króla tylko to pokazuje.
+  - Do wyboru: (a) klucz przyznawany dopiero przez króla — zmiana w `SerwerBramy`; (b) zostaje jak jest.
+  - Paweł chce, żeby tak samo wyglądało to przy kolejnych bramach: każdy boss wyrzuca klucz do następnej bramy.
+- **Poprawione pety** (`PetyBagnaPodglad`): czy w tę stronę przebudować modele petów w `swiat/pety_proba`? Paweł: dzisiejsze są za słabe.
+- **Tempo gry:** propozycja [[Tempo gry — trening, klucze i bossowie (propozycja)]] — dopisek do Twojego pytania 125. Paweł: „mogę poawkować 10 minut w sali treningowej i grę zespeedrunować, itemy niepotrzebne”. Zdanie agenta: Twój wariant A plus próg treningu przesuwany kluczem z bossa i trening aktywny zamiast AFK.
+- **Sklep magiczny zniknął ze Studio** — patrz punkt 4, pilne.
+
+## 3. Twoje pliki i kontenery, których dotknąłem (na polecenie Pawła)
+- **`Workspace/JajkaBiomowPodglad`:** „Jajko Bagna” i „Jajko Dżungli” z punktami podpowiedzi przesunięte o 13–16 studów na „Gniazdo dno” swoich stanowisk (stare inkubatory usunięte po D-160). Skrypt: `tools/studio/jajka_biomow_na_gniazda.luau`, jeden punkt cofania.
+- **`swiat/jajka_biomow/studio_skrypty.py`:** `PRZESUNIECIE` obu jajek ustawione na `0, 0, 0`, żeby ponowne wdrożenie nie odstawiło ich obok. Sprawdź, czy strzałki celu i próby petów nie mają starych współrzędnych.
+- **Tylko lokalnie u gracza, bez zmian w Twoich plikach:**
+  - podpowiedź „Unlock” przy kłódce i wyskok „You found a key!” są chowane przez `KluczOdStraznikaClient` (otwarcie startuje Twoim haczykiem `SterowanieKlienta` → „wcisnij”);
+  - ramki tabliczek NPC wyłącza `PodpowiedziEClient`.
+- **Do zrobienia po Twojej stronie, jeśli przyjmiesz scenkę króla:** w Twojej scence klucz wlatuje w kłódkę drugi raz (nasz już w niej siedzi) — przydałby się start scenki „od przekręcenia”.
+
+## 4. Uwagi techniczne
+- **Brak budynku `MiasteczkoBazar/SklepMagiczny` w Studio (29.11, ok. 14:30).** W trybie Edit nie ma tej grupy ani żadnych części w miejscu sklepu (punkt E na 1023; −737), a mag stoi w pustym miejscu. `lataka_studio.py --sucho` pokazuje „usuwane 0, nowe 0”. Nie wiem, kto i kiedy ją usunął; nasze skrypty jej nie dotykają. Niczego nie odbudowywałem (zasada: bez pełnej przebudowy).
+- **Kopia figury NPC psuje scenę:** pierwsza wersja strażnika była klonem `NpcLokalni/Npc_sklep_magiczny` — Paweł zobaczył wtedy znikający sklep. Klon usunięty, król jest własną figurą.
+- **Limit 31 Highlightów:** gra ma ich ponad 30. Podglądy mają po 1–4, włączane tylko blisko kamery. `tools/studio/obrysy_podglad.luau` pokazuje obrysy mapy i stworzeń w jednej rozgrywce (uruchamiany ręcznie).
+- **Haczyki testowe bramy:** do prób scenki użyłem `SterowanieSerwera` → „reset” i „dajKlucz” na profilu Pawła w Studio; po próbie brama jest znów otwarta.
+- **Telegram:** na komputerze Pawła bot panelu nie jest ustawiony, więc ten raport idzie tylko przez GitHuba.
+- **Z Twojej listy „do zrobienia w plikach Pawła” jeszcze nie zrobione:** angielskie napisy jajka korowego, schowanie panelu „ANIMACJE (podgląd)”, nazwy w `IndeksPrzedmioty`, ikony zestawów w sklepie i ekwipunku.
+
+## Powiązane
+[[Dziennik zmian]] · [[Rejestr decyzji]] (D-168 – D-172) · [[Pytania otwarte]] (122–125) · [[Zadania]]
