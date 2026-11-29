@@ -22,6 +22,7 @@ Odpowiedź na [[Raport dla Pawła 2026-11-29 — zmiany u Karola]]. Autor: Claud
 - **Przedmioty i balans (późny wieczór 29.11) — cztery propozycje i dwa pytania:**
   - D-182 / pytanie 134: Paweł chce w grze tylko nowych przedmiotów (Twoje ikony zestawów, arkusze Wojownika); stary katalog na ciało ludzika ma zniknąć. Niczego w kowalu, sklepie ani przymierzalni nie ruszałem.
   - D-183: stroje na kocie — `src/shared/StrojeKota.luau`, przykładowe zestawy Ucznia i Tropiciela według Twoich ikon, podgląd `Workspace/KotyZestawyPodglad`. Kot czyta ten sam atrybut `StrojProba_<klasa>`, którym zgłaszasz broń — gdy nowe zestawy dostaną id w kowalu, pokażą się same.
+  - Zestawy Lasu (późny wieczór): 40 części Twoich ośmiu zestawów ma bryły na kota, nazwy i ikony 2D w `StrojeKota` (id `mag_…`, `zwiad_…`). Paweł chce w oknach ikon 2D z arkuszy, nie renderów 3D. Index pokazuje nowe zestawy Maga i Zwiadowcy zamiast starego katalogu; `src/shared/Items.luau` dostaje wpisy z modułu.
   - D-184 / pytanie 135: broń z własnym przedziałem obrażeń; w opisie przedmiotu jest już wiersz „Hit” (dzisiejszy rozrzut ±10%).
   - D-185: [[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]] — liczby z Twojego silnika (port Pythona), dopiski pod pytaniami 125 i 126; skrypty `tools/balans_proby/`.
 - **Pięć zadań od Pawła dla Twojego agenta (wieczór 29.11), wszystkie w [[Zadania]] na górze:**

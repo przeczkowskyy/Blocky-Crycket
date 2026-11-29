@@ -1347,6 +1347,7 @@ Gra: bc
 Rozstrzyga: D-182
 
 Szczegóły: nowe przedmioty mają ikony i nazwy, nie mają liczb (statystyki, ceny, poziomy) ani — poza Wojownikiem i dwoma przykładowymi zestawami z `src/shared/StrojeKota.luau` — modeli na kota. Podmiana po kawałku dałaby sklep ze starymi i Index z nowymi przedmiotami.
+Dopisek 29.11 późnym wieczorem (agent Pawła): osiem zestawów Lasu ma już bryły na kota, nazwy i ikony 2D w `src/shared/StrojeKota.luau` (id jak Twoje bronie puli: `mag_…`, `zwiad_…`); Index pokazuje je zamiast starych. Do podmiany w kowalu brakuje liczb i wpisów katalogu.
 **Odpowiedź:**
 
 ## 135. Broń z własnym przedziałem obrażeń — robimy?

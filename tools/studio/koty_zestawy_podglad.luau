@@ -61,6 +61,7 @@ local function napis(rodzic: Instance, tekst: string, podtytul: string, wys: num
 	p.Parent = b
 end
 
+local RZAD_Z = 0 -- przesunięcie bieżącego rzędu w głąb (kolejne rzędy stoją za pierwszym)
 local function postaw(nr: number, rasa: string, zestaw: string?, bron: string?, tytul: string, podtytul: string)
 	local wzor = koty and koty:FindFirstChild("Race_" .. rasa)
 	if not (wzor and wzor:IsA("Model")) then
@@ -82,7 +83,7 @@ local function postaw(nr: number, rasa: string, zestaw: string?, bron: string?, 
 	local wys = wzor:GetAttribute("WysHRP") or 0.75
 	local x = X0 + (nr - 1) * ODSTEP
 	-- przód kota (−Z) w stronę południa — tam staje kamera podglądu
-	m:PivotTo(CFrame.new(x, ZIEMIA + 0.6 + wys, Z0) * CFrame.Angles(0, math.rad(15), 0))
+	m:PivotTo(CFrame.new(x, ZIEMIA + 0.6 + wys, Z0 + RZAD_Z) * CFrame.Angles(0, math.rad(15), 0))
 	local ile = 0
 	if zestaw then
 		ile = #StrojeKota.zalozListe(m, zestaw, 1)
@@ -109,7 +110,7 @@ local function postaw(nr: number, rasa: string, zestaw: string?, bron: string?, 
 	post.Name = "Postument"
 	post.Shape = Enum.PartType.Cylinder
 	post.Size = Vector3.new(0.6, 5.2, 5.2)
-	post.CFrame = CFrame.new(x, ZIEMIA + 0.3, Z0) * CFrame.Angles(0, 0, math.pi / 2)
+	post.CFrame = CFrame.new(x, ZIEMIA + 0.3, Z0 + RZAD_Z) * CFrame.Angles(0, 0, math.pi / 2)
 	post.Anchored = true
 	post.Color = Color3.fromHex(if zestaw then "E9D9A6" else "9AA3B5")
 	post.Material = Enum.Material.SmoothPlastic
@@ -120,19 +121,22 @@ local function postaw(nr: number, rasa: string, zestaw: string?, bron: string?, 
 end
 
 local raport = {}
--- rząd: te same dwa zestawy na różnych rasach (włosy elfów, rogi demona, szerokie uszy goblina, kok orka)
-local RZAD = {
-	{ "Human", "uczen", "mag_kostur_ucznia", "APPRENTICE SET", "Mage · Human cat" },
-	{ "Elf", "uczen", "mag_kostur_ucznia", "APPRENTICE SET", "Mage · Elf cat" },
-	{ "Demon", "uczen", "mag_kostur_ucznia", "APPRENTICE SET", "Mage · Demon cat" },
-	{ "Human", "tropiciel", "zwiad_luk_tropiciela", "TRACKER SET", "Scout · Human cat" },
-	{ "Elf", "tropiciel", "zwiad_luk_tropiciela", "TRACKER SET", "Scout · Elf cat" },
-	{ "Goblin", "tropiciel", "zwiad_luk_tropiciela", "TRACKER SET", "Scout · Goblin cat" },
-	{ "Orc", "tropiciel", nil, "TRACKER SET", "Scout · Orc cat" },
-	{ "Human", nil, nil, "NO GEAR", "Human cat" },
+-- trzy rzędy: zestawy Maga, zestawy Zwiadowcy (rudy kot), a z tyłu te same stroje na innych rasach
+local RZEDY = {
+	{ { "Human", "mag1", "mag_rozdzka_z_patyka" }, { "Human", "mag2", "mag_kostur_z_miotly" }, { "Human", "mag3", "mag_walek_czarodziejski" },
+		{ "Human", "mag4", "mag_rozdzka_ze_swieczki" }, { "Human", "uczen", "mag_kostur_ucznia" } },
+	{ { "Human", "zwiad1", "zwiad_proca_z_galezi" }, { "Human", "zwiad2", "zwiad_luk_z_wieszaka" }, { "Human", "zwiad3", "zwiad_noz_do_masla" },
+		{ "Human", "zwiad4", "zwiad_sztylet_z_szyszki" }, { "Human", "tropiciel", "zwiad_luk_tropiciela" } },
+	{ { "Elf", "uczen" }, { "Demon", "mag3" }, { "DarkElf", "mag4" }, { "Goblin", "zwiad4" }, { "Orc", "zwiad2" }, { "Demigod", "zwiad1" },
+		{ "Elf", "tropiciel" }, { "Human" } },
 }
-for i, r in ipairs(RZAD) do
-	table.insert(raport, r[1] .. "/" .. tostring(r[2]) .. ": " .. postaw(i, r[1], r[2], r[3], r[4], r[5]))
+for nrRzedu, rzad in ipairs(RZEDY) do
+	RZAD_Z = (nrRzedu - 1) * 11
+	for i, r in ipairs(rzad) do
+		local nazwa = if r[2] then string.upper(StrojeKota.nazwyZestawow[r[2]] or r[2]) .. " SET" else "NO GEAR"
+		local klasa = if r[2] then (StrojeKota.klasaGry[StrojeKota.przedmioty[StrojeKota.zestawy[r[2]][1]].klasa] or "") else ""
+		table.insert(raport, r[1] .. "/" .. tostring(r[2]) .. ": " .. postaw(i, r[1], r[2], r[3], nazwa, klasa .. " · " .. r[1] .. " cat"))
+	end
 end
 
 local kontur = Instance.new("Highlight")

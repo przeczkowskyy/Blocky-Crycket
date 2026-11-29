@@ -1,0 +1,27 @@
+{
+ "id": "r-20261129-231142-af78",
+ "tytul": "Zestawy Lasu na kocie: 40 części, ikony 2D w Indexie, przymiarka kliknięciem",
+ "opis_md": "**Co zobaczysz**\n- Okno **Index → ITEMS**: Mag i Zwiadowca widzą tylko nowe zestawy z ikonami 2D wyciętymi z arkuszy (po pięć zestawów na klasę). Starego katalogu z ikonami 3D już tam nie ma.\n- **Klik w kafelek przymierza przedmiot na Twoim kocie**, drugi klik zdejmuje; założone mają złotą ramkę i napis „ON CAT”.\n- Osiem zestawów Lasu ma modele na kota (40 części): Mag — Homebody Wizard, Picnic Mage, Night Sage, Alchemist; Zwiadowca — Vagabond, Mushroom Picker, Lumberjack, Poacher. Do tego Uczeń i Tropiciel.\n- Podgląd w Studio: `Workspace/KotyZestawyPodglad` — rząd Maga, rząd Zwiadowcy, z tyłu te same stroje na innych rasach.\n\n**Do oceny**\n- Które części poprawić (wskaż zestaw i część).\n- Angielskie nazwy 40 przedmiotów Lasu to moja propozycja.\n\n**Czego jeszcze nie ma**\n- W sklepie zbrojmistrza i w ekwipunku dalej stoi stary katalog z ikonami 3D — podmiana to kowal Karola (pytanie 134).\n- Nowe przedmioty nie mają statystyk ani cen; przymiarkę widzi tylko ten gracz.\n- Wojownik widzi w Indexie stary katalog — jego zestawy czekają na przeniesienie.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-11-29T23:11:42+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/KotyZestawyPodglad",
+   "etykieta": "Podgląd zestawów"
+  },
+  {
+   "typ": "plik",
+   "cel": "src/shared/StrojeKota.luau",
+   "etykieta": "Moduł strojów"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg"
+ ],
+ "gra": "bc"
+}

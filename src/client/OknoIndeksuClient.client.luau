@@ -253,9 +253,98 @@ local function klasaGracza(): string
 	return if type(k) == "string" and k ~= "" then k else "Warrior"
 end
 
+-- Paweł 29.11 („żeby tych starych itemów w ogóle nie było, tylko same te nowe”, „ikonki 2D, wycięte z referencji”):
+-- gdy klasa gracza ma nowe zestawy w Shared.StrojeKota, zakładka ITEMS pokazuje TYLKO je — ikona 2D z arkusza, zestaw
+-- po zestawie. Klik w kafelek = przymiarka na kocie gracza (atrybut gracza StrojKotaProba, tylko u tego gracza);
+-- drugi klik zdejmuje. Klasa bez nowych zestawów (dziś Wojownik) widzi jeszcze stary katalog.
+local okStroje, StrojeKota = pcall(function()
+	return require(Shared:WaitForChild("StrojeKota", 5))
+end)
+local odswiezPrzedmioty: (() -> ())? = nil
+
+local function przymierz(id: string)
+	local S = StrojeKota :: any
+	local def = S.przedmioty[id]
+	if not def then
+		return
+	end
+	local lista, bylo = {}, false
+	for x in string.gmatch(S.znane(player:GetAttribute("StrojKotaProba")), "[^,]+") do
+		if x == id then
+			bylo = true
+		elseif S.przedmioty[x].slot ~= def.slot then
+			table.insert(lista, x)
+		end
+	end
+	if not bylo then
+		table.insert(lista, id)
+	end
+	player:SetAttribute("StrojKotaProba", table.concat(lista, ","))
+end
+
+local function rysujNowePrzedmioty(klasa: string): boolean
+	if not okStroje or type(StrojeKota) ~= "table" or type((StrojeKota :: any).kolejnoscZestawow) ~= "table" then
+		return false
+	end
+	local S = StrojeKota :: any
+	local nosi: { [string]: boolean } = {}
+	for x in string.gmatch(S.znane(player:GetAttribute("StrojKotaProba")), "[^,]+") do
+		nosi[x] = true
+	end
+	local n, razem = 0, 0
+	for _, klucz in ipairs(S.kolejnoscZestawow) do
+		local ids = S.zestawy[klucz]
+		local pierwszy = ids and S.przedmioty[ids[1]]
+		if pierwszy and S.klasaGry[pierwszy.klasa] == klasa then
+			n += 1
+			naglowek(string.upper(S.nazwyZestawow[klucz] or klucz) .. " SET", KOLOR_STOPNIA.las, n,
+				if S.wyjatkowe[klucz] then "Special set" else "Forest · Lv 1–10")
+			n += 1
+			local g = siatka(n)
+			for i, id in ipairs(ids) do
+				local d = S.przedmioty[id]
+				razem += 1
+				local kolor = Color3.fromHex(if nosi[id] then "FFC23D" else KOLOR_STOPNIA.las)
+				local b, obraz = kafelek(g, i, kolor, Color3.fromHex("FFF4DD"))
+				if type(d.ikona) == "string" then
+					local im = Instance.new("ImageLabel")
+					im.BackgroundTransparency = 1
+					im.Size = UDim2.fromScale(1, 1)
+					im.ScaleType = Enum.ScaleType.Fit
+					im.Image = d.ikona
+					im.ZIndex = 7
+					im.Parent = obraz
+				end
+				local nazwa = etykieta(b, d.nazwa or id, UDim2.new(0.92, 0, 0.16, 0), UDim2.new(0.04, 0, 0.71, 0), CIEMNY, 14, FONT_MALY)
+				nazwa.TextWrapped = true
+				etykieta(b, (SLOTY[d.slot] or d.slot) .. (if nosi[id] then " · ON CAT" else ""), UDim2.new(0.92, 0, 0.11, 0),
+					UDim2.new(0.04, 0, 0.86, 0), Color3.fromHex(if nosi[id] then "B5722E" else "8A5A32"), 12, FONT_MALY)
+				Podpowiedz.podepnij(b, function()
+					return id, nil
+				end)
+				b.Activated:Connect(function()
+					przymierz(id)
+					if odswiezPrzedmioty then
+						odswiezPrzedmioty()
+					end
+				end)
+			end
+		end
+	end
+	if razem == 0 then
+		return false
+	end
+	podpis.Text = "New " .. string.upper(klasa) .. " sets — click an item to try it on your cat"
+	postep.Text = string.format("%s ITEMS: %d", string.upper(klasa), razem)
+	return true
+end
+
 local function rysujPrzedmioty()
 	wyczysc()
 	local klasa = klasaGracza()
+	if rysujNowePrzedmioty(klasa) then
+		return
+	end
 	podpis.Text = "Items for your class: " .. string.upper(klasa)
 	local wg: { [string]: { any } } = {}
 	local razem = 0
@@ -306,6 +395,8 @@ local function rysujPrzedmioty()
 		end
 	end
 end
+
+odswiezPrzedmioty = rysujPrzedmioty
 
 local function rysuj()
 	tabPets.Image = if zakladka == "pets" then OBRAZ_AKTYWNA else OBRAZ_ZWYKLA

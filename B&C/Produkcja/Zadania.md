@@ -69,7 +69,9 @@ tags: [produkcja, zadania]
 
 - [ ] Balans 29.11, wdrożenie po wyborze Karola (pytanie 125): liczby broni puli i zestawów, Strażnicy, „litość” Strażnika, mieszane zagrody; wcześniej modele 3D części zestawów, miecze Wojownika puli, kowal: przedmiot dla każdej klasy · agent: Karol · #wysoki #gra/bc
 - [ ] Agent Karola: razem z „Balans 29.11” podmienić katalog przedmiotów na nowe zestawy z `ikony_zestawow.json` i arkuszy Wojownika, stary katalog na ciało ludzika wychodzi z gry (D-182, pytanie 134) — polecenie Pawła 29.11 · agent Karola · #wysoki #gra/bc
-- [ ] Agent Karola: pozostałe zestawy jako stroje na kota — wzór brył i sposób na uszy w `src/shared/StrojeKota.luau` (D-183); pięć zestawów Wojownika z `pula_wojownika_*.py` do tego samego toru, id przedmiotów w atrybucie `StrojProba_<klasa>` · agent Karola · #wysoki #gra/bc
+- [ ] Agent Karola: pozostałe zestawy jako stroje na kota — Wojownik (pięć zestawów z `pula_wojownika_*.py`), Bagno, Dżungla, Kartonowy Bohater; wzór brył i sposób na uszy w `src/shared/StrojeKota.luau` (D-183), id przedmiotów w atrybucie `StrojProba_<klasa>` · agent Karola · #wysoki #gra/bc
+- [x] 2026-11-29: osiem zestawów Lasu (40 części) jako stroje na kota z ikonami 2D; Index pokazuje nowe zestawy Maga i Zwiadowcy z przymiarką na kocie #gra/bc
+- [ ] Paweł: obejrzeć zestawy Lasu — okno Index → ITEMS (klik przymierza na kocie) i `Workspace/KotyZestawyPodglad`; wskazać, które części poprawić · Paweł · #mały #gra/bc
 - [ ] Agent Karola: kamera scenki otwierania bramy — oddalić, tryb kinowy z czarnymi pasami jak przy jajku; dziś w pewnej chwili kamera patrzy na kota zamiast na bramę (Paweł 29.11); klucz ze Strażnika i ta sama scenka przy każdej bramie — D-181 · agent Karola · #wysoki #gra/bc
 - [ ] Las poglądowo bez tekstur: sam kolor na obiekt, obrys jako część modelu (nie Highlight), nieco grubszy — do porównania z wersją z teksturami (Paweł 29.11: „z tymi teksturami to jest masakra”) · agent Pawła · #średni #gra/bc
 - [ ] Paweł: obejrzeć `Workspace/KotyZestawyPodglad` (kapelusz i kaptur na czterech rasach) i w Play przymierzyć zestaw (atrybut gracza `StrojKotaProba` = „uczen” albo „tropiciel”) · Paweł · #mały #gra/bc
