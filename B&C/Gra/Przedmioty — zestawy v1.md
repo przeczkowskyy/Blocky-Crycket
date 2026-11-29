@@ -66,6 +66,16 @@ Klimat: złota świątynia, jadeit, pióra i jaguar — pierwszy naprawdę „bo
 - Jeden arkusz na pulę (6 przedmiotów w układzie 3 × 2), **jedna wersja** (Paweł 23.11: bez wariantów do wyboru), Nano Banana 2.1, instrukcja [[Instrukcja promptów — Glossy Ink]]. Referencje: key-art gry i arkusz broni startowych Pawła (`assets/raw/BronieStartowe_arkusz.jpg`).
 - **Pula Lv 1–10 zrobiona 23.11** (2 kredyty): `assets/processed/Przedmioty/ItemBucketHelm`, `ItemBarrelVest`, `ItemOvenMitts`, `ItemMossyClogs`, `ItemPineconeBelt`, `ItemSplintersword` (512 px + podglądy 128 i 64), arkusz i prompt w `assets/raw/PrzedmiotyLv01/`, wpisy w manifeście (status `processed`). Białe tło w zamkniętych miejscach (uchwyty beczki, środek pasa) usunięte ręcznie. Do Roblox po „tak”.
 
+## Ikony pod model 3D — zasady (Karol 29.11)
+Karol 29.11: „podczas generowania musisz zwracać uwagę na to, że później będziemy modelować każdą z tych broni i zbroje, więc musimy się upewnić, że każdy element będzie pasował na modelu postaci”. Wynika z kontraktu ekwipunku (`swiat/postacie/EKWIPUNEK.md`: ciało człowieka R15 i kota; przy zbroi wspólnej, propozycja D-173, przedmiot pasuje na oba):
+- **Hełm** siedzi na głowie, **twarz zawsze odsłonięta** — bez masek, przyłbic, pudeł na głowę i woalek przed twarzą; uszy kota mieszczą się w hełmie albo hełm chowa je w całości.
+- **Klata** = tułów i rękawy; poły najwyżej do połowy uda (uda należą do części „spodnie”).
+- **Rękawice** tylko na dłoń (krótki mankiet) — przedramię należy do klaty.
+- **Buty** najwyżej do kolana.
+- **Pas:** wiszące rzeczy małe i z boku, żeby przy chodzeniu nie wchodziły w nogi.
+- **Broń:** jeden czytelny uchwyt pod chwyt dłoni, rozsądna długość.
+Przegląd 29.11: z 79 ikon nie pasuje 5 (Box Helm, Temple Guardian Helm, Parrot Cap, Net Veil Hat, Bog Waders) — poprawka czeka na zgodę ([[Zadania]]).
+
 ## Do ustalenia
 - **Klasy:** zestawy są ogólne (dla każdej klasy), a katalog Karola (`swiat/postacie/sklep_przedmioty.json`, 80 przedmiotów) ma osobne przedmioty dla wojownika, zwiadowcy i maga, każdy z modelem 3D na postaci. Czy te zestawy zastępują katalog, dochodzą do niego, czy dostają modele 3D (praca Karola)? Do tego czasu będą tylko ikonami w EQ i sklepie.
 - Miecze to broń wojownika — mag i zwiadowca potrzebowaliby po 3 kostury i łuki albo procy.
