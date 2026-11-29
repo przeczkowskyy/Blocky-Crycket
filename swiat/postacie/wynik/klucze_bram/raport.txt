@@ -1,0 +1,119 @@
+RAPORT — klucze_bram
+KLUCZE BRAM KRAIN — klucz, kłódka i ogniwo łańcucha dla Bramy Leśnej, Bagiennej i Dżunglowej (9 modeli).
+
+Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
+Źródło: swiat/postacie/klucze_bram.py · wygenerowano 29.11.2026 poleceniem:
+  python -B swiat/postacie/przebuduj.py klucze_bram
+Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
+
+PODSUMOWANIE
+- modele z kośćmi: klucze_bram_przymiarka
+- przedmioty (akcesoria): 9
+- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 24 plików, zgodnych 24
+- ostrzeżenia z raportu: 0; uwagi podglądu: 0
+
+ZNANE SŁABOŚCI
+- Propozycja według arkuszy Pawła z 29.11.2026 (assets/refs/klucze/) — bryły z biblioteki (walce, kule, klocki), bez rzeźbienia; kratka czapeczki żołędzia i kratka łuski to pierścienie, nie wzór na powierzchni.
+- Wycięcie liścia lilii jest ciemnym klinem (biblioteka nie odejmuje brył).
+- Ognik latarenki, szlam i oczy bożka to materiał świecący — w Roblox emisja z GLB może nie przejść (wtedy pomaga PointLight w scenie bramy).
+
+MODEL klucze_bram_przymiarka „Przymiarka na manekinie R15” (r15)
+  wymiary ciała: 4,00 × 5,25 × 1,32; z akcesoriami: 4,00 × 5,25 × 1,32
+  trójkąty: 748 (siatek: 15)
+  budżety ciała R15: Head 132/4000, Torso 88/1750, LeftArm 132/1248, RightArm 132/1248, LeftLeg 132/1248, RightLeg 132/1248
+  kości (17): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot
+  klipy: spoczynek 60 kl. 2,00 s pętla, chod 24 kl. 0,80 s pętla, atak 30 kl. 1,00 s jednorazowy, trzymanie 2 kl. 0,07 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment
+
+PRZEDMIOTY (każdy = jedna sztywna siatka; (0,0,0) = punkt zaczepienia)
+id                     zaczep                     typ       trójk.  wymiary              attachment_pos        
+klucz_las              RightGripAttachment        Bron        1132  0,87 × 2,77 × 0,64   (-0,06; -0,31; -0,00) 
+klodka_las             KlodkaAttachment           Inne         816  1,72 × 2,89 × 1,20   (-0,00; -0,30; 0,50)  
+ogniwo_las             OgniwoAttachment           Inne         520  0,60 × 0,93 × 0,21   (-0,00; -0,00; -0,01) 
+klucz_bagno            RightGripAttachment        Bron         932  0,96 × 2,76 × 0,41   (-0,00; -0,16; -0,07) 
+klodka_bagno           KlodkaAttachment           Inne        1164  1,62 × 2,59 × 1,08   (-0,00; -0,28; 0,47)  
+ogniwo_bagno           OgniwoAttachment           Inne         568  0,60 × 1,25 × 0,19   (-0,00; 0,16; -0,00)  
+klucz_dzungla          RightGripAttachment        Bron         932  1,09 × 2,99 × 0,55   (-0,06; -0,42; -0,04) 
+klodka_dzungla         KlodkaAttachment           Inne        1176  1,87 × 2,53 × 1,47   (-0,00; -0,17; 0,41)  
+ogniwo_dzungla         OgniwoAttachment           Inne         544  0,60 × 0,93 × 0,19   (-0,00; -0,00; -0,00) 
+attachment_pos = minus środek skrzynki siatki od punktu zaczepienia (w ramce zaczepu, przód +Z);
+importer stawia środek MeshPart w środku skrzynki, więc tak trzeba ustawić Attachment w Handle.
+
+
+KONTROLA EKSPORTÓW
+- klucze_bram_przymiarka.fbx: siatki 34, kości 17, trójkąty 976, wzrost 5.25 st., akcje brak -> ZGODNE
+- klucze_bram_przymiarka__spoczynek.fbx: siatki 34, kości 17, trójkąty 976, wzrost 5.25 st., akcje klucze_bram_przymiarka|Scene 1-61 -> ZGODNE
+- klucze_bram_przymiarka__chod.fbx: siatki 34, kości 17, trójkąty 976, wzrost 5.25 st., akcje klucze_bram_przymiarka|Scene 1-25 -> ZGODNE
+- klucze_bram_przymiarka__atak.fbx: siatki 34, kości 17, trójkąty 976, wzrost 5.25 st., akcje klucze_bram_przymiarka|Scene 1-31 -> ZGODNE
+- klucze_bram_przymiarka__trzymanie.fbx: siatki 34, kości 17, trójkąty 976, wzrost 5.25 st., akcje klucze_bram_przymiarka|Scene 1-3 -> ZGODNE
+- klucze_bram_przymiarka.glb: siatki 34, kości 17, trójkąty 976, wzrost 5.25 st., akcje atak 0-30, chod 0-24, spoczynek 0-60, trzymanie 0-2 -> ZGODNE
+- klucz_las.fbx: siatki 1, kości 0, trójkąty 1132, wzrost 2.77 st., akcje brak -> ZGODNE
+- klucz_las.glb: siatki 1, kości 0, trójkąty 1132, wzrost 2.77 st., akcje brak -> ZGODNE
+- klodka_las.fbx: siatki 1, kości 0, trójkąty 816, wzrost 2.89 st., akcje brak -> ZGODNE
+- klodka_las.glb: siatki 1, kości 0, trójkąty 816, wzrost 2.89 st., akcje brak -> ZGODNE
+- ogniwo_las.fbx: siatki 1, kości 0, trójkąty 520, wzrost 0.93 st., akcje brak -> ZGODNE
+- ogniwo_las.glb: siatki 1, kości 0, trójkąty 520, wzrost 0.93 st., akcje brak -> ZGODNE
+- klucz_bagno.fbx: siatki 1, kości 0, trójkąty 932, wzrost 2.76 st., akcje brak -> ZGODNE
+- klucz_bagno.glb: siatki 1, kości 0, trójkąty 932, wzrost 2.76 st., akcje brak -> ZGODNE
+- klodka_bagno.fbx: siatki 1, kości 0, trójkąty 1164, wzrost 2.59 st., akcje brak -> ZGODNE
+- klodka_bagno.glb: siatki 1, kości 0, trójkąty 1164, wzrost 2.59 st., akcje brak -> ZGODNE
+- ogniwo_bagno.fbx: siatki 1, kości 0, trójkąty 568, wzrost 1.25 st., akcje brak -> ZGODNE
+- ogniwo_bagno.glb: siatki 1, kości 0, trójkąty 568, wzrost 1.25 st., akcje brak -> ZGODNE
+- klucz_dzungla.fbx: siatki 1, kości 0, trójkąty 932, wzrost 2.99 st., akcje brak -> ZGODNE
+- klucz_dzungla.glb: siatki 1, kości 0, trójkąty 932, wzrost 2.99 st., akcje brak -> ZGODNE
+- klodka_dzungla.fbx: siatki 1, kości 0, trójkąty 1176, wzrost 2.53 st., akcje brak -> ZGODNE
+- klodka_dzungla.glb: siatki 1, kości 0, trójkąty 1176, wzrost 2.53 st., akcje brak -> ZGODNE
+- ogniwo_dzungla.fbx: siatki 1, kości 0, trójkąty 544, wzrost 0.93 st., akcje brak -> ZGODNE
+- ogniwo_dzungla.glb: siatki 1, kości 0, trójkąty 544, wzrost 0.93 st., akcje brak -> ZGODNE
+
+PLIKI
+- klucze_bram_przymiarka.blend
+- klucze_bram_przymiarka.fbx
+- klucze_bram_przymiarka.glb
+- klucze_bram_przymiarka__atak.fbx
+- klucze_bram_przymiarka__chod.fbx
+- klucze_bram_przymiarka__spoczynek.fbx
+- klucze_bram_przymiarka__trzymanie.fbx
+- klucze_bram_przymiarka_bohater.jpg
+- klucze_bram_przymiarka_plansza.jpg
+- klucze_bram_przymiarka_tekstury/
+- przedmioty/klucz_las.fbx
+- przedmioty/klucz_las.glb
+- przedmioty/klucz_las_tekstury/
+- ikony/klucz_las_ikona.png
+- przedmioty/klodka_las.fbx
+- przedmioty/klodka_las.glb
+- przedmioty/klodka_las_tekstury/
+- ikony/klodka_las_ikona.png
+- przedmioty/ogniwo_las.fbx
+- przedmioty/ogniwo_las.glb
+- przedmioty/ogniwo_las_tekstury/
+- ikony/ogniwo_las_ikona.png
+- przedmioty/klucz_bagno.fbx
+- przedmioty/klucz_bagno.glb
+- przedmioty/klucz_bagno_tekstury/
+- ikony/klucz_bagno_ikona.png
+- przedmioty/klodka_bagno.fbx
+- przedmioty/klodka_bagno.glb
+- przedmioty/klodka_bagno_tekstury/
+- ikony/klodka_bagno_ikona.png
+- przedmioty/ogniwo_bagno.fbx
+- przedmioty/ogniwo_bagno.glb
+- przedmioty/ogniwo_bagno_tekstury/
+- ikony/ogniwo_bagno_ikona.png
+- przedmioty/klucz_dzungla.fbx
+- przedmioty/klucz_dzungla.glb
+- przedmioty/klucz_dzungla_tekstury/
+- ikony/klucz_dzungla_ikona.png
+- przedmioty/klodka_dzungla.fbx
+- przedmioty/klodka_dzungla.glb
+- przedmioty/klodka_dzungla_tekstury/
+- ikony/klodka_dzungla_ikona.png
+- przedmioty/ogniwo_dzungla.fbx
+- przedmioty/ogniwo_dzungla.glb
+- przedmioty/ogniwo_dzungla_tekstury/
+- ikony/ogniwo_dzungla_ikona.png
+- klucze_bram_ikony_arkusz.jpg
+- klucze_bram_porownanie.jpg
+- raport.json
+- raport.txt
