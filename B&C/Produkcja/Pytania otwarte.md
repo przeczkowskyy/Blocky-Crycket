@@ -1266,3 +1266,12 @@ Gra: bc
 
 Szczegóły: wynik symulatora z 29.11 (`swiat/przejscie_gry/BALANS_2911.md`). To pytanie o wzory silnika, nie o ceny — liczby wariantów A/B (pytanie 125) przyjmują dzisiejszy silnik. Powiązane: [[Walka v2 — silnik, klasy i umiejętności]].
 **Odpowiedź:**
+
+## 127. Zagroda petów: gdzie ulepszanie miejsc za Rybki?
+- Schowane 29.11 okno „TWOJE PETY” (Karol: „już mamy zastępstwo”) miało przyciski, których okno PETS nie ma: więcej miejsc w zagrodzie (1000 / 3000 / 7500 Rybek), wstaw do zagrody / zabierz, „najrzadsze”.
+- Dziś zagroda zostaje na 2 miejscach z wyborem samoczynnym (najrzadsze pety) — znika jeden z pochłaniaczy Rybek.
+- Do wyboru: (a) dodać ulepszenie do okna PETS (plik Pawła), (b) podpowiedź E u opiekunki zagrody, (c) zostawić.
+Gra: bc
+
+Szczegóły: sprzeciw agenta (D-114) przy chowaniu okna; przełącznik `pokaz_okno` w `swiat/pety_proba/ustawienia.json` przywraca dawne okno. Balans 29.11 (pytanie 125) pokazał, że na końcu gry zostaje ok. 15% nieużytych Rybek — pochłaniacze są potrzebne.
+**Odpowiedź:**
