@@ -7,6 +7,9 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [x] 2026-11-29: podgląd przebudowy pięciu petów jajka Dżungli ze stopniami ruchu według rzadkości (`PetyDzungliPodglad`) i pokaz rzadkości przy wykluciu legendarnego i epickiego peta (D-176) #gra/bc
+- [ ] Agent Karola: pety Dżungli z podglądu `tools/studio/pety_dzungli_podglad.luau` do `swiat/postacie` (kości i klipy jak dziś; ruch z podglądu to podpowiedź do klipów) — po odpowiedzi na pytanie 128 · agent Karola · #średni #gra/bc
+- [ ] Dźwięki do pokazu rzadkości przy wykluciu (napięcie, błysk, fanfara) — po akceptacji D-176 · #mały #gra/bc
 - [x] 2026-11-29: podgląd przebudowy pięciu petów jajka Lasu w Studio (`PetLasuPodglad`) #gra/bc
 - [ ] Agent Karola: przenieść przebudowane pety jajka Lasu do `swiat/postacie` jako nowe moduły obok dzisiejszych (te same kości i klipy), wzór: `tools/studio/pet_lasu_podglad.luau` — po akceptacji Pawła i Karola · agent Karola · #średni #gra/bc
 - [ ] Paweł: własny bot na Telegramie i `/promot` dla swojego agenta — [[Telegram — polecenia dla agenta (instrukcja dla Pawła)]]; Karol: w @BotFather `/setprivacy → Disable` u swojego bota i ponowne dodanie go do grupy, gdy dojdzie bot Pawła · Paweł, Karol · #mały #gra/wspolne

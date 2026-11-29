@@ -1276,3 +1276,12 @@ Gra: bc
 
 Szczegóły: sprzeciw agenta (D-114) przy chowaniu okna; przełącznik `pokaz_okno` w `swiat/pety_proba/ustawienia.json` przywraca dawne okno. Balans 29.11 (pytanie 125) pokazał, że na końcu gry zostaje ok. 15% nieużytych Rybek — pochłaniacze są potrzebne.
 **Odpowiedź:**
+
+## 128. Karol: pokaz przy legendarnym i epickim pecie — zostaje?
+- Paweł zlecił 29.11 kreskówkowy pokaz przy trafieniu legendarnego peta i słabszy przy epickim; stoi w Studio w scence jajka (D-176).
+- Do wyboru: (a) zostaje jak jest, (b) zostaje z poprawkami — napisz jakimi, (c) wyłączamy.
+- Osobno: pety Dżungli w podglądzie `PetyDzungliPodglad` (stopnie ruchu według rzadkości) — czy przenosisz je do swojego pipeline'u razem z leśnymi?
+Gra: bc
+
+Szczegóły: próba bez zakupu u klienta w Studio: `workspace:SetAttribute("JajkoTestPokazu", "jajko_lesne:jelonek_gaju")`. Opis pokazu i petów: [[Dziennik zmian]], wpis z 29.11 „pety Dżungli — podgląd ze stopniami ruchu; pokaz rzadkości przy wykluciu”. Brakuje dźwięku.
+**Odpowiedź:**

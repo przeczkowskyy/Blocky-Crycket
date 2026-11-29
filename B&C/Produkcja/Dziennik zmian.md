@@ -6,6 +6,23 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Pawła (pety Dżungli — podgląd ze stopniami ruchu; pokaz rzadkości przy wykluciu)
+- **Polecenie Pawła:** „przerób mi jeszcze pety dżungli; legendarne i epickie pety niech mają jakieś fajne animacje świadczące o ich rzadkości — legendarne lepsze, epickie mniejsze, pozostałe tylko niezbędne animacje ruchu; zróbmy też jakąś zajebistą kreskówkową animację przy trafieniu legendarnego peta i trochę słabszą dla epickiego”.
+- **Ocena agenta (D-114):** zgoda z poprawką — chwila trafienia rzadkiego peta jest ważniejsza niż ruch petów na postumentach, więc pokaz zrobiłem od razu w prawdziwej scence jajka (plik Pawła), a pety jako podgląd.
+- **Pety Dżungli — podgląd** (`tools/studio/pety_dzungli_podglad.luau` → `Workspace/PetyDzungliPodglad`, rząd (950…1002; −394) przed petami Lasu, 410 części, bez szkieletu; pety w grze bez zmian):
+  - Pineapplet (pospolity) — ananas-urlopowicz: okulary na czole, parasolka w liściach, kubek soku; samo kołysanie.
+  - Lazy Sloth (niepospolity) — śpi na stojąco: szlafmyca, poduszka, ślinka; wolne kołysanie i „Z z z”.
+  - Toucanet (rzadki) — odkrywca w hełmie, dziób na podpórce z kółkiem; kołysanie, kiwanie głową, mruganie.
+  - Ruin Idol (epicki) — głowa lewituje nad tułowiem, wąsy z mchu, tabliczka „DO NOT TOUCH”; głowa unosi się i rozgląda, cztery kamienie z runami krążą, oczy i runy pulsują, co 7 s pełny obrót głowy i mała fala.
+  - Jaguar Cub (legendarny) — krąg mocy, świecące tropy, rozety świecące falą, kwiaty, snopy światła, wir liści, świetliki; ogon, uszy, mruganie; co 6 s przysiad, skok z zamachem łapą, fala po lądowaniu, dymek „ROAR!”, a po nim mały „mew”.
+- **Pokaz rzadkości przy wykluciu** (`src/client/JajkoKoroweClient.client.luau`, wgrany do Studio; działa dla jajek Lasu, Bagna i Dżungli, bo to jedna scenka) — propozycja D-176, pytanie 128:
+  - legendarny: po pierwszym kawałku skorupy ekran ciemnieje i kamera najeżdża (dymki „?!”, „!!!”), potem biały błysk, mocny wstrząs kamery, za jajem wirujące komiksowe słońce z 14 promieni, trzy fale po ziemi, gwiazdki; po wyłonieniu peta napis „LEGENDARY!” spada litera po literze i faluje, dymki „WOW!” i „JACKPOT!”, 70 kawałków konfetti; scenka dłuższa o ok. 2,6 s;
+  - epicki: błysk w kolorze rzadkości, krótki wstrząs, mniejsze słońce z 9 promieni, jedna fala, napis „EPIC!”; dłuższa o 0,7 s;
+  - słońce, fale i gwiazdki widzi każdy przy jaju, błysk, napis i konfetti tylko kupujący.
+- **Próba bez zakupu (Studio):** u klienta `workspace:SetAttribute("JajkoTestPokazu", "jajko_lesne:jelonek_gaju")` (albo `…:swietlikowka` dla epickiego) — gracz nic nie dostaje i nic nie płaci.
+- **Przy okazji:** snopy światła jelonka (`pet_lasu_podglad.luau`) przestawione za jego plecy — z przodu wybielały figurkę.
+- **Sprawdzone w Play:** stan części petów (skok jaguara, zamach łapy, dymek, obrót głowy bożka, kamienie), zrzut jaguara z „ROAR!”; oba pokazy odegrane przy leśnym jaju — zapis stanu co 0,4 s (cień, słońce, fale, 10 liter, 70 konfetti, dymki, powrót kamery) i po jednym zrzucie. Bez dźwięku — w grze nie ma jeszcze dźwięków do tej scenki. Pineappleta, leniwca i tukana z bliska nie obejrzałem (okno Studio przestało wtedy oddawać obraz).
+
 ## 2026-11-29 · Claude Code u Pawła (Grove Fawn: gniazdo między rogami, lepsze efekty i animacje)
 - **Polecenie Pawła:** „daj gniazdo jelonka między jego rogami na głowie, ulepsz te efekty, może zrób animacje, pokaż mi je; lisek i ślimak są git”. Ślimak i lisek bez zmian.
 - **Gniazdo:** przeniesione z boku poroża na czubek głowy, między rogi (rogi rozstawione szerzej); w gnieździe gałązki dookoła i pisklę w koronce ze skrzydełkami.

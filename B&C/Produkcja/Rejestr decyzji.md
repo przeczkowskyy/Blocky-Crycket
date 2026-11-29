@@ -931,3 +931,11 @@ Gra: bc
 Gra: bc
 - Po wyborze krainy w Teleporcie gracz wybiera punkt: początek, strefy potworów (np. Muchomorniki, Troll) albo Strażnika.
 - Uwaga agenta (D-114): zgoda z poprawką — punkty odblokowywać dopiero po dojściu do nich pieszo pierwszy raz, żeby pierwsze przejście krainy (cutscenka, kolejne strefy) zostało; potem skrót oszczędza powtarzanie drogi po zakupach.
+
+### D-176 Pokaz rzadkości przy wykluciu: legendarny i epicki pet
+💡 propozycja · game design / pety · 2026-11-29 · źródło: Paweł na czacie 29.11 („zróbmy też jakąś zajebistą kreskówkową animację przy trafieniu legendarnego peta i jakąś trochę słabszą dla epickiego”)
+Gra: bc
+- Trafienie epickiego albo legendarnego peta dostaje w scence jajka własny pokaz; legendarny jest wyraźnie mocniejszy (ściemnienie i najazd kamery, biały błysk, wstrząs, wirujące słońce z promieni, fale, napis „LEGENDARY!” litera po literze, dymki, konfetti), epicki mniejszy (błysk w kolorze, małe słońce, napis „EPIC!”).
+- Pospolity, niepospolity i rzadki pet — scenka bez zmian.
+- Stan: wgrane do Studio jako próba (`src/client/JajkoKoroweClient.client.luau`), bez dźwięku. Czeka na Karola — pytanie 128 w [[Pytania otwarte]].
+- Uwaga agenta (D-114): zgoda — to chwila, którą gracze nagrywają; koszt to 0,7–2,6 s dłuższa scenka tylko przy 8% i 2% trafień.

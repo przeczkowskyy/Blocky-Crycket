@@ -547,8 +547,8 @@ do
 		A(K("Kwiat środek", 0.25, 0.25, 0.25, x, 0.85, z, C(255, 226, 110)), "kwiat", i)
 		K("Kępka", 0.5, 0.35, 0.5, x + 0.4, 0.18, z + 0.2, C(120, 196, 96))
 	end
-	-- 3. snopy światła z góry (okrągłe, lekko się kołyszą)
-	for i, q in ipairs({ { -1.6, 0.6, 8 }, { 1.4, -0.8, -6 }, { 0.2, 2.2, 3 } }) do
+	-- 3. snopy światła z góry (okrągłe, lekko się kołyszą); stoją za jelonkiem, żeby nie wybielały go od przodu
+	for i, q in ipairs({ { -2.6, -1.2, 8 }, { 2.4, -1.8, -6 }, { 0.2, -2.9, 3 } }) do
 		local snop = A(W("Snop światła", 1.6, 15, q[1], 8, q[2], C(255, 244, 200), RZ(q[3]), NEON), "snop", i)
 		snop.Transparency, snop.CastShadow = 0.92, false
 	end
