@@ -9,7 +9,7 @@ Kontener w Studio: Workspace/MiasteczkoBazar (osobny od Workspace/KrzyweMiastecz
 W pliku części wszystko stoi już tam, gdzie ma stanąć w świecie Studio: świat = (X0 + x; y; Z0 + z), bez obrotu
 (X0 = 994, Z0 = −700 z uklad.json; wschodni brzeg bazaru x 72 = X 1066 = początek pasa Lasu).
 Wynik deterministyczny (random.Random(ziarno)). Kolejność: teren → budynki (moduły) → domy → stragany → łączniki i mury
-→ rekwizyty → kulisy i tło → niewidzialne ściany → bruk (omija obrysy budynków) → ścieżki-kody i start → kreska → zapis.
+→ rekwizyty → kulisy i tło → niewidzialne ściany → ścieżki-kody i start → kreska → zapis (bruk: jedna płyta w teren).
 Kreska i tekstury (D-147, 25.11.2026): kolor tuszu i grubość listew oraz materiały własne (MaterialVariant) czyta
 tekstury.json; do czesci.json dochodzi blok „tekstury”, który tools/studio_buduj.py nakłada przy budowie (tekstury.py).
 Status: propozycja (16.11.2026), nie kanon.
@@ -33,6 +33,7 @@ from swiat.krzywe_miasteczko.paleta import PALETA, cien  # noqa: E402
 from swiat.miasteczko_bazar import wspolne  # noqa: E402
 from swiat.miasteczko_bazar import tekstury  # noqa: E402
 from swiat.miasteczko_bazar import styl  # noqa: E402
+from swiat.miasteczko_bazar import dalekie_miasto  # noqa: E402
 
 PLIK_UKLADU = os.path.join(TU, "uklad.json")
 LIMIT, CEL = 12000, 8000
@@ -72,36 +73,21 @@ def teren(s, U):
     P = U["poziomy"]
     with s.grupa("Teren"):
         s.blok("Grunt", ((x0 + x1) / 2.0, P["grunt"] / 2.0, (z0 + z1) / 2.0), (x1 - x0, P["grunt"], z1 - z0), "trawa")
-        px0, px1 = g["pole_gry_x"]
-        pz0, pz1 = g["pole_gry_z"]
-        s.blok("Fuga bruku", ((px0 + px1) / 2.0, (P["grunt"] + P["fuga"]) / 2.0, 0.0),
-               (px1 - px0 + 1.0, P["fuga"] - P["grunt"], pz1 - pz0 + 1.0), cien(s, "bruk", 0.6))
-
-
-def bruk(s, U, rnd, obrysy):
-    """Płyty bruku 3,7 × (3,7–7,7) w trzech tonach na całym polu gry poza obrysami budynków; szczeliny 0,3 pokazują
-    ciemną fugę (komiksowy rysunek nawierzchni)."""
-    g, P = U["granice"], U["poziomy"]
+    # Bruk całego pola gry jako JEDNA płyta (29.11.2026, Karol po graniu: „wygląda tak, jakby ktoś nakleił obrazek na
+    # podłogę”). Wcześniej ok. 400 płyt 3,7 × 3,7–7,7 w trzech tonach ze szczelinami na brązową „Fugę bruku”: tekstura
+    # zaczynała się od nowa w każdej płycie (wzór się nie łączył), a obraz Lp06 nie powtarza się bez szwów. Teraz jedna
+    # część z mapą kocich łbów bez szwów (wariant BrukPlac w tekstury.json — ta sama wgrana mapa co KamienOkragly, inna
+    # skala), także pod budynkami (ściany stoją na jej wierzchu, posadzki wnętrz są wyżej). Stoi tu, w miejscu dawnej
+    # fugi, żeby liczba części przed budynkami się nie zmieniła (wspolne.skorupa wybiera kwiaty i półki wg len(czesci)).
     px0, px1 = g["pole_gry_x"]
     pz0, pz1 = g["pole_gry_z"]
-    tony = ["bruk"] * 6 + ["bruk_ciemny"] * 3 + [cien(s, "bruk", 0.9)]
-    n = 0
     with s.grupa("Uliczka/Bruk"), s.cechy(cien=False):
-        x = px0
-        while x < px1 - 0.5:
-            szer = min(4.0, px1 - x)
-            z = pz0 + rnd.uniform(0, 2.0) * (n % 2)
-            if z > pz0:
-                z = pz0
-            while z < pz1 - 0.5:
-                dl = min(rnd.choice((4.0, 5.0, 6.0, 8.0)), pz1 - z)
-                cx, cz = x + szer / 2.0, z + dl / 2.0
-                if not any(o.zawiera(cx, cz) for o in obrysy):
-                    s.blok("Bruk", (cx, (P["fuga"] + P["bruk"]) / 2.0, cz), (szer - 0.3, P["bruk"] - P["fuga"], dl - 0.3),
-                           rnd.choice(tony))
-                z += dl
-            x += szer
-            n += 1
+        s.blok("Bruk plac", ((px0 + px1) / 2.0, (P["grunt"] + P["bruk"]) / 2.0, (pz0 + pz1) / 2.0),
+               (px1 - px0 + 1.0, P["bruk"] - P["grunt"], pz1 - pz0 + 1.0), KOLOR_BRUKU)
+
+
+# kolor kamieni bruku (mapa do barwienia KamienOkragly mnoży ten kolor; ciepła szarość, ciemniejsza od tynków)
+KOLOR_BRUKU = "A89C8A"
 
 
 # =========================================================================== budynki
@@ -475,13 +461,14 @@ def generuj(U=None):
         raport["Rekwizyty"] = rekwizyty(s, U, random.Random(rnd.randint(0, 10 ** 6)))
         raport["Kulisy i tło"] = kulisy_i_tlo(s, U, random.Random(rnd.randint(0, 10 ** 6)))
         raport["Niewidzialne"] = niewidzialne(s, U)
-        n = len(s.czesci)
-        bruk(s, U, random.Random(rnd.randint(0, 10 ** 6)), obrysy)
-        raport["Uliczka (bruk)"] = len(s.czesci) - n
+        rnd.randint(0, 10 ** 6)          # dawne ziarno płyt bruku (29.11.2026: bruk to jedna płyta w teren())
         n = len(s.czesci)
         start(s, U)
         raport["Start"] = len(s.czesci) - n
         raport["Uliczka (kody)"] = kody(s, U, X0, Z0)
+        # 29.11.2026: dalekie miasto za murami (przedmieścia, dzielnice, zamek, katedra, góry) — własne ziarno, na końcu,
+        # więc reszta sceny i jej losowania się nie zmieniają
+        raport.update(dalekie_miasto.buduj(s, U["ziarno"] + 2911))
         g = U["granice"]
         wspolne.znacznik(s, "polaczenie_las", "polaczenie_las", (g["czesci_x"][1], U["poziomy"]["bruk"], 0.0),
                          kier=(1, 0, 0), las_od_X=U["swiat"]["las_od_X"],

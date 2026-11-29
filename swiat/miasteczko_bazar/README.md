@@ -19,7 +19,7 @@ przejściem na działkę, zagrodą petów, tablicą z rankingiem i Bramą Leśn�
 | `tekstury.py` | kafelki z arkusza, mapy do barwienia, wgrywanie do Roblox, raport przypisania, pomiar w emulacji telefonu |
 | `ujecia_tekstury.json`, `podglad/tekstury_*` | cztery kadry przed/po (plac, uliczka, karczma z bliska, całość z góry) i wyniki pomiaru `tekstury_pomiar.json` |
 
-**Liczby:** 5480 części (28.11.2026, styl low poly i większy plac — 4202 → 5480; 27.11.2026: duża sala Training Center — 4256 → 4202; 26.11.2026 ok. 22:00, po usunięciu tablicy wyboru mini-gry z Training Center — 4289 → 4256; wcześniej tego wieczoru 4289 po przesunięciu studni i ławek; tuż przed tym generator dawał 4286 — po sprzątaniu mapy; wcześniej 4318 po wydłużeniu sali Training Center, 25.11 po sali i zagrodzie 4312, jeszcze wcześniej 4410; cel ok. 8000, twardy limit 12 000), 84 grupy. Kontener `Workspace/MiasteczkoBazar`.
+**Liczby:** 5861 części (29.11.2026: bruk jedną płytą, zagroda, fontanna i dalekie miasto w tle — 5583 → 5861); wcześniej 5480 (28.11.2026, styl low poly i większy plac — 4202 → 5480; 27.11.2026: duża sala Training Center — 4256 → 4202; 26.11.2026 ok. 22:00, po usunięciu tablicy wyboru mini-gry z Training Center — 4289 → 4256; wcześniej tego wieczoru 4289 po przesunięciu studni i ławek; tuż przed tym generator dawał 4286 — po sprzątaniu mapy; wcześniej 4318 po wydłużeniu sali Training Center, 25.11 po sali i zagrodzie 4312, jeszcze wcześniej 4410; cel ok. 8000, twardy limit 12 000), 84 grupy. Kontener `Workspace/MiasteczkoBazar`.
 **Przejście pieszo do Lasu (29.11.2026, D-170):** wschodnia niewidzialna ściana ma przerwę |z| < 6,5 za Bramą Leśną,
 a od niej do X 1066 biegną dwie krótkie ściany korytarza (`generuj.niewidzialne`, `PRZEJSCIE_POL` = ta sama liczba co
 w `swiat/las_pas/kulisy.py`); dalej korytarz przez ścianę zamykającą Lasu. Opis: `swiat/brama_klodka/README.md`.
@@ -27,6 +27,23 @@ w `swiat/las_pas/kulisy.py`); dalej korytarz przez ścianę zamykającą Lasu. O
 Świat = (994 + x; y; −700 + z), bez obrotu: części stoją w pliku już tam, gdzie mają stanąć (X 882…1066,
 Z −790…−610), więc przy budowie i zrzutach **nie podaje się `--przesun`**. Wschodni brzeg (X 1066) to początek pasa
 Lasu. Bazar stoi na wschodnim końcu płyty Baseplate (PROJEKT.md, wybór 1).
+
+## Wygląd po graniu Karola (29.11.2026 — bruk, zagroda, dalekie miasto, fontanna; propozycja do oceny)
+
+Karol 29.11 po graniu w Studio: bruk „jak naklejony obrazek”, zagroda „jakby niewidoczna, trawa losowo położona”,
+„platforma zabudowana budynkami — dodać w tle więcej miast”, „poprawić fontannę”. Bez nowych obrazów: tylko już
+wgrane mapy i ustawienia (StudsPerTile, kolor, jedna część zamiast wielu).
+
+| Co | Jak |
+|---|---|
+| bruk placu | jedna płyta `Bruk plac` na całym polu gry (było ok. 400 płyt ze szczelinami na brązową fugę: wzór zaczynał się od nowa w każdej płycie, a obraz Lp06 nie powtarza się bez szwów). Wariant `BrukPlac` = wgrana mapa kocich łbów KamienOkragly (bez szwów, pole `"mapa"` w `tekstury.json`) w skali 4,5 st, kolor kamieni `generuj.KOLOR_BRUKU`. Płyta stoi w `teren()` w miejscu dawnej „Fugi bruku” (ta sama liczba części przed budynkami — `wspolne.skorupa` wybiera kwiaty wg `len(czesci)`). Grunt i pagórki: mapa trawy bez szwów (`Trawa`) zamiast Lp08 z ciemnymi brzegami |
+| zagroda | `budynki/zagroda_petow.py`: zielona łąka (`Trawa`) zamiast piasku z prostokątami trawy, udeptana ścieżka od przejścia do koryta (`Ziemia`), płot z ciemnych słupków z białymi czapkami i dwóch żerdzi (kolizja), wyższe słupki przy przejściu ze złotą kulą, krzaki z kwiatami w przednich narożnikach, miski czerwona i niebieska. Obrys, miejsca petów, wysokość wybiegu i punkt E opiekunki bez zmian (dane petów aktualne) |
+| dalekie miasto | `dalekie_miasto.py` (grupy `Tlo/Miasto/…`, bez kolizji i cienia, własne ziarno): płyty ziemi do horyzontu (płyta Baseplate jest przezroczysta), przedmieścia 12–48 st za miastem (domy z dachem, kamienice, wieże), dzielnice 120–250 st (skupiska, wieże, zamek na wzgórzu, katedra), wzgórza i góry 330–560 st. Głębia kolorem: im dalej, tym bliżej barwy nieba `MGLA` (Lighting i Atmosphere nietknięte). Omija pas Lasu i dwa podglądy low poly stojące w Studio na południe od bazaru (`OMIJAJ`); skrzynka `TLO` kończy się przed miejscami Krzywego Miasteczka i dawnego BiomLas. W Studio modele tła mają LevelOfDetail = StreamingMesh. `sprawdz.py` pilnuje skrzynki, kolizji i cienia tła |
+| fontanna | `styl.fontanna` zamiast studni z daszkiem (D-174, wrzucanie Rybek — funkcja później): krąg płyt z obwódką, ośmioboczna niecka z przezroczystą wodą, złote rybki-monety na dnie, kolumna z misą i ośmioma strumieniami, złota ryba wyskakująca z misy z łukiem wody; front ku placowi wolny — tabliczka z rybką i niewidzialny `Zaczep fontanny (D-174)` pod przyszłą podpowiedź E. Pomnik Pierwszego Klocka z tyłu bez zmian, niecka nie wychodzi dalej niż dawna cembrowina |
+| Studio | `lataka_studio.py` — łatka tylko zmienionych części i materiałów (bez pełnej przebudowy, która kasuje kontener i ustawienia modeli, np. Persistent bramy Leśnej). 29.11 bruk w Studio był sprzed commitu bramy Leśnej, stąd `--baza-grupy Uliczka/Bruk=2e2d6168` przy pierwszej łatce |
+
+Części: 5583 → 5861 (bruk 395 → 1, zagroda 121 → 132, fontanna 35 → 73, tło +624: ziemia 13, przedmieścia 246,
+dzielnice 264, horyzont 101). `sprawdz.py`: 0 błędów (ostrzeżenia migotania dotyczą tylko bramy Leśnej — sprzed tej zmiany).
 
 ## Styl low poly i większy plac (28.11.2026, D-168 — etap 1, do oceny Karola)
 
@@ -63,6 +80,7 @@ pety (`dane.py` każdego); las, Bagno, Dżungla bez zmian.
 python -B swiat/miasteczko_bazar/generuj.py      # → czesci.json, znaczniki.json, raport części
 python -B swiat/miasteczko_bazar/sprawdz.py      # kontrola (kod 1 = błąd); --krotko = tylko błędy i ostrzeżenia
 python -B swiat/miasteczko_bazar/podglad.py      # → podglad/*.jpg i ujecia.json; --tylko plan,u2; --wyj <folder>
+python -B swiat/miasteczko_bazar/lataka_studio.py --sucho   # co zmieni łatka w Studio (bez Studio); --sprawdz; bez flag = łatka
 ```
 
 Wynik kontroli z 17.11.2026: **0 błędów, 2 ostrzeżenia** (ok. 85 drobnych części wtopionych w grunt do 0,4 st, czyli

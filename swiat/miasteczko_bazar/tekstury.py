@@ -165,7 +165,8 @@ def blok_tekstur(R, przypisania, man=None):
             e = lp.get(v["obraz_lp"]) or {}
             img = e.get("obraz") if e.get("moderacja") == "Approved" else None
         else:
-            img = (man.get(nazwa_mapy(w)) or {}).get("roblox_image")
+            # „mapa”: wariant korzysta z już wgranej mapy innego wariantu (np. BrukPlac = mapa KamienOkragly w innej skali)
+            img = (man.get(nazwa_mapy(v.get("mapa", w))) or {}).get("roblox_image")
         if not img:
             brak.append(w)
             continue
@@ -276,6 +277,8 @@ def cmd_mapy(a):
     man = manifest()
     os.makedirs(FOLDER, exist_ok=True)
     for w, v in R["warianty"].items():
+        if v.get("mapa") or v.get("obraz_lp"):            # mapa innego wariantu albo kolorowy obraz Lp — nic do robienia
+            continue
         zr = (man.get(v["zrodlo"]) or {}).get("processed")
         if not zr:
             print("  %-14s brak źródła %s w manifeście" % (w, v["zrodlo"]))
@@ -374,6 +377,8 @@ def cmd_wgraj(a):
     man = manifest()
     do_wgrania = []
     for w in R["warianty"]:
+        if R["warianty"][w].get("mapa") or R["warianty"][w].get("obraz_lp"):
+            continue
         k = nazwa_mapy(w)
         e = man.get(k) or {}
         if not e.get("processed"):

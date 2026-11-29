@@ -59,6 +59,12 @@
    "jasnosc": 0.96,
    "nasycenie": 0.4
   },
+  "BrukPlac": {
+   "mapa": "KamienOkragly",
+   "studs": 4.5,
+   "wzor": "Regular",
+   "_opis": "29.11.2026 (Karol: bruk „jak naklejony obrazek”): bruk placu jako jedna płyta z mapą kocich łbów bez szwów — ta sama wgrana mapa co KamienOkragly (pole „mapa”), własna skala; kolor kamieni daje część (generuj.KOLOR_BRUKU)"
+  },
   "Cegla": {
    "zrodlo": "CsTex04",
    "studs": 5,
@@ -334,7 +340,8 @@
    "Gwiazdka",
    "Kostka*",
    "Pionek",
-   "Plansza*"
+   "Plansza*",
+   "Dalek*"
   ],
   "materialy": [
    "Neon",
@@ -343,6 +350,37 @@
   ]
  },
  "reguly": [
+  {
+   "wariant": "BrukPlac",
+   "nazwa": [
+    "Bruk plac"
+   ],
+   "_opis": "29.11.2026: jedna płyta bruku na całym polu gry (generuj.bruk)"
+  },
+  {
+   "wariant": "Trawa",
+   "nazwa": [
+    "Wybieg łąka",
+    "Grunt",
+    "Pagórek"
+   ],
+   "_opis": "29.11.2026: łąka zagrody, grunt i pagórki — mapa trawy bez szwów (obraz Lp08 ma ciemne brzegi, więc na dużej płaszczyźnie widać kratę); kolor trawy daje część"
+  },
+  {
+   "wariant": "Ziemia",
+   "nazwa": [
+    "Wybieg ścieżka",
+    "Wybieg ścieżka krąg"
+   ],
+   "_opis": "29.11.2026: udeptana ścieżka w zagrodzie — mapa ziemi bez szwów"
+  },
+  {
+   "wariant": "Kamien",
+   "nazwa": [
+    "Krąg fontanny"
+   ],
+   "_opis": "29.11.2026: kamienny krąg wokół fontanny (płyty z mapy CsTex01) — celowa obwódka na bruku placyku"
+  },
   {
    "wariant": "Dachowka",
    "nazwa": [

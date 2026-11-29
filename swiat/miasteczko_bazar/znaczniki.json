@@ -946,10 +946,10 @@
   "Tablica": 41,
   "SklepMagiczny": 328,
   "Zbrojownia": 352,
-  "ZagrodaPetow": 121,
+  "ZagrodaPetow": 132,
   "BramaTwierdzy": 98,
   "BramaLochow": 112,
-  "StudniaPomnik": 35,
+  "StudniaPomnik": 73,
   "BramaLesna": 85,
   "Domy": 211,
   "Kulisy/Domy": 1929,
@@ -958,9 +958,12 @@
   "Rekwizyty": 308,
   "Kulisy i tło": 308,
   "Niewidzialne": 7,
-  "Uliczka (bruk)": 395,
   "Start": 7,
-  "Uliczka (kody)": 65
+  "Uliczka (kody)": 65,
+  "Tlo/Miasto/Ziemia": 13,
+  "Tlo/Miasto/Przedmiescia": 246,
+  "Tlo/Miasto/Dzielnice": 264,
+  "Tlo/Miasto/Horyzont": 101
  },
  "wszystkie": [
   {

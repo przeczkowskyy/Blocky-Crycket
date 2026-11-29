@@ -14,6 +14,7 @@ bez legowisk — pety chodzą po całym wybiegu, więc kolorowe poduchy nie są 
 (niewidoczne dane): liczba miejsc i punkty startu petów. Tego samego dnia Karol, po zrzucie z gry: „Usuń też tą wiatę
 furtkę. Czysta zagroda” — zniknęły słupki bramki, poprzeczka, łapa-szyld i chorągiewka; przejście w płotku zostaje.
 """
+import math
 import os
 import sys
 
@@ -37,20 +38,68 @@ OPIEKUNKA = (7.6, 11.8)
 MIEJSCA = ((-8.0, 4.6), (8.0, 4.6), (-8.0, -0.6), (8.0, -0.6), (-8.0, -5.8), (8.0, -5.8), (-3.4, -5.6), (3.4, -5.6))
 
 
+# 29.11.2026 (Karol po graniu: „zagroda w ogóle jest jakby niewidoczna… te tekstury trawy są tak losowo położone”):
+# zielona łąka zamiast piasku z rozrzuconymi prostokątami trawy, udeptana ścieżka od przejścia w płocie do koryta,
+# płot z ciemnych słupków z białymi czapkami i dwóch żerdzi (czytelny na tle trawy i bruku), wyższe słupki przy
+# przejściu, krzaki w przednich narożnikach. Obrys, miejsca petów, punkt E opiekunki i wysokość wybiegu bez zmian.
+ZIELEN_LAKI = "6DB33F"
+ZIEMIA_SCIEZKI = "B98A5A"
+PLOT_SLUPEK = "6A3F24"
+PLOT_ZERDZ = "A8703E"
+PLOT_CZAPKA = "F6F0EC"
+PRZEJSCIE = 5.0                      # pół szerokości przerwy w płocie (bramka 10 st na środku frontu)
+
+
+def plot_zagrody(s, a, b, kraniec_a=True, kraniec_b=True, wys=3.4):
+    """Płot zagrody od a do b (x, z): słupki co ok. 3,2 st z białą czapką (kolizja), dwie żerdzie na całej długości
+    (kolizja — przejść się nie da, przeskoczyć tak). kraniec_* = czy postawić słupek na końcu (narożniki dzieli bok
+    z sąsiednim odcinkiem, więc stawia go tylko jeden z nich). Części: 2 na słupek + 2."""
+    dx, dz = b[0] - a[0], b[1] - a[1]
+    L = math.hypot(dx, dz)
+    n = max(1, int(round(L / 3.2)))
+    kier = math.degrees(math.atan2(dx, dz))
+    for i in range(n + 1):
+        if (i == 0 and not kraniec_a) or (i == n and not kraniec_b):
+            continue
+        t = i / float(n)
+        with s.uklad(pos=(a[0] + dx * t, 0, a[1] + dz * t), obrot=(0, kier, 0)):
+            s.blok("Płot słupek", (0, wys / 2.0, 0), (0.7, wys, 0.7), PLOT_SLUPEK)
+            with s.cechy(kolizja=False):
+                s.blok("Czapka słupka", (0, wys + 0.15, 0), (0.95, 0.3, 0.95), PLOT_CZAPKA)
+    with s.uklad(pos=((a[0] + b[0]) / 2.0, 0, (a[1] + b[1]) / 2.0), obrot=(0, kier, 0)):
+        for y in (1.3, 2.6):
+            s.blok("Płot żerdź", (0, y, 0), (0.3, 0.5, L), PLOT_ZERDZ)
+
+
 def buduj(s, rnd):
     W, D = OBRYS
-    # wybieg: ziemia + kępy trawy (płaskie, bez kolizji ponad grunt)
-    s.blok("Wybieg", (0, (Y_WYBIEGU - 0.15) / 2.0, 0), (W - 0.4, Y_WYBIEGU + 0.15, D - 0.4), "ziemia")
+    # łąka: jedna płyta (mapa trawy bez szwów) — wierzch na tej samej wysokości co dawny piasek (pety chodzą po niej)
+    s.blok("Wybieg łąka", (0, (Y_WYBIEGU - 0.15) / 2.0, 0), (W - 0.4, Y_WYBIEGU + 0.15, D - 0.4), ZIELEN_LAKI)
     with s.cechy(kolizja=False, cien=False):
-        for x, z, a, b, k in ((-7.5, 2.0, 7.0, 5.0, 10), (7.0, 4.0, 6.0, 4.5, -14), (-2.0, 7.5, 5.0, 2.6, 4),
-                              (8.5, -6.0, 5.0, 3.5, 20)):
-            s.blok("Łata trawy", (x, Y_WYBIEGU + 0.05, z), (a, 0.1, b), "trawa", rot=(0, k, 0))
-    # płotek (do przeskoczenia, 3) z bramką 10 na środku frontu
-    zestaw.plot(s, [(-W / 2.0 + 0.5, D / 2.0 - 0.6), (-5.0, D / 2.0 - 0.6)], rnd)
-    zestaw.plot(s, [(5.0, D / 2.0 - 0.6), (W / 2.0 - 0.5, D / 2.0 - 0.6)], rnd)
-    zestaw.plot(s, [(-W / 2.0 + 0.5, D / 2.0 - 0.6), (-W / 2.0 + 0.5, -D / 2.0 + 0.5)], rnd)
-    zestaw.plot(s, [(W / 2.0 - 0.5, D / 2.0 - 0.6), (W / 2.0 - 0.5, -D / 2.0 + 0.5)], rnd)
-    zestaw.plot(s, [(-W / 2.0 + 0.5, -D / 2.0 + 0.5), (W / 2.0 - 0.5, -D / 2.0 + 0.5)], rnd, wys=3.4)
+        # udeptana ścieżka od przejścia w płocie do koryta i krąg pośrodku (tam pety najczęściej przechodzą)
+        s.blok("Wybieg ścieżka", (0, Y_WYBIEGU + 0.03, 5.2), (4.4, 0.06, 8.6), ZIEMIA_SCIEZKI)
+        s.walec("Wybieg ścieżka krąg", (0, Y_WYBIEGU + 0.03, -0.6), 3.6, 0.06, ZIEMIA_SCIEZKI, os="y")
+        s.blok("Wybieg ścieżka", (0, Y_WYBIEGU + 0.03, -5.6), (3.0, 0.06, 4.6), ZIEMIA_SCIEZKI)
+    # płot: front z przejściem 10 st, boki, tył; narożniki stawia front (boki zaczynają się od drugiego słupka)
+    x0, x1, zf, zt = -W / 2.0 + 0.5, W / 2.0 - 0.5, D / 2.0 - 0.6, -D / 2.0 + 0.5
+    plot_zagrody(s, (x0, zf), (-PRZEJSCIE, zf), kraniec_b=False)
+    plot_zagrody(s, (PRZEJSCIE, zf), (x1, zf), kraniec_a=False)
+    plot_zagrody(s, (x0, zf), (x0, zt), kraniec_a=False)
+    plot_zagrody(s, (x1, zf), (x1, zt), kraniec_a=False)
+    plot_zagrody(s, (x0, zt), (x1, zt), kraniec_a=False, kraniec_b=False)
+    # wyższe słupki przy przejściu (bez wiaty i szyldu — „czysta zagroda”, Karol 26.11) z kulą na czubku
+    for zn in (-1, 1):
+        s.blok("Płot słupek bramki", (zn * PRZEJSCIE, 2.2, zf), (1.0, 4.4, 1.0), PLOT_SLUPEK)
+        with s.cechy(kolizja=False):
+            s.blok("Czapka słupka", (zn * PRZEJSCIE, 4.55, zf), (1.25, 0.3, 1.25), PLOT_CZAPKA)
+            s.kula("Kula słupka", (zn * PRZEJSCIE, 5.15, zf), 0.9, "zloto")
+    # krzaki w przednich narożnikach (bez kolizji — pety mogą przez nie przejść)
+    with s.cechy(kolizja=False):
+        for zn in (-1, 1):
+            s.kula("Krzak", (zn * 10.9, Y_WYBIEGU + 0.9, 7.6), 2.6, "lisc")
+            s.kula("Krzak", (zn * 9.4, Y_WYBIEGU + 0.6, 8.3), 1.8, "lisc_ciemny")
+            for k, kol in enumerate(("EC5460", "FAC846", "F6F0EC")):
+                s.kula("Kwiat", (zn * (10.2 + 0.6 * k), Y_WYBIEGU + 1.9 + 0.15 * (k % 2), 7.2 + 0.5 * k), 0.45, kol)
     # opiekunka PRZED zagrodą, przy bramce (na bruku), lekko zwrócona ku przejściu
     ox, oz = OPIEKUNKA
     postacie.postac(s, "opiekunka", NAZWA + "/Opiekunka", (ox, 0.0, oz), ry=-14)
@@ -60,8 +109,8 @@ def buduj(s, rnd):
     # (26.11.2026: bez legowisk — pety chodzą luzem po wybiegu)
     with s.cechy(kolizja=False):
         # miski z kością przy bramce (w przejściu)
-        for x, z in ((-3.6, 7.4), (3.8, 7.6)):
-            s.walec("Miska", (x, Y_WYBIEGU + 0.35, z), 0.9, 0.7, KOD, os="y")
+        for (x, z), kol in (((-3.6, 7.4), "D9402E"), ((3.8, 7.6), "3C7DD9")):
+            s.walec("Miska", (x, Y_WYBIEGU + 0.35, z), 0.9, 0.7, kol, os="y")
             s.blok("Kość", (x + 0.1, Y_WYBIEGU + 0.8, z), (1.3, 0.3, 0.3), "biel", rot=(0, 35, 0))
     # koryto z wodą przy tylnym płocie; siano w tylnych narożnikach
     s.blok("Koryto", (0, 1.0, -8.3), (3.0, 1.6, 1.6), "drewno", "WoodPlanks")
