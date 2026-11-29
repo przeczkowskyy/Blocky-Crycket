@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T20:22:35+01:00",
+ "aktualizacja": "2026-11-29T20:25:27+01:00",
  "prace": [
   {
    "id": "bramy-2911",
@@ -32,10 +32,10 @@
    "id": "miasto-sesja-2911",
    "tytul": "Miasteczko po sesji: sklep magiczny, silownia na placu, wyzsze budynki, portal, niebo, tekstury Lasu, dzwieki",
    "stan": "w_toku",
-   "etap": "Plac treningowy i wyzsze budynki w generatorze; Studio w Play, sklep czeka",
+   "etap": "Sklep wrocil (wersja 663); wdrazam plac, budynki, portal, zagrode",
    "start": "2026-11-29T19:34:22+01:00",
    "koniec_szacowany": "2026-11-30T00:30:00+01:00",
-   "aktualizacja": "2026-11-29T20:02:52+01:00",
+   "aktualizacja": "2026-11-29T20:23:12+01:00",
    "obszary": [
     "swiat/miasteczko_bazar",
     "studio:MiasteczkoBazar",
@@ -64,10 +64,10 @@
    "id": "pety-2911",
    "tytul": "Pety: limit czesci, plansze z Blendera, pety Lasu i Bagna, rzadkie",
    "stan": "w_toku",
-   "etap": "Czekam na Studio: eksport petow Lasu i Bagna; efekty rzadkosci gotowe w kodzie",
+   "etap": "Proba Play: pety, efekty rzadkosci, scenka jajka",
    "start": "2026-11-29T19:35:03+01:00",
-   "koniec_szacowany": "2026-11-29T23:26:21+01:00",
-   "aktualizacja": "2026-11-29T20:06:21+01:00",
+   "koniec_szacowany": "2026-11-29T23:25:27+01:00",
+   "aktualizacja": "2026-11-29T20:25:27+01:00",
    "obszary": [
     "swiat/pety_proba",
     "swiat/postacie/przebudowa_dane/*",
