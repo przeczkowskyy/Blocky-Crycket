@@ -219,8 +219,10 @@ local function otworzOkno(id: string)
 	licznikOkien += 1
 	local wpis = { id = id, czas = os.clock(), hud = nil, otwarto = nil, dymek = false, zdarzenie = okna ~= nil }
 	local przed = migawkaOkien()
+	-- 29.11.2026 (pytanie 105): miejsce może otwierać okno o innym id (karczmarz → „tablica”, okno questów Pawła)
+	local okno = m.okno or id
 	if okna then
-		okna:Fire(id, { nazwa = m.obiekt, postac = m.postac, akcja = m.akcja })
+		okna:Fire(okno, { nazwa = m.obiekt, postac = m.postac, akcja = m.akcja, miejsce = id })
 	end
 	if m.hud and not oknoJuzOtwarte(m.gui) then
 		local h = ReplicatedStorage:FindFirstChild(D.sygnal_hud)
@@ -232,7 +234,7 @@ local function otworzOkno(id: string)
 	zapisz(wpis)
 	task.delay(D.czasy.czekaj_na_okno_s, function()
 		wpis.otwarto = cosSieOtworzylo(przed)
-		local zgloszone = if okna then okna:GetAttribute(id) else nil
+		local zgloszone = if okna then okna:GetAttribute(okno) else nil
 		if L.dymekOkna(id, wpis.otwarto, zgloszone, kontener:GetAttribute("DymkiWylaczone"), kontener:GetAttribute("BezDymku")) then
 			wpis.dymek = true
 			local tekst = m.dymek
@@ -244,14 +246,23 @@ local function otworzOkno(id: string)
 	end)
 end
 
+------------------------------------------------------------------ portal krain: wir, cząsteczki, wciąganie
+-- 29.11.2026 (sesja główna: portal „dużo większy”, cząsteczki, po E „wciąga, pożera”): efekty u tego gracza robi moduł
+-- Moduly/EfektyPortalu (kopie ramion wiru i odłamków, iskry, wciągnięcie przed przejściem przez chmury)
+local EP = require(moduly:WaitForChild("EfektyPortalu"))
+EP.uruchom(D, kontener, gracz)
+
 ------------------------------------------------------------------ portal krain → przejście przez chmury
 local function otworzChmury(id: string)
 	local t = workspace:FindFirstChild(D.chmury.kontener)
 	local o = t and t:FindFirstChild(D.chmury.zdarzenie)
 	if t and o and o:IsA("BindableEvent") then
-		if t:GetAttribute(D.chmury.atrybut_trwa) == true then
+		if t:GetAttribute(D.chmury.atrybut_trwa) == true or EP.trwa() then
 			zapisz({ id = id, czas = os.clock(), chmury = "trwa" })
 			return
+		end
+		if id == "portal_krain" then
+			EP.wciagnij() -- 29.11.2026: „wciąga, pożera” — najpierw wir, potem chmury
 		end
 		o:Fire()
 		zapisz({ id = id, czas = os.clock(), chmury = "otwarte" })

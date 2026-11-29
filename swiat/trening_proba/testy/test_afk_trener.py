@@ -22,7 +22,10 @@ DaneTreningu.luau, KlientTreningu) i mapy (uklad.json, czesci.json, znaczniki.js
      przeszkód, studnia i ławki poza tym pasem, każde stanowisko AFK i trener osiągalne ze startu;
      od 27.11.2026 (duża sala, polecenie Pawła): rekwizyty z kolizją nie wystają za matę w stronę korytarza, krawędzie
      mat w rzędzie na jednej linii, korytarz ≥ 9 st, maty co ≥ 9 st, zejście w korytarzu i wolne, NPC Pancerza na
-     placyku, trener widoczny z wejścia do sali, D.miejsca = znaczniki mapy; zasięg E (model: korzeń postaci 3,54 nad
+     placyku, trener widoczny z wejścia do sali, D.miejsca = znaczniki mapy; od 29.11.2026 (sesja główna: „wywalamy
+     ściany”) — otwarty plac ≥ 1,4 × dawna sala, środki stanowisk co ≥ 14 st, wszyscy twarzą ku placykowi, rekwizyty
+     w strefach 10 × 10 st i ≥ 4 st od siebie, zejście na wolny piasek, NPC Pancerza (kotwica NpcGra) w pasie między
+     rzędami, podpowiedzi „Train …” schowane w trakcie treningu, „X2” zamiast monety z pięścią; zasięg E (model: korzeń postaci 3,54 nad
      ziemią — R15, HipHeight 2,0 — do zaczepu podpowiedzi D.podpowiedzWysokosc nad matą): z krawędzi maty od strony
      korytarza zapas ≥ 0,5 st, z 5,5 st i z osi korytarza — nic, sąsiednie maty poza zasięgiem;
   8. sklep trenera (27.11.2026, polecenie Pawła): dane D.sklep, kolejność sprawdzeń na serwerze, cena tylko z danych,
@@ -408,26 +411,32 @@ class TestMapy(unittest.TestCase):
         a = math.radians(o)
         return x + lx * math.cos(a) + lz * math.sin(a), z - lx * math.sin(a) + lz * math.cos(a)
 
-    def test_6e_wymiary_sali(self):
+    def test_6e_wymiary_placu(self):
+        # 29.11.2026 (sesja główna Karola i Pawła: „wywalamy ściany”, plac „dużo większy, żeby było więcej przestrzeni
+        # pomiędzy tymi treningami”): otwarty plac co najmniej o 40% większy od dawnej sali 40 × 33 st, dwa rzędy po trzy
+        # (D-158), środki co ≥ 14 st, pas między strefami rzędów ≥ 9 st, wejście z placyku ≥ 20 st
         TC = self.TC
-        self.assertGreaterEqual(TC.SALA_X[1] - TC.SALA_X[0], 40.0)             # sala sięga do zachodniego brzegu
-        self.assertGreaterEqual(TC.PRZEJSCIE[1] - TC.PRZEJSCIE[0], 9.0)         # szeroki korytarz
-        self.assertGreaterEqual(TC.WEJSCIE_SALI[1] - TC.WEJSCIE_SALI[0], 10.0)  # wejście z placyku ≥ 10 st
+        self.assertGreaterEqual((TC.PLAC_X[1] - TC.PLAC_X[0]) * (TC.PLAC_Z[1] - TC.PLAC_Z[0]), 1.4 * 40 * 33)
+        self.assertGreaterEqual(TC.PRZEJSCIE[1] - TC.PRZEJSCIE[0], 9.0)
+        self.assertGreaterEqual(TC.WEJSCIE_PLACU[1] - TC.WEJSCIE_PLACU[0], 20.0)
         rzedy = {}
         for st in TC.STANOWISKA:
             rzedy.setdefault(st[2], []).append(st)
-        self.assertEqual(sorted(len(v) for v in rzedy.values()), [3, 3])        # D-158: dwa rzędy po trzy
+        self.assertEqual(sorted(len(v) for v in rzedy.values()), [3, 3])
         for z, rz in rzedy.items():
             xs = sorted(s[1] for s in rz)
-            self.assertGreaterEqual(min(b - a for a, b in zip(xs, xs[1:])), 9.0, ("odstęp mat", z))
-            # krawędź maty od strony korytarza — ta sama dla całego rzędu (problem Pancerza z 26.11)
-            krawedz = z + (TC.MATA_POL if z < 0 else -TC.MATA_POL)
-            self.assertAlmostEqual(krawedz, TC.PRZEJSCIE[0] if z < 0 else TC.PRZEJSCIE[1])
+            self.assertGreaterEqual(min(b - a for a, b in zip(xs, xs[1:])), 14.0, ("odstęp mat", z))
+        # wszyscy trenują twarzą ku placykowi (obrót 180 w układzie budynku) — nikt nie patrzy w płot
+        self.assertEqual({st[3] for st in TC.STANOWISKA}, {180})
+        # plac bez ścian i dachu: w grupie TrainingCenter nie ma już części sali
+        X0, Z0 = self.U["swiat"]["X0"], self.U["swiat"]["Z0"]
+        nazwy = {c[14] for c in self.D["czesci"] if self.D["grupy"][c[1]].endswith("/TrainingCenter")
+                 and c[2] - X0 < self.bazar(TC.PLAC_X[1], 0)[0] - 0.5}
+        for zakazana in ("Szyba dachu", "Ściana tył", "Ściana szczyt", "Belka krokiew", "Nadproże okna"):
+            self.assertNotIn(zakazana, nazwy)
 
-    def test_6f_rekwizyty_nie_wchodza_w_korytarz_ani_w_sciany(self):
+    def test_6f_rekwizyty_w_strefach_i_na_placu(self):
         TC = self.TC
-        T = TC.T_SALI
-        x_sc, z_tyl, z_front = TC.SALA_X[0] + T, TC.SALA_Z[0] + T, TC.SALA_Z[1] - T
         prostokaty = {}
         for st in TC.STANOWISKA:
             x0, x1, z0, z1 = TC.REKWIZYTY[st[0]]
@@ -435,51 +444,61 @@ class TestMapy(unittest.TestCase):
             pkt += [self.lok(st, a, b) for a in (-TC.MATA_POL, TC.MATA_POL) for b in (-TC.MATA_POL, TC.MATA_POL)]
             xs, zs = [p[0] for p in pkt], [p[1] for p in pkt]
             prostokaty[st[0]] = (min(xs), max(xs), min(zs), max(zs))
-            # nic z kolizją nie wystaje za matę w stronę korytarza (gracz staje na równej posadzce)
-            if st[2] < 0:
-                self.assertLessEqual(max(zs), TC.PRZEJSCIE[0] + 1e-6, st[0])
-            else:
-                self.assertGreaterEqual(min(zs), TC.PRZEJSCIE[1] - 1e-6, st[0])
-            self.assertGreater(min(xs), x_sc + 0.3, ("zachodnia ściana", st[0]))
-            self.assertGreater(min(zs), z_tyl + 0.3, ("tylna ściana", st[0]))
-            self.assertLess(max(zs), z_front - 0.3, ("przedni bok", st[0]))
-            self.assertLess(max(xs), TC.WEJSCIE_SALI[0], ("przedsionek wolny", st[0]))
+            # rekwizyty z kolizją mieszczą się w gumowej strefie stanowiska i na placu z zapasem od płotu
+            pol = TC.STREFA / 2.0
+            self.assertGreaterEqual(min(xs), st[1] - pol - 1e-6, st[0])
+            self.assertLessEqual(max(xs), st[1] + pol + 1e-6, st[0])
+            self.assertGreaterEqual(min(zs), st[2] - pol - 1e-6, st[0])
+            self.assertLessEqual(max(zs), st[2] + pol + 1e-6, st[0])
+            self.assertGreater(min(xs), TC.PLAC_X[0] + 1.5, st[0])
+            self.assertLess(max(xs), TC.PLAC_X[1] - 1.5, st[0])
+            self.assertGreater(min(zs), TC.PLAC_Z[0] + 1.5, st[0])
+            self.assertLess(max(zs), TC.PLAC_Z[1] - 1.5, st[0])
+            # nic nie wchodzi w pas między rzędami
+            self.assertTrue(max(zs) <= TC.PRZEJSCIE[0] + 1e-6 or min(zs) >= TC.PRZEJSCIE[1] - 1e-6, st[0])
         ids = sorted(prostokaty)
         for i, a in enumerate(ids):
             for b in ids[i + 1:]:
                 A, B = prostokaty[a], prostokaty[b]
-                nachodzi = A[0] < B[1] - 0.5 and B[0] < A[1] - 0.5 and A[2] < B[3] - 0.5 and B[2] < A[3] - 0.5
-                self.assertFalse(nachodzi, (a, b))
+                nachodzi = A[0] < B[1] + 4.0 and B[0] < A[1] + 4.0 and A[2] < B[3] + 4.0 and B[2] < A[3] + 4.0
+                self.assertFalse(nachodzi, ("mniej niż 4 st między stanowiskami", a, b))
 
-    def test_6g_zejscie_w_korytarz_i_wolne(self):
+    def test_6g_zejscie_wolne(self):
         TC = self.TC
         for st in TC.STANOWISKA:
             x, z = self.lok(st, *st[4])
-            self.assertTrue(TC.PRZEJSCIE[0] + 0.5 < z < TC.PRZEJSCIE[1] - 0.5, (st[0], z))
+            self.assertTrue(TC.PLAC_X[0] + 1.5 < x < TC.PLAC_X[1] - 1.5 and TC.PLAC_Z[0] + 1.5 < z < TC.PLAC_Z[1] - 1.5,
+                            (st[0], x, z))
+            x0, x1, z0, z1 = TC.REKWIZYTY[st[0]]
+            lx, lz = st[4]
+            self.assertFalse(x0 - 0.5 < lx < x1 + 0.5 and z0 - 0.5 < lz < z1 + 0.5, ("zejście w rekwizycie", st[0]))
             bx, bz = self.bazar(x, z)
             iz, ix = self.S.komorka(bx, bz)
             self.assertFalse(self.S.surowe[iz, ix], st[0])
 
-    def test_6h_npc_pancerza_w_sali(self):
-        # 28.11.2026 (D-168, lista Pawła p. 1): sala +50% — NPC z pomidorami (11 st przed graczem, skrypt Pawła) stoi
-        # W SALI, w korytarzu między rzędami (wcześniej: na placyku za oknem), na wolnej posadzce, z dala od innych mat
+    def test_6h_npc_pancerza_w_pasie(self):
+        # 29.11.2026: rzucający pomidorami (11 st przed graczem, skrypt Pawła; od dziś prawdziwy NPC z pakietu NpcGra)
+        # stoi w pasie między rzędami, na wolnym piasku, z dala od innych mat
         TC = self.TC
         st = [s for s in TC.STANOWISKA if s[0] == "Pancerz"][0]
-        nx, nz = self.lok(st, 0, -11)                                 # 11 st przed graczem (skrypt Pawła)
-        self.assertTrue(TC.SALA_X[0] + 2.0 < nx < TC.SALA_X[1] - 2.0, nx)
+        nx, nz = self.lok(st, 0, -TC.NPC_PANCERZA)
+        self.assertTrue(TC.PLAC_X[0] + 2.0 < nx < TC.PLAC_X[1] - 2.0, nx)
         self.assertTrue(TC.PRZEJSCIE[0] + 1.0 < nz < TC.PRZEJSCIE[1] - 1.0, nz)
         for s in TC.STANOWISKA:
             if s[0] != "Pancerz":
                 self.assertGreater(math.hypot(nx - s[1], nz - s[2]), 5.0, s[0])
         bx, bz = self.bazar(nx, nz)
         iz, ix = self.S.komorka(bx, bz)
-        self.assertFalse(self.S.surowe[iz, ix])                      # NPC nie stoi w murze ani w sprzęcie
+        self.assertFalse(self.S.surowe[iz, ix])
+        self.assertIn('"NpcGraKotwica"', SERWER)
+        self.assertIn('SetAttribute("Npc", "rzucajacy")', SERWER)
+        self.assertIn('Invoke("graj", KLUCZ_RZUCAJACEGO, "akcja")', KLIENT)
 
     def test_6i_trener_widoczny_z_wejscia(self):
-        # linia wzroku na wysokości oczu (5 st) od środka wejścia do sali do głowy trenera: żadna nieprzezroczysta część
+        # linia wzroku na wysokości oczu (5 st) od środka wejścia na plac (1 st przed nim, od placyku) do głowy trenera
         from swiat.miasteczko_bazar import siatka
         X0, Z0 = self.U["swiat"]["X0"], self.U["swiat"]["Z0"]
-        a = self.bazar((self.TC.WEJSCIE_SALI[0] + self.TC.WEJSCIE_SALI[1]) / 2.0, self.TC.SALA_Z[1] + 1.0)
+        a = self.bazar((self.TC.WEJSCIE_PLACU[0] + self.TC.WEJSCIE_PLACU[1]) / 2.0, self.TC.PLAC_Z[1] - 1.0)
         b = self.bazar(*self.TC.TRENER)
         zaslony = []
         for c in self.D["czesci"]:
@@ -489,13 +508,21 @@ class TestMapy(unittest.TestCase):
             if not (W[:, 1].min() < 5.0 < W[:, 1].max()):
                 continue
             xs, zs = W[:, 0] - X0, W[:, 2] - Z0
-            for k in range(1, 40):                                    # próbki co ok. 0,7 st, bez końców
+            for k in range(1, 40):
                 px, pz = a[0] + (b[0] - a[0]) * k / 40.0, a[1] + (b[1] - a[1]) * k / 40.0
                 if xs.min() < px < xs.max() and zs.min() < pz < zs.max():
                     if "Trener" not in self.D["grupy"][c[1]]:
                         zaslony.append(c[14])
                     break
         self.assertEqual(zaslony, [])
+
+    def test_6l_podpowiedzi_schowane_w_treningu(self):
+        # 29.11.2026 (pytanie 118, sesja główna): w trakcie treningu podpowiedzi „Train …” stanowisk są u gracza wyłączone
+        self.assertIn("ustawPodpowiedzi(false)", KLIENT)
+        self.assertIn("ustawPodpowiedzi(true)", KLIENT)
+        # skill check: napis „X2” zamiast monety z pięścią
+        self.assertIn('check.Image = ""', KLIENT)
+        self.assertIn('dwaX.Text = "X" .. tostring(D.mnoznikSkillCheck)', KLIENT)
 
     def test_6j_dane_pawla_zgodne_z_mapa(self):
         Z = {s["id"]: s for s in self.Z["trening_afk"]["stanowiska"]}

@@ -141,11 +141,19 @@ def dach(s, W, D, H, kolor, okap=1.8, okap_bok=1.4, grub=1.2, szczyt="FAECD0", T
                 s.blok("Szachulec szczytu", (0, H * 0.36, 0.15), (D * 0.6, 0.5, 0.3), DREWNO_CIEMNE)
                 if H >= 5.0:
                     okno(s, (-D * 0.16, H * 0.2, 0.0), 1.6, 1.8)
-    for i in range(lukarny):                                       # lukarny na przedniej połaci
+    # lukarny na przedniej połaci. 29.11.2026 (Karol: „budynek ma okno w dachu zbugowane”): na niskich dachach lukarna
+    # (front w 0,55 połaci, 4,6 st wysokości + daszek 1,8) wystawała ponad kalenicę, a jej okno wisiało nad dachem.
+    # Teraz front stoi niżej (0,7 połaci), wysokość wynika z dachu (wierzch daszka ≥ 1,2 st pod kalenicą), tył lukarny
+    # chowa się pod połacią, a na dachu, gdzie lukarna z oknem się nie mieści, lukarny nie ma.
+    for i in range(lukarny):
         lx = -W / 2.0 + (i + 1) * W / (lukarny + 1)
-        zf = pol * 0.55
-        sz, gl, wys = 4.0, 4.4, 4.6
+        zf = pol * 0.7
+        sz = 4.0
         yb = H - zf * tg - 0.6
+        wys = min(4.6, H - 1.2 - 1.8 - yb)
+        if wys < 2.8:
+            break
+        gl = max(4.4, zf - (H - (yb + wys + 1.8)) / tg + 0.4)
         with s.cechy(kolizja=False):
             s.blok("Lukarna", (lx, yb + wys / 2.0, zf - gl / 2.0), (sz, wys, gl), szczyt)
             okno(s, (lx, yb + wys * 0.5, zf), 1.8, 2.0, k=k + i)
@@ -222,7 +230,9 @@ def dom(s, rnd, W=16.0, D=14.0, wys=22.0, kolor_dachu="dach_dom_ceglasty", kolor
     W0, D0 = W - 3.0, D - 3.0                                   # parter (piętro +1 z każdej strony, okap +1,4…1,8)
     h1 = 8.5
     h2 = 0.0 if wariant == "d" else 6.5
-    H = max(5.0, wys - h1 - h2 - 1.0)
+    # 29.11.2026 (sesja główna: budynki „strasznie nisko”, mają urosnąć): dom od 27 st ma dwa piętra z muru pruskiego
+    n2 = 0 if wariant == "d" else (2 if wys >= 27.0 else 1)
+    H = max(5.0, wys - h1 - n2 * h2 - 1.0)
     if wariant == "d":
         H = max(H, 9.0)
     tynk = s._kolor(kolor_sciany)
@@ -249,10 +259,11 @@ def dom(s, rnd, W=16.0, D=14.0, wys=22.0, kolor_dachu="dach_dom_ceglasty", kolor
             okno(s, (0, h1 * 0.58, 0), 2.4, 2.6, k=k + 1)
     y = h1
     W1, D1 = W0 + 2.0, D0 + 2.0
-    if h2 > 0:
-        belki_nawisu(s, W1, D1 / 2.0 - 0.6, y)
+    for j in range(n2):
+        if j == 0:                                              # drugie piętro stoi w obrysie pierwszego — bez belek
+            belki_nawisu(s, W1, D1 / 2.0 - 0.6, y)
         with s.uklad(pos=(0, y, 0)):
-            pietro(s, W1, D1, h2, tynk, okna_bok=False, k=k)
+            pietro(s, W1, D1, h2, tynk, okna_bok=j > 0, k=k + j)
         y += h2
     Wd, Dd = (W1, D1) if h2 > 0 else (W0, D0)
     szczytem = wariant == "b"

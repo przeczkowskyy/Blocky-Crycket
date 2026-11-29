@@ -23,7 +23,7 @@ from swiat.miasteczko_bazar.wspolne import Y_PODLOGI  # noqa: E402
 NAZWA = "Zbrojownia"
 OBRYS = (20, 20)
 WYSOKOSC = 36
-BUDZET = 360
+BUDZET = 460  # 29.11.2026: drugie piętro i wyższy dach (budynki „strasznie nisko”)
 SCIANA, DACH = "kamien_cieply", "dach_zbrojownia"
 SPRZEDAWCA = (0.5, -6.6)
 ZB = -10.0 + 1.2

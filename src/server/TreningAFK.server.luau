@@ -199,6 +199,7 @@ local REKWIZYTY: { [string]: (Model, CFrame, Color3) -> () } = {
 		-- NPC z koszem pomidorów 11 st przed graczem (patrzy na gracza) + tarcza na stojaku obok maty
 		local n = o * CFrame.new(0, 0, -11) * CFrame.Angles(0, math.rad(180), 0)
 		-- agent Karola, sesja 25.11: NPC stoi poza salą (na placyku) — stopy na ziemi pod nim, nie na wysokości posadzki
+		-- (29.11: na placu treningowym stoi w pasie między rzędami, na piasku placu — raycast dalej ustawia stopy)
 		local grunt = workspace:Raycast(n.Position + Vector3.new(0, 6, 0), Vector3.new(0, -12, 0))
 		if grunt then
 			n += Vector3.new(0, grunt.Position.Y - n.Position.Y, 0)
@@ -226,6 +227,21 @@ local REKWIZYTY: { [string]: (Model, CFrame, Color3) -> () } = {
 		end
 		bezKolizji(rz)
 		rz.Parent = m
+		-- agent Karola, 29.11 (sesja główna Karola i Pawła: „gość, który rzuca” ma być prawdziwą postacią NPC): kotwica
+		-- NPC w miejscu figury (pakiet swiat/npc_gra, postać swiat/postacie/npc_rzucajacy.py). Klient NpcGra stawia tam
+		-- rig z klipami (spoczynek, powitanie, rzut „akcja” wołany przez TreningAFKClient przy każdym powtórzeniu) i chowa
+		-- u siebie figurę z klocków — kosz z pomidorami zostaje. Bez pakietu NpcGra zostaje figura jak dotąd.
+		local kotwica = czesc(m, "KotwicaRzucajacego", Vector3.new(1, 0.2, 1), n, Color3.new(1, 1, 1))
+		kotwica.Transparency = 1
+		kotwica.CanCollide = false
+		kotwica.CanQuery = false
+		kotwica.CanTouch = false
+		kotwica:SetAttribute("Npc", "rzucajacy")
+		kotwica:SetAttribute("NpcKlucz", "afk_pancerz")
+		kotwica:SetAttribute("NpcSkala", 1.1)
+		kotwica:SetAttribute("NpcZastepuje", "Workspace/TreningAFK/Pancerz/Rzucajacy")
+		kotwica:SetAttribute("NpcZostaw", "Kosz,Pomidor")
+		game:GetService("CollectionService"):AddTag(kotwica, "NpcGraKotwica")
 		-- tarcza (klient przenosi ją do lewej dłoni)
 		local g = grupa(m, "Tarcza", o * CFrame.new(-3.2, 2, 0))
 		czesc(g, "Tarcza", Vector3.new(0.3, 2.6, 2.6), o * CFrame.new(-3.2, 2, 0), k, Enum.PartType.Cylinder)

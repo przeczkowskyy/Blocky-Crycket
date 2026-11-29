@@ -294,7 +294,7 @@ def zbuduj_siatke(s, U, obrysy, X0, Z0):
     # --- strefy zakazu
     for o in obrysy:                                              # wnętrza i obrysy budynków, domów, dobudówek
         if o.nazwa != "StudniaPomnik":                            # fontanna: tuż przy kręgu zielsko ma rosnąć
-            S.wielokat(_prostokat(o), S.zak, 1, tol=0.1)
+            S.wielokat(_prostokat(o), S.zak, 1, tol=0.6)          # 29.11.2026: 0,1 → 0,6 (części kępy wychodzą poza jej komórkę)
     for c in s.czesci:                                            # ścieżki-kody i miejsce startu z marginesem
         gr = grupy[c[1]]
         if gr.startswith("Uliczka/Kody") or gr.startswith("Start"):

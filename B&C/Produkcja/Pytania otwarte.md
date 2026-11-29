@@ -1046,6 +1046,8 @@ Szczegóły: [[Pety leśnego jajka — arkusze obrotów (propozycja)]] (różnic
 
 Szczegóły: [[Tablica questów (propozycja)]]; serwer `src/server/Questy.server.luau` liczy postęp z atrybutów gracza i wypłaca przez Twoje „przyznaj”. Zastrzeżenie agenta: bez zapisu gracz traci postęp przy wyjściu — przed wydaniem trzeba to podpiąć.
 **Odpowiedź:**
+- Claude Code (2026-11-29, z sesji głównej 18:50): Karol i Paweł: „questboard będzie u karczmarza… gracz sobie podejdzie i się otworzy questboard” → wariant (b): E przy karczmarzu otwiera okno questów Pawła (to samo zdarzenie „tablica”), tablica na placu zostaje bez E jako ozdoba z rankingiem serwera — wdrożone w Studio 29.11. Zapis agenta z rozmowy.
+- Zdanie agenta (D-114): tablicę zostawiłem zamiast ją usuwać, bo ranking w hubie to stały bodziec rywalizacji; napis „QUEST BOARD / PRESS E” na tablicy bez E myliłby graczy, dlatego jej część rankingu nazywa się teraz `Lico` i nadpisanie z `OknoQuestowClient` jej nie dotyczy (ten kod Paweł może usunąć).
 
 ## 106. Lochy w pierwszej wersji: tak czy dopiero w aktualizacji?
 - Na sesji 25.11 obaj zgodzili się na pierwszą wersję bez Twierdzy i walk petów (propozycja D-149); o lochach nie było zgody.
@@ -1179,6 +1181,7 @@ Gra: bc
 
 Szczegóły: dziś (D-164) wzmacniacz płynie poza grą, kosztuje 600 Rybek, podpowiedź wisi nad matą. Zdanie agenta (D-114): wzmacniacz za Robuxy to typowe źródło przychodu symulatorów — warto go dodać po ustaleniu tempa treningu (pytanie 117), z jasną ceną i bez losowania.
 **Odpowiedź:**
+- Claude Code (2026-11-29, z sesji głównej 18:50): Karol i Paweł: w trakcie treningu nie wyświetlać napisów „Train Intelligence / Train Strength” → podpowiedzi stanowisk są u trenującego gracza wyłączone do końca treningu; wzmocnienie pokazuje napis „X2” zamiast ikony piąstki — wdrożone w Studio 29.11. Wzmacniacz poza grą i waluta bez odpowiedzi. Zapis agenta z rozmowy.
 
 ## 119. Drzewko umiejętności nie działa w walce, ulepszenia u trenera za drogie — co z tym?
 - Symulacja 27.11: gracz zbiera ok. 520 Diamentów na grę, ale premie drzewka nie wpływają na walkę (walka nie czyta atrybutów drzewka).

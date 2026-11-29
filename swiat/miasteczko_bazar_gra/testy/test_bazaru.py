@@ -218,7 +218,7 @@ class TestZnacznikow(unittest.TestCase):
         pominiete = set(K["pominiete"])
         self.assertEqual(sorted(z_podpowiedzia - uzyte - pominiete), [], "punkt E bez podpowiedzi i bez powodu")
         self.assertEqual(sorted(uzyte), sorted({"karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia", "training_center",
-                                                "zagroda_petow", "tablica", "brama_twierdzy", "brama_lochow",
+                                                "zagroda_petow", "brama_twierdzy", "brama_lochow",
                                                 "portal_krain", "brama_lesna"}))
         # każdy znacznik jest użyty, pominięty z powodem albo jest wejściem do budynku
         rozliczone = uzyte | {"start", "tablica_ranking", "lochy_klodka"}
@@ -244,10 +244,15 @@ class TestZnacznikow(unittest.TestCase):
 
     def test_2c_identyfikatory_unikalne_i_wszystkie_okna(self):
         self.assertEqual(len(D["kolejnosc"]), len(set(D["kolejnosc"])))
-        self.assertEqual(len(D["kolejnosc"]), 11)   # 26.11.2026: 13 → 11 (bez przejść stare ↔ nowe miasteczko)
+        # 26.11.2026: 13 → 11 (bez przejść stare ↔ nowe miasteczko); 29.11.2026: 11 → 10 (tablica bez E — questy
+        # otwiera karczmarz, pytanie 105)
+        self.assertEqual(len(D["kolejnosc"]), 10)
         okna = {mid for mid in M if M[mid]["akcja"] in ("okno", "lochy")}
         self.assertEqual(okna, {"karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia", "training_center",
-                                "zagroda_petow", "tablica", "dzialka", "lochy"})
+                                "zagroda_petow", "dzialka", "lochy"})
+        # 29.11.2026 (pytanie 105): E przy karczmarzu otwiera okno questów Pawła (zdarzenie okien z id „tablica”)
+        self.assertEqual(M["karczma"].get("okno"), "tablica")
+        self.assertEqual(M["karczma"]["akcja_tekst"], "Quests")
         self.assertEqual({mid for mid in M if M[mid]["akcja"] == "chmury"}, {"portal_krain"})
         self.assertEqual({mid for mid in M if M[mid]["akcja"] == "las"}, {"brama_lesna"})
         self.assertEqual({M[mid]["akcja"] for mid in M}, {"okno", "lochy", "chmury", "las"})
@@ -290,7 +295,7 @@ class TestZnacznikow(unittest.TestCase):
         self.assertEqual(T["rozmiar"], [float(x) for x in z["rozmiar"]])
         self.assertAlmostEqual(sum(x * x for x in T["normalna"]), 1.0, delta=1e-3)
         self.assertGreater(T["odsuniecie"], T["grubosc"] / 2, "płytka wchodziłaby w deskę mapy")
-        self.assertLess(odl(T["srodek"], M["tablica"]["punkt"]), 3, "E tablicy daleko od powierzchni")
+        self.assertNotIn("tablica", M)               # 29.11.2026: tablica bez E — tylko ranking na powierzchni
         self.assertIn("SurfaceGui", ZB.CZESCI)
         self.assertIn("CFrame.lookAt(poz, poz + nrm)", ZB.CZESCI)
         self.assertIn("Enum.NormalId.Front", ZB.CZESCI)
@@ -483,7 +488,7 @@ class TestLuau(unittest.TestCase):
         bledy, parser = SLB.sprawdz_pliki(SLB.pliki_pakietu(), wypisz=lambda *_: None)
         self.assertTrue(parser)
         self.assertEqual(bledy, [])
-        self.assertEqual(len(SLB.pliki_pakietu()), 4)
+        self.assertEqual(len(SLB.pliki_pakietu()), 5)   # 29.11.2026: + EfektyPortalu.luau (wir, iskry, wciąganie)
 
     def test_4b_przypadki_wzorcowe_w_luau(self):
         ok, n, bledy = wolaj(self.it, self.L, "sprawdzPrzypadki", self.D)
@@ -565,7 +570,7 @@ class TestLuau(unittest.TestCase):
 # ============================================================================================== 5. punkty styku
 class TestStyku(unittest.TestCase):
     def test_5a_nazwy_instancji_istnieja(self):
-        plan = {"Punkty", "Podpowiedz", "Tablica", "Ekran", "Ranking", "Tlo", "HumanoidRootPart", "PlayerGui"}
+        plan = {"Punkty", "Podpowiedz", "Tablica", "Lico", "Ranking", "Tlo", "HumanoidRootPart", "PlayerGui"}
         for sciezka in ZB.FOLDERY:
             plan.update(sciezka.split("/"))
         for _, sciezka in ZB.INNE:
@@ -576,7 +581,7 @@ class TestStyku(unittest.TestCase):
             uzyte = napisy(tekst, r":WaitForChild") | napisy(tekst, r":FindFirstChild")
             with self.subTest(plik=nazwa):
                 self.assertEqual(sorted(uzyte - plan), [])
-        for n in ('"Podpowiedz"', '"Tablica"', '"Ekran"', '"Ranking"', '"Tlo"', '"W" .. i', '"E " .. id', '"Miejsce"'):
+        for n in ('"Podpowiedz"', '"Tablica"', '"Lico"', '"Ranking"', '"Tlo"', '"W" .. i', '"E " .. id', '"Miejsce"'):
             self.assertIn(n, ZB.PUNKT + ZB.CZESCI)
         self.assertIn('"W" .. i', SERWER)
         self.assertIn('"E " .. id', KLIENT)
@@ -655,7 +660,7 @@ class TestStyku(unittest.TestCase):
                         for zla in ("RemoteEvent", "RemoteFunction", "BindableFunction"):
                             self.assertNotIn(zla, linia, n)
         self.assertIn("ReplicatedStorage:FindFirstChild(D.zdarzenie_okien)", KLIENT)
-        self.assertIn("okna:Fire(id,", KLIENT)
+        self.assertIn("okna:Fire(okno,", KLIENT)             # 29.11.2026: okno = m.okno or id (karczmarz → tablica)
         self.assertIn("h:Fire(m.hud)", KLIENT)
 
     def test_5f_uchwyt_startu_dla_przejscia_przez_chmury(self):

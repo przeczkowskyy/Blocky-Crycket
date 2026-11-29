@@ -16,7 +16,9 @@ Kod wyjścia 1 przy błędzie. Reguły:
        błąd — położenia są tylko w danych (znaczniki.json → dane.py);
   8.   cudze instancje: SetAttribute tylko na kontenerze pakietu i na graczu (serwer), na kontenerze (klient);
        klient zmienia w cudzych częściach wyłącznie LocalTransparencyModifier (kłódka lochów, tylko u siebie);
-       :Destroy() poza własnymi obiektami — tylko script.Parent:Destroy() w strażniku serwera.
+       :Destroy() poza własnymi obiektami — tylko script.Parent:Destroy() w strażniku serwera;
+  8b.  EfektyPortalu.luau (29.11.2026): CFrame tylko własnym kopiom części wiru, płytce iskier i własnej postaci na czas
+       wciągnięcia; części mapy portalu — wyłącznie LocalTransparencyModifier.
 """
 import glob
 import importlib.util
@@ -48,12 +50,17 @@ SET_ATTRIBUTE = {
     "SerwerBazaru.server.luau": {"kontener", "gracz"},
     "KlientBazaru.client.luau": {"kontener"},
     "LogikaBazaru.luau": set(),
+    "EfektyPortalu.luau": set(),
 }
 DESTROY = {
     "SerwerBazaru.server.luau": {"script.Parent"},
     "KlientBazaru.client.luau": {"stary.gui", "b"},  # własne dymki (BillboardGui tworzony w tym skrypcie)
     "LogikaBazaru.luau": set(),
+    "EfektyPortalu.luau": {"blysk"},          # własny błysk (ScreenGui tworzony w module)
 }
+# 29.11.2026 (EfektyPortalu): przypisania CFrame tylko własnym kopiom części wiru, własnej płytce iskier i własnej postaci
+# gracza na czas wciągnięcia (wraca na punkt E) — cudze części mapy dostają wyłącznie LocalTransparencyModifier
+CFRAME_EFEKTOW = {"r.kopia", "o.kopia", "k", "korzen"}
 
 
 def luau_mini():
@@ -109,9 +116,17 @@ def sprawdz_tekst(tekst, nazwa, lm=None):
                                                                      sorted(DESTROY[plik]) or "nic"))
     if plik == "KlientBazaru.client.luau":
         # jedyne przypisanie właściwości części spoza pakietu: d.LocalTransparencyModifier w pętli po Blokadzie
-        for m in re.finditer(r"\bd\.(\w+)\s*=", bez_kom):
+        for m in re.finditer(r"\bd\.(\w+)\s*=(?!=)", bez_kom):
             if m.group(1) != "LocalTransparencyModifier":
                 bledy.append("%s:%d: zmiana d.%s w cudzej części" % (nazwa, _linia(bez_kom, m.start()), m.group(1)))
+    if plik == "EfektyPortalu.luau":
+        for m in re.finditer(r"([\w.]+)\.CFrame\s*=(?!=)", bez_kom):
+            if m.group(1) not in CFRAME_EFEKTOW:
+                bledy.append("%s:%d: %s.CFrame — wolno tylko %s" % (nazwa, _linia(bez_kom, m.start()), m.group(1),
+                                                                     sorted(CFRAME_EFEKTOW)))
+        for m in re.finditer(r"\b(oryginal|czesc)\.(\w+)\s*=(?!=)", bez_kom):
+            if m.group(2) != "LocalTransparencyModifier":
+                bledy.append("%s:%d: zmiana %s.%s w części mapy" % (nazwa, _linia(bez_kom, m.start()), m.group(1), m.group(2)))
     return bledy
 
 
