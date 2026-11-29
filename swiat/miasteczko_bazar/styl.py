@@ -462,6 +462,82 @@ def studnia(s):
                 s.walec("Klocek pomnik wypustka", (x, 4.75, 0), 0.55, 0.5, "D9302E", os="y")
 
 
+def fontanna(s):
+    """Fontanna życzeń (29.11.2026, Karol: „poprawić fontannę”; pomysł D-174 — wrzucasz Rybki, słyszysz historię):
+    zastępuje studnię z daszkiem. Kamienny krąg bruku z obwódką, ośmioboczna niecka (kolizja) z przezroczystą wodą,
+    na dnie złote rybki-monety (to tu gracz wrzuci Rybki), kolumna z górną misą, z której spływa osiem strumieni,
+    na szczycie złota ryba wyskakująca z wody i tryskająca do góry. Front (+Z, ku placowi) zostaje wolny pod przyszłą
+    podpowiedź E: tabliczka z rybką na niecce i niewidzialny zaczep „Zaczep fontanny (D-174)”. Z tyłu cokół z wielkim
+    klockiem — pomnik Pierwszego Klocka jak dotąd. Mieści się w 18 × 18, niecka nie wychodzi dalej niż dawna
+    cembrowina (wolny pas przed salą Training Center, 26.11). Części: ok. 60."""
+    WODA, STRUMIEN = "5FC0E8", "A8E2F8"
+    with s.cechy(kolizja=False, cien=False):
+        s.walec("Krąg fontanny obwódka", (0, 0.04, 0), 7.9, 0.06, KAMIEN_C, os="y")
+        s.walec("Krąg fontanny", (0, 0.06, 0), 7.4, 0.06, "C2B5A2", os="y")
+    R = 4.0
+    bok = 2 * (R + 0.6) * math.tan(math.pi / 8.0) + 0.05
+    for i in range(8):
+        a = i * math.pi / 4.0 + math.pi / 8.0
+        with s.uklad(pos=(R * math.sin(a), 0, R * math.cos(a)), obrot=(0, math.degrees(a), 0)):
+            s.blok("Cembrowina kamień", (0, 0.85, 0), (bok, 1.7, 1.2), KAMIEN if i % 2 else KAMIEN_C)
+            with s.cechy(kolizja=False):
+                s.blok("Cembrowina czapa", (0, 1.85, 0.05), (bok + 0.25, 0.3, 1.55), KAMIEN_C)
+    with s.cechy(kolizja=False, cien=False):
+        s.walec("Dno fontanny", (0, 0.3, 0), 3.9, 0.3, "2E6E9E", os="y")
+        for x, z, k in ((1.6, 1.2, 20), (-1.9, 0.6, -35), (0.4, -2.1, 70), (-0.8, 2.3, 5), (2.3, -0.9, -60), (-2.4, -1.5, 40)):
+            s.blok("Rybka moneta", (x, 0.5, z), (0.6, 0.12, 0.3), "F2B030", rot=(0, k, 0))
+        s.walec("Woda fontanny", (0, 1.35, 0), 3.75, 0.15, WODA, os="y", alfa=0.35)
+    s.walec("Kolumna fontanny", (0, 2.45, 0), 0.8, 4.3, KAMIEN, os="y")
+    with s.cechy(kolizja=False):
+        s.walec("Misa fontanny", (0, 4.9, 0), 2.2, 0.6, KAMIEN_C, os="y")
+        s.walec("Misa fontanny stopa", (0, 4.45, 0), 1.2, 0.4, KAMIEN, os="y")
+        with s.cechy(cien=False):
+            s.walec("Woda misy", (0, 5.24, 0), 1.95, 0.1, WODA, os="y", alfa=0.25)
+            for i in range(8):
+                a = i * math.pi / 4.0
+                s.blok("Woda strumień", (2.15 * math.sin(a), 3.3, 2.15 * math.cos(a)), (0.45, 3.7, 0.12), STRUMIEN,
+                       rot=(0, math.degrees(a), 0), alfa=0.45)
+        # złota ryba na szczycie, wyskakująca z misy: profil w płaszczyźnie XY (widać ją z placu), pysk w górę
+        s.walec("Postument ryby", (0, 5.6, 0), 0.55, 0.8, KAMIEN, os="y")
+        with s.uklad(pos=(-0.5, 7.3, 0), obrot=(0, 0, 58)):          # oś ryby = +X lokalnie, pysk na +X
+            s.blok("Rybka złota tułów", (0, 0, 0), (2.8, 1.6, 0.9), "F2B030")
+            s.blok("Rybka złota brzuch", (0.1, -0.55, 0), (2.2, 0.6, 0.95), "FFD34D")
+            s.blok("Rybka złota pysk", (1.45, 0, 0), (1.1, 1.1, 0.85), "F2B030", rot=(0, 0, 45))
+            for zn in (-1, 1):
+                s.blok("Rybka złota ogon", (-1.85, 0.45 * zn, 0), (1.5, 0.45, 0.3), "E07A2E", rot=(0, 0, 35 * zn))
+                s.kula("Oko", (1.05, 0.3, 0.47 * zn), 0.28, TUSZ)
+            s.blok("Rybka złota płetwa", (-0.1, 0.95, 0), (1.1, 0.6, 0.25), "E07A2E", rot=(0, 0, 18))
+            s.blok("Rybka złota płetwa", (0.2, -0.75, 0.5), (0.7, 0.35, 0.2), "E07A2E", rot=(0, 0, -25))
+        # strumień z pyska: łuk z kilku przezroczystych odcinków, kończy się w niecce
+        k = math.radians(58)
+        x0, y0 = -0.5 + 2.0 * math.cos(k), 7.3 + 2.0 * math.sin(k)
+        pkt = [(x0 + 0.55 * u, y0 + 1.6 * u - 0.55 * u * u) for u in [i * 0.55 for i in range(9)]]
+        pkt = [p_ for p_ in pkt if p_[1] > 1.3]
+        with s.cechy(cien=False):
+            for (xa, ya), (xb, yb) in zip(pkt, pkt[1:]):
+                dl = math.hypot(xb - xa, yb - ya)
+                s.blok("Woda strumień ryby", ((xa + xb) / 2.0, (ya + yb) / 2.0, 0), (0.28, dl + 0.05, 0.28), STRUMIEN,
+                       rot=(0, 0, -math.degrees(math.atan2(xb - xa, yb - ya))), alfa=0.4)
+        # przód (+Z): tabliczka z rybką na niecce i zaczep przyszłej podpowiedzi E (D-174) — nic tu nie stoi
+        zf = R + 0.62
+        s.blok("Tabliczka fontanny", (0, 0.95, zf), (1.7, 0.9, 0.1), "3E2A22")
+        s.blok("Rybka symbol", (0, 0.95, zf + 0.06), (0.8, 0.35, 0.05), "F2B030")
+        s.blok("Zaczep fontanny (D-174)", (0, 2.6, zf + 1.4), (1.0, 1.0, 1.0), "FFF6E0", alfa=1.0)
+        # cztery niskie słupki z kulą na ukosach kręgu (bez kolizji)
+        for i in range(4):
+            a = math.pi / 4.0 + i * math.pi / 2.0
+            x, z = 6.6 * math.sin(a), 6.6 * math.cos(a)
+            s.blok("Pachołek fontanny", (x, 0.6, z), (0.7, 1.2, 0.7), KAMIEN_C)
+            s.kula("Kula słupka", (x, 1.45, z), 0.6, "F2B030")
+    with s.uklad(pos=(0, 0, -7.0)):                              # pomnik Pierwszego Klocka (z tyłu fontanny)
+        s.blok("Cokół kamienny pomnik", (0, 1.0, 0), (4.4, 2.0, 3.0), KAMIEN)
+        with s.cechy(kolizja=False):
+            s.blok("Gzyms cokołu", (0, 2.15, 0), (4.8, 0.3, 3.4), KAMIEN_C)
+            s.blok("Klocek pomnik", (0, 3.4, 0), (3.6, 2.2, 1.8), "D9302E")
+            for x in (-0.9, 0.9):
+                s.walec("Klocek pomnik wypustka", (x, 4.75, 0), 0.55, 0.5, "D9302E", os="y")
+
+
 def mur(s, a, b, wys):
     """Odcinek muru miejskiego low poly: korpus z kolizją (kamień), kamienny cokół, czapa i blanki co 3,2 st."""
     dx, dz = b[0] - a[0], b[1] - a[1]
