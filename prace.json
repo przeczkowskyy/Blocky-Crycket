@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T13:45:50+01:00",
+ "aktualizacja": "2026-11-29T13:56:04+01:00",
  "prace": [
   {
    "id": "plac-trawa-2911",
    "tytul": "Plac: kepki trawy, kwiatki i chwasty przy scianach, lawkach i fontannie",
    "stan": "w_toku",
+   "etap": "Kepki trawy: generator gotowy, wdrozenie lataka w Studio",
    "start": "2026-11-29T13:45:50+01:00",
    "koniec_szacowany": "2026-11-29T15:45:00+01:00",
-   "aktualizacja": "2026-11-29T13:45:50+01:00",
+   "aktualizacja": "2026-11-29T13:55:44+01:00",
    "obszary": [
     "swiat/miasteczko_bazar/**",
     "studio:MiasteczkoBazar"
