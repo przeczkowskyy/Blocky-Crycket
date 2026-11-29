@@ -9,199 +9,199 @@
     {
      "nazwa": "Tulow_Geo",
      "kosc": "Tulow",
-     "trojkaty": 632,
-     "wierzcholki": 352,
+     "trojkaty": 3120,
+     "wierzcholki": 1612,
      "wymiary": [
-      1.054,
-      0.795,
-      1.5
+      0.93,
+      0.853,
+      1.22
      ],
      "min": [
-      -0.527,
-      0.4,
-      -0.7
+      -0.465,
+      0.44,
+      -0.619
      ],
      "max": [
-      0.527,
-      1.195,
-      0.8
+      0.465,
+      1.293,
+      0.601
      ]
     },
     {
      "nazwa": "Glowa_Geo",
      "kosc": "Glowa",
-     "trojkaty": 356,
-     "wierzcholki": 200,
+     "trojkaty": 7312,
+     "wierzcholki": 3788,
      "wymiary": [
-      1.0,
-      1.09,
-      1.17
+      1.324,
+      1.071,
+      1.121
      ],
      "min": [
-      -0.5,
-      0.91,
-      0.49
+      -0.662,
+      1.179,
+      -0.095
      ],
      "max": [
-      0.5,
-      2.0,
-      1.66
+      0.662,
+      2.25,
+      1.026
      ]
     },
     {
      "nazwa": "LapaPrzodL_Geo",
      "kosc": "LapaPrzodL",
-     "trojkaty": 88,
-     "wierzcholki": 48,
+     "trojkaty": 492,
+     "wierzcholki": 258,
      "wymiary": [
-      0.34,
-      0.62,
-      0.4
+      0.39,
+      0.595,
+      0.417
      ],
      "min": [
-      0.11,
-      -0.01,
-      0.31
+      0.06,
+      0.0,
+      0.214
      ],
      "max": [
       0.45,
-      0.61,
-      0.71
+      0.595,
+      0.631
      ]
     },
     {
      "nazwa": "LapaTylL_Geo",
      "kosc": "LapaTylL",
-     "trojkaty": 88,
-     "wierzcholki": 48,
+     "trojkaty": 492,
+     "wierzcholki": 258,
      "wymiary": [
-      0.34,
-      0.62,
-      0.4
+      0.39,
+      0.595,
+      0.417
      ],
      "min": [
-      0.11,
-      -0.01,
-      -0.59
+      0.06,
+      0.0,
+      -0.548
      ],
      "max": [
       0.45,
-      0.61,
-      -0.19
+      0.595,
+      -0.131
      ]
     },
     {
      "nazwa": "LapaPrzodP_Geo",
      "kosc": "LapaPrzodP",
-     "trojkaty": 88,
-     "wierzcholki": 48,
+     "trojkaty": 492,
+     "wierzcholki": 258,
      "wymiary": [
-      0.34,
-      0.62,
-      0.4
+      0.39,
+      0.595,
+      0.417
      ],
      "min": [
       -0.45,
-      -0.01,
-      0.31
+      0.0,
+      0.214
      ],
      "max": [
-      -0.11,
-      0.61,
-      0.71
+      -0.06,
+      0.595,
+      0.631
      ]
     },
     {
      "nazwa": "LapaTylP_Geo",
      "kosc": "LapaTylP",
-     "trojkaty": 88,
-     "wierzcholki": 48,
+     "trojkaty": 492,
+     "wierzcholki": 258,
      "wymiary": [
-      0.34,
-      0.62,
-      0.4
+      0.39,
+      0.595,
+      0.417
      ],
      "min": [
       -0.45,
-      -0.01,
-      -0.59
+      0.0,
+      -0.548
      ],
      "max": [
-      -0.11,
-      0.61,
-      -0.19
+      -0.06,
+      0.595,
+      -0.131
      ]
     },
     {
      "nazwa": "Ogon_Geo",
      "kosc": "Ogon",
-     "trojkaty": 56,
-     "wierzcholki": 32,
+     "trojkaty": 852,
+     "wierzcholki": 444,
      "wymiary": [
-      0.256,
-      0.768,
-      0.825
+      0.331,
+      0.801,
+      0.627
      ],
      "min": [
-      -0.128,
-      0.901,
-      -1.484
+      -0.137,
+      0.833,
+      -1.103
      ],
      "max": [
-      0.128,
-      1.669,
-      -0.659
+      0.194,
+      1.634,
+      -0.476
      ]
     },
     {
      "nazwa": "OgonKoniec_Geo",
      "kosc": "OgonKoniec",
-     "trojkaty": 92,
-     "wierzcholki": 56,
+     "trojkaty": 764,
+     "wierzcholki": 396,
      "wymiary": [
-      0.338,
-      0.541,
-      0.338
+      0.411,
+      0.669,
+      0.506
      ],
      "min": [
-      -0.169,
-      1.57,
-      -1.589
+      -0.048,
+      1.5,
+      -1.095
      ],
      "max": [
-      0.169,
-      2.111,
-      -1.251
+      0.363,
+      2.169,
+      -0.589
      ]
     }
    ],
-   "trojkaty_razem": 1488,
+   "trojkaty_razem": 14016,
    "tekstury": {
     "rozmiar_px": 32,
-    "kolory_materialy": 14
+    "kolory_materialy": 15
    },
    "typ": "stwor",
    "skala": 1.0,
    "wymiary_ciala": [
-    1.054,
-    2.121,
-    3.249
+    1.324,
+    2.25,
+    2.129
    ],
    "wymiary_z_akcesoriami": [
-    1.054,
-    2.121,
-    3.249
+    1.324,
+    2.25,
+    2.129
    ],
    "zakres_z_akcesoriami": [
     [
-     -0.527,
-     -0.01,
-     -1.589
+     -0.662,
+     0.0,
+     -1.103
     ],
     [
-     0.527,
-     2.111,
-     1.66
+     0.662,
+     2.25,
+     1.026
     ]
    ],
    "kosci": [
@@ -259,11 +259,11 @@
  ],
  "uwagi_podgladu": [],
  "kontrola": [
-  "jaguarek.fbx: siatki 10, kości 9, trójkąty 1512, wzrost 2.12 st., akcje brak -> ZGODNE",
-  "jaguarek__spoczynek.fbx: siatki 10, kości 9, trójkąty 1512, wzrost 2.12 st., akcje jaguarek|Scene 1-61 -> ZGODNE",
-  "jaguarek__chod.fbx: siatki 10, kości 9, trójkąty 1512, wzrost 2.12 st., akcje jaguarek|Scene 1-23 -> ZGODNE",
-  "jaguarek__radosc.fbx: siatki 10, kości 9, trójkąty 1512, wzrost 2.12 st., akcje jaguarek|Scene 1-37 -> ZGODNE",
-  "jaguarek__wyklucie.fbx: siatki 10, kości 9, trójkąty 1512, wzrost 2.12 st., akcje jaguarek|Scene 1-31 -> ZGODNE",
-  "jaguarek.glb: siatki 10, kości 9, trójkąty 1512, wzrost 2.12 st., akcje chod 0-22, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE"
+  "jaguarek.fbx: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje brak -> ZGODNE",
+  "jaguarek__spoczynek.fbx: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje jaguarek|Scene 1-61 -> ZGODNE",
+  "jaguarek__chod.fbx: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje jaguarek|Scene 1-23 -> ZGODNE",
+  "jaguarek__radosc.fbx: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje jaguarek|Scene 1-37 -> ZGODNE",
+  "jaguarek__wyklucie.fbx: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje jaguarek|Scene 1-31 -> ZGODNE",
+  "jaguarek.glb: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje chod 0-22, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE"
  ]
 }

@@ -9,157 +9,157 @@
     {
      "nazwa": "Tulow_Geo",
      "kosc": "Tulow",
-     "trojkaty": 660,
-     "wierzcholki": 376,
+     "trojkaty": 4388,
+     "wierzcholki": 2352,
      "wymiary": [
-      1.1,
-      1.26,
-      1.08
+      1.128,
+      1.286,
+      1.076
      ],
      "min": [
-      -0.55,
-      0.36,
-      -0.525
+      -0.564,
+      0.345,
+      -0.527
      ],
      "max": [
-      0.55,
-      1.62,
-      0.555
+      0.564,
+      1.631,
+      0.549
      ]
     },
     {
      "nazwa": "Korona_Geo",
      "kosc": "Korona",
-     "trojkaty": 84,
-     "wierzcholki": 58,
+     "trojkaty": 1844,
+     "wierzcholki": 954,
      "wymiary": [
-      0.784,
-      0.94,
-      0.784
+      1.186,
+      1.035,
+      0.836
      ],
      "min": [
-      -0.405,
-      1.55,
-      -0.379
+      -0.459,
+      1.515,
+      -0.411
      ],
      "max": [
-      0.379,
-      2.49,
-      0.405
+      0.727,
+      2.55,
+      0.425
      ]
     },
     {
      "nazwa": "RekaL_Geo",
      "kosc": "RekaL",
-     "trojkaty": 44,
-     "wierzcholki": 24,
+     "trojkaty": 416,
+     "wierzcholki": 220,
      "wymiary": [
-      0.354,
-      0.186,
-      0.2
+      0.538,
+      0.587,
+      0.319
      ],
      "min": [
-      0.523,
-      0.897,
-      -0.05
+      0.425,
+      0.764,
+      0.069
      ],
      "max": [
-      0.877,
-      1.083,
-      0.15
+      0.963,
+      1.351,
+      0.388
      ]
     },
     {
      "nazwa": "NogaL_Geo",
      "kosc": "NogaL",
-     "trojkaty": 88,
-     "wierzcholki": 48,
+     "trojkaty": 164,
+     "wierzcholki": 86,
      "wymiary": [
-      0.26,
-      0.46,
-      0.36
+      0.299,
+      0.379,
+      0.368
      ],
      "min": [
-      0.11,
-      0.02,
-      -0.08
+      0.069,
+      0.0,
+      -0.115
      ],
      "max": [
-      0.37,
-      0.48,
-      0.28
+      0.368,
+      0.379,
+      0.253
      ]
     },
     {
      "nazwa": "RekaP_Geo",
      "kosc": "RekaP",
-     "trojkaty": 44,
-     "wierzcholki": 24,
+     "trojkaty": 120,
+     "wierzcholki": 62,
      "wymiary": [
-      0.354,
-      0.186,
-      0.2
+      0.324,
+      0.399,
+      0.23
      ],
      "min": [
-      -0.877,
-      0.897,
-      -0.05
+      -0.828,
+      0.972,
+      -0.069
      ],
      "max": [
-      -0.523,
-      1.083,
-      0.15
+      -0.504,
+      1.371,
+      0.161
      ]
     },
     {
      "nazwa": "NogaP_Geo",
      "kosc": "NogaP",
-     "trojkaty": 88,
-     "wierzcholki": 48,
+     "trojkaty": 164,
+     "wierzcholki": 86,
      "wymiary": [
-      0.26,
-      0.46,
-      0.36
+      0.299,
+      0.379,
+      0.368
      ],
      "min": [
-      -0.37,
-      0.02,
-      -0.08
+      -0.368,
+      0.0,
+      -0.115
      ],
      "max": [
-      -0.11,
-      0.48,
-      0.28
+      -0.069,
+      0.379,
+      0.253
      ]
     }
    ],
-   "trojkaty_razem": 1008,
+   "trojkaty_razem": 7096,
    "tekstury": {
-    "rozmiar_px": 32,
-    "kolory_materialy": 10
+    "rozmiar_px": 64,
+    "kolory_materialy": 19
    },
    "typ": "stwor",
    "skala": 1.0,
    "wymiary_ciala": [
-    1.754,
-    2.47,
-    1.08
+    1.791,
+    2.55,
+    1.076
    ],
    "wymiary_z_akcesoriami": [
-    1.754,
-    2.47,
-    1.08
+    1.791,
+    2.55,
+    1.076
    ],
    "zakres_z_akcesoriami": [
     [
-     -0.877,
-     0.02,
-     -0.525
+     -0.828,
+     0.0,
+     -0.527
     ],
     [
-     0.877,
-     2.49,
-     0.555
+     0.963,
+     2.55,
+     0.549
     ]
    ],
    "kosci": [
@@ -215,11 +215,11 @@
  ],
  "uwagi_podgladu": [],
  "kontrola": [
-  "ananasik.fbx: siatki 8, kości 7, trójkąty 1032, wzrost 2.47 st., akcje brak -> ZGODNE",
-  "ananasik__spoczynek.fbx: siatki 8, kości 7, trójkąty 1032, wzrost 2.47 st., akcje ananasik|Scene 1-61 -> ZGODNE",
-  "ananasik__chod.fbx: siatki 8, kości 7, trójkąty 1032, wzrost 2.47 st., akcje ananasik|Scene 1-21 -> ZGODNE",
-  "ananasik__radosc.fbx: siatki 8, kości 7, trójkąty 1032, wzrost 2.47 st., akcje ananasik|Scene 1-37 -> ZGODNE",
-  "ananasik__wyklucie.fbx: siatki 8, kości 7, trójkąty 1032, wzrost 2.47 st., akcje ananasik|Scene 1-31 -> ZGODNE",
-  "ananasik.glb: siatki 8, kości 7, trójkąty 1032, wzrost 2.47 st., akcje chod 0-20, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE"
+  "ananasik.fbx: siatki 8, kości 7, trójkąty 7120, wzrost 2.55 st., akcje brak -> ZGODNE",
+  "ananasik__spoczynek.fbx: siatki 8, kości 7, trójkąty 7120, wzrost 2.55 st., akcje ananasik|Scene 1-61 -> ZGODNE",
+  "ananasik__chod.fbx: siatki 8, kości 7, trójkąty 7120, wzrost 2.55 st., akcje ananasik|Scene 1-21 -> ZGODNE",
+  "ananasik__radosc.fbx: siatki 8, kości 7, trójkąty 7120, wzrost 2.55 st., akcje ananasik|Scene 1-37 -> ZGODNE",
+  "ananasik__wyklucie.fbx: siatki 8, kości 7, trójkąty 7120, wzrost 2.55 st., akcje ananasik|Scene 1-31 -> ZGODNE",
+  "ananasik.glb: siatki 8, kości 7, trójkąty 7120, wzrost 2.55 st., akcje chod 0-20, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE"
  ]
 }

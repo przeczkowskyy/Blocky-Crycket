@@ -52,6 +52,13 @@ LM = SLP.luau_mini()
 D = DP.dane_z_przypadkami()
 U = DP.ustawienia()
 ZR = os.path.join(PAKIET, "zrodla")
+# Limit części jednego peta (test_2a). Do 29.11.2026: 45. Od 29.11.2026 150 — Karol na sesji głównej (18:59, pytanie 129,
+# wariant a): „niechaj wgra wszystkie te pety, które zrobiłeś i przygotowałeś, bez problemu”; przebudowane pety Pawła
+# mają 54–132 części (jaguarek 132), zapas na pety Lasu i Bagna z tych samych podglądów. Koszt: każdy gracz ma przy
+# sobie jednego peta (widać go do 220 studów), w zagrodzie do 8 — przy 12 graczach to do ok. 2500 ruchomych części
+# u jednego klienta. Tańsza droga, gdyby telefony nie dały rady: jedna siatka z Blendera na kość (8–12 MeshPartów
+# na peta zamiast 50–130 klocków; FBX/GLB robi już przebuduj.py).
+LIMIT_CZESCI_PETA = 150
 
 
 def czytaj(*czesci):
@@ -289,7 +296,7 @@ class TestModeli(unittest.TestCase):
             self.assertEqual(set(R["klipy"]), {"spoczynek", "chod", "radosc", "wyklucie"}, p["id"])
             self.assertTrue(R["klipy"]["spoczynek"]["petla"] and R["klipy"]["chod"]["petla"])
             self.assertFalse(R["klipy"]["wyklucie"]["petla"] or R["klipy"]["radosc"]["petla"])
-            self.assertLessEqual(len(R["czesci"]), 45, "%s: za dużo części dla peta przy graczu" % p["id"])
+            self.assertLessEqual(len(R["czesci"]), LIMIT_CZESCI_PETA, "%s: za dużo części dla peta przy graczu" % p["id"])
             self.assertLessEqual(len(R["kosci"]), 12, p["id"])
             self.assertIsNotNone(R["glowa"], p["id"])
             self.assertTrue(1.4 <= R["wysokosc"] <= 3.4, (p["id"], R["wysokosc"]))
