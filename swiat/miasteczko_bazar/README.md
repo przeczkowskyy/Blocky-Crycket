@@ -15,11 +15,12 @@ przejściem na działkę, zagrodą petów, tablicą z rankingiem i Bramą Leśn�
 | `postacie.py` | sprzedawcy (barman, mistrz gier, mag, zbrojmistrz, trener, opiekunka) i pety (pies, slime, smok) |
 | `wspolne.py` | skorupa sklepu z wnętrzem, lada, półki, markiza, lampa, girlanda, punkty E, rejestr znaczników |
 | `podglad/` | `plan_gora.jpg` (plansza z podpisami, izochronami biegu i skalą) i `u1`–`u5` (całość, uliczka, wnętrze karczmy, plac z portalem i działką, zagroda z tablicą) |
+| `kepki_trawy.py` | zielsko 3D na placu (29.11.2026): kępki trawy, pasy trawy przy podstawach ścian, chwasty, kwiatki, kamyki; wywoływane z `generuj.py` po całej scenie, własne ziarno, bez kolizji |
 | `tekstury.json` | wygląd w kresce sali wyboru rasy (D-147): kolor i grubość kreski, materiały własne (MaterialVariant) i reguły „co na co” |
 | `tekstury.py` | kafelki z arkusza, mapy do barwienia, wgrywanie do Roblox, raport przypisania, pomiar w emulacji telefonu |
 | `ujecia_tekstury.json`, `podglad/tekstury_*` | cztery kadry przed/po (plac, uliczka, karczma z bliska, całość z góry) i wyniki pomiaru `tekstury_pomiar.json` |
 
-**Liczby:** 5861 części (29.11.2026: bruk jedną płytą, zagroda, fontanna i dalekie miasto w tle — 5583 → 5861); wcześniej 5480 (28.11.2026, styl low poly i większy plac — 4202 → 5480; 27.11.2026: duża sala Training Center — 4256 → 4202; 26.11.2026 ok. 22:00, po usunięciu tablicy wyboru mini-gry z Training Center — 4289 → 4256; wcześniej tego wieczoru 4289 po przesunięciu studni i ławek; tuż przed tym generator dawał 4286 — po sprzątaniu mapy; wcześniej 4318 po wydłużeniu sali Training Center, 25.11 po sali i zagrodzie 4312, jeszcze wcześniej 4410; cel ok. 8000, twardy limit 12 000), 84 grupy. Kontener `Workspace/MiasteczkoBazar`.
+**Liczby:** 5997 części (29.11.2026, zielsko na placu: 5706 → 5997, +291; wcześniej 5861 po bruku jedną płytą, zagroda, fontanna i dalekie miasto w tle — 5583 → 5861); wcześniej 5480 (28.11.2026, styl low poly i większy plac — 4202 → 5480; 27.11.2026: duża sala Training Center — 4256 → 4202; 26.11.2026 ok. 22:00, po usunięciu tablicy wyboru mini-gry z Training Center — 4289 → 4256; wcześniej tego wieczoru 4289 po przesunięciu studni i ławek; tuż przed tym generator dawał 4286 — po sprzątaniu mapy; wcześniej 4318 po wydłużeniu sali Training Center, 25.11 po sali i zagrodzie 4312, jeszcze wcześniej 4410; cel ok. 8000, twardy limit 12 000), 84 grupy. Kontener `Workspace/MiasteczkoBazar`.
 **Przejście pieszo do Lasu (29.11.2026, D-170):** wschodnia niewidzialna ściana ma przerwę |z| < 6,5 za Bramą Leśną,
 a od niej do X 1066 biegną dwie krótkie ściany korytarza (`generuj.niewidzialne`, `PRZEJSCIE_POL` = ta sama liczba co
 w `swiat/las_pas/kulisy.py`); dalej korytarz przez ścianę zamykającą Lasu. Opis: `swiat/brama_klodka/README.md`.
@@ -27,6 +28,23 @@ w `swiat/las_pas/kulisy.py`); dalej korytarz przez ścianę zamykającą Lasu. O
 Świat = (994 + x; y; −700 + z), bez obrotu: części stoją w pliku już tam, gdzie mają stanąć (X 882…1066,
 Z −790…−610), więc przy budowie i zrzutach **nie podaje się `--przesun`**. Wschodni brzeg (X 1066) to początek pasa
 Lasu. Bazar stoi na wschodnim końcu płyty Baseplate (PROJEKT.md, wybór 1).
+
+## Zielsko na placu (29.11.2026, propozycja do oceny)
+
+Karol 29.11: „W mieście również dodaj jakieś tekstury do podłogi, na przykład jakieś trawy pomiędzy tym, jakieś pęknięcia,
+żeby to nie wyglądało takie plain, takie repeating”. Pęknięcia i trawa w fugach to tekstura bruku (osobna praca sesji
+głównej: `tekstury.json`, wariant `BrukPlac` — tu nietknięte); ta część to **3D na wysokości oczu**: `kepki_trawy.py`.
+
+| Co | Jak |
+|---|---|
+| gdzie | z gotowej sceny (siatka zajętości 0,25 st z etykietą rodzaju przeszkody) — u podstawy murów i ścian domów, przy schodkach i progach, wokół ławek i latarń (7 z 10 — pozostałe stoją w strefach gry), przy beczkach i skrzyniach, straganach, pniu drzewa, kręgu fontanny od zewnątrz, w narożnikach i wzdłuż krawędzi pola; gęściej w zakamarkach i bliżej startu, na otwartym placu tylko kilka pojedynczych elementów |
+| z czego | pas trawy (kolce co ok. 0,45 st na pasie ciemnej ziemi „kreski” 2E2022), kępa (3–6 wąskich klinów narożnych 0,4–0,95 st w 2–3 odcieniach zieleni, na ciemnej tarczy), kwiatek (łodyżka + główka żółta, biała albo fioletowa), chwast (płaska rozeta z 4 liści), kamyk, opadły liść |
+| zakazy | wnętrza i obrysy budynków, kody (margines 1,3 st od płytek) i start, otwory wejść (cała szerokość + 0,5 st), punkty E (4,2 st), pas 8 × 10 st przed Training Center (test 6a `trening_proba`), przejście do Bramy Leśnej i korytarz do Lasu, wybieg zagrody (2,5 st) |
+| bez kolizji | flaga 3 w `czesci.json` (bez kolizji, bez cienia), dotyk zawsze wyłączony przez budowniczego; CanQuery = false ustawia `lataka_studio.py` (domyślnie dla grupy `Rekwizyty/Zielsko`; po pełnej przebudowie: `lataka_studio.py --tylko-zapytania`) |
+| części | 291 (budżet ok. 300): 142 źdźbła trawy, 16 tarcz i pasów ziemi „kreski”, 34 kwiatki (łodyżka + płatki, 30 z żółtym środkiem), 8 liści chwastów (2 rozety), 22 kamyki, 5 liści; reszta sceny bez zmian (`lataka_studio.py --sucho`: usuwane 0, nowe 291) |
+| kontrola | `sprawdz.py` pkt 8: flagi, brak tekstur, wysokość ≤ 1,4 st nad brukiem, poza polem/wnętrzami/kodami/E/wejściami/pasem TC/korytarzem/zagrodą — liczone niezależnie od generatora |
+
+Zrzuty z wysokości oczu (kamera 5 st nad brukiem, Edit) przed i po: plansza w folderze roboczym sesji (nie w repozytorium).
 
 ## Wygląd po graniu Karola (29.11.2026 — bruk, zagroda, dalekie miasto, fontanna; propozycja do oceny)
 
@@ -81,6 +99,7 @@ python -B swiat/miasteczko_bazar/generuj.py      # → czesci.json, znaczniki.js
 python -B swiat/miasteczko_bazar/sprawdz.py      # kontrola (kod 1 = błąd); --krotko = tylko błędy i ostrzeżenia
 python -B swiat/miasteczko_bazar/podglad.py      # → podglad/*.jpg i ujecia.json; --tylko plan,u2; --wyj <folder>
 python -B swiat/miasteczko_bazar/lataka_studio.py --sucho   # co zmieni łatka w Studio (bez Studio); --sprawdz; bez flag = łatka
+python -B swiat/miasteczko_bazar/lataka_studio.py --tylko-zapytania   # tylko CanQuery = false w zielsku (np. po pełnej przebudowie)
 ```
 
 Wynik kontroli z 17.11.2026: **0 błędów, 2 ostrzeżenia** (ok. 85 drobnych części wtopionych w grunt do 0,4 st, czyli

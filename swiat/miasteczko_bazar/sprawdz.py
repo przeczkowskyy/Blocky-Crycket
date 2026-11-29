@@ -20,7 +20,10 @@ Sprawdza:
  6. jakość: części za małe (< 0,2 ostrzeżenie, < 0,05 błąd) i za duże (> 2048), zakazane materiały, migotanie
     (pokrywające się płaszczyzny różnych kolorów, bez części niewidzialnych), duplikaty, Neon i przezroczystość;
  7. znaczniki: start, portal, działka, zagroda z miejscami petów, tablica, Training Center z wejściem, sklepy, lochy,
-    Brama Leśna i połączenie z Lasem.
+    Brama Leśna i połączenie z Lasem;
+ 8. zielsko na placu (kepki_trawy.py, 29.11.2026): bez kolizji i cienia, bez tekstur, niskie, w budżecie ok. 300 części
+    i poza strefami gry (wnętrza budynków, ścieżki-kody, punkty E, wejścia, pas przed Training Center, korytarz do Lasu,
+    wybieg zagrody).
 """
 import argparse
 import json
@@ -318,7 +321,8 @@ def sprawdz_jakosc(D):
         klucze[k] = 1
     for p in migotanie(D)[:20]:
         uwaga("migotanie (ta sama płaszczyzna, różne kolory): " + p)
-    drobne = [c for c in D["czesci"] if max(c[8], c[9], c[10]) < 0.5 and c[13] < 0.98]
+    zielsko = {i for i, g in enumerate(D["grupy"]) if g.endswith("/Rekwizyty/Zielsko")}      # drobne z założenia (kepki_trawy.py)
+    drobne = [c for c in D["czesci"] if max(c[8], c[9], c[10]) < 0.5 and c[13] < 0.98 and c[1] not in zielsko]
     if drobne:
         uwaga("%d drobiazgów mniejszych niż 0,5 w każdym wymiarze, np. %s" % (len(drobne), sorted({c[14] for c in drobne})[:6]))
     mats = D["materialy"]
@@ -350,6 +354,104 @@ def sprawdz_znaczniki(Z):
             blad("sprzedawca %s bez identyfikatora sklepu" % z["id"])
 
 
+# --------------------------------------------------------------------------- 8. zielsko na placu (kepki_trawy.py)
+def sprawdz_zielsko(D, U, Z):
+    """Kępki trawy, chwasty, kwiatki i kamyki (grupa Rekwizyty/Zielsko, 29.11.2026): bez kolizji i cienia, bez tekstur,
+    w budżecie, niskie, w polu gry i POZA strefami gry: wnętrza i obrysy budynków, ścieżki-kody, punkty E, otwory wejść,
+    pas 8 × 10 st przed Training Center (test 6a trening_proba), przejście do Bramy Leśnej i korytarz do Lasu, wybieg
+    zagrody. Geometria liczona niezależnie od generatora (z czesci.json, uklad.json i znaczników)."""
+    from swiat.miasteczko_bazar import kepki_trawy as KT
+    from swiat.miasteczko_bazar.generuj import Obrys
+    from swiat.miasteczko_bazar.budynki import training_center as TC
+    X0, Z0 = U["swiat"]["X0"], U["swiat"]["Z0"]
+    zg = {i for i, g in enumerate(D["grupy"]) if g.endswith("/" + KT.GRUPA)}
+    wiersze = [(i, c) for i, c in enumerate(D["czesci"]) if c[1] in zg]
+    if not wiersze:
+        uwaga("brak zielska na placu (grupa %s)" % KT.GRUPA)
+        return
+    tk = (D.get("tekstury") or {}).get("czesci") or []
+    if len(wiersze) > KT.TWARDY:
+        blad("zielsko: %d części > %d" % (len(wiersze), KT.TWARDY))
+    g = U["granice"]
+    px0, px1 = g["pole_gry_x"]
+    pz0, pz1 = g["pole_gry_z"]
+    y_bruk = U["poziomy"]["bruk"]
+    # obrysy budynków i domów (jak w generuj.py; fontanna pominięta — tuż przy kręgu zielsko ma rosnąć)
+    obrysy = []
+    for b in U["budynki"]:
+        m = modul(b["modul"])
+        if m.NAZWA == "StudniaPomnik":
+            continue
+        w, d = m.OBRYS
+        obrysy.append(Obrys(m.NAZWA, b["x"], b["z"], b["ry"], w, d, 0.2))
+        r = math.radians(b["ry"])
+        for cx, cz, w2, d2 in getattr(m, "OBRYSY_DODATKOWE", ()):
+            obrysy.append(Obrys(m.NAZWA + "+", b["x"] + cx * math.cos(r) + cz * math.sin(r),
+                                b["z"] - cx * math.sin(r) + cz * math.cos(r), b["ry"], w2, d2, 0.2))
+    for d in U["domy"]:
+        if not d.get("pominiety"):
+            obrysy.append(Obrys(d["id"], d["x"], d["z"], d["ry"], d["szer"], d["gl"], 0.2))
+    zagroda = [o for o in obrysy if o.nazwa.startswith("ZagrodaPetow")]
+    kody = [c for c in D["czesci"] if D["grupy"][c[1]].endswith("/Uliczka/Kody")]
+    bz = [float(b["z"]) for b in U["budynki"] if b.get("modul") == "brama_lesna"][0]
+    # pas przed Training Center (jak test_6a_pas_przed_sala): 8 × 10 st przed środkiem wejścia z placyku
+    tcb = [b for b in U["budynki"] if b["id"] == "training_center"][0]
+    rt = math.radians(tcb["ry"])
+    fx = tcb["x"] + ((TC.WEJSCIE_SALI[0] + TC.WEJSCIE_SALI[1]) / 2.0) * math.cos(rt) + TC.SALA_Z[1] * math.sin(rt)
+    fz = tcb["z"] - ((TC.WEJSCIE_SALI[0] + TC.WEJSCIE_SALI[1]) / 2.0) * math.sin(rt) + TC.SALA_Z[1] * math.cos(rt)
+    nx_, nz_, tx_, tz_ = math.sin(rt), math.cos(rt), math.cos(rt), -math.sin(rt)
+    punkty_e = [(z["id"], z[k][0] - X0, z[k][2] - Z0) for z in Z["wszystkie"] if z["typ"] != "wejscie"
+                for k in ("swiat", "stoisko") if k in z and z[k][1] <= 1.5]
+    wejscia = [z for z in Z["wszystkie"] if z["typ"] == "wejscie"]
+    naruszenia = {}
+
+    def zle(rodzaj, c):
+        naruszenia.setdefault(rodzaj, []).append(c[14])
+    wys_max = 0.0
+    for i, c in wiersze:
+        x, z = c[2] - X0, c[4] - Z0
+        W = siatka.wierzcholki(c)
+        wys_max = max(wys_max, float(W[:, 1].max()) - y_bruk)
+        if not (len(c) > 15 and c[15] & 1 and c[15] & 2):
+            zle("z kolizją albo z cieniem (wymagane: bez kolizji, bez cienia)", c)
+        if tk and tk[i]:
+            zle("z teksturą (nazwa części pasuje do reguły tekstury)", c)
+        if not (px0 + 0.3 <= x <= px1 - 0.3 and pz0 + 0.3 <= z <= pz1 - 0.3):
+            zle("poza polem gry", c)
+        if float(W[:, 1].min()) < y_bruk - 0.12:
+            zle("zagłębiona w bruk", c)
+        if any(o.zawiera(x, z) for o in obrysy):
+            zle("we wnętrzu albo w obrysie budynku", c)
+        for k in kody:
+            dx, dz = x - (k[2] - X0), z - (k[4] - Z0)
+            lx, lz = dx * math.cos(k[6]) - dz * math.sin(k[6]), dx * math.sin(k[6]) + dz * math.cos(k[6])
+            if math.hypot(max(abs(lx) - k[8] / 2.0, 0.0), max(abs(lz) - k[10] / 2.0, 0.0)) < 0.9:
+                zle("na ścieżce-kodzie (bliżej niż 0,9 st od płytki)", c)
+                break
+        if any(math.hypot(x - ex, z - ez) < 4.0 for _, ex, ez in punkty_e):
+            zle("bliżej niż 4 st od punktu E", c)
+        for w in wejscia:
+            kx, kz = w["kier"][0], w["kier"][2]
+            dx, dz = x - (w["swiat"][0] - X0), z - (w["swiat"][2] - Z0)
+            if abs(dx * kx + dz * kz) < 3.0 and abs(-dx * kz + dz * kx) < w["szer"] / 2.0 + 0.4:
+                zle("w otworze wejścia (%s)" % w["budynek"], c)
+                break
+        dx, dz = x - fx, z - fz
+        if -0.5 <= dx * nx_ + dz * nz_ <= 10.5 and abs(dx * tx_ + dz * tz_) <= 5.0:
+            zle("w pasie 8 × 10 st przed Training Center", c)
+        if x >= 48.0 and abs(z - bz) <= 9.0:
+            zle("na przejściu do Bramy Leśnej / w korytarzu do Lasu", c)
+        if any(Obrys(o.nazwa, o.x, o.z, math.degrees(math.atan2(o.s, o.c)), 2 * o.w, 2 * o.d, 2.4).zawiera(x, z) for o in zagroda):
+            zle("przy wybiegu zagrody (bliżej niż 2,4 st od obrysu)", c)
+    for rodzaj, lista in naruszenia.items():
+        blad("zielsko %s: %d części, np. %s" % (rodzaj, len(lista), sorted(set(lista))[:4]))
+    if wys_max > 1.4:
+        blad("zielsko za wysokie: %s st nad brukiem (maks. 1,4)" % l1(wys_max))
+    info.append("zielsko na placu: %d części (limit %d), najwyższa %s st nad brukiem, bez kolizji, cienia i tekstur, poza strefami "
+                "gry (wnętrza budynków, kody, punkty E, wejścia, pas przed Training Center, korytarz do Lasu, wybieg zagrody): %s" % (
+                    len(wiersze), KT.TWARDY, l1(wys_max), "tak" if not naruszenia else "NIE"))
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         try:
@@ -367,6 +469,7 @@ def main():
     sprawdz_sprzedawcow(D, Z)
     sprawdz_jakosc(D)
     sprawdz_znaczniki(Z)
+    sprawdz_zielsko(D, U, Z)
     if not a.krotko:
         print("CZASY BIEGU ZE STARTU (16 st/s, najkrótsza droga z omijaniem przeszkód, postać Ø %s):" % l1(2 * siatka.PROMIEN))
         for i, t, d, s_, lim, stan in sorted(wiersze, key=lambda w: w[3]):
