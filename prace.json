@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T19:38:20+01:00",
+ "aktualizacja": "2026-11-29T19:38:52+01:00",
  "prace": [
   {
    "id": "bramy-2911",
@@ -66,19 +66,6 @@
     "swiat/pety_proba",
     "swiat/postacie/przebudowa_dane/*",
     "src/client/JajkoKoroweClient*"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "przebudowa-ananasik",
-   "tytul": "Przebudowa modelu ananasik",
-   "stan": "w_toku",
-   "start": "2026-11-29T19:37:52+01:00",
-   "koniec_szacowany": "2026-11-29T19:57:52+01:00",
-   "aktualizacja": "2026-11-29T19:37:52+01:00",
-   "obszary": [
-    "model:ananasik"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
