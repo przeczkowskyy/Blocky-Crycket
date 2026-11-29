@@ -2,31 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T12:37:14+01:00",
+ "aktualizacja": "2026-11-29T12:42:53+01:00",
  "prace": [
-  {
-   "id": "las-pieszo-2911",
-   "tytul": "Przejscie pieszo z miasteczka do Lasu za Brama Lesna",
-   "stan": "w_toku",
-   "etap": "Czekam na wolne Studio: cudzy Play od ok. 11:50, postac stoi bezczynnie",
-   "start": "2026-11-29T11:14:29+01:00",
-   "koniec_szacowany": "2026-11-29T14:45:00+01:00",
-   "aktualizacja": "2026-11-29T12:30:50+01:00",
-   "obszary": [
-    "swiat/miasteczko_bazar/**",
-    "swiat/miasteczko_bazar_gra/**",
-    "swiat/las_pas/**",
-    "swiat/las_pas_gra/**",
-    "swiat/brama_klodka/**",
-    "studio:MiasteczkoBazar",
-    "studio:MiasteczkoBazarGra",
-    "studio:LasPas",
-    "studio:LasPasGra",
-    "studio:BramaKlodka"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "walka-skin-2911",
    "tytul": "Walka: bohater gracza w walce wyglada jak postac gracza (rasa, stroj)",
