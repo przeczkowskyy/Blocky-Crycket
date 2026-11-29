@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "przeczkowskyy",
  "nazwa": "przeczkowskyy",
- "aktualizacja": "2026-11-29T16:26:07+01:00",
+ "aktualizacja": "2026-11-29T16:31:53+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -16,6 +16,26 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "pety-dzungli-do-gry",
+   "tytul": "Pety Dzungli: poprawki, wgranie do gry, dzwieki i komiksowy pokaz wyklucia",
+   "stan": "w_toku",
+   "start": "2026-11-29T16:31:53+01:00",
+   "koniec_szacowany": "2026-11-29T19:31:53+01:00",
+   "aktualizacja": "2026-11-29T16:31:53+01:00",
+   "obszary": [
+    "model:ananasik",
+    "model:leniwczyk",
+    "model:tukanik",
+    "model:posazek",
+    "model:jaguarek",
+    "studio:PetyDzungliPodglad",
+    "studio:PetyProba",
+    "src/client/JajkoKoroweClient.client.luau"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
