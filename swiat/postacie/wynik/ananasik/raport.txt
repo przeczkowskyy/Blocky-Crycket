@@ -2,7 +2,7 @@ RAPORT — ananasik
 ANANASIK — pet pospolity z jajka Dżungli (próba swiat/pety_proba, 18.11.2026; status: propozycja, własny projekt).
 
 Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
-Źródło: swiat/postacie/ananasik.py · wygenerowano 18.11.2026 poleceniem:
+Źródło: swiat/postacie/ananasik.py · wygenerowano 29.11.2026 poleceniem:
   python -B swiat/postacie/przebuduj.py ananasik
 Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
 
@@ -16,19 +16,19 @@ ZNANE SŁABOŚCI
 - Łuski to płaskie romby na powierzchni kuli — z bliska widać, że leżą na owocu, nie są w nim wycięte.
 
 MODEL ananasik „Ananasik” (stwor)
-  wymiary ciała: 1,75 × 2,47 × 1,08; z akcesoriami: 1,75 × 2,47 × 1,08
-  trójkąty: 1008 (siatek: 6)
+  wymiary ciała: 1,79 × 2,55 × 1,08; z akcesoriami: 1,79 × 2,55 × 1,08
+  trójkąty: 7096 (siatek: 6)
   kości (7): Root, Tulow, Korona, RekaL, NogaL, RekaP, NogaP
   klipy: spoczynek 60 kl. 2,00 s pętla, chod 20 kl. 0,67 s pętla, radosc 36 kl. 1,20 s jednorazowy, wyklucie 30 kl. 1,00 s jednorazowy
   punkty zaczepienia: RootAttachment, GlowaAttachment
 
 KONTROLA EKSPORTÓW
-- ananasik.fbx: siatki 8, kości 7, trójkąty 1032, wzrost 2.47 st., akcje brak -> ZGODNE
-- ananasik__spoczynek.fbx: siatki 8, kości 7, trójkąty 1032, wzrost 2.47 st., akcje ananasik|Scene 1-61 -> ZGODNE
-- ananasik__chod.fbx: siatki 8, kości 7, trójkąty 1032, wzrost 2.47 st., akcje ananasik|Scene 1-21 -> ZGODNE
-- ananasik__radosc.fbx: siatki 8, kości 7, trójkąty 1032, wzrost 2.47 st., akcje ananasik|Scene 1-37 -> ZGODNE
-- ananasik__wyklucie.fbx: siatki 8, kości 7, trójkąty 1032, wzrost 2.47 st., akcje ananasik|Scene 1-31 -> ZGODNE
-- ananasik.glb: siatki 8, kości 7, trójkąty 1032, wzrost 2.47 st., akcje chod 0-20, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE
+- ananasik.fbx: siatki 8, kości 7, trójkąty 7120, wzrost 2.55 st., akcje brak -> ZGODNE
+- ananasik__spoczynek.fbx: siatki 8, kości 7, trójkąty 7120, wzrost 2.55 st., akcje ananasik|Scene 1-61 -> ZGODNE
+- ananasik__chod.fbx: siatki 8, kości 7, trójkąty 7120, wzrost 2.55 st., akcje ananasik|Scene 1-21 -> ZGODNE
+- ananasik__radosc.fbx: siatki 8, kości 7, trójkąty 7120, wzrost 2.55 st., akcje ananasik|Scene 1-37 -> ZGODNE
+- ananasik__wyklucie.fbx: siatki 8, kości 7, trójkąty 7120, wzrost 2.55 st., akcje ananasik|Scene 1-31 -> ZGODNE
+- ananasik.glb: siatki 8, kości 7, trójkąty 7120, wzrost 2.55 st., akcje chod 0-20, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE
 
 PLIKI
 - ananasik.blend
