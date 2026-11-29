@@ -194,7 +194,9 @@ TYLKO_LOKALNE_SEKCJE = {"agent": ("zdalnie", "sciezka", "dozwolone_narzedzia"), 
                         "analityka": ("klucz_open_cloud", "adres_open_cloud"), "sesje": ("turn", "zostaw_dzwiek"),
                         # samo uruchamianie zadań przypisanych do agenta tej osoby (bc/zadania_agenta.py) wydaje JEJ
                         # tokeny — włącza je tylko ona na swoim komputerze, nie wspólny plik z repozytorium
-                        "zadania_agenta": ("auto",)}
+                        "zadania_agenta": ("auto",),
+                        # polecenia z Telegrama dla agenta tej osoby (/promot, bc/promoty.py) — też jej tokeny
+                        "telegram_agent": ("wlaczony", "od_innych")}
 
 
 def _bezpieczna_wspolna(cfg):
