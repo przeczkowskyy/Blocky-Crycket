@@ -9,7 +9,7 @@ Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, 
 PODSUMOWANIE
 - modele z kośćmi: jaguarek
 - przedmioty (akcesoria): 0
-- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 6 plików, zgodnych 6
+- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 7 plików, zgodnych 7
 - ostrzeżenia z raportu: 0; uwagi podglądu: 0
 
 ZNANE SŁABOŚCI
@@ -19,7 +19,7 @@ MODEL jaguarek „Jaguarek” (stwor)
   wymiary ciała: 1,32 × 2,25 × 2,13; z akcesoriami: 1,32 × 2,25 × 2,13
   trójkąty: 14016 (siatek: 8)
   kości (9): Root, Tulow, Glowa, LapaPrzodL, LapaTylL, LapaPrzodP, LapaTylP, Ogon, OgonKoniec
-  klipy: spoczynek 60 kl. 2,00 s pętla, chod 22 kl. 0,73 s pętla, radosc 36 kl. 1,20 s jednorazowy, wyklucie 30 kl. 1,00 s jednorazowy
+  klipy: spoczynek 60 kl. 2,00 s pętla, chod 22 kl. 0,73 s pętla, radosc 36 kl. 1,20 s jednorazowy, wyklucie 30 kl. 1,00 s jednorazowy, popis 54 kl. 1,80 s jednorazowy
   punkty zaczepienia: RootAttachment, GlowaAttachment
 
 KONTROLA EKSPORTÓW
@@ -28,13 +28,15 @@ KONTROLA EKSPORTÓW
 - jaguarek__chod.fbx: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje jaguarek|Scene 1-23 -> ZGODNE
 - jaguarek__radosc.fbx: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje jaguarek|Scene 1-37 -> ZGODNE
 - jaguarek__wyklucie.fbx: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje jaguarek|Scene 1-31 -> ZGODNE
-- jaguarek.glb: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje chod 0-22, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE
+- jaguarek__popis.fbx: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje jaguarek|Scene 1-55 -> ZGODNE
+- jaguarek.glb: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje chod 0-22, popis 0-54, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE
 
 PLIKI
 - jaguarek.blend
 - jaguarek.fbx
 - jaguarek.glb
 - jaguarek__chod.fbx
+- jaguarek__popis.fbx
 - jaguarek__radosc.fbx
 - jaguarek__spoczynek.fbx
 - jaguarek__wyklucie.fbx
@@ -42,5 +44,8 @@ PLIKI
 - jaguarek_ikona.png
 - jaguarek_plansza.jpg
 - jaguarek_tekstury/
+- jaguarek_popis.mp4
+- jaguarek_popis_klatki.jpg
+- jaguarek_popis_z_filmu.jpg
 - raport.json
 - raport.txt

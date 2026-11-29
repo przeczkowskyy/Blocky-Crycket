@@ -208,6 +208,26 @@
     "promien_widocznosci": 220,
     "odstep_czekaj_s": 0.4
   },
+  "efekty_rzadkosci": {
+    "_opis": "29.11.2026 (zadanie Pawła dla agenta Karola: animacje rzadkich petów — klipy w modelach i efekty rzadkości przy pecie w grze; „legendarne lepsze, epickie mniejsze, pozostałe tylko niezbędne animacje ruchu”; PROPOZYCJA, liczby robocze). Efekt przy pecie idącym za graczem i w zagrodzie, tylko obraz u każdego gracza (KlientPetow, części lokalne, bez kolizji). Wzór: RuchPetow (tools/studio/pety_dzungli_podglad.luau) i RuchPeta (tools/studio/pet_lasu_podglad.luau). Rozmiary w ułamkach wysokości peta. krag: średnica świecącego kręgu pod łapami; orbity: ile świecących kulek krąży (promień, wysokość, obroty na sekundę, rozmiar); iskry: iskry w górę na sekundę (0 = bez); fala: średnica fali światła w chwili „uderzenia” popisu; swiatlo: [zasięg w studach, moc] lampki w kręgu; popis_co_s: co ile sekund pet w spoczynku gra klip „popis” (w marszu nie); pety.<id>.uderzenie: ułamek klipu popisu, w którym idzie fala i dymek; dymek / dymek2: napisy w komiksowym dymku (grafika Pawła DymekKomiks). zasieg: dalej od kamery efekt się chowa (koszt na telefonie).",
+    "zasieg": 110,
+    "dymek_obraz": "rbxassetid://105383434661458",
+    "epicki": {"krag": 1.45, "krag_przezr": 0.82, "orbity": 2, "orbita_promien": 0.75, "orbita_wys": 0.62, "orbita_v": 0.3,
+               "orbita_rozmiar": 0.085, "orbita_pochylenie": 0, "slad": false, "iskry": 0, "fala": 2.2, "swiatlo": [6, 0.45],
+               "popis_co_s": [10, 15]},
+    "legendarny": {"krag": 1.85, "krag_przezr": 0.72, "orbity": 3, "orbita_promien": 0.95, "orbita_wys": 0.72, "orbita_v": 0.36,
+                   "orbita_rozmiar": 0.1, "orbita_pochylenie": 28, "slad": true, "iskry": 9, "fala": 3.3, "swiatlo": [8, 0.75],
+                   "popis_co_s": [7, 11]},
+    "pety": {
+      "swietlikowka": {"kolor": "D6FF6E", "uderzenie": 0.43},
+      "ognik": {"kolor": "7EECAA", "uderzenie": 0.38},
+      "posazek": {"kolor": "40E0D6", "uderzenie": 0.62},
+      "jelonek_gaju": {"kolor": "FFE282", "uderzenie": 0.33},
+      "perlowa_wydra": {"kolor": "FFC8DC", "uderzenie": 0.33},
+      "jaguarek": {"kolor": "6EECD6", "uderzenie": 0.48, "dymek": "ROAR!", "dymek_kolor": "E8452C", "dymek2": "mew",
+                   "dymek2_kolor": "2F9BE8"}
+    }
+  },
   "limity": {
     "odstep_zdarzen_s": 0.25,
     "dlugosc_id": 24

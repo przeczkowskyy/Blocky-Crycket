@@ -293,9 +293,15 @@ class TestModeli(unittest.TestCase):
     def test_2a_klipy_i_czesci(self):
         for p in U["pety"]:
             R = self.rigi[p["id"]]
-            self.assertEqual(set(R["klipy"]), {"spoczynek", "chod", "radosc", "wyklucie"}, p["id"])
+            # 29.11.2026 (Paweł: animacje rzadkich petów): epickie i legendarne mają też „popis” (bez pętli) — gra
+            # puszcza go co kilka sekund w spoczynku razem z efektem rzadkości (efekty_rzadkosci w ustawieniach)
+            rzadki = p["rzadkosc"] in ("epicki", "legendarny")
+            self.assertEqual(set(R["klipy"]), {"spoczynek", "chod", "radosc", "wyklucie"} | ({"popis"} if rzadki else set()),
+                             p["id"])
             self.assertTrue(R["klipy"]["spoczynek"]["petla"] and R["klipy"]["chod"]["petla"])
             self.assertFalse(R["klipy"]["wyklucie"]["petla"] or R["klipy"]["radosc"]["petla"])
+            if rzadki:
+                self.assertFalse(R["klipy"]["popis"]["petla"], p["id"])
             self.assertLessEqual(len(R["czesci"]), LIMIT_CZESCI_PETA, "%s: za dużo części dla peta przy graczu" % p["id"])
             self.assertLessEqual(len(R["kosci"]), 12, p["id"])
             self.assertIsNotNone(R["glowa"], p["id"])

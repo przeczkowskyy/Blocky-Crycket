@@ -13,6 +13,7 @@ Klipy: spoczynek, chod (drobne kroczki z kołysaniem kolby), radosc, wyklucie.
 import math
 
 from swiat.postacie.biblioteka.postac import Postac
+from swiat.postacie import przebudowa_pawla
 from swiat.postacie.pety_lesne import klip_radosc, klip_wyklucie, oczy
 
 ID = "palkus"
@@ -28,6 +29,15 @@ KOLBA = (0.76, 1.3)   # średnica, wysokość
 
 
 def zbuduj():
+    """Od 29.11.2026 (Karol: „niechaj wgra wszystkie te pety…”): bryły z podglądu Pawła według arkuszy assets/refs/pety_bagno/ (tools/studio/pety_bagna_podglad.luau) —
+    przebudowa_pawla.py, przebudowa_dane/palkus.json (tools/pety_przebudowa_eksport.py); kości i klipy jak dotąd.
+    Bez pliku danych — dotychczasowe klocki (zbuduj_klocki)."""
+    if przebudowa_pawla.jest(ID):
+        return przebudowa_pawla.zbuduj(ID, "Pałkuś", _klipy, PALETA)
+    return zbuduj_klocki()
+
+
+def zbuduj_klocki():
     p = Postac(ID, "Pałkuś", typ="stwor", skala=1.0, faza=0.07, paleta=PALETA)
     d, h = KOLBA
     p.kosc("Tulow", "Root", staw=(0, Y_TULOWIA, 0), czesc=(0.3, Y_KOLBY - Y_TULOWIA, 0.3),
