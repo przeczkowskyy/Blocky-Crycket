@@ -18,10 +18,13 @@ tags: [produkcja, zadania]
   - [x] 2026-11-29: Okno „TWOJE PETY (PRÓBA)” i tablica w zagrodzie schowane przełącznikami w `swiat/pety_proba/ustawienia.json` (`pokaz_okno`, `pokaz_tablice`); zagroda dalej płaci, jajka działają, E opiekunki otwiera okno PETS Pawła; ulepszenia miejsc zagrody straciły przycisk — pytanie 127
 
 
-  - [x] 2026-11-29: Otoczenie — miasteczko (przedmieścia, dzielnice, zamek, góry) i krainy (Las, Bagno, Dżungla: dalszy las, mokradła, dżungla z ruinami, wzgórza po horyzont, po ok. 600–700 części w osobnych kontenerach `*PasTlo`); boki Lasu dopełniane po odsunięciu tła miasteczka — w toku
+  - [x] 2026-11-29: Otoczenie — miasteczko (przedmieścia, dzielnice, zamek, góry na północ, zachód i południe) i krainy (Las, Bagno, Dżungla: dalszy las, mokradła, dżungla z ruinami, wzgórza po horyzont, osobne kontenery `*PasTlo`); tło miasta odcięte od boków Lasu, Las ma pełne boki
 
 
+
+  - [ ] Plac: kępki trawy i kwiatki 3D przy ścianach, ławkach i fontannie — w toku 29.11; bruk v2 (pęknięcia, trawa w fugach, kilka odcieni kamieni, rysowany skryptem) czeka na zgodę Karola na wgranie
   - [ ] Teleport do punktów w krainie (propozycja D-175)
+
   - [x] 2026-11-29: Fontanna — fontanna życzeń zamiast studni (niecka z wodą, złote rybki-monety, strumienie, złota ryba na szczycie), front wolny pod podpowiedź E; funkcja w propozycji D-174
 
 - [ ] Balans 29.11, wdrożenie po wyborze Karola (pytanie 125): liczby broni puli i zestawów, Strażnicy, „litość” Strażnika, mieszane zagrody; wcześniej modele 3D części zestawów, miecze Wojownika puli, kowal: przedmiot dla każdej klasy · agent: Karol · #wysoki #gra/bc
