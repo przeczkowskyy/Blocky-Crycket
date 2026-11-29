@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Pawła (Acorny v2 według wytycznych „chunky toy” — obok starego)
+- **Pytanie Pawła** (z wklejonymi wytycznymi stylu: masywne bryły, głowa 45–55% wysokości, jeden akcent, czyste kolory, porządna hierarchia): „jak byś przebudował go, nie usuwając tego starego?”.
+- **Krótki audyt:** pety jajka Lasu w grze nie powstają w Luau, tylko w modułach Pythona Karola (`swiat/postacie/zoledziak.py` i cztery kolejne, wspólne `pety_lesne.py`) i idą przez Blendera ze szkieletem `Root > Tulow > {Czapka > Ogonek, RekaL, RekaP, NogaL, NogaP}` i klipami spoczynek, chod, radosc, wyklucie. Żołędziak z gry jest smukły (ciało 1,0 × 1,42), ma ręce-patyczki z rozgałęzionymi palcami, cienkie pasy czapki i żyłkę liścia, i nie ma żadnego akcentu.
+- **Acorny v2:** `tools/studio/pet_acorny_v2.luau` → `Workspace/PetAcornyV2Podglad` (1040; 0; −438), obok poprzedniego podglądu; 44 części. Głowa 50% wysokości, krótki tułów i nogi, ręce jak grube rękawiczki, trzy grube pasy czapki zamiast wielu cienkich, jeden gruby liść, peleryna z jednego liścia; akcent: za duży drewniany miecz trzymany jak broń u kotów. Najcieńsza bryła poza twarzą 0,5 studa; jeden materiał, bez Neonu. Proporcje i paleta jako stałe na górze pliku, `--!strict`.
+- **Pod rig:** `HumanoidRootPart` jako `PrimaryPart`, grupy Head, Body, LeftArm, RightArm, LeftLeg, RightLeg, Accessories z atrybutem `Kosc` (nazwy kości z modelu w grze), części spięte `WeldConstraint`. Szkieletu i klipów brak — to wzór do przeniesienia.
+- **Nic nie usunięte:** stary podgląd i model z gry bez zmian.
+
 ## 2026-11-29 · Claude Code u Pawła (Glow Owl — podgląd przebudowy peta Lasu)
 - **Polecenie Pawła:** „przebuduj dla mnie 1 peta z jajka lasu… podgląd, jak by mógł zostać przebudowany, żeby nie wyglądał tak zwyczajnie”.
 - **Wybrany pet:** Glow Owl (świetlikówka, epicki) — ten, którego Paweł nosi w grze. Zostają kolory i znaki z arkusza `assets/refs/pety_las/swietlikowka_obroty.jpg` (fiolet, kremowa twarz, pomarańczowe oczy, uszy-pędzelki, lampion, świetliki). Dochodzi: skrzydła rozłożone jak peleryna ze świecącymi końcami lotek, za duży gwiaździsty kapelusz nocnego stróża zsunięty na jedno oko z lampionem na czubku, jedno oko wielkie i świecące, drugie przymknięte, krzaczaste brwi, złoty półksiężyc na piersi.
