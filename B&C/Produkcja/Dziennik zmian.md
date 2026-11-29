@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Pawła (Grove Fawn: gniazdo między rogami, lepsze efekty i animacje)
+- **Polecenie Pawła:** „daj gniazdo jelonka między jego rogami na głowie, ulepsz te efekty, może zrób animacje, pokaż mi je; lisek i ślimak są git”. Ślimak i lisek bez zmian.
+- **Gniazdo:** przeniesione z boku poroża na czubek głowy, między rogi (rogi rozstawione szerzej); w gnieździe gałązki dookoła i pisklę w koronce ze skrzydełkami.
+- **Efekty:** osiem złotych run krążących po obwodzie kręgu, fala światła rozchodząca się po ziemi, wir liści i płatków wznoszący się spiralą, dwa motyle wokół poroża, duszki na pochylonych orbitach, okrągłe snopy światła.
+- **Animacje (tylko w Play, skrypt `RuchPeta` w kontenerze):** głowa się przechyla, uszy strzygą, oczy mrugają, ogonek merda, pisklę podskakuje i macha skrzydełkami; co 5 s jelonek uderza uniesionym kopytkiem — krąg rozbłyska, po ziemi idzie fala, kwiaty na chwilę rosną, runy podskakują. Części do ruchu mają atrybuty `Anim`, `Nr`, `Glowa`.
+- **Gdzie:** `tools/studio/pet_lasu_podglad.luau` → `Workspace/PetLasuPodglad`, 438 części. Nadal model poglądowy bez szkieletu — ruch jest liczony skryptem, nie klipami; pety w grze bez zmian.
+- **Sprawdzone:** w Play części zmieniają położenie (pisklę, duszek, runa, motyl), brak błędów skryptu w konsoli, zrzuty z bliska. Jelonek nadal wychodzi dość blady od poświaty kręgu i snopów.
+
 ## 2026-11-29 · Claude Code u Pawła (komplet pięciu petów jajka Lasu — podgląd przebudowy)
 - **Polecenie Pawła:** „mieczyk możemy zapożyczyć z v2, tylko żeby był mniejszy… zostawiamy wersję 1, przebudowując w ten sposób resztę petów jajka lasu”.
 - **Acorny (wersja 1):** dostał gruby, zabawkowy mieczyk z wariantu v2, krótszy (ok. 3,5 studa w skali podglądu), trzymany jak dotąd — do przodu i lekko w dół. Kontener wariantu v2 usunięty ze Studio; `tools/studio/pet_acorny_v2.luau` zostaje w repo.
