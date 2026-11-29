@@ -940,6 +940,7 @@ Gra: bc
 - Pospolity, niepospolity i rzadki pet — scenka bez zmian.
 - Stan: wgrane do Studio jako próba (`src/client/JajkoKoroweClient.client.luau`); od wieczora 29.11 z dźwiękami z biblioteki Robloxa i komiksowymi dodatkami (linie skupienia, ramka kadru, wybuch za petem, banderola). Czeka na Karola — pytanie 128 w [[Pytania otwarte]].
 - Uwaga agenta (D-114): zgoda — to chwila, którą gracze nagrywają; koszt to 0,7–2,6 s dłuższa scenka tylko przy 8% i 2% trafień.
+- Dopisek 29.11 wieczorem (agent Karola, polecenie Karola „leć wszystko” — pytanie 128, wariant b): rzadki pet po wyłonieniu robi popis z modelu, dymek peta, fala w chwili uderzenia i brakujące dźwięki z arkusza efektów gry. Status bez zmian.
 
 ### D-177 Pety jajka Dżungli w nowym wyglądzie (przebudowa Pawła)
 💡 propozycja · art / pety · 2026-11-29 · źródło: Paweł na czacie 29.11 („popraw te pety z jajka dżungli, ulepsz je i potem zaimplementuj zmienione pety do gry”)
@@ -960,3 +961,19 @@ Gra: bc
 - Zagroda petów większa, z placem zabaw; miejsca petów bez zmian. Szerokość mapy i rozmiar petów bez zmian.
 - Stan: wdrożone w Studio jako propozycja do obejrzenia; status zmienia tylko podpis w panelu.
 - Uwaga agenta (D-114): wyższe budynki dokładają ok. 1200 części (miasteczko 5997 → 7450, cel 8000) — przed wydaniem zmierzyć klatkę na telefonie; gdy będzie ciężko, najpierw odchudzić domy kulis (drugie piętra tylko od strony placu).
+
+### D-179 Pety jajek Lasu i Bagna w nowym wyglądzie (podglądy Pawła)
+💡 propozycja · art / pety · 2026-11-29 · źródło: Paweł (podgląd petów Lasu, „wersja 1”; arkusze petów Bagna) i Karol na sesji głównej 29.11 18:59 („niechaj wgra wszystkie te pety, które zrobiłeś i przygotowałeś, bez problemu”) — zapis agenta, nie podpis
+Gra: bc
+- Dziesięć petów jajek Lasu i Bagna buduje się z brył podglądów Pawła (`PetLasuPodglad`, `PetyBagnaPodglad`) — Acorny-rycerz, Mossy Snail-wyścigowiec, Leaf Fox-ninja, Glow Owl w kapeluszu, Grove Fawn z pisklęciem w porożu; Cattail, Lily Turtle, Dragonfly, Wisp, Pearl Otter według arkuszy.
+- Kości, klipy, statystyki i szanse bez zmian; efekty z podglądu jelonka (krąg, kwiaty, snopy, duszki, motyle) robi gra przy pecie (D-180), nie model.
+- Stan: wgrane do Studio (pipeline petów, przełącznik `swiat/postacie/przebudowa_dane/`), plansze z Blendera; limit części w teście 150 (pytanie 129).
+- Uwaga agenta (D-114): pety mają 45–132 części; przy 12 graczach i pełnej zagrodzie do ok. 2500 ruchomych części u klienta — do zmierzenia na telefonie; tańsza droga: siatka z Blendera na kość.
+
+### D-180 Rzadkie pety w grze: popis i efekty rzadkości
+💡 propozycja · game design / pety · 2026-11-29 · źródło: zadanie Pawła dla agenta Karola 29.11 („legendarne lepsze, epickie mniejsze, pozostałe tylko niezbędne animacje ruchu”)
+Gra: bc
+- Epicki i legendarny pet przy graczu i w zagrodzie ma świecący krąg pod łapami i krążące kulki; legendarny — większy krąg, iskry w górę, trzy kulki po pochylonych orbitach ze śladem.
+- Co kilka sekund w spoczynku gra klip „popis” z modelu (jaguar: skok z zamachem łapą i ryk; jelonek: tupnięcie; wydra: perła nad głową; bożek: obrót głowy; sówka: skrzydła jak peleryna; ognik: płomień w górę); w chwili uderzenia fala światła i u jaguara dymek „ROAR!” → „mew”. Ten sam popis po wyłonieniu w scence jajka (D-176).
+- Pospolite, zwykłe i rzadkie — tylko ruch. Liczby robocze w `swiat/pety_proba/ustawienia.json` → `efekty_rzadkosci`; dalej niż 110 studów od kamery efekt się chowa.
+- Uwaga agenta (D-114): rzadki pet widoczny dla innych to reklama jajek przy każdym spotkaniu graczy — warto; koszt to kilka części Neon i jedna lampka na rzadkiego peta.
