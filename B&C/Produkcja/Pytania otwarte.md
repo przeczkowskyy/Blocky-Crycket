@@ -1310,3 +1310,27 @@ Gra: bc
 
 Szczegóły: sklep wrócił łatką `swiat/miasteczko_bazar/lataka_studio.py` (wersja miejsca 663), wpis w [[Dziennik zmian]] 29.11. Zdanie agenta (D-114): (a) — tania i odwracalna ochrona mapy, którą generuje kod.
 **Odpowiedź:**
+
+## 131. Bramy krain: klucz po walce czy w ekranie walki?
+- Dziś (propozycja, pakiet `swiat/bramy_krain`): po wygranej ze strażnikiem, gdy kamera wraca za gracza, w miejscu strażnika błyska i klucz leci do łap kota.
+- Do wyboru: (a) zostaje tak; (b) klucz wypada ze strażnika już na ekranie walki (plik ekranu walki Pawła); (c) klucz tylko jako nagroda w oknie po walce.
+Gra: bc
+
+Szczegóły: Paweł 29.11: „każdy boss wyrzuca klucz do następnej bramy”. Scenka pod bramą (kot wbija klucz, kłódka pęka z akcentem krainy, łańcuch spada, wrota się otwierają) gra w każdym wariancie. Opis: `swiat/bramy_krain/README.md`.
+**Odpowiedź:**
+
+## 132. Arkusz kluczy Pustyni i dalszych krain?
+- Arkusze są dla Lasu, Bagna i Dżungli (`assets/refs/klucze/`); brama do Pustyni ma dziś złoty klucz z klocków i kłódkę z mapy.
+- Do wyboru: (a) Paweł generuje arkusz Pustyni (klucz, kłódka, ogniwo) jak trzy poprzednie; (b) agent projektuje Pustynię sam w Blenderze bez arkusza; (c) czekamy, aż powstanie mapa Pustyni.
+Gra: bc
+
+Szczegóły: model buduje się jednym modułem `swiat/postacie/klucze_bram.py` i wchodzi do gry tą samą drogą co pozostałe (`klucze_bram_roblox.py`).
+**Odpowiedź:**
+
+## 133. Bramy krain: nakładka czy na stałe w pakietach krain?
+- Scenka bram krain to dziś nakładka (`Workspace/BramyKrain`): pakiety krain chowają wrota jak dotąd, a nakładka rysuje lokalne kopie i je otwiera.
+- Do wyboru: (a) zostaje nakładka (łatwo zdjąć); (b) przenieść scenkę do pakietów krain (`*_pas_gra`) i zastąpić znikanie wrót na stałe.
+Gra: bc
+
+Szczegóły: (b) to jedna zmiana w `KlientPasa` (las, Bagno i Dżungla mają ten sam kod) i przebudowa trzech kontenerów; zdanie agenta (D-114): najpierw obejrzeć scenkę w grze, potem (b).
+**Odpowiedź:**

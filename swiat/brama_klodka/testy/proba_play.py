@@ -261,6 +261,8 @@ def main():
             if bez_zrzutow:
                 return
             luau(KOD["ukryj_gui"], "Client")
+            # od 29.11 przy bramie stoi król — tu scenka króla nie ma ruszać sama (próbuje jej testy/proba_krola.py)
+            luau('local K = workspace:FindFirstChild("BramaKlodka") if K then K:SetAttribute("KrolBezScenki", true) end return "ok"', "Client")
             subprocess.run([sys.executable, "-B", os.path.join(REPO, "tools", "studio_okno.py"), "--na-wierzch"], capture_output=True)
             time.sleep(0.5)
             nie_usypiaj()
@@ -333,6 +335,9 @@ def main():
         zapisz("wybor_postaci", wk)
         time.sleep(2.5)
         log("wybór postaci: ", wk)
+        # od 29.11 klucz daje król (scenka — testy/proba_krola.py); tu klucz haczykiem serwera
+        luau('local K = workspace:FindFirstChild("BramaKlodka") local g = game:GetService("Players"):GetPlayers()[1] '
+             'K.Sygnaly.SterowanieSerwera:Invoke("dajKlucz", g) return "ok"', "Server")
         czekaj_na(lambda: js(KOD["serwer"]).get("klucz") is True, 40, 0.5)
         czekaj_na(lambda: js(KOD["klient"], "Client").get("st", {}).get("prompt"), 15, 0.5)
         sv, kl = js(KOD["serwer"]), js(KOD["klient"], "Client")

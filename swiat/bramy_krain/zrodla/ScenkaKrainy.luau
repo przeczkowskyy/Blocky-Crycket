@@ -342,6 +342,7 @@ function SK.wyrzutKlucza(b, Dk, o, kontener)
 	local SC = Dk.scena
 	kontener:SetAttribute("BramaKrainyEtap", b.cfg.id .. ":klucz")
 	sterowanie(false)
+	local gui = Kot.schowajGui()
 	local k = kamera()
 	local ruch = Kot.ruch(kontener)
 	local klucz = S.klucz(Dk, o.folder)
@@ -355,7 +356,7 @@ function SK.wyrzutKlucza(b, Dk, o, kontener)
 		skad = Vector3.new(skad.X, P.Y - 1.5, skad.Z)
 		local doKlucza = poziomo(skad - P)
 		hrp.CFrame = CFrame.lookAt(P, P + doKlucza)
-		k.ujecie(CFrame.lookAt(P - doKlucza * 7 + doKlucza:Cross(UP) * 4 + UP * 4, (P + skad) / 2 + UP * 2), 3.5, 58)
+		k.ujecie(CFrame.lookAt(P - doKlucza * 6 + doKlucza:Cross(UP) * 7 + UP * 7, (P + skad) / 2 + UP * 3), 3.5, 60)
 		task.wait(0.5)
 		-- błysk w miejscu strażnika, klucz wyskakuje w górę
 		local kot0 = kotwica(o.folder, skad)
@@ -387,7 +388,7 @@ function SK.wyrzutKlucza(b, Dk, o, kontener)
 			iskry(lapa, 16, Color3.fromRGB(255, 230, 130), 0.9, 7)
 		end
 		if glowa then
-			S.dymek(Dk, glowa, b.cfg.klucz_tekst, NIEBIESKI, 2.4, 1.4, 3.8)
+			S.dymek(Dk, glowa, b.cfg.klucz_tekst, NIEBIESKI, 2.0, 1.4, 2.8)
 		end
 		k.ujecie(CFrame.lookAt(P + doKlucza * 5 + doKlucza:Cross(UP) * 2 + UP * 2.4, P + UP * 1.4), 4, 50)
 		task.wait(1.4)
@@ -397,6 +398,7 @@ function SK.wyrzutKlucza(b, Dk, o, kontener)
 	end
 	ruch:oddaj()
 	k.koniec(hrp)
+	Kot.pokazGui(gui)
 	sterowanie(true)
 	-- kot niesie klucz w łapie, aż dojdzie do bramy
 	o.niesie = RunService.Heartbeat:Connect(function()
@@ -424,6 +426,7 @@ function SK.scenka(b, Dk, o, kontener)
 	end
 	etap("start")
 	sterowanie(false)
+	local gui = Kot.schowajGui()
 	local k = kamera()
 	local ruch = Kot.ruch(kontener)
 	if o.niesie then
@@ -579,6 +582,7 @@ function SK.scenka(b, Dk, o, kontener)
 		end
 	end)
 	k.koniec(hrp)
+	Kot.pokazGui(gui)
 	sterowanie(true)
 	etap("koniec")
 	return ok

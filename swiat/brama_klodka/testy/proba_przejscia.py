@@ -144,6 +144,8 @@ def main():
             if bez_zrzutow:
                 return
             luau(KOD["ukryj_gui"], "Client")
+            # od 29.11 przy bramie stoi król — tu scenka króla nie ma ruszać sama (próbuje jej testy/proba_krola.py)
+            luau('local K = workspace:FindFirstChild("BramaKlodka") if K then K:SetAttribute("KrolBezScenki", true) end return "ok"', "Client")
             subprocess.run([sys.executable, "-B", os.path.join(REPO, "tools", "studio_okno.py"), "--na-wierzch"], capture_output=True)
             time.sleep(0.6)
             try:
@@ -207,6 +209,8 @@ def main():
                   "serwer bramy %s, cutscenka %s, klient %s, nowy profil: otwarta %s" % (sv.get("gotowy"), cu.get("gotowy"), kl.get("gotowy"), sv.get("otwarta")))
             luau(KOD["ukryj_nazwe"], "Server")
             luau(KOD["ukryj_gui"], "Client")
+            # od 29.11 przy bramie stoi król — tu scenka króla nie ma ruszać sama (próbuje jej testy/proba_krola.py)
+            luau('local K = workspace:FindFirstChild("BramaKlodka") if K then K:SetAttribute("KrolBezScenki", true) end return "ok"', "Client")
             time.sleep(3)
             subprocess.run([sys.executable, "-B", os.path.join(REPO, "tools", "studio_okno.py"), "--na-wierzch"], capture_output=True)
             time.sleep(0.8)
@@ -245,6 +249,9 @@ def main():
                 log("zapomnij:", luau(KOD2["zapomnij"], "Server"))
 
             # --- klucz i otwarcie (jak przytrzymanie E), scenka do końca
+            # od 29.11 klucz daje król (scenka — testy/proba_krola.py); tu klucz haczykiem serwera
+            luau('local K = workspace:FindFirstChild("BramaKlodka") local g = game:GetService("Players"):GetPlayers()[1] '
+                 'K.Sygnaly.SterowanieSerwera:Invoke("dajKlucz", g) return "ok"', "Server")
             czekaj_na(lambda: js(KOD["serwer"]).get("klucz") is True, 40, 0.5)
             luau(KOD["pod_brame"], "Server")
             time.sleep(1.2)

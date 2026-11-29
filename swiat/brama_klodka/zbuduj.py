@@ -9,11 +9,17 @@ zapis w profilu), klient (łańcuchy, kłódka, podpowiedź przytrzymaj E, wysko
     python -B swiat/brama_klodka/zbuduj.py --usun        # usuwa Workspace/BramaKlodka
     python -B swiat/brama_klodka/zbuduj.py --studio <studio_id>   # gdy otwartych jest kilka okien Studio
     python -B swiat/brama_klodka/zbuduj.py --publikacja --studio <id>   # bez strażnika Studio (do opublikowania gry)
+    python -B swiat/brama_klodka/zbuduj.py --scenka-pawla [--usun-scenke-pawla]   # scenka króla Pawła w Studio:
+                                     # porównanie z repo (sumy) i — po potwierdzeniu flagą — usunięcie obu skryptów
 
 Model bramy (skrzydła osobno) to osobny krok: swiat/brama_klodka/przebuduj_brame.py (z swiat/miasteczko_bazar).
 
 Co powstaje (tylko w Workspace/BramaKlodka z atrybutem Wygenerowane = true; cudzych obiektów budowa NIE zmienia):
   Moduly/DaneBramy, Moduly/LogikaBramy, Moduly/ScenkaBramy   ModuleScript
+  Moduly/KrolBramy, Moduly/RigKrola                          ModuleScript — król i scenka „król daje klucz”
+  Moduly/RigNpc, Moduly/LogikaNpc                            kopie z swiat/npc_gra/zrodla (składanie i ruch rigu NPC)
+  atrybut ScenkaZawsze = true (tryb próby w Studio: scenka króla przy każdym wejściu, bez zapisu w profilu);
+  przy --publikacja atrybut = false (a poza Studio tryb próby i tak się nie włącza)
   SerwerBramy (RunContext = Server), KlientBramy (RunContext = Client)
   Zdalne/ZdarzeniaBramy          RemoteEvent (serwer → klient: klucz, scenka, odmowa; klient → serwer: otworz)
   Sygnaly/SterowanieSerwera, SterowanieKlienta   BindableFunction — haczyki testowe
@@ -40,11 +46,16 @@ ZRODLA = os.path.join(TU, "zrodla")
 STRAZNIK = 'if not game:GetService("RunService"):IsStudio() then'
 LIMIT_ZRODLA = 199000
 
-# (plik, klasa, ścieżka w kontenerze, RunContext)
+# (plik, klasa, ścieżka w kontenerze, RunContext); plik z „/” = ścieżka względem repozytorium (moduły innych pakietów)
 SKRYPTY = [
     ("DaneBramy.luau", "ModuleScript", "Moduly/DaneBramy", None),
     ("LogikaBramy.luau", "ModuleScript", "Moduly/LogikaBramy", None),
     ("ScenkaBramy.luau", "ModuleScript", "Moduly/ScenkaBramy", None),
+    ("RigKrola.luau", "ModuleScript", "Moduly/RigKrola", None),
+    ("KotScenki.luau", "ModuleScript", "Moduly/KotScenki", None),
+    ("KrolBramy.luau", "ModuleScript", "Moduly/KrolBramy", None),
+    ("swiat/npc_gra/zrodla/LogikaNpc.luau", "ModuleScript", "Moduly/LogikaNpc", None),
+    ("swiat/npc_gra/zrodla/RigNpc.luau", "ModuleScript", "Moduly/RigNpc", None),
     ("SerwerBramy.server.luau", "Script", "SerwerBramy", "Server"),
     ("KlientBramy.client.luau", "Script", "KlientBramy", "Client"),
 ]
@@ -78,6 +89,7 @@ f:SetAttribute("Wygenerowane", true)
 f:SetAttribute("Zrodlo", "__ZRODLO__")
 f:SetAttribute("Zbudowano", "__CZAS__")
 f:SetAttribute("Skrot", "__SKROT__")
+f:SetAttribute("ScenkaZawsze", __PROBA__)
 for _, n in { __FOLDERY__ } do
 	local d = Instance.new("Folder")
 	d.Name = n
@@ -157,7 +169,7 @@ def bez_straznika(tekst):
 def zrodla_pakietu(publikacja=False):
     wynik, braki = [], []
     for plik, klasa, sciezka, kontekst in SKRYPTY:
-        pelna = os.path.join(ZRODLA, plik)
+        pelna = os.path.join(REPO, *plik.split("/")) if "/" in plik else os.path.join(ZRODLA, plik)
         if not os.path.isfile(pelna):
             braki.append(plik)
             continue
@@ -183,8 +195,9 @@ def sprawdz_offline(zrodla, publikacja):
     return D
 
 
-def kod_start(usun=False, czas="", skrot=""):
+def kod_start(usun=False, czas="", skrot="", proba=True):
     return (START.replace("__KONTENER__", KONTENER).replace("__USUN__", "true" if usun else "false")
+            .replace("__PROBA__", "true" if proba else "false")
             .replace("__ZRODLO__", ZRODLO).replace("__CZAS__", czas).replace("__SKROT__", skrot)
             .replace("__FOLDERY__", ", ".join(luau_napis(x) for x in FOLDERY))
             .replace("__INNE__", ", ".join("{%s, %s}" % (luau_napis(k), luau_napis(p)) for k, p in INNE)))
@@ -206,7 +219,12 @@ def main():
     ap.add_argument("--usun", action="store_true", help="usuń Workspace/BramaKlodka")
     ap.add_argument("--publikacja", action="store_true", help="bez strażnika Studio (do opublikowania gry)")
     ap.add_argument("--studio", default=None, help="studio_id (gdy otwartych jest kilka okien Studio)")
+    ap.add_argument("--scenka-pawla", action="store_true", help="tylko porównanie skryptów scenki Pawła (Studio vs repo)")
+    ap.add_argument("--usun-scenke-pawla", action="store_true",
+                    help="usuń w Studio KluczOdStraznika i KluczOdStraznikaClient, gdy są takie jak w repo (zgoda Pawła 29.11)")
     a = ap.parse_args()
+    if a.scenka_pawla or a.usun_scenke_pawla:
+        return scenka_pawla(a)
 
     zrodla, D = [], None
     if not a.usun:
@@ -256,11 +274,13 @@ def main():
                 wykonaj('local f = workspace:FindFirstChild("%s") if not f or f:GetAttribute("Wygenerowane") ~= true '
                         'then return "STOP: brak kontenera — zbuduj całość" end '
                         'game:GetService("ChangeHistoryService"):SetWaypoint("%s: przed wymianą skryptów") '
-                        'f:SetAttribute("Skrot", "%s") return "OK"' % (KONTENER, KONTENER, D["skrot"]))
+                        'f:SetAttribute("Skrot", "%s") f:SetAttribute("ScenkaZawsze", %s) return "OK"'
+                        % (KONTENER, KONTENER, D["skrot"], "false" if a.publikacja else "true"))
                 skrypty()
                 print("gotowe: %s (%.0f s)" % (wykonaj(KONIEC.replace("__KONTENER__", KONTENER).replace("__PUNKT__", "skrypty wymienione")), time.time() - t0))
                 return
-            wynik = wykonaj(kod_start(a.usun, time.strftime("%Y-%m-%dT%H:%M:%S"), "" if a.usun else D["skrot"]))
+            wynik = wykonaj(kod_start(a.usun, time.strftime("%Y-%m-%dT%H:%M:%S"), "" if a.usun else D["skrot"],
+                                      proba=not a.publikacja))
             print("start:", wynik)
             if a.usun:
                 return
@@ -268,6 +288,76 @@ def main():
             print("gotowe: %s (%.0f s)" % (wykonaj(KONIEC.replace("__KONTENER__", KONTENER).replace("__PUNKT__", "zbudowano")), time.time() - t0))
     except StudioError as e:
         sys.exit("BŁĄD Studio: %s" % e)
+
+
+# scenka króla Pawła z 29.11 (src/ → Studio przez Rojo albo ręcznie): Paweł zlecił przeniesienie do pakietu bramy.
+# Usuwamy ją w Studio tylko wtedy, gdy źródła w Studio są identyczne z ostatnią wersją z repozytorium (suma SHA-256
+# liczona po stronie Pythona z treści przysłanej ze Studio) — inaczej STOP, bo w Studio byłaby nowsza praca Pawła.
+PAWEL = [
+    ("ServerScriptService", "Server", "KluczOdStraznika", "src/server/KluczOdStraznika.server.luau"),
+    ("StarterPlayer", "StarterPlayerScripts/Client", "KluczOdStraznikaClient", "src/client/KluczOdStraznikaClient.client.luau"),
+]
+
+
+def _git_wersja(sciezka):
+    import subprocess
+    r = subprocess.run(["git", "-C", REPO, "log", "--format=%H", "-n", "20", "--", sciezka], capture_output=True, text=True)
+    wersje = []
+    for sha in r.stdout.split():
+        t = subprocess.run(["git", "-C", REPO, "show", "%s:%s" % (sha, sciezka)], capture_output=True)
+        if t.returncode == 0:
+            wersje.append(t.stdout.decode("utf-8", "replace").replace("\r\n", "\n"))
+    return wersje
+
+
+def scenka_pawla(a):
+    import hashlib
+    import json
+    for _s in (os.path.join(REPO, "tools"), os.path.join(REPO, "swiat", "test_walki_roblox")):
+        if _s not in sys.path:
+            sys.path.insert(0, _s)
+    from cel_studio import wybierz_studio  # noqa: E402
+    from studio_mcp import StudioMCP, StudioError  # noqa: E402
+    sha = lambda t: hashlib.sha256(t.replace("\r\n", "\n").encode("utf-8")).hexdigest()  # noqa: E731
+    with StudioMCP() as s:
+        s.studios(wait=15)
+        sid = wybierz_studio(s, a.studio)
+        if "Current Studio Mode: Edit" not in s.call("get_studio_state", {"studio_id": sid})["text"]:
+            sys.exit("Studio nie jest w trybie Edit.")
+        do_usuniecia = []
+        for usluga, droga, nazwa, plik in PAWEL:
+            kod = (NAGLOWEK + 'local o = game:GetService("%s") for _, n in string.split("%s", "/") do o = o and o:FindFirstChild(n) end '
+                   'local sk = o and o:FindFirstChild("%s") if not sk then return "BRAK" end '
+                   'return game:GetService("HttpService"):JSONEncode({ zrodlo = sk.Source, sciezka = sk:GetFullName() })'
+                   % (usluga, droga, nazwa))
+            r = s.call("execute_luau", {"code": kod, "datamodel_type": "Edit", "studio_id": sid}, timeout=60)
+            w = (r["text"] or "").strip()
+            if w.strip('"') == "BRAK":
+                print("  %s: nie ma w Studio" % nazwa)
+                continue
+            if w.startswith("STOP"):
+                sys.exit(w)
+            try:
+                dane = json.loads(w)
+            except ValueError:
+                dane = json.loads(json.loads(w))
+            w_studio = sha(dane["zrodlo"])
+            repo = [sha(t) for t in _git_wersja(plik)]
+            zgodna = w_studio in repo
+            print("  %s: %s — %s" % (dane["sciezka"], w_studio[:12], "jak w repo (wersja %d od końca)" % (repo.index(w_studio) + 1)
+                                     if zgodna else "INNA niż wszystkie wersje w repo — nie ruszam"))
+            if zgodna:
+                do_usuniecia.append((usluga, droga, nazwa, w_studio))
+        if not a.usun_scenke_pawla or not do_usuniecia:
+            return
+        for usluga, droga, nazwa, suma in do_usuniecia:
+            kod = (NAGLOWEK + 'local CH = game:GetService("ChangeHistoryService") '
+                   'local o = game:GetService("%s") for _, n in string.split("%s", "/") do o = o and o:FindFirstChild(n) end '
+                   'local sk = o and o:FindFirstChild("%s") if not sk then return "BRAK" end '
+                   'CH:SetWaypoint("BramaKlodka: przed usunięciem %s (scenka Pawła w pakiecie bramy)") sk:Destroy() '
+                   'CH:SetWaypoint("BramaKlodka: usunięto %s") return "OK"' % (usluga, droga, nazwa, nazwa, nazwa))
+            r = s.call("execute_luau", {"code": kod, "datamodel_type": "Edit", "studio_id": sid}, timeout=60)
+            print("  usunięto %s: %s" % (nazwa, (r["text"] or "").strip()))
 
 
 if __name__ == "__main__":

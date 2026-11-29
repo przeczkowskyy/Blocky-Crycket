@@ -2,13 +2,42 @@
 
 Scenka pierwszego otwarcia Bramy Leśnej w miasteczku. Lista Pawła z 28.11, D-170 podpisana przez Pawła i Karola. Napisy w grze po angielsku (pytanie 120).
 
-**Skąd gracz ma klucz (jedno zdanie):** nowy gracz dostaje klucz ok. 5 s po wybraniu rasy, gdy jest w miasteczku (ekran wyboru klasy i rasy → PLAY → miasteczko; bez rasy — po 40 s od wejścia), a gracz ze starego profilu (rasa już zapisana) — ok. 5 s po wejściu do miasteczka, bo brak wpisu w profilu znaczy „klucz jeszcze nie dany”.
+**Skąd gracz ma klucz (jedno zdanie, od 29.11.2026):** daje go król stojący przy bramie — gracz bez klucza podchodzi do króla z wykrzyknikiem, król rzuca klucz, kot łapie (wtedy serwer zapisuje klucz w profilu), wbiega pod kłódkę i ją otwiera (rozdział „Król daje klucz”). Dawniej: klucz sam po 5 s w miasteczku.
+
+## Król daje klucz (29.11.2026, polecenie Pawła; zastępuje klucz po 5 s i scenkę z `KluczOdStraznikaClient`)
+
+Paweł 29.11 zlecił dopracowanie swojej poglądowej scenki „król daje klucz” i pozwolił przenieść ją do tego pakietu.
+Lista jego uwag (raport `B&C/Produkcja/Raport dla Karola 2026-11-29 — zmiany u Pawła.md`, sekcja 2) i co z nią zrobiono:
+
+| Uwaga Pawła | Jak jest teraz |
+|---|---|
+| król rusza jedną ręką i całą figurą | król to NPC z Blendera (`swiat/postacie/npc_krol.py`, plansze i film `wynik/npc_krol/`) z prawdziwym szkieletem R15; klip **rzut**: sięga za plecy po klucz, pokazuje go, zamach z przeniesieniem ciężaru na tylną nogę i uniesioną przednią, krok i rzut nad głową, przejście za rzut na palcach — gra składa go z klocków modułem `RigNpc` (pakiet `swiat/npc_gra`) i sama odtwarza klipy |
+| kot nie ma ruchu „łapię” ani „wkładam” | kot łapie klucz obiema łapami (klip `lapie`), unosi go („GOT IT!”), biegnie pod kłódkę, **skacze, wbija klucz i wisi na nim** (`skok`, `wisi`), przechyla się z przekręcanym kluczem i spada, gdy kłódka pęka; na koniec macha królowi (`machanie`). Klipy łap: `KotScenki.luau` (KeyframeSequence na stawach awatara; kot ras Pawła przepisuje je, gdy skrypt Animate postaci jest wyłączony — ta sama droga co trening AFK, pliki Pawła bez zmian) |
+| klucz wlatuje w kłódkę drugi raz | dalszy ciąg scenki bramy startuje **od przekręcenia** (`D.scena.kontynuacja`, start 3,7 s): klucz wbity przez kota zostaje w kłódce, kamera dojeżdża z ujęcia skoku |
+| klucz przyznaje serwer po 5 s | klucz przyznaje **król**: klient prosi serwer („kluczOdKrola”) w chwili złapania, serwer sprawdza profil, odległość od bramy (34 st) i odstęp (`LogikaBramy.kluczOdKrola`, przypadki wzorcowe w lustrze) — wariant (a) z raportu |
+| raz na sesję (życzenie na czas prób), haczyki „reset” i „dajKlucz” przy każdym wejściu nadpisują zapis | **tryb próby tylko w Studio**: atrybut kontenera `ScenkaZawsze` (≠ false) — każde wejście zaczyna od zamkniętej bramy, a stan bramy żyje tylko w pamięci serwera (nic nie jest zapisywane w profilu). Poza Studio (budowa `--publikacja`) tryb jest wyłączony: stan z profilu, scenka raz na gracza. `src/server/KluczOdStraznika.server.luau` i `src/client/KluczOdStraznikaClient.client.luau` usunięte (także w Studio — `zbuduj.py --usun-scenke-pawla`, tylko gdy źródła w Studio są takie jak w repo) |
+| kamera, dymki, dźwięki | ujęcia po kolei (zza ramienia kota na króla → król z bliska → z boku na obu w rzucie → kot z przodu przy złapaniu → za kotem w biegu → z boku przy skoku → K1 scenki bramy → pożegnanie → za graczem), dymki „TAKE THIS KEY!”, „GOT IT!”, „OPEN!”, „GOOD LUCK!” (grafika Pawła `DymekKomiks`), dźwięki z biblioteki Robloxa i arkusza efektów gry (`D.dzwieki`, nic nie jest wgrywane) |
+| król na końcu znika w iskrach | król macha („GOOD LUCK!”), wiruje, maleje i znika w iskrach i obłoczku, kamera wraca za gracza |
+
+Klucz, kłódka i łańcuch to modele z Blendera według arkusza Pawła (Las: klucz-żołądź, kłódka-żołądź, omszałe ogniwa —
+`swiat/postacie/klucze_bram.py`, w grze `ReplicatedStorage/KluczeBram`); bez kontenera modeli scenka używa klocków z 28.11.
+Gracz z kluczem i zamkniętą bramą (przerwana scenka króla, stary profil) dalej otwiera kłódkę podpowiedzią „Unlock”.
+
+**Próba w Play 29.11.2026** (`testy/proba_krola.py --bramy-krain`, znacznik próby, nowy profil, wybór klasy i rasy klawiszem Enter): **11/11** — K01 pakiet i zgodność logiki 31/31, tryb próby; K02 kot rasy; K03 król stoi, klucza brak; K04 scenka przez wszystkie etapy (ok. 21 s); K05 klucz przyznany w chwili złapania, brama otwarta; K06 kamera za graczem, Animate włączony, postać nie zakotwiczona; K07 konsola bez błędów; B01–B04 brama do Bagna (`swiat/bramy_krain`). Stare próby (`proba_play.py`, `proba_przejscia.py`) dostają klucz haczykiem „dajKlucz” i wyłączają scenkę króla atrybutem `KrolBezScenki` (nie były powtarzane).
+
+Uwaga do prób: okno Studio w tle nie rysuje — `RenderStepped` nie przychodzi (kot ras się nie buduje, film jest czarny), więc pętle scenek idą na `Heartbeat`.
+
+Pliki: `zrodla/KrolBramy.luau` (król i scenka), `zrodla/KotScenki.luau` (kot gracza i klipy łap), `zrodla/RigKrola.luau`
+(wygenerowany: `python -B swiat/brama_klodka/dane_krola.py`), `Moduly/RigNpc` i `Moduly/LogikaNpc` (kopie z
+`swiat/npc_gra/zrodla` przy budowie). Próba w Play z filmem: `python -B swiat/brama_klodka/testy/proba_krola.py <folder poza repo> [--bramy-krain]`.
+
+
 
 ## Jak to działa
 
 1. Serwer czeka na wczytanie profilu (`StanGraczaWczytany`), czyta stan bramy i ustawia atrybuty gracza `BramaKlucz`, `BramaOtwarta` (klient je czyta).
 2. Brama zamknięta: klient rysuje u siebie na wrotach łańcuchy na krzyż z kłódką (30 ogniw, części lokalne — każdy gracz widzi swój stan).
-3. Klucz: serwer zapisuje go w profilu i wysyła zdarzenie „klucz” — klient pokazuje wyskok z ikoną klucza („Forest Gate Key / You found a key!”).
+3. Klucz: od 29.11 daje go król przy bramie (rozdział „Król daje klucz”) — klient prosi serwer w chwili złapania, serwer zapisuje klucz w profilu i odpowiada „klucz” (wyskok z ikoną klucza tylko poza scenką króla, np. po haczyku „dajKlucz”).
 4. Z kluczem przy kłódce pojawia się lokalna podpowiedź „Forest Gate — Unlock” (ProximityPrompt, przytrzymaj E 1,3 s). Po przytrzymaniu klient prosi serwer („otworz”); serwer sprawdza klucz, odległość (24 st), odstęp (3 s), zapisuje otwarcie na stałe i odpowiada „scenka”.
 5. Scenka (jedna oś czasu, ok. 10,9 s, czasy w `dane.py`): kamera kinowa najeżdża z widoku gracza na bramę → dymek „OPEN!” (ta sama grafika Pawła `DymekKomiks` co przy wykluciu jajka, wzór `dymek()` skopiowany, plik Pawła nietknięty) → klucz wlatuje w kłódkę, wsuwa się i przekręca → kłódka pęka (kabłąk strzela w górę, korpus z kluczem spada i odbija się, iskry) → łańcuchy zsuwają się z wrót i opadają na ziemię → wrota otwierają się do środka (88°), kamera zbliża się do przejścia → kamera wraca do gracza, sterowanie wraca.
 6. Brama zostaje otwarta: po ponownym wejściu skrzydła od razu stoją otwarte, bez łańcuchów (serwer czyta stan z profilu).
@@ -68,7 +97,9 @@ Uwaga: zmiana modułu przesunęła wspólny los generatora, więc cztery kostki 
 | `zrodla/LogikaBramy.luau` | ta sama logika w Luau (ModuleScript); serwer przy starcie sprawdza zgodność z lustrem (`ZgodnoscLogikiBramy` = „OK 32/32”) |
 | `zrodla/SerwerBramy.server.luau` | serwer: profil, klucz, walidacja i zapis otwarcia, atrybuty gracza, haczyki testowe |
 | `zrodla/KlientBramy.client.luau` | klient: łańcuchy i kłódka, podpowiedź „Unlock”, wyskok z kluczem, wyłączenie teleportu lokalnie, start scenki |
-| `zrodla/ScenkaBramy.luau` | scenka (kamera, dymek, klucz, kłódka, łańcuchy, skrzydła obracane na zawiasach) |
+| `zrodla/ScenkaBramy.luau` | scenka (kamera, dymek, klucz, kłódka, łańcuchy, skrzydła obracane na zawiasach; modele z Blendera, dźwięki, dalszy ciąg scenki króla od przekręcenia) |
+| `zrodla/KrolBramy.luau`, `zrodla/KotScenki.luau`, `zrodla/RigKrola.luau`, `dane_krola.py` | król przy bramie i scenka „król daje klucz”, kot gracza i klipy łap, rig króla (wygenerowany z `swiat/postacie/npc_krol.py`) |
+| `testy/proba_krola.py` | próba scenki króla w Play z filmem (K01–K07) i — z `--bramy-krain` — bramy do Bagna (B01–B04) |
 | `zbuduj.py` | budowa kontenera `Workspace/BramaKlodka` w Studio: `--sucho`, `--skrypty`, `--usun`, `--publikacja`, `--studio` |
 | `przebuduj_brame.py` | przebudowa w Studio tylko modelu bramy z `swiat/miasteczko_bazar/czesci.json` (bez ruszania reszty miasteczka), punkty ChangeHistory |
 | `przejscie_studio.py` | przejście pieszo do Lasu w Studio: łatka zmienionych części miasteczka i Lasu + podmiana `DanePasa` i `DaneCutscenki`, tylko gdy Studio = wersja bazowa (`--sucho`, `--sprawdz`, `--cofnij`, `--baza`) |

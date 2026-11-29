@@ -117,6 +117,29 @@ local KLIPY_KOTA = {
 local Ruch = {}
 Ruch.__index = Ruch
 
+-- rejestracja klipów trwa (próba 29.11: ok. 3,5 s za cztery klipy) — raz na sesję i zawczasu, przy wczytaniu modułu
+local idKlipow = {}
+local rejestracja = false
+function Kot.przygotuj()
+	if rejestracja then
+		while rejestracja == "trwa" do
+			task.wait()
+		end
+		return
+	end
+	rejestracja = "trwa"
+	for nazwa, klatki in KLIPY_KOTA do
+		local ok, id = pcall(function()
+			return KSP:RegisterKeyframeSequence(sekwencja("BramaKot_" .. nazwa, klatki, nazwa == "wisi"))
+		end)
+		if ok then
+			idKlipow[nazwa] = id
+		end
+	end
+	rejestracja = "gotowe"
+end
+task.spawn(Kot.przygotuj)
+
 function Kot.ruch(kontener)
 	local char = gracz.Character
 	local hum = char and char:FindFirstChildOfClass("Humanoid")
@@ -125,11 +148,10 @@ function Kot.ruch(kontener)
 	if not animator then
 		return self
 	end
-	for nazwa, klatki in KLIPY_KOTA do
-		local ok, id = pcall(function()
-			return KSP:RegisterKeyframeSequence(sekwencja("BramaKot_" .. nazwa, klatki, nazwa == "wisi"))
-		end)
-		if ok then
+	Kot.przygotuj()
+	for nazwa in KLIPY_KOTA do
+		local id = idKlipow[nazwa]
+		if id then
 			local a = Instance.new("Animation")
 			a.AnimationId = id
 			local ok2, t = pcall(function()
@@ -190,6 +212,30 @@ function Ruch:oddaj()
 		self.wylaczyl.Disabled = false
 	end
 	self.wylaczyl = nil
+end
+
+-- GUI gracza na czas scenki: włączone ScreenGui (poza dymkami scenek) wyłączone, potem przywrócone tak, jak były
+function Kot.schowajGui()
+	local pg = gracz and gracz:FindFirstChildOfClass("PlayerGui")
+	local lista = {}
+	if not pg then
+		return lista
+	end
+	for _, g in pg:GetChildren() do
+		if g:IsA("ScreenGui") and g.Enabled and not string.find(g.Name, "Brama", 1, true) then
+			g.Enabled = false
+			table.insert(lista, g)
+		end
+	end
+	return lista
+end
+
+function Kot.pokazGui(lista)
+	for _, g in lista or {} do
+		if g.Parent then
+			g.Enabled = true
+		end
+	end
 end
 
 return Kot
