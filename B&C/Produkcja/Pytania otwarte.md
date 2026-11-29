@@ -1296,3 +1296,12 @@ Szczegóły: przełącznik to pliki `swiat/postacie/przebudowa_dane/<id>.json` �
 **Odpowiedź:**
 - Claude Code (2026-11-29, z sesji głównej 18:59): Karol: „niechaj wgra wszystkie te pety, które zrobiłeś i przygotowałeś, bez problemu” → (a), limit podniesiony do 150 (`LIMIT_CZESCI_PETA` w `swiat/pety_proba/testy/test_petow.py`, jaguarek ma 132). Zapis agenta z rozmowy.
 - Zastrzeżenie agenta (D-114): każdy gracz ma przy sobie jednego peta (widać go do 220 studów), w zagrodzie do 8 — przy 12 graczach to do ok. 2500 ruchomych części u jednego klienta; jeśli telefony nie dadzą rady, tańsza droga to jedna siatka z Blendera na kość (8–12 MeshPartów na peta zamiast 50–130 klocków). Plansze i portrety pięciu petów z Blendera odświeżone (`swiat/postacie/wynik/<id>/`, `swiat/pety_proba/podglad/pety_dzungli.jpg`); ikony petów w grze to podglądy 3D z rigów (ViewportFrame), więc nic nie trzeba wgrywać.
+
+## 130. Zablokować części miasteczka przed zaznaczaniem w Studio?
+- 29.11 z miejsca zniknął cały sklep magiczny (328 części); żaden skrypt go nie usuwa — najpewniej przypadkowe zaznaczenie i usunięcie w Team Create.
+- Do wyboru: (a) części `Workspace/MiasteczkoBazar` dostają `Locked = true` (klik w Studio ich nie zaznacza, narzędzia repo działają jak dotąd); (b) zostaje jak jest.
+- Minus (a): kto poprawia coś w miasteczku ręcznie, zaznacza w drzewie Explorer albo zdejmuje blokadę.
+Gra: bc
+
+Szczegóły: sklep wrócił łatką `swiat/miasteczko_bazar/lataka_studio.py` (wersja miejsca 663), wpis w [[Dziennik zmian]] 29.11. Zdanie agenta (D-114): (a) — tania i odwracalna ochrona mapy, którą generuje kod.
+**Odpowiedź:**
