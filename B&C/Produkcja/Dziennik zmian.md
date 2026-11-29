@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Karola (klucze, kłódki i łańcuchy bram z Blendera; król przy bramie)
+- **Polecenie Karola** (19:30: „Leć od razu wszystko po kolei… Pamiętaj o naszym pipelinie z Blendera”) — zadanie Pawła z 29.11: klucze, kłódki i łańcuchy według arkuszy `assets/refs/klucze/`.
+- **9 modeli w Blenderze** (`swiat/postacie/klucze_bram.py`): Las (klucz z gałązki z żołędziem, kłódka-żołądź, omszałe ogniwo), Bagno (liść lilii z latarenką, kłódka-żaba, ogniwo ze szlamem), Dżungla (głowa bożka z pióropuszem, kamienna kłódka z wężem, złote ogniwo z zygzakiem); `przebuduj.py klucze_bram` — kontrola 24/24, plansza arkusz → modele `swiat/postacie/wynik/klucze_bram/klucze_bram_porownanie.jpg`.
+- **Do Roblox tą samą drogą co bronie klas** (`klucze_bram_roblox.py`: wgranie GLB przez Studio, 9 zasobów Model zatwierdzonych, prawo Use dla gry; zgoda Karola z 14.11 na modele): kontener `ReplicatedStorage/KluczeBram`. Kolor z mapy importu jako `TextureID` (SurfaceAppearance z błędną mapą emisji dawała szary model).
+- **Król przy Bramie Leśnej** (`swiat/postacie/npc_krol.py`): NPC na wspólnym ciele, klip rzutu z krokiem (plansza i film w `wynik/npc_krol/`); scenka „król daje klucz” w pakiecie bramy — osobny wpis po próbie w Play.
+
 ## 2026-11-29 · Claude Code u Karola (miasteczko: sklep magiczny wrócił do Studio)
 - **Problem:** w `Workspace/MiasteczkoBazar` w Studio brakowało całej grupy `SklepMagiczny` (328 części: budynek, mag, `_Interakcja` z punktem E) — Paweł zauważył ok. 14:30; w `swiat/miasteczko_bazar/czesci.json` sklep był.
 - **Naprawa:** łatka `swiat/miasteczko_bazar/lataka_studio.py` z bazą „czesci.json bez sklepu” (najpierw `--sucho` i `--sprawdz`: usuwane 0, nowe 328, żadna z nich nie stała w Studio), punkty ChangeHistory przed i po, kontrola po łatce 328/328; miejsce zapisane (Team Create, wersja 663). W trybie Play sklep stoi (328 części po stronie serwera). Pliki w repozytorium bez zmian (mapa w `czesci.json` była poprawna).
