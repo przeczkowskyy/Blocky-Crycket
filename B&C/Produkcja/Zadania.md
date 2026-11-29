@@ -22,7 +22,8 @@ tags: [produkcja, zadania]
 
 
 
-  - [x] 2026-11-29: Plac — zielsko 3D (`swiat/miasteczko_bazar/kepki_trawy.py`: kępy trawy, kwiatki, chwasty, kamyki przy murach, ławkach, latarniach, fontannie, +291 części poza strefami gry); bruk v2 (pęknięcia, trawa w fugach) czeka na zgodę Karola na wgranie
+  - [x] 2026-11-29: Plac — zielsko 3D (`swiat/miasteczko_bazar/kepki_trawy.py`, +291 części poza strefami gry) i bruk v2 (`bruk_v2.py`: 100 kamieni na kafel w kilku odcieniach, pęknięcia, trawa i mech w fugach, bez szwów; Studio zapis 639)
+
 
   - [ ] Teleport do punktów w krainie (propozycja D-175)
 

@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Karola (bruk v2; stała zgoda na tekstury)
+- **Karol:** „Tak - wgrywaj takie rzeczy bez pytania na spokojnie” — stała zgoda na wgrywanie tekstur i grafik do gry (zapis w rejestrze przy każdym obrazie; o koszt płatnych generatorów i o audio nadal pytam).
+- **Bruk v2:** `swiat/miasteczko_bazar/bruk_v2.py` (kolorowa mapa, 10 × 10 kamieni na kafel ok. 11,5 st, pęknięcia na ok. 12% kamieni, kępy trawy i mech w fugach, szum okresowy — bez szwów), wgrana jako `LpM02_BrukZTrawa` (`assets/processed/LowPolyTextures/obrazy.json`), wariant `BrukPlac` w `tekstury.json` (rozjaśnienie koloru części 0,55 — przy czystej bieli w słońcu bruk wychodził blado). Studio zapis 639.
+
 ## 2026-11-29 · Claude Code u Karola (zielsko na placu)
 - **Agent:** `swiat/miasteczko_bazar/kepki_trawy.py` (wołany z `generuj.py`, siatka zajętości sceny, grupki przy przeszkodach, ustalone ziarno), kontrola nr 8 w `sprawdz.py`, `lataka_studio.py` ustawia CanQuery = false dla `Rekwizyty/Zielsko` (opcja `--tylko-zapytania` po pełnej przebudowie). Miasteczko 5706 → 5997 części; testy zielone; Studio zapis 637. Efekt widać z bliska (5–15 st); z dalszej odległości prawie znika.
 
