@@ -15,7 +15,8 @@ tags: [produkcja, zadania]
 
   - [x] 2026-11-29: Zagroda petów — łąka z jednej części, ścieżka do koryta, ciemny płot z białymi czapkami, krzaki, miski
 
-  - [ ] Okno „TWOJE PETY (PRÓBA)” z pakietu próbnego schować — w toku 29.11 razem z resztą polskich napisów (podpowiedzi celu, cutscenka, kuźnia, jajka)
+  - [x] 2026-11-29: Okno „TWOJE PETY (PRÓBA)” i tablica w zagrodzie schowane przełącznikami w `swiat/pety_proba/ustawienia.json` (`pokaz_okno`, `pokaz_tablice`); zagroda dalej płaci, jajka działają, E opiekunki otwiera okno PETS Pawła; ulepszenia miejsc zagrody straciły przycisk — pytanie 127
+
 
   - [ ] Otoczenie: miasteczko gotowe 29.11 (przedmieścia, dalsze dzielnice z wieżami, zamek na wzgórzu, góry po horyzont, ziemia pod tłem; +624 części, razem 5861); krainy (las, bagno, dżungla po bokach) — w toku 29.11
 
@@ -23,7 +24,8 @@ tags: [produkcja, zadania]
   - [x] 2026-11-29: Fontanna — fontanna życzeń zamiast studni (niecka z wodą, złote rybki-monety, strumienie, złota ryba na szczycie), front wolny pod podpowiedź E; funkcja w propozycji D-174
 
 - [ ] Balans 29.11, wdrożenie po wyborze Karola (pytanie 125): liczby broni puli i zestawów, Strażnicy, „litość” Strażnika, mieszane zagrody; wcześniej modele 3D części zestawów, miecze Wojownika puli, kowal: przedmiot dla każdej klasy · agent: Karol · #wysoki #gra/bc
-- [ ] Napisy po angielsku, dalej (pytanie 120): wskazówki celu (`swiat/wskazowki_gry`, np. „Brama otwarta — idź do Dżungli”), cutscenka biomu (nadtytuł, imiona strażników, POMIŃ, podpisy; tytuł biomu w repo już FOREST/SWAMP/JUNGLE, w Studio jeszcze stary), pakiety próbne w Studio (KowalProba „KUŹNIA”, PetyProba, TestWalki2); jedna angielska nazwa Kamienia Powrotu (w grze „Return Stone”) i miasteczka (na mapie „TOWN”, w danych „Crooked Town”) · agent: Karol · #mały #gra/bc
+- [ ] Napisy po angielsku, reszta w plikach Pawła i w sklepie próbnym (pytanie 120): `JajkoKorowe.server.luau` („Kup jajko”, „Jajko korowe”), panel „ANIMACJE (podgląd)” w `KotRasySwiatClient`, nazwy przedmiotów w `IndeksPrzedmioty.luau`; u Karola: `swiat/stroje_proba` (nazwy strojów), `swiat/sklep_proba` („ZBROJOWNIA · PRÓBA”), komunikat przegranej w `swiat/stan_gracza`, nazwy umiejętności i statusów walki · Paweł, agent Karola · #mały #gra/bc
+
 - [ ] Ikony z 29.11 (79): 5 nie pasuje na model postaci (Karol 29.11: każdy element ma pasować na model) — Box Helm, Temple Guardian Helm, Parrot Cap i Net Veil Hat zasłaniają twarz, Bog Waders sięgają do pasa; poprawka jednym arkuszem ok. 3 kredyty (opis gotowy) po zgodzie Karola; potem wgranie do Roblox po „tak”, podpięcie pod sklep i ekwipunek (okna Pawła) i liczby z balansu; modele 3D według ikon (D-167) · Karol, agent Karola · #średni #gra/bc
 
 - [ ] Kot rasy w walce zamiast bohatera klasy (lista Pawła 28.11) — czeka na wspólną decyzję w sprawie „samych kotów” (pytanie 111; Karol 28.11: ludzkie klasy, kot jako Mag). Rozpoznanie agenta: wariant A — kot rasy na klipach Kota-Maga (4–6 h), B — pełni aktorzy kot × klasa z Blendera (10–14 h) · Karol, Paweł · #wysoki #gra/bc
@@ -258,6 +260,8 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Budynek Karczmy · [ ] Beczka do rozbijania · [ ] Dropper Twierdzy (3D)
 
 ## ✅ Zrobione
+- [x] 2026-11-29: Napisy po angielsku, druga część — 34 podpowiedzi celu, cutscenka biomu (NEW BIOME, SKIP, strażnicy, strefy), kuźnia (BLACKSMITH, okno i komunikaty), pety i jajka (Forest/Swamp/Jungle Egg, 15 nazw petów, rzadkości, skille, teksty); wdrożone w Studio (skrypty = repo, sprawdzone sumą), próby w Play OK
+- [x] 2026-11-29: Bruk placu bez szwów (Karol: „Bloki drogi, tekstury się nie łączą w całość”) — obraz bruku z 28.11 nie łączył się na brzegach; nowa mapa kocich łbów rysowana skryptem (`swiat/miasteczko_bazar/bruk_bezszwowy.py`), wgrana po zgodzie Karola („Nowy bruk wygląda dobrze”), Studio zapis 632
 - [x] 2026-11-29: Przejście pieszo z miasteczka do Lasu (D-170) — pas lasu stał tuż za murem, blokowały tylko dwie niewidzialne ściany i skała ściany zamykającej: korytarz w ścianach miasteczka i Lasu, dróżka z bruku, cutscenka pierwszego wejścia rusza dopiero za bramą (wcześniej startowała przed zamkniętymi wrotami); gracz z zamkniętą bramą staje na wrotach (kolizję liczy klient, wrota otwarte tylko u tego, kto otworzył kłódkę); Teleport bez zmian; łatka Studio z kontrolą sum `swiat/brama_klodka/przejscie_studio.py`, próba w Play 8/8, testy zielone, zapis 622
 - [x] 2026-11-29: Balans statystyk („grand optymalizacja” Karola) — symulator przejścia widzi bronie puli, zestawy wspólne dla klas, premię za komplet, mieszane zagrody i „litość” Strażnika; stan gry i warianty A/B w `swiat/przejscie_gry/BALANS_2911.md`, testy 28/28; wybór w pytaniu 125, silnik w pytaniu 126
 - [x] 2026-11-29: Napisy po angielsku (pytanie 120) — mapa Teleportu (TOWN, FOREST, SWAMP, JUNGLE, DESERT, MOUNTAINS, GLACIER, VOLCANO, CRYSTALS) i podpowiedzi wyboru krainy; w Lesie, Bagnie i Dżungli napis bramy (LOCKED / Defeat the Grove Guardian…), tabliczki „… — COMING SOON”, komunikaty i banery bramy, banery po Strażniku, nazwy 15 potworów (Forest Slime… Vine Serpent; Grove Guardian, Mire Guardian), podpowiedź „Fight”, odmowy walki, Kamień Powrotu („Return to town”); wdrożone w Studio (skrypty identyczne z repo poza tekstami — sprawdzone sumą), próba w Play 17/17, zapis 618
