@@ -461,7 +461,7 @@ local function aktualizujTowarzyszy(dt: number, ukryte: boolean)
 				model.Parent = lokalne
 				animowane[u] = true
 				Rig.graj(u, "spoczynek")
-				nowyEfekt(u, petId, PP.unoszenie[petId] or 0)
+				pcall(nowyEfekt, u, petId, PP.unoszenie[petId] or 0) -- efekt rzadkości nie może zatrzymać peta
 				local start = cel
 				if p == gracz and poWykluciu then
 					start = poWykluciu.Position
@@ -803,7 +803,7 @@ local function ustawPetyZagrody()
 				animowane[u] = true
 				Rig.graj(u, "spoczynek")
 				u.t = math.random() * 2
-				nowyEfekt(u, w.pet, unoszenie)
+				pcall(nowyEfekt, u, w.pet, unoszenie)
 				local b = Instance.new("BillboardGui")
 				b.Name = "Imie"
 				b.Adornee = u.korzen
@@ -1529,7 +1529,7 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 		Rig.ustaw(u, CFrame.new(b))
 		animowane[u] = true
 		Rig.graj(u, "spoczynek")
-		nowyEfekt(u, a, 0)
+		pcall(nowyEfekt, u, a, 0)
 		table.insert(pokazowe, m)
 	elseif polecenie == "pokaz_usun" then
 		for _, m in pokazowe do
