@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Karola (Telegram: /promot dla agentów)
+- **Karol:** „Zrobię też taką komendę na Telegramie jak /promot Karol albo /promot Pawel i będziemy mogli promptować przez Telegram swoim agentom i dawać uwagi… Twórz instrukcje .md dla agenta Pawła”.
+- **Kod (agent):** `panel/bc/promoty.py` (kolejka, odpowiedzi na telefon bez tokenów i ścieżek), `panel/bc/telegram.py` (`/promot`, `/prompt`, `/kolejka`, `/uruchom`, `/usun`, `/pomoc`, wątek odpowiedzi agenta, nazwa bota z getMe), `panel/bc/rdzen.py` (sekcja `telegram_agent` tylko lokalna), Ustawienia → Telefon (włącznik), konsola `panel/narzedzia/promoty.py`, test `panel/testy/test_telegram_promot.py`; README i INSTALACJA (drugi bot, prywatność). Testy panelu 724 OK. Panel u Karola zrestartowany, `/promot` u Karola włączony (uwagi innych: kolejka).
+- **Instrukcja dla Pawła:** [[Telegram — polecenia dla agenta (instrukcja dla Pawła)]] (własny bot, prywatność, numery, plik ustawień, włącznik, próba; jak oddać log), wysłana na Telegram. Każdy przebieg idzie na subskrypcji właściciela komputera — dlatego uwagi drugiej osoby domyślnie czekają w kolejce.
+
 ## 2026-11-29 · Claude Code u Pawła (Acorny v2 według wytycznych „chunky toy” — obok starego)
 - **Pytanie Pawła** (z wklejonymi wytycznymi stylu: masywne bryły, głowa 45–55% wysokości, jeden akcent, czyste kolory, porządna hierarchia): „jak byś przebudował go, nie usuwając tego starego?”.
 - **Krótki audyt:** pety jajka Lasu w grze nie powstają w Luau, tylko w modułach Pythona Karola (`swiat/postacie/zoledziak.py` i cztery kolejne, wspólne `pety_lesne.py`) i idą przez Blendera ze szkieletem `Root > Tulow > {Czapka > Ogonek, RekaL, RekaP, NogaL, NogaP}` i klipami spoczynek, chod, radosc, wyklucie. Żołędziak z gry jest smukły (ciało 1,0 × 1,42), ma ręce-patyczki z rozgałęzionymi palcami, cienkie pasy czapki i żyłkę liścia, i nie ma żadnego akcentu.
