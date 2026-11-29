@@ -49,6 +49,10 @@ python -B swiat/bramy_krain/zbuduj.py            # Studio w trybie Edit
 python -B swiat/brama_klodka/testy/proba_krola.py <folder poza repo> --bramy-krain   # próba w Play z filmem
 ```
 
+## Próba w Play (29.11.2026)
+
+`python -B swiat/brama_klodka/testy/proba_krola.py <folder poza repo> --bramy-krain [--brama bagno|dzungla|pustynia]` (ten sam Play co scenka króla): **brama do Bagna** B01–B04 OK (kłódka-żaba, wyrzut klucza, scenka do końca, oba skrzydła otwarte, zapora zdjęta); **brama do Dżungli** — kłódka z wężem, wyrzut klucza, scenka do końca („HISSS!”, skrzydła otwarte). Brama do Pustyni: wykryta i zamknięta z kłódką z klocków, scenki nie próbowano. Do prób dalszych krain próba ustawia też atrybuty wcześniejszych strażników (serwer pasa cofa gracza bez nich).
+
 ## Do decyzji (pytanie w `B&C/Produkcja/Pytania otwarte.md`)
 
 - czy klucz ma wypadać ze strażnika już w walce (ekran walki Pawła) zamiast błysku w miejscu strażnika po walce;
