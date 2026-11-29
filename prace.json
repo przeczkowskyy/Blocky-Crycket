@@ -2,8 +2,24 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T12:42:53+01:00",
+ "aktualizacja": "2026-11-29T12:42:56+01:00",
  "prace": [
+  {
+   "id": "miasto-wyglad-2911",
+   "tytul": "Miasteczko: podloga, miasto w tle, wyglad fontanny",
+   "stan": "w_toku",
+   "start": "2026-11-29T12:42:56+01:00",
+   "koniec_szacowany": "2026-11-29T16:00:00+01:00",
+   "aktualizacja": "2026-11-29T12:42:56+01:00",
+   "obszary": [
+    "swiat/miasteczko_bazar/**",
+    "swiat/miasteczko_bazar_gra/**",
+    "studio:MiasteczkoBazar",
+    "studio:MiasteczkoBazarGra"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
   {
    "id": "walka-skin-2911",
    "tytul": "Walka: bohater gracza w walce wyglada jak postac gracza (rasa, stroj)",
