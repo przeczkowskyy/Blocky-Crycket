@@ -1,0 +1,27 @@
+{
+ "id": "r-20261129-203823-8682",
+ "tytul": "Rzadkie pety: popis i efekty rzadkości w grze, scenka jajka z popisem",
+ "opis_md": "**Rzadkie pety: popis i efekty rzadkości w grze; scenka jajka z popisem peta (propozycja D-180, pytanie 128 — wariant b).**\n\n- Epickie (sówka, ognik, bożek) i legendarne (jelonek, wydra, jaguar): świecący krąg pod łapami, krążące kulki; legendarne większy krąg, iskry w górę, trzy kulki po pochylonych orbitach ze śladem. Pozostałe — tylko ruch.\n- Co kilka sekund w spoczynku klip „popis” z modelu: jaguar skacze z zamachem łapą i ryczy (dymek „ROAR!”, po nim „mew”), jelonek tupie, wydra unosi perłę, bożek obraca głowę, sówka rozkłada skrzydła, ognik strzela płomieniem. W chwili uderzenia — fala światła.\n- Scenka jajka (plik Pawła): rzadki pet po wyłonieniu robi swój popis; dodane dźwięki z arkusza efektów gry (świst słońca, czar, brzdęk iskier, konfetti, dżingiel, ryk jaguara) — nic nie wgrywano.\n- Próba Play (`proba_play.py --dzungla`): efekty widać przy pecie i za graczem, zakup wylosował epickiego bożka — scenka bez błędów w konsoli. Popisu jaguara w scence nie złapałem na zrzucie — próba bez zakupu: `workspace:SetAttribute(\"JajkoTestPokazu\", \"jajko_dzungli:jaguarek\")` u klienta przy jaju Dżungli.\n- Liczby robocze: `swiat/pety_proba/ustawienia.json` → `efekty_rzadkosci`.\n\nObrazy: jaguar z efektem w grze, klatki popisu jaguara (Blender), pięć petów Dżungli w grze, klatki popisu bożka.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-29T20:38:23+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Rejestr decyzji.md",
+   "etykieta": "D-180"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Pytania otwarte.md",
+   "etykieta": "Pytanie 128"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg"
+ ],
+ "gra": "bc"
+}

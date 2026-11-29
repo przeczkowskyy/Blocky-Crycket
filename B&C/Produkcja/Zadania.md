@@ -8,7 +8,8 @@ tags: [produkcja, zadania]
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [x] 2026-11-29: kreskówkowe niebo (`Lighting.NieboKreskowka`, `swiat/niebo/`), tekstury Lasu, Bagna i Dżungli bez szwów (23 obrazy LpS*), dźwięk kliknięć wszystkich przycisków (`DzwiekiUIClient`) — sesja główna 29.11 #gra/bc
-- [ ] Stały ciemny obrys obiektów w krainach (Paweł, sesja 29.11: „obrysy na stałe, nie silnikiem”) — próba trzech sposobów na wycinku Lasu (Highlight na grupach, ramki na ścianach klocków, siatka z Blendera z obrysem), wybór po zrzutach · agent Karola · #wysoki #gra/bc
+- [x] 2026-11-29: stały ciemny obrys klocków w Lesie, Bagnie i Dżungli (Paweł, sesja 29.11) — ramka na ścianach klocków, `ObrysKlockowClient` (Highlight i SelectionBox odrzucone po próbie) #gra/bc
+- [ ] Obrys klocków także w miasteczku i na arenach walki? (dziś tylko krainy; miasteczko ma własną kreskę) · Karol / Paweł · #mały #gra/bc
 - [ ] Dźwięki napełniania drzewka umiejętności i animacja ładowania przy zakupie (sesja 29.11) — okna Pawła (`SkillTreeClient`, `ShopClient`) · Paweł · #mały #gra/bc
 - [ ] Paweł i Karol: obejrzeć film scenki „król daje klucz” (panel) i scenki bramy do Bagna; uwagi do ruchu króla i kota · Paweł, Karol · #wysoki #gra/bc
 - [ ] Paweł: arkusz kluczy Pustyni (klucz, kłódka, ogniwo) — pytanie 132 · Paweł · #średni #gra/bc

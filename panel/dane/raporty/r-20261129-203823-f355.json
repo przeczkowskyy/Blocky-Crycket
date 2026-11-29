@@ -1,0 +1,31 @@
+{
+ "id": "r-20261129-203823-f355",
+ "tytul": "Pety Lasu i Bagna z podglądów Pawła w grze (plansze z Blendera)",
+ "opis_md": "**Pety jajek Lasu i Bagna w grze — z podglądów Pawła, przez nasz pipeline z Blendera (propozycja D-179).**\n\n- Las: podgląd Pawła „wersja 1” (Acorny-rycerz, Mossy Snail-wyścigowiec, Leaf Fox-ninja, Glow Owl w kapeluszu, Grove Fawn z pisklęciem w porożu).\n- Bagno: bryły według arkuszy Pawła (Cattail, Lily Turtle, Dragonfly, Wisp, Pearl Otter).\n- Droga: `tools/pety_przebudowa_eksport.py las bagno` (podgląd budowany w Studio poza Workspace — podglądów Pawła nic nie rusza) → `swiat/postacie/przebudowa_dane/` → przełącznik w modelach (stare klocki zostają) → `przebuduj.py` (plansze, ikony, FBX/GLB, kontrola zgodna) → `dane_petow.py` → `zbuduj.py --skrypty`.\n- Te same kości i klipy co dotąd; 45–94 części na peta.\n- Jedna zmiana względem podglądu: perła wydry niżej, na piersi jak w arkuszu (w podglądzie zasłaniała pyszczek).\n- Testy pakietu petów przechodzą; próba Play Dżungli bez błędów naszych skryptów.\n\nObrazy: plansza Lasu, plansza Bagna, wydra po poprawce.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-29T20:38:23+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/pety_proba/podglad/pety_lesne.jpg",
+   "etykieta": "Plansza Lasu"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/pety_proba/podglad/pety_bagna.jpg",
+   "etykieta": "Plansza Bagna"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Rejestr decyzji.md",
+   "etykieta": "D-179"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}
