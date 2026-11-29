@@ -54,7 +54,16 @@ def zapisz(rejestr, d):
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    os.replace(tmp, rejestr)
+    # repo leży w OneDrive: synchronizacja potrafi na chwilę zablokować plik (WinError 5) — ponów, zamiast przerywać
+    # wgrywanie w połowie (29.11.2026: przerwane po 51 z 79 obrazów)
+    for proba in range(20):
+        try:
+            os.replace(tmp, rejestr)
+            return
+        except PermissionError:
+            if proba == 19:
+                raise
+            time.sleep(0.5)
 
 
 KTO = r"""
