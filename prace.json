@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T19:34:25+01:00",
+ "aktualizacja": "2026-11-29T19:35:03+01:00",
  "prace": [
   {
    "id": "bramy-2911",
@@ -34,6 +34,21 @@
     "swiat/miasteczko_bazar",
     "studio:MiasteczkoBazar",
     "swiat/las_pas*"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "pety-2911",
+   "tytul": "Pety: limit czesci, plansze z Blendera, pety Lasu i Bagna, rzadkie",
+   "stan": "w_toku",
+   "start": "2026-11-29T19:35:03+01:00",
+   "koniec_szacowany": "2026-11-29T23:35:03+01:00",
+   "aktualizacja": "2026-11-29T19:35:03+01:00",
+   "obszary": [
+    "swiat/pety_proba",
+    "swiat/postacie/przebudowa_dane/*",
+    "src/client/JajkoKoroweClient*"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
