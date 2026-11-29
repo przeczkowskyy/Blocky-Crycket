@@ -2,8 +2,21 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T10:51:02+01:00",
+ "aktualizacja": "2026-11-29T10:51:06+01:00",
  "prace": [
+  {
+   "id": "balans-2911",
+   "tytul": "Balans statystyk: bronie puli, zestawy zbroi, potwory",
+   "stan": "w_toku",
+   "start": "2026-11-29T10:51:06+01:00",
+   "koniec_szacowany": "2026-11-29T13:00:00+01:00",
+   "aktualizacja": "2026-11-29T10:51:06+01:00",
+   "obszary": [
+    "swiat/przejscie_gry/**"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
   {
    "id": "napisy-ang-2911",
    "tytul": "Napisy po angielsku w krainach i na mapie Teleportu",
