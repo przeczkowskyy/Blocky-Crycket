@@ -142,13 +142,13 @@ class TestLogiki(unittest.TestCase):
     def test_2b_obieg_klucz_otwarcie_zapis(self):
         sklep = AtrapaProfilu()
         st = LB.z_profilu(sklep.czytaj(D["pakiet"]))                        # nowy gracz
-        ctx = {"wczytany": True, "w_miasteczku": True, "ma_rase": True, "s_w_miasteczku": 6.0, "s_od_wejscia": 9.0}
-        dac, powod = LB.klucz_po_wejsciu(D, st, ctx)
+        ctx = {"wczytany": True, "odleglosc": 12.0, "s_od_ostatniej": None}
+        dac, powod = LB.klucz_od_krola(D, st, ctx)
         self.assertTrue(dac)
         st = LB.po_kluczu(st)
         self.assertTrue(sklep.zapisz(D["pakiet"], LB.do_profilu(D, st))["ok"])
         # drugi raz klucza nie dostanie
-        self.assertEqual(LB.klucz_po_wejsciu(D, st, ctx), (False, "juz_ma"))
+        self.assertEqual(LB.klucz_od_krola(D, st, ctx), (False, "juz_ma"))
         # wyjście i ponowne wejście: stan z profilu
         st = LB.z_profilu(sklep.czytaj(D["pakiet"]))
         self.assertEqual(st, {"klucz": True, "otwarta": False})
@@ -159,7 +159,7 @@ class TestLogiki(unittest.TestCase):
         st = LB.z_profilu(sklep.czytaj(D["pakiet"]))                        # ponowne wejście
         self.assertEqual(st, {"klucz": True, "otwarta": True})
         self.assertEqual(LB.otworz(D, st, {"odleglosc": 6.0, "s_od_ostatniej": None}), (False, "juz_otwarta"))
-        self.assertEqual(LB.klucz_po_wejsciu(D, st, ctx), (False, "juz_ma"))
+        self.assertEqual(LB.klucz_od_krola(D, st, ctx), (False, "juz_ma"))
 
     def test_2c_wpis_przechodzi_regule_zapisu_stanu_gracza(self):
         # ten sam wpis sprawdzany regułami z swiat/stan_gracza (czyste_dane_pakietu), gdy da się je wczytać
@@ -196,11 +196,16 @@ class TestLogiki(unittest.TestCase):
         self.assertEqual(LB.otworz(D, kl, {"odleglosc": 3.0, "s_od_ostatniej": 0.5}), (False, "zbyt_szybko"))
         self.assertGreater(z, D["otwarcie"]["zasieg_prompta"])              # serwer ma zapas ponad zasięg podpowiedzi
 
-    def test_2e_klucz_w_pierwszych_dwoch_minutach(self):
-        K = D["klucz"]
-        self.assertLessEqual(K["opoznienie_s"], 30.0)
-        self.assertLess(K["awaryjnie_s"] + K["opoznienie_s"], 120.0)
-        self.assertGreater(K["promien_miasteczka"], 100.0)                  # miasteczko to ok. 85 × 120 st od bramy
+    def test_2e_klucz_od_krola_w_zasiegu_krola(self):
+        """Klucz daje król (29.11): serwer musi przyjąć prośbę z każdego miejsca, z którego rusza scenka króla."""
+        K, KR = D["klucz"], D["krol"]
+        x, _, z = KR["miejsce"]
+        najdalej = math.hypot(x, z) + KR["zasieg_startu"] + 2.0               # gracz po drugiej stronie króla + krok
+        self.assertLessEqual(najdalej, K["zasieg"])
+        self.assertEqual(LB.klucz_od_krola(D, LB.nowy_stan(), {"wczytany": True, "odleglosc": najdalej,
+                                                               "s_od_ostatniej": None}), (True, "od_krola"))
+        self.assertGreater(K["odstep_s"], 0.5)
+        self.assertEqual(D["tryb_proby"]["atrybut"], "ScenkaZawsze")
 
 
 # ====================================================================================== 3. Luau w luau_mini
@@ -244,7 +249,8 @@ class TestLuau(unittest.TestCase):
 
 # ====================================================================================== 4. źródła Luau
 class TestZrodel(unittest.TestCase):
-    PLIKI = ("DaneBramy.luau", "LogikaBramy.luau", "ScenkaBramy.luau", "SerwerBramy.server.luau", "KlientBramy.client.luau")
+    PLIKI = ("DaneBramy.luau", "LogikaBramy.luau", "ScenkaBramy.luau", "SerwerBramy.server.luau", "KlientBramy.client.luau",
+             "KrolBramy.luau", "RigKrola.luau", "KotScenki.luau")
 
     def test_4a_pliki_parsuja_sie(self):
         if LM is None:

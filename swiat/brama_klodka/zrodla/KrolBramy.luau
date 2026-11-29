@@ -1,0 +1,559 @@
+--[[
+	KrolBramy — król przy Bramie Leśnej i scenka „król daje klucz” (ModuleScript; używa go tylko KlientBramy).
+	Zastępuje poglądową scenkę Pawła z 29.11 (src/client/KluczOdStraznikaClient — przeniesiona do pakietu bramy za zgodą
+	Pawła; lista uwag: B&C/Produkcja/Raport dla Karola 2026-11-29 — zmiany u Pawła.md, sekcja 2).
+
+	Król to NPC z modułu swiat/postacie/npc_krol.py (Blender: plansze i film rzutu), złożony u klienta z klocków modułem
+	RigNpc pakietu npc_gra (kopia w Moduly) z danych RigKrola (swiat/brama_klodka/dane_krola.py) — klipy spoczynek,
+	powitanie i rzut (sięga za plecy, pokazuje klucz, zamach z przeniesieniem ciężaru i uniesioną nogą, krok i rzut nad
+	głową). Klucz, kłódka i ogniwa to modele z Blendera (ScenkaBramy.klucz / zbudujZamek, swiat/postacie/klucze_bram.py).
+
+	Przebieg (wszystko lokalnie u gracza, jedno ujęcie po drugim):
+		1. gracz podchodzi do króla z wykrzyknikiem (D.krol.zasieg_startu) — sterowanie i kamera przechodzą na scenkę;
+		2. król odwraca się do kota, sięga za plecy, pokazuje klucz (dymek TAKE THIS KEY!), bierze zamach i rzuca;
+		3. klucz leci łukiem, kot łapie go obiema łapami (GOT IT!) — w tej chwili klient prosi serwer o klucz
+		   („kluczOdKrola”: klucz przyznaje król, nie serwer po 5 s); kot unosi klucz i biegnie pod kłódkę;
+		4. kot skacze, wbija klucz w kłódkę i wisi na nim — klient prosi o otwarcie („otworz”), a po odpowiedzi „scenka”
+		   gra dalszy ciąg scenki bramy od przekręcenia (ScenkaBramy, D.scena.kontynuacja): klucz się przekręca, kot
+		   przechyla się z nim, kłódka pęka, kot spada, łańcuchy opadają, wrota się otwierają;
+		5. król żegna się (GOOD LUCK!), wiruje i znika w iskrach; kamera wraca za gracza, sterowanie wraca.
+	Ruch łap kota: klipy jako KeyframeSequence na awatarze gracza (rejestrowane w KeyframeSequenceProvider — działa
+	w Studio, jak klipy kotów ras); kot ras Pawła (KotRasySwiatClient) przepisuje pozę stawów awatara, gdy skrypt Animate
+	postaci jest wyłączony (ta sama droga co trening AFK) — pliki Pawła bez zmian. Bez kota widać zwykły awatar.
+]]
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local Moduly = script.Parent
+local RigNpc = require(Moduly:WaitForChild("RigNpc"))
+local RIG = require(Moduly:WaitForChild("RigKrola"))
+local S = require(Moduly:WaitForChild("ScenkaBramy"))
+local Kot = require(Moduly:WaitForChild("KotScenki"))
+local kotGracza = Kot.kotGracza
+
+local K = {}
+local gracz = Players.LocalPlayer
+local UP = Vector3.yAxis
+local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+local TUSZ = Color3.fromRGB(46, 32, 34)
+local POMARANCZ, NIEBIESKI, ZIELONY = Color3.fromRGB(240, 138, 29), Color3.fromRGB(47, 155, 232), Color3.fromRGB(96, 196, 84)
+local ISKRY = "rbxasset://textures/particles/sparkles_main.dds"
+local DYM = "rbxasset://textures/particles/smoke_main.dds"
+-- klucz w pięści: główka wzdłuż −Z dłoni (przy przedramieniu do przodu — w górę), lico wzdłuż −Y dłoni
+local W_PIESCI = CFrame.new(0, -0.05, 0) * CFrame.Angles(-math.pi / 2, 0, 0)
+
+------------------------------------------------------------------ pomocnicze
+local function etap(kontener, nazwa)
+	if kontener then
+		kontener:SetAttribute("KrolScena", nazwa)
+	end
+end
+
+local function czekaj(czas, krok)
+	local t0 = os.clock()
+	while true do
+		local u = math.min(1, (os.clock() - t0) / czas)
+		if krok then
+			krok(u, os.clock() - t0)
+		end
+		if u >= 1 then
+			break
+		end
+		RunService.Heartbeat:Wait()
+	end
+end
+
+local function grunt(p, wyklucz)
+	local par = RaycastParams.new()
+	par.FilterType = Enum.RaycastFilterType.Exclude
+	par.FilterDescendantsInstances = wyklucz
+	par.RespectCanCollide = true
+	local r = workspace:Raycast(p + UP * 25, -UP * 60, par)
+	return if r then r.Position else p
+end
+
+local function poziomo(v)
+	local w = Vector3.new(v.X, 0, v.Z)
+	return if w.Magnitude > 1e-3 then w.Unit else Vector3.new(0, 0, -1)
+end
+
+------------------------------------------------------------------ rig króla: kość w świecie (łańcuch Motor6D od korzenia)
+local function cfKosci(u, i)
+	local k = u.dane.kosci[i]
+	local rodzic = if k[2] == 0 then u.korzen.CFrame else cfKosci(u, k[2])
+	local m = u.motory[i]
+	return rodzic * m.C0 * m.Transform * m.C1:Inverse()
+end
+
+local function wzrok(krol, cel)
+	-- obrót głowy i tułowia ku celowi (radiany, jak w KlientNpc): głowa do 60°, tułów do 20°
+	if not cel then
+		return 0, 0
+	end
+	local lp = krol.cf:PointToObjectSpace(cel)
+	local kat = math.atan2(-lp.X, -lp.Z)
+	kat = math.clamp(kat, -math.rad(80), math.rad(80))
+	return math.clamp(kat * 0.3, -math.rad(20), math.rad(20)), math.clamp(kat * 0.7, -math.rad(60), math.rad(60))
+end
+
+------------------------------------------------------------------ król
+function K.miejsce(D, b, wyklucz)
+	local KR = D.krol
+	local p = b.ramka * Vector3.new(KR.miejsce[1], KR.miejsce[2], KR.miejsce[3])
+	local cel = b.ramka * Vector3.new(KR.patrz[1], KR.patrz[2], KR.patrz[3])
+	local stopy = grunt(p, wyklucz or {})
+	return CFrame.lookAt(stopy, Vector3.new(cel.X, stopy.Y, cel.Z))
+end
+
+local function tabliczka(D, krol)
+	local glowa = krol.u.kosci[RIG.glowa]
+	local s = D.krol.skala
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "Wykrzyknik"
+	bb.Size = UDim2.fromScale(2.4, 3.2)
+	bb.StudsOffsetWorldSpace = Vector3.new(0, 3.6 * s, 0)
+	bb.AlwaysOnTop, bb.LightInfluence, bb.MaxDistance = false, 0, D.krol.widac_z
+	bb.Adornee = glowa
+	local l = Instance.new("TextLabel")
+	l.BackgroundTransparency, l.Size, l.TextScaled = 1, UDim2.fromScale(1, 1), true
+	l.FontFace, l.Text, l.TextColor3 = FONT, "!", Color3.fromRGB(255, 214, 60)
+	local st = Instance.new("UIStroke")
+	st.Thickness, st.Color = 4, TUSZ
+	st.Parent = l
+	local sk = Instance.new("UIScale")
+	sk.Parent = l
+	l.Parent = bb
+	bb.Parent = krol.folder
+	TweenService:Create(sk, TweenInfo.new(0.5, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Scale = 1.25 }):Play()
+	krol.wykrzyknik = bb
+	local nb = Instance.new("BillboardGui")
+	nb.Name = "Imie"
+	nb.Size = UDim2.fromScale(8, 1.2)
+	nb.StudsOffsetWorldSpace = Vector3.new(0, 2.0 * s, 0)
+	nb.LightInfluence, nb.MaxDistance = 0, 60
+	nb.Adornee = glowa
+	local n = Instance.new("TextLabel")
+	n.BackgroundTransparency, n.Size, n.TextScaled = 1, UDim2.fromScale(1, 1), true
+	n.FontFace, n.Text, n.TextColor3 = FONT, D.krol.imie .. " · " .. D.krol.rola, Color3.new(1, 1, 1)
+	local ns = Instance.new("UIStroke")
+	ns.Thickness, ns.Color = 2, TUSZ
+	ns.Parent = n
+	n.Parent = nb
+	nb.Parent = krol.folder
+	krol.imie = nb
+end
+
+function K.postaw(D, b)
+	local folder = Instance.new("Folder")
+	folder.Name = "BramaKrol"
+	local model, u = RigNpc.zbuduj(RIG, D.krol.skala, "KrolBramy")
+	model.Parent = folder
+	local krol = { folder = folder, model = model, u = u, t = 0 }
+	krol.cf = K.miejsce(D, b, { gracz.Character, folder })
+	krol.spoczynek = krol.cf
+	RigNpc.ustaw(u, krol.cf)
+	RigNpc.graj(u, "spoczynek")
+	RigNpc.krok(u, 0)
+	tabliczka(D, krol)
+	folder.Parent = workspace
+	return krol
+end
+
+function K.usun(krol)
+	if krol and krol.folder then
+		krol.folder:Destroy()
+		krol.folder = nil
+	end
+end
+
+-- spoczynek (bez scenki): oddech i wzrok ku graczowi; daleko — bez ruchu
+function K.krok(D, krol, dt)
+	if not krol.folder or krol.scena then
+		return
+	end
+	local hrp = gracz.Character and gracz.Character:FindFirstChild("HumanoidRootPart")
+	local d = if hrp then (hrp.Position - krol.cf.Position).Magnitude else math.huge
+	if d > D.krol.rusza_z then
+		return
+	end
+	local tulow, glowa = wzrok(krol, if d < 25 and hrp then hrp.Position else nil)
+	krol.tulow = (krol.tulow or 0) + (tulow - (krol.tulow or 0)) * math.min(1, dt * 4)
+	krol.glowa = (krol.glowa or 0) + (glowa - (krol.glowa or 0)) * math.min(1, dt * 4)
+	RigNpc.krok(krol.u, dt, krol.tulow, krol.glowa)
+end
+
+function K.odleglosc(krol)
+	local hrp = gracz.Character and gracz.Character:FindFirstChild("HumanoidRootPart")
+	if not (hrp and krol and krol.folder) then
+		return math.huge
+	end
+	return (Vector3.new(hrp.Position.X, 0, hrp.Position.Z) - Vector3.new(krol.cf.Position.X, 0, krol.cf.Position.Z)).Magnitude
+end
+
+------------------------------------------------------------------ efekty
+local function iskry(rodzic, ile, kolor, rozmiar, predkosc)
+	local e = Instance.new("ParticleEmitter")
+	e.Texture = ISKRY
+	e.Rate = 0
+	e.Lifetime = NumberRange.new(0.4, 0.9)
+	e.Speed = NumberRange.new(predkosc * 0.5, predkosc)
+	e.SpreadAngle = Vector2.new(180, 180)
+	e.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, rozmiar), NumberSequenceKeypoint.new(1, 0) })
+	e.Color = ColorSequence.new(kolor)
+	e.LightEmission = 1
+	e.Drag = 3
+	e.Parent = rodzic
+	e:Emit(ile)
+	task.delay(1.2, function()
+		e:Destroy()
+	end)
+end
+
+local function kotwica(folder, cf)
+	local p = Instance.new("Part")
+	p.Name = "KrolKotwica"
+	p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch = true, false, false, false
+	p.Transparency = 1
+	p.Size = Vector3.new(0.4, 0.4, 0.4)
+	p.CFrame = cf
+	p.Parent = folder
+	return p
+end
+
+------------------------------------------------------------------ scenka
+-- opcje: zamek, kontener, prosOKlucz() → bool, otworz() → bool (czeka na „scenka”), sterowanie(wlacz)
+function K.graj(D, b, krol, opcje)
+	local KR = D.krol
+	local kont = opcje.kontener
+	local char = gracz.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not (hrp and hum and krol and krol.folder) then
+		return false
+	end
+	krol.scena = true
+	krol.wykrzyknik.Enabled = false
+	etap(kont, "start")
+	opcje.sterowanie(false)
+	hum:MoveTo(hrp.Position)
+	local kam = workspace.CurrentCamera
+	local stareFov = kam.FieldOfView
+	kam.CameraType = Enum.CameraType.Scriptable
+	local u = krol.u
+	local ruch = Kot.ruch(kont)
+	local klucz = S.klucz(D, krol.folder)
+	klucz.ustawPunkt(CFrame.new(0, -500, 0))
+	local polaczenia = {}
+	local function laczenie(c)
+		table.insert(polaczenia, c)
+		return c
+	end
+	-- jedna pętla klatek: rig króla i jego wzrok, kamera (ujęcia płynnie), klucz (w dłoni króla, w locie, w łapie)
+	local stan = { kamCel = kam.CFrame, kamTempo = 4, fovCel = 55, kluczW = nil, glowaKat = 0, tulowKat = 0, patrz = nil,
+		kamera = true }
+	laczenie(RunService.Heartbeat:Connect(function(dt)
+		if stan.krolRusza ~= false and krol.folder then
+			local t, g = 0, 0
+			if stan.patrz then
+				t, g = wzrok(krol, stan.patrz)
+			end
+			stan.tulowKat += (t - stan.tulowKat) * math.min(1, dt * 6)
+			stan.glowaKat += (g - stan.glowaKat) * math.min(1, dt * 6)
+			RigNpc.krok(u, dt, stan.tulowKat, stan.glowaKat)
+		end
+		if stan.kluczW == "krol" then
+			klucz.ustawPunkt(cfKosci(u, RIG.dlon) * W_PIESCI)
+		elseif stan.kluczW == "kot" then
+			local _, lapa = kotGracza()
+			if lapa then
+				klucz.ustawPunkt(lapa.CFrame * W_PIESCI)
+			end
+		end
+		if stan.kamera then
+			local a = math.min(1, dt * stan.kamTempo)
+			kam.CFrame = kam.CFrame:Lerp(stan.kamCel, a)
+			kam.FieldOfView += (stan.fovCel - kam.FieldOfView) * a
+		end
+	end))
+	local function ujecie(cf, tempo, fov)
+		stan.kamCel = cf
+		stan.kamTempo = tempo or 4
+		stan.fovCel = fov or stan.fovCel
+	end
+	local wynik = false
+	local ok, blad = pcall(function()
+		-- 1. kot patrzy na króla, król odwraca się do kota
+		local P = hrp.Position
+		local kierunek = poziomo(krol.cf.Position - P)
+		local prawo = kierunek:Cross(UP)
+		hrp.CFrame = CFrame.lookAt(P, P + kierunek)
+		local glowaKrola = krol.cf.Position + UP * (5.6 * KR.skala)
+		ujecie(CFrame.lookAt(P - kierunek * 6 + prawo * 3 + UP * 3.2, glowaKrola - UP * 0.6), 3.5, 52)
+		stan.patrz = P + UP * 2
+		local zwrot0 = krol.cf
+		local zwrot1 = CFrame.lookAt(krol.cf.Position, Vector3.new(P.X, krol.cf.Position.Y, P.Z))
+		czekaj(0.55, function(a)
+			krol.cf = zwrot0:Lerp(zwrot1, S.wolno(a))
+			RigNpc.ustaw(u, krol.cf)
+		end)
+		-- 2. rzut: sięga za plecy, pokazuje klucz, zamach, krok i rzut
+		etap(kont, "rzut")
+		local Z = RIG.zdarzenia
+		stan.patrz = nil -- głowę i tułów prowadzi klip rzutu
+		RigNpc.graj(u, "rzut", 0.2)
+		local t0 = os.clock()
+		local function doChwili(t)
+			while os.clock() - t0 < t do
+				RunService.Heartbeat:Wait()
+			end
+		end
+		local lice = poziomo(P - krol.cf.Position)
+		local bokKrola = lice:Cross(UP)
+		ujecie(CFrame.lookAt(krol.cf.Position + lice * 8.5 - bokKrola * 3.5 + UP * 4.6, glowaKrola - UP * 1.2), 3, 50)
+		doChwili(Z.chwyt)
+		stan.kluczW = "krol"
+		S.dzwiek(D, "brzdek")
+		doChwili(Z.pokaz)
+		S.dymek(D, u.kosci[RIG.glowa], D.teksty.krol_klucz, POMARANCZ, 3.4 * KR.skala, 1.7, 5)
+		local dlonKrola = cfKosci(u, RIG.dlon).Position
+		iskry(kotwica(krol.folder, CFrame.new(dlonKrola)), 10, Color3.fromRGB(255, 226, 120), 0.7, 5)
+		doChwili(Z.pokaz + 0.55)
+		-- ujęcie z boku na obu: król po lewej, kot po prawej
+		local srodek = (krol.cf.Position + P) / 2
+		local dl = (krol.cf.Position - P).Magnitude
+		ujecie(CFrame.lookAt(srodek - bokKrola * (dl * 0.75 + 7) + lice * 2.5 + UP * 3.4, srodek + UP * 2.4), 4.5, 55)
+		doChwili(Z.puszczenie)
+		-- 3. lot klucza łukiem do łap kota
+		etap(kont, "lot")
+		stan.kluczW = nil
+		S.dzwiek(D, "rzut")
+		task.delay(Z.koniec - Z.puszczenie + 0.05, function()
+			if krol.folder and stan.krolRusza ~= false then
+				RigNpc.graj(u, "spoczynek", 0.3)
+			end
+		end)
+		local p0 = klucz.cf
+		local lot = KR.lot_klucza_s
+		task.delay(math.max(0, lot - 0.5), function() -- chwila złapania w klipie „lapie” (0,5 s) = przylot klucza
+			ruch:graj("lapie", 0.1)
+		end)
+		local tl = os.clock()
+		while true do
+			local a = math.min(1, (os.clock() - tl) / lot)
+			local _, lapa = kotGracza()
+			local cel = if lapa then lapa.CFrame * W_PIESCI else CFrame.new(P + UP * 2)
+			local poz = p0.Position:Lerp(cel.Position, a) + UP * (KR.wysokosc_lotu * math.sin(math.pi * a))
+			local obrot = p0.Rotation:Lerp(cel.Rotation, a * a) * CFrame.Angles((1 - a) * math.pi * 5, 0, (1 - a) * 1.2)
+			klucz.ustawPunkt(CFrame.new(poz) * obrot)
+			if a >= 1 then
+				break
+			end
+			RunService.Heartbeat:Wait()
+		end
+		-- 4. złapany: dymek, iskry, prośba do serwera o klucz
+		etap(kont, "zlapany")
+		stan.kluczW = "kot"
+		S.dzwiek(D, "zlapanie")
+		S.dzwiek(D, "brzdek")
+		local _, lapa, glowaKota = kotGracza()
+		if lapa then
+			iskry(lapa, 18, Color3.fromRGB(255, 230, 130), 0.9, 7)
+		end
+		if glowaKota then
+			S.dymek(D, glowaKota, D.teksty.kot_klucz, NIEBIESKI, 2.4, 1.3, 3.6)
+		end
+		ujecie(CFrame.lookAt(P - kierunek * -5.2 + prawo * 2.2 + UP * 2.4, P + UP * 1.4), 5, 50)
+		stan.patrz = P + UP * 2
+		task.spawn(opcje.prosOKlucz)
+		task.wait(1.25)
+		-- 5. bieg pod kłódkę
+		etap(kont, "marsz")
+		ruch:oddaj()
+		local zamek = opcje.zamek
+		local pod = b.ramka * Vector3.new(0, 0, 2.4)
+		local cel = Vector3.new(pod.X, hrp.Position.Y, pod.Z)
+		local predkosc = hum.WalkSpeed
+		hum.WalkSpeed = math.max(predkosc, 16)
+		hum:MoveTo(cel)
+		local tm = os.clock()
+		while os.clock() - tm < 3.5 do
+			local h = hrp.Position
+			local zaKotem = poziomo(cel - h)
+			ujecie(CFrame.lookAt(h - zaKotem * 7 + zaKotem:Cross(UP) * 3 + UP * 4, h + zaKotem * 4 + UP * 2), 4, 55)
+			if (Vector3.new(h.X, 0, h.Z) - Vector3.new(cel.X, 0, cel.Z)).Magnitude < 0.8 then
+				break
+			end
+			RunService.Heartbeat:Wait()
+		end
+		hum.WalkSpeed = predkosc
+		hum:MoveTo(hrp.Position)
+		stan.patrz = zamek.dziurka.Position
+		-- 6. skok, wbicie klucza w kłódkę, wiszenie
+		etap(kont, "skok")
+		local start = CFrame.lookAt(Vector3.new(cel.X, hrp.Position.Y, cel.Z), Vector3.new(cel.X, hrp.Position.Y, cel.Z) + b.las)
+		hrp.CFrame = start
+		ujecie(CFrame.lookAt(b.ramka * Vector3.new(-6.5, 4.2, 9.5), b.ramka * Vector3.new(0, 4.6, 1.2)), 4, 55)
+		ruch:graj("skok", 0.08)
+		task.wait(0.2)
+		S.dzwiek(D, "skok")
+		hrp.Anchored = true
+		local poKluczu = S.pozaKlucza(b, zamek, -0.3, 0) * klucz.rel
+		local chwyt = poKluczu * Vector3.new(0, 0.55 * (D.modele.skala_klucza or 1), 0) -- główka klucza
+		local wiszenie = CFrame.lookAt(chwyt - UP * 1.9 + b.przod * 0.35, chwyt - UP * 1.9 + b.przod * 0.35 + b.las)
+		local z0 = hrp.CFrame
+		local kZ = klucz.cf
+		czekaj(0.4, function(a)
+			local e = S.wyjscie(a, 2)
+			local poz = z0.Position:Lerp(wiszenie.Position, e) + UP * (1.2 * math.sin(math.pi * a))
+			hrp.CFrame = CFrame.lookAt(poz, poz + b.las)
+			if a > 0.55 then
+				local w = (a - 0.55) / 0.45
+				stan.kluczW = nil
+				klucz.ustawPunkt(kZ:Lerp(poKluczu, S.wyjscie(w, 2)))
+			else
+				kZ = klucz.cf
+			end
+		end)
+		klucz.ustawPunkt(poKluczu)
+		S.dzwiek(D, "wbicie")
+		iskry(kotwica(krol.folder, CFrame.new(zamek.dziurka.Position)), 14, Color3.fromRGB(255, 240, 170), 0.8, 6)
+		ruch:graj("wisi", 0.15)
+		etap(kont, "wisi")
+		-- kot dociąga łapę do główki klucza (pozy awatara i kota różnią się długością rąk)
+		local doLapy = Vector3.zero
+		czekaj(0.3, function()
+			local _, l = kotGracza()
+			if l then
+				local blad = chwyt - l.Position
+				doLapy = doLapy + blad * 0.25
+				local poz = wiszenie.Position + doLapy
+				hrp.CFrame = CFrame.lookAt(poz, poz + b.las)
+			end
+		end)
+		local wzgl = CFrame.new(chwyt):ToObjectSpace(hrp.CFrame)
+		-- 7. otwarcie: serwer sprawdza klucz i odległość, potem dalszy ciąg scenki bramy od przekręcenia
+		etap(kont, "otwarcie")
+		local zgoda = opcje.otworz()
+		if not zgoda then
+			error("serwer nie otworzył bramy")
+		end
+		stan.kamera = false -- kamerą rządzi teraz scenka bramy (król dalej oddycha w tej samej pętli)
+		stan.patrz = chwyt
+		etap(kont, "brama")
+		local spadl = false
+		S.odtworz(D, b, zamek, {
+			kontener = kont, start = D.scena.kontynuacja.start, klucz = klucz, bezPowrotu = true,
+			naObrot = function(a)
+				if not spadl then
+					hrp.CFrame = CFrame.new(chwyt) * CFrame.fromAxisAngle(b.przod, -a * math.rad(28)) * wzgl
+				end
+			end,
+			naPekniecie = function()
+				spadl = true
+				ruch:oddaj()
+				hrp.Anchored = false
+				hrp.AssemblyLinearVelocity = b.przod * 9 + UP * 14
+			end,
+		})
+		if not spadl then
+			hrp.Anchored = false
+			ruch:oddaj()
+		end
+		-- 8. pożegnanie: kot odwraca się do króla, król macha (GOOD LUCK!), wiruje i znika w iskrach
+		etap(kont, "pozegnanie")
+		stan.kamCel, stan.kamTempo, stan.fovCel = kam.CFrame, 3, 50
+		stan.kamera = true
+		local tz = os.clock()
+		while hum.FloorMaterial == Enum.Material.Air and os.clock() - tz < 1.5 do
+			RunService.Heartbeat:Wait()
+		end
+		local Pk = hrp.Position
+		local doKrola = poziomo(krol.cf.Position - Pk)
+		hrp.CFrame = CFrame.lookAt(Pk, Pk + doKrola)
+		stan.patrz = Pk + UP * 1.5
+		local miedzy = (krol.cf.Position + Pk) / 2
+		local boczny = doKrola:Cross(UP)
+		ujecie(CFrame.lookAt(miedzy + b.przod * 7 + boczny * 4.5 + UP * 3.2, krol.cf.Position + UP * 3.4), 3.2, 50)
+		local z1 = krol.cf
+		local z2 = CFrame.lookAt(krol.cf.Position, Vector3.new(Pk.X, krol.cf.Position.Y, Pk.Z))
+		czekaj(0.35, function(a)
+			krol.cf = z1:Lerp(z2, S.wolno(a))
+			RigNpc.ustaw(u, krol.cf)
+		end)
+		RigNpc.graj(u, "powitanie", 0.2)
+		ruch:graj("machanie", 0.15)
+		S.dymek(D, u.kosci[RIG.glowa], D.teksty.krol_pa, ZIELONY, 3.4 * KR.skala, 1.4, 5)
+		task.wait(1.45)
+		etap(kont, "znika")
+		S.dzwiek(D, "znika")
+		S.dzwiek(D, "blysk")
+		stan.krolRusza = false
+		local srodekKrola = krol.cf.Position + UP * 3 * KR.skala
+		local kot = kotwica(krol.folder, CFrame.new(srodekKrola))
+		iskry(kot, 40, Color3.fromRGB(255, 226, 110), 1.3, 12)
+		local dym = Instance.new("ParticleEmitter")
+		dym.Texture, dym.Rate, dym.Lifetime = DYM, 0, NumberRange.new(0.5, 0.9)
+		dym.Speed, dym.SpreadAngle = NumberRange.new(3, 6), Vector2.new(180, 180)
+		dym.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 2), NumberSequenceKeypoint.new(1, 4) })
+		dym.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.3), NumberSequenceKeypoint.new(1, 1) })
+		dym.Color = ColorSequence.new(Color3.fromRGB(255, 248, 230))
+		dym.Parent = kot
+		dym:Emit(14)
+		krol.model.WorldPivot = krol.cf
+		local baza = krol.cf
+		czekaj(0.5, function(a)
+			local e = a * a
+			pcall(function()
+				krol.model:ScaleTo(math.max(0.05, KR.skala * (1 - e)))
+			end)
+			krol.model:PivotTo(baza * CFrame.Angles(0, e * math.pi * 4, 0) + UP * (e * 2))
+		end)
+		for _, d in krol.model:GetDescendants() do
+			if d:IsA("BasePart") then
+				d.Transparency = 1
+			end
+		end
+		krol.wykrzyknik.Enabled = false
+		krol.imie.Enabled = false
+		ruch:oddaj()
+		task.wait(0.55)
+		wynik = true
+	end)
+	if not ok then
+		warn("[BramaKlodka] scenka króla: " .. tostring(blad))
+	end
+	-- 9. kamera wraca za gracza, sterowanie wraca (także po błędzie)
+	etap(kont, "powrot")
+	for _, c in polaczenia do
+		c:Disconnect()
+	end
+	pcall(function()
+		ruch:oddaj()
+		hrp.Anchored = false
+	end)
+	if hrp.Parent then
+		local h = hrp.CFrame
+		local za = CFrame.lookAt(h.Position - h.LookVector * 11 + UP * 5, h.Position + UP * 1.5)
+		local z0, f0 = kam.CFrame, kam.FieldOfView
+		czekaj(0.7, function(a)
+			local e = S.wolno(a)
+			kam.CFrame = z0:Lerp(za, e)
+			kam.FieldOfView = f0 + (stareFov - f0) * e
+		end)
+	end
+	kam.CameraType = Enum.CameraType.Custom
+	kam.FieldOfView = stareFov
+	opcje.sterowanie(true)
+	if not wynik and krol.folder then
+		klucz.usun()
+		krol.scena = false
+		krol.cf = krol.spoczynek
+		RigNpc.ustaw(u, krol.cf)
+		RigNpc.graj(u, "spoczynek", 0.3)
+	end
+	etap(kont, if wynik then "koniec" else "przerwana")
+	return wynik
+end
+
+return K

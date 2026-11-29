@@ -1,0 +1,195 @@
+--[[
+	KotScenki — kot gracza w scenkach bram (ModuleScript; używają go KrolBramy i scenki bram krain).
+	Kot to model kota ras Pawła (Workspace/KotyRasSwiatLokalne/<gracz>, KotRasySwiatClient) albo — bez niego — awatar.
+	Ruch łap: klipy jako KeyframeSequence na stawach awatara R15 (rejestrowane w KeyframeSequenceProvider — działa
+	w Studio, jak klipy kotów ras). Kot ras przepisuje pozę stawów awatara, gdy skrypt Animate postaci jest wyłączony
+	(ta sama droga co trening AFK) — pliki Pawła bez zmian; bez kota widać zwykły awatar.
+
+		Kot.kotGracza() → model kota (albo nil), prawa łapa (BasePart), głowa
+		Kot.ruch(kontener) → r; r:graj(nazwa, przejscie), r:oddaj() (Animate wraca); klipy: lapie, skok, wisi, machanie
+		Kot.W_PIESCI — klucz w pięści względem części łapy (główka wzdłuż −Z, lico wzdłuż −Y)
+]]
+local Players = game:GetService("Players")
+local KSP = game:GetService("KeyframeSequenceProvider")
+
+local Kot = {}
+local gracz = Players.LocalPlayer
+Kot.W_PIESCI = CFrame.new(0, -0.05, 0) * CFrame.Angles(-math.pi / 2, 0, 0)
+
+------------------------------------------------------------------ kot gracza: model kota ras (Paweł) albo awatar
+function Kot.kotGracza()
+	local char = gracz.Character
+	local lok = workspace:FindFirstChild("KotyRasSwiatLokalne")
+	local kot = lok and lok:FindFirstChild(gracz.Name)
+	local lapa = kot and kot:FindFirstChild("RightHand")
+	local glowa = kot and kot:FindFirstChild("Head")
+	if not (lapa and lapa:IsA("BasePart")) then
+		lapa = char and char:FindFirstChild("RightHand")
+		glowa = char and char:FindFirstChild("Head")
+	end
+	return kot, lapa, glowa
+end
+
+-- klipy łap: KeyframeSequence na stawach awatara R15 (nazwy części), kąty w stopniach; y — przesunięcie bioder
+local KOSCI = {
+	{ "LowerTorso", "HumanoidRootPart" }, { "UpperTorso", "LowerTorso" }, { "Head", "UpperTorso" },
+	{ "RightUpperArm", "UpperTorso" }, { "RightLowerArm", "RightUpperArm" }, { "RightHand", "RightLowerArm" },
+	{ "LeftUpperArm", "UpperTorso" }, { "LeftLowerArm", "LeftUpperArm" }, { "LeftHand", "LeftLowerArm" },
+	{ "RightUpperLeg", "LowerTorso" }, { "RightLowerLeg", "RightUpperLeg" }, { "RightFoot", "RightLowerLeg" },
+	{ "LeftUpperLeg", "LowerTorso" }, { "LeftLowerLeg", "LeftUpperLeg" }, { "LeftFoot", "LeftLowerLeg" },
+}
+
+local function sekwencja(nazwa, klatki, petla)
+	local ks = Instance.new("KeyframeSequence")
+	ks.Name = nazwa
+	ks.Loop = petla == true
+	ks.Priority = Enum.AnimationPriority.Action4
+	for _, kl in klatki do
+		local kf = Instance.new("Keyframe")
+		kf.Time = kl[1]
+		local pozy = { HumanoidRootPart = Instance.new("Pose") }
+		pozy.HumanoidRootPart.Name = "HumanoidRootPart"
+		pozy.HumanoidRootPart.Weight = 0
+		pozy.HumanoidRootPart.Parent = kf
+		for _, para in KOSCI do
+			local p = Instance.new("Pose")
+			p.Name = para[1]
+			local w = kl[2][para[1]]
+			if w then
+				p.CFrame = CFrame.new(0, w[4] or 0, 0) * CFrame.Angles(math.rad(w[1]), math.rad(w[2]), math.rad(w[3]))
+			end
+			p.Weight = 1
+			p.EasingStyle = Enum.PoseEasingStyle.Cubic
+			p.EasingDirection = Enum.PoseEasingDirection.InOut
+			p.Parent = pozy[para[2]]
+			pozy[para[1]] = p
+		end
+		kf.Parent = ks
+	end
+	return ks
+end
+
+-- R15 (przód −Z): rx > 0 unosi rękę albo nogę do przodu, rz > 0 odchyla prawą rękę na zewnątrz (lewą: rz < 0);
+-- tułów: rx > 0 odchyla w tył; głowa: rx > 0 w górę
+local KLIPY_KOTA = {
+	lapie = { -- łapanie oburącz, przyciągnięcie, „mam go!” z kluczem w górze
+		{ 0, {} },
+		{ 0.22, { RightUpperArm = { 125, 0, 22 }, LeftUpperArm = { 125, 0, -22 }, RightLowerArm = { 15, 0, 0 },
+			LeftLowerArm = { 15, 0, 0 }, UpperTorso = { 8, 0, 0 }, Head = { 14, 0, 0 } } },
+		{ 0.5, { RightUpperArm = { 92, 0, -18 }, LeftUpperArm = { 92, 0, 18 }, RightLowerArm = { 62, 0, 0 },
+			LeftLowerArm = { 62, 0, 0 }, UpperTorso = { -6, 0, 0 }, Head = { -4, 0, 0 }, LowerTorso = { 0, 0, 0, -0.14 },
+			RightUpperLeg = { 24, 0, 0 }, LeftUpperLeg = { 24, 0, 0 }, RightLowerLeg = { -38, 0, 0 }, LeftLowerLeg = { -38, 0, 0 },
+			RightFoot = { 14, 0, 0 }, LeftFoot = { 14, 0, 0 } } },
+		{ 0.78, { RightUpperArm = { 168, 0, 12 }, RightLowerArm = { 8, 0, 0 }, LeftUpperArm = { 24, 0, -28 },
+			LeftLowerArm = { 80, 0, 0 }, UpperTorso = { 4, -12, 0 }, Head = { 10, -12, 0 }, LowerTorso = { 0, 0, 0, 0.06 } } },
+		{ 1.2, { RightUpperArm = { 160, 0, 8 }, RightLowerArm = { 14, 0, 0 }, LeftUpperArm = { 20, 0, -26 },
+			LeftLowerArm = { 84, 0, 0 }, UpperTorso = { 2, -8, 0 }, Head = { 6, -8, 0 } } },
+		{ 1.45, { RightUpperArm = { 62, 0, 0 }, RightLowerArm = { 48, 0, 0 } } },
+	},
+	skok = { -- przysiad, wyskok z łapami w górze, wbicie klucza
+		{ 0, { RightUpperArm = { 62, 0, 0 }, RightLowerArm = { 48, 0, 0 } } },
+		{ 0.2, { LowerTorso = { 0, 0, 0, -0.22 }, UpperTorso = { -16, 0, 0 }, RightUpperLeg = { 42, 0, 0 },
+			LeftUpperLeg = { 42, 0, 0 }, RightLowerLeg = { -64, 0, 0 }, LeftLowerLeg = { -64, 0, 0 }, RightFoot = { 22, 0, 0 },
+			LeftFoot = { 22, 0, 0 }, RightUpperArm = { -28, 0, 8 }, LeftUpperArm = { -28, 0, -8 }, RightLowerArm = { 20, 0, 0 } } },
+		{ 0.36, { RightUpperArm = { 172, 0, 0 }, LeftUpperArm = { 160, 0, -10 }, UpperTorso = { 6, 0, 0 },
+			RightUpperLeg = { -12, 0, 0 }, LeftUpperLeg = { -12, 0, 0 }, RightFoot = { -20, 0, 0 }, LeftFoot = { -20, 0, 0 } } },
+		{ 0.6, { RightUpperArm = { 165, 0, 0 }, LeftUpperArm = { 165, 0, 0 }, RightUpperLeg = { 58, 0, 6 },
+			LeftUpperLeg = { 58, 0, -6 }, RightLowerLeg = { -84, 0, 0 }, LeftLowerLeg = { -84, 0, 0 }, Head = { 12, 0, 0 } } },
+	},
+	wisi = { -- wisi na kluczu: łapy w górze, nogi dyndają i kopią na zmianę
+		{ 0, { RightUpperArm = { 174, 0, 2 }, LeftUpperArm = { 174, 0, -2 }, Head = { 16, 0, 0 }, UpperTorso = { 4, 0, 0 },
+			RightUpperLeg = { 24, 0, 6 }, LeftUpperLeg = { -14, 0, -6 }, RightLowerLeg = { -30, 0, 0 }, LeftLowerLeg = { -10, 0, 0 } } },
+		{ 0.22, { RightUpperArm = { 174, 0, 2 }, LeftUpperArm = { 174, 0, -2 }, Head = { 16, 8, 0 }, UpperTorso = { 4, 10, 0 },
+			RightUpperLeg = { -14, 0, 6 }, LeftUpperLeg = { 26, 0, -6 }, RightLowerLeg = { -10, 0, 0 }, LeftLowerLeg = { -34, 0, 0 } } },
+		{ 0.44, { RightUpperArm = { 174, 0, 2 }, LeftUpperArm = { 174, 0, -2 }, Head = { 16, 0, 0 }, UpperTorso = { 4, 0, 0 },
+			RightUpperLeg = { 24, 0, 6 }, LeftUpperLeg = { -14, 0, -6 }, RightLowerLeg = { -30, 0, 0 }, LeftLowerLeg = { -10, 0, 0 } } },
+	},
+	machanie = { -- kot macha królowi na pożegnanie
+		{ 0, {} },
+		{ 0.2, { RightUpperArm = { 20, 0, 150 }, RightLowerArm = { 0, 0, 10 }, Head = { 6, 0, 0 } } },
+		{ 0.4, { RightUpperArm = { 20, 0, 150 }, RightLowerArm = { 0, 0, -25 } } },
+		{ 0.6, { RightUpperArm = { 20, 0, 150 }, RightLowerArm = { 0, 0, 20 } } },
+		{ 0.8, { RightUpperArm = { 20, 0, 150 }, RightLowerArm = { 0, 0, -25 } } },
+		{ 1.1, {} },
+	},
+}
+
+local Ruch = {}
+Ruch.__index = Ruch
+
+function Kot.ruch(kontener)
+	local char = gracz.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local animator = hum and hum:FindFirstChildOfClass("Animator")
+	local self = setmetatable({ char = char, hum = hum, animator = animator, tory = {}, kontener = kontener }, Ruch)
+	if not animator then
+		return self
+	end
+	for nazwa, klatki in KLIPY_KOTA do
+		local ok, id = pcall(function()
+			return KSP:RegisterKeyframeSequence(sekwencja("BramaKot_" .. nazwa, klatki, nazwa == "wisi"))
+		end)
+		if ok then
+			local a = Instance.new("Animation")
+			a.AnimationId = id
+			local ok2, t = pcall(function()
+				return animator:LoadAnimation(a)
+			end)
+			if ok2 then
+				self.tory[nazwa] = t
+			end
+		end
+	end
+	return self
+end
+
+-- przejęcie pozy: skrypt Animate wyłączony (kot ras przepisuje wtedy stawy awatara), inne ślady zatrzymane
+function Ruch:przejmij()
+	local animate = self.char and self.char:FindFirstChild("Animate")
+	if animate and animate:IsA("LocalScript") and not animate.Disabled then
+		animate.Disabled = true
+		self.wylaczyl = animate
+	end
+	if self.animator then
+		for _, t in self.animator:GetPlayingAnimationTracks() do
+			local nasz = false
+			for _, m in self.tory do
+				nasz = nasz or m == t
+			end
+			if not nasz then
+				t:Stop(0.1)
+			end
+		end
+	end
+end
+
+function Ruch:graj(nazwa, przejscie)
+	local t = self.tory[nazwa]
+	for n, inny in self.tory do
+		if n ~= nazwa and inny.IsPlaying then
+			inny:Stop(przejscie or 0.12)
+		end
+	end
+	if t then
+		self:przejmij()
+		t:Play(przejscie or 0.12)
+		if self.kontener then
+			self.kontener:SetAttribute("KrolKotKlip", nazwa)
+		end
+	end
+	return t
+end
+
+function Ruch:oddaj()
+	for _, t in self.tory do
+		if t.IsPlaying then
+			t:Stop(0.2)
+		end
+	end
+	if self.wylaczyl and self.wylaczyl.Parent then
+		self.wylaczyl.Disabled = false
+	end
+	self.wylaczyl = nil
+end
+
+return Kot
