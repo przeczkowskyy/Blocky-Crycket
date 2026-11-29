@@ -2,6 +2,23 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T13:39:00+01:00",
- "prace": []
+ "aktualizacja": "2026-11-29T13:39:09+01:00",
+ "prace": [
+  {
+   "id": "las-boki-2911",
+   "tytul": "Las: pelne boki tla (tlo miasteczka nie wchodzi na boki Lasu)",
+   "stan": "w_toku",
+   "start": "2026-11-29T13:39:09+01:00",
+   "koniec_szacowany": "2026-11-29T16:30:00+01:00",
+   "aktualizacja": "2026-11-29T13:39:09+01:00",
+   "obszary": [
+    "swiat/miasteczko_bazar/**",
+    "swiat/biomy/**",
+    "studio:MiasteczkoBazar",
+    "studio:LasPasTlo"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
