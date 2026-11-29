@@ -76,7 +76,7 @@ STALE = {
     # 17.11.2026: panel bohatera każdego lasu widać tylko w jego lesie (Stale.PANEL_TYLKO_W_LESIE) — na tym samym
     # miejscu co panel starego lasu (wcześniej 48 px, pod nim, bo widać było dwa naraz)
     "PANEL_Y": 8,
-    "PANEL_PREFIKS": "Las-pas · ",
+    "PANEL_PREFIKS": "Forest · ",
 }
 
 DANE_POTWOROW_PASA = "swiat/las_pas_gra/zrodla/DanePotworowPasa.luau"
@@ -345,8 +345,8 @@ zaBrama.Parent = f
 local k = czesc("KamienPowrotu", pkt, Vector3.new(__KAMIEN__), Vector3.new(2, 2, 2), { przezroczystosc = 1 })
 local pp = Instance.new("ProximityPrompt")
 pp.Name = "PodpowiedzPowrotu"
-pp.ActionText = "Wróć do miasteczka"
-pp.ObjectText = "Kamień Powrotu"
+pp.ActionText = "Return to town"
+pp.ObjectText = "Return Stone"
 pp.KeyboardKeyCode = Enum.KeyCode.E
 pp.GamepadKeyCode = Enum.KeyCode.ButtonX
 pp.HoldDuration = 0
@@ -369,7 +369,7 @@ et.BackgroundTransparency = 0.2
 et.TextColor3 = Color3.fromRGB(190, 255, 170)
 et.Font = Enum.Font.FredokaOne
 et.TextScaled = true
-et.Text = "MIASTECZKO  (E)"
+et.Text = "TOWN  (E)"
 et.Parent = etykieta
 local rr = Instance.new("UICorner")
 rr.CornerRadius = UDim.new(0, 10)

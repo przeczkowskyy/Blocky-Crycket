@@ -121,6 +121,7 @@ if not m or f:GetAttribute("Wygenerowane") ~= true then return "STOP: brak konte
 local P = m:GetAttribute("Pivot")
 local KOLOR_NAPISU = Color3.fromHex("__NAPIS__")
 local TUSZ = Color3.fromHex("__TUSZ__")
+local TEX = {__TEX__}
 local dane = {
 __WIERSZE__
 }
@@ -161,6 +162,16 @@ for _, w in dane do
 			p:SetAttribute("KolorJasny", p.Color)
 			if w[20] == "Neon" then p:SetAttribute("Neon", true) end
 		end
+	end
+	for _, t in w[26] do
+		local x = Instance.new("Texture")
+		x.Texture = TEX[t[1]]
+		x.Face = Enum.NormalId[t[2]]
+		x.StudsPerTileU = t[3]
+		x.StudsPerTileV = t[3]
+		x.Transparency = t[4]
+		if string.match(w[22], "^Krainy/") and w[23] ~= "klodka" then x:SetAttribute("KolorJasny", x.Color3) end
+		x.Parent = p
 	end
 	if w[23] == "tabliczka" then
 		local sg = Instance.new("SurfaceGui")
@@ -213,6 +224,11 @@ for i, k in { __KRAINY__ } do
 				local h, s, v = d.Color:ToHSV()
 				d.Color = Color3.fromHSV(h, s * NS, v * NJ)
 				if d:GetAttribute("Neon") then d.Material = Enum.Material.SmoothPlastic end
+			end
+		elseif d:IsA("Texture") then
+			if k[3] and typeof(d:GetAttribute("KolorJasny")) == "Color3" then
+				local h, s, v = d.Color3:ToHSV()
+				d.Color3 = Color3.fromHSV(h, s * NS, v * NJ)
 			end
 		elseif d:IsA("TextLabel") and d.Name == "Napis" then
 			d.TextColor3 = if k[3] then ZAMKNIETY else OTWARTY
@@ -407,9 +423,32 @@ def kontrola_luau():
     return pliki, bledy
 
 
+REJESTR_TEKSTUR_PLIK = os.path.join(REPO, "assets", "processed", "LowPolyTextures", "obrazy.json")
+
+
+def idy_tekstur(czesci):
+    """Kody tekstur użyte w częściach (np. Lp08, LpB01) → numer obrazu z rejestru assets/processed/LowPolyTextures.
+    Błąd, gdy kodu nie ma w rejestrze albo obraz nie jest wgrany i zatwierdzony."""
+    uzyte = sorted({t[0] for c in czesci for t in c.get("tex", [])})
+    with open(REJESTR_TEKSTUR_PLIK, encoding="utf-8") as f:
+        obrazy = json.load(f)["obrazy"]
+    wynik, bledy = {}, []
+    for kod in uzyte:
+        klucze = [k for k in obrazy if k.startswith(kod + "_")]
+        if len(klucze) != 1:
+            bledy.append("tekstura %s: w rejestrze %d wpisów" % (kod, len(klucze)))
+            continue
+        w = obrazy[klucze[0]]
+        if not w.get("obraz") or w.get("moderacja") != "Approved":
+            bledy.append("tekstura %s: obraz niewgrany albo niezatwierdzony" % klucze[0])
+            continue
+        wynik[kod] = "rbxassetid://" + str(w["obraz"])
+    return wynik, bledy
+
+
 def wiersz_czesci(c):
     w = [c["n"], c["k"], c["s"]] + c["r"] + c["cf"] + [c["c"], c["m"], c["t"], c["g"], c["rola"], c["cien"],
-                                                       c.get("napis", "")]
+                                                       c.get("napis", ""), c.get("tex", [])]
     return "{" + ", ".join(luau_wartosc(x) for x in w) + "}"
 
 
@@ -433,12 +472,16 @@ def main():
         czesci, info = makieta.zbuduj_czesci(dane)
         zmienione, skrot = generuj_dane_luau(dane, info)
         pliki, bl_luau = kontrola_luau()
+        tekstury, bl_tex = idy_tekstur(czesci)
+        bl_luau = bl_luau + bl_tex
         print("krainy.json: %d krain, skrót %s; zrodla/Dane.luau %s" % (len(dane["krainy"]), skrot,
                                                                          "odświeżony" if zmienione else "aktualny"))
         print("przejście w jedną stronę bez wyboru: %.2f s (A %.2f + B %.2f + C %.2f + biel %.2f + D %.2f)" % (
             jedna, dane["czasy"]["wejscie_s"], dane["czasy"]["wylonienie_s"], dane["czasy"]["zanurzenie_s"],
             dane["czasy"]["biel_min_s"], dane["czasy"]["opadanie_s"]))
-        print("makieta: %d części (%s)" % (info["razem"], ", ".join("%s %d" % kv for kv in info["liczba"].items())))
+        print("makieta: %d części (%s); tekstur: %d kodów, %d nałożeń" % (
+            info["razem"], ", ".join("%s %d" % kv for kv in info["liczba"].items()), len(tekstury),
+            sum(len(c.get("tex", [])) for c in czesci)))
         print("kontrola Luau (reguły 1–4 swiat/las_potwory/sprawdz_luau.py): %d plików, %s" % (
             len(pliki), "OK" if not bl_luau else "BŁĘDY %d" % len(bl_luau)))
         for u in uwagi:
@@ -511,6 +554,7 @@ def main():
             for i in range(0, len(czesci), PARTIA):
                 kod = (CZESCI.replace("__KONTENER__", kontener).replace("__NAPIS__", md["napis_kolor"])
                        .replace("__TUSZ__", makieta.TUSZ)
+                       .replace("__TEX__", ", ".join("%s = %s" % (k, luau_napis(v)) for k, v in tekstury.items()))
                        .replace("__WIERSZE__", ",\n".join(wiersz_czesci(c) for c in czesci[i:i + PARTIA])))
                 print("  części %d–%d: %s" % (i + 1, min(i + PARTIA, len(czesci)), wykonaj(kod)))
             skrypty()

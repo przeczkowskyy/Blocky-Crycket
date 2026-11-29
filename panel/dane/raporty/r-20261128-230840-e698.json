@@ -1,0 +1,13 @@
+{
+ "id": "r-20261128-230840-e698",
+ "tytul": "Krainy low poly z konturem (D-171), miniatury Teleportu, poprawki bramy",
+ "opis_md": "**Lista Pawła z 28.11, D-171 (podpis Karola) i poprawki bramy D-170.**\n\n- **Las, Bagno, Dżungla:** tekstury low poly (liście, kora, mech, kamień ścieżek, deski, ruiny) i ciemny kontur na pniach, głazach, palach i murach — na istniejącej geometrii. Układ, ścieżki, walka, potwory i jajka bez zmian. Części: ok. +14,5% na krainę (Las 5562, Bagno 5595, Dżungla 5910).\n- **Mapa Teleportu:** szczegółowe miniatury Lasu (brama, świerki, polana, chata, staw), Bagna (pomosty, chata na palach, bajora) i Dżungli (świątynia, totem, monstery, liany) z konturem. Pozostałe krainy bez zmian.\n- **Brama Leśna:** E kuźni przesunięte w głąb kuźni (zasięg 6 → 5) — na podejściu do bramy działa tylko kłódka; dymek OPEN! cały w kadrze.\n- Testy zielone, po jednej próbie w Play bez błędów. Studio zapis 616.\n- **Zostaje:** przejście pieszo do Lasu; napisy na mapie Teleportu i tabliczka „DŻUNGLA — WKRÓTCE” są po polsku (pytanie 120: angielski).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-28T23:08:40+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

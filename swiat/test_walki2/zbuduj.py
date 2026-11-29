@@ -68,6 +68,7 @@ SKRYPTY = [
     ("zrodla/Efekty3D.luau", "ModuleScript", "Moduly/Efekty3D", None),
     # 27.11.2026: portrety potworów (obrazy w Roblox) — wygenerowany przez ikony_potworow.py luau
     ("zrodla/IkonyPotworow.luau", "ModuleScript", "Moduly/IkonyPotworow", None),
+    ("zrodla/PortretyPotworow.luau", "ModuleScript", "Moduly/PortretyPotworow", None),  # awatary z Higgsfield (28.11)
     ("zrodla/InterfejsWalki2.luau", "ModuleScript", "Moduly/InterfejsWalki2", None),
     ("zrodla/WyborWalki2.luau", "ModuleScript", "Moduly/WyborWalki2", None),
     ("zrodla/OdtwarzaczWalki2.luau", "ModuleScript", "Moduly/OdtwarzaczWalki2", None),
@@ -208,11 +209,17 @@ local zmiany = 0
 local sg = deska:FindFirstChild("Napis")
 if sg then
 	for _, t in sg:GetChildren() do
-		if t:IsA("TextLabel") and t.Text == "WALKA v2" then t.Text = "PRÓBA WALKI" zmiany += 1 end
+		-- 28.11.2026: napisy tablicy po angielsku (pytanie 120)
+		local nowe = { ["WALKA v2"] = "BATTLE TEST", ["PRÓBA WALKI"] = "BATTLE TEST",
+			["klasa, przeciwnik, poziom  •  podejdź i naciśnij E"] = "class, opponent, level  •  walk up and press E",
+			["prototyp: serwer liczy, klient odtwarza"] = "prototype: server computes, client plays" }
+		if t:IsA("TextLabel") and nowe[t.Text] then t.Text = nowe[t.Text] zmiany += 1 end
 	end
 end
 local p = deska:FindFirstChild("PodpowiedzWalki2")
-if p and p.ObjectText == "Walka v2 (prototyp)" then p.ObjectText = "Próba walki (prototyp)" zmiany += 1 end
+if p and (p.ObjectText == "Walka v2 (prototyp)" or p.ObjectText == "Próba walki (prototyp)") then
+	p.ObjectText = "Battle test (prototype)" zmiany += 1
+end
 return "OK (" .. zmiany .. " napisów)"
 '''
 

@@ -1,0 +1,19 @@
+{
+ "id": "r-20261128-183506-8b48",
+ "tytul": "Ekran walki i zwycięstwa w naszej kresce (D-169)",
+ "opis_md": "**Lista Pawła z 28.11, punkt 6 (D-169, podpis Karola, napisy po angielsku):** ekran walki i zwycięstwa w naszej kresce.\n\n- **Walka:** portret rasy w ramce jak w HUD, nazwa, poziom, natywne paski życia; przeciwnik lustrzanie (portret z Blendera, LV, RARE/BOSS); plakietka VS z numerem tury; ×1 / ×2 / ×4, dźwięk, SKIP; liczby obrażeń nad postaciami.\n- **Dymki** z wyklucia jajka (DymekKomiks): POW! (czerwony), CRIT! (pomarańczowo-złoty), MISS!/DODGE! (niebieski), BLOCK! (szary), REVIVE!; przy tempie ×4 bez POW!.\n- **Zwycięstwo:** przyciemnienie, baner VICTORY!/DEFEAT, kafle Rybki, diamenty, EXP (nowa gwiazda z napisem — wybór Karola), żeton krainy i odłamek (tylko gdy walka je daje); NEXT i CLOSE.\n- Panel tablicy, opisy pasywek i komunikaty po angielsku. Telefon (19,5:9 i 16:9): nic nie nachodzi.\n- Play: trafienie, krytyk, unik, blok, wskrzeszenie, wyciszenie, SKIP, NEXT, CLOSE — bez błędów. Testy 20/20. Studio zapis 600.\n- **Kot rasy w walce — nie budowany:** czeka na decyzję Karola i Pawła w sprawie „samych kotów” (pytanie 111; Karol 28.11: ludzkie klasy, kot jako Mag).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-28T18:35:06+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Rejestr decyzji",
+   "etykieta": "D-169"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

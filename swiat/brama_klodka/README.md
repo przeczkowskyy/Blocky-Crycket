@@ -1,0 +1,106 @@
+# Brama Leśna z kłódką i kluczem (D-170, 28.11.2026)
+
+Scenka pierwszego otwarcia Bramy Leśnej w miasteczku. Lista Pawła z 28.11, D-170 podpisana przez Pawła i Karola. Napisy w grze po angielsku (pytanie 120).
+
+**Skąd gracz ma klucz (jedno zdanie):** nowy gracz dostaje klucz ok. 5 s po wybraniu rasy, gdy jest w miasteczku (ekran wyboru klasy i rasy → PLAY → miasteczko; bez rasy — po 40 s od wejścia), a gracz ze starego profilu (rasa już zapisana) — ok. 5 s po wejściu do miasteczka, bo brak wpisu w profilu znaczy „klucz jeszcze nie dany”.
+
+## Jak to działa
+
+1. Serwer czeka na wczytanie profilu (`StanGraczaWczytany`), czyta stan bramy i ustawia atrybuty gracza `BramaKlucz`, `BramaOtwarta` (klient je czyta).
+2. Brama zamknięta: klient rysuje u siebie na wrotach łańcuchy na krzyż z kłódką (30 ogniw, części lokalne — każdy gracz widzi swój stan).
+3. Klucz: serwer zapisuje go w profilu i wysyła zdarzenie „klucz” — klient pokazuje wyskok z ikoną klucza („Forest Gate Key / You found a key!”).
+4. Z kluczem przy kłódce pojawia się lokalna podpowiedź „Forest Gate — Unlock” (ProximityPrompt, przytrzymaj E 1,3 s). Po przytrzymaniu klient prosi serwer („otworz”); serwer sprawdza klucz, odległość (24 st), odstęp (3 s), zapisuje otwarcie na stałe i odpowiada „scenka”.
+5. Scenka (jedna oś czasu, ok. 10,9 s, czasy w `dane.py`): kamera kinowa najeżdża z widoku gracza na bramę → dymek „OPEN!” (ta sama grafika Pawła `DymekKomiks` co przy wykluciu jajka, wzór `dymek()` skopiowany, plik Pawła nietknięty) → klucz wlatuje w kłódkę, wsuwa się i przekręca → kłódka pęka (kabłąk strzela w górę, korpus z kluczem spada i odbija się, iskry) → łańcuchy zsuwają się z wrót i opadają na ziemię → wrota otwierają się do środka (88°), kamera zbliża się do przejścia → kamera wraca do gracza, sterowanie wraca.
+6. Brama zostaje otwarta: po ponownym wejściu skrzydła od razu stoją otwarte, bez łańcuchów (serwer czyta stan z profilu).
+
+**Teleport do Lasu** (punkt E „Brama Leśna — do Lasu”, `swiat/miasteczko_bazar_gra`) nie ma żadnej zmiany po stronie serwera ani w jego danych — działa jak dotąd, od bramy nie zależy. Jedyny wyjątek jest lokalny: dopóki gracz ma klucz, a brama jest zamknięta, klient chowa u niego tę jedną podpowiedź (`Enabled = false` tylko u niego; w tym miejscu stoją dwie podpowiedzi na E, więc inaczej E zrobiłoby teleport zamiast przytrzymania). Po otwarciu wraca. Bez klucza (pierwsze sekundy) podpowiedź teleportu działa normalnie. Jeśli ma być inaczej — jedno miejsce: `KlientBramy.client.luau`, funkcje `wylaczTeleport` / `przywrocTeleport`.
+
+## Przejście pieszo do Lasu (29.11.2026, D-170)
+
+Po otwarciu bramy gracz idzie z placu przez wrota prosto do Lasu: ścieżka z bruku prowadzi korytarzem przez ścianę
+zamykającą Lasu do bramy Pniaków i na Polanę Przybycia (od wrót do kręgu przybycia ok. 56 st, ok. 3,5 s marszu).
+Pasa Lasu nie trzeba było przesuwać — od początku stoi tuż za murem (miasteczko kończy się na X 1066, tam zaczyna się
+las); przeszkadzały tylko ściany.
+
+- **Kto przejdzie:** tylko ten, kto otworzył bramę. Zamknięte wrota mają kolizję, a obraca je klient tylko u gracza z
+  otwartą bramą (kolizję postaci liczy jego klient), więc osobnej zapory w korytarzu nie ma. Gracz bez klucza albo z
+  zamkniętą bramą zatrzymuje się na wrotach; gracz, który przyszedł do Lasu Teleportem, może dojść korytarzem do
+  zamkniętych wrót od drugiej strony (ślepy koniec, ok. 35 st).
+- **Mapy (generatory, nie ręcznie):** miasteczko — wschodnia niewidzialna ściana z przerwą |z| < 6,5 za bramą i dwie
+  krótkie ściany korytarza do X 1066 (`swiat/miasteczko_bazar/generuj.py`, `niewidzialne`); Las — w ścianie zamykającej
+  korytarz |v| ≤ 6,5 (skała na osi i kamień zniknęły, sąsiednie skały, krzaki i dwa drzewa-kulisy odsunięte w bok),
+  ściana za bramą Pniaków (u −5) z przerwą, dwie ściany wzdłuż korytarza (u −34…−4), dróżka z bruku
+  (`swiat/las_pas/kulisy.py`: `PRZEJSCIE_*`, `_zwolnij_przejscie`, `sciezka_przejscia`). Los generatora nietknięty —
+  reszta obu map wychodzi identyczna; w krótkiej mapie Lasu dwie listwy konturu przeszły na pień w `Kulisy/Lewa/O_13`
+  (limit konturu stylu low poly zwolnił się po usuniętej skale). Bagno i Dżungla bez zmian.
+- **Cutscenka pierwszego wejścia (D-077):** prostokąt „gracz jest w Lesie” zaczynał się na X 1056, czyli na placu przed
+  zamkniętymi wrotami — próba Play pokazała, że serwer cutscenki zaczynał ją u gracza, który tylko podszedł do
+  zamkniętej bramy. Teraz zaczyna się na X 1061,5, za wrotami i filarami (`swiat/las_pas_gra/generuj_dane.py`:
+  `wejscie_od_u` = −38,5; Bagno i Dżungla mają własne `wejscie_u`). Wejście pieszo = cutscenka zaraz za bramą
+  (wybór 5 w `swiat/cutscenka_biomu/PROJEKT.md`), Teleport — jak dotąd na Polanie.
+- **Teleport** do Lasu (punkt E bramy, mapa Teleportu, uchwyt `PrzeniesDoLasu`) bez zmian.
+- **Koszt na telefonie:** wszystkie krainy i tak stoją w Workspace (StreamingEnabled, cel 1024 st), więc przejście nie
+  dokłada pamięci; części: miasteczko +3 (niewidzialne), Las +4 netto.
+- **Studio:** `przejscie_studio.py` łata tylko zmienione części (miasteczko: 1 → 4 niewidzialne; Las: 30 usuniętych,
+  34 nowych) i podmienia dwa moduły danych (`DanePasa`, `DaneCutscenki`) — każda rzecz tylko wtedy, gdy w Studio stoi
+  dokładnie wersja z ostatniego commitu; `--cofnij` odwraca. 29.11 `DaneCutscenki` w Studio było starszą wersją
+  (18.11, z polskimi nazwami krain „LAS / BAGNO / DŻUNGLA” — angielskie z commitu 15e1c93c nie były wdrożone), więc
+  podmieniona została tylko linia `x1` prostokąta Lasu (`--fragment`); reszta modułu i skrót zostały jak w Studio.
+- Testy offline 6a–6e (`testy/test_brama.py`) sprawdzają na plikach obu map: korytarz wolny od wrót do Polany, boki
+  szczelne, podłoga ciągła, zamknięte wrota bez szpar ≥ 1 st, ta sama szerokość w obu generatorach.
+
+## Zapis w profilu
+
+Przez `Sygnaly/DanePakietu` pakietu `swiat/stan_gracza`: wpis `profil.pakiety.brama_lesna = { v = 1, klucz = bool, otwarta = bool }`. To ta sama droga, którą zapisują kowal, trening i zagroda — **bez zmiany `swiat/stan_gracza`** (nie dodawałem pola jak `idRasy`, bo pakiety są do tego przeznaczone: profil bez wpisu, czyli każdy stary profil, to brama zamknięta i klucz jeszcze nie dany, wstecznie zgodnie; wpis przechodzi regułę zapisu stanu gracza — pilnuje tego test 2c). Gdyby Karol wolał osobne pole profilu jak `idRasy`, zmiana dotyczy `SerwerBramy` (3 wywołania) i listy pól w `swiat/stan_gracza/dane.py`.
+
+## Model bramy
+
+`swiat/miasteczko_bazar/budynki/brama_lesna.py` (generator miasteczka) przebudowany w stylu low poly: kamienne filary na cokołach (kamień z paczki sali wyboru klasy, ciemne kanty z geometrii, kontur `2E2022`), gruba belka-nadproże z żołędziem, dach z dachówką z okapem i szczytami jak w domach, latarnie, kamienny próg. Wrota to dwa osobne modele `WrotaLewe` i `WrotaPrawa` (część „Wrota” z kolizją + okucia, listwy, zastrzał, kołatka); klient obraca ich części na zawiasach osobno (nie przez pivot modelu — pivot zależy od wczytanych części). Za wrotami 3 płyty ścieżki z bruku i dwa krzaki. 85 części, punkt E i znaczniki bez zmian (test 5c). Model ma `ModelStreamingMode = Persistent` (miasteczko używa StreamingEnabled).
+
+Uwaga: zmiana modułu przesunęła wspólny los generatora, więc cztery kostki „Bruk” w uliczce wypadły w innych miejscach niż w poprzednim `czesci.json` (kosmetyka; Studio ma stare, bo przebudowałem tylko bramę).
+
+## Pliki
+
+| Plik | Co to jest |
+|---|---|
+| `dane.py` | ustawienia (nazwy w Studio, czasy klucza, otwarcia i scenki, napisy) + przypadki wzorcowe logiki → `zrodla/DaneBramy.luau` (wygenerowany); `--sprawdz` |
+| `logika_bramy.py` | lustro w Pythonie czystej logiki (stan, zapis, klucz, otwarcie) |
+| `zrodla/LogikaBramy.luau` | ta sama logika w Luau (ModuleScript); serwer przy starcie sprawdza zgodność z lustrem (`ZgodnoscLogikiBramy` = „OK 32/32”) |
+| `zrodla/SerwerBramy.server.luau` | serwer: profil, klucz, walidacja i zapis otwarcia, atrybuty gracza, haczyki testowe |
+| `zrodla/KlientBramy.client.luau` | klient: łańcuchy i kłódka, podpowiedź „Unlock”, wyskok z kluczem, wyłączenie teleportu lokalnie, start scenki |
+| `zrodla/ScenkaBramy.luau` | scenka (kamera, dymek, klucz, kłódka, łańcuchy, skrzydła obracane na zawiasach) |
+| `zbuduj.py` | budowa kontenera `Workspace/BramaKlodka` w Studio: `--sucho`, `--skrypty`, `--usun`, `--publikacja`, `--studio` |
+| `przebuduj_brame.py` | przebudowa w Studio tylko modelu bramy z `swiat/miasteczko_bazar/czesci.json` (bez ruszania reszty miasteczka), punkty ChangeHistory |
+| `przejscie_studio.py` | przejście pieszo do Lasu w Studio: łatka zmienionych części miasteczka i Lasu + podmiana `DanePasa` i `DaneCutscenki`, tylko gdy Studio = wersja bazowa (`--sucho`, `--sprawdz`, `--cofnij`, `--baza`) |
+| `testy/proba_przejscia.py` | próba w Play (magazyn próby): zamknięta brama zatrzymuje, otwarcie, marsz do Lasu z cutscenką za bramą, powrót, Teleport, konsola; 3 zrzuty |
+| `testy/test_brama.py` | 26 testów offline (dane, logika, zapis z atrapą DanePakietu i regułą stanu gracza, Luau w `luau_mini`, strażnik Studio, model w `czesci.json`, przejście pieszo na plikach obu map) |
+| `testy/proba_play.py` | próba w Play na magazynie próby, 12 punktów + 3 zrzuty |
+| `klatki/` | zrzuty z próby: kłódka z łańcuchami, dymek „OPEN!” z kluczem przy kłódce, otwarta brama |
+
+## Polecenia
+
+```
+python -B swiat/miasteczko_bazar/generuj.py                 # po zmianie modelu bramy
+python -B swiat/brama_klodka/przebuduj_brame.py             # tylko brama w Studio
+python -B swiat/brama_klodka/dane.py                        # po zmianie ustawień
+python -B swiat/brama_klodka/zbuduj.py [--skrypty]          # kontener ze skryptami
+python -B swiat/brama_klodka/testy/test_brama.py            # testy offline
+python -B swiat/brama_klodka/przejscie_studio.py --sprawdz   # przejście do Lasu: czy Studio = wersja bazowa (bez zmian)
+python -B swiat/brama_klodka/przejscie_studio.py            # łatka przejścia w Studio (Edit)
+python -B swiat/brama_klodka/testy/proba_przejscia.py <folder poza repo>   # próba przejścia w Play
+python -B swiat/brama_klodka/testy/proba_play.py <folder poza repo>   # próba w Play (magazyn próby)
+```
+Haczyk próby: atrybut kontenera `ScenaPauza` (liczba) zatrzymuje zegar scenki w danej sekundzie (zrzuty powtarzalne); klient ustawia `ScenaCzas`.
+
+## Wynik próby (28.11.2026, Studio, dwa Play na magazynie próby)
+
+12 z 12: nowy profil → zamknięta, bez klucza, 30 ogniw → wybór klasy i rasy jak z ekranu wyboru (Enter) → klucz po kilku sekundach, wyskok, podpowiedź „Unlock”, teleport u gracza wyłączony → prawdziwy klawisz E przytrzymany (keyDown/keyUp) → scenka od początku do końca → brama otwarta, bez łańcuchów, kamera i sterowanie wróciły, teleport włączony, skrzydła otwarte → w profilu wpis `{klucz, otwarta}` → drugie „otworz” odrzucone („juz_otwarta”) → po Stop wpis jest w magazynie próby → drugie wejście: brama od razu otwarta, bez łańcuchów, klucz nie dany ponownie → konsola bez błędów pakietu.
+
+## Czego nie sprawdzono / uwagi
+
+- **Przejście pieszo do Lasu — zrobione 29.11.2026** (rozdz. „Przejście pieszo do Lasu” wyżej).
+- **Kuźnia (Kowal) przy podejściu do bramy — naprawione 28.11.2026:** podpowiedź E kuźni (zasięg 6 st, punkt E 3,9 st od osi podejścia z = −700) wygrywała z podpowiedzią kłódki na x ≈ 1047,4–1050,3 (pomiar w Play: kuźnia pokazana od x = 1043 do 1049, kłódka dopiero od 1050,5). Zasięg kuźni zmniejszony do 5 st, a jej punkt E przesunięty o 1,8 st w głąb kuźni (`swiat/kowal_proba/ustawienia.json`: `punkt_e` [3,9; 3,1], `zasieg` 5); budynków nie ruszano. Po poprawce (próba Play, P13): od x = 1048 na osi podejścia pokazana jest tylko podpowiedź kłódki, przy samej kuźni (x 1047,5, z −696,2) jej własna. Wąski pas tuż przy kuźni (z −697,5, x 1046–1049) zostaje kuźni — to miejsce, w którym gracz do niej idzie.
+- Dymek OPEN! przycięty u góry kadru — naprawione 28.11.2026: dymek sięgał do ok. y = 14 nad ziemią, a ujęcie K1 (odległość 11,5, FOV 55, cel na y 6,1) kończyło się wcześniej (wg liczenia rzutu góra dymka ok. 1,4 połowy kadru). Teraz odległość 13,5, FOV 58 i cel na y 8,0 (`dane.py` → `scena.kamera`: `odleglosc`, `fov`, `cel_y`); góra dymka ok. 0,84 połowy kadru, także na 16:9 i 19,5:9 (kadr zależy tylko od pionowego FOV). Zrzut 02 w próbie Play potwierdza.
+- Dymek to `BillboardGui` w świecie (`AlwaysOnTop = false`, bo narzędzie zrzutów pomija AlwaysOnTop); obraz `rbxassetid://105383434661458` (grafika Pawła, zgodność z `JajkoKoroweClient` pilnuje test 1d).
+- Nie sprawdzono: gamepad i dotyk (podpowiedź standardowa), telefon (wyskok z kluczem ma ograniczenie szerokości, ale nie oglądałem go na małym ekranie), wielu graczy naraz (stan jest per gracz w atrybutach, scenka lokalna).
+- Pakiet w Studio: `Workspace/BramaKlodka` (z atrybutem Wygenerowane; poza Studio usuwa się sam — strażnik, do publikacji `zbuduj.py --publikacja`). Miejsce nie zostało zapisane ani opublikowane.

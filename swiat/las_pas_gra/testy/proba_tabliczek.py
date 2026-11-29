@@ -233,7 +233,7 @@ def main():
             for kont in ("LasPasGra", "BagnoPasGra"):
                 luau('return tostring(workspace.%s.Sygnaly.SterowaniePasa:Invoke("otworzBrame"))' % kont, "Server")
             PP.oznacz(luau, ["las", "bagno", "dzungla"])
-            time.sleep(6)  # baner „Brama do Bagna otwarta!” po otworzeniu bramy znika po Stale.BANER_S
+            time.sleep(6)  # baner „Swamp gate open!” po otworzeniu bramy znika po Stale.BANER_S
             czekaj_na(lambda: all(js(H + 'local k = workspace:FindFirstChild("%s") return H:JSONEncode({ g = k and k:GetAttribute("KlientGotowy") == true })'
                                      % kont, "Client").get("g") for _b, kont, _p in BIOMY), 60, 1.0)
             for _ in range(20):

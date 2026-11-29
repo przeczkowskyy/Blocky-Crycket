@@ -1,5 +1,9 @@
 # swiat/las_pas — Las jako wąski pas (mapa z klocków)
 
+> **Styl low poly (D-171, 28.11.2026).** Krótka mapa gry (`krotki/czesci.json`) dostaje po przycięciu tekstury Lp, tusz 2E2022 i listwy konturu (`swiat/biomy/styl_lowpoly.py`, reguły `swiat/biomy/styl_lowpoly.json`, woła je `swiat/biomy/przycinarka.py`) — generator tego pakietu i plik-projekt bez zmian. Po zmianie reguł: `python -B swiat/biomy/przycinarka.py`, potem `python -B swiat/biomy/styl_lowpoly.py` (raport) i budowa jak niżej (`tools/studio_buduj.py swiat/las_pas/krotki/czesci.json`, potem `studio_atrybuty.py` na `krotki/znaczniki.json`); dane gry: `python -B swiat/las_pas_gra/generuj_dane.py` (skrót zmienia się z mapą).
+
+> **Dalekie tło (29.11.2026, propozycja).** Po bokach krainy (|v| 84–660) stoi dalszy krajobraz biomu w osobnym kontenerze Studio `Workspace/LasPasTlo` (generator wspólny dla trzech krain: `swiat/biomy/dalekie_tlo.py`, dane `swiat/biomy/dalekie_tlo/*.json`, wdrożenie `swiat/biomy/dalekie_tlo_studio.py`, testy `swiat/biomy/test_dalekie_tlo.py`). Ta mapa, `krotki/` i ich kontrole bez zmian; po zmianie długości krótkiej mapy: `python -B swiat/biomy/dalekie_tlo.py` i wdrożenie tła.
+
 Mapa lasu-pasa zrobiona z zaakceptowanego planu układu (`swiat/biom_las/pas/PLAN_PASA.md`, `plan_pasa.json`; plan
 zaakceptował Karol 16.11.2026, ustawienia: pole gry 72 st, pas na wschód od miasteczka, stary las nietknięty,
 Strażnik i Troll wspólni, walka na arenie prototypu, teleport do wejścia biomu, przelotu kamery nie da się pominąć).
@@ -112,7 +116,11 @@ LeafyGrass, Fabric po ok. 1%, Neon, Cobblestone, Pebble, Mud, Metal poniżej 1%.
 ## Co gdzie stoi (krótko)
 
 - **Ściana zamykająca** (u −34…0): skały „muru” niższe na osi (nad nimi startuje przelot kamery), krzaki, wysokie kulisy;
-  niewidzialna ściana na u −5. **Brama Pniaków** (u 4, pnie v ±10, ok. 22 wys.) z lampionem i chorągiewkami duetu.
+  niewidzialna ściana na u −5. **Przejście pieszo z miasteczka (D-170, 29.11.2026):** na osi korytarz |v| ≤ 6,5 —
+  skała i kamień z osi usunięte, sąsiednie skały, krzaki i dwie kulisy odsunięte w bok (`kulisy._zwolnij_przejscie`, bez
+  zmiany losu generatora), ściana u −5 z przerwą, dwie niewidzialne ściany wzdłuż korytarza (u −34…−4) i dróżka z bruku
+  od brzegu pasa do początku ścieżki (`Sciezka/Przejscie`). Za korytarzem, w miasteczku, stoi Brama Leśna; gracza z
+  zamkniętą bramą zatrzymują jej wrota (opis: `swiat/brama_klodka/README.md`). **Brama Pniaków** (u 4, pnie v ±10, ok. 22 wys.) z lampionem i chorągiewkami duetu.
 - **Polana Przybycia**: kamienny krąg przybycia z rombem światła na ścieżce i krąg grzybków, **stanowisko jajka**
   (podest 12 × 12, puste gniazdo z korzeni, punkt E, wiaderka farby, lampion), **Kamień Powrotu** (głaz z rombem Neon,
   punkt E, ognisko), drogowskaz z pięcioma ramionami-rekwizytami kolejnych przegród, beczka, skrzynka, kosz, lampiony.

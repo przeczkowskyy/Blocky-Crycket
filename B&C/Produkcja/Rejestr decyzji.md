@@ -862,7 +862,7 @@ Gra: bc
 - Podpięcie broni do ekwipunku, sklepu i kotów ras to osobny krok razem z Pawłem (jego okna i podgląd kotów).
 
 ### D-168 Miasteczko w stylu low poly z nieco większym placem — wersja Pawła
-💡 propozycja · art direction / świat 3D · 2026-11-28 · źródło: polecenie Pawła w Claude Code 28.11 („nowy styl budynków/modeli i powiększony nieco plac… bez ingerencji w pliki Karola… dodaj do decyzji, jeśli on to zaakceptuje, to dodamy też do jego wersji”) · zaproponował: Paweł, zapisał: Claude Code · czeka na Karola
+✅ zatwierdzona · art direction / świat 3D · 2026-11-28 · źródło: polecenie Pawła w Claude Code 28.11 („nowy styl budynków/modeli i powiększony nieco plac… bez ingerencji w pliki Karola… dodaj do decyzji, jeśli on to zaakceptuje, to dodamy też do jego wersji”) · zaproponował: Paweł, zapisał: Claude Code · zdecydowali: Paweł 2026-11-28 (propozycja), Karol 2026-11-28 (na czacie: „Duża przeróbka, lecimy” po liście Pawła z Telegrama i wybór „Tak, podpisz” w oknie pytania agenta; zapisał agent Karola)
 Gra: bc
 - Budynki i rekwizyty miasteczka w stylu low poly z referencji Pawła: proste bryły, gładkie kolory bez tekstur, kamienny parter, piętro z muru pruskiego wysunięte nad parter, strome kolorowe dachy, świecące okna.
 - Plac nieco większy; układ, wnętrza budynków i NPC zostają.
@@ -874,8 +874,10 @@ Gra: bc
 
 Uwaga agenta (D-114), zgoda z poprawką: styl z referencji jest czytelny na telefonie i tani w budowie, ale ręczna przebudowa całego miasta obok generatora dałaby dwa miasta, których nie da się scalić, a D-147 mówi co innego. Dlatego najpierw podgląd kilku domów i decyzja obu; pełna budowa dopiero w generatorze. Zmienię zdanie, jeśli Karol nie chce tego stylu w generatorze, a Paweł mimo to chce własną mapę — wtedy to osobna, duża praca.
 
+**Dopisek z 2026-11-28 (Karol):** przyjęte — low poly z ciemnym konturem wchodzi do generatora miasteczka (i krain, D-171) zamiast kreski z D-147; kontur listwami z geometrii (limit 31 Highlightów). Przebudowa w toku (agent Karola), Karol ogląda podgląd przed zatwierdzeniem.
+
 ### D-169 Ekran walki i ekran zwycięstwa w naszej kresce — wersja Pawła
-💡 propozycja · UI / walka · 2026-11-28 · źródło: polecenia Pawła w Claude Code 28.11 („UI walk i ekran zwycięstwa w naszym stylu”, „zbuduj to bez ingerencji w pliki Karola”) · zaproponował: Paweł, zapisał: Claude Code · czeka na Karola
+✅ zatwierdzona · UI / walka · 2026-11-28 · źródło: polecenia Pawła w Claude Code 28.11 („UI walk i ekran zwycięstwa w naszym stylu”, „zbuduj to bez ingerencji w pliki Karola”) · zaproponował: Paweł, zapisał: Claude Code · zdecydowali: Paweł 2026-11-28 (propozycja), Karol 2026-11-28 (na czacie: „Duża przeróbka, lecimy” po liście Pawła z Telegrama i wybór „Tak, podpisz” w oknie pytania agenta; zapisał agent Karola)
 Gra: bc
 - Ekran walki: portret gracza w ramce rasy, nazwy i poziomy, natywne paski życia (Frame, nie tekstura), plakietka VS z numerem tury, przyciski tempa ×1/×2/×4, dźwięk, SKIP.
 - Ekran zwycięstwa: okno z banerem VICTORY, kafle nagród (Rybki, diamenty, XP), przyciski NEXT i CLOSE.
@@ -884,7 +886,7 @@ Gra: bc
 - Stan: makieta. Elementy nie są wgrane do Roblox (czekają na „tak” Pawła); ekran walki Karola (`swiat/test_walki2`) jest nietknięty. Po wgraniu powstaje jako osobna nakładka po stronie Pawła; do wersji Karola trafia, jeśli Karol się zgodzi — pytanie 123 w [[Pytania otwarte]].
 
 ### D-170 Brama Leśna z kłódką i kluczem; przejście do lasu pieszo
-💡 propozycja · game design / świat 3D · 2026-11-28 · źródło: polecenia Pawła w Claude Code 28.11 (lista z rana i „dopisz do decyzji o bramie z kluczem”) · zaproponował: Paweł, zapisał: Claude Code · czeka na Karola
+✅ zatwierdzona · game design / świat 3D · 2026-11-28 · źródło: polecenia Pawła w Claude Code 28.11 (lista z rana i „dopisz do decyzji o bramie z kluczem”) · zaproponował: Paweł, zapisał: Claude Code · zdecydowali: Paweł 2026-11-28 (propozycja), Karol 2026-11-28 (na czacie: „Duża przeróbka, lecimy” po liście Pawła z Telegrama i wybór „Tak, podpisz” w oknie pytania agenta; zapisał agent Karola)
 Gra: bc
 - Przy pierwszym wejściu na Bramie Leśnej wisi kłódka; gracz przytrzymuje E, kamera kinowa najeżdża na bramę, klucz wchodzi w kłódkę i się przekręca, kłódka spada, wrota się otwierają. Brama zostaje otwarta na stałe dla tego gracza (zapis w profilu).
 - Do lasu przechodzi się pieszo przez otwartą bramę, bez teleportu — las przysunięty do muru miasteczka.
@@ -894,7 +896,7 @@ Gra: bc
 - Notatka: [[Miasteczko — większy plac i Brama Leśna z kłódką (propozycja)]]. Pytanie 124 w [[Pytania otwarte]].
 
 ### D-171 Las w stylu low poly z konturem — makieta Pawła
-💡 propozycja · art direction / świat 3D · 2026-11-28 · źródło: polecenie Pawła w Claude Code 28.11 („przebudujmy planszę lasu pod ten sam styl, dodając do obiektów lekkie ciemne obrysy; nie zmieniajmy tego Karola, zróbmy nową poglądową makietę”) · zaproponował: Paweł, zapisał: Claude Code · czeka na Karola
+✅ zatwierdzona · art direction / świat 3D · 2026-11-28 · źródło: polecenie Pawła w Claude Code 28.11 („przebudujmy planszę lasu pod ten sam styl, dodając do obiektów lekkie ciemne obrysy; nie zmieniajmy tego Karola, zróbmy nową poglądową makietę”) · zaproponował: Paweł, zapisał: Claude Code · zdecydowali: Paweł 2026-11-28 (propozycja), Karol 2026-11-28 (na czacie: „Duża przeróbka, lecimy” po liście Pawła z Telegrama i wybór „Tak, podpisz” w oknie pytania agenta; zapisał agent Karola)
 Gra: bc
 - Makieta wycinka lasu w tym samym stylu co podgląd miasteczka (D-168): bryły low poly, nasze tekstury z paczki sali wyboru klasy, ciemny kontur.
 - Na makiecie: brama z kłódką (D-170), kręta ścieżka, ściany świerków i drzew, polana z ogniskiem, kamienny krąg areny, leże potwora, gniazdo z jajem, staw z pomostem, chata leśnika, grzyby, głazy, pniaki, latarnie — 1109 części.
@@ -902,10 +904,30 @@ Gra: bc
 - Jeśli obaj przyjmą styl: wchodzi do generatora lasu, razem z miasteczkiem (pytanie 122).
 
 ### D-172 Lekki ciemny obrys własnej postaci i własnego peta
-💡 propozycja · art direction / postacie · 2026-11-28 · źródło: Paweł w Claude Code 28.11 po próbie w Play („wygląda to bardzo dobrze, zapisz dla mnie te zmiany”) · zaproponował: Paweł, zapisał: Claude Code · wdrożone po stronie Pawła, czeka na Karola
+✅ zatwierdzona · art direction / postacie · 2026-11-28 · źródło: Paweł w Claude Code 28.11 po próbie w Play („wygląda to bardzo dobrze, zapisz dla mnie te zmiany”) · zaproponował: Paweł, zapisał: Claude Code · wdrożone po stronie Pawła, zdecydowali: Paweł 2026-11-28 (propozycja), Karol 2026-11-28 (na czacie: „Duża przeróbka, lecimy” po liście Pawła z Telegrama i wybór „Tak, podpisz” w oknie pytania agenta; zapisał agent Karola)
 Gra: bc
 - Kot gracza i jego aktywny pet mają lekki ciemny obrys (Highlight z samym konturem, kolor tuszu, przezroczystość 0,25).
 - Tylko własna para u każdego gracza: silnik rysuje naraz najwyżej 31 Highlightów, a gra ma ich już ponad 30 (17 w sali wyboru klasy, 14 na planszy mistrza gier), więc obrysy wszystkich graczy by się nie zmieściły. Z tego samego powodu kontury makiet włączają się dopiero, gdy kamera jest blisko nich.
 - Kod: `src/client/KotRasySwiatClient.client.luau` (plik Pawła); pet to model Karola z `PetyProba/PetyLokalne` — skrypt dokłada mu tylko obrys, niczego w nim nie zmienia.
 - Uwaga agenta (D-114): obrys wszystkich postaci i potworów wymagałby kreski z geometrii albo porządku w limicie Highlightów (sala wyboru klasy zużywa 17 także wtedy, gdy gracz jej nie widzi) — to tania poprawka, warto ją zrobić przed kolejnymi obrysami.
 
+### D-173 Zbroja wspólna dla wszystkich klas, broń pod klasę
+💡 propozycja · game design / przedmioty · 2026-11-28 · źródło: Karol na czacie 28.11 w nocy, po planszach ikon zestawów Lasu („wydaje mi się, że itemy nie powinny być pod klasę, tylko być ogólne. Ale stylowo chyba spoko”) · zaproponował: Karol (bez podpisu — „wydaje mi się”), zapisał: Claude Code
+Gra: bc
+- Hełm, klata, rękawice, pas i buty może założyć każda klasa; bronie zostają pod klasę (miecz, kostur, łuk — od nich zależą ruchy w walce i chwyt, D-156).
+- 40 ikon Lasu z 28.11 (zestawy „Maga” i „Zwiadowcy”) zostają jako 8 zestawów wspólnych.
+- Kolejne krainy: 4 zestawy zbroi na krainę dla wszystkich zamiast 4 na klasę, do tego bronie każdej klasy — ok. 4 arkusze za Bagno i Dżunglę (ok. 12 kredytów) zamiast ok. 8 (ok. 24).
+- Zmienia: notatkę [[Przedmioty — pula Lv 1–10, 5 na slot (propozycja)]] (5 na slot dla każdej klasy, pytanie 94) i regułę roboczą kuźni „przedmioty tylko własnej klasy”.
+- Uwaga agenta (D-114): zgoda z poprawką — wspólna zbroja to mniej grafiki, każdy łup przydaje się każdemu graczowi i prostszy handel; broń musi zostać pod klasę, bo od niej zależą animacje ataku. Ryzyko: wszyscy w jednym najlepszym zestawie — przeciwwaga: zestawy różnią się statystykami (np. zestaw „mądry” daje Inteligencję, „zwinny” Zręczność), więc klasa wybiera swój, choć nie musi. Zestawy według krainy są zgodne z D-142, o ile kraina = przedział poziomów.
+
+### D-174 Fontanna: wrzucasz Rybki — historia, czasem przedmiot, potem zadania
+💡 propozycja · game design / miasteczko · 2026-11-29 · źródło: Karol na czacie 29.11 po graniu w Studio („Będzie ona miała funkcję, że możesz wrzucić tam pewną ilość rybek i usłyszeć jakąś historię. No i zamiast tej historii czasem może wydropić jakiś item albo coś. Do tego też mogą być questy”) · zaproponował: Karol (pomysł, bez podpisu), zapisał: Claude Code
+Gra: bc
+- Fontanna (dziś studnia na placu miasteczka) przyjmuje Rybki; zwykle opowiada krótką historię świata, czasem zamiast niej daje przedmiot; później może dawać zadania.
+- Uwaga agenta (D-114): zgoda — to tani „pochłaniacz” Rybek (dziś na końcu gry zostaje ok. 15% nieużytych) i powód, żeby wrócić do miasteczka. Losowy przedmiot za walutę z gry jest dozwolony; gdyby kiedyś szło za Robux, Roblox wymaga pokazania szans przed zakupem. Do ustalenia: cena wrzutu, szansa na przedmiot, ile historii na start.
+
+### D-175 Teleport do punktów w krainie (strefy, Strażnik)
+💡 propozycja · game design / teleport · 2026-11-29 · źródło: Karol na czacie 29.11 po graniu („żeby nie było jeszcze takiego rozwidlenia do tepania się konkretnie do muchomorków, konkretnie do bossa… znów muszę przejść całą tą ścieżkę, co może być trochę nużące dla gracza”) · zaproponował: Karol („zastanawiam się”), zapisał: Claude Code
+Gra: bc
+- Po wyborze krainy w Teleporcie gracz wybiera punkt: początek, strefy potworów (np. Muchomorniki, Troll) albo Strażnika.
+- Uwaga agenta (D-114): zgoda z poprawką — punkty odblokowywać dopiero po dojściu do nich pieszo pierwszy raz, żeby pierwsze przejście krainy (cutscenka, kolejne strefy) zostało; potem skrót oszczędza powtarzanie drogi po zakupach.

@@ -141,7 +141,26 @@ def sprawdz_granice(D, U):
     poza, nach, pod_plyta = 0, {}, 0
     mn_all, mx_all = [1e9] * 3, [-1e9] * 3
     glebiej = 0.0
+    # 29.11.2026: dalekie miasto (grupy Tlo/Miasto/…) ma własną, większą skrzynkę — dalekie_miasto.TLO
+    from swiat.miasteczko_bazar import dalekie_miasto as DM
+    tlo_g = {i for i, g in enumerate(D["grupy"]) if "/Tlo/Miasto" in g}
+    tb = (X0 + DM.TLO[0], X0 + DM.TLO[1], Z0 + DM.TLO[2], Z0 + DM.TLO[3])
+    n_tlo = 0
     for c, mn, mx in obwiednie(D):
+        if c[1] in tlo_g:
+            n_tlo += 1
+            if mn[0] < tb[0] - 0.01 or mx[0] > tb[1] + 0.01 or mn[2] < tb[2] - 0.01 or mx[2] > tb[3] + 0.01                     or mn[1] < by0 or mx[1] > by1:
+                blad("część tła poza skrzynką dalekiego miasta: %s (X %s…%s, Z %s…%s)" % (
+                    c[14], l1(mn[0]), l1(mx[0]), l1(mn[2]), l1(mx[2])))
+            if not (len(c) > 15 and c[15] & 1 and c[15] & 2):
+                blad("część tła z kolizją albo cieniem: %s" % c[14])
+            for nazwa, (a1, a2, b1, b2) in pudla:
+                if mn[0] < a2 - 0.01 and mx[0] > a1 + 0.01 and mn[2] < b2 - 0.01 and mx[2] > b1 + 0.01:
+                    nach[nazwa] = nach.get(nazwa, 0) + 1
+            for o in DM.OMIJAJ:
+                if mn[0] < X0 + o[1] and mx[0] > X0 + o[0] and mn[2] < Z0 + o[3] and mx[2] > Z0 + o[2]:
+                    nach["podglądy low poly w Studio (dalekie_miasto.OMIJAJ)"] = nach.get("podglądy low poly w Studio (dalekie_miasto.OMIJAJ)", 0) + 1
+            continue
         for i in range(3):
             mn_all[i], mx_all[i] = min(mn_all[i], mn[i]), max(mx_all[i], mx[i])
         if mn[0] < bx0 - 0.01 or mx[0] > bx1 + 0.01 or mn[2] < bz0 - 0.01 or mx[2] > bz1 + 0.01 or mn[1] < by0 or mx[1] > by1:
@@ -165,6 +184,8 @@ def sprawdz_granice(D, U):
     info.append("zakres części w świecie: X %s…%s, Y %s…%s, Z %s…%s (przyznane X %s…%s, Z %s…%s)" % (
         l1(mn_all[0]), l1(mx_all[0]), l1(mn_all[1]), l1(mx_all[1]), l1(mn_all[2]), l1(mx_all[2]), l1(bx0), l1(bx1),
         l1(bz0), l1(bz1)))
+    info.append("dalekie miasto (tło): %d części w skrzynce X %s…%s, Z %s…%s, bez kolizji i cienia" % (
+        n_tlo, l1(tb[0]), l1(tb[1]), l1(tb[2]), l1(tb[3])))
     info.append("nachodzenie: Krzywe Miasteczko, BiomLas, TestWalki2, TestWalki, pas Lasu — %s; Baseplate: bazar stoi na "
                 "jej wschodnim końcu (X ≤ 1024), wierzch gruntu 0,1 nad płytą" % ("brak" if not nach else "SĄ"))
     return mn_all, mx_all

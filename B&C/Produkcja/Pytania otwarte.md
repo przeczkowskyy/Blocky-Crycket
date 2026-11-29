@@ -934,6 +934,8 @@ Szczegóły: D-142 (Paweł 23.11) mówi „według poziomu, nie według krainy�
 **Odpowiedź:**
 - Karol Balucki (2026-11-25): b
 
+Dopisek 28.11 (noc, Karol): „itemy nie powinny być pod klasę, tylko być ogólne” — propozycja D-173: zbroja wspólna dla wszystkich klas, broń pod klasę. Paweł: zgoda / zostaje pod klasę / inaczej?
+
 ## 95. Katakumby i kolejne lochy: 10 przeciwników po kolei
 - Paweł 24.11: loch „Katakumby”, 10 przeciwników jako modele 3D, E = walka, kolejno bez przeskakiwania; lista przeciwników „bardzo okej” — [[Katakumby — pierwszy loch (propozycja)]]. Lochy 2 i 3 (Zatopiony Galeon 16–26, Psia Twierdza 26–36): [[Lochy 2 i 3 — Zatopiony Galeon i Psia Twierdza (propozycja)]].
 - Agent: liniowa droga z kratami otwieranymi osobno dla gracza zamiast otwartej mapy (otwarta mapa to już las), postęp 4/10 zapisany.
@@ -1104,6 +1106,9 @@ Gra: bc
 
 Szczegóły: do Waszej odpowiedzi agent niczego nie usuwa ani nie zamienia; status D-145 bez zmian (dopisek pod decyzją). Paweł 26.11 wieczorem pracował nad kotami ras i podglądem „kot wybranej rasy jako postać gracza”. Koszt zamiany w świecie i walce (kot-wojownik i kot-zwiadowca z własnymi ruchami): ok. 1–1,5 mln tokenów. Zdanie agenta (D-114): jedna rodzina postaci jest czytelniejsza dla gracza i miniatury niż mieszanka; o tym, która, powinna rozstrzygnąć próba z graczami, nie gust.
 **Odpowiedź:**
+- Karol (2026-11-28, na czacie; zapisał agent): „Ja osobiście byłem za tym, żeby zachować ludzkie klasy, a jedynie kot jest magiem. Wtedy nasza nazwa by została.” Paweł (lista z 28.11): w walce kot wybranej rasy. Do wspólnej decyzji agent nie zamienia ludzi na koty ani w świecie, ani w walce.
+
+Dopisek z 2026-11-29 (agent Karola, po zgłoszeniu Karola „w walce… nie pokazuje się skin, którym gram”): w walce Mag ma już wygląd kota rasy gracza ze świata (pakiet `swiat/test_walki2`, wygląd z wzorów ras Pawła). Rycerz i Zwiadowca w walce zostali ludźmi, bo w świecie skrypt Pawła pokazuje ich jako koty ras, a w walce mają ludzki szkielet — zgodnie z Twoim dopiskiem z 26.11 nic nie zamieniałem. Do wyboru: (a) w walce też koty ras (koci Rycerz i Zwiadowca, klipy na kocim szkielecie), (b) w świecie ludzie dla Rycerza i Zwiadowcy, (c) zostaje rozjazd do decyzji o kotach.
 
 ## 112. Gdzie gracz zmienia strój po usunięciu przymierzalni?
 - Przymierzalnia stała w starej wiosce i była jedynym wejściem do okna strojów; zniknęła razem z wioską (D-159).
@@ -1193,6 +1198,9 @@ Gra: bc
 
 Szczegóły: D-045 mówi „angielski z tłumaczeniami”. Zdanie agenta (D-114): (a) — gra idzie do szerokiego rynku, a mieszanka języków wygląda na niedokończoną.
 **Odpowiedź:**
+- Karol (2026-11-28, na czacie po liście Pawła: „Duża przeróbka, lecimy”, wybory w oknach pytań agenta; zapisał agent): angielski — napisy walki, potworów i ekranu zwycięstwa po angielsku, jak HUD.
+
+Rozstrzyga: D-045
 
 ## 121. Karol: nowa baza kota (większe uszy, szersze rondo) — do `kot_mag.py`?
 - Paweł 25.11 kazał zbliżyć koty ras do referencji z Higgsfield: uszy są większe i wystają poza rondo, rondo szersze, oczy większe.
@@ -1212,6 +1220,9 @@ Gra: bc
 Szczegóły: propozycja D-168, notatka [[Miasteczko — większy plac i Brama Leśna z kłódką (propozycja)]], źródło podglądu `tools/studio/miasteczko_lowpoly_podglad.luau`. Zdanie agenta (D-114): jedno miasto w generatorze, nie dwie wersje; który styl — to wybór Was obu, podgląd jest po to, żeby ocenić go w silniku.
 Dopisek 28.11 (wieczór): podgląd ma już nasze tekstury i ciemny kontur (wersja 3), obok stoi makieta lasu w tym samym stylu (`Workspace/LasLowPolyPodglad`, D-171), a kot i pet Pawła mają lekki obrys (D-172). Paweł: „wygląda to bardzo dobrze”. Pytanie do Ciebie: czy Ci się podoba i czy przebudowujemy miasteczko i las pod ten wygląd?
 **Odpowiedź:**
+- Karol (2026-11-28, na czacie po liście Pawła: „Duża przeróbka, lecimy”, wybory w oknach pytań agenta; zapisał agent): tak — low poly z ciemnym konturem wchodzi do generatora miasteczka i krain (jedno miasto).
+
+Rozstrzyga: D-168, D-171
 
 ## 123. Karol: ekran walki Pawła — przyjąć do Twojej wersji?
 - Paweł 28.11 chce ekranu walki i zwycięstwa w naszej kresce: portret w ramce rasy, natywne paski życia, przyciski tempa, baner VICTORY, kafle nagród.
@@ -1221,6 +1232,9 @@ Gra: bc
 
 Szczegóły: propozycja D-169; elementy w `assets/processed/WalkaUI/`, makieta `tools/walka_ui_makieta.py`. Język napisów zależy od pytania 120.
 **Odpowiedź:**
+- Karol (2026-11-28, na czacie po liście Pawła: „Duża przeróbka, lecimy”, wybory w oknach pytań agenta; zapisał agent): tak — ekran walki i zwycięstwa Pawła wchodzi do ekranu walki Karola (`swiat/test_walki2`), z elementami `WalkaUI`.
+
+Rozstrzyga: D-169
 
 ## 124. Karol: brama z kłódką i przejście pieszo do lasu?
 - Paweł chce: przy pierwszym wejściu kłódka na Bramie Leśnej, scenka z kluczem, potem brama otwarta na stałe.
@@ -1230,4 +1244,34 @@ Gra: bc
 
 Szczegóły: propozycja D-170, notatka [[Miasteczko — większy plac i Brama Leśna z kłódką (propozycja)]]; brama z kłódką stoi poglądowo na makiecie lasu. Zdanie agenta (D-114): scenka z kluczem to tani, zapamiętywany moment pierwszej minuty gry — warto; przejście pieszo zależy od kosztu ładowania lasu na telefonie, to trzeba zmierzyć.
 **Odpowiedź:**
+- Karol (2026-11-28, na czacie po liście Pawła: „Duża przeróbka, lecimy”, wybory w oknach pytań agenta; zapisał agent): tak — scenka z kluczem; teleport zostaje, przejście pieszo do lasu dodatkowo, po pomiarze kosztu ładowania lasu na telefonie.
 
+Rozstrzyga: D-170
+
+## 125. Balans 29.11: wariant A czy B?
+- Dziś sprzęt prawie nic nie daje (cały sklep +12 pp ze Strażnikiem), Strażnicy Bagna i Dżungli za łatwi (83–84% za pierwszym razem), seria jednego potwora 18–19 walk.
+- **A (zalecane):** bronie puli Broń +3…+12, 8 zestawów wspólnych dla klas (D-173), mocniejsi Strażnicy, „litość” (Strażnik słabnie po porażce gracza), mieszane zagrody — 79 min, Strażnik 56 / 69 / 64%, seria 8 walk, sklep +22 pp.
+- **B:** sprzęt ×4–7 i mocniejsze zwykłe potwory Bagna i Dżungli — sklep +36 pp, ale gracz bez zakupów utyka u Topieli i Węża w 16–24%.
+- Do wyboru: A, B, albo najpierw tylko tania część (bronie puli, Strażnicy, litość, mieszane zagrody).
+Gra: bc
+
+Szczegóły: raport `swiat/przejscie_gry/BALANS_2911.md` (symulator `symulacja_przejscia.py`, warianty `balans_2911.py`, testy 28/28). Liczone offline, gry nie zmieniono. Oba warianty wymagają rzeczy, których jeszcze nie ma: modeli 3D części zestawów, 4 mieczy Wojownika (puli) i zmiany w kowalu (dziś każdy przedmiot ma jedną klasę). Zdanie agenta (D-114): cel „każdy zakup wyraźnie przyspiesza grę” nie zadziała dla pojedynczych części (+1–2 pp); lepiej „każdy zakup widać” — przycisk „kup komplet” i w sklepie „szansa ze Strażnikiem 41% → 58%”. 60–90 min to dobra długość testu, ale miarą sukcesu jest powrót gracza następnego dnia. D-165–D-173 czekają na Pawła.
+**Odpowiedź:**
+
+## 126. Silnik walki: Inteligencja Maga i Pancerz przedmiotów za słabe?
+- W silniku walki Inteligencja daje Magowi najmniej ze wszystkich statystyk (ok. 0,35 pp szansy na punkt; Siła Wojownikowi ok. 0,9 pp).
+- Pancerz z przedmiotów daje ok. 0,2 pp na punkt i nic przeciw potworom magicznym.
+- Do wyboru: poprawić wzory w silniku (osobna praca i nowe liczenie balansu) albo zostawić do bety.
+Gra: bc
+
+Szczegóły: wynik symulatora z 29.11 (`swiat/przejscie_gry/BALANS_2911.md`). To pytanie o wzory silnika, nie o ceny — liczby wariantów A/B (pytanie 125) przyjmują dzisiejszy silnik. Powiązane: [[Walka v2 — silnik, klasy i umiejętności]].
+**Odpowiedź:**
+
+## 127. Zagroda petów: gdzie ulepszanie miejsc za Rybki?
+- Schowane 29.11 okno „TWOJE PETY” (Karol: „już mamy zastępstwo”) miało przyciski, których okno PETS nie ma: więcej miejsc w zagrodzie (1000 / 3000 / 7500 Rybek), wstaw do zagrody / zabierz, „najrzadsze”.
+- Dziś zagroda zostaje na 2 miejscach z wyborem samoczynnym (najrzadsze pety) — znika jeden z pochłaniaczy Rybek.
+- Do wyboru: (a) dodać ulepszenie do okna PETS (plik Pawła), (b) podpowiedź E u opiekunki zagrody, (c) zostawić.
+Gra: bc
+
+Szczegóły: sprzeciw agenta (D-114) przy chowaniu okna; przełącznik `pokaz_okno` w `swiat/pety_proba/ustawienia.json` przywraca dawne okno. Balans 29.11 (pytanie 125) pokazał, że na końcu gry zostaje ok. 15% nieużytych Rybek — pochłaniacze są potrzebne.
+**Odpowiedź:**

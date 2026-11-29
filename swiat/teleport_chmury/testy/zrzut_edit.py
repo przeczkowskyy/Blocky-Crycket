@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """Zrzut makiety w trybie Edit z tego samego kadru, który klient ustawia przy wyborze (tylko odczyt).
 
-    python -B swiat/teleport_chmury/testy/zrzut_edit.py [nazwa] [--blisko <id krainy>]
+    python -B swiat/teleport_chmury/testy/zrzut_edit.py [nazwa] [--blisko <id krainy>] [--wyj <folder>]
 
-Kadr liczony jak w KlientTeleportu (pozaWidoku) dla bieżącego rozmiaru okna Studio. Wynik: klatki/<nazwa>.jpg.
+Kadr liczony jak w KlientTeleportu (pozaWidoku) dla bieżącego rozmiaru okna Studio. Wynik: klatki/<nazwa>.jpg
+(albo <folder>/<nazwa>.jpg, gdy podano --wyj).
 """
 import io
 import json
@@ -34,6 +35,7 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     nazwa = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else "edit_makieta"
+    wyj_kat = sys.argv[sys.argv.index("--wyj") + 1] if "--wyj" in sys.argv else os.path.join(KAT, "klatki")
     blisko = sys.argv[sys.argv.index("--blisko") + 1] if "--blisko" in sys.argv else None
     with open(os.path.join(KAT, "krainy.json"), encoding="utf-8") as f:
         dane = json.load(f)
@@ -70,8 +72,8 @@ def main():
         if r["is_error"] or not r["images"]:
             sys.exit("zrzut: BŁĄD " + (r["text"] or "")[:300])
         im = Image.open(io.BytesIO(r["images"][0])).convert("RGB")
-        os.makedirs(os.path.join(KAT, "klatki"), exist_ok=True)
-        wyj = os.path.join(KAT, "klatki", nazwa + ".jpg")
+        os.makedirs(wyj_kat, exist_ok=True)
+        wyj = os.path.join(wyj_kat, nazwa + ".jpg")
         im.save(wyj, "JPEG", quality=86)
         print("zrzut %s (%dx%d, okno %s) -> %s" % (nazwa, im.width, im.height, d["vp"], wyj))
 

@@ -26,7 +26,7 @@ LISTA KONTROLNA (OK / BŁĄD / ?):
       leśne jajko ze scenką stoi; script_grep po innych piszących PetAktywny / PetyLiczba (i)
   P01 gotowość: SerwerPetowGotowy, ZgodnoscLogikiPetow „OK n/n”, KlientPetowGotowy, StanGracza gotowy, 0 lokalnych jajek
   P02 klasa wybrana (ekran wyboru zamknięty — HUD widać)
-  P03 brak Rybek: Gold = 0, prawdziwe E przy leśnym jajku (miasto) → odmowa „Brakuje ci … Rybek”, Gold bez zmian, bez peta
+  P03 brak Rybek: Gold = 0, prawdziwe E przy leśnym jajku (miasto) → odmowa „You need … fish more”, Gold bez zmian, bez peta
   P04 kupno prawdziwym E (Gold = 2000): Złoto − cena, PetyLiczba 1, PetAktywny, zakup „jajko_lesne”; 5 × spacja otwiera
       jajo, klient petów przestaje czekać na scenkę; zrzut scenki
   P05 drugi zakup w czasie blokady serwera (haczyk; drugi E w scence sprawdza próba jajek, D4) → „trwa_wyklucie”
@@ -37,9 +37,9 @@ LISTA KONTROLNA (OK / BŁĄD / ?):
       haczykiem "wybierz" bez zasięgu — zaznaczone w opisie), marsz postacią, zrzut z kamery za plecami
   P08 napis wyklucia każdego peta (haczyk "wyklucie" — od 26.11 bez animacji inkubatora: sam napis z nazwą peta)
   P09 zagroda: pety stojące w zagrodzie (od 25.11 tyle, ile miejsc ma poziom) na miejscach i tablica (lista z kopiami),
-      prawdziwe E opiekunki → okno „PRÓBA”; zrzuty
+      prawdziwe E opiekunki → okno „YOUR PETS” (od 29.11 schowane: okno ma zostać zamknięte); zrzuty
   P10 wybór aktywnego peta z okna (jak przycisk „Wybierz”: Jelonek Gaju) → PetAktywny, pet za graczem zmienia się; zrzut
-  P11 premia peta przy łupie (StanGracza "przyznaj") → Złoto + premia (+5%), napis „+N … od peta”; skill peta
+  P11 premia peta przy łupie (StanGracza "przyznaj") → Złoto + premia (+5%), napis „+N … from pet”; skill peta
       w StanGracza/Sygnaly/Modyfikatory (źródło "pety": +20% Siły, pasywki Kryształu) — gdy stan gracza ma sygnał; zrzut
   P12 reset postaci zaraz po zakupie (haczyk) → pet jest u gracza, po odrodzeniu idzie za nim, konsola czysta
   P13 walka z petem przy boku (las-pas, slime): w walce pet znika (u siebie i PetCzeka dla innych), po walce wraca;
@@ -110,6 +110,9 @@ import logika_petow as LP  # noqa: E402
 
 KLATKI = os.path.join(PAKIET, "klatki")
 U = DP.ustawienia()
+# 29.11.2026: okno „YOUR PETS” schowane (zagroda.pokaz_okno = false) — E opiekunki otwiera tylko okno PETS Pawła, więc przy
+# schowanym oknie punkty „okno po E” oczekują, że okno Karola zostaje zamknięte (OKNO = czy ma się otworzyć)
+OKNO = U["zagroda"].get("pokaz_okno") is not False
 ZNANE_W_KONSOLI = ("Requester does not have permission for Asset",)
 
 GR = 'local gracz = game:GetService("Players"):GetPlayers()[1] '
@@ -611,7 +614,7 @@ def main():
             time.sleep(0.5)
             zrzut(PX + "16_okno_przewiniete")
             zapisz("B08", {"klient": k8, "okno": bool(okno)})
-            punkt("B08", bool(okno) and (k8.get("wiersze") or 0) == 10 and stoi8(k8),
+            punkt("B08", bool(okno) == OKNO and (k8.get("wiersze") or 0) == 10 and stoi8(k8),
                   "wierszy %s, pety na miejscach %s (w zagrodzie %s), okno po E %s" % (
                       k8.get("wiersze"), k8.get("petyWZagrodzie"), len((k8.get("zagroda") or {}).get("stoja") or []), bool(okno)))
             # ============================================================ B09 wybór peta Bagna z okna
@@ -723,7 +726,8 @@ def main():
             time.sleep(0.8)
             k5 = klient('"stan"')
             zrzut("z05_okno_zagrody")
-            punkt("Z05", bool(okno) and k5.get("wierszZagrodyWOknie") is True, "okno %s, wiersz zagrody %s" % (
+            punkt("Z05", bool(okno) == OKNO and (k5.get("wierszZagrodyWOknie") is True or not OKNO),
+                  "okno %s, wiersz zagrody %s" % (
                 bool(okno), k5.get("wierszZagrodyWOknie")))
             # ================================================================ Z06 ulepszenie bez Rybek
             luau(KOD["ustaw_atr"] % ("Gold", "0"), "Server")
@@ -972,7 +976,7 @@ def main():
                 odm = kont("PetyProba", ["OstatniaOdmowa", "LicznikOdmow"])
                 zrzut("01_brak_zlota")
                 zapisz("P03", {"przed": przed, "po": po, "klient": kl, "odmowa": odm})
-                punkt("P03", odm.get("OstatniaOdmowa") == "za_malo" and "Brakuje" in str(kl.get("komunikat"))
+                punkt("P03", odm.get("OstatniaOdmowa") == "za_malo" and "You need" in str(kl.get("komunikat"))
                       and po.get("Gold") == 0 and not po.get("PetyLiczba"), "komunikat %r, Gold %s, pety %s"
                       % (kl.get("komunikat"), po.get("Gold"), po.get("PetyLiczba")))
                 # ================================================================ P04 kupno prawdziwym E + wyklucie
@@ -1112,7 +1116,7 @@ def main():
                 # od 25.11 (zagroda daje Rybki) na miejscach stoją tylko pety W ZAGRODZIE: tyle, ile miejsc ma poziom (na
                 # starcie 2), a nie wszystkie posiadane poza aktywnym (wcześniej warunek ≥ 3)
                 n9 = len((k9.get("zagroda") or {}).get("stoja") or [])
-                punkt("P09", bool(okno) and n9 >= 1 and k9.get("petyWZagrodzie") == min(n9, k9.get("miejscNaMapie") or 0)
+                punkt("P09", bool(okno) == OKNO and n9 >= 1 and k9.get("petyWZagrodzie") == min(n9, k9.get("miejscNaMapie") or 0)
                       and (k9.get("wiersze") or 0) >= 4,
                       "pety na miejscach %s (w zagrodzie %s), wierszy %s, okno po E %s" % (
                           k9.get("petyWZagrodzie"), n9, k9.get("wiersze"), bool(okno)))
@@ -1146,7 +1150,7 @@ def main():
                 mod_ok = (not mod11) or ("pety" in (mod11.get("zrodla") or []) and mod11.get("procent") == oczek.get("procent")
                                          and list(mod11.get("pasywki") or []) == oczek.get("pasywki"))
                 zapisz("P11", {"wynik": w11, "przed": przed, "po": po, "klient": k11, "modyfikatory": mod11})
-                punkt("P11", 0 <= roznica11 <= zapas11 and "od peta" in str(k11.get("komunikat"))
+                punkt("P11", 0 <= roznica11 <= zapas11 and "from pet" in str(k11.get("komunikat"))
                       and mod_ok,
                       "Gold %s → %s (łup 100 + premia %d + zagroda 0…%d), napis %r, modyfikator %s" % (
                           przed.get("Gold"), po.get("Gold"), premia, zapas11, k11.get("komunikat"),

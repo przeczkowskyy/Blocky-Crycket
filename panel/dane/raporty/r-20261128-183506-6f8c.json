@@ -1,0 +1,19 @@
+{
+ "id": "r-20261128-183506-6f8c",
+ "tytul": "Miasteczko w stylu low poly (D-168): plac +50%, nowe budynki, sala treningowa +50%",
+ "opis_md": "**Lista Pawła z 28.11, punkt 1 (D-168, podpis Karola):** miasteczko w stylu „kreskówka low poly” — zmiana stylu w generatorze, to samo miasto.\n\n- **Budynki:** kamienny cokół, mur pruski z gładkiego ciemnego drewna, wysunięte piętro, grube dachy (dachówka, gont, barwione kolorem budynku) z wiatrownicami, lukarny, ceglane kominy, świecące okna, kwiaty w skrzynkach. Wnętrza, NPC i kolizje bez zmian; we wnętrzach dywany, półki, beczki.\n- **Plac +51%** (34 × 40 → 38 × 54 st), budynki frontem do środka. **Training Center +50%** (40 × 33 st) — NPC od Pancerza stoi w sali razem z graczem.\n- **Portal krain, Wrota do lochów, Brama Twierdzy** w wersji „w budowie” (rusztowanie, deski, taśma, tabliczka z młotkiem) — działają jak dotąd. Brama Leśna bez zmian (osobna praca ze scenką kłódki).\n- **Studnia, stragany, mury, drzewa** w nowym stylu; tabliczki NPC kremowe z ciemną obwódką; napisy miasteczka po angielsku („SERVER RANKING”, role NPC, dymki).\n- **Tekstury:** 31 nowych tekstur low poly z Higgsfield (wgrane po „tak” Karola) + paczka sali wyboru. Kontur listwami (tusz `2E2022`), obrysy sali wyboru gasną poza salą — Highlightów 38 → 26 (limit 31).\n- Sprawdzone: nic poza ścianami Pawła nie było przesunięte; próba bazaru: B12 OK, start, 11 podpowiedzi E, portal, Las, lochy. Znane: B03 — droga do Training Center 5,9 s (cel 5,0), bo szukanie drogi idzie przez wejście do sali.\n- Części: 4202 → 5538. Studio zapis 602, nieopublikowane.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-28T18:35:06+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Rejestr decyzji",
+   "etykieta": "D-168"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

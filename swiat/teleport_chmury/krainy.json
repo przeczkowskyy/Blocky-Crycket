@@ -6,8 +6,8 @@
   "krainy": [
     {
       "id": "miasteczko",
-      "nazwa": "Krzywe Miasteczko",
-      "napis": "MIASTECZKO",
+      "nazwa": "Crooked Town",
+      "napis": "TOWN",
       "od_poczatku": true,
       "kolor_gruntu": "E0C48E",
       "kolor_podloza": "6B5848",
@@ -20,8 +20,8 @@
     },
     {
       "id": "las",
-      "nazwa": "Las",
-      "napis": "LAS",
+      "nazwa": "Forest",
+      "napis": "FOREST",
       "od_poczatku": true,
       "kolor_gruntu": "6DB33F",
       "kolor_podloza": "8B5A2E",
@@ -34,8 +34,8 @@
     },
     {
       "id": "bagno",
-      "nazwa": "Bagno",
-      "napis": "BAGNO",
+      "nazwa": "Swamp",
+      "napis": "SWAMP",
       "od_poczatku": false,
       "kolor_gruntu": "7E8C3E",
       "kolor_podloza": "4A3F2A",
@@ -50,8 +50,8 @@
     },
     {
       "id": "dzungla",
-      "nazwa": "Dżungla",
-      "napis": "DŻUNGLA",
+      "nazwa": "Jungle",
+      "napis": "JUNGLE",
       "od_poczatku": false,
       "kolor_gruntu": "2FA34A",
       "kolor_podloza": "5C3A22",
@@ -66,8 +66,8 @@
     },
     {
       "id": "pustynia",
-      "nazwa": "Pustynia",
-      "napis": "PUSTYNIA",
+      "nazwa": "Desert",
+      "napis": "DESERT",
       "od_poczatku": false,
       "kolor_gruntu": "F2CC7E",
       "kolor_podloza": "C08A55",
@@ -77,8 +77,8 @@
     },
     {
       "id": "gory",
-      "nazwa": "Góry z tundrą",
-      "napis": "GÓRY",
+      "nazwa": "Mountains and Tundra",
+      "napis": "MOUNTAINS",
       "od_poczatku": false,
       "kolor_gruntu": "A9BC86",
       "kolor_podloza": "6B6F7A",
@@ -88,8 +88,8 @@
     },
     {
       "id": "lodowiec",
-      "nazwa": "Lodowiec",
-      "napis": "LODOWIEC",
+      "nazwa": "Glacier",
+      "napis": "GLACIER",
       "od_poczatku": false,
       "kolor_gruntu": "E8F4FF",
       "kolor_podloza": "7FA8D8",
@@ -99,8 +99,8 @@
     },
     {
       "id": "wulkan",
-      "nazwa": "Wulkaniczny",
-      "napis": "WULKAN",
+      "nazwa": "Volcanic",
+      "napis": "VOLCANO",
       "od_poczatku": false,
       "kolor_gruntu": "4E3C3A",
       "kolor_podloza": "2E2424",
@@ -110,8 +110,8 @@
     },
     {
       "id": "krysztal",
-      "nazwa": "Kryształowy",
-      "napis": "KRYSZTAŁY",
+      "nazwa": "Crystal",
+      "napis": "CRYSTALS",
       "od_poczatku": false,
       "kolor_gruntu": "8E6BD8",
       "kolor_podloza": "4A3A78",

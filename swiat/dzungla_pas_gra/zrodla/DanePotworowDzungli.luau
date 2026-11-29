@@ -14,7 +14,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "5648a060af56",
+	skrot = "5f4865882c02",
 	biom = {
 		nazwa = "DzunglaPas",
 		srodek = { 1100, 0, -700 },
@@ -23,11 +23,11 @@ return {
 	},
 	zasady = { odstep = 12, smycz = 10, blokadaDomu = 0, zasiegE = 8, minOdrodzenia = 10, skracanie = 0.15 },
 	gatunki = {
-		zwijogon = { nazwa = "Zwijogon", predkosc = 9, promien = 2.7, wymiary = { 5.4, 3.5, 5.4 } },
-		gebokwiat = { nazwa = "Gębokwiat", predkosc = 4, promien = 1.85, wymiary = { 3.7, 5.1, 3.7 } },
-		kokosowy_silacz = { nazwa = "Kokosowy Siłacz", predkosc = 6, promien = 3.2, wymiary = { 6.4, 7.1, 6.4 } },
-		pancernik_ruin = { nazwa = "Pancernik Ruin", predkosc = 5, promien = 3.7, wymiary = { 7.4, 4.4, 7.4 } },
-		waz_stu_lian = { nazwa = "Wąż Stu Lian", predkosc = 0, promien = 5.5, wymiary = { 11, 17.3, 11 } },
+		zwijogon = { nazwa = "Curltail", predkosc = 9, promien = 2.7, wymiary = { 5.4, 3.5, 5.4 } },
+		gebokwiat = { nazwa = "Chomp Flower", predkosc = 4, promien = 1.85, wymiary = { 3.7, 5.1, 3.7 } },
+		kokosowy_silacz = { nazwa = "Coconut Brute", predkosc = 6, promien = 3.2, wymiary = { 6.4, 7.1, 6.4 } },
+		pancernik_ruin = { nazwa = "Ruin Armadillo", predkosc = 5, promien = 3.7, wymiary = { 7.4, 4.4, 7.4 } },
+		waz_stu_lian = { nazwa = "Vine Serpent", predkosc = 0, promien = 5.5, wymiary = { 11, 17.3, 11 } },
 	},
 	strefy = {
 		{

@@ -515,7 +515,7 @@ class TestStyku(unittest.TestCase):
         cialo = kod.split("local function zacznijWalke", 1)[1].split("\nend\n", 1)[0]
         self.assertLess(cialo.find("zsynchronizujBohatera()"), cialo.find("task.spawn(Odtwarzacz.uruchom"))
         for k in ("Stale.KLASY_GRACZA[id]", "Stale.ATRYBUT_KLASY_GRACZA", "Stale.ATRYBUT_POZIOMU_GRACZA",
-                  "Stale.ATRYBUT_TESTU_BOHATERA", "Twój bohater: %s · poziom %d"):
+                  "Stale.ATRYBUT_TESTU_BOHATERA", "Your hero: %s · LV %d"):
             self.assertIn(k, kod, k)
         for zakazane in ("InvokeServer", "FireServer", "RemoteEvent", "RemoteFunction"):
             self.assertNotIn(zakazane, kod)

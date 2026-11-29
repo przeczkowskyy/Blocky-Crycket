@@ -41,7 +41,7 @@ LISTA KONTROLNA (każdy punkt kończy się OK / BŁĄD / ? w liście):
   B09 start gry w bazarze (26.11.2026, zamiast dawnych przejść stare ↔ nowe miasteczko): pierwsza pozycja postaci po
       wejściu do gry ≤ 4 st (w poziomie) od startu bazaru; w Punkty nie ma „E stare_miasteczko” ani „E nowe_miasteczko”;
       w Workspace nie ma starego startu (DemoLesnaBaza) ani starego miasteczka (KrzyweMiasteczko)
-  B10 tablica: SurfaceGui pokazuje gracza („1. <nazwa> — poz. …”), wiersze = liczba graczy
+  B10 tablica: SurfaceGui pokazuje gracza („1. <nazwa> — Lv … · Power …”, od 28.11.2026 po angielsku), wiersze = liczba graczy
   B11 działka i lochy: E przy Bramie Twierdzy → dymek działki z danych; E przy wrotach → dymek lochów z danych; haczyk
       „lochy true” → BazarLochyOtwarte = true i kłódka niewidoczna TYLKO u klienta (LocalTransparencyModifier = 1,
       na serwerze bez zmian), E → OknoMiejsca("lochy"); „lochy false” przywraca
@@ -553,7 +553,7 @@ def main():
             zapisz("B08", {"e": ost, "w_lesie": p8, "dymek": dymek_las, "drugie": drugie, "dymek2": dymek2, "las": edit["las"],
                            "gotowosc": gotowosc})
             if edit["las"]:
-                punkt("B08", p8 is not None and str(drugie).endswith("dymek/za_szybko") and str(dymek2).startswith("Chwila"),
+                punkt("B08", p8 is not None and str(drugie).endswith("dymek/za_szybko") and str(dymek2).startswith("Wait"),
                       "Brama Leśna → %s; drugie E: %s „%s”; klient przed E (po %.1f s): %s%s" % (
                           p8, drugie, dymek2, gotowosc["czekanie_s"], gotowosc["przed"],
                           "" if p8 else "; E nie dotarło do serwera, stan po E: %s" % gotowosc.get("po_E")))
@@ -586,7 +586,7 @@ def main():
             time.sleep(1.5)
             zrzut("05_tablica_ranking")
             zapisz("B10", {"wiersze": wiersze, "gracz": imie})
-            punkt("B10", isinstance(wiersze, list) and wiersze and str(wiersze[0]).startswith("1. %s — poz." % imie),
+            punkt("B10", isinstance(wiersze, list) and wiersze and str(wiersze[0]).startswith("1. %s — Lv " % imie),
                   "tablica: %s" % (wiersze[:2] if isinstance(wiersze, list) else wiersze))
 
             # ---------------------------------------------------------------- B11 działka i lochy

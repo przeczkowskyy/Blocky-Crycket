@@ -58,7 +58,7 @@ local deska = kontener:WaitForChild("Arena"):WaitForChild("Tablica"):WaitForChil
 
 -- podpowiedź jest zbudowana jako wyłączona; włącza ją dopiero serwer w Studio
 local podpowiedz = deska:WaitForChild("PodpowiedzWalki2") :: ProximityPrompt
-podpowiedz.ActionText = "Wybierz walkę"
+podpowiedz.ActionText = "Choose fight"
 podpowiedz.Enabled = true
 
 local ODSTEP_PROSB = 1.0

@@ -54,6 +54,11 @@ local U = D.ukrycie
 local W = D.wyklucie
 local CZCIONKA = Enum.Font.GothamBold
 local CZCIONKA_TYTULU = Enum.Font.LuckiestGuy
+-- 29.11.2026 (Karol: „UI twoje pety już może w ogóle się nie pokazywać, bo już mamy zastępstwo”): okno „YOUR PETS” i tablica
+-- zagrody w świecie są schowane przełącznikami z danych (zagroda.pokaz_okno / pokaz_tablice = false); wszystko poza
+-- widokiem (lista od serwera, pety w zagrodzie, premia, haczyki) działa jak dotąd; true w ustawieniach przywraca widok
+local POKAZ_OKNO = D.zagroda.pokaz_okno ~= false
+local POKAZ_TABLICE = D.zagroda.pokaz_tablice ~= false
 
 local function kolor(h: string): Color3
 	return Color3.fromHex(h)
@@ -299,17 +304,17 @@ local function aktualizujTowarzyszy(dt: number, ukryte: boolean)
 end
 
 ------------------------------------------------------------------ wyklucie
--- napis „Wykluł się: …” z premią peta (przy zakupie ze scenki — po odsłonięciu peta, inaczej od razu)
+-- napis „Hatched: …” z premią peta (przy zakupie ze scenki — po odsłonięciu peta, inaczej od razu)
 local function napisWyklucia(info)
 	local r = rzadkoscPeta(info.pet)
 	local kol = if r then kolor(r.kolor) else Color3.new(1, 1, 1)
 	local p = L.pet(D, info.pet)
-	komunikat(string.format("%s: %s (%s) — %s", if info.nowy then "Wykluł się" else "Kopia peta",
+	komunikat(string.format("%s: %s (%s) — %s", if info.nowy then T.wyklul else T.kopia,
 		p and p.nazwa or info.pet, r and r.nazwa or "", p and L.opisSkilla(D, p) or ""), kol, 4)
 end
 
 -- Zakup ze scenki jajka w świecie (info.bezPokazu, 26.11.2026; scenka: src/client/JajkoKoroweClient.client.luau):
--- własny pet gracza schowany na czas scenki, napis „Wykluł się…” czeka na odsłonięcie
+-- własny pet gracza schowany na czas scenki, napis „Hatched…” czeka na odsłonięcie
 -- peta w scence. Scenka woła lokalny sygnał Sygnaly/PokazWyklucia: "odsloniety" (napis) i "koniec", Vector3 jaja
 -- (pet rusza za graczem od jaja). Bez sygnału po BEZ_POKAZU_MAX_S — napis i pet same (scenka się nie udała).
 local BEZ_POKAZU_MAX_S = 45
@@ -688,6 +693,9 @@ end
 local tablicaGui: SurfaceGui? = nil
 local tablicaKolumny = {} -- id jajka → Frame z wierszami
 local function przygotujTablice()
+	if not POKAZ_TABLICE then
+		return
+	end
 	local z = kontener:WaitForChild("Zagroda", 20)
 	local czesc = z and z:WaitForChild("Tablica", 20)
 	if not czesc or not czesc:IsA("BasePart") then
@@ -1080,6 +1088,9 @@ local function rysujOkno()
 end
 
 local function otworzOkno()
+	if not POKAZ_OKNO then
+		return
+	end
 	okno.Enabled = true
 	rysujOkno()
 	czasListy = 0
@@ -1134,11 +1145,11 @@ local function podepnijStanGracza()
 			table.insert(czesci, "+" .. L.ileRybek(D, zloto))
 		end
 		if type(xp) == "number" and xp > 0 then
-			table.insert(czesci, string.format("+%d doświadczenia", xp))
+			table.insert(czesci, string.format("+%d %s", xp, T.xp))
 		end
 		if #czesci > 0 then
 			local r = p and L.rzadkosc(D, p.rzadkosc)
-			komunikat(table.concat(czesci, ", ") .. " od peta: " .. nazwa, if r then kolor(r.kolor) else nil, 3.5)
+			komunikat(table.concat(czesci, ", ") .. " " .. T.od_peta .. ": " .. nazwa, if r then kolor(r.kolor) else nil, 3.5)
 		end
 	end)
 end

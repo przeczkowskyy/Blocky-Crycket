@@ -128,14 +128,45 @@ def nazwa_mapy(w):
     return "TownMap_" + w
 
 
+OBRAZY_LP = os.path.join(REPO, "assets", "processed", "LowPolyTextures", "obrazy.json")
+
+
+def obrazy_lp():
+    """Rejestr tekstur low poly (28.11.2026, tools/wgraj_obrazy.py): klucz → {"obraz": id, "moderacja", …}."""
+    try:
+        with open(OBRAZY_LP, encoding="utf-8") as f:
+            return json.load(f).get("obrazy", {})
+    except OSError:
+        return {}
+
+
+def rozjasnij(czesci, przypisania, R):
+    """Warianty z kolorowym obrazem (obraz_lp): kolor części → ku bieli o „rozjasnij” (kolor mnoży obraz). W miejscu."""
+    n = 0
+    for c, w in zip(czesci, przypisania):
+        f = (R["warianty"].get(w) or {}).get("rozjasnij") if w else None
+        if not f:
+            continue
+        h = c[11]
+        c[11] = "%02X%02X%02X" % tuple(int(round(int(h[i:i + 2], 16) + (255 - int(h[i:i + 2], 16)) * f)) for i in (0, 2, 4))
+        n += 1
+    return n
+
+
 def blok_tekstur(R, przypisania, man=None):
     """Blok „tekstury” do czesci.json: definicje wariantów z ID map (tylko wgrane) + numer wariantu każdej części."""
     man = manifest() if man is None else man
+    lp = obrazy_lp()
     uzyte = sorted({w for w in przypisania if w})
     defs, idx, brak = [], {}, []
     for w in uzyte:
         v = R["warianty"][w]
-        img = (man.get(nazwa_mapy(w)) or {}).get("roblox_image")
+        if v.get("obraz_lp"):
+            e = lp.get(v["obraz_lp"]) or {}
+            img = e.get("obraz") if e.get("moderacja") == "Approved" else None
+        else:
+            # „mapa”: wariant korzysta z już wgranej mapy innego wariantu (np. BrukPlac = mapa KamienOkragly w innej skali)
+            img = (man.get(nazwa_mapy(v.get("mapa", w))) or {}).get("roblox_image")
         if not img:
             brak.append(w)
             continue
@@ -246,6 +277,8 @@ def cmd_mapy(a):
     man = manifest()
     os.makedirs(FOLDER, exist_ok=True)
     for w, v in R["warianty"].items():
+        if v.get("mapa") or v.get("obraz_lp"):            # mapa innego wariantu albo kolorowy obraz Lp — nic do robienia
+            continue
         zr = (man.get(v["zrodlo"]) or {}).get("processed")
         if not zr:
             print("  %-14s brak źródła %s w manifeście" % (w, v["zrodlo"]))
@@ -344,6 +377,8 @@ def cmd_wgraj(a):
     man = manifest()
     do_wgrania = []
     for w in R["warianty"]:
+        if R["warianty"][w].get("mapa") or R["warianty"][w].get("obraz_lp"):
+            continue
         k = nazwa_mapy(w)
         e = man.get(k) or {}
         if not e.get("processed"):

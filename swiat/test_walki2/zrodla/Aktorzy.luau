@@ -19,6 +19,11 @@
 			opcje.stroj   (D-071, swiat/stroje_proba) bohater w stroju: tabela id przedmiotów | false = dawny szablon |
 			              nil = strój lokalnego gracza z atrybutu serwera; bez kontenera Workspace/StrojeProba, bez
 			              stroju u gracza albo przy błędzie — dawny szablon (pełny strój), jak przed tą zmianą
+			opcje.rasa    (29.11.2026) bohater w wyglądzie rasy jak w świecie: id rasy („DarkElf”) | false = bez rasy |
+			              nil = rasa lokalnego gracza (atrybut Race); tylko klasy (rola „klasa”) o szkielecie wzoru rasy
+			              (dziś Mag) — opis przy zRasa
+		Aktorzy.model(klucz, opcje?) → Model   sam model aktora (strój, rasa), bez rodzica, klipów i obrysu (testy)
+		Aktorzy.tenSamSzkielet(model, wzor) → boolean   czy kości i stawy aktora są takie jak we wzorze rasy
 	aktor:
 		aktor.klucz, aktor.wpis, aktor.model, aktor.hrp, aktor.klipy (odtwarzacz z modułu Klipy),
 		aktor.liczbaCzesci (widoczne bryły, bez skorupy), aktor.liczbaInstancji
@@ -116,6 +121,379 @@ local function zeStrojem(klucz: string, wzor: Model, stroj: any): Model?
 		return nil
 	end
 	return wynik
+end
+
+------------------------------------------------------------------ rasa gracza (29.11.2026)
+--[[ Karol 29.11: „w walce nie pokazuje się skin, którym gram” — po świecie chodził Mrocznym elfem, a w walce był rudy
+	Kot-Mag w turkusowej szacie. Po świecie gracz z rasą chodzi kotem swojej rasy: klient Pawła
+	(src/client/KotRasySwiatClient) klonuje u siebie wzór ReplicatedStorage.KotyRasSwiat.Race_<Race> (atrybut gracza Race,
+	wyłącznik: atrybut Wlaczone folderu) i dokłada broń klasy. Wzory mają TEN SAM szkielet co Kot-Mag z walki (te same
+	kości, rozmiary i stawy C0/C1 — sprawdzone w Studio 29.11), a ich bryły są przyspawane do części kości.
+	Dlatego bryły wzoru rasy przenosimy na szkielet aktora walki: każda w tym samym miejscu względem swojej kości, spaw
+	Weld z jawnym C0 (jak w Ubieranie), więc klipy walki (Motor6D.Transform kości aktora) działają bez zmian. Z aktora
+	zostają szkielet, zaczepy i punkty Punkt_*; kapelusz, szata i reszta stroju klasy znikają, bo w świecie kot rasy
+	też ich nie nosi. Broń jak w świecie (klient Pawła, dajBron): broń od kowala (grupa Bron_* z Ubieranie, atrybut
+	StrojProba_<klasa>), a bez niej broń startowa klasy WyborKlasyModele.Weapon_<Klasa>_Kot (bronStartowa); gdy jej
+	nie ma — broń szablonu walki.
+	Tylko gdy szkielet wzoru zgadza się ze szkieletem aktora (dziś Mag). Rycerz i Zwiadowca walki mają ludzki szkielet
+	i zostają jak dotąd: zamiana ich na koty czeka na pytanie 111 (D-145, dopisek Karola z 26.11). Pliki Pawła tylko
+	czytamy (wzory ras). ]]
+local TRZYMANE = { StaffPivot = true, RightHand = true, LeftHand = true } -- kości broni i drugiej ręki
+local TOLERANCJA_STAWU = 0.01
+
+local function wzorRasy(rasa: any): Model?
+	if typeof(rasa) ~= "string" or rasa == "" then
+		return nil
+	end
+	local f = game:GetService("ReplicatedStorage"):FindFirstChild("KotyRasSwiat")
+	if not f or f:GetAttribute("Wlaczone") == false then
+		return nil -- podgląd kotów ras wyłączony: w świecie chodzi bohater klasy, więc i w walce dawny wygląd
+	end
+	local m = f:FindFirstChild("Race_" .. rasa)
+	return if m and m:IsA("Model") then m else nil
+end
+
+-- kości modelu: bezpośrednie dzieci-bryły ze stawem Motor6D (jak wymaga moduł Klipy) → staw
+local function stawy(model: Model): { [string]: Motor6D }
+	local t = {}
+	for _, c in model:GetChildren() do
+		if c:IsA("BasePart") then
+			local m = c:FindFirstChildOfClass("Motor6D")
+			if m then
+				t[c.Name] = m
+			end
+		end
+	end
+	return t
+end
+
+local function blisko(a: CFrame, b: CFrame): boolean
+	return (a.Position - b.Position).Magnitude <= TOLERANCJA_STAWU and a.XVector:Dot(b.XVector) > 0.9995
+		and a.YVector:Dot(b.YVector) > 0.9995
+end
+
+-- czy każda kość aktora ma we wzorze rasy kość o tej samej nazwie, tym samym stawie, rodzicu i C0/C1
+function Aktorzy.tenSamSzkielet(aktor: Model, wzor: Model): boolean
+	local sa, sw = stawy(aktor), stawy(wzor)
+	local n = 0
+	for nazwa, m in sa do
+		local o = sw[nazwa]
+		if not o or o.Name ~= m.Name or not (o.Part0 and m.Part0) or o.Part0.Name ~= m.Part0.Name
+			or not blisko(o.C0, m.C0) or not blisko(o.C1, m.C1) then
+			return false
+		end
+		n += 1
+	end
+	return n > 0
+end
+
+local function spaw(w: Instance): boolean
+	return w:IsA("WeldConstraint") or (w:IsA("JointInstance") and not w:IsA("Motor6D"))
+end
+
+-- kość broni / dłoni, do której spawana jest grupa (Model); nil = grupa nie jest trzymana w łapach
+local function koscTrzymana(g: Model, kosci: { [string]: BasePart }): BasePart?
+	for _, w in g:GetDescendants() do
+		if spaw(w) then
+			for _, p in { (w :: any).Part0, (w :: any).Part1 } do
+				if p and TRZYMANE[p.Name] and kosci[p.Name] == p then
+					return p
+				end
+			end
+		end
+	end
+	return nil
+end
+
+-- grupa (Model) trzymana w łapach: broń z kowala (Bron_*) albo spawana do kości broni / dłoni
+local function trzymana(g: Model, kosci: { [string]: BasePart }): boolean
+	return string.sub(g.Name, 1, 5) == "Bron_" or koscTrzymana(g, kosci) ~= nil
+end
+
+local function koscPoNazwie(model: Model): { [string]: BasePart }
+	local t = {}
+	for _, c in model:GetChildren() do
+		if c:IsA("BasePart") then
+			t[c.Name] = c
+		end
+	end
+	return t
+end
+
+--[[ Przenosi widoczne bryły z modelu `zrodlo` na kości modelu `cel` (te same nazwy kości): bryła trafia w to samo
+	miejsce względem swojej kości (kość = partner spawu, także przez łańcuch spawów, inaczej rodzic), z własnym spawem
+	Weld (C0). `wybierz(bryla)` → false pomija bryłę, (true, rodzic) bierze ją (rodzic nil = kość celu). Zwraca liczbę
+	przeniesionych brył. ]]
+local function przenies(zrodlo: Model, cel: Model, wybierz: (BasePart) -> (boolean, Instance?), nazwaSpawu: string): number
+	local koscZ = {}
+	for _, c in zrodlo:GetChildren() do
+		if c:IsA("BasePart") then
+			koscZ[c] = true
+		end
+	end
+	local koscC = koscPoNazwie(cel)
+	-- kość każdej bryły: spaw z kością wprost albo przez łańcuch spawów bryła–bryła (np. kostur szablonu)
+	local doKosci, pary = {}, {}
+	for _, w in zrodlo:GetDescendants() do
+		if spaw(w) then
+			local a, b = (w :: any).Part0, (w :: any).Part1
+			if a and b then
+				if koscZ[a] and not koscZ[b] then
+					doKosci[b] = a
+				elseif koscZ[b] and not koscZ[a] then
+					doKosci[a] = b
+				elseif not koscZ[a] and not koscZ[b] then
+					table.insert(pary, { a, b })
+				end
+			end
+		end
+	end
+	local zmiana = #pary > 0
+	while zmiana do
+		zmiana = false
+		for _, para in pary do
+			local a, b = para[1], para[2]
+			if doKosci[a] and not doKosci[b] then
+				doKosci[b], zmiana = doKosci[a], true
+			elseif doKosci[b] and not doKosci[a] then
+				doKosci[a], zmiana = doKosci[b], true
+			end
+		end
+	end
+	local n = 0
+	for _, d in zrodlo:GetDescendants() do
+		if not d:IsA("BasePart") or koscZ[d] or d.Transparency >= 1 then
+			continue
+		end
+		local bierz, rodzic = wybierz(d)
+		if not bierz then
+			continue
+		end
+		local kz = doKosci[d] or (if d.Parent and koscZ[d.Parent] then d.Parent else nil)
+		local kc = kz and koscC[kz.Name]
+		if not kc then
+			continue
+		end
+		local lok = kz.CFrame:ToObjectSpace(d.CFrame)
+		local p = d:Clone()
+		for _, x in p:GetChildren() do
+			if spaw(x) or x:IsA("BasePart") or x:IsA("LuaSourceContainer") then
+				x:Destroy() -- spawy wzoru wskazują jego kości; bryły-dzieci przenosimy osobno
+			end
+		end
+		p.Anchored = false
+		p.CanCollide, p.CanTouch, p.CanQuery, p.Massless = false, false, false, true
+		p.CFrame = kc.CFrame * lok
+		local w = Instance.new("Weld")
+		w.Name = nazwaSpawu
+		w.Part0 = kc
+		w.Part1 = p
+		w.C0 = lok
+		w.Parent = p
+		p.Parent = rodzic or kc
+		n += 1
+	end
+	return n
+end
+
+-- grupy trzymane szablonu (broń klasy) w modelu `cel` — gdy nie ma broni od kowala ani modelu broni startowej
+local function bronSzablonu(wzor: Model, cel: Model): number
+	local kosciW = koscPoNazwie(wzor)
+	local grupy: { [Instance]: Model } = {}
+	for _, g in wzor:GetChildren() do
+		if g:IsA("Model") and trzymana(g, kosciW) then
+			local kopia = Instance.new("Model")
+			kopia.Name = g.Name
+			kopia.Parent = cel
+			grupy[g] = kopia
+		end
+	end
+	return przenies(wzor, cel, function(b)
+		for g, kopia in grupy do
+			if b:IsDescendantOf(g) then
+				return true, kopia
+			end
+		end
+		return false, nil
+	end, "SpawBroni")
+end
+
+-- zasięg brył wzdłuż osi `os` od punktu `o` (od, do)
+local function zakres(czesci: { BasePart }, o: Vector3, os: Vector3): (number, number)
+	local od, doo = math.huge, -math.huge
+	for _, c in czesci do
+		local cf, r = c.CFrame, c.Size
+		local pol = math.abs(cf.XVector:Dot(os)) * r.X / 2 + math.abs(cf.YVector:Dot(os)) * r.Y / 2
+			+ math.abs(cf.ZVector:Dot(os)) * r.Z / 2
+		local s = (c.Position - o):Dot(os)
+		od, doo = math.min(od, s - pol), math.max(doo, s + pol)
+	end
+	return od, doo
+end
+
+local function bryly0(m: Instance): { BasePart }
+	local t = {}
+	for _, d in m:GetDescendants() do
+		if d:IsA("BasePart") and d.Transparency < 1 then
+			table.insert(t, d)
+		end
+	end
+	return t
+end
+
+--[[ Broń startowa klasy ze świata: gracz bez broni od kowala nosi w świecie WyborKlasyModele.Weapon_<Klasa>_Kot (tak
+	wybiera klient Pawła; Mag — kostur spiralny, nie kryształowy kostur Kota-Maga). W walce stawiamy ją w miejscu broni
+	szablonu: pivot modelu = chwyt, oś broni = +Y modelu (umowa modeli broni) wzdłuż osi Y kości broni szablonu,
+	długość i położenie jak broń szablonu (od jej dolnego do górnego końca — kostur od ziemi nad głowę), bok jak oś X
+	kości; każda bryła ze spawem do tej kości, więc broń idzie za klipami (także w upadku). Punkty Punkt_* bez zmian.
+	false = brak modelu broni albo broni szablonu (zostaje broń szablonu). ]]
+local KLASA_GRY = { mag = "Mage", wojownik = "Warrior", zwiadowca = "Scout" }
+local function bronStartowa(klucz: string, wzor: Model, model: Model): boolean
+	local klasa = KLASA_GRY[klucz]
+	local modele = game:GetService("ReplicatedStorage"):FindFirstChild("WyborKlasyModele")
+	local w = klasa and modele and (modele:FindFirstChild("Weapon_" .. klasa .. "_Kot") or modele:FindFirstChild("Weapon_" .. klasa))
+	if not (w and w:IsA("Model")) then
+		return false
+	end
+	local kosciW, kosciM = koscPoNazwie(wzor), koscPoNazwie(model)
+	local grupa, koscW
+	for _, g in wzor:GetChildren() do
+		local k = if g:IsA("Model") then koscTrzymana(g, kosciW) else nil
+		if k and k.Name ~= "LeftHand" then
+			grupa, koscW = g, k
+			break
+		end
+	end
+	local kosc = koscW and kosciM[koscW.Name]
+	if not (grupa and koscW and kosc) then
+		return false
+	end
+	local os = koscW.CFrame.UpVector
+	local czesciW = bryly0(grupa)
+	local od, doo = zakres(czesciW, koscW.Position, os)
+	local c = w:Clone()
+	local piv = c:GetPivot()
+	local odB, doB = zakres(bryly0(c), piv.Position, piv.UpVector)
+	if #czesciW == 0 or doB - odB < 0.05 or doo - od < 0.05 then
+		c:Destroy()
+		return false
+	end
+	local k = (doo - od) / (doB - odB)
+	if math.abs(k - 1) > 0.01 then
+		c:ScaleTo(c:GetScale() * k) -- skala wokół pivotu (chwytu)
+	end
+	-- bok broni szablonu: środek jej brył bez składowej wzdłuż osi
+	local srodek = Vector3.zero
+	for _, p in czesciW do
+		srodek += p.Position
+	end
+	srodek = srodek / #czesciW - koscW.Position
+	srodek -= os * srodek:Dot(os)
+	local lokalnie = koscW.CFrame:ToObjectSpace(CFrame.fromMatrix(
+		koscW.Position + srodek + os * (od - odB * k), koscW.CFrame.RightVector, os))
+	c:PivotTo(kosc.CFrame * lokalnie)
+	local g = Instance.new("Model")
+	g.Name = "BronStartowa_" .. w.Name
+	for _, p in c:GetDescendants() do
+		if p:IsA("BasePart") then
+			p.Anchored = false
+			p.CanCollide, p.CanTouch, p.CanQuery, p.Massless = false, false, false, true
+			for _, x in p:GetChildren() do
+				if spaw(x) or x:IsA("LuaSourceContainer") then
+					x:Destroy()
+				end
+			end
+		end
+	end
+	for _, p in c:GetDescendants() do
+		if p:IsA("BasePart") then
+			local sp = Instance.new("Weld")
+			sp.Name = "SpawBroni"
+			sp.Part0 = kosc
+			sp.Part1 = p
+			sp.C0 = kosc.CFrame:ToObjectSpace(p.CFrame)
+			sp.Parent = p
+		end
+	end
+	for _, x in c:GetChildren() do
+		x.Parent = g
+	end
+	c:Destroy()
+	g.Parent = model
+	return true
+end
+
+local function naRase(klucz: string, wzor: Model, model: Model, rasaWzor: Model): number
+	local kosci = koscPoNazwie(model)
+	local stawyAktora = stawy(model)
+	-- strój klasy precz: wszystkie bryły na kościach i grupy poza bronią; broń w prawej łapie zostaje tylko od kowala
+	-- (Bron_*, jak w świecie) — bez niej, też jak w świecie, broń startowa klasy (bronStartowa); druga ręka zostaje
+	local zKowala = false
+	for _, g in model:GetChildren() do
+		if g:IsA("Model") and string.sub(g.Name, 1, 5) == "Bron_" then
+			zKowala = true
+		end
+	end
+	for _, g in model:GetChildren() do
+		if g:IsA("Model") and string.sub(g.Name, 1, 5) ~= "Bron_" then
+			local k = koscTrzymana(g, kosci)
+			if not (k and k.Name == "LeftHand") then
+				g:Destroy()
+			end
+		end
+	end
+	for nazwa, k in kosci do
+		if nazwa ~= "HumanoidRootPart" and stawyAktora[nazwa] then
+			for _, c in k:GetChildren() do
+				if c:IsA("BasePart") then
+					c:Destroy()
+				end
+			end
+		end
+	end
+	local n = przenies(rasaWzor, model, function()
+		return true, nil
+	end, "SpawRasy")
+	if not zKowala and not bronStartowa(klucz, wzor, model) then
+		bronSzablonu(wzor, model)
+	end
+	return n
+end
+
+-- model w wyglądzie rasy (zmienia `model` w miejscu); nil = bez rasy (brak, inny szkielet, nie klasa gracza)
+local function zRasa(klucz: string, wpis: any, wzor: Model, model: Model, rasa: any): string?
+	if rasa == false or wpis.rola ~= "klasa" then
+		return nil
+	end
+	if rasa == nil then
+		local lp = game:GetService("Players").LocalPlayer
+		rasa = lp and lp:GetAttribute("Race")
+	end
+	local rw = wzorRasy(rasa)
+	if not rw or not Aktorzy.tenSamSzkielet(model, rw) then
+		return nil
+	end
+	local n = naRase(klucz, wzor, model, rw)
+	model:SetAttribute("Rasa", rasa)
+	model:SetAttribute("RasaBryly", n)
+	return rasa
+end
+
+function Aktorzy.model(klucz: string, opcje: any?): Model
+	opcje = opcje or {}
+	local wpis = Tabela.aktorzy[klucz]
+	if not wpis then
+		error("Aktorzy: nieznany aktor " .. tostring(klucz))
+	end
+	local wzor = szablon(klucz)
+	local model = zeStrojem(klucz, wzor, opcje.stroj) or wzor:Clone()
+	local ok, blad = pcall(zRasa, klucz, wpis, wzor, model, opcje.rasa)
+	if not ok then
+		warn("[TestWalki2] aktor " .. klucz .. " bez wyglądu rasy (dawny wygląd): " .. tostring(blad))
+		model:Destroy()
+		model = zeStrojem(klucz, wzor, opcje.stroj) or wzor:Clone()
+	end
+	return model
 end
 
 ------------------------------------------------------------------ obrys
@@ -226,8 +604,7 @@ function Aktorzy.nowy(klucz: string, cfZiemi: CFrame, opcje: any?)
 		error("Aktorzy: nieznany aktor " .. tostring(klucz))
 	end
 	local d = dane(klucz)
-	local wzor = szablon(klucz)
-	local model = zeStrojem(klucz, wzor, opcje.stroj) or wzor:Clone()
+	local model = Aktorzy.model(klucz, opcje)
 	model.Name = klucz .. "_lokalny"
 	model:SetAttribute("Lokalny", true)
 	local hrp = model:FindFirstChild("HumanoidRootPart") :: BasePart

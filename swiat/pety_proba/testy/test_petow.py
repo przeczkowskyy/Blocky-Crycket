@@ -169,7 +169,25 @@ class TestDanych(unittest.TestCase):
                 self.assertIsNone(tworcy.search(x), (k, x))
         for p in U["pety"]:
             self.assertIsNone(tworcy.search(p["nazwa"] + p["skill"]["nazwa"]), p["id"])
-        self.assertEqual(U["zagroda"]["napis_proby"], "PRÓBA")
+        self.assertEqual(U["zagroda"]["napis_proby"], "TEST")
+        # 29.11.2026 (Karol): okno „YOUR PETS” i tablica zagrody schowane; zastępstwo to okno PETS z HUD
+        self.assertIs(U["zagroda"]["pokaz_okno"], False)
+        self.assertIs(U["zagroda"]["pokaz_tablice"], False)
+        # 29.11.2026 (pytanie 120): napisy widoczne dla gracza po angielsku — bez polskich liter i polskich słów
+        pl = re.compile(r"[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]|Rybk|Rybek|\bjajk|\bpet[óy]w?\b|\bzagrod", re.I)
+        widoczne = [x for t in U["teksty"].values() for x in (t if isinstance(t, list) else [t])]
+        widoczne += [U["zagroda"][k] for k in ("napis_tablicy", "napis_proby", "napis_e")]
+        widoczne += [r["nazwa"] for r in U["rzadkosci"]] + list(U["statystyki"].values())
+        widoczne += [z[k] for z in U["zywioly"].values() for k in ("nazwa", "opis")]
+        widoczne += [p["nazwa"] for p in U["pety"]] + [p["skill"]["nazwa"] for p in U["pety"]]
+        widoczne += [j[k] for j in U["jajka"] for k in ("nazwa", "tytul")]
+        widoczne += [v["en"] for v in U["sprzedaz"]["teksty"].values()] + U["sprzedaz"]["formy_peta"]["en"]
+        for x in widoczne:
+            self.assertIsNone(pl.search(x), "polski napis dla gracza: %r" % x)
+        self.assertEqual([r["nazwa"] for r in U["rzadkosci"]], ["Common", "Uncommon", "Rare", "Epic", "Legendary"],
+                         "te same nazwy rzadkości co Indeks Pawła")
+        self.assertEqual([j["tytul"] for j in U["jajka"]], ["FOREST EGG", "SWAMP EGG", "JUNGLE EGG"],
+                         "te same tytuły co tablice jajek Pawła")
         # nazwy własne petów — nie z innych gier (lista znanych nazw, których unikamy)
         obce = {"pikachu", "eevee", "bulbasaur", "chikorita", "vulpix", "dragonite", "huge cat", "dominus"}
         for p in U["pety"]:
@@ -365,9 +383,9 @@ class TestLogiki(unittest.TestCase):
         self.assertEqual(LP.cena(D, dict(las, cena=dict(las["cena"], tryb="kalkulator")), 3), las["cena"]["kalkulator"])
         self.assertGreater(bagno["cena"]["stala"], las["cena"]["stala"], "w Bagnie więcej Złota — droższe jajko")
         # napis ceny na tablicy i nad jajkiem
-        self.assertEqual(LP.opis_ceny(D, las), "cena: 300 Rybek")
-        self.assertEqual(LP.opis_ceny(D, bagno), "cena: 750 Rybek")
-        self.assertEqual(LP.opis_ceny(D, las, "rosnaca"), "od 300 Rybek · rośnie z każdym jajkiem")
+        self.assertEqual(LP.opis_ceny(D, las), "price: 300 fish")
+        self.assertEqual(LP.opis_ceny(D, bagno), "price: 750 fish")
+        self.assertEqual(LP.opis_ceny(D, las, "rosnaca"), "from 300 fish · rises with every egg")
 
     def test_3b2_licznik_osobny_i_wspolny(self):
         las, bagno = D["jajka"][:2]
@@ -390,36 +408,34 @@ class TestLogiki(unittest.TestCase):
         self.assertEqual(LP.decyzja(D, {"stan_gracza": True, "jajko": "xx"})["powod"], "nieznane_jajko")
         self.assertEqual(LP.decyzja(D, {"stan_gracza": True, "jajko": "jajko_lesne", "zajety": True})["powod"],
                          "trwa_wyklucie")
-        self.assertEqual(LP.tekst_braku(D, 120, 180, 300), "Brakuje ci 120 Rybek (masz 180, jajko kosztuje 300)")
-        self.assertEqual(LP.tekst_braku(D, 1, 299, 300), "Brakuje ci 1 Rybki (masz 299, jajko kosztuje 300)")
+        self.assertEqual(LP.tekst_braku(D, 120, 180, 300), "You need 120 fish more (you have 180, the egg costs 300)")
+        self.assertEqual(LP.tekst_braku(D, 1, 299, 300), "You need 1 fish more (you have 299, the egg costs 300)")
         self.assertEqual(LP.tekst_braku_ulepszenia(D, 1, 999, 1000),
-                         "Brakuje ci 1 Rybki (masz 999, ulepszenie kosztuje 1000)")
-        self.assertEqual([LP.procent(x) for x in (0.5, 0.02, 0.005)], ["50%", "2%", "0,5%"])
-        self.assertEqual(LP.opis_skilla(D, LP.pet(D, "zoledziak")), "+2% Rybek z walk")
-        self.assertEqual(LP.opis_skilla(D, LP.pet(D, "lisciolis")), "+15% Zręczności i Szczęścia")
-        self.assertEqual(LP.opis_skilla(D, LP.pet(D, "ognik")), "Ogień: podpala wroga przy ciosie (25%)")
-        self.assertEqual(LP.opis_skilla(D, LP.pet(D, "wazeczka")), "Jad: zatruwa wroga przy ciosie (30%)")
+                         "You need 1 fish more (you have 999, the upgrade costs 1000)")
+        self.assertEqual([LP.procent(x) for x in (0.5, 0.02, 0.005)], ["50%", "2%", "0.5%"])
+        self.assertEqual(LP.opis_skilla(D, LP.pet(D, "zoledziak")), "+2% fish from fights")
+        self.assertEqual(LP.opis_skilla(D, LP.pet(D, "lisciolis")), "+15% Dexterity and Luck")
+        self.assertEqual(LP.opis_skilla(D, LP.pet(D, "ognik")), "Fire: sets the enemy ablaze on hit (25%)")
+        self.assertEqual(LP.opis_skilla(D, LP.pet(D, "wazeczka")), "Venom: poisons the enemy on hit (30%)")
         self.assertEqual(LP.opis_skilla(D, LP.pet(D, "jelonek_gaju")),
-                         "Kryształ: ciosy mocniej trafiają, +20% Siły, +5% Rybek i doświadczenia z walk")
-        # waluta to Rybki (D-146, atrybut Gold): odmiana przy liczbie w mianowniku, bierniku i dopełniaczu
-        oczek = {0: ("Rybek", "Rybek", "Rybek"), 1: ("Rybka", "Rybkę", "Rybki"), 2: ("Rybki", "Rybki", "Rybek"),
-                 4: ("Rybki", "Rybki", "Rybek"), 5: ("Rybek", "Rybek", "Rybek"), 11: ("Rybek", "Rybek", "Rybek"),
-                 12: ("Rybek", "Rybek", "Rybek"), 14: ("Rybek", "Rybek", "Rybek"), 21: ("Rybek", "Rybek", "Rybek"),
-                 22: ("Rybki", "Rybki", "Rybek"), 25: ("Rybek", "Rybek", "Rybek"), 100: ("Rybek", "Rybek", "Rybek"),
-                 101: ("Rybek", "Rybek", "Rybek"), 102: ("Rybki", "Rybki", "Rybek"), 112: ("Rybek", "Rybek", "Rybek")}
+                         "Crystal: hits land harder, +20% Strength, +5% fish and XP from fights")
+        # waluta to Rybki (D-146, atrybut Gold), po angielsku „fish” (od 29.11.2026, jak HUD): jedna forma w każdym
+        # przypadku i przy każdej liczbie — mechanizm odmiany (forma 1 / 2–4 / 5+) zostaje w danych
+        oczek = {n: ("fish", "fish", "fish") for n in (0, 1, 2, 4, 5, 11, 12, 14, 21, 22, 25, 100, 101, 102, 112)}
         for n, (m, b, d) in oczek.items():
             self.assertEqual([LP.ile_rybek(D, n), LP.ile_rybek(D, n, "b"), LP.ile_rybek(D, n, "d")],
                              ["%d %s" % (n, m), "%d %s" % (n, b), "%d %s" % (n, d)], n)
         T = D["teksty"]
-        self.assertEqual(T["ulepsz"] % (4, LP.ile_rybek(D, 1000, "b")), "Więcej miejsc: 4 za 1000 Rybek")
+        self.assertEqual(T["ulepsz"] % (4, LP.ile_rybek(D, 1000, "b")), "More slots: 4 for 1000 fish")
         self.assertEqual([LP.opis_przychodu(D, s) for s in (0, 1 / 60.0, 0.05, 0.1, 0.04, 0.2, 22 / 60.0, 0.25)],
-                         ["+0 Rybek/min", "+1 Rybka/min", "+3 Rybki/min", "+6 Rybek/min", "+2,4 Rybki/min",
-                          "+12 Rybek/min", "+22 Rybki/min", "+15 Rybek/min"])
+                         ["+0 fish/min", "+1 fish/min", "+3 fish/min", "+6 fish/min", "+2.4 fish/min",
+                          "+12 fish/min", "+22 fish/min", "+15 fish/min"])
         teksty = [x for t in list(T.values()) + [v["pl"] for v in D["sprzedaz"]["teksty"].values()]
                   for x in (t if isinstance(t, list) else [t])]
         self.assertFalse([t for t in teksty if "Złot" in t or "złot" in t], "waluta to Rybki, nie Złoto")
+        self.assertFalse([t for t in teksty if re.search(r"\b(gold|coins?)\b", t, re.I)], "waluta to fish, nie gold")
         self.assertEqual((LP.opis_skilla_krotki(D, LP.pet(D, "ognik")), LP.opis_skilla_krotki(D, LP.pet(D, "lisciolis"))),
-                         ("Ogień", "+15% Zręczności i Szczęścia"))
+                         ("Fire", "+15% Dexterity and Luck"))
         self.assertEqual(LP.mod_peta(D, "ognik"), {"pasywki": ["ognista_rozdzka"], "zaklecie": "podpalenie"})
         self.assertEqual(LP.mod_peta(D, "wazeczka"), {"pasywki": ["kumulowanie_trucizny"], "zaklecie": "trucizna"})
         self.assertEqual(LP.premia_peta(D, "lisciolis"), {"zloto": 0, "doswiadczenie": 0})
@@ -767,7 +783,9 @@ class TestSerweraOffline(unittest.TestCase):
         for j in D["jajka"]:
             self.assertEqual(self.atr(j["atrybuty"]["cena"]), j["cena"]["stala"], j["id"])
             self.assertEqual(self.atr(j["atrybuty"]["kupione"]), 0, j["id"])
-        self.assertTrue(self.prompty["E wybor"][0].t.get("Enabled"), "bez MiasteczkoBazarGra — zapasowe E włączone")
+        # zapasowe E otwiera okno „YOUR PETS”: bez MiasteczkoBazarGra włączone tylko, gdy okno nie jest schowane (29.11.2026)
+        self.assertEqual(bool(self.prompty["E wybor"][0].t.get("Enabled")), D["zagroda"].get("pokaz_okno") is not False,
+                         "bez MiasteczkoBazarGra — zapasowe E zależy od pokaz_okno")
         self.assertEqual(self.sw.ostrzezenia, [])
 
     def test_5p_zapis_postepu_czeka_na_wczytanie_profilu(self):
@@ -788,7 +806,7 @@ class TestSerweraOffline(unittest.TestCase):
         self.uruchom(zloto=120)
         self.e_jajka()
         odm = self.od_serwera("odmowa")
-        self.assertEqual(odm, [["odmowa", "Brakuje ci 180 Rybek (masz 120, jajko kosztuje 300)", "za_malo"]])
+        self.assertEqual(odm, [["odmowa", "You need 180 fish more (you have 120, the egg costs 300)", "za_malo"]])
         self.assertEqual((self.atr("Gold"), self.atr("PetyLiczba"), self.atr("PetAktywny")), (120, 0, None))
         self.assertEqual(self.od_serwera("wyklucie"), [])
         # od razu można spróbować znowu (blokada zdjęta po odmowie)
@@ -810,7 +828,7 @@ class TestSerweraOffline(unittest.TestCase):
         self.e_jajka()
         odm = self.od_serwera("odmowa")[-1]
         self.assertNotEqual(3 * c - 700, 1)
-        self.assertEqual(odm[1:], ["Brakuje ci %d Rybek (masz %d, jajko kosztuje %d)" % (3 * c - 700, 700 - 2 * c, c),
+        self.assertEqual(odm[1:], ["You need %d fish more (you have %d, the egg costs %d)" % (3 * c - 700, 700 - 2 * c, c),
                                    "za_malo"])
         self.assertEqual((self.atr("PetyLiczba"), self.atr(D["jajka"][0]["atrybuty"]["kupione"])), (2, 2))
         self.assertEqual(self.sw.ostrzezenia, [])
@@ -899,7 +917,7 @@ class TestSerweraOffline(unittest.TestCase):
         self.e_jajka()
         odm = self.od_serwera("odmowa")[-1]
         self.assertEqual(odm[2], "za_malo")
-        self.assertIn("kosztuje %d" % (c["start"] + 2 * c["krok"]), odm[1])
+        self.assertIn("costs %d" % (c["start"] + 2 * c["krok"]), odm[1])
         self.assertEqual(self.atr("PetyLiczba"), 2)
         self.assertEqual(self.kp.atrybuty["LicznikZakupow"], 2)
         self.assertEqual(self.sw.ostrzezenia, [])
@@ -981,7 +999,7 @@ class TestSerweraOffline(unittest.TestCase):
         self.sw.krok(D["wyklucie"]["blokada_s"] + 0.1)
         self.assertEqual(self.hak("kup", self.gracz.t, bagno["id"], 0.995)["powod"], "za_malo")
         self.assertNotEqual(cb - self.atr("Gold"), 1)
-        self.assertEqual(self.od_serwera("odmowa")[-1][1], "Brakuje ci %d Rybek (masz %d, jajko kosztuje %d)" % (
+        self.assertEqual(self.od_serwera("odmowa")[-1][1], "You need %d fish more (you have %d, the egg costs %d)" % (
             cb - self.atr("Gold"), self.atr("Gold"), cb))
         self.assertEqual(self.sw.ostrzezenia, [])
 
@@ -1229,7 +1247,7 @@ class TestSerweraOffline(unittest.TestCase):
         self.assertFalse(self.prompty["E wybor"][0].t.get("Enabled"), "z bazarem E opiekunki — zapasowe wyłączone")
         b.usun()
         self.usuniete.odpal(b.t)
-        self.assertTrue(self.prompty["E wybor"][0].t.get("Enabled"))
+        self.assertEqual(bool(self.prompty["E wybor"][0].t.get("Enabled")), D["zagroda"].get("pokaz_okno") is not False)
         self.assertEqual(self.sw.ostrzezenia, [])
 
 

@@ -345,5 +345,122 @@ class PrzypadkiBrzegowe(unittest.TestCase):
             self.assertEqual(nowy.count(SP.ZNACZNIK_OD), 1)
 
 
+class Przedmioty2911(unittest.TestCase):
+    """29.11.2026: sklep przez kowala (bronie puli), przedmioty wspólne dla klas, komplety, mieszane zagrody, litość,
+    wejście „gdy wygrywa łatwo”, pomiar efektu zakupów, warianty z balans_2911.py."""
+
+    def test_sklep_kowala_kupuje_bronie_puli(self):
+        G = SP.gra()
+        self.assertTrue(G["katalog"]["kowal"])
+        puli = {p for p, P in G["Dk"]["przedmioty"].items() if P.get("pula")}
+        self.assertEqual(len(puli), 10)
+        w = SP.przejscie(G, "zwiadowca", "ze_sklepem", WARIANT, 1)
+        self.assertTrue(w["ukonczone"])
+        ids = [k[2] for k in w["kupione"]]
+        self.assertTrue(puli & set(ids), "zwiadowca nie kupił żadnej broni puli")
+        self.assertEqual(len(ids), len(set(ids)))                       # niczego dwa razy
+        for _m, L, pid, cena in w["kupione"]:
+            P = G["Dk"]["przedmioty"][pid]
+            self.assertEqual(P["klasa"], "zwiadowca")
+            self.assertGreaterEqual(L, P["poziom"])
+            self.assertEqual(cena, P["cena"])
+        self.assertEqual(w["wydane_na"]["przedmioty"], sum(k[3] for k in w["kupione"]))
+        self.assertEqual(w["sklep"], len(ids))
+        bez = SP.przejscie(G, "zwiadowca", "wszystko", WARIANT, 1)
+        self.assertEqual(bez["kupione"], [])
+
+    def test_przedmioty_wspolne_i_usuwanie(self):
+        przed = copy.deepcopy(SP.baza()["Dk"]["przedmioty"]["rycerz_las_helm"])
+        G = SP.gra({"przedmioty": {
+            "usun": ["rycerz_las_helm"],
+            "zmien": {"mag_rozdzka_z_patyka": {"cena": 7, "baza": {"bron": 9}, "waga": 2}},
+            "dodaj": [{"id": "test_kaptur", "slot": "Helmet", "klasa": "*", "poziom": 1, "cena": 5,
+                       "baza": {"Luck": 2}, "krok": {"Luck": 1}, "zestaw": "t"}]}})
+        Dk = G["Dk"]
+        for k in Dk["klasy"]:
+            self.assertIn("test_kaptur@" + k, Dk["klasy"][k]["wszystkie"])
+            self.assertEqual(Dk["przedmioty"]["test_kaptur@" + k]["klasa"], k)
+        self.assertNotIn("rycerz_las_helm", Dk["klasy"]["wojownik"]["wszystkie"])
+        self.assertEqual(Dk["przedmioty"]["mag_rozdzka_z_patyka"]["koszt"]["zloto"][0], 300)   # 150 × waga 2
+        self.assertEqual(SP.baza()["Dk"]["przedmioty"]["rycerz_las_helm"], przed)              # baza nietknięta
+        self.assertIn("rycerz_las_helm", SP.baza()["Dk"]["klasy"]["wojownik"]["wszystkie"])
+        w = SP.przejscie(G, "mag", "ze_sklepem", WARIANT, 2)
+        self.assertIn("test_kaptur@mag", [k[2] for k in w["kupione"]])
+        with self.assertRaises(ValueError):
+            SP.gra({"przedmioty": {"usun": ["rycerz_miecz"]}})                                 # podstawowy
+        with self.assertRaises(ValueError):
+            SP.gra({"przedmioty": {"zmien": {"nie_ma": {"cena": 1}}}})
+
+    def test_premia_za_komplet(self):
+        czesci = [{"id": "t_%s" % s, "slot": s, "klasa": "*", "poziom": 1, "cena": 1, "baza": {"Luck": 1},
+                   "krok": {"Luck": 1}, "zestaw": "t"} for s in ("Helmet", "Boots")]
+        z = {"przedmioty": {"dodaj": czesci}}
+        bez = SP.gra(z)
+        z2 = dict(z, komplety={"t": {"czesci": 2, "mod": {"statystyki": {"Luck": 50}}}})
+        z_k = SP.gra(z2)
+        zap_b, zap_k = [], []
+        SP.przejscie(bez, "wojownik", "ze_sklepem", WARIANT, 3, limit_min=12, sledz=zap_b)
+        SP.przejscie(z_k, "wojownik", "ze_sklepem", WARIANT, 3, limit_min=12, sledz=zap_k)
+        maks = lambda zap: max(e["opis"]["statystyki"]["szczescie"] for e in zap)  # noqa: E731
+        self.assertGreaterEqual(maks(zap_k), maks(zap_b) + 50)
+
+    def test_mieszane_zagrody(self):
+        def gatunki(G):
+            zap = []
+            SP.przejscie(G, "wojownik", "walki", WARIANT, 4, sledz=zap)
+            w = {}
+            for e in zap:
+                w.setdefault((e["biom"], e["strefa"]), set()).add(e["potwor"])
+            return w, max(len(v) for k, v in w.items() if k[1] not in ("t1", "straznik"))
+        _w, jeden = gatunki(SP.gra())
+        self.assertEqual(jeden, 1)
+        w, dwa = gatunki(SP.gra({"domieszka": {"udzial": 0.5}}))
+        self.assertEqual(dwa, 2)
+        self.assertEqual(w[("las", "straznik")], {"straznik_lasu"})                # Strażnik bez domieszki
+
+    def test_litosc_strazika(self):
+        przed = copy.deepcopy(SP.baza()["przeciwnicy"])
+        G0, G1 = SP.gra(), SP.gra({"litosc": {"za_przegrana": 0.2, "maks": 0.6}})
+        p0 = p1 = 0
+        for z in range(6):
+            p0 += sum(s["przegrane"] for s in SP.przejscie(G0, "mag", "niecierpliwy", WARIANT, z)["straznicy"].values())
+            p1 += sum(s["przegrane"] for s in SP.przejscie(G1, "mag", "niecierpliwy", WARIANT, z)["straznicy"].values())
+        self.assertLess(p1, p0)
+        self.assertEqual(silnik.PRZECIWNICY, przed)                                  # osłabienie tylko na walkę
+
+    def test_wejscie_gdy_wygrywa_latwo(self):
+        G = SP.gra()
+        wczesniej = 0
+        for z in range(4):
+            w = SP.przejscie(G, "wojownik", "typowy_sila", WARIANT, z)
+            for k, s in w["strefy"].items():
+                bid, sid = k.split("/")
+                st = next(q for b in G["biomy"] if b["id"] == bid for q in b["strefy"] if q["id"] == sid)
+                if not st["straznik"] and s["poziom"] < st["od"]:
+                    wczesniej += 1
+        self.assertGreater(wczesniej, 0)
+
+    def test_efekt_zakupow(self):
+        w = SP.przejscie(SP.gra(), "mag", "ze_sklepem", WARIANT, 5, efekt_zakupow=10)
+        self.assertTrue(w["zakupy"])
+        for e in w["zakupy"]:
+            for pole in ("szansa_przed", "szansa_po"):
+                self.assertTrue(0.0 <= e[pole] <= 1.0)
+            self.assertGreater(e["czas_przed"], 0)
+            self.assertEqual(len(e["kupione"]), e["zakupow"])
+        self.assertTrue(any(r == "przedmiot" for _t, r in w["zdarzenia"]))
+
+    def test_warianty_balansu_2911(self):
+        import balans_2911 as B
+        for wid in ("A", "B"):
+            G = SP.gra(B.zmiany_wariantu(wid))
+            for klasa in ("wojownik", "zwiadowca", "mag"):
+                w = SP.przejscie(G, klasa, "ze_sklepem", WARIANT, 1)
+                self.assertTrue(w["ukonczone"], "%s %s" % (wid, klasa))
+                self.assertTrue(any(k[2].startswith("zestaw_") for k in w["kupione"]), "%s %s" % (wid, klasa))
+                for stary in B.STARA_ZBROJA_LASU + B.STARA_BRON_LASU:
+                    self.assertNotIn(stary, [k[2] for k in w["kupione"]])
+
+
 if __name__ == "__main__":
     unittest.main()

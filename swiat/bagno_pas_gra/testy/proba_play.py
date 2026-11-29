@@ -187,7 +187,7 @@ KOD = {
     # banery po walce ze Strażnikiem: lokalny słuchacz liczy napisy z „POKONANY!” i „OTWARTA!” (oba kontenery GUI)
     "sledz_banery": (KB + 'local pg = game:GetService("Players").LocalPlayer.PlayerGui k:SetAttribute("ProbaBanery", "") '
                      'pg.DescendantAdded:Connect(function(d) if d:IsA("TextLabel") then task.wait(0.1) '
-                     'local t = d.Text if string.find(t, "POKONANY!", 1, true) or string.find(t, "OTWARTA!", 1, true) then '
+                     'local t = d.Text if string.find(t, "DEFEATED!", 1, true) or string.find(t, "OPEN!", 1, true) then '
                      'local p = d.Parent and d.Parent:FindFirstChild("Podpis") '
                      'k:SetAttribute("ProbaBanery", (k:GetAttribute("ProbaBanery") or "") .. t .. " / " .. (p and p.Text or "") .. "|") '
                      'end end end) return "ok"'),
@@ -501,7 +501,7 @@ def main():
             cof1 = kont("BagnoPasGra", ["LicznikCofniec"]).get("LicznikCofniec") or 0
             zapisz("B02", {"uchwyt": u, "teleport": t, "pozycja": p02, "komunikat": kom02, "cofniecia": [cof0, cof1]})
             punkt("B02", u.get("ok") is False and u.get("powod") == "zamkniete" and "bagno" not in (t.get("odblokowane") or [])
-                  and p02[0] < G["brama_lasu"] and cof1 > cof0 and "Strażnika Gaju" in str(kom02.get("tekst")),
+                  and p02[0] < G["brama_lasu"] and cof1 > cof0 and "Grove Guardian" in str(kom02.get("tekst")),
                   "uchwyt %s, teleport %s, cofnięty do X %.1f (cofnięć %s→%s), komunikat %r" % (
                       u, t.get("odblokowane"), p02[0], cof0, cof1, kom02.get("tekst")))
 
@@ -707,7 +707,7 @@ def main():
                            "wrota_klient": wr_k, "wrota_serwer": wr_s, "za_brama": p10, "cofniecia": [cof0, cof1]})
             punkt("B10", otw_po_prz is not True and wygrana and wr_k.get("kolizja") == 0 and wr_k.get("zapora") is False
                   and wr_s.get("kolizja", 0) > 0 and wr_s.get("zapora") is True and p10[0] > G["brama"] + 2 and cof1 == cof0
-                  and len(lista_banerow) == 1 and "STRAŻNIK TOPIELI POKONANY!" in lista_banerow[0]
+                  and len(lista_banerow) == 1 and "MIRE GUARDIAN DEFEATED!" in lista_banerow[0]
                   and "Dżungli" in lista_banerow[0],
                   "przegrana: brama %s; próby %s; banery %s; wrota klient %s / serwer %s; za bramą X %.1f (cofnięć %s→%s)" % (
                       "zamknięta" if otw_po_prz is not True else "OTWARTA", proby, lista_banerow, wr_k, wr_s, p10[0], cof0, cof1))

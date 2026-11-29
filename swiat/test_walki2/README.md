@@ -44,6 +44,63 @@ pasywki), **pomijanie walk (D-078)** z decyzją serwera, **zestawy postaci i lus
 i gotowy skrypt prób w Studio — patrz „Etap 10 — dziennik v3 i pomijanie walk”. **Wdrożone w Studio w nocy
 17.11.2026** (silnik v3 we wszystkich trzech kontenerach, próby w Play) — patrz „Wdrożenie v3 w Studio (17.11.2026, noc)”.
 
+## Bohater w walce w wyglądzie rasy (29.11.2026, poprawka błędu zgłoszonego przez Karola)
+
+Karol 29.11: w świecie grał kotem rasy Mroczny elf (klient Pawła `src/client/KotRasySwiatClient` klonuje wzór
+`ReplicatedStorage.KotyRasSwiat.Race_<Race>`), a w walce jego bohater był domyślnym rudym Kotem-Magiem w turkusowej
+szacie. Napis rasy i portret były już dobre — zły był model 3D.
+
+- **Jak:** `zrodla/Aktorzy.luau` (`Aktorzy.model`, opcja `rasa`; domyślnie atrybut gracza `Race`) przenosi widoczne
+  bryły wzoru rasy na szkielet aktora walki — każdą w to samo miejsce względem jej kości, ze spawem `Weld` (C0).
+  Wzory ras mają ten sam szkielet co Kot-Mag z walki (kości, rozmiary, stawy C0/C1 — sprawdzane przy każdej budowie,
+  `Aktorzy.tenSamSzkielet`), więc klipy walki i choreografie działają bez zmian. Kapelusz, szata i reszta stroju klasy
+  znikają, bo kot rasy w świecie ich nie nosi. Broń jak w świecie: od kowala (`Bron_*` z Ubieranie, atrybut
+  `StrojProba_<klasa>`), a bez niej broń startowa klasy `WyborKlasyModele.Weapon_<Klasa>_Kot` (Mag: kostur spiralny),
+  postawiona w miejscu kostura szablonu (od ziemi nad głowę, spaw do `StaffPivot`). Punkty `Punkt_*` bez zmian.
+- **Kiedy nie:** gracz bez rasy, podgląd kotów ras wyłączony (atrybut `Wlaczone = false` folderu `KotyRasSwiat` —
+  wtedy w świecie chodzi bohater klasy) albo inny szkielet: **Rycerz i Zwiadowca walki mają ludzki szkielet** i zostają
+  jak dotąd — zamiana ich na koty czeka na pytanie 111 (D-145, dopisek Karola z 26.11: nie zamieniać ludzików na koty
+  ani w świecie, ani w walce). Błąd w przenoszeniu = ostrzeżenie w konsoli i dawny wygląd.
+- **Test:** `testy/test_rasy_edit.py` (tryb Edit, tylko odczyt): wszystkie 7 ras × 3 klasy, położenie każdej bryły
+  względem kości (odchylenie 0), szkielet, punkty, broń startowa i broń od kowala.
+- **Plików Pawła nie zmieniamy** — wzory ras i modele broni tylko czytamy.
+
+## Ekran walki i zwycięstwa w naszej kresce (28.11.2026, D-169, etap 1 — czeka na ocenę Karola)
+
+Według makiety Pawła (`tools/walka_ui_makieta.py`), napisy po angielsku (pytanie 120). Zmiany tylko w
+`zrodla/InterfejsWalki2.luau` (wygląd) i `zrodla/OdtwarzaczWalki2.luau` (teksty napisów i dymek POW!); silnik, dziennik,
+kamera i logika odtwarzacza bez zmian.
+
+- **Tabliczki:** gracz — ramka z portretem rasy jak w HUD (`ReplicatedStorage.Shared.RacePortraits`, atrybut gracza
+  `Race`; bez rasy pusta ramka HUD z pikselami klasy), nazwa „HUMAN MAGE” (rasa + klasa), „LV n”, natywny pasek życia
+  (Frame) z liczbą, pasek many w torze ramki rasy (tam, gdzie HUD ma pasek doświadczenia). Przeciwnik lustrzanie:
+  kafel `WalkaKafel` z portretem z Blendera, nazwa z tabeli angielskich nazw (jak w Bonk), „LV n · RARE / BOSS / DUEL”,
+  pasek many pod kafelkiem. Ikony efektów pod tabliczkami jak dotąd. Tabliczka ma stałe proporcje (3,6 : 1).
+- **Środek u góry:** plakietka `WalkaVs` z napisem VS, pod nią „TURN n”.
+- **Prawy dolny róg:** ×1 / ×2 / ×4 (`WalkaBtnZolty` aktywny, `WalkaBtnSzary`), dźwięk (`WalkaBtnDzwiek`; wyciszony —
+  przygaszony i przekreślony), SKIP (`WalkaBtnSzerokiZolty`; przy pierwszej walce z gatunkiem w jego miejscu
+  „FIRST ENCOUNTER — NO SKIP”, D-078) — jeden rząd (UIListLayout), ukryty przycisk nie zostawia dziury. Wstęga nazwy
+  umiejętności, gdy spada na dół ekranu (telefon), idzie w lewy dolny róg.
+- **Dymki komiksowe** (grafika `DymekKomiks` z wyklucia jajka, wzór `dymek()` z `JajkoKoroweClient`): POW! przy trafieniu
+  (`E8452C`), CRIT! (`F08A1D`), MISS! (unik przeciwnika) / DODGE! (unik gracza) (`2F9BE8`), BLOCK! (szary), REVIVE!
+  (zielony). Dymek jest pozycją w stosie napisów postaci (ta sama ocena miejsc — nie wchodzi na tabliczki, przyciski,
+  wstęgę ani małą postać), wchodzi z „pop”, po lewej stronie postaci grafika jest odbita (ogonek do postaci).
+  Liczby obrażeń i napisy nad postaciami w Luckiest Guy; minus jako „-”. Napisy efektów po angielsku tłumaczy
+  interfejs (`Choreografie` zostaje z nazwą z danych — pilnuje tego test). Blok częściowy: dymek „BLOCK!” i liczba tego,
+  co przeszło (bez „−75%”).
+- **Wynik:** przyciemnione całe okno, okno `WalkaOkno` (9 części), deska `WalkaBaner` z „VICTORY!” / „DEFEAT”
+  (przygaszona), podtytuł, „REWARDS”, kafle: Rybki (GoldFish), diamenty (Gem), XP (ikona z sesji głównej) — zero =
+  `WalkaKafelSzary` z kreską; żeton krainy (`WalkaIkonaZeton`, moneta z choinką) i odłamek (`WalkaIkonaOdlamek`,
+  kryształ) tylko, gdy walka je daje (numery w `assets/processed/WalkaUI/ikony_nagrod.json`). NEXT = dawne JESZCZE RAZ (ta sama walka, nowe ziarno; przy odpoczynku „WAIT n”), CLOSE = ZAMKNIJ;
+  w lesie (`bezPowtorki`) NEXT schowany, CLOSE na środku. Hierarchia `Kadr.Wynik.Karta.JeszczeRaz.Przycisk` jak dotąd.
+- **Telefon:** sprawdzone emulacją (`EmulacjaEkranu` = 844×390 i 667×375) w Play: nic na siebie nie zachodzi.
+- **Etap 2 (28.11):** po angielsku także zapowiedzi pasywek (`PlanWalki.opisPasywki`, etykiety
+  `Choreografie.MODYFIKATORY`: „+4% HP · +2% damage”, „+2 turns of burn”, kropka dziesiętna), panel tablicy
+  (`WyborWalki2`), komunikaty odmowy i podpowiedź E (`KlientWalki2`, `SerwerWalki2`) oraz napisy tablicy w świecie
+  (`budowa/arena.luau`, `zbuduj.py --skrypty` przepisuje stare). Przy tempie ×4 nie ma dymka POW! (ciosy idą gęsto) —
+  zostają CRIT!, BLOCK!, MISS!/DODGE!, REVIVE!. Próby `testy/test_poprawek_play.py` i `testy/test_v3_play.py`
+  szukają już angielskich napisów.
+
 ## Etap 10 — dziennik v3 i pomijanie walk (17.11.2026, bez Studio)
 
 *Status: propozycja (prototyp, nie kanon). Kod przygotowany i sprawdzony bez Studio; w Studio NIE uruchomiony —
@@ -698,16 +755,17 @@ wczytania zostają piksele. 15 obrazów wgranych 27.11.2026 o 17:10, moderacja �
 | `zestawy.py` | v3: wzorzec zestawów postaci tablicy (wzorcowa / pod manę / pasywki / wskrzeszenie) i lustra dla `Wzorcowe.luau` |
 | `zrodla/Choreografie.luau` | **dane** choreografii: typ zdarzenia → obsługa, umiejętność → styl i dodatki, efekt → wygląd, ikona, kolor |
 | `zrodla/Efekty3D.luau` | efekty z części i wbudowanych efektów: pociski, rozbłyski, fale, pazury, chmura, korzenie, smugi, ozdoby efektów, łup |
-| `zrodla/InterfejsWalki2.luau` | interfejs walki (paski, rangi, ikony efektów, tura, nazwa umiejętności, tempo, POMIŃ, napisy, panel wyniku) |
+| `zrodla/InterfejsWalki2.luau` | interfejs walki (paski, rangi, ikony efektów, tura, nazwa umiejętności, tempo, POMIŃ, napisy, panel wyniku); od 28.11 w kresce makiety Pawła — grafiki WalkaUI, ramka rasy, dymki, angielskie napisy (sekcja „Ekran walki i zwycięstwa w naszej kresce”) |
 | `ikony_potworow.py`, `ikony_potworow.json`, `ikony/`, `zrodla/IkonyPotworow.luau` | portrety potworów z Blendera: obróbka, wgranie przez Studio, rejestr numerów, moduł dla interfejsu (27.11.2026) |
 | `zrodla/WyborWalki2.luau` | panel wyboru przy tablicy |
 | `zrodla/KlientWalki2.client.luau` | podpowiedź → panel → odtwarzacz; komunikat odmowy serwera; haczyki testowe `Sygnaly/PokazAktora`, `Sygnaly/Sterowanie` (m.in. „kadr”, „napisy”) |
-| `zrodla/Ustawienia.luau`, `Klipy.luau`, `Aktorzy.luau` | z etapu 1 (stałe, odtwarzacz klipów z danych, lokalne klony aktorów); etap 5: `Klipy` udaje skórowanie siatką (galareta slime'a) i wydłuża efekt z klipu (`graj(…, { wydluz = studs })`); etap 6: `Klipy` gra odcinki klipu z własną prędkością (`odcinki`, lot bańki) i chowa bryły schowane w klipie (`chowane`), `Ustawienia` ma listę dźwięków i melodie, `Aktorzy` nie daje skorupy bryłom skóry |
+| `zrodla/Ustawienia.luau`, `Klipy.luau`, `Aktorzy.luau` | z etapu 1 (stałe, odtwarzacz klipów z danych, lokalne klony aktorów); etap 5: `Klipy` udaje skórowanie siatką (galareta slime'a) i wydłuża efekt z klipu (`graj(…, { wydluz = studs })`); etap 6: `Klipy` gra odcinki klipu z własną prędkością (`odcinki`, lot bańki) i chowa bryły schowane w klipie (`chowane`), `Ustawienia` ma listę dźwięków i melodie, `Aktorzy` nie daje skorupy bryłom skóry; 29.11.2026: `Aktorzy.model` — bohater w wyglądzie rasy gracza (wzory `KotyRasSwiat`) i z bronią jak w świecie |
 | `zbuduj.py` | odtwarza kontener w Studio (`--skrypty`, `--tylko-aktorzy`, `--sucho`, `--usun`) |
 | `aktorzy.py`, `przerobki.py`, `geometria.py`, `dane/` | tabela aktorów (etap 5: skóra, `zasiegi`, `wydluzenia`; etap 6 u slime'a: `chowane`, `wyglad_roblox` — materiał i kolory tylko na rigu z klocków, bez Blendera; etap 8: `stroj`, `chwile_modulu`, `ruch_w_klipie`; etap 9: `celowanie`), klip dorobiony Zwiadowcy (skupienie; od etapu 8 jedyna przeróbka), kinematyka, dane rigów |
 | `testy/test_odtwarzacza.py` | testy bez Studio (v3: pokrycie typów i pól dziennika, PlanWalki i PamiecWalk w interpreterze, stan efektów = silnik, zestawy, składnia) + `--ziarna` |
 | `testy/test_v3_play.py` | v3: próba Play dla następnego etapu (pomijanie D-078, mana, statusy, blok, wskrzeszenie, pasywki, telefon, koszt, konsola; zrzuty `klatki/v3_*.jpg`) — nieuruchomiona |
 | `testy/sprawdz_edit.py` | tryb Edit, tylko odczyt: moduły się wczytują, serwerowa postać wzorcowa + kopia silnika = Python |
+| `testy/test_rasy_edit.py` | tryb Edit, tylko odczyt (29.11.2026): bohater w wyglądzie rasy gracza — 7 ras × 3 klasy, bryły na kościach, szkielet, broń startowa i od kowala; `--zrodlo` = źródło z repo przed wdrożeniem |
 | `testy/test_walki_play.py` | pełny test w trybie Play (wynik w `testy/wynik_play.json`) |
 | `testy/test_poprawek_play.py` | test Play poprawek po przeglądzie: kadr kamery w chwili trafienia, „−0”, napis i wygląd spowolnienia, odmiana w panelu wyniku, komunikat odmowy, paski / tura / ikony efektów na ekranie = stan silnika (wynik w `testy/wynik_poprawek.json`) |
 | `testy/test_dopieszczenia_play.py` | etap 6–7: test Play poprawek D1–D7 i uwag przeglądu (finał z twarzą zwycięzcy, lot pocisków w czasie „jak w grze” z zasłanianiem strzały, napisy klatka po klatce w całych walkach, twarz potwora z graczem w kadrze, dźwięki, slime w upadku, tempo ×2/×4 z wilkiem) → `testy/wynik_dopieszczenia.json` |

@@ -2359,7 +2359,7 @@
    ]
   }
  ],
- "niewidzialne_sciany": "Kulisy/Niewidzialne (|v| = 38 od u −4 do 964, u −5 w poprzek), ZapowiedzBagna (u 965)",
+ "niewidzialne_sciany": "Kulisy/Niewidzialne (|v| = 38 od u −4 do 964, u −5 w poprzek z przerwą |v| < 6,5 na przejście z miasteczka i ściany korytarza u −34…−4), ZapowiedzBagna (u 965)",
  "grupy_stale_wczytane": {
   "ModelStreamingMode": "Persistent",
   "grupy": [
@@ -2448,7 +2448,7 @@
   "dlaczego": "kulisy i tło widać z daleka jako uproszczoną bryłę poza promieniem streamingu"
  },
  "statystyka": {
-  "czesci": 8601,
+  "czesci": 8605,
   "na_odcinek": {
    "Lasek Muchomorowy": 1678,
    "Zagroda Slime'ów": 1655,
@@ -2463,11 +2463,11 @@
    "płot z furtką": 139,
    "przedbramie i Brama do Bagna": 330,
    "zapowiedź Bagna (u 940–966)": 192,
-   "ściana zamykająca (u −34…0)": 145
+   "ściana zamykająca (u −34…0)": 149
   },
   "na_grupe": {
    "Teren": 458,
-   "Sciezka": 157,
+   "Sciezka": 162,
    "Przejscia": 302,
    "Punkty": 139,
    "Piny": 10,
@@ -2481,7 +2481,7 @@
    "Zarosla": 58,
    "Leze": 79,
    "Przedbramie": 27,
-   "Kulisy": 4596,
+   "Kulisy": 4595,
    "Tlo": 520,
    "Detale": 1468
   }

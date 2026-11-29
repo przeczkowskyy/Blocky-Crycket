@@ -1,0 +1,19 @@
+{
+ "id": "r-20261129-111626-eced",
+ "tytul": "Napisy po angielsku: mapa Teleportu, bramy i tabliczki krain, nazwy potworów",
+ "opis_md": "- Mapa Teleportu: TOWN, FOREST, SWAMP, JUNGLE, DESERT, MOUNTAINS, GLACIER, VOLCANO, CRYSTALS; podpowiedzi wyboru krainy po angielsku.\n- Las, Bagno, Dżungla: brama LOCKED / Defeat the Grove Guardian…, tabliczki „… — COMING SOON”, komunikaty i banery bramy, banery po Strażniku, nazwy 15 potworów, podpowiedź Fight, Kamień Powrotu „Return to town”.\n- Wdrożone w Studio (zapis 618), próba w Play 17/17.\n- Zostaje po polsku: wskazówki celu, cutscenka biomu, pakiety próbne (kuźnia, pety).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-29T11:16:26+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/TeleportChmury",
+   "etykieta": "Teleport"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

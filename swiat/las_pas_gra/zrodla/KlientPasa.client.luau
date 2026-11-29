@@ -192,7 +192,7 @@ local function idStraznika(): string?
 end
 
 ------------------------------------------------------------------ brama do Bagna (tylko u tego klienta)
-local PODPIS_BRAMY = B.podpisBramy or "Brama do Bagna otwarta — idź za arenę"
+local PODPIS_BRAMY = B.podpisBramy or "Swamp gate open — go past the arena"
 local wrota: Instance? = nil
 local brama: Instance? = nil
 local otwarta = false
@@ -321,9 +321,9 @@ gracz:GetAttributeChangedSignal(ATR_STRAZNIKA):Connect(function()
 				if otwarta then
 					-- „dalej …” gdy stoi mapa następnego biomu (atrybut ustawia serwer), inaczej „(wkrótce)”
 					local jest = kontener:GetAttribute("NastepnyBiomJest") == true
-					pokazBaner(B.banerBramy or "BRAMA DO BAGNA OTWARTA!", if jest
-						then (B.podpisBanera or "Idź za arenę — dalej Bagno")
-						else (B.podpisBaneraWkrotce or "Idź za arenę — dalej Bagno (wkrótce)"), 5)
+					pokazBaner(B.banerBramy or "SWAMP GATE OPEN!", if jest
+						then (B.podpisBanera or "Go past the arena — next: Swamp")
+						else (B.podpisBaneraWkrotce or "Go past the arena — next: Swamp (coming soon)"), 5)
 				end
 			end
 		end)

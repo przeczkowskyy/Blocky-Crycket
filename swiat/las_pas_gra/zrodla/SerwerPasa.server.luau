@@ -71,8 +71,8 @@ local KLUCZ_PRZELOTU = B.pamiecPrzelot or "widzialPrzelotLasu"
 local KLUCZ_STRAZNIKA = B.pamiecStraznik or "pokonalStraznikaLasu"
 local ATR_PRZELOTU = B.atrybutPrzelot or "WidzialPrzelotLasu"
 local ATR_STRAZNIKA = B.atrybutStraznik or "PokonalStraznikaLasu"
-local NAZWA_STRAZNIKA = B.straznik or "Strażnika Gaju"
-local KOMUNIKAT_BRAMY = B.komunikatBramy or "Brama do Bagna jest zamknięta — pokonaj Strażnika Gaju."
+local NAZWA_STRAZNIKA = B.straznik or "Grove Guardian"
+local KOMUNIKAT_BRAMY = B.komunikatBramy or "The Swamp gate is locked — defeat the Grove Guardian."
 local WYMAGANIE = B.wymaganie -- nil w lesie
 -- Jedno pilnowanie w każdym miejscu pasa (17.11.2026): gdy stoi mapa następnego biomu (sprawdzNastepny niżej), ten
 -- serwer kończy pilnowanie przelotu i ratunku na linii swojej bramy (x ≥ granica należy do serwera następnego biomu);
@@ -465,7 +465,7 @@ wynikWalki.Event:Connect(function(gracz: any, info: any)
 	end
 	if not Pamiec.czytaj(gracz, KLUCZ_STRAZNIKA) then
 		ustawPokonal(gracz, true)
-		print(P .. gracz.Name .. " pokonał " .. NAZWA_STRAZNIKA .. " — brama otwarta dla niego")
+		print(P .. gracz.Name .. " defeated " .. NAZWA_STRAZNIKA .. " — gate open for them")
 	end
 end)
 

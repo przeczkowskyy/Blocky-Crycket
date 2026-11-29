@@ -240,9 +240,9 @@ class TestStykuZLasem(unittest.TestCase):
     def test_3c_brama_do_dzungli_i_tabliczka(self):
         b = DPA["brama"]
         self.assertAlmostEqual(b["x"], M["X0"] + PLAN["miejsca"][[m["id"] for m in PLAN["miejsca"]].index("brama_dzungli")]["u"])
-        self.assertEqual(DPA["tabliczka"]["tekst"], "DŻUNGLA — WKRÓTCE")
+        self.assertEqual(DPA["tabliczka"]["tekst"], "JUNGLE — COMING SOON")
         self.assertGreater(DPA["tabliczka"]["punkt"][0], b["x"])
-        self.assertEqual(DPA["napisBramy"]["podpis"], "Pokonaj Strażnika Topieli")
+        self.assertEqual(DPA["napisBramy"]["podpis"], "Defeat the Mire Guardian")
         self.assertEqual(DPA["mapa"]["grupaWrot"], "BramaDzungli/Wrota")
         x, z = DPA["straznik"]["poz"][0], DPA["straznik"]["poz"][2]
         self.assertLess(x, b["x"])

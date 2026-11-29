@@ -112,24 +112,24 @@ def _wymaganie():
         # cofanie nieuprawnionych Bagna sięga x bramy + głębokość — Dżungla pilnuje dopiero dalej (jedno pilnowanie)
         "odX": round(b["x"] + b["glebokosc"], 2),
         "punkt": [p[0], round(p[1] + wys, 2), p[2]], "patrz": [q[0], round(q[1] + wys, 2), q[2]],
-        "komunikat": "Dżungla jest za bramą Bagna — najpierw pokonaj Strażnika Topieli.",
+        "komunikat": "The Jungle lies behind the Swamp gate — defeat the Mire Guardian first.",
     }
 
 
 BIOM_DZUNGLI = {
-    "id": "dzungla", "nazwa": "Dżungla",
+    "id": "dzungla", "nazwa": "Jungle",
     "uchwyt": "PrzeniesDoDzungli",
     "pamiecPrzelot": "widzialPrzelotDzungli", "pamiecStraznik": "pokonalStraznikaDzungli",
     "atrybutPrzelot": "WidzialPrzelotDzungli", "atrybutStraznik": "PokonalStraznikaDzungli",
     "atrybutPunktu": "PunktPrzybyciaDzungli", "atrybutPatrz": "PatrzPrzybyciaDzungli",
-    "straznik": "Węża Stu Lian",
-    "komunikatBramy": "Brama do Pustyni jest zamknięta — pokonaj Węża Stu Lian.",
+    "straznik": "Vine Serpent",
+    "komunikatBramy": "The Desert gate is locked — defeat the Vine Serpent.",
     "przekieruj": False,
-    "podpisBramy": "Brama do Pustyni otwarta — Pustynia wkrótce",
-    "banerBramy": "BRAMA DO PUSTYNI OTWARTA!",
-    "podpisBanera": "Idź za Krąg Stu Lian — dalej Pustynia",
-    "podpisBaneraWkrotce": "Za Kręgiem Stu Lian — Pustynia (wkrótce)",
-    "nastepny": {"mapa": "PustyniaPas", "nazwa": "Pustynia"},
+    "podpisBramy": "Desert gate open — Desert coming soon",
+    "banerBramy": "DESERT GATE OPEN!",
+    "podpisBanera": "Go past the Vine Circle — next: Desert",
+    "podpisBaneraWkrotce": "Beyond the Vine Circle — Desert (coming soon)",
+    "nastepny": {"mapa": "PustyniaPas", "nazwa": "Desert"},
 }
 
 MAPA = dict(zrodlo_mapy.LAS)
@@ -202,8 +202,8 @@ def konfiguracja():
         "mgla_cel": MGLA_CEL,
         "wejscie_u": WEJSCIE_U,
         "ratunek_u": RATUNEK_U,
-        "napis_bramy": ("ZAMKNIĘTE", "Pokonaj Węża Stu Lian"),
-        "tabliczka": ("PUSTYNIA — WKRÓTCE", "tu zaczyna się następny biom"),
+        "napis_bramy": ("LOCKED", "Defeat the Vine Serpent"),
+        "tabliczka": ("DESERT — COMING SOON", "the next biome starts here"),
         "biom": biom,
         "cel_potworow": CEL_POTWOROW, "cel_pasa": CEL_PASA,
         "naglowek_potworow": NAGLOWEK_POTWOROW, "naglowek_pasa": NAGLOWEK_PASA,

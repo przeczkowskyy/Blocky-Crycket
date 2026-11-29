@@ -96,24 +96,24 @@ def _wymaganie():
         # cofanie nieuprawnionych lasu sięga x bramy + głębokość — Bagno pilnuje dopiero dalej (jedno pilnowanie)
         "odX": round(b["x"] + b["glebokosc"], 2),
         "punkt": [p[0], round(p[1] + wys, 2), p[2]], "patrz": [q[0], round(q[1] + wys, 2), q[2]],
-        "komunikat": "Bagno jest za bramą lasu — najpierw pokonaj Strażnika Gaju.",
+        "komunikat": "The Swamp lies behind the Forest gate — defeat the Grove Guardian first.",
     }
 
 
 BIOM_BAGNA = {
-    "id": "bagno", "nazwa": "Bagno",
+    "id": "bagno", "nazwa": "Swamp",
     "uchwyt": "PrzeniesDoBagna",
     "pamiecPrzelot": "widzialPrzelotBagna", "pamiecStraznik": "pokonalStraznikaBagna",
     "atrybutPrzelot": "WidzialPrzelotBagna", "atrybutStraznik": "PokonalStraznikaBagna",
     "atrybutPunktu": "PunktPrzybyciaBagna", "atrybutPatrz": "PatrzPrzybyciaBagna",
-    "straznik": "Strażnika Topieli",
-    "komunikatBramy": "Brama do Dżungli jest zamknięta — pokonaj Strażnika Topieli.",
+    "straznik": "Mire Guardian",
+    "komunikatBramy": "The Jungle gate is locked — defeat the Mire Guardian.",
     "przekieruj": False,
-    "podpisBramy": "Brama do Dżungli otwarta — idź za Topiel",   # 18.11.2026: Dżungla stoi (było „Dżungla wkrótce”)
-    "banerBramy": "BRAMA DO DŻUNGLI OTWARTA!",
-    "podpisBanera": "Idź za Topiel — dalej Dżungla",
-    "podpisBaneraWkrotce": "Za Topielą — Dżungla (wkrótce)",
-    "nastepny": {"mapa": "DzunglaPas", "nazwa": "Dżungla"},
+    "podpisBramy": "Jungle gate open — go past the Mire",   # 18.11.2026: Dżungla stoi (było „Dżungla wkrótce”)
+    "banerBramy": "JUNGLE GATE OPEN!",
+    "podpisBanera": "Go past the Mire — next: Jungle",
+    "podpisBaneraWkrotce": "Beyond the Mire — Jungle (coming soon)",
+    "nastepny": {"mapa": "DzunglaPas", "nazwa": "Jungle"},
 }
 
 MAPA = dict(zrodlo_mapy.LAS)
@@ -185,8 +185,8 @@ def konfiguracja():
         "mgla_cel": MGLA_CEL,
         "wejscie_u": WEJSCIE_U,
         "ratunek_u": RATUNEK_U,
-        "napis_bramy": ("ZAMKNIĘTE", "Pokonaj Strażnika Topieli"),
-        "tabliczka": ("DŻUNGLA — WKRÓTCE", "tu zaczyna się następny biom"),
+        "napis_bramy": ("LOCKED", "Defeat the Mire Guardian"),
+        "tabliczka": ("JUNGLE — COMING SOON", "the next biome starts here"),
         "biom": biom,
         "cel_potworow": CEL_POTWOROW, "cel_pasa": CEL_PASA,
         "naglowek_potworow": NAGLOWEK_POTWOROW, "naglowek_pasa": NAGLOWEK_PASA,

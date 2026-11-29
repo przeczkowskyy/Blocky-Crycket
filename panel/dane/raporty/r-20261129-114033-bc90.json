@@ -1,0 +1,18 @@
+{
+ "id": "r-20261129-114033-bc90",
+ "tytul": "Balans statystyk 29.11: wariant A czy B?",
+ "opis_md": "- **Dziś:** sprzęt prawie nic nie daje (cały sklep +12 pp ze Strażnikiem), Strażnicy Bagna i Dżungli za łatwi (83–84% za 1. razem), seria jednego potwora 18–19 walk; długość gry w celu (80 min).\n- **A (zalecane):** bronie puli Broń +3…+12 (50–590 Rybek), 8 zestawów wspólnych dla klas (115–720 za komplet), Strażnicy biją mocniej, „litość” (Strażnik −10% po każdej porażce gracza), mieszane zagrody → 79 min, Strażnik 56/69/64%, seria 8, sklep +22 pp, gracz bez sklepu utyka najwyżej w 8%.\n- **B:** sprzęt ×4–7 i mocniejsze zwykłe potwory → sklep +36 pp, ale bez zakupów utyka 16–24%.\n- Oba wymagają modeli 3D zestawów, 4 mieczy Wojownika i zmiany w kowalu (przedmiot dla każdej klasy).\n- Agent (D-114): lepszy cel to „każdy zakup widać” — przycisk „kup komplet” i „szansa ze Strażnikiem 41% → 58%” w sklepie. Pytania otwarte 125 i 126 (Inteligencja Maga i Pancerz za słabe w silniku).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-29T11:40:33+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/przejscie_gry/BALANS_2911.md",
+   "etykieta": "Raport balansu"
+  }
+ ],
+ "zrzuty": [],
+ "pytanie": "Wariant A (zalecany), B, czy najpierw tylko tania część (bronie puli, Strażnicy, litość, mieszane zagrody)?",
+ "gra": "bc"
+}

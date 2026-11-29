@@ -7,10 +7,33 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
-- [ ] Agent Karola (po zgodzie Karola, pytania 122–124): przebudowa miasteczka w stylu low poly z konturem w generatorze — plac większy, Training Center +50% (miejsce na NPC obrony), portal i wrota lochów/twierdzy jako „w budowie”, wnętrza z nowymi elementami przy tym samym układzie i NPC; lista: `build/raport2811/dla_agenta_karola.md` (Paweł wysyła na Telegram) · agent Karola · #wysoki #gra/bc
-- [ ] Agent Karola: scenka Bramy Leśnej (klucz, dymek OPEN!, łańcuchy spadają) i przejście pieszo do lasu, teleport zostaje (D-170) · agent Karola · #wysoki #gra/bc
-- [ ] Agent Karola: otoczenie Lasu, Bagna i Dżungli lekko w stylu low poly z obrysem (przeciwnicy, ich modele i jajka bez zmian) i bardziej szczegółowe miniatury krain z obrysem na mapie Teleportu (D-171) · agent Karola · #średni #gra/bc
-- [ ] Agent Karola: ekran walki i zwycięstwa w naszej kresce z elementów `WalkaUI` (wgrane 28.11), kot wybranej rasy w walce; portret rasy gracza razem z ramką (jak w HUD); komiksowe dymki z wyklucia jajka przy trafieniu, krytyku, uniku i bloku, każde zdarzenie w innym kolorze napisu (D-169) · agent Karola · #średni #gra/bc
+- [ ] Lista Karola 29.11 po graniu (kolejność Karola: najpierw wygląd, potem przedmioty, potem sesja z Pawłem) · agent: Karol · #wysoki #gra/bc
+  - [x] 2026-11-29: Walka: bohater-Mag w walce ma wygląd kota rasy gracza ze świata (futro, włosy, uszy, strój rasy, broń jak w świecie; 7 ras w teście, próba Dark Elf, Orc, Demon) — Rycerz i Zwiadowca w walce dalej ludźmi, choć w świecie chodzą kotem rasy: do decyzji w pytaniu 111
+
+  - [x] 2026-11-29: Podłoga miasteczka — bruk z jednej płyty z kocimi łbami bez szwów (zamiast ok. 400 płyt z fugami), trawa bez kraty
+
+
+  - [x] 2026-11-29: Zagroda petów — łąka z jednej części, ścieżka do koryta, ciemny płot z białymi czapkami, krzaki, miski
+
+  - [x] 2026-11-29: Okno „TWOJE PETY (PRÓBA)” i tablica w zagrodzie schowane przełącznikami w `swiat/pety_proba/ustawienia.json` (`pokaz_okno`, `pokaz_tablice`); zagroda dalej płaci, jajka działają, E opiekunki otwiera okno PETS Pawła; ulepszenia miejsc zagrody straciły przycisk — pytanie 127
+
+
+  - [x] 2026-11-29: Otoczenie — miasteczko (przedmieścia, dzielnice, zamek, góry na północ, zachód i południe) i krainy (Las, Bagno, Dżungla: dalszy las, mokradła, dżungla z ruinami, wzgórza po horyzont, osobne kontenery `*PasTlo`); tło miasta odcięte od boków Lasu, Las ma pełne boki
+
+
+
+  - [ ] Plac: kępki trawy i kwiatki 3D przy ścianach, ławkach i fontannie — w toku 29.11; bruk v2 (pęknięcia, trawa w fugach, kilka odcieni kamieni, rysowany skryptem) czeka na zgodę Karola na wgranie
+  - [ ] Teleport do punktów w krainie (propozycja D-175)
+
+  - [x] 2026-11-29: Fontanna — fontanna życzeń zamiast studni (niecka z wodą, złote rybki-monety, strumienie, złota ryba na szczycie), front wolny pod podpowiedź E; funkcja w propozycji D-174
+
+- [ ] Balans 29.11, wdrożenie po wyborze Karola (pytanie 125): liczby broni puli i zestawów, Strażnicy, „litość” Strażnika, mieszane zagrody; wcześniej modele 3D części zestawów, miecze Wojownika puli, kowal: przedmiot dla każdej klasy · agent: Karol · #wysoki #gra/bc
+- [ ] Napisy po angielsku, reszta w plikach Pawła i w sklepie próbnym (pytanie 120): `JajkoKorowe.server.luau` („Kup jajko”, „Jajko korowe”), panel „ANIMACJE (podgląd)” w `KotRasySwiatClient`, nazwy przedmiotów w `IndeksPrzedmioty.luau`; u Karola: `swiat/stroje_proba` (nazwy strojów), `swiat/sklep_proba` („ZBROJOWNIA · PRÓBA”), komunikat przegranej w `swiat/stan_gracza`, nazwy umiejętności i statusów walki · Paweł, agent Karola · #mały #gra/bc
+
+- [ ] Ikony z 29.11 (79): 5 nie pasuje na model postaci (Karol 29.11: każdy element ma pasować na model) — Box Helm, Temple Guardian Helm, Parrot Cap i Net Veil Hat zasłaniają twarz, Bog Waders sięgają do pasa; poprawka jednym arkuszem ok. 3 kredyty (opis gotowy) po zgodzie Karola; potem wgranie do Roblox po „tak”, podpięcie pod sklep i ekwipunek (okna Pawła) i liczby z balansu; modele 3D według ikon (D-167) · Karol, agent Karola · #średni #gra/bc
+
+- [ ] Kot rasy w walce zamiast bohatera klasy (lista Pawła 28.11) — czeka na wspólną decyzję w sprawie „samych kotów” (pytanie 111; Karol 28.11: ludzkie klasy, kot jako Mag). Rozpoznanie agenta: wariant A — kot rasy na klipach Kota-Maga (4–6 h), B — pełni aktorzy kot × klasa z Blendera (10–14 h) · Karol, Paweł · #wysoki #gra/bc
+- [ ] Miasteczko low poly, drobne: droga do Training Center w próbie B03 trwa 5,9 s (cel 5,0 — szukanie drogi idzie przez wejście do sali, przez drzwi 4,4 s); próba B10 do powtórzenia z angielskim napisem rankingu · agent: Karol · #niski #gra/bc
 - [ ] Agent Karola: jeśli paczka tekstur CsTex nie wystarcza do nowego stylu (dachówka, drewno bez słojów, mech, piasek, Bagno, Dżungla), wygenerować nowy zestaw w tym stylu skillem `asset` (Higgsfield, 1 arkusz); upload po „tak” Karola albo Pawła · agent Karola · #niski #gra/bc
 - [x] 2026-11-28: lekki obrys kota i peta gracza (D-172), makieta lasu low poly z bramą i kłódką (D-171, D-170), kontur na podglądzie miasteczka #gra/bc
 - [ ] Karol: obejrzeć `MiasteczkoLowPolyPodglad` i `LasLowPolyPodglad` w Studio i odpowiedzieć na pytania 122 (styl miasteczka i lasu), 123 (ekran walki), 124 (brama z kłódką) · Karol · #wysoki #gra/bc
@@ -20,7 +43,6 @@ tags: [produkcja, zadania]
 - [ ] Karol: kamera rzutu z góry (Twoja z 27.11) zastąpiona okienkiem kostki — daj znać, jeśli wolisz inaczej · Karol · #niski #gra/bc
 - [x] 2026-11-28: praca Pawła z 26–28.11 na GitHubie (scalenie z 97 zmianami, konflikty rozwiązane bez strat); kamera mistrza gier pod kątem od przodu, zmierzona w Play #gra/bc
 - [x] 2026-11-28: podgląd stylu low poly miasteczka w Studio (`MiasteczkoLowPolyPodglad`) i makieta ekranu walki — propozycje D-168, D-169 #gra/bc
-- [ ] Karol: obejrzeć podgląd low poly w Studio i odpowiedzieć na pytanie 122 (styl miasteczka) oraz 123 (ekran walki Pawła) · Karol · #wysoki #gra/bc
 - [ ] Paweł: obejrzeć makietę ekranu walki i powiedzieć „tak” na wgranie 10 elementów `WalkaUI`; potem nakładka ekranu walki i zwycięstwa po stronie Pawła (D-169) · Paweł, agent Pawła · #średni #gra/bc
 - [ ] Po odpowiedzi na pytanie 122: styl i większy plac w generatorze miasteczka albo usunięcie podglądu `MiasteczkoLowPolyPodglad` · agent Karola albo Pawła · #średni #gra/bc
 - [x] 2026-11-26: zakładka SKILLS (3 sloty, kłódki, lista umiejętności z drzewka), podpowiedź przedmiotu, lupa porównania, rybka przy cenie, losowy towar sklepu — wdrożone, sprawdzone w Play na komputerze (bez telefonu); losowanie po odświeżeniu sprawdzić ręcznie — [[Okno Index i podpowiedź przedmiotu (propozycja)]] (Paweł)
@@ -242,6 +264,20 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Budynek Karczmy · [ ] Beczka do rozbijania · [ ] Dropper Twierdzy (3D)
 
 ## ✅ Zrobione
+- [x] 2026-11-29: Napisy po angielsku, druga część — 34 podpowiedzi celu, cutscenka biomu (NEW BIOME, SKIP, strażnicy, strefy), kuźnia (BLACKSMITH, okno i komunikaty), pety i jajka (Forest/Swamp/Jungle Egg, 15 nazw petów, rzadkości, skille, teksty); wdrożone w Studio (skrypty = repo, sprawdzone sumą), próby w Play OK
+- [x] 2026-11-29: Bruk placu bez szwów (Karol: „Bloki drogi, tekstury się nie łączą w całość”) — obraz bruku z 28.11 nie łączył się na brzegach; nowa mapa kocich łbów rysowana skryptem (`swiat/miasteczko_bazar/bruk_bezszwowy.py`), wgrana po zgodzie Karola („Nowy bruk wygląda dobrze”), Studio zapis 632
+- [x] 2026-11-29: Przejście pieszo z miasteczka do Lasu (D-170) — pas lasu stał tuż za murem, blokowały tylko dwie niewidzialne ściany i skała ściany zamykającej: korytarz w ścianach miasteczka i Lasu, dróżka z bruku, cutscenka pierwszego wejścia rusza dopiero za bramą (wcześniej startowała przed zamkniętymi wrotami); gracz z zamkniętą bramą staje na wrotach (kolizję liczy klient, wrota otwarte tylko u tego, kto otworzył kłódkę); Teleport bez zmian; łatka Studio z kontrolą sum `swiat/brama_klodka/przejscie_studio.py`, próba w Play 8/8, testy zielone, zapis 622
+- [x] 2026-11-29: Balans statystyk („grand optymalizacja” Karola) — symulator przejścia widzi bronie puli, zestawy wspólne dla klas, premię za komplet, mieszane zagrody i „litość” Strażnika; stan gry i warianty A/B w `swiat/przejscie_gry/BALANS_2911.md`, testy 28/28; wybór w pytaniu 125, silnik w pytaniu 126
+- [x] 2026-11-29: Napisy po angielsku (pytanie 120) — mapa Teleportu (TOWN, FOREST, SWAMP, JUNGLE, DESERT, MOUNTAINS, GLACIER, VOLCANO, CRYSTALS) i podpowiedzi wyboru krainy; w Lesie, Bagnie i Dżungli napis bramy (LOCKED / Defeat the Grove Guardian…), tabliczki „… — COMING SOON”, komunikaty i banery bramy, banery po Strażniku, nazwy 15 potworów (Forest Slime… Vine Serpent; Grove Guardian, Mire Guardian), podpowiedź „Fight”, odmowy walki, Kamień Powrotu („Return to town”); wdrożone w Studio (skrypty identyczne z repo poza tekstami — sprawdzone sumą), próba w Play 17/17, zapis 618
+- [x] 2026-11-29: Ikony przedmiotów, druga partia (79) — zbroja wspólna dla wszystkich klas (propozycja D-173): Bagno (pula Lv 11–20: Wędkarz z Bajora, Grzybiarz z Moczar, Łowca Komarów, Strój Topielca) i Dżungla (Lv 21–30: Turysta, Owocowy Wojak, Papuzi Strój, Strażnik Świątyni) po 4 zestawy × 5 slotów; 24 bronie klas (Wojownik, Mag, Zwiadowca × 2 pule × 4 stopnie); zestawy wyjątkowe Ucznia, Tropiciela i Kartonowy Bohater. Nazwy PL i EN (pytanie 120), 4 arkusze Higgsfield (12 kredytów); `assets/processed/ZestawyIkony/`, rejestr `swiat/postacie/ikony_zestawow.json`; nie wgrane
+- [x] 2026-11-28: 40 ikon zestawów zbroi Lasu wgranych do Roblox po „tak” Karola (rejestr `assets/processed/ZestawyIkony/obrazy.json`, numery także w `swiat/postacie/ikony_zestawow.json`)
+- [x] 2026-11-28: Ikony zestawów zbroi Lasu — Mag i Zwiadowca po 4 zestawy (hełm/kaptur, klata, rękawice, pas, buty; nazwy z [[Przedmioty — pula Lv 1–10, 5 na slot (propozycja)]], zestawy 1–4), 40 ikon 512 px w stylu ikon broni z 27.11, 2 arkusze Higgsfield (6 kredytów); `assets/processed/ZestawyIkony/`, rejestr `swiat/postacie/ikony_zestawow.json`; nic nie wgrane do Roblox
+- [x] 2026-11-28: Krainy Las, Bagno, Dżungla w stylu low poly z konturem (D-171) — tekstury Lp/LpB (MaterialVariant) i ciemne listwy konturu na istniejącej geometrii, ok. +14,5% części na krainę, potwory i jajka bez zmian (`swiat/biomy/styl_lowpoly.*`, przycinarka); miniatury Lasu, Bagna i Dżungli na mapie Teleportu szczegółowe, z konturem (`swiat/teleport_chmury/miniatury.py`); E kuźni przesunięte w głąb, zasięg 6 → 5 (kłódka bramy wygrywa na podejściu); dymek OPEN! cały w kadrze; testy i próby Play zielone, Studio zapis 616
+- [x] 2026-11-28: Brama Leśna z kłódką i kluczem (D-170) — klucz ok. 5 s po wyborze rasy, łańcuchy z kłódką, przytrzymanie E, najazd kamery, dymek OPEN!, klucz w kłódce, łańcuchy i kłódka spadają, wrota otwierają się do środka; brama otwarta na stałe (profil, `pakiety.brama_lesna`); model bramy w stylu low poly; pakiet `swiat/brama_klodka`, próba w Play 12/12, testy 21/21; Studio zapis 609
+- [x] 2026-11-28: Awatary 15 potworów (Las, Bagno, Dżungla) na kaflu przeciwnika w walce — popiersia w stylu portretów ras z Higgsfield (3 arkusze, 9 kredytów; wzór wyglądu: rendery z Blendera), wgrane po „tak” Karola (Approved), rejestr `assets/processed/PortretyPotworow/obrazy.json`, moduł `swiat/test_walki2/zrodla/PortretyPotworow.luau`; rendery z Blendera zostają jako zapas
+- [x] 2026-11-28: Miasteczko w stylu low poly (D-168) — ten sam układ, wnętrza i NPC; plac +51%, Training Center +50% (NPC od Pancerza w sali), budynki z murem pruskim, grubymi dachami, lukarnami i kominami, portal, wrota lochów i brama twierdzy „w budowie”, studnia, stragany, mury i drzewa w nowym stylu, tabliczki NPC kremowe, napisy po angielsku; obrysy sali wyboru gasną poza salą (Highlightów 38 → 26); 5538 części; Studio zapis 602
+- [x] 2026-11-28: Ekran walki i zwycięstwa w naszej kresce (D-169) — portret rasy w ramce, natywne paski, VS z turą, tempo, dźwięk, SKIP, dymki zdarzeń w kolorach, VICTORY z kaflami nagród (nowa ikona EXP), wszystko po angielsku; Play i testy 20/20; Studio zapis 600
+- [x] 2026-11-28: Tekstury low poly (31: miasto, las, Bagno, Dżungla) i ikony nagród (EXP, żeton, odłamek) z Higgsfield (13 kredytów), wgrane po „tak” Karola — rejestry `assets/processed/LowPolyTextures/obrazy.json`, `assets/processed/WalkaUI/ikony_nagrod.json`; narzędzie `tools/wgraj_obrazy.py`
 - [x] 2026-11-27: Bronie puli w oknach Pawła — ikony na ladzie sklepu, statystyki w podpowiedzi i Index, kot rasy trzyma założoną broń (łatki do wersji Pawła w Studio, Karol: „Wszystkie trzy + info Pawłowi”; Paweł powiadomiony na Telegramie); próba w Play 8/8; Studio zapis 567
 - [x] 2026-11-27: UI broni — 10 broni Maga i Zwiadowcy to przedmioty gry: zakup u zbrojmistrza tylko dla swojej klasy, ikona w slocie broni okna ekwipunku, obrażenia w walce (Kostur Ucznia 48 → 51), model na bohaterze walki; próba w Play 13/13 + 7/7, testy kowala, sklepu i przymierzalni OK; Studio zapis 564
 - [x] 2026-11-27: Rasa zapisywana jak klasa (Karol: „Tak, zapisuj rasę”) — przy ponownym wejściu kot rasy od razu, bez ekranu wyboru; stary zapis bez rasy działa jak dotąd; testy 61 + 15 OK, Play na magazynie próby

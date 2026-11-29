@@ -10,7 +10,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "5bfa04f891fa",
+	skrot = "48a1541e86a8",
 	kontener = "CutscenkaBiomu",
 	blokada = "BlokadaWalki",
 	serwer = {
@@ -37,7 +37,7 @@ return {
 			pelnaOd = 0.4,
 			pelnaDo = 1.5,
 			doKiedy = 1.9,
-			nadtytul = "NOWA KRAINA",
+			nadtytul = "NEW BIOME",
 		},
 		podpisy = {
 			wlaczone = true,
@@ -48,13 +48,13 @@ return {
 			wlaczone = true,
 			domyslnie = false,
 			od = 1,
-			napis = "POMIŃ",
+			napis = "SKIP",
 			klawisze = {
 				"Space",
 				"Return",
 				"ButtonB",
 			},
-			podpowiedz = "Spacja",
+			podpowiedz = "Space",
 			atrybut = "Pomijanie",
 		},
 		straznik = {
@@ -140,42 +140,42 @@ return {
 	biomy = {
 		{
 			id = "las",
-			nazwa = "Las",
+			nazwa = "Forest",
 			kontenerGry = "LasPasGra",
 			mapa = "LasPas",
 			atrybut = "WidzialPrzelotLasu",
 			prostokat = {
-				x1 = 1056,
+				x1 = 1061.5,
 				x2 = 1514,
 				z1 = -760,
 				z2 = -640,
 			},
 			yMin = -30,
-			napis = "LAS",
+			napis = "FOREST",
 			straznik = {
-				nazwa = "Strażnik Gaju",
 				klip = "ryk",
 				gatunek = "straznik_lasu",
 				poz = { 1474, 0, -700 },
 				wys = 14.5,
-				napis = "STRAŻNIK GAJU",
+				nazwa = "Grove Guardian",
+				napis = "GROVE GUARDIAN",
 			},
 			przystanki = {
 				{
 					t = 1.74,
-					nazwa = "Zagroda Slime'ów",
+					nazwa = "Slime Pen",
 				},
 				{
 					t = 3.19,
-					nazwa = "Lasek Muchomorowy",
+					nazwa = "Mushroom Grove",
 				},
 				{
 					t = 4.6,
-					nazwa = "Wilcze Zarośla",
+					nazwa = "Wolf Thicket",
 				},
 				{
 					t = 6.21,
-					nazwa = "Leże Trolla",
+					nazwa = "Troll's Lair",
 				},
 			},
 			strumien = {
@@ -245,7 +245,7 @@ return {
 		},
 		{
 			id = "bagno",
-			nazwa = "Bagno",
+			nazwa = "Swamp",
 			kontenerGry = "BagnoPasGra",
 			mapa = "BagnoPas",
 			atrybut = "WidzialPrzelotBagna",
@@ -257,31 +257,31 @@ return {
 				z2 = -640,
 			},
 			yMin = -30,
-			napis = "BAGNO",
+			napis = "SWAMP",
 			straznik = {
-				nazwa = "Strażnik Topieli",
 				klip = "ryk",
 				gatunek = "straznik_topieli",
 				poz = { 1889.37, 0.3, -700 },
 				wys = 16,
-				napis = "STRAŻNIK TOPIELI",
+				nazwa = "Mire Guardian",
+				napis = "MIRE GUARDIAN",
 			},
 			przystanki = {
 				{
 					t = 1.7,
-					nazwa = "Rechotne Oczka",
+					nazwa = "Croaking Ponds",
 				},
 				{
 					t = 3.18,
-					nazwa = "Bulgotne Trzęsawisko",
+					nazwa = "Bubbling Bog",
 				},
 				{
 					t = 4.6,
-					nazwa = "Kłapiące Kępy",
+					nazwa = "Snapping Tussocks",
 				},
 				{
 					t = 6.23,
-					nazwa = "Leże Ropuchy",
+					nazwa = "Toad's Lair",
 				},
 			},
 			strumien = {
@@ -351,7 +351,7 @@ return {
 		},
 		{
 			id = "dzungla",
-			nazwa = "Dżungla",
+			nazwa = "Jungle",
 			kontenerGry = "DzunglaPasGra",
 			mapa = "DzunglaPas",
 			atrybut = "WidzialPrzelotDzungli",
@@ -363,31 +363,31 @@ return {
 				z2 = -640,
 			},
 			yMin = -30,
-			napis = "DŻUNGLA",
+			napis = "JUNGLE",
 			straznik = {
-				nazwa = "Wąż Stu Lian",
 				klip = "ryk",
 				gatunek = "waz_stu_lian",
 				poz = { 2309.37, 0.3, -700 },
 				wys = 17.3,
-				napis = "WĄŻ STU LIAN",
+				nazwa = "Vine Serpent",
+				napis = "VINE SERPENT",
 			},
 			przystanki = {
 				{
 					t = 1.74,
-					nazwa = "Polana Zwijogonów",
+					nazwa = "Curltail Clearing",
 				},
 				{
 					t = 3.21,
-					nazwa = "Kwietnik Gębokwiatów",
+					nazwa = "Chomp Flower Bed",
 				},
 				{
 					t = 4.63,
-					nazwa = "Gaj Kokosów",
+					nazwa = "Coconut Grove",
 				},
 				{
 					t = 6.25,
-					nazwa = "Ruiny Pancernika",
+					nazwa = "Armadillo Ruins",
 				},
 			},
 			strumien = {

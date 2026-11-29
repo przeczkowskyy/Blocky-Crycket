@@ -1,0 +1,60 @@
+{
+  "obrazy": {
+    "WalkaIkonaXP": {
+      "plik": "assets/processed/WalkaUI/WalkaIkonaXP.png",
+      "sha256": "3b7647b93c73638ddec1eccff49b52b7e5e1ce6d24fd1b3c6a3a7016e5ea4393",
+      "operacja": "aab65848-7337-4b14-b4d5-c67fa695fdd2",
+      "operacja_sha256": "3b7647b93c73638ddec1eccff49b52b7e5e1ce6d24fd1b3c6a3a7016e5ea4393",
+      "wgrano": "2026-11-28 17:42",
+      "decal": "109481011077902",
+      "moderacja_decal": "Approved",
+      "obraz": "134772605886848",
+      "wgrany_sha256": "3b7647b93c73638ddec1eccff49b52b7e5e1ce6d24fd1b3c6a3a7016e5ea4393",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "WalkaIkonaZeton": {
+      "plik": "assets/processed/WalkaUI/WalkaIkonaZeton.png",
+      "sha256": "81a638f58bca27d7315b4df066eee3e06d85a56d2381c8ff9c891aa51c10f6dc",
+      "operacja": "9c96bf36-b828-4815-b1a1-b93e21164c17",
+      "operacja_sha256": "81a638f58bca27d7315b4df066eee3e06d85a56d2381c8ff9c891aa51c10f6dc",
+      "wgrano": "2026-11-28 17:42",
+      "decal": "73531449485212",
+      "moderacja_decal": "Approved",
+      "obraz": "113900691366231",
+      "wgrany_sha256": "81a638f58bca27d7315b4df066eee3e06d85a56d2381c8ff9c891aa51c10f6dc",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "WalkaIkonaOdlamek": {
+      "plik": "assets/processed/WalkaUI/WalkaIkonaOdlamek.png",
+      "sha256": "e5b709d4ba8a81310961f2c58a168f2d478c8358237dbef751264aba832e92c0",
+      "operacja": "0dd3e0de-f7bf-49c9-b189-41303d60a00c",
+      "operacja_sha256": "e5b709d4ba8a81310961f2c58a168f2d478c8358237dbef751264aba832e92c0",
+      "wgrano": "2026-11-28 17:42",
+      "decal": "123290547583480",
+      "moderacja_decal": "Approved",
+      "obraz": "77378536347364",
+      "wgrany_sha256": "e5b709d4ba8a81310961f2c58a168f2d478c8358237dbef751264aba832e92c0",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "WalkaIkonaEXP": {
+      "plik": "assets/processed/WalkaUI/WalkaIkonaEXP.png",
+      "sha256": "ceedd200453bd708966298d375e3f87c60478b45f9f83b7745cd9dc3a093df51",
+      "operacja": "f2de870c-38b8-42b7-a449-6ed84a1eae1e",
+      "operacja_sha256": "ceedd200453bd708966298d375e3f87c60478b45f9f83b7745cd9dc3a093df51",
+      "wgrano": "2026-11-28 18:22",
+      "decal": "78673168627160",
+      "moderacja_decal": "Approved",
+      "obraz": "138150693141293",
+      "wgrany_sha256": "ceedd200453bd708966298d375e3f87c60478b45f9f83b7745cd9dc3a093df51",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    }
+  },
+  "opis_zestawu": "Ikony nagród ekranu zwycięstwa (D-169): XP, żeton krainy, odłamek, EXP — Higgsfield 28.11",
+  "zgoda": "Karol 2026-11-28: „Tak, wgraj” (3 ikony nagród) i „B — prawa, wgraj” (ikona EXP: gwiazda z napisem)",
+  "opis": "Obrazy wgrane do Roblox. Rejestr pisze tools/wgraj_obrazy.py — nie edytować ręcznie.",
+  "poprawka": "2026-11-28: nazwy żetonu i odłamka zamienione przy cięciu arkusza — poprawione (żeton = moneta, odłamek = kryształ)"
+}

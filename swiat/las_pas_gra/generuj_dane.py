@@ -76,6 +76,17 @@ GATUNKI = {
     "Leśny Troll": "lesny_troll",
     "Strażnik Gaju": "straznik_lasu",
 }
+# Nazwy potworów pokazywane graczowi (pytanie 120, 29.11.2026: napisy w grze po angielsku; nazwy jak w ekranie walki,
+# Bonku i Pet Arenie). Klucze GATUNKI zostają polskie, bo to nazwy z planów map (rozmiary, prędkości) — angielska
+# nazwa trafia tylko do pola „nazwa” w danych (etykieta nad potworem). Dotyczy też Bagna i Dżungli (ich GATUNKI).
+NAZWY_ANGIELSKIE = {
+    "Leśny Slime": "Forest Slime", "Muchomornik": "Shroomling", "Cierniowy Wilk": "Thorn Wolf",
+    "Leśny Troll": "Forest Troll", "Strażnik Gaju": "Grove Guardian",
+    "Rechotek": "Croaker", "Bulgotnik": "Bubbler", "Kłodokłap": "Log Snapper",
+    "Ropucha z Chatką": "Hut Toad", "Strażnik Topieli": "Mire Guardian",
+    "Zwijogon": "Curltail", "Gębokwiat": "Chomp Flower", "Kokosowy Siłacz": "Coconut Brute",
+    "Pancernik Ruin": "Ruin Armadillo", "Wąż Stu Lian": "Vine Serpent",
+}
 PRZEDPOLE = 6                  # = Stale.PRZEDPOLE (studs od węzła w stronę domu)
 ODSTEP_W_GRUPIE_ZAPAS = 5      # odstepWGrupie = max(szer, dl) + 5 (jak w starym lesie)
 ZASIEG_ZAPAS = 4               # zasiegGraczy = pół przekątnej pola + 4
@@ -186,7 +197,7 @@ def gatunki(plan, k=None):
         stoi = gid == k["straznik_gatunek"]
         if not stoi and nazwa not in pred:
             raise Blad("brak prędkości potwora „%s” w zasady.predkosc" % nazwa)
-        wynik[gid] = {"nazwa": nazwa, "predkosc": 0 if stoi else pred[nazwa], "promien": k3(wymiar / 2),
+        wynik[gid] = {"nazwa": NAZWY_ANGIELSKIE.get(nazwa, nazwa), "predkosc": 0 if stoi else pred[nazwa], "promien": k3(wymiar / 2),
                       "wymiary": [szer, r["wys"], dl], "odstepWGrupie": 0 if stoi else k3(wymiar + ODSTEP_W_GRUPIE_ZAPAS)}
     return wynik
 
@@ -409,6 +420,8 @@ def dane_pasa(m, skrot_danych, konf=None):
     # prostokąt „gracz jest w biomie” (pierwsze wejście → przelot) i prostokąt ratunku: domyślnie zakres części
     # mapy ± 10 / ± 150 st; biom za bramą poprzedniego (Bagno) zaczyna je od własnej bramy wejściowej
     wu1, wu2 = konf["wejscie_u"] if konf.get("wejscie_u") else (zu1 - 10, zu2 + 10)
+    if konf.get("wejscie_od_u") is not None and not konf.get("wejscie_u"):
+        wu1 = konf["wejscie_od_u"]                     # D-170: las zaczyna się za Bramą Leśną (Bagno, Dżungla: własne wejscie_u)
     ru1, ru2 = konf["ratunek_u"] if konf.get("ratunek_u") else (zu1 - 150, zu2 + 150)
     napis_t, napis_p = konf["napis_bramy"]
     tab_t, tab_p = konf["tabliczka"]
@@ -483,21 +496,21 @@ end
 # ------------------------------------------------------------------------------------- konfiguracja biomu (las-pas)
 # Nazwy w „biom” czytają skrypty Luau pakietu (SerwerPasa, KlientPasa, MglaPasa); drugi biom podaje własne.
 BIOM_LASU = {
-    "id": "las", "nazwa": "Las",
+    "id": "las", "nazwa": "Forest",
     "uchwyt": "PrzeniesDoLasu",                      # Sygnaly/<uchwyt> (BindableFunction dla innych skryptów serwera)
     "pamiecPrzelot": "widzialPrzelotLasu", "pamiecStraznik": "pokonalStraznikaLasu",   # klucze PamiecGracza
     "atrybutPrzelot": "WidzialPrzelotLasu", "atrybutStraznik": "PokonalStraznikaLasu",  # atrybuty gracza (serwer)
     "atrybutPunktu": "PunktPrzybyciaLasu", "atrybutPatrz": "PatrzPrzybyciaLasu",       # atrybuty kontenera
-    "straznik": "Strażnika Gaju",
-    "komunikatBramy": "Brama do Bagna jest zamknięta — pokonaj Strażnika Gaju.",
+    "straznik": "Grove Guardian",
+    "komunikatBramy": "The Swamp gate is locked — defeat the Grove Guardian.",
     "przekieruj": False,                             # 26.11.2026: bramy starego miasteczka (LasTeleport) już nie ma
-    "podpisBramy": "Brama do Bagna otwarta — idź za arenę",
-    "banerBramy": "BRAMA DO BAGNA OTWARTA!",
-    "podpisBanera": "Idź za arenę — dalej Bagno",
-    "podpisBaneraWkrotce": "Idź za arenę — dalej Bagno (wkrótce)",
+    "podpisBramy": "Swamp gate open — go past the arena",
+    "banerBramy": "SWAMP GATE OPEN!",
+    "podpisBanera": "Go past the arena — next: Swamp",
+    "podpisBaneraWkrotce": "Go past the arena — next: Swamp (coming soon)",
     # następny biom: gdy w Workspace stoi jego mapa (Wygenerowane), serwer w Play usuwa ZaBrama (zapasowa ściana i
     # tabliczka „wkrótce”), a baner mówi „dalej Bagno” — brama prowadzi wtedy prosto do Bagna
-    "nastepny": {"mapa": "BagnoPas", "nazwa": "Bagno"},
+    "nastepny": {"mapa": "BagnoPas", "nazwa": "Swamp"},
 }
 
 KONFIG = {
@@ -512,9 +525,13 @@ KONFIG = {
     "punkty_strumienia_u": PUNKTY_STRUMIENIA_U,
     "mgla_cel": MGLA_CEL,
     "wejscie_u": None,
+    # przejście pieszo (D-170, 29.11.2026): prostokąt „gracz jest w lesie” (pierwsze wejście → cutscenka D-077) zaczyna
+    # się za Bramą Leśną miasteczka — wrota x 1058,9, filary 1060,6 — a nie 10 st przed częściami lasu (x 1056 = jeszcze
+    # plac przed zamkniętą bramą: cutscenka Lasu ruszała u gracza, który podszedł do wrót)
+    "wejscie_od_u": -38.5,
     "ratunek_u": None,
-    "napis_bramy": ("ZAMKNIĘTE", "Pokonaj Strażnika Gaju"),
-    "tabliczka": ("BAGNO — WKRÓTCE", "tu zaczyna się następny biom"),
+    "napis_bramy": ("LOCKED", "Defeat the Grove Guardian"),
+    "tabliczka": ("SWAMP — COMING SOON", "the next biome starts here"),
     "biom": BIOM_LASU,
     "cel_potworow": CEL_POTWOROW, "cel_pasa": CEL_PASA,
     "naglowek_potworow": NAGLOWEK_POTWOROW, "naglowek_pasa": NAGLOWEK_PASA,

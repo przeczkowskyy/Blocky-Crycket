@@ -10,8 +10,9 @@ Części (--tylko):
           atakującym — dla każdej umiejętności ataku (pocisk, krytyk przy Potężnym cięciu, wyskok przy Uderzeniu z góry
           i reszta) oraz dla każdego trafienia w długiej walce. Pomiar: Sygnaly/Sterowanie „kadr” — ułamek części aktora
           w kadrze 16:9 i ułamek niezasłoniętych przez drugiego aktora (promień z kamery).
-  zero    „−0”: trafienie w całości na tarczy (blok Wojownika i zwykły cios) pokazuje „TARCZA −n”, a nie „−0”.
-  efekt   napis i wygląd statusu (v3): „SPOWOLNIENIE!” i lód przy lodowym pocisku; „OGŁUSZENIE!” z pnączami przy
+  zero    „−0”: trafienie w całości na tarczy (blok Wojownika i zwykły cios) pokazuje „SHIELD -n”, a nie „-0”
+          (28.11.2026: napisy walki po angielsku, minus jako „-”).
+  efekt   napis i wygląd statusu (v3): „SLOW!” i lód przy lodowym pocisku; „STUN!” z pnączami przy
           uścisku korzeni i z gwiazdkami przy ogłuszającym uderzeniu (nazwa z dziennika).
   wynik   odmiana liczebników w panelu wyniku („— 3 tury”, „w 1 turze”, „N zdarzeń / zdarzenia”).
   odmowa  odmowa serwera po WALCZ: komunikat dla gracza (dymek z dala od tablicy; przy tablicy panel z polem Status).
@@ -177,9 +178,9 @@ def test_zero(s):
         przewin(s, (st.get("trafienie") or z["t"] + z["trwa"] * 0.5) + 0.04)
         teksty = [n["tekst"] for n in napisy(s)]
         zero = [t for t in teksty if t.replace("−", "-").strip() in ("-0", "−0")]
-        tarcza = [t for t in teksty if t.startswith("TARCZA")]
+        tarcza = [t for t in teksty if t.startswith("SHIELD")]
         wynik("bez −0 przy pełnej tarczy (%s, %s/%s/%d ziarno %d, zd. %d)" % (typ, klasa, wrog, poziom, ziarno, idx + 1),
-              not zero and tarcza == ["TARCZA −%d" % z["pochloniete"]], "napisy: %s" % teksty)
+              not zero and tarcza == ["SHIELD -%d" % z["pochloniete"]], "napisy: %s" % teksty)
 
 
 def test_efekt(s):
@@ -216,7 +217,7 @@ def test_efekt(s):
             'local k = workspace.TestWalki2:FindFirstChild("ScenaLokalna") local n = {} '
             'if k then for _, d in k:GetDescendants() do if d:IsA("BasePart") then n[d.Name] = (n[d.Name] or 0) + 1 end end end '
             'return game:GetService("HttpService"):JSONEncode(n)'))
-        napis, inny = ("SPOWOLNIENIE!", "OGŁUSZENIE!") if efekt_um[uid] == "spowolnienie" else ("OGŁUSZENIE!", "SPOWOLNIENIE!")
+        napis, inny = ("SLOW!", "STUN!") if efekt_um[uid] == "spowolnienie" else ("STUN!", "SLOW!")
         ok = napis in teksty and inny not in teksty and czesci.get(oczek[uid], 0) > 0
         wynik("%s od %s (%s/%s/%d ziarno %d, zd. %d)" % (efekt_um[uid], uid, klasa, wrog, poziom, ziarno, i + 1), ok,
               "napisy %s; ozdoba %s: %d szt." % (teksty, oczek[uid], czesci.get(oczek[uid], 0)))
@@ -237,13 +238,14 @@ def test_wynik(s, Z):
             'stopka = w and w:FindFirstChild("Stopka", true).Text })'))
         n, zd = w["tury"], len(w["dziennik"])
 
-        def odm(x, a, b, c):
-            return "%d %s" % (x, a if x == 1 else (b if 2 <= x % 10 <= 4 and not 12 <= x % 100 <= 14 else c))
+        # 28.11.2026: panel wyniku po angielsku („defeated in 3 turns”, „was stronger — 1 turn”, „21 events”)
+        def tury(x):
+            return "1 turn" if x == 1 else "%d turns" % x
         if w["wynik"] == "wygrana":
-            pod = "pokonany w 1 turze" if n == 1 else "pokonany w %d turach" % n
+            pod = "defeated in " + tury(n)
         else:
-            pod = "był silniejszy — " + odm(n, "tura", "tury", "tur")
-        ok = pod in (t["podtytul"] or "") and odm(n, "tura", "tury", "tur") in t["stopka"] and odm(zd, "zdarzenie", "zdarzenia", "zdarzeń") in t["stopka"]
+            pod = "was stronger — " + tury(n)
+        ok = pod in (t["podtytul"] or "") and tury(n) in t["stopka"] and ("%d events" % zd) in t["stopka"]
         wynik("odmiana w panelu wyniku (tury: %d, zdarzenia: %d, %s)" % (n, zd, w["wynik"]), ok, "%s | %s" % (t["podtytul"], t["stopka"]))
 
 
@@ -264,7 +266,7 @@ def test_odmowa(s):
         'komunikat = workspace.TestWalki2:GetAttribute("OstatniKomunikat"), stan = workspace.TestWalki2:GetAttribute("OstatniStan"), '
         'odmowa = workspace.TestWalki2:GetAttribute("OstatniaOdmowa") })'))
     wynik("odmowa za_daleko → dymek z powodem", g["stan"] == "odmowa" and g["odmowa"] == "za_daleko" and g["dymek"]
-          and "daleko" in g["dymek"].lower(), str(g))
+          and "too far" in g["dymek"].lower(), str(g))
     # 2) przy tablicy: zły wybór (spoza listy) → panel wyboru z komunikatem w polu Status
     s.przy_tablicy()
     time.sleep(1.2)
@@ -323,7 +325,7 @@ def test_paski(s, Z):
                 silnik = {k: max(1, v) for k, v in m["efekty"][strona].items()}
                 if ekran != silnik:
                     zle.append("zd. %d %s: efekty na ekranie %s, w silniku %s" % (i + 1, strona, ekran, silnik))
-            if e["tura"] != "TURA %d" % m["tura"]:
+            if e["tura"] != "TURN %d" % m["tura"]:
                 zle.append("zd. %d: %r, silnik tura %d" % (i + 1, e["tura"], m["tura"]))
         wynik("paski, tura i efekty = silnik (%s/%s/%d ziarno %d, %d zdarzeń)" % (klasa, wrog, poziom, ziarno, n), not zle, "; ".join(zle[:5]))
 

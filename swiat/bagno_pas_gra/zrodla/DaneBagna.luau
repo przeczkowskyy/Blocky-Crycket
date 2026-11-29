@@ -11,7 +11,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "e69e1fa74ed6",
+	skrot = "7fb345c4ccf8",
 	mapa = {
 		nazwa = "BagnoPas",
 		zrodlo = "znaczniki",
@@ -33,12 +33,12 @@ return {
 	},
 	brama = { x = 1934, z1 = -760, z2 = -640, tolerancja = 1.5, glebokosc = 200, otwarcie = { -708, -692 } },
 	zapora = { srodek = { 1934, 20, -700 }, rozmiar = { 1, 40, 72 } },
-	napisBramy = { punkt = { 1932.4, 6.5, -700 }, tekst = "ZAMKNIĘTE", podpis = "Pokonaj Strażnika Topieli" },
+	napisBramy = { punkt = { 1932.4, 6.5, -700 }, tekst = "LOCKED", podpis = "Defeat the Mire Guardian" },
 	zabezpieczenie = {
 		podloga = { srodek = { 1969, -0.55, -700 }, rozmiar = { 70, 1, 72 } },
 		sciana = { srodek = { 2004, 20, -700 }, rozmiar = { 2, 40, 72 } },
 	},
-	tabliczka = { punkt = { 1952, 0, -700 }, tekst = "DŻUNGLA — WKRÓTCE", podpis = "tu zaczyna się następny biom" },
+	tabliczka = { punkt = { 1952, 0, -700 }, tekst = "JUNGLE — COMING SOON", podpis = "the next biome starts here" },
 	ratunek = { x1 = 1514, x2 = 2113.92, z1 = -900, z2 = -500, yMin = -30 },
 	mgla = {
 		x1 = 1514,
@@ -80,7 +80,7 @@ return {
 	straznik = { poz = { 1889.37, 0.3, -700 }, gatunek = "straznik_topieli" },
 	biom = {
 		id = "bagno",
-		nazwa = "Bagno",
+		nazwa = "Swamp",
 		uchwyt = "PrzeniesDoBagna",
 		pamiecPrzelot = "widzialPrzelotBagna",
 		pamiecStraznik = "pokonalStraznikaBagna",
@@ -88,20 +88,20 @@ return {
 		atrybutStraznik = "PokonalStraznikaBagna",
 		atrybutPunktu = "PunktPrzybyciaBagna",
 		atrybutPatrz = "PatrzPrzybyciaBagna",
-		straznik = "Strażnika Topieli",
-		komunikatBramy = "Brama do Dżungli jest zamknięta — pokonaj Strażnika Topieli.",
+		straznik = "Mire Guardian",
+		komunikatBramy = "The Jungle gate is locked — defeat the Mire Guardian.",
 		przekieruj = false,
-		podpisBramy = "Brama do Dżungli otwarta — idź za Topiel",
-		banerBramy = "BRAMA DO DŻUNGLI OTWARTA!",
-		podpisBanera = "Idź za Topiel — dalej Dżungla",
-		podpisBaneraWkrotce = "Za Topielą — Dżungla (wkrótce)",
-		nastepny = { mapa = "DzunglaPas", nazwa = "Dżungla" },
+		podpisBramy = "Jungle gate open — go past the Mire",
+		banerBramy = "JUNGLE GATE OPEN!",
+		podpisBanera = "Go past the Mire — next: Jungle",
+		podpisBaneraWkrotce = "Beyond the Mire — Jungle (coming soon)",
+		nastepny = { mapa = "DzunglaPas", nazwa = "Jungle" },
 		wymaganie = {
 			atrybut = "PokonalStraznikaLasu",
 			odX = 1714,
 			punkt = { 1504, 3.2, -700 },
 			patrz = { 1514, 3.2, -700 },
-			komunikat = "Bagno jest za bramą lasu — najpierw pokonaj Strażnika Gaju.",
+			komunikat = "The Swamp lies behind the Forest gate — defeat the Grove Guardian first.",
 		},
 	},
 }

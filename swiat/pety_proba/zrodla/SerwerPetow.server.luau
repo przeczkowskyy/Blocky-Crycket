@@ -507,7 +507,7 @@ local function tekstSprzedanych(sztuk: number, suma: number): (string, string)
 	local en = SP.formy_peta.en[if sztuk == 1 then 1 else 2]
 	return string.format(SP.teksty.ok.en, string.format("%d %s", sztuk, en), string.format("%d %s", suma, SP.jednostka_en)),
 		string.format(SP.teksty.ok.pl, string.format("%d %s", sztuk, L.forma(SP.formy_peta.pl, sztuk)),
-			L.ileRybek(D, suma, "b"))
+			string.format("%d %s", suma, L.forma(SP.formy_rybek_pl, suma)))
 end
 
 local function sprzedaj(gracz: any, lista: any, bezLimitu: boolean?)
@@ -635,7 +635,8 @@ end
 local promptZagrody = podpowiedz({ "Zagroda", "E wybor", "Podpowiedz" })
 local function zapasoweE()
 	if promptZagrody then
-		promptZagrody.Enabled = workspace:FindFirstChild(D.zagroda.kontener_bazaru) == nil
+		-- zapasowe E otwiera okno „YOUR PETS”, więc przy schowanym oknie (zagroda.pokaz_okno = false) zostaje wyłączone
+		promptZagrody.Enabled = D.zagroda.pokaz_okno ~= false and workspace:FindFirstChild(D.zagroda.kontener_bazaru) == nil
 		kontener:SetAttribute("ZapasoweEZagrody", promptZagrody.Enabled)
 	end
 end

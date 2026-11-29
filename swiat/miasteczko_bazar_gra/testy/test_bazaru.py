@@ -384,7 +384,7 @@ class TestLogiki(unittest.TestCase):
         self.assertEqual((w["akcja"], w["powod"], w["tekst"]), ("dymek", "brak_chmur", M["portal_krain"]["dymek"]))
         w = LB.decyzja(D, "brama_lesna", LB.nowy_stan(), 10.0, swiat(las=False))
         self.assertEqual((w["akcja"], w["powod"]), ("dymek", "brak_lasu"))
-        self.assertIn("Las", w["tekst"])
+        self.assertIn("Forest", w["tekst"])  # 28.11.2026: napisy po angielsku (pytanie 120)
 
     def test_3e_odmowy_uchwytu_lasu_maja_tekst(self):
         serwer_pasa = bez_komentarzy(czytaj(REPO, "swiat", "las_pas_gra", "zrodla", "SerwerPasa.server.luau"))
@@ -397,9 +397,9 @@ class TestLogiki(unittest.TestCase):
         for p in powody | {"trwa", "brak_lasu", "blad"}:
             self.assertTrue(LB.tekst_odmowy(D, p, 1.2))
         self.assertEqual(LB.tekst_odmowy(D, "cos_nowego"), D["teksty"]["blad"])
-        self.assertEqual(LB.tekst_odmowy(D, "za_szybko", 2.2), "Chwila… jeszcze 3 s")
-        self.assertEqual(LB.tekst_odmowy(D, "za_szybko", 0.01), "Chwila… jeszcze 1 s")
-        self.assertEqual(LB.tekst_odmowy(D, "za_szybko", 0), "Chwila… jeszcze 1 s")
+        self.assertEqual(LB.tekst_odmowy(D, "za_szybko", 2.2), "Wait… 3 s more")
+        self.assertEqual(LB.tekst_odmowy(D, "za_szybko", 0.01), "Wait… 1 s more")
+        self.assertEqual(LB.tekst_odmowy(D, "za_szybko", 0), "Wait… 1 s more")
 
     def test_3f_blokada_czasu_symulacja(self):
         """400 losowych przebiegów: E co chwila w Bramie Leśnej (i w sklepie obok); przejście trwa losowo i czasem się nie udaje.
@@ -448,8 +448,8 @@ class TestLogiki(unittest.TestCase):
                       -(g.get("moc") or 0), g["nazwa"]) for g in gracze]
             pelny = LB.ranking(gracze, 99)
             self.assertEqual([x["nazwa"] for x in pelny], [gracze[i]["nazwa"] for i in sorted(range(len(gracze)), key=lambda i: klucz[i])])
-        self.assertEqual(LB.wiersz({"miejsce": 1, "nazwa": "Ala", "poziom": 3, "moc": 130}), "1. Ala — poz. 3 · moc 130")
-        self.assertEqual(LB.wiersz({"miejsce": 2, "nazwa": "Duch"}), "2. Duch — poz. — · moc —")
+        self.assertEqual(LB.wiersz({"miejsce": 1, "nazwa": "Ala", "poziom": 3, "moc": 130}), "1. Ala — Lv 3 · Power 130")
+        self.assertEqual(LB.wiersz({"miejsce": 2, "nazwa": "Duch"}), "2. Duch — Lv — · Power —")
         self.assertEqual(LB.liczba(131.5), "131.5")
         # tablica czyta prawdziwe atrybuty gracza z src/ (PlayerStatsDefaults — placeholder do czasu DataStore)
         domyslne = czytaj(REPO, "src", "server", "PlayerStatsDefaults.server.luau")

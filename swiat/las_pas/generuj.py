@@ -185,7 +185,8 @@ def znaczniki(s, K, plik, statystyka):
                         "za_brama": "ZapowiedzBagna (u 934–966) z niewidzialną ścianą na u 965 — do usunięcia, gdy powstanie Bagno"},
         "punkty_e": punkty_e,
         "punkty_orientacyjne": [dict(z_, punkt_swiat=sw(z_["u"], 0.0, z_["v"])) for z_ in P["punkty_orientacyjne"]],
-        "niewidzialne_sciany": "Kulisy/Niewidzialne (|v| = 38 od u −4 do 964, u −5 w poprzek), ZapowiedzBagna (u 965)",
+        "niewidzialne_sciany": "Kulisy/Niewidzialne (|v| = 38 od u −4 do 964, u −5 w poprzek z przerwą |v| < 6,5 na "
+                               "przejście z miasteczka i ściany korytarza u −34…−4), ZapowiedzBagna (u 965)",
         "grupy_stale_wczytane": {"ModelStreamingMode": "Persistent", "grupy": stale,
                                  "dlaczego": "punkty orientacyjne widać z daleka; wrota bramy musi znaleźć skrypt gracza"},
         "grupy_niski_detal": {"LevelOfDetail": "StreamingMesh", "grupy": niski,
@@ -239,6 +240,9 @@ def generuj(ziarno=7, plik_planu=PLIK_PLANU):
         stat["brzegi_sciezki"] = detale_pasa.brzegi_sciezki(s, K, Z)
         stat["runo"] = detale_pasa.runo(s, K, Z)
         stat["kwiaty"] = detale_pasa.kwiaty(s, K, Z)
+        # przejście pieszo z miasteczka (D-170): dróżka przez korytarz w ścianie zamykającej — na końcu, bez losowania,
+        # żeby nie przesunąć niczego w reszcie mapy
+        stat["sciezka_przejscia"] = kulisy.sciezka_przejscia(s, K)
     return s, K, Z, stat
 
 

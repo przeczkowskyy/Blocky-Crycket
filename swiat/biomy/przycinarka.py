@@ -23,6 +23,9 @@ Jak (ta sama mapa, tylko krótsza i węższa — bez nowych rzeczy):
      poziomami wszystkich trzech; max potworów ≤ obwód pętli / odstęp (wataha jak w generatorze gry). Przelot kamery:
      odcinki lotu skrócone jednym współczynnikiem, najkrótszy lot z kamerą ≤ VMAX_PRZELOTU; postój i ryk bez zmian.
 Wynik deterministyczny; plik planu krótkiego ma pole „wymiary” (skąd, jakie liczby, współczynniki).
+  6. Styl „kreskówka low poly” (D-171, 28.11.2026): na gotowej krótkiej mapie swiat/biomy/styl_lowpoly.py nakłada tekstury Lp
+     (blok „tekstury” w czesci.json → MaterialVariant w MaterialService), tusz 2E2022 i listwy konturu na dużych sylwetkach
+     (reguły: swiat/biomy/styl_lowpoly.json; listwa nie może złamać zasad pasa). Znaczniki i plan bez zmian.
 """
 import argparse
 import copy
@@ -660,7 +663,8 @@ def tekst(d, zwarty=False):
     return json.dumps(d, ensure_ascii=False, indent=1) + "\n"
 
 
-def wszystko(W=None):
+def wszystko(W=None, styl=True):
+    """styl=False: czyste krótkie mapy bez stylu low poly (D-171) — dla styl_lowpoly.py raport."""
     W = W or _json(PLIK_WYMIAROW)
     P = Przeksztalcenie(W)
     pliki, raport = {}, []
@@ -676,11 +680,21 @@ def wszystko(W=None):
                   % (licz["odsuniete"], licz["usuniete_rzeczy"], licz["usuniete_bryly"]))
         pl["wymiary"]["uwagi"] = uw
         z = znaczniki_krotkie(zn, P, b, W, pl, cz)
+        rap_stylu = None
+        if styl:                                         # D-171: tekstury i kontur low poly na gotowej krótkiej mapie
+            from swiat.biomy import styl_lowpoly as SL
+            ZA_s, Z_s, plac_s = zasady_planu(pl)
+            stary_plac, ZA_s.PLAC_R = ZA_s.PLAC_R, plac_s
+            try:                                         # listwa konturu nie może złamać zasad pasa (plac, otwarcia, pętle, kamera)
+                rap_stylu = SL.zastosuj(cz, b["id"], dozwolone=lambda w, g: not Z_s.naruszenia(
+                    w, g, tylko=("plac", "otwarcie", "petla", "kamera")))
+            finally:
+                ZA_s.PLAC_R = stary_plac
         wyj = b["wyj"]
         pliki[os.path.join(REPO, wyj, "czesci.json")] = tekst(cz, zwarty=True)
         pliki[os.path.join(REPO, wyj, "znaczniki.json")] = tekst(z)
         pliki[os.path.join(REPO, wyj, b["plik_planu"])] = tekst(pl)
-        raport.append({"biom": b["id"], "czesci": licz, "f": o.f, "kotwica": o.T(o.kotwica), "brama": o.T(o.brama),
+        raport.append({"biom": b["id"], "styl": rap_stylu, "czesci": licz, "f": o.f, "kotwica": o.T(o.kotwica), "brama": o.T(o.brama),
                        "pas": (o.T(o.seg[0][0]), o.T(o.seg[-1][1])), "uwagi": uw,
                        "przed": (b["kotwica_u"], b["brama_u"]), "strefy": [(s["id"], s["poziomy"], s["naraz"], s["max"])
                                                                           for s in pl["strefy"]]})
@@ -702,6 +716,10 @@ def drukuj(P, raport, W):
                                            for s in r["strefy"]))
         for u in r["uwagi"]:
             print("       " + u)
+        if r.get("styl"):
+            st = r["styl"]
+            print("       styl low poly (D-171): części %d → %d (+%d), kontur %d listew, tekstury %d części w %d materiałach"
+                  % (st["przed"], st["po"], st["po"] - st["przed"], st["kontur"]["listew"], st["tekstury"], st["materialow"]))
     b_ost, o_ost = P.kolejnosc[-1]
     print("dalsze biomy przesunięte o %.0f st (brama ostatniego biomu, %s: X %.0f)" % (
         P.przesuniecie_dalej, b_ost["id"], X0 + o_ost.T(o_ost.brama)))

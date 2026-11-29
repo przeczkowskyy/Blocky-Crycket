@@ -20,7 +20,8 @@ mapę bazaru tylko czyta promieniem w dół, żeby postawić tablicę zagrody na
                                     "lista", "wybierz", "odstaw", "czekaj" do serwera)
   Zdalne/SprzedajPety               RemoteFunction (26.11.2026): klient (okno Pets) → serwer, lista petów do sprzedania
   Sygnaly/SterowanieSerwera, Sygnaly/SterowanieKlienta   BindableFunction — haczyki (zakup ze scenki jajka, testy)
-  Zagroda/Tablica (+ słupki, daszek), Zagroda/E wybor (zapasowe E — gdy nie ma MiasteczkoBazarGra)
+  Zagroda/Tablica (+ słupki, daszek; od 29.11.2026 tylko gdy zagroda.pokaz_tablice ≠ false — domyślnie schowana),
+                                    Zagroda/E wybor (zapasowe E — gdy nie ma MiasteczkoBazarGra i okno nie jest schowane)
 Atrybuty kontenera: Wygenerowane, Zrodlo, Zbudowano, Skrot.
 
 Zasady (wspólne miejsce Team Create): okno wybiera swiat/test_walki_roblox/cel_studio.py (jedno okno albo --studio,
@@ -222,12 +223,15 @@ local kier = Vector3.new(G.zagroda_kier[1], 0, G.zagroda_kier[3])
 local yg, zrodloG = grunt(tp[1], tp[3], tp[2])
 local sz, wy = Z.tablica_rozmiar[1], Z.tablica_rozmiar[2]
 local baza = CFrame.lookAt(Vector3.new(tp[1], yg, tp[3]), Vector3.new(tp[1], yg, tp[3]) + kier)
-czesc("Tablica", Vector3.new(sz, wy, 0.3), baza * CFrame.new(0, 1.2 + wy / 2, 0), "6B4A2E", "WoodPlanks", zg, true)
-for _, zn in { -1, 1 } do
-	czesc("Tablica slupek", Vector3.new(0.4, 1.4 + wy, 0.4), baza * CFrame.new(zn * (sz / 2 + 0.1), (1.4 + wy) / 2, 0.05),
-		"4A3220", "Wood", zg, true)
+-- 29.11.2026: tablica zagrody w świecie (napis „YOUR PETS”, słupki, daszek) tylko gdy zagroda.pokaz_tablice ~= false
+if Z.pokaz_tablice ~= false then
+	czesc("Tablica", Vector3.new(sz, wy, 0.3), baza * CFrame.new(0, 1.2 + wy / 2, 0), "6B4A2E", "WoodPlanks", zg, true)
+	for _, zn in { -1, 1 } do
+		czesc("Tablica slupek", Vector3.new(0.4, 1.4 + wy, 0.4), baza * CFrame.new(zn * (sz / 2 + 0.1), (1.4 + wy) / 2, 0.05),
+			"4A3220", "Wood", zg, true)
+	end
+	czesc("Tablica daszek", Vector3.new(sz + 0.8, 0.3, 0.9), baza * CFrame.new(0, 1.35 + wy + 0.2, 0.05), "4A3220", "Wood", zg, true)
 end
-czesc("Tablica daszek", Vector3.new(sz + 0.8, 0.3, 0.9), baza * CFrame.new(0, 1.35 + wy + 0.2, 0.05), "4A3220", "Wood", zg, true)
 local pe = (baza * CFrame.new(0, 2.4, -2.4)).Position
 punktE(zg, "E wybor", pe, Z.napis_e, Z.napis_tablicy .. " (" .. Z.napis_proby .. ")", 8, 0)
 table.insert(raporty, string.format("tablica zagrody: grunt %.2f (%s)", yg, zrodloG))

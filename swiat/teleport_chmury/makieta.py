@@ -33,102 +33,8 @@ P = PALETA
 TUSZ = P["tusz"]
 
 
-# ------------------------------------------------------------------ macierze 3 × 3 (wiersze)
-def _rx(a):
-    c, s = math.cos(a), math.sin(a)
-    return [[1, 0, 0], [0, c, -s], [0, s, c]]
-
-
-def _ry(a):
-    c, s = math.cos(a), math.sin(a)
-    return [[c, 0, s], [0, 1, 0], [-s, 0, c]]
-
-
-def _rz(a):
-    c, s = math.cos(a), math.sin(a)
-    return [[c, -s, 0], [s, c, 0], [0, 0, 1]]
-
-
-def mm(a, b):
-    return [[sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
-
-
-def mv(a, v):
-    return [sum(a[i][k] * v[k] for k in range(3)) for i in range(3)]
-
-
-def orient(rx=0.0, ry=0.0, rz=0.0):
-    """Jak Orientation w Roblox (CFrame.fromOrientation): obrót Y, potem X, potem Z (stopnie)."""
-    return mm(mm(_ry(math.radians(ry)), _rx(math.radians(rx))), _rz(math.radians(rz)))
-
-
-def kolumny(x, y, z):
-    """Macierz z osi (prawo, góra, tył) — kolumny, jak CFrame.fromMatrix."""
-    return [[x[0], y[0], z[0]], [x[1], y[1], z[1]], [x[2], y[2], z[2]]]
-
-
-JEDN = orient()
-
-
-class Rama:
-    """Położenie i obrót (dla podzespołów: kłódka, tabliczka, strzałka)."""
-
-    def __init__(self, poz=(0, 0, 0), R=None):
-        self.poz = list(poz)
-        self.R = R or JEDN
-
-    def razy(self, poz=(0, 0, 0), R=None):
-        R = R or JEDN
-        p = mv(self.R, list(poz))
-        return Rama([self.poz[i] + p[i] for i in range(3)], mm(self.R, R))
-
-
-def _norm(v):
-    d = math.sqrt(sum(x * x for x in v)) or 1.0
-    return [x / d for x in v]
-
-
-def _krzyz(a, b):
-    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
-
-
-def ku_kamerze(nachylenie_stopnie):
-    """Obrót, po którym przód części (−Z, ściana Front) patrzy na kamerę makiety (z góry pod kątem nachylenia)."""
-    a = math.radians(nachylenie_stopnie)
-    przod = [0.0, math.sin(a), math.cos(a)]          # kierunek do kamery
-    tyl = [-x for x in przod]                        # oś Z części (LookVector = −Z = przod)
-    gora = _norm(_krzyz(tyl, [1.0, 0.0, 0.0]))       # Y = Z × X
-    gora = gora if gora[1] > 0 else [-x for x in gora]
-    prawo = _norm(_krzyz(gora, tyl))
-    return kolumny(prawo, gora, tyl)
-
-
-# ------------------------------------------------------------------ zbiór części
-class Zbior:
-    def __init__(self):
-        self.czesci = []
-
-    def dodaj(self, n, r, rama, c, g, rola="akcent", k="Part", s="Block", m="SmoothPlastic", t=0.0, cien=True, **dod):
-        R = rama.R
-        cf = [round(x, 4) for x in rama.poz] + [round(R[i][j], 6) for i in range(3) for j in range(3)]
-        cz = {"n": n, "k": k, "s": s, "r": [round(x, 3) for x in r], "cf": cf, "c": c.upper(), "m": m,
-              "t": t, "g": g, "rola": rola, "cien": cien}
-        cz.update(dod)
-        self.czesci.append(cz)
-        return cz
-
-    def blok(self, n, r, poz, c, g, obr=(0, 0, 0), baza=None, **kw):
-        baza = baza or Rama()
-        return self.dodaj(n, r, baza.razy(poz, orient(*obr)), c, g, **kw)
-
-    def kula(self, n, d, poz, c, g, baza=None, **kw):
-        return self.blok(n, (d, d, d), poz, c, g, baza=baza, s="Ball", **kw)
-
-    def walec(self, n, wys, sred, poz, c, g, obr=(0, 0, 0), baza=None, **kw):
-        """Walec pionowy (oś Roblox to X — obracamy o 90° wokół Z)."""
-        baza = baza or Rama()
-        R = mm(orient(*obr), orient(0, 0, 90))
-        return self.dodaj(n, (wys, sred, sred), baza.razy(poz, R), c, g, s="Cylinder", **kw)
+from geom import (Rama, Zbior, JEDN, kolumny, ku_kamerze, mm, mv, orient, _krzyz, _norm, _rx, _ry, _rz)  # noqa: E402,F401
+import miniatury  # noqa: E402  (Las, Bagno, Dżungla: miniatury w stylu „kreskówka low poly”, D-171)
 
 
 # ------------------------------------------------------------------ akcenty krain (współrzędne względem środka płytki)
@@ -172,63 +78,6 @@ def akcent_miasteczko(z, g, b):
     drzewo(z, g, b, 11.5, 7.0, 3.0, 4.6, obr=-8)
     z.blok("Chorągiewka", (0.4, 6.0, 0.4), (4.0, 3.0, 8.5), TUSZ, g, baza=b)
     z.blok("Płat", (2.6, 1.6, 0.3), (5.3, 5.2, 8.5), P["dach_twierdza"], g, (0, 0, -12), baza=b)
-
-
-def akcent_las(z, g, b):
-    # Stary Ukłon: wielkie drzewo, które się kłania
-    z.blok("Pień Ukłonu", (2.4, 12.0, 2.4), (-1.0, 6.0, -6.0), P["drewno"], g, (0, 0, 16), baza=b)
-    z.kula("Korona Ukłonu", 10.0, (-4.8, 13.6, -6.0), P["lisc_ciemny"], g, baza=b)
-    z.kula("Korona Ukłonu — blask", 6.0, (-6.2, 16.4, -4.6), P["lisc"], g, baza=b)
-    for x, zz, w, k, o in ((-11, -8, 4.0, 6.0, 4), (9, -8, 5.0, 6.6, -6), (12.5, -2.5, 3.2, 4.6, 0),
-                           (-12.5, 7.5, 3.0, 4.6, 6), (8.5, 8.0, 3.4, 5.2, -4), (2.5, -10, 3.0, 4.2, 0)):
-        drzewo(z, g, b, x, zz, w, k, ton=(P["lisc"], P["lisc_jasny"]), obr=o)
-    # muchomor
-    z.walec("Trzon muchomora", 2.6, 1.6, (-5.5, 1.3, 7.0), P["biel"], g, baza=b)
-    z.walec("Kapelusz muchomora", 1.2, 5.0, (-5.5, 3.0, 7.0), P["czerwien"], g, (0, 0, 8), baza=b)
-    for dx, dz in ((-1.2, 0.8), (1.0, -0.6), (0.2, 1.6)):
-        z.kula("Kropka", 0.8, (-5.5 + dx, 3.6, 7.0 + dz), P["biel"], g, baza=b)
-    z.kula("Krzak", 3.0, (3.0, 1.0, 7.5), P["lisc_ciemny"], g, baza=b)
-    z.kula("Krzak", 2.4, (0.8, 0.8, 8.8), P["lisc"], g, baza=b)
-
-
-def akcent_bagno(z, g, b):
-    for x, zz, d in ((-6.5, -6.0, 9.0), (7.5, 6.5, 7.0), (9.0, -7.0, 6.0), (-10.0, 7.0, 4.5)):
-        z.walec("Woda", 0.3, d, (x, 0.08, zz), "35706A", g, baza=b)
-        z.walec("Woda — toń", 0.32, d * 0.55, (x, 0.1, zz), "24524E", g, baza=b)
-    for x, zz in ((-3.0, -3.5), (-2.0, -8.5), (-10.5, -3.8), (4.0, 7.0), (10.5, 4.0), (5.5, -8.5), (11.5, -4.0)):
-        z.blok("Trzcina", (0.4, 4.2, 0.4), (x, 2.1, zz), P["drewno_jasne"], g, (0, 0, (x * 7) % 14 - 7), baza=b)
-        z.blok("Pałka", (0.8, 1.4, 0.8), (x, 4.3, zz), P["drewno_ciemne"], g, baza=b)
-    martwe = b.razy((-11.0, 0, 5.0))
-    z.blok("Martwe drzewo", (1.5, 9.0, 1.5), (0, 4.5, 0), "4A3F2A", g, (0, 0, -8), baza=martwe)
-    z.blok("Konar", (0.8, 4.5, 0.8), (1.6, 7.0, 0), "4A3F2A", g, (0, 0, -55), baza=martwe)
-    z.blok("Konar", (0.7, 3.5, 0.7), (-0.6, 8.0, 0), "4A3F2A", g, (0, 0, 40), baza=martwe)
-    for x, zz in ((-7.5, -4.5), (-4.5, -7.5), (8.0, 5.5)):
-        z.walec("Liść lilii", 0.25, 2.2, (x, 0.2, zz), "5FA83E", g, baza=b)
-    z.kula("Kępa", 3.4, (1.0, 0.6, -9.0), "5E7A2E", g, baza=b)
-    z.kula("Kępa", 2.6, (12.0, 0.5, 9.0), "5E7A2E", g, baza=b)
-
-
-def akcent_dzungla(z, g, b):
-    for x, zz, kier in ((-8.0, -6.5, 1), (2.0, -8.0, -1), (10.0, -5.0, 1), (-11.5, 7.0, -1)):
-        p = b.razy((x, 0, zz))
-        y = 0.0
-        przes = 0.0
-        for i in range(3):
-            pochyl = kier * (6 + 7 * i)
-            z.blok("Pień palmy", (1.2, 3.6, 1.2), (przes, y + 1.8, 0), "8B6A3E", g, (0, 0, -pochyl), baza=p)
-            przes += math.sin(math.radians(pochyl)) * 3.4
-            y += 3.4
-        szczyt = p.razy((przes, y + 0.3, 0))
-        for j in range(5):
-            z.blok("Liść palmy", (6.5, 0.4, 2.0), (2.6, -0.6, 0), "3CC85A" if j % 2 else "2E9E46", g,
-                   baza=szczyt.razy((0, 0, 0), orient(0, j * 72 + 18, -18)))
-        z.kula("Kokos", 1.0, (przes, y - 0.2, 0.6), P["drewno"], g, baza=p)
-    for x, zz, d in ((5.5, 6.5, 4.6), (-4.0, 7.5, 4.0), (11.5, 8.5, 3.4), (-2.5, -11.0, 3.6), (6.0, -11.0, 3.0)):
-        z.kula("Krzew", d, (x, d * 0.3, zz), "1E8F3E", g, baza=b)
-    for x, zz, c in ((4.0, 8.5, P["czerwien"]), (-6.0, 6.0, P["pomarancz"]), (12.0, 6.0, P["dach_kolo"])):
-        z.kula("Kwiat", 1.3, (x, 1.6, zz), c, g, baza=b)
-    z.blok("Ruina", (4.0, 4.5, 3.0), (-1.5, 2.25, 8.5), "8A9A7A", g, (0, 18, 4), baza=b)
-    z.blok("Mech", (4.4, 0.6, 3.4), (-1.5, 4.6, 8.5), "4CAF50", g, (0, 18, 4), baza=b)
 
 
 def akcent_pustynia(z, g, b):
@@ -321,20 +170,21 @@ def akcent_krysztal(z, g, b):
     z.kula("Skała matka", 3.6, (9.5, -0.8, -6.5), "4A3A78", g, baza=b)
 
 
-AKCENTY = {"miasteczko": akcent_miasteczko, "las": akcent_las, "bagno": akcent_bagno, "dzungla": akcent_dzungla,
-           "pustynia": akcent_pustynia, "gory": akcent_gory, "lodowiec": akcent_lodowiec, "wulkan": akcent_wulkan,
+AKCENTY = {"miasteczko": akcent_miasteczko, "las": miniatury.akcent_las, "bagno": miniatury.akcent_bagno,
+           "dzungla": miniatury.akcent_dzungla, "pustynia": akcent_pustynia, "gory": akcent_gory, "lodowiec": akcent_lodowiec, "wulkan": akcent_wulkan,
            "krysztal": akcent_krysztal}
 
 
 # ------------------------------------------------------------------ elementy wspólne
 def plytka(z, g, b, k, w, d, grub):
-    z.blok("Wierzch", (w, 1.2, d), (0, -0.6, 0), k["kolor_gruntu"], g, baza=b, rola="grunt")
+    wierzch = z.blok("Wierzch", (w, 1.2, d), (0, -0.6, 0), k["kolor_gruntu"], g, baza=b, rola="grunt")
     z.blok("Tusz krawędzi", (w + 0.8, 0.5, d + 0.8), (0, -1.3, 0), TUSZ, g, baza=b, rola="tusz")
-    z.blok("Podłoże", (w - 1.0, grub - 1.4, d - 1.0), (0, -1.4 - (grub - 1.4) / 2, 0), k["kolor_podloza"], g,
-           baza=b, rola="grunt")
+    podloze = z.blok("Podłoże", (w - 1.0, grub - 1.4, d - 1.0), (0, -1.4 - (grub - 1.4) / 2, 0), k["kolor_podloza"], g,
+                     baza=b, rola="grunt")
     z.blok("Korzeń wyspy", (w - 7.0, 2.6, d - 7.0), (0, -grub - 1.0, 0), k["kolor_podloza"], g, baza=b,
            rola="grunt")
-    z.blok("Droga", (w, 0.2, 4.0), (0, 0.1, 0), k["kolor_drogi"], g, baza=b, rola="grunt")
+    droga = z.blok("Droga", (w, 0.2, 4.0), (0, 0.1, 0), k["kolor_drogi"], g, baza=b, rola="grunt")
+    miniatury.tekstury_plytki(k["id"], wierzch, droga, podloze)
 
 
 def tabliczka(z, g, b, k, d, wym, nachylenie):
@@ -467,7 +317,10 @@ def zbuduj_czesci(dane):
         b = Rama((x0, 0, 0))
         przed = len(z.czesci)
         plytka(z, g, b, k, w, d, md["grubosc"])
-        AKCENTY[k["id"]](z, g, b)
+        if k["id"] in miniatury.NAKLADKI:
+            miniatury.NAKLADKI[k["id"]](z, g, b, nach)
+        else:
+            AKCENTY[k["id"]](z, g, b)
         tabliczka(z, g, b, k, d, md["tabliczka"], nach)
         if k["id"] != "miasteczko":
             klodka(z, g, b, md["klodka_y"], nach)

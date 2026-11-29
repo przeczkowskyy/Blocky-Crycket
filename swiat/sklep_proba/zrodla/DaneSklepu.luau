@@ -16,7 +16,7 @@ return {
 	miejsce = {
 		id = "zbrojownia",
 		zdarzenie = "OknoMiejsca",
-		punkt = { 1044.899, 0.5, -724.026 },
+		punkt = { 1044.899, 0.5, -730.974 },
 		zasieg = 10,
 		zapasSerwera = 6,
 		zasiegOkna = 20,
@@ -1863,5 +1863,5 @@ return {
 			{ n = 112, rybki = "112 Rybek", rybkiDop = "112 Rybek" },
 		},
 	},
-	skrot = "798bbbb16a63",
+	skrot = "718bb5970845",
 }

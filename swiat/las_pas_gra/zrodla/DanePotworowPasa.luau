@@ -17,7 +17,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "509bc60fd049",
+	skrot = "670e2c5473a0",
 	biom = {
 		nazwa = "LasPas",
 		srodek = { 1100, 0, -700 },
@@ -26,11 +26,11 @@ return {
 	},
 	zasady = { odstep = 12, smycz = 10, blokadaDomu = 0, zasiegE = 8, minOdrodzenia = 10, skracanie = 0.15 },
 	gatunki = {
-		lesny_slime = { nazwa = "Leśny Slime", predkosc = 6, promien = 1.35, wymiary = { 2.7, 2.7, 2.7 } },
-		muchomornik = { nazwa = "Muchomornik", predkosc = 5, promien = 1.475, wymiary = { 2.95, 3.6, 2.95 } },
-		cierniowy_wilk = { nazwa = "Cierniowy Wilk", predkosc = 10, promien = 3.85, wymiary = { 7.7, 4.4, 7.7 } },
-		lesny_troll = { nazwa = "Leśny Troll", predkosc = 7, promien = 6.35, wymiary = { 12.7, 9.9, 12.7 } },
-		straznik_lasu = { nazwa = "Strażnik Gaju", predkosc = 0, promien = 4.45, wymiary = { 8.9, 14.5, 8.9 } },
+		lesny_slime = { nazwa = "Forest Slime", predkosc = 6, promien = 1.35, wymiary = { 2.7, 2.7, 2.7 } },
+		muchomornik = { nazwa = "Shroomling", predkosc = 5, promien = 1.475, wymiary = { 2.95, 3.6, 2.95 } },
+		cierniowy_wilk = { nazwa = "Thorn Wolf", predkosc = 10, promien = 3.85, wymiary = { 7.7, 4.4, 7.7 } },
+		lesny_troll = { nazwa = "Forest Troll", predkosc = 7, promien = 6.35, wymiary = { 12.7, 9.9, 12.7 } },
+		straznik_lasu = { nazwa = "Grove Guardian", predkosc = 0, promien = 4.45, wymiary = { 8.9, 14.5, 8.9 } },
 	},
 	strefy = {
 		{
