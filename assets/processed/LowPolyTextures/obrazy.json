@@ -416,9 +416,23 @@
       "wgrany_sha256": "10072ca0cbe18cc23664f0c2ed3ab64a9dbaf725abb88321b85be661ae6d1172",
       "uzycie_gry": true,
       "moderacja": "Approved"
+    },
+    "LpM02_BrukZTrawa": {
+      "plik": "assets/processed/LowPolyTextures/LpM02_BrukZTrawa.png",
+      "sha256": "ce952beca49042f21392be5eab82ded2654f7fc0f9ef7bf9ab25c39ff3bdb4e3",
+      "operacja": "cc52b38e-bc71-481d-8e48-9d837ceead78",
+      "operacja_sha256": "ce952beca49042f21392be5eab82ded2654f7fc0f9ef7bf9ab25c39ff3bdb4e3",
+      "wgrano": "2026-11-29 14:17",
+      "zgoda": "Karol 2026-11-29: „Tak - wgrywaj takie rzeczy bez pytania na spokojnie” (bruk v2 z trawą i pęknięciami; stała zgoda na tekstury do gry)",
+      "decal": "120918690042969",
+      "moderacja_decal": "Approved",
+      "obraz": "140617320024884",
+      "wgrany_sha256": "ce952beca49042f21392be5eab82ded2654f7fc0f9ef7bf9ab25c39ff3bdb4e3",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
     }
   },
   "opis_zestawu": "Tekstury low poly (D-168, D-171): miasteczko, las, Bagno, Dżungla — Higgsfield 28.11",
-  "zgoda": "Karol 2026-11-29: „Nowy bruk wygląda dobrze. Leć dalej” (bezszwowa mapa bruku placu, odpowiedź na pytanie o wgranie)",
+  "zgoda": "Karol 2026-11-29: „Tak - wgrywaj takie rzeczy bez pytania na spokojnie” (bruk v2 z trawą i pęknięciami; stała zgoda na tekstury do gry)",
   "opis": "Obrazy wgrane do Roblox. Rejestr pisze tools/wgraj_obrazy.py — nie edytować ręcznie."
 }
