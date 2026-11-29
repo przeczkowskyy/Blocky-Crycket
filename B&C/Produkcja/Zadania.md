@@ -7,6 +7,14 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] Paweł: własny bot na Telegramie i `/promot` dla swojego agenta — [[Telegram — polecenia dla agenta (instrukcja dla Pawła)]]; Karol: w @BotFather `/setprivacy → Disable` u swojego bota i ponowne dodanie go do grupy, gdy dojdzie bot Pawła · Paweł, Karol · #mały #gra/wspolne
+- [x] 2026-11-29: pety jajka Bagna według arkuszy Pawła — wzór wyglądu w Studio (`PetyBagnaPodglad`), arkusze w `assets/refs/pety_bagno/` #gra/bc
+- [ ] Agent Karola: przebudować pięć petów jajka Bagna w `swiat/pety_proba` według arkuszy `assets/refs/pety_bagno/` (wzór brył: `tools/studio/pety_bagna_podglad.luau`), ze szkieletem i klipami · agent Karola · #średni #gra/bc
+- [x] 2026-11-29: scenka „król daje klucz” przy Bramie Leśnej (poglądowo), mniejsze okienka podpowiedzi chowane w scenkach, jajka Bagna i Dżungli na gniazdach, podgląd poprawionych petów Bagna #gra/bc
+- [ ] Paweł: obejrzeć scenkę króla z kluczem w Play (sprawdzona tylko po stanie gry) i podgląd `PetyBagnaPodglad`; wygenerować arkusze kluczy z `build/prompty_klucze.md` · Paweł · #wysoki #gra/bc
+- [ ] Karol: odbudować `MiasteczkoBazar/SklepMagiczny` w Studio (grupy nie ma od 29.11 ok. 14:30) · agent Karola · #wysoki #gra/bc
+- [ ] Karol: dopracować scenkę króla z kluczem (ruch króla i kota, klucz od króla zamiast po 5 s, raz na sesję bez haczyka „reset”) — prośba Pawła 29.11, lista w raporcie dla Karola · agent Karola · #wysoki #gra/bc
+- [ ] Karol: odpowiedzieć na [[Raport dla Karola 2026-11-29 — zmiany u Pawła]] — scenka króla w pakiecie bramy, kierunek petów, tempo gry (pytanie 125) · Karol · #wysoki #gra/bc
 - [ ] Lista Karola 29.11 po graniu (kolejność Karola: najpierw wygląd, potem przedmioty, potem sesja z Pawłem) · agent: Karol · #wysoki #gra/bc
   - [x] 2026-11-29: Walka: bohater-Mag w walce ma wygląd kota rasy gracza ze świata (futro, włosy, uszy, strój rasy, broń jak w świecie; 7 ras w teście, próba Dark Elf, Orc, Demon) — Rycerz i Zwiadowca w walce dalej ludźmi, choć w świecie chodzą kotem rasy: do decyzji w pytaniu 111
 
@@ -266,6 +274,7 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Budynek Karczmy · [ ] Beczka do rozbijania · [ ] Dropper Twierdzy (3D)
 
 ## ✅ Zrobione
+- [x] 2026-11-29: Telegram `/promot <osoba> <polecenie>` dla agentów (Karol: „będziemy mogli promptować przez Telegram swoim agentom i dawać uwagi”) — każdy swój bot, polecenie właściciela rusza od razu, uwagi drugiej osoby w kolejce (`/kolejka`, `/uruchom`, `/usun`), włącznik tylko lokalny, konsola `panel/narzedzia/promoty.py`; u Karola włączone; testy panelu 724 OK #gra/wspolne
 - [x] 2026-11-29: Napisy po angielsku, druga część — 34 podpowiedzi celu, cutscenka biomu (NEW BIOME, SKIP, strażnicy, strefy), kuźnia (BLACKSMITH, okno i komunikaty), pety i jajka (Forest/Swamp/Jungle Egg, 15 nazw petów, rzadkości, skille, teksty); wdrożone w Studio (skrypty = repo, sprawdzone sumą), próby w Play OK
 - [x] 2026-11-29: Bruk placu bez szwów (Karol: „Bloki drogi, tekstury się nie łączą w całość”) — obraz bruku z 28.11 nie łączył się na brzegach; nowa mapa kocich łbów rysowana skryptem (`swiat/miasteczko_bazar/bruk_bezszwowy.py`), wgrana po zgodzie Karola („Nowy bruk wygląda dobrze”), Studio zapis 632
 - [x] 2026-11-29: Przejście pieszo z miasteczka do Lasu (D-170) — pas lasu stał tuż za murem, blokowały tylko dwie niewidzialne ściany i skała ściany zamykającej: korytarz w ścianach miasteczka i Lasu, dróżka z bruku, cutscenka pierwszego wejścia rusza dopiero za bramą (wcześniej startowała przed zamkniętymi wrotami); gracz z zamkniętą bramą staje na wrotach (kolizję liczy klient, wrota otwarte tylko u tego, kto otworzył kłódkę); Teleport bez zmian; łatka Studio z kontrolą sum `swiat/brama_klodka/przejscie_studio.py`, próba w Play 8/8, testy zielone, zapis 622
