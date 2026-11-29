@@ -2,7 +2,7 @@ RAPORT — zoledziak
 ŻOŁĘDZIAK — pet pospolity z leśnego jajka (próba swiat/pety_proba; status: propozycja).
 
 Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
-Źródło: swiat/postacie/zoledziak.py · wygenerowano 29.11.2026 poleceniem:
+Źródło: swiat/postacie/zoledziak.py · wygenerowano 25.11.2026 poleceniem:
   python -B swiat/postacie/przebuduj.py zoledziak
 Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
 
@@ -20,19 +20,19 @@ ZNANE SŁABOŚCI
 - Brak nóg w klipie wyklucia: w jajku żołądź siedzi cały, nóżki są schowane w skorupce.
 
 MODEL zoledziak „Żołędziak” (stwor)
-  wymiary ciała: 2,18 × 2,34 × 1,71; z akcesoriami: 2,18 × 2,34 × 1,71
-  trójkąty: 5096 (siatek: 7)
+  wymiary ciała: 1,64 × 2,23 × 1,45; z akcesoriami: 1,64 × 2,23 × 1,45
+  trójkąty: 4728 (siatek: 7)
   kości (8): Root, Tulow, Czapka, Ogonek, RekaL, NogaL, RekaP, NogaP
   klipy: spoczynek 60 kl. 2,00 s pętla, chod 20 kl. 0,67 s pętla, radosc 36 kl. 1,20 s jednorazowy, wyklucie 30 kl. 1,00 s jednorazowy
   punkty zaczepienia: RootAttachment, GlowaAttachment
 
 KONTROLA EKSPORTÓW
-- zoledziak.fbx: siatki 9, kości 8, trójkąty 5120, wzrost 2.34 st., akcje brak -> ZGODNE
-- zoledziak__spoczynek.fbx: siatki 9, kości 8, trójkąty 5120, wzrost 2.34 st., akcje zoledziak|Scene 1-61 -> ZGODNE
-- zoledziak__chod.fbx: siatki 9, kości 8, trójkąty 5120, wzrost 2.34 st., akcje zoledziak|Scene 1-21 -> ZGODNE
-- zoledziak__radosc.fbx: siatki 9, kości 8, trójkąty 5120, wzrost 2.34 st., akcje zoledziak|Scene 1-37 -> ZGODNE
-- zoledziak__wyklucie.fbx: siatki 9, kości 8, trójkąty 5120, wzrost 2.34 st., akcje zoledziak|Scene 1-31 -> ZGODNE
-- zoledziak.glb: siatki 9, kości 8, trójkąty 5120, wzrost 2.34 st., akcje chod 0-20, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE
+- zoledziak.fbx: siatki 9, kości 8, trójkąty 4752, wzrost 2.23 st., akcje brak -> ZGODNE
+- zoledziak__spoczynek.fbx: siatki 9, kości 8, trójkąty 4752, wzrost 2.23 st., akcje zoledziak|Scene 1-61 -> ZGODNE
+- zoledziak__chod.fbx: siatki 9, kości 8, trójkąty 4752, wzrost 2.23 st., akcje zoledziak|Scene 1-21 -> ZGODNE
+- zoledziak__radosc.fbx: siatki 9, kości 8, trójkąty 4752, wzrost 2.23 st., akcje zoledziak|Scene 1-37 -> ZGODNE
+- zoledziak__wyklucie.fbx: siatki 9, kości 8, trójkąty 4752, wzrost 2.23 st., akcje zoledziak|Scene 1-31 -> ZGODNE
+- zoledziak.glb: siatki 9, kości 8, trójkąty 4752, wzrost 2.23 st., akcje chod 0-20, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE
 
 PLIKI
 - zoledziak.blend

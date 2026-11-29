@@ -106,36 +106,6 @@ po 6,4 min), Dżungla 1362 → **1350** (gracz wchodzi na 18. poziomie, 10–90%
 Przy 1350: pierwsze jajko Dżungli po 6,0 min (10–90%: 4,5–8,2), kolejne co ok. 5 min; do wygranej z Wężem Stu Lian
 (mediana 48 min) gracz kupi ok. 9 jajek (las 10,5, Bagno 10). Jajka tylko za Złoto z gry (D-086).
 
-## Przebudowa petów z podglądów Pawła i efekty rzadkości (29.11.2026, propozycja)
-
-Karol na sesji głównej 29.11 (18:59): „niechaj wgra wszystkie te pety, które zrobiłeś i przygotowałeś, bez problemu”
-(pytanie 129, wariant a). Wszystkie piętnaście petów buduje się z brył podglądów Pawła w Studio — te same kości
-i klipy co dotąd, więc dane, zagroda, okna i scenka jajka działają bez zmian:
-
-- **Dżungla** (D-177, Paweł): `tools/studio/pety_dzungli_podglad.luau` → `tools/pety_dzungli_eksport.py` (części mają
-  atrybut Kosc);
-- **Las** (podgląd `tools/studio/pet_lasu_podglad.luau`, „wersja 1” Pawła) i **Bagno** (`tools/studio/pety_bagna_podglad.luau`
-  według arkuszy `assets/refs/pety_bagno/`): `tools/pety_przebudowa_eksport.py las bagno` — źródło podglądu
-  uruchamiane w Studio poza Workspace (kontener z Parent = nil, podglądów Pawła nic nie rusza), kość według nazwy
-  i położenia części, bez efektów rzadkości z podglądu i bez przezroczystych powłok;
-- dane: `swiat/postacie/przebudowa_dane/<id>.json`, budowa: `swiat/postacie/przebudowa_pawla.py` (stawy kości
-  w układzie podglądu, wysokość w grze), przełącznik w modelu (`zbuduj()` → bez pliku danych stare klocki
-  `zbuduj_klocki()`); dalej jak zawsze: `przebuduj.py` (plansze, ikony, FBX/GLB), `dane_petow.py`, `zbuduj.py --skrypty`.
-
-Limit części jednego peta w teście: **150** (było 45; jaguarek ma 132). Koszt: jeden pet przy każdym graczu (widać go
-do 220 studów) i do 8 w zagrodzie — przy 12 graczach do ok. 2500 ruchomych części u jednego klienta. Tańsza droga,
-gdyby telefony nie dały rady: jedna siatka z Blendera na kość (8–12 MeshPartów na peta).
-
-**Efekty rzadkości** (zadanie Pawła 29.11: „legendarne lepsze, epickie mniejsze, pozostałe tylko niezbędne animacje
-ruchu”; `efekty_rzadkosci` w `ustawienia.json`, kod w `KlientPetow`): epicki i legendarny pet — przy graczu
-i w zagrodzie, lokalnie u każdego gracza — ma świecący krąg pod łapami z lampką i krążące kulki (legendarny: większy
-krąg, iskry w górę, trzy kulki po pochylonych orbitach ze śladem). Co kilka sekund w spoczynku gra klip **„popis”**
-z modelu (jaguar: skok z zamachem łapą i ryk; jelonek: tupnięcie; wydra: perła nad głową; bożek: obrót głowy;
-sówka: skrzydła jak peleryna; ognik: płomień w górę), a w chwili uderzenia popisu idzie fala światła, błysk kręgu
-i — u jaguara — dymek „ROAR!”, po nim „mew”. Ten sam popis pet robi po wyłonieniu się w scence jajka
-(`src/client/JajkoKoroweClient.client.luau`). Pospolite, zwykłe i rzadkie pety — tylko ruch. Dalej niż 110 studów
-od kamery efekt się chowa.
-
 ## Skille petów (D-101): różne premie i żywioły (18.11, liczby — propozycja)
 
 **D-101** (zatwierdzona w rejestrze: Karol, potwierdził Paweł, 17.11): pety dają różne premie — doświadczenie, Złoto,

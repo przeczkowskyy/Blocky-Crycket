@@ -14,7 +14,6 @@ Budowa (typ="stwor", 1 jednostka = 1 stud, patrzy w +Z, lewa = +X):
 Klipy: spoczynek (pętla), chod (kaczy chód z podskokiem, pętla), radosc (podskok z obrotem), wyklucie (z jajka).
 """
 from swiat.postacie.biblioteka.postac import Postac
-from swiat.postacie import przebudowa_pawla
 from swiat.postacie.pety_lesne import (klip_radosc, klip_wyklucie, lata_przez, model, naklejka, oczy_okragle,
                                        usmiech)
 
@@ -36,15 +35,6 @@ NOGA = (0.21, 0.33, 0.02)
 
 
 def zbuduj():
-    """Od 29.11.2026 (Karol: „niechaj wgra wszystkie te pety…”): bryły z podglądu Pawła tools/studio/pet_lasu_podglad.luau („wersja 1”) —
-    przebudowa_pawla.py, przebudowa_dane/zoledziak.json (tools/pety_przebudowa_eksport.py); kości i klipy jak dotąd.
-    Bez pliku danych — dotychczasowe klocki (zbuduj_klocki)."""
-    if przebudowa_pawla.jest(ID):
-        return przebudowa_pawla.zbuduj(ID, "Żołędziak", _klipy, PALETA)
-    return zbuduj_klocki()
-
-
-def zbuduj_klocki():
     p = Postac(ID, "Żołędziak", typ="stwor", skala=1.0, faza=0.06, paleta=PALETA)
     (cx, cy, cz), (w, h, d) = ORZECH
     p.kosc("Tulow", "Root", staw=(0, Y_STAW, 0), czesc=(w, h, d), srodek=(0, cy - Y_STAW, 0))

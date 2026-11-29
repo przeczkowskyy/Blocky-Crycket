@@ -5,15 +5,11 @@
 		• gracz z kluczem: przy kłódce lokalna podpowiedź „Forest Gate — Unlock” (przytrzymaj E); dopóki jest, podpowiedź
 		  teleportu do Lasu (punkt E „Brama Leśna — do Lasu”) jest u tego gracza wyłączona lokalnie — serwer ani jego
 		  skrypt się nie zmieniają, a po otwarciu teleport wraca tak jak dotąd;
-		• brama zamknięta, gracz bez klucza: przy bramie stoi król z wykrzyknikiem (KrolBramy); gdy gracz podejdzie,
-		  gra scenka „król daje klucz” — król rzuca klucz, kot łapie (klient prosi serwer „kluczOdKrola”), wbiega pod
-		  kłódkę, wbija klucz i wisi na nim; po „otworz” → „scenka” dalszy ciąg scenki bramy od przekręcenia, potem król
-		  żegna się i znika w iskrach (29.11, zamiast klucza po 5 s i scenki Pawła z KluczOdStraznikaClient);
-		• gracz z kluczem i zamkniętą bramą (np. przerwana scenka króla, stary profil): podpowiedź „Unlock”, po
-		  przytrzymaniu E „otworz”, a po odpowiedzi „scenka” cała scenka bramy (klucz wlatuje w kłódkę, łańcuchy, wrota);
+		• zdarzenie „klucz” z serwera: wyskok z ikoną klucza; po przytrzymaniu E klient wysyła „otworz”, a po odpowiedzi
+		  „scenka” gra scenkę (kamera kinowa, dymek OPEN!, klucz, kłódka, łańcuchy, wrota, powrót kamery);
 		• brama otwarta (atrybut gracza BramaOtwarta = true): skrzydła od razu otwarte, bez łańcuchów (też po ponownym
 		  wejściu do gry — serwer czyta stan z profilu).
-	Haczyki testowe: Sygnaly/SterowanieKlienta ("stan" · "prompt" · "wcisnij" · "krol" · "krolStart").
+	Haczyki testowe: Sygnaly/SterowanieKlienta ("stan" · "prompt" · "wcisnij").
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	script.Parent:Destroy()
@@ -22,12 +18,10 @@ end
 
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
-local RunService = game:GetService("RunService")
 
 local kontener = script.Parent
 local D = require(kontener.Moduly.DaneBramy)
 local S = require(kontener.Moduly.ScenkaBramy)
-local KR = require(kontener.Moduly.KrolBramy)
 local zdarzenia = kontener.Zdalne.ZdarzeniaBramy
 local sterowanie = kontener.Sygnaly.SterowanieKlienta
 local gracz = Players.LocalPlayer
@@ -37,7 +31,6 @@ local P = "[BramaKlodka] "
 local stan = {
 	zamek = nil, prompt = nil, scena = false, czeka = false,
 	teleportPP = nil, teleportWylaczony = false, blokadaTeleportu = false, polaczony = nil,
-	krol = nil, krolScena = false, czekaNaScenke = nil,
 }
 
 ------------------------------------------------------------------ podpowiedź teleportu do Lasu (tylko lokalnie, gdy kłódka czeka na klucz)
@@ -271,20 +264,8 @@ local function zrobPrompt()
 	stan.prompt = pp
 end
 
-local function usunKrola()
-	if stan.krol and not stan.krolScena then
-		KR.usun(stan.krol)
-		stan.krol = nil
-	end
-end
-
-local function blisko(b, d)
-	local hrp = gracz.Character and gracz.Character:FindFirstChild("HumanoidRootPart")
-	return hrp ~= nil and (hrp.Position - b.srodek).Magnitude <= d
-end
-
 local function odswiez()
-	if stan.scena or stan.czeka or stan.krolScena then
+	if stan.scena or stan.czeka then
 		return
 	end
 	if gracz:GetAttribute("BramaGotowa") ~= true then
@@ -300,24 +281,10 @@ local function odswiez()
 			S.usunZamek(stan.zamek)
 			stan.zamek = nil
 		end
-		usunKrola()
 		usunPrompt()
 		S.ustawOtwarta(b, true)
 		przywrocTeleport()
 		return
-	end
-	-- król stoi przy zamkniętej bramie, dopóki gracz nie ma klucza (scenka „król daje klucz”)
-	if klucz then
-		usunKrola()
-	elseif not stan.krol and blisko(b, D.krol.widac_z) then
-		local ok, k = pcall(KR.postaw, D, b)
-		if ok then
-			stan.krol = k
-		else
-			warn(P .. "król: " .. tostring(k))
-		end
-	elseif stan.krol and not blisko(b, D.krol.widac_z + 20) then
-		usunKrola()
 	end
 	if not stan.zamek or not stan.zamek.folder.Parent then
 		stan.zamek = S.zbudujZamek(D, b)
@@ -334,100 +301,16 @@ end
 
 zdarzenia.OnClientEvent:Connect(function(rodzaj, arg)
 	if rodzaj == "klucz" then
-		if not stan.krolScena then -- klucz od króla: wyskok zbędny (kot złapał klucz na oczach gracza)
-			pokazKlucz()
-			odswiez()
-		end
+		pokazKlucz()
+		odswiez()
 	elseif rodzaj == "scenka" then
-		if stan.czekaNaScenke then
-			stan.czekaNaScenke(true)
-		else
-			graj()
-		end
-	elseif rodzaj == "odmowaKlucza" then
-		kontener:SetAttribute("OdmowaSerwera", "klucz: " .. tostring(arg))
-	elseif rodzaj == "odmowa" and stan.czekaNaScenke then
-		kontener:SetAttribute("OdmowaSerwera", tostring(arg))
-		stan.czekaNaScenke(false)
+		graj()
 	elseif rodzaj == "odmowa" then
 		stan.czeka = false
 		kontener:SetAttribute("OdmowaSerwera", tostring(arg))
 		if stan.prompt then
 			stan.prompt.Enabled = true
 		end
-	end
-end)
-
------------------------------------------------------------------- scenka króla
-local function czekajAtrybut(nazwa, s)
-	local t0 = os.clock()
-	while gracz:GetAttribute(nazwa) ~= true and os.clock() - t0 < s do
-		task.wait(0.05)
-	end
-	return gracz:GetAttribute(nazwa) == true
-end
-
-local function scenkaKrola()
-	if stan.krolScena or stan.scena or not stan.krol then
-		return
-	end
-	local b = S.brama(D)
-	if not b then
-		return
-	end
-	if not stan.zamek or not stan.zamek.folder.Parent then
-		stan.zamek = S.zbudujZamek(D, b)
-	end
-	stan.krolScena = true
-	kontener:SetAttribute("KrolScenaStart", os.clock())
-	local ok, wynik = pcall(KR.graj, D, b, stan.krol, {
-		zamek = stan.zamek, kontener = kontener, sterowanie = sterowaniePostaci,
-		prosOKlucz = function()
-			zdarzenia:FireServer("kluczOdKrola")
-			return czekajAtrybut(A.klucz, 4)
-		end,
-		otworz = function()
-			if not czekajAtrybut(A.klucz, 4) then
-				return false
-			end
-			local odp = nil
-			stan.czekaNaScenke = function(v)
-				odp = v
-			end
-			zdarzenia:FireServer("otworz")
-			local t0 = os.clock()
-			while odp == nil and os.clock() - t0 < 6 do
-				task.wait(0.03)
-			end
-			stan.czekaNaScenke = nil
-			return odp == true
-		end,
-	})
-	if not ok then
-		warn(P .. "scenka króla: " .. tostring(wynik))
-		sterowaniePostaci(true)
-		workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
-	end
-	stan.krolScena = false
-	if ok and wynik then
-		KR.usun(stan.krol)
-		stan.krol = nil
-		stan.zamek = nil -- ScenkaBramy sprząta szczątki kłódki sama
-		kontener:SetAttribute("ScenkaZagrana", os.clock())
-		przywrocTeleport()
-	end
-	odswiez()
-end
-
-RunService.Heartbeat:Connect(function(dt)
-	local k = stan.krol
-	if not k or stan.krolScena then
-		return
-	end
-	KR.krok(D, k, dt)
-	if not stan.scena and not stan.czeka and gracz:GetAttribute(A.klucz) ~= true and gracz:GetAttribute(A.otwarta) ~= true
-		and KR.odleglosc(k) <= D.krol.zasieg_startu then
-		task.spawn(scenkaKrola)
 	end
 end)
 
@@ -456,14 +339,6 @@ sterowanie.OnInvoke = function(co)
 			klucz = gracz:GetAttribute(A.klucz),
 			otwarta = gracz:GetAttribute(A.otwarta),
 		}
-	elseif co == "krol" then
-		local k = stan.krol
-		return { jest = k ~= nil, odleglosc = if k then KR.odleglosc(k) else nil, scena = stan.krolScena,
-			etap = kontener:GetAttribute("KrolScena"),
-			miejsce = if k then { k.cf.Position.X, k.cf.Position.Y, k.cf.Position.Z } else nil }
-	elseif co == "krolStart" then
-		task.spawn(scenkaKrola)
-		return stan.krol ~= nil
 	elseif co == "prompt" then
 		return stan.prompt
 	elseif co == "wcisnij" then

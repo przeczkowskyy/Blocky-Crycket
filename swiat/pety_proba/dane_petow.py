@@ -317,10 +317,6 @@ def stawki_zagrody(U, jajko_peta):
     return w
 
 
-def rz_peta(U):
-    return {p["id"]: p["rzadkosc"] for p in U["pety"]}
-
-
 def podstawa():
     U = ustawienia()
     rz = {r["id"]: r for r in U["rzadkosci"]}
@@ -330,12 +326,6 @@ def podstawa():
         if not re.match(r"^[A-Za-z0-9_]{1,24}$", p["id"]):
             raise BladDanych("pet %s: id spoza liter, cyfr i „_”" % p["id"])
     sprawdz_skille(U)
-    ER = U["efekty_rzadkosci"]          # 29.11.2026: efekty rzadkich petów (tylko epicki i legendarny)
-    for pid, w in ER["pety"].items():
-        if pid not in rz_peta(U) or rz_peta(U)[pid] not in ER:
-            raise BladDanych("efekty_rzadkosci.pety.%s: nie ma takiego peta albo jego rzadkość nie ma efektu" % pid)
-        if not 0 < w.get("uderzenie", 0.5) < 1:
-            raise BladDanych("efekty_rzadkosci.pety.%s.uderzenie poza (0, 1)" % pid)
     LC = U["licznik_ceny"]
     if LC["tryb"] not in TRYBY_LICZNIKA:
         raise BladDanych("licznik_ceny.tryb %r spoza %s" % (LC["tryb"], TRYBY_LICZNIKA))
@@ -361,7 +351,6 @@ def podstawa():
         "sprzedaz": {k: v for k, v in U["sprzedaz"].items() if not k.startswith("_")},
         "wyklucie": U["wyklucie"],
         "pet_przy_graczu": U["pet_przy_graczu"],
-        "efekty_rzadkosci": {k: v for k, v in U["efekty_rzadkosci"].items() if not k.startswith("_")},
         "limity": U["limity"],
         "teksty": U["teksty"],
         "ukrycie": U["ukrycie"],

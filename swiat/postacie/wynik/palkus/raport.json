@@ -9,178 +9,178 @@
     {
      "nazwa": "Tulow_Geo",
      "kosc": "Tulow",
-     "trojkaty": 240,
-     "wierzcholki": 124,
+     "trojkaty": 28,
+     "wierzcholki": 16,
      "wymiary": [
-      0.352,
-      0.592,
-      0.31
+      0.26,
+      0.48,
+      0.26
      ],
      "min": [
-      -0.176,
-      0.324,
-      -0.155
+      -0.13,
+      0.57,
+      -0.13
      ],
      "max": [
-      0.176,
-      0.916,
-      0.155
+      0.13,
+      1.05,
+      0.13
      ]
     },
     {
      "nazwa": "Kolba_Geo",
      "kosc": "Kolba",
-     "trojkaty": 2096,
-     "wierzcholki": 1088,
+     "trojkaty": 328,
+     "wierzcholki": 184,
      "wymiary": [
-      0.788,
-      1.324,
-      0.788
+      0.76,
+      1.48,
+      0.84
      ],
      "min": [
-      -0.394,
-      0.845,
-      -0.394
+      -0.38,
+      0.93,
+      -0.38
      ],
      "max": [
-      0.394,
-      2.169,
-      0.394
+      0.38,
+      2.41,
+      0.46
      ]
     },
     {
      "nazwa": "Szpic_Geo",
      "kosc": "Szpic",
-     "trojkaty": 776,
-     "wierzcholki": 406,
+     "trojkaty": 164,
+     "wierzcholki": 90,
      "wymiary": [
-      0.442,
-      0.559,
-      0.088
+      0.478,
+      0.434,
+      0.44
      ],
      "min": [
-      -0.22,
-      2.127,
-      -0.044
+      -0.239,
+      2.3,
+      -0.26
      ],
      "max": [
-      0.222,
-      2.686,
-      0.044
+      0.239,
+      2.734,
+      0.18
      ]
     },
     {
      "nazwa": "RekaL_Geo",
      "kosc": "RekaL",
-     "trojkaty": 328,
-     "wierzcholki": 172,
+     "trojkaty": 56,
+     "wierzcholki": 32,
      "wymiary": [
-      0.657,
-      0.781,
-      0.254
+      0.408,
+      0.804,
+      0.24
      ],
      "min": [
-      0.16,
-      0.628,
-      -0.127
+      0.396,
+      0.818,
+      -0.1
      ],
      "max": [
-      0.817,
-      1.409,
-      0.127
+      0.804,
+      1.622,
+      0.14
      ]
     },
     {
      "nazwa": "NogaL_Geo",
      "kosc": "NogaL",
-     "trojkaty": 132,
-     "wierzcholki": 72,
+     "trojkaty": 88,
+     "wierzcholki": 48,
      "wymiary": [
-      0.621,
-      0.552,
-      0.211
+      0.28,
+      0.6,
+      0.47
      ],
      "min": [
-      0.044,
-      -0.02,
-      -0.084
+      0.03,
+      0.0,
+      -0.1
      ],
      "max": [
-      0.665,
-      0.532,
-      0.127
+      0.31,
+      0.6,
+      0.37
      ]
     },
     {
      "nazwa": "RekaP_Geo",
      "kosc": "RekaP",
-     "trojkaty": 328,
-     "wierzcholki": 172,
+     "trojkaty": 56,
+     "wierzcholki": 32,
      "wymiary": [
-      0.657,
-      0.781,
-      0.254
+      0.408,
+      0.804,
+      0.24
      ],
      "min": [
-      -0.817,
-      0.628,
-      -0.127
+      -0.804,
+      0.818,
+      -0.1
      ],
      "max": [
-      -0.16,
-      1.409,
-      0.127
+      -0.396,
+      1.622,
+      0.14
      ]
     },
     {
      "nazwa": "NogaP_Geo",
      "kosc": "NogaP",
-     "trojkaty": 132,
-     "wierzcholki": 72,
+     "trojkaty": 88,
+     "wierzcholki": 48,
      "wymiary": [
-      0.621,
-      0.552,
-      0.211
+      0.28,
+      0.6,
+      0.47
      ],
      "min": [
-      -0.665,
-      -0.02,
-      -0.084
+      -0.31,
+      0.0,
+      -0.1
      ],
      "max": [
-      -0.044,
-      0.532,
-      0.127
+      -0.03,
+      0.6,
+      0.37
      ]
     }
    ],
-   "trojkaty_razem": 4032,
+   "trojkaty_razem": 808,
    "tekstury": {
     "rozmiar_px": 32,
-    "kolory_materialy": 14
+    "kolory_materialy": 10
    },
    "typ": "stwor",
    "skala": 1.0,
    "wymiary_ciala": [
-    1.634,
-    2.706,
-    0.788
+    1.608,
+    2.734,
+    0.84
    ],
    "wymiary_z_akcesoriami": [
-    1.634,
-    2.706,
-    0.788
+    1.608,
+    2.734,
+    0.84
    ],
    "zakres_z_akcesoriami": [
     [
-     -0.817,
-     -0.02,
-     -0.394
+     -0.804,
+     0.0,
+     -0.38
     ],
     [
-     0.817,
-     2.686,
-     0.394
+     0.804,
+     2.734,
+     0.46
     ]
    ],
    "kosci": [
@@ -237,11 +237,11 @@
  ],
  "uwagi_podgladu": [],
  "kontrola": [
-  "palkus.fbx: siatki 9, kości 8, trójkąty 4056, wzrost 2.71 st., akcje brak -> ZGODNE",
-  "palkus__spoczynek.fbx: siatki 9, kości 8, trójkąty 4056, wzrost 2.71 st., akcje palkus|Scene 1-61 -> ZGODNE",
-  "palkus__chod.fbx: siatki 9, kości 8, trójkąty 4056, wzrost 2.71 st., akcje palkus|Scene 1-21 -> ZGODNE",
-  "palkus__radosc.fbx: siatki 9, kości 8, trójkąty 4056, wzrost 2.71 st., akcje palkus|Scene 1-37 -> ZGODNE",
-  "palkus__wyklucie.fbx: siatki 9, kości 8, trójkąty 4056, wzrost 2.71 st., akcje palkus|Scene 1-31 -> ZGODNE",
-  "palkus.glb: siatki 9, kości 8, trójkąty 4056, wzrost 2.71 st., akcje chod 0-20, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE"
+  "palkus.fbx: siatki 9, kości 8, trójkąty 832, wzrost 2.73 st., akcje brak -> ZGODNE",
+  "palkus__spoczynek.fbx: siatki 9, kości 8, trójkąty 832, wzrost 2.73 st., akcje palkus|Scene 1-61 -> ZGODNE",
+  "palkus__chod.fbx: siatki 9, kości 8, trójkąty 832, wzrost 2.73 st., akcje palkus|Scene 1-21 -> ZGODNE",
+  "palkus__radosc.fbx: siatki 9, kości 8, trójkąty 832, wzrost 2.73 st., akcje palkus|Scene 1-37 -> ZGODNE",
+  "palkus__wyklucie.fbx: siatki 9, kości 8, trójkąty 832, wzrost 2.73 st., akcje palkus|Scene 1-31 -> ZGODNE",
+  "palkus.glb: siatki 9, kości 8, trójkąty 832, wzrost 2.73 st., akcje chod 0-20, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE"
  ]
 }

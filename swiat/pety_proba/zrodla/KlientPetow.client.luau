@@ -203,201 +203,6 @@ local function zglosCzekaj(czeka: boolean)
 	end
 end
 
------------------------------------------------------------------- efekty rzadkości (29.11.2026)
--- Zadanie Pawła: „legendarne lepsze, epickie mniejsze, pozostałe tylko niezbędne animacje ruchu” (wzór: RuchPetow
--- w tools/studio/pety_dzungli_podglad.luau i RuchPeta w tools/studio/pet_lasu_podglad.luau). Pet epicki i legendarny
--- (przy graczu i w zagrodzie) dostaje lokalnie: świecący krąg pod łapami z lampką, krążące kulki (legendarny — po
--- pochylonych orbitach, ze śladem i iskrami w górę), a co kilka sekund w spoczynku klip „popis” z modelu; w chwili
--- „uderzenia” popisu fala światła, błysk kręgu i dymek (np. „ROAR!” → „mew” u jaguara). Dane: D.efekty_rzadkosci.
--- Części efektu: Neon, zakotwiczone, bez kolizji, w folderze EfektRzadkosci modelu peta (znikają razem z petem);
--- dalej niż efekty_rzadkosci.zasieg od kamery folder wypada z miejsca (koszt na telefonie).
-local ER = D.efekty_rzadkosci
-local efekty = {} -- [uchwyt rigu] = efekt
-local POPIS_TRWA = { radosc = true, popis = true }
-
-local function trwaPopis(u): boolean -- jednorazowy klip (radość, popis) jeszcze leci — marsz go nie przerywa w miejscu
-	return POPIS_TRWA[u.klip] == true and not u.koniec
-end
-
-local function losZ(przedzial, domyslnie: number): number
-	if type(przedzial) ~= "table" then
-		return domyslnie
-	end
-	return przedzial[1] + math.random() * (przedzial[2] - przedzial[1])
-end
-
-local function czescEfektu(rodzic: Instance, nazwa: string, rozmiar: Vector3, kol: Color3, ksztalt: Enum.PartType, przezr: number): Part
-	local c = Instance.new("Part")
-	c.Name = nazwa
-	c.Shape = ksztalt
-	c.Size = rozmiar
-	c.Color = kol
-	c.Material = Enum.Material.Neon
-	c.Transparency = przezr
-	c.Anchored, c.CanCollide, c.CanQuery, c.CanTouch, c.CastShadow = true, false, false, false, false
-	c.Parent = rodzic
-	return c
-end
-
-local function dymekEfektu(e, tekst: string, kol: Color3, szer: number)
-	local kotwica = czescEfektu(e.folder, "Dymek", Vector3.new(0.1, 0.1, 0.1), kol, Enum.PartType.Block, 1)
-	local bb = Instance.new("BillboardGui")
-	bb.Size = UDim2.fromScale(szer, szer / 1.3154)
-	bb.LightInfluence, bb.MaxDistance, bb.Adornee = 0, 90, kotwica
-	local im = Instance.new("ImageLabel")
-	im.BackgroundTransparency, im.Size, im.Image = 1, UDim2.fromScale(1, 1), ER.dymek_obraz or ""
-	im.Parent = bb
-	local t = Instance.new("TextLabel")
-	t.BackgroundTransparency, t.TextScaled, t.Font = 1, true, CZCIONKA_TYTULU
-	t.AnchorPoint, t.Position, t.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.52, 0.43), UDim2.fromScale(0.5, 0.3)
-	t.Text, t.TextColor3 = tekst, kol
-	local st = Instance.new("UIStroke")
-	st.Thickness, st.Color = 2, Color3.fromRGB(26, 20, 16)
-	st.Parent = t
-	t.Parent = bb
-	local sc = Instance.new("UIScale")
-	sc.Scale = 0
-	sc.Parent = bb
-	bb.Enabled = false
-	bb.Parent = kotwica
-	return { kotwica = kotwica, gui = bb, skala = sc }
-end
-
-local function nowyEfekt(u, petId: string, unoszenie: number?)
-	if type(ER) ~= "table" then
-		return nil
-	end
-	local p = L.pet(D, petId)
-	local ue = p and ER[p.rzadkosc]
-	if type(ue) ~= "table" then
-		return nil
-	end
-	local wl = (ER.pety and ER.pety[petId]) or {}
-	local r = L.rzadkosc(D, p.rzadkosc)
-	local kol = kolor(wl.kolor or (r and r.kolor) or "FFFFFF")
-	local H = (u.dane.wysokosc or 2.4) * u.skala
-	local folder = Instance.new("Folder")
-	folder.Name = "EfektRzadkosci"
-	folder.Parent = u.model
-	local e = { u = u, H = H, ue = ue, wl = wl, kol = kol, folder = folder, unoszenie = unoszenie or 0,
-		faza = math.random() * 10, orbity = {}, dymki = {}, nastepny = os.clock() + losZ(ue.popis_co_s, 10) * 0.5,
-		uderzenie = -math.huge, bylUderz = false, widoczny = true, legendarny = p.rzadkosc == "legendarny" }
-	local d = ue.krag * H
-	e.krag = czescEfektu(folder, "Krag", Vector3.new(0.05, d, d), kol, Enum.PartType.Cylinder, ue.krag_przezr)
-	e.fala = czescEfektu(folder, "Fala", Vector3.new(0.04, 0.2, 0.2), kol:Lerp(Color3.new(1, 1, 1), 0.4), Enum.PartType.Cylinder, 1)
-	if type(ue.swiatlo) == "table" then
-		local l = Instance.new("PointLight")
-		l.Color, l.Range, l.Brightness, l.Shadows = kol, ue.swiatlo[1], ue.swiatlo[2], false
-		l.Parent = e.krag
-		e.swiatlo, e.moc = l, ue.swiatlo[2]
-	end
-	if (ue.iskry or 0) > 0 then
-		local isk = Instance.new("ParticleEmitter")
-		isk.Rate, isk.Lifetime, isk.Speed = ue.iskry, NumberRange.new(1.2, 2), NumberRange.new(0.5 * H, 1.1 * H)
-		isk.EmissionDirection, isk.SpreadAngle = Enum.NormalId.Right, Vector2.new(14, 14) -- oś walca = w górę
-		isk.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.04 * H), NumberSequenceKeypoint.new(0.3, 0.12 * H), NumberSequenceKeypoint.new(1, 0) })
-		isk.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 1) })
-		isk.Color, isk.LightEmission = ColorSequence.new(Color3.fromRGB(255, 232, 150), kol), 1
-		isk.Parent = e.krag
-	end
-	for i = 1, ue.orbity or 0 do
-		local o = czescEfektu(folder, "Orbita", Vector3.one * ue.orbita_rozmiar * H, kol:Lerp(Color3.new(1, 1, 1), 0.35), Enum.PartType.Ball, 0)
-		if ue.slad then
-			local s = Instance.new("ParticleEmitter")
-			s.Rate, s.Lifetime, s.Speed, s.LockedToPart = 12, NumberRange.new(0.4, 0.7), NumberRange.new(0, 0.1), false
-			s.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, ue.orbita_rozmiar * H * 0.9), NumberSequenceKeypoint.new(1, 0) })
-			s.Color, s.LightEmission = ColorSequence.new(kol), 1
-			s.Parent = o
-		end
-		table.insert(e.orbity, o)
-	end
-	if type(wl.dymek) == "string" then
-		table.insert(e.dymki, dymekEfektu(e, wl.dymek, kolor(wl.dymek_kolor or "E8452C"), 1.45 * H))
-		if type(wl.dymek2) == "string" then
-			table.insert(e.dymki, dymekEfektu(e, wl.dymek2, kolor(wl.dymek2_kolor or "2F9BE8"), 0.75 * H))
-		end
-	end
-	efekty[u] = e
-	return e
-end
-
-local function pyk(f: number, a: number, b: number): number -- dymek: wyskakuje w chwili a, znika w chwili b
-	if f < a or f > b then
-		return 0
-	end
-	local w = math.min((f - a) / 0.18, 1)
-	return math.min(1.25 * w, 1 + 0.25 * (1 - w)) * math.min((b - f) / 0.15, 1)
-end
-
-local function krokEfektu(e, teraz: number)
-	local u = e.u
-	local h, s = u.dane.hrp, u.skala
-	local ziemia = u.korzen.CFrame * CFrame.new(-h[1] * s, -h[2] * s - e.unoszenie, -h[3] * s)
-	local kamera = workspace.CurrentCamera
-	local widac = kamera == nil or (kamera.CFrame.Position - ziemia.Position).Magnitude < (ER.zasieg or 110)
-	if widac ~= e.widoczny then
-		e.widoczny = widac
-		e.folder.Parent = if widac then u.model else nil
-	end
-	-- popis w spoczynku co kilka sekund (w marszu nie); uderzenie popisu = fala, błysk i dymki
-	if u.klip == "spoczynek" and teraz >= e.nastepny and u.dane.klipy.popis then
-		Rig.graj(u, "popis", 1, "spoczynek")
-		e.nastepny = teraz + losZ(e.ue.popis_co_s, 10)
-		e.bylUderz = false
-	end
-	if u.klip == "popis" and not e.bylUderz then
-		local dl = Rig.dlugosc(u.dane, "popis")
-		if dl > 0 and u.t / dl >= (e.wl.uderzenie or 0.5) then
-			e.bylUderz = true
-			e.uderzenie = teraz
-		end
-	end
-	if not widac then
-		return
-	end
-	local t = teraz + e.faza
-	local H, ue = e.H, e.ue
-	local od = teraz - e.uderzenie
-	local blysk = math.exp(-((od - 0.08) / 0.2) ^ 2)
-	local plaski = CFrame.Angles(0, 0, math.pi / 2)
-	local srodek = ziemia.Position
-	e.krag.CFrame = CFrame.new(srodek + Vector3.new(0, 0.03, 0)) * plaski
-	e.krag.Transparency = math.clamp(ue.krag_przezr + 0.06 * math.sin(t * 2.6) - 0.35 * blysk, 0, 1)
-	local fala = math.clamp(od / 1.2, 0, 1)
-	if fala > 0 and fala < 1 then
-		local d = H * (0.4 + (ue.fala - 0.4) * fala)
-		e.fala.Size = Vector3.new(0.04, d, d)
-		e.fala.CFrame = CFrame.new(srodek + Vector3.new(0, 0.05, 0)) * plaski
-		e.fala.Transparency = 0.35 + 0.65 * fala
-	elseif e.fala.Transparency < 1 then
-		e.fala.Transparency = 1
-	end
-	if e.swiatlo then
-		e.swiatlo.Brightness = e.moc * (0.8 + 0.25 * math.sin(t * 2.2) + 1.2 * blysk)
-	end
-	local n = #e.orbity
-	for i, o in e.orbity do
-		local kat = t * ue.orbita_v * 2 * math.pi + (i - 1) * 2 * math.pi / n
-		local R = ue.orbita_promien * H
-		local pochyl = math.rad(ue.orbita_pochylenie or 0)
-		local lok = CFrame.Angles(0, (i - 1) * 2 * math.pi / n, 0) * CFrame.Angles(pochyl, 0, 0)
-			* CFrame.new(math.sin(kat) * R, 0.06 * H * math.sin(t * 2.2 + i), math.cos(kat) * R)
-		o.CFrame = CFrame.new(srodek + Vector3.new(0, ue.orbita_wys * H + 0.3 * H * blysk, 0)) * lok
-	end
-	if #e.dymki > 0 then
-		local glowa = srodek + Vector3.new(0, H * 1.15, 0) + ziemia.RightVector * (0.55 * H)
-		for i, dm in e.dymki do
-			local a = if i == 1 then 0.02 else 1.6
-			local skala = pyk(od, a, a + (if i == 1 then 1.3 else 1.1))
-			dm.gui.Enabled = skala > 0
-			if skala > 0 then
-				dm.skala.Scale = skala * (if i == 1 then 1 + 0.05 * math.sin(teraz * 16) else 1)
-				dm.kotwica.CFrame = CFrame.new(glowa + Vector3.new(0, (i - 1) * -0.25 * H, 0))
-			end
-		end
-	end
-end
-
 ------------------------------------------------------------------ pet przy graczu (dla każdego gracza, lokalnie)
 local towarzysze = {}
 local wylegaSie = false
@@ -410,7 +215,6 @@ local function usunTowarzysza(p: Player)
 	local t = towarzysze[p]
 	if t then
 		animowane[t.u] = nil
-		efekty[t.u] = nil
 		t.model:Destroy()
 		towarzysze[p] = nil
 	end
@@ -461,7 +265,6 @@ local function aktualizujTowarzyszy(dt: number, ukryte: boolean)
 				model.Parent = lokalne
 				animowane[u] = true
 				Rig.graj(u, "spoczynek")
-				nowyEfekt(u, petId, PP.unoszenie[petId] or 0)
 				local start = cel
 				if p == gracz and poWykluciu then
 					start = poWykluciu.Position
@@ -488,8 +291,7 @@ local function aktualizujTowarzyszy(dt: number, ukryte: boolean)
 			end
 			t.wPowietrzu = wPowietrzu
 			local chce = if predkosc > PP.ruch_od then "chod" else "spoczynek"
-			local leci = trwaPopis(t.u) and (t.u.klip == "radosc" or chce == "spoczynek")
-			if not leci and t.u.klip ~= chce then
+			if not (t.u.klip == "radosc" and not t.u.koniec) and t.u.klip ~= chce then
 				Rig.graj(t.u, chce)
 			end
 		end
@@ -591,7 +393,6 @@ end
 local function usunPetyZagrody()
 	for id, z in petyZagrody do
 		animowane[z.u] = nil
-		efekty[z.u] = nil
 		z.model:Destroy()
 		petyZagrody[id] = nil
 	end
@@ -662,7 +463,7 @@ function Wybieg.krok(dt: number, t: number)
 	local ust = Wybieg.ust
 	for _, z in petyZagrody do
 		local chce = "spoczynek"
-		local raduje = trwaPopis(z.u)
+		local raduje = z.u.klip == "radosc" and not z.u.koniec
 		if z.cel then
 			local dx, dz = z.cel.X - z.pos.X, z.cel.Z - z.pos.Z
 			local d = math.sqrt(dx * dx + dz * dz)
@@ -803,7 +604,6 @@ local function ustawPetyZagrody()
 				animowane[u] = true
 				Rig.graj(u, "spoczynek")
 				u.t = math.random() * 2
-				nowyEfekt(u, w.pet, unoszenie)
 				local b = Instance.new("BillboardGui")
 				b.Name = "Imie"
 				b.Adornee = u.korzen
@@ -1444,17 +1244,6 @@ RunService.RenderStepped:Connect(function(dt: number)
 			Rig.krok(u, dt)
 		end
 	end
-	for u, e in efekty do
-		if not u.model.Parent then
-			efekty[u] = nil
-		else
-			local okE, bladE = pcall(krokEfektu, e, t)
-			if not okE then
-				efekty[u] = nil
-				warn(D.prefiks .. "efekt rzadkości: " .. tostring(bladE))
-			end
-		end
-	end
 end)
 
 ------------------------------------------------------------------ start
@@ -1494,14 +1283,6 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 			zagroda = wierszeZagrody and wierszeZagrody.zagroda, plusow = plusow, ostatniPlus = ostatniPlus,
 			wierszZagrodyWOknie = przewijane:FindFirstChild("Zagroda") ~= nil, miejscNaMapie = #D.polozenia.miejsca_petow,
 			wybieg = Wybieg.czynny, petyWybiegu = Wybieg.pozycje(),
-			efekty = (function()
-				local w = {}
-				for u, e in efekty do
-					table.insert(w, { pet = u.dane.id, klip = u.klip, orbit = #e.orbity, dymkow = #e.dymki,
-						widoczny = e.widoczny, uderzenie = if e.uderzenie > 0 then os.clock() - e.uderzenie else nil })
-				end
-				return w
-			end)(),
 		}
 	elseif polecenie == "do_zagrody" and type(a) == "string" then
 		zdarzenia:FireServer("zagroda_dodaj", a)
@@ -1529,7 +1310,6 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 		Rig.ustaw(u, CFrame.new(b))
 		animowane[u] = true
 		Rig.graj(u, "spoczynek")
-		nowyEfekt(u, a, 0)
 		table.insert(pokazowe, m)
 	elseif polecenie == "pokaz_usun" then
 		for _, m in pokazowe do

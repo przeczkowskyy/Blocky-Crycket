@@ -14,7 +14,6 @@ Klipy: spoczynek (zawisa i lekko faluje odwłokiem, skrzydła drgają), chod (sz
 radosc (pętla w powietrzu), wyklucie.
 """
 from swiat.postacie.biblioteka.postac import Postac
-from swiat.postacie import przebudowa_pawla
 from swiat.postacie.pety_lesne import klip_radosc, klip_wyklucie
 
 ID = "wazeczka"
@@ -30,15 +29,6 @@ SKRZYDLA = [("PrzodL", 1, 0.12), ("PrzodP", -1, 0.12), ("TylL", 1, -0.24), ("Tyl
 
 
 def zbuduj():
-    """Od 29.11.2026 (Karol: „niechaj wgra wszystkie te pety…”): bryły z podglądu Pawła według arkuszy assets/refs/pety_bagno/ (tools/studio/pety_bagna_podglad.luau) —
-    przebudowa_pawla.py, przebudowa_dane/wazeczka.json (tools/pety_przebudowa_eksport.py); kości i klipy jak dotąd.
-    Bez pliku danych — dotychczasowe klocki (zbuduj_klocki)."""
-    if przebudowa_pawla.jest(ID):
-        return przebudowa_pawla.zbuduj(ID, "Ważeczka", _klipy, PALETA)
-    return zbuduj_klocki()
-
-
-def zbuduj_klocki():
     p = Postac(ID, "Ważeczka", typ="stwor", skala=1.0, faza=0.06, paleta=PALETA)
     p.kosc("Tulow", "Root", staw=(0, Y_LOTU, 0), czesc=(0.5, 0.5, 0.62), srodek=(0, 0, 0))
     p.kosc("Glowa", "Tulow", staw=(0, Y_LOTU + 0.05, 0.3), czesc=(0.78, 0.62, 0.6), srodek=(0, 0.06, 0.28))

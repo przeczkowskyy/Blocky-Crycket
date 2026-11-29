@@ -35,45 +35,12 @@ USTAWIENIA = {
                     "rasa": "Race", "czekaj_s": 6.0, "maks_s": 90.0},
     "model": {"mapa": "MiasteczkoBazar", "brama": "BramaLesna", "lewe": "WrotaLewe", "prawe": "WrotaPrawa", "skrzydlo": "Wrota"},
     "teleport": {"kontener": "MiasteczkoBazarGra", "folder": "Punkty", "czesc": "E brama_lesna", "podpowiedz": "Podpowiedz"},
-    # klucz daje król przy bramie (29.11, wariant (a) z raportu dla Karola): klient prosi w chwili złapania klucza,
-    # serwer sprawdza odległość od bramy i odstęp (nie po 5 s jak dawniej)
-    "klucz": {"zasieg": 34.0, "odstep_s": 2.0},
-    # tryb próby w Studio (życzenie Pawła 29.11): scenka króla przy każdym wejściu, stan bramy tylko w pamięci serwera
-    # (bez zapisu w profilu); wyłączenie: atrybut kontenera ScenkaZawsze = false; poza Studio zawsze wyłączony
-    "tryb_proby": {"atrybut": "ScenkaZawsze"},
-    # król przy bramie (swiat/postacie/npc_krol.py → zrodla/RigKrola.luau przez dane_krola.py); położenia względem
-    # ramki bramy (x w bok, z ku miasteczku), bez liczb świata w kodzie
-    "krol": {
-        "miejsce": [-7.0, 0.0, 9.0], "patrz": [0.0, 0.0, 26.0], "skala": 1.12, "zasieg_startu": 11.0,
-        "widac_z": 160.0, "rusza_z": 60.0, "imie": "King Acorn", "rola": "Forest Gate",
-        "lot_klucza_s": 0.8, "wysokosc_lotu": 4.2,
-    },
-    # modele z Blendera (swiat/postacie/klucze_bram.py → ReplicatedStorage/KluczeBram); bez nich — klocki jak dawniej
-    "modele": {"kontener": "KluczeBram", "klucz": "klucz_las", "klodka": "klodka_las", "ogniwo": "ogniwo_las",
-               "skala_klucza": 0.82, "skala_klodki": 1.45, "skala_ogniwa": 1.15},
-    # dźwięki: biblioteka Robloxa (pyk, huk, blysk, fanfara — te same co w scence jajka Pawła) i arkusz efektów gry
-    # (swiat/dzwiek_gra, zasób 93573204965127, odcinki w sekundach); nic nie jest wgrywane
-    "dzwieki": {
-        "dymek": {"id": 106984966606682, "glosnosc": 0.6},
-        "rzut": {"id": 93573204965127, "poczatek": 43.5027, "koniec": 44.8285, "glosnosc": 0.7},
-        "zlapanie": {"id": 130378474223829, "glosnosc": 0.6},
-        "brzdek": {"id": 93573204965127, "poczatek": 21.3673, "koniec": 22.3, "glosnosc": 0.45, "tempo": 1.25},
-        "skok": {"id": 93573204965127, "poczatek": 45.1785, "koniec": 45.8346, "glosnosc": 0.6},
-        "wbicie": {"id": 93573204965127, "poczatek": 15.7666, "koniec": 16.0076, "glosnosc": 0.9, "tempo": 0.8},
-        "przekrecenie": {"id": 93573204965127, "poczatek": 15.7666, "koniec": 16.0076, "glosnosc": 0.9, "tempo": 0.55},
-        "pekniecie": {"id": 94978851787238, "glosnosc": 0.7},
-        "metal": {"id": 93573204965127, "poczatek": 2.977, "koniec": 4.2, "glosnosc": 0.5},
-        "lancuchy": {"id": 93573204965127, "poczatek": 21.3673, "koniec": 23.047, "glosnosc": 0.55, "tempo": 0.62},
-        "wrota": {"id": 93573204965127, "poczatek": 29.676, "koniec": 32.8937, "glosnosc": 0.5, "tempo": 0.8},
-        "fanfara": {"id": 9045751375, "glosnosc": 0.5},
-        "znika": {"id": 93573204965127, "poczatek": 37.1278, "koniec": 39.7109, "glosnosc": 0.6},
-        "blysk": {"id": 130378474223829, "glosnosc": 0.5},
-    },
+    "klucz": {"opoznienie_s": 5.0, "awaryjnie_s": 40.0, "promien_miasteczka": 150.0, "krok_s": 0.5},
     "otwarcie": {"zasieg": 24.0, "odstep_s": 3.0, "przytrzymanie_s": 1.3, "zasieg_prompta": 10.0, "klawisz": "E"},
     "teksty": {
         "obiekt": "Forest Gate", "akcja": "Unlock",
         "klucz_tytul": "Forest Gate Key", "klucz_opis": "You found a key!", "klucz_podpowiedz": "Hold E at the gate",
-        "dymek": "OPEN!", "krol_klucz": "TAKE THIS KEY!", "kot_klucz": "GOT IT!", "krol_pa": "GOOD LUCK!",
+        "dymek": "OPEN!",
     },
     "dymek": {"obraz": "rbxassetid://105383434661458", "kolor": "E8452C", "proporcje": 1.3154},   # DymekKomiks (grafika Pawła)
     # scenka (sekundy od naciśnięcia E po przytrzymaniu) — jedna oś czasu, wszystko w ScenkaBramy.luau
@@ -83,9 +50,6 @@ USTAWIENIA = {
         "najazd": [6.4, 8.8], "trzymanie_do": 9.2, "powrot": [9.2, 10.7], "koniec": 10.9, "kat_otwarcia": 88.0,
         "kamera": {"odleglosc": 13.5, "w_bok": 5.0, "wysokosc": 2.2, "fov": 58.0, "cel_y": 8.0},   # 28.11: dymek OPEN! cały w kadrze (16:9 i 19.5:9)
         "sprzatanie_po_s": 4.0,
-        # dalszy ciąg scenki króla (29.11): klucz już tkwi w kłódce (wbił go kot), więc zegar startuje od przekręcenia,
-        # kamera dojeżdża z ujęcia skoku do K1, dymek OPEN! przy przekręceniu; bez powrotu kamery (pożegnanie króla)
-        "kontynuacja": {"start": 3.7, "kamera_s": 0.6, "dymek": [3.8, 5.2], "koniec": 9.0},
     },
     "scena_test": {"atrybut_pauzy": "ScenaPauza"},     # haczyk próby: zatrzymuje zegar scenki w podanej sekundzie
 }
@@ -115,7 +79,7 @@ def luau_wartosc(v, wc=0):
     if isinstance(v, dict):
         pozycje = []
         for k, x in v.items():
-            klucz = k if re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", k) and k not in ("and", "or", "not", "end", "nil", "do", "if", "in", "for", "then", "else", "local", "function", "repeat", "until", "while", "return", "break", "true", "false", "elseif") else "[%s]" % luau_napis(k)
+            klucz = k if re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", k) and k not in ("and", "or", "not", "end", "nil") else "[%s]" % luau_napis(k)
             pozycje.append(tab + "%s = %s,\n" % (klucz, luau_wartosc(x, wc + 1)))
         return "{\n" + "".join(pozycje) + kon + "}"
     raise TypeError(type(v))

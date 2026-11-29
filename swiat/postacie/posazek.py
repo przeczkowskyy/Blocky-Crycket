@@ -132,27 +132,3 @@ def _klipy(p):
 
     klip_radosc(p, "Tulow", wysokosc=0.55, dodatki=lambda k: rece(k, 15, 36))
     klip_wyklucie(p, "Tulow", glebokosc=1.0, wyskok=0.8, dodatki=lambda k: rece(k, 12, 30))
-    _popis(p)
-
-
-def _popis(p):
-    """Popis epickiego (29.11.2026, Paweł; wzór RuchPetow w tools/studio/pety_dzungli_podglad.luau): głowa bożka
-    unosi się i robi pełny obrót (kl. 30 — w grze mała fala światła), ręce w górę, pióropusz podskakuje."""
-    k = p.klip("popis", 48, petla=False)
-    k.klucz(0, "Glowa", przes=(0, 0, 0), obrot=(0, 0, 0))
-    k.klucz(8, "Glowa", przes=(0, 0.22, 0), obrot=(0, 0, 0), wyg="liniowo")
-    k.klucz(30, "Glowa", przes=(0, 0.22, 0), obrot=(0, 360, 0))
-    k.klucz(40, "Glowa", przes=(0, 0, 0), obrot=(0, 360, 0))
-    k.klucz(48, "Glowa", przes=(0, 0, 0), obrot=(0, 360, 0))
-    for s, zn in (("L", 1), ("P", -1)):
-        k.klucz(0, "Reka" + s, obrot=(0, 0, 0))
-        k.klucz(12, "Reka" + s, obrot=(-120, 0, zn * 15))
-        k.klucz(30, "Reka" + s, obrot=(-120, 0, zn * 25))
-        k.klucz(40, "Reka" + s, obrot=(0, 0, 0))
-    k.klucz(0, "Pioropusz", przes=(0, 0, 0), obrot=(0, 0, 0))
-    k.klucz(30, "Pioropusz", przes=(0, 0.12, 0), obrot=(0, 0, 8))
-    k.klucz(34, "Pioropusz", przes=(0, 0, 0), obrot=(0, 0, -6))
-    k.klucz(40, "Pioropusz", przes=(0, 0, 0), obrot=(0, 0, 0))
-    k.klucz(0, "Tulow", przes=(0, 0, 0))
-    k.klucz(30, "Tulow", przes=(0, -0.05, 0))
-    k.klucz(36, "Tulow", przes=(0, 0, 0))

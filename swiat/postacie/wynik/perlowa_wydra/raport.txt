@@ -2,14 +2,14 @@ RAPORT — perlowa_wydra
 PERŁOWA WYDRA — pet legendarny z jajka Bagna (próba swiat/pety_proba, 17.11.2026; status: propozycja, własny projekt).
 
 Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
-Źródło: swiat/postacie/perlowa_wydra.py · wygenerowano 29.11.2026 poleceniem:
+Źródło: swiat/postacie/perlowa_wydra.py · wygenerowano 17.11.2026 poleceniem:
   python -B swiat/postacie/przebuduj.py perlowa_wydra
 Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
 
 PODSUMOWANIE
 - modele z kośćmi: perlowa_wydra
 - przedmioty (akcesoria): 0
-- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 7 plików, zgodnych 7
+- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 6 plików, zgodnych 6
 - ostrzeżenia z raportu: 0; uwagi podglądu: 1
 
 ZNANE SŁABOŚCI
@@ -17,30 +17,28 @@ ZNANE SŁABOŚCI
 - Wąsy są cienkie (0,025) — z daleka znikają.
 
 MODEL perlowa_wydra „Perłowa Wydra” (stwor)
-  wymiary ciała: 2,12 × 2,65 × 1,47; z akcesoriami: 2,12 × 2,65 × 1,47
-  trójkąty: 5512 (siatek: 9)
+  wymiary ciała: 1,29 × 2,71 × 2,70; z akcesoriami: 1,29 × 2,71 × 2,70
+  trójkąty: 1776 (siatek: 9)
   kości (10): Root, Tulow, Glowa, LapaL, NogaL, LapaP, NogaP, Ogon, Ogon2, Perla
-  klipy: spoczynek 60 kl. 2,00 s pętla, chod 20 kl. 0,67 s pętla, radosc 36 kl. 1,20 s jednorazowy, wyklucie 30 kl. 1,00 s jednorazowy, popis 54 kl. 1,80 s jednorazowy
+  klipy: spoczynek 60 kl. 2,00 s pętla, chod 20 kl. 0,67 s pętla, radosc 36 kl. 1,20 s jednorazowy, wyklucie 30 kl. 1,00 s jednorazowy
   punkty zaczepienia: RootAttachment, GlowaAttachment
 
 UWAGI PODGLĄDU
 - klip spoczynek: Perla.obrot — klatka 0 ≠ klatka 60, pętla skoczy
 
 KONTROLA EKSPORTÓW
-- perlowa_wydra.fbx: siatki 11, kości 10, trójkąty 5536, wzrost 2.65 st., akcje brak -> ZGODNE
-- perlowa_wydra__spoczynek.fbx: siatki 11, kości 10, trójkąty 5536, wzrost 2.65 st., akcje perlowa_wydra|Scene 1-61 -> ZGODNE
-- perlowa_wydra__chod.fbx: siatki 11, kości 10, trójkąty 5536, wzrost 2.65 st., akcje perlowa_wydra|Scene 1-21 -> ZGODNE
-- perlowa_wydra__radosc.fbx: siatki 11, kości 10, trójkąty 5536, wzrost 2.65 st., akcje perlowa_wydra|Scene 1-37 -> ZGODNE
-- perlowa_wydra__wyklucie.fbx: siatki 11, kości 10, trójkąty 5536, wzrost 2.65 st., akcje perlowa_wydra|Scene 1-31 -> ZGODNE
-- perlowa_wydra__popis.fbx: siatki 11, kości 10, trójkąty 5536, wzrost 2.65 st., akcje perlowa_wydra|Scene 1-55 -> ZGODNE
-- perlowa_wydra.glb: siatki 11, kości 10, trójkąty 5536, wzrost 2.65 st., akcje chod 0-20, popis 0-54, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE
+- perlowa_wydra.fbx: siatki 11, kości 10, trójkąty 1800, wzrost 2.71 st., akcje brak -> ZGODNE
+- perlowa_wydra__spoczynek.fbx: siatki 11, kości 10, trójkąty 1800, wzrost 2.71 st., akcje perlowa_wydra|Scene 1-61 -> ZGODNE
+- perlowa_wydra__chod.fbx: siatki 11, kości 10, trójkąty 1800, wzrost 2.71 st., akcje perlowa_wydra|Scene 1-21 -> ZGODNE
+- perlowa_wydra__radosc.fbx: siatki 11, kości 10, trójkąty 1800, wzrost 2.71 st., akcje perlowa_wydra|Scene 1-37 -> ZGODNE
+- perlowa_wydra__wyklucie.fbx: siatki 11, kości 10, trójkąty 1800, wzrost 2.71 st., akcje perlowa_wydra|Scene 1-31 -> ZGODNE
+- perlowa_wydra.glb: siatki 11, kości 10, trójkąty 1800, wzrost 2.71 st., akcje chod 0-20, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE
 
 PLIKI
 - perlowa_wydra.blend
 - perlowa_wydra.fbx
 - perlowa_wydra.glb
 - perlowa_wydra__chod.fbx
-- perlowa_wydra__popis.fbx
 - perlowa_wydra__radosc.fbx
 - perlowa_wydra__spoczynek.fbx
 - perlowa_wydra__wyklucie.fbx
@@ -48,8 +46,5 @@ PLIKI
 - perlowa_wydra_ikona.png
 - perlowa_wydra_plansza.jpg
 - perlowa_wydra_tekstury/
-- perlowa_wydra_popis.mp4
-- perlowa_wydra_popis_klatki.jpg
-- perlowa_wydra_popis_z_filmu.jpg
 - raport.json
 - raport.txt

@@ -24,9 +24,8 @@ function L.doProfilu(D, st)
 	return { v = D.wersja, klucz = st.klucz == true, otwarta = st.otwarta == true }
 end
 
--- czy dać klucz teraz — prośba klienta, gdy kot łapie klucz rzucony przez króla (29.11, zamiast klucza po 5 s);
--- ctx: wczytany, odleglosc (od bramy; nil = brak postaci), s_od_ostatniej (nil = pierwsza prośba) → { dac, powod }
-function L.kluczOdKrola(D, st, ctx)
+-- czy dać klucz teraz; ctx: wczytany, w_miasteczku, ma_rase, s_w_miasteczku, s_od_wejscia → { dac, powod }
+function L.kluczPoWejsciu(D, st, ctx)
 	local K = D.klucz
 	if st.otwarta or st.klucz then
 		return { dac = false, powod = "juz_ma" }
@@ -34,13 +33,19 @@ function L.kluczOdKrola(D, st, ctx)
 	if not ctx.wczytany then
 		return { dac = false, powod = "profil" }
 	end
-	if ctx.odleglosc == nil or ctx.odleglosc > K.zasieg then
-		return { dac = false, powod = "za_daleko" }
+	if not ctx.w_miasteczku then
+		return { dac = false, powod = "poza_miasteczkiem" }
 	end
-	if ctx.s_od_ostatniej ~= nil and ctx.s_od_ostatniej < K.odstep_s then
-		return { dac = false, powod = "zbyt_szybko" }
+	if ctx.s_w_miasteczku < K.opoznienie_s then
+		return { dac = false, powod = "czeka" }
 	end
-	return { dac = true, powod = "od_krola" }
+	if ctx.ma_rase then
+		return { dac = true, powod = "wybrana_rasa" }
+	end
+	if ctx.s_od_wejscia >= K.awaryjnie_s then
+		return { dac = true, powod = "po_czasie" }
+	end
+	return { dac = false, powod = "czeka_na_rase" }
 end
 
 -- czy wolno zacząć otwieranie; ctx: odleglosc (nil = brak postaci), s_od_ostatniej (nil = pierwsza próba) → { ok, powod }
@@ -100,8 +105,8 @@ function L.sprawdzPrzypadki(D)
 			wynik = L.zProfilu(p.wpis)
 		elseif p.f == "doProfilu" then
 			wynik = L.doProfilu(D, p.stan)
-		elseif p.f == "kluczOdKrola" then
-			wynik = L.kluczOdKrola(D, p.stan, p.ctx)
+		elseif p.f == "kluczPoWejsciu" then
+			wynik = L.kluczPoWejsciu(D, p.stan, p.ctx)
 		elseif p.f == "otworz" then
 			wynik = L.otworz(D, p.stan, p.ctx)
 		elseif p.f == "poKluczu" then

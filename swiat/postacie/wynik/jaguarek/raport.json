@@ -251,13 +251,6 @@
      "fps": 30,
      "sekundy": 1.0,
      "petla": false
-    },
-    {
-     "n": "popis",
-     "dlugosc": 54,
-     "fps": 30,
-     "sekundy": 1.8,
-     "petla": false
     }
    ],
    "akcesoria": [],
@@ -271,7 +264,6 @@
   "jaguarek__chod.fbx: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje jaguarek|Scene 1-23 -> ZGODNE",
   "jaguarek__radosc.fbx: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje jaguarek|Scene 1-37 -> ZGODNE",
   "jaguarek__wyklucie.fbx: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje jaguarek|Scene 1-31 -> ZGODNE",
-  "jaguarek__popis.fbx: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje jaguarek|Scene 1-55 -> ZGODNE",
-  "jaguarek.glb: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje chod 0-22, popis 0-54, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE"
+  "jaguarek.glb: siatki 10, kości 9, trójkąty 14040, wzrost 2.25 st., akcje chod 0-22, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE"
  ]
 }

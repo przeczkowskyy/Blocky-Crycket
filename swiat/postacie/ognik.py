@@ -16,7 +16,6 @@ Klipy: spoczynek (unosi się, płomień faluje, iskry krążą), chod (sunie poc
 import math
 
 from swiat.postacie.biblioteka.postac import Postac
-from swiat.postacie import przebudowa_pawla
 from swiat.postacie.pety_lesne import klip_radosc, klip_wyklucie, oczy
 
 ID = "ognik"
@@ -32,15 +31,6 @@ ISKRY = [("Iskra1", 1.1, 0.25, 20), ("Iskra2", 1.0, -0.2, 200)]
 
 
 def zbuduj():
-    """Od 29.11.2026 (Karol: „niechaj wgra wszystkie te pety…”): bryły z podglądu Pawła według arkuszy assets/refs/pety_bagno/ (tools/studio/pety_bagna_podglad.luau) —
-    przebudowa_pawla.py, przebudowa_dane/ognik.json (tools/pety_przebudowa_eksport.py); kości i klipy jak dotąd.
-    Bez pliku danych — dotychczasowe klocki (zbuduj_klocki)."""
-    if przebudowa_pawla.jest(ID):
-        return przebudowa_pawla.zbuduj(ID, "Ognik", _klipy, PALETA)
-    return zbuduj_klocki()
-
-
-def zbuduj_klocki():
     p = Postac(ID, "Ognik", typ="stwor", skala=1.0, faza=0.07, paleta=PALETA)
     p.kosc("Tulow", "Root", staw=(0, Y_SRODKA, 0), czesc=CIALO, srodek=(0, 0, 0))
     # płomień wyrasta z czubka ciała (podstawa schowana w elipsoidzie) i zawija się do tyłu
@@ -133,38 +123,6 @@ def _klipy(p):
 
     klip_radosc(p, "Tulow", wysokosc=0.9, dodatki=lambda k: dodatki(k, 15, 36))
     klip_wyklucie(p, "Tulow", glebokosc=1.6, wyskok=1.0, dodatki=lambda k: dodatki(k, 12, 30))
-    _popis(p)
-
-
-
-def _popis(p):
-    """Popis epickiego (29.11.2026, Paweł): ognik podskakuje w latarni, płomień strzela w górę i wiruje
-    (kl. 16 — w grze mała fala światła), kciuk w górę, iskry krążą dwa razy szybciej."""
-    k = p.klip("popis", 42, petla=False)
-    k.klucz(0, "Tulow", przes=(0, 0, 0))
-    k.klucz(16, "Tulow", przes=(0, 0.35, 0))
-    k.klucz(28, "Tulow", przes=(0, 0.05, 0))
-    k.klucz(42, "Tulow", przes=(0, 0, 0))
-    k.klucz(0, "Plomien", obrot=(0, 0, 0))
-    k.klucz(12, "Plomien", obrot=(-10, 0, 14))
-    k.klucz(16, "Plomien", obrot=(-14, 0, -14))
-    k.klucz(20, "Plomien", obrot=(-10, 0, 12))
-    k.klucz(30, "Plomien", obrot=(0, 0, 0))
-    k.klucz(0, "Plomyk", obrot=(0, 0, 0))
-    k.klucz(14, "Plomyk", obrot=(0, 0, 25))
-    k.klucz(18, "Plomyk", obrot=(0, 0, -25))
-    k.klucz(22, "Plomyk", obrot=(0, 0, 20))
-    k.klucz(32, "Plomyk", obrot=(0, 0, 0))
-    for s, zn in (("L", 1), ("P", -1)):
-        k.klucz(0, "Raczka" + s, obrot=(0, 0, 0))
-        k.klucz(14, "Raczka" + s, obrot=(0, 0, zn * 75))
-        k.klucz(30, "Raczka" + s, obrot=(0, 0, zn * 60))
-        k.klucz(42, "Raczka" + s, obrot=(0, 0, 0))
-    k.klucz(0, "Smuga", obrot=(0, 0, 0))
-    k.klucz(16, "Smuga", obrot=(0, 0, 18))
-    k.klucz(28, "Smuga", obrot=(0, 0, -12))
-    k.klucz(42, "Smuga", obrot=(0, 0, 0))
-    _iskry(k, 42, 2)
 
 
 def _iskry(k, dl, obroty):

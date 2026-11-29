@@ -33,12 +33,6 @@
 	efekty były bardziej komiksowe”): dźwięki z darmowej biblioteki Robloxa (tabela DZWIEKI — nic nie jest wgrywane)
 	i komiksowe dodatki pokazu: linie skupienia, ramka kadru, wybuch z grafiki dymka za petem, napis na banderoli
 	z cieniem, iskry-romby.
-	29.11 wieczorem (agent Karola, zadanie Pawła „dopracować animację trafienia rzadkich petów”; Karol: „leć wszystko”,
-	pytanie 128 — wariant b, zostaje z poprawkami): epicki i legendarny pet po wyłonieniu robi swój popis (klip „popis”
-	z modelu, ten sam co w grze przy graczu — swiat/postacie/<id>.py), a w chwili uderzenia popisu idzie fala, dźwięk
-	i dymek peta (np. jaguar „ROAR!” → „mew”; dane: efekty_rzadkosci w DanePetow). Brakujące dźwięki z arkusza efektów
-	gry (ARKUSZ niżej — zasób już wgrany, ten sam co w bramie i BONK; nic nowego nie wgrywano): świst przy wyrastaniu
-	słońca, czar przy epickim, brzdęk przy iskrach-rombach, pyknięcia konfetti, dżingiel przy „JACKPOT!”, ryk jaguara.
 ]]
 
 local Players = game:GetService("Players")
@@ -69,11 +63,6 @@ local DYMEK = "rbxassetid://105383434661458" -- DymekKomiks (grafika Pawła, 855
 local DZWIEKI: { [string]: number } = { trzask1 = 9113959343, trzask2 = 9113959332, trzask3 = 9113959071, trzask4 = 9113958797,
 	pyk = 106984966606682, narastanie = 94077390731779, huk = 94978851787238, serce = 132163421525060, blysk = 130378474223829,
 	fanfara = 9045751375, werbel = 9042819908 }
--- arkusz efektów gry (assets/audio/arkusz/sfx_arkusz_a.json, zasób 93573204965127 — wgrany 17.11, ten sam w bramie i BONK):
--- odcinek = { początek, koniec } w sekundach; dzwiek() gra go od początku i ucina na końcu
-local ARKUSZ = 93573204965127
-local ODCINKI: { [string]: { number } } = { swist = { 29.676, 31.2 }, czar = { 37.1278, 39.7109 }, dzingiel = { 0.25, 2.627 },
-	brzdek = { 21.3673, 22.1 }, plusk = { 15.042, 15.4167 }, ryk = { 33.2437, 35.4 }, smig = { 45.1785, 45.8346 } }
 
 type Lot = { czesc: BasePart, pos: Vector3, obrot: CFrame, v: Vector3, w: Vector3, t0: number }
 type PokazPeta = { model: Model?, kotwica: BasePart, gui: BillboardGui, zywy: boolean }
@@ -121,13 +110,9 @@ end
 ------------------------------------------------------------------ dźwięki
 -- zrodlo = część w świecie (dźwięk słychać z miejsca jaja — dla graczy obok) albo nil (dźwięk kupującego, bez miejsca)
 local function dzwiek(nazwa: string, glosnosc: number, predkosc: number?, zrodlo: Instance?, od: number?): Sound?
-	local odcinek = ODCINKI[nazwa]
-	local id = if odcinek then ARKUSZ else DZWIEKI[nazwa]
+	local id = DZWIEKI[nazwa]
 	if not id then
 		return nil
-	end
-	if odcinek then
-		od = odcinek[1]
 	end
 	local snd = Instance.new("Sound")
 	snd.Name = "JajkoDzwiek_" .. nazwa
@@ -147,13 +132,6 @@ local function dzwiek(nazwa: string, glosnosc: number, predkosc: number?, zrodlo
 	snd.Ended:Once(function()
 		snd:Destroy()
 	end)
-	if odcinek then -- odcinek arkusza: stop na końcu odcinka (z poprawką na tempo)
-		task.delay((odcinek[2] - odcinek[1]) / (predkosc or 1), function()
-			if snd.Parent then
-				snd:Destroy()
-			end
-		end)
-	end
 	task.delay(9, function()
 		if snd.Parent then
 			snd:Destroy()
@@ -168,9 +146,6 @@ task.spawn(function() -- wczytanie z wyprzedzeniem, żeby pierwszy trzask nie sp
 		snd.SoundId = "rbxassetid://" .. tostring(id)
 		table.insert(lista, snd)
 	end
-	local arkusz = Instance.new("Sound")
-	arkusz.SoundId = "rbxassetid://" .. tostring(ARKUSZ)
-	table.insert(lista, arkusz)
 	pcall(function()
 		ContentProvider:PreloadAsync(lista)
 	end)
@@ -288,25 +263,6 @@ end
 
 local WZLOT_S = 0.9 -- tyle pet wznosi się z rdzenia i rośnie
 
--- popis rzadkiego peta (29.11, agent Karola): ustawienia z DanePetow.efekty_rzadkosci.pety[<id>] — ułamek klipu
--- „popis”, w którym jest uderzenie, i napisy dymków (tylko u peta, który je ma)
-local function efektPeta(petId: string): any
-	local k = workspace:FindFirstChild("PetyProba")
-	local mod = k and k:FindFirstChild("Moduly")
-	local dane = mod and mod:FindFirstChild("DanePetow")
-	if not (dane and dane:IsA("ModuleScript")) then
-		return nil
-	end
-	local ok, Dp = pcall(require, dane)
-	if not ok or type(Dp) ~= "table" then
-		return nil
-	end
-	local er = (Dp :: any).efekty_rzadkosci
-	return if type(er) == "table" and type(er.pety) == "table" then er.pety[petId] else nil
-end
--- woła ją wylonPeta w chwili uderzenia popisu; ustawiana niżej (fala, dźwięk i dymek są zdefiniowane dalej)
-local naUderzeniuPopisu: (Jajko, string, Color3, any) -> () = function() end
-
 local function wylonPeta(j: Jajko, wynik: any, kolor: Color3)
 	schowajPeta(j)
 	local s = j.skala
@@ -380,8 +336,6 @@ local function wylonPeta(j: Jajko, wynik: any, kolor: Color3)
 		local t0 = os.clock()
 		local u: any = nil
 		local napisy = false
-		local uderzyl = false
-		local efekt = efektPeta(tostring(wynik.pet))
 		while p.zywy do
 			local dt = RunService.RenderStepped:Wait()
 			if not p.zywy then
@@ -404,9 +358,7 @@ local function wylonPeta(j: Jajko, wynik: any, kolor: Color3)
 					model:ScaleTo(skalaPeta)
 					local okU, uchwyt = pcall(function()
 						local h = R.uchwyt(model, D, skalaPeta)
-						-- rzadki pet (ma klip „popis”) od razu robi swój popis, reszta — radość
-						if h and not (D.klipy and D.klipy.popis and R.graj(h, "popis", 1, "spoczynek"))
-							and not R.graj(h, "radosc", 1, "spoczynek") then
+						if h and not R.graj(h, "radosc", 1, "spoczynek") then
 							R.graj(h, "spoczynek")
 						end
 						return h
@@ -417,13 +369,6 @@ local function wylonPeta(j: Jajko, wynik: any, kolor: Color3)
 				model:PivotTo(CFrame.new(poz) * obrot * CFrame.new(-srodek * model:GetScale()))
 				if u then
 					pcall(R.krok, u, dt)
-					if not uderzyl and u.klip == "popis" then
-						local dl = R.dlugosc(D, "popis")
-						if dl > 0 and u.t / dl >= (if efekt and efekt.uderzenie then efekt.uderzenie else 0.5) then
-							uderzyl = true
-							task.spawn(naUderzeniuPopisu, j, tostring(wynik.pet), kolor, efekt)
-						end
-					end
 				end
 			end
 			if not napisy and a >= 0.75 then
@@ -1146,7 +1091,6 @@ local function iskraKomiksu(k: Kino, x: number, y: number, rozmiar: number, kolo
 		f.Parent = k.gui
 		TS:Create(sc, TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 		TS:Create(f, TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Rotation = 225 }):Play()
-		dzwiek("brzdek", 0.22, 1.3 + math.random() * 0.5) -- iskra „brzdęk”
 		task.wait(0.5)
 		local zn = TS:Create(sc, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Scale = 0 })
 		zn:Play()
@@ -1386,8 +1330,6 @@ local function pokazStart(j: Jajko, kolor: Color3, poziom: number, kino: Kino?):
 		obrazWybuchu.Rotation = 4 * math.sin(t * 2.3)
 	end)
 	local s = j.skala
-	-- świst wyrastającego słońca (u kupującego bez miejsca, u innych z miejsca jaja)
-	dzwiek("swist", if poziom >= 2 then 0.8 else 0.55, if poziom >= 2 then 0.9 else 1.15, if kino then nil else j.rdzen)
 	if poziom >= 2 then
 		for i = 0, 2 do
 			task.delay(i * 0.18, falaSwiatla, j, kolor, (9 + i * 3) * s, 0.8)
@@ -1412,7 +1354,6 @@ local function pokazStart(j: Jajko, kolor: Color3, poziom: number, kino: Kino?):
 	else
 		falaSwiatla(j, kolor, 6.5 * s, 0.6)
 		p.iskry = gwiazdki(j, kolor, 35, 0)
-		dzwiek("czar", 0.6, 1.1, if kino then nil else j.rdzen) -- epicki: magiczny błysk
 		if kino then
 			blysk(kino, kolor, 0.45, 0.4)
 			wstrzas(0.18 * s, 0.35)
@@ -1432,8 +1373,6 @@ local function pokazTytul(p: Pokaz, kino: Kino, wynik: any, kolor: Color3)
 		dzwiek("fanfara", 0.75)
 		linieSkupienia(kino, kolor, 30, 1.0)
 		konfetti(kino, kolor, 70, 4.6)
-		dzwiek("plusk", 0.55, 1.4)
-		task.delay(0.12, dzwiek, "plusk", 0.45, 1.75)
 		task.delay(0.5, function()
 			if kino.gui.Parent then
 				dymek(kino.gui, "WOW!", 0.2, 0.3, "E8452C", 0.3, true)
@@ -1444,7 +1383,6 @@ local function pokazTytul(p: Pokaz, kino: Kino, wynik: any, kolor: Color3)
 			if kino.gui.Parent then
 				dymek(kino.gui, "JACKPOT!", 0.19, 0.58, "3FAE4F", 0.3, true)
 				dzwiek("pyk", 0.6, 1.15)
-				dzwiek("dzingiel", 0.55, 1.05)
 			end
 		end)
 	else
@@ -1471,35 +1409,6 @@ local function pokazKoniec(p: Pokaz)
 			p.iskry:Destroy()
 		end
 	end)
-end
-
--- uderzenie popisu rzadkiego peta w scence (29.11, agent Karola): fala światła od jaja, dźwięk (ryk jaguara, u innych
--- czar albo dżingiel) i — u kupującego — dymek peta z danych (np. „ROAR!”, po chwili „mew”)
-local kinaJajek: { [Jajko]: Kino } = {}
-naUderzeniuPopisu = function(j: Jajko, petId: string, kolor: Color3, efekt: any)
-	local s = j.skala
-	local kino = kinaJajek[j]
-	falaSwiatla(j, kolor, 5.5 * s, 0.7)
-	local mowi = type(efekt) == "table" and type(efekt.dymek) == "string"
-	if petId == "jaguarek" then
-		dzwiek("ryk", if kino then 0.8 else 0.6, 1.55, if kino then nil else j.rdzen) -- mały kot, wysoki ryk
-	else
-		dzwiek(if mowi then "smig" else "czar", 0.55, 1.2, if kino then nil else j.rdzen)
-	end
-	if kino then
-		wstrzas(0.16 * s, 0.35)
-		if mowi then
-			dymek(kino.gui, efekt.dymek, 0.71, 0.42, tostring(efekt.dymek_kolor or "E8452C"), 0.3)
-			if type(efekt.dymek2) == "string" then
-				task.delay(1.1, function()
-					if kino.gui.Parent then
-						dymek(kino.gui, efekt.dymek2, 0.66, 0.56, tostring(efekt.dymek2_kolor or "2F9BE8"), 0.17)
-						dzwiek("pyk", 0.4, 1.6)
-					end
-				end)
-			end
-		end
-	end
 end
 
 -- finał jak w artefakcie: całe jajo -> kawałki; prawa górna część odlatuje, po chwili lewa; rdzeń, słup, iskry
@@ -1605,7 +1514,6 @@ local function wyklucie(j: Jajko, wynik: any, zKinem: boolean?)
 		local okK, wynikK = pcall(kinoStart, j)
 		kino = if okK then wynikK else nil
 	end
-	kinaJajek[j] = kino
 	if not kino then
 		-- inni gracze: całość od razu (trzęsienie narasta przez 1,5 s jak w artefakcie)
 		local t0 = os.clock()
@@ -1617,7 +1525,6 @@ local function wyklucie(j: Jajko, wynik: any, zKinem: boolean?)
 		end
 		finalWyklucia(j, wynik, kolor, nil)
 		spoczynek(j)
-		kinaJajek[j] = nil
 		j.model:SetAttribute("Wyklucie", nil)
 		if zKinem then
 			sygnalPetow("koniec", j.korzen.Position) -- kupujący bez kina (nie udało się go włączyć)
@@ -1665,7 +1572,6 @@ local function wyklucie(j: Jajko, wynik: any, zKinem: boolean?)
 	end
 	spoczynek(j)
 	j.model:SetAttribute("Wyklucie", nil)
-	kinaJajek[j] = nil
 	pcall(kinoKoniec, k)
 	sygnalPetow("koniec", j.korzen.Position)
 	pcall(function()

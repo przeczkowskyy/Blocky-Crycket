@@ -16,7 +16,6 @@ Klipy: spoczynek, chod (kłus po przekątnej, pętla), radosc (podskok z merdani
 import math
 
 from swiat.postacie.biblioteka.postac import Postac
-from swiat.postacie import przebudowa_pawla
 from swiat.postacie.pety_lesne import klip_radosc, klip_wyklucie, lata, model
 
 ID = "lisciolis"
@@ -47,15 +46,6 @@ def _twarz(p, nazwa, x, y, size, kolor, mat="matowy", ksztalt="kula", z=None):
 
 
 def zbuduj():
-    """Od 29.11.2026 (Karol: „niechaj wgra wszystkie te pety…”): bryły z podglądu Pawła tools/studio/pet_lasu_podglad.luau („wersja 1”) —
-    przebudowa_pawla.py, przebudowa_dane/lisciolis.json (tools/pety_przebudowa_eksport.py); kości i klipy jak dotąd.
-    Bez pliku danych — dotychczasowe klocki (zbuduj_klocki)."""
-    if przebudowa_pawla.jest(ID):
-        return przebudowa_pawla.zbuduj(ID, "Liściolis", _klipy, PALETA)
-    return zbuduj_klocki()
-
-
-def zbuduj_klocki():
     p = Postac(ID, "Liściolis", typ="stwor", skala=1.0, faza=0.07, paleta=PALETA)
     (tx, ty, tz), (tw, th, td) = TULOW
     (gx, gy, gz), (gw, gh, gd) = GLOWA

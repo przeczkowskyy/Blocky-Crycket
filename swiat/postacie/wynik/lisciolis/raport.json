@@ -9,241 +9,241 @@
     {
      "nazwa": "Tulow_Geo",
      "kosc": "Tulow",
-     "trojkaty": 1124,
-     "wierzcholki": 582,
+     "trojkaty": 1344,
+     "wierzcholki": 688,
      "wymiary": [
-      0.9,
-      1.457,
-      1.512
+      0.98,
+      0.621,
+      1.28
      ],
      "min": [
-      -0.45,
+      -0.49,
       0.359,
-      -0.711
+      -0.65
      ],
      "max": [
-      0.45,
-      1.816,
-      0.801
+      0.49,
+      0.98,
+      0.63
      ]
     },
     {
      "nazwa": "Glowa_Geo",
      "kosc": "Glowa",
-     "trojkaty": 2740,
-     "wierzcholki": 1422,
+     "trojkaty": 1460,
+     "wierzcholki": 766,
      "wymiary": [
-      1.649,
-      1.004,
-      1.162
+      1.496,
+      1.05,
+      1.38
      ],
      "min": [
-      -0.942,
-      0.962,
-      -0.057
+      -0.748,
+      0.925,
+      -0.355
      ],
      "max": [
-      0.707,
-      1.966,
-      1.105
+      0.748,
+      1.975,
+      1.025
      ]
     },
     {
      "nazwa": "UchoL_Geo",
      "kosc": "UchoL",
-     "trojkaty": 164,
-     "wierzcholki": 86,
+     "trojkaty": 180,
+     "wierzcholki": 94,
      "wymiary": [
-      0.494,
-      0.71,
-      0.172
+      0.519,
+      0.668,
+      0.246
      ],
      "min": [
-      0.169,
-      1.769,
-      0.35
+      0.275,
+      1.911,
+      -0.099
      ],
      "max": [
-      0.663,
-      2.479,
-      0.522
+      0.794,
+      2.579,
+      0.147
      ]
     },
     {
      "nazwa": "LapaPrzodL_Geo",
      "kosc": "LapaPrzodL",
-     "trojkaty": 164,
-     "wierzcholki": 86,
+     "trojkaty": 184,
+     "wierzcholki": 96,
      "wymiary": [
-      0.359,
-      0.531,
-      0.674
+      0.28,
+      0.465,
+      0.29
      ],
      "min": [
-      0.093,
-      0.194,
-      0.216
+      0.11,
+      -0.005,
+      0.115
      ],
      "max": [
-      0.452,
-      0.725,
-      0.89
+      0.39,
+      0.46,
+      0.405
      ]
     },
     {
      "nazwa": "LapaTylL_Geo",
      "kosc": "LapaTylL",
-     "trojkaty": 164,
-     "wierzcholki": 86,
+     "trojkaty": 184,
+     "wierzcholki": 96,
      "wymiary": [
-      0.359,
-      0.531,
-      0.388
+      0.28,
+      0.465,
+      0.29
      ],
      "min": [
-      0.093,
-      0.0,
-      -0.524
+      0.11,
+      -0.005,
+      -0.555
      ],
      "max": [
-      0.452,
-      0.531,
-      -0.136
+      0.39,
+      0.46,
+      -0.265
      ]
     },
     {
      "nazwa": "UchoP_Geo",
      "kosc": "UchoP",
-     "trojkaty": 164,
-     "wierzcholki": 86,
+     "trojkaty": 180,
+     "wierzcholki": 94,
      "wymiary": [
-      0.494,
-      0.71,
-      0.172
+      0.519,
+      0.668,
+      0.246
      ],
      "min": [
-      -0.663,
-      1.769,
-      0.35
+      -0.794,
+      1.911,
+      -0.099
      ],
      "max": [
-      -0.169,
-      2.479,
-      0.522
+      -0.275,
+      2.579,
+      0.147
      ]
     },
     {
      "nazwa": "LapaPrzodP_Geo",
      "kosc": "LapaPrzodP",
-     "trojkaty": 164,
-     "wierzcholki": 86,
+     "trojkaty": 184,
+     "wierzcholki": 96,
      "wymiary": [
-      0.359,
-      0.531,
-      0.387
+      0.28,
+      0.465,
+      0.29
      ],
      "min": [
-      -0.452,
-      0.0,
-      0.194
+      -0.39,
+      -0.005,
+      0.115
      ],
      "max": [
-      -0.093,
-      0.531,
-      0.581
+      -0.11,
+      0.46,
+      0.405
      ]
     },
     {
      "nazwa": "LapaTylP_Geo",
      "kosc": "LapaTylP",
-     "trojkaty": 164,
-     "wierzcholki": 86,
+     "trojkaty": 184,
+     "wierzcholki": 96,
      "wymiary": [
-      0.359,
-      0.531,
-      0.388
+      0.28,
+      0.465,
+      0.29
      ],
      "min": [
-      -0.452,
-      0.0,
-      -0.524
+      -0.39,
+      -0.005,
+      -0.555
      ],
      "max": [
-      -0.093,
-      0.531,
-      -0.136
+      -0.11,
+      0.46,
+      -0.265
      ]
     },
     {
      "nazwa": "Ogon_Geo",
      "kosc": "Ogon",
-     "trojkaty": 240,
-     "wierzcholki": 124,
+     "trojkaty": 288,
+     "wierzcholki": 146,
      "wymiary": [
-      0.546,
-      0.923,
-      0.927
+      0.63,
+      0.895,
+      0.679
      ],
      "min": [
-      -0.273,
-      0.624,
-      -1.362
+      -0.315,
+      0.768,
+      -1.066
      ],
      "max": [
-      0.273,
-      1.547,
-      -0.435
+      0.315,
+      1.663,
+      -0.387
      ]
     },
     {
      "nazwa": "OgonLisc_Geo",
      "kosc": "OgonLisc",
-     "trojkaty": 120,
-     "wierzcholki": 62,
+     "trojkaty": 180,
+     "wierzcholki": 94,
      "wymiary": [
-      0.374,
-      0.59,
-      0.184
+      0.312,
+      0.472,
+      0.241
      ],
      "min": [
-      -0.187,
-      1.37,
-      -1.326
+      -0.156,
+      1.597,
+      -1.125
      ],
      "max": [
-      0.187,
-      1.96,
-      -1.142
+      0.156,
+      2.069,
+      -0.884
      ]
     }
    ],
-   "trojkaty_razem": 5208,
+   "trojkaty_razem": 4368,
    "tekstury": {
     "rozmiar_px": 32,
-    "kolory_materialy": 13
+    "kolory_materialy": 10
    },
    "typ": "stwor",
    "skala": 1.0,
    "wymiary_ciala": [
-    1.649,
-    2.479,
-    2.467
+    1.588,
+    2.584,
+    2.15
    ],
    "wymiary_z_akcesoriami": [
-    1.649,
-    2.479,
-    2.467
+    1.588,
+    2.584,
+    2.15
    ],
    "zakres_z_akcesoriami": [
     [
-     -0.942,
-     0.0,
-     -1.362
+     -0.794,
+     -0.005,
+     -1.125
     ],
     [
-     0.707,
-     2.479,
-     1.105
+     0.794,
+     2.579,
+     1.025
     ]
    ],
    "kosci": [
@@ -303,11 +303,11 @@
  ],
  "uwagi_podgladu": [],
  "kontrola": [
-  "lisciolis.fbx: siatki 12, kości 11, trójkąty 5232, wzrost 2.48 st., akcje brak -> ZGODNE",
-  "lisciolis__spoczynek.fbx: siatki 12, kości 11, trójkąty 5232, wzrost 2.48 st., akcje lisciolis|Scene 1-61 -> ZGODNE",
-  "lisciolis__chod.fbx: siatki 12, kości 11, trójkąty 5232, wzrost 2.48 st., akcje lisciolis|Scene 1-21 -> ZGODNE",
-  "lisciolis__radosc.fbx: siatki 12, kości 11, trójkąty 5232, wzrost 2.48 st., akcje lisciolis|Scene 1-37 -> ZGODNE",
-  "lisciolis__wyklucie.fbx: siatki 12, kości 11, trójkąty 5232, wzrost 2.48 st., akcje lisciolis|Scene 1-31 -> ZGODNE",
-  "lisciolis.glb: siatki 12, kości 11, trójkąty 5232, wzrost 2.48 st., akcje chod 0-20, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE"
+  "lisciolis.fbx: siatki 12, kości 11, trójkąty 4392, wzrost 2.58 st., akcje brak -> ZGODNE",
+  "lisciolis__spoczynek.fbx: siatki 12, kości 11, trójkąty 4392, wzrost 2.58 st., akcje lisciolis|Scene 1-61 -> ZGODNE",
+  "lisciolis__chod.fbx: siatki 12, kości 11, trójkąty 4392, wzrost 2.58 st., akcje lisciolis|Scene 1-21 -> ZGODNE",
+  "lisciolis__radosc.fbx: siatki 12, kości 11, trójkąty 4392, wzrost 2.58 st., akcje lisciolis|Scene 1-37 -> ZGODNE",
+  "lisciolis__wyklucie.fbx: siatki 12, kości 11, trójkąty 4392, wzrost 2.58 st., akcje lisciolis|Scene 1-31 -> ZGODNE",
+  "lisciolis.glb: siatki 12, kości 11, trójkąty 4392, wzrost 2.58 st., akcje chod 0-20, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE"
  ]
 }

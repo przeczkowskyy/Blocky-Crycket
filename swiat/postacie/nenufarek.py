@@ -13,7 +13,6 @@ Klipy: spoczynek, chod (człapanie z kołysaniem pancerza), radosc, wyklucie.
 import math
 
 from swiat.postacie.biblioteka.postac import Postac
-from swiat.postacie import przebudowa_pawla
 from swiat.postacie.pety_lesne import klip_radosc, klip_wyklucie, oczy
 
 ID = "nenufarek"
@@ -28,15 +27,6 @@ NOGI = [("Przod", 0.42), ("Tyl", -0.42)]
 
 
 def zbuduj():
-    """Od 29.11.2026 (Karol: „niechaj wgra wszystkie te pety…”): bryły z podglądu Pawła według arkuszy assets/refs/pety_bagno/ (tools/studio/pety_bagna_podglad.luau) —
-    przebudowa_pawla.py, przebudowa_dane/nenufarek.json (tools/pety_przebudowa_eksport.py); kości i klipy jak dotąd.
-    Bez pliku danych — dotychczasowe klocki (zbuduj_klocki)."""
-    if przebudowa_pawla.jest(ID):
-        return przebudowa_pawla.zbuduj(ID, "Nenufarek", _klipy, PALETA)
-    return zbuduj_klocki()
-
-
-def zbuduj_klocki():
     p = Postac(ID, "Nenufarek", typ="stwor", skala=1.0, faza=0.07, paleta=PALETA)
     p.kosc("Tulow", "Root", staw=(0, Y_TULOWIA, 0), czesc=(1.3, 0.55, 1.4), srodek=(0, 0.05, 0))
     p.kosc("Glowa", "Tulow", staw=(0, 0.62, 0.62), czesc=(0.72, 0.62, 0.66), srodek=(0, 0.12, 0.3))

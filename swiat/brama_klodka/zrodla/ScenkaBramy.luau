@@ -1,35 +1,21 @@
 --[[
-	ScenkaBramy — scenka pierwszego otwarcia Bramy Leśnej (ModuleScript; używa jej klient: KlientBramy i KrolBramy).
+	ScenkaBramy — scenka pierwszego otwarcia Bramy Leśnej (ModuleScript; używa jej tylko klient, KlientBramy).
 	Wszystko dzieje się po stronie klienta, więc każdy gracz widzi swój stan bramy: łańcuchy z kłódką to części tworzone
 	lokalnie (folder BramaKlodkaZamek w Workspace — nie replikuje się), a skrzydła wrót to modele WrotaLewe / WrotaPrawa
 	z mapy (swiat/miasteczko_bazar/budynki/brama_lesna.py), które klient obraca u siebie na zawiasach.
-
-	Klucz, kłódka i ogniwa: modele z Blendera (swiat/postacie/klucze_bram.py → ReplicatedStorage/KluczeBram, D.modele),
-	gdy ich nie ma — klocki jak 28.11 (żółta kłódka, szare ogniwa, złoty klucz).
 
 	Interfejs:
 		S.brama(D)                   → opis bramy z modelu w Workspace (ramka, skrzydła, zawiasy) albo nil
 		S.ustawOtwarta(b, otwarta)   → skrzydła od razu w pozycji otwartej / zamkniętej
 		S.zbudujZamek(D, b)          → łańcuchy, kłódka i kotwica podpowiedzi (lokalne części)
 		S.usunZamek(zamek)
-		S.klucz(D, rodzic)           → klucz: { ustaw(cf w układzie scenki), ustawPunkt(cf punktu modelu), usun() }
-		S.pozaKlucza(b, zamek, odsuniecie, obrot) → CFrame klucza przy dziurce (układ scenki: −Z w głąb zamka)
-		S.dzwiek(D, nazwa)           → dźwięk z D.dzwieki (biblioteka Robloxa / arkusz efektów gry; nic nie jest wgrywane)
-		S.dymek(D, adornee, tekst, kolor, wysokosc, czas)   → komiksowy dymek (grafika Pawła DymekKomiks)
 		S.odtworz(D, b, zamek, opcje) → cała scenka (czeka do końca): kamera kinowa, dymek OPEN!, klucz, pęknięcie kłódki,
 		                               łańcuchy, wrota, powrót kamery. opcje: kontener (atrybut próby ScenaPauza),
-		                               przed(), po() — np. wyłączenie i włączenie sterowania postacią;
-		                               dalszy ciąg scenki króla (D.scena.kontynuacja): klucz (obiekt z S.klucz, już
-		                               w kłódce), start (sekunda), bezPowrotu (kamera zostaje — pożegnanie króla),
-		                               naObrot(a), naPekniecie() — haczyki dla kota wiszącego na kluczu.
+		                               przed(), po() — np. wyłączenie i włączenie sterowania postacią.
 	Jedna oś czasu (sekundy od początku, czasy w D.scena); wszystko liczone z jednego zegara, który haczyk próby
 	(atrybut ScenaPauza na kontenerze) potrafi zatrzymać w podanej sekundzie — zrzuty z próby są wtedy powtarzalne.
 ]]
 local RunService = game:GetService("RunService")
-local SoundService = game:GetService("SoundService")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Players = game:GetService("Players")
-local TweenService = game:GetService("TweenService")
 
 local S = {}
 
@@ -37,7 +23,6 @@ local TUSZ = Color3.fromHex("2E2022")
 local ZLOTO = Color3.fromHex("F2B030")
 local METAL = Color3.fromRGB(96, 100, 116)
 local METAL_J = Color3.fromRGB(150, 154, 170)
-local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
 
 -- część skrzydła → CFrame zamknięty (taki, jaki daje serwer; pierwszy odczyt). Zwykła tabela, NIE słaba: wpis zniknąłby, gdy
 -- silnik zwolni owijkę Instancji, a ponowny odczyt wziąłby już obróconą część za zamkniętą (skrzydła dryfowałyby co jakiś czas)
@@ -67,114 +52,6 @@ end
 
 local function obrotWokol(punkt, kat)
 	return CFrame.new(punkt) * CFrame.Angles(0, kat, 0) * CFrame.new(-punkt)
-end
-
-S.wolno, S.wyjscie, S.powrot = wolno, wyjscie, powrot
-
------------------------------------------------------------------- dźwięki (D.dzwieki: id, odcinek arkusza, głośność, tempo)
-function S.dzwiek(D, nazwa)
-	local w = D.dzwieki and D.dzwieki[nazwa]
-	if not w then
-		return nil
-	end
-	local s = Instance.new("Sound")
-	s.Name = "BramaDzwiek_" .. nazwa
-	s.SoundId = "rbxassetid://" .. string.format("%d", w.id)
-	s.Volume = w.glosnosc or 0.6
-	s.PlaybackSpeed = w.tempo or 1
-	local dl = 4
-	if w.poczatek and w.koniec then
-		s.PlaybackRegionsEnabled = true
-		s.PlaybackRegion = NumberRange.new(w.poczatek, w.koniec)
-		dl = (w.koniec - w.poczatek) / (w.tempo or 1) + 0.3
-	end
-	s.Parent = SoundService
-	s:Play()
-	task.delay(dl, function()
-		s:Destroy()
-	end)
-	return s
-end
-
------------------------------------------------------------------- komiksowy dymek nad postacią (wzór: dymek() z JajkoKoroweClient)
-function S.dymek(D, adornee, tekst, kolor, wysokosc, czas, rozmiar)
-	local gracz = Players.LocalPlayer
-	local bb = Instance.new("BillboardGui")
-	bb.Name = "BramaDymek"
-	local h = rozmiar or 4.6
-	bb.Size = UDim2.fromScale(h * D.dymek.proporcje, h)
-	bb.StudsOffsetWorldSpace = Vector3.new(0, wysokosc, 0)
-	bb.AlwaysOnTop = false -- narzędzie zrzutów pomija AlwaysOnTop; dymek stoi nad głową, nic go nie zasłania
-	bb.LightInfluence = 0
-	bb.ResetOnSpawn = false
-	bb.Adornee = adornee
-	local f = Instance.new("Frame")
-	f.BackgroundTransparency = 1
-	f.AnchorPoint = Vector2.new(0.5, 0.5)
-	f.Position = UDim2.fromScale(0.5, 0.5)
-	f.Size = UDim2.fromScale(1, 1)
-	f.Rotation = -6
-	f.Parent = bb
-	local im = Instance.new("ImageLabel")
-	im.BackgroundTransparency = 1
-	im.Size = UDim2.fromScale(1, 1)
-	im.Image = D.dymek.obraz
-	im.ScaleType = Enum.ScaleType.Stretch
-	im.Parent = f
-	local t = Instance.new("TextLabel")
-	t.BackgroundTransparency = 1
-	t.AnchorPoint = Vector2.new(0.5, 0.5)
-	t.Position = UDim2.fromScale(0.52, 0.43)
-	t.Size = UDim2.fromScale(0.62, 0.32)
-	t.Text = tekst
-	t.TextScaled = true
-	t.TextColor3 = kolor
-	t.FontFace = FONT
-	t.Parent = f
-	local obrys = Instance.new("UIStroke")
-	obrys.Thickness = 3
-	obrys.Color = Color3.fromRGB(26, 20, 16)
-	obrys.Parent = t
-	local sk = Instance.new("UIScale")
-	sk.Scale = 0.2
-	sk.Parent = f
-	bb.Parent = gracz and gracz:FindFirstChildOfClass("PlayerGui") or workspace
-	S.dzwiek(D, "dymek")
-	TweenService:Create(sk, TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
-	task.delay(czas, function()
-		local tw = TweenService:Create(sk, TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Scale = 0 })
-		tw:Play()
-		tw.Completed:Wait()
-		bb:Destroy()
-	end)
-	return bb
-end
-
------------------------------------------------------------------- modele z Blendera (ReplicatedStorage/KluczeBram)
--- → kopia modelu w skali, jego siatka i Attachment „Punkt” (LookVector = lico, UpVector = góra) albo nil
-function S.model(D, rodzaj, skala)
-	local M = D.modele
-	local k = M and ReplicatedStorage:FindFirstChild(M.kontener)
-	local wzor = k and k:FindFirstChild(M[rodzaj])
-	if not (wzor and wzor:IsA("Model")) then
-		return nil
-	end
-	local m = wzor:Clone()
-	if skala and math.abs(skala - 1) > 1e-3 then
-		m:ScaleTo(skala)
-	end
-	local siatka = m:FindFirstChild("Siatka")
-	local punkt = siatka and siatka:FindFirstChild("Punkt")
-	if not (siatka and siatka:IsA("BasePart") and punkt and punkt:IsA("Attachment")) then
-		m:Destroy()
-		return nil
-	end
-	for _, d in m:GetDescendants() do
-		if d:IsA("BasePart") then
-			d.Anchored, d.CanCollide, d.CanQuery, d.CanTouch = true, false, false, false
-		end
-	end
-	return m, siatka, punkt
 end
 
 ------------------------------------------------------------------ brama z modelu
@@ -279,7 +156,6 @@ end
 
 function S.zbudujZamek(D, b)
 	local R = b.ramka
-	local M = D.modele or {}
 	local folder = Instance.new("Folder")
 	folder.Name = "BramaKlodkaZamek"
 	local z = { folder = folder, ogniwa = {}, korpus = {}, kablak = {}, ramka = R }
@@ -288,9 +164,6 @@ function S.zbudujZamek(D, b)
 	local kot = czesc(folder, "Kotwica", Vector3.new(1, 1, 1), K0, TUSZ)
 	kot.Transparency = 1
 	z.kotwica = kot
-	z.dziurka = K0 * CFrame.new(0, -0.55, 0.58)
-	-- ogniwo z Blendera (siatka i punkt — kopiowane na każde ogniwo) albo klocek
-	local wzorO, siatkaO, punktO = S.model(D, "ogniwo", M.skala_ogniwa)
 	-- dwa łańcuchy na krzyż przez oba skrzydła, krzyżują się w kłódce
 	local nr = 0
 	for _, w in { { -7.0, 1.4, 7.0, 11.2, 1.05 }, { -7.0, 11.2, 7.0, 1.4, 1.3 } } do
@@ -305,54 +178,27 @@ function S.zbudujZamek(D, b)
 			if nr % 2 == 0 then
 				cf = cf * CFrame.Angles(0, math.pi / 2, 0)
 			end
-			local p
-			if siatkaO then
-				p = siatkaO:Clone()
-				p.Name = "Ogniwo"
-				for _, d in p:GetChildren() do
-					if d:IsA("Attachment") then
-						d:Destroy()
-					end
-				end
-				p.CFrame = cf * punktO.CFrame:Inverse()
-				p.Parent = folder
-			else
-				p = czesc(folder, "Ogniwo", Vector3.new(0.6, 1.05, 0.32), cf, METAL, Enum.Material.Metal)
-			end
-			table.insert(z.ogniwa, { part = p, cf0 = p.CFrame, y = py })
+			local p = czesc(folder, "Ogniwo", Vector3.new(0.6, 1.05, 0.32), cf, METAL, Enum.Material.Metal)
+			table.insert(z.ogniwa, { part = p, cf0 = cf, y = py })
 		end
 	end
-	if wzorO then
-		wzorO:Destroy()
+	-- kłódka: korpus ze złota z ciemnym konturem i dziurką na klucz, kabłąk z jasnego metalu
+	local function doKorpusu(nazwa, rozmiar, rel, kolor, material)
+		local p = czesc(folder, nazwa, rozmiar, K0 * rel, kolor, material)
+		table.insert(z.korpus, { part = p, rel = rel })
 	end
-	-- kłódka: model z Blendera (punkt = dziurka na przedniej ściance, lico ku miasteczku) albo klocki z kabłąkiem
-	local mK, siatkaK, punktK = S.model(D, "klodka", M.skala_klodki)
-	if mK then
-		local p0 = z.dziurka.Position
-		local cfP = CFrame.lookAt(p0, p0 + b.przod)
-		siatkaK.Name = "Kłódka"
-		siatkaK.CFrame = cfP * punktK.CFrame:Inverse()
-		siatkaK.Parent = folder
-		table.insert(z.korpus, { part = siatkaK, rel = K0:ToObjectSpace(siatkaK.CFrame) })
-		mK:Destroy()
-		z.zModelu = true
-	else
-		local function doKorpusu(nazwa, rozmiar, rel, kolor, material)
-			local p = czesc(folder, nazwa, rozmiar, K0 * rel, kolor, material)
-			table.insert(z.korpus, { part = p, rel = rel })
-		end
-		doKorpusu("Kłódka kontur", Vector3.new(2.7, 2.3, 0.8), CFrame.new(0, -0.6, -0.05), TUSZ)
-		doKorpusu("Kłódka", Vector3.new(2.4, 2.0, 1.0), CFrame.new(0, -0.6, 0), ZLOTO)
-		doKorpusu("Kłódka dziurka", Vector3.new(0.5, 0.5, 0.12), CFrame.new(0, -0.5, 0.52), TUSZ)
-		doKorpusu("Kłódka dziurka", Vector3.new(0.2, 0.8, 0.12), CFrame.new(0, -0.85, 0.52), TUSZ)
-		local function doKabaka(rozmiar, rel)
-			local p = czesc(folder, "Kłódka kabłąk", rozmiar, K0 * rel, METAL_J, Enum.Material.Metal)
-			table.insert(z.kablak, { part = p, rel = rel })
-		end
-		doKabaka(Vector3.new(0.45, 1.5, 0.45), CFrame.new(-0.8, 0.75, 0))
-		doKabaka(Vector3.new(0.45, 1.0, 0.45), CFrame.new(0.8, 0.5, 0))
-		doKabaka(Vector3.new(2.05, 0.45, 0.45), CFrame.new(0, 1.45, 0))
+	doKorpusu("Kłódka kontur", Vector3.new(2.7, 2.3, 0.8), CFrame.new(0, -0.6, -0.05), TUSZ)
+	doKorpusu("Kłódka", Vector3.new(2.4, 2.0, 1.0), CFrame.new(0, -0.6, 0), ZLOTO)
+	doKorpusu("Kłódka dziurka", Vector3.new(0.5, 0.5, 0.12), CFrame.new(0, -0.5, 0.52), TUSZ)
+	doKorpusu("Kłódka dziurka", Vector3.new(0.2, 0.8, 0.12), CFrame.new(0, -0.85, 0.52), TUSZ)
+	local function doKabaka(rozmiar, rel)
+		local p = czesc(folder, "Kłódka kabłąk", rozmiar, K0 * rel, METAL_J, Enum.Material.Metal)
+		table.insert(z.kablak, { part = p, rel = rel })
 	end
+	doKabaka(Vector3.new(0.45, 1.5, 0.45), CFrame.new(-0.8, 0.75, 0))
+	doKabaka(Vector3.new(0.45, 1.0, 0.45), CFrame.new(0.8, 0.5, 0))
+	doKabaka(Vector3.new(2.05, 0.45, 0.45), CFrame.new(0, 1.45, 0))
+	z.dziurka = K0 * CFrame.new(0, -0.55, 0.58)
 	folder.Parent = workspace
 	return z
 end
@@ -405,7 +251,7 @@ local function zrobDymek(D, b)
 	t.Text = D.teksty.dymek
 	t.TextScaled = true
 	t.TextColor3 = Color3.fromHex(D.dymek.kolor)
-	t.FontFace = FONT
+	t.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
 	t.Parent = f
 	local obrys = Instance.new("UIStroke")
 	obrys.Thickness = 3
@@ -437,55 +283,6 @@ local function ustawGrupe(czesci, cf)
 	for _, c in czesci do
 		c.part.CFrame = cf * c.rel
 	end
-end
-
-local OSTRZE = 1.7 -- układ scenki: odległość czubka klucza od początku jego układu (−Z = w głąb zamka)
-
--- klucz: model z Blendera (punkt = środek chwytu, góra = główka, czubek CzubekKlucza w dół) albo klocki z 28.11.
--- ustaw(cf) — układ scenki (−Z w głąb zamka, góra = ku górze zębów… jak klocki), ustawPunkt(cf) — punkt modelu.
-function S.klucz(D, rodzic)
-	local M = D.modele or {}
-	local k = { czesci = {} }
-	local m, siatka, punkt = S.model(D, "klucz", M.skala_klucza)
-	local cz = -0.9
-	if m then
-		k.model, k.siatka, k.punkt = m, siatka, punkt
-		cz = (m:GetAttribute("CzubekKlucza") or -1.05) * (M.skala_klucza or 1)
-		m.Name = "BramaKlucz"
-		m.Parent = rodzic
-	else
-		k.czesci = zrobKlucz(rodzic)
-	end
-	-- punkt modelu w układzie scenki: główka na zewnątrz (+Z), czubek w głąb (−Z) na OSTRZE, zęby w dół (−Y)
-	k.rel = CFrame.fromMatrix(Vector3.new(0, 0, -OSTRZE - cz), Vector3.yAxis, Vector3.zAxis)
-	k.czubek = cz
-	function k.ustawPunkt(cf)
-		k.cf = cf
-		if k.model then
-			k.siatka.CFrame = cf * k.punkt.CFrame:Inverse()
-		else
-			ustawGrupe(k.czesci, cf * k.rel:Inverse())
-		end
-	end
-	function k.ustaw(cfScenki)
-		k.ustawPunkt(cfScenki * k.rel)
-	end
-	function k.usun()
-		if k.model then
-			k.model:Destroy()
-		end
-		for _, c in k.czesci do
-			c.part:Destroy()
-		end
-		k.czesci = {}
-	end
-	return k
-end
-
--- klucz przy dziurce w układzie scenki: odsuniecie > 0 — przed kłódką, < 0 — wsunięty; obrot w radianach
-function S.pozaKlucza(b, zamek, odsuniecie, obrot)
-	local p = zamek.dziurka.Position + b.przod * (OSTRZE + odsuniecie)
-	return CFrame.lookAt(p, p + b.las) * CFrame.Angles(0, 0, obrot or 0)
 end
 
 ------------------------------------------------------------------ fizyka „na niby” (kłódka, kabłąk, iskry)
@@ -521,16 +318,12 @@ end
 function S.odtworz(D, b, zamek, opcje)
 	opcje = opcje or {}
 	local SC = D.scena
-	local KT = SC.kontynuacja
 	local R = b.ramka
 	local kam = workspace.CurrentCamera
 	local kont = opcje.kontener
 	local folder = zamek.folder
 	local ziemia = b.ziemia
 	local stare = { typ = kam.CameraType, cf = kam.CFrame, fov = kam.FieldOfView }
-	local start = opcje.start or 0
-	local dalej = start > 0 -- dalszy ciąg scenki króla: klucz już w kłódce
-	local koniec = if opcje.bezPowrotu then KT.koniec else SC.koniec
 
 	if opcje.przed then
 		opcje.przed()
@@ -546,46 +339,31 @@ function S.odtworz(D, b, zamek, opcje)
 
 	-- ruchome elementy
 	local dymekKotwica, dymekSkala = nil, nil
-	local klucz = opcje.klucz or S.klucz(D, folder)
-	local kluczCf = if dalej then S.pozaKlucza(b, zamek, -0.3, 0) else nil
+	local klucz = zrobKlucz(folder)
+	local kluczCf = nil
 	local kluczPrzy = nil -- gdy klucz tkwi w kłódce: pozycja względem korpusu
 	local kablak, korpus = nil, nil
 	local iskry = {}
 	local tracki = {}
 
 	local function track(t0, t1, fn)
-		table.insert(tracki, { t0 = t0, t1 = t1, fn = fn, zrobione = dalej and t1 < start, ost = nil })
-	end
-	local function raz(t0, fn) -- jednorazowe zdarzenie (dźwięk) w danej sekundzie
-		track(t0, t0, function()
-			fn()
-		end)
+		table.insert(tracki, { t0 = t0, t1 = t1, fn = fn, zrobione = false, ost = nil })
 	end
 
 	local rnd = Random.new(7)
 	local pS = nil
 
-	-- 1. najazd kamery z widoku gracza na bramę (w dalszym ciągu: krótki dojazd z ujęcia skoku)
-	if dalej then
-		track(start, start + KT.kamera_s, function(a)
-			local e = wolno(a)
-			kam.CFrame = stare.cf:Lerp(K1, e)
-			kam.FieldOfView = stare.fov + (SC.kamera.fov - stare.fov) * e
-		end)
-	else
-		track(SC.dojazd[1], SC.dojazd[2], function(a)
-			local e = wolno(a)
-			kam.CFrame = stare.cf:Lerp(K1, e)
-			kam.FieldOfView = stare.fov + (SC.kamera.fov - stare.fov) * e
-		end)
-	end
+	-- 1. najazd kamery z widoku gracza na bramę
+	track(SC.dojazd[1], SC.dojazd[2], function(a)
+		local e = wolno(a)
+		kam.CFrame = stare.cf:Lerp(K1, e)
+		kam.FieldOfView = stare.fov + (SC.kamera.fov - stare.fov) * e
+	end)
 
 	-- 2. dymek OPEN! nad kłódką
-	local okno = if dalej then KT.dymek else SC.dymek
-	track(okno[1], okno[2], function(a)
+	track(SC.dymek[1], SC.dymek[2], function(a)
 		if not dymekKotwica then
 			dymekKotwica, dymekSkala = zrobDymek(D, b)
-			S.dzwiek(D, "dymek")
 		end
 		local s = 1
 		if a < 0.14 then
@@ -598,16 +376,17 @@ function S.odtworz(D, b, zamek, opcje)
 	end)
 
 	-- 3. klucz leci w dziurkę (z lewego dolnego rogu kadru), wsuwa się i obraca
-	if not dalej then
-		raz(SC.klucz_lot[1], function()
-			S.dzwiek(D, "rzut")
-		end)
-		track(SC.klucz_lot[1], SC.klucz_lot[2], function(a)
+	local ostrze = 1.7 -- odległość czubka od początku układu klucza
+	local function klucz0(odsuniecie, roll)
+		return CFrame.lookAt(zamek.dziurka.Position + b.przod * (ostrze + odsuniecie), zamek.dziurka.Position + b.przod * (ostrze + odsuniecie) + b.las)
+			* CFrame.Angles(0, 0, roll)
+	end
+	track(SC.klucz_lot[1], SC.klucz_lot[2], function(a)
 		if not pS then
 			pS = kam.CFrame * Vector3.new(-3.4, -2.6, -5)
 		end
 		local e = wolno(a)
-		local cel = S.pozaKlucza(b, zamek, 0.6, 0)
+		local cel = klucz0(0.6, 0)
 		local p0 = pS
 		local p2 = cel.Position
 		local ster = (p0 + p2) / 2 + Vector3.new(0, 4.5, 0)
@@ -615,44 +394,29 @@ function S.odtworz(D, b, zamek, opcje)
 		local poz = p0 * (x * x) + ster * (2 * x * e) + p2 * (e * e)
 		local rot = CFrame.Angles(x * 2.2, x * -1.4, x * math.pi * 5)
 		kluczCf = CFrame.new(poz) * (cel - cel.Position) * rot
-		klucz.ustaw(kluczCf)
-		end)
-		track(SC.klucz_wsunieciu[1], SC.klucz_wsunieciu[2], function(a)
-			kluczCf = S.pozaKlucza(b, zamek, 0.6 - 0.9 * wolno(a), 0)
-			klucz.ustaw(kluczCf)
-			if a >= 1 then
-				S.dzwiek(D, "wbicie")
-			end
-		end)
-	end
-	raz(SC.klucz_obrot[1], function()
-		S.dzwiek(D, "przekrecenie")
+		ustawGrupe(klucz, kluczCf)
+	end)
+	track(SC.klucz_wsunieciu[1], SC.klucz_wsunieciu[2], function(a)
+		kluczCf = klucz0(0.6 - 0.9 * wolno(a), 0)
+		ustawGrupe(klucz, kluczCf)
 	end)
 	track(SC.klucz_obrot[1], SC.klucz_obrot[2], function(a)
-		kluczCf = S.pozaKlucza(b, zamek, -0.3, math.rad(90) * wolno(a))
-		klucz.ustaw(kluczCf)
-		if opcje.naObrot then
-			opcje.naObrot(wolno(a), klucz)
-		end
+		kluczCf = klucz0(-0.3, math.rad(90) * wolno(a))
+		ustawGrupe(klucz, kluczCf)
 	end)
 
 	-- 4. kłódka pęka: kabłąk wystrzeliwuje w górę, korpus z kluczem spada i odbija się od ziemi, iskry
 	local function pekniecie()
-		S.dzwiek(D, "pekniecie")
-		S.dzwiek(D, "metal")
-		kluczPrzy = zamek.k0:ToObjectSpace(kluczCf or S.pozaKlucza(b, zamek, -0.3, math.rad(90)))
+		kluczPrzy = zamek.k0:ToObjectSpace(kluczCf)
 		kablak = { bl = balistyka(zamek.k0.Position + Vector3.new(0, 1.0, 0.0), b.przod * 4 + b.bok * 2.5 + Vector3.new(0, 15, 0), Vector3.new(7, 3, 9)) }
 		kablak.bl.rot = zamek.k0 - zamek.k0.Position
 		korpus = { bl = balistyka(zamek.k0.Position, b.przod * 3.2 - b.bok * 1.2 + Vector3.new(0, 6, 0), Vector3.new(1.5, 1, -3.2)) }
 		korpus.bl.rot = zamek.k0 - zamek.k0.Position
-		for i = 1, 22 do
+		for i = 1, 16 do
 			local p = czesc(folder, "Iskra", Vector3.new(0.3, 0.3, 0.3), CFrame.new(zamek.dziurka.Position),
 				if i % 2 == 0 then Color3.fromRGB(255, 244, 190) else ZLOTO, Enum.Material.Neon)
 			local kier = (b.przod * rnd:NextNumber(0.2, 1.2) + b.bok * rnd:NextNumber(-1, 1) + Vector3.new(0, rnd:NextNumber(0.2, 1.4), 0)).Unit
 			table.insert(iskry, { part = p, bl = balistyka(zamek.dziurka.Position, kier * rnd:NextNumber(7, 14), Vector3.new(0, 0, 0)) })
-		end
-		if opcje.naPekniecie then
-			task.spawn(opcje.naPekniecie)
 		end
 	end
 	track(SC.pekniecie, SC.pekniecie + 2.2, function(a, dt)
@@ -668,7 +432,7 @@ function S.odtworz(D, b, zamek, opcje)
 		for _, c in zamek.korpus do
 			c.part.CFrame = cfk * c.rel
 		end
-		klucz.ustaw(cfk * kluczPrzy)
+		ustawGrupe(klucz, cfk * kluczPrzy)
 		for _, i in iskry do
 			krokBalistyki(i.bl, dt, ziemia, 0.15)
 			i.part.CFrame = CFrame.new(i.bl.poz)
@@ -691,9 +455,6 @@ function S.odtworz(D, b, zamek, opcje)
 			* CFrame.Angles(math.pi / 2 + rnd2:NextNumber(-0.25, 0.25), rnd2:NextNumber(-0.4, 0.4), 0)
 		cele[i] = { cel = cel, start = (1 - (o.y - 1.4) / 9.8) * 0.9, czas = rnd2:NextNumber(0.55, 0.8) }
 	end
-	raz(SC.lancuchy[1], function()
-		S.dzwiek(D, "lancuchy")
-	end)
 	track(SC.lancuchy[1], SC.lancuchy[2] + 1.2, function(a, dt, t)
 		for i, o in zamek.ogniwa do
 			local c = cele[i]
@@ -716,10 +477,6 @@ function S.odtworz(D, b, zamek, opcje)
 	end)
 
 	-- 6. wrota otwierają się do środka; kamera zbliża się do przejścia
-	raz(SC.wrota[1], function()
-		S.dzwiek(D, "wrota")
-		S.dzwiek(D, "fanfara")
-	end)
 	track(SC.wrota[1], SC.wrota[2], function(a)
 		S.ustawKat(b, wolno(a))
 	end)
@@ -727,20 +484,18 @@ function S.odtworz(D, b, zamek, opcje)
 		kam.CFrame = K1:Lerp(K2, wolno(a))
 	end)
 
-	-- 7. kamera wraca do gracza (bez powrotu: kamera zostaje — dalej gra pożegnanie króla)
-	if not opcje.bezPowrotu then
-		track(SC.powrot[1], SC.powrot[2], function(a)
-			local e = wolno(a)
-			kam.CFrame = K2:Lerp(stare.cf, e)
-			kam.FieldOfView = SC.kamera.fov + (stare.fov - SC.kamera.fov) * e
-		end)
-	end
+	-- 7. kamera wraca do gracza
+	track(SC.powrot[1], SC.powrot[2], function(a)
+		local e = wolno(a)
+		kam.CFrame = K2:Lerp(stare.cf, e)
+		kam.FieldOfView = SC.kamera.fov + (stare.fov - SC.kamera.fov) * e
+	end)
 
 	-- zegar sceny
 	local ok, blad = pcall(function()
-		local t = start
+		local t = 0
 		local atr = D.scena_test.atrybut_pauzy
-		while t < koniec do
+		while t < SC.koniec do
 			local dt = RunService.Heartbeat:Wait()
 			local nt = t + dt
 			local pauza = if kont then kont:GetAttribute(atr) else nil
@@ -777,15 +532,15 @@ function S.odtworz(D, b, zamek, opcje)
 	-- sprzątanie: wrota otwarte na stałe, kamera i sterowanie wracają, klucz i dymek znikają, szczątki zostają chwilę
 	S.ustawKat(b, 1)
 	b.alfa = 1
-	if not opcje.bezPowrotu then
-		kam.CFrame = stare.cf
-		kam.FieldOfView = stare.fov
-		kam.CameraType = stare.typ
-	end
+	kam.CFrame = stare.cf
+	kam.FieldOfView = stare.fov
+	kam.CameraType = stare.typ
 	if dymekKotwica then
 		dymekKotwica:Destroy()
 	end
-	klucz.usun()
+	for _, c in klucz do
+		c.part:Destroy()
+	end
 	for _, i in iskry do
 		i.part:Destroy()
 	end

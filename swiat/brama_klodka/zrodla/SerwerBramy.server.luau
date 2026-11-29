@@ -7,15 +7,11 @@
 		1. zgodność logiki: przypadki wzorcowe z lustra w Pythonie (DaneBramy.przypadki) → atrybut ZgodnoscLogikiBramy;
 		2. po wejściu gracza czeka na wczytanie profilu (StanGraczaWczytany) i czyta jego stan bramy z pakietu
 		   D.pakiet (Sygnaly/DanePakietu StanGracza); wpisu nie ma = brama zamknięta, klucz jeszcze nie dany;
-		3. klucz daje król przy bramie (29.11, wariant (a) z raportu dla Karola): klient prosi („kluczOdKrola”) w chwili,
-		   gdy kot łapie rzucony klucz; serwer sprawdza profil, odległość od bramy i odstęp (LogikaBramy.kluczOdKrola),
-		   zapisuje klucz w profilu i odpowiada „klucz” (dawniej: klucz sam po 5 s w miasteczku);
+		3. klucz: gdy gracz jest w miasteczku i ma wybraną rasę (albo minął czas awaryjny), po kilku sekundach dostaje klucz
+		   (zapis w profilu, zdarzenie „klucz” do klienta — wyskok z ikoną klucza);
 		4. otwarcie: klient po przytrzymaniu E wysyła „otworz”; serwer sprawdza klucz, odległość od bramy i odstęp,
 		   zapisuje otwarcie (na stałe) i odpowiada „scenka” — scenkę z łańcuchami, kłódką i kamerą gra klient;
-		5. stan dla klienta: atrybuty gracza BramaKlucz i BramaOtwarta (D.atrybuty); haczyki testowe Sygnaly/SterowanieSerwera;
-		6. tryb próby (tylko w Studio, życzenie Pawła 29.11 „raz na sesję”): przy atrybucie kontenera ScenkaZawsze ≠ false
-		   każde wejście zaczyna od zamkniętej bramy bez klucza (scenka króla od nowa), a stan bramy żyje tylko w pamięci
-		   serwera — nic nie jest zapisywane w profilu. Poza Studio tryb jest zawsze wyłączony (stan z profilu, scenka raz).
+		5. stan dla klienta: atrybuty gracza BramaKlucz i BramaOtwarta (D.atrybuty); haczyki testowe Sygnaly/SterowanieSerwera.
 	Teleport do Lasu (punkt E „Brama Leśna — do Lasu” w swiat/miasteczko_bazar_gra) działa bez zmian i od bramy nie zależy.
 ]]
 if not game:GetService("RunService"):IsStudio() then
@@ -33,12 +29,7 @@ local zdarzenia = kontener.Zdalne.ZdarzeniaBramy
 local sterowanie = kontener.Sygnaly.SterowanieSerwera
 local P = "[BramaKlodka] "
 
-local stany = {} -- gracz → { st = stan, wejscie = os.clock(), ostatnia = nil, ostatniKlucz = nil, gotowy = false }
-
--- tryb próby: tylko w Studio i tylko, gdy atrybut kontenera nie jest wyłączony
-local function trybProby()
-	return game:GetService("RunService"):IsStudio() and kontener:GetAttribute(D.tryb_proby.atrybut) ~= false
-end
+local stany = {} -- gracz → { st = stan, wejscie = os.clock(), wMiasteczkuOd = nil, ostatnia = nil, gotowy = false }
 local ile = { klucze = 0, otwarcia = 0, odmowy = 0 }
 
 local function sciezka(korzen, nazwy)
@@ -95,9 +86,6 @@ local function czytajProfil(gracz)
 end
 
 local function zapiszProfil(gracz, st)
-	if trybProby() then
-		return true -- tryb próby: stan bramy tylko w pamięci serwera
-	end
 	local f = sygnalProfilu()
 	if not f then
 		return false
@@ -149,45 +137,45 @@ local function czekajNaProfil(gracz)
 end
 
 local function obsluzGracza(gracz)
-	local wpis = { st = L.nowyStan(), wejscie = os.clock(), ostatnia = nil, ostatniKlucz = nil, gotowy = false }
+	local wpis = { st = L.nowyStan(), wejscie = os.clock(), wMiasteczkuOd = nil, ostatnia = nil, gotowy = false }
 	stany[gracz] = wpis
 	if not czekajNaProfil(gracz) then
 		return
 	end
-	wpis.st = if trybProby() then L.nowyStan() else L.zProfilu(czytajProfil(gracz))
+	wpis.st = L.zProfilu(czytajProfil(gracz))
 	wpis.gotowy = true
 	publikuj(gracz, wpis.st)
 	gracz:SetAttribute("BramaGotowa", true)
-end
-
--- klucz od króla: klient prosi, gdy kot złapał rzucony klucz (scenka KrolBramy)
-local function kluczOdKrola(gracz, wpis)
-	local teraz = os.clock()
-	local w = L.kluczOdKrola(D, wpis.st, {
-		wczytany = wpis.gotowy,
-		odleglosc = odlegloscOdBramy(gracz),
-		s_od_ostatniej = if wpis.ostatniKlucz then teraz - wpis.ostatniKlucz else nil,
-	})
-	wpis.ostatniKlucz = teraz
-	if not w.dac then
-		ile.odmowy += 1
-		kontener:SetAttribute("OstatniaOdmowa", "klucz: " .. w.powod)
-		zdarzenia:FireClient(gracz, "odmowaKlucza", w.powod)
-		return
+	local K = D.klucz
+	while gracz.Parent == Players and not wpis.st.klucz and not wpis.st.otwarta do
+		local r, s = korzenPostaci(gracz), srodekBramy()
+		local wMiasteczku = r ~= nil and s ~= nil and (r.Position - s).Magnitude <= K.promien_miasteczka
+		if wMiasteczku then
+			wpis.wMiasteczkuOd = wpis.wMiasteczkuOd or os.clock()
+		else
+			wpis.wMiasteczkuOd = nil
+		end
+		local w = L.kluczPoWejsciu(D, wpis.st, {
+			wczytany = wpis.gotowy,
+			w_miasteczku = wMiasteczku,
+			ma_rase = gracz:GetAttribute(D.stan_gracza.rasa) ~= nil,
+			s_w_miasteczku = if wpis.wMiasteczkuOd then os.clock() - wpis.wMiasteczkuOd else 0,
+			s_od_wejscia = os.clock() - wpis.wejscie,
+		})
+		if w.dac then
+			dajKlucz(gracz, wpis, w.powod)
+			break
+		end
+		task.wait(K.krok_s)
 	end
-	dajKlucz(gracz, wpis, w.powod)
 end
 
 zdarzenia.OnServerEvent:Connect(function(gracz, rodzaj)
+	if rodzaj ~= "otworz" then
+		return
+	end
 	local wpis = stany[gracz]
 	if not wpis or not wpis.gotowy then
-		return
-	end
-	if rodzaj == "kluczOdKrola" then
-		kluczOdKrola(gracz, wpis)
-		return
-	end
-	if rodzaj ~= "otworz" then
 		return
 	end
 	local teraz = os.clock()
@@ -246,5 +234,4 @@ end
 
 local ok, n, bledy = L.sprawdzPrzypadki(D)
 kontener:SetAttribute("ZgodnoscLogikiBramy", if ok then string.format("OK %d/%d", n, n) else "BŁĄD: " .. table.concat(bledy, "; "))
-kontener:SetAttribute("TrybProby", trybProby())
 kontener:SetAttribute("SerwerBramyGotowy", true)
