@@ -2,6 +2,26 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T21:04:07+01:00",
- "prace": []
+ "aktualizacja": "2026-11-29T21:44:33+01:00",
+ "prace": [
+  {
+   "id": "bramy-kino-las-plaski",
+   "tytul": "Bramy: tryb kinowy i kamera, klucz ze straznika na ziemi; las bez tekstur z obrysem (podglad)",
+   "stan": "w_toku",
+   "etap": "Kod scenek",
+   "start": "2026-11-29T21:44:33+01:00",
+   "koniec_szacowany": "2026-11-29T23:24:33+01:00",
+   "aktualizacja": "2026-11-29T21:44:33+01:00",
+   "obszary": [
+    "studio:BramaKlodka",
+    "studio:BramyKrain",
+    "studio:LasPlaskiPodglad",
+    "swiat/brama_klodka/**",
+    "swiat/bramy_krain/**",
+    "swiat/biomy/**"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
