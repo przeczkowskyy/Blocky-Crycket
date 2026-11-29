@@ -72,10 +72,10 @@ local P = Stale.PREFIKS
 ------------------------------------------------------------------ gatunki (z DanePotworow; zapas z rozdz. 2.2)
 -- zapas tylko na wypadek braku modułu danych: wymiary = { szer, wys, dł } bryły zastępczej, promien do bramki E
 local GATUNKI_ZAPASOWE = {
-	lesny_slime = { nazwa = "Leśny Slime", predkosc = 6, promien = 1.35, wymiary = { 2.7, 2.7, 2.7 } },
-	muchomornik = { nazwa = "Muchomornik", predkosc = 5, promien = 1.475, wymiary = { 2.95, 3.6, 2.7 } },
-	cierniowy_wilk = { nazwa = "Cierniowy Wilk", predkosc = 10, promien = 3.85, wymiary = { 2.25, 4.4, 7.7 } },
-	straznik_lasu = { nazwa = "Strażnik Gaju", predkosc = 0, promien = 4.45, wymiary = { 8.9, 14.5, 5.0 } },
+	lesny_slime = { nazwa = "Forest Slime", predkosc = 6, promien = 1.35, wymiary = { 2.7, 2.7, 2.7 } },
+	muchomornik = { nazwa = "Shroomling", predkosc = 5, promien = 1.475, wymiary = { 2.95, 3.6, 2.7 } },
+	cierniowy_wilk = { nazwa = "Thorn Wolf", predkosc = 10, promien = 3.85, wymiary = { 2.25, 4.4, 7.7 } },
+	straznik_lasu = { nazwa = "Grove Guardian", predkosc = 0, promien = 4.45, wymiary = { 8.9, 14.5, 5.0 } },
 }
 local gatunki: { [string]: any } = GATUNKI_ZAPASOWE
 -- 27.11.2026: ranga strefy z danych (strefy[i].rzadki / .straznik) → znaczek RARE / BOSS na tabliczce
@@ -253,7 +253,7 @@ local stanBiomu = kontener:GetAttribute("StanBiomu")
 if ZLE_STANY_BIOMU[stanBiomu] then
 	-- serwer nie wystawił potworów: jeden dymek i nic więcej (rozdz. 1.3)
 	kontener:SetAttribute("KlientTryb", "brak_biomu")
-	pokazBaner("Las Potworów: brak lasu w tym miejscu (szczegóły w Output)", nil, 8)
+	pokazBaner("Monster Forest: no forest at this location (see Output)", nil, 8)
 	local h = sygnaly:WaitForChild("SterowanieKlienta", 5)
 	if h and h:IsA("BindableFunction") then
 		h.OnInvoke = function(polecenie: string)
@@ -360,7 +360,7 @@ local function walkaTrwa(): boolean
 end
 
 ------------------------------------------------------------------ bohater (reguła testowa T1, rozdz. 5.2)
-local NAZWY_KLAS = { wojownik = "Wojownik", zwiadowca = "Zwiadowca", mag = "Mag" }
+local NAZWY_KLAS = { wojownik = "Warrior", zwiadowca = "Scout", mag = "Mage" }
 local bohater = { klasa = Stale.KLASY[1], poziom = Stale.POZIOMY_BOHATERA[1] } -- wojownik, auto
 local naZmianeBohatera: (() -> ())? = nil
 
@@ -891,7 +891,7 @@ podpowiedz.HoldDuration = 0
 podpowiedz.RequiresLineOfSight = false
 podpowiedz.ClickablePrompt = true -- na telefonie podpowiedź jest przyciskiem do stuknięcia
 podpowiedz.MaxActivationDistance = 40 -- bramkę (8 + promień, wysokość ≤ 6) robimy sami
-podpowiedz.ActionText = "Walcz"
+podpowiedz.ActionText = "Fight"
 podpowiedz.ObjectText = ""
 podpowiedz.Enabled = false
 podpowiedz.Parent = kotwica
@@ -1007,10 +1007,10 @@ local function odswiezPodpowiedz()
 	local obiekt = string.format("%s · LV %s", tostring(nazwa or "?"), tostring(cfg:GetAttribute("Poziom") or "?"))
 	local akcja
 	if not Odtwarzacz then
-		akcja = "Walka niedostępna"
+		akcja = "Fight unavailable"
 	else
 		local zostalo = Odtwarzacz.wolnaZa()
-		akcja = if zostalo > 0 then string.format("Walcz (za %d s)", math.ceil(zostalo)) else "Walcz"
+		akcja = if zostalo > 0 then string.format("Fight (in %d s)", math.ceil(zostalo)) else "Fight"
 	end
 	if podpowiedz.ObjectText ~= obiekt then
 		podpowiedz.ObjectText = obiekt
@@ -1208,7 +1208,7 @@ local function zbudujPanel()
 	rog(okno, 0.08)
 	obrys(okno, 4)
 	nowy("TextLabel", { Name = "Tytul", BackgroundTransparency = 1, Position = UDim2.fromOffset(12, 6), Size = UDim2.new(1, -24, 0, 28),
-		Font = KOMIKS, TextScaled = true, Text = "TWÓJ BOHATER (TEST)", TextColor3 = K.tusz, ZIndex = 3 }, okno)
+		Font = KOMIKS, TextScaled = true, Text = "YOUR HERO (TEST)", TextColor3 = K.tusz, ZIndex = 3 }, okno)
 	-- Poprawka kontroli (15.11, wycinek ekranu telefonu): szare nagłówki na kremowym tle były ledwo widoczne,
 	-- więc nagłówki mają kolor tuszu jak tytuł; od tytułu różnią się wielkością.
 	local function naglowek(tekst: string, y: number)
@@ -1226,7 +1226,7 @@ local function zbudujPanel()
 		return b
 	end
 
-	naglowek("KLASA", 38)
+	naglowek("CLASS", 38)
 	local przyciskiKlas: { [string]: TextButton } = {}
 	for i, klasa in Stale.KLASY do
 		local b = opcja("Klasa_" .. klasa, string.upper(NAZWY_KLAS[klasa] or klasa), 12 + (i - 1) * 114, 56, 108)
@@ -1235,7 +1235,7 @@ local function zbudujPanel()
 			ustawBohatera(klasa, bohater.poziom)
 		end)
 	end
-	naglowek("POZIOM BOHATERA (AUTO = POZIOM POTWORA)", 102)
+	naglowek("HERO LEVEL (AUTO = MONSTER LEVEL)", 102)
 	local przyciskiPoziomow: { [string]: TextButton } = {}
 	for i, poziom in Stale.POZIOMY_BOHATERA do
 		local b = opcja("Poziom_" .. poziom, if poziom == "auto" then "AUTO" else poziom, 12 + (i - 1) * 85, 120, 79)
@@ -1246,7 +1246,7 @@ local function zbudujPanel()
 	end
 	local gotowe = nowy("TextButton", { Name = "Gotowe", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 170),
 		Size = UDim2.fromOffset(170, 40), BackgroundColor3 = K.zielony, TextColor3 = K.bialy, Font = KOMIKS, TextScaled = true,
-		AutoButtonColor = false, BorderSizePixel = 0, Text = "GOTOWE", ZIndex = 3 }, okno)
+		AutoButtonColor = false, BorderSizePixel = 0, Text = "DONE", ZIndex = 3 }, okno)
 	rog(gotowe, 0.25)
 	obrys(gotowe, 3)
 	obrys(gotowe, 2, true) -- białe litery z obrysem tuszu
@@ -1254,10 +1254,10 @@ local function zbudujPanel()
 
 	local function odswiez()
 		if trybTestowyBohatera() then
-			przycisk.Text = Stale.PANEL_PREFIKS .. string.format("Bohater: %s · poz. %s", NAZWY_KLAS[bohater.klasa] or bohater.klasa, bohater.poziom)
+			przycisk.Text = Stale.PANEL_PREFIKS .. string.format("Hero: %s · LV %s", NAZWY_KLAS[bohater.klasa] or bohater.klasa, bohater.poziom)
 		else
 			-- stan gracza: tylko napis (klasa ze startu, poziom gracza); okna wyboru T1 nie ma
-			przycisk.Text = Stale.PANEL_PREFIKS .. string.format("Twój bohater: %s · poziom %d", NAZWY_KLAS[bohater.klasa] or bohater.klasa, poziomGracza())
+			przycisk.Text = Stale.PANEL_PREFIKS .. string.format("Your hero: %s · LV %d", NAZWY_KLAS[bohater.klasa] or bohater.klasa, poziomGracza())
 			okno.Visible = false
 		end
 		for klasa, b in przyciskiKlas do

@@ -638,11 +638,11 @@ local function pokazPodpowiedzWyboru(): ScreenGui?
 	local dotyk = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
 	local pad = UserInputService.GamepadEnabled and not dotyk
 		and UserInputService:GetLastInputType().Name:find("Gamepad") ~= nil
-	local tekst = "Kliknij krainę albo wybierz strzałkami i Enter · Backspace: wróć"
+	local tekst = "Click a realm, or pick with the arrow keys and Enter · Backspace: back"
 	if dotyk then
-		tekst = "Dotknij krainy, żeby tam polecieć · dotknij obok, żeby wrócić"
+		tekst = "Tap a realm to fly there · tap elsewhere to go back"
 	elseif pad then
-		tekst = "Krzyżak: wybierz krainę · A: leć · B: wróć"
+		tekst = "D-pad: pick a realm · A: fly · B: back"
 	end
 	local g = Instance.new("ScreenGui")
 	g.Name = "TeleportChmuryPodpowiedz"

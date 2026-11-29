@@ -17,7 +17,7 @@ LISTA KONTROLNA (OK / BŁĄD / ?):
       tryb RozkladyKlas; dalsze oczekiwania liczone z tego trybu), KlientStanuGotowy, las-pas gotowy
   S02 wybór klasy prawdziwym Enterem → Class = Warrior, sześć statystyk = 30 pkt rozkładu klasy (tryb z S01), XPMax z krzywej
   S03 (a) każda z trzech klas (Warrior z ekranu, Scout i Mage przez ChooseClass jak ekran wyboru): walka ze slime'em
-      przegrody s1 → serwer walczy tą klasą na poziomie gracza (SerwerOstatniaWalka), panel „Twój bohater: …”
+      przegrody s1 → serwer walczy tą klasą na poziomie gracza (SerwerOstatniaWalka), panel „Your hero: …”
   S04 (b) łup po walce: w trakcie walki Gold / XP / Level bez zmian, po walce = wynik z OstatniLup i krzywej; HUD (Gold,
       Level) pokazuje to samo co atrybuty
   S05 (d) awans → baner „POZIOM N” (PlayerGui.StanGraczaBaner), zrzut
@@ -575,7 +575,7 @@ def main():
                     L0 = LS.poziom_z(D, w["przed"]["gracz"].get("Level"))
                     ow = str(w["po"]["walka"].get("SerwerOstatniaWalka") or "")
                     m = re.search(r"/(\w+)/(\w+)→(\d+)/(\w+)$", ow)
-                    ok_a = bool(m) and m.group(1) == klasa and int(m.group(3)) == L0 and "Twój bohater" in str(w["panel"].get("tekst"))
+                    ok_a = bool(m) and m.group(1) == klasa and int(m.group(3)) == L0 and "Your hero" in str(w["panel"].get("tekst"))
                     lup = ostatni_lup(w["po"]["stan"].get("OstatniLup"))
                     gp, gw, gpo = w["przed"]["gracz"], w["w_trakcie"]["gracz"], w["po"]["gracz"]
                     ok_b = False
@@ -699,8 +699,8 @@ def main():
                 if w8:
                     ow = str(w8["po"]["walka"].get("SerwerOstatniaWalka") or "")
                     bez_lupu = w8["po"]["stan"].get("LicznikLupow") == w8["przed"]["stan"].get("LicznikLupow")
-                    ok8 = ("/mag/10→10/" in ow and bez_lupu and str(panel8.get("tekst", "")).find("Bohater:") >= 0
-                           and "Twój" not in str(panel8.get("tekst")) and "Twój bohater" in str(panel8po.get("tekst")))
+                    ok8 = ("/mag/10→10/" in ow and bez_lupu and str(panel8.get("tekst", "")).find("Hero:") >= 0
+                           and "Your" not in str(panel8.get("tekst")) and "Your hero" in str(panel8po.get("tekst")))
                 zapisz("S08", {"panel": panel8, "panel_po": panel8po, "walka": w8 and w8["po"]["walka"], "stan": w8 and [w8["przed"]["stan"], w8["po"]["stan"]]})
                 punkt("S08", ok8, "panel w trybie testowym %r → po wyłączeniu %r; walka %s" % (
                     panel8.get("tekst"), panel8po.get("tekst"), w8 and w8["po"]["walka"].get("SerwerOstatniaWalka")))

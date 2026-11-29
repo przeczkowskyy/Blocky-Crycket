@@ -46,8 +46,8 @@ LISTA KONTROLNA (każdy punkt kończy się OK / BŁĄD / ? w liście):
       i BagnoPasGra, swiat/bagno_pas_gra): przed wejściem za bramę wyłączony przelot Bagna (jego haczyk
       „zapomnijPrzelot”), a ratunek za bramą robi serwer Bagna (liczniki obu kontenerów)
   P11n (tylko gdy stoi mapa Bagna) brama prowadzi do Bagna: ZaBrama lasu usunięta, NastepnyBiomJest = true
-  P11j jeden baner po wygranej ze Strażnikiem: „STRAŻNIK GAJU POKONANY!” z podpisem o otwartej bramie, bez drugiego
-      banera „BRAMA DO BAGNA OTWARTA!” (KlientPasa)
+  P11j jeden baner po wygranej ze Strażnikiem: „GROVE GUARDIAN DEFEATED!” z podpisem o otwartej bramie, bez drugiego
+      banera „SWAMP GATE OPEN!” (KlientPasa)
   P12 Kamień Powrotu: podpowiedź E przy kamieniu, prawdziwe E → miasteczko
   P13 mgła: waga 1 w pasie, 0 w miasteczku; Atmosphere u klienta zmieniona, NA SERWERZE taka jak w miejscu
   P14 koszt: serwer potworów, serwer pasa, klient potworów (ms) i klatki klienta w trzech miejscach pasa
@@ -773,7 +773,7 @@ def main():
             # P11j — jeden baner po wygranej (pomiar z ostatniej, wygranej próby — w pętli wyżej)
             zapisz("P11j", banery)
             punkt("P11j", None if not wygrana else (banery.get("potworow") is True and banery.get("pasa") is False
-                  and banery.get("maksNaraz") == 1 and any("Brama do Bagna" in x for x in banery.get("podpisy") or [])),
+                  and banery.get("maksNaraz") == 1 and any("Swamp gate" in x for x in banery.get("podpisy") or [])),
                   "po wygranej ze Strażnikiem jeden baner z podpisem o bramie: %s" % banery)
             jak_otwarta = "wygrana"
             if not wygrana:

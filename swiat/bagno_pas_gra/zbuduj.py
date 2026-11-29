@@ -58,12 +58,12 @@ STALE.update({
     "GUI_BOHATERA": "BagnoPasGraBohater",
     "GUI_BANERA": "BagnoPasGraBaner",
     "PANEL_Y": 8,
-    "PANEL_PREFIKS": "Bagno · ",
+    "PANEL_PREFIKS": "Swamp · ",
     # panel bohatera tylko w swoim biomie: płyta lasu sięga x 2066 (+ 40 zapasu), płyta Bagna zaczyna się na x 2066 —
     # ujemny zapas zwęża prostokąt Bagna o 40 st, więc przy bramie nigdy nie widać dwóch paneli naraz
     "PANEL_ZAPAS": -40,
     "POZIOMY_BOHATERA": "auto,10,15,20",
-    "TYTUL_BANERA_STRAZNIKA": "STRAŻNIK TOPIELI POKONANY!",
+    "TYTUL_BANERA_STRAZNIKA": "MIRE GUARDIAN DEFEATED!",
 })
 
 

@@ -22,11 +22,11 @@ return {
 	},
 	zasady = { odstep = 12, smycz = 10, blokadaDomu = 0, zasiegE = 8, minOdrodzenia = 10, skracanie = 0.15 },
 	gatunki = {
-		rechotek = { nazwa = "Rechotek", predkosc = 8, promien = 1.8, wymiary = { 3.6, 3, 3.6 } },
-		bulgotnik = { nazwa = "Bulgotnik", predkosc = 5, promien = 1.5, wymiary = { 3, 4.2, 3 } },
-		klodoklap = { nazwa = "Kłodokłap", predkosc = 6, promien = 4.3, wymiary = { 8.6, 3.2, 8.6 } },
-		ropucha_z_chatka = { nazwa = "Ropucha z Chatką", predkosc = 4, promien = 6, wymiary = { 12, 11, 12 } },
-		straznik_topieli = { nazwa = "Strażnik Topieli", predkosc = 0, promien = 5, wymiary = { 10, 16, 10 } },
+		rechotek = { nazwa = "Croaker", predkosc = 8, promien = 1.8, wymiary = { 3.6, 3, 3.6 } },
+		bulgotnik = { nazwa = "Bubbler", predkosc = 5, promien = 1.5, wymiary = { 3, 4.2, 3 } },
+		klodoklap = { nazwa = "Log Snapper", predkosc = 6, promien = 4.3, wymiary = { 8.6, 3.2, 8.6 } },
+		ropucha_z_chatka = { nazwa = "Hut Toad", predkosc = 4, promien = 6, wymiary = { 12, 11, 12 } },
+		straznik_topieli = { nazwa = "Mire Guardian", predkosc = 0, promien = 5, wymiary = { 10, 16, 10 } },
 	},
 	strefy = {
 		{

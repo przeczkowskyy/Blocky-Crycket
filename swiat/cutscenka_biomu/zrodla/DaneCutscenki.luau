@@ -10,7 +10,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "5bfa04f891fa",
+	skrot = "f0a71a94b737",
 	kontener = "CutscenkaBiomu",
 	blokada = "BlokadaWalki",
 	serwer = {
@@ -140,7 +140,7 @@ return {
 	biomy = {
 		{
 			id = "las",
-			nazwa = "Las",
+			nazwa = "Forest",
 			kontenerGry = "LasPasGra",
 			mapa = "LasPas",
 			atrybut = "WidzialPrzelotLasu",
@@ -151,7 +151,7 @@ return {
 				z2 = -640,
 			},
 			yMin = -30,
-			napis = "LAS",
+			napis = "FOREST",
 			straznik = {
 				nazwa = "Strażnik Gaju",
 				klip = "ryk",
@@ -245,7 +245,7 @@ return {
 		},
 		{
 			id = "bagno",
-			nazwa = "Bagno",
+			nazwa = "Swamp",
 			kontenerGry = "BagnoPasGra",
 			mapa = "BagnoPas",
 			atrybut = "WidzialPrzelotBagna",
@@ -257,7 +257,7 @@ return {
 				z2 = -640,
 			},
 			yMin = -30,
-			napis = "BAGNO",
+			napis = "SWAMP",
 			straznik = {
 				nazwa = "Strażnik Topieli",
 				klip = "ryk",
@@ -351,7 +351,7 @@ return {
 		},
 		{
 			id = "dzungla",
-			nazwa = "Dżungla",
+			nazwa = "Jungle",
 			kontenerGry = "DzunglaPasGra",
 			mapa = "DzunglaPas",
 			atrybut = "WidzialPrzelotDzungli",
@@ -363,7 +363,7 @@ return {
 				z2 = -640,
 			},
 			yMin = -30,
-			napis = "DŻUNGLA",
+			napis = "JUNGLE",
 			straznik = {
 				nazwa = "Wąż Stu Lian",
 				klip = "ryk",

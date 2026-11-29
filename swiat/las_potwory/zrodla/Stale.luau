@@ -100,8 +100,8 @@ S.ATRYBUT_BLOKADY = "BlokadaWalki"     -- atrybut gracza (ustawia inny skrypt se
 -- bohatera każdego z nich widać tylko w jego lesie (prostokąt płyty biomu z DanePotworow + zapas), więc nigdy dwa naraz
 S.PANEL_TYLKO_W_LESIE = true
 S.PANEL_ZAPAS = 40                     -- studs wokół płyty biomu, w których panel jeszcze widać
-S.TYTUL_BANERA_STRAZNIKA = "STRAŻNIK GAJU POKONANY!" -- tytuł banera po Strażniku (Bagno: Stale_TYTUL_BANERA_STRAZNIKA)
-S.PODPIS_STRAZNIKA = "Wróci za chwilę" -- podpis banera po Strażniku (D-107: wraca po odrodzenieS z danych, było „za 2 min”);
+S.TYTUL_BANERA_STRAZNIKA = "GROVE GUARDIAN DEFEATED!" -- tytuł banera po Strażniku (Bagno: Stale_TYTUL_BANERA_STRAZNIKA)
+S.PODPIS_STRAZNIKA = "Back in a moment" -- podpis banera po Strażniku (D-107: wraca po odrodzenieS z danych, było „za 2 min”);
                                        -- inny skrypt kontenera może go podmienić lokalnym
                                        -- atrybutem kontenera PodpisBaneraStraznika (las-pas: „brama otwarta”) — jeden baner
 -- stan gracza (17.11.2026, swiat/stan_gracza, propozycja): gdy w Workspace jest kontener KONTENER_STANU (Wygenerowane),
@@ -129,15 +129,15 @@ S.GUI_KOMUNIKATU = "LasPotworyKomunikat"      -- ScreenGui dymku odmowy walki
 S.GUI_KOMUNIKATU_PROTOTYPU = "TestWalki2Komunikat" -- ogólny dymek odmowy z KlientWalki2 — w lesie zastępujemy go własnym
 S.KOMUNIKAT_S = 3
 S.KOMUNIKATY_ODMOWY = {
-	zly_wybor = "Ten potwór jest teraz zajęty — spróbuj za chwilę albo z innym",
-	za_daleko = "Podejdź bliżej potwora i naciśnij E",
-	walka_trwa = "Poprzednia walka jeszcze trwa — spróbuj za chwilę",
-	walka_trwa_lokalnie = "Poprzednia walka jeszcze trwa — spróbuj za chwilę",
-	za_szybko = "Za szybko — spróbuj za chwilę",
-	brak_postaci = "Poczekaj chwilę — twoja postać nie może teraz walczyć",
-	blad_silnika = "Walka się nie zaczęła — spróbuj jeszcze raz",
-	odpoczynek = "Poprzednia walka jeszcze trwa — następna za %d s", -- D-107: tylko po przerwanym pokazie (ochrona przed podwójnym startem)
-	brak_odtwarzacza = "Walka niedostępna — odtwarzacz walki się nie wczytał",
+	zly_wybor = "That monster is busy right now — try again in a moment or pick another",
+	za_daleko = "Get closer to the monster and press E",
+	walka_trwa = "The previous fight is still going — try again in a moment",
+	walka_trwa_lokalnie = "The previous fight is still going — try again in a moment",
+	za_szybko = "Too fast — try again in a moment",
+	brak_postaci = "Wait a moment — your character cannot fight right now",
+	blad_silnika = "The fight did not start — try again",
+	odpoczynek = "The previous fight is still going — next one in %d s", -- D-107: tylko po przerwanym pokazie (ochrona przed podwójnym startem)
+	brak_odtwarzacza = "Fight unavailable — the fight player did not load",
 }
 
 ------------------------------------------------------------------ nadpisania z atrybutów kontenera
