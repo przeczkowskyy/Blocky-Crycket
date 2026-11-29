@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T13:13:21+01:00",
+ "aktualizacja": "2026-11-29T13:23:31+01:00",
  "prace": [
   {
    "id": "krainy-tlo-2911",
    "tytul": "Krainy: las, bagno i dzungla ciagna sie daleko po bokach (tlo)",
    "stan": "w_toku",
+   "etap": "Las: generator dalekiego tla (osobne kontenery krain)",
    "start": "2026-11-29T13:13:21+01:00",
    "koniec_szacowany": "2026-11-29T17:00:00+01:00",
-   "aktualizacja": "2026-11-29T13:13:21+01:00",
+   "aktualizacja": "2026-11-29T13:23:31+01:00",
    "obszary": [
     "swiat/las_pas/**",
     "swiat/bagno_pas/**",
@@ -27,9 +28,10 @@
    "id": "pety-napisy-2911",
    "tytul": "Okno TWOJE PETY schowane, reszta napisow po angielsku",
    "stan": "w_toku",
+   "etap": "Napisy i okno petow wdrozone w Studio, pora na probe Play",
    "start": "2026-11-29T13:00:15+01:00",
    "koniec_szacowany": "2026-11-29T15:45:00+01:00",
-   "aktualizacja": "2026-11-29T13:00:15+01:00",
+   "aktualizacja": "2026-11-29T13:21:27+01:00",
    "obszary": [
     "swiat/pety_proba/**",
     "swiat/wskazowki_gry/**",
