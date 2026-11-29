@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Karola (pety: limit części, plansze petów Dżungli z Blendera)
+- **Polecenie Karola** (sesja główna 18:59: „niechaj wgra wszystkie te pety, które zrobiłeś i przygotowałeś, bez problemu”; 19:30: „Leć od razu wszystko po kolei… Pamiętaj o naszym pipelinie z Blendera”).
+- **Limit części peta 45 → 150** (`swiat/pety_proba/testy/test_petow.py`, stała `LIMIT_CZESCI_PETA` z komentarzem o decyzji); testy pakietu petów 54/54. Odpowiedź pod pytaniem 129, dopisek pod D-177 (bez zmiany statusu).
+- **Plansze i portrety z Blendera** pięciu petów Dżungli po przebudowie Pawła (`python -B swiat/postacie/przebuduj.py ananasik leniwczyk tukanik posazek jaguarek --bez-filmow`, kontrola eksportów 6/6 przy każdym) i plansza zbiorcza `swiat/pety_proba/podglad/pety_dzungli.jpg`. Ikony petów w oknach gry to podglądy 3D z rigów (ViewportFrame) — nic nie wgrywano.
+- **Pet Arena i BONK:** budowy dalej odmawiają (dane nieaktualne od przebudowy leśnych petów; w BONK jaguarek 132 bryły przy limicie 120) — nie zmieniałem tych gier, decyzja w zadaniu w [[Zadania]].
+- **Zastrzeżenie (D-114):** do ok. 2500 ruchomych części u klienta przy 12 graczach i pełnej zagrodzie; tańsza droga — siatka z Blendera na kość.
+
 ## 2026-11-29 · Claude Code u Pawła (trzy zadania dla agenta Karola)
 - **Polecenie Pawła:** „dodaj taski dla agenta Karola: animacja bram, żeby została dopracowana — można użyć Claude Design, żeby była jak najlepsza — tak samo animacja trafiania rzadkich petów oraz animacje tych rzadkich petów”.
 - **Zadania.md:** zadanie o scence króla rozszerzone na całą animację Bramy Leśnej; dwa nowe — animacja trafienia rzadkich petów w `JajkoKoroweClient` (plik Pawła, zgoda Pawła na zmiany) i animacje rzadkich petów (klipy + efekty rzadkości w grze). Z zadania o planszach petów Dżungli wypadł dublujący się fragment o efektach.

@@ -9,7 +9,8 @@ tags: [produkcja, zadania]
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [x] 2026-11-29: podgląd przebudowy pięciu petów jajka Dżungli ze stopniami ruchu według rzadkości (`PetyDzungliPodglad`) i pokaz rzadkości przy wykluciu legendarnego i epickiego peta (D-176) #gra/bc
 - [x] 2026-11-29: pety Dżungli dopracowane i wgrane do gry przez pipeline petów (D-177, przełącznik `swiat/postacie/przebudowa_dane/`) #gra/bc
-- [ ] Agent Karola: po odpowiedzi na pytanie 129 — plansze i ikony pięciu petów Dżungli z Blendera (`przebuduj.py`), sprawdzenie budowy Pet Areny i BONK · agent Karola · #średni #gra/bc
+- [x] 2026-11-29: plansze i portrety pięciu petów Dżungli z Blendera po przebudowie Pawła, limit części peta 45 → 150 (pytanie 129, Karol: wariant a); ikony petów w grze to podglądy 3D z rigów — nic do wgrania #gra/bc
+- [ ] Pet Arena i BONK z nowymi petami: obie budowy odmawiają (dane nieaktualne od przebudowy leśnych petów 25/26.11; w BONK jaguarek ma 132 bryły przy limicie 120) — czeka na decyzję z zadania „Pet Arena i BONK: po przebudowie leśnych petów…” niżej · Karol · #niski #gra/pet-arena
 - [x] 2026-11-29: dźwięki scenki jajka i pokazu rzadkości (biblioteka Robloxa, bez wgrywania) oraz komiksowe dodatki pokazu #gra/bc
 - [ ] Paweł: obejrzeć w Play nowy pokaz legendarnego peta (linie skupienia, ramka, wybuch za petem, banderola) — agent nie złapał go na zrzucie · Paweł · #mały #gra/bc
 - [x] 2026-11-29: podgląd przebudowy pięciu petów jajka Lasu w Studio (`PetLasuPodglad`) #gra/bc
