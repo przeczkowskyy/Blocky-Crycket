@@ -22,7 +22,8 @@ tags: [produkcja, zadania]
 
 
 
-  - [ ] Plac: kępki trawy i kwiatki 3D przy ścianach, ławkach i fontannie — w toku 29.11; bruk v2 (pęknięcia, trawa w fugach, kilka odcieni kamieni, rysowany skryptem) czeka na zgodę Karola na wgranie
+  - [x] 2026-11-29: Plac — zielsko 3D (`swiat/miasteczko_bazar/kepki_trawy.py`: kępy trawy, kwiatki, chwasty, kamyki przy murach, ławkach, latarniach, fontannie, +291 części poza strefami gry); bruk v2 (pęknięcia, trawa w fugach) czeka na zgodę Karola na wgranie
+
   - [ ] Teleport do punktów w krainie (propozycja D-175)
 
   - [x] 2026-11-29: Fontanna — fontanna życzeń zamiast studni (niecka z wodą, złote rybki-monety, strumienie, złota ryba na szczycie), front wolny pod podpowiedź E; funkcja w propozycji D-174
