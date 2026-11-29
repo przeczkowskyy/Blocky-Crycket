@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Pawła (Glow Owl — podgląd przebudowy peta Lasu)
+- **Polecenie Pawła:** „przebuduj dla mnie 1 peta z jajka lasu… podgląd, jak by mógł zostać przebudowany, żeby nie wyglądał tak zwyczajnie”.
+- **Wybrany pet:** Glow Owl (świetlikówka, epicki) — ten, którego Paweł nosi w grze. Zostają kolory i znaki z arkusza `assets/refs/pety_las/swietlikowka_obroty.jpg` (fiolet, kremowa twarz, pomarańczowe oczy, uszy-pędzelki, lampion, świetliki). Dochodzi: skrzydła rozłożone jak peleryna ze świecącymi końcami lotek, za duży gwiaździsty kapelusz nocnego stróża zsunięty na jedno oko z lampionem na czubku, jedno oko wielkie i świecące, drugie przymknięte, krzaczaste brwi, złoty półksiężyc na piersi.
+- **Gdzie:** `tools/studio/pet_lasu_podglad.luau` → `Workspace/PetLasuPodglad` (1016; 0; −438), obok petów Bagna; 87 części, bez szkieletu. Pet w grze bez zmian. To propozycja wyglądu — arkusza obrotów do niej nie ma; jeśli Paweł ją przyjmie, warto wygenerować arkusz i dać agentowi Karola jak przy Bagnie.
+
 ## 2026-11-29 · Claude Code u Pawła (pety Bagna według arkuszy Pawła — wzór w Studio)
 - **Polecenie Pawła:** „przebuduj mi modele petów według załączonych referencji, mają jak najlepiej im odpowiadać” (powiedział „dżungli”, ale arkusze to pięć petów jajka Bagna — tak przyjąłem).
 - **Arkusze:** `assets/refs/pety_bagno/<id>_obroty.jpg` (pałkuś, nenufarek, ważeczka, ognik, perłowa wydra) z opisem w `CZYTAJ.md`; prompty Pawła: `build/prompty_pety_bagna.md`.
