@@ -8,7 +8,8 @@
 -- krzaczaste brwi, złoty półksiężyc na piersi.
 -- Drugi pet (Paweł: „zrób na razie Acorny tylko”): Acorny (żołędziak, pospolity), wzór dotychczasowy
 -- assets/refs/pety_las/zoledziak_obroty.jpg (żołądź w czapce z daszkiem, listek, ręce-patyczki). Zostaje wszystko to,
--- dochodzi mały leśny rycerz: miecz z patyka uniesiony w górę, peleryna z liścia, zadziorna mina z jedną brwią
+-- dochodzi mały leśny rycerz: miecz z patyka trzymany jak broń u kotów (do przodu, lekko w dół), pas, peleryna
+-- z liścia, zadziorna mina z jedną brwią
 -- w górze i szczerbatym uśmiechem; żart — plaster na brzuchu i kawałek czapki odgryziony przez wiewiórkę.
 -- Pospolity, więc bez świateł i iskier.
 -- Modele poglądowe bez szkieletu, w kontenerze Workspace/PetLasuPodglad (atrybut Wygenerowane), obok petów Bagna.
@@ -224,6 +225,8 @@ do
 	K("Korpus", 3.8, 4.4, 3.5, 0, 3.2, 0, SKORA)
 	K("Korpus dół", 3.2, 2.6, 3.0, 0, 2.2, 0.12, SKORA_J)
 	K("Połysk", 0.5, 1.4, 0.3, -1.25, 3.7, 1.25, C(255, 222, 160))
+	W("Pas", 3.62, 0.34, 0, 2.05, 0.05, C(104, 66, 44))
+	K("Klamra", 0.7, 0.6, 0.3, 0.2, 2.05, 1.72, C(246, 200, 124))
 	-- zadziorna twarz: jedna brew w górze, druga zmarszczona, szczerbaty uśmiech, rumieńce
 	for _, s in ipairs({ -1, 1 }) do
 		K("Oko", 0.86, 0.95, 0.4, s * 0.72, 3.85, 1.62, BIALY)
@@ -249,21 +252,33 @@ do
 	for i = -2, 2 do
 		czesc("Prążek", Vector3.new(0.3, 2.3, 0.2), cz * CFrame.Angles(0, math.rad(i * 26), 0) * CFrame.new(0, 0.25, 2.02) * CFrame.Angles(math.rad(-24), 0, 0), CZAPKA_J, "kula")
 	end
-	czesc("Odgryziony kawałek", Vector3.new(1.25, 1.1, 0.5), cz * CFrame.new(-1.4, 0.55, 1.42) * CFrame.Angles(math.rad(-20), math.rad(-40), 0), C(76, 44, 30), "kula")
-	czesc("Ślad zęba", Vector3.new(0.4, 0.4, 0.3), cz * CFrame.new(-1.15, 1.0, 1.6), C(76, 44, 30), "kula")
-	czesc("Ślad zęba", Vector3.new(0.4, 0.4, 0.3), cz * CFrame.new(-1.9, 0.15, 1.25), C(76, 44, 30), "kula")
+	czesc("Odgryziony kawałek", Vector3.new(1.5, 1.35, 1.0), cz * CFrame.new(-1.55, -0.2, 1.38), SKORA, "kula")
+	czesc("Wyszczerbienie", Vector3.new(0.4, 0.5, 0.3), cz * CFrame.new(-1.0, 0.35, 1.78) * RZ(35), CZAPKA)
+	czesc("Wyszczerbienie", Vector3.new(0.4, 0.5, 0.3), cz * CFrame.new(-1.6, 0.52, 1.62) * RZ(-10), CZAPKA)
+	czesc("Wyszczerbienie", Vector3.new(0.4, 0.5, 0.3), cz * CFrame.new(-2.1, 0.3, 1.28) * RZ(-40), CZAPKA)
+	czesc("Okruszek", Vector3.new(0.3, 0.3, 0.3), CFrame.new(-2.6, 4.4, 1.5), CZAPKA_J, "kula")
 	czesc("Ogonek", Vector3.new(0.5, 1.3, 0.5), cz * CFrame.new(0.2, 1.75, 0) * RZ(-14), PATYK)
 	czesc("Listek", Vector3.new(1.8, 1.0, 0.24), cz * CFrame.new(1.2, 2.3, 0) * RZ(24), LISC, "kula")
 	czesc("Listek żyłka", Vector3.new(1.4, 0.1, 0.26), cz * CFrame.new(1.2, 2.3, 0) * RZ(24), C(150, 214, 110))
-	-- prawa ręka-patyk (po prawej dla patrzącego) uniesiona z mieczem z patyka
-	B("Ramię", 0.32, 2.2, 0.32, 2.35, 4.45, 0.4, PATYK, RZ(-38))
-	for _, k in ipairs({ -30, 0, 30 }) do
-		B("Paluszek", 0.16, 0.5, 0.16, 3.05, 5.5, 0.4, PATYK, RZ(-38 + k))
+	-- prawa ręka-patyk (po prawej dla patrzącego) opuszczona; miecz z patyka trzymany jak broń u kotów ras:
+	-- prawie poziomo, do przodu i lekko w dół, odchylony na zewnątrz (Paweł 29.11)
+	B("Ramię", 0.32, 1.7, 0.32, 2.25, 3.05, 0.55, PATYK, CFrame.Angles(math.rad(-22), 0, math.rad(24)))
+	local dlon = Vector3.new(2.6, 2.3, 0.95)
+	local kier = Vector3.new(0.3, -0.34, 0.89).Unit
+	for _, k in ipairs({ -1, 0, 1 }) do
+		B("Paluszek", 0.16, 0.45, 0.16, dlon.X + k * 0.16, dlon.Y - 0.1, dlon.Z + 0.1, PATYK, CFrame.Angles(math.rad(40), 0, math.rad(k * 25)))
 	end
-	B("Miecz", 0.3, 4.2, 0.3, 3.15, 7.5, 0.4, C(206, 170, 120), RZ(-6))
-	B("Miecz czubek", 0.3, 0.6, 0.3, 3.4, 9.75, 0.4, C(226, 196, 150), RZ(-6) * CFrame.Angles(0, 0, math.rad(45)))
-	K("Jelec z listka", 1.5, 0.5, 0.26, 3.0, 6.05, 0.4, LISC, RZ(-6))
-	B("Sęk", 0.2, 0.2, 0.34, 3.2, 8.2, 0.42, PATYK)
+	local function wzdluz(odl: number): CFrame -- ramka na osi miecza: lokalne Z = kierunek ostrza
+		local punkt = dlon + kier * odl
+		return CFrame.lookAt(punkt, punkt + kier) * CFrame.Angles(0, math.pi, 0)
+	end
+	czesc("Miecz rękojeść", Vector3.new(0.34, 0.34, 1.1), wzdluz(-0.15), PATYK)
+	czesc("Miecz głowica", Vector3.new(0.5, 0.5, 0.5), wzdluz(-0.8), C(206, 138, 70), "kula")
+	czesc("Jelec z listka", Vector3.new(1.7, 0.3, 0.5), wzdluz(0.55), LISC, "kula")
+	czesc("Miecz", Vector3.new(0.3, 0.3, 3.6), wzdluz(2.45), C(206, 170, 120))
+	czesc("Miecz czubek", Vector3.new(0.3, 0.3, 0.3), wzdluz(4.35) * CFrame.Angles(math.rad(45), 0, 0), C(226, 196, 150))
+	czesc("Sęk", Vector3.new(0.36, 0.2, 0.2), wzdluz(2.9), PATYK)
+	czesc("Pęd na mieczu", Vector3.new(0.5, 0.12, 0.3), wzdluz(1.6) * CFrame.new(0.3, 0.1, 0) * CFrame.Angles(0, 0, math.rad(30)), LISC, "kula")
 	-- lewa ręka oparta na biodrze: dwa odcinki
 	B("Ramię", 0.32, 1.5, 0.32, -2.4, 3.1, 0.4, PATYK, RZ(-42))
 	B("Przedramię", 0.32, 1.3, 0.32, -2.35, 2.2, 0.55, PATYK, RZ(48))
