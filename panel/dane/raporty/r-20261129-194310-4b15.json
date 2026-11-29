@@ -1,0 +1,26 @@
+{
+ "id": "r-20261129-194310-4b15",
+ "tytul": "Pety Dżungli: plansze z Blendera po przebudowie Pawła, limit części 150",
+ "opis_md": "**Pety jajka Dżungli po przebudowie Pawła — plansze z Blendera (nasz pipeline).**\n\n- Karol na sesji 18:59: „niechaj wgra wszystkie te pety…” → limit części peta w teście podniesiony z 45 do 150 (pytanie 129, wariant a). Testy pakietu petów 54/54.\n- `przebuduj.py` dla pięciu petów (bez filmów): FBX, GLB, plansze, portrety, ikony; kontrola eksportów 6/6 przy każdym.\n- Ikony petów w oknach gry (PETS, Index, karta jajka) to podglądy 3D z rigów — odświeżają się same, nic nie trzeba wgrywać.\n- Pet Arena i BONK: budowy dalej odmawiają (dane nieaktualne od przebudowy leśnych petów; w BONK jaguarek ma 132 bryły przy limicie 120) — tych gier nie ruszałem, czeka zadanie „Pet Arena i BONK”.\n\nZastrzeżenie (D-114): przy 12 graczach i pełnej zagrodzie to do ok. 2500 ruchomych części u jednego klienta; jeśli telefon nie da rady, tańsza droga to jedna siatka z Blendera na kość (8–12 części na peta).\n\nObrazy: plansza zbiorcza, plansza i portret jaguara (legendarny).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-29T19:43:11+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/pety_proba/podglad/pety_dzungli.jpg",
+   "etykieta": "Plansza zbiorcza"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Pytania otwarte.md",
+   "etykieta": "Pytanie 129"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}
