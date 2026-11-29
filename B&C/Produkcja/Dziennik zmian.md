@@ -6,6 +6,17 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Pawła (komplet pięciu petów jajka Lasu — podgląd przebudowy)
+- **Polecenie Pawła:** „mieczyk możemy zapożyczyć z v2, tylko żeby był mniejszy… zostawiamy wersję 1, przebudowując w ten sposób resztę petów jajka lasu”.
+- **Acorny (wersja 1):** dostał gruby, zabawkowy mieczyk z wariantu v2, krótszy (ok. 3,5 studa w skali podglądu), trzymany jak dotąd — do przodu i lekko w dół. Kontener wariantu v2 usunięty ze Studio; `tools/studio/pet_acorny_v2.luau` zostaje w repo.
+- **Trzy nowe przebudowy w tym samym duchu** (to, co na arkuszach `assets/refs/pety_las/`, plus poza i jeden żart):
+  - **Mossy Snail** (niepospolity) — ślimak-wyścigowiec: uniesiony przód, gogle na czole, język na wierzchu, czułki odchylone od pędu; z tyłu muszli dopalacz z szyszki, z którego zamiast ognia lecą jesienne liście.
+  - **Leaf Fox** (rzadki) — lis-ninja: łapa uniesiona, półprzymknięte zadowolone oczy i kieł, maska z liścia z powiewającymi końcami, miecz z patyka na plecach; świeci tylko liść na końcu ogona.
+  - **Grove Fawn** (legendarny) — książę gaju: dumna poza z uniesioną nogą, wielkie oczy z rzęsami, kryształowe poroże z kwiatkami, naszyjnik z klejnotem, złote iskry; w porożu gniazdo z pisklęciem w koronce.
+- **Gdzie:** `tools/studio/pet_lasu_podglad.luau` → `Workspace/PetLasuPodglad`, pięć postumentów w rzędzie (950…1002; −416), przed rzędem petów Bagna; 340 części. Modele bez szkieletu, pety w grze bez zmian.
+- **Poprawka po zrzucie:** poroże jelonka z Neonu przepalało się na biało i wybielało całą figurkę — teraz jest ze szkła z połyskiem i słabszym światłem.
+- **Obejrzane:** jeden zrzut całego rzędu i dwa z bliska; boków i tyłu nie porównywałem z arkuszami.
+
 ## 2026-11-29 · Claude Code u Pawła (Acorny v2 według wytycznych „chunky toy” — obok starego)
 - **Pytanie Pawła** (z wklejonymi wytycznymi stylu: masywne bryły, głowa 45–55% wysokości, jeden akcent, czyste kolory, porządna hierarchia): „jak byś przebudował go, nie usuwając tego starego?”.
 - **Krótki audyt:** pety jajka Lasu w grze nie powstają w Luau, tylko w modułach Pythona Karola (`swiat/postacie/zoledziak.py` i cztery kolejne, wspólne `pety_lesne.py`) i idą przez Blendera ze szkieletem `Root > Tulow > {Czapka > Ogonek, RekaL, RekaP, NogaL, NogaP}` i klipami spoczynek, chod, radosc, wyklucie. Żołędziak z gry jest smukły (ciało 1,0 × 1,42), ma ręce-patyczki z rozgałęzionymi palcami, cienkie pasy czapki i żyłkę liścia, i nie ma żadnego akcentu.

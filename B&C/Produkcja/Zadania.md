@@ -7,6 +7,8 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [x] 2026-11-29: podgląd przebudowy pięciu petów jajka Lasu w Studio (`PetLasuPodglad`) #gra/bc
+- [ ] Agent Karola: przenieść przebudowane pety jajka Lasu do `swiat/postacie` jako nowe moduły obok dzisiejszych (te same kości i klipy), wzór: `tools/studio/pet_lasu_podglad.luau` — po akceptacji Pawła i Karola · agent Karola · #średni #gra/bc
 - [x] 2026-11-29: pety jajka Bagna według arkuszy Pawła — wzór wyglądu w Studio (`PetyBagnaPodglad`), arkusze w `assets/refs/pety_bagno/` #gra/bc
 - [ ] Agent Karola: przebudować pięć petów jajka Bagna w `swiat/pety_proba` według arkuszy `assets/refs/pety_bagno/` (wzór brył: `tools/studio/pety_bagna_podglad.luau`), ze szkieletem i klipami · agent Karola · #średni #gra/bc
 - [x] 2026-11-29: scenka „król daje klucz” przy Bramie Leśnej (poglądowo), mniejsze okienka podpowiedzi chowane w scenkach, jajka Bagna i Dżungli na gniazdach, podgląd poprawionych petów Bagna #gra/bc

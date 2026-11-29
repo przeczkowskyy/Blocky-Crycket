@@ -17,7 +17,8 @@
 local CHS = game:GetService("ChangeHistoryService")
 local RunService = game:GetService("RunService")
 local NAZWA = "PetLasuPodglad"
-local X0, Z0 = 1016, -438
+local X0, Z0 = 950, -416 -- rząd petów Lasu: przed rzędem petów Bagna (z = −438), co 13 studów
+local ODSTEP = 13
 local bp = workspace:FindFirstChild("Baseplate")
 local Y0 = (bp and bp:IsA("BasePart")) and (bp.Position.Y + bp.Size.Y / 2) or 0
 local stary = workspace:FindFirstChild(NAZWA)
@@ -32,7 +33,7 @@ local kont = Instance.new("Folder")
 kont.Name = NAZWA
 kont:SetAttribute("Wygenerowane", true)
 kont:SetAttribute("Autor", "Paweł (Claude Code), 2026-11-29")
-kont:SetAttribute("Opis", "Podgląd przebudowy petów Lasu (Glow Owl, Acorny); nie jest częścią gry")
+kont:SetAttribute("Opis", "Podgląd przebudowy pięciu petów jajka Lasu; nie jest częścią gry")
 kont.Parent = workspace
 
 local function C(r: number, g: number, b: number): Color3
@@ -52,7 +53,7 @@ local m = Instance.new("Model")
 m.Name = "Glow Owl"
 m.Parent = pety
 
-local o = CFrame.new(X0, Y0 + 1.08, Z0)
+local o = CFrame.new(X0 + 3 * ODSTEP, Y0 + 1.08, Z0) -- Glow Owl: czwarty (epicki)
 local function czesc(nazwa: string, s: Vector3, cf: CFrame, kol: Color3, ksztalt: string?, mat: Enum.Material?, przezr: number?): Part
 	local c = Instance.new("Part")
 	c.Name, c.Size, c.Color = nazwa, s, kol
@@ -119,7 +120,7 @@ local function postument(x: number, kol: Color3, tytul: string, podtytul: string
 	end
 	bb.Parent = blat
 end
-postument(0, C(176, 110, 240), "Glow Owl — new look", "EPIC · FOREST EGG")
+postument(3 * ODSTEP, C(176, 110, 240), "Glow Owl", "EPIC · FOREST EGG")
 
 local FIOLET, FIOLET_C, FIOLET_J = C(96, 68, 150), C(66, 46, 110), C(140, 110, 200)
 local KREM, POMAR, ZLOTO, NOC = C(244, 228, 196), C(255, 160, 40), C(255, 204, 64), C(44, 54, 130)
@@ -203,8 +204,8 @@ m.WorldPivot = o
 m = Instance.new("Model")
 m.Name = "Acorny"
 m.Parent = pety
-o = CFrame.new(X0 + 13, Y0 + 1.08, Z0)
-postument(13, C(170, 176, 190), "Acorny — new look", "COMMON · FOREST EGG")
+o = CFrame.new(X0, Y0 + 1.08, Z0)
+postument(0, C(170, 176, 190), "Acorny", "COMMON · FOREST EGG")
 do
 	local SKORA, SKORA_J, CZAPKA, CZAPKA_J, PATYK, LISC, TUSZ = C(226, 156, 82), C(246, 200, 124), C(118, 74, 46), C(160, 106, 66), C(104, 66, 44), C(96, 172, 80), C(70, 40, 30)
 	-- peleryna z liścia: duży liść na plecach i róg odwiany w bok
@@ -272,18 +273,216 @@ do
 		local punkt = dlon + kier * odl
 		return CFrame.lookAt(punkt, punkt + kier) * CFrame.Angles(0, math.pi, 0)
 	end
-	czesc("Miecz rękojeść", Vector3.new(0.34, 0.34, 1.1), wzdluz(-0.15), PATYK)
-	czesc("Miecz głowica", Vector3.new(0.5, 0.5, 0.5), wzdluz(-0.8), C(206, 138, 70), "kula")
-	czesc("Jelec z listka", Vector3.new(1.7, 0.3, 0.5), wzdluz(0.55), LISC, "kula")
-	czesc("Miecz", Vector3.new(0.3, 0.3, 3.6), wzdluz(2.45), C(206, 170, 120))
-	czesc("Miecz czubek", Vector3.new(0.3, 0.3, 0.3), wzdluz(4.35) * CFrame.Angles(math.rad(45), 0, 0), C(226, 196, 150))
-	czesc("Sęk", Vector3.new(0.36, 0.2, 0.2), wzdluz(2.9), PATYK)
-	czesc("Pęd na mieczu", Vector3.new(0.5, 0.12, 0.3), wzdluz(1.6) * CFrame.new(0.3, 0.1, 0) * CFrame.Angles(0, 0, math.rad(30)), LISC, "kula")
+	-- mieczyk jak w wariancie v2 (gruby, zabawkowy), ale krótszy — Paweł 29.11
+	czesc("Miecz głowica", Vector3.new(0.75, 0.75, 0.75), wzdluz(-0.7), C(138, 94, 60), "kula")
+	czesc("Miecz rękojeść", Vector3.new(0.45, 0.45, 1.0), wzdluz(-0.1), C(138, 94, 60))
+	czesc("Miecz jelec", Vector3.new(1.5, 0.5, 0.5), wzdluz(0.55), LISC)
+	czesc("Miecz ostrze", Vector3.new(0.75, 0.5, 2.1), wzdluz(1.8), C(206, 170, 120))
+	czesc("Miecz czubek", Vector3.new(0.53, 0.5, 0.53), wzdluz(2.85) * CFrame.Angles(0, math.rad(45), 0), C(206, 170, 120))
 	-- lewa ręka oparta na biodrze: dwa odcinki
 	B("Ramię", 0.32, 1.5, 0.32, -2.4, 3.1, 0.4, PATYK, RZ(-42))
 	B("Przedramię", 0.32, 1.3, 0.32, -2.35, 2.2, 0.55, PATYK, RZ(48))
 	for _, k in ipairs({ -30, 30 }) do
 		B("Paluszek", 0.16, 0.45, 0.16, -1.85, 1.85, 0.7, PATYK, RZ(48 + k + 90))
+	end
+end
+m.WorldPivot = o
+
+local function RX(st: number): CFrame
+	return CFrame.Angles(math.rad(st), 0, 0)
+end
+local function nowyPet(nazwa: string, miejsce: number, kolor: Color3, podpis: string, obrotY: number)
+	m = Instance.new("Model")
+	m.Name = nazwa
+	m.Parent = pety
+	o = CFrame.new(X0 + miejsce * ODSTEP, Y0 + 1.08, Z0) * CFrame.Angles(0, math.rad(obrotY), 0)
+	postument(miejsce * ODSTEP, kolor, nazwa, podpis)
+end
+local function oczko(x: number, y: number, z: number, r: number, teczowka: Color3)
+	K("Oko", r * 2, r * 2.2, r * 0.8, x, y, z, BIALY)
+	K("Tęczówka", r * 1.4, r * 1.55, r * 0.6, x, y - r * 0.05, z + r * 0.26, teczowka)
+	K("Źrenica", r * 0.75, r * 0.9, r * 0.4, x, y - r * 0.05, z + r * 0.44, C(40, 24, 22))
+	K("Błysk", r * 0.5, r * 0.5, r * 0.25, x - r * 0.3, y + r * 0.38, z + r * 0.58, BIALY)
+end
+
+------------------------------------------------------------ Mossy Snail — niepospolity: ślimak-wyścigowiec
+-- Zostaje z arkusza: jasnozielony ślimak, brązowa muszla ze spiralą, mech i muchomor na wierzchu, czułki.
+-- Dochodzi: poza „na start” (uniesiony przód), gogle wyścigowe na czole, zacięta mina z językiem na wierzchu;
+-- żart — dopalacz z szyszki przywiązany z tyłu muszli, a zamiast ognia lecą z niego jesienne liście.
+nowyPet("Mossy Snail", 1, C(110, 196, 110), "UNCOMMON · FOREST EGG", -38)
+do
+	local SKORA, SKORA_J, MUSZLA, MUSZLA_J, MECH, TUSZ = C(160, 214, 150), C(204, 238, 190), C(128, 84, 56), C(176, 124, 82), C(96, 170, 80), C(60, 40, 34)
+	K("Noga", 2.7, 1.1, 6.2, 0, 0.55, -0.5, SKORA)
+	K("Koniec ogona", 1.7, 0.8, 1.8, 0, 0.45, -3.5, SKORA)
+	K("Pierś", 2.5, 3.3, 2.3, 0, 2.0, 1.8, SKORA, RX(-14))
+	K("Brzuszek", 1.8, 2.3, 0.8, 0, 1.9, 2.75, SKORA_J, RX(-14))
+	K("Głowa", 3.5, 3.1, 3.1, 0, 4.1, 2.3, SKORA)
+	K("Połysk", 0.7, 0.4, 0.3, -1.0, 5.1, 3.3, SKORA_J)
+	for _, s in ipairs({ -1, 1 }) do
+		oczko(s * 0.8, 4.25, 3.72, 0.5, C(70, 110, 60))
+		B("Brew", 0.95, 0.22, 0.22, s * 0.8, 5.0, 3.72, C(70, 120, 66), RZ(s * -20))
+		K("Rumieniec", 0.6, 0.34, 0.2, s * 1.35, 3.6, 3.45, C(255, 160, 160))
+		-- czułki odchylone do tyłu jak od pędu
+		B("Czułek", 0.5, 1.7, 0.5, s * 1.0, 6.1, 1.7, SKORA, CFrame.Angles(math.rad(-30), 0, math.rad(s * -10)))
+		K("Czułek kulka", 1.0, 1.0, 1.0, s * 1.15, 7.0, 1.25, SKORA_J)
+		K("Czułek kropka", 0.4, 0.4, 0.3, s * 1.15, 7.05, 1.68, TUSZ)
+		-- gogle wyścigowe zsunięte na czoło
+		W("Gogle oprawka", 1.25, 0.45, s * 0.78, 5.45, 3.5, C(96, 62, 44), RX(78))
+		W("Gogle szkło", 0.95, 0.5, s * 0.78, 5.47, 3.54, C(170, 220, 240), RX(78))
+		-- spirala na bokach muszli
+		W("Spirala", 2.5, 0.2, s * 1.92, 3.0, -1.3, MUSZLA_J, RZ(90))
+		W("Spirala", 1.6, 0.24, s * 1.94, 3.0, -1.3, MUSZLA, RZ(90))
+		W("Spirala", 0.8, 0.28, s * 1.96, 3.0, -1.3, MUSZLA_J, RZ(90))
+		K("Mech zwis", 0.9, 1.2, 0.9, s * 1.5, 4.4, -1.3 + s * 0.6, MECH)
+	end
+	B("Pasek gogli", 3.6, 0.45, 3.2, 0, 5.3, 2.25, C(96, 62, 44))
+	B("Uśmiech", 1.2, 0.16, 0.14, 0, 3.3, 3.82, TUSZ, RZ(-6))
+	K("Język", 0.5, 0.6, 0.3, 0.55, 3.1, 3.82, C(255, 130, 140), RZ(20))
+	K("Muszla", 3.9, 3.9, 3.3, 0, 3.0, -1.3, MUSZLA)
+	B("Muszla środek", 3.1, 3.1, 3.4, 0, 3.0, -1.3, MUSZLA)
+	K("Mech", 3.7, 1.3, 3.3, 0, 4.8, -1.3, MECH)
+	W("Muchomor nóżka", 0.65, 1.0, 0.4, 5.7, -1.5, C(250, 244, 226))
+	K("Muchomor", 1.8, 1.0, 1.8, 0.4, 6.4, -1.5, C(220, 64, 58))
+	for _, q in ipairs({ { 0.1, 6.82, -1.1 }, { 0.85, 6.7, -1.7 }, { 0.2, 6.75, -2.0 } }) do
+		K("Kropka", 0.36, 0.2, 0.36, q[1], q[2], q[3], BIALY)
+	end
+	-- dopalacz z szyszki i „płomień” z jesiennych liści
+	K("Szyszka", 1.7, 1.7, 1.4, 0, 2.6, -3.2, C(120, 78, 50))
+	K("Szyszka", 1.3, 1.3, 1.1, 0, 2.6, -4.0, C(140, 94, 60))
+	K("Szyszka", 0.9, 0.9, 0.8, 0, 2.6, -4.6, C(120, 78, 50))
+	B("Sznurek", 4.0, 0.3, 0.3, 0, 2.6, -2.6, C(236, 222, 190))
+	K("Liść-płomień", 1.0, 0.5, 1.6, 0, 2.6, -5.5, C(246, 150, 50), RX(8))
+	K("Liść-płomień", 0.8, 0.45, 1.3, 0.5, 3.0, -5.3, C(250, 200, 70), CFrame.Angles(math.rad(-18), math.rad(20), 0))
+	K("Liść-płomień", 0.8, 0.45, 1.3, -0.5, 2.2, -5.3, C(226, 90, 50), CFrame.Angles(math.rad(20), math.rad(-20), 0))
+end
+m.WorldPivot = o
+
+------------------------------------------------------------ Leaf Fox — rzadki: lis-ninja
+-- Zostaje z arkusza: pomarańczowy kanciasty lisek, uszy z liści, kołnierz z listków, liść na końcu ogona, ciemne łapki.
+-- Dochodzi: jedna łapa uniesiona, zadowolone półprzymknięte oczy i kieł; żart — maska ninja z liścia z powiewającymi
+-- końcami i miecz z patyka na plecach. Rzadki, więc świeci tylko liść na końcu ogona.
+nowyPet("Leaf Fox", 2, C(86, 150, 240), "RARE · FOREST EGG", -32)
+do
+	local RUDY, RUDY_C, KREM, LAPA, LISC, LISC_C, TUSZ = C(242, 140, 56), C(214, 112, 44), C(252, 232, 204), C(84, 52, 40), C(100, 176, 82), C(58, 128, 64), C(60, 36, 30)
+	for _, k in ipairs({ { -1, 1 }, { -1, -1 }, { 1, -1 } }) do
+		W("Noga", 1.05, 1.7, k[1] * 0.95, 1.0, k[2] * 1.25, RUDY)
+		K("Łapa", 1.25, 0.8, 1.35, k[1] * 0.95, 0.4, k[2] * 1.25 + 0.1, LAPA)
+	end
+	W("Noga uniesiona", 1.05, 1.6, 0.95, 1.6, 1.7, RUDY, RX(-48))
+	K("Łapa uniesiona", 1.25, 0.9, 1.3, 0.95, 1.25, 2.45, LAPA)
+	K("Tułów", 3.0, 2.7, 4.2, 0, 2.6, 0, RUDY)
+	K("Pierś", 2.1, 2.1, 1.3, 0, 2.4, 1.7, KREM)
+	-- puszysty ogon ze świecącym liściem
+	K("Ogon", 1.9, 1.9, 3.2, 0, 3.4, -2.9, RUDY, RX(38))
+	K("Ogon koniec", 1.5, 1.5, 1.8, 0, 4.6, -3.9, KREM, RX(38))
+	local lisc = K("Liść ogona", 1.3, 2.1, 0.5, 0, 5.8, -4.3, C(150, 236, 120), RX(-12))
+	swiatlo(lisc, C(170, 255, 130), 8, 0.8)
+	-- głowa
+	K("Głowa", 4.1, 3.5, 3.5, 0, 5.1, 1.7, RUDY)
+	K("Połysk", 0.8, 0.4, 0.3, -1.2, 6.3, 2.7, C(255, 190, 120))
+	K("Pyszczek", 2.0, 1.5, 1.5, 0, 4.4, 3.1, KREM)
+	K("Nos", 0.55, 0.42, 0.42, 0, 4.85, 3.86, TUSZ)
+	B("Uśmieszek", 0.8, 0.13, 0.13, 0.35, 4.1, 3.78, TUSZ, RZ(22))
+	B("Kieł", 0.22, 0.34, 0.14, 0.62, 3.95, 3.74, BIALY)
+	-- maska ninja z liścia dookoła głowy, końce powiewają z boku
+	K("Maska", 4.25, 1.15, 3.65, 0, 5.55, 1.7, LISC_C)
+	B("Maska koniec", 0.5, 1.9, 0.3, -2.2, 5.3, 0.6, LISC_C, CFrame.Angles(math.rad(20), 0, math.rad(-58)))
+	B("Maska koniec", 0.5, 1.5, 0.3, -2.35, 4.75, 0.3, LISC, CFrame.Angles(math.rad(10), 0, math.rad(-80)))
+	K("Węzeł maski", 0.8, 0.8, 0.7, -2.0, 5.5, 1.0, LISC_C)
+	for _, s in ipairs({ -1, 1 }) do
+		-- półprzymknięte, zadowolone oczy w otworach maski
+		K("Oko", 1.05, 0.62, 0.3, s * 0.95, 5.5, 3.3, BIALY)
+		K("Źrenica", 0.42, 0.5, 0.25, s * 0.85, 5.48, 3.42, TUSZ)
+		B("Powieka", 1.15, 0.2, 0.3, s * 0.95, 5.85, 3.32, LISC_C, RZ(s * -10))
+		K("Policzek", 1.5, 1.3, 1.1, s * 1.75, 4.35, 2.1, KREM)
+		-- uszy z liści
+		K("Ucho-liść", 1.6, 2.6, 0.55, s * 1.45, 7.4, 1.5, LISC, RZ(s * -18))
+		B("Ucho żyłka", 0.18, 2.0, 0.6, s * 1.45, 7.35, 1.52, LISC_C, RZ(s * -18))
+	end
+	for i = 0, 5 do -- kołnierz z listków
+		local a = i * math.pi / 3
+		czesc("Listek kołnierza", Vector3.new(1.0, 0.5, 1.5), CFrame.new(math.sin(a) * 1.5, 3.75, 1.2 + math.cos(a) * 1.3) * CFrame.Angles(0, a, 0) * RX(25), if i % 2 == 0 then LISC else LISC_C, "kula")
+	end
+	-- miecz z patyka na plecach
+	B("Miecz na plecach", 0.5, 0.5, 4.6, 0.3, 4.4, -0.9, C(206, 170, 120), CFrame.Angles(math.rad(-52), 0, math.rad(20)))
+	K("Jelec", 1.3, 0.45, 0.5, 0.75, 5.7, 0.05, LISC, CFrame.Angles(math.rad(-52), 0, math.rad(20)))
+end
+m.WorldPivot = o
+
+------------------------------------------------------------ Grove Fawn — legendarny: książę gaju
+-- Zostaje z arkusza: jasnobrązowy jelonek w białe plamki, świecące kryształowe poroże z różowymi kwiatkami,
+-- naszyjnik z liści ze świecącym zielonym klejnotem, złote nóżki, wielkie uszy.
+-- Dochodzi: dumna poza (pierś do przodu, jedna noga uniesiona), wielkie błyszczące oczy z rzęsami, złote iskry;
+-- żart — w porożu uwiło sobie gniazdo pisklę w malutkiej koronie i najwyraźniej uważa, że to ono tu rządzi.
+nowyPet("Grove Fawn", 4, C(255, 200, 70), "LEGENDARY · FOREST EGG", -28)
+do
+	local BRAZ, BRAZ_C, KREM, ZLOTO, ZLOTO_C, KRYSZTAL, ROZ, LISC, TUSZ = C(198, 136, 84), C(168, 110, 68), C(250, 230, 198), C(240, 186, 70), C(206, 150, 44), C(110, 206, 250), C(255, 170, 204), C(100, 176, 82), C(70, 44, 34)
+	for _, k in ipairs({ { -1, 1 }, { -1, -1 }, { 1, -1 } }) do
+		W("Udo", 0.9, 1.7, k[1] * 0.8, 2.5, k[2] * 1.35, BRAZ)
+		W("Noga złota", 0.75, 1.6, k[1] * 0.8, 1.1, k[2] * 1.35, ZLOTO)
+		K("Kopytko", 0.95, 0.55, 1.05, k[1] * 0.8, 0.3, k[2] * 1.35 + 0.05, ZLOTO_C)
+	end
+	W("Udo uniesione", 0.9, 1.6, 0.8, 2.6, 1.7, BRAZ, RX(-40))
+	W("Noga złota uniesiona", 0.75, 1.4, 0.8, 1.75, 2.35, ZLOTO, RX(35))
+	K("Kopytko uniesione", 0.95, 0.55, 1.05, 0.8, 1.05, 2.0, ZLOTO_C, RX(35))
+	K("Tułów", 2.7, 2.7, 4.4, 0, 3.8, 0, BRAZ)
+	K("Brzuch", 2.0, 1.6, 3.4, 0, 3.15, 0.1, KREM)
+	for _, q in ipairs({ { -0.8, 4.95, -0.9 }, { 0.75, 5.0, -0.2 }, { -0.5, 5.05, 0.5 }, { 0.6, 4.9, -1.5 }, { -1.05, 4.6, -0.2 }, { 1.05, 4.55, -0.9 } }) do
+		K("Plamka", 0.5, 0.3, 0.5, q[1], q[2], q[3], BIALY)
+	end
+	K("Ogonek", 0.9, 1.0, 1.0, 0, 4.7, -2.3, BRAZ, RX(-30))
+	K("Ogonek spód", 0.6, 0.7, 0.6, 0, 4.9, -2.65, KREM)
+	K("Szyja", 1.7, 2.6, 1.7, 0, 5.4, 1.7, BRAZ, RX(22))
+	K("Pierś", 1.6, 1.9, 1.1, 0, 4.6, 2.3, KREM)
+	-- głowa
+	K("Głowa", 3.7, 3.3, 3.3, 0, 7.4, 2.4, BRAZ)
+	K("Połysk", 0.8, 0.4, 0.3, -1.1, 8.5, 3.3, C(240, 196, 150))
+	K("Buzia", 2.5, 2.3, 1.1, 0, 7.05, 3.5, KREM)
+	K("Nos", 0.55, 0.42, 0.38, 0, 7.15, 4.1, TUSZ)
+	B("Uśmiech", 0.5, 0.11, 0.11, -0.22, 6.72, 4.02, TUSZ, RZ(-25))
+	B("Uśmiech", 0.5, 0.11, 0.11, 0.22, 6.72, 4.02, TUSZ, RZ(25))
+	for _, s in ipairs({ -1, 1 }) do
+		oczko(s * 0.95, 7.75, 3.72, 0.52, C(110, 66, 40))
+		K("Błysk drugi", 0.2, 0.2, 0.15, s * 0.95 + 0.25, 7.5, 4.05, BIALY)
+		B("Rzęsa", 0.4, 0.1, 0.1, s * 1.5, 8.2, 3.7, TUSZ, RZ(s * 35))
+		B("Rzęsa", 0.4, 0.1, 0.1, s * 1.6, 7.95, 3.68, TUSZ, RZ(s * 10))
+		K("Rumieniec", 0.6, 0.34, 0.2, s * 1.4, 6.95, 3.62, C(255, 160, 160))
+		K("Ucho", 2.0, 1.2, 0.65, s * 2.4, 7.95, 2.1, BRAZ, RZ(s * 22))
+		K("Ucho środek", 1.35, 0.72, 0.5, s * 2.4, 7.95, 2.3, C(255, 196, 196), RZ(s * 22))
+		-- kryształowe poroże z kwiatkami
+		local glowne = B("Poroże", 0.75, 3.2, 0.75, s * 1.05, 10.3, 2.1, KRYSZTAL, RZ(s * -14), SZKLO, 0.12)
+		B("Poroże odnoga", 0.65, 1.7, 0.65, s * 1.85, 10.5, 2.1, KRYSZTAL, RZ(s * -50), SZKLO, 0.12)
+		B("Poroże połysk", 0.2, 2.2, 0.2, s * 1.05 - 0.2, 10.4, 2.5, C(220, 246, 255), RZ(s * -14))
+		B("Poroże odnoga", 0.6, 1.4, 0.6, s * 0.55, 11.3, 2.1, KRYSZTAL, RZ(s * 28), SZKLO, 0.12)
+		swiatlo(glowne, C(150, 230, 255), 7, 0.5)
+		for _, q in ipairs({ { 1.75, 9.6 }, { 0.75, 10.6 } }) do
+			K("Kwiatek", 0.7, 0.7, 0.45, s * q[1], q[2], 2.55, ROZ)
+			K("Kwiatek środek", 0.3, 0.3, 0.3, s * q[1], q[2], 2.8, C(255, 226, 110))
+		end
+	end
+	-- naszyjnik z liści ze świecącym klejnotem
+	for i = 0, 6 do
+		local a = math.rad(-75 + i * 25)
+		czesc("Liść naszyjnika", Vector3.new(0.9, 0.5, 1.3), CFrame.new(math.sin(a) * 1.25, 4.95 - math.cos(a) * 0.35, 2.3 + math.cos(a) * 0.7) * CFrame.Angles(0, a, 0) * RX(40), LISC, "kula")
+	end
+	local klejnot = K("Klejnot", 0.75, 0.95, 0.5, 0, 4.25, 3.0, C(120, 236, 120))
+	swiatlo(klejnot, C(150, 255, 150), 6, 0.6)
+	local iskry = Instance.new("ParticleEmitter")
+	iskry.Rate, iskry.Lifetime, iskry.Speed = 6, NumberRange.new(1, 1.6), NumberRange.new(0.6, 1.5)
+	iskry.SpreadAngle = Vector2.new(180, 180)
+	iskry.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.35), NumberSequenceKeypoint.new(1, 0) })
+	iskry.Color, iskry.LightEmission = ColorSequence.new(C(255, 230, 150)), 1
+	iskry.Parent = klejnot
+	-- gniazdo w porożu i pisklę w koronie
+	W("Gniazdo", 1.7, 0.6, 1.75, 11.6, 2.1, C(150, 104, 66))
+	W("Gniazdo środek", 1.2, 0.64, 1.75, 11.62, 2.1, C(120, 80, 52))
+	K("Pisklę", 1.05, 1.0, 1.05, 1.75, 12.2, 2.1, C(255, 226, 110))
+	B("Dziobek", 0.26, 0.2, 0.3, 1.75, 12.15, 2.68, C(255, 150, 50))
+	K("Oczko pisklęcia", 0.16, 0.2, 0.12, 1.5, 12.35, 2.56, TUSZ)
+	K("Oczko pisklęcia", 0.16, 0.2, 0.12, 2.0, 12.35, 2.56, TUSZ)
+	W("Koronka", 0.6, 0.2, 1.75, 12.78, 2.1, ZLOTO)
+	for _, x in ipairs({ -0.2, 0, 0.2 }) do
+		B("Ząbek koronki", 0.14, 0.24, 0.14, 1.75 + x, 12.98, 2.1, ZLOTO)
 	end
 end
 m.WorldPivot = o
