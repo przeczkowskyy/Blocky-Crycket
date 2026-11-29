@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Karola (boki Lasu; prośba o ciekawszą podłogę)
+- **Boki Lasu** (agent): `swiat/miasteczko_bazar/dalekie_miasto.py` odcina tło miasta po stronie Lasu (−155 części, miasteczko 5706), `swiat/biomy/dalekie_tlo.py` — Las ma pełne boki (752 części, gęstość jak w Dżungli); zapis Studio 633.
+- **Karol:** „W mieście również dodaj jakieś tekstury do podłogi, na przykład jakieś trawy pomiędzy tym, jakieś pęknięcia, żeby to nie wyglądało takie plain, takie repeating”. Bruk v2 narysowany skryptem (10 × 10 kamieni na kafel w kilku odcieniach, pęknięcia, kępy trawy i mech w fugach, bez szwów) — podgląd u Karola, wgranie po jego zgodzie; kępki trawy i kwiatki 3D na placu robi agent.
+
 ## 2026-11-29 · Claude Code u Karola (dalekie tło krain)
 - **Agent, `swiat/biomy/dalekie_tlo.py`** (dane `dalekie_tlo/*.json`, wdrożenie `dalekie_tlo_studio.py`, test `test_dalekie_tlo.py`): po obu bokach Lasu, Bagna i Dżungli ziemia po horyzont, gęstwina na wysokości oczu, korony, wzgórza i góry; Bagno — martwe drzewa, trzciny, rozlewiska; Dżungla — palmy, ruiny piramid, turnie, za końcem pasa grupa `Koniec` (do usunięcia, gdy powstanie Pustynia). Osobne kontenery `LasPasTlo`, `BagnoPasTlo`, `DzunglaPasTlo` (mapy krain bez zmian), proste bryły bez kolizji i cienia, `StreamingMesh`; +592 / +706 / +695 części. Testy zielone. Efekt widać z wysokiej kamery i z góry; z wysokości oczu widok zasłaniają kulisy krainy. Boki Lasu zajmowało tło miasteczka — poprawka w toku.
 
