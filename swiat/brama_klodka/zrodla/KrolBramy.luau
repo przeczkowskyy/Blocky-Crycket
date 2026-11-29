@@ -129,8 +129,8 @@ local function tabliczka(D, krol)
 	krol.wykrzyknik = bb
 	local nb = Instance.new("BillboardGui")
 	nb.Name = "Imie"
-	nb.Size = UDim2.fromScale(8, 1.2)
-	nb.StudsOffsetWorldSpace = Vector3.new(0, 2.0 * s, 0)
+	nb.Size = UDim2.fromScale(5.2, 0.8)
+	nb.StudsOffsetWorldSpace = Vector3.new(0, 1.7 * s, 0)
 	nb.LightInfluence, nb.MaxDistance = 0, 60
 	nb.Adornee = glowa
 	local n = Instance.new("TextLabel")
@@ -234,16 +234,30 @@ function K.graj(D, b, krol, opcje)
 	end
 	krol.scena = true
 	krol.wykrzyknik.Enabled = false
+	krol.imie.Enabled = false
 	etap(kont, "start")
+	local t0 = os.clock()
+	local czasy = {}
+	local function znacz(n)
+		table.insert(czasy, string.format("%s %.2f", n, os.clock() - t0))
+		if kont then
+			kont:SetAttribute("KrolCzasy", table.concat(czasy, ", "))
+		end
+	end
+	local schowaneGui = Kot.schowajGui()
+	znacz("gui")
 	opcje.sterowanie(false)
+	znacz("sterowanie")
 	hum:MoveTo(hrp.Position)
 	local kam = workspace.CurrentCamera
 	local stareFov = kam.FieldOfView
 	kam.CameraType = Enum.CameraType.Scriptable
 	local u = krol.u
 	local ruch = Kot.ruch(kont)
+	znacz("ruch")
 	local klucz = S.klucz(D, krol.folder)
 	klucz.ustawPunkt(CFrame.new(0, -500, 0))
+	znacz("klucz")
 	local polaczenia = {}
 	local function laczenie(c)
 		table.insert(polaczenia, c)
@@ -289,7 +303,7 @@ function K.graj(D, b, krol, opcje)
 		local prawo = kierunek:Cross(UP)
 		hrp.CFrame = CFrame.lookAt(P, P + kierunek)
 		local glowaKrola = krol.cf.Position + UP * (5.6 * KR.skala)
-		ujecie(CFrame.lookAt(P - kierunek * 6 + prawo * 3 + UP * 3.2, glowaKrola - UP * 0.6), 3.5, 52)
+		ujecie(CFrame.lookAt(P - kierunek * 4.2 + prawo * 2.2 + UP * 2.6, glowaKrola - UP * 1.2), 3.5, 46)
 		stan.patrz = P + UP * 2
 		local zwrot0 = krol.cf
 		local zwrot1 = CFrame.lookAt(krol.cf.Position, Vector3.new(P.X, krol.cf.Position.Y, P.Z))
@@ -297,6 +311,7 @@ function K.graj(D, b, krol, opcje)
 			krol.cf = zwrot0:Lerp(zwrot1, S.wolno(a))
 			RigNpc.ustaw(u, krol.cf)
 		end)
+		znacz("zwrot")
 		-- 2. rzut: sięga za plecy, pokazuje klucz, zamach, krok i rzut
 		etap(kont, "rzut")
 		local Z = RIG.zdarzenia
@@ -361,7 +376,7 @@ function K.graj(D, b, krol, opcje)
 			iskry(lapa, 18, Color3.fromRGB(255, 230, 130), 0.9, 7)
 		end
 		if glowaKota then
-			S.dymek(D, glowaKota, D.teksty.kot_klucz, NIEBIESKI, 2.4, 1.3, 3.6)
+			S.dymek(D, glowaKota, D.teksty.kot_klucz, NIEBIESKI, 2.0, 1.3, 2.6)
 		end
 		ujecie(CFrame.lookAt(P - kierunek * -5.2 + prawo * 2.2 + UP * 2.4, P + UP * 1.4), 5, 50)
 		stan.patrz = P + UP * 2
@@ -377,11 +392,13 @@ function K.graj(D, b, krol, opcje)
 		hum.WalkSpeed = math.max(predkosc, 16)
 		hum:MoveTo(cel)
 		local tm = os.clock()
-		while os.clock() - tm < 3.5 do
+		while os.clock() - tm < 3.0 do
 			local h = hrp.Position
 			local zaKotem = poziomo(cel - h)
 			ujecie(CFrame.lookAt(h - zaKotem * 7 + zaKotem:Cross(UP) * 3 + UP * 4, h + zaKotem * 4 + UP * 2), 4, 55)
-			if (Vector3.new(h.X, 0, h.Z) - Vector3.new(cel.X, 0, cel.Z)).Magnitude < 0.8 then
+			local reszta = (Vector3.new(h.X, 0, h.Z) - Vector3.new(cel.X, 0, cel.Z)).Magnitude
+			local v = hrp.AssemblyLinearVelocity
+			if reszta < 1.5 or (os.clock() - tm > 0.6 and Vector3.new(v.X, 0, v.Z).Magnitude < 1 and reszta < 4) then
 				break
 			end
 			RunService.Heartbeat:Wait()
@@ -393,7 +410,7 @@ function K.graj(D, b, krol, opcje)
 		etap(kont, "skok")
 		local start = CFrame.lookAt(Vector3.new(cel.X, hrp.Position.Y, cel.Z), Vector3.new(cel.X, hrp.Position.Y, cel.Z) + b.las)
 		hrp.CFrame = start
-		ujecie(CFrame.lookAt(b.ramka * Vector3.new(-6.5, 4.2, 9.5), b.ramka * Vector3.new(0, 4.6, 1.2)), 4, 55)
+		ujecie(CFrame.lookAt(b.ramka * Vector3.new(-2.2, 3.6, 10.5), b.ramka * Vector3.new(0.5, 5, 1.2)), 4, 55)
 		ruch:graj("skok", 0.08)
 		task.wait(0.2)
 		S.dzwiek(D, "skok")
@@ -473,8 +490,8 @@ function K.graj(D, b, krol, opcje)
 		hrp.CFrame = CFrame.lookAt(Pk, Pk + doKrola)
 		stan.patrz = Pk + UP * 1.5
 		local miedzy = (krol.cf.Position + Pk) / 2
-		local boczny = doKrola:Cross(UP)
-		ujecie(CFrame.lookAt(miedzy + b.przod * 7 + boczny * 4.5 + UP * 3.2, krol.cf.Position + UP * 3.4), 3.2, 50)
+		local doCelu = krol.cf.Position:Lerp(Pk, 0.35) + UP * 3.6
+		ujecie(CFrame.lookAt(Vector3.new(miedzy.X, krol.cf.Position.Y, miedzy.Z) + b.przod * 16 + UP * 5, doCelu), 3.2, 52)
 		local z1 = krol.cf
 		local z2 = CFrame.lookAt(krol.cf.Position, Vector3.new(Pk.X, krol.cf.Position.Y, Pk.Z))
 		czekaj(0.35, function(a)
@@ -544,10 +561,12 @@ function K.graj(D, b, krol, opcje)
 	end
 	kam.CameraType = Enum.CameraType.Custom
 	kam.FieldOfView = stareFov
+	Kot.pokazGui(schowaneGui)
 	opcje.sterowanie(true)
 	if not wynik and krol.folder then
 		klucz.usun()
 		krol.scena = false
+		krol.imie.Enabled = true
 		krol.cf = krol.spoczynek
 		RigNpc.ustaw(u, krol.cf)
 		RigNpc.graj(u, "spoczynek", 0.3)

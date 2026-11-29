@@ -11,6 +11,7 @@
 ]]
 local Players = game:GetService("Players")
 local KSP = game:GetService("KeyframeSequenceProvider")
+local CAS = game:GetService("ContextActionService")
 
 local Kot = {}
 local gracz = Players.LocalPlayer
@@ -117,6 +118,29 @@ local KLIPY_KOTA = {
 local Ruch = {}
 Ruch.__index = Ruch
 
+-- rejestracja klipów trwa (próba 29.11: ok. 3,5 s za cztery klipy) — raz na sesję i zawczasu, przy wczytaniu modułu
+local idKlipow = {}
+local rejestracja = false
+function Kot.przygotuj()
+	if rejestracja then
+		while rejestracja == "trwa" do
+			task.wait()
+		end
+		return
+	end
+	rejestracja = "trwa"
+	for nazwa, klatki in KLIPY_KOTA do
+		local ok, id = pcall(function()
+			return KSP:RegisterKeyframeSequence(sekwencja("BramaKot_" .. nazwa, klatki, nazwa == "wisi"))
+		end)
+		if ok then
+			idKlipow[nazwa] = id
+		end
+	end
+	rejestracja = "gotowe"
+end
+task.spawn(Kot.przygotuj)
+
 function Kot.ruch(kontener)
 	local char = gracz.Character
 	local hum = char and char:FindFirstChildOfClass("Humanoid")
@@ -125,21 +149,24 @@ function Kot.ruch(kontener)
 	if not animator then
 		return self
 	end
-	for nazwa, klatki in KLIPY_KOTA do
-		local ok, id = pcall(function()
-			return KSP:RegisterKeyframeSequence(sekwencja("BramaKot_" .. nazwa, klatki, nazwa == "wisi"))
-		end)
-		if ok then
-			local a = Instance.new("Animation")
-			a.AnimationId = id
-			local ok2, t = pcall(function()
-				return animator:LoadAnimation(a)
-			end)
-			if ok2 then
-				self.tory[nazwa] = t
+	-- wczytanie śladów w tle (próba 29.11: wczytanie przed scenką opóźniało jej start o ok. 3 s); pierwszy klip kota
+	-- jest potrzebny dopiero przy łapaniu klucza
+	task.spawn(function()
+		Kot.przygotuj()
+		for nazwa in KLIPY_KOTA do
+			local id = idKlipow[nazwa]
+			if id then
+				local a = Instance.new("Animation")
+				a.AnimationId = id
+				local ok2, t = pcall(function()
+					return animator:LoadAnimation(a)
+				end)
+				if ok2 then
+					self.tory[nazwa] = t
+				end
 			end
 		end
-	end
+	end)
 	return self
 end
 
@@ -190,6 +217,60 @@ function Ruch:oddaj()
 		self.wylaczyl.Disabled = false
 	end
 	self.wylaczyl = nil
+end
+
+-- sterowanie postacią na czas scenki: PlayerModule (gdy jest — w tej grze w PlayerScripts go nie ma: próba 29.11,
+-- WaitForChild czekał 3 s na nic) albo pochłanianie klawiszy ruchu i skoku (ContextActionService, wysoki priorytet)
+local KLAWISZE = { Enum.KeyCode.W, Enum.KeyCode.A, Enum.KeyCode.S, Enum.KeyCode.D, Enum.KeyCode.Up, Enum.KeyCode.Down,
+	Enum.KeyCode.Left, Enum.KeyCode.Right, Enum.KeyCode.Space, Enum.KeyCode.Thumbstick1, Enum.KeyCode.ButtonA,
+	Enum.PlayerActions.CharacterForward, Enum.PlayerActions.CharacterBackward, Enum.PlayerActions.CharacterLeft,
+	Enum.PlayerActions.CharacterRight, Enum.PlayerActions.CharacterJump }
+function Kot.sterowanie(wlacz)
+	local ps = gracz and gracz:FindFirstChild("PlayerScripts")
+	local pm = ps and ps:FindFirstChild("PlayerModule", true)
+	if pm and pm:IsA("ModuleScript") then
+		pcall(function()
+			local c = require(pm):GetControls()
+			if wlacz then
+				c:Enable()
+			else
+				c:Disable()
+			end
+		end)
+	end
+	pcall(function()
+		if wlacz then
+			CAS:UnbindAction("BramaScenkaBlokada")
+		else
+			CAS:BindActionAtPriority("BramaScenkaBlokada", function()
+				return Enum.ContextActionResult.Sink
+			end, false, Enum.ContextActionPriority.High.Value + 100, table.unpack(KLAWISZE))
+		end
+	end)
+end
+
+-- GUI gracza na czas scenki: włączone ScreenGui (poza dymkami scenek) wyłączone, potem przywrócone tak, jak były
+function Kot.schowajGui()
+	local pg = gracz and gracz:FindFirstChildOfClass("PlayerGui")
+	local lista = {}
+	if not pg then
+		return lista
+	end
+	for _, g in pg:GetChildren() do
+		if g:IsA("ScreenGui") and g.Enabled and not string.find(g.Name, "Brama", 1, true) then
+			g.Enabled = false
+			table.insert(lista, g)
+		end
+	end
+	return lista
+end
+
+function Kot.pokazGui(lista)
+	for _, g in lista or {} do
+		if g.Parent then
+			g.Enabled = true
+		end
+	end
 end
 
 return Kot

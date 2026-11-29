@@ -28,6 +28,7 @@ local kontener = script.Parent
 local D = require(kontener.Moduly.DaneBramy)
 local S = require(kontener.Moduly.ScenkaBramy)
 local KR = require(kontener.Moduly.KrolBramy)
+local Kot = require(kontener.Moduly.KotScenki)
 local zdarzenia = kontener.Zdalne.ZdarzeniaBramy
 local sterowanie = kontener.Sygnaly.SterowanieKlienta
 local gracz = Players.LocalPlayer
@@ -190,15 +191,7 @@ local function usunPrompt()
 end
 
 local function sterowaniePostaci(wlacz)
-	pcall(function()
-		local pm = require(gracz.PlayerScripts:WaitForChild("PlayerModule", 3))
-		local c = pm:GetControls()
-		if wlacz then
-			c:Enable()
-		else
-			c:Disable()
-		end
-	end)
+	Kot.sterowanie(wlacz)
 end
 
 local function graj()
