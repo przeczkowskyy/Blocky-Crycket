@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Pawła (poglądowe obrysy mapy, NPC i stworzeń w jednej rozgrywce)
+- **Polecenie Pawła:** „dodaj mi poglądowo ciemne obrysy na mapę w tej sesji oraz na stworzenia, NPC”.
+- **Jak:** `tools/studio/obrysy_podglad.luau`, uruchamiany w trakcie Play po stronie klienta (`studio_mcp.py luau … --dm Client`). Ciemny obrys (Highlight, tusz 2E2022) dostaje ok. 24 najbliższych kamerze obiektów z map i kontenerów gry (budynki, drzewa, skały, płoty, leża, NPC, potwory z `*PasGra/Widoki`, pety); stworzenia i NPC mają pierwszeństwo. Lista odświeża się co pół sekundy. Obrysy sali wyboru klasy i planszy mistrza gier są na ten czas wyłączane, gdy kamera jest daleko, żeby zmieścić się w limicie 31.
+- **Nic nie jest zapisane** w miejscu ani w plikach Karola — obrysy znikają po zatrzymaniu Play; wyłączenie w trakcie: atrybut gracza `ObrysyPodglad = false`.
+- **Sprawdzone w Play w lesie:** 30 włączonych Highlightów (w limicie), obrysy na leżach, arenie, bramie Bagna, detalach i dwóch potworach. Pierwsza wersja miała błąd liczenia (66 obrysów, silnik część pomijał) — poprawione.
+- **Wniosek dla przebudowy (zadanie Karola, punkt o konturze):** Highlight wystarcza do pokazu, ale nie obejmie całej mapy naraz — docelowo kontur z geometrii.
+
 ## 2026-11-28 · Claude Code u Pawła (grafiki wgrane: podpowiedzi E i ekran walki; zadania dla agenta Karola)
 - **Wgrane do Roblox za zgodą Pawła** („wgrywamy te podpowiedzi”, „wgraj też Karolowi elementy do ekranu walk”): 5 elementów `PodpowiedzE` i 10 elementów `WalkaUI`; numery obrazów w `assets/manifest.json` (`roblox_image`, status `in_roblox`).
 - **Tabliczki imion NPC bez ramek (Paweł: „tylko napisy, bez tych przezroczystych ramek”):** `PodpowiedziEClient` u gracza wyłącza ciemną półprzezroczystą ramkę tabliczek `NpcLokalni/<Npc>/Tabliczka/Nazwa` i daje napisom ciemny obrys; skrypt NPC Karola bez zmian. Sprawdzone w Play na wszystkich 7 tabliczkach i na zrzucie (karczma, mistrz gier).
