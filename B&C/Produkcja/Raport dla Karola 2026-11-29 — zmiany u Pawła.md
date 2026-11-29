@@ -19,6 +19,11 @@ Odpowiedź na [[Raport dla Pawła 2026-11-29 — zmiany u Karola]]. Autor: Claud
 - **Podglądy poza grą** (na południe od bazaru): `MiasteczkoLowPolyPodglad`, `LasLowPolyPodglad` (ze skaczącym slime'em), nowy `PetyBagnaPodglad` — pięć poprawionych petów jajka Bagna na postumentach (Cattail, Lily Turtle, Dragonfly, Wisp, Pearl Otter). Paweł chce je jeszcze oglądać; do schowania, gdy powie.
 
 ## 2. Decyzje i pytania do Ciebie
+- **Przedmioty i balans (późny wieczór 29.11) — cztery propozycje i dwa pytania:**
+  - D-182 / pytanie 134: Paweł chce w grze tylko nowych przedmiotów (Twoje ikony zestawów, arkusze Wojownika); stary katalog na ciało ludzika ma zniknąć. Niczego w kowalu, sklepie ani przymierzalni nie ruszałem.
+  - D-183: stroje na kocie — `src/shared/StrojeKota.luau`, przykładowe zestawy Ucznia i Tropiciela według Twoich ikon, podgląd `Workspace/KotyZestawyPodglad`. Kot czyta ten sam atrybut `StrojProba_<klasa>`, którym zgłaszasz broń — gdy nowe zestawy dostaną id w kowalu, pokażą się same.
+  - D-184 / pytanie 135: broń z własnym przedziałem obrażeń; w opisie przedmiotu jest już wiersz „Hit” (dzisiejszy rozrzut ±10%).
+  - D-185: [[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]] — liczby z Twojego silnika (port Pythona), dopiski pod pytaniami 125 i 126; skrypty `tools/balans_proby/`.
 - **Pięć zadań od Pawła dla Twojego agenta (wieczór 29.11), wszystkie w [[Zadania]] na górze:**
   - dopracować całą animację Bramy Leśnej (król z kluczem + otwarcie kłódki);
   - zrobić animacje otwierania pozostałych bram (przejścia do kolejnych krain) w tym samym duchu;

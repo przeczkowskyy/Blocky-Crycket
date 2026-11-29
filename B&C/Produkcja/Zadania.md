@@ -68,6 +68,15 @@ tags: [produkcja, zadania]
   - [x] 2026-11-29: Fontanna — fontanna życzeń zamiast studni (niecka z wodą, złote rybki-monety, strumienie, złota ryba na szczycie), front wolny pod podpowiedź E; funkcja w propozycji D-174
 
 - [ ] Balans 29.11, wdrożenie po wyborze Karola (pytanie 125): liczby broni puli i zestawów, Strażnicy, „litość” Strażnika, mieszane zagrody; wcześniej modele 3D części zestawów, miecze Wojownika puli, kowal: przedmiot dla każdej klasy · agent: Karol · #wysoki #gra/bc
+- [ ] Agent Karola: razem z „Balans 29.11” podmienić katalog przedmiotów na nowe zestawy z `ikony_zestawow.json` i arkuszy Wojownika, stary katalog na ciało ludzika wychodzi z gry (D-182, pytanie 134) — polecenie Pawła 29.11 · agent Karola · #wysoki #gra/bc
+- [ ] Agent Karola: pozostałe zestawy jako stroje na kota — wzór brył i sposób na uszy w `src/shared/StrojeKota.luau` (D-183); pięć zestawów Wojownika z `pula_wojownika_*.py` do tego samego toru, id przedmiotów w atrybucie `StrojProba_<klasa>` · agent Karola · #wysoki #gra/bc
+- [ ] Agent Karola: kamera scenki otwierania bramy — oddalić, tryb kinowy z czarnymi pasami jak przy jajku; dziś w pewnej chwili kamera patrzy na kota zamiast na bramę (Paweł 29.11); klucz ze Strażnika i ta sama scenka przy każdej bramie — D-181 · agent Karola · #wysoki #gra/bc
+- [ ] Las poglądowo bez tekstur: sam kolor na obiekt, obrys jako część modelu (nie Highlight), nieco grubszy — do porównania z wersją z teksturami (Paweł 29.11: „z tymi teksturami to jest masakra”) · agent Pawła · #średni #gra/bc
+- [ ] Paweł: obejrzeć `Workspace/KotyZestawyPodglad` (kapelusz i kaptur na czterech rasach) i w Play przymierzyć zestaw (atrybut gracza `StrojKotaProba` = „uczen” albo „tropiciel”) · Paweł · #mały #gra/bc
+- [ ] Stroje na kocie: sprawdzić w walce, na treningu AFK i u drugiego gracza; zbroja z nogawkami wchodzi w nogi w chodzie — ocenić · #średni #gra/bc
+- [x] 2026-11-29: stroje na kocie — moduł `StrojeKota`, zestawy Ucznia i Tropiciela, podgląd i przymiarka w grze (D-183) #gra/bc
+- [x] 2026-11-29: wiersz „Hit” z obrażeniami broni w opisie przedmiotu (D-184, część pierwsza) #gra/bc
+- [x] 2026-11-29: diagnoza balansu na silniku walki i propozycja Balans v4 (D-185) #gra/bc
 - [ ] Napisy po angielsku, reszta w plikach Pawła i w sklepie próbnym (pytanie 120): `JajkoKorowe.server.luau` („Kup jajko”, „Jajko korowe”), panel „ANIMACJE (podgląd)” w `KotRasySwiatClient`, nazwy przedmiotów w `IndeksPrzedmioty.luau`; u Karola: `swiat/stroje_proba` (nazwy strojów), `swiat/sklep_proba` („ZBROJOWNIA · PRÓBA”), komunikat przegranej w `swiat/stan_gracza`, nazwy umiejętności i statusów walki · Paweł, agent Karola · #mały #gra/bc
 
 - [ ] Ikony z 29.11 (79): 5 nie pasuje na model postaci (Karol 29.11: każdy element ma pasować na model) — Box Helm, Temple Guardian Helm, Parrot Cap i Net Veil Hat zasłaniają twarz, Bog Waders sięgają do pasa; poprawka jednym arkuszem ok. 3 kredyty (opis gotowy) po zgodzie Karola; potem wgranie do Roblox po „tak”, podpięcie pod sklep i ekwipunek (okna Pawła) i liczby z balansu; modele 3D według ikon (D-167) · Karol, agent Karola · #średni #gra/bc

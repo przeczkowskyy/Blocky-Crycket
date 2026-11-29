@@ -298,6 +298,7 @@ Blocky&Crycket/
 | `src/client/HUDClient.client.luau` | logika HUD: pokazanie po ekranie ładowania, animacje, dane z atrybutów, kliknięcia |
 | `src/server/PlayerStatsDefaults.server.luau` | domyślne staty gracza jako atrybuty (tymczasowo, do czasu DataStore) |
 | `src/shared/Config.luau` | wspólna konfiguracja serwera i klienta (na razie nazwa gry) |
+| `src/shared/StrojeKota.luau` | 💡 stroje na kocie gracza: bryły przedmiotów przypinane do kości kota, osłony uszu z uszu rasy (D-183); podgląd `tools/studio/koty_zestawy_podglad.py` |
 | `src/server/Walka/*.luau` | 💡 silnik walki v2 (czyste moduły: `Silnik`, `Statystyki`, `Umiejetnosci`, `Przeciwnicy`, `Los`, wygenerowany `Dane`) — nic nie uruchamia się samo |
 | `src/shared/Walka/Dziennik.luau` | 💡 format dziennika walki i jego niezmienniki dla klienta (`sprawdz`) |
 | `tools/studio/build_loading_screen.luau` | buduje `ReplicatedFirst.LoadingScreen` i `LoadingClient` |

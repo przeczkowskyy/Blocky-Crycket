@@ -211,6 +211,33 @@ local function modelBroni(a: Accessory): Model?
 	return m
 end
 
+-- Paweł 29.11 („żeby [sety] były widoczne na tych kotkach”): strój na kocie. Bryły przedmiotów zna moduł
+-- Shared.StrojeKota (propozycja; na razie zestawy Ucznia i Tropiciela); założone przedmioty to ten sam atrybut gracza
+-- co broń u kowala (StrojProba_<klasa> = „id,id,…”), a do przymiarki w Studio atrybut gracza StrojKotaProba
+-- (id przedmiotów albo nazwa zestawu: „uczen”, „tropiciel”). Przedmioty bez modelu na kota są pomijane.
+local okStroje, StrojeKota = pcall(function()
+	return require(RS:WaitForChild("Shared"):WaitForChild("StrojeKota", 5))
+end)
+local function napisStroju(gracz: Player?, klasa: string): string
+	if not (okStroje and gracz) then
+		return ""
+	end
+	local k = KLASA_KOWALA[klasa]
+	local a = k and gracz:GetAttribute("StrojProba_" .. k)
+	local b = gracz:GetAttribute("StrojKotaProba")
+	-- surowy napis (tani — liczony co klatkę do porównania); znane id wybiera dopiero ubierz
+	return (if type(a) == "string" then a else "") .. "," .. (if type(b) == "string" then b else "")
+end
+local function ubierz(s: any, gracz: Player?, klasa: string, skala: number)
+	s.stroj = napisStroju(gracz, klasa)
+	if not okStroje or s.stroj == "" or s.stroj == "," then
+		return
+	end
+	for _, d in ipairs(StrojeKota.zalozListe(s.model, s.stroj, skala)) do
+		table.insert(s.czesci, d)
+	end
+end
+
 local function dajBron(s: any, klasa: string, gracz: Player?)
 	local modele = RS:FindFirstChild("WyborKlasyModele")
 	local wzor = modele and (modele:FindFirstChild("Weapon_" .. klasa .. "_Kot") or modele:FindFirstChild("Weapon_" .. klasa))
@@ -276,6 +303,7 @@ local function zbuduj(gracz: Player, rasa: string, klasa: string, char: Model)
 		end
 	end
 	dajBron(s, klasa, gracz) -- w pozie spoczynkowej, zanim ruszą klipy
+	ubierz(s, gracz, klasa, skala) -- strój na kocie (też w pozie spoczynkowej)
 	m.Parent = lokalne
 	local ac = m:FindFirstChildOfClass("AnimationController")
 	local animator = ac and (ac:FindFirstChildOfClass("Animator") or Instance.new("Animator", ac))
@@ -477,7 +505,8 @@ RunService:BindToRenderStep("KotRasySwiat", Enum.RenderPriority.Last.Value + 2, 
 		if wlaczone and typeof(rasa) == "string" and typeof(klasa) == "string" and char and char.Parent
 			and char:FindFirstChild("HumanoidRootPart") then
 			if not s or s.rasa ~= rasa or s.klasa ~= klasa or s.char ~= char
-				or s.bronId ~= idBroni(gracz, klasa) then -- agent Karola, 27.11: zmiana broni u kowala
+				or s.bronId ~= idBroni(gracz, klasa) -- agent Karola, 27.11: zmiana broni u kowala
+				or s.stroj ~= napisStroju(gracz, klasa) then -- Paweł 29.11: zmiana stroju na kocie
 				s = zbuduj(gracz, rasa, klasa, char)
 				if not s then
 					koty[gracz] = nil
