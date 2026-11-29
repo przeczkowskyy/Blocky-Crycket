@@ -60,10 +60,11 @@
    "nasycenie": 0.4
   },
   "BrukPlac": {
-   "obraz_lp": "LpM01_BrukBezSzwu",
-   "studs": 7,
+   "obraz_lp": "LpM02_BrukZTrawa",
+   "studs": 11.5,
    "wzor": "Regular",
-   "_opis": "29.11.2026 (Karol: bruk „jak naklejony obrazek”, potem „Bloki drogi, tekstury się nie łączą w całość”): bruk placu jako jedna płyta; mapa KamienOkragly okazała się nie łączyć na brzegach, więc mapa rysowana skryptem bezszwowo (swiat/miasteczko_bazar/bruk_bezszwowy.py, 6 × 6 kamieni na kafel), wgrana po zgodzie Karola; kolor kamieni daje część (generuj.KOLOR_BRUKU)"
+   "rozjasnij": 0.55,
+   "_opis": "29.11.2026 (Karol: bruk „jak naklejony obrazek”, potem „Bloki drogi, tekstury się nie łączą w całość”, potem „trawy pomiędzy, pęknięcia, żeby nie wyglądało plain, repeating”): bruk placu jako jedna płyta z kolorową mapą rysowaną skryptem bez szwów (swiat/miasteczko_bazar/bruk_v2.py: 10 × 10 kamieni w kilku odcieniach, pęknięcia, kępy trawy i mech w fugach); kolory są w obrazie, więc kolor części rozjaśniony ku bieli (rozjasnij 0.55 — w słońcu czysta biel wychodziła blado). Poprzednia szara mapa: LpM01_BrukBezSzwu (bruk_bezszwowy.py)"
   },
   "Cegla": {
    "zrodlo": "CsTex04",
