@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Wdrożenie trzech skryptów treningu AFK Pawła do otwartego Studio (bez Rojo) — z kontrolą, że w Studio stoi wersja
-sprzed zmiany z 27.11.2026 (duża sala, sklep trenera; wcześniej 26.11: okno trenera, bez tabliczek). Inna wersja
+sprzed zmiany z 29.11.2026 (otwarty plac treningowy, NPC rzucający, podpowiedzi schowane w treningu, napis X2; wcześniej
+27.11.2026: duża sala, sklep trenera; 26.11: okno trenera, bez tabliczek). Inna wersja
 w Studio = STOP: ktoś zmienił skrypt w Studio
 i zmiany trzeba najpierw zebrać, nie nadpisywać.
 
@@ -15,7 +16,7 @@ Skrypty (istniejące instancje — narzędzie ich nie tworzy, nie usuwa i nie pr
     src/shared/TreningAFKDane.luau           → ReplicatedStorage.Shared.TreningAFKDane          (ModuleScript)
 Wersja sprzed zmiany = bloby git zapisane niżej (PRZED). Porównanie bez różnic końców wierszy i końcowych spacji.
 Wynik: 0 = wdrożone (albo przy --sucho: można wdrażać / już wdrożone), 3 = STOP (inna wersja w Studio albo brak
-instancji), 1 = błąd Studio. Jedna zmiana w historii („Trening AFK: kości Szczęścia, bieżnia i sztanga”, Ctrl+Z ją cofa).
+instancji), 1 = błąd Studio. Jedna zmiana w historii („Trening AFK: plac treningowy”, Ctrl+Z ją cofa).
 Tylko tryb Edit.
 """
 import json
@@ -35,11 +36,11 @@ SKRYPTY = [
     # 12f2445: eed1fe4…, 16802ca…, 88c983b…; 27.11 rano (duża sala, sklep): 87cda65…, c123413…, 7cc45dd…; 26.11:
     # 6c8c2b4…, c3a0a35…, 4a5e13f…)
     ("src/server/TreningAFK.server.luau", ("ServerScriptService", "Server", "TreningAFK"), "Script",
-     "992bb1293e5feb4bc864040a4810eed5acbf7ae6"),
+     "87d8dc7dd6a370fc9bd0e1ddc5cd7a09a87d8c33"),  # 29.11.2026: przed placem treningowym; 28.11: 992bb12…
     ("src/client/TreningAFKClient.client.luau", ("StarterPlayer", "StarterPlayerScripts", "Client", "TreningAFKClient"),
-     "LocalScript", "2b28635985ae62c950d052eea54b9628e6581552"),
+     "LocalScript", "b84e772769986655d6856aa0ed036880d592ed81"),  # 29.11.2026; 28.11: 2b28635…
     ("src/shared/TreningAFKDane.luau", ("ReplicatedStorage", "Shared", "TreningAFKDane"), "ModuleScript",
-     "6615b261808aee3c275e487ae2ddda75633a1007"),  # 28.11.2026: przed salą +50% (D-168); 27.11: 538832a…
+     "cfcd008bb71ec715247eabb8436faee50b34dcc3"),  # 29.11.2026: przed placem treningowym; 28.11: 6615b26…; 27.11: 538832a…
 ]
 KONIEC = "]======]"
 
@@ -134,7 +135,7 @@ def main(argv):
             print("WYNIK (--sucho): można wdrażać %d skrypt(y)" % len(do_podmiany))
             return 0
         kod = ['local CHS = game:GetService("ChangeHistoryService")',
-               'local rec = CHS:TryBeginRecording("Trening AFK: kości Szczęścia, bieżnia i sztanga")', "local n = 0"]
+               'local rec = CHS:TryBeginRecording("Trening AFK: plac treningowy")', "local n = 0"]
         for p, sc, _, _ in do_podmiany:
             kod.append("do local s = %s if s then s.Source = [======[%s%s n += 1 end end" % (
                 sciezka_lua(sc), "\n" + nowe[p] if nowe[p].startswith("\n") else nowe[p], KONIEC))

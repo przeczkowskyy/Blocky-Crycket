@@ -722,6 +722,7 @@ Paweł [21:58]: po zdjęciu Twierdzy z pierwszej wersji (D-149) drzewko zostaje 
 ### D-151 Training Center: stanowiska AFK w rozszerzonym budynku, NPC trener zostaje, animacje stanowisk do poprawy
 💡 propozycja · game design / świat 3D · 2026-11-25 · źródło: [[Sesja główna 2026-11-25 — zapis ustaleń]] · zaproponował: Karol (Paweł: NPC zostaje; na sesji głównej, bez podpisu), zapisał: Claude Code
 Karol [21:55, 21:58–21:59]: wszystkie stanowiska treningu AFK (bieżnie, ławki do wyciskania, czytanie…) przenieść do różowo-niebieskiego budynku Training Center w bazarze i **rozszerzyć budynek w lewo**, żeby się zmieściły. Paweł [21:55]: NPC trener zostaje, przy nim okno ulepszeń — Karol: przekierowanie do drzewka postaci (D-150). Animacje stanowisk do poprawy (Karol wprost do agenta [21:59]): sztanga przechodzi przez ubranie, przy czytaniu książka jest w głowie postaci (Paweł) — nic w ręce; dograć wszystkie animacje. Rozwija D-141 (stanowiska AFK, oba podpisy) i D-063 (jeden budynek); sceneria mini-gier z D-108 przestaje być miejscem treningu. Uwaga agenta (D-114): zgoda; jedno miejsce treningu widoczne z placu to też miejsce, gdzie gracze stoją obok siebie („inni gracze” w karcie). Przy rozszerzaniu budynku zmierzyć liczbę części — miasto ma dziś 4410 części, a telefon jest celem.
+- Dopisek 29.11.2026 (zapis agenta Karola z sesji głównej 18:50, nie podpis): Karol i Paweł zmieniają to na **otwarty plac** — „wywalamy ściany”, „żeby te maszyny sobie stały na placu… dużo większy” — stanowiska stoją pod gołym niebem obok budynku trenera (D-178); status D-151 bez zmian.
 
 ### D-152 Kuźnia: rozbiórka przedmiotów na składniki plus sklep składników za Rybki; okno kowala z zakładkami
 💡 propozycja · game design / ekonomia · 2026-11-25 · źródło: [[Sesja główna 2026-11-25 — zapis ustaleń]] · zaproponował: Karol i Paweł (na sesji głównej, bez podpisu), zapisał: Claude Code
@@ -948,3 +949,14 @@ Gra: bc
 - Stan: wgrane do Studio przez pipeline petów (przełącznik w modelach, stare klocki zostają w kodzie). Czeka na Karola — pytanie 129 w [[Pytania otwarte]].
 - Uwaga agenta (D-114): modele mają 54–132 części przy limicie 45 w teście pakietu — do zmierzenia na telefonie, zanim wejdzie na stałe.
 - Dopisek 29.11 (zapis agenta Karola z sesji głównej 18:59, nie podpis): Karol: „niechaj wgra wszystkie te pety, które zrobiłeś i przygotowałeś, bez problemu” — limit części peta w teście podniesiony do 150, plansze z Blendera odświeżone; status zmienia tylko podpis w panelu.
+
+### D-178 Miasteczko po sesji 29.11: siłownia na placu, wyższe budynki, duży portal, questy u karczmarza, większa zagroda
+💡 propozycja · świat 3D / game design · 2026-11-29 · źródło: sesja głosowa Karola i Pawła 29.11 18:50–19:03 (zapis lokalnie w panelu) · zaproponowali: Karol i Paweł (na głos, bez podpisu), zapisał: Claude Code
+Gra: bc
+- Siłownia (Training Center): stanowiska AFK na otwartym placu 46 × 42 st obok budynku trenera, bez ścian i dachu, co 15 st, gracz trenuje twarzą ku miastu; rzucający pomidorami to NPC; w trakcie treningu bez podpowiedzi „Train …”, wzmocnienie jako „X2”.
+- Budynki w miasteczku wyższe i masywniejsze (drugie piętro, wyższe dachy), parter i wnętrza bez zmian.
+- Portal krain duży, z animacją i cząsteczkami; po E wciąga gracza w wir, potem przejście przez chmury jak dotąd.
+- Questy u karczmarza (E), tablica na placu z rankingiem bez E (pytanie 105).
+- Zagroda petów większa, z placem zabaw; miejsca petów bez zmian. Szerokość mapy i rozmiar petów bez zmian.
+- Stan: wdrożone w Studio jako propozycja do obejrzenia; status zmienia tylko podpis w panelu.
+- Uwaga agenta (D-114): wyższe budynki dokładają ok. 1200 części (miasteczko 5997 → 7450, cel 8000) — przed wydaniem zmierzyć klatkę na telefonie; gdy będzie ciężko, najpierw odchudzić domy kulis (drugie piętra tylko od strony placu).

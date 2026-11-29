@@ -1,3 +1,12 @@
+> **Po sesji głównej 29.11.2026:** (1) **questy u karczmarza** — miejsce `karczma` ma pole `okno: "tablica"`, więc E przy
+> karczmarzu woła zdarzenie okien z id „tablica”, na które otwiera się okno questów Pawła (pytanie 105); **tablica na
+> placu nie ma już E** (10 miejsc z E), zostaje jej ranking serwera na części `Tablica/Lico` (dawniej `Tablica/Ekran` —
+> nowa nazwa sprawia, że nadpisanie lica na „QUEST BOARD” z `OknoQuestowClient` jej nie dotyczy); (2) **efekty portalu
+> krain** — moduł `zrodla/EfektyPortalu.luau` (`Moduly/EfektyPortalu`): kopie ramion wiru obracają się, odłamki kołyszą,
+> iskry płyną do środka, a po E gracz jest wciągany spiralą w wir (pod błyskiem wraca na punkt E) i dopiero wtedy rusza
+> przejście przez chmury; ustawienia w `miejsca.json` → `portal`, wyłącznik: atrybut kontenera `EfektyPortalu = false`.
+> Kontrola Luau: reguła 8b (CFrame tylko własnym kopiom, płytce iskier i własnej postaci na czas wciągnięcia).
+
 # Miasteczko-bazar w grze — podpowiedzi E, uchwyt okien 2D, portal krain, przejścia
 
 > **Sprzątanie mapy 26.11.2026 (zlecenie Karola):** gracz zaczyna od razu na starcie bazaru (wspólny `Workspace/SpawnLocation` przeniesiony na znacznik `start`), więc tymczasowe przejścia **„Stare miasteczko (E)” i „Nowe miasteczko (E)” zniknęły** — pakiet ma **11 miejsc z E** zamiast 13, nie czyta już `swiat/krzywe_miasteczko/uklad.json`, nie stawia punktu w starym miasteczku (`zbuduj.py` bez kroku „stare miasteczko”), a logika nie ma akcji `przenies` ani kandydatów (uchwyt `Sygnaly/PrzeniesDoBazaru` zostaje). Opisy przejść niżej są historią. Próby: `B09` sprawdza teraz start gry w bazarze, `proba_dodatkowa.py D03` — brak starych przejść. Usuwanie z miejsca: `python -B tools/studio/sprzatanie_mapy.py` (najpierw `--sucho`); start gry na starcie bazaru: `python -B tools/studio/start_w_miasteczku.py`.

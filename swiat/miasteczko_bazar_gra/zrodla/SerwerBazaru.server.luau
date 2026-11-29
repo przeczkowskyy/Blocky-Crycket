@@ -16,7 +16,7 @@
 		              miasteczkiem; start bazaru jest miejscem startu gry — tools/studio/start_w_miasteczku.py);
 		4. lochy (D-042): stan osobno dla gracza, w pamięci serwera (bez zapisu); atrybut gracza BazarLochyOtwarte
 		   (klient chowa u siebie kłódkę); odblokowanie haczykiem albo poziomem, gdy D.lochy.wymagany_poziom jest liczbą;
-		5. tablica: SurfaceGui Tablica/Ekran/Ranking — ranking graczy serwera z atrybutów gracza (Level, XP, statystyki
+		5. tablica: SurfaceGui Tablica/Lico/Ranking — ranking graczy serwera z atrybutów gracza (Level, XP, statystyki
 		   ustawiane dziś przez src/server/PlayerStatsDefaults — PLACEHOLDER do czasu DataStore);
 		6. uchwyty: Sygnaly/PrzeniesDoBazaru (BindableFunction dla innych skryptów serwera — przejście przez chmury
 		   może lądować na starcie bazaru) i Sygnaly/SterowanieSerwera (testy).
@@ -280,7 +280,8 @@ if liczbaPodpowiedzi ~= #D.kolejnosc then
 end
 
 ------------------------------------------------------------------ tablica z rankingiem
-local ekran = kontener:FindFirstChild("Tablica") and kontener.Tablica:FindFirstChild("Ekran")
+-- 29.11.2026: część nazywa się „Lico” (wcześniej „Ekran”) — tablica na placu bez E pokazuje sam ranking
+local ekran = kontener:FindFirstChild("Tablica") and kontener.Tablica:FindFirstChild("Lico")
 local ranking = ekran and ekran:FindFirstChild("Ranking")
 local tlo = ranking and ranking:FindFirstChild("Tlo")
 local WAZNE = { Level = true, XP = true }
@@ -328,7 +329,7 @@ local function odswiezTablice()
 end
 
 if not tlo then
-	warn(P .. "brak Tablica/Ekran/Ranking/Tlo — tablica bez rankingu (przebuduj kontener)")
+	warn(P .. "brak Tablica/Lico/Ranking/Tlo — tablica bez rankingu (przebuduj kontener)")
 end
 
 ------------------------------------------------------------------ gracze

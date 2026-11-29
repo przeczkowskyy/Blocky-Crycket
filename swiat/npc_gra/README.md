@@ -41,6 +41,7 @@ Roblox — bez wgrywania czegokolwiek. Każdy klient składa NPC u siebie i sam 
 | `trener_zrecznosc` | Wiór · Trener Zręczności | arena, mini-gra Zręczności | oddech / machanie / zamach siekierą i cięcie | 66 | 1,10 |
 | `trener_inteligencja` | Runa · Trenerka Inteligencji | arena, mini-gra Inteligencji | oddech / machanie / kreśli znak nad księgą | 85 | 1,10 |
 | `trener_szczescie` | Fart · Trener Szczęścia | arena, mini-gra Szczęścia | oddech / machanie / podlewa konewką | 79 | 1,10 |
+| `rzucajacy` | Tomek · Tomato Thrower | bazar, plac treningowy Training Center — stanowisko Pancerza (29.11.2026; kotwica `afk_pancerz` z `src/server/TreningAFK.server.luau`, zastępuje figurę z klocków, kosz z pomidorami zostaje) | oddech / machanie / podrzuca pomidor; **akcja:** jeden rzut (0,6 s, wołany przez `TreningAFKClient` przy każdym powtórzeniu) | 63 | 1,10 |
 
 Postacie: `swiat/postacie/karczmarz.py`, `kowal.py` (były) i jedenaście nowych modułów `swiat/postacie/npc_<id>.py`
 na wspólnym ciele człowieka (`npc_wspolne.py`: klocki ciała „czlowiek” — te same co goły Rycerz — twarz, fryzury,

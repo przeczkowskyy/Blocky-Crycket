@@ -16,7 +16,7 @@
  "bieg_st_s": 16,
  "granice": {
   "czesci_x": [
-   -112.0,
+   -120.0,
    72.0
   ],
   "czesci_z": [
@@ -37,16 +37,16 @@
   ],
   "sala_poza_polem": {
    "x": [
-    -111.0,
+    -119.0,
     -95.0
    ],
    "z": [
-    -55.5,
-    -19.4
+    -58.0,
+    -10.0
    ],
-   "zachodnia_sciana_od_z": -20.0,
-   "opis": "27.11.2026: zachodnia część dużej sali Training Center wychodzi poza pole gry (x < −95); zamykają ją ściany sali (z kolizją), więc niewidzialna ściana zachodnia biegnie dopiero od przedniego boku sali (z ≥ zachodnia_sciana_od_z), a siatka chodzenia obejmuje też tę skrzynkę; 28.11.2026: sala głębsza o 11 st w tył (33 st, +50%) i cały rząd o 7 st na północ — jej tylna część wychodzi za północny brzeg pola gry, więc północna niewidzialna ściana biegnie od wschodniego boku sali (x ≥ polnocna_sciana_od_x), a zachodnia od przedniego boku sali (z ≥ zachodnia_sciana_od_z)",
-   "polnocna_sciana_od_x": -69.6
+   "zachodnia_sciana_od_z": -12.0,
+   "opis": "27.11.2026: zachodnia część dużej sali Training Center wychodzi poza pole gry (x < −95); zamykają ją ściany sali (z kolizją), więc niewidzialna ściana zachodnia biegnie dopiero od przedniego boku sali (z ≥ zachodnia_sciana_od_z), a siatka chodzenia obejmuje też tę skrzynkę; 28.11.2026: sala głębsza o 11 st w tył (33 st, +50%) i cały rząd o 7 st na północ — jej tylna część wychodzi za północny brzeg pola gry, więc północna niewidzialna ściana biegnie od wschodniego boku sali (x ≥ polnocna_sciana_od_x), a zachodnia od przedniego boku sali (z ≥ zachodnia_sciana_od_z) 29.11.2026 (sesja główna Karola i Pawła): sala zastąpiona OTWARTYM PLACEM TRENINGOWYM 46 × 42 st (budynki/training_center.py, PLAC_X/PLAC_Z) — skrzynka obejmuje cały plac (siatka chodzenia), ściany wokół placu stawia generuj.niewidzialne z training_center.sciany_placu(); zachodnia ściana pola gry od frontu placu (z −12), północna od wschodniej ściany placu za budynkiem (x −70,6).",
+   "polnocna_sciana_od_x": -70.6
   },
   "opis": "czesci_* = skrzynka na wszystkie części (x 72 = świat X 1066 = początek pasa Lasu); pole_gry = tam, gdzie chodzi gracz (niewidzialne ściany na brzegach)"
  },
@@ -119,7 +119,8 @@
    "x": 0.0,
    "z": -35.0,
    "ry": 0,
-   "rzad": "północ (plac)"
+   "rzad": "północ (plac)",
+   "zmiana_2911": "29.11.2026 (sesja główna): portal dużo większy (pierścień Ø ok. 23 st, filary z kryształami, okrągły podest, lewitujące odłamki), bez placu budowy; obrys 34 × 16"
   },
   {
    "id": "tablica",
@@ -232,7 +233,8 @@
     "dach_karczma",
     "biel"
    ],
-   "towar": "jablka"
+   "towar": "jablka",
+   "pominiety": "29.11.2026 (sesja główna: zagroda petów większa) — w tym miejscu jest rozszerzenie wybiegu zagrody; wpis zostaje, żeby nazwy grup pozostałych straganów się nie zmieniły"
   },
   {
    "x": 23.0,
@@ -575,14 +577,14 @@
   {
    "a": [
     -101.5,
-    -19.4
+    -10.0
    ],
    "b": [
     -101.5,
     7.0
    ],
    "wys": 11,
-   "opis": "zachód: od przedniego boku sali Training Center do domu placyku (27.11.2026: było od z −7 — między domami; mur w rogu pn.-zach. placyku (−95,5; −35 … −23,2) usunięty, stał w sali); 28.11.2026: od −19,4 (rząd północny o 7 st na północ)"
+   "opis": "zachód: od przedniego boku sali Training Center do domu placyku (27.11.2026: było od z −7 — między domami; mur w rogu pn.-zach. placyku (−95,5; −35 … −23,2) usunięty, stał w sali); 28.11.2026: od −19,4 (rząd północny o 7 st na północ); 29.11.2026: od −10 (front otwartego placu treningowego, który zastąpił salę)"
   },
   {
    "a": [
@@ -652,9 +654,9 @@
  "girlandy": [
   {
    "a": [
-    -3.0,
-    19.2,
-    -33.4
+    -14.0,
+    19.0,
+    -36.2
    ],
    "b": [
     -3.0,

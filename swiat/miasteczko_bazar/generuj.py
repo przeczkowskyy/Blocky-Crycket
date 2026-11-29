@@ -67,10 +67,45 @@ class Obrys:
         return abs(lx) <= self.w and abs(lz) <= self.d
 
 
+def przeszkody_drzew(U, obrysy):
+    """Prostokąty, w które nie wolno wpuszczać koron drzew (29.11.2026, Karol: „choinka przez mur wystaje”): obrysy
+    budynków i domów placu, domy kulis (oba rzędy, wymiary jak w domy()), mury i łączniki z uklad.json."""
+    P = list(obrysy)
+    for lista in (U["kulisy_domy"], U.get("kulisy_domy_2", [])):
+        for d in lista:
+            P.append(Obrys("kulisy", d["x"], d["z"], d["ry"], KULISY_W, KULISY_D, 0.3))
+    for m in U["mury"]:
+        (ax, az), (bx, bz) = m["a"], m["b"]
+        L = math.hypot(bx - ax, bz - az)
+        P.append(Obrys("mur", (ax + bx) / 2.0, (az + bz) / 2.0, math.degrees(math.atan2(bx - ax, bz - az)) + 90.0, L, 2.4, 0.2))
+    for l in U["laczniki"]:
+        P.append(Obrys("łącznik", l["x"], l["z"], 0.0, l["dl"], 2.0, 0.2))
+    return P
+
+
+def miejsce_drzewa(x, z, r, przeszkody, kier=(0.0, 1.0), kroki=4, krok=2.5):
+    """Punkt dla drzewa o promieniu korony r: (x, z), jeśli korona w nic nie wchodzi, inaczej przesunięty o krok…kroki ×
+    krok w kierunku kier (od miasta) albo w bok; None = nie ma miejsca. Losowań nie zużywa."""
+    def wolne(px, pz):
+        return not any(Obrys(o.nazwa, o.x, o.z, math.degrees(math.atan2(o.s, o.c)), 2 * (o.w - o.zapas), 2 * (o.d - o.zapas),
+                             o.zapas + r).zawiera(px, pz) for o in przeszkody)
+    if wolne(x, z):
+        return x, z
+    for i in range(1, kroki + 1):
+        for dx, dz in ((kier[0], kier[1]), (1.0, 0.0), (-1.0, 0.0)):
+            px, pz = x + dx * krok * i, z + dz * krok * i
+            if wolne(px, pz):
+                return px, pz
+    return None
+
+
 # =========================================================================== teren
 def teren(s, U):
     g = U["granice"]
     x0, x1 = g["czesci_x"]
+    # 29.11.2026: skrzynka części sięga do x −120 (zachodni płot placu treningowego), ale grunt kończy się tam, gdzie
+    # zaczyna się ziemia dalekiego miasta (dalekie_miasto.MIASTO) — inaczej dwie płyty w jednej płaszczyźnie migoczą
+    x0 = max(x0, dalekie_miasto.MIASTO[0])
     z0, z1 = g["czesci_z"]
     P = U["poziomy"]
     with s.grupa("Teren"):
@@ -142,6 +177,13 @@ def budynki(s, U, obrysy):
     return raport
 
 
+# 29.11.2026 (sesja główna Karola i Pawła: „te budynki wszystkie, żeby urosły, były większe, masywniejsze, przykrywały
+# większy obszar… strasznie nisko te budynki”): domy wyższe o 30% (od 27 st dwa piętra — styl.dom), domy kulis szersze
+# i głębsze (16 × 14 → 18 × 15,5). Sklepy rosną w wspolne.skorupa (drugie piętro, wyższy dach).
+WZROST_DOMOW = 1.3
+KULISY_W, KULISY_D = 18.0, 15.5
+
+
 def domy(s, U, rnd, obrysy):
     P = U["poziomy"]
     n0 = len(s.czesci)
@@ -149,17 +191,17 @@ def domy(s, U, rnd, obrysy):
         if d.get("pominiety"):                                 # np. dom placyku zastąpiony salą Training Center
             continue
         with s.uklad(pos=(d["x"], P["budynki_y0"], d["z"]), obrot=(0, d["ry"], 0), grupa="Domy/" + d["id"]):
-            styl.dom(s, random.Random(100 + i), W=d["szer"], D=d["gl"], wys=d["wys"], kolor_dachu=d["dach"],
+            styl.dom(s, random.Random(100 + i), W=d["szer"], D=d["gl"], wys=d["wys"] * WZROST_DOMOW, kolor_dachu=d["dach"],
                      kolor_sciany=d["sciana"], wariant=d["wariant"], k=i)
         obrysy.append(Obrys(d["id"], d["x"], d["z"], d["ry"], d["szer"], d["gl"], 0.2))
     n1 = len(s.czesci)
     for i, d in enumerate(U["kulisy_domy"]):
         with s.uklad(pos=(d["x"], P["budynki_y0"], d["z"]), obrot=(0, d["ry"], 0), grupa="Kulisy/Domy"):
-            styl.dom(s, random.Random(200 + i), W=16, D=14, wys=d["wys"], kolor_dachu=d["dach"],
+            styl.dom(s, random.Random(200 + i), W=KULISY_W, D=KULISY_D, wys=d["wys"] * WZROST_DOMOW, kolor_dachu=d["dach"],
                      kolor_sciany=d["sciana"], wariant=d["wariant"], k=i)
     for i, d in enumerate(U.get("kulisy_domy_2", [])):          # drugi rząd tła: dachy widać nad pierwszym
         with s.uklad(pos=(d["x"], U["poziomy"]["grunt"], d["z"]), obrot=(0, d["ry"], 0), grupa="Kulisy/Domy"):
-            styl.dom(s, random.Random(300 + i), W=16, D=14, wys=d["wys"], kolor_dachu=d["dach"],
+            styl.dom(s, random.Random(300 + i), W=KULISY_W, D=KULISY_D, wys=d["wys"] * WZROST_DOMOW, kolor_dachu=d["dach"],
                      kolor_sciany=d["sciana"], wariant=d["wariant"], k=i + 3)
     return {"Domy": n1 - n0, "Kulisy/Domy": len(s.czesci) - n1}
 
@@ -168,6 +210,8 @@ def stragany(s, U):
     P = U["poziomy"]
     n0 = len(s.czesci)
     for i, st in enumerate(U["stragany"]):
+        if st.get("pominiety"):                                # 29.11.2026: miejsce zajęła poszerzona zagroda petów
+            continue
         with s.grupa("Stragany/Stragan%d" % (i + 1)):
             styl.stragan(s, (st["x"], P["budynki_y0"], st["z"]), ry=st["ry"], kolory=tuple(st["kolory"]), towar=st["towar"])
     return len(s.czesci) - n0
@@ -213,7 +257,7 @@ def trojka(s, rnd, x, z, ry, y=0.3):
         zestaw.skrzynia(s, (1.6, 0, -2.8), ry=rnd.uniform(-20, 20), dl=3.2, a=2.8, przechyl=8)
 
 
-def rekwizyty(s, U, rnd):
+def rekwizyty(s, U, rnd, obrysy=()):
     n0 = len(s.czesci)
     P = U["poziomy"]
     y = P["budynki_y0"]
@@ -224,12 +268,15 @@ def rekwizyty(s, U, rnd):
         for g in U["girlandy"]:
             wspolne.girlanda(s, g["a"], g["b"], g["kolory"], ugiecie=1.8, n=11)
     with s.grupa("Rekwizyty/Plac"):
-        trojka(s, rnd, 13.4, -37.0, 10, y)                       # kąt pn.-wsch. placu, przy murze
+        # 29.11.2026: wielki portal krain (filary na x ±14) zajął kąty placu przy murze — beczki i skrzynia stąd budowane
+        # „do kosza” (losowania dalszych rekwizytów zostają te same)
+        kosz = Scena("kosz", paleta=PALETA)
+        trojka(kosz, rnd, 13.4, -37.0, 10, y)                    # dawniej: kąt pn.-wsch. placu, przy murze
         zestaw.lawka(s, (15.0, y, -27.5), ry=-6)
         zestaw.choragiew(s, (-12.6, y, -40.0), kolor="dach_gildia", wys=13.0, ry=-20)
         zestaw.choragiew(s, (18.0, y, -40.0), kolor="dach_brama", wys=12.0, ry=200)
-        zestaw.skrzynia(s, (-17.0, y, -37.5), ry=-15, dl=3.4, a=3.0, przechyl=6)
-        zestaw.beczka(s, (-13.6, y, -36.0), "woda", przechyl=(0, -7))
+        zestaw.skrzynia(kosz, (-17.0, y, -37.5), ry=-15, dl=3.4, a=3.0, przechyl=6)
+        zestaw.beczka(kosz, (-13.6, y, -36.0), "woda", przechyl=(0, -7))
     with s.grupa("Rekwizyty/Placyk"):
         # 26.11.2026 (zlecenie Karola: „ławka przy siłowni przeszkadza”): ławka z (−81; −14,5) stała w otwartym froncie
         # sali Training Center na osi przejścia — obie ławki stoją teraz w południowej części placyku, twarzą do studni
@@ -237,7 +284,9 @@ def rekwizyty(s, U, rnd):
         zestaw.lawka(s, (-76.5, y, 18.0), ry=180)
         zestaw.lawka(s, (-85.5, y, 18.0), ry=180)
         # drzewo z kąta pn.-zach. placyku (−92; −29,5) usunięte 25.11.2026: w tym miejscu stoi sala Training Center
-        styl.drzewo(s, (-90.0, y, 36.5), random.Random(12), skala=0.95, owoce=True)
+        # 29.11.2026: korona drzewa (−90; 36,5) wchodziła w dom placyku i w mur rogu placyku (między nimi 5,6 st) —
+        # drzewo stoi teraz przy ławkach, na zachodnim skraju placyku, korona nad nimi (bez przenikania)
+        styl.drzewo(s, (-90.0, y, 21.5), random.Random(12), skala=0.9, owoce=True)
         zestaw.kwiaty(s, (-92.0, y, -3.0), ry=90, kolory=("czerwien", "biel"))
         zestaw.kwiaty(s, (-92.0, y, 3.0), ry=90, kolory=("dach_sklep", "zloto"))
     with s.grupa("Rekwizyty/Zaulki"):
@@ -246,15 +295,24 @@ def rekwizyty(s, U, rnd):
         zestaw.skrzynia(s, (61.5, y, -28.0), ry=10, dl=3.0, a=2.6, przechyl=8)
         zestaw.beczka(s, (61.6, y, 29.0), "jablka", przechyl=(0, 5))
         trojka(s, rnd, -62.0, 37.0, 175, y)                     # za straganami
-        zestaw.skrzynia(s, (-55.0, y, 37.5), ry=4, dl=3.6, a=3.0, przechyl=6)
+        zestaw.skrzynia(Scena("kosz", paleta=PALETA), (-55.0, y, 37.5), ry=4, dl=3.6, a=3.0, przechyl=6)  # 29.11: miejsce poszerzonej zagrody
         zestaw.kwiaty(s, (27.0, y, 22.4), ry=180, kolory=("czerwien", "zloto"))
     return len(s.czesci) - n0
 
 
 # =========================================================================== kulisy i tło
-def kulisy_i_tlo(s, U, rnd):
+def kulisy_i_tlo(s, U, rnd, obrysy=()):
     n0 = len(s.czesci)
     y = U["poziomy"]["grunt"]
+    # 29.11.2026 (Karol: „choinka przez mur wystaje”): korona drzewa kulis nie może wchodzić w mur, łącznik ani dom —
+    # drzewo przesuwa się od miasta albo w bok, a gdy miejsca nie ma, buduje się „do kosza” (losowania te same)
+    przeszkody = przeszkody_drzew(U, obrysy)
+    kosz = Scena("kosz", paleta=PALETA)
+
+    def drzewo_kulis(f, x, z, zn, **kw):
+        r = 5.6 * kw.get("skala", 1.0)          # korona drzewa: 8 × 8 st; świerk: podstawa 8,8 × 8,8 st (ostroslup: 2a × 2b)
+        m = miejsce_drzewa(x, z, r, przeszkody, kier=(0.0, float(zn)))
+        f(kosz if m is None else s, (m or (x, z))[0:1] + (y,) + (m or (x, z))[1:2], rnd, **kw)
     with s.grupa("Kulisy/Drzewa"):
         for zn in (-1, 1):
             x = -104.0
@@ -267,18 +325,23 @@ def kulisy_i_tlo(s, U, rnd):
                     k += 1
                     continue
                 if k % 3 == 1:
-                    styl.swierk(s, (x, y, z), rnd, skala=rnd.uniform(0.95, 1.15))
+                    drzewo_kulis(styl.swierk, x, z, zn, skala=rnd.uniform(0.95, 1.15))
                 else:
-                    styl.drzewo(s, (x, y, z), rnd, skala=rnd.uniform(0.95, 1.15))
+                    drzewo_kulis(styl.drzewo, x, z, zn, skala=rnd.uniform(0.95, 1.15))
                 x += rnd.uniform(7.0, 10.0)
                 k += 1
         # za Bramą Twierdzy — zielony prześwit „działki” zamiast domów
         for x, z in ((-8.0, 49.0), (6.0, 51.0), (-1.0, 57.0)):
-            styl.drzewo(s, (x, y, z), rnd, skala=1.05)
-        for x, z in ((-103.0, -30.0), (-103.0, 0.0), (-103.0, 30.0)):
+            drzewo_kulis(styl.drzewo, x, z, 1, skala=1.05)
+        for x, z in ((-103.0, -30.0), (-108.0, -1.5), (-103.0, 30.0)):
             # 27.11.2026: drzewo (−103; −30) stałoby w dużej sali Training Center — budowane „na brudno” (scena
-            # do kosza), żeby losowania dalszych drzew, pagórków i chmur zostały te same
-            styl.swierk(Scena("kosz", paleta=PALETA) if z == -30.0 else s, (x, y, z), rnd, skala=1.1)
+            # do kosza), żeby losowania dalszych drzew, pagórków i chmur zostały te same.
+            # 29.11.2026 (Karol: „choinka przez mur wystaje”): świerk (−103; 0) stał 0,6 st od lica muru „zachód”
+            # (x −101,5) — gałęzie przechodziły przez mur; teraz 5,6 st dalej na zachód
+            if z == -30.0:
+                styl.swierk(kosz, (x, y, z), rnd, skala=1.1)
+            else:
+                drzewo_kulis(styl.swierk, x, z, 1 if z > 0 else -1, skala=1.1)
     with s.grupa("Tlo"), s.cechy(kolizja=False, cien=False):
         # pagórki z trzech klocków (schodkowe, jak w stylu miasteczka) — nic nie schodzi pod grunt (Baseplate pod spodem)
         kol = (("lisc_ciemny", "igla", "lisc"), ("igla", "lisc_ciemny", "lisc_jasny"))
@@ -323,7 +386,17 @@ def niewidzialne(s, U):
         xa, xb = px1 + 1.5, g["czesci_x"][1]
         for zn in (-1, 1):
             s.blok("Niewidzialna ściana", ((xa + xb) / 2.0, 30.0, bz + zn * (p + 1.0)), (xb - xa, 60.0, 2.0), "biel", alfa=1.0)
-    return 7
+        # 29.11.2026 (sesja główna: siłownia na otwartym placu): ściany wokół placu treningowego przy Training Center,
+        # w układzie budynku (plac obraca się razem z nim) — tył, zachód, front od zachodu do wejścia, wschód za budynkiem
+        n = 7
+        for b in U["budynki"]:
+            if b["modul"] == "training_center":
+                from swiat.miasteczko_bazar.budynki import training_center as TC
+                with s.uklad(pos=(b["x"], 0.0, b["z"]), obrot=(0, b["ry"], 0)):
+                    for x, z, dx, dz in TC.sciany_placu():
+                        s.blok("Niewidzialna ściana", (x, 30.0, z), (dx, 60.0, dz), "biel", alfa=1.0)
+                        n += 1
+    return n
 
 
 # pół szerokości przejścia pieszo do Lasu (D-170) — musi się równać swiat/las_pas/kulisy.py → PRZEJSCIE_POL
@@ -460,8 +533,8 @@ def generuj(U=None):
         raport.update(domy(s, U, random.Random(rnd.randint(0, 10 ** 6)), obrysy))
         raport["Stragany"] = stragany(s, U)
         raport["Mury"] = laczniki_i_mury(s, U, random.Random(rnd.randint(0, 10 ** 6)))
-        raport["Rekwizyty"] = rekwizyty(s, U, random.Random(rnd.randint(0, 10 ** 6)))
-        raport["Kulisy i tło"] = kulisy_i_tlo(s, U, random.Random(rnd.randint(0, 10 ** 6)))
+        raport["Rekwizyty"] = rekwizyty(s, U, random.Random(rnd.randint(0, 10 ** 6)), obrysy)
+        raport["Kulisy i tło"] = kulisy_i_tlo(s, U, random.Random(rnd.randint(0, 10 ** 6)), obrysy)
         raport["Niewidzialne"] = niewidzialne(s, U)
         rnd.randint(0, 10 ** 6)          # dawne ziarno płyt bruku (29.11.2026: bruk to jedna płyta w teren())
         n = len(s.czesci)

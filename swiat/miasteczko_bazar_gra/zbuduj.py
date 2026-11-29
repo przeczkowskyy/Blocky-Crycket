@@ -15,13 +15,15 @@ tools/studio/start_w_miasteczku.py; resztki w Studio usuwa tools/studio/sprzatan
 Co powstaje (tylko w Workspace/MiasteczkoBazarGra z atrybutem Wygenerowane = true; mapy Workspace/MiasteczkoBazar
 ani żadnego innego kontenera budowa NIE zmienia — cudze obiekty tylko czyta):
   Moduly/DaneBazaru, Moduly/LogikaBazaru     ModuleScript (zrodla/; DaneBazaru wygenerowany przez dane.py)
+  Moduly/EfektyPortalu                        ModuleScript — efekty portalu krain u klienta (29.11.2026)
   SerwerBazaru (RunContext = Server), KlientBazaru (RunContext = Client)
   Zdalne/ZdarzeniaBazaru                      RemoteEvent (serwer → klient: okno, dymek, chmury, przeniesiono)
   Sygnaly/PrzeniesDoBazaru                    BindableFunction — uchwyt serwera: start bazaru (np. przejście przez chmury)
   Sygnaly/SterowanieSerwera, SterowanieKlienta  BindableFunction — haczyki testowe
   Punkty/E <id>                               niewidzialne części z ProximityPrompt „Podpowiedz” (Enabled = false —
                                               włącza SerwerBazaru w Play) w miejscach ze znaczniki.json
-  Tablica/Ekran                               niewidzialna płytka z SurfaceGui „Ranking” na powierzchni tablica_ranking
+  Tablica/Lico                                niewidzialna płytka z SurfaceGui „Ranking” na powierzchni tablica_ranking
+                                              (29.11.2026: „Lico” zamiast „Ekran” — tablica bez E pokazuje sam ranking)
 Atrybuty kontenera: Wygenerowane, Zrodlo, Zbudowano, Skrot, PunktStartuBazaru / PatrzStartuBazaru (Vector3, środek
 HumanoidRootPart — do wpisu „atrybut” w swiat/teleport_chmury/krainy.json). Atrybuty testowe ustawione ręcznie
 w Edit (DymkiWylaczone, BezDymku, PrzenikanieKamery) przechodzą na odbudowany kontener.
@@ -56,6 +58,7 @@ ZRODLA = os.path.join(TU, "zrodla")
 SKRYPTY = [
     ("DaneBazaru.luau", "ModuleScript", "Moduly/DaneBazaru", None),
     ("LogikaBazaru.luau", "ModuleScript", "Moduly/LogikaBazaru", None),
+    ("EfektyPortalu.luau", "ModuleScript", "Moduly/EfektyPortalu", None),   # 29.11.2026: wir, iskry, wciąganie
     ("SerwerBazaru.server.luau", "Script", "SerwerBazaru", "Server"),
     ("KlientBazaru.client.luau", "Script", "KlientBazaru", "Client"),
 ]
@@ -247,7 +250,7 @@ local poz = Vector3.new(T.srodek[1], T.srodek[2], T.srodek[3]) + nrm * T.odsunie
 local model = Instance.new("Model")
 model.Name = "Tablica"
 local e = Instance.new("Part")
-e.Name = "Ekran"
+e.Name = "Lico"
 e.Anchored = true
 e.CanCollide = false
 e.CanQuery = false
@@ -451,7 +454,7 @@ def plan(D):
             (" · " + ", ".join(dodatki)) if dodatki else ""))
     T = D["tablica"]
     linie.append("  %-24s → SurfaceGui %g × %g st @ (%s), normalna (%s), %d wierszy rankingu" % (
-        "Tablica/Ekran", T["rozmiar"][0], T["rozmiar"][1], _w(T["srodek"]), _w(T["normalna"]), T["wiersze"]))
+        "Tablica/Lico", T["rozmiar"][0], T["rozmiar"][1], _w(T["srodek"]), _w(T["normalna"]), T["wiersze"]))
     return linie
 
 

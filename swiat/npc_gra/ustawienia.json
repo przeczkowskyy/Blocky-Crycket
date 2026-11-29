@@ -99,7 +99,10 @@
     {"id": "trener_inteligencja", "modul": "npc_trener_inteligencja", "postac": "npc_trener_inteligencja", "imie": "Runa",
      "rola": "Trenerka Inteligencji", "powitanie": "Zapamiętaj znaki."},
     {"id": "trener_szczescie", "modul": "npc_trener_szczescie", "postac": "npc_trener_szczescie", "imie": "Fart",
-     "rola": "Trener Szczęścia", "powitanie": "Szczęście sprzyja odważnym!"}
+     "rola": "Trener Szczęścia", "powitanie": "Szczęście sprzyja odważnym!"},
+    {"id": "rzucajacy", "modul": "npc_rzucajacy", "postac": "npc_rzucajacy", "imie": "Tomek", "rola": "Tomato Thrower",
+     "powitanie": "Shield up! Tomatoes incoming!", "klipy": {"akcja": "akcja"},
+     "opis": "29.11.2026 (sesja główna Karola i Pawła: „gość, który rzuca” ma być prawdziwą postacią NPC): stoi przy stanowisku Pancerza na placu treningowym Training Center — kotwicę (tag NpcGraKotwica, klucz afk_pancerz) stawia src/server/TreningAFK.server.luau, a klip „akcja” (jeden rzut) woła src/client/TreningAFKClient.client.luau przy każdym powtórzeniu; figurę z klocków chowa (NpcZastepuje), kosz z pomidorami zostaje (NpcZostaw)"}
   ],
   "klipy_domyslne": {"spoczynek": "spoczynek", "powitanie": "powitanie", "gest": "gest"},
   "stanowiska_bazaru": {

@@ -29,6 +29,10 @@ from swiat.krzywe_miasteczko.paleta import cien  # noqa: E402
 
 Y_PODLOGI = 0.2           # wierzch posadzki sklepu nad poziomem bruku
 H_LADY = 3.0              # wierzch lady nad posadzką (dłonie sprzedawcy ×0,85 leżą na ladzie)
+# 29.11.2026 (sesja główna Karola i Pawła: budynki „strasznie nisko”, mają urosnąć i być masywniejsze): dwa piętra nad
+# parterem zamiast jednego i dachy wyższe o 40% — parter, wnętrza, NPC i punkty E bez zmian
+PIETRA = 2
+WZROST_DACHU = 1.4
 
 # --------------------------------------------------------------------------- rejestr znaczników (świat Studio)
 ZNACZNIKI = []
@@ -86,7 +90,7 @@ def skorupa(s, rnd, W, D, sciana, dach, H0=15.0, T=1.2, otwor=14.0, otwor_x=0.0,
             posadzka=("drewno_jasne", "WoodPlanks"), hp=7.0, nawis=(2.4, 0.6, 1.0, 0.8), rz_p=5.0, ry_p=4.0,
             dach_h=10.0, rz_d=-9.0, okap=2.4, okap_bok=1.4, podzial=0.62, markiza=None, okna_pietra=("prostokat", "okragle"),
             swiatlo="neon_okno", okna_boczne=(1, 1), szczyt=True, kalenica=None, komin=None, duet="rycerz",
-            na_pietrze=None, na_dachu=None, otwarty_bok=None, lukarny=None):
+            na_pietrze=None, na_dachu=None, otwarty_bok=None, lukarny=None, pietra=None, wzrost_dachu=None):
     """Pusty w środku budynek-sklep w stylu low poly (D-168, 28.11.2026; wcześniej „krzywy” — przechyły rz_p, ry_p,
     rz_d, podzial, kalenica, duet, okna_pietra i swiatlo zostają w podpisie dla zgodności modułów, ale nie są używane:
     bryły stoją prosto). Wnętrze, otwór, strop i wszystkie części z kolizją mają TE SAME wymiary co dotąd (wnętrza, NPC,
@@ -95,7 +99,11 @@ def skorupa(s, rnd, W, D, sciana, dach, H0=15.0, T=1.2, otwor=14.0, otwor_x=0.0,
     i skrzynkami kwiatów, gruby dach w kolorze kodu z wiatrownicami, lukarnami i ceglanym kominem.
     Zwraca {"wn": (x0, x1, z0, z1), "otwor": (xa, xb, H_otw), "H0", "front", "W1", "D1", "top", "dach": info}.
     otwarty_bok = (sx, z0, z1): bok sx (−1 lewy, 1 prawy) ma przejście od z0 do z1 na wysokość H_otw — ściana i cokół
-    tylko poza nim, nad przejściem podciąg (do dobudowanej sali, np. Training Center 25.11.2026); domyślnie pełne boki."""
+    tylko poza nim, nad przejściem podciąg (do dobudowanej sali, np. Training Center 25.11.2026); domyślnie pełne boki.
+    pietra / wzrost_dachu (29.11.2026, sesja główna Karola i Pawła: „te budynki wszystkie, żeby urosły, były większe,
+    masywniejsze, przykrywały większy obszar… strasznie nisko te budynki”): liczba pięter nad parterem (domyślnie
+    PIETRA = 2; drugie wysunięte znów nad pierwsze — front +0,6, tył +1,0 st, boki bez zmian, bo sąsiedzi w rzędzie stoją
+    tuż obok) i mnożnik wysokości dachu (domyślnie WZROST_DACHU). Parter, wnętrze, strop i punkty E bez zmian."""
     from swiat.miasteczko_bazar import styl
     xa, xb = otwor_x - otwor / 2.0, otwor_x + otwor / 2.0
     zf, zb = D / 2.0, -D / 2.0
@@ -180,23 +188,35 @@ def skorupa(s, rnd, W, D, sciana, dach, H0=15.0, T=1.2, otwor=14.0, otwor_x=0.0,
     x1, z1 = (nr - nl) / 2.0, (nf - nb) / 2.0
     wynik = {"wn": (xl + T, xr - T, zb + T, zf - T), "otwor": (xa, xb, H_otw), "H0": H0, "front": zf, "W1": W1, "D1": D1}
     styl.belki_nawisu(s, W1 - 1.0, zf + 0.3, H0)
+    n_pieter = PIETRA if pietra is None else max(1, int(pietra))
+    H = dach_h * (WZROST_DACHU if wzrost_dachu is None else wzrost_dachu) if dach_h > 0 else 0.0
     with s.uklad(pos=(x1, H0, z1)):
         styl.pietro(s, W1, D1, hp, tynk, okna_bok=True, k=len(s.czesci) % 4)
         if na_pietrze:
             na_pietrze(s, {"W1": W1, "D1": D1, "hp": hp})
-        H = dach_h if dach_h > 0 else 0.0
-        with s.uklad(pos=(0, hp, 0)):
+        # kolejne piętra (29.11.2026): każde wysunięte nad poprzednie z przodu i z tyłu (mur pruski, okna, belki stropu)
+        y, Wn, Dn, zn = hp, W1, D1, 0.0
+        for i in range(1, n_pieter):
+            hp2 = max(5.5, round(hp * 0.92, 2))
+            Dn2 = Dn + 0.6 + 1.0
+            zn2 = zn + (0.6 - 1.0) / 2.0
+            styl.belki_nawisu(s, Wn - 1.0, zn + Dn / 2.0 + 0.2, y)
+            with s.uklad(pos=(0, y, zn2)):
+                styl.pietro(s, Wn, Dn2, hp2, tynk, okna_bok=True, k=(len(s.czesci) + i) % 4)
+            y, Dn, zn = y + hp2, Dn2, zn2
+        with s.uklad(pos=(0, y, zn)):
             info = None
             if H > 0:
-                n_luk = lukarny if lukarny is not None else (2 if W1 >= 22 else 1)
-                info = styl.dach(s, W1, D1, H, dach, okap=min(okap, 2.0), okap_bok=okap_bok, szczyt=tynk, lukarny=n_luk,
-                                 komin=komin if komin else (1 if W1 >= 20 else None), kolizja=False)
+                n_luk = lukarny if lukarny is not None else (2 if Wn >= 22 else 1)
+                info = styl.dach(s, Wn, Dn, H, dach, okap=min(okap, 2.0), okap_bok=okap_bok, szczyt=tynk, lukarny=n_luk,
+                                 komin=komin if komin else (1 if Wn >= 20 else None), kolizja=False)
                 wynik["dach"] = info
             if na_dachu:
-                na_dachu(s, {"W1": W1, "D1": D1, "dach_h": H, "okap": okap, "podzial": 0.5,
+                na_dachu(s, {"W1": Wn, "D1": Dn, "dach_h": H, "okap": okap, "podzial": 0.5,
                              "info": info or {"z_kalenicy": 0.0, "wys": 0.0, "kat": 0.0}})
             wynik["swiat_dachu"] = swiat(s, (0, 0, 0))
-    wynik["top"] = H0 + hp + dach_h
+    wynik["top"] = H0 + y + H
+    wynik["pietra"] = n_pieter
     return wynik
 
 

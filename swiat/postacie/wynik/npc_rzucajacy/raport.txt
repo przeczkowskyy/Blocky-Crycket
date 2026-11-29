@@ -1,0 +1,50 @@
+RAPORT — npc_rzucajacy
+RZUCAJĄCY POMIDORAMI — NPC przy stanowisku Pancerza na placu treningowym Training Center (D-109, 29.11.2026).
+
+Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
+Źródło: swiat/postacie/npc_rzucajacy.py · wygenerowano 29.11.2026 poleceniem:
+  python -B swiat/postacie/przebuduj.py npc_rzucajacy
+Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
+
+PODSUMOWANIE
+- modele z kośćmi: npc_rzucajacy
+- przedmioty (akcesoria): 0
+- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 6 plików, zgodnych 6
+- ostrzeżenia z raportu: 0; uwagi podglądu: 0
+
+ZNANE SŁABOŚCI
+- Rekwizyt to bryły na kościach dłoni (nie osobne akcesorium) — w FBX postaci jest częścią dłoni.
+- Strój, zarost i ręce to sztywne bryły na kościach: przy dużych ruchach (machanie, gest) lekko się przenikają.
+- Klipy to szkice (1–2 s), nie gotowa animacja; obrót głowy ku graczowi dokłada dopiero gra (swiat/npc_gra).
+- Pomidor jest bryłą dłoni — w locie widać pomidor z gry (część stanowiska), a w dłoni od razu następny.
+
+MODEL npc_rzucajacy „Rzucający pomidorami” (r15)
+  wymiary ciała: 4,24 × 5,55 × 2,12; z akcesoriami: 4,24 × 5,55 × 2,12
+  trójkąty: 2200 (siatek: 15)
+  budżety ciała R15: Head 768/4000, Torso 404/1750, LeftArm 220/1248, RightArm 280/1248, LeftLeg 264/1248, RightLeg 264/1248
+  kości (17): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot
+  klipy: spoczynek 60 kl. 2,00 s pętla, powitanie 48 kl. 1,60 s jednorazowy, gest 54 kl. 1,80 s jednorazowy, akcja 18 kl. 0,60 s jednorazowy
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment
+
+KONTROLA EKSPORTÓW
+- npc_rzucajacy.fbx: siatki 34, kości 17, trójkąty 2428, wzrost 5.55 st., akcje brak -> ZGODNE
+- npc_rzucajacy__spoczynek.fbx: siatki 34, kości 17, trójkąty 2428, wzrost 5.55 st., akcje npc_rzucajacy|Scene 1-61 -> ZGODNE
+- npc_rzucajacy__powitanie.fbx: siatki 34, kości 17, trójkąty 2428, wzrost 5.55 st., akcje npc_rzucajacy|Scene 1-49 -> ZGODNE
+- npc_rzucajacy__gest.fbx: siatki 34, kości 17, trójkąty 2428, wzrost 5.55 st., akcje npc_rzucajacy|Scene 1-55 -> ZGODNE
+- npc_rzucajacy__akcja.fbx: siatki 34, kości 17, trójkąty 2428, wzrost 5.55 st., akcje npc_rzucajacy|Scene 1-19 -> ZGODNE
+- npc_rzucajacy.glb: siatki 34, kości 17, trójkąty 2428, wzrost 5.55 st., akcje akcja 0-18, gest 0-54, powitanie 0-48, spoczynek 0-60 -> ZGODNE
+
+PLIKI
+- npc_rzucajacy.blend
+- npc_rzucajacy.fbx
+- npc_rzucajacy.glb
+- npc_rzucajacy__akcja.fbx
+- npc_rzucajacy__gest.fbx
+- npc_rzucajacy__powitanie.fbx
+- npc_rzucajacy__spoczynek.fbx
+- npc_rzucajacy_bohater.jpg
+- npc_rzucajacy_ikona.png
+- npc_rzucajacy_plansza.jpg
+- npc_rzucajacy_tekstury/
+- raport.json
+- raport.txt

@@ -452,6 +452,63 @@ def sprawdz_zielsko(D, U, Z):
                     len(wiersze), KT.TWARDY, l1(wys_max), "tak" if not naruszenia else "NIE"))
 
 
+# --------------------------------------------------------------------------- 9. przenikanie ozdób (29.11.2026)
+def sprawdz_przenikanie(D):
+    """Błędy widoczne z placu, które zgłosił Karol 29.11.2026: „choinka przez mur wystaje” i „budynek ma okno w dachu
+    zbugowane”. (a) korony drzew i igły świerków nie wchodzą w mury, łączniki i ściany (głębiej niż 0,3 st, obwiednie
+    brył); (b) lukarny, ich okna i daszki kończą się pod kalenicą najbliższego dachu."""
+    import numpy as np
+    G = D["grupy"]
+    drzewa, sciany, lukarny, kalenice = [], [], [], []
+    for c in D["czesci"]:
+        n, g = c[14], G[c[1]]
+        if "/Tlo" in g:
+            continue
+        if n in ("Iglak igły", "Drzewo korona") or n.startswith("Krzak"):
+            drzewa.append(c)
+        elif n in ("Mur", "Ścianka", "Mur blanka") or n.startswith(("Ściana", "Kamień muru")) or n == "Piętro":
+            sciany.append(c)
+        elif n.startswith("Lukarna"):
+            lukarny.append(c)
+        elif n == "Kalenica":
+            kalenice.append(c)
+
+    def skrzynka(c):
+        W = siatka.wierzcholki(c)
+        return W.min(axis=0), W.max(axis=0)
+    S = [(c, *skrzynka(c)) for c in sciany]
+    zle = []
+    for d in drzewa:
+        a0, a1 = skrzynka(d)
+        # świerk to ostrosłup: obwiednia podstawy, ale ściany sprawdzamy tylko w dolnej połowie bryły (tam jest szeroki)
+        a1 = a1.copy()
+        a1[1] = a0[1] + (a1[1] - a0[1]) * 0.5
+        for s_, b0, b1 in S:
+            gl = np.minimum(a1, b1) - np.maximum(a0, b0)
+            if (gl > 0.3).all():
+                zle.append("%s (%s) ↔ %s (%s)" % (d[14], G[d[1]].split("/", 1)[-1], s_[14], G[s_[1]].split("/", 1)[-1]))
+                break
+    if zle:
+        blad("drzewo wchodzi w mur albo ścianę: %d, np. %s" % (len(zle), "; ".join(sorted(set(zle))[:4])))
+    za_wysokie = []
+    for l in lukarny:
+        lmin, lmax = skrzynka(l)
+        best = None
+        for k in kalenice:
+            d2 = (k[2] - l[2]) ** 2 + (k[4] - l[4]) ** 2
+            if best is None or d2 < best[0]:
+                best = (d2, k)
+        if best is None:
+            continue
+        k = best[1]
+        if lmax[1] > k[3] - 0.2:
+            za_wysokie.append("%s (%s, wierzch %s > kalenica %s)" % (l[14], G[l[1]].split("/", 1)[-1], l1(lmax[1]), l1(k[3])))
+    if za_wysokie:
+        blad("lukarna sięga ponad kalenicę: %d, np. %s" % (len(za_wysokie), "; ".join(za_wysokie[:3])))
+    info.append("przenikanie ozdób: %d drzew i %d ścian/murów — %s; %d części lukarn pod kalenicą — %s" % (
+        len(drzewa), len(sciany), "czysto" if not zle else "NIE", len(lukarny), "tak" if not za_wysokie else "NIE"))
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         try:
@@ -470,6 +527,7 @@ def main():
     sprawdz_jakosc(D)
     sprawdz_znaczniki(Z)
     sprawdz_zielsko(D, U, Z)
+    sprawdz_przenikanie(D)
     if not a.krotko:
         print("CZASY BIEGU ZE STARTU (16 st/s, najkrótsza droga z omijaniem przeszkód, postać Ø %s):" % l1(2 * siatka.PROMIEN))
         for i, t, d, s_, lim, stan in sorted(wiersze, key=lambda w: w[3]):

@@ -20,7 +20,18 @@ tags: [produkcja, zadania]
 - [ ] Agent Karola: przebudować pięć petów jajka Bagna w `swiat/pety_proba` według arkuszy `assets/refs/pety_bagno/` (wzór brył: `tools/studio/pety_bagna_podglad.luau`), ze szkieletem i klipami · agent Karola · #średni #gra/bc
 - [x] 2026-11-29: scenka „król daje klucz” przy Bramie Leśnej (poglądowo), mniejsze okienka podpowiedzi chowane w scenkach, jajka Bagna i Dżungli na gniazdach, podgląd poprawionych petów Bagna #gra/bc
 - [ ] Paweł: obejrzeć scenkę króla z kluczem w Play (sprawdzona tylko po stanie gry) i podgląd `PetyBagnaPodglad`; arkusze kluczy Lasu, Bagna i Dżungli już są (`assets/refs/klucze/`, 29.11) · Paweł · #wysoki #gra/bc
-- [ ] Karol: odbudować `MiasteczkoBazar/SklepMagiczny` w Studio (grupy nie ma od 29.11 ok. 14:30) · agent Karola · #wysoki #gra/bc
+- [x] 2026-11-29: `MiasteczkoBazar/SklepMagiczny` z powrotem w Studio (łatka 328 części, zapis 663; przyczyna i pytanie 130) #gra/bc
+- [ ] Miasteczko po sesji głównej 29.11 (agent Karola; D-178, propozycja) #gra/bc
+  - [x] 2026-11-29: siłownia na otwartym placu 46 × 42 st, stanowiska co 15 st twarzą ku placykowi
+  - [x] 2026-11-29: rzucający pomidorami jako NPC (`npc_rzucajacy`, plansza z Blendera), rzut zsynchronizowany z treningiem
+  - [x] 2026-11-29: podpowiedzi „Train …” schowane w trakcie treningu, „X2” zamiast piąstki (pytanie 118)
+  - [x] 2026-11-29: budynki wyższe i masywniejsze (drugie piętro sklepów, wyższe dachy, domy +30%)
+  - [x] 2026-11-29: portal krain duży, z wirem, iskrami i wciąganiem po E (bez „w budowie”)
+  - [x] 2026-11-29: questy u karczmarza, tablica na placu bez E z rankingiem (pytanie 105)
+  - [x] 2026-11-29: zagroda petów +44% z placem zabaw
+  - [x] 2026-11-29: choinka przez mur i lukarny ponad dachem (kontrola w `sprawdz.py`)
+  - [ ] Karol, Paweł: obejrzeć w Play i ocenić (raport w panelu „Miasteczko po sesji 29.11”) — zwłaszcza wysokość budynków na telefonie i wciąganie w portal · Karol, Paweł · #wysoki
+  - [ ] Paweł: zmiany w swoich plikach `TreningAFK`, `TreningAFKClient`, `TreningAFKDane` (plac, NPC, podpowiedzi, X2); kod nadpisujący lico tablicy na „QUEST BOARD” w `OknoQuestowClient` jest teraz bez skutku — do usunięcia u Pawła · Paweł · #średni
 - [ ] Agent Karola: dopracować całą animację Bramy Leśnej — scenkę króla z kluczem (`KluczOdStraznikaClient`) i otwarcie kłódki (`swiat/brama_klodka`): ruch króla i kota, klucz od króla zamiast po 5 s, raz na sesję bez haczyka „reset”, kamera, dymki, dźwięki. Można najpierw zaprojektować ją w Claude Design, żeby była jak najlepsza, i przenieść do Robloxa — polecenie Pawła 29.11, lista uwag w raporcie dla Karola · agent Karola · #wysoki #gra/bc
 - [ ] Agent Karola: animacje otwierania pozostałych bram (przejścia do kolejnych krain: Bagno, Dżungla, Pustynia i dalsze wrota) w tym samym duchu co Brama Leśna — kinowa kamera, klucz z bossa, dymki, dźwięki; każda brama może mieć własny akcent krainy. Można zaprojektować w Claude Design i przenieść do Robloxa — polecenie Pawła 29.11 · agent Karola · #wysoki #gra/bc
 - [ ] Agent Karola: zbudować klucze, kłódki i łańcuchy bram Lasu, Bagna i Dżungli według arkuszy Pawła `assets/refs/klucze/` (opis w `CZYTAJ.md`: klucz w czterech widokach, kłódka, ogniwo) i użyć ich w animacjach bram — polecenie Pawła 29.11 · agent Karola · #wysoki #gra/bc

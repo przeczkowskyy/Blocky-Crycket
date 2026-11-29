@@ -1,7 +1,7 @@
 --[[
 	DaneBazaru — WYGENEROWANE przez swiat/miasteczko_bazar_gra/dane.py z miejsca.json i swiat/miasteczko_bazar/
 	znaczniki.json (+ uklad.json bazaru). Nie edytuj ręcznie: zmień źródła i uruchom dane.py.
-	Skrót danych: cea466c006f5
+	Skrót danych: 95159b53d03e
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -66,10 +66,10 @@ return {
 	bazar = {
 		pole_x = { 899, 1062 },
 		pole_z = { -743, -657 },
-		czesci_x = { 882, 1066 },
+		czesci_x = { 874, 1066 },
 		czesci_z = { -810, -590 },
 	},
-	kolejnosc = { "karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia", "training_center", "zagroda_petow", "tablica", "dzialka", "lochy", "portal_krain", "brama_lesna" },
+	kolejnosc = { "karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia", "training_center", "zagroda_petow", "dzialka", "lochy", "portal_krain", "brama_lesna" },
 	miejsca = {
 		karczma = {
 			id = "karczma",
@@ -80,6 +80,7 @@ return {
 			dymek = "Innkeeper: quests are coming soon.",
 			zasieg = 10,
 			hud = "Quests",
+			okno = "tablica",
 			znacznik = "sklepy/karczma",
 			znacznik_id = "karczma",
 			punkt = { 957.065, 5.1, -738.071 },
@@ -171,21 +172,6 @@ return {
 			model = "Workspace/MiasteczkoBazar/ZagrodaPetow/Opiekunka",
 			czesc_mapy = "Workspace/MiasteczkoBazar/ZagrodaPetow/_Interakcja/Podpowiedź E zagroda_petow",
 		},
-		tablica = {
-			id = "tablica",
-			akcja = "okno",
-			obiekt = "Notice Board",
-			akcja_tekst = "Ranking",
-			postac = "Tablica",
-			dymek = "The full player ranking is coming soon.",
-			zasieg = 10,
-			znacznik = "tablica/tablica",
-			znacznik_id = "tablica",
-			punkt = { 979.539, 4.3, -725.01 },
-			stoisko = { 980.096, 0.5, -721.049 },
-			dymek_nad = { 979.539, 7.7, -725.01 },
-			czesc_mapy = "Workspace/MiasteczkoBazar/Tablica/_Interakcja/Podpowiedź E tablica",
-		},
 		dzialka = {
 			id = "dzialka",
 			akcja = "okno",
@@ -263,6 +249,27 @@ return {
 	lochy = {
 		blokada = "Workspace/MiasteczkoBazar/BramaLochow/Blokada",
 		atrybut_gracza = "BazarLochyOtwarte",
+	},
+	portal = {
+		ramie = "Wir ramię",
+		odlamek = "Odłamek",
+		krysztal_odlamka = "Kryształ odłamka",
+		zasieg = 160,
+		obroty = 1.1,
+		obroty_wciagania = 6,
+		kolysanie = 0.45,
+		iskry_na_s = 40,
+		kolor_iskier = "9FFFF4",
+		kolor_iskier_2 = "B85CFF",
+		kolor_mgly = "2FF0E0",
+		kolor_blysku = "DFFFFB",
+		czas_wciagania = 1.1,
+		promien_spirali = 3,
+		poszerzenie_kamery = 32,
+		srodek = { 994, 13.3, -736.2 },
+		kier = { 0, 0, 1 },
+		promien = 8.8,
+		grupa = "MiasteczkoBazar/PortalKrain",
 	},
 	las = {
 		kontener = "LasPasGra",
@@ -435,34 +442,6 @@ return {
 			wynik = {
 				akcja = "okno",
 				id = "zagroda_petow",
-			},
-			stan_po = {
-				ostatnieE = 10,
-				ostatniePrzejscie = -1000000000,
-				wTrakcie = false,
-				lochy = false,
-			},
-		},
-		{
-			f = "decyzja",
-			opis = "E: tablica",
-			id = "tablica",
-			stan = {
-				ostatnieE = -1000000000,
-				ostatniePrzejscie = -1000000000,
-				wTrakcie = false,
-				lochy = false,
-			},
-			teraz = 10,
-			swiat = {
-				odleglosc = 5,
-				chmury = true,
-				las = true,
-				poziom = 1,
-			},
-			wynik = {
-				akcja = "okno",
-				id = "tablica",
 			},
 			stan_po = {
 				ostatnieE = 10,
@@ -1643,5 +1622,5 @@ return {
 			wynik = false,
 		},
 	},
-	skrot = "cea466c006f5",
+	skrot = "95159b53d03e",
 }

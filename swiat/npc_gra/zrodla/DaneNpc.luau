@@ -1,7 +1,7 @@
 --[[
 	DaneNpc — WYGENEROWANE przez swiat/npc_gra/dane.py z ustawienia.json, modułów postaci (swiat/postacie)
 	i pakietu bazaru (miejsca.json, znaczniki.json, czesci.json). NIE EDYTUJ RĘCZNIE: zmień źródło i uruchom
-	python -B swiat/npc_gra/dane.py. Kąty wzroku w radianach. Skrót danych: 6321541ebad3. Status: propozycja (D-109).
+	python -B swiat/npc_gra/dane.py. Kąty wzroku w radianach. Skrót danych: a1d97b9c9eb6. Status: propozycja (D-109).
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -238,8 +238,22 @@ return {
 			bryl = 79,
 			dlugosci = { spoczynek = 2, powitanie = 1.6, gest = 2 },
 		},
+		rzucajacy = {
+			id = "rzucajacy",
+			imie = "Tomek",
+			rola = "Tomato Thrower",
+			powitanie = "Shield up! Tomatoes incoming!",
+			klipy = { spoczynek = "spoczynek", powitanie = "powitanie", gest = "gest", akcja = "akcja" },
+			gest_razy = 1,
+			skala = 1,
+			rig = "Rig_rzucajacy",
+			wysokosc = 5.55,
+			czubek = 5.55,
+			bryl = 63,
+			dlugosci = { spoczynek = 2, powitanie = 1.6, gest = 1.8, akcja = 0.6 },
+		},
 	},
-	kolejnosc = { "karczmarz", "mistrz_gier", "mag", "zbrojmistrz", "trener", "opiekunka", "kowal", "trener_sila", "golem", "trener_kondycja", "trener_zrecznosc", "trener_inteligencja", "trener_szczescie" },
+	kolejnosc = { "karczmarz", "mistrz_gier", "mag", "zbrojmistrz", "trener", "opiekunka", "kowal", "trener_sila", "golem", "trener_kondycja", "trener_zrecznosc", "trener_inteligencja", "trener_szczescie", "rzucajacy" },
 	stanowiska = {
 		{
 			klucz = "karczma",
@@ -308,5 +322,5 @@ return {
 			szczescie = "trener_szczescie",
 		},
 	},
-	skrot = "6321541ebad3",
+	skrot = "a1d97b9c9eb6",
 }

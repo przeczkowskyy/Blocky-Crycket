@@ -35,13 +35,19 @@ D.obrot = 180 -- stopni: obrót stanowiska (gracz patrzy na rekwizyt)
 -- rząd przy tylnej ścianie, korytarz 20,3 st; Pancerz na zachodnim końcu przedniego rzędu twarzą w głąb sali (obrot 3):
 -- NPC 11 st przed graczem stoi w sali, nie na placyku; zejście Pancerza w przód, w korytarz. Zręczność na jego
 -- dawnym miejscu przy wejściu.
+-- agent Karola, 29.11 (sesja główna Karola i Pawła: „wywalamy ściany”, „żeby te maszyny sobie stały na placu”, „dużo
+-- większy, żeby było więcej przestrzeni pomiędzy tymi treningami”): sali już nie ma — stanowiska stoją na OTWARTYM PLACU
+-- TRENINGOWYM 46 × 42 st obok budynku trenera (swiat/miasteczko_bazar/budynki/training_center.py → znaczniki.json,
+-- blok „trening_afk”). Dwa rzędy po trzy, środki co 15 st (było 9), każdy gracz trenuje twarzą ku placykowi (obrot −177
+-- = południe, kamera za plecami patrzy na miasto, nie na ścianę). Pancerz w tylnym rzędzie: NPC 11 st przed graczem stoi
+-- w pasie między rzędami. Zejście za plecy, przy ławce i bieżni (leżą wzdłuż kierunku patrzenia) w bok.
 D.miejsca = {
-	Sila = { pozycja = Vector3.new(907.506, 0.5, -749.260), obrot = 3, zejscie = Vector3.new(0, 0, 3.4) },
-	Inteligencja = { pozycja = Vector3.new(898.518, 0.5, -748.789), obrot = 3, zejscie = Vector3.new(0, 0, 3.4) },
-	Szczescie = { pozycja = Vector3.new(889.531, 0.5, -748.318), obrot = 93, zejscie = Vector3.new(-3.4, 0, 0) },
-	Pancerz = { pozycja = Vector3.new(890.823, 0.5, -723.652), obrot = 3, zejscie = Vector3.new(0, 0, -3.4) },
-	Kondycja = { pozycja = Vector3.new(899.811, 0.5, -724.123), obrot = 93, zejscie = Vector3.new(3.4, 0, 0) },
-	Zrecznosc = { pozycja = Vector3.new(908.799, 0.5, -724.594), obrot = 93, zejscie = Vector3.new(3.4, 0, 0) },
+	Sila = { pozycja = Vector3.new(914.821, 0.5, -743.435), obrot = -177, zejscie = Vector3.new(0, 0, 3.4) },
+	Inteligencja = { pozycja = Vector3.new(899.841, 0.5, -742.650), obrot = -177, zejscie = Vector3.new(0, 0, 3.4) },
+	Pancerz = { pozycja = Vector3.new(884.862, 0.5, -741.865), obrot = -177, zejscie = Vector3.new(0, 0, 3.4) },
+	Zrecznosc = { pozycja = Vector3.new(915.841, 0.5, -723.962), obrot = -177, zejscie = Vector3.new(3.4, 0, 0) },
+	Kondycja = { pozycja = Vector3.new(900.862, 0.5, -723.176), obrot = -177, zejscie = Vector3.new(3.4, 0, 0) },
+	Szczescie = { pozycja = Vector3.new(885.883, 0.5, -722.391), obrot = -177, zejscie = Vector3.new(0, 0, 3.4) },
 }
 -- agent Karola, 27.11: podpowiedź E stanowiska wisi tyle studów nad środkiem maty (na wysokości bioder), nie w macie —
 -- zasięg 4,5 (Paweł 26.11) liczy się wtedy prawie w poziomie: E sięga z krawędzi maty od strony korytarza, a sąsiednia

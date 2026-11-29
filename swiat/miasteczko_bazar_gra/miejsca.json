@@ -20,7 +20,9 @@
   },
   "miejsca": [
     {"id": "karczma", "znacznik": "sklepy/karczma", "akcja": "okno", "hud": "Quests", "gui": null, "npc": "karczmarz",
-     "obiekt": "Innkeeper", "akcja_tekst": "Quests", "postac": "Karczmarz", "dymek": "Innkeeper: quests are coming soon."},
+     "obiekt": "Innkeeper", "akcja_tekst": "Quests", "postac": "Karczmarz", "dymek": "Innkeeper: quests are coming soon.",
+     "okno": "tablica",
+     "okno_opis": "29.11.2026 (sesja główna Karola i Pawła, pytanie 105: „questboard będzie u karczmarza… gracz sobie podejdzie i się otworzy questboard”): E przy karczmarzu woła zdarzenie okien z id „tablica” — to samo, na które od 25.11 otwiera się okno questów Pawła (src/client/OknoQuestowClient.client.luau)"},
     {"id": "mistrz_gier", "znacznik": "sklepy/mistrz_gier", "akcja": "okno", "hud": null, "gui": null, "npc": "mistrz_gier",
      "obiekt": "Game Master", "akcja_tekst": "Play", "postac": "Mistrz gier", "dymek": "Game Master: the dice game starts soon."},
     {"id": "sklep_magiczny", "znacznik": "sklepy/sklep_magiczny", "akcja": "okno", "hud": "Shop", "gui": null, "npc": "mag",
@@ -31,8 +33,6 @@
      "obiekt": "Trainer", "akcja_tekst": "Train", "postac": "Trener", "dymek": "Trainer: training is closed right now."},
     {"id": "zagroda_petow", "znacznik": "zagroda/punkt_e", "akcja": "okno", "hud": "Pets", "gui": null, "npc": "opiekunka",
      "obiekt": "Keeper", "akcja_tekst": "Pet Pen", "postac": "Opiekunka", "dymek": "Keeper: the pet pen is still closed."},
-    {"id": "tablica", "znacznik": "tablica/tablica", "akcja": "okno", "hud": null, "gui": null,
-     "obiekt": "Notice Board", "akcja_tekst": "Ranking", "postac": "Tablica", "dymek": "The full player ranking is coming soon."},
     {"id": "dzialka", "znacznik": "dzialka", "akcja": "okno", "hud": null, "gui": null,
      "obiekt": "Fortress Gate", "akcja_tekst": "To your plot", "postac": "Brama Twierdzy", "dymek": "Your plot lies beyond this gate — coming soon."},
     {"id": "lochy", "znacznik": "lochy/punkt_e", "akcja": "lochy", "hud": null, "gui": null,
@@ -45,13 +45,19 @@
      "obiekt": "Forest Gate", "akcja_tekst": "To the Forest", "postac": "Brama Leśna", "dymek": "Forest Gate"}
   ],
   "npc_opis": "pole „npc” miejsca = id postaci niezależnej z pakietu swiat/npc_gra, która stoi w tym miejscu zamiast figury z klocków (D-109). Pole czyta tylko swiat/npc_gra/dane.py — do DaneBazaru.luau nie trafia, więc skrypty bazaru i ich skrót się nie zmieniają. Figura z mapy zostaje w Studio; klient pakietu NpcGra chowa ją u gracza, gdy stoi NPC, a bez NpcGra (albo przy wyłączniku NpcWGrze = false) figura jest widoczna jak dawniej.",
+  "portal": {"ramie": "Wir ramię", "odlamek": "Odłamek", "krysztal_odlamka": "Kryształ odłamka", "zasieg": 160,
+             "obroty": 1.1, "obroty_wciagania": 6.0, "kolysanie": 0.45, "iskry_na_s": 40, "kolor_iskier": "9FFFF4",
+             "kolor_iskier_2": "B85CFF", "kolor_mgly": "2FF0E0", "kolor_blysku": "DFFFFB", "czas_wciagania": 1.1,
+             "promien_spirali": 3.0, "poszerzenie_kamery": 32,
+             "opis": "29.11.2026 (sesja główna: portal „dużo większy”, cząsteczki, „gracza tak wciąga, pożera”): efekty klienta (zrodla/EfektyPortalu.luau) — nazwy części mapy do obracania i kołysania (kopie u gracza), zasięg w st, obroty wiru w rad/s (zwykle i przy wciąganiu), kołysanie odłamków w st, iskry na sekundę, kolory, czas wciągnięcia w s, promień spirali w st, poszerzenie kąta kamery w stopniach; środek wiru i kierunek ze znacznika portal_krain_wir"},
   "pominiete": {
     "studnia_pomnik": "punkt orientacyjny, nie sprzedawca ani przejście — bez E (zadanie wymienia 11 miejsc)",
     "zagroda_miejsce_1..6": "miejsca na odstawione pety — dla okna zagrody (Paweł), bez E",
     "tablica_ranking": "powierzchnia na napis — dostaje SurfaceGui z rankingiem, nie E",
     "portal_krain_wir": "środek wiru — portal działa przez E (wybór 5 w PROJEKT.md), nie przez dotyk",
     "lochy_klodka": "kłódka (Blokada) — klient chowa ją lokalnie po odblokowaniu lochów",
-    "polaczenie_las": "brzeg bazaru i początek Lasu — Brama Leśna działa przez E"
+    "polaczenie_las": "brzeg bazaru i początek Lasu — Brama Leśna działa przez E",
+    "tablica": "29.11.2026 (sesja główna, pytanie 105): tablica na placu bez E — ozdoba z rankingiem serwera na powierzchni; okno questów otwiera E przy karczmarzu (miejsce karczma, pole „okno”)"
   },
   "dymek": {
     "nad_glowa": 1.6,

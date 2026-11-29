@@ -4,7 +4,8 @@
 Deska na dwóch krzywych słupach z daszkiem w kolorze gildii (paleta: dach_gildia — tablica przejmie rolę siedziby
 gildii), złota korona na szczycie i trzy plakietki podium (złota, srebrna, brązowa) z medalami i kreskami zamiast
 imion. Napisów w świecie nie ma (zasada miasteczka) — ranking pokaże SurfaceGui na powierzchni zapisanej w znaczniku
-„tablica_ranking” (środek, normalna, rozmiar). E przy tablicy jest opcjonalny (pełny ranking w oknie 2D).
+„tablica_ranking” (środek, normalna, rozmiar). Od 29.11.2026 bez E: tablica questów jest u karczmarza (pytanie 105),
+a tablica na placu pokazuje tylko ranking serwera.
 """
 import os
 import sys
@@ -54,5 +55,5 @@ def buduj(s, rnd):
     wspolne.znacznik(s, "tablica", "tablica_ranking", (0, 5.6, 0.85), normalna=(0, 0, 1), rozmiar=[6.4, 4.8],
                      opis="powierzchnia na SurfaceGui z rankingiem serwera (najwyższy poziom, największe zdolności); "
                           "po premierze panel gildii (D-067)")
-    wspolne.punkt_e(s, NAZWA, "tablica", (0, 5.0), (0, 4.0, 1.0), typ="tablica", nazwa="Tablica ogłoszeń (ranking)",
-                    okno="Pełny ranking / panel gildii (opcjonalnie)", kier=(0, 0, 1))
+    # 29.11.2026 (sesja główna Karola i Pawła, pytanie 105): „questboard będzie u karczmarza” — tablica na placu
+    # zostaje ozdobą z rankingiem serwera na powierzchni (bez E); questy otwiera E przy karczmarzu

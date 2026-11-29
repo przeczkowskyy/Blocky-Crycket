@@ -22,7 +22,7 @@ from swiat.miasteczko_bazar.wspolne import Y_PODLOGI  # noqa: E402
 NAZWA = "SklepMagiczny"
 OBRYS = (18, 20)
 WYSOKOSC = 42
-BUDZET = 360
+BUDZET = 420  # 29.11.2026: drugie piętro i wyższy dach (budynki „strasznie nisko”)
 SCIANA, DACH, SWIATLO = "tynk_lawenda", "dach_sklep", "neon_magia"
 SPRZEDAWCA = (-0.5, -6.6)
 ZB = -10.0 + 1.2

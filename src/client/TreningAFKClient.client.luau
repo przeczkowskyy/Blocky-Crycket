@@ -182,25 +182,43 @@ local function pokazLimit(ponad: boolean)
 	podp.TextColor3 = if ponad then Color3.fromRGB(255, 120, 100) else KOLOR_PODPOWIEDZI
 end
 
--- skill check: złota moneta z pięścią + „2X”, wokół kurczący się pierścień
+-- skill check: złoty krążek z dużym napisem „X2”, wokół kurczący się pierścień. Agent Karola, 29.11 (sesja główna
+-- Karola i Pawła: napis „x2” zamiast ikony piąstki): bez grafiki monety z pięścią (D.obrazy.skillCheck zostaje w danych,
+-- nieużywana) — natywny krążek z gradientem, grubym obrysem i napisem, czytelny także na telefonie
 local check = Instance.new("ImageButton")
 check.Name = "SkillCheck"
 check.AnchorPoint = Vector2.new(0.5, 0.5)
 check.Size = UDim2.fromScale(0.11, 0.11)
-check.BackgroundTransparency = 1
-check.Image = D.obrazy.skillCheck
-check.ScaleType = Enum.ScaleType.Fit
+check.BackgroundTransparency = 0
+check.BackgroundColor3 = Color3.fromRGB(255, 200, 60)
+check.AutoButtonColor = true
+check.Image = ""
 check.Visible = false
 check.ZIndex = 20
 check.Parent = gui
+rog(check, 0.5)
+local checkObrys = obrys(check, 4)
+checkObrys.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+local checkGrad = Instance.new("UIGradient")
+checkGrad.Rotation = 90
+checkGrad.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 236, 140)),
+	ColorSequenceKeypoint.new(0.55, Color3.fromRGB(255, 196, 52)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(226, 136, 24)),
+})
+checkGrad.Parent = check
 local ca = Instance.new("UIAspectRatioConstraint")
 ca.Parent = check
 local mc = Instance.new("UISizeConstraint")
 mc.MinSize = Vector2.new(72, 72) -- duży cel także na telefonie
 mc.Parent = check
-local dwaX = napis(check, "Napis2x", UDim2.fromScale(0.2, 0.58), UDim2.fromScale(0.6, 0.26), Color3.new(1, 1, 1))
-dwaX.Text = "2X"
+local dwaX = napis(check, "Napis2x", UDim2.fromScale(0.12, 0.2), UDim2.fromScale(0.76, 0.6), Color3.new(1, 1, 1))
+dwaX.Text = "X" .. tostring(D.mnoznikSkillCheck)
 dwaX.ZIndex = 22
+local dwaXObrys = dwaX:FindFirstChildOfClass("UIStroke")
+if dwaXObrys then
+	dwaXObrys.Thickness = 3
+end
 local pierscien = Instance.new("Frame")
 pierscien.Name = "Pierscien"
 pierscien.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -814,6 +832,43 @@ local POZY: { [string]: (f: number, t: number, r: Rig, M: Miary) -> { [string]: 
 
 ------------------------------------------------------------ rekwizyty w ruchu
 local pomidorLot: BasePart? = nil
+-- agent Karola, 29.11: NPC rzucający (pakiet NpcGra, klucz kotwicy „afk_pancerz”) — rzut na początku powtórzenia
+local KLUCZ_RZUCAJACEGO = "afk_pancerz"
+local ostatnieFRzutu = 1
+local npcDlon: Vector3? = nil -- skąd leci pomidor, gdy stoi NPC (prawa dłoń przy wyrzucie)
+local function poleceniaNpc(): BindableFunction?
+	local k = workspace:FindFirstChild("NpcGra")
+	local s = k and k:FindFirstChild("Sygnaly")
+	local p = s and s:FindFirstChild("Polecenie")
+	return if p and p:IsA("BindableFunction") then p else nil
+end
+local function rzutNpc(f: number): boolean
+	local p = poleceniaNpc()
+	if not p then
+		npcDlon = nil
+		return false
+	end
+	local ok, stan = pcall(function()
+		return p:Invoke("stan", KLUCZ_RZUCAJACEGO)
+	end)
+	local stoi = ok and type(stan) == "table" and stan.zbudowany == true
+	if stoi and f < ostatnieFRzutu - 0.5 then
+		pcall(function()
+			p:Invoke("graj", KLUCZ_RZUCAJACEGO, "akcja")
+		end)
+	end
+	ostatnieFRzutu = f
+	npcDlon = nil
+	if stoi then
+		local lok = workspace:FindFirstChild("NpcLokalni")
+		local m = lok and lok:FindFirstChild("Npc_" .. KLUCZ_RZUCAJACEGO)
+		local dlon = m and m:FindFirstChild("RightHand", true)
+		if dlon and dlon:IsA("BasePart") then
+			npcDlon = dlon.Position
+		end
+	end
+	return stoi
+end
 
 -- agent Karola, 27.11: kości Szczęścia — widoczność u gracza, obrót kładący ściankę wyniku do góry, cel na blacie
 local function widocznosc(m: Instance, ltm: number)
@@ -957,6 +1012,10 @@ local function ruszRekwizyty(f: number, t: number, r: Rig)
 			end
 		end
 	elseif id == "Pancerz" then
+		-- agent Karola, 29.11: rzucający to NPC z pakietu swiat/npc_gra (kotwica „afk_pancerz” na stanowisku) — na początku
+		-- każdego powtórzenia dostaje klip „akcja” (jeden rzut, 0,6 s: wyrzut ok. 0,3 s = f ≈ 0,25–0,35), a pomidor
+		-- w ręce figury z klocków zostaje schowany (NPC ma swój w dłoni). Bez NPC — figura z klocków jak dotąd.
+		local npc = rzutNpc(f)
 		local tarcza, ramie = grupa("Tarcza"), grupa("Rzucajacy_Ramie")
 		zapamietajGrupe(tarcza)
 		zapamietajGrupe(ramie)
@@ -973,7 +1032,7 @@ local function ruszRekwizyty(f: number, t: number, r: Rig)
 			ramie:PivotTo(bazowe[ramie] * CFrame.Angles(math.rad(kat), 0, 0))
 			local wReku = ramie:FindFirstChild("Pomidor w ręce") :: BasePart?
 			if wReku then
-				wReku.LocalTransparencyModifier = if f > 0.32 and f < 0.9 then 1 else 0
+				wReku.LocalTransparencyModifier = if npc or (f > 0.32 and f < 0.9) then 1 else 0
 			end
 			-- pomidor w locie 0,32 → 0,55, potem plama
 			if f > 0.32 and f < 0.55 and srodekTarczy and wReku then
@@ -990,7 +1049,7 @@ local function ruszRekwizyty(f: number, t: number, r: Rig)
 					pomidorLot = p
 				end
 				local k = (f - 0.32) / 0.23
-				local start = bazowe[ramie].Position + Vector3.new(0, 1.2, 0)
+				local start = npcDlon or (bazowe[ramie].Position + Vector3.new(0, 1.2, 0))
 				local poz = start:Lerp(srodekTarczy, k) + Vector3.new(0, 3 * math.sin(math.pi * k), 0)
 				;(pomidorLot :: BasePart).CFrame = CFrame.new(poz)
 			elseif pomidorLot and f >= 0.55 then
@@ -1151,8 +1210,37 @@ check.Activated:Connect(function()
 	end
 end)
 
+------------------------------------------------------------ podpowiedzi E stanowisk w czasie treningu
+-- agent Karola, 29.11 (sesja główna Karola i Pawła, pytanie 118: „Train Intelligence / Train Strength” nie ma się
+-- wyświetlać w trakcie treningu): na czas treningu wszystkie podpowiedzi stanowisk są u tego gracza wyłączone (lokalnie,
+-- inni gracze widzą je jak dotąd); po końcu wracają. Nowe podpowiedzi (przebudowa kontenera) dostają ten sam stan.
+local podpowiedziUkryte = false
+local function ustawPodpowiedzi(widoczne: boolean)
+	podpowiedziUkryte = not widoczne
+	local k = workspace:FindFirstChild("TreningAFK")
+	if not k then
+		return
+	end
+	for _, d in ipairs(k:GetDescendants()) do
+		if d:IsA("ProximityPrompt") then
+			d.Enabled = widoczne
+		end
+	end
+end
+task.spawn(function()
+	local k = workspace:WaitForChild("TreningAFK", 60)
+	if k then
+		k.DescendantAdded:Connect(function(d)
+			if podpowiedziUkryte and d:IsA("ProximityPrompt") then
+				d.Enabled = false
+			end
+		end)
+	end
+end)
+
 ------------------------------------------------------------ zdarzenia z serwera
 local function koniec()
+	ustawPodpowiedzi(true) -- agent Karola, 29.11
 	oddajBron(rig) -- agent Karola, sesja 25.11
 	miary = nil
 	ostatniePozy = nil -- agent Karola, 27.11
@@ -1198,6 +1286,7 @@ Z.OnClientEvent:Connect(function(akcja, a, b, c, d, e, f)
 		ikona.Image = s and s.ikona or ""
 		przyrostL.Text = s and tekstPrzyrostu(s, c or 1) or ""
 		gui.Enabled = true
+		ustawPodpowiedzi(false) -- agent Karola, 29.11: bez „Train …” nad matami w trakcie treningu
 		ruchStoi = -10 -- chwila na puszczenie klawiszy po wejściu
 	elseif akcja == "postep" then
 		postep, tempo = a, b or 1

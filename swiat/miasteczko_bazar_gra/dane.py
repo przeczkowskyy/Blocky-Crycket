@@ -132,7 +132,7 @@ def wszystko():
             "dymek": m["dymek"],
             "zasieg": m.get("zasieg", pp["zasieg"]),
         }
-        for klucz in ("hud", "gui", "dymek_otwarte", "cel", "tabliczka"):
+        for klucz in ("hud", "gui", "dymek_otwarte", "cel", "tabliczka", "okno"):
             if m.get(klucz) is not None:
                 w[klucz] = m[klucz]
         if w.get("hud") is not None and w["hud"] not in K["przyciski_hud"]                 and w["hud"] not in K.get("sygnaly_hud_bez_przycisku", {}):
@@ -172,6 +172,14 @@ def wszystko():
         D["lochy"]["wymagany_poziom"] = kl["wymagany_poziom"]
     if znajdz(zn, "lochy/blokada")["grupa"] != kl["blokada"]:
         raise BladDanych("lochy.blokada %r ≠ znaczniki lochy/blokada %r" % (kl["blokada"], znajdz(zn, "lochy/blokada")["grupa"]))
+    # 29.11.2026 (sesja główna: portal „dużo większy”, cząsteczki, „gracza tak wciąga, pożera”): środek wiru dla
+    # efektów klienta (obrót ramion, cząsteczki, wciągnięcie przed przejściem przez chmury)
+    wir = next((z for z in zn["wszystkie"] if z["id"] == "portal_krain_wir"), None)
+    if wir is None:
+        raise BladDanych("brak znacznika portal_krain_wir (środek wiru portalu)")
+    D["portal"] = {k: v for k, v in K["portal"].items() if k != "opis"}
+    D["portal"].update({"srodek": _r(wir["swiat"]), "kier": _r(wir["kier"], 6), "promien": wir.get("promien", 6.0),
+                        "grupa": zn["kontener"]["nazwa"].split("/")[-1] + "/PortalKrain"})
     D["las"] = {k: v for k, v in K["las"].items() if k != "opis"}
     D["chmury"] = {k: v for k, v in K["chmury"].items() if k != "opis"}
     return K, zn, D

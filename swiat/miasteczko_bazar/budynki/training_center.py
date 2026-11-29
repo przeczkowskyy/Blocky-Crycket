@@ -1,35 +1,25 @@
 # -*- coding: utf-8 -*-
-"""Training Center — jeden budynek, jedno wejście, trener z oknem stanowisk AFK (D-063, D-141; w mieście wg D-085).
+"""Training Center — budynek z trenerem (E → okno sześciu stanowisk AFK) i OTWARTY PLAC TRENINGOWY obok (29.11.2026).
 
-Miętowa bryła z różowym dachem (kod „koło” z palety — koła fortuny na bazarze nie ma, więc kolor jest wolny, a czerwień
-zostaje dla karczmy). W środku trener (E → okno sześciu stanowisk AFK w sali obok; do 26.11.2026 na tylnej ścianie
-wisiała tablica wyboru mini-gry z sześcioma medalionami — usunięta na polecenie Karola). Do tego słomiany manekin, mata
-i worek. Szyld: wielka
-hantla przed piętrem i tarcza strzelnicza.
+Miętowa bryła z różowym dachem (kod „koło” z palety). W środku trener (E → okno stanowisk AFK, src/client/
+TreningAFKClient.client.luau), słomiany manekin, mata i worek. Szyld: wielka hantla przed piętrem i tarcza strzelnicza.
 
-Sala treningowa (25.11.2026, sesja główna Karola i Pawła): budynek rozszerzony „w lewo” (patrząc z uliczki, −x modułu)
-o salę na sześć stanowisk treningu AFK Pawła (src/server/TreningAFK.server.luau buduje je w Workspace/TreningAFK;
-miejsca: STANOWISKA niżej → znaczniki.json „trening_afk” → src/shared/TreningAFKDane.luau). Lewy bok budynku ma
-przejście do sali pod podciągiem, a dach sali to szkło na krokwiach (przezroczystość 0,55 — kamera gracza Roblox,
-Poppercam, przechodzi przez części przezroczyste ≥ 0,25, więc nie wjeżdża w sufit i widać przez niego stanowiska).
-
-Duża sala (27.11.2026, polecenie Pawła z rysunkiem: „ta hala ze sprzętami powinna zajmować mniej więcej taki obszar,
-żeby było tam dużo przestrzeni” — sala i dom na zachód od niej, do zachodniego brzegu miasta; Karol: „zastosuj się”):
-sala sięga od lewej ściany budynku (x −11) do x −51 modułu (40 × 22 st, było 24,2 × 20); w jej miejscu stały dom
-zachodni dom_zachod_pn, mur w rogu placyku i drzewo z kulis (uklad.json, generuj.py; opis w README pakietu).
-Układ (patrząc z placyku, wschód po prawej):
-  • przedsionek przy budynku (x −22,5 … −11): wejście z placyku 11,5 st w przednim boku sali i przejście z budynku —
-    z przedsionka widać przez otwarty bok budynku trenera (E → okno ćwiczeń), a w lewo ciągnie się korytarz;
-  • korytarz (przejście) wzdłuż sali do zachodniej ściany: 9,3 st między krawędziami mat, lampy nad osią, na końcu
-    okno i wielka hantla na ścianie;
-  • dwa rzędy po trzy (D-158) wzdłuż długich ścian, maty co 9 st (zasięg E 4,5 nie sięga sąsiada): tylny rząd Siła,
-    Inteligencja (twarzą do tylnej ściany) i Szczęście (bokiem, stolik ku zachodniej ścianie); przedni rząd Pancerz
-    (twarzą do okna w przednim boku — NPC z pomidorami 11 st przed graczem stoi na placyku), Kondycja i Zręczność
-    (bokiem: ławka i bieżnia wzdłuż ściany). Każde stanowisko ma krawędź od strony korytarza wolną: żaden rekwizyt
-    z kolizją nie wystaje za matę w stronę przejścia, więc gracz staje przy macie na równej podłodze (wcześniej
-    bieżnia i ławka sięgały 0,8–1,2 st za matę i wypychały postać w górę). Krawędzie mat w rzędzie leżą na jednej linii.
-  • zejście ze stanowiska w korytarz (ZEJSCIA → D.miejsca[id].zejscie), nie na sąsiednią matę.
-Wymiary rekwizytów: src/server/TreningAFK.server.luau (REKWIZYTY; zmierzone w kodzie 27.11.2026 — tabela w README).
+Plac treningowy (sesja główna Karola i Pawła 29.11.2026, 18:50–19:03): Karol — „zwiększmy sobie plac po prostu
+i faktycznie nie róbmy tej ściany, bo gracz patrzy praktycznie w ścianę jak trenuje… wywalamy ściany”; Paweł — „żeby
+ona była na otwartej przestrzeni, nie w budynku, żeby te maszyny sobie stały na placu”, „dużo większy, żeby było więcej
+przestrzeni pomiędzy tymi treningami”. Dawna sala (40 × 33 st, ściany, szklany dach, 27–28.11.2026) zastąpiona placem
+pod gołym niebem 46 × 42 st (+46% powierzchni) po lewej stronie budynku (patrząc z placyku, −x modułu):
+  • ubity piasek z kamiennym krawężnikiem, pod każdym stanowiskiem gumowa strefa 10 × 10 st z białą linią;
+  • dwa rzędy po trzy stanowiska, środki co 15 st (było 9), wszyscy gracze trenują TWARZĄ KU PLACYKOWI (południe) —
+    kamera za plecami patrzy na miasto i fontannę, nie na ścianę; między rzędami pas ok. 13 st, w nim rzucający
+    pomidorami (NPC Pancerza, 11 st przed graczem tylnego rzędu);
+  • od placyku wejście 25 st szerokości pod bramą z wielką hantlą; tył i zachód zamyka niski płot (kolizja)
+    i niewidzialne ściany (generuj.niewidzialne → sciany_placu()), więc kamera nie ma o co się zaczepić;
+  • przy płocie: stojak z obciążnikami, worki na ramie, ławki dla widzów, beczki z wodą, stos opon, chorągwie,
+    girlandy nad placem, latarnie w narożnikach;
+  • zejście ze stanowiska: za plecami albo w bok (ławka i bieżnia leżą wzdłuż kierunku patrzenia) — zawsze na piasek.
+Miejsca stanowisk: STANOWISKA → znaczniki.json „trening_afk” → src/shared/TreningAFKDane.luau (D.miejsca).
+Wymiary rekwizytów: src/server/TreningAFK.server.luau (REKWIZYTY; zmierzone w kodzie 27.11.2026).
 """
 import math
 import os
@@ -47,39 +37,30 @@ from swiat.miasteczko_bazar.wspolne import Y_PODLOGI  # noqa: E402
 NAZWA = "TrainingCenter"
 OBRYS = (22, 20)
 WYSOKOSC = 30
-BUDZET = 460   # 28.11.2026: sala +50% i elewacja low poly (mur pruski, lukarny, okna od środka) — więcej części z założenia
+BUDZET = 700   # 29.11.2026: otwarty plac treningowy (płot, brama, strefy, rekwizyty) i drugie piętro budynku
 SCIANA, DACH = "tynk_mieta", "dach_kolo"
 ZB = -10.0 + 1.2
 TRENER = (7.4, -5.6)
 STATYSTYKI = ("sila", "kondycja", "inteligencja", "zrecznosc", "szczescie", "pancerz")
-# sala treningowa po lewej (układ modułu): x od zachodniej ściany sali do lewego boku budynku, z od tyłu do frontu sali.
-# 27.11.2026: x −35,2 → −51,0 (dom zachodni i róg placyku), front z 6,8 → 8,8 (szerszy korytarz; front budynku z = 10).
-# Tył bez zmian (−13,2: 0,9 st dalej okap domu z kulis, za salą niewidzialna ściana pola gry).
-SALA_X = (-51.0, -11.0)
-SALA_Z = (-24.2, 8.8)
-# 28.11.2026 (D-168, lista Pawła p. 1: „miejsce treningu większe o ok. 50%, żeby NPC rzucający pomidorami mieścił się
-# razem z graczem”): sala głębsza o 11 st w tył (22 → 33 st, 40 × 33 = +50%); tylny rząd z nią (−8,7 → −19,7), korytarz
-# 20,3 st. Pancerz przeszedł na zachodni koniec przedniego rzędu, twarzą w głąb sali: NPC 11 st przed graczem stoi
-# w środku sali (z −6), z dala od drogi z przedsionka; Zręczność przeszła na jego dawne miejsce (−27).
-H_SALI = (17.4, 14.4)           # wysokość ściany tylnej i belki frontu (dach szklany opada ku frontowi)
-T_SALI = 1.2
-WEJSCIE_SALI = (-22.5, -11.0)   # przedsionek: otwór w przednim boku sali od placyku (x), pod belką
-OKNO_PANCERZA = (-30.0, -24.0, 3.0, 10.8)    # okno w przednim boku (do 27.11 przed Pancerzem, od 28.11 przed Zręcznością)
-# rzędy: środek mat (z) i korytarz między krawędziami mat (mata z rantem 4,4 × 4,4)
-RZAD_TYL, RZAD_PRZOD = -19.7, 5.0
+# plac treningowy (układ modułu: x od zachodniego płotu do linii lewej ściany budynku, z od tylnego płotu do frontu
+# placu ku placykowi). Tył jak tył dawnej sali (−24,2: dalej kulisy), zachód 6,5 st dalej niż sala (−57,5), front
+# 8,7 st dalej (17,5 — ku placykowi; przed fontanną zostaje ok. 9 st wolnego bruku).
+PLAC_X = (-57.5, -11.6)
+PLAC_Z = (-24.2, 17.5)
+WEJSCIE_PLACU = (-36.5, -11.6)     # front placu bez płotu (x): wejście z placyku pod bramą z hantlą
+STREFA = 10.0                       # gumowa strefa pod stanowiskiem (bok)
+RZAD_TYL, RZAD_PRZOD = -13.5, 6.0
 MATA_POL = 2.2
-PRZEJSCIE = (RZAD_TYL + MATA_POL, RZAD_PRZOD - MATA_POL)      # −6,5 … 2,8 → 9,3 st
-# stanowiska treningu AFK: (id z TreningAFKDane, x, z, obrót względem budynku w stopniach, zejście). Obrót: 0 = twarzą do
-# tylnej ściany, 90 = do zachodniej ściany (bokiem do korytarza), 180 = do frontu sali. Zejście = gdzie staje gracz po
-# zakończeniu, w układzie stanowiska (x, z; gracz patrzy w −Z, +X po jego prawej) — zawsze w korytarz.
-STANOWISKA = (("Sila", -27.0, RZAD_TYL, 0, (0.0, 3.4)), ("Inteligencja", -36.0, RZAD_TYL, 0, (0.0, 3.4)),
-              ("Szczescie", -45.0, RZAD_TYL, 90, (-3.4, 0.0)),
-              ("Zrecznosc", -27.0, RZAD_PRZOD, 90, (3.4, 0.0)), ("Kondycja", -36.0, RZAD_PRZOD, 90, (3.4, 0.0)),
-              ("Pancerz", -45.0, RZAD_PRZOD, 0, (0.0, -3.4)))
+# stanowiska treningu AFK: (id z TreningAFKDane, x, z, obrót względem budynku w stopniach, zejście). Obrót 180 = gracz
+# twarzą ku placykowi (+z modułu). Zejście = gdzie staje gracz po zakończeniu, w układzie stanowiska (x, z; gracz patrzy
+# w −Z, +X po jego prawej): za plecami (0; 3,4), a przy ławce i bieżni (leżą wzdłuż Z) w bok (3,4; 0).
+STANOWISKA = (("Sila", -20.0, RZAD_TYL, 180, (0.0, 3.4)), ("Inteligencja", -35.0, RZAD_TYL, 180, (0.0, 3.4)),
+              ("Pancerz", -50.0, RZAD_TYL, 180, (0.0, 3.4)),
+              ("Zrecznosc", -20.0, RZAD_PRZOD, 180, (3.4, 0.0)), ("Kondycja", -35.0, RZAD_PRZOD, 180, (3.4, 0.0)),
+              ("Szczescie", -50.0, RZAD_PRZOD, 180, (0.0, 3.4)))
 # obwiednie rekwizytów z kolizją w układzie stanowiska (x0, x1, z0, z1) bez maty — przepisane z REKWIZYTY w
-# src/server/TreningAFK.server.luau (27.11.2026); test pilnuje, żeby nic nie wystawało za matę w stronę korytarza
-# i nie wchodziło w ściany ani w sąsiednie stanowiska. Pancerz: NPC (bez kolizji) stoi 11 st przed graczem — od 28.11.2026
-# w sali, w korytarzu (wcześniej na placyku za oknem).
+# src/server/TreningAFK.server.luau (27.11.2026). Pancerz: NPC (bez kolizji) stoi 11 st przed graczem — w pasie między
+# rzędami.
 REKWIZYTY = {
     "Sila": (2.6, 4.2, -2.8, 1.6),
     "Kondycja": (-2.075, 2.075, -3.05, 3.05),
@@ -88,22 +69,36 @@ REKWIZYTY = {
     "Pancerz": (-3.55, -3.25, -0.15, 0.15),
     "Szczescie": (-1.9, 1.9, -3.9, -1.3),
 }
-LAMPY_SALI = ((PRZEJSCIE[0] + PRZEJSCIE[1]) / 2.0, (-17.0, -27.0, -36.0, -45.0))   # z osi korytarza i x lamp
-OKNA_FRONTU = ((-47.5, 5, None),)                       # przedni bok (strona poza polem gry): x, przechył, okiennica
-OKNA_ZACHOD = ((PRZEJSCIE[0] + PRZEJSCIE[1]) / 2.0, -6, DACH)       # zachodnia ściana: okno na osi korytarza
-OBRYSY_DODATKOWE = (((SALA_X[0] + SALA_X[1]) / 2.0, (SALA_Z[0] + SALA_Z[1]) / 2.0, SALA_X[1] - SALA_X[0],
-                     SALA_Z[1] - SALA_Z[0]),                  # dla bruku: sala to też obrys budynku
-                    (SALA_X[1] + 0.6, (SALA_Z[0] - OBRYS[1] / 2.0) / 2.0, 1.2, -OBRYS[1] / 2.0 - SALA_Z[0]))  # prawy bok za budynkiem
+NPC_PANCERZA = 11.0                 # st przed graczem (skrypt Pawła)
+# dla zielska i listy obrysów: plac to też obrys budynku
+OBRYSY_DODATKOWE = (((PLAC_X[0] + PLAC_X[1]) / 2.0, (PLAC_Z[0] + PLAC_Z[1]) / 2.0, PLAC_X[1] - PLAC_X[0],
+                     PLAC_Z[1] - PLAC_Z[0]),)
+# zgodność z dawnymi nazwami (próby i narzędzia sprzed 29.11.2026 czytają SALA_* i WEJSCIE_SALI)
+SALA_X, SALA_Z, WEJSCIE_SALI = PLAC_X, PLAC_Z, WEJSCIE_PLACU
+
+
+def sciany_placu():
+    """Niewidzialne ściany placu w układzie modułu: (x, z, dł. wzdłuż x, dł. wzdłuż z) — tył, zachód, front od
+    zachodniego płotu do wejścia i wschód za budynkiem (od tylnego płotu do tylnej ściany budynku). Stawia je
+    generuj.niewidzialne w układzie budynku (obrót jak budynek)."""
+    x0, x1 = PLAC_X
+    z0, z1 = PLAC_Z
+    e = 1.2                                     # ściany 1,2 st za płotem (płot ma kolizję, ściana pilnuje skoku)
+    zb = -OBRYS[1] / 2.0
+    return (((x0 + x1) / 2.0, z0 - e, x1 - x0 + 2 * e + 2.0, 2.0),
+            (x0 - e, (z0 + z1) / 2.0, 2.0, z1 - z0 + 2 * e + 2.0),
+            ((x0 - e + WEJSCIE_PLACU[0]) / 2.0, z1 + e, WEJSCIE_PLACU[0] - (x0 - e) + 1.0, 2.0),
+            (x1 + 0.4, (z0 - e + zb) / 2.0, 1.2, zb - (z0 - e) + 0.6))
 
 
 def buduj(s, rnd):
     info = wspolne.skorupa(s, rnd, 22, 20, SCIANA, DACH, H0=14.0, otwor=14.0, otwor_x=1.0, H_otw=12.6, hp=5.5,
                            nawis=(2.2, 0.4, 1.0, 0.8), rz_p=-5.0, ry_p=4.0, dach_h=8.0, rz_d=9.0, okap=2.6, podzial=0.6,
                            markiza=(DACH, "biel"), okna_pietra=("prostokat",), duet="rycerz", na_pietrze=_szyld,
-                           okna_boczne=(0, 1), otwarty_bok=(-1, ZB, SALA_Z[1]))  # przejście od tylnej ściany budynku
-    _sala(s)
+                           okna_boczne=(0, 1), otwarty_bok=(-1, ZB, -ZB))  # przejście z placu treningowego do trenera
+    _plac(s)
     # 26.11.2026 (Karol: „ma tu nie być żadnych tabliczek”, „usuń placeholdery”): tablica wyboru mini-gry z sześcioma
-    # medalionami (_tablica_wyboru, _medalion) usunięta — E przy trenerze otwiera okno stanowisk AFK
+    # medalionami usunięta — E przy trenerze otwiera okno stanowisk AFK
     postacie.postac(s, "trener", NAZWA + "/Trener", (TRENER[0], Y_PODLOGI, TRENER[1]), ry=-28)
     wspolne.punkt_e(s, NAZWA, "training_center", (2.6, -1.6), (TRENER[0] - 0.3, Y_PODLOGI + 4.6, TRENER[1] + 0.5),
                     typ="training_center", sklep="training_center", nazwa="Training Center — trener (okno stanowisk AFK)",
@@ -163,146 +158,177 @@ def _sprzet(s):
         s.walec("Worek pas", (6.8, 9.6, 5.0), 1.22, 0.4, DACH, os="y")
 
 
-def _sala(s):
-    """Duża sala treningowa (27.11.2026) po lewej stronie budynku: posadzka, tylna i zachodnia ściana z cokołem,
-    przedni bok z wejściem do przedsionka, oknem Pancerza i oknem nad Zręcznością, dach ze szkła na krokwiach, różowy
-    okap i kalenica, lampy nad korytarzem, hantla-szyld nad wejściem i wielka hantla na końcu korytarza. Za tylną ścianą
-    budynku prawy bok sali to ściana w linii lewej ściany budynku. Stanowiska stawia skrypt Pawła; tu tylko ich miejsca
-    (STANOWISKA → wspolne.DODATKI["trening_afk"])."""
-    x0, x1 = SALA_X
-    z0, z1 = SALA_Z
-    hT, hF = H_SALI
-    T = T_SALI
-    zb = -OBRYS[1] / 2.0                       # tylna ściana budynku (lico zewnętrzne)
-    xr = x1 + T if z0 < zb - 0.05 else x1      # prawy skraj sali za budynkiem
-    sx, sz = (x0 + x1) / 2.0, (z0 + z1) / 2.0
-    dl = z1 - z0
-    wa, wb = WEJSCIE_SALI
-    oa, ob, oy0, oy1 = OKNO_PANCERZA
+# kolory stanowisk (TreningAFKDane.stanowiska[].kolor) — obwódka strefy w kolorze maty Pawła
+KOLORY_STANOWISK = {"Sila": "EC6056", "Kondycja": "78D278", "Pancerz": "96A0B9", "Zrecznosc": "FFC05A",
+                    "Inteligencja": "6EAAFF", "Szczescie": "BE78F0"}
+# pas między rzędami (z modułu) — od przedniej krawędzi stref tylnego rzędu do tylnej krawędzi stref przedniego rzędu
+PRZEJSCIE = (RZAD_TYL + STREFA / 2.0, RZAD_PRZOD - STREFA / 2.0)
+PLOT_SLUPEK, PLOT_ZERDZ, PLOT_CZAPKA = "4A3328", "8A5A3A", "F2ECE0"
 
-    def h_dachu(z):                            # spód szkła dachu nad punktem z (dach opada od tyłu ku frontowi)
-        return hF + (hT - hF) * (z1 - z) / dl
 
-    # posadzka na równi z posadzką budynku (ta kończy się na x −10,9)
-    s.blok("Posadzka", (sx - 0.05, (Y_PODLOGI - 0.15) / 2.0, sz), (x1 - x0 + 0.1, Y_PODLOGI + 0.15, z1 - z0 - 0.2),
-           "drewno_jasne", "WoodPlanks")
-    s.blok("Próg", ((wa + wb) / 2.0 + 0.05, 0.125, z1 - 0.3), (wb - wa - 1.4, 0.35, 0.6), "kamien_cokol", "Cobblestone")
-    # cokół, ściana tylna, ściana zachodnia (prosta do wysokości frontu + klin pod spadek dachu)
-    s.blok("Cokół", ((x0 - 0.25 + xr + (0.25 if xr > x1 else 0.0)) / 2.0, 0.6, z0 + T / 2.0),
-           (xr - x0 + 0.25 + (0.25 if xr > x1 else 0.0), 1.4, T + 0.5), "kamien_cokol", "Cobblestone")
-    s.blok("Cokół", (x0 + T / 2.0, 0.6, sz), (T + 0.5, 1.4, z1 - z0 + 0.5), "kamien_cokol", "Cobblestone")
-    s.blok("Ściana tył", ((x0 + T + xr) / 2.0, hT / 2.0, z0 + T / 2.0), (xr - x0 - T, hT, T), SCIANA)
-    s.blok("Ściana bok", (x0 + T / 2.0, hF / 2.0, sz), (T, hF, z1 - z0), SCIANA)
-    s.klin("Ściana szczyt", (x0 + T / 2.0, hF + (hT - hF) / 2.0, sz), (T, hT - hF, z1 - z0), SCIANA, rot=(0, 180, 0))
-    # przedni bok: pełna ściana od zachodniej ściany do okna Pancerza, okno (parapet + nadproże), filar do wejścia,
-    # wejście do przedsionka pod belką (bez słupów)
-    zf = z1 - T / 2.0
-    for a, b in ((x0 + T, oa), (ob, wa)):
-        s.blok("Ściana front", ((a + b) / 2.0, hF / 2.0, zf), (b - a, hF, T), SCIANA)
-        s.blok("Cokół", ((a + b) / 2.0, 0.6, zf), (b - a, 1.4, T + 0.5), "kamien_cokol", "Cobblestone")
-    s.blok("Parapet", ((oa + ob) / 2.0, oy0 / 2.0, zf), (ob - oa, oy0, T), SCIANA)
-    s.blok("Cokół", ((oa + ob) / 2.0, 0.6, zf), (ob - oa, 1.4, T + 0.5), "kamien_cokol", "Cobblestone")
-    s.blok("Nadproże okna", ((oa + ob) / 2.0, (oy1 + hF) / 2.0, zf), (ob - oa, hF - oy1, T), SCIANA)
-    s.blok("Nadproże", ((wa + x1) / 2.0, hF - 0.6, z1 - 0.5), (x1 - wa, 1.2, 1.0), SCIANA)
-    if xr > x1:
-        # prawy bok za budynkiem: od tylnej ściany sali do tylnej ściany budynku, w linii jego lewej ściany
-        a, b = z0 + T, zb
-        h = h_dachu(a)
-        s.blok("Cokół", (x1 + T / 2.0, 0.6, (z0 + T + 0.25 + zb - 0.25) / 2.0), (T + 0.5, 1.4, zb - z0 - T - 0.5),
-               "kamien_cokol", "Cobblestone")
-        s.blok("Ściana bok", (x1 + T / 2.0, h / 2.0, (a + b) / 2.0), (T, h, b - a), SCIANA)
-    # nad przejściem z budynku: ściana pod piętrem budynku (zakrywa szczelinę między podciągiem a piętrem) — tylko
-    # w obrysie budynku (od jego tylnej ściany do 1,8 st przed frontem sali)
-    with s.cechy(kolizja=False):
-        s.blok("Kolanko", (x1 - 0.55, (14.0 + hT) / 2.0 + 0.3, (zb - 0.2 + z1 - 1.8) / 2.0),
-               (1.1, hT - 14.0 + 0.6, z1 - 1.8 - zb + 0.2), SCIANA)
-    with s.cechy(kolizja=False):
-        s.blok("Rama otworu", ((wa + x1) / 2.0, hF - 1.35, z1 - 0.45), (x1 - wa, 0.35, 1.15), "tusz")
-        s.blok("Rama okna", ((oa + ob) / 2.0, oy0 + 0.15, z1 + 0.05), (ob - oa + 0.6, 0.3, 0.3), "tusz")
-        s.blok("Rama okna", ((oa + ob) / 2.0, oy1 - 0.15, z1 + 0.05), (ob - oa + 0.6, 0.3, 0.3), "tusz")
-        for x in (oa - 0.15, ob + 0.15):
-            s.blok("Rama okna", (x, (oy0 + oy1) / 2.0, z1 + 0.05), (0.3, oy1 - oy0, 0.3), "tusz")
-        for x, z in ((x0 + 0.5, z0 + 0.5), (x0 + 0.5, z1 - 0.5), (wa - 0.5, z1 - 0.5)):
-            s.blok("Narożnik", (x, (1.3 + hF) / 2.0, z), (1.3, hF - 1.0, 1.3), "tusz")
-        s.blok("Narożnik", (x1 - 0.55, (1.3 + hF) / 2.0, z1 - 0.55), (1.1, hF - 1.0, 1.1), "tusz")
-        if xr > x1:
-            s.blok("Narożnik", (xr - 0.5, (1.3 + hF) / 2.0, z0 + 0.5), (1.3, hF - 1.0, 1.3), "tusz")
-        with s.cechy(cien=False):
-            s.blok("Pas cienia", (x0 - 0.1, hF - 0.6, sz), (0.2, 0.9, z1 - z0 - 2.0), cien(s, SCIANA))
-            s.blok("Pas cienia", ((x0 + wa) / 2.0, hF - 0.6, z1 + 0.1), (wa - x0 - 2.0, 0.9, 0.2), cien(s, SCIANA))
-    # okna: przedni bok nad Zręcznością (od strony poza polem gry) i zachodnia ściana na osi korytarza; od środka poświata.
-    # Nad tylnym rzędem tylko poświata od środka (tylna ściana patrzy na kulisy — okno z zewnątrz byłoby niewidoczne)
-    for x, k, okiennica in OKNA_FRONTU:
-        styl.okno(s, (x, 7.5, z1), 3.0, 3.6, skrzynka=True)
-    zw, kw, okw = OKNA_ZACHOD
-    with s.uklad(pos=(x0, 0, zw), obrot=(0, -90, 0)):
-        styl.okno(s, (0, 7.5, 0), 3.0, 3.6, skrzynka=True, okiennice=styl.OKIENNICE)
-    # 28.11.2026: nad tylnym rzędem okna od środka z ramą i krzyżem (dotąd same świecące płytki na ścianie)
-    for id_, x, z, _, _ in STANOWISKA:
-        if z < 0:
-            styl.okno(s, (x, 9.6, z0 + T), 2.6, 3.0)
-    # 28.11.2026: dywan wzdłuż korytarza (bez kolizji) i półki nad tylnym rzędem (wysoko, bez kolizji)
-    styl.dywan(s, ((x0 + x1) / 2.0 - 2.0, Y_PODLOGI, LAMPY_SALI[0]), x1 - x0 - 10.0, 6.0, kolor=DACH)
-    for x in (-31.5, -40.5):
-        styl.polka_scienna(s, (x, 11.2, z0 + T), 4.0, k=int(-x))
-    styl.beczki(s, (x0 + T + 1.4, Y_PODLOGI, z0 + T + 1.4))
+def _plot(s, a, b, krok=3.6):
+    """Płot placu od punktu a do b (x, z modułu): słupki co ok. krok z białą czapką, dwie żerdzie. Kolizja (gracz nie
+    wychodzi poza plac; skok pilnuje niewidzialna ściana za płotem)."""
+    dx, dz = b[0] - a[0], b[1] - a[1]
+    L = math.hypot(dx, dz)
+    ry = math.degrees(math.atan2(dx, dz))
+    n = max(1, int(round(L / krok)))
+    with s.uklad(pos=((a[0] + b[0]) / 2.0, 0, (a[1] + b[1]) / 2.0), obrot=(0, ry, 0)):
+        for i in range(n + 1):
+            zz = -L / 2.0 + i * L / n
+            s.blok("Płot słupek", (0, 1.7, zz), (0.7, 3.4, 0.7), PLOT_SLUPEK)
+            with s.cechy(kolizja=False):
+                s.blok("Czapka słupka", (0, 3.5, zz), (0.9, 0.25, 0.9), PLOT_CZAPKA)
+        for y in (1.3, 2.6):
+            s.blok("Płot żerdź", (0, y, 0), (0.3, 0.45, L), PLOT_ZERDZ, "WoodPlanks")
+
+
+def _strefa(s, id_, x, z):
+    """Gumowa strefa stanowiska 10 × 10 st (wierzch = posadzka, maty Pawła leżą na niej) z obwódką w kolorze stanowiska
+    i trójkątami w narożnikach. Płasko, bez kolizji i cienia."""
+    k = KOLORY_STANOWISK.get(id_, "F2ECE0")
+    p = STREFA / 2.0
     with s.cechy(kolizja=False, cien=False):
-        pass
-    # etap 2 (28.11.2026): okna od środka z ramą i krzyżem zamiast świecących płytek
-    for x, _, _ in OKNA_FRONTU:
-        with s.uklad(pos=(x, 0, z1 - T), obrot=(0, 180, 0)):
-            styl.okno(s, (0, 7.5, 0), 3.0, 3.6)
-    with s.uklad(pos=(x0 + T, 0, zw), obrot=(0, 90, 0)):
-        styl.okno(s, (0, 7.5, 0), 3.0, 3.6)
+        s.blok("Mata strefy", (x, Y_PODLOGI - 0.05, z), (STREFA, 0.1, STREFA), "4B505E", "Fabric")
+        for sx, sz, w, d in ((0, -1, STREFA, 0.4), (0, 1, STREFA, 0.4), (-1, 0, 0.4, STREFA - 0.8), (1, 0, 0.4, STREFA - 0.8)):
+            s.blok("Linia strefy", (x + sx * (p - 0.2), Y_PODLOGI - 0.02, z + sz * (p - 0.2)), (w, 0.08, d), k)
+        for sx in (-1, 1):
+            for sz in (-1, 1):
+                s.blok("Linia strefy róg", (x + sx * (p - 1.0), Y_PODLOGI - 0.01, z + sz * (p - 1.0)), (1.2, 0.08, 1.2), k,
+                       rot=(0, 45, 0))
 
-    # koniec korytarza: wielka hantla na zachodniej ścianie nad oknem (widać ją z przedsionka)
-    with s.uklad(pos=(x0 + T + 1.7, 12.0, zw), obrot=(0, 90, -8), skala=0.7), s.cechy(kolizja=False):
-        _hantla(s)
-    # dach: szkło na krokwiach, spadek od tylnej ściany ku frontowi; prawy skraj w piętrze budynku (x1 + 0,3), a za
-    # budynkiem nad prawą ścianą sali (xr + 0,3)
-    kat = math.degrees(math.atan2(hT - hF, dl))
-    L = math.hypot(dl, hT - hF)
-    xp = xr + 0.3
-    with s.uklad(pos=(sx, (hT + hF) / 2.0 + 0.1, sz), obrot=(kat, 0, 0)):
-        s.blok("Szyba dachu", ((x0 + xp) / 2.0 - sx, 0, 0.3), (xp - x0, 0.2, L + 1.0), "D8F2EC", "SmoothPlastic", alfa=0.55)
+
+def _stojak_obciaznikow(s, pos, ry=0.0):
+    """Stojak z obciążnikami (talerze w kolorach stanowisk) — rekwizyt przy płocie, kolizja ma rama."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0)):
+        s.blok("Stojak", (0, 1.6, 0), (5.2, 0.4, 1.4), "6B4630", "Wood")
+        for x in (-2.4, 2.4):
+            s.blok("Słupek stojaka", (x, 1.6, 0), (0.4, 3.2, 1.4), "3E2A22")
         with s.cechy(kolizja=False):
-            x = x0 + 0.3
-            while x < x1 - 3.0:
-                s.blok("Belka krokiew", (x - sx, 0.3, 0.3), (0.5, 0.4, L + 1.0), "tusz")
-                x += 6.0
-            s.blok("Belka krokiew", (x1 - 0.3 - sx, 0.3, 0.3), (0.5, 0.4, L + 1.0), "tusz")
-            s.blok("Belka płatew", ((x0 + xp) / 2.0 - sx, 0.3, 0.3), (xp - x0, 0.35, 0.45), "tusz")
-            # okap i kalenica od lica zachodniej ściany do xr + 0,6
-            s.blok("Okap", ((x0 + xp + 0.3) / 2.0 - sx, 0.05, L / 2.0 + 0.95), (xp + 0.3 - x0, 0.8, 0.7), DACH)
-            s.blok("Dach kalenica", ((x0 + xp + 0.3) / 2.0 - sx, 0.25, -L / 2.0 - 0.1), (xp + 0.3 - x0, 0.7, 1.4), DACH)
-    # lampy nad osią korytarza (punkt zawieszenia tuż nad spodem szkła)
-    zl, xs_l = LAMPY_SALI
-    for x in xs_l:
-        wspolne.lampa(s, (x, h_dachu(zl) + 0.2, zl), lancuch=1.2)
-    # szyld nad wejściem do przedsionka: hantla jak na piętrze budynku (mniejsza)
-    with s.uklad(pos=((wa + x1) / 2.0, hF + 1.9, z1 + 0.2), obrot=(0, 0, 6), skala=0.55), s.cechy(kolizja=False):
-        _hantla(s)
+            for i, (x, r, k) in enumerate(((-1.7, 1.3, "EC6056"), (-0.6, 1.1, "6EAAFF"), (0.5, 0.95, "FFC05A"), (1.5, 0.8, "78D278"))):
+                s.walec("Hantla krążek", (x, 1.8 + r, 0), r, 0.5, k, os="x")
+                s.walec("Hantla rant", (x, 1.8 + r, 0), r * 0.35, 0.6, "3A3A44", os="x")
+            for i, x in enumerate((-1.8, -0.6, 0.6, 1.8)):
+                with s.uklad(pos=(x, 0.6, 0.0), obrot=(0, 90, 0)):
+                    s.walec("Hantelka drążek", (0, 0, 0), 0.15, 1.2, "8E8A96", os="x")
+                    for ex in (-0.5, 0.5):
+                        s.walec("Hantelka krążek", (ex, 0, 0), 0.38, 0.3, "3A3A44", os="x")
+
+
+def _rama_workow(s, pos, ry=0.0):
+    """Drewniana rama z dwoma wiszącymi workami treningowymi (kolizja: słupy ramy)."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0)):
+        for x in (-3.0, 3.0):
+            s.blok("Słup ramy", (x, 4.0, 0), (0.7, 8.0, 0.7), "3E2A22")
+        with s.cechy(kolizja=False):
+            s.blok("Belka ramy", (0, 8.2, 0), (7.2, 0.7, 0.8), "3E2A22")
+            for x, k in ((-1.5, "EC6056"), (1.5, "FFC05A")):
+                s.blok("Worek lina", (x, 7.0, 0), (0.2, 1.8, 0.2), "2E2022")
+                s.walec("Worek", (x, 4.4, 0), 0.95, 3.6, "D9C9A3", os="y")
+                s.walec("Worek pas", (x, 5.6, 0), 1.0, 0.35, k, os="y")
+                s.walec("Worek pas", (x, 3.2, 0), 1.0, 0.35, k, os="y")
+
+
+def _opony(s, pos):
+    """Stos opon (trening siłowy) — bez kolizji poza dolną oponą."""
+    x, y, z = pos
+    s.walec("Opona", (x, y + 0.45, z), 1.6, 0.9, "2E2E34", os="y")
+    with s.cechy(kolizja=False):
+        s.walec("Opona", (x + 0.3, y + 1.35, z - 0.2), 1.5, 0.9, "34343C", os="y", rot=(4, 0, 6))
+        s.walec("Opona środek", (x, y + 0.92, z), 0.8, 0.06, "1A1A1E", os="y")
+        s.walec("Opona", (x + 2.9, y + 0.45, z + 1.2), 1.4, 0.9, "2E2E34", os="y", rot=(0, 0, 3))
+
+
+def _brama(s, xa, xb, z):
+    """Brama wejścia z placyku: dwa słupy z kolizją, belka bez kolizji (kamera przechodzi), wielka hantla na środku
+    i chorągiewki w kolorach stanowisk."""
+    h = 12.5
+    for x in (xa, xb):
+        s.blok("Słup bramy", (x, h / 2.0, z), (1.4, h, 1.4), "3E2A22")
+        s.blok("Cokół kamienny bramy", (x, 0.9, z), (2.2, 1.8, 2.2), "B4AEBE")
+        with s.cechy(kolizja=False):
+            s.blok("Czapka słupka", (x, h + 0.25, z), (1.8, 0.5, 1.8), PLOT_CZAPKA)
+            s.kula("Kula słupka", (x, h + 1.1, z), 1.3, "zloto")
+    with s.cechy(kolizja=False):
+        s.blok("Belka bramy", ((xa + xb) / 2.0, h - 0.9, z), (xb - xa + 1.0, 1.2, 1.0), "8A5A3A")
+        s.blok("Belka bramy", ((xa + xb) / 2.0, h - 2.2, z), (xb - xa - 0.6, 0.5, 0.6), "3E2A22")
+        n = 9
+        for i in range(n):
+            x = xa + (i + 0.5) * (xb - xa) / n
+            k = tuple(KOLORY_STANOWISK.values())[i % 6]
+            s.klin("Chorągiewka", (x, h - 3.0, z), (0.25, 1.8, 1.5), k, "Fabric", rot=(180, 90, 0))
+        with s.uklad(pos=((xa + xb) / 2.0, h + 1.9, z), obrot=(0, 0, 0), skala=0.9):
+            _hantla(s)
+
+
+def _plac(s):
+    """Otwarty plac treningowy (29.11.2026) po lewej stronie budynku: ubity piasek, strefy stanowisk, płot z tyłu,
+    od zachodu i na zachodniej części frontu, brama z hantlą nad wejściem z placyku, rekwizyty przy płocie, girlandy.
+    Stanowiska stawia skrypt Pawła; tu tylko ich miejsca (STANOWISKA → wspolne.DODATKI["trening_afk"])."""
+    x0, x1 = PLAC_X
+    z0, z1 = PLAC_Z
+    sx, sz = (x0 + x1) / 2.0, (z0 + z1) / 2.0
+    wa, wb = WEJSCIE_PLACU
+    yp = Y_PODLOGI
+    # nawierzchnia: ubity piasek (nazwa „Wybieg” → tekstura piasku), wierzch tuż pod strefami stanowisk
+    s.blok("Wybieg", (sx, (yp - 0.03) / 2.0, sz), (x1 - x0, yp - 0.03, z1 - z0), "D8C49A")
+    # kamienny krawężnik pod płotem (tył, zachód, zachodnia część frontu) — niski, bez kolizji
+    with s.cechy(kolizja=False):
+        for (a, b) in (((x0, z0), (x1, z0)), ((x0, z0), (x0, z1)), ((x0, z1), (wa, z1))):
+            dl = math.hypot(b[0] - a[0], b[1] - a[1]) + 0.9
+            ry = 0 if a[1] == b[1] else 90
+            s.blok("Cokół kamienny krawężnik", ((a[0] + b[0]) / 2.0, 0.25, (a[1] + b[1]) / 2.0), (dl, 0.5, 0.9), "B4AEBE",
+                   rot=(0, ry, 0))
+    # płot: tył, wschód za budynkiem (do tylnej ściany budynku), zachód, front od zachodu do wejścia
+    zb = -OBRYS[1] / 2.0
+    _plot(s, (x0, z0), (x1, z0))
+    _plot(s, (x1, z0), (x1, zb), krok=3.4)
+    _plot(s, (x0, z0), (x0, z1))
+    _plot(s, (x0, z1), (wa, z1))
+    _brama(s, wa + 0.7, x1 - 0.7, z1)
+    # strefy stanowisk
+    for id_, x, z, _, _ in STANOWISKA:
+        _strefa(s, id_, x, z)
+    # rekwizyty przy płocie (poza strefami i pasem między rzędami)
+    _stojak_obciaznikow(s, ((STANOWISKA[0][1] + STANOWISKA[1][1]) / 2.0, yp, z0 + 1.6))
+    _rama_workow(s, ((STANOWISKA[1][1] + STANOWISKA[2][1]) / 2.0, yp, z0 + 1.8))
+    zestaw.lawka(s, (x0 + 1.6, yp, (PRZEJSCIE[0] + PRZEJSCIE[1]) / 2.0), ry=90)    # zachodni koniec pasa, ku placowi
+    zestaw.lawka(s, (-44.0, yp, z1 - 2.2), ry=180)                              # przy froncie, twarzą do stanowisk
+    styl.beczki(s, (x1 - 2.4, yp, z0 + 2.4))
+    _opony(s, (x0 + 2.6, yp, z1 - 3.4))
+    for (x, z, k, w, r) in ((x0 + 0.6, z0 + 0.6, "dach_kolo", 13.0, 45), (x1 - 0.8, z0 + 0.6, "dach_twierdza", 12.0, 135),
+                            (x0 + 0.6, z1 - 0.6, "dach_twierdza", 12.5, -45)):
+        zestaw.choragiew(s, (x, 0, z), kolor=k, wys=w, ry=r)
+    styl.latarnia(s, (x0 + 1.2, 0, z0 + 4.0), ry=90)
+    styl.latarnia(s, (STANOWISKA[1][1], 0, z0 + 1.0), ry=180)
+    # girlandy chorągiewek nad placem (na krzyż, od masztów chorągwi; wysoko, bez kolizji)
+    wspolne.girlanda(s, (x0 + 0.9, 11.8, z0 + 0.9), (x1 - 1.6, 10.8, z1 - 2.6),
+                     ("EC6056", "FFC05A", "6EAAFF"), ugiecie=2.2, n=13)
+    wspolne.girlanda(s, (x0 + 0.9, 11.4, z1 - 0.9), (x1 - 1.1, 11.0, z0 + 0.9),
+                     ("78D278", "BE78F0", "96A0B9"), ugiecie=2.2, n=13)
     # miejsca stanowisk (świat Studio): środek maty na posadzce, obrót stanowiska w stopniach (jak D.obrot u Pawła),
-    # kierunek patrzenia gracza, kierunek ku korytarzowi (od środka maty) i zejście w układzie stanowiska
+    # kierunek patrzenia gracza, kierunek ku zejściu (od środka maty) i zejście w układzie stanowiska
     kx, _, kz = wspolne.kierunek(s, (0, 0, 1))
     ry_bud = math.degrees(math.atan2(kx, kz))
     lista = []
     for id_, x, z, o, zj in STANOWISKA:
         a = math.radians(o)
-        # układ stanowiska obrócony o o wokół Y: lokalne (lx, lz) → budynek (lx cos + lz sin, −lx sin + lz cos)
         n = math.hypot(*zj)
         px, pz = zj[0] / n, zj[1] / n
         kor = (px * math.cos(a) + pz * math.sin(a), -px * math.sin(a) + pz * math.cos(a))
-        lista.append({"id": id_, "pozycja": wspolne.swiat(s, (x, Y_PODLOGI, z)), "obrot": round(ry_bud + o, 2),
+        lista.append({"id": id_, "pozycja": wspolne.swiat(s, (x, Y_PODLOGI, z)), "obrot": round((ry_bud + o + 180) % 360 - 180, 2),
                       "przod": wspolne.kierunek(s, (round(-math.sin(a), 6), 0, round(-math.cos(a), 6))),
                       "korytarz": wspolne.kierunek(s, (round(kor[0], 6), 0, round(kor[1], 6))),
                       "zejscie": [zj[0], zj[1]], "rzad": "tylny" if z < 0 else "przedni"})
     wspolne.DODATKI["trening_afk"] = {
-        "opis": "miejsca sześciu stanowisk treningu AFK w dużej sali Training Center (27.11.2026; środek maty na posadzce, "
-                "świat Studio; obrot = stopnie obrotu stanowiska w Roblox, gracz patrzy w −Z stanowiska = „przod”; "
-                "„korytarz” = kierunek od środka maty ku przejściu między rzędami; „zejscie” = gdzie staje gracz po "
-                "treningu, w układzie stanowiska x, z). Wpisane do src/shared/TreningAFKDane.luau (D.miejsca).",
-        "przejscie": {"szer": round(PRZEJSCIE[1] - PRZEJSCIE[0], 2), "os_z_modulu": round(LAMPY_SALI[0], 3),
-                      "przedsionek": wspolne.swiat(s, ((WEJSCIE_SALI[0] + WEJSCIE_SALI[1]) / 2.0, Y_PODLOGI, z1)),
-                      "koniec": wspolne.swiat(s, (x0 + T + 2.0, Y_PODLOGI, LAMPY_SALI[0]))},
+        "opis": "miejsca sześciu stanowisk treningu AFK na otwartym placu treningowym przy Training Center (29.11.2026; "
+                "środek maty na posadzce, świat Studio; obrot = stopnie obrotu stanowiska w Roblox, gracz patrzy w −Z "
+                "stanowiska = „przod” — ku placykowi; „korytarz” = kierunek od środka maty ku miejscu zejścia; „zejscie” = "
+                "gdzie staje gracz po treningu, w układzie stanowiska x, z). Wpisane do src/shared/TreningAFKDane.luau (D.miejsca).",
+        "przejscie": {"szer": round(PRZEJSCIE[1] - PRZEJSCIE[0], 2), "os_z_modulu": round((PRZEJSCIE[0] + PRZEJSCIE[1]) / 2.0, 3),
+                      "przedsionek": wspolne.swiat(s, ((wa + wb) / 2.0, Y_PODLOGI, z1)),
+                      "koniec": wspolne.swiat(s, (x0 + 3.0, Y_PODLOGI, (PRZEJSCIE[0] + PRZEJSCIE[1]) / 2.0)),
+                      "opis": "przedsionek = środek wejścia z placyku (pod bramą), koniec = zachodni koniec pasa między rzędami"},
+        "plac": {"x_modulu": list(PLAC_X), "z_modulu": list(PLAC_Z), "wejscie_x_modulu": list(WEJSCIE_PLACU),
+                 "naroza": [wspolne.swiat(s, (x, 0.0, z)) for x, z in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))]},
         "stanowiska": lista}

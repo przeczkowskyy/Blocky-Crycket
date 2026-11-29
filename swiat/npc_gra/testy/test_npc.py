@@ -56,8 +56,9 @@ def czytaj(*czesci):
 # ============================================================================================== 1. dane
 class TestDane(unittest.TestCase):
     def test_obsada(self):
-        self.assertEqual(len(D["kolejnosc"]), 13)
-        self.assertEqual(len(R), 12)                     # kowal ma rig w swoim pakiecie
+        # 29.11.2026: + rzucający pomidorami przy stanowisku Pancerza na placu treningowym (kotwica z TreningAFK)
+        self.assertEqual(len(D["kolejnosc"]), 14)
+        self.assertEqual(len(R), 13)                     # kowal ma rig w swoim pakiecie
         for nid in D["kolejnosc"]:
             n = D["npc"][nid]
             self.assertTrue(n["imie"] and n["rola"], nid)
@@ -67,10 +68,11 @@ class TestDane(unittest.TestCase):
         self.assertNotIn("golem", D["trenerzy"]["gry"].values())
         self.assertIn("golem", R)
         self.assertEqual(D["npc"]["golem"]["skala"], U["trenerzy"]["skala_golema"])
-        self.assertEqual(sorted(n for n in D["kolejnosc"] if "akcja" in D["npc"][n]["klipy"]), ["trener_kondycja", "trener_sila"])
-        for nid in ("trener_sila", "trener_kondycja"):
+        self.assertEqual(sorted(n for n in D["kolejnosc"] if "akcja" in D["npc"][n]["klipy"]),
+                         ["rzucajacy", "trener_kondycja", "trener_sila"])
+        for nid in ("trener_sila", "trener_kondycja", "rzucajacy"):
             self.assertAlmostEqual(D["npc"][nid]["dlugosci"]["akcja"], U["trenerzy"]["akcja_s"], places=3)
-        self.assertEqual(len(set(D["npc"][n]["imie"] for n in D["kolejnosc"])), 13, "imiona się powtarzają")
+        self.assertEqual(len(set(D["npc"][n]["imie"] for n in D["kolejnosc"])), 14, "imiona się powtarzają")
 
     def test_rigi(self):
         for nid, r in R.items():
