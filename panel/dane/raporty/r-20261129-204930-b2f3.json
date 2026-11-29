@@ -1,0 +1,51 @@
+{
+ "id": "r-20261129-204930-b2f3",
+ "tytul": "Miasteczko po sesji 29.11: siłownia na placu, wyższe budynki, portal z wirem, questy u karczmarza, zagroda",
+ "opis_md": "**Miasteczko po sesji głównej 29.11** — zrobione wszystko z listy z rozmowy Karola i Pawła (18:50–19:03). Stoi w Studio, do obejrzenia w Play. Status: propozycja.\n\n**1. Siłownia na otwartym placu.** Sali ze ścianami i szklanym dachem już nie ma. Obok budynku trenera jest plac 46 × 42 studa (o połowę większy niż sala): piasek, pod każdym stanowiskiem gumowa strefa z obwódką w kolorze stanowiska, niski płot, brama z wielką hantlą od strony fontanny. Stanowiska co 15 studów (było 9). Każdy gracz trenuje **twarzą do miasta** — kamera za plecami widzi plac i fontannę, nie ścianę. Wejście przez trenera (E → okno sześciu ćwiczeń) działa jak dotąd — próba: wszystkie sześć stanowisk startuje.\n\n**2. Rzucający pomidorami to prawdziwy NPC** — Tomek, straganiarz z rudym wąsem i zieloną chustą (plansza z Blendera w załączniku). Przy każdym powtórzeniu rzuca, a pomidor leci z jego ręki w tarczę gracza.\n\n**3. W trakcie treningu** nie ma napisów „Train …” nad matami. Przycisk przyspieszenia ma napis **X2** zamiast piąstki.\n\n**4. Budynki wyższe i masywniejsze:** karczma, sklep magiczny, zbrojownia i Training Center mają drugie piętro i wyższe dachy, domy wokół placu są o 30% wyższe. Parter i wnętrza bez zmian (lady, sprzedawcy, E).\n\n**5. Portal krain** — bez placu budowy: wielki kamienny pierścień z runami, filary z kryształami, świecący wir, który się kręci, iskry wpadające do środka, lewitujące kamienie. **Po E portal wciąga gracza spiralą w wir**, błysk, i dopiero wtedy chmury i wybór krainy (jak dotąd).\n\n**6. Questy u karczmarza:** E przy karczmarzu otwiera okno questów Pawła. Tablica na placu nie ma już E — zostaje ozdobą z rankingiem graczy (ranking w miejscu startu napędza rywalizację).\n\n**7. Zagroda petów** większa o ok. 44%: staw z liliami, kładka, kłoda-tunel, piłki, drzewo z jabłkami, ścieżka z kamieni w kształcie łapek. Miejsca petów i Jagoda bez zmian.\n\n**8. Poprawki:** świerk już nie wystaje przez mur, lukarny („okna w dachu”) nie wychodzą ponad dach.\n\n**Uwaga:** przed zmianą w Studio niewidzialne ściany miasteczka były przesunięte o ok. 7 studów w dół — wróciły na miejsce. Sklep magiczny wrócił wcześniej (osobny wpis). Miasteczko ma teraz 7450 części (było 5997) — do sprawdzenia płynność na telefonie.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-29T20:49:30+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/MiasteczkoBazar/TrainingCenter",
+   "etykieta": "Plac treningowy i budynek trenera"
+  },
+  {
+   "typ": "studio",
+   "cel": "Workspace/MiasteczkoBazar/PortalKrain",
+   "etykieta": "Portal krain"
+  },
+  {
+   "typ": "studio",
+   "cel": "Workspace/MiasteczkoBazar/ZagrodaPetow",
+   "etykieta": "Zagroda petów"
+  },
+  {
+   "typ": "studio",
+   "cel": "Workspace/MiasteczkoBazar/Karczma",
+   "etykieta": "Karczma (questy u karczmarza)"
+  },
+  {
+   "typ": "notatka",
+   "cel": "swiat/miasteczko_bazar/README.md",
+   "etykieta": "README miasteczka"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Rejestr decyzji.md",
+   "etykieta": "D-178 (propozycja)"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg",
+  "zrzut_6.jpg"
+ ],
+ "migawka": "20261129-204914-9e34",
+ "pytanie": "Czy plac treningowy, wysokość budynków i wciąganie w portal są takie, jak ustaliliście na sesji — zatwierdzacie D-178?",
+ "gra": "bc"
+}
