@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T20:50:54+01:00",
+ "aktualizacja": "2026-11-29T20:50:57+01:00",
  "prace": [
   {
    "id": "bramy-2911",
@@ -24,22 +24,6 @@
     "model:klucze_bram",
     "swiat/postacie/klucze_bram*",
     "swiat/postacie/npc_krol.py"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "miasto-sesja-2911",
-   "tytul": "Miasteczko po sesji: sklep magiczny, silownia na placu, wyzsze budynki, portal, niebo, tekstury Lasu, dzwieki",
-   "stan": "w_toku",
-   "etap": "Wypchniete (68b1262a), Studio zapis 664; proba Play i raport",
-   "start": "2026-11-29T19:34:22+01:00",
-   "koniec_szacowany": "2026-11-29T22:00:00+01:00",
-   "aktualizacja": "2026-11-29T20:34:31+01:00",
-   "obszary": [
-    "swiat/miasteczko_bazar",
-    "studio:MiasteczkoBazar",
-    "swiat/las_pas*"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
