@@ -9,64 +9,64 @@
     {
      "nazwa": "Tulow_Geo",
      "kosc": "Tulow",
-     "trojkaty": 256,
-     "wierzcholki": 144,
+     "trojkaty": 928,
+     "wierzcholki": 482,
      "wymiary": [
-      1.99,
-      0.75,
-      1.99
+      0.752,
+      0.711,
+      0.783
      ],
      "min": [
-      -0.995,
-      0.36,
-      -0.995
+      -0.376,
+      0.148,
+      -0.456
      ],
      "max": [
-      0.995,
-      1.11,
-      0.995
+      0.376,
+      0.859,
+      0.327
      ]
     },
     {
      "nazwa": "Glowa_Geo",
      "kosc": "Glowa",
-     "trojkaty": 192,
-     "wierzcholki": 112,
+     "trojkaty": 2304,
+     "wierzcholki": 1198,
      "wymiary": [
-      0.72,
-      0.62,
-      0.75
+      1.18,
+      1.073,
+      1.114
      ],
      "min": [
-      -0.36,
-      0.43,
-      0.59
+      -0.59,
+      0.644,
+      -0.51
      ],
      "max": [
-      0.36,
-      1.05,
-      1.34
+      0.59,
+      1.717,
+      0.604
      ]
     },
     {
      "nazwa": "Kwiat_Geo",
      "kosc": "Kwiat",
-     "trojkaty": 264,
-     "wierzcholki": 144,
+     "trojkaty": 780,
+     "wierzcholki": 422,
      "wymiary": [
-      0.546,
-      0.227,
-      0.574
+      1.634,
+      0.87,
+      1.698
      ],
      "min": [
-      -0.12,
-      1.013,
-      -0.387
+      -0.777,
+      1.327,
+      -0.746
      ],
      "max": [
-      0.426,
-      1.24,
-      0.187
+      0.857,
+      2.197,
+      0.952
      ]
     },
     {
@@ -75,133 +75,133 @@
      "trojkaty": 44,
      "wierzcholki": 24,
      "wymiary": [
-      0.18,
-      0.14,
-      0.3
+      0.108,
+      0.173,
+      0.183
      ],
      "min": [
-      -0.09,
-      0.43,
-      -0.99
+      -0.054,
+      0.101,
+      -0.387
      ],
      "max": [
-      0.09,
-      0.57,
-      -0.69
+      0.054,
+      0.274,
+      -0.204
      ]
     },
     {
      "nazwa": "NogaPrzodL_Geo",
      "kosc": "NogaPrzodL",
-     "trojkaty": 88,
-     "wierzcholki": 48,
+     "trojkaty": 120,
+     "wierzcholki": 62,
      "wymiary": [
-      0.36,
-      0.42,
-      0.45
+      0.246,
+      0.357,
+      0.229
      ],
      "min": [
-      0.38,
-      0.0,
-      0.25
+      0.266,
+      0.358,
+      -0.034
      ],
      "max": [
-      0.74,
-      0.42,
-      0.7
+      0.512,
+      0.715,
+      0.195
      ]
     },
     {
      "nazwa": "NogaTylL_Geo",
      "kosc": "NogaTylL",
-     "trojkaty": 88,
-     "wierzcholki": 48,
+     "trojkaty": 120,
+     "wierzcholki": 62,
      "wymiary": [
-      0.36,
-      0.42,
-      0.45
+      0.268,
+      0.322,
+      0.295
      ],
      "min": [
-      0.38,
+      0.067,
       0.0,
-      -0.59
+      -0.121
      ],
      "max": [
-      0.74,
-      0.42,
-      -0.14
+      0.335,
+      0.322,
+      0.174
      ]
     },
     {
      "nazwa": "NogaPrzodP_Geo",
      "kosc": "NogaPrzodP",
-     "trojkaty": 88,
-     "wierzcholki": 48,
+     "trojkaty": 284,
+     "wierzcholki": 148,
      "wymiary": [
-      0.36,
-      0.42,
-      0.45
+      0.319,
+      0.756,
+      0.283
      ],
      "min": [
-      -0.74,
-      0.0,
-      0.25
+      -0.585,
+      0.328,
+      -0.034
      ],
      "max": [
-      -0.38,
-      0.42,
-      0.7
+      -0.266,
+      1.084,
+      0.249
      ]
     },
     {
      "nazwa": "NogaTylP_Geo",
      "kosc": "NogaTylP",
-     "trojkaty": 88,
-     "wierzcholki": 48,
+     "trojkaty": 120,
+     "wierzcholki": 62,
      "wymiary": [
-      0.36,
-      0.42,
-      0.45
+      0.268,
+      0.322,
+      0.295
      ],
      "min": [
-      -0.74,
+      -0.335,
       0.0,
-      -0.59
+      -0.121
      ],
      "max": [
-      -0.38,
-      0.42,
-      -0.14
+      -0.067,
+      0.322,
+      0.174
      ]
     }
    ],
-   "trojkaty_razem": 1108,
+   "trojkaty_razem": 4700,
    "tekstury": {
-    "rozmiar_px": 32,
-    "kolory_materialy": 12
+    "rozmiar_px": 64,
+    "kolory_materialy": 19
    },
    "typ": "stwor",
    "skala": 1.0,
    "wymiary_ciala": [
-    1.99,
-    1.24,
-    2.335
+    1.634,
+    2.197,
+    1.698
    ],
    "wymiary_z_akcesoriami": [
-    1.99,
-    1.24,
-    2.335
+    1.634,
+    2.197,
+    1.698
    ],
    "zakres_z_akcesoriami": [
     [
-     -0.995,
+     -0.777,
      0.0,
-     -0.995
+     -0.746
     ],
     [
-     0.995,
-     1.24,
-     1.34
+     0.857,
+     2.197,
+     0.952
     ]
    ],
    "kosci": [
@@ -259,11 +259,11 @@
  ],
  "uwagi_podgladu": [],
  "kontrola": [
-  "nenufarek.fbx: siatki 10, kości 9, trójkąty 1132, wzrost 1.24 st., akcje brak -> ZGODNE",
-  "nenufarek__spoczynek.fbx: siatki 10, kości 9, trójkąty 1132, wzrost 1.24 st., akcje nenufarek|Scene 1-61 -> ZGODNE",
-  "nenufarek__chod.fbx: siatki 10, kości 9, trójkąty 1132, wzrost 1.24 st., akcje nenufarek|Scene 1-25 -> ZGODNE",
-  "nenufarek__radosc.fbx: siatki 10, kości 9, trójkąty 1132, wzrost 1.24 st., akcje nenufarek|Scene 1-37 -> ZGODNE",
-  "nenufarek__wyklucie.fbx: siatki 10, kości 9, trójkąty 1132, wzrost 1.24 st., akcje nenufarek|Scene 1-31 -> ZGODNE",
-  "nenufarek.glb: siatki 10, kości 9, trójkąty 1132, wzrost 1.24 st., akcje chod 0-24, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE"
+  "nenufarek.fbx: siatki 10, kości 9, trójkąty 4724, wzrost 2.20 st., akcje brak -> ZGODNE",
+  "nenufarek__spoczynek.fbx: siatki 10, kości 9, trójkąty 4724, wzrost 2.20 st., akcje nenufarek|Scene 1-61 -> ZGODNE",
+  "nenufarek__chod.fbx: siatki 10, kości 9, trójkąty 4724, wzrost 2.20 st., akcje nenufarek|Scene 1-25 -> ZGODNE",
+  "nenufarek__radosc.fbx: siatki 10, kości 9, trójkąty 4724, wzrost 2.20 st., akcje nenufarek|Scene 1-37 -> ZGODNE",
+  "nenufarek__wyklucie.fbx: siatki 10, kości 9, trójkąty 4724, wzrost 2.20 st., akcje nenufarek|Scene 1-31 -> ZGODNE",
+  "nenufarek.glb: siatki 10, kości 9, trójkąty 4724, wzrost 2.20 st., akcje chod 0-24, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE"
  ]
 }

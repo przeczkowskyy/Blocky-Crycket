@@ -16,6 +16,7 @@ Klipy: spoczynek (podrzuca perłę i łapie, ogon się wije), chod (kołysze si�
 przed nią), radosc, wyklucie.
 """
 from swiat.postacie.biblioteka.postac import Postac
+from swiat.postacie import przebudowa_pawla
 from swiat.postacie.pety_lesne import klip_radosc, klip_wyklucie, oczy
 
 ID = "perlowa_wydra"
@@ -32,6 +33,15 @@ Y_TULOWIA = 0.62      # staw tułowia (biodra)
 
 
 def zbuduj():
+    """Od 29.11.2026 (Karol: „niechaj wgra wszystkie te pety…”): bryły z podglądu Pawła według arkuszy assets/refs/pety_bagno/ (tools/studio/pety_bagna_podglad.luau) —
+    przebudowa_pawla.py, przebudowa_dane/perlowa_wydra.json (tools/pety_przebudowa_eksport.py); kości i klipy jak dotąd.
+    Bez pliku danych — dotychczasowe klocki (zbuduj_klocki)."""
+    if przebudowa_pawla.jest(ID):
+        return przebudowa_pawla.zbuduj(ID, "Perłowa Wydra", _klipy, PALETA)
+    return zbuduj_klocki()
+
+
+def zbuduj_klocki():
     p = Postac(ID, "Perłowa Wydra", typ="stwor", skala=1.0, faza=0.07, paleta=PALETA)
     p.kosc("Tulow", "Root", staw=(0, Y_TULOWIA, 0), czesc=TULOW, srodek=(0, 0.55, 0))
     p.kosc("Glowa", "Tulow", staw=(0, 1.72, 0.04), czesc=(0.9, 0.78, 0.8), srodek=(0, 0.36, 0.04))
@@ -146,3 +156,39 @@ def _klipy(p):
 
     klip_radosc(p, "Tulow", wysokosc=0.8, dodatki=lambda k: dodatki(k, 15, 36))
     klip_wyklucie(p, "Tulow", glebokosc=1.3, wyskok=1.0, dodatki=lambda k: dodatki(k, 12, 30))
+    _popis(p)
+
+
+def _popis(p):
+    """Popis legendarnego (29.11.2026, Paweł): wydra unosi perłę obiema łapami nad głowę (kl. 18 — w grze fala
+    światła), perła wiruje, wydra patrzy na nią z zachwytem i macha ogonem, potem chowa perłę do łap."""
+    k = p.klip("popis", 54, petla=False)
+    for s, zn in (("L", 1), ("P", -1)):
+        k.klucz(0, "Lapa" + s, obrot=(0, 0, 0))
+        k.klucz(14, "Lapa" + s, obrot=(-150, 0, zn * 15))
+        k.klucz(34, "Lapa" + s, obrot=(-150, 0, zn * 15))
+        k.klucz(46, "Lapa" + s, obrot=(0, 0, 0))
+    k.klucz(0, "Perla", przes=(0, 0, 0), obrot=(0, 0, 0))
+    k.klucz(14, "Perla", przes=(0, 1.25, -0.45), obrot=(0, 90, 0), wyg="liniowo")
+    k.klucz(34, "Perla", przes=(0, 1.3, -0.45), obrot=(0, 540, 0))
+    k.klucz(46, "Perla", przes=(0, 0, 0), obrot=(0, 720, 0))
+    k.klucz(54, "Perla", przes=(0, 0, 0), obrot=(0, 720, 0))
+    k.klucz(0, "Tulow", przes=(0, 0, 0), obrot=(0, 0, 0))
+    k.klucz(14, "Tulow", przes=(0, 0.12, 0), obrot=(-4, 0, 0))
+    k.klucz(34, "Tulow", przes=(0, 0.12, 0), obrot=(-4, 0, 0))
+    k.klucz(46, "Tulow", przes=(0, 0, 0), obrot=(0, 0, 0))
+    k.klucz(0, "Glowa", obrot=(0, 0, 0))
+    k.klucz(16, "Glowa", obrot=(-22, 0, 0))
+    k.klucz(26, "Glowa", obrot=(-22, 0, 8))
+    k.klucz(34, "Glowa", obrot=(-18, 0, -6))
+    k.klucz(46, "Glowa", obrot=(0, 0, 0))
+    k.klucz(0, "Ogon", obrot=(0, 0, 0))
+    k.klucz(18, "Ogon", obrot=(0, 22, 0))
+    k.klucz(24, "Ogon", obrot=(0, -18, 0))
+    k.klucz(30, "Ogon", obrot=(0, 22, 0))
+    k.klucz(40, "Ogon", obrot=(0, 0, 0))
+    k.klucz(0, "Ogon2", obrot=(0, 0, 0))
+    k.klucz(20, "Ogon2", obrot=(0, 30, 0))
+    k.klucz(26, "Ogon2", obrot=(0, -26, 0))
+    k.klucz(32, "Ogon2", obrot=(0, 30, 0))
+    k.klucz(42, "Ogon2", obrot=(0, 0, 0))

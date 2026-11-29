@@ -15,6 +15,7 @@ Budowa (typ="stwor", patrzy w +Z, lewa = +X):
 Klipy: spoczynek, chod (sunięcie z falowaniem stopy, pętla), radosc, wyklucie.
 """
 from swiat.postacie.biblioteka.postac import Postac
+from swiat.postacie import przebudowa_pawla
 from swiat.postacie.pety_lesne import klip_radosc, klip_wyklucie, lata, model, naklejka
 
 ID = "mchowy_slimak"
@@ -43,6 +44,15 @@ def _plasko(p, nazwa, x, y, size, kolor, mat="matowy", ksztalt="kula", obrot=0.0
 
 
 def zbuduj():
+    """Od 29.11.2026 (Karol: „niechaj wgra wszystkie te pety…”): bryły z podglądu Pawła tools/studio/pet_lasu_podglad.luau („wersja 1”) —
+    przebudowa_pawla.py, przebudowa_dane/mchowy_slimak.json (tools/pety_przebudowa_eksport.py); kości i klipy jak dotąd.
+    Bez pliku danych — dotychczasowe klocki (zbuduj_klocki)."""
+    if przebudowa_pawla.jest(ID):
+        return przebudowa_pawla.zbuduj(ID, "Mchowy Ślimak", _klipy, PALETA)
+    return zbuduj_klocki()
+
+
+def zbuduj_klocki():
     p = Postac(ID, "Mchowy Ślimak", typ="stwor", skala=1.0, faza=0.07, paleta=PALETA)
     (sx, sy, sz), (sw, sh, sd) = STOPA
     (gx, gy, gz), (gw, gh, gd) = GLOWA

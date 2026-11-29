@@ -9,220 +9,220 @@
     {
      "nazwa": "Tulow_Geo",
      "kosc": "Tulow",
-     "trojkaty": 492,
-     "wierzcholki": 264,
+     "trojkaty": 2232,
+     "wierzcholki": 1176,
      "wymiary": [
-      1.2,
-      1.13,
-      1.14
+      1.172,
+      1.828,
+      1.172
      ],
      "min": [
-      -0.6,
-      0.87,
-      -0.55
+      -0.586,
+      0.872,
+      -0.586
      ],
      "max": [
-      0.6,
-      2.0,
-      0.59
+      0.586,
+      2.7,
+      0.586
      ]
     },
     {
      "nazwa": "Plomien_Geo",
      "kosc": "Plomien",
-     "trojkaty": 18,
-     "wierzcholki": 15,
+     "trojkaty": 120,
+     "wierzcholki": 62,
      "wymiary": [
-      0.854,
-      1.149,
-      0.7
+      0.279,
+      0.555,
+      0.28
      ],
      "min": [
-      -0.427,
-      1.696,
-      -0.37
+      -0.127,
+      1.753,
+      -0.14
      ],
      "max": [
-      0.427,
-      2.845,
-      0.33
+      0.152,
+      2.308,
+      0.14
      ]
     },
     {
      "nazwa": "Plomyk_Geo",
      "kosc": "Plomyk",
-     "trojkaty": 6,
-     "wierzcholki": 5,
+     "trojkaty": 120,
+     "wierzcholki": 62,
      "wymiary": [
-      0.26,
-      0.5,
-      0.26
+      0.173,
+      0.291,
+      0.152
      ],
      "min": [
-      -0.13,
-      2.37,
-      -0.37
+      -0.036,
+      2.165,
+      -0.076
      ],
      "max": [
-      0.13,
-      2.87,
-      -0.11
+      0.137,
+      2.456,
+      0.076
      ]
     },
     {
      "nazwa": "RaczkaL_Geo",
      "kosc": "RaczkaL",
-     "trojkaty": 54,
-     "wierzcholki": 31,
+     "trojkaty": 164,
+     "wierzcholki": 86,
      "wymiary": [
-      0.474,
-      0.31,
-      0.22
+      0.216,
+      0.359,
+      0.178
      ],
      "min": [
-      0.56,
-      1.34,
-      -0.06
+      0.592,
+      1.19,
+      0.013
      ],
      "max": [
-      1.034,
-      1.65,
-      0.16
+      0.808,
+      1.549,
+      0.191
      ]
     },
     {
      "nazwa": "RaczkaP_Geo",
      "kosc": "RaczkaP",
-     "trojkaty": 54,
-     "wierzcholki": 31,
+     "trojkaty": 240,
+     "wierzcholki": 124,
      "wymiary": [
-      0.474,
-      0.31,
-      0.22
+      0.204,
+      0.363,
+      0.178
      ],
      "min": [
-      -1.034,
-      1.34,
-      -0.06
+      -0.802,
+      1.171,
+      0.013
      ],
      "max": [
-      -0.56,
-      1.65,
-      0.16
+      -0.598,
+      1.534,
+      0.191
      ]
     },
     {
      "nazwa": "Smuga_Geo",
      "kosc": "Smuga",
-     "trojkaty": 6,
-     "wierzcholki": 5,
+     "trojkaty": 480,
+     "wierzcholki": 248,
      "wymiary": [
-      0.6,
-      0.7,
-      0.6
+      0.604,
+      0.764,
+      0.432
      ],
      "min": [
-      -0.3,
-      0.4,
-      -0.4
+      -0.388,
+      0.223,
+      -0.216
      ],
      "max": [
-      0.3,
-      1.1,
-      0.2
+      0.216,
+      0.987,
+      0.216
      ]
     },
     {
      "nazwa": "Smuga2_Geo",
      "kosc": "Smuga2",
-     "trojkaty": 48,
-     "wierzcholki": 26,
+     "trojkaty": 480,
+     "wierzcholki": 248,
      "wymiary": [
-      0.18,
-      0.3,
-      0.18
+      0.558,
+      0.337,
+      0.254
      ],
      "min": [
-      -0.09,
-      0.2,
-      -0.25
+      -0.494,
+      0.0,
+      -0.127
      ],
      "max": [
-      0.09,
-      0.5,
-      -0.07
+      0.064,
+      0.337,
+      0.127
      ]
     },
     {
      "nazwa": "Iskra1_Geo",
      "kosc": "Iskra1",
-     "trojkaty": 12,
-     "wierzcholki": 8,
+     "trojkaty": 328,
+     "wierzcholki": 172,
      "wymiary": [
-      0.273,
-      0.226,
-      0.273
+      0.153,
+      0.853,
+      0.179
      ],
      "min": [
-      0.24,
-      1.587,
-      0.897
+      -0.891,
+      1.063,
+      -0.013
      ],
      "max": [
-      0.513,
-      1.813,
-      1.17
+      -0.738,
+      1.916,
+      0.166
      ]
     },
     {
      "nazwa": "Iskra2_Geo",
      "kosc": "Iskra2",
-     "trojkaty": 12,
-     "wierzcholki": 8,
+     "trojkaty": 568,
+     "wierzcholki": 296,
      "wymiary": [
-      0.274,
-      0.226,
-      0.273
+      0.204,
+      1.05,
+      0.179
      ],
      "min": [
-      -0.479,
-      1.137,
-      -1.076
+      0.713,
+      0.942,
+      -0.013
      ],
      "max": [
-      -0.205,
-      1.363,
-      -0.803
+      0.917,
+      1.992,
+      0.166
      ]
     }
    ],
-   "trojkaty_razem": 702,
+   "trojkaty_razem": 4732,
    "tekstury": {
     "rozmiar_px": 32,
-    "kolory_materialy": 10
+    "kolory_materialy": 13
    },
    "typ": "stwor",
    "skala": 1.0,
    "wymiary_ciala": [
-    2.068,
-    2.67,
-    2.246
+    1.808,
+    2.7,
+    1.172
    ],
    "wymiary_z_akcesoriami": [
-    2.068,
-    2.67,
-    2.246
+    1.808,
+    2.7,
+    1.172
    ],
    "zakres_z_akcesoriami": [
     [
-     -1.034,
-     0.2,
-     -1.076
+     -0.891,
+     0.0,
+     -0.586
     ],
     [
-     1.034,
-     2.87,
-     1.17
+     0.917,
+     2.7,
+     0.586
     ]
    ],
    "kosci": [
@@ -273,6 +273,13 @@
      "fps": 30,
      "sekundy": 1.0,
      "petla": false
+    },
+    {
+     "n": "popis",
+     "dlugosc": 42,
+     "fps": 30,
+     "sekundy": 1.4,
+     "petla": false
     }
    ],
    "akcesoria": [],
@@ -283,15 +290,15 @@
   "klip chod: Iskra1.obrot — klatka 0 ≠ klatka 24, pętla skoczy",
   "klip chod: Iskra2.obrot — klatka 0 ≠ klatka 24, pętla skoczy",
   "klip spoczynek: Iskra1.obrot — klatka 0 ≠ klatka 60, pętla skoczy",
-  "klip spoczynek: Iskra2.obrot — klatka 0 ≠ klatka 60, pętla skoczy",
-  "ognik: najniższy punkt na y = 0.20 — postać nie stoi na ziemi (y = 0)"
+  "klip spoczynek: Iskra2.obrot — klatka 0 ≠ klatka 60, pętla skoczy"
  ],
  "kontrola": [
-  "ognik.fbx: siatki 11, kości 10, trójkąty 726, wzrost 2.67 st., akcje brak -> ZGODNE",
-  "ognik__spoczynek.fbx: siatki 11, kości 10, trójkąty 726, wzrost 2.67 st., akcje ognik|Scene 1-61 -> ZGODNE",
-  "ognik__chod.fbx: siatki 11, kości 10, trójkąty 726, wzrost 2.67 st., akcje ognik|Scene 1-25 -> ZGODNE",
-  "ognik__radosc.fbx: siatki 11, kości 10, trójkąty 726, wzrost 2.67 st., akcje ognik|Scene 1-37 -> ZGODNE",
-  "ognik__wyklucie.fbx: siatki 11, kości 10, trójkąty 726, wzrost 2.67 st., akcje ognik|Scene 1-31 -> ZGODNE",
-  "ognik.glb: siatki 11, kości 10, trójkąty 726, wzrost 2.67 st., akcje chod 0-24, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE"
+  "ognik.fbx: siatki 11, kości 10, trójkąty 4756, wzrost 2.70 st., akcje brak -> ZGODNE",
+  "ognik__spoczynek.fbx: siatki 11, kości 10, trójkąty 4756, wzrost 2.70 st., akcje ognik|Scene 1-61 -> ZGODNE",
+  "ognik__chod.fbx: siatki 11, kości 10, trójkąty 4756, wzrost 2.70 st., akcje ognik|Scene 1-25 -> ZGODNE",
+  "ognik__radosc.fbx: siatki 11, kości 10, trójkąty 4756, wzrost 2.70 st., akcje ognik|Scene 1-37 -> ZGODNE",
+  "ognik__wyklucie.fbx: siatki 11, kości 10, trójkąty 4756, wzrost 2.70 st., akcje ognik|Scene 1-31 -> ZGODNE",
+  "ognik__popis.fbx: siatki 11, kości 10, trójkąty 4756, wzrost 2.70 st., akcje ognik|Scene 1-43 -> ZGODNE",
+  "ognik.glb: siatki 11, kości 10, trójkąty 4756, wzrost 2.70 st., akcje chod 0-24, popis 0-42, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE"
  ]
 }

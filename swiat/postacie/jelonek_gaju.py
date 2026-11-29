@@ -16,6 +16,7 @@ Klipy: spoczynek, chod (stęp po przekątnej, pętla), radosc (podskok z obrotem
 import math
 
 from swiat.postacie.biblioteka.postac import Postac
+from swiat.postacie import przebudowa_pawla
 from swiat.postacie.pety_lesne import klip_radosc, klip_wyklucie, lata, model, naklejka, oczy_okragle
 
 ID = "jelonek_gaju"
@@ -34,6 +35,15 @@ NOGI = [("Przod", 0.3), ("Tyl", -0.5)]
 
 
 def zbuduj():
+    """Od 29.11.2026 (Karol: „niechaj wgra wszystkie te pety…”): bryły z podglądu Pawła tools/studio/pet_lasu_podglad.luau („wersja 1”) —
+    przebudowa_pawla.py, przebudowa_dane/jelonek_gaju.json (tools/pety_przebudowa_eksport.py); kości i klipy jak dotąd.
+    Bez pliku danych — dotychczasowe klocki (zbuduj_klocki)."""
+    if przebudowa_pawla.jest(ID):
+        return przebudowa_pawla.zbuduj(ID, "Jelonek Gaju", _klipy, PALETA)
+    return zbuduj_klocki()
+
+
+def zbuduj_klocki():
     p = Postac(ID, "Jelonek Gaju", typ="stwor", skala=1.0, faza=0.06, paleta=PALETA)
     (tx, ty, tz), (tw, th, td) = TULOW
     (gx, gy, gz), (gw, gh, gd) = GLOWA
@@ -160,3 +170,39 @@ def _klipy(p):
 
     klip_radosc(p, "Tulow", wysokosc=0.85, dodatki=lambda k: dodatki(k, 15, 36))
     klip_wyklucie(p, "Tulow", glebokosc=1.6, wyskok=1.1, dodatki=lambda k: dodatki(k, 12, 30))
+    _popis(p)
+
+
+def _popis(p):
+    """Popis legendarnego (29.11.2026, Paweł; wzór RuchPeta w tools/studio/pet_lasu_podglad.luau): jelonek unosi
+    przednią nogę i tupie (kl. 16 — w grze fala światła), kiwa łbem z porożem, strzyże uszami i dumnie unosi głowę."""
+    k = p.klip("popis", 48, petla=False)
+    k.klucz(0, "Tulow", przes=(0, 0, 0), obrot=(0, 0, 0))
+    k.klucz(10, "Tulow", przes=(0, 0.1, 0), obrot=(-5, 0, 0))
+    k.klucz(16, "Tulow", przes=(0, -0.06, 0), obrot=(3, 0, 0))
+    k.klucz(22, "Tulow", przes=(0, 0, 0), obrot=(0, 0, 0))
+    k.klucz(0, "NogaPrzodL", obrot=(0, 0, 0))
+    k.klucz(10, "NogaPrzodL", obrot=(-55, 0, 0))
+    k.klucz(16, "NogaPrzodL", obrot=(8, 0, 0))
+    k.klucz(22, "NogaPrzodL", obrot=(0, 0, 0))
+    k.klucz(0, "Szyja", obrot=(0, 0, 0))
+    k.klucz(16, "Szyja", obrot=(10, 0, 0))
+    k.klucz(28, "Szyja", obrot=(-12, 0, 0))
+    k.klucz(40, "Szyja", obrot=(-8, 0, 0))
+    k.klucz(48, "Szyja", obrot=(0, 0, 0))
+    k.klucz(0, "Glowa", obrot=(0, 0, 0))
+    k.klucz(18, "Glowa", obrot=(6, 0, 4))
+    k.klucz(28, "Glowa", obrot=(-6, 10, -4))
+    k.klucz(38, "Glowa", obrot=(-6, -10, 4))
+    k.klucz(48, "Glowa", obrot=(0, 0, 0))
+    for s, zn in (("L", 1), ("P", -1)):
+        k.klucz(0, "Ucho" + s, obrot=(0, 0, 0))
+        k.klucz(18, "Ucho" + s, obrot=(0, 0, zn * 28))
+        k.klucz(21, "Ucho" + s, obrot=(0, 0, zn * -6))
+        k.klucz(24, "Ucho" + s, obrot=(0, 0, zn * 22))
+        k.klucz(30, "Ucho" + s, obrot=(0, 0, 0))
+    k.klucz(0, "Ogonek", obrot=(0, 0, 0))
+    k.klucz(20, "Ogonek", obrot=(35, 0, 0))
+    k.klucz(24, "Ogonek", obrot=(-10, 0, 0))
+    k.klucz(28, "Ogonek", obrot=(30, 0, 0))
+    k.klucz(34, "Ogonek", obrot=(0, 0, 0))

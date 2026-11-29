@@ -2,14 +2,14 @@ RAPORT — jelonek_gaju
 JELONEK GAJU — pet legendarny z leśnego jajka (próba swiat/pety_proba; status: propozycja).
 
 Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
-Źródło: swiat/postacie/jelonek_gaju.py · wygenerowano 25.11.2026 poleceniem:
+Źródło: swiat/postacie/jelonek_gaju.py · wygenerowano 29.11.2026 poleceniem:
   python -B swiat/postacie/przebuduj.py jelonek_gaju
 Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
 
 PODSUMOWANIE
 - modele z kośćmi: jelonek_gaju
 - przedmioty (akcesoria): 0
-- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 6 plików, zgodnych 6
+- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 7 plików, zgodnych 7
 - ostrzeżenia z raportu: 0; uwagi podglądu: 0
 
 ZNANE SŁABOŚCI
@@ -18,25 +18,27 @@ ZNANE SŁABOŚCI
 - Nogi bez kolan (jedna bryła na kość) — stęp to wymach całych nóg; złota dolna część to osobny walec.
 
 MODEL jelonek_gaju „Jelonek Gaju” (stwor)
-  wymiary ciała: 2,15 × 3,68 × 2,06; z akcesoriami: 2,15 × 3,68 × 2,06
-  trójkąty: 5160 (siatek: 11)
+  wymiary ciała: 1,77 × 3,23 × 1,93; z akcesoriami: 1,77 × 3,23 × 1,93
+  trójkąty: 8468 (siatek: 11)
   kości (12): Root, Tulow, Szyja, Glowa, UchoL, NogaPrzodL, NogaTylL, UchoP, NogaPrzodP, NogaTylP, Poroze, Ogonek
-  klipy: spoczynek 60 kl. 2,00 s pętla, chod 24 kl. 0,80 s pętla, radosc 36 kl. 1,20 s jednorazowy, wyklucie 30 kl. 1,00 s jednorazowy
+  klipy: spoczynek 60 kl. 2,00 s pętla, chod 24 kl. 0,80 s pętla, radosc 36 kl. 1,20 s jednorazowy, wyklucie 30 kl. 1,00 s jednorazowy, popis 48 kl. 1,60 s jednorazowy
   punkty zaczepienia: RootAttachment, GlowaAttachment
 
 KONTROLA EKSPORTÓW
-- jelonek_gaju.fbx: siatki 13, kości 12, trójkąty 5184, wzrost 3.68 st., akcje brak -> ZGODNE
-- jelonek_gaju__spoczynek.fbx: siatki 13, kości 12, trójkąty 5184, wzrost 3.68 st., akcje jelonek_gaju|Scene 1-61 -> ZGODNE
-- jelonek_gaju__chod.fbx: siatki 13, kości 12, trójkąty 5184, wzrost 3.68 st., akcje jelonek_gaju|Scene 1-25 -> ZGODNE
-- jelonek_gaju__radosc.fbx: siatki 13, kości 12, trójkąty 5184, wzrost 3.68 st., akcje jelonek_gaju|Scene 1-37 -> ZGODNE
-- jelonek_gaju__wyklucie.fbx: siatki 13, kości 12, trójkąty 5184, wzrost 3.68 st., akcje jelonek_gaju|Scene 1-31 -> ZGODNE
-- jelonek_gaju.glb: siatki 13, kości 12, trójkąty 5184, wzrost 3.68 st., akcje chod 0-24, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE
+- jelonek_gaju.fbx: siatki 13, kości 12, trójkąty 8492, wzrost 3.23 st., akcje brak -> ZGODNE
+- jelonek_gaju__spoczynek.fbx: siatki 13, kości 12, trójkąty 8492, wzrost 3.23 st., akcje jelonek_gaju|Scene 1-61 -> ZGODNE
+- jelonek_gaju__chod.fbx: siatki 13, kości 12, trójkąty 8492, wzrost 3.23 st., akcje jelonek_gaju|Scene 1-25 -> ZGODNE
+- jelonek_gaju__radosc.fbx: siatki 13, kości 12, trójkąty 8492, wzrost 3.23 st., akcje jelonek_gaju|Scene 1-37 -> ZGODNE
+- jelonek_gaju__wyklucie.fbx: siatki 13, kości 12, trójkąty 8492, wzrost 3.23 st., akcje jelonek_gaju|Scene 1-31 -> ZGODNE
+- jelonek_gaju__popis.fbx: siatki 13, kości 12, trójkąty 8492, wzrost 3.23 st., akcje jelonek_gaju|Scene 1-49 -> ZGODNE
+- jelonek_gaju.glb: siatki 13, kości 12, trójkąty 8492, wzrost 3.23 st., akcje chod 0-24, popis 0-48, radosc 0-36, spoczynek 0-60, wyklucie 0-30 -> ZGODNE
 
 PLIKI
 - jelonek_gaju.blend
 - jelonek_gaju.fbx
 - jelonek_gaju.glb
 - jelonek_gaju__chod.fbx
+- jelonek_gaju__popis.fbx
 - jelonek_gaju__radosc.fbx
 - jelonek_gaju__spoczynek.fbx
 - jelonek_gaju__wyklucie.fbx
@@ -44,5 +46,8 @@ PLIKI
 - jelonek_gaju_ikona.png
 - jelonek_gaju_plansza.jpg
 - jelonek_gaju_tekstury/
+- jelonek_gaju_popis.mp4
+- jelonek_gaju_popis_klatki.jpg
+- jelonek_gaju_popis_z_filmu.jpg
 - raport.json
 - raport.txt
