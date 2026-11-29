@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-29T20:05:35+01:00",
+ "aktualizacja": "2026-11-29T20:06:02+01:00",
  "prace": [
   {
    "id": "bramy-2911",
@@ -67,19 +67,6 @@
     "swiat/pety_proba",
     "swiat/postacie/przebudowa_dane/*",
     "src/client/JajkoKoroweClient*"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "przebudowa-jaguarek",
-   "tytul": "Przebudowa modelu jaguarek",
-   "stan": "w_toku",
-   "start": "2026-11-29T20:05:35+01:00",
-   "koniec_szacowany": "2026-11-29T20:50:35+01:00",
-   "aktualizacja": "2026-11-29T20:05:35+01:00",
-   "obszary": [
-    "model:jaguarek"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
