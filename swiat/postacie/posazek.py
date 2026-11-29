@@ -16,6 +16,7 @@ import math
 
 from swiat.postacie.biblioteka.postac import Postac
 from swiat.postacie.pety_lesne import klip_radosc, klip_wyklucie
+from swiat.postacie import przebudowa_pawla
 
 ID = "posazek"
 
@@ -31,6 +32,14 @@ GLOWA = (1.12, 0.95, 0.92)
 
 
 def zbuduj():
+    """Od 29.11.2026 (Paweł): bryły z przebudowy w Studio (przebudowa_pawla.py, przebudowa_dane/posazek.json), kości
+    i klipy jak dotąd. Bez pliku danych — dotychczasowe klocki (zbuduj_klocki)."""
+    if przebudowa_pawla.jest(ID):
+        return przebudowa_pawla.zbuduj(ID, "Posążek", _klipy, PALETA)
+    return zbuduj_klocki()
+
+
+def zbuduj_klocki():
     p = Postac(ID, "Posążek", typ="stwor", skala=1.0, faza=0.04, paleta=PALETA)
     w, h, d = TULOW
     p.kosc("Tulow", "Root", staw=(0, Y_TULOWIA, 0), czesc=TULOW, srodek=(0, h / 2, 0))

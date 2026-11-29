@@ -14,6 +14,7 @@ import math
 
 from swiat.postacie.biblioteka.postac import Postac
 from swiat.postacie.pety_lesne import klip_radosc, klip_wyklucie, oczy
+from swiat.postacie import przebudowa_pawla
 
 ID = "ananasik"
 
@@ -27,6 +28,14 @@ OWOC = (1.1, 1.2, 1.05)
 
 
 def zbuduj():
+    """Od 29.11.2026 (Paweł): bryły z przebudowy w Studio (przebudowa_pawla.py, przebudowa_dane/ananasik.json), kości
+    i klipy jak dotąd. Bez pliku danych — dotychczasowe klocki (zbuduj_klocki)."""
+    if przebudowa_pawla.jest(ID):
+        return przebudowa_pawla.zbuduj(ID, "Ananasik", _klipy, PALETA)
+    return zbuduj_klocki()
+
+
+def zbuduj_klocki():
     p = Postac(ID, "Ananasik", typ="stwor", skala=1.0, faza=0.07, paleta=PALETA)
     w, h, d = OWOC
     p.kosc("Tulow", "Root", staw=(0, Y_TULOWIA, 0), czesc=OWOC, srodek=(0, h / 2, 0))

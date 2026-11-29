@@ -29,7 +29,10 @@ local stary = workspace:FindFirstChild(NAZWA)
 if stary and not stary:GetAttribute("Wygenerowane") then
 	return "W Workspace jest kontener " .. NAZWA .. " bez atrybutu Wygenerowane — nie ruszam"
 end
-local rec = CHS:TryBeginRecording("Podgląd petów Dżungli")
+local okRec, rec = pcall(function()
+	return CHS:TryBeginRecording("Podgląd petów Dżungli")
+end)
+rec = if okRec then rec else nil
 if stary then
 	stary:Destroy()
 end
@@ -58,6 +61,8 @@ pety.Parent = kont
 local m: Model = nil :: any
 local o = CFrame.new()
 local g1: string? = nil -- grupa ruchu nadawana częściom budowanym wewnątrz G(...)
+local kosc = "Tulow" -- kość rigu w grze (atrybut Kosc): po niej tools/studio/pety_dzungli_eksport.luau dzieli części
+local efekt = false -- części efektów (krąg, snopy, dymki…) — tylko w podglądzie, nie idą do modelu w grze
 local function czesc(nazwa: string, s: Vector3, cf: CFrame, kol: Color3, ksztalt: string?, mat: Enum.Material?, przezr: number?): Part
 	local c = Instance.new("Part")
 	c.Name, c.Size, c.Color = nazwa, s, kol
@@ -78,6 +83,10 @@ local function czesc(nazwa: string, s: Vector3, cf: CFrame, kol: Color3, ksztalt
 	end
 	if g1 then
 		c:SetAttribute("G1", g1)
+	end
+	c:SetAttribute("Kosc", kosc)
+	if efekt then
+		c:SetAttribute("Efekt", true)
 	end
 	c.Parent = m
 	return c
@@ -117,6 +126,18 @@ local function G(nazwa: string, budowa: () -> ())
 	budowa()
 	g1 = stara
 end
+-- Ko(kość, budowa): części zbudowane w środku należą w grze do tej kości; GK = grupa ruchu podglądu + kość naraz
+local function Ko(nazwa: string, budowa: () -> ())
+	local stara = kosc
+	kosc = nazwa
+	budowa()
+	kosc = stara
+end
+local function GK(grupa: string, nazwaKosci: string, budowa: () -> ())
+	G(grupa, function()
+		Ko(nazwaKosci, budowa)
+	end)
+end
 local function oczko(x: number, y: number, z: number, r: number, teczowka: Color3)
 	K("Oko", r * 2, r * 2.2, r * 0.8, x, y, z, BIALY)
 	K("Tęczówka", r * 1.4, r * 1.55, r * 0.6, x, y - r * 0.05, z + r * 0.26, teczowka)
@@ -155,11 +176,13 @@ local function nowyPet(nazwa: string, miejsce: number, kolor: Color3, podpis: st
 	m = Instance.new("Model")
 	m.Name = nazwa
 	m.Parent = pety
+	kosc, efekt, g1 = "Tulow", false, nil
 	o = CFrame.new(X0 + miejsce * ODSTEP, Y0 + 1.08, Z0) * CFrame.Angles(0, math.rad(obrotY), 0)
 	postument(miejsce * ODSTEP, kolor, nazwa, podpis)
 end
 -- komiksowy dymek nad petem (BillboardGui na niewidocznej kotwicy); skalą steruje skrypt ruchu
 local function dymek(nr: number, tekst: string, kolor: Color3, x: number, y: number, z: number, szer: number)
+	efekt = true
 	local kotwica = A(B("Dymek", 0.2, 0.2, 0.2, x, y, z, BIALY, nil, nil, 1), "dymek", nr)
 	local bb = Instance.new("BillboardGui")
 	bb.Size, bb.LightInfluence, bb.Adornee = UDim2.fromScale(szer, szer / 1.3154), 0, kotwica
@@ -186,51 +209,69 @@ end
 ------------------------------------------------------------ Pineapplet — pospolity: ananas-urlopowicz
 nowyPet("Pineapplet", 0, C(184, 194, 204), "COMMON · JUNGLE EGG", -24)
 do
-	local ZLOTY, ZLOTY_C, ZLOTY_J, ZIEL, ZIEL_C, TUSZ = C(238, 178, 62), C(204, 134, 40), C(252, 214, 110), C(86, 170, 74), C(58, 130, 58), C(60, 40, 30)
+	local ZLOTY, ZLOTY_C, ZLOTY_J, ZIEL, ZIEL_C, ZIEL_J, TUSZ, CZERW = C(240, 180, 56), C(206, 132, 36), C(255, 218, 112), C(86, 170, 74), C(56, 128, 58), C(132, 206, 96), C(60, 40, 30), C(230, 70, 60)
 	for _, s in ipairs({ -1, 1 }) do
-		W("Nóżka", 0.8, 1.5, s * 0.85, 0.85, 0, ZIEL_C)
-		K("Stopa", 1.2, 0.55, 1.5, s * 0.9, 0.28, 0.3, ZIEL)
+		Ko(if s == 1 then "NogaL" else "NogaP", function()
+			W("Nóżka", 0.85, 1.5, s * 0.9, 0.9, 0, ZIEL_C)
+			K("Stopa", 1.3, 0.6, 1.6, s * 0.95, 0.3, 0.3, ZIEL)
+		end)
 	end
-	K("Korpus", 4.6, 5.2, 4.2, 0, 4.0, 0, ZLOTY)
-	K("Brzuszek", 3.4, 3.4, 1.2, 0, 3.6, 1.55, ZLOTY_J)
-	-- łuski-romby po bokach i na czole (twarz zostaje gładka)
-	for _, q in ipairs({ { -1.75, 5.3 }, { 1.75, 5.3 }, { -2.0, 4.2 }, { 2.0, 4.2 }, { -1.8, 3.0 }, { 1.8, 3.0 }, { -1.2, 2.2 }, { 1.2, 2.2 },
-		{ 0, 1.9 }, { -0.9, 6.05 }, { 0.9, 6.05 }, { 0, 6.3 } }) do
-		local x, y = q[1], q[2]
-		local z = 2.1 * math.sqrt(math.max(0.02, 1 - (x / 2.3) ^ 2 - ((y - 4) / 2.6) ^ 2))
-		czesc("Łuska", Vector3.new(0.6, 0.6, 0.16), CFrame.new(x, y, z) * CFrame.Angles(math.rad((4 - y) * 18), math.rad(x * 24), 0) * RZ(45), ZLOTY_C)
+	K("Korpus", 4.7, 5.6, 4.4, 0, 4.3, 0, ZLOTY)
+	K("Brzuszek", 3.3, 3.5, 1.2, 0, 3.9, 1.65, ZLOTY_J)
+	-- łuski-romby dookoła całego owocu, także z tyłu (z przodu zostaje gładka buzia)
+	for rzad = 0, 6 do
+		local y = 2.0 + rzad * 0.72
+		local ry = (y - 4.3) / 2.8
+		local poziom = math.sqrt(math.max(0.03, 1 - ry * ry))
+		for i = 0, 8 do
+			local a = (i + (rzad % 2) * 0.5) * 2 * math.pi / 9
+			local x, z = math.sin(a) * 2.35 * poziom, math.cos(a) * 2.2 * poziom
+			local wTwarzy = z > 0 and math.abs(x) < 1.8 and y > 3.0 and y < 6.0
+			if not wTwarzy then
+				czesc("Łuska", Vector3.new(0.62, 0.62, 0.16), CFrame.new(x, y, z) * CFrame.Angles(0, a, 0) * CFrame.Angles(math.rad(-ry * 55), 0, 0) * RZ(45), ZLOTY_C)
+			end
+		end
 	end
-	-- buzia
+	-- buzia: oczy patrzą znad okularów zsuniętych na czubek nosa, brwi w górze, uśmieszek na bok
 	for _, s in ipairs({ -1, 1 }) do
-		oczko(s * 0.8, 4.55, 1.98, 0.42, C(96, 54, 36))
-		K("Rumieniec", 0.6, 0.34, 0.2, s * 1.45, 3.95, 1.68, C(255, 150, 140))
-		B("Uśmiech kącik", 0.4, 0.12, 0.12, s * 0.5, 3.92, 2.08, TUSZ, RZ(s * 32))
+		oczko(s * 0.85, 4.85, 2.02, 0.44, C(96, 54, 36))
+		B("Brew", 0.7, 0.14, 0.14, s * 0.85, 5.62, 1.84, TUSZ, RZ(s * -8))
+		K("Rumieniec", 0.62, 0.36, 0.2, s * 1.5, 3.85, 1.74, C(255, 150, 140))
+		W("Oprawka okularów", 1.2, 0.1, s * 0.8, 4.3, 2.14, CZERW, RX(90))
+		W("Szkło okularów", 0.98, 0.16, s * 0.8, 4.3, 2.2, C(40, 40, 58), RX(90))
+		B("Błysk szkła", 0.26, 0.09, 0.05, s * 0.8 - 0.18, 4.45, 2.3, BIALY, RZ(35))
+		B("Zausznik", 0.12, 0.12, 2.0, s * 1.78, 4.4, 1.2, CZERW, CFrame.Angles(0, math.rad(s * 20), 0))
 	end
-	B("Uśmiech", 0.7, 0.12, 0.12, 0, 3.82, 2.12, TUSZ)
-	-- okulary przeciwsłoneczne zsunięte na czoło
-	for _, s in ipairs({ -1, 1 }) do
-		W("Szkło okularów", 1.05, 0.2, s * 0.68, 5.5, 1.72, C(44, 44, 60), RX(68))
-	end
-	B("Mostek okularów", 0.5, 0.14, 0.14, 0, 5.56, 1.86, C(230, 70, 60))
-	-- korona z liści
-	for i, q in ipairs({ { 0, 0, 4.2 }, { -18, 8, 3.7 }, { 18, -8, 3.7 }, { -38, -6, 3.1 }, { 38, 6, 3.1 }, { -8, 32, 3.0 }, { 8, -32, 3.0 } }) do
-		local cf = CFrame.new(0, 6.3, 0) * RZ(q[1]) * RX(q[2]) * CFrame.new(0, q[3] / 2, 0)
-		czesc("Liść korony", Vector3.new(1.0, q[3], 0.45), cf, if i % 2 == 0 then ZIEL else ZIEL_C, "kula")
-	end
-	-- żart: parasolka do drinków wetknięta w liście
-	czesc("Patyczek parasolki", Vector3.new(0.12, 2.6, 0.12), CFrame.new(1.5, 8.2, 0.6) * RZ(-25), C(214, 180, 130))
-	czesc("Parasolka", Vector3.new(2.5, 0.7, 2.5), CFrame.new(2.03, 9.3, 0.6) * RZ(-25), C(255, 120, 170), "kula")
-	for i = 0, 3 do
-		czesc("Parasolka pasek", Vector3.new(0.28, 0.5, 1.3), CFrame.new(2.03, 9.3, 0.6) * RZ(-25) * CFrame.Angles(0, i * math.pi / 2 + 0.4, 0) * CFrame.new(0, 0.1, 0.62), BIALY, "kula")
-	end
-	czesc("Parasolka czubek", Vector3.new(0.3, 0.3, 0.3), CFrame.new(2.2, 9.68, 0.6), C(255, 226, 110), "kula")
-	-- listki-rączki: lewa macha, prawa trzyma kubek soku ze słomką
-	czesc("Rączka", Vector3.new(0.55, 2.1, 0.95), CFrame.new(-2.8, 4.9, 0.2) * RZ(38), ZIEL, "kula")
-	czesc("Rączka", Vector3.new(0.55, 1.9, 0.95), CFrame.new(2.7, 3.75, 0.8) * RZ(-72), ZIEL, "kula")
-	W("Kubek", 1.0, 1.3, 3.5, 3.8, 1.15, C(255, 244, 214))
-	W("Sok", 0.86, 0.16, 3.5, 4.42, 1.15, C(255, 170, 60))
-	B("Słomka", 0.12, 1.5, 0.12, 3.72, 4.95, 1.15, C(230, 70, 60), RZ(-16))
-	K("Plasterek cytryny", 0.7, 0.7, 0.14, 3.1, 4.5, 1.35, C(255, 226, 110))
+	B("Mostek okularów", 0.5, 0.16, 0.16, 0, 4.36, 2.26, CZERW)
+	B("Uśmiech", 1.5, 0.5, 0.12, 0.05, 3.3, 2.27, TUSZ, RZ(5))
+	B("Zęby", 1.3, 0.3, 0.12, 0.05, 3.3, 2.33, BIALY, RZ(5))
+	B("Uśmiech kącik", 0.42, 0.14, 0.13, 0.9, 3.5, 2.2, TUSZ, RZ(40))
+	Ko("Korona", function()
+		local ZIELENIE = { ZIEL, ZIEL_C, ZIEL_J }
+		for i, q in ipairs({ { 0, 0, 4.4 }, { -16, 10, 3.9 }, { 16, -10, 3.9 }, { -34, -8, 3.3 }, { 34, 8, 3.3 }, { -10, 34, 3.2 }, { 10, -34, 3.2 }, { -52, 4, 2.5 }, { 52, -4, 2.5 } }) do
+			local cf = CFrame.new(0, 6.7, 0) * RZ(q[1]) * RX(q[2]) * CFrame.new(0, q[3] / 2, 0)
+			czesc("Liść korony", Vector3.new(1.05, q[3], 0.5), cf, ZIELENIE[i % 3 + 1], "kula")
+		end
+		-- żart: parasolka do drinków wetknięta w liście
+		czesc("Patyczek parasolki", Vector3.new(0.12, 2.6, 0.12), CFrame.new(1.5, 8.6, 0.6) * RZ(-25), C(214, 180, 130))
+		czesc("Parasolka", Vector3.new(2.5, 0.7, 2.5), CFrame.new(2.03, 9.7, 0.6) * RZ(-25), C(255, 120, 170), "kula")
+		for i = 0, 3 do
+			czesc("Parasolka pasek", Vector3.new(0.28, 0.5, 1.3), CFrame.new(2.03, 9.7, 0.6) * RZ(-25) * CFrame.Angles(0, i * math.pi / 2 + 0.4, 0) * CFrame.new(0, 0.1, 0.62), BIALY, "kula")
+		end
+		czesc("Parasolka czubek", Vector3.new(0.3, 0.3, 0.3), CFrame.new(2.2, 10.08, 0.6), C(255, 226, 110), "kula")
+	end)
+	-- listki-rączki: jedna macha, druga trzyma kubek soku ze słomką
+	Ko("RekaP", function()
+		czesc("Rączka", Vector3.new(0.6, 2.2, 1.0), CFrame.new(-2.9, 5.1, 0.2) * RZ(38), ZIEL, "kula")
+	end)
+	Ko("RekaL", function()
+		czesc("Rączka", Vector3.new(0.6, 2.0, 1.0), CFrame.new(2.8, 3.95, 0.8) * RZ(-72), ZIEL, "kula")
+		W("Kubek", 1.05, 1.35, 3.65, 4.0, 1.15, C(255, 244, 214))
+		W("Kubek pasek", 1.08, 0.3, 3.65, 3.8, 1.15, C(120, 200, 230))
+		W("Sok", 0.9, 0.16, 3.65, 4.64, 1.15, C(255, 170, 60))
+		B("Słomka", 0.12, 1.5, 0.12, 3.87, 5.15, 1.15, CZERW, RZ(-16))
+		K("Plasterek cytryny", 0.75, 0.75, 0.14, 3.2, 4.72, 1.35, C(255, 226, 110))
+	end)
 end
 m.WorldPivot = o
 
@@ -240,67 +281,94 @@ m:SetAttribute("BobAmp", 0.07)
 m:SetAttribute("BobV", 1.1)
 m:SetAttribute("Kolys", 3)
 do
-	local BRAZ, BRAZ_C, KREM, MASKA, ZIEL, ZIEL_C, TUSZ = C(156, 118, 88), C(120, 88, 64), C(232, 214, 184), C(84, 60, 48), C(86, 170, 74), C(58, 130, 58), C(50, 36, 30)
+	local BRAZ, BRAZ_C, BRAZ_J, KREM, MASKA, ZIEL, ZIEL_C, TUSZ = C(160, 122, 90), C(122, 90, 66), C(190, 154, 120), C(236, 218, 188), C(84, 60, 48), C(86, 170, 74), C(58, 130, 58), C(50, 36, 30)
 	for _, s in ipairs({ -1, 1 }) do
-		K("Noga", 1.3, 1.6, 1.4, s * 0.95, 0.8, 0, BRAZ_C)
-		K("Stopa", 1.4, 0.5, 1.7, s * 0.95, 0.25, 0.35, BRAZ_C)
-		for k = -1, 1 do
-			B("Pazur stopy", 0.16, 0.2, 0.5, s * 0.95 + k * 0.32, 0.2, 1.2, KREM)
-		end
+		Ko(if s == 1 then "NogaL" else "NogaP", function()
+			K("Noga", 1.4, 1.6, 1.5, s * 1.0, 0.8, 0, BRAZ_C)
+			K("Stopa", 1.5, 0.55, 1.8, s * 1.0, 0.28, 0.35, BRAZ_C)
+			for k = -1, 1 do
+				B("Pazur stopy", 0.2, 0.24, 0.6, s * 1.0 + k * 0.36, 0.22, 1.3, KREM)
+			end
+		end)
 	end
-	K("Tułów", 3.9, 4.2, 3.4, 0, 3.3, 0, BRAZ)
-	K("Brzuch", 2.7, 2.8, 1.0, 0, 3.0, 1.35, C(186, 150, 116))
-	-- głowa wysunięta do przodu (garb), ciemne opaski wokół oczu
-	K("Głowa", 3.5, 2.9, 3.0, 0, 6.2, 0.9, BRAZ)
-	K("Twarz", 2.7, 2.2, 0.9, 0, 6.1, 2.05, KREM)
-	for _, s in ipairs({ -1, 1 }) do
-		czesc("Opaska oka", Vector3.new(1.25, 0.7, 0.4), CFrame.new(s * 0.8, 6.3, 2.35) * RZ(s * -18), MASKA, "kula")
+	K("Tułów", 4.0, 3.9, 3.5, 0, 2.95, 0, BRAZ)
+	K("Brzuch", 2.8, 2.7, 1.0, 0, 2.75, 1.42, BRAZ_J)
+	K("Kępka futra", 1.1, 0.8, 0.5, 0, 4.1, 1.5, BRAZ_J)
+	K("Grzbiet", 3.0, 2.6, 2.0, 0, 3.6, -0.95, BRAZ_C)
+	for i = -1, 1 do
+		K("Kudeł grzbietu", 0.7, 1.1, 0.5, i * 0.9, 3.3 - math.abs(i) * 0.2, -1.95, BRAZ, RX(-14))
 	end
-	B("Oko zamknięte", 0.6, 0.1, 0.12, -0.8, 6.28, 2.56, KREM, RZ(8))
-	K("Oko", 0.5, 0.3, 0.2, 0.8, 6.25, 2.55, BIALY)
-	K("Źrenica", 0.22, 0.22, 0.14, 0.85, 6.22, 2.64, TUSZ)
-	B("Powieka", 0.62, 0.14, 0.2, 0.8, 6.4, 2.58, MASKA)
-	K("Nos", 0.6, 0.42, 0.4, 0, 5.85, 2.5, TUSZ)
-	B("Uśmiech", 0.7, 0.1, 0.1, 0, 5.45, 2.45, TUSZ)
-	for _, s in ipairs({ -1, 1 }) do
-		B("Uśmiech kącik", 0.3, 0.1, 0.1, s * 0.45, 5.52, 2.42, TUSZ, RZ(s * 35))
-	end
-	K("Ślinka", 0.22, 0.5, 0.2, 0.42, 5.15, 2.42, C(170, 220, 255)) -- żart: ślini się przez sen
-	-- szlafmyca w paski, opadająca na bok, z pomponem
-	local sm = CFrame.new(0, 7.5, 0.7)
-	czesc("Szlafmyca brzeg", Vector3.new(3.0, 0.6, 2.9), sm, BIALY, "kula")
-	czesc("Szlafmyca", Vector3.new(2.6, 1.5, 2.5), sm * CFrame.new(0, 0.6, 0), C(90, 130, 220), "kula")
-	czesc("Szlafmyca", Vector3.new(1.9, 1.3, 1.8), sm * CFrame.new(-0.6, 1.35, 0) * RZ(30), C(240, 240, 250), "kula")
-	czesc("Szlafmyca", Vector3.new(1.3, 1.2, 1.2), sm * CFrame.new(-1.45, 1.75, 0) * RZ(60), C(90, 130, 220), "kula")
-	czesc("Szlafmyca", Vector3.new(0.9, 1.0, 0.9), sm * CFrame.new(-2.2, 1.6, 0) * RZ(100), C(240, 240, 250), "kula")
-	czesc("Pompon", Vector3.new(0.9, 0.9, 0.9), sm * CFrame.new(-2.75, 1.1, 0), BIALY, "kula")
-	-- kwiat za uchem i szalik z liany (z arkusza)
-	K("Kwiat", 0.9, 0.9, 0.5, 1.75, 6.9, 1.2, C(230, 60, 60))
-	K("Kwiat środek", 0.36, 0.36, 0.3, 1.8, 6.92, 1.45, C(255, 226, 110))
+	-- szalik z liany (z arkusza)
 	for i = 0, 7 do
 		local a = i * math.pi / 4
-		czesc("Liana", Vector3.new(0.85, 0.6, 0.85), CFrame.new(math.sin(a) * 1.55, 5.0, 0.5 + math.cos(a) * 1.45), if i % 2 == 0 then ZIEL else ZIEL_C, "kula")
+		czesc("Liana", Vector3.new(0.9, 0.62, 0.9), CFrame.new(math.sin(a) * 1.75, 4.7, 0.35 + math.cos(a) * 1.6), if i % 2 == 0 then ZIEL else ZIEL_C, "kula")
 	end
-	B("Liana koniec", 0.5, 1.3, 0.3, -0.9, 4.3, 1.85, ZIEL, RZ(12))
-	K("Listek liany", 0.7, 0.4, 0.3, -1.05, 3.6, 1.9, ZIEL_C, RZ(30))
-	-- lewa ręka zwisa do ziemi, z pazurami
-	W("Ramię", 1.0, 3.9, -2.35, 2.9, 0.3, BRAZ, RZ(-6))
-	K("Dłoń", 1.2, 0.9, 1.3, -2.5, 0.75, 0.45, BRAZ_C)
-	for k = -1, 1 do
-		B("Pazur", 0.2, 0.25, 0.7, -2.5 + k * 0.35, 0.3, 1.1, KREM, RX(20))
+	B("Liana koniec", 0.5, 1.3, 0.3, -1.0, 3.95, 1.85, ZIEL, RZ(12))
+	K("Listek liany", 0.75, 0.42, 0.3, -1.15, 3.25, 1.9, ZIEL_C, RZ(30))
+	Ko("Glowa", function()
+		K("Głowa", 4.4, 3.6, 3.6, 0, 6.2, 0.8, BRAZ)
+		K("Twarz", 3.4, 2.8, 1.0, 0, 6.05, 2.12, KREM)
+		for _, s in ipairs({ -1, 1 }) do
+			czesc("Opaska oka", Vector3.new(1.6, 0.9, 0.45), CFrame.new(s * 1.0, 6.3, 2.5) * RZ(s * -20), MASKA, "kula")
+			K("Rumieniec", 0.6, 0.36, 0.2, s * 1.45, 5.55, 2.42, C(255, 160, 150))
+			K("Ucho", 0.8, 0.8, 0.5, s * 2.15, 6.9, 0.8, BRAZ_C)
+			B("Uśmiech kącik", 0.32, 0.11, 0.11, s * 0.5, 5.37, 2.5, TUSZ, RZ(s * 35))
+		end
+		-- jedno oko śpi (łuk), drugie półprzymknięte — czuwa nawet przez sen
+		B("Oko zamknięte", 0.6, 0.12, 0.12, -1.0, 6.24, 2.74, KREM)
+		B("Oko zamknięte", 0.3, 0.12, 0.12, -1.4, 6.32, 2.7, KREM, RZ(-40))
+		B("Oko zamknięte", 0.3, 0.12, 0.12, -0.6, 6.32, 2.74, KREM, RZ(40))
+		K("Oko", 0.62, 0.38, 0.2, 1.0, 6.26, 2.72, BIALY)
+		K("Źrenica", 0.28, 0.28, 0.14, 1.06, 6.22, 2.82, TUSZ)
+		B("Powieka", 0.8, 0.2, 0.24, 1.0, 6.46, 2.74, MASKA, RZ(-6))
+		K("Nos", 0.75, 0.5, 0.45, 0, 5.78, 2.62, TUSZ)
+		B("Uśmiech", 0.8, 0.11, 0.11, 0, 5.3, 2.54, TUSZ)
+		K("Ślinka", 0.24, 0.55, 0.2, 0.5, 4.98, 2.5, C(170, 220, 255)) -- żart: ślini się przez sen
+		-- szlafmyca w paski, opadająca na bok, z pomponem i gwiazdkami
+		local sm = CFrame.new(0, 7.75, 0.7)
+		local NIEB, JASNY = C(90, 130, 220), C(240, 240, 250)
+		czesc("Szlafmyca brzeg", Vector3.new(3.5, 0.7, 3.4), sm, BIALY, "kula")
+		czesc("Szlafmyca", Vector3.new(3.0, 1.7, 2.9), sm * CFrame.new(0, 0.65, 0), NIEB, "kula")
+		czesc("Szlafmyca", Vector3.new(2.2, 1.5, 2.1), sm * CFrame.new(-0.7, 1.5, 0) * RZ(30), JASNY, "kula")
+		czesc("Szlafmyca", Vector3.new(1.5, 1.35, 1.4), sm * CFrame.new(-1.65, 1.95, 0) * RZ(60), NIEB, "kula")
+		czesc("Szlafmyca", Vector3.new(1.0, 1.1, 1.0), sm * CFrame.new(-2.5, 1.75, 0) * RZ(100), JASNY, "kula")
+		czesc("Pompon", Vector3.new(1.05, 1.05, 1.05), sm * CFrame.new(-3.1, 1.2, 0), BIALY, "kula")
+		for _, q in ipairs({ { 0.7, 0.8, 1.32 }, { -0.5, 1.05, 1.22 }, { 0.1, 0.55, 1.42 } }) do
+			czesc("Gwiazdka szlafmycy", Vector3.new(0.34, 0.34, 0.16), sm * CFrame.new(q[1], q[2], q[3]) * RZ(45), C(255, 226, 110))
+		end
+	end)
+	Ko("Kwiat", function() -- kwiat za uchem (z arkusza)
+		K("Kwiat", 1.0, 1.0, 0.5, 2.25, 7.0, 1.3, C(230, 60, 60))
+		K("Kwiat środek", 0.4, 0.4, 0.3, 2.3, 7.02, 1.55, C(255, 226, 110))
+	end)
+	-- jedna ręka zwisa do ziemi, z trzema długimi pazurami
+	Ko("RekaP", function()
+		W("Ramię", 1.25, 3.9, -2.55, 2.8, 0.3, BRAZ, RZ(-7))
+		K("Dłoń", 1.45, 1.0, 1.5, -2.75, 0.75, 0.5, BRAZ_C)
+		for k = -1, 1 do
+			B("Pazur", 0.26, 0.3, 0.9, -2.75 + k * 0.42, 0.32, 1.35, KREM, RX(18))
+		end
+	end)
+	-- druga tuli poduszkę w paski
+	local pd = CFrame.new(1.2, 2.9, 1.85) * RZ(-12)
+	czesc("Poduszka", Vector3.new(2.9, 2.2, 1.1), pd, BIALY, "kula")
+	for _, q in ipairs({ { -1, -1 }, { -1, 1 }, { 1, -1 }, { 1, 1 } }) do
+		czesc("Róg poduszki", Vector3.new(0.6, 0.6, 0.45), pd * CFrame.new(q[1] * 1.15, q[2] * 0.85, 0), BIALY, "kula")
 	end
-	-- prawa ręka tuli poduszkę
-	K("Poduszka", 2.7, 2.1, 1.0, 1.1, 3.2, 1.75, BIALY, RZ(-12))
-	K("Łatka poduszki", 0.6, 0.6, 0.2, 0.5, 3.6, 2.2, C(255, 170, 190))
-	K("Łatka poduszki", 0.5, 0.5, 0.2, 1.5, 2.7, 2.2, C(150, 200, 255))
-	W("Ramię", 1.0, 2.6, 2.3, 3.6, 0.9, BRAZ, RZ(20) * RX(-30))
-	K("Dłoń", 1.2, 0.9, 1.2, 1.95, 2.6, 2.3, BRAZ_C)
-	for k = -1, 1 do
-		B("Pazur", 0.18, 0.6, 0.2, 1.6 + k * 0.3, 2.55, 2.8, KREM, RZ(60))
+	for i = -1, 1 do
+		czesc("Pasek poduszki", Vector3.new(0.2, 1.7 - math.abs(i) * 0.3, 0.12), pd * CFrame.new(i * 0.75, 0, 0.5 - math.abs(i) * 0.08), C(150, 200, 255))
 	end
+	Ko("RekaL", function()
+		W("Ramię", 1.25, 2.7, 2.45, 3.4, 1.0, BRAZ, RZ(18) * RX(-32))
+		K("Dłoń", 1.4, 1.0, 1.3, 2.0, 2.35, 2.45, BRAZ_C)
+		for k = -1, 1 do
+			B("Pazur", 0.24, 0.75, 0.26, 1.6 + k * 0.36, 2.3, 2.95, KREM, RZ(62))
+		end
+	end)
 	-- „Z z z” unoszące się znad głowy (ruch nadaje skrypt)
+	efekt = true
 	for i = 0, 2 do
-		local kotwica = A(B("Zzz", 0.2, 0.2, 0.2, 2.2 + i * 0.5, 8.2 + i, 1.5, BIALY, nil, nil, 1), "zzz", i)
+		local kotwica = A(B("Zzz", 0.2, 0.2, 0.2, 2.2 + i * 0.5, 8.6 + i, 1.5, BIALY, nil, nil, 1), "zzz", i)
 		local bb = Instance.new("BillboardGui")
 		bb.Size, bb.LightInfluence, bb.Adornee = UDim2.fromScale(1.5, 1.5), 0, kotwica
 		local l = Instance.new("TextLabel")
@@ -317,47 +385,69 @@ m.WorldPivot = o
 
 ------------------------------------------------------------ Toucanet — rzadki: odkrywca z dziobem na kółku
 nowyPet("Toucanet", 2, C(79, 179, 255), "RARE · JUNGLE EGG", -30)
-o = o * CFrame.new(0, 0, -1.5) -- dziób z podpórką sięga daleko do przodu: cały pet stoi bliżej tyłu postumentu
+o = o * CFrame.new(0, 0, -0.6) -- dziób z podpórką sięga do przodu: pet stoi ciut bliżej tyłu postumentu
 do
-	local CZARNY, SZARY, KREM, TURKUS, NIEB, ZIEL, POMAR, CZERW, KHAKI, DREWNO = C(40, 40, 50), C(70, 72, 86), C(246, 232, 196), C(64, 214, 206), C(70, 150, 230), C(110, 200, 80), C(250, 150, 50), C(230, 70, 60), C(214, 190, 140), C(150, 110, 70)
+	local CZARNY, SZARY, KREM, TURKUS, NIEB, ZIEL, POMAR, CZERW, KHAKI, DREWNO, ZOLTY = C(40, 40, 50), C(70, 72, 86), C(246, 232, 196), C(64, 214, 206), C(70, 150, 230), C(110, 200, 80), C(250, 150, 50), C(230, 70, 60), C(214, 190, 140), C(150, 110, 70), C(255, 214, 74)
 	for _, s in ipairs({ -1, 1 }) do
-		W("Noga", 0.6, 1.7, s * 0.85, 0.95, 0, NIEB)
-		K("Stopa", 1.3, 0.5, 1.6, s * 0.85, 0.25, 0.3, NIEB)
-		czesc("Skrzydło", Vector3.new(0.9, 2.6, 2.0), CFrame.new(s * 2.05, 3.7, -0.1) * RZ(s * 10), SZARY, "kula")
-		czesc("Skrzydło koniec", Vector3.new(0.7, 0.7, 1.2), CFrame.new(s * 2.25, 2.55, -0.1), TURKUS, "kula")
+		Ko(if s == 1 then "NogaL" else "NogaP", function()
+			W("Noga", 0.65, 1.7, s * 0.85, 0.95, 0, NIEB)
+			K("Stopa", 1.4, 0.5, 1.7, s * 0.85, 0.25, 0.35, NIEB)
+			for k = -1, 1 do
+				K("Palec", 0.4, 0.36, 0.7, s * 0.85 + k * 0.42, 0.2, 1.05, NIEB)
+			end
+		end)
+		Ko(if s == 1 then "SkrzydloL" else "SkrzydloP", function()
+			czesc("Skrzydło", Vector3.new(0.9, 2.7, 2.1), CFrame.new(s * 2.1, 3.7, -0.1) * RZ(s * 10), SZARY, "kula")
+			czesc("Skrzydło koniec", Vector3.new(0.7, 0.8, 1.3), CFrame.new(s * 2.32, 2.5, -0.1), TURKUS, "kula")
+		end)
 	end
-	K("Tułów", 3.9, 4.3, 3.6, 0, 3.7, 0, CZARNY)
-	K("Śliniaczek", 2.7, 2.6, 1.0, 0, 3.9, 1.45, KREM)
+	K("Tułów", 4.0, 4.3, 3.7, 0, 3.7, 0, CZARNY)
+	K("Śliniaczek", 2.8, 2.7, 1.0, 0, 3.95, 1.5, KREM)
 	for i = -1, 1 do
-		czesc("Śliniaczek ząbek", Vector3.new(0.7, 0.7, 0.2), CFrame.new(i * 0.75, 2.75, 1.5) * RZ(45), KREM)
+		czesc("Śliniaczek ząbek", Vector3.new(0.7, 0.7, 0.2), CFrame.new(i * 0.78, 2.78, 1.52) * RZ(45), KREM)
 	end
-	K("Ogonek", 1.2, 0.6, 1.8, 0, 2.6, -2.0, CZARNY, RX(25))
-	G("glowa", function()
-		K("Głowa", 3.3, 3.0, 3.0, 0, 6.7, 0.3, CZARNY)
-		for _, s in ipairs({ -1, 1 }) do
-			K("Obwódka oka", 1.25, 1.3, 0.5, s * 0.95, 7.0, 1.42, TURKUS)
-			oczko(s * 0.95, 7.0, 1.6, 0.4, C(60, 40, 30))
-			A(K("Powieka", 1.0, 1.05, 0.7, s * 0.95, 7.0, 1.7, TURKUS, nil, nil, 1), "powieka")
+	Ko("Ogon", function()
+		for i = -1, 1 do
+			czesc("Pióro ogona", Vector3.new(0.8, 0.4, 2.0), CFrame.new(i * 0.6, 2.7, -2.1) * CFrame.Angles(math.rad(25), math.rad(i * -16), 0), if i == 0 then TURKUS else CZARNY, "kula")
 		end
-		-- ogromny dziób: zielony u nasady, pomarańczowy, czerwony czubek
-		K("Dziób zielony", 2.0, 1.9, 1.8, 0, 6.3, 2.0, ZIEL)
-		K("Dziób pomarańczowy", 1.9, 1.75, 2.2, 0, 6.15, 3.3, POMAR)
-		K("Dziób czerwony", 1.6, 1.45, 1.9, 0, 5.95, 4.6, CZERW)
-		K("Dziób spód", 1.5, 0.5, 3.6, 0, 5.5, 3.2, C(214, 120, 40))
-		-- hełm korkowy odkrywcy z kwiatem
-		K("Hełm", 3.1, 1.9, 3.0, 0, 8.2, 0.3, KHAKI)
-		W("Hełm rondo", 4.0, 0.25, 0, 7.75, 0.45, C(230, 210, 164))
-		W("Hełm opaska", 3.15, 0.35, 0, 7.98, 0.3, DREWNO)
-		K("Hełm guzik", 0.45, 0.3, 0.45, 0, 9.15, 0.3, DREWNO)
-		K("Kwiat", 0.9, 0.9, 0.5, 1.3, 8.3, 1.3, CZERW)
-		K("Kwiat środek", 0.36, 0.36, 0.3, 1.33, 8.32, 1.55, C(255, 226, 110))
-		-- żart: dziób jest tak ciężki, że jedzie na podpórce z kółkiem
-		B("Widełki", 1.1, 0.2, 0.3, 0, 5.2, 4.7, DREWNO)
-		B("Podpórka", 0.24, 3.9, 0.24, 0, 3.25, 4.7, DREWNO)
 	end)
-	W("Kółko", 1.6, 0.45, 0, 0.8, 4.7, C(120, 84, 56), RZ(90))
-	W("Kółko środek", 0.55, 0.5, 0, 0.8, 4.7, C(214, 180, 130), RZ(90))
-	B("Widelec kółka", 0.9, 0.2, 0.2, 0, 1.3, 4.7, DREWNO)
+	-- plecak odkrywcy ze zwiniętą mapą (widać go, gdy pet idzie przed graczem)
+	B("Plecak", 2.0, 1.9, 0.9, 0, 4.1, -2.0, KHAKI)
+	B("Klapa plecaka", 2.1, 0.7, 1.0, 0, 4.78, -2.0, DREWNO)
+	K("Zapięcie plecaka", 0.34, 0.34, 0.2, 0, 4.5, -2.5, ZOLTY)
+	W("Mapa", 0.5, 2.4, 0, 5.35, -2.0, KREM, RZ(90))
+	B("Wstążka mapy", 0.2, 0.56, 0.56, 0, 5.35, -2.0, CZERW)
+	GK("glowa", "Glowa", function()
+		K("Głowa", 3.4, 3.1, 3.1, 0, 6.7, 0.3, CZARNY)
+		for _, s in ipairs({ -1, 1 }) do
+			K("Obwódka oka", 1.3, 1.35, 0.5, s * 0.98, 7.0, 1.45, TURKUS)
+			oczko(s * 0.98, 7.0, 1.64, 0.42, C(60, 40, 30))
+			A(K("Powieka", 1.05, 1.1, 0.72, s * 0.98, 7.0, 1.74, TURKUS, nil, nil, 1), "powieka")
+		end
+		-- hełm korkowy odkrywcy z kwiatem
+		K("Hełm", 3.2, 2.0, 3.1, 0, 8.2, 0.3, KHAKI)
+		W("Hełm rondo", 4.1, 0.25, 0, 7.75, 0.45, C(230, 210, 164))
+		W("Hełm opaska", 3.25, 0.35, 0, 7.98, 0.3, DREWNO)
+		K("Hełm guzik", 0.45, 0.3, 0.45, 0, 9.2, 0.3, DREWNO)
+		K("Kwiat", 0.9, 0.9, 0.5, 1.35, 8.3, 1.3, CZERW)
+		K("Kwiat środek", 0.36, 0.36, 0.3, 1.38, 8.32, 1.55, ZOLTY)
+		Ko("Dziob", function()
+			-- duży, ale krótszy i gładki dziób: zielona nasada, pomarańczowy środek, czerwony czubek, ciemna linia zamknięcia
+			K("Dziób nasada", 2.05, 2.0, 1.3, 0, 6.3, 1.65, ZIEL)
+			K("Dziób", 1.9, 1.85, 2.9, 0, 6.2, 2.55, POMAR)
+			K("Dziób czubek", 1.45, 1.4, 1.3, 0, 5.98, 3.55, CZERW)
+			K("Dziób połysk", 0.5, 0.3, 1.8, 0, 7.02, 2.4, ZOLTY)
+			K("Dziób linia", 1.96, 0.14, 2.7, 0, 5.95, 2.6, C(120, 60, 30))
+			-- żart: dziób jest tak ciężki, że jedzie na podpórce z kółkiem
+			B("Widełki", 1.1, 0.2, 0.3, 0, 5.15, 3.5, DREWNO)
+			B("Podpórka", 0.24, 3.8, 0.24, 0, 3.2, 3.5, DREWNO)
+		end)
+	end)
+	Ko("Dziob", function()
+		W("Kółko", 1.6, 0.45, 0, 0.8, 3.5, C(120, 84, 56), RZ(90))
+		W("Kółko środek", 0.55, 0.5, 0, 0.8, 3.5, C(214, 180, 130), RZ(90))
+		B("Widelec kółka", 0.9, 0.2, 0.2, 0, 1.3, 3.5, DREWNO)
+	end)
 end
 m.WorldPivot = o
 
@@ -366,33 +456,49 @@ nowyPet("Ruin Idol", 3, C(194, 123, 255), "EPIC · JUNGLE EGG", -22)
 m:SetAttribute("BobAmp", 0)
 m:SetAttribute("Kolys", 0)
 do
-	local KAM, KAM_C, KAM_J, TURKUS, MECH, LISC, LISC_C = C(134, 136, 130), C(100, 102, 98), C(164, 166, 158), C(70, 236, 226), C(110, 170, 80), C(70, 150, 70), C(48, 112, 56)
+	local KAM, KAM_C, KAM_J, TURKUS, MECH, LISC, LISC_C, ZLOTO = C(134, 136, 130), C(100, 102, 98), C(164, 166, 158), C(70, 236, 226), C(110, 170, 80), C(70, 150, 70), C(48, 112, 56), C(240, 190, 70)
 	for _, s in ipairs({ -1, 1 }) do
-		B("Noga", 1.2, 1.4, 1.4, s * 0.8, 0.7, 0, KAM_C)
-		B("Stopa", 1.4, 0.5, 1.8, s * 0.8, 0.25, 0.25, KAM)
-		B("Ramię", 0.95, 2.5, 1.1, s * 2.1, 2.9, 0, KAM_J)
-		B("Pięść", 1.1, 0.9, 1.2, s * 2.1, 1.35, 0.1, KAM_C)
+		Ko(if s == 1 then "NogaL" else "NogaP", function()
+			B("Noga", 1.2, 1.4, 1.4, s * 0.8, 0.7, 0, KAM_C)
+			B("Stopa", 1.4, 0.5, 1.8, s * 0.8, 0.25, 0.25, KAM)
+		end)
+		Ko(if s == 1 then "RekaL" else "RekaP", function()
+			B("Bark", 1.15, 0.8, 1.3, s * 2.1, 4.0, 0, KAM)
+			B("Ramię", 0.95, 2.1, 1.1, s * 2.1, 2.75, 0, KAM_J)
+			B("Bransoleta", 1.05, 0.3, 1.2, s * 2.1, 1.95, 0, ZLOTO)
+			B("Pięść", 1.1, 0.9, 1.2, s * 2.1, 1.35, 0.1, KAM_C)
+		end)
+		K("Mech na barku", 0.9, 0.4, 0.9, s * 2.15, 4.45, -0.1, MECH)
 	end
 	B("Tułów", 3.2, 3.0, 2.3, 0, 2.9, 0, KAM)
 	B("Pas", 3.3, 0.5, 2.4, 0, 1.65, 0, KAM_C)
-	-- świecąca runa na piersi i liana przez ramię
+	B("Klamra pasa", 0.9, 0.7, 0.2, 0, 1.65, 1.22, ZLOTO)
+	A(B("Klejnot pasa", 0.4, 0.4, 0.12, 0, 1.65, 1.34, TURKUS, RZ(45), NEON), "puls", 2)
+	-- świecąca runa na piersi i na plecach, liana przez ramię
 	A(B("Runa piersi", 0.22, 1.0, 0.12, -0.28, 3.3, 1.2, TURKUS, RZ(25), NEON), "puls", 0)
 	A(B("Runa piersi", 0.22, 1.0, 0.12, 0.28, 3.3, 1.2, TURKUS, RZ(-25), NEON), "puls", 0)
+	A(B("Runa pleców", 0.22, 1.5, 0.12, 0, 3.1, -1.2, TURKUS, nil, NEON), "puls", 1)
+	A(B("Runa pleców", 1.1, 0.22, 0.12, 0, 3.5, -1.2, TURKUS, nil, NEON), "puls", 1)
+	A(B("Runa pleców", 0.7, 0.22, 0.12, 0, 2.6, -1.2, TURKUS, nil, NEON), "puls", 1)
 	B("Liana", 0.45, 4.3, 0.3, 0, 3.0, 1.24, LISC, RZ(42))
 	for i, q in ipairs({ { -1.2, 4.2 }, { 0.2, 2.9 }, { 1.3, 1.8 } }) do
 		K("Listek liany", 0.8, 0.45, 0.3, q[1], q[2], 1.42, if i % 2 == 0 then LISC else LISC_C, RZ(-30))
 	end
 	-- żart: tabliczka muzealna na sznurku
-	B("Sznurek", 0.08, 0.9, 0.08, 2.1, 1.0, 0.75, C(214, 180, 130))
-	local tabliczka = B("Tabliczka", 1.7, 1.1, 0.1, 2.15, 0.6, 0.85, C(250, 240, 214), RZ(-8))
-	local sg = Instance.new("SurfaceGui")
-	sg.Face, sg.SizingMode, sg.PixelsPerStud, sg.LightInfluence = Enum.NormalId.Back, Enum.SurfaceGuiSizingMode.PixelsPerStud, 60, 0
-	local tl = Instance.new("TextLabel")
-	tl.BackgroundTransparency, tl.TextScaled, tl.FontFace = 1, true, LUCKIEST
-	tl.Size, tl.Position = UDim2.fromScale(0.9, 0.9), UDim2.fromScale(0.05, 0.05)
-	tl.Text, tl.TextColor3 = "DO NOT\nTOUCH", C(200, 50, 50)
-	tl.Parent = sg
-	sg.Parent = tabliczka
+	Ko("RekaL", function()
+		B("Sznurek", 0.08, 0.9, 0.08, 2.1, 1.0, 0.75, C(214, 180, 130))
+		local tabliczka = B("Tabliczka", 1.7, 1.1, 0.1, 2.15, 0.6, 0.85, C(250, 240, 214), RZ(-8))
+		local sg = Instance.new("SurfaceGui")
+		sg.Face, sg.SizingMode, sg.PixelsPerStud, sg.LightInfluence = Enum.NormalId.Back, Enum.SurfaceGuiSizingMode.PixelsPerStud, 60, 0
+		local tl = Instance.new("TextLabel")
+		tl.BackgroundTransparency, tl.TextScaled, tl.FontFace = 1, true, LUCKIEST
+		tl.Size, tl.Position = UDim2.fromScale(0.9, 0.9), UDim2.fromScale(0.05, 0.05)
+		tl.Text, tl.TextColor3 = "DO NOT\nTOUCH", C(200, 50, 50)
+		tl.Parent = sg
+		sg.Parent = tabliczka
+		B("Tabliczka napis", 1.2, 0.14, 0.04, 2.15, 0.78, 0.92, C(200, 50, 50), RZ(-8))
+		B("Tabliczka napis", 1.0, 0.14, 0.04, 2.13, 0.45, 0.92, C(200, 50, 50), RZ(-8))
+	end)
 	-- poduszka mocy, na której unosi się głowa
 	local poduszka = A(W("Poduszka mocy", 2.4, 0.14, 0, 4.75, 0, TURKUS, nil, NEON), "puls", 1)
 	poduszka.Transparency, poduszka.CastShadow = 0.35, false
@@ -403,39 +509,50 @@ do
 	pyl.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.3), NumberSequenceKeypoint.new(1, 0) })
 	pyl.Color, pyl.LightEmission = ColorSequence.new(TURKUS), 1
 	pyl.Parent = poduszka
-	G("glowa", function()
+	GK("glowa", "Glowa", function()
 		B("Głowa", 4.8, 3.6, 3.5, 0, 7.0, 0, KAM_J)
 		B("Szczęka", 3.6, 0.5, 3.0, 0, 5.05, 0, KAM)
 		B("Czoło", 5.0, 0.7, 3.7, 0, 8.55, 0, KAM)
-		B("Łuk brwiowy", 4.4, 0.5, 0.5, 0, 7.95, 1.75, KAM_C)
+		B("Opaska czoła", 5.06, 0.26, 3.76, 0, 8.2, 0, ZLOTO)
+		B("Łuk brwiowy", 4.4, 0.5, 0.5, 0, 7.9, 1.75, KAM_C)
 		for _, s in ipairs({ -1, 1 }) do
-			B("Oczodół", 1.4, 1.1, 0.2, s * 1.1, 7.25, 1.72, KAM_C)
-			local oko = A(B("Oko", 1.05, 0.75, 0.2, s * 1.1, 7.25, 1.8, TURKUS, nil, NEON), "oko", s)
+			B("Oczodół", 1.4, 1.1, 0.2, s * 1.1, 7.2, 1.72, KAM_C)
+			local oko = A(B("Oko", 1.05, 0.75, 0.2, s * 1.1, 7.2, 1.8, TURKUS, nil, NEON), "oko", s)
 			swiatlo(oko, TURKUS, 5, 0.4)
 			B("Ucho", 0.7, 1.7, 1.3, s * 2.7, 7.0, 0, KAM)
-			K("Wąs z mchu", 1.5, 0.6, 0.6, s * 0.85, 6.12, 1.95, MECH, RZ(s * -14)) -- żart
+			W("Kolczyk", 0.9, 0.2, s * 2.95, 6.0, 0.1, ZLOTO, RZ(90))
+			K("Wąs z mchu", 1.5, 0.6, 0.6, s * 0.85, 6.1, 1.95, MECH, RZ(s * -14)) -- żart
+			A(B("Pęknięcie świecące", 0.1, 0.9, 0.06, s * 1.95, 6.1, 1.77, TURKUS, RZ(s * 22), NEON), "puls", 4)
 		end
-		B("Nos", 0.8, 1.4, 0.8, 0, 6.65, 1.95, KAM)
-		B("Usta", 2.4, 0.55, 0.2, 0, 5.72, 1.72, KAM_C)
+		B("Nos", 0.8, 1.4, 0.8, 0, 6.6, 1.95, KAM)
+		B("Usta", 2.4, 0.55, 0.2, 0, 5.7, 1.72, KAM_C)
 		for _, x in ipairs({ -0.84, -0.28, 0.28, 0.84 }) do
-			B("Ząb", 0.42, 0.4, 0.2, x, 5.76, 1.8, KAM_J)
+			B("Ząb", 0.42, 0.4, 0.2, x, 5.74, 1.8, KAM_J)
 		end
 		K("Mech", 1.6, 0.5, 1.4, -1.6, 8.95, 0.8, MECH)
 		K("Mech", 1.0, 0.4, 1.0, 1.9, 8.9, -0.6, MECH)
-		B("Pęknięcie", 0.1, 1.2, 0.06, 1.75, 8.0, 1.77, KAM_C, RZ(20))
-		B("Pęknięcie", 0.1, 0.8, 0.06, 1.98, 7.2, 1.77, KAM_C, RZ(-25))
+		K("Mech", 1.8, 1.2, 0.5, 0.9, 6.3, -1.75, MECH)
 		for i = -1, 1 do
-			A(B("Runa czoła", 0.5, 0.14, 0.1, i * 0.95, 8.55, 1.88, TURKUS, nil, NEON), "puls", i + 3)
-			A(B("Runa czoła", 0.14, 0.42, 0.1, i * 0.95, 8.55, 1.88, TURKUS, nil, NEON), "puls", i + 3)
+			A(B("Runa czoła", 0.5, 0.14, 0.1, i * 0.95, 8.6, 1.88, TURKUS, nil, NEON), "puls", i + 3)
+			A(B("Runa czoła", 0.14, 0.42, 0.1, i * 0.95, 8.6, 1.88, TURKUS, nil, NEON), "puls", i + 3)
 		end
-		-- pióropusz z liści z różowym kwiatkiem
-		for i, q in ipairs({ { 0, 3.4 }, { -22, 3.0 }, { 22, 3.0 }, { -44, 2.5 }, { 44, 2.5 } }) do
-			czesc("Liść pióropusza", Vector3.new(1.0, q[2], 0.4), CFrame.new(0, 8.8, -0.3) * RZ(q[1]) * CFrame.new(0, q[2] / 2, 0), if i % 2 == 1 then LISC else LISC_C, "kula")
-		end
-		K("Kwiat", 1.0, 1.0, 0.5, -0.5, 9.3, 0.35, C(255, 150, 200))
-		K("Kwiat środek", 0.4, 0.4, 0.3, -0.5, 9.3, 0.6, C(255, 226, 110))
+		-- spirala wyryta z tyłu głowy (widać ją, gdy pet idzie przed graczem)
+		A(B("Runa potylicy", 1.6, 0.2, 0.1, 0, 7.6, -1.78, TURKUS, nil, NEON), "puls", 5)
+		A(B("Runa potylicy", 0.2, 1.4, 0.1, -0.8, 7.0, -1.78, TURKUS, nil, NEON), "puls", 5)
+		A(B("Runa potylicy", 1.1, 0.2, 0.1, -0.25, 6.4, -1.78, TURKUS, nil, NEON), "puls", 5)
+		A(B("Runa potylicy", 0.2, 0.8, 0.1, 0.3, 6.7, -1.78, TURKUS, nil, NEON), "puls", 5)
+		Ko("Pioropusz", function() -- pióropusz z liści z czerwonymi końcami i różowym kwiatkiem
+			for i, q in ipairs({ { 0, 3.6 }, { -20, 3.2 }, { 20, 3.2 }, { -40, 2.7 }, { 40, 2.7 }, { -58, 2.1 }, { 58, 2.1 } }) do
+				local cf = CFrame.new(0, 8.8, -0.3) * RZ(q[1]) * CFrame.new(0, q[2] / 2, 0)
+				czesc("Liść pióropusza", Vector3.new(1.0, q[2], 0.4), cf, if i % 2 == 1 then LISC else LISC_C, "kula")
+				czesc("Koniec pióra", Vector3.new(0.7, 0.9, 0.42), cf * CFrame.new(0, q[2] / 2 - 0.35, 0), if i % 2 == 1 then C(240, 90, 60) else C(250, 170, 60), "kula")
+			end
+			K("Kwiat", 1.0, 1.0, 0.5, -0.5, 9.3, 0.35, C(255, 150, 200))
+			K("Kwiat środek", 0.4, 0.4, 0.3, -0.5, 9.3, 0.6, C(255, 226, 110))
+		end)
 	end)
 	-- EFEKTY EPICKIEGO PETA (mniejsze niż u legendarnego): cztery kamienie z runami krążące wokół głowy
+	efekt = true
 	for i = 0, 3 do
 		local a = i * math.pi / 2
 		for cz = 1, 2 do
@@ -468,90 +585,107 @@ nowyPet("Jaguar Cub", 4, C(255, 194, 61), "LEGENDARY · JUNGLE EGG", -26)
 m:SetAttribute("BobAmp", 0.08)
 m:SetAttribute("Kolys", 5)
 do
-	local ZLOTY, ZLOTY_C, KREM, CZARNY, TURKUS, ROZ, LISC, LISC_C, TUSZ = C(240, 180, 78), C(210, 146, 54), C(252, 236, 204), C(40, 34, 36), C(64, 224, 214), C(255, 150, 190), C(86, 170, 74), C(52, 120, 60), C(56, 36, 30)
-	-- trzy łapy na ziemi
-	for _, q in ipairs({ { -0.95, 1.5 }, { -1.05, -1.7 }, { 1.05, -1.7 } }) do
-		W("Noga", 1.0, 2.2, q[1], 1.3, q[2], ZLOTY)
-		K("Łapa", 1.3, 0.65, 1.5, q[1], 0.33, q[2] + 0.25, KREM)
-		for k = -1, 1, 2 do
-			B("Palec", 0.08, 0.3, 0.3, q[1] + k * 0.22, 0.3, q[2] + 0.92, ZLOTY_C)
-		end
-	end
-	-- prawa przednia łapa uniesiona, z pazurkami (grupa „lapa”: zamach przy skoku)
-	G("lapa", function()
-		W("Noga uniesiona", 1.0, 2.0, 1.0, 2.9, 2.4, ZLOTY, RX(114))
-		K("Łapa uniesiona", 1.35, 1.1, 1.25, 1.05, 2.5, 3.45, KREM)
-		for k = -1, 1 do
-			B("Pazurek", 0.12, 0.12, 0.5, 1.05 + k * 0.35, 2.5 + math.abs(k) * -0.05, 4.1, BIALY, CFrame.Angles(0, math.rad(k * 16), 0))
-		end
-	end)
-	K("Tułów", 3.1, 3.0, 4.7, 0, 3.4, -0.2, ZLOTY)
-	K("Brzuch", 2.2, 1.8, 3.6, 0, 2.7, 0, KREM)
-	K("Pierś", 2.1, 2.3, 1.4, 0, 3.5, 1.85, KREM)
-	-- rozety: czarna plama ze świecącym turkusowym środkiem (środki świecą falą od głowy do ogona)
-	local function rozeta(p: Vector3, srodekBryly: Vector3, nr: number)
+	local ZLOTY, ZLOTY_C, KREM, CZARNY, TURKUS, ROZ, LISC, LISC_C, TUSZ = C(246, 172, 58), C(214, 136, 40), C(255, 238, 206), C(40, 34, 36), C(64, 224, 214), C(255, 150, 190), C(86, 170, 74), C(52, 120, 60), C(56, 36, 30)
+	-- rozeta: czarna plama ze świecącym turkusowym środkiem (środki świecą falą od głowy do ogona)
+	local function rozeta(p: Vector3, srodekBryly: Vector3, nr: number, wielkosc: number?)
+		local w = wielkosc or 1
 		local na = (p - srodekBryly).Unit
-		czesc("Rozeta", Vector3.new(0.9, 0.9, 0.9), CFrame.new(p - na * 0.12), CZARNY, "kula")
-		A(czesc("Rozeta środek", Vector3.new(0.5, 0.5, 0.5), CFrame.new(p + na * 0.17), TURKUS, "kula"), "rozeta", nr)
+		czesc("Rozeta", Vector3.new(1.15, 1.15, 1.15) * w, CFrame.new(p - na * 0.2 * w), CZARNY, "kula")
+		A(czesc("Rozeta środek", Vector3.new(0.62, 0.62, 0.62) * w, CFrame.new(p + na * 0.16 * w), TURKUS, "kula", NEON), "rozeta", nr)
 	end
-	local ST = Vector3.new(0, 3.4, -0.2)
-	for _, s in ipairs({ -1, 1 }) do
-		rozeta(Vector3.new(s * 1.4, 3.8, 0.4), ST, 2)
-		rozeta(Vector3.new(s * 1.4, 3.9, -1.0), ST, 3)
-		rozeta(Vector3.new(s * 0.95, 4.35, -1.5), ST, 4)
-	end
-	rozeta(Vector3.new(-0.5, 4.8, 0.5), ST, 2)
-	rozeta(Vector3.new(0.45, 4.85, -0.5), ST, 3)
-	G("glowa", function()
-		K("Głowa", 4.2, 3.6, 3.6, 0, 6.7, 1.9, ZLOTY)
-		K("Pyszczek", 2.3, 1.5, 1.3, 0, 5.95, 3.35, KREM)
-		K("Nos", 0.62, 0.44, 0.4, 0, 6.3, 3.95, C(200, 110, 110))
-		K("Paszcza", 1.0, 0.75, 0.5, 0, 5.6, 3.75, C(150, 50, 60))
-		K("Język", 0.6, 0.3, 0.4, 0, 5.4, 3.82, ROZ)
-		local SG = Vector3.new(0, 6.7, 1.9)
-		for _, s in ipairs({ -1, 1 }) do
-			K("Policzek", 1.3, 1.1, 0.9, s * 1.85, 5.95, 2.5, KREM)
-			B("Kieł", 0.16, 0.34, 0.16, s * 0.34, 5.84, 3.94, BIALY)
-			oczko(s * 1.0, 7.05, 3.4, 0.56, TURKUS)
-			A(K("Powieka", 1.25, 1.36, 0.85, s * 1.0, 7.05, 3.52, ZLOTY, nil, nil, 1), "powieka")
-			B("Brew", 0.8, 0.16, 0.16, s * 1.0, 7.9, 3.42, TUSZ, RZ(s * -14)) -- zadziorna mina
-			for _, u in ipairs({ K("Ucho", 1.5, 1.5, 0.7, s * 1.6, 8.35, 1.7, CZARNY), K("Ucho środek", 0.9, 0.9, 0.5, s * 1.6, 8.35, 1.95, ROZ) }) do
-				A(u, "ucho", s)
-				u:SetAttribute("Os", Vector3.new(s * 1.3, 7.9, 1.7))
+	-- cztery grube łapy; prawa przednia robi zamach przy skoku (grupa „lapa”)
+	for _, q in ipairs({ { 1, 1.5, "LapaPrzodL" }, { -1, 1.5, "LapaPrzodP" }, { 1, -1.7, "LapaTylL" }, { -1, -1.7, "LapaTylP" } }) do
+		local function noga()
+			W("Noga", 1.15, 2.3, q[1] * 1.0, 1.35, q[2], if q[2] > 0 then ZLOTY else ZLOTY_C)
+			K("Łapa", 1.5, 0.72, 1.7, q[1] * 1.0, 0.36, q[2] + 0.25, KREM)
+			for k = -1, 1, 2 do
+				B("Palec", 0.08, 0.32, 0.3, q[1] * 1.0 + k * 0.25, 0.32, q[2] + 1.0, ZLOTY_C)
 			end
-			rozeta(Vector3.new(s * 0.95, 8.1, 2.5), SG, 1)
+			rozeta(Vector3.new(q[1] * 1.56, 1.9, q[2]), Vector3.new(q[1] * 1.0, 1.9, q[2]), 5, 0.7)
 		end
+		if q[3] == "LapaPrzodP" then
+			GK("lapa", q[3], noga)
+		else
+			Ko(q[3], noga)
+		end
+	end
+	K("Tułów", 3.3, 3.1, 4.8, 0, 3.5, -0.2, ZLOTY)
+	K("Brzuch", 2.3, 1.8, 3.6, 0, 2.75, 0, KREM)
+	K("Pierś", 1.9, 2.0, 1.1, 0, 3.45, 1.95, KREM)
+	K("Kępka na piersi", 0.7, 0.7, 0.45, 0, 4.2, 2.3, KREM, RZ(45))
+	local ST = Vector3.new(0, 3.5, -0.2)
+	for _, s in ipairs({ -1, 1 }) do
+		rozeta(Vector3.new(s * 1.5, 3.9, 0.5), ST, 2)
+		rozeta(Vector3.new(s * 1.5, 4.0, -1.1), ST, 3)
+		rozeta(Vector3.new(s * 1.0, 4.55, -1.7), ST, 4, 0.85)
+		rozeta(Vector3.new(s * 1.15, 3.6, -2.05), ST, 4, 0.85)
+	end
+	rozeta(Vector3.new(-0.55, 4.98, 0.55), ST, 2, 0.9)
+	rozeta(Vector3.new(0.5, 5.02, -0.6), ST, 3, 0.9)
+	rozeta(Vector3.new(-0.3, 4.75, -1.75), ST, 4, 0.8)
+	GK("glowa", "Glowa", function()
+		K("Głowa", 4.6, 3.9, 3.8, 0, 6.9, 1.9, ZLOTY)
+		K("Pyszczek", 2.5, 1.6, 1.4, 0, 6.1, 3.45, KREM)
+		K("Nos", 0.68, 0.48, 0.42, 0, 6.5, 4.1, C(200, 110, 110))
+		K("Paszcza", 1.05, 0.8, 0.5, 0, 5.72, 3.86, C(150, 50, 60))
+		K("Język", 0.62, 0.32, 0.4, 0, 5.5, 3.94, ROZ)
+		local SG = Vector3.new(0, 6.9, 1.9)
+		for _, s in ipairs({ -1, 1 }) do
+			K("Policzek", 1.4, 1.2, 0.9, s * 2.05, 6.1, 2.5, KREM)
+			K("Kosmyk policzka", 0.6, 0.42, 0.42, s * 2.5, 5.85, 2.35, KREM, RZ(s * 20))
+			K("Kosmyk policzka", 0.5, 0.38, 0.38, s * 2.48, 6.4, 2.25, KREM, RZ(s * -15))
+			B("Kieł", 0.17, 0.36, 0.17, s * 0.36, 5.96, 4.04, BIALY)
+			for i = 0, 1 do
+				B("Wąs", 0.95, 0.07, 0.07, s * 1.7, 6.2 - i * 0.28, 3.6, BIALY, RZ(s * (12 - i * 22)))
+				K("Kropka wąsów", 0.14, 0.14, 0.1, s * (0.7 + i * 0.22), 6.12 - i * 0.2, 4.08 - i * 0.06, TUSZ)
+			end
+			oczko(s * 1.1, 7.3, 3.5, 0.6, TURKUS)
+			A(K("Powieka", 1.34, 1.46, 0.9, s * 1.1, 7.3, 3.62, ZLOTY, nil, nil, 1), "powieka")
+			B("Brew", 0.85, 0.17, 0.17, s * 1.1, 8.18, 3.5, TUSZ, RZ(s * -14)) -- zadziorna mina
+			for _, u in ipairs({ K("Ucho", 1.6, 1.6, 0.75, s * 1.75, 8.65, 1.7, CZARNY), K("Ucho środek", 0.95, 0.95, 0.5, s * 1.75, 8.65, 1.97, ROZ) }) do
+				A(u, "ucho", s)
+				u:SetAttribute("Os", Vector3.new(s * 1.4, 8.2, 1.7))
+			end
+			rozeta(Vector3.new(s * 1.0, 8.4, 2.6), SG, 1, 0.8)
+			rozeta(Vector3.new(s * 1.6, 7.3, 0.6), SG, 1, 0.8)
+		end
+		rozeta(Vector3.new(0, 7.2, 0.02), SG, 1, 0.9)
 		-- wianek z kwiatów
 		for i = 0, 8 do
 			local a = i * 2 * math.pi / 9
-			local x, z = math.sin(a) * 1.55, 1.75 + math.cos(a) * 1.45
-			K("Liść wianka", 1.0, 0.45, 0.7, x, 8.22, z, if i % 2 == 0 then LISC else LISC_C, CFrame.Angles(0, a, 0))
+			local x, z = math.sin(a) * 1.65, 1.8 + math.cos(a) * 1.5
+			K("Liść wianka", 1.05, 0.48, 0.75, x, 8.52, z, if i % 2 == 0 then LISC else LISC_C, CFrame.Angles(0, a, 0))
 			if i % 3 ~= 1 then
-				K("Kwiat wianka", 0.75, 0.6, 0.75, x * 1.05, 8.5, z, if i % 2 == 0 then ROZ else BIALY)
-				K("Kwiat wianka środek", 0.3, 0.3, 0.3, x * 1.05, 8.72, z, C(255, 226, 110))
+				K("Kwiat wianka", 0.8, 0.62, 0.8, x * 1.05, 8.8, z, if i % 2 == 0 then ROZ else BIALY)
+				K("Kwiat wianka środek", 0.32, 0.32, 0.32, x * 1.05, 9.04, z, C(255, 226, 110))
 			end
 		end
 	end)
-	-- ogon w lianie z kwiatkiem na końcu (grupa „ogon”: macha)
+	-- ogon w paski, owinięty lianą, z kwiatkiem na końcu (grupa „ogon”: macha)
 	G("ogon", function()
-		local punkty = { Vector3.new(0, 3.9, -2.4), Vector3.new(0, 4.6, -3.3), Vector3.new(0.1, 5.6, -3.9), Vector3.new(0.3, 6.7, -4.0), Vector3.new(0.6, 7.6, -3.6) }
+		local punkty = { Vector3.new(0, 4.0, -2.5), Vector3.new(0, 4.7, -3.4), Vector3.new(0.1, 5.7, -4.0), Vector3.new(0.3, 6.8, -4.1), Vector3.new(0.6, 7.7, -3.7) }
 		for i, p in ipairs(punkty) do
-			czesc("Ogon", Vector3.new(0.95, 0.95, 0.95), CFrame.new(p), ZLOTY, "kula")
-			if i < #punkty then
-				local n = punkty[i + 1]
-				czesc("Ogon", Vector3.new(0.85, 0.85, (n - p).Magnitude), CFrame.lookAt((p + n) / 2, n), if i % 2 == 0 then ZLOTY else ZLOTY_C)
-				czesc("Liana ogona", Vector3.new(1.1, 1.1, 0.26), CFrame.lookAt((p + n) / 2, n), LISC, "kula")
-			end
+			Ko(if i <= 3 then "Ogon" else "OgonKoniec", function()
+				czesc("Ogon", Vector3.new(1.0, 1.0, 1.0), CFrame.new(p), if i % 2 == 0 then CZARNY else ZLOTY, "kula")
+				if i < #punkty then
+					local n = punkty[i + 1]
+					czesc("Ogon", Vector3.new(0.9, 0.9, (n - p).Magnitude), CFrame.lookAt((p + n) / 2, n), ZLOTY)
+					czesc("Liana ogona", Vector3.new(1.15, 1.15, 0.26), CFrame.lookAt((p + n) / 2, n), LISC, "kula")
+				end
+			end)
 		end
-		K("Ogon koniec", 0.9, 0.9, 0.9, 0.9, 8.1, -3.0, CZARNY)
-		K("Kwiat ogona", 0.9, 0.5, 0.9, 1.05, 8.55, -2.85, ROZ)
-		K("Kwiat ogona środek", 0.36, 0.36, 0.36, 1.08, 8.8, -2.82, C(255, 226, 110))
+		Ko("OgonKoniec", function()
+			K("Ogon koniec", 0.95, 0.95, 0.95, 0.9, 8.2, -3.1, CZARNY)
+			K("Kwiat ogona", 0.95, 0.5, 0.95, 1.05, 8.66, -2.95, ROZ)
+			K("Kwiat ogona środek", 0.38, 0.38, 0.38, 1.08, 8.92, -2.92, C(255, 226, 110))
+		end)
 	end)
 	-- żart: ryk „ROAR!”, a po nim ciche „mew”
-	dymek(0, "ROAR!", C(232, 69, 44), 3.4, 10.4, 2.4, 7.5)
-	dymek(1, "mew", C(47, 155, 232), 2.8, 8.8, 3.6, 3.6)
+	dymek(0, "ROAR!", C(232, 69, 44), 3.4, 10.8, 2.4, 7.5)
+	dymek(1, "mew", C(47, 155, 232), 2.8, 9.2, 3.6, 3.6)
 
 	-- EFEKTY LEGENDARNEGO PETA
+	efekt = true
 	-- 1. krąg mocy pod łapami z unoszącymi się iskrami i fala światła po lądowaniu
 	local krag = A(W("Krąg mocy", 7.0, 0.1, 0, 0.05, 0, C(110, 236, 214), nil, NEON), "krag")
 	krag.Transparency, krag.CastShadow = 0.74, false
@@ -579,7 +713,7 @@ do
 	-- 3. dżungla rośnie wokół niego: paprocie i kwiaty (kwiaty falują i rosną po ryku)
 	for i = 0, 9 do
 		local a = i * math.pi / 5 + 0.1
-		local r = if i % 2 == 0 then 2.75 else 2.35
+		local r = if i % 2 == 0 then 2.85 else 2.5
 		local x, z = math.sin(a) * r, math.cos(a) * r
 		if i % 2 == 0 then
 			for k = -1, 1 do
@@ -676,9 +810,9 @@ RUCHY["Jaguar Cub"] = function(t)
 		kwiat = exp(-((f - 1.5) / 0.3) ^ 2),
 		dymki = { [0] = pyk(f, 1.12, 2.5) * (1 + 0.05 * sin(t * 16)), [1] = pyk(f, 3.0, 4.3) },
 		g = {
-			glowa = wokol(Vector3.new(0, 5.2, 1.4), CFrame.Angles(rad(3) * sin(t * 1.3) - rad(16) * ryk, rad(9) * sin(t * 0.8) * (1 - ryk), rad(6) * sin(t * 1.1) * (1 - ryk))),
-			ogon = wokol(Vector3.new(0, 3.9, -2.3), CFrame.Angles(0, rad(20) * sin(t * 2.4) + rad(12) * ryk * sin(t * 16), rad(8) * sin(t * 1.7))),
-			lapa = wokol(Vector3.new(1, 3.3, 1.5), CFrame.Angles(-rad(8) * sin(t * 2) - rad(45) * sin(clamp((f - 0.5) / 0.7, 0, 1) * pi), 0, 0)),
+			glowa = wokol(Vector3.new(0, 5.4, 1.4), CFrame.Angles(rad(3) * sin(t * 1.3) - rad(16) * ryk, rad(9) * sin(t * 0.8) * (1 - ryk), rad(6) * sin(t * 1.1) * (1 - ryk))),
+			ogon = wokol(Vector3.new(0, 4.0, -2.4), CFrame.Angles(0, rad(20) * sin(t * 2.4) + rad(12) * ryk * sin(t * 16), rad(8) * sin(t * 1.7))),
+			lapa = wokol(Vector3.new(-1, 2.5, 1.5), CFrame.Angles(-rad(75) * sin(clamp((f - 0.5) / 0.7, 0, 1) * pi), 0, 0)),
 		},
 	}
 end
@@ -787,7 +921,7 @@ RunService.Heartbeat:Connect(function(dt)
 				cf = p.cf * CFrame.new(0, 6, 0.3) * CFrame.Angles(0, nr * 2 * pi / ile, 0) * CFrame.Angles(rad(32), 0, 0) * CFrame.new(sin(kat) * 4.3, 0, cos(kat) * 4.3)
 			elseif a == "zzz" then
 				local u = (t * 0.3 + nr / 3) % 1
-				cf = p.cf * CFrame.new(2.0 + u * 1.8, 8.0 + u * 3.2, 1.5)
+				cf = p.cf * CFrame.new(2.0 + u * 1.8, 8.6 + u * 3.2, 1.5)
 				if r.gui and r.napis then
 					r.gui.Size = UDim2.fromScale(0.8 + u * 1.4, 0.8 + u * 1.4)
 					r.napis.TextTransparency = if u < 0.15 then 1 - u / 0.15 elseif u > 0.7 then (u - 0.7) / 0.3 else 0

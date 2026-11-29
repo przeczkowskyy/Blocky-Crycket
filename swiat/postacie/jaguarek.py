@@ -16,6 +16,7 @@ import math
 
 from swiat.postacie.biblioteka.postac import Postac
 from swiat.postacie.pety_lesne import klip_radosc, klip_wyklucie, oczy
+from swiat.postacie import przebudowa_pawla
 
 ID = "jaguarek"
 
@@ -45,6 +46,14 @@ def _rozeta(p, x, y, z, bok):
 
 
 def zbuduj():
+    """Od 29.11.2026 (Paweł): bryły z przebudowy w Studio (przebudowa_pawla.py, przebudowa_dane/jaguarek.json), kości
+    i klipy jak dotąd. Bez pliku danych — dotychczasowe klocki (zbuduj_klocki)."""
+    if przebudowa_pawla.jest(ID):
+        return przebudowa_pawla.zbuduj(ID, "Jaguarek", _klipy, PALETA)
+    return zbuduj_klocki()
+
+
+def zbuduj_klocki():
     p = Postac(ID, "Jaguarek", typ="stwor", skala=1.0, faza=0.07, paleta=PALETA)
     p.kosc("Tulow", "Root", staw=(0, Y_TULOWIA, 0), czesc=TULOW, srodek=(0, 0, 0))
     p.kosc("Glowa", "Tulow", staw=(0, 1.08, 0.62), czesc=GLOWA, srodek=(0, 0.26, 0.3))
