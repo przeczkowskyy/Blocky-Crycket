@@ -1,0 +1,31 @@
+{
+ "id": "r-20261129-234623-75e3",
+ "tytul": "Bramy: tryb kinowy, klucz ze strażnika na ziemi; Las płaski (podgląd)",
+ "opis_md": "**Polecenie Pawła z Telegrama (29.11 wieczorem).** Wykonane i sprawdzone w Play: 12 z 12 punktów próby, konsola bez błędów.\n\n**1. Brama Leśna, scenka króla.** Przez całą scenkę są czarne pasy u góry i u dołu ekranu, jak przy otwieraniu jajka. Kamera stoi dalej niż wcześniej. Między odległymi ujęciami są cięcia zamiast przelotu przez pół placu, więc kamera już nie odwraca się od bramy w stronę kota. Pasy ma też sama scenka otwarcia bez króla.\n\n**2. Klucz ze strażnika krainy** (nakładka `swiat/bramy_krain`, na razie tylko w Studio, pytanie 133):\n- po pokonaniu strażnika klucz krainy wypada i spada na ziemię przed kotem;\n- przy kluczu świeci snop światła z wykrzyknikiem i pojawia się dymek „A KEY!”;\n- gdy gracz podejdzie, kot przysiada i podnosi klucz („SWAMP KEY!”), potem niesie go w łapie;\n- pod bramą gra ta sama scenka co przy Bramie Leśnej: skok, wbicie, przekręcenie, kłódka pęka, łańcuch spada, wrota się otwierają;\n- gdy gracz zostawi klucz na ziemi i pójdzie pod bramę sam, klucz przylatuje do łapy tuż przed scenką.\n\nPoprawka po pierwszej próbie: klucz lądował na szczycie kamiennego filaru areny. Teraz ląduje tylko na ziemi, na wysokości łap kota, a kamera wybiera stronę, której nie zasłania filar.\n\n**3. Las płaski, tylko podgląd** w `Workspace/LasPlaskiPodglad`, czyli kopia obok gry. Prawdziwy Las się nie zmienił.\n- Na każdej bryle jest sam kolor, bez tekstur.\n- Obrys jest wpisany na stałe w ściany klocków i grubszy niż w grze (0,24 studa zamiast 0,13).\n- Zrzuty pokazują po lewej obecny Las, po prawej podgląd.\n\n**Do decyzji:** który styl Lasu zostaje: tekstury bez szwów czy płaskie kolory z obrysem? Jeśli płaskie, przerobię Las, Bagno i Dżunglę według tych samych zasad i zdejmę obrys liczony w locie.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-29T23:46:23+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/LasPlaskiPodglad",
+   "etykieta": "Las płaski (podgląd)"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/bramy_krain/zrodla/ScenkaKrainy.luau",
+   "etykieta": "Scenka bram krain"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg",
+  "zrzut_6.jpg"
+ ],
+ "migawka": "20261129-220830-691b",
+ "pytanie": "Który styl Lasu zostaje: tekstury bez szwów (lewa strona) czy płaskie kolory z grubszym obrysem (prawa)?",
+ "gra": "bc"
+}
