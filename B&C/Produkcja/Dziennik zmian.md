@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Karola (miasteczko: sklep magiczny wrócił do Studio)
+- **Problem:** w `Workspace/MiasteczkoBazar` w Studio brakowało całej grupy `SklepMagiczny` (328 części: budynek, mag, `_Interakcja` z punktem E) — Paweł zauważył ok. 14:30; w `swiat/miasteczko_bazar/czesci.json` sklep był.
+- **Naprawa:** łatka `swiat/miasteczko_bazar/lataka_studio.py` z bazą „czesci.json bez sklepu” (najpierw `--sucho` i `--sprawdz`: usuwane 0, nowe 328, żadna z nich nie stała w Studio), punkty ChangeHistory przed i po, kontrola po łatce 328/328; miejsce zapisane (Team Create, wersja 663). W trybie Play sklep stoi (328 części po stronie serwera). Pliki w repozytorium bez zmian (mapa w `czesci.json` była poprawna).
+- **Przyczyna:** żaden skrypt w miejscu nie usuwa ani nie klonuje grupy sklepu ani modelu maga (przeszukane wszystkie skrypty: `SklepMagiczny`, `sklep_magiczny`, `Npc_sklep…` — tylko odczyty w `DaneBazaru`, `DaneNpc` i w `ShopClient` Pawła, który przy kliknięciu tylko sprawdza, czy trafiono w maga). Nasze łatki tego dnia raportowały „usuwane 0” w sklepie. Najbardziej prawdopodobne: ręczne usunięcie zaznaczonej grupy w Team Create albo jednorazowe polecenie spoza skryptów (np. kod wykonany przez MCP). Propozycja na przyszłość w [[Pytania otwarte]] (zablokowanie części miasteczka przed zaznaczeniem kliknięciem).
+
 ## 2026-11-29 · Claude Code u Karola (pety: limit części, plansze petów Dżungli z Blendera)
 - **Polecenie Karola** (sesja główna 18:59: „niechaj wgra wszystkie te pety, które zrobiłeś i przygotowałeś, bez problemu”; 19:30: „Leć od razu wszystko po kolei… Pamiętaj o naszym pipelinie z Blendera”).
 - **Limit części peta 45 → 150** (`swiat/pety_proba/testy/test_petow.py`, stała `LIMIT_CZESCI_PETA` z komentarzem o decyzji); testy pakietu petów 54/54. Odpowiedź pod pytaniem 129, dopisek pod D-177 (bez zmiany statusu).
