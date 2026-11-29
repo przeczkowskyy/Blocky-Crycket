@@ -420,6 +420,8 @@ def dane_pasa(m, skrot_danych, konf=None):
     # prostokąt „gracz jest w biomie” (pierwsze wejście → przelot) i prostokąt ratunku: domyślnie zakres części
     # mapy ± 10 / ± 150 st; biom za bramą poprzedniego (Bagno) zaczyna je od własnej bramy wejściowej
     wu1, wu2 = konf["wejscie_u"] if konf.get("wejscie_u") else (zu1 - 10, zu2 + 10)
+    if konf.get("wejscie_od_u") is not None and not konf.get("wejscie_u"):
+        wu1 = konf["wejscie_od_u"]                     # D-170: las zaczyna się za Bramą Leśną (Bagno, Dżungla: własne wejscie_u)
     ru1, ru2 = konf["ratunek_u"] if konf.get("ratunek_u") else (zu1 - 150, zu2 + 150)
     napis_t, napis_p = konf["napis_bramy"]
     tab_t, tab_p = konf["tabliczka"]
@@ -523,6 +525,10 @@ KONFIG = {
     "punkty_strumienia_u": PUNKTY_STRUMIENIA_U,
     "mgla_cel": MGLA_CEL,
     "wejscie_u": None,
+    # przejście pieszo (D-170, 29.11.2026): prostokąt „gracz jest w lesie” (pierwsze wejście → cutscenka D-077) zaczyna
+    # się za Bramą Leśną miasteczka — wrota x 1058,9, filary 1060,6 — a nie 10 st przed częściami lasu (x 1056 = jeszcze
+    # plac przed zamkniętą bramą: cutscenka Lasu ruszała u gracza, który podszedł do wrót)
+    "wejscie_od_u": -38.5,
     "ratunek_u": None,
     "napis_bramy": ("LOCKED", "Defeat the Grove Guardian"),
     "tabliczka": ("SWAMP — COMING SOON", "the next biome starts here"),

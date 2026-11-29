@@ -40,6 +40,7 @@ from swiat.biblioteka.scena import MATERIALY  # noqa: E402
 from swiat.biom_las import faktury  # noqa: E402
 from swiat.las_pas.generuj import FAKTURY_DODATKOWE, LIMIT, CEL, ODCINKI_RAPORTU, odcinek_raportu  # noqa: E402
 from swiat.las_pas.kontekst import KONTENER, Pas, U_MAX, U_MIN  # noqa: E402
+from swiat.las_pas.kulisy import PRZEJSCIE_POL, PRZEJSCIE_U  # noqa: E402
 from swiat.las_pas.zasady import Zasady, aabb  # noqa: E402
 
 HEX = re.compile(r"^[0-9A-F]{6}$")
@@ -234,8 +235,18 @@ def main():
                  and aabb(c)[0][0] - X0 <= -4.0 and aabb(c)[1][0] - X0 >= 964.0 and aabb(c)[1][1] >= 20 for c in sciany)
         if not ok:
             blad("brak niewidzialnej ściany na v = %d (od u −4 do 964)" % (zn * 38))
-    if not any(abs(c[2] - X0 + 5.0) < 1.01 and c[10] >= 76 for c in sciany):
-        blad("brak niewidzialnej ściany za bramą Pniaków (u −5)")
+    # u −5: dwa kawałki z przerwą na przejście z miasteczka (D-170) + dwie ściany wzdłuż korytarza (bez szpar)
+    for zn in (-1, 1):
+        brzegi = [(abs(aabb(c)[0][2] - Z0), abs(aabb(c)[1][2] - Z0)) for c in sciany
+                  if abs(c[2] - X0 + 5.0) < 1.01 and zn * (c[4] - Z0) > 0]
+        if not any(min(b) <= PRZEJSCIE_POL + 0.01 and max(b) >= 38.0 for b in brzegi):
+            blad("brak niewidzialnej ściany za bramą Pniaków (u −5, strona %+d, od |v| %.1f do 38)" % (zn, PRZEJSCIE_POL))
+        if not any(abs(abs(c[4] - Z0) - PRZEJSCIE_POL - 1.0) < 0.01 and zn * (c[4] - Z0) > 0
+                   and aabb(c)[0][0] - X0 <= PRZEJSCIE_U[0] + 0.01 and aabb(c)[1][0] - X0 >= -5.0 for c in sciany):
+            blad("brak ściany korytarza przejścia z miasteczka (strona %+d, u %.0f…−5)" % (zn, PRZEJSCIE_U[0]))
+    if any(abs(c[2] - X0 + 5.0) < 1.01 and aabb(c)[0][2] - Z0 < PRZEJSCIE_POL - 0.01 and aabb(c)[1][2] - Z0 > -PRZEJSCIE_POL + 0.01
+           for c in sciany):
+        blad("niewidzialna ściana u −5 zamyka przejście z miasteczka (|v| < %.1f)" % PRZEJSCIE_POL)
     if not any(abs(c[2] - X0 - 965.0) < 1.01 for c in sciany):
         blad("brak niewidzialnej ściany na końcu zapowiedzi Bagna (u 965)")
     obecne = {grupy[c[1]][len(KONTENER) + 1:] for c in cz}

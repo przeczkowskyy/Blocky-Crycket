@@ -323,8 +323,31 @@ def niewidzialne(s, U):
         # przedniego boku sali (wnętrze sali zamykają jej ściany z kolizją), wschodnia bez zmian
         za = g.get("sala_poza_polem", {}).get("zachodnia_sciana_od_z", pz0 - 2.0)
         s.blok("Niewidzialna ściana", (px0 - 1.5, 30.0, (za + pz1 + 2.0) / 2.0), (2.0, 60.0, pz1 + 2.0 - za), "biel", alfa=1.0)
-        s.blok("Niewidzialna ściana", (px1 + 1.5, 30.0, (pz0 + pz1) / 2.0), (2.0, 60.0, pz1 - pz0 + 4.0), "biel", alfa=1.0)
-    return 4
+        # 29.11.2026 (D-170, przejście pieszo do Lasu): wschodnia ściana ma przerwę |z − z bramy| < PRZEJSCIE_POL za Bramą
+        # Leśną, a od niej do brzegu pasa Lasu (x 72 = świat X 1066) biegną dwie ściany korytarza; dalej boki korytarza
+        # stawia generator Lasu (swiat/las_pas/kulisy.py, ta sama liczba). Zamknięta brama zatrzymuje wrotami z kolizją —
+        # otwiera je u siebie tylko gracz, który otworzył kłódkę (swiat/brama_klodka).
+        bz = _brama_lesna_z(U)
+        p = PRZEJSCIE_POL
+        lo, hi = pz0 - 2.0, pz1 + 2.0
+        for a, b_ in ((lo, bz - p), (bz + p, hi)):
+            s.blok("Niewidzialna ściana", (px1 + 1.5, 30.0, (a + b_) / 2.0), (2.0, 60.0, b_ - a), "biel", alfa=1.0)
+        xa, xb = px1 + 1.5, g["czesci_x"][1]
+        for zn in (-1, 1):
+            s.blok("Niewidzialna ściana", ((xa + xb) / 2.0, 30.0, bz + zn * (p + 1.0)), (xb - xa, 60.0, 2.0), "biel", alfa=1.0)
+    return 7
+
+
+# pół szerokości przejścia pieszo do Lasu (D-170) — musi się równać swiat/las_pas/kulisy.py → PRZEJSCIE_POL
+# (pilnuje test przejścia w swiat/brama_klodka/testy/test_brama.py)
+PRZEJSCIE_POL = 6.5
+
+
+def _brama_lesna_z(U):
+    for b in U["budynki"]:
+        if b.get("modul") == "brama_lesna":
+            return float(b["z"])
+    raise ValueError("uklad.json: brak Bramy Leśnej (modul brama_lesna)")
 
 
 # =========================================================================== start i ścieżki-kody

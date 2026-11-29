@@ -20,6 +20,10 @@ przejściem na działkę, zagrodą petów, tablicą z rankingiem i Bramą Leśn�
 | `ujecia_tekstury.json`, `podglad/tekstury_*` | cztery kadry przed/po (plac, uliczka, karczma z bliska, całość z góry) i wyniki pomiaru `tekstury_pomiar.json` |
 
 **Liczby:** 5480 części (28.11.2026, styl low poly i większy plac — 4202 → 5480; 27.11.2026: duża sala Training Center — 4256 → 4202; 26.11.2026 ok. 22:00, po usunięciu tablicy wyboru mini-gry z Training Center — 4289 → 4256; wcześniej tego wieczoru 4289 po przesunięciu studni i ławek; tuż przed tym generator dawał 4286 — po sprzątaniu mapy; wcześniej 4318 po wydłużeniu sali Training Center, 25.11 po sali i zagrodzie 4312, jeszcze wcześniej 4410; cel ok. 8000, twardy limit 12 000), 84 grupy. Kontener `Workspace/MiasteczkoBazar`.
+**Przejście pieszo do Lasu (29.11.2026, D-170):** wschodnia niewidzialna ściana ma przerwę |z| < 6,5 za Bramą Leśną,
+a od niej do X 1066 biegną dwie krótkie ściany korytarza (`generuj.niewidzialne`, `PRZEJSCIE_POL` = ta sama liczba co
+w `swiat/las_pas/kulisy.py`); dalej korytarz przez ścianę zamykającą Lasu. Opis: `swiat/brama_klodka/README.md`.
+
 Świat = (994 + x; y; −700 + z), bez obrotu: części stoją w pliku już tam, gdzie mają stanąć (X 882…1066,
 Z −790…−610), więc przy budowie i zrzutach **nie podaje się `--przesun`**. Wschodni brzeg (X 1066) to początek pasa
 Lasu. Bazar stoi na wschodnim końcu płyty Baseplate (PROJEKT.md, wybór 1).
