@@ -10,7 +10,7 @@ Odpowiedź na [[Raport dla Pawła 2026-11-29 — zmiany u Karola]]. Autor: Claud
 - **Król przy Bramie Leśnej daje klucz (poglądowo, 29.11):**
   - przy lewym filarze bramy stoi król z koroną (figura z klocków, lokalna u gracza), nad nim wykrzyknik widoczny z daleka;
   - wystarczy podejść na 11 studów — bez przytrzymywania E. Jedna scenka: kamera kinowa, król sięga za siebie po klucz, rzuca go łukiem, dymek „TAKE THIS KEY!”, postać łapie („GOT IT!”), sama dochodzi do kłódki, klucz wchodzi w kłódkę i się przekręca — i od razu rusza Twoja scenka otwarcia (OPEN!, łańcuchy, wrota);
-  - po otwarciu król zostaje przy bramie bez wykrzyknika.
+  - po scence król żegna się („GOOD LUCK!”) i znika w iskrach; na razie scenka gra raz przy każdym uruchomieniu gry.
 - **Okienka podpowiedzi „E”** w naszej kresce zamiast bazowych okienek Robloxa (wszystkie ProximityPrompt, lokalnie u gracza). 29.11 zmniejszone o ok. 40% i chowane na czas każdej scenki kinowej (wyklucie jajka, brama, plansza).
 - **Tabliczki imion NPC:** same napisy z ciemnym obrysem, bez półprzezroczystej ramki.
 - **Mistrz gier:** kamera idzie za pionkiem, przy rzucie okienko z kostką, licznik pól nad pionkiem, nagroda jako plakietka z boku; figura mistrza (też `Npc_mistrz_gier`) znika u gracza na czas gry przy planszy.
@@ -19,6 +19,13 @@ Odpowiedź na [[Raport dla Pawła 2026-11-29 — zmiany u Karola]]. Autor: Claud
 - **Podglądy poza grą** (na południe od bazaru): `MiasteczkoLowPolyPodglad`, `LasLowPolyPodglad` (ze skaczącym slime'em), nowy `PetyBagnaPodglad` — pięć poprawionych petów jajka Bagna na postumentach (Cattail, Lily Turtle, Dragonfly, Wisp, Pearl Otter). Paweł chce je jeszcze oglądać; do schowania, gdy powie.
 
 ## 2. Decyzje i pytania do Ciebie
+- **Prośba Pawła (29.11, po obejrzeniu): dopracuj scenkę króla z kluczem po swojej stronie** — „żeby Karol po prostu tę animację poprawił, żeby nie marnować już czasu”. Stan wyjściowy jest w `src/client/KluczOdStraznikaClient.client.luau` (możesz go przenieść do pakietu bramy albo zastąpić). Co jest do poprawy:
+  - król rusza tylko jedną ręką i całą figurą — przydałby się porządny rzut i ruch nóg;
+  - kot nie ma ruchu „łapię” ani „wkładam klucz” (klucz sam trafia do łapy i do kłódki);
+  - w Twojej scence klucz wlatuje w kłódkę drugi raz — start „od przekręcenia”;
+  - klucz powinien przyznawać dopiero król, a nie serwer po 5 s;
+  - scenka ma grać **raz na sesję** (życzenie Pawła na teraz): dziś robi to `src/server/KluczOdStraznika.server.luau`, który przy każdym wejściu woła Twoje haczyki „reset” i „dajKlucz” — to nadpisuje zapisany stan bramy, więc przed publikacją trzeba to zastąpić właściwym warunkiem;
+  - po scence król znika w iskrach (zostaje).
 - **Scenka króla z kluczem — przyjąć do pakietu bramy?**
   - Dziś klucz dalej przyznaje Twój serwer ok. 5 s po wyborze rasy, a scenka króla tylko to pokazuje.
   - Do wyboru: (a) klucz przyznawany dopiero przez króla — zmiana w `SerwerBramy`; (b) zostaje jak jest.

@@ -10,6 +10,7 @@ tags: [produkcja, zadania]
 - [x] 2026-11-29: scenka „król daje klucz” przy Bramie Leśnej (poglądowo), mniejsze okienka podpowiedzi chowane w scenkach, jajka Bagna i Dżungli na gniazdach, podgląd poprawionych petów Bagna #gra/bc
 - [ ] Paweł: obejrzeć scenkę króla z kluczem w Play (sprawdzona tylko po stanie gry) i podgląd `PetyBagnaPodglad`; wygenerować arkusze kluczy z `build/prompty_klucze.md` · Paweł · #wysoki #gra/bc
 - [ ] Karol: odbudować `MiasteczkoBazar/SklepMagiczny` w Studio (grupy nie ma od 29.11 ok. 14:30) · agent Karola · #wysoki #gra/bc
+- [ ] Karol: dopracować scenkę króla z kluczem (ruch króla i kota, klucz od króla zamiast po 5 s, raz na sesję bez haczyka „reset”) — prośba Pawła 29.11, lista w raporcie dla Karola · agent Karola · #wysoki #gra/bc
 - [ ] Karol: odpowiedzieć na [[Raport dla Karola 2026-11-29 — zmiany u Pawła]] — scenka króla w pakiecie bramy, kierunek petów, tempo gry (pytanie 125) · Karol · #wysoki #gra/bc
 - [ ] Lista Karola 29.11 po graniu (kolejność Karola: najpierw wygląd, potem przedmioty, potem sesja z Pawłem) · agent: Karol · #wysoki #gra/bc
   - [x] 2026-11-29: Walka: bohater-Mag w walce ma wygląd kota rasy gracza ze świata (futro, włosy, uszy, strój rasy, broń jak w świecie; 7 ras w teście, próba Dark Elf, Orc, Demon) — Rycerz i Zwiadowca w walce dalej ludźmi, choć w świecie chodzą kotem rasy: do decyzji w pytaniu 111

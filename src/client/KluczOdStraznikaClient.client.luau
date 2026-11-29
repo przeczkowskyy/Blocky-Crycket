@@ -5,6 +5,8 @@
 -- Poprawka po próbie: nie kopia maga ze sklepu (po sklonowaniu jego figury znikał budynek sklepu), tylko własny król
 -- z koroną w stylu naszych NPC z klocków; król stoi przy bramie CAŁY czas, przodem do nadchodzącego gracza; wszystko
 -- dzieje się w jednej scence — gracz niczego nie przytrzymuje: wystarczy podejść do króla.
+-- Kolejna poprawka (29.11): po scence król znika; scenka gra przy każdym uruchomieniu gry (na razie) — bramę zamyka
+-- i klucz daje na starcie src/server/KluczOdStraznika.server.luau haczykami testowymi pakietu bramy.
 --
 -- Jak się łączy z bramą Karola (pakiet swiat/brama_klodka, jego pliki BEZ zmian):
 --   • klucz przyznaje serwer bramy (atrybut gracza BramaKlucz); scenka pokazuje, skąd gracz go ma;
@@ -34,7 +36,7 @@ local MIEJSCE = Vector3.new(1050, 0, -707) -- tuż przy lewym filarze Bramy Leś
 local PATRZY_NA = Vector3.new(1036, 0, -700) -- skąd nadchodzi gracz
 local ZASIEG = 11 -- podejście na tyle studów zaczyna scenkę
 
-local stan = { krol = nil, trwa = false, gotowe = false }
+local stan = { krol = nil, trwa = false, gotowe = false, zniknal = false }
 
 local function wlaczone(): boolean
 	return gracz:GetAttribute("KluczOdStraznika") ~= false
@@ -406,10 +408,54 @@ local function graj()
 		sterowanieGracza:Enable()
 	end
 	stan.gotowe = true
-	stan.trwa = false
-	czekaj(0.5, function(u) -- król wraca do postawy przodem do placu
-		krol.ustaw(doGracza:Lerp(krol.spoczynek, u), 0, 0)
+	-- Paweł 29.11: po animacji król znika. Czekamy do końca scenki otwarcia bramy (Karola), potem król żegna się
+	-- dymkiem, kręci się, maleje i znika w iskrach.
+	local t2 = os.clock()
+	while os.clock() - t2 < 16 do
+		local ok3, st3 = pcall(function()
+			return sterowanie:Invoke("stan")
+		end)
+		if not (ok3 and type(st3) == "table" and st3.scena) and os.clock() - t2 > 1 then
+			break
+		end
+		task.wait(0.2)
+	end
+	-- scenka bramy oddaje kamerę w trybie, w jakim ją zastała (skryptowym, bo startuje w trakcie naszej scenki) —
+	-- próba 29.11: kamera zostawała zamrożona. Po jej końcu wracamy do kamery gracza.
+	if kam.CameraType == Enum.CameraType.Scriptable then
+		kam.CameraType, kam.FieldOfView = Enum.CameraType.Custom, fov
+	end
+	dymek(krol.kotwica, "GOOD LUCK!", C(96, 196, 84), 6.4, 1.3)
+	czekaj(0.5, function(u)
+		krol.ustaw(nil, math.rad(150) * math.sin(math.pi * u), 0) -- pożegnalne machnięcie
 	end)
+	task.wait(0.6)
+	local iskry = Instance.new("ParticleEmitter")
+	iskry.Rate, iskry.Lifetime, iskry.Speed = 0, NumberRange.new(0.5, 1), NumberRange.new(6, 12)
+	iskry.SpreadAngle = Vector2.new(180, 180)
+	iskry.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.6), NumberSequenceKeypoint.new(1, 0) })
+	iskry.Color, iskry.LightEmission = ColorSequence.new(C(255, 220, 110)), 1
+	iskry.Parent = krol.kotwica
+	krol.model.WorldPivot = krol.korzen
+	local baza = krol.korzen
+	czekaj(0.55, function(u)
+		local e = u * u
+		krol.model:ScaleTo(math.max(0.04, 1 - e))
+		krol.model:PivotTo(baza * CFrame.Angles(0, e * math.pi * 4, 0) + UP * (e * 1.5))
+	end)
+	iskry:Emit(30)
+	for _, d in ipairs(krol.model:GetDescendants()) do
+		if d:IsA("BasePart") then
+			d.Transparency = 1
+		elseif d:IsA("BillboardGui") or d:IsA("Highlight") then
+			d.Enabled = false
+		end
+	end
+	task.wait(1.1)
+	krol.model:Destroy()
+	stan.krol = nil
+	stan.zniknal = true
+	stan.trwa = false
 end
 
 ------------------------------------------------------------------ pilnowanie stanu
@@ -427,15 +473,22 @@ end)
 task.spawn(function()
 	while true do
 		if wlaczone() then
-			postawKrola() -- król stoi przy bramie cały czas
-			local krol = stan.krol
 			local maKlucz = gracz:GetAttribute("BramaKlucz") == true
 			local otwarta = gracz:GetAttribute("BramaOtwarta") == true
 			if otwarta then
 				stan.gotowe = true
 			elseif gracz:GetAttribute("BramaGotowa") == true and not stan.trwa then
-				stan.gotowe = false -- brama zamknięta (także po teście „reset”): scenka znów czeka
+				stan.gotowe = false -- brama zamknięta (także po „reset”): scenka znów czeka
+				stan.zniknal = false
 			end
+			-- król stoi przy bramie cały czas, dopóki brama jest zamknięta; po scence znika
+			if not otwarta and not stan.zniknal and gracz:GetAttribute("BramaGotowa") == true then
+				postawKrola()
+			elseif otwarta and stan.krol and not stan.trwa then
+				stan.krol.model:Destroy()
+				stan.krol = nil
+			end
+			local krol = stan.krol
 			local czeka = maKlucz and not otwarta and not stan.gotowe
 			if krol and not stan.trwa then
 				krol.wykrzyknik.Enabled = czeka
