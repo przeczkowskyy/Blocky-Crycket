@@ -18,7 +18,8 @@ tags: [produkcja, zadania]
   - [x] 2026-11-29: Okno „TWOJE PETY (PRÓBA)” i tablica w zagrodzie schowane przełącznikami w `swiat/pety_proba/ustawienia.json` (`pokaz_okno`, `pokaz_tablice`); zagroda dalej płaci, jajka działają, E opiekunki otwiera okno PETS Pawła; ulepszenia miejsc zagrody straciły przycisk — pytanie 127
 
 
-  - [ ] Otoczenie: miasteczko gotowe 29.11 (przedmieścia, dalsze dzielnice z wieżami, zamek na wzgórzu, góry po horyzont, ziemia pod tłem; +624 części, razem 5861); krainy (las, bagno, dżungla po bokach) — w toku 29.11
+  - [x] 2026-11-29: Otoczenie — miasteczko (przedmieścia, dzielnice, zamek, góry) i krainy (Las, Bagno, Dżungla: dalszy las, mokradła, dżungla z ruinami, wzgórza po horyzont, po ok. 600–700 części w osobnych kontenerach `*PasTlo`); boki Lasu dopełniane po odsunięciu tła miasteczka — w toku
+
 
   - [ ] Teleport do punktów w krainie (propozycja D-175)
   - [x] 2026-11-29: Fontanna — fontanna życzeń zamiast studni (niecka z wodą, złote rybki-monety, strumienie, złota ryba na szczycie), front wolny pod podpowiedź E; funkcja w propozycji D-174
