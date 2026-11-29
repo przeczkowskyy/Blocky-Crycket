@@ -7,6 +7,14 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] Lista Karola 29.11 po graniu (kolejność Karola: najpierw wygląd, potem przedmioty, potem sesja z Pawłem) · agent: Karol · #wysoki #gra/bc
+  - [ ] Walka: bohater gracza w walce ma wygląd jego postaci (rasa, strój), nie domyślnego kota klasy — w toku 29.11
+  - [ ] Podłoga miasteczka: tekstura wygląda „jak naklejony obrazek” (kafle bruku z widocznymi szwami i plamami)
+  - [ ] Zagroda petów: prawie niewidoczna, trawa położona losowymi prostokątami — do przerobienia
+  - [ ] Okno „TWOJE PETY (PRÓBA)” z pakietu próbnego schować — jest już zastępstwo (okno PETS)
+  - [ ] Otoczenie: za miasteczkiem dalsze miasto w tle (gracz ma czuć, że jest w środku miasta, nie na platformie); w krainach las ciągnący się daleko po bokach zamiast pustki — oszczędnie dla telefonu (bryły tła, mgła)
+  - [ ] Teleport do punktów w krainie (propozycja D-175)
+  - [ ] Fontanna: poprawić wygląd; funkcja w propozycji D-174
 - [ ] Balans 29.11, wdrożenie po wyborze Karola (pytanie 125): liczby broni puli i zestawów, Strażnicy, „litość” Strażnika, mieszane zagrody; wcześniej modele 3D części zestawów, miecze Wojownika puli, kowal: przedmiot dla każdej klasy · agent: Karol · #wysoki #gra/bc
 - [ ] Napisy po angielsku, dalej (pytanie 120): wskazówki celu (`swiat/wskazowki_gry`, np. „Brama otwarta — idź do Dżungli”), cutscenka biomu (nadtytuł, imiona strażników, POMIŃ, podpisy; tytuł biomu w repo już FOREST/SWAMP/JUNGLE, w Studio jeszcze stary), pakiety próbne w Studio (KowalProba „KUŹNIA”, PetyProba, TestWalki2); jedna angielska nazwa Kamienia Powrotu (w grze „Return Stone”) i miasteczka (na mapie „TOWN”, w danych „Crooked Town”) · agent: Karol · #mały #gra/bc
 - [ ] Ikony z 29.11 (79): 5 nie pasuje na model postaci (Karol 29.11: każdy element ma pasować na model) — Box Helm, Temple Guardian Helm, Parrot Cap i Net Veil Hat zasłaniają twarz, Bog Waders sięgają do pasa; poprawka jednym arkuszem ok. 3 kredyty (opis gotowy) po zgodzie Karola; potem wgranie do Roblox po „tak”, podpięcie pod sklep i ekwipunek (okna Pawła) i liczby z balansu; modele 3D według ikon (D-167) · Karol, agent Karola · #średni #gra/bc

@@ -919,3 +919,15 @@ Gra: bc
 - Kolejne krainy: 4 zestawy zbroi na krainę dla wszystkich zamiast 4 na klasę, do tego bronie każdej klasy — ok. 4 arkusze za Bagno i Dżunglę (ok. 12 kredytów) zamiast ok. 8 (ok. 24).
 - Zmienia: notatkę [[Przedmioty — pula Lv 1–10, 5 na slot (propozycja)]] (5 na slot dla każdej klasy, pytanie 94) i regułę roboczą kuźni „przedmioty tylko własnej klasy”.
 - Uwaga agenta (D-114): zgoda z poprawką — wspólna zbroja to mniej grafiki, każdy łup przydaje się każdemu graczowi i prostszy handel; broń musi zostać pod klasę, bo od niej zależą animacje ataku. Ryzyko: wszyscy w jednym najlepszym zestawie — przeciwwaga: zestawy różnią się statystykami (np. zestaw „mądry” daje Inteligencję, „zwinny” Zręczność), więc klasa wybiera swój, choć nie musi. Zestawy według krainy są zgodne z D-142, o ile kraina = przedział poziomów.
+
+### D-174 Fontanna: wrzucasz Rybki — historia, czasem przedmiot, potem zadania
+💡 propozycja · game design / miasteczko · 2026-11-29 · źródło: Karol na czacie 29.11 po graniu w Studio („Będzie ona miała funkcję, że możesz wrzucić tam pewną ilość rybek i usłyszeć jakąś historię. No i zamiast tej historii czasem może wydropić jakiś item albo coś. Do tego też mogą być questy”) · zaproponował: Karol (pomysł, bez podpisu), zapisał: Claude Code
+Gra: bc
+- Fontanna (dziś studnia na placu miasteczka) przyjmuje Rybki; zwykle opowiada krótką historię świata, czasem zamiast niej daje przedmiot; później może dawać zadania.
+- Uwaga agenta (D-114): zgoda — to tani „pochłaniacz” Rybek (dziś na końcu gry zostaje ok. 15% nieużytych) i powód, żeby wrócić do miasteczka. Losowy przedmiot za walutę z gry jest dozwolony; gdyby kiedyś szło za Robux, Roblox wymaga pokazania szans przed zakupem. Do ustalenia: cena wrzutu, szansa na przedmiot, ile historii na start.
+
+### D-175 Teleport do punktów w krainie (strefy, Strażnik)
+💡 propozycja · game design / teleport · 2026-11-29 · źródło: Karol na czacie 29.11 po graniu („żeby nie było jeszcze takiego rozwidlenia do tepania się konkretnie do muchomorków, konkretnie do bossa… znów muszę przejść całą tą ścieżkę, co może być trochę nużące dla gracza”) · zaproponował: Karol („zastanawiam się”), zapisał: Claude Code
+Gra: bc
+- Po wyborze krainy w Teleporcie gracz wybiera punkt: początek, strefy potworów (np. Muchomorniki, Troll) albo Strażnika.
+- Uwaga agenta (D-114): zgoda z poprawką — punkty odblokowywać dopiero po dojściu do nich pieszo pierwszy raz, żeby pierwsze przejście krainy (cutscenka, kolejne strefy) zostało; potem skrót oszczędza powtarzanie drogi po zakupach.
