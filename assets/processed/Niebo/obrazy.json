@@ -1,0 +1,91 @@
+{
+  "obrazy": {
+    "Niebo_Ft": {
+      "plik": "assets/processed/Niebo/Niebo_Ft.png",
+      "sha256": "b1ddac434c5551f0983f3337ae8d16ea25dbcbbb3e0ccc5121feae57e7355a8f",
+      "operacja": "75eb5fe0-f9b0-47d5-b387-03b73b96a977",
+      "operacja_sha256": "b1ddac434c5551f0983f3337ae8d16ea25dbcbbb3e0ccc5121feae57e7355a8f",
+      "wgrano": "2026-11-29 20:14",
+      "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i ikony do gry bez pytania; sesja główna 29.11: „walić standardowe niebo Roblox i dodać jakieś ciekawsze, kreskówkowe”; 29.11 ok. 20:00: „Tak - zrób wszystko co konieczne”",
+      "decal": "90650184531635",
+      "moderacja_decal": "Approved",
+      "obraz": "100495971484917",
+      "wgrany_sha256": "b1ddac434c5551f0983f3337ae8d16ea25dbcbbb3e0ccc5121feae57e7355a8f",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "Niebo_Bk": {
+      "plik": "assets/processed/Niebo/Niebo_Bk.png",
+      "sha256": "66a2b3bc146163a6ba245f5926960e89486b3d192f31a001f818c129a4654742",
+      "operacja": "ea3876e2-9f71-4c53-847d-0da528f9c79f",
+      "operacja_sha256": "66a2b3bc146163a6ba245f5926960e89486b3d192f31a001f818c129a4654742",
+      "wgrano": "2026-11-29 20:14",
+      "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i ikony do gry bez pytania; sesja główna 29.11: „walić standardowe niebo Roblox i dodać jakieś ciekawsze, kreskówkowe”; 29.11 ok. 20:00: „Tak - zrób wszystko co konieczne”",
+      "decal": "90837059086629",
+      "moderacja_decal": "Approved",
+      "obraz": "72043600668740",
+      "wgrany_sha256": "66a2b3bc146163a6ba245f5926960e89486b3d192f31a001f818c129a4654742",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "Niebo_Lf": {
+      "plik": "assets/processed/Niebo/Niebo_Lf.png",
+      "sha256": "c985a367f1a7e2243480f0a778ef3ddde934c5b3742eb7b6446b33c2443f5d75",
+      "operacja": "76dd8a75-bcdd-4f0e-923c-229863f64f42",
+      "operacja_sha256": "c985a367f1a7e2243480f0a778ef3ddde934c5b3742eb7b6446b33c2443f5d75",
+      "wgrano": "2026-11-29 20:14",
+      "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i ikony do gry bez pytania; sesja główna 29.11: „walić standardowe niebo Roblox i dodać jakieś ciekawsze, kreskówkowe”; 29.11 ok. 20:00: „Tak - zrób wszystko co konieczne”",
+      "decal": "104332901143271",
+      "moderacja_decal": "Approved",
+      "obraz": "130856610054772",
+      "wgrany_sha256": "c985a367f1a7e2243480f0a778ef3ddde934c5b3742eb7b6446b33c2443f5d75",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "Niebo_Rt": {
+      "plik": "assets/processed/Niebo/Niebo_Rt.png",
+      "sha256": "eb3d5808366d328d685c3b39f57a64723dfa1ab6fe8f38765785c0942e4f50cc",
+      "operacja": "f09286e3-9e23-4b38-aea5-e1a693a4c1e9",
+      "operacja_sha256": "eb3d5808366d328d685c3b39f57a64723dfa1ab6fe8f38765785c0942e4f50cc",
+      "wgrano": "2026-11-29 20:14",
+      "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i ikony do gry bez pytania; sesja główna 29.11: „walić standardowe niebo Roblox i dodać jakieś ciekawsze, kreskówkowe”; 29.11 ok. 20:00: „Tak - zrób wszystko co konieczne”",
+      "decal": "97342531332654",
+      "moderacja_decal": "Approved",
+      "obraz": "137620575101974",
+      "wgrany_sha256": "eb3d5808366d328d685c3b39f57a64723dfa1ab6fe8f38765785c0942e4f50cc",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "Niebo_Up": {
+      "plik": "assets/processed/Niebo/Niebo_Up.png",
+      "sha256": "117d5c7c35dc3ca96bdf27661000e6cb3c1ef5071142520bed6e0c501d6aa873",
+      "operacja": "4313c2ef-1761-4c43-ac71-b22b559e7d5f",
+      "operacja_sha256": "117d5c7c35dc3ca96bdf27661000e6cb3c1ef5071142520bed6e0c501d6aa873",
+      "wgrano": "2026-11-29 20:14",
+      "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i ikony do gry bez pytania; sesja główna 29.11: „walić standardowe niebo Roblox i dodać jakieś ciekawsze, kreskówkowe”; 29.11 ok. 20:00: „Tak - zrób wszystko co konieczne”",
+      "decal": "77899759349257",
+      "moderacja_decal": "Approved",
+      "obraz": "136678843284595",
+      "wgrany_sha256": "117d5c7c35dc3ca96bdf27661000e6cb3c1ef5071142520bed6e0c501d6aa873",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "Niebo_Dn": {
+      "plik": "assets/processed/Niebo/Niebo_Dn.png",
+      "sha256": "fdb3919f9b9e1b5e92462fc6d281b5046a25896505f6c2dbafe98b7536cbd6a8",
+      "operacja": "12faae83-b0e8-4320-88f7-40306fdbf753",
+      "operacja_sha256": "fdb3919f9b9e1b5e92462fc6d281b5046a25896505f6c2dbafe98b7536cbd6a8",
+      "wgrano": "2026-11-29 20:15",
+      "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i ikony do gry bez pytania; sesja główna 29.11: „walić standardowe niebo Roblox i dodać jakieś ciekawsze, kreskówkowe”; 29.11 ok. 20:00: „Tak - zrób wszystko co konieczne”",
+      "decal": "75047249127329",
+      "moderacja_decal": "Approved",
+      "obraz": "127560112135185",
+      "wgrany_sha256": "fdb3919f9b9e1b5e92462fc6d281b5046a25896505f6c2dbafe98b7536cbd6a8",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    }
+  },
+  "opis_zestawu": "B&C: kreskówkowe niebo (skybox)",
+  "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i ikony do gry bez pytania; sesja główna 29.11: „walić standardowe niebo Roblox i dodać jakieś ciekawsze, kreskówkowe”; 29.11 ok. 20:00: „Tak - zrób wszystko co konieczne”",
+  "opis": "Obrazy wgrane do Roblox. Rejestr pisze tools/wgraj_obrazy.py — nie edytować ręcznie."
+}

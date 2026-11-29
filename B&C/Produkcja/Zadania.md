@@ -7,6 +7,9 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [x] 2026-11-29: kreskówkowe niebo (`Lighting.NieboKreskowka`, `swiat/niebo/`), tekstury Lasu, Bagna i Dżungli bez szwów (23 obrazy LpS*), dźwięk kliknięć wszystkich przycisków (`DzwiekiUIClient`) — sesja główna 29.11 #gra/bc
+- [ ] Stały ciemny obrys obiektów w krainach (Paweł, sesja 29.11: „obrysy na stałe, nie silnikiem”) — próba trzech sposobów na wycinku Lasu (Highlight na grupach, ramki na ścianach klocków, siatka z Blendera z obrysem), wybór po zrzutach · agent Karola · #wysoki #gra/bc
+- [ ] Dźwięki napełniania drzewka umiejętności i animacja ładowania przy zakupie (sesja 29.11) — okna Pawła (`SkillTreeClient`, `ShopClient`) · Paweł · #mały #gra/bc
 - [ ] Paweł i Karol: obejrzeć film scenki „król daje klucz” (panel) i scenki bramy do Bagna; uwagi do ruchu króla i kota · Paweł, Karol · #wysoki #gra/bc
 - [ ] Paweł: arkusz kluczy Pustyni (klucz, kłódka, ogniwo) — pytanie 132 · Paweł · #średni #gra/bc
 - [x] 2026-11-29: podgląd przebudowy pięciu petów jajka Dżungli ze stopniami ruchu według rzadkości (`PetyDzungliPodglad`) i pokaz rzadkości przy wykluciu legendarnego i epickiego peta (D-176) #gra/bc

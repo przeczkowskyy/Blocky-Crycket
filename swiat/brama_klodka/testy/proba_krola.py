@@ -57,7 +57,7 @@ KOD = {
         'kot = lok ~= nil and lok:FindFirstChild(lp.Name) ~= nil, klucz = lp:GetAttribute("BramaKlucz"), '
         'otwarta = lp:GetAttribute("BramaOtwarta"), kamera = tostring(workspace.CurrentCamera.CameraType), '
         'animate = a and not a.Disabled, kotwica = r and r.Anchored, zamek = workspace:FindFirstChild("BramaKlodkaZamek") ~= nil, '
-        'odmowa = K and K:GetAttribute("OdmowaSerwera") })'),
+        'odmowa = K and K:GetAttribute("OdmowaSerwera"), czasy = K and K:GetAttribute("KrolCzasy") })'),
     "etap": K + 'return tostring(K and K:GetAttribute("KrolScena")) .. "|" .. tostring(game:GetService("Players").LocalPlayer:GetAttribute("BramaKlucz"))',
     "wybor_stan": (H + 'local lp = game:GetService("Players").LocalPlayer local g = lp.PlayerGui:FindFirstChild("ClassSelect") '
                    'return H:JSONEncode({ ekran = g ~= nil and g.Enabled, klasa = lp:GetAttribute("Class") or false, '
@@ -139,7 +139,9 @@ def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film):
         klip = not r["is_error"]
     luau(KOD_BK["pokonal"], "Server")
     t0 = time.time()
-    e = czekaj(lambda: (lambda v: v if v.endswith(":niesie") else None)(luau(KOD_BK["etap"], "Client").strip('"')), 25, 0.2)
+    # po wyrzucie klucza scenka pod bramą może ruszyć od razu (gracz stoi w zasięgu) — liczy się każdy etap po „klucz”
+    e = czekaj(lambda: (lambda v: v if v.startswith("bagno:") and not v.endswith(":klucz") else None)(
+        luau(KOD_BK["etap"], "Client").strip('"')), 45, 0.2)
     punkt("B02", bool(e), "wyrzut klucza od strażnika: %s po %.1f s" % (e, time.time() - t0))
     # gracz stoi w zasięgu startu scenki (przedbramie ± 14 st) — scenka rusza sama po wyrzucie klucza
     etapy, t1 = [], time.time()

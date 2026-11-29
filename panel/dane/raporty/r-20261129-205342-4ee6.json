@@ -1,0 +1,30 @@
+{
+ "id": "r-20261129-205342-4ee6",
+ "tytul": "Bramy krain: klucz od strażnika i otwarcie bramy do Bagna (propozycja)",
+ "opis_md": "**Bramy krain: klucz od strażnika i otwarcie bramy do Bagna (propozycja)**\n\nZadanie Pawła: animacje otwierania kolejnych bram w duchu Bramy Leśnej, „każdy boss wyrzuca klucz do następnej bramy”.\n\nCo widać na planszy (brama na końcu Lasu, do Bagna):\n1. Na bramie wisi **kłódka-żaba** i zardzewiały łańcuch ze szlamem (modele z arkusza Pawła) zamiast żółtego klocka.\n2. Po wygranej ze Strażnikiem Gaju w miejscu strażnika błyska i **klucz Bagna (liść lilii z latarenką) leci do łap kota** („SWAMP KEY!”).\n3. Pod bramą kot skacze, wbija klucz i wisi na nim, „OPEN!”, kłódka pęka z **„RIBBIT!”** i zielonymi iskrami, łańcuch spada, **wrota otwierają się na zawiasach** (dziś znikały).\n\nTak samo działa brama do Dżungli (kłódka z wężem, „HISSS!”) i do Pustyni (arkusza Pustyni jeszcze nie ma — złoty klucz z klocków). Na razie to nakładka: pakiety krain są bez zmian, zdjęcie jednego kontenera przywraca dzisiejsze znikanie wrót.\n\nPróba w Play: brama do Bagna od wyrzutu klucza do otwarcia, bez błędów (próbowana tylko brama do Bagna).\n\nPytania w sejfie: skąd klucz po walce (błysk po walce czy już na ekranie walki), arkusz Pustyni, nakładka czy na stałe.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-29T20:53:42+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/BramyKrain",
+   "etykieta": "Bramy krain (nakładka)"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/bramy_krain/README.md",
+   "etykieta": "Opis pakietu"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Pytania otwarte.md",
+   "etykieta": "Pytania 131–133"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Czy klucz ma wylatywać ze strażnika po walce (jak teraz), czy już na ekranie walki?",
+ "gra": "bc"
+}
