@@ -6,7 +6,12 @@
 -- Co dochodzi: poza bohatera (skrzydła rozłożone jak peleryna, świecące końce lotek), jeden żart — za duży kapelusz
 -- nocnego stróża zsunięty na jedno oko, z lampionem dyndającym na czubku — jedno oko wielkie, drugie przymknięte,
 -- krzaczaste brwi, złoty półksiężyc na piersi.
--- Model poglądowy bez szkieletu, w kontenerze Workspace/PetLasuPodglad (atrybut Wygenerowane), obok petów Bagna.
+-- Drugi pet (Paweł: „zrób na razie Acorny tylko”): Acorny (żołędziak, pospolity), wzór dotychczasowy
+-- assets/refs/pety_las/zoledziak_obroty.jpg (żołądź w czapce z daszkiem, listek, ręce-patyczki). Zostaje wszystko to,
+-- dochodzi mały leśny rycerz: miecz z patyka uniesiony w górę, peleryna z liścia, zadziorna mina z jedną brwią
+-- w górze i szczerbatym uśmiechem; żart — plaster na brzuchu i kawałek czapki odgryziony przez wiewiórkę.
+-- Pospolity, więc bez świateł i iskier.
+-- Modele poglądowe bez szkieletu, w kontenerze Workspace/PetLasuPodglad (atrybut Wygenerowane), obok petów Bagna.
 --   Uruchomienie: python tools/studio_mcp.py luau tools/studio/pet_lasu_podglad.luau   (ponowne = odbudowa)
 local CHS = game:GetService("ChangeHistoryService")
 local RunService = game:GetService("RunService")
@@ -26,7 +31,7 @@ local kont = Instance.new("Folder")
 kont.Name = NAZWA
 kont:SetAttribute("Wygenerowane", true)
 kont:SetAttribute("Autor", "Paweł (Claude Code), 2026-11-29")
-kont:SetAttribute("Opis", "Podgląd przebudowy Glow Owl; nie jest częścią gry")
+kont:SetAttribute("Opis", "Podgląd przebudowy petów Lasu (Glow Owl, Acorny); nie jest częścią gry")
 kont.Parent = workspace
 
 local function C(r: number, g: number, b: number): Color3
@@ -86,9 +91,9 @@ local function swiatlo(c: Part, kol: Color3, zasieg: number, moc: number)
 	l.Parent = c
 end
 
--- postument epickiego peta z podpisem
-do
-	local kol = C(176, 110, 240)
+-- postument w kolorze rzadkości z podpisem
+local function postument(x: number, kol: Color3, tytul: string, podtytul: string)
+	local X0 = X0 + x
 	local post = Instance.new("Part")
 	post.Name, post.Shape = "Postument", Enum.PartType.Cylinder
 	post.Size, post.CFrame = Vector3.new(0.9, 9, 9), CFrame.new(X0, Y0 + 0.45, Z0) * CFrame.Angles(0, 0, math.pi / 2)
@@ -100,7 +105,7 @@ do
 	blat.Parent = kont
 	local bb = Instance.new("BillboardGui")
 	bb.Size, bb.StudsOffsetWorldSpace, bb.LightInfluence, bb.Adornee = UDim2.fromScale(11, 2.4), Vector3.new(0, -2, 4.9), 0, blat
-	for i, t in ipairs({ "Glow Owl — new look", "EPIC · FOREST EGG" }) do
+	for i, t in ipairs({ tytul, podtytul }) do
 		local l = Instance.new("TextLabel")
 		l.BackgroundTransparency, l.TextScaled = 1, true
 		l.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
@@ -113,6 +118,7 @@ do
 	end
 	bb.Parent = blat
 end
+postument(0, C(176, 110, 240), "Glow Owl — new look", "EPIC · FOREST EGG")
 
 local FIOLET, FIOLET_C, FIOLET_J = C(96, 68, 150), C(66, 46, 110), C(140, 110, 200)
 local KREM, POMAR, ZLOTO, NOC = C(244, 228, 196), C(255, 160, 40), C(255, 204, 64), C(44, 54, 130)
@@ -192,14 +198,95 @@ for i, q in ipairs({ { -3.6, 5.6, 1.0 }, { 3.9, 3.6, 1.2 }, { -3.2, 2.2, 1.6 }, 
 end
 m.WorldPivot = o
 
+------------------------------------------------------------ Acorny — pospolity: mały leśny rycerz
+m = Instance.new("Model")
+m.Name = "Acorny"
+m.Parent = pety
+o = CFrame.new(X0 + 13, Y0 + 1.08, Z0)
+postument(13, C(170, 176, 190), "Acorny — new look", "COMMON · FOREST EGG")
+do
+	local SKORA, SKORA_J, CZAPKA, CZAPKA_J, PATYK, LISC, TUSZ = C(226, 156, 82), C(246, 200, 124), C(118, 74, 46), C(160, 106, 66), C(104, 66, 44), C(96, 172, 80), C(70, 40, 30)
+	-- peleryna z liścia: duży liść na plecach i róg odwiany w bok
+	B("Peleryna", 3.6, 3.8, 0.24, 0, 2.9, -1.75, LISC, CFrame.Angles(math.rad(-8), 0, 0))
+	B("Peleryna żyłka", 0.16, 3.4, 0.1, 0, 2.9, -1.9, C(150, 214, 110), CFrame.Angles(math.rad(-8), 0, 0))
+	B("Peleryna róg", 1.8, 2.6, 0.22, -2.5, 2.5, -1.3, C(84, 156, 72), CFrame.Angles(0, math.rad(-35), math.rad(-24)))
+	B("Peleryna czubek", 1.0, 1.0, 0.22, -3.3, 1.5, -0.95, C(84, 156, 72), CFrame.Angles(0, math.rad(-35), math.rad(20)))
+	K("Węzeł", 0.7, 0.55, 0.5, 0, 4.65, 1.45, LISC)
+	B("Węzeł koniec", 0.3, 0.7, 0.14, -0.3, 4.2, 1.5, LISC, RZ(-22))
+	B("Węzeł koniec", 0.3, 0.6, 0.14, 0.3, 4.25, 1.5, LISC, RZ(24))
+	-- nóżki i czubek żołędzia między nimi
+	for _, s in ipairs({ -1, 1 }) do
+		K("Nóżka", 0.95, 1.4, 0.95, s * 0.8, 0.7, 0, SKORA)
+		K("Stopa", 1.1, 0.5, 1.3, s * 0.85, 0.25, 0.25, C(206, 138, 70))
+	end
+	K("Czubek żołędzia", 1.0, 1.0, 1.0, 0, 1.05, 0, SKORA_J)
+	-- żołądź: korpus, jaśniejszy dół, połysk
+	K("Korpus", 3.8, 4.4, 3.5, 0, 3.2, 0, SKORA)
+	K("Korpus dół", 3.2, 2.6, 3.0, 0, 2.2, 0.12, SKORA_J)
+	K("Połysk", 0.5, 1.4, 0.3, -1.25, 3.7, 1.25, C(255, 222, 160))
+	-- zadziorna twarz: jedna brew w górze, druga zmarszczona, szczerbaty uśmiech, rumieńce
+	for _, s in ipairs({ -1, 1 }) do
+		K("Oko", 0.86, 0.95, 0.4, s * 0.72, 3.85, 1.62, BIALY)
+		K("Tęczówka", 0.6, 0.68, 0.3, s * 0.72, 3.82, 1.76, C(96, 54, 36))
+		K("Źrenica", 0.32, 0.38, 0.2, s * 0.72, 3.82, 1.86, C(40, 24, 22))
+		K("Błysk", 0.2, 0.2, 0.12, s * 0.72 - 0.14, 3.98, 1.92, BIALY)
+		K("Rumieniec", 0.55, 0.32, 0.2, s * 1.25, 3.3, 1.5, C(255, 150, 140))
+	end
+	B("Brew w górze", 0.85, 0.2, 0.2, -0.72, 4.62, 1.6, TUSZ, RZ(14))
+	B("Brew zmarszczona", 0.85, 0.2, 0.2, 0.72, 4.36, 1.66, TUSZ, RZ(18))
+	B("Uśmiech", 1.3, 0.14, 0.14, 0.05, 3.05, 1.72, TUSZ, RZ(6))
+	B("Uśmiech kącik", 0.4, 0.14, 0.14, 0.78, 3.2, 1.66, TUSZ, RZ(40))
+	B("Ząb", 0.3, 0.3, 0.14, -0.2, 2.88, 1.74, BIALY)
+	B("Ząb", 0.3, 0.3, 0.14, 0.35, 2.9, 1.73, BIALY)
+	-- plaster na brzuchu (twardziel po przejściach)
+	B("Plaster", 0.95, 0.3, 0.12, -1.05, 2.25, 1.68, C(250, 222, 190), RZ(40))
+	B("Plaster", 0.95, 0.3, 0.12, -1.05, 2.25, 1.7, C(250, 222, 190), RZ(-40))
+	-- czapka z daszkiem naciągnięta zawadiacko, z prążkami; kawałek odgryziony przez wiewiórkę
+	local cz = CFrame.new(0, 5.55, 0) * RZ(-7)
+	czesc("Czapka", Vector3.new(4.5, 2.7, 4.3), cz, CZAPKA, "kula")
+	czesc("Czapka spód", Vector3.new(4.5, 0.5, 4.3), cz * CFrame.new(0, -0.55, 0), CZAPKA, "walec")
+	czesc("Daszek", Vector3.new(4.2, 0.4, 3.4), cz * CFrame.new(0.3, -0.7, 1.5), C(96, 60, 38), "walec")
+	for i = -2, 2 do
+		czesc("Prążek", Vector3.new(0.3, 2.3, 0.2), cz * CFrame.Angles(0, math.rad(i * 26), 0) * CFrame.new(0, 0.25, 2.02) * CFrame.Angles(math.rad(-24), 0, 0), CZAPKA_J, "kula")
+	end
+	czesc("Odgryziony kawałek", Vector3.new(1.25, 1.1, 0.5), cz * CFrame.new(-1.4, 0.55, 1.42) * CFrame.Angles(math.rad(-20), math.rad(-40), 0), C(76, 44, 30), "kula")
+	czesc("Ślad zęba", Vector3.new(0.4, 0.4, 0.3), cz * CFrame.new(-1.15, 1.0, 1.6), C(76, 44, 30), "kula")
+	czesc("Ślad zęba", Vector3.new(0.4, 0.4, 0.3), cz * CFrame.new(-1.9, 0.15, 1.25), C(76, 44, 30), "kula")
+	czesc("Ogonek", Vector3.new(0.5, 1.3, 0.5), cz * CFrame.new(0.2, 1.75, 0) * RZ(-14), PATYK)
+	czesc("Listek", Vector3.new(1.8, 1.0, 0.24), cz * CFrame.new(1.2, 2.3, 0) * RZ(24), LISC, "kula")
+	czesc("Listek żyłka", Vector3.new(1.4, 0.1, 0.26), cz * CFrame.new(1.2, 2.3, 0) * RZ(24), C(150, 214, 110))
+	-- prawa ręka-patyk (po prawej dla patrzącego) uniesiona z mieczem z patyka
+	B("Ramię", 0.32, 2.2, 0.32, 2.35, 4.45, 0.4, PATYK, RZ(-38))
+	for _, k in ipairs({ -30, 0, 30 }) do
+		B("Paluszek", 0.16, 0.5, 0.16, 3.05, 5.5, 0.4, PATYK, RZ(-38 + k))
+	end
+	B("Miecz", 0.3, 4.2, 0.3, 3.15, 7.5, 0.4, C(206, 170, 120), RZ(-6))
+	B("Miecz czubek", 0.3, 0.6, 0.3, 3.4, 9.75, 0.4, C(226, 196, 150), RZ(-6) * CFrame.Angles(0, 0, math.rad(45)))
+	K("Jelec z listka", 1.5, 0.5, 0.26, 3.0, 6.05, 0.4, LISC, RZ(-6))
+	B("Sęk", 0.2, 0.2, 0.34, 3.2, 8.2, 0.42, PATYK)
+	-- lewa ręka oparta na biodrze: dwa odcinki
+	B("Ramię", 0.32, 1.5, 0.32, -2.4, 3.1, 0.4, PATYK, RZ(-42))
+	B("Przedramię", 0.32, 1.3, 0.32, -2.35, 2.2, 0.55, PATYK, RZ(48))
+	for _, k in ipairs({ -30, 30 }) do
+		B("Paluszek", 0.16, 0.45, 0.16, -1.85, 1.85, 0.7, PATYK, RZ(48 + k + 90))
+	end
+end
+m.WorldPivot = o
+
 local RUCH = [[
 local RunService = game:GetService("RunService")
-local m = script.Parent:WaitForChild("Pety"):WaitForChild("Glow Owl")
-local cf = m:GetPivot()
+local lista = {}
+for i, m in ipairs(script.Parent:WaitForChild("Pety"):GetChildren()) do
+	if m:IsA("Model") then
+		table.insert(lista, { m = m, cf = m:GetPivot(), faza = i * 1.7 })
+	end
+end
 local t = 0
 RunService.Heartbeat:Connect(function(dt)
 	t += dt
-	m:PivotTo(cf * CFrame.new(0, 0.14 * math.abs(math.sin(t * 2.4)), 0) * CFrame.Angles(0, math.rad(9) * math.sin(t * 1.1), math.rad(3) * math.sin(t * 2)))
+	for _, p in ipairs(lista) do
+		p.m:PivotTo(p.cf * CFrame.new(0, 0.14 * math.abs(math.sin(t * 2.4 + p.faza)), 0) * CFrame.Angles(0, math.rad(9) * math.sin(t * 1.1 + p.faza), math.rad(3) * math.sin(t * 2 + p.faza)))
+	end
 end)
 ]]
 if not RunService:IsRunning() then
