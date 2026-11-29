@@ -6,6 +6,9 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-30 · Claude Code u Pawła (raport dla Karola z nocy 29/30.11)
+- Paweł: „rzuć Karolowi raport oraz przekaż, co ewentualnie po jego zgodzie jego agent może zrobić”. W [[Raport dla Karola 2026-11-29 — zmiany u Pawła]] doszła sekcja 0: co się zmieniło, co czeka na decyzję Karola, dziewięć zadań dla jego agenta w kolejności. Ten sam skrót jako raport w panelu.
+
 ## 2026-11-30 · Claude Code u Pawła (stare przedmioty schowane w ekwipunku; propozycja losowych statystyk)
 - **Polecenie Pawła:** „usuń stare przedmioty z ekwipunku, bo tam się na razie pokazują” oraz „żeby statystyki itemów nie były z góry przypisane, tylko losowo dobierane… zależne od tieru biomu albo poziomu przedmiotu… dwa takie same itemy, ale różne statystyki”.
 - **Ekwipunek:** `src/client/EkwipunekStan.luau` — gdy klasa gracza ma nowe zbroje, stare przedmioty katalogu na ciało ludzika nie trafiają do slotów ani plecaka, a leżące tam znikają. To widok: serwer dalej je pamięta. Sprawdzone w Play (Mag): w plecaku został tylko nowy przedmiot, sloty pokazują nowe zbroje.
