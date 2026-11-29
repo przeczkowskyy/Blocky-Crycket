@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Karola (zielsko na placu)
+- **Agent:** `swiat/miasteczko_bazar/kepki_trawy.py` (wołany z `generuj.py`, siatka zajętości sceny, grupki przy przeszkodach, ustalone ziarno), kontrola nr 8 w `sprawdz.py`, `lataka_studio.py` ustawia CanQuery = false dla `Rekwizyty/Zielsko` (opcja `--tylko-zapytania` po pełnej przebudowie). Miasteczko 5706 → 5997 części; testy zielone; Studio zapis 637. Efekt widać z bliska (5–15 st); z dalszej odległości prawie znika.
+
+## 2026-11-29 · Claude Code u Pawła (poglądowe obrysy mapy, NPC i stworzeń w jednej rozgrywce)
+- **Polecenie Pawła:** „dodaj mi poglądowo ciemne obrysy na mapę w tej sesji oraz na stworzenia, NPC”.
+- **Jak:** `tools/studio/obrysy_podglad.luau`, uruchamiany w trakcie Play po stronie klienta (`studio_mcp.py luau … --dm Client`). Ciemny obrys (Highlight, tusz 2E2022) dostaje ok. 24 najbliższych kamerze obiektów z map i kontenerów gry (budynki, drzewa, skały, płoty, leża, NPC, potwory z `*PasGra/Widoki`, pety); stworzenia i NPC mają pierwszeństwo. Lista odświeża się co pół sekundy. Obrysy sali wyboru klasy i planszy mistrza gier są na ten czas wyłączane, gdy kamera jest daleko, żeby zmieścić się w limicie 31.
+- **Nic nie jest zapisane** w miejscu ani w plikach Karola — obrysy znikają po zatrzymaniu Play; wyłączenie w trakcie: atrybut gracza `ObrysyPodglad = false`.
+- **Sprawdzone w Play w lesie:** 30 włączonych Highlightów (w limicie), obrysy na leżach, arenie, bramie Bagna, detalach i dwóch potworach. Pierwsza wersja miała błąd liczenia (66 obrysów, silnik część pomijał) — poprawione.
+- **Wniosek dla przebudowy (zadanie Karola, punkt o konturze):** Highlight wystarcza do pokazu, ale nie obejmie całej mapy naraz — docelowo kontur z geometrii.
 ## 2026-11-29 · Claude Code u Karola (boki Lasu; prośba o ciekawszą podłogę)
 - **Boki Lasu** (agent): `swiat/miasteczko_bazar/dalekie_miasto.py` odcina tło miasta po stronie Lasu (−155 części, miasteczko 5706), `swiat/biomy/dalekie_tlo.py` — Las ma pełne boki (752 części, gęstość jak w Dżungli); zapis Studio 633.
 - **Karol:** „W mieście również dodaj jakieś tekstury do podłogi, na przykład jakieś trawy pomiędzy tym, jakieś pęknięcia, żeby to nie wyglądało takie plain, takie repeating”. Bruk v2 narysowany skryptem (10 × 10 kamieni na kafel w kilku odcieniach, pęknięcia, kępy trawy i mech w fugach, bez szwów) — podgląd u Karola, wgranie po jego zgodzie; kępki trawy i kwiatki 3D na placu robi agent.
