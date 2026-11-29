@@ -6,6 +6,18 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Karola (bramy: tryb kinowy, klucz ze strażnika na ziemi; Las płaski — podgląd)
+- **Polecenie Pawła z Telegrama** (komenda /promot, uruchomiona u Karola o 21:39): Las podglądowo bez tekstur, „sam kolor na dany obiekt” i cięższe obwódki wpisane w model; klucz krainy wypada ze strażnika, postać go zbiera i wkłada do dziurki, z tą samą animacją co przy Bramie Leśnej; przy bramie Karola kamera dalej, tryb kinowy z dwoma czarnymi paskami jak przy jajku, bez kamery odwróconej od bramy. Agent panelu zrobił kod i podgląd, ale o 22:09 zatrzymał go limit 30 min; resztę (poprawka, próba, raport) dokończył Claude Code u Karola.
+- **Brama Leśna** (`swiat/brama_klodka/zrodla/KotScenki.luau`, `KrolBramy.luau`, `ScenkaBramy.luau`): `Kot.kino()` dokłada czarne pasy (9% ekranu, jak w scence jajka) na całą scenkę króla i na samodzielną scenkę otwarcia. Ujęcia są dalej i wyżej, a między odległymi kadrami są cięcia zamiast przelotu, więc brama zostaje w kadrze.
+- **Bramy krain** (`swiat/bramy_krain/zrodla/ScenkaKrainy.luau`, `KlientBramKrain.client.luau`) — nowe stany klucza:
+  - `lezy`: klucz spada ze strażnika na ziemię przed kotem; świeci snop, jest wykrzyknik i dymek „A KEY!”;
+  - `podnosi`: gracz podchodzi, kot przysiada i bierze klucz;
+  - `niesie`: kot niesie klucz pod bramę, gdzie gra ta sama scenka co dotąd.
+  Gdy gracz pójdzie pod bramę bez klucza, klucz przylatuje do łapy przed scenką. Pierwsza próba pokazała klucz na szczycie filaru areny (13 studów), więc miejsce upadku liczy się teraz tylko na ziemi, na wysokości łap kota, i bez przeszkody po drodze; kamera wybiera stronę bez zasłony. Stałe `PODNIESIENIE` i `UPADEK_PRZED` są na razie w module, nie w `dane.py`.
+- **Las płaski** (`tools/studio/las_plaski_podglad.luau`): kopia krótkiej mapy Lasu w `Workspace/LasPlaskiPodglad`, 800 studów za grą. Na każdej bryle sam kolor bez tekstur, obrys 0,24 studa wpisany decalami w ściany. Prawdziwy `LasPas` się nie zmienił. Zrzuty porównawcze: `tools/studio/las_plaski_ujecia.json`; migawka 3D 20261129-220830-691b.
+- **Narzędzie** `tools/studio_zrodla.py` (napisał je agent panelu): porównanie i wdrożenie pojedynczych skryptów do własnego kontenera w Studio. Nie nadpisuje cudzej wersji bez `--wymus`.
+- **Próba w Play** (`swiat/brama_klodka/testy/proba_krola.py --bramy-krain`, nowy punkt B02a: klucz leży i zostaje podniesiony): 12/12, konsola czysta. Raport r-20261129-234623-75e3 w panelu z pytaniem o styl Lasu. Studio zapisane, bez publikacji.
+
 ## 2026-11-29 · Claude Code u Pawła (zestawy Lasu na kocie, ikony 2D w Indexie)
 - **Polecenie Pawła:** „no to dawaj, wrzucaj modele oraz ikonki, tylko niech ikonki są 2D, wycięte z referencji, a nie 3D, bo nie pasują do okien sklepu”.
 - **Modele:** `src/shared/StrojeKota.luau` ma teraz 50 przedmiotów w 10 zestawach — do Ucznia i Tropiciela doszło osiem zestawów Lasu (pula Lv 1–10) według ikon Karola: Mag — Homebody Wizard (lejek, szlafrok w gwiazdki), Picnic Mage (kapelusz z gazety, peleryna z obrusa), Night Sage (szlafmyca, szata z zasłony), Alchemist (turban, kamizelka z fiolkami); Zwiadowca — Vagabond (kaptur z worka, kurtka z kory), Mushroom Picker (czapka grzybiarza, kamizelka z kieszeniami), Lumberjack (opaska z łopianu, kubrak w kratę), Poacher (kaptur kłusownika, płaszcz z mchu). Wspólne bryły (korpus, rękawy, pas, but, kaptur) robią funkcje, przedmiot dokłada swój znak rozpoznawczy.
