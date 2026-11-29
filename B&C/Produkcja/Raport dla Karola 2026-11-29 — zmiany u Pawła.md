@@ -19,9 +19,10 @@ Odpowiedź na [[Raport dla Pawła 2026-11-29 — zmiany u Karola]]. Autor: Claud
 - **Podglądy poza grą** (na południe od bazaru): `MiasteczkoLowPolyPodglad`, `LasLowPolyPodglad` (ze skaczącym slime'em), nowy `PetyBagnaPodglad` — pięć poprawionych petów jajka Bagna na postumentach (Cattail, Lily Turtle, Dragonfly, Wisp, Pearl Otter). Paweł chce je jeszcze oglądać; do schowania, gdy powie.
 
 ## 2. Decyzje i pytania do Ciebie
-- **Cztery zadania od Pawła dla Twojego agenta (wieczór 29.11), wszystkie w [[Zadania]] na górze:**
+- **Pięć zadań od Pawła dla Twojego agenta (wieczór 29.11), wszystkie w [[Zadania]] na górze:**
   - dopracować całą animację Bramy Leśnej (król z kluczem + otwarcie kłódki);
   - zrobić animacje otwierania pozostałych bram (przejścia do kolejnych krain) w tym samym duchu;
+  - zbudować klucze, kłódki i łańcuchy według arkuszy Pawła w `assets/refs/klucze/` (Las — żołądź, Bagno — liść lilii z latarenką i kłódka-żaba, Dżungla — złota głowa bożka i kłódka z wężem);
   - dopracować animację trafienia rzadkich petów (legendarny, epicki) w scence jajka — plik Pawła, masz jego zgodę na zmiany;
   - dopracować animacje samych rzadkich petów (klipy i efekty rzadkości przy pecie w grze).
   - Paweł: przy bramie i przy trafieniu peta można najpierw zaprojektować efekt w Claude Design i dopiero przenieść do Robloxa, „żeby była jak najlepsza”.

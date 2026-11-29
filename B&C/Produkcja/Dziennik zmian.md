@@ -11,6 +11,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Zadania.md:** zadanie o scence króla rozszerzone na całą animację Bramy Leśnej; dwa nowe — animacja trafienia rzadkich petów w `JajkoKoroweClient` (plik Pawła, zgoda Pawła na zmiany) i animacje rzadkich petów (klipy + efekty rzadkości w grze). Z zadania o planszach petów Dżungli wypadł dublujący się fragment o efektach.
 - **Raport dla Karola 2026-11-29:** te trzy zadania na początku sekcji 2.
 - **Dopisek (Paweł: „dodaj jeszcze animacje pozostałych bram w zadaniach dla jego agenta”):** czwarte zadanie — animacje otwierania pozostałych bram między krainami; dopisane też w raporcie.
+- **Arkusze kluczy (Paweł: „dorzuć mu to jeszcze jako referencje do budowania kluczy”):** trzy arkusze Pawła w `assets/refs/klucze/` (Las, Bagno, Dżungla — klucz w czterech widokach, kłódka, ogniwo łańcucha) z opisem w `CZYTAJ.md`; piąte zadanie dla agenta Karola — zbudować je i użyć w animacjach bram.
 
 ## 2026-11-29 · Claude Code u Pawła (pety Dżungli dopracowane i wgrane do gry; dźwięki i komiksowy pokaz wyklucia)
 - **Polecenie Pawła:** „popraw te pety z jajka dżungli, ulepsz je i potem zaimplementuj zmienione pety do gry… wygeneruj sobie dźwięki crackowania jajka, ewentualnie zabierz skądś, oraz dźwięki przy animacji tych najrzadszych petów… żeby efekty były bardziej komiksowe, może zbuduj ją sobie w Claude Designie”; potem: „przed wgraniem petów popraw jeszcze… tukan żeby miał troszkę krótszy ten nos… wszystkie je ulepsz… i wtedy dopiero je wgrywasz”.
