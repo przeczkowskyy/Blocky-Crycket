@@ -406,16 +406,6 @@ local promien = RaycastParams.new()
 promien.FilterType = Enum.RaycastFilterType.Exclude
 promien.IgnoreWater = false
 
-local function usunTowarzysza(p: Player)
-	local t = towarzysze[p]
-	if t then
-		animowane[t.u] = nil
-		efekty[t.u] = nil
-		t.model:Destroy()
-		towarzysze[p] = nil
-	end
-end
-
 local function ziemia(punkt: Vector3): number?
 	local r = workspace:Raycast(punkt + Vector3.new(0, 6, 0), Vector3.new(0, -24, 0), promien)
 	return r and r.Position.Y
@@ -426,77 +416,115 @@ local function kat(a: number, b: number, t: number): number
 	return a + d * t
 end
 
-local function aktualizujTowarzyszy(dt: number, ukryte: boolean)
-	local wyklucz = { lokalne }
-	for _, p in Players:GetPlayers() do
-		if p.Character then
-			table.insert(wyklucz, p.Character)
+-- 29.11.2026 (Paweł: „kiedy mamy np. dwa pety, tylko jeden za nami chodzi”; agent Pawła — zmiana w tym pliku na
+-- polecenie Pawła): okno Pets ma dwa sloty, a stan gracza zna jednego aktywnego peta, więc pet ze slotu 2 nie miał
+-- modelu. Serwer okna (src/server/OknoPetow.server.luau) pisze go w atrybucie gracza PetAktywny2; tutaj idzie za
+-- graczem po drugiej stronie (lustrzane w_bok). To tylko obraz: premii, zapisu ani zagrody nie zmienia (pytanie 103).
+-- W bloku do … end, żeby nie dokładać zmiennych lokalnych skryptu (limit lokalnych).
+local usunTowarzysza, aktualizujTowarzyszy
+do
+	local ATRYBUT_DRUGIEGO = "PetAktywny2"
+	local drudzy = {} -- pet ze slotu 2 okna Pets (towarzysze = slot 1, jak dotąd)
+
+	local function usun(tablica, p: Player)
+		local t = tablica[p]
+		if t then
+			animowane[t.u] = nil
+			efekty[t.u] = nil
+			t.model:Destroy()
+			tablica[p] = nil
 		end
 	end
-	promien.FilterDescendantsInstances = wyklucz
-	local kamera = workspace.CurrentCamera
-	local obecni = {}
-	for _, p in Players:GetPlayers() do
-		obecni[p] = true
-		local petId = p:GetAttribute(S.atrybut_aktywnego)
-		local postac = p.Character
-		local hrp = postac and postac:FindFirstChild("HumanoidRootPart")
-		local hum = postac and postac:FindFirstChildOfClass("Humanoid")
-		local dane = danePeta(petId)
-		local widac = dane ~= nil and hrp ~= nil and hum ~= nil and hum.Health > 0 and p:GetAttribute(AG.czeka) ~= true
-			and not ukryte and not (p == gracz and wylegaSie)
-			and (kamera == nil or (kamera.CFrame.Position - hrp.Position).Magnitude < PP.promien_widocznosci)
-		local t = towarzysze[p]
-		if t and (not widac or t.pet ~= petId) then
-			usunTowarzysza(p)
+
+	function usunTowarzysza(p: Player)
+		usun(towarzysze, p)
+		usun(drudzy, p)
+	end
+
+	-- jeden pet jednego gracza: bok = po której stronie idzie; mozna = false chowa go (walka, scenka, za daleko)
+	local function krokTowarzysza(tablica, p: Player, petId: any, bok: number, hrp: any, hum: any, mozna: boolean, dt: number)
+		local dane = if mozna then danePeta(petId) else nil
+		local t = tablica[p]
+		if t and (dane == nil or t.pet ~= petId) then
+			usun(tablica, p)
 			t = nil
 		end
-		if widac then
-			local cf = hrp.CFrame
-			local cel = (cf * CFrame.new(PP.w_bok, 0, PP.w_tyl)).Position
-			local y = ziemia(cel) or (hrp.Position.Y - hum.HipHeight - hrp.Size.Y / 2)
-			cel = Vector3.new(cel.X, y + (PP.unoszenie[petId] or 0), cel.Z)
-			if not t then
-				local model, u = Rig.zbuduj(dane, skalaPeta(petId), "Pet " .. petId)
-				model.Parent = lokalne
-				animowane[u] = true
-				Rig.graj(u, "spoczynek")
-				pcall(nowyEfekt, u, petId, PP.unoszenie[petId] or 0) -- efekt rzadkości nie może zatrzymać peta
-				local start = cel
-				if p == gracz and poWykluciu then
-					start = poWykluciu.Position
-					poWykluciu = nil
-				end
-				local lv = cf.LookVector
-				t = { pet = petId, model = model, u = u, pos = start, yaw = math.atan2(-lv.X, -lv.Z), wPowietrzu = false }
-				towarzysze[p] = t
+		if dane == nil then
+			return
+		end
+		local cf = hrp.CFrame
+		local cel = (cf * CFrame.new(bok, 0, PP.w_tyl)).Position
+		local y = ziemia(cel) or (hrp.Position.Y - hum.HipHeight - hrp.Size.Y / 2)
+		cel = Vector3.new(cel.X, y + (PP.unoszenie[petId] or 0), cel.Z)
+		if not t then
+			local model, u = Rig.zbuduj(dane, skalaPeta(petId), "Pet " .. petId)
+			model.Parent = lokalne
+			animowane[u] = true
+			Rig.graj(u, "spoczynek")
+			pcall(nowyEfekt, u, petId, PP.unoszenie[petId] or 0) -- efekt rzadkości nie może zatrzymać peta
+			local start = cel
+			if tablica == towarzysze and p == gracz and poWykluciu then
+				start = poWykluciu.Position
+				poWykluciu = nil
 			end
-			if (t.pos - cel).Magnitude > PP.skok_powyzej then
-				t.pos = cel
-			end
-			local nowa = t.pos:Lerp(cel, 1 - math.exp(-PP.wygladzanie * dt))
-			local ruch = nowa - t.pos
-			local predkosc = Vector3.new(ruch.X, 0, ruch.Z).Magnitude / math.max(dt, 1e-3)
-			t.pos = nowa
 			local lv = cf.LookVector
-			local docelowy = if predkosc > PP.ruch_od then math.atan2(-ruch.X, -ruch.Z) else math.atan2(-lv.X, -lv.Z)
-			t.yaw = kat(t.yaw, docelowy, 1 - math.exp(-10 * dt))
-			Rig.ustaw(t.u, CFrame.new(t.pos) * CFrame.Angles(0, t.yaw, 0))
-			local wPowietrzu = hum.FloorMaterial == Enum.Material.Air
-			if wPowietrzu and not t.wPowietrzu and hum:GetState() == Enum.HumanoidStateType.Jumping then
-				Rig.graj(t.u, "radosc", 1, "spoczynek")
-			end
-			t.wPowietrzu = wPowietrzu
-			local chce = if predkosc > PP.ruch_od then "chod" else "spoczynek"
-			local leci = trwaPopis(t.u) and (t.u.klip == "radosc" or chce == "spoczynek")
-			if not leci and t.u.klip ~= chce then
-				Rig.graj(t.u, chce)
-			end
+			t = { pet = petId, model = model, u = u, pos = start, yaw = math.atan2(-lv.X, -lv.Z), wPowietrzu = false }
+			tablica[p] = t
+		end
+		if (t.pos - cel).Magnitude > PP.skok_powyzej then
+			t.pos = cel
+		end
+		local nowa = t.pos:Lerp(cel, 1 - math.exp(-PP.wygladzanie * dt))
+		local ruch = nowa - t.pos
+		local predkosc = Vector3.new(ruch.X, 0, ruch.Z).Magnitude / math.max(dt, 1e-3)
+		t.pos = nowa
+		local lv = cf.LookVector
+		local docelowy = if predkosc > PP.ruch_od then math.atan2(-ruch.X, -ruch.Z) else math.atan2(-lv.X, -lv.Z)
+		t.yaw = kat(t.yaw, docelowy, 1 - math.exp(-10 * dt))
+		Rig.ustaw(t.u, CFrame.new(t.pos) * CFrame.Angles(0, t.yaw, 0))
+		local wPowietrzu = hum.FloorMaterial == Enum.Material.Air
+		if wPowietrzu and not t.wPowietrzu and hum:GetState() == Enum.HumanoidStateType.Jumping then
+			Rig.graj(t.u, "radosc", 1, "spoczynek")
+		end
+		t.wPowietrzu = wPowietrzu
+		local chce = if predkosc > PP.ruch_od then "chod" else "spoczynek"
+		local leci = trwaPopis(t.u) and (t.u.klip == "radosc" or chce == "spoczynek")
+		if not leci and t.u.klip ~= chce then
+			Rig.graj(t.u, chce)
 		end
 	end
-	for p in towarzysze do
-		if not obecni[p] then
-			usunTowarzysza(p)
+
+	function aktualizujTowarzyszy(dt: number, ukryte: boolean)
+		local wyklucz = { lokalne }
+		for _, p in Players:GetPlayers() do
+			if p.Character then
+				table.insert(wyklucz, p.Character)
+			end
+		end
+		promien.FilterDescendantsInstances = wyklucz
+		local kamera = workspace.CurrentCamera
+		local obecni = {}
+		for _, p in Players:GetPlayers() do
+			obecni[p] = true
+			local petId = p:GetAttribute(S.atrybut_aktywnego)
+			local drugiId = p:GetAttribute(ATRYBUT_DRUGIEGO)
+			local postac = p.Character
+			local hrp = postac and postac:FindFirstChild("HumanoidRootPart")
+			local hum = postac and postac:FindFirstChildOfClass("Humanoid")
+			local mozna = hrp ~= nil and hum ~= nil and hum.Health > 0 and p:GetAttribute(AG.czeka) ~= true
+				and not ukryte and not (p == gracz and wylegaSie)
+				and (kamera == nil or (kamera.CFrame.Position - hrp.Position).Magnitude < PP.promien_widocznosci)
+			krokTowarzysza(towarzysze, p, petId, PP.w_bok, hrp, hum, mozna, dt)
+			-- drugi tylko obok pierwszego i tylko inny pet (atrybut pisze serwer okna — bywa chwilę nieaktualny)
+			krokTowarzysza(drudzy, p, if danePeta(petId) ~= nil and drugiId ~= petId then drugiId else nil,
+				-PP.w_bok, hrp, hum, mozna, dt)
+		end
+		for _, tablica in { towarzysze, drudzy } do
+			for p in tablica do
+				if not obecni[p] then
+					usun(tablica, p)
+				end
+			end
 		end
 	end
 end

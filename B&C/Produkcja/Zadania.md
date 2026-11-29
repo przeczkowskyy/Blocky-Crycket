@@ -126,6 +126,7 @@ tags: [produkcja, zadania]
 - [ ] Nazwa gry: wybrać z pięciu propozycji ([[Nazwa gry — propozycje z „Cat” (propozycja)]], pytanie 97); po wyborze nowy ekran ładowania z kotami · Karol, Paweł · #wysoki
 - [ ] Training Center i zagroda po nocy 25/26.11: ocenić w panelu (raport „Miasto: zagroda bez dodatków i Training Center ze stanowiskami w środku”) — sala stoi w miejscu niebieskiego domu przy placyku, w sali jest ciasno; animację treningu widzi tylko trenujący gracz · Karol, Paweł · #wysoki
 - [ ] Zagroda: pet z drugiego slotu okna Pets nadal stoi w zagrodzie i daje Rybki (stan gracza zna jednego aktywnego peta) — ustalić z Pawłem: zgłaszanie drugiego slotu haczykiem albo kilku aktywnych petów w stanie gracza · agent Karola, Paweł · #średni
+- [x] 2026-11-29: pet ze slotu 2 okna Pets idzie za graczem (atrybut `PetAktywny2`; sam obraz — premia i zagroda dalej według pytania 103) #gra/bc
 - [ ] Paweł: obraz referencyjny broni (ma kilka poglądowych z Higgsfield) i referencje petów dla Karola — prośba z sesji 25.11 · Paweł · #wysoki
 - [ ] Paweł: okno kowala z zakładkami — ulepszanie, rozbiórka (dół: przedmioty, góra: składniki), sklep składników za Rybki; poprawić górną siatkę z grafiki (dziś „Kostur Kota-Maga” zamiast składników) (propozycja D-152, pytanie 99) · agent: Paweł · #wysoki
 - [ ] Paweł: UI questów — tablica ogłoszeń w bazarze z wykrzyknikiem, kliknięcie otwiera okno z questami do wyboru (pomysł Pawła z sesji 25.11) · agent: Paweł · #średni

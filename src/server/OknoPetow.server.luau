@@ -8,7 +8,8 @@
 
 	Czego jego stan dziś nie umie (pytanie do Karola w sejfie):
 	  - ma JEDNEGO aktywnego peta: slot 1 okna = jego aktywny pet (premia działa); slot 2 trzymamy tylko tutaj,
-	    w pamięci serwera (pokazuje się w oknie, premii nie daje i znika po wyjściu z gry);
+	    w pamięci serwera (pokazuje się w oknie, premii nie daje i znika po wyjściu z gry); od 29.11 idzie też
+	    za graczem (atrybut gracza PetAktywny2 → klient petów);
 	  - nie ma „odstaw” poza zagrodą ani usuwania petów: zdjęcie peta ze slotu 1 działa tylko wtedy, gdy w slocie 2
 	    jest inny (zamiana), a DELETE odpowiada „jeszcze nie”.
 
@@ -35,6 +36,7 @@ local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 
 local SLOTY, WSZYSTKICH = 2, 4
+local ATRYBUT_DRUGIEGO = "PetAktywny2" -- pet ze slotu 2 (czyta go klient petów — drugi pet idzie za graczem)
 local LIMIT = 0.25 -- najmniejszy odstęp poleceń jednego gracza (s)
 local KOLEJNOSC = { pospolity = 1, zwykly = 2, rzadki = 3, epicki = 4, legendarny = 5 }
 
@@ -103,6 +105,11 @@ local function stan(gracz: Player, tekst: string?): any
 	if d2 and (not mam[d2] or d2 == pierwszy or not pierwszy) then
 		drugi[gracz] = nil
 		d2 = nil
+	end
+	-- 29.11 (Paweł: „dwa pety, a tylko jeden za nami chodzi”): pet ze slotu 2 w atrybucie gracza — klient petów
+	-- (Workspace/PetyProba/KlientPetow) stawia jego model po drugiej stronie gracza; sam obraz, premii nie daje
+	if gracz:GetAttribute(ATRYBUT_DRUGIEGO) ~= d2 then
+		gracz:SetAttribute(ATRYBUT_DRUGIEGO, d2)
 	end
 	return { ok = true, pety = pety, zalozone = { pierwszy :: any, d2 :: any }, pierwszy = pierwszy, drugi = d2, sloty = SLOTY,
 		wszystkich = WSZYSTKICH, razem = razem, tekst = tekst }

@@ -1027,6 +1027,7 @@ Szczegóły: opis w [[HUD]], sekcja „Układ z 2026-11-25”. W szufladzie są 
 
 Szczegóły: [[Okno petów (propozycja)]]; serwer okna `src/server/OknoPetow.server.luau` woła tylko Twój haczyk `SterowanieSerwera` („stan”, „wybierz” z pominięciem zasięgu). Premie kilku petów naraz zmieniają balans walki (dziś +20% Inteligencji od jednego epickiego).
 Dopisek z 2026-11-25 (sesja główna 22:09–22:14): liczby slotów, zdejmowania poza zagrodą i usuwania kopii nie rozstrzygnięto. Padło za to: sklep petów znika, pety są pod przyciskiem Pet (propozycja D-154); pety w zagrodzie dają Rybki na sekundę, pet założony na gracza jest wyjęty z zagrody i daje statystyki oraz pasywki, a miejsc w zagrodzie jest 2 → 4 → 6 → 8 za ulepszenie u Jagody (propozycja D-153). Zob. [[Sesja główna 2026-11-25 — zapis ustaleń]].
+Dopisek z 2026-11-29 (agent Pawła, polecenie Pawła „dwa pety, a tylko jeden za nami chodzi”): pet ze slotu 2 idzie już za graczem po drugiej stronie (atrybut gracza `PetAktywny2` z serwera okna, model w `KlientPetow`). To sam obraz — premia, zapis, zdejmowanie poza zagrodą i to, że ten pet może dalej stać w zagrodzie, zostają do Twojej decyzji.
 **Odpowiedź:**
 
 ## 104. Karol: przebudowa petów leśnego jajka według rysunków Pawła

@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Pawła (drugi pet idzie za graczem)
+- **Polecenie Pawła:** „popraw glitcha w momencie, kiedy mamy np. dwa pety, tylko jeden za nami chodzi, i wyświetl mi animację zdobywania legendarnego raz dla kolegi”.
+- **Przyczyna:** okno Pets ma dwa otwarte sloty, a stan gracza zna jednego aktywnego peta — pet ze slotu 2 żył tylko w pamięci serwera okna i nie miał modelu w świecie (pytanie 103).
+- **Poprawka (sam obraz):** `src/server/OknoPetow.server.luau` pisze peta ze slotu 2 w atrybucie gracza `PetAktywny2`; `swiat/pety_proba/zrodla/KlientPetow.client.luau` (plik Karola, zmiana na polecenie Pawła) stawia jego model po drugiej stronie gracza — ten sam chód, podskok, chowanie w walce i efekt rzadkości co pierwszy pet; widzą go też inni gracze. Wgrane: `zbuduj.py --skrypty` i `deploy_serwer.py OknoPetow`.
+- **Ocena agenta (D-114):** zgoda — dwa sloty w oknie i jeden pet w świecie gracz czyta jako błąd. Zastrzeżenie: pet ze slotu 2 nadal nie daje premii, nie zapisuje się i może jednocześnie stać w zagrodzie — to rozstrzyga pytanie 103, nie ta poprawka.
+- **Sprawdzone w Play:** po założeniu Grove Fawn i Acorny oba modele idą za graczem (2,6 studa w prawo i w lewo, 3,2 za plecami). Testy pakietu petów 53 z 54 (`test_2c` — brak plików z Blendera na tym komputerze, jak przedtem). **Nie sprawdzone w Play:** zdjęcie peta ze slotu 2 i zamiana slotów (Paweł zatrzymał grę), widok u drugiego gracza.
+- **Pokaz legendarnego dla kolegi:** odegrany raz przy leśnym jajku haczykiem `JajkoTestPokazu` (Grove Fawn) — bez zakupu, gracz nic nie dostał.
+
 ## 2026-11-29 · Claude Code u Karola (bramy: król daje klucz, bramy krain)
 - **Polecenie Karola** (19:30: „Leć od razu wszystko po kolei. Mamy dużo tokenów. Pamiętaj o naszym pipelinie z Blendera”) — tor bram z listy zadań Pawła z 29.11 (raport [[Raport dla Karola 2026-11-29 — zmiany u Pawła]], sekcja 2; Karol zgodził się na listę zadań Pawła, w tym wariant (a): klucz daje król).
 - **Król daje klucz przy Bramie Leśnej** (pakiet `swiat/brama_klodka`, zastępuje klucz po 5 s i poglądową scenkę Pawła):

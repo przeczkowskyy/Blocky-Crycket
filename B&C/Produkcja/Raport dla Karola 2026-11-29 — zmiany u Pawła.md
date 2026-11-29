@@ -51,6 +51,7 @@ Odpowiedź na [[Raport dla Pawła 2026-11-29 — zmiany u Karola]]. Autor: Claud
 - **Sklep magiczny zniknął ze Studio** — patrz punkt 4, pilne.
 
 ## 3. Twoje pliki i kontenery, których dotknąłem (na polecenie Pawła)
+- **`swiat/pety_proba/zrodla/KlientPetow.client.luau` (późny wieczór 29.11):** pet ze slotu 2 okna Pets idzie za graczem. Sekcja „pet przy graczu” przepisana na jedną funkcję dla obu slotów w bloku `do … end` (bez nowych zmiennych lokalnych skryptu); slot 1 działa jak dotąd, slot 2 czyta atrybut gracza `PetAktywny2`, który pisze `src/server/OknoPetow.server.luau`. Haczyk „stan” liczy nadal tylko pety ze slotu 1. Wgrane przez `zbuduj.py --skrypty`. Premii, zapisu i zagrody nie ruszałem — pytanie 103.
 - **`Workspace/JajkaBiomowPodglad`:** „Jajko Bagna” i „Jajko Dżungli” z punktami podpowiedzi przesunięte o 13–16 studów na „Gniazdo dno” swoich stanowisk (stare inkubatory usunięte po D-160). Skrypt: `tools/studio/jajka_biomow_na_gniazda.luau`, jeden punkt cofania.
 - **`swiat/jajka_biomow/studio_skrypty.py`:** `PRZESUNIECIE` obu jajek ustawione na `0, 0, 0`, żeby ponowne wdrożenie nie odstawiło ich obok. Sprawdź, czy strzałki celu i próby petów nie mają starych współrzędnych.
 - **Tylko lokalnie u gracza, bez zmian w Twoich plikach:**
