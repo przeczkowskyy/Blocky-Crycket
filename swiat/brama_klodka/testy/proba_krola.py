@@ -3,7 +3,7 @@
 """Próba scenki „król daje klucz” przy Bramie Leśnej w Play (29.11.2026) + krótkie demo wideo — wyniki POZA repo.
 
     python -B swiat/brama_klodka/testy/proba_krola.py <folder wyników POZA repo> [--studio <id>] [--bez-filmu]
-                                                      [--bramy-krain]   # w tym samym Play także brama do Bagna
+                                                      [--bramy-krain [--brama bagno|dzungla|pustynia]]
 
 Play tylko przez tools/studio_mcp.py (znacznik próby: serwer stanu gracza nie czyta i nie pisze prawdziwego zapisu;
 pakiet bramy i tak jest w trybie próby — stan bramy tylko w pamięci). Przebieg:
@@ -103,16 +103,22 @@ def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
+# brama krainy do próby (--brama id): kontener gry krainy, atrybut strażnika, atrybut przelotu kamery
+BRAMY = {"bagno": ("LasPasGra", "PokonalStraznikaLasu", "WidzialPrzelotLasu"),
+         "dzungla": ("BagnoPasGra", "PokonalStraznikaBagna", "WidzialPrzelotBagna"),
+         "pustynia": ("DzunglaPasGra", "PokonalStraznikaDzungli", "WidzialPrzelotDzungli")}
+ID_BRAMY = sys.argv[sys.argv.index("--brama") + 1] if "--brama" in sys.argv else "bagno"
+GRA_B, ATR_B, PRZELOT_B = BRAMY[ID_BRAMY]
 BK = 'local BK = workspace:FindFirstChild("BramyKrain") '
 KOD_BK = {
     "stan": H + BK + 'if not BK then return H:JSONEncode({ brak = true }) end '
                      'return H:JSONEncode(BK.Sygnaly.SterowanieKlienta:Invoke("stan"))',
     "etap": BK + 'return tostring(BK and BK:GetAttribute("BramaKrainyEtap"))',
-    "przed": H + ('local k = workspace:FindFirstChild("LasPasGra") local m = k and k:FindFirstChild("DanePasa", true) '
-                  'local d = m and require(m) return H:JSONEncode(d and d.przedBrama.punkt or {})'),
+    "przed": H + ('local k = workspace:FindFirstChild("%s") local m = k and k:FindFirstChild("DanePasa", true) '
+                  'local d = m and require(m) return H:JSONEncode(d and d.przedBrama.punkt or {})') % GRA_B,
     "ustaw": GR + ('local r = gracz.Character.HumanoidRootPart r.AssemblyLinearVelocity = Vector3.zero '
                    'r.CFrame = CFrame.lookAt(Vector3.new(%f, %f, %f), Vector3.new(%f, %f, %f)) return "ok"'),
-    "pokonal": GR + 'gracz:SetAttribute("PokonalStraznikaLasu", true) return "ok"',
+    "pokonal": GR + 'gracz:SetAttribute("%s", true) return "ok"' % ATR_B,
     "zapora": 'return tostring(workspace:FindFirstChild("ZaporaBramyKrainy") ~= nil)',
 }
 
@@ -123,16 +129,21 @@ def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film):
     zapisz("bramy_krain_start", stan)
     przed = js(KOD_BK["przed"], "Server")
     if not przed or stan.get("brak"):
-        punkt("B01", False, "brak kontenera BramyKrain albo danych LasPasGra")
+        punkt("B01", False, "brak kontenera BramyKrain albo danych %s" % GRA_B)
         return
     x, y, zz = przed
     # przelot kamery Lasu (pierwsze wejście, 13 s) nie należy do tej próby — jak u gracza, który już go widział
-    luau(GR + 'gracz:SetAttribute("WidzialPrzelotLasu", true) return "ok"', "Server")
+    luau(GR + 'gracz:SetAttribute("%s", true) return "ok"' % PRZELOT_B, "Server")
+    # dalsze krainy wpuszczają tylko gracza, który pokonał strażników wcześniejszych (serwer pasa cofa resztę)
+    for wczesniejszy in {"dzungla": ["PokonalStraznikaLasu"], "pustynia": ["PokonalStraznikaLasu", "PokonalStraznikaBagna"]}.get(ID_BRAMY, []):
+        luau(GR + 'gracz:SetAttribute("%s", true) return "ok"' % wczesniejszy, "Server")
+    poz = js(H + GR + 'local p = gracz.Character:GetPivot().Position return H:JSONEncode({ p.X, p.Y, p.Z })', "Server")
+    zapisz("pozycja_przed_wygrana", poz)
     luau(KOD_BK["ustaw"] % (x - 5, y + 4, zz + 3, x, y + 4, zz), "Server")
     time.sleep(3.0)
     stan = js(KOD_BK["stan"], "Client")
-    punkt("B01", (stan.get("bagno") or {}).get("stan") == "zamknieta",
-          "brama do Bagna zamknięta z kłódką krainy: %s" % (stan.get("bagno") or {}))
+    punkt("B01", (stan.get(ID_BRAMY) or {}).get("stan") == "zamknieta",
+          "brama %s zamknięta z kłódką krainy: %s" % (ID_BRAMY, stan.get(ID_BRAMY) or {}))
     klip = False
     if film:
         r = call("video_capture", {"is_start": True, "datamodel_type": "Client"})
@@ -140,7 +151,7 @@ def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film):
     luau(KOD_BK["pokonal"], "Server")
     t0 = time.time()
     # po wyrzucie klucza scenka pod bramą może ruszyć od razu (gracz stoi w zasięgu) — liczy się każdy etap po „klucz”
-    e = czekaj(lambda: (lambda v: v if v.startswith("bagno:") and not v.endswith(":klucz") else None)(
+    e = czekaj(lambda: (lambda v: v if v.startswith(ID_BRAMY + ":") and not v.endswith(":klucz") else None)(
         luau(KOD_BK["etap"], "Client").strip('"')), 45, 0.2)
     punkt("B02", bool(e), "wyrzut klucza od strażnika: %s po %.1f s" % (e, time.time() - t0))
     # gracz stoi w zasięgu startu scenki (przedbramie ± 14 st) — scenka rusza sama po wyrzucie klucza
@@ -158,15 +169,16 @@ def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film):
         r = call("video_capture", {"is_start": False, "datamodel_type": "Client"}, timeout=300)
         try:
             w = json.loads(r["text"])
-            shutil.copyfile(w["artifacts"]["video"], os.path.join(wyj, "brama_bagna_surowy.mp4"))
-            zapisz("film_bagna_surowy", os.path.join(wyj, "brama_bagna_surowy.mp4"))
+            shutil.copyfile(w["artifacts"]["video"], os.path.join(wyj, "brama_%s_surowy.mp4" % ID_BRAMY))
+            zapisz("film_bagna_surowy", os.path.join(wyj, "brama_%s_surowy.mp4" % ID_BRAMY))
         except (ValueError, KeyError, OSError) as ex:
             print("film bramy: nie wyszedł:", ex, flush=True)
     zapisz("etapy_bramy", etapy)
-    punkt("B03", bool(etapy) and etapy[-1][0] == "bagno:koniec", "etapy: %s" % " → ".join("%s@%.1f" % x for x in etapy))
+    zapisz("pozycja_po_kluczu", js(H + GR + 'local p = gracz.Character:GetPivot().Position return H:JSONEncode({ p.X, p.Y, p.Z })', "Server"))
+    punkt("B03", bool(etapy) and etapy[-1][0] == ID_BRAMY + ":koniec", "etapy: %s" % " → ".join("%s@%.1f" % x for x in etapy))
     kam = luau('return tostring(workspace.CurrentCamera.CameraType)', "Client")
-    zap = luau(KOD_BK["zapora"], "Client")
-    punkt("B04", "Custom" in kam and "false" in zap, "kamera %s, zapora %s" % (kam, zap))
+    st = (js(KOD_BK["stan"], "Client") or {}).get(ID_BRAMY) or {}
+    punkt("B04", "Custom" in kam and st.get("stan") == "otwarta", "kamera %s, brama %s: %s" % (kam, ID_BRAMY, st.get("stan")))
 
 
 def main():
@@ -348,13 +360,13 @@ def main():
             czekaj(lambda: "Current Studio Mode: Edit" in call("get_studio_state")["text"], 40, 0.5)
     for nazwa in ("film_bagna_surowy",):
         if WYNIKI.get(nazwa):
-            cel = os.path.join(wyj, "brama_bagna.mp4")
+            cel = os.path.join(wyj, "brama_%s.mp4" % ID_BRAMY)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", WYNIKI[nazwa], "-map", "0:v:0", "-map", "0:a?",
                             "-vf", r"crop=trunc(min(iw\,ih*16/9)/2)*2:trunc(min(ih\,iw*9/16)/2)*2,scale=1280:720,fps=30,format=yuv420p",
                             "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-c:a", "aac", "-b:a", "96k", "-movflags",
                             "+faststart", cel], check=False)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", cel, "-vf", "fps=1/1.5,scale=480:-1,tile=4x3", "-frames:v", "1",
-                            "-q:v", "4", os.path.join(wyj, "brama_bagna_plansza.jpg")], check=False)
+                            "-q:v", "4", os.path.join(wyj, "brama_%s_plansza.jpg" % ID_BRAMY)], check=False)
     if klip and WYNIKI.get("film_surowy"):
         surowy = WYNIKI["film_surowy"]
         cel = os.path.join(wyj, "krol_daje_klucz.mp4")
