@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-30 · Claude Code u Pawła (opis przedmiotu: kolory statystyk, ikony, jeden wiersz obrażeń broni)
+- **Polecenia Pawła (noc 29/30.11), po kolei:** „zamiast napisów ikonka i liczba w kolorze statystyki” → po obejrzeniu ikon z panelu treningu „słabo to widać, zróbmy dalej napis w kolorze statystyki” → „po cyfrze jeszcze ikonka z panelu atrybutów” → „wygeneruj sobie takie ikony w Higgsfield i je tam wrzuć… nazwa, cyfra, odstęp i dopiero ikonka; przy broni nie powielać napisu”.
+- **Stan końcowy (`src/client/PodpowiedzPrzedmiotu.luau`):** wiersz statystyki = nazwa i liczba w kolorze statystyki, za nimi ikonka. Broń ma jeden wiersz „Damage 64–78” z mieczykiem (osobnego „Damage +N” już nie ma). Ikonka stoi kilka pikseli za końcem napisu — pozycja liczona z szerokości tekstu z poprawką na skalę okienka (pierwsza wersja nie dzieliła przez skalę i ikonka wchodziła na napis).
+- **Nowa grafika:** arkusz ośmiu ikon statystyk `assets/processed/StatIkonyArkusz.png` (512 × 256; ramię — Siła, serce — Kondycja, księga — Inteligencja, but ze skrzydłem — Zręczność, koniczyna — Szczęście, tarcza — Pancerz, miecz — obrażenia, puklerz — blok). Higgsfield Nano Banana 2.1, jeden wariant, key-art jako wzór stylu; wgrany do Robloxa 30.11 po „Tak, wgraj” Pawła (obraz 129908412953196, wpis w `assets/manifest.json`). Wgranie przez Studio — na tym komputerze nie ma klucza Open Cloud. Figma pominięta (limit).
+- **Sprawdzone w Play:** odczyt z gry — ikonka zaczyna się 6–7 px za końcem napisu w czterech wierszach (zbroja i broń), zrzut okna ekwipunku z opisem „Kostur Ucznia”.
+
 ## 2026-11-30 · Claude Code u Pawła (nowe zbroje Lasu jako przedmioty gry: kowal, sklep, ekwipunek)
 - **Polecenie Pawła (noc 29/30.11):** „to weźmy, wgrajmy te nowe itemki do gry, zróbmy to, co nie zostało zrobione” — po moim zastrzeżeniu, że to pakiety Karola (kowal, przymierzalnia, sklep) i liczby będą robocze. Zrobione mimo zastrzeżenia, na wyraźne polecenie (D-114).
 - **Katalog:** `swiat/postacie/zestawy_sklep.py` → `zestawy_sklep.json` — 40 zbroi ośmiu zestawów Lasu (Mag i Zwiadowca) jako przedmioty puli Lv 1–10: wymagany poziom zestawu 1 / 3 / 6 / 9, cena 40–505 Rybek, statystyki według przepisu slotu z katalogu sklepu (liczby robocze). Ten sam tor, którym 27.11 weszły bronie puli.
