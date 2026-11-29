@@ -44,55 +44,55 @@
  "_opis_warianty": "obraz_lp = klucz w assets/processed/LowPolyTextures/obrazy.json (wgrane i zatwierdzone 28.11.2026); studs = wielkość jednego powtórzenia; rozjasnij = o ile kolor części zbliża się do bieli (kolor mnoży obraz; większa liczba = jaśniejszy, wierniejszy obraz).",
  "warianty": {
   "LpKora": {
-   "obraz_lp": "Lp09_KoraSosny",
+   "obraz_lp": "LpS09_KoraSosny",
    "studs": 5,
    "wzor": "Regular",
    "rozjasnij": 0.55
   },
   "LpLiscie": {
-   "obraz_lp": "Lp10_Liscie",
+   "obraz_lp": "LpS10_Liscie",
    "studs": 8,
    "wzor": "Organic",
    "rozjasnij": 0.68
   },
   "LpMech": {
-   "obraz_lp": "Lp04_Mech",
+   "obraz_lp": "LpS04_Mech",
    "studs": 6,
    "wzor": "Organic",
    "rozjasnij": 0.7
   },
   "LpTrawa": {
-   "obraz_lp": "Lp08_Trawa",
+   "obraz_lp": "LpS08_Trawa",
    "studs": 10,
    "wzor": "Organic",
    "rozjasnij": 0.75
   },
   "LpZiemia": {
-   "obraz_lp": "Lp07_Ziemia",
+   "obraz_lp": "LpS07_Ziemia",
    "studs": 8,
    "wzor": "Organic",
    "rozjasnij": 0.7
   },
   "LpPiasek": {
-   "obraz_lp": "Lp05_Piasek",
+   "obraz_lp": "LpS05_Piasek",
    "studs": 8,
    "wzor": "Organic",
    "rozjasnij": 0.8
   },
   "LpKamien": {
-   "obraz_lp": "Lp06_KamienSciezki",
+   "obraz_lp": "LpS06_KamienSciezki",
    "studs": 7,
    "wzor": "Regular",
    "rozjasnij": 0.8
   },
   "LpGlaz": {
-   "obraz_lp": "Lp14_GlazMech",
+   "obraz_lp": "LpS14_GlazMech",
    "studs": 8,
    "wzor": "Organic",
    "rozjasnij": 0.75
   },
   "LpDrewno": {
-   "obraz_lp": "Lp02_DrewnoGladkie",
+   "obraz_lp": "LpS02_DrewnoGladkie",
    "studs": 6,
    "wzor": "Regular",
    "rozjasnij": 0.7
@@ -104,7 +104,7 @@
    "rozjasnij": 0.75
   },
   "LpMuchomor": {
-   "obraz_lp": "Lp13_Muchomor",
+   "obraz_lp": "LpS13_Muchomor",
    "studs": 12,
    "wzor": "Organic",
    "rozjasnij": 0.6
@@ -116,13 +116,13 @@
    "rozjasnij": 0.8
   },
   "LpBloto": {
-   "obraz_lp": "LpB01_BlotoBagna",
+   "obraz_lp": "LpSB01_BlotoBagna",
    "studs": 8,
    "wzor": "Organic",
    "rozjasnij": 0.75
   },
   "LpWoda": {
-   "obraz_lp": "LpB02_WodaBagna",
+   "obraz_lp": "LpSB02_WodaBagna",
    "studs": 10,
    "wzor": "Organic",
    "rozjasnij": 0.7
@@ -134,37 +134,37 @@
    "rozjasnij": 0.7
   },
   "LpKamienB": {
-   "obraz_lp": "LpB04_KamienBagna",
+   "obraz_lp": "LpSB04_KamienBagna",
    "studs": 6,
    "wzor": "Regular",
    "rozjasnij": 0.8
   },
   "LpTrzcina": {
-   "obraz_lp": "LpB05_Trzcina",
+   "obraz_lp": "LpSB05_Trzcina",
    "studs": 4,
    "wzor": "Regular",
    "rozjasnij": 0.7
   },
   "LpGrzybienie": {
-   "obraz_lp": "LpB06_Grzybienie",
+   "obraz_lp": "LpSB06_Grzybienie",
    "studs": 4,
    "wzor": "Organic",
    "rozjasnij": 0.7
   },
   "LpTorf": {
-   "obraz_lp": "LpB07_Torf",
+   "obraz_lp": "LpSB07_Torf",
    "studs": 8,
    "wzor": "Organic",
    "rozjasnij": 0.8
   },
   "LpKoraHuba": {
-   "obraz_lp": "LpB08_KoraHuba",
+   "obraz_lp": "LpSB08_KoraHuba",
    "studs": 5,
    "wzor": "Regular",
    "rozjasnij": 0.65
   },
   "LpMonstera": {
-   "obraz_lp": "LpB09_LiscieMonstery",
+   "obraz_lp": "LpSB09_LiscieMonstery",
    "studs": 8,
    "wzor": "Organic",
    "rozjasnij": 0.68
@@ -182,43 +182,43 @@
    "rozjasnij": 0.8
   },
   "LpLiany": {
-   "obraz_lp": "LpB12_Liany",
+   "obraz_lp": "LpSB12_Liany",
    "studs": 8,
    "wzor": "Organic",
    "rozjasnij": 0.65
   },
   "LpGlina": {
-   "obraz_lp": "LpB13_GlinaCzerwona",
+   "obraz_lp": "LpSB13_GlinaCzerwona",
    "studs": 8,
    "wzor": "Organic",
    "rozjasnij": 0.86
   },
   "LpPiaskowiec": {
-   "obraz_lp": "LpB14_Piaskowiec",
+   "obraz_lp": "LpSB14_Piaskowiec",
    "studs": 6,
    "wzor": "Regular",
    "rozjasnij": 0.8
   },
   "LpKoraLiany": {
-   "obraz_lp": "LpB15_KoraLiany",
+   "obraz_lp": "LpSB15_KoraLiany",
    "studs": 5,
    "wzor": "Regular",
    "rozjasnij": 0.6
   },
   "LpRzeczny": {
-   "obraz_lp": "LpB16_KamienRzeczny",
+   "obraz_lp": "LpSB16_KamienRzeczny",
    "studs": 6,
    "wzor": "Regular",
    "rozjasnij": 0.8
   },
   "LpMechB": {
-   "obraz_lp": "Lp04_Mech",
+   "obraz_lp": "LpS04_Mech",
    "studs": 6,
    "wzor": "Organic",
    "rozjasnij": 0.42
   },
   "LpLisciB": {
-   "obraz_lp": "Lp10_Liscie",
+   "obraz_lp": "LpS10_Liscie",
    "studs": 8,
    "wzor": "Organic",
    "rozjasnij": 0.52
@@ -692,5 +692,6 @@
     ]
    }
   }
- }
+ },
+ "_opis_bez_szwu": "29.11.2026 (sesja główna: Paweł — tekstury map „posklejane”, Karol — „pogliczowane”): obrazy Lp* zastąpione wersjami bez szwu LpS*/LpSB* (swiat/biomy/tekstury_bez_szwu.py; kamienna ścieżka — swiat/miasteczko_bazar/bruk_v2.py); oryginały zostają w assets/processed/LowPolyTextures."
 }
