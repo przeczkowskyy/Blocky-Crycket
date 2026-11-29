@@ -67,7 +67,7 @@ def zbuduj():
             p.blok("Chusta koniec %d" % zn, (zn * 0.16, h / 2 - 0.4, -z - 0.22), (0.2, 0.5, 0.08), "chusta", "matowy",
                    rot=(12, 0, zn * 16), faza=0.03)
             # bokobrody
-            p.blok("Bokobrod %d" % zn, (zn * (w / 2 + 0.02), -0.05, 0.25), (0.1, 0.55, 0.5), "wasy", "matowy", faza=0.03)
+            p.blok("Bokobrod %d" % zn, (zn * (w / 2 + 0.02), -0.12, 0.3), (0.08, 0.36, 0.28), "wasy", "matowy", faza=0.02)
     with p.na("UpperTorso", od="srodek"):
         w, h, d = p.wymiary("UpperTorso")
         z = d / 2

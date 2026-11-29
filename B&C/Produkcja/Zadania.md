@@ -7,6 +7,8 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] Paweł i Karol: obejrzeć film scenki „król daje klucz” (panel) i scenki bramy do Bagna; uwagi do ruchu króla i kota · Paweł, Karol · #wysoki #gra/bc
+- [ ] Paweł: arkusz kluczy Pustyni (klucz, kłódka, ogniwo) — pytanie 132 · Paweł · #średni #gra/bc
 - [x] 2026-11-29: podgląd przebudowy pięciu petów jajka Dżungli ze stopniami ruchu według rzadkości (`PetyDzungliPodglad`) i pokaz rzadkości przy wykluciu legendarnego i epickiego peta (D-176) #gra/bc
 - [x] 2026-11-29: pety Dżungli dopracowane i wgrane do gry przez pipeline petów (D-177, przełącznik `swiat/postacie/przebudowa_dane/`) #gra/bc
 - [x] 2026-11-29: plansze i portrety pięciu petów Dżungli z Blendera po przebudowie Pawła, limit części peta 45 → 150 (pytanie 129, Karol: wariant a); ikony petów w grze to podglądy 3D z rigów — nic do wgrania #gra/bc
@@ -33,9 +35,9 @@ tags: [produkcja, zadania]
   - [x] 2026-11-29: choinka przez mur i lukarny ponad dachem (kontrola w `sprawdz.py`)
   - [ ] Karol, Paweł: obejrzeć w Play i ocenić (raport w panelu „Miasteczko po sesji 29.11”) — zwłaszcza wysokość budynków na telefonie i wciąganie w portal · Karol, Paweł · #wysoki
   - [ ] Paweł: zmiany w swoich plikach `TreningAFK`, `TreningAFKClient`, `TreningAFKDane` (plac, NPC, podpowiedzi, X2); kod nadpisujący lico tablicy na „QUEST BOARD” w `OknoQuestowClient` jest teraz bez skutku — do usunięcia u Pawła · Paweł · #średni
-- [ ] Agent Karola: dopracować całą animację Bramy Leśnej — scenkę króla z kluczem (`KluczOdStraznikaClient`) i otwarcie kłódki (`swiat/brama_klodka`): ruch króla i kota, klucz od króla zamiast po 5 s, raz na sesję bez haczyka „reset”, kamera, dymki, dźwięki. Można najpierw zaprojektować ją w Claude Design, żeby była jak najlepsza, i przenieść do Robloxa — polecenie Pawła 29.11, lista uwag w raporcie dla Karola · agent Karola · #wysoki #gra/bc
-- [ ] Agent Karola: animacje otwierania pozostałych bram (przejścia do kolejnych krain: Bagno, Dżungla, Pustynia i dalsze wrota) w tym samym duchu co Brama Leśna — kinowa kamera, klucz z bossa, dymki, dźwięki; każda brama może mieć własny akcent krainy. Można zaprojektować w Claude Design i przenieść do Robloxa — polecenie Pawła 29.11 · agent Karola · #wysoki #gra/bc
-- [ ] Agent Karola: zbudować klucze, kłódki i łańcuchy bram Lasu, Bagna i Dżungli według arkuszy Pawła `assets/refs/klucze/` (opis w `CZYTAJ.md`: klucz w czterech widokach, kłódka, ogniwo) i użyć ich w animacjach bram — polecenie Pawła 29.11 · agent Karola · #wysoki #gra/bc
+- [x] 2026-11-29: Brama Leśna — król daje klucz (rzut z krokiem, kot łapie, wbiega, skacze i wbija klucz, scenka od przekręcenia, król znika w iskrach; klucz od króla, tryb próby w Studio bez zapisu) — `swiat/brama_klodka`, próba w Play 11/11 (K01–K07, B01–B04), film w panelu #gra/bc
+- [x] 2026-11-29: bramy do Bagna, Dżungli i Pustyni — kłódki krain, klucz od strażnika, scenka otwarcia z akcentem krainy (nakładka `swiat/bramy_krain`, propozycja; pytania 131–133) #gra/bc
+- [x] 2026-11-29: klucze, kłódki i łańcuchy Lasu, Bagna i Dżungli z Blendera według arkuszy Pawła, w grze (`ReplicatedStorage/KluczeBram`) i w scenkach bram #gra/bc
 - [x] 2026-11-29: scenka jajka — rzadki pet po wyłonieniu robi popis (klip z modelu), dymek peta (jaguar „ROAR!” → „mew”), fala w chwili uderzenia, brakujące dźwięki z arkusza efektów gry (pytanie 128, wariant b) #gra/bc
 - [x] 2026-11-29: rzadkie pety — klip „popis” w sześciu modelach (epickie: sówka, ognik, bożek; legendarne: jelonek, wydra, jaguar) i efekty rzadkości przy pecie w grze (krąg, kulki na orbitach, iskry, fala, dymek „ROAR!”), legendarne mocniejsze — `efekty_rzadkosci` w `swiat/pety_proba/ustawienia.json` (D-180) #gra/bc
 - [ ] Karol: odpowiedzieć na [[Raport dla Karola 2026-11-29 — zmiany u Pawła]] — scenka króla w pakiecie bramy, kierunek petów, tempo gry (pytanie 125) · Karol · #wysoki #gra/bc

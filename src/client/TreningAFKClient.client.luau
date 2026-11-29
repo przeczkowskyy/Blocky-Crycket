@@ -1238,6 +1238,26 @@ task.spawn(function()
 	end
 end)
 
+------------------------------------------------------------ kamera na start treningu
+-- agent Karola, 29.11 (plac treningowy: gracz trenuje twarzą ku miastu): na początku treningu kamera staje za plecami
+-- trenującego i patrzy tam, gdzie on (na plac i fontannę). Bez tego zostawała w kierunku podejścia do trenera — przed
+-- twarzą postaci — a przy Pancerzu zasłaniał ją rzucający NPC, który stoi 11 st przed graczem. Tylko kamera Custom
+-- (scenki i walka ustawiają własną); dalej gracz obraca ją jak zwykle.
+local function kameraZaPlecami()
+	local cam = workspace.CurrentCamera
+	local mata = stanowiskoM and stanowiskoM.PrimaryPart
+	if not cam or not mata or cam.CameraType ~= Enum.CameraType.Custom then
+		return
+	end
+	local p = mata.CFrame.LookVector
+	if Vector3.new(p.X, 0, p.Z).Magnitude < 0.1 then
+		return
+	end
+	local przod = Vector3.new(p.X, 0, p.Z).Unit
+	local srodek = mata.Position + Vector3.new(0, 4, 0)
+	cam.CFrame = CFrame.lookAt(srodek - przod * 11 + Vector3.new(0, 4.5, 0), srodek + przod * 6)
+end
+
 ------------------------------------------------------------ zdarzenia z serwera
 local function koniec()
 	ustawPodpowiedzi(true) -- agent Karola, 29.11
@@ -1287,6 +1307,7 @@ Z.OnClientEvent:Connect(function(akcja, a, b, c, d, e, f)
 		przyrostL.Text = s and tekstPrzyrostu(s, c or 1) or ""
 		gui.Enabled = true
 		ustawPodpowiedzi(false) -- agent Karola, 29.11: bez „Train …” nad matami w trakcie treningu
+		task.defer(kameraZaPlecami) -- agent Karola, 29.11: kamera za plecami, gracz patrzy na miasto
 		ruchStoi = -10 -- chwila na puszczenie klawiszy po wejściu
 	elseif akcja == "postep" then
 		postep, tempo = a, b or 1

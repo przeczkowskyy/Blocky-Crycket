@@ -1,4 +1,4 @@
--- WYGENEROWANY przez swiat/brama_klodka/dane.py — nie edytować ręcznie (skrót 97dbd5ee8fc7).
+-- WYGENEROWANY przez swiat/brama_klodka/dane.py — nie edytować ręcznie (skrót a4a94c8f8335).
 -- Ustawienia pakietu Brama Leśna z kłódką i kluczem (D-170) + przypadki wzorcowe logiki.
 return {
 	wersja = 1,
@@ -30,10 +30,113 @@ return {
 		podpowiedz = "Podpowiedz",
 	},
 	klucz = {
-		opoznienie_s = 5.0,
-		awaryjnie_s = 40.0,
-		promien_miasteczka = 150.0,
-		krok_s = 0.5,
+		zasieg = 34.0,
+		odstep_s = 2.0,
+	},
+	tryb_proby = {
+		atrybut = "ScenkaZawsze",
+	},
+	krol = {
+		miejsce = { -10.5, 0.0, 6.0 },
+		patrz = { -2.0, 0.0, 26.0 },
+		skala = 1.12,
+		zasieg_startu = 11.0,
+		widac_z = 160.0,
+		rusza_z = 60.0,
+		imie = "King Acorn",
+		rola = "Forest Gate",
+		lot_klucza_s = 0.8,
+		wysokosc_lotu = 4.2,
+	},
+	modele = {
+		kontener = "KluczeBram",
+		klucz = "klucz_las",
+		klodka = "klodka_las",
+		ogniwo = "ogniwo_las",
+		skala_klucza = 0.82,
+		skala_klodki = 1.45,
+		skala_ogniwa = 1.15,
+	},
+	dzwieki = {
+		dymek = {
+			id = 106984966606682,
+			glosnosc = 0.6,
+		},
+		rzut = {
+			id = 93573204965127,
+			poczatek = 43.5027,
+			koniec = 44.8285,
+			glosnosc = 0.7,
+		},
+		zlapanie = {
+			id = 130378474223829,
+			glosnosc = 0.6,
+		},
+		brzdek = {
+			id = 93573204965127,
+			poczatek = 21.3673,
+			koniec = 22.3,
+			glosnosc = 0.45,
+			tempo = 1.25,
+		},
+		skok = {
+			id = 93573204965127,
+			poczatek = 45.1785,
+			koniec = 45.8346,
+			glosnosc = 0.6,
+		},
+		wbicie = {
+			id = 93573204965127,
+			poczatek = 15.7666,
+			koniec = 16.0076,
+			glosnosc = 0.9,
+			tempo = 0.8,
+		},
+		przekrecenie = {
+			id = 93573204965127,
+			poczatek = 15.7666,
+			koniec = 16.0076,
+			glosnosc = 0.9,
+			tempo = 0.55,
+		},
+		pekniecie = {
+			id = 94978851787238,
+			glosnosc = 0.7,
+		},
+		metal = {
+			id = 93573204965127,
+			poczatek = 2.977,
+			koniec = 4.2,
+			glosnosc = 0.5,
+		},
+		lancuchy = {
+			id = 93573204965127,
+			poczatek = 21.3673,
+			koniec = 23.047,
+			glosnosc = 0.55,
+			tempo = 0.62,
+		},
+		wrota = {
+			id = 93573204965127,
+			poczatek = 29.676,
+			koniec = 32.8937,
+			glosnosc = 0.5,
+			tempo = 0.8,
+		},
+		fanfara = {
+			id = 9045751375,
+			glosnosc = 0.5,
+		},
+		znika = {
+			id = 93573204965127,
+			poczatek = 37.1278,
+			koniec = 39.7109,
+			glosnosc = 0.6,
+		},
+		blysk = {
+			id = 130378474223829,
+			glosnosc = 0.5,
+		},
 	},
 	otwarcie = {
 		zasieg = 24.0,
@@ -49,6 +152,9 @@ return {
 		klucz_opis = "You found a key!",
 		klucz_podpowiedz = "Hold E at the gate",
 		dymek = "OPEN!",
+		krol_klucz = "TAKE THIS KEY!",
+		kot_klucz = "GOT IT!",
+		krol_pa = "GOOD LUCK!",
 	},
 	dymek = {
 		obraz = "rbxassetid://105383434661458",
@@ -77,6 +183,12 @@ return {
 			cel_y = 8.0,
 		},
 		sprzatanie_po_s = 4.0,
+		kontynuacja = {
+			start = 3.7,
+			kamera_s = 0.6,
+			dymek = { 3.8, 5.2 },
+			koniec = 9.0,
+		},
 	},
 	scena_test = {
 		atrybut_pauzy = "ScenaPauza",
@@ -210,75 +322,33 @@ return {
 			},
 		},
 		{
-			nazwa = "klucz: rasa wybrana, w miasteczku, po opóźnieniu",
-			f = "kluczPoWejsciu",
+			nazwa = "klucz: kot złapał klucz przy królu",
+			f = "kluczOdKrola",
 			stan = {
 				klucz = false,
 				otwarta = false,
 			},
 			ctx = {
 				wczytany = true,
-				w_miasteczku = true,
-				ma_rase = true,
-				s_w_miasteczku = 10.0,
-				s_od_wejscia = 12.0,
+				odleglosc = 12.0,
+				s_od_ostatniej = nil,
 			},
 			wynik = {
 				dac = true,
-				powod = "wybrana_rasa",
-			},
-		},
-		{
-			nazwa = "klucz: za wcześnie po wejściu do miasteczka",
-			f = "kluczPoWejsciu",
-			stan = {
-				klucz = false,
-				otwarta = false,
-			},
-			ctx = {
-				wczytany = true,
-				w_miasteczku = true,
-				ma_rase = true,
-				s_w_miasteczku = 4.9,
-				s_od_wejscia = 12.0,
-			},
-			wynik = {
-				dac = false,
-				powod = "czeka",
-			},
-		},
-		{
-			nazwa = "klucz: dokładnie po opóźnieniu",
-			f = "kluczPoWejsciu",
-			stan = {
-				klucz = false,
-				otwarta = false,
-			},
-			ctx = {
-				wczytany = true,
-				w_miasteczku = true,
-				ma_rase = true,
-				s_w_miasteczku = 5.0,
-				s_od_wejscia = 12.0,
-			},
-			wynik = {
-				dac = true,
-				powod = "wybrana_rasa",
+				powod = "od_krola",
 			},
 		},
 		{
 			nazwa = "klucz: profil jeszcze się wczytuje",
-			f = "kluczPoWejsciu",
+			f = "kluczOdKrola",
 			stan = {
 				klucz = false,
 				otwarta = false,
 			},
 			ctx = {
 				wczytany = false,
-				w_miasteczku = true,
-				ma_rase = true,
-				s_w_miasteczku = 10.0,
-				s_od_wejscia = 12.0,
+				odleglosc = 12.0,
+				s_od_ostatniej = nil,
 			},
 			wynik = {
 				dac = false,
@@ -286,94 +356,101 @@ return {
 			},
 		},
 		{
-			nazwa = "klucz: poza miasteczkiem",
-			f = "kluczPoWejsciu",
+			nazwa = "klucz: dokładnie na granicy zasięgu",
+			f = "kluczOdKrola",
 			stan = {
 				klucz = false,
 				otwarta = false,
 			},
 			ctx = {
 				wczytany = true,
-				w_miasteczku = false,
-				ma_rase = true,
-				s_w_miasteczku = 10.0,
-				s_od_wejscia = 12.0,
-			},
-			wynik = {
-				dac = false,
-				powod = "poza_miasteczkiem",
-			},
-		},
-		{
-			nazwa = "klucz: bez rasy, jeszcze nie awaryjnie",
-			f = "kluczPoWejsciu",
-			stan = {
-				klucz = false,
-				otwarta = false,
-			},
-			ctx = {
-				wczytany = true,
-				w_miasteczku = true,
-				ma_rase = false,
-				s_w_miasteczku = 10.0,
-				s_od_wejscia = 39.0,
-			},
-			wynik = {
-				dac = false,
-				powod = "czeka_na_rase",
-			},
-		},
-		{
-			nazwa = "klucz: bez rasy, po czasie awaryjnym",
-			f = "kluczPoWejsciu",
-			stan = {
-				klucz = false,
-				otwarta = false,
-			},
-			ctx = {
-				wczytany = true,
-				w_miasteczku = true,
-				ma_rase = false,
-				s_w_miasteczku = 10.0,
-				s_od_wejscia = 40.0,
+				odleglosc = 34.0,
+				s_od_ostatniej = nil,
 			},
 			wynik = {
 				dac = true,
-				powod = "po_czasie",
+				powod = "od_krola",
 			},
 		},
 		{
-			nazwa = "klucz: bez rasy, po czasie, ale poza miasteczkiem",
-			f = "kluczPoWejsciu",
+			nazwa = "klucz: tuż za zasięgiem",
+			f = "kluczOdKrola",
 			stan = {
 				klucz = false,
 				otwarta = false,
 			},
 			ctx = {
 				wczytany = true,
-				w_miasteczku = false,
-				ma_rase = false,
-				s_w_miasteczku = 10.0,
-				s_od_wejscia = 45.0,
+				odleglosc = 34.1,
+				s_od_ostatniej = nil,
 			},
 			wynik = {
 				dac = false,
-				powod = "poza_miasteczkiem",
+				powod = "za_daleko",
+			},
+		},
+		{
+			nazwa = "klucz: bez postaci",
+			f = "kluczOdKrola",
+			stan = {
+				klucz = false,
+				otwarta = false,
+			},
+			ctx = {
+				wczytany = true,
+				odleglosc = nil,
+				s_od_ostatniej = nil,
+			},
+			wynik = {
+				dac = false,
+				powod = "za_daleko",
+			},
+		},
+		{
+			nazwa = "klucz: zbyt szybko po poprzedniej prośbie",
+			f = "kluczOdKrola",
+			stan = {
+				klucz = false,
+				otwarta = false,
+			},
+			ctx = {
+				wczytany = true,
+				odleglosc = 12.0,
+				s_od_ostatniej = 1.9,
+			},
+			wynik = {
+				dac = false,
+				powod = "zbyt_szybko",
+			},
+		},
+		{
+			nazwa = "klucz: po odstępie",
+			f = "kluczOdKrola",
+			stan = {
+				klucz = false,
+				otwarta = false,
+			},
+			ctx = {
+				wczytany = true,
+				odleglosc = 12.0,
+				s_od_ostatniej = 2.0,
+			},
+			wynik = {
+				dac = true,
+				powod = "od_krola",
 			},
 		},
 		{
 			nazwa = "klucz: już ma klucz",
-			f = "kluczPoWejsciu",
+			f = "kluczOdKrola",
 			stan = {
 				klucz = true,
 				otwarta = false,
 			},
 			ctx = {
 				wczytany = true,
-				w_miasteczku = true,
-				ma_rase = true,
-				s_w_miasteczku = 10.0,
-				s_od_wejscia = 12.0,
+				odleglosc = 12.0,
+				s_od_ostatniej = nil,
 			},
 			wynik = {
 				dac = false,
@@ -382,17 +459,15 @@ return {
 		},
 		{
 			nazwa = "klucz: brama już otwarta",
-			f = "kluczPoWejsciu",
+			f = "kluczOdKrola",
 			stan = {
 				klucz = true,
 				otwarta = true,
 			},
 			ctx = {
 				wczytany = true,
-				w_miasteczku = true,
-				ma_rase = true,
-				s_w_miasteczku = 10.0,
-				s_od_wejscia = 12.0,
+				odleglosc = 12.0,
+				s_od_ostatniej = nil,
 			},
 			wynik = {
 				dac = false,
@@ -565,5 +640,5 @@ return {
 			},
 		},
 	},
-	skrot = "97dbd5ee8fc7",
+	skrot = "a4a94c8f8335",
 }

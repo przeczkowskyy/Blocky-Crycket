@@ -522,6 +522,8 @@ class TestMapy(unittest.TestCase):
         self.assertIn("ustawPodpowiedzi(true)", KLIENT)
         # skill check: napis „X2” zamiast monety z pięścią
         self.assertIn('check.Image = ""', KLIENT)
+        # kamera za plecami trenującego na start (przy Pancerzu inaczej zasłaniał ją NPC rzucający)
+        self.assertIn("task.defer(kameraZaPlecami)", KLIENT)
         self.assertIn('dwaX.Text = "X" .. tostring(D.mnoznikSkillCheck)', KLIENT)
 
     def test_6j_dane_pawla_zgodne_z_mapa(self):

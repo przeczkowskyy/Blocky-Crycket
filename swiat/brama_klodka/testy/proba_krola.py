@@ -59,6 +59,9 @@ KOD = {
         'animate = a and not a.Disabled, kotwica = r and r.Anchored, zamek = workspace:FindFirstChild("BramaKlodkaZamek") ~= nil, '
         'odmowa = K and K:GetAttribute("OdmowaSerwera") })'),
     "etap": K + 'return tostring(K and K:GetAttribute("KrolScena")) .. "|" .. tostring(game:GetService("Players").LocalPlayer:GetAttribute("BramaKlucz"))',
+    "wybor_stan": (H + 'local lp = game:GetService("Players").LocalPlayer local g = lp.PlayerGui:FindFirstChild("ClassSelect") '
+                   'return H:JSONEncode({ ekran = g ~= nil and g.Enabled, klasa = lp:GetAttribute("Class") or false, '
+                   'rasa = lp:GetAttribute("Race") or false, kamera = workspace.CurrentCamera.CameraType.Name })'),
     "wybor": ('local RS = game:GetService("ReplicatedStorage") RS:WaitForChild("ChooseClass"):FireServer("Mage") '
               'task.wait(0.8) RS:WaitForChild("ChooseRace"):FireServer("Elf") return "ok"'),
     "ukryj": ('local SG = game:GetService("StarterGui") pcall(function() SG:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false) '
@@ -123,7 +126,9 @@ def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film):
         punkt("B01", False, "brak kontenera BramyKrain albo danych LasPasGra")
         return
     x, y, zz = przed
-    luau(KOD_BK["ustaw"] % (x - 26, y + 4, zz + 2, x, y + 4, zz), "Server")
+    # przelot kamery Lasu (pierwsze wejście, 13 s) nie należy do tej próby — jak u gracza, który już go widział
+    luau(GR + 'gracz:SetAttribute("WidzialPrzelotLasu", true) return "ok"', "Server")
+    luau(KOD_BK["ustaw"] % (x - 5, y + 4, zz + 3, x, y + 4, zz), "Server")
     time.sleep(3.0)
     stan = js(KOD_BK["stan"], "Client")
     punkt("B01", (stan.get("bagno") or {}).get("stan") == "zamknieta",
@@ -136,7 +141,7 @@ def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film):
     t0 = time.time()
     e = czekaj(lambda: (lambda v: v if v.endswith(":niesie") else None)(luau(KOD_BK["etap"], "Client").strip('"')), 25, 0.2)
     punkt("B02", bool(e), "wyrzut klucza od strażnika: %s po %.1f s" % (e, time.time() - t0))
-    luau(KOD_BK["ustaw"] % (x - 8, y + 4, zz, x, y + 4, zz), "Server")
+    # gracz stoi w zasięgu startu scenki (przedbramie ± 14 st) — scenka rusza sama po wyrzucie klucza
     etapy, t1 = [], time.time()
     while time.time() - t1 < 40:
         v = luau(KOD_BK["etap"], "Client").strip('"')
@@ -245,9 +250,21 @@ def main():
             punkt("K01", bool(sv and sv.get("gotowy") and str(sv.get("zgodnosc", "")).startswith("OK") and sv.get("proba")
                               and not sv.get("klucz") and not sv.get("otwarta")),
                   "pakiet gotowy, %s, tryb próby %s, brama zamknięta bez klucza" % (sv and sv.get("zgodnosc"), sv and sv.get("proba")))
-            luau(KOD["wybor"], "Client")
-            time.sleep(1.0)
-            luau(KOD["zamknij_wybor"], "Client")
+            # ekran wyboru klasy i rasy: Enter jak gracz (ClassSelectClient trzyma kamerę, dopóki ekran jest otwarty);
+            # gdy klawisze nie dojdą — zdalne zdarzenia i zamknięcie ekranu haczykiem (kamera może zostać na sali)
+            for _ in range(12):
+                w = js(KOD["wybor_stan"], "Client")
+                if w.get("klasa") and w.get("rasa") and not w.get("ekran") and w.get("kamera") == "Custom":
+                    break
+                call("user_keyboard_input", {"actions": [{"action": "keyPress", "key_code": "Return"}],
+                                             "datamodel_type": "Client"}, timeout=60)
+                time.sleep(1.6)
+            w = js(KOD["wybor_stan"], "Client")
+            zapisz("wybor", w)
+            if not (w.get("klasa") and w.get("rasa")) or w.get("ekran"):
+                luau(KOD["wybor"], "Client")
+                time.sleep(1.0)
+                luau(KOD["zamknij_wybor"], "Client")
             kl = czekaj(lambda: (lambda w: w if w.get("kot") else None)(js(KOD["klient"], "Client")), 25)
             punkt("K02", bool(kl), "klasa i rasa wybrane, kot rasy w KotyRasSwiatLokalne")
             luau(KOD["ukryj"], "Client")
@@ -305,7 +322,7 @@ def main():
                     klip = None
             zapisz("etapy", widziane)
             nazwy = [e for e, _ in widziane]
-            punkt("K04", nazwy[-1:] == ["koniec"] and all(e in nazwy for e in ETAPY if e not in ("start",)),
+            punkt("K04", nazwy[-1:] == ["koniec"] and all(e in nazwy for e in ETAPY if e not in ("start", "otwarcie")),
                   "etapy: %s" % " → ".join("%s@%.1f" % x for x in widziane))
             sv = js(KOD["serwer"], "Server")
             kl = js(KOD["klient"], "Client")

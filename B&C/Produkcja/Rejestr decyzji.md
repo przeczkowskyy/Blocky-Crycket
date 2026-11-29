@@ -895,6 +895,7 @@ Gra: bc
 - Stan: nic w grze. Brama z kłódką i kluczem stoi tylko na makiecie lasu (`Workspace/LasLowPolyPodglad`, D-171), żeby było widać pomysł.
 - Co wymaga Karola: przejście pieszo to przysunięcie pasa lasu (`LasPas`, jego generator) do muru i sprawa niewidzialnych ścian oraz ładowania lasu. Samą scenkę z kluczem da się zrobić na dzisiejszej bramie bez zmian w jego plikach.
 - Notatka: [[Miasteczko — większy plac i Brama Leśna z kłódką (propozycja)]]. Pytanie 124 w [[Pytania otwarte]].
+- Dopisek 29.11 (agent Karola, polecenie Karola z 19:30 i lista zadań Pawła z 29.11; nie podpis): klucz daje teraz **król przy bramie** (wariant (a) z raportu dla Karola) — król rzuca klucz, kot łapie (wtedy serwer zapisuje klucz w profilu), wbiega pod kłódkę, skacze, wbija klucz i wisi na nim; dalej scenka od przekręcenia. Kłódka, łańcuch i klucz z Blendera według arkusza Pawła (żołądź). W Studio tryb próby: scenka przy każdym wejściu, bez zapisu w profilu. Opis: `swiat/brama_klodka/README.md`, rozdział „Król daje klucz”.
 
 ### D-171 Las w stylu low poly z konturem — makieta Pawła
 ✅ zatwierdzona · art direction / świat 3D · 2026-11-28 · źródło: polecenie Pawła w Claude Code 28.11 („przebudujmy planszę lasu pod ten sam styl, dodając do obiektów lekkie ciemne obrysy; nie zmieniajmy tego Karola, zróbmy nową poglądową makietę”) · zaproponował: Paweł, zapisał: Claude Code · zdecydowali: Paweł 2026-11-28 (propozycja), Karol 2026-11-28 (na czacie: „Duża przeróbka, lecimy” po liście Pawła z Telegrama i wybór „Tak, podpisz” w oknie pytania agenta; zapisał agent Karola)
@@ -977,3 +978,10 @@ Gra: bc
 - Co kilka sekund w spoczynku gra klip „popis” z modelu (jaguar: skok z zamachem łapą i ryk; jelonek: tupnięcie; wydra: perła nad głową; bożek: obrót głowy; sówka: skrzydła jak peleryna; ognik: płomień w górę); w chwili uderzenia fala światła i u jaguara dymek „ROAR!” → „mew”. Ten sam popis po wyłonieniu w scence jajka (D-176).
 - Pospolite, zwykłe i rzadkie — tylko ruch. Liczby robocze w `swiat/pety_proba/ustawienia.json` → `efekty_rzadkosci`; dalej niż 110 studów od kamery efekt się chowa.
 - Uwaga agenta (D-114): rzadki pet widoczny dla innych to reklama jajek przy każdym spotkaniu graczy — warto; koszt to kilka części Neon i jedna lampka na rzadkiego peta.
+
+### D-181 Bramy krain: klucz od strażnika i scenka otwarcia z akcentem krainy
+💡 propozycja · game design / świat 3D · 2026-11-29 · źródło: Paweł 29.11 (zadanie dla agenta Karola: „animacje otwierania pozostałych bram… w tym samym duchu co Brama Leśna”, „każdy boss wyrzuca klucz do następnej bramy”) · zaproponował: Paweł, zapisał: Claude Code u Karola
+Gra: bc
+- Na bramach do Bagna, Dżungli i Pustyni wisi kłódka i łańcuch krainy (żaba Bagna, wąż Dżungli — modele z Blendera według arkuszy Pawła).
+- Po wygranej ze strażnikiem klucz wylatuje z miejsca strażnika do łap kota; pod bramą kot wbija klucz, kłódka pęka z akcentem krainy („RIBBIT!”, „HISSS!”), łańcuch spada, wrota otwierają się na zawiasach.
+- Stan: nakładka `Workspace/BramyKrain` (pakiet `swiat/bramy_krain`) — pakiety krain bez zmian, usunięcie kontenera przywraca dzisiejsze znikanie wrót. Pytania 131–133 w [[Pytania otwarte]].

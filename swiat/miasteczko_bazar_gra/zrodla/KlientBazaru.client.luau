@@ -234,7 +234,8 @@ local function otworzOkno(id: string)
 	zapisz(wpis)
 	task.delay(D.czasy.czekaj_na_okno_s, function()
 		wpis.otwarto = cosSieOtworzylo(przed)
-		local zgloszone = if okna then okna:GetAttribute(okno) else nil
+		-- okno zgłasza się atrybutem swojego id (miejsca albo okna, które miejsce otwiera — karczmarz → „tablica”)
+		local zgloszone = if okna then (okna:GetAttribute(id) or okna:GetAttribute(okno)) else nil
 		if L.dymekOkna(id, wpis.otwarto, zgloszone, kontener:GetAttribute("DymkiWylaczone"), kontener:GetAttribute("BezDymku")) then
 			wpis.dymek = true
 			local tekst = m.dymek

@@ -28,23 +28,20 @@ def do_profilu(D, st):
     return {"v": D["wersja"], "klucz": bool(st["klucz"]), "otwarta": bool(st["otwarta"])}
 
 
-def klucz_po_wejsciu(D, st, ctx):
-    """Czy dać klucz teraz. ctx: wczytany, w_miasteczku, ma_rase (bool), s_w_miasteczku, s_od_wejscia (sekundy).
+def klucz_od_krola(D, st, ctx):
+    """Czy dać klucz teraz — klient prosi w chwili, gdy kot łapie klucz rzucony przez króla (29.11, zamiast klucza po
+    5 s). ctx: wczytany (bool), odleglosc (od bramy; None = brak postaci), s_od_ostatniej (None = pierwsza prośba).
     → (dac, powod)."""
     K = D["klucz"]
     if st["otwarta"] or st["klucz"]:
         return False, "juz_ma"
     if not ctx["wczytany"]:
         return False, "profil"
-    if not ctx["w_miasteczku"]:
-        return False, "poza_miasteczkiem"
-    if ctx["s_w_miasteczku"] < K["opoznienie_s"]:
-        return False, "czeka"
-    if ctx["ma_rase"]:
-        return True, "wybrana_rasa"
-    if ctx["s_od_wejscia"] >= K["awaryjnie_s"]:
-        return True, "po_czasie"
-    return False, "czeka_na_rase"
+    if ctx["odleglosc"] is None or ctx["odleglosc"] > K["zasieg"]:
+        return False, "za_daleko"
+    if ctx["s_od_ostatniej"] is not None and ctx["s_od_ostatniej"] < K["odstep_s"]:
+        return False, "zbyt_szybko"
+    return True, "od_krola"
 
 
 def otworz(D, st, ctx):
@@ -91,26 +88,25 @@ def przypadki(D):
                       ("otwarta", {"klucz": True, "otwarta": True})):
         P.append({"nazwa": "do profilu: " + nazwa, "f": "doProfilu", "stan": st, "wynik": do_profilu(D, st)})
 
-    baza = {"wczytany": True, "w_miasteczku": True, "ma_rase": True, "s_w_miasteczku": 10.0, "s_od_wejscia": 12.0}
+    zk, ok_ = D["klucz"]["zasieg"], D["klucz"]["odstep_s"]
+    baza = {"wczytany": True, "odleglosc": 12.0, "s_od_ostatniej": None}
     warianty = [
-        ("rasa wybrana, w miasteczku, po opóźnieniu", {}),
-        ("za wcześnie po wejściu do miasteczka", {"s_w_miasteczku": D["klucz"]["opoznienie_s"] - 0.1}),
-        ("dokładnie po opóźnieniu", {"s_w_miasteczku": D["klucz"]["opoznienie_s"]}),
+        ("kot złapał klucz przy królu", {}),
         ("profil jeszcze się wczytuje", {"wczytany": False}),
-        ("poza miasteczkiem", {"w_miasteczku": False}),
-        ("bez rasy, jeszcze nie awaryjnie", {"ma_rase": False, "s_od_wejscia": D["klucz"]["awaryjnie_s"] - 1.0}),
-        ("bez rasy, po czasie awaryjnym", {"ma_rase": False, "s_od_wejscia": D["klucz"]["awaryjnie_s"]}),
-        ("bez rasy, po czasie, ale poza miasteczkiem", {"ma_rase": False, "w_miasteczku": False,
-                                                       "s_od_wejscia": D["klucz"]["awaryjnie_s"] + 5.0}),
+        ("dokładnie na granicy zasięgu", {"odleglosc": zk}),
+        ("tuż za zasięgiem", {"odleglosc": zk + 0.1}),
+        ("bez postaci", {"odleglosc": None}),
+        ("zbyt szybko po poprzedniej prośbie", {"s_od_ostatniej": ok_ - 0.1}),
+        ("po odstępie", {"s_od_ostatniej": ok_}),
     ]
     for nazwa, zm in warianty:
         ctx = dict(baza, **zm)
-        dac, powod = klucz_po_wejsciu(D, nowy_stan(), ctx)
-        P.append({"nazwa": "klucz: " + nazwa, "f": "kluczPoWejsciu", "stan": nowy_stan(), "ctx": ctx,
+        dac, powod = klucz_od_krola(D, nowy_stan(), ctx)
+        P.append({"nazwa": "klucz: " + nazwa, "f": "kluczOdKrola", "stan": nowy_stan(), "ctx": ctx,
                   "wynik": {"dac": dac, "powod": powod}})
     for nazwa, st in (("już ma klucz", {"klucz": True, "otwarta": False}), ("brama już otwarta", {"klucz": True, "otwarta": True})):
-        dac, powod = klucz_po_wejsciu(D, st, baza)
-        P.append({"nazwa": "klucz: " + nazwa, "f": "kluczPoWejsciu", "stan": st, "ctx": baza,
+        dac, powod = klucz_od_krola(D, st, baza)
+        P.append({"nazwa": "klucz: " + nazwa, "f": "kluczOdKrola", "stan": st, "ctx": baza,
                   "wynik": {"dac": dac, "powod": powod}})
 
     z = D["otwarcie"]["zasieg"]
