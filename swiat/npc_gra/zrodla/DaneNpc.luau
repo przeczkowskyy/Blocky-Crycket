@@ -1,7 +1,7 @@
 --[[
 	DaneNpc — WYGENEROWANE przez swiat/npc_gra/dane.py z ustawienia.json, modułów postaci (swiat/postacie)
 	i pakietu bazaru (miejsca.json, znaczniki.json, czesci.json). NIE EDYTUJ RĘCZNIE: zmień źródło i uruchom
-	python -B swiat/npc_gra/dane.py. Kąty wzroku w radianach. Skrót danych: a1d97b9c9eb6. Status: propozycja (D-109).
+	python -B swiat/npc_gra/dane.py. Kąty wzroku w radianach. Skrót danych: a6e24e9a5b72. Status: propozycja (D-109).
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -322,5 +322,5 @@ return {
 			szczescie = "trener_szczescie",
 		},
 	},
-	skrot = "a1d97b9c9eb6",
+	skrot = "a6e24e9a5b72",
 }
