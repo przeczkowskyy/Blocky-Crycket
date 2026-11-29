@@ -17,8 +17,9 @@ pakiet bramy i tak jest w trybie próby — stan bramy tylko w pamięci). Przebi
   K07 konsola bez błędów pakietu (BramaKlodka / scenka króla).
   --bramy-krain (swiat/bramy_krain, ten sam Play): gracz przed bramą do Bagna (LasPas), serwer ustawia
   PokonalStraznikaLasu jak po wygranej ze Strażnikiem Gaju → B01 kłódka i łańcuch Bagna, kopie zamkniętych wrót;
-  B02 strażnik „wyrzuca” klucz (etap bagno:niesie); B03 gracz idzie pod bramę — scenka do końca (bagno:koniec);
-  B04 kamera Custom, zapora zdjęta; drugi film.
+  B02 strażnik „wyrzuca” klucz — klucz spada na ziemię przed kotem (etap bagno:lezy); B02a gracz idzie do klucza, kot go
+  podnosi (bagno:niesie); B03 gracz idzie pod bramę — scenka do końca (bagno:koniec); B04 kamera Custom, zapora zdjęta;
+  drugi film.
 Film: narzędzie MCP video_capture (obraz gry z dźwiękiem), ffmpeg tnie do 1280 × 720; plansza klatek obok filmu.
 """
 import json
@@ -150,11 +151,24 @@ def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film):
         klip = not r["is_error"]
     luau(KOD_BK["pokonal"], "Server")
     t0 = time.time()
-    # po wyrzucie klucza scenka pod bramą może ruszyć od razu (gracz stoi w zasięgu) — liczy się każdy etap po „klucz”
+    # po wyrzucie klucz leży na ziemi przed kotem (etap „lezy”, od 29.11 wieczorem); gracz stoi w zasięgu startu scenki,
+    # więc bez podniesienia scenka ruszyłaby sama (klucz leci do łapy) — tu idziemy po klucz jak gracz: B02a podniesienie
     e = czekaj(lambda: (lambda v: v if v.startswith(ID_BRAMY + ":") and not v.endswith(":klucz") else None)(
         luau(KOD_BK["etap"], "Client").strip('"')), 45, 0.2)
     punkt("B02", bool(e), "wyrzut klucza od strażnika: %s po %.1f s" % (e, time.time() - t0))
-    # gracz stoi w zasięgu startu scenki (przedbramie ± 14 st) — scenka rusza sama po wyrzucie klucza
+    st = (js(KOD_BK["stan"], "Client") or {}).get(ID_BRAMY) or {}
+    lezy = st.get("lezy")
+    zapisz("klucz_lezy", lezy)
+    if lezy:
+        luau(KOD["idz"] % (lezy[0], lezy[2]), "Client")   # gracz idzie do klucza — kot go podnosi
+        tp = time.time()
+        e2 = czekaj(lambda: (lambda v: v if v.endswith(":niesie") or v.endswith(":koniec") else None)(
+            luau(KOD_BK["etap"], "Client").strip('"')), 20, 0.2)
+        punkt("B02a", bool(e2), "klucz leżał na ziemi (%s), podniesiony: %s po %.1f s" % (
+            [round(v, 1) for v in lezy], e2, time.time() - tp))
+        luau(KOD["idz"] % (x, zz), "Client")   # z kluczem pod bramę — scenka rusza sama
+    else:
+        punkt("B02a", False, "klucz nie leży na ziemi po wyrzucie (etap %s)" % e)
     etapy, t1 = [], time.time()
     while time.time() - t1 < 40:
         v = luau(KOD_BK["etap"], "Client").strip('"')
