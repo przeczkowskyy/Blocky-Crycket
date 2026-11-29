@@ -145,6 +145,38 @@ local function liczba(v: number, stat: string): string
 	return if v == math.floor(v) then tostring(v) else string.format("%.1f", v)
 end
 
+------------------------------------------------------------------ obrażenia broni
+-- Paweł 29.11: „przy opisach broni dodać, że zadają one określone obrażenia”. Wiersz „Hit” pokazuje, ile bije sama
+-- broń na dzisiejszym poziomie gracza: (wzór poziomu stanu gracza + premia Damage przedmiotu) × rozrzut ciosu.
+-- To te same liczby co w walce (swiat/stan_gracza: wzor.bron_baza / bron_na_poziom; silnik walki: rozrzut_min /
+-- rozrzut_zakres), bez Siły i mnożnika klasy — dochodzą w walce. Wzór czytamy z modułu stanu gracza, gdy jest.
+local WZOR_BRONI = { baza = 8, na_poziom = 4, rozrzut_min = 0.9, rozrzut_maks = 1.1 }
+local wzorWczytany = false
+local function wzorBroni()
+	if not wzorWczytany then
+		wzorWczytany = true
+		pcall(function()
+			local m = workspace:FindFirstChild("StanGracza")
+			m = m and m:FindFirstChild("Moduly")
+			m = m and m:FindFirstChild("DaneStanu")
+			if m and m:IsA("ModuleScript") then
+				local D = (require :: any)(m)
+				if type(D.wzor) == "table" and type(D.wzor.bron_baza) == "number" and type(D.wzor.bron_na_poziom) == "number" then
+					WZOR_BRONI.baza, WZOR_BRONI.na_poziom = D.wzor.bron_baza, D.wzor.bron_na_poziom
+				end
+			end
+		end)
+	end
+	return WZOR_BRONI
+end
+
+function P.obrazeniaBroni(premia: number?): (number, number)
+	local W = wzorBroni()
+	local poziom = tonumber(Players.LocalPlayer:GetAttribute("Level")) or 1
+	local srodek = math.max(1, W.baza + W.na_poziom * poziom + (premia or 0))
+	return math.floor(srodek * W.rozrzut_min + 0.5), math.floor(srodek * W.rozrzut_maks + 0.5)
+end
+
 ------------------------------------------------------------------ pokazywanie
 local aktywny: GuiObject? = nil
 
@@ -189,6 +221,25 @@ function P.pokaz(id: string?, opcje: any?)
 	end
 	local moje = P.staty(id, ulep)
 	local n = 0
+	if ((p and p.slot) or (d and d.slot)) == "Weapon" then
+		n = 1
+		local od, do_ = P.obrazeniaBroni(moje.bron)
+		local tekst = "Hit  <b>" .. od .. "–" .. do_ .. "</b>"
+		if porownaj then
+			local od2, do2 = P.obrazeniaBroni(porownaj.bron)
+			local r = math.floor(((od + do_) - (od2 + do2)) / 2 + 0.5)
+			if r > 0 then
+				tekst ..= '  <font color="#6BE36B">(+' .. r .. ")</font>"
+			elseif r < 0 then
+				tekst ..= '  <font color="#FF6B5A">(−' .. -r .. ")</font>"
+			else
+				tekst ..= '  <font color="#9AA3B5">(0)</font>'
+			end
+		end
+		local t = wiersz(1)
+		t.Text = tekst
+		t.Visible = true
+	end
 	for _, s in ipairs(Dane.statystyki) do
 		local v = moje[s.id] or 0
 		local inny = if porownaj then (porownaj[s.id] or 0) else nil

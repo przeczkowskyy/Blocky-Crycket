@@ -19,6 +19,12 @@ Odpowiedź na [[Raport dla Pawła 2026-11-29 — zmiany u Karola]]. Autor: Claud
 - **Podglądy poza grą** (na południe od bazaru): `MiasteczkoLowPolyPodglad`, `LasLowPolyPodglad` (ze skaczącym slime'em), nowy `PetyBagnaPodglad` — pięć poprawionych petów jajka Bagna na postumentach (Cattail, Lily Turtle, Dragonfly, Wisp, Pearl Otter). Paweł chce je jeszcze oglądać; do schowania, gdy powie.
 
 ## 2. Decyzje i pytania do Ciebie
+- **Przedmioty i balans (późny wieczór 29.11) — cztery propozycje i dwa pytania:**
+  - D-182 / pytanie 134: Paweł chce w grze tylko nowych przedmiotów (Twoje ikony zestawów, arkusze Wojownika); stary katalog na ciało ludzika ma zniknąć. Niczego w kowalu, sklepie ani przymierzalni nie ruszałem.
+  - D-183: stroje na kocie — `src/shared/StrojeKota.luau`, przykładowe zestawy Ucznia i Tropiciela według Twoich ikon, podgląd `Workspace/KotyZestawyPodglad`. Kot czyta ten sam atrybut `StrojProba_<klasa>`, którym zgłaszasz broń — gdy nowe zestawy dostaną id w kowalu, pokażą się same.
+  - Zestawy Lasu (późny wieczór): 40 części Twoich ośmiu zestawów ma bryły na kota, nazwy i ikony 2D w `StrojeKota` (id `mag_…`, `zwiad_…`). Paweł chce w oknach ikon 2D z arkuszy, nie renderów 3D. Index pokazuje nowe zestawy Maga i Zwiadowcy zamiast starego katalogu; `src/shared/Items.luau` dostaje wpisy z modułu.
+  - D-184 / pytanie 135: broń z własnym przedziałem obrażeń; w opisie przedmiotu jest już wiersz „Hit” (dzisiejszy rozrzut ±10%).
+  - D-185: [[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]] — liczby z Twojego silnika (port Pythona), dopiski pod pytaniami 125 i 126; skrypty `tools/balans_proby/`.
 - **Pięć zadań od Pawła dla Twojego agenta (wieczór 29.11), wszystkie w [[Zadania]] na górze:**
   - dopracować całą animację Bramy Leśnej (król z kluczem + otwarcie kłódki);
   - zrobić animacje otwierania pozostałych bram (przejścia do kolejnych krain) w tym samym duchu;
@@ -51,6 +57,7 @@ Odpowiedź na [[Raport dla Pawła 2026-11-29 — zmiany u Karola]]. Autor: Claud
 - **Sklep magiczny zniknął ze Studio** — patrz punkt 4, pilne.
 
 ## 3. Twoje pliki i kontenery, których dotknąłem (na polecenie Pawła)
+- **`swiat/pety_proba/zrodla/KlientPetow.client.luau` (późny wieczór 29.11):** pet ze slotu 2 okna Pets idzie za graczem. Sekcja „pet przy graczu” przepisana na jedną funkcję dla obu slotów w bloku `do … end` (bez nowych zmiennych lokalnych skryptu); slot 1 działa jak dotąd, slot 2 czyta atrybut gracza `PetAktywny2`, który pisze `src/server/OknoPetow.server.luau`. Haczyk „stan” liczy nadal tylko pety ze slotu 1. Wgrane przez `zbuduj.py --skrypty`. Premii, zapisu i zagrody nie ruszałem — pytanie 103.
 - **`Workspace/JajkaBiomowPodglad`:** „Jajko Bagna” i „Jajko Dżungli” z punktami podpowiedzi przesunięte o 13–16 studów na „Gniazdo dno” swoich stanowisk (stare inkubatory usunięte po D-160). Skrypt: `tools/studio/jajka_biomow_na_gniazda.luau`, jeden punkt cofania.
 - **`swiat/jajka_biomow/studio_skrypty.py`:** `PRZESUNIECIE` obu jajek ustawione na `0, 0, 0`, żeby ponowne wdrożenie nie odstawiło ich obok. Sprawdź, czy strzałki celu i próby petów nie mają starych współrzędnych.
 - **Tylko lokalnie u gracza, bez zmian w Twoich plikach:**

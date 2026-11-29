@@ -41,6 +41,8 @@ tags: [produkcja, zadania]
   - [ ] Paweł: zmiany w swoich plikach `TreningAFK`, `TreningAFKClient`, `TreningAFKDane` (plac, NPC, podpowiedzi, X2); kod nadpisujący lico tablicy na „QUEST BOARD” w `OknoQuestowClient` jest teraz bez skutku — do usunięcia u Pawła · Paweł · #średni
 - [x] 2026-11-29: Brama Leśna — król daje klucz (rzut z krokiem, kot łapie, wbiega, skacze i wbija klucz, scenka od przekręcenia, król znika w iskrach; klucz od króla, tryb próby w Studio bez zapisu) — `swiat/brama_klodka`, próba w Play 11/11 (K01–K07, B01–B04), film w panelu #gra/bc
 - [x] 2026-11-29: bramy do Bagna, Dżungli i Pustyni — kłódki krain, klucz od strażnika, scenka otwarcia z akcentem krainy (nakładka `swiat/bramy_krain`, propozycja; pytania 131–133) #gra/bc
+- [x] 2026-11-29: bramy — tryb kinowy (czarne pasy) i kamera dalej w scence króla; klucz krainy spada ze strażnika na ziemię, kot go podnosi i otwiera bramę (polecenie Pawła z Telegrama), próba w Play 12/12 #gra/bc
+- [ ] Karol, Paweł: wybrać styl Lasu — tekstury bez szwów czy płaskie kolory z grubszym obrysem (podgląd `Workspace/LasPlaskiPodglad`, raport w panelu „Bramy: tryb kinowy… Las płaski”) · Karol, Paweł · #wysoki #gra/bc
 - [x] 2026-11-29: klucze, kłódki i łańcuchy Lasu, Bagna i Dżungli z Blendera według arkuszy Pawła, w grze (`ReplicatedStorage/KluczeBram`) i w scenkach bram #gra/bc
 - [x] 2026-11-29: scenka jajka — rzadki pet po wyłonieniu robi popis (klip z modelu), dymek peta (jaguar „ROAR!” → „mew”), fala w chwili uderzenia, brakujące dźwięki z arkusza efektów gry (pytanie 128, wariant b) #gra/bc
 - [x] 2026-11-29: rzadkie pety — klip „popis” w sześciu modelach (epickie: sówka, ognik, bożek; legendarne: jelonek, wydra, jaguar) i efekty rzadkości przy pecie w grze (krąg, kulki na orbitach, iskry, fala, dymek „ROAR!”), legendarne mocniejsze — `efekty_rzadkosci` w `swiat/pety_proba/ustawienia.json` (D-180) #gra/bc
@@ -68,6 +70,17 @@ tags: [produkcja, zadania]
   - [x] 2026-11-29: Fontanna — fontanna życzeń zamiast studni (niecka z wodą, złote rybki-monety, strumienie, złota ryba na szczycie), front wolny pod podpowiedź E; funkcja w propozycji D-174
 
 - [ ] Balans 29.11, wdrożenie po wyborze Karola (pytanie 125): liczby broni puli i zestawów, Strażnicy, „litość” Strażnika, mieszane zagrody; wcześniej modele 3D części zestawów, miecze Wojownika puli, kowal: przedmiot dla każdej klasy · agent: Karol · #wysoki #gra/bc
+- [ ] Agent Karola: razem z „Balans 29.11” podmienić katalog przedmiotów na nowe zestawy z `ikony_zestawow.json` i arkuszy Wojownika, stary katalog na ciało ludzika wychodzi z gry (D-182, pytanie 134) — polecenie Pawła 29.11 · agent Karola · #wysoki #gra/bc
+- [ ] Agent Karola: pozostałe zestawy jako stroje na kota — Wojownik (pięć zestawów z `pula_wojownika_*.py`), Bagno, Dżungla, Kartonowy Bohater; wzór brył i sposób na uszy w `src/shared/StrojeKota.luau` (D-183), id przedmiotów w atrybucie `StrojProba_<klasa>` · agent Karola · #wysoki #gra/bc
+- [x] 2026-11-29: osiem zestawów Lasu (40 części) jako stroje na kota z ikonami 2D; Index pokazuje nowe zestawy Maga i Zwiadowcy z przymiarką na kocie #gra/bc
+- [ ] Paweł: obejrzeć zestawy Lasu — okno Index → ITEMS (klik przymierza na kocie) i `Workspace/KotyZestawyPodglad`; wskazać, które części poprawić · Paweł · #mały #gra/bc
+- [ ] Agent Karola: kamera scenki otwierania bramy — oddalić, tryb kinowy z czarnymi pasami jak przy jajku; dziś w pewnej chwili kamera patrzy na kota zamiast na bramę (Paweł 29.11); klucz ze Strażnika i ta sama scenka przy każdej bramie — D-181 · agent Karola · #wysoki #gra/bc
+- [ ] Las poglądowo bez tekstur: sam kolor na obiekt, obrys jako część modelu (nie Highlight), nieco grubszy — do porównania z wersją z teksturami (Paweł 29.11: „z tymi teksturami to jest masakra”) · agent Pawła · #średni #gra/bc
+- [ ] Paweł: obejrzeć `Workspace/KotyZestawyPodglad` (kapelusz i kaptur na czterech rasach) i w Play przymierzyć zestaw (atrybut gracza `StrojKotaProba` = „uczen” albo „tropiciel”) · Paweł · #mały #gra/bc
+- [ ] Stroje na kocie: sprawdzić w walce, na treningu AFK i u drugiego gracza; zbroja z nogawkami wchodzi w nogi w chodzie — ocenić · #średni #gra/bc
+- [x] 2026-11-29: stroje na kocie — moduł `StrojeKota`, zestawy Ucznia i Tropiciela, podgląd i przymiarka w grze (D-183) #gra/bc
+- [x] 2026-11-29: wiersz „Hit” z obrażeniami broni w opisie przedmiotu (D-184, część pierwsza) #gra/bc
+- [x] 2026-11-29: diagnoza balansu na silniku walki i propozycja Balans v4 (D-185) #gra/bc
 - [ ] Napisy po angielsku, reszta w plikach Pawła i w sklepie próbnym (pytanie 120): `JajkoKorowe.server.luau` („Kup jajko”, „Jajko korowe”), panel „ANIMACJE (podgląd)” w `KotRasySwiatClient`, nazwy przedmiotów w `IndeksPrzedmioty.luau`; u Karola: `swiat/stroje_proba` (nazwy strojów), `swiat/sklep_proba` („ZBROJOWNIA · PRÓBA”), komunikat przegranej w `swiat/stan_gracza`, nazwy umiejętności i statusów walki · Paweł, agent Karola · #mały #gra/bc
 
 - [ ] Ikony z 29.11 (79): 5 nie pasuje na model postaci (Karol 29.11: każdy element ma pasować na model) — Box Helm, Temple Guardian Helm, Parrot Cap i Net Veil Hat zasłaniają twarz, Bog Waders sięgają do pasa; poprawka jednym arkuszem ok. 3 kredyty (opis gotowy) po zgodzie Karola; potem wgranie do Roblox po „tak”, podpięcie pod sklep i ekwipunek (okna Pawła) i liczby z balansu; modele 3D według ikon (D-167) · Karol, agent Karola · #średni #gra/bc
@@ -130,6 +143,7 @@ tags: [produkcja, zadania]
 - [ ] Nazwa gry: wybrać z pięciu propozycji ([[Nazwa gry — propozycje z „Cat” (propozycja)]], pytanie 97); po wyborze nowy ekran ładowania z kotami · Karol, Paweł · #wysoki
 - [ ] Training Center i zagroda po nocy 25/26.11: ocenić w panelu (raport „Miasto: zagroda bez dodatków i Training Center ze stanowiskami w środku”) — sala stoi w miejscu niebieskiego domu przy placyku, w sali jest ciasno; animację treningu widzi tylko trenujący gracz · Karol, Paweł · #wysoki
 - [ ] Zagroda: pet z drugiego slotu okna Pets nadal stoi w zagrodzie i daje Rybki (stan gracza zna jednego aktywnego peta) — ustalić z Pawłem: zgłaszanie drugiego slotu haczykiem albo kilku aktywnych petów w stanie gracza · agent Karola, Paweł · #średni
+- [x] 2026-11-29: pet ze slotu 2 okna Pets idzie za graczem (atrybut `PetAktywny2`; sam obraz — premia i zagroda dalej według pytania 103) #gra/bc
 - [ ] Paweł: obraz referencyjny broni (ma kilka poglądowych z Higgsfield) i referencje petów dla Karola — prośba z sesji 25.11 · Paweł · #wysoki
 - [ ] Paweł: okno kowala z zakładkami — ulepszanie, rozbiórka (dół: przedmioty, góra: składniki), sklep składników za Rybki; poprawić górną siatkę z grafiki (dziś „Kostur Kota-Maga” zamiast składników) (propozycja D-152, pytanie 99) · agent: Paweł · #wysoki
 - [ ] Paweł: UI questów — tablica ogłoszeń w bazarze z wykrzyknikiem, kliknięcie otwiera okno z questami do wyboru (pomysł Pawła z sesji 25.11) · agent: Paweł · #średni

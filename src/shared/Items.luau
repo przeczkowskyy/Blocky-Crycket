@@ -50,4 +50,20 @@ local Items = {
 	zwiad_luk_tropiciela = { name = "Łuk Tropiciela", slot = "Weapon", category = "Weapons", icon = "rbxassetid://110256058556217" },
 }
 
+-- Paweł 29.11 („wrzucaj modele oraz ikonki, tylko niech ikonki są 2D, wycięte z referencji, a nie 3D”): nowe przedmioty
+-- zestawów (Shared.StrojeKota — bryły na kota, nazwa i ikona 2D z arkuszy Higgsfield) dostają tu wpis do okien.
+-- Liczb (statystyki, ceny) jeszcze nie mają — dobierze je balans; w sklepie pojawią się po podmianie katalogu (D-182).
+do
+	local ok, Stroje = pcall(function()
+		return require(script.Parent:WaitForChild("StrojeKota", 3))
+	end)
+	if ok and type(Stroje) == "table" and type(Stroje.przedmioty) == "table" then
+		for id, d in pairs(Stroje.przedmioty) do
+			if Items[id] == nil and type(d.ikona) == "string" then
+				Items[id] = { name = d.nazwa or id, slot = d.slot, category = "Armor", icon = d.ikona }
+			end
+		end
+	end
+end
+
 return Items

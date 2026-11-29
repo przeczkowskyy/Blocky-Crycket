@@ -1,0 +1,31 @@
+{
+ "id": "r-20261129-223958-1a15",
+ "tytul": "Stroje na kocie: zestawy Ucznia i Tropiciela, obrażenia broni w opisie, propozycja balansu",
+ "opis_md": "**Co zobaczysz**\n- W Studio stoi podgląd `Workspace/KotyZestawyPodglad`: osiem kotów w dwóch przykładowych zestawach według ikon Karola — **Ucznia** (Mag) i **Tropiciela** (Zwiadowca) — na rasach: człowiek, elf, demon, goblin, ork.\n- Kapelusz siedzi na głowie (denko obejmuje czubek głowy), kaptur to pełna skorupa z ramą wokół pyszczka. Osłony uszu robią się same z uszu danej rasy; włosy chowają się pod nakryciem, rogi zostają.\n- W grze kot gracza nosi strój: w Play ustaw atrybut gracza `StrojKotaProba` na `uczen` albo `tropiciel`.\n- W opisie broni (sklep, ekwipunek, Index) jest nowy wiersz **Hit 61–75** — ile bije sama broń na Twoim poziomie.\n\n**Do oceny**\n- Czy kapelusz i kaptur leżą już dobrze, czy poprawiać dalej (i co).\n- Propozycja balansu z liczbami: notatka „Balans v4” — trening bez ściany, Strażnik jako egzamin, Pancerz w procentach.\n\n**Czego nie zrobiłem**\n- Starych przedmiotów nie usunąłem z gry (D-182) — siedzą w kowalu, sklepie i przymierzalni Karola; pytanie 134.\n- Broń nie ma jeszcze własnego przedziału obrażeń (D-184) — wymaga zmiany silnika walki; pytanie 135.\n- Trzeci zrzut (w grze) pokazuje kapelusz sprzed ostatniej poprawki.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-11-29T22:39:58+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/KotyZestawyPodglad",
+   "etykieta": "Podgląd strojów"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Balans v4 — Pancerz, trening i Strażnicy (propozycja).md",
+   "etykieta": "Balans v4"
+  },
+  {
+   "typ": "plik",
+   "cel": "src/shared/StrojeKota.luau",
+   "etykieta": "Moduł strojów"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}

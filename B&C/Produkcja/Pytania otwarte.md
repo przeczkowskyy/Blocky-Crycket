@@ -587,6 +587,7 @@ Dopisek z 2026-11-26 (Claude Code u Pawła, podgląd — do zgody Karola):
 - Do decyzji Karola: przenieść to do „Bohatera w świecie” (kot rasy jako ciało bohatera, ze strojem i biegiem z kodu) czy zostawić osobno.
 - Paweł (26.11, wieczór): kota mają widzieć wszyscy gracze; bohater klasy to tylko podgląd klasy, nie postać w świecie. Dlatego podgląd w czasie gry wyłącza „Bohatera w świecie” wyłącznikiem Karola (`BohaterWSwiecie`), dopóki `KotyRasSwiat.Wlaczone` jest prawdą — czeka na zgodę Karola.
 - Stroje i przedmioty na kocie: przedmioty sklepu są zbudowane na ciało ludzika, kot potrzebuje własnych wersji — nie zrobione, do ustalenia z Karolem.
+- Dopisek 29.11 (agent Pawła): przykładowe stroje na kota są — moduł `src/shared/StrojeKota.luau`, zestawy Ucznia i Tropiciela, podgląd `Workspace/KotyZestawyPodglad` (propozycja D-183).
 Szczegóły: wzory w `ReplicatedStorage.KotyRasSwiat`, skrypt `src/client/KotRasySwiatClient.client.luau`, wyłącznik — atrybut `Wlaczone` folderu. Ograniczenia podglądu: widzi go tylko sam gracz; tylko klipy spoczynku i chodu Kota-Maga (chód przyspieszany do tempa biegu); klipy rejestrowane sposobem działającym tylko w Studio — do prawdziwej gry trzeba wgrać animacje; strój i broń gracza nie są pokazywane na kocie.
 **Odpowiedź:**
 - Claude Code na polecenie Karola (2026-11-20): nieaktualne — szczegół B&C wstrzymany do decyzji o kierunku (Wytwórnia pomysłów, D-115; B&C na karcie 13/30). Robocze ustawienia z próby zostają w grze bez zmian; pytanie wraca, jeśli B&C zostanie wybrane do dalszej budowy.
@@ -1027,6 +1028,7 @@ Szczegóły: opis w [[HUD]], sekcja „Układ z 2026-11-25”. W szufladzie są 
 
 Szczegóły: [[Okno petów (propozycja)]]; serwer okna `src/server/OknoPetow.server.luau` woła tylko Twój haczyk `SterowanieSerwera` („stan”, „wybierz” z pominięciem zasięgu). Premie kilku petów naraz zmieniają balans walki (dziś +20% Inteligencji od jednego epickiego).
 Dopisek z 2026-11-25 (sesja główna 22:09–22:14): liczby slotów, zdejmowania poza zagrodą i usuwania kopii nie rozstrzygnięto. Padło za to: sklep petów znika, pety są pod przyciskiem Pet (propozycja D-154); pety w zagrodzie dają Rybki na sekundę, pet założony na gracza jest wyjęty z zagrody i daje statystyki oraz pasywki, a miejsc w zagrodzie jest 2 → 4 → 6 → 8 za ulepszenie u Jagody (propozycja D-153). Zob. [[Sesja główna 2026-11-25 — zapis ustaleń]].
+Dopisek z 2026-11-29 (agent Pawła, polecenie Pawła „dwa pety, a tylko jeden za nami chodzi”): pet ze slotu 2 idzie już za graczem po drugiej stronie (atrybut gracza `PetAktywny2` z serwera okna, model w `KlientPetow`). To sam obraz — premia, zapis, zdejmowanie poza zagrodą i to, że ten pet może dalej stać w zagrodzie, zostają do Twojej decyzji.
 **Odpowiedź:**
 
 ## 104. Karol: przebudowa petów leśnego jajka według rysunków Pawła
@@ -1260,6 +1262,7 @@ Gra: bc
 
 Szczegóły: raport `swiat/przejscie_gry/BALANS_2911.md` (symulator `symulacja_przejscia.py`, warianty `balans_2911.py`, testy 28/28). Liczone offline, gry nie zmieniono. Oba warianty wymagają rzeczy, których jeszcze nie ma: modeli 3D części zestawów, 4 mieczy Wojownika (puli) i zmiany w kowalu (dziś każdy przedmiot ma jedną klasę). Zdanie agenta (D-114): cel „każdy zakup wyraźnie przyspiesza grę” nie zadziała dla pojedynczych części (+1–2 pp); lepiej „każdy zakup widać” — przycisk „kup komplet” i w sklepie „szansa ze Strażnikiem 41% → 58%”. 60–90 min to dobra długość testu, ale miarą sukcesu jest powrót gracza następnego dnia. D-165–D-173 czekają na Pawła.
 Dopisek 29.11 (Paweł w Claude Code, nie jest wyborem wariantu): „mogę poawkować 10 minut na salce z treningami i grę zespeedrunować, nawet itemy nie są mi potrzebne”. Propozycja agenta Pawła do tego pytania: [[Tempo gry — trening, klucze i bossowie (propozycja)]] — wariant A plus próg treningu przesuwany kluczem z bossa i trening aktywny zamiast AFK.
+Dopisek 29.11 wieczorem (agent Pawła, po uwagach Pawła o balansie): policzone na silniku — sam trening do limitu z D-165 daje ze Strażnikiem Gaju 98–100% (bez treningu 45%), więc sprzęt z wariantów A i B nie ma czego dodać, dopóki Strażnik jest strojony pod gracza bez treningu. Propozycja D-185: [[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]].
 **Odpowiedź:**
 
 ## 126. Silnik walki: Inteligencja Maga i Pancerz przedmiotów za słabe?
@@ -1269,6 +1272,7 @@ Dopisek 29.11 (Paweł w Claude Code, nie jest wyborem wariantu): „mogę poawko
 Gra: bc
 
 Szczegóły: wynik symulatora z 29.11 (`swiat/przejscie_gry/BALANS_2911.md`). To pytanie o wzory silnika, nie o ceny — liczby wariantów A/B (pytanie 125) przyjmują dzisiejszy silnik. Powiązane: [[Walka v2 — silnik, klasy i umiejętności]].
+Dopisek 29.11 wieczorem (agent Pawła): Pancerz odejmuje stałą liczbę z sufitem 75% i już gracz bez treningu stoi na suficie — Strażnik zawsze bije za 25% ciosu, a kolejne punkty Pancerza nic nie dają. Propozycja wzoru procentowego w D-185 ([[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]]).
 **Odpowiedź:**
 
 ## 127. Zagroda petów: gdzie ulepszanie miejsc za Rybki?
@@ -1333,4 +1337,25 @@ Szczegóły: model buduje się jednym modułem `swiat/postacie/klucze_bram.py` i
 Gra: bc
 
 Szczegóły: (b) to jedna zmiana w `KlientPasa` (las, Bagno i Dżungla mają ten sam kod) i przebudowa trzech kontenerów; zdanie agenta (D-114): najpierw obejrzeć scenkę w grze, potem (b).
+**Odpowiedź:**
+
+## 134. Karol: stary katalog przedmiotów znika — kto podmienia?
+- Paweł 29.11: w grze mają zostać tylko nowe przedmioty (Twoje ikony zestawów i arkusze Wojownika), bez 72 starych na ciało ludzika (D-182).
+- Stary katalog trzyma kowala, sklep, przymierzalnię, łup i wzory startowe — agent Pawła go nie ruszał.
+- Do wyboru: (a) Twój agent podmienia katalog w zadaniu „Balans 29.11”, (b) agent Pawła robi to na gałęzi, Ty oglądasz, (c) stary katalog zostaje do bety.
+Gra: bc
+Rozstrzyga: D-182
+
+Szczegóły: nowe przedmioty mają ikony i nazwy, nie mają liczb (statystyki, ceny, poziomy) ani — poza Wojownikiem i dwoma przykładowymi zestawami z `src/shared/StrojeKota.luau` — modeli na kota. Podmiana po kawałku dałaby sklep ze starymi i Index z nowymi przedmiotami.
+Dopisek 29.11 późnym wieczorem (agent Pawła): osiem zestawów Lasu ma już bryły na kota, nazwy i ikony 2D w `src/shared/StrojeKota.luau` (id jak Twoje bronie puli: `mag_…`, `zwiad_…`); Index pokazuje je zamiast starych. Do podmiany w kowalu brakuje liczb i wpisów katalogu.
+**Odpowiedź:**
+
+## 135. Broń z własnym przedziałem obrażeń — robimy?
+- Paweł 29.11: broń ma bić z przedziału, np. jedna 3–10, inna 5–6 (D-184).
+- Dziś każdy cios ma rozrzut ±10%; opis broni pokazuje go od 29.11 wierszem „Hit 61–75”.
+- Do wyboru: (a) trzy rodzaje broni: pewna ±5%, zwykła ±15%, dzika ±40%, (b) każda broń własne liczby, (c) zostaje ±10%.
+Gra: bc
+Rozstrzyga: D-184
+
+Szczegóły: zmiana dotyka silnika walki (`tools/walka`, `src/server/Walka`), stanu gracza i kowala — każdy ma lustro w Pythonie i wzorce zgodności. Najtańsza droga: modyfikator `rozrzut` i pasywki broni, które przedmiot kowala już umie nieść; silnik używa tego samego rzutu co dziś. Opis w [[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]].
 **Odpowiedź:**

@@ -985,3 +985,31 @@ Gra: bc
 - Na bramach do Bagna, Dżungli i Pustyni wisi kłódka i łańcuch krainy (żaba Bagna, wąż Dżungli — modele z Blendera według arkuszy Pawła).
 - Po wygranej ze strażnikiem klucz wylatuje z miejsca strażnika do łap kota; pod bramą kot wbija klucz, kłódka pęka z akcentem krainy („RIBBIT!”, „HISSS!”), łańcuch spada, wrota otwierają się na zawiasach.
 - Stan: nakładka `Workspace/BramyKrain` (pakiet `swiat/bramy_krain`) — pakiety krain bez zmian, usunięcie kontenera przywraca dzisiejsze znikanie wrót. Pytania 131–133 w [[Pytania otwarte]].
+
+### D-182 Tylko nowe przedmioty — stary katalog na ciało ludzika znika
+💡 propozycja · game design / przedmioty · 2026-11-29 · źródło: Paweł w Claude Code 29.11 („wyrzućmy te stare modele… używajmy tylko tych nowych, które Karol generował, albo ja z referencji… żeby tych starych itemów w ogóle nie było”) · zaproponował: Paweł, zapisał: Claude Code
+Gra: bc
+- W grze zostają tylko nowe przedmioty: zestawy z ikon Karola (`swiat/postacie/ikony_zestawow.json`) i zestawy Wojownika z arkuszy Pawła; 72 przedmioty starego katalogu (`sklep_przedmioty.json`, ciało ludzika) wychodzą ze sklepu, ekwipunku, Indexu i łupu.
+- Stan: niewdrożone. Stary katalog jest podstawą kowala, sklepu, przymierzalni i wzorów startowych — podmiana to praca po stronie Karola (zadanie „Balans 29.11”). Pytanie 134 w [[Pytania otwarte]].
+- Uwaga agenta (D-114): zgoda — to wynika z D-142, D-145 i D-173. Podmieniać jednym ruchem razem z nowymi liczbami, nie po kawałku, bo gracz zobaczyłby sklep ze starymi i Index z nowymi przedmiotami.
+- Dopisek 29.11 (Paweł: „niech ikonki są 2D, wycięte z referencji, a nie 3D, bo nie pasują do okien sklepu”): w oknach zostają ikony 2D z arkuszy; rendery 3D z Blendera (`src/shared/IkonyPrzedmiotow.luau`) wychodzą razem ze starym katalogiem. Index dla Maga i Zwiadowcy pokazuje już tylko nowe zestawy; sklep i ekwipunek jeszcze nie.
+
+### D-183 Stroje na kocie: bryły przypięte do kości, uszy w osłonach z materiału nakrycia
+💡 propozycja · art / przedmioty · 2026-11-29 · źródło: Paweł w Claude Code 29.11 („żeby [sety] były widoczne na tych kotkach… zrobić te modele przykładowo”; uwagi: „albo mu będzie zakrywać uszy, albo… żeby te uszy mieściły się w tej czapce jakoś śmiesznie”) · zaproponował: Paweł, zapisał: Claude Code
+Gra: bc
+- Założony przedmiot widać na kocie gracza w świecie; przedmiot to proste bryły przypięte do kości kota (`src/shared/StrojeKota.luau`).
+- Nakrycie głowy chowa uszy w osłonach w kształcie uszu danej rasy (rozwinięcie D-156) i zasłania włosy; rogi demona i aureola półboga zostają.
+- Stan: 10 zestawów (50 części) — Ucznia, Tropiciela i osiem zestawów Lasu — podgląd `Workspace/KotyZestawyPodglad`; w grze przymiarka kliknięciem w oknie Index (atrybut `StrojKotaProba`). Zestawy Wojownika, Bagna i Dżungli oraz wersje z Blendera — zadanie dla agenta Karola.
+
+### D-184 Broń z własnym przedziałem obrażeń
+💡 propozycja · game design / walka · 2026-11-29 · źródło: Paweł w Claude Code 29.11 („broń może bić od 3 do 10, a inna od 5 do 6… żeby to RNG jakoś rozbudować”) · zaproponował: Paweł, zapisał: Claude Code
+Gra: bc
+- Każda broń ma własny rozrzut ciosu: pewna ±5%, zwykła ±15%, dzika ±40%; opis broni pokazuje przedział („Hit 61–75”).
+- Stan: wiersz „Hit” jest w opisie przedmiotu (dzisiejszy rozrzut ±10% dla każdej broni). Własny rozrzut wymaga zmiany silnika walki, stanu gracza i kowala — pytanie 135.
+
+### D-185 Balans v4: trening bez ściany, Strażnik jako egzamin, Pancerz w procentach
+💡 propozycja · balans · 2026-11-29 · źródło: Paweł w Claude Code 29.11 („nic się prawie nie bije, a ma się strasznie dużo zdrowia… nie chcemy graczowi zabrać możliwości grindowania”) · zaproponował: Claude Code u Pawła
+Gra: bc
+- Trening zawsze w tym samym tempie; punkty ponad pasmo 2 × poziom działają coraz słabiej (zmienia limit „10 razy wolniej” z D-165).
+- Strażnik strojony pod gracza wytrenowanego do pasma; Pancerz jako procent zamiast stałej liczby z sufitem 75%.
+- Liczby i wyniki prób: [[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]]. Dopiski pod pytaniami 125 i 126.
