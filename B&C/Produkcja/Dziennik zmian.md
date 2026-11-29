@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-29 · Claude Code u Karola (wygląd miasteczka po graniu Karola)
+- **Agent, `swiat/miasteczko_bazar`:** bruk placu — przyczyna „naklejonego obrazka”: ok. 400 płyt z przerwami (widać było fugę), a tekstura zaczynała się od nowa w każdej płycie i nie łączy się bez szwów; teraz jedna płyta z wgraną mapą kocich łbów łączącą się bez szwów (wariant `BrukPlac`, pole `mapa` w `tekstury.json`); trawa i ziemia podobnie. Zagroda petów (`budynki/zagroda_petow.py`): łąka, ścieżka, nowy płot, krzaki, miski. Tło (`dalekie_miasto.py`): przedmieścia, dalsze dzielnice, zamek, katedra, góry; kolor coraz bliższy niebu zamiast mgły, bez kolizji i cienia. Fontanna życzeń (`budynki/studnia_lowpoly.py`, `styl.fontanna`). Części 5583 → 5861. Wdrożenie łatką z kontrolą zgodności (`lataka_studio.py`), testy zielone, zapis Studio 627. Nowych obrazów nie generowano.
+- **Do decyzji (propozycje agenta):** lekka mgła w `Atmosphere` (Haze ok. 1–1,5, chłodny szarobłękitny) pogłębiłaby tło — zmiana całego miejsca, czeka na Karola; podglądy Pawła `MiasteczkoLowPolyPodglad` i `LasLowPolyPodglad` stoją w grze na południe od bazaru i widać je z góry — zapytać Pawła, czy zostają; opcjonalnie nowa szara tekstura bruku.
+
 ## 2026-11-29 · Claude Code u Karola (skin w walce)
 - **Walka w wyglądzie rasy** (agent): przyczyna — wygląd kota rasy składa w świecie tylko klient (skrypt Pawła `KotRasySwiatClient`, wzory `KotyRasSwiat.Race_<rasa>`), a walka brała szablon Kota-Maga. Poprawka w `swiat/test_walki2/zrodla/Aktorzy.luau`: bryły wzoru rasy przenoszone na kości aktora walki (ten sam szkielet, klipy bez zmian), broń jak w świecie (od kowala albo startowa), bez rasy albo przy innym szkielecie — wygląd jak dotąd. Plików Pawła nie zmieniano. Test `testy/test_rasy_edit.py` (7 ras × 3 klasy), próby Play: Dark Elf, Orc, Demon. Rycerz i Zwiadowca w walce dalej ludźmi — dopisek pod [[Pytania otwarte]] #111.
 

@@ -10,14 +10,18 @@ tags: [produkcja, zadania]
 - [ ] Lista Karola 29.11 po graniu (kolejność Karola: najpierw wygląd, potem przedmioty, potem sesja z Pawłem) · agent: Karol · #wysoki #gra/bc
   - [x] 2026-11-29: Walka: bohater-Mag w walce ma wygląd kota rasy gracza ze świata (futro, włosy, uszy, strój rasy, broń jak w świecie; 7 ras w teście, próba Dark Elf, Orc, Demon) — Rycerz i Zwiadowca w walce dalej ludźmi, choć w świecie chodzą kotem rasy: do decyzji w pytaniu 111
 
-  - [ ] Podłoga miasteczka: tekstura wygląda „jak naklejony obrazek” (kafle bruku z widocznymi szwami i plamami) — w toku 29.11 razem z zagrodą, tłem miasta i fontanną
+  - [x] 2026-11-29: Podłoga miasteczka — bruk z jednej płyty z kocimi łbami bez szwów (zamiast ok. 400 płyt z fugami), trawa bez kraty
 
-  - [ ] Zagroda petów: prawie niewidoczna, trawa położona losowymi prostokątami — do przerobienia
+
+  - [x] 2026-11-29: Zagroda petów — łąka z jednej części, ścieżka do koryta, ciemny płot z białymi czapkami, krzaki, miski
+
   - [ ] Okno „TWOJE PETY (PRÓBA)” z pakietu próbnego schować — w toku 29.11 razem z resztą polskich napisów (podpowiedzi celu, cutscenka, kuźnia, jajka)
 
-  - [ ] Otoczenie: za miasteczkiem dalsze miasto w tle (gracz ma czuć, że jest w środku miasta, nie na platformie); w krainach las ciągnący się daleko po bokach zamiast pustki — oszczędnie dla telefonu (bryły tła, mgła)
+  - [ ] Otoczenie: miasteczko gotowe 29.11 (przedmieścia, dalsze dzielnice z wieżami, zamek na wzgórzu, góry po horyzont, ziemia pod tłem; +624 części, razem 5861); krainy (las, bagno, dżungla po bokach) — w toku 29.11
+
   - [ ] Teleport do punktów w krainie (propozycja D-175)
-  - [ ] Fontanna: poprawić wygląd; funkcja w propozycji D-174
+  - [x] 2026-11-29: Fontanna — fontanna życzeń zamiast studni (niecka z wodą, złote rybki-monety, strumienie, złota ryba na szczycie), front wolny pod podpowiedź E; funkcja w propozycji D-174
+
 - [ ] Balans 29.11, wdrożenie po wyborze Karola (pytanie 125): liczby broni puli i zestawów, Strażnicy, „litość” Strażnika, mieszane zagrody; wcześniej modele 3D części zestawów, miecze Wojownika puli, kowal: przedmiot dla każdej klasy · agent: Karol · #wysoki #gra/bc
 - [ ] Napisy po angielsku, dalej (pytanie 120): wskazówki celu (`swiat/wskazowki_gry`, np. „Brama otwarta — idź do Dżungli”), cutscenka biomu (nadtytuł, imiona strażników, POMIŃ, podpisy; tytuł biomu w repo już FOREST/SWAMP/JUNGLE, w Studio jeszcze stary), pakiety próbne w Studio (KowalProba „KUŹNIA”, PetyProba, TestWalki2); jedna angielska nazwa Kamienia Powrotu (w grze „Return Stone”) i miasteczka (na mapie „TOWN”, w danych „Crooked Town”) · agent: Karol · #mały #gra/bc
 - [ ] Ikony z 29.11 (79): 5 nie pasuje na model postaci (Karol 29.11: każdy element ma pasować na model) — Box Helm, Temple Guardian Helm, Parrot Cap i Net Veil Hat zasłaniają twarz, Bog Waders sięgają do pasa; poprawka jednym arkuszem ok. 3 kredyty (opis gotowy) po zgodzie Karola; potem wgranie do Roblox po „tak”, podpięcie pod sklep i ekwipunek (okna Pawła) i liczby z balansu; modele 3D według ikon (D-167) · Karol, agent Karola · #średni #gra/bc
