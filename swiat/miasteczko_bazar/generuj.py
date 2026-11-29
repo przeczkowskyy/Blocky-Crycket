@@ -9,7 +9,8 @@ Kontener w Studio: Workspace/MiasteczkoBazar (osobny od Workspace/KrzyweMiastecz
 W pliku części wszystko stoi już tam, gdzie ma stanąć w świecie Studio: świat = (X0 + x; y; Z0 + z), bez obrotu
 (X0 = 994, Z0 = −700 z uklad.json; wschodni brzeg bazaru x 72 = X 1066 = początek pasa Lasu).
 Wynik deterministyczny (random.Random(ziarno)). Kolejność: teren → budynki (moduły) → domy → stragany → łączniki i mury
-→ rekwizyty → kulisy i tło → niewidzialne ściany → ścieżki-kody i start → kreska → zapis (bruk: jedna płyta w teren).
+→ rekwizyty → kulisy i tło → niewidzialne ściany → ścieżki-kody i start → zielsko na placu (kepki_trawy.py) → dalekie
+miasto → kreska → zapis (bruk: jedna płyta w teren).
 Kreska i tekstury (D-147, 25.11.2026): kolor tuszu i grubość listew oraz materiały własne (MaterialVariant) czyta
 tekstury.json; do czesci.json dochodzi blok „tekstury”, który tools/studio_buduj.py nakłada przy budowie (tekstury.py).
 Status: propozycja (16.11.2026), nie kanon.
@@ -34,6 +35,7 @@ from swiat.miasteczko_bazar import wspolne  # noqa: E402
 from swiat.miasteczko_bazar import tekstury  # noqa: E402
 from swiat.miasteczko_bazar import styl  # noqa: E402
 from swiat.miasteczko_bazar import dalekie_miasto  # noqa: E402
+from swiat.miasteczko_bazar import kepki_trawy  # noqa: E402
 
 PLIK_UKLADU = os.path.join(TU, "uklad.json")
 LIMIT, CEL = 12000, 8000
@@ -466,6 +468,10 @@ def generuj(U=None):
         start(s, U)
         raport["Start"] = len(s.czesci) - n
         raport["Uliczka (kody)"] = kody(s, U, X0, Z0)
+        # 29.11.2026 (Karol: „jakieś trawy pomiędzy tym… żeby to nie wyglądało takie plain”): niskie kępki trawy, chwasty,
+        # drobne kwiatki i kamyki u podstaw murów, schodków, ławek, latarń i fontanny — z gotowej sceny, własne ziarno,
+        # po wszystkim innym (poza dalekim miastem), więc reszta sceny i jej losowania się nie zmieniają
+        raport.update(kepki_trawy.buduj(s, U, obrysy, X0, Z0, U["ziarno"] * 1000 + 2911))
         # 29.11.2026: dalekie miasto za murami (przedmieścia, dzielnice, zamek, katedra, góry) — własne ziarno, na końcu,
         # więc reszta sceny i jej losowania się nie zmieniają
         raport.update(dalekie_miasto.buduj(s, U["ziarno"] + 2911))

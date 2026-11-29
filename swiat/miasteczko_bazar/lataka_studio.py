@@ -10,6 +10,10 @@ np. ModelStreamingMode = Persistent bramy Leśnej z swiat/brama_klodka/przebuduj
     python -B swiat/miasteczko_bazar/lataka_studio.py --cofnij    # łatka odwrotna (z nowej wersji do bazowej)
     --baza <rew|plik>             wersja bazowa (domyślnie HEAD: git show <rew>:swiat/miasteczko_bazar/czesci.json;
                                   plik = kopia czesci.json wdrożonego poprzednią łatką)
+    --bez-zapytan G[,G2]          grupy, których części dostają CanQuery = CanTouch = CanCollide = false (domyślnie
+                                  Rekwizyty/Zielsko — 29.11.2026: kępki trawy; format części nie niesie CanQuery, a pełna
+                                  przebudowa (tools/studio_buduj.py) go nie ustawia → po niej: --tylko-zapytania)
+    --tylko-zapytania             tylko ten krok (bez łatki), np. po pełnej przebudowie miasteczka
     --baza-grupy G=<rew>[,G2=…]   grupa G stoi w Studio w innej wersji (np. Uliczka/Bruk=2e2d6168 — 29.11.2026 bruk
                                   w Studio był sprzed zmiany obrysu Bramy Leśnej)
 
@@ -142,6 +146,29 @@ end
 return "modeli ustawionych: " .. n
 '''
 
+BEZ_ZAPYTAN = r'''
+local f = workspace:FindFirstChild("__KORZEN__")
+local n, razem = 0, 0
+for _, sciezka in __GRUPY__ do
+	local cur = f
+	for _, k in string.split(sciezka, "/") do cur = cur and cur:FindFirstChild(k) end
+	if cur then
+		for _, d in cur:GetDescendants() do
+			if d:IsA("BasePart") then
+				razem += 1
+				if d.CanQuery or d.CanTouch or d.CanCollide then
+					d.CanQuery = false
+					d.CanTouch = false
+					d.CanCollide = false
+					n += 1
+				end
+			end
+		end
+	end
+end
+return "części bez zapytań, dotyku i kolizji: " .. n .. " z " .. razem
+'''
+
 PUNKT = r'''
 if game:GetService("RunService"):IsRunning() then return "STOP: Studio jest w trybie Play" end
 game:GetService("ChangeHistoryService"):SetWaypoint("__OPIS__")
@@ -192,6 +219,33 @@ def do_budowy(r, d, idx):
     return w
 
 
+def tylko_zapytania(a):
+    """Samo CanQuery = false w grupach `--bez-zapytan` (np. po pełnej przebudowie); Studio w Edit, punkty ChangeHistory."""
+    sys.path.insert(0, os.path.join(REPO, "tools"))
+    sys.path.insert(0, os.path.join(REPO, "swiat", "test_walki_roblox"))
+    import studio_buduj as SB  # noqa: E402
+    from cel_studio import wybierz_studio  # noqa: E402
+    from studio_mcp import StudioMCP, StudioError  # noqa: E402
+    grupy = [g.strip() for g in a.bez_zapytan.split(",") if g.strip()]
+    if not grupy:
+        sys.exit("BŁĄD: --bez-zapytan jest puste")
+    try:
+        with StudioMCP() as s:
+            s.studios(wait=15)
+            sid = wybierz_studio(s, a.studio)
+            for kod in (PUNKT.replace("__OPIS__", "Miasteczko: przed ustawieniem CanQuery zielska"),
+                        BEZ_ZAPYTAN.replace("__KORZEN__", KORZEN).replace("__GRUPY__", SB.luau(grupy)),
+                        PUNKT.replace("__OPIS__", "Miasteczko: po ustawieniu CanQuery zielska")):
+                r = s.call("execute_luau", {"code": kod, "datamodel_type": "Edit", "studio_id": sid}, timeout=300)
+                if r["is_error"]:
+                    raise StudioError(r["text"][:3000])
+                if r["text"].strip().startswith("STOP"):
+                    sys.exit(r["text"].strip())
+                print("  %s" % r["text"].strip())
+    except StudioError as e:
+        sys.exit("BŁĄD Studio: %s" % e)
+
+
 def main():
     for strumien in (sys.stdout, sys.stderr):
         if hasattr(strumien, "reconfigure"):
@@ -203,10 +257,16 @@ def main():
     ap.add_argument("--baza", default="HEAD")
     ap.add_argument("--baza-grupy", default="")
     ap.add_argument("--studio", default=None)
+    ap.add_argument("--bez-zapytan", default="Rekwizyty/Zielsko",
+                    help="grupy (przecinek), których części dostają CanQuery/CanTouch/CanCollide = false; pusty = nic")
+    ap.add_argument("--tylko-zapytania", action="store_true",
+                    help="tylko ustaw CanQuery = false w grupach z --bez-zapytan (bez łatki części)")
     ap.add_argument("--niski-detal", default="Tlo/Miasto",
                     help="grupy (przecinek), których modele dostają LevelOfDetail = StreamingMesh (tło widoczne z daleka "
                          "także poza promieniem streamingu, jako uproszczona bryła); pusty = nic")
     a = ap.parse_args()
+    if a.tylko_zapytania:
+        return tylko_zapytania(a)
     with open(os.path.join(REPO, PLIK), encoding="utf-8") as f:
         nowy = json.load(f)
     stary = git_json(a.baza)
@@ -288,6 +348,9 @@ def main():
             if a.niski_detal:
                 print("  niski detal: %s" % wykonaj(NISKI_DETAL.replace("__KORZEN__", KORZEN).replace(
                     "__GRUPY__", SB.luau([g.strip() for g in a.niski_detal.split(",") if g.strip()]))))
+            if a.bez_zapytan:
+                print("  zielsko: %s" % wykonaj(BEZ_ZAPYTAN.replace("__KORZEN__", KORZEN).replace(
+                    "__GRUPY__", SB.luau([g.strip() for g in a.bez_zapytan.split(",") if g.strip()]))))
             wykonaj(PUNKT.replace("__OPIS__", "Miasteczko: po łatce wyglądu (%s)" % KORZEN))
             print("  %s: usunięto %s, dodano %d (%.1f s)" % (KORZEN, n_us, n_do, time.time() - t0))
             w = wykonaj(SPRAWDZ.replace("__MIEJSCE__", str(MIEJSCE)).replace("__KORZEN__", KORZEN)
