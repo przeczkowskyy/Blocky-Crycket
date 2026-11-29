@@ -60,10 +60,10 @@
    "nasycenie": 0.4
   },
   "BrukPlac": {
-   "mapa": "KamienOkragly",
-   "studs": 4.5,
+   "obraz_lp": "LpM01_BrukBezSzwu",
+   "studs": 7,
    "wzor": "Regular",
-   "_opis": "29.11.2026 (Karol: bruk „jak naklejony obrazek”): bruk placu jako jedna płyta z mapą kocich łbów bez szwów — ta sama wgrana mapa co KamienOkragly (pole „mapa”), własna skala; kolor kamieni daje część (generuj.KOLOR_BRUKU)"
+   "_opis": "29.11.2026 (Karol: bruk „jak naklejony obrazek”, potem „Bloki drogi, tekstury się nie łączą w całość”): bruk placu jako jedna płyta; mapa KamienOkragly okazała się nie łączyć na brzegach, więc mapa rysowana skryptem bezszwowo (swiat/miasteczko_bazar/bruk_bezszwowy.py, 6 × 6 kamieni na kafel), wgrana po zgodzie Karola; kolor kamieni daje część (generuj.KOLOR_BRUKU)"
   },
   "Cegla": {
    "zrodlo": "CsTex04",
