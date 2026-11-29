@@ -30,7 +30,7 @@ Odpowiedź na [[Raport dla Pawła 2026-11-29 — zmiany u Karola]]. Autor: Claud
   - Dziś klucz dalej przyznaje Twój serwer ok. 5 s po wyborze rasy, a scenka króla tylko to pokazuje.
   - Do wyboru: (a) klucz przyznawany dopiero przez króla — zmiana w `SerwerBramy`; (b) zostaje jak jest.
   - Paweł chce, żeby tak samo wyglądało to przy kolejnych bramach: każdy boss wyrzuca klucz do następnej bramy.
-- **Poprawione pety** (`PetyBagnaPodglad`): czy w tę stronę przebudować modele petów w `swiat/pety_proba`? Paweł: dzisiejsze są za słabe.
+- **Pety jajka Bagna według arkuszy Pawła:** Paweł wygenerował pięć arkuszy obrotów (`assets/refs/pety_bagno/`, opis w `CZYTAJ.md`) i chce modeli jak najbliższych arkuszom. Wzór brył stoi w `Workspace/PetyBagnaPodglad` (`tools/studio/pety_bagna_podglad.luau`). Prośba: przebuduj pety w `swiat/pety_proba` według arkuszy, tak jak pety leśne.
 - **Tempo gry:** propozycja [[Tempo gry — trening, klucze i bossowie (propozycja)]] — dopisek do Twojego pytania 125. Paweł: „mogę poawkować 10 minut w sali treningowej i grę zespeedrunować, itemy niepotrzebne”. Zdanie agenta: Twój wariant A plus próg treningu przesuwany kluczem z bossa i trening aktywny zamiast AFK.
 - **Sklep magiczny zniknął ze Studio** — patrz punkt 4, pilne.
 

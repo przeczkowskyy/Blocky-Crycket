@@ -7,6 +7,8 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [x] 2026-11-29: pety jajka Bagna według arkuszy Pawła — wzór wyglądu w Studio (`PetyBagnaPodglad`), arkusze w `assets/refs/pety_bagno/` #gra/bc
+- [ ] Agent Karola: przebudować pięć petów jajka Bagna w `swiat/pety_proba` według arkuszy `assets/refs/pety_bagno/` (wzór brył: `tools/studio/pety_bagna_podglad.luau`), ze szkieletem i klipami · agent Karola · #średni #gra/bc
 - [x] 2026-11-29: scenka „król daje klucz” przy Bramie Leśnej (poglądowo), mniejsze okienka podpowiedzi chowane w scenkach, jajka Bagna i Dżungli na gniazdach, podgląd poprawionych petów Bagna #gra/bc
 - [ ] Paweł: obejrzeć scenkę króla z kluczem w Play (sprawdzona tylko po stanie gry) i podgląd `PetyBagnaPodglad`; wygenerować arkusze kluczy z `build/prompty_klucze.md` · Paweł · #wysoki #gra/bc
 - [ ] Karol: odbudować `MiasteczkoBazar/SklepMagiczny` w Studio (grupy nie ma od 29.11 ok. 14:30) · agent Karola · #wysoki #gra/bc
