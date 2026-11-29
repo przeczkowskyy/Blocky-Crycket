@@ -369,7 +369,7 @@ def las(B, rnd, zn, P):
 
     def rzad1(x, v):
         f = f_mgly(v)
-        if rnd.random() < 0.35:
+        if rnd.random() < 0.25:
             a, h = rnd.uniform(8.5, 11.0), rnd.uniform(22.0, 30.0)
             return lambda: swierk(s, rnd, x, z_od_v(zn, v + a * 0.25), f, P, a, h)
         return lambda: drzewo(s, rnd, x, z_od_v(zn, v + 4.0), f, P)
@@ -393,11 +393,11 @@ def las(B, rnd, zn, P):
     with s.grupa("%s/Blisko" % B.strona):
         st["rząd 1"] = rzedy(B, rnd, zn, [(92.0, 96.0)], (11.0, 15.0), rzad1)
         st["gęstwina"] = gestwina(B, rnd, zn, P)
-        st["korony blisko"] = rzedy(B, rnd, zn, [(114.0, 122.0), (132.0, 142.0), (150.0, 160.0)], (11.0, 15.0),
+        st["korony blisko"] = rzedy(B, rnd, zn, [(114.0, 122.0), (132.0, 142.0), (150.0, 160.0)], (15.0, 19.0),
                                     korony_blisko)
     with s.grupa("%s/Dalej" % B.strona):
-        st["korony dalej"] = rzedy(B, rnd, zn, [(174.0, 188.0), (206.0, 220.0), (238.0, 254.0), (272.0, 290.0),
-                                                (308.0, 326.0)], (20.0, 26.0), korony_dalej)
+        st["korony dalej"] = rzedy(B, rnd, zn, [(178.0, 192.0), (216.0, 232.0), (256.0, 274.0), (298.0, 318.0)],
+                                   (24.0, 30.0), korony_dalej)
     with s.grupa("%s/Horyzont" % B.strona):
         st["horyzont"] = horyzont(B, rnd, zn, P, gory_h=(70.0, 140.0))
     return st

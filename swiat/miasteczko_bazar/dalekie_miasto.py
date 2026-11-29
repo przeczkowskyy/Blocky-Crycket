@@ -12,6 +12,9 @@ i Atmosphere zostają nietknięte. Warstwy (odległość od prostokąta miasta =
   3. horyzont 420–560 st: wzgórza i góry (ostrosłupy z czterech klinów narożnych), prawie w kolorze nieba;
   pod spodem płyty ziemi (miasto nie wisi w pustce: płyta Baseplate jest przezroczysta).
 Omija: pas Lasu (x > 60 i |z| < 100), podglądy low poly stojące w Studio na południe od bazaru (`OMIJAJ`).
+Za wschodnim brzegiem miasteczka (x > `BOK_LASU` = 72, na całej szerokości, także na bokach pasa Lasu) tła miasta nie ma:
+tam, po obu stronach Lasu, stoi dalekie tło krain (swiat/biomy/dalekie_tlo.py — las, wzgórza, góry zalesione). Rzeczy
+z tej strefy są budowane jak dawniej i odcinane (`odetnij_bok_lasu`), więc losowanie reszty tła się nie zmienia.
 Losowanie z własnym ziarnem — reszta miasteczka się nie zmienia. Status: propozycja (do oceny Karola).
 """
 import math
@@ -23,6 +26,9 @@ MGLA = "C3D6E8"
 MIASTO = (-112.0, 72.0, -110.0, 110.0)
 # pas Lasu na wschodzie (z kulisami) — tu tła nie stawiamy
 LAS = (60.0, 1e9, -100.0, 100.0)
+# 29.11.2026: boki Lasu — za wschodnim brzegiem miasteczka (x > BOK_LASU = prawa krawędź MIASTO) stoi dalekie tło krain;
+# tło miasta (przedmieścia, dzielnice, wzgórza i góry) zostaje wokół samego miasteczka
+BOK_LASU = 72.0
 # skrzynka całego tła (układ bazaru) — sprawdz.py pilnuje, żeby nic z niej nie wyszło; na zachodzie kończy się przed
 # miejscem zarezerwowanym dla Krzywego Miasteczka (plan_pasa.json: X ≤ 392 świata = x ≤ −602 bazaru), na północy
 # przed dawnym BiomLas (Z ≤ −1300 świata = z ≤ −600 bazaru)
@@ -65,6 +71,16 @@ def wolne(x, z, zapas):
     if w_prostokacie(x, z, LAS, zapas):
         return False
     return not any(w_prostokacie(x, z, o, zapas) for o in OMIJAJ)
+
+
+def odetnij_bok_lasu(s, n0, x):
+    """Odcina rzecz zbudowaną od części n0, gdy jej środek (x) leży na boku Lasu (x > BOK_LASU). Rzecz jest najpierw
+    budowana (z jej losowaniami), więc strumień liczb losowych i reszta tła zostają bez zmian. Zwraca liczbę odciętych."""
+    if x <= BOK_LASU:
+        return 0
+    n = len(s.czesci) - n0
+    del s.czesci[n0:]
+    return n
 
 
 def kat_ku_miastu(x, z):
@@ -218,10 +234,12 @@ def buduj(s, ziarno):
                     cx, cz = x + rnd.uniform(-3.0, 3.0), z + rnd.uniform(-3.0, 3.0)
                     d = odl(cx, cz)
                     if 12.0 <= d <= 48.0 and wolne(cx, cz, 10.0) and rnd.random() < 0.86:
+                        n1 = len(s.czesci)
                         if rnd.random() < 0.08:
                             wieza(s, rnd, cx, cz, 0.1, d, rnd.uniform(34.0, 46.0), kula=True)
                         else:
                             dom(s, rnd, cx, cz, 0.1, d)
+                        odetnij_bok_lasu(s, n1, cx)
                     z += K
                 x += K
         raport["Tlo/Miasto/Przedmiescia"] = len(s.czesci) - n
@@ -236,10 +254,15 @@ def buduj(s, ziarno):
                 for _ in range(rnd.randint(4, 6)):
                     px, pz = sx + rnd.uniform(-22, 22), sz + rnd.uniform(-16, 16)
                     if wolne(px, pz, 12.0):
+                        n1 = len(s.czesci)
                         dom(s, rnd, px, pz, 0.1, d, wys_min=16.0, wys_max=26.0)
+                        odetnij_bok_lasu(s, n1, px)
                 if wolne(sx, sz, 12.0):
-                    wieza(s, rnd, sx + rnd.uniform(-6, 6), sz + rnd.uniform(-6, 6), 0.1, d, rnd.uniform(50.0, 68.0),
+                    n1 = len(s.czesci)
+                    wx = sx + rnd.uniform(-6, 6)
+                    wieza(s, rnd, wx, sz + rnd.uniform(-6, 6), 0.1, d, rnd.uniform(50.0, 68.0),
                           a=rnd.uniform(8.0, 10.0))
+                    odetnij_bok_lasu(s, n1, wx)
             zamek(s, rnd, -150.0, -330.0, odl(-150.0, -330.0))
             katedra(s, rnd, 40.0, 290.0, odl(40.0, 290.0))
         raport["Tlo/Miasto/Dzielnice"] = len(s.czesci) - n
@@ -263,14 +286,18 @@ def buduj(s, ziarno):
                 while a > 60.0 and not miesci(gx, gz, a / 2.0):
                     a *= 0.8
                 if miesci(gx, gz, a / 2.0):
+                    n1 = len(s.czesci)
                     gora(s, gx, gz, a, min(h, a * 0.7), rnd.choice(("5E8F6A", "6E8FA0", "5A7F70")),
                          0.66 + rnd.uniform(-0.04, 0.04))
+                    odetnij_bok_lasu(s, n1, gx)
             for i in range(12):                                   # bliżej: niższe zielone wzgórza
                 kat = math.radians(i * 30.0 + rnd.uniform(-8, 8))
                 r = rnd.uniform(330.0, 400.0)
                 gx, gz = -20.0 + r * math.sin(kat), -r * math.cos(kat)
                 szer = rnd.uniform(70.0, 110.0)
                 if miesci(gx, gz, szer / 2.0):
+                    n1 = len(s.czesci)
                     wzgorze(s, gx, gz, szer, rnd.uniform(20.0, 34.0), "5E9E48", 0.5, rnd)
+                    odetnij_bok_lasu(s, n1, gx)
         raport["Tlo/Miasto/Horyzont"] = len(s.czesci) - n
     return raport
