@@ -61,6 +61,13 @@ local wpisy: { [Part]: Wpis } = {}
 local komorki: { [number]: { [Part]: boolean } } = {}
 local aktywne: { [Part]: boolean } = {}
 
+-- część schowana w trakcie gry (np. skrzydła bramy po otwarciu: KlientPasa i nakładka bram krain chowają je przez
+-- LocalTransparencyModifier) — Decal nie dziedziczy przezroczystości części, więc bez tego ramki wisiały w otwartej
+-- bramie jak druty (Paweł 30.11: „żeby nie było tych kresek po otwarciu się bramy”)
+local function schowana(p: Part): boolean
+	return p.Transparency >= 0.3 or p.LocalTransparencyModifier >= 0.3
+end
+
 local function klucz(p: Vector3): number
 	return math.floor(p.X / KOMORKA) * 65536 + math.floor(p.Z / KOMORKA)
 end
@@ -207,7 +214,7 @@ while true do
 			local c = komorki[k0 + dx * 65536 + dz]
 			if c then
 				for p in c do
-					if not aktywne[p] and p.Parent and (p.Position - poz).Magnitude <= PROMIEN then
+					if not aktywne[p] and p.Parent and not schowana(p) and (p.Position - poz).Magnitude <= PROMIEN then
 						budzet -= zapal(p)
 						if budzet <= 0 then
 							break
@@ -226,7 +233,7 @@ while true do
 	-- zgaś daleko
 	local granica = PROMIEN + ZAPAS
 	for p in aktywne do
-		if not p.Parent or (p.Position - poz).Magnitude > granica then
+		if not p.Parent or schowana(p) or (p.Position - poz).Magnitude > granica then
 			zgas(p)
 		end
 	end
