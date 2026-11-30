@@ -6,6 +6,26 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-30 · Claude Code u Karola (po sesji 30.11: odbiór ustaleń, zamknięcie starych pytań, start prac)
+- **Skąd:** Karol na czacie 30.11 po sesji: „Odbierz te zmiany - bardzo dużo zostało powiedziane”; na końcu sesji głównej (20:14–20:16) prosił agenta, żeby zamknął resztę pytań, wziął się do pracy i gospodarował limitem konta (mocniejszy model tylko tam, gdzie trzeba).
+- **Zapis ustaleń:** [[Sesja główna 2026-11-30 — zapis ustaleń]] (spisał agent panelu) porównany z nagraniem — zgodny, bez poprawek. Propozycje D-192–D-213 czekają na podpisy; statusów nie zmieniałem.
+- **Pytania otwarte:** 107, 119, 121, 132 i 133 oznaczone jako nieaktualne na polecenie Karola z sesji (wpis z podpisem agenta, nie Karola). Otwarte zostają 140–143.
+- **Praca w toku `miasteczko-bez-treningu`** (D-192, D-199, D-201, D-202; jeden agent, koniec ok. 23:15): kod treningu do szuflady (`szuflada/trening_afk/`), większa zagroda petów na miejscu sali Training Center, kuźnia kowala, plac pod wózek handlarza Pawła. Etapy w repozytorium; do Studio dopiero po obejrzeniu podglądów.
+- **Decyzja robocza agenta (do cofnięcia):** kuźnia w rzędzie południowym naprzeciw sklepu maga, w miejscu straganu — na poszerzenie rzędu „między bronią a magiem” nie ma miejsca przed Bramą Leśną; Brama Twierdzy i Wrota Lochów zostają.
+- **Sprzeciw agenta (D-114):** cała lista z sesji nie zmieści się w terminie „koniec tygodnia” ani w limicie konta do środy. Kolejność: (1) miasteczko bez treningu, (2) bramy otwierane po strażniku z przelotem krainy i Teleport po Strażniku Lasu, (3) projekt przedmiotów na piśmie do potwierdzenia przez obu; wdrożenie przedmiotów, koty wojownik i zwiadowca, pety, poradnik, niebo, fontanna i balans — po odnowieniu limitu.
+- **Pliki:** `B&C/Produkcja/Pytania otwarte.md`, ten dziennik.
+
+## 2026-11-30 · Claude Code u Karola (sesja główna 30.11 — zapis ustaleń)
+- **Skąd:** polecenie panelu po zamknięciu sesji przez Karola (30.11 20:16); sesja Karola i Pawła 19:08–20:16 (ok. 68 min) o Blocky & Crycket — cała agenda z [[Sesje główne]] (dziesięć tematów) i przejście po otwartych pytaniach; zapis kompletny, zostaje lokalnie u gospodarza panelu.
+- **Nowa notatka:** [[Sesja główna 2026-11-30 — zapis ustaleń]] (status propozycja). Najważniejsze: Training Center wypada z gry („do szuflady na inną grę”), tylko koty — „finalna decyzja” obu, przedmioty z puli odblokowanych krain z rzadkością egzemplarza (C/R/E/L + Unique), kowal z receptami ze składników potworów i własnym budynkiem, zagroda na miejsce Training Center, sklep Robuxowy jako wózek handlarza, drzewko heksagonalne (Paweł), Teleport po Strażniku Lasu, bez lochów w pierwszej wersji, robocza data koniec tygodnia, poradnik od przegranej walki.
+- **Rejestr decyzji:** 💡 propozycje D-192–D-213 (żadnego statusu nie zmieniono). Uwaga: w trakcie sesji Karol oznaczał w panelu pytania i decyzje jako „nieaktualne”, bo odpowiadał na nie głosem (D-174–D-186, D-188, D-189, D-191; pytania 103, 125, 126, 130, 131, 134–136, 138, 139) — agent tych statusów nie zmienia i nie dopisuje odpowiedzi pod zamkniętymi pytaniami; treść wraca w nowych propozycjach, a sprawę rozstrzyga pytanie 140.
+- **Pytania otwarte:** odpowiedzi z sesji pod 106 (lochy w aktualizacji), 109 i 115 (trening wypada), 111 (tylko koty), 112 (strój w ekwipunku), 113 (pety: usuwanie, Rybek/s), 116 (jedna zagroda) — z wierszami `Rozstrzyga:`; dopiski pod 89, 94, 96, 99, 107, 119, 132; nowe 140 (decyzje oznaczone nieaktualne), 141 (nagroda za Index), 142 (poradnik — wersja Pawła), 143 (przedmioty z potworów).
+- **Zadania:** nowy blok „Sesja główna 30.11” u góry sekcji Teraz (agent: Karol — przedmioty, kowal, zagroda, teleport, koty, poradnik, porządki; agent: Paweł — drzewko heksagonalne, sklep Robuxowy); zadania o Training Center i pytaniach 109–116 odhaczone jako bez przedmiotu albo odpowiedziane; dwa wpisy w Backlogu (pety według rozmiaru, waluta w milionach).
+- **Sesje główne:** dziesięć tematów w „Omówione” z wynikami i linkiem do notatki; trzy nowe tematy „Do omówienia” (nagroda za Index, decyzje oznaczone nieaktualne, późna gra).
+- **Raport w panelu:** „Sesja główna 2026-11-30 — do zatwierdzenia” (rodzaj: pytanie). Nic nie commitowano.
+- **Pliki:** `B&C/Produkcja/Sesja główna 2026-11-30 — zapis ustaleń.md` (nowy), `Rejestr decyzji.md`, `Pytania otwarte.md`, `Zadania.md`, `Sesje główne.md`, `Dziennik zmian.md`.
+
+
 ## 2026-11-30 · Claude Code u Karola (agenda sesji z otwartych pytań; ocena gry odłożona)
 - **Skąd:** Karol 30.11 ok. 19:00 na czacie: „Nie rób oceny gry teraz - jeszcze nie jest skończona”, prośba o link do panelu dla Pawła przed rozmową oraz o listę aktualnych pytań w zakładce Sesja, bo wolą je omówić słownie niż odpowiadać w formularzu.
 - **Agenda sesji:** w [[Sesje główne]] siedem nowych tematów „Do omówienia” (propozycje agenta) obejmuje wszystkie otwarte pytania z [[Pytania otwarte]] (22): Przedmioty i kowal (134–137), Bramy krain i odblokowanie Teleportu (139, 131–133), Pety i zagroda (103, 113, 116), Trening, trener i drzewko umiejętności (109, 115, 119), Postacie i stroje (112, 121), Porządki w Studio (130, 138), Marketing: konto klipów (107). Pytania 106 i 125 były już na agendzie; w temacie „Balans i tempo gry” źródła zapisane jako „pytanie N”, żeby panel rozpoznał też 126.
@@ -170,6 +190,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Ocena agenta (D-114):** zgoda — dwa sloty w oknie i jeden pet w świecie gracz czyta jako błąd. Zastrzeżenie: pet ze slotu 2 nadal nie daje premii, nie zapisuje się i może jednocześnie stać w zagrodzie — to rozstrzyga pytanie 103, nie ta poprawka.
 - **Sprawdzone w Play:** po założeniu Grove Fawn i Acorny oba modele idą za graczem (2,6 studa w prawo i w lewo, 3,2 za plecami). Testy pakietu petów 53 z 54 (`test_2c` — brak plików z Blendera na tym komputerze, jak przedtem). **Nie sprawdzone w Play:** zdjęcie peta ze slotu 2 i zamiana slotów (Paweł zatrzymał grę), widok u drugiego gracza.
 - **Pokaz legendarnego dla kolegi:** odegrany raz przy leśnym jajku haczykiem `JajkoTestPokazu` (Grove Fawn) — bez zakupu, gracz nic nie dostał.
+
 
 ## 2026-11-29 · Claude Code u Karola (niebo kreskówkowe, tekstury krain bez szwów, dźwięk kliknięć)
 - **Skąd:** sesja główna 29.11 18:50 (Karol: „walić standardowe niebo Roblox i dodać jakieś ciekawsze… kreskówkowy styl”; Paweł o teksturach map: „posklejał wokół siebie… albo je naprawić, jak się da”; Karol: „pogliczowane jest mocno”; Karol: „żeby po kliknięciach był jakiś taki dźwięk… zakładki do zakładki”) i polecenie Karola 19:30 „Leć od razu wszystko po kolei”, 20:00 „Tak - zrób wszystko co konieczne” (zgoda też na zatrzymanie jego Play w Studio).

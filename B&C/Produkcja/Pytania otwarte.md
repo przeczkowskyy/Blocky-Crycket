@@ -887,6 +887,7 @@ Rozstrzyga: D-139.
 - Do wyboru: (a) Twój agent wdraża obie, a agent Pawła robi okno paska treningu 2D; (b) zgadzasz się, żeby agent Pawła zmienił liczby w `stan_gracza` i zbudował stanowiska; (c) nie zgadzasz się — rozmowa na sesji.
 
 Szczegóły: poprawki agenta (tapnięcie przyspiesza pasek, przyrost rośnie z poziomem, mini-gry jako bonus, przeliczenie tempa walk bez punktów za poziom) są w treści D-140 i D-141 w [[Rejestr decyzji]]. Dotyka D-097 (dwa podpisy), D-050, D-108 i pytania 50.
+Dopisek z 2026-11-30 (sesja główna 19:11, 19:53): Karol i Paweł zrezygnowali z treningu w ogóle — Training Center wypada z gry (propozycja D-192), więc trening AFK nikt nie wdraża. Diamenty za poziom (D-140) zostają; w zarysie poradnika Karol mówi o 10 Diamentach na start (D-209). Zob. [[Sesja główna 2026-11-30 — zapis ustaleń]].
 **Odpowiedź:**
 - Karol Balucki (2026-11-25): Paweł już wdrożył
 - Claude Code u Karola (2026-11-26, dopisek agenta, nie odpowiedź człowieka): w grze (`main`) jest trening AFK (D-141), a Diamentów za poziom (D-140) nie ma — zostały na gałęzi `pawel/diamenty-afk`. Skutek: `stan_gracza` dalej daje 5 punktów statystyk za poziom, ale od 24.11 nie ma ich jak wydać (przyciski „+” usunięte), a Diamentów za awans gracz nie dostaje. Do ustalenia: kto wdraża D-140 w `stan_gracza` i z jakimi liczbami.
@@ -937,6 +938,7 @@ Szczegóły: D-142 (Paweł 23.11) mówi „według poziomu, nie według krainy�
 - Karol Balucki (2026-11-25): b
 
 Dopisek 28.11 (noc, Karol): „itemy nie powinny być pod klasę, tylko być ogólne” — propozycja D-173: zbroja wspólna dla wszystkich klas, broń pod klasę. Paweł: zgoda / zostaje pod klasę / inaczej?
+Dopisek z 2026-11-30 (sesja główna 19:19–19:22): Karol i Paweł — pule przedmiotów według odblokowanych krain (nie poziomu), na każdą strefę pięć zestawów: trzy zwykłe, jeden epicki, jeden legendarny (propozycja D-193, zmienia D-142). Zob. [[Sesja główna 2026-11-30 — zapis ustaleń]].
 
 ## 95. Katakumby i kolejne lochy: 10 przeciwników po kolei
 - Paweł 24.11: loch „Katakumby”, 10 przeciwników jako modele 3D, E = walka, kolejno bez przeskakiwania; lista przeciwników „bardzo okej” — [[Katakumby — pierwszy loch (propozycja)]]. Lochy 2 i 3 (Zatopiony Galeon 16–26, Psia Twierdza 26–36): [[Lochy 2 i 3 — Zatopiony Galeon i Psia Twierdza (propozycja)]].
@@ -954,6 +956,7 @@ Szczegóły: poziomy robocze 5–15 (#5 i #10 to ściany), łup za pierwsze poko
 
 Szczegóły: mnożniki budżetu ×1,0 / ×1,4 / ×1,8 i szanse są robocze — do kalkulatora `tools/walka/balans.py`. Zastępuje tabelę rzadkości w [[Przedmioty — zestawy v1]]; rozwija D-142.
 Dopisek z 2026-11-25 (sesja główna 22:15–22:16): Karol i Paweł uzgodnili na głos — liczba statystyk nie jest sztywna (zwykły może mieć trzy słabe, legendarny jedną mocną), legendarny daje co najmniej 1,5 razy więcej statystyk niż zwykły (Paweł), a epickie i legendarne mają unikalną zdolność, np. podpalenie (Karol) — propozycja D-155. Zob. [[Sesja główna 2026-11-25 — zapis ustaleń]].
+Dopisek z 2026-11-30 (sesja główna 19:28–19:30): Karol — pięć stopni: Common, Rare, Epic, Legendary i nad nimi Unique; każdy przedmiot może wypaść jako C/R/E/L (legendarny bardzo rzadko), Unique to osobne przedmioty; rzadkość i statystyki należą do egzemplarza, poziom jest mniejszym czynnikiem (propozycja D-194). Zob. [[Sesja główna 2026-11-30 — zapis ustaleń]].
 **Odpowiedź:**
 - Karol Balucki (2026-11-25): To nie jest ogólne przypisanie. Legendarny przedmot może mieć jedną statystykę, ale bardzo mocną + specjalną umiejętnośc, a common przedmiot może mieć 3 ale bardzo słąbe
 
@@ -988,6 +991,7 @@ Dopisek z 2026-11-25: mistrz gier ma planszę 3D na swoim stole zamiast płaskie
 
 Szczegóły: okno `src/client/OknoKowalaClient.client.luau` korzysta z Twojego zdalnego `KowalProba/Zdalne/Kuznia` („widok”, „ulepsz”, „rozbierz”) bez zmian u Ciebie; Paweł jeszcze nie wybrał.
 Dopisek z 2026-11-25: nad górną siatką są dwie zakładki — ITEMS (przedmioty) i INGREDIENTS (składniki), o które prosiłeś. Twoja kuźnia zna dziś jeden składnik (materiały z rozbiórki), więc zakładka pokazuje jedno pole „Scrap”; gdy „widok” zacznie podawać kolejne, okno je pokaże.
+Dopisek z 2026-11-30 (sesja główna 19:17, 19:56–19:57): Paweł — rozbiórki nie ma, zbędne przedmioty sprzedaje się za Rybki w oknie ekwipunku; Karol — przy epickich i wyższych pytać ponownie (propozycja D-197, zmienia D-152). Dolna siatka u kowala traci rolę „do rozbiórki”. Zob. [[Sesja główna 2026-11-30 — zapis ustaleń]].
 **Odpowiedź:**
 - Claude Code (2026-11-25, z sesji głównej 22:05): Karol (Paweł nie zaprzeczył): wariant (a) — dół to przedmioty do rozbiórki, góra to składniki z rozbiórki; do tego w kuźni ma być sklep składników za Rybki, a Paweł zrobi okno z zakładkami zamiast przerabiać całość (propozycja D-152). Zapis agenta z rozmowy.
 
@@ -1059,6 +1063,9 @@ Szczegóły: [[Tablica questów (propozycja)]]; serwer `src/server/Questy.server
 
 Szczegóły: [[Sesja główna 2026-11-25 — zapis ustaleń]] (21:57–21:58). Katakumby są częściowo zrobione po stronie Pawła (pytanie 95: boss gotowy; lista przeciwników w notatce Pawła, która jeszcze nie trafiła do repozytorium). Zdanie agenta (D-114): (b) — Paweł sam podał wzór gry, która dokładała treść aktualizacjami, żeby gracze wracali; loch jako pierwsza aktualizacja to gotowy „powód powrotu”, a pierwsza wersja ma być jak najkrótsza do wydania. Zmienię zdanie, jeśli przejście trzech biomów okaże się krótsze niż godzina.
 **Odpowiedź:**
+- Claude Code (2026-11-30, z sesji głównej 19:55): Karol: „lochy nie są na pierwszą wersję, nie utrudniajmy sobie życia”; Paweł: „zróbmy, żeby było playable, potem będziemy się przejmować update'ami” → wariant (b): lochy jako aktualizacja po wydaniu (propozycja D-210). Zapis agenta z rozmowy.
+
+Rozstrzyga: D-210
 
 ## 107. Konto klipów: jawne (D-126) czy „losowy Instagramer” z sesji?
 - Karol 25.11 zatwierdził w panelu D-126: konto klipów w wersji jawnej (postacie oznaczone jako AI, nasza gra oznaczona jako nasza).
@@ -1067,7 +1074,9 @@ Szczegóły: [[Sesja główna 2026-11-25 — zapis ustaleń]] (21:57–21:58). K
 Gra: wspolne
 
 Szczegóły: [[Sesja główna 2026-11-25 — zapis ustaleń]]; zasady i progi próby: [[Konto klipów z wirtualnymi streamerami — pomysł]], [[00 Marketing]]. Paweł na sesji zdania nie wyraził. Zdanie agenta (D-114): (a) — ukryta promocja własnej gry przez konto udające zwykłego gracza to ukryta reklama, a widzami będą dzieci; sam format (klipy z gry plus reakcje) działa też jawnie. Tego zdania nie zmienię; o kierunku decydują Karol i Paweł, ja mogę tylko odmówić wersji udawanej.
+Dopisek z 2026-11-30 (sesja główna 19:50–19:51): Karol prowadzi marketing sam — konta na Instagramie i TikToku, automatyczne klipy z gry z wygenerowanym streamerem albo grupą reagujących pod spodem (propozycja D-213); Paweł: skoro Karol ma to opracowane, on się nie dubluje. Czy konto jest jawne (D-126) czy „pod przykrywką”, wprost nie padło — pytanie zostaje otwarte. Zob. [[Sesja główna 2026-11-30 — zapis ustaleń]].
 **Odpowiedź:**
+- Claude Code (2026-11-30, na polecenie Karola z sesji 20:14): nieaktualne — Karol na końcu sesji głównej: „resztę pytań uznaję za nieaktualne”; co padło w tej sprawie, jest w [[Sesja główna 2026-11-30 — zapis ustaleń]].
 
 ## 108. Brama BONK stoi w starym miasteczku B&C — co z nią?
 - Od 20.11 brama gry BONK (D-112, propozycja; BONK wstrzymany przez D-139) stoi w miejscu Blocky & Crycket, 16 studów od płyty startu starego miasteczka. Kto wejdzie w jej zasięg (5 studów), ląduje w lesie BONK.
@@ -1089,6 +1098,9 @@ Gra: bc
 
 Szczegóły: tak działa skrypt serwera treningu (`src/server/TreningAFK.server.luau`, kod Pawła): przy zajętym stanowisku serwer po cichu odrzuca drugiego gracza. Zdanie agenta (D-114): (a) — trening AFK ma zatrzymywać graczy na długo, więc jeden gracz może blokować np. Siłę godzinami, a kolejka do sześciu stanowisk przy kilkunastu graczach na serwerze byłaby powodem do wyjścia z gry; (a) nie wymaga przebudowy sali. Koszt (a): zdjęcie blokady w skrypcie serwera i ukrywanie u gracza innych trenujących na jego stanowisku (kto nie trenuje, widzi na stanowisku jednego gracza). Zmienię zdanie, jeśli widok kolegi trenującego obok jest dla Was ważniejszy niż brak kolejek — wtedy (c). Nic z tego nie jest zrobione; czeka na decyzję. Dotyczy D-158.
 **Odpowiedź:**
+- Claude Code (2026-11-30, z sesji głównej 19:11–19:16): Karol i Paweł zrezygnowali z treningu w ogóle — Training Center wypada z Blocky & Crycket i idzie „do szuflady na inną grę” (propozycja D-192), więc pytanie o kilku graczy przy stanowisku traci przedmiot. Zapis agenta z rozmowy.
+
+Rozstrzyga: D-192
 
 ## 110. Stare inkubatory Bagna i Dżungli obok nowych jajek — schować?
 - Od 26.11 w Bagnie i Dżungli stoją nowe jajka ze scenką otwierania. Stare inkubatory z klocków stoją 13–16 studów obok i dalej sprzedają to samo jajko własnym E.
@@ -1112,8 +1124,11 @@ Gra: bc
 Szczegóły: do Waszej odpowiedzi agent niczego nie usuwa ani nie zamienia; status D-145 bez zmian (dopisek pod decyzją). Paweł 26.11 wieczorem pracował nad kotami ras i podglądem „kot wybranej rasy jako postać gracza”. Koszt zamiany w świecie i walce (kot-wojownik i kot-zwiadowca z własnymi ruchami): ok. 1–1,5 mln tokenów. Zdanie agenta (D-114): jedna rodzina postaci jest czytelniejsza dla gracza i miniatury niż mieszanka; o tym, która, powinna rozstrzygnąć próba z graczami, nie gust.
 **Odpowiedź:**
 - Karol (2026-11-28, na czacie; zapisał agent): „Ja osobiście byłem za tym, żeby zachować ludzkie klasy, a jedynie kot jest magiem. Wtedy nasza nazwa by została.” Paweł (lista z 28.11): w walce kot wybranej rasy. Do wspólnej decyzji agent nie zamienia ludzi na koty ani w świecie, ani w walce.
+- Claude Code (2026-11-30, z sesji głównej 19:48): Paweł: koty i ludzie naraz „bez sensu, bo musisz robić dwa razy modele wszystkich itemów, musimy jedno wybrać”; Karol: „finalna decyzja, tylko koty, ludzi sobie zostawimy na inną grę… decyzja przepieczętowana” → wariant (a): D-145 w całości, Rycerz i Zwiadowca kotami także w świecie i w walce, ludzkie modele do szuflady (propozycja D-207). Zapis agenta z rozmowy.
 
 Dopisek z 2026-11-29 (agent Karola, po zgłoszeniu Karola „w walce… nie pokazuje się skin, którym gram”): w walce Mag ma już wygląd kota rasy gracza ze świata (pakiet `swiat/test_walki2`, wygląd z wzorów ras Pawła). Rycerz i Zwiadowca w walce zostali ludźmi, bo w świecie skrypt Pawła pokazuje ich jako koty ras, a w walce mają ludzki szkielet — zgodnie z Twoim dopiskiem z 26.11 nic nie zamieniałem. Do wyboru: (a) w walce też koty ras (koci Rycerz i Zwiadowca, klipy na kocim szkielecie), (b) w świecie ludzie dla Rycerza i Zwiadowcy, (c) zostaje rozjazd do decyzji o kotach.
+
+Rozstrzyga: D-207
 
 ## 112. Gdzie gracz zmienia strój po usunięciu przymierzalni?
 - Przymierzalnia stała w starej wiosce i była jedynym wejściem do okna strojów; zniknęła razem z wioską (D-159).
@@ -1123,6 +1138,9 @@ Gra: bc
 
 Szczegóły: skrypty i dane strojów (`swiat/stroje_proba`) działają; przełącznik `stojak.w_grze` przywraca stoisko, ale stałoby w pustym miejscu po starej wiosce. Zdanie agenta (D-114): (a) — jedno okno do ubierania postaci, bez osobnego miejsca na mapie.
 **Odpowiedź:**
+- Claude Code (2026-11-30, z sesji głównej 19:47): Paweł: „przymierzalnia już jest w EQ — zmieniasz item i zmienia się na postaci jednocześnie”; Karol: „no to bez przymierzalni” → wariant (a): strój zmienia się w oknie ekwipunku (propozycja D-207). Zapis agenta z rozmowy.
+
+Rozstrzyga: D-207
 
 ## 113. Sprzedaż petów i zarobek w oknie: liczby do potwierdzenia
 - Cena sprzedaży kopii: 6 / 12 / 25 / 45 / 80% ceny jajka według rzadkości; średnio wraca ok. 15% (D-161).
@@ -1132,6 +1150,9 @@ Gra: bc
 
 Szczegóły: sprzedaż kopii zabiera materiał do ewolucji (D-058); chronione są tylko pet idący za graczem i pety w zagrodzie — kłódka „ulubiony” byłaby osobnym dodatkiem. Zdanie agenta (D-114): (a) — małe ułamki na sekundę źle się czyta, a jedna jednostka w całej grze jest ważniejsza niż to, która.
 **Odpowiedź:**
+- Claude Code (2026-11-30, z sesji głównej 19:37, 19:42): Paweł (Karol: „ok, jak uważasz”): petów się nie sprzedaje, tylko usuwa; zbędne trzymane w magazynie z limitem (np. 50) powiększanym w drzewku; zarobek pokazywany na sekundę, podpisem pod nazwą peta — procenty sprzedaży tracą przedmiot (propozycja D-203, zmienia D-161). Zapis agenta z rozmowy.
+
+Rozstrzyga: D-203
 
 ## 114. Arena starych mini-gier Training Center — usunąć z mapy?
 - Po D-141 i D-162 trening to stanowiska AFK; E u trenera nie otwiera już wyboru mini-gier.
@@ -1154,6 +1175,9 @@ Gra: bc
 Szczegóły: w repo jest (a), bez zmian w drzewku. Zdanie agenta (D-114): (a) — jedno okno, jedna czynność.
 Dopisek z 2026-11-27: Paweł na Telegramie (01:15) zaproponował trzecią drogę — u trenera wybór ćwiczeń i sklep ulepszeń treningu (D-164, wdrożone); o drzewku nie pisał.
 **Odpowiedź:**
+- Claude Code (2026-11-30, z sesji głównej 19:11, 19:40): Karol i Paweł zrezygnowali z treningu — Training Center i trener znikają z gry (propozycja D-192), a drzewko zostaje osobnym oknem pod HUD, które Paweł z agentem przebuduje na heksagonalne (propozycja D-204). Zapis agenta z rozmowy.
+
+Rozstrzyga: D-192
 
 ## 116. Działki z własną zagrodą czy jedna wspólna zagroda?
 - Paweł 27.11 (Telegram): „czy nie dobrze by było zrobić gdzieś działki graczy, żeby każdy tam miał swoją zagrodę… ale czy gracze nie chcą, żeby np. jak mają jakiegoś super epickiego peta, żeby inni mogli go widzieć?”
@@ -1163,6 +1187,9 @@ Gra: bc
 
 Szczegóły: działka jest już zaplanowana (punkt E „działka” w bazarze: „Twoja działka za tą bramą — już wkrótce”), ale razem z Twierdzą odłożona poza pierwszą wersję (D-149). Zdanie agenta (D-114): (a) — chwalenie się epickim petem działa najlepiej, gdy pet chodzi za graczem po miasteczku; działki to duża praca na aktualizację.
 **Odpowiedź:**
+- Claude Code (2026-11-30, z sesji głównej 19:36–19:37): Karol (Paweł nie zaprzeczył): jedna wspólna zagroda, przeniesiona na miejsce Training Center i większa, z limitem petów gracza widocznym na płocie → wariant (a) w pierwszej wersji; o działkach nie rozmawiano (propozycja D-201). Zapis agenta z rozmowy.
+
+Rozstrzyga: D-201
 
 ## 117. Trening AFK jest za szybki wobec walki — zwolnić?
 - Jedno stanowisko daje ok. 750 punktów statystyki na godzinę (pełny pasek co 4,8 s, +1 za pasek — liczby robocze z D-141).
@@ -1194,7 +1221,9 @@ Szczegóły: dziś (D-164) wzmacniacz płynie poza grą, kosztuje 600 Rybek, pod
 Gra: bc
 
 Szczegóły: raport `swiat/przejscie_gry/BALANS_2711.md`. Drzewko to okno Pawła (D-150), walka i premie po stronie Karola. Zdanie agenta (D-114): (a) — drzewko, które nic nie daje, psuje zaufanie gracza do całego systemu Diamentów; to najważniejsza z trzech rzeczy.
+Dopisek z 2026-11-30 (sesja główna 19:11, 19:40–19:43): trener i jego ulepszenia znikają razem z treningiem (propozycja D-192), więc część o cenach traci przedmiot; drzewko Paweł z agentem przebuduje na heksagonalne (propozycja D-204). Czy podpiąć premie drzewka do walki — wprost nie padło. Zob. [[Sesja główna 2026-11-30 — zapis ustaleń]].
 **Odpowiedź:**
+- Claude Code (2026-11-30, na polecenie Karola z sesji 20:14): nieaktualne — Karol na końcu sesji głównej: „resztę pytań uznaję za nieaktualne”; co padło w tej sprawie, jest w [[Sesja główna 2026-11-30 — zapis ustaleń]].
 
 ## 120. Napisy potworów i walki: angielski czy polski?
 - Od 27.11 nad potworem jest „LV”, „RARE”, „BOSS” (po angielsku, jak HUD).
@@ -1215,6 +1244,7 @@ Rozstrzyga: D-045
 
 Szczegóły: [[Rasy jako koty — referencje]], sekcja „Baza bliżej referencji”; funkcje `ulepsz_baze` i `szersze_rondo` w `swiat/postacie/kot_demon.py`. Większe uszy trzeba sprawdzić z hełmem Rycerza i w animacjach (Twoja uwaga z pytania 93 o nachodzeniu na twarz).
 **Odpowiedź:**
+- Claude Code (2026-11-30, na polecenie Karola z sesji 20:14): nieaktualne — Karol na końcu sesji głównej: „resztę pytań uznaję za nieaktualne”; co padło w tej sprawie, jest w [[Sesja główna 2026-11-30 — zapis ustaleń]].
 
 ## 122. Karol: miasteczko low poly Pawła zamiast kreski z D-147?
 - Paweł 28.11 chce budynków w stylu low poly ze swoich referencji i nieco większego placu; wnętrza i NPC zostają.
@@ -1331,7 +1361,9 @@ Szczegóły: Paweł 29.11: „każdy boss wyrzuca klucz do następnej bramy”. 
 Gra: bc
 
 Szczegóły: model buduje się jednym modułem `swiat/postacie/klucze_bram.py` i wchodzi do gry tą samą drogą co pozostałe (`klucze_bram_roblox.py`).
+Dopisek z 2026-11-30 (sesja główna 20:07): Karol — po pokonaniu strażnika klucz nie trafia do ekwipunku, brama otwiera się sama (propozycja D-205). Czy klucze dalszych krain są wtedy jeszcze potrzebne jako modele, nie padło. Zob. [[Sesja główna 2026-11-30 — zapis ustaleń]].
 **Odpowiedź:**
+- Claude Code (2026-11-30, na polecenie Karola z sesji 20:14): nieaktualne — Karol na końcu sesji głównej: „resztę pytań uznaję za nieaktualne”; co padło w tej sprawie, jest w [[Sesja główna 2026-11-30 — zapis ustaleń]].
 
 ## 133. Bramy krain: nakładka czy na stałe w pakietach krain?
 - Scenka bram krain to dziś nakładka (`Workspace/BramyKrain`): pakiety krain chowają wrota jak dotąd, a nakładka rysuje lokalne kopie i je otwiera.
@@ -1340,6 +1372,7 @@ Gra: bc
 
 Szczegóły: (b) to jedna zmiana w `KlientPasa` (las, Bagno i Dżungla mają ten sam kod) i przebudowa trzech kontenerów; zdanie agenta (D-114): najpierw obejrzeć scenkę w grze, potem (b).
 **Odpowiedź:**
+- Claude Code (2026-11-30, na polecenie Karola z sesji 20:14): nieaktualne — Karol na końcu sesji głównej: „resztę pytań uznaję za nieaktualne”; co padło w tej sprawie, jest w [[Sesja główna 2026-11-30 — zapis ustaleń]].
 
 ## 134. Karol: stary katalog przedmiotów znika — kto podmienia?
 - Paweł 29.11: w grze mają zostać tylko nowe przedmioty (Twoje ikony zestawów i arkusze Wojownika), bez 72 starych na ciało ludzika (D-182).
@@ -1400,4 +1433,41 @@ Gra: bc
 Rozstrzyga: D-188
 
 Szczegóły: [[Sesja główna 2026-11-29 — zapis ustaleń]] (19:00–19:01). Dziś Teleport działa od pierwszej sekundy, do lasu prowadzi też Brama Leśna pieszo (D-170), a punkty w krainie otwierają się po dojściu pieszo (D-175). Zdanie agenta (D-114): (a) — namacalna nagroda i samouczek w jednym; warunek: pewny powrót z krainy bez Teleportu (Kamień Powrotu) i widoczne gniazdo przy portalu. (c) nie dawałbym w pierwszej wersji.
+**Odpowiedź:**
+
+## 140. Decyzje oznaczone „nieaktualne” w trakcie sesji 30.11 — przywrócić?
+- Karol 30.11 (19:59–20:15) oznaczał w panelu pytania i decyzje jako nieaktualne, bo odpowiadał na nie głosem; dla panelu „nieaktualna” znaczy „nie obowiązuje i nie czeka na podpis”.
+- Dotyczy D-174–D-186, D-188, D-189, D-191; do części padło na głos „tak” (D-175 zbliżenie mapy, D-183 stroje na kocie, D-188 gem od Strażnika, D-191 niebo) — i te są już wdrożone.
+- Do wyboru: (a) przywrócić („Przywróć”) i zatwierdzić te, które mają obowiązywać; (b) zostają nieaktualne, obowiązują tylko nowe propozycje z sesji D-192–D-213 (część dubluje ich treść); (c) inaczej.
+Gra: bc
+
+Szczegóły: lista i godziny w [[Sesja główna 2026-11-30 — zapis ustaleń]] (ramka na górze). Zdanie agenta (D-114): (a) dla D-175, D-176, D-177, D-178, D-179, D-180, D-183, D-191 (wdrożone i pochwalone na sesji); D-174, D-181, D-184, D-186, D-188, D-189 mogą zostać nieaktualne, bo zastępują je D-211, D-205, D-196, D-194, D-205, D-208. Statusów agent nie zmienia.
+**Odpowiedź:**
+
+## 141. Nagroda za pełny Index — co ma dawać Index?
+- Paweł 30.11 (20:10): ma być sens zbierania wszystkich przedmiotów z Indexu, inaczej Index tylko informuje, co masz.
+- Karol (20:09–20:10): premia za założony komplet zestawu (D-208), nie za samo posiadanie; dziś Index pokazuje przedmioty i pozwala przymierzyć.
+- Do wyboru: (a) stała nagroda za komplet krainy w Indexie (np. procent EXP albo Rybek); (b) Index bez nagrody — tylko katalog i przymiarka; (c) inaczej — jak.
+Gra: bc
+
+Szczegóły: D-189 (nagroda za pełny Index) oznaczona 30.11 jako nieaktualna. Zdanie agenta (D-114): (a) — bez nagrody za komplet jajka i sklep tracą „długi cel” po trafieniu legendarnego; liczby w symulatorze przejścia. Zob. [[Sesja główna 2026-11-30 — zapis ustaleń]] (20:09–20:10).
+**Odpowiedź:**
+
+## 142. Paweł: poradnik według zarysu Karola czy Twoja wersja?
+- Karol 30.11 (19:52–19:54) opisał poradnik: przegrana walka z bossem na starcie, król prowadzi przez ekwipunek i drzewko, 10 Diamentów, mini-poradnik przy pierwszym pecie, scenka do karczmarza (D-209).
+- Karol (19:54): możesz się nie zgodzić i zaproponować coś swojego.
+- Do wyboru: (a) zarys Karola, agent układa resztę; (b) Twoja wersja — opisz; (c) zarys Karola z poprawkami — jakimi.
+Gra: bc
+Rozstrzyga: D-209
+
+Szczegóły: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:51–19:56). Zdanie agenta (D-114): (a) z poprawką zapisaną przy D-209 — walka na starcie krótka i z ruchem gracza, scenki pomijane przy powrocie.
+**Odpowiedź:**
+
+## 143. Czy przedmioty nadal wypadają z potworów, czy tylko składniki?
+- Sesja 30.11: potwory zostawiają składniki (każdy własny) i tokeny krain do recept kowala (D-198); przedmioty kupuje się w sklepie albo wykuwa.
+- Karol (19:15): skoro wypadają składniki, przedmioty z potworów „bez sensu”; Paweł: „dobra, tak zostawić” — niejasne, co zostaje.
+- Do wyboru: (a) z potworów tylko składniki, tokeny i Rybki, przedmioty ze sklepu i z recept; (b) przedmioty dalej wypadają z potworów (rzadko) obok składników; (c) inaczej.
+Gra: bc
+
+Szczegóły: dotyka łupu silnika walki i tabel łupu (Karol); dziś potwory dają przedmioty puli, tokeny i Shard Ewolucji. Zdanie agenta (D-114): (b) z małą szansą — rzadki przedmiot z walki to moment do nagrania i powód do kolejnej walki (D-142); składniki pewne, przedmiot losowy. Zob. [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:15).
 **Odpowiedź:**

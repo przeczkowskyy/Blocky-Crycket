@@ -1065,3 +1065,182 @@ Gra: bc
 - Karol [18:54]: „walić standardowe niebo Roblox i dodać jakieś ciekawsze… kreskówkowy styl”.
 - Stan: wdrożone 29.11 na polecenie Karola z czatu — `Lighting.NieboKreskowka` (sześć ścian bez szwów: nasycony błękit, puchate chmury z cienką kreską), stare niebo odłożone w `ServerStorage.KopieLighting_2911`, cofnięcie = przenieść z powrotem. Mgła (Atmosphere) bez zmian.
 - Zgodne z D-041 (kreskówka z ciemną kreską). Zmiana w `Lighting` była na wyraźne polecenie Karola; status zmienia tylko podpis w panelu.
+
+### D-192 Training Center wypada z Blocky & Crycket; trening „do szuflady” na inną grę
+💡 propozycja · game design / zakres · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:09–19:16, 19:39) · zaproponowali: Karol („finalna decyzja, rezygnujemy z treningu”) i Paweł („to nie zginie, można w innej gierce wykorzystać”) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Trening statystyk (Training Center: stanowiska AFK, trener, sklep treningu, mini-gry) **znika z gry**. Powód (Karol 19:09–19:10, Paweł 19:16): gracz może zostawić komputer na treningu i wygrać grę bez kupowania przedmiotów, więc przedmioty, kowal i pety tracą sens.
+- Kod, modele i notatki zostają w repozytorium i sejfie jako „szuflada na inną grę” (Karol 19:16: „zostawmy sobie to w Obsidianie”). Statystyki pochodzą odtąd z poziomu, przedmiotów, drzewka i petów.
+- W miejsce Training Center staje większa zagroda petów (D-201); trener NPC znika; drzewko umiejętności zostaje osobno pod HUD (D-204).
+- Zmienia zatwierdzone D-050, D-063, D-074, D-141 (oba podpisy) i D-165 oraz propozycje D-151, D-158, D-162–D-164, D-166, D-185 — zmiana decyzji z dwoma podpisami wymaga obu podpisów. Rozstrzyga pytania 109 i 115; pytania 117 i 119 tracą część przedmiotu.
+- Uwaga agenta (D-114): zgoda — symulacje z 27–29.11 pokazały, że kilka minut AFK zastępowało godzinę walk. Koszt: znika jedyne miejsce, gdzie gracze stali obok siebie, i pochłaniacz Rybek ze sklepu trenera; przedmioty muszą teraz nieść cały postęp poza poziomem, więc tempo trzeba przeliczyć razem z D-200, zanim gra pójdzie do graczy.
+
+### D-193 Przedmioty: sklep z puli odblokowanych krain, pięć zestawów na strefę
+💡 propozycja · game design / przedmioty · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:18–19:22) · zaproponowali: Paweł (pięć zestawów na strefę) i Karol (pula według odblokowanych krain) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Przedmioty w sklepie pochodzą z puli **krain, które gracz odblokował**, niezależnie od poziomu: bez wejścia do Pustyni nie zobaczy broni z Pustyni (Karol 19:21–19:22; Paweł: „tak działają gierki w Roblox”).
+- Na każdą strefę (krainę) **pięć zestawów**: trzy zwykłe, jeden epicki, jeden legendarny (Paweł 19:19); Index podzielony na strefy. Dziś istnieje tylko zestaw Lasu.
+- Zmienia zatwierdzoną D-142 (pule według poziomu, nie krainy; oba podpisy) — wymaga obu podpisów. Rozwija D-173 (zbroja wspólna, broń pod klasę) i D-182. Pytanie 94 w nowej postaci.
+- Uwaga agenta (D-114): zgoda — pula według krainy spina postęp z mapą i ze Strażnikami, a zestawy dają czytelny cel („skompletuj zestaw Lasu”, D-208). Zastrzeżenie: liczby w symulatorze przejścia trzeba policzyć na nowo, bo dotychczasowe pule były według poziomu.
+
+### D-194 Rzadkość egzemplarza: Common, Rare, Epic, Legendary i Unique; losowe statystyki z przedziału poziomu
+💡 propozycja · game design / przedmioty · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:18, 19:23–19:30, 20:00–20:01, 20:05) · zaproponowali: Paweł (różne statystyki egzemplarzy, nazwa „Unique”) i Karol (pięć stopni, skalowanie) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Pięć stopni: **Common, Rare, Epic, Legendary** i nad nimi **Unique**. Każdy przedmiot może wypaść jako C, R, E albo L (legendarny z „gigantycznie małą” szansą); Unique to osobne, unikalne przedmioty, nie wersja zwykłych (Karol 19:28–19:29).
+- Rzadkość i statystyki należą do **egzemplarza**: dwie takie same bronie u dwóch graczy mogą mieć różne liczby (Paweł 19:18, 19:22–19:23). Statystyki losują się z przedziału zależnego od poziomu przedmiotu; **pełne egzemplarze** — można mieć dwa takie same o różnych liczbach (odpowiedź na pytanie 136: wariant b, Karol 20:00–20:01).
+- Poziom to **mniejszy czynnik** niż rzadkość: przedmiot startowy znaleziony wyżej jest trochę lepszy, ale dalej gorszy niż zwykły przedmiot z bieżącej krainy (Karol 19:24–19:27: 1 obrażeń na 1. poziomie, ok. 10 na 30., zwykły z bieżącej krainy 25; Paweł: „common z nowego biomu lepszy niż ten”).
+- Rozwija D-155 (legendarny ≥ 1,5× zwykłego, unikalne zdolności epickich i legendarnych); zastępuje D-186 (oznaczoną nieaktualną, wariant a) i D-096/pytanie 96 w części o stopniach.
+- Uwaga agenta (D-114): zgoda z poprawką — pełne egzemplarze to przebudowa danych kowala, zapisu i okien (koszt oceniony przy D-186 jako większy niż wariant a); robić razem z D-193 jednym ruchem. Przy małych liczbach (1–4) przedział musi być szeroki, inaczej rzut nic nie zmienia.
+
+### D-195 Oznaczenia rzadkości w UI: tło kafelka w kolorze, plakietka z literą, glow, Unique pryzmatyczny z animacją
+💡 propozycja · UI / przedmioty · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:20–19:21, 19:33, 19:50–19:51) · zaproponowali: Paweł (ramka i kółko z literą) i Karol (tło w kolorze, glow, Unique pryzmatyczny) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Kafelek przedmiotu w sklepie, ekwipunku i Indexie ma **tło w kolorze rzadkości** (szary common, fioletowy epic, złoty legendary; kolor rare nie padł) i **małe kółko z literą** stopnia w lewym górnym rogu (lewy dolny zajmuje cena).
+- Epickie i legendarne dostają **glow**; **Unique** jest „diamentowy / pryzmatyczny” (biało-złoty), wyraźnie inny, a jego pojawienie się w sklepie ma własną **animację** — Karol: moment, który gracze nagrywają.
+- Przedział obrażeń broni pokazany czytelnie w opisie (D-196). Grafiki ramek i plakietek z Higgsfield (Karol 19:32: „zrób to w Higgsfield”); okna sklepu, ekwipunku i Indexu są Pawła — zmiany u niego za jego zgodą.
+- Uwaga agenta (D-114): zgoda — przy pięciu stopniach i pulach według krain gracz musi odczytać stopień jednym spojrzeniem; kolor tła plus litera działają też dla daltonistów. Animacja Unique niech będzie krótka (ok. 1,5 s) i tylko przy pierwszym pokazaniu, żeby nie spowalniać przewijania sklepu.
+
+### D-196 Broń z własnym przedziałem obrażeń; bronie ryzykowne z szerokim przedziałem
+💡 propozycja · game design / walka · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:30, 19:58, 20:05) · zaproponował: Karol („tak, to jest w porządku” przy pytaniu 135; wcześniej pomysł Pawła z 29.11) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Każda broń ma **własny przedział obrażeń** (np. jedna 3–10, inna 5–6), nie wspólny rozrzut ±10%. Są **bronie ryzykowne** z bardzo szerokim przedziałem („high risk, high reward”) — walka nie ma być zero-jedynkowa (Karol 19:58).
+- Przedział widać w opisie przedmiotu (dziś wiersz „Hit”); poziom przedmiotu wpływa na liczby w mniejszym stopniu niż rzadkość (20:05, D-194).
+- Zastępuje D-184 (oznaczoną nieaktualną, trzy rodzaje ±5/±15/±40%) — odpowiedź na pytanie 135: wariant „każda broń własne liczby”. Dotyka silnika walki, stanu gracza i kowala (lustra w Pythonie).
+- Uwaga agenta (D-114): zgoda — najtańsza droga to modyfikator rozrzutu na przedmiocie w dzisiejszym rzucie silnika; „dzikie” bronie ograniczyć do kilku na krainę, żeby symulator przejścia dalej dawał przewidywalne czasy.
+
+### D-197 Sprzedaż przedmiotów w ekwipunku za Rybki zamiast rozbiórki; potwierdzenie przy rzadkich
+💡 propozycja · game design / ekonomia · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:17, 19:56–19:57) · zaproponowali: Paweł (sprzedaż w ekwipunku) i Karol (potwierdzenie przy epickich i wyżej) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- **Rozbiórki przedmiotów nie ma.** Zbędne przedmioty gracz **sprzedaje za mniejszą ilość Rybek** prosto w oknie ekwipunku, bez chodzenia do sklepu ani kowala.
+- Przy przedmiotach epickich, legendarnych i unikalnych gra pyta ponownie (Paweł: „żeby nie zeskrapować sobie jakiegoś itema broken”).
+- Zmienia D-152 w części o rozbiórce i sklepie składników z rozbiórki; składniki pochodzą z potworów (D-187, D-198). Pytanie 99 w nowej postaci; zadanie Pawła o oknie kowala z zakładką rozbiórki traci tę zakładkę.
+- Uwaga agenta (D-114): zgoda — jedna czynność zamiast dwóch (rozbiórka i sprzedaż). Cena sprzedaży poniżej ceny sklepu (np. 20–30%), inaczej powstaje maszynka na Rybki; sprzedaż to teraz jedno z głównych ujść Rybek po zniknięciu sklepu trenera.
+
+### D-198 Kowal: recepty ze składników potworów i tokenów krain; przedmioty z recept ok. 1,5× lepsze; bez zużywania broni
+💡 propozycja · game design / ekonomia · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:12–19:16, 19:30–19:31) · zaproponowali: Paweł (recepty, komponenty, 1,5×) i Karol (składnik na potwora, tokeny w każdej recepcie) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Obok ulepszania (D-187) kowal ma **recepty**: pulę specjalnych przedmiotów, ok. **1,5 razy lepszych** niż bieżące na danym poziomie, do wykucia z określonej liczby **składników** i **tokenów krainy**. Dwie drogi do przedmiotu: sklep albo wykucie (Karol 19:15).
+- **Każdy potwór ma własny składnik** (kula slime'a, grzybek muchomornika, igła wilka, łuska węża…); **tokeny krainy** (Lasu, Piasku, Dżungli) wypadają z każdego potwora i są potrzebne w każdej recepcie (Karol 19:30–19:31).
+- **Zużywanie / trwałość broni odrzucone** (Paweł 19:13: „to będzie irytowało”).
+- Rozwija zatwierdzoną D-187 (komponenty i pasek doświadczenia) i D-058 (tokeny krainy); zgodne z D-102. Czy przedmioty nadal wypadają z potworów — pytanie 143.
+- Uwaga agenta (D-114): zgoda — recepta z tokenami wiąże kowala z każdą krainą i daje powód powrotu do niższych potworów (D-200). Liczby (ile składników na receptę, ile wypada z walki) przed kodem w `swiat/kowal_proba/balans_kowala.py`; ikony składników to jeden arkusz Higgsfield.
+
+### D-199 Kowal dostaje własny budynek w ciągu sklep–mag–kowal; miasteczko lekko rozszerzone
+💡 propozycja · świat 3D / miasteczko · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:43–19:44) · zaproponowali: Paweł (kuźnia za sklepem z bronią albo między bronią a magiem) i Karol („decyzja podjęta i zaakceptowana”) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Kowal stoi dziś za blisko bramy; dostaje **własną kuźnię (budynek)** w jednym ciągu ze sklepem i magiem, żeby gracz nie chodził po zakupach na drugi koniec mapy. Miasteczko można w tym miejscu lekko rozszerzyć.
+- Rozwija D-178 i D-168 (generator miasteczka); zmiana w pakiecie bazaru (Karol).
+- Uwaga agenta (D-114): zgoda — przy wyższych budynkach (D-178) miasteczko ma ok. 7,5 tys. części przy celu 8 tys.; kuźnia może zająć miejsce po usuniętym Training Center albo być parterowa.
+
+### D-200 Tempo gry: ok. godzina na krainę; starsze potwory rosną w siłę z postępem gracza; balans liczony po wdrożeniu zmian
+💡 propozycja · balans · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:31–19:32, 19:59) · zaproponował: Karol (Paweł nieobecny; o 19:39 zgodził się na „najpierw grywalne cztery krainy”) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Rozgrywkę spowolnić: **ok. godzina na krainę**, żeby przejście krainy i pokonanie Strażnika było nagradzające; gracz ma „przyexpić” w krainie.
+- **Poprzednie potwory rosną w siłę** razem z postępem gracza („progresywne, ale bez przesady”), żeby powrót po składniki do recept (D-198) nie był jednym ciosem.
+- Balans (liczby przedmiotów, Strażników, tempo) liczyć **dopiero po wdrożeniu** zmian z sesji 30.11, bez treningu (Karol 19:59: „spokojną ręką, żeby obliczenia nie wyszły na marne”).
+- Zmienia D-076 (ok. 15 minut na biom); zastępuje pytania 125 i 126 w dotychczasowej postaci (oznaczone nieaktualne) i D-185 (nieaktualna).
+- Uwaga agenta (D-114): zgoda warunkowa — łagodne skalowanie starszych potworów (np. do 40–60% siły bieżącej krainy) daje sens powrotu, pełne odbiera poczucie postępu. Godzina na krainę przy czterech krainach to ok. 4 godziny do końca pierwszej wersji — dobra długość do testu, ale miarą sukcesu jest powrót następnego dnia.
+
+### D-201 Zagroda petów na miejsce Training Center, większa, z limitem na płocie; pety lekko większe
+💡 propozycja · świat 3D / pety · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:11, 19:32, 19:36–19:37) · zaproponował: Karol (Paweł: „powiększyć trochę”) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Zagroda petów **przenosi się na miejsce Training Center** (D-192) i jest większa; na jej dzisiejszym miejscu staje sklep Robuxowy (D-202).
+- Na płocie zagrody widać **limit petów** gracza (ile miejsc, ile zajętych), limit da się powiększać — jak w grze odniesienia.
+- Modele petów **lekko większe** („są przemałe, w ogóle ich nie widać”; „troszkę powiększę”). Zmienia „rozmiar bez zmian” z D-178 i D-190; odmiany Huge/Titan (D-190, zatwierdzona) bez zmian.
+- Rozwija D-153 (miejsca w zagrodzie 2 → 4 → 6 → 8) i D-157. Odpowiedź na pytanie 116: jedna wspólna zagroda w pierwszej wersji.
+- Uwaga agenta (D-114): zgoda — zagroda przy placu to teraz jedyne miejsce, gdzie gracze pokazują się sobie; powiększenie petów o ok. 15–20% wystarczy, więcej zasłania NPC. Zmierzyć liczbę części po przebudowie.
+
+### D-202 Sklep Robuxowy w miejscu dawnej zagrody: wózek handlarza, „Psst”, okno z zakładkami Bundle / Gamepass / waluta
+💡 propozycja · monetyzacja / świat 3D / UI · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:36, 19:45–19:46) · zaproponował: Paweł (koncept i wykonanie z własnym agentem), Karol (miejsce) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- W miejscu dzisiejszej zagrody staje **drewniany wózek handlarza** z wyłożonymi towarami, opartymi o niego epickimi mieczami i tarczami i ladą; w okienku wózka **mrugające ślepia** sprzedawcy w szatach (widać tylko oczy).
+- Przy podejściu komiksowy napis **„Psst”** i dźwięk; po wejściu okno zakupów za Robuxy z zakładkami **Bundle, Gamepass, waluta**; UI wygląda, jakby sprzedawca **rozpościerał płaszcz**.
+- Rozwija D-036 i D-086 (co sprzedajemy za Robuxy); zgodne z D-015 — bez losowań za Robuxy. Wykonanie: Paweł z agentem („ja to wygeneruję i to zrobię”).
+- Uwaga agenta (D-114): zgoda — tajemniczy handlarz to postać, którą gracze zapamiętują i nagrywają; pilnować, żeby zakładki pokazywały ceny wprost i nie zawierały losowań (D-015), a pakiety startowe nie przeskakiwały Strażnika Lasu.
+
+### D-203 Pety: magazyn z limitem, usuwanie zamiast sprzedaży, dwa jajka naraz; zarobek Rybek/s pod nazwą peta
+💡 propozycja · game design / pety · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:37, 19:41–19:42) · zaproponował: Paweł (Karol: „ok, jak uważasz”) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- **Petów się nie sprzedaje** — zbędne gracz **usuwa** (delete). **Magazyn petów** ma limit (np. 50), powiększany ulepszeniem w drzewku (D-204).
+- Ulepszenie pozwala **otwierać dwa jajka naraz**; w drzewku petów dochodzą też szybkość otwierania jajek i więcej wyekwipowanych petów.
+- W oknie petów pod nazwą peta podpis, ile **Rybek na sekundę** daje (dziś mało czytelne).
+- Zmienia D-161 (sprzedaż petów za 6–80% ceny jajka); odpowiedź na pytanie 113 (bez sprzedaży, zarobek na sekundę). Rozwija D-153, D-154.
+- Uwaga agenta (D-114): zgoda z zastrzeżeniem — usuwanie zamiast sprzedaży zabiera Rybki z pętli jajek, więc jajka muszą być warte otwierania same w sobie (Index, premie); dwa jajka naraz to dwa razy szybsze wyczerpanie puli petów krainy — szansę na legendarnego liczyć w symulatorze.
+
+### D-204 Drzewko umiejętności heksagonalne: środek gracz, heksy dochodu, statystyk i petów; zakładki połączone
+💡 propozycja · UI / game design · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:40–19:43) · zaproponował: Paweł (Karol: „Paweł się zajmie tymi heksami i tym UI”) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Drzewko przebudowane z gałęzi na **heksagonalne** (wzór z gier Roblox): na środku heks gracza, dalej heksy dochodu, statystyk, petów; nowe tło pod heksy; zakładki u góry **połączone** (bez szpary po Twierdzy), podział gracz / zwierzaki.
+- Ulepszenia petów przerobione (stare zakładały walki petów): szybkość otwierania jajek, więcej petów wyekwipowanych, większy magazyn, dwa jajka naraz (D-203). Dźwięki kliknięć i napełniania, animacje heksów.
+- Trener znika (D-192), drzewko jest osobnym oknem pod przyciskiem HUD. Wykonanie: Paweł z agentem, z referencjami Pawła. Rozwija D-150, D-055–D-057.
+- Uwaga agenta (D-114): zgoda — heksy czytelniej pokazują „co odblokuję dalej” niż gałęzie. Warunek z pytania 119 zostaje: premie drzewka muszą działać w walce, inaczej Diamenty nie mają wartości; to po stronie silnika walki (Karol) i warto zrobić przed przebudową okna.
+
+### D-205 Teleport po Strażniku Lasu (gem w gnieździe); bramy krain otwierają się same po strażniku; przelot krainy razem z otwarciem bramy
+💡 propozycja · game design / świat 3D · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:34–19:36, 20:04, 20:07) · zaproponował: Karol (Paweł 20:04: „to jest w porządku”) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Portal i przycisk Teleport są **zamazane / nieaktywne**, dopóki gracz nie pokona **Strażnika Lasu**; ze Strażnika wypada gem (klucz, token), który gracz wkłada w gniazdo przy portalu — odblokowuje przycisk i teleport. To wariant (a) z D-188 (oznaczonej nieaktualną), potwierdzony przez Pawła.
+- W portalu **cząsteczki** zamiast „żółtych kresek, które się kręcą”.
+- **Bramy krain**: po pokonaniu strażnika klucz **nie trafia do ekwipunku** — brama otwiera się sama (zmienia D-181: klucz do łap kota). Przy Bramie Leśnej zostaje scenka króla z kluczem (ruchy króla „ok”).
+- Animacja przelotu przez krainę (D-077) odpala się **razem z otwarciem bramy** — „jedna złączona animacja”, przy każdej krainie.
+- Uwaga agenta (D-114): zgoda z poprawką — bez Teleportu gracz musi mieć pewny powrót z Lasu do miasteczka (Kamień Powrotu) i widoczne gniazdo przy portalu, inaczej zamknięty Teleport wygląda jak błąd. Klucz niewidoczny w ekwipunku upraszcza pętlę, ale scenka „kot otwiera bramę” zostaje warta zachowania jako nagroda za Strażnika.
+
+### D-206 Zbliżenie mapy krainy w Teleporcie: mini-znaczniki potworów zamiast flag, cieńsza kreska
+💡 propozycja · UI / teleport · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (20:02–20:03) · zaproponowali: Karol (znaczniki, cieńsza kreska) i Paweł („ludki”, mini-slime, grubość ok. 0,10) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Teleport do punktów w krainie (D-175, wdrożony) zostaje; animacja zbliżenia „całkiem dobra”. Zamiast flag na punktach — **małe znaczniki potworów** strefy (mini-slime, mini-muchomorek) i Strażnika; czarna kreska obrysu w podglądzie **wyraźnie cieńsza**.
+- Styl płaski krain z cienką kreską (D-171) na pierwszą wersję w porządku — „potem przepracujemy”.
+- Uwaga agenta (D-114): zgoda — znaczniki potworów mówią graczowi, po co tam wraca (składniki z D-198), czego flaga nie robi; ikony potworów można wziąć z podglądów 3D rigów, bez nowych grafik.
+
+### D-207 Tylko koty w całej grze: Rycerz i Zwiadowca kotami w świecie i walce; strój w oknie ekwipunku; każde nakrycie głowy kocie
+💡 propozycja · game design / postacie / art · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:47–19:49, 20:06–20:07, 20:12) · zaproponowali: Paweł („koty i ludzie naraz bez sensu, musimy jedno wybrać”) i Karol („finalna decyzja, tylko koty, ludzi zostawimy na inną grę”) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- D-145 (oba podpisy) obowiązuje w całości: **wszystkie postacie gracza to koty** także w świecie i w walce — koci Rycerz i koci Zwiadowca z klipami na kocim szkielecie; ludzkie modele idą „do szuflady na inną grę”. Karol cofa zastrzeżenie z 26.11 (pytanie 111 → wariant a).
+- **Bez przymierzalni** — strój zmienia się w oknie ekwipunku i od razu widać go na kocie (pytanie 112 → wariant a).
+- **Każde nakrycie głowy jest kocie**: uszy w materiale nakrycia, przypięte do kości (rozwija D-156 i D-183); czapka Zwiadowcy do lekkiej poprawy. Do zrobienia bronie i zbroje dla kota wojownika i kota zwiadowcy; zestawy Lasu na kocie zaakceptowane słownie („możesz to wgrać”).
+- Uwaga agenta (D-114): zgoda — jedna rodzina postaci to jeden komplet modeli przedmiotów i spójna miniatura. Koszt kota-wojownika i kota-zwiadowcy w walce oceniony wcześniej na ok. 1–1,5 mln tokenów (klipy walki na kocim szkielecie); zrobić przed podmianą katalogu przedmiotów, żeby nie modelować zbroi dwa razy.
+
+### D-208 Premia za założony pełny zestaw (set bonus); nagroda za pełny Index do rozstrzygnięcia
+💡 propozycja · game design / przedmioty · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (20:09–20:10) · zaproponował: Karol (Paweł: „buff setu, np. jakiś procent — tak”) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Założenie **wszystkich przedmiotów jednego zestawu** daje premię (np. procent do statystyk) — „nie za samo kupienie, tylko musi być założone”.
+- Nagroda za **skompletowanie Indexu** z D-189 (oznaczonej nieaktualną) nie ma zgody: Paweł pyta, co wtedy daje Index; Karol: dziś tylko pokazuje przedmioty i pozwala przymierzyć — pytanie 141.
+- Uwaga agenta (D-114): zgoda — premia zestawu to czytelny cel zakupów przy pięciu zestawach na krainę (D-193); liczby w symulatorze przejścia. Index bez nagrody zostaje tylko katalogiem — warto dać choć małą nagrodę za komplet krainy, żeby jajka i sklep miały „długi cel”.
+
+### D-209 Poradnik: start od przegranej walki z bossem, król jako przewodnik po ekwipunku i drzewku, 10 Diamentów na start
+💡 propozycja · game design / onboarding · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:51–19:54, 19:56) · zaproponował: Karol (zarys; Paweł: „wiem, jak w takich gierkach”, może zaproponować własny) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Obietnica z miniaturki i filmiku gry ma się spełnić w pierwszych chwilach. Gracz zaczyna w ostatniej albo przedostatniej krainie w walce z bossem (uczy się walki), **przegrywa**, traci zbroję i trafia do miasteczka przed króla.
+- Król oprócz klucza prowadzi przez ekwipunek i drzewko: gracz ma na start **10 Diamentów**, odblokowuje pety i pierwsze ulepszenie bohatera; bazową broń przeciąga w swój pas. Przy pierwszym pecie mini-poradnik zakładania; potem scenka do karczmarza po questy i darmowy rzut kością u mistrza gier.
+- Agent układa resztę w spójną ciągłość (Karol 19:56: „Fable dopowiesz sobie resztę”); Paweł może nie zgodzić się i zaproponować własną wersję (pytanie 142). Rozwija D-081 (start gry) i D-140 (Diamenty za poziom).
+- Uwaga agenta (D-114): zgoda z poprawką — start od porażki działa, jeśli pierwsze 10 sekund to ruch gracza, nie scenka: walka z bossem jako krótka (do ok. 45–60 s), nieprzegrywalna w odbiorze sekwencja z jednym dotknięciem, pomijana przy powrocie. Przegrana nie może zabrać niczego, co gracz już poczuł jako swoje.
+
+### D-210 Pierwsza wersja: cztery krainy po ok. godzinie, bez lochów (lochy jako aktualizacja), robocza data — koniec tygodnia
+💡 propozycja · roadmapa / zakres · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:39, 19:54–19:55) · zaproponowali: Karol i Paweł — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Najpierw „doprowadzić grę do grywalności”: cztery krainy przechodzone uczciwie (ok. godzina każda, D-200), potem playtest z „totalnie losowym graczem”, a kolejne krainy dokładane później (Karol: „noc dla agenta”).
+- **Lochy nie wchodzą do pierwszej wersji** — pierwsza aktualizacja po wydaniu (odpowiedź na pytanie 106: wariant b; Paweł: „żeby było playable, potem update'y”).
+- **Robocza data**: koniec tego tygodnia (ok. 5–6.12.2026); Karol: „pewnie się przedłuży… jeśli dalej będzie coś do zrobienia, nie wypuścimy”.
+- Rozwija D-149 (beta bez Twierdzy i walk petów) i D-106 (trzy biomy od startu → cztery krainy). Lista „bez tego nie wydajemy” nadal nie padła.
+- Uwaga agenta (D-114): ostrzeżenie — ta sesja dodała ok. 20 zmian, z których drzewko, poradnik i przedmioty z rzadkością to dni pracy; do końca tygodnia realne są D-192–D-197 i D-205, a drzewko i sklep Robuxowy lepiej zaplanować jako pierwszą aktualizację, jeśli nie zdążą. Przed wydaniem konieczne zdjęcie blokad „tylko Studio” (pytanie 90) i próba na telefonie.
+
+### D-211 Fontanna: za Rybki przepowiednia, czasem przedmiot, Diament albo sekretny pet
+💡 propozycja · game design / miasteczko · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (20:13–20:14) · zaproponował: Karol (Paweł: dobry materiał na film) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Gracz wrzuca Rybki do fontanny (animacja wrzucania); zwykle losuje się **przepowiednia** — krótki czasowy tekst („dziś twój szczęśliwy dzień”), czyli nic nie wypadło; czasem zamiast niej **przedmiot, Diament albo sekretny pet**.
+- Zastępuje D-174 (oznaczoną nieaktualną: historia świata, potem zadania). Fontanna stoi już na placu (29.11).
+- Uwaga agenta (D-114): zgoda — tani pochłaniacz Rybek i moment do nagrania („wrzuć 10 razy i patrz”). Szanse i cena wrzutu jawne w podpowiedzi; sekretny pet z bardzo małą szansą, żeby nie zastępował jajek.
+
+### D-212 Porządki w Studio: blokada części miasteczka, podglądy poza Workspace, niewidzialne bariery wzdłuż murów
+💡 propozycja · technika / Studio · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:49, 20:04) · zaproponowali: Karol („trochę możemy sobie posprzątać”, „nie powinni móc wyjść za mury”) i Paweł (bariery wszędzie, gdzie można się wyślizgnąć) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Części generowanego miasteczka dostają `Locked` (pytanie 130, wariant a); kontenery podglądów idą do `ServerStorage` albo znikają, jeśli podgląd już niepotrzebny (pytanie 138, warianty a i b; podglądy Pawła tylko za jego zgodą).
+- **Niewidzialne bariery** wzdłuż murów miasteczka i krain tam, gdzie gracz dziś wychodzi za mapę.
+- Oba pytania Karol oznaczył w panelu jako nieaktualne, bo odpowiedział na nie głosem.
+- Uwaga agenta (D-114): zgoda — wszystko odwracalne; bariery sprawdzić próbą „bieg w ścianę” w punktach, które gracze znaleźli.
+
+### D-213 Marketing: konta i klipy z gry prowadzi Karol; Paweł się nie dubluje
+💡 propozycja · marketing · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:49–19:51) · zaproponował: Karol (Paweł: „jak ty masz to opracowane, to bez sensu, żebym ja…”) — na głos, bez podpisu; zapisał: Claude Code
+Gra: wspolne
+- Karol zakłada konta (Instagram, TikTok) i prowadzi marketing sam, w osobnej sesji („studio marketingowe”); format: automatyczne klipy z gry z „porąbanych” sytuacji, pod nimi wygenerowany streamer albo grupa reagujących; moment do nagrania: animacja Unique w sklepie (D-195).
+- Czy konto jest jawne (D-126) czy „pod przykrywką” — wprost nie padło; pytanie 107 zostaje otwarte z dopiskiem.
+- Uwaga agenta (D-114): zgoda na podział pracy; stanowisko z pytania 107 bez zmian — agent pomaga tylko w wersji jawnej (oznaczone AI i nasza gra), bo widzami będą dzieci.
