@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-30 · Claude Code u Karola (test strojów 4b — punkt 9 listy Pawła)
+- Paweł w raporcie z nocy 29/30.11 (punkt 9): `test_4b_haczyk_w_aktorach_walki` w przymierzalni pada także bez jego zmian. Przyczyna leżała w teście, nie w grze. Test wycinał kod od funkcji `zeStrojem` aż do `Aktorzy.obrys`, a od 29.11 w środku stoi kod rasy gracza z własnym ostrzeżeniem `[TestWalki2]`. Wycinek obejmuje teraz samą funkcję `zeStrojem`. `swiat/stroje_proba/testy/test_strojow.py`: 30/30 OK.
+- Lista Pawła, stan: punkt 7 (Las płaski z cienką kreską) zrobiony wcześniej dziś. Punkty 1, 4, 5 i 6 czekają na odpowiedzi Karola na pytania 125, 134, 135 i 136 w [[Pytania otwarte]]. Liczby zbroi zależą od wariantu balansu i od Balansu v4, który zmienia działanie Pancerza.
+
 ## 2026-11-30 · Claude Code u Karola (teleport do punktów w krainie — D-175)
 - **Skąd:** Karol 29.11 po graniu: „konkretnie do muchomorków, konkretnie do bossa… znów muszę przejść całą tą ścieżkę”. W sesji głównej 29.11 padło: „D-175: tak, teleport do stref w krainie trzeba dorobić — gracz za dużo chodzi”. Karol 30.11: „Leć po kolei” (punkt 2 listy). Status D-175 bez zmian.
 - **Jak działa:** w Teleporcie po wybraniu Lasu, Bagna albo Dżungli kamera zbliża się do płytki krainy. Stoi na niej rząd chorągiewek: Start, cztery strefy (nazwa potwora, np. Shroomling, Thorn Wolf) i Strażnik. Wybór działa jak przy krainach: klik, dotyk, strzałki z Enter albo pad. Backspace albo B wraca do krain.
