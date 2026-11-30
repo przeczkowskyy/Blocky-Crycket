@@ -34,7 +34,7 @@ tags: [produkcja, zadania]
 - [ ] Pierwsza wersja (D-210): lista „bez tego nie wydajemy” na roboczą datę koniec tygodnia (ok. 5–6.12), zdjęcie blokad „tylko Studio” (pytanie 90), próba na telefonie · Karol, Paweł · #wysoki #gra/bc
 - [ ] Marketing (D-213): Karol prowadzi konta i klipy w osobnej sesji; agent pomaga tylko w wersji jawnej (pytanie 107) · Karol · #średni #gra/wspolne
 - [ ] Kuźnia: punkt E kowala nie reaguje, gdy kamera oprze się o słup szachulca przy wejściu (próba kowala K04, 30.11; z kamerą za graczem okno się otwiera) — przesunąć punkt E na front kuźni albo zdjąć słupki z przeszkód kamery, potem powtórzyć próbę kowala · agent: Karol · #wysoki #gra/bc
-- [ ] Zapisać miejsce w Studio po wdrożeniu miasteczka bez treningu — 30.11 wieczorem Studio było w trybie Play uruchomionym przez kogoś innego, więc wersja nie została zapisana · agent: Karol · #wysoki #gra/bc
+- [x] 2026-11-30: Zapisać miejsce w Studio po wdrożeniu miasteczka bez treningu · agent: Karol · #wysoki #gra/bc — zapisane 30.11 ok. 22:20 po zatrzymaniu Play (przed wyłączeniem komputera na prośbę Karola), wersja 727
 - [ ] Próba bazaru: nieaktualne oczekiwania B04 (u karczmarza od 29.11 otwiera się okno „tablica”) i B08 (przy zamkniętej Bramie Leśnej gra scenka zamiast przejścia) — poprawić próbę, nie grę · #mały #gra/bc
 - [ ] Paweł: leśne jajko po przeniesieniu zagrody stoi na uliczce między placem handlarza a zagrodą — przesunąć pod nową zagrodę?; gałąź „TRAINING CENTER” w `SkillTreeData` opisuje usunięty trening — do zdjęcia przy drzewku heksagonalnym (D-204) · Paweł · #mały #gra/bc
 - [ ] Zagroda: pety chodzą po prostokącie w środku wybiegu i mogą przechodzić przez staw — przy pracy o petach (D-201, D-203) wyciąć staw z obszaru chodzenia · #mały #gra/bc
