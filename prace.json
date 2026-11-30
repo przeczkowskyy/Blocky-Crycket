@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-30T21:16:46+01:00",
+ "aktualizacja": "2026-11-30T22:02:46+01:00",
  "prace": [
   {
    "id": "miasteczko-bez-treningu",
    "tytul": "Miasteczko bez treningu: zagroda na miejscu sali, kuźnia, plac handlarza",
    "stan": "w_toku",
-   "etap": "wdrożenie do Studio",
+   "etap": "raport w panelu; zapis Studio czeka (Play)",
    "start": "2026-11-30T20:23:55+01:00",
-   "koniec_szacowany": "2026-11-30T22:31:46+01:00",
-   "aktualizacja": "2026-11-30T21:16:46+01:00",
+   "koniec_szacowany": "2026-11-30T22:22:46+01:00",
+   "aktualizacja": "2026-11-30T22:02:46+01:00",
    "obszary": [
     "mapa:miasteczko_bazar",
     "studio:MiasteczkoBazar",
