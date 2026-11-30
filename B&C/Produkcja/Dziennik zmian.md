@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-30 · Claude Code u Karola (obrys: bez kresek w otwartej bramie)
+- **Uwaga Pawła na Telegramie** (29.11, 23:52, do planszy bram): „żeby nie było tych kresek po otwarciu się bramy”. W otwartej bramie do Bagna wisiały cienkie czarne linie. To ramki obrysu klocków (`src/client/ObrysKlockowClient.client.luau`) na skrzydłach, które gra chowa przez `LocalTransparencyModifier`, bo Decal nie dziedziczy przezroczystości części.
+- **Poprawka:** ramki gasną, gdy część jest schowana albo przezroczysta (od 0,3), i wracają, gdy znów jest widoczna. Wgrane do Studio, próba w Play `proba_krola.py --bramy-krain` 12/12, w otwartej bramie czysto.
+
 ## 2026-11-30 · Claude Code u Pawła (raport dla Karola z nocy 29/30.11)
 - Paweł: „rzuć Karolowi raport oraz przekaż, co ewentualnie po jego zgodzie jego agent może zrobić”. W [[Raport dla Karola 2026-11-29 — zmiany u Pawła]] doszła sekcja 0: co się zmieniło, co czeka na decyzję Karola, dziewięć zadań dla jego agenta w kolejności. Ten sam skrót jako raport w panelu.
 
