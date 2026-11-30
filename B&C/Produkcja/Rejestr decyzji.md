@@ -936,6 +936,8 @@ Gra: bc
 - Po wyborze krainy w Teleporcie gracz wybiera punkt: początek, strefy potworów (np. Muchomorniki, Troll) albo Strażnika.
 - Uwaga agenta (D-114): zgoda z poprawką — punkty odblokowywać dopiero po dojściu do nich pieszo pierwszy raz, żeby pierwsze przejście krainy (cutscenka, kolejne strefy) zostało; potem skrót oszczędza powtarzanie drogi po zakupach.
 
+- Dopisek 30.11 (agent Karola; nie podpis — status bez zmian): zrobione w Studio. W Teleporcie po wyborze Lasu, Bagna albo Dżungli są chorągiewki: Start, cztery strefy i Strażnik. Punkt otwiera się po pierwszym dojściu pieszo, tak jak w uwadze agenta wyżej, a zapis idzie do profilu. Wariant „wszystkie od razu” to jedno pole w `swiat/teleport_chmury/krainy.json`. W sesji głównej 29.11 padło: „D-175: tak, teleport do stref w krainie trzeba dorobić” (notatki sesji). Podpis decyzji należy do ludzi. Zob. [[Dziennik zmian]] 30.11.
+
 ### D-176 Pokaz rzadkości przy wykluciu: legendarny i epicki pet
 💡 propozycja · game design / pety · 2026-11-29 · źródło: Paweł na czacie 29.11 („zróbmy też jakąś zajebistą kreskówkową animację przy trafieniu legendarnego peta i jakąś trochę słabszą dla epickiego”)
 Gra: bc

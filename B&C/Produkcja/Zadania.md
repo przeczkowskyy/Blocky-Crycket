@@ -66,7 +66,7 @@ tags: [produkcja, zadania]
   - [x] 2026-11-29: Plac — zielsko 3D (`swiat/miasteczko_bazar/kepki_trawy.py`, +291 części poza strefami gry) i bruk v2 (`bruk_v2.py`: 100 kamieni na kafel w kilku odcieniach, pęknięcia, trawa i mech w fugach, bez szwów; Studio zapis 639)
 
 
-  - [ ] Teleport do punktów w krainie (propozycja D-175)
+  - [x] 2026-11-30: Teleport do punktów w krainie (propozycja D-175) — w Teleporcie po wyborze krainy chorągiewki: Start, strefy i Strażnik; punkt otwiera się po dojściu pieszo, zapis w profilu; próba w Play 8/8 (`swiat/teleport_chmury/testy/proba_punktow.py`)
 
   - [x] 2026-11-29: Fontanna — fontanna życzeń zamiast studni (niecka z wodą, złote rybki-monety, strumienie, złota ryba na szczycie), front wolny pod podpowiedź E; funkcja w propozycji D-174
 
