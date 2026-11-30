@@ -1,0 +1,30 @@
+{
+ "id": "r-20261130-115516-cb3b",
+ "tytul": "Krainy w stylu płaskim z cienką kreską (Las, Bagno, Dżungla)",
+ "opis_md": "**Las, Bagno i Dżungla są w grze w stylu płaskim** (wybór Pawła z 30.11, Karol: „Leć po kolei”).\n\n- Każda bryła ma sam kolor. Tekstur i ciemnych listew konturu już nie ma.\n- Kreska jest dużo cieńsza: 0,06 studa zamiast 0,13 (a w podglądzie 0,24). W zwykłym ujęciu wygląda jak obrys kota gracza (zobacz zbliżenie).\n- Gra jest lżejsza: ok. 700 części mniej na krainę i nie ma 29 materiałów z teksturami.\n- Podgląd „Las płaski” jest usunięty, bo zastąpiła go gra.\n\nSprawdzone w Play: postać w Lesie, Bagnie i Dżungli, bramy otwarte poleceniem próby.\n\nDo zrobienia: miniatury krain w oknie Teleportu pokazują jeszcze dawny styl.\n\nGdyby kreska była za cienka albo za gruba, to zmiana jednej liczby (`KRESKA` w `ObrysKlockowClient`).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-30T11:55:16+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/LasPas",
+   "etykieta": "Las"
+  },
+  {
+   "typ": "studio",
+   "cel": "Workspace/BagnoPas",
+   "etykieta": "Bagno"
+  },
+  {
+   "typ": "studio",
+   "cel": "Workspace/DzunglaPas",
+   "etykieta": "Dżungla"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}
