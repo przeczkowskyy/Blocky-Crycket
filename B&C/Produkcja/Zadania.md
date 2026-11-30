@@ -7,6 +7,9 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] Kowal v2 po odpowiedzi Karola na pytanie 137 (D-187, Paweł 30.11 z Telegrama): komponenty z potworów w łupie walki, pasek doświadczenia przedmiotu u kowala (100% = +1), Rybki jako dopłata, Shard Ewolucji wstrzymany do ewolucji petów; liczby w `swiat/kowal_proba/balans_kowala.py` przed kodem · agent Karola · #wysoki #gra/bc
+- [ ] Ikony komponentów kowala (liście, ruda, klejnot… według listy z D-187) — jeden arkusz Higgsfield (ok. 3 kredyty) po „tak” Karola, wgranie, wpisy w `assets/manifest.json`; potem zakładka INGREDIENTS okna kowala · agent Karola · #średni #gra/bc
+- [ ] Index: zakładka MONSTERS — przeciwnicy według krain i stref (Las, Bagno, Dżungla × 4 strefy + Strażnik), łup, pokonani odkryci, nieznani jako sylwetka „???”; okno `OknoIndeksu` Pawła (zgoda Pawła 30.11 z Telegrama, przejmuje jego zadanie z 27.11 niżej), dane z `Walka/Dane` i stref Teleportu · agent Karola · #wysoki #gra/bc
 - [x] 2026-11-29: kreskówkowe niebo (`Lighting.NieboKreskowka`, `swiat/niebo/`), tekstury Lasu, Bagna i Dżungli bez szwów (23 obrazy LpS*), dźwięk kliknięć wszystkich przycisków (`DzwiekiUIClient`) — sesja główna 29.11 #gra/bc
 - [x] 2026-11-29: stały ciemny obrys klocków w Lesie, Bagnie i Dżungli (Paweł, sesja 29.11) — ramka na ścianach klocków, `ObrysKlockowClient` (Highlight i SelectionBox odrzucone po próbie) #gra/bc
 - [ ] Obrys klocków także w miasteczku i na arenach walki? (dziś tylko krainy; miasteczko ma własną kreskę) · Karol / Paweł · #mały #gra/bc

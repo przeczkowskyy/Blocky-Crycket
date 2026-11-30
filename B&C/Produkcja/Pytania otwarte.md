@@ -1370,3 +1370,13 @@ Rozstrzyga: D-186
 
 Szczegóły: (a) to nowe pole rzutu przy wpisie przedmiotu, zmiana `L.statystyki` w logice kowala i jej lustrze oraz wiersza oferty (przedział przed kupnem, wylosowane liczby po). (b) zmienia model danych kowala, zapis w stanie gracza, sklep, przymierzalnię i okna Pawła. Agent Pawła niczego tu nie zmieniał.
 **Odpowiedź:**
+
+## 137. Karol: kowal v2 — komponenty z potworów i pasek EXP przedmiotu?
+- Paweł 30.11 (Telegram): potwory dropią komponenty zamiast Shardów Ewolucji; u kowala wkładasz przedmiot, dodajesz komponenty, pasek rośnie, 100% = ulepszenie (D-187).
+- Dziś: ulepszenie za Rybki + Scrap z rozbiórki zapasów; Shard Ewolucji (10% ze strażnika) nic nie robi, bo ewolucji petów nie ma.
+- Do wyboru: (a) tak — komponenty z każdego potwora, pasek na przedmiot, Rybki jako mała dopłata przy +1, Shard wstrzymany do ewolucji petów; (b) komponenty tylko zamiast Scrapu w dzisiejszym koszcie, bez paska; (c) kowal zostaje jak dziś.
+Gra: bc
+Rozstrzyga: D-187
+
+Szczegóły: zdanie agenta (D-114): (a) — zob. uwagi pod D-187. Koszt: logika kowala i jej lustro, pole komponentów w łupie silnika walki (obok tokenów krainy), pasek w oknie kowala Pawła, ikony komponentów (jeden arkusz Higgsfield, ok. 3 kredyty), liczby w kalkulatorze — ok. 1 dzień pracy agenta. Zakładka przeciwników w Indexie (15 gatunków: 3 krainy × 4 strefy + Strażnik, z łupem) — osobno ok. 3–4 h, w pliku Pawła `OknoIndeksu` za jego zgodą z tej samej wiadomości.
+**Odpowiedź:**
