@@ -27,6 +27,7 @@
       "kolor_podloza": "8B5A2E",
       "kolor_drogi": "C08A55",
       "obszary_xz": [[1076, 1520, -790, -610]],
+      "punkty": {"plan": "swiat/las_pas/krotki/plan_pasa.json", "potwory": "swiat/las_pas_gra/zrodla/DanePotworowPasa.luau", "start": "las", "arena": "las_arena"},
       "przybycie": [
         {"gdy_jest": "LasPasGra", "uchwyt": "PrzeniesDoLasu", "punkt": "las", "przelot_po_s": 2.4},
         {"gdy_jest": "LasPas", "xz": [1114, -700], "patrz_xz": [1160, -700]}
@@ -41,6 +42,7 @@
       "kolor_podloza": "4A3F2A",
       "kolor_drogi": "9C7A4A",
       "obszary_xz": [[1520, 1940, -790, -610]],
+      "punkty": {"plan": "swiat/bagno_pas/krotki/plan_bagna.json", "potwory": "swiat/bagno_pas_gra/zrodla/DanePotworowBagna.luau", "start": "bagno", "arena": "bagno_arena"},
       "odblokowanie": {"atrybut_gracza": "PokonalStraznikaLasu", "opis": "otwarta, gdy gracz pokonał Strażnika Gaju (ten sam stan co brama lasu-pasa: atrybut gracza ustawia SerwerPasa lasu)"},
       "przybycie": [
         {"gdy_jest": "BagnoPasGra", "uchwyt": "PrzeniesDoBagna", "punkt": "przybycie", "przelot_po_s": 2.4},
@@ -57,6 +59,7 @@
       "kolor_podloza": "5C3A22",
       "kolor_drogi": "B07A44",
       "obszary_xz": [[1940, 2360, -790, -610]],
+      "punkty": {"plan": "swiat/dzungla_pas/krotki/plan_dzungli.json", "potwory": "swiat/dzungla_pas_gra/zrodla/DanePotworowDzungli.luau", "start": "dzungla", "arena": "dzungla_arena"},
       "odblokowanie": {"atrybut_gracza": "PokonalStraznikaBagna", "opis": "otwarta, gdy gracz pokonał Strażnika Topieli (ten sam stan co brama Bagna: atrybut gracza ustawia SerwerPasa Bagna)"},
       "przybycie": [
         {"gdy_jest": "DzunglaPasGra", "uchwyt": "PrzeniesDoDzungli", "punkt": "przybycie", "przelot_po_s": 2.4},
@@ -178,6 +181,24 @@
     "kolumna_odleglosc": [9, 34],
     "kolumna_rozmiar": [10, 24],
     "kolumna_przezroczystosc": 0.15
+  },
+  "punkty": {
+    "opis": "Teleport do punktów w krainie (D-175, 30.11.2026; Karol 29.11: „konkretnie do muchomorków, konkretnie do bossa”, sesja 29.11: „trzeba dorobić — gracz za dużo chodzi”). Po wyborze krainy na jej płytce stają chorągiewki: Start, strefy potworów (nazwa potwora) i Strażnik. Punkty liczy zbuduj.py z planu krótkiej mapy (lądowanie za przejściem do strefy, na środku otwarcia; Strażnik — punkt przybycia <kraina>_arena z planu) i z danych potworów (nazwy). Odblokowanie „pieszo”: punkt otwiera się, gdy gracz pierwszy raz dojdzie do strefy (koło strefy albo zasieg_odwiedzin od punktu lądowania); zapis w profilu przez StanGracza/Sygnaly/DanePakietu (pakiet pakiet_zapisu). „od_razu”: wszystkie punkty otwartej krainy. Start jest zawsze.",
+    "odblokowanie": "pieszo",
+    "zasieg_odwiedzin": 14,
+    "pakiet_zapisu": "TeleportChmury",
+    "za_przejsciem": 3,
+    "patrz_dalej": 25,
+    "start_nazwa": "Start",
+    "rozstaw": 0.82,
+    "flaga_wysokosc": 7,
+    "kadr": 0.5,
+    "kamera_nachylenie_stopnie": 66,
+    "kamera_s": 0.45,
+    "podpowiedz": "Click a spot, or pick with the arrow keys and Enter · Backspace: realms",
+    "podpowiedz_dotyk": "Tap a spot to fly there · tap elsewhere for realms",
+    "podpowiedz_pad": "D-pad: pick a spot · A: fly · B: realms",
+    "napis_zamkniety": "walk here first"
   },
   "serwer": {
     "odstep_s": 3,

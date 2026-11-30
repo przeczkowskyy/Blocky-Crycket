@@ -9,6 +9,10 @@
 		                        strzałki / krzyżak / gałka przesuwają złotą strzałkę, Enter / A wybiera); zamknięta
 		                        kraina jest przyciemniona i z kłódką — dotknięcie nią potrząsa i nic więcej;
 		                        rezygnacja: dotknięcie z dala od pasa, Backspace / B na padzie, menu (Esc);
+		   punkt (D-175)      — 30.11.2026: gdy w wybranej krainie gracz ma otwarty choć jeden punkt poza Startem
+		                        (doszedł tam kiedyś pieszo), kamera zbliża się do płytki, a na niej stoją chorągiewki:
+		                        Start, strefy potworów i Strażnik (zamknięte — szare, z napisem); wybór jak przy
+		                        krainach, Backspace / B / dotknięcie obok wraca do krain;
 		C  zanurzenie         — kamera nurkuje ku wybranej krainie i znów wchodzi w chmury; w tym czasie serwer
 		                        (SerwerTeleportu) sprawdza wybór, wczytuje okolicę celu i przenosi postać;
 		D  opadanie           — z bieli kamera opada z góry na gracza w nowym miejscu i oddaje sterowanie.
@@ -52,6 +56,7 @@ local K = Dane.kamera
 local C = Dane.czasy
 local CH = Dane.chmury
 local M = Dane.makieta
+local PK = Dane.punkty
 local AKCJA = "TeleportChmuryWybor"
 
 local function kolor(hex: string): Color3
@@ -172,6 +177,12 @@ local wyborWynik: any = nil
 local kursor = 1
 local odmowy = 0
 local wPozaWyboru = false
+-- punkty w krainie (D-175): otwarte dla gracza wg serwera ({ [kraina] = { [punkt] = true } }) i stan wyboru punktu
+local punktyOtwarte: { [string]: { [string]: boolean } } = {}
+local wWyborzePunktu = false
+local punktWynik: any = nil
+local flagi: { any } = {}
+local kursorPunktu = 1
 
 local function poSobie(f: () -> ())
 	table.insert(sprzatanie, f)
@@ -630,7 +641,7 @@ end
 
 -- jedna linijka na dole ekranu w fazie wyboru: jak wybrać krainę i jak wrócić (przejście chowa inne ScreenGui
 -- na starcie, więc ten tworzymy dopiero teraz i usuwamy zaraz po wyborze — także przy rezygnacji, błędzie i śmierci)
-local function pokazPodpowiedzWyboru(): ScreenGui?
+local function pokazPodpowiedzWyboru(teksty: any?): ScreenGui?
 	local ekrany = gracz:FindFirstChildOfClass("PlayerGui")
 	if not ekrany then
 		return nil
@@ -643,6 +654,9 @@ local function pokazPodpowiedzWyboru(): ScreenGui?
 		tekst = "Tap a realm to fly there · tap elsewhere to go back"
 	elseif pad then
 		tekst = "D-pad: pick a realm · A: fly · B: back"
+	end
+	if teksty then
+		tekst = if dotyk then teksty.dotyk elseif pad then teksty.pad else teksty.mysz
 	end
 	local g = Instance.new("ScreenGui")
 	g.Name = "TeleportChmuryPodpowiedz"
@@ -766,10 +780,343 @@ local function wybierzKraine(): any
 	return wyborWynik
 end
 
+------------------------------------------------------------------ wybór punktu w krainie (D-175, 30.11.2026)
+local function daneKrainy(id: string): any
+	for _, dk in Dane.krainy do
+		if dk.id == id then
+			return dk
+		end
+	end
+	return nil
+end
+
+-- czy po wyborze krainy pokazać chorągiewki: kraina ma punkty, a gracz ma otwarty choć jeden poza Startem
+local function maPunkty(id: string): boolean
+	local dk = daneKrainy(id)
+	local o = punktyOtwarte[id]
+	if not dk or type(dk.punkty) ~= "table" or not o then
+		return false
+	end
+	for pid in o do
+		if pid ~= "start" then
+			return true
+		end
+	end
+	return false
+end
+
+local function xFlagi(k: Kraina, p: any): number
+	return k.x + (p.u - 0.5) * M.plytka[1] * PK.rozstaw
+end
+
+local function zbudujFlagi(k: Kraina)
+	table.clear(flagi)
+	local dk = daneKrainy(k.id)
+	local folder = Instance.new("Folder")
+	folder.Name = "TeleportChmuryFlagi"
+	-- lokalnie w makiecie (instancje tworzone przez klienta zostają tylko u tego gracza)
+	folder.Parent = makieta or lokalny()
+	-- nazwy punktów: etykiety 2D przesuwane co klatkę nad chorągiewki (BillboardGui i SurfaceGui przy makiecie, daleko
+	-- od postaci gracza, w Play się nie rysowały — próby 30.11.2026)
+	local napisy = Instance.new("ScreenGui")
+	napisy.Name = "TeleportChmuryNapisy"
+	napisy.ResetOnSpawn = false
+	napisy.IgnoreGuiInset = true
+	napisy.DisplayOrder = 4
+	napisy.Parent = gracz:FindFirstChildOfClass("PlayerGui")
+	poSobie(function()
+		folder:Destroy()
+		napisy:Destroy()
+		table.clear(flagi)
+	end)
+	for i, p in dk.punkty do
+		local otwarty = punktyOtwarte[k.id] ~= nil and punktyOtwarte[k.id][p.id] == true
+		local kolorFlagi = if not otwarty then kolor("8A857C")
+			elseif p.id == "start" then kolor("F2F2E6")
+			elseif p.id == "straznik" then kolor("E6392B")
+			else kolor("F2B030")
+		local model = Instance.new("Model")
+		model.Name = p.id
+		local function czesc(nazwa: string, rozmiar: Vector3, c: Color3, ksztalt: Enum.PartType?): BasePart
+			local b = Instance.new("Part")
+			b.Name = nazwa
+			b.Size = rozmiar
+			b.Color = c
+			b.Material = Enum.Material.SmoothPlastic
+			b.Anchored = true
+			b.CanCollide = false
+			b.CanQuery = true
+			b.CanTouch = false
+			b.CastShadow = false
+			if ksztalt then
+				b.Shape = ksztalt
+			end
+			b.Parent = model
+			return b
+		end
+		local H = PK.flaga_wysokosc
+		local drzewce = czesc("Drzewce", Vector3.new(H, 0.35, 0.35), kolor("3B2A20"), Enum.PartType.Cylinder)
+		local plat = czesc("Plat", Vector3.new(2.6, 1.7, 0.18), kolorFlagi)
+		local podstawa = czesc("Podstawa", Vector3.new(0.5, 1.6, 1.6), kolor("2E2022"), Enum.PartType.Cylinder)
+		local napis = Instance.new("TextLabel")
+		napis.Name = p.id
+		napis.AnchorPoint = Vector2.new(0.5, 1)
+		napis.Size = UDim2.fromOffset(0, 0)
+		napis.AutomaticSize = Enum.AutomaticSize.XY
+		napis.BackgroundColor3 = if otwarty then kolor("2E2022") else kolor("5E5A55")
+		napis.BackgroundTransparency = 0.08
+		napis.Font = Enum.Font.FredokaOne
+		napis.TextSize = 18
+		napis.TextColor3 = if otwarty then kolor("FFF6E0") else kolor("D9D3C8")
+		napis.Text = if otwarty then p.nazwa else (p.nazwa .. " · " .. PK.napis_zamkniety)
+		napis.Visible = false
+		local odstep = Instance.new("UIPadding")
+		odstep.PaddingLeft, odstep.PaddingRight = UDim.new(0, 9), UDim.new(0, 9)
+		odstep.PaddingTop, odstep.PaddingBottom = UDim.new(0, 3), UDim.new(0, 3)
+		odstep.Parent = napis
+		local rog = Instance.new("UICorner")
+		rog.CornerRadius = UDim.new(0, 8)
+		rog.Parent = napis
+		napis.Parent = napisy
+		model.Parent = folder
+		local f = { id = p.id, punkt = p, model = model, drzewce = drzewce, plat = plat, podstawa = podstawa,
+			napis = napis, wyzej = i % 2 == 0, otwarty = otwarty, x = xFlagi(k, p), podniesienie = 0, odmowaOd = nil }
+		table.insert(flagi, f)
+	end
+end
+
+local function ustawFlagi(k: Kraina, dt: number)
+	local t = os.clock()
+	for i, f in flagi do
+		local cel = if i == kursorPunktu then 1.2 else 0
+		f.podniesienie += (cel - f.podniesienie) * math.min(1, dt * 14)
+		local drganie = 0
+		if f.odmowaOd then
+			local u = (t - f.odmowaOd) / C.odmowa_s
+			if u >= 1 then
+				f.odmowaOd = nil
+			else
+				drganie = math.sin(u * 46) * 0.5 * (1 - u)
+			end
+		end
+		local baza = makietaPivot * CFrame.new(f.x + drganie, k.podniesienie + f.podniesienie, 0)
+		local H = PK.flaga_wysokosc
+		f.podstawa.CFrame = baza * CFrame.new(0, 0.25, 0) * CFrame.Angles(0, 0, math.rad(90))
+		f.drzewce.CFrame = baza * CFrame.new(0, H / 2, 0) * CFrame.Angles(0, 0, math.rad(90))
+		f.plat.CFrame = baza * CFrame.new(1.4, H - 1, 0)
+		local wybrana = i == kursorPunktu
+		-- etykieta nad chorągiewką; sąsiednie na przemian niżej i wyżej, żeby długie nazwy się nie zasłaniały
+		local kam = workspace.CurrentCamera
+		local rozmiar = math.clamp(math.floor(kam.ViewportSize.Y / 44), 13, 22)
+		local v, widac = kam:WorldToViewportPoint((baza * CFrame.new(0, H + 0.4, 0)).Position)
+		f.napis.Visible = widac
+		f.napis.TextSize = rozmiar
+		f.napis.Position = UDim2.fromOffset(v.X, v.Y - (if f.wyzej then rozmiar * 1.9 else 0))
+		f.napis.ZIndex = if wybrana then 3 else 1
+		f.napis.BackgroundColor3 = if not f.otwarty then kolor("5E5A55") elseif wybrana then kolor("F2B030") else kolor("2E2022")
+		f.napis.TextColor3 = if not f.otwarty then kolor("D9D3C8") elseif wybrana then kolor("2E2022") else kolor("FFF6E0")
+	end
+end
+
+local function flagaPodPunktem(punkt: Vector2): number?
+	local kam = workspace.CurrentCamera
+	local naj, odl = nil, math.huge
+	for i, f in flagi do
+		local s, widac = kam:WorldToScreenPoint(f.drzewce.Position)
+		if widac then
+			local d = (Vector2.new(s.X, s.Y) - punkt).Magnitude
+			if d < odl then
+				naj, odl = i, d
+			end
+		end
+	end
+	local prog = math.max(70, kam.ViewportSize.X / math.max(#flagi, 1) * 0.45)
+	if naj and odl <= prog then
+		return naj
+	end
+	return nil
+end
+
+local function potwierdzPunkt(i: number)
+	if not wWyborzePunktu or punktWynik then
+		return
+	end
+	kursorPunktu = math.clamp(i, 1, #flagi)
+	local f = flagi[kursorPunktu]
+	if not f.otwarty then
+		odmowy += 1
+		stan.odmowy = odmowy
+		f.odmowaOd = os.clock()
+		return
+	end
+	punktWynik = { punkt = f.id }
+end
+
+local function akcjaPunktu(_: string, st: Enum.UserInputState, wej: InputObject): Enum.ContextActionResult
+	local kc = wej.KeyCode
+	if kc == Enum.KeyCode.Thumbstick1 then
+		if st == Enum.UserInputState.Change and math.abs(wej.Position.X) > 0.6 and os.clock() - ostatniaGalka > C.gamepad_powtorka_s then
+			ostatniaGalka = os.clock()
+			kursorPunktu = math.clamp(kursorPunktu + (if wej.Position.X > 0 then 1 else -1), 1, #flagi)
+		end
+		return Enum.ContextActionResult.Sink
+	end
+	if st ~= Enum.UserInputState.Begin then
+		return Enum.ContextActionResult.Sink
+	end
+	if kc == Enum.KeyCode.Left or kc == Enum.KeyCode.A or kc == Enum.KeyCode.DPadLeft then
+		kursorPunktu = math.clamp(kursorPunktu - 1, 1, #flagi)
+	elseif kc == Enum.KeyCode.Right or kc == Enum.KeyCode.D or kc == Enum.KeyCode.DPadRight then
+		kursorPunktu = math.clamp(kursorPunktu + 1, 1, #flagi)
+	elseif kc == Enum.KeyCode.Return or kc == Enum.KeyCode.KeypadEnter or kc == Enum.KeyCode.ButtonA or kc == Enum.KeyCode.Space then
+		potwierdzPunkt(kursorPunktu)
+	elseif kc == Enum.KeyCode.ButtonB or kc == Enum.KeyCode.Backspace then
+		punktWynik = punktWynik or { wroc = true }
+	elseif kc == Enum.KeyCode.Escape then
+		punktWynik = punktWynik or { rezygnacja = "klawisz" }
+	end
+	return Enum.ContextActionResult.Sink
+end
+
+local function pozaPunktu(k: Kraina): CFrame
+	local kam = workspace.CurrentCamera
+	local vp = kam.ViewportSize
+	local aspekt = math.max(vp.X, 1) / math.max(vp.Y, 1)
+	local szer = M.plytka[1] * PK.rozstaw / PK.kadr
+	local d = math.max(szer / (2 * math.tan(math.rad(K.fov_makiety / 2)) * aspekt), 12)
+	local nach = math.rad(PK.kamera_nachylenie_stopnie)
+	local cel = Vector3.new(k.x, k.podniesienie + PK.flaga_wysokosc * 0.45, 0)
+	local poz = cel + Vector3.new(0, math.sin(nach), math.cos(nach)) * d
+	return lokalnaPoza(poz, cel)
+end
+
+-- → { punkt = id } | { wroc = true } | { rezygnacja = powód }
+local function wybierzPunkt(k: Kraina): any
+	punktWynik = nil
+	wWyborzePunktu = true
+	stan.faza = "wybor_punktu"
+	stan.krainaPunktu = k.id
+	zbudujFlagi(k)
+	kursorPunktu = 1
+	stan.flagi = #flagi
+	local wlasne: { () -> () } = {}
+	ContextActionService:BindActionAtPriority(AKCJA, akcjaPunktu, false, Enum.ContextActionPriority.High.Value + 50,
+		Enum.KeyCode.Left, Enum.KeyCode.Right, Enum.KeyCode.A, Enum.KeyCode.D, Enum.KeyCode.W, Enum.KeyCode.S,
+		Enum.KeyCode.Up, Enum.KeyCode.Down, Enum.KeyCode.DPadLeft, Enum.KeyCode.DPadRight, Enum.KeyCode.Thumbstick1,
+		Enum.KeyCode.Return, Enum.KeyCode.KeypadEnter, Enum.KeyCode.Space, Enum.KeyCode.ButtonA, Enum.KeyCode.ButtonB,
+		Enum.KeyCode.Backspace, Enum.KeyCode.Escape)
+	table.insert(wlasne, function()
+		ContextActionService:UnbindAction(AKCJA)
+	end)
+	local dotyk: { [InputObject]: { t: number, p: Vector2 } } = {}
+	local polaczenia = {
+		UserInputService.InputBegan:Connect(function(wej: InputObject, przetworzone: boolean)
+			if przetworzone then
+				return
+			end
+			local typ = wej.UserInputType
+			if typ == Enum.UserInputType.Touch or typ == Enum.UserInputType.MouseButton1 then
+				dotyk[wej] = { t = os.clock(), p = Vector2.new(wej.Position.X, wej.Position.Y) }
+			end
+		end),
+		UserInputService.InputEnded:Connect(function(wej: InputObject)
+			local d = dotyk[wej]
+			if not d then
+				return
+			end
+			dotyk[wej] = nil
+			local p = Vector2.new(wej.Position.X, wej.Position.Y)
+			if os.clock() - d.t <= C.dotyk_max_s and (p - d.p).Magnitude <= C.dotyk_max_px then
+				local i = flagaPodPunktem(p)
+				if i then
+					potwierdzPunkt(i)
+				else
+					punktWynik = punktWynik or { wroc = true }
+				end
+			end
+		end),
+		UserInputService.InputChanged:Connect(function(wej: InputObject)
+			if wej.UserInputType == Enum.UserInputType.MouseMovement then
+				local i = flagaPodPunktem(Vector2.new(wej.Position.X, wej.Position.Y))
+				if i then
+					kursorPunktu = i
+				end
+			end
+		end),
+		GuiService.MenuOpened:Connect(function()
+			punktWynik = punktWynik or { rezygnacja = "menu" }
+		end),
+	}
+	table.insert(wlasne, function()
+		for _, c in polaczenia do
+			c:Disconnect()
+		end
+	end)
+	local podpowiedz = pokazPodpowiedzWyboru({ mysz = PK.podpowiedz, dotyk = PK.podpowiedz_dotyk, pad = PK.podpowiedz_pad })
+	table.insert(wlasne, function()
+		if podpowiedz then
+			podpowiedz:Destroy()
+		end
+	end)
+	local function porzadek()
+		for _, f in wlasne do
+			f()
+		end
+		table.clear(wlasne)
+		wWyborzePunktu = false
+	end
+	poSobie(porzadek)
+	-- kamera zbliża się do płytki
+	local kam = workspace.CurrentCamera
+	local Cz = kam.CFrame
+	animuj("P", PK.kamera_s, function(a)
+		ustaw(Cz:Lerp(pozaPunktu(k), wygladz(a)), makietaPivot.Position)
+		aktualizujMakiete(0)
+		ustawFlagi(k, 1 / 60)
+	end)
+	stan.faza = "wybor_punktu"
+	local t0 = os.clock()
+	while not punktWynik do
+		local dt = krok()
+		ustaw(pozaPunktu(k), makietaPivot.Position)
+		aktualizujMakiete(dt)
+		ustawFlagi(k, dt)
+		stan.kursorPunktu = flagi[kursorPunktu] and flagi[kursorPunktu].id or nil
+		if os.clock() - t0 > C.limit_wyboru_s then
+			punktWynik = { rezygnacja = "czas" }
+		end
+	end
+	porzadek()
+	local wynik = punktWynik
+	stan.czasy.wyborPunktu = os.clock() - t0
+	if wynik.wroc then
+		-- kamera wraca nad pas krain; flagi znikają
+		for _, f in flagi do
+			f.model:Destroy()
+			f.napis:Destroy()
+		end
+		table.clear(flagi)
+		local Cw = kam.CFrame
+		animuj("P", PK.kamera_s, function(a)
+			ustaw(Cw:Lerp(pozaWidoku(), wygladz(a)), makietaPivot.Position)
+			aktualizujMakiete(0)
+		end)
+	elseif wynik.punkt then
+		local tp = os.clock()
+		while os.clock() - tp < C.pokaz_wyboru_s do
+			local dt = krok()
+			ustaw(pozaPunktu(k), makietaPivot.Position)
+			aktualizujMakiete(dt)
+			ustawFlagi(k, dt)
+		end
+	end
+	return wynik
+end
+
 ------------------------------------------------------------------ jedno przejście
-local function wyslij(polecenie: string, id: string?): any
+local function wyslij(polecenie: string, id: string?, punkt: string?): any
 	local ok, w = pcall(function()
-		return zdalna:InvokeServer(polecenie, id)
+		return zdalna:InvokeServer(polecenie, id, punkt)
 	end)
 	if ok and type(w) == "table" then
 		return w
@@ -959,6 +1306,20 @@ local function przebieg(zrodlo: string)
 	for _, k in krainy do
 		ustawZamkniecie(k, not otwarte[k.id])
 	end
+	table.clear(punktyOtwarte)
+	if stanSerwera and stanSerwera.ok and type(stanSerwera.punkty) == "table" then
+		for kid, lista in stanSerwera.punkty do
+			if type(kid) == "string" and type(lista) == "table" then
+				local t = {}
+				for _, pid in lista do
+					if type(pid) == "string" then
+						t[pid] = true
+					end
+				end
+				punktyOtwarte[kid] = t
+			end
+		end
+	end
 	local tu = obecnaKraina(start)
 	stan.obecna = tu and tu.id or nil
 	if pinezka then
@@ -988,8 +1349,22 @@ local function przebieg(zrodlo: string)
 	end)
 	stan.czasy.doMakiety = os.clock() - t0
 
-	-- wybór
-	local wybor = wybierzKraine()
+	-- wybór (krainy, a w krainie z otwartymi punktami — chorągiewki; „wróć” z chorągiewek wraca do krain)
+	local wybor
+	while true do
+		wybor = wybierzKraine()
+		if wybor.id and maPunkty(wybor.id) then
+			local wp = wybierzPunkt(krainaPoId[wybor.id])
+			if wp.wroc then
+				continue
+			elseif wp.rezygnacja then
+				wybor = { rezygnacja = wp.rezygnacja }
+			else
+				wybor.punkt = wp.punkt
+			end
+		end
+		break
+	end
 	local tw = os.clock()
 	stan.wybor = wybor
 
@@ -997,14 +1372,22 @@ local function przebieg(zrodlo: string)
 	local odpowiedz: any = nil
 	if wybor.id then
 		task.spawn(function()
-			odpowiedz = wyslij("przenies", wybor.id)
+			odpowiedz = wyslij("przenies", wybor.id, wybor.punkt)
 		end)
 	end
 	local CC0 = kam.CFrame
 	local CC1
 	if wybor.id then
 		local k = krainaPoId[wybor.id]
-		CC1 = lokalnaPoza(Vector3.new(k.x + K.nurkowanie[1], K.nurkowanie[2], K.nurkowanie[3]), Vector3.new(k.x, 0, 0))
+		local x = k.x
+		if wybor.punkt then
+			for _, f in flagi do
+				if f.id == wybor.punkt then
+					x = f.x
+				end
+			end
+		end
+		CC1 = lokalnaPoza(Vector3.new(x + K.nurkowanie[1], K.nurkowanie[2], K.nurkowanie[3]), Vector3.new(x, 0, 0))
 	else
 		local _, dd = pozaWidoku()
 		local p = cel + Vector3.new(0, math.sin(nach), math.cos(nach)) * dd + Vector3.new(0, K.odlot[1] * dd, K.odlot[2] * dd)
@@ -1034,7 +1417,7 @@ local function przebieg(zrodlo: string)
 			end
 			odpowiedz = nil
 			task.spawn(function()
-				odpowiedz = wyslij("przenies", wybor.id)
+				odpowiedz = wyslij("przenies", wybor.id, wybor.punkt)
 			end)
 			local tr = os.clock()
 			while odpowiedz == nil and os.clock() - tr < C.limit_serwera_s do
@@ -1141,7 +1524,9 @@ local function otworz(zrodlo: string): (boolean, string?)
 		posprzataj()
 		stan.faza = "spoczynek"
 		stan.klatki = statystykaKlatek()
-		stan.wynik = if udane then (if stan.wybor and stan.wybor.id then "wybrano " .. stan.wybor.id else "rezygnacja") else "błąd"
+		stan.wynik = if udane then (if stan.wybor and stan.wybor.id
+			then "wybrano " .. stan.wybor.id .. (if stan.wybor.punkt then "/" .. stan.wybor.punkt else "") else "rezygnacja")
+			else "błąd"
 		if not udane then
 			stan.blad = string.sub(tostring(blad), 1, 600)
 			if string.sub(tostring(blad), 1, 11) == "PRZERWANE: " then
@@ -1296,8 +1681,38 @@ sygnalTestowy.OnInvoke = function(polecenie: any, a: any, b: any): any
 		end
 		return { ok = false }
 	elseif polecenie == "rezygnuj" then
+		if wWyborzePunktu then
+			punktWynik = punktWynik or { rezygnacja = "test" }
+			return { ok = true }
+		end
 		rezygnuj("test")
 		return { ok = wPozaWyboru }
+	elseif polecenie == "punkt" then
+		-- w wyborze punktu: a = id punktu (wybór jak Enter na tej chorągiewce)
+		if not wWyborzePunktu then
+			return { ok = false, powod = "nie_w_wyborze_punktu" }
+		end
+		for i, f in flagi do
+			if f.id == a then
+				potwierdzPunkt(i)
+				return { ok = true, otwarty = f.otwarty }
+			end
+		end
+		return { ok = false, powod = "nieznany_punkt" }
+	elseif polecenie == "wroc" then
+		if not wWyborzePunktu then
+			return { ok = false }
+		end
+		punktWynik = punktWynik or { wroc = true }
+		return { ok = true }
+	elseif polecenie == "flaga_ekran" then
+		for _, f in flagi do
+			if f.id == a then
+				local sp, widac = kam:WorldToScreenPoint(f.drzewce.Position)
+				return { ok = true, x = sp.X, y = sp.Y, widac = widac }
+			end
+		end
+		return { ok = false }
 	elseif polecenie == "blad" then
 		bladTestowy = a
 		return { ok = true }

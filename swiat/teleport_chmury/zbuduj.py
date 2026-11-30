@@ -394,11 +394,76 @@ def sprawdz_dane(dane):
     return bledy, uwagi, jedna
 
 
+# ------------------------------------------------------------------ punkty w krainie (D-175, 30.11.2026)
+def _r2(x):
+    return round(float(x), 2)
+
+
+def punkty_krainy(k, P):
+    """Punkty teleportu w krainie k (wpis z krainy.json z polem „punkty”) → (lista, błędy).
+    Start = punkt przybycia z planu; strefa = lądowanie za przejściem do niej (u_do + za_przejsciem, środek otwarcia),
+    obszar odwiedzin = koło strefy z planu; Strażnik = punkt przybycia <kraina>_arena z planu, obszar = arena.
+    Nazwy stref i Strażnika = nazwy potworów (gatunek strefy) z wygenerowanych danych potworów krainy."""
+    cfg = k["punkty"]
+    bledy = []
+    with open(os.path.join(REPO, cfg["plan"]), encoding="utf-8") as f:
+        plan = json.load(f)
+    tekst = wczytaj(os.path.join(REPO, cfg["potwory"]))
+    nazwy = dict(re.findall(r'\n\t\t(\w+) = \{ nazwa = "([^"]+)"', tekst))
+    gatunki = dict(re.findall(r'\n\t\t\tid = "(\w+)",\n\t\t\tpodbiom = "\w+",\n\t\t\tgatunek = "(\w+)"', tekst))
+    X0, Z0 = plan["swiat"]["X0"], plan["swiat"]["Z0"]
+    pp = {p["id"]: p for p in plan["punkty_przybycia"]}
+    st, ar = pp.get(cfg["start"]), pp.get(cfg["arena"])
+    if not st or not ar:
+        return [], ["%s: w planie brak punktu przybycia %s albo %s" % (k["id"], cfg["start"], cfg["arena"])]
+    u0, u1 = st["u"], ar["u"]
+
+    def punkt(pid, nazwa, u, v, patrz_u, srodek, r):
+        return {"id": pid, "nazwa": nazwa, "u": _r2((u - u0) / (u1 - u0)), "poz": [_r2(X0 + u), _r2(Z0 + v)],
+                "patrz": [_r2(X0 + patrz_u), _r2(Z0 + v)], "srodek": [_r2(X0 + srodek[0]), _r2(Z0 + srodek[1])], "r": r}
+
+    lista = [punkt("start", P["start_nazwa"], st["u"], st["v"], st["patrz"][0], [st["u"], st["v"]], 0)]
+    for s in plan["strefy"]:
+        prz = next((x for x in plan["przejscia"] if x["miedzy"][1] == s["podbiom"]), None)
+        gat = gatunki.get(s["id"])
+        if not prz or not gat or gat not in nazwy:
+            bledy.append("%s/%s: brak przejścia do strefy albo nazwy potwora" % (k["id"], s["id"]))
+            continue
+        u = prz["u_do"] + P["za_przejsciem"]
+        v = (prz["otwarcie"][0] + prz["otwarcie"][1]) / 2.0
+        lista.append(punkt(s["id"], nazwy[gat], u, v, u + P["patrz_dalej"], s["srodek"], s["r"]))
+    gat = gatunki.get("straznik")
+    arena = (plan.get("straznik") or {}).get("arena") or {}
+    if not gat or gat not in nazwy:
+        bledy.append("%s: brak nazwy Strażnika w danych potworów" % k["id"])
+    else:
+        lista.append(punkt("straznik", nazwy[gat], ar["u"], ar.get("v", 0.0), ar["patrz"][0],
+                           arena.get("srodek", [ar["u"], 0.0]), arena.get("r", 0)))
+    us = [p["u"] for p in lista]
+    if us != sorted(us) or us[0] != 0 or us[-1] != 1:
+        bledy.append("%s: punkty nie idą po kolei wzdłuż pasa: %r" % (k["id"], us))
+    return lista, bledy
+
+
+def punkty_krain(dane):
+    wynik, bledy = {}, []
+    for k in dane["krainy"]:
+        if k.get("punkty"):
+            lista, b = punkty_krainy(k, dane["punkty"])
+            wynik[k["id"]] = lista
+            bledy += b
+    return wynik, bledy
+
+
 def generuj_dane_luau(dane, info):
     d = json.loads(json.dumps(dane))
+    punkty, _ = punkty_krain(dane)
+    for k in d["krainy"]:
+        if k.get("punkty"):
+            k["punkty"] = punkty[k["id"]]
     d["makieta"]["srodki_x"] = info["srodki_x"]
     d["makieta"]["polowa_dlugosci"] = info["polowa_dlugosci"]
-    d["skrot"] = skrot_danych(dane)
+    d["skrot"] = skrot_danych([dane, punkty])
     tekst = ("-- Dane — WYGENEROWANE przez swiat/teleport_chmury/zbuduj.py z krainy.json. Nie edytuj ręcznie: zmień\n"
              "-- krainy.json i uruchom zbuduj.py (--sucho też odświeża ten plik).\n"
              + STRAZNIK + "\n\treturn {}\nend\n\nreturn " + luau_wartosc(d) + "\n")
@@ -469,6 +534,8 @@ def main():
     kontener = dane["kontener"]
     if not a.usun:
         bledy, uwagi, jedna = sprawdz_dane(dane)
+        punkty, bl_pkt = punkty_krain(dane)
+        bledy += bl_pkt
         czesci, info = makieta.zbuduj_czesci(dane)
         zmienione, skrot = generuj_dane_luau(dane, info)
         pliki, bl_luau = kontrola_luau()
@@ -482,6 +549,8 @@ def main():
         print("makieta: %d części (%s); tekstur: %d kodów, %d nałożeń" % (
             info["razem"], ", ".join("%s %d" % kv for kv in info["liczba"].items()), len(tekstury),
             sum(len(c.get("tex", [])) for c in czesci)))
+        print("punkty w krainach (D-175): %s" % "; ".join("%s %s" % (kid, ", ".join(p["nazwa"] for p in lst))
+                                                        for kid, lst in punkty.items()))
         print("kontrola Luau (reguły 1–4 swiat/las_potwory/sprawdz_luau.py): %d plików, %s" % (
             len(pliki), "OK" if not bl_luau else "BŁĘDY %d" % len(bl_luau)))
         for u in uwagi:
