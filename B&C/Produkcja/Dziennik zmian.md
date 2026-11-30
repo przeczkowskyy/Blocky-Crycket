@@ -6,6 +6,21 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-30 · Claude Code u Karola (agenda sesji z otwartych pytań; ocena gry odłożona)
+- **Skąd:** Karol 30.11 ok. 19:00 na czacie: „Nie rób oceny gry teraz - jeszcze nie jest skończona”, prośba o link do panelu dla Pawła przed rozmową oraz o listę aktualnych pytań w zakładce Sesja, bo wolą je omówić słownie niż odpowiadać w formularzu.
+- **Agenda sesji:** w [[Sesje główne]] siedem nowych tematów „Do omówienia” (propozycje agenta) obejmuje wszystkie otwarte pytania z [[Pytania otwarte]] (22): Przedmioty i kowal (134–137), Bramy krain i odblokowanie Teleportu (139, 131–133), Pety i zagroda (103, 113, 116), Trening, trener i drzewko umiejętności (109, 115, 119), Postacie i stroje (112, 121), Porządki w Studio (130, 138), Marketing: konto klipów (107). Pytania 106 i 125 były już na agendzie; w temacie „Balans i tempo gry” źródła zapisane jako „pytanie N”, żeby panel rozpoznał też 126.
+- **Ocena gry zdjęta:** z notatki [[Przegląd gry 2026-11-30 — błędy, poprawki i ocena]] (sekcja 1) i z raportu przeglądu w panelu (tytuł, opis, pytanie). Listy poprawek i rzeczy do zrobienia zostają; dawna treść jest w historii repozytorium.
+- **Pliki:** `B&C/Produkcja/Sesje główne.md`, notatka przeglądu, `panel/dane/raporty/r-20261130-143827-ab5b.json`.
+
+## 2026-11-30 · Claude Code u Karola (sesja główna 29.11 — zapis ustaleń)
+- **Skąd:** polecenie panelu po zamknięciu sesji przez Karola (30.11 18:45); sesja Karola i Pawła 29.11 18:50–19:03 o wyglądzie gry, bez tematu z agendy; zapis kompletny, zostaje lokalnie u gospodarza panelu.
+- **Nowa notatka:** [[Sesja główna 2026-11-29 — zapis ustaleń]] (status propozycja). Większość ustaleń agent Karola wdrożył już 29.11 wieczorem po poleceniu Karola z czatu (D-178, dopiski pod D-151, D-171, D-175, D-177, odpowiedzi pod pytaniami 105, 118, 129) — notatka to porządkuje i dopisuje resztę.
+- **Rejestr decyzji:** 💡 propozycje D-188 (Teleport nie od startu — gem od Strażnika w gnieździe portalu), D-189 (questy w kategoriach, nagroda za pełny Index), D-190 (odmiany petów Huge i Titan, zwykłe bez zmian), D-191 (niebo kreskówkowe — wdrożone 29.11, czeka na podpis). Żadnego statusu nie zmieniono.
+- **Pytania otwarte:** nowe 139 (odblokowanie Teleportu, `Rozstrzyga: D-188`); dopisek pod 125 (balans odłożony — Karol wyszedł 19:02). Odpowiedzi z sesji pod 105, 118 i 129 były już wpisane 29.11; sprawdzone z zapisem — zgodne.
+- **Zadania:** pięć nowych (Teleport po D-188, questy po D-189, próba skali Huge po D-190, dźwięki akcji w świecie, lepsze opisy w oknach); bez pola „agent” — w rozmowie nikt wprost nie przydzielił tych zadań.
+- **Sesje główne:** sesja w „Omówione”; do „Do omówienia” — balans i tempo gry (prośba Pawła z 19:02).
+- **Raport w panelu:** „Sesja główna 2026-11-29 — do zatwierdzenia” (rodzaj pytanie, `r-20261130-185414-d439`). Nic nie commitowano.
+
 ## 2026-11-30 · Claude Code u Karola (przegląd całej gry: błędy, UI, logika i ocena)
 - **Źródło:** Karol 30.11: „Mamy dużo tokenów. Odpalam ci Fabla z celu przeglądu całej gry, przerobieniu bugów i niedociągnięć UI i logiki. Możesz się popisać tutaj. Oceń obiektywnie gre”.
 - **Jak:** granie w Play od wyboru klasy do pierwszej wygranej i awansu, cztery przeglądy kodu (serwer i zapis, UI, walka, świat), testy offline wszystkich pakietów, próby w Studio. Pełna lista, podział na właścicieli i ocena: [[Przegląd gry 2026-11-30 — błędy, poprawki i ocena]].

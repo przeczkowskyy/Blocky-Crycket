@@ -1,51 +1,16 @@
 ---
 status: propozycja
-tags: [produkcja, przegląd, raport, ocena]
+tags: [produkcja, przegląd, raport]
 źródło: "Karol 2026-11-30: „Mamy dużo tokenów. Odpalam ci Fabla z celu przeglądu całej gry, przerobieniu bugów i niedociągnięć UI i logiki. Możesz się popisać tutaj. Oceń obiektywnie gre”; przegląd agenta Karola: granie w Play, cztery przeglądy kodu (serwer, UI, walka, świat), testy offline i próby w Studio"
 ---
 # Przegląd gry 2026-11-30 — błędy, poprawki i ocena
 
 > [!info] Dla kogo i jak czytać
-> Dla Karola i Pawła oraz ich Claude Code. Na górze ocena i to, co dalej. Niżej: co naprawione i co zostało, z podziałem na właściciela pliku. **Plików Pawła nie zmieniałem** — jego punkty są tylko opisane. Ocena to opinia agenta (karta z [[Karta oceny pomysłu]]), nie decyzja.
+> Dla Karola i Pawła oraz ich Claude Code. Co naprawione i co zostało, z podziałem na właściciela pliku. **Plików Pawła nie zmieniałem** — jego punkty są tylko opisane. Oceny gry tu nie ma: Karol ją odłożył do czasu, aż gra będzie skończona.
 
-## 1. Ocena gry (agent, 30.11)
-| # | Kryterium | Ocena 0–3 | Dlaczego |
-|---|---|---|---|
-| 1 | Jedno zdanie | 1 | Świat kotów, ale w walce rycerz-człowiek; „Shield & Sword” z młotem w ręku. Trudno powiedzieć w sekundę, o czym jest gra. |
-| 2 | Pierwsze 10 sekund | 1 | Ekran wczytywania, wybór klasy, wybór rasy, scenka z królem. Pierwsza walka po ok. minucie. |
-| 3 | Hak ciekawości | 2 | Jajka z losowym petem, łup z potworów, zamknięte krainy z kłódką. |
-| 4 | Głębia | 2 | Klasy, statystyki, trening, zestawy, kowal, drzewko. Drzewko nie działa jeszcze w walce (pytanie 119). |
-| 5 | Inni gracze | 0 | Brak handlu, drużyn, wspólnej walki i rankingów. Gracze grają obok siebie. |
-| 6 | Pokazanie się | 1 | Pet chodzi za graczem, stroje są. Poziomu ani rzadkich zdobyczy nie widać z daleka. |
-| 7 | Moment do nagrania | 2 | Rzut klucza przez króla, przelot w chmurach z najazdem na krainę, konfetti awansu. |
-| 8 | Powód powrotu | 2 | Questy dzienne (od 30.11 zapisane w profilu), trening AFK, jajka. Brak wydarzeń czasowych. |
-| 9 | Trend | 1 | Auto-walka RPG z petami — popularne, ale bez własnego wyróżnika widocznego na miniaturze. |
-| 10 | Koszt dla nas | 2 | Większość systemów już stoi; brakuje spięcia i porządków. |
-| | **Suma** | **14 / 30** | Według karty: „popraw pomysł”, zanim dokładamy systemy. |
-
-**Mocne strony:** porządna inżynieria (testy offline, silnik walki zgodny z kalkulatorem 592/592, próby w Studio), dopracowane chwile pokazowe (Teleport w chmurach, brama z kłódką, płaski styl z kreską), dużo treści (3 krainy, 15 potworów, 119 ikon przedmiotów).
-
-**Słabe strony:**
-- **Gra nie zarabia.** W kodzie nie ma ani jednego zakupu za Robuxy (rasy premium i wzmacniacze treningu czekają na osobną decyzję).
-- **Nie ma gry z innymi.** To największa luka względem celu „viral”.
-- **Niespójność:** resztki po polsku, człowiek w walce i koty w świecie, statystyki w ekwipunku inne niż w walce, martwy przycisk SHOP.
-- **Za dużo systemów naraz** (kowal, trening, Mistrz Gier, pety, jajka, zabawki, stroje, questy, drzewko). Żaden nie jest jeszcze domknięty od wejścia do nagrody.
-
-**Co bym zrobił najpierw (propozycja agenta, kolejność):**
-1. **Porządki widoczne dla gracza** (1–2 dni):
-   - przycisk SHOP;
-   - jedne statystyki w ekwipunku i w walce;
-   - stare polskie napisy;
-   - panel „ANIMACJE (podgląd)” schowany przed graczami;
-   - kontenery podglądów usunięte z `Workspace`.
-2. **Krótszy start:** pierwsza walka w 10–20 s (np. potwór pod bramą), wybór rasy później.
-3. **Pierwszy zakup za Robuxy:**
-   - najtańszy test to wzmacniacz treningu albo slot peta;
-   - dopisek pod pytaniem 12 w [[Pytania otwarte]].
-4. **Jedna rzecz z innymi graczami**, np. wspólna walka ze Strażnikiem albo ranking poziomów na placu.
-5. **Rozstrzygnąć koty czy ludzie** (pytanie 111, D-145) — od tego zależy miniatura i „jedno zdanie”.
-
-**Zmienię zdanie, jeśli:** 5–10 dzieci zagra 10 minut na telefonie i bez podpowiedzi wróci następnego dnia — wtedy porządki ważniejsze niż społeczność.
+## 1. Ocena gry — odłożona
+> [!note] Karol 30.11.2026
+> „Nie rób oceny gry teraz - jeszcze nie jest skończona”. Ocenę agenta (karta 0–3, mocne i słabe strony, proponowana kolejność prac) zdjąłem z tej notatki i z raportu w panelu. Wrócimy do niej przy gotowej wersji gry; dawna treść jest w historii repozytorium.
 
 ## 2. Naprawione 30.11 (pliki Karola i `src` bez właściciela Pawła; wgrane do Studio, sprawdzone)
 **Questy** (`src/server/Questy.server.luau`, `src/client/OknoQuestowClient.client.luau`):
