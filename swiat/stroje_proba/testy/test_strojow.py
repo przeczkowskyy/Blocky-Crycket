@@ -753,7 +753,10 @@ class TestKod(unittest.TestCase):
         with open(ZB.AKTORZY_WALKI, encoding="utf-8") as f:
             t = f.read()
         self.assertIn("local model = zeStrojem(klucz, wzor, opcje.stroj) or wzor:Clone()", t)
-        cialo = t[t.index("local function zeStrojem"):t.index("function Aktorzy.obrys")]
+        # sama funkcja zeStrojem (do pierwszego „end” na początku wiersza); od 29.11 między nią a Aktorzy.obrys stoi kod
+        # rasy gracza z własnym ostrzeżeniem [TestWalki2] w Aktorzy.model — szerszy wycinek łapał je przez pomyłkę
+        poczatek = t.index("local function zeStrojem")
+        cialo = t[poczatek:t.index("\nend\n", poczatek) + 5]
         self.assertIn('workspace:FindFirstChild("StrojeProba")', cialo)
         self.assertIn('GetAttribute("Wygenerowane") == true', cialo)
         self.assertIn("pcall(", cialo)
