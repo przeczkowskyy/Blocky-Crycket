@@ -1,6 +1,8 @@
 {
  "_opis": "Reguły stylu „kreskówka low poly” krain Las, Bagno i Dżungla (D-171, Karol 28.11.2026). Czyta je swiat/biomy/styl_lowpoly.py; przycinarka woła go tuż przed zapisem krótkich map. Format reguł tekstur jak w swiat/miasteczko_bazar/tekstury.json (pierwsza pasująca reguła wygrywa; nazwa: dokładnie, 'X*' = początek, '*X' = koniec, '*X*' = zawiera; kolor: lista RRGGBB; grupa: człon ścieżki grupy). Część bez reguły dostaje wariant wg materiału (sekcja materialy) albo zostaje gładka. Zmiana wyglądu = edycja tego pliku + python -B swiat/biomy/przycinarka.py + python -B tools/studio_buduj.py swiat/<kraina>_pas/krotki/czesci.json --paczka 300 --czekaj 20 + atrybuty streamingu (swiat/biom_las/studio_atrybuty.py).",
  "tusz": "2E2022",
+ "tryb": "plaski",
+ "_opis_tryb": "30.11.2026: „plaski” = sam kolor na każdej bryle (SmoothPlastic, kolory bez rozjaśnienia), bez tekstur Lp i bez listew Kontur; obrys rysuje cienka ramka w ścianach klocków (src/client/ObrysKlockowClient.client.luau). Paweł 30.11 (Telegram) wybrał styl drugi z podglądu Las płaski: „styl drugi moim zdaniem lepszy ale znacznie cieńsze obrysy takie jak np na modelu gracza”; Karol 30.11: „Leć po kolei”. „tekstury” = poprzedni styl z teksturami Lp bez szwu i listwami konturu (reguły niżej zostają, powrót = zmiana tego pola + przycinarka + budowa).",
  "min_wym": 1.5,
  "_opis_min_wym": "Część, której największy wymiar jest mniejszy (stud), zostaje gładka: tekstura i tak by jej nie pokazała, a kolor zostaje czysty.",
  "pomin": {

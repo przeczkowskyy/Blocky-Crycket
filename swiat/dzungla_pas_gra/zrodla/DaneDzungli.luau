@@ -11,7 +11,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "5f4865882c02",
+	skrot = "ca858d473e3e",
 	mapa = {
 		nazwa = "DzunglaPas",
 		zrodlo = "znaczniki",

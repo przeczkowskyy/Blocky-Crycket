@@ -17,7 +17,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "670e2c5473a0",
+	skrot = "5f17df5eda42",
 	biom = {
 		nazwa = "LasPas",
 		srodek = { 1100, 0, -700 },
