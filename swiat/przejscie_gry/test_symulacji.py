@@ -226,16 +226,16 @@ class PrzypadkiBrzegowe(unittest.TestCase):
         with self.assertRaises(ValueError):
             SP.gra({"punkty": "x"})
 
-    def test_trening_afk_wzmacnia(self):
+    def test_bez_treningu(self):
+        """30.11.2026: trening wypadł z gry — żaden sposób gry nie trenuje ani nie kupuje u trenera."""
+        self.assertFalse(SP.TRENING_W_GRZE)
+        for tid, T in SP.TRYBY.items():
+            self.assertEqual(T["trening_min_na_h"], 0, tid)
+            self.assertFalse(T["sklep_trenera"], tid)
         G = SP.gra()
-        w = SP.przejscie(G, "wojownik", "walki_afk", WARIANT, 2)
-        self.assertGreater(w["wytrenowane"], 0)
-        self.assertGreater(w["min_trening"], 0)
-        self.assertAlmostEqual(w["min_aktywne"] + w["min_trening"], w["czas_min"], places=6)
-        self.assertEqual(SP.przejscie(G, "wojownik", "walki", WARIANT, 2)["wytrenowane"], 0)
-        wiecej = SP.przejscie(G, "wojownik", "walki_afk", WARIANT, 2, afk_min=20)
-        self.assertGreater(wiecej["min_trening"], w["min_trening"])
-        self.assertEqual(SP.przejscie(G, "wojownik", "walki", WARIANT, 2, afk_min=20)["wytrenowane"], 0)
+        w = SP.przejscie(G, "wojownik", "wszystko", WARIANT, 2, afk_min=20)
+        self.assertEqual((w["wytrenowane"], w["min_trening"], w["wydane_na"]["trener"]), (0, 0.0, 0))
+        self.assertAlmostEqual(w["min_aktywne"], w["czas_min"], places=6)
 
     def test_rybki_diamenty_i_zagroda(self):
         """Wydatki po kategoriach sumują się do wydanych; zagroda dopisuje Rybki; Diamenty ≥ za poziomy i Strażników;

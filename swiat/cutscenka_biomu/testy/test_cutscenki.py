@@ -540,8 +540,7 @@ class TestBudowniczy(unittest.TestCase):
         Z = U["zaleznosci"]
         self.assertIn('SetAttribute("%s", true)' % Z["chmury"]["atrybut"], czytaj(*Z["chmury"]["zrodlo"].split("/")))
         self.assertIn('"%s"' % Z["mgla"]["atrybut_przelotu"], czytaj(*Z["mgla"]["zrodlo"].split("/")))
-        for atr, zr in zip(Z["trening"]["atrybuty_gracza"], Z["trening"]["zrodla"]):
-            self.assertIn('"%s"' % atr, czytaj(*zr.split("/")))
+        self.assertNotIn("trening", Z)   # 30.11.2026: trening wypadł z gry — scenka nie czeka na mini-gry ani maty AFK
         kat = DN.tabela_luau(czytaj(*Z["dzwiek"]["zrodlo"].split("/")))
         efekt = kat["zdarzenia"][Z["dzwiek"]["zdarzenie_ryku"]]["efekt"]
         self.assertIn(efekt, kat["efekty"])

@@ -1,3 +1,5 @@
+> **30.11.2026 — bez Training Center.** Miejsce `training_center` (punkt E trenera, okno stanowisk AFK) usunięte z `miejsca.json` — trening wypadł z gry, na miejscu sali stoi większa zagroda petów (`swiat/miasteczko_bazar`). Wiersze niżej o Training Center opisują stan sprzed tej zmiany.
+
 > **Po sesji głównej 29.11.2026:** (1) **questy u karczmarza** — miejsce `karczma` ma pole `okno: "tablica"`, więc E przy
 > karczmarzu woła zdarzenie okien z id „tablica”, na które otwiera się okno questów Pawła (pytanie 105); **tablica na
 > placu nie ma już E** (10 miejsc z E), zostaje jej ranking serwera na części `Tablica/Lico` (dawniej `Tablica/Ekran` —

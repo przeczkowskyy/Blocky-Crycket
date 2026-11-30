@@ -1,5 +1,7 @@
 # Balans 27.11 — przejście trzech biomów z treningiem AFK, sklepem trenera, Rybkami i Diamentami
 
+> **DO PRZELICZENIA PO ZMIANACH Z 30.11.2026.** Sesja główna 30.11: trening (stanowiska AFK, sklep trenera, mini-gry) wypadł z gry — statystyki idą z przedmiotów, drzewka i petów. Liczby niżej opisują stan sprzed tej zmiany; nie stroić ich, balans będzie przeliczony po wszystkich zmianach.
+
 > **PROPOZYCJA, NIE KANON.** Liczone offline (port silnika walki, dane czytane z plików gry 27.11), bez Studio.
 > Żadne pliki gry nie zostały zmienione — zmiany niżej to diffy do decyzji. Autor: agent Karola, 27.11.2026.
 

@@ -14,8 +14,9 @@ Co powstaje (tylko w Workspace/DzwiekGra z atrybutem Wygenerowane = true; bez cz
   Moduly/KatalogDzwiekow  (ModuleScript, WYGENEROWANY tu z assets/audio/arkusz/sfx_arkusz_a.json, map arkuszy muzyki
                           (assets/audio/arkusz/muzyka_arkusz_*.json), ustawienia.json i identyfikatory.json — także
                           plik zrodla/KatalogDzwiekow.luau w repozytorium)
-  MuzykaStref             (Script, RunContext = Client) — muzyka stref i kontekstów (walka, walka ze Strażnikiem,
-                          mini-gry Training Center); utwór może być osobnym plikiem albo odcinkiem arkusza muzyki
+  MuzykaStref             (Script, RunContext = Client) — muzyka stref i kontekstów (walka, walka ze Strażnikiem;
+                          30.11.2026: bez kontekstu mini-gier Training Center — trening wypadł z gry); utwór może być
+                          osobnym plikiem albo odcinkiem arkusza muzyki
   Sygnaly/SterowanieMuzyki (BindableFunction, haczyk testowy klienta)
 Odtwarzacz walki prototypu (swiat/test_walki2/zrodla/OdtwarzaczWalki2.luau) sam czyta Moduly/KatalogDzwiekow: gdy
 kontener jest i arkusz ma identyfikator ≠ 0, zdarzenia walki grają odcinki arkusza; inaczej zostają wbudowane dźwięki.
@@ -56,7 +57,7 @@ MUZYKA_PLIKI = os.path.join(REPO, "assets", "audio", "muzyka")
 FOLDERY = ["Moduly", "Sygnaly"]
 INNE = [("BindableFunction", "Sygnaly/SterowanieMuzyki")]
 LIMIT_ZRODLA = 199000
-KONTEKSTY = ("walka", "walka_straznik", "trening")   # konteksty muzyki, które zna MuzykaStref
+KONTEKSTY = ("walka", "walka_straznik")   # konteksty muzyki, które zna MuzykaStref (30.11.2026: bez „trening”)
 
 NAGLOWEK_MIEJSCA = ('if game.PlaceId ~= __MIEJSCE__ then return "STOP: inne miejsce (PlaceId " .. tostring(game.PlaceId) .. ")" end\n'
                     'if game:GetService("RunService"):IsRunning() then return "STOP: Studio jest w trybie Play — buduję tylko w trybie Edit" end\n')
@@ -287,11 +288,6 @@ def katalog(ustawienia, ident):
             if not isinstance(gatunki, list) or not gatunki or not all(isinstance(g, str) and g for g in gatunki):
                 raise SystemExit("BŁĄD: ustawienia.json — kontekst walka_straznik: gatunki mają być niepustą listą nazw")
             wpis["gatunki"] = list(gatunki)
-        if nazwa == "trening":
-            atr = s.get("atrybut_gracza")
-            if not isinstance(atr, str) or not atr:
-                raise SystemExit("BŁĄD: ustawienia.json — kontekst trening: brak atrybut_gracza")
-            wpis["atrybutGracza"] = atr
         konteksty[nazwa] = wpis
     for u in ident["muzyka"]:
         if u not in uzyte:

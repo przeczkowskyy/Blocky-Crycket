@@ -19,7 +19,8 @@
 		5. król żegna się (GOOD LUCK!), wiruje i znika w iskrach; kamera wraca za gracza, sterowanie wraca.
 	Ruch łap kota: klipy jako KeyframeSequence na awatarze gracza (rejestrowane w KeyframeSequenceProvider — działa
 	w Studio, jak klipy kotów ras); kot ras Pawła (KotRasySwiatClient) przepisuje pozę stawów awatara, gdy skrypt Animate
-	postaci jest wyłączony (ta sama droga co trening AFK) — pliki Pawła bez zmian. Bez kota widać zwykły awatar.
+	postaci jest wyłączony (gałąź „skrypt przejął awatara”; dawniej też trening AFK, który wypadł z gry 30.11.2026).
+	Bez kota widać zwykły awatar.
 ]]
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")

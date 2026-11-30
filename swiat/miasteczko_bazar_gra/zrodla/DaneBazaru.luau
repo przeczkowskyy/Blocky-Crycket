@@ -1,7 +1,7 @@
 --[[
 	DaneBazaru — WYGENEROWANE przez swiat/miasteczko_bazar_gra/dane.py z miejsca.json i swiat/miasteczko_bazar/
 	znaczniki.json (+ uklad.json bazaru). Nie edytuj ręcznie: zmień źródła i uruchom dane.py.
-	Skrót danych: 95159b53d03e
+	Skrót danych: 42fd51246fa3
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -69,7 +69,7 @@ return {
 		czesci_x = { 874, 1066 },
 		czesci_z = { -810, -590 },
 	},
-	kolejnosc = { "karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia", "training_center", "zagroda_petow", "dzialka", "lochy", "portal_krain", "brama_lesna" },
+	kolejnosc = { "karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia", "zagroda_petow", "dzialka", "lochy", "portal_krain", "brama_lesna" },
 	miejsca = {
 		karczma = {
 			id = "karczma",
@@ -139,22 +139,6 @@ return {
 			model = "Workspace/MiasteczkoBazar/Zbrojownia/Zbrojmistrz",
 			czesc_mapy = "Workspace/MiasteczkoBazar/Zbrojownia/_Interakcja/Podpowiedź E zbrojownia",
 		},
-		training_center = {
-			id = "training_center",
-			akcja = "okno",
-			obiekt = "Trainer",
-			akcja_tekst = "Train",
-			postac = "Trener",
-			dymek = "Trainer: training is closed right now.",
-			zasieg = 10,
-			znacznik = "training_center",
-			znacznik_id = "training_center",
-			punkt = { 942.323, 5.1, -736.465 },
-			stoisko = { 938.013, 0.5, -732.734 },
-			dymek_nad = { 942.323, 8.5, -736.465 },
-			model = "Workspace/MiasteczkoBazar/TrainingCenter/Trener",
-			czesc_mapy = "Workspace/MiasteczkoBazar/TrainingCenter/_Interakcja/Podpowiedź E training_center",
-		},
 		zagroda_petow = {
 			id = "zagroda_petow",
 			akcja = "okno",
@@ -166,9 +150,9 @@ return {
 			hud = "Pets",
 			znacznik = "zagroda/punkt_e",
 			znacznik_id = "zagroda_petow",
-			punkt = { 955.483, 4.9, -681.886 },
-			stoisko = { 956.361, 0.3, -685.834 },
-			dymek_nad = { 955.483, 8.3, -681.886 },
+			punkt = { 931.4, 4.9, -714.6 },
+			stoisko = { 930.8, 0.3, -710.6 },
+			dymek_nad = { 931.4, 8.3, -714.6 },
 			model = "Workspace/MiasteczkoBazar/ZagrodaPetow/Opiekunka",
 			czesc_mapy = "Workspace/MiasteczkoBazar/ZagrodaPetow/_Interakcja/Podpowiedź E zagroda_petow",
 		},
@@ -386,34 +370,6 @@ return {
 			wynik = {
 				akcja = "okno",
 				id = "zbrojownia",
-			},
-			stan_po = {
-				ostatnieE = 10,
-				ostatniePrzejscie = -1000000000,
-				wTrakcie = false,
-				lochy = false,
-			},
-		},
-		{
-			f = "decyzja",
-			opis = "E: training_center",
-			id = "training_center",
-			stan = {
-				ostatnieE = -1000000000,
-				ostatniePrzejscie = -1000000000,
-				wTrakcie = false,
-				lochy = false,
-			},
-			teraz = 10,
-			swiat = {
-				odleglosc = 5,
-				chmury = true,
-				las = true,
-				poziom = 1,
-			},
-			wynik = {
-				akcja = "okno",
-				id = "training_center",
 			},
 			stan_po = {
 				ostatnieE = 10,
@@ -1622,5 +1578,5 @@ return {
 			wynik = false,
 		},
 	},
-	skrot = "95159b53d03e",
+	skrot = "42fd51246fa3",
 }

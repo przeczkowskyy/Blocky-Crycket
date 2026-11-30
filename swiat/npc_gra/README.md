@@ -1,5 +1,7 @@
 # Postacie niezależne w grze (D-109) — `swiat/npc_gra`
 
+> **30.11.2026 — bez trenerów.** Trening wypadł z gry: z obsady zniknęli Tymon (`trener`, stanowisko `training_center`), pięciu trenerów mini-gier, golem (zapas) i rzucający pomidorami (`rzucajacy`, kotwica `afk_pancerz` serwera TreningAFK). Opcja `--trenerzy` usunięta; `--bez-trenerow` zostaje do sprzątania starych kotwic w Studio (lista w `ustawienia.json` → `trenerzy_odlozone`). Moduły postaci w `swiat/postacie/npc_trener*.py` itd. bez zmian. Tabele niżej opisują stan sprzed tej zmiany.
+
 > **Status: propozycja.** Decyzja D-109 (Karol, 19.11.2026; czeka na potwierdzenie Pawła) mówi, że karczmarz, sprzedawcy,
 > mistrz gier i postacie przy mini-grach mają być NPC ze szkieletem i animacją, a nie figurami z klocków. Wygląd,
 > imiona i gesty poszczególnych postaci to propozycje do oceny (lista na końcu).

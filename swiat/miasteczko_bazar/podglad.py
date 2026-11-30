@@ -7,8 +7,9 @@
     python -B swiat/miasteczko_bazar/podglad.py --wyj <folder>   # kadry gdzie indziej (robocze)
 
 Kadry: `plan` — plansza z góry z przekrojem na wysokości 12 (widać wnętrza, lady i sprzedawców), podpisami po polsku,
-izochronami biegu z miejsca startu (co 1 s) i skalą w studach i sekundach; `u1`–`u5` — ujęcia z ukosa (całość, uliczka
-sklepów, wnętrze karczmy, plac z portalem i Bramą Twierdzy, zagroda petów z tablicą). Te same kamery trafiają do
+izochronami biegu z miejsca startu (co 1 s) i skalą w studach i sekundach; `u1`–`u8` — ujęcia z ukosa (całość, uliczka
+sklepów, wnętrze karczmy, plac z portalem i Bramą Twierdzy, plac handlarza z tablicą; od 30.11.2026 także nowa zagroda
+petów, kuźnia i plac handlarza z bliska). Te same kamery trafiają do
 ujecia.json w świecie Studio (format tools/studio_zrzuty.py) — do zrzutów w następnym etapie.
 TO NIE JEST WYGLĄD Z ROBLOX: bez faktur, cieni rzucanych, poświaty Neonu i oświetlenia miejsca.
 """
@@ -40,8 +41,18 @@ KADRY = {
                    "barman za ladą (E → zadania), mistrz gier przy stole z planszą (E → plansza), tablica zleceń"),
     "u4_portal_dzialka": ((44.0, 64.0, 12.0), (-4.0, 4.0, -4.0), 54.0, "Plac startu: portal do krain i Brama Twierdzy",
                           "z prawej (północ) portal do krain z wirem i tablica z rankingiem, z lewej Brama Twierdzy (działka), w środku start"),
-    "u5_zagroda_tablica": ((-36.0, 40.0, 48.0), (-24.0, 2.0, -2.0), 60.0, "Zagroda petów i tablica ogłoszeń",
-                           "na dole zagroda (wybieg dla petów bez legowisk, opiekunka przed bramką), wyżej tablica z rankingiem obok startu i portalu"),
+    "u5_zagroda_tablica": ((-36.0, 40.0, 48.0), (-24.0, 2.0, -2.0), 60.0, "Plac handlarza i tablica ogłoszeń",
+                           "na dole plac handlarza (30.11.2026, dawniej zagroda petów), wyżej tablica z rankingiem obok startu i portalu"),
+    # 30.11.2026 (sesja główna: trening wypada z gry) — nowe miejsca z bliska
+    "u6_zagroda": ((-46.0, 34.0, 6.0), (-71.0, 1.0, -31.0), 58.0, "Zagroda petów na miejscu Training Center",
+                   "wybieg 44 × 28 st frontem do uliczki: łąka, płot z kolorowymi czapkami, staw z kładką, plac zabaw, "
+                   "opiekunka przy przejściu i tablica limitu petów"),
+    "u7_kuznia": ((19.5, 12.5, 4.0), (23.5, 5.0, 31.0), 56.0, "Kuźnia naprzeciw sklepu maga",
+                  "otwarta kuźnia 11 × 16 st: komin z paleniskiem, miech, kowadło (kowal z pakietu kowala stanie za nim), "
+                  "beczka z wodą, szyld z młotem; z lewej Wrota lochów, z prawej rusztowanie Bramy Twierdzy"),
+    "u8_plac_handlarza": ((-36.0, 26.0, -4.0), (-36.0, 1.0, 31.0), 60.0, "Plac handlarza (dawna zagroda)",
+                          "wybrukowany plac pod wózek sklepu za Robuxy (buduje Paweł): środek wolny 14 × 10 st, "
+                          "przy tylnej krawędzi stragany z jabłkami i z klockami"),
 }
 ETYKIETY = {   # id znacznika → (numer, krótka nazwa, budynek do położenia etykiety, rząd etykiety: z bazaru)
     "start": (1, "Start", None, None),
@@ -51,8 +62,8 @@ ETYKIETY = {   # id znacznika → (numer, krótka nazwa, budynek do położenia 
     "karczma": (5, "Karczma", "Karczma", -54.0),
     "sklep_magiczny": (6, "Sklep magiczny", "SklepMagiczny", -44.0),
     "zbrojownia": (7, "Zbrojownia", "Zbrojownia", -54.0),
-    "training_center": (8, "Training Center", "TrainingCenter", -44.0),
-    "zagroda_petow": (9, "Zagroda petów", "ZagrodaPetow", 44.0),
+    "kuznia": (8, "Kuźnia (kowal)", "Kuznia", 50.0),
+    "zagroda_petow": (9, "Zagroda petów", "ZagrodaPetow", -54.0),
     "brama_lochow": (10, "Wrota lochów", "BramaLochow", 44.0),
     "brama_lesna": (11, "Brama Leśna → Las", "BramaLesna", None),
     "studnia_pomnik": (12, "Studnia", "StudniaPomnik", None),
@@ -170,6 +181,17 @@ def plan(U, D, Z, czasy, S):
             a, b = p(z["stoisko_bazar"][0], z["stoisko_bazar"][2])
             d.ellipse((a - 13, b - 13, a + 13, b + 13), fill=(255, 214, 64, 255), outline=(30, 26, 22, 255), width=3)
             d.text((a, b), "5b", fill=(30, 26, 22), font=czcionka(18, True), anchor="mm")
+    # 30.11.2026: plac handlarza — obrys miejsca pod wózek i litera P
+    ph = po_id.get("plac_handlarza")
+    if ph and ph.get("wolne_srodek_bazar"):
+        cx, _, cz = ph["wolne_srodek_bazar"]
+        ww, wd = ph["wolne_wymiary"]
+        a0, b0 = p(cx - ww / 2.0, cz - wd / 2.0)
+        a1, b1 = p(cx + ww / 2.0, cz + wd / 2.0)
+        d.rectangle((min(a0, a1), min(b0, b1), max(a0, a1), max(b0, b1)), outline=(200, 60, 40, 255), width=4)
+        a, b = p(cx, cz)
+        d.ellipse((a - 17, b - 17, a + 17, b + 17), fill=(255, 214, 64, 255), outline=(30, 26, 22, 255), width=3)
+        d.text((a, b), "P", fill=(30, 26, 22), font=f_num, anchor="mm")
     # pas Lasu za wschodnim brzegiem i strzałka północy
     a, b = p(gx1, zv0)
     ramka_napisu(d, (W - 12, 30), "Las (pas) →", f_nap, kotwica="rm", tlo=(214, 240, 200))
@@ -204,11 +226,11 @@ def plan(U, D, Z, czasy, S):
         "5 Karczma: barman %s s, 5b mistrz gier %s s" % (l1(czasy.get("karczma", 0)), l1(czasy.get("mistrz_gier", 0))),
         "6 Sklep magiczny (mag) · %s s" % l1(czasy.get("sklep_magiczny", 0)),
         "7 Zbrojownia (zbrojmistrz) · %s s" % l1(czasy.get("zbrojownia", 0)),
-        "8 Training Center (trener) · %s s" % l1(czasy.get("training_center", 0)),
+        "8 Kuźnia (kowal) · %s s" % l1(czasy.get("kuznia", 0)),
         "9 Zagroda petów (opiekunka) · %s s" % l1(czasy.get("zagroda_petow", 0)),
         "10 Wrota lochów z kłódką · %s s" % l1(czasy.get("brama_lochow", 0)),
         "11 Brama Leśna → pas Lasu · %s s" % l1(czasy.get("brama_lesna", 0)),
-        "12 Studnia-pomnik (ozdoba) · %s s" % l1(czasy.get("studnia_pomnik", 0)),
+        "12 Studnia · %s s; P = plac handlarza" % l1(czasy.get("studnia_pomnik", 0)),
     ]
     f = czcionka(24)
     for i, w in enumerate(wiersze):

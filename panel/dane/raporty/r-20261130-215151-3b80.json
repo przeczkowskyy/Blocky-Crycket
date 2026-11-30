@@ -1,0 +1,32 @@
+{
+ "id": "r-20261130-215151-3b80",
+ "tytul": "Miasteczko bez treningu: większa zagroda, kuźnia kowala, plac handlarza",
+ "opis_md": "Wdrożenie decyzji z sesji głównej 30.11 (Karol i Paweł): trening wypada z gry.\n\n**Co się zmieniło w miasteczku**\n- **Bez Training Center** — sala, plac treningowy, trener i skrypty treningu zniknęły z gry.\n- **Większa zagroda petów** stoi na miejscu sali. Opiekunka Jagoda przy wejściu, wybieg ze stawem i mostkiem; tył wybiegu wychodzi za północny brzeg placu i ma własną niewidzialną ścianę.\n- **Kuźnia kowala** — kowal Krzesimir stoi przy kowadle we własnej kuźni, naprzeciw sklepu maga. Tam, bo na poszerzenie rzędu północnego nie ma miejsca przed Bramą Leśną.\n- **Plac handlarza** w miejscu starej zagrody: bruk, dwa stragany przy tylnej krawędzi (jabłka, klocki), środek wolny (ok. 14 × 10 st) — czeka na wózek Pawła.\n- **Leśne jajko Pawła** stoi teraz na uliczce (dawniej przy starej zagrodzie) — gdzie ma stać, decyduje Paweł.\n\n**Próba w grze (Studio, tryb Play)**\n- Start w miasteczku: tak, bez błędów; w konsoli nic o treningu.\n- Czasy dojścia ze startu w planie: zagroda 3,8 s, zbrojownia 4,3 s, Brama Leśna 4,0 s, portal 1,7 s.\n- Niewidzialne ściany: zachodni brzeg i tył nowej zagrody trzymają.\n- Pety: najpierw 2, potem 8 petów chodzi po nowym wybiegu, żaden nie wychodzi. E u opiekunki otwiera okno petów.\n- Kowal: E otwiera jego okno. Uwaga: gdy kamera zatrzyma się na słupie kuźni (gracz z boku), punkt E wypada poza ekran i E nie reaguje — do sprawdzenia w graniu.\n\n**Zdjęcia:** uliczka, zagroda, kuźnia z kowalem, plac handlarza. Petów na zdjęciu zagrody nie widać — pojawiają się, gdy gracz ma pety w zagrodzie.\n\nDo oceny: czy zagroda, kuźnia i plac wyglądają i stoją dobrze.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-30T21:51:51+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/MiasteczkoBazar/ZagrodaPetow",
+   "etykieta": "Nowa zagroda"
+  },
+  {
+   "typ": "studio",
+   "cel": "Workspace/MiasteczkoBazar/Kuznia",
+   "etykieta": "Kuźnia kowala"
+  },
+  {
+   "typ": "studio",
+   "cel": "Workspace/MiasteczkoBazar/PlacHandlarza",
+   "etykieta": "Plac handlarza"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg"
+ ],
+ "gra": "bc"
+}

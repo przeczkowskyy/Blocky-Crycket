@@ -130,9 +130,10 @@ def rig_npc(U, wpis):
         if nazwa not in klipy:
             raise BladDanych("postać %s nie ma klipu %s (%s)" % (wpis["id"], nazwa, rola))
     if "akcja" in potrzebne:
-        # klip „akcja” trwa tyle, ile ruch ręki figury w mini-grze (ustawienie), niezależnie od liczby klatek w module
+        # klip „akcja” trwa akcja_s sekund (ustawienie; dawniej ruch ręki figury mini-gry — od 30.11.2026 żaden NPC
+        # obsady go nie ma), niezależnie od liczby klatek w module
         kl = klipy[potrzebne["akcja"]]
-        kl["fps"] = _r((len(kl["klatki"]) - 1) / float(U["trenerzy"]["akcja_s"]), 4)
+        kl["fps"] = _r((len(kl["klatki"]) - 1) / float(U.get("akcja_s", 0.6)), 4)
     nazwy = [k[0] for k in kosci]
     for wymagana in ("Head", "UpperTorso"):
         if wymagana not in nazwy:
@@ -212,61 +213,14 @@ def stanowiska_bazaru(U):
 
 
 def skale(U, stanowiska=None):
-    """{id NPC: skala w grze} — bazar ze stanowisk, trenerzy mini-gier z ustawień (golem osobno), reszta 1."""
+    """{id NPC: skala w grze} — bazar ze stanowisk, reszta 1 (30.11.2026: trenerów mini-gier już nie ma)."""
     w = {n["id"]: 1.0 for n in U["npc"]}
     for s in (stanowiska if stanowiska is not None else stanowiska_bazaru(U)):
         w[s["npc"]] = float(s["skala"])
-    T = U["trenerzy"]
-    for nid in T["gry"].values():
-        w[nid] = float(T["skala"])
-    if "golem" in w:
-        w["golem"] = float(T["skala_golema"])                # golem jest zapasem (nie stoi na arenie), ale ma swoją skalę
     return w
 
 
-_CZYTAJ_TRENING = r"""
-import importlib.util, json, os, sys
-sys.dont_write_bytecode = True
-sciezka = sys.argv[1]
-sys.path.insert(0, os.path.dirname(sciezka))
-spec = importlib.util.spec_from_file_location("dane_treningu", sciezka)
-m = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(m)
-D = m.dane_z_przypadkami()[-1]
-sys.stdout.buffer.write(json.dumps({"kontener": D["kontener"], "skrot": D.get("skrot"),
-    "trenerzy": {g: s["trener_npc"] for g, s in D["swiat"].items() if isinstance(s, dict) and "trener_npc" in s}},
-    ensure_ascii=False).encode("utf-8"))
-"""
-
-
-def punkty_trenerow(U=None, pominiete=None):
-    """Punkty trenerów mini-gier z danych pakietu treningu (tylko odczyt, w osobnym procesie) → lista stanowisk:
-    gra, npc, klucz, poz (stopy, świat), patrz (x, z), skala, zastepuje (pełna ścieżka figury albo None), zostaw
-    (części figury, które zostają widoczne), kontener i skrót danych treningu. Gra z ustawień, dla której pakiet
-    treningu nie ma punktu trenera, jest pomijana (jej nazwa trafia do listy `pominiete`, gdy ją podano)."""
-    import subprocess
-    U = U or ustawienia()
-    T = U["trenerzy"]
-    r = subprocess.run([sys.executable, "-B", "-c", _CZYTAJ_TRENING, sciezka_repo(T["zrodlo"])], capture_output=True)
-    if r.returncode != 0:
-        raise BladDanych("nie udało się wczytać punktów trenerów z %s: %s" % (T["zrodlo"], r.stderr.decode("utf-8", "replace")[-300:]))
-    Tr = json.loads(r.stdout.decode("utf-8"))
-    S = skale(U, [])
-    wynik = []
-    for gra, nid in T["gry"].items():
-        p = Tr["trenerzy"].get(gra)
-        if p is None:
-            if pominiete is not None:
-                pominiete.append(gra)
-            continue
-        wpis_npc(U, nid)
-        figura = p.get("figura")
-        wynik.append({"gra": gra, "npc": nid, "klucz": T["klucz"] % gra, "poz": [_r(v) for v in p["miejsce"]],
-                      "patrz": [_r(p["patrz"][0]), _r(p["patrz"][2])],
-                      "skala": float(T.get("skale_gier", {}).get(gra, S[nid])),
-                      "zastepuje": "Workspace/%s/%s" % (Tr["kontener"], figura) if figura else None,
-                      "zostaw": list(T.get("zostaw", {}).get(gra, [])), "kontener": Tr["kontener"], "skrot": Tr.get("skrot")})
-    return wynik
+# 30.11.2026: punkty trenerów mini-gier z pakietu treningu (punkty_trenerow) usunięte — trening wypadł z gry
 
 
 # ------------------------------------------------------------------------------------------------ dane całe
@@ -295,10 +249,6 @@ def wszystko():
     for s in stan:
         if s["npc"] not in R:
             raise BladDanych("stanowisko %s: NPC %s nie ma rigu w grze" % (s["klucz"], s["npc"]))
-    T = U["trenerzy"]
-    for gra, nid in T["gry"].items():
-        if nid not in R:
-            raise BladDanych("trener gry %s: NPC %s nie ma rigu" % (gra, nid))
     W = U["wzrok"]
     rad = math.radians
     D = {
@@ -315,7 +265,6 @@ def wszystko():
         "npc": npc, "kolejnosc": kolejnosc,
         "stanowiska": [{k: s[k] for k in ("klucz", "npc", "poz", "kier", "skala", "zastepuje", "rola")} for s in stan],
         "obce": [{k: o[k] for k in ("klucz", "npc", "model", "dol", "przod") if k in o} for o in U["obce_modele"]],
-        "trenerzy": {"skala": T["skala"], "skala_golema": T["skala_golema"], "gry": dict(T["gry"])},
     }
     for o in D["obce"]:
         wpis_npc(U, o["npc"])

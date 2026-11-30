@@ -24,7 +24,7 @@ import zbuduj as ZB  # noqa: E402
 def kody_budowniczego(U):
     """Kod wysyłany do Studio z przykładowymi wartościami (nazwa, tekst) — do kontroli bilansu."""
     w = dict(MIEJSCE="1", KONTENER=U["kontener"])
-    kotwica = ZB.kotwica_luau(U, "golem", "proba", (1, 2, 3), (4, 5), "workspace", skala=1.5, rola="Rola")
+    kotwica = ZB.kotwica_luau(U, "opiekunka", "proba", (1, 2, 3), (4, 5), "workspace", skala=1.5, rola="Rola")
     return [
         ("START", ZB.wstaw(ZB.START, KOTWICE=ZB.FOLDER_KOTWIC, ZRODLO="x", CZAS="x", SKROT="x", WYLACZNIK=U["wylacznik"],
                            SYGNALY='"A", "B"', **w)),
@@ -32,7 +32,7 @@ def kody_budowniczego(U):
                             TEKST=DN.luau("return 1\n"), **w)),
         ("KONIEC", ZB.wstaw(ZB.KONIEC, **w)), ("USUN", ZB.wstaw(ZB.USUN, **w)),
         ("BEZ_KOTWICY", ZB.wstaw(ZB.BEZ_KOTWICY, KOTWICE=ZB.FOLDER_KOTWIC, NAZWA="Kotwica_x", **w)),
-        ("KOTWICA", kotwica), ("STAN", ZB.kod_stanu(U)), ("TRENERZY", ZB.kod_trenerow(U, w)[1]),
+        ("KOTWICA", kotwica), ("STAN", ZB.kod_stanu(U)),
         ("BEZ_TRENEROW", ZB.wstaw(ZB.BEZ_TRENEROW, KOTWICE=ZB.FOLDER_KOTWIC, NAZWY='"Kotwica_x"', **w)),
     ]
 

@@ -1,4 +1,12 @@
-# Training Center — próba sześciu mini-gier
+# Training Center — próba sześciu mini-gier (ODŁOŻONE 30.11.2026)
+
+> **Odłożone 30.11.2026 (sesja główna Karola i Pawła):** trening wypada z Blocky & Crycket — „rezygnujemy z treningu”,
+> „zostaje w szufladzie na inną grę”. Statystyki pochodzą z przedmiotów, drzewka i petów. Ten pakiet zostaje w repo
+> bez zmian w kodzie, ale **nie jest wdrażany** do Studio, nie wchodzi do regresji całości
+> (`swiat/przejscie_gry/regresja_calosci.py`) ani do prób innych pakietów. Sala Training Center zniknęła z miasteczka
+> (`swiat/miasteczko_bazar`, na jej miejscu większa zagroda petów); kod stanowisk AFK leży w `szuflada/trening_afk/`
+> (dlatego testy tego pakietu, które czytają `src/.../TreningAFK*`, w tym repo już nie przejdą — to zamierzone).
+> Status w `ustawienia.json`: `odlozone`.
 
 > **Kości Szczęścia, bieżnia i sztanga (27.11.2026 wieczorem, polecenie Karola).** Status: **propozycja**, wdrożone
 > w Studio (`wdroz_trening_afk.py`, wersja sprzed zmiany = main 567ba18) i sprawdzone w Play. Karol: „w gierce szczęścia

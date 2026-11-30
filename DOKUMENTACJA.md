@@ -253,7 +253,7 @@ Blocky&Crycket/
 │   ├── las_pas/  las_pas_gra/   💡 las jako wąski pas: mapa (Workspace/LasPas) i skrypty gry (Workspace/LasPasGra)
 │   ├── bagno_pas/  biomy/       💡 mapa Bagna jako odcinka pasa (zbudowana w Studio 17.11: Workspace/BagnoPas) i zarys biomów 2–8 — do akceptacji
 │   ├── dzwiek_gra/              💡 katalog dźwięków i muzyka stref (Workspace/DzwiekGra); od 18.11 własne utwory Bagna i Dżungli oraz muzyka walki, Strażnika i mini-gier; numery wgranych plików, część czeka na prawa gry i na wgranie
-│   ├── trening_proba/           💡 Training Center: sześć mini-gier na próbę (od 26.11.2026 wyłączone przełącznikiem — w grze trenuje się na stanowiskach AFK, D-141 i D-162; w Workspace/TreningProba został tylko sygnał przyrostu statystyk)
+│   ├── trening_proba/           🗃️ Training Center — ODŁOŻONE 30.11.2026 (D-192, sesja główna: trening wypada z gry, „szuflada na inną grę”); pakiet zostaje w repo, nie jest wdrażany ani sprawdzany w regresji; kod stanowisk AFK leży w `szuflada/trening_afk/` (poza Rojo)
 │   ├── stan_gracza/             💡 jeden właściciel stanu gracza: łup i awans po walce, bohater z klasy i poziomu, pety i wydatki (Workspace/StanGracza)
 │   ├── bagno_pas_gra/           💡 Bagno jako drugi biom na kodzie lasu-pasa: pięć gatunków, Strażnik Topieli (Workspace/BagnoPasGra)
 │   ├── dzungla_pas/  dzungla_pas_gra/  💡 Dżungla jako trzeci biom: mapa (Workspace/DzunglaPas) i skrypty gry (Workspace/DzunglaPasGra), pięć gatunków, strażnik Wąż Stu Lian

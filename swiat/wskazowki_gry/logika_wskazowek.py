@@ -10,11 +10,9 @@ Stan gracza (słownik, wszystkie pola opcjonalne):
   miejsce                 — "las" | "za_brama" | "miasto" (w biomie: przed / za jego bramą; poza biomami: miasto)
   wygrane, przegrane (int)— walki w tym biomie w tej sesji (w mieście: wszystkie)
   ostatni                 — "wygrana" | "przegrana" | None (wynik ostatniej walki w tym biomie / w ogóle)
-  trenowal (bool)         — po ostatniej przegranej gracz był na stanowisku Training Center
   straznik (bool)         — pokonał Strażnika Gaju (atrybut PokonalStraznikaLasu)
   straznik_bagna (bool)   — pokonał Strażnika Topieli (atrybut PokonalStraznikaBagna)
   stan_gracza (bool)      — działa pakiet swiat/stan_gracza (łup, poziomy); bez niego kroki o poziomach się nie pokazują
-  trening_wzmacnia (bool) — stan gracza słucha treningu (TreningPodlaczony)
   poziom (int | None)     — atrybut Level
   bagno (bool)            — Bagno stoi w miejscu (kontener BagnoPasGra)
   jajko (bool)            — działa pakiet petów (swiat/pety_proba), a Rybki gracza ≥ cena jajka biomu, w którym jest
@@ -42,11 +40,9 @@ C_STRAZNIK = {"las": "c_straznik", "bagno": "c_straznik_bagno", "dzungla": "c_st
 
 
 def _postep(D, s, kraina):
-    """W biomie przed jego Strażnikiem: przegrana → trening / słabszy potwór; po wygranej → poziomy / Strażnik; inaczej
-    potwór. Liczniki walk (wygrane, ostatni, trenowal) są liczone osobno dla każdego biomu."""
-    if s.get("ostatni") == "przegrana" and not s.get("trenowal"):
-        if s.get("stan_gracza") and s.get("trening_wzmacnia"):
-            return _krok(D, "d_trening")
+    """W biomie przed jego Strażnikiem: przegrana → słabszy potwór (30.11.2026: trening wypadł z gry, kroków d_trening
+    nie ma); po wygranej → poziomy / Strażnik; inaczej potwór. Liczniki walk (wygrane, ostatni) są osobne dla biomów."""
+    if s.get("ostatni") == "przegrana":
         return _krok(D, "d_slabszy")
     if (s.get("wygrane") or 0) > 0:
         if s.get("stan_gracza"):
@@ -60,9 +56,7 @@ def _miasto(D, s):
         if s.get("straznik_bagna") and s.get("dzungla"):
             return _krok(D, "e_dzungla_miasto")
         return _krok(D, "e_bagno_miasto" if s.get("bagno") else "e_brama_miasto")
-    if s.get("ostatni") == "przegrana" and not s.get("trenowal"):
-        if s.get("stan_gracza") and s.get("trening_wzmacnia"):
-            return _krok(D, "d_trening_miasto")
+    if s.get("ostatni") == "przegrana":
         return _krok(D, "a_teleport")
     if (s.get("wygrane") or 0) > 0:
         return _krok(D, "c_poziomy_miasto" if s.get("stan_gracza") else "c_straznik_miasto")
@@ -72,7 +66,7 @@ def _miasto(D, s):
 def krok(D, s):
     """Krok główny, a na jego miejscu krok „kowal” — tylko zamiast „zdobywaj poziomy / Strażnik czeka” (c_*), czyli po
     pierwszej wygranej, bez przegranej do odrobienia, poza jajkiem i bramą: nigdy nie przykrywa TELEPORT, pierwszej
-    walki, jajka, treningu po przegranej ani drogi do następnego biomu."""
+    walki, jajka, słabszego potwora po przegranej ani drogi do następnego biomu."""
     w = _krok_glowny(D, s)
     if w is None or not w["id"].startswith("c_") or not s.get("kowal") or (s.get("kowal_ulepszen") or 0) > 0:
         return w
@@ -152,16 +146,13 @@ def przypadki(D):
     k("po wygranej w mieście ze stanem gracza", wygrane=1, ostatni="wygrana", stan_gracza=True, poziom=2)
     k("po wygranej w mieście bez stanu gracza", wygrane=1, ostatni="wygrana")
     k("poziom nieznany", miejsce="las", wygrane=1, ostatni="wygrana", stan_gracza=True)
-    k("po przegranej w lesie, trening wzmacnia: do miasta", miejsce="las", przegrane=1, ostatni="przegrana",
-      stan_gracza=True, trening_wzmacnia=True)
-    k("po przegranej w mieście, trening wzmacnia: trener", przegrane=1, ostatni="przegrana", stan_gracza=True,
-      trening_wzmacnia=True)
+    k("po przegranej w lesie ze stanem gracza: słabszy potwór", miejsce="las", przegrane=1, ostatni="przegrana",
+      stan_gracza=True)
+    k("po przegranej w mieście ze stanem gracza: teleport", przegrane=1, ostatni="przegrana", stan_gracza=True)
     k("po przegranej bez stanu gracza w lesie: słabszy potwór", miejsce="las", przegrane=1, ostatni="przegrana")
     k("po przegranej bez stanu gracza w mieście: teleport", przegrane=1, ostatni="przegrana")
-    k("po przegranej i treningu: dalej po wygranych", miejsce="las", wygrane=1, przegrane=1, ostatni="przegrana",
-      trenowal=True, stan_gracza=True, trening_wzmacnia=True, poziom=4)
-    k("po przegranej i treningu bez wygranych: potwór", miejsce="las", przegrane=1, ostatni="przegrana", trenowal=True)
-    k("stan gracza bez treningu: przegrana → słabszy", miejsce="las", przegrane=1, ostatni="przegrana", stan_gracza=True)
+    k("po wygranej i przegranej: słabszy potwór", miejsce="las", wygrane=1, przegrane=1, ostatni="przegrana",
+      stan_gracza=True, poziom=4)
     k("Strażnik pokonany, w lesie: brama", miejsce="las", wygrane=5, ostatni="wygrana", straznik=True)
     k("Strażnik pokonany, w mieście", straznik=True, wygrane=5, ostatni="wygrana")
     k("Strażnik pokonany, przegrana później — brama wygrywa", miejsce="las", straznik=True, ostatni="przegrana")
@@ -176,8 +167,8 @@ def przypadki(D):
       bagno=True, wygrane=1, ostatni="wygrana", stan_gracza=True, poziom=12)
     k("w Bagnie po wygranej bez stanu gracza", kraina="bagno", miejsce="las", straznik=True, bagno=True, wygrane=2,
       ostatni="wygrana")
-    k("w Bagnie po przegranej, trening wzmacnia: do miasta", kraina="bagno", miejsce="las", straznik=True, bagno=True,
-      przegrane=1, ostatni="przegrana", stan_gracza=True, trening_wzmacnia=True)
+    k("w Bagnie po przegranej: słabszy potwór", kraina="bagno", miejsce="las", straznik=True, bagno=True,
+      przegrane=1, ostatni="przegrana", stan_gracza=True)
     k("Strażnik Topieli pokonany: brama do Dżungli", kraina="bagno", miejsce="las", straznik=True, straznik_bagna=True,
       bagno=True)
     k("za bramą Bagna", kraina="bagno", miejsce="za_brama", straznik=True, straznik_bagna=True, bagno=True)
@@ -186,7 +177,7 @@ def przypadki(D):
       kupione=0)
     k("Złoto na jajko w mieście: jajko przy zagrodzie", wygrane=3, ostatni="wygrana", jajko=True)
     k("Złoto na jajko po przegranej — jajko wygrywa", miejsce="las", przegrane=1, ostatni="przegrana", jajko=True,
-      stan_gracza=True, trening_wzmacnia=True)
+      stan_gracza=True)
     k("Złoto na jajko, ale kupił już jajko lasu", miejsce="las", wygrane=3, ostatni="wygrana", jajko=True, kupione=1)
     k("Złoto na jajko Bagna w Bagnie: jajko przy pomoście", kraina="bagno", miejsce="las", straznik=True, bagno=True,
       jajko=True, kupione=0)
@@ -220,8 +211,8 @@ def przypadki(D):
     k("kowal: przed pierwszą walką — potwór", miejsce="las", **kow)
     k("kowal: w mieście przed walką — TELEPORT", **kow)
     k("kowal: jajko ważniejsze", miejsce="las", wygrane=2, ostatni="wygrana", jajko=True, kupione=0, **kow)
-    k("kowal: po przegranej — trening ważniejszy", miejsce="las", wygrane=1, przegrane=1, ostatni="przegrana",
-      stan_gracza=True, trening_wzmacnia=True, **kow)
+    k("kowal: po przegranej — słabszy potwór ważniejszy", miejsce="las", wygrane=1, przegrane=1, ostatni="przegrana",
+      stan_gracza=True, **kow)
     k("kowal: po Strażniku — brama ważniejsza", miejsce="las", wygrane=5, ostatni="wygrana", straznik=True, **kow)
     k("kowal: po pierwszym ulepszeniu — nic", miejsce="las", wygrane=2, ostatni="wygrana", stan_gracza=True,
       kowal=True, kowal_zapas=True, kowal_ulepszen=1)

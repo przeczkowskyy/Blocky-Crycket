@@ -40,7 +40,9 @@ ODTW = czytaj("swiat", "test_walki2", "zrodla", "OdtwarzaczWalki2.luau")
 MUZ = czytaj("swiat", "dzwiek_gra", "zrodla", "MuzykaStref.client.luau")
 MUZ_KOD = re.sub(r"--\[\[.*?\]\]", "", MUZ, flags=re.S)          # bez komentarzy blokowych
 MUZ_KOD = re.sub(r"--[^\n]*", "", MUZ_KOD)                       # i liniowych
-Z_ARKUSZA = ["muzyka_13_walka_petla", "muzyka_14_walka_straznik_petla", "muzyka_15_trening_petla",
+# utwory katalogu z arkusza B (30.11.2026: muzyka_15_trening_petla leży dalej w arkuszu, ale katalog jej nie używa —
+# trening wypadł z gry)
+Z_ARKUSZA = ["muzyka_13_walka_petla", "muzyka_14_walka_straznik_petla",
              "muzyka_06_bagno_b_petla", "muzyka_07_dzungla_b_petla"]
 LAS = ["muzyka_05_las_a_petla", "muzyka_05_las_b_petla"]
 
@@ -133,7 +135,7 @@ class TestMuzykiArkuszaIKontekstow(unittest.TestCase):
         self.assertEqual(len(dane), MAPA_M["rozmiar_bajtow"])
         self.assertLess(len(dane), 20 * 1024 * 1024)
         self.assertLess(MAPA_M["dlugosc_s"], 7 * 60)
-        self.assertEqual(sorted(MAPA_M["kolejnosc"]), sorted(Z_ARKUSZA))
+        self.assertEqual(sorted(MAPA_M["kolejnosc"]), sorted(Z_ARKUSZA + ["muzyka_15_trening_petla"]))   # arkusz bez zmian
         poprzedni, margines = 0.0, MAPA_M["margines_s"]
         self.assertGreaterEqual(margines, 0.03)
         for n in MAPA_M["kolejnosc"]:
@@ -209,10 +211,9 @@ class TestMuzykiArkuszaIKontekstow(unittest.TestCase):
         self.assertEqual(sorted(kon), sorted(ZB.KONTEKSTY))
         self.assertEqual([u["nazwa"] for u in kon["walka"]["utwory"]], ["muzyka_13_walka_petla"])
         self.assertEqual([u["nazwa"] for u in kon["walka_straznik"]["utwory"]], ["muzyka_14_walka_straznik_petla"])
-        self.assertEqual([u["nazwa"] for u in kon["trening"]["utwory"]], ["muzyka_15_trening_petla"])
-        self.assertEqual(kon["trening"]["atrybutGracza"], "TreningGra")
+        self.assertNotIn("trening", kon)                                           # 30.11.2026: trening wypadł z gry
         for nazwa in ZB.KONTEKSTY:                                                 # skrypt muzyki zna każdy kontekst
-            self.assertIn('"%s"' % nazwa if nazwa != "trening" else "KONTEKSTY.trening", MUZ_KOD, nazwa)
+            self.assertIn('"%s"' % nazwa, MUZ_KOD, nazwa)
         zly = kopia(UST)
         zly["muzyka"]["konteksty"]["sklep"] = {"glosnosc": 0.5, "utwory": ["muzyka_13_walka_petla"]}
         with self.assertRaises(SystemExit):
@@ -251,12 +252,10 @@ class TestMuzykiArkuszaIKontekstow(unittest.TestCase):
         self.assertIn('kont:FindFirstChild("Stan")', MUZ_KOD)
         self.assertIn('GetAttribute("Straznik") == true', MUZ_KOD)
 
-    def test_wykrywanie_mini_gry_zgodne_z_serwerem_treningu(self):
-        atr = ZB.katalog(UST, IDENT)["muzyka"]["konteksty"]["trening"]["atrybutGracza"]
-        serwer = czytaj("swiat", "trening_proba", "zrodla", "SerwerTreningu.server.luau")
-        self.assertIn('gracz:SetAttribute("%s", gra)' % atr, serwer)               # wejście na stanowisko
-        self.assertGreaterEqual(serwer.count('gracz:SetAttribute("%s", nil)' % atr), 1)   # wyjście
-        self.assertIn("gracz:GetAttribute(kt.atrybutGracza) ~= nil", MUZ_KOD)
+    def test_bez_kontekstu_treningu(self):
+        # 30.11.2026 (sesja główna): trening wypadł z gry — skrypt muzyki nie czyta atrybutu mini-gier
+        self.assertNotIn("KONTEKSTY.trening", MUZ_KOD)
+        self.assertNotIn("TreningGra", MUZ_KOD)
 
     def test_manifest_ma_utwory_katalogu(self):
         manifest = json.loads(czytaj("assets", "audio", "manifest_audio.json"))
@@ -313,7 +312,7 @@ class TestIdentyfikatorow(unittest.TestCase):
                 self.assertEqual(ident["muzyka"][n], v, n)
         self.assertEqual(ident["arkusz"], IDENT["arkusz"])
         tekst, _ = ZB.zrodlo_katalogu(ZB.katalog(UST, ident))
-        self.assertEqual(tekst.count("id = 901,"), 1 + len(Z_ARKUSZA))   # wpis arkusza + pięć utworów z niego
+        self.assertEqual(tekst.count("id = 901,"), 1 + len(Z_ARKUSZA))   # wpis arkusza + utwory z niego
         self.assertIn("id = 902,", tekst)
 
     def test_nowe_pozycje_postac_rejestru(self):

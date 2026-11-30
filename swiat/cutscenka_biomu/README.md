@@ -1,5 +1,7 @@
 # Cutscenka przelotu przez biom (D-077) — `swiat/cutscenka_biomu`
 
+> **30.11.2026 — bez treningu.** Scenka nie czeka już na mini-gry ani maty AFK (`zaleznosci.trening` i `zajetosc.trening` usunięte) — trening wypadł z gry.
+
 > **Status: propozycja wykonania zatwierdzonej decyzji D-077.** Od 18.11.2026 kontener `Workspace/CutscenkaBiomu`
 > **stoi w Studio**, a próba w grze jest zielona (wyniki niżej). Miejsce nie było zapisywane ani publikowane.
 > Wybory i pytania do ludzi: `PROJEKT.md`.

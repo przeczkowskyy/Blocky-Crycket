@@ -18,9 +18,8 @@
 		                      z którego ruszyła walka, atrybuty OstatniStan („odtwarzanie” / „wynik”) i OstatniWybor
 		                      („klasa/przeciwnik/poziom”). Tablica prototypu podaje gatunek (lista gatunki w katalogu);
 		                      walka w krainie — identyfikator potwora, którego opis leży w <kontener>/Stan/<id>
-		                      (atrybut Straznik = true albo Gatunek z listy). Bez własnego utworu gra utwór walki;
-		    trening         — gracz jest na stanowisku mini-gry Training Center: atrybut gracza z katalogu
-		                      (atrybutGracza, dziś TreningGra — ustawia go serwer mini-gier od wejścia do wyjścia).
+		                      (atrybut Straznik = true albo Gatunek z listy). Bez własnego utworu gra utwór walki.
+		    (30.11.2026: kontekstu „trening” — mini-gry Training Center — już nie ma; trening wypadł z gry.)
 		  Kontekst gra tylko wtedy, gdy jego utwór ma identyfikator I plik się wczytał (wczytujemy go na zapas);
 		  inaczej zostaje zachowanie sprzed kontekstów: muzyka strefy, w walce przyciszona (muzyka.przyciszenieWalki).
 		  Muzyka walki nie jest przyciszana w czasie walki; cichnie dopiero przy oknie wyniku. Po kontekście utwór
@@ -279,10 +278,6 @@ local function kontekstTeraz(): string?
 		return kontekstWalki()
 	end
 	walkaKlucz, walkaKontekst, walkaFaza = nil, nil, nil
-	local kt = KONTEKSTY.trening
-	if type(kt) == "table" and type(kt.atrybutGracza) == "string" and gracz:GetAttribute(kt.atrybutGracza) ~= nil then
-		return "trening"
-	end
 	return nil
 end
 

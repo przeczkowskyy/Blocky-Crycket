@@ -7,8 +7,8 @@ chodzących potworach). Nie zmienia miejsca: sama włącza i wyłącza Play, nic
     python -B swiat/stan_gracza/testy/proba_play.py --sprawdz      # bez Studio: parsuje każdy kawałek Luau (luau_mini)
 
 Warunki (tryb Edit): Workspace/StanGracza (swiat/stan_gracza/zbuduj.py), Workspace/LasPasGra i Workspace/LasPas
-(z wymienionymi skryptami: swiat/las_pas_gra/zbuduj.py --skrypty), Workspace/TestWalki2; dla punktu S07 także
-Workspace/TreningProba. Wyniki (wyniki.json, lista.txt) idą do podanego folderu — mogą zawierać nazwę konta, dlatego
+(z wymienionymi skryptami: swiat/las_pas_gra/zbuduj.py --skrypty), Workspace/TestWalki2 (S07 od 30.11.2026 „nie dotyczy” — trening
+wypadł z gry). Wyniki (wyniki.json, lista.txt) idą do podanego folderu — mogą zawierać nazwę konta, dlatego
 folder nie może leżeć w repozytorium. Zrzuty (bez nazwy konta: lista graczy i czat schowane) → swiat/stan_gracza/klatki/.
 
 LISTA KONTROLNA (OK / BŁĄD / ?):
@@ -24,8 +24,8 @@ LISTA KONTROLNA (OK / BŁĄD / ?):
       baner stanu ustępuje (30.11.2026) — wtedy liczy się sam awans
   S06 (c) przegrana (troll albo wilk ponad poziom gracza) → +20% doświadczenia z OstatniLup, statystyki bez zmian; Gold
       przed walką = 400, po walce − kara za przegraną (propozycja D-098: LogikaStanu.karaPrzegranej, ułamek ze stanu)
-  S07 (e) trening Siły (haczyki TreningProba: wejdź, runda, autogra, wyjdź) → Strength rośnie o przyrost z treningu →
-      opis bohatera (Sygnaly/SterowanieSerwera "bohater") ma tę Siłę → walka
+  S07 (e) trening Siły — od 30.11.2026 zawsze „nie dotyczy” (sesja główna: trening wypadł z gry, swiat/trening_proba
+      odłożone; serwer stanu nie słucha już sygnału treningu)
   S08 (f) TestBohater = true na lesie-pasie → dawny panel T1, walka klasą i poziomem z panelu, bez łupu; potem wyłączony
   S09 M6: 15 podejść prawdziwym E (różne strony, kamera z przodu / z boku / za plecami) z dawną kotwicą
       (TestKotwicaStara = true) i 15 z nową — ile zaczęło walkę; dymek przy odmowie (blokada po walce)
@@ -93,7 +93,7 @@ KOD = {
     "edit": ('local H = game:GetService("HttpService") local function jest(n) local o = workspace:FindFirstChild(n) '
              'return o ~= nil and o:GetAttribute("Wygenerowane") == true end '
              'return H:JSONEncode({ stan = jest("StanGracza"), pas = jest("LasPasGra"), mapa = workspace:FindFirstChild("LasPas") ~= nil, '
-             'proto = workspace:FindFirstChild("TestWalki2") ~= nil, trening = (jest("TreningProba") and workspace.TreningProba:GetAttribute("MiniGry") ~= false), '
+             'proto = workspace:FindFirstChild("TestWalki2") ~= nil, '
              'statystyki = workspace:FindFirstChild("StanGracza") and workspace.StanGracza:GetAttribute("StatystykiKlasy") })'),
     "gracz_atr": GR + 'local o = {} for _, n in { %s } do o[n] = J(gracz:GetAttribute(n)) end return H:JSONEncode(o)',
     "kont_atr": 'local o = {} local f = workspace:FindFirstChild("%s") if not f then return H:JSONEncode({ brak = true }) end '
@@ -162,21 +162,11 @@ KOD = {
     "zmien_klase": 'game:GetService("ReplicatedStorage"):WaitForChild("ChooseClass"):FireServer("%s") return "ok"',
     "pas": KP + 'return H:JSONEncode(J(k.Sygnaly.SterowaniePasa:Invoke("%s", nil, %s)))',
     "test_atr": 'local k = workspace:FindFirstChild("%s") if k then k:SetAttribute("%s", %s) end return "ok"',
-    "trening_wejdz": ('local H = game:GetService("HttpService") local t = workspace:FindFirstChild("TreningProba") '
-                      'if not t then return H:JSONEncode({ brak = true }) end '
-                      'local w = t.Sygnaly.SterowanieSerwera:Invoke("wejdz", "sila", game:GetService("Players"):GetPlayers()[1]) '
-                      'local R = require(t.Moduly.DaneTreningu).runda '
-                      'return H:JSONEncode({ wynik = J(w), dlugosc = R.dlugosc_s, odliczanie = R.odliczanie_s })'),
-    "trening_klient": ('local H = game:GetService("HttpService") local t = workspace.TreningProba '
-                       'return H:JSONEncode(J(t.Sygnaly.SterowanieKlienta:Invoke("%s", %s)))'),
-    "trening_wyjdz": ('local t = workspace:FindFirstChild("TreningProba") if t then '
-                      't.Sygnaly.SterowanieSerwera:Invoke("wyjdz", game:GetService("Players"):GetPlayers()[1]) end return "ok"'),
     "przemianuj": KS + 'local f = s and s.Sygnaly:FindFirstChild("%s") if f then f.Name = "%s" end return tostring(f ~= nil)',
     "usun_stan": KS + 'if s then s:Destroy() end return tostring(s ~= nil)',
     "imie": 'return game:GetService("Players"):GetPlayers()[1].Name',
     "walcz": KP + 'return tostring(k.Sygnaly.SterowanieKlienta:Invoke("walcz", "%s"))',
     "bohater_t1": KP + 'return tostring(k.Sygnaly.SterowanieKlienta:Invoke("bohater", "%s", "%s"))',
-    "trening_sila": GR + 'return H:JSONEncode({ s = gracz:GetAttribute("TreningSila") or 0 })',
     "gotowy_klient": 'local p = game:GetService("Players").LocalPlayer return tostring(p ~= nil and p.Character ~= nil)',
     # baner trwa 2,6 s — liczymy go słuchaczem u klienta (lokalne atrybuty kontenera), zrzut jest tylko dodatkiem
     "stan_potwora": KP + ('local c = k.Stan:FindFirstChild("%s") if not c then return H:JSONEncode({}) end '
@@ -490,7 +480,7 @@ def main():
 
             # ================================================================ S01 gotowość
             st_atr = czekaj_na(lambda: (lambda a: a if a.get("SerwerStanuGotowy") else None)(
-                kont_atr("StanGracza", ["SerwerStanuGotowy", "ZgodnoscLogikiStanu", "RozkladyZ", "TreningPodlaczony", "StatystykiKlasy"])),
+                kont_atr("StanGracza", ["SerwerStanuGotowy", "ZgodnoscLogikiStanu", "RozkladyZ", "StatystykiKlasy"])),
                 40, 1.0) or {}
             kl_atr = czekaj_na(lambda: (lambda a: a if a.get("KlientStanuGotowy") else None)(
                 kont_atr("StanGracza", ["KlientStanuGotowy"], "Client")), 30, 1.0) or {}
@@ -662,40 +652,8 @@ def main():
                     punkt("S06", False, "walka z trollem / wilkiem nie ruszyła")
                     punkt("S13", False, "bez walki S06")
 
-                # ================================================================ S07 trening Siły
-                if edit.get("trening"):
-                    a0 = gracz_atr()
-                    t0 = kont_atr("StanGracza", ["LicznikTreningu"]).get("LicznikTreningu") or 0
-                    tw = js(KOD["trening_wejdz"], "Server")
-                    time.sleep(2.0)
-                    js(KOD["trening_klient"] % ("start", "nil"), "Client")
-                    time.sleep(0.8)
-                    js(KOD["trening_klient"] % ("autograj", "1.0, false"), "Client")
-                    time.sleep((tw.get("odliczanie") or 3) + 3)
-                    zrzut("06_trening_sily")
-                    time.sleep((tw.get("dlugosc") or 20) + 4)
-                    luau(KOD["trening_wyjdz"], "Server")
-                    time.sleep(2.5)
-                    a1 = gracz_atr()
-                    t1 = kont_atr("StanGracza", ["LicznikTreningu"]).get("LicznikTreningu") or 0
-                    przyrost_sesji = js(KOD["trening_sila"], "Server").get("s")
-                    opis = stan_hak("bohater")
-                    w7 = walka_w_strefie("s1")
-                    zapisz("S07", {"wejscie": tw, "przed": a0, "po": a1, "sygnaly": [t0, t1], "TreningSila": przyrost_sesji,
-                                   "opis": opis, "walka": w7 and w7["po"]["walka"], "stan": w7 and w7["po"]["stan"]})
-                    dS = (a1.get("Strength") or 0) - (a0.get("Strength") or 0)
-                    # opis bohatera = atrybut gracza + modyfikatory źródeł; gdy działa kowal, przedmiot z łupu wcześniejszych walk
-                    # może dodać kilka punktów Siły (np. Szarfa Maga +1), więc wtedy dopuszczamy małą nadwyżkę
-                    sila_opisu = (opis.get("statystyki") or {}).get("sila") if isinstance(opis, dict) else None
-                    zrodla7 = (stan_hak("stan") or {}).get("zrodlaModyfikatorow") or []
-                    nadwyzka = (sila_opisu - a1.get("Strength")) if isinstance(sila_opisu, (int, float)) and a1.get("Strength") is not None else None
-                    sila_ok = nadwyzka == 0 or ("kowal" in zrodla7 and nadwyzka is not None and 0 < nadwyzka <= 10)
-                    ok7 = dS > 0 and t1 > t0 and sila_ok and bool(w7)
-                    punkt("S07", ok7, "Strength %s→%s (+%s, sygnałów %s), opis bohatera: siła %s, walka po treningu: %s" % (
-                        a0.get("Strength"), a1.get("Strength"), dS, t1 - t0, (opis or {}).get("statystyki", {}).get("sila") if isinstance(opis, dict) else opis,
-                        w7 and w7["po"]["walka"].get("SerwerOstatniaWalka")))
-                else:
-                    punkt("S07", None, "nie dotyczy: brak Workspace/TreningProba albo mini-gry wyłączone (MiniGry = false, 26.11.2026: kontener bez areny, trening statystyk = stanowiska AFK)")
+                # ================================================================ S07 trening Siły (od 30.11.2026 nie ma)
+                punkt("S07", None, "nie dotyczy: trening wypadł z gry 30.11.2026 (swiat/trening_proba odłożone)")
 
                 # ================================================================ S08 tryb testowy TestBohater
                 luau(KOD["test_atr"] % ("LasPasGra", "TestBohater", "true"), "Server")

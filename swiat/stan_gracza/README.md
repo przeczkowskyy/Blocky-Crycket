@@ -3,6 +3,8 @@ status: propozycja
 ---
 # Stan gracza — jeden właściciel stanu gracza między systemami gry
 
+> **30.11.2026 — bez treningu (sesja główna Karola i Pawła: trening wypadł z gry).** Serwer stanu nie słucha już `Workspace/TreningProba/Sygnaly/PrzyrostStatystyki`, nie wystawia atrybutów `Wytrenowane…` (limit treningu AFK) ani licznika `LicznikTreningu`/`TreningPodlaczony`; `TreningAFK` zniknął z `wydatki.zrodla`, klucz `trening` z danych. Pole profilu `wytrenowane` i stare pakiety (`TreningAFK`, `trening`) zostają do odczytu — punkty wytrenowane przed 30.11 dalej liczą się do statystyk (zgodność zapisów). Próby w Play: S07 i krok mini-gry/sklepu trenera w `proba_zapisu.py` usunięte („nie dotyczy”).
+
 **Status: propozycja** (zlecenie Karola z 17.11.2026: „Upewnijmy się nad grywalnością już gry”). Nic tu nie jest
 kanonem; liczby i zasady z listy „przyjęte, do zmiany” czekają na decyzje ludzi.
 

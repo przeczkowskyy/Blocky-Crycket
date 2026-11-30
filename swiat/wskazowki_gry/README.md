@@ -3,6 +3,8 @@ status: propozycja
 ---
 # Wskazówki celu dla nowego gracza
 
+> **30.11.2026 — bez treningu.** Kroki `d_trening` / `d_trening_miasto`, cel `trener`, pola stanu `trenowal` / `trening_wzmacnia` i źródła `trening`, `trenerzy`, `atrybut_treningu`, `stan_gracza_trening` usunięte: po przegranej wskazówka mówi zawsze „słabszy potwór” (w krainie) albo TELEPORT (w mieście).
+
 > **26.11.2026 (sala treningowa):** „potrenował” = atrybut gracza `TreningAFK` (stanowiska AFK, skrypt Pawła
 > `src/server/TreningAFK.server.luau`), a nie `TreningGra` mini-gier — mini-gry są wyłączone z gry
 > (`swiat/trening_proba`, `mini_gry.w_grze = false`). Tekst kroku `d_trening_miasto`: „Potrenuj u trenera — E i wybierz ćwiczenie”.

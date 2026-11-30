@@ -13,11 +13,12 @@
 		   do klienta (baner „POZIOM N”);
 		3. statystyki: po wyborze klasy i przy każdej zmianie Level sześć atrybutów dostaje rozkład klasy dla puli
 		   poziomu (30 + 10 na poziom; rozkłady wzorcowe D.rozklady albo — D.rozklady_klas — z ClassData Pawła).
-		   Pierwszy raz wpisuje cel + trening (zastępuje wartości testowe PlayerStatsDefaults), potem tylko różnicę —
-		   to, co dopisał ktoś inny (darmowy „+” w oknie ekwipunku), zostaje. Atrybut kontenera StatystykiKlasy = false
-		   wyłącza ten punkt (zostają wartości testowe Pawła, trening dalej dopisuje);
-		4. trening: Workspace/TreningProba/Sygnaly/PrzyrostStatystyki → przyrost do atrybutu statystyki (i do profilu),
-		   z ponownym podłączeniem, gdy kontener treningu zostanie przebudowany w czasie gry;
+		   Pierwszy raz wpisuje cel + wytrenowane z zapisu (zastępuje wartości testowe PlayerStatsDefaults), potem tylko
+		   różnicę — to, co dopisał ktoś inny (darmowy „+” w oknie ekwipunku), zostaje. Atrybut kontenera
+		   StatystykiKlasy = false wyłącza ten punkt (zostają wartości testowe Pawła);
+		4. trening: od 30.11.2026 NIE MA (sesja główna: trening wypadł z gry, kod w szuflada/trening_afk). Serwer nie
+		   słucha już Workspace/TreningProba ani nie wystawia atrybutów Wytrenowane… (limitu treningu). Pole profilu
+		   „wytrenowane” zostaje tylko do odczytu — punkty wytrenowane przed 30.11 dalej liczą się do statystyk;
 		5. bohater walki (Sygnaly/Bohater): klasa z Class, poziom z Level, sześć statystyk z atrybutów, broń, pancerz
 		   z przedmiotów i sloty ze wzoru dla poziomu (LogikaStanu.opisBohatera = tools/walka/wzorcowe.postac);
 		6. wydawanie Złota (Sygnaly/WydajZloto, 17.11.2026): kwota od pakietu z listy D.wydatki.zrodla, nigdy poniżej
@@ -130,7 +131,7 @@ local function dolicz(nazwa: string)
 end
 
 kontener:SetAttribute("SerwerStanuGotowy", false)
-for _, n in { "LicznikLupow", "LicznikPokazan", "LicznikAwansow", "LicznikBohaterow", "LicznikTreningu", "LicznikOdmow",
+for _, n in { "LicznikLupow", "LicznikPokazan", "LicznikAwansow", "LicznikBohaterow", "LicznikOdmow",
 	"LicznikWydatkow", "LicznikPetow", "LicznikKar", "LicznikModyfikatorow", "LicznikDanychPakietow",
 	"LicznikPrzyznanychPunktow", "LicznikRozdanychPunktow", "LicznikCofnietychPunktow", "LicznikGemowStraznika" } do
 	kontener:SetAttribute(n, 0)
@@ -1070,63 +1071,7 @@ bohaterF.OnInvoke = function(gracz: any)
 	return nil
 end
 
------------------------------------------------------------------- trening (Workspace/TreningProba — tylko słuchamy)
-local function przyrostTreningu(gracz: any, info: any)
-	if typeof(gracz) ~= "Instance" or not gracz:IsA("Player") or gracz.Parent ~= Players then
-		return
-	end
-	local w = L.czystyPrzyrost(D, info)
-	if not w then
-		return
-	end
-	local s, n = w[1], w[2]
-	local p = profil(gracz)
-	-- granica jak w kontroli zapisu (D.limity.statystyka_maks): powyżej niej cały zapis profilu byłby odrzucany
-	-- (zle_wytrenowane) i gracz traciłby postęp całej sesji (przegląd 30.11.2026)
-	p.wytrenowane[s] = math.min(p.wytrenowane[s] + n, D.limity.statystyka_maks)
-	gracz:SetAttribute(D.trening.prefiks_wytrenowanych .. D.atrybuty_statystyk[s], p.wytrenowane[s])
-	local nazwa = D.atrybuty_statystyk[s]
-	local obecna = L.statystykaZ(D, gracz:GetAttribute(nazwa))
-	if obecna ~= nil then
-		ustawStatystyke(gracz, s, L.statystykaZ(D, obecna + n))
-	elseif statystykiWlaczone() then
-		p.baza = nil
-		zastosujBaze(gracz)
-	end
-	dolicz("LicznikTreningu")
-end
-
-local polaczenieTreningu: RBXScriptConnection? = nil
-local function podlaczTrening(k: Instance)
-	if k.Name ~= D.trening.kontener then
-		return
-	end
-	task.spawn(function()
-		local s = k:WaitForChild("Sygnaly", 15)
-		local e = s and s:WaitForChild(D.trening.sygnal, 15)
-		if not e or not e:IsA("BindableEvent") or not k.Parent then
-			return
-		end
-		if polaczenieTreningu then
-			polaczenieTreningu:Disconnect()
-		end
-		polaczenieTreningu = e.Event:Connect(function(gracz: any, info: any)
-			local ok, blad = pcall(przyrostTreningu, gracz, info)
-			if not ok then
-				warn(P .. "przyrost treningu: " .. tostring(blad))
-			end
-		end)
-		kontener:SetAttribute("TreningPodlaczony", true)
-		k.Destroying:Connect(function()
-			kontener:SetAttribute("TreningPodlaczony", false)
-		end)
-	end)
-end
-kontener:SetAttribute("TreningPodlaczony", false)
-for _, k in workspace:GetChildren() do
-	podlaczTrening(k)
-end
-workspace.ChildAdded:Connect(podlaczTrening)
+-- 30.11.2026: słuchacz treningu (Workspace/TreningProba/Sygnaly/PrzyrostStatystyki) usunięty — trening wypadł z gry
 
 ------------------------------------------------------------------ klient: "pokaz" (HUD znów widać — koniec ekranu walki)
 local ostatniePokaz: { [Player]: number } = {}
@@ -1206,20 +1151,9 @@ local function atrybutyDoZapisu(gracz: Player)
 end
 
 -- profil z zapisu → atrybuty gracza (przed podłączeniem słuchaczy; statystyki liczy potem zastosujBaze od nowa:
--- rozkład klasy dla poziomu + trening + rozdane punkty)
--- 27.11.2026 (limit treningu AFK, BALANS_2711.md): wytrenowane punkty każdej statystyki (profil „wytrenowane”) jako
--- atrybuty gracza D.trening.prefiks_wytrenowanych .. atrybut statystyki — serwer TreningAFK liczy z nich limit
-local function pokazWytrenowane(gracz: Player, p)
-	for s, nazwa in D.atrybuty_statystyk do
-		local v = p.wytrenowane[s] or 0
-		if gracz:GetAttribute(D.trening.prefiks_wytrenowanych .. nazwa) ~= v then
-			gracz:SetAttribute(D.trening.prefiks_wytrenowanych .. nazwa, v)
-		end
-	end
-end
-
+-- rozkład klasy dla poziomu + wytrenowane z zapisu + rozdane punkty)
+-- 30.11.2026: bez atrybutów Wytrenowane… (limit treningu AFK) — trening wypadł z gry
 local function zastosujProfil(gracz: Player, p)
-	pokazWytrenowane(gracz, p)
 	gracz:SetAttribute(A.poziom, p.poziom)
 	gracz:SetAttribute(A.xp, p.xp)
 	gracz:SetAttribute(A.zloto, p.zloto)
@@ -1358,11 +1292,6 @@ local function poWczytaniu(gracz: Player, stan: string, dane, powod: string?)
 end
 
 local function nowyGracz(gracz: Player)
-	for _, nazwa in D.atrybuty_statystyk do -- agent Karola, 27.11: wytrenowane od wejścia 0 (wczytany profil nadpisze)
-		if gracz:GetAttribute(D.trening.prefiks_wytrenowanych .. nazwa) == nil then
-			gracz:SetAttribute(D.trening.prefiks_wytrenowanych .. nazwa, 0)
-		end
-	end
 	if zapis and not zapis.wylaczony then
 		zapisy[gracz] = { stan = "wczytywanie", trwa = false, kolejka = {}, wyszedl = false, t0 = os.clock() }
 		gracz:SetAttribute("StanGraczaWczytany", false)

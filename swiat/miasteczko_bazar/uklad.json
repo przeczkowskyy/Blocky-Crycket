@@ -35,18 +35,17 @@
    -43.0,
    43.0
   ],
-  "sala_poza_polem": {
+  "zagroda_poza_polem": {
    "x": [
-    -119.0,
-    -95.0
+    -95.0,
+    -47.0
    ],
    "z": [
-    -58.0,
-    -10.0
+    -47.5,
+    -17.0
    ],
-   "zachodnia_sciana_od_z": -12.0,
-   "opis": "27.11.2026: zachodnia część dużej sali Training Center wychodzi poza pole gry (x < −95); zamykają ją ściany sali (z kolizją), więc niewidzialna ściana zachodnia biegnie dopiero od przedniego boku sali (z ≥ zachodnia_sciana_od_z), a siatka chodzenia obejmuje też tę skrzynkę; 28.11.2026: sala głębsza o 11 st w tył (33 st, +50%) i cały rząd o 7 st na północ — jej tylna część wychodzi za północny brzeg pola gry, więc północna niewidzialna ściana biegnie od wschodniego boku sali (x ≥ polnocna_sciana_od_x), a zachodnia od przedniego boku sali (z ≥ zachodnia_sciana_od_z) 29.11.2026 (sesja główna Karola i Pawła): sala zastąpiona OTWARTYM PLACEM TRENINGOWYM 46 × 42 st (budynki/training_center.py, PLAC_X/PLAC_Z) — skrzynka obejmuje cały plac (siatka chodzenia), ściany wokół placu stawia generuj.niewidzialne z training_center.sciany_placu(); zachodnia ściana pola gry od frontu placu (z −12), północna od wschodniej ściany placu za budynkiem (x −70,6).",
-   "polnocna_sciana_od_x": -70.6
+   "polnocna_sciana_od_x": -47.0,
+   "opis": "30.11.2026 (sesja główna Karola i Pawła: trening wypada z gry, na miejscu Training Center większa zagroda petów): sala i plac treningowy zniknęły razem ze skrzynką „sala_poza_polem”. Tył zagrody (wybieg 44 × 28 st, z od −45 do −17) wychodzi 2 st za północny brzeg pola gry — siatka chodzenia obejmuje tę skrzynkę, północna niewidzialna ściana biegnie od wschodniego płotu zagrody (x ≥ polnocna_sciana_od_x), a za tylnym płotem i na zachód od zagrody stoi osobna niewidzialna ściana (generuj.niewidzialne). Zachodnia ściana pola gry biegnie znów na całej długości."
   },
   "opis": "czesci_* = skrzynka na wszystkie części (x 72 = świat X 1066 = początek pasa Lasu); pole_gry = tam, gdzie chodzi gracz (niewidzialne ściany na brzegach)"
  },
@@ -90,6 +89,32 @@
    27.0
   ]
  },
+ "plac_handlarza": {
+  "x": [
+   -54.0,
+   -18.0
+  ],
+  "z": [
+   21.5,
+   40.4
+  ],
+  "wolne": {
+   "x": [
+    -42.5,
+    -28.5
+   ],
+   "z": [
+    22.5,
+    32.5
+   ]
+  },
+  "kier_frontu": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "opis": "30.11.2026 (sesja główna Karola i Pawła): w miejscu dawnej zagrody petów wybrukowany plac pod wózek handlarza — sklep za Robuxy buduje Paweł ze swoim agentem. Przy tylnej krawędzi dwa stragany („jablka” i „klocki”), środek wolny pod wózek (wolne: min. 14 × 10 st). Front placu ku uliczce (−z, północ). Znacznik `plac_handlarza` w znaczniki.json."
+ },
  "start": {
   "x": -4.0,
   "z": 3.0,
@@ -98,12 +123,13 @@
  },
  "budynki": [
   {
-   "id": "training_center",
-   "modul": "training_center",
-   "x": -58.5,
+   "id": "zagroda_petow",
+   "modul": "zagroda_petow",
+   "x": -70.0,
    "z": -31.0,
-   "ry": 3,
-   "rzad": "północ"
+   "ry": 0,
+   "rzad": "północ (zachód)",
+   "zmiana_3011": "30.11.2026 (sesja główna Karola i Pawła): zagroda przeniesiona na miejsce Training Center i powiększona — wybieg 44 × 28 st (było ok. 35 × 21), frontem na południe ku uliczce i placykowi studni; na dawnym miejscu zagrody plac handlarza (plac_handlarza)"
   },
   {
    "id": "karczma",
@@ -147,14 +173,6 @@
    "rzad": "północ"
   },
   {
-   "id": "zagroda_petow",
-   "modul": "zagroda_petow",
-   "x": -32.0,
-   "z": 31.0,
-   "ry": 176,
-   "rzad": "południe"
-  },
-  {
    "id": "brama_twierdzy",
    "modul": "brama_twierdzy_budowa",
    "x": 0.0,
@@ -171,6 +189,15 @@
    },
    "typ": "dzialka",
    "nazwa": "Brama Twierdzy — przejście na działkę gracza (Twierdza z kopalniami, D-049, D-063)"
+  },
+  {
+   "id": "kuznia",
+   "modul": "kuznia",
+   "x": 23.1,
+   "z": 30.2,
+   "ry": 180,
+   "rzad": "południe",
+   "zmiana_3011": "30.11.2026 (sesja główna: kowal dostaje własny budynek w ciągu sklep–mag–kowal): kuźnia 11 × 16 st naprzeciw sklepu maga, w miejscu straganu „klocki” (stragan na placu handlarza); szerzej się nie da — między Bramą Twierdzy a Wrotami lochów jest 12,2 st"
   },
   {
    "id": "brama_lochow",
@@ -203,7 +230,7 @@
    ],
    "typ": "ozdoba",
    "nazwa": "Studnia-pomnik Pierwszego Klocka (punkt orientacyjny)",
-   "zmiana": "26.11.2026 (zlecenie Karola: „fontanna zasłania wejście do siłowni”): z 0 → 6, cembrowina od z −2,2 zamiast −8,2 — przed otwartym frontem sali Training Center wolny pas ok. 15 st głębokości na całą szerokość sali"
+   "zmiana": "26.11.2026 (zlecenie Karola: „fontanna zasłania wejście do siłowni”): z 0 → 6, cembrowina od z −2,2 zamiast −8,2 — przed otwartym frontem sali Training Center wolny pas ok. 15 st głębokości na całą szerokość sali (30.11.2026: sali Training Center już nie ma — na jej miejscu zagroda petów)"
   },
   {
    "id": "brama_lesna",
@@ -226,25 +253,26 @@
    "towar": "chleby"
   },
   {
-   "x": -52.0,
-   "z": 27.8,
-   "ry": 177,
+   "x": -45.5,
+   "z": 37.0,
+   "ry": 181,
    "kolory": [
     "dach_karczma",
     "biel"
    ],
    "towar": "jablka",
-   "pominiety": "29.11.2026 (sesja główna: zagroda petów większa) — w tym miejscu jest rozszerzenie wybiegu zagrody; wpis zostaje, żeby nazwy grup pozostałych straganów się nie zmieniły"
+   "zmiana_3011": "30.11.2026: na placu handlarza (dawna zagroda), przy tylnej krawędzi"
   },
   {
-   "x": 23.0,
-   "z": 26.6,
-   "ry": 184,
+   "x": -25.5,
+   "z": 37.0,
+   "ry": 178,
    "kolory": [
     "dach_stajnia",
     "biel"
    ],
-   "towar": "klocki"
+   "towar": "klocki",
+   "zmiana_3011": "30.11.2026: z miejsca kuźni na plac handlarza (dawna zagroda), przy tylnej krawędzi"
   }
  ],
  "domy": [
@@ -260,7 +288,7 @@
    "sciana": "tynk_blekit",
    "dach": "dach_dom_ceglasty",
    "pochyl": 1,
-   "pominiety": "25.11.2026: w tym miejscu stoi sala treningowa Training Center (budynki/training_center.py); wpis zostaje, żeby pozostałe domy miały te same losowania"
+   "pominiety": "25.11.2026: w tym miejscu stała sala Training Center, od 30.11.2026 stoi tu zagroda petów (budynki/zagroda_petow.py); wpis zostaje, żeby pozostałe domy miały te same losowania"
   },
   {
    "id": "dom_placyk_pd",
@@ -287,7 +315,7 @@
    "sciana": "tynk_mieta",
    "dach": "dach_dom_ceglasty",
    "pochyl": -1,
-   "pominiety": "27.11.2026 (polecenie Pawła: duża sala Training Center „mniej więcej taki obszar” — sala i dom na zachód od niej): w tym miejscu stoi zachodnia część sali; wpis zostaje, żeby pozostałe domy miały te same losowania"
+   "zmiana_3011": "30.11.2026: wraca (sala Training Center zniknęła) — zamyka zachodnią pierzeję jak dom_zachod_pd"
   },
   {
    "id": "dom_zachod_pd",
@@ -402,6 +430,15 @@
    "sciana": "tynk_krem",
    "dach": "dach_dom_lupek",
    "wys": 19
+  },
+  {
+   "x": -106.0,
+   "z": -37.0,
+   "ry": 92,
+   "wariant": "c",
+   "sciana": "tynk_lawenda",
+   "dach": "dach_dom_ceglasty",
+   "wys": 21
   }
  ],
  "kulisy_domy_2": [
@@ -474,7 +511,7 @@
    "x": -46.25,
    "z": -21.6,
    "dl": 3.0,
-   "opis": "Training Center | karczma"
+   "opis": "zagroda | karczma (30.11.2026; wcześniej Training Center | karczma)"
   },
   {
    "x": 39.0,
@@ -486,19 +523,19 @@
    "x": -17.5,
    "z": 21.6,
    "dl": 3.6,
-   "opis": "zagroda | Brama Twierdzy"
-  },
-  {
-   "x": 17.0,
-   "z": 21.6,
-   "dl": 2.6,
-   "opis": "Brama Twierdzy | stragan"
+   "opis": "plac handlarza | Brama Twierdzy (30.11.2026; wcześniej zagroda | Brama Twierdzy)"
   },
   {
    "x": -71.3,
    "z": 21.6,
    "dl": 3.6,
    "opis": "stragany | dom placyku"
+  },
+  {
+   "x": -93.55,
+   "z": -17.6,
+   "dl": 2.9,
+   "opis": "zagroda | zachodni brzeg pola (30.11.2026): zamyka zaułek między zachodnim płotem zagrody a brzegiem pola"
   }
  ],
  "mury": [
@@ -532,11 +569,11 @@
     41.6
    ],
    "b": [
-    -45.2,
+    -16.6,
     41.6
    ],
    "wys": 10,
-   "opis": "za straganami"
+   "opis": "za straganami i placem handlarza (30.11.2026: do Bramy Twierdzy — dawniej tył zagrody)"
   },
   {
    "a": [
@@ -577,14 +614,14 @@
   {
    "a": [
     -101.5,
-    -10.0
+    -7.0
    ],
    "b": [
     -101.5,
-    7.0
+    8.0
    ],
    "wys": 11,
-   "opis": "zachód: od przedniego boku sali Training Center do domu placyku (27.11.2026: było od z −7 — między domami; mur w rogu pn.-zach. placyku (−95,5; −35 … −23,2) usunięty, stał w sali); 28.11.2026: od −19,4 (rząd północny o 7 st na północ); 29.11.2026: od −10 (front otwartego placu treningowego, który zastąpił salę)"
+   "opis": "zachód: między domami (30.11.2026: mur „od przedniego boku sali Training Center” usunięty razem z salą; dom zachodni północny wrócił, mur stoi znów między domami)"
   },
   {
    "a": [
@@ -621,22 +658,12 @@
    "strona": "pn"
   },
   {
-   "x": -66.0,
-   "z": -22.5,
-   "strona": "pn"
-  },
-  {
-   "x": -46.6,
+   "x": -52.6,
    "z": 23.2,
    "strona": "pd"
   },
   {
    "x": -17.5,
-   "z": 23.4,
-   "strona": "pd"
-  },
-  {
-   "x": 16.8,
    "z": 23.4,
    "strona": "pd"
   },
@@ -730,12 +757,12 @@
    "kolor": "dach_wylegarnia"
   },
   {
-   "do": "training_center",
-   "kolor": "dach_kolo"
-  },
-  {
    "do": "brama_lochow",
    "kolor": "dach_lochy"
+  },
+  {
+   "do": "kuznia",
+   "kolor": "dach_stajnia"
   }
  ],
  "cele_czasu": {
@@ -743,5 +770,6 @@
   "portal_s": 6.0,
   "opis": "z miejsca startu: do każdego sklepu ≤ 5 s, do portalu krain ≤ 6 s (sesja 16.11)"
  },
- "zmiana_2811": "28.11.2026 (D-168, Karol: „Duża przeróbka, lecimy”): plac większy o ok. 50% — rząd północny o 7 st na północ, południowy o 7 st na południe (uliczka 28 → 42 st, plac 34 × 40 → 38 × 54), budynki przy placu lekko obrócone frontem ku środkowi; kulisy odsunięte (za salą Training Center o 16 st, bo sala urosła o 11 st w tył); budynki w stylu low poly (styl.py); portal, Brama Twierdzy i Wrota lochów „w budowie”."
+ "zmiana_2811": "28.11.2026 (D-168, Karol: „Duża przeróbka, lecimy”): plac większy o ok. 50% — rząd północny o 7 st na północ, południowy o 7 st na południe (uliczka 28 → 42 st, plac 34 × 40 → 38 × 54), budynki przy placu lekko obrócone frontem ku środkowi; kulisy odsunięte (za salą Training Center o 16 st, bo sala urosła o 11 st w tył); budynki w stylu low poly (styl.py); portal, Brama Twierdzy i Wrota lochów „w budowie”.",
+ "zmiana_3011": "30.11.2026 (sesja główna Karola i Pawła: trening wypada z gry): Training Center (budynek, plac treningowy ze stanowiskami AFK, znaczniki training_center i trening_afk, kod koloru, łącznik z karczmą, mur zachodni od sali) zniknął; na jego miejscu większa zagroda petów (44 × 28 st); w miejscu dawnej zagrody plac handlarza z dwoma straganami; kowal dostał kuźnię naprzeciw sklepu maga (dawne stanowisko kowala przy Bramie Leśnej usunięte w swiat/kowal_proba); dom zachodni północny wrócił, w rogu pn.-zach. dom kulis."
 }

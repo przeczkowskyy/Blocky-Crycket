@@ -13,16 +13,18 @@ Sprawdza:
  3. granice: każda część w skrzynce z uklad.json (X ≤ 1066 — początek pasa Lasu), brak nachodzenia na Krzywe
     Miasteczko, stary las, oba prototypy walki i pas Lasu (skrzynki z swiat/biom_las/pas/plan_pasa.json); Baseplate
     — tylko styk (nic nie wchodzi w płytę głębiej niż 0,05);
- 4. chodzenie (siatka.py): każdy punkt E osiągalny ze startu, czasy biegu (sklepy ≤ 5 s, portal ≤ 6 s), wejścia
+ 4. chodzenie (siatka.py): każdy punkt E osiągalny ze startu, czasy biegu (sklepy, zagroda i kuźnia ≤ 5 s,
+    portal ≤ 6 s), wejścia
     ≥ 8 szer. (zalecane ≥ 10) i ≥ 10 wys., wolny pas 8 st przez całą uliczkę, wolne miejsce wokół każdego punktu E,
     podpowiedź E ≤ 10 st od stoiska (domyślny zasięg ProximityPrompt);
  5. sprzedawcy: Model z częścią „Korzeń” na początku i podgrupami Glowa / Tulow / Rece / Nogi;
  6. jakość: części za małe (< 0,2 ostrzeżenie, < 0,05 błąd) i za duże (> 2048), zakazane materiały, migotanie
     (pokrywające się płaszczyzny różnych kolorów, bez części niewidzialnych), duplikaty, Neon i przezroczystość;
- 7. znaczniki: start, portal, działka, zagroda z miejscami petów, tablica, Training Center z wejściem, sklepy, lochy,
-    Brama Leśna i połączenie z Lasem;
+ 7. znaczniki: start, portal, działka, zagroda z miejscami petów i tablicą limitu, tablica, kuźnia z wejściem, plac
+    handlarza (wolne miejsce pod wózek ≥ 14 × 10 bez części z kolizją), sklepy, lochy, Brama Leśna i połączenie z Lasem
+    (30.11.2026: bez Training Center);
  8. zielsko na placu (kepki_trawy.py, 29.11.2026): bez kolizji i cienia, bez tekstur, niskie, w budżecie ok. 300 części
-    i poza strefami gry (wnętrza budynków, ścieżki-kody, punkty E, wejścia, pas przed Training Center, korytarz do Lasu,
+    i poza strefami gry (wnętrza budynków, ścieżki-kody, punkty E, wejścia, plac handlarza, korytarz do Lasu,
     wybieg zagrody).
 """
 import argparse
@@ -209,7 +211,7 @@ def sprawdz_chodzenie(D, U, Z):
         d = S.droga_do(x, zz)
         t = d / v
         limit = cele["portal_s"] if z["typ"] == "portal" else (cele["sklep_s"] if z["typ"] in (
-            "sklep", "training_center", "zagroda") else None)
+            "sklep", "zagroda", "kuznia") else None)
         stan = "ok"
         if not math.isfinite(d):
             blad("punkt E %s nieosiągalny ze startu (siatka %s st, promień postaci %s)" % (z["id"], l1(S.krok), l1(siatka.PROMIEN)))
@@ -341,28 +343,67 @@ def sprawdz_znaczniki(Z):
     wsz = Z["wszystkie"]
     typy = {z["typ"] for z in wsz}
     ids = {z["id"] for z in wsz}
-    for t in ("start", "portal", "dzialka", "zagroda", "miejsce_peta", "tablica", "training_center", "sklep", "lochy",
-              "las", "polaczenie_las", "wejscie", "blokada"):
+    for t in ("start", "portal", "dzialka", "zagroda", "miejsce_peta", "tablica", "kuznia", "plac_handlarza",
+              "tablica_limitu", "sklep", "lochy", "las", "polaczenie_las", "wejscie", "blokada"):
         if t not in typy:
             blad("brak znacznika typu %s" % t)
-    for i in ("karczma", "mistrz_gier", "zbrojownia", "sklep_magiczny", "training_center", "zagroda_petow", "portal_krain",
-              "brama_twierdzy", "tablica_ranking", "brama_lesna", "polaczenie_las", "wejscie_TrainingCenter", "start"):
+    for i in ("karczma", "mistrz_gier", "zbrojownia", "sklep_magiczny", "zagroda_petow", "portal_krain", "kuznia",
+              "wejscie_Kuznia", "plac_handlarza", "zagroda_tablica_limitu", "brama_twierdzy", "tablica_ranking",
+              "brama_lesna", "polaczenie_las", "start"):
         if i not in ids:
             blad("brak znacznika %s" % i)
     for z in wsz:
         if z["typ"] == "sklep" and not z.get("sklep"):
             blad("sprzedawca %s bez identyfikatora sklepu" % z["id"])
+        if z["id"] in ("training_center", "trening_afk") or z["typ"] == "training_center":
+            blad("znacznik Training Center %s — trening wypadł z gry 30.11.2026" % z["id"])
+    for k in ("training_center", "trening_afk"):
+        if k in Z:
+            blad("blok %s w znaczniki.json — trening wypadł z gry 30.11.2026" % k)
+    ph = next((z for z in wsz if z["typ"] == "plac_handlarza"), None)
+    if ph:
+        ww = ph.get("wolne_wymiary") or [0, 0]
+        if ww[0] < 14.0 or ww[1] < 10.0:
+            blad("plac handlarza: wolne miejsce pod wózek %s × %s (min. 14 × 10)" % (l1(ww[0]), l1(ww[1])))
+        info.append("plac handlarza: środek %s (bazar), %s × %s st, wolne pod wózek %s × %s, front %s" % (
+            [round(v, 1) for v in ph["bazar"]], l1(ph["wymiary"][0]), l1(ph["wymiary"][1]), l1(ww[0]), l1(ww[1]),
+            ph.get("kier")))
+
+
+def sprawdz_plac_handlarza(D, U):
+    """30.11.2026: w miejscu pod wózek handlarza (uklad.json → plac_handlarza.wolne) nie stoi nic z kolizją ani nic
+    wyższego niż płyty placu (wózek postawi agent Pawła)."""
+    ph = U.get("plac_handlarza")
+    if not ph:
+        blad("brak placu handlarza w uklad.json")
+        return
+    from swiat.biblioteka.scena import macierz_obrotu
+    X0, Z0 = U["swiat"]["X0"], U["swiat"]["Z0"]
+    (x0, x1), (z0, z1) = ph["wolne"]["x"], ph["wolne"]["z"]
+    y_bruk = U["poziomy"]["bruk"]
+    zle = []
+    for c in D["czesci"]:
+        x, y, z = c[2] - X0, c[3], c[4] - Z0
+        R = macierz_obrotu(math.degrees(c[5]), math.degrees(c[6]), math.degrees(c[7]))
+        pol = [(abs(R[i][0]) * c[8] + abs(R[i][1]) * c[9] + abs(R[i][2]) * c[10]) / 2.0 for i in range(3)]
+        if x + pol[0] <= x0 or x - pol[0] >= x1 or z + pol[2] <= z0 or z - pol[2] >= z1:
+            continue
+        if y + pol[1] <= y_bruk + 0.2 or y - pol[1] > 30.0 or "Niewidzialna" in c[14]:
+            continue                                  # bruk, płyty placu i to, co wysoko (girlandy, chmury)
+        zle.append(c[14])
+    if zle:
+        blad("plac handlarza: w miejscu pod wózek stoją części: %s" % sorted(set(zle))[:6])
+    info.append("plac handlarza: miejsce pod wózek %s × %s st wolne: %s" % (l1(x1 - x0), l1(z1 - z0), "tak" if not zle else "NIE"))
 
 
 # --------------------------------------------------------------------------- 8. zielsko na placu (kepki_trawy.py)
 def sprawdz_zielsko(D, U, Z):
     """Kępki trawy, chwasty, kwiatki i kamyki (grupa Rekwizyty/Zielsko, 29.11.2026): bez kolizji i cienia, bez tekstur,
     w budżecie, niskie, w polu gry i POZA strefami gry: wnętrza i obrysy budynków, ścieżki-kody, punkty E, otwory wejść,
-    pas 8 × 10 st przed Training Center (test 6a trening_proba), przejście do Bramy Leśnej i korytarz do Lasu, wybieg
+    plac handlarza (30.11.2026; dawniej pas przed Training Center), przejście do Bramy Leśnej i korytarz do Lasu, wybieg
     zagrody. Geometria liczona niezależnie od generatora (z czesci.json, uklad.json i znaczników)."""
     from swiat.miasteczko_bazar import kepki_trawy as KT
     from swiat.miasteczko_bazar.generuj import Obrys
-    from swiat.miasteczko_bazar.budynki import training_center as TC
     X0, Z0 = U["swiat"]["X0"], U["swiat"]["Z0"]
     zg = {i for i, g in enumerate(D["grupy"]) if g.endswith("/" + KT.GRUPA)}
     wiersze = [(i, c) for i, c in enumerate(D["czesci"]) if c[1] in zg]
@@ -394,12 +435,7 @@ def sprawdz_zielsko(D, U, Z):
     zagroda = [o for o in obrysy if o.nazwa.startswith("ZagrodaPetow")]
     kody = [c for c in D["czesci"] if D["grupy"][c[1]].endswith("/Uliczka/Kody")]
     bz = [float(b["z"]) for b in U["budynki"] if b.get("modul") == "brama_lesna"][0]
-    # pas przed Training Center (jak test_6a_pas_przed_sala): 8 × 10 st przed środkiem wejścia z placyku
-    tcb = [b for b in U["budynki"] if b["id"] == "training_center"][0]
-    rt = math.radians(tcb["ry"])
-    fx = tcb["x"] + ((TC.WEJSCIE_SALI[0] + TC.WEJSCIE_SALI[1]) / 2.0) * math.cos(rt) + TC.SALA_Z[1] * math.sin(rt)
-    fz = tcb["z"] - ((TC.WEJSCIE_SALI[0] + TC.WEJSCIE_SALI[1]) / 2.0) * math.sin(rt) + TC.SALA_Z[1] * math.cos(rt)
-    nx_, nz_, tx_, tz_ = math.sin(rt), math.cos(rt), math.cos(rt), -math.sin(rt)
+    ph = U.get("plac_handlarza") or {"x": [0.0, 0.0], "z": [0.0, 0.0]}
     punkty_e = [(z["id"], z[k][0] - X0, z[k][2] - Z0) for z in Z["wszystkie"] if z["typ"] != "wejscie"
                 for k in ("swiat", "stoisko") if k in z and z[k][1] <= 1.5]
     wejscia = [z for z in Z["wszystkie"] if z["typ"] == "wejscie"]
@@ -436,9 +472,8 @@ def sprawdz_zielsko(D, U, Z):
             if abs(dx * kx + dz * kz) < 3.0 and abs(-dx * kz + dz * kx) < w["szer"] / 2.0 + 0.4:
                 zle("w otworze wejścia (%s)" % w["budynek"], c)
                 break
-        dx, dz = x - fx, z - fz
-        if -0.5 <= dx * nx_ + dz * nz_ <= 10.5 and abs(dx * tx_ + dz * tz_) <= 5.0:
-            zle("w pasie 8 × 10 st przed Training Center", c)
+        if ph["x"][0] - 0.5 <= x <= ph["x"][1] + 0.5 and ph["z"][0] - 0.5 <= z <= ph["z"][1] + 0.5:
+            zle("na placu handlarza", c)
         if x >= 48.0 and abs(z - bz) <= 9.0:
             zle("na przejściu do Bramy Leśnej / w korytarzu do Lasu", c)
         if any(Obrys(o.nazwa, o.x, o.z, math.degrees(math.atan2(o.s, o.c)), 2 * o.w, 2 * o.d, 2.4).zawiera(x, z) for o in zagroda):
@@ -448,7 +483,7 @@ def sprawdz_zielsko(D, U, Z):
     if wys_max > 1.4:
         blad("zielsko za wysokie: %s st nad brukiem (maks. 1,4)" % l1(wys_max))
     info.append("zielsko na placu: %d części (limit %d), najwyższa %s st nad brukiem, bez kolizji, cienia i tekstur, poza strefami "
-                "gry (wnętrza budynków, kody, punkty E, wejścia, pas przed Training Center, korytarz do Lasu, wybieg zagrody): %s" % (
+                "gry (wnętrza budynków, kody, punkty E, wejścia, plac handlarza, korytarz do Lasu, wybieg zagrody): %s" % (
                     len(wiersze), KT.TWARDY, l1(wys_max), "tak" if not naruszenia else "NIE"))
 
 
@@ -526,6 +561,7 @@ def main():
     sprawdz_sprzedawcow(D, Z)
     sprawdz_jakosc(D)
     sprawdz_znaczniki(Z)
+    sprawdz_plac_handlarza(D, U)
     sprawdz_zielsko(D, U, Z)
     sprawdz_przenikanie(D)
     if not a.krotko:

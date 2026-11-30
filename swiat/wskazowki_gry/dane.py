@@ -27,7 +27,7 @@ if TU not in sys.path:
     sys.path.insert(0, TU)
 import logika_wskazowek as LW  # noqa: E402
 
-CELE = {"teleport", "potwor", "straznik", "kamien", "trener", "brama", "jajko", "kowal", None}
+CELE = {"teleport", "potwor", "straznik", "kamien", "brama", "jajko", "kowal", None}   # 30.11.2026: bez „trener”
 # napisy dla twórców nie mogą trafić na ekran gracza (raport przejścia gry 17.11.2026)
 TWORCY = re.compile(r"D-0\d\d|Paweł|Karol|próba|\btest|TYMCZASOW|bez zapisu|atrybut|placeholder|w budowie", re.I)
 
@@ -60,7 +60,7 @@ def sprawdz(D):
         if k["tekst"].count("%d") > 1 or ("%" in k["tekst"].replace("%d", "")):
             raise BladDanych("krok %s: w tekście wolno tylko jedno %%d" % kid)
     potrzebne = {"a_teleport", "b_potwor", "c_poziomy", "c_poziomy_miasto", "c_straznik", "c_straznik_miasto",
-                 "d_trening", "d_trening_miasto", "d_slabszy", "e_brama", "e_brama_miasto", "e_dalej", "e_koniec"}
+                 "d_slabszy", "e_brama", "e_brama_miasto", "e_dalej", "e_koniec"}
     brak = potrzebne - set(kroki)
     if brak:
         raise BladDanych("brak kroków: %s" % sorted(brak))

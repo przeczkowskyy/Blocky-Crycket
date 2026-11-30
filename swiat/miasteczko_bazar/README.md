@@ -1,5 +1,19 @@
 # Miasteczko jako ciasny bazar — scena z klocków
 
+> **30.11.2026 — miasteczko bez treningu (sesja główna Karola i Pawła).** Training Center zniknął w całości (budynek,
+> plac treningowy ze stanowiskami AFK, moduł `budynki/training_center.py` — w historii gita, znaczniki `training_center`
+> i `trening_afk`, kod koloru, łącznik z karczmą, mur zachodni od sali, skrzynka `sala_poza_polem`). Na jego miejscu
+> **większa zagroda petów** (`budynki/zagroda_petow.py`, wybieg 44 × 28 st frontem na południe, ten sam język wizualny
+> z 29.11, osiem miejsc petów rozstawionych proporcjonalnie, tablica `TablicaLimitu` przy przejściu — znacznik
+> `zagroda_tablica_limitu`); tył zagrody wychodzi 2 st za północny brzeg pola, więc `granice.zagroda_poza_polem`
+> i osobna niewidzialna ściana za zagrodą. W miejscu dawnej zagrody **plac handlarza** (`uklad.json → plac_handlarza`,
+> znacznik `plac_handlarza`: środek, wymiary, wolne miejsce pod wózek 14 × 10, front ku uliczce) z dwoma straganami przy
+> tylnej krawędzi — wózek sklepu za Robuxy stawia agent Pawła. **Kuźnia** (`budynki/kuznia.py`, 11 × 16 st — szerzej się
+> nie da między Bramą Twierdzy a Wrotami lochów) naprzeciw sklepu maga, w miejscu straganu „klocki”; kowala i jego E
+> stawia `swiat/kowal_proba` (ustawienia `kuznia.model = "mapa"`), dawne stanowisko przy Bramie Leśnej usunięte.
+> Dom zachodni północny wrócił, w rogu pn.-zach. dom kulis. Podglądy: `podglad/*_3011.jpg`. Wiersze niżej opisują
+> stan sprzed tej zmiany.
+
 Pierwszy blok pasa świata (D-075): ciasny bazar ze sklepami, do których się wchodzi (D-084, D-085), portalem do krain,
 przejściem na działkę, zagrodą petów, tablicą z rankingiem i Bramą Leśną na styku z pasem Lasu. Status: **propozycja**
 (16/17.11.2026). Projekt, uzasadnienia i wybory do decyzji: [PROJEKT.md](PROJEKT.md).

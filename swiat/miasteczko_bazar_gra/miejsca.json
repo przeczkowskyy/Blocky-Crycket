@@ -29,8 +29,6 @@
      "obiekt": "Mage", "akcja_tekst": "Shop", "postac": "Mag", "dymek": "Mage: the shop is still closed."},
     {"id": "zbrojownia", "znacznik": "sklepy/zbrojownia", "akcja": "okno", "hud": "Shop", "gui": null, "npc": "zbrojmistrz",
      "obiekt": "Armorer", "akcja_tekst": "Shop", "postac": "Zbrojmistrz", "dymek": "Armorer: weapons and armor coming soon."},
-    {"id": "training_center", "znacznik": "training_center", "akcja": "okno", "hud": null, "gui": null, "npc": "trener",
-     "obiekt": "Trainer", "akcja_tekst": "Train", "postac": "Trener", "dymek": "Trainer: training is closed right now."},
     {"id": "zagroda_petow", "znacznik": "zagroda/punkt_e", "akcja": "okno", "hud": "Pets", "gui": null, "npc": "opiekunka",
      "obiekt": "Keeper", "akcja_tekst": "Pet Pen", "postac": "Opiekunka", "dymek": "Keeper: the pet pen is still closed."},
     {"id": "dzialka", "znacznik": "dzialka", "akcja": "okno", "hud": null, "gui": null,
@@ -51,6 +49,9 @@
              "promien_spirali": 3.0, "poszerzenie_kamery": 32,
              "opis": "29.11.2026 (sesja główna: portal „dużo większy”, cząsteczki, „gracza tak wciąga, pożera”): efekty klienta (zrodla/EfektyPortalu.luau) — nazwy części mapy do obracania i kołysania (kopie u gracza), zasięg w st, obroty wiru w rad/s (zwykle i przy wciąganiu), kołysanie odłamków w st, iskry na sekundę, kolory, czas wciągnięcia w s, promień spirali w st, poszerzenie kąta kamery w stopniach; środek wiru i kierunek ze znacznika portal_krain_wir"},
   "pominiete": {
+    "kuznia": "kuźnia (30.11.2026, swiat/miasteczko_bazar/budynki/kuznia.py): E kowala i jego model stawia pakiet swiat/kowal_proba (KowalProba/Kuznia/E) — znacznik mapy służy czasom biegu i ustawieniom kowala",
+    "plac_handlarza": "plac pod wózek handlarza (30.11.2026) — sklep za Robuxy buduje Paweł ze swoim agentem; na razie bez E",
+    "zagroda_tablica_limitu": "pusta deska przy przejściu zagrody (30.11.2026) — licznik petów podepnie osobna praca, bez E",
     "studnia_pomnik": "punkt orientacyjny, nie sprzedawca ani przejście — bez E (zadanie wymienia 11 miejsc)",
     "zagroda_miejsce_1..6": "miejsca na odstawione pety — dla okna zagrody (Paweł), bez E",
     "tablica_ranking": "powierzchnia na napis — dostaje SurfaceGui z rankingiem, nie E",

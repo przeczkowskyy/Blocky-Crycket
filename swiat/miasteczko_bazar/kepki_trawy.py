@@ -11,7 +11,8 @@ Jak działa (bez ręcznych współrzędnych — cały układ miasteczka czyta si
   1. z części sceny (niskie bryły wokół ziemi, kolizja albo nie) powstaje siatka zajętości 0,25 st, z etykietą rodzaju
      przeszkody (mur, ławka, latarnia, fontanna, stragan, rekwizyt, pień, budynek);
   2. strefy bez zielska: wnętrza budynków, ścieżki-kody i start (z marginesem), punkty E i wejścia (znaczniki),
-     pas przed Training Center (test 6a trening_proba), przejście do Bramy Leśnej i korytarz do Lasu, wybieg zagrody;
+     plac handlarza (30.11.2026; dawniej pas przed Training Center), przejście do Bramy Leśnej i korytarz do Lasu,
+     wybieg zagrody;
   3. miejsca przy przeszkodach (0,4–1,2 st od krawędzi) dostają wagę rosnącą z „zamknięciem” otoczenia (kąty i zakamarki
      ważą najwięcej) i malejącą z odległością od startu; grupki losuje się z własnym ziarnem, z odstępem min. 3 st, z
      gwarancją dla rodzajów przeszkód (latarnie, ławki, fontanna, beczki i skrzynie, stragany, schodki, pnie, mury) oraz
@@ -315,17 +316,11 @@ def zbuduj_siatke(s, U, obrysy, X0, Z0):
             if k in z and z[k][1] <= 1.5:
                 r = 5.0 if z["typ"] in ("las", "polaczenie_las") else 4.2
                 S.kolo(z[k][0] - X0, z[k][2] - Z0, r, S.zak)
-    # pas przed Training Center (test 6a trening_proba): 8 × 10 st przed frontem sali, z zapasem
-    from swiat.miasteczko_bazar.budynki import training_center as TC
-    b = [x for x in U["budynki"] if x["id"] == "training_center"][0]
-    r = math.radians(b["ry"])
-
-    def tc(xm, zm):
-        return (b["x"] + xm * math.cos(r) + zm * math.sin(r), b["z"] - xm * math.sin(r) + zm * math.cos(r))
-    f = tc((TC.WEJSCIE_SALI[0] + TC.WEJSCIE_SALI[1]) / 2.0, TC.SALA_Z[1])
-    n, t = (math.sin(r), math.cos(r)), (math.cos(r), -math.sin(r))
-    rog = [(f[0] + d * n[0] + w * t[0], f[1] + d * n[1] + w * t[1]) for d, w in ((-1.5, -6.5), (-1.5, 6.5), (12.5, 6.5), (12.5, -6.5))]
-    S.wielokat(rog, S.zak, 1)
+    # 30.11.2026: plac handlarza (miejsce pod wózek sklepu za Robuxy) — bez zielska na całym placu, z zapasem
+    ph = U.get("plac_handlarza")
+    if ph:
+        (x0, x1), (z0, z1) = ph["x"], ph["z"]
+        S.wielokat([(x0 - 1.0, z0 - 1.0), (x1 + 1.0, z0 - 1.0), (x1 + 1.0, z1 + 1.0), (x0 - 1.0, z1 + 1.0)], S.zak, 1)
     # przejście do Bramy Leśnej i korytarz do Lasu
     bz = [float(x["z"]) for x in U["budynki"] if x.get("modul") == "brama_lesna"][0]
     S.wielokat([(48.0, bz - 9.0), (80.0, bz - 9.0), (80.0, bz + 9.0), (48.0, bz + 9.0)], S.zak, 1)

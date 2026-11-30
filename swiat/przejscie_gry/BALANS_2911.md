@@ -1,5 +1,7 @@
 # Balans 29.11 — bronie puli, zestawy zbroi (D-173), potwory: stan gry i warianty A / B
 
+> **DO PRZELICZENIA PO ZMIANACH Z 30.11.2026.** Sesja główna 30.11: trening (stanowiska AFK, sklep trenera, mini-gry) wypadł z gry — statystyki idą z przedmiotów, drzewka i petów. Liczby niżej opisują stan sprzed tej zmiany; nie stroić ich, balans będzie przeliczony po wszystkich zmianach.
+
 > **PROPOZYCJA, NIE KANON.** Liczone offline (port silnika walki, dane czytane z plików gry 29.11), bez Studio.
 > Żadne pliki gry nie zostały zmienione — warianty to zmiany na kopii danych w symulatorze. Wdrożenie dopiero po
 > wyborze Karola (D-165–D-173 mają jeden podpis — czekają na Pawła). Autor: agent Karola, 29.11.2026.

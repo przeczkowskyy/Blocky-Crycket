@@ -262,20 +262,47 @@ def polozenie_kuzni(U):
     return kz, e, kowal, (X0, Z0)
 
 
+def _czesci_kuzni_mapy(kz):
+    """30.11.2026: części kuźni z mapy bazaru (czesci.json, grupa kz["grupa_mapy"] i jej podgrupy) → lista wierszy."""
+    d = _json(os.path.join(BAZAR, "czesci.json"))
+    g = kz.get("grupa_mapy", "Kuznia")
+    ok = {i for i, n in enumerate(d["grupy"]) if n.split("/")[2:3] == [g]}
+    w = [c for c in d["czesci"] if c[1] in ok]
+    if not w:
+        raise BladDanych("w czesci.json bazaru nie ma kuźni (grupa %s) — najpierw python -B swiat/miasteczko_bazar/generuj.py" % g)
+    return w
+
+
+def _zakres_mapy(kz):
+    """Zakres (min, max) części kuźni mapy w świecie — jak Scena.statystyki()["zakres"]."""
+    from swiat.biblioteka.scena import macierz_obrotu
+    mn, mx = [1e9] * 3, [-1e9] * 3
+    for c in _czesci_kuzni_mapy(kz):
+        R = macierz_obrotu(math.degrees(c[5]), math.degrees(c[6]), math.degrees(c[7]))
+        pol = [(abs(R[i][0]) * c[8] + abs(R[i][1]) * c[9] + abs(R[i][2]) * c[10]) / 2.0 for i in range(3)]
+        for i in range(3):
+            mn[i] = min(mn[i], c[2 + i] - pol[i])
+            mx[i] = max(mx[i], c[2 + i] + pol[i])
+    return {"min": [round(v, 3) for v in mn], "max": [round(v, 3) for v in mx]}
+
+
 def sprawdz_miejsce(U, kz, e, X0Z0, scena):
-    """Obrys kuźni (z częściami obróconymi) bez cudzych części bazaru, poza pasem uliczki, punkt E z odstępem."""
+    """Obrys kuźni (z częściami obróconymi) bez cudzych części bazaru, poza pasem uliczki, punkt E z odstępem.
+    30.11.2026: przy kz["model"] == "mapa" kuźnię stawia mapa bazaru — zakres z jej części, bez kontroli wysokości
+    i cudzych części (to są części tej kuźni); odstęp E i pas uliczki jak dotąd."""
     from swiat.biblioteka.scena import macierz_obrotu
     X0, Z0 = X0Z0
-    st = scena.statystyki()["zakres"]
+    mapa = kz.get("model") == "mapa"
+    st = _zakres_mapy(kz) if mapa else scena.statystyki()["zakres"]
     mn, mx = st["min"], st["max"]
     uw = []
-    if mx[1] > kz["y_podlogi"] + kz["wysokosc_maks"]:
+    if not mapa and mx[1] > kz["y_podlogi"] + kz["wysokosc_maks"]:
         uw.append("kuźnia za wysoka (%.1f > %.1f — girlandy bazaru)" % (mx[1], kz["y_podlogi"] + kz["wysokosc_maks"]))
     if min(abs(mn[2] - Z0), abs(mx[2] - Z0)) < kz["pas_uliczki"] or (mn[2] - Z0) * (mx[2] - Z0) < 0:
         uw.append("kuźnia w środkowym pasie uliczki (|z| < %.0f)" % kz["pas_uliczki"])
     d = _json(os.path.join(BAZAR, "czesci.json"))
     kolizje = []
-    for c in d["czesci"]:
+    for c in ([] if mapa else d["czesci"]):
         ks, g, x, y, z, rx, ry, rz, sx, sy, sz = c[:11]
         R = macierz_obrotu(math.degrees(rx), math.degrees(ry), math.degrees(rz))
         pol = [(abs(R[i][0]) * sx + abs(R[i][1]) * sy + abs(R[i][2]) * sz) / 2.0 for i in range(3)]
@@ -310,9 +337,22 @@ def _e(zn, sciezka):
 
 
 def scena_kuzni(U):
+    """Scena części kuźni tego pakietu. 30.11.2026: przy kz["model"] == "mapa" kuźnię z klocków stawia mapa bazaru —
+    tu zostają tylko niewidzialne zaczepy efektów (nazwy z kz["zaczepy_z_mapy"]: żar → światło i ogień, sztaba → iskry,
+    szyld → napis) w miejscach części mapy o tych nazwach, o włos grubsze (napis nie miga na licu deski)."""
     import kuznia
     kz, e, kowal, x0z0 = polozenie_kuzni(U)
-    s = kuznia.scena(kz["srodek_swiat"], kz["ry"], "Workspace/" + U["kontener"])
+    if kz.get("model") != "mapa":
+        s = kuznia.scena(kz["srodek_swiat"], kz["ry"], "Workspace/" + U["kontener"])
+        return s, kz, e, kowal, x0z0
+    from swiat.biblioteka.scena import Scena
+    s = Scena("Workspace/" + U["kontener"], paleta=kuznia.KOLORY)
+    nazwy = set(kz.get("zaczepy_z_mapy", ()))
+    with s.grupa("Kuznia/Zaczepy"), s.cechy(kolizja=False, cien=False):
+        for c in _czesci_kuzni_mapy(kz):
+            if c[14] in nazwy:
+                s.blok(c[14], (c[2], c[3], c[4]), (c[8] + 0.04, c[9] + 0.04, c[10] + 0.04), c[11], alfa=1.0,
+                       rot=tuple(math.degrees(v) for v in c[5:8]))
     return s, kz, e, kowal, x0z0
 
 

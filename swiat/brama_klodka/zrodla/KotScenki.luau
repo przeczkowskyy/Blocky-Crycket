@@ -3,7 +3,8 @@
 	Kot to model kota ras Pawła (Workspace/KotyRasSwiatLokalne/<gracz>, KotRasySwiatClient) albo — bez niego — awatar.
 	Ruch łap: klipy jako KeyframeSequence na stawach awatara R15 (rejestrowane w KeyframeSequenceProvider — działa
 	w Studio, jak klipy kotów ras). Kot ras przepisuje pozę stawów awatara, gdy skrypt Animate postaci jest wyłączony
-	(ta sama droga co trening AFK) — pliki Pawła bez zmian; bez kota widać zwykły awatar.
+	(gałąź „skrypt przejął awatara” w KotRasySwiatClient; dawniej używał jej też trening AFK, który wypadł z gry
+	30.11.2026) — bez kota widać zwykły awatar.
 
 		Kot.kotGracza() → model kota (albo nil), prawa łapa (BasePart), głowa
 		Kot.ruch(kontener) → r; r:graj(nazwa, przejscie), r:oddaj() (Animate wraca); klipy: lapie, skok, wisi, machanie

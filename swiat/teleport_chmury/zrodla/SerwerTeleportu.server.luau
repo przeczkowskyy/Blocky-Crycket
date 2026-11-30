@@ -404,8 +404,9 @@ local function przenies(gracz: Player, id: string, pid: string?): any
 	if not postac or not humanoid or humanoid.Health <= 0 or not korzen or not korzen:IsA("BasePart") then
 		return { ok = false, powod = "brak_postaci" }
 	end
-	-- postać zakotwiczona (trening na macie, scenka, przelot innego pakietu): nie przenosimy (przegląd 30.11.2026)
-	if gracz:GetAttribute("TreningAFK") ~= nil or korzen.Anchored then
+	-- postać zakotwiczona (scenka, przelot innego pakietu): nie przenosimy (przegląd 30.11.2026; bez TreningAFK —
+	-- trening wypadł z gry)
+	if korzen.Anchored then
 		return { ok = false, powod = "postac_zajeta" }
 	end
 	w.wTrakcie = true

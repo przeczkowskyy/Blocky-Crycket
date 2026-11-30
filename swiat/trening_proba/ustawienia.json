@@ -1,6 +1,7 @@
 {
   "opis": "Training Center — próba mini-gier (PROPOZYCJA). Jedyne źródło ustawień pakietu swiat/trening_proba: dane.py → zrodla/DaneTreningu.luau, scena.py → elementy gier, scenerie.py → scenerie krain (D-108). Liczby oznaczone w PROJEKT.md jako „przyjęte, do zmiany”.",
-  "status": "propozycja",
+  "status": "odlozone",
+  "odlozone": "30.11.2026 — sesja główna Karola i Pawła: trening wypada z Blocky & Crycket („zostaje w szufladzie na inną grę”). Pakiet nie jest wdrażany, nie wchodzi do regresji ani prób innych pakietów; Training Center zniknął z miasteczka (na jego miejscu zagroda petów). Kod stanowisk AFK: szuflada/trening_afk/.",
   "kontener": "TreningProba",
   "prefiks": "[TreningProba] ",
   "zdarzenie_okien": "OknoMiejsca",

@@ -3,6 +3,12 @@ status: propozycja
 ---
 # Kowal na próbę — przedmioty z liczbami, łup, rozbiórka i ulepszanie (D-102, D-051)
 
+> **30.11.2026 — kowal w nowej kuźni (sesja główna Karola i Pawła: „ciąg sklep–mag–kowal”).** Kuźnię z klocków stawia
+> teraz mapa bazaru (`swiat/miasteczko_bazar/budynki/kuznia.py`, rząd południowy naprzeciw sklepu maga). Ten pakiet
+> (`ustawienia.json → kuznia.model = "mapa"`) stawia tylko kowala za kowadłem mapy, punkt E i niewidzialne zaczepy efektów
+> (żar, sztaba, napis szyldu) w miejscach części mapy; własna kuźnia 9 × 8,5 przy Bramie Leśnej zniknęła
+> (`kuznia/czesci.json` = same zaczepy). Test 4b sprawdza, że młot trafia w blat kowadła mapy.
+
 **Status: propozycja (prototyp w Studio), nie kanon.** Zlecenie z sesji głównej 17.11 (temat 5, D-102: „Dajemy Kowala…
 proszę o pracę i logikę Kowala”). Wszystkie liczby i zasady z listy „Przyjęte, do zmiany” czekają na Karola i Pawła.
 Działa tylko w Studio (strażnik `RunService:IsStudio()`; poza Studio serwer usuwa kontener). Przed publikacją miejsca:

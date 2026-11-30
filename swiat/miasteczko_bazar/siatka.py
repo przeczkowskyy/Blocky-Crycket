@@ -58,10 +58,10 @@ class Siatka:
     def __init__(self, dane, U, krok=KROK, promien=PROMIEN):
         self.X0, self.Z0 = U["swiat"]["X0"], U["swiat"]["Z0"]
         g = U["granice"]
-        sp = g.get("sala_poza_polem")           # 27.11.2026: część sali Training Center za zachodnim brzegiem pola
+        sp = g.get("zagroda_poza_polem")        # 30.11.2026: tył zagrody petów za północnym brzegiem pola (dawniej sala TC)
         self.x0 = min(g["pole_gry_x"][0], sp["x"][0] if sp else 1e9) - 3.0
         self.x1 = g["pole_gry_x"][1] + 3.0
-        # 28.11.2026: sala głębsza wychodzi też za północny brzeg pola — siatka obejmuje całą jej skrzynkę
+        # skrzynka poza polem (tył zagrody) — siatka obejmuje ją całą
         self.z0 = min(g["pole_gry_z"][0], sp["z"][0] if sp else 1e9) - 3.0
         self.z1 = g["pole_gry_z"][1] + 3.0
         self.krok = krok
