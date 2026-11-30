@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót deb1089c2044.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót c2ffe33e131c.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "deb1089c2044"
+D.skrot = "c2ffe33e131c"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -534,7 +534,33 @@ D.klasy["zwiadowca"] = {
 		{
 			id = "pula",
 			nazwa = "broń Lv 1–10",
-			przedmioty = { "zwiad_proca_z_galezi", "zwiad_luk_z_wieszaka", "zwiad_noz_do_masla", "zwiad_sztylet_z_szyszki", "zwiad_luk_tropiciela" },
+			przedmioty = {
+				"zwiad_proca_z_galezi",
+				"zwiad_luk_z_wieszaka",
+				"zwiad_noz_do_masla",
+				"zwiad_sztylet_z_szyszki",
+				"zwiad_luk_tropiciela",
+				"zwiad_kaptur_z_worka",
+				"zwiad_kurtka_z_kory",
+				"zwiad_pasek_z_pnacza",
+				"zwiad_rekawiczki_bez_palcow",
+				"zwiad_trampki_wiewiorki",
+				"zwiad_czapka_grzybiarza",
+				"zwiad_kamizelka_z_kieszeniami",
+				"zwiad_lapcie_z_lyka",
+				"zwiad_pas_zbieracza",
+				"zwiad_rekawice_zbieracza_jagod",
+				"zwiad_kubrak_drwala",
+				"zwiad_mokasyny_z_lisci",
+				"zwiad_opaska_z_lopianu",
+				"zwiad_opaski_lucznika",
+				"zwiad_pas_z_szyszkami",
+				"zwiad_buty_klusownika",
+				"zwiad_kaptur_klusownika",
+				"zwiad_pas_klusownika",
+				"zwiad_plaszcz_z_mchu",
+				"zwiad_rekawice_z_pajeczyny",
+			},
 		},
 	},
 }
@@ -760,7 +786,33 @@ D.klasy["mag"] = {
 		{
 			id = "pula",
 			nazwa = "broń Lv 1–10",
-			przedmioty = { "mag_rozdzka_z_patyka", "mag_kostur_z_miotly", "mag_walek_czarodziejski", "mag_rozdzka_ze_swieczki", "mag_kostur_ucznia" },
+			przedmioty = {
+				"mag_rozdzka_z_patyka",
+				"mag_kostur_z_miotly",
+				"mag_walek_czarodziejski",
+				"mag_rozdzka_ze_swieczki",
+				"mag_kostur_ucznia",
+				"mag_kapcie_z_pomponem",
+				"mag_rekawice_do_zmywania",
+				"mag_szlafrok_w_gwiazdki",
+				"mag_sznur_od_szlafroka",
+				"mag_szpiczasty_lejek",
+				"mag_kapelusz_z_gazety",
+				"mag_mitenki_w_gwiazdki",
+				"mag_peleryna_z_obrusa",
+				"mag_sandaly_pielgrzyma",
+				"mag_szarfa_w_gwiazdki",
+				"mag_pantofle_z_zawijasem",
+				"mag_pas_z_fiolkami",
+				"mag_rekawiczki_kuglarza",
+				"mag_szata_z_zaslony",
+				"mag_szlafmyca_medrca",
+				"mag_filcowe_buty",
+				"mag_kamizelka_alchemika",
+				"mag_pas_alchemika",
+				"mag_rekawice_alchemika",
+				"mag_turban_z_recznika",
+			},
 		},
 	},
 }
@@ -1700,6 +1752,382 @@ D.przedmioty["mag_kostur_ucznia"] = {
 	},
 }
 D.przedmioty["mag_kostur_ucznia"].segmenty = {}
+D.przedmioty["zwiad_kaptur_z_worka"] = {
+	nazwa = "Kaptur z Worka po Ziemniakach",
+	slot = "Helmet",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_kaptur_z_worka",
+}
+D.przedmioty["zwiad_kaptur_z_worka"].segmenty = {}
+D.przedmioty["zwiad_kurtka_z_kory"] = {
+	nazwa = "Kurtka z Kory",
+	slot = "Chest",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_kurtka_z_kory",
+}
+D.przedmioty["zwiad_kurtka_z_kory"].segmenty = {}
+D.przedmioty["zwiad_pasek_z_pnacza"] = {
+	nazwa = "Pasek z Pnącza",
+	slot = "Belt",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_pasek_z_pnacza",
+}
+D.przedmioty["zwiad_pasek_z_pnacza"].segmenty = {}
+D.przedmioty["zwiad_rekawiczki_bez_palcow"] = {
+	nazwa = "Rękawiczki bez Palców",
+	slot = "Gloves",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_rekawiczki_bez_palcow",
+}
+D.przedmioty["zwiad_rekawiczki_bez_palcow"].segmenty = {}
+D.przedmioty["zwiad_trampki_wiewiorki"] = {
+	nazwa = "Trampki Wiewiórki",
+	slot = "Boots",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_trampki_wiewiorki",
+}
+D.przedmioty["zwiad_trampki_wiewiorki"].segmenty = {}
+D.przedmioty["zwiad_czapka_grzybiarza"] = {
+	nazwa = "Czapka Grzybiarza",
+	slot = "Helmet",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_czapka_grzybiarza",
+}
+D.przedmioty["zwiad_czapka_grzybiarza"].segmenty = {}
+D.przedmioty["zwiad_kamizelka_z_kieszeniami"] = {
+	nazwa = "Kamizelka z Kieszeniami",
+	slot = "Chest",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_kamizelka_z_kieszeniami",
+}
+D.przedmioty["zwiad_kamizelka_z_kieszeniami"].segmenty = {}
+D.przedmioty["zwiad_lapcie_z_lyka"] = {
+	nazwa = "Łapcie z Łyka",
+	slot = "Boots",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_lapcie_z_lyka",
+}
+D.przedmioty["zwiad_lapcie_z_lyka"].segmenty = {}
+D.przedmioty["zwiad_pas_zbieracza"] = {
+	nazwa = "Pas Zbieracza z Woreczkami",
+	slot = "Belt",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_pas_zbieracza",
+}
+D.przedmioty["zwiad_pas_zbieracza"].segmenty = {}
+D.przedmioty["zwiad_rekawice_zbieracza_jagod"] = {
+	nazwa = "Rękawice Zbieracza Jagód",
+	slot = "Gloves",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_rekawice_zbieracza_jagod",
+}
+D.przedmioty["zwiad_rekawice_zbieracza_jagod"].segmenty = {}
+D.przedmioty["zwiad_kubrak_drwala"] = {
+	nazwa = "Kubrak Drwala",
+	slot = "Chest",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_kubrak_drwala",
+}
+D.przedmioty["zwiad_kubrak_drwala"].segmenty = {}
+D.przedmioty["zwiad_mokasyny_z_lisci"] = {
+	nazwa = "Mokasyny z Liści",
+	slot = "Boots",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_mokasyny_z_lisci",
+}
+D.przedmioty["zwiad_mokasyny_z_lisci"].segmenty = {}
+D.przedmioty["zwiad_opaska_z_lopianu"] = {
+	nazwa = "Opaska z Łopianu",
+	slot = "Helmet",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_opaska_z_lopianu",
+}
+D.przedmioty["zwiad_opaska_z_lopianu"].segmenty = {}
+D.przedmioty["zwiad_opaski_lucznika"] = {
+	nazwa = "Opaski Łucznika",
+	slot = "Gloves",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_opaski_lucznika",
+}
+D.przedmioty["zwiad_opaski_lucznika"].segmenty = {}
+D.przedmioty["zwiad_pas_z_szyszkami"] = {
+	nazwa = "Pas z Szyszkami",
+	slot = "Belt",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_pas_z_szyszkami",
+}
+D.przedmioty["zwiad_pas_z_szyszkami"].segmenty = {}
+D.przedmioty["zwiad_buty_klusownika"] = {
+	nazwa = "Buty Kłusownika",
+	slot = "Boots",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_buty_klusownika",
+}
+D.przedmioty["zwiad_buty_klusownika"].segmenty = {}
+D.przedmioty["zwiad_kaptur_klusownika"] = {
+	nazwa = "Kaptur Kłusownika",
+	slot = "Helmet",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_kaptur_klusownika",
+}
+D.przedmioty["zwiad_kaptur_klusownika"].segmenty = {}
+D.przedmioty["zwiad_pas_klusownika"] = {
+	nazwa = "Pas Kłusownika",
+	slot = "Belt",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_pas_klusownika",
+}
+D.przedmioty["zwiad_pas_klusownika"].segmenty = {}
+D.przedmioty["zwiad_plaszcz_z_mchu"] = {
+	nazwa = "Płaszcz z Mchu",
+	slot = "Chest",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_plaszcz_z_mchu",
+}
+D.przedmioty["zwiad_plaszcz_z_mchu"].segmenty = {}
+D.przedmioty["zwiad_rekawice_z_pajeczyny"] = {
+	nazwa = "Rękawice z Pajęczyny",
+	slot = "Gloves",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "zwiad_rekawice_z_pajeczyny",
+}
+D.przedmioty["zwiad_rekawice_z_pajeczyny"].segmenty = {}
+D.przedmioty["mag_kapcie_z_pomponem"] = {
+	nazwa = "Kapcie z Pomponem",
+	slot = "Boots",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_kapcie_z_pomponem",
+}
+D.przedmioty["mag_kapcie_z_pomponem"].segmenty = {}
+D.przedmioty["mag_rekawice_do_zmywania"] = {
+	nazwa = "Rękawice do Zmywania",
+	slot = "Gloves",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_rekawice_do_zmywania",
+}
+D.przedmioty["mag_rekawice_do_zmywania"].segmenty = {}
+D.przedmioty["mag_szlafrok_w_gwiazdki"] = {
+	nazwa = "Szlafrok w Gwiazdki",
+	slot = "Chest",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_szlafrok_w_gwiazdki",
+}
+D.przedmioty["mag_szlafrok_w_gwiazdki"].segmenty = {}
+D.przedmioty["mag_sznur_od_szlafroka"] = {
+	nazwa = "Sznur od Szlafroka",
+	slot = "Belt",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_sznur_od_szlafroka",
+}
+D.przedmioty["mag_sznur_od_szlafroka"].segmenty = {}
+D.przedmioty["mag_szpiczasty_lejek"] = {
+	nazwa = "Szpiczasty Lejek",
+	slot = "Helmet",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_szpiczasty_lejek",
+}
+D.przedmioty["mag_szpiczasty_lejek"].segmenty = {}
+D.przedmioty["mag_kapelusz_z_gazety"] = {
+	nazwa = "Kapelusz z Gazety",
+	slot = "Helmet",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_kapelusz_z_gazety",
+}
+D.przedmioty["mag_kapelusz_z_gazety"].segmenty = {}
+D.przedmioty["mag_mitenki_w_gwiazdki"] = {
+	nazwa = "Mitenki w Gwiazdki",
+	slot = "Gloves",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_mitenki_w_gwiazdki",
+}
+D.przedmioty["mag_mitenki_w_gwiazdki"].segmenty = {}
+D.przedmioty["mag_peleryna_z_obrusa"] = {
+	nazwa = "Peleryna z Obrusa",
+	slot = "Chest",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_peleryna_z_obrusa",
+}
+D.przedmioty["mag_peleryna_z_obrusa"].segmenty = {}
+D.przedmioty["mag_sandaly_pielgrzyma"] = {
+	nazwa = "Sandały Pielgrzyma",
+	slot = "Boots",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_sandaly_pielgrzyma",
+}
+D.przedmioty["mag_sandaly_pielgrzyma"].segmenty = {}
+D.przedmioty["mag_szarfa_w_gwiazdki"] = {
+	nazwa = "Szarfa w Gwiazdki",
+	slot = "Belt",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_szarfa_w_gwiazdki",
+}
+D.przedmioty["mag_szarfa_w_gwiazdki"].segmenty = {}
+D.przedmioty["mag_pantofle_z_zawijasem"] = {
+	nazwa = "Pantofle z Zawijasem",
+	slot = "Boots",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_pantofle_z_zawijasem",
+}
+D.przedmioty["mag_pantofle_z_zawijasem"].segmenty = {}
+D.przedmioty["mag_pas_z_fiolkami"] = { nazwa = "Pas z Fiolkami", slot = "Belt", kategoria = "Armor", cialo = "dowolne", klasy = { "mag" }, ukrywa = {}, strojKota = "mag_pas_z_fiolkami" }
+D.przedmioty["mag_pas_z_fiolkami"].segmenty = {}
+D.przedmioty["mag_rekawiczki_kuglarza"] = {
+	nazwa = "Rękawiczki Kuglarza",
+	slot = "Gloves",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_rekawiczki_kuglarza",
+}
+D.przedmioty["mag_rekawiczki_kuglarza"].segmenty = {}
+D.przedmioty["mag_szata_z_zaslony"] = {
+	nazwa = "Szata z Zasłony",
+	slot = "Chest",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_szata_z_zaslony",
+}
+D.przedmioty["mag_szata_z_zaslony"].segmenty = {}
+D.przedmioty["mag_szlafmyca_medrca"] = {
+	nazwa = "Szlafmyca Mędrca",
+	slot = "Helmet",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_szlafmyca_medrca",
+}
+D.przedmioty["mag_szlafmyca_medrca"].segmenty = {}
+D.przedmioty["mag_filcowe_buty"] = { nazwa = "Filcowe Buty", slot = "Boots", kategoria = "Armor", cialo = "dowolne", klasy = { "mag" }, ukrywa = {}, strojKota = "mag_filcowe_buty" }
+D.przedmioty["mag_filcowe_buty"].segmenty = {}
+D.przedmioty["mag_kamizelka_alchemika"] = {
+	nazwa = "Kamizelka Alchemika",
+	slot = "Chest",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_kamizelka_alchemika",
+}
+D.przedmioty["mag_kamizelka_alchemika"].segmenty = {}
+D.przedmioty["mag_pas_alchemika"] = { nazwa = "Pas Alchemika", slot = "Belt", kategoria = "Armor", cialo = "dowolne", klasy = { "mag" }, ukrywa = {}, strojKota = "mag_pas_alchemika" }
+D.przedmioty["mag_pas_alchemika"].segmenty = {}
+D.przedmioty["mag_rekawice_alchemika"] = {
+	nazwa = "Rękawice Alchemika",
+	slot = "Gloves",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_rekawice_alchemika",
+}
+D.przedmioty["mag_rekawice_alchemika"].segmenty = {}
+D.przedmioty["mag_turban_z_recznika"] = {
+	nazwa = "Turban z Ręcznika",
+	slot = "Helmet",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "mag_turban_z_recznika",
+}
+D.przedmioty["mag_turban_z_recznika"].segmenty = {}
 -- Przedmioty stopni (D-106) leżą w osobnych modułach obok (granica długości jednego modułu). Scalenie jest TUTAJ, więc
 -- każdy czytelnik dalej bierze jedno D. Moduł szukany obok tego modułu, a gdy go tam nie ma — w
 -- Workspace/<kontener>/Moduly. Gdy modułu stopnia nie ma wcale (np. test wczytujący sam ten plik), stopnia po prostu

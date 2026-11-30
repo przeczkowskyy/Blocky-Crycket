@@ -71,6 +71,8 @@ NOWE_W_PRZYMIERZALNI = os.path.isfile(_STOPIEN_LAS) and '"rycerz_las_zbroja"' in
 # 27.11.2026: bronie puli Lv 1–10 Maga i Zwiadowcy (swiat/postacie/bronie_klas_sklep.json) — kilka w stopniu leśnym;
 # testy kompletów stopni idą bez nich (nowe()), bronie puli sprawdza test_3p
 BRONIE_PULI = json.loads(czytaj(REPO, "swiat", "postacie", "bronie_klas_sklep.json"))["przedmioty"]
+# 29.11.2026 (D-182): 40 zbroi zestawów Lasu z puli Lv 1–10 (swiat/postacie/zestawy_sklep.json) — ten sam tor co bronie
+BRONIE_PULI = BRONIE_PULI + json.loads(czytaj(REPO, "swiat", "postacie", "zestawy_sklep.json"))["przedmioty"]
 
 
 def nowe(klasa, slot=None, nr=None):
@@ -90,7 +92,7 @@ class TestDanych(unittest.TestCase):
         sprzedawane = [p for p in KATALOG["przedmioty"] if p["sprzedawany"]]
         czesci = [p for p in KATALOG["przedmioty"] if not p["sprzedawany"]]
         self.assertEqual((len(sprzedawane), len(czesci)), (72, 8))
-        self.assertEqual(len(BRONIE_PULI), 10)
+        self.assertEqual(len(BRONIE_PULI), 50)   # 10 broni + 40 zbroi puli
         sprzedawane = sprzedawane + BRONIE_PULI
         self.assertEqual(set(DK["przedmioty"]), {p["id"] for p in sprzedawane})
         for p in sprzedawane:
@@ -270,13 +272,36 @@ class TestKupnaNaAtrapie(unittest.TestCase):
         dane = LK.podstawowe(DK, LK.nowe(DK), klasa)[0]
         return dane, LK.na_napis(LK.zalozone(DK, klasa, dane, None))
 
+    def test_3q_zbroje_puli(self):
+        """29.11.2026 (D-182): zbroje zestawów Lasu z puli Lv 1–10 — po 4 w każdym z 5 slotów Maga i Zwiadowcy; kupowane
+        od najniższego poziomu zakładają się same (także w slotach, których Mag dotąd nie miał) i zmieniają wpis
+        Modyfikatory; cudzej klasy kupić się nie da."""
+        for k in ("mag", "zwiadowca"):
+            for slot in ("Helmet", "Chest", "Gloves", "Belt", "Boots"):
+                dane, napis = self.start(k)
+                portfel = Portfel(10 ** 6)
+                pula = sorted((p for p in BRONIE_PULI if p["klasa"] == k and p["slot"] == slot), key=lambda p: p["poziom"])
+                self.assertEqual(len(pula), 4, (k, slot))
+                for p in pula:
+                    przed = LK.mod(DK, k, dane, LK.zalozone(DK, k, dane, napis))
+                    dane, napis, r = kup_na_atrapie(dane, k, 30, portfel, p["id"], napis)
+                    self.assertTrue(r["ok"] and r["zalozony"], (p["id"], r))
+                    po = LK.mod(DK, k, dane, LK.zalozone(DK, k, dane, napis))
+                    self.assertNotEqual(przed, po, "%s zmienia wpis Modyfikatory" % p["id"])
+                self.assertIn(pula[-1]["id"], LK.zalozone(DK, k, dane, napis))
+            inna = "zwiadowca" if k == "mag" else "mag"
+            obca = next(p["id"] for p in BRONIE_PULI if p["klasa"] == inna and p["slot"] == "Helmet")
+            dane, napis = self.start(k)
+            ok, powod, _ = LK.kup(DK, dane, k, 30, 10 ** 6, obca)
+            self.assertFalse(ok, (obca, powod))
+
     def test_3p_bronie_puli(self):
         """Bronie puli Lv 1–10: tylko swoja klasa; kupowane od najniższego poziomu zakładają się same i zmieniają
         wpis Modyfikatory; broń leśna Lv 7 nie zdejmuje broni puli Lv 10, bagienna — zdejmuje."""
         for k in ("mag", "zwiadowca"):
             dane, napis = self.start(k)
             portfel = Portfel(10 ** 6)
-            pula = sorted((p for p in BRONIE_PULI if p["klasa"] == k), key=lambda p: p["poziom"])
+            pula = sorted((p for p in BRONIE_PULI if p["klasa"] == k and p["slot"] == "Weapon"), key=lambda p: p["poziom"])
             self.assertEqual(len(pula), 5)
             for p in pula:
                 przed = LK.mod(DK, k, dane, LK.zalozone(DK, k, dane, napis))

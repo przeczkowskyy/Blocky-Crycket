@@ -1,0 +1,1348 @@
+{
+ "opis": "Zbroje zestawów Lasu (pula Lv 1-10) jako przedmioty gry — trzeci katalog obok sklep_przedmioty.json i bronie_klas_sklep.json, te same pola wpisu. WYGENEROWANE przez swiat/postacie/zestawy_sklep.py — nie edytować ręcznie. Status: propozycja (D-182), LICZBY ROBOCZE.",
+ "status": "propozycja",
+ "wersja": 1,
+ "modul_strojow": "src/shared/StrojeKota.luau",
+ "przedmioty": [
+  {
+   "id": "mag_szpiczasty_lejek",
+   "nazwa": "Szpiczasty Lejek",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag1, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 60,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 1,
+    "Intelligence": 1
+   },
+   "krok": {
+    "Constitution": 1,
+    "Intelligence": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag1",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag1_Helm.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_szpiczasty_lejek",
+   "ikona_roblox": "rbxassetid://90437744569730"
+  },
+  {
+   "id": "mag_szlafrok_w_gwiazdki",
+   "nazwa": "Szlafrok w Gwiazdki",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag1, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 90,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 2,
+    "Constitution": 1
+   },
+   "krok": {
+    "pancerz": 3,
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag1",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag1_Klata.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_szlafrok_w_gwiazdki",
+   "ikona_roblox": "rbxassetid://104149953303796"
+  },
+  {
+   "id": "mag_rekawice_do_zmywania",
+   "nazwa": "Rękawice do Zmywania",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag1, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 45,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Intelligence": 1
+   },
+   "krok": {
+    "Intelligence": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag1",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag1_Rekawice.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_rekawice_do_zmywania",
+   "ikona_roblox": "rbxassetid://114480681049219"
+  },
+  {
+   "id": "mag_sznur_od_szlafroka",
+   "nazwa": "Sznur od Szlafroka",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag1, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 40,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 1
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag1",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag1_Pas.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_sznur_od_szlafroka",
+   "ikona_roblox": "rbxassetid://78941108705922"
+  },
+  {
+   "id": "mag_kapcie_z_pomponem",
+   "nazwa": "Kapcie z Pomponem",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag1, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 45,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 1
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag1",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag1_Buty.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_kapcie_z_pomponem",
+   "ikona_roblox": "rbxassetid://129150219589015"
+  },
+  {
+   "id": "mag_kapelusz_z_gazety",
+   "nazwa": "Kapelusz z Gazety",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag2, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 130,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 1,
+    "Intelligence": 2
+   },
+   "krok": {
+    "Constitution": 1,
+    "Intelligence": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag2",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag2_Helm.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_kapelusz_z_gazety",
+   "ikona_roblox": "rbxassetid://129405089441086"
+  },
+  {
+   "id": "mag_peleryna_z_obrusa",
+   "nazwa": "Peleryna z Obrusa",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag2, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 200,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 3,
+    "Constitution": 1
+   },
+   "krok": {
+    "pancerz": 3,
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag2",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag2_Klata.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_peleryna_z_obrusa",
+   "ikona_roblox": "rbxassetid://133138002626959"
+  },
+  {
+   "id": "mag_mitenki_w_gwiazdki",
+   "nazwa": "Mitenki w Gwiazdki",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag2, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 100,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Intelligence": 2
+   },
+   "krok": {
+    "Intelligence": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag2",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag2_Rekawice.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_mitenki_w_gwiazdki",
+   "ikona_roblox": "rbxassetid://78943014467997"
+  },
+  {
+   "id": "mag_szarfa_w_gwiazdki",
+   "nazwa": "Szarfa w Gwiazdki",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag2, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 90,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 2
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag2",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag2_Pas.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_szarfa_w_gwiazdki",
+   "ikona_roblox": "rbxassetid://121413074134141"
+  },
+  {
+   "id": "mag_sandaly_pielgrzyma",
+   "nazwa": "Sandały Pielgrzyma",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag2, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 100,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 2
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag2",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag2_Buty.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_sandaly_pielgrzyma",
+   "ikona_roblox": "rbxassetid://126354225583221"
+  },
+  {
+   "id": "mag_szlafmyca_medrca",
+   "nazwa": "Szlafmyca Mędrca",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag3, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 230,
+   "poziom": 6,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 2,
+    "Intelligence": 3
+   },
+   "krok": {
+    "Constitution": 1,
+    "Intelligence": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag3",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag3_Helm.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_szlafmyca_medrca",
+   "ikona_roblox": "rbxassetid://102652518917669"
+  },
+  {
+   "id": "mag_szata_z_zaslony",
+   "nazwa": "Szata z Zasłony",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag3, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 340,
+   "poziom": 6,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 4,
+    "Constitution": 2
+   },
+   "krok": {
+    "pancerz": 3,
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag3",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag3_Klata.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_szata_z_zaslony",
+   "ikona_roblox": "rbxassetid://104095275220528"
+  },
+  {
+   "id": "mag_rekawiczki_kuglarza",
+   "nazwa": "Rękawiczki Kuglarza",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag3, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 170,
+   "poziom": 6,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Intelligence": 3
+   },
+   "krok": {
+    "Intelligence": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag3",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag3_Rekawice.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_rekawiczki_kuglarza",
+   "ikona_roblox": "rbxassetid://124470476283721"
+  },
+  {
+   "id": "mag_pas_z_fiolkami",
+   "nazwa": "Pas z Fiolkami",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag3, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 150,
+   "poziom": 6,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 3
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag3",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag3_Pas.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_pas_z_fiolkami",
+   "ikona_roblox": "rbxassetid://79230987774161"
+  },
+  {
+   "id": "mag_pantofle_z_zawijasem",
+   "nazwa": "Pantofle z Zawijasem",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag3, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 170,
+   "poziom": 6,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 3
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag3",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag3_Buty.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_pantofle_z_zawijasem",
+   "ikona_roblox": "rbxassetid://127247430382773"
+  },
+  {
+   "id": "mag_turban_z_recznika",
+   "nazwa": "Turban z Ręcznika",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag4, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 335,
+   "poziom": 9,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 2,
+    "Intelligence": 4
+   },
+   "krok": {
+    "Constitution": 1,
+    "Intelligence": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag4",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag4_Helm.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_turban_z_recznika",
+   "ikona_roblox": "rbxassetid://123670045689634"
+  },
+  {
+   "id": "mag_kamizelka_alchemika",
+   "nazwa": "Kamizelka Alchemika",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag4, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 505,
+   "poziom": 9,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 5,
+    "Constitution": 2
+   },
+   "krok": {
+    "pancerz": 3,
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag4",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag4_Klata.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_kamizelka_alchemika",
+   "ikona_roblox": "rbxassetid://77479542618705"
+  },
+  {
+   "id": "mag_rekawice_alchemika",
+   "nazwa": "Rękawice Alchemika",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag4, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 9,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Intelligence": 4
+   },
+   "krok": {
+    "Intelligence": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag4",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag4_Rekawice.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_rekawice_alchemika",
+   "ikona_roblox": "rbxassetid://128746503555394"
+  },
+  {
+   "id": "mag_pas_alchemika",
+   "nazwa": "Pas Alchemika",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag4, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 225,
+   "poziom": 9,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 4
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag4",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag4_Pas.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_pas_alchemika",
+   "ikona_roblox": "rbxassetid://104268898754120"
+  },
+  {
+   "id": "mag_filcowe_buty",
+   "nazwa": "Filcowe Buty",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag4, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 9,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 4
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mag4",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag4_Buty.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "mag_filcowe_buty",
+   "ikona_roblox": "rbxassetid://129947272813512"
+  },
+  {
+   "id": "zwiad_kaptur_z_worka",
+   "nazwa": "Kaptur z Worka po Ziemniakach",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad1, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 60,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 1,
+    "Dexterity": 1
+   },
+   "krok": {
+    "Luck": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad1",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca1_Helm.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_kaptur_z_worka",
+   "ikona_roblox": "rbxassetid://117956784943812"
+  },
+  {
+   "id": "zwiad_kurtka_z_kory",
+   "nazwa": "Kurtka z Kory",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad1, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 90,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 2
+   },
+   "krok": {
+    "pancerz": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad1",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca1_Klata.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_kurtka_z_kory",
+   "ikona_roblox": "rbxassetid://106027991326372"
+  },
+  {
+   "id": "zwiad_rekawiczki_bez_palcow",
+   "nazwa": "Rękawiczki bez Palców",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad1, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 45,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 1
+   },
+   "krok": {
+    "Strength": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad1",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca1_Rekawice.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_rekawiczki_bez_palcow",
+   "ikona_roblox": "rbxassetid://120742399007443"
+  },
+  {
+   "id": "zwiad_pasek_z_pnacza",
+   "nazwa": "Pasek z Pnącza",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad1, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 40,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 1
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad1",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca1_Pas.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_pasek_z_pnacza",
+   "ikona_roblox": "rbxassetid://90066664659030"
+  },
+  {
+   "id": "zwiad_trampki_wiewiorki",
+   "nazwa": "Trampki Wiewiórki",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad1, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 45,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 1
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad1",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca1_Buty.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_trampki_wiewiorki",
+   "ikona_roblox": "rbxassetid://93811294216306"
+  },
+  {
+   "id": "zwiad_czapka_grzybiarza",
+   "nazwa": "Czapka Grzybiarza",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad2, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 130,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 1,
+    "Dexterity": 2
+   },
+   "krok": {
+    "Luck": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad2",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca2_Helm.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_czapka_grzybiarza",
+   "ikona_roblox": "rbxassetid://109275688056238"
+  },
+  {
+   "id": "zwiad_kamizelka_z_kieszeniami",
+   "nazwa": "Kamizelka z Kieszeniami",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad2, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 200,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 3
+   },
+   "krok": {
+    "pancerz": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad2",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca2_Klata.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_kamizelka_z_kieszeniami",
+   "ikona_roblox": "rbxassetid://129795248602920"
+  },
+  {
+   "id": "zwiad_rekawice_zbieracza_jagod",
+   "nazwa": "Rękawice Zbieracza Jagód",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad2, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 100,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 2
+   },
+   "krok": {
+    "Strength": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad2",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca2_Rekawice.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_rekawice_zbieracza_jagod",
+   "ikona_roblox": "rbxassetid://126948012934357"
+  },
+  {
+   "id": "zwiad_pas_zbieracza",
+   "nazwa": "Pas Zbieracza z Woreczkami",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad2, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 90,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 2
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad2",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca2_Pas.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_pas_zbieracza",
+   "ikona_roblox": "rbxassetid://90045178771057"
+  },
+  {
+   "id": "zwiad_lapcie_z_lyka",
+   "nazwa": "Łapcie z Łyka",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad2, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 100,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 2
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad2",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca2_Buty.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_lapcie_z_lyka",
+   "ikona_roblox": "rbxassetid://96746354595308"
+  },
+  {
+   "id": "zwiad_opaska_z_lopianu",
+   "nazwa": "Opaska z Łopianu",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad3, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 230,
+   "poziom": 6,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 2,
+    "Dexterity": 3
+   },
+   "krok": {
+    "Luck": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad3",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca3_Helm.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_opaska_z_lopianu",
+   "ikona_roblox": "rbxassetid://94182440168085"
+  },
+  {
+   "id": "zwiad_kubrak_drwala",
+   "nazwa": "Kubrak Drwala",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad3, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 340,
+   "poziom": 6,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 4
+   },
+   "krok": {
+    "pancerz": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad3",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca3_Klata.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_kubrak_drwala",
+   "ikona_roblox": "rbxassetid://77791741010073"
+  },
+  {
+   "id": "zwiad_opaski_lucznika",
+   "nazwa": "Opaski Łucznika",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad3, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 170,
+   "poziom": 6,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 3
+   },
+   "krok": {
+    "Strength": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad3",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca3_Rekawice.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_opaski_lucznika",
+   "ikona_roblox": "rbxassetid://136581914737467"
+  },
+  {
+   "id": "zwiad_pas_z_szyszkami",
+   "nazwa": "Pas z Szyszkami",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad3, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 150,
+   "poziom": 6,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 3
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad3",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca3_Pas.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_pas_z_szyszkami",
+   "ikona_roblox": "rbxassetid://105122953562143"
+  },
+  {
+   "id": "zwiad_mokasyny_z_lisci",
+   "nazwa": "Mokasyny z Liści",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad3, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 170,
+   "poziom": 6,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 3
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad3",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca3_Buty.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_mokasyny_z_lisci",
+   "ikona_roblox": "rbxassetid://103050476060534"
+  },
+  {
+   "id": "zwiad_kaptur_klusownika",
+   "nazwa": "Kaptur Kłusownika",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad4, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 335,
+   "poziom": 9,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 2,
+    "Dexterity": 4
+   },
+   "krok": {
+    "Luck": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad4",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca4_Helm.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_kaptur_klusownika",
+   "ikona_roblox": "rbxassetid://100062436026189"
+  },
+  {
+   "id": "zwiad_plaszcz_z_mchu",
+   "nazwa": "Płaszcz z Mchu",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad4, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 505,
+   "poziom": 9,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 5
+   },
+   "krok": {
+    "pancerz": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad4",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca4_Klata.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_plaszcz_z_mchu",
+   "ikona_roblox": "rbxassetid://123584891660857"
+  },
+  {
+   "id": "zwiad_rekawice_z_pajeczyny",
+   "nazwa": "Rękawice z Pajęczyny",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad4, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 9,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 4
+   },
+   "krok": {
+    "Strength": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad4",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca4_Rekawice.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_rekawice_z_pajeczyny",
+   "ikona_roblox": "rbxassetid://118480537717648"
+  },
+  {
+   "id": "zwiad_pas_klusownika",
+   "nazwa": "Pas Kłusownika",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad4, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 225,
+   "poziom": 9,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 4
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad4",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca4_Pas.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_pas_klusownika",
+   "ikona_roblox": "rbxassetid://135195733772087"
+  },
+  {
+   "id": "zwiad_buty_klusownika",
+   "nazwa": "Buty Kłusownika",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad4, bryły na kota z src/shared/StrojeKota.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 9,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 4
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "zwiad4",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca4_Buty.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "zwiad_buty_klusownika",
+   "ikona_roblox": "rbxassetid://101295966689043"
+  }
+ ]
+}

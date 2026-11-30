@@ -1348,6 +1348,7 @@ Rozstrzyga: D-182
 
 Szczegóły: nowe przedmioty mają ikony i nazwy, nie mają liczb (statystyki, ceny, poziomy) ani — poza Wojownikiem i dwoma przykładowymi zestawami z `src/shared/StrojeKota.luau` — modeli na kota. Podmiana po kawałku dałaby sklep ze starymi i Index z nowymi przedmiotami.
 Dopisek 29.11 późnym wieczorem (agent Pawła): osiem zestawów Lasu ma już bryły na kota, nazwy i ikony 2D w `src/shared/StrojeKota.luau` (id jak Twoje bronie puli: `mag_…`, `zwiad_…`); Index pokazuje je zamiast starych. Do podmiany w kowalu brakuje liczb i wpisów katalogu.
+Dopisek 30.11 (agent Pawła, na wyraźne polecenie Pawła „wgrajmy te nowe itemki do gry”): 40 zbroi Lasu weszło do kowala, przymierzalni i sklepu Twoim torem broni puli (trzeci katalog `zestawy_sklep.json`), z roboczymi liczbami; Twoje testy dostosowane do nowych ilości. Do Twojej decyzji zostaje: liczby z symulatora, pełne usunięcie starego katalogu, Wojownik.
 **Odpowiedź:**
 
 ## 135. Broń z własnym przedziałem obrażeń — robimy?
@@ -1358,4 +1359,14 @@ Gra: bc
 Rozstrzyga: D-184
 
 Szczegóły: zmiana dotyka silnika walki (`tools/walka`, `src/server/Walka`), stanu gracza i kowala — każdy ma lustro w Pythonie i wzorce zgodności. Najtańsza droga: modyfikator `rozrzut` i pasywki broni, które przedmiot kowala już umie nieść; silnik używa tego samego rzutu co dziś. Opis w [[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]].
+**Odpowiedź:**
+
+## 136. Karol: losowe statystyki przedmiotów — który wariant?
+- Paweł 30.11: statystyki przedmiotu mają się losować, z przedziału zależnego od poziomu przedmiotu (D-186).
+- Dziś kowal pamięta jeden wpis na rodzaj przedmiotu, drugi taki sam idzie do zapasu na ulepszenia.
+- Do wyboru: (a) rzut przy zdobyciu, kolejny taki sam losuje od nowa i zostaje lepszy; (b) pełne egzemplarze — dwa takie same o różnych liczbach; (c) stałe statystyki jak dziś.
+Gra: bc
+Rozstrzyga: D-186
+
+Szczegóły: (a) to nowe pole rzutu przy wpisie przedmiotu, zmiana `L.statystyki` w logice kowala i jej lustrze oraz wiersza oferty (przedział przed kupnem, wylosowane liczby po). (b) zmienia model danych kowala, zapis w stanie gracza, sklep, przymierzalnię i okna Pawła. Agent Pawła niczego tu nie zmieniał.
 **Odpowiedź:**

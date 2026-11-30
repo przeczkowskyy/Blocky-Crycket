@@ -116,6 +116,97 @@ local function wiersz(i: number): TextLabel
 	return w
 end
 
+------------------------------------------------------------------ kolory i ikony statystyk
+-- Paweł 30.11, trzy kroki: (1) „zamiast napisów zróbmy ikonkę i ile daje… liczba w kolorze danej statystyki”,
+-- (2) po obejrzeniu ikon z panelu treningu: „słabo to widać — zróbmy dalej napis, tylko w kolorze danej statystyki”,
+-- (3) „po tej cyfrze jeszcze ikonka, tylko z tego panelu [atrybutów w oknie ekwipunku], a nie z panelu drzewka”.
+-- (4) „wygeneruj sobie takie ikony w Higgsfield i je tam wrzuć, bo nasze słabo wyglądają… nazwa, cyfra, odstęp i dopiero
+-- ikonka”. Jest więc: napis i liczba w kolorze statystyki, a ZA nimi ikonka z własnego arkusza ikon statystyk
+-- (assets/processed/StatIkonyArkusz.png, 512 × 256, osiem komórek 128 px; Higgsfield Nano Banana 2.1, wgrane 30.11
+-- po „tak” Pawła — assets/manifest.json: StatIkonyArkusz): ramię — Siła, serce — Kondycja, księga — Inteligencja,
+-- but ze skrzydłem — Zręczność, koniczyna — Szczęście, tarcza — Pancerz, miecz — obrażenia broni, puklerz — blok.
+-- Kolory napisów: panel treningu (Shared.TreningAFKDane.stanowiska), rozjaśnione. Przełącznik ikon: P.ikonyStatystyk.
+P.ikonyStatystyk = true
+local OBRAZ_PANELU = "rbxassetid://129908412953196"
+local WYCINEK = 128
+local WYCINKI: { [string]: { number } } = {
+	Strength = { 0, 0 }, Constitution = { 128, 0 }, Intelligence = { 256, 0 }, Dexterity = { 384, 0 },
+	Luck = { 0, 128 }, pancerz = { 128, 128 }, bron = { 256, 128 }, tarcza = { 384, 128 },
+}
+local KOLORY: { [string]: string } = { bron = "FF9A5E", tarcza = "8FD0FF" }
+do
+	local okT, Trening = pcall(function()
+		return require(RS:WaitForChild("Shared"):WaitForChild("TreningAFKDane"))
+	end)
+	local NA_STAT = { Strength = "Strength", Constitution = "Constitution", Armor = "pancerz", Dexterity = "Dexterity",
+		Intelligence = "Intelligence", Luck = "Luck" }
+	if okT and type(Trening) == "table" and type((Trening :: any).stanowiska) == "table" then
+		for _, st in ipairs((Trening :: any).stanowiska) do
+			local id = NA_STAT[st.atrybut]
+			if id and typeof(st.kolor) == "Color3" then
+				-- rozjaśnione o 25% w stronę bieli: napis ma być czytelny na ciemnej tabliczce
+				KOLORY[id] = st.kolor:Lerp(Color3.new(1, 1, 1), 0.25):ToHex()
+			end
+		end
+	end
+end
+
+local function statWiersza(id: string): { hex: string, wycinek: { number }? }?
+	local hex = KOLORY[id]
+	if not hex then
+		return nil
+	end
+	return { hex = hex, wycinek = if P.ikonyStatystyk then WYCINKI[id] else nil }
+end
+
+-- ikonka ZA tekstem wiersza (nil = wiersz bez ikony). Roblox nie umie wstawić obrazka w środek tekstu, więc ikonka
+-- jest osobnym obrazkiem przyklejonym do końca napisu (Paweł 30.11: „wyliczyć długość tekstu i wrzucić kilka pikseli
+-- dalej od końca, na tej samej wysokości”). UWAGA: okienko jest skalowane (UIScale), a TextBounds to piksele ekranu
+-- JUŻ po skalowaniu — pozycję dziecka podaje się przed skalowaniem, więc szerokość trzeba podzielić przez skalę
+-- (bez tego ikonka wchodziła na napis).
+local ODSTEP_IKONY = 8
+local function zaTekstem(t: TextLabel): number
+	local skala = if t.Size.X.Offset > 0 and t.AbsoluteSize.X > 0 then t.AbsoluteSize.X / t.Size.X.Offset else 1
+	local szer = t.TextBounds.X / skala
+	if szer <= 0 then
+		szer = TextService:GetTextSize(t.ContentText, t.TextSize, Enum.Font.GothamBold, Vector2.new(1000, 100)).X
+	end
+	return math.ceil(szer) + ODSTEP_IKONY
+end
+
+local function ikonaWiersza(t: TextLabel, wycinek: { number }?)
+	local ik = t:FindFirstChild("Ikona") :: ImageLabel?
+	if not ik then
+		if not wycinek then
+			return
+		end
+		local nowa = Instance.new("ImageLabel")
+		nowa.Name = "Ikona"
+		nowa.BackgroundTransparency = 1
+		nowa.ScaleType = Enum.ScaleType.Fit
+		nowa.Image = OBRAZ_PANELU
+		nowa.ImageRectSize = Vector2.new(WYCINEK, WYCINEK)
+		nowa.Size = UDim2.fromOffset(LINIA, LINIA)
+		nowa.AnchorPoint = Vector2.new(0, 0.5)
+		nowa.ZIndex = t.ZIndex + 1
+		nowa.Visible = false
+		nowa.Parent = t
+		ik = nowa
+		local obrazek = nowa
+		local function ustaw()
+			obrazek.Position = UDim2.new(0, zaTekstem(t), 0.5, 0)
+		end
+		t:GetPropertyChangedSignal("TextBounds"):Connect(ustaw)
+		t:GetPropertyChangedSignal("AbsoluteSize"):Connect(ustaw)
+	end
+	local obraz = ik :: ImageLabel
+	if wycinek then
+		obraz.ImageRectOffset = Vector2.new(wycinek[1], wycinek[2])
+		obraz.Position = UDim2.new(0, zaTekstem(t), 0.5, 0)
+	end
+	obraz.Visible = wycinek ~= nil
+end
+
 ------------------------------------------------------------------ statystyki
 function P.staty(id: string?, ulepszenie: number?): { [string]: number }
 	local w: { [string]: number } = {}
@@ -224,7 +315,12 @@ function P.pokaz(id: string?, opcje: any?)
 	if ((p and p.slot) or (d and d.slot)) == "Weapon" then
 		n = 1
 		local od, do_ = P.obrazeniaBroni(moje.bron)
-		local tekst = "Hit  <b>" .. od .. "–" .. do_ .. "</b>"
+		local sb = statWiersza("bron")
+		-- Paweł 30.11: przy broni JEDEN wiersz — „Damage” z rozstrzałem i mieczykiem; osobnego „Damage +N” już nie ma
+		local tekst = "Damage  <b>" .. od .. "–" .. do_ .. "</b>"
+		if sb then
+			tekst = '<font color="#' .. sb.hex .. '">' .. tekst .. "</font>"
+		end
 		if porownaj then
 			local od2, do2 = P.obrazeniaBroni(porownaj.bron)
 			local r = math.floor(((od + do_) - (od2 + do2)) / 2 + 0.5)
@@ -239,14 +335,20 @@ function P.pokaz(id: string?, opcje: any?)
 		local t = wiersz(1)
 		t.Text = tekst
 		t.Visible = true
+		ikonaWiersza(t, sb and sb.wycinek)
 	end
+	local bron = n == 1 -- wiersz „Damage” broni już stoi: premii „bron” nie powtarzamy
 	for _, s in ipairs(Dane.statystyki) do
 		local v = moje[s.id] or 0
 		local inny = if porownaj then (porownaj[s.id] or 0) else nil
-		if v ~= 0 or (inny and inny ~= 0) then
+		if (v ~= 0 or (inny and inny ~= 0)) and not (bron and s.id == "bron") then
 			n += 1
 			local t = wiersz(n)
+			local sw = statWiersza(s.id)
 			local tekst = s.nazwa .. "  <b>" .. liczba(v, s.id) .. "</b>"
+			if sw then
+				tekst = '<font color="#' .. sw.hex .. '">' .. tekst .. "</font>"
+			end
 			if inny then
 				local r = v - inny
 				if r > 0 then
@@ -259,6 +361,7 @@ function P.pokaz(id: string?, opcje: any?)
 			end
 			t.Text = tekst
 			t.Visible = true
+			ikonaWiersza(t, sw and sw.wycinek)
 		end
 	end
 	if n == 0 and p then
@@ -266,6 +369,7 @@ function P.pokaz(id: string?, opcje: any?)
 		local t = wiersz(1)
 		t.Text = "No bonus stats"
 		t.Visible = true
+		ikonaWiersza(t, nil)
 	end
 	for i = n + 1, #wiersze do
 		wiersze[i].Visible = false
@@ -332,6 +436,7 @@ function P.pokazUmiejetnosc(info: any)
 		local t = wiersz(i)
 		t.Text = l
 		t.Visible = true
+		ikonaWiersza(t, nil)
 	end
 	for i = #linie + 1, #wiersze do
 		wiersze[i].Visible = false

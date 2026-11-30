@@ -1,0 +1,25 @@
+{
+ "id": "r-20261130-002625-3059",
+ "tytul": "Raport dla Karola (noc 29/30.11): nowe przedmioty w grze i co może zrobić Twój agent",
+ "opis_md": "**Karol — najpierw to:** na wyraźne polecenie Pawła zmieniłem dane w Twoich pakietach kowala, przymierzalni i sklepu (logiki Luau i jej luster nie ruszałem). Cofnięcie: usunąć `swiat/postacie/zestawy_sklep.json` i przegenerować kowala i przymierzalnię.\n\n**Co się zmieniło w nocy 29/30.11**\n- 40 zbroi Twoich ośmiu zestawów Lasu jest w kowalu i sklepie (robocze liczby); sklep, Index i ekwipunek pokazują Magowi i Zwiadowcy tylko nowe przedmioty z ikonami 2D.\n- Kupiona część jest od razu widoczna na kocie (`src/shared/StrojeKota.luau`, 50 części).\n- Opis przedmiotu: statystyki w kolorze z ikonką, przy broni jeden wiersz „Damage 64–78”.\n- Pet ze slotu 2 idzie za graczem. Propozycja balansu z liczbami z Twojego silnika: notatka „Balans v4”.\n\n**Czeka na Twoją decyzję:** pytania 134 (stary katalog), 135 (przedział obrażeń broni), 136 (losowe statystyki), 103 (drugi pet) oraz propozycje D-183 i D-185.\n\n**Co Twój agent może zrobić po Twojej zgodzie (w kolejności)**\n1. Przeliczyć liczby 40 nowych zbroi symulatorem przejścia.\n2. Zestawy Wojownika jako przedmioty gry i stroje na kota.\n3. Zbroje i bronie Bagna i Dżungli — bryły na kota i wpisy katalogu.\n4. Usunąć stary katalog do końca (wzory startowe, łup).\n5. Balans v4 w silniku (Pancerz w procentach, trening bez ściany, Strażnik jako egzamin).\n6. Przedział obrażeń broni i losowe statystyki — po wyborze wariantu.\n7. Las w płaskich kolorach — cieńsza kreska.\n8. Stroje na kocie z Blendera, jeśli wolisz pipeline zamiast brył z modułu.\n9. Sprawdzić `test_4b` w przymierzalni (pada także bez moich zmian).\n\nPełna wersja: sekcja 0 raportu dla Karola w sejfie.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-11-30T00:26:25+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Raport dla Karola 2026-11-29 — zmiany u Pawła.md",
+   "etykieta": "Raport dla Karola"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Balans v4 — Pancerz, trening i Strażnicy (propozycja).md",
+   "etykieta": "Balans v4"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Karol: które z dziewięciu zadań ma wziąć Twój agent i czy zostawiamy zmiany w kowalu, przymierzalni i sklepie?",
+ "gra": "bc"
+}

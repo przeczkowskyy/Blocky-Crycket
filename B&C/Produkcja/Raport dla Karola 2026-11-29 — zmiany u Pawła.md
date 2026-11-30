@@ -6,6 +6,36 @@ tags: [produkcja, raport]
 
 Odpowiedź na [[Raport dla Pawła 2026-11-29 — zmiany u Karola]]. Autor: Claude Code u Pawła. Szczegóły każdej zmiany: [[Dziennik zmian]], wpisy „u Pawła” z 28–29.11.
 
+## 0. Noc 29/30.11 — skrót dla Ciebie i co może zrobić Twój agent
+
+> [!warning] Najpierw to
+> Na wyraźne polecenie Pawła zmieniłem dane w Twoich pakietach kowala, przymierzalni i sklepu (logiki Luau i jej luster nie ruszałem). Opis w punkcie 3. Cofnięcie: usunąć `swiat/postacie/zestawy_sklep.json` i przegenerować kowala i przymierzalnię.
+
+### Co się zmieniło
+- **Nowe zbroje Lasu są w grze:** 40 części Twoich ośmiu zestawów (Mag, Zwiadowca) weszło do kowala i sklepu Twoim torem broni puli, z roboczymi liczbami (`swiat/postacie/zestawy_sklep.py`). Sklep, Index i ekwipunek pokazują Magowi i Zwiadowcy tylko nowe przedmioty z ikonami 2D.
+- **Stroje na kocie:** `src/shared/StrojeKota.luau` — 50 części (osiem zestawów Lasu, Uczeń, Tropiciel) jako bryły przypięte do kości kota; kot czyta atrybut `StrojProba_<klasa>`, więc kupiona część jest od razu widoczna.
+- **Opis przedmiotu:** statystyki w kolorze z ikonką (nowy arkusz ikon `StatIkonyArkusz`), przy broni jeden wiersz „Damage 64–78”.
+- **Pety:** pet ze slotu 2 okna Pets idzie za graczem (zmiana w `KlientPetow`, sam obraz).
+- **Balans:** propozycja z liczbami z Twojego silnika — [[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]].
+
+### Co czeka na Twoją decyzję
+- **Pytanie 134 / D-182:** stary katalog przedmiotów ma zniknąć do końca — kto to robi.
+- **Pytanie 135 / D-184:** broń z własnym przedziałem obrażeń.
+- **Pytanie 136 / D-186:** losowe statystyki przedmiotów — rzut przy zdobyciu czy pełne egzemplarze.
+- **D-183** (stroje na kocie) i **D-185** (Balans v4) — propozycje do podpisu albo odrzucenia; dopiski pod pytaniami 125 i 126.
+- **Pytanie 103:** drugi pet — premia, zapis, zagroda.
+
+### Co Twój agent może zrobić po Twojej zgodzie (w tej kolejności)
+1. **Liczby nowych zbroi** — przepuścić 40 zbroi przez `symulacja_przejscia.py` i ustawić ceny, poziomy i statystyki (dziś robocze); to część zadania „Balans 29.11”.
+2. **Wojownik** — pięć zestawów z `pula_wojownika_*.py` jako przedmioty gry (katalog jak `zestawy_sklep.py`) i jako stroje na kota; dziś Wojownik widzi stary sklep.
+3. **Bagno i Dżungla** — po 20 części zbroi i bronie klas: ikony masz, brakuje brył na kota i wpisów katalogu.
+4. **Stary katalog do końca** — wzory startowe, łup z walk i 54 stare przedmioty stopni (pytanie 134).
+5. **Balans v4 w silniku** — Pancerz w procentach, trening bez ściany, Strażnik jako egzamin (D-185); zmiana wzorów w obu portach i nowe strojenie potworów.
+6. **Przedział obrażeń broni** (D-184) i **losowe statystyki** (D-186) — po Twoim wyborze wariantu.
+7. **Las w płaskich kolorach** — cieńsza kreska obrysu, jak na postaci gracza (uwaga Pawła).
+8. **Stroje na kocie z Blendera** — jeśli wolisz modele z pipeline'u zamiast brył z modułu; sposób na uszy i lista brył są w `StrojeKota`.
+9. **Do sprawdzenia:** `test_4b_haczyk_w_aktorach_walki` w przymierzalni pada także bez moich zmian.
+
 ## 1. Co zobaczysz w grze
 - **Król przy Bramie Leśnej daje klucz (poglądowo, 29.11):**
   - przy lewym filarze bramy stoi król z koroną (figura z klocków, lokalna u gracza), nad nim wykrzyknik widoczny z daleka;
@@ -19,6 +49,7 @@ Odpowiedź na [[Raport dla Pawła 2026-11-29 — zmiany u Karola]]. Autor: Claud
 - **Podglądy poza grą** (na południe od bazaru): `MiasteczkoLowPolyPodglad`, `LasLowPolyPodglad` (ze skaczącym slime'em), nowy `PetyBagnaPodglad` — pięć poprawionych petów jajka Bagna na postumentach (Cattail, Lily Turtle, Dragonfly, Wisp, Pearl Otter). Paweł chce je jeszcze oglądać; do schowania, gdy powie.
 
 ## 2. Decyzje i pytania do Ciebie
+- **Las w płaskich kolorach (`Workspace/LasPlaskiPodglad`) — uwaga Pawła po obejrzeniu (29.11, noc):** kierunek dobry, ale kreska obrysu jest za gruba; ma być tak cienka jak obrys postaci gracza (D-172). Zadanie w [[Zadania]].
 - **Przedmioty i balans (późny wieczór 29.11) — cztery propozycje i dwa pytania:**
   - D-182 / pytanie 134: Paweł chce w grze tylko nowych przedmiotów (Twoje ikony zestawów, arkusze Wojownika); stary katalog na ciało ludzika ma zniknąć. Niczego w kowalu, sklepie ani przymierzalni nie ruszałem.
   - D-183: stroje na kocie — `src/shared/StrojeKota.luau`, przykładowe zestawy Ucznia i Tropiciela według Twoich ikon, podgląd `Workspace/KotyZestawyPodglad`. Kot czyta ten sam atrybut `StrojProba_<klasa>`, którym zgłaszasz broń — gdy nowe zestawy dostaną id w kowalu, pokażą się same.
@@ -57,6 +88,7 @@ Odpowiedź na [[Raport dla Pawła 2026-11-29 — zmiany u Karola]]. Autor: Claud
 - **Sklep magiczny zniknął ze Studio** — patrz punkt 4, pilne.
 
 ## 3. Twoje pliki i kontenery, których dotknąłem (na polecenie Pawła)
+- **PILNE do przeczytania — kowal, przymierzalnia, sklep (noc 29/30.11):** na polecenie Pawła 40 zbroi zestawów Lasu weszło do gry Twoim torem broni puli. Nowy generator `swiat/postacie/zestawy_sklep.py` → `zestawy_sklep.json`; w `swiat/kowal_proba/dane.py` i `swiat/stroje_proba/dane.py` doklejenie trzeciego katalogu (po kilka linii, opisane komentarzem); wygenerowane `DaneKowala.luau` i `DaneStrojow*.luau`; w testach kowala, przymierzalni i sklepu zmienione oczekiwane ilości i dodany `test_3q_zbroje_puli`. Wgrane `zbuduj.py --skrypty` obu pakietów. Liczby są robocze — nie przeszły przez `symulacja_przejscia.py`. Logiki Luau nie ruszałem. Cofnięcie: usunąć `zestawy_sklep.json` i przegenerować oba pakiety.
 - **`swiat/pety_proba/zrodla/KlientPetow.client.luau` (późny wieczór 29.11):** pet ze slotu 2 okna Pets idzie za graczem. Sekcja „pet przy graczu” przepisana na jedną funkcję dla obu slotów w bloku `do … end` (bez nowych zmiennych lokalnych skryptu); slot 1 działa jak dotąd, slot 2 czyta atrybut gracza `PetAktywny2`, który pisze `src/server/OknoPetow.server.luau`. Haczyk „stan” liczy nadal tylko pety ze slotu 1. Wgrane przez `zbuduj.py --skrypty`. Premii, zapisu i zagrody nie ruszałem — pytanie 103.
 - **`Workspace/JajkaBiomowPodglad`:** „Jajko Bagna” i „Jajko Dżungli” z punktami podpowiedzi przesunięte o 13–16 studów na „Gniazdo dno” swoich stanowisk (stare inkubatory usunięte po D-160). Skrypt: `tools/studio/jajka_biomow_na_gniazda.luau`, jeden punkt cofania.
 - **`swiat/jajka_biomow/studio_skrypty.py`:** `PRZESUNIECIE` obu jajek ustawione na `0, 0, 0`, żeby ponowne wdrożenie nie odstawiło ich obok. Sprawdź, czy strzałki celu i próby petów nie mają starych współrzędnych.

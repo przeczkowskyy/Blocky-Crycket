@@ -54,7 +54,12 @@ KATALOG = json.load(open(DN.KATALOG, encoding="utf-8"))
 SKLEP = json.load(open(DN.KATALOG_SKLEPU, encoding="utf-8"))
 from swiat.postacie import stopnie as ST  # noqa: E402
 STOPNIE = list(ST.STOPNIE)
-DZIS = [i for i, P in D["przedmioty"].items() if not P.get("stopien") and not P.get("akcesorium")]  # 20 dzisiejszych
+DZIS = [i for i, P in D["przedmioty"].items() if not P.get("stopien") and not P.get("akcesorium")
+        and not P.get("strojKota")]  # 20 dzisiejszych
+# 29.11.2026 (D-182): zbroje zestawów Lasu z puli Lv 1–10 — bez brył i bez akcesorium, pole strojKota (bryły na kota
+# rysuje klient z src/shared/StrojeKota.luau), stopień „pula” razem z broniami
+ZBROJE_PULI = json.load(open(DN.KATALOG_ZESTAWOW, encoding="utf-8"))["przedmioty"]
+ZBROJE = [p["id"] for p in ZBROJE_PULI]
 # 27.11.2026 (UI broni): bronie puli Lv 1–10 Maga i Zwiadowcy — bez brył, akcesorium z BronieKlas, stopień „pula”
 PULA = [i for i, P in D["przedmioty"].items() if P.get("akcesorium")]
 BRONIE_PULI = json.load(open(DN.KATALOG_BRONI, encoding="utf-8"))["przedmioty"]
@@ -187,8 +192,9 @@ class TestDane(unittest.TestCase):
         w_danych = {i: P for i, P in D["przedmioty"].items() if P.get("stopien")}
         self.assertEqual(len(nowe), 60)
         self.assertEqual(set(nowe), set(w_danych))
-        self.assertEqual(len(D["przedmioty"]), 90)
-        self.assertEqual({p["id"] for p in SKLEP["przedmioty"]} | {p["id"] for p in BRONIE_PULI}, set(D["przedmioty"]))
+        self.assertEqual(len(D["przedmioty"]), 130)   # 80 + 10 broni puli + 40 zbroi puli (D-182)
+        self.assertEqual({p["id"] for p in SKLEP["przedmioty"]} | {p["id"] for p in BRONIE_PULI}
+                         | {p["id"] for p in ZBROJE_PULI}, set(D["przedmioty"]))
         for i, P in w_danych.items():
             k = nowe[i]
             self.assertEqual((P["nazwa"], P["slot"], P["kategoria"], P["cialo"], P["klasy"], P["czescOd"], P["ukrywa"],
@@ -209,7 +215,8 @@ class TestDane(unittest.TestCase):
                 self.assertEqual(s["przedmioty"][:len(ST.komplet(klasa, s["id"]))], list(ST.komplet(klasa, s["id"])))
                 z = next(z for z in K["zestawy"] if z["id"] == s["id"])
                 self.assertEqual(z["przedmioty"], list(ST.komplet(klasa, s["id"])))
-            self.assertEqual(len([i for i in L.przedmioty_klasy(D, klasa) if i not in PULA]), 4 * len(K["przedmioty"]))
+            self.assertEqual(len([i for i in L.przedmioty_klasy(D, klasa) if i not in PULA and i not in ZBROJE]),
+                             4 * len(K["przedmioty"]))
         self.assertEqual([m["modul"] for m in D["modulyStopni"]], ["DaneStrojowLas", "DaneStrojowBagno", "DaneStrojowDzungla"])
         self.assertEqual(D["brakStopni"], [])
         self.assertEqual(D["zestawyOkna"], ["golas", "komplet"])     # okno bez zmian; zestawy stopni są w danych
@@ -262,7 +269,9 @@ class TestDane(unittest.TestCase):
                     self.assertTrue(ok, (klasa, i, stroj))
                 ok, plan = L.plan(D, klasa, stroj)
                 self.assertTrue(ok)
-                self.assertLessEqual(len(stroj), len(D["klasy"][klasa]["przedmioty"]))
+                # najwyżej jeden przedmiot na slot klasy (od 29.11 Mag ma też rękawice i buty z puli — D-182)
+                self.assertLessEqual(len(stroj), max(len(D["klasy"][klasa]["przedmioty"]),
+                                                     len({D["przedmioty"][i]["slot"] for i in L.przedmioty_klasy(D, klasa)}) + 1))
                 self._biblioteczne(klasa, plan)
                 rozne.add(tuple(stroj))
             self.assertGreater(len(rozne), 5, klasa)
@@ -352,7 +361,7 @@ class TestLogika(unittest.TestCase):
         sloty = {k: [o["slot"] for o in L.oferta(D, k)] for k in D["klasy"]}
         self.assertEqual(sloty["wojownik"], ["Helmet", "Chest", "Gloves", "Boots", "Belt", "Weapon", "OffHand"])
         self.assertEqual(sloty["zwiadowca"], ["Helmet", "Chest", "Gloves", "Boots", "Belt", "Weapon", "OffHand"])
-        self.assertEqual(sloty["mag"], ["Helmet", "Chest", "Belt", "Weapon"])
+        self.assertEqual(sloty["mag"], ["Helmet", "Chest", "Gloves", "Boots", "Belt", "Weapon"])   # rękawice i buty: zbroje puli (D-182)
         Ds = wariant(spodnie="osobny_slot")
         self.assertEqual([o["slot"] for o in L.oferta(Ds, "wojownik")],
                          ["Helmet", "Chest", "Legs", "Gloves", "Boots", "Belt", "Weapon", "OffHand"])
@@ -364,10 +373,18 @@ class TestLogika(unittest.TestCase):
         # ma na końcu jeszcze 5 broni puli Lv 1–10 (według poziomu)
         for k in D["klasy"]:
             for o in L.oferta(D, k):
-                pula = [i for i in o["przedmioty"] if i in PULA]
-                self.assertEqual(len(pula), 5 if (k != "wojownik" and o["slot"] == "Weapon") else 0, (k, o["slot"]))
+                # 29.11.2026 (D-182): w slotach zbroi Maga i Zwiadowcy dochodzą 4 zbroje puli (zestawy Lasu); rękawice
+                # i buty Maga istnieją tylko w puli (dotąd Mag nie miał tych slotów)
+                pula = [i for i in o["przedmioty"] if i in PULA or i in ZBROJE]
+                zbroja = o["slot"] in ("Helmet", "Chest", "Gloves", "Belt", "Boots")
+                ile = 0 if k == "wojownik" else (5 if o["slot"] == "Weapon" else (4 if zbroja else 0))
+                self.assertEqual(len(pula), ile, (k, o["slot"]))
+                reszta = len(o["przedmioty"]) - len(pula)
+                if k == "mag" and o["slot"] in ("Gloves", "Boots"):
+                    self.assertEqual(reszta, 0, (k, o["slot"]))
+                    continue
                 self.assertEqual(o["przedmioty"][4:], pula, (k, o["slot"]))
-                self.assertEqual(len(o["przedmioty"]) - len(pula), 4, (k, o["slot"]))
+                self.assertEqual(reszta, 4, (k, o["slot"]))
                 self.assertIn(o["przedmioty"][0], DZIS)
                 self.assertEqual([D["przedmioty"][i]["stopien"] for i in o["przedmioty"][1:4]], STOPNIE)
 
@@ -500,7 +517,7 @@ class TestLuau(unittest.TestCase):
         it = LM.Interpreter()
         Dl = LM.z_luau(_luau_dane(it))
         self.assertEqual(set(Dl["przedmioty"]), set(D["przedmioty"]))
-        self.assertEqual(len(Dl["przedmioty"]), 90)
+        self.assertEqual(len(Dl["przedmioty"]), 130)
         self.assertFalse(Dl.get("brakStopni"))
         for i, P in D["przedmioty"].items():
             Pl = Dl["przedmioty"][i]
@@ -528,7 +545,7 @@ class TestLuau(unittest.TestCase):
         Ll = it.wykonaj(czytaj("LogikaStrojow.luau"), "LogikaStrojow.luau")[0]
         Dp = LM.z_luau(Dl)
         self.assertEqual(list(Dp["brakStopni"]), ["bagno"])
-        self.assertEqual(len(Dp["przedmioty"]), 70)   # 60 + 10 broni puli (w module głównym)
+        self.assertEqual(len(Dp["przedmioty"]), 110)   # 60 + 10 broni puli + 40 zbroi puli (w module głównym)
         self.assertEqual([s["id"] for s in Dp["klasy"]["wojownik"]["stopnie"]], ["las", "dzungla"])
         self.assertEqual(self.wolaj(it, Ll, "zestaw", Dl, "wojownik", "bagno"), [False, "nieznany_zestaw"])
         self.assertEqual(self.wolaj(it, Ll, "normalizuj", Dl, "wojownik", LM.do_luau(["rycerz_bagno_helm"])),
@@ -541,11 +558,12 @@ class TestLuau(unittest.TestCase):
         Ll = it.wykonaj(czytaj("LogikaStrojow.luau"), "LogikaStrojow.luau")[0]
         Dp = LM.z_luau(Dl)
         self.assertEqual(list(Dp["brakStopni"]), STOPNIE)
-        self.assertEqual(set(Dp["przedmioty"]), set(DZIS) | set(PULA))
+        self.assertEqual(set(Dp["przedmioty"]), set(DZIS) | set(PULA) | set(ZBROJE))
         for klasa, K in D["klasy"].items():
             self.assertEqual(self.wolaj(it, Ll, "zestaw", Dl, klasa, "komplet"), [True, K["odniesienie"]])
             self.assertEqual(self.wolaj(it, Ll, "przedmiotyKlasy", Dl, klasa),
-                             [K["przedmioty"] + [i for i in PULA if D["przedmioty"][i]["klasy"] == [klasa]]])
+                             [K["przedmioty"] + [i for i in PULA if D["przedmioty"][i]["klasy"] == [klasa]]
+                              + [i for i in D["przedmioty"] if i in ZBROJE and D["przedmioty"][i]["klasy"] == [klasa]]])
 
     def test_2f_zepsuta_logika_wykryta(self):
         zepsute = [

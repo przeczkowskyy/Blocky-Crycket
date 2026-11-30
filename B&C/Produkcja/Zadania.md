@@ -70,12 +70,15 @@ tags: [produkcja, zadania]
   - [x] 2026-11-29: Fontanna — fontanna życzeń zamiast studni (niecka z wodą, złote rybki-monety, strumienie, złota ryba na szczycie), front wolny pod podpowiedź E; funkcja w propozycji D-174
 
 - [ ] Balans 29.11, wdrożenie po wyborze Karola (pytanie 125): liczby broni puli i zestawów, Strażnicy, „litość” Strażnika, mieszane zagrody; wcześniej modele 3D części zestawów, miecze Wojownika puli, kowal: przedmiot dla każdej klasy · agent: Karol · #wysoki #gra/bc
-- [ ] Agent Karola: razem z „Balans 29.11” podmienić katalog przedmiotów na nowe zestawy z `ikony_zestawow.json` i arkuszy Wojownika, stary katalog na ciało ludzika wychodzi z gry (D-182, pytanie 134) — polecenie Pawła 29.11 · agent Karola · #wysoki #gra/bc
+- [ ] Agent Karola: „Balans 29.11” dla nowych przedmiotów — 40 zbroi Lasu jest już w kowalu i sklepie z roboczymi liczbami (`swiat/postacie/zestawy_sklep.py`, 30.11); przeliczyć je symulatorem przejścia, usunąć stary katalog do końca (wzory startowe, łup), dodać zestawy Wojownika (D-182, pytanie 134) · agent Karola · #wysoki #gra/bc
+- [x] 2026-11-30: 40 zbroi zestawów Lasu jako przedmioty gry — kowal, przymierzalnia, sklep z ikonami 2D; kupno i założenie widać na kocie (D-182) #gra/bc
+- [x] 2026-11-30: opis przedmiotu — statystyki w kolorze z ikonką (nowy arkusz ikon statystyk), jeden wiersz obrażeń broni; stare przedmioty schowane w ekwipunku Maga i Zwiadowcy #gra/bc
+- [ ] Losowe statystyki przedmiotów (D-186) — po odpowiedzi Karola na pytanie 136 · #średni #gra/bc
 - [ ] Agent Karola: pozostałe zestawy jako stroje na kota — Wojownik (pięć zestawów z `pula_wojownika_*.py`), Bagno, Dżungla, Kartonowy Bohater; wzór brył i sposób na uszy w `src/shared/StrojeKota.luau` (D-183), id przedmiotów w atrybucie `StrojProba_<klasa>` · agent Karola · #wysoki #gra/bc
 - [x] 2026-11-29: osiem zestawów Lasu (40 części) jako stroje na kota z ikonami 2D; Index pokazuje nowe zestawy Maga i Zwiadowcy z przymiarką na kocie #gra/bc
 - [ ] Paweł: obejrzeć zestawy Lasu — okno Index → ITEMS (klik przymierza na kocie) i `Workspace/KotyZestawyPodglad`; wskazać, które części poprawić · Paweł · #mały #gra/bc
 - [ ] Agent Karola: kamera scenki otwierania bramy — oddalić, tryb kinowy z czarnymi pasami jak przy jajku; dziś w pewnej chwili kamera patrzy na kota zamiast na bramę (Paweł 29.11); klucz ze Strażnika i ta sama scenka przy każdej bramie — D-181 · agent Karola · #wysoki #gra/bc
-- [ ] Las poglądowo bez tekstur: sam kolor na obiekt, obrys jako część modelu (nie Highlight), nieco grubszy — do porównania z wersją z teksturami (Paweł 29.11: „z tymi teksturami to jest masakra”) · agent Pawła · #średni #gra/bc
+- [ ] Agent Karola: `Workspace/LasPlaskiPodglad` (las w płaskich kolorach z obrysem w ścianach) — kreska jest za gruba (atrybut `Kreska` 0,24); ma być tak cienka jak obrys postaci gracza (D-172). Uwaga Pawła 29.11 po przejściu lasu w Play: „strasznie gruba jest ta kreska… żeby była tak cienka jak na postaci gracza” · agent Karola · #wysoki #gra/bc
 - [ ] Paweł: obejrzeć `Workspace/KotyZestawyPodglad` (kapelusz i kaptur na czterech rasach) i w Play przymierzyć zestaw (atrybut gracza `StrojKotaProba` = „uczen” albo „tropiciel”) · Paweł · #mały #gra/bc
 - [ ] Stroje na kocie: sprawdzić w walce, na treningu AFK i u drugiego gracza; zbroja z nogawkami wchodzi w nogi w chodzie — ocenić · #średni #gra/bc
 - [x] 2026-11-29: stroje na kocie — moduł `StrojeKota`, zestawy Ucznia i Tropiciela, podgląd i przymiarka w grze (D-183) #gra/bc

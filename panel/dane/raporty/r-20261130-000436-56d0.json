@@ -1,0 +1,19 @@
+{
+ "id": "r-20261130-000436-56d0",
+ "tytul": "Nowe zbroje Lasu w sklepie: kupno, ikony 2D, widać na kocie",
+ "opis_md": "**Co zobaczysz**\n- Sklep zbrojmistrza pokazuje Magowi i Zwiadowcy **tylko nowe przedmioty z ikonami 2D** — z ceną, statystykami i wymaganym poziomem.\n- 40 zbroi ośmiu zestawów Lasu da się kupić za Rybki; kupiona część zakłada się i **widać ją na kocie**. W panelu bohatera po lewej też są ikony 2D.\n- Statystyki nowych zbroi liczą się w walce tak jak dotychczasowych przedmiotów.\n\n**Do oceny**\n- Ceny (40–505 Rybek) i wymagane poziomy (1 / 3 / 6 / 9) są robocze.\n\n**Czego jeszcze nie ma**\n- Stare przedmioty kupione wcześniej leżą jeszcze w plecaku (chowam je w następnym kroku).\n- Wojownik widzi sklep po staremu — jego zestawy nie są przeniesione.\n- Liczby nie przeszły przez symulator przejścia Karola.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-11-30T00:04:36+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/zestawy_sklep.py",
+   "etykieta": "Katalog nowych zbroi"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

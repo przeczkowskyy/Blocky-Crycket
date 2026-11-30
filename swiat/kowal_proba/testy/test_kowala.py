@@ -83,7 +83,9 @@ class TestDanych(unittest.TestCase):
         """27.11.2026: 10 broni puli (5 Maga, 5 Zwiadowcy) — slot broni, stopień leśny, w stopniu według poziomu;
         wyższy poziom tego samego stopnia zakłada się sam, równy i niższy czeka; inny stopień jak dotąd."""
         pula = [i for i, P in D["przedmioty"].items() if P.get("pula")]
-        self.assertEqual(len(pula), 10)
+        # 29.11.2026 (D-182): pula to 10 broni i 40 zbroi zestawów Lasu (po 4 na slot i klasę)
+        self.assertEqual(len([i for i in pula if D["przedmioty"][i]["slot"] == "Weapon"]), 10)
+        self.assertEqual(len(pula), 50)
         self.assertEqual(sorted({D["przedmioty"][i]["klasa"] for i in pula}), ["mag", "zwiadowca"])
         for k in ("mag", "zwiadowca"):
             bronie = [i for i in D["klasy"][k]["wszystkie"] if D["przedmioty"][i]["slot"] == "Weapon"
@@ -118,7 +120,8 @@ class TestDanych(unittest.TestCase):
         czesci_start = {c for c, cal in D["czesci"].items() if D["przedmioty"][cal]["nrStopnia"] == 0}
         self.assertEqual(len(startowe) + len(czesci_start), 20)
         self.assertEqual(czesci_start, {"rycerz_nogawice", "zwiadowca_spodnie"})
-        self.assertEqual((len(D["przedmioty"]), len(D["czesci"])), (82, 8))
+        # 29.11.2026 (D-182): + 40 zbroi zestawów Lasu z puli Lv 1–10 (swiat/postacie/zestawy_sklep.json)
+        self.assertEqual((len(D["przedmioty"]), len(D["czesci"])), (122, 8))
         self.assertEqual(sorted(startowe), sorted(DANE.ustawienia()["przedmioty"]), "stopień startowy = ustawienia kowala")
         for k, Kl in D["klasy"].items():
             self.assertEqual(Kl["przedmioty"], [i for i in Kl["wszystkie"] if D["przedmioty"][i]["nrStopnia"] == 0], k)

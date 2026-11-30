@@ -221,8 +221,26 @@ end
 ]]
 function Stan.zKowala(oferta: { any })
 	local zmienione = false
+	-- Paweł 30.11 (D-182: „usuń stare przedmioty z ekwipunku, bo tam się na razie pokazują”): gdy klasa gracza ma nowe
+	-- zbroje (wpisy z ikoną 2D w Shared.Items), stare przedmioty katalogu na ciało ludzika nie trafiają do okien —
+	-- ani do slotów, ani do plecaka; te, które już tam leżą, znikają. Serwer dalej je pamięta (to tylko widok).
+	local tylkoNowe = false
+	for _, w in ipairs(oferta) do
+		if type(w) == "table" and type(w.id) == "string" and w.slot ~= "Weapon" and (Items :: any)[w.id] ~= nil then
+			tylkoNowe = true
+			break
+		end
+	end
 	for _, w in ipairs(oferta) do
 		if type(w) ~= "table" or type(w.id) ~= "string" or type(w.slot) ~= "string" then
+			continue
+		end
+		if tylkoNowe and (Items :: any)[w.id] == nil then
+			if gdzieJest(w.id) ~= nil then
+				wyjmij(w.id)
+				zmienione = true
+			end
+			zKowala[w.id] = nil
 			continue
 		end
 		local posiada = w.stan == "masz" or w.stan == "zalozone"
