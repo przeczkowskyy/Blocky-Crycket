@@ -11,7 +11,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "7fb345c4ccf8",
+	skrot = "faf5ef5889a5",
 	mapa = {
 		nazwa = "BagnoPas",
 		zrodlo = "znaczniki",

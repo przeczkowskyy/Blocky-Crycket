@@ -21,6 +21,10 @@ tylko nakładamy styl na gotowe krótkie mapy gry (swiat/<kraina>_pas/krotki/cze
 Reguły: swiat/biomy/styl_lowpoly.json. Polecenia:
     python -B swiat/biomy/styl_lowpoly.py      # raport: co dostaje która kraina (części przed/po, tekstury, kontur); niczego nie zapisuje
 Wynik deterministyczny; zmienia WYŁĄCZNIE plik krótkiej mapy (znaczniki i plan bez zmian).
+
+Tryb (pole „tryb” w styl_lowpoly.json, od 30.11.2026 „plaski”): sam kolor na każdej bryle — materiał SmoothPlastic
+(poza Neon/Glass/ForceField), kolory bez rozjaśnienia, bez tekstur Lp i bez listew Kontur; obrys rysuje u gracza
+cienka ramka w ścianach klocków (src/client/ObrysKlockowClient.client.luau). Tryb „tekstury” = styl z 28–29.11 (wyżej).
 """
 import json
 import math
@@ -162,6 +166,32 @@ def kontur(cz, B, S, dozwolone=None):
             "odrzucone_zasadami": odrzucone}
 
 
+# =========================================================================== tryb płaski (30.11.2026)
+def _plaski(cz, S, rap):
+    """Sam kolor na każdej bryle: materiał SmoothPlastic (poza Neon/Glass/ForceField), kolory bez rozjaśnienia,
+    bez tekstur i bez listew Kontur. Obrys rysuje u gracza ramka w ścianach (ObrysKlockowClient)."""
+    zostaw = set(S["pomin"].get("materialy", []))
+    stare = cz["materialy"]
+    nowe = []
+    mapa = {}
+    for i, m in enumerate(stare):
+        m2 = m if m in zostaw else "SmoothPlastic"
+        if m2 not in nowe:
+            nowe.append(m2)
+        mapa[i] = nowe.index(m2)
+    zmienione = 0
+    for c in cz["czesci"]:
+        if stare[c[12]] != "SmoothPlastic" and stare[c[12]] not in zostaw:
+            zmienione += 1
+        c[12] = mapa[c[12]]
+    cz["materialy"] = nowe
+    cz.pop("tekstury", None)
+    rap.update({"tryb": "plaski", "kontur": {"listew": 0, "kandydatow": 0, "limit": 0, "wg_regul": {}, "odrzucone_zasadami": 0},
+                "rozjasnione": 0, "tekstury": 0, "materialow": 0, "brak_obrazu": [], "po": len(cz["czesci"]),
+                "wg_wariantu": {}, "plaskie": zmienione})
+    return rap
+
+
 # =========================================================================== całość
 def zastosuj(cz, biom, S=None, dozwolone=None):
     """Styl low poly na krótkiej mapie biomu `biom` (las / bagno / dzungla); `cz` zmieniane w miejscu. Zwraca raport."""
@@ -172,6 +202,8 @@ def zastosuj(cz, biom, S=None, dozwolone=None):
     n_przed = len(czesci)
     n_tusz, _ = T.kreska(czesci, grupy, R)                # 1D1916 → 2E2022 (bez zmiany grubości)
     rap = {"biom": biom, "przed": n_przed, "tusz": n_tusz}
+    if S.get("tryb") == "plaski":
+        return _plaski(cz, S, rap)
     rap["kontur"] = kontur(cz, B, S, dozwolone)
     przyp = T.przypisz(czesci, grupy, materialy, R)
     mn = S.get("min_wym", 1.5)
@@ -212,7 +244,7 @@ def main():
         if r["brak_obrazu"]:
             print("   BRAK obrazu (gładkie):", r["brak_obrazu"])
         # największe części, które zostały gładkie (do dopisania reguł)
-        przyp = set(i for i, x in enumerate(cz["tekstury"]["czesci"]) if x)
+        przyp = set(i for i, x in enumerate((cz.get("tekstury") or {}).get("czesci", [])) if x)
         gladkie = {}
         for i, c in enumerate(cz["czesci"]):
             if i in przyp or c[14] == "Kontur" or c[13] >= 0.99:
