@@ -1,0 +1,23 @@
+{
+ "id": "r-20261130-185414-d439",
+ "tytul": "Sesja główna 2026-11-29 — do zatwierdzenia",
+ "opis_md": "Spisałem ustalenia z Waszej sesji 29.11 (18:50–19:03, o wyglądzie gry, bez tematu z agendy). Notatka: **Sesja główna 2026-11-29 — zapis ustaleń** (status propozycja). Zapis rozmowy zostaje lokalnie u gospodarza panelu.\n\nWiększość rzeczy z tej sesji agent Karola wdrożył już 29.11 wieczorem po poleceniu z czatu — jako **propozycje**, nic nie jest podpisane. Teraz czekają na Wasze kliknięcia.\n\n## Do zatwierdzenia (karty „Czy zatwierdzamy”)\n- **D-188 — Teleport nie od startu.** Portal i przycisk Teleport zamknięte, dopóki gracz nie włoży w gniazdo przy portalu gemu od Strażnika Lasu („Portal unlocked”). Pomysł Pawła, Karol: „może być dobre”. Inne warianty w pytaniu 139.\n- **D-189 — Questy w kategoriach i nagroda za pełny Index.** Dzienne rotują, kategorie (pety, sety, osiągnięcia), za komplet Indexu stała premia (Paweł: np. +2% EXP).\n- **D-190 — Odmiany petów Huge i Titan.** Zwykłe pety zostają w dzisiejszym rozmiarze; rzadkie odmiany dużo większe. Najpierw próba skali w Studio i pomiar na telefonie.\n- **D-191 — Niebo kreskówkowe.** Już wdrożone 29.11; stare niebo odłożone, cofnięcie jednym ruchem.\n- Nadal czeka **D-178** (miasteczko: siłownia na placu, wyższe budynki, duży portal, questy u karczmarza, większa zagroda) — zapisana 29.11.\n\n## Pytanie do odpowiedzi\n- **139.** Odblokowanie Teleportu: (a) gem od Strażnika, (b) samo po Strażniku Lasu, (c) zakup, (d) drzewko, (e) od startu. Moje zdanie: (a).\n\n## Odpowiedzi z sesji, które są już pod pytaniami (wpisane 29.11, sprawdzone z zapisem)\n- **105** — questy u karczmarza (E), tablica na placu bez E z rankingiem.\n- **118** — w trakcie treningu bez napisów „Train …”, wzmocnienie jako „X2”.\n- **129** — wgrać wszystkie pety Pawła, limit części 45 → 150.\n- Pod **125** (balans) tylko dopisek: Paweł chciał o tym pogadać, Karol musiał wyjść — temat wrócił do agendy.\n\n## Co jeszcze w sejfie\n- Zadania: Teleport po D-188, questy po D-189, próba skali Huge po D-190, dźwięki akcji w świecie (kroki, bieg, trening, zakup), lepsze opisy w oknach. Bez pola „agent” — nikt w rozmowie nie przydzielił ich wprost.\n- Agenda: ta sesja w „Omówione”; do omówienia dochodzi **balans i tempo gry** (prośba Pawła z 19:02).\n- Niejasne w zapisie: narzędzie do animacji, o którym mówiliście (nazwa nieczytelna), i zdanie Karola „lepsze opisy, co dają dane…” (urwane).\n\nLinki w panelu: `#/pytania?sprawa=D-188`, `#/pytania?sprawa=D-189`, `#/pytania?sprawa=D-190`, `#/pytania?sprawa=D-191`, `#/pytania?sprawa=pytanie-139`.",
+ "kto": "Claude (sesja)",
+ "czas": "2026-11-30T18:54:14+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Sesja główna 2026-11-29 — zapis ustaleń.md",
+   "etykieta": "Zapis ustaleń z sesji"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Sesje główne.md",
+   "etykieta": "Agenda sesji"
+  }
+ ],
+ "zrzuty": [],
+ "pytanie": "Które propozycje z sesji 29.11 zatwierdzamy: D-188 Teleport nie od startu, D-189 questy i Index, D-190 Huge/Titan, D-191 niebo?",
+ "gra": "bc"
+}
