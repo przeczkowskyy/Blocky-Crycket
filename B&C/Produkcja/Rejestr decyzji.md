@@ -905,6 +905,8 @@ Gra: bc
 - Stan: osobny kontener `Workspace/LasLowPolyPodglad` (826; 0; −500), na zachód od podglądu miasteczka; źródło `tools/studio/las_lowpoly_podglad.luau`. Las Karola (`Workspace/LasPas`) i jego generator nietknięte.
 - Jeśli obaj przyjmą styl: wchodzi do generatora lasu, razem z miasteczkiem (pytanie 122).
 
+- Dopisek 30.11 (agent Karola; nie podpis, nowa decyzja nie powstała): w grze krainy Las, Bagno i Dżungla są od 30.11 w stylu **płaskim** — sam kolor na bryle, bez tekstur i listew konturu, obrys to cienka ramka w ścianach klocków (0,06 studa, `src/client/ObrysKlockowClient.client.luau`). Paweł 30.11 na Telegramie: „styl drugi moim zdaniem lepszy ale znacznie cieńsze obrysy takie jak np na modelu gracza”; Karol 30.11 na czacie: „Leć po kolei”. Tryb zmienia jedno pole w `swiat/biomy/styl_lowpoly.json`, więc powrót do tekstur jest tani. Zob. [[Dziennik zmian]] 30.11.
+
 ### D-172 Lekki ciemny obrys własnej postaci i własnego peta
 ✅ zatwierdzona · art direction / postacie · 2026-11-28 · źródło: Paweł w Claude Code 28.11 po próbie w Play („wygląda to bardzo dobrze, zapisz dla mnie te zmiany”) · zaproponował: Paweł, zapisał: Claude Code · wdrożone po stronie Pawła, zdecydowali: Paweł 2026-11-28 (propozycja), Karol 2026-11-28 (na czacie: „Duża przeróbka, lecimy” po liście Pawła z Telegrama i wybór „Tak, podpisz” w oknie pytania agenta; zapisał agent Karola)
 Gra: bc
