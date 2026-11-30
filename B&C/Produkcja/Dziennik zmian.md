@@ -6,6 +6,17 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-30 · Claude Code u Karola (krainy Las, Bagno, Dżungla w stylu płaskim z cienką kreską)
+- **Skąd:** Paweł na Telegramie 30.11 o podglądzie „Las płaski”: „styl drugi moim zdaniem lepszy ale znacznie cieńsze obrysy takie jak np na modelu gracza”. Karol 30.11 na czacie, po liście „co dalej”: „Leć po kolei” (punkt 1: płaski styl w grze).
+- **Styl:** `swiat/biomy/styl_lowpoly.json` ma pole `tryb`, teraz `plaski`. Każda bryła krótkich map ma sam kolor (SmoothPlastic, kolory bez rozjaśnienia pod teksturę). Tekstur Lp i listew „Kontur” w trybie płaskim nie ma. Reguły tekstur zostają w pliku: powrót to `"tryb": "tekstury"`, przycinarka i budowa. Kod: `swiat/biomy/styl_lowpoly.py` (`_plaski`), testy `swiat/biomy/test_styl_lowpoly.py` (nowy test 5).
+- **Kreska:** `src/client/ObrysKlockowClient.client.luau` rysuje 0,06 studa zamiast 0,13, w promieniu 110 studów zamiast 140. Ramki są nowe: 6 × 6 obrazów z `tools/ramki_obrysu.py` (`assets/processed/ObrysCienki`, prostokątne, 32–1024 px, razem 97 KB). Dawny zestaw 4 × 4 nie dawał cienkiej kreski na dużych ścianach. 36 obrazów wgranych 30.11 (stała zgoda Karola na tekstury z 29.11), wszystkie zatwierdzone.
+- **Studio:** odbudowane `Workspace/LasPas`, `BagnoPas` i `DzunglaPas` (4862, 4887 i 5162 części, dawniej z listwami 5566, 5595 i 5910) i ich atrybuty streamingu. Usunięte foldery materiałów `MaterialService/BC_LasPas`, `BC_BagnoPas`, `BC_DzunglaPas` oraz kopia podglądu `Workspace/LasPlaskiPodglad`. Dane gry trzech krain zmieniły tylko skrót (płyta gruntu bez tekstury) i są wgrane.
+- **Próba w Play** (postać w 7 miejscach trzech krain, bramy otwarte poleceniem próby): kreska na klockach ma grubość zbliżoną do obrysu kota gracza. Aktywnych ramek było 3,7–7 tys., podobnie jak przy kresce 0,13. Studio na tym komputerze miało ok. 15 klatek na sekundę, z serwerem i zrzutami w tym samym oknie; to nie jest pomiar telefonu.
+- **Usunięte:** `tools/studio/las_plaski_podglad.luau` i `las_plaski_ujecia.json`, bo podgląd zastąpiła gra.
+- **Do zrobienia:** miniatury krain w oknie Teleportu nadal pokazują styl z teksturami.
+- **Uwaga agenta (D-114):** styl płaski z cienką kreską jest lżejszy dla telefonów: o ok. 700 części mniej na krainę i bez 29 materiałów z teksturami. Jest też spójny z obrysem postaci. Ryzyko: duże jednolite plamy, na przykład fioletowe jeżyny w Lesie, wyglądają surowo z bliska. Najtańsza poprawka to kolory w generatorach krain.
+- Pliki: `swiat/biomy/styl_lowpoly.{json,py}`, `swiat/biomy/test_styl_lowpoly.py`, `swiat/{las,bagno,dzungla}_pas/krotki/czesci.json` i `README.md`, dane gry `swiat/*_pas_gra/zrodla/Dane*.luau`, `src/client/ObrysKlockowClient.client.luau`, `tools/ramki_obrysu.py`, `assets/processed/ObrysCienki/`. Notatki: [[Rejestr decyzji]] (dopisek pod D-171), [[Zadania]].
+
 ## 2026-11-30 · Claude Code u Karola (obrys: bez kresek w otwartej bramie)
 - **Uwaga Pawła na Telegramie** (29.11, 23:52, do planszy bram): „żeby nie było tych kresek po otwarciu się bramy”. W otwartej bramie do Bagna wisiały cienkie czarne linie. To ramki obrysu klocków (`src/client/ObrysKlockowClient.client.luau`) na skrzydłach, które gra chowa przez `LocalTransparencyModifier`, bo Decal nie dziedziczy przezroczystości części.
 - **Poprawka:** ramki gasną, gdy część jest schowana albo przezroczysta (od 0,3), i wracają, gdy znów jest widoczna. Wgrane do Studio, próba w Play `proba_krola.py --bramy-krain` 12/12, w otwartej bramie czysto.
