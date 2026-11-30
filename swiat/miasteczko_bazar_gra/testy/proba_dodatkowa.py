@@ -47,7 +47,7 @@ SC = ('local function sc(p) local o = game for _, n in string.split(p, "/") do i
       'else o = o and o:FindFirstChild(n) end end return o end ')
 WYNIKI = {}
 LISTA = []
-STOISKA_Z_POSTACIA = ("karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia", "training_center", "zagroda_petow")
+STOISKA_Z_POSTACIA = ("karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia", "zagroda_petow")   # 30.11.2026: bez trenera
 
 
 def log(*a):

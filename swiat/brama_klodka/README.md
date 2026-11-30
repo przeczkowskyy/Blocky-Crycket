@@ -80,7 +80,7 @@ las); przeszkadzały tylko ściany.
 
 ## Zapis w profilu
 
-Przez `Sygnaly/DanePakietu` pakietu `swiat/stan_gracza`: wpis `profil.pakiety.brama_lesna = { v = 1, klucz = bool, otwarta = bool }`. To ta sama droga, którą zapisują kowal, trening i zagroda — **bez zmiany `swiat/stan_gracza`** (nie dodawałem pola jak `idRasy`, bo pakiety są do tego przeznaczone: profil bez wpisu, czyli każdy stary profil, to brama zamknięta i klucz jeszcze nie dany, wstecznie zgodnie; wpis przechodzi regułę zapisu stanu gracza — pilnuje tego test 2c). Gdyby Karol wolał osobne pole profilu jak `idRasy`, zmiana dotyczy `SerwerBramy` (3 wywołania) i listy pól w `swiat/stan_gracza/dane.py`.
+Przez `Sygnaly/DanePakietu` pakietu `swiat/stan_gracza`: wpis `profil.pakiety.brama_lesna = { v = 1, klucz = bool, otwarta = bool }`. To ta sama droga, którą zapisują kowal i zagroda (dawniej też trening — wypadł z gry 30.11.2026) — **bez zmiany `swiat/stan_gracza`** (nie dodawałem pola jak `idRasy`, bo pakiety są do tego przeznaczone: profil bez wpisu, czyli każdy stary profil, to brama zamknięta i klucz jeszcze nie dany, wstecznie zgodnie; wpis przechodzi regułę zapisu stanu gracza — pilnuje tego test 2c). Gdyby Karol wolał osobne pole profilu jak `idRasy`, zmiana dotyczy `SerwerBramy` (3 wywołania) i listy pól w `swiat/stan_gracza/dane.py`.
 
 ## Model bramy
 

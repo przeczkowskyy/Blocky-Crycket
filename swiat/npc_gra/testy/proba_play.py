@@ -16,7 +16,7 @@ Wymaga: kontener Workspace/NpcGra (zbuduj.py), mapa bazaru w Studio, Studio w tr
   N05 powitanie: po podejściu do zbrojmistrza klip powitania i tekst nad tabliczką — raz
   N06 wzrok: gracz z lewej strony opiekunki → głowa i tułów skręcają w lewo, w stronę gracza
   N07 gest na polecenie: Polecenie „graj” → gest, po jego czasie powrót do spoczynku
-  N08 trener z kotwicy i z polecenia: kotwica z tagiem (serwer) i „postaw” (klient) stawiają NPC, „usun” go zdejmuje
+  N08 NPC z kotwicy i z polecenia (30.11.2026: zbrojmistrz i opiekunka zamiast trenera i golema): kotwica z tagiem (serwer) i „postaw” (klient) stawiają NPC, „usun” go zdejmuje
   N09 wyłącznik: false → NPC znikają, figury z klocków znów widać; true → NPC wracają
   N10 podpowiedź E karczmy istnieje, jest włączona i w zasięgu gracza na stoisku; dymek bazaru (tekst po E) chowa
       na swój czas tabliczkę NPC
@@ -51,7 +51,7 @@ BEZCZYNNOSC_S = 120
 # zrzuty stanowisk bazaru: (odległość kamery przed NPC, przesunięcie w bok ku lewej NPC); gracz stoi 2,5 st za kamerą,
 # więc NPC patrzy w obiektyw, a postaci gracza nie ma w kadrze
 KADRY = {"karczma": (7.5, 1.5), "mistrz_gier": (8.0, 2.0), "sklep_magiczny": (9.5, 1.5), "zbrojownia": (7.5, 1.5),
-         "training_center": (8.0, 1.5), "zagroda_petow": (8.0, 1.5)}
+         "zagroda_petow": (8.0, 1.5)}
 KADR_DOMYSLNY = (8.0, 1.5)
 
 PRZENIES = r'''
@@ -269,7 +269,7 @@ def kody(U, S):
         ("KLIENT_ZERUJ", ZB.wstaw(KLIENT_ZERUJ, KONTENER=kont)),
         ("KLIENT_FIGURY", ZB.wstaw(KLIENT_FIGURY, SCIEZKI=json.dumps(s["zastepuje"]))),
         ("SERWER_KOTWICA", ZB.wstaw(SERWER_KOTWICA, KONTENER=kont, KOTWICA=ZB.kotwica_luau(
-            U, "trener_sila", "proba_kotwica", (0, 0, 0), (0, 1), "kont:FindFirstChild(%s)" % json.dumps(ZB.FOLDER_KOTWIC)))),
+            U, "zbrojmistrz", "proba_kotwica", (0, 0, 0), (0, 1), "kont:FindFirstChild(%s)" % json.dumps(ZB.FOLDER_KOTWIC)))),
         ("SERWER_BEZ_KOTWICY", ZB.wstaw(SERWER_BEZ_KOTWICY, KONTENER=kont, KOTWICE=ZB.FOLDER_KOTWIC, NAZWA="Kotwica_proba_kotwica")),
         ("SERWER_PODPOWIEDZ", ZB.wstaw(SERWER_PODPOWIEDZ, SCIEZKA="Workspace/MiasteczkoBazar")),
         ("SERWER_MODEL", ZB.wstaw(SERWER_MODEL, SCIEZKA=U["obce_modele"][0]["model"])),
@@ -486,21 +486,21 @@ def main():
 
         # N08: kotwica (serwer) i „postaw” (klient) obok gracza w zagrodzie
         g = miejsce_gracza(op, 7, 4, wys=0.0)
-        kot = ZB.kotwica_luau(U, "trener_sila", "proba_kotwica", (g[0] + 5, g[1], g[2]), (g[0], g[2]),
+        kot = ZB.kotwica_luau(U, "zbrojmistrz", "proba_kotwica", (g[0] + 5, g[1], g[2]), (g[0], g[2]),
                               "kont:FindFirstChild(%s)" % json.dumps(ZB.FOLDER_KOTWIC))
         sp.luau(ZB.wstaw(SERWER_KOTWICA, KONTENER=kont, KOTWICA=kot), "Server", timeout=60)
-        ok_postaw = polecenie(sp, '"postaw"', '"proba_golem"', '"golem"', "CFrame.lookAt(Vector3.new(%s), Vector3.new(%s))"
+        ok_postaw = polecenie(sp, '"postaw"', '"proba_opiekunka"', '"opiekunka"', "CFrame.lookAt(Vector3.new(%s), Vector3.new(%s))"
                               % (wek((g[0] - 6, g[1], g[2])), wek((g[0], g[1], g[2]))), "1.5")
-        k = czekaj(sp, lambda k: all((stanowisko(k, n) or {}).get("zbudowany") for n in ("proba_kotwica", "proba_golem")), limit=6)
-        xa, xg = stanowisko(k, "proba_kotwica") or {}, stanowisko(k, "proba_golem") or {}
+        k = czekaj(sp, lambda k: all((stanowisko(k, n) or {}).get("zbudowany") for n in ("proba_kotwica", "proba_opiekunka")), limit=6)
+        xa, xg = stanowisko(k, "proba_kotwica") or {}, stanowisko(k, "proba_opiekunka") or {}
         sp.luau(ZB.wstaw(SERWER_BEZ_KOTWICY, KONTENER=kont, KOTWICE=ZB.FOLDER_KOTWIC, NAZWA="Kotwica_proba_kotwica"), "Server", timeout=60)
-        ok_usun = polecenie(sp, '"usun"', '"proba_golem"')
-        k = czekaj(sp, lambda k: not stanowisko(k, "proba_kotwica") and not stanowisko(k, "proba_golem"), limit=5)
-        zostaly = [n for n in ("proba_kotwica", "proba_golem") if stanowisko(k, n)]
-        punkt("N08", bool(xa.get("zbudowany") and xa.get("bryl") == len(R["trener_sila"]["czesci"]) and abs(xa.get("skala", 0) - D["npc"]["trener_sila"]["skala"]) < 1e-6
-                          and xg.get("zbudowany") and xg.get("bryl") == len(R["golem"]["czesci"]) and abs(xg.get("skala", 0) - 1.5) < 1e-6
+        ok_usun = polecenie(sp, '"usun"', '"proba_opiekunka"')
+        k = czekaj(sp, lambda k: not stanowisko(k, "proba_kotwica") and not stanowisko(k, "proba_opiekunka"), limit=5)
+        zostaly = [n for n in ("proba_kotwica", "proba_opiekunka") if stanowisko(k, n)]
+        punkt("N08", bool(xa.get("zbudowany") and xa.get("bryl") == len(R["zbrojmistrz"]["czesci"]) and abs(xa.get("skala", 0) - D["npc"]["zbrojmistrz"]["skala"]) < 1e-6
+                          and xg.get("zbudowany") and xg.get("bryl") == len(R["opiekunka"]["czesci"]) and abs(xg.get("skala", 0) - 1.5) < 1e-6
                           and abs(xg.get("spod", 9)) < 0.1 and ok_postaw is True and ok_usun is True and not zostaly),
-              "kotwica → trener Siły (brył %s, skala %s); „postaw” → golem (brył %s, skala %s, spód %s); po usunięciu zostało: %s"
+              "kotwica → zbrojmistrz (brył %s, skala %s); „postaw” → opiekunka (brył %s, skala %s, spód %s); po usunięciu zostało: %s"
               % (xa.get("bryl"), xa.get("skala"), xg.get("bryl"), xg.get("skala"), xg.get("spod"), zostaly or "nic"))
 
         # N09: wyłącznik

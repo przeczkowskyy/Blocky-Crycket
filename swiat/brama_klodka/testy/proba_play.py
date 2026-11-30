@@ -318,7 +318,7 @@ def main():
               "łańcuchy lokalne: %s, ogniw %s, podpowiedź kłódki %s, teleport do Lasu włączony %s, lewe skrzydło x=%.1f (zamknięte)" % (
                   st.get("zamek"), st.get("ogniw"), st.get("prompt"), st.get("teleportWlaczony"), kl.get("leweX", 0)))
         luau(KOD["ukryj_nazwe"], "Server")
-        # jak swiat/trening_proba/testy/proba_afk_trener.py: Enter (PLAY) aż ekran wyboru zniknie, a HUD, klasa i rasa będą;
+        # jak dawne swiat/trening_proba/testy/proba_afk_trener.py (odłożone 30.11.2026): Enter (PLAY) aż ekran wyboru zniknie, a HUD, klasa i rasa będą;
         # dopiero potem brama i zrzuty (inaczej na zrzucie jest ekran „CHOOSE YOUR CLASS / RACE”)
         time.sleep(3)
         wk = js(KOD["wybor_klasy"], "Client")

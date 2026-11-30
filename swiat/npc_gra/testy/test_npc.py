@@ -48,6 +48,11 @@ ZR = os.path.join(PAKIET, "zrodla")
 NOWE = [n for n in D["kolejnosc"] if n in R and n != "karczmarz"]      # postacie na wspólnym zestawie klipów
 
 
+# 30.11.2026: żaden NPC obsady nie ma już klipu „akcja” (mieli go trenerzy mini-gier) — logikę wymuszania sprawdza
+# sztuczny wpis: zbrojmistrz z dodanym klipem „akcja” 0,6 s
+N_AKCJA = dict(D["npc"]["zbrojmistrz"], klipy=dict(D["npc"]["zbrojmistrz"]["klipy"], akcja="akcja"),
+               dlugosci=dict(D["npc"]["zbrojmistrz"]["dlugosci"], akcja=0.6))
+
 def czytaj(*czesci):
     with open(os.path.join(*czesci), encoding="utf-8") as f:
         return f.read()
@@ -56,23 +61,17 @@ def czytaj(*czesci):
 # ============================================================================================== 1. dane
 class TestDane(unittest.TestCase):
     def test_obsada(self):
-        # 29.11.2026: + rzucający pomidorami przy stanowisku Pancerza na placu treningowym (kotwica z TreningAFK)
-        self.assertEqual(len(D["kolejnosc"]), 14)
-        self.assertEqual(len(R), 13)                     # kowal ma rig w swoim pakiecie
+        # 30.11.2026: trening wypadł z gry — bez trenera bazaru, trenerów mini-gier, golema i rzucającego
+        self.assertEqual(len(D["kolejnosc"]), 6)
+        self.assertEqual(len(R), 5)                      # kowal ma rig w swoim pakiecie
         for nid in D["kolejnosc"]:
             n = D["npc"][nid]
             self.assertTrue(n["imie"] and n["rola"], nid)
             self.assertTrue(set(DN.LOGICZNE) <= set(n["klipy"]) <= set(DN.LOGICZNE) | {"akcja"}, nid)
-        # Pancerz nie ma trenera-NPC: golem gry jest tam przeciwnikiem i trenerem naraz; postać golema zostaje zapasem
-        self.assertEqual(sorted(D["trenerzy"]["gry"]), ["inteligencja", "kondycja", "sila", "szczescie", "zrecznosc"])
-        self.assertNotIn("golem", D["trenerzy"]["gry"].values())
-        self.assertIn("golem", R)
-        self.assertEqual(D["npc"]["golem"]["skala"], U["trenerzy"]["skala_golema"])
-        self.assertEqual(sorted(n for n in D["kolejnosc"] if "akcja" in D["npc"][n]["klipy"]),
-                         ["rzucajacy", "trener_kondycja", "trener_sila"])
-        for nid in ("trener_sila", "trener_kondycja", "rzucajacy"):
-            self.assertAlmostEqual(D["npc"][nid]["dlugosci"]["akcja"], U["trenerzy"]["akcja_s"], places=3)
-        self.assertEqual(len(set(D["npc"][n]["imie"] for n in D["kolejnosc"])), 14, "imiona się powtarzają")
+        for nid in ("trener", "trener_sila", "golem", "rzucajacy"):
+            self.assertNotIn(nid, D["npc"])
+        self.assertNotIn("trenerzy", D)
+        self.assertEqual(len(set(D["npc"][n]["imie"] for n in D["kolejnosc"])), 6, "imiona się powtarzają")
 
     def test_rigi(self):
         for nid, r in R.items():
@@ -141,8 +140,8 @@ class TestBazar(unittest.TestCase):
 
     def test_stanowiska_z_bazaru(self):
         self.assertEqual([s["klucz"] for s in self.S], [m for m in self.M if self.M[m].get("npc")])
-        self.assertEqual(len(self.S), 6)
-        self.assertEqual(len({s["npc"] for s in self.S}), 6)
+        self.assertEqual(len(self.S), 5)   # 30.11.2026: bez trenera (training_center)
+        self.assertEqual(len({s["npc"] for s in self.S}), 5)
         for s in self.S:
             m = self.M[s["klucz"]]
             self.assertEqual(s["npc"], m["npc"])
@@ -266,7 +265,7 @@ class TestLogika(unittest.TestCase):
         self.assertEqual(LN.krok(stan, 5, N1["dlugosci"]["gest"], 0.5, D, N1), "spoczynek")
         self.assertFalse(LN.wymus(stan, "taniec", N1))
         self.assertFalse(LN.wymus(stan, "akcja", N1), "zbrojmistrz nie ma klipu akcja")
-        sila = D["npc"]["trener_sila"]
+        sila = N_AKCJA
         self.assertTrue(LN.wymus(stan, "akcja", sila))
         self.assertEqual((stan["klip"], stan["zostalo"]), ("akcja", sila["dlugosci"]["akcja"]))
         self.assertEqual(LN.krok(stan, 5, sila["dlugosci"]["akcja"], 0.5, D, sila), "spoczynek")
@@ -335,7 +334,7 @@ def przebieg(wolaj, ziarno, ile=1500):
             wyniki.append(wolaj("klatka", [rnd.uniform(-1, 12), rnd.choice([15, 30]), rnd.choice([1, 2, 21, 31]), rnd.random() < 0.5]))
         else:
             i = rnd.randrange(4)
-            n = D["npc"][rnd.choice(["zbrojmistrz", "trener_sila"])]
+            n = rnd.choice([D["npc"]["zbrojmistrz"], N_AKCJA])
             wyniki.append(("wymus", wolaj("wymus", [stany[i], rnd.choice(["gest", "powitanie", "spoczynek", "akcja", "x"]), n], stan=stany[i])))
     return wyniki
 
@@ -420,10 +419,10 @@ class TestLuau(unittest.TestCase):
         self.assertEqual(d["kolejnosc"], D["kolejnosc"])
         self.assertEqual(_okragl(d["zasiegi"]), _okragl({k: float(v) if isinstance(v, float) else v for k, v in Z.items()}))
         self.assertEqual([s["klucz"] for s in d["stanowiska"]], [s["klucz"] for s in D["stanowiska"]])
-        _, rig = luau_logika(PLIKI["rigi/Rig_golem.luau"])
+        _, rig = luau_logika(PLIKI["rigi/Rig_opiekunka.luau"])   # 30.11.2026: golema już nie ma
         r = LM.z_luau(rig)
-        self.assertEqual(len(r["czesci"]), len(R["golem"]["czesci"]))
-        self.assertEqual(sorted(r["klipy"]), sorted(R["golem"]["klipy"]))
+        self.assertEqual(len(r["czesci"]), len(R["opiekunka"]["czesci"]))
+        self.assertEqual(sorted(r["klipy"]), sorted(R["opiekunka"]["klipy"]))
 
 
 # ============================================================================================== 5. styki i zasady
@@ -461,50 +460,27 @@ class TestZasady(unittest.TestCase):
         self.assertEqual(len(ZB.zrodla(PLIKI)), 3 + len(R) + 2)
 
     def test_kotwica(self):
-        kod = ZB.kotwica_luau(U, "trener_sila", "trening_sila", (1, 0.5, 2), (1, 9), "workspace.X", skala=1.2)
-        for wymagane in ('a:SetAttribute("Npc", "trener_sila")', 'a:SetAttribute("NpcKlucz", "trening_sila")',
+        kod = ZB.kotwica_luau(U, "zbrojmistrz", "proba_k", (1, 0.5, 2), (1, 9), "workspace.X", skala=1.2)
+        for wymagane in ('a:SetAttribute("Npc", "zbrojmistrz")', 'a:SetAttribute("NpcKlucz", "proba_k")',
                          'a:SetAttribute("NpcSkala", 1.2)', 'a:AddTag("%s")' % U["tag_kotwicy"], "a.CanCollide = false",
                          "a.Transparency = 1", "local rodzic = workspace.X"):
             self.assertIn(wymagane, kod)
         with self.assertRaises(DN.BladDanych):
             ZB.kotwica_luau(U, "nie_ma", "k", (0, 0, 0), (0, 1), "workspace")
 
-    def test_trenerzy_z_pakietu_treningu(self):
-        """Punkty trenerów pochodzą z danych pakietu treningu; kod budowniczego najpierw sprawdza arenę w Studio."""
-        bez_punktu = []
-        T = DN.punkty_trenerow(U, bez_punktu)
-        self.assertEqual(bez_punktu, [])
-        self.assertEqual({t["gra"]: t["npc"] for t in T}, U["trenerzy"]["gry"])
-        self.assertEqual(len({t["klucz"] for t in T}), 5)
-        self.assertNotIn("pancerz", [t["gra"] for t in T])
-        # gra bez punktu w danych treningu jest pomijana, a pozostali trenerzy stają
-        U2 = dict(U, trenerzy=dict(U["trenerzy"], gry=dict(U["trenerzy"]["gry"], pancerz="golem")))
-        bez_punktu = []
-        T2 = DN.punkty_trenerow(U2, bez_punktu)
-        self.assertEqual(bez_punktu, ["pancerz"])
-        self.assertEqual([t["gra"] for t in T2], [t["gra"] for t in T])
-        for t in T:
-            with self.subTest(gra=t["gra"]):
-                self.assertIn(t["npc"], R)
-                self.assertEqual(t["klucz"], "trening_" + t["gra"])
-                self.assertGreater(math.hypot(t["patrz"][0] - t["poz"][0], t["patrz"][1] - t["poz"][2]), 5)
-                self.assertTrue(1.0 <= t["skala"] <= 1.6)
-                if t["zastepuje"]:
-                    self.assertTrue(t["zastepuje"].startswith("Workspace/%s/Arena/" % t["kontener"]))
-        self.assertEqual(next(t for t in T if t["gra"] == "kondycja")["zostaw"], ["Beben*", "NogaBebna*"])
-        self.assertEqual(next(t for t in T if t["gra"] == "inteligencja")["zostaw"], ["Kula"])
-        _, kod = ZB.kod_trenerow(U, dict(MIEJSCE="1", KONTENER=U["kontener"]))
+    def test_bez_trenerow(self):
+        """30.11.2026: trening wypadł z gry — budowniczy nie stawia trenerów mini-gier, umie tylko sprzątnąć ich kotwice."""
+        self.assertFalse(hasattr(DN, "punkty_trenerow"))
+        self.assertFalse(hasattr(ZB, "kod_trenerow"))
+        self.assertNotIn("trenerzy", U)
+        kotwice = U["trenerzy_odlozone"]["kotwice"]
+        self.assertEqual(len(kotwice), 5)
+        self.assertTrue(all(k.startswith("Kotwica_trening_") for k in kotwice))
+        kod = ZB.wstaw(ZB.BEZ_TRENEROW, KOTWICE=ZB.FOLDER_KOTWIC, NAZWY=", ".join('"%s"' % k for k in kotwice),
+                       MIEJSCE="1", KONTENER=U["kontener"])
         self.assertNotIn("__", kod)
-        self.assertLess(kod.index("STOP: arena w Studio nie zgadza się"), kod.index('SetWaypoint("NpcGra: przed trenerami")'))
-        for wymagane in ('a:SetAttribute("NpcZastepuje", t.zastepuje)', 'a:SetAttribute("NpcZostaw", t.zostaw)', "D.tylko_stan",
-                         'zostaw = "Beben*,NogaBebna*"', 'npc = "trener_sila"'):
-            self.assertIn(wymagane, kod)
-        self.assertNotIn('"golem"', kod)
         if LM is not None:
-            LM.Parser(kod, "TRENERZY", LM.Interpreter()).program()
-        kl = czytaj(ZR, "KlientNpc.client.luau")
-        self.assertIn('a:GetAttribute("NpcZostaw")', kl)
-        self.assertIn("not zostaje(s, p.Name)", kl)
+            LM.Parser(kod, "BEZ_TRENEROW", LM.Interpreter()).program()
 
     def test_bez_sciezek_z_dysku(self):
         wzor = re.compile(r"[A-Za-z]:[\\/](?!/)|\\Users\\|/Users/|AppData|OneDrive", re.I)

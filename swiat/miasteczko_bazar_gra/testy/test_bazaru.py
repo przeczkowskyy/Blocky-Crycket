@@ -217,7 +217,8 @@ class TestZnacznikow(unittest.TestCase):
         z_podpowiedzia = {z["id"] for z in ZN["wszystkie"] if "podpowiedz" in z}
         pominiete = set(K["pominiete"])
         self.assertEqual(sorted(z_podpowiedzia - uzyte - pominiete), [], "punkt E bez podpowiedzi i bez powodu")
-        self.assertEqual(sorted(uzyte), sorted({"karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia", "training_center",
+        # 30.11.2026: bez training_center (trening wypadł z gry; na miejscu sali stoi zagroda petów)
+        self.assertEqual(sorted(uzyte), sorted({"karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia",
                                                 "zagroda_petow", "brama_twierdzy", "brama_lochow",
                                                 "portal_krain", "brama_lesna"}))
         # każdy znacznik jest użyty, pominięty z powodem albo jest wejściem do budynku
@@ -246,9 +247,9 @@ class TestZnacznikow(unittest.TestCase):
         self.assertEqual(len(D["kolejnosc"]), len(set(D["kolejnosc"])))
         # 26.11.2026: 13 → 11 (bez przejść stare ↔ nowe miasteczko); 29.11.2026: 11 → 10 (tablica bez E — questy
         # otwiera karczmarz, pytanie 105)
-        self.assertEqual(len(D["kolejnosc"]), 10)
+        self.assertEqual(len(D["kolejnosc"]), 9)   # 30.11.2026: bez training_center
         okna = {mid for mid in M if M[mid]["akcja"] in ("okno", "lochy")}
-        self.assertEqual(okna, {"karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia", "training_center",
+        self.assertEqual(okna, {"karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia",
                                 "zagroda_petow", "dzialka", "lochy"})
         # 29.11.2026 (pytanie 105): E przy karczmarzu otwiera okno questów Pawła (zdarzenie okien z id „tablica”)
         self.assertEqual(M["karczma"].get("okno"), "tablica")

@@ -30,7 +30,7 @@ LISTA KONTROLNA (każdy punkt kończy się OK / BŁĄD / ? w liście):
       stoi okno sklepu Pawła („Shop” z towarem z serwera sklepu, 44f6579) — tylko ono, okno próbne się nie otwiera
   B05 istniejące okna: które okna otworzyły się od razu (historia klienta „otwarto”) — dziś oczekiwane: żadne okno
       Pawła (Shop / Pets / Quests jeszcze nie istnieją), portal → TeleportChmury Trwa = true
-  B06 kamera we wnętrzach: na stoisku karczmy, mistrza gier, maga, zbrojmistrza i trenera, kamera ustawiona za plecami
+  B06 kamera we wnętrzach: na stoisku karczmy, mistrza gier, maga i zbrojmistrza (30.11.2026: bez trenera), kamera ustawiona za plecami
       — odległość kamery od głowy (domyślnie ok. 12,5; < 6 = kamera ściśnięta) i czy promień kamera → głowa trafia
       w część (obrócona kamera: testy/proba_dodatkowa.py, D01)
   B07 portal → chmury → Las i powrót: E przy portalu → TeleportChmury (Trwa), wybór „las” haczykiem klienta →
@@ -374,8 +374,10 @@ def main():
 
             # ---------------------------------------------------------------- B04–B05 E przy sprzedawcach i bramach
             okna = {}
-            for mid in ("karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia", "training_center", "zagroda_petow", "tablica",
+            for mid in ("karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia", "zagroda_petow", "tablica",
                         "dzialka"):
+                if mid not in M:  # 30.11.2026: tablica bez punktu E w miejsca.json — pomijamy brakujące miejsca
+                    continue
                 if mid == "zbrojownia":
                     m = M[mid]
                     przestaw(m["stoisko"], m["punkt"])
@@ -427,7 +429,7 @@ def main():
 
             # ---------------------------------------------------------------- B06 kamera we wnętrzach
             kamera = {}
-            for mid in ("karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia", "training_center"):
+            for mid in ("karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia"):
                 m = M[mid]
                 przestaw(m["stoisko"], m["punkt"])
                 time.sleep(0.8)
@@ -581,8 +583,8 @@ def main():
             # ---------------------------------------------------------------- B10 tablica
             wiersze = hak("tablica")
             imie = luau('return game:GetService("Players"):GetPlayers()[1].Name', "Server")
-            m = M["tablica"]
-            przestaw(m["stoisko"], D["tablica"]["srodek"])
+            # od 29.11.2026 tablica nie ma punktu E (miejsca.json) — kadr ze startu bazaru
+            przestaw(M["tablica"]["stoisko"] if "tablica" in M else D["start"]["punkt"], D["tablica"]["srodek"])
             time.sleep(1.5)
             zrzut("05_tablica_ranking")
             zapisz("B10", {"wiersze": wiersze, "gracz": imie})
@@ -630,6 +632,15 @@ def main():
                 "poludnie": [D["start"]["punkt"][0], D["start"]["punkt"][1], D["start"]["punkt"][2] + 8]}
             kierunki = {"zachod": [-30, 0, 0], "wschod": [30, 0, 0], "polnoc": [0, 0, -30], "poludnie": [0, 0, 30]}
             brzegi = {n: (przy[n], kierunki[n]) for n in kierunki}
+            # 30.11.2026: wybieg nowej zagrody (na miejscu sali) wychodzi za północny brzeg pola — marsz ze środka
+            # wybiegu na północ (tył zagrody) i na zachód; postać ma zostać w polu albo w wybiegu
+            U12 = json.load(io.open(os.path.join(REPO, "swiat", "miasteczko_bazar", "uklad.json"), encoding="utf-8"))
+            zp12 = U12["granice"].get("zagroda_poza_polem")
+            if zp12:
+                X0, Z0 = U12["swiat"]["X0"], U12["swiat"]["Z0"]
+                wyb = [X0 + (zp12["x"][0] + zp12["x"][1]) / 2, D["start"]["punkt"][1], Z0 + (zp12["z"][0] + zp12["z"][1]) / 2]
+                brzegi["zagroda_tyl"] = (wyb, [0, 0, -30])
+                brzegi["zagroda_zachod"] = (wyb, [-30, 0, 0])
             sciany = {}
             for nazwa, (p0, kier) in brzegi.items():
                 przestaw(p0)
@@ -638,9 +649,12 @@ def main():
                                          'local miny = hrp.Position.Y for i = 1, 12 do h:MoveTo(cel) h.Jump = true task.wait(0.3) miny = math.min(miny, hrp.Position.Y) end '
                                          'return H:JSONEncode({ pozycja = J(hrp.Position), miny = miny })' % (kier[0], kier[2]), "Server")
             zapisz("B12", sciany)
-            zle = [n for n, w in sciany.items() if not (B["pole_x"][0] - 1.5 <= w["pozycja"][0] <= B["pole_x"][1] + 1.5
-                                                        and B["pole_z"][0] - 1.5 <= w["pozycja"][2] <= B["pole_z"][1] + 1.5
-                                                        and w["miny"] > -5)]
+            def w_wybiegu(p):
+                return bool(zp12) and (X0 + zp12["x"][0] - 1.5 <= p[0] <= X0 + zp12["x"][1] + 1.5
+                                       and Z0 + zp12["z"][0] - 1.5 <= p[2] <= Z0 + zp12["z"][1] + 1.5)
+            zle = [n for n, w in sciany.items() if not ((B["pole_x"][0] - 1.5 <= w["pozycja"][0] <= B["pole_x"][1] + 1.5
+                                                         and B["pole_z"][0] - 1.5 <= w["pozycja"][2] <= B["pole_z"][1] + 1.5
+                                                         or w_wybiegu(w["pozycja"])) and w["miny"] > -5)]
             punkt("B12", not zle, "ściany: %s; poza polem gry: %s" % ({n: [round(x, 1) for x in w["pozycja"]] for n, w in sciany.items()}, zle))
 
             # ---------------------------------------------------------------- B13 dymek wyłączany atrybutem

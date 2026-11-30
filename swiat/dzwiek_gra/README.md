@@ -1,5 +1,7 @@
 # Dźwięk gry — własne efekty, muzyka stref i muzyka kontekstów
 
+> **30.11.2026 — bez kontekstu „trening”.** Muzyka mini-gier Training Center (`muzyka_15_trening_petla`, atrybut `TreningGra`) wypadła z katalogu i ze skryptu `MuzykaStref` (trening wypadł z gry); utwór zostaje w arkuszu muzyki B. Próba D10 — „nie dotyczy”.
+
 > **Sprzątanie mapy 26.11.2026 (zlecenie Karola):** strefy muzyki `start` (`DemoLesnaBaza`), `miasteczko` (`KrzyweMiasteczko`) i `bor` (`BiomLas`) usunięte z `ustawienia.json` i `KatalogDzwiekow.luau` — tych kontenerów nie ma już w miejscu. Zostają strefy bazar, las, Bagno, Dżungla (i pozycja menu).
 
 > **Status: propozycja (17.11.2026, rozszerzona 18.11.2026), prototyp — działa tylko w Roblox Studio.**

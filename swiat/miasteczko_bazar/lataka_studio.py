@@ -71,7 +71,9 @@ for i, r in USUN do
 	local d = znajdz(r, zajete)
 	if d then zajete[d] = i else table.insert(brak, r[1] .. " | " .. r[2] .. string.format(" (%.2f, %.2f, %.2f)", r[3], r[4], r[5])) end
 end
-local zajeteN, nowe = {}, 0
+-- części do usunięcia nie liczą się jako „nowe już stoją” (30.11.2026: część, która zmienia tylko obrót, kształt albo
+-- materiał, ma te same nazwę, położenie, rozmiar i kolor co jej stara wersja — bez tego fałszywy STOP)
+local zajeteN, nowe = table.clone(zajete), 0
 for _, r in DODAJ do
 	local d = znajdz(r, zajeteN)
 	if d then zajeteN[d] = true; nowe += 1 end

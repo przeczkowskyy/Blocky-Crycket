@@ -52,7 +52,7 @@ RACE_DATA_LUAU = os.path.join(REPO, "src", "shared", "RaceData.luau")
 #  • PRZYCHODY — kontenery, które mogą DOPISAĆ Złoto (Rybki, D-146) poza walką (Sygnaly/Pety "przychod"; 25.11.2026:
 #    zagroda petów — pety stojące w zagrodzie dają Rybki na sekundę, kwotę liczy serwer petów).
 PAKIETY_BIOMOW = ["LasPotwory", "LasPasGra", "BagnoPasGra", "DzunglaPasGra"]   # 18.11: Dżungla (trzeci biom)
-PAKIETY_WYDATKOW = ["PetyProba", "KowalProba", "TreningAFK"]                  # 18.11: Kowal (D-102); 27.11: sklep trenera (TreningAFK)
+PAKIETY_WYDATKOW = ["PetyProba", "KowalProba"]   # 18.11: Kowal (D-102); 30.11.2026: bez sklepu trenera (TreningAFK — trening wypadł z gry)
 PAKIETY_PRZYCHODOW = ["PetyProba"]                                            # 25.11: zagroda petów (Rybki/s)
 
 # punkty statystyk za poziom (D-097 ✅ 17.11: „5 punktów do rozdania za poziom”). PUNKTY_SAMO_NA_POZIOM = ile
@@ -295,9 +295,8 @@ def podstawa():
                   "start": {"gemy": 0, "zloto": 0}},
         "rozklady_klas": {"tryb": ROZKLADY_KLAS, "atrybut": "RozkladyKlas", "tryby": ["wzorcowe", "classdata"]},
         "klasy_pawla": {"folder": "Shared", "modul": "ClassData", "czekaj_s": 10},
-        # 27.11.2026 (dźwignia B, BALANS_2711.md): wytrenowane punkty każdej statystyki jako atrybut gracza
-        # prefiks_wytrenowanych .. atrybut statystyki (np. WytrenowaneStrength) — czyta je limit treningu AFK
-        "trening": {"kontener": "TreningProba", "sygnal": "PrzyrostStatystyki", "prefiks_wytrenowanych": "Wytrenowane"},
+        # 30.11.2026: bez klucza „trening” (kontener TreningProba, sygnał PrzyrostStatystyki, atrybuty Wytrenowane… dla
+        # limitu treningu AFK) — trening wypadł z gry; pole profilu „wytrenowane” zostaje do odczytu (zgodność zapisów)
         "hud": {"gui": "HUD", "czekaj_s": 60},
         "baner": {"gui": "StanGraczaBaner", "tekst": "LEVEL %d", "podpis": "LEVEL UP!", "podpis_wiele": "LEVEL UP x%d!",
                   "czas_s": 2.6, "opoznienie_po_hud_s": 0.5, "wysokosc": 0.24, "szer_px": 460, "wys_px": 130,

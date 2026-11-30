@@ -16,7 +16,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "4d6cb38f77cc",
+	skrot = "0ca267d61049",
 	arkusz = {
 		id = 93573204965127,
 		plik = "sfx_arkusz_a.ogg",
@@ -332,19 +332,6 @@ return {
 					},
 				},
 				gatunki = { "straznik_lasu", "straznik_topieli", "waz_stu_lian" },
-			},
-			trening = {
-				glosnosc = 0.7,
-				utwory = {
-					{
-						nazwa = "muzyka_15_trening_petla",
-						id = 0,
-						arkusz = "muzyka_arkusz_b",
-						poczatek = 149.3054,
-						koniec = 224.2048,
-					},
-				},
-				atrybutGracza = "TreningGra",
 			},
 		},
 		strefy = {

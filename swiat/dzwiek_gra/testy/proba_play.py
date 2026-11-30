@@ -35,9 +35,7 @@ LISTA KONTROLNA:
      zwykła walka z tablicy → kontekst „walka” i utwór walki; okno wyniku → muzyka walki przyciszona; po zamknięciu
      wraca muzyka strefy; walka ze Strażnikiem Gaju → kontekst „walka_straznik” i utwór Strażnika; Strażnik bez
      własnego utworu → utwór zwykłej walki; bez żadnego utworu kontekstu → zostaje muzyka strefy
-  D10 muzyka mini-gry: atrybut gracza z katalogu (TreningGra, tu ustawiony próbą po stronie serwera — tak jak robi to
-     serwer mini-gier przy wejściu na stanowisko) → kontekst „trening” i utwór treningu; po zdjęciu atrybutu wraca
-     muzyka strefy i gra dalej od miejsca, w którym ucichła (licznik wznowień rośnie)
+  D10 muzyka mini-gry — od 30.11.2026 zawsze „nie dotyczy” (trening wypadł z gry, kontekstu „trening” w katalogu nie ma)
   D11 plik niewczytany (gra bez prawa do zasobu, moderacja): własny utwór strefy z identyfikatorem, którego plik się
      nie wczyta (próbny adres bez pliku) → grają zastępcze, nie cisza; po podstawieniu pliku, który się wczytuje →
      własny utwór; kontekst z niewczytanym plikiem → zostaje muzyka strefy; prawdziwe pliki Bagna i Dżungli —
@@ -447,35 +445,9 @@ def main():
                            b[0], u_straznik, b[1], b[2], c.get("kontekst"), c.get("utwor"), d.get("kontekst"), d.get("utwor")))
 
         def d10():
-            bazar = KAT["strefy"]["bazar"]["utwory"][0]["nazwa"]
-            u_trening = KAT["konteksty"]["trening"]["utwory"][0]["nazwa"]
-            atrybut = KAT["konteksty"]["trening"]["atrybutGracza"]
-            ustaw = 'game:GetService("Players"):GetPlayers()[1]:SetAttribute("%s", %%s) return "ok"' % atrybut
-            muz('"probny", "trening", "%s"' % PROBNY)
-            muz('"probny", "bazar", "%s"' % PROBNY)
-            muz('"wymus", "bazar"')            # utwór strefy od początku — znana pozycja
-            time.sleep(2.0)
-            a = stan_muzyki()
-            s.luau(ustaw % '"proba_muzyki"', "Server")
-            try:
-                b = czekaj_na(lambda st: st.get("kontekst") == "trening" and st.get("utwor") == u_trening and st.get("gra"), 4.0)
-                time.sleep(3.5)                 # strefa zdąży ucichnąć i zostać wstrzymana
-            finally:
-                s.luau(ustaw % "nil", "Server")
-            c = czekaj_na(lambda st: st.get("kontekst") is None and st.get("utwor") == bazar, 4.0)
-            muz('"probny", "trening", nil')
-            muz('"probny", "bazar", nil')
-            muz('"wymus", nil')
-            time.sleep(1.0)
-            k = stan_muzyki()
-            WYNIKI["D10"] = {"przed": a, "w_mini_grze": b, "po": c, "koniec": k}
-            wznowien = (c.get("wznowienia") or 0) - (a.get("wznowienia") or 0)
-            ok = (a.get("utwor") == bazar and a.get("gra") and b.get("kontekst") == "trening" and b.get("utwor") == u_trening
-                  and b.get("gra") and c.get("kontekst") is None and c.get("utwor") == bazar and wznowien == 1
-                  and (c.get("pozycja") or 0) > (a.get("pozycja") or 0) + 0.5 and (k.get("bledy") or 0) == 0)
-            return ok, ("przed: utwór %s na pozycji %s s; z atrybutem %s: kontekst %s, utwór %s; po zdjęciu: kontekst %s, utwór %s "
-                        "na pozycji %s s, wznowień %d" % (a.get("utwor"), a.get("pozycja"), atrybut, b.get("kontekst"), b.get("utwor"),
-                                                          c.get("kontekst"), c.get("utwor"), c.get("pozycja"), wznowien))
+            # 30.11.2026: trening wypadł z gry — kontekstu „trening” w katalogu nie ma
+            WYNIKI["D10"] = {"nie_dotyczy": "trening wypadł z gry 30.11.2026"}
+            return None, "nie dotyczy: trening wypadł z gry 30.11.2026 (kontekstu „trening” nie ma)"
 
         def d11():
             sb = KAT["strefy"]["bagno"]
@@ -564,7 +536,7 @@ def main():
         proba("D10", "muzyka mini-gry i wznowienie muzyki strefy", d10)
         proba("D11", "plik niewczytany: zastępcze zamiast ciszy, pliki Bagna i Dżungli", d11)
         try:   # sprzątanie haczyków także po wyjątku w którymś punkcie
-            for cel in ("bagno", "dzungla", "bazar", "walka", "walka_straznik", "trening"):
+            for cel in ("bagno", "dzungla", "bazar", "walka", "walka_straznik"):
                 muz('"probny", "%s", nil' % cel)
             muz('"wymus", nil')
             muz('"wymus_kontekst", nil')

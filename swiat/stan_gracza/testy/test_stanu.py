@@ -522,19 +522,15 @@ class TestStyku(unittest.TestCase):
         for zakazane in ("InvokeServer", "FireServer", "RemoteEvent", "RemoteFunction"):
             self.assertNotIn(zakazane, kod)
 
-    def test_6d_trening(self):
-        zb = czytaj(REPO, "swiat", "trening_proba", "zbuduj.py")
-        self.assertIn('("BindableEvent", "Sygnaly/%s")' % D["trening"]["sygnal"], zb)
-        self.assertIn('D["kontener"]', zb)
-        ust = json.loads(czytaj(REPO, "swiat", "trening_proba", "ustawienia.json"))
-        self.assertEqual(ust.get("kontener", D["trening"]["kontener"]), D["trening"]["kontener"])
-        st = czytaj(REPO, "swiat", "trening_proba", "zrodla", "SerwerTreningu.server.luau")
-        self.assertIn("przyrostE:Fire(gracz, {", st)
-        for pole in ("statystyka = st.id", "atrybut = st.atrybut", "przyrost = w.przyrost"):
-            self.assertIn(pole, st, pole)
-        dt = czytaj(REPO, "swiat", "trening_proba", "zrodla", "DaneTreningu.luau")
-        for s, a in D["atrybuty_statystyk"].items():
-            self.assertIn('atrybut = "%s"' % a, dt, a)
+    def test_6d_bez_treningu(self):
+        # 30.11.2026 (sesja główna): trening wypadł z gry — serwer nie słucha TreningProba i nie wystawia atrybutów
+        # Wytrenowane… (limit treningu AFK); pole profilu „wytrenowane” zostaje do odczytu (zgodność zapisów)
+        kod = bez_komentarzy(SERWER)
+        for zakazane in ("TreningProba", "PrzyrostStatystyki", "D.trening", "LicznikTreningu", "TreningPodlaczony"):
+            self.assertNotIn(zakazane, kod, zakazane)
+        self.assertNotIn("trening", D)
+        self.assertNotIn("TreningAFK", D["wydatki"]["zrodla"])
+        self.assertIn("wytrenowane", D["zapis"]["pola"])
 
     def test_6e_wiadomosci_klient_serwer(self):
         do_klienta = set(re.findall(r'zdarzenia:FireClient\(gracz, "(\w+)"', bez_komentarzy(SERWER)))
@@ -602,7 +598,7 @@ class TestSerweraOffline(unittest.TestCase):
              "Intelligence": 18, "Dexterity": 12, "Luck": 7, "Armor": 57}
     LUP = {"zloto": 21, "doswiadczenie": 12, "tokeny_krainy": 1, "gemy": 0, "shard_ewolucji": 0, "kraina": "las"}
 
-    def uruchom(self, statystyki_klasy=True, trening=True, procent_kary=None, poczatek=False, rozklady=None):
+    def uruchom(self, statystyki_klasy=True, procent_kary=None, poczatek=False, rozklady=None):
         if TU not in sys.path:
             sys.path.insert(0, TU)
         import atrapa_roblox as AR  # noqa: E402
@@ -624,13 +620,6 @@ class TestSerweraOffline(unittest.TestCase):
         klasy = [{"id": i, "stats": s} for i, s in klasy_pawla()]
         shared = AR.Inst(sw, "Shared", "Folder", sw.replicated)
         sw.modul(shared, "ClassData", wartosc=LM.do_luau({"Classes": klasy}))
-        self.przyrost = None
-        if trening:
-            tp = AR.Inst(sw, "TreningProba", "Folder", sw.workspace)
-            sg = AR.Inst(sw, "Sygnaly", "Folder", tp)
-            ev = AR.Inst(sw, "PrzyrostStatystyki", "BindableEvent", sg)
-            self.przyrost = AR.Zdarzenie(sw)
-            ev.t.set("Event", self.przyrost.t)
         g = sw.gracz("Gracz1", self.PAWEL)
         sw.it.wykonaj(SERWER, "SerwerStanu.server.luau")
         self.sw, self.k, self.inne, self.g = sw, k, inne, g
@@ -746,7 +735,6 @@ class TestSerweraOffline(unittest.TestCase):
         self.assertEqual(self.k.atrybuty["SerwerStanuGotowy"], True)
         self.assertEqual(self.k.atrybuty["ZgodnoscLogikiStanu"], "OK %d/%d" % (n, n))
         self.assertEqual(self.k.atrybuty["RozkladyZ"], rozklady_z())
-        self.assertEqual(self.k.atrybuty["TreningPodlaczony"], True)
         self.assertEqual(self.ostrzezenia(), [])
         self.assertEqual(any(OSTRZEZENIE_ROZKLADOW in o for o in self.sw.ostrzezenia),
                          bool(ROZNE_OD_WZORCA) and TRYB == "classdata", "„balans!” tylko w trybie classdata")
@@ -848,33 +836,6 @@ class TestSerweraOffline(unittest.TestCase):
         self.sw.krok(100)
         self.assertEqual((self.atr("Gold"), self.atr("XP")), (0, 0))
 
-    def test_8f_trening_wzmacnia_i_zostaje_po_awansie(self):
-        self.uruchom()
-        self.g.ustaw("Class", "Warrior")
-        przed = self.staty()
-        self.przyrost.odpal(self.g.t, LM.do_luau({"statystyka": "sila", "atrybut": "Strength", "przyrost": 2}))
-        self.przyrost.odpal(self.g.t, LM.do_luau({"atrybut": "Mana", "przyrost": 5}))  # nieznana — pominięta
-        self.assertEqual(self.atr("Strength"), przed["sila"] + 2)
-        # 27.11.2026: wytrenowane punkty statystyki jako atrybut (limit treningu AFK); inne statystyki 0 albo brak
-        self.assertEqual(self.atr(D["trening"]["prefiks_wytrenowanych"] + "Strength"), 2)
-        self.assertIn(self.atr(D["trening"]["prefiks_wytrenowanych"] + "Luck"), (None, 0))
-        self.g.ustaw("Level", 5)  # np. tester w pasku poleceń
-        cel = LS.rozdziel(D, ROZKLADY_GRY["wojownik"], LS.pula_sama(D, 5))
-        self.assertEqual(self.atr("Strength"), cel["sila"] + 2)
-        self.assertEqual(self.atr("PunktyDoRozdania"), 4 * D["punkty"]["na_poziom"], "trening nie zdejmuje punktów")
-        self.assertEqual(self.atr("XPMax"), LS.xp_do_nastepnego(D, 5))
-        opis = self.wywolaj("Bohater", self.g.t)
-        st = dict(cel)
-        st["sila"] += 2
-        self.assertEqual(norm(opis), norm(LS.opis_bohatera(D, "wojownik", 5, st)))
-        if not ROZNE_OD_WZORCA:  # profil wzorcowy i rozdane po rozkładzie klasy = postać wzorcowa silnika
-            dodatkowe = {s: 0 for s in D["statystyki"]}
-            dodatkowe["sila"] = 2
-            st2 = LS.rozdziel(D, ROZKLADY_GRY["wojownik"], LS.pula(D, 5))
-            st2["sila"] += 2
-            self.assertEqual(LS.opis_bohatera(D, "wojownik", 5, st2), wzorcowe.postac("wojownik", 5, dodatkowe=dodatkowe))
-        self.assertEqual(self.k.atrybuty["LicznikTreningu"], 1)
-
     def test_8g_wylacznik_statystyk(self):
         self.uruchom(statystyki_klasy=False)
         self.assertEqual(self.staty()["sila"], 20, "wyłączone: zostają wartości testowe Pawła")
@@ -882,14 +843,12 @@ class TestSerweraOffline(unittest.TestCase):
         self.g.ustaw("Level", 3)
         self.assertEqual(self.staty(), {"sila": 20, "kondycja": 16, "inteligencja": 18, "zrecznosc": 12, "szczescie": 7,
                                         "pancerz": 57})
-        self.przyrost.odpal(self.g.t, LM.do_luau({"atrybut": "Armor", "przyrost": 1}))
-        self.assertEqual(self.atr("Armor"), 58)
         opis = self.wywolaj("Bohater", self.g.t)
-        self.assertEqual((opis["klasa"], opis["poziom"], opis["statystyki"]["pancerz"]), ("zwiadowca", 3, 58))
-        # włączenie w czasie gry: od razu rozkład klasy (cel + trening)
+        self.assertEqual((opis["klasa"], opis["poziom"], opis["statystyki"]["pancerz"]), ("zwiadowca", 3, 57))
+        # włączenie w czasie gry: od razu rozkład klasy (30.11.2026: bez treningu — sam cel)
         self.k.ustaw("StatystykiKlasy", True)
         cel = LS.rozdziel(D, ROZKLADY_GRY["zwiadowca"], LS.pula_sama(D, 3))
-        self.assertEqual(self.atr("Armor"), cel["pancerz"] + 1)
+        self.assertEqual(self.atr("Armor"), cel["pancerz"])
         self.assertEqual(self.atr("PunktyDoRozdania"), 0, "punkty za poziomy z czasu wyłączenia nie dochodzą")
 
     def test_8q_stara_pula_bez_punktow_do_rozdania(self):
@@ -907,7 +866,7 @@ class TestSerweraOffline(unittest.TestCase):
         self.assertEqual(LS.pula_sama(D, 4) - LS.pula_sama(D, 3), D["punkty"]["auto_na_poziom"])
 
     def test_8p_punkty_do_rozdania(self):
-        # D-097: 5 do rozdania za poziom; „+” z punktem przyjęty, bez punktu i spadek cofnięte; trening osobno
+        # D-097: 5 do rozdania za poziom; „+” z punktem przyjęty, bez punktu i spadek cofnięte
         self.uruchom()
         self.g.ustaw("Class", "Warrior")
         n = D["punkty"]["na_poziom"]
@@ -936,9 +895,6 @@ class TestSerweraOffline(unittest.TestCase):
         # bohater walki ma rozdane punkty
         opis = self.wywolaj("Bohater", self.g.t)
         self.assertEqual(opis["statystyki"]["inteligencja"], self.atr("Intelligence"))
-        # trening dopisuje bez zdejmowania punktów
-        self.przyrost.odpal(self.g.t, LM.do_luau({"atrybut": "Armor", "przyrost": 2}))
-        self.assertEqual(self.atr("PunktyDoRozdania"), n)
         # wyłącznik: „+” za darmo, pula samo rozdzielana 10 na poziom, licznik schowany
         self.k.ustaw(D["punkty"]["atrybut_wylacznika"], False)
         self.assertIsNone(self.atr("PunktyDoRozdania"))
@@ -1289,7 +1245,7 @@ class TestSerweraOffline(unittest.TestCase):
             self.assertGreaterEqual(wyg / 600, 0.93, k)
 
     def test_8s_tryby_rozkladow_klas(self):
-        # pytanie 56: oba tryby od startu i przełączenie w czasie gry (trening i rozdane punkty zostają)
+        # pytanie 56: oba tryby od startu i przełączenie w czasie gry (rozdane punkty zostają)
         for tryb in ("wzorcowe", "classdata"):
             self.uruchom(rozklady=tryb)
             R = rozklady_trybu(tryb)
@@ -1300,23 +1256,21 @@ class TestSerweraOffline(unittest.TestCase):
             self.assertEqual(self.staty(), LS.rozdziel(D, R["mag"], 30), tryb)
             opis = self.wywolaj("Bohater", self.g.t)
             self.assertEqual(norm(opis), norm(LS.opis_bohatera(D, "mag", 1, LS.rozdziel(D, R["mag"], 30))), tryb)
-        # przełączenie w czasie gry: classdata → wzorcowe, z treningiem i rozdanym punktem
+        # przełączenie w czasie gry: classdata → wzorcowe, z rozdanym punktem (30.11.2026: bez treningu)
         self.uruchom(rozklady="classdata")
         self.g.ustaw("Class", "Mage")
         self.g.ustaw("Level", 2)
-        self.przyrost.odpal(self.g.t, LM.do_luau({"atrybut": "Strength", "przyrost": 3}))
         self.g.ustaw("Luck", self.atr("Luck") + 1)
         self.k.ustaw(D["rozklady_klas"]["atrybut"], "wzorcowe")
         oczek = LS.rozdziel(D, D["rozklady"]["mag"], LS.pula_sama(D, 2))
-        oczek["sila"] += 3
         oczek["szczescie"] += 1 if D["punkty"]["na_poziom"] > 0 else 0   # bez punktów do rozdania „+” cofnięty
         self.assertEqual(self.staty(), oczek)
         self.assertEqual(self.k.atrybuty["RozkladyZ"], rozklady_z(tryb="wzorcowe"))
         self.assertEqual(self.ostrzezenia(), [])
 
-    def test_8h_bez_treningu_i_wyjscie_gracza(self):
-        self.uruchom(trening=False)
-        self.assertEqual(self.k.atrybuty["TreningPodlaczony"], False)
+    def test_8h_wyjscie_gracza(self):
+        self.uruchom()
+        self.assertIsNone(self.k.atrybuty.get("TreningPodlaczony"))
         self.lup(czas=10.0)
         self.sw.wyszedl.odpal(self.g.t)
         self.g.t.set("Parent", None)

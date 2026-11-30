@@ -33,7 +33,7 @@ LISTA KONTROLNA (OK / BŁĄD / ?):
   B14 walka w lesie-pasie: w walce bohater świata schowany, aktor walki w tym samym stroju, po walce bohater wraca;
       zrzut w lesie
   B15 teleport przez chmury: po przejściu bohater przy postaci, stopy na ziemi
-  B16 runda Training Center: bez błędów, po rundzie bohater w ruchu samoczynnym
+  B16 runda Training Center — od 30.11.2026 zawsze „nie dotyczy” (trening wypadł z gry)
   B17 wielu bohaterów (postacie testowe): limit i zasięg, liczba brył, czas klatki; zrzut
   B18 konsola bez wierszy [BohaterSwiat]
   B19 cykl biegu: stopa w podporze stoi w miejscu — w zatrzymanych fazach (z przesunięciem o drogę postaci) i w
@@ -1173,8 +1173,8 @@ def main():
 
         # ------------------------------------------------------------------ B16 runda Training Center
         def b16():
-            if not e.get("trening"):
-                punkt("B16", None, "nie dotyczy: TreningProba nie ma w miejscu albo mini-gry wyłączone (MiniGry = false, 26.11.2026)")
+            if True:   # 30.11.2026: trening wypadł z gry (sesja główna) — swiat/trening_proba odłożone, punkt zawsze „nie dotyczy”
+                punkt("B16", None, "nie dotyczy: trening wypadł z gry 30.11.2026 (swiat/trening_proba odłożone)")
                 return
             pt = slownik(js(KOD["trening_punkt"], "Server")).get("p")
             if not isinstance(pt, list):

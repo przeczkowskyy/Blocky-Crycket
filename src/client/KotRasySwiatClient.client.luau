@@ -13,7 +13,8 @@
 	Animacje (klipy z AnimSaves figury, Animator): spoczynek, chód, bieg, skok, spadanie, upadek po śmierci —
 	idle / chod / upadek to klipy Kota-Maga Karola, bieg / skok / spadanie dorobione 26.11 (koty_wg_rzutow.klipy_ruchu).
 	Klipy rejestruje KeyframeSequenceProvider — działa TYLKO w Studio; do prawdziwej gry trzeba je wgrać.
-	Trening AFK ustawia pozy na stawach awatara — kot przejmuje je co klatkę (te same nazwy stawów).
+	Gdy inny skrypt przejmie awatara (wyłączony skrypt Animate — dziś scenka kłódki swiat/brama_klodka; dawniej trening
+	AFK, który wypadł z gry 30.11.2026), kot przejmuje pozy jego stawów co klatkę (te same nazwy stawów).
 
 	Broń startowa klasy (WyborKlasyModele.Weapon_<Klasa>_Kot) siedzi w prawej łapce na zaczepie kostura. Slot „1”
 	na dole ekranu (klawisz 1 albo dotknięcie) wyjmuje ją i chowa; stan (atrybut gracza BronWyjeta) widzą wszyscy.
@@ -382,7 +383,7 @@ local function klatka(gracz: Player, s: any, dt: number)
 		s.ostatnieChowanie = teraz
 		schowajAwatara(char)
 	end
-	-- kot stoi stopami w punkcie pod postacią i przyjmuje jej obrót (także gdy trening kładzie postać na ławce)
+	-- kot stoi stopami w punkcie pod postacią i przyjmuje jej obrót (także gdy scenka obraca postać)
 	s.hrp.CFrame = chrp.CFrame * CFrame.new(0, s.wys - hum.HipHeight - chrp.Size.Y / 2, 0)
 	-- znika razem z awatarem
 	local glowa = char:FindFirstChild("Head")
@@ -401,11 +402,11 @@ local function klatka(gracz: Player, s: any, dt: number)
 			p.Transparency = if wyjeta then (p:GetAttribute("KotRasyT0") or 0) else 1
 		end
 	end
-	-- trening AFK przejął awatara (jego skrypt Animate jest wyłączony): kot powtarza pozę stawów awatara
+	-- skrypt przejął awatara (jego Animate jest wyłączony — scenka kłódki): kot powtarza pozę stawów awatara
 	local animate = char:FindFirstChild("Animate")
-	s.trening = gracz == player and animate ~= nil and animate:IsA("LocalScript") and animate.Disabled and hum.Health > 0
+	s.przejety = gracz == player and animate ~= nil and animate:IsA("LocalScript") and animate.Disabled and hum.Health > 0
 	s.zywy, s.wyjeta = hum.Health > 0, wyjeta
-	if s.trening then
+	if s.przejety then
 		ustawStan(s, "idle", 1) -- pozy stawów przepisuje poAnimatorze()
 		return
 	end
@@ -459,8 +460,8 @@ local function poAnimatorze(gracz: Player, s: any)
 	if not s.zywy then
 		return
 	end
-	if s.trening then
-		-- trening AFK przejął awatara: kot powtarza pozę jego stawów (te same nazwy)
+	if s.przejety then
+		-- skrypt przejął awatara: kot powtarza pozę jego stawów (te same nazwy)
 		for nazwa, staw in pairs(s.stawy) do
 			local a = s.char:FindFirstChild(nazwa, true)
 			if a and (a:IsA("Motor6D") or a:IsA("AnimationConstraint")) then
@@ -495,7 +496,7 @@ RunService.PreSimulation:Connect(function()
 	end
 end)
 
--- po animatorze i po pętli treningu AFK (Last + 1), żeby pozy z tej klatki były już policzone
+-- po animatorze i po pętlach skryptów, które przejmują awatara (np. scenka kłódki), żeby pozy z tej klatki były już policzone
 RunService:BindToRenderStep("KotRasySwiat", Enum.RenderPriority.Last.Value + 2, function(dt)
 	local wlaczone = folder:GetAttribute("Wlaczone") ~= false
 	for _, gracz in ipairs(Players:GetPlayers()) do

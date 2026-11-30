@@ -16,7 +16,7 @@
 
 	PODPIĘCIE OKNA PAWŁA — jedna linijka w jego skrypcie klienta (ten sam wzór co bindable() w EquipmentPanelClient):
 		bindable("OknoMiejsca").Event:Connect(function(id) if id == "zbrojownia" then open() end end)
-	id: karczma, mistrz_gier, sklep_magiczny, zbrojownia, training_center, zagroda_petow, tablica, dzialka, lochy.
+	id: karczma, mistrz_gier, sklep_magiczny, zbrojownia, zagroda_petow, tablica, dzialka, lochy (30.11.2026: bez training_center).
 	Dymek „w budowie” wyłącza: (a) samo otwarcie okna (klient widzi, że jakiś ScreenGui się włączył),
 	(b) atrybut zdarzenia: bindable("OknoMiejsca"):SetAttribute("zbrojownia", true), (c) atrybut kontenera w Edit:
 	DymkiWylaczone = true (wszystkie) albo BezDymku = "zbrojownia,karczma" (wybrane).

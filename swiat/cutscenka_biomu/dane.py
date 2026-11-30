@@ -746,7 +746,6 @@ def tabela_danych(D):
         "zajetosc": {
             "walka": {"kontener": Z["prototyp_walki"]["kontener"], "modul": Z["prototyp_walki"]["modul"]},
             "chmury": {"kontener": Z["chmury"]["kontener"], "atrybut": Z["chmury"]["atrybut"]},
-            "trening": list(Z["trening"]["atrybuty_gracza"]),
         },
         "dzwiek": {"kontener": Z["dzwiek"]["kontener"], "modul": Z["dzwiek"]["modul"], "ryk": Z["dzwiek"]["zdarzenie_ryku"]},
         "potwory": {"uchwyt": Z["potwory"]["uchwyt_klienta"], "gotowy": Z["potwory"]["atrybut_gotowosci"],

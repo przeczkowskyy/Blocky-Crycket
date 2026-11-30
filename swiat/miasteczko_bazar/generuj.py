@@ -171,7 +171,7 @@ def budynki(s, U, obrysy):
         w, d = m.OBRYS
         obrysy.append(Obrys(m.NAZWA, b["x"], b["z"], b["ry"], w, d, 0.2))
         r = math.radians(b["ry"])
-        for cx, cz, w2, d2 in getattr(m, "OBRYSY_DODATKOWE", ()):     # dobudówki poza OBRYS (sala Training Center)
+        for cx, cz, w2, d2 in getattr(m, "OBRYSY_DODATKOWE", ()):     # dobudówki poza OBRYS (dziś żadnych)
             obrysy.append(Obrys(m.NAZWA + "+", b["x"] + cx * math.cos(r) + cz * math.sin(r),
                                 b["z"] - cx * math.sin(r) + cz * math.cos(r), b["ry"], w2, d2, 0.2))
     return raport
@@ -188,7 +188,7 @@ def domy(s, U, rnd, obrysy):
     P = U["poziomy"]
     n0 = len(s.czesci)
     for i, d in enumerate(U["domy"]):
-        if d.get("pominiety"):                                 # np. dom placyku zastąpiony salą Training Center
+        if d.get("pominiety"):                                 # np. dom placyku — od 30.11.2026 stoi tam zagroda petów
             continue
         with s.uklad(pos=(d["x"], P["budynki_y0"], d["z"]), obrot=(0, d["ry"], 0), grupa="Domy/" + d["id"]):
             styl.dom(s, random.Random(100 + i), W=d["szer"], D=d["gl"], wys=d["wys"] * WZROST_DOMOW, kolor_dachu=d["dach"],
@@ -210,7 +210,7 @@ def stragany(s, U):
     P = U["poziomy"]
     n0 = len(s.czesci)
     for i, st in enumerate(U["stragany"]):
-        if st.get("pominiety"):                                # 29.11.2026: miejsce zajęła poszerzona zagroda petów
+        if st.get("pominiety"):                                # np. miejsce zajęte przez budynek (dziś żaden)
             continue
         with s.grupa("Stragany/Stragan%d" % (i + 1)):
             styl.stragan(s, (st["x"], P["budynki_y0"], st["z"]), ry=st["ry"], kolory=tuple(st["kolory"]), towar=st["towar"])
@@ -295,8 +295,9 @@ def rekwizyty(s, U, rnd, obrysy=()):
         zestaw.skrzynia(s, (61.5, y, -28.0), ry=10, dl=3.0, a=2.6, przechyl=8)
         zestaw.beczka(s, (61.6, y, 29.0), "jablka", przechyl=(0, 5))
         trojka(s, rnd, -62.0, 37.0, 175, y)                     # za straganami
-        zestaw.skrzynia(Scena("kosz", paleta=PALETA), (-55.0, y, 37.5), ry=4, dl=3.6, a=3.0, przechyl=6)  # 29.11: miejsce poszerzonej zagrody
-        zestaw.kwiaty(s, (27.0, y, 22.4), ry=180, kolory=("czerwien", "zloto"))
+        # 30.11.2026: zagroda przeniesiona na północ — skrzynia wraca (przy zachodnim brzegu placu handlarza); kwiaty
+        # sprzed dawnego straganu „klocki” (27; 22,4) stałyby w kuźni — usunięte
+        zestaw.skrzynia(s, (-56.5, y, 37.5), ry=4, dl=3.6, a=3.0, przechyl=6)
     return len(s.czesci) - n0
 
 
@@ -333,15 +334,14 @@ def kulisy_i_tlo(s, U, rnd, obrysy=()):
         # za Bramą Twierdzy — zielony prześwit „działki” zamiast domów
         for x, z in ((-8.0, 49.0), (6.0, 51.0), (-1.0, 57.0)):
             drzewo_kulis(styl.drzewo, x, z, 1, skala=1.05)
-        for x, z in ((-103.0, -30.0), (-108.0, -1.5), (-103.0, 30.0)):
+        # 30.11.2026: dom zachodni północny wrócił — świerk z (−108; −1,5) stoi między domami zachodu (−110,5; 0,5)
+        for x, z in ((-103.0, -30.0), (-110.5, 0.5), (-103.0, 30.0)):
             # 27.11.2026: drzewo (−103; −30) stałoby w dużej sali Training Center — budowane „na brudno” (scena
             # do kosza), żeby losowania dalszych drzew, pagórków i chmur zostały te same.
             # 29.11.2026 (Karol: „choinka przez mur wystaje”): świerk (−103; 0) stał 0,6 st od lica muru „zachód”
             # (x −101,5) — gałęzie przechodziły przez mur; teraz 5,6 st dalej na zachód
-            if z == -30.0:
-                styl.swierk(kosz, (x, y, z), rnd, skala=1.1)
-            else:
-                drzewo_kulis(styl.swierk, x, z, 1 if z > 0 else -1, skala=1.1)
+            # 30.11.2026: sali nie ma — świerk (−103; −30) znów stawiany (drzewo_kulis odsuwa go od domu kulis)
+            drzewo_kulis(styl.swierk, x, z, 1 if z > 0 else -1, skala=1.1)
     with s.grupa("Tlo"), s.cechy(kolizja=False, cien=False):
         # pagórki z trzech klocków (schodkowe, jak w stylu miasteczka) — nic nie schodzi pod grunt (Baseplate pod spodem)
         kol = (("lisc_ciemny", "igla", "lisc"), ("igla", "lisc_ciemny", "lisc_jasny"))
@@ -364,16 +364,22 @@ def niewidzialne(s, U):
     g = U["granice"]
     px0, px1 = g["pole_gry_x"]
     pz0, pz1 = g["pole_gry_z"]
+    zp = g.get("zagroda_poza_polem", {})
     with s.grupa("Niewidzialne"), s.cechy(cien=False):
-        # 28.11.2026: tylna część sali Training Center wychodzi za północny brzeg pola — północna ściana biegnie od
-        # wschodniego boku sali (polnocna_sciana_od_x); dalej na zachód pole zamykają ściany sali (z kolizją)
-        pn = g.get("sala_poza_polem", {}).get("polnocna_sciana_od_x", px0 - 2.0)
+        # 30.11.2026: tył zagrody petów (na miejscu dawnego Training Center) wychodzi 2 st za północny brzeg pola —
+        # północna ściana biegnie od wschodniego płotu zagrody (polnocna_sciana_od_x), a za tylnym płotem zagrody stoi
+        # osobna ściana od zachodniej ściany pola do tyłu karczmy (zachodzi na północną, żeby nie było szczeliny)
+        pn = zp.get("polnocna_sciana_od_x", px0 - 2.0)
         s.blok("Niewidzialna ściana", ((pn + px1 + 2.0) / 2.0, 30.0, pz0 - 1.5), (px1 + 2.0 - pn, 60.0, 2.0), "biel", alfa=1.0)
         s.blok("Niewidzialna ściana", ((px0 + px1) / 2.0, 30.0, pz1 + 1.5), (px1 - px0 + 4.0, 60.0, 2.0), "biel", alfa=1.0)
-        # 27.11.2026: zachodnia część dużej sali Training Center wychodzi za pole gry — zachodnia ściana biegnie od
-        # przedniego boku sali (wnętrze sali zamykają jej ściany z kolizją), wschodnia bez zmian
-        za = g.get("sala_poza_polem", {}).get("zachodnia_sciana_od_z", pz0 - 2.0)
-        s.blok("Niewidzialna ściana", (px0 - 1.5, 30.0, (za + pz1 + 2.0) / 2.0), (2.0, 60.0, pz1 + 2.0 - za), "biel", alfa=1.0)
+        zt = zp["z"][0] if zp else pz0 - 2.0
+        n = 7
+        if zp:
+            xa, xb = px0 - 2.5, pn + 2.0
+            s.blok("Niewidzialna ściana", ((xa + xb) / 2.0, 30.0, zt + 1.0), (xb - xa, 60.0, 2.0), "biel", alfa=1.0)
+            n += 1
+        # zachodnia ściana na całej długości (30.11.2026: sali, która ją przerywała, już nie ma)
+        s.blok("Niewidzialna ściana", (px0 - 1.5, 30.0, (zt + pz1 + 2.0) / 2.0), (2.0, 60.0, pz1 + 2.0 - zt), "biel", alfa=1.0)
         # 29.11.2026 (D-170, przejście pieszo do Lasu): wschodnia ściana ma przerwę |z − z bramy| < PRZEJSCIE_POL za Bramą
         # Leśną, a od niej do brzegu pasa Lasu (x 72 = świat X 1066) biegną dwie ściany korytarza; dalej boki korytarza
         # stawia generator Lasu (swiat/las_pas/kulisy.py, ta sama liczba). Zamknięta brama zatrzymuje wrotami z kolizją —
@@ -386,16 +392,6 @@ def niewidzialne(s, U):
         xa, xb = px1 + 1.5, g["czesci_x"][1]
         for zn in (-1, 1):
             s.blok("Niewidzialna ściana", ((xa + xb) / 2.0, 30.0, bz + zn * (p + 1.0)), (xb - xa, 60.0, 2.0), "biel", alfa=1.0)
-        # 29.11.2026 (sesja główna: siłownia na otwartym placu): ściany wokół placu treningowego przy Training Center,
-        # w układzie budynku (plac obraca się razem z nim) — tył, zachód, front od zachodu do wejścia, wschód za budynkiem
-        n = 7
-        for b in U["budynki"]:
-            if b["modul"] == "training_center":
-                from swiat.miasteczko_bazar.budynki import training_center as TC
-                with s.uklad(pos=(b["x"], 0.0, b["z"]), obrot=(0, b["ry"], 0)):
-                    for x, z, dx, dz in TC.sciany_placu():
-                        s.blok("Niewidzialna ściana", (x, 30.0, z), (dx, 60.0, dz), "biel", alfa=1.0)
-                        n += 1
     return n
 
 
@@ -409,6 +405,39 @@ def _brama_lesna_z(U):
         if b.get("modul") == "brama_lesna":
             return float(b["z"])
     raise ValueError("uklad.json: brak Bramy Leśnej (modul brama_lesna)")
+
+
+# =========================================================================== plac handlarza (30.11.2026)
+def plac_handlarza(s, U):
+    """Wybrukowany plac pod wózek handlarza (dawna zagroda petów): jaśniejsze płyty z kamiennym obrzeżem, płaskie
+    (bez kolizji — gracz chodzi po bruku), i znacznik `plac_handlarza` (środek, wymiary, wolne miejsce pod wózek, front)
+    dla agenta Pawła, który stawia tam sklep za Robuxy. Stragany przy tylnej krawędzi stawia stragany()."""
+    ph = U.get("plac_handlarza")
+    if not ph:
+        return 0
+    n0 = len(s.czesci)
+    P = U["poziomy"]
+    (x0, x1), (z0, z1) = ph["x"], ph["z"]
+    cx, cz, w, d = (x0 + x1) / 2.0, (z0 + z1) / 2.0, x1 - x0, z1 - z0
+    y = P["bruk"]
+    with s.grupa("PlacHandlarza"), s.cechy(kolizja=False, cien=False):
+        s.blok("Bruk placu handlarza", (cx, y + 0.03, cz), (w - 0.8, 0.06, d - 0.8), "C9BFAE", "Slate")
+        for zz in (z0 + 0.25, z1 - 0.25):
+            s.blok("Obrzeże placu", (cx, y + 0.05, zz), (w, 0.1, 0.5), "8E889C", "Slate")
+        for xx in (x0 + 0.25, x1 - 0.25):
+            s.blok("Obrzeże placu", (xx, y + 0.05, cz), (0.5, 0.1, d - 1.0), "8E889C", "Slate")
+        (wx0, wx1), (wz0, wz1) = ph["wolne"]["x"], ph["wolne"]["z"]
+        for xx, zz in ((wx0, wz0), (wx1, wz0), (wx0, wz1), (wx1, wz1)):        # narożniki miejsca pod wózek
+            s.blok("Znak placu", (xx, y + 0.08, zz), (1.0, 0.06, 1.0), "A89C8A", "Slate", rot=(0, 45, 0))
+    wspolne.znacznik(s, "plac_handlarza", "plac_handlarza", (cx, y, cz), kier=tuple(ph["kier_frontu"]),
+                     wymiary=[round(w, 2), round(d, 2)], ry_frontu=180,
+                     wolne_srodek=wspolne.swiat(s, ((wx0 + wx1) / 2.0, y, (wz0 + wz1) / 2.0)),
+                     wolne_wymiary=[round(wx1 - wx0, 2), round(wz1 - wz0, 2)],
+                     wolne_srodek_bazar=[round((wx0 + wx1) / 2.0, 3), y, round((wz0 + wz1) / 2.0, 3)],
+                     opis="plac pod wózek handlarza (sklep za Robuxy, buduje Paweł) — środek placu na bruku, wymiary "
+                          "[x, z] w studach, kier = front ku uliczce (−z), wolne_* = środek i wymiary miejsca bez straganów "
+                          "(min. 14 × 10) pod wózek; stragany „jablka” i „klocki” stoją przy tylnej krawędzi")
+    return len(s.czesci) - n0
 
 
 # =========================================================================== start i ścieżki-kody
@@ -443,7 +472,7 @@ def kody(s, U, X0, Z0):
             cele["PortalKrain"] = zn["swiat"]
     nazwy = {"portal_krain": "PortalKrain", "brama_twierdzy": "BramaTwierdzy", "karczma": "Karczma",
              "sklep_magiczny": "SklepMagiczny", "zbrojownia": "Zbrojownia", "zagroda_petow": "ZagrodaPetow",
-             "training_center": "TrainingCenter", "brama_lochow": "BramaLochow"}
+             "kuznia": "Kuznia", "brama_lochow": "BramaLochow"}
     n0 = len(s.czesci)
     with s.grupa("Uliczka/Kody"), s.cechy(kolizja=False, cien=False):
         for k in U["kody"]:
@@ -484,8 +513,8 @@ def zapisz_znaczniki(U, plik, raport):
         po_typie.setdefault(z["typ"], []).append(z)
     d = {
         "opis": "Znaczniki bazaru dla następnego etapu (SpawnLocation, ProximityPrompt „E” na sprzedawcach i uchwyt dla okien "
-                "2D Pawła, portal krain → teleport, przejście na działkę, zagroda petów, tablica z rankingiem, Training "
-                "Center, Wrota lochów, połączenie z Lasem). Punkty `swiat` = świat Studio [X, Y, Z]; `bazar` = układ bazaru "
+                "2D Pawła, portal krain → teleport, przejście na działkę, zagroda petów z tablicą limitu, tablica "
+                "z rankingiem, kuźnia, plac handlarza, Wrota lochów, połączenie z Lasem; 30.11.2026: bez Training Center). Punkty `swiat` = świat Studio [X, Y, Z]; `bazar` = układ bazaru "
                 "(swiat − (X0; 0; Z0)). Każdy punkt E to dwie niewidzialne części w grupie `grupa_zaczepu`: "
                 "`czesc_stoiska` (gdzie staje gracz) i `czesc_podpowiedzi` (gdzie wstawić ProximityPrompt). "
                 "Generuje swiat/miasteczko_bazar/generuj.py z uklad.json.",
@@ -496,8 +525,10 @@ def zapisz_znaczniki(U, plik, raport):
         "bieg_st_s": U["bieg_st_s"],
         "start": po_typie.get("start", [None])[0],
         "sklepy": po_typie.get("sklep", []),
-        "training_center": po_typie.get("training_center", [None])[0],
-        "zagroda": {"punkt_e": po_typie.get("zagroda", [None])[0], "miejsca_petow": po_typie.get("miejsce_peta", [])},
+        "kuznia": po_typie.get("kuznia", [None])[0],
+        "plac_handlarza": po_typie.get("plac_handlarza", [None])[0],
+        "zagroda": {"punkt_e": po_typie.get("zagroda", [None])[0], "miejsca_petow": po_typie.get("miejsce_peta", []),
+                    "tablica_limitu": po_typie.get("tablica_limitu", [None])[0]},
         "portal_krain": [z for z in wszystkie if z["typ"] in ("portal", "portal_srodek")],
         "dzialka": po_typie.get("dzialka", [None])[0],
         "lochy": {"punkt_e": po_typie.get("lochy", [None])[0], "blokada": po_typie.get("blokada", [None])[0]},
@@ -508,7 +539,7 @@ def zapisz_znaczniki(U, plik, raport):
         "czesci_na_budynek": raport,
         "wszystkie": wszystkie,
     }
-    for k, v in wspolne.DODATKI.items():                       # bloki spoza „wszystkie” (np. trening_afk)
+    for k, v in wspolne.DODATKI.items():                       # bloki spoza „wszystkie” (dziś żadnych)
         d[k] = v
     with open(plik, "w", encoding="utf-8", newline="\n") as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
@@ -532,6 +563,7 @@ def generuj(U=None):
         raport.update(budynki(s, U, obrysy))
         raport.update(domy(s, U, random.Random(rnd.randint(0, 10 ** 6)), obrysy))
         raport["Stragany"] = stragany(s, U)
+        raport["PlacHandlarza"] = plac_handlarza(s, U)
         raport["Mury"] = laczniki_i_mury(s, U, random.Random(rnd.randint(0, 10 ** 6)))
         raport["Rekwizyty"] = rekwizyty(s, U, random.Random(rnd.randint(0, 10 ** 6)), obrysy)
         raport["Kulisy i tło"] = kulisy_i_tlo(s, U, random.Random(rnd.randint(0, 10 ** 6)), obrysy)

@@ -92,11 +92,6 @@
     "glosnosc": 0.7,
     "gatunki": ["straznik_lasu", "straznik_topieli", "waz_stu_lian"],
     "utwory": ["muzyka_14_walka_straznik_petla"]
-   },
-   "trening": {
-    "glosnosc": 0.7,
-    "atrybut_gracza": "TreningGra",
-    "utwory": ["muzyka_15_trening_petla"]
    }
   },
   "strefy": {

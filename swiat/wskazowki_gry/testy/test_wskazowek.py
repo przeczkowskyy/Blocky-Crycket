@@ -5,7 +5,8 @@
     python -B swiat/wskazowki_gry/testy/test_wskazowek.py
 
 1. Dane: generator deterministyczny i aktualny; złe ustawienia wykryte; żadnych napisów dla twórców na ekranie gracza.
-2. Logika (Python): kroki zgodne z zamówieniem (a–e), bez StanGracza nie ma kroków o poziomach i treningu.
+2. Logika (Python): kroki zgodne z zamówieniem (a–e), bez StanGracza nie ma kroków o poziomach (30.11.2026: treningu
+   w grze nie ma — po przegranej zawsze „słabszy potwór”).
 3. Luau w luau_mini: pliki parsują się; przypadki wzorcowe OK (zepsuty wykryty); losowe stany = lustro Pythona.
 4. Klient: każde pole danych, którego używa, istnieje; nic nie wysyła do serwera; kod do Studio parsuje się.
 5. Styki z innymi pakietami (tylko odczyt): nazwy atrybutów, modułów i instancji, które klient czyta, istnieją u nich.
@@ -67,7 +68,7 @@ class TestDanych(unittest.TestCase):
             (lambda d: d["kroki"]["b_potwor"].update(cel="gdzies"), "nieznany cel"),
             (lambda d: d["kroki"]["c_straznik"].update(tekst="Docelowe okno robi Paweł (D-093)"), "napis dla twórców"),
             (lambda d: d["kroki"]["e_koniec"].update(tekst="x" * 80), "za długi"),
-            (lambda d: d["kroki"].pop("d_trening"), "brak kroku"),
+            (lambda d: d["kroki"].pop("d_slabszy"), "brak kroku"),
             (lambda d: d["ui"].update(zamknij_px=20), "za mały krzyżyk"),
         ]:
             d = copy.deepcopy(D0)
@@ -105,16 +106,16 @@ class TestLogiki(unittest.TestCase):
         self.assertEqual(LW.krok(D, s())["cel"], "teleport")
         self.assertEqual(self.kid(miejsce="las"), "b_potwor")                         # (b) w lesie
         self.assertEqual(self.kid(miejsce="las", wygrane=1, ostatni="wygrana", stan_gracza=True, poziom=2), "c_poziomy")
-        self.assertEqual(self.kid(miejsce="las", przegrane=1, ostatni="przegrana", stan_gracza=True,
-                                  trening_wzmacnia=True), "d_trening")               # (d) po przegranej
+        self.assertEqual(self.kid(miejsce="las", przegrane=1, ostatni="przegrana", stan_gracza=True),
+                         "d_slabszy")                                                 # (d) po przegranej (bez treningu)
         self.assertEqual(self.kid(miejsce="las", straznik=True), "e_brama")           # (e) po Strażniku
 
     def test_2b_bez_stanu_gracza_bez_poziomow_i_treningu(self):
-        for st in [s(miejsce=m, wygrane=w, przegrane=p, ostatni=o, poziom=7, trenowal=t)
-                   for m in ("las", "miasto") for w in (0, 1, 3) for p in (0, 1) for o in (None, "wygrana", "przegrana")
-                   for t in (False, True)]:
+        self.assertFalse({"d_trening", "d_trening_miasto"} & set(D["kroki"]), "30.11.2026: treningu w grze nie ma")
+        for st in [s(miejsce=m, wygrane=w, przegrane=p, ostatni=o, poziom=7)
+                   for m in ("las", "miasto") for w in (0, 1, 3) for p in (0, 1) for o in (None, "wygrana", "przegrana")]:
             w = LW.krok(D, st)
-            self.assertNotIn(w["id"], {"c_poziomy", "c_poziomy_miasto", "d_trening", "d_trening_miasto"}, st)
+            self.assertNotIn(w["id"], {"c_poziomy", "c_poziomy_miasto"}, st)
             self.assertNotIn("level up", w["tekst"].lower(), st)
             self.assertNotIn("trainer", w["tekst"].lower(), st)
 
@@ -124,12 +125,12 @@ class TestLogiki(unittest.TestCase):
                 self.assertIsNone(LW.krok(D, s(miejsce=m, straznik=True, **k)))
 
     def test_2d_cele_maja_sens(self):
-        for st in [s(miejsce=m, wygrane=w, ostatni=o, straznik=z, stan_gracza=g, trening_wzmacnia=g, poziom=3)
+        for st in [s(miejsce=m, wygrane=w, ostatni=o, straznik=z, stan_gracza=g, poziom=3)
                    for m in ("las", "miasto", "za_brama") for w in (0, 2) for o in (None, "przegrana")
                    for z in (False, True) for g in (False, True)]:
             w = LW.krok(D, st)
             if st["miejsce"] == "miasto":
-                self.assertIn(w["cel"], {"teleport", "trener"}, (st, w))
+                self.assertIn(w["cel"], {"teleport"}, (st, w))
             elif w["cel"] is not None:
                 self.assertIn(w["cel"], {"potwor", "straznik", "kamien", "brama"}, (st, w))
 
@@ -190,11 +191,11 @@ class TestLogiki(unittest.TestCase):
         self.assertIn("Return Stone", las["tekst"])
         u = LW.krok(D, s(miejsce="las", wygrane=1, ostatni="wygrana", kowal=True, kowal_ulepsz=True))
         self.assertEqual(u["id"], "g_kowal_ulepsz_las")
-        # ważniejsze kroki nowego gracza zostają: TELEPORT, pierwsza walka, jajko, trening po przegranej, brama
+        # ważniejsze kroki nowego gracza zostają: TELEPORT, pierwsza walka, jajko, słabszy potwór po przegranej, brama
         for st, oczek in ((s(**kow), "a_teleport"), (s(miejsce="las", **kow), "b_potwor"),
                           (s(miejsce="las", wygrane=2, ostatni="wygrana", jajko=True, **kow), "f_jajko"),
                           (s(miejsce="las", wygrane=1, przegrane=1, ostatni="przegrana", stan_gracza=True,
-                             trening_wzmacnia=True, **kow), "d_trening"),
+                             **kow), "d_slabszy"),
                           (s(miejsce="las", wygrane=1, przegrane=1, ostatni="przegrana", **kow), "d_slabszy"),
                           (s(miejsce="las", wygrane=5, ostatni="wygrana", straznik=True, **kow), "e_brama"),
                           (s(wygrane=5, ostatni="wygrana", straznik=True, **kow), "e_brama_miasto")):
@@ -261,8 +262,8 @@ class TestLuau(unittest.TestCase):
             st = {"klasa": rnd.random() < 0.9, "ukryte": rnd.random() < 0.1, "wylaczone": rnd.random() < 0.05,
                   "miejsce": rnd.choice(["las", "miasto", "za_brama"]), "wygrane": rnd.choice([0, 0, 1, 4]),
                   "przegrane": rnd.choice([0, 1, 2]), "ostatni": rnd.choice([None, "wygrana", "przegrana"]),
-                  "trenowal": rnd.random() < 0.3, "straznik": rnd.random() < 0.2, "stan_gracza": rnd.random() < 0.5,
-                  "trening_wzmacnia": rnd.random() < 0.5, "poziom": rnd.choice([None, 1, 3, 9.0, 12.7]),
+                  "straznik": rnd.random() < 0.2, "stan_gracza": rnd.random() < 0.5,
+                  "poziom": rnd.choice([None, 1, 3, 9.0, 12.7]),
                   "bagno": rnd.random() < 0.3, "kraina": rnd.choice([None, "las", "bagno"]),
                   "straznik_bagna": rnd.random() < 0.2, "kowal": rnd.random() < 0.6,
                   "kowal_zapas": rnd.random() < 0.4, "kowal_ulepsz": rnd.random() < 0.4,
@@ -311,7 +312,7 @@ class TestKlienta(unittest.TestCase):
     def test_4c_schowane_w_walce_przelocie_chmurach_minigrze(self):
         k = bez_komentarzy(KLIENT)
         cialo = k.split("local function ukryte()", 1)[1].split("\nend\n", 1)[0]
-        for wymog in ("Z.hud", "Z.ekran_walki", "Z.ekran_klasy", "CameraType.Custom", "Z.atrybut_treningu", "Z.chmury_trwa"):
+        for wymog in ("Z.hud", "Z.ekran_walki", "Z.ekran_klasy", "CameraType.Custom", "Z.chmury_trwa"):
             self.assertIn(wymog, cialo)
 
     def test_4d_haczyk_testowy(self):
@@ -349,15 +350,10 @@ class TestStykow(unittest.TestCase):
 
     def test_5c_trening_bazar_chmury_hud(self):
         Z = D["zrodla"]
-        # 26.11.2026: mini-gry wyłączone (TreningProba bez areny) — „trenuje” = stanowisko AFK (atrybut TreningAFK
-        # ustawia skrypt Pawła src/server/TreningAFK.server.luau przy starcie treningu, zdejmuje przy końcu)
-        self.assertIn('gracz:SetAttribute("%s", id)' % Z["atrybut_treningu"],
-                      czytaj(REPO, "src", "server", "TreningAFK.server.luau"))
-        self.assertIn('gracz:SetAttribute("%s", nil)' % Z["atrybut_treningu"],
-                      czytaj(REPO, "src", "server", "TreningAFK.server.luau"))
-        # 26.11.2026: tablica wejścia treningu znika z mapy — trenerem jest tylko punkt E Training Center w bazarze
-        self.assertEqual(Z["trenerzy"], ["MiasteczkoBazarGra/Punkty/E training_center"])
-        self.assertIn('"training_center"', czytaj(REPO, "swiat", "miasteczko_bazar_gra", "miejsca.json"))
+        # 30.11.2026: trening wypadł z gry — wskazówki nie czytają atrybutu treningu ani punktu E trenera
+        for klucz in ("trening", "trenerzy", "atrybut_treningu", "stan_gracza_trening"):
+            self.assertNotIn(klucz, Z)
+        self.assertNotIn("trener", bez_komentarzy(KLIENT).lower())
         self.assertIn('SetAttribute("%s"' % Z["chmury_trwa"],
                       czytaj(REPO, "swiat", "teleport_chmury", "zrodla", "KlientTeleportu.client.luau"))
         hud = json.loads(czytaj(REPO, "src", "gui", "HUD.model.json"))
@@ -430,7 +426,7 @@ class TestStykow(unittest.TestCase):
         if not os.path.isfile(readme):
             self.skipTest("brak pakietu swiat/stan_gracza — wskazówki działają bez niego")
         t = czytaj(readme)
-        for a in (Z["stan_gracza"], Z["stan_gracza_gotowy"], Z["stan_gracza_trening"]):
+        for a in (Z["stan_gracza"], Z["stan_gracza_gotowy"]):
             self.assertIn(a, t)
 
 

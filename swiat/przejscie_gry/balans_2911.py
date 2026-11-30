@@ -6,7 +6,8 @@
     python -B swiat/przejscie_gry/balans_2911.py --przebiegow 12   # szybka próba
     python -B swiat/przejscie_gry/balans_2911.py --warianty A --tryby ze_sklepem --przebiegow 8
 
-PROPOZYCJA LICZB, NIE KANON. Bez Studio, pliki gry zostają nietknięte: warianty to zmiany na kopii danych
+PROPOZYCJA LICZB, NIE KANON — DO PRZELICZENIA PO ZMIANACH Z 30.11.2026 (trening wypadł z gry; sposoby gry z AFK
+usunięte z listy, minuta AFK już nie liczona). Bez Studio, pliki gry zostają nietknięte: warianty to zmiany na kopii danych
 (symulacja_przejscia.zastosuj_zmiany — „przedmioty”, „komplety”, „potwor”, „lup”, „domieszka”). Liczby przedmiotów
 wariantów liczą wzory niżej (WZORY), żeby jedna gałka zmieniała całą linię; tabele w BALANS_2911.md pokazują wynik.
 """
@@ -253,7 +254,7 @@ def zmiany_wariantu(wid):
 # ====================================================================================================================
 # POMIAR
 # ====================================================================================================================
-TRYBY = ["walki", "walki_afk", "wszystko", "ze_sklepem", "typowy_sila", "afk_duzo", "afk_przeskok", "niecierpliwy"]
+TRYBY = ["walki", "wszystko", "ze_sklepem", "typowy_sila", "niecierpliwy"]   # 30.11.2026: bez sposobów z treningiem AFK
 EFEKT_W = ("ze_sklepem",)          # w tych sposobach gry mierzony efekt każdej wizyty z zakupem (wolniej)
 EFEKT_WALK = 120
 # wizyta z zakupem jest „odczuwalna”, gdy szansa ze Strażnikiem krainy rośnie o ≥ 5 pp albo walka w zagrodzie jest
@@ -380,7 +381,7 @@ def minuta_afk(R, wid):
         return None
 
 
-NAZWY_TRYBOW = {"walki": "Tylko walki", "walki_afk": "Walki + AFK 10 min/h", "wszystko": "Walki + AFK + kowal + pety (bez sklepu)",
+NAZWY_TRYBOW = {"walki": "Tylko walki", "walki_afk": "Walki + AFK 10 min/h", "wszystko": "Walki + kowal + pety (bez sklepu)",
                 "ze_sklepem": "**Typowy: wszystko + sklep zbrojmistrza**", "typowy_sila": "Typowy, idzie dalej, gdy wygrywa łatwo",
                 "afk_duzo": "Gracz AFK 20 min/h", "afk_przeskok": "AFK i przeskakiwanie", "niecierpliwy": "Niecierpliwy (bez treningu)"}
 

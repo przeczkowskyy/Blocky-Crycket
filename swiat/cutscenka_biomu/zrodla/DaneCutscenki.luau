@@ -10,7 +10,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "bff62fcc17cd",
+	skrot = "d3b0c606d492",
 	kontener = "CutscenkaBiomu",
 	blokada = "BlokadaWalki",
 	serwer = {
@@ -116,10 +116,6 @@ return {
 		chmury = {
 			kontener = "TeleportChmury",
 			atrybut = "Trwa",
-		},
-		trening = {
-			"TreningGra",
-			"TreningAFK",
 		},
 	},
 	dzwiek = {

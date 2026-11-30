@@ -125,7 +125,7 @@ end
 -- (assets/processed/StatIkonyArkusz.png, 512 × 256, osiem komórek 128 px; Higgsfield Nano Banana 2.1, wgrane 30.11
 -- po „tak” Pawła — assets/manifest.json: StatIkonyArkusz): ramię — Siła, serce — Kondycja, księga — Inteligencja,
 -- but ze skrzydłem — Zręczność, koniczyna — Szczęście, tarcza — Pancerz, miecz — obrażenia broni, puklerz — blok.
--- Kolory napisów: panel treningu (Shared.TreningAFKDane.stanowiska), rozjaśnione. Przełącznik ikon: P.ikonyStatystyk.
+-- Kolory napisów: barwy statystyk (dawny panel treningu), rozjaśnione. Przełącznik ikon: P.ikonyStatystyk.
 P.ikonyStatystyk = true
 local OBRAZ_PANELU = "rbxassetid://129908412953196"
 local WYCINEK = 128
@@ -133,23 +133,12 @@ local WYCINKI: { [string]: { number } } = {
 	Strength = { 0, 0 }, Constitution = { 128, 0 }, Intelligence = { 256, 0 }, Dexterity = { 384, 0 },
 	Luck = { 0, 128 }, pancerz = { 128, 128 }, bron = { 256, 128 }, tarcza = { 384, 128 },
 }
-local KOLORY: { [string]: string } = { bron = "FF9A5E", tarcza = "8FD0FF" }
-do
-	local okT, Trening = pcall(function()
-		return require(RS:WaitForChild("Shared"):WaitForChild("TreningAFKDane"))
-	end)
-	local NA_STAT = { Strength = "Strength", Constitution = "Constitution", Armor = "pancerz", Dexterity = "Dexterity",
-		Intelligence = "Intelligence", Luck = "Luck" }
-	if okT and type(Trening) == "table" and type((Trening :: any).stanowiska) == "table" then
-		for _, st in ipairs((Trening :: any).stanowiska) do
-			local id = NA_STAT[st.atrybut]
-			if id and typeof(st.kolor) == "Color3" then
-				-- rozjaśnione o 25% w stronę bieli: napis ma być czytelny na ciemnej tabliczce
-				KOLORY[id] = st.kolor:Lerp(Color3.new(1, 1, 1), 0.25):ToHex()
-			end
-		end
-	end
-end
+-- Kolory wpisane na stałe 30.11.2026 (trening AFK wypadł z gry — sesja główna 30.11): to te same barwy stanowisk
+-- dawnego panelu treningu, rozjaśnione o 25% w stronę bieli, żeby napis był czytelny na ciemnej tabliczce.
+local KOLORY: { [string]: string } = {
+	Strength = "F18880", Constitution = "9ADD9A", pancerz = "B0B8CA", Dexterity = "FFD083",
+	Intelligence = "92BFFF", Luck = "CE9AF4", bron = "FF9A5E", tarcza = "8FD0FF",
+}
 
 local function statWiersza(id: string): { hex: string, wycinek: { number }? }?
 	local hex = KOLORY[id]

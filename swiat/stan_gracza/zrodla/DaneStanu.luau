@@ -67,7 +67,7 @@ return {
 	publikacja = { zapas_s = 6, min_s = 1.5, odstep_pokaz_s = 0.5 },
 	zrodla = { "LasPotwory", "LasPasGra", "BagnoPasGra", "DzunglaPasGra" },
 	nagrody = { zrodla = { "Questy", "MistrzGier" } },
-	wydatki = { zrodla = { "PetyProba", "KowalProba", "TreningAFK" }, kwota_maks = 1000000 },
+	wydatki = { zrodla = { "PetyProba", "KowalProba" }, kwota_maks = 1000000 },
 	przychody = { zrodla = { "PetyProba" }, kwota_maks = 100000 },
 	pety = {
 		rodzajow_maks = 100,
@@ -214,7 +214,6 @@ return {
 	},
 	rozklady_klas = { tryb = "wzorcowe", atrybut = "RozkladyKlas", tryby = { "wzorcowe", "classdata" } },
 	klasy_pawla = { folder = "Shared", modul = "ClassData", czekaj_s = 10 },
-	trening = { kontener = "TreningProba", sygnal = "PrzyrostStatystyki", prefiks_wytrenowanych = "Wytrenowane" },
 	hud = { gui = "HUD", czekaj_s = 60 },
 	baner = {
 		gui = "StanGraczaBaner",
@@ -2537,5 +2536,5 @@ return {
 			{ znana = 9999, nowa = 10000, pula = 5, wynik = { 9999, 5, "ok" } },
 		},
 	},
-	skrot = "fdd1b7a42051",
+	skrot = "de7508281c60",
 }

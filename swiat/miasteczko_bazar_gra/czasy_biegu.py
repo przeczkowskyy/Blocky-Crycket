@@ -84,14 +84,14 @@ def punkty_przy_scianach(D):
     xs = S.x0 + (ix + 0.5) * S.krok
     zs = S.z0 + (iz + 0.5) * S.krok
     g = U["granice"]
-    # 27.11.2026: zachodnia część sali Training Center leży za brzegiem pola gry (zamykają ją ściany sali, nie
-    # niewidzialna ściana) — punkty startowe tylko z pola gry, a „zachód” tylko tam, gdzie zachodnia niewidzialna ściana
-    # stoi (na południe od przedniego boku sali); inaczej marsz na zachód szedłby w głąb sali
+    # punkty startowe tylko z pola gry. 30.11.2026: sali Training Center już nie ma — zachodnia niewidzialna ściana stoi
+    # na całej długości; tył zagrody petów (na miejscu sali) wychodzi za północny brzeg pola, więc „północ” tylko tam,
+    # gdzie stoi północna niewidzialna ściana (na wschód od wschodniego płotu zagrody) — inaczej marsz na północ szedłby
+    # w głąb wybiegu
     w_polu = xs >= g["pole_gry_x"][0]
-    od_z = g.get("sala_poza_polem", {}).get("zachodnia_sciana_od_z", g["pole_gry_z"][0]) + 3.0
-    # 28.11.2026: sala urosła też w tył (za północny brzeg pola) — „północ” tylko tam, gdzie stoi północna niewidzialna
-    # ściana (na wschód od wschodniego boku sali); inaczej marsz na północ wchodził przedsionkiem w głąb sali
-    od_x = g.get("sala_poza_polem", {}).get("polnocna_sciana_od_x", g["pole_gry_x"][0]) + 3.0
+    zp = g.get("zagroda_poza_polem", {})
+    od_z = zp.get("zachodnia_sciana_od_z", g["pole_gry_z"][0]) + 3.0
+    od_x = zp.get("polnocna_sciana_od_x", g["pole_gry_x"][0]) + 3.0
     wynik = {}
     for nazwa, do_sciany, maska in (("zachod", xs - g["pole_gry_x"][0], w_polu & (zs >= od_z)),
                                     ("wschod", g["pole_gry_x"][1] - xs, w_polu),

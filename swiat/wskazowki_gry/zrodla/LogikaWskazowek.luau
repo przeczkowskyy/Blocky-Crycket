@@ -4,8 +4,8 @@
 	sprawdzPrzypadki porównuje z wynikami Pythona zapisanymi w DaneWskazowek.przypadki).
 
 	L.krok(D, s) → nil | { id, tekst, cel }   — który krok pokazać (s: klasa, ukryte, wylaczone, kraina, miejsce, wygrane,
-	                                             przegrane, ostatni, trenowal, straznik, straznik_bagna, straznik_dzungli,
-	                                             stan_gracza, trening_wzmacnia, poziom, bagno, dzungla, jajko, kupione,
+	                                             przegrane, ostatni, straznik, straznik_bagna, straznik_dzungli,
+	                                             stan_gracza, poziom, bagno, dzungla, jajko, kupione,
 	                                             kowal, kowal_zapas, kowal_ulepsz,
 	                                             kowal_ulepszen); krok „kowal” tylko zamiast c_* (18.11.2026)
 	L.miejsce(x, z, prostokat, bramaX) → "las" | "za_brama" | "miasto"
@@ -37,10 +37,8 @@ local C_STRAZNIK = { las = "c_straznik", bagno = "c_straznik_bagno", dzungla = "
 
 -- w biomie przed jego Strażnikiem (liczniki walk osobno dla każdego biomu)
 local function postep(D, s, kraina)
-	if s.ostatni == "przegrana" and not s.trenowal then
-		if s.stan_gracza and s.trening_wzmacnia then
-			return zbuduj(D, "d_trening")
-		end
+	-- 30.11.2026: trening wypadł z gry — po przegranej zawsze „słabszy potwór” (kroków d_trening już nie ma)
+	if s.ostatni == "przegrana" then
 		return zbuduj(D, "d_slabszy")
 	end
 	if (s.wygrane or 0) > 0 then
@@ -59,10 +57,7 @@ local function miasto(D, s)
 		end
 		return zbuduj(D, if s.bagno then "e_bagno_miasto" else "e_brama_miasto")
 	end
-	if s.ostatni == "przegrana" and not s.trenowal then
-		if s.stan_gracza and s.trening_wzmacnia then
-			return zbuduj(D, "d_trening_miasto")
-		end
+	if s.ostatni == "przegrana" then
 		return zbuduj(D, "a_teleport")
 	end
 	if (s.wygrane or 0) > 0 then
@@ -118,7 +113,7 @@ end
 
 -- kowal na próbę (swiat/kowal_proba, 18.11.2026): zapas do rozbiórki albo Złoto i materiały na ulepszenie — tylko
 -- zamiast „zdobywaj poziomy / Strażnik czeka” (c_*), do pierwszego ulepszenia; nigdy nie przykrywa TELEPORT, pierwszej
--- walki, jajka, treningu po przegranej ani bramy
+-- walki, jajka, słabszego potwora po przegranej ani bramy
 function L.krok(D, s)
 	local w = glowny(D, s)
 	if w == nil or string.sub(w.id, 1, 2) ~= "c_" or not s.kowal or (s.kowal_ulepszen or 0) > 0 then

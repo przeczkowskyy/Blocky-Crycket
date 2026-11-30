@@ -1,5 +1,7 @@
 # Przejście gry w liczbach — od 1. poziomu do bramy Pustyni
 
+> **DO PRZELICZENIA PO ZMIANACH Z 30.11.2026.** Sesja główna 30.11: trening (stanowiska AFK, sklep trenera, mini-gry) wypadł z gry — statystyki idą z przedmiotów, drzewka i petów. Liczby niżej opisują stan sprzed tej zmiany; nie stroić ich, balans będzie przeliczony po wszystkich zmianach.
+
 *Status: **propozycja** (rachunek, nie decyzja). Zlecenie: D-106. Liczone 19.11.2026 symulatorem, bez Roblox Studio.
 Wynik każdej walki liczy prawdziwy silnik walki, a liczby gry są czytane z plików gry. Wnioski poniżej są pisane ręcznie
 do liczb z 19.11 (ok. 8:50); liczby o Strażnikach, czasy i rekomendacje uaktualnione 19.11 ok. 13:50, po D-111

@@ -6,17 +6,17 @@
 		1. Linijka celu u góry ekranu (własny ScreenGui „WskazowkiGry”) z krzyżykiem — jedno kliknięcie chowa wskazówki
 		   do końca sesji (haczyk testowy "wlacz" je przywraca).
 		2. Strzałka obok przycisku TELEPORT w HUD Pawła (tylko czyta jego położenie — HUD-u nie zmienia) albo znacznik
-		   w świecie nad celem: najbliższy potwór, Strażnik Gaju, Kamień Powrotu, trener, brama za Strażnikiem,
+		   w świecie nad celem: najbliższy potwór, Strażnik Gaju, Kamień Powrotu, brama za Strażnikiem,
 		   jajko biomu (od 26.11.2026 nowe jajka ze scenką Pawła: leśne w mieście przy zagrodzie, Bagna i Dżungli przy
 		   przybyciu biomu — gdy Rybek wystarcza na pierwsze jajko tego biomu; w lesie znacznik nad Kamieniem Powrotu).
 		3. Krok wynika ze stanu gracza (LogikaWskazowek.krok): klasa, wynik ostatniej walki w lesie, pokonany Strażnik,
-		   położenie (prostokąty biomów z ich danych: las-pas, Bagno), stan gracza (swiat/stan_gracza: poziomy i trening), a nie ze
-		   sztywnego scenariusza. Bez StanGracza kroki o poziomach i treningu się nie pokazują.
+		   położenie (prostokąty biomów z ich danych: las-pas, Bagno), stan gracza (swiat/stan_gracza: poziomy), a nie ze
+		   sztywnego scenariusza. Bez StanGracza kroki o poziomach się nie pokazują (30.11.2026: treningu w grze nie ma).
 		4. Schowane, gdy trwa walka, przelot, chmury, mini-gra, wybór klasy albo gdy HUD jest schowany — nie zasłania
 		   HUD-u ani ekranu walki.
-	Źródła (tylko odczyt): atrybuty gracza Class, Level, PokonalStraznikaLasu, TreningAFK (z danych); atrybuty klienta kontenerów
+	Źródła (tylko odczyt): atrybuty gracza Class, Level, PokonalStraznikaLasu; atrybuty klienta kontenerów
 	lasu (OstatniWynik, OstatnieZiarno, KlientOstatniaWalka — ustawia je odtwarzacz walki); moduł DanePasa lasu-pasa;
-	Stan potworów lasu; punkty E trenera i Kamienia Powrotu; StanGracza (SerwerStanuGotowy, TreningPodlaczony);
+	Stan potworów lasu; punkt E Kamienia Powrotu; StanGracza (SerwerStanuGotowy);
 	TeleportChmury (Trwa); ScreenGui HUD, TestWalki2Cutscenka, ClassSelect.
 	Haczyk testowy: Sygnaly/SterowanieKlienta ("stan" | "wylacz" | "wlacz" | "zeruj" | "ustaw", pole, wartość).
 ]]
@@ -73,7 +73,7 @@ end
 
 ------------------------------------------------------------------ stan sesji (tylko w pamięci klienta)
 local function nowyLicznik()
-	return { wygrane = 0, przegrane = 0, ostatni = nil, trenowal = false }
+	return { wygrane = 0, przegrane = 0, ostatni = nil }
 end
 local sesja = {
 	ogolem = nowyLicznik(), -- wszystkie walki (dla miasta)
@@ -96,7 +96,6 @@ local function zapiszWynik(l, w)
 	elseif w == "przegrana" then
 		l.przegrane += 1
 		l.ostatni = w
-		l.trenowal = false
 	end
 end
 
@@ -133,22 +132,6 @@ local function podepnijLasy()
 		end
 	end
 end
-
--- trening: wejście na stanowisko (atrybut gracza z danych: od 26.11.2026 TreningAFK — stanowiska AFK; wcześniej TreningGra
--- mini-gier) po przegranej = „potrenował” (w każdym biomie)
-gracz:GetAttributeChangedSignal(Z.atrybut_treningu):Connect(function()
-	if gracz:GetAttribute(Z.atrybut_treningu) == nil then
-		return
-	end
-	for _, l in sesja.krainy do
-		if l.ostatni == "przegrana" then
-			l.trenowal = true
-		end
-	end
-	if sesja.ogolem.ostatni == "przegrana" then
-		sesja.ogolem.trenowal = true
-	end
-end)
 
 ------------------------------------------------------------------ dane biomów (moduły innych pakietów, tylko odczyt)
 local daneBiomow = {} -- id → tabela DanePasa
@@ -196,10 +179,7 @@ local function ukryte()
 	end
 	local kamera = workspace.CurrentCamera
 	if not kamera or kamera.CameraType ~= Enum.CameraType.Custom then
-		return true -- przelot, walka, stanowisko mini-gry, scenki
-	end
-	if gracz:GetAttribute(Z.atrybut_treningu) ~= nil then
-		return true
+		return true -- przelot, walka, scenki
 	end
 	local chmury = workspace:FindFirstChild(Z.chmury)
 	if chmury and chmury:GetAttribute(Z.chmury_trwa) == true then
@@ -374,24 +354,11 @@ local function punktStraznika(b)
 	return dl and dl.straznik and v3(dl.straznik.poz)
 end
 
-local function najblizszyTrener(od)
-	local najlepszy, odl = nil, math.huge
-	for _, s in Z.trenerzy do
-		local p = pozycja(sciezka(s))
-		if p and (p - od).Magnitude < odl then
-			najlepszy, odl = p, (p - od).Magnitude
-		end
-	end
-	return najlepszy
-end
-
 -- kraina: biom, w którym stoi gracz (w mieście: las — tam prowadzą kroki z miasta)
 local function punktCelu(cel, od, kraina)
 	local b = biom(kraina or "las")
 	if cel == "potwor" then
 		return najblizszyPotwor(od)
-	elseif cel == "trener" then
-		return najblizszyTrener(od)
 	elseif cel == "jajko" then
 		-- jajko biomu ze scenką (punkt E, a gdy streaming go jeszcze nie dał — model jajka); w mieście: leśne
 		for _, s in (if b and b.jajko then b.jajko else {}) do
@@ -440,7 +407,6 @@ local function stanGracza()
 	end
 	local sg = workspace:FindFirstChild(Z.stan_gracza)
 	s.stan_gracza = sg ~= nil and sg:GetAttribute(Z.stan_gracza_gotowy) == true
-	s.trening_wzmacnia = s.stan_gracza and sg:GetAttribute(Z.stan_gracza_trening) == true
 	local korzen = gracz.Character and gracz.Character:FindFirstChild("HumanoidRootPart")
 	if korzen then
 		-- od ostatniego biomu: początek Bagna leży w prostokącie lasu (za jego bramą) — Bagno ma pierwszeństwo
@@ -457,7 +423,7 @@ local function stanGracza()
 		end
 	end
 	local l = if s.kraina then licznik(s.kraina) else sesja.ogolem
-	s.wygrane, s.przegrane, s.ostatni, s.trenowal = l.wygrane, l.przegrane, l.ostatni, l.trenowal
+	s.wygrane, s.przegrane, s.ostatni = l.wygrane, l.przegrane, l.ostatni
 	-- jajko biomu, w którym stoi gracz (w mieście: lasu; swiat/pety_proba): cena następnego jajka i liczba kupionych
 	-- jajek tego biomu to atrybuty gracza (pisze je serwer pakietu petów)
 	local bj = biom(s.kraina or "las")
@@ -576,10 +542,10 @@ sterowanie.OnInvoke = function(polecenie, a, b)
 			widoczne = pasek.Visible, strzalka = strzalka.Visible, znacznik = znacznik.Enabled,
 			znacznikNad = if znacznik.Enabled then kotwica.Position else nil, -- 26.11.2026: punkt znacznika (próby)
 			ukryte = s.ukryte, kraina = s.kraina, miejsce = s.miejsce, wygrane = s.wygrane, przegrane = s.przegrane,
-			ostatni = s.ostatni, trenowal = s.trenowal, wylaczone = sesja.wylaczone, bagno = s.bagno,
+			ostatni = s.ostatni, wylaczone = sesja.wylaczone, bagno = s.bagno,
 			straznik = s.straznik, straznik_bagna = s.straznik_bagna, straznik_dzungli = s.straznik_dzungli,
 			dzungla = s.dzungla,
-			stan_gracza = s.stan_gracza, trening_wzmacnia = s.trening_wzmacnia, daneLasu = daneBiomow.las ~= nil,
+			stan_gracza = s.stan_gracza, daneLasu = daneBiomow.las ~= nil,
 			jajko = s.jajko, kupione = s.kupione, kowal = s.kowal, kowal_zapas = s.kowal_zapas,
 			kowal_ulepsz = s.kowal_ulepsz, kowal_ulepszen = s.kowal_ulepszen,
 		}

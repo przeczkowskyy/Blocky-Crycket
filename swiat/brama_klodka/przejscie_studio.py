@@ -18,7 +18,7 @@ położenie i rozmiar co do 0,01 st) — inaczej to czyjaś praca w toku albo in
 Gdy wszystkie nowe części już stoją, a usuwanych nie ma — „już zastosowane”. Nic nie zapisuje ani nie publikuje,
 Lighting nietknięty; modele grup (streaming, poziom szczegółów) zostają — wymieniane są tylko części.
 
-Drugi krok — dwa moduły danych (podmiana samego Source istniejącej instancji, jak swiat/trening_proba/wdroz_trening_afk.py):
+Drugi krok — dwa moduły danych (podmiana samego Source istniejącej instancji, jak dawne swiat/trening_proba/wdroz_trening_afk.py — odłożone 30.11.2026):
 prostokąt „gracz jest w Lesie” (pierwsze wejście → cutscenka D-077) zaczyna się za Bramą Leśną, nie na placu przed nią:
     swiat/las_pas_gra/zrodla/DanePasa.luau          → Workspace/LasPasGra/…/DanePasa
     swiat/cutscenka_biomu/zrodla/DaneCutscenki.luau → Workspace/CutscenkaBiomu/…/DaneCutscenki (+ atrybut Skrot kontenera)

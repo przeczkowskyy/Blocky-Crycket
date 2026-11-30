@@ -5,17 +5,20 @@
     python -B swiat/przejscie_gry/symulacja_przejscia.py                     # całość: JSON + tabele w raporcie (kilka minut)
     python -B swiat/przejscie_gry/symulacja_przejscia.py --przebiegow 10 --bez-propozycji --bez-zapisu   # szybka próba
     python -B swiat/przejscie_gry/symulacja_przejscia.py --jeden mag wszystko po_zmianie 7   # jeden gracz na ekran (JSON)
-    python -B swiat/przejscie_gry/symulacja_przejscia.py --afk-min 20 --punkty d140 --bez-zapisu   # inne założenia
+    python -B swiat/przejscie_gry/symulacja_przejscia.py --punkty d140 --bez-zapisu   # inne założenia
     python -B swiat/przejscie_gry/symulacja_przejscia.py --propozycje bez_zmian,razem --bez-zapisu  # wybrane propozycje
 
-PROPOZYCJA LICZB, NIE KANON. Bez Roblox Studio. Wynik każdej walki liczy port silnika (tools/walka/silnik.py), a WSZYSTKIE
+PROPOZYCJA LICZB, NIE KANON. Bez Roblox Studio.
+30.11.2026 (sesja główna Karola i Pawła): TRENING WYPADŁ Z GRY — żaden sposób gry nie trenuje (TRENING_W_GRZE = False),
+statystyki idą z przedmiotów, drzewka i petów. Wszystkie liczby balansu w raportach (BALANS_2711.md, BALANS_2911.md,
+PRZEJSCIE_W_LICZBACH.md) są DO PRZELICZENIA PO ZMIANACH Z 30.11 — nie stroić ich przed końcem tych zmian. Wynik każdej walki liczy port silnika (tools/walka/silnik.py), a WSZYSTKIE
 liczby gry są czytane z plików gry przy każdym uruchomieniu — po zmianach danych wystarczy puścić symulację jeszcze raz:
   • potwory, łup, stałe walki            — tools/walka/dane_walki.json + swiat/{bagno,dzungla}_pas_gra/przeciwnicy.py
   • zagrody, poziomy, odradzanie, bramy  — swiat/{las,bagno,dzungla}_pas_gra/zrodla/Dane*.luau (interpreter luau_mini)
   • doświadczenie, punkty, kara, start,  — swiat/stan_gracza/dane.py + logika_stanu.py (pula statystyk jak serwer stanu:
     Diamenty (Gemy) za poziom i Strażnika   pulaSama — od 24.11 punktów „do rozdania” nie ma czym wydać, D-140 nie wdrożona)
-  • trening AFK (D-141) i sklep trenera  — src/shared/TreningAFKDane.luau (czyta go swiat/trening_proba/ekonomia_sklepu_afk.py)
-    (D-164: ulepszenia stanowisk, wzmacniacz)
+  • trening AFK (D-141) i sklep trenera  — WYPADŁ 30.11.2026; dane tylko do porównań archiwalnych z
+    szuflada/trening_afk/TreningAFKDane.luau (parser: swiat/trening_proba/ekonomia_sklepu_afk.py)
   • kowal (przedmioty, ulepszanie, łup)  — swiat/kowal_proba/dane.py + logika_kowala.py
   • jajka, pety, zagroda (Rybki/s, D-153) — swiat/pety_proba/dane_petow.py + logika_petow.py
   • sklep zbrojmistrza (od 29.11.2026)   — jak w grze: przedmioty kowala (sklep_przedmioty.json + bronie puli
@@ -134,30 +137,29 @@ STYLE = {
 # (silniejszy sprzęt = wcześniej dalej). Strażnik jak w „zwykly” (pierwsza próba na jego poziomie).
 STYLE["zwykly_sila"] = dict(STYLE["zwykly"], wejscie_szansa=0.75, wejscie_ponizej=2)
 
+# 30.11.2026: trening wypadł z gry (sesja główna) — sposoby gry bez stanowisk AFK i bez sklepu trenera; sposoby czysto
+# treningowe (walki_afk, afk_duzo, afk_przeskok) usunięte. Mechanika AFK w tym pliku zostaje tylko do porównań archiwalnych.
+TRENING_W_GRZE = False
+
 # Sposoby gry (kolejność = kolejność w raporcie). trening_min_na_h = minut na stanowiskach AFK na godzinę gry (--afk-min
-# zmienia to we wszystkich sposobach, które trenują); sklep_trenera = kupuje ulepszenia stanowisk i wzmacniacze (D-164)
+# zmienia to we wszystkich sposobach, które trenują); sklep_trenera = kupuje ulepszenia stanowisk i wzmacniacze (D-164).
+# Od 30.11.2026 wszędzie 0 / False (TRENING_W_GRZE).
 TRYBY = {
     "walki_cale": {"nazwa": "Tylko walki, każda oglądana w całości", "styl": "cale", "trening_min_na_h": 0,
                    "pety": False, "kowal": False, "sklep": False, "sklep_trenera": False},
     "walki": {"nazwa": "Tylko walki", "styl": "zwykly", "trening_min_na_h": 0, "pety": False, "kowal": False,
               "sklep": False, "sklep_trenera": False},
-    "walki_afk": {"nazwa": "Walki + trening AFK (10 min na godzinę)", "styl": "zwykly", "trening_min_na_h": 10,
-                  "pety": False, "kowal": False, "sklep": False, "sklep_trenera": False},
-    "wszystko": {"nazwa": "Walki + AFK + sklep trenera + pety + kowal", "styl": "zwykly", "trening_min_na_h": 10,
-                 "pety": True, "kowal": True, "sklep": False, "sklep_trenera": True},
+    "wszystko": {"nazwa": "Walki + pety + kowal", "styl": "zwykly", "trening_min_na_h": 0,
+                 "pety": True, "kowal": True, "sklep": False, "sklep_trenera": False},
     # sklep liczy się tylko wtedy, gdy istnieje plik katalogu (KATALOG_SKLEPU); bez pliku = to samo co „wszystko”
-    "ze_sklepem": {"nazwa": "Wszystko + sklep z przedmiotami", "styl": "zwykly", "trening_min_na_h": 10, "pety": True,
-                   "kowal": True, "sklep": True, "sklep_trenera": True},
+    "ze_sklepem": {"nazwa": "Wszystko + sklep z przedmiotami", "styl": "zwykly", "trening_min_na_h": 0, "pety": True,
+                   "kowal": True, "sklep": True, "sklep_trenera": False},
     "typowy_sila": {"nazwa": "Wszystko + sklep, dalej, gdy wygrywa łatwo (29.11)", "styl": "zwykly_sila",
-                    "trening_min_na_h": 10, "pety": True, "kowal": True, "sklep": True, "sklep_trenera": True},
-    "afk_duzo": {"nazwa": "Gracz AFK (20 min na godzinę, wszystko)", "styl": "zwykly", "trening_min_na_h": 20,
-                 "pety": True, "kowal": True, "sklep": True, "sklep_trenera": True},
-    "ostrozny": {"nazwa": "Ostrożny (bez sklepu, z zapasem poziomu)", "styl": "ostrozny", "trening_min_na_h": 15,
-                 "pety": True, "kowal": True, "sklep": False, "sklep_trenera": True},
+                    "trening_min_na_h": 0, "pety": True, "kowal": True, "sklep": True, "sklep_trenera": False},
+    "ostrozny": {"nazwa": "Ostrożny (bez sklepu, z zapasem poziomu)", "styl": "ostrozny", "trening_min_na_h": 0,
+                 "pety": True, "kowal": True, "sklep": False, "sklep_trenera": False},
     "niecierpliwy": {"nazwa": "Niecierpliwy (pomija walki, pcha do przodu)", "styl": "niecierpliwy",
                      "trening_min_na_h": 0, "pety": False, "kowal": False, "sklep": False, "sklep_trenera": False},
-    "afk_przeskok": {"nazwa": "AFK 20 min/h i przeskakiwanie zagród (pytanie 117)", "styl": "pcha",
-                     "trening_min_na_h": 20, "pety": False, "kowal": False, "sklep": False, "sklep_trenera": True},
 }
 
 # Pula statystyk za poziom (serwer stanu, LogikaStanu.pulaSama): "gra" = jak w plikach gry — 30 + auto_na_poziom × (L − 1)
@@ -215,13 +217,12 @@ PROPOZYCJE = {
     "bez_zmian": {"nazwa": "Wdrożone 27.11: A + B + doświadczenie Dżungli ×1,25 (pliki gry)", "zmiany": {}},
     "przed_2711": {"nazwa": "Przed 27.11 (5 + 5 punktów, bez limitu, Dżungla ×1,0)",
                    "zmiany": {"punkty": "piec", "afk": dict(BEZ_LIMITU), "lup": XP_DZUNGLI_COFNIETE}},
-    "bez_limitu": {"nazwa": "Bez B (limitu treningu)", "zmiany": {"afk": dict(BEZ_LIMITU)}},
     "bez_xp_dzungli": {"nazwa": "Bez doświadczenia Dżungli ×1,25", "zmiany": {"lup": XP_DZUNGLI_COFNIETE}},
     "dluzsza": {"nazwa": "Dla porównania: krzywa doświadczenia ×1,5 (dłuższa gra)", "zmiany": {"krzywa_a": 1.5}},
     "d140_limit4": {"nazwa": "Dla porównania: D-140 wdrożona (0 punktów za poziom) i limit 4 × poziom",
                     "zmiany": {"punkty": "d140", "afk": {"limit_na_poziom": 4, "ponad_limit": 0.1}}},
 }
-PROPOZYCJE_TRYBY = ["walki", "walki_afk", "wszystko", "afk_duzo", "afk_przeskok"]
+PROPOZYCJE_TRYBY = ["walki", "wszystko", "typowy_sila"]   # 30.11.2026: bez sposobów z treningiem AFK
 PROPOZYCJE_WARIANT = "po_zmianie"
 POLECANA = "przed_2711"     # druga tabela Strażników: stan sprzed 27.11 (dla porównania)
 STOPNIE_SKLEPU = {"start": 0, "las": 1, "bagno": 2, "dzungla": 3}   # nazwy stopni z sklep_ceny.py → numer
@@ -313,7 +314,8 @@ def _stala_luau(sciezka, nazwa, domyslna):
         return domyslna
 
 
-PLIK_AFK = os.path.join(REPO, "src", "shared", "TreningAFKDane.luau")
+# 30.11.2026: trening wypadł z gry — moduł leży w szufladzie (nie jest mapowany przez Rojo); tylko porównania archiwalne
+PLIK_AFK = os.path.join(REPO, "szuflada", "trening_afk", "TreningAFKDane.luau")
 
 
 def wczytaj_afk(plik=PLIK_AFK):
@@ -1452,7 +1454,7 @@ def policz(zadania, procesy):
         return pula.map(_zadanie, zadania, chunksize=1)
 
 
-AFK_MINUTY = (5, 15, 30)       # kolumny tabeli Strażników: tyle minut treningu AFK przed walką
+AFK_MINUTY = (5, 15, 30) if TRENING_W_GRZE else ()   # kolumny tabeli Strażników: minut treningu AFK przed walką
 POZIOMY_STRAZNIKA = (-1, 0, 1, 2)
 
 
@@ -1506,8 +1508,10 @@ def szanse_straznikow(G, ziaren, ziarno):
             X["afk"] = {str(m): round(szansa(G, klasa, Lg, gat, Lg, ziaren, ziarno, punkty_afk(G, klasa, m, Lg), None,
                                              "afk%d" % m)) for m in AFK_MINUTY}
             X["kowal2"] = round(szansa(G, klasa, Lg, gat, Lg, ziaren, ziarno, None, [mod], "kowal2"))
-            X["afk_do_50"] = minut_afk_do(G, klasa, Lg, gat, Lg, 50.0, max(100, ziaren // 2), ziarno)
-            X["afk_do_80"] = minut_afk_do(G, klasa, Lg, gat, Lg, 80.0, max(100, ziaren // 2), ziarno)
+            X["afk_do_50"] = X["afk_do_80"] = None
+            if TRENING_W_GRZE:
+                X["afk_do_50"] = minut_afk_do(G, klasa, Lg, gat, Lg, 50.0, max(100, ziaren // 2), ziarno)
+                X["afk_do_80"] = minut_afk_do(G, klasa, Lg, gat, Lg, 80.0, max(100, ziaren // 2), ziarno)
     return w
 
 
@@ -1668,6 +1672,21 @@ def tabele(R):
             continue
         w.append("### Szansa wygranej ze Strażnikiem (%%) — %s" % tytul)
         w.append("")
+        if not TRENING_W_GRZE:
+            w.append("„Sam” = bohater bez przedmiotów na poziomie Strażnika −1 / 0 / +1 / +2. „Kowal +2” = pełny zestaw "
+                     "kowala ulepszony o 2. Trening AFK wypadł z gry 30.11.2026 — kolumn AFK nie ma.")
+            w.append("")
+            w.append("| Strażnik | Klasa | Sam: %s | Kowal +2 |" % " / ".join("%+d" % d for d in POZIOMY_STRAZNIKA))
+            w.append("|---|---|---|---:|")
+            for bm in G["biomy"]:
+                s = bm["strefy"][-1]
+                for k in klasy:
+                    X = R[klucz_sz][bm["id"]][k]
+                    w.append("| %s (poz. %d) | %s | %s | %s |" % (
+                        nazwa_potwora[s["gatunek"]], s["od"], nk[k],
+                        " / ".join(str(X["sam"][str(d)]) for d in POZIOMY_STRAZNIKA), X["kowal2"]))
+            w.append("")
+            continue
         w.append("„Sam” = bohater bez treningu i przedmiotów na poziomie Strażnika −1 / 0 / +1 / +2. „AFK” = na poziomie "
                  "Strażnika po %s minutach na stanowiskach (bez ulepszeń, bez skill checków, czas dzielony na trzy główne "
                  "statystyki klasy). „Kowal +2” = pełny zestaw kowala ulepszony o 2, bez treningu. Ostatnia kolumna: "
@@ -1723,6 +1742,10 @@ def tabele(R):
                     fl(sr("wydane_na", "trener"))))
             w.append("")
     E = G["afk"]
+    if not TRENING_W_GRZE:
+        w.append("**Liczby do przeliczenia po zmianach z 30.11.2026** (trening wypadł z gry; zagroda, kuźnia i plac "
+                 "handlarza w miasteczku) — nie stroić balansu przed końcem tych zmian.")
+        w.append("")
     w.append("_Uruchomienie: `python -B swiat/przejscie_gry/symulacja_przejscia.py --przebiegow %d --ziarno %d%s%s` · "
              "%d przebiegów na komórkę · krzywa doświadczenia %s × L^%s · pula statystyk „%s” · trening AFK: pasek "
              "%s × %s s, +%s za pasek (%d punktów na godzinę na stanowisku) · katalog sklepu: %s · liczone %s._" % (

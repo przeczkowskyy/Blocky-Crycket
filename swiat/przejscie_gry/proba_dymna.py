@@ -5,14 +5,14 @@
 
 Droga gracza (od 26.11.2026 start w bazarze — tools/studio/start_w_miasteczku.py): Play → postać na starcie bazaru →
 ekran wyboru klasy (Enter) → HUD TELEPORT → chmury (strzałka w prawo + Enter = Las) →
-pierwsza walka ze slime'em (prawdziwe E, tempo ×4, ZAMKNIJ) → Kamień Powrotu (E) → bazar → trener (E) → okno
-stanowisk AFK (od 26.11.2026, D-141) → kliknięcie STRENGTH → trening na stanowisku Siły, pierwszy punkt → STOP → koniec. Na każdy punkt wynik OK / NIE (albo „?” — tylko
+pierwsza walka ze slime'em (prawdziwe E, tempo ×4, ZAMKNIJ) → Kamień Powrotu (E) → bazar → koniec (30.11.2026:
+trening wypadł z gry — kroki D06–D08 z trenerem i stanowiskiem AFK usunięte). Na każdy punkt wynik OK / NIE (albo „?” — tylko
 pomiar bez progu). Na końcu Studio wraca do trybu Edit.
 
 Warunki: Studio w trybie Edit, otwarte miejsce gry, zbudowane kontenery TeleportChmury, LasPas + LasPasGra,
-TestWalki2, MiasteczkoBazar + MiasteczkoBazarGra, TreningProba (sprawdza D00). Skrypt niczego nie zapisuje w miejscu
+TestWalki2, MiasteczkoBazar + MiasteczkoBazarGra (sprawdza D00). Skrypt niczego nie zapisuje w miejscu
 i niczego nie publikuje. W trybie Play zmienia tylko położenie WŁASNEJ postaci (przestawienie przy potworze, Kamieniu
-Powrotu i trenerze — tak jak próby pakietów; dojście piechotą zajęłoby minuty) i przed każdym E ustawia kamerę za
+Powrotu — tak jak próby pakietów; dojście piechotą zajęłoby minuty) i przed każdym E ustawia kamerę za
 plecami postaci (podpowiedź E Roblox pokazuje się tylko na ekranie). Wszystkie przyciski i klawisze są
 prawdziwym wejściem (user_mouse_input / user_keyboard_input). Haczyki pakietów są używane WYŁĄCZNIE do odczytu
 stanu („stan”), nigdy do sterowania grą.
@@ -32,12 +32,6 @@ LISTA KONTROLNA:
   D04 nagroda: złoto gracza (atrybut Gold) po wygranej większe niż przed — 17.11.2026 NIE (znana dziura w pętli:
       łup z karty walki nie trafia do gracza); wynik informacyjny, nie przerywa próby
   D05 powrót: E przy Kamieniu Powrotu → start bazaru (≤ 4 st; od 26.11.2026 innego miasteczka nie ma)
-  D06 trener (od 26.11.2026): E przy trenerze w bazarze → okno stanowisk AFK (PlayerGui.TreningAFKMenu, atrybut
-      Otwarte), tymczasowy wybór mini-gry NIE otwarty (TreningProba: wybor = false), w sali bez tabliczek stanowisk
-  D07 trening Siły: klik STRENGTH w oknie → okno zamknięte, atrybut TreningAFK = „Sila”, postać zakotwiczona na macie
-      Siły (≤ 1,5 st w poziomie), stanowisko Zajete; atrybut Strength rośnie (pierwszy pełny pasek, ≤ 15 s)
-  D08 wyjście: klik STOP → TreningAFK pusty, postać bez kotwicy, panel treningu schowany, kamera Custom, stanowisko
-      wolne
   D09 czas klatki: 3 s RenderStepped w lesie i w bazarze (śr. / p95) — „?” gdy okno Studio w tle (> 50 ms)
   D10 konsola: brak śladów błędów (wiersze „Workspace.…:<linia>” / „error” / „błąd”) ze skryptów gry; ślady
       narzędzia Studio (AssistantCommand) pomijane; ostrzeżenia policzone osobno
@@ -70,8 +64,7 @@ J = ('local function J(v) local t = typeof(v) if t == "Vector3" then return { v.
      'elseif t == "Instance" then return v.Name elseif t == "EnumItem" then return v.Name end return v end ')
 GR = 'local gracz = game:GetService("Players"):GetPlayers()[1] '
 LP = 'local lp = game:GetService("Players").LocalPlayer '
-KONTENERY = ["TeleportChmury", "LasPas", "LasPasGra", "TestWalki2", "MiasteczkoBazar", "MiasteczkoBazarGra",
-             "TreningProba"]
+KONTENERY = ["TeleportChmury", "LasPas", "LasPasGra", "TestWalki2", "MiasteczkoBazar", "MiasteczkoBazarGra"]
 STARE = ["DemoLesnaBaza", "KrzyweMiasteczko", "BonkGra", "LasTeleport", "RasyProba"]   # nie ma ich od 26.11.2026
 
 
@@ -83,7 +76,6 @@ def _start_bazaru():
 
 START_BAZARU = _start_bazaru()
 KAMIEN = ((1106.5, 6.5, -712.3), (1106.5, -717.0))        # stoisko i punkt, na który patrzy postać (krótki pas D-096)
-TRENER = ((942.0, 6.5, -724.0), (942.0, -729.0))
 WYNIKI = {}
 LISTA = []
 
@@ -239,29 +231,6 @@ def main():
                  'h.CFrame.LookVector * 10 + Vector3.new(0, 4, 0), h.Position + h.CFrame.LookVector * 4) end) end '
                  'return "ok"', "Client")
             time.sleep(0.5)
-
-        def stan_afk():   # odczyt (26.11.2026): trening AFK na serwerze, stanowisko Siły i okno trenera u klienta
-            s = js(GR + 'local hrp = gracz.Character and gracz.Character:FindFirstChild("HumanoidRootPart") '
-                   'local k = workspace:FindFirstChild("TreningAFK") local m = k and k:FindFirstChild("Sila") '
-                   'local mata = m and m.PrimaryPart local n = 0 if k then for _, d in k:GetDescendants() do '
-                   'if string.find(d.Name, "Tabliczka") or d:IsA("SurfaceGui") then n += 1 end end end '
-                   'return H:JSONEncode({ afk = gracz:GetAttribute("TreningAFK") or false, '
-                   'sila = gracz:GetAttribute("Strength") or 0, kotwica = hrp ~= nil and hrp.Anchored, '
-                   'poz = hrp and J(hrp.Position), mata = mata and J(mata.Position), '
-                   'zajete = m ~= nil and m:GetAttribute("Zajete") == true, tabliczki = if k then n else -1 })', "Server")
-            c = js(LP + 'local g = lp.PlayerGui:FindFirstChild("TreningAFKMenu") local t = lp.PlayerGui:FindFirstChild("TreningAFK") '
-                   'return H:JSONEncode({ menu = g ~= nil and g:GetAttribute("Otwarte") == true, menu_jest = g ~= nil, '
-                   'panel = t ~= nil and t.Enabled, kamera = workspace.CurrentCamera.CameraType.Name })', "Client")
-            s = s if isinstance(s, dict) else {}
-            s.update(c if isinstance(c, dict) else {})
-            return s
-
-        def stan_treningu():   # odczyt: klient Training Center
-            return js('local k = workspace:FindFirstChild("TreningProba") if not k then return "{}" end '
-                      'local sg = k:FindFirstChild("Sygnaly") local hk = sg and sg:FindFirstChild("SterowanieKlienta") '
-                      'if not hk then return "{}" end '   # 26.11.2026: kontener bez mini-gier nie ma haczyka
-                      'local s = hk:Invoke("stan") return H:JSONEncode({ ekran = s.ekran, '
-                      'wybor = s.wybor, zrodlo = s.zrodlo, kamera = s.kamera })', "Client")
 
         def stan_wskazowek():   # odczyt: klient wskazówek (None = brak kontenera WskazowkiGry)
             w = js('local k = workspace:FindFirstChild("WskazowkiGry") if not k then return H:JSONEncode({ brak = true }) end '
@@ -442,56 +411,6 @@ def main():
                                                                                          odl_xz(pz, START_BAZARU)))
             kl9.append(klatka("bazar (start)"))
             zrzut("07_bazar")
-
-            # -------------------------------------------------------------- D06 trener
-            przestaw(TRENER[0], TRENER[1])
-            time.sleep(1.5)
-            # 26.11.2026 (zlecenie Karola, D-141): E przy trenerze otwiera okno stanowisk AFK, nie wybór mini-gry
-            tr, proby6 = {}, 0
-            for proby6 in range(1, 4):   # bazar ma krótką blokadę po przeniesieniu („Chwila…”) — do 3 naciśnięć
-                kamera_za()
-                klawisz("E")
-                tr = czekaj_na(lambda: (lambda t: t if t.get("menu") else None)(stan_afk()), 3, 0.4) or stan_afk()
-                if tr.get("menu"):
-                    break
-                time.sleep(1.5)
-            hist = js('local b = workspace:FindFirstChild("MiasteczkoBazarGra") local s = b and '
-                      'b.Sygnaly.SterowanieKlienta:Invoke("stan") local h = s and s.historia return H:JSONEncode('
-                      'J(h and h[#h] or {}))', "Client")
-            mini = stan_treningu()
-            tr["proby_E"], tr["historia_bazaru"], tr["wybor_mini_gry"] = proby6, hist, mini.get("wybor")
-            zapisz("D06", tr)
-            punkt("D06", tr.get("menu") is True and not mini.get("wybor") and tr.get("tabliczki") == 0,
-                  "okno stanowisk AFK %s, wybór mini-gry %s, tabliczek w sali %s, naciśnięć E %s, ostatnie E w bazarze %s" % (
-                      tr.get("menu"), mini.get("wybor"), tr.get("tabliczki"), proby6,
-                      json.dumps(hist, ensure_ascii=False)[:120]))
-            zrzut("08_okno_trenera")
-
-            # -------------------------------------------------------------- D07 trening Siły (stanowisko AFK)
-            sila0 = tr.get("sila") or 0
-            klik("TreningAFKMenu.Okno.Cwiczenia.Sila")
-            st7 = czekaj_na(lambda: (lambda t: t if t.get("afk") == "Sila" else None)(stan_afk()), 6, 0.4) or stan_afk()
-            od_maty = odl_xz(st7.get("poz") or [0, 0, 0], st7.get("mata") or [9999, 0, 9999])
-            time.sleep(2.0)
-            zrzut("09_trening_sila")
-            st7b = czekaj_na(lambda: (lambda t: t if (t.get("sila") or 0) > sila0 else None)(stan_afk()), 15, 0.5) or stan_afk()
-            zapisz("D07", {"po_kliknieciu": st7, "po_pasku": st7b, "od_maty": od_maty, "sila_przed": sila0})
-            punkt("D07", st7.get("afk") == "Sila" and not st7.get("menu") and st7.get("kotwica") is True and od_maty <= 1.5
-                  and st7.get("zajete") is True and (st7b.get("sila") or 0) > sila0,
-                  "trening %s, okno %s, kotwica %s, %.1f st od maty, zajęte %s, Strength %s → %s" % (
-                      st7.get("afk"), "zamknięte" if not st7.get("menu") else "OTWARTE", st7.get("kotwica"), od_maty,
-                      st7.get("zajete"), sila0, st7b.get("sila")))
-
-            # -------------------------------------------------------------- D08 wyjście (STOP)
-            klik("TreningAFK.Panel.Stop")
-            st8 = czekaj_na(lambda: (lambda t: t if not t.get("afk") else None)(stan_afk()), 6, 0.4) or stan_afk()
-            time.sleep(1.0)
-            st8 = stan_afk()
-            zapisz("D08", st8)
-            punkt("D08", not st8.get("afk") and st8.get("kotwica") is False and st8.get("panel") is False
-                  and st8.get("kamera") == "Custom" and st8.get("zajete") is False,
-                  "trening %s, kotwica %s, panel %s, kamera %s, zajęte %s" % (
-                      st8.get("afk"), st8.get("kotwica"), st8.get("panel"), st8.get("kamera"), st8.get("zajete")))
 
             # -------------------------------------------------------------- D09 klatka
             zapisz("D09", kl9)

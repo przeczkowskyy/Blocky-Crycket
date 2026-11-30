@@ -25,6 +25,7 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 
 # 26.11.2026 (sprzątanie mapy): bez prób „stary las” (Workspace/LasPotwory, BiomLas) i „rasy” (Workspace/RasyProba) —
 # tych kontenerów nie ma już w miejscu (tools/studio/sprzatanie_mapy.py); ich próby zostają w pakietach na wypadek powrotu
+# 30.11.2026 (sesja główna: trening wypada z gry): bez próby „trening” (swiat/trening_proba — odłożone do szuflady)
 PROBY = [
     ("okno na wierzch", ["tools/studio_okno.py", "--na-wierzch"], 60),
     ("proba dymna", ["swiat/przejscie_gry/proba_dymna.py", "{w}/dymna"], 900),
@@ -37,7 +38,6 @@ PROBY = [
     ("pety dzungla", ["swiat/pety_proba/testy/proba_play.py", "{w}/pety_dzungla", "--dzungla", "--bez-zrzutow"], 1500),
     ("kowal", ["swiat/kowal_proba/testy/proba_play.py", "--bez-zrzutow"], 1200),
     ("stroje", ["swiat/stroje_proba/testy/proba_play.py", "--bez-zrzutow"], 1500),
-    ("trening", ["swiat/trening_proba/testy/proba_play.py", "{w}/trening", "--bez-zrzutow"], 1200),
     ("bohater", ["swiat/bohater_swiat/testy/proba_play.py", "{w}/bohater", "--bez-zrzutow"], 1200),
     ("cutscenka", ["swiat/cutscenka_biomu/testy/proba_play.py", "{w}/cutscenka", "--bez-zrzutow"], 900),
     ("npc", ["swiat/npc_gra/testy/proba_play.py", "{w}/npc", "--bez-zrzutow"], 600),

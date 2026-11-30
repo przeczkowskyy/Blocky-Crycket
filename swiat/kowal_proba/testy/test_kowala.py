@@ -158,10 +158,22 @@ class TestDanych(unittest.TestCase):
             self.assertGreaterEqual(odl, DANE.ustawienia()["kuznia"]["odstep_e"], s)
         self.assertLess(math.hypot(kz["e"][0] - kz["kowal"][0], kz["e"][2] - kz["kowal"][2]), kz["zasieg"] + 1,
                         "punkt E blisko kowala")
-        nazwy = {c[14] for c in SCENA.czesci}
-        for n in ("Palenisko", "Żar", "Kowadło", "Sztaba", "Miech skóra", "Stojak słup", "Szyld", "Komin", "Kadź"):
-            self.assertIn(n, nazwy)
-        self.assertEqual(SCENA.sprawdz(), [], "kontrola jakości sceny kuźni")
+        # 30.11.2026: kuźnię z klocków stawia mapa bazaru (swiat/miasteczko_bazar/budynki/kuznia.py) — tu tylko
+        # niewidzialne zaczepy efektów; elementy kuźni sprawdzamy w częściach mapy (grupa Kuznia)
+        U = DANE.ustawienia()
+        if U["kuznia"].get("model") == "mapa":
+            nazwy = {c[14] for c in DANE._czesci_kuzni_mapy(U["kuznia"])}
+            for n in ("Palenisko", "Żar", "Kowadło", "Kowadło blat", "Sztaba", "Miech skóra", "Stojak słup", "Szyld",
+                      "Komin", "Beczka"):
+                self.assertTrue(any(x.startswith(n) for x in nazwy), n)
+            zaczepy = [c for c in SCENA.czesci]
+            self.assertTrue(zaczepy and all(c[13] == 1.0 for c in zaczepy), "zaczepy niewidzialne")
+            self.assertEqual({c[14] for c in zaczepy}, set(U["kuznia"]["zaczepy_z_mapy"]))
+        else:
+            nazwy = {c[14] for c in SCENA.czesci}
+            for n in ("Palenisko", "Żar", "Kowadło", "Sztaba", "Miech skóra", "Stojak słup", "Szyld", "Komin", "Kadź"):
+                self.assertIn(n, nazwy)
+            self.assertEqual(SCENA.sprawdz(), [], "kontrola jakości sceny kuźni")
 
     def test_1e_teksty_dla_gracza(self):
         zle = re.compile(r"(swiat/|D-\d|atrybut|Studio|pakiet|KowalProba|_|\bid\b)")
@@ -510,7 +522,9 @@ class TestRigu(unittest.TestCase):
         x = kz["kowal"][0] + math.cos(a) * twarz[0] + math.sin(a) * twarz[2]
         z = kz["kowal"][2] - math.sin(a) * twarz[0] + math.cos(a) * twarz[2]
         y = kz["kowal"][1] + twarz[1]
-        blat = next(c for c in SCENA.czesci if c[14] == "Kowadło blat")
+        # 30.11.2026: kowadło stoi w kuźni mapy bazaru (części mapy), dawniej w scenie tego pakietu
+        blat = next((c for c in SCENA.czesci if c[14] == "Kowadło blat"), None) or next(
+            c for c in DANE._czesci_kuzni_mapy(DANE.ustawienia()["kuznia"]) if c[14] == "Kowadło blat")
         R = _obr(blat[5], blat[6], blat[7])
         lok = [sum(R[j][i] * ((x, y, z)[j] - blat[2 + j]) for j in range(3)) for i in range(3)]
         self.assertLess(abs(lok[0]), blat[8] / 2 + 0.1, "młot obok kowadła (wzdłuż): %s" % lok)
