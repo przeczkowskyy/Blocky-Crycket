@@ -89,7 +89,8 @@ class TestKatalogu(unittest.TestCase):
 
     def test_strefy_z_gruntu_map(self):
         k = ZB.katalog(UST, IDENT)
-        self.assertEqual(k["muzyka"]["strefy"]["bazar"]["prostokaty"], [[882.0, 1066.0, -790.0, -610.0]])
+        # 29.11.2026: plac bazaru powiększony (grunt mapy z −810 do −590) — strefa muzyki idzie za gruntem
+        self.assertEqual(k["muzyka"]["strefy"]["bazar"]["prostokaty"], [[882.0, 1066.0, -810.0, -590.0]])
         # krótki pas (D-096, swiat/biomy/wymiary_pasa.json): las od X 1066 do styku z Bagnem, z kulisami |v| ≤ 84
         las, bagno = k["muzyka"]["strefy"]["las"]["prostokaty"], k["muzyka"]["strefy"]["bagno"]["prostokaty"]
         self.assertEqual([las[0][0], las[0][2], las[0][3]], [1066.0, -784.0, -616.0])

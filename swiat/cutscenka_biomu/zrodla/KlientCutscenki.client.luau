@@ -204,8 +204,10 @@ local function zajety()
 	if chmury and chmury:GetAttribute(D.zajetosc.chmury.atrybut) == true then
 		return "chmury"
 	end
-	if gracz:GetAttribute(D.zajetosc.trening) ~= nil then
-		return "trening"
+	for _, a in D.zajetosc.trening do -- mini-gry (TreningGra) i maty w miasteczku (TreningAFK)
+		if gracz:GetAttribute(a) ~= nil then
+			return "trening"
+		end
 	end
 	if workspace.CurrentCamera.CameraType ~= Enum.CameraType.Custom then
 		return "kamera" -- kamerę trzyma inny skrypt (walka, stanowisko mini-gry, scenka)

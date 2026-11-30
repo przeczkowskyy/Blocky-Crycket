@@ -353,7 +353,10 @@ class Przedmioty2911(unittest.TestCase):
         G = SP.gra()
         self.assertTrue(G["katalog"]["kowal"])
         puli = {p for p, P in G["Dk"]["przedmioty"].items() if P.get("pula")}
-        self.assertEqual(len(puli), 10)
+        # 10 broni puli (27.11) + 40 zbroi zestawów Lasu Maga i Zwiadowcy (zestawy_sklep.json, Paweł 30.11)
+        bronie = {p for p in puli if G["Dk"]["przedmioty"][p].get("slot") == "Weapon"}
+        self.assertEqual(len(bronie), 10)
+        self.assertEqual(len(puli) - len(bronie), 40)
         w = SP.przejscie(G, "zwiadowca", "ze_sklepem", WARIANT, 1)
         self.assertTrue(w["ukonczone"])
         ids = [k[2] for k in w["kupione"]]

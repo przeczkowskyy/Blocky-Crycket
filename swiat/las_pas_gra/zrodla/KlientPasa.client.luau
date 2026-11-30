@@ -298,8 +298,13 @@ gracz:GetAttributeChangedSignal(ATR_STRAZNIKA):Connect(function()
 	if teraz == otwarta then
 		return
 	end
-	ustawBrame(teraz, teraz)
-	if teraz then
+	-- postęp wczytany z zapisu przy wejściu do gry (gracz w miasteczku, nie w tym pasie) to nie świeża wygrana:
+	-- wrota od razu otwarte, bez animacji i bez banera (przegląd 30.11.2026)
+	local hrp = gracz.Character and gracz.Character:FindFirstChild("HumanoidRootPart")
+	local poz: Vector3? = if hrp and hrp:IsA("BasePart") then hrp.Position else nil
+	local tutaj = poz ~= nil and L.wProstokacie(poz.X, poz.Z, D.wejscie)
+	ustawBrame(teraz, teraz and tutaj)
+	if teraz and tutaj then
 		-- JEDEN baner po wygranej ze Strażnikiem (17.11.2026; wcześniej dwa: „STRAŻNIK GAJU POKONANY!” z KlientPotworow
 		-- i zaraz potem „BRAMA DO BAGNA OTWARTA!” stąd): podpis banera klienta potworów podmieniamy lokalnym atrybutem
 		-- kontenera, a on go zużywa (i ustawia BanerStraznikaZPodpisem). Własny baner tylko wtedy, gdy nikt podpisu nie

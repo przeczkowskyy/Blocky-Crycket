@@ -22,6 +22,30 @@ Kot.W_PIESCI = CFrame.new(0, -0.05, 0) * CFrame.Angles(-math.pi / 2, 0, 0)
 Kot.PASEK = 0.09 -- wysokość jednego pasa (ułamek ekranu) — ta sama co w scence jajka (JajkoKoroweClient)
 
 ------------------------------------------------------------------ tryb kinowy: czarne pasy
+-- na czas scenek kinowych bez podpowiedzi E i bez sterowania dotykiem (przegląd 30.11.2026: E przy bramie przenosiło
+-- gracza do Lasu w środku scenki króla, a drążek na telefonie ruszał postać); licznik, bo scenki bywają zagnieżdżone
+-- (król → brama), a stan sprzed pierwszej wraca dopiero po ostatniej
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local GuiService = game:GetService("GuiService")
+local otwarteKina = 0
+local przedKinem: { podpowiedzi: boolean, dotyk: boolean }? = nil
+local function zablokuj()
+	otwarteKina += 1
+	if otwarteKina == 1 then
+		przedKinem = { podpowiedzi = ProximityPromptService.Enabled, dotyk = GuiService.TouchControlsEnabled }
+		ProximityPromptService.Enabled = false
+		GuiService.TouchControlsEnabled = false
+	end
+end
+local function zwolnij()
+	otwarteKina = math.max(0, otwarteKina - 1)
+	if otwarteKina == 0 and przedKinem then
+		ProximityPromptService.Enabled = przedKinem.podpowiedzi
+		GuiService.TouchControlsEnabled = przedKinem.dotyk
+		przedKinem = nil
+	end
+end
+
 function Kot.kino()
 	local pg = gracz and gracz:FindFirstChildOfClass("PlayerGui")
 	if not pg then
@@ -52,10 +76,22 @@ function Kot.kino()
 			{ Size = UDim2.fromScale(1, Kot.PASEK) }):Play()
 	end
 	gui.Parent = pg
-	return { gui = gui, pasy = pasy }
+	local k = { gui = gui, pasy = pasy, aktywne = true }
+	zablokuj()
+	gui.Destroying:Connect(function() -- zapas: pasy usunięte bez kinoKoniec (nowa scenka, błąd)
+		if k.aktywne then
+			k.aktywne = false
+			zwolnij()
+		end
+	end)
+	return k
 end
 
 function Kot.kinoKoniec(k)
+	if k and k.aktywne then
+		k.aktywne = false
+		zwolnij()
+	end
 	if not (k and k.gui and k.gui.Parent) then
 		return
 	end

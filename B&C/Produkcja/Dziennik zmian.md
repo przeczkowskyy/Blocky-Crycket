@@ -6,6 +6,56 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-30 · Claude Code u Karola (przegląd całej gry: błędy, UI, logika i ocena)
+- **Źródło:** Karol 30.11: „Mamy dużo tokenów. Odpalam ci Fabla z celu przeglądu całej gry, przerobieniu bugów i niedociągnięć UI i logiki. Możesz się popisać tutaj. Oceń obiektywnie gre”.
+- **Jak:** granie w Play od wyboru klasy do pierwszej wygranej i awansu, cztery przeglądy kodu (serwer i zapis, UI, walka, świat), testy offline wszystkich pakietów, próby w Studio. Pełna lista, podział na właścicieli i ocena: [[Przegląd gry 2026-11-30 — błędy, poprawki i ocena]].
+- **Naprawione (pliki Karola i `src` bez właściciela Pawła):**
+  - **questy:** stan w profilu (pakiet „questy”; wcześniej osiągnięcia dało się odebrać drugi raz po ponownym wejściu), „Win fights” liczy same wygrane z sygnału `WynikWalki` krain (wcześniej też przegrane, a wygraną z awansem dwa razy), odbiór czeka na wczytanie profilu, nagroda nowym poleceniem stanu gracza „nagroda” (bez premii peta i Kowala);
+  - **awans:** jeden baner LEVEL UP po angielsku zamiast dwóch (jeden był po polsku), komunikaty kary, punktów i Strażnika po angielsku;
+  - **stan gracza:** trening nie przekracza limitu statystyki, błąd zapisu ustawia `StanGraczaZapisBlad`, dane pakietów do 600 znaków;
+  - **walka w krainach:** odmowa, gdy stan gracza nie jest gotowy albo nie ma bohatera (wcześniej walka bez nagrody);
+  - **bramy i scenki:** baner bramy i rzut klucza tylko przy bramie, podpowiedzi E i przyciski dotykowe wyłączone na czas scenki;
+  - **Teleport i cutscenka biomu:** nie w trakcie treningu AFK i scenki (wcześniej postać zostawała przyklejona w krainie);
+  - **pety:** limit zapytań „czekaj”;
+  - **telefon:** większe podpowiedzi E, okno wskazówek dopasowane do małego ekranu;
+  - **drobne:** kolory treningu, zabawki odrzucają pozycje spoza mapy, katalog dźwięków, testy.
+- **Błąd we własnej poprawce, złapany przed wypchnięciem:** questy mogły wczytać profil, zanim stan gracza go wczytał (kolejność PlayerAdded), a potem nadpisać zapisane questy pustymi. W Studio tego nie widać, bo próba ma wyłączony zapis. Questy czekają teraz na `StanGraczaWczytany == true`, zapisują co sekundę (w pamięci profilu) i nie zapisują przy wyjściu, żeby nie zakładać pustego profilu.
+- **Sprawdzone:**
+  - testy offline zmienionych pakietów przechodzą;
+  - Play: wygrana daje „Win fights 1/5” i zapis questów w profilu, jeden baner awansu, Teleport odmawia w trakcie treningu;
+  - próby: Teleport 6/6, punkty krain 8/8, król i bramy krain 12/12. W próbie punktów krain dodane oznaczenie cutscenek jako obejrzanych, bo scenka pierwszego wejścia kotwiczy postać.
+  - zapis profilu (`swiat/stan_gracza/testy/proba_zapisu.py`): wszystkie punkty OK;
+  - próba stanu gracza: S05, S09, S10 i S11 miały stare oczekiwania — polski baner „POZIOM”, blokadę po walce (nie ma jej od D-107), walkę „auto” bez łupu przy braku bohatera (teraz odmowa) i polski panel; test poprawiony (`swiat/stan_gracza/testy/proba_play.py`);
+  - próba pasa lasu: P11 i P12 padają, bo test nie podnosi klucza od Strażnika (brama z kluczem od 29.11) i teleportuje gracza do Kamienia Powrotu w środku scenki klucza (od 30.11 podpowiedzi E są w scence wyłączone); P16 to błędy tekstur podglądu `KotyZestawyPodglad` (pytanie 138). Test do poprawy — zadanie w [[Zadania]].
+- **Studio:** wszystko wgrane i zapisane bez publikacji (wersja miejsca 718); ostatnia próba Play po poprawce questów: „Win fights 1/5”, stan questów w profilu po ok. 1 s.
+- **Ocena agenta: 14/30** wg [[Karta oceny pomysłu]] („popraw pomysł”). Najsłabsze:
+  - gra z innymi — 0;
+  - pierwsze 10 sekund — 1;
+  - „jedno zdanie” — 1;
+  - w grze nie ma żadnego zakupu za Robuxy.
+- **Plików Pawła nie zmieniałem**, jego punkty są w notatce przeglądu i w [[Zadania]] (SHOP, statystyki ekwipunku, ekran wczytywania, panel animacji, rozmiary UI na telefonie).
+- **Sejf:**
+  - nowa notatka przeglądu;
+  - dopisek pod pytaniem 12 (pierwszy zakup za Robuxy);
+  - pytanie 138 (kontenery podglądów w `Workspace`);
+  - dwa zadania w [[Zadania]] (punkty Pawła, zapis profilu przed premierą), wpis w Zrobionych.
+- **Pliki:**
+  - `src/server/Questy.server.luau`;
+  - `src/client/{AwansClient,OknoQuestowClient,PodpowiedziEClient}.client.luau`;
+  - `swiat/stan_gracza/{dane.py,README.md,zrodla/*,testy/test_stanu.py}`;
+  - `swiat/las_potwory/{zrodla/SerwerPotworow.server.luau,testy/test_styku.py}`;
+  - `swiat/las_pas_gra/{zrodla/KlientPasa.client.luau,testy/test_pasa.py}`;
+  - `swiat/bramy_krain/zrodla/KlientBramKrain.client.luau`;
+  - `swiat/brama_klodka/zrodla/{KotScenki,ScenkaBramy}.luau`;
+  - `swiat/teleport_chmury/{zrodla/*,testy/proba_punktow.py}`;
+  - `swiat/cutscenka_biomu/*`;
+  - `swiat/pety_proba/zrodla/SerwerPetow.server.luau`;
+  - `swiat/wskazowki_gry/*`;
+  - `swiat/trening_proba/*`;
+  - `swiat/zabawki/zrodla/*`;
+  - `swiat/dzwiek_gra/*`;
+  - `swiat/przejscie_gry/test_symulacji.py`.
+
 ## 2026-11-30 · Claude Code u Karola (/promot z Telegrama — uwaga Pawła: kowal v2, ikony komponentów, zakładka przeciwników)
 - **Źródło:** Paweł na Telegramie 30.11 (komenda /promot uruchomiona u Karola): dograć rzeczy z sesji; kowal — komponenty z potworów zamiast Shardów Ewolucji i pasek doświadczenia przedmiotu (100% = ulepszenie); ikony dropów w Higgsfield; zakładka przeciwników w Indexie według stref; lista niedogranych rzeczy pod grywalność.
 - **Przebieg bez zgód** (jak 30.11 rano): skrypty, Studio, Higgsfield i dane panelu odrzucane automatycznie — zmieniony tylko sejf, nic nie wdrożono. Wdrożenia zapowiedziane na przebieg z czatu Karola.

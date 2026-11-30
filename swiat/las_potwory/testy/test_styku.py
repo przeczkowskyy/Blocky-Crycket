@@ -134,7 +134,10 @@ class TestAtrybutow(unittest.TestCase):
         self.assertIn("Skora", szablon)
 
     def test_serwer_czyta_swoje_i_testowe(self):
-        dozwolone = napisy(SERWER, "SetAttribute") | set(zbuduj.ATRYBUTY_TESTOWE) | {"Wygenerowane"}
+        # 30.11.2026: gotowość serwera stanu gracza (ustawia ją swiat/stan_gracza, SerwerStanu) — bez niej nie wołamy Bohatera
+        stan = czytaj(REPO, "swiat", "stan_gracza", "zrodla", "SerwerStanu.server.luau")
+        self.assertIn('kontener:SetAttribute("SerwerStanuGotowy", true)', stan)
+        dozwolone = napisy(SERWER, "SetAttribute") | set(zbuduj.ATRYBUTY_TESTOWE) | {"Wygenerowane", "SerwerStanuGotowy"}
         self.assertEqual(sorted(napisy(SERWER, "GetAttribute") - dozwolone), [])
 
     def test_kolejnosc_gotowosci(self):

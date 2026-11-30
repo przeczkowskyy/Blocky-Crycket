@@ -227,6 +227,10 @@ def podstawa():
         "publikacja": {"zapas_s": 6, "min_s": 1.5, "odstep_pokaz_s": 0.5},
         # kontenery z kodem potworów, których łup przyjmujemy (każdy nowy biom: dopisać jego kontener; 17.11.2026 Bagno)
         "zrodla": list(PAKIETY_BIOMOW),
+        # nagrody spoza walki (30.11.2026, przegląd gry): questy i plansza Mistrza Gier płaciły haczykiem testowym
+        # „przyznaj”, który udaje wygraną walkę (premia peta i Kowala, licznik walk, koniec szczęścia początkującego);
+        # SterowanieSerwera("nagroda", gracz, lup, zrodlo) dopisuje Rybki, Gemy i XP bez tego — tylko z tych źródeł
+        "nagrody": {"zrodla": ["Questy", "MistrzGier"]},
         # wydawanie Złota (Sygnaly/WydajZloto i Sygnaly/Pety "kup", 17.11.2026): kto może wydawać (nazwy kontenerów
         # pakietów) i największa jedna kwota; licznik wydatków na cel (np. kupione jajka) jest w profilu
         "wydatki": {"zrodla": list(PAKIETY_WYDATKOW), "kwota_maks": 1000000},
@@ -243,10 +247,10 @@ def podstawa():
         # `zrodla` (las-pas, stary las, Bagno — nie tablica próby, nie tryb testowy TestBohater, który łupu nie wysyła);
         # atrybut kontenera StanGracza `atrybut_wylacznika` = false wyłącza karę w czasie gry (próby, testy)
         "kara": {"procent": KARA_PROCENT, "limit_lupu": limit_lupu_zwyklego(), "zrodla": list(PAKIETY_BIOMOW),
-                 "atrybut_wylacznika": "KaraPrzegranej", "komunikat": "Przegrana: −%s, +%d doświadczenia",
-                 "komunikat_bez_zlota": "Przegrana: +%d doświadczenia", "czas_s": 3.5,
-                 # waluta to Rybki (atrybut Gold, D-146): odmiana przy liczbie — 1 Rybka, 2–4 / 22–24… Rybki, reszta Rybek
-                 "formy_rybki": ["Rybka", "Rybki", "Rybek"]},
+                 "atrybut_wylacznika": "KaraPrzegranej", "komunikat": "Defeat: −%s, +%d XP",
+                 "komunikat_bez_zlota": "Defeat: +%d XP", "czas_s": 3.5,
+                 # waluta to Rybki (atrybut Gold, D-146); gra jest po angielsku (przegląd 30.11.2026): „1 fish”, „5 fish”
+                 "formy_rybki": ["fish", "fish", "fish"]},
         # modyfikatory bohatera (18.11.2026, Sygnaly/Modyfikatory — pety D-101, Kowal D-102): granice jednego wpisu
         # źródła i złożenia; pasywki = nazwy z silnika z ich modyfikatorami (pole premie opisu postaci)
         "modyfikatory": {"zrodel_maks": 16, "statystyka_maks": 1000, "procent_maks": 1, "procent_suma_maks": 3,
@@ -258,18 +262,18 @@ def podstawa():
         "zaklecia_silnika": zaklecia_silnika(),
         "granice_modyfikatorow": granice_modyfikatorow(),
         # dane pakietów w profilu (Sygnaly/DanePakietu): tylko wartości dające się zapisać, z limitem rozmiaru
-        "pakiety": {"wartosci_maks": 2000, "glebokosc_maks": 8, "napis_maks": 200, "pakietow_maks": 32},
+        "pakiety": {"wartosci_maks": 2000, "glebokosc_maks": 8, "napis_maks": 600, "pakietow_maks": 32},  # 30.11: strój Zwiadowcy (8 id) miał już 200 B
         # punkty statystyk (18.11.2026, realizacja propozycji D-097 — czeka na zatwierdzenie): za poziom 5 do rozdania
         # przez gracza + 5 rozdawanych samo rozkładem klasy (suma jak dziś: pula.na_poziom = 10); „+” w oknie ekwipunku
         # (StatPoints Pawła — pliki nietknięte) zdejmuje punkt z puli, bez punktu zmiana jest cofana z komunikatem.
         # Atrybut kontenera `atrybut_wylacznika` = false: jak przed D-097 (10 samo, darmowy „+”).
         "punkty": {"na_poziom": PUNKTY_DO_ROZDANIA, "auto_na_poziom": PUNKTY_SAMO_NA_POZIOM,
                    "atrybut": "PunktyDoRozdania", "atrybut_wylacznika": "PunktyStatystyk",
-                   "komunikat_brak": "Brak punktów — zdobądź poziom", "licznik": "Punkty do rozdania: %d"},
+                   "komunikat_brak": "No points left — level up to get more", "licznik": "Points to spend: %d"},
         "poczatek": {"procent": SZCZESCIE_POCZATKUJACEGO, "zrodlo": "szczescie_poczatkujacego",
                      "atrybut_wylacznika": "SzczesciePoczatkujacego"},
         "gemy": {"za_poziom": GEMY_ZA_POZIOM, "za_straznika": GEMY_ZA_STRAZNIKA, "prefiks_straznika": PREFIKS_STRAZNIKA,
-                 "komunikat_straznika": "+%d Gemów za pierwsze pokonanie strażnika!"},
+                 "komunikat_straznika": "+%d Gems for beating the Guardian for the first time!"},
         # zapis postępu między sesjami (18.11.2026; włączony 19.11.2026, D-110 — ZAPIS_WLACZONY; atrybut kontenera
         # `atrybut` = false wyłącza): DataStore z blokadą sesji (zapisywana w rekordzie), UpdateAsync z ponawianiem; README.
         # `proba` (19.11.2026): znacznik próby gry w Play — atrybut kontenera `atrybut_do` = os.time(), do którego trwa
@@ -295,9 +299,9 @@ def podstawa():
         # prefiks_wytrenowanych .. atrybut statystyki (np. WytrenowaneStrength) — czyta je limit treningu AFK
         "trening": {"kontener": "TreningProba", "sygnal": "PrzyrostStatystyki", "prefiks_wytrenowanych": "Wytrenowane"},
         "hud": {"gui": "HUD", "czekaj_s": 60},
-        "baner": {"gui": "StanGraczaBaner", "tekst": "POZIOM %d", "podpis": "AWANS!", "podpis_wiele": "AWANS x%d!",
+        "baner": {"gui": "StanGraczaBaner", "tekst": "LEVEL %d", "podpis": "LEVEL UP!", "podpis_wiele": "LEVEL UP x%d!",
                   "czas_s": 2.6, "opoznienie_po_hud_s": 0.5, "wysokosc": 0.24, "szer_px": 460, "wys_px": 130,
-                  "kolor_tekstu": "FFD23F", "kolor_obrysu": "17121F", "kolor_podpisu": "FFFFFF", "kolejnosc": 30},
+                  "kolor_tekstu": "FFD23F", "kolor_obrysu": "17121F", "kolor_podpisu": "FFFFFF", "kolejnosc": 30, "ustap_gui": "Awans"},
         "dzwiek": {"kontener": "DzwiekGra", "modul": "KatalogDzwiekow", "zdarzenie": "awans",
                    "wbudowany": "rbxasset://sounds/volume_slider.ogg", "nuty": [1, 1.26, 1.5, 2], "odstep_s": 0.11,
                    "glosnosc": 0.5},

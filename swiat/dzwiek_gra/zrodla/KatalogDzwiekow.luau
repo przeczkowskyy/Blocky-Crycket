@@ -16,7 +16,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "51095923bf43",
+	skrot = "4d6cb38f77cc",
 	arkusz = {
 		id = 93573204965127,
 		plik = "sfx_arkusz_a.ogg",
@@ -386,7 +386,7 @@ return {
 				},
 				kontener = "MiasteczkoBazar",
 				prostokaty = {
-					{ 882.0, 1066.0, -790.0, -610.0 },
+					{ 882.0, 1066.0, -810.0, -590.0 },
 				},
 			},
 			las = {

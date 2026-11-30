@@ -64,6 +64,8 @@
 		                            gatunek, poziom }) → { ok = true } | { ok = false, powod }
 		SterowanieSerwera:Invoke("stan", gracz?) | ("zgodnosc") | ("publikuj", gracz?) | ("bohater", gracz?)
 		                  | ("przyznaj", gracz, lup) — testy (przyznaj pokazuje łup od razu)
+		                  | ("nagroda", gracz, lup, zrodlo) — nagroda spoza walki (zrodlo z D.nagrody.zrodla, np. „Questy”):
+		                    bez premii peta i Kowala i bez liczników walk (30.11.2026)
 		WydajZloto:Invoke(gracz, { ile, zrodlo = nazwa kontenera, cel }) → { ok = true, zloto, ile, licznik }
 		                  | { ok = false, powod ("za_malo" z brakuje, zloto, ile | "zla_kwota" | "zle_zrodlo" | …) }
 		Pety:Invoke("kup", gracz, { ile, zrodlo, cel, pet, premia = { zloto, doswiadczenie } }) → jak WydajZloto
@@ -113,6 +115,10 @@ end
 local ZRODLA_KARY = {}
 for _, z in D.kara.zrodla do
 	ZRODLA_KARY[z] = true
+end
+local ZRODLA_NAGROD = {}
+for _, z in (D.nagrody and D.nagrody.zrodla or {}) do
+	ZRODLA_NAGROD[z] = true
 end
 
 local function teraz(): number
@@ -674,7 +680,10 @@ local function przyjmijLup(gracz: any, info: any)
 	if gracz:GetAttribute("StanGraczaWczytany") == false then
 		return odmowaLupu("wczytywanie") -- zapis postępu: profil jeszcze się wczytuje (walka bez łupu)
 	end
-	if type(info) ~= "table" or type(info.zrodlo) ~= "string" or not ZRODLA[info.zrodlo] then
+	-- „nagroda” = quest albo plansza (bez premii z modyfikatorów, bez licznika walk, bez Gemów strażnika i kary)
+	local nagroda = type(info) == "table" and info.wynik == "nagroda"
+	if type(info) ~= "table" or type(info.zrodlo) ~= "string"
+		or not (if nagroda then ZRODLA_NAGROD[info.zrodlo] else ZRODLA[info.zrodlo]) then
 		return odmowaLupu("zle_zrodlo")
 	end
 	local lup, powod = L.czystyLup(D, info.lup)
@@ -701,8 +710,9 @@ local function przyjmijLup(gracz: any, info: any)
 		dolicz("LicznikGemowStraznika")
 	end
 	local zl = zlozenie(gracz)
-	local dodatek = L.premiaLupu(D, lup, zl.lup)
-	local dodatekPeta = L.premiaLupu(D, lup, lupPetow(gracz))
+	local bezPremii = { zloto = 0, doswiadczenie = 0 }
+	local dodatek = if nagroda then bezPremii else L.premiaLupu(D, lup, zl.lup)
+	local dodatekPeta = if nagroda then bezPremii else L.premiaLupu(D, lup, lupPetow(gracz))
 	lup.zloto += dodatek.zloto
 	lup.doswiadczenie += dodatek.doswiadczenie
 	local t = teraz()
@@ -720,7 +730,7 @@ local function przyjmijLup(gracz: any, info: any)
 		kara = kara, gemyStraznika = if gemyStraznika > 0 then gemyStraznika else nil })
 	if info.wynik == "wygrana" then
 		p.walki.wygrane += 1
-	else
+	elseif not nagroda then
 		p.walki.przegrane += 1
 	end
 	dolicz("LicznikLupow")
@@ -1071,7 +1081,9 @@ local function przyrostTreningu(gracz: any, info: any)
 	end
 	local s, n = w[1], w[2]
 	local p = profil(gracz)
-	p.wytrenowane[s] += n
+	-- granica jak w kontroli zapisu (D.limity.statystyka_maks): powyżej niej cały zapis profilu byłby odrzucany
+	-- (zle_wytrenowane) i gracz traciłby postęp całej sesji (przegląd 30.11.2026)
+	p.wytrenowane[s] = math.min(p.wytrenowane[s] + n, D.limity.statystyka_maks)
 	gracz:SetAttribute(D.trening.prefiks_wytrenowanych .. D.atrybuty_statystyk[s], p.wytrenowane[s])
 	local nazwa = D.atrybuty_statystyk[s]
 	local obecna = L.statystykaZ(D, gracz:GetAttribute(nazwa))
@@ -1254,6 +1266,11 @@ local function wykonajZapis(gracz: Player, z, dane, zwolnij: boolean, potem)
 				if gracz.Parent then
 					gracz:SetAttribute("StanGraczaZapis", z.stan)
 				end
+			elseif gracz.Parent then
+				-- np. pole profilu poza granicą: zapis odrzucony — widać to w atrybucie (przegląd 30.11.2026), stan zostaje
+				-- „aktywny”, więc następny zapis po poprawce przejdzie
+				warn(P .. "zapis profilu odrzucony: " .. tostring(powod))
+				gracz:SetAttribute("StanGraczaZapisBlad", tostring(powod))
 			end
 		end
 		if potem then
@@ -1443,7 +1460,7 @@ local function kopia(t: any): any
 	return w
 end
 
-sterowanie.OnInvoke = function(polecenie: string, a: any, b: any)
+sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 	if polecenie == "zgodnosc" then
 		return zgodnosc()
 	end
@@ -1474,6 +1491,13 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any)
 		return publikuj(g, true, 0)
 	elseif polecenie == "bohater" then
 		return bohater(g)
+	elseif polecenie == "nagroda" then
+		-- nagroda z questu / planszy: Rybki, Gemy i XP bez premii i bez liczenia walki (c = źródło z D.nagrody.zrodla)
+		local w = przyjmijLup(g, { lup = b, wynik = "nagroda", czas = 0, zrodlo = c })
+		if w.ok then
+			publikuj(g, true, 0)
+		end
+		return w
 	elseif polecenie == "przyznaj" then
 		local w = przyjmijLup(g, { lup = b, wynik = "wygrana", czas = 0, zrodlo = D.zrodla[1] })
 		if w.ok then

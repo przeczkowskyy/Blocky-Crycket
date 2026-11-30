@@ -66,6 +66,7 @@ return {
 	},
 	publikacja = { zapas_s = 6, min_s = 1.5, odstep_pokaz_s = 0.5 },
 	zrodla = { "LasPotwory", "LasPasGra", "BagnoPasGra", "DzunglaPasGra" },
+	nagrody = { zrodla = { "Questy", "MistrzGier" } },
 	wydatki = { zrodla = { "PetyProba", "KowalProba", "TreningAFK" }, kwota_maks = 1000000 },
 	przychody = { zrodla = { "PetyProba" }, kwota_maks = 100000 },
 	pety = {
@@ -80,10 +81,10 @@ return {
 		limit_lupu = { baza = 22, na_poziom = 9 },
 		zrodla = { "LasPotwory", "LasPasGra", "BagnoPasGra", "DzunglaPasGra" },
 		atrybut_wylacznika = "KaraPrzegranej",
-		komunikat = "Przegrana: −%s, +%d doświadczenia",
-		komunikat_bez_zlota = "Przegrana: +%d doświadczenia",
+		komunikat = "Defeat: −%s, +%d XP",
+		komunikat_bez_zlota = "Defeat: +%d XP",
 		czas_s = 3.5,
-		formy_rybki = { "Rybka", "Rybki", "Rybek" },
+		formy_rybki = { "fish", "fish", "fish" },
 	},
 	modyfikatory = {
 		zrodel_maks = 16,
@@ -148,21 +149,21 @@ return {
 		sila_trucizny = { -0.5, 3 },
 		trwanie_podpalenia = { 0, 10 },
 	},
-	pakiety = { wartosci_maks = 2000, glebokosc_maks = 8, napis_maks = 200, pakietow_maks = 32 },
+	pakiety = { wartosci_maks = 2000, glebokosc_maks = 8, napis_maks = 600, pakietow_maks = 32 },
 	punkty = {
 		na_poziom = 0,
 		auto_na_poziom = 10,
 		atrybut = "PunktyDoRozdania",
 		atrybut_wylacznika = "PunktyStatystyk",
-		komunikat_brak = "Brak punktów — zdobądź poziom",
-		licznik = "Punkty do rozdania: %d",
+		komunikat_brak = "No points left — level up to get more",
+		licznik = "Points to spend: %d",
 	},
 	poczatek = { procent = 1.75, zrodlo = "szczescie_poczatkujacego", atrybut_wylacznika = "SzczesciePoczatkujacego" },
 	gemy = {
 		za_poziom = 10,
 		za_straznika = 100,
 		prefiks_straznika = "straznik_",
-		komunikat_straznika = "+%d Gemów za pierwsze pokonanie strażnika!",
+		komunikat_straznika = "+%d Gems for beating the Guardian for the first time!",
 	},
 	zapis = {
 		wlaczony = true,
@@ -217,9 +218,9 @@ return {
 	hud = { gui = "HUD", czekaj_s = 60 },
 	baner = {
 		gui = "StanGraczaBaner",
-		tekst = "POZIOM %d",
-		podpis = "AWANS!",
-		podpis_wiele = "AWANS x%d!",
+		tekst = "LEVEL %d",
+		podpis = "LEVEL UP!",
+		podpis_wiele = "LEVEL UP x%d!",
 		czas_s = 2.6,
 		opoznienie_po_hud_s = 0.5,
 		wysokosc = 0.24,
@@ -229,6 +230,7 @@ return {
 		kolor_obrysu = "17121F",
 		kolor_podpisu = "FFFFFF",
 		kolejnosc = 30,
+		ustap_gui = "Awans",
 	},
 	dzwiek = {
 		kontener = "DzwiekGra",
@@ -1451,8 +1453,10 @@ return {
 				v = {
 					x = "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
 				},
-				wynik = false,
-				powod = "za_dlugi_napis",
+				wynik = {
+					x = "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+				},
+				powod = "ok",
 			},
 			{
 				v = { a = { b = { c = { d = { e = { f = { g = { h = 1 } } } } } } } },
@@ -2533,5 +2537,5 @@ return {
 			{ znana = 9999, nowa = 10000, pula = 5, wynik = { 9999, 5, "ok" } },
 		},
 	},
-	skrot = "0995bbf99bbc",
+	skrot = "fdd1b7a42051",
 }

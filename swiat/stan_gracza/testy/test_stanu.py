@@ -401,7 +401,8 @@ class TestLuau(unittest.TestCase):
             self.assertEqual((norm(wl[0]) if wl[0] is not None else None, wl[1]),
                              (norm(w) if w is not None else None, powod), str(v)[:60])
         self.assertEqual(LS.czyste_dane_pakietu(D, list(range(2001)))[1], "za_duzo")
-        self.assertEqual(LS.czyste_dane_pakietu(D, {"x": "ż" * 101})[1], "za_dlugi_napis", "limit w bajtach (jak # w Luau)")
+        n = D["pakiety"]["napis_maks"] // 2 + 1  # „ż” = 2 bajty: o bajt ponad limit (30.11.2026: 600 B)
+        self.assertEqual(LS.czyste_dane_pakietu(D, {"x": "ż" * n})[1], "za_dlugi_napis", "limit w bajtach (jak # w Luau)")
 
     def test_4g_kara_przegranej_jak_lustro(self):
         # propozycja D-098: Luau = lustro na losowych danych; nigdy ujemna, nigdy więcej niż Złoto, procent i limit
@@ -488,7 +489,8 @@ class TestStyku(unittest.TestCase):
         i_zajety, i_lup = cialo.find("p.zajety = {"), cialo.find("nagrodaZaWalke(gracz, p, walka)")
         self.assertTrue(0 < i_zajety < i_lup, "łup dopiero po przyjęciu walki")
         self.assertIn("if zeStanu then\n\t\tnagrodaZaWalke(gracz, p, walka)", cialo)
-        pomocnicze = kod.split("local function sygnalStanu", 1)[1].split("zdalna.OnServerInvoke", 1)[0]
+        # 30.11.2026: warunek trybu testowego i kontenera stanu przeniesiony do stanJest() (wołanej przez sygnalStanu)
+        pomocnicze = kod.split("local function stanJest", 1)[1].split("zdalna.OnServerInvoke", 1)[0]
         for k in ("Stale.ATRYBUT_TESTU_BOHATERA) == true", "Stale.KONTENER_STANU", '"Wygenerowane"', "pcall(",
                   "Stale.SYGNAL_BOHATERA", "Stale.SYGNAL_LUPU", "zrodlo = kontener.Name", "lup = walka.lup",
                   "czas = walka.czas", "wynik = walka.wynik"):
@@ -564,9 +566,9 @@ class TestStyku(unittest.TestCase):
         self.assertTrue({"LasPotwory", "LasPasGra", "BagnoPasGra"} <= set(D["kara"]["zrodla"]))
         self.assertTrue(set(D["kara"]["zrodla"]) <= set(D["zrodla"]))
         self.assertNotIn("TestWalki2", D["zrodla"])
-        cialo = SERWER_LASU[SERWER_LASU.index("local function sygnalStanu"):SERWER_LASU.index("local function bohaterZeStanu")]
+        cialo = SERWER_LASU[SERWER_LASU.index("local function stanJest"):SERWER_LASU.index("local function bohaterZeStanu")]
         self.assertIn("if kontener:GetAttribute(Stale.ATRYBUT_TESTU_BOHATERA) == true then", cialo)
-        self.assertIn("return nil", cialo)
+        self.assertIn("if not stanJest() then\n\t\treturn nil", cialo)
         nagroda = SERWER_LASU[SERWER_LASU.index("local function nagrodaZaWalke"):]
         self.assertIn("sygnalStanu(Stale.SYGNAL_LUPU)", nagroda[:200])
         self.assertIn("wynik = walka.wynik", nagroda[:600])
@@ -1038,6 +1040,23 @@ class TestSerweraOffline(unittest.TestCase):
     def mody(self, polecenie, zrodlo=None, mod=None):
         return self.wywolaj("Modyfikatory", polecenie, self.g.t, zrodlo, mod)
 
+    def test_8j4_nagroda_questu_bez_premii_i_walki(self):
+        """30.11.2026 (przegląd gry): SterowanieSerwera("nagroda", gracz, lup, zrodlo) — quest albo plansza: Rybki, Gemy i
+        XP bez premii z modyfikatorów i bez licznika walk (dawne „przyznaj” udawało wygraną walkę); obce źródło — odmowa."""
+        self.uruchom()
+        self.g.ustaw("Gold", 50)
+        self.assertEqual(self.wywolaj("Modyfikatory", "ustaw", self.g.t, "pety", {"lup": {"zloto": 0.5}})["ok"], True)
+        lup = {"zloto": 200, "gemy": 3, "doswiadczenie": 0, "tokeny_krainy": 0, "kraina": ""}
+        w = self.wywolaj("SterowanieSerwera", "nagroda", self.g.t, lup, "Questy")
+        self.assertTrue(w["ok"], w)
+        self.assertEqual(self.atr("Gold"), 250, "bez premii +50% (to nie łup z walki)")
+        st = self.wywolaj("SterowanieSerwera", "stan", self.g.t)
+        self.assertEqual((st["walki"]["wygrane"], st["walki"]["przegrane"]), (0, 0), "nagroda to nie walka")
+        self.assertEqual(self.wywolaj("SterowanieSerwera", "nagroda", self.g.t, lup, "LasPasGra")["powod"], "zle_zrodlo")
+        self.assertEqual(self.wywolaj("SterowanieSerwera", "nagroda", self.g.t, lup, None)["powod"], "zle_zrodlo")
+        self.assertEqual(self.atr("Gold"), 250)
+        self.assertEqual(self.ostrzezenia(), [])
+
     def test_8j2_przychod_zagrody(self):
         """25.11.2026: Pety("przychod") — Rybki (atrybut Gold) spoza walki od zarejestrowanego źródła (zagroda petów):
         dopisane od razu, do profilu, bez premii z modyfikatorów, bez licznika walk; złe dane = odmowa bez zmian."""
@@ -1184,7 +1203,8 @@ class TestSerweraOffline(unittest.TestCase):
         stan = self.wywolaj("SterowanieSerwera", "stan", self.g.t)
         self.assertEqual((stan["wersja"], stan["pakiety"]["kowal"]), (D["wersja_profilu"], dane))
         self.assertEqual(D["wersja_profilu"], 4)
-        for zla, powod in (({"x": "y" * 201}, "za_dlugi_napis"), ("napis", "zly_typ"), (list(range(2001)), "za_duzo")):
+        for zla, powod in (({"x": "y" * (D["pakiety"]["napis_maks"] + 1)}, "za_dlugi_napis"), ("napis", "zly_typ"),
+                           (list(range(2001)), "za_duzo")):
             self.assertEqual(self.pakiet("zapisz", tabela=zla), {"ok": False, "powod": powod})
         self.assertEqual(self.pakiet("czytaj"), dane, "zły zapis niczego nie zmienia")
         self.assertEqual(self.pakiet("zapisz", pakiet="zly pakiet", tabela={}), {"ok": False, "powod": "zly_pakiet"})
@@ -1426,17 +1446,16 @@ class TestKlientaOffline(unittest.TestCase):
         self.wlacz_hud(True)
         self.sw.krok(D["baner"]["opoznienie_po_hud_s"] + 0.1)
         self.assertEqual(len(self.komunikaty()), 1)
-        tekst = "Przegrana: −12 Rybek, +7 doświadczenia"
+        tekst = "Defeat: −12 fish, +7 XP"  # gra po angielsku (przegląd 30.11.2026)
         self.assertIn("  %s  " % tekst, self.napisy())
         self.do_klienta.odpal("przegrana", 0.0, 3.0)
         self.assertIn("  %s  " % (D["kara"]["komunikat_bez_zlota"] % 3), self.napisy())
         self.assertEqual(len(self.komunikaty()), 2)
         # waluta to Rybki (D-146): odmiana przy liczbie w napisie klienta (0 = napis bez Rybek, wyżej)
-        formy = {1: "Rybka", 2: "Rybki", 4: "Rybki", 5: "Rybek", 11: "Rybek", 12: "Rybek", 14: "Rybek", 21: "Rybek",
-                 22: "Rybki", 25: "Rybek", 100: "Rybek", 101: "Rybek", 102: "Rybki", 112: "Rybek"}
+        formy = {n: "fish" for n in (1, 2, 4, 5, 11, 12, 14, 21, 22, 25, 100, 101, 102, 112)}
         for n, slowo in formy.items():
             self.do_klienta.odpal("przegrana", float(n), 7.0)
-            self.assertIn("  Przegrana: −%d %s, +7 doświadczenia  " % (n, slowo), self.napisy(), n)
+            self.assertIn("  Defeat: −%d %s, +7 XP  " % (n, slowo), self.napisy(), n)
             self.assertEqual(LS.ile_rybek(D, n), "%d %s" % (n, slowo), "lustro w Pythonie (próba w Play)")
         self.assertEqual(len(self.komunikaty()), 2 + len(formy))
         self.assertFalse([t for t in self.napisy() if "Złot" in t], "waluta to Rybki, nie Złoto")
@@ -1450,7 +1469,7 @@ class TestKlientaOffline(unittest.TestCase):
                          "bez punktów — bez licznika")
         ustaw = self.gr.ustaw
         ustaw(D["punkty"]["atrybut"], 5.0)
-        napisy = [o for o in self.nowe if o.klasa == "TextLabel" and "Punkty do rozdania" in str(o.t.get("Text"))]
+        napisy = [o for o in self.nowe if o.klasa == "TextLabel" and "Points to spend" in str(o.t.get("Text"))]
         self.assertEqual(len(napisy), 1)
         self.assertEqual(napisy[0].t.get("Text"), "  %s  " % (D["punkty"]["licznik"] % 5))
         self.assertTrue(napisy[0].t.get("Visible"))

@@ -1,7 +1,7 @@
 --[[
 	DaneTreningu — WYGENEROWANE przez swiat/trening_proba/dane.py z ustawienia.json (oraz punktu
 	trenera ze swiat/miasteczko_bazar/znaczniki.json). Nie edytuj ręcznie: zmień ustawienia i uruchom dane.py.
-	Skrót danych: 85be0a98d6cd
+	Skrót danych: 7f7bc17afcb0
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -445,12 +445,12 @@ return {
 				bialy = "FFFFFF",
 				krem = "FFF3D1",
 				zolty = "FFD23F",
-				krytyk = "FFE14A",
+				krytyk = "F08A1D",
 				pomarancz = "FF8A1F",
 				czerwony = "E8364F",
 				otrzymane = "FF8A9A",
-				blok = "7CF3FF",
-				unik = "B8FF8A",
+				blok = "8D93A6",
+				unik = "2F9BE8",
 				magiczne = "C08CFF",
 				zielony = "52D273",
 				ciemny = "2B2238",
@@ -3135,5 +3135,5 @@ return {
 			{ 1024, 768, 1.535232383808096 },
 		},
 	},
-	skrot = "85be0a98d6cd",
+	skrot = "7f7bc17afcb0",
 }

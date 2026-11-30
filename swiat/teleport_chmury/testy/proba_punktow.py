@@ -162,6 +162,13 @@ def main():
             serwer("odblokuj", "bagno")
             serwer("odblokuj", "dzungla")
             serwer("zapomnij")
+            # cutscenka pierwszego wejścia do biomu kotwiczy postać, a od przeglądu 30.11.2026 teleport odmawia
+            # zakotwiczonej postaci („postac_zajeta”) — biomy oznaczone jako widziane, jak w proba_play.py
+            log("cutscenki biomów oznaczone jako widziane:", luau(
+                'local k = workspace:FindFirstChild("CutscenkaBiomu") local s = k and k:FindFirstChild("Sygnaly") '
+                'local f = s and s:FindFirstChild("SterowanieCutscenki") local g = game:GetService("Players"):GetPlayers()[1] '
+                'if not f or not g then return "brak" end '
+                'for _, b in { "las", "bagno", "dzungla" } do f:Invoke("oznacz", g.Name, b) end return "ok"', "Server"))
 
             # P01: odblokowanie pieszo
             st0 = serwer("stan")
@@ -236,9 +243,8 @@ def main():
             for kid in ("las", "bagno", "dzungla"):
                 for p in PUNKTY[kid]:
                     w = serwer("przenies", kid, None, p["id"])
-                    time.sleep(1.2)
-                    if zrzuty:
-                        kamera_wolna(20)
+                    time.sleep(2.2)  # uchwyt krainy: najwyżej jedno przeniesienie na 2 s (odmowa nie przechodzi już na zapas)
+                    kamera_wolna(20)  # przelot krainy przy pierwszym wejściu kotwiczy postać — następny skok czeka na jego koniec
                     poz = pozycja()
                     if p["id"] == "start":
                         odl = 0 if w.get("ok") else 99

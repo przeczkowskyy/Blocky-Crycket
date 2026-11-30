@@ -540,7 +540,8 @@ class TestBudowniczy(unittest.TestCase):
         Z = U["zaleznosci"]
         self.assertIn('SetAttribute("%s", true)' % Z["chmury"]["atrybut"], czytaj(*Z["chmury"]["zrodlo"].split("/")))
         self.assertIn('"%s"' % Z["mgla"]["atrybut_przelotu"], czytaj(*Z["mgla"]["zrodlo"].split("/")))
-        self.assertIn('"%s"' % Z["trening"]["atrybut_gracza"], czytaj(*Z["trening"]["zrodlo"].split("/")))
+        for atr, zr in zip(Z["trening"]["atrybuty_gracza"], Z["trening"]["zrodla"]):
+            self.assertIn('"%s"' % atr, czytaj(*zr.split("/")))
         kat = DN.tabela_luau(czytaj(*Z["dzwiek"]["zrodlo"].split("/")))
         efekt = kat["zdarzenia"][Z["dzwiek"]["zdarzenie_ryku"]]["efekt"]
         self.assertIn(efekt, kat["efekty"])

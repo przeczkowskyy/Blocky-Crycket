@@ -62,8 +62,25 @@ local function ustaw(w, stan)
 	kontener:SetAttribute("Brama_" .. w.cfg.id, stan)
 end
 
+-- gracz przy bramie / arenie tej krainy (przegląd 30.11.2026): świeża wygrana i wyrzut klucza tylko tutaj — postęp
+-- wczytany z zapisu przy wejściu do gry (gracz w miasteczku) albo klucz po szybkim teleporcie nie grają scenek daleko
+local BLISKO_BRAMY = 140
+local function przyBramie(w): boolean
+	local hrp = gracz.Character and gracz.Character:FindFirstChild("HumanoidRootPart")
+	if not (hrp and hrp:IsA("BasePart") and w.b) then
+		return false
+	end
+	local p = hrp.Position
+	return Vector3.new(p.X - w.b.przed.X, 0, p.Z - w.b.przed.Z).Magnitude <= BLISKO_BRAMY
+end
+
 local function odswiez(w)
 	if W_TRAKCIE[w.stan] then
+		return
+	end
+	-- do wczytania profilu atrybuty Pokonal* są jeszcze false — nie oceniamy bram (inaczej postęp z zapisu wyglądał
+	-- chwilę później jak świeża wygrana)
+	if gracz:GetAttribute("StanGraczaWczytany") == false then
 		return
 	end
 	if not przygotuj(w) then
@@ -97,10 +114,25 @@ local function odswiez(w)
 			w.o = o
 		end
 		ustaw(w, "otwarta")
-	elseif w.stan == "zamknieta" then
+	elseif w.stan == "zamknieta" and przyBramie(w) then
 		-- strażnik pokonany teraz: kopie zamkniętych wrót z kłódką i zaporą, klucz po walce
 		pcall(SK.skrzydla, b, w.o, "zamkniete")
 		ustaw(w, "czeka_na_klucz")
+	elseif w.stan == "zamknieta" then
+		-- pokonany, ale gracz daleko od bramy (np. postęp wczytany z zapisu): wrota od razu otwarte, bez scenki
+		SK.zdejmij(w.o)
+		w.o = nil
+		local ok, o = pcall(function()
+			local o = { folder = Instance.new("Folder"), schowane = {}, korpus = {}, ogniwa = {}, skrzydla = {} }
+			o.folder.Name = "BramaKrainy_" .. w.cfg.id
+			o.folder.Parent = workspace
+			SK.skrzydla(b, o, "otwarte")
+			return o
+		end)
+		if ok then
+			w.o = o
+		end
+		ustaw(w, "otwarta")
 	end
 end
 
@@ -157,7 +189,8 @@ RunService.Heartbeat:Connect(function()
 		return
 	end
 	for _, w in bramy do
-		if w.stan == "czeka_na_klucz" and os.clock() - spokojOd > D.scena.spokoj_s and os.clock() - w.od > D.scena.spokoj_s then
+		if w.stan == "czeka_na_klucz" and os.clock() - spokojOd > D.scena.spokoj_s and os.clock() - w.od > D.scena.spokoj_s
+			and przyBramie(w) then -- klucz wylatuje od strażnika tylko przy jego bramie
 			task.spawn(graj, w, "klucz")
 		elseif (w.stan == "niesie" or w.stan == "lezy") and w.b and os.clock() - w.od > 0.5 then
 			local d = Vector3.new(hrp.Position.X - w.b.przed.X, 0, hrp.Position.Z - w.b.przed.Z).Magnitude

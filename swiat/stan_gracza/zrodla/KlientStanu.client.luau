@@ -125,6 +125,12 @@ local function napis(rodzic: Instance, nazwa: string, tekst: string, y: number, 
 end
 
 local function pokazBaner(poziom: number, ile: number)
+	-- 30.11.2026 (przegląd gry): awans pokazuje też ekran Pawła z konfetti (StarterGui Awans, AwansClient, 26.11) —
+	-- dwa banery naraz zasłaniały się nawzajem; gdy jest tamten ekran, tu zostaje tylko dźwięk awansu
+	if B.ustap_gui and playerGui:FindFirstChild(B.ustap_gui) then
+		zagrajAwans()
+		return
+	end
 	local gui = Instance.new("ScreenGui")
 	gui.Name = B.gui
 	gui.ResetOnSpawn = false

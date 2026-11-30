@@ -302,7 +302,11 @@ task.spawn(function()
 		end
 		napis("QUEST BOARD", 0.1, 0.34, Color3.fromRGB(255, 214, 90))
 		napis("DAILY QUESTS & GOALS", 0.5, 0.16, Color3.new(1, 1, 1))
-		napis("PRESS E", 0.72, 0.16, Color3.fromRGB(252, 227, 176))
+		-- podpis zależny od urządzenia (przegląd 30.11.2026: „PRESS E” na telefonie i padzie)
+		local UIS = game:GetService("UserInputService")
+		local podpis = if UIS.TouchEnabled and not UIS.KeyboardEnabled then "TAP TO OPEN"
+			elseif UIS.GamepadEnabled and not UIS.KeyboardEnabled then "PRESS X" else "PRESS E"
+		napis(podpis, 0.72, 0.16, Color3.fromRGB(252, 227, 176))
 		sg.Parent = ekran
 	end
 	local punkty = gra:FindFirstChild("Punkty")

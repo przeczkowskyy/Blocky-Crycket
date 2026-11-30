@@ -257,6 +257,21 @@ local ograniczenie = Instance.new("UISizeConstraint")
 ograniczenie.MaxSize = Vector2.new(U.maks_szer_px, U.wys_px)
 ograniczenie.Parent = napis
 napis.TextTruncate = Enum.TextTruncate.AtEnd
+-- telefon (przegląd 30.11.2026): pasek do ok. 55% szerokości ekranu i mniejszy tekst — przy 844 px długie wskazówki
+-- (ok. 670 px) wchodziły na panel gracza i przycisk TELEPORT
+local function dopasujDoEkranu()
+	local kam = workspace.CurrentCamera
+	if not kam then
+		return
+	end
+	local vp = kam.ViewportSize
+	ograniczenie.MaxSize = Vector2.new(math.min(U.maks_szer_px, math.floor(vp.X * U.telefon_szer_ulamek)), U.wys_px)
+	napis.TextSize = if vp.Y < U.telefon_wys_px then U.telefon_tekst_px else U.tekst_px
+end
+dopasujDoEkranu()
+if workspace.CurrentCamera then
+	workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(dopasujDoEkranu)
+end
 
 local zamknij = Instance.new("TextButton")
 zamknij.Name = "Zamknij"

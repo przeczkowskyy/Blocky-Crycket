@@ -848,12 +848,24 @@ end
 -- Gdy w Workspace jest kontener Stale.KONTENER_STANU (Wygenerowane = true), bohater walki jest z danych gracza, a łup
 -- trafia do gracza (Sygnaly tego kontenera). Atrybut kontenera lasu Stale.ATRYBUT_TESTU_BOHATERA = true przywraca regułę
 -- testową T1 (klasa i poziom z panelu klienta, bez łupu). Bez kontenera albo przy błędzie — wszystko jak dawniej.
-local function sygnalStanu(nazwa: string): BindableFunction?
+-- stan gracza jest w miejscu i to nie tryb testowy T1 — wtedy walka bez bohatera z danych gracza się nie zaczyna
+-- (przegląd 30.11.2026: przy wczytywaniu profilu gracz walczył postacią wzorcową na poziomie potwora, bez łupu, a
+-- wygrana ze Strażnikiem i tak otwierała bramę do następnej krainy)
+local function stanJest(): boolean
 	if kontener:GetAttribute(Stale.ATRYBUT_TESTU_BOHATERA) == true then
-		return nil
+		return false
 	end
 	local k = workspace:FindFirstChild(Stale.KONTENER_STANU)
-	if not k or k:GetAttribute("Wygenerowane") ~= true then
+	return k ~= nil and k:GetAttribute("Wygenerowane") == true
+end
+
+local function sygnalStanu(nazwa: string): BindableFunction?
+	if not stanJest() then
+		return nil
+	end
+	local k = workspace:FindFirstChild(Stale.KONTENER_STANU) :: Instance
+	-- dopóki serwer stanu nie wstał, jego BindableFunction nie ma OnInvoke — Invoke czekałby bez końca
+	if k:GetAttribute("SerwerStanuGotowy") ~= true then
 		return nil
 	end
 	local s = k:FindFirstChild("Sygnaly")
@@ -955,6 +967,9 @@ zdalna.OnServerInvoke = function(gracz: Player, wybor: any)
 	-- 7. bohater z danych gracza (swiat/stan_gracza) albo wzorcowy (reguła testowa T1, rozdz. 5.2); przeciwnik z rejestru
 	local poziomBohatera = if poziomNapis == "auto" then p.poziom else (tonumber(poziomNapis) :: number)
 	local zeStanu = bohaterZeStanu(gracz)
+	if zeStanu == nil and stanJest() then
+		return odmowa("brak_postaci") -- profil gracza jeszcze się wczytuje albo serwer stanu nie wstał
+	end
 	local bohater = zeStanu or Wzorcowe.postac(klasa, poziomBohatera)
 	if zeStanu then
 		klasa, poziomBohatera = zeStanu.klasa, zeStanu.poziom
