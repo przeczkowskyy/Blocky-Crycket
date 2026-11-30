@@ -1033,3 +1033,35 @@ Gra: bc
 - Do tego ikony komponentów z Higgsfield i w Indexie **zakładka przeciwników** według krain i stref, z łupem każdego potwora.
 - Stan: niewdrożone. Pytanie 137 w [[Pytania otwarte]]. Dziś: Shard Ewolucji wypada tylko ze strażnika (10%, D-058) i nic go nie zużywa, bo ewolucji petów nie ma; ulepszenie u kowala kosztuje Rybki i Scrap z rozbiórki zapasów (D-102), a D-152 (sesja 25.11) dokłada składniki z rozbiórki i ich sklep za Rybki — D-187 jest rozwinięciem D-152, nie jej zaprzeczeniem.
 - Uwaga agenta (D-114): **zgoda z poprawkami.** (1) Shard Ewolucji należy do zatwierdzonej D-058 (ewolucje petów, oba podpisy) — nie usuwać go z gry, tylko wstrzymać drop do czasu ewolucji albo zamienić na rzadki komponent, który napełnia pasek mocniej; zmiana D-058 wymaga obu podpisów. (2) Rybki muszą zostać w koszcie ulepszenia (choćby mała dopłata przy +1) albo w sklepie komponentów z D-152, inaczej tracą główne ujście (D-097) i ceny jajek się rozjadą. (3) Pasek to w danych licznik komponentów na przedmiot zamiast wspólnego worka Scrap — mieści się w dzisiejszym zapisie kowala. (4) To trzecia zmiana kowala w dwa tygodnie (D-102 → D-152 → D-187); przed kodem liczby w `swiat/kowal_proba/balans_kowala.py` (ile komponentów z walki, ile na +1), żeby Las się nie rozjechał. Zmienię zdanie, jeśli próba z graczami pokaże, że pasek nie jest czytelniejszy niż „Koszt: 150 Rybek + 1 materiał”.
+
+### D-188 Teleport nie od startu: odblokowany gemem od Strażnika włożonym w gniazdo portalu
+💡 propozycja · game design / teleport · 2026-11-29 · źródło: [[Sesja główna 2026-11-29 — zapis ustaleń]] (19:00–19:01) · zaproponowali: Karol (zasada „nie od razu”), Paweł (gem od Strażnika) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Portal w miasteczku i przycisk Teleport w HUD są na starcie **nieaktywne**. Karol [19:00]: „nie będzie dostępny dla gracza od razu, tylko na przykład po lesie… albo musisz kupić, albo… osiągnięcie w drzewku”.
+- Wariant wiodący (Paweł [19:00], Karol: „może być dobre”): Strażnik Lasu oprócz klucza do bramy upuszcza **gem (shard)**; przy portalu jest gniazdo na ten gem; włożony gem otwiera portal, gracz widzi alert „Portal unlocked”.
+- Warianty zapasowe z rozmowy: samo przejście lasu, zakup, węzeł w drzewku. Który — pytanie 139 w [[Pytania otwarte]].
+- Stan: niewdrożone. Dziś Teleport działa od pierwszej sekundy; do lasu prowadzi też Brama Leśna pieszo (D-170), a punkty w krainie otwierają się po dojściu pieszo (D-175).
+- Uwaga agenta (D-114): zgoda z poprawką — gem to namacalna nagroda za pierwszy egzamin i samouczek w jednym; warunek: pewny powrót z krainy bez Teleportu (Kamień Powrotu) i widoczne gniazdo przy portalu, inaczej gracz uzna zamknięty Teleport za błąd. Zakupu za Robuxy jako drogi odblokowania nie dawałbym w pierwszej wersji.
+
+### D-189 Questy w kategoriach i nagroda za pełny Index
+💡 propozycja · game design / questy · 2026-11-29 · źródło: [[Sesja główna 2026-11-29 — zapis ustaleń]] (18:55) · zaproponował: Karol (Paweł: przykład nagrody) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Więcej celów dla gracza: **dzienne** zmieniają się na bieżąco; questy pogrupowane w **kategorie** — np. pety („zdobądź tego peta”, „zdobądź cały set petów”), osiągnięcia; Karol: „jak w każdej grze Robloxowej”.
+- **Nagroda za skompletowanie Indexu** (całego albo jego części, np. petów krainy); Paweł: np. +2% do globalnego doświadczenia. Liczby nie padły.
+- Rozwija D-034 (zadania z karczmy) i odpowiedź pod pytaniem 105 (questy u karczmarza, 29.11). Dane questów: pakiet „questy” (Karol); okno questów i Index — Paweł (D-093).
+- Uwaga agenta (D-114): zgoda — to jedyny „długi cel” w grze bez Twierdzy (D-149) i powód, żeby kupować jajka także po trafieniu legendarnego. Nagrody jako stałe procenty (EXP, Rybki), bez przedmiotów — łatwo je policzyć w symulatorze przejścia.
+
+### D-190 Odmiany petów Huge i Titan: rzadkie, dużo większe; zwykłe pety bez zmian
+💡 propozycja · game design / pety · 2026-11-29 · źródło: [[Sesja główna 2026-11-29 — zapis ustaleń]] (18:51–18:52, 18:58) · zaproponował: Paweł (Karol: „no właśnie, okej”) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Zwykły pet zostaje w dzisiejszym rozmiarze (ok. pół kota) — Karol [18:58]: „pety są też dobre”.
+- Dochodzą **odmiany** tego samego peta: „huge” i „titan” — rzadki drop z jajka, wyraźnie większe („jeden pet na pół mapy”). Skala, szansa i czy to osobny stopień rzadkości nad legendarnym — nie padło.
+- Rozwija D-101 i D-176/D-180 (pokaz i efekty rzadkości). Modele bez zmian — odmiana to skala i wpis w Indexie.
+- Uwaga agenta (D-114): zgoda warunkowa — wzór z symulatorów petów działa, ale pet trzy razy większy zasłania widok i NPC w ciasnym bazarze (D-085) i w zagrodzie; najpierw jeden model w skali ×3 w Studio na próbę i pomiar na telefonie (pety mają 45–132 części, zastrzeżenie przy D-179), potem decyzja o stopniu i szansie.
+
+### D-191 Niebo kreskówkowe zamiast standardowego nieba Roblox
+💡 propozycja · art direction / świat 3D · 2026-11-29 · źródło: [[Sesja główna 2026-11-29 — zapis ustaleń]] (18:54) · zaproponował: Karol (Paweł: „taki kreskówkowy styl”) — na głos, bez podpisu; zapisał: Claude Code
+Gra: bc
+- Karol [18:54]: „walić standardowe niebo Roblox i dodać jakieś ciekawsze… kreskówkowy styl”.
+- Stan: wdrożone 29.11 na polecenie Karola z czatu — `Lighting.NieboKreskowka` (sześć ścian bez szwów: nasycony błękit, puchate chmury z cienką kreską), stare niebo odłożone w `ServerStorage.KopieLighting_2911`, cofnięcie = przenieść z powrotem. Mgła (Atmosphere) bez zmian.
+- Zgodne z D-041 (kreskówka z ciemną kreską). Zmiana w `Lighting` była na wyraźne polecenie Karola; status zmienia tylko podpis w panelu.

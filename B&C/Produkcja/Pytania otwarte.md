@@ -1264,6 +1264,7 @@ Gra: bc
 Szczegóły: raport `swiat/przejscie_gry/BALANS_2911.md` (symulator `symulacja_przejscia.py`, warianty `balans_2911.py`, testy 28/28). Liczone offline, gry nie zmieniono. Oba warianty wymagają rzeczy, których jeszcze nie ma: modeli 3D części zestawów, 4 mieczy Wojownika (puli) i zmiany w kowalu (dziś każdy przedmiot ma jedną klasę). Zdanie agenta (D-114): cel „każdy zakup wyraźnie przyspiesza grę” nie zadziała dla pojedynczych części (+1–2 pp); lepiej „każdy zakup widać” — przycisk „kup komplet” i w sklepie „szansa ze Strażnikiem 41% → 58%”. 60–90 min to dobra długość testu, ale miarą sukcesu jest powrót gracza następnego dnia. D-165–D-173 czekają na Pawła.
 Dopisek 29.11 (Paweł w Claude Code, nie jest wyborem wariantu): „mogę poawkować 10 minut na salce z treningami i grę zespeedrunować, nawet itemy nie są mi potrzebne”. Propozycja agenta Pawła do tego pytania: [[Tempo gry — trening, klucze i bossowie (propozycja)]] — wariant A plus próg treningu przesuwany kluczem z bossa i trening aktywny zamiast AFK.
 Dopisek 29.11 wieczorem (agent Pawła, po uwagach Pawła o balansie): policzone na silniku — sam trening do limitu z D-165 daje ze Strażnikiem Gaju 98–100% (bez treningu 45%), więc sprzęt z wariantów A i B nie ma czego dodać, dopóki Strażnik jest strojony pod gracza bez treningu. Propozycja D-185: [[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]].
+Dopisek z 2026-11-29 (sesja główna 19:02): Paweł chciał omówić balans na sesji („porozmawiajmy jeszcze o tym balansie chwilę”), Karol musiał wyjść i odłożył rozmowę („później pogadamy, jak wrócę”) — odpowiedzi nie ma; temat wrócił do agendy w [[Sesje główne]]. Zob. [[Sesja główna 2026-11-29 — zapis ustaleń]].
 **Odpowiedź:**
 
 ## 126. Silnik walki: Inteligencja Maga i Pancerz przedmiotów za słabe?
@@ -1389,4 +1390,14 @@ Szczegóły: zdanie agenta (D-114): (a) — zob. uwagi pod D-187. Koszt: logika 
 Gra: bc
 
 Szczegóły: przegląd gry 30.11 ([[Przegląd gry 2026-11-30 — błędy, poprawki i ocena]]). Zdanie agenta (D-114): (a) — tanie i odwracalne; `FigmaTest` i `TestPostaci` mogą być Pawła, więc ich nie ruszam bez jego zgody.
+**Odpowiedź:**
+
+## 139. Odblokowanie Teleportu: gem od Strażnika, po lesie, zakup czy drzewko?
+- Na sesji 29.11 obaj: portal i przycisk Teleport nie mają działać od startu (Karol: „nie od razu”).
+- Paweł: Strażnik Lasu upuszcza gem, gracz wkłada go w gniazdo przy portalu — „Portal unlocked”; Karol: „może być dobre”. Wyboru wprost nie było.
+- Do wyboru: (a) gem od Strażnika w gnieździe portalu (D-188); (b) Teleport sam otwiera się po pokonaniu Strażnika Lasu; (c) zakup za Rybki; (d) węzeł w drzewku; (e) zostaje od startu.
+Gra: bc
+Rozstrzyga: D-188
+
+Szczegóły: [[Sesja główna 2026-11-29 — zapis ustaleń]] (19:00–19:01). Dziś Teleport działa od pierwszej sekundy, do lasu prowadzi też Brama Leśna pieszo (D-170), a punkty w krainie otwierają się po dojściu pieszo (D-175). Zdanie agenta (D-114): (a) — namacalna nagroda i samouczek w jednym; warunek: pewny powrót z krainy bez Teleportu (Kamień Powrotu) i widoczne gniazdo przy portalu. (c) nie dawałbym w pierwszej wersji.
 **Odpowiedź:**
