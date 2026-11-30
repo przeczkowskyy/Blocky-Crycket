@@ -1,0 +1,20 @@
+{
+ "id": "r-20261130-122952-1310",
+ "tytul": "Teleport do punktów w krainie: strefy i Strażnik (D-175)",
+ "opis_md": "**Teleport do punktów w krainie (D-175)** działa w Studio.\n\n- Po wybraniu Lasu, Bagna albo Dżungli kamera zbliża się do płytki krainy. Na płytce stoją chorągiewki: Start, cztery strefy potworów i Strażnik.\n- Wybór działa jak przy krainach: klik, dotyk, strzałki z Enter albo pad. Backspace albo B wraca do krain.\n- Punkt otwiera się, gdy gracz pierwszy raz dojdzie do strefy pieszo, i zostaje zapisany w profilu. Zamknięte chorągiewki są szare, z dopiskiem „walk here first”.\n- Nowy gracz, który nie doszedł jeszcze do żadnej strefy, widzi Teleport jak dawniej. Pierwsze przejście krainy zostaje bez zmian.\n- Postać ląduje na ścieżce tuż za przejściem do strefy, przodem do potworów. Przy Strażniku staje przed areną.\n\nSprawdzone w Play: nowa próba przeszła 8 z 8 (lądowanie we wszystkich 15 punktach, zrzuty na drugiej planszy), stare testy Teleportu też 6 z 6.\n\nDo decyzji:\n- otwierać punkty od razu zamiast po dojściu pieszo (zmiana jednego pola);\n- dodać komunikat „New Teleport spot: …” po otwarciu punktu, żeby gracz wiedział o skrócie.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-30T12:29:52+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/TeleportChmury",
+   "etykieta": "Teleport"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}
