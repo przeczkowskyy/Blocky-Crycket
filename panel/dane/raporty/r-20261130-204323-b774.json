@@ -1,0 +1,33 @@
+{
+ "id": "r-20261130-204323-b774",
+ "tytul": "Sesja główna 2026-11-30 — do zatwierdzenia",
+ "opis_md": "Spisałem ustalenia z sesji głównej 30.11 (19:08–20:16, Blocky & Crycket) do sejfu. Notatka: **Sesja główna 2026-11-30 — zapis ustaleń** (status propozycja). Zapis rozmowy zostaje lokalnie, do repozytorium trafiły tylko ustalenia własnymi słowami.\n\n## Co się zmienia w grze (do zatwierdzenia — zakładka Pytania, „Czy zatwierdzamy…?”)\nKażda z tych rzeczy to 💡 propozycja w Rejestrze decyzji. Zatwierdza Karol albo Paweł jednym kliknięciem; Paweł potwierdza na Telegramie.\n\n1. **D-192 — Training Center wypada z gry.** Trening pozwalał wygrać samym AFK. Kod i modele zostają „w szufladzie” na inną grę. Zmienia D-141 i D-050 (dwa podpisy) — potrzebne oba podpisy.\n2. **D-193 — Przedmioty z puli odblokowanych krain**, pięć zestawów na strefę (3 zwykłe, 1 epicki, 1 legendarny). Zmienia D-142 (dwa podpisy).\n3. **D-194 — Rzadkość egzemplarza:** Common, Rare, Epic, Legendary i Unique; dwie takie same bronie mogą mieć różne liczby; poziom to mniejszy czynnik niż rzadkość.\n4. **D-195 — Oznaczenia rzadkości w UI:** tło kafelka w kolorze, plakietka z literą, glow dla epickich i legendarnych, Unique pryzmatyczny z animacją w sklepie.\n5. **D-196 — Każda broń ma własny przedział obrażeń**, są bronie ryzykowne.\n6. **D-197 — Sprzedaż w ekwipunku zamiast rozbiórki**, z potwierdzeniem przy epickich i wyżej.\n7. **D-198 — Kowal: recepty** ze składników potworów (każdy potwór ma swój) i tokenów krain; przedmioty z recept ok. 1,5× lepsze; bez trwałości broni.\n8. **D-199 — Kowal dostaje własny budynek** w ciągu sklep–mag–kowal.\n9. **D-200 — Tempo:** ok. godzina na krainę, starsze potwory rosną w siłę z postępem gracza; balans liczony po wdrożeniu zmian.\n10. **D-201 — Zagroda petów na miejsce Training Center**, większa, limit petów na płocie; pety lekko większe.\n11. **D-202 — Sklep Robuxowy** na miejscu starej zagrody: wózek handlarza, „Psst”, okno z zakładkami Bundle / Gamepass / waluta (Paweł z agentem).\n12. **D-203 — Pety:** usuwanie zamiast sprzedaży, magazyn ok. 50 powiększany w drzewku, dwa jajka naraz, „Rybek/s” pod nazwą peta.\n13. **D-204 — Drzewko heksagonalne** (Paweł z agentem).\n14. **D-205 — Teleport po Strażniku Lasu** (gem w gnieździe), cząsteczki w portalu, bramy krain otwierają się same po strażniku, przelot krainy razem z otwarciem bramy.\n15. **D-206 — Zbliżenie mapy krainy:** znaczniki potworów zamiast flag, cieńsza kreska.\n16. **D-207 — Tylko koty w całej grze** („finalna decyzja” obu), strój w oknie ekwipunku, każde nakrycie głowy kocie.\n17. **D-208 — Premia za założony pełny zestaw.**\n18. **D-209 — Poradnik** według zarysu Karola (start od przegranej walki z bossem, król prowadzi).\n19. **D-210 — Pierwsza wersja:** cztery krainy, bez lochów, robocza data koniec tygodnia.\n20. **D-211 — Fontanna:** przepowiednia za Rybki, czasem przedmiot, Diament albo sekretny pet.\n21. **D-212 — Porządki w Studio** i niewidzialne bariery przy murach.\n22. **D-213 — Marketing prowadzi Karol** (konta, klipy).\n\n## Pytania, pod którymi dopisałem odpowiedź z rozmowy\n- **106** lochy dopiero w aktualizacji · **109** i **115** trening wypada · **111** tylko koty · **112** strój w oknie ekwipunku · **113** pety: usuwanie, zarobek na sekundę · **116** jedna zagroda.\n- Dopiski (bez pełnej odpowiedzi): 89, 94, 96, 99, 107 (konto klipów — jawne czy nie, nie padło), 119, 132.\n\n## Nowe pytania\n- **140** — Karol w trakcie sesji oznaczał decyzje i pytania jako „nieaktualne”, bo odpowiadał głosem. Dla panelu „nieaktualne” znaczy „nie obowiązuje”. Dotyczy m.in. D-175, D-183, D-188, D-191, które są wdrożone i na głos pochwalone. **Przywrócić i zatwierdzić, czy zostawić i przyjąć nowe propozycje?**\n- **141** — Nagroda za pełny Index: Paweł pyta, co daje Index; Karol: premia tylko za założony komplet.\n- **142** — Paweł: poradnik według zarysu Karola czy Twoja wersja?\n- **143** — Czy przedmioty nadal wypadają z potworów, czy tylko składniki?\n\n## Czego nie rozstrzygnięto\nKolor stopnia Rare, liczby (składniki na receptę, o ile rosną starsze potwory, cena wrzutu do fontanny, limit magazynu petów), waluta w milionach i eventy nieba („kiedyś”), pety według rozmiaru (nie w pierwszej wersji).\n\n## Moje zastrzeżenia (D-114)\n- **Termin „koniec tygodnia”** przy ok. 20 zmianach jest bardzo napięty — proponuję zacząć od treningu, przedmiotów i teleportu, a drzewko i sklep Robuxowy traktować jako pierwszą aktualizację, jeśli nie zdążą.\n- **Poradnik od przegranej walki** — ok, ale pierwsze 10 sekund ma być ruchem gracza, nie długą scenką.\n- **Starsze potwory rosną w siłę** — łagodnie, inaczej gracz nie poczuje postępu.\n\n## Zadania\nW Zadaniach jest nowy blok „Sesja główna 30.11”: agent Karola — trening, przedmioty, kowal, zagroda, teleport, koty, poradnik, porządki; agent Pawła — drzewko heksagonalne i sklep Robuxowy. Zadania o Training Center odhaczone jako bez przedmiotu. Nic nie commitowano.",
+ "kto": "Claude (sesja)",
+ "czas": "2026-11-30T20:43:23+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Sesja główna 2026-11-30 — zapis ustaleń.md",
+   "etykieta": "Zapis ustaleń z sesji"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Rejestr decyzji.md",
+   "etykieta": "Rejestr decyzji (D-192–D-213)"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Pytania otwarte.md",
+   "etykieta": "Pytania otwarte (140–143)"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Zadania.md",
+   "etykieta": "Zadania — blok Sesja główna 30.11"
+  }
+ ],
+ "zrzuty": [],
+ "pytanie": "Które propozycje z sesji 30.11 (D-192–D-213) zatwierdzamy i co z decyzjami oznaczonymi w trakcie sesji jako nieaktualne (pytanie 140)?",
+ "gra": "bc"
+}
