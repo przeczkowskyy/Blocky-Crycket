@@ -1,0 +1,26 @@
+{
+ "id": "r-20261130-143827-ab5b",
+ "tytul": "Przegląd całej gry 30.11: poprawki i ocena 14/30",
+ "opis_md": "**Przegląd całej gry 30.11.** Zagrałem w Play od wyboru klasy do pierwszej wygranej i awansu. Do tego cztery przeglądy kodu (serwer i zapis, UI, walka, świat), testy i próby w Studio.\n\n**Naprawione i wgrane do Studio** (pliki Karola):\n- **Questy:**\n  - zapisują się w profilu — wcześniej po ponownym wejściu dało się drugi raz odebrać osiągnięcia;\n  - „Win fights” liczy same wygrane — wcześniej liczył też przegrane, a wygraną z awansem dwa razy.\n- **Awans:** jeden baner LEVEL UP po angielsku — wcześniej dwa, jeden po polsku.\n- **Walka w krainie:** nie rusza, gdy profil gracza nie jest gotowy — wcześniej walka bez nagrody.\n- **Teleport i cutscenka:** nie w trakcie treningu — wcześniej postać zostawała przyklejona.\n- **Scenki:** bez podpowiedzi E i drążka na telefonie — wcześniej E przy bramie przenosiło w środku scenki króla.\n- **Brama krainy:** klucz i baner tylko przy bramie.\n- **Telefon:** większe podpowiedzi E, okno wskazówek mieści się na małym ekranie.\n\n**Sprawdzone:** testy przechodzą. Próby: Teleport 6/6, punkty krain 8/8, król i bramy 12/12.\n\n**Ocena gry (agent): 14/30** według karty z Wytwórni.\n- **Najsłabsze:**\n  - gra z innymi graczami — 0;\n  - pierwsze 10 sekund — 1 (wczytywanie, klasa, rasa, scenka);\n  - „o czym jest gra w jednym zdaniu” — 1 (koty w świecie, rycerz-człowiek w walce);\n  - w grze nie ma żadnego zakupu za Robuxy.\n- **Mocne:** chwile pokazowe (Teleport w chmurach, brama z kłódką, płaski styl), dużo treści, solidna technika.\n\n**Do zrobienia u Pawła** (jego pliki, nie ruszałem):\n- przycisk SHOP w HUD nic nie robi;\n- ekwipunek pokazuje inne statystyki niż walka (HP 108 i 374);\n- polski ekran wczytywania i podpowiedzi jajek;\n- panel „ANIMACJE (podgląd)” widoczny dla graczy;\n- rozmiary UI na telefonie.\n\nPełna lista: notatka „Przegląd gry 2026-11-30 — błędy, poprawki i ocena”.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-11-30T14:38:27+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Przegląd gry 2026-11-30 — błędy, poprawki i ocena.md",
+   "etykieta": "Przegląd gry — pełna lista"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Pytania otwarte.md",
+   "etykieta": "Pytanie 138 i dopisek pod 12"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "Czy zgadzasz się z kolejnością: porządki → krótszy start → pierwszy zakup za Robuxy → coś z innymi graczami?",
+ "gra": "bc"
+}
