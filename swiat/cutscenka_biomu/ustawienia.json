@@ -87,7 +87,7 @@
     "blokada_walki": "ATRYBUT_BLOKADY",
     "prototyp_walki": {"kontener": "TestWalki2", "modul": "OdtwarzaczWalki2"},
     "chmury": {"kontener": "TeleportChmury", "atrybut": "Trwa", "zrodlo": "swiat/teleport_chmury/zrodla/KlientTeleportu.client.luau"},
-    "trening": {"atrybut_gracza": "TreningGra", "zrodlo": "swiat/wskazowki_gry/ustawienia.json"},
+    "trening": {"atrybuty_gracza": ["TreningGra", "TreningAFK"], "zrodla": ["swiat/trening_proba/zrodla/SerwerTreningu.server.luau", "src/server/TreningAFK.server.luau"], "_opis": "30.11.2026: trening na matach w miasteczku (TreningAFK) obok mini-gier (TreningGra) — scenka czeka na koniec obu"},
     "dzwiek": {"kontener": "DzwiekGra", "modul": "KatalogDzwiekow", "zdarzenie_ryku": "ryk_straznika",
                "zrodlo": "swiat/dzwiek_gra/zrodla/KatalogDzwiekow.luau"},
     "potwory": {"uchwyt_klienta": "SterowanieKlienta", "atrybut_gotowosci": "KlientGotowy", "folder_stanu": "Stan",

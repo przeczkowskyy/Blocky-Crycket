@@ -98,6 +98,7 @@ Rozstrzyga: D-012
 ## 12. Do kogo celujemy i czym zarabiamy?
 Gracze poniżej 13 lat (łagodna ocena treści, bez reklam nagradzanych) czy 13+? Czy rezygnujemy z płatnych tokenów losowania (propozycja D-015)? Jak nazwiemy koło fortuny — „Labubu” to cudza marka.
 Dopisek z 2026-11-14 (sesja główna): lista produktów za Robuxy — propozycja D-036; bilety na rolki za Robuxy i mistrz gier planszowych — D-037 (konflikt z D-015, pytanie 30); nowa nazwa koła fortuny — zadanie dla agenta w [[Zadania]]. Zob. [[Sesja główna 2026-11-14 — zapis ustaleń]].
+Dopisek z 2026-11-30 (przegląd gry, agent Karola): w grze nie ma jeszcze żadnego zakupu za Robuxy. Najtańszy pierwszy test przychodu: wzmacniacz treningu za Robuxy (pytanie 118) albo game pass „podwójne Rybki” z listy D-036 — jasna cena, bez losowania. Zob. [[Przegląd gry 2026-11-30 — błędy, poprawki i ocena]].
 **Odpowiedź:**
 - Claude Code (2026-11-13): Częściowo rozstrzygnięte decyzjami Karola z 13.11: gra dla wszystkich, także najmłodszych (D-022 odrzucona); bez płatnej losowości i symulowanego hazardu (D-015 zatwierdzona); waluta kupowana za Robuxy ma być (uzasadnienie przy D-021). Kompromis monetyzacji i nazwa koła fortuny idą na sesję główną ([[Sesje główne]]).
 
@@ -1379,4 +1380,13 @@ Gra: bc
 Rozstrzyga: D-187
 
 Szczegóły: zdanie agenta (D-114): (a) — zob. uwagi pod D-187. Koszt: logika kowala i jej lustro, pole komponentów w łupie silnika walki (obok tokenów krainy), pasek w oknie kowala Pawła, ikony komponentów (jeden arkusz Higgsfield, ok. 3 kredyty), liczby w kalkulatorze — ok. 1 dzień pracy agenta. Zakładka przeciwników w Indexie (15 gatunków: 3 krainy × 4 strefy + Strażnik, z łupem) — osobno ok. 3–4 h, w pliku Pawła `OknoIndeksu` za jego zgodą z tej samej wiadomości.
+**Odpowiedź:**
+
+## 138. Karol: kontenery podglądów w Workspace — schować?
+- W `Workspace` stoją podglądy: `TestPostaci`, `LasLowPolyPodglad`, `KotyZestawyPodglad`, `PetyBagnaPodglad`, `JajkaBiomowPodglad`, `FigmaTest`.
+- Trafiają do graczy (pamięć telefonu), a `KotyZestawyPodglad` zasypuje konsolę błędami tekstury `rbxassetid://5`.
+- Do wyboru: (a) przenieść do `ServerStorage` (zostają w miejscu, nie idą do graczy, łatwo wrócić); (b) usunąć te, których podgląd już niepotrzebny; (c) zostawić.
+Gra: bc
+
+Szczegóły: przegląd gry 30.11 ([[Przegląd gry 2026-11-30 — błędy, poprawki i ocena]]). Zdanie agenta (D-114): (a) — tanie i odwracalne; `FigmaTest` i `TestPostaci` mogą być Pawła, więc ich nie ruszam bez jego zgody.
 **Odpowiedź:**

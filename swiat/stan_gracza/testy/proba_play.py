@@ -20,7 +20,8 @@ LISTA KONTROLNA (OK / BŁĄD / ?):
       przegrody s1 → serwer walczy tą klasą na poziomie gracza (SerwerOstatniaWalka), panel „Your hero: …”
   S04 (b) łup po walce: w trakcie walki Gold / XP / Level bez zmian, po walce = wynik z OstatniLup i krzywej; HUD (Gold,
       Level) pokazuje to samo co atrybuty
-  S05 (d) awans → baner „POZIOM N” (PlayerGui.StanGraczaBaner), zrzut
+  S05 (d) awans → baner „LEVEL N” (PlayerGui.StanGraczaBaner), zrzut; przy ekranie awansu Pawła (PlayerGui.Awans)
+      baner stanu ustępuje (30.11.2026) — wtedy liczy się sam awans
   S06 (c) przegrana (troll albo wilk ponad poziom gracza) → +20% doświadczenia z OstatniLup, statystyki bez zmian; Gold
       przed walką = 400, po walce − kara za przegraną (propozycja D-098: LogikaStanu.karaPrzegranej, ułamek ze stanu)
   S07 (e) trening Siły (haczyki TreningProba: wejdź, runda, autogra, wyjdź) → Strength rośnie o przyrost z treningu →
@@ -28,7 +29,8 @@ LISTA KONTROLNA (OK / BŁĄD / ?):
   S08 (f) TestBohater = true na lesie-pasie → dawny panel T1, walka klasą i poziomem z panelu, bez łupu; potem wyłączony
   S09 M6: 15 podejść prawdziwym E (różne strony, kamera z przodu / z boku / za plecami) z dawną kotwicą
       (TestKotwicaStara = true) i 15 z nową — ile zaczęło walkę; dymek przy odmowie (blokada po walce)
-  S10 (g) brak sygnału Sygnaly/Bohater (zmiana nazwy) → dawna walka, bez łupu; nazwa przywrócona
+  S10 (g) brak sygnału Sygnaly/Bohater (zmiana nazwy) → serwer odmawia walki (od 30.11.2026, wcześniej walka bez łupu);
+      nazwa przywrócona
   S11 (g) usunięcie Workspace/StanGracza w czasie gry → dawny panel T1 i dawna walka, bez łupu
   S13 (17.11.2026, D-098) komunikat po przegranej z S06: „Przegrana: −N Złota, +M doświadczenia” (PlayerGui.
       StanGraczaKomunikat, atrybut klienta KlientOstatniKomunikat) z N = kara z S06 i M = doświadczenie z OstatniLup;
@@ -602,10 +604,20 @@ def main():
                 punkt("S04", len(dobre_b) == 3, "łup dopiero po walce, HUD = atrybuty: %s" % dobre_b)
                 ban = kont_atr("StanGracza", ["ProbaBanery", "ProbaBanerTekst"], "Client")
                 awanse = kont_atr("StanGracza", ["LicznikAwansow"]).get("LicznikAwansow") or 0
-                zapisz("S05", {"banery": ban, "awansow": awanse})
-                punkt("S05", (ban.get("ProbaBanery") or 0) >= 1 and str(ban.get("ProbaBanerTekst", "")).startswith("POZIOM") and awanse >= 1,
-                      "awansów %s, banerów %s, ostatni %r (zrzut klatki/03_baner_awansu.jpg)" % (
-                          awanse, ban.get("ProbaBanery"), ban.get("ProbaBanerTekst")))
+                # 30.11.2026 (przegląd gry): gdy w PlayerGui jest ekran awansu Pawła (D["baner"]["ustap_gui"], AwansClient
+                # z konfetti), nasz baner mu ustępuje (zostaje dźwięk) — wtedy liczy się sam awans; bez niego baner „LEVEL N”
+                ustap = D["baner"].get("ustap_gui")
+                jest_awans_gui = bool(ustap) and luau('return tostring(game:GetService("Players").LocalPlayer.PlayerGui'
+                                                      ':FindFirstChild("%s") ~= nil)' % ustap, "Client") == "true"
+                zapisz("S05", {"banery": ban, "awansow": awanse, "ekran_awansu_pawla": jest_awans_gui})
+                if jest_awans_gui:
+                    punkt("S05", awanse >= 1 and not (ban.get("ProbaBanery") or 0),
+                          "awansów %s; baner stanu ustąpił ekranowi „%s” Pawła (banerów stanu %s)" % (
+                              awanse, ustap, ban.get("ProbaBanery") or 0))
+                else:
+                    punkt("S05", (ban.get("ProbaBanery") or 0) >= 1 and str(ban.get("ProbaBanerTekst", "")).startswith("LEVEL") and awanse >= 1,
+                          "awansów %s, banerów %s, ostatni %r (zrzut klatki/03_baner_awansu.jpg)" % (
+                              awanse, ban.get("ProbaBanery"), ban.get("ProbaBanerTekst")))
 
                 # ================================================================ S06 przegrana
                 prz = None
@@ -807,9 +819,12 @@ def main():
                         "średnie przesunięcie przed %.2f, po %.2f studs" % (zp["stal"], zp["e"], zpo["stal"], zpo["e"],
                                                                            zp["patrzyl"], zpo["patrzyl"],
                                                                            zp["srednie_przesuniecie"], zpo["srednie_przesuniecie"]))
-                # z reakcją 1,5 s część potworów odchodzi naprawdę (poza bramkę serwera) — wtedy ma być dymek, nie cisza
+                # z reakcją 1,5 s część potworów odchodzi naprawdę (poza bramkę serwera) — wtedy ma być dymek, nie cisza.
+                # Blokady po walce nie ma od D-107 (najkrótszy pokaz, swiat/las_pas_gra/testy/test_bez_przestojow.py):
+                # druga walka zaraz po pierwszej rusza — dymek wymagany tylko, gdy serwer drugą odmówił (30.11.2026)
+                dymek_ok = bool(kom.get("ostatni")) or bool(odm.get("druga"))
                 punkt("S09", zpo["e"] > 0 and zpo["walka"] >= zp["walka"] and zpo["walka"] >= 0.8 * zpo["e"]
-                      and bool(kom.get("ostatni")),
+                      and dymek_ok,
                       "E (po %.1f s od stanięcia przy potworze) zaczęło walkę: przed %d/%d (podpowiedź przy E %d, kamera z przodu %s), "
                       "po %d/%d (podpowiedź przy E %d, kamera z przodu %s, dymek przy nieudanych %d); dymek przy blokadzie: %r" % (
                           reakcja_m6, zp["walka"], zp["e"], zp["podpowiedz_przy_E"], zp["kamera_przod"], zpo["walka"], zpo["e"],
@@ -905,16 +920,21 @@ def main():
                           "(zmiana z serwera) %s: %s" % (pula0, "OK" if ok14 else "BŁĄD", opis14))
 
                 # ================================================================ S10 brak sygnału Bohater
+                # 30.11.2026 (przegląd gry): stan gracza jest, a bohatera brak → serwer potworów ODMAWIA walki
+                # („brak_postaci”), zamiast dawnej walki „auto” bez łupu (gracz walczył i nic nie dostawał)
+                przed10 = {"gracz": gracz_atr(), "stan": stan_licz(), "walka": ostatnia_walka()}
                 js(KOD["przemianuj"] % ("Bohater", "BohaterWylaczony"), "Server")
-                w10 = walka_w_strefie("s1")
+                w10 = walka_w_strefie("s1", proby=1)
+                nieudane10 = list(NIEUDANE)
                 js(KOD["przemianuj"] % ("BohaterWylaczony", "Bohater"), "Server")
-                ok10 = False
-                if w10:
-                    ow = str(w10["po"]["walka"].get("SerwerOstatniaWalka") or "")
-                    ok10 = ("/auto→" in ow and w10["po"]["stan"].get("LicznikLupow") == w10["przed"]["stan"].get("LicznikLupow")
-                            and w10["po"]["gracz"].get("Gold") == w10["przed"]["gracz"].get("Gold"))
-                zapisz("S10", {"walka": w10 and w10["po"]["walka"], "stan": w10 and [w10["przed"]["stan"], w10["po"]["stan"]]})
-                punkt("S10", ok10, "bez sygnału Bohater: %s (dawna reguła „auto”, bez łupu)" % (w10 and w10["po"]["walka"].get("SerwerOstatniaWalka")))
+                po10 = {"gracz": gracz_atr(), "stan": stan_licz(), "walka": ostatnia_walka()}
+                ok10 = (w10 is None and any("cel" in n for n in nieudane10) and po10["stan"].get("LicznikLupow") == przed10["stan"].get("LicznikLupow")
+                        and po10["gracz"].get("Gold") == przed10["gracz"].get("Gold")
+                        and po10["walka"].get("SerwerOstatniaWalka") == przed10["walka"].get("SerwerOstatniaWalka"))
+                zapisz("S10", {"walka": w10 and w10["po"]["walka"], "przed": przed10, "po": po10, "nieudane": nieudane10})
+                punkt("S10", ok10, "bez sygnału Bohater: walka %s, łupów %s→%s, Rybki %s→%s (ma być odmowa, bez łupu)" % (
+                    "ruszyła" if w10 else "odmówiona", przed10["stan"].get("LicznikLupow"), po10["stan"].get("LicznikLupow"),
+                    przed10["gracz"].get("Gold"), po10["gracz"].get("Gold")))
 
                 # ================================================================ S11 usunięcie kontenera StanGracza
                 js(KOD["usun_stan"], "Server")
@@ -925,7 +945,9 @@ def main():
                 ok11 = False
                 if w11:
                     ow = str(w11["po"]["walka"].get("SerwerOstatniaWalka") or "")
-                    ok11 = ("/auto→" in ow and "Bohater:" in str(panel11.get("tekst")) and "Twój" not in str(panel11.get("tekst"))
+                    # panel po angielsku od 29.11 („Hero:” zamiast „Bohater:”, „Your hero” zamiast „Twój bohater”)
+                    t11 = str(panel11.get("tekst"))
+                    ok11 = ("/auto→" in ow and ("Hero:" in t11 or "Bohater:" in t11) and "Your hero" not in t11 and "Twój" not in t11
                             and w11["po"]["gracz"].get("Gold") == w11["przed"]["gracz"].get("Gold"))
                 zapisz("S11", {"panel": panel11, "walka": w11 and w11["po"]["walka"]})
                 punkt("S11", ok11, "bez kontenera: panel %r, walka %s" % (panel11.get("tekst"), w11 and w11["po"]["walka"].get("SerwerOstatniaWalka")))

@@ -914,7 +914,8 @@ class TestStyku(unittest.TestCase):
         self.assertIn("przeniesF.OnInvoke = przeniesDoLasu", SERWER)
         self.assertIn("opcje.przelotPo", SERWER)
         st = czytaj(tc, "zrodla", "SerwerTeleportu.server.luau")
-        self.assertLess(st.index("przezUchwyt(gracz, kraina)"), st.index("punktPrzybycia(kraina, humanoid, korzen)\n"),
+        # 30.11.2026 (D-175): przezUchwyt dostaje też punkt w krainie (nil = zwykłe przybycie)
+        self.assertLess(st.index("przezUchwyt(gracz, kraina, punktDef)"), st.index("punktPrzybycia(kraina, humanoid, korzen)\n"),
                         "uchwyt musi być pytany przed zwykłymi punktami przybycia")
         self.assertIn("przelotPo = p.przelot_po_s", st)
 

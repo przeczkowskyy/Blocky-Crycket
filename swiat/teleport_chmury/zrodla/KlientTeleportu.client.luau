@@ -1504,6 +1504,11 @@ local function mozna(): (boolean, string?)
 	if not postac or not humanoid or humanoid.Health <= 0 or not korzen then
 		return false, "brak_postaci"
 	end
+	-- trening na macie (TreningAFK) kotwiczy postać — przeniesiona zostawała przyklejona w krainie (przegląd 30.11.2026);
+	-- zakotwiczona postać to też scenka albo przelot innego pakietu
+	if gracz:GetAttribute("TreningAFK") ~= nil or (korzen :: BasePart).Anchored then
+		return false, "postac_zajeta"
+	end
 	local kam = workspace.CurrentCamera
 	if not kam or kam.CameraType ~= Enum.CameraType.Custom or kam.CameraSubject ~= humanoid then
 		return false, "kamera_zajeta" -- np. trwa walka albo inna scenka

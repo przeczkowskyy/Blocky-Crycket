@@ -41,7 +41,9 @@ local NAZWY_KLAWISZY: { [Enum.KeyCode]: string } = {
 }
 
 -- Paweł 29.11: okienka były za duże („połowę modelu NPC zasłania”) — wszystkie wymiary w pikselach mnoży K.
-local K = 0.62
+-- Na dotyk większe (przegląd 30.11.2026: tabliczka miała ok. 37 px wysokości, zalecane minimum to ok. 44 px).
+local K_ZWYKLE, K_DOTYK = 0.62, 0.82
+local K = K_ZWYKLE
 local function px(n: number): number
 	return math.floor(n * K + 0.5)
 end
@@ -102,6 +104,7 @@ type Okno = { gui: BillboardGui, skala: UIScale, pasek: Frame?, polaczenia: { RB
 local okna: { [ProximityPrompt]: Okno } = {}
 
 local function zbuduj(prompt: ProximityPrompt, wejscie: Enum.ProximityPromptInputType): Okno
+	K = if wejscie == Enum.ProximityPromptInputType.Touch then K_DOTYK else K_ZWYKLE
 	local maObiekt = prompt.ObjectText ~= ""
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "PodpowiedzE"

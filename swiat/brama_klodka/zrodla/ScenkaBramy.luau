@@ -797,7 +797,9 @@ function S.odtworz(D, b, zamek, opcje)
 	if not opcje.bezPowrotu then
 		kam.CFrame = stare.cf
 		kam.FieldOfView = stare.fov
-		kam.CameraType = stare.typ
+		-- gdy scenka ruszyła w czasie innej (np. scena króla trzymała Scriptable), nie zostawiamy zamrożonej kamery
+		-- (przegląd 30.11.2026): Scriptable wraca jako Custom, jak w innych pakietach
+		kam.CameraType = if stare.typ == Enum.CameraType.Scriptable then Enum.CameraType.Custom else stare.typ
 	end
 	if dymekKotwica then
 		dymekKotwica:Destroy()

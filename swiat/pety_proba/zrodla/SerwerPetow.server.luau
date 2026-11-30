@@ -586,16 +586,33 @@ end
 
 ------------------------------------------------------------------ zdarzenia od klienta (bez liczb, z limitem)
 local ostatnie: { [Player]: number } = {}
+-- „czekaj” ma własny limit serii (przegląd 30.11.2026: bez limitu spam true/false przełączał atrybut gracza
+-- widoczny dla wszystkich klientów): najwyżej CZEKAJ_NA_S zmian na sekundę — szybkie true → false (walka odrzucona
+-- od razu) przechodzi, a „false” nie ginie; nie zabiera limitu innym poleceniom
+local ostatnieCzekaj: { [Player]: { od: number, ile: number } } = {}
+local CZEKAJ_NA_S = 8
 zdarzenia.OnServerEvent:Connect(function(gracz: Player, polecenie: any, a: any)
 	if type(polecenie) ~= "string" then
 		return
 	end
 	local t = os.clock()
 	local klucz = gracz
-	if ostatnie[klucz] and t - ostatnie[klucz] < D.limity.odstep_zdarzen_s and polecenie ~= "czekaj" then
-		return
+	if polecenie == "czekaj" then
+		local c = ostatnieCzekaj[klucz]
+		if not c or t - c.od >= 1 then
+			c = { od = t, ile = 0 }
+			ostatnieCzekaj[klucz] = c
+		end
+		c.ile += 1
+		if c.ile > CZEKAJ_NA_S then
+			return
+		end
+	else
+		if ostatnie[klucz] and t - ostatnie[klucz] < D.limity.odstep_zdarzen_s then
+			return
+		end
+		ostatnie[klucz] = t
 	end
-	ostatnie[klucz] = t
 	local ok, blad = pcall(function()
 		if polecenie == "lista" then
 			wyslijListe(gracz)
@@ -697,6 +714,7 @@ end
 Players.PlayerRemoving:Connect(function(gracz: Player)
 	zajety[gracz] = nil
 	ostatnie[gracz] = nil
+	ostatnieCzekaj[gracz] = nil
 	sprzedajeTeraz[gracz] = nil
 	ostatniaSprzedaz[gracz] = nil
 	-- zagroda: bez przychodu offline — po wyjściu nic się nie nalicza, po powrocie liczy się od nowa

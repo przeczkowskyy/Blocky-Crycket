@@ -159,10 +159,34 @@ local function poziom(): number
 	return if type(l) == "number" then l else 0
 end
 
+-- 30.11.2026 (przegląd gry): awans przychodzi zwykle w trakcie scenki walki, która na ten czas chowa ScreenGui
+-- (także HUD i ten ekran) — animacja grała wtedy niewidocznie. Czekamy, aż HUD i ten ekran znów są widoczne
+-- (najwyżej 60 s), i dopiero wtedy pokazujemy najwyższy poziom z kolejki. Stary baner stanu gracza ustępuje temu
+-- ekranowi (DaneStanu.baner.ustap_gui) i gra tylko dźwięk.
+local czekaNa: number? = nil
+local function widac(): boolean
+	local hud = player.PlayerGui:FindFirstChild("HUD")
+	return gui.Enabled and (hud == nil or not hud:IsA("ScreenGui") or hud.Enabled)
+end
+
 player:GetAttributeChangedSignal("Level"):Connect(function()
 	local teraz = poziom()
 	if gotowy and teraz > ostatni then
-		pokazAwans(teraz)
+		local juzCzeka = czekaNa ~= nil
+		czekaNa = math.max(czekaNa or 0, teraz)
+		if not juzCzeka then
+			task.spawn(function()
+				local t0 = os.clock()
+				while not widac() and os.clock() - t0 < 60 do
+					task.wait(0.25)
+				end
+				local p = czekaNa
+				czekaNa = nil
+				if p and widac() then
+					pokazAwans(p)
+				end
+			end)
+		end
 	end
 	ostatni = teraz
 end)

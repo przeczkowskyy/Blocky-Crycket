@@ -7,7 +7,8 @@
 		InvokeServer("stan")            → { odblokowane = { id, … }, zostalo = s do końca blokady, odstep = s }
 		InvokeServer("przenies", id, punkt?) → { ok = true, punkt = Vector3, patrz = Vector3, zrodlo = "…" }
 		                                  albo { ok = false, powod = "zamknieta" | "za_szybko" | "trwa" | "nieznana" |
-		                                         "brak_postaci" | "brak_punktu" | "za_duzo" | "zle_dane" | "blad" }
+		                                         "brak_postaci" | "brak_punktu" | "za_duzo" | "zle_dane" | "blad" |
+		                                         "postac_zajeta" | "odmowa_krainy" | "punkt_zamkniety" | "nieznany_punkt" }
 	Kontrole w tej kolejności: dane → limit próśb → przeniesienie w toku → blokada czasu (odstęp) → znana kraina →
 	odblokowana DLA TEGO GRACZA → żywa postać → punkt przybycia. Potem ta sama bezpieczna droga co w
 	swiat/biom_las/zrodla/TeleportLasu.server.luau: RequestStreamAroundAsync (okolica celu wczytana u gracza),
@@ -334,6 +335,8 @@ end
 -- swiat/las_pas_gra (Sygnaly/PrzeniesDoLasu), a jego pierwszy przelot kamery czeka przelot_po_s, aż skończy się
 -- nasze opadanie kamery (17.11.2026: bez tego przelot zaczynał się w połowie opadania). Odmowa uchwytu → zwykłe
 -- punkty niżej (gracz i tak trafia do lasu; przelot wtedy startuje sam, bez opóźnienia). Zwraca wynik albo nil.
+local ODMOWY_UCHWYTU = { brak_postaci = true, przelot_trwa = true, za_szybko = true, nieznany_punkt = true, zamkniete = true }
+
 local function przezUchwyt(gracz: Player, kraina: any, punkt: any?): any?
 	for _, p in kraina.przybycie do
 		if not p.uchwyt then
@@ -357,8 +360,10 @@ local function przezUchwyt(gracz: Player, kraina: any, punkt: any?): any?
 			return { ok = true, punkt = w.punkt, patrz = if typeof(w.patrz) == "Vector3" then w.patrz else w.punkt,
 				zrodlo = "uchwyt " .. p.gdy_jest .. "." .. p.uchwyt, wczytanie = os.clock() - t0 }
 		end
-		if ok and type(w) == "table" and w.powod == "brak_postaci" then
-			return { ok = false, powod = "brak_postaci" }
+		-- odmowa z zasad krainy (przelot trwa, za szybko, punkt za bramą / poza pasem, kraina zamknięta) to odmowa —
+		-- zwykły punkt przybycia omijałby te zasady (przegląd 30.11.2026); zapas tylko, gdy uchwyt nie działa (brak mapy, błąd)
+		if ok and type(w) == "table" and ODMOWY_UCHWYTU[w.powod] then
+			return { ok = false, powod = if w.powod == "brak_postaci" then "brak_postaci" else "odmowa_krainy" }
 		end
 		warn(PREFIKS .. "uchwyt " .. p.uchwyt .. " odmówił (" .. tostring(if ok and type(w) == "table" then w.powod else w)
 			.. ") — zwykły punkt przybycia")
@@ -398,6 +403,10 @@ local function przenies(gracz: Player, id: string, pid: string?): any
 	local korzen = postac and postac:FindFirstChild("HumanoidRootPart")
 	if not postac or not humanoid or humanoid.Health <= 0 or not korzen or not korzen:IsA("BasePart") then
 		return { ok = false, powod = "brak_postaci" }
+	end
+	-- postać zakotwiczona (trening na macie, scenka, przelot innego pakietu): nie przenosimy (przegląd 30.11.2026)
+	if gracz:GetAttribute("TreningAFK") ~= nil or korzen.Anchored then
+		return { ok = false, powod = "postac_zajeta" }
 	end
 	w.wTrakcie = true
 	local ok, wynik = pcall(function()

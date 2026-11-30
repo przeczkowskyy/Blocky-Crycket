@@ -1,7 +1,7 @@
 --[[
 	DaneWskazowek — WYGENEROWANE przez swiat/wskazowki_gry/dane.py z ustawienia.json. Nie edytuj
 	ręcznie: zmień ustawienia i uruchom dane.py.
-	Skrót danych: 785b4dad7f15
+	Skrót danych: 224805a22977
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -116,6 +116,9 @@ return {
 		wys_px = 40,
 		tekst_px = 18,
 		maks_szer_px = 640,
+		telefon_wys_px = 500,
+		telefon_szer_ulamek = 0.55,
+		telefon_tekst_px = 14,
 		margines_px = 16,
 		zamknij_px = 40,
 		zamknij_tekst = "×",
@@ -972,5 +975,5 @@ return {
 			{ x = 1500, z = -700, brama = 2034, wynik = "miasto" },
 		},
 	},
-	skrot = "785b4dad7f15",
+	skrot = "224805a22977",
 }

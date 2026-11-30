@@ -132,6 +132,10 @@ function L.steruj(b, x: any, z: any): boolean
 	if type(x) ~= "number" or type(z) ~= "number" or x ~= x or z ~= z then
 		return false
 	end
+	-- nieskończoność przechodziła test NaN, a inf/inf dawało NaN w pozycji potwora wspólnej zabawki (przegląd 30.11.2026)
+	if math.abs(x) > 1e3 or math.abs(z) > 1e3 then
+		return false
+	end
 	local d = dlug(x, z)
 	if d > 1 then
 		x, z = x / d, z / d

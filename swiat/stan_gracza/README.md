@@ -79,7 +79,7 @@ Inne pakiety NIE edytują `stan_gracza` — wpływają na bohatera i trzymają s
 - `Invoke("czytaj", gracz, pakiet)` → kopia tabeli albo `nil`.
 - `Invoke("zapisz", gracz, pakiet, tabela)` → `{ ok = true }` albo `{ ok = false, powod }`; `tabela = nil` usuwa wpis.
 - Dane leżą w `profil.pakiety[pakiet]` (profil wersja 3). Tylko liczby skończone, napisy, logiczne i tabele z nich;
-  klucze napisy albo liczby całkowite; najwyżej 2000 wartości, 8 poziomów zagłębienia, napis i klucz do 200 bajtów,
+  klucze napisy albo liczby całkowite; najwyżej 2000 wartości, 8 poziomów zagłębienia, napis i klucz do 600 bajtów (do 30.11.2026: 200),
   32 pakiety na gracza. Powody: `zly_typ`, `zla_liczba`, `zly_klucz`, `za_dlugi_napis`, `za_gleboko`, `za_duzo`,
   `zly_pakiet`, `za_duzo_pakietow`, `zly_gracz`. Zapis i odczyt robią kopię — zmiana tabeli po `zapisz` niczego nie
   zmienia w profilu.
@@ -89,7 +89,7 @@ Inne pakiety NIE edytują `stan_gracza` — wpływają na bohatera i trzymają s
 |---|---|---|
 | `Sygnaly/Bohater` (BindableFunction) | las → stan | `Invoke(gracz)` → opis postaci dla `Silnik.symuluj` albo `nil` |
 | `Sygnaly/PrzyznajLup` (BindableFunction) | las → stan | `Invoke(gracz, { lup = walka.lup, wynik, czas = walka.czas, zrodlo = "LasPotwory" \| "LasPasGra" \| "BagnoPasGra", gatunek, poziom })` → `{ ok = true }` \| `{ ok = false, powod }` |
-| `Sygnaly/SterowanieSerwera` (BindableFunction) | testy | `"stan", gracz?` · `"zgodnosc"` · `"publikuj", gracz?` · `"bohater", gracz?` · `"przyznaj", gracz, lup` |
+| `Sygnaly/SterowanieSerwera` (BindableFunction) | testy | `"stan", gracz?` · `"zgodnosc"` · `"publikuj", gracz?` · `"bohater", gracz?` · `"przyznaj", gracz, lup` · `"nagroda", gracz, lup, zrodlo` (nagroda spoza walki, np. questy: bez premii peta i Kowala, bez liczników walk; źródła w `nagrody.zrodla`) |
 | `Sygnaly/WydajZloto` (BindableFunction, 17.11) | pakiet → stan | `Invoke(gracz, { ile, zrodlo = kontener z listy D.wydatki.zrodla, cel })` → `{ ok = true, zloto, ile, licznik }` \| `{ ok = false, powod ("za_malo" + brakuje, zloto, ile \| "zla_kwota" \| "zle_zrodlo" \| "zly_cel" \| "zly_gracz") }` — nigdy poniżej zera |
 | `Sygnaly/Pety` (BindableFunction, 17.11) | pety → stan | `"kup", gracz, { ile, zrodlo, cel, pet, premia }` (wydatek + kopia peta w jednym wywołaniu) · `"aktywny", gracz, { pet, premia }` \| `{ odstaw = true }` · `"stan", gracz` · `"przychod", gracz, { ile, zrodlo, cel }` → `{ ok, zloto, ile }` (25.11.2026: Rybki spoza walki — zagroda petów; źródło z listy `PAKIETY_PRZYCHODOW`, kwota 1…`D.przychody.kwota_maks`, dopisane do `Gold` jak łup, bez premii z modyfikatorów i bez licznika walk) · `"sprzedaj", gracz, { pety = { [id] = n }, ile, zrodlo, cel }` → `{ ok, zloto, ile, kopie }` (26.11.2026: sprzedaż petów — kopie zabrane i Rybki dopisane jednym wywołaniem; za mało kopii → `nie_masz`, ostatnia kopia peta za graczem → `aktywny`, nic nie zmienione; źródło i kwota jak przy `przychod`) |
 | `Zdalne/ZdarzeniaStanu` (RemoteEvent) | serwer → klient | `"awans", poziom, ile` · `"premia", zloto, doswiadczenie, pet` (dodatek peta w pokazanym łupie — czyta go klient `swiat/pety_proba`) · `"przegrana", kara, doswiadczenie` (kara za przegraną w pokazanym łupie — napis `KlientStanu`) · `"brak_punktow"` („+” bez punktu cofnięty) · `"gemy_straznika", n` (Gemy za pierwsze pokonanie strażnika) |

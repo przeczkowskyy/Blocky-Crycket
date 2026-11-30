@@ -432,7 +432,7 @@ return {
 			nazwa = "Moss Snail",
 			wzorzec = "Pet_mchowy_slimak",
 			wysokosc = 14.4,
-			promien = 5.88,
+			promien = 6.0,
 			stopien = 2,
 		},
 		{
@@ -440,7 +440,7 @@ return {
 			nazwa = "Leaf Fox",
 			wzorzec = "Pet_lisciolis",
 			wysokosc = 6.0,
-			promien = 2.38,
+			promien = 2.0,
 			stopien = 2,
 		},
 		{
@@ -464,7 +464,7 @@ return {
 			nazwa = "Dragonfly",
 			wzorzec = "Pet_wazeczka",
 			wysokosc = 6.0,
-			promien = 2.5,
+			promien = 2.0,
 			stopien = 3,
 		},
 		{
