@@ -9,6 +9,7 @@
 	- Mapa: plaster heksów, przeciąganie myszką / palcem, kółko myszy albo szczypanie = zoom.
 	  Stany heksa: kupiony w całości (niebieski, MAX), kupiony częściowo (ciecz do poziomu), dostępny (cena),
 	  zakryty „?”, „SOON” (widać, nie da się kupić).
+	- Zamykanie: tylko X (albo ponowne „Skills” w HUD) — kliknięcie tła ani mapy okna nie zamyka.
 	- Podpowiedź: dymek przy heksie po najechaniu (na telefonie po dotknięciu) — bez paska na dole.
 	- Ulepszenie: PRZYTRZYMANIE heksa. Diamenty lecą strumieniem do heksa, ciecz rośnie falującą powierzchnią
 	  i chlapie przy każdym diamencie; po napełnieniu rozbłysk, fala i iskry, a przy pełnym heksie fajerwerki.
@@ -145,7 +146,7 @@ local backdrop = new("TextButton", { Name = "Backdrop", Size = UDim2.fromScale(1
 backdrop:SetAttribute("BezDzwieku", true)
 
 local outer = new("Frame", { Name = "Panel", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.535),
-	Size = UDim2.fromScale(0.86, 0.84), BackgroundColor3 = INK, BorderSizePixel = 0 }, gui)
+	Size = UDim2.fromScale(0.86, 0.84), BackgroundColor3 = INK, BorderSizePixel = 0, Active = true }, gui)
 new("UIAspectRatioConstraint", { AspectRatio = 1.7 }, outer)
 new("UICorner", { CornerRadius = UDim.new(0.055, 0) }, outer)
 local panelScale = new("UIScale", {}, outer)
@@ -904,13 +905,9 @@ end)
 closeButton.MouseLeave:Connect(function()
 	TS:Create(closeScale, QUICK, { Scale = 1 }):Play()
 end)
+-- Paweł 30.11: okno zamyka TYLKO X (i ponowne SKILLS w HUD). Wcześniej zamykało je kliknięcie tła — a że mapa nie
+-- zatrzymuje kliknięć, każde puszczenie myszy na plastrze trafiało w tło i okno znikało w trakcie przeciągania.
 closeButton.Activated:Connect(close)
-backdrop.Activated:Connect(close)
-UIS.InputBegan:Connect(function(input, processed)
-	if not processed and gui.Enabled and input.KeyCode == Enum.KeyCode.Escape then
-		close()
-	end
-end)
 
 ------------------------------------------------------------ zmiany stanu z serwera
 local function refresh()
