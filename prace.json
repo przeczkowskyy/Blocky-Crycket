@@ -2,6 +2,25 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-11-30T11:55:52+01:00",
- "prace": []
+ "aktualizacja": "2026-11-30T12:05:07+01:00",
+ "prace": [
+  {
+   "id": "teleport-stref",
+   "tytul": "Teleport do stref w krainie (D-175)",
+   "stan": "w_toku",
+   "start": "2026-11-30T12:05:07+01:00",
+   "koniec_szacowany": "2026-11-30T14:30:00+01:00",
+   "aktualizacja": "2026-11-30T12:05:07+01:00",
+   "obszary": [
+    "studio:TeleportChmury",
+    "studio:LasPasGra",
+    "studio:BagnoPasGra",
+    "studio:DzunglaPasGra",
+    "swiat/teleport_chmury/**",
+    "swiat/las_pas_gra/zrodla/SerwerPasa.server.luau"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
