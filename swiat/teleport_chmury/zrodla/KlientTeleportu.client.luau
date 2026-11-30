@@ -1110,6 +1110,11 @@ local function wybierzPunkt(k: Kraina): any
 			ustawFlagi(k, dt)
 		end
 	end
+	-- etykiety tylko w czasie wyboru: przy nurkowaniu i opadaniu nie zostają na ekranie (film 30.11.2026);
+	-- chorągiewki 3D zostają, bo kamera nurkuje ku wybranej
+	for _, f in flagi do
+		f.napis:Destroy()
+	end
 	return wynik
 end
 
