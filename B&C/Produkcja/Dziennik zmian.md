@@ -25,6 +25,48 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Raport w panelu:** „Sesja główna 2026-11-30 — do zatwierdzenia” (rodzaj: pytanie). Nic nie commitowano.
 - **Pliki:** `B&C/Produkcja/Sesja główna 2026-11-30 — zapis ustaleń.md` (nowy), `Rejestr decyzji.md`, `Pytania otwarte.md`, `Zadania.md`, `Sesje główne.md`, `Dziennik zmian.md`.
 
+## 2026-11-30 · Panel (ludzie)
+- Karol Balucki: omówiony temat sesji: Balans i tempo gry (pytanie 125, pytanie 126, pytanie 117; D-185, D-165) ([[Sesje główne]])
+- Karol Balucki: omówiony temat sesji: Przedmioty i kowal (pytanie 134, pytanie 135, pytanie 136, pytanie 137; D-182, D-184, D-186, D-187) ([[Sesje główne]])
+- Karol Balucki: omówiony temat sesji: Bramy krain i odblokowanie Teleportu (pytanie 139, pytanie 131, pytanie 132, pytanie 133; D-188) ([[Sesje główne]])
+- Karol Balucki: omówiony temat sesji: Pety i zagroda (pytanie 103, pytanie 113, pytanie 116) ([[Sesje główne]])
+- Karol Balucki: omówiony temat sesji: Trening, trener i drzewko umiejętności (pytanie 109, pytanie 115, pytanie 119) ([[Sesje główne]])
+- Karol Balucki: omówiony temat sesji: Postacie i stroje (pytanie 112, pytanie 121) ([[Sesje główne]])
+- Karol Balucki: omówiony temat sesji: Porządki w Studio (pytanie 130, pytanie 138) ([[Sesje główne]])
+- Karol Balucki: omówiony temat sesji: Marketing: konto klipów (pytanie 107; D-126) ([[Sesje główne]])
+- Karol Balucki: omówiony temat sesji: Poradnik (tutorial) i pierwsza godzina gracza: czym gracz zajmuje się najpierw, ile ekranów przed… ([[Sesje główne]])
+- Karol Balucki: omówiony temat sesji: Lochy w pierwszej wersji i termin pierwszej publicznej wersji (pytanie 106; D-149) ([[Sesje główne]])
+- Karol Balucki: decyzja D-187 zatwierdzona ([[Rejestr decyzji]])
+- Karol Balucki: odpowiedź na pytanie 137 (rozstrzygnięte decyzjami: D-187 zatwierdzona) ([[Pytania otwarte]])
+- Karol Balucki: odpowiedź na pytanie 136 ([[Pytania otwarte]])
+- Karol Balucki: decyzja D-186 oznaczona jako nieaktualna ([[Rejestr decyzji]])
+- Karol Balucki: odpowiedź na pytanie 134 ([[Pytania otwarte]])
+- Karol Balucki: decyzja D-182 oznaczona jako nieaktualna ([[Rejestr decyzji]])
+- Karol Balucki: odpowiedź na pytanie 138 ([[Pytania otwarte]])
+- Karol Balucki: odpowiedź na pytanie 139 ([[Pytania otwarte]])
+- Karol Balucki: decyzja D-188 oznaczona jako nieaktualna ([[Rejestr decyzji]])
+- Karol Balucki: odpowiedź na pytanie 135 ([[Pytania otwarte]])
+- Karol Balucki: decyzja D-184 oznaczona jako nieaktualna ([[Rejestr decyzji]])
+- Karol Balucki: odpowiedź na pytanie 131 ([[Pytania otwarte]])
+- Karol Balucki: odpowiedź na pytanie 130 ([[Pytania otwarte]])
+- Karol Balucki: odpowiedź na pytanie 126 ([[Pytania otwarte]])
+- Karol Balucki: odpowiedź na pytanie 125 ([[Pytania otwarte]])
+- Karol Balucki: odpowiedź na pytanie 103 ([[Pytania otwarte]])
+- Paweł (Telegram): decyzja D-187 potwierdzona: zgoda (zatwierdzona przez Karol Balucki 2026-11-30), przez Telegram ([[Rejestr decyzji]])
+- Karol Balucki: decyzja D-191 oznaczona jako nieaktualna ([[Rejestr decyzji]])
+- Karol Balucki: decyzja D-190 zatwierdzona ([[Rejestr decyzji]])
+- Karol Balucki: decyzja D-189 oznaczona jako nieaktualna ([[Rejestr decyzji]])
+- Karol Balucki: decyzja D-185 oznaczona jako nieaktualna ([[Rejestr decyzji]])
+- Karol Balucki: decyzja D-183 oznaczona jako nieaktualna ([[Rejestr decyzji]])
+- Karol Balucki: decyzja D-181 oznaczona jako nieaktualna ([[Rejestr decyzji]])
+- Karol Balucki: decyzja D-180 oznaczona jako nieaktualna ([[Rejestr decyzji]])
+- Karol Balucki: decyzja D-179 oznaczona jako nieaktualna ([[Rejestr decyzji]])
+- Karol Balucki: decyzja D-178 oznaczona jako nieaktualna ([[Rejestr decyzji]])
+- Karol Balucki: decyzja D-177 oznaczona jako nieaktualna ([[Rejestr decyzji]])
+- Karol Balucki: decyzja D-176 oznaczona jako nieaktualna ([[Rejestr decyzji]])
+- Karol Balucki: decyzja D-175 oznaczona jako nieaktualna ([[Rejestr decyzji]])
+- Karol Balucki: decyzja D-174 oznaczona jako nieaktualna ([[Rejestr decyzji]])
+- Paweł (Telegram): decyzja D-190 potwierdzona: zgoda (zatwierdzona przez Karol Balucki 2026-11-30), przez Telegram ([[Rejestr decyzji]])
 
 ## 2026-11-30 · Claude Code u Karola (agenda sesji z otwartych pytań; ocena gry odłożona)
 - **Skąd:** Karol 30.11 ok. 19:00 na czacie: „Nie rób oceny gry teraz - jeszcze nie jest skończona”, prośba o link do panelu dla Pawła przed rozmową oraz o listę aktualnych pytań w zakładce Sesja, bo wolą je omówić słownie niż odpowiadać w formularzu.
@@ -191,6 +233,8 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Sprawdzone w Play:** po założeniu Grove Fawn i Acorny oba modele idą za graczem (2,6 studa w prawo i w lewo, 3,2 za plecami). Testy pakietu petów 53 z 54 (`test_2c` — brak plików z Blendera na tym komputerze, jak przedtem). **Nie sprawdzone w Play:** zdjęcie peta ze slotu 2 i zamiana slotów (Paweł zatrzymał grę), widok u drugiego gracza.
 - **Pokaz legendarnego dla kolegi:** odegrany raz przy leśnym jajku haczykiem `JajkoTestPokazu` (Grove Fawn) — bez zakupu, gracz nic nie dostał.
 
+## 2026-11-29 · Panel (ludzie)
+- Paweł (gość panelu): odpowiedź na pytanie 127 ([[Pytania otwarte]])
 
 ## 2026-11-29 · Claude Code u Karola (niebo kreskówkowe, tekstury krain bez szwów, dźwięk kliknięć)
 - **Skąd:** sesja główna 29.11 18:50 (Karol: „walić standardowe niebo Roblox i dodać jakieś ciekawsze… kreskówkowy styl”; Paweł o teksturach map: „posklejał wokół siebie… albo je naprawić, jak się da”; Karol: „pogliczowane jest mocno”; Karol: „żeby po kliknięciach był jakiś taki dźwięk… zakładki do zakładki”) i polecenie Karola 19:30 „Leć od razu wszystko po kolei”, 20:00 „Tak - zrób wszystko co konieczne” (zgoda też na zatrzymanie jego Play w Studio).
@@ -854,6 +898,9 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - Karol Balucki: omówiony temat sesji: Co znaczy „dokończyć B&C”: zakres i data pierwszej publicznej wersji (D-035, D-139; pytanie 90) ([[Sesje główne]])
 - Karol Balucki: omówiony temat sesji: Pierwsza próba B&C z ludźmi spoza zespołu: kiedy i jakie progi (D-128, D-023; pytanie 20) ([[Sesje główne]])
 - Karol Balucki: omówiony temat sesji: Rzadkość przedmiotów: Paweł i Karol mówią co innego (pytanie 96; D-142) ([[Sesje główne]])
+- Paweł (Telegram): decyzja D-125 potwierdzona: zgoda (zatwierdzona przez Karol Balucki 2026-11-25), przez Telegram ([[Rejestr decyzji]])
+- Paweł (Telegram): decyzja D-126 potwierdzona: zgoda (zatwierdzona przez Karol Balucki 2026-11-25), przez Telegram ([[Rejestr decyzji]])
+- Paweł (Telegram): decyzja D-144 potwierdzona: zgoda (zatwierdzona przez Karol Balucki 2026-11-25), przez Telegram ([[Rejestr decyzji]])
 
 ## 2026-11-25 · Claude Code u Karola (panel: pulpit osobno dla każdej gry; start prac nad miastem i muzyką)
 - **Panel:** Karol: „Chcę, żeby dashboard był per gra robiony”. Agent na Opus (ok. 0,3–0,55 mln tokenów, 40 min) dodał przełącznik gier i przypisanie pytań, decyzji, zadań i raportów do gry; opis w [[Panel zespołu]]. Testy panelu: 23 nowe, cała paczka bez błędów.

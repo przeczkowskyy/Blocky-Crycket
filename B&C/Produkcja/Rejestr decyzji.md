@@ -569,13 +569,13 @@ Karol [18:31]: przyciski i interfejs Pet Areny zrobi Paweł w Higgsfield i Figmi
 Karol [18:31], sam na sesji: agent może wykonywać jego polecenia o Pet Arenie bez wiedzy Pawła, bo to jego pomysł i jego projekt. Stoi w sprzeczności z D-043 (jedna osoba decyduje, druga potwierdza — ustalone przez obu na sesji 14.11); wyjątku dla jednej gry nie wprowadza jedna osoba. Do czasu decyzji nic się nie zmienia: polecenia Karola są zleceniami pracy, jego decyzje roboczymi ustaleniami z jednym podpisem, a Paweł widzi wszystko w panelu i w repozytorium. Uwaga agenta (D-114): wyjątek nie jest potrzebny do pracy — agent już dziś buduje na decyzjach z samym podpisem Karola (D-118); zmieniłby tylko to, że Paweł nie mógłby ich cofnąć, a Paweł ma robić interfejs tej gry (D-123). Konflikt opisuje pytanie 79 w [[Pytania otwarte]].
 
 ### D-125 Raporty: krótki film z gry jako standard
-✅ zatwierdzona · proces / raporty · 2026-11-21 · źródło: [[Sesja główna 2026-11-21 — zapis ustaleń]] · zaproponował: Karol (na sesji głównej, bez podpisu), zapisał: Claude Code · zdecydował: Karol Balucki 2026-11-25
+✅ zatwierdzona · proces / raporty · 2026-11-21 · źródło: [[Sesja główna 2026-11-21 — zapis ustaleń]] · zaproponował: Karol (na sesji głównej, bez podpisu), zapisał: Claude Code · zdecydował: Karol Balucki 2026-11-25 · potwierdził: Paweł 2026-11-25
 Karol [18:29] o filmie demo Pet Areny wysłanym na telefon: bardzo fajny styl raportowania; jeśli nie zużywa zbyt wielu tokenów, ma być standardem. Zmienia jego prośbę z 15.11 („wystarczą zrzuty”, bo filmy zabierały czas). Koszt jednego filmu ok. 40 s: ok. 5 minut pracy Studio i jedna plansza klatek do obejrzenia przez agenta. Propozycja agenta (D-114, zgoda z poprawką): jeden krótki film (20–40 s) przy każdym większym wdrożeniu gry, przy drobnych poprawkach same zrzuty. Zob. [[Panel zespołu]].
 
 Gra: wspolne
 
 ### D-126 Marketing: konto klipów z wirtualnymi streamerami — wersja jawna
-✅ zatwierdzona · marketing · 2026-11-21 · źródło: pomysł Karola na czacie 21.11; wersję jawną zaproponował Claude Code · zdecydował: Karol Balucki 2026-11-25
+✅ zatwierdzona · marketing · 2026-11-21 · źródło: pomysł Karola na czacie 21.11; wersję jawną zaproponował Claude Code · zdecydował: Karol Balucki 2026-11-25 · potwierdził: Paweł 2026-11-25
 Karol: ogólnorobloxowe konto na Instagramie i TikToku z klipami, w których streamerzy stworzeni w Higgsfield reagują na gry Roblox — wiele gier i postaci, w tym nasza gra; konto miałoby wyglądać jak zbiór momentów z cudzych streamów. Agent (D-114): format dobry i realny, ale nie w wersji udawanej — realistyczne postacie AI trzeba oznaczać (zasady TikToka i Instagrama), a ukryta promocja własnej gry to nieuczciwa praktyka; widzami są w dużej części dzieci. Proponowana wersja: ci sami wirtualni streamerzy jawnie jako postacie AI, nasza gra oznaczona jako nasza, próba 15 klipów z progami. Opis: [[Konto klipów z wirtualnymi streamerami — pomysł]]. Praca w osobnej sesji (`/marketing`).
 
 ### D-127 Pet Arena: sterowanie petem, 6 petów i dwa zwroty przed testem
@@ -679,7 +679,7 @@ Po wyborze rasy gracz porusza się po świecie **modelem swojej rasy** (np. demo
 Uwaga agenta (D-114): zgoda. Modele ras mają ten sam szkielet R15 i te same klipy co bohaterowie klas (`RASY.md` pkt 1), więc zamiana jest technicznie tania, a animacje treningu AFK z gałęzi `pawel/diamenty-afk` już działają na każdym szkielecie R15. Rasa staje się wtedy widoczną tożsamością gracza (lepsze dla pokazywania się innym), a klasę trzeba będzie pokazać inaczej — bronią i strojem z przymierzalni. Zmienię zdanie, jeśli gracze w próbie będą mylić klasy innych graczy.
 
 ### D-144 Skalowanie statystyk: limit szansy na krytyk i redukcji obrażeń
-✅ zatwierdzona · balans walki · 2026-11-23 · źródło: prośba Pawła w Claude Code 23.11 („przeskalować statystyki, żeby postać nie waliła cały czas krytyków, np. max 50%”) · zaproponował: Paweł (kierunek), Claude Code (wzór) · zdecydował: Karol Balucki 2026-11-25
+✅ zatwierdzona · balans walki · 2026-11-23 · źródło: prośba Pawła w Claude Code 23.11 („przeskalować statystyki, żeby postać nie waliła cały czas krytyków, np. max 50%”) · zaproponował: Paweł (kierunek), Claude Code (wzór) · zdecydował: Karol Balucki 2026-11-25 · potwierdził: Paweł 2026-11-25
 Szansa na trafienie krytyczne i redukcja obrażeń rosną z malejącym przyrostem i nigdy nie przekraczają limitu: krytyk najwyżej 50%, redukcja obrażeń najwyżej 75%. Propozycja wzoru: krytyk = 50% · Szczęście / (Szczęście + 30), redukcja = 75% · Pancerz / (Pancerz + 160) — przy dzisiejszych wartościach startowych daje to samo co teraz (10 Szczęścia ≈ 12,5%, 10 Pancerza ≈ 4,4%), a 134 Szczęścia daje ok. 41% zamiast 167,5%. Rozstrzyga pytanie 92 w [[Pytania otwarte]].
 
 Uzasadnienie — Paweł, 2026-11-23: przy 134 Szczęścia okno ekwipunku pokazuje 167,50% szansy na krytyk. Uwaga agenta (D-114), zgoda: dziś okno liczy Szczęście × 1,25% i Pancerz × 0,44% bez limitu (redukcja przekroczy 100% przy ok. 230 Pancerza), a walka w `StanGracza` Karola ma własne liczby — oba miejsca trzeba spiąć jednym wzorem, inaczej okno pokazuje co innego niż walka. Zmienię zdanie, jeśli Karol ma już w walce własne limity, które lepiej po prostu pokazać w oknie.
@@ -925,13 +925,13 @@ Gra: bc
 - Uwaga agenta (D-114): zgoda z poprawką — wspólna zbroja to mniej grafiki, każdy łup przydaje się każdemu graczowi i prostszy handel; broń musi zostać pod klasę, bo od niej zależą animacje ataku. Ryzyko: wszyscy w jednym najlepszym zestawie — przeciwwaga: zestawy różnią się statystykami (np. zestaw „mądry” daje Inteligencję, „zwinny” Zręczność), więc klasa wybiera swój, choć nie musi. Zestawy według krainy są zgodne z D-142, o ile kraina = przedział poziomów.
 
 ### D-174 Fontanna: wrzucasz Rybki — historia, czasem przedmiot, potem zadania
-💡 propozycja · game design / miasteczko · 2026-11-29 · źródło: Karol na czacie 29.11 po graniu w Studio („Będzie ona miała funkcję, że możesz wrzucić tam pewną ilość rybek i usłyszeć jakąś historię. No i zamiast tej historii czasem może wydropić jakiś item albo coś. Do tego też mogą być questy”) · zaproponował: Karol (pomysł, bez podpisu), zapisał: Claude Code
+🗃️ nieaktualna · game design / miasteczko · 2026-11-29 · źródło: Karol na czacie 29.11 po graniu w Studio („Będzie ona miała funkcję, że możesz wrzucić tam pewną ilość rybek i usłyszeć jakąś historię. No i zamiast tej historii czasem może wydropić jakiś item albo coś. Do tego też mogą być questy”) · zaproponował: Karol (pomysł, bez podpisu), zapisał: Claude Code · oznaczył: Karol Balucki 2026-11-30
 Gra: bc
 - Fontanna (dziś studnia na placu miasteczka) przyjmuje Rybki; zwykle opowiada krótką historię świata, czasem zamiast niej daje przedmiot; później może dawać zadania.
 - Uwaga agenta (D-114): zgoda — to tani „pochłaniacz” Rybek (dziś na końcu gry zostaje ok. 15% nieużytych) i powód, żeby wrócić do miasteczka. Losowy przedmiot za walutę z gry jest dozwolony; gdyby kiedyś szło za Robux, Roblox wymaga pokazania szans przed zakupem. Do ustalenia: cena wrzutu, szansa na przedmiot, ile historii na start.
 
 ### D-175 Teleport do punktów w krainie (strefy, Strażnik)
-💡 propozycja · game design / teleport · 2026-11-29 · źródło: Karol na czacie 29.11 po graniu („żeby nie było jeszcze takiego rozwidlenia do tepania się konkretnie do muchomorków, konkretnie do bossa… znów muszę przejść całą tą ścieżkę, co może być trochę nużące dla gracza”) · zaproponował: Karol („zastanawiam się”), zapisał: Claude Code
+🗃️ nieaktualna · game design / teleport · 2026-11-29 · źródło: Karol na czacie 29.11 po graniu („żeby nie było jeszcze takiego rozwidlenia do tepania się konkretnie do muchomorków, konkretnie do bossa… znów muszę przejść całą tą ścieżkę, co może być trochę nużące dla gracza”) · zaproponował: Karol („zastanawiam się”), zapisał: Claude Code · oznaczył: Karol Balucki 2026-11-30
 Gra: bc
 - Po wyborze krainy w Teleporcie gracz wybiera punkt: początek, strefy potworów (np. Muchomorniki, Troll) albo Strażnika.
 - Uwaga agenta (D-114): zgoda z poprawką — punkty odblokowywać dopiero po dojściu do nich pieszo pierwszy raz, żeby pierwsze przejście krainy (cutscenka, kolejne strefy) zostało; potem skrót oszczędza powtarzanie drogi po zakupach.
@@ -939,7 +939,7 @@ Gra: bc
 - Dopisek 30.11 (agent Karola; nie podpis — status bez zmian): zrobione w Studio. W Teleporcie po wyborze Lasu, Bagna albo Dżungli są chorągiewki: Start, cztery strefy i Strażnik. Punkt otwiera się po pierwszym dojściu pieszo, tak jak w uwadze agenta wyżej, a zapis idzie do profilu. Wariant „wszystkie od razu” to jedno pole w `swiat/teleport_chmury/krainy.json`. W sesji głównej 29.11 padło: „D-175: tak, teleport do stref w krainie trzeba dorobić” (notatki sesji). Podpis decyzji należy do ludzi. Zob. [[Dziennik zmian]] 30.11.
 
 ### D-176 Pokaz rzadkości przy wykluciu: legendarny i epicki pet
-💡 propozycja · game design / pety · 2026-11-29 · źródło: Paweł na czacie 29.11 („zróbmy też jakąś zajebistą kreskówkową animację przy trafieniu legendarnego peta i jakąś trochę słabszą dla epickiego”)
+🗃️ nieaktualna · game design / pety · 2026-11-29 · źródło: Paweł na czacie 29.11 („zróbmy też jakąś zajebistą kreskówkową animację przy trafieniu legendarnego peta i jakąś trochę słabszą dla epickiego”) · oznaczył: Karol Balucki 2026-11-30
 Gra: bc
 - Trafienie epickiego albo legendarnego peta dostaje w scence jajka własny pokaz; legendarny jest wyraźnie mocniejszy (ściemnienie i najazd kamery, biały błysk, wstrząs, wirujące słońce z promieni, fale, napis „LEGENDARY!” litera po literze, dymki, konfetti), epicki mniejszy (błysk w kolorze, małe słońce, napis „EPIC!”).
 - Pospolity, niepospolity i rzadki pet — scenka bez zmian.
@@ -948,7 +948,7 @@ Gra: bc
 - Dopisek 29.11 wieczorem (agent Karola, polecenie Karola „leć wszystko” — pytanie 128, wariant b): rzadki pet po wyłonieniu robi popis z modelu, dymek peta, fala w chwili uderzenia i brakujące dźwięki z arkusza efektów gry. Status bez zmian.
 
 ### D-177 Pety jajka Dżungli w nowym wyglądzie (przebudowa Pawła)
-💡 propozycja · art / pety · 2026-11-29 · źródło: Paweł na czacie 29.11 („popraw te pety z jajka dżungli, ulepsz je i potem zaimplementuj zmienione pety do gry”)
+🗃️ nieaktualna · art / pety · 2026-11-29 · źródło: Paweł na czacie 29.11 („popraw te pety z jajka dżungli, ulepsz je i potem zaimplementuj zmienione pety do gry”) · oznaczył: Karol Balucki 2026-11-30
 Gra: bc
 - Pięć petów Dżungli dostaje dopracowane, obłe modele z pozą i jednym żartem: Pineapplet-urlopowicz, śpiący Lazy Sloth, Toucanet-odkrywca, Ruin Idol z lewitującą głową, Jaguar Cub.
 - Kości, klipy, statystyki i szanse bez zmian — zmienia się tylko wygląd.
@@ -957,7 +957,7 @@ Gra: bc
 - Dopisek 29.11 (zapis agenta Karola z sesji głównej 18:59, nie podpis): Karol: „niechaj wgra wszystkie te pety, które zrobiłeś i przygotowałeś, bez problemu” — limit części peta w teście podniesiony do 150, plansze z Blendera odświeżone; status zmienia tylko podpis w panelu.
 
 ### D-178 Miasteczko po sesji 29.11: siłownia na placu, wyższe budynki, duży portal, questy u karczmarza, większa zagroda
-💡 propozycja · świat 3D / game design · 2026-11-29 · źródło: sesja głosowa Karola i Pawła 29.11 18:50–19:03 (zapis lokalnie w panelu) · zaproponowali: Karol i Paweł (na głos, bez podpisu), zapisał: Claude Code
+🗃️ nieaktualna · świat 3D / game design · 2026-11-29 · źródło: sesja głosowa Karola i Pawła 29.11 18:50–19:03 (zapis lokalnie w panelu) · zaproponowali: Karol i Paweł (na głos, bez podpisu), zapisał: Claude Code · oznaczył: Karol Balucki 2026-11-30
 Gra: bc
 - Siłownia (Training Center): stanowiska AFK na otwartym placu 46 × 42 st obok budynku trenera, bez ścian i dachu, co 15 st, gracz trenuje twarzą ku miastu; rzucający pomidorami to NPC; w trakcie treningu bez podpowiedzi „Train …”, wzmocnienie jako „X2”.
 - Budynki w miasteczku wyższe i masywniejsze (drugie piętro, wyższe dachy), parter i wnętrza bez zmian.
@@ -968,7 +968,7 @@ Gra: bc
 - Uwaga agenta (D-114): wyższe budynki dokładają ok. 1200 części (miasteczko 5997 → 7450, cel 8000) — przed wydaniem zmierzyć klatkę na telefonie; gdy będzie ciężko, najpierw odchudzić domy kulis (drugie piętra tylko od strony placu).
 
 ### D-179 Pety jajek Lasu i Bagna w nowym wyglądzie (podglądy Pawła)
-💡 propozycja · art / pety · 2026-11-29 · źródło: Paweł (podgląd petów Lasu, „wersja 1”; arkusze petów Bagna) i Karol na sesji głównej 29.11 18:59 („niechaj wgra wszystkie te pety, które zrobiłeś i przygotowałeś, bez problemu”) — zapis agenta, nie podpis
+🗃️ nieaktualna · art / pety · 2026-11-29 · źródło: Paweł (podgląd petów Lasu, „wersja 1”; arkusze petów Bagna) i Karol na sesji głównej 29.11 18:59 („niechaj wgra wszystkie te pety, które zrobiłeś i przygotowałeś, bez problemu”) — zapis agenta, nie podpis · oznaczył: Karol Balucki 2026-11-30
 Gra: bc
 - Dziesięć petów jajek Lasu i Bagna buduje się z brył podglądów Pawła (`PetLasuPodglad`, `PetyBagnaPodglad`) — Acorny-rycerz, Mossy Snail-wyścigowiec, Leaf Fox-ninja, Glow Owl w kapeluszu, Grove Fawn z pisklęciem w porożu; Cattail, Lily Turtle, Dragonfly, Wisp, Pearl Otter według arkuszy.
 - Kości, klipy, statystyki i szanse bez zmian; efekty z podglądu jelonka (krąg, kwiaty, snopy, duszki, motyle) robi gra przy pecie (D-180), nie model.
@@ -976,7 +976,7 @@ Gra: bc
 - Uwaga agenta (D-114): pety mają 45–132 części; przy 12 graczach i pełnej zagrodzie do ok. 2500 ruchomych części u klienta — do zmierzenia na telefonie; tańsza droga: siatka z Blendera na kość.
 
 ### D-180 Rzadkie pety w grze: popis i efekty rzadkości
-💡 propozycja · game design / pety · 2026-11-29 · źródło: zadanie Pawła dla agenta Karola 29.11 („legendarne lepsze, epickie mniejsze, pozostałe tylko niezbędne animacje ruchu”)
+🗃️ nieaktualna · game design / pety · 2026-11-29 · źródło: zadanie Pawła dla agenta Karola 29.11 („legendarne lepsze, epickie mniejsze, pozostałe tylko niezbędne animacje ruchu”) · oznaczył: Karol Balucki 2026-11-30
 Gra: bc
 - Epicki i legendarny pet przy graczu i w zagrodzie ma świecący krąg pod łapami i krążące kulki; legendarny — większy krąg, iskry w górę, trzy kulki po pochylonych orbitach ze śladem.
 - Co kilka sekund w spoczynku gra klip „popis” z modelu (jaguar: skok z zamachem łapą i ryk; jelonek: tupnięcie; wydra: perła nad głową; bożek: obrót głowy; sówka: skrzydła jak peleryna; ognik: płomień w górę); w chwili uderzenia fala światła i u jaguara dymek „ROAR!” → „mew”. Ten sam popis po wyłonieniu w scence jajka (D-176).
@@ -984,50 +984,53 @@ Gra: bc
 - Uwaga agenta (D-114): rzadki pet widoczny dla innych to reklama jajek przy każdym spotkaniu graczy — warto; koszt to kilka części Neon i jedna lampka na rzadkiego peta.
 
 ### D-181 Bramy krain: klucz od strażnika i scenka otwarcia z akcentem krainy
-💡 propozycja · game design / świat 3D · 2026-11-29 · źródło: Paweł 29.11 (zadanie dla agenta Karola: „animacje otwierania pozostałych bram… w tym samym duchu co Brama Leśna”, „każdy boss wyrzuca klucz do następnej bramy”) · zaproponował: Paweł, zapisał: Claude Code u Karola
+🗃️ nieaktualna · game design / świat 3D · 2026-11-29 · źródło: Paweł 29.11 (zadanie dla agenta Karola: „animacje otwierania pozostałych bram… w tym samym duchu co Brama Leśna”, „każdy boss wyrzuca klucz do następnej bramy”) · zaproponował: Paweł, zapisał: Claude Code u Karola · oznaczył: Karol Balucki 2026-11-30
 Gra: bc
 - Na bramach do Bagna, Dżungli i Pustyni wisi kłódka i łańcuch krainy (żaba Bagna, wąż Dżungli — modele z Blendera według arkuszy Pawła).
 - Po wygranej ze strażnikiem klucz wylatuje z miejsca strażnika do łap kota; pod bramą kot wbija klucz, kłódka pęka z akcentem krainy („RIBBIT!”, „HISSS!”), łańcuch spada, wrota otwierają się na zawiasach.
 - Stan: nakładka `Workspace/BramyKrain` (pakiet `swiat/bramy_krain`) — pakiety krain bez zmian, usunięcie kontenera przywraca dzisiejsze znikanie wrót. Pytania 131–133 w [[Pytania otwarte]].
 
 ### D-182 Tylko nowe przedmioty — stary katalog na ciało ludzika znika
-💡 propozycja · game design / przedmioty · 2026-11-29 · źródło: Paweł w Claude Code 29.11 („wyrzućmy te stare modele… używajmy tylko tych nowych, które Karol generował, albo ja z referencji… żeby tych starych itemów w ogóle nie było”) · zaproponował: Paweł, zapisał: Claude Code
+🗃️ nieaktualna · game design / przedmioty · 2026-11-29 · źródło: Paweł w Claude Code 29.11 („wyrzućmy te stare modele… używajmy tylko tych nowych, które Karol generował, albo ja z referencji… żeby tych starych itemów w ogóle nie było”) · zaproponował: Paweł, zapisał: Claude Code · oznaczył: Karol Balucki 2026-11-30
 Gra: bc
 - W grze zostają tylko nowe przedmioty: zestawy z ikon Karola (`swiat/postacie/ikony_zestawow.json`) i zestawy Wojownika z arkuszy Pawła; 72 przedmioty starego katalogu (`sklep_przedmioty.json`, ciało ludzika) wychodzą ze sklepu, ekwipunku, Indexu i łupu.
 - Stan (30.11): 40 zbroi zestawów Lasu jest w kowalu, przymierzalni i sklepie jako przedmioty puli Lv 1–10 (liczby robocze, `swiat/postacie/zestawy_sklep.py`); sklep i Index pokazują Magowi i Zwiadowcy tylko nowe przedmioty. Stary katalog zostaje w danych serwera (wzory startowe, łup, Wojownik) — pełne usunięcie i liczby z symulatora to dalej zadanie „Balans 29.11”. Pytanie 134 w [[Pytania otwarte]].
 - Uwaga agenta (D-114): zgoda — to wynika z D-142, D-145 i D-173. Podmieniać jednym ruchem razem z nowymi liczbami, nie po kawałku, bo gracz zobaczyłby sklep ze starymi i Index z nowymi przedmiotami.
 - Dopisek 29.11 (Paweł: „niech ikonki są 2D, wycięte z referencji, a nie 3D, bo nie pasują do okien sklepu”): w oknach zostają ikony 2D z arkuszy; rendery 3D z Blendera (`src/shared/IkonyPrzedmiotow.luau`) wychodzą razem ze starym katalogiem. Index dla Maga i Zwiadowcy pokazuje już tylko nowe zestawy; sklep i ekwipunek jeszcze nie.
+Uzasadnienie — Karol Balucki, 2026-11-30: pytanie #134 oznaczone jako nieaktualne
 
 ### D-183 Stroje na kocie: bryły przypięte do kości, uszy w osłonach z materiału nakrycia
-💡 propozycja · art / przedmioty · 2026-11-29 · źródło: Paweł w Claude Code 29.11 („żeby [sety] były widoczne na tych kotkach… zrobić te modele przykładowo”; uwagi: „albo mu będzie zakrywać uszy, albo… żeby te uszy mieściły się w tej czapce jakoś śmiesznie”) · zaproponował: Paweł, zapisał: Claude Code
+🗃️ nieaktualna · art / przedmioty · 2026-11-29 · źródło: Paweł w Claude Code 29.11 („żeby [sety] były widoczne na tych kotkach… zrobić te modele przykładowo”; uwagi: „albo mu będzie zakrywać uszy, albo… żeby te uszy mieściły się w tej czapce jakoś śmiesznie”) · zaproponował: Paweł, zapisał: Claude Code · oznaczył: Karol Balucki 2026-11-30
 Gra: bc
 - Założony przedmiot widać na kocie gracza w świecie; przedmiot to proste bryły przypięte do kości kota (`src/shared/StrojeKota.luau`).
 - Nakrycie głowy chowa uszy w osłonach w kształcie uszu danej rasy (rozwinięcie D-156) i zasłania włosy; rogi demona i aureola półboga zostają.
 - Stan: 10 zestawów (50 części) — Ucznia, Tropiciela i osiem zestawów Lasu — podgląd `Workspace/KotyZestawyPodglad`; w grze przymiarka kliknięciem w oknie Index (atrybut `StrojKotaProba`). Zestawy Wojownika, Bagna i Dżungli oraz wersje z Blendera — zadanie dla agenta Karola.
 
 ### D-184 Broń z własnym przedziałem obrażeń
-💡 propozycja · game design / walka · 2026-11-29 · źródło: Paweł w Claude Code 29.11 („broń może bić od 3 do 10, a inna od 5 do 6… żeby to RNG jakoś rozbudować”) · zaproponował: Paweł, zapisał: Claude Code
+🗃️ nieaktualna · game design / walka · 2026-11-29 · źródło: Paweł w Claude Code 29.11 („broń może bić od 3 do 10, a inna od 5 do 6… żeby to RNG jakoś rozbudować”) · zaproponował: Paweł, zapisał: Claude Code · oznaczył: Karol Balucki 2026-11-30
 Gra: bc
 - Każda broń ma własny rozrzut ciosu: pewna ±5%, zwykła ±15%, dzika ±40%; opis broni pokazuje przedział („Hit 61–75”).
 - Stan: wiersz „Hit” jest w opisie przedmiotu (dzisiejszy rozrzut ±10% dla każdej broni). Własny rozrzut wymaga zmiany silnika walki, stanu gracza i kowala — pytanie 135.
+Uzasadnienie — Karol Balucki, 2026-11-30: pytanie #135 oznaczone jako nieaktualne
 
 ### D-185 Balans v4: trening bez ściany, Strażnik jako egzamin, Pancerz w procentach
-💡 propozycja · balans · 2026-11-29 · źródło: Paweł w Claude Code 29.11 („nic się prawie nie bije, a ma się strasznie dużo zdrowia… nie chcemy graczowi zabrać możliwości grindowania”) · zaproponował: Claude Code u Pawła
+🗃️ nieaktualna · balans · 2026-11-29 · źródło: Paweł w Claude Code 29.11 („nic się prawie nie bije, a ma się strasznie dużo zdrowia… nie chcemy graczowi zabrać możliwości grindowania”) · zaproponował: Claude Code u Pawła · oznaczył: Karol Balucki 2026-11-30
 Gra: bc
 - Trening zawsze w tym samym tempie; punkty ponad pasmo 2 × poziom działają coraz słabiej (zmienia limit „10 razy wolniej” z D-165).
 - Strażnik strojony pod gracza wytrenowanego do pasma; Pancerz jako procent zamiast stałej liczby z sufitem 75%.
 - Liczby i wyniki prób: [[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]]. Dopiski pod pytaniami 125 i 126.
 
 ### D-186 Losowe statystyki przedmiotów
-💡 propozycja · game design / przedmioty · 2026-11-30 · źródło: Paweł w Claude Code 30.11 („żeby statystyki nie były z góry przypisane, tylko losowo dobierane… wielkość zależna od tieru biomu albo poziomu przedmiotu… dwa takie same itemy, ale dawały różne statystyki”) · zaproponował: Paweł, zapisał: Claude Code
+🗃️ nieaktualna · game design / przedmioty · 2026-11-30 · źródło: Paweł w Claude Code 30.11 („żeby statystyki nie były z góry przypisane, tylko losowo dobierane… wielkość zależna od tieru biomu albo poziomu przedmiotu… dwa takie same itemy, ale dawały różne statystyki”) · zaproponował: Paweł, zapisał: Claude Code · oznaczył: Karol Balucki 2026-11-30
 Gra: bc
 - Statystyki przedmiotu losują się przy zdobyciu, z przedziału zależnego od poziomu przedmiotu (np. zbroja z 6. poziomu: Armor 3–6); opis w sklepie pokazuje przedział, opis posiadanego przedmiotu — wylosowane liczby.
 - Dwa warianty: (a) rzut przy zdobyciu w dzisiejszym kowalu — jeden wpis na rodzaj przedmiotu, kolejny taki sam losuje od nowa i zostaje lepszy; (b) pełne egzemplarze — każdy przedmiot osobno, można mieć dwa takie same o różnych liczbach.
 - Stan: niewdrożone. Pytanie 136 w [[Pytania otwarte]].
 - Uwaga agenta (D-114): zgoda z kierunkiem — losowy rzut daje powód do kolejnej walki i zakupu (jak w Shakes & Fidget). Zalecam zacząć od (a): mieści się w dzisiejszych danych i zapisie, a (b) to przebudowa kowala, sklepu i okien. Przy małych liczbach (1–4) przedział musi być szeroki, inaczej rzut nic nie zmienia — do przeliczenia razem z „Balans 29.11”.
+Uzasadnienie — Karol Balucki, 2026-11-30: pytanie #136 oznaczone jako nieaktualne
 
 ### D-187 Kowal v2: komponenty z potworów i pasek doświadczenia przedmiotu zamiast Shardów Ewolucji
-💡 propozycja · game design / ekonomia · 2026-11-30 · źródło: Paweł na Telegramie 30.11 (komenda /promot uruchomiona u Karola: „mobki dropią shardy ewolucji, które są na razie chyba useless… żeby dropiły komponenty i się przebuduje kowala: dajesz itemek, dodajesz komponenty i nabija się wskaźnik (exp broni), jak ma 100%, to się ulepsza”) · zaproponował: Paweł, zapisał: Claude Code u Karola
+✅ zatwierdzona · game design / ekonomia · 2026-11-30 · źródło: Paweł na Telegramie 30.11 (komenda /promot uruchomiona u Karola: „mobki dropią shardy ewolucji, które są na razie chyba useless… żeby dropiły komponenty i się przebuduje kowala: dajesz itemek, dodajesz komponenty i nabija się wskaźnik (exp broni), jak ma 100%, to się ulepsza”) · zaproponował: Paweł, zapisał: Claude Code u Karola · zdecydował: Karol Balucki 2026-11-30 · potwierdził: Paweł 2026-11-30
 Gra: bc
 - Potwory zostawiają **komponenty** (np. liście Lasu, ruda Bagna, klejnoty Dżungli) zamiast Shardów Ewolucji. U kowala gracz wkłada przedmiot i dodaje komponenty; każdy dolicza się do **paska doświadczenia przedmiotu**, pełny pasek (100%) = ulepszenie o +1.
 - Do tego ikony komponentów z Higgsfield i w Indexie **zakładka przeciwników** według krain i stref, z łupem każdego potwora.
@@ -1035,16 +1038,17 @@ Gra: bc
 - Uwaga agenta (D-114): **zgoda z poprawkami.** (1) Shard Ewolucji należy do zatwierdzonej D-058 (ewolucje petów, oba podpisy) — nie usuwać go z gry, tylko wstrzymać drop do czasu ewolucji albo zamienić na rzadki komponent, który napełnia pasek mocniej; zmiana D-058 wymaga obu podpisów. (2) Rybki muszą zostać w koszcie ulepszenia (choćby mała dopłata przy +1) albo w sklepie komponentów z D-152, inaczej tracą główne ujście (D-097) i ceny jajek się rozjadą. (3) Pasek to w danych licznik komponentów na przedmiot zamiast wspólnego worka Scrap — mieści się w dzisiejszym zapisie kowala. (4) To trzecia zmiana kowala w dwa tygodnie (D-102 → D-152 → D-187); przed kodem liczby w `swiat/kowal_proba/balans_kowala.py` (ile komponentów z walki, ile na +1), żeby Las się nie rozjechał. Zmienię zdanie, jeśli próba z graczami pokaże, że pasek nie jest czytelniejszy niż „Koszt: 150 Rybek + 1 materiał”.
 
 ### D-188 Teleport nie od startu: odblokowany gemem od Strażnika włożonym w gniazdo portalu
-💡 propozycja · game design / teleport · 2026-11-29 · źródło: [[Sesja główna 2026-11-29 — zapis ustaleń]] (19:00–19:01) · zaproponowali: Karol (zasada „nie od razu”), Paweł (gem od Strażnika) — na głos, bez podpisu; zapisał: Claude Code
+🗃️ nieaktualna · game design / teleport · 2026-11-29 · źródło: [[Sesja główna 2026-11-29 — zapis ustaleń]] (19:00–19:01) · zaproponowali: Karol (zasada „nie od razu”), Paweł (gem od Strażnika) — na głos, bez podpisu; zapisał: Claude Code · oznaczył: Karol Balucki 2026-11-30
 Gra: bc
 - Portal w miasteczku i przycisk Teleport w HUD są na starcie **nieaktywne**. Karol [19:00]: „nie będzie dostępny dla gracza od razu, tylko na przykład po lesie… albo musisz kupić, albo… osiągnięcie w drzewku”.
 - Wariant wiodący (Paweł [19:00], Karol: „może być dobre”): Strażnik Lasu oprócz klucza do bramy upuszcza **gem (shard)**; przy portalu jest gniazdo na ten gem; włożony gem otwiera portal, gracz widzi alert „Portal unlocked”.
 - Warianty zapasowe z rozmowy: samo przejście lasu, zakup, węzeł w drzewku. Który — pytanie 139 w [[Pytania otwarte]].
 - Stan: niewdrożone. Dziś Teleport działa od pierwszej sekundy; do lasu prowadzi też Brama Leśna pieszo (D-170), a punkty w krainie otwierają się po dojściu pieszo (D-175).
 - Uwaga agenta (D-114): zgoda z poprawką — gem to namacalna nagroda za pierwszy egzamin i samouczek w jednym; warunek: pewny powrót z krainy bez Teleportu (Kamień Powrotu) i widoczne gniazdo przy portalu, inaczej gracz uzna zamknięty Teleport za błąd. Zakupu za Robuxy jako drogi odblokowania nie dawałbym w pierwszej wersji.
+Uzasadnienie — Karol Balucki, 2026-11-30: pytanie #139 oznaczone jako nieaktualne
 
 ### D-189 Questy w kategoriach i nagroda za pełny Index
-💡 propozycja · game design / questy · 2026-11-29 · źródło: [[Sesja główna 2026-11-29 — zapis ustaleń]] (18:55) · zaproponował: Karol (Paweł: przykład nagrody) — na głos, bez podpisu; zapisał: Claude Code
+🗃️ nieaktualna · game design / questy · 2026-11-29 · źródło: [[Sesja główna 2026-11-29 — zapis ustaleń]] (18:55) · zaproponował: Karol (Paweł: przykład nagrody) — na głos, bez podpisu; zapisał: Claude Code · oznaczył: Karol Balucki 2026-11-30
 Gra: bc
 - Więcej celów dla gracza: **dzienne** zmieniają się na bieżąco; questy pogrupowane w **kategorie** — np. pety („zdobądź tego peta”, „zdobądź cały set petów”), osiągnięcia; Karol: „jak w każdej grze Robloxowej”.
 - **Nagroda za skompletowanie Indexu** (całego albo jego części, np. petów krainy); Paweł: np. +2% do globalnego doświadczenia. Liczby nie padły.
@@ -1052,7 +1056,7 @@ Gra: bc
 - Uwaga agenta (D-114): zgoda — to jedyny „długi cel” w grze bez Twierdzy (D-149) i powód, żeby kupować jajka także po trafieniu legendarnego. Nagrody jako stałe procenty (EXP, Rybki), bez przedmiotów — łatwo je policzyć w symulatorze przejścia.
 
 ### D-190 Odmiany petów Huge i Titan: rzadkie, dużo większe; zwykłe pety bez zmian
-💡 propozycja · game design / pety · 2026-11-29 · źródło: [[Sesja główna 2026-11-29 — zapis ustaleń]] (18:51–18:52, 18:58) · zaproponował: Paweł (Karol: „no właśnie, okej”) — na głos, bez podpisu; zapisał: Claude Code
+✅ zatwierdzona · game design / pety · 2026-11-29 · źródło: [[Sesja główna 2026-11-29 — zapis ustaleń]] (18:51–18:52, 18:58) · zaproponował: Paweł (Karol: „no właśnie, okej”) — na głos, bez podpisu; zapisał: Claude Code · zdecydował: Karol Balucki 2026-11-30 · potwierdził: Paweł 2026-11-30
 Gra: bc
 - Zwykły pet zostaje w dzisiejszym rozmiarze (ok. pół kota) — Karol [18:58]: „pety są też dobre”.
 - Dochodzą **odmiany** tego samego peta: „huge” i „titan” — rzadki drop z jajka, wyraźnie większe („jeden pet na pół mapy”). Skala, szansa i czy to osobny stopień rzadkości nad legendarnym — nie padło.
@@ -1060,7 +1064,7 @@ Gra: bc
 - Uwaga agenta (D-114): zgoda warunkowa — wzór z symulatorów petów działa, ale pet trzy razy większy zasłania widok i NPC w ciasnym bazarze (D-085) i w zagrodzie; najpierw jeden model w skali ×3 w Studio na próbę i pomiar na telefonie (pety mają 45–132 części, zastrzeżenie przy D-179), potem decyzja o stopniu i szansie.
 
 ### D-191 Niebo kreskówkowe zamiast standardowego nieba Roblox
-💡 propozycja · art direction / świat 3D · 2026-11-29 · źródło: [[Sesja główna 2026-11-29 — zapis ustaleń]] (18:54) · zaproponował: Karol (Paweł: „taki kreskówkowy styl”) — na głos, bez podpisu; zapisał: Claude Code
+🗃️ nieaktualna · art direction / świat 3D · 2026-11-29 · źródło: [[Sesja główna 2026-11-29 — zapis ustaleń]] (18:54) · zaproponował: Karol (Paweł: „taki kreskówkowy styl”) — na głos, bez podpisu; zapisał: Claude Code · oznaczył: Karol Balucki 2026-11-30
 Gra: bc
 - Karol [18:54]: „walić standardowe niebo Roblox i dodać jakieś ciekawsze… kreskówkowy styl”.
 - Stan: wdrożone 29.11 na polecenie Karola z czatu — `Lighting.NieboKreskowka` (sześć ścian bez szwów: nasycony błękit, puchate chmury z cienką kreską), stare niebo odłożone w `ServerStorage.KopieLighting_2911`, cofnięcie = przenieść z powrotem. Mgła (Atmosphere) bez zmian.

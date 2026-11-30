@@ -1035,6 +1035,7 @@ Szczegóły: [[Okno petów (propozycja)]]; serwer okna `src/server/OknoPetow.ser
 Dopisek z 2026-11-25 (sesja główna 22:09–22:14): liczby slotów, zdejmowania poza zagrodą i usuwania kopii nie rozstrzygnięto. Padło za to: sklep petów znika, pety są pod przyciskiem Pet (propozycja D-154); pety w zagrodzie dają Rybki na sekundę, pet założony na gracza jest wyjęty z zagrody i daje statystyki oraz pasywki, a miejsc w zagrodzie jest 2 → 4 → 6 → 8 za ulepszenie u Jagody (propozycja D-153). Zob. [[Sesja główna 2026-11-25 — zapis ustaleń]].
 Dopisek z 2026-11-29 (agent Pawła, polecenie Pawła „dwa pety, a tylko jeden za nami chodzi”): pet ze slotu 2 idzie już za graczem po drugiej stronie (atrybut gracza `PetAktywny2` z serwera okna, model w `KlientPetow`). To sam obraz — premia, zapis, zdejmowanie poza zagrodą i to, że ten pet może dalej stać w zagrodzie, zostają do Twojej decyzji.
 **Odpowiedź:**
+- Karol Balucki (2026-11-30): nieaktualne
 
 ## 104. Karol: przebudowa petów leśnego jajka według rysunków Pawła
 - Paweł 25.11 dał arkusze obrotów pięciu petów leśnego jajka (`assets/refs/pety_las/`).
@@ -1296,6 +1297,7 @@ Dopisek 29.11 (Paweł w Claude Code, nie jest wyborem wariantu): „mogę poawko
 Dopisek 29.11 wieczorem (agent Pawła, po uwagach Pawła o balansie): policzone na silniku — sam trening do limitu z D-165 daje ze Strażnikiem Gaju 98–100% (bez treningu 45%), więc sprzęt z wariantów A i B nie ma czego dodać, dopóki Strażnik jest strojony pod gracza bez treningu. Propozycja D-185: [[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]].
 Dopisek z 2026-11-29 (sesja główna 19:02): Paweł chciał omówić balans na sesji („porozmawiajmy jeszcze o tym balansie chwilę”), Karol musiał wyjść i odłożył rozmowę („później pogadamy, jak wrócę”) — odpowiedzi nie ma; temat wrócił do agendy w [[Sesje główne]]. Zob. [[Sesja główna 2026-11-29 — zapis ustaleń]].
 **Odpowiedź:**
+- Karol Balucki (2026-11-30): nieaktualne
 
 ## 126. Silnik walki: Inteligencja Maga i Pancerz przedmiotów za słabe?
 - W silniku walki Inteligencja daje Magowi najmniej ze wszystkich statystyk (ok. 0,35 pp szansy na punkt; Siła Wojownikowi ok. 0,9 pp).
@@ -1306,6 +1308,7 @@ Gra: bc
 Szczegóły: wynik symulatora z 29.11 (`swiat/przejscie_gry/BALANS_2911.md`). To pytanie o wzory silnika, nie o ceny — liczby wariantów A/B (pytanie 125) przyjmują dzisiejszy silnik. Powiązane: [[Walka v2 — silnik, klasy i umiejętności]].
 Dopisek 29.11 wieczorem (agent Pawła): Pancerz odejmuje stałą liczbę z sufitem 75% i już gracz bez treningu stoi na suficie — Strażnik zawsze bije za 25% ciosu, a kolejne punkty Pancerza nic nie dają. Propozycja wzoru procentowego w D-185 ([[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]]).
 **Odpowiedź:**
+- Karol Balucki (2026-11-30): nieaktualne
 
 ## 127. Zagroda petów: gdzie ulepszanie miejsc za Rybki?
 - Schowane 29.11 okno „TWOJE PETY” (Karol: „już mamy zastępstwo”) miało przyciski, których okno PETS nie ma: więcej miejsc w zagrodzie (1000 / 3000 / 7500 Rybek), wstaw do zagrody / zabierz, „najrzadsze”.
@@ -1315,6 +1318,7 @@ Gra: bc
 
 Szczegóły: sprzeciw agenta (D-114) przy chowaniu okna; przełącznik `pokaz_okno` w `swiat/pety_proba/ustawienia.json` przywraca dawne okno. Balans 29.11 (pytanie 125) pokazał, że na końcu gry zostaje ok. 15% nieużytych Rybek — pochłaniacze są potrzebne.
 **Odpowiedź:**
+- Paweł (gość panelu, 2026-11-29): u jagody
 
 ## 128. Karol: pokaz przy legendarnym i epickim pecie — zostaje?
 - Paweł zlecił 29.11 kreskówkowy pokaz przy trafieniu legendarnego peta i słabszy przy epickim; stoi w Studio w scence jajka (D-176).
@@ -1346,6 +1350,7 @@ Gra: bc
 
 Szczegóły: sklep wrócił łatką `swiat/miasteczko_bazar/lataka_studio.py` (wersja miejsca 663), wpis w [[Dziennik zmian]] 29.11. Zdanie agenta (D-114): (a) — tania i odwracalna ochrona mapy, którą generuje kod.
 **Odpowiedź:**
+- Karol Balucki (2026-11-30): nieaktualne
 
 ## 131. Bramy krain: klucz po walce czy w ekranie walki?
 - Dziś (propozycja, pakiet `swiat/bramy_krain`): po wygranej ze strażnikiem, gdy kamera wraca za gracza, w miejscu strażnika błyska i klucz leci do łap kota.
@@ -1354,6 +1359,7 @@ Gra: bc
 
 Szczegóły: Paweł 29.11: „każdy boss wyrzuca klucz do następnej bramy”. Scenka pod bramą (kot wbija klucz, kłódka pęka z akcentem krainy, łańcuch spada, wrota się otwierają) gra w każdym wariancie. Opis: `swiat/bramy_krain/README.md`.
 **Odpowiedź:**
+- Karol Balucki (2026-11-30): nieaktualne
 
 ## 132. Arkusz kluczy Pustyni i dalszych krain?
 - Arkusze są dla Lasu, Bagna i Dżungli (`assets/refs/klucze/`); brama do Pustyni ma dziś złoty klucz z klocków i kłódkę z mapy.
@@ -1385,6 +1391,7 @@ Szczegóły: nowe przedmioty mają ikony i nazwy, nie mają liczb (statystyki, c
 Dopisek 29.11 późnym wieczorem (agent Pawła): osiem zestawów Lasu ma już bryły na kota, nazwy i ikony 2D w `src/shared/StrojeKota.luau` (id jak Twoje bronie puli: `mag_…`, `zwiad_…`); Index pokazuje je zamiast starych. Do podmiany w kowalu brakuje liczb i wpisów katalogu.
 Dopisek 30.11 (agent Pawła, na wyraźne polecenie Pawła „wgrajmy te nowe itemki do gry”): 40 zbroi Lasu weszło do kowala, przymierzalni i sklepu Twoim torem broni puli (trzeci katalog `zestawy_sklep.json`), z roboczymi liczbami; Twoje testy dostosowane do nowych ilości. Do Twojej decyzji zostaje: liczby z symulatora, pełne usunięcie starego katalogu, Wojownik.
 **Odpowiedź:**
+- Karol Balucki (2026-11-30): nieaktualne
 
 ## 135. Broń z własnym przedziałem obrażeń — robimy?
 - Paweł 29.11: broń ma bić z przedziału, np. jedna 3–10, inna 5–6 (D-184).
@@ -1395,6 +1402,7 @@ Rozstrzyga: D-184
 
 Szczegóły: zmiana dotyka silnika walki (`tools/walka`, `src/server/Walka`), stanu gracza i kowala — każdy ma lustro w Pythonie i wzorce zgodności. Najtańsza droga: modyfikator `rozrzut` i pasywki broni, które przedmiot kowala już umie nieść; silnik używa tego samego rzutu co dziś. Opis w [[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]].
 **Odpowiedź:**
+- Karol Balucki (2026-11-30): nieaktualne
 
 ## 136. Karol: losowe statystyki przedmiotów — który wariant?
 - Paweł 30.11: statystyki przedmiotu mają się losować, z przedziału zależnego od poziomu przedmiotu (D-186).
@@ -1405,6 +1413,7 @@ Rozstrzyga: D-186
 
 Szczegóły: (a) to nowe pole rzutu przy wpisie przedmiotu, zmiana `L.statystyki` w logice kowala i jej lustrze oraz wiersza oferty (przedział przed kupnem, wylosowane liczby po). (b) zmienia model danych kowala, zapis w stanie gracza, sklep, przymierzalnię i okna Pawła. Agent Pawła niczego tu nie zmieniał.
 **Odpowiedź:**
+- Karol Balucki (2026-11-30): nieaktualne
 
 ## 137. Karol: kowal v2 — komponenty z potworów i pasek EXP przedmiotu?
 - Paweł 30.11 (Telegram): potwory dropią komponenty zamiast Shardów Ewolucji; u kowala wkładasz przedmiot, dodajesz komponenty, pasek rośnie, 100% = ulepszenie (D-187).
@@ -1415,6 +1424,7 @@ Rozstrzyga: D-187
 
 Szczegóły: zdanie agenta (D-114): (a) — zob. uwagi pod D-187. Koszt: logika kowala i jej lustro, pole komponentów w łupie silnika walki (obok tokenów krainy), pasek w oknie kowala Pawła, ikony komponentów (jeden arkusz Higgsfield, ok. 3 kredyty), liczby w kalkulatorze — ok. 1 dzień pracy agenta. Zakładka przeciwników w Indexie (15 gatunków: 3 krainy × 4 strefy + Strażnik, z łupem) — osobno ok. 3–4 h, w pliku Pawła `OknoIndeksu` za jego zgodą z tej samej wiadomości.
 **Odpowiedź:**
+- Karol Balucki (2026-11-30): rozstrzygnięte decyzjami: D-187 zatwierdzona
 
 ## 138. Karol: kontenery podglądów w Workspace — schować?
 - W `Workspace` stoją podglądy: `TestPostaci`, `LasLowPolyPodglad`, `KotyZestawyPodglad`, `PetyBagnaPodglad`, `JajkaBiomowPodglad`, `FigmaTest`.
@@ -1424,6 +1434,7 @@ Gra: bc
 
 Szczegóły: przegląd gry 30.11 ([[Przegląd gry 2026-11-30 — błędy, poprawki i ocena]]). Zdanie agenta (D-114): (a) — tanie i odwracalne; `FigmaTest` i `TestPostaci` mogą być Pawła, więc ich nie ruszam bez jego zgody.
 **Odpowiedź:**
+- Karol Balucki (2026-11-30): nieaktualne
 
 ## 139. Odblokowanie Teleportu: gem od Strażnika, po lesie, zakup czy drzewko?
 - Na sesji 29.11 obaj: portal i przycisk Teleport nie mają działać od startu (Karol: „nie od razu”).
@@ -1434,6 +1445,7 @@ Rozstrzyga: D-188
 
 Szczegóły: [[Sesja główna 2026-11-29 — zapis ustaleń]] (19:00–19:01). Dziś Teleport działa od pierwszej sekundy, do lasu prowadzi też Brama Leśna pieszo (D-170), a punkty w krainie otwierają się po dojściu pieszo (D-175). Zdanie agenta (D-114): (a) — namacalna nagroda i samouczek w jednym; warunek: pewny powrót z krainy bez Teleportu (Kamień Powrotu) i widoczne gniazdo przy portalu. (c) nie dawałbym w pierwszej wersji.
 **Odpowiedź:**
+- Karol Balucki (2026-11-30): nieaktualne
 
 ## 140. Decyzje oznaczone „nieaktualne” w trakcie sesji 30.11 — przywrócić?
 - Karol 30.11 (19:59–20:15) oznaczał w panelu pytania i decyzje jako nieaktualne, bo odpowiadał na nie głosem; dla panelu „nieaktualna” znaczy „nie obowiązuje i nie czeka na podpis”.
