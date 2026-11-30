@@ -1,0 +1,45 @@
+---
+status: propozycja
+tags: [ui, sklep, monetyzacja, higgsfield]
+źródło: "polecenie Pawła 2026-11-30 (czat z Claude Code); decyzja D-202; [[Sesja główna 2026-11-30 — zapis ustaleń]]"
+---
+# Okno sklepu Robux (propozycja)
+
+## Opis
+Okno zakupów za Robuxy z D-202 według polecenia Pawła z 30.11. To **makieta do akceptacji Pawła** — w grze jeszcze nic nie ma.
+
+- **Wejście:** wagon handlarza na placu (D-202). W ciemnym oknie wagonu mrugają wielkie ślepia, przy podejściu pojawia się komiksowy napis „Pssst” z dźwiękiem; E otwiera okno.
+- **Okno:** zakapturzona postać po prawej rozpościera płaszcz — podszewka płaszcza jest polem okna (grafika `SklepHandlarzOkno`). Napisy natywnie w Roblox.
+- **Jedna przewijana lista** z sekcjami **BUNDLES / GAME PASSES / GEMS**. Trzy zakładki u góry nie przełączają widoku, tylko **przewijają listę do sekcji** (Paweł: „żeby to UI było rozwijaną listą”).
+- **Karta produktu:** ikona, nazwa, krótki opis, zielony przycisk z ceną w Robuxach wprost. Bez losowań (D-015).
+- **Makieta:** `assets/makiety/2026-11-30/makieta_sklep.jpg`.
+
+### Produkty na makiecie (atrapy — nazwy i ceny robocze)
+| Sekcja | Produkt | Ikona |
+|---|---|---|
+| Bundles | Starter Pack · Mega Pack | `ShopIconStarter` · `ShopIconMega` |
+| Game Passes | VIP · 2x Gold · 2x Luck · większy magazyn petów | `ShopIconVip` · `ShopIconGold2x` · `ShopIconLuck2x` · `ShopIconPetBag` |
+| Gems | garść · worek · skrzynia | `ShopIconGemsS` · `ShopIconGemsM` · `ShopIconGemsL` |
+
+## Grafiki (Higgsfield, Nano Banana 2.1, 1 wariant, 30.11.2026)
+Format [[Instrukcja promptów — Glossy Ink|Glossy Ink]]: stały początek + środek niżej + stały koniec i negative. Referencja stylu `assets/refs/KeyArt_ref.jpg`. Obróbka: `tools/drzewko_sklep_assets.py` → `assets/processed/SklepRobux/`.
+
+- **`SklepHandlarzOkno`** (16:9, 2k) — środek promptu: zakapturzony handlarz w fioletowej szacie ze złotą lamówką stoi po prawej, twarz w cieniu kaptura, widać tylko dwoje świecących żółtych oczu; jedną ręką rozpościera płaszcz w lewo jak kurtynę — rozpostarty płaszcz to jeden duży, pusty panel o ciemnogranatowej podszewce (trzy czwarte obrazu), bez kieszeni, przedmiotów i napisów.
+- **`SklepRobuxCzesci`** (16:9, 2k; Paweł 30.11: przyciski i środek wygenerowane, nie rysowane) — arkusz części w stylu płaszcza: szyld z napisem „PSSST... WANNA BUY?” (napis w grafice na wyraźną prośbę Pawła), pigułka zakładki złota i fioletowa, zielony przycisk kupna, czerwony X, karta-kieszeń z klapką i szwem, wstęga nagłówka sekcji. Cięcie: `tools/drzewko_ikony_assets.py` → `Sklep*.png`. Napisy na zakładkach, kartach i cenach zostają natywne.
+- **`SklepRobuxIkony`** (1:1, 2k) — arkusz 3×3: skrzynka startowa z mieczem i miksturą, złota skrzynia z klejnotami i jajkiem, korona na poduszce, monety z zieloną podwójną strzałką, koniczyna z podwójną strzałką, plecak petów, garść diamentów, worek diamentów, skrzynia diamentów.
+
+## Do ustalenia
+- **Co naprawdę sprzedajemy** i za ile (D-036, D-086) — produkty na makiecie to atrapy; pakiet startowy nie może przeskakiwać Strażnika Lasu (uwaga przy D-202).
+- **Miejsce wagonu:** plac pod wózek przygotowuje agent Karola w pracy `miasteczko-bez-treningu` — wagon stawiam po jej wdrożeniu.
+- **Dźwięk „Pssst”:** z biblioteki Roblox albo wygenerowany (Paweł dopuścił oba).
+
+## Stan implementacji
+- [x] 2026-11-30: grafiki wygenerowane i obrobione (okno-płaszcz, 9 ikon, 7 części okna z szyldem), makieta okna w drugiej wersji
+- [ ] Akceptacja makiety przez Pawła
+- [ ] Upload grafik do Roblox (po „tak” Pawła)
+- [ ] Okno w Roblox: przewijana lista, zakładki przewijające do sekcji
+- [ ] Wagon handlarza w świecie: ślepia, „Pssst”, towary na parapecie, miecze i tarcze oparte o wagon
+- [ ] Prawdziwe produkty (Developer Products / Game Passes) i obsługa zakupów na serwerze
+
+## Powiązane
+- [[Okno drzewka umiejętności]] · [[HUD]] · [[Retencja i monetyzacja — co wolno i co działa]] · [[Rejestr decyzji]] · [[Pipeline assetów]] · [[00 Start]]

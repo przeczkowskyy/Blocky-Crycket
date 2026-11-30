@@ -7262,7 +7262,537 @@
       "approved_at": "2026-11-29T23:16:35+00:00",
       "approved_sha256": "9f8f5eaa38c4a040b7063b700d78fea98f06da2019eed03fb23cbd1a7b547367",
       "roblox_image": "129908412953196"
+    },
+    "HexTile": {
+      "created_at": "2026-11-30T21:04:43+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexTile.png",
+      "usage": "drzewko heksagonalne D-204",
+      "notes": "30.11.2026 Pawel: tools/drzewko_sklep_assets.py; prompty w B&C/UI/Okno drzewka umiejetnosci.md",
+      "updated_at": "2026-11-30T21:04:43+00:00"
+    },
+    "HexFill": {
+      "created_at": "2026-11-30T21:04:43+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexFill.png",
+      "usage": "drzewko heksagonalne D-204",
+      "notes": "30.11.2026 Pawel: tools/drzewko_sklep_assets.py; prompty w B&C/UI/Okno drzewka umiejetnosci.md",
+      "updated_at": "2026-11-30T21:04:43+00:00"
+    },
+    "HexGlow": {
+      "created_at": "2026-11-30T21:04:43+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexGlow.png",
+      "usage": "drzewko heksagonalne D-204",
+      "notes": "30.11.2026 Pawel: tools/drzewko_sklep_assets.py; prompty w B&C/UI/Okno drzewka umiejetnosci.md",
+      "updated_at": "2026-11-30T21:04:43+00:00"
+    },
+    "HexSpark": {
+      "created_at": "2026-11-30T21:04:43+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexSpark.png",
+      "usage": "drzewko heksagonalne D-204",
+      "notes": "30.11.2026 Pawel: tools/drzewko_sklep_assets.py; prompty w B&C/UI/Okno drzewka umiejetnosci.md",
+      "updated_at": "2026-11-30T21:04:43+00:00"
+    },
+    "SkillTreeBgHex": {
+      "created_at": "2026-11-30T21:04:43+00:00",
+      "history": [],
+      "category": "background",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/SkillTreeBgHex.png",
+      "usage": "drzewko heksagonalne D-204",
+      "notes": "30.11.2026 Pawel: tools/drzewko_sklep_assets.py; prompty w B&C/UI/Okno drzewka umiejetnosci.md",
+      "updated_at": "2026-11-30T21:04:43+00:00"
+    },
+    "HudWideSkills": {
+      "created_at": "2026-11-30T21:04:44+00:00",
+      "history": [],
+      "category": "button",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HudWideSkills.png",
+      "usage": "drzewko heksagonalne D-204",
+      "notes": "30.11.2026 Pawel: tools/drzewko_sklep_assets.py; prompty w B&C/UI/Okno drzewka umiejetnosci.md",
+      "updated_at": "2026-11-30T21:04:44+00:00"
+    },
+    "SklepHandlarzOkno": {
+      "created_at": "2026-11-30T21:04:44+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/SklepHandlarzOkno.png",
+      "usage": "sklep Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant; prompty w B&C/UI/Okno sklepu Robux (propozycja).md",
+      "updated_at": "2026-11-30T21:04:44+00:00"
+    },
+    "ShopIconStarter": {
+      "created_at": "2026-11-30T21:04:44+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/ShopIconStarter.png",
+      "usage": "sklep Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant; prompty w B&C/UI/Okno sklepu Robux (propozycja).md",
+      "updated_at": "2026-11-30T21:04:44+00:00"
+    },
+    "ShopIconMega": {
+      "created_at": "2026-11-30T21:04:44+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/ShopIconMega.png",
+      "usage": "sklep Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant; prompty w B&C/UI/Okno sklepu Robux (propozycja).md",
+      "updated_at": "2026-11-30T21:04:44+00:00"
+    },
+    "ShopIconVip": {
+      "created_at": "2026-11-30T21:04:44+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/ShopIconVip.png",
+      "usage": "sklep Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant; prompty w B&C/UI/Okno sklepu Robux (propozycja).md",
+      "updated_at": "2026-11-30T21:04:44+00:00"
+    },
+    "ShopIconGold2x": {
+      "created_at": "2026-11-30T21:04:44+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/ShopIconGold2x.png",
+      "usage": "sklep Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant; prompty w B&C/UI/Okno sklepu Robux (propozycja).md",
+      "updated_at": "2026-11-30T21:04:44+00:00"
+    },
+    "ShopIconLuck2x": {
+      "created_at": "2026-11-30T21:04:44+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/ShopIconLuck2x.png",
+      "usage": "sklep Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant; prompty w B&C/UI/Okno sklepu Robux (propozycja).md",
+      "updated_at": "2026-11-30T21:04:44+00:00"
+    },
+    "ShopIconPetBag": {
+      "created_at": "2026-11-30T21:04:44+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/ShopIconPetBag.png",
+      "usage": "sklep Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant; prompty w B&C/UI/Okno sklepu Robux (propozycja).md",
+      "updated_at": "2026-11-30T21:04:44+00:00"
+    },
+    "ShopIconGemsS": {
+      "created_at": "2026-11-30T21:04:45+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/ShopIconGemsS.png",
+      "usage": "sklep Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant; prompty w B&C/UI/Okno sklepu Robux (propozycja).md",
+      "updated_at": "2026-11-30T21:04:45+00:00"
+    },
+    "ShopIconGemsM": {
+      "created_at": "2026-11-30T21:04:45+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/ShopIconGemsM.png",
+      "usage": "sklep Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant; prompty w B&C/UI/Okno sklepu Robux (propozycja).md",
+      "updated_at": "2026-11-30T21:04:45+00:00"
+    },
+    "ShopIconGemsL": {
+      "created_at": "2026-11-30T21:04:45+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/ShopIconGemsL.png",
+      "usage": "sklep Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant; prompty w B&C/UI/Okno sklepu Robux (propozycja).md",
+      "updated_at": "2026-11-30T21:04:45+00:00"
+    },
+    "HexHero": {
+      "created_at": "2026-11-30T21:25:11+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexHero.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:11+00:00"
+    },
+    "HexStr": {
+      "created_at": "2026-11-30T21:25:11+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexStr.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:11+00:00"
+    },
+    "HexCon": {
+      "created_at": "2026-11-30T21:25:11+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexCon.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:11+00:00"
+    },
+    "HexInt": {
+      "created_at": "2026-11-30T21:25:11+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexInt.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:11+00:00"
+    },
+    "HexDex": {
+      "created_at": "2026-11-30T21:25:11+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexDex.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:11+00:00"
+    },
+    "HexArmor": {
+      "created_at": "2026-11-30T21:25:12+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexArmor.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:12+00:00"
+    },
+    "HexLuck": {
+      "created_at": "2026-11-30T21:25:12+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexLuck.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:12+00:00"
+    },
+    "HexAllStats": {
+      "created_at": "2026-11-30T21:25:12+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexAllStats.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:12+00:00"
+    },
+    "HexGold": {
+      "created_at": "2026-11-30T21:25:12+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexGold.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:12+00:00"
+    },
+    "HexExp": {
+      "created_at": "2026-11-30T21:25:12+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexExp.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:12+00:00"
+    },
+    "HexTreasure": {
+      "created_at": "2026-11-30T21:25:12+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexTreasure.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:12+00:00"
+    },
+    "HexSkillSlot": {
+      "created_at": "2026-11-30T21:25:12+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexSkillSlot.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:12+00:00"
+    },
+    "HexPowerSlash": {
+      "created_at": "2026-11-30T21:25:12+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexPowerSlash.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:12+00:00"
+    },
+    "HexShieldBlock": {
+      "created_at": "2026-11-30T21:25:12+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexShieldBlock.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:12+00:00"
+    },
+    "HexCrushingBlow": {
+      "created_at": "2026-11-30T21:25:12+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexCrushingBlow.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:12+00:00"
+    },
+    "HexStoneSkin": {
+      "created_at": "2026-11-30T21:25:13+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexStoneSkin.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:13+00:00"
+    },
+    "HexWarCry": {
+      "created_at": "2026-11-30T21:25:13+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexWarCry.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:13+00:00"
+    },
+    "HexMana": {
+      "created_at": "2026-11-30T21:25:13+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexMana.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:13+00:00"
+    },
+    "HexPets": {
+      "created_at": "2026-11-30T21:25:13+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexPets.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:13+00:00"
+    },
+    "HexEggFast": {
+      "created_at": "2026-11-30T21:25:13+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexEggFast.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:13+00:00"
+    },
+    "HexEggDouble": {
+      "created_at": "2026-11-30T21:25:13+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexEggDouble.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:13+00:00"
+    },
+    "HexEggTriple": {
+      "created_at": "2026-11-30T21:25:13+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexEggTriple.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:13+00:00"
+    },
+    "HexEggLucky": {
+      "created_at": "2026-11-30T21:25:13+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexEggLucky.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:13+00:00"
+    },
+    "HexEggAuto": {
+      "created_at": "2026-11-30T21:25:13+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexEggAuto.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:13+00:00"
+    },
+    "HexPetBag": {
+      "created_at": "2026-11-30T21:25:13+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexPetBag.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:13+00:00"
+    },
+    "HexPetCrates": {
+      "created_at": "2026-11-30T21:25:14+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexPetCrates.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:14+00:00"
+    },
+    "HexPetSlot": {
+      "created_at": "2026-11-30T21:25:14+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexPetSlot.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:14+00:00"
+    },
+    "HexPetPen": {
+      "created_at": "2026-11-30T21:25:14+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexPetPen.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:14+00:00"
+    },
+    "HexFish": {
+      "created_at": "2026-11-30T21:25:14+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexFish.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:14+00:00"
+    },
+    "HexEggDeal": {
+      "created_at": "2026-11-30T21:25:14+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/DrzewkoHeksy/HexEggDeal.png",
+      "usage": "ikona heksa drzewka D-204",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:14+00:00"
+    },
+    "SklepSzyld": {
+      "created_at": "2026-11-30T21:25:14+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/SklepSzyld.png",
+      "usage": "czesc okna sklepu Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:14+00:00"
+    },
+    "SklepTabOn": {
+      "created_at": "2026-11-30T21:25:14+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/SklepTabOn.png",
+      "usage": "czesc okna sklepu Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:14+00:00"
+    },
+    "SklepTabOff": {
+      "created_at": "2026-11-30T21:25:14+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/SklepTabOff.png",
+      "usage": "czesc okna sklepu Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:14+00:00"
+    },
+    "SklepKup": {
+      "created_at": "2026-11-30T21:25:14+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/SklepKup.png",
+      "usage": "czesc okna sklepu Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:14+00:00"
+    },
+    "SklepX": {
+      "created_at": "2026-11-30T21:25:14+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/SklepX.png",
+      "usage": "czesc okna sklepu Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:14+00:00"
+    },
+    "SklepKarta": {
+      "created_at": "2026-11-30T21:25:15+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/SklepKarta.png",
+      "usage": "czesc okna sklepu Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:15+00:00"
+    },
+    "SklepNaglowek": {
+      "created_at": "2026-11-30T21:25:15+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/SklepRobux/SklepNaglowek.png",
+      "usage": "czesc okna sklepu Robux D-202",
+      "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
+      "updated_at": "2026-11-30T21:25:15+00:00"
     }
   },
-  "updated_at": "2026-11-29T23:17:03+00:00"
+  "updated_at": "2026-11-30T21:25:15+00:00"
 }

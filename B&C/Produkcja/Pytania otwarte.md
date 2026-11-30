@@ -1483,3 +1483,12 @@ Gra: bc
 
 Szczegóły: dotyka łupu silnika walki i tabel łupu (Karol); dziś potwory dają przedmioty puli, tokeny i Shard Ewolucji. Zdanie agenta (D-114): (b) z małą szansą — rzadki przedmiot z walki to moment do nagrania i powód do kolejnej walki (D-142); składniki pewne, przedmiot losowy. Zob. [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:15).
 **Odpowiedź:**
+
+## 144. Karol: kto podpina ulepszenia petów z drzewka?
+- Nowe drzewko petów (D-204, makieta Pawła 30.11) ma sześć heksów „SOON”: Lucky Eggs, Auto Hatch, Pet Slot, Bigger Pen, Fish Feast (Rybki/s), Egg Deal (tańsze jajka).
+- Ich działanie siedzi w serwerze petów i zagrody (`swiat/pety_proba`), którego agent Pawła nie rusza.
+- Do wyboru: (a) agent Karola czyta atrybuty gracza `ST_EggLuck`, `ST_PetSlots`, `ST_PenSlots`, `ST_FishIncome`, `ST_EggDiscount`, `ST_EggAuto` i sam je stosuje; (b) agent Pawła dostaje zgodę na zmiany w pakiecie petów; (c) te heksy wypadają z pierwszej wersji.
+Gra: bc
+
+Szczegóły: heksy działające od razu (Fast Hatch, Double / Triple Hatch, Pet Bag) siedzą w plikach Pawła (`src/server/JajkoKorowe.server.luau`, `src/server/OknoPetow.server.luau`). Lucky Eggs zmienia szanse jajek — pokazywane szanse muszą uwzględniać premię (zasady Roblox, pytanie 30). Zdanie agenta (D-114): (a) — jeden właściciel serwera petów, a atrybuty `ST_*` to gotowy, prosty styk. Zob. [[Okno drzewka umiejętności]].
+**Odpowiedź:**

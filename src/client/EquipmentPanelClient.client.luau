@@ -463,11 +463,28 @@ for _, card in ipairs(panel.Stats:GetChildren()) do
 	local stat = card.Name:match("^Card_(.+)$")
 	if stat then
 		local valueLbl, subLbl = card.StatValue, card.StatSub
+		local bazowyKolor: Color3? = nil
 		local function refresh(animate)
 			local v = player:GetAttribute(stat)
 			if typeof(v) ~= "number" then
 				return
 			end
+			-- premia z drzewka (atrybuty ST_<stat> i ST_AllStats, w procentach — src/server/SkillTree.server.luau):
+			-- karta pokazuje statystykę już z premią, tak jak liczy ją walka; wartość z premią jest błękitna
+			local procent = 0
+			for _, a in ipairs({ "ST_" .. stat, "ST_AllStats" }) do
+				local p = player:GetAttribute(a)
+				if typeof(p) == "number" then
+					procent += p
+				end
+			end
+			if procent > 0 then
+				v = math.floor(v * (1 + procent / 100) + 0.5)
+			end
+			if bazowyKolor == nil then
+				bazowyKolor = valueLbl.TextColor3
+			end
+			valueLbl.TextColor3 = if procent > 0 then Color3.fromRGB(138, 240, 255) else bazowyKolor
 			valueLbl.Text = tostring(v)
 			if DERIVED[stat] then
 				subLbl.Text = DERIVED[stat](v)
@@ -477,9 +494,11 @@ for _, card in ipairs(panel.Stats:GetChildren()) do
 				pop(subLbl, 1.15)
 			end
 		end
-		player:GetAttributeChangedSignal(stat):Connect(function()
-			refresh(gui.Enabled)
-		end)
+		for _, a in ipairs({ stat, "ST_" .. stat, "ST_AllStats" }) do
+			player:GetAttributeChangedSignal(a):Connect(function()
+				refresh(gui.Enabled)
+			end)
+		end
 		refresh(false)
 		-- Paweł 23.11: statystyki rosną tylko z treningu i przedmiotów — przyciski „+” (TEST: +1 bez kosztu) usunięte
 		local plus = card:FindFirstChild("PlusButton")

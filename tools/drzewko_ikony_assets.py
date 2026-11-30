@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Nowe ikony drzewka heksagonalnego (bez kółek) i części okna sklepu Robux — Paweł 30.11.2026 (D-204, D-202).
+
+Wejście (Higgsfield, Nano Banana 2.1, po 1 wariancie, assets/raw/): HexIkonyPlayer (arkusz 6×3), HexIkonyPets (4×3),
+SklepRobuxCzesci (szyld z napisem, 2 zakładki, przycisk kupna, X, karta-kieszeń, wstęga nagłówka).
+Wynik: assets/processed/DrzewkoHeksy/Hex*.png (512×512) i assets/processed/SklepRobux/Sklep*.png + contact_ikony.png.
+
+Użycie: python tools/drzewko_ikony_assets.py
+"""
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from process_image import remove_bg_flood, trim  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "assets/raw"
+OUT_H = ROOT / "assets/processed/DrzewkoHeksy"
+OUT_S = ROOT / "assets/processed/SklepRobux"
+
+PLAYER = ["HexHero", "HexStr", "HexCon", "HexInt", "HexDex", "HexArmor", "HexLuck", "HexAllStats", "HexGold", "HexExp",
+          "HexTreasure", "HexSkillSlot", "HexPowerSlash", "HexShieldBlock", "HexCrushingBlow", "HexStoneSkin",
+          "HexWarCry", "HexMana"]
+PETS = ["HexPets", "HexEggFast", "HexEggDouble", "HexEggTriple", "HexEggLucky", "HexEggAuto", "HexPetBag",
+        "HexPetCrates", "HexPetSlot", "HexPetPen", "HexFish", "HexEggDeal"]
+CZESCI = ["SklepSzyld", "SklepTabOn", "SklepTabOff", "SklepKup", "SklepX", "SklepKarta", "SklepNaglowek"]
+
+
+def kwadrat(im, bok=512, margines=1.06):
+    b = int(max(im.size) * margines)
+    k = Image.new("RGBA", (b, b), (0, 0, 0, 0))
+    k.paste(im, ((b - im.width) // 2, (b - im.height) // 2))
+    return k.resize((bok, bok), Image.LANCZOS)
+
+
+def siatka(plik, kol, wier, nazwy):
+    ark = remove_bg_flood(Image.open(plik).convert("RGBA"), 28)
+    cw, ch = ark.width / kol, ark.height / wier
+    for i, nazwa in enumerate(nazwy):
+        x, y = i % kol, i // kol
+        kom = trim(ark.crop((int(x * cw), int(y * ch), int((x + 1) * cw), int((y + 1) * ch))))
+        if nazwa == "HexSkillSlot":  # puste gniazdo: białe wnętrze ramki jest zamknięte, więc zalewanie tła go nie zdjęło
+            px = np.array(kom)
+            px[(px[..., :3].min(axis=2) > 236)] = (255, 255, 255, 0)
+            kom = Image.fromarray(px, "RGBA")
+        kwadrat(kom).save(OUT_H / f"{nazwa}.png")
+
+
+def czesci(plik):
+    ark = remove_bg_flood(Image.open(plik).convert("RGBA"), 28)
+    alfa = np.array(ark.split()[3]) > 40
+    etykiety, n = ndimage.label(ndimage.binary_dilation(alfa, iterations=6))
+    pola = ndimage.find_objects(etykiety)
+    duze = sorted(range(n), key=lambda i: -(pola[i][0].stop - pola[i][0].start) * (pola[i][1].stop - pola[i][1].start))[:len(CZESCI)]
+    # kolejność czytania: wiersz (środek y w trzech pasach), potem x
+    def klucz(i):
+        ys, xs = pola[i]
+        return (round((ys.start + ys.stop) / 2 / ark.height * 3.4 - 0.2), xs.start)
+    wynik = {}
+    for nazwa, i in zip(CZESCI, sorted(duze, key=klucz)):
+        ys, xs = pola[i]
+        kom = trim(ark.crop((xs.start, ys.start, xs.stop, ys.stop)))
+        kom.thumbnail((1024, 1024), Image.LANCZOS)
+        kom.save(OUT_S / f"{nazwa}.png")
+        wynik[nazwa] = kom.size
+    return wynik
+
+
+def plansza():
+    pliki = [OUT_H / f"{n}.png" for n in PLAYER + PETS] + [OUT_S / f"{n}.png" for n in CZESCI]
+    kom, kol = 150, 10
+    p = Image.new("RGB", (kol * kom, math.ceil(len(pliki) / kol) * kom), (40, 52, 96))
+    for i, f in enumerate(pliki):
+        im = Image.open(f).convert("RGBA")
+        im.thumbnail((kom - 14, kom - 14), Image.LANCZOS)
+        p.paste(im, ((i % kol) * kom + (kom - im.width) // 2, (i // kol) * kom + (kom - im.height) // 2), im)
+    p.save(OUT_H / "contact_ikony.png")
+
+
+def main():
+    siatka(RAW / "HexIkonyPlayer/v1.png", 6, 3, PLAYER)
+    siatka(RAW / "HexIkonyPets/v1.png", 4, 3, PETS)
+    print(czesci(RAW / "SklepRobuxCzesci/v1.png"))
+    plansza()
+
+
+if __name__ == "__main__":
+    main()

@@ -31,6 +31,26 @@ Zamiast równych rzędów — **rozgałęziona mapa**, którą przeciąga się m
 - Zakryty węzeł: osobna ikona „?” (`NodeHidden`).
 - Makieta: Figma, strona „Equipment Panel”, ramka „SkillTreeWindow — mapa” (node 33:78).
 
+## Wersja heksagonalna (D-204) — makieta do akceptacji Pawła, 30.11.2026
+Polecenie Pawła z 30.11 (czat z Claude Code) rozwija D-204. To **propozycja**: w grze działa jeszcze stare okno z gałęziami; nowy kod czeka na akceptację makiet.
+
+- **Makiety:** `assets/makiety/2026-11-30/makieta_drzewko_player.jpg` i `makieta_drzewko_pets.jpg`.
+- **Układ:** plaster heksów „płaskim bokiem do góry”, na środku złoty heks zakładki (HERO / PETS), ulepszenia przylegają do siebie zamiast linii. Mapę nadal się przesuwa i przybliża.
+- **Stany heksa:** kupiony w całości — niebieski z napisem MAX; kupiony częściowo — ciecz do wysokości poziomu (np. 3/5); dostępny — szary z ceną w Diamentach i poświatą; zakryty — ciemny „?”; „SOON” — widać, nie da się kupić.
+- **Ulepszanie:** przytrzymanie heksa jak dotąd — Diamenty lecą do heksa, ciecz rośnie; po napełnieniu całego heksa niebieskie fajerwerki z iskier i diamentów. Dźwięki kliknięcia, napełniania i wybuchu.
+- **Okno:** bez wypalonej ramki — nowe tło (`SkillTreeBgHex`, jaskinia z plastrem), dwie zakładki PLAYER | PETS jako jedna podwójna pigułka bez szpary, licznik Diamentów, X.
+- **Wejście:** nowy, szósty przycisk „SKILLS” w lewej kolumnie HUD (`HudWideSkills`, fioletowy). Ikonka drzewa w ekwipunku na razie zostaje.
+- **Premie mają działać** (warunek z uwagi przy D-204): procenty statystyk i łupu idą do walki przez `StanGracza/Sygnaly/Modyfikatory` (źródło `drzewko`), okno ekwipunku pokazuje statystyki z premią, postęp zapisuje się w profilu (`DanePakietu`, pakiet `drzewko`). Kod roboczy poza repozytorium (`build/drzewko_heksy_wip/`).
+
+| Zakładka | Heksy |
+|---|---|
+| **Player** | Statystyki: Strength I–II, Constitution I–II, Intelligence, Dexterity, Armor, Luck, All Stats · Dochód: Gold I–II, EXP I–II, Treasure (Złoto i EXP z walk) · Umiejętności: Skill Slot I–III, Power Slash, Shield Block, Crushing Blow, Stone Skin, War Cry |
+| **Pets** (bez walk petów, D-203) | Działają od razu: **Fast Hatch** (−1 kliknięcie przy jajku, 3 poziomy) · **Double / Triple Hatch** (2 i 3 jajka jednym zakupem) · **Pet Bag I–II** (magazyn 50 → do 200) · Oznaczone „SOON”, bo wymagają serwera petów Karola: Lucky Eggs, Auto Hatch, Pet Slot, Bigger Pen, Fish Feast (Rybki/s), Egg Deal (tańsze jajka) — pytanie 144 |
+
+Usunięte ze starego drzewka petów: Pet Attack, Pet Health, Pet Defense, Pet Dexterity, Pet Luck, Pet Intelligence, Instant Hatch, Golden / Rainbow / Legendary Chance, Loyalty. Zakładka Fortress wypada z danych (forteca nie powstaje — D-192).
+
+Grafiki: kafle heksów (`HexTile`, `HexFill`, `HexGlow`, `HexSpark`) rysuje kod `tools/drzewko_sklep_assets.py`; tło i przycisk z Higgsfield (Nano Banana 2.1, 1 wariant). Środek promptu tła: wnętrze granatowej kryształowej jaskini z delikatnym wzorem plastra miodu, cyjanowe iskry, jaśniejszy środek, bez postaci i napisów. Środek promptu przycisku: jeden szeroki przycisk jak pozostałe w kolumnie HUD, fioletowy, po lewej ikona z trzech heksów (złoty i dwa niebieskie), prawa część pusta na napis. **Ikony węzłów nowe, bez kółek** (Paweł 30.11: „sam mieczyk”, żeby zgrywały się z heksami): dwa arkusze Higgsfield — `HexIkonyPlayer` (6×3: hełm bohatera, miecz, serce, księga, but ze skrzydłem, tarcza, koniczyna, wieniec z klejnotem, moneta, gwiazda, skrzynia, gniazdo z kłódką, cięcie, blok tarczą, młot, kamienna pięść, róg bojowy, mikstura many) i `HexIkonyPets` (4×3: gniazdo, jajko z piorunem, dwa i trzy jajka, jajko z koniczyną, jajko ze strzałkami, plecak, skrzynie, obroża, zagroda, ryba z monetami, jajko z metką). Cięcie: `tools/drzewko_ikony_assets.py` → `assets/processed/DrzewkoHeksy/Hex*.png`, plansza `contact_ikony.png`.
+
 ## Prompty (Higgsfield, format [[Instrukcja promptów — Glossy Ink|Glossy Ink]])
 Ustawienia dla każdego: model **Nano Banana 2.1**, referencja stylu `assets/refs/KeyArt_ref.jpg`, proporcje i rozdzielczość jak w tabeli. Części stałe są skopiowane 1:1 z szablonów skilla `/asset`; negative jest ostatnim akapitem promptu, bo model nie ma osobnego pola.
 
@@ -180,6 +200,8 @@ Negative Prompt: realistic 3D, photorealism, plastic texture, blurry, external d
 - Ile węzłów na gałąź i czy węzły mają rangi (na razie 6 ikon na gałąź).
 
 ## Stan implementacji
+- [x] 2026-11-30 (Paweł, D-204): wersja heksagonalna — grafiki (kafle, tło, przycisk HUD), dane heksów i serwer z zapisem i premiami do walki napisane roboczo, makiety obu zakładek gotowe
+- [ ] Akceptacja makiet przez Pawła, potem upload grafik (po „tak”), nowe okno, przycisk SKILLS w HUD, statystyki z premią w ekwipunku, jajka i magazyn petów
 - [x] 2026-11-25 (Paweł): **zakładka FORTRESS wyłączona, nie usunięta** — zostają PLAYER i PETS (forteca na razie nie powstaje). `SkillTreeData.HiddenTabs`: brak przycisku, bez wykrzyknika, serwer nie sprzedaje jej węzłów. Ramka bez środkowej zakładki (`tools/skilltree_bez_fortecy.py` → `SkillTreeFrameDwie`, `rbxassetid://139040733340029`) wgrana po „tak” Pawła i podpięta; powrót do trzech zakładek: obraz `SkillTreeFrame` w `tools/skilltree_build_gui.py`.
 - [x] Specyfikacja i prompty (2026-11-15)
 - [x] Grafiki wygenerowane (Paweł z promptów; 4 ikony startowe i „?” dogenerowane przez Claude, 1 wariant) (2026-11-15)
@@ -189,7 +211,8 @@ Negative Prompt: realistic 3D, photorealism, plastic texture, blurry, external d
 - [x] Test Play: zakup węzła startowego, odkrycie gałęzi (2026-11-15)
 - [ ] Poprawki po uwagach Pawła (mniejsze i wyśrodkowane napisy, nazwy gałęzi bez nachodzenia, animacje) — w plikach, czeka na wdrożenie do Studio
 - [x] Poprawki Pawła 17.11 (propozycja): jedno tło dla wszystkich zakładek (gwiazdozbiory rycerza i kota-maga, `SkillTreeBgStars`, 1 wariant Higgsfield), bez obwódki przy kliknięciu kółka, cena pod każdym kółkiem, bez przycisku UNLOCK — ulepszenie przez **przytrzymanie kółka** (Diamenty lecą do kółka, kółko napełnia się cieczą w 0,85 s; puszczenie cofa), zakładki jak w ekwipunku: oryginalne grafiki bez skalowania, reakcja cieniem-nakładką i podskokiem napisu (`flatButton`); X = niewidoczne pole kliknięcia nad X wypalonym w ramce (wcześniej leżał na nim inny X z ekwipunku i wychodził jasny róg). Tło wgrane
-- [ ] Premie `ST_<stat>` czytane przez walkę, karczmę, Twierdzę, pety; zapis w DataStore
+- [x] 2026-11-30 (Paweł: „jeśli nie, to zrób”): **premie drzewka działają i zapisują się** — `src/server/SkillTree.server.luau` przekazuje procenty statystyk i premię do Złota / EXP z walk do `StanGracza/Sygnaly/Modyfikatory` (źródło `drzewko`), zapisuje poziomy w profilu (`DanePakietu`, pakiet `drzewko`) i wczytuje je po wejściu; okno ekwipunku pokazuje statystykę z premią na błękitno. Wdrożone do Studio i sprawdzone w Play (Strength I 2/5 → +4% Siły bohatera walki, Gold I → +3% Złota, zapis w profilu). Działa już ze starym oknem.
+- [ ] Premie bez odbiorcy: Loot (dziś liczone jak Złoto i EXP), Quest Gold, Gems, Offline oraz poziomy umiejętności (Power Slash itd.) — silnik walki ich nie czyta
 - [ ] Balans cen i procentów
 
 ## Powiązane

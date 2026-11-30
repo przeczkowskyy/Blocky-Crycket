@@ -66,7 +66,7 @@ tags: [gra, mechanika, progresja, drzewko, monetyzacja]
 
 ## Stan w grze
 - Okno drzewek działa w grze od 15.11 (praca Claude Code u Pawła): trzy zakładki, 70 węzłów z roboczymi cenami w `src/shared/SkillTreeData.luau` i zakup za Diamenty na serwerze.
-- Premie z drzewka jeszcze niczego w grze nie zmieniają, a postęp nie jest zapisywany. Lista kontrolna jest w [[Okno drzewka umiejętności]].
+- Od 30.11.2026 premie działają: procenty statystyk i premia do Złota / EXP z walk trafiają do bohatera walki, okno ekwipunku pokazuje statystykę z premią, a postęp zapisuje się w profilu. Bez odbiorcy zostają Quest Gold, Gems, Offline i poziomy umiejętności. Lista kontrolna jest w [[Okno drzewka umiejętności]].
 - Drzewko kończy Paweł (D-087, D-093).
 
 ## Zmieniło się
