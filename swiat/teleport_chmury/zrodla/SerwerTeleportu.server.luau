@@ -5,7 +5,7 @@
 	Serwer jest jedyną stroną, która przenosi postać. Klient (KlientTeleportu) robi tylko kamerę, chmury i wybór na
 	makiecie, a potem prosi zdalną funkcję Zdalne/Teleport:
 		InvokeServer("stan")            → { odblokowane = { id, … }, zostalo = s do końca blokady, odstep = s }
-		InvokeServer("przenies", id)    → { ok = true, punkt = Vector3, patrz = Vector3, zrodlo = "…" }
+		InvokeServer("przenies", id, punkt?) → { ok = true, punkt = Vector3, patrz = Vector3, zrodlo = "…" }
 		                                  albo { ok = false, powod = "zamknieta" | "za_szybko" | "trwa" | "nieznana" |
 		                                         "brak_postaci" | "brak_punktu" | "za_duzo" | "zle_dane" | "blad" }
 	Kontrole w tej kolejności: dane → limit próśb → przeniesienie w toku → blokada czasu (odstęp) → znana kraina →
@@ -28,6 +28,15 @@
 		{ atrybut = { "MiasteczkoBazarGra", "PunktStartuBazaru", "PatrzStartuBazaru" } } — odczyt atrybutów cudzego kontenera (tylko odczyt)
 		{ xyz = {…}, patrz_xyz = {…} }                       — zapas wpisany w danych
 		{ xz = {…}, patrz_xz = {…} }                         — rzut promienia (krainy jeszcze niezbudowane)
+
+	Punkty w krainie (D-175, 30.11.2026): krainy z polem punkty (Dane.krainy[i].punkty — Start, strefy, Strażnik; liczy
+	zbuduj.py z planu krótkiej mapy). „stan” zwraca też punkty = { [kraina] = { id, … } } (otwarte dla gracza), a
+	„przenies” z trzecim argumentem (id punktu) stawia postać w tym punkcie — przez uchwyt pakietu krainy z
+	{ punkt = "pozycja", poz, patrz } (pakiet pilnuje granic pasa i bramy), a gdy uchwytu nie ma, rzutem promienia.
+	Odblokowanie (Dane.punkty.odblokowanie): „pieszo” — punkt otwiera się, gdy gracz pierwszy raz dojdzie do strefy
+	(koło strefy albo zasieg_odwiedzin od punktu lądowania; sprawdzane co sekundę), „od_razu” — wszystkie. Start
+	zawsze. Odwiedzone punkty idą do profilu gracza przez StanGracza/Sygnaly/DanePakietu (pakiet
+	Dane.punkty.pakiet_zapisu); bez StanGracza — tylko pamięć serwera.
 
 	Działa tylko w Roblox Studio: poza Studio skrypt usuwa cały kontener, jak pozostałe prototypy.
 	Haczyk testowy: BindableFunction Sygnaly/SterowanieSerwera (polecenia w funkcji sterowanie niżej).
@@ -52,13 +61,13 @@ for _, k in Dane.krainy do
 end
 
 type Wpis = { odblokowane: { [string]: boolean }, ostatnio: number, wTrakcie: boolean, prosby: { number },
-	ostatniWynik: any? }
+	ostatniWynik: any?, odwiedzone: { [string]: { [string]: boolean } }, doZapisu: boolean }
 local gracze: { [Player]: Wpis } = {}
 
 local function wpis(gracz: Player): Wpis
 	local w = gracze[gracz]
 	if not w then
-		w = { odblokowane = {}, ostatnio = -1e9, wTrakcie = false, prosby = {} }
+		w = { odblokowane = {}, ostatnio = -1e9, wTrakcie = false, prosby = {}, odwiedzone = {}, doZapisu = false }
 		for _, k in Dane.krainy do
 			if k.od_poczatku then
 				w.odblokowane[k.id] = true
@@ -87,6 +96,150 @@ local function listaOdblokowanych(gracz: Player, w: Wpis): { string }
 	end
 	return t
 end
+
+------------------------------------------------------------------ punkty w krainie (D-175, 30.11.2026)
+local P = Dane.punkty
+local PUNKTY: { [string]: { [string]: any } } = {}
+for _, k in Dane.krainy do
+	if type(k.punkty) == "table" then
+		local t = {}
+		for _, p in k.punkty do
+			t[p.id] = p
+		end
+		PUNKTY[k.id] = t
+	end
+end
+
+local function punktOtwarty(w: Wpis, kid: string, pid: string): boolean
+	local p = PUNKTY[kid] and PUNKTY[kid][pid]
+	if not p then
+		return false
+	end
+	if pid == "start" or P.odblokowanie == "od_razu" then
+		return true
+	end
+	return w.odwiedzone[kid] ~= nil and w.odwiedzone[kid][pid] == true
+end
+
+local function listaPunktow(gracz: Player, w: Wpis): { [string]: { string } }
+	local t = {}
+	for _, k in Dane.krainy do
+		if type(k.punkty) == "table" and otwarta(gracz, w, k) then
+			local l = {}
+			for _, p in k.punkty do
+				if punktOtwarty(w, k.id, p.id) then
+					table.insert(l, p.id)
+				end
+			end
+			t[k.id] = l
+		end
+	end
+	return t
+end
+
+-- zapis w profilu (StanGracza/Sygnaly/DanePakietu): { punkty = { [kraina] = { [id] = true } } }
+local function sygnalDanych(): BindableFunction?
+	local st = workspace:FindFirstChild("StanGracza")
+	local sy = st and st:FindFirstChild("Sygnaly")
+	local f = sy and sy:FindFirstChild("DanePakietu")
+	return if f and f:IsA("BindableFunction") then f else nil
+end
+
+local function zapiszPunkty(gracz: Player, w: Wpis)
+	local f = sygnalDanych()
+	if not f then
+		return
+	end
+	local kopia = {}
+	for kid, t in w.odwiedzone do
+		local tt = {}
+		for pid, v in t do
+			if v then
+				tt[pid] = true
+			end
+		end
+		kopia[kid] = tt
+	end
+	local ok, wynik = pcall(function()
+		return (f :: BindableFunction):Invoke("zapisz", gracz, P.pakiet_zapisu, { punkty = kopia })
+	end)
+	if not ok or type(wynik) ~= "table" or wynik.ok ~= true then
+		warn(PREFIKS .. "zapis punktów nieudany: " .. tostring(if ok and type(wynik) == "table" then wynik.powod else wynik))
+	end
+end
+
+local function wczytajPunkty(gracz: Player)
+	local t0 = os.clock()
+	local f = sygnalDanych()
+	while not f and os.clock() - t0 < 30 and gracz.Parent do
+		task.wait(1)
+		f = sygnalDanych()
+	end
+	if not f or not gracz.Parent then
+		return
+	end
+	local ok, d = pcall(function()
+		return (f :: BindableFunction):Invoke("czytaj", gracz, P.pakiet_zapisu)
+	end)
+	if not ok or type(d) ~= "table" or type(d.punkty) ~= "table" then
+		return
+	end
+	local w = wpis(gracz)
+	for kid, t in d.punkty do
+		if type(kid) == "string" and PUNKTY[kid] and type(t) == "table" then
+			w.odwiedzone[kid] = w.odwiedzone[kid] or {}
+			for pid, v in t do
+				if type(pid) == "string" and PUNKTY[kid][pid] and v == true then
+					w.odwiedzone[kid][pid] = true
+				end
+			end
+		end
+	end
+end
+
+local function odwiedz(w: Wpis, kid: string, pid: string): boolean
+	if not (PUNKTY[kid] and PUNKTY[kid][pid]) or pid == "start" then
+		return false
+	end
+	w.odwiedzone[kid] = w.odwiedzone[kid] or {}
+	if w.odwiedzone[kid][pid] then
+		return false
+	end
+	w.odwiedzone[kid][pid] = true
+	w.doZapisu = true
+	return true
+end
+
+-- co sekundę: gracz w kole strefy albo blisko punktu lądowania → punkt odwiedzony
+task.spawn(function()
+	local Z2 = P.zasieg_odwiedzin * P.zasieg_odwiedzin
+	while true do
+		task.wait(1)
+		for _, g in Players:GetPlayers() do
+			local r = g.Character and g.Character:FindFirstChild("HumanoidRootPart")
+			if not r or not r:IsA("BasePart") then
+				continue
+			end
+			local x, z = r.Position.X, r.Position.Z
+			local w = wpis(g)
+			for kid, t in PUNKTY do
+				for pid, p in t do
+					if pid ~= "start" then
+						local dx, dz = x - p.srodek[1], z - p.srodek[2]
+						local lx, lz = x - p.poz[1], z - p.poz[2]
+						if dx * dx + dz * dz <= p.r * p.r or lx * lx + lz * lz <= Z2 then
+							odwiedz(w, kid, pid)
+						end
+					end
+				end
+			end
+			if w.doZapisu then
+				w.doZapisu = false
+				task.spawn(zapiszPunkty, g, w)
+			end
+		end
+	end
+end)
 
 ------------------------------------------------------------------ punkt przybycia
 local function postacieGraczy(): { Instance }
@@ -181,7 +334,7 @@ end
 -- swiat/las_pas_gra (Sygnaly/PrzeniesDoLasu), a jego pierwszy przelot kamery czeka przelot_po_s, aż skończy się
 -- nasze opadanie kamery (17.11.2026: bez tego przelot zaczynał się w połowie opadania). Odmowa uchwytu → zwykłe
 -- punkty niżej (gracz i tak trafia do lasu; przelot wtedy startuje sam, bez opóźnienia). Zwraca wynik albo nil.
-local function przezUchwyt(gracz: Player, kraina: any): any?
+local function przezUchwyt(gracz: Player, kraina: any, punkt: any?): any?
 	for _, p in kraina.przybycie do
 		if not p.uchwyt then
 			continue
@@ -194,6 +347,10 @@ local function przezUchwyt(gracz: Player, kraina: any): any?
 		end
 		local t0 = os.clock()
 		local ok, w = pcall(function()
+			if punkt then
+				return (f :: BindableFunction):Invoke(gracz, { punkt = "pozycja", przelotPo = p.przelot_po_s or 0,
+					poz = Vector3.new(punkt.poz[1], 0, punkt.poz[2]), patrz = Vector3.new(punkt.patrz[1], 0, punkt.patrz[2]) })
+			end
 			return (f :: BindableFunction):Invoke(gracz, { punkt = p.punkt, przelotPo = p.przelot_po_s or 0 })
 		end)
 		if ok and type(w) == "table" and w.ok == true and typeof(w.punkt) == "Vector3" then
@@ -210,7 +367,7 @@ local function przezUchwyt(gracz: Player, kraina: any): any?
 end
 
 ------------------------------------------------------------------ przeniesienie
-local function przenies(gracz: Player, id: string): any
+local function przenies(gracz: Player, id: string, pid: string?): any
 	local w = wpis(gracz)
 	if w.wTrakcie then
 		return { ok = false, powod = "trwa" }
@@ -226,6 +383,16 @@ local function przenies(gracz: Player, id: string): any
 	if not otwarta(gracz, w, kraina) then
 		return { ok = false, powod = "zamknieta" }
 	end
+	local punktDef: any = nil
+	if pid ~= nil and pid ~= "start" then
+		punktDef = PUNKTY[id] and PUNKTY[id][pid]
+		if not punktDef then
+			return { ok = false, powod = "nieznany_punkt" }
+		end
+		if not punktOtwarty(w, id, pid) then
+			return { ok = false, powod = "punkt_zamkniety" }
+		end
+	end
 	local postac = gracz.Character
 	local humanoid = postac and postac:FindFirstChildOfClass("Humanoid")
 	local korzen = postac and postac:FindFirstChild("HumanoidRootPart")
@@ -238,11 +405,18 @@ local function przenies(gracz: Player, id: string): any
 			humanoid.Sit = false
 			task.wait()
 		end
-		local przezPakiet = przezUchwyt(gracz, kraina)
+		local przezPakiet = przezUchwyt(gracz, kraina, punktDef)
 		if przezPakiet then
 			return przezPakiet
 		end
-		local punkt, patrz, zrodlo = punktPrzybycia(kraina, humanoid, korzen)
+		local punkt, patrz, zrodlo
+		if punktDef then
+			punkt = rzut(punktDef.poz[1], punktDef.poz[2], humanoid, korzen)
+			patrz = punkt and Vector3.new(punktDef.patrz[1], punkt.Y, punktDef.patrz[2])
+			zrodlo = "punkt " .. punktDef.id .. ", rzut promienia"
+		else
+			punkt, patrz, zrodlo = punktPrzybycia(kraina, humanoid, korzen)
+		end
 		if not punkt or not patrz then
 			return { ok = false, powod = "brak_punktu" }
 		end
@@ -276,7 +450,7 @@ local function przenies(gracz: Player, id: string): any
 	if wynik.ok then
 		w.ostatnio = os.clock()
 	end
-	w.ostatniWynik = { id = id, ok = wynik.ok, powod = wynik.powod, zrodlo = wynik.zrodlo, czas = os.clock() }
+	w.ostatniWynik = { id = id, punkt = pid, ok = wynik.ok, powod = wynik.powod, zrodlo = wynik.zrodlo, czas = os.clock() }
 	return wynik
 end
 
@@ -297,8 +471,9 @@ local function limitProsb(w: Wpis): boolean
 	return true
 end
 
-zdalna.OnServerInvoke = function(gracz: Player, polecenie: any, id: any): any
-	if type(polecenie) ~= "string" or (id ~= nil and (type(id) ~= "string" or #id > 32)) then
+zdalna.OnServerInvoke = function(gracz: Player, polecenie: any, id: any, punkt: any): any
+	if type(polecenie) ~= "string" or (id ~= nil and (type(id) ~= "string" or #id > 32))
+		or (punkt ~= nil and (type(punkt) ~= "string" or #punkt > 32)) then
 		return { ok = false, powod = "zle_dane" }
 	end
 	local w = wpis(gracz)
@@ -309,18 +484,30 @@ zdalna.OnServerInvoke = function(gracz: Player, polecenie: any, id: any): any
 		return {
 			ok = true,
 			odblokowane = listaOdblokowanych(gracz, w),
+			punkty = listaPunktow(gracz, w),
 			zostalo = math.max(0, w.ostatnio + S.odstep_s - os.clock()),
 			odstep = S.odstep_s,
 		}
 	elseif polecenie == "przenies" and id then
-		return przenies(gracz, id)
+		return przenies(gracz, id, punkt)
 	end
 	return { ok = false, powod = "zle_dane" }
 end
 
 Players.PlayerRemoving:Connect(function(gracz: Player)
+	local w = gracze[gracz]
+	if w and w.doZapisu then
+		w.doZapisu = false
+		zapiszPunkty(gracz, w)
+	end
 	gracze[gracz] = nil
 end)
+Players.PlayerAdded:Connect(function(gracz: Player)
+	wczytajPunkty(gracz)
+end)
+for _, g in Players:GetPlayers() do
+	task.spawn(wczytajPunkty, g)
+end
 
 ------------------------------------------------------------------ haczyk testowy i API dla innych skryptów serwera
 local function ktory(arg: any): Player?
@@ -332,7 +519,7 @@ local function ktory(arg: any): Player?
 	return Players:GetPlayers()[1]
 end
 
-sterowanie.OnInvoke = function(polecenie: any, a: any, b: any): any
+sterowanie.OnInvoke = function(polecenie: any, a: any, b: any, c: any): any
 	if polecenie == "stan" then
 		local g = ktory(a)
 		if not g then
@@ -344,6 +531,7 @@ sterowanie.OnInvoke = function(polecenie: any, a: any, b: any): any
 			ok = true,
 			gracz = g.Name,
 			odblokowane = listaOdblokowanych(g, w),
+			punkty = listaPunktow(g, w),
 			wTrakcie = w.wTrakcie,
 			odOstatniego = os.clock() - w.ostatnio,
 			ostatni = w.ostatniWynik,
@@ -363,9 +551,32 @@ sterowanie.OnInvoke = function(polecenie: any, a: any, b: any): any
 			return { ok = false, powod = "zle_dane" }
 		end
 		wpis(g).ostatnio = -1e9
-		local wynik = przenies(g, a)
+		local wynik = przenies(g, a, if type(c) == "string" then c else nil)
 		wpis(g).ostatnio = -1e9
 		return wynik
+	elseif polecenie == "odwiedz" then
+		-- test: punkt odwiedzony bez chodzenia (a = kraina, b = punkt albo "wszystkie", c = gracz)
+		local g = ktory(c)
+		if not g or type(a) ~= "string" or not PUNKTY[a] or type(b) ~= "string" then
+			return { ok = false, powod = "zle_dane" }
+		end
+		local w = wpis(g)
+		for pid in PUNKTY[a] do
+			if b == "wszystkie" or b == pid then
+				odwiedz(w, a, pid)
+			end
+		end
+		return { ok = true, punkty = listaPunktow(g, w) }
+	elseif polecenie == "zapomnij" then
+		-- test: odwiedzone punkty gracza czyszczone (w próbie zapis i tak nie dotyka profilu człowieka)
+		local g = ktory(a)
+		if not g then
+			return { ok = false, powod = "zle_dane" }
+		end
+		local w = wpis(g)
+		w.odwiedzone = {}
+		w.doZapisu = true
+		return { ok = true, punkty = listaPunktow(g, w) }
 	elseif polecenie == "zeruj" then
 		local g = ktory(a)
 		if g then

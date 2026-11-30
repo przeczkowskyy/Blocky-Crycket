@@ -35,7 +35,10 @@
 		local w = f:Invoke(gracz, { punkt = "las", przelotPo = 0 })
 		-- w = { ok = true, punkt = Vector3, patrz = Vector3 } | { ok = false, powod = "brak_mapy" | "brak_postaci" |
 		--     "za_szybko" | "przelot_trwa" | "nieznany_punkt" | "zly_gracz" }
-		-- punkt: "las" (Polana Przybycia; domyślnie), "przed_brama", "za_brama" (tylko po pokonaniu Strażnika);
+		-- punkt: "las" (Polana Przybycia; domyślnie), "przed_brama", "za_brama" (tylko po pokonaniu Strażnika),
+		--        "pozycja" (30.11.2026, teleport do stref — D-175): opcje.poz i opcje.patrz (Vector3); punkt musi leżeć
+		--        w prostokącie wejścia biomu (D.wejscie) i przed bramą (za bramą — tylko po pokonaniu Strażnika);
+		--        wysokość z gruntu mapy jak przy innych punktach;
 		-- przelotPo: s (0–10) — o ile opóźnić ewentualny pierwszy przelot (gdy wołający ma własną animację kamery)
 
 	Drugi biom (17.11.2026): ten sam skrypt działa w Workspace/BagnoPasGra (swiat/bagno_pas_gra) — nazwy i teksty
@@ -525,7 +528,22 @@ Players.PlayerRemoving:Connect(function(gracz: Player)
 end)
 
 ------------------------------------------------------------------ uchwyt dla innych skryptów serwera
-local PUNKTY_UCHWYTU = { las = true, przybycie = true, przed_brama = true, za_brama = true }
+local PUNKTY_UCHWYTU = { las = true, przybycie = true, przed_brama = true, za_brama = true, pozycja = true }
+
+-- punkt „pozycja” (teleport do stref, 30.11.2026): tylko w pasie tego biomu, przed bramą (za nią — po Strażniku)
+local function punktPozycji(gracz: Player, opcje: any): any?
+	local poz, patrz = opcje.poz, opcje.patrz
+	if typeof(poz) ~= "Vector3" or typeof(patrz) ~= "Vector3" then
+		return nil
+	end
+	if poz.X ~= poz.X or poz.Z ~= poz.Z or not L.wProstokacie(poz.X, poz.Z, D.wejscie) then
+		return nil
+	end
+	if poz.X >= D.brama.x - 1 and not Pamiec.czytaj(gracz, KLUCZ_STRAZNIKA) then
+		return nil
+	end
+	return { punkt = naGruncie({ poz.X, D.przybycie.punkt[2], poz.Z }, WYS), patrz = patrz }
+end
 
 local function przeniesDoLasu(gracz: any, opcje: any)
 	if typeof(gracz) ~= "Instance" or not gracz:IsA("Player") then
@@ -553,7 +571,10 @@ local function przeniesDoLasu(gracz: any, opcje: any)
 	if po > 0 then
 		s.przelot.wolnyOd = math.max(s.przelot.wolnyOd, os.clock() + po)
 	end
-	local cel = punkty[nazwa]
+	local cel = if nazwa == "pozycja" then punktPozycji(gracz, opcje) else punkty[nazwa]
+	if not cel then
+		return { ok = false, powod = "nieznany_punkt" }
+	end
 	local ok, powod = przenies(gracz, cel, false)
 	if not ok then
 		return { ok = false, powod = powod }

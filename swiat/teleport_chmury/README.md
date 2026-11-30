@@ -130,6 +130,38 @@ słońce świeciło zza kamery.
 Zmiana krain, kolorów, czasów albo kamery to edycja `krainy.json` i ponowna budowa. Nowa kraina potrzebuje do tego
 funkcji akcentu w `makieta.py` (albo `miniatury.py`).
 
+## Punkty w krainie (D-175, 30.11.2026)
+
+Karol 29.11: „konkretnie do muchomorków, konkretnie do bossa… znów muszę przejść całą tą ścieżkę”; sesja 29.11: „trzeba
+dorobić — gracz za dużo chodzi”. Status decyzji bez zmian (propozycja w `Rejestr decyzji.md`).
+
+- **Wybór.** Po wybraniu Lasu, Bagna albo Dżungli kamera zbliża się do płytki krainy. Stoi na niej rząd chorągiewek:
+  Start, cztery strefy potworów (nazwa potwora) i Strażnik. Etykiety z nazwami to ScreenGui przesuwany co klatkę nad
+  chorągiewki. BillboardGui i SurfaceGui przy makiecie, daleko od postaci gracza, w Play się nie rysowały.
+- **Sterowanie.** Klik, dotyk, strzałki z Enter albo krzyżak z A, jak przy krainach. Zamknięta chorągiewka (szara,
+  „walk here first”) tylko się trzęsie. Backspace, B na padzie albo dotknięcie obok wraca do krain, a Esc rezygnuje.
+- **Kiedy się pokazuje.** Chorągiewki są tylko wtedy, gdy gracz ma w tej krainie otwarty choć jeden punkt poza
+  Startem. Pierwsze przejście krainy wygląda więc tak jak przedtem.
+- **Odblokowanie** (`punkty.odblokowanie` w `krainy.json`).
+  - „pieszo”: punkt otwiera się, gdy gracz pierwszy raz dojdzie do strefy, czyli wejdzie w jej koło albo stanie do
+    `zasieg_odwiedzin` studów od punktu lądowania. Serwer sprawdza to co sekundę.
+  - Zapis idzie do profilu przez `StanGracza/Sygnaly/DanePakietu` (pakiet `TeleportChmury`).
+  - „od_razu”: wszystkie punkty otwartej krainy.
+- **Punkty liczy `zbuduj.py`** (`punkty_krainy`) z planu krótkiej mapy (`krainy.json` → `krainy[].punkty`).
+  - Strefa: lądowanie `za_przejsciem` studów za przejściem do strefy, na środku otwarcia, przodem do strefy.
+  - Strażnik: punkt przybycia `<kraina>_arena` z planu.
+  - Nazwy pochodzą z wygenerowanych danych potworów krainy.
+  - Wynik idzie do `zrodla/Dane.luau` (`krainy[i].punkty`).
+- **Przeniesienie.** Serwer woła uchwyt pakietu krainy z `{ punkt = "pozycja", poz, patrz }`. Pakiet
+  (`swiat/las_pas_gra/zrodla/SerwerPasa.server.luau`, wspólny dla trzech krain) przyjmuje punkt tylko w prostokącie
+  wejścia biomu i przed bramą, a wysokość bierze z gruntu mapy. Bez pakietu działa rzut promienia jak przy zwykłym
+  przybyciu.
+- **Próba:** `python -B swiat/teleport_chmury/testy/proba_punktow.py <folder poza repo>` (P01–P08, ok. 3,5 min).
+  Sprawdza odblokowanie pieszo, zapis, chorągiewki, odmowę, powrót do krain, przejście do m1, odmowę serwera i
+  lądowanie we wszystkich 15 punktach. Robi też planszę zrzutów.
+  - 30.11.2026: 8/8 OK.
+  - Stare testy 1–6 (`proba_play.py`) też OK.
+
 ## Miniatury Lasu, Bagna i Dżungli (D-171, 28.11.2026)
 
 Styl „kreskówka low poly” jak w podglądzie lasu Pawła (`Workspace/LasLowPolyPodglad`): proste bryły, czyste kolory, ostrosłupy
