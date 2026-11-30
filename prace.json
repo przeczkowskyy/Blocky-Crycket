@@ -2,23 +2,8 @@
  "wersja": 1,
  "osoba": "przeczkowskyy",
  "nazwa": "przeczkowskyy",
- "aktualizacja": "2026-11-30T23:00:55+01:00",
+ "aktualizacja": "2026-11-30T23:15:12+01:00",
  "prace": [
-  {
-   "id": "drzewko-heksy-sklep-robux",
-   "tytul": "Drzewko heksagonalne i okno sklepu Robux",
-   "stan": "w_toku",
-   "start": "2026-11-30T23:00:55+01:00",
-   "koniec_szacowany": "2026-12-01T01:30:55+01:00",
-   "aktualizacja": "2026-11-30T23:00:55+01:00",
-   "obszary": [
-    "src/client/SkillTreeClient.client.luau",
-    "src/shared/SkillTreeData.luau",
-    "src/gui/HUD.model.json"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
