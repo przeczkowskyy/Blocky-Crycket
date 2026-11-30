@@ -112,7 +112,9 @@ local function stan(gracz: Player, tekst: string?): any
 		gracz:SetAttribute(ATRYBUT_DRUGIEGO, d2)
 	end
 	return { ok = true, pety = pety, zalozone = { pierwszy :: any, d2 :: any }, pierwszy = pierwszy, drugi = d2, sloty = SLOTY,
-		wszystkich = WSZYSTKICH, razem = razem, tekst = tekst }
+		wszystkich = WSZYSTKICH, razem = razem, tekst = tekst,
+		-- magazyn petów (D-203): baza 50 + ulepszenia Pet Bag z drzewka (atrybut ST_PetStorage)
+		limit = 50 + (if typeof(gracz:GetAttribute("ST_PetStorage")) == "number" then gracz:GetAttribute("ST_PetStorage") :: number else 0) }
 end
 
 local function wybierz(gracz: Player, pet: string): (boolean, string?)

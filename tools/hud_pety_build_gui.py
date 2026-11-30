@@ -44,8 +44,10 @@ SRODEK_SZUFLADY = 0.46  # środek szuflady questów (i jej zakładki ze strzałk
 # względem ekranu, żeby przyciski dało się trafić palcem (Paweł 26.11: jeden pod drugim także na telefonie).
 PROP_PRZYCISKU = 3.0638
 ODSTEP = 0.12  # odstęp między przyciskami jako ułamek wysokości przycisku
-WYS_KOLUMNY = 0.45  # ułamek ekranu: przycisk ok. 89 × 272 px przy 1080p; góra kolumny tuż pod panelem gracza
-PRZYCISKI = ["Teleport", "Equipment", "Pets", "Index", "Shop"]
+WYS_KOLUMNY = 0.542  # ułamek ekranu: przycisk ok. 89 × 272 px przy 1080p; góra kolumny tuż pod panelem gracza
+# 30.11.2026 (Paweł, D-204): szósty przycisk „Skills” (drzewko); kolumna wyższa o jeden przycisk, góra bez zmian
+SRODEK_KOLUMNY = 0.506
+PRZYCISKI = ["Teleport", "Equipment", "Skills", "Pets", "Index", "Shop"]
 NAPIS_ZOLTY, NAPIS_BIALY = ("FFE95A", "F7A81B"), ("FFFFFF", "D5DAE8")  # gradient góra -> dół, jak na starych ikonach
 POLE_NAPISU = (0.35, 0.24, 0.615, 0.52)  # ułamek przycisku, na prawo od ikony (jak w hud_podluzne_napisy.py)
 
@@ -143,7 +145,7 @@ def hud():
         gildie["Properties"].update({"Visible": False, "LayoutOrder": 99})
         dz.append(gildie)
     kolumna = node("LeftColumn", "Frame", {"BackgroundTransparency": 1, "AnchorPoint": [0, 0.5],
-                                           "Position": {"UDim2": [[0.02083, 0], [SRODEK_SZUFLADY, 0]]},
+                                           "Position": {"UDim2": [[0.02083, 0], [SRODEK_KOLUMNY, 0]]},
                                            "Size": {"UDim2": [[1, 0], [WYS_KOLUMNY, 0]]}}, dz)
     g["Children"] = [c for c in g["Children"]
                      if c.get("Name") not in ("LeftColumn", "RightColumn", "BottomRow", "ButtonGrid", "QuestDrawer")]

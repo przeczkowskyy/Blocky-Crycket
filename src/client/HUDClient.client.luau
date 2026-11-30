@@ -19,7 +19,7 @@ local RS = game:GetService("ReplicatedStorage")
 
 -- === USTAWIENIA ===
 local REF_H = 1080 -- grubości obrysów w modelu są podane w px @1080p
-local COLUMN_H_MOBILE = 0.56 -- telefon: wysokość kolumny pięciu przycisków (przycisk ok. 38 × 117 px przy 375 px ekranu)
+local COLUMN_H_MOBILE = 0.62 -- telefon: wysokość kolumny sześciu przycisków (przycisk ok. 35 × 107 px przy 375 px ekranu)
 local LOADING_TIMEOUT = 30
 local AFTER_LOADING_FADE = 0.7 -- s: loading screen kończy fade-out (0.6 s)
 local QUICK = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)

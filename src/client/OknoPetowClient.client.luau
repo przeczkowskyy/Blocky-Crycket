@@ -331,7 +331,8 @@ local function rysuj()
 	end
 	local otwartych = if ok then s.sloty else 2
 	licznik.Text = string.format("%d/%d", ile, otwartych)
-	moje.Text = if ok then string.format("MY PETS  %d", s.razem) else "MY PETS"
+	moje.Text = if not ok then "MY PETS" elseif s.limit then string.format("MY PETS  %d/%d", s.razem, s.limit)
+		else string.format("MY PETS  %d", s.razem)
 	for i = 1, SLOTOW_PLECAKA do
 		local slot = slotyDolu[i]
 		local p = if ok then s.pety[i] else nil

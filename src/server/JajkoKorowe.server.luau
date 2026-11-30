@@ -97,7 +97,9 @@ local function podepnij(st: Stanowisko)
 	end
 	local pp = (punkt :: BasePart):FindFirstChild("PodpowiedzJajka") :: ProximityPrompt
 	pp.Triggered:Connect(function(gracz)
-		local w = kup(gracz, 1, st)
+		-- drzewko petów (D-203, D-204): ST_EggMulti = ile dodatkowych jajek otwiera jeden zakup (Double / Triple Hatch)
+		local dodatkowe = gracz:GetAttribute("ST_EggMulti")
+		local w = kup(gracz, 1 + (if typeof(dodatkowe) == "number" then dodatkowe else 0), st)
 		if not w.ok then
 			zdarzenia:FireClient(gracz, "odmowa", w.tekst or "…", st.id)
 			return
@@ -198,6 +200,30 @@ end
 local ostatnie: { [Player]: { [string]: number } } = {} -- ostatnie „info” gracza dla każdego jajka
 local zajety: { [Player]: number | boolean } = {}
 
+local MAGAZYN_BAZA = 50 -- jak SkillTreeData.PET_STORAGE_BASE
+
+-- liczba wszystkich kopii petów gracza z serwera petów Karola (haczyk "stan"); nil = nie udało się policzyć
+local function liczbaPetow(haczyk: any, gracz: Player): number?
+	local ok, w = pcall(function()
+		return haczyk:Invoke("stan", gracz)
+	end)
+	local kopie = if ok and type(w) == "table" and type(w.pety) == "table" then w.pety.kopie else nil
+	if type(kopie) ~= "table" then
+		return nil
+	end
+	local razem = 0
+	for _, v in pairs(kopie) do
+		if type(v) == "number" then
+			razem += v
+		elseif type(v) == "table" and type(v.kopie) == "number" then
+			razem += v.kopie
+		else
+			return nil
+		end
+	end
+	return razem
+end
+
 kup = function(gracz: Player, n: number, st: Stanowisko): any
 	if zajety[gracz] then
 		return { ok = false, tekst = "Jajko już pęka…" }
@@ -213,8 +239,18 @@ kup = function(gracz: Player, n: number, st: Stanowisko): any
 	if not przyJajku(gracz, st) then
 		return { ok = false, tekst = "Podejdź do jajka" }
 	end
+	local ile = math.clamp(math.floor(n), 1, 3)
+	-- magazyn petów (D-203): baza + ulepszenia Pet Bag z drzewka (ST_PetStorage); liczymy wszystkie kopie gracza
+	local razem = liczbaPetow(haczyk, gracz)
+	if razem then
+		local dodatek = gracz:GetAttribute("ST_PetStorage")
+		local limit = MAGAZYN_BAZA + (if typeof(dodatek) == "number" then dodatek else 0)
+		if razem >= limit then
+			return { ok = false, tekst = string.format("Pet storage full (%d/%d). Upgrade PET BAG in Skills or sell pets", razem, limit) }
+		end
+		ile = math.min(ile, limit - razem)
+	end
 	zajety[gracz] = true
-	local ile = if n == 3 then 3 else 1
 	local wyniki = {}
 	local tekst: string? = nil
 	for _ = 1, ile do

@@ -32,7 +32,7 @@ Zamiast równych rzędów — **rozgałęziona mapa**, którą przeciąga się m
 - Makieta: Figma, strona „Equipment Panel”, ramka „SkillTreeWindow — mapa” (node 33:78).
 
 ## Wersja heksagonalna (D-204) — makieta do akceptacji Pawła, 30.11.2026
-Polecenie Pawła z 30.11 (czat z Claude Code) rozwija D-204. To **propozycja**: w grze działa jeszcze stare okno z gałęziami; nowy kod czeka na akceptację makiet.
+Polecenie Pawła z 30.11 (czat z Claude Code) rozwija D-204. To nadal **propozycja** (D-204 bez podpisów), ale od nocy 30.11 **okno heksagonalne jest wdrożone w Studio** zamiast okna z gałęziami — Paweł zgodził się na upload grafik i budowę.
 
 - **Makiety:** `assets/makiety/2026-11-30/makieta_drzewko_player.jpg` i `makieta_drzewko_pets.jpg`.
 - **Układ:** plaster heksów „płaskim bokiem do góry”, na środku złoty heks zakładki (HERO / PETS), ulepszenia przylegają do siebie zamiast linii. Mapę nadal się przesuwa i przybliża.
@@ -202,7 +202,13 @@ Negative Prompt: realistic 3D, photorealism, plastic texture, blurry, external d
 
 ## Stan implementacji
 - [x] 2026-11-30 (Paweł, D-204): wersja heksagonalna — grafiki (kafle, tło, przycisk HUD), dane heksów i serwer z zapisem i premiami do walki napisane roboczo, makiety obu zakładek gotowe
-- [ ] Akceptacja makiet przez Pawła, potem upload grafik (po „tak”), nowe okno, przycisk SKILLS w HUD, statystyki z premią w ekwipunku, jajka i magazyn petów
+- [x] 2026-11-30 (noc): upload 54 grafik po „tak” Pawła (przez Studio, `tools/asset_wgraj_serie.py`); **okno heksagonalne w grze** (`src/client/SkillTreeClient.client.luau` buduje całe okno, `src/gui/SkillTree.model.json` to pusta powłoka, identyfikatory w `src/shared/SkillTreeIcons.luau` z `tools/drzewko_heksy_build.py`): zakładki PLAYER | PETS, dymek podpowiedzi przy heksie, zoom kółkiem i szczypaniem
+- [x] 2026-11-30: **animacja napełniania** (Paweł: „ładniejsze, bo na razie basic”): ciecz ze słupków faluje i chlapie przy każdym diamencie, diamenty lecą łukiem z rosnącym tonem, heks drży i świeci; po napełnieniu rozbłysk, fala i iskry, przy pełnym heksie trzy wybuchy fajerwerków i fanfara; puszczenie spuszcza ciecz. Dźwięki z biblioteki Roblox (te same co przy jajku)
+- [x] 2026-11-30: szósty przycisk **SKILLS** w lewej kolumnie HUD (`tools/hud_pety_build_gui.py`; napis natywny, bo nie ma obrazka `HudLabelSkills`); ikonka drzewa w ekwipunku zostaje
+- [x] 2026-11-30: **umiejętność z drzewka trafia do ekwipunku** — odblokowany heks z gałęzi Skills pojawia się w zakładce SKILLS plecaka i przeciąga się go na pas (istniejący `SkillSloty.server`); okno drzewka mówi o tym napisem po zakupie. Sprawdzone w Play: Skill Slot I → 1 slot, Power Slash na liście z nową ikoną
+- [x] 2026-11-30: **ulepszenia petów działają** — Fast Hatch zdejmuje kliknięcia przy jajku (5 → najmniej 2), Double / Triple Hatch otwiera 2–3 jajka jednym zakupem (scenki po kolei), Pet Bag podnosi limit magazynu (baza 50; pełny magazyn blokuje zakup jajka, okno petów pokazuje „MY PETS 26/60”). Pliki: `JajkoKorowe.server`, `JajkoKoroweClient`, `OknoPetow.server`, `OknoPetowClient`
+- [ ] Do obejrzenia przez Pawła w grze: cała animacja napełniania i fajerwerki (agent widział tylko klatkę w połowie), telefon (sześć przycisków w kolumnie, dymek po dotknięciu), wielkość heksów
+- [ ] Scenka kilku jajek naraz gra jajka po kolei, nie jednocześnie — do decyzji, czy wystarczy
 - [x] 2026-11-25 (Paweł): **zakładka FORTRESS wyłączona, nie usunięta** — zostają PLAYER i PETS (forteca na razie nie powstaje). `SkillTreeData.HiddenTabs`: brak przycisku, bez wykrzyknika, serwer nie sprzedaje jej węzłów. Ramka bez środkowej zakładki (`tools/skilltree_bez_fortecy.py` → `SkillTreeFrameDwie`, `rbxassetid://139040733340029`) wgrana po „tak” Pawła i podpięta; powrót do trzech zakładek: obraz `SkillTreeFrame` w `tools/skilltree_build_gui.py`.
 - [x] Specyfikacja i prompty (2026-11-15)
 - [x] Grafiki wygenerowane (Paweł z promptów; 4 ikony startowe i „?” dogenerowane przez Claude, 1 wariant) (2026-11-15)

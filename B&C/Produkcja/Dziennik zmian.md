@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-11-30 noc · Claude Code u Pawła (drzewko heksagonalne i okno sklepu Robux wdrożone w Studio)
+- **Skąd:** po makietach Paweł odpowiedział w oknie pytań „Tak, wgraj” (upload 54 grafik) i „Tak, scal i wypchnij” (git); na czacie: umiejętność z drzewka ma trafiać do ekwipunku, ładniejsza animacja napełniania heksów, okno sklepu na razie pod przyciskiem.
+- **Upload:** 54 grafiki wgrane przez Studio (`upload_image`), bo na tym komputerze nie ma klucza Open Cloud — nowe narzędzie `tools/asset_wgraj_serie.py` (serwer HTTP na 127.0.0.1 + manifest).
+- **Drzewko:** nowe okno heksagonalne (`SkillTreeClient`), dane heksów (`SkillTreeData`), przycisk SKILLS w HUD (kolumna ma sześć przycisków), dymek podpowiedzi, nowa animacja napełniania z fajerwerkami i dźwiękami. Stare zapisane poziomy o dawnych identyfikatorach przepadają przy wczytaniu (zostaje węzeł startowy) — dotyczy tylko kont testowych.
+- **Pety:** Fast Hatch, Double / Triple Hatch i Pet Bag działają (jajka i okno petów Pawła); sześć heksów „SOON” czeka na pytanie 144.
+- **Sklep Robux:** okno-płaszcz w grze pod przyciskiem Shop, produkty-atrapy; bez zakupów.
+- **Sprawdzone w Play:** okno drzewka i sklepu na zrzutach, zakup przytrzymaniem, Skill Slot I → 1 slot i Power Slash na liście umiejętności, limit magazynu 50 + 10, brak błędów w logu klienta i serwera. Testy kupiły na koncie Pawła kilka węzłów za Diamenty.
+- **Nie zrobione:** wagon handlarza w świecie (plac jest w repozytorium od agenta Karola), dźwięk „Pssst”, prawdziwe produkty i serwer zakupów; test na telefonie.
+- **Pliki:** `src/client/SkillTreeClient.client.luau`, `src/client/SklepRobuxClient.client.luau`, `src/client/HUDClient.client.luau`, `src/client/JajkoKoroweClient.client.luau`, `src/client/OknoPetowClient.client.luau`, `src/server/JajkoKorowe.server.luau`, `src/server/OknoPetow.server.luau`, `src/shared/SkillTreeData.luau`, `src/shared/SkillTreeIcons.luau`, `src/shared/SklepRobuxDane.luau`, `src/gui/HUD.model.json`, `src/gui/SkillTree.model.json`, `src/gui/SklepRobux.model.json`, `tools/drzewko_heksy_build.py`, `tools/asset_wgraj_serie.py`, `tools/hud_pety_build_gui.py`, `assets/manifest.json`; notatki [[Okno drzewka umiejętności]], [[Okno sklepu Robux (propozycja)]], [[Zadania]].
+
 ## 2026-11-30 · Claude Code u Pawła (drzewko heksagonalne i sklep Robux — makiety do akceptacji)
 - **Skąd:** polecenie Pawła na czacie 30.11 (D-204 i D-202): drzewko na wzór heksagonalny z nowymi animacjami i dźwiękami, nowe tło, zakładki bez szpary, przycisk w HUD, premie widoczne w statystykach, drzewko petów bez walk; okno sklepu Robux jako płaszcz handlarza z przewijaną listą, wagon ze ślepiami i „Pssst”.
 - **Zmiana kolejności na życzenie Pawła:** zapytany o zgodę na upload grafik odpowiedział „pokaż mi, jak by wyglądały kompletne okna w grze, potem możesz budować, jak zatwierdzę” — więc najpierw makiety, bez uploadu i bez zmian w grze.

@@ -658,6 +658,11 @@ end
 
 ------------------------------------------------------------------ scenka otwierania
 local KLIKI = 5 -- ile kliknięć otwiera jajo
+-- drzewko petów (D-204): każdy poziom Fast Hatch (atrybut ST_EggSpeed) zdejmuje jedno kliknięcie, najmniej 2
+local function kliki(): number
+	local s = player:GetAttribute("ST_EggSpeed")
+	return math.max(2, KLIKI - (if typeof(s) == "number" then s else 0))
+end
 local CZEKAJ_S = 7
 local NAPISY = { "CLICK!", "CRACK!", "TAP!", "CRRRK!", "POP!" }
 local KOLORY_NAPISOW = { "E8452C", "F08A1D", "2F9BE8", "3FAE4F" }
@@ -1629,7 +1634,7 @@ local function wyklucie(j: Jajko, wynik: any, zKinem: boolean?)
 	local okS, blad = pcall(function()
 		kamera(ujecie(j, 1.05, 0, 0.9), 0.5)
 		task.wait(0.5)
-		for i = 1, KLIKI - 1 do
+		for i = 1, kliki() - 1 do
 			zachecaj(k)
 			czekajNaKlik(k)
 			-- szarpnięcie jaja, jaśniejsze żyły, stałe drżenie rośnie z każdym kliknięciem
@@ -1748,7 +1753,14 @@ Z.OnClientEvent:Connect(function(rodzaj, a, b)
 		local id = if type(b.jajko) == "string" then b.jajko else LESNE.id
 		local j = jajkoPoId(id)
 		if j then
-			task.spawn(wyklucie, j, b, a == player.UserId)
+			-- kilka jajek jednym zakupem (Double / Triple Hatch): kolejne scenki czekają, aż jajo skończy poprzednią
+			task.spawn(function()
+				local t0 = os.clock()
+				while j.zajete and os.clock() - t0 < 90 do
+					task.wait(0.1)
+				end
+				wyklucie(j, b, a == player.UserId)
+			end)
 		elseif a == player.UserId then
 			pcall(function()
 				Z:FireServer("koniec") -- bez modelu tego jajka u nas nie ma scenki: od razu zdejmij blokadę

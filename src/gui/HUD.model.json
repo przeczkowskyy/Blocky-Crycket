@@ -986,7 +986,7 @@
               0
             ],
             [
-              0.46,
+              0.506,
               0
             ]
           ]
@@ -998,7 +998,7 @@
               0
             ],
             [
-              0.45,
+              0.542,
               0
             ]
           ]
@@ -1009,7 +1009,7 @@
           "Name": "UIAspectRatioConstraint",
           "ClassName": "UIAspectRatioConstraint",
           "Properties": {
-            "AspectRatio": 0.5591,
+            "AspectRatio": 0.4642,
             "AspectType": "ScaleWithParentSize",
             "DominantAxis": "Height"
           }
@@ -1019,7 +1019,7 @@
           "ClassName": "UIGridLayout",
           "Properties": {
             "FillDirection": "Vertical",
-            "FillDirectionMaxCells": 5,
+            "FillDirectionMaxCells": 6,
             "SortOrder": "LayoutOrder",
             "StartCorner": "TopLeft",
             "HorizontalAlignment": "Left",
@@ -1031,7 +1031,7 @@
                   0
                 ],
                 [
-                  0.18248,
+                  0.15152,
                   0
                 ]
               ]
@@ -1043,7 +1043,7 @@
                   0
                 ],
                 [
-                  0.0219,
+                  0.01818,
                   0
                 ]
               ]
@@ -1241,12 +1241,232 @@
           ]
         },
         {
-          "Name": "PetsSlot",
+          "Name": "SkillsSlot",
           "ClassName": "Frame",
           "Properties": {
             "BorderSizePixel": 0,
             "BackgroundTransparency": 1,
             "LayoutOrder": 3
+          },
+          "Children": [
+            {
+              "Name": "Skills",
+              "ClassName": "ImageButton",
+              "Properties": {
+                "BorderSizePixel": 0,
+                "AnchorPoint": [
+                  0.5,
+                  0.5
+                ],
+                "Position": {
+                  "UDim2": [
+                    [
+                      0.5,
+                      0
+                    ],
+                    [
+                      0.5,
+                      0
+                    ]
+                  ]
+                },
+                "Size": {
+                  "UDim2": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                },
+                "BackgroundTransparency": 1,
+                "Image": "rbxassetid://87552263066724",
+                "ScaleType": "Stretch",
+                "AutoButtonColor": false
+              },
+              "Children": [
+                {
+                  "Name": "UIScale",
+                  "ClassName": "UIScale",
+                  "Properties": {
+                    "Scale": 1
+                  }
+                },
+                {
+                  "Name": "LabelShadow",
+                  "ClassName": "TextLabel",
+                  "Properties": {
+                    "BorderSizePixel": 0,
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0.35,
+                          0
+                        ],
+                        [
+                          0.315,
+                          0
+                        ]
+                      ]
+                    },
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.615,
+                          0
+                        ],
+                        [
+                          0.52,
+                          0
+                        ]
+                      ]
+                    },
+                    "BackgroundTransparency": 1,
+                    "Text": "SKILLS",
+                    "TextColor3": [
+                      0.1647,
+                      0.0863,
+                      0.0314
+                    ],
+                    "FontFace": {
+                      "Font": {
+                        "family": "rbxasset://fonts/families/LuckiestGuy.json",
+                        "weight": "Regular",
+                        "style": "Normal"
+                      }
+                    },
+                    "TextScaled": true,
+                    "TextXAlignment": "Center",
+                    "TextYAlignment": "Center",
+                    "Active": false,
+                    "ZIndex": 2
+                  },
+                  "Children": [
+                    {
+                      "Name": "UIStroke",
+                      "ClassName": "UIStroke",
+                      "Properties": {
+                        "Color": [
+                          0.102,
+                          0.0627,
+                          0.0314
+                        ],
+                        "Thickness": 4,
+                        "LineJoinMode": "Round",
+                        "ApplyStrokeMode": "Contextual"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Name": "Label",
+                  "ClassName": "TextLabel",
+                  "Properties": {
+                    "BorderSizePixel": 0,
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0.35,
+                          0
+                        ],
+                        [
+                          0.24,
+                          0
+                        ]
+                      ]
+                    },
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.615,
+                          0
+                        ],
+                        [
+                          0.52,
+                          0
+                        ]
+                      ]
+                    },
+                    "BackgroundTransparency": 1,
+                    "Text": "SKILLS",
+                    "TextColor3": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "FontFace": {
+                      "Font": {
+                        "family": "rbxasset://fonts/families/LuckiestGuy.json",
+                        "weight": "Regular",
+                        "style": "Normal"
+                      }
+                    },
+                    "TextScaled": true,
+                    "TextXAlignment": "Center",
+                    "TextYAlignment": "Center",
+                    "Active": false,
+                    "ZIndex": 3
+                  },
+                  "Children": [
+                    {
+                      "Name": "UIStroke",
+                      "ClassName": "UIStroke",
+                      "Properties": {
+                        "Color": [
+                          0.102,
+                          0.0627,
+                          0.0314
+                        ],
+                        "Thickness": 4,
+                        "LineJoinMode": "Round",
+                        "ApplyStrokeMode": "Contextual"
+                      }
+                    },
+                    {
+                      "Name": "UIGradient",
+                      "ClassName": "UIGradient",
+                      "Properties": {
+                        "Rotation": 90,
+                        "Color": {
+                          "ColorSequence": {
+                            "keypoints": [
+                              {
+                                "time": 0,
+                                "color": [
+                                  1.0,
+                                  0.9137,
+                                  0.3529
+                                ]
+                              },
+                              {
+                                "time": 1,
+                                "color": [
+                                  0.9686,
+                                  0.6588,
+                                  0.1059
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "PetsSlot",
+          "ClassName": "Frame",
+          "Properties": {
+            "BorderSizePixel": 0,
+            "BackgroundTransparency": 1,
+            "LayoutOrder": 4
           },
           "Children": [
             {
@@ -1341,7 +1561,7 @@
           "Properties": {
             "BorderSizePixel": 0,
             "BackgroundTransparency": 1,
-            "LayoutOrder": 4
+            "LayoutOrder": 5
           },
           "Children": [
             {
@@ -1436,7 +1656,7 @@
           "Properties": {
             "BorderSizePixel": 0,
             "BackgroundTransparency": 1,
-            "LayoutOrder": 5
+            "LayoutOrder": 6
           },
           "Children": [
             {
