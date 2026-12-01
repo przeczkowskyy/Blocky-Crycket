@@ -115,10 +115,27 @@ function A.zaklnij(indeks: number)
 	if egz.rodzaj ~= "Weapon" then
 		return { ok = false, tekst = "Only weapons can be enchanted" }
 	end
-	local z = Dane.Zaklecia[rng:NextInteger(1, #Dane.Zaklecia)]
-	local rz = Dane.losuj(Dane.SzanseZaklecia, KOLEJNOSC, rng)
-	egz.zaklecie, egz.rzadkoscZaklecia = z, rz -- nowe zaklęcie zastępuje poprzednie (enchanter.zastepujePoprzednie)
-	return { ok = true, zaklecie = z, rzadkosc = rz }
+	local kolejnosc = {}
+	for _, z in ipairs(Dane.Zaklecia) do
+		table.insert(kolejnosc, z.id)
+	end
+	local szanse = Dane.szanseZaklec()
+	local id = Dane.losuj(szanse, kolejnosc, rng)
+	local x, acc, tier = rng:NextNumber(), 0, 1
+	for i, t in ipairs(Dane.Tiery) do
+		acc += t.szansa
+		if x <= acc then
+			tier = i
+			break
+		end
+	end
+	for _, z in ipairs(Dane.Zaklecia) do
+		if z.id == id then
+			egz.zaklecie, egz.tierZaklecia = z, tier -- nowe zaklęcie zastępuje poprzednie
+			return { ok = true, zaklecie = z, tier = tier, szanse = szanse }
+		end
+	end
+	return { ok = false, tekst = "?" }
 end
 
 return A

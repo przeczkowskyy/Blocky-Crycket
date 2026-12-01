@@ -27,7 +27,7 @@ local gui = player:WaitForChild("PlayerGui"):WaitForChild("OknoKuzni")
 local PLYTA_SLICE = Rect.new(70, 70, 869, 391)
 local PLYTA = { image = Icons.KuzniaPlyta, slice = PLYTA_SLICE }
 -- bęben kuźni z grafiki (tools/kuznia_assets.py → layout.json: okno w ułamkach, proporcje ramy)
-local BEBEN = Icons.KuzniaBeben and { image = Icons.KuzniaBeben, okno = { 0.1228, 0.1016, 0.876, 0.9219 }, proporcje = 782 / 1024 } or nil
+local BEBEN = Icons.KuzniaBeben1 and { image = Icons.KuzniaBeben1, okno = { 0.0898, 0.309, 0.9092, 0.7901 }, proporcje = 1024 / 424 } or nil
 
 gui.Enabled = false
 gui:ClearAllChildren()
@@ -100,7 +100,7 @@ local tabs: { [string]: any } = {}
 for i, t in ipairs({ { "Weapons", "WEAPONS" }, { "Armor", "ARMOR" } }) do
 	local b = new("ImageButton", { Name = "Tab" .. t[1], BackgroundTransparency = 1, Image = Icons.KuzniaTabOff or "", ScaleType = Enum.ScaleType.Fit,
 		Position = UDim2.fromScale(0.05 + (i - 1) * 0.46, 0.035), Size = UDim2.fromScale(0.44, 0.115), ZIndex = 2 }, left)
-	local tl = label(b, t[2], { Position = UDim2.fromScale(0.14, 0.26), Size = UDim2.fromScale(0.72, 0.46), ZIndex = 3 }, 3)
+	local tl = label(b, t[2], { Position = UDim2.fromScale(0.2, 0.32), Size = UDim2.fromScale(0.6, 0.34), ZIndex = 3 }, 2.5)
 	L.pressable(b)
 	tabs[t[1]] = { b = b, t = tl }
 end
@@ -112,6 +112,8 @@ local katalog = new("ScrollingFrame", { Name = "Katalog", BackgroundTransparency
 	Size = UDim2.fromScale(0.9, 0.685), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
 	ScrollBarImageColor3 = Color3.fromRGB(255, 150, 60) }, left)
 local katalogSiatka = new("UIGridLayout", { CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder }, katalog)
+-- odstęp od krawędzi przewijanej listy: obwódki skrajnych kafli nie są ucinane
+new("UIPadding", { PaddingLeft = UDim.new(0, 5), PaddingRight = UDim.new(0, 5), PaddingTop = UDim.new(0, 5), PaddingBottom = UDim.new(0, 5) }, katalog)
 
 ------------------------------------------------------------ środek: sylwetka, gniazda, szczęście, FORGE
 local sylwetka = new("ImageLabel", { Name = "Sylwetka", BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0),
@@ -149,7 +151,7 @@ for i, r in ipairs(Dane.Rzadkosci) do
 end
 local forgeBtn = new("ImageButton", { Name = "Forge", BackgroundTransparency = 1, Image = Icons.KuzniaForgeOff or "", ScaleType = Enum.ScaleType.Fit,
 	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.42, 0.98), Size = UDim2.fromScale(0.6, 0.14), ZIndex = 2 }, mid)
-local forgeLbl = label(forgeBtn, "FORGE", { Position = UDim2.fromScale(0.3, 0.22), Size = UDim2.fromScale(0.58, 0.54), ZIndex = 3 }, 3)
+local forgeLbl = label(forgeBtn, "FORGE", { Position = UDim2.fromScale(0.38, 0.3), Size = UDim2.fromScale(0.46, 0.38), ZIndex = 3 }, 3)
 L.pressable(forgeBtn)
 local pytajnik = new("ImageButton", { Name = "Pytajnik", BackgroundTransparency = 1, Image = Icons.KuzniaPytajnik or "", ScaleType = Enum.ScaleType.Fit,
 	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.86, 0.965), Size = UDim2.fromScale(0.16, 0.13), ZIndex = 2 }, mid)
@@ -162,13 +164,14 @@ local lup = new("ScrollingFrame", { Name = "Lup", BackgroundTransparency = 1, Bo
 	Size = UDim2.fromScale(0.9, 0.81), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
 	ScrollBarImageColor3 = Color3.fromRGB(255, 150, 60) }, right)
 local lupSiatka = new("UIGridLayout", { CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder }, lup)
+new("UIPadding", { PaddingLeft = UDim.new(0, 5), PaddingRight = UDim.new(0, 5), PaddingTop = UDim.new(0, 5), PaddingBottom = UDim.new(0, 5) }, lup)
 
 local function ulozSiatki()
-	local a = (katalog.AbsoluteWindowSize.X - 6 * 3 - 8) / 4
+	local a = (katalog.AbsoluteWindowSize.X - 6 * 3 - 20) / 4
 	if a > 0 then
 		katalogSiatka.CellSize = UDim2.fromOffset(a, a)
 	end
-	local b = (lup.AbsoluteWindowSize.X - 6 * 2 - 8) / 3
+	local b = (lup.AbsoluteWindowSize.X - 6 * 2 - 20) / 3
 	if b > 0 then
 		lupSiatka.CellSize = UDim2.fromOffset(b, b)
 	end
@@ -302,8 +305,8 @@ end
 for i, r in ipairs(Dane.Rodzaje) do
 	if r.zakladka == "Armor" then
 		local f = new("ImageButton", { Name = "Tab" .. r.id, BackgroundTransparency = 1, Image = Icons.KuzniaTabOff or "", ScaleType = Enum.ScaleType.Stretch,
-			Size = UDim2.fromScale(0.195, 1), LayoutOrder = i }, filtry)
-		local ft = label(f, r.skrot, { Position = UDim2.fromScale(0.1, 0.24), Size = UDim2.fromScale(0.8, 0.5), ZIndex = 2 }, 2)
+			Size = UDim2.fromScale(0.19, 1), LayoutOrder = i }, filtry)
+		local ft = label(f, r.skrot, { Position = UDim2.fromScale(0.16, 0.32), Size = UDim2.fromScale(0.68, 0.36), ZIndex = 2 }, 2)
 		L.pressable(f)
 		filtrBtn[r.id] = { b = f, t = ft }
 		f.Activated:Connect(function()
@@ -384,7 +387,7 @@ forgeBtn.Activated:Connect(function()
 	end)
 	local pula = {}
 	for _, r in ipairs(Dane.Rzadkosci) do
-		table.insert(pula, { id = r.id, tekst = r.nazwa, kolor = r.kolor })
+		table.insert(pula, { id = r.id, tekst = r.nazwa, kolor = r.kolor, plyta = Icons["LosPlyta" .. r.id] })
 	end
 	local pola, wynik = L.polaBebna(pula, w.szanse, w.przedmiot.rzadkosc, 26)
 	L.beben(scena, BEBEN, pola, wynik, function()

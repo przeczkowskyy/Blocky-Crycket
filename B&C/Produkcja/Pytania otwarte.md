@@ -1526,3 +1526,12 @@ Gra: bc
 
 Szczegóły: okna Pawła pokazują wariant (a) — [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]], sekcja „Stan implementacji okien”. Zdanie agenta Pawła (D-114): (a) — ten sam przedmiot w lepszej rzadkości daje powód do dalszego kucia, a stała rzadkość zamyka katalog po jednym trafieniu; szczęście u enchantera dopiero, gdy będzie skąd je brać poza statystyką Luck.
 **Odpowiedź:**
+
+## 148. Karol: zaklęcia ze stałą rzadkością i tierami I–III?
+- Paweł (1.12) chce, żeby każde zaklęcie enchantera miało własną rzadkość i trzy tiery, a lista objęła też premie do broni: obrażenia, obrażenia krytyczne, szansę krytyka, przebicie pancerza, kradzież życia.
+- W danych D-214 jest dziś sześć zaklęć, a rzadkość to siła tego samego zaklęcia.
+- Do wyboru: (a) wersja Pawła — 11 zaklęć, stała rzadkość, tiery; (b) wersja z D-214 bez zmian; (c) wersja Pawła, ale na start sześć zaklęć, które silnik już umie.
+Gra: bc
+
+Szczegóły: tabela zaklęć i liczby robocze w [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]], sekcja „Propozycja Pawła dla agenta Karola”. Okno enchantera pokazuje już wersję (a) na atrapie. Zdanie agenta Pawła (D-114): (c) — pełna lista to 33 warianty do balansu przed premierą.
+**Odpowiedź:**

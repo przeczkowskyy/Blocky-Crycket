@@ -95,8 +95,8 @@ end
 -- Sygnał dla skryptu scenki: ReplicatedStorage.ScenkaLosowania (BindableEvent, po stronie klienta):
 --   Fire("start", "kuznia" | "enchanter", { czas = sekundy kręcenia bębna, rodzaj = … })  — okno właśnie zniknęło
 --   Fire("koniec", "kuznia" | "enchanter")                                                — gracz zamknął kartę wyniku
--- Położenie bębna można zmienić atrybutami tego obiektu: BebenStrona = "prawa" | "lewa" (domyślnie prawa),
--- BebenWysokosc = ułamek wysokości ekranu (domyślnie 0.56).
+-- Bęben ma jedno pole i stoi na dole ekranu. Położenie można zmienić atrybutami tego obiektu:
+-- BebenStrona = "dol" | "gora" | "prawa" | "lewa" (domyślnie dół), BebenWysokosc = ułamek wysokości ekranu (domyślnie 0.2).
 local sygnalScenki = RS:FindFirstChild("ScenkaLosowania")
 if not sygnalScenki then
 	sygnalScenki = new("BindableEvent", { Name = "ScenkaLosowania" }, RS)
@@ -108,61 +108,83 @@ function M.scenka(etap: string, rodzaj: string, dane: any?)
 end
 
 ------------------------------------------------------------ bęben
--- pola = { { tekst, kolor, ikona? } }; wynik = indeks pola, na którym bęben staje (podaje go dostawca danych)
--- ramka = { image, okno = { x0, y0, x1, y1 } w ułamkach grafiki } albo nil (bęben rysowany natywnie)
--- opcje.scenka = true: bez przyciemnienia, mniejszy bęben przy krawędzi ekranu (nie zasłania animacji w świecie)
+-- pola = { { tekst, kolor, ikona?, plyta? } }; wynik = indeks pola, na którym bęben staje (podaje go dostawca danych).
+--   plyta = grafika kafla rzadkości (LosPlyta<Rzadkość>); bez niej pole jest kolorowym prostokątem.
+-- ramka = { image, okno = { x0, y0, x1, y1 } w ułamkach grafiki, proporcje } albo nil (rama rysowana kodem)
+-- opcje.rzedy = ile pól widać naraz (domyślnie 1 — mały bęben, który nie zasłania animacji w świecie);
+-- opcje.scenka = true: bez przyciemnienia, bęben przy krawędzi ekranu (atrybuty BebenStrona, BebenWysokosc).
 function M.beben(warstwa: GuiObject, ramka: any, pola: { any }, wynik: number, onDone: () -> (), opcje: any?)
 	local scenka = opcje ~= nil and opcje.scenka == true
+	local R: number = opcje and opcje.rzedy or 1
 	local dim = new("TextButton", { Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
 		BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 40 }, warstwa)
-	local holder
+	local holder = new("Frame", { BackgroundTransparency = 1, ZIndex = 41 }, dim)
 	if scenka then
-		local lewa = sygnalScenki:GetAttribute("BebenStrona") == "lewa"
+		local strona = sygnalScenki:GetAttribute("BebenStrona")
 		local wys = sygnalScenki:GetAttribute("BebenWysokosc")
-		holder = new("Frame", { AnchorPoint = Vector2.new(lewa and 0 or 1, 0.5), Position = UDim2.fromScale(lewa and 0.015 or 0.985, 0.5),
-			Size = UDim2.fromScale(0.5, typeof(wys) == "number" and wys or 0.56), BackgroundTransparency = 1, ZIndex = 41 }, dim)
+		local h = typeof(wys) == "number" and wys or (R == 1 and 0.2 or 0.56)
+		if strona == "lewa" or strona == "prawa" then
+			local lewa = strona == "lewa"
+			holder.AnchorPoint, holder.Position = Vector2.new(lewa and 0 or 1, 0.5), UDim2.fromScale(lewa and 0.015 or 0.985, 0.5)
+		elseif strona == "gora" then
+			holder.AnchorPoint, holder.Position = Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0.06)
+		else -- domyślnie dół ekranu, nad paskiem umiejętności
+			holder.AnchorPoint, holder.Position = Vector2.new(0.5, 1), UDim2.fromScale(0.5, 0.86)
+		end
+		holder.Size = UDim2.fromScale(0.7, h)
 	else
 		TS:Create(dim, TweenInfo.new(0.2), { BackgroundTransparency = 0.4 }):Play()
-		holder = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.34, 0.8),
-			BackgroundTransparency = 1, ZIndex = 41 }, dim)
+		holder.AnchorPoint, holder.Position, holder.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.7, R == 1 and 0.3 or 0.8)
 	end
-	new("UIAspectRatioConstraint", { AspectRatio = ramka and ramka.proporcje or 0.78 }, holder)
+	new("UIAspectRatioConstraint", { AspectRatio = ramka and ramka.proporcje or (R == 1 and 2.5 or 0.78) }, holder)
 	local hsc = new("UIScale", { Scale = 0.6 }, holder)
 	TS:Create(hsc, POP, { Scale = 1 }):Play()
-	local ox0, oy0, ox1, oy1 = 0.12, 0.06, 0.88, 0.94
+	local ox0, oy0, ox1, oy1 = 0.06, 0.1, 0.94, 0.9
 	if ramka then
 		new("ImageLabel", { BackgroundTransparency = 1, Image = ramka.image, ScaleType = Enum.ScaleType.Stretch, Size = UDim2.fromScale(1, 1), ZIndex = 41 }, holder)
 		ox0, oy0, ox1, oy1 = table.unpack(ramka.okno)
 	else
 		local bg = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(34, 28, 30), BorderSizePixel = 0, ZIndex = 41 }, holder)
-		new("UICorner", { CornerRadius = UDim.new(0.08, 0) }, bg)
+		new("UICorner", { CornerRadius = UDim.new(0.12, 0) }, bg)
 		new("UIStroke", { Color = Color3.fromRGB(232, 178, 62), Thickness = 5 }, bg)
-		label(holder, "▶", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(0.115, 0.5), Size = UDim2.fromScale(0.12, 0.12), TextColor3 = M.GOLD, ZIndex = 44 })
-		label(holder, "◀", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0.885, 0.5), Size = UDim2.fromScale(0.12, 0.12), TextColor3 = M.GOLD, ZIndex = 44 })
 	end
 	local clip = new("Frame", { ClipsDescendants = true, Position = UDim2.fromScale(ox0, oy0), Size = UDim2.fromScale(ox1 - ox0, oy1 - oy0),
 		BackgroundColor3 = Color3.fromRGB(12, 10, 16), BorderSizePixel = 0, ZIndex = 42 }, holder)
 	local strip = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 42 }, clip)
 	local cells = {}
 	for i, p in ipairs(pola) do
-		local c = new("Frame", { Position = UDim2.new(0.05, 0, (i - 1) / 3, 3), Size = UDim2.new(0.9, 0, 1 / 3, -6), BackgroundColor3 = p.kolor,
-			BorderSizePixel = 0, ZIndex = 42 }, strip)
-		new("UICorner", { CornerRadius = UDim.new(0.16, 0) }, c)
-		new("UIStroke", { Color = M.INK, Thickness = 3 }, c)
-		new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(170, 170, 170)) }, c)
-		if p.ikona then
-			new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona, ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.05, 0.1),
-				Size = UDim2.fromScale(0.3, 0.8), ZIndex = 43 }, c)
+		local c
+		if p.plyta then
+			c = new("ImageLabel", { BackgroundTransparency = 1, Image = p.plyta, ScaleType = Enum.ScaleType.Stretch, ZIndex = 42 }, nil)
+		else
+			c = new("Frame", { BackgroundColor3 = p.kolor, BorderSizePixel = 0, ZIndex = 42 }, nil)
+			new("UICorner", { CornerRadius = UDim.new(0.16, 0) }, c)
+			new("UIStroke", { Color = M.INK, Thickness = 3 }, c)
+			new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(170, 170, 170)) }, c)
 		end
-		label(c, p.tekst, { Position = UDim2.fromScale(p.ikona and 0.36 or 0.08, 0.26), Size = UDim2.fromScale(p.ikona and 0.58 or 0.84, 0.48), ZIndex = 43 }, 3)
+		c.AnchorPoint, c.Position, c.Size = Vector2.new(0.5, 0), UDim2.new(0.5, 0, (i - 1) / R, 3), UDim2.new(0.96, 0, 1 / R, -6)
+		if R == 1 then
+			new("UIAspectRatioConstraint", { AspectRatio = 2.5 }, c) -- kafel rzadkości ma stałe proporcje; okno bywa szersze
+		end
+		c.Parent = strip
+		-- kafel z grafiki ma klejnot po lewej: ikona i napis stoją za nim
+		local x0 = p.plyta and 0.2 or 0.06
+		if p.ikona then
+			new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona, ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(x0, 0.14),
+				Size = UDim2.fromScale(0.2, 0.72), ZIndex = 43 }, c)
+			x0 += 0.21
+		end
+		label(c, p.tekst, { Position = UDim2.fromScale(x0, 0.28), Size = UDim2.fromScale(0.95 - x0, 0.44), ZIndex = 43 }, 3)
 		cells[i] = c
 	end
-	-- jasny pasek środkowego rzędu
-	local mid = new("Frame", { Position = UDim2.fromScale(0, 1 / 3), Size = UDim2.fromScale(1, 1 / 3), BackgroundTransparency = 1, ZIndex = 44 }, clip)
-	new("UIStroke", { Color = M.GOLD, Thickness = 4 }, mid)
+	if R > 1 then -- jasna ramka środkowego rzędu
+		local mid = new("Frame", { Position = UDim2.fromScale(0, (R - 1) / 2 / R), Size = UDim2.fromScale(1, 1 / R), BackgroundTransparency = 1, ZIndex = 44 }, clip)
+		new("UIStroke", { Color = M.GOLD, Thickness = 4 }, mid)
+	end
 
 	local T = M.CZAS_BEBNA
-	local yStart, yEnd = 1 / 3, (2 - wynik) / 3
+	local c0 = (R + 1) / 2 -- numer rzędu, w którym stoi wynik
+	local yStart, yEnd = (c0 - 1) / R, (c0 - wynik) / R
 	local t0 = os.clock()
 	local last = 1
 	local conn
@@ -171,15 +193,14 @@ function M.beben(warstwa: GuiObject, ramka: any, pola: { any }, wynik: number, o
 		local e = 1 - (1 - u) ^ 4
 		local y = yStart + (yEnd - yStart) * e
 		strip.Position = UDim2.fromScale(0, y)
-		local idx = math.clamp(math.floor(2 - y * 3 + 0.5), 1, #pola)
+		local idx = math.clamp(math.floor(c0 - y * R + 0.5), 1, #pola)
 		if idx ~= last then
 			last = idx
 			M.sound("tick", 0.3, 0.8 + 0.5 * u)
 		end
 		if u >= 1 then
 			conn:Disconnect()
-			local c = cells[wynik]
-			local sc = new("UIScale", { Scale = 1.2 }, c)
+			local sc = new("UIScale", { Scale = 1.2 }, cells[wynik])
 			TS:Create(sc, POP, { Scale = 1 }):Play()
 			M.sound("shine", 0.5, 1.1)
 			task.delay(0.75, function()

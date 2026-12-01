@@ -10,6 +10,14 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 
 
 
+
+## 2026-12-01 noc · Claude Code u Pawła (bęben na jedno pole z grafik, lista zaklęć z tierami, poprawki układu kuźni)
+- **Skąd:** uwagi Pawła na czacie: kafle rzadkości w bębnie wygenerować, nie rysować; w kuźni ucinają się skrajne kafle i podzakładki, napisy zakładek i ENCHANT za duże; bęben ma mieć jedno pole pod animację Karola; przycisk z listą zaklęć; zaproponować agentowi Karola tiery i rzadkości zaklęć oraz nowe zaklęcia (obrażenia, obrażenia krytyczne, kradzież życia).
+- **Zrobione:** trzy generacje Higgsfield, 16 grafik wgranych po „tak” Pawła (5 kafli rzadkości, 2 ramy bębna na jedno pole, panel i wiersz listy zaklęć, przycisk-księga, 6 ikon); bęben na jedno pole u dołu ekranu; poprawki układu kuźni i enchantera; księga zaklęć; atrapa losuje zaklęcie ze stałą rzadkością i tier I–III.
+- **Uwaga:** lista zaklęć w oknie jest propozycją Pawła i różni się od zatwierdzonych danych D-214 — pytanie 148 do Karola.
+- **Sprawdzone w Play:** układ kuźni, bęben w trybie scenki, księga zaklęć; log bez błędów. Zaklinania z bębnem na jedno pole nie przeklikałem.
+- **Pliki:** `src/client/OknaLosowania.luau`, `src/client/OknoKuzniClient.client.luau`, `src/client/OknoEnchanteraClient.client.luau`, `src/client/KuzniaAtrapa.luau`, `src/shared/KuzniaDane.luau`, `src/shared/SkillTreeIcons.luau`, `tools/kuznia_assets.py`, `tools/drzewko_heksy_build.py`, `assets/processed/Kuznia/`, `assets/manifest.json`; notatka [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]], [[Pytania otwarte]] (148).
+
 ## 2026-12-01 późny wieczór · Claude Code u Pawła (kuźnia i enchanter: okno znika na czas animacji, bęben z boku)
 - **Skąd:** Paweł na czacie: na czas animacji wykuwania / zaklinania (robi ją Karol) okno ma znikać, a bęben ma działać w trakcie i nie zasłaniać animacji.
 - **Zrobione:** tryb scenki w obu oknach — okno i przyciemnienie znikają, bęben mniejszy przy prawej krawędzi, słabszy błysk; po karcie wyniku okno wraca. Sygnał dla animacji: `ReplicatedStorage.ScenkaLosowania` (`start` / `koniec`), położenie bębna atrybutami `BebenStrona` i `BebenWysokosc`.

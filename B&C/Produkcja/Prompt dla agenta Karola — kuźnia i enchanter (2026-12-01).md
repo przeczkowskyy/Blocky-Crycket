@@ -145,6 +145,28 @@ Paweł po przeczytaniu tej notatki: „zbudujmy te nowe UI” i dodatkowo mały 
 - [x] 1.12 wieczór (uwagi Pawła po pierwszym obejrzeniu) — okna przestawione na **dane Karola z D-214** (`swiat/kuznia/ustawienia.json`, ręczna kopia w `src/shared/KuzniaDane.luau`): 15 składników przypisanych do potworów Lasu, Bagna i Dżungli (szczęście 1 / 4 / 12), tabela szans według szczęścia (4 → 192), cztery rzadkości (Unique wyłączone), sześć zaklęć, zaklinanie tylko broni, katalog bez przedmiotów startowych. Do tego: 15 nowych ikon składników i ikona krwawienia (arkusz 4×4), **rama bębna kuźni z grafiki**, podzakładki zbroi HELMS / CHESTS / GLOVES / BOOTS / BELTS, **kontur przedmiotu pod pytajnikiem** (ikona przedmiotu jako ciemna sylwetka), pasek szczęścia z wypełnieniem i progami tabeli, naprawiona płyta lewego panelu i karty enchantera.
 - [x] 1.12 późny wieczór (Paweł: okno ma znikać na czas animacji, bęben nie może jej zasłaniać) — **tryb scenki**: po FORGE / ENCHANT okno i przyciemnienie znikają, bęben kręci się mniejszy przy prawej krawędzi ekranu bez przyciemnienia, błysk rzadkiego trafienia jest słabszy; po zamknięciu karty wyniku okno wraca. Sprawdzone w Play w kuźni (zrzut: świat odsłonięty, bęben z boku; okno wraca; sygnały `start` i `koniec`). Enchanter używa tego samego kodu, nieprzeklikany.
 - **Styk z animacją Karola (po stronie klienta):** `ReplicatedStorage.ScenkaLosowania` (BindableEvent, tworzy go `OknaLosowania`). `Fire("start", "kuznia" | "enchanter", { czas = 3.3, rodzaj = … })` — okno właśnie zniknęło, bęben kręci się przez `czas` sekund; `Fire("koniec", …)` — gracz zamknął kartę wyniku, okno wraca. Położenie bębna zmienia się atrybutami tego obiektu: `BebenStrona` = `"prawa"` albo `"lewa"`, `BebenWysokosc` = ułamek wysokości ekranu (domyślnie 0.56). Dźwięki młota i różdżki w oknach są zastępcze — do zdjęcia, gdy animacja będzie miała własne.
+- [x] 1.12 noc (kolejne uwagi Pawła) — **bęben ma jedno pole** zamiast trzech i stoi mały u dołu ekranu (`BebenStrona` = `dol` domyślnie, także `gora`, `prawa`, `lewa`; `BebenWysokosc` domyślnie 0.2); ramy bębna na jedno pole i **kafle rzadkości z grafiki** (`LosPlyta<Rzadkość>`, `KuzniaBeben1`, `EnchanterBeben1`) zamiast rysowanych; w kuźni mniejsze napisy zakładek i FORGE, podzakładki mieszczą się w panelu, skrajne kafle nie są ucinane; u enchantera mniejszy napis ENCHANT, **przycisk-księga z listą zaklęć** (panel i wiersze z grafiki) i sześć nowych ikon. Trzy generacje Higgsfield, 16 grafik wgranych po „tak” Pawła. Sprawdzone w Play na zrzutach.
+
+### Propozycja Pawła dla agenta Karola: zaklęcia z rzadkością i tierami (pytanie 148)
+Paweł, 1.12: „niech enchanty mają też tiery i rzadkości”, lista ma zawierać m.in. procent obrażeń broni, procent obrażeń krytycznych i kradzież życia. Okno pokazuje już tę wersję na atrapie (`src/shared/KuzniaDane.luau`), **inną niż `swiat/kuznia/ustawienia.json`** — tam rzadkość jest siłą tego samego zaklęcia, tu każde zaklęcie ma stałą rzadkość i osobno losowany tier.
+
+| Rzadkość (udział) | Zaklęcie | Tier I / II / III |
+|---|---|---|
+| Common (60%) | Venom — trucizna przy trafieniu | 10 / 15 / 20% trafień |
+| Common | Flame — podpalenie przy trafieniu | 10 / 15 / 20% trafień |
+| Common | Sharpness — obrażenia broni | +4 / 8 / 12% |
+| Rare (28%) | Frost — spowolnienie przy trafieniu | 12 / 18 / 25% trafień |
+| Rare | Bleed — krwawienie przy trafieniu | 12 / 18 / 25% trafień |
+| Rare | Precision — szansa na krytyk | +2 / 4 / 6% |
+| Epic (10%) | Brutality — obrażenia krytyczne | +15 / 25 / 40% |
+| Epic | Thunder — cios magiczny przy trafieniu | 15 / 22 / 30% trafień |
+| Epic | Piercing — pomija pancerz wroga | 8 / 14 / 20% |
+| Legendary (2%) | Lifesteal — leczy częścią zadanych obrażeń | 3 / 5 / 8% |
+| Legendary | Radiance — leczenie przy trafieniu | 20 / 30 / 40% trafień |
+
+- Udział rzadkości dzieli się równo między jej zaklęcia; tier losuje się osobno: I 60%, II 30%, III 10%.
+- Wszystkie liczby są robocze. Premie procentowe mają odpowiedniki w silniku walki (`cios`, `krytyk`, `mnoznik_krytyka`, pancerz wroga); kradzieży życia i części efektów przy trafieniu silnik jeszcze nie ma.
+- Zdanie agenta Pawła (D-114): tak dla tierów i stałej rzadkości — gracz widzi w księdze, na co poluje, a tier daje powód zaklinać ponownie. Zastrzeżenie: jedenaście zaklęć po trzy tiery to 33 warianty do zbalansowania; na pierwszą wersję wystarczy sześć, które silnik już umie albo prawie umie (Venom, Flame, Sharpness, Precision, Brutality, Piercing).
 - [ ] **Obwódki rzadkości na niezdobytych przedmiotach — rozjazd z danymi.** Paweł chciał, żeby kafle z pytajnikiem miały obwódkę rzadkości; w D-194 / D-214 rzadkość losuje się dla egzemplarza, więc przedmiot w katalogu nie ma własnej. Na razie obwódka niezdobytego kafla ma **kolor krainy** (Las zielony, Bagno fioletowy, Dżungla pomarańczowy), a zdobyty kafel — kolor najlepszej wykutej rzadkości. Do decyzji obu: zostaje tak, czy każdy przedmiot dostaje stałą rzadkość (pytanie 147).
 - [ ] U enchantera tabela pod „?” nie zależy od szczęścia, bo w danych Karola szczęście nie zmienia szans zaklęć (pytanie 147).
 - [ ] Atrapa nie ma jeszcze: tokenu krainy w slocie bazy, kosztu w Rybkach, ochrony pierwszego wykucia.

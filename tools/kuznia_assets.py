@@ -29,12 +29,18 @@ SIATKI = {
     "KuzniaSkladnikiPotworow": (4, 4, ["KuzniaSklKulaSlime", "KuzniaSklGrzybek", "KuzniaSklKielWilka", "KuzniaSklMechTrolla", "KuzniaSklSerceGaju",
                                        "KuzniaSklPecherz", "KuzniaSklZarodnik", "KuzniaSklKora", "KuzniaSklKomin", "KuzniaSklPerla", "KuzniaSklLisc",
                                        "KuzniaSklPylek", "KuzniaSklLupina", "KuzniaSklPlyta", "KuzniaSklLuskaWeza", "EnchanterZakKrew"]),
+    "EnchanterIkony2": (3, 2, ["EnchanterZakObrazenia", "EnchanterZakKrytyk", "EnchanterZakWampiryzm", "EnchanterZakSzansaKryt", "EnchanterZakMana",
+                               "EnchanterZakPrzebicie"]),
     "EnchanterZaklecia": (3, 2, ["EnchanterZakOgien", "EnchanterZakTrucizna", "EnchanterZakLod", "EnchanterZakPiorun", "EnchanterZakCien",
                                  "EnchanterZakSwiatlo"]),
 }
 CZESCI = {
     "KuzniaCzesci": ([4, 3, 3], ["KuzniaTabOn", "KuzniaTabOff", "KuzniaX", "KuzniaPytajnik", "KuzniaForge", "KuzniaForgeOff", "KuzniaPasek",
                                  "KuzniaGniazdo", "KuzniaKafel", "KuzniaPlyta"]),
+    # 1.12.2026 noc: kafle rzadkości do bębna (kolejność jak na arkuszu: szary, złoty, niebieski, różowy, fioletowy),
+    # ramy bębna na jedno pole, części listy zaklęć
+    "LosCzesci": ([5, 2], ["LosPlytaCommon", "LosPlytaLegendary", "LosPlytaRare", "LosPlytaUnique", "LosPlytaEpic", "KuzniaBeben1", "EnchanterBeben1"]),
+    "EnchanterListaCzesci": ([3], ["EnchanterListaPanel", "EnchanterListaWiersz", "EnchanterKsiega"]),
     "EnchanterCzesci": ([4, 2, 2], ["EnchanterGuzik", "EnchanterGuzikOff", "EnchanterX", "EnchanterPytajnik", "EnchanterStol", "EnchanterBeben",
                                     "EnchanterPlyta", "EnchanterEtykieta"]),
 }
@@ -112,6 +118,8 @@ def main():
     for nazwa, (rzedy, nazwy) in CZESCI.items():
         layout["rozmiary"].update(czesci(nazwa, rzedy, nazwy))
     layout["EnchanterBeben"] = wnetrze(Image.open(OUT / "EnchanterBeben.png"))
+    for n in ("KuzniaBeben1", "EnchanterBeben1", "EnchanterListaPanel"):
+        layout[n] = wnetrze(Image.open(OUT / f"{n}.png"))
     layout["KuzniaBebenSize"] = layout["KuzniaBeben"]["size"]
     layout["KuzniaBeben"] = layout["KuzniaBeben"]["wnetrze"]
     (OUT / "layout.json").write_text(json.dumps(layout, indent=1) + "\n", encoding="utf-8")

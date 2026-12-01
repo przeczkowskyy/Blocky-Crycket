@@ -24,7 +24,7 @@ local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui"):WaitForChild("OknoEnchantera")
 local PLYTA_SLICE = Rect.new(110, 110, 914, 178)
 local PLYTA = { image = Icons.EnchanterPlyta, slice = PLYTA_SLICE }
-local BEBEN = { image = Icons.EnchanterBeben or "", okno = { 0.2596, 0.1412, 0.7389, 0.8588 }, proporcje = 651 / 1006 }
+local BEBEN = { image = Icons.EnchanterBeben1 or "", okno = { 0.0938, 0.3251, 0.9053, 0.7937 }, proporcje = 1024 / 446 }
 
 gui.Enabled = false
 gui:ClearAllChildren()
@@ -55,6 +55,7 @@ local lista = new("ScrollingFrame", { Name = "Przedmioty", BackgroundTransparenc
 	Size = UDim2.fromScale(0.88, 0.8), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
 	ScrollBarImageColor3 = Color3.fromRGB(120, 230, 255) }, left)
 local siatka = new("UIGridLayout", { CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder }, lista)
+new("UIPadding", { PaddingLeft = UDim.new(0, 5), PaddingRight = UDim.new(0, 5), PaddingTop = UDim.new(0, 5), PaddingBottom = UDim.new(0, 5) }, lista)
 local pusto = label(left, "FORGE A WEAPON FIRST", { Position = UDim2.fromScale(0.1, 0.42), Size = UDim2.fromScale(0.8, 0.1), TextColor3 = Color3.fromRGB(170, 170, 200),
 	TextWrapped = true, ZIndex = 2 }, 2)
 
@@ -75,11 +76,15 @@ local szczescieLbl = label(area, "", { Position = UDim2.fromScale(0.03, 0.03), S
 	TextColor3 = Color3.fromRGB(140, 240, 110), ZIndex = 2 }, 2)
 local guzik = new("ImageButton", { Name = "Enchant", BackgroundTransparency = 1, Image = Icons.EnchanterGuzikOff or "", ScaleType = Enum.ScaleType.Fit,
 	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.46, 0.97), Size = UDim2.fromScale(0.44, 0.19), ZIndex = 2 }, area)
-local guzikLbl = label(guzik, "ENCHANT", { Position = UDim2.fromScale(0.3, 0.24), Size = UDim2.fromScale(0.6, 0.5), ZIndex = 3 }, 3)
+local guzikLbl = label(guzik, "ENCHANT", { Position = UDim2.fromScale(0.36, 0.33), Size = UDim2.fromScale(0.5, 0.34), ZIndex = 3 }, 3)
 L.pressable(guzik)
 local pytajnik = new("ImageButton", { Name = "Pytajnik", BackgroundTransparency = 1, Image = Icons.EnchanterPytajnik or "", ScaleType = Enum.ScaleType.Fit,
 	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.78, 0.95), Size = UDim2.fromScale(0.1, 0.15), ZIndex = 2 }, area)
 L.pressable(pytajnik)
+-- księga: lista wszystkich zaklęć z rzadkością, tierami i szansą
+local ksiega = new("ImageButton", { Name = "Lista", BackgroundTransparency = 1, Image = Icons.EnchanterKsiega or "", ScaleType = Enum.ScaleType.Fit,
+	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.9, 0.95), Size = UDim2.fromScale(0.1, 0.15), ZIndex = 2 }, area)
+L.pressable(ksiega)
 
 local toast = label(win, "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.905), Size = UDim2.fromScale(0.5, 0.05),
 	TextColor3 = Color3.fromRGB(255, 150, 130), TextTransparency = 1, ZIndex = 30 }, 3)
@@ -115,7 +120,7 @@ local function rysuj()
 		bronie += p.rodzaj == "Weapon" and 1 or 0
 	end
 	pusto.Visible = bronie == 0
-	local a = (lista.AbsoluteWindowSize.X - 6 * 3 - 8) / 4
+	local a = (lista.AbsoluteWindowSize.X - 6 * 3 - 20) / 4
 	if a > 0 then
 		siatka.CellSize = UDim2.fromOffset(a, a)
 	end
@@ -146,7 +151,8 @@ local function rysuj()
 	nazwaLbl.Text = p and string.upper(p.nazwa) or ""
 	nazwaLbl.TextColor3 = p and Dane.RzadkoscPoId[p.rzadkosc].kolor or Color3.new(1, 1, 1)
 	zaklecieLbl.Text = if not p then "" elseif p.zaklecie
-		then ("SPELL: " .. p.zaklecie.nazwa .. " (" .. Dane.RzadkoscPoId[p.rzadkoscZaklecia].nazwa .. ")  ·  A NEW ONE REPLACES IT") else "NO SPELL YET"
+		then (p.zaklecie.nazwa .. " " .. Dane.Tiery[p.tierZaklecia].nazwa .. ": " .. Dane.opisZaklecia(p.zaklecie, p.tierZaklecia) .. "  ·  A NEW ONE REPLACES IT")
+		else "NO SPELL YET"
 	szczescieLbl.Text = "WEAPONS ONLY"
 	guzik.Image = (p and Icons.EnchanterGuzik or Icons.EnchanterGuzikOff) or ""
 	guzikLbl.TextColor3 = p and Color3.new(1, 1, 1) or Color3.fromRGB(190, 190, 190)
@@ -166,17 +172,53 @@ end)
 
 ------------------------------------------------------------ „?”: prawdziwe szanse zaklęć przy szczęściu gracza
 pytajnik.Activated:Connect(function()
-	local wiersze = { { tekst = "WHICH SPELL (ALL EQUAL)", kolor = L.GOLD } }
+	local szanse = Dane.szanseZaklec()
+	local wiersze = { { tekst = "WHICH SPELL", kolor = L.GOLD } }
 	for _, z in ipairs(Dane.Zaklecia) do
-		table.insert(wiersze, { tekst = z.nazwa, procent = 1 / #Dane.Zaklecia })
+		local r = Dane.RzadkoscPoId[z.rzadkosc]
+		table.insert(wiersze, { tekst = z.nazwa .. "  (" .. r.nazwa .. ")", procent = szanse[z.id], kolor = r.kolor })
 	end
-	table.insert(wiersze, { tekst = "HOW STRONG (RARITY OF THE SPELL)", kolor = L.GOLD })
-	for _, r in ipairs(Dane.Rzadkosci) do
-		table.insert(wiersze, { tekst = string.format("%s  ·  WORKS ON %d%% OF HITS", r.nazwa, Dane.SzansaZadzialania[r.id] * 100), procent = Dane.SzanseZaklecia[r.id],
-			kolor = r.kolor })
+	table.insert(wiersze, { tekst = "WHICH TIER OF THAT SPELL", kolor = L.GOLD })
+	for _, t in ipairs(Dane.Tiery) do
+		table.insert(wiersze, { tekst = "TIER " .. t.nazwa, procent = t.szansa })
 	end
 	table.insert(wiersze, { tekst = "LUCK DOES NOT CHANGE THESE ODDS (YET).", kolor = Color3.fromRGB(190, 190, 205) })
 	L.tabelaSzans(win, PLYTA, "REAL ODDS", wiersze)
+end)
+
+------------------------------------------------------------ księga: lista zaklęć (panel i wiersze z grafiki)
+ksiega.Activated:Connect(function()
+	local dim = new("TextButton", { Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
+		BackgroundTransparency = 0.45, BorderSizePixel = 0, ZIndex = 50 }, gui)
+	local panel = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.EnchanterListaPanel or "", ScaleType = Enum.ScaleType.Fit,
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.7, 0.96), ZIndex = 51 }, dim)
+	new("UIAspectRatioConstraint", { AspectRatio = 846 / 1024 }, panel)
+	local sc = new("UIScale", { Scale = 0.6 }, panel)
+	TS:Create(sc, L.POP, { Scale = 1 }):Play()
+	label(panel, "SPELLS", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.058), Size = UDim2.fromScale(0.3, 0.045), TextColor3 = L.GOLD, ZIndex = 52 }, 3)
+	local list = new("ScrollingFrame", { Position = UDim2.fromScale(0.185, 0.165), Size = UDim2.fromScale(0.63, 0.635), BackgroundTransparency = 1, BorderSizePixel = 0,
+		CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 5, ScrollBarImageColor3 = Color3.fromRGB(120, 230, 255), ZIndex = 52 }, panel)
+	new("UIListLayout", { Padding = UDim.new(0, 5), SortOrder = Enum.SortOrder.LayoutOrder }, list)
+	local szanse = Dane.szanseZaklec()
+	for i, z in ipairs(Dane.Zaklecia) do
+		local r = Dane.RzadkoscPoId[z.rzadkosc]
+		local row = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.EnchanterListaWiersz or "", ScaleType = Enum.ScaleType.Stretch,
+			Size = UDim2.new(1, -8, 0, 0), LayoutOrder = Dane.StopienRzadkosci[z.rzadkosc] * 100 + i, ZIndex = 52 }, list)
+		new("UIAspectRatioConstraint", { AspectRatio = 1024 / 231, AspectType = Enum.AspectType.ScaleWithParentSize, DominantAxis = Enum.DominantAxis.Width }, row)
+		new("ImageLabel", { BackgroundTransparency = 1, Image = Icons[z.ikona] or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.035, 0.16),
+			Size = UDim2.fromScale(0.15, 0.68), ZIndex = 53 }, row)
+		label(row, z.nazwa, { Position = UDim2.fromScale(0.2, 0.17), Size = UDim2.fromScale(0.4, 0.3), TextXAlignment = Enum.TextXAlignment.Left,
+			TextColor3 = r.kolor, ZIndex = 53 }, 2.5)
+		label(row, string.format("%s  %.1f%%", r.nazwa, szanse[z.id] * 100), { Position = UDim2.fromScale(0.6, 0.19), Size = UDim2.fromScale(0.36, 0.25),
+			TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = r.kolor, ZIndex = 53 }, 2)
+		label(row, "I / II / III:  " .. Dane.opisTierow(z), { Position = UDim2.fromScale(0.2, 0.54), Size = UDim2.fromScale(0.76, 0.26),
+			TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.fromRGB(215, 235, 255), ZIndex = 53 }, 2)
+	end
+	label(panel, "TAP ANYWHERE TO CLOSE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.845), Size = UDim2.fromScale(0.5, 0.025),
+		TextColor3 = Color3.fromRGB(170, 170, 200), ZIndex = 52 }, 2)
+	dim.Activated:Connect(function()
+		dim:Destroy()
+	end)
 end)
 
 ------------------------------------------------------------ ENCHANT
@@ -192,27 +234,24 @@ guzik.Activated:Connect(function()
 		return say(w.tekst or "Cannot enchant")
 	end
 	zajete = true
-	-- SCENKA: okno znika, w świecie gra animacja maga (Karol — sygnał ScenkaLosowania), bęben kręci się z boku
+	-- SCENKA: okno znika, w świecie gra animacja maga (Karol — sygnał ScenkaLosowania), mały bęben stoi u dołu ekranu
 	pokazOkno(false)
 	L.scenka("start", "enchanter", { czas = L.CZAS_BEBNA })
 	L.sound("charge", 0.3, 1.2) -- dźwięk zastępczy, dopóki nie ma animacji maga
-	-- pola bębna: każde zaklęcie w każdej rzadkości (kolor pola = rzadkość); wagi taśmy = prawdziwe szanse
-	local pula, szanse = {}, {}
+	-- pola bębna: zaklęcia na kaflach swojej rzadkości; wagi taśmy = prawdziwe szanse
+	local pula = {}
 	for _, z in ipairs(Dane.Zaklecia) do
-		for _, r in ipairs(Dane.Rzadkosci) do
-			local id = z.id .. "|" .. r.id
-			table.insert(pula, { id = id, tekst = z.nazwa, kolor = r.kolor, ikona = Icons[z.ikona] })
-			szanse[id] = Dane.SzanseZaklecia[r.id] / #Dane.Zaklecia
-		end
+		table.insert(pula, { id = z.id, tekst = z.nazwa, kolor = Dane.RzadkoscPoId[z.rzadkosc].kolor, ikona = Icons[z.ikona],
+			plyta = Icons["LosPlyta" .. z.rzadkosc] })
 	end
-	local pola, wynik = L.polaBebna(pula, szanse, w.zaklecie.id .. "|" .. w.rzadkosc, 26)
+	local pola, wynik = L.polaBebna(pula, w.szanse, w.zaklecie.id, 26)
 	L.beben(scena, BEBEN.image ~= "" and BEBEN or nil, pola, wynik, function()
-		local r = Dane.RzadkoscPoId[w.rzadkosc]
+		local r = Dane.RzadkoscPoId[w.zaklecie.rzadkosc]
 		local stopien = Dane.StopienRzadkosci[r.id]
 		L.rzadkieTrafienie(scena, r.kolor, r.nazwa .. " SPELL!", stopien, true)
 		task.delay(stopien >= 3 and 1.1 or 0.25, function()
-			L.karta(scena, PLYTA, { ikona = Icons[w.zaklecie.ikona], nazwa = w.zaklecie.nazwa, podtytul = r.nazwa, kolor = r.kolor,
-				linie = { w.zaklecie.opis, string.format("WORKS ON %d%% OF HITS", Dane.SzansaZadzialania[r.id] * 100) } }, function()
+			L.karta(scena, PLYTA, { ikona = Icons[w.zaklecie.ikona], nazwa = w.zaklecie.nazwa .. " " .. Dane.Tiery[w.tier].nazwa,
+				podtytul = r.nazwa .. "  ·  TIER " .. Dane.Tiery[w.tier].nazwa, kolor = r.kolor, linie = { Dane.opisZaklecia(w.zaklecie, w.tier) } }, function()
 				L.scenka("koniec", "enchanter")
 				zajete = false
 				pokazOkno(true)

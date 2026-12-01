@@ -40,6 +40,46 @@
    939,
    461
   ],
+  "LosPlytaCommon": [
+   824,
+   329
+  ],
+  "LosPlytaLegendary": [
+   783,
+   339
+  ],
+  "LosPlytaRare": [
+   825,
+   329
+  ],
+  "LosPlytaUnique": [
+   718,
+   339
+  ],
+  "LosPlytaEpic": [
+   825,
+   329
+  ],
+  "KuzniaBeben1": [
+   1024,
+   424
+  ],
+  "EnchanterBeben1": [
+   1024,
+   446
+  ],
+  "EnchanterListaPanel": [
+   846,
+   1024
+  ],
+  "EnchanterListaWiersz": [
+   1024,
+   231
+  ],
+  "EnchanterKsiega": [
+   289,
+   293
+  ],
   "EnchanterGuzik": [
    956,
    350
@@ -108,6 +148,24 @@
   0.1412,
   0.7389,
   0.8588
+ ],
+ "KuzniaBeben1": [
+  0.0898,
+  0.309,
+  0.9092,
+  0.7901
+ ],
+ "EnchanterBeben1": [
+  0.0938,
+  0.3251,
+  0.9053,
+  0.7937
+ ],
+ "EnchanterListaPanel": [
+  0.1655,
+  0.1475,
+  0.8274,
+  0.8682
  ],
  "KuzniaBebenSize": [
   782,

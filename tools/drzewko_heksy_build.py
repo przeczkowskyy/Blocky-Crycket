@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAN = json.loads((ROOT / "assets/manifest.json").read_text(encoding="utf-8"))["assets"]
-PRZEDROSTKI = ("Node", "SkillTree", "Hex", "Sklep", "ShopIcon", "Kuznia", "Enchanter")
+PRZEDROSTKI = ("Node", "SkillTree", "Hex", "Sklep", "ShopIcon", "Kuznia", "Enchanter", "LosPlyta")
 DODATKI = {"Gem", "EqClose", "HudWideSkills"}
 
 
