@@ -181,12 +181,14 @@ function M.beben(warstwa: GuiObject, ramka: any, pola: { any }, wynik: number, o
 		c.Parent = strip
 		-- kafel z grafiki ma klejnot po lewej: ikona i napis stoją za nim
 		local x0 = p.plyta and 0.15 or 0.06
+		-- napis stoi na środku kafla: pole napisu ma równe marginesy z obu stron (z ikoną — szersze, żeby na nią nie wchodził)
+		local margines = p.plyta and 0.14 or 0.08
 		if p.ikona then
-			new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona, ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(x0, 0.14),
-				Size = UDim2.fromScale(0.2, 0.72), ZIndex = 43 }, c)
-			x0 += 0.21
+			new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona, ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(x0, 0.15),
+				Size = UDim2.fromScale(0.16, 0.7), ZIndex = 43 }, c)
+			margines = x0 + 0.17
 		end
-		label(c, p.tekst, { Position = UDim2.fromScale(x0, 0.28), Size = UDim2.fromScale(0.95 - x0, 0.44), ZIndex = 43 }, 3)
+		label(c, p.tekst, { Position = UDim2.fromScale(margines, 0.28), Size = UDim2.fromScale(1 - 2 * margines, 0.44), ZIndex = 43 }, 3)
 		cells[i] = c
 	end
 	if R > 1 then -- jasna ramka środkowego rzędu
