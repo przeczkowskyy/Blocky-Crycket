@@ -39,6 +39,14 @@
 	zawsze. Odwiedzone punkty idą do profilu gracza przez StanGracza/Sygnaly/DanePakietu (pakiet
 	Dane.punkty.pakiet_zapisu); bez StanGracza — tylko pamięć serwera.
 
+	Blokada portalu (D-205, 1.12.2026; Dane.portal, wlaczony = false ją wyłącza): bez odblokowania „przenies” odmawia
+	{ ok = false, powod = "portal_zablokowany", komunikat }, a „stan” ma zablokowany = true. Po wygranej ze Strażnikiem
+	Gaju gracz dostaje Forest Gem (atrybut GemLasu, zdarzenie Zdalne/Portal "gem" → baner u klienta); E przy gnieździe
+	(Gniazdo/Punkt E, odległość sprawdza serwer) → "odblokowano" (scenka u klienta) albo "brak_gemu". Atrybut gracza
+	TeleportOdblokowany (true / false) pisze tylko ten serwer — czyta go klient Teleportu i HUD (wyszarzenie przycisku).
+	Stan idzie do profilu w danych pakietu razem z punktami (pole portal = gem | odblokowany); stary zapis z
+	pokonanym Strażnikiem i bez pola portal → odblokowany od razu, bez gemu.
+
 	Działa tylko w Roblox Studio: poza Studio skrypt usuwa cały kontener, jak pozostałe prototypy.
 	Haczyk testowy: BindableFunction Sygnaly/SterowanieSerwera (polecenia w funkcji sterowanie niżej).
 ]]
@@ -62,13 +70,15 @@ for _, k in Dane.krainy do
 end
 
 type Wpis = { odblokowane: { [string]: boolean }, ostatnio: number, wTrakcie: boolean, prosby: { number },
-	ostatniWynik: any?, odwiedzone: { [string]: { [string]: boolean } }, doZapisu: boolean }
+	ostatniWynik: any?, odwiedzone: { [string]: { [string]: boolean } }, doZapisu: boolean,
+	wczytany: boolean, portal: string?, portalZapisany: any, zrodloPortalu: string?, ostatnieE: number }
 local gracze: { [Player]: Wpis } = {}
 
 local function wpis(gracz: Player): Wpis
 	local w = gracze[gracz]
 	if not w then
-		w = { odblokowane = {}, ostatnio = -1e9, wTrakcie = false, prosby = {}, odwiedzone = {}, doZapisu = false }
+		w = { odblokowane = {}, ostatnio = -1e9, wTrakcie = false, prosby = {}, odwiedzone = {}, doZapisu = false,
+			wczytany = false, portal = nil, portalZapisany = nil, zrodloPortalu = nil, ostatnieE = -1e9 }
 		for _, k in Dane.krainy do
 			if k.od_poczatku then
 				w.odblokowane[k.id] = true
@@ -146,9 +156,70 @@ local function sygnalDanych(): BindableFunction?
 	return if f and f:IsA("BindableFunction") then f else nil
 end
 
+------------------------------------------------------------------ blokada Teleportu gemem (D-205, 1.12.2026)
+-- Nowy gracz ma Teleport zablokowany (do Lasu idzie pieszo przez Bramę Leśną). Wygrana ze Strażnikiem Gaju
+-- (PO.atrybut_straznika ustawia serwer lasu-pasa) daje Forest Gem; E przy gnieździe obok portalu w mieście odblokowuje
+-- Teleport. Stan w = "brak" | "gem" | "odblokowany" (nil = profil jeszcze się wczytuje); do profilu idzie razem z
+-- punktami (pole portal). Atrybuty gracza (tylko ten serwer je pisze): PO.atrybut_odblokowania (czyta HUD i klient
+-- Teleportu) i PO.atrybut_gemu. Stary zapis z pokonanym Strażnikiem, bez pola portal → odblokowany od razu.
+local PO = Dane.portal
+local BLOKADA = type(PO) == "table" and PO.wlaczony == true
+local RANGA = { brak = 0, gem = 1, odblokowany = 2 }
+local pamiecPortalu: { [number]: string } = {} -- UserId → gem | odblokowany (ponowne wejście na ten sam serwer)
+local zdalneF = kontener:FindFirstChild("Zdalne")
+local zdarzeniePortalu: RemoteEvent? = nil
+do
+	local z = zdalneF and zdalneF:FindFirstChild("Portal")
+	if z and z:IsA("RemoteEvent") then
+		zdarzeniePortalu = z
+	end
+end
+
+local function portalOtwarty(w: Wpis): boolean
+	return not BLOKADA or w.portal == "odblokowany"
+end
+
+local function doKlienta(gracz: Player, co: string)
+	local z = zdarzeniePortalu
+	if z then
+		z:FireClient(gracz, co)
+	end
+end
+
+local function ustawAtrybutyPortalu(gracz: Player, w: Wpis)
+	if not BLOKADA then
+		if type(PO) == "table" and type(PO.atrybut_odblokowania) == "string" then
+			gracz:SetAttribute(PO.atrybut_odblokowania, true)
+		end
+		return
+	end
+	gracz:SetAttribute(PO.atrybut_odblokowania, w.portal == "odblokowany")
+	gracz:SetAttribute(PO.atrybut_gemu, w.portal == "gem")
+end
+
+-- stan po wczytaniu profilu: zapis (pole portal) albo pamięć serwera; bez nich pokonany Strażnik = stary zapis
+local function decyzjaPortalu(gracz: Player, zapisany: any): (string, string)
+	local z: string? = if zapisany == "gem" or zapisany == "odblokowany" then zapisany else nil
+	local p = pamiecPortalu[gracz.UserId]
+	if p and (z == nil or RANGA[p] > RANGA[z :: string]) then
+		z = p
+	end
+	if z then
+		return z :: string, "zapis"
+	end
+	if gracz:GetAttribute(PO.atrybut_straznika) == true then
+		return "odblokowany", "stary_zapis"
+	end
+	return "brak", "nowy"
+end
+
 local function zapiszPunkty(gracz: Player, w: Wpis)
 	local f = sygnalDanych()
 	if not f then
+		return
+	end
+	if not w.wczytany then
+		w.doZapisu = true -- profil jeszcze się wczytuje: zapis po wczytaniu (pętla co sekundę)
 		return
 	end
 	local kopia = {}
@@ -161,15 +232,35 @@ local function zapiszPunkty(gracz: Player, w: Wpis)
 		end
 		kopia[kid] = tt
 	end
+	local tabela: { [string]: any } = { punkty = kopia }
+	-- portal: tylko gem / odblokowany (brak = bez pola); przy wyłączonej blokadzie zostaje to, co było w zapisie
+	if BLOKADA then
+		tabela.portal = if w.portal == "gem" or w.portal == "odblokowany" then w.portal else nil
+	else
+		tabela.portal = w.portalZapisany
+	end
 	local ok, wynik = pcall(function()
-		return (f :: BindableFunction):Invoke("zapisz", gracz, P.pakiet_zapisu, { punkty = kopia })
+		return (f :: BindableFunction):Invoke("zapisz", gracz, P.pakiet_zapisu, tabela)
 	end)
 	if not ok or type(wynik) ~= "table" or wynik.ok ~= true then
 		warn(PREFIKS .. "zapis punktów nieudany: " .. tostring(if ok and type(wynik) == "table" then wynik.powod else wynik))
 	end
 end
 
-local function wczytajPunkty(gracz: Player)
+local function ustawPortal(gracz: Player, w: Wpis, stan: string, zapisz: boolean)
+	w.portal = stan
+	if stan == "gem" or stan == "odblokowany" then
+		pamiecPortalu[gracz.UserId] = stan
+	end
+	ustawAtrybutyPortalu(gracz, w)
+	if zapisz then
+		task.spawn(zapiszPunkty, gracz, w)
+	end
+end
+
+-- czeka na sygnał danych pakietów, a przy włączonym zapisie postępu — aż serwer stanu skończy wczytywać profil
+-- (wtedy atrybuty postępu, np. pokonany Strażnik, są już przywrócone; DanePakietu do tego czasu odmawia)
+local function czekajNaProfil(gracz: Player): BindableFunction?
 	local t0 = os.clock()
 	local f = sygnalDanych()
 	while not f and os.clock() - t0 < 30 and gracz.Parent do
@@ -177,15 +268,51 @@ local function wczytajPunkty(gracz: Player)
 		f = sygnalDanych()
 	end
 	if not f or not gracz.Parent then
+		return nil
+	end
+	local st = workspace:FindFirstChild("StanGracza")
+	while st and st:GetAttribute("SerwerStanuGotowy") ~= true and os.clock() - t0 < 30 and gracz.Parent do
+		task.wait(0.5)
+	end
+	local zapisAktywny = st ~= nil and st:GetAttribute("ZapisAktywny") == true
+	while gracz.Parent and os.clock() - t0 < 90 do
+		local wcz = gracz:GetAttribute("StanGraczaWczytany")
+		if wcz == true or (not zapisAktywny and wcz ~= false) then
+			break
+		end
+		task.wait(0.5)
+	end
+	return f
+end
+
+local function wczytajPunkty(gracz: Player)
+	local f = czekajNaProfil(gracz)
+	if not gracz.Parent then
 		return
 	end
-	local ok, d = pcall(function()
-		return (f :: BindableFunction):Invoke("czytaj", gracz, P.pakiet_zapisu)
-	end)
-	if not ok or type(d) ~= "table" or type(d.punkty) ~= "table" then
-		return
+	local d: any = nil
+	if f then
+		local ok, wynik = pcall(function()
+			return (f :: BindableFunction):Invoke("czytaj", gracz, P.pakiet_zapisu)
+		end)
+		if ok and type(wynik) == "table" then
+			d = wynik
+		end
 	end
 	local w = wpis(gracz)
+	w.wczytany = true
+	w.portalZapisany = d and d.portal
+	if BLOKADA then
+		local stan, zrodlo = decyzjaPortalu(gracz, d and d.portal)
+		w.zrodloPortalu = zrodlo
+		-- stary zapis (Strażnik pokonany przed blokadą) od razu zapisujemy jako odblokowany
+		ustawPortal(gracz, w, stan, zrodlo == "stary_zapis")
+	else
+		ustawAtrybutyPortalu(gracz, w)
+	end
+	if not d or type(d.punkty) ~= "table" then
+		return
+	end
 	for kid, t in d.punkty do
 		if type(kid) == "string" and PUNKTY[kid] and type(t) == "table" then
 			w.odwiedzone[kid] = w.odwiedzone[kid] or {}
@@ -497,11 +624,90 @@ zdalna.OnServerInvoke = function(gracz: Player, polecenie: any, id: any, punkt: 
 			punkty = listaPunktow(gracz, w),
 			zostalo = math.max(0, w.ostatnio + S.odstep_s - os.clock()),
 			odstep = S.odstep_s,
+			zablokowany = not portalOtwarty(w),
 		}
 	elseif polecenie == "przenies" and id then
+		-- D-205: bez odblokowania portalu Teleport odmawia (haczyk serwera „przenies” niżej — dla testów i innych
+		-- skryptów serwera — tej blokady nie ma)
+		if not portalOtwarty(w) then
+			return { ok = false, powod = "portal_zablokowany", komunikat = PO.teksty.zablokowany }
+		end
 		return przenies(gracz, id, punkt)
 	end
 	return { ok = false, powod = "zle_dane" }
+end
+
+------------------------------------------------------------------ gem i gniazdo przy portalu (D-205)
+-- wygrana ze Strażnikiem w tej sesji (atrybut zmienia się po wczytaniu profilu) → Forest Gem i baner u klienta
+local function poStrazniku(gracz: Player)
+	local w = gracze[gracz]
+	if not BLOKADA or not w or not w.wczytany or gracz:GetAttribute(PO.atrybut_straznika) ~= true then
+		return
+	end
+	if w.portal == "brak" then
+		ustawPortal(gracz, w, "gem", true)
+		doKlienta(gracz, "gem")
+		print(PREFIKS .. gracz.Name .. " got the Forest Gem")
+	end
+end
+
+-- E przy gnieździe: z gemem → odblokowanie (zapis i scenka u klienta), bez gemu → napis u klienta
+local function wlozGem(gracz: Player): any
+	if not BLOKADA then
+		return { ok = false, powod = "wylaczona" }
+	end
+	local w = gracze[gracz]
+	if not w or not w.wczytany then
+		return { ok = false, powod = "wczytywanie" }
+	end
+	local teraz = os.clock()
+	if teraz - w.ostatnieE < 0.5 then
+		return { ok = false, powod = "za_szybko" }
+	end
+	w.ostatnieE = teraz
+	if w.portal == "odblokowany" then
+		return { ok = false, powod = "juz_odblokowany" }
+	end
+	-- podpowiedź E działa u klienta — odległość od gniazda serwer sprawdza sam
+	local g = kontener:FindFirstChild("Gniazdo")
+	local gem = g and g:GetAttribute("Gem")
+	local r = gracz.Character and gracz.Character:FindFirstChild("HumanoidRootPart")
+	if typeof(gem) ~= "Vector3" or not r or not r:IsA("BasePart") or (r.Position - gem).Magnitude > PO.zasieg_serwera then
+		return { ok = false, powod = "daleko" }
+	end
+	if w.portal ~= "gem" then
+		doKlienta(gracz, "brak_gemu")
+		return { ok = false, powod = "brak_gemu" }
+	end
+	ustawPortal(gracz, w, "odblokowany", true)
+	doKlienta(gracz, "odblokowano")
+	print(PREFIKS .. gracz.Name .. " placed the Forest Gem — portal unlocked")
+	return { ok = true }
+end
+
+if BLOKADA then
+	task.spawn(function()
+		local t0 = os.clock()
+		local pp: ProximityPrompt? = nil
+		while not pp and os.clock() - t0 < 60 and kontener.Parent do
+			local g = kontener:FindFirstChild("Gniazdo")
+			local e = g and g:FindFirstChild("Punkt E")
+			local p = e and e:FindFirstChildOfClass("ProximityPrompt")
+			if p then
+				pp = p
+			else
+				task.wait(1)
+			end
+		end
+		if not pp then
+			warn(PREFIKS .. "brak gniazda gemu (Gniazdo/Punkt E) — odblokowanie tylko haczykiem testowym")
+			return
+		end
+		local podpowiedz = pp :: ProximityPrompt
+		podpowiedz.Triggered:Connect(function(gracz: Player)
+			wlozGem(gracz)
+		end)
+	end)
 end
 
 Players.PlayerRemoving:Connect(function(gracz: Player)
@@ -512,11 +718,19 @@ Players.PlayerRemoving:Connect(function(gracz: Player)
 	end
 	gracze[gracz] = nil
 end)
-Players.PlayerAdded:Connect(function(gracz: Player)
+local function nowyGracz(gracz: Player)
+	if BLOKADA then
+		-- do wczytania profilu Teleport zamknięty (atrybut false — HUD i klient wiedzą od razu)
+		gracz:SetAttribute(PO.atrybut_odblokowania, false)
+		gracz:GetAttributeChangedSignal(PO.atrybut_straznika):Connect(function()
+			poStrazniku(gracz)
+		end)
+	end
 	wczytajPunkty(gracz)
-end)
+end
+Players.PlayerAdded:Connect(nowyGracz)
 for _, g in Players:GetPlayers() do
-	task.spawn(wczytajPunkty, g)
+	task.spawn(nowyGracz, g)
 end
 
 ------------------------------------------------------------------ haczyk testowy i API dla innych skryptów serwera
@@ -593,6 +807,38 @@ sterowanie.OnInvoke = function(polecenie: any, a: any, b: any, c: any): any
 			wpis(g).ostatnio = -1e9
 		end
 		return { ok = g ~= nil }
+	elseif polecenie == "portal" then
+		-- blokada portalu (D-205): a = "stan" | "ustaw" (b = brak | gem | odblokowany, bez zapisu) | "wczytaj" (b = dane
+		-- pakietu z profilu albo nil: decyzja jak po wczytaniu, bez pamięci serwera — test starego zapisu) | "wloz"
+		-- (E przy gnieździe, z kontrolą odległości); c = gracz
+		local g = ktory(c)
+		if not g or not BLOKADA then
+			return { ok = false, powod = if g then "wylaczona" else "brak_gracza" }
+		end
+		local w = wpis(g)
+		local wynik: any = { ok = true }
+		if a == "ustaw" and (b == "brak" or b == "gem" or b == "odblokowany") then
+			w.wczytany = true
+			pamiecPortalu[g.UserId] = nil
+			ustawPortal(g, w, b, false)
+		elseif a == "wczytaj" then
+			pamiecPortalu[g.UserId] = nil
+			local stan, zrodlo = decyzjaPortalu(g, if type(b) == "table" then b.portal else nil)
+			w.zrodloPortalu = zrodlo
+			ustawPortal(g, w, stan, false)
+		elseif a == "wloz" then
+			w.ostatnieE = -1e9
+			wynik = wlozGem(g)
+		elseif a ~= "stan" then
+			return { ok = false, powod = "zle_dane" }
+		end
+		wynik.portal = w.portal
+		wynik.zrodlo = w.zrodloPortalu
+		wynik.wczytany = w.wczytany
+		wynik.odblokowany = g:GetAttribute(PO.atrybut_odblokowania)
+		wynik.gem = g:GetAttribute(PO.atrybut_gemu)
+		wynik.straznik = g:GetAttribute(PO.atrybut_straznika)
+		return wynik
 	end
 	return { ok = false, powod = "nieznane_polecenie" }
 end

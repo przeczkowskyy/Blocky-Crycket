@@ -7,7 +7,8 @@
 	                                             przegrane, ostatni, straznik, straznik_bagna, straznik_dzungli,
 	                                             stan_gracza, poziom, bagno, dzungla, jajko, kupione,
 	                                             kowal, kowal_zapas, kowal_ulepsz,
-	                                             kowal_ulepszen); krok „kowal” tylko zamiast c_* (18.11.2026)
+	                                             kowal_ulepszen, zablokowany, gem); krok „kowal” tylko zamiast c_*
+	                                             (18.11.2026); zablokowany / gem — Teleport do włożenia gemu (D-205)
 	L.miejsce(x, z, prostokat, bramaX) → "las" | "za_brama" | "miasto"
 	L.wynikWalki(napis) → "wygrana" | "przegrana" | nil
 ]]
@@ -51,19 +52,27 @@ local function postep(D, s, kraina)
 end
 
 local function miasto(D, s)
+	-- 1.12.2026 (D-205): przy zablokowanym Teleporcie pieszo przez Bramę Leśną, z gemem — do gniazda przy portalu
+	local zab = s.zablokowany
 	if s.straznik then
+		if zab then
+			return zbuduj(D, if s.gem then "e_gem" else "e_brama_miasto_pieszo")
+		end
 		if s.straznik_bagna and s.dzungla then
 			return zbuduj(D, "e_dzungla_miasto")
 		end
 		return zbuduj(D, if s.bagno then "e_bagno_miasto" else "e_brama_miasto")
 	end
 	if s.ostatni == "przegrana" then
-		return zbuduj(D, "a_teleport")
+		return zbuduj(D, if zab then "a_brama_lesna" else "a_teleport")
 	end
 	if (s.wygrane or 0) > 0 then
+		if zab then
+			return zbuduj(D, if s.stan_gracza then "c_poziomy_miasto_pieszo" else "c_straznik_miasto_pieszo")
+		end
 		return zbuduj(D, if s.stan_gracza then "c_poziomy_miasto" else "c_straznik_miasto")
 	end
-	return zbuduj(D, "a_teleport")
+	return zbuduj(D, if zab then "a_brama_lesna" else "a_teleport")
 end
 
 local function glowny(D, s)
@@ -105,6 +114,9 @@ local function glowny(D, s)
 	if s.straznik then
 		if miejsce == "za_brama" then
 			return zbuduj(D, if s.bagno then "e_dalej" else "e_koniec")
+		end
+		if s.gem then
+			return zbuduj(D, "e_gem_las") -- 1.12.2026 (D-205): gem do portalu przez Kamień Powrotu
 		end
 		return zbuduj(D, if s.bagno then "e_brama_bagno" else "e_brama")
 	end

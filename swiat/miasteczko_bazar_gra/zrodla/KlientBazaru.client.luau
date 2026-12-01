@@ -262,8 +262,10 @@ local function otworzChmury(id: string)
 			zapisz({ id = id, czas = os.clock(), chmury = "trwa" })
 			return
 		end
-		if id == "portal_krain" then
-			EP.wciagnij() -- 29.11.2026: „wciąga, pożera” — najpierw wir, potem chmury
+		-- 29.11.2026: „wciąga, pożera” — najpierw wir, potem chmury; 1.12.2026 (D-205): przy zablokowanym portalu bez
+		-- wciągania — klient Teleportu pokaże tylko napis „Defeat the Grove Guardian…”
+		if id == "portal_krain" and not EP.zablokowany() then
+			EP.wciagnij()
 		end
 		o:Fire()
 		zapisz({ id = id, czas = os.clock(), chmury = "otwarte" })

@@ -27,7 +27,8 @@ if TU not in sys.path:
     sys.path.insert(0, TU)
 import logika_wskazowek as LW  # noqa: E402
 
-CELE = {"teleport", "potwor", "straznik", "kamien", "brama", "jajko", "kowal", None}   # 30.11.2026: bez „trener”
+CELE = {"teleport", "potwor", "straznik", "kamien", "brama", "jajko", "kowal", None,   # 30.11.2026: bez „trener”
+        "brama_lesna", "gniazdo"}   # 1.12.2026 (D-205): pieszo przez Bramę Leśną, gem do gniazda przy portalu
 # napisy dla twórców nie mogą trafić na ekran gracza (raport przejścia gry 17.11.2026)
 TWORCY = re.compile(r"D-0\d\d|Paweł|Karol|próba|\btest|TYMCZASOW|bez zapisu|atrybut|placeholder|w budowie", re.I)
 

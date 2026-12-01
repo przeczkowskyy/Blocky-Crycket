@@ -159,6 +159,7 @@ def main():
             time.sleep(2)
             for k in ("LasPasGra", "BagnoPasGra"):
                 luau('local k = workspace:FindFirstChild("%s") return tostring(k.Sygnaly.SterowaniePasa:Invoke("otworzBrame"))' % k, "Server")
+            serwer("portal", "ustaw", "odblokowany")   # 1.12.2026 (D-205): świeży gracz ma Teleport zablokowany
             serwer("odblokuj", "bagno")
             serwer("odblokuj", "dzungla")
             serwer("zapomnij")

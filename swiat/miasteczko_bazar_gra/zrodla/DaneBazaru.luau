@@ -1,7 +1,7 @@
 --[[
 	DaneBazaru — WYGENEROWANE przez swiat/miasteczko_bazar_gra/dane.py z miejsca.json i swiat/miasteczko_bazar/
 	znaczniki.json (+ uklad.json bazaru). Nie edytuj ręcznie: zmień źródła i uruchom dane.py.
-	Skrót danych: 42fd51246fa3
+	Skrót danych: 42953cb7d1e9
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -250,6 +250,19 @@ return {
 		czas_wciagania = 1.1,
 		promien_spirali = 3,
 		poszerzenie_kamery = 32,
+		atrybut_odblokowania = "TeleportOdblokowany",
+		atrybut_scenki = "ScenkaPortalu",
+		wir_na_s = 70,
+		wir_na_s_zablokowany = 22,
+		obroty_zablokowany = 0.45,
+		wir_predkosc = 6.5,
+		wir_predkosc_zablokowany = 3,
+		kolor_wiru = "DFFFFB",
+		kolor_wiru_2 = "2FF0E0",
+		kolor_wiru_3 = "B85CFF",
+		kolor_zablokowany = "24525A",
+		kolor_zablokowany_2 = "3A2A5C",
+		przejscie_s = 0.8,
 		srodek = { 994, 13.3, -736.2 },
 		kier = { 0, 0, 1 },
 		promien = 8.8,
@@ -1578,5 +1591,5 @@ return {
 			wynik = false,
 		},
 	},
-	skrot = "42fd51246fa3",
+	skrot = "42953cb7d1e9",
 }

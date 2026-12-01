@@ -11,6 +11,10 @@
 	• { miejsce = "enchanter", rzadkosc, zaklecie, czas } — nad ladą maga krąg runiczny z części Neon, iskry magii,
 	  błysk w kolorze rzadkości; mag gra klip D.scenka.klipMaga rigu NPC (Workspace/NpcGra, polecenie „graj”).
 
+	• most do okien Pawła (1.12.2026): ReplicatedStorage.ScenkaLosowania("start", rodzaj, { czas }) z okna kuźni albo
+	  enchantera → ta sama scenka od razu lokalnie, z neutralnym błyskiem; zdarzenie serwera dla tego gracza w ciągu
+	  5 s tylko ją kończy błyskiem w kolorze rzadkości (szczegóły przy funkcji startLokalny).
+
 	Dźwięki: odcinki arkusza efektów gry (Workspace/DzwiekGra/Moduly/KatalogDzwiekow), gdy arkusz ma identyfikator.
 	Wszystko lokalne, bez kolizji, dotyku i promieni, w folderze Workspace/KuzniaScenka_<miejsce>, który znika po
 	scenie; sterowania ani kamery nie dotyka. Atrybuty kontenera (tylko u tego klienta, do prób): ScenkiOdegrane,
@@ -178,8 +182,20 @@ local function emiter(rodzic, kolor, rozmiar, predkosc, czas, przyspieszenie)
 	return e
 end
 
+-- poprzedni błysk gaśnie od razu (drugi błysk mostu ScenkaLosowania)
+local function zgas(b)
+	if b then
+		b.kula.Transparency = 1
+		b.swiatlo.Brightness = 0
+		if b.slup then
+			b.slup.Transparency = 1
+		end
+	end
+end
+
 -- błysk rzadkości: rosnąca kula, światło, iskry; Epic i wyżej — większy, słup światła, więcej iskier
 local function blysk(folder, srodek, r, t, czasy)
+	zgas(czasy.blysk)
 	local kol = kolorRzadkosci(r)
 	local m = mocna(r)
 	local kula = czesc(folder, "Blysk", Vector3.new(0.5, 0.5, 0.5), kol, 0.2, Enum.PartType.Ball)
@@ -276,7 +292,6 @@ local function scenkaKuzni(info)
 		return false
 	end
 	local czas = if type(info.czas) == "number" then math.clamp(info.czas, 1, 6) else SC.czasS
-	local kol = kolorRzadkosci(info.rzadkosc)
 	local sc = zacznij("kuznia")
 	local folder = sc.folder
 	local srodek = gora + Vector3.new(0, if info.slot == "Weapon" then 0.45 else 1.1, 0)
@@ -295,8 +310,20 @@ local function scenkaKuzni(info)
 	local nrUderzenia = 1
 	local blysnelo = false
 	local t0 = os.clock()
+	local koniecPo = czas + 2.4
+	-- most ScenkaLosowania: rzadkość z serwera przychodzi w trakcie (albo po neutralnym błysku — wtedy drugi błysk)
+	function sc.dokoncz(r)
+		info.rzadkosc = r
+		if blysnelo and folder.Parent then
+			local t = os.clock() - t0
+			blysk(folder, srodek, r, t, czasy)
+			dzwiek(if mocna(r) then "koniecMocny" else "koniec", czasy.blysk.kula, 0.8)
+			koniecPo = math.max(koniecPo, t + 2.4)
+		end
+	end
 	sc.polaczenie = RunService.Heartbeat:Connect(function()
 		local t = os.clock() - t0
+		local kol = kolorRzadkosci(info.rzadkosc)
 		local wej = math.clamp(t / 0.6, 0, 1)
 		local wyj = math.clamp((t - czas) / 0.35, 0, 1)
 		local barwa = math.clamp((t - (czas - 0.5)) / 0.3, 0, 1)
@@ -322,11 +349,11 @@ local function scenkaKuzni(info)
 			dzwiek(if mocna(info.rzadkosc) then "koniecMocny" else "koniec", czasy.blysk.kula, 0.8)
 		end
 		krokBlysku(czasy.blysk, t)
-		if t > czas + 2.4 then
+		if t > koniecPo then
 			sc.koniec()
 		end
 	end)
-	return true
+	return sc
 end
 
 ------------------------------------------------------------------ scenka maga
@@ -362,7 +389,6 @@ end
 local function scenkaMaga(info)
 	local srodek = lada()
 	local czas = if type(info.czas) == "number" then math.clamp(info.czas, 1, 6) else SC.czasS
-	local kol = kolorRzadkosci(info.rzadkosc)
 	local sc = zacznij("enchanter")
 	local folder = sc.folder
 	task.spawn(function()
@@ -391,8 +417,19 @@ local function scenkaMaga(info)
 	local czasy = { blysk = nil }
 	local blysnelo = false
 	local t0 = os.clock()
+	local koniecPo = czas + 2.4
+	function sc.dokoncz(r)
+		info.rzadkosc = r
+		if blysnelo and folder.Parent then
+			local t = os.clock() - t0
+			blysk(folder, srodek + Vector3.new(0, 0.5, 0), r, t, czasy)
+			dzwiek(if mocna(r) then "koniecMocny" else "koniec", czasy.blysk.kula, 0.8)
+			koniecPo = math.max(koniecPo, t + 2.4)
+		end
+	end
 	sc.polaczenie = RunService.Heartbeat:Connect(function()
 		local t = os.clock() - t0
+		local kol = kolorRzadkosci(info.rzadkosc)
 		local wej = math.clamp(t / 0.5, 0, 1)
 		local wyj = math.clamp((t - czas) / 0.35, 0, 1)
 		local barwa = math.clamp((t - (czas - 0.5)) / 0.3, 0, 1)
@@ -417,11 +454,114 @@ local function scenkaMaga(info)
 			dzwiek(if mocna(info.rzadkosc) then "koniecMocny" else "koniec", czasy.blysk.kula, 0.8)
 		end
 		krokBlysku(czasy.blysk, t)
-		if t > czas + 2.4 then
+		if t > koniecPo then
+			sc.koniec()
+		end
+	end)
+	return sc
+end
+
+-- sam błysk rzadkości w miejscu scenki (most: lokalna scenka już się skończyła, a wynik z serwera dopiero przyszedł)
+local function samBlysk(info)
+	local srodek = if info.miejsce == "kuznia" then kowadlo() else lada()
+	if not srodek then
+		return false
+	end
+	srodek += Vector3.new(0, if info.miejsce == "kuznia" then 1.1 else 0.5, 0)
+	local sc = zacznij(info.miejsce)
+	local czasy = { blysk = nil }
+	local t0 = os.clock()
+	blysk(sc.folder, srodek, info.rzadkosc, 0, czasy)
+	dzwiek(if mocna(info.rzadkosc) then "koniecMocny" else "koniec", czasy.blysk.kula, 0.8)
+	sc.polaczenie = RunService.Heartbeat:Connect(function()
+		local t = os.clock() - t0
+		krokBlysku(czasy.blysk, t)
+		if t > 2.4 then
 			sc.koniec()
 		end
 	end)
 	return true
+end
+
+------------------------------------------------------------------ most do okien Pawła (1.12.2026)
+-- Okna kuźni i enchantera (src/client, Paweł) przy FORGE / ENCHANT strzelają u klienta ReplicatedStorage.ScenkaLosowania
+-- (BindableEvent, tworzy go OknaLosowania): Fire("start", "kuznia" | "enchanter", { czas, … }) i Fire("koniec", rodzaj).
+-- Na „start” scenka gra od razu lokalnie (rzadkość jeszcze nieznana → neutralny, biały błysk). Zdarzenie serwera dla
+-- TEGO gracza (info.kto = jego UserId) w ciągu MOST_S s od lokalnego startu nie gra drugiej scenki — tylko ją kończy
+-- kolorem rzadkości (przed błyskiem: błysk od razu w kolorze; po neutralnym błysku: drugi błysk w kolorze; scenka już
+-- zniknęła: sam błysk). Atrybuty kontenera (u klienta, do prób): ScenkiLokalne, ScenkiDokonczone, OstatniSygnalOkna.
+local MOST_S = 5
+local lokalne = {} -- miejsce → { t, sc }
+local nLokalnych, nDokonczonych = 0, 0
+local gracz = game:GetService("Players").LocalPlayer
+
+local function startLokalny(rodzaj, dane)
+	if rodzaj ~= "kuznia" and rodzaj ~= "enchanter" then
+		return
+	end
+	local d = if type(dane) == "table" then dane else {}
+	local info = { miejsce = rodzaj, rzadkosc = nil, czas = if type(d.czas) == "number" then d.czas else nil,
+		slot = if type(d.slot) == "string" then d.slot else nil }
+	local ok, sc = pcall(if rodzaj == "kuznia" then scenkaKuzni else scenkaMaga, info)
+	if not ok then
+		warn(D.prefiks .. "scenka z okna: " .. tostring(sc))
+		return
+	end
+	if sc then
+		lokalne[rodzaj] = { t = os.clock(), sc = sc }
+		nLokalnych += 1
+		kontener:SetAttribute("ScenkiLokalne", nLokalnych)
+	end
+end
+
+-- zdarzenie serwera po lokalnym starcie tego gracza → true (obsłużone: bez drugiej scenki)
+local function dokonczLokalna(info)
+	local l = lokalne[info.miejsce]
+	if not l or info.kto ~= gracz.UserId or os.clock() - l.t > MOST_S then
+		return false
+	end
+	lokalne[info.miejsce] = nil
+	local ok, blad = pcall(function()
+		if trwa[info.miejsce] == l.sc and type(l.sc.dokoncz) == "function" then
+			l.sc.dokoncz(info.rzadkosc)
+		else
+			samBlysk(info)
+		end
+	end)
+	if not ok then
+		warn(D.prefiks .. "dokończenie scenki: " .. tostring(blad))
+	end
+	nDokonczonych += 1
+	kontener:SetAttribute("ScenkiDokonczone", nDokonczonych)
+	kontener:SetAttribute("OstatniaScenkaKlienta", string.format("%s:%s:%s", info.miejsce, tostring(info.rzadkosc),
+		tostring(info.slot or info.zaklecie)))
+	return true
+end
+
+local function podepnijOkna(e)
+	if not e:IsA("BindableEvent") then
+		return false
+	end
+	e.Event:Connect(function(co, rodzaj, dane)
+		kontener:SetAttribute("OstatniSygnalOkna", tostring(co) .. ":" .. tostring(rodzaj))
+		if co == "start" then
+			startLokalny(rodzaj, dane)
+		end
+	end)
+	return true
+end
+
+do
+	local e = RS:FindFirstChild("ScenkaLosowania")
+	if not (e and podepnijOkna(e)) then
+		-- sygnał tworzy skrypt okna Pawła — czekamy na niego bez ostrzeżeń WaitForChild
+		local c
+		c = RS.ChildAdded:Connect(function(d)
+			if d.Name == "ScenkaLosowania" and podepnijOkna(d) then
+				c:Disconnect()
+			end
+		end)
+	end
 end
 
 ------------------------------------------------------------------ zdarzenie od serwera
@@ -434,6 +574,9 @@ end
 
 ev.OnClientEvent:Connect(function(info)
 	if type(info) ~= "table" or (info.miejsce ~= "kuznia" and info.miejsce ~= "enchanter") then
+		return
+	end
+	if dokonczLokalna(info) then
 		return
 	end
 	local ok, w = pcall(if info.miejsce == "kuznia" then scenkaKuzni else scenkaMaga, info)

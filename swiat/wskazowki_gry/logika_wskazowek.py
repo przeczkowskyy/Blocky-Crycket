@@ -22,6 +22,8 @@ Stan gracza (słownik, wszystkie pola opcjonalne):
   kowal_zapas (bool)      — gracz ma zapasowy przedmiot do rozbiórki (KowalZapasy > 0)
   kowal_ulepsz (bool)     — gracz ma Złoto i materiały na ulepszenie (KowalMoznaUlepszyc)
   kowal_ulepszen (int)    — suma poziomów ulepszeń (KowalUlepszen); krok „kowal” tylko do pierwszego ulepszenia
+  zablokowany (bool)      — Teleport zablokowany do włożenia gemu (atrybut TeleportOdblokowany = false; 1.12.2026, D-205)
+  gem (bool)              — gracz niesie Forest Gem od Strażnika Gaju (atrybut GemLasu)
 Wynik: None (nic nie pokazujemy) albo {"id": klucz z D["kroki"], "tekst": gotowy napis, "cel": rodzaj celu | None}.
 """
 
@@ -52,15 +54,21 @@ def _postep(D, s, kraina):
 
 
 def _miasto(D, s):
+    # 1.12.2026 (D-205): przy zablokowanym Teleporcie pieszo przez Bramę Leśną, z gemem — do gniazda przy portalu
+    zab = s.get("zablokowany")
     if s.get("straznik"):
+        if zab:
+            return _krok(D, "e_gem" if s.get("gem") else "e_brama_miasto_pieszo")
         if s.get("straznik_bagna") and s.get("dzungla"):
             return _krok(D, "e_dzungla_miasto")
         return _krok(D, "e_bagno_miasto" if s.get("bagno") else "e_brama_miasto")
     if s.get("ostatni") == "przegrana":
-        return _krok(D, "a_teleport")
+        return _krok(D, "a_brama_lesna" if zab else "a_teleport")
     if (s.get("wygrane") or 0) > 0:
+        if zab:
+            return _krok(D, "c_poziomy_miasto_pieszo" if s.get("stan_gracza") else "c_straznik_miasto_pieszo")
         return _krok(D, "c_poziomy_miasto" if s.get("stan_gracza") else "c_straznik_miasto")
-    return _krok(D, "a_teleport")
+    return _krok(D, "a_brama_lesna" if zab else "a_teleport")
 
 
 def krok(D, s):
@@ -104,6 +112,8 @@ def _krok_glowny(D, s):
     if s.get("straznik"):
         if miejsce == "za_brama":
             return _krok(D, "e_dalej" if s.get("bagno") else "e_koniec")
+        if s.get("gem"):
+            return _krok(D, "e_gem_las")  # 1.12.2026 (D-205): gem do portalu przez Kamień Powrotu
         return _krok(D, "e_brama_bagno" if s.get("bagno") else "e_brama")
     return _postep(D, s, "las")  # za bramą lasu bez Strażnika serwer cofa — jak w lesie
 
@@ -219,6 +229,24 @@ def przypadki(D):
     k("kowal: bez kontenera KowalProba — nic", miejsce="las", wygrane=2, ostatni="wygrana", stan_gracza=True,
       kowal_zapas=True, kowal_ulepsz=True)
     k("kowal: nic do rozbiórki ani ulepszenia", miejsce="las", wygrane=2, ostatni="wygrana", kowal=True)
+    # Teleport zablokowany do włożenia gemu (1.12.2026, D-205)
+    zab = {"zablokowany": True}
+    k("zablokowany: w mieście — Brama Leśna", **zab)
+    k("zablokowany: po przegranej w mieście — Brama Leśna", przegrane=1, ostatni="przegrana", stan_gracza=True, **zab)
+    k("zablokowany: po wygranej w mieście ze stanem gracza", wygrane=1, ostatni="wygrana", stan_gracza=True, poziom=2,
+      **zab)
+    k("zablokowany: po wygranej w mieście bez stanu gracza", wygrane=1, ostatni="wygrana", **zab)
+    k("zablokowany: w lesie bez walki — potwór", miejsce="las", kraina="las", **zab)
+    k("gem: w mieście — do gniazda przy portalu", straznik=True, gem=True, bagno=True, **zab)
+    k("gem: w lesie przed bramą — Kamień Powrotu", miejsce="las", kraina="las", straznik=True, gem=True, bagno=True,
+      **zab)
+    k("gem: za bramą lasu — dalej", miejsce="za_brama", straznik=True, gem=True, bagno=True, **zab)
+    k("gem: w Bagnie — postęp Bagna", kraina="bagno", miejsce="las", straznik=True, gem=True, bagno=True, **zab)
+    k("Strażnik pokonany, zablokowany bez gemu, w mieście", straznik=True, bagno=True, **zab)
+    k("gem włożony: w mieście TELEPORT → Bagno", straznik=True, bagno=True, zablokowany=False)
+    k("gem: jajko w mieście ważniejsze", straznik=True, gem=True, jajko=True, **zab)
+    k("kowal: zablokowany w mieście po wygranej — kowal", wygrane=2, ostatni="wygrana", stan_gracza=True, poziom=3,
+      kowal=True, kowal_zapas=True, **zab)
     pr = {"x1": 1056, "x2": 2076, "z1": -760, "z2": -640}
     for x, z, br in [(1114, -700, 2034), (2034, -700, 2034), (2046, -700, 2034), (990, -697, 2034), (1500, -800, 2034),
                      (1056, -760, 2034), (2076, -640, 2034), (1500, -700, None), (0, 0, 2034)]:

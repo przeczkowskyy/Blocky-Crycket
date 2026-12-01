@@ -51,6 +51,7 @@ SKRYPTY = [  # (plik, klasa, nazwa w kontenerze, RunContext)
     ("Dane.luau", "ModuleScript", "Dane", None),
     ("SerwerTeleportu.server.luau", "Script", "SerwerTeleportu", "Server"),
     ("KlientTeleportu.client.luau", "Script", "KlientTeleportu", "Client"),
+    ("KlientPortalu.client.luau", "Script", "KlientPortalu", "Client"),   # 1.12.2026: gniazdo gemu, banery, scenka
 ]
 
 NAGLOWEK_MIEJSCA = ('if game.PlaceId ~= __MIEJSCE__ then return "STOP: inne miejsce (PlaceId " .. tostring(game.PlaceId) .. ")" end\n'
@@ -246,8 +247,13 @@ for _, d in f:GetDescendants() do
 	if d:IsA("BasePart") then czesci += 1 end
 	if d:IsA("LuaSourceContainer") then skrypty += 1 end
 end
-if czesci ~= m:GetAttribute("LiczbaCzesci") then
-	return "STOP: części " .. czesci .. " zamiast " .. tostring(m:GetAttribute("LiczbaCzesci"))
+-- 1.12.2026: liczymy tylko części makiety (gniazdo gemu ma własne)
+local czesciMakiety = 0
+for _, d in m:GetDescendants() do
+	if d:IsA("BasePart") then czesciMakiety += 1 end
+end
+if czesciMakiety ~= m:GetAttribute("LiczbaCzesci") then
+	return "STOP: części makiety " .. czesciMakiety .. " zamiast " .. tostring(m:GetAttribute("LiczbaCzesci"))
 end
 game:GetService("ChangeHistoryService"):SetWaypoint("__KONTENER__: zbudowano")
 return string.format("instancji: %d, części: %d, skryptów: %d, Skrot = %s", razem, czesci, skrypty, tostring(f:GetAttribute("Skrot")))
@@ -264,6 +270,93 @@ __RUNCONTEXT__
 s.Source = __ZRODLO__
 s.Parent = f
 return "OK " .. s:GetFullName() .. " (" .. #s.Source .. " znaków)"
+'''
+
+# 1.12.2026 (D-205): zdarzenie portalu, sygnał komunikatu i kamienne gniazdo gemu obok portalu w mieście (położenie ze
+# znaczników mapy miasteczka; wysokość gruntu z promienia w dół). Gniazdo jest odbudowywane przy każdej budowie i przy
+# --skrypty (tylko nasz kontener; mapy miasteczka nie ruszamy — kolizje z nią tylko zgłaszamy).
+GNIAZDO = r'''
+local f = workspace:FindFirstChild("__KONTENER__")
+if not f or f:GetAttribute("Wygenerowane") ~= true then return "STOP: brak kontenera" end
+local function nowy(klasa, n, rodzic)
+	local o = rodzic:FindFirstChild(n)
+	if o and o.ClassName ~= klasa then o:Destroy() o = nil end
+	if not o then o = Instance.new(klasa) o.Name = n o.Parent = rodzic end
+	return o
+end
+nowy("RemoteEvent", "Portal", nowy("Folder", "Zdalne", f))
+nowy("BindableEvent", "KomunikatPortalu", nowy("Folder", "Sygnaly", f))
+local stary = f:FindFirstChild("Gniazdo")
+if stary then stary:Destroy() end
+if not __WLACZONY__ then return "OK (blokada portalu wyłączona — bez gniazda)" end
+local G = Vector3.new(__X__, __Y__, __Z__)
+local kier = Vector3.new(__KX__, 0, __KZ__)
+if kier.Magnitude < 1e-3 then kier = Vector3.new(0, 0, 1) end
+kier = kier.Unit
+local par = RaycastParams.new()
+par.FilterType = Enum.RaycastFilterType.Exclude
+par.FilterDescendantsInstances = { f }
+par.RespectCanCollide = true
+local r = workspace:Raycast(G + Vector3.new(0, 40, 0), Vector3.new(0, -80, 0), par)
+local y = if r then r.Position.Y else G.Y
+local stopa = Vector3.new(G.X, y, G.Z)
+local baza = CFrame.lookAt(stopa, stopa + kier)
+local m = Instance.new("Model")
+m.Name = "Gniazdo"
+m.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
+local KAMIEN, KAMIEN_C, TUSZ, RUNA = "__KAMIEN__", "__KAMIEN_C__", "__TUSZ__", "__RUNA__"
+local function czesc(n, rozmiar, cf, kolor, mat, kolizja, ksztalt)
+	local p = Instance.new("Part")
+	p.Name = n
+	if ksztalt then p.Shape = ksztalt end
+	p.Size = rozmiar
+	p.CFrame = baza * cf
+	p.Color = Color3.fromHex(kolor)
+	p.Material = mat
+	p.Anchored = true
+	p.CanCollide = kolizja
+	p.CanTouch = false
+	p.CanQuery = kolizja
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = m
+	return p
+end
+local PION = CFrame.Angles(0, 0, math.rad(90))
+local cokol = czesc("Cokół", Vector3.new(2.6, 2.6, 2.6), CFrame.new(0, 1.9, 0), KAMIEN, Enum.Material.Slate, true)
+czesc("Cokół stopa", Vector3.new(3.4, 0.6, 3.4), CFrame.new(0, 0.3, 0), KAMIEN_C, Enum.Material.Slate, true)
+czesc("Cokół czapa", Vector3.new(3.2, 0.45, 3.2), CFrame.new(0, 3.425, 0), KAMIEN_C, Enum.Material.Slate, true)
+czesc("Obręcz", Vector3.new(0.14, 2.0, 2.0), CFrame.new(0, 3.68, 0) * PION, KAMIEN, Enum.Material.Slate, false, Enum.PartType.Cylinder)
+czesc("Wgłębienie", Vector3.new(0.16, 1.4, 1.4), CFrame.new(0, 3.7, 0) * PION, TUSZ, Enum.Material.SmoothPlastic, false, Enum.PartType.Cylinder)
+for i, x in { -0.75, 0, 0.75 } do
+	czesc("Runa", Vector3.new(0.34, if i == 2 then 1.3 else 0.8, 0.08), CFrame.new(x, 1.9, -1.33), RUNA, Enum.Material.Neon, false)
+end
+local e = czesc("Punkt E", Vector3.new(1, 1, 1), CFrame.new(0, 2.6, 0), TUSZ, Enum.Material.SmoothPlastic, false)
+e.Transparency = 1
+local pp = Instance.new("ProximityPrompt")
+pp.Name = "Podpowiedz"
+pp.ActionText = "__AKCJA__"
+pp.ObjectText = "__OBIEKT__"
+pp.KeyboardKeyCode = Enum.KeyCode.E
+pp.HoldDuration = 0
+pp.MaxActivationDistance = __ZASIEG__
+pp.RequiresLineOfSight = false
+pp.Parent = e
+m.PrimaryPart = cokol
+m:SetAttribute("Gem", baza.Position + Vector3.new(0, 4.35, 0))
+m:SetAttribute("Grunt", r ~= nil)
+-- części mapy w miejscu cokołu (tylko zgłoszenie; grunt pod stopą się nie liczy)
+local op = OverlapParams.new()
+op.FilterType = Enum.RaycastFilterType.Exclude
+op.FilterDescendantsInstances = { f }
+op.RespectCanCollide = true
+local kolizje = {}
+for _, p in workspace:GetPartBoundsInBox(baza * CFrame.new(0, 2.1, 0), Vector3.new(3.2, 3.4, 3.2), op) do
+	table.insert(kolizje, p:GetFullName())
+end
+m.Parent = f
+return string.format("OK gniazdo %.1f %.1f %.1f (grunt %s); kolizje z mapą: %d %s", stopa.X, stopa.Y, stopa.Z,
+	tostring(r ~= nil), #kolizje, table.concat(kolizje, ", "))
 '''
 
 
@@ -455,12 +548,69 @@ def punkty_krain(dane):
     return wynik, bledy
 
 
+def _znacznik(drzewo, zid):
+    """Pierwszy słownik z polem id == zid w danych znaczników mapy (dowolnie zagnieżdżonych)."""
+    if isinstance(drzewo, dict):
+        if drzewo.get("id") == zid and "swiat" in drzewo:
+            return drzewo
+        drzewo = list(drzewo.values())
+    if isinstance(drzewo, list):
+        for x in drzewo:
+            w = _znacznik(x, zid)
+            if w is not None:
+                return w
+    return None
+
+
+def dane_portalu(dane):
+    """Blokada Teleportu gemem (D-205, 1.12.2026): położenie gniazda i środek wiru z mapy miasteczka (tylko odczyt
+    swiat/miasteczko_bazar/znaczniki.json) → (słownik dla Dane.portal albo None, błędy)."""
+    P = dane.get("portal")
+    if not P:
+        return None, []
+    bledy = []
+    for k in ("atrybut_odblokowania", "atrybut_gemu", "atrybut_straznika", "znacznik", "znacznik_wiru"):
+        if not isinstance(P.get(k), str) or not P[k]:
+            bledy.append("portal.%s: brak nazwy" % k)
+    for k, t in (P.get("teksty") or {}).items():
+        if not isinstance(t, str) or not t.strip() or len(t) > 64:
+            bledy.append("portal.teksty.%s: pusty albo dłuższy niż 64 znaki" % k)
+    for k in ("zablokowany", "brak_gemu", "gem", "gem_podpis", "odblokowany", "akcja", "obiekt"):
+        if k not in (P.get("teksty") or {}):
+            bledy.append("portal.teksty: brak %s" % k)
+    if not os.path.isfile(ZNACZNIKI_BAZARU):
+        return None, bledy + ["brak swiat/miasteczko_bazar/znaczniki.json — bez położenia gniazda"]
+    with open(ZNACZNIKI_BAZARU, encoding="utf-8-sig") as f:
+        zn = json.load(f)
+    st = _znacznik(zn, P.get("znacznik"))
+    wir = _znacznik(zn, P.get("znacznik_wiru"))
+    if not st or "stoisko" not in st:
+        bledy.append("portal: brak znacznika %r ze stoiskiem w mapie miasteczka" % P.get("znacznik"))
+    if not wir:
+        bledy.append("portal: brak znacznika %r (środek wiru) w mapie miasteczka" % P.get("znacznik_wiru"))
+    if bledy:
+        return None, bledy
+    o = P["gniazdo_od_stoiska"]
+    w = {k: v for k, v in P.items() if k != "opis"}
+    w["gniazdo"] = [_r2(st["stoisko"][i] + o[i]) for i in range(3)]
+    w["kier_gniazda"] = [_r2(x) for x in st.get("kier", [0, 0, 1])]
+    w["wir"] = [_r2(x) for x in wir["swiat"]]
+    w["kier_wiru"] = [_r2(x) for x in wir.get("kier", [0, 0, 1])]
+    w["promien_wiru"] = _r2(wir.get("promien", 6.0))
+    return w, []
+
+
 def generuj_dane_luau(dane, info):
     d = json.loads(json.dumps(dane))
     punkty, _ = punkty_krain(dane)
     for k in d["krainy"]:
         if k.get("punkty"):
             k["punkty"] = punkty[k["id"]]
+    portal, _ = dane_portalu(dane)
+    if portal:
+        d["portal"] = portal
+    else:
+        d.pop("portal", None)
     d["makieta"]["srodki_x"] = info["srodki_x"]
     d["makieta"]["polowa_dlugosci"] = info["polowa_dlugosci"]
     d["skrot"] = skrot_danych([dane, punkty])
@@ -536,6 +686,8 @@ def main():
         bledy, uwagi, jedna = sprawdz_dane(dane)
         punkty, bl_pkt = punkty_krain(dane)
         bledy += bl_pkt
+        portal, bl_portalu = dane_portalu(dane)
+        bledy += bl_portalu
         czesci, info = makieta.zbuduj_czesci(dane)
         zmienione, skrot = generuj_dane_luau(dane, info)
         pliki, bl_luau = kontrola_luau()
@@ -591,7 +743,23 @@ def main():
                     sys.exit(2)
                 return w
 
+            def gniazdo():
+                P = portal or {}
+                g = P.get("gniazdo") or [0, 0, 0]
+                kg = P.get("kier_gniazda") or [0, 0, 1]
+                T = P.get("teksty") or {}
+                kod = GNIAZDO.replace("__KONTENER__", kontener).replace("__WLACZONY__", "true" if P.get("wlaczony") else "false")
+                for k, v in (("__X__", g[0]), ("__Y__", g[1]), ("__Z__", g[2]), ("__KX__", kg[0]), ("__KZ__", kg[2]),
+                             ("__ZASIEG__", P.get("zasieg_e", 10))):
+                    kod = kod.replace(k, repr(float(v)))
+                for k, v in (("__KAMIEN__", P.get("kolor_kamienia", "B4AEBE")), ("__KAMIEN_C__", P.get("kolor_kamienia_c", "8E889C")),
+                             ("__TUSZ__", P.get("kolor_tuszu", "17121F")), ("__RUNA__", P.get("kolor_runy", "2E6B4A")),
+                             ("__AKCJA__", T.get("akcja", "")), ("__OBIEKT__", T.get("obiekt", ""))):
+                    kod = kod.replace(k, str(v).replace('"', "'"))
+                print("  gniazdo:", wykonaj(kod))
+
             def skrypty():
+                gniazdo()
                 for plik, klasa, nazwa, ctx in SKRYPTY:
                     kod = (SKRYPT.replace("__KONTENER__", kontener).replace("__NAZWA__", nazwa)
                            .replace("__KLASA__", klasa)

@@ -370,6 +370,26 @@ local function punktCelu(cel, od, kraina)
 		return nil
 	elseif cel == "kowal" then
 		return pozycja(sciezka(Z.kowal_e)) -- punkt E kowala w bazarze (swiat/kowal_proba)
+	elseif cel == "brama_lesna" then
+		-- 1.12.2026 (D-205): punkt E Bramy Leśnej (pakiet bazaru albo mapa), a gdy streaming go nie dał — dane bazaru
+		for _, s in Z.brama_lesna do
+			local p = pozycja(sciezka(s))
+			if p then
+				return p
+			end
+		end
+		local m = sciezka(Z.dane_bazaru)
+		if m and m:IsA("ModuleScript") then
+			local ok, db = pcall(require, m)
+			local mb = ok and type(db) == "table" and type(db.miejsca) == "table" and db.miejsca.brama_lesna
+			return mb and v3(mb.punkt)
+		end
+		return nil
+	elseif cel == "gniazdo" then
+		-- gniazdo gemu przy portalu (kontener TeleportChmury, model Persistent)
+		local g = sciezka(Z.gniazdo)
+		local p = g and g:GetAttribute(Z.atrybut_gniazda)
+		return if typeof(p) == "Vector3" then p else pozycja(g)
 	elseif not b then
 		return nil
 	elseif cel == "straznik" then
@@ -439,6 +459,10 @@ local function stanGracza()
 	s.kowal_zapas = s.kowal and type(zapasy) == "number" and zapasy > 0
 	s.kowal_ulepsz = s.kowal and gracz:GetAttribute(Z.atrybut_kowal_ulepsz) == true
 	s.kowal_ulepszen = if type(ulepszen) == "number" then ulepszen else 0
+	-- Teleport zablokowany do włożenia gemu (1.12.2026, D-205; atrybuty pisze serwer teleportu; brak atrybutu = bez
+	-- blokady, jak dotąd)
+	s.zablokowany = gracz:GetAttribute(Z.atrybut_teleportu) == false
+	s.gem = gracz:GetAttribute(Z.atrybut_gemu) == true
 	for pole, w in wymuszone do
 		s[pole] = w
 	end

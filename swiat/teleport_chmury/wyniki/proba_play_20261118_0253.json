@@ -1,0 +1,285 @@
+{
+ "start": "2026-11-18 02:53:26",
+ "testy": {
+  "1": {
+   "ok": true,
+   "opis": "miasteczko → Las",
+   "sposob": "dotknij (370, 487) → las trafiony=True",
+   "ekran": {
+    "ok": true,
+    "x": 370.123046875,
+    "vy": 544.6421508789062,
+    "y": 486.64215087890625,
+    "vp": [
+     2041,
+     1153
+    ],
+    "wstawka": [
+     0,
+     58
+    ],
+    "vx": 370.123046875,
+    "widac": true
+   },
+   "odl_od_celu": 0.0,
+   "ruch_po_W": 14.6630859375,
+   "problemy": [],
+   "wynik": "wybrano las",
+   "blad": null,
+   "czasy": {
+    "poWyborze": 2.4509179000160657,
+    "C": 0.9003274000133388,
+    "przeskok": 0.00019459999748505652,
+    "D": 1.4148612999997567,
+    "blokady": 0.0004388999950606376,
+    "B": 1.0162561000033747,
+    "doMakiety": 2.1496782999893185,
+    "wybor": 0.21471349999774247,
+    "calosc": 5.1321601000090595,
+    "czekanie": 0.1348186999966856,
+    "A": 1.1153841000050306
+   },
+   "klatki": {
+    "fps": 60.00169987127008,
+    "p95_ms": 18.098600208759308,
+    "max_ms": 24.7505996376276,
+    "srednia_ms": 16.66619449357998,
+    "n": 308
+   },
+   "odpowiedz": {
+    "zrodlo": "uchwyt LasPasGra.PrzeniesDoLasu",
+    "ok": true,
+    "wczytanie": 0.032354400027543306
+   },
+   "obecna": "miasteczko",
+   "wybor": {
+    "id": "las"
+   },
+   "odmowy": null,
+   "pozycja": [
+    1114,
+    3.358025074005127,
+    -700
+   ],
+   "przeniesiony": true,
+   "uwaga": null,
+   "sterowanieWylaczone": false
+  },
+  "2": {
+   "ok": true,
+   "opis": "Las → miasteczko",
+   "sposob": "mysz (viewport: 172, 544)",
+   "ekran": {
+    "ok": true,
+    "x": 172.09918212890625,
+    "vy": 543.8072509765625,
+    "y": 485.8072509765625,
+    "vp": [
+     2041,
+     1153
+    ],
+    "wstawka": [
+     0,
+     58
+    ],
+    "vx": 172.09918212890625,
+    "widac": true
+   },
+   "odl_od_celu": 0.0,
+   "problemy": [],
+   "wynik": "wybrano miasteczko",
+   "blad": null,
+   "czasy": {
+    "poWyborze": 2.466413399990415,
+    "C": 0.9171140999824274,
+    "przeskok": 0.00019230000907555223,
+    "D": 1.4153291000111494,
+    "blokady": 0.0004681999853346497,
+    "B": 1.0010462999925949,
+    "doMakiety": 2.1321320999995805,
+    "wybor": 0.8332252000109293,
+    "calosc": 5.747904499992728,
+    "czekanie": 0.13303240001550876,
+    "A": 1.1139419999963138
+   },
+   "klatki": {
+    "fps": 60.006614337365,
+    "p95_ms": 17.8740993142128,
+    "max_ms": 22.796200588345528,
+    "srednia_ms": 16.66482955325341,
+    "n": 345
+   },
+   "odpowiedz": {
+    "zrodlo": "atrybut MiasteczkoBazarGra.PunktStartuBazaru",
+    "ok": true,
+    "wczytanie": 0.01669750001747161
+   },
+   "obecna": "las",
+   "wybor": {
+    "id": "miasteczko"
+   },
+   "odmowy": null,
+   "pozycja": [
+    990,
+    3.298025131225586,
+    -697
+   ],
+   "przeniesiony": true,
+   "uwaga": null,
+   "sterowanieWylaczone": false
+  },
+  "3": {
+   "ok": true,
+   "opis": "rezygnacja: dotknięcie obok pasa i Backspace",
+   "obok": {
+    "ok": true,
+    "dotknij": {
+     "ok": true,
+     "trafiony": false
+    },
+    "wynik": "rezygnacja",
+    "wybor": {
+     "rezygnacja": "obok"
+    },
+    "problemy": [],
+    "postac_przesunela_sie_o": 0.0,
+    "czasy": {
+     "poWyborze": 2.4665520999988075,
+     "C": 0.9170348000188824,
+     "przeskok": 0.00018560001626610756,
+     "D": 1.415315099991858,
+     "blokady": 0.0004774999979417771,
+     "B": 1.0012311000027694,
+     "doMakiety": 3.9005706000025384,
+     "wybor": 0.19796099999803118,
+     "calosc": 6.5654527000151575,
+     "czekanie": 0.1332762999809347,
+     "A": 1.1155118999886326
+    }
+   },
+   "backspace": {
+    "ok": true,
+    "wybor": {
+     "rezygnacja": "klawisz"
+    },
+    "problemy": [],
+    "czasy": {
+     "poWyborze": 2.465021499985596,
+     "C": 0.9164778999984264,
+     "przeskok": 0.00016769999638199806,
+     "D": 1.4151188000105321,
+     "blokady": 0.0004397000011522323,
+     "B": 1.0172825999907218,
+     "doMakiety": 2.1492058000003453,
+     "wybor": 0.10069299998576753,
+     "calosc": 4.7153018999961205,
+     "czekanie": 0.1324999999778811,
+     "A": 1.1152000000001863
+    }
+   }
+  },
+  "4": {
+   "ok": true,
+   "opis": "zamknięta kraina (Bagno)",
+   "sposob": "dotknij (596, 504) → bagno trafiony=True",
+   "nadal_w_wyborze": true,
+   "odmowy": 1,
+   "serwer_bagno": {
+    "ok": false,
+    "powod": "zamknieta"
+   },
+   "serwer_nieznana": {
+    "ok": false,
+    "powod": "nieznana"
+   },
+   "serwer_zle_dane": {
+    "ok": false,
+    "powod": "zle_dane"
+   },
+   "problemy": []
+  },
+  "5": {
+   "ok": true,
+   "opis": "dwa szybkie żądania",
+   "otworz_1": {
+    "ok": true
+   },
+   "otworz_2": {
+    "ok": false,
+    "powod": "trwa"
+   },
+   "serwer": [
+    {
+     "ok": true
+    },
+    {
+     "ok": false,
+     "powod": "trwa"
+    },
+    {
+     "ok": false,
+     "powod": "za_szybko",
+     "zostalo": 2.9499926999851596
+    }
+   ],
+   "odl_od_lasu": 0.0
+  },
+  "6": {
+   "ok": true,
+   "opis": "błąd w połowie przejścia",
+   "B": {
+    "ok": true,
+    "blad": "błąd testowy w fazie B\nWorkspace.TeleportChmury.KlientTeleportu:1134\nWorkspace.TeleportChmury.KlientTeleportu:238 function animuj\nWorkspace.TeleportChmury.KlientTeleportu:979 function przebieg\nWorkspace.TeleportChmury.KlientTeleportu:1129\n",
+    "problemy": [],
+    "ruch_po_W": 11.4638671875
+   },
+   "C": {
+    "ok": true,
+    "blad": "błąd testowy w fazie C\nWorkspace.TeleportChmury.KlientTeleportu:1134\nWorkspace.TeleportChmury.KlientTeleportu:238 function animuj\nWorkspace.TeleportChmury.KlientTeleportu:1008 function przebieg\nWorkspace.TeleportChmury.KlientTeleportu:1129\n",
+    "problemy": [],
+    "ruch_po_W": 11.2022705078125,
+    "odl_od_miasteczka": 0.0
+   },
+   "smierc": {
+    "ok": true,
+    "blad": "PRZERWANE: śmierć postaci",
+    "problemy": [],
+    "kamera_po_odrodzeniu": "Custom",
+    "podmiot": true
+   }
+  }
+ },
+ "przed": {
+  "ukryteGui": 6,
+  "kamera": "Custom",
+  "zamkniete": [
+   "bagno",
+   "dzungla",
+   "pustynia",
+   "gory",
+   "lodowiec",
+   "wulkan",
+   "krysztal"
+  ]
+ },
+ "klatki_bez_przejscia": {
+  "srednia_ms": 16.672411116047037,
+  "max_ms": 18.809599801898003,
+  "fps": 59.97932710749374,
+  "n": 180
+ },
+ "konsola": [
+  "[TeleportChmury] przejście przerwane: błąd testowy w fazie B",
+  "Workspace.TeleportChmury.KlientTeleportu:1134",
+  "Workspace.TeleportChmury.KlientTeleportu:238 function animuj",
+  "Workspace.TeleportChmury.KlientTeleportu:979 function przebieg",
+  "Workspace.TeleportChmury.KlientTeleportu:1129",
+  "[TeleportChmury] przejście przerwane: błąd testowy w fazie C",
+  "Workspace.TeleportChmury.KlientTeleportu:1134",
+  "Workspace.TeleportChmury.KlientTeleportu:238 function animuj",
+  "Workspace.TeleportChmury.KlientTeleportu:1008 function przebieg",
+  "Workspace.TeleportChmury.KlientTeleportu:1129",
+  "[TeleportChmury] przejście przerwane (śmierć postaci) — posprzątane"
+ ],
+ "koniec": "2026-11-18 02:54:51"
+}

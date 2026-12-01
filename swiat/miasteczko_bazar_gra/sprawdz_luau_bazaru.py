@@ -17,7 +17,8 @@ Kod wyjścia 1 przy błędzie. Reguły:
   8.   cudze instancje: SetAttribute tylko na kontenerze pakietu i na graczu (serwer), na kontenerze (klient);
        klient zmienia w cudzych częściach wyłącznie LocalTransparencyModifier (kłódka lochów, tylko u siebie);
        :Destroy() poza własnymi obiektami — tylko script.Parent:Destroy() w strażniku serwera;
-  8b.  EfektyPortalu.luau (29.11.2026): CFrame tylko własnym kopiom części wiru, płytce iskier i własnej postaci na czas
+  8b.  EfektyPortalu.luau (29.11.2026; 1.12.2026 + obracana płytka cząsteczek wiru stan.wir): CFrame tylko własnym
+       kopiom części wiru, płytkom iskier i wiru oraz własnej postaci na czas
        wciągnięcia; części mapy portalu — wyłącznie LocalTransparencyModifier.
 """
 import glob
@@ -60,7 +61,7 @@ DESTROY = {
 }
 # 29.11.2026 (EfektyPortalu): przypisania CFrame tylko własnym kopiom części wiru, własnej płytce iskier i własnej postaci
 # gracza na czas wciągnięcia (wraca na punkt E) — cudze części mapy dostają wyłącznie LocalTransparencyModifier
-CFRAME_EFEKTOW = {"r.kopia", "o.kopia", "k", "korzen"}
+CFRAME_EFEKTOW = {"r.kopia", "o.kopia", "k", "korzen", "stan.wir"}   # 1.12.2026: obracana płytka cząsteczek wiru
 
 
 def luau_mini():

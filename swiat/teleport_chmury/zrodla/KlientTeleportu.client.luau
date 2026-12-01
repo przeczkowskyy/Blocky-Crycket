@@ -29,6 +29,9 @@
 	Dopóki sterowanie.sluchaj_hud = true, skrypt sam słucha ReplicatedStorage.HUDButtonPressed z nazwą „Teleport”
 	(ten sam sygnał, którego używa EquipmentPanelClient), więc dziś przycisk działa bez zmian w plikach HUD.
 	W Studio dodatkowo klawisz testowy (sterowanie.klawisz_testowy, domyślnie T).
+	D-205 (1.12.2026): dopóki atrybut gracza TeleportOdblokowany (Dane.portal.atrybut_odblokowania) nie jest true,
+	otwarcie nic nie robi poza napisem „Defeat the Grove Guardian to unlock the portal” (sygnał
+	Sygnaly/KomunikatPortalu → KlientPortalu); przycisk HUD może czytać ten sam atrybut do wyszarzenia.
 	Haczyk testowy: BindableFunction Sygnaly/SterowanieKlienta (polecenia w funkcji sterowanie na końcu pliku).
 	Atrybut kontenera „Trwa” (tylko u tego klienta) mówi innym skryptom klienta, że przejście trwa.
 ]]
@@ -1491,9 +1494,27 @@ local function statystykaKlatek(): any
 		fps = n / math.max(suma, 1e-6) }
 end
 
+-- D-205 (1.12.2026): Teleport zablokowany do odblokowania portalu gemem — zamiast mapy napis (pokazuje KlientPortalu
+-- po sygnale Sygnaly/KomunikatPortalu); serwer i tak odmawia przeniesienia
+local PO = Dane.portal
+local function zablokowany(): boolean
+	return type(PO) == "table" and PO.wlaczony == true and gracz:GetAttribute(PO.atrybut_odblokowania) ~= true
+end
+
+local function komunikatPortalu(tekst: string)
+	local sy = kontener:FindFirstChild("Sygnaly")
+	local k = sy and sy:FindFirstChild("KomunikatPortalu")
+	if k and k:IsA("BindableEvent") then
+		k:Fire(tekst)
+	end
+end
+
 local function mozna(): (boolean, string?)
 	if trwa then
 		return false, "trwa"
+	end
+	if zablokowany() then
+		return false, "zablokowany"
 	end
 	if not przygotujMakiete() then
 		return false, "makieta_niegotowa"
@@ -1519,6 +1540,9 @@ end
 local function otworz(zrodlo: string): (boolean, string?)
 	local ok, powod = mozna()
 	if not ok then
+		if powod == "zablokowany" then
+			komunikatPortalu(PO.teksty.zablokowany)
+		end
 		return false, powod
 	end
 	trwa = true
@@ -1632,6 +1656,7 @@ sygnalTestowy.OnInvoke = function(polecenie: any, a: any, b: any): any
 		end
 		return kopiaStanu({
 			trwa = trwa,
+			zablokowany = zablokowany(),
 			biezacy = stan,
 			ostatnie = ostatnie,
 			gotowa = makietaGotowa,

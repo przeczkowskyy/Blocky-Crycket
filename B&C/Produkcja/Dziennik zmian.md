@@ -44,6 +44,18 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Sprawdzone w Play:** karta wyniku i katalog po wykuciu; log bez błędów.
 - **Pliki:** `src/client/OknaLosowania.luau`, `src/client/OknoKuzniClient.client.luau`, `src/client/OknoEnchanteraClient.client.luau`, `src/shared/SkillTreeIcons.luau`, `tools/kuznia_assets.py`, `tools/drzewko_heksy_build.py`, `assets/processed/Kuznia/LosRamka*.png`, `assets/manifest.json`; notatka [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]].
 
+## 2026-12-01 · Claude Code u Karola (Teleport odblokowany gemem od Strażnika Lasu, cząsteczki w portalu)
+- **Skąd:** propozycja D-205 z sesji 30.11 (Karol: Teleport „zamazany”, dopóki gracz nie pokona pierwszego bossa Lasu, gem do wsadzenia koło portalu; Paweł: „to jest w porządku”; cząsteczki zamiast „żółtych kresek”) i Karol na czacie 1.12: „kontynuujemy”.
+- **Blokada Teleportu (`swiat/teleport_chmury`):** nowy gracz ma Teleport zablokowany i idzie do Lasu pieszo przez Bramę Leśną. Serwer odmawia przeniesienia z napisem „Defeat the Grove Guardian to unlock the portal”; przycisk TELEPORT, klawisz T i E przy portalu pokazują ten napis zamiast mapy. Stan zapisuje się w profilu (dane pakietu teleportu); gracze, którzy już pokonali Strażnika Lasu, mają Teleport od razu. Atrybut gracza `TeleportOdblokowany` dla HUD Pawła.
+- **Gem:** po pokonaniu Strażnika Lasu gracz dostaje „Forest Gem” (flaga, bez ekwipunku) i baner po scenie bramy. Przy portalu stoi kamienne gniazdo z punktem E; włożenie gemu to scenka do 3 s (gem leci do gniazda, rozbłysk, wir się zapala, „PORTAL UNLOCKED!”), potem gem świeci w gnieździe tylko dla tego gracza.
+- **Cząsteczki w portalu (`swiat/miasteczko_bazar_gra`):** złote ramiona wiru zastąpione emiterami cząsteczek, które wpadają spiralą do środka; zablokowany portal ciemny i wolny (22 cząsteczki/s), odblokowany jasny i szybki (70/s). Tekstury wbudowane w Robloxa.
+- **Wskazówki (`swiat/wskazowki_gry`):** nowy gracz jest prowadzony do Bramy Leśnej, po Strażniku — „Bring the gem to the portal in town”; kroki z TELEPORTEM dopiero po odblokowaniu.
+- **Most do okien kuźni Pawła:** klient scenek kuźni gra animację także na sygnał z okien Pawła (dziś na danych-atrapie), a zdarzenie serwera dla tego samego gracza tylko dokańcza błysk w kolorze rzadkości — bez podwójnej scenki.
+- **Próba w Play:** 8/8 (nowy gracz zablokowany, gem, włożenie gemu, stary zapis, cząsteczki przed i po, Teleport do Lasu po odblokowaniu, most kuźni, konsola). Miejsce zapisane jako wersja 746. Zrzutów brak — okno Studio w tle; spiralę cząsteczek trzeba obejrzeć w grze.
+- **Uwaga do prób:** inne próby w Play, które otwierają Teleport (np. regresja całości), trafią na blokadę i potrzebują haczyka odblokowania na starcie (zadanie w [[Zadania]]).
+- **Raport w panelu:** r-20261201-200406-ff4c.
+- **Pliki:** `swiat/teleport_chmury/`, `swiat/miasteczko_bazar_gra/`, `swiat/wskazowki_gry/`, `swiat/kuznia/zrodla/KlientScenekKuzni.client.luau`; [[Zadania]].
+
 ## 2026-12-01 · Claude Code u Karola (kuźnia, etap 2: enchanter i scenki kowala i maga)
 - **Skąd:** D-214 i [[Kuźnia i enchanter — dane i balans (propozycja)]]; Karol na czacie 1.12: „jeszcze spoko, kontynuujemy”.
 - **Enchanter (`swiat/kuznia`):** zdalna funkcja `Enchanter` (powstaje w Play) z akcjami `stan` i `zaklnij` według styku z notatki. Zaklinać można tylko broń-egzemplarz z kuźni; koszt 150 / 400 / 700 Rybek według krainy przedmiotu, pobierany przed losowaniem; zaklęcia na start: Jad i Ogień (silnik walki już je zna); rzadkość zaklęcia z tabeli 60 / 28 / 10 / 2%; nowe zaklęcie zastępuje poprzednie i serwer je zwraca, żeby okno mogło zapytać. Zaklęcie z założonej broni trafia do walki przez wpis modyfikatorów kuźni.

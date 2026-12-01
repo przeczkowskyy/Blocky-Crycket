@@ -1,5 +1,5 @@
 {
-  "opis": "Wskazówki celu dla nowego gracza (PROPOZYCJA, 17.11.2026, raport przejścia gry M3). Jedyne źródło ustawień pakietu swiat/wskazowki_gry: dane.py → zrodla/DaneWskazowek.luau. Położeń tu NIE MA — punkty celów klient czyta w grze z danych i instancji innych pakietów (tylko odczyt). 26.11.2026: krok „kup jajko” prowadzi do nowych jajek ze scenką Pawła (leśne stoi w mieście przy zagrodzie, Bagna i Dżungli przy przybyciu biomu) — zrodla.biomy[].jajko to ścieżki do punktu E jajka i (zapas przy streamingu) do jego modelu; starych inkubatorów nie ma.",
+  "opis": "Wskazówki celu dla nowego gracza (PROPOZYCJA, 17.11.2026, raport przejścia gry M3). Jedyne źródło ustawień pakietu swiat/wskazowki_gry: dane.py → zrodla/DaneWskazowek.luau. Położeń tu NIE MA — punkty celów klient czyta w grze z danych i instancji innych pakietów (tylko odczyt). 26.11.2026: krok „kup jajko” prowadzi do nowych jajek ze scenką Pawła (leśne stoi w mieście przy zagrodzie, Bagna i Dżungli przy przybyciu biomu) — zrodla.biomy[].jajko to ścieżki do punktu E jajka i (zapas przy streamingu) do jego modelu; starych inkubatorów nie ma. 1.12.2026 (propozycja D-205): Teleport zablokowany do włożenia gemu od Strażnika Gaju — gdy atrybut gracza zrodla.atrybut_teleportu = false, kroki w mieście prowadzą pieszo przez Bramę Leśną (cel brama_lesna), z gemem (zrodla.atrybut_gemu) do gniazda przy portalu (cel gniazdo, w lesie przez Kamień Powrotu); kroki z TELEPORTEM dopiero po odblokowaniu.",
   "status": "propozycja",
   "kontener": "WskazowkiGry",
   "prefiks": "[WskazowkiGry] ",
@@ -35,7 +35,13 @@
     "g_kowal_zapas": {"tekst": "You have a spare item — break it down at the blacksmith", "cel": "kowal"},
     "g_kowal_ulepsz": {"tekst": "You can upgrade an item at the blacksmith in town", "cel": "kowal"},
     "g_kowal_zapas_las": {"tekst": "Spare item to break down: Return Stone → blacksmith", "cel": "kamien"},
-    "g_kowal_ulepsz_las": {"tekst": "You can upgrade an item: Return Stone → blacksmith", "cel": "kamien"}
+    "g_kowal_ulepsz_las": {"tekst": "You can upgrade an item: Return Stone → blacksmith", "cel": "kamien"},
+    "a_brama_lesna": {"tekst": "Walk to the Forest Gate and press E", "cel": "brama_lesna"},
+    "c_poziomy_miasto_pieszo": {"tekst": "Level up in the Forest: walk through the Forest Gate", "cel": "brama_lesna"},
+    "c_straznik_miasto_pieszo": {"tekst": "Grove Guardian waits: go through the Forest Gate", "cel": "brama_lesna"},
+    "e_brama_miasto_pieszo": {"tekst": "Swamp gate open: walk through the Forest Gate", "cel": "brama_lesna"},
+    "e_gem": {"tekst": "Bring the gem to the portal in town", "cel": "gniazdo"},
+    "e_gem_las": {"tekst": "Bring the gem to the portal: Return Stone → town", "cel": "kamien"}
   },
   "zrodla": {
     "biomy": [
@@ -76,7 +82,13 @@
     "atrybut_kowal_dostepne": "KowalDostepne",
     "atrybut_kowal_zapasy": "KowalZapasy",
     "atrybut_kowal_ulepsz": "KowalMoznaUlepszyc",
-    "atrybut_kowal_ulepszen": "KowalUlepszen"
+    "atrybut_kowal_ulepszen": "KowalUlepszen",
+    "atrybut_teleportu": "TeleportOdblokowany",
+    "atrybut_gemu": "GemLasu",
+    "brama_lesna": ["MiasteczkoBazarGra/Punkty/E brama_lesna", "MiasteczkoBazar/BramaLesna/_Interakcja/Podpowiedź E brama_lesna"],
+    "dane_bazaru": "MiasteczkoBazarGra/Moduly/DaneBazaru",
+    "gniazdo": "TeleportChmury/Gniazdo",
+    "atrybut_gniazda": "Gem"
   },
   "ui": {
     "y_px": 56,

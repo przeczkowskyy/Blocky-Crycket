@@ -303,7 +303,8 @@ def testy(s, tylko):
         MIASTO = (baz[0], baz[1])
     log("cel krainy „miasteczko”:", MIASTO, "(atrybut bazaru)" if len(baz) == 2 else "(start bazaru ze znaczników)")
 
-    # przygotowanie: gracz w miasteczku
+    # przygotowanie: gracz w miasteczku; 1.12.2026 (D-205): świeży gracz ma Teleport zablokowany — próba go odblokowuje
+    log("portal:", s.serwer("portal", "ustaw", "odblokowany"))
     w = s.serwer("przenies", "miasteczko")
     log("przygotowanie (serwer przenosi do miasteczka):", w)
     time.sleep(3)

@@ -214,5 +214,41 @@
     "nazwa_przycisku_hud": "Teleport",
     "ukryj_gui": true,
     "klawisz_testowy": "T"
+  },
+  "portal": {
+    "opis": "Teleport zablokowany do pokonania Strażnika Lasu (propozycja D-205, sesja główna 30.11.2026; Karol 1.12: „kontynuujemy”). Nowy gracz nie może użyć Teleportu (serwer odmawia, klient pokazuje napis zamiast mapy) — do Lasu idzie pieszo przez Bramę Leśną. Po wygranej ze Strażnikiem Gaju (atrybut_straznika ustawia serwer lasu-pasa) dostaje Forest Gem (atrybut_gemu, bez ekwipunku) i baner; E przy gnieździe obok portalu w mieście (cokół w kontenerze TeleportChmury, położenie: stoisko znacznika portal_krain z mapy miasteczka + gniazdo_od_stoiska) gra scenkę i odblokowuje Teleport (atrybut_odblokowania, czyta go też HUD). Stan idzie do profilu gracza razem z punktami (StanGracza/Sygnaly/DanePakietu, pole portal = gem | odblokowany). Stary zapis z pokonanym Strażnikiem, bez pola portal → odblokowany od razu, bez gemu. wlaczony = false wyłącza całą blokadę (Teleport jak przed 1.12).",
+    "wlaczony": true,
+    "atrybut_odblokowania": "TeleportOdblokowany",
+    "atrybut_gemu": "GemLasu",
+    "atrybut_straznika": "PokonalStraznikaLasu",
+    "znacznik": "portal_krain",
+    "znacznik_wiru": "portal_krain_wir",
+    "gniazdo_od_stoiska": [15.5, 0, -0.5],
+    "zasieg_e": 10,
+    "zasieg_serwera": 16,
+    "kolor_gemu": "3DFF8A",
+    "kolor_kamienia": "B4AEBE",
+    "kolor_kamienia_c": "8E889C",
+    "kolor_tuszu": "17121F",
+    "kolor_runy": "2E6B4A",
+    "scenka_s": 2.6,
+    "ujecie_odl": 26,
+    "ujecie_wys": 5,
+    "baner_s": 2.8,
+    "komunikat_s": 2.6,
+    "baner_gemu_czekaj_max_s": 60,
+    "brama_po_strazniku": {"kontener": "BramyKrain", "atrybut": "Brama_bagno", "czekaj_s": 10},
+    "ekrany_przed_banerem": ["TestWalki2Cutscenka", "StanGraczaBaner"],
+    "atrybut_scenki": "ScenkaPortalu",
+    "teksty": {
+      "zablokowany": "Defeat the Grove Guardian to unlock the portal",
+      "brak_gemu": "Defeat the Grove Guardian to get the gem",
+      "gem": "FOREST GEM!",
+      "gem_podpis": "Bring it to the portal in town",
+      "odblokowany": "PORTAL UNLOCKED!",
+      "odblokowany_podpis": "Open TELEPORT to travel",
+      "akcja": "Place the gem",
+      "obiekt": "Gem Socket"
+    }
   }
 }
