@@ -1,0 +1,12 @@
+{
+ "id": "r-20261201-184139-15d2",
+ "tytul": "Bramy krain: otwierają się same po strażniku, z przelotem krainy; E w kuźni poprawione",
+ "opis_md": "**Co się zmieniło (ustalenia z sesji 30.11):**\n\n- **Bramy krain bez klucza.** Strażnik nic już nie wyrzuca, kot nic nie niesie, w ekwipunku nic nie przybywa. Po pokonaniu strażnika brama do następnej krainy **otwiera się sama**.\n- **Jedna sekwencja.** Gdy walka się skończy i kamera wróci do kota, po 2–3 s kamera przecina na bramę (nawet gdy kot stoi daleko). Kłódka drży („OPEN!”) i pęka z odgłosem krainy (żaba w Bagnie, wąż w Dżungli), łańcuch spada, wrota się otwierają. **Zaraz potem leci przelot kamery przez nową krainę.** Potem kamera wraca do kota. Przy wejściu do tej krainy przelot już się nie powtarza.\n- **Brama Leśna:** scenka króla bez zmian (król daje klucz, kot otwiera, król się żegna i znika). Zaraz potem, w tej samej scence, leci przelot przez Las.\n- Przez całą sekwencję nie ma podpowiedzi E ani przycisków dotykowych, a kot stoi w miejscu. Kamera zawsze wraca do kota. Pomijanie przelotu działa jak dotąd (dziś jest wyłączone).\n- **Kowal:** punkt E stoi teraz tuż przed kowadłem, na środku kuźni i wyżej. E działa z uliczki, z progu i ze środka kuźni, także wtedy, gdy kamera opiera się o słup przy wejściu.\n\n**Próba w grze (Studio): 15 z 15 punktów OK.**\n- E u kowala z boku (kamera oparta o słup) i od frontu: okno kowala się otwiera.\n- Król przy Bramie Leśnej, potem przelot Lasu w tej samej scence: działa.\n- Strażnik Lasu pokonany: brama do Bagna otwiera się sama po ok. 2,5 s, zaraz potem przelot Bagna. Kamera wraca, klucza nie ma, a ponowne wejście do Bagna nie powtarza przelotu.\n\n**Czego nie sprawdzono:** prawdziwej walki ze strażnikiem (w próbie wygraną ustawiono skrótem testowym) ani bramy do Dżungli. Brama do Pustyni otwiera się bez przelotu, bo przelotu Pustyni jeszcze nie ma. Brak zdjęć: okno Studio było w tle, więc obraz gry się nie rysował. Zdjęcia dorobię, gdy komputer będzie wolny.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-01T18:41:39+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [],
+ "pytanie": "Czy otwarcie bramy razem z przelotem krainy działa tak, jak chcieliście?",
+ "gra": "bc"
+}
