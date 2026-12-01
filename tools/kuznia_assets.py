@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Grafiki okien kuźni i enchantera (propozycja Pawła 1.12.2026, pytanie 145) — obróbka generacji Higgsfield
+(Nano Banana 2.1, po 1 wariancie, assets/raw/): ramy okien, arkusze części, sylwetki, składniki, ikony zaklęć.
+Wynik: assets/processed/Kuznia/*.png + layout.json (wnętrza ram i okno bębna w ułamkach) + contact.png.
+
+Użycie: python tools/kuznia_assets.py
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from process_image import remove_bg_flood, trim  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "assets/raw"
+OUT = ROOT / "assets/processed/Kuznia"
+
+SIATKI = {
+    "KuzniaSylwetki": (3, 2, ["KuzniaSylMiecz", "KuzniaSylHelm", "KuzniaSylNapiersnik", "KuzniaSylRekawice", "KuzniaSylButy", "KuzniaSylPas"]),
+    "KuzniaSkladniki": (4, 2, ["KuzniaSklSluz", "KuzniaSklKiel", "KuzniaSklKosc", "KuzniaSklGrzyb", "KuzniaSklSkrzydlo", "KuzniaSklJedwab",
+                               "KuzniaSklSerce", "KuzniaSklLuska"]),
+    "EnchanterZaklecia": (3, 2, ["EnchanterZakOgien", "EnchanterZakTrucizna", "EnchanterZakLod", "EnchanterZakPiorun", "EnchanterZakCien",
+                                 "EnchanterZakSwiatlo"]),
+}
+CZESCI = {
+    "KuzniaCzesci": ([4, 3, 3], ["KuzniaTabOn", "KuzniaTabOff", "KuzniaX", "KuzniaPytajnik", "KuzniaForge", "KuzniaForgeOff", "KuzniaPasek",
+                                 "KuzniaGniazdo", "KuzniaKafel", "KuzniaPlyta"]),
+    "EnchanterCzesci": ([4, 2, 2], ["EnchanterGuzik", "EnchanterGuzikOff", "EnchanterX", "EnchanterPytajnik", "EnchanterStol", "EnchanterBeben",
+                                    "EnchanterPlyta", "EnchanterEtykieta"]),
+}
+RAMY = ["KuzniaOkno", "EnchanterOkno"]
+
+
+def kwadrat(im, bok=512, margines=1.06):
+    b = int(max(im.size) * margines)
+    k = Image.new("RGBA", (b, b), (0, 0, 0, 0))
+    k.paste(im, ((b - im.width) // 2, (b - im.height) // 2))
+    return k.resize((bok, bok), Image.LANCZOS)
+
+
+def wnetrze(im):
+    """Prostokąt jednolitego wnętrza wokół środka obrazu (ułamki): piksele podobne do koloru środka, spójne ze środkiem."""
+    a = np.array(im.convert("RGB")).astype(int)
+    h, w = a.shape[:2]
+    c = a[h // 2 - 4:h // 2 + 4, w // 2 - 4:w // 2 + 4].reshape(-1, 3).mean(axis=0)
+    maska = np.abs(a - c).sum(axis=2) < 60
+    et, _ = ndimage.label(maska)
+    reg = et == et[h // 2, w // 2]
+    wiersze = np.where(reg.mean(axis=1) > 0.45 * reg.mean(axis=1).max())[0]
+    kolumny = np.where(reg.mean(axis=0) > 0.45 * reg.mean(axis=0).max())[0]
+    return [round(kolumny[0] / w, 4), round(wiersze[0] / h, 4), round(kolumny[-1] / w, 4), round(wiersze[-1] / h, 4)]
+
+
+def siatka(nazwa, kol, wier, nazwy):
+    ark = remove_bg_flood(Image.open(RAW / nazwa / "v1.png").convert("RGBA"), 28)
+    cw, ch = ark.width / kol, ark.height / wier
+    for i, n in enumerate(nazwy):
+        x, y = i % kol, i // kol
+        kom = ark.crop((int(x * cw), int(y * ch), int((x + 1) * cw), int((y + 1) * ch)))
+        # sam obiekt: zostaje skupisko z największą plamą (generator dopisał pod ikonami podpisy — wypadają jako osobne skupiska)
+        px = np.array(kom)
+        alfa = px[..., 3] > 40
+        et, ile = ndimage.label(ndimage.binary_dilation(alfa, iterations=10))
+        if ile > 1:
+            pola = ndimage.sum(alfa, et, range(1, ile + 1))
+            px[et != (int(np.argmax(pola)) + 1)] = (255, 255, 255, 0)
+            kom = Image.fromarray(px, "RGBA")
+        kwadrat(trim(kom)).save(OUT / f"{n}.png")
+
+
+def czesci(nazwa, rzedy, nazwy):
+    ark = remove_bg_flood(Image.open(RAW / nazwa / "v1.png").convert("RGBA"), 28)
+    alfa = np.array(ark.split()[3]) > 40
+    et, n = ndimage.label(ndimage.binary_dilation(alfa, iterations=8))
+    pola = ndimage.find_objects(et)
+    pole = lambda i: (pola[i][0].stop - pola[i][0].start) * (pola[i][1].stop - pola[i][1].start)
+    duze = sorted(sorted(range(n), key=lambda i: -pole(i))[:len(nazwy)], key=lambda i: (pola[i][0].start + pola[i][0].stop) / 2)
+    kolej, k = [], 0
+    for ile in rzedy:  # kolejne rzędy od góry, w rzędzie od lewej
+        kolej += sorted(duze[k:k + ile], key=lambda i: pola[i][1].start)
+        k += ile
+    wynik = {}
+    for nz, i in zip(nazwy, kolej):
+        ys, xs = pola[i]
+        kom = trim(ark.crop((xs.start, ys.start, xs.stop, ys.stop)))
+        kom.thumbnail((1024, 1024), Image.LANCZOS)
+        kom.save(OUT / f"{nz}.png")
+        wynik[nz] = list(kom.size)
+    return wynik
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    layout = {"rozmiary": {}}
+    for nazwa in RAMY:
+        im = trim(remove_bg_flood(Image.open(RAW / nazwa / "v1.png").convert("RGBA"), 28))
+        im.thumbnail((1024, 1024), Image.LANCZOS)
+        im.save(OUT / f"{nazwa}.png")
+        layout[nazwa] = {"size": list(im.size), "wnetrze": wnetrze(im)}
+    for nazwa, (kol, wier, nazwy) in SIATKI.items():
+        siatka(nazwa, kol, wier, nazwy)
+    for nazwa, (rzedy, nazwy) in CZESCI.items():
+        layout["rozmiary"].update(czesci(nazwa, rzedy, nazwy))
+    layout["EnchanterBeben"] = wnetrze(Image.open(OUT / "EnchanterBeben.png"))
+    (OUT / "layout.json").write_text(json.dumps(layout, indent=1) + "\n", encoding="utf-8")
+    pliki = sorted(p for p in OUT.glob("*.png") if p.name != "contact.png")
+    kom, kol = 170, 9
+    p = Image.new("RGB", (kol * kom, math.ceil(len(pliki) / kol) * kom), (70, 74, 96))
+    for i, f in enumerate(pliki):
+        im = Image.open(f).convert("RGBA")
+        im.thumbnail((kom - 14, kom - 14), Image.LANCZOS)
+        p.paste(im, ((i % kol) * kom + (kom - im.width) // 2, (i // kol) * kom + (kom - im.height) // 2), im)
+    p.save(OUT / "contact.png")
+    print(json.dumps(layout))
+
+
+if __name__ == "__main__":
+    main()

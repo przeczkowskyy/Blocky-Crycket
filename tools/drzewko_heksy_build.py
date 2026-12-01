@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAN = json.loads((ROOT / "assets/manifest.json").read_text(encoding="utf-8"))["assets"]
-PRZEDROSTKI = ("Node", "SkillTree", "Hex", "Sklep", "ShopIcon")
+PRZEDROSTKI = ("Node", "SkillTree", "Hex", "Sklep", "ShopIcon", "Kuznia", "Enchanter")
 DODATKI = {"Gem", "EqClose", "HudWideSkills"}
 
 
@@ -31,7 +31,7 @@ def main():
             brak.append(n)
     linie.append("}")
     (ROOT / "src/shared/SkillTreeIcons.luau").write_text("\n".join(linie) + "\n", encoding="utf-8", newline="\n")
-    for plik, kolejnosc in (("SkillTree", 25), ("SklepRobux", 26)):
+    for plik, kolejnosc in (("SkillTree", 25), ("SklepRobux", 26), ("OknoKuzni", 27), ("OknoEnchantera", 28)):
         gui = {"ClassName": "ScreenGui", "Properties": {"Enabled": False, "ResetOnSpawn": False, "IgnoreGuiInset": True,
                                                       "ZIndexBehavior": "Sibling", "DisplayOrder": kolejnosc}, "Children": []}
         (ROOT / f"src/gui/{plik}.model.json").write_text(json.dumps(gui, indent=1) + "\n", encoding="utf-8", newline="\n")

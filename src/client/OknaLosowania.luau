@@ -1,0 +1,318 @@
+--[[
+	OknaLosowania — wspólne klocki okien kuźni i enchantera (Paweł 1.12.2026): napisy, przyciski, bęben losujący,
+	animacja rzadkiego trafienia, karta wyniku i tabela szans pod przyciskiem „?”.
+	Bęben tylko ODGRYWA wynik, który już wylosował dostawca danych (docelowo serwer Karola) — sam niczego nie losuje.
+]]
+local TS = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
+local Debris = game:GetService("Debris")
+local RS = game:GetService("ReplicatedStorage")
+
+local Icons = require(RS:WaitForChild("Shared"):WaitForChild("SkillTreeIcons"))
+
+local M = {}
+M.INK = Color3.fromRGB(20, 14, 18)
+M.GOLD = Color3.fromRGB(255, 226, 96)
+M.FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+M.Icons = Icons
+local QUICK = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local POP = TweenInfo.new(0.36, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+M.QUICK, M.POP = QUICK, POP
+local SND = { tick = 106984966606682, charge = 94077390731779, boom = 94978851787238, shine = 130378474223829,
+	fanfare = 9045751375, hit = 9113959343 }
+
+function M.new(class: string, props: { [string]: any }, parent: Instance?): any
+	local o = Instance.new(class)
+	for k, v in pairs(props) do
+		(o :: any)[k] = v
+	end
+	o.Parent = parent
+	return o
+end
+local new = M.new
+
+function M.label(parent: Instance?, s: string, props: { [string]: any }, stroke: number?): TextLabel
+	local t = new("TextLabel", { BackgroundTransparency = 1, FontFace = M.FONT, Text = s, TextColor3 = Color3.new(1, 1, 1),
+		TextScaled = true, Active = false }, nil)
+	for k, v in pairs(props) do
+		(t :: any)[k] = v
+	end
+	new("UIStroke", { Color = M.INK, Thickness = stroke or 2.5, LineJoinMode = Enum.LineJoinMode.Round }, t)
+	t.Parent = parent
+	return t
+end
+local label = M.label
+
+function M.pressable(b: GuiButton): UIScale
+	local sc = new("UIScale", {}, b)
+	b.MouseEnter:Connect(function()
+		TS:Create(sc, QUICK, { Scale = 1.05 }):Play()
+	end)
+	b.MouseLeave:Connect(function()
+		TS:Create(sc, QUICK, { Scale = 1 }):Play()
+	end)
+	b.MouseButton1Down:Connect(function()
+		TS:Create(sc, QUICK, { Scale = 0.95 }):Play()
+	end)
+	b.MouseButton1Up:Connect(function()
+		TS:Create(sc, QUICK, { Scale = 1.05 }):Play()
+	end)
+	return sc
+end
+
+function M.sound(name: string, volume: number, speed: number?)
+	local s = new("Sound", { SoundId = "rbxassetid://" .. SND[name], Volume = volume, PlaybackSpeed = speed or 1 }, SoundService)
+	s:Play()
+	Debris:AddItem(s, 6)
+end
+
+-- płyta 9-polowa z grafiki (panel) albo — gdy grafiki brak — ciemny zaokrąglony prostokąt
+-- image: asset id albo { image = asset id, slice = Rect } — każda płyta ma własne pole środka (różne rozmiary grafik)
+function M.plyta(parent: Instance?, image: any, props: { [string]: any }): GuiObject
+	local p
+	local slice: Rect? = nil
+	if type(image) == "table" then
+		slice, image = image.slice, image.image
+	end
+	if image and image ~= "" then
+		p = new("ImageLabel", { BackgroundTransparency = 1, Image = image, ScaleType = Enum.ScaleType.Slice,
+			SliceCenter = slice or Rect.new(90, 90, 422, 422), SliceScale = 0.3, Active = true }, nil)
+	else
+		p = new("Frame", { BackgroundColor3 = Color3.fromRGB(26, 22, 40), BorderSizePixel = 0, Active = true }, nil)
+		new("UICorner", { CornerRadius = UDim.new(0.08, 0) }, p)
+		new("UIStroke", { Color = M.INK, Thickness = 4 }, p)
+	end
+	for k, v in pairs(props) do
+		(p :: any)[k] = v
+	end
+	p.Parent = parent
+	return p
+end
+
+------------------------------------------------------------ bęben
+-- pola = { { tekst, kolor, ikona? } }; wynik = indeks pola, na którym bęben staje (podaje go dostawca danych)
+-- ramka = { image, okno = { x0, y0, x1, y1 } w ułamkach grafiki } albo nil (bęben rysowany natywnie)
+function M.beben(warstwa: GuiObject, ramka: any, pola: { any }, wynik: number, onDone: () -> ())
+	local dim = new("TextButton", { Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
+		BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 40 }, warstwa)
+	TS:Create(dim, TweenInfo.new(0.2), { BackgroundTransparency = 0.4 }):Play()
+	local holder = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.34, 0.8),
+		BackgroundTransparency = 1, ZIndex = 41 }, dim)
+	new("UIAspectRatioConstraint", { AspectRatio = 0.78 }, holder)
+	local hsc = new("UIScale", { Scale = 0.6 }, holder)
+	TS:Create(hsc, POP, { Scale = 1 }):Play()
+	local ox0, oy0, ox1, oy1 = 0.12, 0.06, 0.88, 0.94
+	if ramka then
+		new("ImageLabel", { BackgroundTransparency = 1, Image = ramka.image, ScaleType = Enum.ScaleType.Stretch, Size = UDim2.fromScale(1, 1), ZIndex = 41 }, holder)
+		ox0, oy0, ox1, oy1 = table.unpack(ramka.okno)
+	else
+		local bg = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(34, 28, 30), BorderSizePixel = 0, ZIndex = 41 }, holder)
+		new("UICorner", { CornerRadius = UDim.new(0.08, 0) }, bg)
+		new("UIStroke", { Color = Color3.fromRGB(232, 178, 62), Thickness = 5 }, bg)
+		label(holder, "▶", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(0.115, 0.5), Size = UDim2.fromScale(0.12, 0.12), TextColor3 = M.GOLD, ZIndex = 44 })
+		label(holder, "◀", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0.885, 0.5), Size = UDim2.fromScale(0.12, 0.12), TextColor3 = M.GOLD, ZIndex = 44 })
+	end
+	local clip = new("Frame", { ClipsDescendants = true, Position = UDim2.fromScale(ox0, oy0), Size = UDim2.fromScale(ox1 - ox0, oy1 - oy0),
+		BackgroundColor3 = Color3.fromRGB(12, 10, 16), BorderSizePixel = 0, ZIndex = 42 }, holder)
+	local strip = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 42 }, clip)
+	local cells = {}
+	for i, p in ipairs(pola) do
+		local c = new("Frame", { Position = UDim2.new(0.05, 0, (i - 1) / 3, 3), Size = UDim2.new(0.9, 0, 1 / 3, -6), BackgroundColor3 = p.kolor,
+			BorderSizePixel = 0, ZIndex = 42 }, strip)
+		new("UICorner", { CornerRadius = UDim.new(0.16, 0) }, c)
+		new("UIStroke", { Color = M.INK, Thickness = 3 }, c)
+		new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(170, 170, 170)) }, c)
+		if p.ikona then
+			new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona, ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.05, 0.1),
+				Size = UDim2.fromScale(0.3, 0.8), ZIndex = 43 }, c)
+		end
+		label(c, p.tekst, { Position = UDim2.fromScale(p.ikona and 0.36 or 0.08, 0.26), Size = UDim2.fromScale(p.ikona and 0.58 or 0.84, 0.48), ZIndex = 43 }, 3)
+		cells[i] = c
+	end
+	-- jasny pasek środkowego rzędu
+	local mid = new("Frame", { Position = UDim2.fromScale(0, 1 / 3), Size = UDim2.fromScale(1, 1 / 3), BackgroundTransparency = 1, ZIndex = 44 }, clip)
+	new("UIStroke", { Color = M.GOLD, Thickness = 4 }, mid)
+
+	local T = 3.3
+	local yStart, yEnd = 1 / 3, (2 - wynik) / 3
+	local t0 = os.clock()
+	local last = 1
+	local conn
+	conn = RunService.RenderStepped:Connect(function()
+		local u = math.clamp((os.clock() - t0) / T, 0, 1)
+		local e = 1 - (1 - u) ^ 4
+		local y = yStart + (yEnd - yStart) * e
+		strip.Position = UDim2.fromScale(0, y)
+		local idx = math.clamp(math.floor(2 - y * 3 + 0.5), 1, #pola)
+		if idx ~= last then
+			last = idx
+			M.sound("tick", 0.3, 0.8 + 0.5 * u)
+		end
+		if u >= 1 then
+			conn:Disconnect()
+			local c = cells[wynik]
+			local sc = new("UIScale", { Scale = 1.2 }, c)
+			TS:Create(sc, POP, { Scale = 1 }):Play()
+			M.sound("shine", 0.5, 1.1)
+			task.delay(0.75, function()
+				onDone()
+				TS:Create(hsc, TweenInfo.new(0.15), { Scale = 0.7 }):Play()
+				TS:Create(dim, TweenInfo.new(0.15), { BackgroundTransparency = 1 }):Play()
+				Debris:AddItem(dim, 0.2)
+			end)
+		end
+	end)
+end
+
+-- pola bębna: `n` losowych z listy `pula` (wagi = szanse, żeby bęben wyglądał uczciwie), wynik na trzecim od końca
+function M.polaBebna(pula: { any }, szanse: { [string]: number }, wynikId: string, n: number): ({ any }, number)
+	local rng = Random.new()
+	local pola = {}
+	local poId = {}
+	for _, p in ipairs(pula) do
+		poId[p.id] = p
+	end
+	-- wagi pól na taśmie: szansa, ale nie mniej niż 4% — rzadkie pola też przelatują, żeby było na co czekać
+	-- (to tylko wygląd taśmy; wynik podaje dostawca danych)
+	local suma = 0
+	for _, p in ipairs(pula) do
+		suma += math.max(szanse[p.id] or 0, 0.04)
+	end
+	for i = 1, n do
+		local x, acc, pick = rng:NextNumber() * suma, 0, pula[#pula]
+		for _, p in ipairs(pula) do
+			acc += math.max(szanse[p.id] or 0, 0.04)
+			if x <= acc then
+				pick = p
+				break
+			end
+		end
+		pola[i] = pick
+	end
+	local wynik = n - 2
+	pola[wynik] = poId[wynikId]
+	return pola, wynik
+end
+
+------------------------------------------------------------ rzadkie trafienie
+-- stopien: 3 = Epic, 4 = Legendary, 5 = Unique (niższe: tylko krótki błysk)
+function M.rzadkieTrafienie(warstwa: GuiObject, kolor: Color3, napis: string, stopien: number)
+	local fl = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = kolor, BackgroundTransparency = stopien >= 3 and 0.25 or 0.7,
+		BorderSizePixel = 0, ZIndex = 60 }, warstwa)
+	local tw = TS:Create(fl, TweenInfo.new(stopien >= 4 and 0.9 or 0.5), { BackgroundTransparency = 1 })
+	tw.Completed:Connect(function()
+		fl:Destroy()
+	end)
+	tw:Play()
+	if stopien < 3 then
+		return
+	end
+	M.sound("boom", 0.3 + 0.08 * stopien, 1.4 - 0.1 * stopien)
+	if stopien >= 4 then
+		task.delay(0.15, function()
+			M.sound("fanfare", 0.35, stopien >= 5 and 1 or 1.15)
+		end)
+	end
+	local ile = ({ [3] = 18, [4] = 30, [5] = 44 })[stopien] or 18
+	for i = 1, ile do
+		local a = (i / ile) * math.pi * 2 + math.random() * 0.4
+		local r = 0.22 + math.random() * 0.3
+		local s = 0.03 + math.random() * 0.045
+		local o = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.HexSpark or "", AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(s, s), SizeConstraint = Enum.SizeConstraint.RelativeXX,
+			ImageColor3 = (i % 3 == 0) and Color3.new(1, 1, 1) or kolor, Rotation = math.random(0, 90), ZIndex = 61 }, warstwa)
+		local t = TS:Create(o, TweenInfo.new(0.8 + math.random() * 0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Position = UDim2.fromScale(0.5 + math.cos(a) * r, 0.5 + math.sin(a) * r * 1.3), ImageTransparency = 1, Rotation = o.Rotation + 180 })
+		t.Completed:Connect(function()
+			o:Destroy()
+		end)
+		t:Play()
+	end
+	local big = label(warstwa, napis, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.16), Size = UDim2.fromScale(0.6, 0.14),
+		TextColor3 = kolor, ZIndex = 62 }, 5)
+	local bsc = new("UIScale", { Scale = 0.2 }, big)
+	TS:Create(bsc, POP, { Scale = 1 }):Play()
+	if stopien >= 4 then
+		TS:Create(big, TweenInfo.new(0.12, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, 6, true), { Rotation = 4 }):Play()
+	end
+	task.delay(1.9, function()
+		local st = big:FindFirstChildOfClass("UIStroke")
+		TS:Create(big, TweenInfo.new(0.4), { TextTransparency = 1 }):Play()
+		if st then
+			TS:Create(st, TweenInfo.new(0.4), { Transparency = 1 }):Play()
+		end
+		Debris:AddItem(big, 0.5)
+	end)
+end
+
+------------------------------------------------------------ karta wyniku
+-- dane = { ikona, nazwa, podtytul, kolor, linie = { string } }
+function M.karta(warstwa: GuiObject, plytaImg: any, dane: any, onClose: (() -> ())?)
+	local dim = new("TextButton", { Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
+		BackgroundTransparency = 0.45, BorderSizePixel = 0, ZIndex = 50 }, warstwa)
+	local card = M.plyta(dim, plytaImg, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.36, 0.74), ZIndex = 51 })
+	new("UIAspectRatioConstraint", { AspectRatio = 0.82 }, card)
+	local sc = new("UIScale", { Scale = 0.5 }, card)
+	TS:Create(sc, POP, { Scale = 1 }):Play()
+	local tile = new("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.07), Size = UDim2.fromScale(0.44, 0.36),
+		BackgroundColor3 = dane.kolor, BorderSizePixel = 0, ZIndex = 52 }, card)
+	new("UIAspectRatioConstraint", { AspectRatio = 1 }, tile)
+	new("UICorner", { CornerRadius = UDim.new(0.14, 0) }, tile)
+	new("UIStroke", { Color = M.INK, Thickness = 4 }, tile)
+	new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(120, 120, 130)) }, tile)
+	new("ImageLabel", { BackgroundTransparency = 1, Image = dane.ikona or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.08, 0.08),
+		Size = UDim2.fromScale(0.84, 0.84), ZIndex = 53 }, tile)
+	label(card, dane.nazwa, { Position = UDim2.fromScale(0.08, 0.45), Size = UDim2.fromScale(0.84, 0.085), ZIndex = 52 }, 3)
+	label(card, dane.podtytul, { Position = UDim2.fromScale(0.2, 0.54), Size = UDim2.fromScale(0.6, 0.06), TextColor3 = dane.kolor, ZIndex = 52 }, 3)
+	for i, l in ipairs(dane.linie) do
+		label(card, l, { Position = UDim2.fromScale(0.1, 0.6 + i * 0.055), Size = UDim2.fromScale(0.8, 0.05), TextColor3 = Color3.fromRGB(190, 240, 255), ZIndex = 52 }, 2)
+	end
+	local ok = new("TextButton", { Name = "Ok", Text = "", AutoButtonColor = false, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 0.94),
+		Size = UDim2.fromScale(0.42, 0.1), BackgroundColor3 = Color3.fromRGB(72, 196, 92), BorderSizePixel = 0, ZIndex = 52 }, card)
+	new("UICorner", { CornerRadius = UDim.new(0.3, 0) }, ok)
+	new("UIStroke", { Color = M.INK, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, ok)
+	label(ok, "OK", { Position = UDim2.fromScale(0.2, 0.15), Size = UDim2.fromScale(0.6, 0.7), ZIndex = 53 }, 3)
+	M.pressable(ok)
+	local function zamknij()
+		dim:Destroy()
+		if onClose then
+			onClose()
+		end
+	end
+	ok.Activated:Connect(zamknij)
+end
+
+------------------------------------------------------------ tabela szans („?”)
+-- wiersze = { { tekst, procent (ułamek) albo nil dla nagłówka / opisu, kolor } }
+function M.tabelaSzans(warstwa: GuiObject, plytaImg: any, tytul: string, wiersze: { any })
+	local dim = new("TextButton", { Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
+		BackgroundTransparency = 0.45, BorderSizePixel = 0, ZIndex = 50 }, warstwa)
+	local card = M.plyta(dim, plytaImg, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.42, 0.8), ZIndex = 51 })
+	card.Active = false -- kliknięcie w dowolne miejsce (także w tabelę) zamyka
+	local sc = new("UIScale", { Scale = 0.6 }, card)
+	TS:Create(sc, POP, { Scale = 1 }):Play()
+	label(card, tytul, { Position = UDim2.fromScale(0.08, 0.05), Size = UDim2.fromScale(0.84, 0.08), TextColor3 = M.GOLD, ZIndex = 52 }, 3)
+	local list = new("ScrollingFrame", { Position = UDim2.fromScale(0.08, 0.15), Size = UDim2.fromScale(0.84, 0.72), BackgroundTransparency = 1, BorderSizePixel = 0,
+		CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6, ZIndex = 52 }, card)
+	new("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, list)
+	for i, w in ipairs(wiersze) do
+		local row = new("Frame", { Size = UDim2.new(1, -8, 0, 0), BackgroundTransparency = w.procent and 0.55 or 1, BackgroundColor3 = Color3.new(0, 0, 0),
+			BorderSizePixel = 0, LayoutOrder = i, ZIndex = 52 }, list)
+		new("UIAspectRatioConstraint", { AspectRatio = 11, AspectType = Enum.AspectType.ScaleWithParentSize, DominantAxis = Enum.DominantAxis.Width }, row)
+		new("UICorner", { CornerRadius = UDim.new(0.3, 0) }, row)
+		label(row, w.tekst, { Position = UDim2.fromScale(0.03, 0.14), Size = UDim2.fromScale(w.procent and 0.62 or 0.94, 0.72),
+			TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = w.kolor or Color3.new(1, 1, 1), ZIndex = 53 }, 2)
+		if w.procent then
+			local p = w.procent * 100
+			label(row, string.format(p >= 10 and "%.1f%%" or (p >= 0.1 and "%.2f%%" or "%.3f%%"), p), { Position = UDim2.fromScale(0.66, 0.14),
+				Size = UDim2.fromScale(0.31, 0.72), TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = w.kolor or Color3.new(1, 1, 1), ZIndex = 53 }, 2)
+		end
+	end
+	label(card, "TAP ANYWHERE TO CLOSE", { Position = UDim2.fromScale(0.2, 0.9), Size = UDim2.fromScale(0.6, 0.045), TextColor3 = Color3.fromRGB(170, 170, 190), ZIndex = 52 }, 2)
+	dim.Activated:Connect(function()
+		dim:Destroy()
+	end)
+end
+
+return M

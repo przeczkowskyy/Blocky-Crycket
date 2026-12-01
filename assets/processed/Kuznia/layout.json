@@ -1,0 +1,106 @@
+{
+ "rozmiary": {
+  "KuzniaTabOn": [
+   839,
+   329
+  ],
+  "KuzniaTabOff": [
+   838,
+   329
+  ],
+  "KuzniaX": [
+   308,
+   321
+  ],
+  "KuzniaPytajnik": [
+   329,
+   336
+  ],
+  "KuzniaForge": [
+   740,
+   316
+  ],
+  "KuzniaForgeOff": [
+   739,
+   316
+  ],
+  "KuzniaPasek": [
+   940,
+   241
+  ],
+  "KuzniaGniazdo": [
+   450,
+   451
+  ],
+  "KuzniaKafel": [
+   444,
+   448
+  ],
+  "KuzniaPlyta": [
+   939,
+   461
+  ],
+  "EnchanterGuzik": [
+   956,
+   350
+  ],
+  "EnchanterGuzikOff": [
+   952,
+   350
+  ],
+  "EnchanterX": [
+   281,
+   290
+  ],
+  "EnchanterPytajnik": [
+   271,
+   289
+  ],
+  "EnchanterStol": [
+   1024,
+   365
+  ],
+  "EnchanterBeben": [
+   651,
+   1006
+  ],
+  "EnchanterPlyta": [
+   1024,
+   288
+  ],
+  "EnchanterEtykieta": [
+   661,
+   182
+  ]
+ },
+ "KuzniaOkno": {
+  "size": [
+   1024,
+   600
+  ],
+  "wnetrze": [
+   0.0664,
+   0.21,
+   0.9326,
+   0.885
+  ]
+ },
+ "EnchanterOkno": {
+  "size": [
+   1024,
+   581
+  ],
+  "wnetrze": [
+   0.0752,
+   0.191,
+   0.9238,
+   0.8709
+  ]
+ },
+ "EnchanterBeben": [
+  0.2596,
+  0.1412,
+  0.7389,
+  0.8588
+ ]
+}

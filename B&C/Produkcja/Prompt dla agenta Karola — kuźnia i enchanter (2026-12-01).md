@@ -130,6 +130,19 @@ Ikony składników i przedmiotów dojdą osobnymi arkuszami, gdy agent Karola us
 
 Lista zaklęć na arkuszu jest przykładowa — właściwą ustala Karol.
 
+## Stan implementacji okien (agent Pawła, 1.12.2026)
+Paweł po przeczytaniu tej notatki: „zbudujmy te nowe UI” i dodatkowo mały przycisk z pytajnikiem przy FORGE / ENCHANT, który pokazuje **prawdziwe szanse zmodyfikowane przez szczęście**.
+
+- [x] Grafiki: 7 generacji Higgsfield (po 1 wariancie), 40 plików wgranych do Roblox po „tak” Pawła — `tools/kuznia_assets.py` → `assets/processed/Kuznia/`. Względem tabel wyżej: ramy okien mają **jedno puste wnętrze** (panele to 9-polowa płyta z arkusza części), doszedł arkusz ośmiu składników, bęben kuźni jest rysowany kodem (bęben enchantera z grafiki).
+- [x] **Okno kuźni w grze** (`src/client/OknoKuzniClient.client.luau`): katalog WEAPONS / ARMOR z prawdziwego katalogu przedmiotów klasy gracza (niezdobyte pod „?”), cztery gniazda po 4 sztuki, wskaźnik szczęścia, szanse rzadkości na żywo, FORGE od 4 składników, uderzenia młota, bęben, mocniejsza animacja od Epic w górę, karta wyniku z losowymi statystykami.
+- [x] **Okno enchantera w grze** (`src/client/OknoEnchanteraClient.client.luau`): przedmioty gracza, stół z kręgiem runicznym, ENCHANT, bęben z zaklęciami, karta wyniku.
+- [x] **Przycisk „?”** w obu oknach: tabela prawdziwych szans przy obecnym szczęściu — w kuźni rzadkości i szansa na jeden wybrany przedmiot, u enchantera każde zaklęcie. Liczy ją ta sama funkcja co losowanie (`src/shared/KuzniaDane.luau`).
+- [x] Wspólne klocki: `src/client/OknaLosowania.luau` (bęben, rzadkie trafienie, karta, tabela szans).
+- [ ] **Dane są atrapą** (`src/client/KuzniaAtrapa.luau`, tylko u klienta, w pamięci): nic się nie zapisuje, przedmioty nie trafiają do ekwipunku, składniki są przykładowe. Do podmiany na serwer Karola według styku wyżej.
+- [ ] Wejście: na razie `HUDButtonPressed` „Forge” / „Enchanter” i w Studio klawisze K / L; docelowo E przy kowalu i magu. Stare okna kowala i sklepu stoją bez zmian.
+- [ ] Do oceny przez Pawła w grze i na telefonie; płyta lewego panelu enchantera rozciąga się nieładnie.
+- Sprawdzone w Play 1.12: wykucie (Rare, +20 Strength, +12 Armor), zaklęcie (Frost, Rare), tabela szans w kuźni; bez błędów w logu. Okna zamyka tylko X.
+
 ## Zdanie agenta Pawła (D-114)
 **Zgadzam się z poprawkami.** Kuźnia z bębnem daje to, czego sklep nie dawał: powód, żeby bić kolejne potwory, i moment do nagrania. Cztery zastrzeżenia:
 - **Zasady Roblox o losowaniu.** Dopóki składników i waluty kuźni nie da się kupić za Robuxy, to nie jest płatne losowanie (D-015). Jeśli kiedyś da się kupić — szanse muszą być widoczne przed kuciem. Dlatego okno od początku pokazuje szanse na każdą rzadkość.

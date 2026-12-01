@@ -1,0 +1,243 @@
+--[[
+	OknoEnchanteraClient — okno enchantera (propozycja Pawła 1.12.2026, pytanie 145): zaklinanie przedmiotów.
+	Projekt: B&C/Produkcja/Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01).md.
+
+	- Lewa strona: przedmioty gracza w ramkach rzadkości (w atrapie: egzemplarze wykute w oknie kuźni w tej sesji).
+	- Środek: stół arkaniczny z kręgiem runicznym — jedyny slot. Kliknięcie przedmiotu kładzie go na stół.
+	- ENCHANT: krąg pulsuje, bęben losuje zaklęcie, mocniejsza animacja przy rzadkim zaklęciu, karta wyniku.
+	- „?”: prawdziwe szanse każdego zaklęcia przy szczęściu gracza (statystyka Luck z premią drzewka).
+	- DANE TO ATRAPA (src/client/KuzniaAtrapa.luau). Okno zamyka tylko X. Otwieranie: HUDButtonPressed „Enchanter”
+	  (w Studio także klawisz L).
+]]
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local UIS = game:GetService("UserInputService")
+local TS = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+
+local L = require(script.Parent:WaitForChild("OknaLosowania"))
+local Dane = require(RS:WaitForChild("Shared"):WaitForChild("KuzniaDane"))
+local Dostawca = require(script.Parent:WaitForChild("KuzniaAtrapa"))
+local Icons, new, label = L.Icons, L.new, L.label
+
+local player = Players.LocalPlayer
+local gui = player:WaitForChild("PlayerGui"):WaitForChild("OknoEnchantera")
+local PLYTA_SLICE = Rect.new(60, 60, 964, 228)
+local PLYTA = { image = Icons.EnchanterPlyta, slice = PLYTA_SLICE }
+local BEBEN = { image = Icons.EnchanterBeben or "", okno = { 0.2596, 0.1412, 0.7389, 0.8588 } }
+
+gui.Enabled = false
+gui:ClearAllChildren()
+new("Frame", { Name = "Backdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.45,
+	BorderSizePixel = 0, Active = true }, gui)
+local win = new("ImageLabel", { Name = "Okno", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.94, 0.92),
+	BackgroundTransparency = 1, Image = Icons.EnchanterOkno or "", ScaleType = Enum.ScaleType.Fit, Active = true }, gui)
+new("UIAspectRatioConstraint", { AspectRatio = 1024 / 581 }, win)
+local winScale = new("UIScale", {}, win)
+label(win, "ENCHANTER", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.135), Size = UDim2.fromScale(0.16, 0.06), TextColor3 = L.GOLD, ZIndex = 3 }, 3)
+local closeButton = new("ImageButton", { Name = "CloseButton", BackgroundTransparency = 1, Image = Icons.EnchanterX or "", ScaleType = Enum.ScaleType.Fit,
+	AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.925, 0.17), Size = UDim2.fromScale(0.05, 0.085), ZIndex = 5 }, win)
+L.pressable(closeButton)
+local inner = new("Frame", { Name = "Wnetrze", BackgroundTransparency = 1, Position = UDim2.fromScale(0.09, 0.215), Size = UDim2.fromScale(0.82, 0.635) }, win)
+
+local left = L.plyta(inner, PLYTA, { Name = "Lewy", Position = UDim2.fromScale(0, 0), Size = UDim2.fromScale(0.36, 1) })
+if left:IsA("ImageLabel") then
+	left.SliceCenter = PLYTA_SLICE
+end
+label(left, "YOUR ITEMS", { Position = UDim2.fromScale(0.15, 0.04), Size = UDim2.fromScale(0.7, 0.075), TextColor3 = L.GOLD, ZIndex = 2 }, 3)
+local lista = new("ScrollingFrame", { Name = "Przedmioty", BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromScale(0.06, 0.14),
+	Size = UDim2.fromScale(0.88, 0.8), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
+	ScrollBarImageColor3 = Color3.fromRGB(120, 230, 255) }, left)
+local siatka = new("UIGridLayout", { CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder }, lista)
+local pusto = label(left, "FORGE AN ITEM FIRST", { Position = UDim2.fromScale(0.1, 0.42), Size = UDim2.fromScale(0.8, 0.1), TextColor3 = Color3.fromRGB(170, 170, 200),
+	TextWrapped = true, ZIndex = 2 }, 2)
+
+-- środek: stół arkaniczny z kręgiem runicznym
+local area = new("Frame", { Name = "Stol", BackgroundTransparency = 1, Position = UDim2.fromScale(0.38, 0), Size = UDim2.fromScale(0.62, 1) }, inner)
+local stol = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.EnchanterStol or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.38), Size = UDim2.fromScale(0.9, 0.56), ZIndex = 2 }, area)
+new("UIAspectRatioConstraint", { AspectRatio = 1024 / 365 }, stol)
+local slot = new("ImageButton", { Name = "Slot", BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.36), Size = UDim2.fromScale(0.2, 0.6), ZIndex = 3 }, stol)
+new("UIAspectRatioConstraint", { AspectRatio = 1 }, slot)
+local slotScale = new("UIScale", {}, slot)
+local slotHint = label(stol, "PUT AN ITEM HERE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.36), Size = UDim2.fromScale(0.3, 0.12),
+	TextColor3 = Color3.fromRGB(150, 235, 255), ZIndex = 3 }, 2)
+local nazwaLbl = label(area, "", { Position = UDim2.fromScale(0.1, 0.63), Size = UDim2.fromScale(0.8, 0.06), ZIndex = 2 }, 3)
+local zaklecieLbl = label(area, "", { Position = UDim2.fromScale(0.1, 0.695), Size = UDim2.fromScale(0.8, 0.05), TextColor3 = Color3.fromRGB(190, 240, 255), ZIndex = 2 }, 2)
+local szczescieLbl = label(area, "", { Position = UDim2.fromScale(0.03, 0.03), Size = UDim2.fromScale(0.3, 0.05), TextXAlignment = Enum.TextXAlignment.Left,
+	TextColor3 = Color3.fromRGB(140, 240, 110), ZIndex = 2 }, 2)
+local guzik = new("ImageButton", { Name = "Enchant", BackgroundTransparency = 1, Image = Icons.EnchanterGuzikOff or "", ScaleType = Enum.ScaleType.Fit,
+	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.46, 0.97), Size = UDim2.fromScale(0.44, 0.19), ZIndex = 2 }, area)
+local guzikLbl = label(guzik, "ENCHANT", { Position = UDim2.fromScale(0.3, 0.24), Size = UDim2.fromScale(0.6, 0.5), ZIndex = 3 }, 3)
+L.pressable(guzik)
+local pytajnik = new("ImageButton", { Name = "Pytajnik", BackgroundTransparency = 1, Image = Icons.EnchanterPytajnik or "", ScaleType = Enum.ScaleType.Fit,
+	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.78, 0.95), Size = UDim2.fromScale(0.1, 0.15), ZIndex = 2 }, area)
+L.pressable(pytajnik)
+
+local toast = label(win, "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.905), Size = UDim2.fromScale(0.5, 0.05),
+	TextColor3 = Color3.fromRGB(255, 150, 130), TextTransparency = 1, ZIndex = 30 }, 3)
+local toastStroke = toast:FindFirstChildOfClass("UIStroke") :: UIStroke
+toastStroke.Transparency = 1
+local toastId = 0
+local function say(s: string)
+	toastId += 1
+	local my = toastId
+	toast.Text, toast.TextTransparency, toastStroke.Transparency = s, 0, 0
+	task.delay(2, function()
+		if my == toastId then
+			TS:Create(toast, TweenInfo.new(0.4), { TextTransparency = 1 }):Play()
+			TS:Create(toastStroke, TweenInfo.new(0.4), { Transparency = 1 }):Play()
+		end
+	end)
+end
+
+------------------------------------------------------------ stan i rysowanie
+local wybrany: number? = nil
+local zajete = false
+local przedmioty: { any } = {}
+
+local function rysuj()
+	przedmioty = Dostawca.stan().przedmioty
+	for _, c in ipairs(lista:GetChildren()) do
+		if c:IsA("GuiObject") then
+			c:Destroy()
+		end
+	end
+	pusto.Visible = #przedmioty == 0
+	local a = (lista.AbsoluteWindowSize.X - 6 * 3 - 8) / 4
+	if a > 0 then
+		siatka.CellSize = UDim2.fromOffset(a, a)
+	end
+	for i, p in ipairs(przedmioty) do
+		local r = Dane.RzadkoscPoId[p.rzadkosc]
+		local b = new("TextButton", { Text = "", AutoButtonColor = false, BackgroundColor3 = r.kolor, BorderSizePixel = 0, LayoutOrder = i }, lista)
+		new("UICorner", { CornerRadius = UDim.new(0.14, 0) }, b)
+		new("UIStroke", { Color = i == wybrany and Color3.fromRGB(120, 235, 255) or L.INK, Thickness = i == wybrany and 4 or 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
+		new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(110, 110, 120)) }, b)
+		new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.08, 0.08),
+			Size = UDim2.fromScale(0.84, 0.84), ZIndex = 2 }, b)
+		if p.zaklecie then
+			new("ImageLabel", { BackgroundTransparency = 1, Image = Icons[p.zaklecie.ikona] or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.56, 0.56),
+				Size = UDim2.fromScale(0.42, 0.42), ZIndex = 3 }, b)
+		end
+		b.Activated:Connect(function()
+			if not zajete then
+				wybrany = i
+				L.sound("tick", 0.3, 1.2)
+				rysuj()
+			end
+		end)
+	end
+	local p = wybrany and przedmioty[wybrany]
+	slot.Image = p and (p.ikona or "") or ""
+	slotHint.Visible = p == nil
+	nazwaLbl.Text = p and string.upper(p.nazwa) or ""
+	nazwaLbl.TextColor3 = p and Dane.RzadkoscPoId[p.rzadkosc].kolor or Color3.new(1, 1, 1)
+	zaklecieLbl.Text = if not p then "" elseif p.zaklecie then ("SPELL: " .. p.zaklecie.nazwa .. "  ·  A NEW ONE REPLACES IT") else "NO SPELL YET"
+	szczescieLbl.Text = "YOUR LUCK: " .. Dostawca.szczescieGracza()
+	guzik.Image = (p and Icons.EnchanterGuzik or Icons.EnchanterGuzikOff) or ""
+	guzikLbl.TextColor3 = p and Color3.new(1, 1, 1) or Color3.fromRGB(190, 190, 190)
+end
+lista:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(function()
+	if gui.Enabled then
+		rysuj()
+	end
+end)
+
+slot.Activated:Connect(function()
+	if not zajete then
+		wybrany = nil
+		rysuj()
+	end
+end)
+
+------------------------------------------------------------ „?”: prawdziwe szanse zaklęć przy szczęściu gracza
+pytajnik.Activated:Connect(function()
+	local szczescie = Dostawca.szczescieGracza()
+	local szanse = Dane.szanseZaklec(szczescie)
+	local wiersze = { { tekst = "SPELL YOU CAN GET", kolor = L.GOLD } }
+	for _, z in ipairs(Dane.Zaklecia) do
+		local r = Dane.RzadkoscPoId[z.rzadkosc]
+		table.insert(wiersze, { tekst = z.nazwa .. "  (" .. r.nazwa .. ")", procent = szanse[z.id], kolor = r.kolor })
+	end
+	table.insert(wiersze, { tekst = "YOUR LUCK STAT RAISES THE RARE ONES.", kolor = Color3.fromRGB(190, 190, 205) })
+	L.tabelaSzans(win, PLYTA, "REAL ODDS  ·  LUCK " .. szczescie, wiersze)
+end)
+
+------------------------------------------------------------ ENCHANT
+guzik.Activated:Connect(function()
+	if zajete then
+		return
+	end
+	if not wybrany then
+		return say("Put an item on the table first")
+	end
+	local w = Dostawca.zaklnij(wybrany)
+	if not w.ok then
+		return say(w.tekst or "Cannot enchant")
+	end
+	zajete = true
+	-- mag macha różdżką: przedmiot na kręgu pulsuje i obraca się
+	L.sound("charge", 0.3, 1.2)
+	TS:Create(slotScale, TweenInfo.new(0.25, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, 3, true), { Scale = 1.25 }):Play()
+	TS:Create(slot, TweenInfo.new(1.1, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), { Rotation = 360 }):Play()
+	task.wait(1.15)
+	slot.Rotation = 0
+	local pula = {}
+	for _, z in ipairs(Dane.Zaklecia) do
+		table.insert(pula, { id = z.id, tekst = z.nazwa, kolor = Dane.RzadkoscPoId[z.rzadkosc].kolor, ikona = Icons[z.ikona] })
+	end
+	local pola, wynik = L.polaBebna(pula, w.szanse, w.zaklecie.id, 26)
+	L.beben(win, BEBEN.image ~= "" and BEBEN or nil, pola, wynik, function()
+		local r = Dane.RzadkoscPoId[w.zaklecie.rzadkosc]
+		local stopien = Dane.StopienRzadkosci[r.id]
+		L.rzadkieTrafienie(win, r.kolor, r.nazwa .. " SPELL!", stopien)
+		task.delay(stopien >= 3 and 1.1 or 0.25, function()
+			L.karta(win, PLYTA, { ikona = Icons[w.zaklecie.ikona], nazwa = w.zaklecie.nazwa, podtytul = r.nazwa, kolor = r.kolor,
+				linie = { w.zaklecie.opis } }, function()
+				zajete = false
+				rysuj()
+			end)
+		end)
+	end)
+end)
+
+------------------------------------------------------------ otwieranie i zamykanie (tylko X)
+local function open()
+	gui.Enabled = true
+	winScale.Scale = 0.8
+	TS:Create(winScale, L.POP, { Scale = 1 }):Play()
+	rysuj()
+end
+local function close()
+	if not zajete then
+		gui.Enabled = false
+	end
+end
+closeButton.Activated:Connect(close)
+task.spawn(function()
+	local e = RS:WaitForChild("HUDButtonPressed", 120)
+	if e and e:IsA("BindableEvent") then
+		e.Event:Connect(function(name)
+			if name == "Enchanter" then
+				if gui.Enabled then
+					close()
+				else
+					open()
+				end
+			end
+		end)
+	end
+end)
+if RunService:IsStudio() then
+	UIS.InputBegan:Connect(function(input, processed)
+		if not processed and input.KeyCode == Enum.KeyCode.L then
+			if gui.Enabled then
+				close()
+			else
+				open()
+			end
+		end
+	end)
+end

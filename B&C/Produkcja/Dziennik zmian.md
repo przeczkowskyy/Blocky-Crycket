@@ -7,6 +7,15 @@ tags: [produkcja, dziennik]
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
 
+
+## 2026-12-01 · Claude Code u Pawła (okna kuźni i enchantera w grze — na danych-atrapach)
+- **Skąd:** Paweł na czacie 1.12 po notatce z promptem: „zbudujmy te nowe UI” oraz przycisk z pytajnikiem pokazujący prawdziwe szanse zmodyfikowane przez szczęście.
+- **Zdanie agenta (D-114):** zgoda z zastrzeżeniem — Karol nie odpowiedział jeszcze na pytanie 145 i serwera kuźni nie ma, więc okna stoją na atrapie zgodnej z proponowanym stykiem; stare okna kowala i sklepu bez zmian.
+- **Zrobione:** 7 generacji Higgsfield, 40 grafik wgranych po „tak” Pawła; okno kuźni i okno enchantera wdrożone w Studio; tabela szans pod „?” w obu; wspólne klocki bębna i animacji. Otwieranie w Studio: klawisze K i L.
+- **Sprawdzone w Play:** wykucie, zaklęcie, bęben, karta wyniku, tabela szans; log bez błędów.
+- **Nie zrobione:** prawdziwy serwer, zapis, przedmioty w ekwipunku, wejście przez NPC, test na telefonie.
+- **Pliki:** `src/client/OknoKuzniClient.client.luau`, `src/client/OknoEnchanteraClient.client.luau`, `src/client/OknaLosowania.luau`, `src/client/KuzniaAtrapa.luau`, `src/shared/KuzniaDane.luau`, `src/shared/SkillTreeIcons.luau`, `src/gui/OknoKuzni.model.json`, `src/gui/OknoEnchantera.model.json`, `tools/kuznia_assets.py`, `tools/drzewko_heksy_build.py`, `assets/processed/Kuznia/`, `assets/manifest.json`; notatka [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]].
+
 ## 2026-12-01 · Claude Code u Pawła (propozycja: kuźnia zamiast sklepu z bronią, enchanter zamiast sklepu maga)
 - **Skąd:** polecenie Pawła na czacie 1.12 (dyktowane): spisać jego pomysł jako prompt dla agenta Karola i opisać okna do wygenerowania w Higgsfield.
 - **Co powstało:** notatka-propozycja [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]] — zasady kuźni (składniki z potworów, 4–16 składników, wskaźnik szczęścia, bęben rzadkości, losowe statystyki, katalog z pytajnikami), enchanter, podział pracy, proponowany styk serwer – okno, układ obu okien i środki promptów do siedmiu grafik.
