@@ -48,6 +48,16 @@ class TestMarketing(unittest.TestCase):
         marketing._post_edycja(_Z(lokalny=True, dane={"ai": False}, params={"id": k["id"]}))
         self.assertTrue(marketing.skrot(marketing.czytaj(k["id"]))["ai"])
 
+    def test_edycja_zachowuje_wyglad_napisow(self):
+        k = marketing.nowy_klip({"tytul": "Z", "scenariusz": {"napisy": [{"od": 1, "do": 2, "tekst": "A", "kolor": "zolty", "y": 370}]}})
+        k["stan"] = "do_akceptacji"
+        marketing.zapisz(k)
+        marketing._post_edycja(_Z(lokalny=True, params={"id": k["id"]},
+                                  dane={"napisy": [{"od": 1.5, "do": 3, "tekst": "B"}, {"od": 4, "do": 5, "tekst": "C"}]}))
+        napisy = marketing.czytaj(k["id"])["scenariusz"]["napisy"]
+        self.assertEqual(napisy[0], {"od": 1.5, "do": 3.0, "tekst": "B", "kolor": "zolty", "y": 370})
+        self.assertEqual(napisy[1], {"od": 4.0, "do": 5.0, "tekst": "C"})
+
     def test_gosc_nie_zmienia(self):
         k = marketing.nowy_klip({"tytul": "Y"})
         for fn in (marketing._post_edycja, marketing._post_akceptuj, marketing._post_odrzuc, marketing._post_muzyka):

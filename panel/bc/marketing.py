@@ -584,10 +584,19 @@ def _post_edycja(z):
             h = d["hak"] or {}
             scen["hak"] = {"tekst": _tekst(h.get("tekst"), 200), "do": float(h.get("do") or 2.5)} if _tekst(h.get("tekst"), 200) else None
         if "napisy" in d:
+            stare_napisy = [x for x in scen.get("napisy") or [] if isinstance(x, dict)]
             napisy = []
-            for n in d["napisy"] or []:
+            for i, n in enumerate(d["napisy"] or []):
                 if isinstance(n, dict) and _tekst(n.get("tekst"), 120):
-                    napisy.append({"od": float(n.get("od") or 0), "do": float(n.get("do") or 0), "tekst": _tekst(n.get("tekst"), 120)})
+                    nowy = {"od": float(n.get("od") or 0), "do": float(n.get("do") or 0), "tekst": _tekst(n.get("tekst"), 120)}
+                    # formularz zna tylko czas i tekst — kolor, położenie i rozmiar zostają z dotychczasowego napisu
+                    wzor = stare_napisy[i] if i < len(stare_napisy) else {}
+                    for pole in ("kolor", "y", "rozmiar", "szerokosc"):
+                        if n.get(pole) is not None:
+                            nowy[pole] = n[pole]
+                        elif wzor.get(pole) is not None:
+                            nowy[pole] = wzor[pole]
+                    napisy.append(nowy)
             scen["napisy"] = napisy
         if "muzyka" in d:
             m = d["muzyka"]
@@ -595,11 +604,16 @@ def _post_edycja(z):
                 plik = "muzyka/" + os.path.basename(str(m["plik"]))
                 if not w_mediach(plik) or not os.path.isfile(w_mediach(plik)):
                     raise BladHTTP(400, "Nie ma takiego utworu w bibliotece")
+                poprzednia = scen.get("muzyka") if isinstance(scen.get("muzyka"), dict) else {}
+
+                def _pole(nazwa, domyslnie):                   # z formularza, potem z dotychczasowej muzyki, potem domyślne
+                    v = m.get(nazwa) if m.get(nazwa) is not None else poprzednia.get(nazwa)
+                    return max(0.0, float(v if v is not None else domyslnie))
+
                 scen["muzyka"] = {"plik": plik, "start": max(0.0, float(m.get("start") or 0)),
                                   "glosnosc": min(1.5, max(0.0, float(m.get("glosnosc") if m.get("glosnosc") is not None else 0.3))),
                                   "sciszanie": m.get("sciszanie", True) is not False,
-                                  "wejscie": max(0.0, float(m.get("wejscie") if m.get("wejscie") is not None else 0.4)),
-                                  "wyjscie": max(0.0, float(m.get("wyjscie") if m.get("wyjscie") is not None else 1.0))}
+                                  "wejscie": _pole("wejscie", 0.4), "wyjscie": _pole("wyjscie", 1.0)}
             else:
                 scen.pop("muzyka", None)
         if d.get("uwaga"):

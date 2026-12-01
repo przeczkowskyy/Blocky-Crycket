@@ -13,7 +13,7 @@ tags: [marketing, obsada, ai, higgsfield]
 - Mówi po angielsku, krótko, bez przekleństw, bez nakłaniania do wydawania pieniędzy.
 - Żadnych prawdziwych osób: nie wzorujemy wyglądu, głosu ani powiedzonek na znanych streamerach.
 - Pliki (poza repo): `%LOCALAPPDATA%\BlockyCrycket\marketing\obsada\<id>\portret.png`, reakcje w `…\reakcje\<id>\<emocja>_NN.mp4`.
-- Koszt: portret 2 kr. (nano_banana_2), reakcja 8 s z głosem 12 kr. (veo3_1_lite, 9:16, start od portretu). Budżet 100 kr. tygodniowo bez pytania.
+- Koszt: portret 2 kr. Reakcja w ruchu bez głosu: 7,5 kr. za 5 s (Kling 4.0 Flash, start od portretu). Model Veo (8 s z głosem za 12 kr.) wymaga wyższego planu Higgsfield niż starter — reakcję z głosem trzeba wycenić w innym modelu albo dograć głos osobno (lektor ok. 0,15 kr. za kwestię). Budżet 100 kr. tygodniowo bez pytania.
 
 ## Propozycje na pierwszy tydzień (do wygenerowania)
 | id | Kto | Charakter | Jak mówi | Formaty |

@@ -11,7 +11,7 @@ tags: [marketing, hub]
 ## Zasady, których się trzymamy (propozycja agenta)
 1. **Jawność.** Treści z realistycznymi postaciami AI mają etykietę AI platformy (TikTok i Instagram tego wymagają; panel ustawia ją sam), promocja własnej gry idzie z kont gry. Nie udajemy prawdziwych ludzi, cudzych streamów ani niezależnych opinii. Odbiorcami są w dużej części dzieci i nastolatki.
 2. **Najpierw gra, potem zasięg.** Konta i format budujemy wcześniej, ale wezwanie „zagraj” i płatna reklama dopiero po publikacji gry; płatna reklama po progach z [[00 Wytwórnia pomysłów]] (co najmniej 30% powrotów następnego dnia). Pierwszy cel: 100 mocno zaangażowanych graczy 16+ ([[Algorytm Roblox 2026 — weryfikacja w źródłach]]).
-3. **Prawdziwa rozgrywka.** W klipach i na stronie gry pokazujemy to, co gracz naprawdę zobaczy ([[Algorytm Roblox 2026 — nowe zasady]]).
+3. **W wyglądzie gry.** Na TikToku i Instagramie wolno robić ujęcia filmowe i serię z historią (Karol 1.12), ale z prawdziwych zrzutów i renderów gry — film nie może obiecywać innej gry niż ta, którą gracz zobaczy. Na kafelek gry w Roblox idzie wyłącznie prawdziwa rozgrywka ([[Algorytm Roblox 2026 — nowe zasady]]). Bez „coming soon”; wezwanie „zagraj” od dnia, w którym gra jest dostępna.
 4. **Koszt z góry.** Obrazy i wideo z Higgsfield: do 100 kr. tygodniowo bez pytania (Karol 1.12), ponad to po zgodzie; licznik w zakładce Marketing.
 5. **Publikuje człowiek.** Agent przygotowuje klip do kolejki; Karol (albo Paweł z kluczem zatwierdzania) klika „Akceptuję i zaplanuj”, a Postiz publikuje o terminie.
 6. **Muzyka z prawami.** Popularne utwory przez audio Instagrama i szkic TikToka; do pliku muzyka z Higgsfield, dźwięki z gry albo utwory z prawami.
@@ -19,7 +19,8 @@ tags: [marketing, hub]
 
 ## Notatki
 - [[Studio marketingowe — plan]] — jak działa studio, co zrobić raz, stan wdrożenia.
-- [[Formaty klipów]] — co nagrywamy, haki, dźwięk, kadencja.
+- [[Formaty klipów]] — trzy filary treści, poprzeczka jakości, haki, kadencja.
+- [[Seria z historią — Zamknięte bramy (propozycja)]] — seria filmowa, odcinek pilotażowy, sposób produkcji i koszt.
 - [[Obsada wirtualnych streamerów]] — pula postaci AI i gotowe reakcje.
 - [[Wyniki klipów]] — liczby i decyzje po próbie.
 - [[Konto klipów z wirtualnymi streamerami — pomysł]] — pomysł Karola z 21.11 z oceną agenta.

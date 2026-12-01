@@ -1,38 +1,58 @@
 ---
 name: marketing
-description: Studio marketingowe BLOCKY & CRYCKET — klipy na TikToka i Instagram z wirtualnymi streamerami z Higgsfield (ludzie i koty, zawsze z etykietą AI), montaż, kolejka w zakładce Marketing panelu i publikacja przez Postiz po akceptacji człowieka; trendy, scenariusze, budżet kredytów, wyniki. Użyj ZAWSZE, gdy Karol albo Paweł mówi „marketing”, „/marketing”, „studio marketingowe”, „TikTok”, „Instagram”, „Reels”, „Shorts”, „klipy”, „streamer AI”, „influencer”, „Postiz”, „post”, „konto”, „promocja”, „reklama gry”, „miniatura”, „zwiastun”, „trend”, „viral” — także na początku nowej rozmowy poświęconej marketingowi.
+description: Studio marketingowe BLOCKY & CRYCKET — klipy na TikToka i Instagram, które mają wyglądać jak prawdziwe viralowe nagrania: seria filmowa z historią, momenty z gry z reakcją wirtualnego streamera, trendy; generowanie w Higgsfield (zawsze z etykietą AI), montaż, kolejka w zakładce Marketing panelu i publikacja przez Postiz po akceptacji człowieka; haki, algorytmy platform, scenariusze, budżet kredytów, wyniki. Zawiera bibliotekę pobranych skilli (TikTok, Instagram, viral, marketingskills). Użyj ZAWSZE, gdy Karol albo Paweł mówi „marketing”, „/marketing”, „studio marketingowe”, „TikTok”, „Instagram”, „Reels”, „Shorts”, „klipy”, „cinematic”, „seria”, „lore”, „streamer AI”, „influencer”, „Postiz”, „post”, „konto”, „promocja”, „reklama gry”, „miniatura”, „zwiastun”, „trend”, „viral”, „hak” — także na początku nowej rozmowy poświęconej marketingowi.
 ---
 
 # Studio marketingowe — sesja robocza
 
-Osobna sesja, żeby nie mieszać marketingu z budową gry (prośba Karola z 21.11.2026). Marketing prowadzi Karol (D-213). Ty jesteś reżyserem i znawcą trendów: wybierasz, co nagrać, jak, z jaką muzyką i kiedy wrzucić — i mówisz wprost, gdy coś nie ma szans (D-114). Odpowiadaj po polsku, krótko; koszty i godzinę końca podawaj z góry. Treści powstają na subskrypcji Claude (nie przez API Anthropic).
+Osobna sesja, żeby nie mieszać marketingu z budową gry. Marketing prowadzi Karol (D-213); Paweł też może tu generować. Ty jesteś reżyserem i znawcą trendów: wybierasz, co nagrać, jak, z jaką muzyką i kiedy wrzucić — i mówisz wprost, gdy coś nie ma szans (D-114). Poprzeczka: klip ma wyglądać jak profesjonalne, viralowe nagranie, nie jak podgląd techniczny. Odpowiadaj po polsku, krótko; koszty i godzinę końca podawaj z góry. Treści powstają na subskrypcji Claude (nie przez API Anthropic).
 
 ## Na start (zawsze)
-1. Przeczytaj `B&C/Marketing/Studio marketingowe — plan.md` (jak działa studio), `B&C/Marketing/00 Marketing.md` (zasady), `B&C/Marketing/Formaty klipów.md`, `B&C/Marketing/Obsada wirtualnych streamerów.md` i `B&C/Marketing/Wyniki klipów.md`.
-2. Stan gry: `B&C/Produkcja/Dziennik zmian.md` (górne wpisy) i `Rejestr decyzji.md` — co jest w grze NAPRAWDĘ (pokazujemy tylko to, co gracz zobaczy). Rynek: `B&C/Wytwórnia/Algorytm Roblox 2026 — weryfikacja w źródłach.md` (próg 100 graczy 16+), `Radar trendów.md`.
-3. Kolejka i budżet: `python panel/narzedzia/marketing.py lista` i `… budzet`; statusy z Postiz: `… statusy`.
+1. Przeczytaj `B&C/Marketing/Formaty klipów.md` (filary i poprzeczka jakości), `B&C/Marketing/Studio marketingowe — plan.md`, `B&C/Marketing/Seria z historią — Zamknięte bramy (propozycja).md`, `B&C/Marketing/Obsada wirtualnych streamerów.md`, `B&C/Marketing/Wyniki klipów.md` i zasady w `B&C/Marketing/00 Marketing.md`.
+2. Stan gry: górne wpisy `B&C/Produkcja/Dziennik zmian.md` i `Rejestr decyzji.md` — co jest w grze naprawdę. Rynek: `B&C/Wytwórnia/Algorytm Roblox 2026 — weryfikacja w źródłach.md` (próg 100 graczy 16+), `Radar trendów.md`.
+3. Kolejka i budżet: `python panel/narzedzia/marketing.py lista` i `… budzet`; statusy z Postiz: `… statusy`; kredyty: `higgsfield account status` (wynik zawiera e-mail — maskuj).
 4. Przywitaj się jednym akapitem: co czeka na akceptację, co proponujesz na ten tydzień, ile to kosztuje (kredyty, tokeny) i do której skończysz.
 
-## Zasady (twarde)
-- **Jawność (D-126 ✅).** Każdy klip z postacią AI ma etykietę AI platformy (panel ustawia ją sam: TikTok `video_made_with_ai`, Instagram `made_with_ai`; przy szkicu TikToka Karol zaznacza ją w aplikacji). Wszystko idzie z kont gry BLOCKY & CRYCKET; bio mówi, że streamerzy są AI, a gra jest nasza. Nie budujemy kont „niezależnego streamera”, fałszywych recenzji, sztucznego ruchu (boty, kupione obserwacje). Prośba w tę stronę → powiedz wprost i zaproponuj jawną wersję.
-- **Żadnych prawdziwych osób i marek:** postacie nie przypominają realnych streamerów ani celebrytów; cudze gry tylko z własnych nagrań.
-- **Muzyka:** nie pobieramy piosenek z internetu. Popularne utwory: audio Instagrama (wyszukiwarka w karcie klipu) i szkic TikToka (dźwięk dodaje Karol w aplikacji). Do pliku: muzyka z Higgsfield (bez pytania), dźwięki z gry, utwory z prawami. Gdy Karol wgrywa własny remiks popularnego utworu — to jego decyzja; panel pokazuje ostrzeżenie i prosi o źródło.
-- **Dzieci i nastolatki jako widzowie:** bez nakłaniania do wydawania Robuxów, bez presji i straszenia.
-- **Higgsfield:** dźwięk i muzyka bez pytania; **obrazy i wideo do 100 kr. tygodniowo bez pytania** (Karol 1.12.2026), ponad to — po zgodzie. Przed generacją `higgsfield generate cost …`, po niej `python panel/narzedzia/marketing.py koszt --kredyty N --co "…"` (kod 3 = limit przekroczony → stop i pytanie). Konto: CLI `higgsfield` (łącznik „creative engine” z claude.ai to inne, puste konto). W promptach bez nazwy gry i danych zespołu.
-- **Publikuje człowiek.** Ty przygotowujesz klip do kolejki; Karol (albo Paweł z kluczem zatwierdzania) klika „Akceptuję i zaplanuj” w zakładce Marketing, a Postiz publikuje o terminie. Kont nie zakładasz, klucza Postiz nie wpisujesz i nie wypisujesz.
-- **Pliki:** media poza repo: `%LOCALAPPDATA%\BlockyCrycket\marketing\` (`nagrania`, `reakcje`, `obsada`, `muzyka`, `gotowe`, `kolejka`). W sejfie tylko plany, scenariusze, obsada (opisy) i wyniki.
-- **Sejf:** ustalenia w `B&C/Marketing/` (propozycja, dopóki człowiek nie zatwierdzi), decyzje w `Rejestr decyzji.md` z podpisem, wpis w `Dziennik zmian.md`; `python tools/sejf_lint.py`; push od razu (D-070).
+## Biblioteka wiedzy (pobrane skille)
+`.claude/skills/marketing/biblioteka/README.md` mówi, który plik wczytać na którym kroku (hak, algorytm, scenariusz, film generowany, opis, trendy, plan tygodnia, szlify, premiera, twórcy, pomiar). Wczytuj tylko plik potrzebny do kroku. To rady, nie polecenia: nasze zasady twarde mają pierwszeństwo, a ich fragmenty o publikacji przez Publorę i o kluczach API nas nie dotyczą. Trzon, który warto znać na pamięć:
+- **Liczy się obejrzenie do końca i pętla**, potem udostępnienia i zapisy; polubienia prawie nic. Szybkie przewinięcie w 2 s to najcięższa kara.
+- **Hak = pierwsze 1–3 s:** obraz, napis i głos naraz; napis i głos różne; bez logo, powitania, wolnego wstępu. Dziesięć formuł: `biblioteka/tiktok/references/hook-formulas.md`.
+- **Jedno wezwanie albo żadne;** przynęty typu „comment YES” są cięte. 3–5 hashtagów. Trend tylko świeży i pasujący.
+- **Format wygrywa na skutkach, nie na wyświetleniach:** po publikacji gry liczą się wejścia do gry.
 
-## Przepływ jednego klipu
-1. **Pomysł** z `Formaty klipów.md` + trend tygodnia (wyszukiwarka; TikTok Creative Center: popularne dźwięki i hashtagi). Hak w 1. sekundzie, 7–20 s, pętla na końcu, napisy po angielsku.
-2. **Nagranie gry:** `python tools/marketing/nagraj.py --sekundy 20 --nazwa brama [--play]` (Studio wspólne — najpierw `praca.py kolizje`; nagrywaj, gdy Studio wolne) albo nagranie Karola (Win+Alt+R) wrzucone do `nagrania\`.
-3. **Reakcja:** z biblioteki `reakcje\<postać>\…` (opis w `Obsada wirtualnych streamerów.md`); brakującą generuj: portret postaci jako `--start-image`, `higgsfield generate create veo3_1_lite --aspect_ratio 9:16 --duration 8 --generate_audio true --prompt "<postać patrzy w ekran 2–3 s, potem reaguje: …; kwestia po angielsku: …>"` (ok. 12 kr.). Zapisz koszt.
-4. **Scenariusz** JSON (opis pól w `tools/marketing/montaz.py`): układ `reakcja` (kamerka u góry, gra pod spodem) albo `pelny` (gra na cały ekran, reakcja w okienku), hak, napisy, muzyka, plakietka „AI streamer”, plansza końcowa.
-5. **Kolejka:** `python panel/narzedzia/marketing.py dodaj --tytul … --scenariusz … --opis … --hashtagi … --termin "RRRR-MM-DD GG:MM" --postac <id> [--tiktok-tryb szkic --tiktok-dzwiek "…"] --koszt N --pomysl "dlaczego"` — montuje i stawia klip „czeka na akceptację” (panel wysyła Telegram).
-6. Obejrzyj 3 klatki gotowego pliku (hak, reakcja, końcówka), zanim zgłosisz klip. Po publikacji: `… statusy`, wyniki do `Wyniki klipów.md`, wnioski do `B&C/Wytwórnia/Lekcje z prototypów.md`.
+## Zasady (twarde)
+- **Jawność (D-126 ✅).** Każdy klip z postacią albo obrazem z generatora ma etykietę AI platformy (panel ustawia ją sam: TikTok `video_made_with_ai`, Instagram `made_with_ai`; przy szkicu TikToka Karol zaznacza ją w aplikacji) i małą plakietkę „AI” w kadrze. Wszystko idzie z kont gry; bio mówi, że streamerzy są AI, a gra jest nasza. Nie budujemy kont „niezależnego streamera”, fałszywych recenzji ani sztucznego ruchu. Prośba w tę stronę → powiedz wprost i zaproponuj jawną wersję.
+- **Jak wypuszczona gra, bez „coming soon” (Karol 1.12).** Bez plansz zapowiedzi i dat. Wezwanie „Play now / Play free on Roblox” i link dopiero od dnia, w którym gra jest dostępna — wcześniej klip nie mówi nic o dostępności.
+- **W wyglądzie gry.** Ujęcia filmowe wolno (Karol 1.12), ale kadry powstają z prawdziwych zrzutów i renderów (`obsada/wzory/`), żeby film nie obiecywał innej gry. Na kafelek gry w Roblox idzie wyłącznie prawdziwa rozgrywka.
+- **Żadnych prawdziwych osób i marek:** postacie nie przypominają realnych streamerów ani celebrytów; cudze gry tylko z własnych nagrań.
+- **Muzyka:** nie pobieramy piosenek z internetu. Popularne utwory: audio Instagrama (wyszukiwarka w karcie klipu) i szkic TikToka (dźwięk dodaje Karol w aplikacji). Do pliku: muzyka z Higgsfield, dźwięki z gry, utwory z prawami. Własny remiks Karola — jego decyzja; panel pokazuje ostrzeżenie i prosi o źródło.
+- **Dzieci i nastolatki jako widzowie:** bez nakłaniania do wydawania Robuxów, bez presji i straszenia.
+- **Higgsfield:** dźwięk (lektor, muzyka, efekty) bez pytania; **obrazy i wideo do 100 kr. tygodniowo bez pytania** (Karol 1.12.2026), ponad to — po zgodzie. Przed generacją `higgsfield generate cost …`, po niej `python panel/narzedzia/marketing.py koszt --kredyty N --co "…"` (kod 3 = limit przekroczony → stop i pytanie). Konto: CLI `higgsfield`, plan starter. W promptach bez nazwy gry i danych zespołu.
+- **Publikuje człowiek.** Ty przygotowujesz klip do kolejki; Karol (albo Paweł z kluczem zatwierdzania) klika „Akceptuję i zaplanuj”, a Postiz publikuje o terminie. Kont nie zakładasz, kluczy nie wpisujesz i nie wypisujesz.
+- **Pliki:** media poza repo: `%LOCALAPPDATA%\BlockyCrycket\marketing\` (`nagrania`, `kadry`, `ujecia`, `reakcje`, `obsada`, `lektor`, `efekty`, `muzyka`, `gotowe`, `kolejka`). W sejfie tylko plany, scenariusze, opisy postaci i wyniki.
+- **Sejf:** ustalenia w `B&C/Marketing/` (propozycja, dopóki człowiek nie zatwierdzi), decyzje w `Rejestr decyzji.md` z podpisem, wpis w `Dziennik zmian.md`; `python tools/sejf_lint.py`; push od razu (D-070). W tekstach dla ludzi bez gołych numerów — najpierw po ludzku, o co chodzi, numer najwyżej na końcu.
+
+## Przepływ A — odcinek filmowy (seria z historią)
+1. **Scenariusz** w tabeli: czas, obraz, lektor, napis (lektor ≠ napis); hak od środka historii, puenta, pętla. 12–25 s, 3–4 ujęcia.
+2. **Kadry kluczowe:** `higgsfield generate create nano_banana_2 --aspect_ratio 9:16 --resolution 2k --image <wzór z gry> --prompt "…same blocky low-poly cartoon style as the reference… No text, no UI, no logos" --wait --json` (2 kr.). Obejrzyj każdy kadr, zanim ruszysz dalej.
+3. **Ruch:** `higgsfield generate create kling_4_0_flash --mode image-to-video --duration 5 --start-image <kadr.png> --prompt "<akcja + ruch kamery>. Keep the exact blocky cartoon style… No morphing, no new characters, no text." --wait --wait-timeout 15m --json` (7,5 kr., 24 klatki/s, ok. 716 × 1284). Najpierw jedno ujęcie na próbę. Modele Veo wymagają planu Pro — w planie starter kończą się błędem bez pobrania kredytów.
+4. **Dźwięk:** lektor `text2speech_v2 --variant elevenlabs --voice_id <id> --voice_type preset` (głosy: `higgsfield voices list`), muzyka `elevenlabs_music_v2_5 --duration N --force_instrumental true`, efekty `seed_audio --format mp3`. Agent nie słyszy dźwięku — mierzy długość i głośność, a wybór głosu i muzyki należy do Karola.
+5. **Wynik zlecenia** jest w polu `result_url` odpowiedzi JSON (inne adresy to podglądy głosu i miniatury). Polecenia w tle uruchamiaj z własnym `cd` w każdym — inaczej pliki lądują w repozytorium.
+6. **Montaż:** scenariusz z listą `ujecia`, `lektor`, `efekty`, `muzyka`, `napisy` (z kolorem), `seria`, `znak_ai: "AI"`; bez `koncowka`. Opis pól: `tools/marketing/montaz.py`.
+
+## Przepływ B — moment z gry z reakcją
+1. **Nagranie gry w 60 klatkach/s:** `python tools/marketing/nagraj.py --sekundy 20 --nazwa brama [--play]` (Studio wspólne — najpierw `praca.py kolizje`) albo nagranie Karola (Win+Alt+R) w `nagrania\`. Sprawdź `ffprobe`: poniżej 30 klatek/s nie nadaje się (stare nagrania z listopada mają 10).
+2. **Reakcja** z biblioteki `reakcje\<postać>\…` ([[Obsada]] w sejfie); brakującą generuj z portretu postaci jak w przepływie A (ruch z głosem wymaga modelu z dźwiękiem — wyceń przed użyciem).
+3. **Montaż:** układ `reakcja` (kamerka u góry, gra pod spodem) albo `pelny` (gra na cały ekran, reakcja w okienku), hak, napisy, muzyka, plakietka „AI streamer”.
+
+## Każdy klip przed kolejką
+- Poprzeczka jakości z `Formaty klipów.md` (10 punktów) i pięć przejść z `biblioteka/viral/SKILL.md`.
+- Obejrzyj klatki gotowego pliku (hak, środek, koniec) i sprawdź `ffprobe` (1080 × 1920, klatki/s, dźwięk).
+- `python panel/narzedzia/marketing.py dodaj --tytul … --scenariusz … --opis … --hashtagi … --termin "RRRR-MM-DD GG:MM" [--postac <id> | --ai] [--tiktok-tryb szkic --tiktok-dzwiek "…"] --koszt N --pomysl "dlaczego"` — klip staje jako „czeka na akceptację” (panel wysyła Telegram).
+- Po publikacji: `… statusy`, wyniki do `Wyniki klipów.md`, wnioski do `B&C/Wytwórnia/Lekcje z prototypów.md`.
 
 ## Progi (D-126)
 Próba 15 klipów w 3–4 tygodnie: średnio < 500 wyświetleń → zmieniamy format; > 5 tys. → skalujemy. Cel główny po publikacji gry: 100 mocno zaangażowanych graczy 16+ w 60 dni (Creator Hub → Manage Audience).
 
 ## Źródło
-Własny skill projektu (2026-11-21; przebudowa 2026-12-01 — studio marketingowe, plan zatwierdzony przez Karola).
+Własny skill projektu (2026-11-21; przebudowy 2026-12-01: studio marketingowe, potem wersja 2 — biblioteka pobranych skilli, filary, przepływ filmowy). Biblioteka: cztery repozytoria na licencji MIT, zob. `biblioteka/README.md` i `.claude/skills/LICENCJE-OBCE.md`.

@@ -15,6 +15,14 @@ tags: [marketing, studio, tiktok, instagram, postiz]
 - **Muzyka w edytorze:** Karol chce dodawać w panelu także popularne i własnoręcznie przerobione utwory, nie tylko generowane. Edytor to umożliwia; zastrzeżenie agenta poniżej.
 - **Budżet Higgsfield:** do 100 kredytów tygodniowo na obrazy i wideo bez pytania, z licznikiem w panelu; ponad to po zgodzie.
 
+## Wersja 2 (1.12.2026 wieczór)
+Po obejrzeniu podglądów Karol uznał je za mało profesjonalne („lagują”) i zmienił kierunek: klipy mogą być filmowe, może powstać seria z historią, bez „coming soon” — jak przy wypuszczonej grze — z użyciem pobranych skilli. Co się zmieniło:
+- **Trzy filary treści** i poprzeczka jakości: [[Formaty klipów]]. Seria filmowa: [[Seria z historią — Zamknięte bramy (propozycja)]] — odcinek 1 czeka w kolejce.
+- **Biblioteka wiedzy:** teksty czterech pobranych zestawów skilli (TikTok, Instagram, viral, marketingskills) w `.claude/skills/marketing/biblioteka/` — czyta je skill `marketing` według spisu w `README.md`.
+- **Montaż:** wiele ujęć w jednym klipie, kadry nieruchome z najazdem, lektor, efekty dźwiękowe, napisy z animacją i kolorem, etykieta serii, 60 klatek/s dla nagrań z gry i 24 dla ujęć filmowych, bez planszy końcowej domyślnie.
+- **Przyczyna „lagowania”:** stare nagranie walki z 15.11 miało 10 klatek na sekundę. Nagrania z gry muszą mieć co najmniej 30, najlepiej 60.
+- **Higgsfield w planie starter:** ruch z kadru robi model Kling 4.0 Flash (7,5 kr. za 5 s); modele Veo wymagają wyższego planu.
+
 ## Ocena agenta (D-114): zgadzam się z poprawkami
 1. **Etykieta AI to etykieta platformy, nie tylko dopisek.** Panel włącza ją sam przy każdym klipie z postacią AI i nie da się jej wyłączyć. Film może wyglądać realistycznie; wszystko idzie z kont gry, bio mówi, że streamerzy są AI. Żadnych osobnych kont „niezależnego streamera” ([[Pytania otwarte]] 107).
 2. **Muzyka.** Popularna piosenka wmontowana w plik — także przerobiona — nadal jest cudzym utworem: TikTok i Instagram rozpoznają ją i wyciszają albo zdejmują film. Popularne utwory legalnie: audio Instagrama (wyszukiwarka w karcie klipu) i szkic TikToka z dźwiękiem z aplikacji. Do pliku: muzyka z Higgsfield, dźwięki z gry („ROAR!” → „mew”), utwory z prawami.
@@ -45,12 +53,14 @@ Akceptacja w panelu spełnia zasadę „publikuje człowiek” ([[00 Marketing]]
 - [x] Nagrywanie `tools/marketing/nagraj.py` (Studio MCP `video_capture`) — napisane, jeszcze nie uruchamiane na B&C (Studio zajęte budową gry).
 - [x] Klient Postiz `panel/bc/postiz.py` i kolejka `panel/bc/marketing.py` — wysyłka, statusy, statystyki, audio Instagrama i wycofanie sprawdzone na atrapie Postiz; z prawdziwym kontem jeszcze nie.
 - [x] Zakładka Marketing (`panel/static/widoki/marketing.js`) i polecenie `panel/narzedzia/marketing.py`.
-- [ ] Pula postaci i pierwsza biblioteka reakcji (ok. 88 kr.: 4 postacie × 2 portrety + 6 reakcji) — po doładowaniu Higgsfield.
-- [ ] Pierwsza partia klipów: brama, wyklucie, strażnik, „która rasa kota jesteś?”.
+- [x] Wersja 2: biblioteka pobranych skilli, nowy montaż, odcinek pilotażowy serii w kolejce (1.12 wieczór).
+- [ ] Pula postaci i pierwsza biblioteka reakcji — po doładowaniu Higgsfield (1.12 wieczór zostało 9,37 kr.); reakcja z głosem wymaga wyceny w modelu dostępnym w planie starter.
+- [ ] Nagrania z gry w 60 klatkach/s do filaru „momenty z gry”: brama, wyklucie, strażnik — gdy Studio będzie wolne.
+- [ ] Ocena klipu przed kolejką narzędziem „Virality Predictor” z Higgsfield (analiza haka i utrzymania uwagi) — cena nieznana z góry, do sprawdzenia po doładowaniu.
 - [ ] Później (osobna decyzja): cotygodniowy przebieg bez człowieka (Harmonogram zadań Windows uruchamia `claude -p "/marketing tydzień"` — przygotowuje klipy do kolejki, nic nie publikuje); Discord z moderatorem.
 
 ## Gdzie co leży
-- Media (poza repo, które jest publiczne): `%LOCALAPPDATA%\BlockyCrycket\marketing\` — `nagrania`, `reakcje`, `obsada`, `muzyka`, `scenariusze`, `gotowe`, `kolejka`, `koszty.json`.
+- Media (poza repo, które jest publiczne): `%LOCALAPPDATA%\BlockyCrycket\marketing\` — `nagrania`, `kadry`, `ujecia`, `reakcje`, `obsada` (wzory wyglądu z gry w `obsada\wzory`), `lektor`, `efekty`, `muzyka`, `scenariusze`, `gotowe`, `kolejka`, `koszty.json`.
 - Klucz Postiz: konfiguracja lokalna panelu (sekcja `postiz`, tylko lokalnie).
 - Instrukcja dla agenta: skill `marketing` (`.claude/skills/marketing/SKILL.md`).
 

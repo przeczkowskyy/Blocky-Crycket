@@ -299,3 +299,17 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Pobrane 2026-12-01: marketing i interfejs (wszystkie MIT)
+
+Skopiowane ręcznie po przejrzeniu treści (bez instalatorów), na prośbę Karola. Pełne teksty licencji leżą przy kopiach.
+
+| Co | Gdzie w projekcie | Repozytorium | Commit | Licencja |
+|---|---|---|---|---|
+| teksty 8 skilli TikToka i materiały | `marketing/biblioteka/tiktok/` | https://github.com/sergebulaev/tiktok-skills | `ab832a179178b572ddfc6178356fdbafa208cdf1` | MIT, Copyright (c) 2026 Sergey Bulaev — `marketing/biblioteka/tiktok/LICENSE` |
+| teksty 9 skilli Instagrama i materiały | `marketing/biblioteka/instagram/` | https://github.com/sergebulaev/instagram-skills | `8311cf82a7c5d14c9b2670354033133c5db094b2` | MIT, Copyright (c) 2026 Sergey Bulaev — `marketing/biblioteka/instagram/LICENSE` |
+| `create-viral-content` z materiałami | `marketing/biblioteka/viral/` | https://github.com/aaaronmiller/create-viral-content | `aba6705d6257bab6042dde9a914b63a38227afe4` | MIT według pola `license` w `SKILL.md` i tabeli w README (autor: ice-ninja); repozytorium nie ma pliku LICENSE |
+| 29 z 52 skilli `marketingskills` (same teksty) | `marketing/biblioteka/marketingskills/` | https://github.com/coreyhaines31/marketingskills | `68882ca594fc09dccb6385118df4b06ded66a26e` | MIT, Copyright (c) 2025 Corey Haines — `marketing/biblioteka/marketingskills/LICENSE` |
+| skill `ui-ux-pro-max` (dane, wyszukiwarka; bez testów) | `ui-ux-pro-max/` | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill (`.claude/skills/ui-ux-pro-max`) | `4229fa16b124c69762646bc0ad8eb5bb83dff072` | MIT, Copyright (c) 2024 Next Level Builder — `ui-ux-pro-max/LICENSE` |
+
+Zmiany względem oryginałów: z pakietów TikToka i Instagrama pominięto kod (`lib/`, `scripts/`), testy i obrazy, a główny `SKILL.md` pakietu ma nazwę `PAKIET.md`; z `marketingskills` pominięto pliki inne niż `.md`, oceny (`evals/`) i 23 skille spoza tematu; w `ui-ux-pro-max` pominięto `scripts/tests/`, a na końcu `SKILL.md` dopisano sekcję „Źródło”. Teksty marketingowe nie są osobnymi skillami — czyta je skill `marketing` według `marketing/biblioteka/README.md`.
