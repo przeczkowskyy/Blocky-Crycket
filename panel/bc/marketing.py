@@ -426,6 +426,44 @@ def wycofaj(kid, kto):
         return zapisz(k)
 
 
+# --------------------------------------------------------------------------- podsumowanie (kafel na jednym ekranie)
+_konta_pamiec = {"kiedy": None, "dane": None}                  # ostatnio widziane konta Postiz: {"tiktok": bool, "instagram": bool}
+
+
+def _zapamietaj_konta(lista_kont):
+    _konta_pamiec.update(kiedy=rdzen.teraz(), dane={p: bool(postiz.konto_dla(p, lista_kont)) for p in PLATFORMY})
+
+
+def podsumowanie():
+    """Zwięzły stan marketingu dla kafla: ile klipów czeka, najnowszy klip, budżet kredytów w tygodniu, Postiz.
+    Bez zapytań do sieci — stan kont pochodzi z ostatniego sprawdzenia (pętla w tle co 10 min albo okno „Konta”)."""
+    klipy = lista()
+    liczby = {}
+    for k in klipy:
+        liczby[k.get("stan")] = liczby.get(k.get("stan"), 0) + 1
+    najnowszy = max(klipy, key=lambda k: k.get("utworzono") or "", default=None)
+    b = budzet()
+    wyswietlenia = 0
+    for k in klipy:
+        for m in (k.get("wyniki") or {}).values():
+            for nazwa, v in m.items():
+                if isinstance(v, (int, float)) and re.search(r"views|impressions|plays", nazwa, re.I):
+                    wyswietlenia += int(v)
+    return {
+        "czeka": liczby.get("do_akceptacji", 0),
+        "do_poprawy": liczby.get("do_poprawy", 0),
+        "zaplanowane": liczby.get("zaplanowany", 0) + liczby.get("wysylanie", 0),
+        "opublikowane": liczby.get("opublikowany", 0),
+        "bledy": liczby.get("blad", 0),
+        "wyswietlenia": wyswietlenia,
+        "najnowszy": ({kk: skrot(najnowszy).get(kk) for kk in ("id", "tytul", "stan", "stan_opis", "utworzono", "termin",
+                                                                 "miniatura", "czas_s", "ai")} if najnowszy else None),
+        "budzet": {"wydane": b["wydane"], "limit": b["limit"], "zostalo": b["zostalo"], "od": b["od"]},
+        "postiz": {"skonfigurowany": postiz.skonfigurowany(), "konta": _konta_pamiec["dane"],
+                   "sprawdzono": _konta_pamiec["kiedy"]},
+    }
+
+
 # --------------------------------------------------------------------------- tło: statusy i powiadomienia
 def _petla():
     while not _tlo["stop"].wait(60):
@@ -443,6 +481,11 @@ def _petla():
             _tlo["powiadomione"].update(k["id"] for k in czeka)
             if time.time() - _tlo["ostatnie_statusy"] > 600:
                 _tlo["ostatnie_statusy"] = time.time()
+                if postiz.skonfigurowany():
+                    try:
+                        _zapamietaj_konta(postiz.konta())
+                    except postiz.BladPostiz as e:
+                        rdzen.log("marketing: konta Postiz: %s" % e.komunikat)
                 odswiez_statusy()
         except Exception as e:                                 # noqa: BLE001
             rdzen.log("marketing: pętla w tle: %r" % e)
@@ -775,6 +818,7 @@ def _post_klucz(z):
         konta = postiz.konta()
     except postiz.BladPostiz as e:
         return {"zapisany": True, "dziala": False, "blad": e.komunikat}
+    _zapamietaj_konta(konta)
     return {"zapisany": True, "dziala": True, "konta": konta}
 
 
@@ -786,6 +830,7 @@ def _get_konta(z):
         lst = postiz.konta()
     except postiz.BladPostiz as e:
         raise BladHTTP(502, e.komunikat)
+    _zapamietaj_konta(lst)
     wybrane = {p: (postiz.konto_dla(p, lst) or {}).get("id") for p in PLATFORMY}
     return {"skonfigurowany": True, "konta": lst, "wybrane": wybrane}
 
@@ -805,6 +850,7 @@ def _get_audio_ig(z):
 
 def zarejestruj(app):
     app.dodaj("GET", "/api/marketing", _get_lista)
+    app.dodaj("GET", "/api/marketing/podsumowanie", lambda z: podsumowanie())
     app.dodaj("GET", "/api/marketing/klip/<id>", _get_klip)
     app.dodaj("GET", "/api/marketing/klip/<id>/wideo", lambda z: _plik_klipu(z, "wideo"))
     app.dodaj("GET", "/api/marketing/klip/<id>/miniatura", lambda z: _plik_klipu(z, "miniatura"))

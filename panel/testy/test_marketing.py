@@ -58,6 +58,21 @@ class TestMarketing(unittest.TestCase):
         self.assertEqual(napisy[0], {"od": 1.5, "do": 3.0, "tekst": "B", "kolor": "zolty", "y": 370})
         self.assertEqual(napisy[1], {"od": 4.0, "do": 5.0, "tekst": "C"})
 
+    def test_podsumowanie(self):
+        k = marketing.nowy_klip({"tytul": "Najnowszy do kafla", "postac": "x"})
+        k["stan"] = "do_akceptacji"
+        k["utworzono"] = "2099-01-01T00:00:00+01:00"          # inne testy tworzą klipy w tej samej sekundzie
+        k["wyniki"] = {"tiktok": {"Views": 1200.0, "Likes": 5.0, "_kiedy": "x"}}
+        marketing.zapisz(k)
+        p = marketing.podsumowanie()
+        self.assertGreaterEqual(p["czeka"], 1)
+        self.assertEqual(p["najnowszy"]["tytul"], "Najnowszy do kafla")
+        self.assertGreaterEqual(p["wyswietlenia"], 1200)
+        self.assertEqual(set(p["budzet"]), {"wydane", "limit", "zostalo", "od"})
+        self.assertIn("skonfigurowany", p["postiz"])
+        marketing._zapamietaj_konta([{"id": "1", "typ": "tiktok", "wylaczone": False}])
+        self.assertEqual(marketing.podsumowanie()["postiz"]["konta"], {"tiktok": True, "instagram": False})
+
     def test_gosc_nie_zmienia(self):
         k = marketing.nowy_klip({"tytul": "Y"})
         for fn in (marketing._post_edycja, marketing._post_akceptuj, marketing._post_odrzuc, marketing._post_muzyka):
