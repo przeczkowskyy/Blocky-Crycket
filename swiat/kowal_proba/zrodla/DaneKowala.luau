@@ -45,6 +45,7 @@ return {
 		progi = { rzadki = 3, straznik = 5, maks = 6 },
 		szansa = { zwykly = 0.1, rzadki = 0.3, straznik = 0.5 },
 		ochrona = 10,
+		wlaczony = true,
 	},
 	statystyki = {
 		{ id = "bron", nazwa = "Weapon" },
@@ -7027,5 +7028,5 @@ return {
 			},
 		},
 	},
-	skrot = "0903449af4d4",
+	skrot = "a0e62a81105e",
 }

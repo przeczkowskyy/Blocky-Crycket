@@ -13,6 +13,7 @@
 
 	Łup przedmiotów: wygraną poznajemy po przyroście atrybutu gracza TokenyKrainy_<kraina> (pisze go StanGracza przy
 	pokazaniu łupu); przyrost 1..D.lup.progi.maks → ranga (zwykły / rzadki / strażnik) → L.lup (Random serwera).
+	D.lup.wlaczony = false (ustawienia.json → lup.wlaczony, D-214) wyłącza ten łup; tokeny dalej są śledzone.
 	Nowy przedmiot od razu zakładamy w przymierzalni (gdy jest), zapas czeka na rozbiórkę.
 
 	Zdalne/Kuznia (RemoteFunction): InvokeServer(akcja, id?) → { ok, powod?, tekst?, widok? }
@@ -268,6 +269,9 @@ local function zmianaTokenow(gracz, nazwa)
 	local roznica = n - (stare or 0)
 	if stare == nil and roznica > D.lup.progi.maks then
 		return -- wczytanie albo zbiór wielu walk: punkt wyjścia bez losowania
+	end
+	if D.lup.wlaczony == false then
+		return -- D-214: łup przedmiotów wyłączony w ustawieniach (z potworów składniki kuźni, swiat/kuznia)
 	end
 	local ranga = L.ranga(D, roznica)
 	if ranga then
