@@ -257,7 +257,8 @@ def polozenie_kuzni(U):
     bx, bz = kz["srodek_bazar"]
     kz["srodek_swiat"] = [X0 + bx, kz["y_podlogi"], Z0 + bz]
     from kuznia import PODLOGA
-    e = _swiat(kz, (kz["punkt_e"][0], 1.2, kz["punkt_e"][1]))
+    # 1.12.2026: wysokość punktu E z ustawień (dawniej 1,2 — przy nogach, poza ekranem, gdy kamera oparta o słup)
+    e = _swiat(kz, (kz["punkt_e"][0], kz.get("wysokosc_e", 1.2), kz["punkt_e"][1]))
     kowal = _swiat(kz, (kz["kowal"][0], PODLOGA, kz["kowal"][1]))
     return kz, e, kowal, (X0, Z0)
 

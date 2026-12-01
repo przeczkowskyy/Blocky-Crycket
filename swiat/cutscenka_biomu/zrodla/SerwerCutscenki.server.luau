@@ -22,6 +22,8 @@
 		6. zdalne Zdalne/ZdarzeniaCutscenki: serwer → klient "pytaj" (id, biom) | "start" (id) | "przerwij" (id);
 		   klient → serwer "gotowy" | "gotowe" (id) | "odmowa" (id, powód) | "koniec" (id, pominięta) — sprawdzane typy,
 		   id bieżącej cutscenki i limit wiadomości. Cutscenkę dostaje tylko gracz, który wszedł (FireClient);
+		   od 1.12.2026 także klient → serwer "zamow" (id krainy) i odpowiedź serwer → klient "zamowienie" (id, zgoda):
+		   scenka bramy prosi o przelot krainy za bramą zaraz po otwarciu (jedna sekwencja, Karol 30.11);
 		7. uchwyt Sygnaly/SterowanieCutscenki (BindableFunction, serwer): "stan" | "gracz", kto | "odtworz", kto, biom |
 		   "zapomnij", kto, biom? | "oznacz", kto, biom. Dla ludzi bez kodu: atrybut kontenera Odtworz = "las" |
 		   "bagno" | "dzungla" ustawiony w widoku serwera odtwarza cutscenkę wszystkim graczom i sam się czyści.
@@ -291,6 +293,19 @@ zdarzenia.OnServerEvent:Connect(function(gracz, polecenie, id, dodatek)
 	end
 	if polecenie == "gotowy" then
 		s.gotowy = true
+		return
+	end
+	if polecenie == "zamow" then
+		-- przelot zaraz po otwarciu bramy (1.12.2026, Karol 30.11: otwarcie bramy i przelot to jedna sekwencja): klient
+		-- bramy prosi o przelot krainy za bramą; gramy go jak „odtworz”, ale tylko krainy, którą ten pakiet przejął,
+		-- do której gracz ma prawo wejścia i której przelotu jeszcze nie widział — „widział” zapisuje automat jak zwykle
+		local b = if type(id) == "string" then biomWedlugId[id] else nil
+		local zgoda = b ~= nil and aktywne[b.id] == true and s.gotowy and s.automat.faza == "brak" and s.wymus == nil
+			and not widzial(gracz, b) and (b.wymaganie == nil or gracz:GetAttribute(b.wymaganie) == true)
+		if zgoda then
+			s.wymus = b.id
+		end
+		zdarzenia:FireClient(gracz, "zamowienie", if b then b.id else "", zgoda)
 		return
 	end
 	if type(id) ~= "number" or id ~= s.automat.id or id <= 0 then

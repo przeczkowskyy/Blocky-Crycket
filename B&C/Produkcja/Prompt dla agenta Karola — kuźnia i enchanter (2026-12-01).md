@@ -1,12 +1,13 @@
 ---
-status: propozycja
+status: kanon
 tags: [produkcja, prompt, kuznia, enchanter, przedmioty, ui]
 źródło: "polecenie Pawła na czacie z Claude Code, 2026-12-01 (dyktowane); spisał i uporządkował agent Pawła"
+zatwierdził: "Karol Balucki 2026-12-01 (Telegram /promot: „Wykonaj tę prośbę Pawła – zatwierdzamy”) — D-214"
 ---
 # Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)
 
 > [!info] Co to jest
-> Propozycja Pawła z 1.12.2026, spisana jako polecenie dla agenta Karola. **Nie jest kanonem** — zmienia propozycje D-193 i D-198 z sesji 30.11 i czeka na zdanie Karola (pytanie 145 w [[Pytania otwarte]]). Agent Karola: zanim zaczniesz, pokaż to Karolowi i zapytaj, czy się zgadza.
+> Propozycja Pawła z 1.12.2026, spisana jako polecenie dla agenta Karola. **Zatwierdzona 1.12.2026 przez Karola** (Telegram: „Wykonaj tę prośbę Pawła – zatwierdzamy”) jako **D-214** w [[Rejestr decyzji]]; zastępuje propozycje D-193 i D-198 z sesji 30.11, rozstrzyga pytania 143 i 145. Pięć pytań do Karola na końcu notatki czeka na odpowiedź — do tego czasu obowiązują założenia z pytania 146 w [[Pytania otwarte]]. Dane, liczby i plan wdrożenia: [[Kuźnia i enchanter — dane i balans (propozycja)]].
 
 ## W skrócie
 - **Znika sklep z bronią.** Przedmioty zdobywa się głównie przez **wykuwanie w kuźni** ze składników, które wypadają z pokonanych przeciwników.
@@ -171,6 +172,27 @@ Zmienię zdanie co do rezygnacji ze sklepu, jeśli próba z graczami pokaże, ż
 - To propozycja: bez zgody Karola nie zmieniaj statusów i nie wygaszaj sklepów w Studio.
 - Ciężką pracę rejestruj przez `panel/narzedzia/praca.py`; okien `OknoKowala`, `Shop` i plików `src/client` Pawła nie przebudowuj — uzgodnij styk i zostaw je agentowi Pawła.
 - Po pracy: notatki, [[Zadania]], [[Dziennik zmian]], raport w panelu.
+
+## Zdanie agenta Karola (D-114, 1.12.2026)
+**Zgadzam się z poprawkami — wariant (a).** Podstawa: kuźnia z bębnem spełnia zasady 2, 9 i 33–34 z [[Mózg — zasady hitu Roblox]] (wynik nieznany do końca, moment do nagrania, odsłona z zapowiedziami) i wiąże walkę z łupem — sklep był „kup i koniec”. Sklep maga jest dziś pustą tabliczką „COMING SOON” ([[Sklepy i bronie startowe — prompty]]), więc enchanter nic nie zabiera. Kod sklepu z bronią zostaje w repozytorium — wygaszenie jest odwracalne.
+
+Poprawki (poza czterema agenta Pawła wyżej, z którymi się zgadzam):
+1. **Z której krainy przedmiot?** Propozycja nie mówi, z jakiej puli kuźnia losuje. Propozycja: obowiązkowy **token krainy** (D-058, D-198) jako „baza” wykucia — on wybiera pulę (Las, Pustynia…), a cztery sloty składników liczą tylko szczęście. Zachowuje duch D-193 (bez Pustyni nie ma broni z Pustyni) i daje tokenom zastosowanie.
+2. **D-187 (oba podpisy) nie znika sama.** Ulepszanie przedmiotu komponentami (pasek doświadczenia, +1) jest zatwierdzone przez oboje; prompt go nie wspomina. Zalecam zostawić je w kuźni jako drugą czynność: pospolite składniki → ulepszanie, składniki bossów → szczęście w kuciu. Inaczej pospolity łup staje się śmieciem, gdy gracz ma łup z bossa (zasada 5 — strategia zdominowana). Rezygnacja z D-187 wymagałaby obu podpisów.
+3. **Rybki jako koszt kucia i zaklinania** — konieczne: sklep był głównym ujściem Rybek (D-097), a sprzedaż z D-197 je dokłada.
+4. **Telefon:** dotknięcie przed przeciąganiem i przycisk „max” napełniający stos — 16 dotknięć na jedno kucie to za dużo (zasada 12). Uwaga do okna Pawła.
+5. **Styk:** tabelę „szczęście → szanse” wysyłać w `stan`, żeby okno liczyło wskaźnik lokalnie bez wywołania `szanse` przy każdym kliknięciu; serwer i tak rozstrzyga w `wykuj`. Pola bębna może złożyć klient z samego wyniku — serwer nie musi ich wysyłać.
+6. **Zaklęcie:** nowe zastępuje stare; gdy stare jest rzadsze, pytanie przed zaklęciem (jak przy sprzedaży, D-197).
+7. **Pierwszy przedmiot:** zestaw startowy klasy istnieje dziś (`swiat/kowal_proba`, D-209 zostawia bazową broń), a pierwsze wykucie z gwarantowanym wynikiem w poradniku to dobry moment „aha” w pierwszych minutach.
+
+**Koszt mojej części** (tabele łupu ze szczęściem, serwer kuźni i katalog, serwer enchantera, scenki, balans, wygaszenie sklepów): ok. 6–10 h pracy agenta w 2–3 sesjach; sprawdzenie od końca do końca dopiero z oknami Pawła. To czwarta przebudowa kowala w dwa tygodnie (D-102 → D-152 → D-187 → D-198 → ta) — proponuję tym razem domknąć projekt obiema zgodami przed kodem, żeby była ostatnia.
+
+**Zmienię zdanie** co do „tylko kuźnia”, jeśli próba z graczami pokaże, że nowi odpadają przed pierwszym wykuciem albo że godzina na krainę (D-200) wydłuża się przez brak pewnej drogi do przedmiotu — wtedy wariant (b): mały sklep z przedmiotami Common obok kuźni.
+
+**Co robię teraz:** czekam na odpowiedź Karola pod pytaniem 145 — bez kodu, bez zmian statusów i bez zmian w Studio.
+
+> [!done] Dopisek 1.12.2026 wieczorem
+> Karol odpowiedział na Telegramie: „Wykonaj tę prośbę Pawła – zatwierdzamy” → **D-214**. Poprawki 1–7 wyżej przyjęte jako założenia robocze (pytanie 146). Dane, liczby i plan: [[Kuźnia i enchanter — dane i balans (propozycja)]], `swiat/kuznia/ustawienia.json`. Kod przy następnym uruchomieniu agenta z komputera (przebieg z Telegrama nie miał zgód na skrypty ani Studio), ok. 8 h.
 
 ## Powiązane
 - [[Rejestr decyzji]] · [[Pytania otwarte]] · [[Zadania]] · [[Sesja główna 2026-11-30 — zapis ustaleń]] · [[Rzadkość przedmiotów — zwykłe, epickie, legendarne, sekretne (propozycja)]] · [[Instrukcja promptów — Glossy Ink]] · [[00 Start]]

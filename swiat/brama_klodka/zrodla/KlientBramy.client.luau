@@ -208,7 +208,7 @@ local function graj()
 				stan.zamek = S.zbudujZamek(D, b)
 			end
 			S.odtworz(D, b, stan.zamek, { kontener = kontener, przed = function() sterowaniePostaci(false) end,
-				po = function() sterowaniePostaci(true) end })
+				po = function() sterowaniePostaci(true) end, przelot = D.przelot })
 		end)
 		if not ok then
 			warn(P .. "scenka: " .. tostring(blad))
@@ -374,7 +374,7 @@ local function scenkaKrola()
 	stan.krolScena = true
 	kontener:SetAttribute("KrolScenaStart", os.clock())
 	local ok, wynik = pcall(KR.graj, D, b, stan.krol, {
-		zamek = stan.zamek, kontener = kontener, sterowanie = sterowaniePostaci,
+		zamek = stan.zamek, kontener = kontener, sterowanie = sterowaniePostaci, przelot = D.przelot,
 		prosOKlucz = function()
 			zdarzenia:FireServer("kluczOdKrola")
 			return czekajAtrybut(A.klucz, 4)

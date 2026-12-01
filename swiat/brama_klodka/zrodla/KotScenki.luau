@@ -11,6 +11,8 @@
 		Kot.W_PIESCI — klucz w pięści względem części łapy (główka wzdłuż −Z, lico wzdłuż −Y)
 		Kot.kino() → k; Kot.kinoKoniec(k) — tryb kinowy: dwa czarne pasy u góry i u dołu ekranu (jak przy otwieraniu
 		jajka, Paweł 29.11: „taki tryb kinowy… dwa paski czarne”); nazwa GUI zaczyna się od „Brama”, więc schowajGui go nie chowa
+		Kot.przelotDostepny(kraina), Kot.przelot(kraina) → przelot kamery przez krainę za bramą jako ciąg dalszy scenki
+		bramy (1.12.2026, Karol 30.11: otwarcie i przelot to jedna sekwencja; przelot gra pakiet swiat/cutscenka_biomu)
 ]]
 local Players = game:GetService("Players")
 local KSP = game:GetService("KeyframeSequenceProvider")
@@ -362,6 +364,81 @@ function Kot.pokazGui(lista)
 			g.Enabled = true
 		end
 	end
+end
+
+------------------------------------------------------------------ przelot przez krainę zaraz po otwarciu bramy
+-- Karol, sesja główna 30.11.2026: otwarcie bramy i przelot kamery przez krainę za nią (D-077, pakiet
+-- swiat/cutscenka_biomu, Workspace/CutscenkaBiomu) to JEDNA sekwencja. Scenka bramy nie oddaje kamery graczowi:
+-- zostawia ją na ostatnim ujęciu (atrybut kamery PrzelotPoBramie = id krainy — klient cutscenki przyjmuje wtedy kamerę
+-- Scriptable zamiast odmówić) i prosi serwer cutscenki o przelot („zamow”). Serwer sprawdza prawo wejścia i „widział”,
+-- zapisuje „widział” (przy wejściu do krainy przelot się nie powtórzy) i gra przelot jak przy pierwszym wejściu; po nim
+-- kamerę za plecy gracza oddaje klient cutscenki. Pasy kinowe, E i drążek zostają wyłączone przez całą sekwencję
+-- (zwalnia je scenka bramy po powrocie). Pomijanie bez zmian: decyduje przełącznik pakietu cutscenki.
+Kot.PRZEKAZANIE = "PrzelotPoBramie"
+
+local function cutscenka()
+	local c = workspace:FindFirstChild("CutscenkaBiomu")
+	local z = c and c:FindFirstChild("Zdalne")
+	z = z and z:FindFirstChild("ZdarzeniaCutscenki")
+	if c and z and z:IsA("RemoteEvent") then
+		return c, z
+	end
+	return nil, nil
+end
+
+-- czy przelot tej krainy może zagrać od razu (pakiet stoi, przejął krainę, klient gotowy, nic innego nie trwa)
+function Kot.przelotDostepny(kraina): boolean
+	local c = cutscenka()
+	return type(kraina) == "string" and c ~= nil and c:GetAttribute("Przejmuje_" .. kraina) == true
+		and c:GetAttribute("KlientGotowy") == true and c:GetAttribute("KlientTrwa") ~= true
+end
+
+-- przelot krainy jako ciąg dalszy scenki bramy (kamera Scriptable na ostatnim ujęciu, Heartbeat scenki odłączony).
+-- true = przelot zagrał i kamera jest już za graczem (Custom); false = przelotu nie ma (brak pakietu, już obejrzany,
+-- odmowa serwera albo klienta) — wtedy kamerę oddaje scenka bramy jak dotąd.
+function Kot.przelot(kraina): boolean
+	if not Kot.przelotDostepny(kraina) then
+		return false
+	end
+	local c, z = cutscenka()
+	local kam = workspace.CurrentCamera
+	local odp: boolean? = nil
+	local pol = z.OnClientEvent:Connect(function(polecenie, a, b)
+		if polecenie == "zamowienie" and a == kraina then
+			odp = b == true
+		end
+	end)
+	kam:SetAttribute(Kot.PRZEKAZANIE, kraina)
+	local ok, zagral = pcall(function()
+		z:FireServer("zamow", kraina)
+		local t0 = os.clock()
+		while odp == nil and os.clock() - t0 < 3 do
+			task.wait()
+		end
+		if odp ~= true then
+			return false
+		end
+		-- klient cutscenki przejmuje kamerę (zasłona) po uspokojeniu serwera (0,5 s) i pytaniu
+		t0 = os.clock()
+		while c.Parent and c:GetAttribute("KlientTrwa") ~= true and os.clock() - t0 < 6 do
+			task.wait()
+		end
+		if c:GetAttribute("KlientTrwa") ~= true then
+			return false
+		end
+		t0 = os.clock()
+		while c.Parent and c:GetAttribute("KlientTrwa") == true and os.clock() - t0 < 90 do
+			task.wait(0.1)
+		end
+		return true
+	end)
+	pol:Disconnect()
+	kam:SetAttribute(Kot.PRZEKAZANIE, nil)
+	if not ok then
+		warn("[KotScenki] przelot " .. tostring(kraina) .. ": " .. tostring(zagral))
+	end
+	-- kamera już u gracza tylko wtedy, gdy klient cutscenki ją oddał (Custom) — inaczej oddaje scenka bramy
+	return ok and zagral == true and workspace.CurrentCamera.CameraType == Enum.CameraType.Custom
 end
 
 return Kot

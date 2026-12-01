@@ -1,19 +1,23 @@
 --[[
 	KlientBramKrain — bramy na końcu krain u klienta (Script, RunContext = Client, w kontenerze Workspace/BramyKrain;
 	budowa: swiat/bramy_krain/zbuduj.py). Propozycja 29.11.2026 (polecenie Pawła: animacje otwierania pozostałych bram
-	w duchu Bramy Leśnej, „każdy boss wyrzuca klucz do następnej bramy”). Wariant odwracalny: pakiety krain bez zmian,
+	w duchu Bramy Leśnej); przebieg od 1.12.2026 (Karol, sesja główna 30.11): klucz nie trafia do gracza, brama otwiera
+	się sama po strażniku, razem z przelotem przez krainę za bramą. Wariant odwracalny: pakiety krain bez zmian,
 	usunięcie kontenera przywraca dzisiejsze bramy.
 
+	Sygnał: wygraną rozstrzyga serwer pasa krainy — ustawia atrybut gracza strażnika (np. PokonalStraznikaLasu = true).
 	Dla każdej bramy z DaneBramKrain.bramy (mapa i dane z kontenera gry krainy):
-		• strażnik niepokonany (atrybut gracza, np. PokonalStraznikaLasu ≠ true): na wrotach kłódka i łańcuch krainy
-		  z Blendera (żaba Bagna, wąż Dżungli) zamiast żółtego klocka;
-		• gracz pokonał strażnika W TEJ sesji: KlientPasa chowa wrota (jak dotąd), a tu w ich miejscu stoją lokalne kopie
-		  z kłódką i niewidzialną zaporą; po walce (kamera znów za graczem) strażnik „wyrzuca” klucz — klucz spada na
-		  ziemię przed kotem i tam leży (stan „lezy”); gdy gracz podejdzie do klucza, kot go podnosi („podnosi” → „niesie”);
-		  gdy kot z kluczem podejdzie pod bramę — scenka otwarcia (ScenkaKrainy.scenka); pod bramą bez klucza — klucz
-		  sam leci do łapy tuż przed scenką (Paweł 29.11: „dropi klucz… postać zbierze sobie ten klucz i wsadza go do dziury”);
-		• strażnik pokonany wcześniej (atrybut już przy wejściu): wrota stoją otwarte (kopie na zawiasach), bez kłódki.
-	Haczyki testowe: Sygnaly/SterowanieKlienta ("stan" · "klucz", id · "podnies", id · "scenka", id · "zamknij", id).
+		• strażnik niepokonany: na wrotach kłódka i łańcuch krainy z Blendera (żaba Bagna, wąż Dżungli) zamiast klocka;
+		• strażnik pokonany W TEJ sesji, gdy gracz jest w tej krainie: KlientPasa chowa wrota (jak dotąd), a tu w ich
+		  miejscu stoją lokalne kopie z kłódką i niewidzialną zaporą (stan „czeka”). Gdy gracz nie walczy i nie ogląda
+		  innej scenki (kamera za graczem od D.scena.spokoj_s s, bez przelotu, chmur i blokady walki) i jest w krainie
+		  bramy (prostokąt DanePasa.wejscie), gra jedna sekwencja (ScenkaKrainy.otwarcie): kamera przecina na bramę bez
+		  względu na odległość, kłódka pęka, wrota się otwierają, zaraz potem przelot przez krainę za bramą (serwer
+		  cutscenki zapisuje „widział”), kamera wraca za gracza. Gracz poza krainą (np. teleport zaraz po wygranej) —
+		  sekwencja czeka na jego powrót;
+		• strażnik pokonany wcześniej (atrybut już przy wejściu albo postęp wczytany z zapisu, gdy gracz jest poza tą
+		  krainą): wrota stoją otwarte (kopie na zawiasach), bez kłódki i bez sekwencji.
+	Haczyki testowe: Sygnaly/SterowanieKlienta ("stan" · "sekwencja", id · "zamknij", id).
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	script.Parent:Destroy()
@@ -35,10 +39,10 @@ local function daneKrainy(cfg)
 	return { dymek = D.dymek, dzwieki = D.dzwieki, modele = cfg.modele, teksty = D.teksty, scena = D.scena }
 end
 
--- id → { cfg, Dk, b, o, stan, od = czas }; stan: "zamknieta" | "czeka_na_klucz" | "klucz" (wyrzut trwa) | "lezy" (klucz na
--- ziemi) | "podnosi" | "niesie" | "scenka" | "otwarta"
+-- id → { cfg, Dk, b, o, stan, od = czas }; stan: "zamknieta" | "czeka" (strażnik pokonany, sekwencja przed nami) |
+-- "sekwencja" | "otwarta"
 local bramy = {}
-local W_TRAKCIE = { klucz = true, podnosi = true, scenka = true }
+local trwa = false -- sekwencja jednej z bram w toku (dwie naraz nigdy)
 
 local function pokonany(cfg)
 	return gracz:GetAttribute(cfg.atrybut) == true
@@ -62,20 +66,43 @@ local function ustaw(w, stan)
 	kontener:SetAttribute("Brama_" .. w.cfg.id, stan)
 end
 
--- gracz przy bramie / arenie tej krainy (przegląd 30.11.2026): świeża wygrana i wyrzut klucza tylko tutaj — postęp
--- wczytany z zapisu przy wejściu do gry (gracz w miasteczku) albo klucz po szybkim teleporcie nie grają scenek daleko
-local BLISKO_BRAMY = 140
-local function przyBramie(w): boolean
+local function pozycja(): Vector3?
 	local hrp = gracz.Character and gracz.Character:FindFirstChild("HumanoidRootPart")
-	if not (hrp and hrp:IsA("BasePart") and w.b) then
+	return if hrp and hrp:IsA("BasePart") then hrp.Position else nil
+end
+
+-- gracz w krainie tej bramy (prostokąt wejścia z DanePasa; bez niego — 140 st od przedbramia, jak dawniej)
+local function wKrainie(w): boolean
+	local p = pozycja()
+	if not (p and w.b) then
 		return false
 	end
-	local p = hrp.Position
-	return Vector3.new(p.X - w.b.przed.X, 0, p.Z - w.b.przed.Z).Magnitude <= BLISKO_BRAMY
+	local r = w.b.DP.wejscie
+	if type(r) == "table" and r.x1 then
+		return p.X >= math.min(r.x1, r.x2) and p.X <= math.max(r.x1, r.x2) and p.Z >= math.min(r.z1, r.z2)
+			and p.Z <= math.max(r.z1, r.z2)
+	end
+	return Vector3.new(p.X - w.b.przed.X, 0, p.Z - w.b.przed.Z).Magnitude <= 140
+end
+
+local function otwarte(w)
+	SK.zdejmij(w.o)
+	w.o = nil
+	local ok, o = pcall(function()
+		local o = { folder = Instance.new("Folder"), schowane = {}, korpus = {}, ogniwa = {}, skrzydla = {} }
+		o.folder.Name = "BramaKrainy_" .. w.cfg.id
+		o.folder.Parent = workspace
+		SK.skrzydla(w.b, o, "otwarte")
+		return o
+	end)
+	if ok then
+		w.o = o
+	end
+	ustaw(w, "otwarta")
 end
 
 local function odswiez(w)
-	if W_TRAKCIE[w.stan] then
+	if w.stan == "sekwencja" or w.stan == "czeka" then
 		return
 	end
 	-- do wczytania profilu atrybuty Pokonal* są jeszcze false — nie oceniamy bram (inaczej postęp z zapisu wyglądał
@@ -102,37 +129,13 @@ local function odswiez(w)
 		end
 		ustaw(w, "zamknieta")
 	elseif w.stan == nil then
-		-- strażnik pokonany wcześniej: wrota stoją otwarte, bez kłódki i łańcucha
-		local ok, o = pcall(function()
-			local o = { folder = Instance.new("Folder"), schowane = {}, korpus = {}, ogniwa = {}, skrzydla = {} }
-			o.folder.Name = "BramaKrainy_" .. w.cfg.id
-			o.folder.Parent = workspace
-			SK.skrzydla(b, o, "otwarte")
-			return o
-		end)
-		if ok then
-			w.o = o
-		end
-		ustaw(w, "otwarta")
-	elseif w.stan == "zamknieta" and przyBramie(w) then
-		-- strażnik pokonany teraz: kopie zamkniętych wrót z kłódką i zaporą, klucz po walce
+		otwarte(w) -- strażnik pokonany wcześniej: wrota stoją otwarte, bez kłódki i łańcucha
+	elseif w.stan == "zamknieta" and wKrainie(w) and w.o then
+		-- strażnik pokonany teraz: kopie zamkniętych wrót z kłódką i zaporą; sekwencja, gdy będzie spokój
 		pcall(SK.skrzydla, b, w.o, "zamkniete")
-		ustaw(w, "czeka_na_klucz")
+		ustaw(w, "czeka")
 	elseif w.stan == "zamknieta" then
-		-- pokonany, ale gracz daleko od bramy (np. postęp wczytany z zapisu): wrota od razu otwarte, bez scenki
-		SK.zdejmij(w.o)
-		w.o = nil
-		local ok, o = pcall(function()
-			local o = { folder = Instance.new("Folder"), schowane = {}, korpus = {}, ogniwa = {}, skrzydla = {} }
-			o.folder.Name = "BramaKrainy_" .. w.cfg.id
-			o.folder.Parent = workspace
-			SK.skrzydla(b, o, "otwarte")
-			return o
-		end)
-		if ok then
-			w.o = o
-		end
-		ustaw(w, "otwarta")
+		otwarte(w) -- pokonany, ale gracz poza krainą (np. postęp wczytany z zapisu w miasteczku): bez sekwencji
 	end
 end
 
@@ -145,61 +148,58 @@ for _, cfg in D.bramy do
 	end)
 end
 
-local function graj(w, co)
-	if W_TRAKCIE[w.stan] then
+local function graj(w)
+	if trwa or w.stan == "sekwencja" or not przygotuj(w) then
 		return false
 	end
-	if not przygotuj(w) then
-		return false
-	end
+	trwa = true
 	if not w.o then
 		w.o = SK.nakladka(w.b, w.Dk)
 	end
-	if co == "klucz" then
-		SK.skrzydla(w.b, w.o, "zamkniete")
-		ustaw(w, "klucz")
-		local ok = pcall(SK.wyrzutKlucza, w.b, w.Dk, w.o, kontener)
-		ustaw(w, if not ok then "czeka_na_klucz" elseif w.o.lezy then "lezy" else "niesie")
-		return ok
-	elseif co == "podnies" then
-		if not (w.o.klucz and w.o.lezyPoz) then
-			return false
-		end
-		ustaw(w, "podnosi")
-		local ok = pcall(SK.podnies, w.b, w.Dk, w.o, kontener)
-		ustaw(w, "niesie")
-		return ok
-	end
-	ustaw(w, "scenka")
-	local ok, wynik = pcall(SK.scenka, w.b, w.Dk, w.o, kontener)
+	SK.skrzydla(w.b, w.o, "zamkniete")
+	ustaw(w, "sekwencja")
+	local ok, wynik = pcall(SK.otwarcie, w.b, w.Dk, w.o, kontener)
 	if not ok then
-		warn(P .. "scenka " .. w.cfg.id .. ": " .. tostring(wynik))
+		warn(P .. "sekwencja " .. w.cfg.id .. ": " .. tostring(wynik))
+		pcall(SK.skrzydla, w.b, w.o, "otwarte")
+		workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
 	end
 	ustaw(w, "otwarta")
+	trwa = false
 	return ok and wynik
 end
 
--- pętla: po walce wyrzut klucza, z kluczem pod bramą — scenka otwarcia
+-- spokój: kamera za graczem, żywa postać, bez przelotu krainy, przejścia przez chmury i blokady walki
+local function zajety(): boolean
+	local kam = workspace.CurrentCamera
+	local hum = gracz.Character and gracz.Character:FindFirstChildOfClass("Humanoid")
+	if kam.CameraType ~= Enum.CameraType.Custom or not hum or hum.Health <= 0 then
+		return true
+	end
+	if gracz:GetAttribute("BlokadaWalki") == true then
+		return true
+	end
+	local c = workspace:FindFirstChild("CutscenkaBiomu")
+	if c and c:GetAttribute("KlientTrwa") == true then
+		return true
+	end
+	local ch = workspace:FindFirstChild("TeleportChmury")
+	return ch ~= nil and ch:GetAttribute("Trwa") == true
+end
+
+-- pętla: strażnik pokonany, gracz w krainie i spokój od D.scena.spokoj_s s — sekwencja otwarcia z przelotem
 local spokojOd = os.clock()
 RunService.Heartbeat:Connect(function()
-	local kam = workspace.CurrentCamera
-	local hrp = gracz.Character and gracz.Character:FindFirstChild("HumanoidRootPart")
-	if kam.CameraType ~= Enum.CameraType.Custom or not hrp then
+	if trwa or zajety() then
 		spokojOd = os.clock()
 		return
 	end
 	for _, w in bramy do
-		if w.stan == "czeka_na_klucz" and os.clock() - spokojOd > D.scena.spokoj_s and os.clock() - w.od > D.scena.spokoj_s
-			and przyBramie(w) then -- klucz wylatuje od strażnika tylko przy jego bramie
-			task.spawn(graj, w, "klucz")
-		elseif (w.stan == "niesie" or w.stan == "lezy") and w.b and os.clock() - w.od > 0.5 then
-			local d = Vector3.new(hrp.Position.X - w.b.przed.X, 0, hrp.Position.Z - w.b.przed.Z).Magnitude
-			local lp = w.o and w.o.lezyPoz
-			if w.stan == "lezy" and lp and (Vector3.new(hrp.Position.X - lp.X, 0, hrp.Position.Z - lp.Z).Magnitude <= SK.PODNIESIENIE) then
-				task.spawn(graj, w, "podnies") -- gracz podszedł do leżącego klucza
-			elseif d <= D.scena.start_zasieg then
-				task.spawn(graj, w, "scenka") -- (bez klucza w łapie: scenka najpierw ściąga klucz z ziemi)
-			end
+		if w.stan == "czeka" and os.clock() - spokojOd > D.scena.spokoj_s and os.clock() - w.od > D.scena.spokoj_s
+			and os.clock() - (w.proba or 0) > 1 and wKrainie(w) then
+			w.proba = os.clock() -- najwyżej jedna próba na sekundę (np. gdy brama jeszcze się nie wczytała)
+			task.spawn(graj, w)
+			break
 		end
 	end
 end)
@@ -215,18 +215,16 @@ task.spawn(function()
 	end
 end)
 
--- haczyki testowe: "stan" → opis bram (z położeniem leżącego klucza); "klucz", id → wyrzut klucza od razu; "podnies", id →
--- podniesienie od razu; "scenka", id → scenka otwarcia od razu; "zamknij", id → brama znów zamknięta u klienta (nakładka od
--- nowa, bez względu na atrybut — tylko do prób)
+-- haczyki testowe: "stan" → opis bram; "sekwencja", id → sekwencja otwarcia od razu (bez czekania na spokój);
+-- "zamknij", id → brama znów zamknięta u klienta, jak tuż po wygranej (nakładka od nowa, stan „czeka” — sekwencja
+-- ruszy sama przy spokoju; tylko do prób, bez względu na atrybut)
 sterowanie.OnInvoke = function(co, id)
 	if co == "stan" then
 		local w = {}
 		for k, x in bramy do
-			local lp = x.o and x.o.lezyPoz
-			w[k] = { stan = x.stan, mapa = x.b ~= nil, pokonany = pokonany(x.cfg), klucz = x.o ~= nil and x.o.klucz ~= nil,
+			w[k] = { stan = x.stan, mapa = x.b ~= nil, pokonany = pokonany(x.cfg), wKrainie = wKrainie(x),
 				przed = if x.b then { x.b.przed.X, x.b.przed.Y, x.b.przed.Z } else nil,
-				lezy = if (lp and x.o.lezy) then { lp.X, lp.Y, lp.Z } else nil,
-				etap = kontener:GetAttribute("BramaKrainyEtap") }
+				zapora = x.o ~= nil and x.o.zapora ~= nil, etap = kontener:GetAttribute("BramaKrainyEtap") }
 		end
 		return w
 	end
@@ -234,8 +232,8 @@ sterowanie.OnInvoke = function(co, id)
 	if not w then
 		return false
 	end
-	if co == "klucz" or co == "podnies" or co == "scenka" then
-		task.spawn(graj, w, co)
+	if co == "sekwencja" then
+		task.spawn(graj, w)
 		return true
 	elseif co == "zamknij" then
 		SK.zdejmij(w.o)
@@ -245,7 +243,7 @@ sterowanie.OnInvoke = function(co, id)
 		if przygotuj(w) then
 			w.o = SK.nakladka(w.b, w.Dk)
 			SK.skrzydla(w.b, w.o, "zamkniete")
-			ustaw(w, "czeka_na_klucz")
+			ustaw(w, "czeka")
 		end
 		return true
 	end
