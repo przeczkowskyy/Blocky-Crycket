@@ -12,6 +12,10 @@ const proby = [
   // treść po komendzie
   ["odpowiedź: zostaje wariant pierwszy z trzema tierami", "odpowiedz"], ["zapisz odpowiedź kuźnię prowadzi Paweł", "odpowiedz"],
   ["do poprawy: za ciemne niebo i brak konturu chmur przy samym horyzoncie", "popraw"],
+  // przełączanie pokojów
+  ["pokaż plan", "pokoj"], ["Pokaż harmonogram.", "pokoj"], ["przejdź do marketingu", "pokoj"], ["wróć do sesji", "pokoj"],
+  ["otwórz wytwórnię", "pokoj"], ["pokaż dziś", "pokoj"], ["cały panel", "calosc"], ["pokaż całość", "calosc"],
+  ["pokaż mi proszę ten plan który wczoraj ustaliliśmy razem z Pawłem", null],
   // zwrot do agenta pozwala na dłuższe zdanie
   ["agent, zastanowiliśmy się i to akceptujemy bez żadnych zmian", "akceptuj"],
   // zwykła rozmowa NIE może niczego zapisać
@@ -30,6 +34,9 @@ const tresci = [
   [r("odpowiedź: zostaje wariant pierwszy").reszta, "zostaje wariant pierwszy"],
   [r("do poprawy: za ciemne niebo").reszta, "za ciemne niebo"],
   [(r("do poprawy") || {}).reszta, undefined],
+  [r("pokaż harmonogram").reszta, "plan"], [r("przejdź do marketingu").reszta, "marketing"], [r("wróć do sesji").reszta, "sesja"],
+  [r("otwórz wytwórnię").reszta, "wytwornia"], [r("pokaż dziś").reszta, "dzis"], [r("agent, pokaż plan gry").reszta, "plan"],
+  [r("agent, pokaż nam teraz proszę plan gry"), null],          // czasownik i pokój muszą stać obok siebie
 ];
 for (const [jest, ma] of tresci) {
   if (jest !== ma) { zle += 1; console.log("BŁĄD treści:", JSON.stringify(jest), "(oczekiwano", JSON.stringify(ma) + ")"); }

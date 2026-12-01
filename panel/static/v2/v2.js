@@ -1,7 +1,7 @@
 // Panel v2 — jeden ekran („mapa studia”): pięć pokojów, kamera wlatuje w pokój (D-217, D-220).
 // Czyta te same trasy GET co dotychczasowy panel (działa też w lustrze tylko do czytania); zapisuje tylko decyzje o raportach.
 import { api, plik, enc, STATYCZNY } from "../wspolne/api.js";
-import { Sluch, mow, ucisz, maMowe, maSluch, rozpoznajKomende } from "./glos.js";
+import { Sluch, mow, ucisz, maMowe, maSluch, rozpoznajKomende, ustawSilnikMowy, odtworz, podzielNaZdania } from "./glos.js";
 import { Rozmowa, mozliwosci } from "../wspolne/rozmowa.js";
 
 const POKOJE = {
@@ -25,7 +25,7 @@ const STARE_RAPORTY_MS = 3 * DOBA;                             // raporty czekaj
 const stan = { d: null, m: null, gra: "wszystkie", otwarty: null, sprawa: 0, licznik: 0, wizyta: null,
   prowadzi: false, sluch: null, sluchStan: "", napisy: [], czeka: null, dzialMowiony: null,
   scena: { jest: null, wersja: 0, moja: 0, zapisy: null, obce: null }, zdanie: null, zdanieCzekam: null,
-  rozmowa: null, pokoj: null };
+  rozmowa: null, pokoj: null, glos: "", glosy: null };
 const $ = (id) => document.getElementById(id);
 const plansza = $("plansza"), widok = $("widok"), przewijak = $("przewijak"), szczegol = $("szczegol"), mapka = $("mapka");
 const sasiadL = $("sasiad-l"), sasiadP = $("sasiad-p");
@@ -389,7 +389,6 @@ function otworz(id, odRazu) {
 }
 function zamknij() {
   if (!stan.otwarty) return;
-  if (stan.prowadzi) prowadz(false);
   const id = stan.otwarty, moje = ++stan.licznik;
   stan.otwarty = null;
   szczegol.classList.remove("widac");
@@ -475,12 +474,68 @@ async function rozmowaAkcja(co) {
 }
 
 // ---------------------------------------------------------------- agent prowadzi: mówi, słucha, zapisuje po 5 sekundach
+// Głos agenta: neuronowe głosy Microsoftu z serwera panelu (jak w Saga Studio), głos przeglądarki albo cisza.
+function wyborGlosu() {
+  const g = stan.glosy, opcje = [["wyl", "wyłączony (agent pisze, nie mówi)"]]
+    .concat(g && g.dostepna ? g.glosy.map((x) => [x.id, x.nazwa]) : []).concat(maMowe() ? [["przegladarka", "głos przeglądarki (słaby)"]] : []);
+  return '<div class="wiersz"><label class="podpis" for="glos-wybor">Głos agenta</label><select id="glos-wybor" class="wybor">' +
+    opcje.map((o) => '<option value="' + o[0] + '"' + (o[0] === stan.glos ? " selected" : "") + ">" + e(o[1]) + "</option>").join("") +
+    '</select><button type="button" class="guzik drugi maly" data-proba-glosu>Posłuchaj</button></div>' +
+    (g && g.dostepna ? '<span class="mono">Głosy Microsoftu: tekst wypowiedzi agenta trafia do usługi Microsoftu.</span>' : "");
+}
+const nagrania = new Map();                                     // "głos|zdanie" -> Promise<Blob> (pobrane albo w drodze)
+function pobierzMowe(zdanie) {
+  const klucz = stan.glos + "|" + zdanie;
+  if (!nagrania.has(klucz)) {
+    if (nagrania.size > 60) nagrania.delete(nagrania.keys().next().value);
+    const kto = (() => { try { return localStorage.getItem("bc.kto") || ""; } catch (err) { return ""; } })();
+    const naglowki = { "X-BC": "1", "Content-Type": "application/json" };
+    if (kto) naglowki["X-BC-Kto"] = encodeURIComponent(kto);
+    const obietnica = fetch("/api/sesje/mowa", { method: "POST", headers: naglowki, credentials: "same-origin", cache: "no-store",
+      body: JSON.stringify({ tekst: zdanie.slice(0, 590), glos: stan.glos }) }).then((r) => { if (!r.ok) throw new Error("głos " + r.status); return r.blob(); });
+    obietnica.catch(() => nagrania.delete(klucz));
+    nagrania.set(klucz, obietnica);
+  }
+  return nagrania.get(klucz);
+}
+/** Zaczyna pobierać głos dla wypowiedzi, zanim agent zacznie ją mówić (np. następna sprawa w kolejce). */
+function przygotujMowe(tekst) {
+  if (!stan.prowadzi || !stan.glos || stan.glos === "wyl" || stan.glos === "przegladarka") return;
+  podzielNaZdania(tekst).forEach((z) => { pobierzMowe(z).catch(() => {}); });
+}
+async function mowaSerwera(zdanie) {
+  try {
+    return await odtworz(await pobierzMowe(zdanie));
+  } catch (err) {
+    if (!stan.glosBlad) { stan.glosBlad = true; grzanka("Głos agenta z serwera nie odpowiada — agent pisze dalej bez głosu.", true); }
+    return false;
+  }
+}
+function ustawGlos(id, bezZapisu) {
+  const serwerowe = stan.glosy && stan.glosy.dostepna ? stan.glosy.glosy.map((x) => x.id) : [];
+  stan.glos = id === "przegladarka" || id === "wyl" || serwerowe.indexOf(id) >= 0 ? id : serwerowe.length ? "marek" : "wyl";
+  stan.glosBlad = false;
+  ustawSilnikMowy(stan.glos === "przegladarka" ? null : stan.glos === "wyl" ? () => Promise.resolve(false) : mowaSerwera);
+  if (!bezZapisu) { try { localStorage.setItem("bc.v2.glos", stan.glos); } catch (err) { /* nic */ } }
+}
+async function wczytajGlosy() {
+  stan.glosy = STATYCZNY ? null : await pobierz("/api/sesje/mowa");
+  let zapamietany = "";
+  try { zapamietany = localStorage.getItem("bc.v2.glos") || ""; } catch (err) { /* nic */ }
+  ustawGlos(zapamietany, true);
+  if (stan.otwarty === "sesja") pokaz("sesja", true);
+}
+function idzDo(id) {                                            // agent (albo komenda głosem) pokazuje pokój obu osobom
+  if (id) otworz(id); else zamknij();
+  wyslijScene({ pokoj: id || "" });
+}
+
 function panelAgenta() {
   const opis = !stan.prowadzi ? "Agent czeka. Włącz prowadzenie, a zacznie mówić i słuchać."
     : stan.sluchStan === "brak_zgody" ? "Brak zgody na mikrofon — agent mówi, ale Was nie słyszy. Decyzje klikacie."
     : !maSluch() ? "Ta przeglądarka nie rozpoznaje mowy — agent mówi, decyzje klikacie. Słuchanie działa w Chrome i Edge."
     : "Agent mówi i słucha.";
-  return '<section class="blok"><h3>Agent</h3><div class="pole"><span class="podpis">' + e(opis) + '</span><div id="napisy" class="napisy"></div><div id="czeka"></div><div id="zdanie"></div>' +
+  return '<section class="blok"><h3>Agent</h3><div class="pole"><span class="podpis">' + e(opis) + "</span>" + wyborGlosu() + '<div id="napisy" class="napisy"></div><div id="czeka"></div><div id="zdanie"></div>' +
     '<span class="mono">Słuchanie na żywo to rozpoznawanie mowy przeglądarki: dźwięk trafia do jej producenta (Google albo Microsoft).</span></div></section>';
 }
 function odswiezAgenta() {
@@ -522,7 +577,7 @@ async function wyslijScene(zmiana) {
   } catch (err) { if (err.status === 404) stan.scena.jest = false; }   // starszy serwer: bez wspólnej sceny
 }
 async function sprawdzScene() {
-  if (STATYCZNY || stan.scena.jest === false || stan.otwarty !== "sesja" || document.hidden || !stan.m) return;
+  if (STATYCZNY || stan.scena.jest === false || (stan.otwarty !== "sesja" && !stan.prowadzi) || document.hidden || !stan.m) return;
   let s;
   try { s = await api("/api/sesje/scena", { czas: 8000 }); } catch (err) { if (err.status === 404) stan.scena.jest = false; return; }
   stan.scena.jest = true;
@@ -547,8 +602,13 @@ async function sprawdzScene() {
     if (s.wersja !== stan.scena.moja && s.sprawa) {
       const i = stan.m.sprawy.findIndex((x) => x.id === s.sprawa);
       const pisane = $("odp-tekst");
-      if (i >= 0 && i !== stan.sprawa && !(pisane && pisane.value)) { stan.sprawa = i; pokaz("sesja", true); zapowiedz(); return; }
+      if (i >= 0 && i !== stan.sprawa && !(pisane && pisane.value)) { stan.sprawa = i; if (stan.otwarty === "sesja") pokaz("sesja", true); zapowiedz(); return; }
     }
+  }
+  if (typeof s.pokoj === "string") {                           // agent drugiej osoby pokazał inny pokój — idziemy za nim
+    const znany = stan.scena.pokoj;
+    stan.scena.pokoj = s.pokoj;
+    if (znany !== undefined && s.pokoj !== znany && s.wersja !== stan.scena.moja && (stan.otwarty || "") !== s.pokoj) { if (s.pokoj) otworz(s.pokoj); else zamknij(); }
   }
   if (zmianaObcej) odswiezAgenta();
 }
@@ -558,7 +618,10 @@ function zapowiedz() {
   if (!s) { mow("To wszystko. Tyle mi wystarczy, dziękuję."); prowadz(false); return; }
   const wstep = s.dzial !== stan.dzialMowiony ? "Dział: " + s.dzial + ". " : "";
   stan.dzialMowiony = s.dzial;
-  mow(wstep + kwestia(s));
+  const wypowiedz = wstep + kwestia(s), nastepna = stan.m.sprawy[stan.sprawa + 1];
+  przygotujMowe(wypowiedz);
+  mow(wypowiedz);
+  if (nastepna) przygotujMowe((nastepna.dzial !== s.dzial ? "Dział: " + nastepna.dzial + ". " : "") + kwestia(nastepna));
 }
 function krok(n) { ustawSprawe(stan.sprawa + n); wyslijScene({ sprawa: (stan.m.sprawy[stan.sprawa] || {}).id || "" }); zapowiedz(); }
 function cofnij(glosem) {
@@ -587,6 +650,8 @@ function zaplanuj(opis, wykonaj) {
 function komenda(k) {
   const s = stan.m.sprawy[stan.sprawa];
   if (k.typ === "cofnij") { cofnij(true); return; }
+  if (k.typ === "pokoj") { idzDo(k.reszta); return; }
+  if (k.typ === "calosc") { idzDo(""); return; }
   if (k.typ === "stop") { prowadz(false); return; }
   if (k.typ === "dalej") { krok(1); return; }
   if (k.typ === "wstecz") { krok(-1); return; }
@@ -614,12 +679,16 @@ function prowadz(wlacz) {
     stan.dzialMowiony = null;
     const razem = stan.m.sprawy.length, rap = stan.m.licz.raporty;
     const wstep = "Cześć. " + odmiana(razem, "Czeka jedna sprawa", "Czekają " + razem + " sprawy", "Czeka " + razem + " spraw") + ": raporty " + rap + ", pytania " + (razem - rap) + ". Zaczynam.";
-    if (maMowe()) mow(wstep).then((doKonca) => { if (doKonca) zapowiedz(); }); else zapowiedz();
+    if (stan.glos !== "przegladarka" || maMowe()) {
+      przygotujMowe(wstep);
+      mow(wstep).then((doKonca) => { if (doKonca) zapowiedz(); });
+    } else zapowiedz();
   } else {
     ucisz();
     if (stan.sluch) stan.sluch.stop();
     if (stan.czeka) { clearInterval(stan.czeka.zegar); stan.czeka = null; }
   }
+  $("agent-pasek").hidden = !stan.prowadzi;
   if (stan.otwarty === "sesja") pokaz("sesja", true);
 }
 window.bcSymulujMowe = (tekst) => naMowe({ tekst: String(tekst), koncowy: true });   // do prób bez mikrofonu (konsola przeglądarki)
@@ -675,6 +744,7 @@ szczegol.addEventListener("click", (ev) => {
   else if (ev.target.closest("[data-prowadz]")) prowadz(!stan.prowadzi);
   else if (ev.target.closest("[data-cofnij]")) cofnij(false);
   else if (ev.target.closest("[data-zdanie]")) poprosOZdanie();
+  else if (ev.target.closest("[data-proba-glosu]")) mow("Cześć, tu agent panelu. Tak brzmi ten głos.");
   else if (ev.target.closest("[data-rozmowa]")) rozmowaAkcja(ev.target.closest("[data-rozmowa]").dataset.rozmowa);
   else if (ev.target.closest("[data-odpowiedz]")) zapiszOdpowiedz(($("odp-tekst") || {}).value);
   else if (dec) decyzja(dec.dataset.decyzja);
@@ -682,6 +752,8 @@ szczegol.addEventListener("click", (ev) => {
   else if (sprawa) { ustawSprawe(Number(sprawa.dataset.sprawa)); wyslijScene({ sprawa: (stan.m.sprawy[stan.sprawa] || {}).id || "" }); zapowiedz(); }
 });
 $("wstecz").addEventListener("click", zamknij);
+$("agent-pasek").addEventListener("click", () => prowadz(false));
+szczegol.addEventListener("change", (ev) => { if (ev.target.id === "glos-wybor") ustawGlos(ev.target.value); });
 mapka.addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) otworz(b.dataset.do); });
 [sasiadL, sasiadP].forEach((b) => b.addEventListener("click", () => otworz(b.dataset.do)));
 $("gry").addEventListener("click", (ev) => {
@@ -713,6 +785,7 @@ window.addEventListener("resize", () => { if (stan.otwarty) celujOdRazu(stan.otw
   tyk();
   setInterval(tyk, 20000);
   await odswiez(true);
+  wczytajGlosy();
   const zHasha = location.hash.slice(1);
   if (POKOJE[zHasha]) otworz(zHasha, true);
   setTimeout(() => { try { localStorage.setItem("bc.v2.wizyta", new Date().toISOString()); } catch (err) { /* nic */ } }, 45000);

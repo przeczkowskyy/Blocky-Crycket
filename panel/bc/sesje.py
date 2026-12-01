@@ -1566,7 +1566,8 @@ def _t_zaproponuj(z):
 # decyzji. Tylko w pamięci serwera — to podpowiedź dla drugiej osoby, nie zapis: decyzje o raportach i odpowiedzi na
 # pytania idą zwykłymi trasami, z podpisem osoby, która je podjęła.
 _scena_lock = threading.Lock()
-_SCENA = {"wersja": 0, "sprawa": "", "kto": "", "czas": None, "czeka": None, "zapisy": 0, "zdanie_sprawa": ""}
+_SCENA = {"wersja": 0, "sprawa": "", "kto": "", "czas": None, "czeka": None, "zapisy": 0, "zdanie_sprawa": "", "pokoj": ""}
+POKOJE_SCENY = ("", "dzis", "sesja", "wytwornia", "plan", "marketing")   # "" = cała plansza
 RX_SPRAWA = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$")
 SCENA_MAX_OPIS = 240
 SCENA_MAX_SEKUND = 15
@@ -1587,10 +1588,12 @@ def scena():
     return s
 
 
-def ustaw_scene(kto, sprawa=None, czeka=_BEZ_ZMIANY, zapisano=False):
+def ustaw_scene(kto, sprawa=None, czeka=_BEZ_ZMIANY, zapisano=False, pokoj=_BEZ_ZMIANY):
     """Zmienia scenę. `sprawa` = identyfikator sprawy na scenie; `czeka` = {opis, sekundy} (ktoś odlicza zapis) albo
     None (koniec odliczania); `zapisano` = ktoś właśnie zapisał decyzję — inni mają odświeżyć dane."""
     nowe_czeka = _BEZ_ZMIANY
+    if pokoj is not _BEZ_ZMIANY and pokoj not in POKOJE_SCENY:
+        raise BladHTTP(400, "Nieznany pokój panelu")
     if sprawa is not None and (not isinstance(sprawa, str) or (sprawa and not RX_SPRAWA.match(sprawa))):
         raise BladHTTP(400, "Niepoprawny identyfikator sprawy")
     if czeka is None:
@@ -1607,6 +1610,8 @@ def ustaw_scene(kto, sprawa=None, czeka=_BEZ_ZMIANY, zapisano=False):
     with _scena_lock:
         if sprawa is not None:
             _SCENA["sprawa"] = sprawa
+        if pokoj is not _BEZ_ZMIANY:
+            _SCENA["pokoj"] = pokoj                            # pokój, który agent pokazuje obu osobom
         if nowe_czeka is not _BEZ_ZMIANY:
             _SCENA["czeka"] = nowe_czeka
         if zapisano:
@@ -1616,6 +1621,97 @@ def ustaw_scene(kto, sprawa=None, czeka=_BEZ_ZMIANY, zapisano=False):
         _SCENA["kto"] = kto
         _SCENA["czas"] = rdzen.teraz()
     return scena()
+
+
+# --------------------------------------------------------------------------- głos agenta (edge-tts, jak w Saga Studio)
+# Neuronowe głosy Microsoft Edge przez pakiet edge-tts. Pakiet jest opcjonalny: bez niego trasa odpowiada 503, a ekran
+# zostaje przy głosie przeglądarki albo milczy. Tekst wypowiedzi idzie do usługi Microsoftu — dlatego głos włącza
+# człowiek. Pliki MP3 leżą w danych lokalnych (RUNTIME/mowa), klucz = skrót głosu i tekstu, więc powtórki są natychmiast.
+GLOSY_MOWY = collections.OrderedDict([
+    ("marek", ("pl-PL-MarekNeural", "Marek (polski)")),
+    ("zofia", ("pl-PL-ZofiaNeural", "Zofia (polski)")),
+    ("andrew", ("en-US-AndrewMultilingualNeural", "Andrew (wielojęzyczny)")),
+    ("brian", ("en-US-BrianMultilingualNeural", "Brian (wielojęzyczny)")),
+    ("ava", ("en-US-AvaMultilingualNeural", "Ava (wielojęzyczna)")),
+    ("emma", ("en-US-EmmaMultilingualNeural", "Emma (wielojęzyczna)")),
+])
+MOWA_MAX_ZNAKOW = 600
+MOWA_PLIKI_MAX = 400
+
+
+def mowa_dostepna():
+    try:
+        import edge_tts  # noqa: F401
+        return True
+    except Exception:
+        return False
+
+
+def _kat_mowy():
+    return os.path.join(rdzen.RUNTIME, "mowa")
+
+
+def _syntezuj(tekst, glos_uslugi, cel):
+    # osobna funkcja, bo testy ją podstawiają; edge-tts jest asynchroniczny, a trasa działa we własnym wątku
+    import asyncio
+    import edge_tts
+    asyncio.run(edge_tts.Communicate(tekst, glos_uslugi).save(cel))
+
+
+def _sprzataj_mowe(kat):
+    try:
+        pliki = sorted((os.path.join(kat, n) for n in os.listdir(kat) if n.endswith(".mp3")), key=os.path.getmtime)
+    except OSError:
+        return
+    for p in pliki[:-MOWA_PLIKI_MAX] if len(pliki) > MOWA_PLIKI_MAX else []:
+        try:
+            os.remove(p)
+        except OSError:
+            pass
+
+
+def mowa(tekst, glos):
+    # ścieżka pliku MP3 z wypowiedzią `tekst` głosem `glos` (klucz z GLOSY_MOWY)
+    if not isinstance(tekst, str) or not tekst.strip():
+        raise BladHTTP(400, "Brak tekstu do powiedzenia")
+    tekst = " ".join(tekst.split())
+    if len(tekst) > MOWA_MAX_ZNAKOW:
+        raise BladHTTP(400, "Tekst do powiedzenia jest za długi (najwyżej %d znaków)" % MOWA_MAX_ZNAKOW)
+    if glos not in GLOSY_MOWY:
+        raise BladHTTP(400, "Nieznany głos")
+    if not mowa_dostepna():
+        raise BladHTTP(503, "Na tym komputerze nie ma pakietu edge-tts — głos agenta z serwera jest niedostępny.",
+                       kod="brak_mowy")
+    kat = _kat_mowy()
+    os.makedirs(kat, exist_ok=True)
+    cel = os.path.join(kat, hashlib.sha1((glos + "|" + tekst).encode("utf-8")).hexdigest()[:24] + ".mp3")
+    if os.path.isfile(cel) and os.path.getsize(cel) > 200:
+        return cel
+    tmp = "%s.%s.tmp" % (cel, secrets.token_hex(4))
+    try:
+        _syntezuj(tekst, GLOSY_MOWY[glos][0], tmp)
+        if not os.path.isfile(tmp) or os.path.getsize(tmp) <= 200:
+            raise RuntimeError("pusty plik dźwięku")
+        os.replace(tmp, cel)
+    except Exception as e:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        rdzen.log("sesje: głos agenta nie powstał (%s)" % e)
+        raise BladHTTP(502, "Usługa głosu nie odpowiedziała. Spróbuj za chwilę.", kod="mowa_blad")
+    _sprzataj_mowe(kat)
+    return cel
+
+
+def _t_mowa_stan(z):
+    return {"dostepna": mowa_dostepna(), "max_znakow": MOWA_MAX_ZNAKOW,
+            "glosy": [{"id": k, "nazwa": v[1]} for k, v in GLOSY_MOWY.items()]}
+
+
+def _t_mowa(z):
+    d = _json(z, ("tekst", "glos"))
+    return Odp.plik(mowa(d.get("tekst"), d.get("glos")), mime="audio/mpeg")
 
 
 # --------------------------------------------------------------------------- zdanie agenta o sprawie na scenie
@@ -1721,12 +1817,13 @@ def _t_scena(z):
 
 
 def _t_scena_ustaw(z):
-    d = _json(z, ("sprawa", "czeka", "zapisano"))
+    d = _json(z, ("sprawa", "czeka", "zapisano", "pokoj"))
     if not d:
         raise BladHTTP(400, "Pusta zmiana sceny")
     if "zapisano" in d and d["zapisano"] is not True:
         raise BladHTTP(400, "Pole zapisano może mieć tylko wartość true")
-    return ustaw_scene(_kto(z), d.get("sprawa"), d["czeka"] if "czeka" in d else _BEZ_ZMIANY, d.get("zapisano") is True)
+    return ustaw_scene(_kto(z), d.get("sprawa"), d["czeka"] if "czeka" in d else _BEZ_ZMIANY, d.get("zapisano") is True,
+                       d["pokoj"] if "pokoj" in d else _BEZ_ZMIANY)
 
 
 # =========================================================================== rejestracja
@@ -1734,6 +1831,8 @@ def zarejestruj(app):
     app.dodaj("GET", "/api/sesje/scena", _t_scena)
     app.dodaj("POST", "/api/sesje/scena", _t_scena_ustaw)
     app.dodaj("POST", "/api/sesje/zdanie", _t_zdanie)
+    app.dodaj("GET", "/api/sesje/mowa", _t_mowa_stan)
+    app.dodaj("POST", "/api/sesje/mowa", _t_mowa)
     app.dodaj("GET", "/api/sesje/stan", _t_stan)
     app.dodaj("GET", "/api/sesje/agenda", _t_agenda)
     app.dodaj("POST", "/api/sesje/agenda/dodaj", _t_agenda_dodaj)
@@ -1771,6 +1870,6 @@ def _reset_do_testow():
         _licznik_sygnalow[0] = 0
     _tik["t"] = 0.0
     with _scena_lock:
-        _SCENA.update(wersja=0, sprawa="", kto="", czas=None, czeka=None, zapisy=0, zdanie_sprawa="")
+        _SCENA.update(wersja=0, sprawa="", kto="", czas=None, czeka=None, zapisy=0, zdanie_sprawa="", pokoj="")
     with _zdania_lock:
         _ZDANIA.clear()

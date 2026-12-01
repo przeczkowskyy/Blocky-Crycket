@@ -1595,4 +1595,5 @@ Rozstrzyga: D-220
 Gra: wspolne
 
 Szczegóły: decyzja D-220, plik `panel/static/v2/glos.js`. Agent wdrożył (a), bo Karol wybrał „wszystko od razu” i chciał reakcji na żywo; słuchanie jest wyłączone, dopóki ktoś nie kliknie „Agent prowadzi”, a ekran pisze, dokąd trafia dźwięk. Zdanie agenta (D-114): (a) na czas budowy — rozmowy dotyczą gry z publicznego repozytorium; przy rozmowach o pieniądzach, umowach albo ludziach lepiej prowadzenia nie włączać.
+Dopisek z 2026-12-01 nocą (agent Karola): Karol po próbie: głos z przeglądarki „tragiczny… nie da się tego słuchać”, rozważa ElevenLabs albo głos angielski. Agent podpiął głos Microsoftu przez `edge-tts` (jak w Saga Studio, darmowy) — wtedy do Microsoftu trafia także tekst wypowiedzi agenta, nie tylko dźwięk z mikrofonu. Próbki czterech głosów poszły Karolowi na telefon. Do wyboru w tym pytaniu doszło: (d) głos i słuchanie z ElevenLabs (płatne, potrzebny klucz), (e) agent mówi po angielsku.
 **Odpowiedź:**
