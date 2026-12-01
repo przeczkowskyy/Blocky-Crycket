@@ -19,12 +19,14 @@ if (maMowe()) {
 
 let mowiDo = 0;                                                // do kiedy agent mówi (ms) — wtedy nie słuchamy własnego głosu
 export function czyMowi() { return Date.now() < mowiDo; }
+let seria = 0;                                                 // każde nowe mow() i ucisz() przerywa poprzednią serię zdań
 export function ucisz() {
+  seria += 1;
   if (maMowe()) okno.speechSynthesis.cancel();
   mowiDo = 0;
 }
-/** Mówi po polsku; obietnica kończy się, gdy skończy (true) albo gdy mowy nie ma lub się nie udała (false). */
-export function mow(tekst) {
+/** Jedna wypowiedź; obietnica kończy się, gdy skończy (true) albo gdy mowy nie ma lub się nie udała (false). */
+function mowJedno(tekst) {
   return new Promise((gotowe) => {
     if (!maMowe() || !tekst) return gotowe(false);
     okno.speechSynthesis.cancel();
@@ -47,6 +49,20 @@ export function mow(tekst) {
     w.onerror = () => koniec(false);
     okno.speechSynthesis.speak(w);
   });
+}
+/**
+ * Mówi po polsku zdanie po zdaniu (długie wypowiedzi przeglądarka potrafi uciąć). Nowe mow() albo ucisz() przerywa
+ * poprzednie. Obietnica: true, gdy powiedziane do końca; false, gdy przerwane albo mowy nie ma.
+ */
+export async function mow(tekst) {
+  const moja = ++seria;
+  if (!maMowe()) return false;
+  const zdania = String(tekst || "").match(/[^.!?…]+(?:[.!?…]+["”]?|$)/g) || [];
+  for (const z of zdania) {
+    if (moja !== seria) return false;
+    if (z.trim()) await mowJedno(z.trim());
+  }
+  return moja === seria;
 }
 
 /** Ciągłe słuchanie mikrofonu tej osoby. naTekst({tekst, koncowy}); naStan("slucha" | "brak_zgody" | "stop"). */

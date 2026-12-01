@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-01 późna noc · Claude Code u Karola (Panel v2: zdanie agenta na głos w Sesji)
+- **Skąd:** Karol 1.12: „będę może też czasem ciebie pytał o zdanie” (D-220) i „Kontynuuj prace… lokalnie”.
+- **Zrobione:** w pokoju Sesja nowego ekranu przycisk i słowo „Co o tym myślisz?” — panel pyta Claude'a osoby przy komputerze o zdanie w sprawie, która jest na scenie. Agent odpowiada najwyżej trzema zdaniami (rekomendacja, powód, ryzyko), tylko czyta pliki i niczego nie zapisuje. Odpowiedź pojawia się jako karta „zdanie agenta” u obu osób, a przeglądarka z włączonym prowadzeniem czyta ją na głos. Długie wypowiedzi agent mówi zdanie po zdaniu.
+- **Kto może:** osoba, która może uruchamiać agenta z panelu (przy komputerze albo z włączonym „Agent z telefonu”) — tak jak przy notatkach Sesji. Każde pytanie to jeden krótki przebieg na subskrypcji tej osoby.
+- **Wymaga restartu panelu Karola**, jak wspólna scena.
+- **Sprawdzone:** nowe testy (6, przebieg agenta podstawiony) razem z testami sceny i Sesji (53 łącznie); jedna prawdziwa próba na osobnej kopii panelu: raport „Pety większe, licznik petów…” — odpowiedź po 22 sekundach, trzy konkretne zdania z zastrzeżeniem. **Nie sprawdzone:** czytanie odpowiedzi prawdziwym głosem i dwie osoby naraz.
+- **Pliki:** `panel/bc/sesje.py`, `panel/testy/test_sesje_zdanie.py` (nowy), `panel/static/v2/v2.js`, `panel/static/v2/glos.js`, `panel/static/v2/v2.css`, `panel/README.md`; [[Zadania]].
+
 ## 2026-12-01 · Claude Code u Karola (gotowość do wydania: tryb publikacji pakietów)
 - **Skąd:** pytanie 90 — pakiety Karola działały tylko w Studio (strażnik `IsStudio` w każdym skrypcie), Karol 25.11: „a” (zdjąć blokady pakiet po pakiecie); sesja 30.11: pierwsza wersja jak najszybciej (D-210); Karol 1.12: „kontynuuj prace”.
 - **Tryb `--publikacja`** w 20 pakietach gry B&C: bez strażnika Studio, zapis profilu włączony (wydanie odmawia budowy, gdy zapis jest wyłączony), atrybut `Publikacja = true`; kod haczyków testowych stoi w źródłach między znacznikami `-- @proby` i `-- @/proby` (23 bloki) i przy wydaniu jest wycinany. Bez flagi pakiety działają jak dotąd.

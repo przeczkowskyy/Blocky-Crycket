@@ -22,7 +22,7 @@ const HARMONOGRAM = "B&C/Produkcja/Harmonogram.md";
 
 const stan = { d: null, m: null, gra: "wszystkie", otwarty: null, sprawa: 0, licznik: 0, wizyta: null,
   prowadzi: false, sluch: null, sluchStan: "", napisy: [], czeka: null, dzialMowiony: null,
-  scena: { jest: null, wersja: 0, moja: 0, zapisy: null, obce: null } };
+  scena: { jest: null, wersja: 0, moja: 0, zapisy: null, obce: null }, zdanie: null, zdanieCzekam: null };
 const $ = (id) => document.getElementById(id);
 const plansza = $("plansza"), widok = $("widok"), przewijak = $("przewijak"), szczegol = $("szczegol"), mapka = $("mapka");
 const sasiadL = $("sasiad-l"), sasiadP = $("sasiad-p");
@@ -300,7 +300,7 @@ const POKOJ = {
       '</button><div class="pozycje" style="--k:' + dz.k + '">' + dz.sprawy.map((x) => '<span class="' + (x === s ? "teraz" : "") + '" data-sprawa="' + m.sprawy.indexOf(x) + '">' + e(skroc(x.tytul, 34)) + "</span>").join("") + "</div>").join("");
     const blokada = STATYCZNY ? ' disabled title="Podgląd tylko do czytania — decyzje w panelu na komputerze"' : "";
     const akcje = (s.typ === "raport" ? '<button type="button" class="guzik" data-decyzja="zaakceptowane"' + blokada + '>Akceptuję</button><button type="button" class="guzik drugi" data-decyzja="do_poprawy"' + blokada + ">Do poprawy</button>"
-      : '<button type="button" class="guzik" data-odpowiedz' + blokada + ">Zapisz odpowiedź</button>") + '<button type="button" class="guzik drugi" data-krok="1">Dalej</button>';
+      : '<button type="button" class="guzik" data-odpowiedz' + blokada + ">Zapisz odpowiedź</button>") + '<button type="button" class="guzik drugi" data-zdanie' + blokada + '>Co o tym myślisz?</button><button type="button" class="guzik drugi" data-krok="1">Dalej</button>';
     return glowaPokoju("sesja", "Sesja", "Agent prowadzi Was po kolei: pokazuje zdjęcie albo pytanie, mówi i słucha. Decydujecie kliknięciem albo słowem.",
       '<button class="guzik" type="button" data-prowadz>' + ik("mik") + (stan.prowadzi ? "Zatrzymaj agenta" : "Agent prowadzi: włącz") + "</button>") +
       '<div class="ses-pasek"><span class="mono">sprawa ' + (stan.sprawa + 1) + " z " + m.sprawy.length + '</span><div class="odcinki">' + odcinki + "</div></div>" +
@@ -445,7 +445,7 @@ function panelAgenta() {
     : stan.sluchStan === "brak_zgody" ? "Brak zgody na mikrofon — agent mówi, ale Was nie słyszy. Decyzje klikacie."
     : !maSluch() ? "Ta przeglądarka nie rozpoznaje mowy — agent mówi, decyzje klikacie. Słuchanie działa w Chrome i Edge."
     : "Agent mówi i słucha.";
-  return '<section class="blok"><h3>Agent</h3><div class="pole"><span class="podpis">' + e(opis) + '</span><div id="napisy" class="napisy"></div><div id="czeka"></div>' +
+  return '<section class="blok"><h3>Agent</h3><div class="pole"><span class="podpis">' + e(opis) + '</span><div id="napisy" class="napisy"></div><div id="czeka"></div><div id="zdanie"></div>' +
     '<span class="mono">Słuchanie na żywo to rozpoznawanie mowy przeglądarki: dźwięk trafia do jej producenta (Google albo Microsoft).</span></div></section>';
 }
 function odswiezAgenta() {
@@ -455,6 +455,25 @@ function odswiezAgenta() {
     " s z podpisem: " + e(ja) + '.</small><div class="wiersz"><button type="button" class="guzik drugi maly" data-cofnij>Cofnij</button></div></div>'
     : stan.scena.obce ? '<div class="wykryto"><span class="mono wersaliki" style="color:var(--ok)">' + e(stan.scena.obce.kto) + " zapisuje</span><strong>" + e(stan.scena.obce.opis) +
       "</strong><small>Zapis za " + stan.scena.obce.zostalo + " s — cofnąć może tylko ta osoba.</small></div>" : "";
+  const zd = $("zdanie"), biezaca = stan.m && stan.m.sprawy[stan.sprawa], z = stan.zdanie;
+  if (zd) zd.innerHTML = !(z && biezaca && z.sprawa === biezaca.id) ? ""
+    : z.stan === "trwa" ? '<p class="podpis">Agent myśli nad odpowiedzią…</p>'
+    : z.stan === "gotowe" ? '<div class="zdanie-agenta"><span class="mono wersaliki">zdanie agenta</span><p>' + e(z.tekst) + "</p></div>"
+    : z.stan === "blad" ? '<p class="podpis">Agent nie odpowiedział: ' + e(z.blad || "") + "</p>" : "";
+}
+async function poprosOZdanie() {
+  const s = stan.m.sprawy[stan.sprawa];
+  if (!s || STATYCZNY) return;
+  try {
+    const z = await api("/api/sesje/zdanie", { metoda: "POST", czas: 20000,
+      cialo: { sprawa: s.id, rodzaj: s.typ, tytul: skroc(s.tytul, 290), opis: skroc((s.pytanie ? s.pytanie + "\n" : "") + s.opis, 2900) } });
+    stan.zdanie = z;
+    stan.zdanieCzekam = s.id;
+    odswiezAgenta();
+    if (stan.prowadzi) mow("Chwila, myślę.");
+  } catch (err) {
+    grzanka(err.status === 404 ? "Zdanie agenta zadziała po ponownym uruchomieniu panelu." : err.message || "Agent jest teraz niedostępny.", true);
+  }
 }
 
 // ---------------------------------------------------------------- wspólna scena: ta sama sprawa i odliczanie u obu osób
@@ -472,6 +491,16 @@ async function sprawdzScene() {
   let s;
   try { s = await api("/api/sesje/scena", { czas: 8000 }); } catch (err) { if (err.status === 404) stan.scena.jest = false; return; }
   stan.scena.jest = true;
+  if (s.zdanie && JSON.stringify(s.zdanie) !== JSON.stringify(stan.zdanie)) {
+    stan.zdanie = s.zdanie;
+    if (s.zdanie.stan === "trwa") stan.zdanieCzekam = s.zdanie.sprawa;   // druga osoba też usłyszy odpowiedź
+    const biezaca = stan.m.sprawy[stan.sprawa];
+    if (s.zdanie.stan !== "trwa" && stan.zdanieCzekam === s.zdanie.sprawa) {
+      stan.zdanieCzekam = null;
+      if (s.zdanie.stan === "gotowe" && stan.prowadzi && biezaca && biezaca.id === s.zdanie.sprawa) mow(s.zdanie.tekst);
+    }
+    odswiezAgenta();
+  }
   const obce = s.czeka && !stan.czeka ? s.czeka : null;
   const zmianaObcej = JSON.stringify(obce) !== JSON.stringify(stan.scena.obce);
   stan.scena.obce = obce;
@@ -532,7 +561,7 @@ function komenda(k) {
   else if (s.typ === "raport" && k.typ === "popraw") zaplanuj("„Do poprawy” — " + skroc(s.tytul, 70) + (k.reszta ? ": " + skroc(k.reszta, 120) : ""), () => decyzja("do_poprawy", k.reszta));
   else if (s.typ === "pytanie" && k.typ === "odpowiedz") zaplanuj("Odpowiedź: „" + skroc(k.reszta, 160) + "”", () => zapiszOdpowiedz(k.reszta));
   else if (s.typ === "pytanie" && k.typ === "akceptuj") mow("To pytanie otwarte. Powiedz: odpowiedź, a potem jej treść.");
-  else if (k.typ === "zdanie") mow("Własnego zdania jeszcze nie umiem powiedzieć na głos. To następny krok budowy.");
+  else if (k.typ === "zdanie") poprosOZdanie();
 }
 function naMowe(z) {
   const ost = stan.napisy[stan.napisy.length - 1];
@@ -550,7 +579,7 @@ function prowadz(wlacz) {
     stan.dzialMowiony = null;
     const razem = stan.m.sprawy.length, rap = stan.m.licz.raporty;
     const wstep = "Cześć. " + odmiana(razem, "Czeka jedna sprawa", "Czekają " + razem + " sprawy", "Czeka " + razem + " spraw") + ": raporty " + rap + ", pytania " + (razem - rap) + ". Zaczynam.";
-    if (maMowe()) mow(wstep).then(() => zapowiedz()); else zapowiedz();
+    if (maMowe()) mow(wstep).then((doKonca) => { if (doKonca) zapowiedz(); }); else zapowiedz();
   } else {
     ucisz();
     if (stan.sluch) stan.sluch.stop();
@@ -610,6 +639,7 @@ szczegol.addEventListener("click", (ev) => {
   if (idz) otworz(idz.dataset.idz);
   else if (ev.target.closest("[data-prowadz]")) prowadz(!stan.prowadzi);
   else if (ev.target.closest("[data-cofnij]")) cofnij(false);
+  else if (ev.target.closest("[data-zdanie]")) poprosOZdanie();
   else if (ev.target.closest("[data-odpowiedz]")) zapiszOdpowiedz(($("odp-tekst") || {}).value);
   else if (dec) decyzja(dec.dataset.decyzja);
   else if (krokEl) krok(Number(krokEl.dataset.krok));
