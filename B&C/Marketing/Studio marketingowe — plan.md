@@ -23,6 +23,14 @@ Po obejrzeniu podglądów Karol uznał je za mało profesjonalne („lagują”)
 - **Przyczyna „lagowania”:** stare nagranie walki z 15.11 miało 10 klatek na sekundę. Nagrania z gry muszą mieć co najmniej 30, najlepiej 60.
 - **Higgsfield w planie starter:** ruch z kadru robi model Kling 4.0 Flash (7,5 kr. za 5 s); modele Veo wymagają wyższego planu.
 
+## Ile kredytów Higgsfield potrzeba (szacunek z 1.12.2026)
+Karol zapytał, czy plan Plus wystarczy na marketing i grafiki do gry dla dwóch osób. Szacunek przy cenach z odcinka 1 (kadr 2 kr., ujęcie 5 s 7,5 kr., dźwięk odcinka ok. 4 kr.):
+- seria: 2 odcinki na tydzień × ok. 32 kr. → ok. 280 kr. na miesiąc;
+- reakcje streamerów: 4 na tydzień × 7,5–12 kr. → 130–200 kr. na miesiąc;
+- portrety, kadry, miniatury → ok. 30 kr. na miesiąc;
+- grafiki do gry (obie osoby) → 150–300 kr. na miesiąc.
+Razem ok. **600–800 kr. miesięcznie**. Plan Plus daje według źródeł z jesieni 2026 od 1000 do 1200 kredytów na miesiąc (źródła podają różne liczby i ceny — sprawdzić na stronie cennika przed zakupem), więc wystarcza z zapasem, **dopóki ruch robimy tańszym modelem**. Droższy model (Seedance 2.5: 35 kr. za 5 s) podnosi koszt odcinka do ok. 115 kr. — wtedy 8 odcinków zjada cały plan. Kredyty z planu nie przechodzą na kolejny miesiąc; brakujące można dokupić paczką. Licznik w panelu liczy dziś tylko wydatki zapisane na komputerze Karola — przy dwóch osobach trzeba go przestawić na historię konta Higgsfield.
+
 ## Ocena agenta (D-114): zgadzam się z poprawkami
 1. **Etykieta AI to etykieta platformy, nie tylko dopisek.** Panel włącza ją sam przy każdym klipie z postacią AI i nie da się jej wyłączyć. Film może wyglądać realistycznie; wszystko idzie z kont gry, bio mówi, że streamerzy są AI. Żadnych osobnych kont „niezależnego streamera” ([[Pytania otwarte]] 107).
 2. **Muzyka.** Popularna piosenka wmontowana w plik — także przerobiona — nadal jest cudzym utworem: TikTok i Instagram rozpoznają ją i wyciszają albo zdejmują film. Popularne utwory legalnie: audio Instagrama (wyszukiwarka w karcie klipu) i szkic TikToka z dźwiękiem z aplikacji. Do pliku: muzyka z Higgsfield, dźwięki z gry („ROAR!” → „mew”), utwory z prawami.

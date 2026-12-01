@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-01 noc · Claude Code u Karola (ocena odcinka 1, podsumowanie marketingu dla nowego ekranu, połączenie 21st.dev w oknach VS Code)
+- **Ocena Karola:** odcinek 1 serii filmowej — „Bardzo ładne, super animacja. Ja i Paweł jesteśmy giga zadowoleni”. Historię serii napiszą Karol i Paweł (odpowiedź pod pytaniem o historię serii, nr 150); będą też odcinki ze sztucznymi streamerami. Karol zakłada konta i kupuje najtańszy plan Postiz.
+- **Kredyty Higgsfield:** na pytanie Karola o plan Plus — szacunek potrzeb ok. 600–800 kredytów miesięcznie na marketing i grafiki do gry dla dwóch osób; zapis w [[Studio marketingowe — plan]].
+- **Panel:** nowa trasa `GET /api/marketing/podsumowanie` (ile klipów czeka, najnowszy klip, budżet tygodnia, stan Postiz) dla kafla Marketing na jednym ekranie — na prośbę sesji przebudowującej panel; test dopisany (10 testów przechodzi). Działa po ponownym uruchomieniu panelu.
+- **21st.dev:** okna VS Code nie widziały połączenia, bo Claude Code trzyma projekt pod dwoma zapisami ścieżki; połączenie dopisane pod drugim (nadal tylko w prywatnej konfiguracji, bez zmian w repozytorium). Widoczne w nowych rozmowach.
+- **Przekazane sesji od panelu:** opis trasy i uwaga Karola o makiecie („wygląda zbyt prosto… liczę na dużo więcej”).
+- **Pliki:** `panel/bc/marketing.py`, `panel/testy/test_marketing.py`, `panel/README.md`; [[Seria z historią — Zamknięte bramy (propozycja)]], [[Studio marketingowe — plan]], [[Pytania otwarte]], [[Zadania]].
+
 ## 2026-12-01 · Claude Code u Karola (pety większe, licznik na tablicy zagrody, figurki potworów na mapie)
 - **Skąd:** sesja 30.11 (D-201: pety „przemałe, w ogóle ich nie widać”, limit petów widoczny na płocie; D-206: zamiast flag mini-znaczniki potworów, cieńsza kreska) i Karol na czacie 1.12: „lecimy dalej z naszymi workflowami”.
 - **Pety (`swiat/pety_proba`):** jeden mnożnik rozmiaru w świecie ×1,3 (różnice między gatunkami zostają); odstęp za graczem i na wybiegu rośnie razem z petem. Pomiar: stopy na ziemi, pet nie wchodzi w postać, pety w zagrodzie nie wychodzą za płot. Scenka wyklucia, okno PETS i Index Pawła zostały w starym rozmiarze (zadanie dla Pawła).

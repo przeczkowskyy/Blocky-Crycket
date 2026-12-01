@@ -44,8 +44,9 @@ tags: [marketing, seria, lore, klipy, ai]
 - [x] Kadry kluczowe odcinka 1 (brama, Strażnik, zbliżenie na kota) — wierne grze.
 - [x] Lektor, muzyka i efekty odcinka 1.
 - [x] Trzy ujęcia w ruchu i montaż odcinka 1: 13,7 s, 1080 × 1920, 24 klatki/s, głośność −15,6 LUFS; czeka w zakładce Marketing na akceptację. Koszt: 28,5 kr. obraz i ruch + ok. 4 kr. dźwięk.
-- [ ] Ocena Karola (obraz i dźwięk — agent nie słyszy dźwięku: głos lektora „Arthur” i muzyka wybrane na ślepo) i decyzja, czy seria idzie dalej.
-- [ ] Zdanie Pawła o fabule (czy może stać się kanonem gry).
+- [x] Ocena Karola (1.12 wieczór): „Bardzo ładne, super animacja. Ja i Paweł jesteśmy giga zadowoleni… fantastycznie to wyglądało”. Seria idzie dalej; do głosu lektora i muzyki uwag nie było.
+- [ ] **Historia serii od Karola i Pawła:** „dopiszemy ci lore… zrobimy sobie taki odcinkowy lore” — odcinek 1 był generacją próbną, fabułę kolejnych odcinków piszą ludzie (wystarczy kilka zdań na odcinek), agent zamienia ją w scenariusze. Do tego czasu agent nie dopisuje własnej historii.
+- [ ] Odcinki ze sztucznymi streamerami (Karol 1.12) — po doładowaniu Higgsfield, według [[Obsada wirtualnych streamerów]].
 
 ## Powiązane
 - [[Formaty klipów]] · [[Studio marketingowe — plan]] · [[Obsada wirtualnych streamerów]] · [[00 Marketing]] · [[Koncepcja i Core Loop]]

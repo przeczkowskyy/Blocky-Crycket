@@ -1556,3 +1556,4 @@ Gra: wspolne
 
 Szczegóły: [[Seria z historią — Zamknięte bramy (propozycja)]], decyzja Karola o kierunku marketingu D-216. Zdanie agenta (D-114): (b) w wersji lekkiej — jedna wspólna historia w klipach i w poradniku wzmacnia rozpoznawalność i nie kosztuje nic poza kilkoma zdaniami w grze; (a) grozi tym, że gracz po klipie szuka w grze historii, której nie ma. Decyzja należy do Pawła i Karola.
 **Odpowiedź:**
+- Karol (2026-12-01, czat; zapisał agent): „Dopiszemy ci lore… Powiemy ci, jaki jest lore, to sobie zrobimy taki odcinkowy lore, zrobimy sobie też jakieś odcinki ze streamerami” — historię serii napiszą Karol i Paweł, a odcinki pójdą za nią; odcinek 1 był generacją próbną. Agent czeka na ich tekst z kolejnymi odcinkami.
