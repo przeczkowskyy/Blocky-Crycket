@@ -11,6 +11,13 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 
 
 
+
+## 2026-12-01 noc · Claude Code u Pawła (ramki rzadkości na wykutych przedmiotach)
+- **Skąd:** Paweł na czacie: bęben na próbę w dolnej części ekranu (już tak stoi), a każdy przedmiot, który wypadnie, ma mieć ozdobną ramkę.
+- **Zrobione:** jedna generacja Higgsfield, 5 ramek w kolorach rzadkości wgranych po „tak” Pawła; ramka na karcie wyniku, w katalogu kuźni (zdobyte przedmioty) i na liście broni u enchantera. Te same ramki mogą potem dostać kafle w ekwipunku (D-195).
+- **Sprawdzone w Play:** karta wyniku i katalog po wykuciu; log bez błędów.
+- **Pliki:** `src/client/OknaLosowania.luau`, `src/client/OknoKuzniClient.client.luau`, `src/client/OknoEnchanteraClient.client.luau`, `src/shared/SkillTreeIcons.luau`, `tools/kuznia_assets.py`, `tools/drzewko_heksy_build.py`, `assets/processed/Kuznia/LosRamka*.png`, `assets/manifest.json`; notatka [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]].
+
 ## 2026-12-01 · Claude Code u Karola (kuźnia, etap 2: enchanter i scenki kowala i maga)
 - **Skąd:** D-214 i [[Kuźnia i enchanter — dane i balans (propozycja)]]; Karol na czacie 1.12: „jeszcze spoko, kontynuujemy”.
 - **Enchanter (`swiat/kuznia`):** zdalna funkcja `Enchanter` (powstaje w Play) z akcjami `stan` i `zaklnij` według styku z notatki. Zaklinać można tylko broń-egzemplarz z kuźni; koszt 150 / 400 / 700 Rybek według krainy przedmiotu, pobierany przed losowaniem; zaklęcia na start: Jad i Ogień (silnik walki już je zna); rzadkość zaklęcia z tabeli 60 / 28 / 10 / 2%; nowe zaklęcie zastępuje poprzednie i serwer je zwraca, żeby okno mogło zapytać. Zaklęcie z założonej broni trafia do walki przez wpis modyfikatorów kuźni.
