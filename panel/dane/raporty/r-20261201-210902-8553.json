@@ -1,0 +1,22 @@
+{
+ "id": "r-20261201-210902-8553",
+ "tytul": "Pety większe, licznik petów na tablicy zagrody, znaczniki potworów na mapie",
+ "opis_md": "Zmiany z sesji głównej 30.11 (propozycje D-201 i D-206) są wdrożone w Studio. Miejsce zapisane jako wersja 750.\n\n**Pety lekko większe (D-201)**\n- Wszystkie pety w świecie są o 30% większe. To jeden mnożnik w ustawieniach pakietu petów; różnice wielkości między gatunkami zostają.\n- Odstęp za graczem i odstępy na wybiegu zagrody urosły razem z petami. Napisy nad petami i efekty rzadkości poszły za petem same.\n- Próba w Play:\n  - Żołędziak ma teraz 3,2 st wysokości (było ok. 2,4).\n  - Stoi stopami na ziemi i nie wchodzi w postać: między nim a postacią zawsze zostaje co najmniej 1,1 st, także w marszu.\n  - Pety w zagrodzie nie wychodzą za płot.\n- Index, okno PETS i scenka jajka mają wielkość jak dotąd.\n\n**Licznik petów na tablicy zagrody (D-201)**\n- Na desce przy wejściu do zagrody jest napis „PETS”, a pod nim np. „5 / 50”. Każdy gracz widzi swoje liczby, a napis zmienia się od razu.\n- Pierwsza liczba to wszystkie pety gracza (z kopiami).\n- Druga to magazyn petów z D-203: 50 + ulepszenia Pet Bag z drzewka. Ten sam limit blokuje już kupno jajka.\n- Gdy magazyn jest pełny, liczby robią się czerwone.\n- Próba w Play: po pięciu jajkach napis szedł 1 / 50 … 5 / 50, a Pet Bag +10 pokazał 5 / 60.\n- Do sprawdzenia: wziąłem limit magazynu, nie liczbę miejsc w zagrodzie (2 → 8). Jeśli na płocie miały być miejsca zagrody, to jedna zmiana.\n\n**Znaczniki potworów na zbliżeniu mapy krainy (D-206)**\n- Zamiast chorągiewek stoją małe figurki potworów danego punktu na krążku w kolorze punktu. W Lesie są to slime, muchomornik, wilk, troll i Strażnik (większy).\n- Figurki to zmniejszone modele potworów z walki, więc nie trzeba nowych grafik.\n- Punkt jeszcze nieodwiedzony ma szarą sylwetkę.\n- Start nie ma potwora, więc została na nim mała chorągiewka.\n- Czarny kontur miniatur krain jest cieńszy: 0,10 zamiast 0,16, jak proponował Paweł.\n- Próba w Play: w Lesie 5 figurek, a wybór Shroomlinga przenosi na jego punkt.\n\nKonsola w próbach jest bez błędów pakietów petów i Teleportu. Zrzutów nie ma, bo okno Studio było w tle i świat się nie rysował.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-01T21:09:02+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/PetyProba",
+   "etykieta": "Pety i tablica zagrody"
+  },
+  {
+   "typ": "studio",
+   "cel": "Workspace/TeleportChmury",
+   "etykieta": "Mapa krain"
+  }
+ ],
+ "zrzuty": [],
+ "gra": "bc"
+}
