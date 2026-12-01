@@ -129,6 +129,16 @@ def polozenia(U):
     a, b = U["zagroda"]["tablica_od_e"]
     e0 = pz["swiat"]
     tablica = [e0[0] + a * kx[0] + b * kz[0], e0[1], e0[2] + a * kx[2] + b * kz[2]]
+    # 1.12.2026 (D-201, propozycja): deska licznika petów przy przejściu (znacznik zagroda_tablica_limitu) — klient
+    # szuka części `czesc` w grupie `grupa` (ścieżka w Workspace) i kładzie napis na ścianie zwróconej w `normalna`
+    tl = zg.get("tablica_limitu")
+    deska = {}
+    if tl:
+        grupa = tl["grupa"].split("/")
+        if grupa[0] != "Workspace" or len(grupa) < 2:
+            raise BladDanych("zagroda_tablica_limitu: grupa %r spoza Workspace" % tl["grupa"])
+        deska = {"tablica_limitu": {"grupa": grupa[1:], "czesc": tl["czesc"], "normalna": [_r(v, 4) for v in tl["normalna"]],
+                                    "swiat": [_r(v) for v in tl["swiat"]], "szer": tl["szer"], "wys": tl["wys"]}}
     return {
         "zagroda_e": [_r(v) for v in e0],
         "zagroda_kier": [_r(v, 4) for v in kz],
@@ -136,6 +146,7 @@ def polozenia(U):
         "miejsca_petow": [[_r(v) for v in x["swiat"]] for x in zg["miejsca_petow"]],
         "zagroda_podpowiedz": [_r(v) for v in pz["podpowiedz"]],
         **_wybieg(U, e0, kx, kz, [x["swiat"] for x in zg["miejsca_petow"]]),
+        **deska,
     }
 
 
@@ -336,6 +347,12 @@ def podstawa():
             raise BladDanych("efekty_rzadkosci.pety.%s: nie ma takiego peta albo jego rzadkość nie ma efektu" % pid)
         if not 0 < w.get("uderzenie", 0.5) < 1:
             raise BladDanych("efekty_rzadkosci.pety.%s.uderzenie poza (0, 1)" % pid)
+    RW = U.get("rozmiar_w_swiecie") or {"mnoznik": 1.0}     # 1.12.2026 (D-201): pety w świecie lekko większe
+    if not (isinstance(RW.get("mnoznik"), (int, float)) and 0.5 <= RW["mnoznik"] <= 2.0):
+        raise BladDanych("rozmiar_w_swiecie.mnoznik musi być liczbą w 0,5…2")
+    TL = U["zagroda"].get("tablica_limitu")
+    if TL and not (isinstance(TL.get("baza"), int) and TL["baza"] > 0 and TL.get("atrybut_dodatku")):
+        raise BladDanych("zagroda.tablica_limitu: baza (liczba całkowita > 0) i atrybut_dodatku są wymagane")
     LC = U["licznik_ceny"]
     if LC["tryb"] not in TRYBY_LICZNIKA:
         raise BladDanych("licznik_ceny.tryb %r spoza %s" % (LC["tryb"], TRYBY_LICZNIKA))
@@ -361,6 +378,7 @@ def podstawa():
         "sprzedaz": {k: v for k, v in U["sprzedaz"].items() if not k.startswith("_")},
         "wyklucie": U["wyklucie"],
         "pet_przy_graczu": U["pet_przy_graczu"],
+        "rozmiar_w_swiecie": {"mnoznik": RW["mnoznik"]},
         "efekty_rzadkosci": {k: v for k, v in U["efekty_rzadkosci"].items() if not k.startswith("_")},
         "limity": U["limity"],
         "teksty": U["teksty"],

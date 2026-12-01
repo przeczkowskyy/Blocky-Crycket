@@ -21,7 +21,7 @@ import random
 from geom import Rama, JEDN, orient
 
 INK = "2E2022"
-GR_KONTUR = 0.16
+GR_KONTUR = 0.10       # 1.12.2026 (D-206, Paweł 30.11: „ok. 0,10 — widać, że ciemna, ale bardzo cieniutka”; było 0,16)
 MIN_KONTUR = 0.45      # części cieńsze niż to (liście, źdźbła) nie dostają konturu — mają własny w teksturze
 
 

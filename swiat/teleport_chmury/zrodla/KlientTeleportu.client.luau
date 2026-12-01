@@ -812,6 +812,51 @@ local function xFlagi(k: Kraina, p: any): number
 	return k.x + (p.u - 0.5) * M.plytka[1] * PK.rozstaw
 end
 
+-- 1.12.2026 (sesja 30.11, D-206 — propozycja; Karol: zamiast flag mini-znaczniki potworów, Paweł: „mini-slime albo
+-- mini-muchomorek”): figurka potwora punktu = zmniejszona kopia szablonu gatunku z ReplicatedStorage/<szablony krainy>
+-- (te same modele co w walce; kopiują je serwery pasów w Play). Tylko obraz: zakotwiczona, bez kolizji, bez skryptów
+-- i humanoida; punkt zamknięty = szara sylwetka. → model, wysokość figurki, przesunięcie od punktu na ziemi do osi
+-- modelu (spód na ziemi, przodem ku kamerze makiety, lekko ku drodze) albo nil, gdy szablonu nie ma (zostaje chorągiewka).
+local function miniPotwora(dk: any, p: any, otwarty: boolean): (Model?, number, CFrame)
+	local ZN = PK.znaczniki
+	local folder = if type(dk.szablony_potworow) == "string" then ReplicatedStorage:FindFirstChild(dk.szablony_potworow) else nil
+	local wzor = if folder and type(p.gatunek) == "string" then folder:FindFirstChild(p.gatunek) else nil
+	if not (wzor and wzor:IsA("Model")) then
+		return nil, 0, CFrame.identity
+	end
+	local m = wzor:Clone()
+	m.Name = "Potwor"
+	for _, d in m:GetDescendants() do
+		if d:IsA("BasePart") then
+			d.Anchored = true
+			d.CanCollide = false
+			d.CanTouch = false
+			d.CanQuery = false
+			d.CastShadow = false
+			if not otwarty then
+				d.Color = kolor(ZN.kolor_zamkniety)
+				d.Material = Enum.Material.SmoothPlastic
+				if d:IsA("MeshPart") then
+					d.TextureID = ""
+				end
+			end
+		elseif d:IsA("LuaSourceContainer") or d:IsA("Humanoid") or d:IsA("AnimationController") or d:IsA("Sound")
+			or d:IsA("ParticleEmitter") or d:IsA("Light") or d:IsA("LayerCollector") or d:IsA("ProximityPrompt")
+			or (not otwarty and (d:IsA("SurfaceAppearance") or d:IsA("Decal"))) then
+			d:Destroy()
+		end
+	end
+	local straznik = p.id == "straznik"
+	local cel = if straznik then ZN.wysokosc_straznika else ZN.wysokosc
+	local szer = if straznik then ZN.szerokosc_maks_straznika else ZN.szerokosc_maks
+	local _, r = m:GetBoundingBox()
+	m:ScaleTo(m:GetScale() * math.min(cel / math.max(r.Y, 0.1), szer / math.max(r.X, r.Z, 0.1)))
+	local cf, r2 = m:GetBoundingBox()
+	local c = m:GetPivot():PointToObjectSpace(cf.Position)
+	local przes = CFrame.Angles(0, math.pi + math.rad(ZN.obrot_stopnie), 0) * CFrame.new(-c.X, r2.Y / 2 - c.Y, -c.Z)
+	return m, r2.Y, przes
+end
+
 local function zbudujFlagi(k: Kraina)
 	table.clear(flagi)
 	local dk = daneKrainy(k.id)
@@ -857,10 +902,27 @@ local function zbudujFlagi(k: Kraina)
 			b.Parent = model
 			return b
 		end
-		local H = PK.flaga_wysokosc
-		local drzewce = czesc("Drzewce", Vector3.new(H, 0.35, 0.35), kolor("3B2A20"), Enum.PartType.Cylinder)
-		local plat = czesc("Plat", Vector3.new(2.6, 1.7, 0.18), kolorFlagi)
-		local podstawa = czesc("Podstawa", Vector3.new(0.5, 1.6, 1.6), kolor("2E2022"), Enum.PartType.Cylinder)
+		-- strefa i Strażnik: figurka potwora na krążku w kolorze punktu; Start (bez potwora) i brak szablonu: chorągiewka
+		local mini, wys, przes = nil, nil, nil
+		if PK.znaczniki and p.gatunek then
+			local okM, m, w, pr = pcall(miniPotwora, dk, p, otwarty)
+			if okM and m then
+				mini, wys, przes = m, w, pr
+			elseif not okM then
+				warn("[TeleportChmury] znacznik potwora " .. tostring(p.id) .. ": " .. tostring(m))
+			end
+		end
+		local drzewce, plat, podstawa
+		if mini then
+			local d = PK.znaczniki.podstawa * (if p.id == "straznik" then 1.3 else 1)
+			podstawa = czesc("Podstawa", Vector3.new(0.3, d, d), kolorFlagi, Enum.PartType.Cylinder)
+			mini.Parent = model -- położenie nadaje ustawFlagi (zaraz po budowie)
+		else
+			local H = PK.flaga_wysokosc
+			drzewce = czesc("Drzewce", Vector3.new(H, 0.35, 0.35), kolor("3B2A20"), Enum.PartType.Cylinder)
+			plat = czesc("Plat", Vector3.new(2.6, 1.7, 0.18), kolorFlagi)
+			podstawa = czesc("Podstawa", Vector3.new(0.5, 1.6, 1.6), kolor("2E2022"), Enum.PartType.Cylinder)
+		end
 		local napis = Instance.new("TextLabel")
 		napis.Name = p.id
 		napis.AnchorPoint = Vector2.new(0.5, 1)
@@ -883,9 +945,15 @@ local function zbudujFlagi(k: Kraina)
 		napis.Parent = napisy
 		model.Parent = folder
 		local f = { id = p.id, punkt = p, model = model, drzewce = drzewce, plat = plat, podstawa = podstawa,
+			mini = mini, wys = wys, przes = przes, srodek = Vector3.zero,
 			napis = napis, wyzej = i % 2 == 0, otwarty = otwarty, x = xFlagi(k, p), podniesienie = 0, odmowaOd = nil }
 		table.insert(flagi, f)
 	end
+	local ile = 0
+	for _, f in flagi do
+		ile += if f.mini then 1 else 0
+	end
+	stan.miniPotwory = ile -- do próby: ile punktów ma figurkę potwora zamiast chorągiewki
 end
 
 local function ustawFlagi(k: Kraina, dt: number)
@@ -903,10 +971,18 @@ local function ustawFlagi(k: Kraina, dt: number)
 			end
 		end
 		local baza = makietaPivot * CFrame.new(f.x + drganie, k.podniesienie + f.podniesienie, 0)
-		local H = PK.flaga_wysokosc
-		f.podstawa.CFrame = baza * CFrame.new(0, 0.25, 0) * CFrame.Angles(0, 0, math.rad(90))
-		f.drzewce.CFrame = baza * CFrame.new(0, H / 2, 0) * CFrame.Angles(0, 0, math.rad(90))
-		f.plat.CFrame = baza * CFrame.new(1.4, H - 1, 0)
+		local H = f.wys or PK.flaga_wysokosc
+		if f.mini then
+			-- figurka potwora na krążku (1.12.2026, D-206)
+			f.podstawa.CFrame = baza * CFrame.new(0, 0.15, 0) * CFrame.Angles(0, 0, math.rad(90))
+			f.mini:PivotTo(baza * CFrame.new(0, 0.3, 0) * f.przes)
+			H += 0.3
+		else
+			f.podstawa.CFrame = baza * CFrame.new(0, 0.25, 0) * CFrame.Angles(0, 0, math.rad(90))
+			f.drzewce.CFrame = baza * CFrame.new(0, H / 2, 0) * CFrame.Angles(0, 0, math.rad(90))
+			f.plat.CFrame = baza * CFrame.new(1.4, H - 1, 0)
+		end
+		f.srodek = (baza * CFrame.new(0, H / 2, 0)).Position
 		local wybrana = i == kursorPunktu
 		-- etykieta nad chorągiewką; sąsiednie na przemian niżej i wyżej, żeby długie nazwy się nie zasłaniały
 		local kam = workspace.CurrentCamera
@@ -925,7 +1001,7 @@ local function flagaPodPunktem(punkt: Vector2): number?
 	local kam = workspace.CurrentCamera
 	local naj, odl = nil, math.huge
 	for i, f in flagi do
-		local s, widac = kam:WorldToScreenPoint(f.drzewce.Position)
+		local s, widac = kam:WorldToScreenPoint(f.srodek)
 		if widac then
 			local d = (Vector2.new(s.X, s.Y) - punkt).Magnitude
 			if d < odl then
@@ -1743,7 +1819,7 @@ sygnalTestowy.OnInvoke = function(polecenie: any, a: any, b: any): any
 	elseif polecenie == "flaga_ekran" then
 		for _, f in flagi do
 			if f.id == a then
-				local sp, widac = kam:WorldToScreenPoint(f.drzewce.Position)
+				local sp, widac = kam:WorldToScreenPoint(f.srodek)
 				return { ok = true, x = sp.X, y = sp.Y, widac = widac }
 			end
 		end

@@ -162,12 +162,43 @@ class TestDanych(unittest.TestCase):
             self.assertFalse({"model", "stanowisko", "folder", "punkt_e"} & set(ju), ju["id"])
         G = D["polozenia"]
         self.assertEqual(sorted(G), sorted(["zagroda_e", "zagroda_kier", "zagroda_tablica", "miejsca_petow",
-                                            "zagroda_podpowiedz", "wybieg"]))
+                                            "zagroda_podpowiedz", "wybieg", "tablica_limitu"]))
         baz = json.loads(czytaj(REPO, "swiat", "miasteczko_bazar", "znaczniki.json"))["zagroda"]
         self.assertEqual(G["zagroda_e"], [round(v, 3) for v in baz["punkt_e"]["swiat"]])
+        # 1.12.2026 (D-201): deska licznika petów ze znacznika zagroda_tablica_limitu (tylko odczyt mapy)
+        tl = baz["tablica_limitu"]
+        self.assertEqual(G["tablica_limitu"]["grupa"], tl["grupa"].split("/")[1:])
+        self.assertEqual(G["tablica_limitu"]["czesc"], tl["czesc"])
+        self.assertAlmostEqual(sum(v * v for v in G["tablica_limitu"]["normalna"]), 1.0, places=3)
         # 25.11.2026: tyle miejsc, ile znaczników zagroda_miejsce_N ma mapa (było 6, przebudowa miasta daje 8)
         self.assertEqual(len(G["miejsca_petow"]), len(baz["miejsca_petow"]))
         self.assertIn(len(G["miejsca_petow"]), (6, 8))
+
+    def test_1e_rozmiar_i_licznik_na_tablicy(self):
+        """1.12.2026 (sesja 30.11, D-201): pety w świecie lekko większe jednym mnożnikiem (różnice skal gatunków
+        zostają) i licznik „PETS n / limit” na desce zagrody (klient; liczba z PetyLiczba, limit = magazyn D-203)."""
+        m = U["rozmiar_w_swiecie"]["mnoznik"]
+        self.assertEqual(D["rozmiar_w_swiecie"], {"mnoznik": m})
+        self.assertTrue(1.2 <= m <= 1.4, m)                                         # „lekko”: ok. +30%
+        self.assertEqual([p["skala"] for p in D["pety"]], [p.get("skala", 1.0) for p in U["pety"]])
+        k = bez_komentarzy(KLIENT)
+        self.assertIn("* ROZMIAR", k.split("local function skalaPeta", 1)[1].split("end", 1)[0])
+        for wzor in ("PP.w_tyl * ROZMIAR", "bok * ROZMIAR", "ust.odstep * ROZMIAR", "ust.mijanie * ROZMIAR"):
+            self.assertIn(wzor, k)
+        self.assertNotIn("(PP.unoszenie[petId] or 0))", k)                          # unoszenie też rośnie
+        # wybieg mieści większe pety: koła o średnicy odstępu × mnożnik nie zajmują więcej niż pół pola
+        wb, W = D["polozenia"]["wybieg"], U["zagroda"]["wybieg"]
+        n = len(D["polozenia"]["miejsca_petow"])
+        self.assertLess(n * math.pi * (W["odstep"] * m / 2.0) ** 2, 0.5 * 4 * wb["pol_x"] * wb["pol_z"])
+        TL = D["zagroda"]["tablica_limitu"]
+        self.assertEqual(TL["atrybut_dodatku"], "ST_PetStorage")
+        self.assertEqual(TL["baza"], 50)
+        for pole in set(re.findall(r"\bTL\.(\w+)", k)):
+            self.assertIn(pole, TL, "tablica_limitu.%s" % pole)
+        self.assertIn("GetAttributeChangedSignal(S.atrybut_liczby)", k)
+        self.assertIn('Instance.new("SurfaceGui")', k)
+        self.assertEqual(D["teksty"]["tablica_limitu_liczby"] % (3, 50), "3 / 50")
+        self.assertEqual(D["teksty"]["tablica_limitu_tytul"], "PETS")
 
     def test_1d_teksty_dla_gracza(self):
         tworcy = re.compile(r"D-0\d\d|Paweł|Karol|\btest|placeholder|atrybut|lorem|TODO", re.I)

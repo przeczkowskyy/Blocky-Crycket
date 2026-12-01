@@ -511,9 +511,12 @@ def punkty_krainy(k, P):
         return [], ["%s: w planie brak punktu przybycia %s albo %s" % (k["id"], cfg["start"], cfg["arena"])]
     u0, u1 = st["u"], ar["u"]
 
-    def punkt(pid, nazwa, u, v, patrz_u, srodek, r):
-        return {"id": pid, "nazwa": nazwa, "u": _r2((u - u0) / (u1 - u0)), "poz": [_r2(X0 + u), _r2(Z0 + v)],
-                "patrz": [_r2(X0 + patrz_u), _r2(Z0 + v)], "srodek": [_r2(X0 + srodek[0]), _r2(Z0 + srodek[1])], "r": r}
+    def punkt(pid, nazwa, u, v, patrz_u, srodek, r, gatunek=None):
+        w = {"id": pid, "nazwa": nazwa, "u": _r2((u - u0) / (u1 - u0)), "poz": [_r2(X0 + u), _r2(Z0 + v)],
+             "patrz": [_r2(X0 + patrz_u), _r2(Z0 + v)], "srodek": [_r2(X0 + srodek[0]), _r2(Z0 + srodek[1])], "r": r}
+        if gatunek:
+            w["gatunek"] = gatunek   # 1.12.2026 (D-206): mini-znacznik potwora na płytce = szablon tego gatunku
+        return w
 
     lista = [punkt("start", P["start_nazwa"], st["u"], st["v"], st["patrz"][0], [st["u"], st["v"]], 0)]
     for s in plan["strefy"]:
@@ -524,14 +527,14 @@ def punkty_krainy(k, P):
             continue
         u = prz["u_do"] + P["za_przejsciem"]
         v = (prz["otwarcie"][0] + prz["otwarcie"][1]) / 2.0
-        lista.append(punkt(s["id"], nazwy[gat], u, v, u + P["patrz_dalej"], s["srodek"], s["r"]))
+        lista.append(punkt(s["id"], nazwy[gat], u, v, u + P["patrz_dalej"], s["srodek"], s["r"], gat))
     gat = gatunki.get("straznik")
     arena = (plan.get("straznik") or {}).get("arena") or {}
     if not gat or gat not in nazwy:
         bledy.append("%s: brak nazwy Strażnika w danych potworów" % k["id"])
     else:
         lista.append(punkt("straznik", nazwy[gat], ar["u"], ar.get("v", 0.0), ar["patrz"][0],
-                           arena.get("srodek", [ar["u"], 0.0]), arena.get("r", 0)))
+                           arena.get("srodek", [ar["u"], 0.0]), arena.get("r", 0), gat))
     us = [p["u"] for p in lista]
     if us != sorted(us) or us[0] != 0 or us[-1] != 1:
         bledy.append("%s: punkty nie idą po kolei wzdłuż pasa: %r" % (k["id"], us))
@@ -605,6 +608,9 @@ def generuj_dane_luau(dane, info):
     punkty, _ = punkty_krain(dane)
     for k in d["krainy"]:
         if k.get("punkty"):
+            # 1.12.2026 (D-206): folder szablonów potworów krainy w ReplicatedStorage (mini-znaczniki na płytce)
+            if k["punkty"].get("szablony"):
+                k["szablony_potworow"] = k["punkty"]["szablony"]
             k["punkty"] = punkty[k["id"]]
     portal, _ = dane_portalu(dane)
     if portal:

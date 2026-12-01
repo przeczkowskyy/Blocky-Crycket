@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-01 · Claude Code u Karola (pety większe, licznik na tablicy zagrody, figurki potworów na mapie)
+- **Skąd:** sesja 30.11 (D-201: pety „przemałe, w ogóle ich nie widać”, limit petów widoczny na płocie; D-206: zamiast flag mini-znaczniki potworów, cieńsza kreska) i Karol na czacie 1.12: „lecimy dalej z naszymi workflowami”.
+- **Pety (`swiat/pety_proba`):** jeden mnożnik rozmiaru w świecie ×1,3 (różnice między gatunkami zostają); odstęp za graczem i na wybiegu rośnie razem z petem. Pomiar: stopy na ziemi, pet nie wchodzi w postać, pety w zagrodzie nie wychodzą za płot. Scenka wyklucia, okno PETS i Index Pawła zostały w starym rozmiarze (zadanie dla Pawła).
+- **Tablica zagrody:** na desce przy wejściu napis „PETS n / limit”, każdy gracz widzi swoje liczby, na czerwono przy pełnym magazynie. Limit = magazyn petów z D-203 (baza 50 z drzewka Pawła + ulepszenia Pet Bag) — ten sam, który już blokuje kupno jajka. **Do potwierdzenia:** jeśli Karolowi chodziło o miejsca w zagrodzie (2 → 8), a nie o magazyn, to jedna zmiana w ustawieniach.
+- **Mapa krainy (`swiat/teleport_chmury`):** na zbliżeniu przy Teleporcie zamiast flag stoją małe figurki potworów danego punktu (kopie modeli z walki, strażnik większy, nieodwiedzony punkt szary); obrys podglądu 0,16 → 0,10.
+- **Próba w Play:** wszystkie punkty tak (rozmiar, stopy, odstęp, zagroda, licznik 0 → 5 / 50 i 5 / 60 po ulepszeniu, figurki w Lesie, przeniesienie na punkt), konsola bez błędów naszych pakietów. Miejsce zapisane jako wersja 750. Zrzutów brak — okno Studio w tle.
+- **Raport w panelu:** r-20261201-210902-8553.
+- **Pliki:** `swiat/pety_proba/`, `swiat/teleport_chmury/`; [[Zadania]].
+
 ## 2026-12-01 noc · Claude Code u Karola (link do panelu dla Pawła, przekazanie do rozmowy o panelu, zestaw startowy kont, plan treści)
 - **Skąd:** Karol na czacie: „daj link do dashboardu Pawłowi i kontynuuj prace”, potem: „otworzyłem ci nowe okno UI — kontaktuj się z nim”.
 - **Link dla Pawła:** tunel sprawdzony (panel odpowiada przez adres tunelu), nowy link z kodem dostępu wysłany botem do grupy zespołu na Telegramie i zapisany w pliku w danych lokalnych panelu. Stary link przestał działać po zmianie adresu tunelu.

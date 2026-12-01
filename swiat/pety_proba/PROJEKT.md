@@ -575,6 +575,24 @@ python -B swiat/pety_proba/testy/proba_play.py <folder wyników poza repo> --dzu
 python -B swiat/pety_proba/zbuduj.py --usun              # wyłącznik: gra wraca do stanu sprzed próby
 ```
 
+## Pety większe i licznik na tablicy zagrody (D-201, 1.12.2026, propozycja)
+
+- **Rozmiar.** `rozmiar_w_swiecie.mnoznik` = 1,3 (Karol 30.11: „są przemałe”). Mnoży skalę rigu w świecie oraz
+  odległości zależne od rozmiaru peta: `w_bok`, `w_tyl`, unoszenie, `wybieg.odstep` i `wybieg.mijanie`.
+  - Różnice `skala` między gatunkami zostają. Napisy i efekty rzadkości liczą się od wysokości peta.
+  - Index, okno PETS i scenka jajka Pawła mnożnika nie używają. 1,0 przywraca stan sprzed 1.12.
+- **Licznik na desce `TablicaLimitu`.** Deskę wskazuje znacznik `zagroda_tablica_limitu`. Napis „PETS / n / limit”
+  to SurfaceGui w PlayerGui, więc każdy gracz widzi swoje liczby. Mapy nie przebudowujemy.
+  - n = atrybut `PetyLiczba`, czyli wszystkie kopie petów.
+  - Limit = magazyn petów D-203: `SkillTreeData.PET_STORAGE_BASE` (50) + `ST_PetStorage` (Pet Bag z drzewka).
+  - Ten sam limit blokuje kupno jajka w `src/server/JajkoKorowe.server.luau`.
+  - Napis odświeża się na żywo. Pełny magazyn pokazuje liczby na czerwono.
+  - Ustawienia: `zagroda.tablica_limitu`.
+- **Próba w Play 1.12.2026.**
+  - Pet ma wysokość 3,2 st (było ok. 2,4), stoi stopami na gruncie (±0,02 st). Do postaci zostaje ≥ 1,1 st przerwy.
+  - Pety w zagrodzie nie wychodzą poza płot.
+  - Tablica: 0 → 5 / 50 po zakupach, a przy `ST_PetStorage` +10 pokazuje 5 / 60.
+
 ## Zmiany w innych pakietach (małe, w osobnych miejscach)
 
 - `swiat/stan_gracza`: sygnały `Sygnaly/WydajZloto` i `Sygnaly/Pety` (`zbuduj.py` → `INNE`); `dane.py` (`wydatki`,

@@ -59,6 +59,10 @@ local CZCIONKA_TYTULU = Enum.Font.LuckiestGuy
 -- widokiem (lista od serwera, pety w zagrodzie, premia, haczyki) działa jak dotąd; true w ustawieniach przywraca widok
 local POKAZ_OKNO = D.zagroda.pokaz_okno ~= false
 local POKAZ_TABLICE = D.zagroda.pokaz_tablice ~= false
+-- 1.12.2026 (sesja 30.11, D-201 — propozycja; Karol: „są przemałe, w ogóle ich nie widać”): jeden mnożnik rozmiaru petów
+-- w świecie (ustawienia rozmiar_w_swiecie.mnoznik) — skala rigu i odległości zależne od rozmiaru peta (odstęp za
+-- graczem, unoszenie, odstępy na wybiegu); 1 = rozmiar sprzed 1.12
+local ROZMIAR = if type(D.rozmiar_w_swiecie) == "table" then D.rozmiar_w_swiecie.mnoznik or 1 else 1
 
 local function kolor(h: string): Color3
 	return Color3.fromHex(h)
@@ -94,7 +98,7 @@ end
 
 local function skalaPeta(id: string): number
 	local p = L.pet(D, id)
-	return if p then p.skala else 1
+	return (if p then p.skala else 1) * ROZMIAR
 end
 
 local function rzadkoscPeta(id: string)
@@ -453,15 +457,15 @@ do
 			return
 		end
 		local cf = hrp.CFrame
-		local cel = (cf * CFrame.new(bok, 0, PP.w_tyl)).Position
+		local cel = (cf * CFrame.new(bok * ROZMIAR, 0, PP.w_tyl * ROZMIAR)).Position
 		local y = ziemia(cel) or (hrp.Position.Y - hum.HipHeight - hrp.Size.Y / 2)
-		cel = Vector3.new(cel.X, y + (PP.unoszenie[petId] or 0), cel.Z)
+		cel = Vector3.new(cel.X, y + (PP.unoszenie[petId] or 0) * ROZMIAR, cel.Z)
 		if not t then
 			local model, u = Rig.zbuduj(dane, skalaPeta(petId), "Pet " .. petId)
 			model.Parent = lokalne
 			animowane[u] = true
 			Rig.graj(u, "spoczynek")
-			pcall(nowyEfekt, u, petId, PP.unoszenie[petId] or 0) -- efekt rzadkości nie może zatrzymać peta
+			pcall(nowyEfekt, u, petId, (PP.unoszenie[petId] or 0) * ROZMIAR) -- efekt rzadkości nie może zatrzymać peta
 			local start = cel
 			if tablica == towarzysze and p == gracz and poWykluciu then
 				start = poWykluciu.Position
@@ -672,7 +676,8 @@ function Wybieg.wolnyCel(kto: any): Vector3?
 		local wolny = true
 		for _, inny in petyZagrody do
 			if inny ~= kto then
-				if Wybieg.poziomo(inny.pos, p) < ust.odstep or (inny.cel and Wybieg.poziomo(inny.cel, p) < ust.odstep) then
+				local odstep = ust.odstep * ROZMIAR -- większe pety potrzebują więcej miejsca (1.12.2026)
+				if Wybieg.poziomo(inny.pos, p) < odstep or (inny.cel and Wybieg.poziomo(inny.cel, p) < odstep) then
 					wolny = false
 					break
 				end
@@ -706,7 +711,8 @@ function Wybieg.krok(dt: number, t: number)
 				for _, inny in petyZagrody do
 					if inny ~= z then
 						local rx, rz = inny.pos.X - z.pos.X, inny.pos.Z - z.pos.Z
-						if rx * rx + rz * rz < ust.mijanie * ust.mijanie and rx * kx + rz * kz > 0 then
+						local mij = ust.mijanie * ROZMIAR
+						if rx * rx + rz * rz < mij * mij and rx * kx + rz * kz > 0 then
 							blokada = true
 							break
 						end
@@ -821,7 +827,7 @@ local function ustawPetyZagrody()
 				local do_e = Vector3.new(e.X - poz.X, 0, e.Z - poz.Z)
 				local yaw = if do_e.Magnitude > 0.01 then math.atan2(-do_e.Unit.X, -do_e.Unit.Z) else 0
 				local dom = Vector3.new(poz.X, y, poz.Z)
-				local unoszenie = if Wybieg.czynny then (PP.unoszenie[w.pet] or 0) else 0
+				local unoszenie = if Wybieg.czynny then (PP.unoszenie[w.pet] or 0) * ROZMIAR else 0
 				local stary = if Wybieg.czynny then poprzednie[w.pet] else nil
 				local pos = if stary then stary.pos else dom
 				if stary then
@@ -1491,6 +1497,130 @@ task.spawn(function()
 	rysujTablice()
 end)
 
+------------------------------------------------------------------ licznik petów na tablicy zagrody
+-- 1.12.2026 (sesja 30.11, D-201 — propozycja; Karol: „na płocie musi być widoczna ilość petów… można sobie powiększyć
+-- ten limit”): na pustej desce TablicaLimitu przy przejściu zagrody (mapa miasteczka, znacznik zagroda_tablica_limitu)
+-- napis „PETS / 3 / 50”. Liczba = wszystkie kopie petów gracza (atrybut PetyLiczba ze StanGracza), limit = magazyn
+-- petów (D-203): baza z Shared.SkillTreeData (Paweł; tylko odczyt) + atrybut ST_PetStorage (Pet Bag z drzewka). SurfaceGui
+-- leży w PlayerGui, więc każdy gracz widzi swoje liczby; deska z mapy zostaje nietknięta (gdy zniknie ze strumienia,
+-- napis wraca po jej powrocie). Jedna tabela zamiast wielu zmiennych (limit lokalnych).
+local Licznik = { cfg = D.zagroda.tablica_limitu, deska = D.polozenia.tablica_limitu } -- + napis, liczby, gui, bazaModulu
+
+function Licznik.baza(): number
+	local TL = Licznik.cfg
+	if Licznik.bazaModulu == nil then
+		Licznik.bazaModulu = false
+		local shared = ReplicatedStorage:FindFirstChild("Shared")
+		local m = shared and shared:FindFirstChild(TL.modul_bazy or "")
+		if m and m:IsA("ModuleScript") then
+			local ok, w = pcall(require, m)
+			local v = if ok and type(w) == "table" then w[TL.pole_bazy or ""] else nil
+			if type(v) == "number" and v > 0 then
+				Licznik.bazaModulu = v
+			end
+		end
+	end
+	return Licznik.bazaModulu or TL.baza
+end
+
+function Licznik.odswiez()
+	local napis, liczby = Licznik.napis, Licznik.liczby
+	if not (napis and liczby) then
+		return
+	end
+	local TL = Licznik.cfg
+	local n = gracz:GetAttribute(S.atrybut_liczby)
+	local dod = gracz:GetAttribute(TL.atrybut_dodatku)
+	local ile = if type(n) == "number" then n else 0
+	local limit = Licznik.baza() + (if type(dod) == "number" then dod else 0)
+	liczby.Text = string.format(T.tablica_limitu_liczby, ile, limit)
+	liczby.TextColor3 = kolor(if ile >= limit then TL.kolor_pelny else TL.kolor_liczb)
+end
+
+-- ściana części zwrócona w kierunku normalnej ze znacznika (deska może być obrócona)
+function Licznik.sciana(czesc: BasePart, n: Vector3): Enum.NormalId
+	local v = czesc.CFrame:VectorToObjectSpace(n)
+	local ax, ay, az = math.abs(v.X), math.abs(v.Y), math.abs(v.Z)
+	if ax >= ay and ax >= az then
+		return if v.X > 0 then Enum.NormalId.Right else Enum.NormalId.Left
+	elseif ay >= az then
+		return if v.Y > 0 then Enum.NormalId.Top else Enum.NormalId.Bottom
+	end
+	return if v.Z > 0 then Enum.NormalId.Back else Enum.NormalId.Front
+end
+
+function Licznik.znajdz(): BasePart?
+	local o: Instance? = workspace
+	for _, nazwa in Licznik.deska.grupa do
+		o = o and o:FindFirstChild(nazwa)
+	end
+	local c = o and o:FindFirstChild(Licznik.deska.czesc, true)
+	return if c and c:IsA("BasePart") then c else nil
+end
+
+function Licznik.zbuduj(czesc: BasePart)
+	local TL = Licznik.cfg
+	local d = Licznik.gui -- stary napis (deska wróciła ze strumienia)
+	if d then
+		d:Destroy()
+	end
+	local g = Instance.new("SurfaceGui")
+	g.Name = "LicznikPetowZagrody"
+	g.ResetOnSpawn = false
+	g.Adornee = czesc
+	g.Face = Licznik.sciana(czesc, v3(Licznik.deska.normalna))
+	g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	g.PixelsPerStud = TL.piksele_na_stud
+	g.LightInfluence = 0
+	g.MaxDistance = TL.zasieg
+	g.ClipsDescendants = true
+	local function linia(nazwa: string, y: number, wys: number, k: string, obrys: number): TextLabel
+		local t = Instance.new("TextLabel")
+		t.Name = nazwa
+		t.BackgroundTransparency = 1
+		t.AnchorPoint = Vector2.new(0.5, 0)
+		t.Position = UDim2.fromScale(0.5, y)
+		t.Size = UDim2.fromScale(0.92, wys)
+		t.Font = CZCIONKA_TYTULU
+		t.TextScaled = true
+		t.TextColor3 = kolor(k)
+		local s = Instance.new("UIStroke")
+		s.Color = kolor(TL.kolor_obrysu)
+		s.Thickness = obrys
+		s.LineJoinMode = Enum.LineJoinMode.Round
+		s.Parent = t
+		t.Parent = g
+		return t
+	end
+	Licznik.napis = linia("Napis", 0.06, 0.36, TL.kolor, TL.obrys * 0.8)
+	Licznik.napis.Text = T.tablica_limitu_tytul
+	Licznik.liczby = linia("Liczby", 0.44, 0.5, TL.kolor_liczb, TL.obrys)
+	g.Parent = ekrany
+	Licznik.gui = g
+	Licznik.odswiez()
+end
+
+if type(Licznik.cfg) == "table" and type(Licznik.deska) == "table" then
+	gracz:GetAttributeChangedSignal(S.atrybut_liczby):Connect(Licznik.odswiez)
+	gracz:GetAttributeChangedSignal(Licznik.cfg.atrybut_dodatku):Connect(Licznik.odswiez)
+	task.spawn(function()
+		while kontener.Parent do
+			local g = Licznik.gui
+			local a = g and g.Adornee
+			if not (g and g.Parent and a and a:IsDescendantOf(workspace)) then
+				local ok, czesc = pcall(Licznik.znajdz)
+				if ok and czesc then
+					local okB, blad = pcall(Licznik.zbuduj, czesc)
+					if not okB then
+						warn(D.prefiks .. "licznik petów na tablicy: " .. tostring(blad))
+					end
+				end
+			end
+			task.wait(2)
+		end
+	end)
+end
+
 ------------------------------------------------------------------ haczyk testowy
 sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 	if polecenie == "stan" then
@@ -1522,6 +1652,11 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 			zagroda = wierszeZagrody and wierszeZagrody.zagroda, plusow = plusow, ostatniPlus = ostatniPlus,
 			wierszZagrodyWOknie = przewijane:FindFirstChild("Zagroda") ~= nil, miejscNaMapie = #D.polozenia.miejsca_petow,
 			wybieg = Wybieg.czynny, petyWybiegu = Wybieg.pozycje(),
+			-- 1.12.2026: mnożnik rozmiaru petów i licznik na tablicy zagrody (liczby, czy wisi na desce, ściana deski)
+			rozmiar = ROZMIAR, skalaMojegoPeta = t and t.u.skala,
+			tablicaLimitu = Licznik.liczby and Licznik.liczby.Text, tablicaWidoczna = Licznik.gui ~= nil
+				and Licznik.gui.Parent ~= nil and Licznik.gui.Adornee ~= nil,
+			tablicaSciana = Licznik.gui and Licznik.gui.Face.Name,
 			efekty = (function()
 				local w = {}
 				for u, e in efekty do

@@ -49,6 +49,7 @@ return {
 					patrz = { 1177.0, -700.0 },
 					srodek = { 1175.67, -700.0 },
 					r = 28,
+					gatunek = "lesny_slime",
 				}, {
 					id = "m1",
 					nazwa = "Shroomling",
@@ -57,6 +58,7 @@ return {
 					patrz = { 1247.0, -700.0 },
 					srodek = { 1245.67, -700.0 },
 					r = 28,
+					gatunek = "muchomornik",
 				}, {
 					id = "w1",
 					nazwa = "Thorn Wolf",
@@ -65,6 +67,7 @@ return {
 					patrz = { 1313.67, -700.0 },
 					srodek = { 1312.33, -700.0 },
 					r = 28,
+					gatunek = "cierniowy_wilk",
 				}, {
 					id = "t1",
 					nazwa = "Forest Troll",
@@ -73,6 +76,7 @@ return {
 					patrz = { 1380.33, -700.0 },
 					srodek = { 1394.0, -700.0 },
 					r = 29,
+					gatunek = "lesny_troll",
 				}, {
 					id = "straznik",
 					nazwa = "Grove Guardian",
@@ -81,6 +85,7 @@ return {
 					patrz = { 1474.0, -700.0 },
 					srodek = { 1479.0, -700.0 },
 					r = 26,
+					gatunek = "straznik_lasu",
 				} },
 			przybycie = { {
 					gdy_jest = "LasPasGra",
@@ -92,6 +97,7 @@ return {
 					xz = { 1114, -700 },
 					patrz_xz = { 1160, -700 },
 				} },
+			szablony_potworow = "LasPasGraSzablony",
 		}, {
 			id = "bagno",
 			nazwa = "Swamp",
@@ -117,6 +123,7 @@ return {
 					patrz = { 1596.71, -700.0 },
 					srodek = { 1595.16, -700.0 },
 					r = 28,
+					gatunek = "rechotek",
 				}, {
 					id = "b1",
 					nazwa = "Bubbler",
@@ -125,6 +132,7 @@ return {
 					patrz = { 1666.13, -700.0 },
 					srodek = { 1664.58, -700.0 },
 					r = 28,
+					gatunek = "bulgotnik",
 				}, {
 					id = "k1",
 					nazwa = "Log Snapper",
@@ -133,6 +141,7 @@ return {
 					patrz = { 1732.25, -700.0 },
 					srodek = { 1730.69, -700.0 },
 					r = 28,
+					gatunek = "klodoklap",
 				}, {
 					id = "t1",
 					nazwa = "Hut Toad",
@@ -141,6 +150,7 @@ return {
 					patrz = { 1798.36, -700.0 },
 					srodek = { 1811.69, -700.0 },
 					r = 29,
+					gatunek = "ropucha_z_chatka",
 				}, {
 					id = "straznik",
 					nazwa = "Mire Guardian",
@@ -149,6 +159,7 @@ return {
 					patrz = { 1889.37, -700.0 },
 					srodek = { 1894.33, -700.0 },
 					r = 26,
+					gatunek = "straznik_topieli",
 				} },
 			odblokowanie = {
 				atrybut_gracza = "PokonalStraznikaLasu",
@@ -166,6 +177,7 @@ return {
 					xz = { 1534, -700 },
 					patrz_xz = { 1580, -700 },
 				} },
+			szablony_potworow = "BagnoPasGraSzablony",
 		}, {
 			id = "dzungla",
 			nazwa = "Jungle",
@@ -191,6 +203,7 @@ return {
 					patrz = { 2016.71, -700.0 },
 					srodek = { 2015.16, -700.0 },
 					r = 28,
+					gatunek = "zwijogon",
 				}, {
 					id = "g1",
 					nazwa = "Chomp Flower",
@@ -199,6 +212,7 @@ return {
 					patrz = { 2086.13, -700.0 },
 					srodek = { 2084.58, -700.0 },
 					r = 28,
+					gatunek = "gebokwiat",
 				}, {
 					id = "o1",
 					nazwa = "Coconut Brute",
@@ -207,6 +221,7 @@ return {
 					patrz = { 2152.25, -700.0 },
 					srodek = { 2150.69, -700.0 },
 					r = 28,
+					gatunek = "kokosowy_silacz",
 				}, {
 					id = "t1",
 					nazwa = "Ruin Armadillo",
@@ -215,6 +230,7 @@ return {
 					patrz = { 2218.36, -700.0 },
 					srodek = { 2231.69, -700.0 },
 					r = 29,
+					gatunek = "pancernik_ruin",
 				}, {
 					id = "straznik",
 					nazwa = "Vine Serpent",
@@ -223,6 +239,7 @@ return {
 					patrz = { 2309.37, -700.0 },
 					srodek = { 2314.33, -700.0 },
 					r = 26,
+					gatunek = "waz_stu_lian",
 				} },
 			odblokowanie = {
 				atrybut_gracza = "PokonalStraznikaBagna",
@@ -240,6 +257,7 @@ return {
 					xz = { 1954, -700 },
 					patrz_xz = { 2000, -700 },
 				} },
+			szablony_potworow = "DzunglaPasGraSzablony",
 		}, {
 			id = "pustynia",
 			nazwa = "Desert",
@@ -385,6 +403,16 @@ return {
 		podpowiedz_dotyk = "Tap a spot to fly there · tap elsewhere for realms",
 		podpowiedz_pad = "D-pad: pick a spot · A: fly · B: realms",
 		napis_zamkniety = "walk here first",
+		znaczniki = {
+			_opis = "1.12.2026 (sesja 30.11, D-206 — propozycja; Karol: zamiast flag mini-znaczniki potworów, Paweł: „mini-slime albo mini-muchomorek”): na płytce krainy przy każdym punkcie strefy i Strażnika stoi zmniejszona kopia modelu potwora danego punktu (szablon gatunku z ReplicatedStorage/<szablony krainy> — te same modele co w walce, kopiowane przez serwery pasów w Play; bez nowych grafik). wysokosc / szerokosc_maks: rozmiar figurki w studach (Strażnik większy), obrot_stopnie: lekki obrót od kamery ku drodze; punkt zamknięty („walk here first”) = szara sylwetka (kolor_zamkniety). Start (bez potwora) i punkt bez szablonu zostają przy małej chorągiewce.",
+			wysokosc = 3.6,
+			szerokosc_maks = 3.9,
+			wysokosc_straznika = 5.0,
+			szerokosc_maks_straznika = 4.6,
+			obrot_stopnie = 25,
+			kolor_zamkniety = "8A857C",
+			podstawa = 2.2,
+		},
 	},
 	serwer = {
 		odstep_s = 3,
@@ -445,5 +473,5 @@ return {
 		kier_wiru = { 0.0, 0.0, 1.0 },
 		promien_wiru = 8.8,
 	},
-	skrot = "0b46c4014223",
+	skrot = "a5602b9e565b",
 }

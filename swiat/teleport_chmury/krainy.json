@@ -27,7 +27,7 @@
       "kolor_podloza": "8B5A2E",
       "kolor_drogi": "C08A55",
       "obszary_xz": [[1076, 1520, -790, -610]],
-      "punkty": {"plan": "swiat/las_pas/krotki/plan_pasa.json", "potwory": "swiat/las_pas_gra/zrodla/DanePotworowPasa.luau", "start": "las", "arena": "las_arena"},
+      "punkty": {"plan": "swiat/las_pas/krotki/plan_pasa.json", "potwory": "swiat/las_pas_gra/zrodla/DanePotworowPasa.luau", "start": "las", "arena": "las_arena", "szablony": "LasPasGraSzablony"},
       "przybycie": [
         {"gdy_jest": "LasPasGra", "uchwyt": "PrzeniesDoLasu", "punkt": "las", "przelot_po_s": 2.4},
         {"gdy_jest": "LasPas", "xz": [1114, -700], "patrz_xz": [1160, -700]}
@@ -42,7 +42,7 @@
       "kolor_podloza": "4A3F2A",
       "kolor_drogi": "9C7A4A",
       "obszary_xz": [[1520, 1940, -790, -610]],
-      "punkty": {"plan": "swiat/bagno_pas/krotki/plan_bagna.json", "potwory": "swiat/bagno_pas_gra/zrodla/DanePotworowBagna.luau", "start": "bagno", "arena": "bagno_arena"},
+      "punkty": {"plan": "swiat/bagno_pas/krotki/plan_bagna.json", "potwory": "swiat/bagno_pas_gra/zrodla/DanePotworowBagna.luau", "start": "bagno", "arena": "bagno_arena", "szablony": "BagnoPasGraSzablony"},
       "odblokowanie": {"atrybut_gracza": "PokonalStraznikaLasu", "opis": "otwarta, gdy gracz pokonał Strażnika Gaju (ten sam stan co brama lasu-pasa: atrybut gracza ustawia SerwerPasa lasu)"},
       "przybycie": [
         {"gdy_jest": "BagnoPasGra", "uchwyt": "PrzeniesDoBagna", "punkt": "przybycie", "przelot_po_s": 2.4},
@@ -59,7 +59,7 @@
       "kolor_podloza": "5C3A22",
       "kolor_drogi": "B07A44",
       "obszary_xz": [[1940, 2360, -790, -610]],
-      "punkty": {"plan": "swiat/dzungla_pas/krotki/plan_dzungli.json", "potwory": "swiat/dzungla_pas_gra/zrodla/DanePotworowDzungli.luau", "start": "dzungla", "arena": "dzungla_arena"},
+      "punkty": {"plan": "swiat/dzungla_pas/krotki/plan_dzungli.json", "potwory": "swiat/dzungla_pas_gra/zrodla/DanePotworowDzungli.luau", "start": "dzungla", "arena": "dzungla_arena", "szablony": "DzunglaPasGraSzablony"},
       "odblokowanie": {"atrybut_gracza": "PokonalStraznikaBagna", "opis": "otwarta, gdy gracz pokonał Strażnika Topieli (ten sam stan co brama Bagna: atrybut gracza ustawia SerwerPasa Bagna)"},
       "przybycie": [
         {"gdy_jest": "DzunglaPasGra", "uchwyt": "PrzeniesDoDzungli", "punkt": "przybycie", "przelot_po_s": 2.4},
@@ -198,7 +198,17 @@
     "podpowiedz": "Click a spot, or pick with the arrow keys and Enter · Backspace: realms",
     "podpowiedz_dotyk": "Tap a spot to fly there · tap elsewhere for realms",
     "podpowiedz_pad": "D-pad: pick a spot · A: fly · B: realms",
-    "napis_zamkniety": "walk here first"
+    "napis_zamkniety": "walk here first",
+    "znaczniki": {
+      "_opis": "1.12.2026 (sesja 30.11, D-206 — propozycja; Karol: zamiast flag mini-znaczniki potworów, Paweł: „mini-slime albo mini-muchomorek”): na płytce krainy przy każdym punkcie strefy i Strażnika stoi zmniejszona kopia modelu potwora danego punktu (szablon gatunku z ReplicatedStorage/<szablony krainy> — te same modele co w walce, kopiowane przez serwery pasów w Play; bez nowych grafik). wysokosc / szerokosc_maks: rozmiar figurki w studach (Strażnik większy), obrot_stopnie: lekki obrót od kamery ku drodze; punkt zamknięty („walk here first”) = szara sylwetka (kolor_zamkniety). Start (bez potwora) i punkt bez szablonu zostają przy małej chorągiewce.",
+      "wysokosc": 3.6,
+      "szerokosc_maks": 3.9,
+      "wysokosc_straznika": 5.0,
+      "szerokosc_maks_straznika": 4.6,
+      "obrot_stopnie": 25,
+      "kolor_zamkniety": "8A857C",
+      "podstawa": 2.2
+    }
   },
   "serwer": {
     "odstep_s": 3,

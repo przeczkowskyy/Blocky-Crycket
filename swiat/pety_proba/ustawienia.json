@@ -164,6 +164,20 @@
       "mijanie": 2.6,
       "mijanie_s": [0.4, 1.2],
       "prob": 8
+    },
+    "tablica_limitu": {
+      "_opis": "1.12.2026 (sesja 30.11, D-201 — propozycja; Karol: „na płocie musi być widoczna ilość petów… można sobie powiększyć ten limit”): licznik petów na pustej desce TablicaLimitu przy przejściu zagrody (znacznik mapy zagroda_tablica_limitu — dane_petow.py czyta z niego część, grupę i stronę deski). Napis dokłada KlientPetow (SurfaceGui w PlayerGui gracza, każdy widzi swoje liczby; mapy nie przebudowujemy). Liczba = wszystkie kopie petów gracza (atrybut PetyLiczba ze StanGracza — to samo liczy magazyn petów Pawła), limit = magazyn petów D-203: baza (SkillTreeData.PET_STORAGE_BASE z ReplicatedStorage.Shared, gdy jest; inaczej „baza” niżej) + atrybut gracza ST_PetStorage (ulepszenia Pet Bag z drzewka Pawła). Ten sam limit blokuje kupno jajka (src/server/JajkoKorowe.server.luau). Pełny magazyn = liczby w kolorze kolor_pelny.",
+      "baza": 50,
+      "modul_bazy": "SkillTreeData",
+      "pole_bazy": "PET_STORAGE_BASE",
+      "atrybut_dodatku": "ST_PetStorage",
+      "piksele_na_stud": 60,
+      "kolor": "FFF6E0",
+      "kolor_liczb": "FFD84A",
+      "kolor_pelny": "FF6B5B",
+      "kolor_obrysu": "2E2022",
+      "obrys": 5,
+      "zasieg": 140
     }
   },
   "sprzedaz": {
@@ -197,6 +211,10 @@
   "wyklucie": {
     "_opis": "26.11.2026: animacji inkubatora już nie ma (jajka kupuje się tylko przy nowych jajkach ze scenką Pawła) — zostaje blokada serwera między zakupami jednego gracza",
     "blokada_s": 4.6
+  },
+  "rozmiar_w_swiecie": {
+    "_opis": "1.12.2026 (sesja 30.11, D-201 — propozycja; Karol: „są przemałe, w ogóle ich nie widać”, Paweł: „powiększyć trochę”): JEDEN mnożnik rozmiaru petów w świecie — pet za graczem, pety w zagrodzie, pokaz haczykiem. Mnoży skalę rigu każdego peta (różnice „skala” między gatunkami zostają) i odległości zależne od rozmiaru peta: odstęp za graczem (pet_przy_graczu.w_bok, w_tyl), unoszenie i odstępy petów na wybiegu zagrody (wybieg.odstep, mijanie). Napisy i efekty rzadkości liczą się od wysokości peta, więc idą za nim same. Stopy zostają na ziemi (początek rigu = ziemia pod petem). Okna 2D (Index, okno PETS, scenka jajka Pawła) nie korzystają z tego mnożnika. 1.0 = rozmiar sprzed 1.12.",
+    "mnoznik": 1.3
   },
   "pet_przy_graczu": {
     "w_bok": 2.6,
@@ -278,7 +296,9 @@
     "formy_rybki": ["fish", "fish", "fish"],
     "formy_rybki_biernik": ["fish", "fish", "fish"],
     "formy_rybki_dopelniacz": ["fish", "fish", "fish"],
-    "zagroda_zajeta": "One moment — the pen is changing"
+    "zagroda_zajeta": "One moment — the pen is changing",
+    "tablica_limitu_tytul": "PETS",
+    "tablica_limitu_liczby": "%d / %d"
   },
   "ukrycie": {
     "hud": "HUD",

@@ -161,6 +161,16 @@ dorobić — gracz za dużo chodzi”. Status decyzji bez zmian (propozycja w `R
   lądowanie we wszystkich 15 punktach. Robi też planszę zrzutów.
   - 30.11.2026: 8/8 OK.
   - Stare testy 1–6 (`proba_play.py`) też OK.
+- **Figurki potworów zamiast chorągiewek (D-206, 1.12.2026, propozycja).** Sesja 30.11: Karol chce mini-znaczników
+  potworów, Paweł: „mini-slime albo mini-muchomorek”.
+  - Przy strefach i Strażniku stoi zmniejszona kopia modelu potwora tego punktu na krążku w kolorze punktu.
+  - Model to szablon gatunku z `ReplicatedStorage/<krainy[].punkty.szablony>` (te same modele co w walce, kopiują je
+    serwery pasów w Play). Nowych grafik nie ma.
+  - `zbuduj.py` dopisuje do punktu `gatunek`, a do krainy `szablony_potworow`.
+  - Rozmiar i obrót są w `punkty.znaczniki`. Zamknięty punkt to szara sylwetka. Start i punkt bez szablonu mają
+    chorągiewkę jak dotąd.
+  - Próba 1.12.2026: w Lesie 5 figurek, wybór m1 przenosi na punkt.
+- **Cieńszy kontur miniatur.** `GR_KONTUR` w `miniatury.py` zmalał z 0,16 do 0,10 (Paweł 30.11: „ok. 0,10”).
 
 ## Miniatury Lasu, Bagna i Dżungli (D-171, 28.11.2026)
 

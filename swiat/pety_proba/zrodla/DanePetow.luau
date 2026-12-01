@@ -361,6 +361,20 @@ return {
 			mijanie_s = { 0.4, 1.2 },
 			prob = 8,
 		},
+		tablica_limitu = {
+			_opis = "1.12.2026 (sesja 30.11, D-201 — propozycja; Karol: „na płocie musi być widoczna ilość petów… można sobie powiększyć ten limit”): licznik petów na pustej desce TablicaLimitu przy przejściu zagrody (znacznik mapy zagroda_tablica_limitu — dane_petow.py czyta z niego część, grupę i stronę deski). Napis dokłada KlientPetow (SurfaceGui w PlayerGui gracza, każdy widzi swoje liczby; mapy nie przebudowujemy). Liczba = wszystkie kopie petów gracza (atrybut PetyLiczba ze StanGracza — to samo liczy magazyn petów Pawła), limit = magazyn petów D-203: baza (SkillTreeData.PET_STORAGE_BASE z ReplicatedStorage.Shared, gdy jest; inaczej „baza” niżej) + atrybut gracza ST_PetStorage (ulepszenia Pet Bag z drzewka Pawła). Ten sam limit blokuje kupno jajka (src/server/JajkoKorowe.server.luau). Pełny magazyn = liczby w kolorze kolor_pelny.",
+			baza = 50,
+			modul_bazy = "SkillTreeData",
+			pole_bazy = "PET_STORAGE_BASE",
+			atrybut_dodatku = "ST_PetStorage",
+			piksele_na_stud = 60,
+			kolor = "FFF6E0",
+			kolor_liczb = "FFD84A",
+			kolor_pelny = "FF6B5B",
+			kolor_obrysu = "2E2022",
+			obrys = 5,
+			zasieg = 140,
+		},
 	},
 	sprzedaz = {
 		ulamki_rzadkosci = { pospolity = 0.06, zwykly = 0.12, rzadki = 0.25, epicki = 0.45, legendarny = 0.8 },
@@ -409,6 +423,7 @@ return {
 		promien_widocznosci = 220,
 		odstep_czekaj_s = 0.4,
 	},
+	rozmiar_w_swiecie = { mnoznik = 1.3 },
 	efekty_rzadkosci = {
 		zasieg = 110,
 		dymek_obraz = "rbxassetid://105383434661458",
@@ -506,6 +521,8 @@ return {
 		formy_rybki_biernik = { "fish", "fish", "fish" },
 		formy_rybki_dopelniacz = { "fish", "fish", "fish" },
 		zagroda_zajeta = "One moment — the pen is changing",
+		tablica_limitu_tytul = "PETS",
+		tablica_limitu_liczby = "%d / %d",
 	},
 	ukrycie = {
 		hud = "HUD",
@@ -547,6 +564,14 @@ return {
 		},
 		zagroda_podpowiedz = { 931.4, 4.9, -714.6 },
 		wybieg = { srodek = { 924, 0.5, -731.55 }, os_x = { 1, 0, -0 }, os_z = { 0, 0, 1 }, pol_x = 15.5, pol_z = 7.95 },
+		tablica_limitu = {
+			grupa = { "MiasteczkoBazar", "ZagrodaPetow" },
+			czesc = "TablicaLimitu",
+			normalna = { 0, 0, 1 },
+			swiat = { 913.2, 3.5, -716.15 },
+			szer = 5,
+			wys = 3,
+		},
 	},
 	przypadki = {
 		cena = {
@@ -2893,5 +2918,5 @@ return {
 			},
 		},
 	},
-	skrot = "5974c2c9b738",
+	skrot = "928b4b01b00a",
 }
