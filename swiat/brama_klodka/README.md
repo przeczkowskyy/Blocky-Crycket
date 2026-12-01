@@ -29,7 +29,13 @@ Uwaga do prób: okno Studio w tle nie rysuje — `RenderStepped` nie przychodzi 
 
 Pliki: `zrodla/KrolBramy.luau` (król i scenka), `zrodla/KotScenki.luau` (kot gracza i klipy łap), `zrodla/RigKrola.luau`
 (wygenerowany: `python -B swiat/brama_klodka/dane_krola.py`), `Moduly/RigNpc` i `Moduly/LogikaNpc` (kopie z
-`swiat/npc_gra/zrodla` przy budowie). Próba w Play z filmem: `python -B swiat/brama_klodka/testy/proba_krola.py <folder poza repo> [--bramy-krain]`.
+`swiat/npc_gra/zrodla` przy budowie). Próba w Play z filmem: `python -B swiat/brama_klodka/testy/proba_krola.py <folder poza repo> [--kowal] [--bramy-krain]`.
+
+**Przelot przez Las w tej samej scence (od 1.12.2026, Karol na sesji 30.11):** ruchy króla bez zmian; po pożegnaniu
+króla kamera nie wraca do gracza, tylko zostaje na ostatnim ujęciu i leci przelot przez Las (`D.przelot = "las"`,
+`KotScenki.przelot` → pakiet `swiat/cutscenka_biomu`, który zapisuje „widział” — przy wejściu do Lasu przelot się już
+nie powtarza); kamerę za gracza oddaje przelot. To samo po samodzielnym otwarciu E (`ScenkaBramy.odtworz`, opcja
+`przelot`). Bez pakietu cutscenki albo gdy Las był już oglądany — powrót kamery jak dotąd. E i drążek wyłączone do końca.
 
 
 

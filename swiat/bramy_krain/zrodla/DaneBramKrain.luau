@@ -1,5 +1,5 @@
--- WYGENEROWANY przez swiat/bramy_krain/dane.py — nie edytować ręcznie (skrót 4fad0618fe92).
--- Bramy krain: kłódki i łańcuchy z Blendera, klucz od strażnika, scenka otwarcia (propozycja 29.11.2026).
+-- WYGENEROWANY przez swiat/bramy_krain/dane.py — nie edytować ręcznie (skrót 7bbec0f2f511).
+-- Bramy krain: kłódki i łańcuchy z Blendera, sekwencja otwarcia z przelotem krainy (propozycja 29.11, 1.12.2026).
 return {
 	wersja = 1,
 	kontener = "BramyKrain",
@@ -9,16 +9,14 @@ return {
 			gra = "LasPasGra",
 			atrybut = "PokonalStraznikaLasu",
 			nazwa = "Swamp Gate",
-			klucz_tekst = "SWAMP KEY!",
+			przelot = "bagno",
 			akcent = "RIBBIT!",
 			kolor_akcentu = "47F0D8",
 			czastki = "6CC04A",
 			modele = {
 				kontener = "KluczeBram",
-				klucz = "klucz_bagno",
 				klodka = "klodka_bagno",
 				ogniwo = "ogniwo_bagno",
-				skala_klucza = 0.8,
 				skala_klodki = 1.25,
 				skala_ogniwa = 1.15,
 			},
@@ -28,16 +26,14 @@ return {
 			gra = "BagnoPasGra",
 			atrybut = "PokonalStraznikaBagna",
 			nazwa = "Jungle Gate",
-			klucz_tekst = "JUNGLE KEY!",
+			przelot = "dzungla",
 			akcent = "HISSS!",
 			kolor_akcentu = "F2C230",
 			czastki = "FFE27A",
 			modele = {
 				kontener = "KluczeBram",
-				klucz = "klucz_dzungla",
 				klodka = "klodka_dzungla",
 				ogniwo = "ogniwo_dzungla",
-				skala_klucza = 0.8,
 				skala_klodki = 1.2,
 				skala_ogniwa = 1.15,
 			},
@@ -47,23 +43,20 @@ return {
 			gra = "DzunglaPasGra",
 			atrybut = "PokonalStraznikaDzungli",
 			nazwa = "Desert Gate",
-			klucz_tekst = "DESERT KEY!",
+			przelot = "pustynia",
 			akcent = "WHOOSH!",
 			kolor_akcentu = "F0C070",
 			czastki = "E8C890",
 			modele = {
 				kontener = "KluczeBram",
-				klucz = "klucz_pustynia",
 				klodka = "klodka_pustynia",
 				ogniwo = "ogniwo_pustynia",
-				skala_klucza = 0.8,
 				skala_klodki = 1.2,
 				skala_ogniwa = 1.15,
 			},
 		},
 	},
 	teksty = {
-		kot = "GOT IT!",
 		otwarte = "OPEN!",
 	},
 	dymek = {
@@ -72,56 +65,16 @@ return {
 		proporcje = 1.3154,
 	},
 	scena = {
-		start_zasieg = 14.0,
-		lot_klucza_s = 1.1,
-		wysokosc_lotu = 7.0,
 		spokoj_s = 2.5,
+		ujecie_s = 0.9,
+		drzenie_s = 0.8,
 		kat_otwarcia = 86.0,
 		otwarcie_s = 1.6,
-		obrot_s = 0.55,
-		przed_klodka = 2.3,
 	},
 	dzwieki = {
 		dymek = {
 			id = 106984966606682,
 			glosnosc = 0.6,
-		},
-		rzut = {
-			id = 93573204965127,
-			poczatek = 43.5027,
-			koniec = 44.8285,
-			glosnosc = 0.7,
-		},
-		zlapanie = {
-			id = 130378474223829,
-			glosnosc = 0.6,
-		},
-		brzdek = {
-			id = 93573204965127,
-			poczatek = 21.3673,
-			koniec = 22.3,
-			glosnosc = 0.45,
-			tempo = 1.25,
-		},
-		skok = {
-			id = 93573204965127,
-			poczatek = 45.1785,
-			koniec = 45.8346,
-			glosnosc = 0.6,
-		},
-		wbicie = {
-			id = 93573204965127,
-			poczatek = 15.7666,
-			koniec = 16.0076,
-			glosnosc = 0.9,
-			tempo = 0.8,
-		},
-		przekrecenie = {
-			id = 93573204965127,
-			poczatek = 15.7666,
-			koniec = 16.0076,
-			glosnosc = 0.9,
-			tempo = 0.55,
 		},
 		pekniecie = {
 			id = 94978851787238,
@@ -173,5 +126,5 @@ return {
 			tempo = 1.2,
 		},
 	},
-	skrot = "4fad0618fe92",
+	skrot = "7bbec0f2f511",
 }

@@ -42,6 +42,12 @@ z `BohaterSwiat` i pet zostają przy postaci — pakiet ich nie rusza.
   `"przerwij"`.
 - **Przełącznik pomijania:** atrybut kontenera `Pomijanie`, domyślnie `false`; wartość ustawiona w Edit przechodzi
   na odbudowany kontener.
+- **Przelot zaraz po otwarciu bramy (od 1.12.2026, Karol na sesji 30.11: jedna sekwencja):** scenki bram
+  (`swiat/bramy_krain` po strażniku, Brama Leśna po scence króla — `KotScenki.przelot` w `swiat/brama_klodka`) zostawiają
+  kamerę na ostatnim ujęciu z atrybutem kamery `PrzelotPoBramie` = id krainy i wysyłają `"zamow"` (id krainy). Serwer
+  odpowiada `"zamowienie"` (id, zgoda) i gra przelot jak „odtworz” — tylko krainy przejętej, z prawem wejścia
+  (`wymaganie`), jeszcze nie widzianej, gdy nic innego nie trwa; „widział” zapisuje jak zwykle (przy wejściu się nie
+  powtarza). Klient przy pytaniu nie odmawia z powodu kamery Scriptable, gdy atrybut kamery wskazuje tę krainę.
 
 ## Trasy (liczone z map, nie wpisane ręcznie)
 `dane.py` czyta `krotki/znaczniki.json` i `krotki/czesci.json` każdego biomu oraz moduł danych pakietu gry. Węzły:

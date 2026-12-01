@@ -78,7 +78,8 @@
   "kot_mag_pas":        {"podstawowy": false, "waga": 1.75, "baza": {"Constitution": 2, "Strength": 1}, "krok": {"Constitution": 1, "Strength": 1}}
  },
  "kuznia": {
-  "opis": "30.11.2026 (sesja główna Karola i Pawła: kowal dostaje własny budynek w ciągu sklep–mag–kowal, bo stał za blisko bramy): kuźnię z klocków stawia MAPA BAZARU (swiat/miasteczko_bazar/budynki/kuznia.py, rząd południowy naprzeciw sklepu maga, grupa Kuznia) — model = \"mapa\". Ten pakiet stawia już tylko kowala (za kowadłem mapy, przodem do uliczki), punkt E i niewidzialne zaczepy efektów (żar, sztaba, napis szyldu) w miejscach części mapy o tych nazwach. Dawne stanowisko przy Bramie Leśnej (srodek_bazar 55,5; 8,75, własna kuźnia 9 × 8,5) usunięte. Środek = układ kowala: srodek_bazar to punkt (0,3; 0,65) układu modułu kuźni mapy, ry jak kuźnia (180), więc kowal (0,3; −1,05) stoi w KOWAL modułu, a kowadło 2,5 st przed nim. dane.py sprawdza odstęp punktu E od innych E i zakres kuźni z czesci.json bazaru (grupa Kuznia).",
+  "opis": "30.11.2026 (sesja główna Karola i Pawła: kowal dostaje własny budynek w ciągu sklep–mag–kowal, bo stał za blisko bramy): kuźnię z klocków stawia MAPA BAZARU (swiat/miasteczko_bazar/budynki/kuznia.py, rząd południowy naprzeciw sklepu maga, grupa Kuznia) — model = \"mapa\". Ten pakiet stawia już tylko kowala (za kowadłem mapy, przodem do uliczki), punkt E i niewidzialne zaczepy efektów (żar, sztaba, napis szyldu) w miejscach części mapy o tych nazwach. Dawne stanowisko przy Bramie Leśnej (srodek_bazar 55,5; 8,75, własna kuźnia 9 × 8,5) usunięte. Środek = układ kowala: srodek_bazar to punkt (0,3; 0,65) układu modułu kuźni mapy, ry jak kuźnia (180), więc kowal (0,3; −1,05) stoi w KOWAL modułu, a kowadło 2,5 st przed nim. dane.py sprawdza odstęp punktu E od innych E i zakres kuźni z czesci.json bazaru (grupa Kuznia). 1.12.2026 (próba K04 z 30.11: kamera oparta o słup frontu, punkt E nisko przy nogach poza ekranem, E nie działało): punkt E na osi kuźni tuż przed kowadłem (0,55 st przed jego licem) i wyżej (wysokosc_e nad podłogą: nad blatem kowadła, na wysokości głowy kota), zasięg 6 — E widać z uliczki, z progu i ze środka, od frontu i z boku.",
+  "wysokosc_e": 3.4,
   "model": "mapa",
   "grupa_mapy": "Kuznia",
   "zaczepy_z_mapy": ["Żar", "Sztaba", "Szyld"],
@@ -89,9 +90,9 @@
   "wysokosc_maks": 12.5,
   "pas_uliczki": 4.0,
   "odstep_e": 6.0,
-  "punkt_e": [1.9, 3.75],
+  "punkt_e": [0.05, 2.65],
   "kowal": [0.3, -1.05],
-  "zasieg": 5,
+  "zasieg": 6,
   "zapas_serwera": 4,
   "zasieg_okna": 14,
   "inne_e": ["las/brama_lesna", "lochy/punkt_e", "sklepy/zbrojownia"]

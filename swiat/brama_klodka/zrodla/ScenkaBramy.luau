@@ -538,7 +538,10 @@ function S.odtworz(D, b, zamek, opcje)
 	local stare = { typ = kam.CameraType, cf = kam.CFrame, fov = kam.FieldOfView }
 	local start = opcje.start or 0
 	local dalej = start > 0 -- dalszy ciąg scenki króla: klucz już w kłódce
-	local koniec = if opcje.bezPowrotu then KT.koniec else SC.koniec
+	-- przelot przez krainę za bramą zaraz po otwarciu (1.12.2026, Karol 30.11: jedna sekwencja): scenka kończy się bez
+	-- powrotu kamery, a kamerę za gracza oddaje przelot (KotScenki.przelot); bez przelotu — powrót jak dotąd
+	local zPrzelotem = opcje.przelot ~= nil and not opcje.bezPowrotu and Kot.przelotDostepny(opcje.przelot)
+	local koniec = if (opcje.bezPowrotu or zPrzelotem) then KT.koniec else SC.koniec
 
 	if opcje.przed then
 		opcje.przed()
@@ -740,7 +743,7 @@ function S.odtworz(D, b, zamek, opcje)
 	end)
 
 	-- 7. kamera wraca do gracza (bez powrotu: kamera zostaje — dalej gra pożegnanie króla); pasy znikają z powrotem kamery
-	if not opcje.bezPowrotu then
+	if not opcje.bezPowrotu and not zPrzelotem then
 		raz(SC.powrot[1], function()
 			Kot.kinoKoniec(kino)
 			kino = nil
@@ -793,9 +796,12 @@ function S.odtworz(D, b, zamek, opcje)
 	-- sprzątanie: wrota otwarte na stałe, kamera i sterowanie wracają, klucz i dymek znikają, szczątki zostają chwilę
 	S.ustawKat(b, 1)
 	b.alfa = 1
+	local poPrzelocie = zPrzelotem and ok and Kot.przelot(opcje.przelot)
 	Kot.kinoKoniec(kino) -- (gdy scenka urwała się przed powrotem kamery)
 	if not opcje.bezPowrotu then
-		kam.CFrame = stare.cf
+		if not poPrzelocie then
+			kam.CFrame = stare.cf
+		end
 		kam.FieldOfView = stare.fov
 		-- gdy scenka ruszyła w czasie innej (np. scena króla trzymała Scriptable), nie zostawiamy zamrożonej kamery
 		-- (przegląd 30.11.2026): Scriptable wraca jako Custom, jak w innych pakietach

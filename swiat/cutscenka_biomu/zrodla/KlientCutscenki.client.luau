@@ -193,7 +193,11 @@ local function postacZyje()
 	return hum ~= nil and hum.Health > 0
 end
 
-local function zajety()
+-- scenka bramy oddaje kamerę przelotowi krainy za bramą (1.12.2026, Karol 30.11: otwarcie bramy i przelot to jedna
+-- sekwencja; KotScenki.przelot w swiat/brama_klodka): atrybut kamery = id krainy, kamera Scriptable na ujęciu bramy
+local PRZEKAZANIE = "PrzelotPoBramie"
+
+local function zajety(biom)
 	if not postacZyje() then
 		return "postac"
 	end
@@ -205,7 +209,8 @@ local function zajety()
 		return "chmury"
 	end
 	-- 30.11.2026: bez „trening” (mini-gry i maty AFK) — trening wypadł z gry
-	if workspace.CurrentCamera.CameraType ~= Enum.CameraType.Custom then
+	local kamera = workspace.CurrentCamera
+	if kamera.CameraType ~= Enum.CameraType.Custom and not (biom ~= nil and kamera:GetAttribute(PRZEKAZANIE) == biom) then
 		return "kamera" -- kamerę trzyma inny skrypt (walka, scenka)
 	end
 	return nil
@@ -526,7 +531,7 @@ local function przygotuj(id, biom)
 	if biezaca then
 		zakoncz(false, "nowa cutscenka")
 	end
-	local powod = if b then zajety() else "biom"
+	local powod = if b then zajety(biom) else "biom"
 	if powod then
 		zdarzenia:FireServer("odmowa", id, powod)
 		return false

@@ -35,6 +35,9 @@ USTAWIENIA = {
                     "rasa": "Race", "czekaj_s": 6.0, "maks_s": 90.0},
     "model": {"mapa": "MiasteczkoBazar", "brama": "BramaLesna", "lewe": "WrotaLewe", "prawe": "WrotaPrawa", "skrzydlo": "Wrota"},
     "teleport": {"kontener": "MiasteczkoBazarGra", "folder": "Punkty", "czesc": "E brama_lesna", "podpowiedz": "Podpowiedz"},
+    # 1.12.2026 (Karol, sesja 30.11): zaraz po otwarciu bramy — ciąg dalszy tej samej scenki — przelot kamery przez Las
+    # (id krainy w pakiecie swiat/cutscenka_biomu; KotScenki.przelot); scenka króla bez zmian
+    "przelot": "las",
     # klucz daje król przy bramie (29.11, wariant (a) z raportu dla Karola): klient prosi w chwili złapania klucza,
     # serwer sprawdza odległość od bramy i odstęp (nie po 5 s jak dawniej)
     "klucz": {"zasieg": 34.0, "odstep_s": 2.0},

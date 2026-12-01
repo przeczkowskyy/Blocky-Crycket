@@ -559,8 +559,6 @@ function K.graj(D, b, krol, opcje)
 	if not ok then
 		warn("[BramaKlodka] scenka króla: " .. tostring(blad))
 	end
-	-- 9. kamera wraca za gracza, sterowanie wraca (także po błędzie)
-	etap(kont, "powrot")
 	for _, c in polaczenia do
 		c:Disconnect()
 	end
@@ -568,8 +566,18 @@ function K.graj(D, b, krol, opcje)
 		ruch:oddaj()
 		hrp.Anchored = false
 	end)
+	-- 9. przelot przez Las jako ciąg dalszy tej samej scenki (Karol, sesja 30.11.2026: „ruchy króla są ok”, a zaraz po
+	-- otwarciu bramy przelot przez Las): kamera zostaje na ostatnim ujęciu, przelot gra pakiet cutscenki biomu i oddaje
+	-- kamerę za gracza; bez przelotu (już obejrzany, brak pakietu) kamera wraca jak dotąd
+	local poPrzelocie = false
+	if wynik and opcje.przelot then
+		etap(kont, "przelot")
+		poPrzelocie = Kot.przelot(opcje.przelot)
+	end
+	-- 10. kamera wraca za gracza, sterowanie wraca (także po błędzie)
+	etap(kont, "powrot")
 	Kot.kinoKoniec(kino) -- pasy znikają razem z powrotem kamery
-	if hrp.Parent then
+	if hrp.Parent and not poPrzelocie then
 		local h = hrp.CFrame
 		local za = CFrame.lookAt(h.Position - h.LookVector * 11 + UP * 5, h.Position + UP * 1.5)
 		local z0, f0 = kam.CFrame, kam.FieldOfView
