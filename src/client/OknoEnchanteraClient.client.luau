@@ -34,6 +34,12 @@ local win = new("ImageLabel", { Name = "Okno", AnchorPoint = Vector2.new(0.5, 0.
 	BackgroundTransparency = 1, Image = Icons.EnchanterOkno or "", ScaleType = Enum.ScaleType.Fit, Active = true }, gui)
 new("UIAspectRatioConstraint", { AspectRatio = 1024 / 581 }, win)
 local winScale = new("UIScale", {}, win)
+-- warstwa scenki: na czas animacji maga okno znika, a bęben i karta wyniku rysują się tutaj
+local scena = new("Frame", { Name = "Scena", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 10 }, gui)
+local function pokazOkno(widac: boolean)
+	win.Visible = widac
+	gui.Backdrop.Visible = widac
+end
 label(win, "ENCHANTER", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.135), Size = UDim2.fromScale(0.16, 0.06), TextColor3 = L.GOLD, ZIndex = 3 }, 3)
 local closeButton = new("ImageButton", { Name = "CloseButton", BackgroundTransparency = 1, Image = Icons.EnchanterX or "", ScaleType = Enum.ScaleType.Fit,
 	AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.925, 0.17), Size = UDim2.fromScale(0.05, 0.085), ZIndex = 5 }, win)
@@ -179,19 +185,17 @@ guzik.Activated:Connect(function()
 		return
 	end
 	if not wybrany then
-		return say("Put an item on the table first")
+		return say("Put a weapon on the table first")
 	end
 	local w = Dostawca.zaklnij(wybrany)
 	if not w.ok then
 		return say(w.tekst or "Cannot enchant")
 	end
 	zajete = true
-	-- mag macha różdżką: przedmiot na kręgu pulsuje i obraca się
-	L.sound("charge", 0.3, 1.2)
-	TS:Create(slotScale, TweenInfo.new(0.25, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, 3, true), { Scale = 1.25 }):Play()
-	TS:Create(slot, TweenInfo.new(1.1, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), { Rotation = 360 }):Play()
-	task.wait(1.15)
-	slot.Rotation = 0
+	-- SCENKA: okno znika, w świecie gra animacja maga (Karol — sygnał ScenkaLosowania), bęben kręci się z boku
+	pokazOkno(false)
+	L.scenka("start", "enchanter", { czas = L.CZAS_BEBNA })
+	L.sound("charge", 0.3, 1.2) -- dźwięk zastępczy, dopóki nie ma animacji maga
 	-- pola bębna: każde zaklęcie w każdej rzadkości (kolor pola = rzadkość); wagi taśmy = prawdziwe szanse
 	local pula, szanse = {}, {}
 	for _, z in ipairs(Dane.Zaklecia) do
@@ -202,18 +206,20 @@ guzik.Activated:Connect(function()
 		end
 	end
 	local pola, wynik = L.polaBebna(pula, szanse, w.zaklecie.id .. "|" .. w.rzadkosc, 26)
-	L.beben(win, BEBEN.image ~= "" and BEBEN or nil, pola, wynik, function()
+	L.beben(scena, BEBEN.image ~= "" and BEBEN or nil, pola, wynik, function()
 		local r = Dane.RzadkoscPoId[w.rzadkosc]
 		local stopien = Dane.StopienRzadkosci[r.id]
-		L.rzadkieTrafienie(win, r.kolor, r.nazwa .. " SPELL!", stopien)
+		L.rzadkieTrafienie(scena, r.kolor, r.nazwa .. " SPELL!", stopien, true)
 		task.delay(stopien >= 3 and 1.1 or 0.25, function()
-			L.karta(win, PLYTA, { ikona = Icons[w.zaklecie.ikona], nazwa = w.zaklecie.nazwa, podtytul = r.nazwa, kolor = r.kolor,
+			L.karta(scena, PLYTA, { ikona = Icons[w.zaklecie.ikona], nazwa = w.zaklecie.nazwa, podtytul = r.nazwa, kolor = r.kolor,
 				linie = { w.zaklecie.opis, string.format("WORKS ON %d%% OF HITS", Dane.SzansaZadzialania[r.id] * 100) } }, function()
+				L.scenka("koniec", "enchanter")
 				zajete = false
+				pokazOkno(true)
 				rysuj()
 			end)
 		end)
-	end)
+	end, { scenka = true })
 end)
 
 ------------------------------------------------------------ otwieranie i zamykanie (tylko X)

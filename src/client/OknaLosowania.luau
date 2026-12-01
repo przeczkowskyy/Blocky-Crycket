@@ -90,15 +90,42 @@ function M.plyta(parent: Instance?, image: any, props: { [string]: any }): GuiOb
 	return p
 end
 
+------------------------------------------------------------ scenka w świecie (animacja kowala / maga — Karol)
+-- Na czas scenki okno znika, a bęben kręci się z boku ekranu, żeby nie zasłaniać animacji (Paweł 1.12.2026).
+-- Sygnał dla skryptu scenki: ReplicatedStorage.ScenkaLosowania (BindableEvent, po stronie klienta):
+--   Fire("start", "kuznia" | "enchanter", { czas = sekundy kręcenia bębna, rodzaj = … })  — okno właśnie zniknęło
+--   Fire("koniec", "kuznia" | "enchanter")                                                — gracz zamknął kartę wyniku
+-- Położenie bębna można zmienić atrybutami tego obiektu: BebenStrona = "prawa" | "lewa" (domyślnie prawa),
+-- BebenWysokosc = ułamek wysokości ekranu (domyślnie 0.56).
+local sygnalScenki = RS:FindFirstChild("ScenkaLosowania")
+if not sygnalScenki then
+	sygnalScenki = new("BindableEvent", { Name = "ScenkaLosowania" }, RS)
+end
+M.CZAS_BEBNA = 3.3
+
+function M.scenka(etap: string, rodzaj: string, dane: any?)
+	(sygnalScenki :: BindableEvent):Fire(etap, rodzaj, dane)
+end
+
 ------------------------------------------------------------ bęben
 -- pola = { { tekst, kolor, ikona? } }; wynik = indeks pola, na którym bęben staje (podaje go dostawca danych)
 -- ramka = { image, okno = { x0, y0, x1, y1 } w ułamkach grafiki } albo nil (bęben rysowany natywnie)
-function M.beben(warstwa: GuiObject, ramka: any, pola: { any }, wynik: number, onDone: () -> ())
+-- opcje.scenka = true: bez przyciemnienia, mniejszy bęben przy krawędzi ekranu (nie zasłania animacji w świecie)
+function M.beben(warstwa: GuiObject, ramka: any, pola: { any }, wynik: number, onDone: () -> (), opcje: any?)
+	local scenka = opcje ~= nil and opcje.scenka == true
 	local dim = new("TextButton", { Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
 		BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 40 }, warstwa)
-	TS:Create(dim, TweenInfo.new(0.2), { BackgroundTransparency = 0.4 }):Play()
-	local holder = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.34, 0.8),
-		BackgroundTransparency = 1, ZIndex = 41 }, dim)
+	local holder
+	if scenka then
+		local lewa = sygnalScenki:GetAttribute("BebenStrona") == "lewa"
+		local wys = sygnalScenki:GetAttribute("BebenWysokosc")
+		holder = new("Frame", { AnchorPoint = Vector2.new(lewa and 0 or 1, 0.5), Position = UDim2.fromScale(lewa and 0.015 or 0.985, 0.5),
+			Size = UDim2.fromScale(0.5, typeof(wys) == "number" and wys or 0.56), BackgroundTransparency = 1, ZIndex = 41 }, dim)
+	else
+		TS:Create(dim, TweenInfo.new(0.2), { BackgroundTransparency = 0.4 }):Play()
+		holder = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.34, 0.8),
+			BackgroundTransparency = 1, ZIndex = 41 }, dim)
+	end
 	new("UIAspectRatioConstraint", { AspectRatio = ramka and ramka.proporcje or 0.78 }, holder)
 	local hsc = new("UIScale", { Scale = 0.6 }, holder)
 	TS:Create(hsc, POP, { Scale = 1 }):Play()
@@ -134,7 +161,7 @@ function M.beben(warstwa: GuiObject, ramka: any, pola: { any }, wynik: number, o
 	local mid = new("Frame", { Position = UDim2.fromScale(0, 1 / 3), Size = UDim2.fromScale(1, 1 / 3), BackgroundTransparency = 1, ZIndex = 44 }, clip)
 	new("UIStroke", { Color = M.GOLD, Thickness = 4 }, mid)
 
-	local T = 3.3
+	local T = M.CZAS_BEBNA
 	local yStart, yEnd = 1 / 3, (2 - wynik) / 3
 	local t0 = os.clock()
 	local last = 1
@@ -197,8 +224,9 @@ end
 
 ------------------------------------------------------------ rzadkie trafienie
 -- stopien: 3 = Epic, 4 = Legendary, 5 = Unique (niższe: tylko krótki błysk)
-function M.rzadkieTrafienie(warstwa: GuiObject, kolor: Color3, napis: string, stopien: number)
-	local fl = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = kolor, BackgroundTransparency = stopien >= 3 and 0.25 or 0.7,
+-- lekko = true (scenka): słabszy błysk, żeby nie zasłonić animacji w świecie
+function M.rzadkieTrafienie(warstwa: GuiObject, kolor: Color3, napis: string, stopien: number, lekko: boolean?)
+	local fl = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = kolor, BackgroundTransparency = (lekko and 0.72) or (stopien >= 3 and 0.25 or 0.7),
 		BorderSizePixel = 0, ZIndex = 60 }, warstwa)
 	local tw = TS:Create(fl, TweenInfo.new(stopien >= 4 and 0.9 or 0.5), { BackgroundTransparency = 1 })
 	tw.Completed:Connect(function()

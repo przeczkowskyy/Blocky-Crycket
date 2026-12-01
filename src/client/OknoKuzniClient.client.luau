@@ -37,6 +37,12 @@ local win = new("ImageLabel", { Name = "Okno", AnchorPoint = Vector2.new(0.5, 0.
 	BackgroundTransparency = 1, Image = Icons.KuzniaOkno or "", ScaleType = Enum.ScaleType.Fit, Active = true }, gui)
 new("UIAspectRatioConstraint", { AspectRatio = 1024 / 600 }, win)
 local winScale = new("UIScale", {}, win)
+-- warstwa scenki: na czas animacji kowala okno znika, a bęben i karta wyniku rysują się tutaj
+local scena = new("Frame", { Name = "Scena", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 10 }, gui)
+local function pokazOkno(widac: boolean)
+	win.Visible = widac
+	gui.Backdrop.Visible = widac
+end
 label(win, "FORGE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.168), Size = UDim2.fromScale(0.13, 0.07), TextColor3 = L.GOLD, ZIndex = 3 }, 3)
 local closeButton = new("ImageButton", { Name = "CloseButton", BackgroundTransparency = 1, Image = Icons.KuzniaX or "", ScaleType = Enum.ScaleType.Fit,
 	AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.935, 0.19), Size = UDim2.fromScale(0.05, 0.085), ZIndex = 5 }, win)
@@ -367,23 +373,24 @@ forgeBtn.Activated:Connect(function()
 	zajete = true
 	gniazda = {}
 	rysujSrodek()
-	-- kowal bije młotem w zamgloną sylwetkę
-	for i = 1, 3 do
-		L.sound("hit", 0.5, 0.9 + i * 0.08)
-		sylScale.Scale = 1.18
-		TS:Create(sylScale, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
-		TS:Create(sylwetka, TweenInfo.new(0.05, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, 2, true), { Rotation = 6 }):Play()
-		task.wait(0.34)
-	end
+	-- SCENKA: okno znika, w świecie gra animacja kowala (Karol — sygnał ScenkaLosowania), bęben kręci się z boku
+	pokazOkno(false)
+	L.scenka("start", "kuznia", { czas = L.CZAS_BEBNA, rodzaj = rodzaj })
+	task.spawn(function() -- uderzenia młota: dźwięk zastępczy, dopóki nie ma animacji kowala
+		for i = 1, 5 do
+			L.sound("hit", 0.45, 0.9 + i * 0.05)
+			task.wait(0.5)
+		end
+	end)
 	local pula = {}
 	for _, r in ipairs(Dane.Rzadkosci) do
 		table.insert(pula, { id = r.id, tekst = r.nazwa, kolor = r.kolor })
 	end
 	local pola, wynik = L.polaBebna(pula, w.szanse, w.przedmiot.rzadkosc, 26)
-	L.beben(win, BEBEN, pola, wynik, function()
+	L.beben(scena, BEBEN, pola, wynik, function()
 		local r = Dane.RzadkoscPoId[w.przedmiot.rzadkosc]
 		local stopien = Dane.StopienRzadkosci[r.id]
-		L.rzadkieTrafienie(win, r.kolor, r.nazwa .. "!", stopien)
+		L.rzadkieTrafienie(scena, r.kolor, r.nazwa .. "!", stopien, true)
 		task.delay(stopien >= 3 and 1.1 or 0.25, function()
 			local linie = {}
 			for _, s in ipairs(w.przedmiot.statystyki) do
@@ -392,12 +399,14 @@ forgeBtn.Activated:Connect(function()
 			if w.nowy then
 				table.insert(linie, "NEW IN YOUR CATALOG!")
 			end
-			L.karta(win, PLYTA, { ikona = w.przedmiot.ikona, nazwa = string.upper(w.przedmiot.nazwa), podtytul = r.nazwa, kolor = r.kolor, linie = linie }, function()
+			L.karta(scena, PLYTA, { ikona = w.przedmiot.ikona, nazwa = string.upper(w.przedmiot.nazwa), podtytul = r.nazwa, kolor = r.kolor, linie = linie }, function()
+				L.scenka("koniec", "kuznia")
 				zajete = false
+				pokazOkno(true)
 				rysujListy()
 			end)
 		end)
-	end)
+	end, { scenka = true })
 end)
 
 ------------------------------------------------------------ otwieranie i zamykanie (tylko X)

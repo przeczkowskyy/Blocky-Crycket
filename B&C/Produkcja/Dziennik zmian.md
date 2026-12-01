@@ -9,6 +9,13 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 
 
 
+
+## 2026-12-01 późny wieczór · Claude Code u Pawła (kuźnia i enchanter: okno znika na czas animacji, bęben z boku)
+- **Skąd:** Paweł na czacie: na czas animacji wykuwania / zaklinania (robi ją Karol) okno ma znikać, a bęben ma działać w trakcie i nie zasłaniać animacji.
+- **Zrobione:** tryb scenki w obu oknach — okno i przyciemnienie znikają, bęben mniejszy przy prawej krawędzi, słabszy błysk; po karcie wyniku okno wraca. Sygnał dla animacji: `ReplicatedStorage.ScenkaLosowania` (`start` / `koniec`), położenie bębna atrybutami `BebenStrona` i `BebenWysokosc`.
+- **Sprawdzone w Play:** kuźnia (zrzuty, sygnały, powrót okna, log bez błędów); enchanter nieprzeklikany.
+- **Pliki:** `src/client/OknaLosowania.luau`, `src/client/OknoKuzniClient.client.luau`, `src/client/OknoEnchanteraClient.client.luau`; notatka [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]] (styk z animacją).
+
 ## 2026-12-01 wieczór · Claude Code u Pawła (okna kuźni i enchantera: poprawki Pawła i dane Karola z D-214)
 - **Skąd:** uwagi Pawła na czacie po obejrzeniu okien (enchanter, pasek szczęścia, obwódki i kontury pod pytajnikami, podzakładki zbroi, ładniejszy bęben, pytanie o składniki); w repozytorium pojawiła się decyzja D-214 z danymi agenta Karola.
 - **Odpowiedź na pytanie Pawła:** składniki w pierwszej wersji okna były dobrane ogólnie; teraz są z listy Karola — po jednym na gatunek potwora w Lesie, Bagnie i Dżungli.
