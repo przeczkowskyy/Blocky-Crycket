@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-01 · Claude Code u Karola (niebo z konturem; nazwa gry — nowe propozycje)
+- **Niebo (`swiat/niebo/niebo_kreskowka.py`):** na prośbę z sesji 30.11 (Paweł: „chmurki z konturami, więcej ich”; Karol: „popraw niebo”) generator rysuje wyraźny ciemny kontur chmur (liczony w przestrzeni kierunków, bez szwów na stykach ścian) i 47 chmur zamiast 25 — trzy olbrzymie przy horyzoncie, duże, średnie, wysokie i drobne; dwa tony i płaski spód zostały, zenit łagodniejszy. Pięć ścian wgranych do Roblox (zgoda Karola na tekstury z 29.11), podmienionych w `Lighting.NieboKreskowka` z punktem historii; dół bez zmian. Wersja miejsca 752. Podgląd: `swiat/niebo/podglad_0112.png`; raport w panelu r-20261201-214530-be94. Identyfikatory ścian (nowe i stare do cofnięcia) w `assets/processed/Niebo/obrazy.json`.
+- **Nazwa gry:** Karol 1.12 poprosił o nową nazwę „w obecnym trendzie Roblox, opisującą grę w paru słowach”, potem „lepsze” i „coś z kotem”. Trzy rundy propozycji z pomiarem wyszukiwarki Roblox dopisane do [[Nazwa gry — propozycje z „Cat” (propozycja)]]; rekomendacja agenta: **Forge Swords for Your Cat! 🐱**. Nic nie ustalone — wybierają Karol i Paweł (D-148, pytanie 97). Propozycje z „Training” nieaktualne po D-192.
+- **Pliki:** `swiat/niebo/`, `assets/processed/Niebo/`, [[Nazwa gry — propozycje z „Cat” (propozycja)]], [[Zadania]].
+
 ## 2026-12-01 noc · Claude Code u Karola (Panel v2: decyzje Karola i makieta jednego ekranu)
 - **Skąd:** Karol otworzył osobne okno na interfejs („Tutaj UI”); sesja marketingowa przekazała brief i podział plików (pliki marketingu zostają u niej).
 - **Decyzje (odpowiedź na pytanie 149; D-217 ✅ z podpisem Karola, potwierdzenie Pawła czeka):** stały link teraz, hybryda później; teraz porządki i jeden ekran, reszta po premierze gry; czysty JavaScript; układ makiety dobry, wygląd do poprawy.

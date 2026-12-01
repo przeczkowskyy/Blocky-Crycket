@@ -11,6 +11,33 @@ Oznaczenia: **[fakt]** = ze źródła (podane), **[ocena]** = moje zdanie, **[po
 
 ---
 
+## Aktualizacja 2026-12-01
+> [!warning] Słowo „Training” odpada
+> Sesja 30.11 wycięła trening z gry (D-192), a 1.12 sercem gry stała się kuźnia z bębnem rzadkości (D-214). Propozycje z „Training” niżej są nieaktualne. Karol 1.12 poprosił o nową nazwę „wpisującą się w obecny trend na Robloxie i opisującą grę w paru słowach”.
+
+Propozycje agenta (wzór hitów: czasownik na początku, słowo gatunku, łapka 🐾 jak u kocich hitów — dane z pomiaru 25.11 niżej):
+1. **Forge a Cat Legend 🐾** — rekomendacja: czasownik i główna pętla (kuźnia), kot i obietnica RPG („legend”); różna od „The Forge”, więc bez ryzyka kary za podobny tytuł.
+2. **Slay Monsters, Forge Loot 🐾** — dokładnie opisuje pętlę (bij → składniki → wykuwaj), ale bez kota w tytule.
+3. **Cat Legends: Forge & Fight 🐾** — marka na początku, hasła na końcu; łatwa do zapamiętania po klipie.
+4. **Forge RNG: Cats 🐾** — pod trend „RNG” (bęben rzadkości, Unique), ale obiecuje grę losującą, a my mamy też walkę i krainy.
+
+Odrzucone: „Cat Quest” (istniejąca marka gier — ryzyko zgłoszenia), „The Cat Forge” (za blisko „The Forge” — zasada Roblox o kopiach tytułów).
+**Druga runda (Karol 1.12: „wymyśl lepsze nazwy”)** — wzory sprawdzone w wyszukiwarce Roblox 1.12 ok. 21:50 [pomiar, liczba graczy w chwili sprawdzenia]: „X for Y” (Throw a Friend for Monsters 7,4 tys., Throw A Spear For Fish 0,3 tys.), wykrzyknik (Cast For Fish! 5,9 tys., Create Swords! 5,8 tys.), WIELKIE słowo rzadkości (Hatch The LEGENDARY EGG! 0,8 tys.), czasownik z „a” (Steal An Egg 391 tys., Pull a Sword 0,4 tys.).
+1. **Forge a LEGENDARY Sword! 🐾** — rekomendacja: obiecuje moment z bębna kuźni, który ma nieść klipy; nazwa wolna w wyszukiwarce.
+2. **Slay Monsters for Swords! 🐾** — wzór „X for Y”, cała pętla w trzech słowach; wolna.
+3. **Forge Swords for Fish! 🐾** — kocia logika (płacisz Rybkami); ryzyko: ściąga szukających gier wędkarskich (zasada Roblox o mylących danych).
+4. **Roll a UNIQUE Sword! 🐾** — pod modę na „RNG”; obiecuje samo losowanie.
+5. **Become a Legendary Cat! 🐾** — jedyna z kotem; słowo „cat” w wyszukiwarce należy do odgrywania ról (Warrior Cats, Kitten Game).
+Odrzucone: wszystko z „Warrior” lub „Knight” przy „Cat” — wyniki zajmują gry Warrior Cats (marka książek).
+
+**Trzecia runda — z kotem w nazwie** (Karol 1.12: „A nie chcemy coś z kotem?”). Pomiar 1.12 ok. 22:00: wzór „… For Animals” niesie dziś duże gry (Snipe For Animals 55,7 tys., Shoot Arrows For Animals! 10,8 tys.), „… Your …!” też (Draw Your Cart! 8,2 tys.); kocie tytuły z czasownikiem są małe (Catch a Cat! 🐱 0,7 tys., Adopt a Cute Cat! 0,2 tys.), więc miejsce wolne. Wszystkie poniżej wolne w wyszukiwarce:
+1. **Forge Swords for Your Cat! 🐱** — rekomendacja: wzór „X for Y”, kot i kuźnia w jednym, brzmi jak opieka nad kotem, nie jak tresura.
+2. **Arm Your Cat! 🐱** — najkrótsza, wzór „… Your …!”; mówi o sprzęcie, nie o walce.
+3. **Level Up Your Cat! 🐱** — obietnica postępu; mniej wyróżnia kuźnię.
+4. **Slay Monsters as a Cat! 🐱** — walka i kot; bez kuźni.
+
+Test bez zmian: po wydaniu wersji testowej zmieniać tytuł A–B co 3 dni przy tej samej ikonie i porównać odsetek wejść z kafelka.
+
 ## Krótko
 
 **Pięć najlepszych:**
