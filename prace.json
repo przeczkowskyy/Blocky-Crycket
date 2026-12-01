@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-01T23:48:36+01:00",
+ "aktualizacja": "2026-12-01T23:59:12+01:00",
  "prace": [
   {
    "id": "koty-w-walce",
    "tytul": "Kot-Wojownik i Kot-Zwiadowca w walce (D-207, etap 2)",
    "stan": "w_toku",
-   "etap": "rozpoznanie: aktor Maga w walce i klipy kota",
+   "etap": "klipy kotów gotowe, dane aktorów",
    "start": "2026-12-01T23:32:41+01:00",
    "koniec_szacowany": "2026-12-02T04:32:41+01:00",
-   "aktualizacja": "2026-12-01T23:34:49+01:00",
+   "aktualizacja": "2026-12-01T23:59:12+01:00",
    "obszary": [
     "swiat/test_walki2/**",
     "swiat/postacie/kot_*.py",
