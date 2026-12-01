@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-01 późny wieczór · Claude Code u Karola (marketing w wersji 2: pobrane skille, seria filmowa, nowy montaż; brief przebudowy panelu)
+- **Skąd:** Karol po obejrzeniu zakładki Marketing: podglądy „lagują, mało profesjonalne”; klipy mogą być filmowe, może powstać seria z historią; bez „coming soon”; użyć skilli z wklejonych linków. Osobno: wymagania do całkowitej przebudowy panelu (w innej rozmowie), prośba o podłączenie 21st.dev i skilla UI UX Pro Max.
+- **Decyzje:** kierunek marketingu — D-216 ✅ (Karol; potwierdzenie Pawła czeka); przebudowa panelu — D-217 💡 i pytanie 149 (adres, kolejność, technologia); historia serii a gra — pytanie 150.
+- **Pobrane skille (wszystkie MIT, przejrzane przed instalacją):** teksty z czterech repozytoriów marketingowych trafiły do `.claude/skills/marketing/biblioteka/` jako materiały skilla `marketing` (nie osobne skille, żeby nie obciążać sesji o grze); z `marketingskills` 29 z 52 skilli. Skill `ui-ux-pro-max` zainstalowany osobno. Kod publikujący przez obce usługi pominięty. Zapis w `.claude/skills/LICENCJE-OBCE.md`.
+- **21st.dev:** połączenie MCP dodane do prywatnej konfiguracji Claude Code Karola (klucz poza repozytorium); działa w nowych rozmowach. Opis narzędzi: [[Narzędzia do interfejsu — 21st.dev i UI UX Pro Max]].
+- **Marketing:** przyczyna „lagowania” — stare nagranie walki miało 10 klatek na sekundę. Nowy montaż: wiele ujęć, kadry nieruchome z najazdem, lektor, efekty, napisy z animacją i kolorem, etykieta serii, bez planszy końcowej. Odcinek pilotażowy serii „The Locked Gate” (13,7 s): kadry z prawdziwego zrzutu gry i renderu Strażnika Gaju, ruch z Higgsfield, lektor, muzyka — w kolejce zakładki Marketing; klipy DEMO usunięte.
+- **Koszt Higgsfield:** 28,5 kr. obraz i ruch (3 kadry, 3 ujęcia) i ok. 4 kr. dźwięk; zostało 9,37 kr. Model Veo jest niedostępny w planie starter (błąd bez pobrania kredytów) — ruch robi Kling 4.0 Flash.
+- **Sprawdzone:** klatki odcinka obejrzane, `ffprobe` (1080 × 1920, 24 klatki/s), głośność −15,6 LUFS bez przesterowania; testy `test_marketing` (9) przechodzą; `sejf_lint` czysty. Dźwięku agent nie słyszy — ocenia Karol. Zmiana w `panel/bc/marketing.py` (edycja napisów zachowuje ich kolor i położenie) zacznie działać po ponownym uruchomieniu panelu.
+- **Pliki:** `.claude/skills/marketing/` (SKILL.md, `biblioteka/`), `.claude/skills/ui-ux-pro-max/`, `.claude/skills/LICENCJE-OBCE.md`, `tools/marketing/montaz.py`, `panel/bc/marketing.py`, `panel/testy/test_marketing.py`, `panel/README.md`, `DOKUMENTACJA.md`; notatki: [[Formaty klipów]], [[Seria z historią — Zamknięte bramy (propozycja)]], [[Studio marketingowe — plan]], [[00 Marketing]], [[Obsada wirtualnych streamerów]], [[Panel v2 — przebudowa (brief)]], [[Narzędzia do interfejsu — 21st.dev i UI UX Pro Max]]; [[Rejestr decyzji]] (D-216, D-217), [[Pytania otwarte]] (149, 150), [[Zadania]].
+
 
 
 ## 2026-12-01 · Claude Code u Karola (kuźnia przechodzi do Pawła)

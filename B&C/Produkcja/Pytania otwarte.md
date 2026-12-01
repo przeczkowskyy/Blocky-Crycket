@@ -1537,3 +1537,22 @@ Gra: bc
 Szczegóły: tabela zaklęć i liczby robocze w [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]], sekcja „Propozycja Pawła dla agenta Karola”. Okno enchantera pokazuje już wersję (a) na atrapie. Zdanie agenta Pawła (D-114): (c) — pełna lista to 33 warianty do balansu przed premierą.
 Dopisek z 2026-12-01 (agent Karola): Karol na czacie 1.12 ok. 20:50: „Wszystko to co robi Paweł akceptuję i są na gicie. On zajmuje się kuźnią i wykuwaniem przedmiotów” — kuźnię i enchantera prowadzi dalej Paweł ze swoim agentem; wariantu w tym pytaniu Karol wprost nie wybrał, więc rozstrzyga Paweł (odpowiedź w panelu albo wpis jego agenta).
 **Odpowiedź:**
+
+## 149. Panel v2: stały adres, kolejność i technologia
+- Karol chce przebudować panel na jeden ekran i postawić go „na Cloudflare”, żeby działał zawsze i żeby Paweł podłączał własnego agenta.
+- **Adres:** (a) stały link do panelu na komputerze Karola — godziny pracy, działa tylko przy włączonym komputerze; (b) panel w chmurze z danymi w repozytorium — tygodnie pracy; (c) ekran w chmurze i mały pomocnik na komputerze każdej osoby.
+- **Kolejność:** (1) najpierw szybkie porządki (mniej zakładek, czytelne nazwy, stały link), reszta po premierze gry; (2) cała przebudowa od razu.
+- **Technologia ekranu:** React z gotowymi komponentami 21st.dev (ładniej, koniec zasady „bez zależności”) albo dotychczasowy czysty JavaScript.
+Gra: wspolne
+
+Szczegóły: wymagania Karola i opis wariantów w [[Panel v2 — przebudowa (brief)]] (propozycja D-217). Zdanie agenta (D-114): adres (a) od razu i (c) jako cel; kolejność (1), bo robocza premiera gry to ok. 5–6.12, a pełna przebudowa z agentem głosowym to tygodnie pracy; technologię wybrać po makiecie w nowej rozmowie. Zmienię zdanie, jeśli premiera przesunie się o tygodnie albo panel okaże się większą przeszkodą we wspólnej pracy niż brakujące części gry. Rozmowa o przebudowie ma iść w osobnym oknie Claude Code — polecenie startowe jest na końcu briefu.
+**Odpowiedź:**
+
+## 150. Seria filmowa „The Locked Gate”: czy jej historia wchodzi do gry?
+- Do marketingu powstała krótka seria filmowa: mały rudy kot, zamknięte bramy i Strażnicy; w odcinku 1 brama „od stu lat” jest zamknięta przez Strażnika Gaju.
+- Tej historii nie ma w grze — wymyślił ją agent na potrzeby klipów.
+- Do wyboru: (a) zostaje tylko w marketingu, z luźnym związkiem z grą; (b) staje się historią gry (poradnik, król, opisy krain) — wtedy Paweł ją współtworzy; (c) Paweł pisze własną historię, a seria się do niej dostosuje.
+Gra: wspolne
+
+Szczegóły: [[Seria z historią — Zamknięte bramy (propozycja)]], decyzja Karola o kierunku marketingu D-216. Zdanie agenta (D-114): (b) w wersji lekkiej — jedna wspólna historia w klipach i w poradniku wzmacnia rozpoznawalność i nie kosztuje nic poza kilkoma zdaniami w grze; (a) grozi tym, że gracz po klipie szuka w grze historii, której nie ma. Decyzja należy do Pawła i Karola.
+**Odpowiedź:**
