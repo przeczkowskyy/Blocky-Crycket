@@ -30,7 +30,7 @@ from bc.statyczny import enc, klucz  # noqa: E402
 HARMONOGRAM = "B&C/Produkcja/Harmonogram.md"
 TRASY = ["/api/sejf/plan", "/api/raporty", "/api/prace", "/api/wytwornia", "/api/obecnosc", "/api/ja", "/api/konfiguracja",
          "/api/sejf/notatka?sciezka=" + enc(HARMONOGRAM)]
-PLIKI_STRONY = ["v2.html", "tryb.js", os.path.join("wspolne", "api.js")]
+PLIKI_STRONY = ["v2.html", "tryb.js", os.path.join("wspolne", "api.js"), os.path.join("wspolne", "rozmowa.js")]
 ILE_NAJNOWSZYCH = 8
 
 

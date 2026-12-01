@@ -2,6 +2,7 @@
 // Czyta te same trasy GET co dotychczasowy panel (działa też w lustrze tylko do czytania); zapisuje tylko decyzje o raportach.
 import { api, plik, enc, STATYCZNY } from "../wspolne/api.js";
 import { Sluch, mow, ucisz, maMowe, maSluch, rozpoznajKomende } from "./glos.js";
+import { Rozmowa, mozliwosci } from "../wspolne/rozmowa.js";
 
 const POKOJE = {
   dzis: { t: "Dziś", h: "var(--zloto)", ik: "dzis", poz: [0, 0] },
@@ -23,7 +24,8 @@ const STARE_RAPORTY_MS = 3 * DOBA;                             // raporty czekaj
 
 const stan = { d: null, m: null, gra: "wszystkie", otwarty: null, sprawa: 0, licznik: 0, wizyta: null,
   prowadzi: false, sluch: null, sluchStan: "", napisy: [], czeka: null, dzialMowiony: null,
-  scena: { jest: null, wersja: 0, moja: 0, zapisy: null, obce: null }, zdanie: null, zdanieCzekam: null };
+  scena: { jest: null, wersja: 0, moja: 0, zapisy: null, obce: null }, zdanie: null, zdanieCzekam: null,
+  rozmowa: null, pokoj: null };
 const $ = (id) => document.getElementById(id);
 const plansza = $("plansza"), widok = $("widok"), przewijak = $("przewijak"), szczegol = $("szczegol"), mapka = $("mapka");
 const sasiadL = $("sasiad-l"), sasiadP = $("sasiad-p");
@@ -311,8 +313,8 @@ const POKOJ = {
       (s.typ === "pytanie" ? '<textarea class="pole-odp" id="odp-tekst" rows="3" placeholder="Wpisz odpowiedź albo powiedz: „odpowiedź…” i jej treść"' + (STATYCZNY ? " disabled" : "") + "></textarea>"
         : '<textarea class="pole-odp niskie" id="odp-tekst" rows="1" placeholder="Co poprawić? (przy „Do poprawy”; można też powiedzieć: „do poprawy: …”)"' + (STATYCZNY ? " disabled" : "") + "></textarea>") +
       '<div class="akcje">' + akcje + '</div><div class="powiedz">' + (s.typ === "raport" ? "powiedzcie: <b>„akceptujemy”</b> · <b>„do poprawy”</b> · <b>„następne”</b>" : "powiedzcie: <b>„odpowiedź: …”</b> · <b>„następne”</b>") +
-      ' · <b>„cofnij”</b> · strzałki ↑ ↓ też przechodzą między sprawami</div><a class="lacze" href="' + STARY("sesja") + '">Rozmowa głosowa z drugą osobą (dotychczasowy widok)</a></div>' +
-      '<div class="blok" style="gap:16px">' + panelAgenta() + '<section class="blok"><h3>' + (s.typ === "raport" ? "Co się zmieniło" : "O co chodzi") + '</h3><p class="tresc-sprawy">' + e(skroc(s.opis, 900)) + "</p>" +
+      ' · <b>„cofnij”</b> · strzałki ↑ ↓ też przechodzą między sprawami</div><a class="lacze" href="' + STARY("sesja") + '">Nagrywanie i notatki z rozmowy (dotychczasowy widok)</a></div>' +
+      '<div class="blok" style="gap:16px">' + panelRozmowy() + panelAgenta() + '<section class="blok"><h3>' + (s.typ === "raport" ? "Co się zmieniło" : "O co chodzi") + '</h3><p class="tresc-sprawy">' + e(skroc(s.opis, 900)) + "</p>" +
       (s.typ === "raport" ? '<span class="mono">' + e(s.autor || "") + " · " + godzina(s.czas) + "</span>" : '<span class="mono">pytanie ' + s.nr + " · odpowiada: " + NAZWA_OSOBY[s.osoba] + "</span>") + "</section></div></div>";
   },
   wytwornia(m) {
@@ -440,6 +442,36 @@ async function zapiszOdpowiedz(tekst) {
     grzanka(err.status === 409 ? "Lista pytań zmieniła się w międzyczasie — odświeżam, spróbuj jeszcze raz." : err.message || "Nie udało się zapisać odpowiedzi.", true);
     if (err.status === 409) odswiez(true);
   }
+}
+
+// ---------------------------------------------------------------- rozmowa głosowa (ten sam pokój rozmów co w dotychczasowym widoku)
+const OPIS_W_ROZMOWIE = { mowi: "mówi", wyciszony: "wyciszony", bez_mikrofonu: "bez mikrofonu", polaczony: "w rozmowie", laczenie: "łączy się" };
+function trescRozmowy() {
+  const r = stan.rozmowa, wRozmowie = !!(r && r.dolaczony);
+  const osoby = wRozmowie && stan.pokoj ? (stan.pokoj.pokoj || {}).uczestnicy || [] : (((stan.d || {}).obec || {}).rozmowa || {}).osoby || [];
+  const lista = osoby.length ? '<div class="zetony">' + osoby.map((o) => '<span class="zeton' + (o.stan === "mowi" ? " mowi" : "") + '">' + e(String(o.kto || "?").split(" ")[0]) +
+    " <b>" + (OPIS_W_ROZMOWIE[o.stan] || "") + "</b></span>").join("") + "</div>" : '<span class="podpis">Nikogo nie ma jeszcze w rozmowie.</span>';
+  if (!wRozmowie) {
+    const m = mozliwosci();
+    return lista + '<div class="wiersz"><button type="button" class="guzik maly" data-rozmowa="dolacz"' + (m.rtc ? "" : " disabled") + ">" + ik("mik") + "Dołącz do rozmowy</button></div>" +
+      (m.powod ? '<span class="podpis">' + e(m.powod) + "</span>" : "");
+  }
+  return lista + '<div class="wiersz"><button type="button" class="guzik drugi maly" data-rozmowa="wycisz">' + (r.wyciszony ? "Włącz mikrofon" : "Wycisz") +
+    '</button><button type="button" class="guzik drugi maly" data-rozmowa="rozlacz">Rozłącz</button></div>' + (r.mikrofonBlad ? '<span class="podpis">' + e(r.mikrofonBlad) + "</span>" : "");
+}
+function panelRozmowy() {
+  return STATYCZNY ? "" : '<section class="blok"><h3>Rozmowa</h3><div class="pole" id="rozmowa">' + trescRozmowy() + "</div></section>";
+}
+function odswiezRozmowe() { const k = $("rozmowa"); if (k) k.innerHTML = trescRozmowy(); }
+async function rozmowaAkcja(co) {
+  try {
+    if (co === "dolacz") {
+      if (!stan.rozmowa) stan.rozmowa = new Rozmowa({ api: api, naStan: (st) => { stan.pokoj = st; odswiezRozmowe(); }, naKomunikat: (t, typ) => grzanka(t, typ === "blad") });
+      await stan.rozmowa.dolacz();
+    } else if (co === "wycisz" && stan.rozmowa) stan.rozmowa.wycisz(!stan.rozmowa.wyciszony);
+    else if (co === "rozlacz" && stan.rozmowa) await stan.rozmowa.rozlacz();
+  } catch (err) { grzanka(err.message || "Nie udało się połączyć rozmowy.", true); }
+  odswiezRozmowe();
 }
 
 // ---------------------------------------------------------------- agent prowadzi: mówi, słucha, zapisuje po 5 sekundach
@@ -643,6 +675,7 @@ szczegol.addEventListener("click", (ev) => {
   else if (ev.target.closest("[data-prowadz]")) prowadz(!stan.prowadzi);
   else if (ev.target.closest("[data-cofnij]")) cofnij(false);
   else if (ev.target.closest("[data-zdanie]")) poprosOZdanie();
+  else if (ev.target.closest("[data-rozmowa]")) rozmowaAkcja(ev.target.closest("[data-rozmowa]").dataset.rozmowa);
   else if (ev.target.closest("[data-odpowiedz]")) zapiszOdpowiedz(($("odp-tekst") || {}).value);
   else if (dec) decyzja(dec.dataset.decyzja);
   else if (krokEl) krok(Number(krokEl.dataset.krok));

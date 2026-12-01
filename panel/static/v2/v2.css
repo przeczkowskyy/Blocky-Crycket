@@ -552,3 +552,5 @@ button.guzik:disabled { opacity: 0.45; cursor: not-allowed; }
 .zdanie-agenta p { font-size: 15px; font-weight: 600; line-height: 1.5; }
 /* Lekki eksport tylko do czytania: nie ma dotychczasowego panelu, więc łącza do niego znikają */
 .bez-starego a[href^="index.html"] { display: none !important; }
+.zeton.mowi { box-shadow: inset 0 0 0 1.5px var(--ok); }
+.zeton.mowi b { color: var(--ok); }

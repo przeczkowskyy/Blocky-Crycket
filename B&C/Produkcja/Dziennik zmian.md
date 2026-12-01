@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-01 późna noc · Claude Code u Karola (Panel v2: rozmowa głosowa w pokoju Sesja; sprzątanie po próbach)
+- **Skąd:** Karol 1.12 (D-220): „my dołączamy z Pawłem do rozmowy” — wszystko ma być w Sesji; „Kontynuuj prace… lokalnie”.
+- **Zrobione:** w pokoju Sesja nowego ekranu jest blok „Rozmowa”: kto jest w rozmowie i kto mówi, „Dołącz do rozmowy”, „Wycisz”, „Rozłącz”. To ten sam pokój rozmów co w dotychczasowej zakładce Sesja, więc osoby z obu ekranów słyszą się nawzajem. Nagrywanie rozmowy i notatki zostały na razie w dotychczasowym widoku.
+- **Sprawdzone:** osobna kopia panelu, przeglądarka bez okna z udawanym mikrofonem: dołączenie (serwer widzi uczestnika), wyciszenie, rozłączenie; testy lekkiego eksportu i komend. **Nie sprawdzone:** dwie prawdziwe osoby i prawdziwy mikrofon.
+- **Mój błąd w trakcie prób:** po kilkunastu seriach zrzutów zostało w tle 114 procesów przeglądarki bez okna (zamykałem je złym numerem procesu). Komputer Karola przez ok. godzinę miał przez to mało wolnej pamięci (2,8 GB z 15,8 GB). Zamknąłem wyłącznie własne procesy, a kolejne próby sprzątają po sobie i sprawdzają licznik.
+- **Pliki:** `panel/static/v2/v2.js`, `panel/static/v2/v2.css`, `panel/narzedzia/eksport_v2.py`, `panel/testy/test_eksport_v2.py`, `panel/README.md`; [[Zadania]].
+
 ## 2026-12-01 późna noc · Claude Code u Karola (Panel v2: zdanie agenta na głos w Sesji)
 - **Skąd:** Karol 1.12: „będę może też czasem ciebie pytał o zdanie” (D-220) i „Kontynuuj prace… lokalnie”.
 - **Zrobione:** w pokoju Sesja nowego ekranu przycisk i słowo „Co o tym myślisz?” — panel pyta Claude'a osoby przy komputerze o zdanie w sprawie, która jest na scenie. Agent odpowiada najwyżej trzema zdaniami (rekomendacja, powód, ryzyko), tylko czyta pliki i niczego nie zapisuje. Odpowiedź pojawia się jako karta „zdanie agenta” u obu osób, a przeglądarka z włączonym prowadzeniem czyta ją na głos. Długie wypowiedzi agent mówi zdanie po zdaniu.

@@ -35,7 +35,7 @@ class TestLekkiEksport(unittest.TestCase):
         self.pelne = os.path.join(self.tmp, "pelne")
         self.cel = os.path.join(self.tmp, "cel")
         for p in ("v2.html", "index.html", "app.js", "v2/v2.js", "v2/v2.css", "v2/fonty/a.woff2", "wspolne/api.js",
-                  "wspolne/ui.js", "api/assety/plik/KeyArt.png"):
+                  "wspolne/rozmowa.js", "wspolne/ui.js", "api/assety/plik/KeyArt.png"):
             _plik(os.path.join(self.pelne, p), "stare" if p == "index.html" else "x")
         _plik(os.path.join(self.pelne, "tryb.js"), "window.BC_STATYCZNY = true;\n")
         raporty = [{"id": "r-%02d" % i, "czas": "2026-12-01T%02d:00:00+01:00" % i, "status": "informacja",
@@ -55,7 +55,7 @@ class TestLekkiEksport(unittest.TestCase):
     def test_lekki_eksport(self):
         w = eksport_v2.eksportuj(self.cel, pelne=self.pelne)
         jest = lambda p: os.path.isfile(os.path.join(self.cel, p))
-        self.assertTrue(jest("index.html") and jest("v2.html") and jest("v2/v2.js") and jest("v2/fonty/a.woff2") and jest("wspolne/api.js"))
+        self.assertTrue(jest("index.html") and jest("v2.html") and jest("v2/v2.js") and jest("v2/fonty/a.woff2") and jest("wspolne/api.js") and jest("wspolne/rozmowa.js"))
         with open(os.path.join(self.cel, "index.html"), encoding="utf-8") as f:
             self.assertEqual(f.read(), "x")                    # strona główna to nowy ekran, nie stary panel
         with open(os.path.join(self.cel, "tryb.js"), encoding="utf-8") as f:
