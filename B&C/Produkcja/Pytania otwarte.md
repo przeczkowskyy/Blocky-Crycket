@@ -1570,6 +1570,9 @@ Gra: wspolne
 
 Szczegóły: zmienia wybór „stały link teraz, hybryda później” z pytania 149 (D-217). Darmowy Cloudflare to strony i krótkie programy uruchamiane na żądanie, a nie stale działający serwer z dyskiem — dzisiejszy panel (Python, pliki sejfu na dysku, git, Studio) nie ruszy tam bez przeróbki; adres bez domeny Cloudflare daje za darmo. Panel ma już eksport „tylko do czytania” (`python -m bc.statyczny`), więc pierwszy krok wariantu (a) to godziny pracy. Zdanie agenta (D-114): (a) — nowy ekran i tak powstaje od zera, więc pisany od razu pod chmurę nie będzie robiony dwa razy, a Paweł od razu dostaje stały adres do czytania; pełny zapis z chmury dopiero po premierze, bo to tygodnie pracy. Limity darmowego planu trzeba jeszcze potwierdzić w dokumentacji Cloudflare (zestaw narzędzi Cloudflare zainstalowany 1.12 w Claude Code Karola). Zmienię zdanie na (b), jeśli Paweł ma pisać w panelu bez komputera Karola jeszcze przed premierą.
 **Odpowiedź:**
+- Karol (2026-12-01 ok. 22:20, wybór na czacie w oknie przebudowy panelu; zapisał agent): „Cloudflare za darmo, dwa kroki” — teraz nowy ekran do czytania pod stałym darmowym adresem, po premierze gry zapis, pokój rozmów i połączenie dla agentów w chmurze. Programu `cf` na razie nie instalujemy.
+
+Rozstrzyga: D-220
 
 ## 152. Sesja prowadzona przez agenta: co budujemy przed premierą?
 - Karol 1.12: agent ma zaczynać rozmowę, pokazywać zdjęcia i pytania po kolei, a akceptacja ma działać kliknięciem albo słowem „akceptujemy” (propozycja D-220).
@@ -1580,3 +1583,7 @@ Gra: wspolne
 
 Szczegóły: godzinę wcześniej Karol wybrał „pytania w Sesji i agent głosowy po premierze” (pytanie 149). Dzisiejsza Sesja spisuje rozmowę odcinkami po 12 sekund lokalnym modelem i robi notatki co 5 minut — reakcja na słowo w ok. 2 sekundy wymaga innej drogi zapisu mowy. Zdanie agenta (D-114): (a) — kolejka z akceptacją kliknięciem daje większość korzyści od razu, a słowo nie może podpisywać samo: agent powtarza, co usłyszał, jest 5 sekund na cofnięcie, podpis dostaje osoba, której mikrofon to powiedział.
 **Odpowiedź:**
+- Karol (2026-12-01 ok. 22:20, wybór na czacie w oknie przebudowy panelu; zapisał agent): „Wszystko od razu” — także głos agenta i szybki zapis rozmowy jeszcze przed premierą; do tego „Tak, buduj” według makiety w wersji 4.
+- Sprzeciw agenta (D-114), zapisany przed startem pracy: zalecałem scenę teraz, a głos po premierze, bo to tygodnie pracy i duże zużycie limitu tokenów w tygodniu premiery. Karol widział to zastrzeżenie w pytaniu i wybrał mimo to. Kolejność wykonania układam tak, żeby każdy krok dało się używać osobno: (1) nowy ekran i scena z jedną kolejką, akceptacja kliknięciem; (2) szybki zapis mowy i słowo „akceptujemy” z powtórzeniem i 5 sekundami na cofnięcie; (3) głos agenta-przewodnika.
+
+Rozstrzyga: D-220

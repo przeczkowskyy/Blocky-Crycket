@@ -19,6 +19,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Makieta, wersja 4** (prywatny artefakt Karola): pięć pokojów; Sesja jako scena (działy z licznikami, zdjęcie sprawy, słowa agenta, „Akceptuję / Do poprawy”, przykład wykrycia słowa „akceptujemy”); Dziś z obręczą 11 spraw i zdjęciami; Plan gry jako harmonogram do 5–6.12 z przykładowymi terminami (zadania w sejfie nie mają dat).
 - **Cloudflare:** dodany katalog `cloudflare/skills` i wtyczka `cloudflare@cloudflare` w Claude Code Karola (zakres użytkownika); zadziała po `/reload-plugins`. Programu `cf` nie instalowałem — instrukcja każe najpierw zapytać.
 - **Sprawdzone:** zrzuty makiety — komputer (plansza, Sesja, Plan gry, Dziś) i telefon 400 px (plansza, Sesja, Plan gry). Po zrzutach poprawiłem krój pisma w pokoju Sesja i trzy drobiazgi; tej ostatniej wersji nie oglądałem ponownie.
+- **Dopisek, ok. 22:20 — wybory Karola:** serwer „Cloudflare za darmo, dwa kroki”; Sesja „Wszystko od razu” (wbrew zaleceniu agenta — sprzeciw zapisany pod pytaniem 152, kolejność kroków ułożona tak, żeby każdy dało się używać osobno); „Tak, buduj” według makiety w wersji 4; programu `cf` nie instalujemy. D-220 ✅ z podpisem Karola, potwierdzenie Pawła czeka. Budowa nowego ekranu ruszyła na osobnym adresie.
 - **Pliki:** [[Pytania otwarte]] (151, 152), [[Rejestr decyzji]] (D-220), [[Zadania]], [[Panel v2 — przebudowa (brief)]].
 
 ## 2026-12-01 · Claude Code u Karola (niebo z konturem; nazwa gry — nowe propozycje)
