@@ -1190,3 +1190,38 @@ player:GetAttributeChangedSignal("SkillTree"):Connect(function()
 	end
 end)
 task.spawn(pobierzSkille, "stan")
+
+------------------------------------------------ menu kołowe przedmiotu (Paweł 1.12.2026)
+-- Prawy przycisk myszy na przedmiocie w plecaku albo w slocie: menu kołowe SELL / CANCEL, a dla broni także ENCHANT
+-- (otwiera okno enchantera; przeniesienie gracza do maga dojdzie razem z jego miejscem w świecie). Sprzedaż za Rybki
+-- (D-197) wymaga serwera — do tego czasu SELL tylko o tym informuje.
+task.spawn(function()
+	local okM, Menu = pcall(function()
+		return require(script.Parent:WaitForChild("MenuKolowe", 15))
+	end)
+	if not okM or type(Menu) ~= "table" then
+		return
+	end
+	for _, s in ipairs(allSlots) do
+		s.MouseButton2Click:Connect(function()
+			local id = get(s)
+			local d = id and Stan.definicja(id)
+			if not d or not gui.Enabled then
+				return
+			end
+			local bron = d.slot == "Weapon"
+			local pola = {
+				{ ikona = Menu.Icons.MenuIkonaSprzedaj, napis = "SELL", podpis = "SOON", kat = bron and 150 or 90, onClick = function(gdzie)
+					Menu.napis(gdzie, "SELLING ARRIVES WITH THE FORGE", Color3.fromRGB(255, 200, 110))
+				end },
+			}
+			if bron then
+				table.insert(pola, { ikona = Menu.Icons.MenuIkonaEnchant, napis = "ENCHANT", kat = 30, onClick = function()
+					hudPressed:Fire("Enchanter")
+				end })
+			end
+			table.insert(pola, { ikona = Menu.Icons.KuzniaX, napis = "CANCEL", kat = 270 })
+			Menu.otworz({ przy = s, pierscien = Menu.Icons.MenuPierscienPrzedmiot, srodek = d.icon, pola = pola })
+		end)
+	end
+end)

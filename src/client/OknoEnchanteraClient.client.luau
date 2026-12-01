@@ -18,6 +18,7 @@ local RunService = game:GetService("RunService")
 local L = require(script.Parent:WaitForChild("OknaLosowania"))
 local Dane = require(RS:WaitForChild("Shared"):WaitForChild("KuzniaDane"))
 local Dostawca = require(script.Parent:WaitForChild("KuzniaAtrapa"))
+local Menu = require(script.Parent:WaitForChild("MenuKolowe"))
 local Icons, new, label = L.Icons, L.new, L.label
 
 local player = Players.LocalPlayer
@@ -145,6 +146,45 @@ local function rysuj()
 				rysuj()
 			end
 		end)
+		-- menu kołowe przedmiotu: prawy przycisk myszy albo dłuższe przytrzymanie palcem
+		local function menu()
+			if zajete then
+				return
+			end
+			Menu.otworz({ przy = b, pierscien = Icons.MenuPierscienPrzedmiot, srodek = p.ikona, pola = {
+				{ ikona = Icons.MenuIkonaSprzedaj, napis = "SELL", podpis = "+" .. Dostawca.cenaSprzedazy(p) .. " FISH", kat = 150, onClick = function(gdzie)
+					local w = Dostawca.sprzedaj(i)
+					if w.ok then
+						Menu.napis(gdzie, "+" .. w.rybki .. " FISH (PREVIEW)")
+						wybrany = nil
+						rysuj()
+					end
+				end },
+				{ ikona = Icons.MenuIkonaEnchant, napis = "ENCHANT", kat = 30, onClick = function()
+					wybrany = i
+					rysuj()
+				end },
+				{ ikona = Icons.KuzniaX, napis = "CANCEL", kat = 270 },
+			} })
+		end
+		b.MouseButton2Click:Connect(menu)
+		local wcisniety: number? = nil
+		b.MouseButton1Down:Connect(function()
+			local t = os.clock()
+			wcisniety = t
+			task.delay(0.5, function()
+				if wcisniety == t then
+					wcisniety = nil
+					menu()
+				end
+			end)
+		end)
+		b.MouseButton1Up:Connect(function()
+			wcisniety = nil
+		end)
+		b.MouseLeave:Connect(function()
+			wcisniety = nil
+		end)
 	end
 	local p = wybrany and przedmioty[wybrany]
 	slot.Image = p and (p.ikona or "") or ""
@@ -206,13 +246,13 @@ ksiega.Activated:Connect(function()
 		local row = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.EnchanterListaWiersz or "", ScaleType = Enum.ScaleType.Stretch,
 			Size = UDim2.new(1, -8, 0, 0), LayoutOrder = Dane.StopienRzadkosci[z.rzadkosc] * 100 + i, ZIndex = 52 }, list)
 		new("UIAspectRatioConstraint", { AspectRatio = 1024 / 231, AspectType = Enum.AspectType.ScaleWithParentSize, DominantAxis = Enum.DominantAxis.Width }, row)
-		new("ImageLabel", { BackgroundTransparency = 1, Image = Icons[z.ikona] or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.035, 0.16),
-			Size = UDim2.fromScale(0.15, 0.68), ZIndex = 53 }, row)
-		label(row, z.nazwa, { Position = UDim2.fromScale(0.2, 0.17), Size = UDim2.fromScale(0.4, 0.3), TextXAlignment = Enum.TextXAlignment.Left,
+		new("ImageLabel", { BackgroundTransparency = 1, Image = Icons[z.ikona] or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.03, 0.22),
+			Size = UDim2.fromScale(0.105, 0.56), ZIndex = 53 }, row)
+		label(row, z.nazwa, { Position = UDim2.fromScale(0.17, 0.2), Size = UDim2.fromScale(0.36, 0.25), TextXAlignment = Enum.TextXAlignment.Left,
 			TextColor3 = r.kolor, ZIndex = 53 }, 2.5)
-		label(row, string.format("%s  %.1f%%", r.nazwa, szanse[z.id] * 100), { Position = UDim2.fromScale(0.6, 0.19), Size = UDim2.fromScale(0.36, 0.25),
+		label(row, string.format("%s  %.1f%%", r.nazwa, szanse[z.id] * 100), { Position = UDim2.fromScale(0.55, 0.22), Size = UDim2.fromScale(0.38, 0.2),
 			TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = r.kolor, ZIndex = 53 }, 2)
-		label(row, "I / II / III:  " .. Dane.opisTierow(z), { Position = UDim2.fromScale(0.2, 0.54), Size = UDim2.fromScale(0.76, 0.26),
+		label(row, "I / II / III:  " .. Dane.opisTierow(z), { Position = UDim2.fromScale(0.17, 0.54), Size = UDim2.fromScale(0.76, 0.2),
 			TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.fromRGB(215, 235, 255), ZIndex = 53 }, 2)
 	end
 	label(panel, "TAP ANYWHERE TO CLOSE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.845), Size = UDim2.fromScale(0.5, 0.025),

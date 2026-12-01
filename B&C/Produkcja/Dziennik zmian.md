@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+
+## 2026-12-01 noc · Claude Code u Pawła (menu kołowe: rodzaj zbroi w kuźni i akcje przedmiotu; mniejszy bęben)
+- **Skąd:** uwagi Pawła na czacie: bęben mniejszy z plakietką na całą szerokość; zamiast kategorii zbroi menu kołowe wokół przycisku; takie samo menu po prawym przycisku na przedmiocie (SELL z liczbą Rybek u góry, CANCEL na dole, dla broni ENCHANT); płynna animacja; poprawić listę zaklęć; pytanie, czy pod pytajnikami są nasze przedmioty (tak — przyciemnione prawdziwe ikony).
+- **Zrobione:** moduł `MenuKolowe`, jedna generacja Higgsfield (2 pierścienie, ikony sprzedaży i zaklęcia), 4 grafiki wgrane po „tak” Pawła; menu w kuźni, u enchantera i w oknie ekwipunku (prawy przycisk); bęben 16% wysokości z kaflem na całą szerokość; poprawiony układ wierszy księgi zaklęć.
+- **Ograniczenie:** w ekwipunku SELL tylko informuje — prawdziwa sprzedaż za Rybki (D-197) czeka na serwer; ENCHANT otwiera okno bez przenoszenia gracza do maga.
+- **Sprawdzone w Play:** menu zbroi, bęben, menu przedmiotu u enchantera; log bez błędów. Menu w ekwipunku nieprzeklikane.
+- **Pliki:** `src/client/MenuKolowe.luau`, `src/client/OknaLosowania.luau`, `src/client/OknoKuzniClient.client.luau`, `src/client/OknoEnchanteraClient.client.luau`, `src/client/EquipmentPanelClient.client.luau`, `src/client/KuzniaAtrapa.luau`, `src/shared/SkillTreeIcons.luau`, `tools/kuznia_assets.py`, `tools/drzewko_heksy_build.py`, `assets/processed/Kuznia/Menu*.png`, `assets/manifest.json`; notatka [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]].
+
 ## 2026-12-01 wieczór · Claude Code u Karola (studio marketingowe: klipy, zakładka Marketing, Postiz)
 - **Skąd:** Karol w nowej sesji marketingowej: posty na TikToka i Instagram z gry z reakcjami wirtualnych streamerów z Higgsfield, publikowane automatycznie przez Postiz, dashboard do publikacji, agent jako reżyser i znawca trendów, treści na subskrypcji Claude. Karol odpowiedział na 4 pytania (obsada: wszystko naraz, ludzie i koty; konta od razu jako BLOCKY & CRYCKET; muzyka na TikToku hybrydowo; 100 kr. Higgsfield tygodniowo bez pytania) i zatwierdził plan z dopiskiem: w edytorze dodaje też popularne, własnoręcznie przerobione utwory.
 - **Decyzja:** D-215 ✅ z podpisem Karola (potwierdzenie Pawła czeka, D-043). Uwaga agenta (D-114): zgoda z poprawkami — etykieta AI automatyczna i niewyłączalna przy postaci AI, cudza muzyka w pliku grozi wyciszeniem lub zdjęciem (ostrzeżenie w panelu), wezwanie „zagraj” dopiero po publikacji gry dla 16+, biblioteka reakcji zamiast reakcji do każdego klipu.

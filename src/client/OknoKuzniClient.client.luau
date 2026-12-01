@@ -20,6 +20,7 @@ local RunService = game:GetService("RunService")
 local L = require(script.Parent:WaitForChild("OknaLosowania"))
 local Dane = require(RS:WaitForChild("Shared"):WaitForChild("KuzniaDane"))
 local Dostawca = require(script.Parent:WaitForChild("KuzniaAtrapa"))
+local Menu = require(script.Parent:WaitForChild("MenuKolowe"))
 local Icons, new, label = L.Icons, L.new, L.label
 
 local player = Players.LocalPlayer
@@ -108,8 +109,8 @@ local filtry = new("Frame", { Name = "Filtry", BackgroundTransparency = 1, Posit
 new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0.006, 0), SortOrder = Enum.SortOrder.LayoutOrder,
 	VerticalAlignment = Enum.VerticalAlignment.Center }, filtry)
 local filtrBtn: { [string]: any } = {}
-local katalog = new("ScrollingFrame", { Name = "Katalog", BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromScale(0.05, 0.265),
-	Size = UDim2.fromScale(0.9, 0.685), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
+local katalog = new("ScrollingFrame", { Name = "Katalog", BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromScale(0.05, 0.175),
+	Size = UDim2.fromScale(0.9, 0.775), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
 	ScrollBarImageColor3 = Color3.fromRGB(255, 150, 60) }, left)
 local katalogSiatka = new("UIGridLayout", { CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder }, katalog)
 -- odstęp od krawędzi przewijanej listy: obwódki skrajnych kafli nie są ucinane
@@ -293,7 +294,8 @@ local function rysujListy()
 		f.b.Image = (id == rodzaj and Icons.KuzniaTabOn or Icons.KuzniaTabOff) or ""
 		f.t.TextColor3 = id == rodzaj and Color3.new(1, 1, 1) or Color3.fromRGB(200, 196, 196)
 	end
-	filtry.Visible = zakladka == "Armor"
+	filtry.Visible = false -- 1.12 noc: rodzaj zbroi wybiera się z menu kołowego przy zakładce ARMOR
+	tabs.Armor.t.Text = zakladka == "Armor" and Dane.RodzajPoId[rodzaj].skrot or "ARMOR"
 	for id, t in pairs(tabs) do
 		t.b.Image = (id == zakladka and Icons.KuzniaTabOn or Icons.KuzniaTabOff) or ""
 	end
@@ -316,9 +318,32 @@ for i, r in ipairs(Dane.Rodzaje) do
 end
 for id, t in pairs(tabs) do
 	t.b.Activated:Connect(function()
-		zakladka = id
-		rodzaj = id == "Weapons" and "Weapon" or "Helmet"
-		rysujListy()
+		if zajete then
+			return
+		end
+		if id == "Weapons" then
+			zakladka, rodzaj = "Weapons", "Weapon"
+			rysujListy()
+			return
+		end
+		-- ARMOR: menu kołowe wokół zakładki — pole na każdy rodzaj zbroi, z ikoną prawdziwego przedmiotu tego rodzaju
+		local pola = {}
+		for _, r in ipairs(Dane.Rodzaje) do
+			if r.zakladka == "Armor" then
+				local ikona = Icons[r.sylwetka]
+				for _, p in ipairs(stan and stan.katalog or {}) do
+					if p.rodzaj == r.id and p.ikona then
+						ikona = p.ikona
+						break
+					end
+				end
+				table.insert(pola, { ikona = ikona, napis = r.skrot, onClick = function()
+					zakladka, rodzaj = "Armor", r.id
+					rysujListy()
+				end })
+			end
+		end
+		Menu.otworz({ przy = t.b, pierscien = Icons.MenuPierscienKuznia, pola = pola })
 	end)
 end
 for i, ui in ipairs(gniazdaUI) do

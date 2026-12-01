@@ -41,6 +41,8 @@ CZESCI = {
     # ramy bębna na jedno pole, części listy zaklęć
     "LosCzesci": ([5, 2], ["LosPlytaCommon", "LosPlytaLegendary", "LosPlytaRare", "LosPlytaUnique", "LosPlytaEpic", "KuzniaBeben1", "EnchanterBeben1"]),
     "EnchanterListaCzesci": ([3], ["EnchanterListaPanel", "EnchanterListaWiersz", "EnchanterKsiega"]),
+    # 1.12.2026 noc: menu kołowe — dwa pierścienie (kuźnia, przedmiot) i ikony „sprzedaj” / „zaklnij”
+    "MenuKolowe": ([4], ["MenuPierscienKuznia", "MenuPierscienPrzedmiot", "MenuIkonaSprzedaj", "MenuIkonaEnchant"]),
     "EnchanterCzesci": ([4, 2, 2], ["EnchanterGuzik", "EnchanterGuzikOff", "EnchanterX", "EnchanterPytajnik", "EnchanterStol", "EnchanterBeben",
                                     "EnchanterPlyta", "EnchanterEtykieta"]),
 }
@@ -98,7 +100,18 @@ def czesci(nazwa, rzedy, nazwy):
     wynik = {}
     for nz, i in zip(nazwy, kolej):
         ys, xs = pola[i]
-        kom = trim(ark.crop((xs.start, ys.start, xs.stop, ys.stop)))
+        # sama część: piksele innych części, które wchodzą w jej prostokąt, znikają
+        px = np.array(ark)
+        px[et != i + 1] = (255, 255, 255, 0)
+        kom = trim(Image.fromarray(px, "RGBA").crop((xs.start, ys.start, xs.stop, ys.stop)))
+        if nz.startswith("MenuPierscien"):  # otwór pierścienia: biel zamknięta w środku — wycinana od środka
+            a = np.array(kom)
+            biale = a[..., :3].min(axis=2) > 232
+            e2, _ = ndimage.label(biale)
+            srodek = e2[a.shape[0] // 2, a.shape[1] // 2]
+            if srodek:
+                a[e2 == srodek] = (255, 255, 255, 0)
+            kom = Image.fromarray(a, "RGBA")
         kom.thumbnail((1024, 1024), Image.LANCZOS)
         kom.save(OUT / f"{nz}.png")
         wynik[nz] = list(kom.size)

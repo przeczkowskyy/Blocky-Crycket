@@ -96,7 +96,7 @@ end
 --   Fire("start", "kuznia" | "enchanter", { czas = sekundy kręcenia bębna, rodzaj = … })  — okno właśnie zniknęło
 --   Fire("koniec", "kuznia" | "enchanter")                                                — gracz zamknął kartę wyniku
 -- Bęben ma jedno pole i stoi na dole ekranu. Położenie można zmienić atrybutami tego obiektu:
--- BebenStrona = "dol" | "gora" | "prawa" | "lewa" (domyślnie dół), BebenWysokosc = ułamek wysokości ekranu (domyślnie 0.2).
+-- BebenStrona = "dol" | "gora" | "prawa" | "lewa" (domyślnie dół), BebenWysokosc = ułamek wysokości ekranu (domyślnie 0.16).
 local sygnalScenki = RS:FindFirstChild("ScenkaLosowania")
 if not sygnalScenki then
 	sygnalScenki = new("BindableEvent", { Name = "ScenkaLosowania" }, RS)
@@ -122,7 +122,7 @@ function M.beben(warstwa: GuiObject, ramka: any, pola: { any }, wynik: number, o
 	if scenka then
 		local strona = sygnalScenki:GetAttribute("BebenStrona")
 		local wys = sygnalScenki:GetAttribute("BebenWysokosc")
-		local h = typeof(wys) == "number" and wys or (R == 1 and 0.2 or 0.56)
+		local h = typeof(wys) == "number" and wys or (R == 1 and 0.16 or 0.56)
 		if strona == "lewa" or strona == "prawa" then
 			local lewa = strona == "lewa"
 			holder.AnchorPoint, holder.Position = Vector2.new(lewa and 0 or 1, 0.5), UDim2.fromScale(lewa and 0.015 or 0.985, 0.5)
@@ -136,7 +136,8 @@ function M.beben(warstwa: GuiObject, ramka: any, pola: { any }, wynik: number, o
 		TS:Create(dim, TweenInfo.new(0.2), { BackgroundTransparency = 0.4 }):Play()
 		holder.AnchorPoint, holder.Position, holder.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.7, R == 1 and 0.3 or 0.8)
 	end
-	new("UIAspectRatioConstraint", { AspectRatio = ramka and ramka.proporcje or (R == 1 and 2.5 or 0.78) }, holder)
+	local prop = ramka and ramka.proporcje or (R == 1 and 2.5 or 0.78)
+	new("UIAspectRatioConstraint", { AspectRatio = prop }, holder)
 	local hsc = new("UIScale", { Scale = 0.6 }, holder)
 	TS:Create(hsc, POP, { Scale = 1 }):Play()
 	local ox0, oy0, ox1, oy1 = 0.06, 0.1, 0.94, 0.9
@@ -155,20 +156,28 @@ function M.beben(warstwa: GuiObject, ramka: any, pola: { any }, wynik: number, o
 	for i, p in ipairs(pola) do
 		local c
 		if p.plyta then
-			c = new("ImageLabel", { BackgroundTransparency = 1, Image = p.plyta, ScaleType = Enum.ScaleType.Stretch, ZIndex = 42 }, nil)
+			-- kafel rzadkości na całą szerokość okna, z trzech wycinków tej samej grafiki (824 × 329 px): lewy koniec
+			-- z klejnotem i prawy koniec trzymają proporcje, rozciąga się tylko środek
+			c = new("Frame", { BackgroundTransparency = 1, ZIndex = 42 }, nil)
+			local koniec = (170 / 329) / math.max(0.5, prop * (ox1 - ox0) * 0.98 / ((oy1 - oy0) / R)) -- szerokość końca w ułamku pola
+			new("ImageLabel", { BackgroundTransparency = 1, Image = p.plyta, ImageRectOffset = Vector2.new(168, 0), ImageRectSize = Vector2.new(488, 329),
+				ScaleType = Enum.ScaleType.Stretch, Position = UDim2.fromScale(koniec * 0.9, 0), Size = UDim2.fromScale(1 - koniec * 1.8, 1), ZIndex = 42 }, c)
+			local lewy = new("ImageLabel", { BackgroundTransparency = 1, Image = p.plyta, ImageRectOffset = Vector2.new(0, 0), ImageRectSize = Vector2.new(170, 329),
+				ScaleType = Enum.ScaleType.Stretch, Size = UDim2.fromScale(1, 1), ZIndex = 42 }, c)
+			new("UIAspectRatioConstraint", { AspectRatio = 170 / 329, DominantAxis = Enum.DominantAxis.Height, AspectType = Enum.AspectType.ScaleWithParentSize }, lewy)
+			local prawy = new("ImageLabel", { BackgroundTransparency = 1, Image = p.plyta, ImageRectOffset = Vector2.new(654, 0), ImageRectSize = Vector2.new(170, 329),
+				ScaleType = Enum.ScaleType.Stretch, AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromScale(1, 0), Size = UDim2.fromScale(1, 1), ZIndex = 42 }, c)
+			new("UIAspectRatioConstraint", { AspectRatio = 170 / 329, DominantAxis = Enum.DominantAxis.Height, AspectType = Enum.AspectType.ScaleWithParentSize }, prawy)
 		else
 			c = new("Frame", { BackgroundColor3 = p.kolor, BorderSizePixel = 0, ZIndex = 42 }, nil)
 			new("UICorner", { CornerRadius = UDim.new(0.16, 0) }, c)
 			new("UIStroke", { Color = M.INK, Thickness = 3 }, c)
 			new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(170, 170, 170)) }, c)
 		end
-		c.AnchorPoint, c.Position, c.Size = Vector2.new(0.5, 0), UDim2.new(0.5, 0, (i - 1) / R, 3), UDim2.new(0.96, 0, 1 / R, -6)
-		if R == 1 then
-			new("UIAspectRatioConstraint", { AspectRatio = 2.5 }, c) -- kafel rzadkości ma stałe proporcje; okno bywa szersze
-		end
+		c.AnchorPoint, c.Position, c.Size = Vector2.new(0.5, 0), UDim2.new(0.5, 0, (i - 1) / R, 3), UDim2.new(0.98, 0, 1 / R, -6)
 		c.Parent = strip
 		-- kafel z grafiki ma klejnot po lewej: ikona i napis stoją za nim
-		local x0 = p.plyta and 0.2 or 0.06
+		local x0 = p.plyta and 0.15 or 0.06
 		if p.ikona then
 			new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona, ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(x0, 0.14),
 				Size = UDim2.fromScale(0.2, 0.72), ZIndex = 43 }, c)

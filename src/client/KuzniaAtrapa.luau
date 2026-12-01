@@ -107,6 +107,28 @@ function A.wykuj(rodzaj: string, wsad: { [string]: number })
 	return { ok = true, przedmiot = egz, szanse = szanse, szczescie = szczescie, nowy = nowy }
 end
 
+-- sprzedaż (D-197: za Rybki) — w atrapie tylko podgląd: cena robocza z rzadkości i krainy, przedmiot znika z listy
+function A.cenaSprzedazy(egz: any): number
+	local kat = Katalog.przedmioty
+	local kraina = 1
+	for _, p in ipairs(kat) do
+		if p.id == egz.id then
+			kraina = Dane.NrKrainy[p.stopien] or 1
+			break
+		end
+	end
+	return 25 * kraina * Dane.StopienRzadkosci[egz.rzadkosc] ^ 2
+end
+
+function A.sprzedaj(indeks: number)
+	local egz = egzemplarze[indeks]
+	if not egz then
+		return { ok = false, tekst = "No such item" }
+	end
+	table.remove(egzemplarze, indeks)
+	return { ok = true, rybki = A.cenaSprzedazy(egz) }
+end
+
 function A.zaklnij(indeks: number)
 	local egz = egzemplarze[indeks]
 	if not egz then

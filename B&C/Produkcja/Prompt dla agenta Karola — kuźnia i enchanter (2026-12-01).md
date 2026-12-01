@@ -149,6 +149,13 @@ Paweł po przeczytaniu tej notatki: „zbudujmy te nowe UI” i dodatkowo mały 
 
 - [x] 1.12 noc (Paweł: „niech każdy item ma taką fajną ramkę, jeśli nam poleci”; bęben na próbę w dolnej części ekranu) — **ozdobne ramki przedmiotu w kolorach rzadkości** z grafiki (`LosRamka<Rzadkość>`, jedna generacja Higgsfield, 5 ramek wgranych po „tak” Pawła; szara, niebieska, fioletowa, złota ze skrzydłami, różowa Unique na zapas): na karcie wyniku przedmiot wjeżdża w ramce swojej rzadkości, zdobyte przedmioty w katalogu kuźni i broń na liście enchantera też ją mają (`OknaLosowania.ramkaPrzedmiotu`). Bęben zostaje u dołu ekranu. Sprawdzone w Play: karta wyniku (Rare) i kafel w katalogu.
 
+- [x] 1.12 noc (kolejne uwagi Pawła) — **menu kołowe** (`src/client/MenuKolowe.luau`; pierścienie i ikony z grafiki, jedna generacja Higgsfield, 4 pliki wgrane po „tak” Pawła): pierścień wykręca się i rośnie, pola wyskakują po kolei, pole pod kursorem rośnie i świeci; podziałki rysuje kod, więc jeden pierścień obsługuje 2, 3 i 5 pól.
+  - **Kuźnia:** kliknięcie ARMOR otwiera wokół zakładki menu z pięcioma rodzajami zbroi (ikona prawdziwego przedmiotu i napis) — zastępuje rząd podzakładek.
+  - **Przedmiot (prawy przycisk myszy albo dłuższe przytrzymanie):** SELL z liczbą Rybek, ENCHANT (tylko broń), CANCEL na dole. Działa na liście broni u enchantera (sprzedaż w atrapie: przedmiot znika, napis „+N FISH (PREVIEW)”) i **w oknie ekwipunku** na przedmiotach w plecaku i slotach.
+  - **W ekwipunku SELL tylko informuje**, że sprzedaż przyjdzie z kuźnią — sprzedaż za Rybki (D-197) potrzebuje serwera Karola (cena, sprawdzenie, wypłata). ENCHANT otwiera okno enchantera; przeniesienie gracza do sklepu maga dojdzie, gdy mag będzie miał swoje miejsce (pomysł Pawła „na później”).
+  - Bęben mniejszy (16% wysokości ekranu), kafel rzadkości wypełnia całą szerokość okna bębna (końce z klejnotem trzymają kształt, rozciąga się środek); w księdze zaklęć ikony siedzą w gniazdach wierszy, a napisy w ramkach.
+  - Sprawdzone w Play: menu rodzaju zbroi, bęben, menu przedmiotu u enchantera; log bez błędów. Menu w ekwipunku nieprzeklikane.
+
 ### Propozycja Pawła dla agenta Karola: zaklęcia z rzadkością i tierami (pytanie 148)
 Paweł, 1.12: „niech enchanty mają też tiery i rzadkości”, lista ma zawierać m.in. procent obrażeń broni, procent obrażeń krytycznych i kradzież życia. Okno pokazuje już tę wersję na atrapie (`src/shared/KuzniaDane.luau`), **inną niż `swiat/kuznia/ustawienia.json`** — tam rzadkość jest siłą tego samego zaklęcia, tu każde zaklęcie ma stałą rzadkość i osobno losowany tier.
 

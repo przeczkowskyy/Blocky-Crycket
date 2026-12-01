@@ -1,0 +1,213 @@
+--[[
+	MenuKolowe — menu kołowe wokół przycisku albo przedmiotu (Paweł 1.12.2026).
+	Pierścień z grafiki (MenuPierscienKuznia / MenuPierscienPrzedmiot), na nim pola: ikona, napis i mały podpis.
+	Podziałki między polami rysuje kod pod dokładnym kątem, więc jeden pierścień obsługuje 2, 3 i 5 pól.
+
+	M.otworz({
+		przy = GuiObject,            -- menu otwiera się wokół środka tego obiektu (albo pozycja = Vector2 na ekranie)
+		pierscien = asset id,        -- grafika pierścienia
+		srodek = asset id?,          -- obrazek w otworze pierścienia (np. ikona przedmiotu)
+		pola = { { ikona, napis, podpis?, kolorPodpisu?, kat?, onClick } },
+	})
+	kat = środek pola w stopniach (0 = prawo, 90 = góra); bez kątów pola idą równo od góry zgodnie z zegarem.
+	Wybór: kliknięcie albo dotknięcie pola; kliknięcie poza pierścieniem albo w otwór zamyka menu. Jedno menu naraz.
+	Animacja: pierścień wykręca się i rośnie, pola wyskakują po kolei; pole pod kursorem rośnie i świeci.
+]]
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local TS = game:GetService("TweenService")
+local GuiService = game:GetService("GuiService")
+local RunService = game:GetService("RunService")
+
+local L = require(script.Parent:WaitForChild("OknaLosowania"))
+local Icons, new, label = L.Icons, L.new, L.label
+
+local M = {}
+M.Icons = Icons
+local player = Players.LocalPlayer
+local gui: ScreenGui? = nil
+local otwarte: any = nil
+
+-- pierścień w ułamkach średnicy grafiki: otwór do 0,19, pas do 0,45 (tools/kuznia_assets.py — pomiar otworu)
+local R_OTWOR, R_PAS = 0.2, 0.455
+local R_SRODEK_POLA = (R_OTWOR + R_PAS) / 2
+
+local function warstwa(): ScreenGui
+	if not gui or not gui.Parent then
+		gui = new("ScreenGui", { Name = "MenuKolowe", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 60,
+			ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, player:WaitForChild("PlayerGui"))
+	end
+	return gui :: ScreenGui
+end
+
+function M.zamknij()
+	local o = otwarte
+	if not o then
+		return
+	end
+	otwarte = nil
+	for _, c in ipairs(o.conns) do
+		c:Disconnect()
+	end
+	TS:Create(o.root, TweenInfo.new(0.12), { BackgroundTransparency = 1 }):Play()
+	local tw = TS:Create(o.sc, TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Scale = 0 })
+	tw.Completed:Connect(function()
+		o.root:Destroy()
+	end)
+	tw:Play()
+end
+
+-- krótki napis unoszący się nad miejscem menu (np. „+120” po sprzedaży)
+function M.napis(pozycja: Vector2, tekst: string, kolor: Color3?)
+	local t = label(warstwa(), tekst, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(pozycja.X, pozycja.Y), Size = UDim2.fromOffset(420, 34),
+		TextColor3 = kolor or L.GOLD, ZIndex = 20 }, 3)
+	local st = t:FindFirstChildOfClass("UIStroke")
+	TS:Create(t, TweenInfo.new(1.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Position = UDim2.fromOffset(pozycja.X, pozycja.Y - 70), TextTransparency = 1 }):Play()
+	if st then
+		TS:Create(st, TweenInfo.new(1.6), { Transparency = 1 }):Play()
+	end
+	game:GetService("Debris"):AddItem(t, 1.7)
+end
+
+local function srodekObiektu(o: GuiObject): Vector2
+	local p = o.AbsolutePosition + o.AbsoluteSize / 2
+	local sg = o:FindFirstAncestorOfClass("ScreenGui")
+	if sg and not sg.IgnoreGuiInset then
+		p += GuiService:GetGuiInset() -- okno liczy pozycje od dołu paska Roblox, menu od góry ekranu
+	end
+	return p
+end
+
+function M.otworz(opts: any): Vector2
+	M.zamknij()
+	local g = warstwa()
+	local ekran = g.AbsoluteSize
+	local R = math.clamp(ekran.Y * 0.21, 105, 190)
+	local pos: Vector2 = opts.pozycja or srodekObiektu(opts.przy)
+	local cx = math.clamp(pos.X, R + 6, math.max(R + 6, ekran.X - R - 6))
+	local cy = math.clamp(pos.Y, R + 6, math.max(R + 6, ekran.Y - R - 6))
+	local srodek = Vector2.new(cx, cy)
+
+	local root = new("TextButton", { Name = "Tlo", Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
+		BackgroundTransparency = 1, BorderSizePixel = 0 }, g)
+	root:SetAttribute("BezDzwieku", true)
+	TS:Create(root, TweenInfo.new(0.15), { BackgroundTransparency = 0.55 }):Play()
+	local ring = new("ImageLabel", { Name = "Pierscien", BackgroundTransparency = 1, Image = opts.pierscien or "", ScaleType = Enum.ScaleType.Fit,
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(cx, cy), Size = UDim2.fromOffset(R * 2, R * 2), Rotation = -45, ZIndex = 2 }, root)
+	if (opts.pierscien or "") == "" then -- bez grafiki: ciemne koło
+		ring.BackgroundTransparency, ring.BackgroundColor3 = 0, Color3.fromRGB(28, 26, 40)
+		new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, ring)
+		new("UIStroke", { Color = L.GOLD, Thickness = 4 }, ring)
+	end
+	local sc = new("UIScale", { Scale = 0 }, ring)
+	TS:Create(sc, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+	TS:Create(ring, TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Rotation = 0 }):Play()
+	if opts.srodek and opts.srodek ~= "" then
+		new("ImageLabel", { BackgroundTransparency = 1, Image = opts.srodek, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(R_OTWOR * 1.5, R_OTWOR * 1.5), ZIndex = 3 }, ring)
+	end
+
+	local pola = opts.pola
+	local n = #pola
+	local katy = {}
+	for i, p in ipairs(pola) do
+		katy[i] = p.kat or (90 - (i - 1) * 360 / n)
+	end
+	-- podziałki: w połowie między sąsiednimi polami (po posortowaniu kątów)
+	local sort = table.clone(katy)
+	table.sort(sort)
+	for i = 1, n do
+		local a, b = sort[i], sort[i % n + 1]
+		local roznica = (b - a) % 360
+		if n == 1 then
+			break
+		end
+		local kat = math.rad(a + (roznica == 0 and 360 or roznica) / 2)
+		local d = new("Frame", { BorderSizePixel = 0, BackgroundColor3 = L.INK, AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5 + math.cos(kat) * R_SRODEK_POLA, 0.5 - math.sin(kat) * R_SRODEK_POLA),
+			Size = UDim2.new(R_PAS - R_OTWOR - 0.01, 0, 0, 5), Rotation = -math.deg(kat), ZIndex = 3 }, ring)
+		new("Frame", { BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(255, 226, 150), BackgroundTransparency = 0.45, AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, 0, 0, 1), ZIndex = 4 }, d)
+	end
+	-- pola: poświata, ikona, napis, podpis
+	local ui = {}
+	local bok = math.clamp(0.36 - n * 0.018, 0.25, 0.32)
+	for i, p in ipairs(pola) do
+		local kat = math.rad(katy[i])
+		local h = new("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5 + math.cos(kat) * R_SRODEK_POLA, 0.5 - math.sin(kat) * R_SRODEK_POLA), Size = UDim2.fromScale(bok, bok), ZIndex = 5 }, ring)
+		local hs = new("UIScale", { Scale = 0 }, h)
+		TS:Create(hs, TweenInfo.new(0.26, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, 0.08 + i * 0.045), { Scale = 1 }):Play()
+		local glow = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.HexGlow or "", ImageColor3 = Color3.fromRGB(255, 226, 120), ImageTransparency = 1,
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.7, 1.7), ZIndex = 5 }, h)
+		new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0),
+			Position = UDim2.fromScale(0.5, p.podpis and -0.08 or 0), Size = UDim2.fromScale(0.72, 0.62), ZIndex = 6 }, h)
+		label(h, p.napis, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, p.podpis and 0.54 or 0.64), Size = UDim2.fromScale(1.25, 0.26), ZIndex = 7 }, 2.5)
+		if p.podpis then
+			label(h, p.podpis, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.8), Size = UDim2.fromScale(1.25, 0.22),
+				TextColor3 = p.kolorPodpisu or Color3.fromRGB(255, 200, 110), ZIndex = 7 }, 2)
+		end
+		ui[i] = { hs = hs, glow = glow }
+	end
+
+	-- które pole jest pod punktem ekranu (nil = poza pasem pierścienia)
+	local function poleW(punkt: Vector2): number?
+		local v = punkt - srodek
+		local d = v.Magnitude / (R * 2)
+		if d < R_OTWOR * 0.9 or d > 0.52 then
+			return nil
+		end
+		local kat = math.deg(math.atan2(-v.Y, v.X))
+		local best, bestD = nil, 1e9
+		for i, a in ipairs(katy) do
+			local r = math.abs((kat - a + 180) % 360 - 180)
+			if r < bestD then
+				best, bestD = i, r
+			end
+		end
+		return best
+	end
+	local function punkt(input: InputObject?): Vector2
+		if input and input.UserInputType == Enum.UserInputType.Touch then
+			return Vector2.new(input.Position.X, input.Position.Y) + GuiService:GetGuiInset()
+		end
+		return UIS:GetMouseLocation()
+	end
+
+	local o = { root = root, sc = sc, conns = {} }
+	local podswietlone: number? = nil
+	table.insert(o.conns, RunService.RenderStepped:Connect(function()
+		if not UIS.MouseEnabled then
+			return
+		end
+		local i = poleW(UIS:GetMouseLocation())
+		if i ~= podswietlone then
+			if podswietlone and ui[podswietlone] then
+				TS:Create(ui[podswietlone].hs, L.QUICK, { Scale = 1 }):Play()
+				TS:Create(ui[podswietlone].glow, L.QUICK, { ImageTransparency = 1 }):Play()
+			end
+			podswietlone = i
+			if i then
+				TS:Create(ui[i].hs, L.QUICK, { Scale = 1.16 }):Play()
+				TS:Create(ui[i].glow, L.QUICK, { ImageTransparency = 0.45 }):Play()
+				L.sound("tick", 0.2, 1.3)
+			end
+		end
+	end))
+	root.Activated:Connect(function(input)
+		if otwarte ~= o then
+			return
+		end
+		local i = poleW(punkt(input))
+		M.zamknij()
+		if i and pola[i].onClick then
+			L.sound("tick", 0.4, 1)
+			pola[i].onClick(srodek)
+		end
+	end)
+	otwarte = o
+	L.sound("tick", 0.35, 0.8)
+	return srodek
+end
+
+return M
