@@ -1484,6 +1484,9 @@ Gra: bc
 
 Szczegóły: dotyka łupu silnika walki i tabel łupu (Karol); dziś potwory dają przedmioty puli, tokeny i Shard Ewolucji. Zdanie agenta (D-114): (b) z małą szansą — rzadki przedmiot z walki to moment do nagrania i powód do kolejnej walki (D-142); składniki pewne, przedmiot losowy. Zob. [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:15).
 **Odpowiedź:**
+- Claude Code u Karola (2026-12-01): rozstrzygnięte przez D-214 (Karol zatwierdził propozycję Pawła „przedmioty tylko z kuźni”): z potworów wypadają składniki, tokeny i Rybki, przedmioty wyłącznie z kuźni — wariant (a). Lista składników: [[Kuźnia i enchanter — dane i balans (propozycja)]].
+
+Rozstrzyga: D-214
 
 ## 144. Karol: kto podpina ulepszenia petów z drzewka?
 - Nowe drzewko petów (D-204, makieta Pawła 30.11) ma sześć heksów „SOON”: Lucky Eggs, Auto Hatch, Pet Slot, Bigger Pen, Fish Feast (Rybki/s), Egg Deal (tańsze jajka).
@@ -1500,5 +1503,17 @@ Szczegóły: heksy działające od razu (Fast Hatch, Double / Triple Hatch, Pet 
 - Do wyboru: (a) zgoda na oba; (b) kuźnia tak, sklep z bronią zostaje obok; (c) inaczej.
 Gra: bc
 
-Szczegóły: zmienia propozycje D-193 (sklep) i D-198 (recepty kowala), odpowiada na pytanie 143. Podział pracy, styk serwer – okno i opis okien: [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]]. Zdanie agenta Pawła (D-114): (a) z poprawkami — szanse widoczne przed kuciem, gwarantowany pierwszy przedmiot, kucie kosztuje też Rybki, mnożniki szczęścia na bębnie odłożyć.
+Szczegóły: zmienia propozycje D-193 (sklep) i D-198 (recepty kowala), odpowiada na pytanie 143. Podział pracy, styk serwer – okno i opis okien: [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]]. Zdanie agenta Pawła (D-114): (a) z poprawkami — szanse widoczne przed kuciem, gwarantowany pierwszy przedmiot, kucie kosztuje też Rybki, mnożniki szczęścia na bębnie odłożyć. Zdanie agenta Karola (D-114, 1.12): także (a) z poprawkami — pulę przedmiotów wybiera token krainy, ulepszanie z D-187 (oba podpisy) zostaje w kuźni obok kucia, Rybki jako koszt, na telefonie dotknięcie przed przeciąganiem; pełna lista w sekcji „Zdanie agenta Karola” tej notatki. Do odpowiedzi Karola bez kodu i bez wygaszania sklepów.
+**Odpowiedź:**
+- Karol (2026-12-01 wieczorem, Telegram /promot; zapisał agent): „Wykonaj tę prośbę Pawła – zatwierdzamy” → wariant (a), razem z poprawkami obu agentów. Zapisane jako D-214 (podpis Karola na propozycję Pawła). Dane i liczby: [[Kuźnia i enchanter — dane i balans (propozycja)]]; szczegóły do potwierdzenia — pytanie 146. Wdrożenie kodu przy następnym uruchomieniu agenta z komputera (przebieg z Telegrama nie miał zgód na skrypty i Studio), szacunek ok. 8 h.
+
+Rozstrzyga: D-214
+
+## 146. Karol, Paweł: kuźnia — pięć szczegółów do potwierdzenia
+- D-214 zatwierdzona; do pracy agent przyjmuje: token krainy w osobnym slocie wybiera pulę (Las / Bagno / Dżungla), a 4 sloty × do 4 sztuk jednego składnika (razem 4–16) liczą szczęście; wykucie kosztuje Rybki (Las 100, Bagno 250, Dżungla 450) i zaklinanie też (150 / 400 / 700); nowe zaklęcie zastępuje poprzednie (przy rzadszym poprzednim gra pyta ponownie); pierwszy przedmiot = dzisiejszy zestaw startowy klasy, a pierwsze wykucie w życiu gracza jest co najmniej Rare; ulepszanie z D-187 zostaje w kuźni jako druga czynność.
+- Do wyboru: (a) tak, zostaje; (b) poprawki — które liczby albo zasady; (c) inaczej.
+Gra: bc
+
+Szczegóły: pełne liczby (wartości szczęścia składników, szanse rzadkości, przedziały statystyk, zaklęcia) w [[Kuźnia i enchanter — dane i balans (propozycja)]]; to pytania 2–5 z [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]] i poprawki 1–2 z sekcji „Zdanie agenta Karola” tej notatki. Zdanie agenta (D-114): (a) — liczby robocze, do zmiany po pierwszej próbie z graczami; koszt w Rybkach jest konieczny, bo po zniknięciu sklepu Rybki nie miałyby ujścia (D-097).
+Dopisek z 2026-12-01 (agent Karola, po przeglądzie liczb): jedno założenie więcej do pracy — **składniki z niższej krainy niż token liczą połowę szczęścia** (np. Serce gaju przy tokenie Dżungli daje 6 zamiast 12). Bez tego gracz z Dżungli nabija 52% Epic i 8% Legendary na łatwym Strażniku Gaju co dwie minuty. Jeden mnożnik w ustawieniach, do zmiany po próbie z graczami.
 **Odpowiedź:**

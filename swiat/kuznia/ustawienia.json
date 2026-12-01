@@ -1,0 +1,106 @@
+{
+  "_komentarz": "Kuźnia i enchanter (D-214, zatwierdzona przez Karola 1.12.2026 na propozycję Pawła). JEDYNE ŹRÓDŁO LICZB dla pakietu swiat/kuznia — moduły Luau powstaną z tego pliku (dane.py, jak w swiat/kowal_proba). Liczby robocze (status propozycja), opis i uzasadnienie: B&C/Gra/Kuźnia i enchanter — dane i balans (propozycja).md. Założenia do potwierdzenia: pytanie 146.",
+  "status": "propozycja",
+  "decyzja": "D-214",
+  "wersjaDanych": 1,
+  "kontener": "Kuznia",
+  "prefiks": "[Kuznia] ",
+  "zdalne": { "kuznia": "Kuznia", "enchanter": "Enchanter", "scenka": "Scenka" },
+  "stan": {
+    "kontener": "StanGracza",
+    "danePakietu": "DanePakietu",
+    "wydaj": "WydajZloto",
+    "modyfikatory": "Modyfikatory",
+    "pakiet": "kuznia",
+    "zrodloWydatku": "Kuznia",
+    "celWykucia": "wykucie",
+    "celZaklecia": "zaklecie",
+    "zrodloModyfikatorow": "kuznia",
+    "atrybutTokenow": "TokenyKrainy_"
+  },
+  "granice": { "min": 4, "max": 16, "sloty": 4, "stos": 4, "tokenNaWykucie": 1 },
+  "lup": {
+    "zwykly": { "sztuk": 1, "szansaDrugiej": 0.5 },
+    "rzadki": { "sztuk": 2, "szansaDrugiej": 0 },
+    "straznik": { "sztuk": 3, "szansaDrugiej": 0 },
+    "przegrana": 0
+  },
+  "szczescie": { "zwykly": 1, "rzadki": 4, "straznik": 12 },
+  "krainy": {
+    "las": { "nr": 1, "nazwa": "Las", "stopien": "las" },
+    "bagno": { "nr": 2, "nazwa": "Bagno", "stopien": "bagno" },
+    "dzungla": { "nr": 3, "nazwa": "Dżungla", "stopien": "dzungla" }
+  },
+  "skladniki": [
+    { "id": "kula_slime", "nazwa": "Kula slime'a", "gatunek": "slime", "kraina": "las", "ranga": "zwykly" },
+    { "id": "grzybek_muchomornika", "nazwa": "Grzybek muchomornika", "gatunek": "muchomornik", "kraina": "las", "ranga": "zwykly" },
+    { "id": "kiel_wilka", "nazwa": "Kieł wilka", "gatunek": "wilk", "kraina": "las", "ranga": "zwykly" },
+    { "id": "mech_trolla", "nazwa": "Mech trolla", "gatunek": "troll", "kraina": "las", "ranga": "rzadki" },
+    { "id": "serce_gaju", "nazwa": "Serce gaju", "gatunek": "straznik_gaju", "kraina": "las", "ranga": "straznik" },
+    { "id": "pecherz_rechotka", "nazwa": "Pęcherz rechotka", "gatunek": "rechotek", "kraina": "bagno", "ranga": "zwykly" },
+    { "id": "zarodnik_bulgotnika", "nazwa": "Zarodnik bulgotnika", "gatunek": "bulgotnik", "kraina": "bagno", "ranga": "zwykly" },
+    { "id": "kora_klodoklapa", "nazwa": "Kora kłodokłapa", "gatunek": "klodoklap", "kraina": "bagno", "ranga": "zwykly" },
+    { "id": "komin_ropuchy", "nazwa": "Komin ropuchy", "gatunek": "ropucha_z_chatka", "kraina": "bagno", "ranga": "rzadki" },
+    { "id": "perla_topieli", "nazwa": "Perła topieli", "gatunek": "straznik_topieli", "kraina": "bagno", "ranga": "straznik" },
+    { "id": "lisc_zwijogona", "nazwa": "Liść zwijogona", "gatunek": "zwijogon", "kraina": "dzungla", "ranga": "zwykly" },
+    { "id": "pylek_gebokwiatu", "nazwa": "Pyłek gębokwiatu", "gatunek": "gebokwiat", "kraina": "dzungla", "ranga": "zwykly" },
+    { "id": "lupina_kokosa", "nazwa": "Łupina kokosa", "gatunek": "kokosowy_silacz", "kraina": "dzungla", "ranga": "zwykly" },
+    { "id": "plyta_pancernika", "nazwa": "Płyta pancernika", "gatunek": "pancernik_ruin", "kraina": "dzungla", "ranga": "rzadki" },
+    { "id": "luska_weza", "nazwa": "Łuska węża", "gatunek": "waz_stu_lian", "kraina": "dzungla", "ranga": "straznik" }
+  ],
+  "_gatunki_komentarz": "Pole gatunek = identyfikator z danych potworów (swiat/las_pas_gra, bagno_pas_gra, dzungla_pas_gra); dopasować przy kroku 1 planu, generator ma sprawdzić zgodność z DanePotworow.",
+  "sloty": ["Weapon", "OffHand", "Helmet", "Chest", "Gloves", "Boots", "Belt"],
+  "zakladki": { "WEAPONS": ["Weapon", "OffHand"], "ARMOR": ["Helmet", "Chest", "Gloves", "Boots", "Belt"] },
+  "pulaBezStartowych": true,
+  "koszty": {
+    "wykucie": { "las": 100, "bagno": 250, "dzungla": 450 },
+    "zaklecie": { "las": 150, "bagno": 400, "dzungla": 700 }
+  },
+  "szanse": {
+    "_komentarz": "Wiersze [szczęście L, Common %, Rare %, Epic %, Legendary %]; między wierszami liniowo; poniżej pierwszego i powyżej ostatniego — wartości skrajne.",
+    "tabela": [
+      [4, 85, 12, 3, 0.03],
+      [16, 66, 22, 11.5, 0.5],
+      [48, 39, 33, 26, 2],
+      [96, 22, 33, 40, 5],
+      [192, 10, 30, 52, 8]
+    ],
+    "unique": { "aktywne": false, "od": 96, "procent": 1 }
+  },
+  "ochrona": { "pierwszeWykucie": "rare", "bezEpikaMaks": 10, "gwarancjaPoLimicie": "epic" },
+  "rzadkosci": {
+    "kolejnosc": ["common", "rare", "epic", "legendary", "unique"],
+    "common": { "nazwa": "Common", "mnoznik": 1.0, "dodatkowe": 0, "mnoznikDodatkowej": 1 },
+    "rare": { "nazwa": "Rare", "mnoznik": 1.25, "dodatkowe": 0, "mnoznikDodatkowej": 1 },
+    "epic": { "nazwa": "Epic", "mnoznik": 1.5, "dodatkowe": 1, "mnoznikDodatkowej": 1 },
+    "legendary": { "nazwa": "Legendary", "mnoznik": 2.0, "dodatkowe": 1, "mnoznikDodatkowej": 2 },
+    "unique": { "nazwa": "Unique", "mnoznik": 2.0, "dodatkowe": 1, "mnoznikDodatkowej": 2 }
+  },
+  "rzut": { "min": 0.85, "max": 1.15, "najmniej": 1 },
+  "dodatkowa": {
+    "statystyki": ["Strength", "Constitution", "Intelligence", "Dexterity", "Luck"],
+    "wartosc": { "las": 2, "bagno": 4, "dzungla": 6 }
+  },
+  "enchanter": {
+    "szanse": { "common": 60, "rare": 28, "epic": 10, "legendary": 2 },
+    "szansaZadzialania": { "common": 0.15, "rare": 0.25, "epic": 0.35, "legendary": 0.5 },
+    "zastepujePoprzednie": true,
+    "pytajGdyPoprzednieRzadsze": true,
+    "tylkoBron": true,
+    "zaklecia": [
+      { "id": "trucizna", "nazwa": "Jad", "efekt": "trucizna", "wSilniku": true },
+      { "id": "podpalenie", "nazwa": "Ogień", "efekt": "podpalenie", "wSilniku": true },
+      { "id": "mroz", "nazwa": "Mróz", "efekt": "spowolnienie", "wSilniku": false },
+      { "id": "krwawienie", "nazwa": "Krwawienie", "efekt": "krwawienie", "wSilniku": false },
+      { "id": "piorun", "nazwa": "Piorun", "efekt": "obrazenia_magiczne", "wSilniku": false },
+      { "id": "swiatlo", "nazwa": "Światło", "efekt": "leczenie", "wSilniku": false }
+    ]
+  },
+  "limity": { "odstepS": 0.25, "odlegloscSt": 16 },
+  "scenka": { "czasS": 2.5, "klipKowala": "kucie", "klipMaga": "rozdzka", "kontenerKowala": "KowalProba", "miejsceMaga": "sklep_magiczny" },
+  "wygaszenie": {
+    "zbrojownia": { "dymek": "Zbrojmistrz: przedmioty wykuwa teraz kowal — kuźnia obok", "oknoMiejsca": "zbrojownia", "otwieraSklep": false },
+    "sklepMagiczny": { "dymek": "Mag: zaklęcia wkrótce", "oknoMiejsca": "enchanter" },
+    "lupPrzedmiotow": false
+  }
+}

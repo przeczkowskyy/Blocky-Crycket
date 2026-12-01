@@ -7,6 +7,30 @@ tags: [produkcja, dziennik]
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
 
+## 2026-12-01 · Claude Code u Karola (bramy krain bez klucza z przelotem; E w kuźni; odbiór D-214)
+- **Skąd:** kolejka po sesji 30.11 (propozycja D-205) i polecenie Karola na czacie 1.12: „Wznawiaj kolejkę”; do tego Karol na Telegramie 1.12 18:30: „Wykonaj tę prośbę Pawła - zatwierdzamy” (D-214 — kuźnia zamiast sklepu z bronią, enchanter zamiast sklepu maga; zapis decyzji i liczb zrobił przebieg z Telegrama, wpis niżej).
+- **Bramy krain (`swiat/bramy_krain`, `swiat/cutscenka_biomu`):** gracz nie dostaje klucza; po pokonaniu strażnika, gdy jest spokój (bez walki i innej scenki), gra jedna sekwencja — cięcie kamery na bramę, kłódka pęka, skrzydła się otwierają, od razu przelot następnej krainy, kamera wraca do gracza. Przelot jest zamawiany u serwera cutscenki i oznaczany jako obejrzany tak samo jak przy wejściu, więc nie powtarza się. Usunięte: wyrzut, podnoszenie i wbijanie klucza, napisy i dźwięki klucza.
+- **Brama Leśna (`swiat/brama_klodka`):** ruchy króla bez zmian; po pożegnaniu króla przelot Lasu w tym samym ciągu (ok. 3 s po otwarciu). Pola klucza Bramy Leśnej w profilu zostają.
+- **Kowal (`swiat/kowal_proba`):** punkt E przeniesiony na oś kuźni przed kowadło i podniesiony, zasięg 6 — E działa także z kamerą opartą o słup. Znacznik kuźni w mapie bazaru (czasy biegu) do wyrównania przy następnej pracy nad bazarem.
+- **Próba w Play:** 15/15 (król i Brama Leśna, przelot Lasu, brama Bagna po strażniku ustawionym haczykiem, powrót kamery, brak powtórki przelotu, E u kowala z boku i od frontu); konsola bez błędów naszych pakietów. Nie sprawdzono prawdziwej walki ze strażnikiem ani bramy do Dżungli. Miejsce zapisane jako wersja 734. Zrzutów brak — okno Studio było w tle.
+- **Raport w panelu:** r-20261201-184139-15d2 (bez obrazków).
+- **D-214 — uwaga agenta do liczb:** składniki z niższej krainy niż token powinny liczyć połowę szczęścia (dopisek pod pytaniem 146), inaczej łatwy Strażnik Gaju daje najlepsze szanse na sprzęt Dżungli.
+- **Pliki:** `swiat/bramy_krain/`, `swiat/brama_klodka/`, `swiat/cutscenka_biomu/`, `swiat/kowal_proba/`; [[Zadania]], [[Pytania otwarte]].
+
+## 2026-12-01 wieczór · Claude Code u Karola (D-214 zatwierdzona: kuźnia i enchanter — dane i balans, bez wdrożenia)
+- **Skąd:** Karol na Telegramie (komenda /promot) 1.12 wieczorem, po ocenie z wpisu niżej: „Wykonaj tę prośbę Pawła – zatwierdzamy” — o propozycję Pawła [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]].
+- **Decyzja:** nowa **D-214** (✅, zdecydował Karol 1.12 na propozycję Pawła z 1.12; podpis Pawła w panelu czeka — formalność); dopiski „zastąpiona przez D-214” pod D-193 i D-198 (statusy bez zmian); pytania 143 i 145 rozstrzygnięte; nowe pytanie 146 (token krainy wybiera pulę, 4 × 4 sztuki, koszty w Rybkach, zastępowanie zaklęcia, pierwszy przedmiot, ulepszanie D-187 w kuźni — założenia do potwierdzenia). Notatka-prompt Pawła → `kanon` z podpisem Karola.
+- **Nowa notatka:** [[Kuźnia i enchanter — dane i balans (propozycja)]] — 15 składników (po jednym na gatunek, szczęście 1 / 4 / 12), tabela szans rzadkości według szczęścia (od 85 / 12 / 3 / 0,03% przy 4 zwykłych do 10 / 30 / 52 / 8% przy 16 sztukach strażnika), ochrona (pierwsze wykucie ≥ Rare, co 10. bez epika ≥ Epic), przedziały statystyk egzemplarza (×1 / ×1,25 / ×1,5 / ×2), koszty w Rybkach, enchanter (Jad i Ogień od razu, cztery zaklęcia po pracy w silniku), styk serwer – okno z `uid` i tabelą szans w `stan`, wygaszenie sklepów, plan wdrożenia na ok. 8 h. Liczby dla kodu: `swiat/kuznia/ustawienia.json` (pakiet w budowie, bez kodu).
+- **Nie wdrożone:** przebieg z Telegrama nie miał zgód na skrypty (`praca.py`, `raport.py`, testy), Studio ani `git fetch` — kod, scenki i wygaszenie sklepów przy następnym uruchomieniu agenta z komputera (szacunek ok. 8 h, ok. 1,5–2 mln tokenów). W Studio bez zmian (Studio było w trybie Play). Raport w panelu też przy następnym przebiegu.
+- **Zdanie agenta (D-114):** zgoda, podstawy i zastrzeżenia jak w ocenie niżej (sekcja „Zdanie agenta Karola” notatki-promptu); dopisane przy D-214 w skrócie.
+- **Pliki:** `B&C/Produkcja/Rejestr decyzji.md`, `Pytania otwarte.md`, `Zadania.md`, `B&C/Produkcja/Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01).md`, `B&C/Gra/Kuźnia i enchanter — dane i balans (propozycja).md`, `swiat/kuznia/ustawienia.json`, `swiat/kuznia/README.md`, `DOKUMENTACJA.md`, ten dziennik.
+
+## 2026-12-01 · Claude Code u Karola (ocena propozycji kuźni i enchantera, D-114)
+- **Skąd:** uwaga Pawła z Telegrama (komenda /promot, uruchomił Karol) z notatką [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]]; notatka prosi, by przed pracą pokazać ją Karolowi i zapytać o zgodę.
+- **Zrobione:** ocena według skilla `krytyczne-myslenie` — zgoda z poprawkami, wariant (a): pulę przedmiotów wybiera token krainy (D-058), ulepszanie z D-187 (oba podpisy) zostaje w kuźni obok kucia, Rybki jako koszt kucia i zaklinania, dotknięcie przed przeciąganiem na telefonie, tabela szans w odpowiedzi `stan` zamiast osobnego wywołania. Zapisane w sekcji „Zdanie agenta Karola” notatki i pod pytaniem 145. Odpowiedź poszła na Telegram do Karola i Pawła.
+- **Nie zrobione (celowo):** bez kodu, bez zmian statusów, bez zmian w Studio i bez wygaszania sklepów — czeka na odpowiedź Karola pod pytaniem 145.
+- **Pliki:** `B&C/Produkcja/Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01).md`, `B&C/Produkcja/Pytania otwarte.md` (145), ten dziennik.
+
 ## 2026-12-01 · Claude Code u Pawła (propozycja: kuźnia zamiast sklepu z bronią, enchanter zamiast sklepu maga)
 - **Skąd:** polecenie Pawła na czacie 1.12 (dyktowane): spisać jego pomysł jako prompt dla agenta Karola i opisać okna do wygenerowania w Higgsfield.
 - **Co powstało:** notatka-propozycja [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]] — zasady kuźni (składniki z potworów, 4–16 składników, wskaźnik szczęścia, bęben rzadkości, losowe statystyki, katalog z pytajnikami), enchanter, podział pracy, proponowany styk serwer – okno, układ obu okien i środki promptów do siedmiu grafik.
