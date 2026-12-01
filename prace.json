@@ -2,30 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-01T22:34:47+01:00",
+ "aktualizacja": "2026-12-01T22:39:47+01:00",
  "prace": [
-  {
-   "id": "panel-v2-wspolna-scena",
-   "tytul": "Panel v2: wspólna scena Sesji dla dwóch osób",
-   "stan": "w_toku",
-   "start": "2026-12-01T22:34:47+01:00",
-   "koniec_szacowany": "2026-12-02T00:04:47+01:00",
-   "aktualizacja": "2026-12-01T22:34:47+01:00",
-   "obszary": [
-    "panel/static/v2/**",
-    "panel/bc/sesje.py"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "wydanie-tryb-publikacji",
    "tytul": "Przygotowanie do wydania: tryb publikacji pakietów bez blokad Studio i haczyków testowych",
    "stan": "w_toku",
-   "etap": "Studio: powrót do wersji do prób",
+   "etap": "gotowe: narzędzie, próba, raport w panelu",
    "start": "2026-12-01T21:53:43+01:00",
    "koniec_szacowany": "2026-12-02T00:23:43+01:00",
-   "aktualizacja": "2026-12-01T22:27:42+01:00",
+   "aktualizacja": "2026-12-01T22:39:46+01:00",
    "obszary": [
     "swiat/*/zbuduj.py",
     "tools/publikacja_bc.py"
