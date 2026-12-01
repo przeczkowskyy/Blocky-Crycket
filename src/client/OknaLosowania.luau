@@ -295,8 +295,35 @@ function M.rzadkieTrafienie(warstwa: GuiObject, kolor: Color3, napis: string, st
 	end)
 end
 
+------------------------------------------------------------ ramka przedmiotu w kolorze rzadkości
+-- Ozdobna ramka z grafiki (LosRamka<Rzadkość>) z ikoną przedmiotu w środku; bez grafiki — kolorowy kafel.
+-- Wnętrze ramki w ułamkach grafiki: tools/kuznia_assets.py → layout.json (LosRamka).
+M.RAMKA_WNETRZE = { 0.1602, 0.2051, 0.8398, 0.8555 }
+function M.ramkaPrzedmiotu(parent: Instance?, rzadkosc: string?, kolor: Color3, ikona: string?, props: { [string]: any }): GuiObject
+	local img = rzadkosc and Icons["LosRamka" .. rzadkosc]
+	local f
+	local wn = { 0.08, 0.08, 0.92, 0.92 }
+	if img then
+		f = new("ImageLabel", { BackgroundTransparency = 1, Image = img, ScaleType = Enum.ScaleType.Fit }, nil)
+		wn = M.RAMKA_WNETRZE
+	else
+		f = new("Frame", { BackgroundColor3 = kolor, BorderSizePixel = 0 }, nil)
+		new("UICorner", { CornerRadius = UDim.new(0.14, 0) }, f)
+		new("UIStroke", { Color = M.INK, Thickness = 3 }, f)
+		new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(120, 120, 130)) }, f)
+	end
+	for k, v in pairs(props) do
+		(f :: any)[k] = v
+	end
+	f.Parent = parent
+	new("ImageLabel", { Name = "Ikona", BackgroundTransparency = 1, Image = ikona or "", ScaleType = Enum.ScaleType.Fit,
+		Position = UDim2.fromScale(wn[1] + 0.02, wn[2] + 0.02), Size = UDim2.fromScale(wn[3] - wn[1] - 0.04, wn[4] - wn[2] - 0.04),
+		ZIndex = (props.ZIndex or 1) + 1 }, f)
+	return f
+end
+
 ------------------------------------------------------------ karta wyniku
--- dane = { ikona, nazwa, podtytul, kolor, linie = { string } }
+-- dane = { ikona, nazwa, podtytul, kolor, rzadkosc, linie = { string } }
 function M.karta(warstwa: GuiObject, plytaImg: any, dane: any, onClose: (() -> ())?)
 	local dim = new("TextButton", { Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
 		BackgroundTransparency = 0.45, BorderSizePixel = 0, ZIndex = 50 }, warstwa)
@@ -304,14 +331,14 @@ function M.karta(warstwa: GuiObject, plytaImg: any, dane: any, onClose: (() -> (
 	new("UIAspectRatioConstraint", { AspectRatio = 0.82 }, card)
 	local sc = new("UIScale", { Scale = 0.5 }, card)
 	TS:Create(sc, POP, { Scale = 1 }):Play()
-	local tile = new("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.07), Size = UDim2.fromScale(0.44, 0.36),
-		BackgroundColor3 = dane.kolor, BorderSizePixel = 0, ZIndex = 52 }, card)
+	-- przedmiot „wypada” w ozdobnej ramce swojej rzadkości: ramka wjeżdża z obrotem i rośnie
+	local tile = M.ramkaPrzedmiotu(card, dane.rzadkosc, dane.kolor, dane.ikona, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.04),
+		Size = UDim2.fromScale(0.52, 0.41), ZIndex = 52 })
 	new("UIAspectRatioConstraint", { AspectRatio = 1 }, tile)
-	new("UICorner", { CornerRadius = UDim.new(0.14, 0) }, tile)
-	new("UIStroke", { Color = M.INK, Thickness = 4 }, tile)
-	new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(120, 120, 130)) }, tile)
-	new("ImageLabel", { BackgroundTransparency = 1, Image = dane.ikona or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.08, 0.08),
-		Size = UDim2.fromScale(0.84, 0.84), ZIndex = 53 }, tile)
+	local tsc = new("UIScale", { Scale = 0.3 }, tile)
+	tile.Rotation = -25
+	TS:Create(tsc, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+	TS:Create(tile, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Rotation = 0 }):Play()
 	label(card, dane.nazwa, { Position = UDim2.fromScale(0.08, 0.45), Size = UDim2.fromScale(0.84, 0.085), ZIndex = 52 }, 3)
 	label(card, dane.podtytul, { Position = UDim2.fromScale(0.2, 0.54), Size = UDim2.fromScale(0.6, 0.06), TextColor3 = dane.kolor, ZIndex = 52 }, 3)
 	for i, l in ipairs(dane.linie) do

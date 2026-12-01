@@ -222,17 +222,16 @@ local function rysujListy()
 		if p.rodzaj == rodzaj then
 			local kr = Dane.KrainaPoId[p.kraina]
 			local st = p.odkryty and Dane.StopienRzadkosci[p.rzadkosc] or 9
-			local t = new("Frame", { Name = p.id, BorderSizePixel = 0, LayoutOrder = (Dane.NrKrainy[p.kraina] or 9) * 100000 + st * 1000 + i,
-				BackgroundColor3 = p.odkryty and Dane.RzadkoscPoId[p.rzadkosc].kolor or Color3.fromRGB(58, 54, 66) }, katalog)
-			new("UICorner", { CornerRadius = UDim.new(0.14, 0) }, t)
-			new("UIStroke", { Color = p.odkryty and L.INK or (kr and kr.kolor or L.INK), Thickness = 3 }, t)
+			local kolej = (Dane.NrKrainy[p.kraina] or 9) * 100000 + st * 1000 + i
 			if p.odkryty then
-				new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(110, 110, 120)) }, t)
-			end
-			new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.08, 0.08),
-				Size = UDim2.fromScale(0.84, 0.84), ImageColor3 = p.odkryty and Color3.new(1, 1, 1) or Color3.fromRGB(8, 8, 14),
-				ImageTransparency = p.odkryty and 0 or 0.3, ZIndex = 2 }, t)
-			if not p.odkryty then
+				-- zdobyty: ikona w ozdobnej ramce najlepszej wykutej rzadkości
+				L.ramkaPrzedmiotu(katalog, p.rzadkosc, Dane.RzadkoscPoId[p.rzadkosc].kolor, p.ikona, { Name = p.id, LayoutOrder = kolej })
+			else
+				local t = new("Frame", { Name = p.id, BorderSizePixel = 0, LayoutOrder = kolej, BackgroundColor3 = Color3.fromRGB(58, 54, 66) }, katalog)
+				new("UICorner", { CornerRadius = UDim.new(0.14, 0) }, t)
+				new("UIStroke", { Color = kr and kr.kolor or L.INK, Thickness = 3 }, t)
+				new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.08, 0.08),
+					Size = UDim2.fromScale(0.84, 0.84), ImageColor3 = Color3.fromRGB(8, 8, 14), ImageTransparency = 0.3, ZIndex = 2 }, t)
 				label(t, "?", { Position = UDim2.fromScale(0.25, 0.2), Size = UDim2.fromScale(0.5, 0.6), TextColor3 = Color3.fromRGB(225, 228, 240), ZIndex = 3 }, 3)
 			end
 		end
@@ -402,7 +401,7 @@ forgeBtn.Activated:Connect(function()
 			if w.nowy then
 				table.insert(linie, "NEW IN YOUR CATALOG!")
 			end
-			L.karta(scena, PLYTA, { ikona = w.przedmiot.ikona, nazwa = string.upper(w.przedmiot.nazwa), podtytul = r.nazwa, kolor = r.kolor, linie = linie }, function()
+			L.karta(scena, PLYTA, { ikona = w.przedmiot.ikona, nazwa = string.upper(w.przedmiot.nazwa), podtytul = r.nazwa, kolor = r.kolor, rzadkosc = r.id, linie = linie }, function()
 				L.scenka("koniec", "kuznia")
 				zajete = false
 				pokazOkno(true)

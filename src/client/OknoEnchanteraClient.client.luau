@@ -126,13 +126,14 @@ local function rysuj()
 	end
 	for i, p in ipairs(przedmioty) do
 		local r = Dane.RzadkoscPoId[p.rzadkosc]
-		local b = new("TextButton", { Text = "", AutoButtonColor = false, BackgroundColor3 = r.kolor, BorderSizePixel = 0, LayoutOrder = i,
+		local b = new("TextButton", { Text = "", AutoButtonColor = false, BackgroundTransparency = 1, BorderSizePixel = 0, LayoutOrder = i,
 			Visible = p.rodzaj == "Weapon" }, lista) -- zaklina się tylko broń (dane Karola: enchanter.tylkoBron)
-		new("UICorner", { CornerRadius = UDim.new(0.14, 0) }, b)
-		new("UIStroke", { Color = i == wybrany and Color3.fromRGB(120, 235, 255) or L.INK, Thickness = i == wybrany and 4 or 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
-		new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(110, 110, 120)) }, b)
-		new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.08, 0.08),
-			Size = UDim2.fromScale(0.84, 0.84), ZIndex = 2 }, b)
+		L.ramkaPrzedmiotu(b, p.rzadkosc, r.kolor, p.ikona, { Size = UDim2.fromScale(1, 1), ZIndex = 1 })
+		if i == wybrany then
+			local s = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 4 }, b)
+			new("UICorner", { CornerRadius = UDim.new(0.16, 0) }, s)
+			new("UIStroke", { Color = Color3.fromRGB(120, 235, 255), Thickness = 4 }, s)
+		end
 		if p.zaklecie then
 			new("ImageLabel", { BackgroundTransparency = 1, Image = Icons[p.zaklecie.ikona] or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.56, 0.56),
 				Size = UDim2.fromScale(0.42, 0.42), ZIndex = 3 }, b)
@@ -251,7 +252,7 @@ guzik.Activated:Connect(function()
 		L.rzadkieTrafienie(scena, r.kolor, r.nazwa .. " SPELL!", stopien, true)
 		task.delay(stopien >= 3 and 1.1 or 0.25, function()
 			L.karta(scena, PLYTA, { ikona = Icons[w.zaklecie.ikona], nazwa = w.zaklecie.nazwa .. " " .. Dane.Tiery[w.tier].nazwa,
-				podtytul = r.nazwa .. "  ·  TIER " .. Dane.Tiery[w.tier].nazwa, kolor = r.kolor, linie = { Dane.opisZaklecia(w.zaklecie, w.tier) } }, function()
+				podtytul = r.nazwa .. "  ·  TIER " .. Dane.Tiery[w.tier].nazwa, kolor = r.kolor, rzadkosc = r.id, linie = { Dane.opisZaklecia(w.zaklecie, w.tier) } }, function()
 				L.scenka("koniec", "enchanter")
 				zajete = false
 				pokazOkno(true)

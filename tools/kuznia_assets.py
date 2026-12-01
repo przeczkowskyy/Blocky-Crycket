@@ -105,6 +105,35 @@ def czesci(nazwa, rzedy, nazwy):
     return wynik
 
 
+def ramki_rzadkosci():
+    """Arkusz pięciu ramek przedmiotu (LosRamki): każda dostaje nazwę po odcieniu obramowania, nie po kolejności na arkuszu."""
+    import colorsys
+    ark = remove_bg_flood(Image.open(RAW / "LosRamki/v1.png").convert("RGBA"), 28)
+    alfa = np.array(ark.split()[3]) > 40
+    et, n = ndimage.label(ndimage.binary_dilation(alfa, iterations=8))
+    pola = ndimage.find_objects(et)
+    duze = sorted(range(n), key=lambda i: -(pola[i][0].stop - pola[i][0].start) * (pola[i][1].stop - pola[i][1].start))[:5]
+    wynik = {}
+    for i in duze:
+        ys, xs = pola[i]
+        kom = trim(ark.crop((xs.start, ys.start, xs.stop, ys.stop)))
+        px = np.array(kom.convert("RGB")).reshape(-1, 3) / 255.0
+        a = np.array(kom.split()[3]).reshape(-1) > 200
+        hsv = np.array([colorsys.rgb_to_hsv(*c) for c in px[a][::37]])
+        jasne = hsv[hsv[:, 2] > 0.55]
+        nasyc = float(np.median(jasne[:, 1]))
+        h = float(np.median(jasne[jasne[:, 1] > 0.35][:, 0])) if nasyc > 0.25 else -1
+        nazwa = ("Common" if h < 0 else "Legendary" if 0.04 <= h < 0.2 else "Rare" if 0.5 <= h < 0.68 else "Epic" if 0.68 <= h < 0.82 else "Unique")
+        assert nazwa not in wynik, ("dwie ramki tego samego koloru", nazwa, h)
+        bok = max(kom.size)
+        kw = Image.new("RGBA", (bok, bok), (0, 0, 0, 0))
+        kw.paste(kom, ((bok - kom.width) // 2, (bok - kom.height) // 2))
+        kw = kw.resize((512, 512), Image.LANCZOS)
+        kw.save(OUT / f"LosRamka{nazwa}.png")
+        wynik[nazwa] = wnetrze(kw)
+    return wynik
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     layout = {"rozmiary": {}}
@@ -120,6 +149,11 @@ def main():
     layout["EnchanterBeben"] = wnetrze(Image.open(OUT / "EnchanterBeben.png"))
     for n in ("KuzniaBeben1", "EnchanterBeben1", "EnchanterListaPanel"):
         layout[n] = wnetrze(Image.open(OUT / f"{n}.png"))
+    ramki = ramki_rzadkosci()
+    layout["LosRamki"] = ramki
+    # jedno wspólne wnętrze dla wszystkich ramek: najciaśniejsze (ikona mieści się w każdej)
+    layout["LosRamka"] = [max(r[0] for r in ramki.values()), max(r[1] for r in ramki.values()),
+                          min(r[2] for r in ramki.values()), min(r[3] for r in ramki.values())]
     layout["KuzniaBebenSize"] = layout["KuzniaBeben"]["size"]
     layout["KuzniaBeben"] = layout["KuzniaBeben"]["wnetrze"]
     (OUT / "layout.json").write_text(json.dumps(layout, indent=1) + "\n", encoding="utf-8")

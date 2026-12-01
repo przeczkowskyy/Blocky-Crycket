@@ -9040,7 +9040,77 @@
       "approved_at": "2026-12-01T18:34:37+00:00",
       "approved_sha256": "318d90a8088ea4b3b655ece20aae27b480f2dda9a12af890e6abc3f4af0cdc05",
       "roblox_image": "134693599158502"
+    },
+    "LosRamkaCommon": {
+      "created_at": "2026-12-01T18:40:36+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/Kuznia/LosRamkaCommon.png",
+      "usage": "ramka przedmiotu w kolorze rzadkosci (D-195, D-214)",
+      "notes": "1.12.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant; tools/kuznia_assets.py",
+      "updated_at": "2026-12-01T18:41:07+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-01T18:41:07+00:00",
+      "approved_sha256": "ae540914a4615f5481ebd665735d686e17848bae8451cae3d6234d58af1f3d49",
+      "roblox_image": "101482212134989"
+    },
+    "LosRamkaRare": {
+      "created_at": "2026-12-01T18:40:36+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/Kuznia/LosRamkaRare.png",
+      "usage": "ramka przedmiotu w kolorze rzadkosci (D-195, D-214)",
+      "notes": "1.12.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant; tools/kuznia_assets.py",
+      "updated_at": "2026-12-01T18:41:07+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-01T18:41:07+00:00",
+      "approved_sha256": "87f6b97f8a67d703957b760f4846a3cacd14733869adeedad0a04f7a3297622d",
+      "roblox_image": "112301721198716"
+    },
+    "LosRamkaEpic": {
+      "created_at": "2026-12-01T18:40:36+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/Kuznia/LosRamkaEpic.png",
+      "usage": "ramka przedmiotu w kolorze rzadkosci (D-195, D-214)",
+      "notes": "1.12.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant; tools/kuznia_assets.py",
+      "updated_at": "2026-12-01T18:41:07+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-01T18:41:07+00:00",
+      "approved_sha256": "a1287ea61d952ca12045145bf7a30cfeda83acbbaa24bdb9ef9211b7de5d0efb",
+      "roblox_image": "104747493021034"
+    },
+    "LosRamkaLegendary": {
+      "created_at": "2026-12-01T18:40:37+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/Kuznia/LosRamkaLegendary.png",
+      "usage": "ramka przedmiotu w kolorze rzadkosci (D-195, D-214)",
+      "notes": "1.12.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant; tools/kuznia_assets.py",
+      "updated_at": "2026-12-01T18:41:07+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-01T18:41:07+00:00",
+      "approved_sha256": "288e36ef5a2304f3f90c9c84c3db22ef8da334ba48eb062739952f5e60e5ac8c",
+      "roblox_image": "107832794236172"
+    },
+    "LosRamkaUnique": {
+      "created_at": "2026-12-01T18:40:37+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/Kuznia/LosRamkaUnique.png",
+      "usage": "ramka przedmiotu w kolorze rzadkosci (D-195, D-214)",
+      "notes": "1.12.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant; tools/kuznia_assets.py",
+      "updated_at": "2026-12-01T18:41:07+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-01T18:41:07+00:00",
+      "approved_sha256": "a4423efc9507a44fbc869196a3d6a7865f698cb0cd3a13d76e4170edbc02a7d1",
+      "roblox_image": "115981381590003"
     }
   },
-  "updated_at": "2026-12-01T18:34:37+00:00"
+  "updated_at": "2026-12-01T18:41:07+00:00"
 }
