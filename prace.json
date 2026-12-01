@@ -2,15 +2,29 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-01T22:11:45+01:00",
+ "aktualizacja": "2026-12-01T22:22:56+01:00",
  "prace": [
+  {
+   "id": "panel-v2-sesja-glos",
+   "tytul": "Panel v2: agent prowadzi Sesję głosem, akceptacja słowem",
+   "stan": "w_toku",
+   "start": "2026-12-01T22:22:56+01:00",
+   "koniec_szacowany": "2026-12-02T00:22:56+01:00",
+   "aktualizacja": "2026-12-01T22:22:56+01:00",
+   "obszary": [
+    "panel/static/v2/**"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
   {
    "id": "wydanie-tryb-publikacji",
    "tytul": "Przygotowanie do wydania: tryb publikacji pakietów bez blokad Studio i haczyków testowych",
    "stan": "w_toku",
+   "etap": "Studio: budowa wersji do wydania",
    "start": "2026-12-01T21:53:43+01:00",
    "koniec_szacowany": "2026-12-02T00:23:43+01:00",
-   "aktualizacja": "2026-12-01T21:53:43+01:00",
+   "aktualizacja": "2026-12-01T22:16:50+01:00",
    "obszary": [
     "swiat/*/zbuduj.py",
     "tools/publikacja_bc.py"
