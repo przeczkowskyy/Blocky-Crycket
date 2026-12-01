@@ -10,7 +10,7 @@
 | **Świat — postać gracza** | **Gotowe dla wszystkich trzech klas.** Po wyborze klasy i rasy każdy gracz chodzi kotem swojej rasy (7 wzorów `KotyRasSwiat.Race_*`, wspólny szkielet i klipy Kota-Maga: spoczynek, chód, bieg, skok, spadanie, upadek). W łapie broń startowa klasy (`Weapon_<Klasa>_Kot`: kij z kamieniem, proca, kostur) albo broń od kowala; slot „1” ją wyjmuje i chowa. | Paweł (`KotRasySwiat`, 26.11) |
 | Świat — ludzki bohater klasy | Pakiet `swiat/bohater_swiat` (Rycerz i Zwiadowca z ciałem człowieka, Kot-Mag) stoi w Studio; w czasie gry wyłączał go serwer kotów ras, a wróciłby po wyłączeniu podglądu kotów. **Od etapu 1 wyłączony na stałe** (zostaje w repo). | Karol |
 | Wybór klasy | Koci Rycerz i koci Zwiadowca (`kot_klasy.py`) w selektorze; ludzkie wzory `*_ludek` leżą nieużywane w `WyborKlasyModele`. | Paweł |
-| **Walka** | Mag = kot rasy gracza (29.11). **Rycerz i Zwiadowca walczą ciałem człowieka** — inny szkielet, ich klipy (cięcie, tarcza, strzał) są na ludzkim szkielecie. Największa luka. | Karol (`test_walki2`) |
+| **Walka** | Mag = kot rasy gracza (29.11). **Rycerz i Zwiadowca walczą ciałem człowieka** — inny szkielet, ich klipy (cięcie, tarcza, strzał) są na ludzkim szkielecie. Największa luka. **Od etapu 2 (1–2.12) wszystkie trzy klasy walczą kotem** (niżej). | Karol (`test_walki2`) |
 | Bronie na kocie | Kowal: 5 broni Maga i 5 Zwiadowcy (`BronieKlas`). **Brak broni Wojownika** — 5 mieczy z puli wojownika istnieje tylko jako modele w Blenderze. | Karol |
 | Zbroje i stroje na kocie | `StrojeKota`: zestawy Ucznia (Mag), Tropiciela (Zwiadowca) i 8 zestawów Lasu (4 Maga, 4 Zwiadowcy). **Brak zbroi Wojownika** — 5 zestawów na kocie gotowe w Blenderze (`pula_wojownika*.py`), nie w grze. | Paweł (moduł), Karol (modele) |
 | Nakrycia głowy | Hełmy wojownika już kocie (osłony uszu). Kapelusze i kaptury w `StrojeKota` — do przeglądu pod D-207; czapka Zwiadowcy do lekkiej poprawy. | Paweł / Karol |
@@ -46,9 +46,62 @@ który już walczy. Razem ok. 14–22 h pracy i 2–3 mln tokenów — przy limi
   Mag 62).
 - **Do powtórzenia** przy widocznym oknie Studio z widokiem gry: trzy klasy jako koty, ruch, broń, kamera, nazwa.
 
+## Etap 2 — wynik (1.12–2.12.2026, wariant A)
+
+- **Zrobione:** aktor walki Wojownika i Zwiadowcy to kot na szkielecie Kota-Maga — ten sam mechanizm co u Maga
+  (bryły rasy gracza przenoszone na kości aktora, broń startowa ze świata `Weapon_Warrior_Kot` / `Weapon_Scout_Kot`
+  w łapie, broń od kowala jak u Maga). Moduły `kot_walka.py` (wspólne), `kot_wojownik.py`, `kot_zwiadowca.py`; tabela
+  `swiat/test_walki2/aktorzy.py` (`AKTORZY_KOTY`, `AKTORZY_GRY`), dane `dane/kot_wojownik.json`, `dane/kot_zwiadowca.json`
+  (bez Blendera — klipy kodem z kluczem w każdej klatce). Ludzcy aktorzy zostają w repo (`AKTORZY`, `dane/wojownik.json`,
+  `dane/zwiadowca.json`) jako dane odniesienia innych pakietów; w Studio i w grze ich nie ma.
+- **Klipy (30 kl./s):** Wojownik — `atak` cięcie 0,8 s (trafienie 0,33 s), `ciecie` 1,0 s (0,5), `miazdzacy_cios`
+  1,47 s (wyskok, uderzenie z góry 0,8), `kamienna_skora` 1,2 s (tupnięcie 0,47), `blok` parada kijem 0,8 s (cios
+  w kij 0,3); Zwiadowca — `atak` szybki cios 0,67 s (0,27), `uderzenie_z_gory` 1,2 s (0,73), `strzal` (zatruta
+  strzała) 1,4 s (wypuszczenie 0,9 — kot staje bokiem, bo łapy są za krótkie na procę oburącz), `skupienie` 1,2 s
+  (0,47); wspólne z Kotem-Magiem: `wiwat` 1,0, `unik` 0,93, `trafienie` 0,67, `upadek` 2,0 (broń wypada z łapy),
+  spoczynek 2,0 i chód 0,67 na pozie klasy. Choreografie, liczby walki i silnik bez zmian.
+- **Tarczy nie ma** (kot w świecie jej nie nosi): blok Wojownika to parada kijem; odtwarzacz bez punktu `Tarcza` sam
+  pokazuje paradę przy broni.
+- **Wynik prób:** patrz „Etap 2 — próby” niżej.
+
+### Etap 2 — próby (2.12.2026)
+
+- **Bez Studio:** `test_aktorow.py` 20 × OK (w tym 5 nowych testów kotów: szkielet jak Kot-Mag, klip każdej
+  umiejętności z silnika, chwile wewnątrz klipów, punkt Bron na broni w każdej klatce, broń poza głową);
+  `test_odtwarzacza.py` 20 × OK (4644 dzienniki); silnik `tools/walka/test_walki.py` 73 × OK (bez zmian);
+  `zbuduj.py --sucho` i `--sucho --publikacja` OK (blok prób wycięty). Kontrola przenikania na ciałach kotów ras
+  ze świata (Człowiek, Elf, Ork): czysto, poza muśnięciami włosów elfa i koszulki ≤ 0,08 studa.
+- **Studio, Edit:** pełna budowa kontenera TestWalki2 (wersja do prób, bez `--publikacja`); `test_rasy_edit.py`:
+  7 ras × 3 klasy OK — bryły rasy na kościach (odchylenie 0), szkielet i punkty jak w szablonie, broń startowa na
+  `StaffPivot` w tym samym miejscu co broń szablonu, broń od kowala Maga i Zwiadowcy (łuk z wieszaka).
+- **Studio, Play** (`testy/proba_kotow_play.py`, znacznik próby — zapis wyłączony): 4 walki w Lesie z Leśnym
+  Slime'em — Wojownik/Człowiek, Zwiadowca/Człowiek, Wojownik/Elf, Zwiadowca/Mroczny elf: aktor gracza jest kotem
+  (21 kości z Tail, uszami i StaffPivot, atrybut rasy, 153–309 brył rasy), broń startowa w łapie (spaw do
+  StaffPivot, mediana odległości od łapy 0,10–0,15 studa), zagrane klipy z dziennika aktora (idle, atak, blok,
+  ciecie, trafienie, uderzenie_z_gory, unik, wiwat, upadek), staw ramienia w ruchu, wynik klienta = wynik serwera
+  (3 wygrane, 1 przegrana Zwiadowcy poz. 1), niezgodności many i pasków 0, błędy obsługi 0. Wszystkie klipy obu
+  kotów zagrane ręcznie w Play z długościami z tabeli; konsola bez błędów naszych pakietów. Widok rysował 15 kl./s
+  (okno przywrócone w tle) — próby oparte na danych z gry.
+- **Obraz:** zrzuty z 2 walk w Lesie (Wojownik/Człowiek: spoczynek, cięcie, „Cięcie”; Zwiadowca/Elf: spoczynek,
+  cios, „Uderzenie z góry”) w raporcie panelu r-20261202-002145-efbe; reszta klipów sprawdzona tylko danymi.
+  Miejsce zapisane (wersja 767), nieopublikowane.
+
 ## Po stronie Pawła
 
 - Okno ekwipunku: zakładanie stroju i broni (atrybut `StrojProba_<klasa>`, ten sam co dziś kowal) — etap 5.
 - Zgoda na dopisanie zbroi Wojownika do modułu strojów kota albo decyzja o osobnym module — etap 3.
 - Wzory `*_ludek` w `WyborKlasyModele` — usunąć z gry albo zostawić (nieużywane).
 - Klient kotów ras: broń po wejściu jest schowana (slot „1”) — czy kot ma ją mieć od razu w łapie.
+- (etap 2) Strój z `StrojeKota` (zestawy Ucznia, Tropiciela, Lasu) w walce: walka pokazuje kota rasy z bronią, bez
+  zestawu stroju — tak jak u Maga od 29.11. Czy strój ma być widać w walce (moduł Pawła, razem z etapem 5)?
+
+## Zostaje po etapie 2
+
+- Łuki od kowala (Zwiadowca): w walce trzyma je lewa łapa (korekta chwytu z danych broni), a klipy Zwiadowcy grają
+  procą w prawej — strzał z łuku wygląda jak gest. Osobny klip łuku albo łuk w prawej łapie — przy etapie 3.
+- Choreografie bez zmian: strzała Zwiadowcy leci z procy (wygląd pocisku „strzala” z danych umiejętności), kadr
+  „miażdżącego ciosu” liczy zamach 3,5 studa nad głową (dla kota z kijem to za dużo — kamera szersza niż trzeba).
+- `swiat/areny_walki/kamery.py` liczy kadry z wymiarów ludzkich aktorów (`aktorzy.AKTORZY`) — przy następnej
+  zmianie aren przełączyć na `AKTORZY_GRY`.
+- Klipy kota nadal tylko z danych (moduł Klipy walki, Motor6D.Transform) — w walce nie potrzebują wgrania animacji;
+  wgrania wymagają tylko klipy ruchu kota w świecie (etap 6).

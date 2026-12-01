@@ -396,10 +396,12 @@ def wyglad_roblox(d, w):
 def moduly_danych():
     """(ścieżka, źródło) modułów wygenerowanych z tabeli aktorów i dane/<klucz>.json, plus dane do szablonów."""
     naglowek = "-- Wygenerowane przez swiat/test_walki2/zbuduj.py z %s — nie edytuj ręcznie.\n" + STRAZNIK_MODULU
-    tabela = {"kolejnosc": [w["klucz"] for w in A.AKTORZY], "akcje": A.AKCJE, "aktorzy": {}}
+    # aktorzy GRY (D-207, 1.12.2026): Wojownik i Zwiadowca jako koty (aktorzy.AKTORZY_KOTY, dane/kot_<klasa>.json);
+    # ludzcy aktorzy klas zostają w aktorzy.AKTORZY tylko jako dane odniesienia innych pakietów
+    tabela = {"kolejnosc": [w["klucz"] for w in A.AKTORZY_GRY], "akcje": A.AKCJE, "aktorzy": {}}
     dane_aktorow, szablony = [], []
-    for w in A.AKTORZY:
-        d = A.wczytaj(w["klucz"])
+    for w in A.AKTORZY_GRY:
+        d = A.wczytaj_wpis(w)
         wym = d["wymiary"]
         proceduralne = [a for a in A.AKCJE if not w["klipy"].get(a)]
         proceduralne += [u for u, k in w["umiejetnosci"].items() if not k]
@@ -428,7 +430,7 @@ def moduly_danych():
         tabela["aktorzy"][w["klucz"]]["zasiegi"].update({k: float(v) for k, v in (w.get("zasiegi") or {}).items()})
         # moduł aktora: kości + klipy z modułów-dzieci (jeden klip = jeden moduł: Source ma limit 200 000 znaków)
         sciezka = "Moduly/DaneAktorow/" + w["klucz"]
-        glowny = (naglowek % ("dane/%s.json" % w["klucz"]) +
+        glowny = (naglowek % ("dane/%s.json" % A.plik_danych(w)) +
                   "local klipy = {}\nfor _, m in script:GetChildren() do\n\tif m:IsA(\"ModuleScript\") then\n"
                   "\t\tklipy[m.Name] = require(m)\n\tend\nend\n" +
                   "return { klucz = %s, kosci = %s, klipy = klipy, skora = %s, wydluzenia = %s, chowane = %s }\n"
@@ -437,7 +439,7 @@ def moduly_danych():
         dane_aktorow.append((sciezka, glowny))
         for k in d["klipy"]:
             klip = {"fps": k["fps"], "petla": k["petla"], "dl": k["dl"], "kosci": k["kosci"], "klatki": k["klatki"]}
-            dane_aktorow.append((sciezka + "/" + k["n"], naglowek % ("dane/%s.json, klip %s" % (w["klucz"], k["n"])) +
+            dane_aktorow.append((sciezka + "/" + k["n"], naglowek % ("dane/%s.json, klip %s" % (A.plik_danych(w), k["n"])) +
                                  "return " + luau(klip) + "\n"))
         szablony.append((w, d))
     zrodlo_tabeli = naglowek % "aktorzy.py (TABELA AKTORÓW)" + "return " + luau(tabela) + "\n"
@@ -504,7 +506,7 @@ def main():
     dane_sz = dane_szablonow(szablony)
     tylko = [k for k in a.tylko_aktorzy.split(",") if k]
     for k in tylko:
-        if k not in A.PO_KLUCZU:
+        if k not in A.PO_KLUCZU_GRY:
             sys.exit("nie ma aktora %r" % k)
     obszar_s, obszar_r = z_ustawien("OBSZAR_SRODEK"), z_ustawien("OBSZAR_ROZMIAR")
 

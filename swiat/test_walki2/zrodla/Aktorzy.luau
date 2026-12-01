@@ -21,7 +21,7 @@
 			              stroju u gracza albo przy błędzie — dawny szablon (pełny strój), jak przed tą zmianą
 			opcje.rasa    (29.11.2026) bohater w wyglądzie rasy jak w świecie: id rasy („DarkElf”) | false = bez rasy |
 			              nil = rasa lokalnego gracza (atrybut Race); tylko klasy (rola „klasa”) o szkielecie wzoru rasy
-			              (dziś Mag) — opis przy zRasa
+			              (od 1.12.2026 wszystkie trzy: Mag, Wojownik i Zwiadowca to koty, D-207) — opis przy zRasa
 		Aktorzy.model(klucz, opcje?) → Model   sam model aktora (strój, rasa), bez rodzica, klipów i obrysu (testy)
 		Aktorzy.tenSamSzkielet(model, wzor) → boolean   czy kości i stawy aktora są takie jak we wzorze rasy
 	aktor:
@@ -99,23 +99,37 @@ end
 -- strój bohatera (D-071, próba swiat/stroje_proba): moduł Workspace/StrojeProba/Moduly/Ubieranie składa aktora z gołego
 -- ciała i przedmiotów założonych przez gracza (strój decyduje serwer przymierzalni) na szkielecie tego szablonu;
 -- nil = dawny szablon (brak kontenera, klasa bez danych, brak stroju, błąd)
-local function zeStrojem(klucz: string, wzor: Model, stroj: any): Model?
-	if stroj == false then
-		return nil
-	end
+local function modulUbierania(): any?
 	local sp = workspace:FindFirstChild("StrojeProba")
 	local moduly = sp and sp:GetAttribute("Wygenerowane") == true and sp:FindFirstChild("Moduly")
 	local m = moduly and moduly:FindFirstChild("Ubieranie")
 	if not m or not m:IsA("ModuleScript") then
 		return nil
 	end
-	local ok, wynik = pcall(function()
-		local U = require(m) :: any
-		if type(U) ~= "table" or type(U.dlaAktora) ~= "function" then
-			return nil
-		end
-		return U.dlaAktora(klucz, wzor, stroj)
-	end)
+	local ok, U = pcall(require, m)
+	if not ok then
+		warn("[StrojeProba] moduł Ubieranie: " .. tostring(U))
+		return nil
+	end
+	return if type(U) == "table" and type(U.dlaAktora) == "function" then U else nil
+end
+
+-- (D-207, 1.12.2026) szablon walki tej klasy jest kotem (kość Tail), a dane strojów próby mają dla niej ludzkie ciało
+-- (Rycerz, Zwiadowca): Ubieranie złożyłoby ludzkie bryły na kocim szkielecie — broń od kowala daje bronKowalaKota
+local function kotBezDanychKota(U: any, klucz: string, wzor: Model): boolean
+	local K = U and U.D and U.D.klasy and U.D.klasy[klucz]
+	return wzor:FindFirstChild("Tail") ~= nil and K ~= nil and K.cialo ~= "kot"
+end
+
+local function zeStrojem(klucz: string, wzor: Model, stroj: any): Model?
+	if stroj == false then
+		return nil
+	end
+	local U = modulUbierania()
+	if not U or kotBezDanychKota(U, klucz, wzor) then
+		return nil
+	end
+	local ok, wynik = pcall(U.dlaAktora, klucz, wzor, stroj)
 	if not ok then
 		warn("[StrojeProba] aktor " .. klucz .. " bez stroju (dawny szablon): " .. tostring(wynik))
 		return nil
@@ -135,9 +149,9 @@ end
 	też ich nie nosi. Broń jak w świecie (klient Pawła, dajBron): broń od kowala (grupa Bron_* z Ubieranie, atrybut
 	StrojProba_<klasa>), a bez niej broń startowa klasy WyborKlasyModele.Weapon_<Klasa>_Kot (bronStartowa); gdy jej
 	nie ma — broń szablonu walki.
-	Tylko gdy szkielet wzoru zgadza się ze szkieletem aktora (dziś Mag). Rycerz i Zwiadowca walki mają ludzki szkielet
-	i zostają jak dotąd: zamiana ich na koty czeka na pytanie 111 (D-145, dopisek Karola z 26.11). Pliki Pawła tylko
-	czytamy (wzory ras). ]]
+	Tylko gdy szkielet wzoru zgadza się ze szkieletem aktora. Od 1.12.2026 (D-207, „tylko koty”) Wojownik i Zwiadowca
+	walczą kotem na tym samym szkielecie (swiat/postacie/kot_wojownik.py, kot_zwiadowca.py; szablon z kijem / procą
+	startową), więc działa to dla wszystkich trzech klas. Pliki Pawła tylko czytamy (wzory ras). ]]
 local TRZYMANE = { StaffPivot = true, RightHand = true, LeftHand = true } -- kości broni i drugiej ręki
 local TOLERANCJA_STAWU = 0.01
 
@@ -318,6 +332,76 @@ local function bronSzablonu(wzor: Model, cel: Model): number
 	end, "SpawBroni")
 end
 
+--[[ Broń od kowala na kocie Wojowniku i Zwiadowcy (D-207, 1.12.2026). U Maga daje ją Ubieranie (dane strojów kota);
+	dla tych klas dane strojów próby mają ludzkie ciało, więc broń kładziemy tu — tym samym sposobem co Ubieranie u kota
+	(lustro gałęzi „naKocie” w swiat/stroje_proba/zrodla/Ubieranie.luau): uchwyt akcesorium z ReplicatedStorage/BronieKlas,
+	jego zaczep na zaczepie kota z korektą chwytu przedmiotu (akcesorium.kot: zaczep, pos, rot w układzie biblioteki;
+	akcesorium wgrane z obrotem Y180 — ta sama korekta w układzie Roblox = pos (−x, y, −z), kąty (−rx, ry, −rz)), grupa
+	Bron_<nazwa>. Broń szablonu (startowa w łapie) znika; ze stroju tylko broń (bez ubrań — jak u Maga z rasą).
+	stroj: tabela id | nil = strój lokalnego gracza z atrybutu | false = bez. true = broń założona. ]]
+local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: any): boolean
+	if stroj == false then
+		return false
+	end
+	local U = modulUbierania()
+	if not U or not kotBezDanychKota(U, klucz, wzor) then
+		return false
+	end
+	local ids = if type(stroj) == "table" then stroj else U.strojGracza(game:GetService("Players").LocalPlayer, klucz)
+	local bronie = game:GetService("ReplicatedStorage"):FindFirstChild("BronieKlas")
+	if type(ids) ~= "table" or not bronie then
+		return false
+	end
+	for _, id in ids do
+		local prz = U.D.przedmioty[id]
+		local a = prz and prz.akcesorium
+		local wzorBroni = a and a.kot and bronie:FindFirstChild(a.nazwa)
+		local uchwyt = wzorBroni and wzorBroni:FindFirstChild("Handle")
+		local zaczepBroni = uchwyt and uchwyt:FindFirstChild(a.zaczep)
+		local cel = zaczepBroni and model:FindFirstChild(a.kot.zaczep, true)
+		if not (zaczepBroni and zaczepBroni:IsA("Attachment") and uchwyt:IsA("BasePart") and cel and cel:IsA("Attachment")
+			and cel.Parent and cel.Parent:IsA("BasePart")) then
+			continue
+		end
+		local kosci = koscPoNazwie(model)
+		for _, g in model:GetChildren() do
+			if g:IsA("Model") then
+				local k = koscTrzymana(g, kosci)
+				if k and k.Name ~= "LeftHand" then
+					g:Destroy()
+				end
+			end
+		end
+		local p, r = a.kot.pos, a.kot.rot
+		local korekta = CFrame.new(-p[1], p[2], -p[3]) * CFrame.fromOrientation(math.rad(-r[1]), math.rad(r[2]), math.rad(-r[3]))
+		local h = uchwyt:Clone()
+		h.Name = a.nazwa
+		h.Anchored = false
+		h.CanCollide, h.CanTouch, h.CanQuery, h.Massless = false, false, false, true
+		for _, x in h:GetChildren() do
+			if spaw(x) or x:IsA("LuaSourceContainer") then
+				x:Destroy()
+			end
+		end
+		local c0 = cel.CFrame * korekta * zaczepBroni.CFrame:Inverse()
+		h.CFrame = cel.Parent.CFrame * c0
+		local w = Instance.new("Weld")
+		w.Name = "SpawStroju"
+		w.Part0 = cel.Parent
+		w.Part1 = h
+		w.C0 = c0
+		w.Parent = h
+		local g = Instance.new("Model")
+		g.Name = "Bron_" .. a.nazwa
+		h.Parent = g
+		g.Parent = model
+		model:SetAttribute("StrojBronie", 1)
+		model:SetAttribute("BronKowala", id)
+		return true
+	end
+	return false
+end
+
 -- zasięg brył wzdłuż osi `os` od punktu `o` (od, do)
 local function zakres(czesci: { BasePart }, o: Vector3, os: Vector3): (number, number)
 	local od, doo = math.huge, -math.huge
@@ -487,11 +571,16 @@ function Aktorzy.model(klucz: string, opcje: any?): Model
 	end
 	local wzor = szablon(klucz)
 	local model = zeStrojem(klucz, wzor, opcje.stroj) or wzor:Clone()
+	local okB, bladB = pcall(bronKowalaKota, klucz, wzor, model, opcje.stroj)
+	if not okB then
+		warn("[TestWalki2] aktor " .. klucz .. " bez broni kowala (broń startowa): " .. tostring(bladB))
+	end
 	local ok, blad = pcall(zRasa, klucz, wpis, wzor, model, opcje.rasa)
 	if not ok then
 		warn("[TestWalki2] aktor " .. klucz .. " bez wyglądu rasy (dawny wygląd): " .. tostring(blad))
 		model:Destroy()
 		model = zeStrojem(klucz, wzor, opcje.stroj) or wzor:Clone()
+		pcall(bronKowalaKota, klucz, wzor, model, opcje.stroj)
 	end
 	return model
 end
@@ -667,6 +756,18 @@ function Aktor:graj(akcja: string, opcje: any?)
 		opcje.petla = true
 	end
 	local tor = self.klipy:graj(nazwa, opcje)
+	-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
+	-- dziennik zagranych klipów (próby kotów klas, 1.12.2026): „klip:długość s:prędkość@zegar,…” w atrybucie modelu
+	if tor then
+		local m = self.model
+		local zagrane = m:GetAttribute("ZagraneKlipy")
+		zagrane = if type(zagrane) == "string" then zagrane else ""
+		if #zagrane < 4000 then
+			m:SetAttribute("ZagraneKlipy", string.format("%s%s%s:%.2f:%.2f@%.2f", zagrane, if zagrane == "" then "" else ",",
+				nazwa, tor.dlugosc or 0, opcje.predkosc or 1, os.clock()))
+		end
+	end
+	-- @/proby
 	if tor and opcje.naTrafieniu then
 		local s = self.wpis.chwile[nazwa]
 		if s == nil or s <= 0 then

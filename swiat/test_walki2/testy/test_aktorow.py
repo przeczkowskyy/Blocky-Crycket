@@ -295,6 +295,87 @@ class Bohaterowie(unittest.TestCase):
                 self.assertGreater(maks, 0.1, "%s/%s: klip nie przesuwa postaci (%.2f studa)" % (w["klucz"], klip, maks))
 
 
+class KotyKlasWGrze(unittest.TestCase):
+    """D-207 (1.12.2026, etap 2): aktorzy GRY (aktorzy.AKTORZY_GRY — tabela, szablony i dane w Studio) to koty dla
+    wszystkich trzech klas: szkielet Kota-Maga (te same kości, rodzice i stawy co dane/mag.json — na nim walka
+    przenosi bryły rasy gracza), własne klipy umiejętności z kluczem w każdej klatce, punkty na broni; ludzcy aktorzy
+    Rycerza i Zwiadowcy zostają w AKTORZY jako dane odniesienia innych pakietów."""
+    KOT_BRON = {"wojownik": "kij_z_kamieniem_kot", "zwiadowca": "proca_kot", "mag": "kot_mag_kostur"}
+
+    def test_klasy_gry_to_koty_na_szkielecie_maga(self):
+        mag = A.wczytaj("mag")
+        for k in SILNIK["klasy"]:
+            w = A.PO_KLUCZU_GRY[k]
+            d = A.wczytaj_wpis(w)
+            self.assertIn(w["model"], ("kot_mag", "kot_wojownik", "kot_zwiadowca"), k)
+            self.assertEqual([x[:3] for x in d["kosci"]], [x[:3] for x in mag["kosci"]], "%s: inny szkielet niż Kot-Mag" % k)
+            self.assertIn("Tail", [x[0] for x in d["kosci"]])
+            self.assertIn(self.KOT_BRON[k], d["grupy"], "%s: brak broni szablonu" % k)
+        self.assertEqual([w["klucz"] for w in A.AKTORZY_GRY], [w["klucz"] for w in A.AKTORZY], "kolejność tabeli gry")
+
+    def test_ludzcy_aktorzy_zostaja_poza_gra(self):
+        for k, model in (("wojownik", "rycerz"), ("zwiadowca", "zwiadowca")):
+            self.assertEqual(A.PO_KLUCZU[k]["model"], model)
+            self.assertTrue(os.path.isfile(os.path.join(KATALOG, "dane", k + ".json")))
+            self.assertNotEqual(A.PO_KLUCZU_GRY[k]["model"], model, "%s: ludzki aktor w grze" % k)
+
+    def test_umiejetnosci_i_akcje_maja_klipy_kota(self):
+        for k in ("wojownik", "zwiadowca"):
+            w = A.PO_KLUCZU_GRY[k]
+            d = A.wczytaj_wpis(w)
+            nazwy = {x["n"]: x for x in d["klipy"]}
+            self.assertTrue(d["zrodlo_probek"].startswith("kod"), "%s: próbki %s" % (k, d["zrodlo_probek"]))
+            for u in SILNIK["klasy"][k]["umiejetnosci"]:
+                self.assertTrue(w["umiejetnosci"].get(u), "%s: umiejętność %s bez klipu kota" % (k, u))
+            for kl in list(w["klipy"].values()) + list(w["umiejetnosci"].values()) + w["ruch_w_klipie"]:
+                if kl:
+                    self.assertIn(kl, nazwy, "%s: brak klipu %s" % (k, kl))
+            for a in A.AKCJE:
+                self.assertIn(a, w["klipy"], "%s: akcja %s bez wpisu" % (k, a))
+            self.assertNotIn("Tarcza", [p[0] for p in d["punkty"]], "%s: kot bez tarczy nie ma punktu Tarcza" % k)
+            for klip, s in d["chwile"].items():
+                kl = nazwy[klip]
+                self.assertTrue(0 < s < kl["dl"] / float(kl["fps"]), "%s/%s: chwila %.3f poza klipem" % (k, klip, s))
+            for kl in d["klipy"]:
+                self.assertEqual(len(kl["klatki"]), kl["dl"] + 1, "%s/%s: klatki" % (k, kl["n"]))
+
+    def test_punkt_bron_na_broni_w_kazdej_klatce(self):
+        """Bron leży w bryłach broni (kamień kija, widełki procy) we wszystkich klatkach, także gdy broń wypada."""
+        for k in ("wojownik", "zwiadowca"):
+            d = A.wczytaj_wpis(A.PO_KLUCZU_GRY[k])
+            r = Rig(d)
+            g = d["grupy"].index(self.KOT_BRON[k])
+            bron = [c for c in d["czesci"] if c[14] == g]
+            pb = next(p for p in d["punkty"] if p[0] == "Bron")
+            for kl in d["klipy"]:
+                for f in range(0, kl["dl"] + 1, 3):
+                    pozy = r.pozy(r.transformy(kl["n"], f))
+                    p = punkt(pozy[pb[1]], tuple(pb[2:5]))
+                    odl = min(math.dist(p, punkt(r.czesc_cf(c, pozy), (0, 0, 0))) for c in bron)
+                    # proca: punkt w środku widełek, między ramionami (najbliższy środek bryły ok. 0,5 studa)
+                    self.assertLess(odl, 0.45 if k == "wojownik" else 0.6,
+                                    "%s/%s kl. %d: punkt Bron %.2f studa od broni" % (k, kl["n"], f, odl))
+
+    def test_bron_kota_nie_wchodzi_w_glowe(self):
+        """Broń kota (kij, proca) nie wchodzi w klocek głowy w żadnej klatce (kontrola na ciałach ras:
+        python -B swiat/postacie/kot_wojownik.py --kontrola --rasy czlowiek,elf)."""
+        for k in ("wojownik", "zwiadowca"):
+            d = A.wczytaj_wpis(A.PO_KLUCZU_GRY[k])
+            r = Rig(d)
+            glowa = r.indeks["Head"]
+            rozmiar = tuple(r.kosci[glowa - 1][8:11])
+            g = d["grupy"].index(self.KOT_BRON[k])
+            bron = [c for c in d["czesci"] if c[14] == g]
+            zle = []
+            for kl in d["klipy"]:
+                for f in range(kl["dl"] + 1):
+                    pozy = r.pozy(r.transformy(kl["n"], f))
+                    if any(w_pudle(p, pozy[glowa], rozmiar, MARGINES) for c in bron
+                           for p in punkty_probne(r.czesc_cf(c, pozy), c[9:12])):
+                        zle.append((kl["n"], f))
+            self.assertEqual(zle, [], "%s: broń w głowie: %s" % (k, zle[:8]))
+
+
 def raport_przenikania():
     """Wypisuje przenikanie broni we WSZYSTKICH klipach (także modeli z swiat/postacie/)."""
     print("Przenikanie broni w ciało (klatki z punktami broni w głowie/tułowiu):")

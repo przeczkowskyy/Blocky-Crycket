@@ -11,10 +11,13 @@ aktora walki (Aktorzy.model z opcją rasa). Test pilnuje dla KAŻDEJ rasy z fold
      świata (WyborKlasyModele.Weapon_Mage_Kot, grupa BronStartowa_*) na kości StaffPivot, od dołu do góry jak kostur
      szablonu; szkielet (kości, stawy C0/C1, punkty Punkt_*) taki jak w szablonie, bez Animatora i klipów wzoru;
      kości niewidoczne;
-  2. Rycerz i Zwiadowca (ludzki szkielet w walce, pytanie 111): bez rasy, wygląd jak szablon;
+  2. (od 1.12.2026, D-207) Wojownik i Zwiadowca to też koty: to samo co u Maga — bez stroju klasy i broni szablonu
+     (kij / proca), z bronią startową ze świata (Weapon_Warrior_Kot / Weapon_Scout_Kot) na StaffPivot, od dołu do góry
+     jak broń szablonu; szkielet kota (kość Tail);
   3. rasa = false i brak rasy: wygląd jak szablon;
   4. strój bez broni (pusty strój próby D-071) + rasa: broń startowa w łapie; strój z bronią kowala (Bron_*): ta broń
-     zostaje, bez broni startowej i kostura szablonu (gdy w Studio jest kontener StrojeProba).
+     zostaje, bez broni startowej i kostura szablonu (gdy w Studio jest kontener StrojeProba) — u Maga i u Zwiadowcy
+     (u kota Zwiadowcy broń kowala kładzie Aktorzy.bronKowalaKota, bo dane strojów tej klasy mają ludzkie ciało).
 
     python -B swiat/test_walki2/testy/test_rasy_edit.py            # moduł wdrożony w Studio (jego Source)
     python -B swiat/test_walki2/testy/test_rasy_edit.py --zrodlo   # źródło z repo (zrodla/Aktorzy.luau), przed
@@ -89,8 +92,11 @@ local function koscWzoru(p, kw)
 	return if p.Parent and kw[p.Parent.Name] == p.Parent then p.Parent else nil
 end
 
+-- grupa broni szablonu każdej klasy (kot): kostur Kota-Maga, kij z kamieniem, proca
+local BRON_SZABLONU = { mag = "kot_mag_kostur", wojownik = "kij_z_kamieniem_kot", zwiadowca = "proca_kot" }
 for _, klucz in { "mag", "wojownik", "zwiadowca" } do
 	local sz = szablony:FindFirstChild(klucz)
+	if sz and not sz:FindFirstChild("Tail") then blad(klucz .. ": szablon walki nie jest kotem (brak kości Tail)") end
 	if not sz then blad("brak szablonu " .. klucz) continue end
 	local nSz = #widoczne(sz)
 	-- bez rasy (false) i rasa nieistniejąca: jak szablon
@@ -107,11 +113,7 @@ for _, klucz in { "mag", "wojownik", "zwiadowca" } do
 		local m = A.model(klucz, { stroj = false, rasa = rasa })
 		local wiersz = { klucz = klucz, rasa = rasa, atrybut = m:GetAttribute("Rasa"), bryly = #widoczne(m),
 			przeniesione = m:GetAttribute("RasaBryly"), grupy = grupy(m) }
-		if klucz ~= "mag" then
-			if m:GetAttribute("Rasa") ~= nil or #widoczne(m) ~= nSz then
-				blad(klucz .. "/" .. rasa .. ": ludzki szkielet powinien zostać bez rasy")
-			end
-		else
+		do
 			local kw = kosci(wz)
 			local wzorBryly = {}
 			for _, d in wz:GetDescendants() do
@@ -119,17 +121,18 @@ for _, klucz in { "mag", "wojownik", "zwiadowca" } do
 					table.insert(wzorBryly, d)
 				end
 			end
-			if m:GetAttribute("Rasa") ~= rasa then blad("mag/" .. rasa .. ": brak atrybutu Rasa") end
+			local kr = klucz .. "/" .. rasa
+			if m:GetAttribute("Rasa") ~= rasa then blad(kr .. ": brak atrybutu Rasa") end
 			if m:GetAttribute("RasaBryly") ~= #wzorBryly then
-				blad(("mag/%s: przeniesiono %s z %d brył wzoru"):format(rasa, tostring(m:GetAttribute("RasaBryly")), #wzorBryly))
+				blad(("%s: przeniesiono %s z %d brył wzoru"):format(kr, tostring(m:GetAttribute("RasaBryly")), #wzorBryly))
 			end
 			local g = grupy(m)
-			if g.kot_mag_kapelusz then blad("mag/" .. rasa .. ": został kapelusz Maga") end
-			if g.kot_mag_kostur then blad("mag/" .. rasa .. ": został kryształowy kostur szablonu") end
+			if g.kot_mag_kapelusz then blad(kr .. ": został kapelusz Maga") end
+			if g[BRON_SZABLONU[klucz]] then blad(kr .. ": została broń szablonu " .. BRON_SZABLONU[klucz]) end
 			local start
 			for n in g do if n:sub(1, 13) == "BronStartowa_" then start = m[n] end end
 			if not start then
-				blad("mag/" .. rasa .. ": brak broni startowej")
+				blad(kr .. ": brak broni startowej")
 			else
 				-- spawy do StaffPivot aktora; zasięg w pionie jak kostur szablonu (z dokładnością 0,05)
 				local sp, zle = m:FindFirstChild("StaffPivot"), 0
@@ -137,7 +140,7 @@ for _, klucz in { "mag", "wojownik", "zwiadowca" } do
 					local s = d:FindFirstChild("SpawBroni")
 					if not (s and s.Part0 == sp) then zle += 1 end
 				end
-				if zle > 0 then blad(("mag/%s: %d brył broni startowej bez spawu do StaffPivot"):format(rasa, zle)) end
+				if zle > 0 then blad(("%s: %d brył broni startowej bez spawu do StaffPivot"):format(kr, zle)) end
 				local function pion(czesci, o)
 					local od, doo = math.huge, -math.huge
 					for _, c in czesci do
@@ -148,23 +151,23 @@ for _, klucz in { "mag", "wojownik", "zwiadowca" } do
 					return od, doo
 				end
 				local a1, a2 = pion(widoczne(start), m.HumanoidRootPart.Position.Y)
-				local b1, b2 = pion(widoczne(sz.kot_mag_kostur), sz.HumanoidRootPart.Position.Y)
+				local b1, b2 = pion(widoczne(sz[BRON_SZABLONU[klucz]]), sz.HumanoidRootPart.Position.Y)
 				wiersz.bron = { a1, a2, b1, b2 }
 				if math.abs(a1 - b1) > 0.05 or math.abs(a2 - b2) > 0.05 then
-					blad(("mag/%s: broń startowa %.2f..%.2f, kostur szablonu %.2f..%.2f"):format(rasa, a1, a2, b1, b2))
+					blad(("%s: broń startowa %.2f..%.2f, broń szablonu %.2f..%.2f"):format(kr, a1, a2, b1, b2))
 				end
 			end
 			-- szkielet jak w szablonie
 			local ks, km = kosci(sz), kosci(m)
 			for n, c in ks do
 				local a, b = c:FindFirstChildOfClass("Motor6D"), km[n] and km[n]:FindFirstChildOfClass("Motor6D")
-				if not b or a.Name ~= b.Name or a.C0 ~= b.C0 or a.C1 ~= b.C1 then blad("mag/" .. rasa .. ": staw " .. n) end
-				if km[n] and km[n].Transparency < 1 then blad("mag/" .. rasa .. ": widoczna kość " .. n) end
+				if not b or a.Name ~= b.Name or a.C0 ~= b.C0 or a.C1 ~= b.C1 then blad(kr .. ": staw " .. n) end
+				if km[n] and km[n].Transparency < 1 then blad(kr .. ": widoczna kość " .. n) end
 			end
-			if punkty(m) ~= punkty(sz) then blad("mag/" .. rasa .. ": punkty Punkt_* " .. punkty(m) .. " vs " .. punkty(sz)) end
+			if punkty(m) ~= punkty(sz) then blad(kr .. ": punkty Punkt_* " .. punkty(m) .. " vs " .. punkty(sz)) end
 			for _, d in m:GetDescendants() do
 				if d:IsA("Animator") or d:IsA("AnimationController") or d:IsA("KeyframeSequence") then
-					blad("mag/" .. rasa .. ": w modelu jest " .. d.ClassName)
+					blad(kr .. ": w modelu jest " .. d.ClassName)
 					break
 				end
 			end
@@ -174,12 +177,12 @@ for _, klucz in { "mag", "wojownik", "zwiadowca" } do
 				local sp = d:FindFirstChild("SpawRasy")
 				if sp then
 					spawy += 1
-					if not (sp:IsA("Weld") and km[sp.Part0.Name] == sp.Part0) then blad("mag/" .. rasa .. ": spaw poza kością") break end
+					if not (sp:IsA("Weld") and km[sp.Part0.Name] == sp.Part0) then blad(kr .. ": spaw poza kością") break end
 				elseif not (d:FindFirstAncestorWhichIsA("Model") and d:FindFirstAncestorWhichIsA("Model").Name:sub(1, 13) == "BronStartowa_") then
 					obce += 1
 				end
 			end
-			if obce > 0 then blad(("mag/%s: %d brył spoza wzoru rasy i broni startowej"):format(rasa, obce)) end
+			if obce > 0 then blad(("%s: %d brył spoza wzoru rasy i broni startowej"):format(kr, obce)) end
 			-- położenie względem kości: z wzoru i z modelu (po nazwie bryły i kości, porównanie zbiorów)
 			local mapa = {}
 			for _, d in wzorBryly do
@@ -204,7 +207,7 @@ for _, klucz in { "mag", "wojownik", "zwiadowca" } do
 				end
 			end
 			wiersz.odchylenie = maks
-			if maks > 0.001 then blad(("mag/%s: bryły przesunięte względem kości (do %.4f)"):format(rasa, maks)) end
+			if maks > 0.001 then blad(("%s: bryły przesunięte względem kości (do %.4f)"):format(kr, maks)) end
 		end
 		table.insert(w.rasy, wiersz)
 		m:Destroy()
@@ -223,27 +226,33 @@ if U then
 	if m:GetAttribute("Rasa") ~= "DarkElf" or not start or g.kot_mag_kostur then blad("strój pusty + rasa: " .. HS:JSONEncode(g)) end
 	m:Destroy()
 	local bronie = game:GetService("ReplicatedStorage"):FindFirstChild("BronieKlas")
-	local idBroni
-	for id, p in Um.D.przedmioty do
-		if p.akcesorium and bronie and bronie:FindFirstChild(p.akcesorium.nazwa) and table.find(p.klasy or {}, "mag") then
-			idBroni = id
-			break
-		end
-	end
-	if idBroni then
-		local ok, m2 = pcall(A.model, "mag", { stroj = { idBroni }, rasa = "DarkElf" })
-		if ok then
-			local g2 = grupy(m2)
-			w.kowal = { id = idBroni, rasa = m2:GetAttribute("Rasa"), grupy = g2 }
-			local maBron, start = false, false
-			for n in g2 do
-				if n:sub(1, 5) == "Bron_" then maBron = true end
-				if n:sub(1, 13) == "BronStartowa_" then start = true end
+	w.kowal = {}
+	for _, klasa in { "mag", "zwiadowca" } do
+		local idBroni
+		for id, p in Um.D.przedmioty do
+			if p.akcesorium and bronie and bronie:FindFirstChild(p.akcesorium.nazwa) and table.find(p.klasy or {}, klasa) then
+				idBroni = id
+				break
 			end
-			if not maBron or start or g2.kot_mag_kostur then blad("broń kowala + rasa: " .. HS:JSONEncode(g2)) end
-			m2:Destroy()
-		else
-			w.kowal = { id = idBroni, blad = tostring(m2) }
+		end
+		if idBroni then
+			local ok, m2 = pcall(A.model, klasa, { stroj = { idBroni }, rasa = "DarkElf" })
+			if ok then
+				local g2 = grupy(m2)
+				w.kowal[klasa] = { id = idBroni, rasa = m2:GetAttribute("Rasa"), grupy = g2 }
+				local maBron, start = false, false
+				for n in g2 do
+					if n:sub(1, 5) == "Bron_" then maBron = true end
+					if n:sub(1, 13) == "BronStartowa_" then start = true end
+				end
+				if not maBron or start or g2[BRON_SZABLONU[klasa]] or m2:GetAttribute("Rasa") ~= "DarkElf" then
+					blad(klasa .. ": broń kowala + rasa: " .. HS:JSONEncode(g2))
+				end
+				m2:Destroy()
+			else
+				w.kowal[klasa] = { id = idBroni, blad = tostring(m2) }
+				blad(klasa .. ": broń kowala: " .. tostring(m2))
+			end
 		end
 	end
 end

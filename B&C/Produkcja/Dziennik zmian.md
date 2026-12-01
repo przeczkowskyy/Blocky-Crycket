@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-02 · Claude Code u Karola (koty klas w walce: Wojownik i Zwiadowca walczą jako koty)
+- **Skąd:** D-207 (sesja 30.11: „tylko koty”), plan `swiat/postacie/KOTY_KLAS_PLAN.md` (etap 2, wariant A); Karol 1.12 ok. 23:10: „kontynuujemy prace na tyle, ile możemy”.
+- **Co zrobione (`swiat/test_walki2`, `swiat/postacie`):** aktor walki Wojownika i Zwiadowcy ma szkielet kota (jak Mag od 29.11) z bryłami rasy gracza i bronią klasy w łapie (kij z kamieniem, proca; broń od kowala tak jak u Maga). Klipy walki generowane kodem na kocim szkielecie — Wojownik: atak, cięcie, miażdżący cios, kamienna skóra, blok kijem; Zwiadowca: atak procą, uderzenie z góry, strzał, skupienie; wspólne: wiwat, unik, trafienie, upadek. Liczby walki, silnik i choreografie bez zmian. Ludzcy aktorzy zostają w repo, w grze ich nie ma.
+- **Sprawdzenie:** testy aktorów 20, odtwarzacza 20 (4644 dzienniki), silnika 73 — zielone; w Studio 7 ras × 3 klasy bez przenikania; Play 7/7 (4 walki w Lesie, aktor jest kotem, broń w łapie, wynik klienta = wynik serwera, wszystkie klipy odegrane, konsola czysta) i zrzuty walki. Wersja miejsca 767; raport w panelu r-20261202-002145-efbe.
+- **Zostaje:** łuk od kowala w walce trzyma lewa łapa, a klipy grają procą w prawej (etap 3); kamera „Miażdżącego ciosu” liczy zamach ludzki; `swiat/areny_walki/kamery.py` liczy kadry z wymiarów ludzkich aktorów; `tools/walka/test_progresja.py` ma 3 błędy w części drzewka (nie sprawdzone, czy sprzed zmiany).
+- **Pliki:** `swiat/postacie/kot_walka.py`, `kot_wojownik.py`, `kot_zwiadowca.py`, `KOTY_KLAS_PLAN.md`, `swiat/test_walki2/` (aktorzy, dane kotów, `zrodla/Aktorzy.luau`, testy, próba `proba_kotow_play.py`); [[Zadania]].
+
 ## 2026-12-02 noc · Claude Code u Karola (Panel v2: nowy wygląd — pixel art w cyberpunkowym wydaniu, pierwsza wersja do oceny)
 - **Skąd:** decyzja Karola z nocy 1.12 (D-221): koniec widoku neonowego, „pixel-artowo–cyberpunkowo nowoczesny”, mniej tekstu, własny wyraz.
 - **Co widać:** pokoje jako okna z kolorowym paskiem tytułu, grubą ramką i twardym cieniem; w tle pixelowe miasto nocą z migającymi oknami (rysowane w przeglądarce — bez plików graficznych i bez kredytów); agent jako pixelowy kot z wizjerem, który rusza ustami, gdy leci głos; sprawy jako klocki (jeden klocek = jedna sprawa, kolor = czyja), harmonogram z klocków, ikony 12 × 12 pikseli; na kaflu Dziś mozaika zdjęć z ostatnich raportów zamiast listy.

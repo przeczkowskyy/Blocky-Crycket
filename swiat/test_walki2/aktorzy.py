@@ -4,6 +4,7 @@
 
     python -B swiat/test_walki2/aktorzy.py                 # przygotuj wszystkich aktorów (Blender pod wspólną blokadą)
     python -B swiat/test_walki2/aktorzy.py --tylko wojownik,mag
+    python -B swiat/test_walki2/aktorzy.py --tylko kot_wojownik,kot_zwiadowca   # koty klas (bez Blendera, ok. 30 s)
     python -B swiat/test_walki2/aktorzy.py --liniowo       # bez Blendera (klipy liniowo między kluczami — kanciaste)
     python -B swiat/test_walki2/aktorzy.py --lista         # tylko wypisz tabelę
 
@@ -215,6 +216,57 @@ AKTORZY = AKTORZY + AKTORZY_BAGNA + AKTORZY_DZUNGLI
 
 PO_KLUCZU = {a["klucz"]: a for a in AKTORZY}
 
+# ------------------------------------------------------------------ koty klas w walce (D-207, etap 2, 1.12.2026)
+# Sesja 30.11 („tylko koty”): Wojownik i Zwiadowca walczą kotem — tym samym sposobem co Mag (szkielet Kota-Maga, bryły
+# rasy gracza przenosi Aktorzy.luau, broń startowa ze świata w łapie). Aktor gry dla klasy to kot z tej listy; ludzcy
+# aktorzy Rycerza i Zwiadowcy zostają wyżej w AKTORZY (i w dane/wojownik.json, dane/zwiadowca.json) jako dane
+# odniesienia innych pakietów (stroje_proba, bohater_swiat, przenikanie_stopni, testy) — w grze ich nie ma.
+# Pola jak wyżej, plus:
+#   dane    nazwa pliku danych (dane/<dane>.json) — klucz zostaje id klasy z silnika
+#   probki  "kod" = klipy mają klucz w każdej klatce (kot_walka.py), próbki liniowe są dokładne — bez Blendera
+# Punkty na zaczepie kostura (KosturAttachment, kość StaffPivot): oś broni to +Z zaczepu w układzie rigu Roblox (jak
+# kryształ kostura Maga), więc punkt idzie za bronią także wtedy, gdy wypada z łapy w upadku.
+AKTORZY_KOTY = [
+    # Kot-Wojownik: kij z kamieniem (kamień 1,2 studa od chwytu), bez tarczy — blok to parada kijem (bez punktu
+    # Tarcza odtwarzacz pokazuje paradę przy broni). Chwile z kot_wojownik.CHWILE.
+    {"klucz": "wojownik", "dane": "kot_wojownik", "probki": "kod", "rola": "klasa", "nazwa": "Wojownik",
+     "model": "kot_wojownik", "przerobka": None, "zastepczy": None, "kolory": {},
+     "klipy": {"spoczynek": "idle", "ruch": "chod", "atak": "atak", "krytyk": "atak", "blok": "blok", "unik": "unik",
+               "trafienie": "trafienie", "upadek": "upadek", "radosc": "wiwat"},
+     "umiejetnosci": {"ciecie": "ciecie", "miazdzacy_cios": "miazdzacy_cios", "kamienna_skora": "kamienna_skora"},
+     "punkty": {"Bron": ("KosturAttachment", (0.08, 0.0, 1.2)), "Pocisk": ("KosturAttachment", (0.08, 0.0, 1.2)),
+                "Piers": ("BodyFrontAttachment", (0, 0, 0))},
+     "chwile_modulu": True,
+     "chwile": {"unik": round(11 / 30.0, 3)},  # największy odskok w kocim uniku (kl. 11), jak u Maga
+     # klipy z własnym ruchem całej postaci: unik (odskok i powrót), blok (odepchnięcie 0,28 w tył), miażdżący cios
+     # (wyskok 0,65 i wypad 0,35), kamienna skóra (przysiad przy tupnięciu)
+     "ruch_w_klipie": ["unik", "blok", "miazdzacy_cios", "kamienna_skora"],
+     "zastepcze_klipy": []},
+    # Kot-Zwiadowca: proca (widełki 1,22 studa od chwytu); Pocisk = środek widełek (stąd leci strzała umiejętności).
+    {"klucz": "zwiadowca", "dane": "kot_zwiadowca", "probki": "kod", "rola": "klasa", "nazwa": "Zwiadowca",
+     "model": "kot_zwiadowca", "przerobka": None, "zastepczy": None, "kolory": {},
+     "klipy": {"spoczynek": "idle", "ruch": "chod", "atak": "atak", "krytyk": "atak", "blok": None, "unik": "unik",
+               "trafienie": "trafienie", "upadek": "upadek", "radosc": "wiwat"},
+     "umiejetnosci": {"uderzenie_z_gory": "uderzenie_z_gory", "zatruta_strzala": "strzal", "skupienie": "skupienie"},
+     "punkty": {"Bron": ("KosturAttachment", (0.08, 0.0, 1.2)), "Pocisk": ("KosturAttachment", (0.08, 0.0, 1.0)),
+                "Piers": ("BodyFrontAttachment", (0, 0, 0))},
+     "chwile_modulu": True,
+     "chwile": {"unik": round(11 / 30.0, 3)},
+     # unik (odskok), uderzenie z góry (wyskok 1 studa i lądowanie 0,5 dalej), skupienie (przysiad i wyprost)
+     "ruch_w_klipie": ["unik", "uderzenie_z_gory", "skupienie"],
+     "zastepcze_klipy": []},
+]
+_KOTY = {a["klucz"]: a for a in AKTORZY_KOTY}
+# aktorzy GRY (tabela aktorów, szablony i dane w Studio — zbuduj.py): klasy Wojownik i Zwiadowca jako koty
+AKTORZY_GRY = [_KOTY.get(a["klucz"], a) for a in AKTORZY]
+PO_KLUCZU_GRY = {a["klucz"]: a for a in AKTORZY_GRY}
+# po nazwie pliku danych (--tylko w wierszu poleceń: wojownik = człowiek, kot_wojownik = kot)
+PO_DANYCH = {a.get("dane", a["klucz"]): a for a in AKTORZY + AKTORZY_KOTY}
+
+
+def plik_danych(wpis):
+    return wpis.get("dane", wpis["klucz"])
+
 
 # --------------------------------------------------------------------------- przygotowanie danych
 def _modul(wpis):
@@ -349,16 +401,17 @@ def przygotuj(wpisy, liniowo=False):
     postacie = []
     for w in wpisy:
         p = postac_aktora(w)
-        p.id = w["klucz"]                                      # osobne próbki dla dwóch aktorów z jednego modelu
+        p.id = plik_danych(w)                                  # osobne próbki dla dwóch aktorów z jednego modelu
         bledy, uwagi = p.sprawdz()
         if bledy:
             sys.exit("%s: postać nie przeszła sprawdzianu:\n  %s" % (w["klucz"], "\n  ".join(bledy)))
         postacie.append((w, p))
-    if liniowo:
-        probki = {p.id: probki_liniowe(p) for _, p in postacie}
-    else:
-        print("próbki klipów z Blendera (wspólna blokada) dla: %s" % ", ".join(p.id for _, p in postacie), flush=True)
-        probki = probki_z_blendera([p for _, p in postacie])
+    # klipy z kluczem w każdej klatce (koty klas, probki = "kod"): próbki liniowe są dokładne — bez Blendera
+    probki = {p.id: probki_liniowe(p) for w, p in postacie if liniowo or w.get("probki") == "kod"}
+    z_blendera = [p for w, p in postacie if p.id not in probki]
+    if z_blendera:
+        print("próbki klipów z Blendera (wspólna blokada) dla: %s" % ", ".join(p.id for p in z_blendera), flush=True)
+        probki.update(probki_z_blendera(z_blendera))
     os.makedirs(DANE, exist_ok=True)
     for w, p in postacie:
         d = rig(p, probki.get(p.id))
@@ -387,12 +440,13 @@ def przygotuj(wpisy, liniowo=False):
         d["chwile"].update(w.get("chwile", {}))
         d["klucz"] = w["klucz"]
         d["model_modulu"] = w["model"]
-        d["zrodlo_probek"] = "liniowo" if liniowo else "blender"
-        sciezka = os.path.join(DANE, w["klucz"] + ".json")
+        d["zrodlo_probek"] = ("kod (klucz w każdej klatce)" if w.get("probki") == "kod" else
+                              "liniowo" if liniowo else "blender")
+        sciezka = os.path.join(DANE, plik_danych(w) + ".json")
         with open(sciezka, "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
         print("%-15s %3d części, %2d kości, wzrost %.2f, zasięg %.2f, klipy: %s"
-              % (w["klucz"], len(d["czesci"]), len(d["kosci"]), d["wymiary"]["wysokosc"], d["wymiary"]["promien"],
+              % (plik_danych(w), len(d["czesci"]), len(d["kosci"]), d["wymiary"]["wysokosc"], d["wymiary"]["promien"],
                  ", ".join(k["n"] for k in d["klipy"])))
         print("                chwile: %s" % ", ".join("%s %.3f" % kv for kv in sorted(d["chwile"].items())))
         if d["uwagi"]:
@@ -400,7 +454,13 @@ def przygotuj(wpisy, liniowo=False):
                 print("                uwaga:", u)
 
 
+def wczytaj_wpis(wpis):
+    """Dane aktora z wpisu tabeli (dane/<dane albo klucz>.json) — np. kot klasy z AKTORZY_GRY."""
+    return wczytaj(plik_danych(wpis))
+
+
 def wczytaj(klucz):
+    """Dane z dane/<klucz>.json (klucz = nazwa pliku: „wojownik” to ludzki Rycerz, „kot_wojownik” — kot)."""
     sciezka = os.path.join(DANE, klucz + ".json")
     if not os.path.isfile(sciezka):
         raise FileNotFoundError("brak %s — uruchom: python -B swiat/test_walki2/aktorzy.py --tylko %s" % (sciezka, klucz))
@@ -418,14 +478,15 @@ def main():
     ap.add_argument("--lista", action="store_true")
     a = ap.parse_args()
     if a.lista:
-        for w in AKTORZY:
-            print("%-15s %-10s %-15s model %-15s %s" % (w["klucz"], w["rola"], w["nazwa"], w["model"], w["zastepczy"] or ""))
+        for w in AKTORZY + AKTORZY_KOTY:
+            print("%-15s %-10s %-10s %-15s model %-15s %s" % (plik_danych(w), w["klucz"], w["rola"], w["nazwa"], w["model"],
+                                                             w["zastepczy"] or ""))
         return
-    wybrane = [x for x in a.tylko.split(",") if x] or [w["klucz"] for w in AKTORZY]
+    wybrane = [x for x in a.tylko.split(",") if x] or list(PO_DANYCH)
     for k in wybrane:
-        if k not in PO_KLUCZU:
-            sys.exit("nie ma aktora %r (są: %s)" % (k, ", ".join(PO_KLUCZU)))
-    przygotuj([PO_KLUCZU[k] for k in wybrane], a.liniowo)
+        if k not in PO_DANYCH:
+            sys.exit("nie ma aktora %r (są: %s)" % (k, ", ".join(PO_DANYCH)))
+    przygotuj([PO_DANYCH[k] for k in wybrane], a.liniowo)
 
 
 if __name__ == "__main__":

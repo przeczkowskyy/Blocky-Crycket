@@ -44,6 +44,32 @@ pasywki), **pomijanie walk (D-078)** z decyzją serwera, **zestawy postaci i lus
 i gotowy skrypt prób w Studio — patrz „Etap 10 — dziennik v3 i pomijanie walk”. **Wdrożone w Studio w nocy
 17.11.2026** (silnik v3 we wszystkich trzech kontenerach, próby w Play) — patrz „Wdrożenie v3 w Studio (17.11.2026, noc)”.
 
+## Koty klas w walce: Wojownik i Zwiadowca jako koty (1.12.2026, D-207 etap 2, wariant A — propozycja)
+
+Sesja 30.11 („tylko koty”): każda klasa walczy kotem. Plan: `swiat/postacie/KOTY_KLAS_PLAN.md`.
+- **Aktor gry** to `aktorzy.AKTORZY_GRY` (tabela, szablony i dane w Studio — `zbuduj.py`): Mag jak dotąd, a Wojownik
+  i Zwiadowca z `aktorzy.AKTORZY_KOTY` — dane `dane/kot_wojownik.json`, `dane/kot_zwiadowca.json` z modułów
+  `swiat/postacie/kot_wojownik.py`, `kot_zwiadowca.py` (wspólne: `kot_walka.py`). Szkielet Kota-Maga, więc działa ten
+  sam mechanizm co u Maga: bryły rasy gracza na kościach aktora i broń startowa ze świata (`Weapon_Warrior_Kot` — kij
+  z kamieniem, `Weapon_Scout_Kot` — proca) na `StaffPivot`. Szablon: kot w stroju klasy Pawła (`kot_klasy.py`, gdy
+  podgląd ras wyłączony) z tą bronią.
+- **Klipy kodem, klucz w każdej klatce** (pozy kluczowe i odwrotna kinematyka łap z `kot_mag.py`), bez Blendera:
+  `python -B swiat/test_walki2/aktorzy.py --tylko kot_wojownik,kot_zwiadowca`. Wojownik: `atak` (cięcie), `ciecie`,
+  `miazdzacy_cios` (wyskok i uderzenie z góry), `kamienna_skora` (tupnięcie), `blok` (parada kijem — tarczy nie ma, więc
+  bez punktu `Tarcza` odtwarzacz pokazuje paradę przy broni). Zwiadowca: `atak` (szybki cios procą), `uderzenie_z_gory`,
+  `strzal` (zatruta strzała — kot staje bokiem, łapy są za krótkie, żeby obie sięgnęły procy), `skupienie`. Wspólne
+  z Kotem-Magiem: `wiwat`, `unik`, `trafienie`, `upadek` (broń wypada), spoczynek i chód na pozie klasy. Kontrola
+  przenikania na ciałach ras ze świata: `python -B swiat/postacie/kot_wojownik.py --kontrola --rasy czlowiek,elf`.
+- **Choreografie i liczby walki bez zmian** (dane umiejętności, silnik, dzienniki); strzała Zwiadowcy leci ze środka
+  widełek procy (punkt `Pocisk`).
+- **Broń od kowala** u kota Wojownika i Zwiadowcy: dane strojów próby mają dla tych klas ludzkie ciało, więc
+  `Aktorzy.bronKowalaKota` kładzie broń z `BronieKlas` tak samo jak Ubieranie u Maga (korekta chwytu kota z danych).
+- **Ludzcy aktorzy zostają w repo** (`aktorzy.AKTORZY`, `dane/wojownik.json`, `dane/zwiadowca.json`) jako dane
+  odniesienia innych pakietów (stroje_proba, bohater_swiat, przenikanie_stopni) — w Studio i w grze ich nie ma.
+- **Testy:** `testy/test_aktorow.py` (klasa `KotyKlasWGrze`), `testy/test_rasy_edit.py` (7 ras × 3 klasy, broń kowala
+  Maga i Zwiadowcy), próba w Play `testy/proba_kotow_play.py` (4 walki w Lesie, dane z gry — dziennik zagranych klipów
+  `ZagraneKlipy` w atrybucie aktora jest haczykiem prób, w wydaniu wycięty).
+
 ## Bohater w walce w wyglądzie rasy (29.11.2026, poprawka błędu zgłoszonego przez Karola)
 
 Karol 29.11: w świecie grał kotem rasy Mroczny elf (klient Pawła `src/client/KotRasySwiatClient` klonuje wzór
@@ -58,9 +84,8 @@ szacie. Napis rasy i portret były już dobre — zły był model 3D.
   `StrojProba_<klasa>`), a bez niej broń startowa klasy `WyborKlasyModele.Weapon_<Klasa>_Kot` (Mag: kostur spiralny),
   postawiona w miejscu kostura szablonu (od ziemi nad głowę, spaw do `StaffPivot`). Punkty `Punkt_*` bez zmian.
 - **Kiedy nie:** gracz bez rasy, podgląd kotów ras wyłączony (atrybut `Wlaczone = false` folderu `KotyRasSwiat` —
-  wtedy w świecie chodzi bohater klasy) albo inny szkielet: **Rycerz i Zwiadowca walki mają ludzki szkielet** i zostają
-  jak dotąd — zamiana ich na koty czeka na pytanie 111 (D-145, dopisek Karola z 26.11: nie zamieniać ludzików na koty
-  ani w świecie, ani w walce). Błąd w przenoszeniu = ostrzeżenie w konsoli i dawny wygląd.
+  wtedy w świecie chodzi bohater klasy) albo inny szkielet. (Do 1.12 Rycerz i Zwiadowca walki mieli ludzki szkielet —
+  od 1.12.2026 są kotami, sekcja wyżej.) Błąd w przenoszeniu = ostrzeżenie w konsoli i dawny wygląd.
 - **Test:** `testy/test_rasy_edit.py` (tryb Edit, tylko odczyt): wszystkie 7 ras × 3 klasy, położenie każdej bryły
   względem kości (odchylenie 0), szkielet, punkty, broń startowa i broń od kowala.
 - **Plików Pawła nie zmieniamy** — wzory ras i modele broni tylko czytamy.
@@ -766,6 +791,7 @@ wczytania zostają piksele. 15 obrazów wgranych 27.11.2026 o 17:10, moderacja �
 | `testy/test_v3_play.py` | v3: próba Play dla następnego etapu (pomijanie D-078, mana, statusy, blok, wskrzeszenie, pasywki, telefon, koszt, konsola; zrzuty `klatki/v3_*.jpg`) — nieuruchomiona |
 | `testy/sprawdz_edit.py` | tryb Edit, tylko odczyt: moduły się wczytują, serwerowa postać wzorcowa + kopia silnika = Python |
 | `testy/test_rasy_edit.py` | tryb Edit, tylko odczyt (29.11.2026): bohater w wyglądzie rasy gracza — 7 ras × 3 klasy, bryły na kościach, szkielet, broń startowa i od kowala; `--zrodlo` = źródło z repo przed wdrożeniem |
+| `testy/proba_kotow_play.py` | tryb Play (1.12.2026, D-207): Wojownik i Zwiadowca jako koty w 4 walkach w Lesie (Human, Elf, DarkElf) — szkielet kota, rasa, broń w łapie, zagrane klipy, wynik, wszystkie klipy ręcznie, konsola; dane z gry, bez obrazu (`--bez-walk`, `--wyj`) |
 | `testy/test_walki_play.py` | pełny test w trybie Play (wynik w `testy/wynik_play.json`) |
 | `testy/test_poprawek_play.py` | test Play poprawek po przeglądzie: kadr kamery w chwili trafienia, „−0”, napis i wygląd spowolnienia, odmiana w panelu wyniku, komunikat odmowy, paski / tura / ikony efektów na ekranie = stan silnika (wynik w `testy/wynik_poprawek.json`) |
 | `testy/test_dopieszczenia_play.py` | etap 6–7: test Play poprawek D1–D7 i uwag przeglądu (finał z twarzą zwycięzcy, lot pocisków w czasie „jak w grze” z zasłanianiem strzały, napisy klatka po klatce w całych walkach, twarz potwora z graczem w kadrze, dźwięki, slime w upadku, tempo ×2/×4 z wilkiem) → `testy/wynik_dopieszczenia.json` |
