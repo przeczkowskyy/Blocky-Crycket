@@ -2,26 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-01T18:40:33+01:00",
- "prace": [
-  {
-   "id": "bramy-po-strazniku",
-   "tytul": "Bramy krain otwierane po strażniku z przelotem krainy; poprawka E w kuźni",
-   "stan": "w_toku",
-   "etap": "Proba w Play",
-   "start": "2026-12-01T18:07:40+01:00",
-   "koniec_szacowany": "2026-12-01T20:17:40+01:00",
-   "aktualizacja": "2026-12-01T18:36:33+01:00",
-   "obszary": [
-    "studio:BramyKrain",
-    "studio:KowalProba",
-    "swiat/bramy_krain/**",
-    "swiat/cutscenka_biomu/**",
-    "swiat/brama_klodka/**",
-    "swiat/kowal_proba/**"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-01T18:42:55+01:00",
+ "prace": []
 }
