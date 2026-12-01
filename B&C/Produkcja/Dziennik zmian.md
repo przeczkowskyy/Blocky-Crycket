@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-01 · Claude Code u Karola (wznowienie kolejki: bramy w toku, propozycja poradnika)
+- **Skąd:** Karol na czacie 1.12 ok. 18:05: „Wznawiaj kolejkę”; ok. 18:10 zapowiedź, że Paweł przyśle na Telegramie zmianę logiki zdobywania przedmiotów (rezygnacja ze sklepu) i że marketing dostanie osobne okno rozmowy — „nasłuchuj, a w międzyczasie twórz inne rzeczy”.
+- **Po starcie komputera:** panel i tunel uruchomione, nowy link dla Pawła przekazany Karolowi plikiem; lokalna kopia wyrównana z GitHubem po zmianach Pawła (drzewko heksagonalne i okno sklepu Robux w grze).
+- **Praca w toku `bramy-po-strazniku`** (D-205, jeden agent): bramy krain otwierane same po strażniku razem z przelotem krainy, bez klucza u gracza; poprawka klawisza E przy kowalu w kuźni. Odblokowanie Teleportu gemem, cząsteczki portalu i znaczniki na zbliżeniu mapy — następna praca.
+- **Nowa notatka:** [[Poradnik — pierwsze minuty gracza (propozycja)]] (status propozycja, D-209): zarys Karola z sesji 30.11 ułożony w dziesięć kroków z czasami; sprzeciw agenta wobec jednego punktu (lekcja drzewka przed pierwszą walką) zapisany jako wariant A obok wariantu K; krok o zdobywaniu kolejnych przedmiotów zostaje pusty do decyzji o nowej logice przedmiotów. Dopisek pod pytaniem 142 i przy zadaniu.
+- **Pliki:** `B&C/Gra/Poradnik — pierwsze minuty gracza (propozycja).md`, [[Pytania otwarte]], [[Zadania]].
+
 ## 2026-11-30 noc · Claude Code u Pawła (drzewko heksagonalne i okno sklepu Robux wdrożone w Studio)
 - **Skąd:** po makietach Paweł odpowiedział w oknie pytań „Tak, wgraj” (upload 54 grafik) i „Tak, scal i wypchnij” (git); na czacie: umiejętność z drzewka ma trafiać do ekwipunku, ładniejsza animacja napełniania heksów, okno sklepu na razie pod przyciskiem.
 - **Upload:** 54 grafiki wgrane przez Studio (`upload_image`), bo na tym komputerze nie ma klucza Open Cloud — nowe narzędzie `tools/asset_wgraj_serie.py` (serwer HTTP na 127.0.0.1 + manifest).

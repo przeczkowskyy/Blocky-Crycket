@@ -1473,6 +1473,7 @@ Gra: bc
 Rozstrzyga: D-209
 
 Szczegóły: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:51–19:56). Zdanie agenta (D-114): (a) z poprawką zapisaną przy D-209 — walka na starcie krótka i z ruchem gracza, scenki pomijane przy powrocie.
+Dopisek z 2026-12-01 (agent Karola): przebieg rozpisany w [[Poradnik — pierwsze minuty gracza (propozycja)]] — zarys Karola w całości, z jedną zmianą kolejności do wyboru: wariant K (drzewko i 10 Diamentów u króla przed pierwszą walką) albo wariant A (u króla tylko broń, drzewko po pierwszej wygranej; polecany).
 **Odpowiedź:**
 
 ## 143. Czy przedmioty nadal wypadają z potworów, czy tylko składniki?
