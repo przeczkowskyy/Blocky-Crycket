@@ -1517,3 +1517,12 @@ Gra: bc
 Szczegóły: pełne liczby (wartości szczęścia składników, szanse rzadkości, przedziały statystyk, zaklęcia) w [[Kuźnia i enchanter — dane i balans (propozycja)]]; to pytania 2–5 z [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]] i poprawki 1–2 z sekcji „Zdanie agenta Karola” tej notatki. Zdanie agenta (D-114): (a) — liczby robocze, do zmiany po pierwszej próbie z graczami; koszt w Rybkach jest konieczny, bo po zniknięciu sklepu Rybki nie miałyby ujścia (D-097).
 Dopisek z 2026-12-01 (agent Karola, po przeglądzie liczb): jedno założenie więcej do pracy — **składniki z niższej krainy niż token liczą połowę szczęścia** (np. Serce gaju przy tokenie Dżungli daje 6 zamiast 12). Bez tego gracz z Dżungli nabija 52% Epic i 8% Legendary na łatwym Strażniku Gaju co dwie minuty. Jeden mnożnik w ustawieniach, do zmiany po próbie z graczami.
 **Odpowiedź:**
+
+## 147. Kuźnia: stała rzadkość przedmiotu i szczęście u enchantera?
+- Paweł (1.12) chce obwódek rzadkości na niezdobytych kaflach katalogu; w D-194 / D-214 rzadkość losuje się dla egzemplarza, więc przedmiot nie ma własnej.
+- Do wyboru: (a) jak dziś — obwódka niezdobytego kafla w kolorze krainy, rzadkość tylko dla wykutych; (b) każdy przedmiot ma stałą rzadkość, a bęben wybiera rzadkość i z niej przedmiot.
+- Druga sprawa: czy szczęście gracza ma zmieniać szanse zaklęć u enchantera (dziś w danych nie zmienia)?
+Gra: bc
+
+Szczegóły: okna Pawła pokazują wariant (a) — [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]], sekcja „Stan implementacji okien”. Zdanie agenta Pawła (D-114): (a) — ten sam przedmiot w lepszej rzadkości daje powód do dalszego kucia, a stała rzadkość zamyka katalog po jednym trafieniu; szczęście u enchantera dopiero, gdy będzie skąd je brać poza statystyką Luck.
+**Odpowiedź:**

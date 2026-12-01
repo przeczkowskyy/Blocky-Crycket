@@ -99,7 +99,7 @@ function M.beben(warstwa: GuiObject, ramka: any, pola: { any }, wynik: number, o
 	TS:Create(dim, TweenInfo.new(0.2), { BackgroundTransparency = 0.4 }):Play()
 	local holder = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.34, 0.8),
 		BackgroundTransparency = 1, ZIndex = 41 }, dim)
-	new("UIAspectRatioConstraint", { AspectRatio = 0.78 }, holder)
+	new("UIAspectRatioConstraint", { AspectRatio = ramka and ramka.proporcje or 0.78 }, holder)
 	local hsc = new("UIScale", { Scale = 0.6 }, holder)
 	TS:Create(hsc, POP, { Scale = 1 }):Play()
 	local ox0, oy0, ox1, oy1 = 0.12, 0.06, 0.88, 0.94

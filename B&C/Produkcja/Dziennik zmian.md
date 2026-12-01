@@ -8,6 +8,14 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 
 
 
+
+## 2026-12-01 wieczór · Claude Code u Pawła (okna kuźni i enchantera: poprawki Pawła i dane Karola z D-214)
+- **Skąd:** uwagi Pawła na czacie po obejrzeniu okien (enchanter, pasek szczęścia, obwódki i kontury pod pytajnikami, podzakładki zbroi, ładniejszy bęben, pytanie o składniki); w repozytorium pojawiła się decyzja D-214 z danymi agenta Karola.
+- **Odpowiedź na pytanie Pawła:** składniki w pierwszej wersji okna były dobrane ogólnie; teraz są z listy Karola — po jednym na gatunek potwora w Lesie, Bagnie i Dżungli.
+- **Zrobione:** okna na danych z `swiat/kuznia/ustawienia.json`; 2 generacje Higgsfield (arkusz 16 ikon, rama bębna kuźni), 17 grafik wgranych po „tak” Pawła; podzakładki zbroi, kontury przedmiotów pod pytajnikami, pasek szczęścia, bęben kuźni z grafiki, naprawiony panel i karta enchantera. Sprawdzone w Play na zrzutach, log bez błędów.
+- **Rozjazd zapisany jako pytanie 147:** obwódka rzadkości na niezdobytym przedmiocie (rzadkość jest cechą egzemplarza) i szczęście u enchantera.
+- **Pliki:** `src/shared/KuzniaDane.luau`, `src/client/KuzniaAtrapa.luau`, `src/client/OknoKuzniClient.client.luau`, `src/client/OknoEnchanteraClient.client.luau`, `src/client/OknaLosowania.luau`, `src/shared/SkillTreeIcons.luau`, `tools/kuznia_assets.py`, `assets/processed/Kuznia/`, `assets/manifest.json`; notatka [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]], [[Pytania otwarte]] (147).
+
 ## 2026-12-01 · Claude Code u Pawła (okna kuźni i enchantera w grze — na danych-atrapach)
 - **Skąd:** Paweł na czacie 1.12 po notatce z promptem: „zbudujmy te nowe UI” oraz przycisk z pytajnikiem pokazujący prawdziwe szanse zmodyfikowane przez szczęście.
 - **Zdanie agenta (D-114):** zgoda z zastrzeżeniem — Karol nie odpowiedział jeszcze na pytanie 145 i serwera kuźni nie ma, więc okna stoją na atrapie zgodnej z proponowanym stykiem; stare okna kowala i sklepu bez zmian.

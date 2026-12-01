@@ -26,6 +26,8 @@ local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui"):WaitForChild("OknoKuzni")
 local PLYTA_SLICE = Rect.new(70, 70, 869, 391)
 local PLYTA = { image = Icons.KuzniaPlyta, slice = PLYTA_SLICE }
+-- bęben kuźni z grafiki (tools/kuznia_assets.py → layout.json: okno w ułamkach, proporcje ramy)
+local BEBEN = Icons.KuzniaBeben and { image = Icons.KuzniaBeben, okno = { 0.1228, 0.1016, 0.876, 0.9219 }, proporcje = 782 / 1024 } or nil
 
 gui.Enabled = false
 gui:ClearAllChildren()
@@ -96,11 +98,12 @@ for i, t in ipairs({ { "Weapons", "WEAPONS" }, { "Armor", "ARMOR" } }) do
 	L.pressable(b)
 	tabs[t[1]] = { b = b, t = tl }
 end
-local filtry = new("Frame", { Name = "Filtry", BackgroundTransparency = 1, Position = UDim2.fromScale(0.05, 0.165), Size = UDim2.fromScale(0.9, 0.07) }, left)
-new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0.015, 0), SortOrder = Enum.SortOrder.LayoutOrder }, filtry)
-local filtrBtn: { [string]: TextButton } = {}
-local katalog = new("ScrollingFrame", { Name = "Katalog", BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromScale(0.05, 0.25),
-	Size = UDim2.fromScale(0.9, 0.7), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
+local filtry = new("Frame", { Name = "Filtry", BackgroundTransparency = 1, Position = UDim2.fromScale(0.03, 0.16), Size = UDim2.fromScale(0.94, 0.085) }, left)
+new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0.006, 0), SortOrder = Enum.SortOrder.LayoutOrder,
+	VerticalAlignment = Enum.VerticalAlignment.Center }, filtry)
+local filtrBtn: { [string]: any } = {}
+local katalog = new("ScrollingFrame", { Name = "Katalog", BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromScale(0.05, 0.265),
+	Size = UDim2.fromScale(0.9, 0.685), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
 	ScrollBarImageColor3 = Color3.fromRGB(255, 150, 60) }, left)
 local katalogSiatka = new("UIGridLayout", { CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder }, katalog)
 
@@ -119,29 +122,33 @@ for i = 1, Dane.SLOTY do
 	gniazdaUI[i] = { b = b, ik = ik, n = n }
 end
 local pasek = new("ImageLabel", { Name = "Pasek", BackgroundTransparency = 1, Image = Icons.KuzniaPasek or "", ScaleType = Enum.ScaleType.Fit,
-	Position = UDim2.fromScale(0.04, 0.585), Size = UDim2.fromScale(0.92, 0.125), ZIndex = 2 }, mid)
+	AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.585), Size = UDim2.fromScale(0.96, 0.15), ZIndex = 2 }, mid)
 new("UIAspectRatioConstraint", { AspectRatio = 940 / 241 }, pasek)
-local pasekTlo = new("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, Position = UDim2.fromScale(0.205, 0.33), Size = UDim2.fromScale(0.745, 0.36), ZIndex = 3 }, pasek)
+local pasekTlo = new("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, Position = UDim2.fromScale(0.222, 0.3), Size = UDim2.fromScale(0.712, 0.36), ZIndex = 3 }, pasek)
 local pasekFill = new("Frame", { BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(120, 230, 90), Size = UDim2.fromScale(0, 1), ZIndex = 3 }, pasekTlo)
 new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, pasekFill)
-new("UIGradient", { Color = ColorSequence.new(Color3.fromRGB(110, 220, 80), Color3.fromRGB(255, 226, 96)) }, pasekFill)
-local pasekLbl = label(pasek, "LUCK 0", { Position = UDim2.fromScale(0.25, 0.22), Size = UDim2.fromScale(0.65, 0.56), ZIndex = 4 }, 2.5)
-local szanseRow = new("Frame", { Name = "Szanse", BackgroundTransparency = 1, Position = UDim2.fromScale(0.05, 0.705), Size = UDim2.fromScale(0.9, 0.06) }, mid)
+new("UIGradient", { Color = ColorSequence.new(Color3.fromRGB(90, 230, 70), Color3.fromRGB(255, 232, 80)) }, pasekFill)
+for _, prog in ipairs(Dane.ProgiSzczescia) do -- progi tabeli szans (16, 48, 96, 192)
+	new("Frame", { BorderSizePixel = 0, BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.55, AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(prog / Dane.SZCZESCIE_MAKS, 0), Size = UDim2.new(0, 2, 1, 0), ZIndex = 4 }, pasekTlo)
+end
+local pasekLbl = label(pasek, "LUCK 0", { Position = UDim2.fromScale(0.3, 0.27), Size = UDim2.fromScale(0.56, 0.42), ZIndex = 5 }, 2.5)
+local szanseRow = new("Frame", { Name = "Szanse", BackgroundTransparency = 1, Position = UDim2.fromScale(0.05, 0.737), Size = UDim2.fromScale(0.9, 0.052) }, mid)
 local szanseLbl: { [string]: TextLabel } = {}
 for i, r in ipairs(Dane.Rzadkosci) do
-	local f = new("Frame", { BackgroundColor3 = r.kolor, BorderSizePixel = 0, Position = UDim2.fromScale((i - 1) * 0.2 + 0.005, 0), Size = UDim2.fromScale(0.19, 1), ZIndex = 2 }, szanseRow)
+	local f = new("Frame", { BackgroundColor3 = r.kolor, BorderSizePixel = 0, Position = UDim2.fromScale((i - 1) * 0.25 + 0.005, 0), Size = UDim2.fromScale(0.24, 1), ZIndex = 2 }, szanseRow)
 	new("UICorner", { CornerRadius = UDim.new(0.3, 0) }, f)
 	new("UIStroke", { Color = L.INK, Thickness = 2 }, f)
 	szanseLbl[r.id] = label(f, "", { Position = UDim2.fromScale(0.06, 0.14), Size = UDim2.fromScale(0.88, 0.72), ZIndex = 3 }, 2)
 end
 local forgeBtn = new("ImageButton", { Name = "Forge", BackgroundTransparency = 1, Image = Icons.KuzniaForgeOff or "", ScaleType = Enum.ScaleType.Fit,
-	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.42, 0.975), Size = UDim2.fromScale(0.62, 0.15), ZIndex = 2 }, mid)
+	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.42, 0.98), Size = UDim2.fromScale(0.6, 0.14), ZIndex = 2 }, mid)
 local forgeLbl = label(forgeBtn, "FORGE", { Position = UDim2.fromScale(0.3, 0.22), Size = UDim2.fromScale(0.58, 0.54), ZIndex = 3 }, 3)
 L.pressable(forgeBtn)
 local pytajnik = new("ImageButton", { Name = "Pytajnik", BackgroundTransparency = 1, Image = Icons.KuzniaPytajnik or "", ScaleType = Enum.ScaleType.Fit,
 	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.86, 0.965), Size = UDim2.fromScale(0.16, 0.13), ZIndex = 2 }, mid)
 L.pressable(pytajnik)
-local licznik = label(mid, "0/16", { Position = UDim2.fromScale(0.25, 0.775), Size = UDim2.fromScale(0.5, 0.038), TextColor3 = Color3.fromRGB(200, 200, 210), ZIndex = 2 }, 2)
+local licznik = label(mid, "0/16", { Position = UDim2.fromScale(0.25, 0.795), Size = UDim2.fromScale(0.5, 0.034), TextColor3 = Color3.fromRGB(200, 200, 210), ZIndex = 2 }, 2)
 
 ------------------------------------------------------------ prawa strona: składniki
 label(right, "LOOT", { Position = UDim2.fromScale(0.2, 0.04), Size = UDim2.fromScale(0.6, 0.075), TextColor3 = L.GOLD, ZIndex = 2 }, 3)
@@ -173,8 +180,8 @@ local function rysujSrodek()
 		ui.ik.Image = s and (Icons[s.ikona] or "") or ""
 		ui.n.Text = g and ("x" .. g.ile) or ""
 	end
-	TS:Create(pasekFill, L.QUICK, { Size = UDim2.fromScale(math.clamp(szczescie / Dane.SZCZESCIE_MAKS, 0, 1) ^ 0.5, 1) }):Play()
-	pasekLbl.Text = "LUCK " .. szczescie
+	TS:Create(pasekFill, L.QUICK, { Size = UDim2.fromScale(math.clamp(szczescie / Dane.SZCZESCIE_MAKS, 0, 1), 1) }):Play()
+	pasekLbl.Text = "LUCK " .. szczescie .. " / " .. Dane.SZCZESCIE_MAKS
 	for _, r in ipairs(Dane.Rzadkosci) do
 		local p = szanse[r.id] * 100
 		szanseLbl[r.id].Text = string.format(p >= 10 and "%.0f%%" or (p >= 1 and "%.1f%%" or "%.2f%%"), p)
@@ -199,19 +206,25 @@ local function rysujListy()
 			c:Destroy()
 		end
 	end
-	-- katalog rodzaju: zdobyte od Common do Unique, potem niezdobyte pod „?”
+	-- katalog rodzaju, krainami (Las → Bagno → Dżungla). Rzadkość losuje się dla egzemplarza (D-194), więc niezdobyty
+	-- przedmiot nie ma własnej rzadkości: kafel pokazuje jego kontur pod pytajnikiem w obwódce krainy; zdobyty —
+	-- ikonę na tle najlepszej wykutej rzadkości (w krainie ułożone od Common do Legendary, niezdobyte na końcu).
 	for i, p in ipairs(stan.katalog) do
 		if p.rodzaj == rodzaj then
-			local st = p.odkryty and Dane.StopienRzadkosci[p.rzadkosc] or 99
+			local kr = Dane.KrainaPoId[p.kraina]
+			local st = p.odkryty and Dane.StopienRzadkosci[p.rzadkosc] or 9
+			local t = new("Frame", { Name = p.id, BorderSizePixel = 0, LayoutOrder = (Dane.NrKrainy[p.kraina] or 9) * 100000 + st * 1000 + i,
+				BackgroundColor3 = p.odkryty and Dane.RzadkoscPoId[p.rzadkosc].kolor or Color3.fromRGB(58, 54, 66) }, katalog)
+			new("UICorner", { CornerRadius = UDim.new(0.14, 0) }, t)
+			new("UIStroke", { Color = p.odkryty and L.INK or (kr and kr.kolor or L.INK), Thickness = 3 }, t)
 			if p.odkryty then
-				local t = new("Frame", { BackgroundColor3 = Dane.RzadkoscPoId[p.rzadkosc].kolor, BorderSizePixel = 0, LayoutOrder = st * 1000 + i }, katalog)
-				new("UICorner", { CornerRadius = UDim.new(0.14, 0) }, t)
-				new("UIStroke", { Color = L.INK, Thickness = 3 }, t)
 				new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(110, 110, 120)) }, t)
-				new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.08, 0.08),
-					Size = UDim2.fromScale(0.84, 0.84), ZIndex = 2 }, t)
-			else
-				new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.KuzniaKafel or "", ScaleType = Enum.ScaleType.Fit, LayoutOrder = st * 1000 + i }, katalog)
+			end
+			new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.08, 0.08),
+				Size = UDim2.fromScale(0.84, 0.84), ImageColor3 = p.odkryty and Color3.new(1, 1, 1) or Color3.fromRGB(8, 8, 14),
+				ImageTransparency = p.odkryty and 0 or 0.3, ZIndex = 2 }, t)
+			if not p.odkryty then
+				label(t, "?", { Position = UDim2.fromScale(0.25, 0.2), Size = UDim2.fromScale(0.5, 0.6), TextColor3 = Color3.fromRGB(225, 228, 240), ZIndex = 3 }, 3)
 			end
 		end
 	end
@@ -219,7 +232,7 @@ local function rysujListy()
 		local b = new("TextButton", { Name = s.id, Text = "", AutoButtonColor = false, BackgroundColor3 = Color3.fromRGB(44, 38, 40), BorderSizePixel = 0,
 			LayoutOrder = i, BackgroundTransparency = s.ile > 0 and 0 or 0.5 }, lup)
 		new("UICorner", { CornerRadius = UDim.new(0.14, 0) }, b)
-		new("UIStroke", { Color = L.INK, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
+		new("UIStroke", { Color = Dane.KolorRangi[s.ranga] or L.INK, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
 		new("ImageLabel", { BackgroundTransparency = 1, Image = Icons[s.ikona] or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.14, 0.12),
 			Size = UDim2.fromScale(0.72, 0.72), ImageTransparency = s.ile > 0 and 0 or 0.6, ZIndex = 2 }, b)
 		label(b, "x" .. s.ile, { Position = UDim2.fromScale(0.45, 0.68), Size = UDim2.fromScale(0.52, 0.28), TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 3 }, 2.5)
@@ -269,7 +282,8 @@ local function rysujListy()
 		end)
 	end
 	for id, f in pairs(filtrBtn) do
-		f.BackgroundColor3 = id == rodzaj and Color3.fromRGB(255, 150, 60) or Color3.fromRGB(70, 62, 62)
+		f.b.Image = (id == rodzaj and Icons.KuzniaTabOn or Icons.KuzniaTabOff) or ""
+		f.t.TextColor3 = id == rodzaj and Color3.new(1, 1, 1) or Color3.fromRGB(200, 196, 196)
 	end
 	filtry.Visible = zakladka == "Armor"
 	for id, t in pairs(tabs) do
@@ -281,11 +295,11 @@ end
 
 for i, r in ipairs(Dane.Rodzaje) do
 	if r.zakladka == "Armor" then
-		local f = new("TextButton", { Name = r.id, Text = "", AutoButtonColor = false, BorderSizePixel = 0, Size = UDim2.fromScale(0.188, 1), LayoutOrder = i }, filtry)
-		new("UICorner", { CornerRadius = UDim.new(0.3, 0) }, f)
-		new("UIStroke", { Color = L.INK, Thickness = 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, f)
-		label(f, r.nazwa, { Position = UDim2.fromScale(0.06, 0.18), Size = UDim2.fromScale(0.88, 0.64), ZIndex = 2 }, 2)
-		filtrBtn[r.id] = f
+		local f = new("ImageButton", { Name = "Tab" .. r.id, BackgroundTransparency = 1, Image = Icons.KuzniaTabOff or "", ScaleType = Enum.ScaleType.Stretch,
+			Size = UDim2.fromScale(0.195, 1), LayoutOrder = i }, filtry)
+		local ft = label(f, r.skrot, { Position = UDim2.fromScale(0.1, 0.24), Size = UDim2.fromScale(0.8, 0.5), ZIndex = 2 }, 2)
+		L.pressable(f)
+		filtrBtn[r.id] = { b = f, t = ft }
 		f.Activated:Connect(function()
 			rodzaj = r.id
 			rysujListy()
@@ -330,10 +344,10 @@ pytajnik.Activated:Connect(function()
 	if ile > 0 then
 		table.insert(wiersze, { tekst = string.format("WHICH %s (%d IN THE POOL)", Dane.RodzajPoId[rodzaj].nazwa, ile), kolor = L.GOLD })
 		table.insert(wiersze, { tekst = "ONE CHOSEN ITEM", procent = 1 / ile })
-		table.insert(wiersze, { tekst = "CHOSEN ITEM AS EPIC OR BETTER", procent = (szanse.Epic + szanse.Legendary + szanse.Unique) / ile, kolor = Dane.RzadkoscPoId.Epic.kolor })
-		table.insert(wiersze, { tekst = "CHOSEN ITEM AS LEGENDARY OR BETTER", procent = (szanse.Legendary + szanse.Unique) / ile, kolor = Dane.RzadkoscPoId.Legendary.kolor })
+		table.insert(wiersze, { tekst = "CHOSEN ITEM AS EPIC OR BETTER", procent = (szanse.Epic + szanse.Legendary) / ile, kolor = Dane.RzadkoscPoId.Epic.kolor })
+		table.insert(wiersze, { tekst = "CHOSEN ITEM AS LEGENDARY", procent = szanse.Legendary / ile, kolor = Dane.RzadkoscPoId.Legendary.kolor })
 	end
-	table.insert(wiersze, { tekst = "MORE LUCK = BETTER RARITY. BOSS LOOT GIVES THE MOST.", kolor = Color3.fromRGB(190, 190, 205) })
+	table.insert(wiersze, { tekst = "LOOT LUCK: MONSTER +1, RARE MONSTER +4, GUARDIAN +12", kolor = Color3.fromRGB(190, 190, 205) })
 	L.tabelaSzans(win, PLYTA, "REAL ODDS  ·  LUCK " .. szczescie, wiersze)
 end)
 
@@ -366,7 +380,7 @@ forgeBtn.Activated:Connect(function()
 		table.insert(pula, { id = r.id, tekst = r.nazwa, kolor = r.kolor })
 	end
 	local pola, wynik = L.polaBebna(pula, w.szanse, w.przedmiot.rzadkosc, 26)
-	L.beben(win, nil, pola, wynik, function()
+	L.beben(win, BEBEN, pola, wynik, function()
 		local r = Dane.RzadkoscPoId[w.przedmiot.rzadkosc]
 		local stopien = Dane.StopienRzadkosci[r.id]
 		L.rzadkieTrafienie(win, r.kolor, r.nazwa .. "!", stopien)

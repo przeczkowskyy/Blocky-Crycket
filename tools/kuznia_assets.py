@@ -25,6 +25,10 @@ SIATKI = {
     "KuzniaSylwetki": (3, 2, ["KuzniaSylMiecz", "KuzniaSylHelm", "KuzniaSylNapiersnik", "KuzniaSylRekawice", "KuzniaSylButy", "KuzniaSylPas"]),
     "KuzniaSkladniki": (4, 2, ["KuzniaSklSluz", "KuzniaSklKiel", "KuzniaSklKosc", "KuzniaSklGrzyb", "KuzniaSklSkrzydlo", "KuzniaSklJedwab",
                                "KuzniaSklSerce", "KuzniaSklLuska"]),
+    # 1.12.2026 wieczór: składniki przypisane do potworów gry (swiat/kuznia/ustawienia.json, D-214) + ikona krwawienia
+    "KuzniaSkladnikiPotworow": (4, 4, ["KuzniaSklKulaSlime", "KuzniaSklGrzybek", "KuzniaSklKielWilka", "KuzniaSklMechTrolla", "KuzniaSklSerceGaju",
+                                       "KuzniaSklPecherz", "KuzniaSklZarodnik", "KuzniaSklKora", "KuzniaSklKomin", "KuzniaSklPerla", "KuzniaSklLisc",
+                                       "KuzniaSklPylek", "KuzniaSklLupina", "KuzniaSklPlyta", "KuzniaSklLuskaWeza", "EnchanterZakKrew"]),
     "EnchanterZaklecia": (3, 2, ["EnchanterZakOgien", "EnchanterZakTrucizna", "EnchanterZakLod", "EnchanterZakPiorun", "EnchanterZakCien",
                                  "EnchanterZakSwiatlo"]),
 }
@@ -34,7 +38,7 @@ CZESCI = {
     "EnchanterCzesci": ([4, 2, 2], ["EnchanterGuzik", "EnchanterGuzikOff", "EnchanterX", "EnchanterPytajnik", "EnchanterStol", "EnchanterBeben",
                                     "EnchanterPlyta", "EnchanterEtykieta"]),
 }
-RAMY = ["KuzniaOkno", "EnchanterOkno"]
+RAMY = ["KuzniaOkno", "EnchanterOkno", "KuzniaBeben"]
 
 
 def kwadrat(im, bok=512, margines=1.06):
@@ -108,6 +112,8 @@ def main():
     for nazwa, (rzedy, nazwy) in CZESCI.items():
         layout["rozmiary"].update(czesci(nazwa, rzedy, nazwy))
     layout["EnchanterBeben"] = wnetrze(Image.open(OUT / "EnchanterBeben.png"))
+    layout["KuzniaBebenSize"] = layout["KuzniaBeben"]["size"]
+    layout["KuzniaBeben"] = layout["KuzniaBeben"]["wnetrze"]
     (OUT / "layout.json").write_text(json.dumps(layout, indent=1) + "\n", encoding="utf-8")
     pliki = sorted(p for p in OUT.glob("*.png") if p.name != "contact.png")
     kom, kol = 170, 9
