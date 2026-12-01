@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-01 noc · Claude Code u Karola (Panel v2: decyzje Karola i makieta jednego ekranu)
+- **Skąd:** Karol otworzył osobne okno na interfejs („Tutaj UI”); sesja marketingowa przekazała brief i podział plików (pliki marketingu zostają u niej).
+- **Decyzje (odpowiedź na pytanie 149; D-217 ✅ z podpisem Karola, potwierdzenie Pawła czeka):** stały link teraz, hybryda później; teraz porządki i jeden ekran, reszta po premierze gry; czysty JavaScript; układ makiety dobry, wygląd do poprawy.
+- **Makieta:** prywatny artefakt Claude u Karola, trzy podejścia; ostatnie („mapa studia”) ma sześć pokojów (Dziś, Do obejrzenia, Sesja, Wytwórnia, Plan gry, Marketing), lot kamery po kliknięciu, mapkę i strzałki do sąsiednich pokojów, taśmę zdarzeń, prawdziwe zrzuty z gry i dane z sejfu z 1.12. Czeka na ocenę wyglądu przez Karola. W samym panelu nic jeszcze nie jest zmienione.
+- **Narzędzia:** skill `ui-ux-pro-max` użyty do doboru stylu; połączenia 21st.dev w tej rozmowie nie było widać (sesja marketingowa poprawiła wpis w prywatnej konfiguracji — ma działać od nowej rozmowy).
+- **Sprawdzone:** zrzuty makiety z przeglądarki bez okna — komputer 1440 × 900 (cały ekran, pokój Sesja, pokój Plan gry) i telefon 400 px (dwa górne rzędy i pokój Sesja; dolne rzędy nie zdążyły się narysować na zrzucie).
+- **Pliki:** [[Pytania otwarte]] (149), [[Rejestr decyzji]] (D-217), [[Zadania]], [[Panel v2 — przebudowa (brief)]].
+
 ## 2026-12-01 noc · Claude Code u Karola (marketing bez Postiz: ręczne wgrywanie z paczki w panelu)
 - **Skąd:** Karol na czacie: „Na razie bez Postiz. Będziemy wgrywać ręcznie, ale za pośrednictwem twoich opisów i wskazówek. Kupimy Plus według rekomendacji” — decyzja D-218 ✅ (Karol; potwierdzenie Pawła czeka).
 - **Zrobione:** w karcie klipu sekcja „Wgraj ręcznie”: pobranie pliku, osobny opis na TikToka i Instagram z kopiowaniem, kroki do odhaczenia (dźwięk, okładka, etykieta AI, „Twoja marka”, pora), pole na link; po wgraniu wszystkich platform klip jest „opublikowany”; formularz wyników po 48 godzinach. Przycisk Postiz widać tylko przy podłączonym Postiz. Odcinek 1 serii dostał opisy na obie platformy. Polecenia w terminalu: `marketing.py paczka | opublikowany | wyniki`.

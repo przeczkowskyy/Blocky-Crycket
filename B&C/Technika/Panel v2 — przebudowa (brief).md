@@ -8,6 +8,12 @@ tags: [panel, technika, przebudowa, brief]
 > [!info] W skrócie
 > Karol chce przebudować panel od nowa: **jeden ekran zamiast zakładek** (klik w kafel robi płynne przybliżenie), stały adres dostępny zawsze z telefonu i komputera, agent Pawła podłączony do panelu przez MCP, lepsza Sesja, a później agent głosowy jako trzeci uczestnik rozmowy. To jest brief dla **osobnej rozmowy** Claude Code — tu nic nie jest jeszcze zbudowane ani zatwierdzone. Polecenie startowe jest na końcu.
 
+> [!success] Rozstrzygnięte 1.12 wieczorem (D-217, podpis Karola; potwierdzenie Pawła czeka)
+> - **Adres:** teraz stały link do panelu na komputerze Karola, docelowo ekran w chmurze z pomocnikiem na komputerze każdej osoby.
+> - **Kolejność:** teraz porządki i nowy jeden ekran; pytania w Sesji, połączenie dla agenta Pawła, analityka marketingu i agent głosowy po premierze gry.
+> - **Technologia:** czysty JavaScript, bez kroku budowania.
+> - **Makieta:** układ przyjęty — sześć pokojów (Dziś, Do obejrzenia, Sesja, Wytwórnia, Plan gry, Marketing), klik przybliża pokój; wygląd jeszcze oceniany. Zakładka Pytania znika z nawigacji, ale do czasu „pytań w Sesji” jej treść otwiera się z pokoju Dziś.
+
 ## Wymagania Karola (jego słowa, uporządkowane)
 **1. Jeden ekran, bez zakładek**
 - Cały panel to jedna duża płaszczyzna widoczna „na jeden rzut oka”; kliknięcie w obszar robi czyste przybliżenie do niego.

@@ -1547,6 +1547,9 @@ Gra: wspolne
 
 Szczegóły: wymagania Karola i opis wariantów w [[Panel v2 — przebudowa (brief)]] (propozycja D-217). Zdanie agenta (D-114): adres (a) od razu i (c) jako cel; kolejność (1), bo robocza premiera gry to ok. 5–6.12, a pełna przebudowa z agentem głosowym to tygodnie pracy; technologię wybrać po makiecie w nowej rozmowie. Zmienię zdanie, jeśli premiera przesunie się o tygodnie albo panel okaże się większą przeszkodą we wspólnej pracy niż brakujące części gry. Rozmowa o przebudowie ma iść w osobnym oknie Claude Code — polecenie startowe jest na końcu briefu.
 **Odpowiedź:**
+- Karol (2026-12-01 ok. 21:15, okno przebudowy panelu, wybór z czterech pytań na czacie; zapisał agent): adres — „Stały link teraz, hybryda później”; kolejność — „Porządki i jeden ekran teraz”, a pytania w Sesji, połączenie dla agenta Pawła, analityka marketingu i agent głosowy po premierze gry; technologia — „Czysty JavaScript”, bez przepisywania na React; makieta jednego ekranu — „Układ dobry, wygląd inny” (według przekazu z okna marketingu: „wygląda zbyt prosto… liczę na dużo więcej”), więc powstała dopracowana wersja makiety i czeka na jego ocenę. Zapisane jako D-217 (podpis Karola; potwierdzenie Pawła czeka).
+
+Rozstrzyga: D-217
 
 ## 150. Seria filmowa „The Locked Gate”: czy jej historia wchodzi do gry?
 - Do marketingu powstała krótka seria filmowa: mały rudy kot, zamknięte bramy i Strażnicy; w odcinku 1 brama „od stu lat” jest zamknięta przez Strażnika Gaju.
