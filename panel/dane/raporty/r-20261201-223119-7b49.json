@@ -1,0 +1,15 @@
+{
+ "id": "r-20261201-223119-7b49",
+ "tytul": "Panel v2: agent prowadzi Sesję głosem, decyzja słowem z cofnięciem",
+ "opis_md": "**Co nowego w pokoju Sesja nowego ekranu** (adres panelu z końcówką `/v2.html`, pokój Sesja):\n\n- **Agent prowadzi.** Po kliknięciu „Agent prowadzi: włącz” agent mówi, ile spraw czeka, i czyta je po kolei: najpierw raporty ze zdjęciami, potem pytania działami.\n- **Decyzja słowem.** Powiedz „akceptujemy”, „do poprawy” albo „następne”. Przy pytaniu: „odpowiedź: …” i jej treść. Kliknięcia działają tak samo.\n- **Zawsze jest czas na cofnięcie.** Po usłyszeniu decyzji karta odlicza 6 sekund z przyciskiem „Cofnij” (albo słowem „cofnij”). Podpis dostaje osoba, która to powiedziała.\n- **Zwykła rozmowa niczego nie zapisze.** Komenda działa tylko w krótkim zdaniu (do 5 słów) albo po zwrocie „agent, …”.\n- **Odpowiedzi na pytania** można już wpisać wprost w nowym ekranie.\n\n**Ważne o prywatności:** słuchanie na żywo korzysta z rozpoznawania mowy przeglądarki (Chrome, Edge), a ono wysyła dźwięk do jej producenta. Jest wyłączone, dopóki sami nie włączycie prowadzenia. Decyzja należy do Was — jest o to osobne pytanie.\n\n**Sprawdzone:** cały przebieg w przeglądarce z podstawionym tekstem (odliczanie, zapis, cofnięcie, przejście do następnej sprawy) i próba 19 wypowiedzi. **Nie sprawdzone:** prawdziwy mikrofon i głos — to trzeba zrobić na żywo — oraz dwie osoby naraz (na razie każdy prowadzi kolejkę u siebie).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-01T22:31:19+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "Czy głos agenta i reakcja na słowo działają u Was na żywo (Chrome albo Edge)?",
+ "gra": "wspolne"
+}
