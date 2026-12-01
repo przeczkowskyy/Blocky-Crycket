@@ -160,7 +160,7 @@ local function rysuj()
 						rysuj()
 					end
 				end },
-				{ ikona = Icons.MenuIkonaEnchant, napis = "ENCHANT", kat = 30, onClick = function()
+				{ ikona = Icons.MenuIkonaEnchant, napis = "ENCHANT", kat = 30, skalaIkony = 0.68, onClick = function()
 					wybrany = i
 					rysuj()
 				end },

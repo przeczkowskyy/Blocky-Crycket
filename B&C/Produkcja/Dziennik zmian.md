@@ -12,6 +12,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Skąd:** Paweł na czacie: czarny pasek w lewej części kafla rzadkości, menu kołowe sprzedawania lekko mniejsze, przycisk FORGE wychodzi za ramkę, pasek szczęścia ma być pod napisem i ikoną, a nie je zakrywać.
 - **Zrobione:** kafel rzadkości w bębnie bez szczeliny między lewym końcem a środkiem (położenie środka liczone z rzeczywistych wymiarów pola); menu przedmiotu (SELL / ENCHANT / CANCEL) w skali 0,8; FORGE i „?” przesunięte do wnętrza panelu; koniczyna i napis szczęścia rysowane nad wypełnieniem paska.
 - **Sprawdzone w Play na zrzutach:** okno kuźni (FORGE w ramce, pasek) i bęben z kaflem Rare; log bez błędów. Mniejszego menu przedmiotu nie oglądałem po zmianie.
+- **Dopisek (ta sama noc):** na prośbę Pawła ikona różdżki na polu ENCHANT menu kołowego zmniejszona (`skalaIkony = 0.68`); mniejsze menu przedmiotu i różdżka sprawdzone w Play na zrzucie.
 - **Pliki:** `src/client/OknaLosowania.luau`, `src/client/MenuKolowe.luau`, `src/client/OknoKuzniClient.client.luau`, `src/client/OknoEnchanteraClient.client.luau`, `src/client/EquipmentPanelClient.client.luau`.
 
 ## 2026-12-01 noc · Claude Code u Pawła (menu kołowe: rodzaj zbroi w kuźni i akcje przedmiotu; mniejszy bęben)

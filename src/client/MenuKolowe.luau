@@ -8,7 +8,7 @@
 		pierscien = asset id,        -- grafika pierścienia
 		srodek = asset id?,          -- obrazek w otworze pierścienia (np. ikona przedmiotu)
 		skala = number?,             -- mnożnik wielkości pierścienia (menu przedmiotu jest mniejsze: 0.8)
-		pola = { { ikona, napis, podpis?, kolorPodpisu?, kat?, onClick } },
+		pola = { { ikona, napis, podpis?, kolorPodpisu?, kat?, skalaIkony?, onClick } },
 	})
 	kat = środek pola w stopniach (0 = prawo, 90 = góra); bez kątów pola idą równo od góry zgodnie z zegarem.
 	Wybór: kliknięcie albo dotknięcie pola; kliknięcie poza pierścieniem albo w otwór zamyka menu. Jedno menu naraz.
@@ -141,8 +141,10 @@ function M.otworz(opts: any): Vector2
 		TS:Create(hs, TweenInfo.new(0.26, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, 0.08 + i * 0.045), { Scale = 1 }):Play()
 		local glow = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.HexGlow or "", ImageColor3 = Color3.fromRGB(255, 226, 120), ImageTransparency = 1,
 			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.7, 1.7), ZIndex = 5 }, h)
-		new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0),
-			Position = UDim2.fromScale(0.5, p.podpis and -0.08 or 0), Size = UDim2.fromScale(0.72, 0.62), ZIndex = 6 }, h)
+		-- skalaIkony: wysokie ikony (np. różdżka) rysujemy mniejsze, żeby nie wchodziły na napis ani na otwór pierścienia
+		local si = p.skalaIkony or 1
+		new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, (p.podpis and -0.08 or 0) + 0.31), Size = UDim2.fromScale(0.72 * si, 0.62 * si), ZIndex = 6 }, h)
 		label(h, p.napis, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, p.podpis and 0.54 or 0.64), Size = UDim2.fromScale(1.25, 0.26), ZIndex = 7 }, 2.5)
 		if p.podpis then
 			label(h, p.podpis, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.8), Size = UDim2.fromScale(1.25, 0.22),

@@ -1216,7 +1216,7 @@ task.spawn(function()
 				end },
 			}
 			if bron then
-				table.insert(pola, { ikona = Menu.Icons.MenuIkonaEnchant, napis = "ENCHANT", kat = 30, onClick = function()
+				table.insert(pola, { ikona = Menu.Icons.MenuIkonaEnchant, napis = "ENCHANT", kat = 30, skalaIkony = 0.68, onClick = function()
 					hudPressed:Fire("Enchanter")
 				end })
 			end
