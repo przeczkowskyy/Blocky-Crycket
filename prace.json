@@ -2,32 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-01T19:41:02+01:00",
+ "aktualizacja": "2026-12-01T19:48:08+01:00",
  "prace": [
-  {
-   "id": "studio-marketingowe",
-   "tytul": "Studio marketingowe: montaz, Postiz, zakladka Studio",
-   "stan": "w_toku",
-   "etap": "Narzędzia i zakładka gotowe, testy przeszły; teraz sejf i skill",
-   "start": "2026-12-01T19:24:18+01:00",
-   "koniec_szacowany": "2026-12-02T01:00:00+01:00",
-   "aktualizacja": "2026-12-01T19:41:02+01:00",
-   "obszary": [
-    "panel/**",
-    "tools/marketing/**",
-    "B&C/Marketing/**",
-    ".claude/skills/marketing/**"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "teleport-gem",
    "tytul": "Teleport odblokowany gemem od Strażnika Lasu, cząsteczki portalu (D-205)",
    "stan": "w_toku",
+   "etap": "Kod: blokada teleportu, gem, gniazdo, cząsteczki, most kuźni",
    "start": "2026-12-01T19:40:26+01:00",
    "koniec_szacowany": "2026-12-01T22:10:26+01:00",
-   "aktualizacja": "2026-12-01T19:40:26+01:00",
+   "aktualizacja": "2026-12-01T19:46:12+01:00",
    "obszary": [
     "swiat/teleport_chmury/**",
     "swiat/miasteczko_bazar_gra/**",
