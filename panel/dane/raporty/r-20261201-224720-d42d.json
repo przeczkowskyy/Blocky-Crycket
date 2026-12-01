@@ -1,0 +1,14 @@
+{
+ "id": "r-20261201-224720-d42d",
+ "tytul": "Panel v2: wspólna scena Sesji i „Co o tym myślisz?” — działa po restarcie panelu",
+ "opis_md": "**Dwie nowe rzeczy w pokoju Sesja nowego ekranu** (adres panelu z końcówką `/v2.html`):\n\n- **Wspólna scena.** Gdy obaj jesteście w pokoju Sesja, widzicie tę samą sprawę: zmiana u jednego przełącza scenę u drugiego po około półtorej sekundy. Gdy jeden z Was zapisuje decyzję, drugi widzi kartę „zapisuje” z odliczaniem. Jedno „akceptujemy” nie da dwóch podpisów.\n- **„Co o tym myślisz?”** Przycisk albo słowo. Agent odpowiada najwyżej trzema zdaniami: co radzi, dlaczego i jakie widzi ryzyko. Karta ze zdaniem agenta pojawia się u obu osób, a przy włączonym prowadzeniu agent czyta ją na głos. Na drugim zrzucie prawdziwa odpowiedź z próby — przyszła po 22 sekundach.\n- **Komentarz przy „Do poprawy”:** pole „Co poprawić?” albo słowem „do poprawy: …”.\n\n**Żeby to zadziałało u Was:** panel na komputerze Karola trzeba uruchomić ponownie (nowe części są w serwerze). Do tego czasu nowy ekran działa jak wcześniej, bez wspólnej sceny i bez zdania agenta.\n\n**Sprawdzone:** testy panelu i próby na osobnej kopii panelu (druga osoba udawana przez zapytania; jedno prawdziwe pytanie do agenta). **Nie sprawdzone:** dwie prawdziwe osoby na dwóch urządzeniach, prawdziwy mikrofon i głos.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-01T22:47:20+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "wspolne"
+}
