@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-01T21:16:36+01:00",
+ "aktualizacja": "2026-12-01T21:20:11+01:00",
  "prace": [
   {
    "id": "mapa-krain-poprawka",
@@ -19,13 +19,28 @@
    "komputer": "3f925810"
   },
   {
+   "id": "marketing-reczne-wgrywanie",
+   "tytul": "Marketing: paczka do ręcznego wgrania i ręczne wyniki",
+   "stan": "w_toku",
+   "start": "2026-12-01T21:20:11+01:00",
+   "koniec_szacowany": "2026-12-01T21:50:00+01:00",
+   "aktualizacja": "2026-12-01T21:20:11+01:00",
+   "obszary": [
+    "panel/bc/marketing.py",
+    "panel/static/widoki/marketing.js",
+    "panel/narzedzia/marketing.py"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
    "id": "niebo-chmury",
    "tytul": "Ładniejsze niebo: chmury z konturem, więcej chmur",
    "stan": "w_toku",
-   "etap": "czytam generator, przepisuje chmury z konturem",
+   "etap": "sciany gotowe; Studio w Play (cudze?) - czekam na Edit",
    "start": "2026-12-01T21:11:02+01:00",
    "koniec_szacowany": "2026-12-01T22:41:02+01:00",
-   "aktualizacja": "2026-12-01T21:11:45+01:00",
+   "aktualizacja": "2026-12-01T21:19:23+01:00",
    "obszary": [
     "swiat/niebo/**",
     "studio:Niebo"
