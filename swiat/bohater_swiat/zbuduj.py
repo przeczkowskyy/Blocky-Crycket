@@ -15,8 +15,8 @@ TestWalki2 i StrojeProba są potrzebne dopiero w grze i tylko do odczytu):
   SerwerBohatera (RunContext = Server), KlientBohatera (RunContext = Client)
   Sygnaly/RuchBohatera (BindableFunction — umowa z mini-grami), Sygnaly/SterowanieSerwera i Sygnaly/SterowanieKlienta
   (BindableFunction, testy). Żadnych części: bohaterów składa klient w grze, lokalnie.
-Atrybuty kontenera: Wygenerowane, Zrodlo, Zbudowano, Skrot, BohaterWSwiecie (wyłącznik; domyślnie true, wartość
-ustawiona ręcznie w Edit przechodzi na odbudowany kontener).
+Atrybuty kontenera: Wygenerowane, Zrodlo, Zbudowano, Skrot, BohaterWSwiecie (wyłącznik; od 1.12.2026 domyślnie false
+— D-207, same koty; wartość ustawiona ręcznie w Edit, true albo false, przechodzi na odbudowany kontener).
 
 Zasady (wspólne miejsce Team Create): okno wybiera swiat/test_walki_roblox/cel_studio.py (jedno okno albo --studio,
 zawsze placeId gry); KAŻDY wysyłany kod sprawdza game.PlaceId i tryb Edit; ruszany jest tylko własny kontener
@@ -44,6 +44,9 @@ SL = SLB.SL
 MIEJSCE = 129485428021967  # placeId miejsca gry (to samo co swiat/test_walki_roblox/cel_studio.py)
 STRAZNIK = 'if not game:GetService("RunService"):IsStudio() then'
 LIMIT_ZRODLA = 199000
+# D-207 (sesja 30.11, „same koty”): ludzki Rycerz i Zwiadowca nie chodzą po świecie — po świecie chodzi kot rasy
+# (src/client/KotRasySwiatClient). Pakiet zostaje w repo i w Studio (umowa RuchBohatera dla mini-gier), ale wyłączony.
+WLACZNIK_DOMYSLNIE = False
 ZRODLO = "swiat/bohater_swiat"
 ZRODLA = os.path.join(TU, "zrodla")
 
@@ -85,10 +88,10 @@ if __USUN__ then
 	CH:SetWaypoint(nazwa .. ": usunięto")
 	return "USUNIETO"
 end
-local wlacznik = true
+local wlacznik = __DOMYSLNIE__
 for _, d in stare do
 	local v = d:GetAttribute("__WLACZNIK__")
-	if v == false then wlacznik = false end
+	if type(v) == "boolean" then wlacznik = v end
 end
 CH:SetWaypoint(nazwa .. ": przed budową")
 for _, d in stare do d:Destroy() end
@@ -212,7 +215,7 @@ def sprawdz_offline(zrodla):
 def kod_start(D, usun=False, czas="", skrot=""):
     return (START.replace("__KONTENER__", D["kontener"]).replace("__USUN__", "true" if usun else "false")
             .replace("__ZRODLO__", ZRODLO).replace("__CZAS__", czas).replace("__SKROT__", skrot)
-            .replace("__WLACZNIK__", D["atrybut_wlacznika"])
+            .replace("__WLACZNIK__", D["atrybut_wlacznika"]).replace("__DOMYSLNIE__", "true" if WLACZNIK_DOMYSLNIE else "false")
             .replace("__FOLDERY__", ", ".join(DANE._napis(x) for x in FOLDERY))
             .replace("__INNE__", ", ".join("{%s, %s}" % (DANE._napis(k), DANE._napis(p)) for k, p in INNE)))
 
@@ -272,8 +275,8 @@ def main():
         for sciezka, klasa, kontekst, tekst, plik in zrodla:
             print("  %-26s → %s%s, zrodla/%s (%d znaków)" % (sciezka, klasa, " [RunContext=%s]" % kontekst if kontekst else "",
                                                            plik, len(tekst)))
-        print("  %-26s → %s = true (wartość false ustawiona w Edit przechodzi na odbudowany kontener)"
-              % ("wyłącznik", D["atrybut_wlacznika"]))
+        print("  %-26s → %s = %s (D-207; wartość ustawiona w Edit przechodzi na odbudowany kontener)"
+              % ("wyłącznik", D["atrybut_wlacznika"], "true" if WLACZNIK_DOMYSLNIE else "false"))
         print("  %-26s → Workspace/%s (Moduly/Klipy, Moduly/DaneAktorow) i Workspace/%s (Moduly/Ubieranie) — tylko "
               "odczyt, w grze" % ("zależności", D["kontener_walki"], D["kontener_strojow"]))
         for linia in DANE.podsumowanie(D):

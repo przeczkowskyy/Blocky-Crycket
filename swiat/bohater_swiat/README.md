@@ -3,7 +3,13 @@
 > **Status: propozycja (prototyp w Studio), nie kanon i nie kod gry.** Projekt, powody wyborów i sprawy do decyzji:
 > `PROJEKT.md`. Przed publikacją miejsca: `python -B swiat/bohater_swiat/zbuduj.py --usun`.
 
-Po wyborze klasy gracz chodzi po świecie bohaterem swojej klasy (Wojownik = Rycerz, Zwiadowca, Mag = Kot-Mag)
+> **Od 1.12.2026 wyłączony (D-207, „same koty”):** ludzki Rycerz i Zwiadowca nie chodzą po świecie. Po świecie chodzi
+> kot rasy gracza z bronią klasy (`src/client/KotRasySwiatClient`, Paweł). Wyłącznik `BohaterWSwiecie` jest w Studio
+> ustawiony na `false`, a `zbuduj.py` od teraz buduje go domyślnie wyłączonego (ręcznie ustawiona wartość przechodzi na
+> odbudowany kontener). Pakiet zostaje w repo i w Studio — umowa `RuchBohatera` dla mini-gier dalej odpowiada
+> (`"stan"` → `nil`, więc mini-gra idzie drogą awatara). Plan kotów klas: `swiat/postacie/KOTY_KLAS_PLAN.md`.
+
+Po wyborze klasy gracz chodził po świecie bohaterem swojej klasy (Wojownik = Rycerz, Zwiadowca, Mag = Kot-Mag)
 w stroju, który ma założony, zamiast awatara Roblox. Bohater stoi w spoczynku, idzie i biegnie w tempie postaci,
 skacze, spada i ląduje. Każdy gracz widzi bohaterów pozostałych graczy. Przed wyborem klasy widać awatara, jak dotąd.
 
@@ -188,7 +194,8 @@ walki i przymierzalni szły wersję wcześniej (przed „korzeniem o klatkę pó
 
 ## Wyłącznik
 
-Atrybut kontenera **`BohaterWSwiecie`** (domyślnie `true`). `false` → awatar jak dawniej, od razu, bez przebudowy:
+Atrybut kontenera **`BohaterWSwiecie`** (od 1.12.2026 domyślnie `false` — D-207; wcześniej `true`). `false` → awatar
+jak dawniej (w grze przykryty kotem rasy), od razu, bez przebudowy:
 
 ```lua
 workspace.BohaterSwiat:SetAttribute("BohaterWSwiecie", false)   -- w Edit (zostaje po odbudowie) albo na serwerze w grze

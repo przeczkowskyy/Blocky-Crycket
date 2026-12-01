@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-01 · Claude Code u Karola (koty klas: plan i etap 1 — ludzki bohater wyłączony; raport do Pawła na Telegramie)
+- **Telegram:** na prośbę Karola (1.12 ok. 23:10: „Wyślij na Telegramie raport dla Pawła, że są potrzebne od niego te zmiany”) na grupę zespołu poszedł raport: cztery skrypty Pawła ze strażnikiem „tylko Studio”, podglądy w `Workspace`, haczyk testowy kuźni, drobiazgi (narzędzie wyboru klasy, wyszarzanie TELEPORT, rozmiar petów w scence wyklucia) i kolejność wydania.
+- **Koty klas (D-207), plan:** `swiat/postacie/KOTY_KLAS_PLAN.md`. Stan zastany: po świecie każda klasa już chodzi kotem swojej rasy z bronią klasy (mechanizm Pawła z 26.11), a ekran wyboru pokazuje kocich Rycerza i Zwiadowcę. Braki: w walce Rycerz i Zwiadowca mają ludzki szkielet i ludzkie klipy (największa luka), kowal i stroje kota nie mają broni ani zbroi Wojownika (pięć zestawów jest tylko w Blenderze), klipy kota działają tylko w Studio. Etapy: 1 — wyłączyć ludzkiego bohatera, 2 — koty w walce (klipy z kodu), 3 — bronie i zbroje Wojownika, 4 — kocie nakrycia głowy, 5 — strój w oknie ekwipunku (okno Pawła), 6 — wgranie klipów i regresja.
+- **Etap 1:** ludzki bohater w świecie wyłączony na stałe (`swiat/bohater_swiat`: wyłącznik `BohaterWSwiecie` domyślnie `false`; pakiet zostaje w repo i w Studio). Próba: ludzki bohater się nie pojawia, wybór klasy działa, prawdziwy zapis nietknięty; wyglądu kota w ruchu nie sprawdzono — widok gry w zminimalizowanym oknie Studio nie rysuje. Wersja miejsca 764; raport w panelu r-20261201-233119-5817.
+- **Do Pawła (z planu):** czy broń ma być w łapie od razu po wejściu (dziś schowana pod slotem 1); zgoda na zbroje Wojownika w `src/shared/StrojeKota.luau` albo osobny moduł; okno ekwipunku ma zapisywać atrybut `StrojProba_<klasa>`; co z nieużywanymi ludzkimi wzorami w `WyborKlasyModele`.
+- **Pliki:** `swiat/bohater_swiat/zbuduj.py`, `swiat/bohater_swiat/README.md`, `swiat/postacie/KOTY_KLAS_PLAN.md`; [[Zadania]].
+
 ## 2026-12-01 późna noc · Claude Code u Karola (Panel v2: rozmowa głosowa w pokoju Sesja; sprzątanie po próbach)
 - **Skąd:** Karol 1.12 (D-220): „my dołączamy z Pawłem do rozmowy” — wszystko ma być w Sesji; „Kontynuuj prace… lokalnie”.
 - **Zrobione:** w pokoju Sesja nowego ekranu jest blok „Rozmowa”: kto jest w rozmowie i kto mówi, „Dołącz do rozmowy”, „Wycisz”, „Rozłącz”. To ten sam pokój rozmów co w dotychczasowej zakładce Sesja, więc osoby z obu ekranów słyszą się nawzajem. Nagrywanie rozmowy i notatki zostały na razie w dotychczasowym widoku.
