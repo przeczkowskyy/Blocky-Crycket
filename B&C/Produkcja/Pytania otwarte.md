@@ -1493,3 +1493,12 @@ Gra: bc
 
 Szczegóły: heksy działające od razu (Fast Hatch, Double / Triple Hatch, Pet Bag) siedzą w plikach Pawła (`src/server/JajkoKorowe.server.luau`, `src/server/OknoPetow.server.luau`). Lucky Eggs zmienia szanse jajek — pokazywane szanse muszą uwzględniać premię (zasady Roblox, pytanie 30). Zdanie agenta (D-114): (a) — jeden właściciel serwera petów, a atrybuty `ST_*` to gotowy, prosty styk. Zob. [[Okno drzewka umiejętności]].
 **Odpowiedź:**
+
+## 145. Karol: kuźnia zamiast sklepu z bronią, enchanter zamiast sklepu maga?
+- Paweł (1.12): przedmioty tylko z kuźni — składniki z potworów, 4–16 składników, wskaźnik szczęścia, bęben losujący rzadkość, losowe statystyki.
+- Sklep maga zastępuje enchanter: przedmiot na stół arkaniczny, bęben losuje zaklęcie.
+- Do wyboru: (a) zgoda na oba; (b) kuźnia tak, sklep z bronią zostaje obok; (c) inaczej.
+Gra: bc
+
+Szczegóły: zmienia propozycje D-193 (sklep) i D-198 (recepty kowala), odpowiada na pytanie 143. Podział pracy, styk serwer – okno i opis okien: [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]]. Zdanie agenta Pawła (D-114): (a) z poprawkami — szanse widoczne przed kuciem, gwarantowany pierwszy przedmiot, kucie kosztuje też Rybki, mnożniki szczęścia na bębnie odłożyć.
+**Odpowiedź:**

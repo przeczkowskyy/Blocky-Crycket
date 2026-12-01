@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+
+## 2026-12-01 · Claude Code u Pawła (propozycja: kuźnia zamiast sklepu z bronią, enchanter zamiast sklepu maga)
+- **Skąd:** polecenie Pawła na czacie 1.12 (dyktowane): spisać jego pomysł jako prompt dla agenta Karola i opisać okna do wygenerowania w Higgsfield.
+- **Co powstało:** notatka-propozycja [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]] — zasady kuźni (składniki z potworów, 4–16 składników, wskaźnik szczęścia, bęben rzadkości, losowe statystyki, katalog z pytajnikami), enchanter, podział pracy, proponowany styk serwer – okno, układ obu okien i środki promptów do siedmiu grafik.
+- **Statusy:** nic nie zatwierdzone. Zmienia propozycje D-193 i D-198; pytanie 145 do Karola. W grze i w Studio bez zmian.
+- **Zdanie agenta (D-114):** zgoda z poprawkami — szanse widoczne przed kuciem, gwarantowany pierwszy przedmiot, kucie kosztuje też Rybki, mnożniki szczęścia na bębnie odłożyć.
+- **Pliki:** `B&C/Produkcja/Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01).md`, `B&C/Produkcja/Pytania otwarte.md` (145), ten dziennik.
+
 ## 2026-12-01 · Claude Code u Karola (wznowienie kolejki: bramy w toku, propozycja poradnika)
 - **Skąd:** Karol na czacie 1.12 ok. 18:05: „Wznawiaj kolejkę”; ok. 18:10 zapowiedź, że Paweł przyśle na Telegramie zmianę logiki zdobywania przedmiotów (rezygnacja ze sklepu) i że marketing dostanie osobne okno rozmowy — „nasłuchuj, a w międzyczasie twórz inne rzeczy”.
 - **Po starcie komputera:** panel i tunel uruchomione, nowy link dla Pawła przekazany Karolowi plikiem; lokalna kopia wyrównana z GitHubem po zmianach Pawła (drzewko heksagonalne i okno sklepu Robux w grze).
