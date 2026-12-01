@@ -1,0 +1,23 @@
+{
+ "id": "r-20261201-191756-c546",
+ "tytul": "Kuźnia, etap 1: składniki z potworów i serwer wykuwania (bez okna)",
+ "opis_md": "**Co działa od dziś (w Studio, bez okna):**\n- Każdy z 15 potworów zostawia po wygranej **swój składnik** (np. Leśny Slime → Kula slime'a): zwykły 1 sztukę i drugą z szansą 50%, rzadki 2, strażnik 3. Przegrana nic nie daje. Składniki zapisują się w profilu gracza.\n- **Serwer kuźni**: gracz przy kowalu wkłada token krainy i 4–16 składników (4 sloty, po 4 sztuki) i płaci Rybki (Las 100, Bagno 250, Dżungla 450). Serwer losuje rzadkość według szczęścia ze składników, przedmiot z puli klasy, slotu i krainy oraz statystyki egzemplarza. Pierwsze wykucie daje co najmniej Rare, po 10 bez Epic następne jest co najmniej Epic.\n- Składnik z krainy niższej niż token liczy **połowę szczęścia** (dopisek pod pytaniem 146).\n- Wykuty przedmiot można **założyć** — jego statystyki wchodzą do walki w miejsce przedmiotu z tego samego slotu. Dawne przedmioty graczy działają jak dotąd.\n\n**Próba w grze:** 12 z 12 kroków dobrze — składnik z wygranej trafia do profilu, wykucie zabiera składniki, token i Rybki i daje przedmiot (pierwszy: Rare), złe wejścia (3 składniki, 17, stos 5, brak tokenu, za mało Rybek, rzadkość podana przez gracza, gracz daleko od kowala) są odrzucane, założony miecz zmienia obrażenia w walce, zdjęty przestaje.\n\n**Czego jeszcze nie ma:** okna kuźni (robi Paweł — serwer czeka na nie), enchantera, scenki kucia i wygaszenia sklepów. Dawny łup przedmiotów z walk nadal działa; wyłącza go jedna zmiana w ustawieniach kowala — razem z wygaszeniem sklepów.\n\n**Dla Pawła:** okno ekwipunku ma przy zakładaniu i zdejmowaniu wykutego przedmiotu wołać kuźnię („zaloz” / „zdejmij” z numerem egzemplarza) — inaczej przedmiot nie wejdzie do walki. Szczegóły styku w opisie pakietu kuźni.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-01T19:17:56+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/kuznia/README.md",
+   "etykieta": "Pakiet kuźni (styk dla okien)"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Kuźnia i enchanter — dane i balans (propozycja).md",
+   "etykieta": "Dane i balans kuźni"
+  }
+ ],
+ "zrzuty": [],
+ "pytanie": "Czy serwer kuźni może zostać w tej postaci i czekać na okno Pawła?",
+ "gra": "bc"
+}
