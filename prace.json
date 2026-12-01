@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-01T21:10:47+01:00",
+ "aktualizacja": "2026-12-01T21:11:02+01:00",
  "prace": [
   {
    "id": "marketing-podsumowanie",
@@ -14,6 +14,20 @@
    "obszary": [
     "panel/bc/marketing.py",
     "panel/testy/test_marketing.py"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "niebo-chmury",
+   "tytul": "Ładniejsze niebo: chmury z konturem, więcej chmur",
+   "stan": "w_toku",
+   "start": "2026-12-01T21:11:02+01:00",
+   "koniec_szacowany": "2026-12-01T22:41:02+01:00",
+   "aktualizacja": "2026-12-01T21:11:02+01:00",
+   "obszary": [
+    "swiat/niebo/**",
+    "studio:Niebo"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
