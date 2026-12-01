@@ -120,6 +120,8 @@ export function rozpoznajKomende(tekst) {
   const czysty = t.replace(doAgenta, "");
   const odp = ODPOWIEDZ.exec(czysty);
   if (odp) return { typ: "odpowiedz", reszta: odp[1].trim() };
+  const popr = /^do\s+popraw(?:y|ki)\s*[:,–-]?\s+(.{3,})$/i.exec(czysty);   // „do poprawy: co poprawić” — reszta to komentarz
+  if (popr) return { typ: "popraw", reszta: popr[1].trim() };
   const krotka = czysty.split(/\s+/).filter(Boolean).length <= 5;
   for (const [typ, wz] of WZORCE) {
     if (wz.test(czysty) && (krotka || zwrot)) return { typ: typ };

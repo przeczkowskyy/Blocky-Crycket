@@ -21,7 +21,8 @@ const DOBA = 86400000;
 const HARMONOGRAM = "B&C/Produkcja/Harmonogram.md";
 
 const stan = { d: null, m: null, gra: "wszystkie", otwarty: null, sprawa: 0, licznik: 0, wizyta: null,
-  prowadzi: false, sluch: null, sluchStan: "", napisy: [], czeka: null, dzialMowiony: null };
+  prowadzi: false, sluch: null, sluchStan: "", napisy: [], czeka: null, dzialMowiony: null,
+  scena: { jest: null, wersja: 0, moja: 0, zapisy: null, obce: null } };
 const $ = (id) => document.getElementById(id);
 const plansza = $("plansza"), widok = $("widok"), przewijak = $("przewijak"), szczegol = $("szczegol"), mapka = $("mapka");
 const sasiadL = $("sasiad-l"), sasiadP = $("sasiad-p");
@@ -304,7 +305,8 @@ const POKOJ = {
       '<button class="guzik" type="button" data-prowadz>' + ik("mik") + (stan.prowadzi ? "Zatrzymaj agenta" : "Agent prowadzi: włącz") + "</button>") +
       '<div class="ses-pasek"><span class="mono">sprawa ' + (stan.sprawa + 1) + " z " + m.sprawy.length + '</span><div class="odcinki">' + odcinki + "</div></div>" +
       '<div class="ses"><div class="szyna wielka">' + szyna + '</div><div class="scena wielka">' + scenaKadr(s, m, true) + '<div class="mowi">' + kula("mala") + "<p>„" + e(kwestia(s)) + "”</p></div>" +
-      (s.typ === "pytanie" ? '<textarea class="pole-odp" id="odp-tekst" rows="3" placeholder="Wpisz odpowiedź albo powiedz: „odpowiedź…” i jej treść"' + (STATYCZNY ? " disabled" : "") + "></textarea>" : "") +
+      (s.typ === "pytanie" ? '<textarea class="pole-odp" id="odp-tekst" rows="3" placeholder="Wpisz odpowiedź albo powiedz: „odpowiedź…” i jej treść"' + (STATYCZNY ? " disabled" : "") + "></textarea>"
+        : '<textarea class="pole-odp niskie" id="odp-tekst" rows="1" placeholder="Co poprawić? (przy „Do poprawy”; można też powiedzieć: „do poprawy: …”)"' + (STATYCZNY ? " disabled" : "") + "></textarea>") +
       '<div class="akcje">' + akcje + '</div><div class="powiedz">' + (s.typ === "raport" ? "powiedzcie: <b>„akceptujemy”</b> · <b>„do poprawy”</b> · <b>„następne”</b>" : "powiedzcie: <b>„odpowiedź: …”</b> · <b>„następne”</b>") +
       ' · <b>„cofnij”</b> · strzałki ↑ ↓ też przechodzą między sprawami</div><a class="lacze" href="' + STARY("sesja") + '">Rozmowa głosowa z drugą osobą (dotychczasowy widok)</a></div>' +
       '<div class="blok" style="gap:16px">' + panelAgenta() + '<section class="blok"><h3>' + (s.typ === "raport" ? "Co się zmieniło" : "O co chodzi") + '</h3><p class="tresc-sprawy">' + e(skroc(s.opis, 900)) + "</p>" +
@@ -404,13 +406,17 @@ function ustawSprawe(i) {
   stan.sprawa = ((i % n) + n) % n;
   if (stan.otwarty === "sesja") pokaz("sesja", true);
 }
-async function decyzja(wartosc) {
+async function decyzja(wartosc, komentarz) {
   const s = stan.m.sprawy[stan.sprawa];
   if (!s || s.typ !== "raport" || STATYCZNY) return;
+  const cialo = { wartosc: wartosc };
+  komentarz = String(komentarz || (wartosc === "do_poprawy" ? ($("odp-tekst") || {}).value || "" : "")).trim();
+  if (komentarz) cialo.komentarz = komentarz;
   try {
-    await api("/api/raporty/" + enc(s.id) + "/decyzja", { metoda: "POST", cialo: { wartosc: wartosc } });
+    await api("/api/raporty/" + enc(s.id) + "/decyzja", { metoda: "POST", cialo: cialo });
     grzanka(wartosc === "zaakceptowane" ? "Zaakceptowane: " + s.tytul : "Do poprawy: " + s.tytul);
     await odswiez(true);
+    wyslijScene({ zapisano: true, sprawa: (stan.m.sprawy[stan.sprawa] || {}).id || "" });
     zapowiedz();
   } catch (err) { grzanka(err.message || "Nie udało się zapisać decyzji.", true); }
 }
@@ -425,6 +431,7 @@ async function zapiszOdpowiedz(tekst) {
     const pole = $("odp-tekst");
     if (pole) pole.value = "";
     await odswiez(true);
+    wyslijScene({ zapisano: true, sprawa: (stan.m.sprawy[stan.sprawa] || {}).id || "" });
     zapowiedz();
   } catch (err) {
     grzanka(err.status === 409 ? "Lista pytań zmieniła się w międzyczasie — odświeżam, spróbuj jeszcze raz." : err.message || "Nie udało się zapisać odpowiedzi.", true);
@@ -445,7 +452,41 @@ function odswiezAgenta() {
   const n = $("napisy"), c = $("czeka"), ja = (stan.m && stan.m.ja.kto) || "Ty";
   if (n) n.innerHTML = stan.napisy.slice(-3).map((x) => '<div class="kwestia"><i class="awatar">' + e(inicjal(ja)) + "</i><span>" + (x.koncowy ? "<b>" + e(x.tekst) + "</b>" : e(x.tekst)) + "</span></div>").join("");
   if (c) c.innerHTML = stan.czeka ? '<div class="wykryto"><span class="mono wersaliki" style="color:var(--ok)">usłyszałem</span><strong>' + e(stan.czeka.opis) + "</strong><small>Zapisuję za " + stan.czeka.zostalo +
-    " s z podpisem: " + e(ja) + '.</small><div class="wiersz"><button type="button" class="guzik drugi maly" data-cofnij>Cofnij</button></div></div>' : "";
+    " s z podpisem: " + e(ja) + '.</small><div class="wiersz"><button type="button" class="guzik drugi maly" data-cofnij>Cofnij</button></div></div>'
+    : stan.scena.obce ? '<div class="wykryto"><span class="mono wersaliki" style="color:var(--ok)">' + e(stan.scena.obce.kto) + " zapisuje</span><strong>" + e(stan.scena.obce.opis) +
+      "</strong><small>Zapis za " + stan.scena.obce.zostalo + " s — cofnąć może tylko ta osoba.</small></div>" : "";
+}
+
+// ---------------------------------------------------------------- wspólna scena: ta sama sprawa i odliczanie u obu osób
+async function wyslijScene(zmiana) {
+  if (STATYCZNY || stan.scena.jest === false) return;
+  try {
+    const s = await api("/api/sesje/scena", { metoda: "POST", cialo: zmiana, czas: 8000 });
+    stan.scena.jest = true;
+    stan.scena.moja = stan.scena.wersja = s.wersja;
+    stan.scena.zapisy = s.zapisy;
+  } catch (err) { if (err.status === 404) stan.scena.jest = false; }   // starszy serwer: bez wspólnej sceny
+}
+async function sprawdzScene() {
+  if (STATYCZNY || stan.scena.jest === false || stan.otwarty !== "sesja" || document.hidden || !stan.m) return;
+  let s;
+  try { s = await api("/api/sesje/scena", { czas: 8000 }); } catch (err) { if (err.status === 404) stan.scena.jest = false; return; }
+  stan.scena.jest = true;
+  const obce = s.czeka && !stan.czeka ? s.czeka : null;
+  const zmianaObcej = JSON.stringify(obce) !== JSON.stringify(stan.scena.obce);
+  stan.scena.obce = obce;
+  if (s.wersja !== stan.scena.wersja) {
+    const pierwszyOdczyt = stan.scena.zapisy === null, bylyZapisy = stan.scena.zapisy;
+    stan.scena.wersja = s.wersja;
+    stan.scena.zapisy = s.zapisy;
+    if (!pierwszyOdczyt && s.zapisy !== bylyZapisy) await odswiez(true);   // druga osoba coś zapisała — bierzemy świeże dane
+    if (s.wersja !== stan.scena.moja && s.sprawa) {
+      const i = stan.m.sprawy.findIndex((x) => x.id === s.sprawa);
+      const pisane = $("odp-tekst");
+      if (i >= 0 && i !== stan.sprawa && !(pisane && pisane.value)) { stan.sprawa = i; pokaz("sesja", true); zapowiedz(); return; }
+    }
+  }
+  if (zmianaObcej) odswiezAgenta();
 }
 function zapowiedz() {
   if (!stan.prowadzi) return;
@@ -455,12 +496,13 @@ function zapowiedz() {
   stan.dzialMowiony = s.dzial;
   mow(wstep + kwestia(s));
 }
-function krok(n) { ustawSprawe(stan.sprawa + n); zapowiedz(); }
+function krok(n) { ustawSprawe(stan.sprawa + n); wyslijScene({ sprawa: (stan.m.sprawy[stan.sprawa] || {}).id || "" }); zapowiedz(); }
 function cofnij(glosem) {
   if (!stan.czeka) return;
   clearInterval(stan.czeka.zegar);
   stan.czeka = null;
   odswiezAgenta();
+  wyslijScene({ czeka: null });
   if (glosem || stan.prowadzi) mow("Cofnięte.");
 }
 function zaplanuj(opis, wykonaj) {
@@ -475,6 +517,7 @@ function zaplanuj(opis, wykonaj) {
   }, 1000);
   stan.czeka = c;
   odswiezAgenta();
+  wyslijScene({ czeka: { opis: opis, sekundy: c.zostalo } });
   mow("Zapisuję.");                                            // krótko: w trakcie mowy agent nie słucha, a „cofnij” ma zdążyć paść
 }
 function komenda(k) {
@@ -484,8 +527,9 @@ function komenda(k) {
   if (k.typ === "dalej") { krok(1); return; }
   if (k.typ === "wstecz") { krok(-1); return; }
   if (!s) return;
+  if (stan.scena.obce && /^(akceptuj|popraw|odpowiedz)$/.test(k.typ)) return;   // druga osoba już to odlicza — nie dublujemy podpisu
   if (s.typ === "raport" && k.typ === "akceptuj") zaplanuj("„Akceptujemy” — " + skroc(s.tytul, 70), () => decyzja("zaakceptowane"));
-  else if (s.typ === "raport" && k.typ === "popraw") zaplanuj("„Do poprawy” — " + skroc(s.tytul, 70), () => decyzja("do_poprawy"));
+  else if (s.typ === "raport" && k.typ === "popraw") zaplanuj("„Do poprawy” — " + skroc(s.tytul, 70) + (k.reszta ? ": " + skroc(k.reszta, 120) : ""), () => decyzja("do_poprawy", k.reszta));
   else if (s.typ === "pytanie" && k.typ === "odpowiedz") zaplanuj("Odpowiedź: „" + skroc(k.reszta, 160) + "”", () => zapiszOdpowiedz(k.reszta));
   else if (s.typ === "pytanie" && k.typ === "akceptuj") mow("To pytanie otwarte. Powiedz: odpowiedź, a potem jej treść.");
   else if (k.typ === "zdanie") mow("Własnego zdania jeszcze nie umiem powiedzieć na głos. To następny krok budowy.");
@@ -569,7 +613,7 @@ szczegol.addEventListener("click", (ev) => {
   else if (ev.target.closest("[data-odpowiedz]")) zapiszOdpowiedz(($("odp-tekst") || {}).value);
   else if (dec) decyzja(dec.dataset.decyzja);
   else if (krokEl) krok(Number(krokEl.dataset.krok));
-  else if (sprawa) { ustawSprawe(Number(sprawa.dataset.sprawa)); zapowiedz(); }
+  else if (sprawa) { ustawSprawe(Number(sprawa.dataset.sprawa)); wyslijScene({ sprawa: (stan.m.sprawy[stan.sprawa] || {}).id || "" }); zapowiedz(); }
 });
 $("wstecz").addEventListener("click", zamknij);
 mapka.addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) otworz(b.dataset.do); });
@@ -606,4 +650,5 @@ window.addEventListener("resize", () => { if (stan.otwarty) celujOdRazu(stan.otw
   if (POKOJE[zHasha]) otworz(zHasha, true);
   setTimeout(() => { try { localStorage.setItem("bc.v2.wizyta", new Date().toISOString()); } catch (err) { /* nic */ } }, 45000);
   if (!STATYCZNY) setInterval(() => { if (!document.hidden) odswiez(false); }, 60000);
+  if (!STATYCZNY) setInterval(sprawdzScene, 1200);
 })();

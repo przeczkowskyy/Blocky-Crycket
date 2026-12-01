@@ -1561,8 +1561,77 @@ def _t_zaproponuj(z):
     return 202, {"ok": True, "watek": r["watek"]}
 
 
+# =========================================================================== scena Sesji (nowy ekran, D-220)
+# Wspólny stan pokoju Sesja w nowym ekranie (static/v2): która sprawa jest na scenie i czy ktoś właśnie odlicza zapis
+# decyzji. Tylko w pamięci serwera — to podpowiedź dla drugiej osoby, nie zapis: decyzje o raportach i odpowiedzi na
+# pytania idą zwykłymi trasami, z podpisem osoby, która je podjęła.
+_scena_lock = threading.Lock()
+_SCENA = {"wersja": 0, "sprawa": "", "kto": "", "czas": None, "czeka": None, "zapisy": 0}
+RX_SPRAWA = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$")
+SCENA_MAX_OPIS = 240
+SCENA_MAX_SEKUND = 15
+_BEZ_ZMIANY = object()
+
+
+def scena():
+    """Stan sceny: {wersja, sprawa, kto, czas, zapisy, czeka: {opis, kto, zostalo} | None} (`zostalo` w sekundach)."""
+    with _scena_lock:
+        s = dict(_SCENA)
+        c = s.get("czeka")
+        if c:
+            zostalo = c["do"] - time.time()
+            s["czeka"] = {"opis": c["opis"], "kto": c["kto"], "zostalo": int(round(zostalo))} if zostalo > 0.5 else None
+        return s
+
+
+def ustaw_scene(kto, sprawa=None, czeka=_BEZ_ZMIANY, zapisano=False):
+    """Zmienia scenę. `sprawa` = identyfikator sprawy na scenie; `czeka` = {opis, sekundy} (ktoś odlicza zapis) albo
+    None (koniec odliczania); `zapisano` = ktoś właśnie zapisał decyzję — inni mają odświeżyć dane."""
+    nowe_czeka = _BEZ_ZMIANY
+    if sprawa is not None and (not isinstance(sprawa, str) or (sprawa and not RX_SPRAWA.match(sprawa))):
+        raise BladHTTP(400, "Niepoprawny identyfikator sprawy")
+    if czeka is None:
+        nowe_czeka = None
+    elif czeka is not _BEZ_ZMIANY:
+        if not isinstance(czeka, dict) or set(czeka) - {"opis", "sekundy"}:
+            raise BladHTTP(400, "Oczekiwano czeka: {opis, sekundy}")
+        opis, sek = czeka.get("opis"), czeka.get("sekundy")
+        if not isinstance(opis, str) or not opis.strip():
+            raise BladHTTP(400, "Brak opisu odliczanej decyzji")
+        if isinstance(sek, bool) or not isinstance(sek, (int, float)) or not 1 <= sek <= SCENA_MAX_SEKUND:
+            raise BladHTTP(400, "Odliczanie: od 1 do %d sekund" % SCENA_MAX_SEKUND)
+        nowe_czeka = {"opis": " ".join(opis.split())[:SCENA_MAX_OPIS], "kto": kto, "do": time.time() + float(sek)}
+    with _scena_lock:
+        if sprawa is not None:
+            _SCENA["sprawa"] = sprawa
+        if nowe_czeka is not _BEZ_ZMIANY:
+            _SCENA["czeka"] = nowe_czeka
+        if zapisano:
+            _SCENA["zapisy"] += 1
+            _SCENA["czeka"] = None
+        _SCENA["wersja"] += 1
+        _SCENA["kto"] = kto
+        _SCENA["czas"] = rdzen.teraz()
+    return scena()
+
+
+def _t_scena(z):
+    return scena()
+
+
+def _t_scena_ustaw(z):
+    d = _json(z, ("sprawa", "czeka", "zapisano"))
+    if not d:
+        raise BladHTTP(400, "Pusta zmiana sceny")
+    if "zapisano" in d and d["zapisano"] is not True:
+        raise BladHTTP(400, "Pole zapisano może mieć tylko wartość true")
+    return ustaw_scene(_kto(z), d.get("sprawa"), d["czeka"] if "czeka" in d else _BEZ_ZMIANY, d.get("zapisano") is True)
+
+
 # =========================================================================== rejestracja
 def zarejestruj(app):
+    app.dodaj("GET", "/api/sesje/scena", _t_scena)
+    app.dodaj("POST", "/api/sesje/scena", _t_scena_ustaw)
     app.dodaj("GET", "/api/sesje/stan", _t_stan)
     app.dodaj("GET", "/api/sesje/agenda", _t_agenda)
     app.dodaj("POST", "/api/sesje/agenda/dodaj", _t_agenda_dodaj)
@@ -1599,3 +1668,5 @@ def _reset_do_testow():
         _uczestnicy.clear()
         _licznik_sygnalow[0] = 0
     _tik["t"] = 0.0
+    with _scena_lock:
+        _SCENA.update(wersja=0, sprawa="", kto="", czas=None, czeka=None, zapisy=0)

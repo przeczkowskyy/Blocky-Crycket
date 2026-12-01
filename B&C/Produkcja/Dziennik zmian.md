@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-01 późna noc · Claude Code u Karola (Panel v2: wspólna scena Sesji dla dwóch osób, komentarz przy „do poprawy”)
+- **Skąd:** Karol 1.12 ok. 22:30: „Kontynuuj prace… lokalnie. Nie ma mnie na komputerze” — dalsze kroki D-220 bez Cloudflare.
+- **Wspólna scena:** gdy dwie osoby są w pokoju Sesja nowego ekranu, widzą tę samą sprawę — zmiana u jednej przełącza scenę u drugiej po ok. 1,5 sekundy. Odliczanie zapisu drugiej osoby widać jako kartę „<osoba> zapisuje”; cofnąć może tylko ona. Gdy jedna osoba coś zapisze, druga dostaje świeże dane. Własne „akceptujemy” w trakcie cudzego odliczania jest pomijane, żeby jedno zdanie nie dało dwóch podpisów. Stan sceny jest tylko w pamięci serwera; decyzje dalej idą zwykłą drogą z podpisem.
+- **Komentarz przy „Do poprawy”:** pole „Co poprawić?” pod raportem albo słowem „do poprawy: …”.
+- **Wymaga restartu panelu Karola:** nowe trasy serwera zaczną działać po ponownym uruchomieniu panelu — nie restartowałem go, bo Karola nie ma przy komputerze. Do tego czasu nowy ekran działa jak dotąd, bez wspólnej sceny.
+- **Sprawdzone:** nowe testy sceny (6) i dotychczasowe testy Sesji (41) przechodzą; próba na osobnej kopii panelu z przeglądarką bez okna i drugą osobą udawaną przez zapytania: przełączenie sprawy, karta cudzego odliczania, brak zdublowanego podpisu, odświeżenie po cudzym zapisie, odrzucenie złych danych. **Nie sprawdzone:** dwie prawdziwe osoby na dwóch urządzeniach i prawdziwy mikrofon.
+- **Pliki:** `panel/bc/sesje.py`, `panel/testy/test_sesje_scena.py` (nowy), `panel/static/v2/v2.js`, `panel/static/v2/glos.js`, `panel/static/v2/v2.css`, `panel/README.md`; [[Zadania]].
+
 ## 2026-12-01 późna noc · Claude Code u Karola (Panel v2: agent prowadzi Sesję głosem, akceptacja słowem, odpowiedzi w nowym ekranie)
 - **Skąd:** Karol 1.12 ok. 22:20: „Ok, kontynuuj prace” — następny krok po nowym ekranie (D-220: „wszystko od razu”).
 - **Zrobione w pokoju Sesja nowego ekranu:** przycisk „Agent prowadzi: włącz” — agent mówi (liczba spraw, potem każda sprawa po kolei, nazwa działu przy zmianie, na końcu „tyle mi wystarczy”) i słucha. Słowa: „akceptujemy”, „do poprawy”, „następne”, „poprzednia”, „cofnij”, „odpowiedź: …”. Po usłyszeniu decyzji karta odlicza 6 sekund z przyciskiem Cofnij; zapisuje przeglądarka osoby, która to powiedziała, więc podpis jest jej. Przy pytaniach jest pole odpowiedzi i „Zapisz odpowiedź” — odpowiedź trafia do sejfu tą samą drogą co w starym widoku.
