@@ -76,3 +76,18 @@
   .mkt-wideo { max-height: 70vh; width: auto; align-self: center; }
   .mkt-siatka { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ręczne wgrywanie */
+.mkt-reczne { display: flex; flex-direction: column; gap: 10px; }
+.mkt-platforma { border: 1px solid var(--obrys); border-radius: 12px; padding: 10px 12px; background: var(--karta2); }
+.mkt-platforma > summary { cursor: pointer; display: flex; gap: 8px; align-items: center; font-size: 15px; }
+.mkt-platforma[open] > summary { margin-bottom: 10px; }
+.mkt-platforma > * + * { margin-top: 10px; }
+.mkt-opis-platformy { white-space: pre-wrap; font-family: var(--czcionka); font-size: 14px; background: var(--pole-tlo);
+  border: 1px solid var(--obrys); border-radius: 10px; padding: 10px; margin: 0; user-select: all; }
+.mkt-kroki { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.4; }
+.mkt-kroki label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.mkt-kroki input { width: 18px; height: 18px; flex: none; margin-top: 2px; accent-color: var(--zielen); }
+.mkt-kroki input:checked + span { color: var(--przygaszony); text-decoration: line-through; }
+.mkt-wyniki-pola { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.mkt-wyniki-reczne { display: flex; flex-direction: column; gap: 8px; }

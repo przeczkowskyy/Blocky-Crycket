@@ -7,7 +7,7 @@
 //   ściszanie pod głosem), hak i napisy, „Zmontuj ponownie”, audio Instagrama z Postiz, „Akceptuję i zaplanuj”.
 // Zmienia i akceptuje tylko decydent (klucz lokalny albo klucz zatwierdzania); reszta ogląda.
 
-import { el, zamien, ikona, pusty, stanBledu, ladowanie, toast, arkusz, czasTemu, skroc } from "../wspolne/ui.js";
+import { el, zamien, ikona, pusty, stanBledu, ladowanie, toast, arkusz, czasTemu, skroc, kopiuj } from "../wspolne/ui.js";
 
 const CSS = new URL("./marketing.css", import.meta.url).href;
 const enc = encodeURIComponent;
@@ -21,6 +21,8 @@ const FILTRY = [
 const KOLOR_STANU = { montaz: "niebieski", do_akceptacji: "zloto", do_poprawy: "czerwien", wysylanie: "niebieski",
   zaplanowany: "fiolet", opublikowany: "zielen", odrzucony: "szary", blad: "czerwien" };
 const NAZWY_PLATFORM = { tiktok: "TikTok", instagram: "Instagram" };
+const POLA_WYNIKOW = [["wyswietlenia", "Wyświetlenia"], ["polubienia", "Polubienia"], ["komentarze", "Komentarze"],
+  ["udostepnienia", "Udostępnienia"], ["zapisy", "Zapisy"], ["obserwujacy", "Nowi obserwujący"]];
 const OSTRZEZENIE_MUZYKI = "Popularna piosenka wmontowana w plik — także przerobiona — nadal jest cudzym utworem: TikTok i "
   + "Instagram mogą ją rozpoznać i wyciszyć albo zdjąć film. Pewniej: audio Instagrama (niżej) i szkic TikToka z dźwiękiem "
   + "z aplikacji. Do pliku wmontowuj utwory, do których masz prawa.";
@@ -184,7 +186,7 @@ export default {
     }
 
     // ------------------------------------------------------------------ karta klipu
-    async function rysujKlip(id, { zachowajFormularz = false } = {}) {
+    async function rysujKlip(id, { zachowajFormularz = false, reczne = false } = {}) {
       let k;
       try {
         k = await ctx.api("/api/marketing/klip/" + enc(id));
@@ -193,7 +195,7 @@ export default {
         return;
       }
       if (zachowajFormularz && korzen.querySelector(".mkt-formularz") && korzen.dataset.klip === id) {
-        odswiezStanKlipu(k);
+        odswiezStanKlipu(k, reczne);
         return;
       }
       korzen.dataset.klip = id;
@@ -208,7 +210,10 @@ export default {
       return el("a", { class: "przycisk cichy maly mkt-powrot", href: "#/marketing" }, ikona("wstecz"), el("span", null, "Wszystkie klipy"));
     }
 
-    function odswiezStanKlipu(k) {
+    function odswiezStanKlipu(k, reczne = false) {
+      // sekcja ręczna odświeża się tylko po akcji człowieka — ciche odpytywanie nie kasuje wpisanego linku i odhaczeń
+      const r = korzen.querySelector(".mkt-reczne-kontener");
+      if (r && (reczne || !r.firstChild)) zamien(r, sekcjaReczna(k));
       const s = korzen.querySelector(".mkt-stan-klipu");
       if (s) zamien(s, ...stanKlipu(k));
       const w = korzen.querySelector(".mkt-wideo");
@@ -245,8 +250,10 @@ export default {
       const w = [];
       const edytowalny = ["do_akceptacji", "do_poprawy", "blad", "montaz", "odrzucony"].includes(k.stan);
       if (["do_akceptacji", "do_poprawy"].includes(k.stan)) {
-        w.push(el("button", { class: "przycisk sukces", type: "button", disabled: !(dane && dane.postiz && dane.postiz.skonfigurowany) || (k.montaz || {}).stan !== "gotowy",
-          onclick: () => akcja(k, "akceptuj", null, "Wysyłam do Postiz…") }, ikona("ok"), el("span", null, "Akceptuję i zaplanuj")));
+        if (dane && dane.postiz && dane.postiz.skonfigurowany) {
+          w.push(el("button", { class: "przycisk sukces", type: "button", disabled: (k.montaz || {}).stan !== "gotowy",
+            onclick: () => akcja(k, "akceptuj", null, "Wysyłam do Postiz…") }, ikona("ok"), el("span", null, "Akceptuję i zaplanuj")));
+        }
         w.push(el("button", { class: "przycisk", type: "button", onclick: () => zUwaga(k, "do-poprawy", "Co poprawić?") }, ikona("komentarz"), el("span", null, "Do poprawy")));
         w.push(el("button", { class: "przycisk cichy", type: "button", onclick: () => zUwaga(k, "odrzuc", "Dlaczego odrzucasz? (opcjonalnie)", true) }, ikona("krzyzyk"), el("span", null, "Odrzuć")));
       }
@@ -267,7 +274,7 @@ export default {
       try {
         if (komunikat) toast(komunikat);
         await ctx.api(`/api/marketing/klip/${enc(k.id)}/${nazwa}`, { metoda: "POST", cialo: cialo || {}, czas: 60000 });
-        await rysujKlip(k.id, { zachowajFormularz: true });
+        await rysujKlip(k.id, { zachowajFormularz: true, reczne: true });
       } catch (e) {
         toast(e.message, "blad");
       } finally {
@@ -285,6 +292,50 @@ export default {
       } }, pole, el("button", { class: "przycisk glowny", type: "submit" }, "Wyślij")) });
     }
 
+    function sekcjaReczna(k) {
+      const r = k.reczne || {};
+      const platformy = Object.keys(r.platformy || {});
+      if (!platformy.length) return null;
+      const mozna = moze();
+      const wgrane = new Map((k.posty || []).filter((p) => p.stan === "PUBLISHED").map((p) => [p.platforma, p]));
+      return el("section", { class: "karta mkt-reczne" },
+        el("h2", { class: "karta-tytul" }, ikona("telefon"), el("span", null, "Wgraj ręcznie")),
+        el("p", { class: "cichy-tekst" }, "Otwórz panel na telefonie, pobierz plik i przejdź kroki dla każdej aplikacji. Opis jest gotowy do wklejenia."),
+        r.pobierz ? el("a", { class: "przycisk glowny szeroki", href: r.pobierz, download: "" }, ikona("pobierz"), el("span", null, "Pobierz plik"))
+          : el("p", { class: "mkt-uwaga" }, ikona("ostrzezenie"), "Klip nie ma jeszcze zmontowanego pliku."),
+        platformy.map((p) => {
+          const d = r.platformy[p];
+          const post = wgrane.get(p);
+          const link = el("input", { class: "pole", placeholder: "Link do opublikowanego filmu (możesz wkleić później)", value: (post && post.link) || "", inputmode: "url" });
+          const wyniki = (k.wyniki_reczne || {})[p] || {};
+          const pola = {};
+          const siatka = el("div", { class: "mkt-wyniki-pola" }, POLA_WYNIKOW.map(([id, nazwa]) => {
+            pola[id] = el("input", { class: "pole", type: "number", min: 0, inputmode: "numeric", value: wyniki[id] != null ? wyniki[id] : "" });
+            return el("label", { class: "mkt-pole" }, el("span", { class: "etykieta" }, nazwa), pola[id]);
+          }));
+          return el("details", { class: "mkt-platforma", open: !post },
+            el("summary", null, el("strong", null, NAZWY_PLATFORM[p] || p), " ",
+              post ? el("span", { class: "chip zielen" }, "wgrane") : el("span", { class: "chip zloto" }, "do wgrania"),
+              post && post.link ? el("a", { href: post.link, target: "_blank", rel: "noopener" }, " otwórz") : null),
+            el("pre", { class: "mkt-opis-platformy" }, d.opis),
+            el("button", { class: "przycisk maly", type: "button", onclick: async () => {
+              if (await kopiuj(d.opis)) toast("Opis skopiowany", "ok");
+              else toast("Nie udało się skopiować — przytrzymaj tekst i skopiuj ręcznie", "blad");
+            } }, ikona("kopiuj"), el("span", null, "Kopiuj opis")),
+            el("ol", { class: "mkt-kroki" }, d.kroki.map((t) => el("li", null, el("label", null, el("input", { type: "checkbox" }), el("span", null, t))))),
+            mozna ? el("div", { class: "pole-z-przyciskiem" }, link,
+              el("button", { class: "przycisk sukces maly", type: "button", onclick: () => akcja(k, "opublikowany-recznie", { platforma: p, link: link.value.trim() }) },
+                post ? "Zmień link" : "Opublikowane")) : null,
+            post ? el("div", { class: "mkt-wyniki-reczne" },
+              el("p", { class: "cichy-tekst" }, "Wyniki po 48 godzinach — przepisz liczby z aplikacji:"), siatka,
+              mozna ? el("button", { class: "przycisk maly", type: "button", onclick: () => {
+                const cialo = { platforma: p };
+                for (const [id, pole] of Object.entries(pola)) if (pole.value !== "") cialo[id] = pole.value;
+                akcja(k, "wyniki", cialo);
+              } }, ikona("analityka"), el("span", null, "Zapisz wyniki")) : null) : null);
+        }));
+    }
+
     function budujKarte(k, utwory) {
       const ro = !moze() || !["do_akceptacji", "do_poprawy", "blad", "montaz", "odrzucony"].includes(k.stan);
       const scen = k.scenariusz || {};
@@ -295,6 +346,8 @@ export default {
       const tytul = el("input", { class: "pole", value: k.tytul || "", maxlength: 120, disabled: ro });
       const opis = el("textarea", { class: "pole", rows: 4, maxlength: 2000, disabled: ro }, k.opis || "");
       const tagi = el("input", { class: "pole", value: (k.hashtagi || []).join(" "), disabled: ro, placeholder: "#roblox #robloxgame" });
+      const opisTT = el("textarea", { class: "pole", rows: 2, maxlength: 2000, disabled: ro, placeholder: "puste = opis wspólny" }, k.opis_tiktok || "");
+      const opisIG = el("textarea", { class: "pole", rows: 3, maxlength: 2000, disabled: ro, placeholder: "puste = opis wspólny" }, k.opis_instagram || "");
       const termin = el("input", { class: "pole", type: "datetime-local", value: dataLokalna(k.termin), disabled: ro });
       const platf = {};
       const platformy = el("div", { class: "chipy" }, ["tiktok", "instagram"].map((p) => {
@@ -385,7 +438,7 @@ export default {
       (scen.napisy || []).forEach(dodajNapis);
 
       const zbierz = () => ({
-        tytul: tytul.value, opis: opis.value, hashtagi: tagi.value,
+        tytul: tytul.value, opis: opis.value, hashtagi: tagi.value, opis_tiktok: opisTT.value, opis_instagram: opisIG.value,
         termin: termin.value ? termin.value.replace("T", " ") : "",
         platformy: Object.keys(platf).filter((p) => platf[p].checked),
         tiktok_tryb: tryb.value, tiktok_dzwiek: dzwiek.value, instagram_audio: audioIg, ai: ai.checked,
@@ -406,7 +459,7 @@ export default {
             await ctx.api(`/api/marketing/klip/${enc(k.id)}/przemontuj`, { metoda: "POST" });
             toast("Montuję — podgląd podmieni się sam.", "ok");
           } else toast("Zapisane", "ok");
-          await rysujKlip(k.id, { zachowajFormularz: true });
+          await rysujKlip(k.id, { zachowajFormularz: true, reczne: true });
         } catch (e) {
           toast(e.message, "blad");
         } finally {
@@ -420,6 +473,8 @@ export default {
           pole("Tytuł (w panelu)", tytul),
           pole("Opis posta", opis),
           pole("Hashtagi", tagi),
+          pole("Opis tylko na TikToka (krótki, słowo kluczowe na początku)", opisTT),
+          pole("Opis tylko na Instagram (hak w pierwszych 125 znakach)", opisIG),
           pole("Termin publikacji", termin),
           pole("Platformy", platformy),
           pole("TikTok", tryb), wierszDzwieku,
@@ -448,6 +503,7 @@ export default {
         el("div", { class: "mkt-klip-lewa" }, wideo,
           el("div", { class: "mkt-stan-klipu" }, ...stanKlipu(k)),
           el("div", { class: "rzad-przyciskow mkt-akcje" }, ...przyciskiAkcji(k)),
+          el("div", { class: "mkt-reczne-kontener" }, sekcjaReczna(k)),
           k.pomysl ? el("p", { class: "cichy-tekst mkt-pomysl" }, ikona("zarowka"), " ", k.pomysl) : null,
           el("details", { class: "mkt-tresc" }, el("summary", null, "Tak będzie wyglądał opis posta"), el("pre", null, k.tresc_posta || ""))),
         el("div", { class: "mkt-klip-prawa" }, el("h1", { class: "mkt-tytul" }, k.tytul), formularz, uwagi));

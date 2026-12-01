@@ -66,6 +66,8 @@ def main():
     d.add_argument("--tytul", required=True)
     d.add_argument("--scenariusz", required=True, help="plik JSON scenariusza montażu")
     d.add_argument("--opis", default="")
+    d.add_argument("--opis-tiktok", default="", help="osobny opis na TikToka (krótki, słowo kluczowe na początku)")
+    d.add_argument("--opis-instagram", default="", help="osobny opis na Instagram (hak w pierwszych 125 znakach)")
     d.add_argument("--hashtagi", default="")
     d.add_argument("--termin", default=None, help="RRRR-MM-DD GG:MM (czas lokalny)")
     d.add_argument("--platformy", default="tiktok,instagram")
@@ -88,6 +90,17 @@ def main():
     ko.add_argument("--co", required=True)
     ko.add_argument("--klip", default=None)
     sub.add_parser("budzet")
+    pa = sub.add_parser("paczka", help="paczka do ręcznego wgrania: plik, opisy i kroki w jednym folderze")
+    pa.add_argument("id")
+    wy = sub.add_parser("wyniki", help="wpisz liczby z aplikacji (bez Postiz)")
+    wy.add_argument("id")
+    wy.add_argument("--platforma", required=True, choices=marketing.PLATFORMY)
+    for pole in marketing.WYNIKI_POLA:
+        wy.add_argument("--" + pole, type=float, default=None)
+    op = sub.add_parser("opublikowany", help="oznacz klip jako wgrany ręcznie")
+    op.add_argument("id")
+    op.add_argument("--platforma", required=True, choices=marketing.PLATFORMY)
+    op.add_argument("--link", default="")
     sub.add_parser("konta")
     sub.add_parser("statusy")
     a = ap.parse_args()
@@ -101,6 +114,7 @@ def main():
             with open(sciezka, encoding="utf-8-sig") as f:
                 scen = json.load(f)
             k = marketing.nowy_klip({"tytul": a.tytul, "scenariusz": scen, "opis": a.opis, "hashtagi": a.hashtagi,
+                                     "opis_tiktok": a.opis_tiktok, "opis_instagram": a.opis_instagram,
                                      "termin": a.termin, "platformy": a.platformy, "tiktok_tryb": a.tiktok_tryb,
                                      "tiktok_dzwiek": a.tiktok_dzwiek, "postac": a.postac, "ai": a.ai,
                                      "koszt_kredytow": a.koszt, "pomysl": a.pomysl, "format": a.format})
@@ -141,6 +155,31 @@ def main():
             if b["wydane"] > b["limit"]:
                 _wypisz("PONAD LIMIT — dalsze obrazy i wideo tylko po zgodzie Karola")
                 return 3
+        elif a.cmd == "paczka":
+            import shutil
+            k = marketing.czytaj(a.id)
+            pk = marketing.paczka_reczna(k)
+            zr = marketing.w_mediach(k.get("wideo"))
+            if not zr or not os.path.isfile(zr):
+                _wypisz("BŁĄD: klip nie ma zmontowanego pliku")
+                return 2
+            nazwa = "".join(ch if ch.isalnum() else "_" for ch in (k.get("tytul") or "klip").encode("ascii", "ignore").decode()).strip("_")[:50] or "klip"
+            kat = os.path.join(marketing.katalog(), "do_wgrania", "%s_%s" % (k["id"][5:13], nazwa))
+            os.makedirs(kat, exist_ok=True)
+            shutil.copyfile(zr, os.path.join(kat, nazwa + os.path.splitext(zr)[1]))
+            for p, dane in pk["platformy"].items():
+                with open(os.path.join(kat, "opis_%s.txt" % p), "w", encoding="utf-8") as f:
+                    f.write(dane["opis"] + "\n")
+                with open(os.path.join(kat, "kroki_%s.txt" % p), "w", encoding="utf-8") as f:
+                    f.write("\n".join("%d. %s" % (i + 1, kr) for i, kr in enumerate(dane["kroki"])) + "\n")
+            _wypisz(kat)
+        elif a.cmd == "wyniki":
+            liczby = {pole: getattr(a, pole) for pole in marketing.WYNIKI_POLA if getattr(a, pole) is not None}
+            k = marketing.zapisz_wyniki_recznie(a.id, a.platforma, liczby, "Claude Code")
+            _wypisz(_linia(k))
+        elif a.cmd == "opublikowany":
+            k = marketing.oznacz_opublikowany_recznie(a.id, a.platforma, a.link, "Claude Code")
+            _wypisz(_linia(k))
         elif a.cmd == "budzet":
             b = marketing.budzet()
             _wypisz("tydzień od %s: wydane %.1f z %.0f kr., zostało %.1f" % (b["od"][:10], b["wydane"], b["limit"], b["zostalo"]))

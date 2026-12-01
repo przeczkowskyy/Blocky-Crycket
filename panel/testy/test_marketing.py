@@ -73,6 +73,32 @@ class TestMarketing(unittest.TestCase):
         marketing._zapamietaj_konta([{"id": "1", "typ": "tiktok", "wylaczone": False}])
         self.assertEqual(marketing.podsumowanie()["postiz"]["konta"], {"tiktok": True, "instagram": False})
 
+    def test_reczne_wgrywanie(self):
+        k = marketing.nowy_klip({"tytul": "Ręcznie", "postac": "x", "opis": "Wspólny", "opis_tiktok": "Krótki #cats",
+                                 "hashtagi": "#roblox #cats", "scenariusz": {"hak": {"tekst": "Hej", "do": 2.6}}})
+        self.assertEqual(marketing.opis_platformy(k, "tiktok"), "Krótki #cats\n\n#roblox")
+        self.assertEqual(marketing.opis_platformy(k, "instagram"), "Wspólny\n\n#roblox #cats")
+        kroki = " ".join(marketing.kroki_reczne(k, "tiktok"))
+        self.assertIn("AI-generated", kroki)                  # klip z postacią AI: etykieta w krokach zawsze
+        self.assertIn("Twoja marka", kroki)
+        self.assertIn("etykietę AI", " ".join(marketing.kroki_reczne(k, "instagram")))
+        k["stan"] = "do_akceptacji"
+        marketing.zapisz(k)
+        with self.assertRaises(BladHTTP):
+            marketing.oznacz_opublikowany_recznie(k["id"], "tiktok", "https://example.com/x", "Karol")
+        k2 = marketing.oznacz_opublikowany_recznie(k["id"], "tiktok", "https://www.tiktok.com/@a/video/1", "Karol")
+        self.assertEqual(k2["stan"], "do_akceptacji")         # Instagram jeszcze nie wgrany
+        k2 = marketing.oznacz_opublikowany_recznie(k["id"], "instagram", "", "Karol")
+        self.assertEqual(k2["stan"], "opublikowany")
+        k2 = marketing.zapisz_wyniki_recznie(k["id"], "tiktok", {"wyswietlenia": "1 250", "polubienia": 40}, "Karol")
+        self.assertEqual(k2["wyniki"]["tiktok"]["Views"], 1250.0)
+        self.assertEqual(marketing._pelny(k2)["wyniki_reczne"]["tiktok"], {"wyswietlenia": 1250.0, "polubienia": 40.0})
+        with self.assertRaises(BladHTTP):
+            marketing.zapisz_wyniki_recznie(k["id"], "tiktok", {}, "Karol")
+        with self.assertRaises(BladHTTP) as e:
+            marketing._post_recznie(_Z(dane={"platforma": "tiktok"}, params={"id": k["id"]}))
+        self.assertEqual(e.exception.status, 403)
+
     def test_gosc_nie_zmienia(self):
         k = marketing.nowy_klip({"tytul": "Y"})
         for fn in (marketing._post_edycja, marketing._post_akceptuj, marketing._post_odrzuc, marketing._post_muzyka):

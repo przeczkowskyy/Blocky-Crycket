@@ -184,6 +184,8 @@ def nowy_klip(dane, kto="Claude Code"):
         "miniatura": None,
         "czas_s": None,
         "opis": _tekst(dane.get("opis"), 2000),
+        "opis_tiktok": _tekst(dane.get("opis_tiktok"), 2000),
+        "opis_instagram": _tekst(dane.get("opis_instagram"), 2000),
         "hashtagi": _hashtagi(dane.get("hashtagi")),
         "platformy": _platformy(dane.get("platformy")),
         "tiktok_tryb": "szkic" if dane.get("tiktok_tryb") == "szkic" else "auto",
@@ -394,7 +396,7 @@ def odswiez_statusy():
                     p["stan"] = zp.get("state") or p.get("stan")
                     p["link"] = zp.get("releaseURL") or p.get("link")
                     p["blad"] = zp.get("error") or None
-                if p.get("stan") == "PUBLISHED" and p.get("postId"):
+                if p.get("stan") == "PUBLISHED" and p.get("postId") and not p.get("recznie"):
                     ostatnio = (k.get("wyniki") or {}).get(p["platforma"], {}).get("_kiedy")
                     if not ostatnio or time.time() - datetime.datetime.fromisoformat(ostatnio).timestamp() > 6 * 3600:
                         try:
@@ -423,6 +425,119 @@ def wycofaj(kid, kto):
         k["postiz"] = dict(k.get("postiz") or {}, posty=[], wycofano=rdzen.teraz())
         k["stan"] = "do_akceptacji"
         _uwaga(k, kto, "Wycofane z harmonogramu Postiz.")
+        return zapisz(k)
+
+
+# --------------------------------------------------------------------------- ręczne wgrywanie (bez Postiz)
+WYNIKI_POLA = {"wyswietlenia": "Views", "polubienia": "Likes", "komentarze": "Comments", "udostepnienia": "Shares",
+               "zapisy": "Saves", "obserwujacy": "Follows"}
+
+
+def opis_platformy(k, platforma):
+    """Opis posta dla platformy: własny (`opis_tiktok` / `opis_instagram`), a gdy go nie ma — wspólny z hashtagami."""
+    wlasny = _tekst(k.get("opis_" + platforma), 2000)
+    if not wlasny:
+        return tresc_posta(k)
+    tagi = [h for h in k.get("hashtagi") or [] if h.lower() not in wlasny.lower()]
+    return (wlasny + ("\n\n" + " ".join(tagi) if tagi else "")).strip()
+
+
+def kroki_reczne(k, platforma):
+    """Lista kroków do ręcznego wgrania klipu w aplikacji (TikTok albo Instagram) — w kolejności klikania."""
+    scen = k.get("scenariusz") or {}
+    hak_do = float(((scen.get("hak") or {}).get("do")) or 2.0)
+    okladka = "ok. %.0f s (widać napis z haka)" % max(1.0, hak_do / 2) if (scen.get("hak") or {}).get("tekst") else "pierwsza mocna klatka"
+    termin = k.get("termin")
+    kiedy = ("Opublikuj o %s." % termin[11:16] + " (%s)" % termin[:10]) if termin else "Opublikuj w porze z planu (18:00 albo 23:00 czasu polskiego)."
+    ai = _ai(k)
+    if platforma == "tiktok":
+        kroki = ["Pobierz plik na telefon (przycisk „Pobierz plik”) i w TikToku wybierz + → Prześlij → ten plik.",
+                 "Nie przycinaj i nie dodawaj filtrów — klip jest gotowy (1080 × 1920)."]
+        if k.get("tiktok_tryb") == "szkic" and _tekst(k.get("tiktok_dzwiek"), 200):
+            kroki.append("Dźwięk: dodaj „%s” i ustaw go ciszej niż dźwięk oryginalny." % _tekst(k.get("tiktok_dzwiek"), 200))
+        else:
+            kroki.append("Dźwięk: nie dodawaj — muzyka i głos są w pliku.")
+        kroki += ["Wklej opis (przycisk „Kopiuj opis”).",
+                  "Okładka: wybierz klatkę %s." % okladka]
+        if ai:
+            kroki.append("Więcej opcji → włącz „Treści wygenerowane przez AI” (AI-generated content). Obowiązkowe przy tym klipie.")
+        kroki += ["Więcej opcji → „Ujawnij treść posta” → „Twoja marka” (promujemy własną grę).",
+                  "Zostaw włączone komentarze, Duet i Stitch; widoczność: Wszyscy.",
+                  kiedy,
+                  "Po publikacji skopiuj link do filmu i wklej go tutaj w polu „Link”."]
+        return kroki
+    kroki = ["Pobierz plik na telefon i w Instagramie wybierz + → Reel → ten plik.",
+             "Nie przycinaj i nie dodawaj filtrów — klip jest gotowy (1080 × 1920)."]
+    audio = k.get("instagram_audio") or {}
+    if audio.get("tytul"):
+        kroki.append("Audio: dodaj „%s”%s i ustaw je ciszej niż dźwięk filmu." % (
+            audio["tytul"], (" — " + audio["wykonawca"]) if audio.get("wykonawca") else ""))
+    else:
+        kroki.append("Audio: nie dodawaj — muzyka i głos są w pliku.")
+    kroki += ["Wklej opis (przycisk „Kopiuj opis”).",
+              "Okładka: wybierz klatkę %s; zaznacz też kadr okładki dla siatki profilu." % okladka]
+    if ai:
+        kroki.append("Ustawienia zaawansowane (albo „Więcej opcji”) → włącz etykietę AI („Dodaj etykietę AI”). Obowiązkowe przy tym klipie.")
+    kroki += ["Zostaw włączone „Udostępnij też w aktualnościach”.",
+              kiedy,
+              "Po publikacji skopiuj link do rolki i wklej go tutaj w polu „Link”."]
+    return kroki
+
+
+def paczka_reczna(k):
+    """Wszystko do ręcznego wgrania: opis i kroki dla każdej platformy klipu oraz adres pobrania pliku."""
+    wid = w_mediach(k.get("wideo"))
+    return {"pobierz": ("/api/marketing/klip/%s/wideo?pobierz=1" % k["id"]) if wid and os.path.isfile(wid) else None,
+            "platformy": {p: {"opis": opis_platformy(k, p), "kroki": kroki_reczne(k, p)} for p in k.get("platformy") or []}}
+
+
+def oznacz_opublikowany_recznie(kid, platforma, link, kto):
+    """Człowiek wgrał klip sam: zapisuje link i — gdy wszystkie platformy klipu są wgrane — stan „opublikowany”."""
+    if platforma not in PLATFORMY:
+        raise BladHTTP(400, "Nieznana platforma")
+    link = _tekst(link, 400)
+    if link and not re.match(r"^https://([\w-]+\.)*(tiktok\.com|instagram\.com)/", link):
+        raise BladHTTP(400, "To nie wygląda na link do TikToka albo Instagrama.")
+    with _blokada:
+        k = czytaj(kid)
+        if k.get("stan") in ("wysylanie", "zaplanowany"):
+            raise BladHTTP(409, "Klip jest w harmonogramie Postiz — najpierw „Wycofaj”.")
+        if platforma not in (k.get("platformy") or []):
+            raise BladHTTP(400, "Ten klip nie jest przeznaczony na tę platformę.")
+        pz = k.get("postiz") if isinstance(k.get("postiz"), dict) else {}
+        posty = [p for p in pz.get("posty") or [] if p.get("platforma") != platforma]
+        posty.append({"platforma": platforma, "konto": None, "postId": None, "stan": "PUBLISHED", "link": link or None,
+                      "blad": None, "recznie": True, "kiedy": rdzen.teraz(), "kto": _tekst(kto, 60)})
+        pz.update(posty=posty, wyslano=pz.get("wyslano") or rdzen.teraz(), kto=pz.get("kto") or _tekst(kto, 60))
+        k["postiz"] = pz
+        k.pop("wysylka_blad", None)
+        if all(any(p.get("platforma") == pl and p.get("stan") == "PUBLISHED" for p in posty) for pl in k.get("platformy") or []):
+            k["stan"] = "opublikowany"
+        return zapisz(k)
+
+
+def zapisz_wyniki_recznie(kid, platforma, liczby, kto):
+    """Liczby przepisane z aplikacji (bez Postiz): wyświetlenia, polubienia, komentarze, udostępnienia, zapisy, obserwujący."""
+    if platforma not in PLATFORMY:
+        raise BladHTTP(400, "Nieznana platforma")
+    wynik = {}
+    for pole, nazwa in WYNIKI_POLA.items():
+        v = (liczby or {}).get(pole)
+        if v in (None, ""):
+            continue
+        try:
+            v = float(str(v).replace(" ", "").replace(",", "."))
+        except ValueError:
+            raise BladHTTP(400, "Pole „%s” ma być liczbą." % pole)
+        if v < 0:
+            raise BladHTTP(400, "Liczby nie mogą być ujemne.")
+        wynik[nazwa] = v
+    if not wynik:
+        raise BladHTTP(400, "Wpisz co najmniej liczbę wyświetleń.")
+    with _blokada:
+        k = czytaj(kid)
+        wynik.update(_kiedy=rdzen.teraz(), _recznie=True, _kto=_tekst(kto, 60))
+        k.setdefault("wyniki", {})[platforma] = wynik
         return zapisz(k)
 
 
@@ -568,7 +683,11 @@ def _pelny(k):
     scen = k.get("scenariusz") or {}
     d["scenariusz"] = {kk: scen.get(kk) for kk in ("uklad", "hak", "napisy", "muzyka", "koncowka", "znak_ai")}
     d["tresc_posta"] = tresc_posta(k)
-    d["posty"] = [{kk: p.get(kk) for kk in ("platforma", "stan", "link", "blad")} for p in (k.get("postiz") or {}).get("posty") or []]
+    d["opis_tiktok"], d["opis_instagram"] = k.get("opis_tiktok") or "", k.get("opis_instagram") or ""
+    d["reczne"] = paczka_reczna(k)
+    d["wyniki_reczne"] = {p: {pole: m.get(nazwa) for pole, nazwa in WYNIKI_POLA.items() if m.get(nazwa) is not None}
+                          for p, m in (k.get("wyniki") or {}).items()}
+    d["posty"] = [{kk: p.get(kk) for kk in ("platforma", "stan", "link", "blad", "recznie")} for p in (k.get("postiz") or {}).get("posty") or []]
     return d
 
 
@@ -592,7 +711,11 @@ def _plik_klipu(z, pole):
     sciezka = w_mediach(k.get(pole))
     if not sciezka or not os.path.isfile(sciezka):
         raise BladHTTP(404, "Ten klip nie ma jeszcze pliku")
-    return Odp.plik(sciezka, pamiec_s=3600 if z.q("v") else 0)
+    odp = Odp.plik(sciezka, pamiec_s=3600 if z.q("v") else 0)
+    if z.q("pobierz"):                                         # zapis na telefon / komputer pod czytelną nazwą
+        nazwa = re.sub(r"[^A-Za-z0-9]+", "_", (k.get("tytul") or "klip").encode("ascii", "ignore").decode()).strip("_")[:60] or "klip"
+        odp.naglowki["Content-Disposition"] = 'attachment; filename="%s%s"' % (nazwa, os.path.splitext(sciezka)[1])
+    return odp
 
 
 def _post_edycja(z):
@@ -608,6 +731,9 @@ def _post_edycja(z):
             k["opis"] = _tekst(d["opis"], 2000)
         if "hashtagi" in d:
             k["hashtagi"] = _hashtagi(d["hashtagi"])
+        for pole in ("opis_tiktok", "opis_instagram"):
+            if pole in d:
+                k[pole] = _tekst(d[pole], 2000)
         if "termin" in d:
             k["termin"] = _termin(d["termin"])
         if "platformy" in d:
@@ -745,6 +871,18 @@ def _post_szkic_gotowy(z):
         return _pelny(zapisz(k))
 
 
+def _post_recznie(z):
+    _decydent(z)
+    d = z.json or {}
+    return _pelny(oznacz_opublikowany_recznie(z.params["id"], d.get("platforma"), d.get("link"), z.kto))
+
+
+def _post_wyniki(z):
+    _decydent(z)
+    d = z.json or {}
+    return _pelny(zapisz_wyniki_recznie(z.params["id"], d.get("platforma"), d, z.kto))
+
+
 def _post_odswiez(z):
     _decydent(z)
     try:
@@ -862,6 +1000,8 @@ def zarejestruj(app):
     app.dodaj("POST", "/api/marketing/klip/<id>/przywroc", _post_przywroc)
     app.dodaj("POST", "/api/marketing/klip/<id>/wycofaj", _post_wycofaj)
     app.dodaj("POST", "/api/marketing/klip/<id>/szkic-gotowy", _post_szkic_gotowy)
+    app.dodaj("POST", "/api/marketing/klip/<id>/opublikowany-recznie", _post_recznie)
+    app.dodaj("POST", "/api/marketing/klip/<id>/wyniki", _post_wyniki)
     app.dodaj("POST", "/api/marketing/odswiez", _post_odswiez)
     app.dodaj("GET", "/api/marketing/muzyka", _get_muzyka)
     app.dodaj("POST", "/api/marketing/muzyka", _post_muzyka)
