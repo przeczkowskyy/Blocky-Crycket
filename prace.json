@@ -2,8 +2,21 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-01T21:53:43+01:00",
+ "aktualizacja": "2026-12-01T21:55:39+01:00",
  "prace": [
+  {
+   "id": "panel-v2-ekran",
+   "tytul": "Panel v2: nowy jeden ekran, pięć pokojów",
+   "stan": "w_toku",
+   "start": "2026-12-01T21:55:39+01:00",
+   "koniec_szacowany": "2026-12-02T00:55:39+01:00",
+   "aktualizacja": "2026-12-01T21:55:39+01:00",
+   "obszary": [
+    "panel/static/v2/**"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
   {
    "id": "wydanie-tryb-publikacji",
    "tytul": "Przygotowanie do wydania: tryb publikacji pakietów bez blokad Studio i haczyków testowych",
