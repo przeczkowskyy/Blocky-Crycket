@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-01T23:16:02+01:00",
+ "aktualizacja": "2026-12-01T23:17:32+01:00",
  "prace": [
   {
    "id": "koty-klas",
@@ -15,6 +15,19 @@
     "swiat/bohater_swiat/**",
     "swiat/postacie/kot_*.py",
     "studio:BohaterSwiat"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "panel-v2-rozmowa",
+   "tytul": "Panel v2: rozmowa głosowa w pokoju Sesja",
+   "stan": "w_toku",
+   "start": "2026-12-01T23:17:32+01:00",
+   "koniec_szacowany": "2026-12-02T00:17:32+01:00",
+   "aktualizacja": "2026-12-01T23:17:32+01:00",
+   "obszary": [
+    "panel/static/v2/**"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
