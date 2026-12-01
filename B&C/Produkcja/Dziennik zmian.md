@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-01 · Claude Code u Karola (mapa krain: zbliżenie i figurki w Bagnie i Dżungli poprawione)
+- **Skąd:** Karol na czacie 1.12 ok. 21:15 po graniu: „Nie na każdym biomie jest to przybliżenie mapy i ikony dobre, ale super to działa dla innych biomów. Popraw”. Wcześniejsza próba figurek objęła tylko Las.
+- **Co było źle:** Bagno — figurki stały częściowo w deskach pomostu (pomost 0,75 st nad płytką), kępy trawy wchodziły w Strażnika Topieli i chorągiewkę Startu, pomost był krótszy niż rozstaw punktów; Dżungla — dwie kolumny ruin stały na punktach Coconut Brute i Vine Serpent, liść monstery wchodził w figurkę Curltaila; Las — głaz w stopach Strażnika Gaju.
+- **Poprawka (`swiat/teleport_chmury`):** figurki i krążki stoją na gruncie liczonym z makiety pod każdym punktem, kadr zbliżenia uwzględnia ten grunt (we wszystkich krainach jak w Lesie); dekoracje przeniesione z drogi i punktów; `zbuduj.py --sucho` przerywa, gdy coś wchodzi w miejsce figurki. Nowa próba `testy/proba_figurek.py` (F01–F07): po jednej poprawce monstery 7/7 — po 5 figurek w Lesie, Bagnie i Dżungli, bez przeszkód, przeniesienie na punkt działa, Pustynia dalej zamknięta. Wersja miejsca 755; raport w panelu r-20261201-215258-a423.
+- **Pliki:** `swiat/teleport_chmury/` (`zbuduj.py`, `miniatury.py`, `zrodla/KlientTeleportu.client.luau`, `zrodla/Dane.luau`, `testy/proba_figurek.py`, `README.md`).
+
 ## 2026-12-01 późna noc · Claude Code u Karola (Panel v2: uwagi Karola do makiety, Sesja z agentem, serwer zawsze włączony)
 - **Skąd:** Karol po obejrzeniu makiety: kierunek dobry; „Do obejrzenia” ma zniknąć, a raporty i pytania ma prowadzić agent w Sesji (pokazuje zdjęcia, akceptacja kliknięciem albo słowem); „Dziś” obrazami zamiast tekstu; „Plan gry” jako harmonogram. Osobno: panel na serwerze zawsze włączonym, bez jego komputera i bez kupowania domeny; polecenie instalacji narzędzi Cloudflare z oficjalnej instrukcji.
 - **Zapisane jako propozycja D-220** (bez podpisu) i dwa pytania: 151 (która droga do serwera zawsze włączonego) i 152 (co z nowej Sesji przed premierą). Zmienia to wybory z pytania 149 sprzed godziny — statusu D-217 nie ruszałem.

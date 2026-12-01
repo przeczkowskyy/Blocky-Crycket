@@ -357,7 +357,8 @@ def akcent_dzungla(z, g, b, nach):
         p.blok("Zasłona lian", (w, 4.2, 0.15), (dx, 6.4, dz), "6FC060", baza=f, kontur=False,
                tex=_tx("LpB12", ("Front", "Back"), 2.6, 0.0))
     # monstery
-    for x, zz, ry, sk in ((-10.4, 5.4, 70, 0.9), (-4.4, 7.8, 0, 0.9), (3.8, 7.8, 25, 0.9), (10.4, 4.8, 140, 0.9),
+    # 1.12: pierwsza monstera odsunięta od punktu z1 (Curltail) — liść wchodził w figurkę (próba F03)
+    for x, zz, ry, sk in ((-11.8, 6.0, 70, 0.9), (-4.4, 7.8, 0, 0.9), (3.8, 7.8, 25, 0.9), (10.4, 4.8, 140, 0.9),
                           (-0.5, -4.8, 10, 0.8)):
         _monstera(p, x, zz, ry, sk)
     _palma(p, -9.0, 8.0, 1, 0.8)
