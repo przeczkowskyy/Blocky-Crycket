@@ -2,16 +2,30 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-01T21:04:46+01:00",
+ "aktualizacja": "2026-12-01T21:09:41+01:00",
  "prace": [
+  {
+   "id": "marketing-podsumowanie",
+   "tytul": "Marketing: trasa podsumowania dla kafla na nowym ekranie",
+   "stan": "w_toku",
+   "start": "2026-12-01T21:09:41+01:00",
+   "koniec_szacowany": "2026-12-01T21:29:41+01:00",
+   "aktualizacja": "2026-12-01T21:09:41+01:00",
+   "obszary": [
+    "panel/bc/marketing.py",
+    "panel/testy/test_marketing.py"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
   {
    "id": "pety-zagroda",
    "tytul": "Pety większe, licznik petów na tablicy zagrody, znaczniki potworów na zbliżeniu mapy",
    "stan": "w_toku",
-   "etap": "proba w Play",
+   "etap": "wdrozone, proba OK, raport w panelu",
    "start": "2026-12-01T20:43:31+01:00",
    "koniec_szacowany": "2026-12-01T23:13:31+01:00",
-   "aktualizacja": "2026-12-01T21:02:00+01:00",
+   "aktualizacja": "2026-12-01T21:09:07+01:00",
    "obszary": [
     "swiat/pety_proba/**",
     "swiat/teleport_chmury/**",
