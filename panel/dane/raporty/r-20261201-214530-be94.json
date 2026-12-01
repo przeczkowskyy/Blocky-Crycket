@@ -1,0 +1,14 @@
+{
+ "id": "r-20261201-214530-be94",
+ "tytul": "Niebo: chmury z konturem i więcej chmur",
+ "opis_md": "Na prośbę Pawła i Karola z sesji 30.11 („chmurki z konturami, więcej ich”, „popraw niebo, żeby było ładniejsze”).\n\n- Ciemny granatowo-fioletowy kontur chmur, wyraźny na ekranie (ok. 2–3 razy grubszy niż wcześniej).\n- 47 chmur zamiast 25: trzy olbrzymie nisko nad horyzontem, duże, średnie, kilka wysoko i drobne.\n- Dwa tony zostały (biel u góry, lawendowy cień u dołu), płaski spód chmur, łagodniejszy błękit w zenicie.\n- Ściany nieba bez szwów — na obrazku (rozłożony sześcian) chmury łamią się tylko na stykach ścian, w grze są gładkie.\n- W grze od 1.12 ok. 21:47 (wersja miejsca 752). Cofnięcie: stare identyfikatory ścian są w rejestrze obrazów nieba.",
+ "kto": "Claude Code (Karol)",
+ "czas": "2026-12-01T21:45:30+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Czy nowe niebo zostaje?",
+ "gra": "bc"
+}
