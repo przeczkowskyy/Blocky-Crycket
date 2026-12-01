@@ -151,7 +151,7 @@ local function rysuj()
 			if zajete then
 				return
 			end
-			Menu.otworz({ przy = b, pierscien = Icons.MenuPierscienPrzedmiot, srodek = p.ikona, pola = {
+			Menu.otworz({ przy = b, pierscien = Icons.MenuPierscienPrzedmiot, srodek = p.ikona, skala = 0.8, pola = {
 				{ ikona = Icons.MenuIkonaSprzedaj, napis = "SELL", podpis = "+" .. Dostawca.cenaSprzedazy(p) .. " FISH", kat = 150, onClick = function(gdzie)
 					local w = Dostawca.sprzedaj(i)
 					if w.ok then

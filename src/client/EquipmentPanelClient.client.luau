@@ -1221,7 +1221,7 @@ task.spawn(function()
 				end })
 			end
 			table.insert(pola, { ikona = Menu.Icons.KuzniaX, napis = "CANCEL", kat = 270 })
-			Menu.otworz({ przy = s, pierscien = Menu.Icons.MenuPierscienPrzedmiot, srodek = d.icon, pola = pola })
+			Menu.otworz({ przy = s, pierscien = Menu.Icons.MenuPierscienPrzedmiot, srodek = d.icon, skala = 0.8, pola = pola })
 		end)
 	end
 end)

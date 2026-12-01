@@ -7,6 +7,13 @@ tags: [produkcja, dziennik]
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
 
+
+## 2026-12-01 noc · Claude Code u Pawła (kuźnia: cztery poprawki wyglądu)
+- **Skąd:** Paweł na czacie: czarny pasek w lewej części kafla rzadkości, menu kołowe sprzedawania lekko mniejsze, przycisk FORGE wychodzi za ramkę, pasek szczęścia ma być pod napisem i ikoną, a nie je zakrywać.
+- **Zrobione:** kafel rzadkości w bębnie bez szczeliny między lewym końcem a środkiem (położenie środka liczone z rzeczywistych wymiarów pola); menu przedmiotu (SELL / ENCHANT / CANCEL) w skali 0,8; FORGE i „?” przesunięte do wnętrza panelu; koniczyna i napis szczęścia rysowane nad wypełnieniem paska.
+- **Sprawdzone w Play na zrzutach:** okno kuźni (FORGE w ramce, pasek) i bęben z kaflem Rare; log bez błędów. Mniejszego menu przedmiotu nie oglądałem po zmianie.
+- **Pliki:** `src/client/OknaLosowania.luau`, `src/client/MenuKolowe.luau`, `src/client/OknoKuzniClient.client.luau`, `src/client/OknoEnchanteraClient.client.luau`, `src/client/EquipmentPanelClient.client.luau`.
+
 ## 2026-12-01 noc · Claude Code u Pawła (menu kołowe: rodzaj zbroi w kuźni i akcje przedmiotu; mniejszy bęben)
 - **Skąd:** uwagi Pawła na czacie: bęben mniejszy z plakietką na całą szerokość; zamiast kategorii zbroi menu kołowe wokół przycisku; takie samo menu po prawym przycisku na przedmiocie (SELL z liczbą Rybek u góry, CANCEL na dole, dla broni ENCHANT); płynna animacja; poprawić listę zaklęć; pytanie, czy pod pytajnikami są nasze przedmioty (tak — przyciemnione prawdziwe ikony).
 - **Zrobione:** moduł `MenuKolowe`, jedna generacja Higgsfield (2 pierścienie, ikony sprzedaży i zaklęcia), 4 grafiki wgrane po „tak” Pawła; menu w kuźni, u enchantera i w oknie ekwipunku (prawy przycisk); bęben 16% wysokości z kaflem na całą szerokość; poprawiony układ wierszy księgi zaklęć.

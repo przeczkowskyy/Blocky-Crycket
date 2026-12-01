@@ -133,7 +133,11 @@ end
 local pasek = new("ImageLabel", { Name = "Pasek", BackgroundTransparency = 1, Image = Icons.KuzniaPasek or "", ScaleType = Enum.ScaleType.Fit,
 	AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.585), Size = UDim2.fromScale(0.96, 0.15), ZIndex = 2 }, mid)
 new("UIAspectRatioConstraint", { AspectRatio = 940 / 241 }, pasek)
-local pasekTlo = new("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, Position = UDim2.fromScale(0.222, 0.3), Size = UDim2.fromScale(0.712, 0.36), ZIndex = 3 }, pasek)
+local pasekTlo = new("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, Position = UDim2.fromScale(0.235, 0.3), Size = UDim2.fromScale(0.699, 0.36), ZIndex = 3 }, pasek)
+-- koniczyna jeszcze raz NAD wypełnieniem (wycinek tej samej grafiki, co do piksela w tym samym miejscu): pasek postępu
+-- rośnie pod ikoną i pod napisem, nigdy ich nie zakrywa (Paweł 1.12)
+new("ImageLabel", { Name = "Koniczyna", BackgroundTransparency = 1, Image = Icons.KuzniaPasek or "", ImageRectOffset = Vector2.new(0, 0),
+	ImageRectSize = Vector2.new(226, 241), ScaleType = Enum.ScaleType.Stretch, Size = UDim2.fromScale(226 / 940, 1), ZIndex = 5 }, pasek)
 local pasekFill = new("Frame", { BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(120, 230, 90), Size = UDim2.fromScale(0, 1), ZIndex = 3 }, pasekTlo)
 new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, pasekFill)
 new("UIGradient", { Color = ColorSequence.new(Color3.fromRGB(90, 230, 70), Color3.fromRGB(255, 232, 80)) }, pasekFill)
@@ -141,7 +145,7 @@ for _, prog in ipairs(Dane.ProgiSzczescia) do -- progi tabeli szans (16, 48, 96,
 	new("Frame", { BorderSizePixel = 0, BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.55, AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.fromScale(prog / Dane.SZCZESCIE_MAKS, 0), Size = UDim2.new(0, 2, 1, 0), ZIndex = 4 }, pasekTlo)
 end
-local pasekLbl = label(pasek, "LUCK 0", { Position = UDim2.fromScale(0.3, 0.27), Size = UDim2.fromScale(0.56, 0.42), ZIndex = 5 }, 2.5)
+local pasekLbl = label(pasek, "LUCK 0", { Position = UDim2.fromScale(0.3, 0.27), Size = UDim2.fromScale(0.56, 0.42), ZIndex = 6 }, 3)
 local szanseRow = new("Frame", { Name = "Szanse", BackgroundTransparency = 1, Position = UDim2.fromScale(0.05, 0.737), Size = UDim2.fromScale(0.9, 0.052) }, mid)
 local szanseLbl: { [string]: TextLabel } = {}
 for i, r in ipairs(Dane.Rzadkosci) do
@@ -151,11 +155,11 @@ for i, r in ipairs(Dane.Rzadkosci) do
 	szanseLbl[r.id] = label(f, "", { Position = UDim2.fromScale(0.06, 0.14), Size = UDim2.fromScale(0.88, 0.72), ZIndex = 3 }, 2)
 end
 local forgeBtn = new("ImageButton", { Name = "Forge", BackgroundTransparency = 1, Image = Icons.KuzniaForgeOff or "", ScaleType = Enum.ScaleType.Fit,
-	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.42, 0.98), Size = UDim2.fromScale(0.6, 0.14), ZIndex = 2 }, mid)
+	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.42, 0.955), Size = UDim2.fromScale(0.56, 0.122), ZIndex = 2 }, mid)
 local forgeLbl = label(forgeBtn, "FORGE", { Position = UDim2.fromScale(0.38, 0.3), Size = UDim2.fromScale(0.46, 0.38), ZIndex = 3 }, 3)
 L.pressable(forgeBtn)
 local pytajnik = new("ImageButton", { Name = "Pytajnik", BackgroundTransparency = 1, Image = Icons.KuzniaPytajnik or "", ScaleType = Enum.ScaleType.Fit,
-	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.86, 0.965), Size = UDim2.fromScale(0.16, 0.13), ZIndex = 2 }, mid)
+	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.85, 0.948), Size = UDim2.fromScale(0.14, 0.112), ZIndex = 2 }, mid)
 L.pressable(pytajnik)
 local licznik = label(mid, "0/16", { Position = UDim2.fromScale(0.25, 0.795), Size = UDim2.fromScale(0.5, 0.034), TextColor3 = Color3.fromRGB(200, 200, 210), ZIndex = 2 }, 2)
 

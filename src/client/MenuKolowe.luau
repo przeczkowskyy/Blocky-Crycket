@@ -7,6 +7,7 @@
 		przy = GuiObject,            -- menu otwiera się wokół środka tego obiektu (albo pozycja = Vector2 na ekranie)
 		pierscien = asset id,        -- grafika pierścienia
 		srodek = asset id?,          -- obrazek w otworze pierścienia (np. ikona przedmiotu)
+		skala = number?,             -- mnożnik wielkości pierścienia (menu przedmiotu jest mniejsze: 0.8)
 		pola = { { ikona, napis, podpis?, kolorPodpisu?, kat?, onClick } },
 	})
 	kat = środek pola w stopniach (0 = prawo, 90 = góra); bez kątów pola idą równo od góry zgodnie z zegarem.
@@ -82,7 +83,7 @@ function M.otworz(opts: any): Vector2
 	M.zamknij()
 	local g = warstwa()
 	local ekran = g.AbsoluteSize
-	local R = math.clamp(ekran.Y * 0.21, 105, 190)
+	local R = math.clamp(ekran.Y * 0.21, 105, 190) * (opts.skala or 1)
 	local pos: Vector2 = opts.pozycja or srodekObiektu(opts.przy)
 	local cx = math.clamp(pos.X, R + 6, math.max(R + 6, ekran.X - R - 6))
 	local cy = math.clamp(pos.Y, R + 6, math.max(R + 6, ekran.Y - R - 6))

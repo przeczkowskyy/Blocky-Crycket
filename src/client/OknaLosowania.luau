@@ -153,21 +153,24 @@ function M.beben(warstwa: GuiObject, ramka: any, pola: { any }, wynik: number, o
 		BackgroundColor3 = Color3.fromRGB(12, 10, 16), BorderSizePixel = 0, ZIndex = 42 }, holder)
 	local strip = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 42 }, clip)
 	local cells = {}
+	local plyty = {}
 	for i, p in ipairs(pola) do
 		local c
 		if p.plyta then
 			-- kafel rzadkości na całą szerokość okna, z trzech wycinków tej samej grafiki (824 × 329 px): lewy koniec
-			-- z klejnotem i prawy koniec trzymają proporcje, rozciąga się tylko środek
+			-- z klejnotem i prawy koniec trzymają proporcje, rozciąga się tylko środek. Środek zaczyna się dokładnie pod
+			-- końcem (pętla bębna liczy to z rzeczywistych wymiarów pola) — inaczej między nimi widać ciemną szczelinę.
 			c = new("Frame", { BackgroundTransparency = 1, ZIndex = 42 }, nil)
-			local koniec = (170 / 329) / math.max(0.5, prop * (ox1 - ox0) * 0.98 / ((oy1 - oy0) / R)) -- szerokość końca w ułamku pola
-			new("ImageLabel", { BackgroundTransparency = 1, Image = p.plyta, ImageRectOffset = Vector2.new(168, 0), ImageRectSize = Vector2.new(488, 329),
-				ScaleType = Enum.ScaleType.Stretch, Position = UDim2.fromScale(koniec * 0.9, 0), Size = UDim2.fromScale(1 - koniec * 1.8, 1), ZIndex = 42 }, c)
+			local srodekPlyty = new("ImageLabel", { BackgroundTransparency = 1, Image = p.plyta, ImageRectOffset = Vector2.new(150, 0),
+				ImageRectSize = Vector2.new(524, 329), ScaleType = Enum.ScaleType.Stretch, Position = UDim2.fromScale(0.1, 0), Size = UDim2.fromScale(0.8, 1),
+				ZIndex = 42 }, c)
 			local lewy = new("ImageLabel", { BackgroundTransparency = 1, Image = p.plyta, ImageRectOffset = Vector2.new(0, 0), ImageRectSize = Vector2.new(170, 329),
 				ScaleType = Enum.ScaleType.Stretch, Size = UDim2.fromScale(1, 1), ZIndex = 42 }, c)
 			new("UIAspectRatioConstraint", { AspectRatio = 170 / 329, DominantAxis = Enum.DominantAxis.Height, AspectType = Enum.AspectType.ScaleWithParentSize }, lewy)
 			local prawy = new("ImageLabel", { BackgroundTransparency = 1, Image = p.plyta, ImageRectOffset = Vector2.new(654, 0), ImageRectSize = Vector2.new(170, 329),
 				ScaleType = Enum.ScaleType.Stretch, AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromScale(1, 0), Size = UDim2.fromScale(1, 1), ZIndex = 42 }, c)
 			new("UIAspectRatioConstraint", { AspectRatio = 170 / 329, DominantAxis = Enum.DominantAxis.Height, AspectType = Enum.AspectType.ScaleWithParentSize }, prawy)
+			table.insert(plyty, { pole = c, srodek = srodekPlyty })
 		else
 			c = new("Frame", { BackgroundColor3 = p.kolor, BorderSizePixel = 0, ZIndex = 42 }, nil)
 			new("UICorner", { CornerRadius = UDim.new(0.16, 0) }, c)
@@ -200,6 +203,14 @@ function M.beben(warstwa: GuiObject, ramka: any, pola: { any }, wynik: number, o
 	conn = RunService.RenderStepped:Connect(function()
 		local u = math.clamp((os.clock() - t0) / T, 0, 1)
 		local e = 1 - (1 - u) ^ 4
+		for _, pl in ipairs(plyty) do
+			local rozmiar = pl.pole.AbsoluteSize
+			if rozmiar.X > 0 then
+				-- koniec kafla ma 170/329 wysokości pola; środek wchodzi pod oba końce o 12% ich szerokości
+				local koniec = math.min(0.45, rozmiar.Y * 170 / 329 / rozmiar.X) * 0.88
+				pl.srodek.Position, pl.srodek.Size = UDim2.fromScale(koniec, 0), UDim2.fromScale(1 - 2 * koniec, 1)
+			end
+		end
 		local y = yStart + (yEnd - yStart) * e
 		strip.Position = UDim2.fromScale(0, y)
 		local idx = math.clamp(math.floor(c0 - y * R + 0.5), 1, #pola)
