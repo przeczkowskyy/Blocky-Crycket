@@ -39,6 +39,8 @@
  },
  "rozbiorka": {"materialy": 3},
  "lup": {
+  "wlaczony": true,
+  "_wlaczony": "D-214 (1.12.2026): przełącznik dawnego łupu przedmiotów z walk — false wyłącza losowanie (z potworów zostają składniki kuźni swiat/kuznia, tokeny i Rybki); potem python -B swiat/kowal_proba/dane.py i zbuduj.py --skrypty. Wyłączenie razem z wygaszeniem sklepów (krok 6 planu kuźni).",
   "opis": "Przedmiot z łupu: serwer kowala liczy wygraną z przyrostu atrybutu gracza TokenyKrainy_<kraina> (każda wygrana daje tokeny: zwykły potwór 1–2, rzadki 3–4, strażnik 5–6 — tools/walka/silnik.py). Przyrost spoza 1..maks = wczytanie / zbiór kilku walk — bez losowania.",
   "atrybut_tokenow": "TokenyKrainy_",
   "progi": {"rzadki": 3, "straznik": 5, "maks": 6},

@@ -1,0 +1,443 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Lustro w Pythonie czystej logiki kuźni (zrodla/LogikaKuzni.luau) — te same funkcje i ta sama arytmetyka, żeby
+przypadki wzorcowe z dane.py i losowe wywołania w testach dawały w obu językach identyczne wyniki (D-214).
+
+D = słownik danych z dane.py (to samo, co trafia do DaneKuzni.luau). „dane” = tabela pakietu „kuznia” w profilu
+StanGracza (Sygnaly/DanePakietu):
+    { wersja, skladniki = {id: n}, egzemplarze = [ {uid, id, rzadkosc, statystyki, kraina, kiedy, zaklecie?} ],
+      zalozone = {slot: uid}, odkryte = {id: True}, wykuc, bezEpika, nastepny, bilansTokenow = {kraina: n} }
+Funkcje zmieniające zwracają NOWĄ tabelę (serwer podmienia swoją po udanym zapisie). Losy podaje serwer (Random):
+losy[1] rzadkość, losy[2] przedmiot z puli, losy[2 + i] rzut i-tej statystyki z D["statystyki"], losy[3 + len] dodatkowa.
+"""
+import json
+import math
+
+NIL = "<nil>"
+
+
+def kopia(v):
+    return json.loads(json.dumps(v))
+
+
+def _calkowita(v, lo, hi=None):
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or v != v or math.isinf(v) or math.floor(v) != v or v < lo:
+        return False
+    return hi is None or v <= hi
+
+
+def _liczba(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and not math.isinf(v)
+
+
+def zaokr4(v):
+    return math.floor(v * 10000 + 0.5) / 10000
+
+
+def nowe(D):
+    return {"wersja": D["wersjaDanych"], "skladniki": {}, "egzemplarze": [], "zalozone": {}, "odkryte": {},
+            "wykuc": 0, "bezEpika": 0, "nastepny": 1, "bilansTokenow": {}}
+
+
+def _czysty_egzemplarz(D, e):
+    if not isinstance(e, dict):
+        return None
+    uid, pid, r, k = e.get("uid"), e.get("id"), e.get("rzadkosc"), e.get("kraina")
+    if not isinstance(uid, str) or len(uid) < 1 or len(uid) > 16:
+        return None
+    if not isinstance(pid, str) or pid not in D["przedmioty"]:
+        return None
+    if not isinstance(r, str) or r not in D["rzadkosci"]["kolejnosc"]:
+        return None
+    if not isinstance(k, str) or k not in D["krainy"]:
+        return None
+    st = {}
+    s0 = e.get("statystyki")
+    if isinstance(s0, dict):
+        for s in D["statystyki"]:
+            v = s0.get(s)
+            if _liczba(v) and abs(v) <= 100000:
+                st[s] = v
+    w = {"uid": uid, "id": pid, "rzadkosc": r, "statystyki": st, "kraina": k,
+         "kiedy": e["kiedy"] if _liczba(e.get("kiedy")) else 0}
+    z = e.get("zaklecie")
+    if isinstance(z, dict) and isinstance(z.get("id"), str) and isinstance(z.get("rzadkosc"), str):
+        w["zaklecie"] = {"id": z["id"], "rzadkosc": z["rzadkosc"]}
+    return w
+
+
+def czyste(D, v):
+    w = nowe(D)
+    if not isinstance(v, dict):
+        return w
+    s = v.get("skladniki")
+    if isinstance(s, dict):
+        for S in D["skladniki"]:
+            n = s.get(S["id"])
+            if _calkowita(n, 1, D["skladnikMaks"]):
+                w["skladniki"][S["id"]] = n
+    uidy = {}
+    lista = v.get("egzemplarze")
+    if isinstance(lista, list):
+        for e in lista:
+            c = _czysty_egzemplarz(D, e)
+            if c is not None and c["uid"] not in uidy and len(w["egzemplarze"]) < D["egzemplarzeMaks"]:
+                uidy[c["uid"]] = c
+                w["egzemplarze"].append(c)
+    z = v.get("zalozone")
+    if isinstance(z, dict):
+        for slot in D["sloty"]:
+            uid = z.get(slot)
+            e = uidy.get(uid) if isinstance(uid, str) else None
+            if e is not None and D["przedmioty"][e["id"]]["slot"] == slot:
+                w["zalozone"][slot] = uid
+    o = v.get("odkryte")
+    if isinstance(o, dict):
+        for pid, x in o.items():
+            if isinstance(pid, str) and pid in D["przedmioty"] and x is True:
+                w["odkryte"][pid] = True
+    for pole in ("wykuc", "bezEpika"):
+        if _calkowita(v.get(pole), 0, 1000000000):
+            w[pole] = v[pole]
+    if _calkowita(v.get("nastepny"), 1, 1000000000):
+        w["nastepny"] = v["nastepny"]
+    b = v.get("bilansTokenow")
+    if isinstance(b, dict):
+        for k in D["kolejnoscKrain"]:
+            n = b.get(k)
+            if _calkowita(n, -1000000) and n <= 1000000 and n != 0:
+                w["bilansTokenow"][k] = n
+    return w
+
+
+# ------------------------------------------------------------------------------------------------ łup i składniki
+def lup_skladnikow(D, gatunek, wynik, los):
+    if wynik != "wygrana" or not isinstance(gatunek, str):
+        return None, 0
+    sid = D["gatunki"].get(gatunek)
+    if sid is None:
+        return None, 0
+    G = D["lup"][D["skladnikPoId"][sid]["ranga"]]
+    ile = G["sztuk"] + (1 if los < G["szansaDrugiej"] else 0)
+    return sid, ile
+
+
+def dodaj_skladniki(D, dane, wsad):
+    w = kopia(dane)
+    for S in D["skladniki"]:
+        n = wsad.get(S["id"]) if isinstance(wsad, dict) else None
+        if _calkowita(n, 1):
+            w["skladniki"][S["id"]] = min(D["skladnikMaks"], w["skladniki"].get(S["id"], 0) + n)
+    return w
+
+
+def tokeny_dostepne(D, atrybuty, dane):
+    w = {}
+    for k in D["kolejnoscKrain"]:
+        a = atrybuty.get(k) if isinstance(atrybuty, dict) else None
+        a = math.floor(a) if _liczba(a) else 0
+        w[k] = max(0, a + dane["bilansTokenow"].get(k, 0))
+    return w
+
+
+# ------------------------------------------------------------------------------------------------ wsad i szczęście
+def sprawdz_wsad(D, wsad):
+    G = D["granice"]
+    if not isinstance(wsad, dict):
+        return False, "zly_wsad", 0
+    kluczy, razem = 0, 0
+    for k, n in wsad.items():
+        kluczy += 1
+        if kluczy > 32:
+            return False, "zly_wsad", 0
+        if not isinstance(k, str) or k not in D["skladnikPoId"]:
+            return False, "nieznany_skladnik", 0
+        if isinstance(n, bool) or not isinstance(n, (int, float)) or n != n or (not math.isinf(n) and math.floor(n) != n) or n < 1:
+            return False, "zla_liczba", 0
+        if n > G["stos"]:
+            return False, "za_duzy_stos", 0
+        razem += n
+    if razem < G["min"]:
+        return False, "za_malo", razem
+    if razem > G["max"]:
+        return False, "za_duzo", razem
+    if kluczy > G["sloty"]:
+        return False, "za_duzo_slotow", razem
+    return True, "ok", razem
+
+
+def kraina_wykucia(D, kraina, wsad):
+    if isinstance(kraina, str):
+        return kraina if kraina in D["krainy"] else None
+    if kraina is not None:
+        return None
+    ile = {}
+    for S in D["skladniki"]:
+        n = wsad.get(S["id"])
+        if n is not None:
+            ile[S["kraina"]] = ile.get(S["kraina"], 0) + n
+    best, bestn = None, 0
+    for k in D["kolejnoscKrain"]:
+        if ile.get(k, 0) > bestn:
+            best, bestn = k, ile[k]
+    return best
+
+
+def szczescie(D, kraina, wsad):
+    nr = D["krainy"][kraina]["nr"]
+    L = 0
+    for S in D["skladniki"]:
+        n = wsad.get(S["id"])
+        if n is not None:
+            v = S["szczescie"]
+            if D["krainy"][S["kraina"]]["nr"] < nr:
+                v = v * D["mnoznikNizszejKrainy"]
+            L = L + n * v
+    return L
+
+
+def szanse_z_tabeli(D, L):
+    T = D["szanse"]["tabela"]
+    n = len(T)
+    if L <= T[0][0]:
+        w = list(T[0][1:5])
+    elif L >= T[n - 1][0]:
+        w = list(T[n - 1][1:5])
+    else:
+        w = list(T[0][1:5])
+        for i in range(n - 1):
+            a, b = T[i], T[i + 1]
+            if a[0] <= L < b[0]:
+                t = (L - a[0]) / (b[0] - a[0])
+                w = [a[j] + (b[j] - a[j]) * t for j in range(1, 5)]
+                break
+    c, r, e, l = w
+    u = 0
+    U = D["szanse"]["unique"]
+    if U["aktywne"] and L >= U["od"]:
+        u = U["procent"]
+        c = max(0, c - u)
+    suma = c + r + e + l + u
+    return {"common": c * 100 / suma, "rare": r * 100 / suma, "epic": e * 100 / suma, "legendary": l * 100 / suma,
+            "unique": u * 100 / suma}
+
+
+def ranga(D, r):
+    return D["rzadkosci"]["kolejnosc"].index(r) + 1
+
+
+def gwarancja(D, dane):
+    O = D["ochrona"]
+    if dane["wykuc"] == 0 and O["pierwszeWykucie"] is not None:
+        return O["pierwszeWykucie"]
+    if dane["bezEpika"] >= O["bezEpikaMaks"]:
+        return O["gwarancjaPoLimicie"]
+    return None
+
+
+def szanse_z_gwarancja(D, s, gw):
+    w = dict(s)
+    if gw is None:
+        return w
+    przed = 0
+    for r in D["rzadkosci"]["kolejnosc"]:
+        if r == gw:
+            w[r] = s[r] + przed
+            break
+        przed = przed + s[r]
+        w[r] = 0
+    return w
+
+
+def losuj_rzadkosc(D, szanse, los):
+    x = los * 100
+    acc = 0
+    ostatnia = None
+    for r in D["rzadkosci"]["kolejnosc"]:
+        p = szanse.get(r, 0)
+        if p > 0:
+            ostatnia = r
+            acc = acc + p
+            if x < acc:
+                return r
+    return ostatnia or D["rzadkosci"]["kolejnosc"][0]
+
+
+def pula(D, klasa, slot, kraina):
+    K = D["pule"].get(klasa)
+    S = K and K.get(slot)
+    return list(S.get(kraina, [])) if S else []
+
+
+def rzut_statystyk(D, pid, r, kraina, losy):
+    P = D["przedmioty"][pid]
+    R = D["rzadkosci"][r]
+    Z = D["rzut"]
+    w = {}
+    n = len(D["statystyki"])
+    for i in range(1, n + 1):
+        s = D["statystyki"][i - 1]
+        b = P["baza"].get(s)
+        if b is not None and b != 0:
+            rz = Z["min"] + losy[2 + i - 1] * (Z["max"] - Z["min"])
+            if s == "tarcza":
+                pp = b * 100
+                w[s] = max(Z["najmniej"], math.floor(pp * R["mnoznik"] * rz + 0.5)) / 100
+            else:
+                w[s] = max(Z["najmniej"], math.floor(b * R["mnoznik"] * rz + 0.5))
+    if R["dodatkowe"] > 0:
+        lista = D["dodatkowa"]["statystyki"]
+        j = min(len(lista), math.floor(losy[3 + n - 1] * len(lista)) + 1)
+        s = lista[j - 1]
+        w[s] = w.get(s, 0) + D["dodatkowa"]["wartosc"][kraina] * R["mnoznikDodatkowej"]
+    return w
+
+
+# ------------------------------------------------------------------------------------------------ wykucie
+def ocena(D, dane, kraina, wsad):
+    ok, powod, _razem = sprawdz_wsad(D, wsad)
+    if not ok:
+        return False, powod
+    k = kraina_wykucia(D, kraina, wsad)
+    if k is None:
+        return False, "zla_kraina"
+    L = szczescie(D, k, wsad)
+    gw = gwarancja(D, dane)
+    w = {"kraina": k, "szczescie": L, "koszt": D["koszty"]["wykucie"][k],
+         "szanse": szanse_z_gwarancja(D, szanse_z_tabeli(D, L), gw)}
+    if gw is not None:
+        w["gwarancja"] = gw
+    return True, w
+
+
+def plan(D, dane, klasa, kraina, slot, wsad, tokeny):
+    if not isinstance(klasa, str) or klasa not in D["pule"]:
+        return False, "zla_klasa"
+    ok, o = ocena(D, dane, kraina, wsad)
+    if not ok:
+        return False, o
+    if not isinstance(slot, str) or slot not in D["sloty"]:
+        return False, "zly_slot"
+    for S in D["skladniki"]:
+        n = wsad.get(S["id"])
+        if n is not None and n > dane["skladniki"].get(S["id"], 0):
+            return False, "brak_skladnikow"
+    k = o["kraina"]
+    if tokeny.get(k, 0) < D["granice"]["tokenNaWykucie"]:
+        return False, "brak_tokenu"
+    p = pula(D, klasa, slot, k)
+    if len(p) == 0:
+        return False, "pusta_pula"
+    if len(dane["egzemplarze"]) >= D["egzemplarzeMaks"]:
+        return False, "pelno"
+    o["slot"] = slot
+    o["pula"] = p
+    return True, o
+
+
+def wykonaj(D, dane, pl, wsad, losy, kiedy):
+    w = kopia(dane)
+    for S in D["skladniki"]:
+        n = wsad.get(S["id"])
+        if n is not None:
+            zost = w["skladniki"].get(S["id"], 0) - n
+            if zost > 0:
+                w["skladniki"][S["id"]] = zost
+            else:
+                w["skladniki"].pop(S["id"], None)
+    k = pl["kraina"]
+    b = w["bilansTokenow"].get(k, 0) - D["granice"]["tokenNaWykucie"]
+    if b != 0:
+        w["bilansTokenow"][k] = b
+    else:
+        w["bilansTokenow"].pop(k, None)
+    r = losuj_rzadkosc(D, pl["szanse"], losy[0])
+    p = pl["pula"]
+    pid = p[min(len(p), math.floor(losy[1] * len(p)) + 1) - 1]
+    e = {"uid": "K%d" % w["nastepny"], "id": pid, "rzadkosc": r, "statystyki": rzut_statystyk(D, pid, r, k, losy),
+         "kraina": k, "kiedy": kiedy}
+    w["nastepny"] += 1
+    w["egzemplarze"].append(e)
+    nowy = not w["odkryte"].get(pid, False)
+    w["odkryte"][pid] = True
+    w["wykuc"] += 1
+    if ranga(D, r) >= ranga(D, D["ochrona"]["gwarancjaPoLimicie"]):
+        w["bezEpika"] = 0
+    else:
+        w["bezEpika"] += 1
+    return w, e, nowy
+
+
+# ------------------------------------------------------------------------------------------------ zakładanie i walka
+def egzemplarz(dane, uid):
+    for e in dane["egzemplarze"]:
+        if e["uid"] == uid:
+            return e
+    return None
+
+
+def zaloz(D, dane, klasa, poziom, uid):
+    if not isinstance(uid, str):
+        return False, "nie_masz"
+    e = egzemplarz(dane, uid)
+    if e is None:
+        return False, "nie_masz"
+    P = D["przedmioty"][e["id"]]
+    if P["klasa"] != klasa:
+        return False, "zla_klasa"
+    if poziom < P["poziom"]:
+        return False, "za_niski_poziom"
+    w = kopia(dane)
+    w["zalozone"][P["slot"]] = uid
+    return True, w
+
+
+def zdejmij(D, dane, cel):
+    w = kopia(dane)
+    bylo = False
+    for slot in D["sloty"]:
+        uid = w["zalozone"].get(slot)
+        if uid is not None and (uid == cel or slot == cel):
+            del w["zalozone"][slot]
+            bylo = True
+    if not bylo:
+        return False, "nie_zalozony"
+    return True, w
+
+
+BOJOWE = ("bron", "pancerz")
+
+
+def mod(D, dane, klasa, kowal_sloty, kowal_bez_tarczy, blok):
+    suma = {}
+    for slot in D["sloty"]:
+        uid = dane["zalozone"].get(slot)
+        e = egzemplarz(dane, uid) if uid is not None else None
+        P = D["przedmioty"].get(e["id"]) if e is not None else None
+        if P is not None and P["klasa"] == klasa and P["slot"] == slot:
+            ks = kowal_sloty.get(slot) or {}
+            for s in D["statystyki"]:
+                v = e["statystyki"].get(s)
+                if v is not None:
+                    suma[s] = suma.get(s, 0) + v
+                v = ks.get(s)
+                if v is not None:
+                    suma[s] = suma.get(s, 0) - v
+            if slot == "OffHand" and kowal_bez_tarczy:
+                suma["tarcza"] = suma.get("tarcza", 0) + blok
+    w, st, jest = {}, {}, False
+    for s in D["statystyki"]:
+        v = suma.get(s, 0)
+        if s == "tarcza":
+            v = zaokr4(v)
+            if v != 0:
+                w[s] = v
+        elif s in BOJOWE:
+            if v != 0:
+                w[s] = v
+        elif v != 0:
+            st[s] = v
+            jest = True
+    if jest:
+        w["statystyki"] = st
+    return w

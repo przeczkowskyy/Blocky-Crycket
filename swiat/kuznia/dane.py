@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Generator danych kuźni (swiat/kuznia, D-214) — z ustawienia.json i katalogu kowala (swiat/kowal_proba/dane.py →
+przedmioty z katalogów swiat/postacie/*sklep*.json; tylko odczyt).
+
+    python -B swiat/kuznia/dane.py            # zapisuje zrodla/DaneKuzni.luau
+    python -B swiat/kuznia/dane.py --sprawdz  # tylko sprawdza, czy plik jest aktualny (kod 1, gdy nie)
+
+Pula wykuwania: przedmioty kowala stopni las / bagno / dzungla (bez stopnia startowego — zestaw startowy klasy gracz
+ma od początku), klasa × slot × kraina. Co sprawdza (błąd = BladDanych): 15 składników, każdy gatunek ma dokładnie
+jeden składnik i istnieje w danych potworów krain (DanePotworow*.luau), znane krainy, rangi i sloty, tabela szans
+rośnie w szczęściu, koszty dodatnie. Przypadki wzorcowe liczy lustro logika_kuzni.py — LogikaKuzni.luau sprawdza je
+w Studio (atrybut ZgodnoscLogiki) i w testach (luau_mini).
+"""
+import hashlib
+import importlib.util
+import json
+import os
+import random
+import re
+import sys
+
+sys.dont_write_bytecode = True
+TU = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(TU))
+if TU not in sys.path:
+    sys.path.insert(0, TU)
+import logika_kuzni as LK  # noqa: E402
+
+ZRODLA = os.path.join(TU, "zrodla")
+PLIK_DANYCH = os.path.join(ZRODLA, "DaneKuzni.luau")
+KOWAL = os.path.join(REPO, "swiat", "kowal_proba")
+POTWORY = [os.path.join(REPO, "swiat", "las_pas_gra", "zrodla", "DanePotworowPasa.luau"),
+           os.path.join(REPO, "swiat", "bagno_pas_gra", "zrodla", "DanePotworowBagna.luau"),
+           os.path.join(REPO, "swiat", "dzungla_pas_gra", "zrodla", "DanePotworowDzungli.luau")]
+RANGI = ("zwykly", "rzadki", "straznik")
+NIL = LK.NIL
+
+
+class BladDanych(Exception):
+    pass
+
+
+def _modul(nazwa, sciezka):
+    if nazwa in sys.modules:
+        return sys.modules[nazwa]
+    spec = importlib.util.spec_from_file_location(nazwa, sciezka)
+    m = importlib.util.module_from_spec(spec)
+    sys.modules[nazwa] = m
+    spec.loader.exec_module(m)
+    return m
+
+
+def kowal():
+    """Moduł dane.py kowala (katalog przedmiotów i zapis Luau) — pod własną nazwą, bez kolizji z tym plikiem."""
+    if KOWAL not in sys.path:
+        sys.path.append(KOWAL)
+    return _modul("dane_kowala_dla_kuzni", os.path.join(KOWAL, "dane.py"))
+
+
+def ustawienia():
+    with open(os.path.join(TU, "ustawienia.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def gatunki_potworow():
+    """Identyfikatory gatunków z danych potworów krain (klucze tabeli gatunki = { id = { nazwa = …"""
+    wynik = set()
+    for p in POTWORY:
+        with open(p, encoding="utf-8") as f:
+            tekst = f.read()
+        wynik |= set(re.findall(r"^\t\t([a-z_]+) = \{ nazwa = ", tekst, re.M))
+    return wynik
+
+
+def podstawa():
+    U = ustawienia()
+    DK = kowal()
+    UK = DK.ustawienia()
+    P, _czesci, _klasy = DK.przedmioty(UK, DK.katalog(), DK.katalog_sklepu())
+    krainy = U["krainy"]
+    kolejnosc_krain = sorted(krainy, key=lambda k: krainy[k]["nr"])
+    if [krainy[k]["nr"] for k in kolejnosc_krain] != list(range(1, len(krainy) + 1)):
+        raise BladDanych("krainy: numery 1..n bez przerw")
+    sloty = U["sloty"]
+    # składniki
+    sk = U["skladniki"]
+    if len(sk) != 15 or len({s["id"] for s in sk}) != 15 or len({s["gatunek"] for s in sk}) != 15:
+        raise BladDanych("składniki: 15 różnych id i 15 różnych gatunków")
+    znane = gatunki_potworow()
+    for s in sk:
+        if s["kraina"] not in krainy or s["ranga"] not in RANGI:
+            raise BladDanych("składnik %s: kraina albo ranga spoza ustawień" % s["id"])
+        if s["gatunek"] not in znane:
+            raise BladDanych("składnik %s: gatunek %s nie istnieje w danych potworów" % (s["id"], s["gatunek"]))
+    skladniki = [{"id": s["id"], "nazwa": s["nazwa"], "gatunek": s["gatunek"], "kraina": s["kraina"],
+                  "ranga": s["ranga"], "szczescie": U["szczescie"][s["ranga"]]} for s in sk]
+    skladniki.sort(key=lambda s: (krainy[s["kraina"]]["nr"], RANGI.index(s["ranga"])))
+    # pula: przedmioty kowala stopni krain, klasa × slot × kraina
+    przedmioty, pule, katalog = {}, {}, {}
+    for pid, p in sorted(P.items(), key=lambda kv: (kv[1]["klasa"], kv[1]["nrStopnia"], sloty.index(kv[1]["slot"])
+                                                    if kv[1]["slot"] in sloty else 99, kv[1]["poziom"], kv[0])):
+        if p["stopien"] not in krainy:
+            continue  # stopień startowy (pulaBezStartowych)
+        if p["slot"] not in sloty:
+            raise BladDanych("przedmiot %s: slot %s spoza ustawień" % (pid, p["slot"]))
+        przedmioty[pid] = {"id": pid, "nazwa": p["nazwa"], "slot": p["slot"], "klasa": p["klasa"],
+                           "kraina": p["stopien"], "poziom": p["poziom"], "baza": dict(p["baza"])}
+        pule.setdefault(p["klasa"], {}).setdefault(p["slot"], {}).setdefault(p["stopien"], []).append(pid)
+        katalog.setdefault(p["klasa"], []).append(pid)
+    staty = [s[0] for s in UK["statystyki"]]
+    for s in U["dodatkowa"]["statystyki"]:
+        if s not in staty:
+            raise BladDanych("dodatkowa statystyka %s spoza statystyk kowala" % s)
+    T = U["szanse"]["tabela"]
+    for i in range(1, len(T)):
+        if T[i][0] <= T[i - 1][0]:
+            raise BladDanych("szanse.tabela: szczęście rośnie")
+    for k in krainy:
+        if U["koszty"]["wykucie"].get(k, 0) < 1:
+            raise BladDanych("koszty.wykucie.%s ≥ 1" % k)
+    R = U["rzadkosci"]
+    D = {
+        "wersja": 1, "status": U["status"], "decyzja": U["decyzja"], "kontener": U["kontener"], "prefiks": U["prefiks"],
+        "wersjaDanych": U["wersjaDanych"],
+        "zdalne": dict(U["zdalne"]),
+        "stan": dict(U["stan"]),
+        "kowal": dict(U["kowal"]),
+        "kontenery": list(U["kontenery_walk"]["kontenery"]), "sygnalWyniku": U["kontenery_walk"]["sygnal"],
+        "granice": dict(U["granice"]),
+        "lup": {r: dict(U["lup"][r]) for r in RANGI},
+        "szczescie": dict(U["szczescie"]),
+        "mnoznikNizszejKrainy": U["mnoznik_nizszej_krainy"],
+        "krainy": {k: {"nr": v["nr"], "nazwa": v["nazwa"]} for k, v in krainy.items()},
+        "kolejnoscKrain": kolejnosc_krain,
+        "skladniki": skladniki,
+        "skladnikPoId": {s["id"]: s for s in skladniki},
+        "gatunki": {s["gatunek"]: s["id"] for s in skladniki},
+        "sloty": list(sloty),
+        "zakladki": U["zakladki"],
+        "klasyGracza": dict(UK["klasy_gracza"]), "klasaDomyslna": UK["klasa_domyslna"],
+        "przedmioty": przedmioty, "pule": pule, "katalog": katalog,
+        "statystyki": staty,
+        "koszty": U["koszty"],
+        "szanse": U["szanse"],
+        "ochrona": dict(U["ochrona"]),
+        "rzadkosci": {"kolejnosc": list(R["kolejnosc"]), **{r: dict(R[r]) for r in R["kolejnosc"]}},
+        "rzut": dict(U["rzut"]),
+        "dodatkowa": U["dodatkowa"],
+        "limity": dict(U["limity"]),
+        "egzemplarzeMaks": U["egzemplarzeMaks"], "skladnikMaks": U["skladnikMaks"],
+        "testy": dict(U["testy"]),
+        "teksty": dict(U["teksty"]),
+    }
+    D["szanse"] = {"tabela": U["szanse"]["tabela"], "unique": dict(U["szanse"]["unique"])}
+    return D
+
+
+# ------------------------------------------------------------------------------------------------ przypadki wzorcowe
+def _nil(v):
+    if v is None:
+        return NIL
+    if isinstance(v, (list, tuple)):
+        return [_nil(x) for x in v]
+    if isinstance(v, dict):
+        return {k: _nil(x) for k, x in v.items() if x is not None}
+    return v
+
+
+FUNKCJE = {
+    "czyste": LK.czyste, "lupSkladnikow": LK.lup_skladnikow, "dodajSkladniki": LK.dodaj_skladniki,
+    "tokenyDostepne": LK.tokeny_dostepne, "sprawdzWsad": LK.sprawdz_wsad, "krainaWykucia": LK.kraina_wykucia,
+    "szczescie": LK.szczescie, "szanseZTabeli": LK.szanse_z_tabeli, "gwarancja": LK.gwarancja,
+    "szanseZGwarancja": LK.szanse_z_gwarancja, "losujRzadkosc": LK.losuj_rzadkosc, "pula": LK.pula,
+    "rzutStatystyk": LK.rzut_statystyk, "ocena": LK.ocena, "plan": LK.plan, "wykonaj": LK.wykonaj,
+    "zaloz": LK.zaloz, "zdejmij": LK.zdejmij, "mod": LK.mod,
+}
+
+
+def wywolaj(D, f, args):
+    w = FUNKCJE[f](D, *args)
+    return list(w) if isinstance(w, tuple) else [w]
+
+
+def przypadki(D):
+    los = random.Random(214)
+    c = []
+
+    def dodaj(f, *args):
+        c.append({"f": f, "a": _nil(list(args)), "w": _nil(wywolaj(D, f, list(args)))})
+
+    ids = [s["id"] for s in D["skladniki"]]
+    las, bag, dz = (ids[0:5], ids[5:10], ids[10:15])
+    nowe = LK.nowe(D)
+    pelne = LK.dodaj_skladniki(D, nowe, {i: 8 for i in ids})
+    tok = {"las": 3, "bagno": 2, "dzungla": 1}
+    # łup składników
+    for g in list(D["gatunki"])[:15]:
+        dodaj("lupSkladnikow", g, "wygrana", 0.3)
+        dodaj("lupSkladnikow", g, "wygrana", 0.7)
+    dodaj("lupSkladnikow", "lesny_slime", "przegrana", 0.1)
+    dodaj("lupSkladnikow", "nieznany", "wygrana", 0.1)
+    dodaj("dodajSkladniki", nowe, {las[0]: 2, bag[4]: 3, "zly": 5})
+    dodaj("tokenyDostepne", {"las": 4, "bagno": 0}, dict(nowe, bilansTokenow={"las": -1, "dzungla": 2}))
+    # wsad
+    wsady = [
+        {las[0]: 4}, {las[0]: 3}, {las[0]: 4, las[1]: 4, las[2]: 4, las[3]: 4},
+        {las[0]: 4, las[1]: 4, las[2]: 4, las[3]: 4, las[4]: 1}, {las[0]: 5}, {las[0]: 2.5, las[1]: 2},
+        {"rzadkosc": 4}, {las[0]: 1, las[1]: 1, las[2]: 1, las[3]: 1, las[4]: 1}, {las[0]: 0, las[1]: 4},
+        {las[4]: 4, bag[4]: 4, dz[4]: 4, dz[3]: 4}, {bag[0]: 2, dz[1]: 2},
+    ]
+    for w in wsady:
+        dodaj("sprawdzWsad", w)
+    dodaj("sprawdzWsad", "nie tabela")
+    for k in ("las", "bagno", "dzungla", "pustynia", None):
+        for w in ({las[0]: 2, bag[0]: 2}, {dz[4]: 4, las[4]: 4}, {bag[1]: 3, dz[0]: 3, las[0]: 1}):
+            dodaj("krainaWykucia", k, w)
+    for k in ("las", "bagno", "dzungla"):
+        for w in ({las[4]: 4, bag[4]: 4, dz[4]: 4, dz[3]: 4}, {las[0]: 4}, {bag[3]: 4, las[3]: 4}):
+            dodaj("szczescie", k, w)
+    for x in (0, 4, 5, 10, 16, 30, 48, 72.5, 96, 150, 192, 400):
+        dodaj("szanseZTabeli", x)
+    for st in ({"wykuc": 0, "bezEpika": 0}, {"wykuc": 3, "bezEpika": 9}, {"wykuc": 12, "bezEpika": 10}):
+        dodaj("gwarancja", dict(nowe, **st))
+    s16 = LK.szanse_z_tabeli(D, 16)
+    for gw in (None, "rare", "epic"):
+        dodaj("szanseZGwarancja", s16, gw)
+    for x in (0, 0.5, 0.66, 0.7, 0.8799, 0.88, 0.99, 0.999999):
+        dodaj("losujRzadkosc", s16, x)
+    dodaj("losujRzadkosc", LK.szanse_z_gwarancja(D, s16, "epic"), 0.1)
+    for kl in D["pule"]:
+        for slot in D["sloty"]:
+            dodaj("pula", kl, slot, "las")
+    dodaj("pula", "nikt", "Weapon", "las")
+    pids = sorted(D["przedmioty"])
+    for i in range(24):
+        pid = pids[(i * 7) % len(pids)]
+        r = D["rzadkosci"]["kolejnosc"][i % 5]
+        losy = [los.random() for _ in range(4 + len(D["statystyki"]))]
+        dodaj("rzutStatystyk", pid, r, D["kolejnoscKrain"][i % 3], losy)
+    # ocena, plan, wykonaj
+    dodaj("ocena", nowe, "las", {las[0]: 4})
+    dodaj("ocena", pelne, "dzungla", {las[4]: 4, dz[4]: 4})
+    dodaj("ocena", pelne, "pustynia", {las[4]: 4})
+    dodaj("ocena", pelne, "las", {las[4]: 3})
+    kl = sorted(D["pule"])[0]
+    proby = [
+        (pelne, kl, "las", "Weapon", {las[0]: 4, las[3]: 4}, tok),
+        (pelne, kl, "dzungla", "Helmet", {dz[4]: 4, las[4]: 4, bag[4]: 2}, tok),
+        (nowe, kl, "las", "Weapon", {las[0]: 4}, tok),
+        (pelne, kl, "las", "Nogi", {las[0]: 4}, tok),
+        (pelne, kl, "bagno", "Weapon", {las[0]: 4}, {"las": 1}),
+        (pelne, "nikt", "las", "Weapon", {las[0]: 4}, tok),
+        (pelne, kl, "las", "Weapon", {las[0]: 2}, tok),
+    ]
+    for dane, k_, kr, slot, w, t in proby:
+        dodaj("plan", dane, k_, kr, slot, w, t)
+    for i, (kr, slot, w) in enumerate([("las", "Weapon", {las[0]: 4, las[3]: 4}),
+                                       ("dzungla", "Chest", {dz[4]: 4, dz[3]: 4, las[4]: 4, bag[4]: 4}),
+                                       ("bagno", "Belt", {bag[0]: 4, bag[1]: 1})]):
+        for dane in (pelne, dict(pelne, wykuc=5, bezEpika=10, nastepny=7), dict(pelne, wykuc=2, bezEpika=1)):
+            ok, pl = LK.plan(D, dane, kl, kr, slot, w, tok)
+            if not ok:
+                raise BladDanych("przypadek wykonaj: plan odrzucony (%s)" % pl)
+            losy = [los.random() for _ in range(4 + len(D["statystyki"]))]
+            dodaj("wykonaj", dane, pl, w, losy, 1764600000 + i)
+    # zakładanie i walka
+    ok, pl = LK.plan(D, pelne, kl, "las", "Weapon", {las[0]: 4, las[3]: 4}, tok)
+    d1, e1, _n = LK.wykonaj(D, pelne, pl, {las[0]: 4, las[3]: 4}, [0.95, 0.2] + [0.5] * 9, 1)
+    ok, pl = LK.plan(D, d1, kl, "las", "OffHand", {las[1]: 4}, tok)
+    if ok:
+        d1, e2, _n = LK.wykonaj(D, d1, pl, {las[1]: 4}, [0.99, 0.0] + [0.9] * 9, 2)
+    for poziom in (1, 50):
+        dodaj("zaloz", d1, kl, poziom, e1["uid"])
+    dodaj("zaloz", d1, "inna", 50, e1["uid"])
+    dodaj("zaloz", d1, kl, 50, "K999")
+    dodaj("zaloz", d1, kl, 50, 7)
+    zal = dict(d1, zalozone={D["przedmioty"][e["id"]]["slot"]: e["uid"] for e in d1["egzemplarze"]})
+    dodaj("zdejmij", zal, e1["uid"])
+    dodaj("zdejmij", zal, "OffHand")
+    dodaj("zdejmij", zal, "Helmet")
+    for ks, bez in (({}, False), ({"Weapon": {"bron": 2, "Strength": 1}}, False), ({}, True),
+                    ({"Weapon": {"bron": 9}, "OffHand": {"tarcza": 0.02, "Constitution": 1}}, False)):
+        dodaj("mod", zal, kl, ks, bez, 0.2828)
+    dodaj("mod", zal, "inna", {}, True, 0.2828)
+    # czyste: dobre, zepsute, nadmiar
+    dodaj("czyste", zal)
+    dodaj("czyste", None)
+    dodaj("czyste", {"skladniki": {las[0]: 3, "x": 2, las[1]: -1, las[2]: 1.5}, "egzemplarze": [
+        e1, {"uid": "Z", "id": "nie_ma", "rzadkosc": "rare", "kraina": "las"}, dict(e1),
+        {"uid": "Y", "id": e1["id"], "rzadkosc": "mityczna", "kraina": "las"},
+        dict(e1, uid="Q", statystyki={"bron": "x", "Luck": 2}, zaklecie={"id": "trucizna", "rzadkosc": "rare"})],
+        "zalozone": {"Weapon": e1["uid"], "Helmet": "Q", "OffHand": "brak"}, "odkryte": {e1["id"]: True, "x": True},
+        "wykuc": -1, "bezEpika": 3, "nastepny": 0, "bilansTokenow": {"las": 2, "bagno": 0, "x": 4}})
+    return c
+
+
+def dane_z_przypadkami():
+    D = podstawa()
+    D["przypadki"] = przypadki(D)
+    bez = {k: v for k, v in D.items() if k != "skrot"}
+    D["skrot"] = hashlib.sha1(json.dumps(bez, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
+    return D
+
+
+def luau_danych(D):
+    DK = kowal()
+    naglowek = ("--[[\n\tDaneKuzni — WYGENEROWANE przez swiat/kuznia/dane.py z ustawienia.json i katalogu kowala\n"
+                "\t(swiat/kowal_proba/dane.py). NIE EDYTUJ RĘCZNIE: zmień źródło i uruchom python -B swiat/kuznia/dane.py\n"
+                "\t(testy i zbuduj.py --sucho pilnują aktualności). D-214, liczby robocze (status propozycja).\n]]\n")
+    return naglowek + DK.STRAZNIK + DK._luau(D) + "\n"
+
+
+def zapisz():
+    D = dane_z_przypadkami()
+    tekst = luau_danych(D)
+    os.makedirs(ZRODLA, exist_ok=True)
+    with open(PLIK_DANYCH, "w", encoding="utf-8", newline="\n") as f:
+        f.write(tekst)
+    return D
+
+
+def aktualny():
+    D = dane_z_przypadkami()
+    tekst = luau_danych(D)
+    if not os.path.isfile(PLIK_DANYCH):
+        return False, D
+    with open(PLIK_DANYCH, encoding="utf-8") as f:
+        return f.read() == tekst, D
+
+
+def main(argv):
+    for strumien in (sys.stdout, sys.stderr):
+        if hasattr(strumien, "reconfigure"):
+            strumien.reconfigure(encoding="utf-8")
+    try:
+        if "--sprawdz" in argv:
+            ok, D = aktualny()
+            print("dane kuźni: %s (skrót %s)" % ("aktualne" if ok else "NIEAKTUALNE", D["skrot"]))
+            return 0 if ok else 1
+        D = zapisz()
+    except BladDanych as e:
+        print("BŁĄD DANYCH:", e)
+        return 2
+    pule = {k: sum(len(x) for s in v.values() for x in s.values()) for k, v in D["pule"].items()}
+    print("zapisano: swiat/kuznia/zrodla/DaneKuzni.luau (skrót %s)" % D["skrot"])
+    print("  składników %d, przedmiotów w puli %d (%s), przypadków wzorcowych %d"
+          % (len(D["skladniki"]), len(D["przedmioty"]), ", ".join("%s %d" % kv for kv in sorted(pule.items())),
+             len(D["przypadki"])))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

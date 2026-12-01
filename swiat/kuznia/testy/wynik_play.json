@@ -1,0 +1,676 @@
+{
+ "czekaj": {
+  "ok": true,
+  "zapis": "wyłączony (próba gry)",
+  "zgodnosc": "ok 179",
+  "poziom": 1,
+  "walki": 3,
+  "rybki": 0,
+  "scenka": true,
+  "rf": "RemoteFunction"
+ },
+ "lup": {
+  "przed": 0,
+  "profil": 2,
+  "poPrzegranej": 2,
+  "po": 2,
+  "ostatni": "gracz:lesny_slime:kula_slime+2"
+ },
+ "haczyki": {
+  "tokeny": {
+   "las": 2,
+   "dzungla": 0,
+   "bagno": 1
+  },
+  "rybki": 0,
+  "skladniki": {
+   "serce_gaju": 4,
+   "mech_trolla": 4,
+   "pecherz_rechotka": 4,
+   "komin_ropuchy": 4,
+   "kula_slime": 12,
+   "kiel_wilka": 4,
+   "grzybek_muchomornika": 4
+  }
+ },
+ "stan": {
+  "ok": true,
+  "tokeny": {
+   "las": 2,
+   "dzungla": 0,
+   "bagno": 1
+  },
+  "gwarancja": "rare",
+  "tabela": [
+   {
+    "legendary": 0.03,
+    "common": 85,
+    "epic": 3,
+    "L": 4,
+    "rare": 12
+   },
+   {
+    "legendary": 0.5,
+    "common": 66,
+    "epic": 11.5,
+    "L": 16,
+    "rare": 22
+   },
+   {
+    "legendary": 2,
+    "common": 39,
+    "epic": 26,
+    "L": 48,
+    "rare": 33
+   },
+   {
+    "legendary": 5,
+    "common": 22,
+    "epic": 40,
+    "L": 96,
+    "rare": 33
+   },
+   {
+    "legendary": 8,
+    "common": 10,
+    "epic": 52,
+    "L": 192,
+    "rare": 30
+   }
+  ],
+  "skladniki": [
+   {
+    "kraina": "las",
+    "szczescie": 1,
+    "ile": 12,
+    "nazwa": "Kula slime'a",
+    "id": "kula_slime",
+    "ranga": "zwykly"
+   },
+   {
+    "kraina": "las",
+    "szczescie": 1,
+    "ile": 4,
+    "nazwa": "Grzybek muchomornika",
+    "id": "grzybek_muchomornika",
+    "ranga": "zwykly"
+   },
+   {
+    "kraina": "las",
+    "szczescie": 1,
+    "ile": 4,
+    "nazwa": "Kieł wilka",
+    "id": "kiel_wilka",
+    "ranga": "zwykly"
+   },
+   {
+    "kraina": "las",
+    "szczescie": 4,
+    "ile": 4,
+    "nazwa": "Mech trolla",
+    "id": "mech_trolla",
+    "ranga": "rzadki"
+   },
+   {
+    "kraina": "las",
+    "szczescie": 12,
+    "ile": 4,
+    "nazwa": "Serce gaju",
+    "id": "serce_gaju",
+    "ranga": "straznik"
+   },
+   {
+    "kraina": "bagno",
+    "szczescie": 1,
+    "ile": 4,
+    "nazwa": "Pęcherz rechotka",
+    "id": "pecherz_rechotka",
+    "ranga": "zwykly"
+   },
+   {
+    "kraina": "bagno",
+    "szczescie": 4,
+    "ile": 4,
+    "nazwa": "Komin ropuchy",
+    "id": "komin_ropuchy",
+    "ranga": "rzadki"
+   }
+  ],
+  "granice": {
+   "min": 4,
+   "sloty": 4,
+   "stos": 4,
+   "max": 16
+  },
+  "przyklad": {
+   "odkryty": false,
+   "kraina": "las",
+   "slot": "Weapon",
+   "id": "rycerz_las_miecz",
+   "nazwa": "Liściasty Miecz Gaju",
+   "ikona": "rbxassetid://103490232350587",
+   "poziom": 7
+  },
+  "koszty": {
+   "dzungla": 450,
+   "las": 100,
+   "bagno": 250
+  },
+  "katalog": 21,
+  "egzemplarze": 0,
+  "rybki": 0,
+  "odkryte": 0,
+  "klasaKatalogu": "wojownik",
+  "mnoznik": 0.5
+ },
+ "zle": {
+  "poSkladniki": [
+   {
+    "kraina": "las",
+    "szczescie": 1,
+    "ile": 12,
+    "nazwa": "Kula slime'a",
+    "id": "kula_slime",
+    "ranga": "zwykly"
+   },
+   {
+    "kraina": "las",
+    "szczescie": 1,
+    "ile": 4,
+    "nazwa": "Grzybek muchomornika",
+    "id": "grzybek_muchomornika",
+    "ranga": "zwykly"
+   },
+   {
+    "kraina": "las",
+    "szczescie": 1,
+    "ile": 4,
+    "nazwa": "Kieł wilka",
+    "id": "kiel_wilka",
+    "ranga": "zwykly"
+   },
+   {
+    "kraina": "las",
+    "szczescie": 4,
+    "ile": 4,
+    "nazwa": "Mech trolla",
+    "id": "mech_trolla",
+    "ranga": "rzadki"
+   },
+   {
+    "kraina": "las",
+    "szczescie": 12,
+    "ile": 4,
+    "nazwa": "Serce gaju",
+    "id": "serce_gaju",
+    "ranga": "straznik"
+   },
+   {
+    "kraina": "bagno",
+    "szczescie": 1,
+    "ile": 4,
+    "nazwa": "Pęcherz rechotka",
+    "id": "pecherz_rechotka",
+    "ranga": "zwykly"
+   },
+   {
+    "kraina": "bagno",
+    "szczescie": 4,
+    "ile": 4,
+    "nazwa": "Komin ropuchy",
+    "id": "komin_ropuchy",
+    "ranga": "rzadki"
+   }
+  ],
+  "szanseDz": {
+   "ok": true,
+   "kraina": "dzungla",
+   "gwarancja": "rare",
+   "szanse": {
+    "legendary": 0.88,
+    "common": 0,
+    "epic": 15.13,
+    "unique": 0,
+    "rare": 84
+   },
+   "koszt": 450,
+   "szczescie": 24
+  },
+  "trzy": {
+   "ok": false,
+   "powod": "za_malo",
+   "tekst": "Add at least 4 ingredients."
+  },
+  "poTokeny": {
+   "las": 2,
+   "dzungla": 0,
+   "bagno": 1
+  },
+  "szanse": {
+   "ok": true,
+   "kraina": "las",
+   "gwarancja": "rare",
+   "szanse": {
+    "legendary": 0.69,
+    "common": 0,
+    "epic": 13.31,
+    "unique": 0,
+    "rare": 86
+   },
+   "koszt": 100,
+   "szczescie": 20
+  },
+  "zlaAkcja": {
+   "ok": false,
+   "powod": "zla_akcja",
+   "tekst": "Unknown action."
+  },
+  "rzadkosc": {
+   "ok": false,
+   "powod": "nieznany_skladnik",
+   "tekst": "Unknown ingredient."
+  },
+  "rybki": {
+   "tekst": "You need 100 more fish.",
+   "ok": false,
+   "powod": "za_malo_rybek",
+   "koszt": 100,
+   "brakuje": 100
+  },
+  "siedemnascie": {
+   "ok": false,
+   "powod": "za_duzo",
+   "tekst": "Up to 16 ingredients."
+  },
+  "brakTokenu": {
+   "ok": false,
+   "powod": "brak_tokenu",
+   "tekst": "You need a land token."
+  },
+  "stos5": {
+   "ok": false,
+   "powod": "za_duzy_stos",
+   "tekst": "Up to 4 of one ingredient per slot."
+  }
+ },
+ "daleko": "ok",
+ "zleDaleko": {
+  "ok": false,
+  "powod": "za_daleko",
+  "tekst": "Come closer to the blacksmith."
+ },
+ "blisko": {
+  "rybki": 2000,
+  "odl": 5.406481742858887
+ },
+ "wykuj": {
+  "odkryty": true,
+  "wynik": {
+   "ok": true,
+   "rybki": 1900,
+   "tokeny": {
+    "las": 1,
+    "dzungla": 0,
+    "bagno": 1
+   },
+   "gwarancja": "rare",
+   "szczescie": 20,
+   "nowy": true,
+   "koszt": 100,
+   "przedmiot": {
+    "kraina": "las",
+    "statystyki": {
+     "bron": 3
+    },
+    "slot": "Weapon",
+    "zalozony": false,
+    "poziom": 7,
+    "uid": "K1",
+    "id": "rycerz_las_miecz",
+    "ikona": "rbxassetid://103490232350587",
+    "nazwa": "Liściasty Miecz Gaju",
+    "rzadkosc": "rare",
+    "kiedy": 1796148995
+   }
+  },
+  "jestWStanie": true,
+  "po": {
+   "egzemplarze": 1,
+   "tokeny": {
+    "las": 1,
+    "dzungla": 0,
+    "bagno": 1
+   },
+   "rybki": 1900,
+   "skladniki": [
+    {
+     "kraina": "las",
+     "szczescie": 1,
+     "ile": 8,
+     "nazwa": "Kula slime'a",
+     "id": "kula_slime",
+     "ranga": "zwykly"
+    },
+    {
+     "kraina": "las",
+     "szczescie": 1,
+     "ile": 4,
+     "nazwa": "Grzybek muchomornika",
+     "id": "grzybek_muchomornika",
+     "ranga": "zwykly"
+    },
+    {
+     "kraina": "las",
+     "szczescie": 1,
+     "ile": 4,
+     "nazwa": "Kieł wilka",
+     "id": "kiel_wilka",
+     "ranga": "zwykly"
+    },
+    {
+     "kraina": "las",
+     "szczescie": 12,
+     "ile": 4,
+     "nazwa": "Serce gaju",
+     "id": "serce_gaju",
+     "ranga": "straznik"
+    },
+    {
+     "kraina": "bagno",
+     "szczescie": 1,
+     "ile": 4,
+     "nazwa": "Pęcherz rechotka",
+     "id": "pecherz_rechotka",
+     "ranga": "zwykly"
+    },
+    {
+     "kraina": "bagno",
+     "szczescie": 4,
+     "ile": 4,
+     "nazwa": "Komin ropuchy",
+     "id": "komin_ropuchy",
+     "ranga": "rzadki"
+    }
+   ]
+  },
+  "przed": {
+   "rybki": 2000,
+   "tokeny": {
+    "las": 2,
+    "dzungla": 0,
+    "bagno": 1
+   },
+   "skladniki": [
+    {
+     "kraina": "las",
+     "szczescie": 1,
+     "ile": 12,
+     "nazwa": "Kula slime'a",
+     "id": "kula_slime",
+     "ranga": "zwykly"
+    },
+    {
+     "kraina": "las",
+     "szczescie": 1,
+     "ile": 4,
+     "nazwa": "Grzybek muchomornika",
+     "id": "grzybek_muchomornika",
+     "ranga": "zwykly"
+    },
+    {
+     "kraina": "las",
+     "szczescie": 1,
+     "ile": 4,
+     "nazwa": "Kieł wilka",
+     "id": "kiel_wilka",
+     "ranga": "zwykly"
+    },
+    {
+     "kraina": "las",
+     "szczescie": 4,
+     "ile": 4,
+     "nazwa": "Mech trolla",
+     "id": "mech_trolla",
+     "ranga": "rzadki"
+    },
+    {
+     "kraina": "las",
+     "szczescie": 12,
+     "ile": 4,
+     "nazwa": "Serce gaju",
+     "id": "serce_gaju",
+     "ranga": "straznik"
+    },
+    {
+     "kraina": "bagno",
+     "szczescie": 1,
+     "ile": 4,
+     "nazwa": "Pęcherz rechotka",
+     "id": "pecherz_rechotka",
+     "ranga": "zwykly"
+    },
+    {
+     "kraina": "bagno",
+     "szczescie": 4,
+     "ile": 4,
+     "nazwa": "Komin ropuchy",
+     "id": "komin_ropuchy",
+     "ranga": "rzadki"
+    }
+   ],
+   "gwarancja": "rare"
+  }
+ },
+ "zalozNisko": {
+  "uid": "K1",
+  "wynik": {
+   "ok": false,
+   "powod": "za_niski_poziom",
+   "tekst": "Your level is too low for this item."
+  },
+  "poziom": 7
+ },
+ "awans": {
+  "modPrzed": {
+   "ok": true,
+   "statystyki": [],
+   "pasywki": [],
+   "procent": [],
+   "lup": {
+    "doswiadczenie": 0,
+    "zloto": 0
+   },
+   "tarcza": 0,
+   "bron": 0,
+   "pancerz": 0,
+   "zrodla": [
+    "kowal"
+   ]
+  },
+  "poziom": 114
+ },
+ "zaloz": {
+  "zalozony": true,
+  "uid": "K1",
+  "wynik": {
+   "ok": true,
+   "zalozone": {
+    "Weapon": "K1"
+   },
+   "przedmiot": {
+    "kraina": "las",
+    "statystyki": {
+     "bron": 3
+    },
+    "slot": "Weapon",
+    "zalozony": true,
+    "poziom": 7,
+    "uid": "K1",
+    "id": "rycerz_las_miecz",
+    "ikona": "rbxassetid://103490232350587",
+    "nazwa": "Liściasty Miecz Gaju",
+    "rzadkosc": "rare",
+    "kiedy": 1796148995
+   }
+  },
+  "zalozone": {
+   "Weapon": "K1"
+  }
+ },
+ "modyfikatory": {
+  "ostatnie": "gracz:bron=3",
+  "zlozenie": {
+   "ok": true,
+   "statystyki": [],
+   "pasywki": [],
+   "procent": [],
+   "lup": {
+    "doswiadczenie": 0,
+    "zloto": 0
+   },
+   "tarcza": 0,
+   "bron": 3,
+   "pancerz": 0,
+   "zrodla": [
+    "kowal",
+    "kuznia"
+   ]
+  },
+  "kuznia": {
+   "ok": true,
+   "mod": {
+    "bron": 3
+   },
+   "kowal": {
+    "Chest": [],
+    "OffHand": [],
+    "Weapon": []
+   },
+   "wyslany": "bron=3",
+   "kowalBezTarczy": false
+  }
+ },
+ "zdejmij": {
+  "ok": true,
+  "zalozone": []
+ },
+ "poZdjeciu": {
+  "zgodnosc": {
+   "ok": true,
+   "n": 179
+  },
+  "ziarno": {
+   "ok": true,
+   "tokeny": {
+    "las": 1,
+    "dzungla": 0,
+    "bagno": 0
+   },
+   "rybki": 1650,
+   "szczescie": 20,
+   "nowy": true,
+   "koszt": 250,
+   "przedmiot": {
+    "kraina": "bagno",
+    "statystyki": {
+     "pancerz": 4,
+     "Constitution": 5
+    },
+    "slot": "Helmet",
+    "kiedy": 1796149002,
+    "poziom": 13,
+    "uid": "K2",
+    "id": "rycerz_bagno_helm",
+    "ikona": "rbxassetid://103768899386036",
+    "nazwa": "Hełm Topielca",
+    "rzadkosc": "common",
+    "zalozony": false
+   }
+  },
+  "zlozenie": {
+   "ok": true,
+   "statystyki": [],
+   "pasywki": [],
+   "procent": [],
+   "lup": {
+    "doswiadczenie": 0,
+    "zloto": 0
+   },
+   "tarcza": 0,
+   "bron": 0,
+   "pancerz": 0,
+   "zrodla": [
+    "kowal"
+   ]
+  },
+  "liczniki": {
+   "wykuc": 2,
+   "skladnikow": 2,
+   "odmow": 9
+  }
+ },
+ "konsola_kuznia": [],
+ "po_stop": "- Current Studio Mode: Edit\n- Available DataModels: Edit\n- Focused DataModel in the viewport: Edit",
+ "oceny": [
+  [
+   "K01 start",
+   true,
+   "{\"ok\": true, \"zapis\": \"wyłączony (próba gry)\", \"zgodnosc\": \"ok 179\", \"poziom\": 1, \"walki\": 3, \"rybki\": 0, \"scenka\": true, \"rf\": \"RemoteFunction\"}"
+  ],
+  [
+   "K02 łup",
+   true,
+   "{\"przed\": 0, \"profil\": 2, \"poPrzegranej\": 2, \"po\": 2, \"ostatni\": \"gracz:lesny_slime:kula_slime+2\"}"
+  ],
+  [
+   "K03 haczyki",
+   true,
+   "{\"rybki\": 0, \"tokeny\": {\"las\": 2, \"dzungla\": 0, \"bagno\": 1}, \"dzungla\": null}"
+  ],
+  [
+   "K04 stan",
+   true,
+   "{\"katalog\": 21, \"gwarancja\": \"rare\", \"tokeny\": {\"las\": 2, \"dzungla\": 0, \"bagno\": 1}, \"rybki\": 0, \"klasaKatalogu\": \"wojownik\"}"
+  ],
+  [
+   "K05 złe wejścia",
+   true,
+   "{\"powody\": {\"trzy\": \"za_malo\", \"siedemnascie\": \"za_duzo\", \"stos5\": \"za_duzy_stos\", \"brakTokenu\": \"brak_tokenu\", \"rybki\": \"za_malo_rybek\", \"rzadkosc\": \"nieznany_skladnik\", \"zlaAkcja\": \"zla_akcja\"}, \"szanse\": {\"ok\": true, \"kraina\": \"las\", \"gwarancja\": \"rare\", \"szanse\": {\"legendary\": 0.69, \"common\": 0, \"epic\": 13.31, \"unique\": 0, \"rare\": 86}, \"koszt\": 100, \"szczescie\": 20}, \"szanseDz\": {\"ok\": true, \"kraina\": \"dzungla\", \"gwarancja\": \"rare\", \"szanse\": {\"legendary\": 0.88, \"common\": 0, \"epic\": 15.13, \"unique\": 0, \"rare\": 84}, \"koszt\": 450, \"szczescie\": 24}}"
+  ],
+  [
+   "K05b daleko od kowala",
+   true,
+   "{\"ok\": false, \"powod\": \"za_daleko\", \"tekst\": \"Come closer to the blacksmith.\"}"
+  ],
+  [
+   "K06 wykuj",
+   true,
+   "{\"przedmiot\": {\"kraina\": \"las\", \"statystyki\": {\"bron\": 3}, \"slot\": \"Weapon\", \"zalozony\": false, \"poziom\": 7, \"uid\": \"K1\", \"id\": \"rycerz_las_miecz\", \"ikona\": \"rbxassetid://103490232350587\", \"nazwa\": \"Liściasty Miecz Gaju\", \"rzadkosc\": \"rare\", \"kiedy\": 1796148995}, \"nowy\": true, \"rybki\": [2000, 1900], \"blisko\": {\"rybki\": 2000, \"odl\": 5.406481742858887}}"
+  ],
+  [
+   "K07a za niski poziom",
+   true,
+   "{\"uid\": \"K1\", \"wynik\": {\"ok\": false, \"powod\": \"za_niski_poziom\", \"tekst\": \"Your level is too low for this item.\"}, \"poziom\": 7}"
+  ],
+  [
+   "K07 załóż → Modyfikatory",
+   true,
+   "{\"poziom\": 114, \"modKuzni\": {\"bron\": 3}, \"kowal\": {\"Chest\": [], \"OffHand\": [], \"Weapon\": []}, \"bronPrzed\": 0, \"bronPo\": 3, \"zrodla\": [\"kowal\", \"kuznia\"]}"
+  ],
+  [
+   "K07b zdejmij",
+   true,
+   "{\"bron\": 0, \"zrodla\": [\"kowal\"]}"
+  ],
+  [
+   "K08 wykuj z ziarnem",
+   true,
+   "{\"przedmiot\": {\"kraina\": \"bagno\", \"statystyki\": {\"pancerz\": 4, \"Constitution\": 5}, \"slot\": \"Helmet\", \"kiedy\": 1796149002, \"poziom\": 13, \"uid\": \"K2\", \"id\": \"rycerz_bagno_helm\", \"ikona\": \"rbxassetid://103768899386036\", \"nazwa\": \"Hełm Topielca\", \"rzadkosc\": \"common\", \"zalozony\": false}, \"liczniki\": {\"wykuc\": 2, \"skladnikow\": 2, \"odmow\": 9}}"
+  ],
+  [
+   "K09 konsola",
+   true,
+   ""
+  ]
+ ]
+}

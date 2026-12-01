@@ -260,7 +260,7 @@ Blocky&Crycket/
 │   ├── areny_walki/             💡 areny walki zależne od biomu (D-095): las, Bagno, Dżungla, plac ćwiczeń (Workspace/ArenyWalki)
 │   ├── pety_proba/              💡 jajka i pety na próbę: zakup przy nowych jajkach ze scenką (stare inkubatory usunięte 26.11, D-160), sprzedaż petów (D-161), wyklucie, pet przy graczu, zagroda, pety z żywiołami (D-101) (Workspace/PetyProba)
 │   ├── kowal_proba/             💡 Kowal na próbę (D-102): kuźnia w bazarze, przedmioty z łupu, rozbiórka na materiały, ulepszenia (Workspace/KowalProba)
-│   ├── kuznia/                  📝 Kuźnia i enchanter (D-214, zatwierdzona 1.12): plan i liczby (`ustawienia.json`) — składniki z potworów, wykuwanie z bębnem rzadkości, enchanter; kod w budowie, sklepy do wygaszenia
+│   ├── kuznia/                  📝 Kuźnia i enchanter (D-214, zatwierdzona 1.12): plan i liczby (`ustawienia.json`) — składniki z potworów, wykuwanie z bębnem rzadkości, enchanter; kod w budowie, sklepy do wygaszenia · etap 1 wdrożony 1.12.2026: składniki z potworów, logika z lustrem w Pythonie, serwer `Kuznia` (stan / szanse / wykuj / zaloz / zdejmij); bez okna, enchantera i scenek
 │   ├── bohater_swiat/           💡 Bohater klasy jako postać gracza w świecie (pytanie 63): model bohatera w stroju zamiast awatara, bieg, skok (Workspace/BohaterSwiat)
 │   ├── stroje_proba/            💡 ubieranie postaci (D-071): strój w walce (Workspace/StrojeProba; przymierzalnia usunięta 26.11 razem ze starą wioską)
 │   ├── wskazowki_gry/           💡 linijka celu i znacznik w świecie dla nowego gracza (Workspace/WskazowkiGry)

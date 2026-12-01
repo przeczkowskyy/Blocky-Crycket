@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Testy kuźni bez Studio (D-214, swiat/kuznia).
+
+    python -B swiat/kuznia/testy/test_kuzni.py
+
+1. Dane: DaneKuzni.luau aktualny; 15 składników = 15 gatunków potworów krain; pula bez stopnia startowego.
+2. Kontrola Luau: bilans bloków, strażnik Studio, zakazane wywołania, czysta logika, parser luau_mini, klient nie
+   wysyła rzadkości ani statystyk (sprawdza serwer — tu: serwer nie czyta ich z argumentów).
+3. Lustro: LogikaKuzni.luau w luau_mini = logika_kuzni.py — przypadki wzorcowe i 400 losowych wywołań.
+4. Balans i reguły: szanse z tabeli (interpolacja), połowa szczęścia z niższej krainy, ochrona (pierwsze ≥ Rare,
+   po 10 bez Epic → Epic), rozkład rzadkości z losowania, statystyki (Legendary ≥ 1,5× Common), wejście 4–16.
+"""
+import importlib.util
+import json
+import math
+import os
+import random
+import re
+import sys
+import unittest
+
+sys.dont_write_bytecode = True
+TESTY = os.path.dirname(os.path.abspath(__file__))
+PAKIET = os.path.dirname(TESTY)
+REPO = os.path.dirname(os.path.dirname(PAKIET))
+STAN = os.path.join(REPO, "swiat", "stan_gracza")
+WALKA = os.path.join(REPO, "tools", "walka")
+for _s in (os.path.join(STAN, "testy"), WALKA, PAKIET):
+    if _s not in sys.path:
+        sys.path.insert(0, _s)
+import dane as DANE  # noqa: E402  (swiat/kuznia/dane.py — PAKIET jest pierwszy w sys.path)
+import logika_kuzni as LK  # noqa: E402
+
+
+def _modul(nazwa, sciezka):
+    if nazwa in sys.modules:
+        return sys.modules[nazwa]
+    spec = importlib.util.spec_from_file_location(nazwa, sciezka)
+    m = importlib.util.module_from_spec(spec)
+    sys.modules[nazwa] = m
+    spec.loader.exec_module(m)
+    return m
+
+
+def czytaj(*czesci):
+    with open(os.path.join(*czesci), encoding="utf-8") as f:
+        return f.read()
+
+
+try:
+    import luau_mini as LM  # noqa: E402
+except Exception:  # noqa: BLE001
+    LM = None
+SL = _modul("sprawdz_luau_las_potwory", os.path.join(REPO, "swiat", "las_potwory", "sprawdz_luau.py"))
+
+D = DANE.dane_z_przypadkami()
+ZRODLA = os.path.join(PAKIET, "zrodla")
+PLIKI = sorted(n for n in os.listdir(ZRODLA) if n.endswith(".luau"))
+
+ZAKAZANE_W_CZYSTEJ = ["workspace", "Instance", "task.", "os.", "require", "print(", "warn(", "Random"]
+ZAKAZANE_ZASOBY = ["http" + "://", "https" + "://", "C:" + "\\", "/" + "Users/", "Insert" + "Service",
+                   "Marketplace" + "Service", "Process" + "Receipt", "Data" + "Store", "GetAsync", "Asset" + "Service",
+                   "rbxasset" + "id"]
+SET_ATTRIBUTE = {"SerwerKuzni.server.luau": {"kontener", "rf"}}
+
+
+def sprawdz_luau(tekst, nazwa):
+    bez_kom, bez_kom_nap = SL.rozbierz(tekst)
+    bledy = SL.bilans(bez_kom_nap, nazwa) + SL.straznik(tekst, nazwa) + SL.zakazane(bez_kom, bez_kom_nap, nazwa)
+    if "::" in bez_kom_nap:
+        bledy.append("%s: rzutowanie `::`" % nazwa)
+    if LM is not None:
+        try:
+            LM.Parser(tekst, nazwa, LM.Interpreter()).program()
+        except LM.BladSkladni as e:
+            bledy.append("%s: składnia (luau_mini): %s" % (nazwa, e))
+    for z in ZAKAZANE_ZASOBY:
+        if z in tekst:
+            bledy.append("%s: zakazany zasób „%s”" % (nazwa, z))
+    if nazwa == "LogikaKuzni.luau":
+        reszta = bez_kom_nap.split("local L = {}", 1)[-1]
+        for z in ZAKAZANE_W_CZYSTEJ + ["game", "ipairs", "table.remove", "table.sort", "string.match"]:
+            if re.search(r"(?<![\w.])%s" % re.escape(z), reszta):
+                bledy.append("%s: czysta logika używa „%s”" % (nazwa, z))
+    for m in re.finditer(r"([\w.]+):SetAttribute\(", bez_kom):
+        if m.group(1) not in SET_ATTRIBUTE.get(nazwa, set()):
+            bledy.append("%s: SetAttribute na %s" % (nazwa, m.group(1)))
+    if re.search(r'SetAttribute\(\s*("Gold"|S\.atrybutZlota|S\.atrybutTokenow|"TokenyKrainy_)', bez_kom):
+        bledy.append("%s: kuźnia nie pisze Złota ani tokenów (robi to StanGracza)" % nazwa)
+    if re.search(r"FireAllClients|InvokeClient", bez_kom):
+        bledy.append("%s: FireAllClients / InvokeClient" % nazwa)
+    return bledy
+
+
+# ------------------------------------------------------------------------------------------------ 1. dane
+class TestDanych(unittest.TestCase):
+    def test_1a_aktualne(self):
+        ok, _D = DANE.aktualny()
+        self.assertTrue(ok, "uruchom python -B swiat/kuznia/dane.py")
+
+    def test_1b_skladniki_i_gatunki(self):
+        self.assertEqual(len(D["skladniki"]), 15)
+        self.assertEqual(set(D["gatunki"]), {s["gatunek"] for s in D["skladniki"]})
+        self.assertLessEqual(set(D["gatunki"]), DANE.gatunki_potworow())
+        for k in D["kolejnoscKrain"]:
+            rangi = sorted(s["ranga"] for s in D["skladniki"] if s["kraina"] == k)
+            self.assertEqual(rangi, ["rzadki", "straznik", "zwykly", "zwykly", "zwykly"], k)
+
+    def test_1c_pula(self):
+        for pid, P in D["przedmioty"].items():
+            self.assertIn(P["kraina"], D["krainy"], pid)
+            self.assertIn(pid, D["pule"][P["klasa"]][P["slot"]][P["kraina"]])
+        for k in ("wojownik", "zwiadowca", "mag"):
+            for kr in D["kolejnoscKrain"]:
+                self.assertTrue(LK.pula(D, k, "Weapon", kr), (k, kr))
+        self.assertEqual(LK.pula(D, "mag", "OffHand", "las"), [])
+
+
+# ------------------------------------------------------------------------------------------------ 2. Luau
+class TestLuau(unittest.TestCase):
+    def test_2a_kontrola(self):
+        bledy = []
+        for n in PLIKI:
+            bledy += sprawdz_luau(czytaj(ZRODLA, n), n)
+        self.assertEqual(bledy, [])
+        self.assertIn("SerwerKuzni.server.luau", PLIKI)
+
+    def test_2b_serwer_rozstrzyga(self):
+        s = czytaj(ZRODLA, "SerwerKuzni.server.luau")
+        # wynik losuje serwer: Random serwera, plan i wykonanie z logiki; klient przysyła tylko akcję, krainę, slot, wsad
+        self.assertIn("Random.new", s)
+        self.assertIn("L.plan(", s)
+        self.assertIn("L.wykonaj(", s)
+        self.assertNotRegex(s, r"OnServerInvoke = function\(gracz[^)]*rzadkosc")
+        # płatność przed losowaniem: WydajZloto przed L.wykonaj w funkcji wykucia
+        f = s[s.index("local function wykuj("):]
+        self.assertLess(f.index("wydaj"), f.index("L.wykonaj("))
+
+
+# ------------------------------------------------------------------------------------------------ 3. lustro
+def luau_logika():
+    import atrapa_roblox as AR
+    sw = AR.Swiat()
+    Dl = sw.it.wykonaj(DANE.luau_danych(D), "DaneKuzni.luau")[0]
+    Ll = sw.it.wykonaj(czytaj(ZRODLA, "LogikaKuzni.luau"), "LogikaKuzni.luau")[0]
+    return sw, Dl, Ll
+
+
+def rowne(a, b):
+    if isinstance(a, dict) and isinstance(b, list) and not b:
+        return not a
+    if isinstance(b, dict) and isinstance(a, list) and not a:
+        return not b
+    if isinstance(a, dict) and isinstance(b, dict):
+        return set(a) == set(b) and all(rowne(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(rowne(x, y) for x, y in zip(a, b))
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool):
+        return abs(a - b) < 1e-9
+    return a == b
+
+
+@unittest.skipIf(LM is None, "brak tools/walka/luau_mini.py — Luau nie wykonany")
+class TestLustra(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sw, cls.Dl, cls.Ll = luau_logika()
+
+    def wolaj(self, nazwa, *argi):
+        w = self.sw.wolaj(self.Ll.get(nazwa), *[a if isinstance(a, LM.Tabela) else LM.do_luau(a) for a in argi])
+        return [LM.z_luau(x) for x in w]
+
+    def test_3a_przypadki_wzorcowe(self):
+        ok, n, zle = self.wolaj("sprawdzPrzypadki", self.Dl)
+        self.assertTrue(ok, zle)
+        self.assertGreater(n, 150)
+
+    def test_3b_losowe_wywolania(self):
+        los = random.Random(7)
+        ids = [s["id"] for s in D["skladniki"]]
+        klasy = sorted(D["pule"])
+        n_ok = 0
+
+        def norm(v):
+            return json.loads(json.dumps(v))
+        for _ in range(400):
+            dane = LK.nowe(D)
+            dane = LK.dodaj_skladniki(D, dane, {i: los.randint(2, 8) for i in ids if los.random() < 0.8})
+            dane["wykuc"] = los.choice([0, 1, 5, 20])
+            dane["bezEpika"] = los.randint(0, 11)
+            wsad = {}
+            for i in los.sample(ids, los.choice([1, 2, 3, 4, 4, 4, 5])):
+                wsad[i] = los.choice([1, 2, 3, 4, 4, 4, 4, 5])
+            kr = los.choice(D["kolejnoscKrain"] * 4 + [None, "pustynia"])
+            slot = los.choice(D["sloty"] * 4 + ["Nogi"])
+            kl = los.choice(klasy)
+            tok = {k: los.choice([0, 1, 1, 2]) for k in D["kolejnoscKrain"]}
+            ok, pl = LK.plan(D, dane, kl, kr, slot, wsad, tok)
+            wl = self.wolaj("plan", self.Dl, dane, kl, kr, slot, wsad, tok)
+            self.assertTrue(rowne([ok, norm(pl)], wl), (ok, pl, wl))
+            if not ok:
+                continue
+            n_ok += 1
+            losy = [los.random() for _ in range(4 + len(D["statystyki"]))]
+            d2, e, nowy = LK.wykonaj(D, dane, pl, wsad, losy, 99)
+            wl = self.wolaj("wykonaj", self.Dl, dane, pl, wsad, losy, 99)
+            self.assertTrue(rowne([norm(d2), norm(e), nowy], wl), (d2, e, nowy, wl))
+            ok2, d3 = LK.zaloz(D, d2, kl, 99, e["uid"])
+            self.assertTrue(ok2)
+            ks = {e and D["przedmioty"][e["id"]]["slot"]: {"bron": los.randint(0, 3), "Luck": los.randint(0, 2)}}
+            bez = los.random() < 0.5
+            self.assertTrue(rowne(norm(LK.mod(D, d3, kl, ks, bez, 0.2828)), self.wolaj("mod", self.Dl, d3, kl, ks, bez, 0.2828)[0]))
+            self.assertTrue(rowne(norm(LK.czyste(D, d3)), self.wolaj("czyste", self.Dl, d3)[0]))
+        self.assertGreater(n_ok, 20)
+
+
+# ------------------------------------------------------------------------------------------------ 4. balans i reguły
+class TestRegul(unittest.TestCase):
+    ids = [s["id"] for s in D["skladniki"]]
+
+    def test_4a_tabela_szans(self):
+        T = D["szanse"]["tabela"]
+        for wiersz in T[1:]:
+            s = LK.szanse_z_tabeli(D, wiersz[0])
+            self.assertAlmostEqual(s["common"], wiersz[1], places=6)
+            self.assertAlmostEqual(s["legendary"], wiersz[4], places=6)
+        s = LK.szanse_z_tabeli(D, 32)  # w pół drogi 16 → 48
+        self.assertAlmostEqual(s["epic"], (11.5 + 26) / 2, places=6)
+        self.assertEqual(LK.szanse_z_tabeli(D, 1000), LK.szanse_z_tabeli(D, 192))
+        for x in (4, 7.5, 16, 50, 192):
+            self.assertAlmostEqual(sum(LK.szanse_z_tabeli(D, x).values()), 100, places=6)
+        self.assertEqual(LK.szanse_z_tabeli(D, 96)["unique"], 0)  # Unique nieaktywne, dopóki nie ma przedmiotów
+
+    def test_4b_polowa_z_nizszej_krainy(self):
+        serce, luska = "serce_gaju", "luska_weza"
+        self.assertEqual(LK.szczescie(D, "las", {serce: 4}), 48)
+        self.assertEqual(LK.szczescie(D, "dzungla", {serce: 4}), 24)
+        self.assertEqual(LK.szczescie(D, "las", {luska: 4}), 48)  # wyższa kraina niż token — pełne
+        self.assertEqual(LK.szczescie(D, "bagno", {"kula_slime": 3}), 1.5)
+        self.assertEqual(LK.szczescie(D, "las", {"kula_slime": 4}), 4)
+        self.assertEqual(LK.szczescie(D, "dzungla", {serce: 4, luska: 4, "perla_topieli": 4, "plyta_pancernika": 4}),
+                         24 + 48 + 24 + 16)
+
+    def test_4c_wejscie(self):
+        s = self.ids
+        self.assertEqual(LK.sprawdz_wsad(D, {s[0]: 3})[1], "za_malo")
+        self.assertEqual(LK.sprawdz_wsad(D, {s[0]: 4, s[1]: 4, s[2]: 4, s[3]: 4, s[4]: 1})[1], "za_duzo")
+        self.assertEqual(LK.sprawdz_wsad(D, {s[0]: 5})[1], "za_duzy_stos")
+        self.assertEqual(LK.sprawdz_wsad(D, {s[0]: 1, s[1]: 1, s[2]: 1, s[3]: 1, s[4]: 1})[1], "za_duzo_slotow")
+        self.assertEqual(LK.sprawdz_wsad(D, {"rzadkosc": 1, s[0]: 4})[1], "nieznany_skladnik")
+        self.assertTrue(LK.sprawdz_wsad(D, {s[0]: 4, s[1]: 4, s[2]: 4, s[3]: 4})[0])
+        pelne = LK.dodaj_skladniki(D, LK.nowe(D), {i: 4 for i in s})
+        tok = {"las": 1, "bagno": 0, "dzungla": 0}
+        self.assertEqual(LK.plan(D, pelne, "wojownik", "bagno", "Weapon", {s[0]: 4}, tok), (False, "brak_tokenu"))
+        self.assertEqual(LK.plan(D, LK.nowe(D), "wojownik", "las", "Weapon", {s[0]: 4}, tok), (False, "brak_skladnikow"))
+        self.assertTrue(LK.plan(D, pelne, "wojownik", "las", "Weapon", {s[0]: 4}, tok)[0])
+
+    def test_4d_ochrona_i_rozklad(self):
+        los = random.Random(3)
+        pelne = LK.dodaj_skladniki(D, LK.nowe(D), {i: 9999 for i in self.ids})
+        tok = {"las": 999, "bagno": 999, "dzungla": 999}
+        d = pelne
+        rz = []
+        for _ in range(400):
+            ok, pl = LK.plan(D, d, "wojownik", "las", "Chest", {"kula_slime": 4}, tok)
+            self.assertTrue(ok)
+            d, e, _n = LK.wykonaj(D, d, pl, {"kula_slime": 4}, [los.random() for _ in range(12)], 0)
+            d["egzemplarze"] = []  # sprzedane (limit egzemplarzy nie przeszkadza w próbie rozkładu)
+            rz.append(e["rzadkosc"])
+        self.assertIn(rz[0], ("rare", "epic", "legendary"))
+        # nigdy 11 z rzędu bez Epic (ochrona po 10)
+        bez = 0
+        for r in rz[1:]:
+            bez = 0 if r in ("epic", "legendary", "unique") else bez + 1
+            self.assertLessEqual(bez, 10)
+        self.assertGreater(rz.count("common") / len(rz), 0.6)  # L = 4: 85% Common (minus ochrona)
+
+    def test_4e_statystyki(self):
+        pid = "rycerz_dzungla_miecz"
+        self.assertNotIn("Strength", D["przedmioty"][pid]["baza"])
+        sr = {}
+        for r in ("common", "legendary"):
+            v = [LK.rzut_statystyk(D, pid, r, "dzungla", [0, 0] + [x / 100.0] * 10)["bron"] for x in range(100)]
+            sr[r] = sum(v) / len(v)
+        self.assertGreaterEqual(sr["legendary"], 1.5 * sr["common"])
+        e = LK.rzut_statystyk(D, pid, "epic", "dzungla", [0, 0] + [0.5] * 8 + [0.0])  # dodatkowa: pierwsza z listy
+        self.assertEqual(e["Strength"], 6)
+        e = LK.rzut_statystyk(D, pid, "legendary", "las", [0, 0] + [0.5] * 8 + [0.0])
+        self.assertEqual(e["Strength"], 4)
+        lo = LK.rzut_statystyk(D, pid, "common", "las", [0] * 12)
+        self.assertTrue(all(v >= 1 or k == "tarcza" for k, v in lo.items()))
+
+
+if __name__ == "__main__":
+    for strumien in (sys.stdout, sys.stderr):
+        if hasattr(strumien, "reconfigure"):
+            strumien.reconfigure(encoding="utf-8")
+    unittest.main(verbosity=1)
