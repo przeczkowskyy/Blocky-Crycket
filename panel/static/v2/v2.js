@@ -11,7 +11,7 @@ const POKOJE = {
   marketing: { t: "Marketing", h: "var(--roz)", ik: "klip", poz: [1, 2] },
 };
 const KOLEJ = Object.keys(POKOJE);
-const KOLOR_DZIALU = { Raporty: "var(--blekit)", "Kuźnia": "var(--koral)", Gra: "var(--limonka)", "Panel i zasady": "var(--zloto)", Marketing: "var(--roz)" };
+const KOLOR_DZIALU = { Raporty: "var(--blekit)", "Starsze raporty": "#7f8aa8", "Kuźnia": "var(--koral)", Gra: "var(--limonka)", "Panel i zasady": "var(--zloto)", Marketing: "var(--roz)" };
 const KOLOR_OSOBY = { karol: "var(--zloto)", pawel: "var(--fiolet)", razem: "#e6e9f5", raporty: "var(--blekit)" };
 const NAZWA_OSOBY = { karol: "Karol", pawel: "Paweł", razem: "razem", raporty: "raporty" };
 const DNI = ["nd", "pn", "wt", "śr", "czw", "pt", "sob"];
@@ -19,6 +19,7 @@ const DNI_PELNE = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek",
 const MIESIACE = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
 const DOBA = 86400000;
 const HARMONOGRAM = "B&C/Produkcja/Harmonogram.md";
+const STARE_RAPORTY_MS = 3 * DOBA;                             // raporty czekające dłużej idą na koniec kolejki Sesji
 
 const stan = { d: null, m: null, gra: "wszystkie", otwarty: null, sprawa: 0, licznik: 0, wizyta: null,
   prowadzi: false, sluch: null, sluchStan: "", napisy: [], czeka: null, dzialMowiony: null,
@@ -121,12 +122,14 @@ function zbuduj(d) {
   const wszystkieRaporty = ((d.raporty || {}).raporty || []).filter(w);
   const obrazRaportu = (r) => (r.zrzuty && r.zrzuty.length ? plik("/api/raporty/" + enc(r.id) + "/plik/" + enc(r.zrzuty[0])) : null);
   let sprawy = wszystkieRaporty.filter((r) => r.status === "czeka").map((r) => ({
-    typ: "raport", id: r.id, dzial: "Raporty", tytul: r.tytul, pytanie: r.pytanie || "", opis: czysty(r.opis_md), czas: r.czas, autor: r.kto, obraz: obrazRaportu(r), osoba: "raporty",
+    typ: "raport", id: r.id, dzial: Date.now() - Date.parse(r.czas) > STARE_RAPORTY_MS ? "Starsze raporty" : "Raporty", tytul: r.tytul, pytanie: r.pytanie || "", opis: czysty(r.opis_md), czas: r.czas, autor: r.kto, obraz: obrazRaportu(r), osoba: "raporty",
   })).concat(pytania.map((q) => ({
     typ: "pytanie", id: "p" + q.nr, nr: q.nr, dzial: dzialPytania(q), tytul: bezImienia(q.tytul), opis: czysty(q.tresc_md), osoba: ktoOdpowiada(q.tytul), obraz: null,
   })));
   const nazwy = [];
   sprawy.forEach((s) => { if (nazwy.indexOf(s.dzial) < 0) nazwy.push(s.dzial); });
+  const stare = nazwy.indexOf("Starsze raporty");
+  if (stare >= 0) nazwy.push(nazwy.splice(stare, 1)[0]);       // najpierw świeże raporty i pytania, zaległe raporty na końcu
   sprawy = nazwy.reduce((lista, n) => lista.concat(sprawy.filter((s) => s.dzial === n)), []);
   const dzialy = nazwy.map((n) => ({ n: n, k: KOLOR_DZIALU[n] || "var(--fiolet)", sprawy: sprawy.filter((s) => s.dzial === n) }));
   const licz = { karol: 0, pawel: 0, razem: 0, raporty: 0 };
@@ -669,6 +672,7 @@ window.addEventListener("resize", () => { if (stan.otwarty) celujOdRazu(stan.otw
 
 // ---------------------------------------------------------------- start
 (async function start() {
+  if (window.BC_BEZ_STAREGO === true) document.documentElement.classList.add("bez-starego");   // lekki eksport: nie ma starych widoków
   try {
     stan.wizyta = localStorage.getItem("bc.v2.wizyta");
     stan.gra = localStorage.getItem("bc.v2.gra") || "wszystkie";
