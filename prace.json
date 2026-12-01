@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-01T21:26:01+01:00",
+ "aktualizacja": "2026-12-01T21:36:59+01:00",
  "prace": [
   {
    "id": "mapa-krain-poprawka",
    "tytul": "Zbliżenie mapy i figurki potworów we wszystkich krainach (poprawka)",
    "stan": "w_toku",
-   "etap": "pomiar: kolizje figurek z makietą Bagna i Dżungli",
+   "etap": "poprawki gotowe offline, czekam na wolne Studio (Play innej osoby)",
    "start": "2026-12-01T21:16:36+01:00",
    "koniec_szacowany": "2026-12-01T22:56:36+01:00",
-   "aktualizacja": "2026-12-01T21:22:42+01:00",
+   "aktualizacja": "2026-12-01T21:29:22+01:00",
    "obszary": [
     "swiat/teleport_chmury/**",
     "studio:TeleportChmury"
@@ -23,10 +23,10 @@
    "id": "niebo-chmury",
    "tytul": "Ładniejsze niebo: chmury z konturem, więcej chmur",
    "stan": "w_toku",
-   "etap": "sciany gotowe; Studio w Play (cudze?) - czekam na Edit",
+   "etap": "sciany i plansza gotowe; wgranie i podmiana czekaja - Studio w Play od 21:19",
    "start": "2026-12-01T21:11:02+01:00",
    "koniec_szacowany": "2026-12-01T22:41:02+01:00",
-   "aktualizacja": "2026-12-01T21:19:23+01:00",
+   "aktualizacja": "2026-12-01T21:31:49+01:00",
    "obszary": [
     "swiat/niebo/**",
     "studio:Niebo"
