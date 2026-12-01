@@ -54,6 +54,7 @@ export function ucisz() {
   if (maMowe()) okno.speechSynthesis.cancel();
   if (dzwiek) { try { dzwiek.pause(); } catch (e) { /* nic */ } }
   mowiDo = 0;
+  oglos(false);
 }
 /** Jedna wypowiedź; obietnica kończy się, gdy skończy (true) albo gdy mowy nie ma lub się nie udała (false). */
 function mowJedno(tekst) {
@@ -84,15 +85,20 @@ function mowJedno(tekst) {
  * Mówi po polsku zdanie po zdaniu (długie wypowiedzi przeglądarka potrafi uciąć). Nowe mow() albo ucisz() przerywa
  * poprzednie. Obietnica: true, gdy powiedziane do końca; false, gdy przerwane albo mowy nie ma.
  */
+let naMowienie = null;                                         // (czyMowi) => void — np. kot-agent rusza ustami
+export function sluchajMowienia(fn) { naMowienie = typeof fn === "function" ? fn : null; }
+function oglos(czy) { if (naMowienie) { try { naMowienie(czy); } catch (e) { /* nic */ } } }
 export async function mow(tekst) {
   const moja = ++seria;
   if (!silnik && !maMowe()) return false;
+  oglos(true);
   if (dzwiek) { try { dzwiek.pause(); } catch (e) { /* nic */ } }
   const zdania = podzielNaZdania(tekst);
   for (const z of zdania) {
     if (moja !== seria) return false;
     await (silnik ? silnik(z) : mowJedno(z));
   }
+  if (moja === seria) oglos(false);
   return moja === seria;
 }
 

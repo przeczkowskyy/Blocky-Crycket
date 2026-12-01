@@ -6,12 +6,22 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-02 noc · Claude Code u Karola (Panel v2: nowy wygląd — pixel art w cyberpunkowym wydaniu, pierwsza wersja do oceny)
+- **Skąd:** decyzja Karola z nocy 1.12 (D-221): koniec widoku neonowego, „pixel-artowo–cyberpunkowo nowoczesny”, mniej tekstu, własny wyraz.
+- **Co widać:** pokoje jako okna z kolorowym paskiem tytułu, grubą ramką i twardym cieniem; w tle pixelowe miasto nocą z migającymi oknami (rysowane w przeglądarce — bez plików graficznych i bez kredytów); agent jako pixelowy kot z wizjerem, który rusza ustami, gdy leci głos; sprawy jako klocki (jeden klocek = jedna sprawa, kolor = czyja), harmonogram z klocków, ikony 12 × 12 pikseli; na kaflu Dziś mozaika zdjęć z ostatnich raportów zamiast listy.
+- **Mniej tekstu:** zniknęły opisy pod tytułami pokojów i podpowiedź o strzałkach; dwa akapity o tym, dokąd trafia głos, są pod jednym rozwijanym napisem „Prywatność głosu” (treść bez zmian — pytanie 153 nadal otwarte); krótsze napisy na przyciskach.
+- **Kroje:** Press Start 2P (tytuły i liczby, tylko w rozmiarach 8, 16, 24, 32… px), VT323 (etykiety i przyciski), Chakra Petch (treść) — wszystkie z polskimi znakami, trzymane lokalnie, licencja OFL. Dwie pomyłki po drodze, obie złapane na zrzutach przed pokazaniem: pierwszy krój (Pixelify Sans) był nieczytelny („Z” jak „2”), a Press Start 2P w rozmiarach pośrednich zniekształcał cyfry („6” jak „G”).
+- **Sprawdzone:** zrzuty planszy i wszystkich pięciu pokojów na komputerze (1440 × 900) oraz planszy, Sesji i Planu na telefonie (400 × 820) z osobnej kopii panelu, bez błędów strony; testy panelu 91 z 91. **Nie sprawdzone:** ocena Karola i Pawła, prawdziwy mikrofon, dwie osoby naraz. Panel Karola nie był restartowany — nowy wygląd widać od razu pod `/v2.html`, ale głos z serwera i przełączanie pokojów u obu osób nadal czekają na restart.
+- **Kierunek głosu:** Karol w nocy 1/2.12 skłania się ku ElevenLabs („jakbym odpalił rozmowę z agentem Claude”) — dopisek pod pytaniem 153; pokaz czeka na konto i klucz, który Karol sam wpisze do `.env`.
+- **Poprawka wpisu niżej:** zaciemnienie ekranu działa od 23:42 (godzina z pliku zadania), nie od 23:55.
+- **Pliki:** `panel/static/v2.html`, `panel/static/v2/v2.css`, `panel/static/v2/v2.js`, `panel/static/v2/glos.js`, `panel/static/v2/miasto.js` (nowy), `panel/static/v2/fonty/` (wymienione kroje, `LICENCJE.txt`), `panel/README.md`, `DOKUMENTACJA.md`; [[Zadania]], [[Pytania otwarte]] (153), [[Rejestr decyzji]] (dopisek pod D-221).
+
 ## 2026-12-01 północ · Claude Code u Karola (Panel v2: głos agenta jak w Saga Studio, agent przełącza pokoje; decyzja o nowym wyglądzie)
 - **Skąd:** Karol po próbie nowego ekranu (ok. 23:35): głos z przeglądarki nie do słuchania, „w Saga Studio był dużo lepszy”; agent ma sterować panelem; wygląd za prosty i bez wyrazu, za dużo tekstu. Ok. 23:50: tryb nocny z zaciemnieniem monitora i decyzja „dashboard w 100% do zmiany… pixel-artowo–cyberpunkowo nowoczesny” — D-221 ✅ z podpisem Karola (potwierdzenie Pawła czeka).
 - **Głos:** w Warsztacie Karola sprawdziłem, że Saga Studio mówi przez `edge-tts` (neuronowe głosy Microsoftu). Pakiet jest na komputerze, więc panel dostał trasę głosu: sześć głosów do wyboru (Marek, Zofia, Andrew, Brian, Ava, Emma), wybór i „Posłuchaj” w pokoju Sesja, pobieranie zdań z wyprzedzeniem. Tekst wypowiedzi agenta trafia do usługi Microsoftu (dopisek pod pytaniem 153).
 - **Agent pokazuje pokoje:** słowa „pokaż plan”, „przejdź do marketingu”, „wróć do sesji”, „cały panel” przełączają pokój u obu osób; agent działa też poza pokojem Sesja (znak w górnym pasku).
 - **Sprawdzone:** prawdziwe nagrania czterech głosów z osobnej kopii panelu (po 5–6 s, pierwsze powstają 2–9 s, powtórka natychmiast) — wysłane Karolowi na telefon, sam ich nie słyszę; próba w przeglądarce bez okna (lista głosów, żądania głosu, komendy pokojów, pokój we wspólnej scenie); testy głosu (6), komend (46 wypowiedzi), sceny, zdania i Sesji przechodzą. **Wymaga restartu panelu Karola** (nowe trasy serwera).
-- **Zaciemnienie:** `tools/ekran_zaciemnienie.py --do 07:30` działa od ok. 23:55.
+- **Zaciemnienie:** `tools/ekran_zaciemnienie.py --do 07:30` działa od 23:42 (poprawione 2.12; wcześniej wpisane „ok. 23:55”).
 - **Pliki:** `panel/bc/sesje.py`, `panel/testy/test_sesje_mowa.py` (nowy), `panel/testy/v2_komendy.mjs`, `panel/static/v2.html`, `panel/static/v2/v2.js`, `panel/static/v2/glos.js`, `panel/static/v2/v2.css`, `panel/README.md`; [[Rejestr decyzji]] (D-221), [[Pytania otwarte]] (153), [[Zadania]].
 
 ## 2026-12-01 · Claude Code u Karola (koty klas: plan i etap 1 — ludzki bohater wyłączony; raport do Pawła na Telegramie)
