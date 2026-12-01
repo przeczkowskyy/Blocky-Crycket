@@ -551,6 +551,97 @@ def punkty_krain(dane):
     return wynik, bledy
 
 
+# ------------------------------------------------------------------ figurki potworów na płytkach: grunt i przeszkody
+# 1.12.2026 (Karol: „nie na każdym biomie jest to przybliżenie mapy i ikony dobre”): w Bagnie figurki stały na wierzchu
+# płytki (y 0), a pomost nad drogą ma wierzch 0,75 — krążki i nogi figurek tonęły w deskach; w Dżungli dwie kolumny ruin
+# stały na drodze, w miejscu figurek Coconut Brute i Vine Serpent. Teraz zbuduj.py liczy wysokość gruntu pod każdym punktem
+# z części makiety (pole „y” punktu w Dane.luau, klient stawia na nim krążek i figurkę), a --sucho przerywa, gdy w „rdzeń”
+# figurki wchodzi część wyższa od gruntu.
+GRUNT_MAX = 1.0       # część z wierzchem niżej niż to (nad wierzchem płytki) to grunt pod figurką (droga, pomost, kwiatek)
+GRUNT_PROMIEN = 0.6   # promień wokół punktu, w którym szukamy najwyższego gruntu
+RDZEN = 0.35          # promień rdzenia figurki = RDZEN × szerokosc_maks (Strażnik: × szerokosc_maks_straznika)
+ZAPAS_GRUNTU = 0.12   # część wystająca nad grunt mniej niż to nie jest przeszkodą
+
+
+def _bryla(c):
+    """Część makiety → (środek, osie X/Y/Z części, połowy rozmiaru): prostopadłościan otaczający (walec, kula, klin też)."""
+    cf = c["cf"]
+    return cf[:3], [(cf[3 + j], cf[6 + j], cf[9 + j]) for j in range(3)], [x / 2.0 for x in c["r"]]
+
+
+def _wierzch(b):
+    p, osie, h = b
+    return p[1] + sum(hj * abs(a[1]) for a, hj in zip(osie, h))
+
+
+def _pion(b, x, z):
+    """Odcinek pionowej prostej (x; z) wewnątrz bryły → (y_od, y_do) albo None."""
+    p, osie, h = b
+    lo, hi = -1e9, 1e9
+    for a, hj in zip(osie, h):
+        A = (x - p[0]) * a[0] + (z - p[2]) * a[2]
+        if abs(a[1]) < 1e-9:
+            if abs(A) > hj + 1e-9:
+                return None
+            continue
+        t1, t2 = (-hj - A) / a[1], (hj - A) / a[1]
+        lo, hi = max(lo, min(t1, t2)), min(hi, max(t1, t2))
+        if lo > hi:
+            return None
+    return p[1] + lo, p[1] + hi
+
+
+def _kolo(r, krok=0.3):
+    n = int(r / krok)
+    return [(i * krok, j * krok) for i in range(-n, n + 1) for j in range(-n, n + 1) if (i * i + j * j) * krok * krok <= r * r]
+
+
+def figurki_na_plytkach(dane, czesci, info, punkty):
+    """Grunt pod punktami i przeszkody w rdzeniu figurek → ({kraina: {punkt: y}}, błędy, opis).
+    Układ lokalny makiety: x wzdłuż pasa, y 0 = wierzch płytki, z ku kamerze; figurka stoi na drodze (z 0)."""
+    P = dane["punkty"]
+    ZN = P.get("znaczniki") or {}
+    w = dane["makieta"]["plytka"][0]
+    xs = info["srodki_x"]
+    grunt, bledy, opis = {}, [], []
+    for i, k in enumerate(dane["krainy"]):
+        lst = punkty.get(k["id"])
+        if not lst:
+            continue
+        g = "Krainy/" + k["id"]
+        bryly = [(c, _bryla(c)) for c in czesci if (c["g"] == g or c["g"].startswith(g + "/"))
+                 and c["rola"] not in ("klodka", "tabliczka")]
+        niskie = [b for _, b in bryly if _wierzch(b) <= GRUNT_MAX]
+        gr, ys = {}, []
+        for p in lst:
+            fx = xs[i] + (p["u"] - 0.5) * w * P["rozstaw"]
+            y = 0.0
+            for dx, dz in _kolo(GRUNT_PROMIEN):
+                for b in niskie:
+                    o = _pion(b, fx + dx, dz)
+                    if o and o[1] > y:
+                        y = o[1]
+            gr[p["id"]] = round(y, 2)
+            ys.append("%s %.2f" % (p["id"], y))
+            if not (p.get("gatunek") and ZN):
+                continue
+            s = p["id"] == "straznik"
+            H = ZN["wysokosc_straznika" if s else "wysokosc"]
+            r = RDZEN * ZN["szerokosc_maks_straznika" if s else "szerokosc_maks"]
+            kolizje = set()
+            for dx, dz in _kolo(r):
+                for c, b in bryly:
+                    o = _pion(b, fx + dx, dz)
+                    if o and o[1] > y + ZAPAS_GRUNTU and o[0] < y + 0.3 + H:
+                        kolizje.add(c["n"].replace(" — kontur", ""))
+            if kolizje:
+                bledy.append("%s/%s (%s): w miejscu figurki stoi %s — przestaw w miniatury.py" % (
+                    k["id"], p["id"], p["nazwa"], ", ".join(sorted(kolizje))))
+        grunt[k["id"]] = gr
+        opis.append("%s: %s" % (k["id"], ", ".join(ys)))
+    return grunt, bledy, opis
+
+
 def _znacznik(drzewo, zid):
     """Pierwszy słownik z polem id == zid w danych znaczników mapy (dowolnie zagnieżdżonych)."""
     if isinstance(drzewo, dict):
@@ -603,9 +694,13 @@ def dane_portalu(dane):
     return w, []
 
 
-def generuj_dane_luau(dane, info):
+def generuj_dane_luau(dane, info, czesci):
     d = json.loads(json.dumps(dane))
     punkty, _ = punkty_krain(dane)
+    grunt, _, _ = figurki_na_plytkach(dane, czesci, info, punkty)
+    for kid, lst in punkty.items():
+        for p in lst:
+            p["y"] = grunt.get(kid, {}).get(p["id"], 0.0)   # wysokość gruntu pod figurką (pomost Bagna 0,75)
     for k in d["krainy"]:
         if k.get("punkty"):
             # 1.12.2026 (D-206): folder szablonów potworów krainy w ReplicatedStorage (mini-znaczniki na płytce)
@@ -695,7 +790,9 @@ def main():
         portal, bl_portalu = dane_portalu(dane)
         bledy += bl_portalu
         czesci, info = makieta.zbuduj_czesci(dane)
-        zmienione, skrot = generuj_dane_luau(dane, info)
+        _, bl_fig, opis_fig = figurki_na_plytkach(dane, czesci, info, punkty)
+        bledy += bl_fig
+        zmienione, skrot = generuj_dane_luau(dane, info, czesci)
         pliki, bl_luau = kontrola_luau()
         tekstury, bl_tex = idy_tekstur(czesci)
         bl_luau = bl_luau + bl_tex
@@ -709,6 +806,8 @@ def main():
             sum(len(c.get("tex", [])) for c in czesci)))
         print("punkty w krainach (D-175): %s" % "; ".join("%s %s" % (kid, ", ".join(p["nazwa"] for p in lst))
                                                         for kid, lst in punkty.items()))
+        print("grunt pod figurkami (y nad wierzchem płytki): %s; przeszkody w miejscu figurek: %s" % (
+            "; ".join(opis_fig), "brak" if not bl_fig else "%d" % len(bl_fig)))
         print("kontrola Luau (reguły 1–4 swiat/las_potwory/sprawdz_luau.py): %d plików, %s" % (
             len(pliki), "OK" if not bl_luau else "BŁĘDY %d" % len(bl_luau)))
         for u in uwagi:

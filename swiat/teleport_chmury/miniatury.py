@@ -198,8 +198,8 @@ def akcent_las(z, g, b, nach):
         for dx, dz in ((-0.5, 0.3), (0.5, -0.2), (0.1, 0.6)):
             p.blok("Kropka", (0.4 * d / 2.8, 0.2, 0.4 * d / 2.8), (x + dx * d / 2.8, 2.38, zz + dz * d / 2.8),
                    "FFF6E0", kontur=False, cien=False)
-    # głazy
-    for x, zz, r, ry in ((-9.0, 4.4, (3.0, 2.4, 2.6), 20), (1.8, 9.4, (2.2, 1.6, 2.0), -15), (13.0, -0.2, (2.0, 1.8, 2.2), 35)):
+    # głazy (prawy był na drodze, w miejscu figurki Strażnika — 1.12.2026 przesunięty za drogę, pod koronę drzewa)
+    for x, zz, r, ry in ((-9.0, 4.4, (3.0, 2.4, 2.6), 20), (1.8, 9.4, (2.2, 1.6, 2.0), -15), (13.4, -3.0, (2.0, 1.8, 2.2), 35)):
         p.blok("Głaz", r, (x, r[1] / 2 - 0.2, zz), "A79FB8", (0, ry, 0),
                tex=[("Lp14", "Top", 3.5, 0.35), ("Lp14", "Front", 3.5, 0.35)])
     # lampy i kwiatki
@@ -259,9 +259,10 @@ def _chata_na_palach(p, x, zz, ry=0.0):
 
 def akcent_bagno(z, g, b, nach):
     p = Pedzel(z, g, b, nach, jasnosc=1.3)
-    # pomost główny nad drogą i odnoga do chaty
-    p.blok("Pomost", (24.0, 0.4, 3.6), (0, 0.55, 0), "A8965E", tex=[("LpB03", "Top", 3.5, 0.1)])
-    for x in (-10.0, -3.4, 3.4, 10.0):
+    # pomost główny nad drogą i odnoga do chaty; 1.12.2026: dłuższy (28 st), żeby Start i figurka Strażnika (x ±12,3) też
+    # stały na deskach — figurki stawia klient na gruncie liczonym przez zbuduj.py (wierzch pomostu 0,75)
+    p.blok("Pomost", (28.0, 0.4, 3.6), (0, 0.55, 0), "A8965E", tex=[("LpB03", "Top", 3.5, 0.1)])
+    for x in (-13.4, -10.0, -3.4, 3.4, 10.0, 13.4):
         for s in (-1, 1):
             p.blok("Pal pomostu", (0.45, 1.2, 0.45), (x, 0.4, s * 1.85), "6B5A3E", kontur=False)
     p.blok("Odnoga pomostu", (2.4, 0.4, 5.0), (-9.8, 0.55, 4.8), "A8965E", tex=[("LpB03", "Top", 3.5, 0.1)])
@@ -270,9 +271,9 @@ def akcent_bagno(z, g, b, nach):
     _staw_bagienny(p, -8.2, -6.6, 8.0, 3.4, 1.4, 4.6)
     _staw_bagienny(p, 9.4, 6.6, 7.0, -2.4, -1.4, 4.0)
     _staw_bagienny(p, 3.8, -8.2, 5.0)
-    # kępy
+    # kępy (dwie skrajne stały na drodze przy Starcie i figurce Strażnika — 1.12.2026 zsunięte z drogi)
     for x, zz, sk, ry in ((-2.6, -5.2, 1.0, 20), (3.4, 4.6, 0.9, -10), (-3.8, 6.8, 1.0, 40), (12.4, -4.0, 1.1, 15),
-                          (-13.0, -1.0, 0.8, 0), (13.4, 1.2, 0.8, 30), (8.4, -4.6, 0.9, -25)):
+                          (-13.4, -3.6, 0.8, 0), (13.4, 4.4, 0.8, 30), (8.4, -4.6, 0.9, -25)):
         _kepa(p, x, zz, sk, ry)
     # martwe drzewa
     _martwe_drzewo(p, -12.8, -9.2, 8.5, 0, -7)
@@ -333,9 +334,11 @@ def _swiatynia(p, x, zz):
     p.blok("Sanktuarium", (2.6, 2.3, 2.4), (0, 7.45, 0), "B4AA88", baza=f, tex=[("LpB11", s, 2.6, 0.1) for s in ("Front", "Left", "Right")])
     p.blok("Wejście do sanktuarium", (1.0, 1.5, 0.2), (0, 7.1, 1.25), "2E2022", baza=f, kontur=False)
     p.blok("Dach sanktuarium", (3.4, 0.6, 3.2), (0, 8.9, 0), "6FA85A", baza=f, tex=[("Lp04", "Top", 3.4, 0.2)])
-    for dx, dz, h in ((-5.9, 8.0, 5.0), (6.1, 8.4, 3.2)):
+    # 1.12.2026: kolumny i przewrócona kolumna stały na drodze (x 1,1 i 13,1), w miejscu figurek Coconut Brute i Vine
+    # Serpent — teraz kolumny po bokach świątyni, za drogą, a przewrócona kolumna przed drogą
+    for dx, dz, h in ((-6.6, -1.4, 5.0), (6.4, 0.4, 3.2)):
         p.walec("Kolumna", h, 1.5, (x + dx, h / 2, zz + dz), "C4BA94", tex=None)
-    p.walec("Przewrócona kolumna", 3.4, 1.4, (x - 7.4, 0.7, zz + 9.2), "C4BA94", (0, 25, 90))
+    p.walec("Przewrócona kolumna", 3.4, 1.4, (x - 2.0, 0.7, zz + 12.6), "C4BA94", (0, 25, 90))
 
 
 def akcent_dzungla(z, g, b, nach):
@@ -365,7 +368,7 @@ def akcent_dzungla(z, g, b, nach):
     # krzewy, głazy, kwiaty
     for x, zz, sk, ry in ((-5.4, 4.0, 0.95, 10), (11.0, 7.0, 0.8, 40), (13.0, -10.2, 0.8, 30)):
         _krzew(p, x, zz, sk, ry)
-    for x, zz, r, ry in ((0.4, 10.2, (2.2, 1.6, 2.0), 25), (10.2, 1.0, (1.8, 1.4, 1.8), -20)):
+    for x, zz, r, ry in ((0.4, 10.2, (2.2, 1.6, 2.0), 25), (13.5, 3.6, (1.8, 1.4, 1.8), -20)):   # drugi zsunięty z drogi 1.12
         p.blok("Omszały głaz", r, (x, r[1] / 2 - 0.15, zz), "A8B8A0", (0, ry, 0),
                tex=[("LpB16", "Top", 2.5, 0.3), ("LpB16", "Front", 2.5, 0.3)])
     for x, zz, c in ((-3.4, 2.9, "E5392B"), (1.4, -3.0, "F08A24"), (7.4, 3.0, "D93A8C"), (-9.4, 2.8, "FAC846"), (6.0, 10.0, "E5392B")):

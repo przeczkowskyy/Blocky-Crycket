@@ -170,6 +170,21 @@ dorobić — gracz za dużo chodzi”. Status decyzji bez zmian (propozycja w `R
   - Rozmiar i obrót są w `punkty.znaczniki`. Zamknięty punkt to szara sylwetka. Start i punkt bez szablonu mają
     chorągiewkę jak dotąd.
   - Próba 1.12.2026: w Lesie 5 figurek, wybór m1 przenosi na punkt.
+- **Poprawka Bagna i Dżungli (1.12.2026 wieczorem, Karol: „nie na każdym biomie jest to przybliżenie mapy i ikony
+  dobre”).** Kamera i figurki działały tak samo we wszystkich krainach, ale makiety Bagna i Dżungli miały coś na drodze
+  figurek:
+  - Bagno: pomost nad drogą ma wierzch 0,75 st, a figurki stały na wierzchu płytki (0) — krążki całe w deskach, a
+    płaski Log Snapper (1,5 st) do połowy; kępa wchodziła w figurkę Strażnika.
+  - Dżungla: kolumna ruin 5 st stała w miejscu Coconut Brute (wyższa niż figurka), druga kolumna i omszały głaz w
+    miejscu Vine Serpent; przewrócona kolumna tuż obok.
+  - Las: głaz wchodził w stopy figurki Strażnika (drobne).
+  - Teraz `zbuduj.py` liczy grunt pod każdym punktem z części makiety (pole `y` punktu w `Dane.luau`: Las i Dżungla
+    0,2 — droga, Bagno 0,75 — pomost), klient stawia na nim krążek i figurkę, a kadr zbliżenia podnosi o średni grunt.
+    `--sucho` przerywa, gdy w rdzeń figurki (35 % szerokości) wchodzi część wyższa od gruntu.
+  - W `miniatury.py`: pomost Bagna dłuższy (28 st, z palami na końcach), dwie kępy zsunięte z drogi; w Dżungli kolumny
+    po bokach świątyni, przewrócona kolumna i głaz przed drogą; w Lesie głaz za drogą, pod koroną drzewa.
+  - Próba: `python -B swiat/teleport_chmury/testy/proba_figurek.py <folder poza repo>` (F01–F07: figurki, gatunki,
+    grunt, kolizje, szarość, kadr jak w Lesie, przeniesienie w każdej krainie, Pustynia bez zbliżenia).
 - **Cieńszy kontur miniatur.** `GR_KONTUR` w `miniatury.py` zmalał z 0,16 do 0,10 (Paweł 30.11: „ok. 0,10”).
 
 ## Miniatury Lasu, Bagna i Dżungli (D-171, 28.11.2026)
@@ -191,7 +206,8 @@ Części cieńsze niż 0,45 st (liście, źdźbła) nie dostają konturu — maj
 rozjaśnione (mnożnik w `Pedzel`), żeby po przyciemnieniu elementy dało się rozpoznać. Dachy ze skosem do kamery mają materiał
 `Concrete` (SmoothPlastic odbijał słońce zza kamery białą plamą).
 
-Liczba części (przed → po): Las 46 → 248, Bagno 48 → 177, Dżungla 64 → 133, razem w makiecie 561 → 961. Są to części bez kolizji i
+Liczba części (przed → po): Las 46 → 248, Bagno 48 → 177, Dżungla 64 → 133, razem w makiecie 561 → 961 (od 1.12.2026
+Bagno 181 — cztery pale pomostu więcej, razem 965). Są to części bez kolizji i
 bez zapytań do fizyki, w jednym modelu `Persistent`; pozostałe sześć krain (miasteczko, pustynia, góry, lodowiec, wulkan, kryształ) bez zmian.
 
 ## Przycisk TELEPORT w HUD (Paweł)

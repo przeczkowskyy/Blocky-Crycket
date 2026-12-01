@@ -41,6 +41,7 @@ return {
 					patrz = { 1139.0, -700.0 },
 					srodek = { 1114.0, -700.0 },
 					r = 0,
+					y = 0.2,
 				}, {
 					id = "s1",
 					nazwa = "Forest Slime",
@@ -50,6 +51,7 @@ return {
 					srodek = { 1175.67, -700.0 },
 					r = 28,
 					gatunek = "lesny_slime",
+					y = 0.2,
 				}, {
 					id = "m1",
 					nazwa = "Shroomling",
@@ -59,6 +61,7 @@ return {
 					srodek = { 1245.67, -700.0 },
 					r = 28,
 					gatunek = "muchomornik",
+					y = 0.2,
 				}, {
 					id = "w1",
 					nazwa = "Thorn Wolf",
@@ -68,6 +71,7 @@ return {
 					srodek = { 1312.33, -700.0 },
 					r = 28,
 					gatunek = "cierniowy_wilk",
+					y = 0.2,
 				}, {
 					id = "t1",
 					nazwa = "Forest Troll",
@@ -77,6 +81,7 @@ return {
 					srodek = { 1394.0, -700.0 },
 					r = 29,
 					gatunek = "lesny_troll",
+					y = 0.2,
 				}, {
 					id = "straznik",
 					nazwa = "Grove Guardian",
@@ -86,6 +91,7 @@ return {
 					srodek = { 1479.0, -700.0 },
 					r = 26,
 					gatunek = "straznik_lasu",
+					y = 0.2,
 				} },
 			przybycie = { {
 					gdy_jest = "LasPasGra",
@@ -115,6 +121,7 @@ return {
 					patrz = { 1558.79, -700.0 },
 					srodek = { 1534.0, -700.0 },
 					r = 0,
+					y = 0.75,
 				}, {
 					id = "r1",
 					nazwa = "Croaker",
@@ -124,6 +131,7 @@ return {
 					srodek = { 1595.16, -700.0 },
 					r = 28,
 					gatunek = "rechotek",
+					y = 0.75,
 				}, {
 					id = "b1",
 					nazwa = "Bubbler",
@@ -133,6 +141,7 @@ return {
 					srodek = { 1664.58, -700.0 },
 					r = 28,
 					gatunek = "bulgotnik",
+					y = 0.75,
 				}, {
 					id = "k1",
 					nazwa = "Log Snapper",
@@ -142,6 +151,7 @@ return {
 					srodek = { 1730.69, -700.0 },
 					r = 28,
 					gatunek = "klodoklap",
+					y = 0.75,
 				}, {
 					id = "t1",
 					nazwa = "Hut Toad",
@@ -151,6 +161,7 @@ return {
 					srodek = { 1811.69, -700.0 },
 					r = 29,
 					gatunek = "ropucha_z_chatka",
+					y = 0.75,
 				}, {
 					id = "straznik",
 					nazwa = "Mire Guardian",
@@ -160,6 +171,7 @@ return {
 					srodek = { 1894.33, -700.0 },
 					r = 26,
 					gatunek = "straznik_topieli",
+					y = 0.75,
 				} },
 			odblokowanie = {
 				atrybut_gracza = "PokonalStraznikaLasu",
@@ -195,6 +207,7 @@ return {
 					patrz = { 1978.79, -700.0 },
 					srodek = { 1954.0, -700.0 },
 					r = 0,
+					y = 0.2,
 				}, {
 					id = "z1",
 					nazwa = "Curltail",
@@ -204,6 +217,7 @@ return {
 					srodek = { 2015.16, -700.0 },
 					r = 28,
 					gatunek = "zwijogon",
+					y = 0.2,
 				}, {
 					id = "g1",
 					nazwa = "Chomp Flower",
@@ -213,6 +227,7 @@ return {
 					srodek = { 2084.58, -700.0 },
 					r = 28,
 					gatunek = "gebokwiat",
+					y = 0.2,
 				}, {
 					id = "o1",
 					nazwa = "Coconut Brute",
@@ -222,6 +237,7 @@ return {
 					srodek = { 2150.69, -700.0 },
 					r = 28,
 					gatunek = "kokosowy_silacz",
+					y = 0.2,
 				}, {
 					id = "t1",
 					nazwa = "Ruin Armadillo",
@@ -231,6 +247,7 @@ return {
 					srodek = { 2231.69, -700.0 },
 					r = 29,
 					gatunek = "pancernik_ruin",
+					y = 0.2,
 				}, {
 					id = "straznik",
 					nazwa = "Vine Serpent",
@@ -240,6 +257,7 @@ return {
 					srodek = { 2314.33, -700.0 },
 					r = 26,
 					gatunek = "waz_stu_lian",
+					y = 0.2,
 				} },
 			odblokowanie = {
 				atrybut_gracza = "PokonalStraznikaBagna",
@@ -473,5 +491,5 @@ return {
 		kier_wiru = { 0.0, 0.0, 1.0 },
 		promien_wiru = 8.8,
 	},
-	skrot = "a5602b9e565b",
+	skrot = "52fe2ccff164",
 }

@@ -944,8 +944,9 @@ local function zbudujFlagi(k: Kraina)
 		rog.Parent = napis
 		napis.Parent = napisy
 		model.Parent = folder
+		-- y: wysokość gruntu pod punktem na płytce (liczy zbuduj.py z części makiety; pomost Bagna 0,75 — 1.12.2026)
 		local f = { id = p.id, punkt = p, model = model, drzewce = drzewce, plat = plat, podstawa = podstawa,
-			mini = mini, wys = wys, przes = przes, srodek = Vector3.zero,
+			mini = mini, wys = wys, przes = przes, srodek = Vector3.zero, y = if type(p.y) == "number" then p.y else 0,
 			napis = napis, wyzej = i % 2 == 0, otwarty = otwarty, x = xFlagi(k, p), podniesienie = 0, odmowaOd = nil }
 		table.insert(flagi, f)
 	end
@@ -970,7 +971,7 @@ local function ustawFlagi(k: Kraina, dt: number)
 				drganie = math.sin(u * 46) * 0.5 * (1 - u)
 			end
 		end
-		local baza = makietaPivot * CFrame.new(f.x + drganie, k.podniesienie + f.podniesienie, 0)
+		local baza = makietaPivot * CFrame.new(f.x + drganie, k.podniesienie + f.y + f.podniesienie, 0)
 		local H = f.wys or PK.flaga_wysokosc
 		if f.mini then
 			-- figurka potwora na krążku (1.12.2026, D-206)
@@ -1064,7 +1065,13 @@ local function pozaPunktu(k: Kraina): CFrame
 	local szer = M.plytka[1] * PK.rozstaw / PK.kadr
 	local d = math.max(szer / (2 * math.tan(math.rad(K.fov_makiety / 2)) * aspekt), 12)
 	local nach = math.rad(PK.kamera_nachylenie_stopnie)
-	local cel = Vector3.new(k.x, k.podniesienie + PK.flaga_wysokosc * 0.45, 0)
+	-- kadr nad średnim gruntem punktów (pomost Bagna jest o 0,55 wyżej niż droga Lasu) — ten sam kadr w każdej krainie
+	local grunt, n = 0, 0
+	for _, f in flagi do
+		grunt += f.y
+		n += 1
+	end
+	local cel = Vector3.new(k.x, k.podniesienie + grunt / math.max(n, 1) + PK.flaga_wysokosc * 0.45, 0)
 	local poz = cel + Vector3.new(0, math.sin(nach), math.cos(nach)) * d
 	return lokalnaPoza(poz, cel)
 end
