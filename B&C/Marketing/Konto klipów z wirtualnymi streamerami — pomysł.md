@@ -42,4 +42,5 @@ tags: [marketing, pomysł, klipy, ai]
 - Uzupełnienie: prawdziwi mali twórcy z wczesnym dostępem ([[TizzyRBLX — zasady twórcy]]).
 
 ## Powiązane
+- Dalej: [[Studio marketingowe — plan]] (1.12.2026 — wdrożenie wersji jawnej dla BLOCKY & CRYCKET).
 - [[00 Marketing]] · [[Pet Arena — projekt prototypu]] · [[00 Wytwórnia pomysłów]] · [[Pytania otwarte]]

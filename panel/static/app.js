@@ -14,6 +14,7 @@ const WIDOKI = [
   { id: "pulpit", tytul: "Pulpit", ikona: "pulpit", kolejnosc: 10 },
   { id: "pytania", tytul: "Pytania", ikona: "pytanie", kolejnosc: 20 },
   { id: "wytwornia", tytul: "Wytwórnia", ikona: "zarowka", kolejnosc: 25 },
+  { id: "marketing", tytul: "Marketing", ikona: "rakieta", kolejnosc: 27 },
   { id: "sesja", tytul: "Sesja", ikona: "mikrofon", kolejnosc: 30 },
   { id: "podglad", tytul: "Podgląd", ikona: "podglad", kolejnosc: 40 },
   { id: "agent", tytul: "Agent", ikona: "agent", kolejnosc: 50 },

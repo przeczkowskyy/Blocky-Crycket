@@ -1,0 +1,93 @@
+# -*- coding: utf-8 -*-
+"""Zakładka Marketing (bc/marketing.py, bc/postiz.py) bez sieci, bez ffmpeg i bez serwera:
+kolejka klipów, budżet kredytów, termin, prawa decydenta, etykieta AI i ustawienia postów Postiz.
+Katalog mediów: tymczasowy (BC_MARKETING), więc test nie dotyka prawdziwego %LOCALAPPDATA%\\BlockyCrycket\\marketing."""
+import os
+import shutil
+import tempfile
+import unittest
+
+_TMP = tempfile.mkdtemp(prefix="bc_marketing_testy_")
+os.environ["BC_MARKETING"] = _TMP
+
+from bc import marketing, postiz  # noqa: E402
+from bc.rdzen import BladHTTP  # noqa: E402
+
+
+class _Z:
+    """Atrapa Zadania: tylko pola, których używa moduł."""
+
+    def __init__(self, lokalny=False, gd=False, dane=None, params=None):
+        self.lokalny, self.game_director = lokalny, gd
+        self.json, self.params, self.kto, self.query = dane or {}, params or {}, "Karol", {}
+
+    def q(self, n, d=None):
+        return self.query.get(n, d)
+
+
+class TestMarketing(unittest.TestCase):
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(_TMP, ignore_errors=True)
+
+    def test_nowy_klip_i_lista(self):
+        k = marketing.nowy_klip({"tytul": "Brama", "scenariusz": {"uklad": "reakcja"}, "hashtagi": "roblox, #cats #roblox",
+                                 "termin": "2026-12-03 18:00", "platformy": "tiktok", "postac": "krzykacz"})
+        self.assertEqual(k["stan"], "montaz")
+        self.assertEqual(k["hashtagi"], ["#roblox", "#cats"])
+        self.assertEqual(k["platformy"], ["tiktok"])
+        self.assertTrue(k["termin"].startswith("2026-12-03T18:00:00"))
+        self.assertTrue(k["ai"])
+        self.assertIn(k["id"], [x["id"] for x in marketing.lista()])
+        self.assertEqual(marketing.tresc_posta(dict(k, opis="Boom #cats")), "Boom #cats\n\n#roblox")
+
+    def test_etykieta_ai_nie_do_wylaczenia_przy_postaci(self):
+        k = marketing.nowy_klip({"tytul": "X", "postac": "kot-mruczek"})
+        k["stan"] = "do_akceptacji"
+        marketing.zapisz(k)
+        marketing._post_edycja(_Z(lokalny=True, dane={"ai": False}, params={"id": k["id"]}))
+        self.assertTrue(marketing.skrot(marketing.czytaj(k["id"]))["ai"])
+
+    def test_gosc_nie_zmienia(self):
+        k = marketing.nowy_klip({"tytul": "Y"})
+        for fn in (marketing._post_edycja, marketing._post_akceptuj, marketing._post_odrzuc, marketing._post_muzyka):
+            with self.assertRaises(BladHTTP) as e:
+                fn(_Z(dane={"opis": "x"}, params={"id": k["id"]}))
+            self.assertEqual(e.exception.status, 403)
+        with self.assertRaises(BladHTTP) as e:
+            marketing._post_klucz(_Z(gd=True, dane={"klucz": "x" * 20}))
+        self.assertEqual(e.exception.status, 403)            # klucz Postiz tylko przy komputerze z panelem
+
+    def test_budzet_tygodnia(self):
+        przed = marketing.budzet()["wydane"]
+        b = marketing.dodaj_koszt(12, "reakcja")
+        self.assertAlmostEqual(b["wydane"], przed + 12)
+        self.assertEqual(b["limit"], 100)
+
+    def test_zly_termin(self):
+        with self.assertRaises(BladHTTP):
+            marketing._termin("jutro wieczorem")
+
+    def test_ustawienia_postiz(self):
+        t = postiz.ustawienia_tiktok(True, "szkic", tytul="a" * 120)
+        self.assertEqual(t["content_posting_method"], "UPLOAD")
+        self.assertTrue(t["video_made_with_ai"])
+        self.assertEqual(len(t["title"]), 90)
+        self.assertEqual(postiz.ustawienia_tiktok(False, "auto")["content_posting_method"], "DIRECT_POST")
+        ig = postiz.ustawienia_instagram("instagram-standalone", True, {"id": "a1"})
+        self.assertEqual(ig, {"__type": "instagram-standalone", "post_type": "post", "made_with_ai": True})
+        self.assertIn("audio", postiz.ustawienia_instagram("instagram", True, {"id": "a1"}))
+
+    def test_konto_dla(self):
+        konta = [{"id": "1", "typ": "instagram-standalone", "wylaczone": False},
+                 {"id": "2", "typ": "tiktok", "wylaczone": True}, {"id": "3", "typ": "tiktok", "wylaczone": False}]
+        self.assertEqual(postiz.konto_dla("tiktok", konta)["id"], "3")
+        self.assertEqual(postiz.konto_dla("instagram", konta)["id"], "1")
+
+    def test_sciezki_mediow(self):
+        self.assertIsNone(marketing.w_mediach("../poza.txt"))
+        self.assertTrue(marketing.w_mediach("gotowe/a.mp4").startswith(os.path.realpath(_TMP)))
+
+
+if __name__ == "__main__":
+    unittest.main()

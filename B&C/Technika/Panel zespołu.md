@@ -152,6 +152,13 @@ Szczegóły techniczne i API: `panel/README.md`.
 
 **Temat sesji (od 20.11.2026):** w zakładce Sesja lista „Temat sesji” — Wytwórnia (nowe pomysły na gry), gra z portfela, pomysł z lejka, Pytania do odpowiedzi albo Inne (z tekstem). Wybiera Karol albo Paweł, widzą wszyscy w rozmowie; temat zapisuje się przy sesji, a agent sesji czyta pod niego notatki (Wytwórnia, notatka gry, karta pomysłu) i z niego proponuje agendę.
 
+## Marketing: kolejka klipów (od 1.12.2026)
+Zakładka **Marketing** (na telefonie w „Więcej”) to okno studia marketingowego ([[Studio marketingowe — plan]]): klipy na TikToka i Instagram Reels przygotowane przez Claude Code czekają tu na akceptację.
+- **Kafelki 9:16** z filtrem: Do akceptacji, Zaplanowane, Opublikowane, Odrzucone, Wszystkie; u góry stan Postiz i budżet kredytów Higgsfield w tygodniu.
+- **Karta klipu:** odtwarzacz, opis i hashtagi, termin, platformy, tryb TikToka (sam publikuje albo szkic z popularnym dźwiękiem), etykieta AI (zablokowana, gdy w klipie jest postać AI), muzyka w pliku (biblioteka, wgranie utworu ze źródłem, start, głośność, ściszanie pod głosem), audio Instagrama, hak i napisy, „Zapisz i zmontuj ponownie”.
+- **„Akceptuję i zaplanuj”** wysyła klip do Postiz, który publikuje go o terminie; są też „Do poprawy”, „Odrzuć” i „Wycofaj z harmonogramu”. Zmieniać i akceptować może Karol albo Paweł (komputer z panelem albo klucz zatwierdzania); gość tylko ogląda.
+- Klucz Postiz wpisuje się w zakładce tylko przy komputerze z panelem — zostaje w konfiguracji lokalnej. Media leżą poza repozytorium. Szczegóły techniczne: `panel/README.md`.
+
 ## Pulpit osobno dla każdej gry (od 25.11.2026)
 Karol 25.11: „Chcę, żeby dashboard był per gra robiony” — w pytaniach i raportach mieszały się sprawy gry o smoku i Pet Areny, choć wróciliśmy do Blocky & Crycket (D-139).
 - **Przełącznik gier** jest w nagłówku panelu. Domyślnie pokazuje grę aktywną (Blocky & Crycket). Pozostałe: gra o smoku, Pet Arena, BONK, Wytwórnia — pomysły (wszystkie wstrzymane) oraz „Wszystkie gry”. Przy przełączniku widać, ile spraw czeka w innych grach.

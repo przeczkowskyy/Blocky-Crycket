@@ -1,23 +1,29 @@
 ---
 status: propozycja
 tags: [marketing, hub]
-źródło: "Karol 2026-11-21 na czacie: pomysł konta klipów z wirtualnymi streamerami i prośba o osobną sesję marketingową"
+źródło: "Karol 2026-11-21 na czacie: pomysł konta klipów z wirtualnymi streamerami i prośba o osobną sesję marketingową; 2026-12-01: studio marketingowe (plan zatwierdzony przez Karola)"
 ---
 # Marketing
 
 > [!info] W skrócie
-> Tu zbieramy wszystko o docieraniu do graczy poza Roblox: konta w mediach społecznościowych, klipy, twórcy, reklama. Pracujemy nad tym w **osobnej sesji** (żeby nie mieszać z budową gry): nowa rozmowa w Claude Code i wpis `/marketing`. Nic tu nie jest zatwierdzone.
+> Tu zbieramy wszystko o docieraniu do graczy poza Roblox: konta w mediach społecznościowych, klipy, twórcy, reklama. Pracujemy nad tym w **osobnej sesji** (nowa rozmowa w Claude Code i `/marketing`). Marketing prowadzi Karol (D-213, propozycja); wersja jawna konta klipów to **D-126 ✅** (Karol i Paweł, 25.11). Od 1.12.2026 działa **studio marketingowe**: klipy z gry z wirtualnymi streamerami, akceptacja w zakładce Marketing panelu, publikacja przez Postiz ([[Studio marketingowe — plan]]).
 
 ## Zasady, których się trzymamy (propozycja agenta)
-1. **Jawność.** Treści z realistycznymi postaciami AI oznaczamy jako AI (wymagają tego TikTok i Instagram); promocję własnej gry oznaczamy jako naszą. Nie udajemy prawdziwych ludzi, cudzych streamów ani niezależnych opinii. Odbiorcami są w dużej części dzieci.
-2. **Najpierw gra, potem zasięg.** Konto i format można budować wcześniej, ale promocja gry i płatna reklama dopiero po progach z [[00 Wytwórnia pomysłów]] (co najmniej 30% powrotów następnego dnia).
+1. **Jawność.** Treści z realistycznymi postaciami AI mają etykietę AI platformy (TikTok i Instagram tego wymagają; panel ustawia ją sam), promocja własnej gry idzie z kont gry. Nie udajemy prawdziwych ludzi, cudzych streamów ani niezależnych opinii. Odbiorcami są w dużej części dzieci i nastolatki.
+2. **Najpierw gra, potem zasięg.** Konta i format budujemy wcześniej, ale wezwanie „zagraj” i płatna reklama dopiero po publikacji gry; płatna reklama po progach z [[00 Wytwórnia pomysłów]] (co najmniej 30% powrotów następnego dnia). Pierwszy cel: 100 mocno zaangażowanych graczy 16+ ([[Algorytm Roblox 2026 — weryfikacja w źródłach]]).
 3. **Prawdziwa rozgrywka.** W klipach i na stronie gry pokazujemy to, co gracz naprawdę zobaczy ([[Algorytm Roblox 2026 — nowe zasady]]).
-4. **Koszt z góry.** Wideo w Higgsfield zużywa kredyty — przed każdą partią podajemy koszt; publikuje człowiek, nie agent.
-5. **Mierzymy.** Każdy format ma próbę (np. 15 klipów) i z góry ustalone progi „skalujemy / poprawiamy / porzucamy”.
+4. **Koszt z góry.** Obrazy i wideo z Higgsfield: do 100 kr. tygodniowo bez pytania (Karol 1.12), ponad to po zgodzie; licznik w zakładce Marketing.
+5. **Publikuje człowiek.** Agent przygotowuje klip do kolejki; Karol (albo Paweł z kluczem zatwierdzania) klika „Akceptuję i zaplanuj”, a Postiz publikuje o terminie.
+6. **Muzyka z prawami.** Popularne utwory przez audio Instagrama i szkic TikToka; do pliku muzyka z Higgsfield, dźwięki z gry albo utwory z prawami.
+7. **Mierzymy.** Każdy format ma próbę (15 klipów) i z góry ustalone progi „skalujemy / poprawiamy / porzucamy” ([[Wyniki klipów]]).
 
 ## Notatki
+- [[Studio marketingowe — plan]] — jak działa studio, co zrobić raz, stan wdrożenia.
+- [[Formaty klipów]] — co nagrywamy, haki, dźwięk, kadencja.
+- [[Obsada wirtualnych streamerów]] — pula postaci AI i gotowe reakcje.
+- [[Wyniki klipów]] — liczby i decyzje po próbie.
 - [[Konto klipów z wirtualnymi streamerami — pomysł]] — pomysł Karola z 21.11 z oceną agenta.
 - Wiedza o rynku i algorytmie: [[Algorytm Roblox 2026 — nowe zasady]] · [[Radar trendów]] · [[TizzyRBLX — zasady twórcy]] · [[Diagnoza 2026-11-19 — prostota i szansa na hit]] (reklama, darmowe kanały).
 
 ## Powiązane
-- [[00 Start]] · [[00 Wytwórnia pomysłów]] · [[Rejestr decyzji]] · [[Pytania otwarte]]
+- [[00 Start]] · [[00 Wytwórnia pomysłów]] · [[Rejestr decyzji]] · [[Pytania otwarte]] · [[Panel zespołu]]

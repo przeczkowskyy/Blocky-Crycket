@@ -196,7 +196,10 @@ TYLKO_LOKALNE_SEKCJE = {"agent": ("zdalnie", "sciezka", "dozwolone_narzedzia"), 
                         # tokeny — włącza je tylko ona na swoim komputerze, nie wspólny plik z repozytorium
                         "zadania_agenta": ("auto",),
                         # polecenia z Telegrama dla agenta tej osoby (/promot, bc/promoty.py) — też jej tokeny
-                        "telegram_agent": ("wlaczony", "od_innych")}
+                        "telegram_agent": ("wlaczony", "od_innych"),
+                        # zakładka Marketing (bc/marketing.py, bc/postiz.py): klucz API Postiz publikuje na kontach
+                        # gry, więc ani klucz, ani adres serwera, ani wybór kont nie mogą przyjść z publicznego repo
+                        "postiz": ("klucz", "adres", "konta")}
 
 
 def _bezpieczna_wspolna(cfg):

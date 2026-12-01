@@ -1,0 +1,59 @@
+---
+status: propozycja
+tags: [marketing, studio, tiktok, instagram, postiz]
+źródło: "plan agenta z 1.12.2026 zatwierdzony przez Karola w trybie planowania (Claude Code); odpowiedzi Karola na 4 pytania i dopisek o muzyce przy akceptacji"
+---
+# Studio marketingowe — plan
+
+> [!info] W skrócie
+> Fabryka krótkich klipów z BLOCKY & CRYCKET na TikToka i Instagram Reels: nasza rozgrywka plus reakcja wirtualnego streamera z Higgsfield, zawsze z etykietą AI. Klipy przygotowuje Claude Code (subskrypcja), Karol ogląda je i akceptuje w zakładce **Marketing** panelu, a Postiz publikuje je o zaplanowanej godzinie. Marketing prowadzi Karol ([[Rejestr decyzji]] D-213); wersja jawna to D-126 ✅.
+
+## Ustalenia Karola (1.12.2026, przy akceptacji planu)
+- **Obsada:** bez stałego składu — pula postaci: realistyczni streamerzy różnych typów i koty-streamerzy („pomysł z kotami ciekawy”). Zob. [[Obsada wirtualnych streamerów]].
+- **Konta:** TikTok i Instagram od razu pod nazwą BLOCKY & CRYCKET; gdy gra zmieni nazwę (D-148), zmieniamy nazwę kont.
+- **Muzyka na TikToku — hybryda:** większość klipów publikuje się sama z naszym dźwiękiem w pliku; klipy pod popularny dźwięk idą do szkiców TikToka, a Karol dodaje dźwięk i etykietę AI w aplikacji.
+- **Muzyka w edytorze:** Karol chce dodawać w panelu także popularne i własnoręcznie przerobione utwory, nie tylko generowane. Edytor to umożliwia; zastrzeżenie agenta poniżej.
+- **Budżet Higgsfield:** do 100 kredytów tygodniowo na obrazy i wideo bez pytania, z licznikiem w panelu; ponad to po zgodzie.
+
+## Ocena agenta (D-114): zgadzam się z poprawkami
+1. **Etykieta AI to etykieta platformy, nie tylko dopisek.** Panel włącza ją sam przy każdym klipie z postacią AI i nie da się jej wyłączyć. Film może wyglądać realistycznie; wszystko idzie z kont gry, bio mówi, że streamerzy są AI. Żadnych osobnych kont „niezależnego streamera” ([[Pytania otwarte]] 107).
+2. **Muzyka.** Popularna piosenka wmontowana w plik — także przerobiona — nadal jest cudzym utworem: TikTok i Instagram rozpoznają ją i wyciszają albo zdejmują film. Popularne utwory legalnie: audio Instagrama (wyszukiwarka w karcie klipu) i szkic TikToka z dźwiękiem z aplikacji. Do pliku: muzyka z Higgsfield, dźwięki z gry („ROAR!” → „mew”), utwory z prawami.
+3. **Kolejność.** Konta rozgrzewamy od razu, ale klipy z wezwaniem „zagraj” wypuszczamy dopiero po publikacji gry dla 16+ — wiral przed premierą nie ma dokąd prowadzić.
+4. **Koszt.** Reakcja 8 s z głosem (Veo 3.1 Lite) kosztuje 12 kr., portret 2 kr. Reakcje trzymamy w bibliotece i używamy w wielu klipach; obok tańsze formaty bez streamera. Próba 15 klipów pokaże, co niesie.
+
+Zmienię zdanie, jeśli pierwsze 15 klipów pokaże, że realistyczny streamer z etykietą AI ma wyraźnie mniejszy zasięg niż tańsze formaty — wtedy budżet idzie w tańsze.
+
+## Jak działa (przepływ)
+1. **Sesja `/marketing`** (Claude Code): trendy tygodnia, plan, scenariusze klipów ([[Formaty klipów]]).
+2. **Nagranie gry:** `tools/marketing/nagraj.py` (Studio, widok gracza) albo nagranie Karola wrzucone do folderu `nagrania`.
+3. **Reakcja:** z biblioteki albo nowa z Higgsfield (portret postaci + kwestia + dźwięk), w budżecie tygodnia.
+4. **Montaż:** `tools/marketing/montaz.py` — 1080 × 1920; układ „reakcja” (kamerka streamera u góry, gra pod spodem) albo „pełny” (gra na cały ekran, reakcja w okienku); hak, napisy, muzyka ściszana pod głosem, plakietka „AI streamer”, plansza końcowa.
+5. **Kolejka:** `panel/narzedzia/marketing.py dodaj …` → klip „czeka na akceptację”, panel wysyła wiadomość na Telegram.
+6. **Zakładka Marketing:** podgląd na telefonie, opis, hashtagi, termin, platformy, tryb TikToka, edytor muzyki, hak i napisy, „Zapisz i zmontuj ponownie”, **„Akceptuję i zaplanuj”** → Postiz dostaje plik i planuje posty. Do tego „Do poprawy”, „Odrzuć”, „Wycofaj z harmonogramu”.
+7. **Wyniki:** panel co 10 minut pobiera z Postiz stany postów, linki i statystyki; podsumowania trafiają do [[Wyniki klipów]].
+
+Akceptacja w panelu spełnia zasadę „publikuje człowiek” ([[00 Marketing]]): agent sam niczego nie publikuje.
+
+## Co musi zrobić Karol (raz)
+- [ ] Założyć konto TikTok i Instagram pod nazwą BLOCKY & CRYCKET. Instagram jako konto profesjonalne, połączone ze stroną na Facebooku — tylko wtedy Postiz dołącza audio Instagrama.
+- [ ] Bio (propozycja): „AI streamers react to BLOCKY & CRYCKET — the Roblox game we're making 🐱”.
+- [ ] Postiz Cloud (plan od 29 $/mies., 7 dni próby): podłączyć oba konta, wygenerować klucz API (Settings → Developers → Public API) i wkleić go w zakładce Marketing **przy komputerze z panelem** (nie na czat — zostaje tylko w konfiguracji lokalnej).
+- [ ] Doładować Higgsfield (konto CLI; 1.12 było 42,45 kr.).
+
+## Stan wdrożenia (1.12.2026)
+- [x] Montaż `tools/marketing/montaz.py` — oba układy sprawdzone na nagraniach testowych (1080 × 1920, 30 kl./s, H.264 + AAC).
+- [x] Nagrywanie `tools/marketing/nagraj.py` (Studio MCP `video_capture`) — napisane, jeszcze nie uruchamiane na B&C (Studio zajęte budową gry).
+- [x] Klient Postiz `panel/bc/postiz.py` i kolejka `panel/bc/marketing.py` — wysyłka, statusy, statystyki, audio Instagrama i wycofanie sprawdzone na atrapie Postiz; z prawdziwym kontem jeszcze nie.
+- [x] Zakładka Marketing (`panel/static/widoki/marketing.js`) i polecenie `panel/narzedzia/marketing.py`.
+- [ ] Pula postaci i pierwsza biblioteka reakcji (ok. 88 kr.: 4 postacie × 2 portrety + 6 reakcji) — po doładowaniu Higgsfield.
+- [ ] Pierwsza partia klipów: brama, wyklucie, strażnik, „która rasa kota jesteś?”.
+- [ ] Później (osobna decyzja): cotygodniowy przebieg bez człowieka (Harmonogram zadań Windows uruchamia `claude -p "/marketing tydzień"` — przygotowuje klipy do kolejki, nic nie publikuje); Discord z moderatorem.
+
+## Gdzie co leży
+- Media (poza repo, które jest publiczne): `%LOCALAPPDATA%\BlockyCrycket\marketing\` — `nagrania`, `reakcje`, `obsada`, `muzyka`, `scenariusze`, `gotowe`, `kolejka`, `koszty.json`.
+- Klucz Postiz: konfiguracja lokalna panelu (sekcja `postiz`, tylko lokalnie).
+- Instrukcja dla agenta: skill `marketing` (`.claude/skills/marketing/SKILL.md`).
+
+## Powiązane
+- [[00 Marketing]] · [[Konto klipów z wirtualnymi streamerami — pomysł]] · [[Formaty klipów]] · [[Obsada wirtualnych streamerów]] · [[Wyniki klipów]]
+- [[Algorytm Roblox 2026 — weryfikacja w źródłach]] (próg 100 graczy 16+) · [[Panel zespołu]] · [[Sesja główna 2026-11-30 — zapis ustaleń]]
