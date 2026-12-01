@@ -1,0 +1,12 @@
+{
+ "id": "r-20261201-215258-a423",
+ "tytul": "Mapa krain: zbliżenie i figurki potworów poprawione w Bagnie i Dżungli",
+ "opis_md": "Po uwadze Karola z 1.12 („nie na każdym biomie przybliżenie i ikony są dobre”).\n\n- **Bagno:** figurki stały częściowo w deskach pomostu, kępy trawy wchodziły w Strażnika — teraz figurki stoją na pomoście, pomost dłuższy, kępy zsunięte z drogi.\n- **Dżungla:** kolumny ruin stały na punktach potworów, liść monstery wchodził w figurkę Curltaila — dekoracje przeniesione za drogę.\n- **Las:** głaz wchodził w stopy Strażnika — przesunięty.\n- Kadr zbliżenia jest w każdej krainie taki jak w Lesie; budowa sama wykrywa przeszkody w miejscu figurek.\n- Próba w grze: Las, Bagno i Dżungla — 5 figurek na krainę, nic w nie nie wchodzi, przeniesienie na punkt działa; Pustynia dalej „wkrótce”. Wersja miejsca 755. Zrzutów brak (okno Studio w tle) — trzeba obejrzeć w grze.",
+ "kto": "Claude Code (Karol)",
+ "czas": "2026-12-01T21:52:58+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [],
+ "pytanie": "Czy zbliżenie wygląda teraz dobrze we wszystkich krainach?",
+ "gra": "bc"
+}
