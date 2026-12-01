@@ -1587,3 +1587,12 @@ Szczegóły: godzinę wcześniej Karol wybrał „pytania w Sesji i agent głoso
 - Sprzeciw agenta (D-114), zapisany przed startem pracy: zalecałem scenę teraz, a głos po premierze, bo to tygodnie pracy i duże zużycie limitu tokenów w tygodniu premiery. Karol widział to zastrzeżenie w pytaniu i wybrał mimo to. Kolejność wykonania układam tak, żeby każdy krok dało się używać osobno: (1) nowy ekran i scena z jedną kolejką, akceptacja kliknięciem; (2) szybki zapis mowy i słowo „akceptujemy” z powtórzeniem i 5 sekundami na cofnięcie; (3) głos agenta-przewodnika.
 
 Rozstrzyga: D-220
+
+## 153. Szybkie słuchanie w Sesji: dźwięk idzie do Google albo Microsoftu — zgoda?
+- Żeby agent reagował na słowo w ok. 2 sekundy, nowy ekran używa rozpoznawania mowy wbudowanego w przeglądarkę (Chrome, Edge).
+- Ta usługa wysyła dźwięk z mikrofonu do producenta przeglądarki; dotychczasowa Sesja spisywała wszystko na komputerze Karola.
+- Do wyboru: (a) zostaje jako opcja włączana przyciskiem, z napisem na ekranie; (b) tylko lokalny zapis, wolniejszy (kilkanaście sekund); (c) płatna usługa mowy z własnym kluczem.
+Gra: wspolne
+
+Szczegóły: decyzja D-220, plik `panel/static/v2/glos.js`. Agent wdrożył (a), bo Karol wybrał „wszystko od razu” i chciał reakcji na żywo; słuchanie jest wyłączone, dopóki ktoś nie kliknie „Agent prowadzi”, a ekran pisze, dokąd trafia dźwięk. Zdanie agenta (D-114): (a) na czas budowy — rozmowy dotyczą gry z publicznego repozytorium; przy rozmowach o pieniądzach, umowach albo ludziach lepiej prowadzenia nie włączać.
+**Odpowiedź:**

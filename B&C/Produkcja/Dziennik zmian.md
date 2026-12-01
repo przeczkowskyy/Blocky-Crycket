@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-01 późna noc · Claude Code u Karola (Panel v2: agent prowadzi Sesję głosem, akceptacja słowem, odpowiedzi w nowym ekranie)
+- **Skąd:** Karol 1.12 ok. 22:20: „Ok, kontynuuj prace” — następny krok po nowym ekranie (D-220: „wszystko od razu”).
+- **Zrobione w pokoju Sesja nowego ekranu:** przycisk „Agent prowadzi: włącz” — agent mówi (liczba spraw, potem każda sprawa po kolei, nazwa działu przy zmianie, na końcu „tyle mi wystarczy”) i słucha. Słowa: „akceptujemy”, „do poprawy”, „następne”, „poprzednia”, „cofnij”, „odpowiedź: …”. Po usłyszeniu decyzji karta odlicza 6 sekund z przyciskiem Cofnij; zapisuje przeglądarka osoby, która to powiedziała, więc podpis jest jej. Przy pytaniach jest pole odpowiedzi i „Zapisz odpowiedź” — odpowiedź trafia do sejfu tą samą drogą co w starym widoku.
+- **Zabezpieczenie przed pomyłką:** komenda działa tylko w krótkiej wypowiedzi (do 5 słów) albo po zwrocie „agent, …”; gdy agent mówi, nie słucha.
+- **Prywatność:** słuchanie na żywo to rozpoznawanie mowy przeglądarki — dźwięk trafia do jej producenta. Jest wyłączone, dopóki ktoś nie włączy prowadzenia, i ekran o tym pisze. Do decyzji ludzi: pytanie 153.
+- **Sprawdzone:** próba rozpoznawania komend (19 wypowiedzi, w tym zdania, które nie mogą nic zapisać); w przeglądarce bez okna z podstawionym tekstem na osobnej kopii panelu: karta odliczania, zapis decyzji po odliczeniu (raport znika z kolejki, agent przechodzi dalej), cofnięcie słowem, pole odpowiedzi przy pytaniu, widok na telefonie. **Nie sprawdzone:** prawdziwy mikrofon i głos (przeglądarka bez okna ich nie ma), zapis odpowiedzi na pytanie (testowa kopia pisałaby do prawdziwego sejfu), dwie osoby naraz.
+- **Czego jeszcze nie ma:** wspólnego stanu sceny dla dwóch osób (każdy prowadzi kolejkę u siebie), zdania agenta na głos („co o tym myślisz”), rozmowy głosowej w nowym ekranie, stałego adresu na Cloudflare.
+- **Pliki:** `panel/static/v2/glos.js` (nowy), `panel/static/v2/v2.js`, `panel/static/v2/v2.css`, `panel/README.md`; [[Pytania otwarte]] (153), [[Zadania]].
+
 ## 2026-12-01 późna noc · Claude Code u Karola (Panel v2: pierwsza działająca wersja nowego ekranu)
 - **Skąd:** Karol 1.12 ok. 21:55: „Tak, buduj” według makiety w wersji 4 (D-220).
 - **Zrobione:** nowy ekran pod adresem panelu z końcówką `/v2.html`, obok dotychczasowego panelu (ten działa bez zmian). Pięć pokojów na prawdziwych danych: Dziś (liczba spraw na obręczy, nowe raporty, praca w toku, pilne zadania), Sesja (jedna kolejka: raporty i pytania w działach, „Akceptuję / Do poprawy” dla raportów), Wytwórnia, Plan gry (harmonogram), Marketing. Lot kamery, mapka, klawisze 1–5 i strzałki.
