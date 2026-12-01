@@ -1,0 +1,22 @@
+{
+ "id": "r-20261201-233119-5817",
+ "tytul": "Koty klas: wojownik i zwiadowca chodzą jako koty",
+ "opis_md": "**D-207, same koty — plan i etap 1.**\n\n**Stan:** po świecie każda klasa chodzi już kotem swojej rasy — mechanizm Pawła z 26.11 (kot rasy z bronią klasy w łapie: kij z kamieniem, proca, kostur; slot „1” wyjmuje broń). Ludzki Rycerz i Zwiadowca z pakietu „Bohater w świecie” były wyłączane tylko w czasie gry i wróciłyby po wyłączeniu podglądu kotów.\n\n**Etap 1 (zrobione):**\n- Ludzki bohater klasy wyłączony na stałe: wyłącznik pakietu w Studio = `false`, budowa pakietu od teraz domyślnie wyłączona. Pakiet zostaje w repo (D-207: „ludzie do szuflady”), umowa dla mini-gier dalej odpowiada.\n- Testy pakietu bez Studio 36 × OK. Miejsce zapisane (wersja 764), nie opublikowane.\n\n**Próba w Play — niepełna (z powodu Studio, nie gry):** okno Studio było zminimalizowane, a po przywróceniu widok gry miał 1 × 1 piksel i nie rysował klatek. Kot rasy składa się w pętli rysowania, więc w tej próbie nie powstał i zrzutów nie ma. Sprawdzone: wybór Wojownika i rasy jak z ekranu wyboru, ludzki bohater się nie pojawia, konsola klienta bez błędów, prawdziwy zapis nietknięty; w Edit wszystkie 7 ras ma zaczep broni i klipy ruchu, broń kota każdej klasy jest. **Do powtórzenia** przy widocznym oknie Studio.\n\n**Co dalej (plan `swiat/postacie/KOTY_KLAS_PLAN.md`):**\n1. Kot-Wojownik i Kot-Zwiadowca **w walce** (dziś walczą ciałem człowieka) — 4–6 h.\n2. Bronie i zbroje Wojownika na kocie w grze (miecze i zestawy są w Blenderze) — 3–5 h, część w module strojów Pawła.\n3. Każde nakrycie głowy kocie + czapka Zwiadowcy — 2–3 h.\n4. Strój w oknie ekwipunku zamiast przymierzalni — okno Pawła.\n5. Sprzątanie, wgranie klipów kota przed wydaniem (dziś działają tylko w Studio), regresja.\n\n**Do Pawła:** czy kot ma mieć broń w łapie od razu po wejściu (dziś schowana do „1”); zgoda na dopisanie zbroi Wojownika do modułu strojów kota.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-01T23:31:19+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/KOTY_KLAS_PLAN.md",
+   "etykieta": "Plan kotów klas"
+  },
+  {
+   "typ": "studio",
+   "cel": "Workspace/BohaterSwiat",
+   "etykieta": "Ludzki bohater (wyłączony)"
+  }
+ ],
+ "zrzuty": [],
+ "gra": "bc"
+}
