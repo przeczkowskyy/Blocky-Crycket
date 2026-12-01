@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-01T19:02:00+01:00",
+ "aktualizacja": "2026-12-01T19:13:45+01:00",
  "prace": [
   {
    "id": "kuznia-serwer",
    "tytul": "Kuźnia: składniki w łupie i serwer wykuwania (D-214, etap 1)",
    "stan": "w_toku",
-   "etap": "czytam styk i piszę pakiet kuźni",
+   "etap": "wdrażam w Studio (Kuznia, StanGracza, KowalProba)",
    "start": "2026-12-01T18:51:54+01:00",
    "koniec_szacowany": "2026-12-01T21:51:54+01:00",
-   "aktualizacja": "2026-12-01T18:58:41+01:00",
+   "aktualizacja": "2026-12-01T19:13:44+01:00",
    "obszary": [
     "swiat/kuznia/**",
     "swiat/stan_gracza/**",
