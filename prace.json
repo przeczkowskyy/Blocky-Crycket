@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-01T18:29:49+01:00",
+ "aktualizacja": "2026-12-01T18:40:33+01:00",
  "prace": [
   {
    "id": "bramy-po-strazniku",
    "tytul": "Bramy krain otwierane po strażniku z przelotem krainy; poprawka E w kuźni",
    "stan": "w_toku",
-   "etap": "Repo gotowe, czekam na tryb Edit w Studio",
+   "etap": "Proba w Play",
    "start": "2026-12-01T18:07:40+01:00",
    "koniec_szacowany": "2026-12-01T20:17:40+01:00",
-   "aktualizacja": "2026-12-01T18:28:00+01:00",
+   "aktualizacja": "2026-12-01T18:36:33+01:00",
    "obszary": [
     "studio:BramyKrain",
     "studio:KowalProba",
