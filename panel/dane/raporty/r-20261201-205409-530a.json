@@ -1,0 +1,19 @@
+{
+ "id": "r-20261201-205409-530a",
+ "tytul": "Marketing: odcinek pilotażowy serii filmowej „The Locked Gate”",
+ "opis_md": "Odcinek pilotażowy serii filmowej **„The Locked Gate”** czeka w zakładce Marketing (13,7 s, pion, z lektorem i muzyką). Na obrazku pięć klatek.\n\n**Jak powstał:** kadry z prawdziwego zrzutu gry (kot przed bramą z kłódką) i renderu Strażnika Gaju → ruch w Higgsfield → lektor, muzyka, efekty → montaż z animowanymi napisami. Bez „coming soon”, bez planszy końcowej; ostatnie ujęcie wraca do pierwszego (pętla).\n\n**Do oceny przez Karola:**\n- obraz i tempo;\n- głos lektora i muzyka — agent nie słyszy dźwięku, wybrał je na ślepo;\n- czy seria ma iść dalej (pomysły na odcinki 2–5 w notatce).\n\n**Koszt:** 28,5 kredytu obraz i ruch, ok. 4 kredyty dźwięk. Na koncie Higgsfield zostało 9,37 kredytu; kolejny odcinek to ok. 32.\n\nSzczegóły: notatki „Seria z historią — Zamknięte bramy” i „Formaty klipów”.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-01T20:54:09+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Marketing/Seria z historią — Zamknięte bramy (propozycja).md",
+   "etykieta": "Seria z historią"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "wspolne"
+}
