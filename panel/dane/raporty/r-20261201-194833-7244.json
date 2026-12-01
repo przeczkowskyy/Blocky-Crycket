@@ -1,0 +1,19 @@
+{
+ "id": "r-20261201-194833-7244",
+ "tytul": "Marketing: studio klipów i zakładka Marketing w panelu (D-215)",
+ "opis_md": "Studio marketingowe działa (D-215). Na obrazku układ klipu na **nagraniach testowych** (nie z gry): kamerka streamera u góry, gra pod spodem, hak, napis, plakietka „AI streamer” i plansza końcowa.\n\n**Co jest:**\n- nowa zakładka **Marketing** w panelu: kafelki klipów 9:16 i karta klipu, a w niej odtwarzacz, opis, hashtagi, termin, platformy, tryb TikToka, edytor muzyki, hak, napisy i przycisk „Akceptuję i zaplanuj” (Postiz publikuje o terminie);\n- montaż i nagrywanie z terminala; licznik kredytów Higgsfield (100 kr. tygodniowo).\n\n**Twoje kroki (raz):**\n1. Konta TikTok i Instagram pod nazwą BLOCKY & CRYCKET (Instagram profesjonalny, połączony ze stroną na Facebooku).\n2. Postiz Cloud: podłączyć oba konta i wygenerować klucz API, potem wkleić go w zakładce Marketing przy komputerze z panelem.\n3. Doładować Higgsfield (na koncie 42,45 kr.).\n4. Uruchomić panel ponownie — zakładka pojawi się po restarcie.\n\nSzczegóły: notatka `B&C/Marketing/Studio marketingowe — plan.md`.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-01T19:48:33+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Marketing/Studio marketingowe — plan.md",
+   "etykieta": "Studio marketingowe — plan"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "wspolne"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "r-20261201-200406-ff4c",
+ "tytul": "Teleport odblokowany gemem od Strażnika Lasu, cząsteczki w portalu",
+ "opis_md": "Propozycja D-205 (sesja główna 30.11), Karol 1.12: „kontynuujemy”. Wdrożone w Studio (wersja miejsca 746), do akceptacji.\n\n**Teleport zablokowany do Strażnika Lasu**\n- Nowy gracz nie ma Teleportu: przycisk TELEPORT i portal w mieście pokazują „Defeat the Grove Guardian to unlock the portal”, serwer odmawia przeniesienia. Do Lasu idzie pieszo przez Bramę Leśną.\n- Po wygranej ze Strażnikiem Gaju gracz dostaje Forest Gem (bez ekwipunku) i baner „FOREST GEM! Bring it to the portal in town” — po scenie otwarcia bramy.\n- Obok portalu stoi kamienny cokół z wgłębieniem i E „Place the gem”. Bez gemu: „Defeat the Grove Guardian to get the gem”. Z gemem: gem wlatuje w gniazdo, rozbłysk, portal się zapala (krótki najazd kamery, ok. 2,6 s), „PORTAL UNLOCKED!”. Potem gem świeci w gnieździe.\n- Zapis w profilu gracza. Kto pokonał Strażnika przed tą zmianą, ma Teleport od razu, bez gemu.\n- Wskazówki: nowy gracz — „Walk to the Forest Gate and press E”, po Strażniku — „Bring the gem to the portal in town”, TELEPORT dopiero po odblokowaniu.\n\n**Cząsteczki w portalu**\n- Zamiast kręcących się złotych kresek cząsteczki zasysane spiralą do środka wiru. Przed odblokowaniem ciemne i wolniejsze, po — jasne.\n\n**Most do okien kuźni i enchantera (Paweł)**\n- Kliknięcie FORGE / ENCHANT od razu gra scenkę przy kowadle albo u maga. Wynik z serwera tylko kończy ją błyskiem w kolorze rzadkości, bez drugiej scenki.\n\n**Dla Pawła**\n- Atrybut gracza `TeleportOdblokowany` (true / false) — HUD może nim wyszarzyć przycisk TELEPORT. Kliknięcie już teraz pokazuje napis zamiast mapy.\n\n**Próba w Play:** 8/8, konsola czysta. Zrzutów brak — obraz gry nie rysował się w tle. Kolory i spiralę cząsteczek trzeba obejrzeć w grze.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-01T20:04:06+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/TeleportChmury",
+   "etykieta": "Teleport i gniazdo gemu"
+  },
+  {
+   "typ": "studio",
+   "cel": "Workspace/MiasteczkoBazarGra",
+   "etykieta": "Portal (cząsteczki)"
+  }
+ ],
+ "zrzuty": [],
+ "gra": "bc"
+}
