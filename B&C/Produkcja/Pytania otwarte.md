@@ -1560,3 +1560,23 @@ Gra: wspolne
 Szczegóły: [[Seria z historią — Zamknięte bramy (propozycja)]], decyzja Karola o kierunku marketingu D-216. Zdanie agenta (D-114): (b) w wersji lekkiej — jedna wspólna historia w klipach i w poradniku wzmacnia rozpoznawalność i nie kosztuje nic poza kilkoma zdaniami w grze; (a) grozi tym, że gracz po klipie szuka w grze historii, której nie ma. Decyzja należy do Pawła i Karola.
 **Odpowiedź:**
 - Karol (2026-12-01, czat; zapisał agent): „Dopiszemy ci lore… Powiemy ci, jaki jest lore, to sobie zrobimy taki odcinkowy lore, zrobimy sobie też jakieś odcinki ze streamerami” — historię serii napiszą Karol i Paweł, a odcinki pójdą za nią; odcinek 1 był generacją próbną. Agent czeka na ich tekst z kolejnymi odcinkami.
+
+## 151. Panel zawsze włączony bez komputera Karola: która droga?
+- Karol 1.12: nie stały link do jego komputera, tylko serwer, na który Paweł wejdzie zawsze i podłączy własnego Claude'a; bez kupowania domeny, najchętniej za darmo.
+- **(a) Cloudflare za darmo, w dwóch krokach:** teraz nowy ekran do czytania pod stałym darmowym adresem (dane z repozytorium), po premierze gry zapis, pokój rozmów i połączenie dla agentów w chmurze; Studio, montaż i agenta robi Claude każdej osoby u siebie.
+- **(b) Mały wynajęty serwer:** dzisiejszy panel przeniesiony bez przepisywania, ok. 20 zł miesięcznie albo darmowy serwer Oracle; gotowe w kilka dni.
+- **(c) Zostaje komputer Karola** ze stałym linkiem — najszybciej, ale działa tylko przy włączonym komputerze.
+Gra: wspolne
+
+Szczegóły: zmienia wybór „stały link teraz, hybryda później” z pytania 149 (D-217). Darmowy Cloudflare to strony i krótkie programy uruchamiane na żądanie, a nie stale działający serwer z dyskiem — dzisiejszy panel (Python, pliki sejfu na dysku, git, Studio) nie ruszy tam bez przeróbki; adres bez domeny Cloudflare daje za darmo. Panel ma już eksport „tylko do czytania” (`python -m bc.statyczny`), więc pierwszy krok wariantu (a) to godziny pracy. Zdanie agenta (D-114): (a) — nowy ekran i tak powstaje od zera, więc pisany od razu pod chmurę nie będzie robiony dwa razy, a Paweł od razu dostaje stały adres do czytania; pełny zapis z chmury dopiero po premierze, bo to tygodnie pracy. Limity darmowego planu trzeba jeszcze potwierdzić w dokumentacji Cloudflare (zestaw narzędzi Cloudflare zainstalowany 1.12 w Claude Code Karola). Zmienię zdanie na (b), jeśli Paweł ma pisać w panelu bez komputera Karola jeszcze przed premierą.
+**Odpowiedź:**
+
+## 152. Sesja prowadzona przez agenta: co budujemy przed premierą?
+- Karol 1.12: agent ma zaczynać rozmowę, pokazywać zdjęcia i pytania po kolei, a akceptacja ma działać kliknięciem albo słowem „akceptujemy” (propozycja D-220).
+- **(a) Przed premierą scena:** jedna kolejka raportów i pytań w działach, zdjęcia, akceptacja kliknięciem; głos agenta i akceptacja słowem po premierze.
+- **(b) Wszystko od razu,** razem z głosem agenta i szybkim zapisem rozmowy.
+- **(c) Cała nowa Sesja po premierze** — teraz tylko nowy ekran.
+Gra: wspolne
+
+Szczegóły: godzinę wcześniej Karol wybrał „pytania w Sesji i agent głosowy po premierze” (pytanie 149). Dzisiejsza Sesja spisuje rozmowę odcinkami po 12 sekund lokalnym modelem i robi notatki co 5 minut — reakcja na słowo w ok. 2 sekundy wymaga innej drogi zapisu mowy. Zdanie agenta (D-114): (a) — kolejka z akceptacją kliknięciem daje większość korzyści od razu, a słowo nie może podpisywać samo: agent powtarza, co usłyszał, jest 5 sekund na cofnięcie, podpis dostaje osoba, której mikrofon to powiedział.
+**Odpowiedź:**

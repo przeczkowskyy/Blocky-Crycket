@@ -1301,3 +1301,13 @@ Gra: bc
 - W klipach i w bio pojawia się krótki kod (np. nazwa serii), który gracz wpisuje w grze i dostaje drobną nagrodę bez wartości pieniężnej (np. czapkę dla kota albo trochę Rybek).
 - Po co: bez tego nie wiemy, który klip przyprowadził graczy — Roblox nie pokazuje, z którego filmu ktoś przyszedł. Liczba użyć kodu to prosty licznik skuteczności klipu, a widz dostaje powód, żeby wejść do gry.
 - Wymaga małej funkcji w grze (okno kodów, zapis użycia) — po stronie sesji budującej grę; do decyzji Karola i Pawła po publikacji gry.
+
+### D-220 Panel v2: Sesja prowadzona przez agenta — raporty i pytania w jednej kolejce, akceptacja kliknięciem albo słowem
+💡 propozycja · panel / narzędzia · 2026-12-01 · źródło: Karol na czacie 1.12 ok. 21:50, po obejrzeniu makiety („żeby nie istniała też zakładka do obejrzenia, tylko wszystko było w sesja… agent był przewodnikiem… jak powiemy słownie akceptujemy, decyzja zostanie zaakceptowana”) · zaproponował: Karol 2026-12-01 — bez podpisu, do potwierdzenia po poprawionej makiecie
+Gra: wspolne
+- Pięć pokojów zamiast sześciu: znika „Do obejrzenia”; raporty ze zdjęciami pokazuje agent w Sesji, w jednej kolejce z pytaniami, w działach (Raporty, Kuźnia, Gra, Panel i zasady, Marketing).
+- Agent zaczyna rozmowę i prowadzi sprawa po sprawie: pokazuje zdjęcia, pyta, odpowiada zapytany o zdanie i mówi, kiedy dział jest rozstrzygnięty — ludzie nie muszą czytać listy.
+- Akceptacja kliknięciem albo słowem („akceptujemy”); zapis rozmowy ma nadążać na żywo.
+- „Dziś” pokazane obrazami (liczba spraw na obręczy, zdjęcia nowości, praca w toku) zamiast tekstu; „Plan gry” jako harmonogram z terminami do premiery.
+- Serwer: panel ma działać zawsze, bez komputera Karola i bez kupowania domeny (pytanie 151).
+- Uwaga agenta (D-114): **zgadzam się z poprawkami** — to celuje w prawdziwe wąskie gardło: sprawy czekają na ludzi, nie na agentów. Poprawki: (1) słowo nigdy nie podpisuje samo — agent powtarza, co usłyszał, jest 5 sekund na cofnięcie, podpis dostaje osoba, której mikrofon to powiedział, druga potwierdza osobno (D-043); (2) kolejność — scena z kolejką i akceptacją kliknięciem przed premierą, głos agenta i akceptacja słowem po niej (pytanie 152); (3) harmonogram wymaga dat, a zadania mają dziś tylko priorytety — agent proponuje daty, ludzie zatwierdzają. Rozwija D-217.

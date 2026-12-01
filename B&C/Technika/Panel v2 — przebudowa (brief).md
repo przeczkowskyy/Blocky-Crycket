@@ -14,6 +14,12 @@ tags: [panel, technika, przebudowa, brief]
 > - **Technologia:** czysty JavaScript, bez kroku budowania.
 > - **Makieta:** układ przyjęty — sześć pokojów (Dziś, Do obejrzenia, Sesja, Wytwórnia, Plan gry, Marketing), klik przybliża pokój; wygląd jeszcze oceniany. Zakładka Pytania znika z nawigacji, ale do czasu „pytań w Sesji” jej treść otwiera się z pokoju Dziś.
 
+> [!question] Uwagi Karola po makiecie, 1.12 późnym wieczorem (propozycja D-220, pytania 151 i 152)
+> - **Pięć pokojów:** „Do obejrzenia” znika; raporty i pytania prowadzi agent w Sesji — zaczyna rozmowę, pokazuje zdjęcia, pyta po kolei, a akceptacja działa kliknięciem albo słowem „akceptujemy”.
+> - **Dziś** obrazami zamiast tekstu; **Plan gry** jako harmonogram z terminami (wymaga dat, których zadania dziś nie mają).
+> - **Serwer:** panel zawsze włączony, bez komputera Karola i bez kupowania domeny — zmienia wybór „stały link teraz”; droga do wyboru w pytaniu 151.
+> - Styl neonowy może zostać; marketing wygląda dobrze.
+
 ## Wymagania Karola (jego słowa, uporządkowane)
 **1. Jeden ekran, bez zakładek**
 - Cały panel to jedna duża płaszczyzna widoczna „na jeden rzut oka”; kliknięcie w obszar robi czyste przybliżenie do niego.
