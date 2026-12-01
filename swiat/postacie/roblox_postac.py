@@ -9,7 +9,9 @@
     python -B swiat/postacie/roblox_postac.py --usun                 # usuń własne kontenery Workspace/TestPostaci
     python -B swiat/postacie/roblox_postac.py --liniowo              # bez Blendera (klipy liniowo między kluczami)
 
-Co powstaje w Studio (tylko we własnym kontenerze `Workspace/TestPostaci` z atrybutem `Wygenerowane`):
+Co powstaje w Studio (tylko we własnym kontenerze `TestPostaci` z atrybutem `Wygenerowane`; od 1.12.2026 nowy kontener
+stoi w `ServerStorage/Podglady` — podglądy nie trafiają do graczy, a skrypty próbne w nim nie działają; stary
+w `Workspace` też jest rozpoznawany):
   Model <Nazwa> → HumanoidRootPart (zakotwiczony) + niewidzialne części kości połączone Motor6D + bryły przyspawane
   do kości + Attachmenty + AnimationController/Animator + `AnimSaves` z klipami jako KeyframeSequence.
 Klipy można od razu otworzyć w Animation Editorze; opublikowanie ich jako zasobów Animation to osobna decyzja
@@ -72,7 +74,7 @@ local KONTENER = "__KONTENER__"
 -- wszystkie obiekty Workspace o nazwie kontenera: własne (atrybut Wygenerowane) i cudze
 local function kontenery()
 	local nasze, obce = {}, {}
-	for _, d in workspace:GetChildren() do
+	for _, d in (function() local t = workspace:GetChildren() local pg = game:GetService("ServerStorage"):FindFirstChild("Podglady") if pg then for _, x in pg:GetChildren() do table.insert(t, x) end end return t end)() do
 		if d.Name == KONTENER then
 			if d:GetAttribute("Wygenerowane") == true then
 				table.insert(nasze, d)
@@ -111,7 +113,17 @@ if not kont then
 	kont.Name = KONTENER
 	kont:SetAttribute("Wygenerowane", true)
 	kont:SetAttribute("Zrodlo", "swiat/postacie/roblox_postac.py")
-	kont.Parent = workspace
+	-- 1.12.2026 (D-212, pytanie 138): podglądy poza grą — ServerStorage/Podglady (nie trafiają do graczy, skrypty
+	-- w nich nie działają); żeby obejrzeć postać, przeciągnij kontener na chwilę do Workspace
+	local SS = game:GetService("ServerStorage")
+	local pg = SS:FindFirstChild("Podglady")
+	if not pg then
+		pg = Instance.new("Folder")
+		pg.Name = "Podglady"
+		pg:SetAttribute("Opis", "Podglądy i próby poza grą (D-212): nie trafiają do graczy; do obejrzenia przeciągnij do Workspace")
+		pg.Parent = SS
+	end
+	kont.Parent = pg
 end
 local stary = kont:FindFirstChild(D.model)
 if stary then

@@ -28,7 +28,7 @@ MIEJSCE = 129485428021967  # placeId miejsca gry
 
 KOD = '''
 if game.PlaceId ~= %(miejsce)d then return "STOP: inne miejsce (PlaceId " .. tostring(game.PlaceId) .. ")" end
-local k = workspace:FindFirstChild("TestPostaci")
+local k = (game:GetService("ServerStorage"):FindFirstChild("Podglady") and game:GetService("ServerStorage").Podglady:FindFirstChild("TestPostaci") or workspace:FindFirstChild("TestPostaci"))
 if not k or k:GetAttribute("Wygenerowane") ~= true then return "STOP: brak Workspace/TestPostaci z atrybutem Wygenerowane" end
 local TYLKO = %(tylko)s
 local SUCHO = %(sucho)s

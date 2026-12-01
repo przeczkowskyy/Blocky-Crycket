@@ -61,6 +61,7 @@ próbie w grze (kolizje dla kamery, nowe postacie) opisuje jej README.*
 | `Sygnaly/SterowanieSerwera`, `Sygnaly/SterowanieKlienta` | BindableFunction | haczyki testowe (i odblokowanie lochów) |
 | `Punkty/E <id>` | Part 0,6³, niewidzialna, bez kolizji, z `ProximityPrompt „Podpowiedz”` | `Enabled = false` w Edit — włącza serwer w Play; atrybut `Miejsce = id` |
 | `Tablica/Ekran` | Part z `SurfaceGui „Ranking”` | 6,4 × 4,8 st, 0,06 st przed powierzchnią `tablica_ranking`, przodem po normalnej |
+| `Bariery/<nazwa>` (1.12.2026, D-212) | Part, `Transparency 1`, `CanCollide`, bez `CanTouch` (i `CanQuery = false`, którego silnik przy kolizji nie respektuje), `Locked`, od gruntu do 80 st | niewidzialne bariery przy murach z `miejsca.json → bariery`: korona i pas za murem wschodnim (bez przejścia do Lasu, \|z\| < 6,5), mur południowy, zaułki za domem placyku i za wrotami lochów, mury północne obok portalu. Sama wymiana: `zbuduj.py --bariery`; kontrola offline `dane.sprawdz_bariery` (punkty E, przejście, wysokość), w grze — próba B12. **Uwaga:** żyją razem z kontenerem, który poza Studio usuwa strażnik — przy publikacji pakiet potrzebuje trybu bez strażnika |
 
 Atrybuty kontenera z budowy: `Wygenerowane`, `Zrodlo`, `Zbudowano`, `Skrot`, **`PunktStartuBazaru` / `PatrzStartuBazaru`**
 (Vector3, środek HumanoidRootPart na starcie — dla przejścia przez chmury), `PunktStaregoMiasteczka`,

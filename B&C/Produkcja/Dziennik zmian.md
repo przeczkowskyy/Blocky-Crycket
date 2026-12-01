@@ -8,6 +8,15 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 
 
 
+## 2026-12-01 · Claude Code u Karola (porządki w Studio: bariery przy murach, blokada map, podglądy poza grą)
+- **Skąd:** propozycja D-212 z sesji 30.11 (Karol: gracz wychodzi za mury; Paweł: niewidzialne bariery), odpowiedzi Karola na pytania 130 (zablokować części miasteczka) i 138 (posprzątać podglądy); Karol na czacie 1.12: „kontynuujemy”.
+- **Bariery:** pomiar zasięgu pieszego (bieg, skok, szerokość ciała) pokazał, że obwód pola gry miasteczka i ściany krain są szczelne, ale w miasteczku da się wejść za mury: z przejścia za Bramą Leśną za mur wschodni, na koronę muru południowego ze skrzynek przy straganach, w zaułek za Wrotami Lochów i za dom placyku. Dołożone 7 niewidzialnych ścian do 80 st w pakiecie gry miasteczka (`Bariery`, dane w `miejsca.json`), przejście do Lasu wolne. Próby przy murach 7/7, przy brzegach krain 21/21.
+- **Blokada:** `Locked` na częściach map miasteczka i Lasu, Bagna, Dżungli (przypadkowe zaznaczenie i przesunięcie w Team Create); pełna budowa map i łatka miasteczka ustawiają blokadę same, nowy tryb `--zablokuj` w `tools/studio_buduj.py`.
+- **Podglądy:** `TestPostaci` (podgląd Karola, 1945 części i trzy skrypty próbne) przeniesiony do `ServerStorage/Podglady`, narzędzia postaci szukają go tam. Podglądy Pawła zostały w `Workspace` — `KotyZestawyPodglad` zasypuje konsolę błędami tekstur; lista do jego decyzji w [[Zadania]]. Narzędzie Pawła do wyboru klasy czeka na `Workspace.TestPostaci` i wymaga poprawki jednej linijki.
+- **Uwaga przed publikacją:** strażnik Studio usuwa poza Studio pakiet gry miasteczka razem z punktami E i barierami — przed wydaniem potrzebny tryb `--publikacja` (zadanie).
+- **Studio:** wersja miejsca 749. **Raport w panelu:** r-20261201-203823-b2d8.
+- **Pliki:** `swiat/miasteczko_bazar_gra/`, `swiat/miasteczko_bazar/lataka_studio.py`, `tools/studio_buduj.py`, `swiat/postacie/roblox_*.py`; [[Zadania]].
+
 ## 2026-12-01 noc · Claude Code u Pawła (kuźnia: cztery poprawki wyglądu)
 - **Skąd:** Paweł na czacie: czarny pasek w lewej części kafla rzadkości, menu kołowe sprzedawania lekko mniejsze, przycisk FORGE wychodzi za ramkę, pasek szczęścia ma być pod napisem i ikoną, a nie je zakrywać.
 - **Zrobione:** kafel rzadkości w bębnie bez szczeliny między lewym końcem a środkiem (położenie środka liczone z rzeczywistych wymiarów pola); menu przedmiotu (SELL / ENCHANT / CANCEL) w skali 0,8; FORGE i „?” przesunięte do wnętrza panelu; koniczyna i napis szczęścia rysowane nad wypełnieniem paska.

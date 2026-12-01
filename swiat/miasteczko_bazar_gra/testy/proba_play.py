@@ -46,7 +46,10 @@ LISTA KONTROLNA (każdy punkt kończy się OK / BŁĄD / ? w liście):
       „lochy true” → BazarLochyOtwarte = true i kłódka niewidoczna TYLKO u klienta (LocalTransparencyModifier = 1,
       na serwerze bez zmian), E → OknoMiejsca("lochy"); „lochy false” przywraca
   B12 niewidzialne ściany: przy każdym z 4 brzegów pola gry marsz 30 st na zewnątrz (Humanoid:MoveTo) i skoki —
-      postać zostaje w polu gry (± 1,5 st) i nie spada (y > −5)
+      postać zostaje w polu gry (± 1,5 st) i nie spada (y > −5); od 1.12.2026 (D-212, bariery przy murach) także
+      7 marszów ze skokami w stronę murów (wschodni z przejścia za Bramą Leśną, południowy ze skrzynek przy straganach
+      i z zaułka za wrotami lochów, za domem placyku, północne obok portalu) — postać nie wchodzi na koronę ani za mur
+      (najdalszy punkt ≤ linia muru + 0,6 st)
   B13 dymek wyłączany atrybutem: DymkiWylaczone = true → E przy zbrojowni bez dymku; BezDymku = "zbrojownia" — też;
       po usunięciu atrybutów dymek wraca. Gdy zbrojownia ma zgłoszone okno (sklep albo ShopClient — dymku tam nigdy nie
       ma), ten sam test idzie przy pierwszym miejscu, które w B04 pokazało dymek (26.11.2026: mistrz gier ma okno Pawła
@@ -158,7 +161,10 @@ def main():
                     time.sleep(8)
 
         def js(kod, dm):
-            return json.loads(luau(KP + J + kod, dm))
+            # pusta tabela Luau (np. { trwa = nil }) przychodzi z JSONEncode jako [] — to „nic”, czyli {} (1.12.2026: portal
+            # bez gemu Strażnika Lasu, D-205, nie ustawia Trwa i próba padała na .get listy)
+            w = json.loads(luau(KP + J + kod, dm))
+            return {} if w == [] else w
 
         def stan_studio():
             return call("get_studio_state")["text"]
@@ -648,14 +654,49 @@ def main():
                 sciany[nazwa] = js(HRP + 'local h = hrp.Parent:FindFirstChildOfClass("Humanoid") local cel = hrp.Position + Vector3.new(%f, 0, %f) '
                                          'local miny = hrp.Position.Y for i = 1, 12 do h:MoveTo(cel) h.Jump = true task.wait(0.3) miny = math.min(miny, hrp.Position.Y) end '
                                          'return H:JSONEncode({ pozycja = J(hrp.Position), miny = miny })' % (kier[0], kier[2]), "Server")
-            zapisz("B12", sciany)
+            # 1.12.2026 (D-212, bariery przy murach — miejsca.json → bariery): z miejsc, z których pomiar zasięgu
+            # wchodził na koronę muru albo za mur, marsz ze skokami w stronę muru; postać zostaje przed linią muru
+            # (oś, granica w układzie miasteczka, znak: +1 = nie dalej niż granica, −1 = nie bliżej niż granica)
+            X0, Z0 = U12["swiat"]["X0"], U12["swiat"]["Z0"]
+            przy_murach = {
+                "mur_wsch_pn": ((66.0, -3.0), (66.0, -28.0), 2, -7.2, -1),   # z przejścia za Bramą Leśną wzdłuż muru
+                "mur_wsch_pd": ((66.0, 3.0), (66.0, 28.0), 2, 7.2, 1),
+                "mur_pd_zach": ((-64.0, 37.5), (-64.0, 52.0), 2, 40.6, 1),   # ze skrzynek przy straganach na koronę
+                "mur_pd_wsch": ((62.0, 30.0), (62.0, 52.0), 2, 40.6, 1),     # zaułek za wrotami lochów
+                "za_domem": ((-92.0, 38.0), (-80.0, 52.0), 2, 41.8, 1),      # zaułek przy domu placyku
+                "mur_pn_zach": ((-15.0, -37.5), (-15.0, -52.0), 2, -40.6, -1),
+                "mur_pn_wsch": ((15.0, -37.5), (15.0, -52.0), 2, -40.6, -1),
+            }
+            mury12 = {}
+            for nazwa, (a12, b12, os12, gr12, zn12) in przy_murach.items():
+                przestaw([X0 + a12[0], 0.3, Z0 + a12[1]])
+                time.sleep(0.6)
+                mury12[nazwa] = js(HRP + 'local h = hrp.Parent:FindFirstChildOfClass("Humanoid") local cel = Vector3.new(%f, hrp.Position.Y, %f) '
+                                         'local miny, maks = hrp.Position.Y, %s for i = 1, 14 do h:MoveTo(cel) h.Jump = true task.wait(0.3) '
+                                         'miny = math.min(miny, hrp.Position.Y) maks = %s end '
+                                         'return H:JSONEncode({ pozycja = J(hrp.Position), miny = miny, najdalej = maks })'
+                                   % (X0 + b12[0], Z0 + b12[1], "hrp.Position.%s" % "XYZ"[os12],
+                                      "math.%s(maks, hrp.Position.%s)" % ("max" if zn12 > 0 else "min", "XYZ"[os12])), "Server")
+                o0 = X0 if os12 == 0 else Z0
+                mury12[nazwa]["granica"] = o0 + gr12
+                mury12[nazwa]["ok"] = zn12 * (mury12[nazwa]["najdalej"] - (o0 + gr12)) <= 0.6 and mury12[nazwa]["miny"] > -5
+            zapisz("B12", {"sciany": sciany, "mury": mury12})
             def w_wybiegu(p):
                 return bool(zp12) and (X0 + zp12["x"][0] - 1.5 <= p[0] <= X0 + zp12["x"][1] + 1.5
                                        and Z0 + zp12["z"][0] - 1.5 <= p[2] <= Z0 + zp12["z"][1] + 1.5)
+            def w_przejsciu(p):
+                # od 29.11.2026 (D-170) marsz na wschód przez Bramę Leśną prowadzi korytarzem do Lasu — to przejście, nie
+                # ucieczka: |z − z bramy| < 6,5 (PRZEJSCIE_POL) albo już w pasie Lasu (|z − Z0| ≤ 33)
+                bz = M["brama_lesna"]["punkt"][2]
+                return p[0] > B["pole_x"][1] and (abs(p[2] - bz) < 6.5 or (p[0] >= X0 + 102 and abs(p[2] - Z0) <= 33))
             zle = [n for n, w in sciany.items() if not ((B["pole_x"][0] - 1.5 <= w["pozycja"][0] <= B["pole_x"][1] + 1.5
                                                          and B["pole_z"][0] - 1.5 <= w["pozycja"][2] <= B["pole_z"][1] + 1.5
-                                                         or w_wybiegu(w["pozycja"])) and w["miny"] > -5)]
-            punkt("B12", not zle, "ściany: %s; poza polem gry: %s" % ({n: [round(x, 1) for x in w["pozycja"]] for n, w in sciany.items()}, zle))
+                                                         or w_wybiegu(w["pozycja"])
+                                                         or (n == "wschod" and w_przejsciu(w["pozycja"]))) and w["miny"] > -5)]
+            zle += [n for n, w in mury12.items() if not w["ok"]]
+            punkt("B12", not zle, "ściany: %s; przy murach (najdalej / granica): %s; za polem albo za murem: %s" % (
+                {n: [round(x, 1) for x in w["pozycja"]] for n, w in sciany.items()},
+                {n: "%.1f/%.1f" % (w["najdalej"], w["granica"]) for n, w in mury12.items()}, zle))
 
             # ---------------------------------------------------------------- B13 dymek wyłączany atrybutem
             wyniki13 = {}

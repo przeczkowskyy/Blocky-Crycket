@@ -133,5 +133,21 @@
     "stopka": "players on this server",
     "statystyki": ["Strength", "Constitution", "Intelligence", "Dexterity", "Luck", "Armor"],
     "opis": "SurfaceGui na powierzchni ze znacznika tablica_ranking (środek, normalna, rozmiar). Ranking: Level ↓, XP ↓, moc ↓, nazwa ↑ — z atrybutów gracza, które ustawia dziś src/server/PlayerStatsDefaults.server.luau (PLACEHOLDER do czasu DataStore)"
+  },
+  "bariery": {
+    "opis": "1.12.2026 (D-212, propozycja z sesji 30.11: „nie powinni móc wyjść za mury”): niewidzialne bariery przy murach — folder Bariery w kontenerze pakietu (mapy Workspace/MiasteczkoBazar nie ruszamy). Pomiar 1.12 (zasięg pieszy w Studio, skok 7,5 st, ciało 1,8 st): obwód pola gry szczelny (ściany mapy 60 st), ale gracz wchodził na korony murów (mur południowy, wierzch 10,3 st, ze skrzynek 2,7–2,9 st) i za mur wschodni (pas 4 st między murem a niewidzialną ścianą mapy — wejście stopniem filara Bramy Leśnej, 2,9 st), a stamtąd na tyły domów i za sklepy. Skrzynki w układzie miasteczka (swiat/miasteczko_bazar/uklad.json: świat = X0 + x, Z0 + z ze znaczniki.json → kontener), od gruntu do y[1]; każda zakrywa koronę muru albo wypełnia pas za nim. Przejście do Lasu (|z| < 6,5 = PRZEJSCIE_POL) i punkty E zostają wolne — pilnuje tego dane.sprawdz_bariery (test_bazaru).",
+    "folder": "Bariery",
+    "y": [0.0, 80.0],
+    "odstep_e": 2.5,
+    "przejscie_lasu_pol": 6.5,
+    "skrzynki": [
+      {"nazwa": "Bariera za murem wschodnim (północ)", "x": [63.5, 69.0], "z": [-44.0, -6.6], "opis": "korona muru wschodniego i pas za nim, od Bramy Leśnej na północ"},
+      {"nazwa": "Bariera za murem wschodnim (południe)", "x": [63.5, 69.0], "z": [6.6, 44.0], "opis": "korona muru wschodniego i pas za nim, od Bramy Leśnej na południe"},
+      {"nazwa": "Bariera za domem placyku (południe)", "x": [-96.0, -69.5], "z": [41.2, 43.6], "opis": "pas za domem placyku studni, aż do muru południowego"},
+      {"nazwa": "Bariera na murze południowym (zachód)", "x": [-69.5, -16.4], "z": [40.0, 43.6], "opis": "korona muru za straganami i placem handlarza"},
+      {"nazwa": "Bariera na murze południowym (wschód)", "x": [16.4, 63.5], "z": [40.0, 43.6], "opis": "korona muru za kioskiem i pas za kuźnią i wrotami lochów"},
+      {"nazwa": "Bariera na murze północnym (zachód)", "x": [-19.2, -11.0], "z": [-43.6, -40.0], "opis": "korona muru za tablicą (obok portalu)"},
+      {"nazwa": "Bariera na murze północnym (wschód)", "x": [10.6, 19.6], "z": [-43.6, -40.0], "opis": "korona muru za kątem z beczkami (obok portalu)"}
+    ]
   }
 }

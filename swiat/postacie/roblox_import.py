@@ -73,7 +73,7 @@ NOWY_MIMO = "--nowy-zasob-mimo-poprzedniego"
 # własnym kontenerze (tak jak roblox_postac.py), a cudzy obiekt o tej nazwie zatrzymuje wszystko przed wgraniem.
 KTO = r'''
 local kont, ile = nil, 0
-for _, d in workspace:GetChildren() do
+for _, d in (function() local t = workspace:GetChildren() local pg = game:GetService("ServerStorage"):FindFirstChild("Podglady") if pg then for _, x in pg:GetChildren() do table.insert(t, x) end end return t end)() do
 	if d.Name == "__KONTENER__" then
 		kont, ile = d, ile + 1
 	end
@@ -103,7 +103,7 @@ local function spis(rodzic)
 	end
 	return w
 end
-return HS:JSONEncode({ kontener = spis(workspace:FindFirstChild("__KONTENER__")), workspace = spis(workspace) })
+return HS:JSONEncode({ kontener = spis((game:GetService("ServerStorage"):FindFirstChild("Podglady") and game:GetService("ServerStorage").Podglady:FindFirstChild("__KONTENER__") or workspace:FindFirstChild("__KONTENER__"))), workspace = spis(workspace) })
 '''
 
 # nowy model: znajdź dokładnie tę instancję, w razie potrzeby przenieś do kontenera i nadaj wybraną nazwę
@@ -112,7 +112,7 @@ PRZENIES = r'''
 local HS = game:GetService("HttpService")
 local CH = game:GetService("ChangeHistoryService")
 local P = HS:JSONDecode(__JSON__)
-local kont = workspace:FindFirstChild("__KONTENER__")
+local kont = (game:GetService("ServerStorage"):FindFirstChild("Podglady") and game:GetService("ServerStorage").Podglady:FindFirstChild("__KONTENER__") or workspace:FindFirstChild("__KONTENER__"))
 if not kont then
 	return HS:JSONEncode({ blad = "brak kontenera" })
 end
@@ -165,7 +165,7 @@ return HS:JSONEncode(w)
 KONTROLA = r'''
 -- roblox_import: KONTROLA
 local HS = game:GetService("HttpService")
-local kont = workspace:FindFirstChild("__KONTENER__")
+local kont = (game:GetService("ServerStorage"):FindFirstChild("Podglady") and game:GetService("ServerStorage").Podglady:FindFirstChild("__KONTENER__") or workspace:FindFirstChild("__KONTENER__"))
 local model, ile = nil, 0
 if kont then
 	for _, c in kont:GetChildren() do
@@ -302,7 +302,7 @@ NAPRAWA = r'''
 -- roblox_import: NAPRAWA
 local HS = game:GetService("HttpService")
 local CH = game:GetService("ChangeHistoryService")
-local kont = workspace:FindFirstChild("__KONTENER__")
+local kont = (game:GetService("ServerStorage"):FindFirstChild("Podglady") and game:GetService("ServerStorage").Podglady:FindFirstChild("__KONTENER__") or workspace:FindFirstChild("__KONTENER__"))
 local model, ile = nil, 0
 if kont then
 	for _, c in kont:GetChildren() do
@@ -414,7 +414,7 @@ SKALA = r'''
 -- roblox_import: SKALA
 local HS = game:GetService("HttpService")
 local CH = game:GetService("ChangeHistoryService")
-local kont = workspace:FindFirstChild("__KONTENER__")
+local kont = (game:GetService("ServerStorage"):FindFirstChild("Podglady") and game:GetService("ServerStorage").Podglady:FindFirstChild("__KONTENER__") or workspace:FindFirstChild("__KONTENER__"))
 local model, ile = nil, 0
 if kont then
 	for _, c in kont:GetChildren() do

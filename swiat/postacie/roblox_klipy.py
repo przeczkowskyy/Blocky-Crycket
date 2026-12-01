@@ -36,7 +36,7 @@ local HS = game:GetService("HttpService")
 if game.PlaceId ~= __PLACE__ then
 	return HS:JSONEncode({ stop = "to nie jest miejsce gry (PlaceId " .. tostring(game.PlaceId) .. ")" })
 end
-local kont = workspace:FindFirstChild("__KONTENER__")
+local kont = (game:GetService("ServerStorage"):FindFirstChild("Podglady") and game:GetService("ServerStorage").Podglady:FindFirstChild("__KONTENER__") or workspace:FindFirstChild("__KONTENER__"))
 if not kont or kont:GetAttribute("Wygenerowane") ~= true then
 	return HS:JSONEncode({ stop = "brak kontenera __KONTENER__ z atrybutem Wygenerowane" })
 end

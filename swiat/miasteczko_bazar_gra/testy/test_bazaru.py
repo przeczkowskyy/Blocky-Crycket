@@ -211,6 +211,32 @@ class TestDanych(unittest.TestCase):
 
 
 # ============================================================================================== 2. znaczniki
+    def test_1e_bariery_przy_murach(self):
+        """1.12.2026 (D-212): bariery z miejsca.json — wysokie, od gruntu, bez punktów E i przejścia do Lasu, a kod
+        Studio stawia je niewidzialne, z kolizją, bez CanQuery/CanTouch i zablokowane; nie wchodzą do DaneBazaru."""
+        self.assertEqual(DANE.sprawdz_bariery(), [])
+        folder, lista = DANE.bariery()
+        self.assertEqual(folder, "Bariery")
+        self.assertGreaterEqual(len(lista), 7)
+        for b in lista:
+            self.assertGreaterEqual(b["rozmiar"][1], 60, b["nazwa"])
+            self.assertLessEqual(b["y"][0], 0.5, b["nazwa"])
+        _, _, D = DANE.wszystko()
+        self.assertNotIn("bariery", D)
+        kod = ZB.kod_barier(D, osobno=True)
+        for w in ("p.Transparency = 1", "p.CanCollide = true", "p.CanQuery = false", "p.CanTouch = false",
+                  "p.Anchored = true", "p.Locked = true", 'Wygenerowane") ~= true'):
+            self.assertIn(w, kod)
+        self.assertEqual(kod.count("SetWaypoint"), 2)
+        self.assertEqual(ZB.kod_barier(D).count("if false then"), 2)  # w pełnej budowie punkty historii stawia budowa
+        # zła skrzynka (na przejściu do Lasu i na stoisku Bramy Leśnej) → błędy
+        K = json.loads(czytaj(PAKIET, "miejsca.json"))
+        K["bariery"]["skrzynki"].append({"nazwa": "zła", "x": [55.0, 69.0], "z": [-3.0, 3.0]})
+        bledy = DANE.sprawdz_bariery(K=K)
+        self.assertTrue(any("przejście do Lasu" in b for b in bledy), bledy)
+        self.assertTrue(any("brama_lesna" in b for b in bledy), bledy)
+
+
 class TestZnacznikow(unittest.TestCase):
     def test_2a_kazdy_punkt_z_podpowiedzia_ma_E_albo_powod(self):
         uzyte = {M[m]["znacznik_id"] for m in M if M[m].get("znacznik_id")}

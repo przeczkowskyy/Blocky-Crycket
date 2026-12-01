@@ -197,6 +197,60 @@ def dane_z_przypadkami():
     return K, zn, D
 
 
+# ------------------------------------------------------------------------------------------------ bariery (D-212)
+def bariery(K=None, zn=None):
+    """Niewidzialne bariery przy murach (miejsca.json → „bariery”, 1.12.2026) → (folder, lista skrzynek w świecie Studio:
+    {nazwa, srodek, rozmiar, opis, x, z}). Nie wchodzą do D ani do DaneBazaru.luau — buduje je tylko zbuduj.py."""
+    K = K or czytaj_json(KONFIG)
+    zn = zn or czytaj_json(sciezka_repo(K["znaczniki"]))
+    B = K.get("bariery") or {}
+    X0, Z0 = zn["kontener"]["X0"], zn["kontener"]["Z0"]
+    y0, y1 = B.get("y", [0.0, 80.0])
+    lista = []
+    for s in B.get("skrzynki", []):
+        x0, x1 = sorted(s["x"])
+        z0, z1 = sorted(s["z"])
+        lista.append({"nazwa": s["nazwa"], "opis": s.get("opis", ""),
+                      "x": _r([X0 + x0, X0 + x1]), "z": _r([Z0 + z0, Z0 + z1]), "y": _r([y0, y1]),
+                      "srodek": _r([X0 + (x0 + x1) / 2.0, (y0 + y1) / 2.0, Z0 + (z0 + z1) / 2.0]),
+                      "rozmiar": _r([x1 - x0, y1 - y0, z1 - z0])})
+    return B.get("folder", "Bariery"), lista
+
+
+def sprawdz_bariery(D=None, K=None, zn=None):
+    """→ lista błędów (pusta = OK): bariera nie może stać na punkcie E ani na stoisku (odstęp „odstep_e” w poziomie),
+    przecinać przejścia do Lasu za Bramą Leśną (|z − z bramy| < „przejscie_lasu_pol”), wychodzić poza skrzynkę części
+    mapy ani być niższa niż 60 st (z dachów i murów nie da się jej przeskoczyć)."""
+    K = K or czytaj_json(KONFIG)
+    zn = zn or czytaj_json(sciezka_repo(K["znaczniki"]))
+    if D is None:
+        _, _, D = wszystko()
+    B = K.get("bariery") or {}
+    odstep = float(B.get("odstep_e", 2.5))
+    pol = float(B.get("przejscie_lasu_pol", 6.5))
+    _, lista = bariery(K, zn)
+    bledy = []
+    if not lista:
+        return ["brak barier w miejsca.json"]
+    bz = D["miejsca"]["brama_lesna"]["punkt"][2]
+    cx, cz = D["bazar"]["czesci_x"], D["bazar"]["czesci_z"]
+    for b in lista:
+        (x0, x1), (z0, z1), (y0, y1) = b["x"], b["z"], b["y"]
+        if y1 - y0 < 60 or y0 > 0.5:
+            bledy.append("%s: wysokość %g–%g (ma być od gruntu i ≥ 60 st)" % (b["nazwa"], y0, y1))
+        if x0 < cx[0] or x1 > cx[1] or z0 < cz[0] or z1 > cz[1]:
+            bledy.append("%s: poza skrzynką części mapy" % b["nazwa"])
+        if z1 > bz - pol and z0 < bz + pol and x1 > D["bazar"]["pole_x"][1] - 12:
+            bledy.append("%s: zasłania przejście do Lasu (|z − %g| < %g)" % (b["nazwa"], bz, pol))
+        for mid in D["kolejnosc"]:
+            m = D["miejsca"][mid]
+            for co in ("punkt", "stoisko"):
+                p = m[co]
+                if x0 - odstep < p[0] < x1 + odstep and z0 - odstep < p[2] < z1 + odstep:
+                    bledy.append("%s: za blisko %s %s (%g, %g)" % (b["nazwa"], co, mid, p[0], p[2]))
+    return bledy
+
+
 # ------------------------------------------------------------------------------------------------ zapis Luau
 SLOWA = {"and", "break", "do", "else", "elseif", "end", "false", "for", "function", "if", "in", "local", "nil", "not",
          "or", "repeat", "return", "then", "true", "until", "while", "continue", "type", "export"}

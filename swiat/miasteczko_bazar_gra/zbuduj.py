@@ -10,6 +10,7 @@ tools/studio/start_w_miasteczku.py; resztki w Studio usuwa tools/studio/sprzatan
     python -B swiat/miasteczko_bazar_gra/zbuduj.py              # buduje / odbudowuje kontener (Studio w trybie Edit)
     python -B swiat/miasteczko_bazar_gra/zbuduj.py --skrypty    # tylko moduły i skrypty (części zostają)
     python -B swiat/miasteczko_bazar_gra/zbuduj.py --usun       # usuwa Workspace/MiasteczkoBazarGra
+    python -B swiat/miasteczko_bazar_gra/zbuduj.py --bariery    # tylko folder Bariery (części i skrypty zostają)
     python -B swiat/miasteczko_bazar_gra/zbuduj.py --studio <studio_id>   # gdy otwartych jest kilka okien Studio
 
 Co powstaje (tylko w Workspace/MiasteczkoBazarGra z atrybutem Wygenerowane = true; mapy Workspace/MiasteczkoBazar
@@ -22,6 +23,8 @@ ani żadnego innego kontenera budowa NIE zmienia — cudze obiekty tylko czyta):
   Sygnaly/SterowanieSerwera, SterowanieKlienta  BindableFunction — haczyki testowe
   Punkty/E <id>                               niewidzialne części z ProximityPrompt „Podpowiedz” (Enabled = false —
                                               włącza SerwerBazaru w Play) w miejscach ze znaczniki.json
+  Bariery/<nazwa>                             niewidzialne bariery przy murach (1.12.2026, D-212; miejsca.json → bariery):
+                                              Transparency 1, CanCollide, bez CanQuery/CanTouch, Locked, od gruntu do 80 st
   Tablica/Lico                                niewidzialna płytka z SurfaceGui „Ranking” na powierzchni tablica_ranking
                                               (29.11.2026: „Lico” zamiast „Ekran” — tablica bez E pokazuje sam ranking)
 Atrybuty kontenera: Wygenerowane, Zrodlo, Zbudowano, Skrot, PunktStartuBazaru / PatrzStartuBazaru (Vector3, środek
@@ -326,6 +329,41 @@ s.Parent = rodzic
 return "OK " .. s:GetFullName() .. " (" .. #s.Source .. " znaków)"
 '''
 
+# 1.12.2026 (D-212): niewidzialne bariery przy murach — folder Bariery w kontenerze (odbudowywany w całości; mapy nie rusza)
+BARIERY = r'''
+local f = workspace:FindFirstChild("__KONTENER__")
+if not f or f:GetAttribute("Wygenerowane") ~= true then return "STOP: brak kontenera" end
+local B = __LISTA__
+local stary = f:FindFirstChild("__FOLDER__")
+if __OSOBNO__ then game:GetService("ChangeHistoryService"):SetWaypoint("__KONTENER__: przed barierami") end
+if stary then stary:Destroy() end
+local b = Instance.new("Folder")
+b.Name = "__FOLDER__"
+b:SetAttribute("Opis", "Niewidzialne bariery przy murach (D-212): Transparency 1, CanCollide, bez CanQuery i CanTouch")
+for _, w in B do
+	local p = Instance.new("Part")
+	p.Name = w[1]
+	p.Anchored = true
+	p.Size = Vector3.new(w[5], w[6], w[7])
+	p.Position = Vector3.new(w[2], w[3], w[4])
+	p.Transparency = 1
+	p.CastShadow = false
+	p.CanTouch = false
+	p.CanCollide = true
+	p.CanQuery = false
+	p.Locked = true
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p:SetAttribute("Opis", w[8])
+	p.Parent = b
+end
+b.Parent = f
+if __OSOBNO__ then game:GetService("ChangeHistoryService"):SetWaypoint("__KONTENER__: bariery") end
+local q = 0
+for _, p in b:GetChildren() do if p.CanQuery then q += 1 end end
+return #b:GetChildren() .. " barier" .. (q > 0 and (" (CanQuery zostało true w " .. q .. ")") or "")
+'''
+
 KONIEC = r'''
 local f = workspace:FindFirstChild("__KONTENER__")
 if not f then return "STOP: brak kontenera" end
@@ -431,6 +469,14 @@ def kod_skryptu(D, sciezka, klasa, kontekst, tekst):
     return kod.replace("__ZRODLO__", dlugi_napis(tekst))
 
 
+def kod_barier(D, osobno=False):
+    folder, lista = DANE.bariery()
+    wiersze = ", ".join("{%s, %s, %s}" % (luau_napis(b["nazwa"]), _w(b["srodek"] + b["rozmiar"]), luau_napis(b["opis"]))
+                        for b in lista)
+    return (BARIERY.replace("__KONTENER__", D["kontener"]).replace("__FOLDER__", folder)
+            .replace("__OSOBNO__", "true" if osobno else "false").replace("__LISTA__", "{ %s }" % wiersze))
+
+
 def kod_konca(D, punkt_historii="zbudowano"):
     return (KONIEC.replace("__KONTENER__", D["kontener"]).replace("__OCZEKIWANE__", str(len(D["kolejnosc"])))
             .replace("__PUNKT_HISTORII__", punkt_historii))
@@ -467,6 +513,8 @@ def main():
     ap.add_argument("--sucho", action="store_true", help="bez Studio: sprawdź dane i źródła, pokaż plan")
     ap.add_argument("--skrypty", action="store_true", help="tylko moduły i skrypty do istniejącego kontenera")
     ap.add_argument("--usun", action="store_true", help="usuń Workspace/MiasteczkoBazarGra")
+    ap.add_argument("--bariery", action="store_true",
+                    help="tylko folder Bariery w istniejącym kontenerze (niewidzialne bariery przy murach, D-212)")
     ap.add_argument("--studio", default=None, help="studio_id (gdy otwartych jest kilka okien Studio)")
     a = ap.parse_args()
 
@@ -490,8 +538,17 @@ def main():
               % (_w(D["start"]["korzen"]), _w(D["start"]["patrz"]), ", ".join(ATRYBUTY_TESTOWE)))
         print("  zdarzenie dla okien 2D: ReplicatedStorage.%s (BindableEvent u klienta); sygnał HUD: ReplicatedStorage.%s"
               % (D["zdarzenie_okien"], D["sygnal_hud"]))
+        folder_b, lista_b = DANE.bariery()
+        for b in lista_b:
+            print("  %-24s → %s (%s) · %s × %s × %s st" % (folder_b + "/…", b["nazwa"], _w(b["srodek"]), *("%g" % v for v in b["rozmiar"])))
+        bledy_b = DANE.sprawdz_bariery(D)
+        print("  bariery (%d): %s" % (len(lista_b), "OK — przejście do Lasu i punkty E wolne" if not bledy_b else "BŁĘDY"))
+        if bledy_b:
+            for b in bledy_b:
+                print("    " + b)
+            sys.exit("BŁĄD: bariery w miejsca.json")
         kody = {"sprawdz": kod_sprawdz(D), "start": kod_start(D, czas="x", skrot="x"), "czesci": kod_czesci(D),
-                "koniec": kod_konca(D)}
+                "bariery": kod_barier(D), "koniec": kod_konca(D)}
         print("  kod wysyłany do Studio: %s" % ", ".join("%s %d zn." % (k, len(v)) for k, v in kody.items()))
     if a.sucho:
         print("sucho: OK (Studio nieużywane)")
@@ -529,6 +586,9 @@ def main():
                     print("  skrypt:", wykonaj(kod_skryptu(D, sciezka, klasa, kontekst, tekst)))
 
             t0 = time.time()
+            if a.bariery:
+                print("bariery:", wykonaj(kod_barier(D, osobno=True)), "(%.0f s)" % (time.time() - t0))
+                return
             if a.skrypty:
                 wykonaj('local f = workspace:FindFirstChild("%s") if not f or f:GetAttribute("Wygenerowane") ~= true '
                         'then return "STOP: brak kontenera — zbuduj całość" end '
@@ -544,6 +604,7 @@ def main():
             if a.usun or wynik != "OK":
                 return
             print("  części:", wykonaj(kod_czesci(D)))
+            print("  bariery:", wykonaj(kod_barier(D)))
             skrypty()
             print("gotowe: %s (%.0f s)" % (wykonaj(kod_konca(D)), time.time() - t0))
     except StudioError as e:

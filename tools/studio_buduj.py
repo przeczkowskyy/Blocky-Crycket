@@ -13,7 +13,10 @@ Zasady bezpieczeństwa (wspólne miejsce Team Create):
   coś cudzego, skrypt przerywa;
 - przed i po budowie stawiany jest punkt historii (ChangeHistoryService) — całość cofa się jednym Ctrl+Z;
 - skrypt niczego nie publikuje i nie zapisuje miejsca.
-Części: Anchored, bez CanTouch; liście, kwiaty, dym, ogień i woda bez kolizji.
+Części: Anchored, bez CanTouch, Locked (1.12.2026, D-212 / pytanie 130: klik w Studio nie zaznacza i nie przesuwa
+klocków mapy — „zniknął sklep magiczny” 29.11; skrypty dalej je zmieniają); liście, kwiaty, dym, ogień i woda bez kolizji.
+    python tools/studio_buduj.py <czesci.json> --zablokuj   # tylko Locked = true na częściach istniejącego kontenera
+                                                            # (mapy zbudowane przed 1.12.2026), bez przebudowy
 Tekstury (opcjonalnie, blok „tekstury” w czesci.json — np. swiat/miasteczko_bazar/tekstury.py): materiały własne
 (MaterialVariant) w JEDNYM folderze MaterialService/<kontener> z atrybutem Wygenerowane (odbudowywany razem ze sceną;
 cudzego folderu o tej nazwie skrypt nie rusza) i Material + MaterialVariant ustawiane częściom w tej samej paczce.
@@ -128,6 +131,7 @@ for _, c in D do
 	p.TopSurface = Enum.SurfaceType.Smooth
 	p.BottomSurface = Enum.SurfaceType.Smooth
 	p.CanTouch = false
+	p.Locked = true
 	p.CanCollide = c[16] == 1
 	p.CastShadow = c[17] == 1
 	local w = c[18] and W[c[18]]
@@ -139,6 +143,24 @@ for _, c in D do
 	n += 1
 end
 return n
+'''
+
+# Locked = true na wszystkich częściach istniejącego kontenera (Wygenerowane) — paczkami, z punktami historii
+BLOKADA = r'''
+local f = workspace:FindFirstChild("__KORZEN__")
+if not f then return "STOP: brak Workspace/__KORZEN__" end
+if f:GetAttribute("Wygenerowane") ~= true then return "STOP: Workspace/__KORZEN__ bez atrybutu Wygenerowane — nie ruszam cudzej pracy" end
+local CH = game:GetService("ChangeHistoryService")
+CH:SetWaypoint("Blokada: przed __KORZEN__")
+local n, juz = 0, 0
+for i, d in f:GetDescendants() do
+	if d:IsA("BasePart") then
+		if d.Locked then juz += 1 else d.Locked = true n += 1 end
+	end
+	if i % 2000 == 0 then task.wait() end
+end
+CH:SetWaypoint("Blokada: po __KORZEN__")
+return "zablokowano " .. n .. ", już zablokowanych " .. juz
 '''
 
 KONIEC = r'''
@@ -198,6 +220,8 @@ def main():
     ap.add_argument("--paczka", type=int, default=150)
     ap.add_argument("--sucho", action="store_true")
     ap.add_argument("--usun", action="store_true")
+    ap.add_argument("--zablokuj", action="store_true",
+                    help="tylko Locked = true na częściach istniejącego kontenera (bez przebudowy)")
     ap.add_argument("--obrysy", action="store_true",
                     help="dodaj komiksowy obrys sylwetki (Highlight) grupom z listy „obrysy” w pliku; limit silnika: 31 naraz")
     ap.add_argument("--czekaj", type=float, default=0,
@@ -243,6 +267,9 @@ def main():
                         raise StudioError(r["text"])
                     return r["text"].strip()
 
+            if a.zablokuj:
+                print("blokada:", wykonaj(BLOKADA.replace("__KORZEN__", korzen)))
+                return
             tk_luau = ("{kontener=%s, definicje=%s}" % (luau(tk["kontener"]), luau(tk["definicje"]))) if tk else "nil"
             kod = (START.replace("__TEKSTURY__", tk_luau).replace("__KORZEN__", korzen).replace("__USUN__", "true" if a.usun else "false")
                    .replace("__ZRODLO__", zrodlo).replace("__CZAS__", time.strftime("%Y-%m-%dT%H:%M:%S")))

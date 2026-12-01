@@ -14,6 +14,9 @@ np. ModelStreamingMode = Persistent bramy Leśnej z swiat/brama_klodka/przebuduj
                                   Rekwizyty/Zielsko — 29.11.2026: kępki trawy; format części nie niesie CanQuery, a pełna
                                   przebudowa (tools/studio_buduj.py) go nie ustawia → po niej: --tylko-zapytania)
     --tylko-zapytania             tylko ten krok (bez łatki), np. po pełnej przebudowie miasteczka
+    Blokada (1.12.2026, D-212 / pytanie 130): nowe części dostają Locked z tools/studio_buduj.PACZKA, a po łatce cały
+    kontener — Locked = true (studio_buduj.BLOKADA), żeby klik w Studio nie zaznaczał klocków mapy. Sama blokada
+    istniejącej mapy: python tools/studio_buduj.py swiat/miasteczko_bazar/czesci.json --zablokuj
     --baza-grupy G=<rew>[,G2=…]   grupa G stoi w Studio w innej wersji (np. Uliczka/Bruk=2e2d6168 — 29.11.2026 bruk
                                   w Studio był sprzed zmiany obrysu Bramy Leśnej)
 
@@ -353,6 +356,7 @@ def main():
             if a.bez_zapytan:
                 print("  zielsko: %s" % wykonaj(BEZ_ZAPYTAN.replace("__KORZEN__", KORZEN).replace(
                     "__GRUPY__", SB.luau([g.strip() for g in a.bez_zapytan.split(",") if g.strip()]))))
+            print("  blokada: %s" % wykonaj(SB.BLOKADA.replace("__KORZEN__", KORZEN)))
             wykonaj(PUNKT.replace("__OPIS__", "Miasteczko: po łatce wyglądu (%s)" % KORZEN))
             print("  %s: usunięto %s, dodano %d (%.1f s)" % (KORZEN, n_us, n_do, time.time() - t0))
             w = wykonaj(SPRAWDZ.replace("__MIEJSCE__", str(MIEJSCE)).replace("__KORZEN__", KORZEN)
