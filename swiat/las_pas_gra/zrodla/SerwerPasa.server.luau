@@ -98,7 +98,9 @@ end
 local zdarzenia: RemoteEvent = kontener:WaitForChild("Zdalne"):WaitForChild("ZdarzeniaPasa")
 local sygnaly = kontener:WaitForChild("Sygnaly")
 local przeniesF: BindableFunction = sygnaly:WaitForChild(UCHWYT)
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie: BindableFunction = sygnaly:WaitForChild("SterowaniePasa")
+-- @/proby
 local wynikWalki: BindableEvent = sygnaly:WaitForChild(Stale.SYGNAL_WYNIKU)
 local folderPunktow = kontener:WaitForChild("Punkty")
 
@@ -667,6 +669,7 @@ local function opisGracza(gracz: Player)
 	}
 end
 
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(polecenie: any, a: any, b: any)
 	if polecenie == "stan" then
 		local gracze = {}
@@ -732,6 +735,7 @@ sterowanie.OnInvoke = function(polecenie: any, a: any, b: any)
 	warn(P .. "SterowaniePasa: nieznane polecenie " .. tostring(polecenie))
 	return nil
 end
+-- @/proby
 
 ------------------------------------------------------------------ start
 if not gotowy then

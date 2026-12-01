@@ -30,7 +30,9 @@ local RunService = game:GetService("RunService")
 local kontener = script.Parent
 local D = require(kontener.Moduly.DaneBramKrain)
 local SK = require(kontener.Moduly.ScenkaKrainy)
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie = kontener.Sygnaly.SterowanieKlienta
+-- @/proby
 local gracz = Players.LocalPlayer
 local P = "[BramyKrain] "
 
@@ -218,6 +220,7 @@ end)
 -- haczyki testowe: "stan" → opis bram; "sekwencja", id → sekwencja otwarcia od razu (bez czekania na spokój);
 -- "zamknij", id → brama znów zamknięta u klienta, jak tuż po wygranej (nakładka od nowa, stan „czeka” — sekwencja
 -- ruszy sama przy spokoju; tylko do prób, bez względu na atrybut)
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(co, id)
 	if co == "stan" then
 		local w = {}
@@ -249,5 +252,6 @@ sterowanie.OnInvoke = function(co, id)
 	end
 	return false
 end
+-- @/proby
 
 kontener:SetAttribute("KlientBramKrainGotowy", true)

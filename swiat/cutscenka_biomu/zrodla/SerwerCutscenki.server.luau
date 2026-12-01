@@ -41,7 +41,9 @@ local D = require(moduly:WaitForChild("DaneCutscenki"))
 local L = require(moduly:WaitForChild("LogikaCutscenki"))
 local zdarzenia = kontener:WaitForChild("Zdalne"):WaitForChild("ZdarzeniaCutscenki")
 local sygnaly = kontener:WaitForChild("Sygnaly")
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie = sygnaly:WaitForChild("SterowanieCutscenki")
+-- @/proby
 
 local P = "[CutscenkaBiomu] "
 local K = D.serwer
@@ -388,6 +390,7 @@ local function odtworz(gracz, biom)
 	return true
 end
 
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(polecenie, a, b)
 	if polecenie == "stan" then
 		local gracze = {}
@@ -431,6 +434,7 @@ sterowanie.OnInvoke = function(polecenie, a, b)
 	warn(P .. "SterowanieCutscenki: nieznane polecenie " .. tostring(polecenie))
 	return nil
 end
+-- @/proby
 
 kontener:GetAttributeChangedSignal("Odtworz"):Connect(function()
 	local biom = kontener:GetAttribute("Odtworz")

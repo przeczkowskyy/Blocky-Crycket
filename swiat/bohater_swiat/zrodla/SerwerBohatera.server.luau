@@ -19,7 +19,9 @@ local kontener = script.Parent
 local moduly = kontener:WaitForChild("Moduly")
 local D = require(moduly:WaitForChild("DaneBohatera"))
 local L = require(moduly:WaitForChild("LogikaBohatera"))
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieSerwera")
+-- @/proby
 
 if kontener:GetAttribute(D.atrybut_wlacznika) == nil then
 	kontener:SetAttribute(D.atrybut_wlacznika, true)
@@ -30,6 +32,7 @@ local function jest(nazwa)
 	return k ~= nil and k:GetAttribute("Wygenerowane") == true and k:FindFirstChild("Moduly") ~= nil
 end
 
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(polecenie, a)
 	if polecenie == "stan" then
 		local gracze = {}
@@ -55,6 +58,7 @@ sterowanie.OnInvoke = function(polecenie, a)
 	end
 	return nil
 end
+-- @/proby
 
 kontener:SetAttribute("SkrotSerwera", D.skrot)
 kontener:SetAttribute("SerwerGotowy", true)

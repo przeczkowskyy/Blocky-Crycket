@@ -44,6 +44,10 @@ import time
 sys.dont_write_bytecode = True
 TU = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(TU))
+import importlib.util as _ilu  # noqa: E402 — --publikacja: wersja do wydania (tools/publikacja_bc.py)
+_spec = _ilu.spec_from_file_location("publikacja_bc", os.path.join(REPO, "tools", "publikacja_bc.py"))
+PUB = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(PUB)
 for _s in (REPO, os.path.join(REPO, "tools"), os.path.join(REPO, "swiat", "test_walki_roblox"), TU):
     if _s not in sys.path:
         sys.path.insert(0, _s)
@@ -473,6 +477,9 @@ def main():
                                                          "reszta kontenera zostaje")
     ap.add_argument("--skrypty", action="store_true", help="wyślij tylko skrypty i moduły (zrodla/, kopia silnika, "
                                                            "tabela aktorów) do istniejącego kontenera — bez areny i szablonów")
+    ap.add_argument("--z-danymi", action="store_true", help="z --skrypty: także moduły Moduly/DaneAktorow (wersja do "
+                                                            "wydania i powrót do prób — tools/publikacja_bc.py)")
+    PUB.dodaj_flage(ap)
     a = ap.parse_args()
 
     # --- źródła: (ścieżka w kontenerze, klasa, RunContext, źródło)
@@ -491,6 +498,7 @@ def main():
     for sciezka, klasa, kontekst, tekst, plik in zrodla:
         if not bez_komentarzy_na_poczatku(tekst).startswith(STRAZNIK):
             sys.exit("BŁĄD: %s (%s) nie zaczyna się od strażnika „%s”" % (sciezka, plik, STRAZNIK))
+    zrodla = PUB.wydanie(zrodla, "test_walki2", a.publikacja)
     budowa_areny = wczytaj(os.path.join(TU, "budowa", "arena.luau"))
     szablon_kod = wczytaj(os.path.join(TU, "budowa", "szablon.luau"))
     dane_sz = dane_szablonow(szablony)
@@ -546,8 +554,9 @@ def main():
                 print("  zdalne i haczyki:", wykonaj(inne_kod))
                 print("  napisy tablicy:", wykonaj(NAPISY_TABLICY.replace("__KONTENER__", KONTENER)))
                 for sciezka, klasa, kontekst, tekst, plik in zrodla:
-                    if not sciezka.startswith("Moduly/DaneAktorow/"):
+                    if a.z_danymi or not sciezka.startswith("Moduly/DaneAktorow/"):
                         print("  skrypt:", wyslij_skrypt(sciezka, klasa, kontekst, tekst))
+                print("  wydanie:", wykonaj(PUB.kod_kontenera(KONTENER, "test_walki2", a.publikacja)))
                 print("gotowe: %s (%.0f s)" % (wykonaj(KONIEC.replace("__KONTENER__", KONTENER)), time.time() - t0))
                 return
             if tylko:
@@ -581,6 +590,7 @@ def main():
             print("  arena:", wykonaj(budowa_areny))
             for d in dane_sz:
                 print("  szablon:", wykonaj(szablon_kod.replace("__DANE__", luau(d))))
+            print("  wydanie:", wykonaj(PUB.kod_kontenera(KONTENER, "test_walki2", a.publikacja)))
             print("gotowe: %s (%.0f s)" % (wykonaj(KONIEC.replace("__KONTENER__", KONTENER)), time.time() - t0))
     except StudioError as e:
         sys.exit("BŁĄD Studio: %s" % e)

@@ -24,6 +24,10 @@ import time
 sys.dont_write_bytecode = True
 TU = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(TU))
+import importlib.util as _ilu  # noqa: E402 — --publikacja: wersja do wydania (tools/publikacja_bc.py)
+_spec = _ilu.spec_from_file_location("publikacja_bc", os.path.join(REPO, "tools", "publikacja_bc.py"))
+PUB = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(PUB)
 if TU in sys.path:
     sys.path.remove(TU)
 sys.path.insert(0, TU)                                 # własne moduły pakietu zawsze pierwsze
@@ -272,6 +276,7 @@ def main():
     ap.add_argument("--usun", action="store_true", help="usuń Workspace/CutscenkaBiomu")
     ap.add_argument("--stan", action="store_true", help="odczytaj, co stoi w kontenerze")
     ap.add_argument("--studio", default=None, help="studio_id (gdy otwartych jest kilka okien Studio)")
+    PUB.dodaj_flage(ap)
     a = ap.parse_args()
 
     U = DN.ustawienia()
@@ -281,6 +286,7 @@ def main():
     else:
         zrodla = zrodla_pakietu()
         D = sprawdz_offline(zrodla)
+        zrodla = PUB.wydanie(zrodla, "cutscenka_biomu", a.publikacja, tekst=3, nazwa=0)
         print("Kontener: Workspace/%s · skrót danych %s · modułów i skryptów: %d" % (D["kontener"], D["skrot"], len(zrodla)))
         print("  %-34s → %s" % ("Folder", ", ".join(FOLDERY)))
         for klasa, sciezka in INNE:
@@ -337,6 +343,7 @@ def main():
             if a.skrypty:
                 wykonaj(kod_wymiany(D))
                 skrypty()
+                print("  wydanie:", wykonaj(PUB.kod_kontenera("CutscenkaBiomu", "cutscenka_biomu", a.publikacja)))
                 print("gotowe: %s (%.0f s)" % (wykonaj(kod_konca(D, "skrypty wymienione")), time.time() - t0))
                 return 0
             wynik = wykonaj(kod_start(D, a.usun, time.strftime("%Y-%m-%dT%H:%M:%S"), "" if a.usun else D["skrot"]))
@@ -344,6 +351,7 @@ def main():
             if a.usun or not wynik.startswith("OK"):
                 return 0
             skrypty()
+            print("  wydanie:", wykonaj(PUB.kod_kontenera("CutscenkaBiomu", "cutscenka_biomu", a.publikacja)))
             print("gotowe: %s (%.0f s)" % (wykonaj(kod_konca(D)), time.time() - t0))
     except StudioError as e:
         sys.exit("BŁĄD Studio: %s" % e)

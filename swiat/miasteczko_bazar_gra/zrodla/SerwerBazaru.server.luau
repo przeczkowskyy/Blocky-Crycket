@@ -45,7 +45,9 @@ local L = require(moduly:WaitForChild("LogikaBazaru"))
 local zdarzenia: RemoteEvent = kontener:WaitForChild("Zdalne"):WaitForChild("ZdarzeniaBazaru")
 local sygnaly = kontener:WaitForChild("Sygnaly")
 local przeniesF: BindableFunction = sygnaly:WaitForChild("PrzeniesDoBazaru")
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie: BindableFunction = sygnaly:WaitForChild("SterowanieSerwera")
+-- @/proby
 local folderPunktow = kontener:WaitForChild("Punkty")
 
 local P = D.prefiks
@@ -414,6 +416,7 @@ local function opisGracza(gracz: Player)
 	}
 end
 
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(polecenie: any, a: any, b: any)
 	if polecenie == "stan" then
 		local gracze = {}
@@ -468,6 +471,7 @@ sterowanie.OnInvoke = function(polecenie: any, a: any, b: any)
 	end
 	return { ok = false, powod = "nieznane_polecenie" }
 end
+-- @/proby
 
 kontener:SetAttribute("Las", if uchwytLasu() then "jest" else "brak")
 kontener:SetAttribute("Chmury", if chmuryDostepne() then "jest" else "brak")

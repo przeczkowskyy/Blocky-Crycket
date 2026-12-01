@@ -588,6 +588,7 @@ local function odczyt(s)
 	return w
 end
 
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sygnaly:WaitForChild("SterowanieKlienta").OnInvoke = function(polecenie)
 	if polecenie == "stan" then
 		local st = {}
@@ -609,6 +610,7 @@ sygnaly:WaitForChild("SterowanieKlienta").OnInvoke = function(polecenie)
 	end
 	return nil
 end
+-- @/proby
 
 kontener:SetAttribute("SkrotKlienta", D.skrot)
 kontener:SetAttribute("KlientGotowy", true)

@@ -40,6 +40,10 @@ if not sys.path or sys.path[0] != TU:
     sys.path.insert(0, TU)
 import dane as DANE  # noqa: E402
 import sprawdz_luau_stanu as SLS  # noqa: E402
+import importlib.util as _ilu  # noqa: E402 — --publikacja: wersja do wydania (tools/publikacja_bc.py)
+_spec = _ilu.spec_from_file_location("publikacja_bc", os.path.join(REPO, "tools", "publikacja_bc.py"))
+PUB = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(PUB)
 
 SL = SLS.SL
 MIEJSCE = 129485428021967  # placeId miejsca gry (to samo co swiat/test_walki_roblox/cel_studio.py)
@@ -314,6 +318,7 @@ def main():
                     help="własny zapis postępu (gracz zalogowany w Studio, magazyn Studio): bez --tak tylko podgląd")
     ap.add_argument("--tak", action="store_true", help="z --kasuj-zapis: naprawdę skasuj (potwierdzenie)")
     ap.add_argument("--proba", action="store_true", help="z --kasuj-zapis: magazyn próby zapisu zamiast magazynu Studio")
+    PUB.dodaj_flage(ap)
     a = ap.parse_args()
     if (a.tak or a.proba) and not a.kasuj_zapis:
         ap.error("--tak i --proba działają tylko z --kasuj-zapis")
@@ -329,6 +334,7 @@ def main():
     else:
         zrodla = zrodla_pakietu()
         D = sprawdz_offline(zrodla)
+        zrodla = PUB.wydanie(zrodla, "stan_gracza", a.publikacja)
         print("Kontener: Workspace/%s · Skrot danych: %s · placeId %d · modułów i skryptów: %d"
               % (KONTENER, D["skrot"], MIEJSCE, len(zrodla)))
         print("  %-26s → %s" % ("Folder", ", ".join(FOLDERY)))
@@ -389,6 +395,7 @@ def main():
                         'game:GetService("ChangeHistoryService"):SetWaypoint("%s: przed wymianą skryptów") '
                         'f:SetAttribute("Skrot", "%s") return "OK"' % (KONTENER, KONTENER, D["skrot"]))
                 skrypty()
+                print("  wydanie:", wykonaj(PUB.kod_kontenera(KONTENER, "stan_gracza", a.publikacja)))
                 print("gotowe: %s (%.0f s)" % (wykonaj(kod_konca("skrypty wymienione")), time.time() - t0))
                 return
             wynik = wykonaj(kod_start(a.usun, time.strftime("%Y-%m-%dT%H:%M:%S"), "" if a.usun else D["skrot"]))
@@ -396,6 +403,7 @@ def main():
             if a.usun or wynik != "OK":
                 return
             skrypty()
+            print("  wydanie:", wykonaj(PUB.kod_kontenera(KONTENER, "stan_gracza", a.publikacja)))
             print("gotowe: %s (%.0f s)" % (wykonaj(kod_konca()), time.time() - t0))
     except StudioError as e:
         sys.exit("BŁĄD Studio: %s" % e)

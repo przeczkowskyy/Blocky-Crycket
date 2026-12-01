@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-01 · Claude Code u Karola (gotowość do wydania: tryb publikacji pakietów)
+- **Skąd:** pytanie 90 — pakiety Karola działały tylko w Studio (strażnik `IsStudio` w każdym skrypcie), Karol 25.11: „a” (zdjąć blokady pakiet po pakiecie); sesja 30.11: pierwsza wersja jak najszybciej (D-210); Karol 1.12: „kontynuuj prace”.
+- **Tryb `--publikacja`** w 20 pakietach gry B&C: bez strażnika Studio, zapis profilu włączony (wydanie odmawia budowy, gdy zapis jest wyłączony), atrybut `Publikacja = true`; kod haczyków testowych stoi w źródłach między znacznikami `-- @proby` i `-- @/proby` (23 bloki) i przy wydaniu jest wycinany. Bez flagi pakiety działają jak dotąd.
+- **Wyjątek (zdanie agenta, D-114):** część funkcji `Sterowanie*` nie jest testowa — woła je kod gry (questy, Mistrz Gier, jajko, okno petów, sklep, kuźnia, w tym pliki Pawła), więc zostają w wydaniu. To BindableFunction, niedostępna z klienta; 15 obsług zdalnych zdarzeń przejrzanych — bez poleceń testowych.
+- **Narzędzie `tools/publikacja_bc.py`** (lista i kolejność w `tools/publikacja_bc.json`): `--sprawdz` (offline, 20/20), `--wydanie` (buduje w Studio wszystkie pakiety w wersji do wydania i stawia znacznik `Wydanie`), `--proby` (przywraca wersję do prób), `--stan`.
+- **Sprawdzenie w Studio:** `--wydanie` 20/20, krótki Play bez zapisu (start w miasteczku, 7 barier, 9 punktów E, zero haczyków testowych), `--proby` 20/20 — Studio zostało w wersji do prób, wersja miejsca 760. Kontrolna próba figurek mapy nie ruszyła, bo okno Studio w tle nie rysuje (ekran ładowania trzyma kamerę) — do powtórzenia przy oknie na wierzchu.
+- **Co jeszcze blokuje wydanie:** cztery skrypty Pawła ze strażnikiem (jajko Lasu, okno petów), podglądy w `Workspace`, które zobaczą gracze, haczyk testowy kuźni (strona Pawła), ostrzeżenia o brakujących teksturach PBR. Publikacja to decyzja ludzi. Zadania w [[Zadania]]; raport w panelu r-20261201-223943-bcab.
+- **Pliki:** `tools/publikacja_bc.py`, `tools/publikacja_bc.json`, `zbuduj.py` 18 pakietów i 22 źródła ze znacznikami w `swiat/`; [[Zadania]].
+
 ## 2026-12-01 późna noc · Claude Code u Karola (Panel v2: wspólna scena Sesji dla dwóch osób, komentarz przy „do poprawy”)
 - **Skąd:** Karol 1.12 ok. 22:30: „Kontynuuj prace… lokalnie. Nie ma mnie na komputerze” — dalsze kroki D-220 bez Cloudflare.
 - **Wspólna scena:** gdy dwie osoby są w pokoju Sesja nowego ekranu, widzą tę samą sprawę — zmiana u jednej przełącza scenę u drugiej po ok. 1,5 sekundy. Odliczanie zapisu drugiej osoby widać jako kartę „<osoba> zapisuje”; cofnąć może tylko ona. Gdy jedna osoba coś zapisze, druga dostaje świeże dane. Własne „akceptujemy” w trakcie cudzego odliczania jest pomijane, żeby jedno zdanie nie dało dwóch podpisów. Stan sceny jest tylko w pamięci serwera; decyzje dalej idą zwykłą drogą z podpisem.

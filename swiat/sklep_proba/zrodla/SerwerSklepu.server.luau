@@ -28,7 +28,9 @@ local moduly = kontener:WaitForChild("Moduly")
 local D = require(moduly:WaitForChild("DaneSklepu"))
 local L = require(moduly:WaitForChild("LogikaSklepu"))
 local sklepF = kontener:WaitForChild("Zdalne"):WaitForChild("Sklep")
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieSerwera")
+-- @/proby
 local T = D.teksty
 
 local ostatnie = {}
@@ -155,6 +157,7 @@ local function pilnuj()
 end
 pilnuj()
 
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(polecenie)
 	if polecenie == "zgodnosc" then
 		local ok, n, zle = L.sprawdzPrzypadki(D)
@@ -164,6 +167,7 @@ sterowanie.OnInvoke = function(polecenie)
 	end
 	return { ok = false, powod = "nieznane_polecenie" }
 end
+-- @/proby
 
 local okZ, nZ, zleZ = L.sprawdzPrzypadki(D)
 kontener:SetAttribute("ZgodnoscLogikiSklepu", if okZ then string.format("OK %d/%d", nZ, nZ)

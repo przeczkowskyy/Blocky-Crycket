@@ -642,7 +642,10 @@ kontener.AncestryChanged:Connect(function()
 end)
 
 ------------------------------------------------------------------ uchwyt testowy (tylko Studio)
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanieKlienta = sygnaly:WaitForChild("SterowaniePasaKlienta", 5)
+-- @/proby
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 if sterowanieKlienta and sterowanieKlienta:IsA("BindableFunction") then
 	sterowanieKlienta.OnInvoke = function(polecenie: any)
 		if polecenie == "stan" then
@@ -662,6 +665,7 @@ if sterowanieKlienta and sterowanieKlienta:IsA("BindableFunction") then
 		return nil
 	end
 end
+-- @/proby
 
 kontener:SetAttribute("KlientPasaGotowy", true)
 zdarzenia:FireServer("gotowy")

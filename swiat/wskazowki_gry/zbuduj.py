@@ -27,6 +27,10 @@ import time
 sys.dont_write_bytecode = True
 TU = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(TU))
+import importlib.util as _ilu  # noqa: E402 — --publikacja: wersja do wydania (tools/publikacja_bc.py)
+_spec = _ilu.spec_from_file_location("publikacja_bc", os.path.join(REPO, "tools", "publikacja_bc.py"))
+PUB = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(PUB)
 if not sys.path or sys.path[0] != TU:
     sys.path.insert(0, TU)
 import dane as DANE  # noqa: E402
@@ -203,6 +207,7 @@ def main():
     ap.add_argument("--sucho", action="store_true", help="bez Studio: sprawdź dane i źródła, pokaż plan")
     ap.add_argument("--usun", action="store_true", help="usuń Workspace/WskazowkiGry")
     ap.add_argument("--studio", default=None, help="studio_id (gdy otwartych jest kilka okien Studio)")
+    PUB.dodaj_flage(ap)
     a = ap.parse_args()
 
     if a.usun:
@@ -211,6 +216,7 @@ def main():
     else:
         zrodla = zrodla_pakietu()
         D = sprawdz_offline(zrodla)
+        zrodla = PUB.wydanie(zrodla, "wskazowki_gry", a.publikacja, tekst=3, nazwa=0)
         print("Kontener: Workspace/%s · Skrot danych: %s · placeId %d" % (D["kontener"], D["skrot"], MIEJSCE))
         print("  %-26s → %s" % ("Folder", ", ".join(FOLDERY)))
         for klasa, sciezka in INNE:
@@ -258,6 +264,7 @@ def main():
                 return
             for sciezka, klasa, kontekst, tekst, plik in zrodla:
                 print("  skrypt:", wykonaj(kod_skryptu(D, sciezka, klasa, kontekst, tekst)))
+            print("  wydanie:", wykonaj(PUB.kod_kontenera("WskazowkiGry", "wskazowki_gry", a.publikacja)))
             print("gotowe: %s (%.0f s)" % (wykonaj(kod_konca(D)), time.time() - t0))
     except StudioError as e:
         sys.exit("BŁĄD Studio: %s" % e)

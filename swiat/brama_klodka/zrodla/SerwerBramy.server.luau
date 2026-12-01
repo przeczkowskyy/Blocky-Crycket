@@ -30,7 +30,9 @@ local kontener = script.Parent
 local D = require(kontener.Moduly.DaneBramy)
 local L = require(kontener.Moduly.LogikaBramy)
 local zdarzenia = kontener.Zdalne.ZdarzeniaBramy
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie = kontener.Sygnaly.SterowanieSerwera
+-- @/proby
 local P = "[BramaKlodka] "
 
 local stany = {} -- gracz → { st = stan, wejscie = os.clock(), ostatnia = nil, ostatniKlucz = nil, gotowy = false }
@@ -221,6 +223,7 @@ for _, g in Players:GetPlayers() do
 end
 
 -- haczyki testowe: "stan", gracz · "dajKlucz", gracz · "reset", gracz (brama znów zamknięta, bez klucza) · "licznik"
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(co, gracz)
 	local wpis = gracz and stany[gracz]
 	if co == "licznik" then
@@ -243,6 +246,7 @@ sterowanie.OnInvoke = function(co, gracz)
 	end
 	return { ok = false, powod = "nieznane" }
 end
+-- @/proby
 
 local ok, n, bledy = L.sprawdzPrzypadki(D)
 kontener:SetAttribute("ZgodnoscLogikiBramy", if ok then string.format("OK %d/%d", n, n) else "BŁĄD: " .. table.concat(bledy, "; "))

@@ -50,7 +50,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local kontener = script.Parent
 local Dane = require(kontener:WaitForChild("Dane"))
 local zdalna = kontener:WaitForChild("Zdalne"):WaitForChild("Teleport") :: RemoteFunction
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sygnalTestowy = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieKlienta") :: BindableFunction
+-- @/proby
 local zdarzenieOtworz = kontener:WaitForChild("Otworz") :: BindableEvent
 local gracz = Players.LocalPlayer
 
@@ -1721,6 +1723,7 @@ local function kopiaStanu(s: any): any
 	return t
 end
 
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sygnalTestowy.OnInvoke = function(polecenie: any, a: any, b: any): any
 	local kam = workspace.CurrentCamera
 	if polecenie == "stan" then
@@ -1843,3 +1846,4 @@ sygnalTestowy.OnInvoke = function(polecenie: any, a: any, b: any): any
 	end
 	return { ok = false, powod = "nieznane_polecenie" }
 end
+-- @/proby

@@ -34,6 +34,10 @@ import time
 sys.dont_write_bytecode = True
 TU = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(TU))
+import importlib.util as _ilu  # noqa: E402 — --publikacja: wersja do wydania (tools/publikacja_bc.py)
+_spec = _ilu.spec_from_file_location("publikacja_bc", os.path.join(REPO, "tools", "publikacja_bc.py"))
+PUB = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(PUB)
 if TU not in sys.path:
     sys.path.insert(0, TU)
 import makieta  # noqa: E402
@@ -778,11 +782,13 @@ def main():
     ap.add_argument("--skrypty", action="store_true", help="tylko Dane i skrypty do istniejącego kontenera")
     ap.add_argument("--usun", action="store_true", help="usuń Workspace/TeleportChmury")
     ap.add_argument("--studio", default=None, help="studio_id (gdy otwartych jest kilka okien Studio)")
+    PUB.dodaj_flage(ap)
     a = ap.parse_args()
 
     with open(DANE_JSON, encoding="utf-8") as f:
         dane = json.load(f)
     kontener = dane["kontener"]
+    teksty = {}
     if not a.usun:
         bledy, uwagi, jedna = sprawdz_dane(dane)
         punkty, bl_pkt = punkty_krain(dane)
@@ -820,6 +826,8 @@ def main():
             tekst = wczytaj(os.path.join(ZRODLA, plik))
             print("  %-34s → %s %s%s (%d znaków)" % ("zrodla/" + plik, klasa, nazwa,
                                                     " [RunContext=%s]" % ctx if ctx else "", len(tekst)))
+        teksty = dict(PUB.wydanie([(nazwa, wczytaj(os.path.join(ZRODLA, plik))) for plik, _k, nazwa, _c in SKRYPTY],
+                                  "teleport_chmury", a.publikacja, tekst=1, nazwa=0))
     if a.sucho:
         print("sucho: OK (Studio nieużywane)")
         return
@@ -869,7 +877,7 @@ def main():
                     kod = (SKRYPT.replace("__KONTENER__", kontener).replace("__NAZWA__", nazwa)
                            .replace("__KLASA__", klasa)
                            .replace("__RUNCONTEXT__", "s.RunContext = Enum.RunContext.%s" % ctx if ctx else ""))
-                    kod = kod.replace("__ZRODLO__", dlugi_napis(wczytaj(os.path.join(ZRODLA, plik))))
+                    kod = kod.replace("__ZRODLO__", dlugi_napis(teksty[nazwa]))
                     print("  skrypt:", wykonaj(kod))
 
             t0 = time.time()
@@ -879,6 +887,7 @@ def main():
                         'game:GetService("ChangeHistoryService"):SetWaypoint("%s: przed wymianą skryptów") '
                         'f:SetAttribute("Skrot", "%s") return "OK"' % (kontener, kontener, skrot))
                 skrypty()
+                print("  wydanie:", wykonaj(PUB.kod_kontenera(kontener, "teleport_chmury", a.publikacja)))
                 wykonaj('game:GetService("ChangeHistoryService"):SetWaypoint("%s: skrypty wymienione") return "OK"'
                         % kontener)
                 print("gotowe (%.0f s)" % (time.time() - t0))
@@ -900,6 +909,7 @@ def main():
                        .replace("__WIERSZE__", ",\n".join(wiersz_czesci(c) for c in czesci[i:i + PARTIA])))
                 print("  części %d–%d: %s" % (i + 1, min(i + PARTIA, len(czesci)), wykonaj(kod)))
             skrypty()
+            print("  wydanie:", wykonaj(PUB.kod_kontenera(kontener, "teleport_chmury", a.publikacja)))
             xs = info["srodki_x"]
             krainy = ", ".join("{%s, %r, %s}" % (luau_napis(k["id"]), float(x), "false" if k["od_poczatku"] else "true")
                                for k, x in zip(dane["krainy"], xs))

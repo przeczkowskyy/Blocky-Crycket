@@ -523,7 +523,10 @@ task.spawn(function()
 end)
 
 ------------------------------------------------------------------ haczyk testowy
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local h = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieMuzyki", 5)
+-- @/proby
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 if h and h:IsA("BindableFunction") then
 	h.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 		if polecenie == "stan" then
@@ -571,4 +574,5 @@ if h and h:IsA("BindableFunction") then
 		return nil
 	end
 end
+-- @/proby
 kontener:SetAttribute("MuzykaGotowa", true)

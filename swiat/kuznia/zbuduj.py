@@ -27,6 +27,10 @@ import time
 sys.dont_write_bytecode = True
 TU = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(TU))
+import importlib.util as _ilu  # noqa: E402 — --publikacja: wersja do wydania (tools/publikacja_bc.py)
+_spec = _ilu.spec_from_file_location("publikacja_bc", os.path.join(REPO, "tools", "publikacja_bc.py"))
+PUB = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(PUB)
 if not sys.path or sys.path[0] != TU:
     sys.path.insert(0, TU)
 import dane as DANE  # noqa: E402
@@ -206,6 +210,7 @@ def main():
     ap.add_argument("--skrypty", action="store_true", help="tylko moduły i skrypty do istniejącego kontenera")
     ap.add_argument("--usun", action="store_true", help="usuń Workspace/Kuznia")
     ap.add_argument("--studio", default=None, help="studio_id (gdy otwartych jest kilka okien Studio)")
+    PUB.dodaj_flage(ap)
     a = ap.parse_args()
 
     if a.usun:
@@ -213,6 +218,7 @@ def main():
     else:
         zrodla = zrodla_pakietu()
         D = sprawdz_offline(zrodla)
+        zrodla = PUB.wydanie(zrodla, "kuznia", a.publikacja, tekst=3, nazwa=0)
         print("Kontener: Workspace/%s · Skrot danych: %s · placeId %d" % (KONTENER, D["skrot"], MIEJSCE))
         for sciezka, klasa, kontekst, tekst, plik in zrodla:
             print("  %-28s → %s%s, zrodla/%s (%d znaków)" % (sciezka, klasa, " [RunContext=%s]" % kontekst if kontekst else "",
@@ -260,6 +266,7 @@ def main():
                         'game:GetService("ChangeHistoryService"):SetWaypoint("%s: przed wymianą skryptów") '
                         'f:SetAttribute("Skrot", "%s") return "OK"' % (KONTENER, KONTENER, D["skrot"]))
                 wyslij_skrypty()
+                print("  wydanie:", wykonaj(PUB.kod_kontenera("Kuznia", "kuznia", a.publikacja)))
                 print("gotowe: %s (%.0f s)" % (wykonaj(kod_konca("skrypty wymienione")), time.time() - t0))
                 return
             wynik = wykonaj(kod_start(a.usun, time.strftime("%Y-%m-%dT%H:%M:%S"), "" if a.usun else D["skrot"]))
@@ -267,6 +274,7 @@ def main():
             if a.usun or wynik != "OK":
                 return
             wyslij_skrypty()
+            print("  wydanie:", wykonaj(PUB.kod_kontenera("Kuznia", "kuznia", a.publikacja)))
             print("gotowe: %s (%.0f s)" % (wykonaj(kod_konca()), time.time() - t0))
     except StudioError as e:
         sys.exit("BŁĄD Studio: %s" % e)

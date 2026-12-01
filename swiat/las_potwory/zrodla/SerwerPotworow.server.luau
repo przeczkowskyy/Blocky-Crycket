@@ -75,7 +75,9 @@ local Wzorcowe = require(moduly:WaitForChild("Wzorcowe"))
 local Silnik = require(moduly:WaitForChild("Walka"):WaitForChild("Silnik"))
 local folderStanu = kontener:WaitForChild("Stan")
 local zdalna = kontener:WaitForChild("Zdalne"):WaitForChild("RozpocznijWalke2") :: RemoteFunction
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieSerwera") :: BindableFunction
+-- @/proby
 -- opcjonalny sygnał wyniku walki (jest tylko w kontenerach, które go zbudowały — stary las go nie ma)
 local sygnalWyniku = kontener:WaitForChild("Sygnaly"):FindFirstChild(Stale.SYGNAL_WYNIKU)
 
@@ -1139,6 +1141,7 @@ local function opisPotwora(id: any)
 	}
 end
 
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(polecenie: string, a: any)
 	if polecenie == "strefy" then
 		return opisStref()
@@ -1163,6 +1166,7 @@ sterowanie.OnInvoke = function(polecenie: string, a: any)
 	warn(P .. "SterowanieSerwera: nieznane polecenie " .. tostring(polecenie))
 	return nil
 end
+-- @/proby
 
 -- pominięcie walki (D-078, wybór 1 → opcja A, przyjęte na noc 17.11.2026): serwer prototypu woła ten uchwyt
 -- (BindableFunction — tylko serwer) po przyjętym pominięciu; gracz i jego potwór są wolni od razu

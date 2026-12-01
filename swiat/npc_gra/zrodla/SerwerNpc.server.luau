@@ -16,12 +16,15 @@ end
 local kontener = script.Parent
 local moduly = kontener:WaitForChild("Moduly")
 local D = require(moduly:WaitForChild("DaneNpc"))
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieSerwera")
+-- @/proby
 
 if kontener:GetAttribute(D.wylacznik) == nil then
 	kontener:SetAttribute(D.wylacznik, true)
 end
 
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(polecenie, a)
 	if polecenie == "stan" then
 		local rigow = 0
@@ -44,6 +47,7 @@ sterowanie.OnInvoke = function(polecenie, a)
 	end
 	return nil
 end
+-- @/proby
 
 kontener:SetAttribute("SkrotSerwera", D.skrot)
 kontener:SetAttribute("SerwerGotowy", true)

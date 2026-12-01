@@ -34,7 +34,9 @@ local kontener = script.Parent
 local moduly = kontener:WaitForChild("Moduly")
 local D = require(moduly:WaitForChild("DaneWskazowek"))
 local L = require(moduly:WaitForChild("LogikaWskazowek"))
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieKlienta")
+-- @/proby
 local ekrany = gracz:WaitForChild("PlayerGui")
 
 local U = D.ui
@@ -558,6 +560,7 @@ task.spawn(function()
 end)
 
 ------------------------------------------------------------------ haczyk testowy
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(polecenie, a, b)
 	if polecenie == "stan" then
 		local s = stanGracza()
@@ -589,5 +592,6 @@ sterowanie.OnInvoke = function(polecenie, a, b)
 	odswiez()
 	return true
 end
+-- @/proby
 
 kontener:SetAttribute("KlientWskazowekGotowy", true)

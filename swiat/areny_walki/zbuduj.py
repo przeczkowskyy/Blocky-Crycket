@@ -29,6 +29,10 @@ import time
 sys.dont_write_bytecode = True
 TU = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(TU))
+import importlib.util as _ilu  # noqa: E402 — --publikacja: wersja do wydania (tools/publikacja_bc.py)
+_spec = _ilu.spec_from_file_location("publikacja_bc", os.path.join(REPO, "tools", "publikacja_bc.py"))
+PUB = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(PUB)
 for _s in (REPO, os.path.join(REPO, "tools"), os.path.join(REPO, "swiat", "test_walki_roblox"), TU):
     if _s not in sys.path:
         sys.path.insert(0, _s)
@@ -265,6 +269,7 @@ def main():
     ap.add_argument("--moduly", action="store_true")
     ap.add_argument("--tylko", default="")
     ap.add_argument("--studio", default=None)
+    PUB.dodaj_flage(ap)
     a = ap.parse_args()
     tylko = [k for k in a.tylko.split(",") if k]
     for k in tylko:
@@ -277,6 +282,7 @@ def main():
         if not bez_komentarzy_na_poczatku(tekst).startswith(STRAZNIK):
             sys.exit("BŁĄD: %s nie zaczyna się od strażnika Studio" % plik)
         moduly.append((nazwa, tekst, plik))
+    moduly = PUB.wydanie(moduly, "areny_walki", a.publikacja, tekst=1, nazwa=0)
     areny = [] if a.moduly else wczytaj_areny(tylko)
     pudla = []
     for klucz, A, d, z in (wczytaj_areny([]) if not a.moduly else []):
@@ -334,6 +340,7 @@ def main():
                                 .replace("__MATERIALY__", luau(d["materialy"])).replace("__DANE__", luau(paczka)))
                     razem += int(float(n))
                 print("    %d / %d części" % (razem, len(d["czesci"])), flush=True)
+            print("  wydanie:", wykonaj(PUB.kod_kontenera(KONTENER, "areny_walki", a.publikacja)))
             print("gotowe: %s (%.0f s)" % (wykonaj(KONIEC.replace("__KONTENER__", KONTENER)), time.time() - t0))
     except StudioError as e:
         sys.exit("BŁĄD Studio: %s" % e)

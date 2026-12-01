@@ -33,7 +33,9 @@ local L = require(moduly:WaitForChild("LogikaStrojow"))
 local Ubieranie = require(moduly:WaitForChild("Ubieranie"))
 local Okno = require(moduly:WaitForChild("OknoStrojow"))
 local zmien = kontener:WaitForChild("Zdalne"):WaitForChild("ZmienStroj")
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieKlienta")
+-- @/proby
 -- 26.11.2026 (sprzątanie mapy): przymierzalni przy starym starcie już nie ma (D.stojak.w_grze = false) — wtedy klient
 -- nie buduje podglądu i nie otwiera okna, tylko odpowiada haczykowi testowemu; strój gracza dalej zmienia serwer
 -- (Zdalne/ZmienStroj) i widać go w walce
@@ -529,6 +531,7 @@ local function przebieg(akcja)
 	return w
 end
 
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(polecenie, a, b, c)
 	if polecenie == "stan" then
 		return { okno = stan.okno ~= nil, klasa = stan.klasa, stroj = Ubieranie.strojGracza(gracz, stan.klasa),
@@ -573,6 +576,7 @@ sterowanie.OnInvoke = function(polecenie, a, b, c)
 	end
 	return true
 end
+-- @/proby
 
 task.spawn(function()
 	zbudujPodglad()

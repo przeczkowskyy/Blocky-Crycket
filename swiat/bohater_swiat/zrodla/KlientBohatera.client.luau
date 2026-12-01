@@ -115,7 +115,9 @@ end
 local moduly = kontener:WaitForChild("Moduly")
 D = require(moduly:WaitForChild("DaneBohatera"))
 L = require(moduly:WaitForChild("LogikaBohatera"))
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie = sygnaly:WaitForChild("SterowanieKlienta")
+-- @/proby
 local R, W, A = D.ruch, D.widocznosc, D.awatar
 
 local folder = kontener:FindFirstChild(D.folder_lokalny)
@@ -1005,6 +1007,7 @@ local function stan()
 	}
 end
 
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(polecenie, a, b, c)
 	if polecenie == "stan" then
 		return stan()
@@ -1059,6 +1062,7 @@ sterowanie.OnInvoke = function(polecenie, a, b, c)
 	end
 	return nil
 end
+-- @/proby
 
 kontener:SetAttribute("SkrotKlienta", D.skrot)
 kontener:SetAttribute("KlientGotowy", true)

@@ -739,7 +739,10 @@ local function prostokat(o)
 		tekst = o.TextSize, widoczny = o.Visible, napis = o.Text, przezroczystosc = o.TextTransparency }
 end
 
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local uchwyt = sygnaly:WaitForChild("SterowanieCutscenkiKlienta", 5)
+-- @/proby
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 if uchwyt and uchwyt:IsA("BindableFunction") then
 	uchwyt.OnInvoke = function(polecenie, a, b)
 		if polecenie == "stan" then
@@ -771,6 +774,7 @@ if uchwyt and uchwyt:IsA("BindableFunction") then
 		return nil
 	end
 end
+-- @/proby
 
 kontener:SetAttribute("KlientGotowy", true)
 zdarzenia:FireServer("gotowy")

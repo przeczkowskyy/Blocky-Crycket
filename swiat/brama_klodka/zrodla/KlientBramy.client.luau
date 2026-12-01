@@ -30,7 +30,9 @@ local S = require(kontener.Moduly.ScenkaBramy)
 local KR = require(kontener.Moduly.KrolBramy)
 local Kot = require(kontener.Moduly.KotScenki)
 local zdarzenia = kontener.Zdalne.ZdarzeniaBramy
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie = kontener.Sygnaly.SterowanieKlienta
+-- @/proby
 local gracz = Players.LocalPlayer
 local A = D.atrybuty
 local P = "[BramaKlodka] "
@@ -437,6 +439,7 @@ task.spawn(function()
 end)
 
 -- haczyki testowe: "stan" → opis; "prompt" → ProximityPrompt kłódki (albo nil); "wcisnij" → przytrzymanie E jak u gracza
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(co)
 	if co == "stan" then
 		local pp = promptTeleportu()
@@ -478,5 +481,6 @@ sterowanie.OnInvoke = function(co)
 	end
 	return nil
 end
+-- @/proby
 
 kontener:SetAttribute("KlientBramyGotowy", true)

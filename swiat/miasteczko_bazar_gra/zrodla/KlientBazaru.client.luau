@@ -39,7 +39,9 @@ local moduly = kontener:WaitForChild("Moduly")
 local D = require(moduly:WaitForChild("DaneBazaru"))
 local L = require(moduly:WaitForChild("LogikaBazaru"))
 local zdarzenia: RemoteEvent = kontener:WaitForChild("Zdalne"):WaitForChild("ZdarzeniaBazaru")
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie: BindableFunction = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieKlienta")
+-- @/proby
 local folderPunktow = kontener:WaitForChild("Punkty")
 local ekrany = gracz:WaitForChild("PlayerGui")
 
@@ -385,6 +387,7 @@ zdarzenia.OnClientEvent:Connect(function(polecenie: any, id: any, a: any)
 end)
 
 ------------------------------------------------------------------ haczyk testowy
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(polecenie: any, a: any, b: any)
 	if polecenie == "stan" then
 		local widoczne = {}
@@ -423,5 +426,6 @@ sterowanie.OnInvoke = function(polecenie: any, a: any, b: any)
 	end
 	return false
 end
+-- @/proby
 
 kontener:SetAttribute("KlientBazaruGotowy", true)

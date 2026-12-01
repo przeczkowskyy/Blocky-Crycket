@@ -40,6 +40,10 @@ import time
 sys.dont_write_bytecode = True
 TU = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(TU))
+import importlib.util as _ilu  # noqa: E402 — --publikacja: wersja do wydania (tools/publikacja_bc.py)
+_spec = _ilu.spec_from_file_location("publikacja_bc", os.path.join(REPO, "tools", "publikacja_bc.py"))
+PUB = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(PUB)
 if TU not in sys.path:
     sys.path.insert(0, TU)
 import sprawdz_luau_pasa  # noqa: E402
@@ -526,10 +530,13 @@ def main():
     ap.add_argument("--skrypty", action="store_true", help="tylko skrypty, moduły, zdalne i atrybuty Stale_*")
     ap.add_argument("--usun", action="store_true", help="usuń Workspace/%s" % KONTENER)
     ap.add_argument("--studio", default=None, help="studio_id (wymagane, gdy otwartych jest kilka okien Studio)")
+    PUB.dodaj_flage(ap)
     a = ap.parse_args()
+    pakiet = os.path.basename(ZRODLO.rstrip("/"))
 
     zrodla = [] if a.usun else zrodla_pakietu()
     skrot = "" if a.usun else sprawdz_offline(zrodla)
+    zrodla = PUB.wydanie(zrodla, pakiet, a.publikacja)
     dp, dpa = (None, None) if a.usun else dane_pasa()
 
     if not a.usun:
@@ -599,6 +606,7 @@ def main():
                 print("  zdalne, haczyki, Stale_*:", wykonaj(inne_kod))
                 for sciezka, klasa, kontekst, tekst, plik in zrodla:
                     print("  skrypt:", wyslij_skrypt(sciezka, klasa, kontekst, tekst))
+                print("  wydanie:", wykonaj(PUB.kod_kontenera(KONTENER, pakiet, a.publikacja)))
                 print("gotowe: %s (%.0f s)" % (wykonaj(KONIEC.replace("__KONTENER__", KONTENER)), time.time() - t0))
                 return
             wynik = wykonaj(START.replace("__KONTENER__", KONTENER).replace("__USUN__", "true" if a.usun else "false")
@@ -613,6 +621,7 @@ def main():
             print("  części:", wykonaj(czesci_kod(dpa)))
             for sciezka, klasa, kontekst, tekst, plik in zrodla:
                 print("  skrypt:", wyslij_skrypt(sciezka, klasa, kontekst, tekst))
+            print("  wydanie:", wykonaj(PUB.kod_kontenera(KONTENER, pakiet, a.publikacja)))
             print("gotowe: %s (%.0f s)" % (wykonaj(KONIEC.replace("__KONTENER__", KONTENER)), time.time() - t0))
     except StudioError as e:
         sys.exit("BŁĄD Studio: %s" % e)

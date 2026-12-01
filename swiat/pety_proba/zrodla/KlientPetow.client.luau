@@ -43,7 +43,9 @@ local L = require(moduly:WaitForChild("LogikaPetow"))
 local Rig = require(moduly:WaitForChild("RigPetow"))
 local folderRigow = moduly:WaitForChild("Rigi")
 local zdarzenia: RemoteEvent = kontener:WaitForChild("Zdalne"):WaitForChild("ZdarzeniaPetow")
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie: BindableFunction = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieKlienta")
+-- @/proby
 local ekrany = gracz:WaitForChild("PlayerGui")
 
 local T = D.teksty
@@ -1622,6 +1624,7 @@ if type(Licznik.cfg) == "table" and type(Licznik.deska) == "table" then
 end
 
 ------------------------------------------------------------------ haczyk testowy
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 	if polecenie == "stan" then
 		local t = towarzysze[gracz]
@@ -1704,5 +1707,6 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 	end
 	return true
 end
+-- @/proby
 
 kontener:SetAttribute("KlientPetowGotowy", true)

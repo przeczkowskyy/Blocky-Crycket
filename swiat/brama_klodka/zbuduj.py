@@ -35,6 +35,10 @@ import time
 sys.dont_write_bytecode = True
 TU = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(TU))
+import importlib.util as _ilu  # noqa: E402 — --publikacja: wersja do wydania (tools/publikacja_bc.py)
+_spec = _ilu.spec_from_file_location("publikacja_bc", os.path.join(REPO, "tools", "publikacja_bc.py"))
+PUB = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(PUB)
 if not sys.path or sys.path[0] != TU:  # własny folder pierwszy (w repo jest kilka zbuduj.py i dane*.py)
     sys.path.insert(0, TU)
 import dane as DANE  # noqa: E402
@@ -230,6 +234,7 @@ def main():
     if not a.usun:
         zrodla = zrodla_pakietu(a.publikacja)
         D = sprawdz_offline(zrodla, a.publikacja)
+        zrodla = PUB.wydanie(zrodla, "brama_klodka", a.publikacja)
         print("Kontener: Workspace/%s · placeId %d · skryptów i modułów: %d%s" % (
             KONTENER, MIEJSCE, len(zrodla), " · PUBLIKACJA (bez strażnika Studio)" if a.publikacja else ""))
         for sciezka, klasa, kontekst, tekst, plik in zrodla:
@@ -277,6 +282,7 @@ def main():
                         'f:SetAttribute("Skrot", "%s") f:SetAttribute("ScenkaZawsze", %s) return "OK"'
                         % (KONTENER, KONTENER, D["skrot"], "false" if a.publikacja else "true"))
                 skrypty()
+                print("  wydanie:", wykonaj(PUB.kod_kontenera("BramaKlodka", "brama_klodka", a.publikacja)))
                 print("gotowe: %s (%.0f s)" % (wykonaj(KONIEC.replace("__KONTENER__", KONTENER).replace("__PUNKT__", "skrypty wymienione")), time.time() - t0))
                 return
             wynik = wykonaj(kod_start(a.usun, time.strftime("%Y-%m-%dT%H:%M:%S"), "" if a.usun else D["skrot"],
@@ -285,6 +291,7 @@ def main():
             if a.usun:
                 return
             skrypty()
+            print("  wydanie:", wykonaj(PUB.kod_kontenera("BramaKlodka", "brama_klodka", a.publikacja)))
             print("gotowe: %s (%.0f s)" % (wykonaj(KONIEC.replace("__KONTENER__", KONTENER).replace("__PUNKT__", "zbudowano")), time.time() - t0))
     except StudioError as e:
         sys.exit("BŁĄD Studio: %s" % e)

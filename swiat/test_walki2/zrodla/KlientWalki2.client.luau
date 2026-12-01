@@ -205,7 +205,10 @@ sygnaly:WaitForChild("PokazAktora").Event:Connect(function(klucz: string?, akcja
 end)
 
 ------------------------------------------------------------------ haczyk testowy: sterowanie odtwarzaczem
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie = sygnaly:WaitForChild("Sterowanie") :: BindableFunction
+-- @/proby
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(polecenie: string, a: any, b: any)
 	if polecenie == "start" then
 		uruchom(a, b)
@@ -239,5 +242,6 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any)
 	end
 	return true
 end
+-- @/proby
 
 kontener:SetAttribute("KlientGotowy", true)

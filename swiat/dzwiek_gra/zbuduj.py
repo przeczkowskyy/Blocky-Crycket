@@ -42,6 +42,10 @@ import time
 sys.dont_write_bytecode = True
 TU = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(TU))
+import importlib.util as _ilu  # noqa: E402 — --publikacja: wersja do wydania (tools/publikacja_bc.py)
+_spec = _ilu.spec_from_file_location("publikacja_bc", os.path.join(REPO, "tools", "publikacja_bc.py"))
+PUB = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(PUB)
 sys.path.insert(0, os.path.join(REPO, "swiat", "las_potwory"))
 import sprawdz_luau as SL  # noqa: E402  (wspólna kontrola Luau pakietów lasu)
 
@@ -437,6 +441,7 @@ def main():
     ap.add_argument("--usun", action="store_true", help="usuń Workspace/DzwiekGra")
     ap.add_argument("--identyfikatory", default=None, help="plik JSON z identyfikatorami po wgraniu (opis w nagłówku)")
     ap.add_argument("--studio", default=None, help="studio_id (wymagane, gdy otwartych jest kilka okien Studio)")
+    PUB.dodaj_flage(ap)
     a = ap.parse_args()
 
     ust = wczytaj_json(USTAWIENIA)
@@ -459,7 +464,7 @@ def main():
         print("zrodla/KatalogDzwiekow.luau: odświeżony (skrót %s)" % skrot)
     else:
         print("zrodla/KatalogDzwiekow.luau: aktualny (skrót %s)" % skrot)
-    zrodla = zrodla_pakietu(tekst)
+    zrodla = PUB.wydanie(zrodla_pakietu(tekst), "dzwiek_gra", a.publikacja)
     bledy = SL.sprawdz_pliki([KATALOG, MUZYKA])
     print("sprawdz_luau.py: 2 pliki, %s" % ("OK" if not bledy else "BŁĘDY: %d" % len(bledy)))
     if bledy:
@@ -542,6 +547,7 @@ def main():
             print("  haczyki:", wykonaj(inne))
             for sciezka, klasa, kontekst, tekst_, plik in zrodla:
                 print("  skrypt:", wyslij(sciezka, klasa, kontekst, tekst_))
+            print("  wydanie:", wykonaj(PUB.kod_kontenera(KONTENER, "dzwiek_gra", a.publikacja)))
             print("gotowe: %s (%.0f s)" % (wykonaj(KONIEC.replace("__KONTENER__", KONTENER)), time.time() - t0))
     except StudioError as e:
         sys.exit("BŁĄD Studio: %s" % e)

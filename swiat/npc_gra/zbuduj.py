@@ -28,6 +28,10 @@ import time
 sys.dont_write_bytecode = True
 TU = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(TU))
+import importlib.util as _ilu  # noqa: E402 — --publikacja: wersja do wydania (tools/publikacja_bc.py)
+_spec = _ilu.spec_from_file_location("publikacja_bc", os.path.join(REPO, "tools", "publikacja_bc.py"))
+PUB = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(PUB)
 for _s in (REPO, os.path.join(REPO, "tools"), os.path.join(REPO, "swiat", "test_walki_roblox")):
     if _s not in sys.path:
         sys.path.append(_s)
@@ -356,6 +360,7 @@ def main():
     ap.add_argument("--bez-trenerow", action="store_true",
                     help="usuń kotwice dawnych trenerów mini-gier (30.11.2026: trening wypadł z gry)")
     ap.add_argument("--studio", default=None)
+    PUB.dodaj_flage(ap)
     a = ap.parse_args()
     try:
         U, D, R, pliki = DN.wszystkie_pliki()
@@ -366,7 +371,7 @@ def main():
     if zle:
         log("BŁĄD: nieaktualne dane (%s) — uruchom python -B swiat/npc_gra/dane.py" % ", ".join(zle))
         return 1
-    Z = zrodla(pliki)
+    Z = PUB.wydanie(zrodla(pliki), "npc_gra", a.publikacja, tekst=4, nazwa=1)
     bledy = sprawdz_zrodla()
     bledy += ["%s: %d znaków ponad limit %d" % (n, len(t), U["limit_zrodla"]) for _, n, _, _, t in Z
               if len(t) > U["limit_zrodla"]]
@@ -442,6 +447,8 @@ def main():
         log("kontrola po budowie: %s" % ("zgodne — %d źródeł, skrót %s, kotwic %d, części %d"
                                          % (len(stan["zrodla"]), stan["skrot"], len(stan["kotwice"]), stan["czesci"])
                                          if not niezgodne else "NIEZGODNE: " + ", ".join(niezgodne)))
+        if not niezgodne:
+            log("  wydanie: " + wykonaj(PUB.kod_kontenera(U["kontener"], "npc_gra", a.publikacja), "wydanie"))
         return 1 if niezgodne else 0
 
 

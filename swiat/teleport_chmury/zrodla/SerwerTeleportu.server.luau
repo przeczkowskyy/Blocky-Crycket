@@ -60,7 +60,9 @@ local Players = game:GetService("Players")
 local kontener = script.Parent
 local Dane = require(kontener:WaitForChild("Dane"))
 local zdalna = kontener:WaitForChild("Zdalne"):WaitForChild("Teleport") :: RemoteFunction
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieSerwera") :: BindableFunction
+-- @/proby
 
 local PREFIKS = "[TeleportChmury] "
 local S = Dane.serwer
@@ -743,6 +745,7 @@ local function ktory(arg: any): Player?
 	return Players:GetPlayers()[1]
 end
 
+-- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(polecenie: any, a: any, b: any, c: any): any
 	if polecenie == "stan" then
 		local g = ktory(a)
@@ -842,5 +845,6 @@ sterowanie.OnInvoke = function(polecenie: any, a: any, b: any, c: any): any
 	end
 	return { ok = false, powod = "nieznane_polecenie" }
 end
+-- @/proby
 
 kontener:SetAttribute("SerwerGotowy", true)
