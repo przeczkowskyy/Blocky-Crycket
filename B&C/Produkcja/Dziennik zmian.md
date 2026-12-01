@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-01 noc · Claude Code u Karola (link do panelu dla Pawła, przekazanie do rozmowy o panelu, zestaw startowy kont, plan treści)
+- **Skąd:** Karol na czacie: „daj link do dashboardu Pawłowi i kontynuuj prace”, potem: „otworzyłem ci nowe okno UI — kontaktuj się z nim”.
+- **Link dla Pawła:** tunel sprawdzony (panel odpowiada przez adres tunelu), nowy link z kodem dostępu wysłany botem do grupy zespołu na Telegramie i zapisany w pliku w danych lokalnych panelu. Stary link przestał działać po zmianie adresu tunelu.
+- **Rozmowa o przebudowie panelu:** do nowego okna Claude Code (osobna sesja) poszło przekazanie — brief, pytanie o adres, kolejność i technologię, narzędzia, podział plików (marketing po stronie tej sesji, powłoka panelu po stronie nowej), zasady testów na osobnej kopii panelu.
+- **Marketing bez kosztu kredytów:** [[Konta — zestaw startowy]] (nazwa, uchwyt, bio w limitach znaków, zdjęcie profilowe z odcinka 1, przypięte filmy, rozgrzewanie) i [[Plan treści — pierwsze dwa tygodnie]] (cztery dni rozgrzewania, potem klip dziennie; lista nagrań z gry w 60 klatkach na sekundę; propozycja agenta: filmy „zza kulis” pod graczy 16+, bo to oni jako pierwsi zobaczą grę).
+- **Uwaga do nagrań z gry:** w grze testowej widać napisy pomocnicze (lista „ANIMACJE (podgląd)”, etykiety skryptów, „próba” na szyldzie kuźni) — do klipów trzeba je wyłączyć.
+- **Pliki:** notatki w `B&C/Marketing/`; [[Zadania]]. Zdjęcie profilowe i link leżą poza repozytorium.
+
 ## 2026-12-01 późny wieczór · Claude Code u Karola (marketing w wersji 2: pobrane skille, seria filmowa, nowy montaż; brief przebudowy panelu)
 - **Skąd:** Karol po obejrzeniu zakładki Marketing: podglądy „lagują, mało profesjonalne”; klipy mogą być filmowe, może powstać seria z historią; bez „coming soon”; użyć skilli z wklejonych linków. Osobno: wymagania do całkowitej przebudowy panelu (w innej rozmowie), prośba o podłączenie 21st.dev i skilla UI UX Pro Max.
 - **Decyzje:** kierunek marketingu — D-216 ✅ (Karol; potwierdzenie Pawła czeka); przebudowa panelu — D-217 💡 i pytanie 149 (adres, kolejność, technologia); historia serii a gra — pytanie 150.
