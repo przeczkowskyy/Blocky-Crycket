@@ -214,6 +214,16 @@ def eksportuj(app, folder, czas=None):
     # 3) sejf
     trasa("/api/sejf/plan")
     trasa("/api/sesje/agenda")
+    # prace w toku (bc/prace.py) — dla pokoju „Dziś” nowego ekranu (static/v2); bez obrazów podglądu, bo lustro ich nie ma
+    try:
+        pr = _wywolaj(app, "/api/prace")[0] or {}
+        for lista in ("prace", "inni"):
+            for p in pr.get(lista) or []:
+                if isinstance(p, dict):
+                    p.pop("podglad", None)
+        zapisz("/api/prace", pr)
+    except Exception as e:
+        stat["bledy"].append("/api/prace: %s" % e)
     # Wytwórnia (bc/wytwornia.py): lejek, karty pomysłów i pulpity gier — klucze jak w widoku (encodeURIComponent)
     wyt = trasa("/api/wytwornia") or {}
     for p in wyt.get("pomysly") or []:

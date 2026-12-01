@@ -12,6 +12,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Kto może:** osoba, która może uruchamiać agenta z panelu (przy komputerze albo z włączonym „Agent z telefonu”) — tak jak przy notatkach Sesji. Każde pytanie to jeden krótki przebieg na subskrypcji tej osoby.
 - **Wymaga restartu panelu Karola**, jak wspólna scena.
 - **Sprawdzone:** nowe testy (6, przebieg agenta podstawiony) razem z testami sceny i Sesji (53 łącznie); jedna prawdziwa próba na osobnej kopii panelu: raport „Pety większe, licznik petów…” — odpowiedź po 22 sekundach, trzy konkretne zdania z zastrzeżeniem. **Nie sprawdzone:** czytanie odpowiedzi prawdziwym głosem i dwie osoby naraz.
+- **Dopisek (ok. 22:55):** komendy głosowe mają stały test w panelu (`panel/testy/test_v2_komendy.py`, 30 wypowiedzi, w tym zdania z rozmowy, które nie mogą nic zapisać); wersja tylko do czytania eksportuje też prace w toku (`panel/bc/statyczny.py`), więc pokój „Dziś” pokaże je także pod stałym adresem. Raport dla ludzi o wspólnej scenie i zdaniu agenta jest w panelu.
 - **Pliki:** `panel/bc/sesje.py`, `panel/testy/test_sesje_zdanie.py` (nowy), `panel/static/v2/v2.js`, `panel/static/v2/glos.js`, `panel/static/v2/v2.css`, `panel/README.md`; [[Zadania]].
 
 ## 2026-12-01 · Claude Code u Karola (gotowość do wydania: tryb publikacji pakietów)
