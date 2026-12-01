@@ -1,0 +1,29 @@
+{
+ "id": "r-20261202-001450-6718",
+ "tytul": "Panel: nowy wygląd pixel art — pierwsza wersja",
+ "opis_md": "**Co to jest:** nowy wygląd nowego ekranu panelu — zamiast neonu pixel art w cyberpunkowym wydaniu, tak jak zdecydował Karol w nocy 1.12. Otwiera się pod adresem panelu z dopiskiem `/v2.html`. Stary panel działa bez zmian.\n\n**Co widać**\n- Pokoje to okna z kolorowym paskiem tytułu, grubą ramką i twardym cieniem — każdy pokój ma swój kolor.\n- W tle pixelowe miasto nocą; okna budynków migają.\n- Agent to pixelowy kot z wizjerem. Gdy mówi, rusza ustami.\n- Sprawy do rozstrzygnięcia to klocki: jeden klocek = jedna sprawa, kolor mówi czyja.\n- Na kaflu „Dziś” mozaika zdjęć z ostatnich raportów zamiast listy.\n- Plan gry to harmonogram z klocków, z zaznaczonym „teraz” i oknem premiery.\n\n**Mniej tekstu**\n- Zniknęły opisy pod tytułami pokojów i część podpowiedzi.\n- Informacja, dokąd trafia głos, jest pod jednym rozwijanym napisem „Prywatność głosu”.\n\n**Czego jeszcze nie ma**\n- Głos brzmiący jak człowiek (kierunek ElevenLabs) — czeka na konto i klucz od Karola.\n- Agent generujący obrazy i swobodne polecenia głosem.\n- Próba z prawdziwym mikrofonem i z dwiema osobami naraz — sprawdzone są zrzuty i testy, nie rozmowa na żywo.\n- Głos z serwera i przełączanie pokojów u obu osób zadziałają po ponownym uruchomieniu panelu u Karola.\n\n**Do oceny:** kierunek, kolory, kot, ilość tekstu. Terminy na harmonogramie to nadal propozycja agenta.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-02T00:14:50+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Rejestr decyzji.md",
+   "etykieta": "Decyzja o nowym wyglądzie"
+  },
+  {
+   "typ": "plik",
+   "cel": "panel/static/v2/v2.css",
+   "etykieta": "Wygląd nowego ekranu"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg"
+ ],
+ "pytanie": "Czy ten pixelowy kierunek wyglądu panelu zostaje?",
+ "gra": "wspolne"
+}
