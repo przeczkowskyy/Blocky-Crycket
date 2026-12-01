@@ -1,0 +1,17 @@
+{
+ "id": "r-20261201-193811-8263",
+ "tytul": "Kuźnia, etap 2: serwer enchantera i scenki kowala i maga",
+ "opis_md": "**Co działa (Studio, D-214 etap 2):**\n- **Enchanter** — nowa zdalna funkcja `Enchanter` (`stan`, `zaklnij`) w serwerze kuźni. Zaklinać można tylko broń-egzemplarz z kuźni, przy magu w sklepie magicznym. Koszt według krainy przedmiotu: 150 / 400 / 700 Rybek, pobierany przed losowaniem. Rzadkość zaklęcia: Common 60%, Rare 28%, Epic 10%, Legendary 2%. Zaklęcia: Jad i Ogień. Nowe zaklęcie zastępuje poprzednie, a odpowiedź zwraca poprzednie.\n- **W walce:** założona zaklęta broń dopisuje zaklęcie do modyfikatorów walki (sprawdzone w złożeniu modyfikatorów). **Uwaga:** szansa zadziałania jest dziś stała w silniku (Jad 30%, Ogień 25%), nie według rzadkości (15/25/35/50%). Rzadkość zapisuje się w przedmiocie i okno ją pokazuje. Zmiana szansy to osobna praca w silniku walki i we wszystkich kontenerach walk.\n- **Scenki w świecie** (widzą je gracze do 60 st, nie ruszają kamery ani sterowania):\n  - kuźnia: nad kowadłem na ok. 2,5 s zamglona sylwetka przedmiotu (kształt według slotu), iskry w rytm młota i na końcu błysk w kolorze rzadkości (od Epic mocniejszy, ze słupem światła);\n  - mag: krąg runiczny nad ladą, mag unosi kostur (jego gest), błysk w kolorze rzadkości;\n  - dźwięki z arkusza efektów gry.\n\n**Próba w Play: 13 z 13 kroków.** Sprawdzone: koszt, zaklęcie, zastąpienie zaklęcia, modyfikatory walki, scenki pojawiają się i znikają. Odmowy: zbroja, cudzy przedmiot, za mało Rybek, za daleko od maga, rzadkość wysłana przez klienta. Konsola bez błędów. Miejsce zapisane (wersja 741).\n\n**Bez zrzutów:** podgląd gry w Studio się nie rysował (okno w tle).\n\n**Do decyzji / dalej:** szansa zaklęcia według rzadkości w silniku; klip maga z różdżką (dziś gest z kosturem); radość kowala na koniec scenki. Okna Pawła mogą się już podpiąć pod `Enchanter` i zdarzenie `Scenka`.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-01T19:38:11+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/Kuznia",
+   "etykieta": "Kuźnia i enchanter"
+  }
+ ],
+ "zrzuty": [],
+ "gra": "bc"
+}
