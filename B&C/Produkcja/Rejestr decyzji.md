@@ -1285,3 +1285,18 @@ Gra: wspolne
 - Pełny spis wymagań i polecenie startowe do nowej rozmowy: [[Panel v2 — przebudowa (brief)]]. W skrócie: jeden ekran (Sesja w prawym górnym rogu, wskaźniki w lewym górnym, Marketing w prawym dolnym, Wytwórnia, kto jest w panelu), bez zakładek Pytania, Ustawienia, Sieć, Agent i Podgląd; pytania rozstrzygane w Sesji; stały adres na Cloudflare; agent Pawła podłączony do panelu; szybsza transkrypcja i notatki; później agent głosowy w rozmowie; komunikaty po ludzku zamiast numerów.
 - Narzędzia: skill `ui-ux-pro-max` i katalog 21st.dev ([[Narzędzia do interfejsu — 21st.dev i UI UX Pro Max]]).
 - Uwaga agenta (D-114): **zgadzam się z poprawkami** — do rozstrzygnięcia przed budową są trzy sprawy z pytania 149: co znaczy „na Cloudflare” (stały adres do komputera Karola czy panel w chmurze), kolejność etapów wobec premiery gry i technologia ekranu.
+
+### D-218 Marketing: na razie ręczne wgrywanie klipów bez Postiz; Higgsfield w planie Plus
+✅ zatwierdzona · marketing · 2026-12-01 · źródło: Karol na czacie 1.12 w nocy („Na razie bez Postiz. Będziemy wgrywać ręcznie, ale za pośrednictwem twoich opisów i wskazówek. Kupimy Plus według rekomendacji”) · zdecydował: Karol Balucki 2026-12-01 · potwierdzenie Pawła: czeka (D-043)
+Gra: wspolne
+- Klipy wgrywa człowiek w aplikacji, z paczki w zakładce Marketing: plik, osobny opis na TikToka i Instagram, kroki do odhaczenia (w tym etykieta AI — wykonanie D-126 — i oznaczenie „Twoja marka”). Wyniki po 48 godzinach wpisuje się ręcznie.
+- Zmienia D-215 w części o publikacji przez Postiz: Postiz zostaje w panelu jako opcja na później, bez zakupu teraz.
+- Higgsfield: plan Plus dla obu osób, także na grafiki do gry; szacunek potrzeb ok. 600–800 kredytów miesięcznie ([[Studio marketingowe — plan]]) — pod warunkiem tańszego modelu ruchu.
+- Uwaga agenta (D-114): **zgadzam się** — przy 3–5 klipach tygodniowo ręczne wgranie to kilka minut na klip, a w aplikacji można dodać popularny dźwięk i od razu odpisać na komentarze; do Postiz warto wrócić, gdy klipów będzie więcej niż jeden dziennie.
+
+### D-219 Kody nagród w grze podawane w klipach — pomiar, ile wejść daje marketing
+💡 propozycja · marketing / gra · 2026-12-01 · zaproponował: Claude Code (sesja marketingowa Karola)
+Gra: bc
+- W klipach i w bio pojawia się krótki kod (np. nazwa serii), który gracz wpisuje w grze i dostaje drobną nagrodę bez wartości pieniężnej (np. czapkę dla kota albo trochę Rybek).
+- Po co: bez tego nie wiemy, który klip przyprowadził graczy — Roblox nie pokazuje, z którego filmu ktoś przyszedł. Liczba użyć kodu to prosty licznik skuteczności klipu, a widz dostaje powód, żeby wejść do gry.
+- Wymaga małej funkcji w grze (okno kodów, zapis użycia) — po stronie sesji budującej grę; do decyzji Karola i Pawła po publikacji gry.

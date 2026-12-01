@@ -27,7 +27,7 @@ Do trzech filarów z [[Formaty klipów]] proponuję dodać **krótkie filmy „z
 | 11 | **Jak powstał Strażnik** — od szkicu do gry | dziennik twórców | „We built this boss in one evening” | głos Karola albo napisy | nagranie ekranu | 0 |
 | 12 | **The Locked Gate, odc. 3** „Round two” | seria | „He came back.” / „With a frying pan.” | lektor + muzyka | 3 kadry, 3 ujęcia, dźwięk | ok. 32 |
 | 13 | **POV: boss na 1. poziomie** — przegrana ze Strażnikiem | moment z gry | „POV: you fight the boss at level 1” | popularny dźwięk (szkic) | nagranie 60 klatek/s | 0 |
-| 14 | przegląd liczb i decyzja: co zostaje, co wylatuje ([[Wyniki klipów]]) | — | — | — | statystyki z Postiz | 0 |
+| 14 | przegląd liczb i decyzja: co zostaje, co wylatuje ([[Wyniki klipów]]) | — | — | — | liczby wpisane w panelu po 48 godzinach od każdego klipu | 0 |
 
 Kredyty: tydzień pierwszy ok. 4, tydzień drugi ok. 74 — w limicie 100 na tydzień. Cele klipów są rozłożone: obejrzenie do końca (seria), udostępnienia (momenty z gry, POV), komentarze (rasy kotów, odpowiedź na komentarz).
 
@@ -42,7 +42,7 @@ Do nagrania przez Karola (Win+Alt+R w kliencie Roblox) albo przez agenta w Studi
 **Przed nagraniem:** grafika na najwyższych ustawieniach; wyłączone pomocnicze napisy i listy widoczne dziś w grze testowej (lista „ANIMACJE (podgląd)”, etykiety z nazwami skryptów, dopisek „próba” na szyldzie kuźni); interfejs po angielsku. W klipie nie może być nic, co wygląda na wersję roboczą.
 
 ## Co blokuje start
-- Konta i Postiz (krok Karola), doładowanie Higgsfield (zostało 9,37 kredytu).
+- Konta (krok Karola; Postiz odłożony — wgrywanie ręczne z paczki w panelu), plan Plus w Higgsfield (zostało 9,37 kredytu).
 - Ocena odcinka 1 przez Karola: głos lektora, muzyka i to, czy seria idzie dalej.
 - Nagrania z gry: Studio jest zajęte budową gry; w grze testowej są widoczne napisy pomocnicze.
 

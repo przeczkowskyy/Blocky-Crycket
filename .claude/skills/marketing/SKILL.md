@@ -28,7 +28,7 @@ Osobna sesja, żeby nie mieszać marketingu z budową gry. Marketing prowadzi Ka
 - **Muzyka:** nie pobieramy piosenek z internetu. Popularne utwory: audio Instagrama (wyszukiwarka w karcie klipu) i szkic TikToka (dźwięk dodaje Karol w aplikacji). Do pliku: muzyka z Higgsfield, dźwięki z gry, utwory z prawami. Własny remiks Karola — jego decyzja; panel pokazuje ostrzeżenie i prosi o źródło.
 - **Dzieci i nastolatki jako widzowie:** bez nakłaniania do wydawania Robuxów, bez presji i straszenia.
 - **Higgsfield:** dźwięk (lektor, muzyka, efekty) bez pytania; **obrazy i wideo do 100 kr. tygodniowo bez pytania** (Karol 1.12.2026), ponad to — po zgodzie. Przed generacją `higgsfield generate cost …`, po niej `python panel/narzedzia/marketing.py koszt --kredyty N --co "…"` (kod 3 = limit przekroczony → stop i pytanie). Konto: CLI `higgsfield`, plan starter. W promptach bez nazwy gry i danych zespołu.
-- **Publikuje człowiek.** Ty przygotowujesz klip do kolejki; Karol (albo Paweł z kluczem zatwierdzania) klika „Akceptuję i zaplanuj”, a Postiz publikuje o terminie. Kont nie zakładasz, kluczy nie wpisujesz i nie wypisujesz.
+- **Publikuje człowiek — na razie ręcznie (Karol 1.12).** Bez Postiz: Karol albo Paweł wgrywa klip sam w aplikacji, według paczki z zakładki Marketing („Wgraj ręcznie”: plik do pobrania, opis do skopiowania, kroki do odhaczenia, w tym etykieta AI i „Twoja marka”). Ty przygotowujesz klip i **osobne opisy** na TikToka (krótki, słowo kluczowe na początku) i Instagram (hak w pierwszych 125 znakach) — `--opis-tiktok`, `--opis-instagram`. Po publikacji człowiek wkleja link i po 48 godzinach przepisuje liczby (albo ty: `marketing.py opublikowany`, `marketing.py wyniki`). Postiz zostaje jako opcja na później. Kont nie zakładasz, kluczy nie wpisujesz i nie wypisujesz.
 - **Pliki:** media poza repo: `%LOCALAPPDATA%\BlockyCrycket\marketing\` (`nagrania`, `kadry`, `ujecia`, `reakcje`, `obsada`, `lektor`, `efekty`, `muzyka`, `gotowe`, `kolejka`). W sejfie tylko plany, scenariusze, opisy postaci i wyniki.
 - **Sejf:** ustalenia w `B&C/Marketing/` (propozycja, dopóki człowiek nie zatwierdzi), decyzje w `Rejestr decyzji.md` z podpisem, wpis w `Dziennik zmian.md`; `python tools/sejf_lint.py`; push od razu (D-070). W tekstach dla ludzi bez gołych numerów — najpierw po ludzku, o co chodzi, numer najwyżej na końcu.
 
@@ -48,8 +48,8 @@ Osobna sesja, żeby nie mieszać marketingu z budową gry. Marketing prowadzi Ka
 ## Każdy klip przed kolejką
 - Poprzeczka jakości z `Formaty klipów.md` (10 punktów) i pięć przejść z `biblioteka/viral/SKILL.md`.
 - Obejrzyj klatki gotowego pliku (hak, środek, koniec) i sprawdź `ffprobe` (1080 × 1920, klatki/s, dźwięk).
-- `python panel/narzedzia/marketing.py dodaj --tytul … --scenariusz … --opis … --hashtagi … --termin "RRRR-MM-DD GG:MM" [--postac <id> | --ai] [--tiktok-tryb szkic --tiktok-dzwiek "…"] --koszt N --pomysl "dlaczego"` — klip staje jako „czeka na akceptację” (panel wysyła Telegram).
-- Po publikacji: `… statusy`, wyniki do `Wyniki klipów.md`, wnioski do `B&C/Wytwórnia/Lekcje z prototypów.md`.
+- `python panel/narzedzia/marketing.py dodaj --tytul … --scenariusz … --opis … --opis-tiktok … --opis-instagram … --hashtagi … --termin "RRRR-MM-DD GG:MM" [--postac <id> | --ai] [--tiktok-tryb szkic --tiktok-dzwiek "…"] --koszt N --pomysl "dlaczego"` — klip staje jako „czeka na akceptację” (panel wysyła Telegram). `marketing.py paczka <id>` składa folder do ręcznego wgrania (plik, opisy, kroki).
+- Po publikacji: wyniki po 48 godzinach (wpisane ręcznie w panelu albo `marketing.py wyniki <id> --platforma … --wyswietlenia …`; z Postiz: `… statusy`) do `Wyniki klipów.md`, wnioski do `B&C/Wytwórnia/Lekcje z prototypów.md`.
 
 ## Progi (D-126)
 Próba 15 klipów w 3–4 tygodnie: średnio < 500 wyświetleń → zmieniamy format; > 5 tys. → skalujemy. Cel główny po publikacji gry: 100 mocno zaangażowanych graczy 16+ w 60 dni (Creator Hub → Manage Audience).

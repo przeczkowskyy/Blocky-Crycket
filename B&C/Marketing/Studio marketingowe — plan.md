@@ -23,6 +23,12 @@ Po obejrzeniu podglądów Karol uznał je za mało profesjonalne („lagują”)
 - **Przyczyna „lagowania”:** stare nagranie walki z 15.11 miało 10 klatek na sekundę. Nagrania z gry muszą mieć co najmniej 30, najlepiej 60.
 - **Higgsfield w planie starter:** ruch z kadru robi model Kling 4.0 Flash (7,5 kr. za 5 s); modele Veo wymagają wyższego planu.
 
+## Na razie bez Postiz — ręczne wgrywanie (Karol 1.12.2026 noc)
+Karol: „Na razie bez Postiz. Będziemy wgrywać ręcznie, ale za pośrednictwem twoich opisów i wskazówek.” Higgsfield: plan Plus.
+- Każdy klip ma w zakładce Marketing sekcję **„Wgraj ręcznie”**: przycisk pobrania pliku na telefon, gotowy opis osobno na TikToka i na Instagram z przyciskiem kopiowania, lista kroków do odhaczenia (dźwięk, okładka, etykieta AI, „Twoja marka”, pora) i pole na link po publikacji.
+- Po wklejeniu linków dla wszystkich platform klip przechodzi w stan „opublikowany”. Po 48 godzinach liczby z aplikacji (wyświetlenia, polubienia, komentarze, udostępnienia, zapisy, nowi obserwujący) wpisuje się w tej samej sekcji — bez Postiz panel sam ich nie pobierze.
+- Przycisk „Akceptuję i zaplanuj” pokazuje się tylko, gdy Postiz jest podłączony; cała część Postiz zostaje w kodzie na później.
+
 ## Ile kredytów Higgsfield potrzeba (szacunek z 1.12.2026)
 Karol zapytał, czy plan Plus wystarczy na marketing i grafiki do gry dla dwóch osób. Szacunek przy cenach z odcinka 1 (kadr 2 kr., ujęcie 5 s 7,5 kr., dźwięk odcinka ok. 4 kr.):
 - seria: 2 odcinki na tydzień × ok. 32 kr. → ok. 280 kr. na miesiąc;
@@ -53,8 +59,8 @@ Akceptacja w panelu spełnia zasadę „publikuje człowiek” ([[00 Marketing]]
 ## Co musi zrobić Karol (raz)
 - [ ] Założyć konto TikTok i Instagram pod nazwą BLOCKY & CRYCKET. Instagram jako konto profesjonalne, połączone ze stroną na Facebooku — tylko wtedy Postiz dołącza audio Instagrama.
 - [ ] Nazwa, uchwyt, bio i zdjęcie profilowe: gotowe do wklejenia w [[Konta — zestaw startowy]]; potem rozgrzewanie i kalendarz z [[Plan treści — pierwsze dwa tygodnie]].
-- [ ] Postiz Cloud (plan od 29 $/mies., 7 dni próby): podłączyć oba konta, wygenerować klucz API (Settings → Developers → Public API) i wkleić go w zakładce Marketing **przy komputerze z panelem** (nie na czat — zostaje tylko w konfiguracji lokalnej).
-- [ ] Doładować Higgsfield (konto CLI; 1.12 było 42,45 kr.).
+- [ ] ~~Postiz Cloud~~ — odłożone (Karol 1.12): na razie wgrywanie ręczne z paczki w zakładce Marketing.
+- [ ] Higgsfield: przejście na plan Plus (Karol 1.12, według szacunku potrzeb niżej).
 
 ## Stan wdrożenia (1.12.2026)
 - [x] Montaż `tools/marketing/montaz.py` — oba układy sprawdzone na nagraniach testowych (1080 × 1920, 30 kl./s, H.264 + AAC).

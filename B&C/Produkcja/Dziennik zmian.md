@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-01 noc · Claude Code u Karola (marketing bez Postiz: ręczne wgrywanie z paczki w panelu)
+- **Skąd:** Karol na czacie: „Na razie bez Postiz. Będziemy wgrywać ręcznie, ale za pośrednictwem twoich opisów i wskazówek. Kupimy Plus według rekomendacji” — decyzja D-218 ✅ (Karol; potwierdzenie Pawła czeka).
+- **Zrobione:** w karcie klipu sekcja „Wgraj ręcznie”: pobranie pliku, osobny opis na TikToka i Instagram z kopiowaniem, kroki do odhaczenia (dźwięk, okładka, etykieta AI, „Twoja marka”, pora), pole na link; po wgraniu wszystkich platform klip jest „opublikowany”; formularz wyników po 48 godzinach. Przycisk Postiz widać tylko przy podłączonym Postiz. Odcinek 1 serii dostał opisy na obie platformy. Polecenia w terminalu: `marketing.py paczka | opublikowany | wyniki`.
+- **Sprawdzone:** testy `test_marketing` (11) przechodzą; osobna kopia panelu: pobranie pliku pod czytelną nazwą, odmowa dla gościa, oznaczenie publikacji, zapis wyników, zrzut widoku telefonu. Na działającym panelu Karola zacznie działać po ponownym uruchomieniu.
+- **Pomysł:** kody nagród w grze podawane w klipach, żeby mierzyć, ile wejść daje marketing — propozycja D-219 💡.
+- **Pliki:** `panel/bc/marketing.py`, `panel/static/widoki/marketing.js|css`, `panel/narzedzia/marketing.py`, `panel/testy/test_marketing.py`, `panel/README.md`, `.claude/skills/marketing/SKILL.md`; [[Studio marketingowe — plan]], [[Plan treści — pierwsze dwa tygodnie]], [[Rejestr decyzji]] (D-218, D-219), [[Zadania]].
+
 ## 2026-12-01 noc · Claude Code u Karola (ocena odcinka 1, podsumowanie marketingu dla nowego ekranu, połączenie 21st.dev w oknach VS Code)
 - **Ocena Karola:** odcinek 1 serii filmowej — „Bardzo ładne, super animacja. Ja i Paweł jesteśmy giga zadowoleni”. Historię serii napiszą Karol i Paweł (odpowiedź pod pytaniem o historię serii, nr 150); będą też odcinki ze sztucznymi streamerami. Karol zakłada konta i kupuje najtańszy plan Postiz.
 - **Kredyty Higgsfield:** na pytanie Karola o plan Plus — szacunek potrzeb ok. 600–800 kredytów miesięcznie na marketing i grafiki do gry dla dwóch osób; zapis w [[Studio marketingowe — plan]].
