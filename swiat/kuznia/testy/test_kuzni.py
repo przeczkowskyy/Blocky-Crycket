@@ -62,7 +62,10 @@ ZAKAZANE_W_CZYSTEJ = ["workspace", "Instance", "task.", "os.", "require", "print
 ZAKAZANE_ZASOBY = ["http" + "://", "https" + "://", "C:" + "\\", "/" + "Users/", "Insert" + "Service",
                    "Marketplace" + "Service", "Process" + "Receipt", "Data" + "Store", "GetAsync", "Asset" + "Service",
                    "rbxasset" + "id"]
-SET_ATTRIBUTE = {"SerwerKuzni.server.luau": {"kontener", "rf"}}
+SET_ATTRIBUTE = {"SerwerKuzni.server.luau": {"kontener", "rf", "rfE"}, "KlientScenekKuzni.client.luau": {"kontener"}}
+# klient scenek gra dźwięki z katalogu gry (Workspace/DzwiekGra): identyfikator arkusza czyta z modułu katalogu,
+# więc adres zasobu składa w kodzie — bez żadnego identyfikatora liczbowego w źródle
+ZASOBY_DOZWOLONE = {"KlientScenekKuzni.client.luau": {"rbxasset" + "id"}}
 
 
 def sprawdz_luau(tekst, nazwa):
@@ -76,8 +79,12 @@ def sprawdz_luau(tekst, nazwa):
         except LM.BladSkladni as e:
             bledy.append("%s: składnia (luau_mini): %s" % (nazwa, e))
     for z in ZAKAZANE_ZASOBY:
-        if z in tekst:
+        if z in tekst and z not in ZASOBY_DOZWOLONE.get(nazwa, set()):
             bledy.append("%s: zakazany zasób „%s”" % (nazwa, z))
+    if nazwa in ZASOBY_DOZWOLONE and re.search(r"\d{6,}", bez_kom):
+        bledy.append("%s: identyfikator liczbowy w źródle (dźwięki tylko z katalogu gry)" % nazwa)
+    if nazwa.endswith(".client.luau") and re.search(r"InvokeServer|FireServer", bez_kom):
+        bledy.append("%s: klient scenek niczego nie wysyła do serwera" % nazwa)
     if nazwa == "LogikaKuzni.luau":
         reszta = bez_kom_nap.split("local L = {}", 1)[-1]
         for z in ZAKAZANE_W_CZYSTEJ + ["game", "ipairs", "table.remove", "table.sort", "string.match"]:
@@ -136,6 +143,15 @@ class TestLuau(unittest.TestCase):
         # płatność przed losowaniem: WydajZloto przed L.wykonaj w funkcji wykucia
         f = s[s.index("local function wykuj("):]
         self.assertLess(f.index("wydaj"), f.index("L.wykonaj("))
+        # enchanter: płatność przed losowaniem, losuje serwer, klient z dodatkowym argumentem dostaje odmowę
+        f = s[s.index("local function zaklnij("):]
+        self.assertLess(f.index("wydaj"), f.index("L.zaklnij("))
+        self.assertIn("celZaklecia", f[:f.index("L.zaklnij(")])
+        p = s[s.index("local function prosbaE("):]
+        self.assertLess(p.index('odmowa("zle_argumenty")'), p.index("pcall(zaklnij"))
+        self.assertLess(p.index("punktMaga()"), p.index("pcall(zaklnij"))
+        self.assertIn("scenkaEv:FireClient(", s)
+        self.assertIn("KlientScenekKuzni.client.luau", PLIKI)
 
 
 # ------------------------------------------------------------------------------------------------ 3. lustro
@@ -214,6 +230,32 @@ class TestLustra(unittest.TestCase):
             self.assertTrue(rowne(norm(LK.czyste(D, d3)), self.wolaj("czyste", self.Dl, d3)[0]))
         self.assertGreater(n_ok, 20)
 
+    def test_3c_enchanter_losowo(self):
+        los = random.Random(11)
+        kl = sorted(D["pule"])[0]
+        pids = sorted(p for p, P in D["przedmioty"].items() if P["klasa"] == kl)
+
+        def norm(v):
+            return json.loads(json.dumps(v))
+        for _ in range(150):
+            dane = LK.nowe(D)
+            for i in range(los.randint(1, 4)):
+                e = {"uid": "K%d" % (i + 1), "id": los.choice(pids), "rzadkosc": "rare", "statystyki": {"bron": 3},
+                     "kraina": los.choice(D["kolejnoscKrain"]), "kiedy": 1}
+                if los.random() < 0.4:
+                    e["zaklecie"] = {"id": los.choice(D["enchanter"]["pula"]), "rzadkosc": "epic"}
+                dane["egzemplarze"].append(e)
+            uid = los.choice(["K1", "K2", "K3", "K7"])
+            ok, pl = LK.plan_zaklecia(D, dane, uid)
+            self.assertTrue(rowne([ok, norm(pl)], self.wolaj("planZaklecia", self.Dl, dane, uid)))
+            losy = [los.random(), los.random()]
+            w = LK.zaklnij(D, dane, uid, losy)
+            self.assertTrue(rowne(norm(list(w)), self.wolaj("zaklnij", self.Dl, dane, uid, losy)), (w,))
+            d2 = w[0]
+            for e in d2["egzemplarze"]:
+                d2["zalozone"][D["przedmioty"][e["id"]]["slot"]] = e["uid"]
+            self.assertTrue(rowne(norm(LK.mod(D, d2, kl, {}, False, 0.1)), self.wolaj("mod", self.Dl, d2, kl, {}, False, 0.1)[0]))
+
 
 # ------------------------------------------------------------------------------------------------ 4. balans i reguły
 class TestRegul(unittest.TestCase):
@@ -290,6 +332,46 @@ class TestRegul(unittest.TestCase):
         self.assertEqual(e["Strength"], 4)
         lo = LK.rzut_statystyk(D, pid, "common", "las", [0] * 12)
         self.assertTrue(all(v >= 1 or k == "tarcza" for k, v in lo.items()))
+
+    def test_4f_enchanter(self):
+        E = D["enchanter"]
+        self.assertEqual(E["pula"], ["trucizna", "podpalenie"])   # tylko zaklęcia znane silnikowi
+        self.assertEqual(E["sloty"], ["Weapon"])
+        # stała tabela rzadkości: 60 / 28 / 10 / 2 na równej siatce losów
+        n = 10000
+        rz = [LK.losuj_zaklecie(D, [(i + 0.5) / n, 0.3])["rzadkosc"] for i in range(n)]
+        for r, p in (("common", 60), ("rare", 28), ("epic", 10), ("legendary", 2)):
+            self.assertAlmostEqual(rz.count(r) * 100 / n, p, delta=0.05)
+        self.assertNotIn("unique", rz)
+        ids = {LK.losuj_zaklecie(D, [0.5, x / 10.0])["id"] for x in range(10)}
+        self.assertEqual(ids, set(E["pula"]))
+        self.assertEqual([LK.szansa_zaklecia(D, r) for r in ("common", "rare", "epic", "legendary")], [0.15, 0.25, 0.35, 0.5])
+        # broń z tokenem: koszt według krainy egzemplarza, zbroja odmowa, nowe zaklęcie zastępuje poprzednie
+        kl = sorted(D["pule"])[0]
+        dane = LK.nowe(D)
+        for i, (pid, kr) in enumerate([(D["pule"][kl]["Weapon"]["bagno"][0], "bagno"),
+                                       (D["pule"][kl]["Chest"]["las"][0], "las")]):
+            dane["egzemplarze"].append({"uid": "K%d" % (i + 1), "id": pid, "rzadkosc": "common", "statystyki": {},
+                                        "kraina": kr, "kiedy": 0})
+        ok, pl = LK.plan_zaklecia(D, dane, "K1")
+        self.assertTrue(ok)
+        self.assertEqual(pl["koszt"], 400)
+        self.assertEqual(LK.plan_zaklecia(D, dane, "K2"), (False, "tylko_bron"))
+        self.assertEqual(LK.plan_zaklecia(D, dane, "K9"), (False, "nie_masz"))
+        d1, z1, p1 = LK.zaklnij(D, dane, "K1", [0.99, 0.9])
+        self.assertEqual((z1, p1), ({"id": "podpalenie", "rzadkosc": "legendary"}, None))
+        d2, z2, p2 = LK.zaklnij(D, d1, "K1", [0.1, 0.1])
+        self.assertEqual((z2, p2), ({"id": "trucizna", "rzadkosc": "common"}, z1))
+        self.assertEqual(LK.egzemplarz(d2, "K1")["zaklecie"], z2)
+        self.assertEqual(LK.plan_zaklecia(D, d2, "K1")[1]["poprzednie"], z2)
+        # do walki tylko z założonej broni: wpis Modyfikatory ma `zaklecie`, po zdjęciu nie
+        _ok, d3 = LK.zaloz(D, d2, kl, 99, "K1")
+        self.assertEqual(LK.mod(D, d3, kl, {}, False, 0)["zaklecie"], "trucizna")
+        self.assertNotIn("zaklecie", LK.mod(D, d2, kl, {}, False, 0))
+        self.assertNotIn("zaklecie", LK.mod(D, d3, "inna", {}, False, 0))
+        _ok, d4 = LK.zdejmij(D, d3, "K1")
+        self.assertNotIn("zaklecie", LK.mod(D, d4, kl, {}, False, 0))
+        self.assertEqual(LK.czyste(D, d3)["egzemplarze"][0]["zaklecie"], z2)
 
 
 if __name__ == "__main__":

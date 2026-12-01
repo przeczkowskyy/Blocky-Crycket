@@ -1,7 +1,8 @@
 # Kuźnia i enchanter — wykuwanie przedmiotów ze składników, zaklęcia (D-214)
 
 Status: **etap 1 wdrożony w Studio 1.12.2026** (kroki 1–3 planu: składniki z potworów, pakiet logiki, serwer wykuwania
-bez okna). Enchanter, scenki i wygaszenie sklepów — następne prace. D-214 zatwierdzona przez Karola 1.12.2026 na
+bez okna); **etap 2 wdrożony 1.12.2026** (kroki 4–5: serwer enchantera, scenki kowala i maga; próba w Play 13/13,
+miejsce zapisane, wersja 741). Wygaszenie sklepów — następna praca. D-214 zatwierdzona przez Karola 1.12.2026 na
 propozycję Pawła (`B&C/Produkcja/Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01).md`). Liczby i
 uzasadnienie: `B&C/Gra/Kuźnia i enchanter — dane i balans (propozycja).md`. Jedyne źródło liczb dla kodu:
 `ustawienia.json` (liczby robocze, pytanie 146).
@@ -12,10 +13,12 @@ uzasadnienie: `B&C/Gra/Kuźnia i enchanter — dane i balans (propozycja).md`. J
 | `ustawienia.json` | liczby i teksty (składniki, szanse, koszty, ochrona, rzut statystyk, `mnoznik_nizszej_krainy` = 0,5) |
 | `dane.py` | generator `zrodla/DaneKuzni.luau` z ustawień i katalogu kowala (pula = przedmioty stopni las/bagno/dzungla), `--sprawdz`; sprawdza gatunki z danymi potworów krain |
 | `logika_kuzni.py` + `zrodla/LogikaKuzni.luau` | czysta logika z lustrem: szczęście wsadu, kraina z tokenu, szanse (interpolacja), losowanie rzadkości i przedmiotu, rzut statystyk, ochrona, wejście, zakładanie, wpis Modyfikatory |
-| `zrodla/SerwerKuzni.server.luau` | zdalna funkcja, łup składników, płatność, egzemplarze, Modyfikatory, haczyki testowe |
+| `zrodla/SerwerKuzni.server.luau` | zdalne funkcje `Kuznia` i `Enchanter`, łup składników, płatność, egzemplarze, zaklęcia, Modyfikatory, zdarzenie `Scenka`, haczyki testowe |
+| `zrodla/KlientScenekKuzni.client.luau` | klient: scenki kuźni (sylwetka, iskry, błysk rzadkości) i maga (krąg runiczny, gest maga), dźwięki z katalogu gry |
 | `zbuduj.py` | budowa kontenera `Workspace/Kuznia` (`--sucho`, `--skrypty`, `--usun`) |
 | `testy/test_kuzni.py` | testy bez Studio (dane, kontrola Luau, lustro Python ↔ Luau, reguły i balans) |
 | `testy/proba_play.py` | celowana próba w Play (K01–K09), wynik w `testy/wynik_play.json` |
+| `testy/proba_play_enchanter.py` | próba etapu 2 w Play (E01–E11: enchanter, odmowy, Modyfikatory, scenki), wynik w `testy/wynik_play_enchanter.json` |
 
 ## Jak to działa (serwer rozstrzyga wszystko)
 - **Składniki z łupu:** serwer słucha `Sygnaly/WynikWalki` serwerów potworów (`LasPasGra`, `BagnoPasGra`,
@@ -52,14 +55,52 @@ składnik z krainy niższej niż token liczy `mnoznikNizszejKrainy` (0,5) swojej
 wierszami. `statystyki` egzemplarza mają klucze statystyk kowala: `bron`, `pancerz`, `tarcza` (ułamek bloku),
 `Strength`, `Constitution`, `Intelligence`, `Dexterity`, `Luck`.
 
+## Styk enchantera — `ReplicatedStorage/Enchanter` (RemoteFunction, etap 2)
+Ten sam serwer i profil co kuźnia (pakiet `kuznia`, pole `zaklecie = {id, rzadkosc}` egzemplarza). Osobny limit
+1 zapytanie / 0,25 s (okno może wołać `Kuznia("stan")` i `Enchanter("stan")` naraz).
+
+| Wywołanie | Odpowiedź |
+|---|---|
+| `("stan")` | `{ ok, rybki, przedmioty = { {uid, id, nazwa, slot, kraina, rzadkosc, statystyki, zaklecie, koszt, ikona, poziom, kiedy, zalozony} }, zaklecia = { {id, nazwa, opis, efekt, szansaWalki} }, szanse = {common = 60, rare = 28, epic = 10, legendary = 2}, szansaZadzialania = {common = 0.15, rare = 0.25, epic = 0.35, legendary = 0.5}, koszty = {las = 150, bagno = 400, dzungla = 700}, sloty = {"Weapon"} }` — `przedmioty` to tylko egzemplarze, które wolno zakląć (broń) |
+| `("zaklnij", uid)` | `{ ok, zaklecie = {id, nazwa, rzadkosc, opis, szansa, szansaWalki, efekt}, poprzednie = (to samo) \| nil, rybki, koszt, przedmiot }`; tylko przy magu (≤ 16 st od punktu E sklepu magicznego) |
+
+Odmowy (`{ ok = false, powod, tekst }`): `nie_masz` (cudzy, nieistniejący, nie-napis), `tylko_bron` (zbroja i inne
+sloty), `za_malo_rybek` (+ `brakuje`, `koszt`), `za_daleko_mag`, `zle_argumenty` (każdy argument po `uid` — rzadkość
+i zaklęcie losuje serwer), `zla_akcja`, `za_szybko`, `zajety`, `nieczynna`, `blad`. Rybki: `WydajZloto` (źródło
+`Kuznia`, cel `zaklecie`) **przed** losowaniem. Nowe zaklęcie zastępuje poprzednie (odpowiedź zwraca `poprzednie` —
+pytanie „poprzednie było rzadsze” zadaje okno przed wywołaniem). `zaklecie` egzemplarza jest też w `Kuznia("stan")`
+(ten sam widok). `nazwa` zaklęcia jest po angielsku (Poison, Fire); polska nazwa w `ustawienia.json`.
+
+**Zaklęcie w walce:** wpis `Modyfikatory` kuźni dostaje `zaklecie = id`, gdy broń-egzemplarz z zaklęciem jest
+**założona** (`zaloz`); złożenie modyfikatorów StanGracza przenosi je do `bron.zaklecie` silnika. **Szansa
+zadziałania jest dziś stała w silniku** (Jad 30%, Ogień 25% — `szansaWalki`), a nie według rzadkości (`szansa`):
+Modyfikatory przenoszą tylko id zaklęcia, a premia silnika `szansa_zaklecia` ma granicę 0..1 (nie obniży Common do
+15%). Zmiana wymaga pola w silniku (`src/server/Walka` + `tools/walka`), pola w złożeniu StanGracza i przebudowy
+kopii silnika we wszystkich kontenerach walk — osobna praca.
+
+## Zdarzenie `ReplicatedStorage/Kuznia/Scenka` (RemoteEvent, etap 2)
+Serwer strzela `FireClient` do graczy ≤ 60 st od miejsca, jeden argument (tabela):
+- po udanym `wykuj`: `{ kto = UserId, nazwa = DisplayName, miejsce = "kuznia", rzadkosc, slot, czas = 2.5 }`;
+- po udanym `zaklnij`: `{ kto, nazwa, miejsce = "enchanter", rzadkosc, zaklecie, czas = 2.5 }`.
+Scenka trwa `czas` s do błysku rzadkości (błysk ok. 0,5 s po nim); okno Pawła może się schować na `czas + 0,5` s.
+`KlientScenekKuzni` odgrywa ją lokalnie w folderze `Workspace/KuzniaScenka_<miejsce>` (znika ok. 2,4 s po `czas`):
+kuźnia — sylwetka nad kowadłem (kształt według slotu), iskry co ok. 0,5 s, kolor i błysk rzadkości (Epic i wyżej:
+większy błysk, słup światła, więcej iskier); kowal kuje klipem `kucie` w pętli jak dotąd (KlientKowala — scenka go nie
+przełącza); mag — krąg runiczny z części Neon nad ladą, iskry magii, błysk; mag gra klip `gest` rigu NPC (`NpcGra`,
+`Polecenie:Invoke("graj", "sklep_magiczny", "gest")`). Dźwięki: odcinki arkusza efektów gry (`Workspace/DzwiekGra`).
+Sterowania i kamery scenka nie dotyka.
+
 **Do podpięcia u Pawła:** okno kuźni — `stan` / `szanse` / `wykuj` jak wyżej; okno ekwipunku — lista
 `egzemplarze` z `stan` (z polem `zalozony`) i przy zakładaniu / zdejmowaniu egzemplarza wywołanie `("zaloz", uid)`
 / `("zdejmij", uid)` — dziś EQ zmienia tylko stan klienta, a do walki wchodzi to, co serwer ma w `zalozone`.
+Okno enchantera — `Enchanter("stan")` (lista `przedmioty`, koszt, tabela szans) i `Enchanter("zaklnij", uid)` bez
+innych argumentów; bęben odgrywa `zaklecie` z odpowiedzi; pytanie o rzadsze `poprzednie` przed wywołaniem. Oba okna —
+`Kuznia/Scenka.OnClientEvent`: schować się na `czas` (+ ok. 0,5 s) i wrócić z wynikiem.
 
 ## Haczyki testowe (Studio, `Workspace/Kuznia/Sygnaly/SterowanieSerwera`)
 `"zgodnosc"` · `"stan", gracz` · `"daj_skladniki", gracz, wsad` · `"daj_tokeny", gracz, kraina, n` ·
 `"wykuj_ziarno", gracz, ziarno, kraina, slot, wsad` · `"lup", gracz, gatunek, wynik` · `"zaloz"` / `"zdejmij", gracz, uid` ·
-`"mod", gracz`.
+`"mod", gracz` · `"zaklnij_ziarno", gracz, ziarno, uid` (bez sprawdzania odległości) · `"enchanter", gracz` (widok).
 
 ## Polecenia
 ```
@@ -67,9 +108,10 @@ python -B swiat/kuznia/dane.py                 # DaneKuzni.luau z ustawień
 python -B swiat/kuznia/testy/test_kuzni.py     # testy bez Studio
 python -B swiat/kuznia/zbuduj.py [--sucho | --skrypty | --usun]
 python -B swiat/kuznia/testy/proba_play.py     # próba w Play (sama włącza i wyłącza Play, bez zapisu postępu)
+python -B swiat/kuznia/testy/proba_play_enchanter.py   # próba etapu 2 (enchanter i scenki)
 ```
 
 ## Dalej (plan z notatki danych)
-4. Enchanter (serwer, zaklęcie w `Modyfikatory` → `bron.zaklecie`). 5. Scenki (`Kuznia/Scenka`, kowal `kucie`,
-mag z różdżką). 6. Wygaszenie sklepów (E zbrojmistrza, sklep maga → enchanter, `sklep_proba --usun`,
+4. ~~Enchanter~~ i 5. ~~Scenki~~ — etap 2 (wyżej). Zostało z nich: szansa zaklęcia według rzadkości w silniku (opis
+wyżej), klip maga z różdżką (dziś `gest` z kosturem), „radość” kowala na koniec scenki (polecenie w KlientKowala). 6. Wygaszenie sklepów (E zbrojmistrza, sklep maga → enchanter, `sklep_proba --usun`,
 `lup.wlaczony = false` u kowala, dawne przedmioty → egzemplarze Common). Ulepszanie (D-187) jako druga czynność kuźni.

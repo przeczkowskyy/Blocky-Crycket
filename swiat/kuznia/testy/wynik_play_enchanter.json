@@ -1,0 +1,472 @@
+{
+ "czekaj": {
+  "ok": true,
+  "gracz": "gracz",
+  "zapis": "wyłączony (próba gry)",
+  "zgodnosc": "ok 207",
+  "enchanter": "RemoteFunction",
+  "scenka": true
+ },
+ "npc": {
+  "lista": [
+   "karczma",
+   "mistrz_gier",
+   "sklep_magiczny",
+   "zagroda_petow",
+   "zbrojownia"
+  ],
+  "klient": true,
+  "mag": {
+   "tryb": "daleko",
+   "zbudowany": true,
+   "klip": "spoczynek"
+  }
+ },
+ "przygotuj": {
+  "zbrojaOk": true,
+  "zbroja": "K1",
+  "poziom": 114,
+  "scenka": "kuznia:epic:Weapon:1",
+  "rybki": 4800,
+  "bron": "K2",
+  "bronRz": "epic",
+  "bronOk": true
+ },
+ "scenaKuzni": {
+  "sylwetka": 4,
+  "klipKowala": "kucie",
+  "trwa": true,
+  "emitery": 2,
+  "odegrane": 2,
+  "jest": true,
+  "ostatnia": "kuznia:epic:Weapon"
+ },
+ "poScenie": {
+  "trwa": false,
+  "odegrane": 5,
+  "zostalo": []
+ },
+ "stan": {
+  "ok": true,
+  "zaklecia": [
+   {
+    "opis": "On hit: a chance to poison the enemy (damage over time).",
+    "id": "trucizna",
+    "nazwa": "Poison",
+    "efekt": "trucizna",
+    "szansaWalki": 0.3
+   },
+   {
+    "opis": "On hit: a chance to set the enemy on fire (damage over time).",
+    "id": "podpalenie",
+    "nazwa": "Fire",
+    "efekt": "podpalenie",
+    "szansaWalki": 0.25
+   }
+  ],
+  "rybki": 4800,
+  "przedmioty": [
+   {
+    "kraina": "las",
+    "statystyki": {
+     "bron": 3,
+     "Luck": 2
+    },
+    "slot": "Weapon",
+    "zalozony": false,
+    "poziom": 7,
+    "uid": "K2",
+    "rzadkosc": "epic",
+    "kiedy": 1796150154,
+    "ikona": "rbxassetid://103490232350587",
+    "nazwa": "Liściasty Miecz Gaju",
+    "koszt": 150,
+    "id": "rycerz_las_miecz"
+   }
+  ],
+  "szansaZadzialania": {
+   "epic": 0.35,
+   "legendary": 0.5,
+   "rare": 0.25,
+   "common": 0.15
+  },
+  "koszty": {
+   "dzungla": 700,
+   "las": 150,
+   "bagno": 400
+  },
+  "szanse": {
+   "epic": 10,
+   "legendary": 2,
+   "rare": 28,
+   "common": 60
+  }
+ },
+ "daleko": {
+  "ok": true
+ },
+ "zleDaleko": {
+  "ok": false,
+  "powod": "za_daleko_mag",
+  "tekst": "Come closer to the mage."
+ },
+ "doMaga": {
+  "rybki": 4800,
+  "odl": 6.20430850982666
+ },
+ "zle": {
+  "rybki": 4800,
+  "zlaAkcja": {
+   "ok": false,
+   "powod": "zla_akcja",
+   "tekst": "Unknown action."
+  },
+  "rzadkoscTab": {
+   "ok": false,
+   "powod": "zle_argumenty",
+   "tekst": "Pick an item — the mage chooses the spell."
+  },
+  "brak": {
+   "ok": false,
+   "powod": "nie_masz",
+   "tekst": "You don't have that item."
+  },
+  "rzadkosc": {
+   "ok": false,
+   "powod": "zle_argumenty",
+   "tekst": "Pick an item — the mage chooses the spell."
+  },
+  "liczba": {
+   "ok": false,
+   "powod": "nie_masz",
+   "tekst": "You don't have that item."
+  },
+  "zbroja": {
+   "ok": false,
+   "powod": "tylko_bron",
+   "tekst": "Only weapons can be enchanted for now."
+  }
+ },
+ "zbijRybki": {
+  "rybki": 60,
+  "w": {
+   "ile": 4740,
+   "licznik": 1,
+   "ok": true,
+   "zloto": 60
+  }
+ },
+ "zaMalo": {
+  "tekst": "You need 90 more fish.",
+  "ok": false,
+  "powod": "za_malo_rybek",
+  "koszt": 150,
+  "brakuje": 90
+ },
+ "oddajRybki": {
+  "rybki": 3060
+ },
+ "zaklnij1": {
+  "egz": {
+   "szansa": 0.25,
+   "rzadkosc": "rare",
+   "opis": "On hit: a chance to poison the enemy (damage over time).",
+   "id": "trucizna",
+   "nazwa": "Poison",
+   "efekt": "trucizna",
+   "szansaWalki": 0.3
+  },
+  "po": 2910,
+  "wynik": {
+   "ok": true,
+   "rybki": 2910,
+   "koszt": 150,
+   "zaklecie": {
+    "szansa": 0.25,
+    "rzadkosc": "rare",
+    "opis": "On hit: a chance to poison the enemy (damage over time).",
+    "id": "trucizna",
+    "nazwa": "Poison",
+    "efekt": "trucizna",
+    "szansaWalki": 0.3
+   },
+   "przedmiot": {
+    "kraina": "las",
+    "statystyki": {
+     "bron": 3,
+     "Luck": 2
+    },
+    "slot": "Weapon",
+    "zalozony": false,
+    "poziom": 7,
+    "uid": "K2",
+    "zaklecie": {
+     "szansa": 0.25,
+     "rzadkosc": "rare",
+     "opis": "On hit: a chance to poison the enemy (damage over time).",
+     "id": "trucizna",
+     "nazwa": "Poison",
+     "efekt": "trucizna",
+     "szansaWalki": 0.3
+    },
+    "id": "rycerz_las_miecz",
+    "ikona": "rbxassetid://103490232350587",
+    "nazwa": "Liściasty Miecz Gaju",
+    "rzadkosc": "epic",
+    "kiedy": 1796150154
+   }
+  },
+  "przed": 3060
+ },
+ "scenaMaga": {
+  "klipMaga": "2",
+  "krag": 28,
+  "mag": {
+   "tryb": "blisko",
+   "zbudowany": true,
+   "klip": "gest"
+  },
+  "jest": true,
+  "ostatnia": "enchanter:rare:trucizna"
+ },
+ "zaloz": {
+  "ok": true,
+  "zalozone": {
+   "Weapon": "K2"
+  },
+  "przedmiot": {
+   "kraina": "las",
+   "statystyki": {
+    "bron": 3,
+    "Luck": 2
+   },
+   "slot": "Weapon",
+   "zalozony": true,
+   "poziom": 7,
+   "uid": "K2",
+   "zaklecie": {
+    "szansa": 0.25,
+    "rzadkosc": "rare",
+    "opis": "On hit: a chance to poison the enemy (damage over time).",
+    "id": "trucizna",
+    "nazwa": "Poison",
+    "efekt": "trucizna",
+    "szansaWalki": 0.3
+   },
+   "id": "rycerz_las_miecz",
+   "ikona": "rbxassetid://103490232350587",
+   "nazwa": "Liściasty Miecz Gaju",
+   "rzadkosc": "epic",
+   "kiedy": 1796150154
+  }
+ },
+ "mod": {
+  "ostatnie": "gracz:bron=3,Luck=2,zaklecie=trucizna",
+  "wyslany": "bron=3,Luck=2,zaklecie=trucizna",
+  "zlozenie": {
+   "ok": true,
+   "statystyki": {
+    "Luck": 2
+   },
+   "pasywki": [],
+   "procent": [],
+   "lup": {
+    "doswiadczenie": 0,
+    "zloto": 0
+   },
+   "tarcza": 0,
+   "bron": 3,
+   "zaklecie": "trucizna",
+   "pancerz": 0,
+   "zrodla": [
+    "kowal",
+    "kuznia"
+   ]
+  },
+  "kuznia": {
+   "bron": 3,
+   "statystyki": {
+    "Luck": 2
+   },
+   "zaklecie": "trucizna"
+  }
+ },
+ "zaklnij2": {
+  "ok": true,
+  "poprzednie": {
+   "szansa": 0.25,
+   "rzadkosc": "rare",
+   "opis": "On hit: a chance to poison the enemy (damage over time).",
+   "id": "trucizna",
+   "nazwa": "Poison",
+   "efekt": "trucizna",
+   "szansaWalki": 0.3
+  },
+  "rybki": 2760,
+  "koszt": 150,
+  "zaklecie": {
+   "szansa": 0.25,
+   "rzadkosc": "rare",
+   "opis": "On hit: a chance to set the enemy on fire (damage over time).",
+   "id": "podpalenie",
+   "nazwa": "Fire",
+   "efekt": "podpalenie",
+   "szansaWalki": 0.25
+  },
+  "przedmiot": {
+   "kraina": "las",
+   "statystyki": {
+    "bron": 3,
+    "Luck": 2
+   },
+   "slot": "Weapon",
+   "zalozony": true,
+   "poziom": 7,
+   "uid": "K2",
+   "zaklecie": {
+    "szansa": 0.25,
+    "rzadkosc": "rare",
+    "opis": "On hit: a chance to set the enemy on fire (damage over time).",
+    "id": "podpalenie",
+    "nazwa": "Fire",
+    "efekt": "podpalenie",
+    "szansaWalki": 0.25
+   },
+   "id": "rycerz_las_miecz",
+   "ikona": "rbxassetid://103490232350587",
+   "nazwa": "Liściasty Miecz Gaju",
+   "rzadkosc": "epic",
+   "kiedy": 1796150154
+  }
+ },
+ "ziarno": {
+  "liczniki": {
+   "zaklec": 3,
+   "odmow": 8,
+   "scenek": 5
+  },
+  "zgodnosc": {
+   "ok": true,
+   "n": 207
+  },
+  "zlozeniePrzed": "podpalenie",
+  "zlozeniePo": "trucizna",
+  "ziarno": {
+   "ok": true,
+   "poprzednie": {
+    "szansa": 0.25,
+    "rzadkosc": "rare",
+    "opis": "On hit: a chance to set the enemy on fire (damage over time).",
+    "id": "podpalenie",
+    "nazwa": "Fire",
+    "efekt": "podpalenie",
+    "szansaWalki": 0.25
+   },
+   "rybki": 2610,
+   "koszt": 150,
+   "zaklecie": {
+    "szansa": 0.25,
+    "rzadkosc": "rare",
+    "opis": "On hit: a chance to poison the enemy (damage over time).",
+    "id": "trucizna",
+    "nazwa": "Poison",
+    "efekt": "trucizna",
+    "szansaWalki": 0.3
+   },
+   "przedmiot": {
+    "kraina": "las",
+    "statystyki": {
+     "Luck": 2,
+     "bron": 3
+    },
+    "slot": "Weapon",
+    "kiedy": 1796150154,
+    "poziom": 7,
+    "uid": "K2",
+    "zaklecie": {
+     "szansa": 0.25,
+     "rzadkosc": "rare",
+     "opis": "On hit: a chance to poison the enemy (damage over time).",
+     "id": "trucizna",
+     "nazwa": "Poison",
+     "efekt": "trucizna",
+     "szansaWalki": 0.3
+    },
+    "id": "rycerz_las_miecz",
+    "ikona": "rbxassetid://103490232350587",
+    "nazwa": "Liściasty Miecz Gaju",
+    "rzadkosc": "epic",
+    "zalozony": true
+   }
+  }
+ },
+ "konsola_kuznia": [],
+ "po_stop": "- Current Studio Mode: Play\n- Available DataModels: Client, Server\n- Focused DataModel in the viewport: Client",
+ "oceny": [
+  [
+   "E01 start",
+   true,
+   "{\"c\": {\"ok\": true, \"gracz\": \"gracz\", \"zapis\": \"wyłączony (próba gry)\", \"zgodnosc\": \"ok 207\", \"enchanter\": \"RemoteFunction\", \"scenka\": true}, \"n\": {\"lista\": [\"karczma\", \"mistrz_gier\", \"sklep_magiczny\", \"zagroda_petow\", \"zbrojownia\"], \"klient\": true, \"mag\": {\"tryb\": \"daleko\", \"zbudowany\": true, \"klip\": \"spoczynek\"}}}"
+  ],
+  [
+   "E02 przygotowanie",
+   true,
+   "{\"zbrojaOk\": true, \"zbroja\": \"K1\", \"poziom\": 114, \"scenka\": \"kuznia:epic:Weapon:1\", \"rybki\": 4800, \"bron\": \"K2\", \"bronRz\": \"epic\", \"bronOk\": true}"
+  ],
+  [
+   "E03 scenka kuźni",
+   true,
+   "{\"w_trakcie\": {\"sylwetka\": 4, \"klipKowala\": \"kucie\", \"trwa\": true, \"emitery\": 2, \"odegrane\": 2, \"jest\": true, \"ostatnia\": \"kuznia:epic:Weapon\"}, \"po\": {\"trwa\": false, \"odegrane\": 2, \"zostalo\": []}}"
+  ],
+  [
+   "E04 Enchanter stan",
+   true,
+   "{\"przedmioty\": [{\"kraina\": \"las\", \"statystyki\": {\"bron\": 3, \"Luck\": 2}, \"slot\": \"Weapon\", \"zalozony\": false, \"poziom\": 7, \"uid\": \"K2\", \"rzadkosc\": \"epic\", \"kiedy\": 1796150154, \"ikona\": \"rbxassetid://103490232350587\", \"nazwa\": \"Liściasty Miecz Gaju\", \"koszt\": 150, \"id\": \"rycerz_las_miecz\"}], \"zaklecia\": [{\"opis\": \"On hit: a chance to poison the enemy (damage over time).\", \"id\": \"trucizna\", \"nazwa\": \"Poison\", \"efekt\": \"trucizna\", \"szansaWalki\": 0.3}, {\"opis\": \"On hit: a chance to set the enemy on fire (damage over time).\", \"id\": \"podpalenie\", \"nazwa\": \"Fire\", \"efekt\": \"podpalenie\", \"szansaWalki\": 0.25}], \"szanse\": {\"epic\": 10, \"legendary\": 2, \"rare\": 28, \"common\": 60}, \"koszty\": {\"dzungla\": 700, \"las\": 150, \"bagno\": 400}}"
+  ],
+  [
+   "E05a za daleko od maga",
+   true,
+   "{\"ok\": false, \"powod\": \"za_daleko_mag\", \"tekst\": \"Come closer to the mage.\"}"
+  ],
+  [
+   "E05b odmowy",
+   true,
+   "{\"powody\": {\"zbroja\": \"tylko_bron\", \"brak\": \"nie_masz\", \"liczba\": \"nie_masz\", \"rzadkosc\": \"zle_argumenty\", \"rzadkoscTab\": \"zle_argumenty\", \"zlaAkcja\": \"zla_akcja\"}, \"teksty\": {\"zbroja\": \"Only weapons can be enchanted for now.\", \"brak\": \"You don't have that item.\", \"liczba\": \"You don't have that item.\", \"rzadkosc\": \"Pick an item — the mage chooses the spell.\", \"rzadkoscTab\": \"Pick an item — the mage chooses the spell.\", \"zlaAkcja\": \"Unknown action.\"}, \"odl\": 6.20430850982666, \"rybki\": [4800, 4800]}"
+  ],
+  [
+   "E05c za mało Rybek",
+   true,
+   "{\"odmowa\": {\"tekst\": \"You need 90 more fish.\", \"ok\": false, \"powod\": \"za_malo_rybek\", \"koszt\": 150, \"brakuje\": 90}, \"rybki\": 60, \"potem\": 3060}"
+  ],
+  [
+   "E06 zaklnij",
+   true,
+   "{\"egz\": {\"szansa\": 0.25, \"rzadkosc\": \"rare\", \"opis\": \"On hit: a chance to poison the enemy (damage over time).\", \"id\": \"trucizna\", \"nazwa\": \"Poison\", \"efekt\": \"trucizna\", \"szansaWalki\": 0.3}, \"po\": 2910, \"wynik\": {\"ok\": true, \"rybki\": 2910, \"koszt\": 150, \"zaklecie\": {\"szansa\": 0.25, \"rzadkosc\": \"rare\", \"opis\": \"On hit: a chance to poison the enemy (damage over time).\", \"id\": \"trucizna\", \"nazwa\": \"Poison\", \"efekt\": \"trucizna\", \"szansaWalki\": 0.3}, \"przedmiot\": {\"kraina\": \"las\", \"statystyki\": {\"bron\": 3, \"Luck\": 2}, \"slot\": \"Weapon\", \"zalozony\": false, \"poziom\": 7, \"uid\": \"K2\", \"zaklecie\": {\"szansa\": 0.25, \"rzadkosc\": \"rare\", \"opis\": \"On hit: a chance to poison the enemy (damage over time).\", \"id\": \"trucizna\", \"nazwa\": \"Poison\", \"efekt\": \"trucizna\", \"szansaWalki\": 0.3}, \"id\": \"rycerz_las_miecz\", \"ikona\": \"rbxassetid://103490232350587\", \"nazwa\": \"Liściasty Miecz Gaju\", \"rzadkosc\": \"epic\", \"kiedy\": 1796150154}}, \"przed\": 3060}"
+  ],
+  [
+   "E07 scenka maga",
+   true,
+   "{\"klipMaga\": \"2\", \"krag\": 28, \"mag\": {\"tryb\": \"blisko\", \"zbudowany\": true, \"klip\": \"gest\"}, \"jest\": true, \"ostatnia\": \"enchanter:rare:trucizna\"}"
+  ],
+  [
+   "E08 założona broń → Modyfikatory",
+   true,
+   "{\"kuznia\": {\"bron\": 3, \"statystyki\": {\"Luck\": 2}, \"zaklecie\": \"trucizna\"}, \"zaklecieZlozenia\": \"trucizna\", \"zrodla\": [\"kowal\", \"kuznia\"], \"ostatnie\": \"gracz:bron=3,Luck=2,zaklecie=trucizna\"}"
+  ],
+  [
+   "E09 drugie zaklnij zastępuje",
+   true,
+   "{\"drugie\": {\"szansa\": 0.25, \"rzadkosc\": \"rare\", \"opis\": \"On hit: a chance to set the enemy on fire (damage over time).\", \"id\": \"podpalenie\", \"nazwa\": \"Fire\", \"efekt\": \"podpalenie\", \"szansaWalki\": 0.25}, \"poprzednie\": {\"szansa\": 0.25, \"rzadkosc\": \"rare\", \"opis\": \"On hit: a chance to poison the enemy (damage over time).\", \"id\": \"trucizna\", \"nazwa\": \"Poison\", \"efekt\": \"trucizna\", \"szansaWalki\": 0.3}, \"ziarno\": {\"szansa\": 0.25, \"rzadkosc\": \"rare\", \"opis\": \"On hit: a chance to poison the enemy (damage over time).\", \"id\": \"trucizna\", \"nazwa\": \"Poison\", \"efekt\": \"trucizna\", \"szansaWalki\": 0.3}, \"zlozenie\": [\"podpalenie\", \"trucizna\"], \"liczniki\": {\"zaklec\": 3, \"odmow\": 8, \"scenek\": 5}, \"zgodnosc\": {\"ok\": true, \"n\": 207}}"
+  ],
+  [
+   "E10 po scenkach pusto",
+   true,
+   "{\"trwa\": false, \"odegrane\": 5, \"zostalo\": []}"
+  ],
+  [
+   "E11 konsola",
+   true,
+   ""
+  ]
+ ]
+}

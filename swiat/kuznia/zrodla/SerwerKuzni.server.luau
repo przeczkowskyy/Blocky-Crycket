@@ -24,9 +24,21 @@
 		odmowa = { ok = false, powod, tekst }. Klient wysyła tylko akcję, krainę, slot, wsad { [idSkładnika] = ile } albo
 		uid — rzadkość, przedmiot i statystyki losuje serwer (Random serwera, logika LogikaKuzni). Limit 1 zapytanie na
 		D.limity.odstepS s; „wykuj” tylko przy kowalu (≤ D.limity.odlegloscSt st od punktu E kuźni kowala).
+	ReplicatedStorage/Enchanter (RemoteFunction, etap 2 — ten sam skrypt, ten sam profil i ta sama blokada „zajety”):
+		InvokeServer("stan")          → { ok, rybki, przedmioty = { {uid, id, nazwa, slot, kraina, rzadkosc, zaklecie, koszt,
+		                                 ikona, zalozony} } (tylko broń), zaklecia = { {id, nazwa, opis, …} },
+		                                 szanse = {common, rare, epic, legendary}, szansaZadzialania, koszty }
+		InvokeServer("zaklnij", uid)  → { ok, zaklecie = { id, nazwa, rzadkosc, opis, szansa, … }, poprzednie, rybki, koszt,
+		                                 przedmiot } | odmowa; tylko przy magu (≤ D.limity.odlegloscSt st od punktu E
+		                                 sklepu magicznego), Rybki (cel D.stan.celZaklecia) PRZED losowaniem, rzadkość
+		                                 i zaklęcie losuje serwer; każdy dodatkowy argument = odmowa „zle_argumenty”.
+	Scenki (ReplicatedStorage/Kuznia/Scenka, RemoteEvent): po udanym „wykuj” → { kto = UserId, nazwa, miejsce = "kuznia",
+		rzadkosc, slot, czas }, po udanym „zaklnij” → { kto, nazwa, miejsce = "enchanter", rzadkosc, zaklecie, czas } —
+		FireClient do graczy ≤ D.scenka.zasiegSt st od miejsca. Odgrywa je KlientScenekKuzni (ten kontener).
 	Sygnaly/SterowanieSerwera (BindableFunction, haczyki testowe — tylko Studio): "zgodnosc" · "stan", gracz ·
 		"daj_skladniki", gracz, wsad · "daj_tokeny", gracz, kraina, n · "wykuj_ziarno", gracz, ziarno, kraina, slot, wsad ·
-		"lup", gracz, gatunek, wynik · "zaloz" / "zdejmij", gracz, uid · "mod", gracz.
+		"lup", gracz, gatunek, wynik · "zaloz" / "zdejmij", gracz, uid · "mod", gracz ·
+		"zaklnij_ziarno", gracz, ziarno, uid (bez sprawdzania odległości) · "enchanter", gracz (widok enchantera).
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	script.Parent:Destroy()
@@ -60,20 +72,38 @@ if rf ~= nil and (not rf:IsA("RemoteFunction") or rf:GetAttribute("Wygenerowane"
 	kontener:SetAttribute("Stan", "konflikt nazwy w ReplicatedStorage")
 	return
 end
+local rfE = RS:FindFirstChild(D.zdalne.enchanter)
+if rfE ~= nil and (not rfE:IsA("RemoteFunction") or rfE:GetAttribute("Wygenerowane") ~= true) then
+	warn(P .. "ReplicatedStorage/" .. D.zdalne.enchanter .. " istnieje i nie jest nasze — nie ruszam, kuźnia nieczynna")
+	kontener:SetAttribute("Stan", "konflikt nazwy w ReplicatedStorage")
+	return
+end
 if rf == nil then
 	rf = Instance.new("RemoteFunction")
 	rf.Name = D.zdalne.kuznia
 	rf:SetAttribute("Wygenerowane", true)
 	rf:SetAttribute("Zrodlo", "swiat/kuznia")
-	local scenka = Instance.new("RemoteEvent")
-	scenka.Name = D.zdalne.scenka
-	scenka.Parent = rf
 	rf.Parent = RS
+end
+local scenkaEv = rf:FindFirstChild(D.zdalne.scenka)
+if scenkaEv == nil or not scenkaEv:IsA("RemoteEvent") then
+	scenkaEv = Instance.new("RemoteEvent")
+	scenkaEv.Name = D.zdalne.scenka
+	scenkaEv.Parent = rf
+end
+if rfE == nil then
+	rfE = Instance.new("RemoteFunction")
+	rfE.Name = D.zdalne.enchanter
+	rfE:SetAttribute("Wygenerowane", true)
+	rfE:SetAttribute("Zrodlo", "swiat/kuznia")
+	rfE.Parent = RS
 end
 
 local stany = {}   -- [gracz] = { dane, zajety, kolejka, modNapis }
 local ostatnie = {}
-local liczniki = { LicznikWykuc = 0, LicznikSkladnikow = 0, LicznikOdmow = 0, LicznikZalozen = 0 }
+local ostatnieE = {}
+local liczniki = { LicznikWykuc = 0, LicznikSkladnikow = 0, LicznikOdmow = 0, LicznikZalozen = 0, LicznikZaklec = 0,
+	LicznikScenek = 0 }
 
 local function dolicz(nazwa, ile)
 	liczniki[nazwa] += ile or 1
@@ -229,6 +259,9 @@ local function napisModu(m)
 			table.insert(cz, s .. "=" .. tostring(v))
 		end
 	end
+	if m.zaklecie ~= nil then
+		table.insert(cz, "zaklecie=" .. tostring(m.zaklecie))
+	end
 	return table.concat(cz, ",")
 end
 
@@ -290,11 +323,47 @@ local function ikona(id)
 	return if type(ik) == "string" then ik else ""
 end
 
+local zakleciaPoId = {}
+for _, z in D.enchanter.zaklecia do
+	zakleciaPoId[z.id] = z
+end
+
+-- zaklęcie egzemplarza { id, rzadkosc } → widok dla okna: + nazwa, opis, szansa (według rzadkości — projekt),
+-- szansaWalki (stała szansa silnika walki, z którą zaklęcie dziś działa), efekt
+local function widokZaklecia(z)
+	if type(z) ~= "table" then
+		return nil
+	end
+	local Z = zakleciaPoId[z.id]
+	return { id = z.id, rzadkosc = z.rzadkosc, nazwa = if Z then Z.nazwa else z.id, opis = if Z then Z.opis else "",
+		szansa = L.szansaZaklecia(D, z.rzadkosc), szansaWalki = if Z then Z.szansaWalki else 0,
+		efekt = if Z then Z.efekt else nil }
+end
+
 local function widokEgzemplarza(st, e)
 	local Pd = D.przedmioty[e.id]
 	return { uid = e.uid, id = e.id, nazwa = Pd.nazwa, slot = Pd.slot, kraina = e.kraina, rzadkosc = e.rzadkosc,
-		statystyki = L.kopia(e.statystyki), zaklecie = L.kopia(e.zaklecie), ikona = ikona(e.id), poziom = Pd.poziom,
+		statystyki = L.kopia(e.statystyki), zaklecie = widokZaklecia(e.zaklecie), ikona = ikona(e.id), poziom = Pd.poziom,
 		kiedy = e.kiedy, zalozony = st.dane.zalozone[Pd.slot] == e.uid }
+end
+
+local function widokEnchantera(gracz, st)
+	local przedmioty = {}
+	for _, e in st.dane.egzemplarze do
+		local ok, pl = L.planZaklecia(D, st.dane, e.uid)
+		if ok then
+			local w = widokEgzemplarza(st, e)
+			w.koszt = pl.koszt
+			table.insert(przedmioty, w)
+		end
+	end
+	local zaklecia = {}
+	for _, z in D.enchanter.zaklecia do
+		table.insert(zaklecia, { id = z.id, nazwa = z.nazwa, opis = z.opis, efekt = z.efekt, szansaWalki = z.szansaWalki })
+	end
+	return { ok = true, rybki = liczbaAtrybutu(gracz, S.atrybutZlota, 0), przedmioty = przedmioty, zaklecia = zaklecia,
+		szanse = L.kopia(D.enchanter.szanse), szansaZadzialania = L.kopia(D.enchanter.szansaZadzialania),
+		koszty = L.kopia(D.koszty.zaklecie), sloty = L.kopia(D.enchanter.sloty) }
 end
 
 local function okragle(sz)
@@ -369,6 +438,57 @@ local function zwolnij(gracz, st)
 	end
 end
 
+-- punkt E kuźni kowala (część w Workspace/KowalProba/Kuznia) i punkt E sklepu magicznego (mapa bazaru; zapas z danych)
+local function punktKowala()
+	local k = workspace:FindFirstChild(K.kontener)
+	local m = k and k:FindFirstChild(K.model)
+	local e = m and m:FindFirstChild(K.punktE, true)
+	return if e and e:IsA("BasePart") then e.Position else nil
+end
+
+local function punktMaga()
+	local M = D.enchanter.mag
+	local k = workspace:FindFirstChild(M.kontener)
+	local g = k and k:FindFirstChild(M.grupa)
+	local i = g and g:FindFirstChild("_Interakcja")
+	local c = i and i:FindFirstChild(M.czesc)
+	if c and c:IsA("BasePart") then
+		return c.Position
+	end
+	return Vector3.new(M.zapas[1], M.zapas[2], M.zapas[3])
+end
+
+local function blisko(gracz, punkt)
+	local postac = gracz.Character
+	local hrp = postac and postac:FindFirstChild("HumanoidRootPart")
+	if not hrp or not hrp:IsA("BasePart") or not punkt then
+		return false
+	end
+	return (hrp.Position - punkt).Magnitude <= D.limity.odlegloscSt
+end
+
+-- scenka w świecie: tylko do graczy w pobliżu miejsca (bez FireAllClients); błąd scenki nie psuje wyniku czynności
+local function scenka(gracz, info, punkt)
+	if not punkt then
+		return
+	end
+	info.kto = gracz.UserId
+	info.nazwa = gracz.DisplayName
+	info.czas = D.scenka.czasS
+	local n = 0
+	for _, p in Players:GetPlayers() do
+		local postac = p.Character
+		local hrp = postac and postac:FindFirstChild("HumanoidRootPart")
+		if hrp and hrp:IsA("BasePart") and (hrp.Position - punkt).Magnitude <= D.scenka.zasiegSt then
+			scenkaEv:FireClient(p, info)
+			n += 1
+		end
+	end
+	dolicz("LicznikScenek")
+	kontener:SetAttribute("OstatniaScenka", string.format("%s:%s:%s:%d", info.miejsce, tostring(info.rzadkosc),
+		tostring(info.slot or info.zaklecie), n))
+end
+
 -- wykucie: plan (wejście, posiadanie, token, pula) → Rybki PRZED losowaniem → losowanie i zapis egzemplarza
 local function wykuj(gracz, st, kraina, slot, wsad, ziarno)
 	local klasa = klasaGracza(gracz)
@@ -400,6 +520,11 @@ local function wykuj(gracz, st, kraina, slot, wsad, ziarno)
 	dolicz("LicznikWykuc")
 	kontener:SetAttribute("OstatnieWykucie", string.format("%s:%s:%s:%s:L%s", gracz.Name, e.id, e.rzadkosc, e.kraina,
 		tostring(pl.szczescie)))
+	local okS, bladS = pcall(scenka, gracz, { miejsce = "kuznia", rzadkosc = e.rzadkosc, slot = D.przedmioty[e.id].slot },
+		punktKowala())
+	if not okS then
+		warn(P .. "scenka kuźni: " .. tostring(bladS))
+	end
 	return { ok = true, przedmiot = widokEgzemplarza(st, e), nowy = nowy, rybki = w.zloto, tokeny = tokeny(gracz, st),
 		koszt = pl.koszt, szczescie = pl.szczescie, gwarancja = pl.gwarancja }
 end
@@ -427,6 +552,41 @@ local function zdejmij(gracz, st, cel)
 	end
 	publikujMod(gracz)
 	return { ok = true, zalozone = L.kopia(st.dane.zalozone) }
+end
+
+-- zaklęcie: plan (egzemplarz gracza, tylko broń) → Rybki PRZED losowaniem → rzadkość i zaklęcie z Random serwera →
+-- zapis (nowe zastępuje poprzednie) → wpis Modyfikatory (gdy broń założona) → scenka u maga
+local function zaklnij(gracz, st, uid, ziarno)
+	local ok, pl = L.planZaklecia(D, st.dane, uid)
+	if not ok then
+		return odmowa(pl)
+	end
+	local okW, w = wolaj(sygnalStanu(S.wydaj), gracz, { ile = pl.koszt, zrodlo = S.zrodloWydatku, cel = S.celZaklecia })
+	if not okW or type(w) ~= "table" then
+		return odmowa("nieczynna")
+	end
+	if w.ok ~= true then
+		if w.powod == "za_malo" then
+			local brak = if type(w.brakuje) == "number" then w.brakuje else pl.koszt
+			return odmowa("za_malo_rybek", { brakuje = brak, koszt = pl.koszt, tekst = string.format(T.za_malo_rybek, brak) })
+		end
+		return odmowa("blad", { powodStanu = w.powod })
+	end
+	local r = if ziarno ~= nil then Random.new(ziarno) else los
+	local nowe, z, poprzednie = L.zaklnij(D, st.dane, uid, { r:NextNumber(), r:NextNumber() })
+	if z == nil or not zapisz(gracz, st, nowe) then
+		warn(P .. string.format("%s zapłacił %d, ale zapis zaklęcia się nie udał", gracz.Name, pl.koszt))
+		return odmowa("blad")
+	end
+	dolicz("LicznikZaklec")
+	kontener:SetAttribute("OstatnieZaklecie", string.format("%s:%s:%s:%s", gracz.Name, uid, z.id, z.rzadkosc))
+	publikujMod(gracz)
+	local okS, bladS = pcall(scenka, gracz, { miejsce = "enchanter", rzadkosc = z.rzadkosc, zaklecie = z.id }, punktMaga())
+	if not okS then
+		warn(P .. "scenka maga: " .. tostring(bladS))
+	end
+	return { ok = true, zaklecie = widokZaklecia(z), poprzednie = widokZaklecia(poprzednie), rybki = w.zloto,
+		koszt = pl.koszt, przedmiot = widokEgzemplarza(st, L.egzemplarz(st.dane, uid)) }
 end
 
 local function przyKowalu(gracz)
@@ -522,6 +682,58 @@ rf.OnServerInvoke = function(gracz, akcja, a, b, c)
 		return w
 	end
 	warn(P .. "Kuznia: " .. tostring(w))
+	return { ok = false, powod = "blad", tekst = T.blad }
+end
+
+-- Enchanter: osobny limit zapytań (okno woła „stan” obu funkcji naraz), ta sama blokada „zajety” co kuźnia
+local AKCJE_E = { stan = true, zaklnij = true }
+
+local function prosbaE(gracz, akcja, a, b, c)
+	local zegar = os.clock()
+	local poprzednio = ostatnieE[gracz]
+	if poprzednio and zegar - poprzednio < D.limity.odstepS then
+		return odmowa("za_szybko")
+	end
+	ostatnieE[gracz] = zegar
+	if not napisOk(akcja, 16) or not AKCJE_E[akcja] then
+		return odmowa("zla_akcja")
+	end
+	local st = zaladuj(gracz)
+	if not st then
+		return odmowa("nieczynna")
+	end
+	if st.zajety then
+		return odmowa("zajety")
+	end
+	if akcja == "stan" then
+		return widokEnchantera(gracz, st)
+	end
+	-- klient wysyła tylko uid; rzadkość, zaklęcie czy cokolwiek więcej = odmowa (rozstrzyga serwer)
+	if b ~= nil or c ~= nil then
+		return odmowa("zle_argumenty")
+	end
+	if not napisOk(a, 16) then
+		return odmowa("nie_masz")
+	end
+	if not blisko(gracz, punktMaga()) then
+		return odmowa("za_daleko_mag")
+	end
+	st.zajety = true
+	local ok, w = pcall(zaklnij, gracz, st, a, nil)
+	zwolnij(gracz, st)
+	if not ok then
+		warn(P .. "zaklnij: " .. tostring(w))
+		return odmowa("blad")
+	end
+	return w
+end
+
+rfE.OnServerInvoke = function(gracz, akcja, a, b, c, d)
+	local ok, w = pcall(prosbaE, gracz, akcja, a, b, if d ~= nil then true else c)
+	if ok then
+		return w
+	end
+	warn(P .. "Enchanter: " .. tostring(w))
 	return { ok = false, powod = "blad", tekst = T.blad }
 end
 
@@ -639,6 +851,19 @@ sterowanie.OnInvoke = function(polecenie, gracz, a, b, c, d)
 		local sloty, bez, blok = kowalSloty(gracz, klasa)
 		return { ok = true, mod = L.mod(D, st.dane, klasa, sloty, bez, blok), kowal = sloty, kowalBezTarczy = bez,
 			wyslany = st.modNapis }
+	elseif polecenie == "zaklnij_ziarno" then
+		if type(a) ~= "number" or type(b) ~= "string" then
+			return { ok = false, powod = "zle_argumenty" }
+		end
+		if st.zajety then
+			return odmowa("zajety")
+		end
+		st.zajety = true
+		local ok, w = pcall(zaklnij, gracz, st, b, a)
+		zwolnij(gracz, st)
+		return if ok then w else { ok = false, powod = "blad", tekst = tostring(w) }
+	elseif polecenie == "enchanter" then
+		return widokEnchantera(gracz, st)
 	end
 	return { ok = false, powod = "nieznane_polecenie" }
 end
@@ -647,6 +872,7 @@ end
 Players.PlayerRemoving:Connect(function(gracz)
 	stany[gracz] = nil
 	ostatnie[gracz] = nil
+	ostatnieE[gracz] = nil
 end)
 
 podlaczWalki()

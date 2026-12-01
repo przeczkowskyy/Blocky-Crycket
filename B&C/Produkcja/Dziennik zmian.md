@@ -11,6 +11,16 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 
 
 
+## 2026-12-01 · Claude Code u Karola (kuźnia, etap 2: enchanter i scenki kowala i maga)
+- **Skąd:** D-214 i [[Kuźnia i enchanter — dane i balans (propozycja)]]; Karol na czacie 1.12: „jeszcze spoko, kontynuujemy”.
+- **Enchanter (`swiat/kuznia`):** zdalna funkcja `Enchanter` (powstaje w Play) z akcjami `stan` i `zaklnij` według styku z notatki. Zaklinać można tylko broń-egzemplarz z kuźni; koszt 150 / 400 / 700 Rybek według krainy przedmiotu, pobierany przed losowaniem; zaklęcia na start: Jad i Ogień (silnik walki już je zna); rzadkość zaklęcia z tabeli 60 / 28 / 10 / 2%; nowe zaklęcie zastępuje poprzednie i serwer je zwraca, żeby okno mogło zapytać. Zaklęcie z założonej broni trafia do walki przez wpis modyfikatorów kuźni.
+- **Czego jeszcze nie ma:** szansa zadziałania według rzadkości (15 / 25 / 35 / 50%) nie działa w walce — silnik liczy stałe Jad 30%, Ogień 25%; zmiana wymaga pola w silniku walki, w złożeniu modyfikatorów i przebudowy kopii silnika w kontenerach walk (zadanie w [[Zadania]]). Pytanie 148 (Paweł: 11 zaklęć ze stałą rzadkością i tierami) może zmienić ten model.
+- **Scenki w świecie:** po wykuciu serwer wysyła zdarzenie `Kuznia/Scenka` do graczy w pobliżu — na kowadle pojawia się zamglona sylwetka przedmiotu, lecą iskry, na końcu błysk w kolorze rzadkości (mocniejszy dla Epic i Legendary); po zaklęciu mag gra gest, nad stołem krąg runiczny i błysk. Scenka nie zabiera kamery ani sterowania i niczego nie zostawia w świecie.
+- **Próba w Play:** 13/13 (scenki, stan, osiem odmów bez utraty Rybek, zaklęcie, zastąpienie, zaklęcie w modyfikatorach po założeniu, konsola czysta). Miejsce zapisane jako wersja 741. Zrzutów brak — okno Studio w tle.
+- **Okna Pawła:** od 1.12 wieczorem są w grze na danych-atrapie (`KuzniaAtrapa`) z sygnałem `ScenkaLosowania` dla animacji. Serwer jest gotowy, więc Paweł może podmienić atrapę na zdalne funkcje `Kuznia` i `Enchanter` (styk w `swiat/kuznia/README.md`); różnice do uzgodnienia: wybór tokenu krainy w oknie kuźni, `zaklnij` po identyfikatorze egzemplarza zamiast numeru, scenka z serwera zamiast sygnału klienta.
+- **Raport w panelu:** r-20261201-193811-8263. **Koszt:** jeden agent, ok. 0,30 mln tokenów.
+- **Pliki:** `swiat/kuznia/`; [[Zadania]].
+
 ## 2026-12-01 noc · Claude Code u Pawła (bęben na jedno pole z grafik, lista zaklęć z tierami, poprawki układu kuźni)
 - **Skąd:** uwagi Pawła na czacie: kafle rzadkości w bębnie wygenerować, nie rysować; w kuźni ucinają się skrajne kafle i podzakładki, napisy zakładek i ENCHANT za duże; bęben ma mieć jedno pole pod animację Karola; przycisk z listą zaklęć; zaproponować agentowi Karola tiery i rzadkości zaklęć oraz nowe zaklęcia (obrażenia, obrażenia krytyczne, kradzież życia).
 - **Zrobione:** trzy generacje Higgsfield, 16 grafik wgranych po „tak” Pawła (5 kafli rzadkości, 2 ramy bębna na jedno pole, panel i wiersz listy zaklęć, przycisk-księga, 6 ikon); bęben na jedno pole u dołu ekranu; poprawki układu kuźni i enchantera; księga zaklęć; atrapa losuje zaklęcie ze stałą rzadkością i tier I–III.

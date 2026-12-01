@@ -142,11 +142,12 @@
   "ochrona": {"pierwszeWykucie": "rare", "bezEpikaMaks": 10, "gwarancjaPoLimicie": "epic"},
   "rzadkosci": {
     "kolejnosc": ["common", "rare", "epic", "legendary", "unique"],
-    "common": {"nazwa": "Common", "mnoznik": 1.0, "dodatkowe": 0, "mnoznikDodatkowej": 1},
-    "rare": {"nazwa": "Rare", "mnoznik": 1.25, "dodatkowe": 0, "mnoznikDodatkowej": 1},
-    "epic": {"nazwa": "Epic", "mnoznik": 1.5, "dodatkowe": 1, "mnoznikDodatkowej": 1},
-    "legendary": {"nazwa": "Legendary", "mnoznik": 2.0, "dodatkowe": 1, "mnoznikDodatkowej": 2},
-    "unique": {"nazwa": "Unique", "mnoznik": 2.0, "dodatkowe": 1, "mnoznikDodatkowej": 2}
+    "_kolor_komentarz": "kolor (scenki, etap 2): paleta rzadkości gry z pakietu petów (swiat/pety_proba: Common B8C2CC, Rare 4FB3FF, Epic C27BFF, Legendary FFC23D); Unique — propozycja (czerwień).",
+    "common": {"nazwa": "Common", "mnoznik": 1.0, "dodatkowe": 0, "mnoznikDodatkowej": 1, "kolor": "B8C2CC"},
+    "rare": {"nazwa": "Rare", "mnoznik": 1.25, "dodatkowe": 0, "mnoznikDodatkowej": 1, "kolor": "4FB3FF"},
+    "epic": {"nazwa": "Epic", "mnoznik": 1.5, "dodatkowe": 1, "mnoznikDodatkowej": 1, "kolor": "C27BFF"},
+    "legendary": {"nazwa": "Legendary", "mnoznik": 2.0, "dodatkowe": 1, "mnoznikDodatkowej": 2, "kolor": "FFC23D"},
+    "unique": {"nazwa": "Unique", "mnoznik": 2.0, "dodatkowe": 1, "mnoznikDodatkowej": 2, "kolor": "FF5A4E"}
   },
   "rzut": {"min": 0.85, "max": 1.15, "najmniej": 1},
   "dodatkowa": {
@@ -159,9 +160,12 @@
     "zastepujePoprzednie": true,
     "pytajGdyPoprzednieRzadsze": true,
     "tylkoBron": true,
+    "_komentarz": "Etap 2 (1.12.2026): sloty = co wolno zakląć (pierwsza wersja tylko broń). Pula losowania = zaklęcia z wSilniku = true. tekst/opis = to, co widzi gracz (po angielsku). Szansa zadziałania według rzadkości to wartość projektu — silnik walki liczy dziś stałą szansę zaklęcia z tools/walka/dane_walki.json (szansaWalki), bo Modyfikatory przenoszą tylko id zaklęcia. Mag: odległość ≤ limity.odlegloscSt od części czesc w Workspace/<kontener>/<grupa>/_Interakcja (punkt E sklepu magicznego z danych bazaru), zapas = jej położenie z swiat/miasteczko_bazar_gra (DaneBazaru: sklep_magiczny.punkt); lada = część nad którą krąg runiczny scenki.",
+    "sloty": ["Weapon"],
+    "mag": {"kontener": "MiasteczkoBazar", "grupa": "SklepMagiczny", "czesc": "Podpowiedź E sklep_magiczny", "zapas": [1022.93, 5.1, -737.019], "lada": "Lada blat"},
     "zaklecia": [
-      {"id": "trucizna", "nazwa": "Jad", "efekt": "trucizna", "wSilniku": true},
-      {"id": "podpalenie", "nazwa": "Ogień", "efekt": "podpalenie", "wSilniku": true},
+      {"id": "trucizna", "nazwa": "Jad", "efekt": "trucizna", "wSilniku": true, "tekst": "Poison", "opis": "On hit: a chance to poison the enemy (damage over time)."},
+      {"id": "podpalenie", "nazwa": "Ogień", "efekt": "podpalenie", "wSilniku": true, "tekst": "Fire", "opis": "On hit: a chance to set the enemy on fire (damage over time)."},
       {"id": "mroz", "nazwa": "Mróz", "efekt": "spowolnienie", "wSilniku": false},
       {"id": "krwawienie", "nazwa": "Krwawienie", "efekt": "krwawienie", "wSilniku": false},
       {"id": "piorun", "nazwa": "Piorun", "efekt": "obrazenia_magiczne", "wSilniku": false},
@@ -177,11 +181,17 @@
     "tokenowMaks": 50
   },
   "scenka": {
+    "_komentarz": "Etap 2: serwer wysyła ReplicatedStorage/Kuznia/Scenka do graczy ≤ zasiegSt od miejsca (punkt E kowala albo mag). Kowal kuje klipem kucie w pętli od zawsze (KlientKowala, swiat/kowal_proba) — scenka go nie przełącza. Mag: klip gest rigu NPC (swiat/npc_gra, stanowisko npcMaga, polecenie graj) — unosi kostur, dłoń krąży nad kryształem; rig nie ma klipu z różdżką (bez Blendera). Sylwetka nad zaczepem sztaba (KowalProba/Kuznia/Zaczepy albo mapa bazaru), dźwięki = odcinki arkusza efektów z Workspace/DzwiekGra.",
     "czasS": 2.5,
+    "zasiegSt": 60,
     "klipKowala": "kucie",
-    "klipMaga": "rozdzka",
+    "klipMaga": "gest",
     "kontenerKowala": "KowalProba",
-    "miejsceMaga": "sklep_magiczny"
+    "zaczepKowadla": "Sztaba",
+    "miejsceMaga": "sklep_magiczny",
+    "kontenerNpc": "NpcGra",
+    "npcMaga": "sklep_magiczny",
+    "dzwieki": {"kucie": "sfx_cios_trafiony", "czar": "sfx_tarcza_magiczna", "koniec": "sfx_umiejetnosc_rzut", "koniecMocny": "sfx_awans_poziom"}
   },
   "wygaszenie": {
     "zbrojownia": {
@@ -210,6 +220,9 @@
     "pelno": "Your bag is full — sell some items first.",
     "za_malo_rybek": "You need %d more fish.",
     "za_daleko": "Come closer to the blacksmith.",
+    "za_daleko_mag": "Come closer to the mage.",
+    "tylko_bron": "Only weapons can be enchanted for now.",
+    "zle_argumenty": "Pick an item — the mage chooses the spell.",
     "za_szybko": "One moment…",
     "nieczynna": "The forge is closed right now.",
     "zajety": "The blacksmith is busy — one moment.",

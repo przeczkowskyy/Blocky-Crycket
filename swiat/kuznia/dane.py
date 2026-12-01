@@ -153,7 +153,51 @@ def podstawa():
         "teksty": dict(U["teksty"]),
     }
     D["szanse"] = {"tabela": U["szanse"]["tabela"], "unique": dict(U["szanse"]["unique"])}
+    D["enchanter"] = enchanter(U, R, krainy, sloty)
+    S = U["scenka"]
+    D["scenka"] = {k: (dict(v) if isinstance(v, dict) else v) for k, v in S.items() if not k.startswith("_")}
+    for r in R["kolejnosc"]:
+        if not re.fullmatch(r"[0-9A-F]{6}", R[r].get("kolor", "")):
+            raise BladDanych("rzadkosci.%s.kolor: sześć cyfr szesnastkowych (scenki)" % r)
+    if not (0 < S["czasS"] <= 6 and 10 <= S["zasiegSt"] <= 200):
+        raise BladDanych("scenka: czasS 0..6 s, zasiegSt 10..200")
     return D
+
+
+SILNIK = os.path.join(REPO, "tools", "walka", "dane_walki.json")
+
+
+def enchanter(U, R, krainy, sloty):
+    """Sekcja enchantera dla logiki i serwera (etap 2): pula = zaklęcia znane silnikowi walki (sprawdzane z danymi
+    silnika), szansaWalki = dzisiejsza stała szansa silnika (do pokazania obok szansy według rzadkości)."""
+    E = U["enchanter"]
+    with open(SILNIK, encoding="utf-8") as f:
+        zs = json.load(f)["zaklecia"]
+    if sorted(E["szanse"]) != sorted(E["szansaZadzialania"]) or abs(sum(E["szanse"].values()) - 100) > 1e-9:
+        raise BladDanych("enchanter: szanse (suma 100) i szansaZadzialania dla tych samych rzadkości")
+    for r, p in E["szansaZadzialania"].items():
+        if r not in R["kolejnosc"] or not 0 < p <= 1:
+            raise BladDanych("enchanter.szansaZadzialania.%s: rzadkość z listy, 0 < p ≤ 1" % r)
+    if not E["sloty"] or any(s not in sloty for s in E["sloty"]):
+        raise BladDanych("enchanter.sloty spoza slotów")
+    for k in krainy:
+        if U["koszty"]["zaklecie"].get(k, 0) < 1:
+            raise BladDanych("koszty.zaklecie.%s ≥ 1" % k)
+    zaklecia = []
+    for z in E["zaklecia"]:
+        if not z["wSilniku"]:
+            continue
+        if z["id"] not in zs or zs[z["id"]]["efekt"] != z["efekt"]:
+            raise BladDanych("enchanter: zaklęcie %s nie istnieje w silniku walki (%s)" % (z["id"], SILNIK))
+        zaklecia.append({"id": z["id"], "nazwa": z["tekst"], "nazwaPl": z["nazwa"], "opis": z["opis"],
+                         "efekt": z["efekt"], "szansaWalki": zs[z["id"]]["szansa"]})
+    if not zaklecia:
+        raise BladDanych("enchanter: pusta pula zaklęć")
+    M = E["mag"]
+    return {"szanse": dict(E["szanse"]), "szansaZadzialania": dict(E["szansaZadzialania"]),
+            "sloty": list(E["sloty"]), "zaklecia": zaklecia, "pula": [z["id"] for z in zaklecia],
+            "mag": {"kontener": M["kontener"], "grupa": M["grupa"], "czesc": M["czesc"], "zapas": list(M["zapas"]),
+                    "lada": M["lada"]}}
 
 
 # ------------------------------------------------------------------------------------------------ przypadki wzorcowe
@@ -174,6 +218,8 @@ FUNKCJE = {
     "szanseZGwarancja": LK.szanse_z_gwarancja, "losujRzadkosc": LK.losuj_rzadkosc, "pula": LK.pula,
     "rzutStatystyk": LK.rzut_statystyk, "ocena": LK.ocena, "plan": LK.plan, "wykonaj": LK.wykonaj,
     "zaloz": LK.zaloz, "zdejmij": LK.zdejmij, "mod": LK.mod,
+    "planZaklecia": LK.plan_zaklecia, "losujZaklecie": LK.losuj_zaklecie, "zaklnij": LK.zaklnij,
+    "szansaZaklecia": LK.szansa_zaklecia,
 }
 
 
@@ -283,6 +329,23 @@ def przypadki(D):
                     ({"Weapon": {"bron": 9}, "OffHand": {"tarcza": 0.02, "Constitution": 1}}, False)):
         dodaj("mod", zal, kl, ks, bez, 0.2828)
     dodaj("mod", zal, "inna", {}, True, 0.2828)
+    # enchanter: plan (broń, zbroja, brak, zły typ), losowanie, zaklęcie zastępuje poprzednie, wpis z zaklęciem
+    zbroja = next((e for e in d1["egzemplarze"] if D["przedmioty"][e["id"]]["slot"] not in D["enchanter"]["sloty"]), None)
+    for uid in (e1["uid"], zbroja and zbroja["uid"], "K999", 7, None):
+        dodaj("planZaklecia", d1, uid)
+    for x in (0, 0.3, 0.5999, 0.6, 0.8799, 0.88, 0.9799, 0.98, 0.999999):
+        dodaj("losujZaklecie", [x, 1 - x])
+    for r in ("common", "rare", "epic", "legendary", "unique", None):
+        dodaj("szansaZaklecia", r)
+    z1, _z, _p = LK.zaklnij(D, zal, e1["uid"], [0.95, 0.2])
+    dodaj("zaklnij", zal, e1["uid"], [0.1, 0.7])
+    dodaj("zaklnij", z1, e1["uid"], [0.99, 0.1])
+    dodaj("zaklnij", z1, "K999", [0.5, 0.5])
+    dodaj("planZaklecia", z1, e1["uid"])
+    for kl_ in (kl, "inna"):
+        dodaj("mod", z1, kl_, {"Weapon": {"bron": 2}}, False, 0.2828)
+    dodaj("mod", dict(z1, zalozone={}), kl, {}, False, 0.2828)
+    dodaj("czyste", z1)
     # czyste: dobre, zepsute, nadmiar
     dodaj("czyste", zal)
     dodaj("czyste", None)

@@ -11,9 +11,11 @@ Bez części w świecie (kuźnia i kowal stoją w Workspace/KowalProba). Status:
 
 Co powstaje (tylko w Workspace/Kuznia z atrybutem Wygenerowane = true; cudzych obiektów budowa NIE zmienia):
   Moduly/DaneKuzni (wygenerowany przez dane.py), Moduly/LogikaKuzni   ModuleScript
-  SerwerKuzni (Script, RunContext = Server)
+  SerwerKuzni (Script, RunContext = Server) — kuźnia i enchanter (etap 2)
+  KlientScenekKuzni (Script, RunContext = Client) — scenki kowala i maga u graczy w pobliżu (etap 2)
   Sygnaly/SterowanieSerwera (BindableFunction — haczyki testowe)
-W Play serwer sam tworzy ReplicatedStorage/Kuznia (RemoteFunction z dzieckiem Scenka) — w trybie Edit nic poza
+W Play serwer sam tworzy ReplicatedStorage/Kuznia (RemoteFunction z dzieckiem Scenka) i ReplicatedStorage/Enchanter
+(RemoteFunction); klient scenek składa efekty lokalnie (Workspace/KuzniaScenka_*, znika po scenie) — w trybie Edit nic poza
 kontenerem. Zasady wspólnego miejsca jak w swiat/kowal_proba/zbuduj.py: placeId gry, tylko tryb Edit, tylko własny
 kontener, punkty historii przed i po, bez zapisu, publikacji i Lighting. --sucho nie łączy się ze Studio.
 """
@@ -40,6 +42,7 @@ SKRYPTY = [
     ("DaneKuzni.luau", "ModuleScript", "Moduly/DaneKuzni", None),
     ("LogikaKuzni.luau", "ModuleScript", "Moduly/LogikaKuzni", None),
     ("SerwerKuzni.server.luau", "Script", "SerwerKuzni", "Server"),
+    ("KlientScenekKuzni.client.luau", "Script", "KlientScenekKuzni", "Client"),
 ]
 FOLDERY = ["Moduly", "Sygnaly"]
 INNE = [("BindableFunction", "Sygnaly/SterowanieSerwera")]

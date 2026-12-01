@@ -440,4 +440,57 @@ def mod(D, dane, klasa, kowal_sloty, kowal_bez_tarczy, blok):
             jest = True
     if jest:
         w["statystyki"] = st
+    # zaklęcie założonej broni-egzemplarza (enchanter, etap 2) → pole `zaklecie` wpisu (silnik: bron.zaklecie)
+    E = D["enchanter"]
+    for slot in E["sloty"]:
+        uid = dane["zalozone"].get(slot)
+        e = egzemplarz(dane, uid) if uid is not None else None
+        P = D["przedmioty"].get(e["id"]) if e is not None else None
+        z = e.get("zaklecie") if e is not None else None
+        if "zaklecie" not in w and P is not None and P["klasa"] == klasa and P["slot"] == slot and z is not None \
+                and z["id"] in E["pula"]:
+            w["zaklecie"] = z["id"]
     return w
+
+
+# ------------------------------------------------------------------------------------------------ enchanter
+def plan_zaklecia(D, dane, uid):
+    """Czy egzemplarz `uid` gracza można zakląć: istnieje, jest bronią (D.enchanter.sloty). Koszt według krainy
+    egzemplarza (D.koszty.zaklecie)."""
+    if not isinstance(uid, str):
+        return False, "nie_masz"
+    e = egzemplarz(dane, uid)
+    if e is None:
+        return False, "nie_masz"
+    if D["przedmioty"][e["id"]]["slot"] not in D["enchanter"]["sloty"]:
+        return False, "tylko_bron"
+    w = {"uid": uid, "kraina": e["kraina"], "koszt": D["koszty"]["zaklecie"][e["kraina"]]}
+    if e.get("zaklecie") is not None:
+        w["poprzednie"] = kopia(e["zaklecie"])
+    return True, w
+
+
+def losuj_zaklecie(D, losy):
+    """losy[1] rzadkość ze stałej tabeli D.enchanter.szanse, losy[2] zaklęcie z puli (zaklęcia znane silnikowi)."""
+    E = D["enchanter"]
+    r = losuj_rzadkosc(D, E["szanse"], losy[0])
+    p = E["pula"]
+    return {"id": p[min(len(p), math.floor(losy[1] * len(p)) + 1) - 1], "rzadkosc": r}
+
+
+def zaklnij(D, dane, uid, losy):
+    """Nowe zaklęcie egzemplarza `uid` (zastępuje poprzednie) → nowe dane, zaklęcie, poprzednie | nil."""
+    w = kopia(dane)
+    z = losuj_zaklecie(D, losy)
+    poprzednie = None
+    for e in w["egzemplarze"]:
+        if e["uid"] == uid:
+            poprzednie = e.get("zaklecie")
+            e["zaklecie"] = dict(z)
+            return w, z, poprzednie
+    return w, None, None
+
+
+def szansa_zaklecia(D, r):
+    """Rzadkość zaklęcia → szansa zadziałania przy trafieniu (projekt; silnik dziś liczy stałą szansę zaklęcia)."""
+    return D["enchanter"]["szansaZadzialania"].get(r, 0) if isinstance(r, str) else 0

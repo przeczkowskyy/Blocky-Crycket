@@ -21,7 +21,11 @@
 	L.wykonaj(D, dane, plan, wsad, losy, kiedy) → dane, egzemplarz, nowy
 	L.zaloz(D, dane, klasa, poziom, uid) / L.zdejmij(D, dane, uid | slot) → true, dane | false, powod
 	L.mod(D, dane, klasa, kowalSloty, kowalBezTarczy, blok) → wpis Modyfikatory (egzemplarz zastępuje przedmiot kowala
-	  w swoim slocie: jego statystyki minus statystyki przedmiotu kowala założonego w tym slocie)
+	  w swoim slocie: jego statystyki minus statystyki przedmiotu kowala założonego w tym slocie; + `zaklecie` = id
+	  zaklęcia założonej broni-egzemplarza, gdy silnik je zna)
+	Enchanter (etap 2): L.planZaklecia(D, dane, uid) → true, { uid, kraina, koszt, poprzednie? } | false, powod
+	L.losujZaklecie(D, losy) → { id, rzadkosc } (losy[1] rzadkość ze stałej tabeli, losy[2] zaklęcie z puli)
+	L.zaklnij(D, dane, uid, losy) → dane, zaklecie, poprzednie | nil · L.szansaZaklecia(D, rzadkosc) → 0..1
 	L.sprawdzPrzypadki(D) → ok, n, zle
 ]]
 if not game:GetService("RunService"):IsStudio() then
@@ -592,7 +596,64 @@ function L.mod(D, dane, klasa, kowalSloty, kowalBezTarczy, blok)
 	if jest then
 		w.statystyki = st
 	end
+	-- zaklęcie założonej broni-egzemplarza (enchanter, etap 2) → pole `zaklecie` wpisu (silnik: bron.zaklecie)
+	local E = D.enchanter
+	for i = 1, #E.sloty do
+		local slot = E.sloty[i]
+		local uid = dane.zalozone[slot]
+		local e = if uid ~= nil then L.egzemplarz(dane, uid) else nil
+		local P = if e ~= nil then D.przedmioty[e.id] else nil
+		local z = if e ~= nil then e.zaklecie else nil
+		if w.zaklecie == nil and P ~= nil and P.klasa == klasa and P.slot == slot and z ~= nil
+			and naLiscie(E.pula, z.id) then
+			w.zaklecie = z.id
+		end
+	end
 	return w
+end
+
+------------------------------------------------------------------ enchanter (etap 2)
+function L.planZaklecia(D, dane, uid)
+	if type(uid) ~= "string" then
+		return false, "nie_masz"
+	end
+	local e = L.egzemplarz(dane, uid)
+	if e == nil then
+		return false, "nie_masz"
+	end
+	if not naLiscie(D.enchanter.sloty, D.przedmioty[e.id].slot) then
+		return false, "tylko_bron"
+	end
+	local w = { uid = uid, kraina = e.kraina, koszt = D.koszty.zaklecie[e.kraina] }
+	if e.zaklecie ~= nil then
+		w.poprzednie = kopia(e.zaklecie)
+	end
+	return true, w
+end
+
+function L.losujZaklecie(D, losy)
+	local E = D.enchanter
+	local r = L.losujRzadkosc(D, E.szanse, losy[1])
+	local p = E.pula
+	return { id = p[math.min(#p, math.floor(losy[2] * #p) + 1)], rzadkosc = r }
+end
+
+function L.zaklnij(D, dane, uid, losy)
+	local w = kopia(dane)
+	local z = L.losujZaklecie(D, losy)
+	for i = 1, #w.egzemplarze do
+		local e = w.egzemplarze[i]
+		if e.uid == uid then
+			local poprzednie = e.zaklecie
+			e.zaklecie = { id = z.id, rzadkosc = z.rzadkosc }
+			return w, z, poprzednie
+		end
+	end
+	return w, nil, nil
+end
+
+function L.szansaZaklecia(D, r)
+	return if type(r) == "string" then (D.enchanter.szansaZadzialania[r] or 0) else 0
 end
 
 ------------------------------------------------------------------ przypadki wzorcowe (z dane.py, liczone lustrem)
