@@ -245,6 +245,7 @@ Blocky&Crycket/
 ├── panel/                     💡 Panel zespołu: okno na sejf, raporty, podgląd 3D, agent (Python, port 8787)
 │   ├── serwer.py  bc/  static/   serwer bez zależności, moduły, interfejs
 │   ├── narzedzia/             CLI dla agentów: raport.py, migawka.py
+│   ├── static/v2.html, v2/    💡 Panel v2: nowy jeden ekran — pięć pokojów z lotem kamery (D-217, D-220), opis w panel/README.md
 │   └── dane/                  wspólne dane panelu: raporty, komentarze, migawki (plik na wpis)
 ├── swiat/                     💡 mapy z klocków: generator → czesci.json → Blender / Studio / panel
 │   ├── demo_lesna_baza/       demo „Leśna baza startowa” (generuj.py, czesci.json, .blend, podglad/)

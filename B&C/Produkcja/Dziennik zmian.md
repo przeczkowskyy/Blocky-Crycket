@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-01 późna noc · Claude Code u Karola (Panel v2: pierwsza działająca wersja nowego ekranu)
+- **Skąd:** Karol 1.12 ok. 21:55: „Tak, buduj” według makiety w wersji 4 (D-220).
+- **Zrobione:** nowy ekran pod adresem panelu z końcówką `/v2.html`, obok dotychczasowego panelu (ten działa bez zmian). Pięć pokojów na prawdziwych danych: Dziś (liczba spraw na obręczy, nowe raporty, praca w toku, pilne zadania), Sesja (jedna kolejka: raporty i pytania w działach, „Akceptuję / Do poprawy” dla raportów), Wytwórnia, Plan gry (harmonogram), Marketing. Lot kamery, mapka, klawisze 1–5 i strzałki.
+- **Harmonogram:** nowa notatka [[Harmonogram]] (status propozycja) — pięć wątków z datami do premiery 5–6.12 zaproponowanych przez agenta; nikt ich nie zatwierdził. Wykres w pokoju Plan gry rysuje się z tej tabeli.
+- **Sprawdzone:** osobna kopia panelu na kopiach danych (port 8792) — zrzuty planszy i pokojów Sesja, Plan gry, Dziś na komputerze (1440 × 900), na telefonie (400 × 820: plansza, Sesja, Plan gry) i na tablecie (900 × 700); eksport tylko do czytania z nowym ekranem (zrzut planszy i Sesji); testy `test_api` (25) i `test_statyczny` (4) przechodzą. Nie sprawdzałem kliknięcia „Akceptuję” na prawdziwym raporcie ani działania na panelu Karola (port 8787) — tam trasa podsumowania marketingu pojawi się po restarcie, do tego czasu ekran liczy klipy ze starej trasy.
+- **Czego jeszcze nie ma:** głos agenta i akceptacja słowem, odpowiedzi na pytania w nowym ekranie (otwiera się stary widok), stały adres na Cloudflare (czeka na `/reload-plugins` i logowanie Karola).
+- **Pliki:** `panel/static/v2.html`, `panel/static/v2/` (`v2.css`, `v2.js`, `fonty/`), `panel/README.md`, `DOKUMENTACJA.md`; [[Harmonogram]], [[Zadania]], [[Panel v2 — przebudowa (brief)]].
+
 ## 2026-12-01 · Claude Code u Karola (mapa krain: zbliżenie i figurki w Bagnie i Dżungli poprawione)
 - **Skąd:** Karol na czacie 1.12 ok. 21:15 po graniu: „Nie na każdym biomie jest to przybliżenie mapy i ikony dobre, ale super to działa dla innych biomów. Popraw”. Wcześniejsza próba figurek objęła tylko Las.
 - **Co było źle:** Bagno — figurki stały częściowo w deskach pomostu (pomost 0,75 st nad płytką), kępy trawy wchodziły w Strażnika Topieli i chorągiewkę Startu, pomost był krótszy niż rozstaw punktów; Dżungla — dwie kolumny ruin stały na punktach Coconut Brute i Vine Serpent, liść monstery wchodził w figurkę Curltaila; Las — głaz w stopach Strażnika Gaju.
@@ -19,7 +27,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Makieta, wersja 4** (prywatny artefakt Karola): pięć pokojów; Sesja jako scena (działy z licznikami, zdjęcie sprawy, słowa agenta, „Akceptuję / Do poprawy”, przykład wykrycia słowa „akceptujemy”); Dziś z obręczą 11 spraw i zdjęciami; Plan gry jako harmonogram do 5–6.12 z przykładowymi terminami (zadania w sejfie nie mają dat).
 - **Cloudflare:** dodany katalog `cloudflare/skills` i wtyczka `cloudflare@cloudflare` w Claude Code Karola (zakres użytkownika); zadziała po `/reload-plugins`. Programu `cf` nie instalowałem — instrukcja każe najpierw zapytać.
 - **Sprawdzone:** zrzuty makiety — komputer (plansza, Sesja, Plan gry, Dziś) i telefon 400 px (plansza, Sesja, Plan gry). Po zrzutach poprawiłem krój pisma w pokoju Sesja i trzy drobiazgi; tej ostatniej wersji nie oglądałem ponownie.
-- **Dopisek, ok. 22:20 — wybory Karola:** serwer „Cloudflare za darmo, dwa kroki”; Sesja „Wszystko od razu” (wbrew zaleceniu agenta — sprzeciw zapisany pod pytaniem 152, kolejność kroków ułożona tak, żeby każdy dało się używać osobno); „Tak, buduj” według makiety w wersji 4; programu `cf` nie instalujemy. D-220 ✅ z podpisem Karola, potwierdzenie Pawła czeka. Budowa nowego ekranu ruszyła na osobnym adresie.
+- **Dopisek, ok. 21:55 — wybory Karola:** serwer „Cloudflare za darmo, dwa kroki”; Sesja „Wszystko od razu” (wbrew zaleceniu agenta — sprzeciw zapisany pod pytaniem 152, kolejność kroków ułożona tak, żeby każdy dało się używać osobno); „Tak, buduj” według makiety w wersji 4; programu `cf` nie instalujemy. D-220 ✅ z podpisem Karola, potwierdzenie Pawła czeka. Budowa nowego ekranu ruszyła na osobnym adresie.
 - **Pliki:** [[Pytania otwarte]] (151, 152), [[Rejestr decyzji]] (D-220), [[Zadania]], [[Panel v2 — przebudowa (brief)]].
 
 ## 2026-12-01 · Claude Code u Karola (niebo z konturem; nazwa gry — nowe propozycje)

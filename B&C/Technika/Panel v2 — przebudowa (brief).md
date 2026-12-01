@@ -20,6 +20,9 @@ tags: [panel, technika, przebudowa, brief]
 > - **Serwer:** panel zawsze włączony, bez komputera Karola i bez kupowania domeny — zmienia wybór „stały link teraz”; droga do wyboru w pytaniu 151.
 > - Styl neonowy może zostać; marketing wygląda dobrze.
 
+> [!success] Stan budowy, 1.12 późną nocą
+> Pierwsza działająca wersja nowego ekranu jest pod adresem panelu z końcówką `/v2.html` (stary panel działa obok bez zmian). Opis plików i tras: `panel/README.md`, sekcja „Panel v2 — jeden ekran”. Terminy do wykresu: [[Harmonogram]] (propozycja). Kolejne kroki: ocena Karola, stały adres na Cloudflare (ekran do czytania), potem szybki zapis mowy i głos agenta.
+
 ## Wymagania Karola (jego słowa, uporządkowane)
 **1. Jeden ekran, bez zakładek**
 - Cały panel to jedna duża płaszczyzna widoczna „na jeden rzut oka”; kliknięcie w obszar robi czyste przybliżenie do niego.

@@ -1,0 +1,5 @@
+Czcionki w tym folderze pochodzą z Google Fonts (pobrane 2026-12-01), podzbiory latin i latin-ext, format woff2.
+Wszystkie na licencji SIL Open Font License 1.1 (https://openfontlicense.org):
+- Unbounded — The Unbounded Project Authors (https://github.com/w3f/unbounded)
+- Manrope — The Manrope Project Authors (https://github.com/sharanda/manrope)
+- JetBrains Mono — The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)

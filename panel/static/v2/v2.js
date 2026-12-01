@@ -1,0 +1,497 @@
+// Panel v2 — jeden ekran („mapa studia”): pięć pokojów, kamera wlatuje w pokój (D-217, D-220).
+// Czyta te same trasy GET co dotychczasowy panel (działa też w lustrze tylko do czytania); zapisuje tylko decyzje o raportach.
+import { api, plik, enc, STATYCZNY } from "../wspolne/api.js";
+
+const POKOJE = {
+  dzis: { t: "Dziś", h: "var(--zloto)", ik: "dzis", poz: [0, 0] },
+  sesja: { t: "Sesja", h: "var(--fiolet)", ik: "mik", poz: [0, 1] },
+  wytwornia: { t: "Wytwórnia", h: "var(--limonka)", ik: "pomysl", poz: [1, 0] },
+  plan: { t: "Plan gry", h: "var(--koral)", ik: "plan", poz: [1, 1] },
+  marketing: { t: "Marketing", h: "var(--roz)", ik: "klip", poz: [1, 2] },
+};
+const KOLEJ = Object.keys(POKOJE);
+const KOLOR_DZIALU = { Raporty: "var(--blekit)", "Kuźnia": "var(--koral)", Gra: "var(--limonka)", "Panel i zasady": "var(--zloto)", Marketing: "var(--roz)" };
+const KOLOR_OSOBY = { karol: "var(--zloto)", pawel: "var(--fiolet)", razem: "#e6e9f5", raporty: "var(--blekit)" };
+const NAZWA_OSOBY = { karol: "Karol", pawel: "Paweł", razem: "razem", raporty: "raporty" };
+const DNI = ["nd", "pn", "wt", "śr", "czw", "pt", "sob"];
+const DNI_PELNE = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"];
+const MIESIACE = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
+const DOBA = 86400000;
+const HARMONOGRAM = "B&C/Produkcja/Harmonogram.md";
+
+const stan = { d: null, m: null, gra: "wszystkie", otwarty: null, sprawa: 0, licznik: 0, wizyta: null };
+const $ = (id) => document.getElementById(id);
+const plansza = $("plansza"), widok = $("widok"), przewijak = $("przewijak"), szczegol = $("szczegol"), mapka = $("mapka");
+const sasiadL = $("sasiad-l"), sasiadP = $("sasiad-p");
+const bezRuchu = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CZAS = bezRuchu ? 0 : 560;
+
+// ---------------------------------------------------------------- drobne narzędzia
+function e(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+function ik(n) { return '<svg class="ik"><use href="#i-' + n + '"/></svg>'; }
+function kula(kl) { return '<div class="kula ' + (kl || "") + '" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'; }
+function dwie(n) { return ("0" + n).slice(-2); }
+function godzina(iso) { const t = new Date(iso); return isNaN(t) ? "" : dwie(t.getHours()) + ":" + dwie(t.getMinutes()); }
+function czysty(md) {
+  return String(md || "").replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, "$1").replace(/\[\[([^\]]*)\]\]/g, "$1").replace(/\*\*|__|`/g, "").replace(/^\s*[-*]\s+/gm, "• ").trim();
+}
+function skroc(t, n) { t = String(t || ""); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : t; }
+function inicjal(kto) { return (String(kto || "?").trim()[0] || "?").toUpperCase(); }
+function ktoOdpowiada(tytul) {
+  const m = /^\s*((?:Karol|Paweł)(?:\s*(?:,|i)\s*(?:Karol|Paweł))?)\s*:/.exec(tytul || "");
+  if (!m) return "razem";
+  const k = /Karol/.test(m[1]), p = /Paweł/.test(m[1]);
+  return k && p ? "razem" : k ? "karol" : "pawel";
+}
+function bezImienia(t) {
+  return String(t || "").replace(/^\s*(?:Karol|Paweł)(?:\s*(?:,|i)\s*(?:Karol|Paweł))?\s*:\s*/, "").replace(/^./, (c) => c.toUpperCase());
+}
+function dzialPytania(q) {
+  const t = (q.tytul || "").toLowerCase();
+  if (/ku[źz]ni|enchant|zakl[ęe]/.test(t)) return "Kuźnia";
+  if (/marketing|klip|seri[ai]|tiktok|instagram/.test(t)) return "Marketing";
+  if (q.gra === "wspolne" || /panel|sesj|decyzj|zasad/.test(t)) return "Panel i zasady";
+  return "Gra";
+}
+function grzanka(tekst, blad) {
+  const g = document.createElement("div");
+  g.className = "grzanka" + (blad ? " blad" : "");
+  g.setAttribute("role", "status");
+  g.textContent = tekst;
+  document.body.appendChild(g);
+  setTimeout(() => g.remove(), blad ? 6000 : 3200);
+}
+
+// ---------------------------------------------------------------- dane
+async function pobierz(sciezka) {
+  try { return await api(sciezka, { czas: 25000 }); } catch (err) { return null; }
+}
+async function wczytaj() {
+  const [plan, raporty, prace, wyt, obec, mkt, ja, konf, harm] = await Promise.all([
+    pobierz("/api/sejf/plan"), pobierz("/api/raporty"), pobierz("/api/prace"), pobierz("/api/wytwornia"), pobierz("/api/obecnosc"),
+    pobierz("/api/marketing/podsumowanie"), pobierz("/api/ja"), pobierz("/api/konfiguracja"),
+    pobierz("/api/sejf/notatka?sciezka=" + enc(HARMONOGRAM)),
+  ]);
+  let marketing = mkt;
+  if (!marketing) {                                          // starszy serwer: bez trasy podsumowania
+    const m = await pobierz("/api/marketing");
+    if (m) {
+      const czeka = (m.klipy || []).filter((k) => k.stan === "do_akceptacji");
+      marketing = { czeka: czeka.length, najnowszy: czeka[0] || (m.klipy || [])[0] || null, budzet: m.budzet || null, postiz: m.postiz || null };
+    }
+  }
+  return { plan, raporty, prace, wyt, obec, mkt: marketing, ja, konf, harm };
+}
+
+function dzienOd(napis) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(napis || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function harmonogram(md) {
+  if (!md) return null;
+  const prem = /Premiera robocza:\s*(\d{4}-\d{2}-\d{2})(?:\s*[–—-]\s*(\d{4}-\d{2}-\d{2}))?/.exec(md);
+  const wiersze = [];
+  md.split("\n").forEach((l) => {
+    const k = l.split("|").map((x) => x.trim());
+    const od = dzienOd(k[3]), doo = dzienOd(k[4]);
+    if (k.length >= 6 && od && doo && doo >= od) wiersze.push({ n: k[1], kto: k[2], od: od, do: doo });
+  });
+  const premOd = prem ? dzienOd(prem[1]) : null, premDo = prem ? dzienOd(prem[2] || prem[1]) : null;
+  if (!wiersze.length && !premOd) return null;
+  const dzis = new Date(); dzis.setHours(0, 0, 0, 0);
+  let t0 = dzis.getTime(), t1 = premDo ? premDo.getTime() + DOBA : dzis.getTime() + 7 * DOBA;
+  wiersze.forEach((w) => { t0 = Math.min(t0, w.od.getTime()); t1 = Math.max(t1, w.do.getTime() + DOBA); });
+  const dni = [];
+  for (let t = t0; t < t1 && dni.length < 21; t += DOBA) { const d = new Date(t); dni.push({ t: t, napis: DNI[d.getDay()] + " " + d.getDate() }); }
+  const poz = (t) => Math.max(0, Math.min(100, ((t - t0) / (t1 - t0)) * 100));
+  return { wiersze, premOd, premDo, dni, poz, doPremiery: premOd ? Math.max(0, Math.ceil((premOd.getTime() - Date.now()) / DOBA)) : null };
+}
+function wlasciciel(kto) {
+  const k = /karol/i.test(kto) && !/agent/i.test(kto), p = /pawe[łl]/i.test(kto) && !/agent/i.test(kto);
+  if (k && p) return { lit: "K+P", k: "var(--zloto)" };
+  if (k) return { lit: "K", k: "var(--zloto)" };
+  if (p) return { lit: "P", k: "var(--fiolet)" };
+  return { lit: "A", k: "var(--blekit)" };
+}
+
+function zbuduj(d) {
+  const w = (o) => stan.gra === "wszystkie" || !o.gra || o.gra === stan.gra;
+  const plan = d.plan || {};
+  const pytania = (plan.pytania || []).filter((q) => q.otwarte && !q.nieaktualne && w(q));
+  const wszystkieRaporty = ((d.raporty || {}).raporty || []).filter(w);
+  const obrazRaportu = (r) => (r.zrzuty && r.zrzuty.length ? plik("/api/raporty/" + enc(r.id) + "/plik/" + enc(r.zrzuty[0])) : null);
+  let sprawy = wszystkieRaporty.filter((r) => r.status === "czeka").map((r) => ({
+    typ: "raport", id: r.id, dzial: "Raporty", tytul: r.tytul, pytanie: r.pytanie || "", opis: czysty(r.opis_md), czas: r.czas, autor: r.kto, obraz: obrazRaportu(r), osoba: "raporty",
+  })).concat(pytania.map((q) => ({
+    typ: "pytanie", id: "p" + q.nr, nr: q.nr, dzial: dzialPytania(q), tytul: bezImienia(q.tytul), opis: czysty(q.tresc_md), osoba: ktoOdpowiada(q.tytul), obraz: null,
+  })));
+  const nazwy = [];
+  sprawy.forEach((s) => { if (nazwy.indexOf(s.dzial) < 0) nazwy.push(s.dzial); });
+  sprawy = nazwy.reduce((lista, n) => lista.concat(sprawy.filter((s) => s.dzial === n)), []);
+  const dzialy = nazwy.map((n) => ({ n: n, k: KOLOR_DZIALU[n] || "var(--fiolet)", sprawy: sprawy.filter((s) => s.dzial === n) }));
+  const licz = { karol: 0, pawel: 0, razem: 0, raporty: 0 };
+  sprawy.forEach((s) => { licz[s.osoba] += 1; });
+
+  const odKiedy = stan.wizyta ? Date.parse(stan.wizyta) : Date.now() - 6 * 3600000;
+  const poCzasie = wszystkieRaporty.slice().sort((a, b) => Date.parse(b.czas) - Date.parse(a.czas));
+  const nowe = poCzasie.filter((r) => Date.parse(r.czas) > odKiedy);
+  const nowosci = (nowe.length ? nowe : poCzasie).slice(0, 5).map((r) => ({ t: r.tytul, g: godzina(r.czas), obraz: obrazRaportu(r) }));
+
+  const prace = ((d.prace || {}).prace || []).concat((d.prace || {}).inni || []).filter((p) => p.stan === "w_toku" && !p.nieaktualna);
+  const zadania = [];
+  ((plan.zadania || {}).sekcje || []).forEach((s) => (s.pozycje || []).forEach((z) => { if (!z.zrobione && w(z)) zadania.push(z); }));
+  const imie = String((d.ja || {}).kto || "").split(" ")[0];
+  const pilne = zadania.filter((z) => z.priorytet === "wysoki");
+  const moje = imie ? pilne.filter((z) => z.tekst_md.indexOf(imie) >= 0) : [];
+  const zrobione = (plan.zadania || {}).zrobione || 0, otwarte = (plan.zadania || {}).otwarte || 0;
+
+  const pomysly = ((d.wyt || {}).pomysly || []).slice().sort((a, b) => (b.ocena_agenta || 0) - (a.ocena_agenta || 0));
+  return {
+    sprawy, dzialy, licz, nowosci, saNowe: nowe.length > 0, prace, pilne, moje, zrobione, otwarte, pomysly,
+    nazwyEtapow: (d.wyt || {}).nazwy_etapow || {}, harm: harmonogram((d.harm || {}).tresc_md), mkt: d.mkt, ja: d.ja || {},
+    obecni: ((d.obec || {}).panel || []), raportyOstatnie: poCzasie.slice(0, 8),
+  };
+}
+
+// ---------------------------------------------------------------- klocki wyglądu
+function obrecz(m) {
+  const razem = m.sprawy.length, C = 289.03;
+  let start = 0, luki = "";
+  ["karol", "pawel", "razem", "raporty"].forEach((o) => {
+    const n = m.licz[o];
+    if (!n) return;
+    const dl = (n / razem) * C;
+    luki += '<circle cx="55" cy="55" r="46" style="stroke:' + KOLOR_OSOBY[o] + '" stroke-dasharray="' + Math.max(1, dl - 3).toFixed(1) + " " + C + '" stroke-dashoffset="' + (-start).toFixed(1) + '"/>';
+    start += dl;
+  });
+  return '<div class="obrecz"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="46" style="stroke:rgba(255,255,255,.07)"/>' + luki +
+    "</svg><div><b>" + razem + "</b><span>" + (razem === 1 ? "czeka" : "czeka") + "</span></div></div>";
+}
+function opisObreczy(m) {
+  return '<ul class="obrecz-opis tylko-duzy">' + ["karol", "pawel", "razem", "raporty"].filter((o) => m.licz[o]).map((o) =>
+    '<li style="--k:' + KOLOR_OSOBY[o] + '">' + NAZWA_OSOBY[o] + " " + m.licz[o] + "</li>").join("") + "</ul>";
+}
+function kadr(obraz, klasa, wnetrze, ikona, kolor) {
+  return obraz ? '<figure class="kadr ' + (klasa || "") + '"><img src="' + e(obraz) + '" alt="" loading="lazy">' + (wnetrze || "") + "</figure>"
+    : '<figure class="kadr brak ' + (klasa || "") + '" style="--k:' + (kolor || "var(--blekit)") + '">' + ik(ikona || "raport") + (wnetrze || "") + "</figure>";
+}
+function pipki(dz) { return '<div class="pipki">' + dz.sprawy.slice(0, 8).map(() => "<i></i>").join("") + "</div>"; }
+function pracaKarta(p, duza) {
+  const obraz = p.podglad ? plik("/api/prace/" + enc(p.id) + "/podglad") + (STATYCZNY ? "" : "?v=" + enc(p.podglad.czas || "")) : null;
+  return '<div class="teraz ' + (duza ? "duze" : "") + '">' + kadr(obraz, "", "", "dzis", "var(--ok)") + '<div class="opis-t"><b>' + e(p.tytul) + "</b>" +
+    (duza && p.etap ? '<span class="podpis">' + e(p.etap) + (p.nazwa ? " · " + e(p.nazwa) : "") + "</span>" : "") + '<div class="bieg-pracy"><i></i></div></div>' +
+    (p.koniec_szacowany ? '<div class="eta">' + godzina(p.koniec_szacowany) + "<span>koniec</span></div>" : "") + "</div>";
+}
+function etykietaSprawy(s, m) {
+  const dz = m.dzialy.filter((x) => x.n === s.dzial)[0], nr = dz.sprawy.indexOf(s) + 1;
+  return (s.typ === "raport" ? "raport " : s.dzial.toLowerCase() + " ") + nr + " z " + dz.sprawy.length;
+}
+function kwestia(s) {
+  if (s.typ === "raport") return s.pytanie ? s.tytul + ". " + s.pytanie : "Pokazuję Wam: " + s.tytul + ". Akceptujecie?";
+  return s.tytul;
+}
+function scenaKadr(s, m, duza) {
+  const kolor = KOLOR_DZIALU[s.dzial] || "var(--fiolet)", plakat = '<span class="plakat lg">' + e(etykietaSprawy(s, m)) + "</span>";
+  if (s.obraz) return '<figure class="kadr"><img src="' + e(s.obraz) + '" alt="">' + plakat + (duza ? "" : '<figcaption class="napis-agenta">' + e(skroc(kwestia(s), 120)) + "</figcaption>") + "</figure>";
+  return '<figure class="kadr karta-pyt" style="--k:' + kolor + '">' + plakat + "<strong>" + e(duza ? s.tytul : skroc(s.tytul, 110)) + "</strong></figure>";
+}
+function gantt(h, duzy, ile) {
+  const wiersze = h.wiersze.slice(0, ile || 99);
+  const et = wiersze.map((w) => { const o = wlasciciel(w.kto); return '<span><i class="lit" style="--k:' + o.k + '">' + o.lit + "</i><em>" + e(w.n) + "</em></span>"; }).join("");
+  const tory = wiersze.map((w) => {
+    const o = wlasciciel(w.kto), l = h.poz(w.od.getTime()), p = h.poz(w.do.getTime() + DOBA);
+    return '<div class="g-tor"><i class="g-pasek" style="left:' + l.toFixed(2) + "%;width:" + Math.max(1.5, p - l).toFixed(2) + "%;--k:" + o.k + '"><em>' + DNI[w.do.getDay()] + " " + w.do.getDate() + "." + (w.do.getMonth() + 1) + "</em></i></div>";
+  }).join("");
+  const prem = h.premOd ? '<div class="g-premiera" style="left:' + h.poz(h.premOd.getTime()).toFixed(2) + "%;right:" + (100 - h.poz(h.premDo.getTime() + DOBA)).toFixed(2) + '%"></div>' : "";
+  const wPremierze = (t) => h.premOd && t >= h.premOd.getTime() && t <= h.premDo.getTime();
+  return '<div class="gantt ' + (duzy ? "duzy" : "") + '"><div class="g-etykiety"><span></span>' + et + '</div><div class="g-pole"><div class="g-dni" style="grid-template-columns:repeat(' + h.dni.length + ',1fr)">' +
+    h.dni.map((d) => '<span class="' + (wPremierze(d.t) ? "prem" : "") + '">' + d.napis + "</span>").join("") + "</div>" + prem + tory +
+    '<div class="g-dzis" style="left:' + h.poz(Date.now()).toFixed(2) + '%"></div></div></div>';
+}
+
+// ---------------------------------------------------------------- kafle (plansza)
+const KAFLE = {
+  dzis(m) {
+    const d = new Date(), praca = m.prace[0];
+    const prawa = (praca ? '<div class="modul"><span class="mono wersaliki">teraz się robi' + (m.prace.length > 1 ? " · " + m.prace.length : "") + "</span>" + pracaKarta(praca) + "</div>"
+      : '<div class="modul"><span class="mono wersaliki">teraz się robi</span><p class="pusto">Żadna praca nie jest teraz zgłoszona.</p></div>') +
+      '<div class="modul"><span class="mono wersaliki">' + (m.saNowe ? "nowe od Twojej wizyty" : "ostatnie raporty") + " · " + m.nowosci.length + '</span><div class="tasma-zdjec">' +
+      m.nowosci.map((n) => kadr(n.obraz, "", '<span class="plakat ld">' + n.g + "</span>")).join("") + "</div></div>" +
+      '<div class="modul"><span class="mono wersaliki">pilne · ' + m.pilne.length + '</span><ul class="lista-mini">' +
+      (m.moje.length ? m.moje : m.pilne).slice(0, 2).map((z) => "<li>" + e(skroc(czysty(z.tekst_md), 70)) + "</li>").join("") + "</ul></div>";
+    return glowaKafla("dzis", DNI[d.getDay()] + ". " + d.getDate() + " " + MIESIACE[d.getMonth()]) +
+      '<div class="dzis-uklad"><div class="dzis-lewa">' + obrecz(m) + opisObreczy(m) + '</div><div class="dzis-prawa">' + prawa + "</div></div>";
+  },
+  sesja(m) {
+    const s = m.sprawy[stan.sprawa] || m.sprawy[0];
+    const szyna = m.dzialy.map((dz) => '<div class="dzial' + (s && dz.n === s.dzial ? " teraz" : "") + '" style="--k:' + dz.k + '"><span>' + e(dz.n) + "</span>" + pipki(dz) + "</div>").join("");
+    const scena = s ? scenaKadr(s, m, false) + '<div class="akcje">' + (s.typ === "raport" ? '<span class="guzik maly">Akceptuję</span><span class="guzik drugi maly">Do poprawy</span>' : '<span class="guzik drugi maly">Omów w rozmowie</span>') +
+      '<span class="powiedz">agent prowadzi po kolei</span></div>' : '<p class="pusto">Nic nie czeka na decyzję.</p>';
+    return glowaKafla("sesja", "agent prowadzi rozmowę") + '<div class="sesja-uklad"><div class="szyna tylko-duzy">' + szyna + '</div><div class="scena tylko-duzy">' + scena +
+      '</div><div class="sesja-prawa">' + kula() + '<div class="skrot"><div class="licz h">' + m.sprawy.length + '</div><p><b>' + odmiana(m.sprawy.length, "sprawa czeka", "sprawy czekają", "spraw czeka") +
+      '</b><span class="tylko-duzy">agent przeprowadzi Was po kolei</span></p></div><span class="guzik">' + ik("mik") + "Dołącz do rozmowy</span></div></div>";
+  },
+  wytwornia(m) {
+    const grupa = (p) => (/prototyp|test|publiczna/.test(p.etap) ? "b" : p.etap === "ocena" ? "p" : "");
+    const ile = {};
+    m.pomysly.forEach((p) => { ile[p.etap] = (ile[p.etap] || 0) + 1; });
+    const legenda = Object.keys(ile).sort((a, b) => ile[b] - ile[a]).slice(0, 3).map((et) =>
+      '<li style="--k:' + (/prototyp|test|publiczna/.test(et) ? "var(--zloto)" : et === "ocena" ? "var(--limonka)" : "rgba(255,255,255,.22)") + '"><span><b>' + e(m.nazwyEtapow[et] || et) + ":</b> " + ile[et] + "</span></li>").join("");
+    return glowaKafla("wytwornia") + '<div class="skrot"><div class="licz h">' + m.pomysly.length + '</div><p><b>' + odmiana(m.pomysly.length, "pomysł na grę", "pomysły na gry", "pomysłów na gry") +
+      '</b><span class="tylko-duzy">nie tylko Blocky &amp; Crycket</span></p></div><div class="kropki" aria-hidden="true">' + m.pomysly.slice(0, 24).map((p) => '<i class="' + grupa(p) + '"></i>').join("") +
+      '</div><ul class="legenda tylko-duzy">' + legenda + "</ul>";
+  },
+  plan(m) {
+    const h = m.harm;
+    if (!h) return glowaKafla("plan") + '<div class="skrot"><div class="licz h">' + m.zrobione + '</div><p><b>zadań zrobionych</b><span class="tylko-duzy">z ' + (m.zrobione + m.otwarte) + '</span></p></div><p class="pusto tylko-duzy">Harmonogram pojawi się, gdy w sejfie będzie notatka z terminami.</p>';
+    const d = h.premOd, meta = d ? "premiera robocza " + d.getDate() + "." + (d.getMonth() + 1) : "";
+    return glowaKafla("plan", meta) + (h.doPremiery != null ? '<div class="skrot"><div class="licz h">' + h.doPremiery + '</div><p><b>' + odmiana(h.doPremiery, "dzień do premiery", "dni do premiery", "dni do premiery") +
+      '</b><span class="tylko-duzy">terminy to propozycja, zatwierdzicie je na sesji</span></p></div>' : "") + gantt(h, false, 5);
+  },
+  marketing(m) {
+    const k = m.mkt || {}, n = k.najnowszy, czeka = k.czeka || 0, konta = (k.postiz || {}).konta;
+    const obraz = n && n.miniatura ? plik(n.miniatura) : null;
+    return glowaKafla("marketing") + '<div class="mkt"><div class="telefon">' + (obraz ? '<img src="' + e(obraz) + '" alt="">' : "") + '<span class="graj"></span>' + (n && n.ai ? '<span class="ai">AI</span>' : "") +
+      (n && n.czas_s ? '<span class="czas">0:' + dwie(Math.round(n.czas_s)) + "</span>" : "") + '</div><div class="mkt-prawa"><div class="skrot"><div class="licz h">' + czeka + '</div><p><b>' +
+      odmiana(czeka, "klip czeka", "klipy czekają", "klipów czeka") + '</b><span class="tylko-duzy">na akceptację</span></p></div>' + (n ? '<p class="podpis tylko-duzy">' + e(n.tytul || "") + "</p>" : "") +
+      '<div class="zetony tylko-duzy"><span class="zeton ' + (konta && konta.tiktok ? "" : "pusty") + '">TikTok' + (konta && konta.tiktok ? "" : ": do podłączenia") + '</span><span class="zeton ' + (konta && konta.instagram ? "" : "pusty") + '">Instagram' +
+      (konta && konta.instagram ? "" : ": do podłączenia") + "</span>" + (k.budzet ? '<span class="zeton">Higgsfield <b>' + String(k.budzet.zostalo).replace(".", ",") + " kr.</b></span>" : "") + "</div></div></div>";
+  },
+};
+function odmiana(n, jeden, kilka, wiele) {
+  if (n === 1) return jeden;
+  const d = n % 10, s = n % 100;
+  return d >= 2 && d <= 4 && (s < 12 || s > 14) ? kilka : wiele;
+}
+function glowaKafla(id, meta) {
+  const p = POKOJE[id];
+  return '<div class="glowa"><span class="znaczek">' + ik(p.ik) + "</span><h2>" + p.t + "</h2>" + (meta ? '<span class="meta">' + e(meta) + "</span>" : "") + "<kbd>" + (KOLEJ.indexOf(id) + 1) + "</kbd></div>";
+}
+function rysujPlansze() {
+  plansza.innerHTML = KOLEJ.map((id) => '<section class="pokoj' + (id === stan.otwarty ? " cel" : "") + '" data-id="' + id + '" tabindex="0" role="button" aria-label="' + POKOJE[id].t + ' — otwórz">' + KAFLE[id](stan.m) + "</section>").join("");
+}
+
+// ---------------------------------------------------------------- pokoje (widok po przybliżeniu)
+function glowaPokoju(id, tytul, opis, guzik) {
+  const p = POKOJE[id];
+  return '<div class="sz-glowa"><span class="okruszek">pokój ' + (KOLEJ.indexOf(id) + 1) + " z " + KOLEJ.length + '</span><span class="znaczek">' + ik(p.ik) + '</span><h1 tabindex="-1">' + tytul + "</h1>" + (guzik || "") + "<p>" + opis + "</p></div>";
+}
+const STARY = (widokStary) => "index.html#/" + widokStary;
+const POKOJ = {
+  dzis(m) {
+    const d = new Date();
+    return glowaPokoju("dzis", "Dziś, " + DNI_PELNE[d.getDay()] + " " + d.getDate() + " " + MIESIACE[d.getMonth()], "Jedno spojrzenie: ile czeka na Was, co się zmieniło i co się właśnie robi.",
+      '<button class="guzik" type="button" data-idz="sesja">' + ik("mik") + "Rozstrzygnij w Sesji</button>") +
+      '<div class="dzis-duze">' + obrecz(m) + '<section class="blok"><h3>Czeka na Was <b>' + m.sprawy.length + '</b></h3><div class="obrazki">' +
+      m.dzialy.map((dz) => { const zObrazem = dz.sprawy.filter((s) => s.obraz)[0]; return '<figure class="obrazek" style="--k:' + dz.k + '">' + kadr(zObrazem && zObrazem.obraz, "", "", dz.n === "Raporty" ? "raport" : "pytanie", dz.k) +
+        '<figcaption><span class="jedno">' + e(dz.n) + "</span>" + pipki(dz) + "</figcaption></figure>"; }).join("") + "</div></section></div>" +
+      '<section class="blok"><h3>' + (m.saNowe ? "Nowe od Twojej wizyty" : "Ostatnie raporty") + " <b>" + m.nowosci.length + '</b></h3><div class="obrazki">' +
+      m.nowosci.map((n) => '<figure class="obrazek">' + kadr(n.obraz, "", '<span class="plakat ld">' + n.g + "</span>") + '<figcaption><span class="jedno">' + e(n.t) + "</span></figcaption></figure>").join("") + "</div></section>" +
+      '<div class="kolumny dwie"><section class="blok"><h3>Teraz się robi <b>' + m.prace.length + "</b></h3>" + (m.prace.length ? m.prace.map((p) => pracaKarta(p, true)).join("") : '<p class="pusto">Żadna praca nie jest teraz zgłoszona.</p>') + "</section>" +
+      '<section class="blok"><h3>Pilne zadania <b>' + m.pilne.length + '</b></h3><ul class="lista-pilne">' + (m.moje.length ? m.moje : m.pilne).slice(0, 5).map((z) => "<li>" + e(skroc(czysty(z.tekst_md), 150)) + "</li>").join("") +
+      '</ul><a class="lacze" href="' + STARY("pytania") + '">Wszystkie zadania i pytania w dotychczasowym widoku</a></section></div>';
+  },
+  sesja(m) {
+    if (!m.sprawy.length) return glowaPokoju("sesja", "Sesja", "Nic nie czeka na decyzję. Rozmowę głosową otworzysz w dotychczasowym widoku.", '<a class="guzik" href="' + STARY("sesja") + '">' + ik("mik") + "Rozmowa głosowa</a>");
+    if (stan.sprawa >= m.sprawy.length) stan.sprawa = 0;
+    const s = m.sprawy[stan.sprawa];
+    const odcinki = m.sprawy.map((x, i) => '<i class="' + (i === stan.sprawa ? "teraz" : "") + '" style="--k:' + (KOLOR_DZIALU[x.dzial] || "var(--fiolet)") + '"></i>').join("");
+    const szyna = m.dzialy.map((dz) => '<button type="button" class="dzial' + (dz.n === s.dzial ? " teraz" : "") + '" style="--k:' + dz.k + '" data-sprawa="' + m.sprawy.indexOf(dz.sprawy[0]) + '"><span>' + e(dz.n) + "</span>" + pipki(dz) +
+      '</button><div class="pozycje" style="--k:' + dz.k + '">' + dz.sprawy.map((x) => '<span class="' + (x === s ? "teraz" : "") + '" data-sprawa="' + m.sprawy.indexOf(x) + '">' + e(skroc(x.tytul, 34)) + "</span>").join("") + "</div>").join("");
+    const blokada = STATYCZNY ? ' disabled title="Podgląd tylko do czytania — decyzje w panelu na komputerze"' : "";
+    const akcje = (s.typ === "raport" ? '<button type="button" class="guzik" data-decyzja="zaakceptowane"' + blokada + '>Akceptuję</button><button type="button" class="guzik drugi" data-decyzja="do_poprawy"' + blokada + ">Do poprawy</button>"
+      : '<a class="guzik drugi" href="' + STARY("pytania") + '">Odpowiedz pisemnie</a>') + '<button type="button" class="guzik drugi" data-krok="1">Dalej</button>';
+    return glowaPokoju("sesja", "Sesja", "Agent prowadzi Was po kolei: pokazuje zdjęcie albo pytanie, a Wy decydujecie. Głos agenta i akceptacja słowem są w budowie.",
+      '<a class="guzik" href="' + STARY("sesja") + '">' + ik("mik") + "Rozmowa głosowa</a>") +
+      '<div class="ses-pasek"><span class="mono">sprawa ' + (stan.sprawa + 1) + " z " + m.sprawy.length + '</span><div class="odcinki">' + odcinki + "</div></div>" +
+      '<div class="ses"><div class="szyna wielka">' + szyna + '</div><div class="scena wielka">' + scenaKadr(s, m, true) + '<div class="mowi">' + kula("mala") + "<p>„" + e(kwestia(s)) + "”</p></div>" +
+      '<div class="akcje">' + akcje + '</div><div class="powiedz">strzałki ↑ ↓ na klawiaturze przechodzą między sprawami</div></div>' +
+      '<div class="blok" style="gap:16px"><section class="blok"><h3>' + (s.typ === "raport" ? "Co się zmieniło" : "O co chodzi") + '</h3><p class="tresc-sprawy">' + e(skroc(s.opis, 900)) + "</p>" +
+      (s.typ === "raport" ? '<span class="mono">' + e(s.autor || "") + " · " + godzina(s.czas) + "</span>" : '<span class="mono">pytanie ' + s.nr + " · odpowiada: " + NAZWA_OSOBY[s.osoba] + "</span>") + "</section></div></div>";
+  },
+  wytwornia(m) {
+    const kl = (p) => (/prototyp|test|publiczna/.test(p.etap) ? "b" : p.etap === "ocena" ? "p" : "");
+    return glowaPokoju("wytwornia", "Wytwórnia", "Pomysły na kolejne gry, oceniane tą samą kartą. Stąd pomysł trafia do prototypu, a prototyp do budowy.",
+      '<a class="guzik" href="' + STARY("wytwornia") + '">' + ik("plus") + "Otwórz Wytwórnię</a>") +
+      '<div class="karty">' + m.pomysly.map((p) => '<a class="karta" style="text-decoration:none;color:inherit" href="' + STARY("wytwornia") + '"><span class="etap ' + kl(p) + '">' + e(m.nazwyEtapow[p.etap] || p.etap || "pomysł") +
+        "</span><strong>" + e(p.nazwa) + "</strong>" + (p.zdanie ? '<span class="podpis">' + e(skroc(p.zdanie, 110)) + "</span>" : "") + (p.ocena_agenta != null ? '<span class="ocena">ocena agenta: ' + p.ocena_agenta + " / 30</span>" : "") + "</a>").join("") + "</div>";
+  },
+  plan(m) {
+    const h = m.harm, razem = m.zrobione + m.otwarte;
+    return glowaPokoju("plan", "Plan gry", h && h.premOd ? "Harmonogram do roboczej premiery: co kiedy się kończy i kto to prowadzi." : "Postęp zadań. Harmonogram pojawi się, gdy w sejfie będzie notatka z terminami.") +
+      (h ? gantt(h, true) + '<div class="g-opis mono"><span><i class="znak-teraz"></i>teraz</span><span><i class="znak-termin"></i>termin końca</span><span><i class="znak-prem"></i>okno premiery</span><span>P = Paweł · K = Karol · A = agent</span></div>' +
+        '<div class="pole puste">Terminy pochodzą z notatki „Harmonogram” w sejfie. To propozycja agenta — zmienicie ją na sesji albo wprost w tabeli tej notatki.</div>' : "") +
+      '<div class="kolumny dwie"><section class="blok"><h3>Zadania</h3><div class="duza">' + m.zrobione + " <span>z " + razem + ' zrobionych</span></div><div class="postep"><i style="width:' + (razem ? ((m.zrobione / razem) * 100).toFixed(1) : 0) + '%"></i></div>' +
+      '<a class="lacze" href="' + STARY("pytania") + '">Zadania, decyzje i dziennik w dotychczasowym widoku</a></section>' +
+      '<section class="blok"><h3>Pilne <b>' + m.pilne.length + '</b></h3><ul class="lista-pilne">' + m.pilne.slice(0, 5).map((z) => "<li>" + e(skroc(czysty(z.tekst_md), 150)) + "</li>").join("") + "</ul></section></div>";
+  },
+  marketing(m) {
+    const k = m.mkt || {}, n = k.najnowszy, obraz = n && n.miniatura ? plik(n.miniatura) : null;
+    return glowaPokoju("marketing", "Marketing", "Klipy do akceptacji i budżet generowania. Montaż, opisy i publikacja są w dotychczasowym widoku.", '<a class="guzik" href="' + STARY("marketing") + '">' + ik("klip") + "Otwórz studio klipów</a>") +
+      '<div class="kolumny dwie"><section class="blok"><h3>Czeka na akceptację <b>' + (k.czeka || 0) + "</b></h3>" + (n ? '<div class="wiersz" style="align-items:flex-start;gap:22px;flex-wrap:nowrap"><div class="telefon duzy">' + (obraz ? '<img src="' + e(obraz) + '" alt="">' : "") +
+        '<span class="graj"></span></div><div class="blok"><div class="tresc"><strong>' + e(n.tytul || "") + "</strong><small>" + e(n.stan_opis || "") + "</small></div></div></div>" : '<p class="pusto">Żaden klip nie czeka.</p>') + "</section>" +
+      '<div class="blok" style="gap:26px"><section class="blok"><h3>Konta</h3><div class="pole puste">' + ((k.postiz || {}).konta ? "Konta są podłączone." : "TikTok i Instagram nie są jeszcze podłączone. Do tego czasu klipy wgrywacie ręcznie z paczki.") + "</div></section>" +
+      (k.budzet ? '<section class="blok"><h3>Budżet generowania w tym tygodniu</h3><div class="duza">' + String(k.budzet.zostalo).replace(".", ",") + " <span>z " + k.budzet.limit + " kr. zostało</span></div></section>" : "") + "</div></div>";
+  },
+};
+
+// ---------------------------------------------------------------- kamera i nawigacja
+function pokoj(id) { return plansza.querySelector('[data-id="' + id + '"]'); }
+function ustawHash(id) { try { if (location.hash.slice(1) !== id) location.hash = id; } catch (err) { /* nic */ } }
+function sasiedni(id, krok) { const i = KOLEJ.indexOf(id); return KOLEJ[(i + krok + KOLEJ.length) % KOLEJ.length]; }
+function odswiezNawigacje() {
+  mapka.querySelectorAll("button").forEach((b) => b.setAttribute("aria-current", stan.otwarty ? String(b.dataset.do === stan.otwarty) : "false"));
+  if (!stan.otwarty) return;
+  [[sasiadL, -1], [sasiadP, 1]].forEach(([b, krok]) => { const id = sasiedni(stan.otwarty, krok); b.dataset.do = id; b.querySelector("span").textContent = POKOJE[id].t; b.setAttribute("aria-label", "Przejdź: " + POKOJE[id].t); });
+}
+function celuj(id) {
+  const k = pokoj(id), v = widok.getBoundingClientRect();
+  const s = Math.max(v.width / k.offsetWidth, v.height / k.offsetHeight);
+  plansza.style.transform = "translate(" + (v.width / 2 - (k.offsetLeft + k.offsetWidth / 2) * s) + "px," + (v.height / 2 - (k.offsetTop + k.offsetHeight / 2) * s + przewijak.scrollTop) + "px) scale(" + s + ")";
+}
+function celujOdRazu(id) { plansza.style.transition = "none"; celuj(id); void plansza.offsetWidth; plansza.style.transition = ""; }
+function pokaz(id, bezFokusu) {
+  const przewiniecie = bezFokusu ? szczegol.scrollTop : 0;
+  szczegol.style.setProperty("--h", POKOJE[id].h);
+  szczegol.innerHTML = '<div class="sz">' + POKOJ[id](stan.m) + "</div>";
+  szczegol.hidden = false;
+  szczegol.scrollTop = przewiniecie;
+  requestAnimationFrame(() => szczegol.classList.add("widac"));
+  const h = szczegol.querySelector("h1");
+  if (h && !bezFokusu) h.focus({ preventScroll: true });
+}
+function otworz(id, odRazu) {
+  if (!POKOJE[id] || stan.otwarty === id || !stan.m) return;
+  const bylo = stan.otwarty, moje = ++stan.licznik, plynnie = CZAS && !odRazu;
+  stan.otwarty = id;
+  document.body.classList.add("w-pokoju");
+  plansza.classList.add("lot");
+  plansza.querySelectorAll(".pokoj").forEach((x) => x.classList.toggle("cel", x.dataset.id === id));
+  odswiezNawigacje();
+  ustawHash(id);
+  if (!plynnie) { celujOdRazu(id); pokaz(id); return; }
+  szczegol.classList.remove("widac");
+  setTimeout(() => {
+    if (moje !== stan.licznik) return;
+    szczegol.hidden = true;
+    celuj(id);
+    setTimeout(() => { if (moje === stan.licznik) pokaz(id); }, CZAS - 90);
+  }, bylo ? 140 : 0);
+}
+function zamknij() {
+  if (!stan.otwarty) return;
+  const id = stan.otwarty, moje = ++stan.licznik;
+  stan.otwarty = null;
+  szczegol.classList.remove("widac");
+  odswiezNawigacje();
+  ustawHash("");
+  setTimeout(() => {
+    if (moje !== stan.licznik) return;
+    szczegol.hidden = true;
+    document.body.classList.remove("w-pokoju");
+    plansza.classList.remove("lot");
+    plansza.style.transform = "";
+    const k = pokoj(id);
+    if (k) k.focus({ preventScroll: true });
+  }, CZAS ? 150 : 0);
+}
+function ustawSprawe(i) {
+  const n = stan.m.sprawy.length;
+  if (!n) return;
+  stan.sprawa = ((i % n) + n) % n;
+  if (stan.otwarty === "sesja") pokaz("sesja", true);
+}
+async function decyzja(wartosc) {
+  const s = stan.m.sprawy[stan.sprawa];
+  if (!s || s.typ !== "raport" || STATYCZNY) return;
+  try {
+    await api("/api/raporty/" + enc(s.id) + "/decyzja", { metoda: "POST", cialo: { wartosc: wartosc } });
+    grzanka(wartosc === "zaakceptowane" ? "Zaakceptowane: " + s.tytul : "Do poprawy: " + s.tytul);
+    await odswiez(true);
+  } catch (err) { grzanka(err.message || "Nie udało się zapisać decyzji.", true); }
+}
+
+// ---------------------------------------------------------------- pasek, taśma, odświeżanie
+function rysujPasek(d) {
+  const lista = ((d.konf || {}).gry || {}).lista || [];
+  $("gry").innerHTML = [{ id: "wszystkie", nazwa: "Wszystko" }].concat(lista.filter((g) => g.stan === "aktywna" || g.id === stan.gra)).map((g) =>
+    '<button type="button" data-gra="' + e(g.id) + '" aria-pressed="' + (g.id === stan.gra) + '">' + e(g.nazwa) + "</button>").join("");
+  const ja = (d.ja || {}).kto || "", obecni = ((d.obec || {}).panel || []).filter((o) => o.kto && o.kto !== ja).slice(0, 3);
+  $("ludzie").innerHTML = (ja ? '<div class="osoba"><i class="awatar">' + e(inicjal(ja)) + "</i><span><strong>" + e(ja.split(" ")[0]) + "</strong> · tutaj</span></div>" : "") +
+    obecni.map((o) => '<div class="osoba"><i class="awatar" style="--pierscien:var(--fiolet)">' + e(inicjal(o.kto)) + "</i><span><strong>" + e(String(o.kto).split(" ")[0]) + "</strong> · w panelu</span></div>").join("");
+  $("tryb-czytania").hidden = !STATYCZNY;
+}
+function rysujTasme(m) {
+  const pozycje = m.raportyOstatnie.map((r) => "<span><b>" + godzina(r.czas) + "</b><em>" + e(String(r.kto || "").replace(/Claude(?: Code)?/, "agent")) + "</em>" + e(r.tytul) + "</span>").join("");
+  $("tor").innerHTML = pozycje ? pozycje + pozycje : "<span>Brak nowych zdarzeń.</span>";
+}
+function tyk() { const d = new Date(); $("zegar").textContent = dwie(d.getHours()) + ":" + dwie(d.getMinutes()); }
+async function odswiez(wymus) {
+  const d = await wczytaj();
+  if (!d.plan && !d.raporty) { if (!stan.d) $("laduje").textContent = "Nie udało się wczytać danych panelu."; return; }
+  const odcisk = JSON.stringify([d.plan && d.plan.wersje, d.raporty, d.prace, d.mkt, (d.harm || {}).zmieniono, (d.obec || {}).panel]);
+  if (!wymus && odcisk === stan.odcisk) return;
+  stan.odcisk = odcisk;
+  stan.d = d;
+  stan.m = zbuduj(d);
+  if (stan.sprawa >= stan.m.sprawy.length) stan.sprawa = 0;
+  rysujPasek(d);
+  rysujPlansze();
+  rysujTasme(stan.m);
+  $("laduje").hidden = true;
+  if (stan.otwarty) { plansza.classList.add("gotowa"); celujOdRazu(stan.otwarty); pokaz(stan.otwarty, true); }
+  setTimeout(() => plansza.classList.add("gotowa"), 1200);
+}
+
+// ---------------------------------------------------------------- zdarzenia
+plansza.addEventListener("click", (ev) => { const k = ev.target.closest(".pokoj"); if (k) otworz(k.dataset.id); });
+plansza.addEventListener("keydown", (ev) => {
+  if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList.contains("pokoj")) { ev.preventDefault(); otworz(ev.target.dataset.id); }
+});
+plansza.addEventListener("pointermove", (ev) => {
+  const k = ev.target.closest(".pokoj");
+  if (!k || stan.otwarty) return;
+  const r = k.getBoundingClientRect();
+  k.style.setProperty("--mx", ev.clientX - r.left + "px");
+  k.style.setProperty("--my", ev.clientY - r.top + "px");
+});
+szczegol.addEventListener("click", (ev) => {
+  const idz = ev.target.closest("[data-idz]"), sprawa = ev.target.closest("[data-sprawa]"), dec = ev.target.closest("[data-decyzja]"), krok = ev.target.closest("[data-krok]");
+  if (idz) otworz(idz.dataset.idz);
+  else if (dec) decyzja(dec.dataset.decyzja);
+  else if (krok) ustawSprawe(stan.sprawa + Number(krok.dataset.krok));
+  else if (sprawa) ustawSprawe(Number(sprawa.dataset.sprawa));
+});
+$("wstecz").addEventListener("click", zamknij);
+mapka.addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) otworz(b.dataset.do); });
+[sasiadL, sasiadP].forEach((b) => b.addEventListener("click", () => otworz(b.dataset.do)));
+$("gry").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button");
+  if (!b || b.dataset.gra === stan.gra) return;
+  stan.gra = b.dataset.gra;
+  try { localStorage.setItem("bc.v2.gra", stan.gra); } catch (err) { /* nic */ }
+  stan.sprawa = 0;
+  odswiez(true);
+});
+document.addEventListener("keydown", (ev) => {
+  if (ev.altKey || ev.ctrlKey || ev.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test((ev.target && ev.target.tagName) || "")) return;
+  if (ev.key === "Escape") zamknij();
+  else if (/^[1-5]$/.test(ev.key)) otworz(KOLEJ[Number(ev.key) - 1]);
+  else if (stan.otwarty && ev.key === "ArrowLeft") otworz(sasiedni(stan.otwarty, -1));
+  else if (stan.otwarty && ev.key === "ArrowRight") otworz(sasiedni(stan.otwarty, 1));
+  else if (stan.otwarty === "sesja" && (ev.key === "ArrowDown" || ev.key === "ArrowUp")) { ev.preventDefault(); ustawSprawe(stan.sprawa + (ev.key === "ArrowDown" ? 1 : -1)); }
+});
+window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (POKOJE[id]) otworz(id); else zamknij(); });
+window.addEventListener("resize", () => { if (stan.otwarty) celujOdRazu(stan.otwarty); });
+
+// ---------------------------------------------------------------- start
+(async function start() {
+  try {
+    stan.wizyta = localStorage.getItem("bc.v2.wizyta");
+    stan.gra = localStorage.getItem("bc.v2.gra") || "wszystkie";
+  } catch (err) { /* prywatne okno: bez pamięci */ }
+  tyk();
+  setInterval(tyk, 20000);
+  await odswiez(true);
+  const zHasha = location.hash.slice(1);
+  if (POKOJE[zHasha]) otworz(zHasha, true);
+  setTimeout(() => { try { localStorage.setItem("bc.v2.wizyta", new Date().toISOString()); } catch (err) { /* nic */ } }, 45000);
+  if (!STATYCZNY) setInterval(() => { if (!document.hidden) odswiez(false); }, 60000);
+})();
