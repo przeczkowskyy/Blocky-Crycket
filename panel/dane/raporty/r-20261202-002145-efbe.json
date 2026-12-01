@@ -1,0 +1,19 @@
+{
+ "id": "r-20261202-002145-efbe",
+ "tytul": "Koty klas w walce: Wojownik i Zwiadowca walczą jako koty",
+ "opis_md": "**D-207, etap 2 (wariant A).** Wojownik i Zwiadowca walczą teraz **kotem rasy gracza** — tym samym sposobem co Mag od 29.11: szkielet Kota-Maga, bryły rasy przeniesione na kości, broń ze świata w łapie (kij z kamieniem, proca; broń od kowala — jak u Maga). Ludzcy aktorzy Rycerza i Zwiadowcy zostają w repo, w grze ich nie ma.\n\n**Nowe klipy (kodem, bez Blendera):**\n- Wojownik: cięcie, „Cięcie” (poziome), „Miażdżący cios” (wyskok i uderzenie z góry), „Kamienna skóra” (tupnięcie), blok = parada kijem (tarczy nie ma).\n- Zwiadowca: szybki cios procą, „Uderzenie z góry”, „Zatruta strzała” (kot staje bokiem i naciąga procę), „Skupienie”.\n- Wspólne z Kotem-Magiem: radość, unik, trafienie, upadek (broń wypada z łapy).\n\nLiczby walki, silnik i choreografie bez zmian — podmieniony tylko aktor i klipy.\n\n**Co sprawdzone danymi z gry (Play, znacznik próby — zapis nietknięty):** 4 walki w Lesie ze Slime'em (Wojownik i Zwiadowca, rasy Człowiek, Elf, Mroczny elf): aktor ma kocie kości (ogon, uszy), bryły rasy, broń przyspawaną w łapie; zagrały klipy ataku, bloku, umiejętności, trafienia, uniku, radości i upadku; wynik na ekranie = wynik serwera (3 wygrane, 1 przegrana), bez niezgodności many i pasków; wszystkie klipy obu kotów odegrane ręcznie z właściwą długością; konsola bez błędów. Edit: 7 ras × 3 klasy — bryły i broń na miejscu.\n\n**Co obrazem:** widok w tle rysował 15 kl./s, więc są zrzuty z 2 walk w Lesie (scena wstrzymana i przewijana): Kot-Wojownik rasy Człowiek z kijem — spoczynek, cięcie, „Cięcie”; Kot-Zwiadowca rasy Elf z procą — spoczynek, cios, „Uderzenie z góry”. Pozostałe klipy (blok, unik, upadek, strzał, skupienie, miażdżący cios, kamienna skóra) — sprawdzone tylko danymi. Miejsce zapisane (wersja 767), nieopublikowane.\n\n**Do decyzji / dalej:** czy w walce ma być widać strój z zestawów kota (dziś — jak u Maga — kot rasy z bronią); łuk od kowala Zwiadowca trzyma w lewej łapie, a strzał gra procą (do etapu 3). Status: propozycja.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-02T00:21:45+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/TestWalki2",
+   "etykieta": "Walka (TestWalki2)"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
