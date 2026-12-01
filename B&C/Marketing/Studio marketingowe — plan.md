@@ -44,7 +44,7 @@ Akceptacja w panelu spełnia zasadę „publikuje człowiek” ([[00 Marketing]]
 
 ## Co musi zrobić Karol (raz)
 - [ ] Założyć konto TikTok i Instagram pod nazwą BLOCKY & CRYCKET. Instagram jako konto profesjonalne, połączone ze stroną na Facebooku — tylko wtedy Postiz dołącza audio Instagrama.
-- [ ] Bio (propozycja): „AI streamers react to BLOCKY & CRYCKET — the Roblox game we're making 🐱”.
+- [ ] Nazwa, uchwyt, bio i zdjęcie profilowe: gotowe do wklejenia w [[Konta — zestaw startowy]]; potem rozgrzewanie i kalendarz z [[Plan treści — pierwsze dwa tygodnie]].
 - [ ] Postiz Cloud (plan od 29 $/mies., 7 dni próby): podłączyć oba konta, wygenerować klucz API (Settings → Developers → Public API) i wkleić go w zakładce Marketing **przy komputerze z panelem** (nie na czat — zostaje tylko w konfiguracji lokalnej).
 - [ ] Doładować Higgsfield (konto CLI; 1.12 było 42,45 kr.).
 

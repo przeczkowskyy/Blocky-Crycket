@@ -21,6 +21,8 @@ tags: [marketing, hub]
 - [[Studio marketingowe — plan]] — jak działa studio, co zrobić raz, stan wdrożenia.
 - [[Formaty klipów]] — trzy filary treści, poprzeczka jakości, haki, kadencja.
 - [[Seria z historią — Zamknięte bramy (propozycja)]] — seria filmowa, odcinek pilotażowy, sposób produkcji i koszt.
+- [[Konta — zestaw startowy]] — nazwa, uchwyt, bio i zdjęcie profilowe do wklejenia, rozgrzewanie kont.
+- [[Plan treści — pierwsze dwa tygodnie]] — kalendarz klipów, lista nagrań z gry, propozycja dziennika twórców.
 - [[Obsada wirtualnych streamerów]] — pula postaci AI i gotowe reakcje.
 - [[Wyniki klipów]] — liczby i decyzje po próbie.
 - [[Konto klipów z wirtualnymi streamerami — pomysł]] — pomysł Karola z 21.11 z oceną agenta.
