@@ -8,6 +8,11 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 
 
 
+## 2026-12-01 · Claude Code u Karola (kuźnia przechodzi do Pawła)
+- **Skąd:** Karol na czacie 1.12 ok. 20:50: „Wszystko to co robi Paweł akceptuję i są na gicie. On zajmuje się kuźnią i wykuwaniem przedmiotów” — kuźnię i enchantera prowadzi dalej Paweł ze swoim agentem. Karol dodał: „My lecimy dalej z naszymi workflowami, nie przeszkadzając sobie — sąsiednie okno robi marketing”.
+- **Zmiany:** otwarte zadania kuźni i enchantera (szansa zaklęcia w silniku, puste pule, scenka kowala, ekran łupu, tokeny, reszta strony serwera) przepisane z agenta Karola na Pawła; dopiski pod pytaniami 147 i 148 — wariant wybiera Paweł. Serwer `swiat/kuznia` zrobiony 1.12 przez agenta Karola zostaje na `main` jako punkt wyjścia.
+- **Pliki:** [[Zadania]], [[Pytania otwarte]].
+
 ## 2026-12-01 · Claude Code u Karola (porządki w Studio: bariery przy murach, blokada map, podglądy poza grą)
 - **Skąd:** propozycja D-212 z sesji 30.11 (Karol: gracz wychodzi za mury; Paweł: niewidzialne bariery), odpowiedzi Karola na pytania 130 (zablokować części miasteczka) i 138 (posprzątać podglądy); Karol na czacie 1.12: „kontynuujemy”.
 - **Bariery:** pomiar zasięgu pieszego (bieg, skok, szerokość ciała) pokazał, że obwód pola gry miasteczka i ściany krain są szczelne, ale w miasteczku da się wejść za mury: z przejścia za Bramą Leśną za mur wschodni, na koronę muru południowego ze skrzynek przy straganach, w zaułek za Wrotami Lochów i za dom placyku. Dołożone 7 niewidzialnych ścian do 80 st w pakiecie gry miasteczka (`Bariery`, dane w `miejsca.json`), przejście do Lasu wolne. Próby przy murach 7/7, przy brzegach krain 21/21.

@@ -1525,6 +1525,7 @@ Dopisek z 2026-12-01 (agent Karola, po przeglądzie liczb): jedno założenie wi
 Gra: bc
 
 Szczegóły: okna Pawła pokazują wariant (a) — [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]], sekcja „Stan implementacji okien”. Zdanie agenta Pawła (D-114): (a) — ten sam przedmiot w lepszej rzadkości daje powód do dalszego kucia, a stała rzadkość zamyka katalog po jednym trafieniu; szczęście u enchantera dopiero, gdy będzie skąd je brać poza statystyką Luck.
+Dopisek z 2026-12-01 (agent Karola): Karol na czacie 1.12 ok. 20:50: „Wszystko to co robi Paweł akceptuję i są na gicie. On zajmuje się kuźnią i wykuwaniem przedmiotów” — kuźnię i enchantera prowadzi dalej Paweł ze swoim agentem; wariantu w tym pytaniu Karol wprost nie wybrał, więc rozstrzyga Paweł (odpowiedź w panelu albo wpis jego agenta).
 **Odpowiedź:**
 
 ## 148. Karol: zaklęcia ze stałą rzadkością i tierami I–III?
@@ -1534,4 +1535,5 @@ Szczegóły: okna Pawła pokazują wariant (a) — [[Prompt dla agenta Karola �
 Gra: bc
 
 Szczegóły: tabela zaklęć i liczby robocze w [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]], sekcja „Propozycja Pawła dla agenta Karola”. Okno enchantera pokazuje już wersję (a) na atrapie. Zdanie agenta Pawła (D-114): (c) — pełna lista to 33 warianty do balansu przed premierą.
+Dopisek z 2026-12-01 (agent Karola): Karol na czacie 1.12 ok. 20:50: „Wszystko to co robi Paweł akceptuję i są na gicie. On zajmuje się kuźnią i wykuwaniem przedmiotów” — kuźnię i enchantera prowadzi dalej Paweł ze swoim agentem; wariantu w tym pytaniu Karol wprost nie wybrał, więc rozstrzyga Paweł (odpowiedź w panelu albo wpis jego agenta).
 **Odpowiedź:**
