@@ -6,6 +6,7 @@ import { Rozmowa, mozliwosci } from "../wspolne/rozmowa.js";
 import "./tlo3d.js";
 import { ustawZrodloKuli } from "./kula3d.js";
 import * as przewodnik from "./przewodnik.js";
+import * as wspolny from "./pokoj.js";
 
 const BEZ_ZAPISU = STATYCZNY && window.BC_CHMURA !== true;       // lustro tylko do czytania; w chmurze zapis idzie do skrzynki
 
@@ -319,7 +320,7 @@ const POKOJ = {
           : '<button type="button" class="guzik" data-odpowiedz' + blokada + ">Zapisz</button>") + "</div>" +
         '<button type="button" class="strzalka p" data-krok="1" aria-label="Następna sprawa">' + ik("wstecz") + "</button></div>";
     }
-    return '<div class="scena-przewodnika">' + (STATYCZNY ? "" : '<div class="sp-rozmowa" id="rozmowa">' + trescRozmowy() + "</div>") +
+    return '<div class="scena-przewodnika"><div class="sp-rozmowa" id="rozmowa">' + (wspolny.dostepny() ? trescWspolnej() : STATYCZNY ? "" : trescRozmowy()) + "</div>" +
       '<div class="sp-srodek">' + kula("wielka") + '<span class="sp-stan" id="sp-stan"></span><p class="sp-napis" id="sp-napis" aria-live="polite"></p><small class="sp-ty" id="sp-ty"></small>' +
       '<button class="guzik" type="button" data-prowadz>' + ik("mik") + napisPrzyciskuAgenta() + "</button></div>" +
       '<div class="sp-dol"><div id="czeka"></div><div id="zdanie"></div>' + karta + '<details class="prywatnosc"><summary>Prywatność głosu</summary><p>' +
@@ -479,7 +480,7 @@ function trescRozmowy() {
 function panelRozmowy() {
   return STATYCZNY ? "" : '<section class="blok"><h3>Rozmowa</h3><div class="pole" id="rozmowa">' + trescRozmowy() + "</div></section>";
 }
-function odswiezRozmowe() { const k = $("rozmowa"); if (k) k.innerHTML = trescRozmowy(); }
+function odswiezRozmowe() { const k = $("rozmowa"); if (k) k.innerHTML = wspolny.dostepny() ? trescWspolnej() : trescRozmowy(); }
 async function rozmowaAkcja(co) {
   try {
     if (co === "dolacz") {
@@ -587,6 +588,7 @@ async function poprosOZdanie() {
 
 // ---------------------------------------------------------------- wspólna scena: ta sama sprawa i odliczanie u obu osób
 async function wyslijScene(zmiana) {
+  wspolny.pokazInnym(zmiana);                                      // wspólny pokój: druga osoba widzi to samo
   if (STATYCZNY || stan.scena.jest === false) return;
   try {
     const s = await api("/api/sesje/scena", { metoda: "POST", cialo: zmiana, czas: 8000 });
@@ -797,24 +799,24 @@ function rysujDok() {
   const dok = $("dok");
   if (!dok) return;
   const p = stan.przew, t = przewodnik.trybRozmowy(), akt = przewodnik.aktywny();
-  dok.hidden = !p.dostepny && !akt;
+  const gosc = !akt && wspolny.wPokoju(), prowadzacy = wspolny.inni().find((o) => o.prowadzi);   // gość: jest w rozmowie, a przewodnik działa u drugiej osoby
+  dok.hidden = !p.dostepny && !akt && !wspolny.dostepny();
   dok.dataset.tryb = t;
-  $("dok-tytul").textContent = t === "laczy" ? "Łączę…" : t === "mowi" ? "Przewodnik mówi" : t === "slucha" ? (p.wyciszony ? "Mikrofon wyciszony" : "Słucham") : "Przewodnik";
-  $("dok-napis").textContent = akt ? p.agent || "…" : "Poprowadzę Cię głosem po całym panelu.";
+  $("dok-tytul").textContent = gosc ? (prowadzacy ? "Przewodnik u: " + prowadzacy.kto : "W rozmowie") : t === "laczy" ? "Łączę…" : t === "mowi" ? "Przewodnik mówi" : t === "slucha" ? (p.wyciszony ? "Mikrofon wyciszony" : "Słucham") : "Przewodnik";
+  $("dok-napis").textContent = akt ? p.agent || "…" : gosc ? (wspolny.polaczony() ? "Słyszycie się nawzajem." : "Czekam na drugą osobę…") : "Poprowadzę Cię głosem po całym panelu.";
   $("dok-ty").textContent = akt && p.ty ? "Ty: " + p.ty : "";
-  $("dok-start").querySelector("span").textContent = akt ? "Zakończ" : "Rozmawiaj";
-  $("dok-start").classList.toggle("drugi", akt);
-  $("dok-cisza").hidden = !akt;
+  $("dok-start").querySelector("span").textContent = akt || gosc ? "Zakończ" : wspolny.rozmowca() ? "Dołącz" : "Rozmawiaj";
+  $("dok-start").classList.toggle("drugi", akt || gosc);
+  $("dok-cisza").hidden = !(akt || gosc);
   $("dok-cisza").textContent = p.wyciszony ? "Włącz mikrofon" : "Wycisz";
   const scStan = $("sp-stan"), scNapis = $("sp-napis"), scTy = $("sp-ty");               // te same napisy na środku pokoju Sesja
-  if (scStan) scStan.textContent = akt ? $("dok-tytul").textContent : "";
-  if (scNapis) scNapis.textContent = akt ? p.agent || "" : "";
+  if (scStan) scStan.textContent = akt || gosc ? $("dok-tytul").textContent : "";
+  if (scNapis) scNapis.textContent = akt ? p.agent || "" : gosc ? $("dok-napis").textContent : "";
   if (scTy) scTy.textContent = akt && p.ty ? "Ty: " + p.ty : "";
   document.body.classList.toggle("z-dokiem", !dok.hidden);
   document.body.classList.toggle("przewodnik-aktywny", akt);
   if (akt || t === "wyl") document.body.classList.toggle("agent-mowi", t === "mowi");
 }
-const napisPrzyciskuAgenta = () => (stan.przew.dostepny ? (przewodnik.aktywny() ? "Zakończ rozmowę" : "Rozmawiaj z przewodnikiem") : stan.prowadzi ? "Zatrzymaj agenta" : "Agent prowadzi: włącz");
 function panelPrzewodnika() {
   return '<section class="blok"><h3>Przewodnik</h3><div class="pole"><span class="podpis">' + (przewodnik.aktywny() ? "Rozmowa trwa — mów normalnie. Zapisuję dopiero po Twoich słowach, z odliczaniem na cofnięcie."
     : "Prowadzi głosem przez sprawy i pokoje. Zaczyna od razu od pierwszej sprawy.") + '</span><div id="napisy" class="napisy"></div><div id="czeka"></div><div id="zdanie"></div>' +
@@ -857,6 +859,8 @@ async function przewodnikStart() {
       naBlad: (k) => grzanka("Przewodnik: " + skroc(k, 160), true),
       naKoniec: (powod) => {
         ustawGlos(stan.glos, true);
+        wspolny.ustawProwadzenie(false);
+        zepnijPokojZPrzewodnikiem();
         if (powod) grzanka("Rozmowa z przewodnikiem przerwana: " + skroc(powod, 140), true);
         rysujDok();
         if (stan.otwarty === "sesja") pokaz("sesja", true);
@@ -869,7 +873,78 @@ async function przewodnikStart() {
     rysujDok();
   }
 }
-function przelaczPrzewodnika() { if (przewodnik.aktywny()) przewodnik.stop(); else przewodnikStart(); }
+// ---------------------------------------------------------------- wspólny pokój (pokoj.js): obie osoby w jednej rozmowie z przewodnikiem
+let odlaczGlos = null, odlaczWysylke = null;
+const agentGdzies = () => przewodnik.aktywny() || wspolny.inni().some((o) => o.prowadzi);
+function zepnijPokojZPrzewodnikiem() {                          // tam, gdzie działa przewodnik: druga osoba go słyszy i jest przez niego słyszana
+  if (odlaczGlos) { odlaczGlos(); odlaczGlos = null; }
+  if (odlaczWysylke) { odlaczWysylke(); odlaczWysylke = null; }
+  if (!przewodnik.aktywny() || !wspolny.wPokoju()) return;
+  const glos = wspolny.glosDrugiejOsoby(), agent = przewodnik.strumienAgenta();
+  if (glos) odlaczGlos = przewodnik.dolozGlos(glos);
+  if (agent) odlaczWysylke = wspolny.dolozDoWysylki(agent);
+}
+function napisPrzyciskuAgenta() {
+  if (!stan.przew.dostepny && !wspolny.dostepny()) return stan.prowadzi ? "Zatrzymaj agenta" : "Agent prowadzi: włącz";
+  if (wspolny.wPokoju()) return agentGdzies() ? "Zakończ rozmowę" : "Włącz przewodnika";
+  if (przewodnik.aktywny()) return "Zakończ rozmowę";
+  return wspolny.rozmowca() ? "Dołącz do rozmowy" : "Rozmawiaj z przewodnikiem";
+}
+function trescWspolnej() {                                      // kto jest w panelu i w rozmowie
+  const wR = wspolny.wPokoju(), lista = (wR ? [{ kto: wspolny.jestem(), w_rozmowie: true, ja: true }] : []).concat(wspolny.inni());
+  return '<div class="zetony">' + lista.map((o) => '<span class="zeton' + (o.w_rozmowie ? " mowi" : "") + '">' + e(o.kto) + " <b>" +
+    (o.ja ? (wspolny.czyWyciszony() ? "wyciszony" : "w rozmowie") : o.w_rozmowie ? (wR && !wspolny.polaczony() ? "łączy się" : "w rozmowie") : "w panelu") + "</b></span>").join("") + "</div>" +
+    (wR ? '<div class="wiersz"><button type="button" class="guzik drugi maly" data-pokoj-wycisz>' + (wspolny.czyWyciszony() ? "Włącz mikrofon" : "Wycisz") + "</button>" +
+      (agentGdzies() ? "" : '<button type="button" class="guzik drugi maly" data-wyjdz>Wyjdź</button>') + "</div>" : "");
+}
+function odswiezPokoj() {
+  const k = $("rozmowa"), g = szczegol.querySelector("[data-prowadz]");
+  if (k && wspolny.dostepny()) k.innerHTML = trescWspolnej();
+  if (g && g.lastChild) g.lastChild.textContent = napisPrzyciskuAgenta();
+  if (stan.d) rysujPasek(stan.d);
+  rysujDok();
+}
+function naScenePokoju(sc) {                                    // druga osoba (albo przewodnik u niej) pokazała sprawę albo pokój — idziemy za nią
+  if (sc.sprawa && stan.m) {
+    const i = stan.m.sprawy.findIndex((x) => x.id === sc.sprawa);
+    if (i >= 0 && i !== stan.sprawa) { stan.sprawa = i; if (stan.otwarty === "sesja") pokaz("sesja", true); }
+  }
+  if (typeof sc.pokoj === "string" && sc.pokoj) {
+    const cel = sc.pokoj === "calosc" ? "" : sc.pokoj;
+    if ((stan.otwarty || "") !== cel) { if (cel && POKOJE[cel]) otworz(cel); else if (!cel) zamknij(); }
+  }
+}
+async function wyjdzZPokoju() {
+  if (przewodnik.aktywny()) await przewodnik.stop();
+  wspolny.rozlacz();
+  zepnijPokojZPrzewodnikiem();
+  odswiezPokoj();
+}
+async function przelaczPrzewodnika() {                          // jeden przycisk: dołącz do wspólnej rozmowy; przewodnika zaczyna pierwsza osoba
+  if (!wspolny.dostepny()) { if (przewodnik.aktywny()) przewodnik.stop(); else przewodnikStart(); return; }
+  if (wspolny.wPokoju() && agentGdzies()) { wyjdzZPokoju(); return; }
+  if (!wspolny.wPokoju()) {
+    try { await wspolny.dolacz(); } catch (err) { grzanka("Brak zgody na mikrofon — bez niego nie dołączysz do rozmowy.", true); return; }
+  }
+  const prowadzacy = wspolny.inni().find((o) => o.prowadzi);
+  if (prowadzacy) {                                             // przewodnik już działa u drugiej osoby — tylko dołączam
+    if (stan.otwarty !== "sesja") otworz("sesja");
+    grzanka("Dołączasz do rozmowy. Przewodnika prowadzi " + prowadzacy.kto + ".");
+  } else if (stan.przew.dostepny) {
+    await przewodnikStart();
+    if (przewodnik.aktywny()) { wspolny.ustawProwadzenie(true); zepnijPokojZPrzewodnikiem(); }
+  } else if (stan.otwarty !== "sesja") otworz("sesja");
+  odswiezPokoj();
+}
+async function wczytajPokoj() {
+  if (BEZ_ZAPISU) return;
+  let o = null;
+  if (CHMURA) o = { baza: "", zeton: "", ja: ktoWChmurze() };
+  else { const p = await pobierz("/api/chmura/pokoj"); if (p && p.adres && p.zeton) o = { baza: p.adres, zeton: p.zeton, ja: p.kto }; }
+  if (!o || !o.ja) return;
+  wspolny.ustaw(Object.assign(o, { naStan: odswiezPokoj, naScene: naScenePokoju, naGlos: () => { zepnijPokojZPrzewodnikiem(); odswiezPokoj(); } }));
+  window.bcPokoj = wspolny;                                       // do prób bez klikania (konsola przeglądarki)
+}
 async function wczytajPrzewodnika() {
   const s = CHMURA ? await chmura("/api/przewodnik").catch(() => null) : STATYCZNY ? null : await pobierz("/api/przewodnik");
   Object.assign(stan.przew, { dostepny: !!(s && s.dostepny), powod: (s && s.powod) || "" });
@@ -885,7 +960,9 @@ function rysujPasek(d) {
     '<button type="button" data-gra="' + e(g.id) + '" aria-pressed="' + (g.id === stan.gra) + '">' + e(g.nazwa) + "</button>").join("");
   const ja = (CHMURA && ktoWChmurze()) || (d.ja || {}).kto || "", obecni = ((d.obec || {}).panel || []).filter((o) => o.kto && o.kto !== ja).slice(0, 3);
   $("ludzie").innerHTML = (ja ? '<div class="osoba"><i class="awatar">' + e(inicjal(ja)) + "</i><span><strong>" + e(ja.split(" ")[0]) + "</strong> · tutaj</span></div>" : "") +
-    obecni.map((o) => '<div class="osoba"><i class="awatar" style="--pierscien:var(--fiolet)">' + e(inicjal(o.kto)) + "</i><span><strong>" + e(String(o.kto).split(" ")[0]) + "</strong> · w panelu</span></div>").join("");
+    obecni.map((o) => '<div class="osoba"><i class="awatar" style="--pierscien:var(--fiolet)">' + e(inicjal(o.kto)) + "</i><span><strong>" + e(String(o.kto).split(" ")[0]) + "</strong> · w panelu</span></div>").join("") +
+    wspolny.inni().filter((o) => !obecni.some((x) => String(x.kto).split(" ")[0] === o.kto)).map((o) => '<div class="osoba"><i class="awatar" style="--pierscien:var(--fiolet)">' + e(inicjal(o.kto)) +
+      "</i><span><strong>" + e(o.kto) + "</strong> · " + (o.w_rozmowie ? "w rozmowie" : "w panelu") + "</span></div>").join("");
   $("tryb-czytania").hidden = !BEZ_ZAPISU;
 }
 function rysujTasme(m) {
@@ -913,7 +990,7 @@ async function odswiez(wymus) {
 
 // ---------------------------------------------------------------- zdarzenia
 plansza.addEventListener("click", (ev) => {
-  if (ev.target.closest("[data-przewodnik]")) { przewodnikStart(); return; }
+  if (ev.target.closest("[data-przewodnik]")) { przelaczPrzewodnika(); return; }
   const k = ev.target.closest(".pokoj");
   if (k) { otworz(k.dataset.id); powiedzPrzewodnikowi("Człowiek sam otworzył pokój " + POKOJE[k.dataset.id].t + ". " + trescPokoju(k.dataset.id)); }
 });
@@ -932,7 +1009,9 @@ plansza.addEventListener("pointermove", (ev) => {
 szczegol.addEventListener("click", (ev) => {
   const idz = ev.target.closest("[data-idz]"), sprawa = ev.target.closest("[data-sprawa]"), dec = ev.target.closest("[data-decyzja]"), krokEl = ev.target.closest("[data-krok]");
   if (idz) otworz(idz.dataset.idz);
-  else if (ev.target.closest("[data-prowadz]")) { if (stan.przew.dostepny) przelaczPrzewodnika(); else prowadz(!stan.prowadzi); }
+  else if (ev.target.closest("[data-wyjdz]")) wyjdzZPokoju();
+  else if (ev.target.closest("[data-pokoj-wycisz]")) { wspolny.wycisz(!wspolny.czyWyciszony()); przewodnik.wycisz(wspolny.czyWyciszony()); stan.przew.wyciszony = wspolny.czyWyciszony(); odswiezPokoj(); }
+  else if (ev.target.closest("[data-prowadz]")) { if (stan.przew.dostepny || wspolny.dostepny()) przelaczPrzewodnika(); else prowadz(!stan.prowadzi); }
   else if (ev.target.closest("[data-cofnij]")) cofnij(false);
   else if (ev.target.closest("[data-zdanie]")) poprosOZdanie();
   else if (ev.target.closest("[data-proba-glosu]")) mow("Cześć, tu agent panelu. Tak brzmi ten głos.");
@@ -949,8 +1028,8 @@ szczegol.addEventListener("click", (ev) => {
 });
 $("wstecz").addEventListener("click", zamknij);
 $("agent-pasek").addEventListener("click", () => prowadz(false));
-$("dok-start").addEventListener("click", przelaczPrzewodnika);
-$("dok-cisza").addEventListener("click", () => { stan.przew.wyciszony = !stan.przew.wyciszony; przewodnik.wycisz(stan.przew.wyciszony); rysujDok(); });
+$("dok-start").addEventListener("click", () => (wspolny.wPokoju() ? wyjdzZPokoju() : przelaczPrzewodnika()));
+$("dok-cisza").addEventListener("click", () => { stan.przew.wyciszony = !stan.przew.wyciszony; przewodnik.wycisz(stan.przew.wyciszony); wspolny.wycisz(stan.przew.wyciszony); rysujDok(); });
 szczegol.addEventListener("change", (ev) => { if (ev.target.id === "glos-wybor") ustawGlos(ev.target.value); });
 mapka.addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) otworz(b.dataset.do); });
 [sasiadL, sasiadP].forEach((b) => b.addEventListener("click", () => otworz(b.dataset.do)));
@@ -978,6 +1057,7 @@ window.addEventListener("resize", () => { if (stan.otwarty) celujOdRazu(stan.otw
   sluchajMowienia((czy) => { if (!przewodnik.aktywny()) document.body.classList.toggle("agent-mowi", !!czy); });
   ustawZrodloKuli(() => {
     if (przewodnik.aktywny()) return { tryb: przewodnik.trybRozmowy(), poziom: przewodnik.poziom() };
+    if (wspolny.wPokoju()) { const glosnosc = wspolny.poziomZdalny(); return { tryb: glosnosc > 0.08 ? "mowi" : "slucha", poziom: glosnosc }; }   // gość: kula reaguje na to, co słyszy
     const mowi = document.body.classList.contains("agent-mowi");
     return { tryb: mowi ? "mowi" : stan.prowadzi ? "slucha" : "wyl", poziom: mowi ? 0.45 + 0.3 * Math.sin(Date.now() / 110) : 0 };
   });
@@ -991,6 +1071,7 @@ window.addEventListener("resize", () => { if (stan.otwarty) celujOdRazu(stan.otw
   await odswiez(true);
   wczytajGlosy();
   wczytajPrzewodnika();
+  wczytajPokoj();
   const zHasha = location.hash.slice(1);
   if (POKOJE[zHasha]) otworz(zHasha, true);
   setTimeout(() => { try { localStorage.setItem("bc.v2.wizyta", new Date().toISOString()); } catch (err) { /* nic */ } }, 45000);

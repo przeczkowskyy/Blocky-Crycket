@@ -255,5 +255,27 @@ def _t_stan(z):
     return {"wlaczona": bool(s.get("pilnuj")), "adres": adres() if s.get("pilnuj") else None, "wdrozono": s.get("wdrozono")}
 
 
+def zeton_pokoju(imie):
+    """Żeton, którym przeglądarka przy panelu na komputerze przedstawia się w chmurze — ten sam, który chmura wkłada
+    do ciasteczka po wpisaniu osobistego kodu. None, gdy to nie Karol ani Paweł."""
+    for i, (nazwa, _, _) in enumerate(OSOBY):
+        if nazwa == imie:
+            return "%d.%s" % (i, hashlib.sha256(("bc-panel|wejscie|%d|%s" % (i, kody()[nazwa])).encode("utf-8")).hexdigest())
+    return None
+
+
+def _t_pokoj(z):
+    from . import sesje
+    sesje._wymagaj_decydenta(z, "Wspólny pokój")
+    if not stan_lokalny().get("pilnuj"):
+        raise BladHTTP(404, "Panel w chmurze nie jest tu włączony", kod="brak_chmury")
+    imie = (sesje._kto(z) or "").split(" ")[0]
+    zeton = zeton_pokoju(imie)
+    if not zeton:
+        raise BladHTTP(403, "Wspólny pokój jest dla Karola i Pawła", kod="nie_ta_osoba")
+    return {"adres": adres(), "zeton": zeton, "kto": imie}
+
+
 def zarejestruj(app):
     app.dodaj("GET", "/api/chmura", _t_stan)
+    app.dodaj("GET", "/api/chmura/pokoj", _t_pokoj)

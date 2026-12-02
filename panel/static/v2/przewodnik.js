@@ -76,7 +76,35 @@ export async function stop() {
   try { await r.endSession(); } catch (err) { /* rozłączone inaczej */ }
 }
 
-export function wycisz(czy) { try { if (rozmowa) rozmowa.setMicMuted(!!czy); } catch (err) { /* nic */ } }
+/** Część rozmowy z biblioteki (wejście albo wyjście dźwięku), która spełnia test — sama albo o poziom głębiej. */
+function czesc(obiekt, test) {
+  if (!obiekt) return null;
+  try { if (test(obiekt)) return obiekt; } catch (err) { /* szukamy dalej */ }
+  for (const k of Object.keys(obiekt)) { const v = obiekt[k]; try { if (v && typeof v === "object" && test(v)) return v; } catch (err) { /* dalej */ } }
+  return null;
+}
+const wejscie = () => rozmowa && czesc(rozmowa.input, (x) => x.context && x.analyser && typeof x.context.createMediaStreamSource === "function");
+/** Wycisza tylko własny mikrofon (ścieżkę), żeby druga osoba ze wspólnego pokoju nadal była słyszana przez przewodnika. */
+export function wycisz(czy) {
+  try {
+    const w = wejscie();
+    if (w && w.inputStream) w.inputStream.getAudioTracks().forEach((t) => { t.enabled = !czy; });
+    else if (rozmowa) rozmowa.setMicMuted(!!czy);
+  } catch (err) { /* nic */ }
+}
+/** Strumień głosu przewodnika (to, co gra w głośniku) albo null — do wysłania drugiej osobie. */
+export function strumienAgenta() {
+  const w = rozmowa && czesc(rozmowa.output, (x) => x.audioElement && x.audioElement.srcObject);
+  return w ? w.audioElement.srcObject : null;
+}
+/** Dokłada drugi głos (drugą osobę ze wspólnego pokoju) do tego, co słyszy przewodnik; zwraca funkcję odłączającą albo null. */
+export function dolozGlos(strumien) {
+  const w = wejscie();
+  if (!w || !strumien) return null;
+  const zrodlo = w.context.createMediaStreamSource(strumien);
+  zrodlo.connect(w.analyser);
+  return () => { try { zrodlo.disconnect(); } catch (err) { /* nic */ } };
+}
 
 /** Mówi agentowi po cichu, co zmieniło się na ekranie (nie przerywa mu i nie wymusza odpowiedzi). */
 export function kontekst(tekst) { try { if (rozmowa) rozmowa.sendContextualUpdate(String(tekst).slice(0, 1800)); } catch (err) { /* nic */ } }

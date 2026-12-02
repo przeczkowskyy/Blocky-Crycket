@@ -145,13 +145,69 @@ async function skrzynka(request, env, sciezka) {
   return json({ blad: "Nie ma takiej trasy." }, 404);
 }
 
+// ---------------------------------------------------------------- wspólny pokój: kto jest, połączenie głosowe, wspólna scena
+// Dwie osoby (Karol i Paweł) spotykają się tutaj niezależnie od tego, czy weszły przez adres w chmurze, czy z panelu
+// na komputerze (ten dzwoni z innego adresu — stąd nagłówki CORS i żeton w nagłówku zamiast ciasteczka).
+// Sam głos idzie bezpośrednio między przeglądarkami (WebRTC); serwer przenosi tylko krótkie wiadomości zestawiające.
+const RX_LOKALNY = /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/;
+function naglowkiCors(request) {
+  const skad = request.headers.get("Origin") || "";
+  return RX_LOKALNY.test(skad) ? [["Access-Control-Allow-Origin", skad], ["Vary", "Origin"], ["Access-Control-Allow-Headers", "Content-Type, X-BC-Wejscie"],
+    ["Access-Control-Allow-Methods", "POST, OPTIONS"], ["Access-Control-Max-Age", "600"]] : [];
+}
+async function pokoj(request, env, kto, sciezka) {
+  const cors = naglowkiCors(request), odp = (obiekt, status) => odpowiedz(JSON.stringify(obiekt), status || 200, "application/json; charset=utf-8", cors);
+  if (request.method !== "POST") return odp({ blad: "Tylko POST." }, 405);
+  const d = await cialo(request);
+  if (!d) return odp({ blad: "Niepoprawne dane." }, 400);
+  const teraz = Date.now();
+  if (sciezka === "/api/pokoj/puls") {
+    const po = Number.isInteger(d.po) && d.po >= 0 ? d.po : 0;
+    const wyniki = await env.DB.batch([
+      env.DB.prepare("INSERT INTO pokoj_osoby (kto, widziany, w_rozmowie, prowadzi) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(kto) DO UPDATE SET widziany = ?2, w_rozmowie = ?3, prowadzi = ?4")
+        .bind(kto, teraz, d.w_rozmowie ? 1 : 0, d.w_rozmowie && d.prowadzi ? 1 : 0),
+      env.DB.prepare("SELECT kto, widziany, w_rozmowie, prowadzi FROM pokoj_osoby"),
+      env.DB.prepare("SELECT wersja, kto, sprawa, pokoj FROM pokoj_scena WHERE id = 1"),
+      env.DB.prepare("SELECT nr, od, dane FROM pokoj_sygnaly WHERE do = ?1 AND nr > ?2 AND czas > ?3 ORDER BY nr LIMIT 60").bind(kto, po, teraz - 120000),
+    ]);
+    const osoby = (wyniki[1].results || []).map((o) => ({ kto: o.kto, w_panelu: teraz - o.widziany < 50000, w_rozmowie: !!o.w_rozmowie && teraz - o.widziany < 15000,
+      prowadzi: !!o.prowadzi && !!o.w_rozmowie && teraz - o.widziany < 15000 })).filter((o) => o.w_panelu);
+    return odp({ ja: kto, osoby: osoby, scena: (wyniki[2].results || [])[0] || null, sygnaly: (wyniki[3].results || []).map((s) => ({ nr: s.nr, od: s.od, dane: JSON.parse(s.dane) })) });
+  }
+  if (sciezka === "/api/pokoj/sygnal") {
+    const adresat = OSOBY.map((o) => o[0]).find((imie) => imie === d.do && imie !== kto), dane = JSON.stringify(d.dane || null);
+    if (!adresat || dane.length > 9000) return odp({ blad: "Niepoprawny sygnał." }, 400);
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO pokoj_sygnaly (czas, od, do, dane) VALUES (?, ?, ?, ?)").bind(teraz, kto, adresat, dane),
+      env.DB.prepare("DELETE FROM pokoj_sygnaly WHERE czas < ?").bind(teraz - 300000),
+    ]);
+    return odp({ ok: true });
+  }
+  if (sciezka === "/api/pokoj/scena") {
+    const sprawa = typeof d.sprawa === "string" ? d.sprawa.slice(0, 60) : null, ktory = typeof d.pokoj === "string" ? d.pokoj.slice(0, 20) : null;
+    await env.DB.prepare("INSERT INTO pokoj_scena (id, wersja, kto, sprawa, pokoj, czas) VALUES (1, 1, ?1, ?2, ?3, ?4) ON CONFLICT(id) DO UPDATE SET wersja = wersja + 1, kto = ?1, " +
+      "sprawa = COALESCE(?2, sprawa), pokoj = COALESCE(?3, pokoj), czas = ?4").bind(kto, sprawa, ktory, teraz).run();
+    return odp({ ok: true });
+  }
+  return odp({ blad: "Nie ma takiej trasy." }, 404);
+}
+/** Osoba z żetonu w nagłówku (panel na komputerze) — ten sam żeton, który przeglądarka w chmurze trzyma w ciasteczku. */
+async function ktoZNaglowka(request, env) {
+  const z = request.headers.get("X-BC-Wejscie") || "", indeks = Number(z.split(".")[0]);
+  const osoba = /^\d\.[0-9a-f]{64}$/.test(z) ? OSOBY[indeks] : null;
+  if (!osoba || !env[osoba[1]]) return "";
+  return (await rowne(z, await zeton(indeks, env[osoba[1]]))) ? osoba[0] : "";
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url), sciezka = url.pathname, metoda = request.method;
     try {
       if (sciezka === "/wejscie") return metoda === "POST" ? wejscie(request, env) : stronaWejscia("", 200);
       if (sciezka.startsWith("/api/chmura/skrzynka")) return skrzynka(request, env, sciezka);
-      const kto = await ktoWchodzi(request, env);
+      if (sciezka.startsWith("/api/pokoj/") && metoda === "OPTIONS") return odpowiedz("", 204, "text/plain; charset=utf-8", naglowkiCors(request));
+      const kto = (await ktoWchodzi(request, env)) || (sciezka.startsWith("/api/pokoj/") ? await ktoZNaglowka(request, env) : "");
+      if (kto && sciezka.startsWith("/api/pokoj/")) return pokoj(request, env, kto, sciezka);
       if (!kto) {
         const strona = metoda === "GET" && (request.headers.get("Accept") || "").includes("text/html");
         return strona ? stronaWejscia("", 401) : json({ blad: "Brak dostępu.", kod: "brak_dostepu" }, 401);

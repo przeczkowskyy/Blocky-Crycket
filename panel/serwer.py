@@ -59,8 +59,8 @@ LIMIT_JSON = 4 * 1024 * 1024
 LIMIT_BINARNY = 100 * 1024 * 1024
 NAGLOWKI_POSREDNIKA = ("X-Forwarded-For", "Forwarded", "Cf-Connecting-Ip", "Cf-Ray", "X-Real-Ip", "X-Forwarded-Host")
 CSP = ("default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; "
-       "script-src 'self'; connect-src 'self' https://api.elevenlabs.io wss://api.elevenlabs.io; worker-src 'self' blob:; "
-       "frame-ancestors 'none'; base-uri 'none'")   # elevenlabs: rozmowa z przewodnikiem głosowym (bc/przewodnik.py)
+       "script-src 'self'; connect-src 'self' https://api.elevenlabs.io wss://api.elevenlabs.io https://bc-panel.blocky-crycket.workers.dev; worker-src 'self' blob:; "
+       "frame-ancestors 'none'; base-uri 'none'")   # elevenlabs: przewodnik głosowy (bc/przewodnik.py); workers.dev: wspólny pokój w chmurze (bc/chmura.py)
 
 STAN = {"start": None, "port": None, "lan": False, "token": None, "klucz_lokalny": None, "hosty": set(), "adresy_lan": []}
 APP = Aplikacja()

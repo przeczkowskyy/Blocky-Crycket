@@ -99,6 +99,14 @@ class TestChmura(unittest.TestCase):
             self.assertEqual(C.obieg()["nowe"], 1)
         pt.assert_called_once_with(["w3"])
 
+    def test_zeton_pokoju_jest_taki_jak_ciasteczko_w_chmurze(self):
+        import hashlib
+        kod = C.kody()["Paweł"]
+        self.assertEqual(C.zeton_pokoju("Paweł"), "1." + hashlib.sha256(("bc-panel|wejscie|1|" + kod).encode("utf-8")).hexdigest())
+        self.assertTrue(C.zeton_pokoju("Karol").startswith("0."))
+        self.assertIsNone(C.zeton_pokoju("Ktoś"))
+        self.assertNotIn(kod, C.zeton_pokoju("Paweł"))
+
     def test_pilnowanie_jest_wylaczone_bez_wdrozenia(self):
         with mock.patch("threading.Thread") as watek:
             C._watek = None
