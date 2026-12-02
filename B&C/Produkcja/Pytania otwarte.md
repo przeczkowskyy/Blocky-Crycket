@@ -1455,6 +1455,7 @@ Gra: bc
 
 Szczegóły: lista i godziny w [[Sesja główna 2026-11-30 — zapis ustaleń]] (ramka na górze). Zdanie agenta (D-114): (a) dla D-175, D-176, D-177, D-178, D-179, D-180, D-183, D-191 (wdrożone i pochwalone na sesji); D-174, D-181, D-184, D-186, D-188, D-189 mogą zostać nieaktualne, bo zastępują je D-211, D-205, D-196, D-194, D-205, D-208. Statusów agent nie zmienia.
 **Odpowiedź:**
+- Karol (kod osobisty w chmurze, 2026-12-02): Zostawić jako nieaktualne, obowiązują tylko nowe propozycje z sesji.
 
 ## 141. Nagroda za pełny Index — co ma dawać Index?
 - Paweł 30.11 (20:10): ma być sens zbierania wszystkich przedmiotów z Indexu, inaczej Index tylko informuje, co masz.

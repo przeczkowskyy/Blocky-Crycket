@@ -6,6 +6,9 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-02 · Panel (ludzie)
+- Karol (kod osobisty w chmurze): odpowiedź na pytanie 140 ([[Pytania otwarte]])
+
 ## 2026-12-02 wieczór (4) · Claude Code u Karola (panel: wspólny pokój — Karol i Paweł w jednej rozmowie z przewodnikiem)
 - **Skąd:** Karol ok. 20:15 (D-225, jego podpis, Paweł jeszcze nie potwierdził): rozmowy z przewodnikiem są „fantastyczne”, wygląd na razie zamrożony; brakuje jednego — żeby Paweł dołączał do tej samej rozmowy i żeby było widać, że jest w panelu.
 - **Co doszło:** serwer w chmurze dostał pokój (kto jest w panelu i w rozmowie, wspólna scena, wiadomości zestawiające połączenie — trzy tabele w bazie skrzynki); nowy moduł ekranu `pokoj.js` łączy dwie przeglądarki głosowo bez pośrednika. Tam, gdzie działa przewodnik, głos drugiej osoby jest dokładany do tego, co słyszy przewodnik, a głos przewodnika do tego, co słyszy druga osoba. Panel na komputerze wchodzi do tego samego pokoju przepustką z nowej trasy `GET /api/chmura/pokoj`.

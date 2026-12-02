@@ -1,0 +1,11 @@
+{
+ "id": "r-20261202-210508-e432",
+ "tytul": "Walka: ruch ataku według broni i miecze Wojownika na kocie",
+ "opis_md": "**Co zmieniło się w walce (D-222, propozycja Karola z 2.12, i etap 3 planu kotów — część o broniach).**\n\nKot walczy teraz ruchem zależnym od broni w łapie, nie tylko od klasy:\n- **kij z kamieniem** (broń startowa Wojownika) — uderzenie z góry,\n- **miecz** (Miecz Giermka, Miecz ze Sztachety, Zardzewiały Kordelas, nóż Zwiadowcy) — cięcie,\n- **tasak** (Tasak Rzeźnika Bolka) — rąbnięcie z dużego zamachu,\n- **pogrzebacz** (Pogrzebacz z Kominka) — pchnięcie jak dzidą, **sztylet** — krótkie pchnięcie,\n- **proca** — kot strzela z miejsca, kamyk leci do celu; z procy „Zatruta strzała” to zatruty kamyk,\n- **łuk** — łuk w lewej łapie pionowo, prawa łapa naciąga cięciwę, strzała leci do celu; z łukiem kot ma też własny spoczynek, chód, unik, radość i upadek,\n- **Mag** — bez zmian (czar).\n\nBroń strzelana nie podchodzi do celu. Liczby walki, silnik i dzienniki są bez zmian — zmienia się tylko to, co widać.\n\n**Miecze Wojownika są w grze:** 5 mieczy z puli wgranych jako modele, stoją u kowala (Lv 1–10, liczby robocze) i w walce trafiają do łapy kota.\n\n**Co sprawdzone danymi (Play, 7 walk w Lesie):** kij, trzy rodzaje mieczy, proca startowa, proca od kowala, łuk od kowala. Za każdym razem kot gra właściwy ruch ataku i trzyma broń w łapie. Kamyk i strzała pojawiają się w scenie i znikają, a przy broni strzelanej kot nie podchodzi do celu. Wynik walki zgadza się z serwerem, konsola jest czysta.\n\n**Obrazem nie sprawdzone:** zrzuty z Studio miały czarną scenę 3D (widać tylko pasek życia i przyciski), więc ruchów nie ma na zdjęciach. Do obejrzenia na żywo: walka w Lesie Wojownikiem i Zwiadowcą z różną bronią od kowala.\n\n**Dla Pawła:** wpisy 5 mieczy w oknach (ikony 2D jeszcze nie wgrane), odświeżenie indeksu przedmiotów, przebudowa kuźni w Studio — jej dane w repo już mają miecze. Zbroje i hełmy Wojownika na kota to następna praca.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-02T21:05:08+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [],
+ "gra": "bc"
+}
