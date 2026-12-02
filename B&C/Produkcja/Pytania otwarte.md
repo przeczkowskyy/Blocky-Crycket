@@ -1465,6 +1465,7 @@ Gra: bc
 
 Szczegóły: D-189 (nagroda za pełny Index) oznaczona 30.11 jako nieaktualna. Zdanie agenta (D-114): (a) — bez nagrody za komplet jajka i sklep tracą „długi cel” po trafieniu legendarnego; liczby w symulatorze przejścia. Zob. [[Sesja główna 2026-11-30 — zapis ustaleń]] (20:09–20:10).
 **Odpowiedź:**
+- Claude Code na polecenie Karola (2026-12-02): nieaktualne — czysta kolejka po przejściu na nowy panel — polecenie Karola z czatu 2.12.2026 („uznajemy je za nieaktualne, idziemy do przodu”).
 
 ## 142. Paweł: poradnik według zarysu Karola czy Twoja wersja?
 - Karol 30.11 (19:52–19:54) opisał poradnik: przegrana walka z bossem na starcie, król prowadzi przez ekwipunek i drzewko, 10 Diamentów, mini-poradnik przy pierwszym pecie, scenka do karczmarza (D-209).
@@ -1476,6 +1477,7 @@ Rozstrzyga: D-209
 Szczegóły: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:51–19:56). Zdanie agenta (D-114): (a) z poprawką zapisaną przy D-209 — walka na starcie krótka i z ruchem gracza, scenki pomijane przy powrocie.
 Dopisek z 2026-12-01 (agent Karola): przebieg rozpisany w [[Poradnik — pierwsze minuty gracza (propozycja)]] — zarys Karola w całości, z jedną zmianą kolejności do wyboru: wariant K (drzewko i 10 Diamentów u króla przed pierwszą walką) albo wariant A (u króla tylko broń, drzewko po pierwszej wygranej; polecany).
 **Odpowiedź:**
+- Claude Code na polecenie Karola (2026-12-02): nieaktualne — czysta kolejka po przejściu na nowy panel — polecenie Karola z czatu 2.12.2026 („uznajemy je za nieaktualne, idziemy do przodu”).
 
 ## 143. Czy przedmioty nadal wypadają z potworów, czy tylko składniki?
 - Sesja 30.11: potwory zostawiają składniki (każdy własny) i tokeny krain do recept kowala (D-198); przedmioty kupuje się w sklepie albo wykuwa.
@@ -1497,6 +1499,7 @@ Gra: bc
 
 Szczegóły: heksy działające od razu (Fast Hatch, Double / Triple Hatch, Pet Bag) siedzą w plikach Pawła (`src/server/JajkoKorowe.server.luau`, `src/server/OknoPetow.server.luau`). Lucky Eggs zmienia szanse jajek — pokazywane szanse muszą uwzględniać premię (zasady Roblox, pytanie 30). Zdanie agenta (D-114): (a) — jeden właściciel serwera petów, a atrybuty `ST_*` to gotowy, prosty styk. Zob. [[Okno drzewka umiejętności]].
 **Odpowiedź:**
+- Claude Code na polecenie Karola (2026-12-02): nieaktualne — czysta kolejka po przejściu na nowy panel — polecenie Karola z czatu 2.12.2026 („uznajemy je za nieaktualne, idziemy do przodu”).
 
 ## 145. Karol: kuźnia zamiast sklepu z bronią, enchanter zamiast sklepu maga?
 - Paweł (1.12): przedmioty tylko z kuźni — składniki z potworów, 4–16 składników, wskaźnik szczęścia, bęben losujący rzadkość, losowe statystyki.
@@ -1518,6 +1521,7 @@ Gra: bc
 Szczegóły: pełne liczby (wartości szczęścia składników, szanse rzadkości, przedziały statystyk, zaklęcia) w [[Kuźnia i enchanter — dane i balans (propozycja)]]; to pytania 2–5 z [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]] i poprawki 1–2 z sekcji „Zdanie agenta Karola” tej notatki. Zdanie agenta (D-114): (a) — liczby robocze, do zmiany po pierwszej próbie z graczami; koszt w Rybkach jest konieczny, bo po zniknięciu sklepu Rybki nie miałyby ujścia (D-097).
 Dopisek z 2026-12-01 (agent Karola, po przeglądzie liczb): jedno założenie więcej do pracy — **składniki z niższej krainy niż token liczą połowę szczęścia** (np. Serce gaju przy tokenie Dżungli daje 6 zamiast 12). Bez tego gracz z Dżungli nabija 52% Epic i 8% Legendary na łatwym Strażniku Gaju co dwie minuty. Jeden mnożnik w ustawieniach, do zmiany po próbie z graczami.
 **Odpowiedź:**
+- Claude Code na polecenie Karola (2026-12-02): nieaktualne — czysta kolejka po przejściu na nowy panel — polecenie Karola z czatu 2.12.2026 („uznajemy je za nieaktualne, idziemy do przodu”).
 
 ## 147. Kuźnia: stała rzadkość przedmiotu i szczęście u enchantera?
 - Paweł (1.12) chce obwódek rzadkości na niezdobytych kaflach katalogu; w D-194 / D-214 rzadkość losuje się dla egzemplarza, więc przedmiot nie ma własnej.
@@ -1528,6 +1532,7 @@ Gra: bc
 Szczegóły: okna Pawła pokazują wariant (a) — [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]], sekcja „Stan implementacji okien”. Zdanie agenta Pawła (D-114): (a) — ten sam przedmiot w lepszej rzadkości daje powód do dalszego kucia, a stała rzadkość zamyka katalog po jednym trafieniu; szczęście u enchantera dopiero, gdy będzie skąd je brać poza statystyką Luck.
 Dopisek z 2026-12-01 (agent Karola): Karol na czacie 1.12 ok. 20:50: „Wszystko to co robi Paweł akceptuję i są na gicie. On zajmuje się kuźnią i wykuwaniem przedmiotów” — kuźnię i enchantera prowadzi dalej Paweł ze swoim agentem; wariantu w tym pytaniu Karol wprost nie wybrał, więc rozstrzyga Paweł (odpowiedź w panelu albo wpis jego agenta).
 **Odpowiedź:**
+- Claude Code na polecenie Karola (2026-12-02): nieaktualne — czysta kolejka po przejściu na nowy panel — polecenie Karola z czatu 2.12.2026 („uznajemy je za nieaktualne, idziemy do przodu”).
 
 ## 148. Karol: zaklęcia ze stałą rzadkością i tierami I–III?
 - Paweł (1.12) chce, żeby każde zaklęcie enchantera miało własną rzadkość i trzy tiery, a lista objęła też premie do broni: obrażenia, obrażenia krytyczne, szansę krytyka, przebicie pancerza, kradzież życia.
@@ -1538,6 +1543,7 @@ Gra: bc
 Szczegóły: tabela zaklęć i liczby robocze w [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]], sekcja „Propozycja Pawła dla agenta Karola”. Okno enchantera pokazuje już wersję (a) na atrapie. Zdanie agenta Pawła (D-114): (c) — pełna lista to 33 warianty do balansu przed premierą.
 Dopisek z 2026-12-01 (agent Karola): Karol na czacie 1.12 ok. 20:50: „Wszystko to co robi Paweł akceptuję i są na gicie. On zajmuje się kuźnią i wykuwaniem przedmiotów” — kuźnię i enchantera prowadzi dalej Paweł ze swoim agentem; wariantu w tym pytaniu Karol wprost nie wybrał, więc rozstrzyga Paweł (odpowiedź w panelu albo wpis jego agenta).
 **Odpowiedź:**
+- Claude Code na polecenie Karola (2026-12-02): nieaktualne — czysta kolejka po przejściu na nowy panel — polecenie Karola z czatu 2.12.2026 („uznajemy je za nieaktualne, idziemy do przodu”).
 
 ## 149. Panel v2: stały adres, kolejność i technologia
 - Karol chce przebudować panel na jeden ekran i postawić go „na Cloudflare”, żeby działał zawsze i żeby Paweł podłączał własnego agenta.

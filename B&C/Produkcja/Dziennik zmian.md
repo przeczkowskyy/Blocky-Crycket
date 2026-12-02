@@ -18,6 +18,12 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 ## 2026-12-02 · Panel (ludzie)
 - Karol (kod osobisty w chmurze): odpowiedź na pytanie 140 ([[Pytania otwarte]])
 - Karol (kod osobisty w chmurze): odpowiedź na pytanie 153 ([[Pytania otwarte]])
+- Claude Code na polecenie Karola: odpowiedź na pytanie 141 ([[Pytania otwarte]])
+- Claude Code na polecenie Karola: odpowiedź na pytanie 142 ([[Pytania otwarte]])
+- Claude Code na polecenie Karola: odpowiedź na pytanie 144 ([[Pytania otwarte]])
+- Claude Code na polecenie Karola: odpowiedź na pytanie 146 ([[Pytania otwarte]])
+- Claude Code na polecenie Karola: odpowiedź na pytanie 147 ([[Pytania otwarte]])
+- Claude Code na polecenie Karola: odpowiedź na pytanie 148 ([[Pytania otwarte]])
 
 ## 2026-12-02 wieczór (4) · Claude Code u Karola (panel: wspólny pokój — Karol i Paweł w jednej rozmowie z przewodnikiem)
 - **Skąd:** Karol ok. 20:15 (D-225, jego podpis, Paweł jeszcze nie potwierdził): rozmowy z przewodnikiem są „fantastyczne”, wygląd na razie zamrożony; brakuje jednego — żeby Paweł dołączał do tej samej rozmowy i żeby było widać, że jest w panelu.
