@@ -1,0 +1,6 @@
+{
+ "kto": "Karol",
+ "czas": "2026-12-02T20:56:35+01:00",
+ "wartosc": "do_poprawy",
+ "komentarz": "Serwer kuźni do poprawy. Paweł przygotuje UI z dwiema zakładkami (wykuwanie i ulepszanie). Wprowadzamy mechanikę ulepszania z ryzykiem utraty przedmiotu (high risk, high reward) i animacją kołową, kosztującą Rybki."
+}
