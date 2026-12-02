@@ -21,7 +21,7 @@ Do trzech filarów z [[Formaty klipów]] proponuję dodać **krótkie filmy „z
 | 5 | **The Locked Gate, odc. 1** „Didn't get the memo” | seria | „100 years. Nobody got through.” / „For a hundred years… no one opened this gate.” | lektor + muzyka filmowa | gotowe, czeka na akceptację | 0 (wydane) |
 | 6 | **ROAR… mew** — wyklucie rzadkiego peta | moment z gry | „Wait for the roar” / cisza, potem dźwięk z gry | dźwięk z gry, puenta w ciszy | nagranie 60 klatek/s | 0 |
 | 7 | **Which cat are you?** — rasy kotów, karuzela i wersja wideo | trend | „Pick your cat. Wrong answers only” | popularny dźwięk (szkic TikToka) / audio Instagrama | rendery ras kotów | 0–4 |
-| 8 | **The Locked Gate, odc. 2** „The key” | seria | „The king gave him the key.” / „…to the wrong gate.” | lektor + muzyka | 3 kadry, 3 ujęcia, dźwięk | ok. 32 |
+| 8 | **The Locked Gate, odc. 2** — według historii od Karola i Pawła (roboczo: „The key”, król daje klucz do pierwszej bramy) | seria | do napisania po otrzymaniu historii | lektor + muzyka | 3 kadry, 3 ujęcia, dźwięk | ok. 32 |
 | 9 | **Brama pęka** z reakcją streamera | moment z gry | pierwsza klatka: brama już pęka; „He needed N tries” (prawdziwa liczba) | głos streamera + nasz utwór | nagranie 60 klatek/s, portret i reakcja streamera | ok. 10 |
 | 10 | **Odpowiedź na komentarz** — film jako odpowiedź na najlepszy komentarz | trend | treść komentarza na ekranie | dowolny | komentarze pod wcześniejszymi klipami | 0 |
 | 11 | **Jak powstał Strażnik** — od szkicu do gry | dziennik twórców | „We built this boss in one evening” | głos Karola albo napisy | nagranie ekranu | 0 |
@@ -34,10 +34,13 @@ Kredyty: tydzień pierwszy ok. 4, tydzień drugi ok. 74 — w limicie 100 na tyd
 ## Lista nagrań z gry (60 klatek na sekundę)
 Do nagrania przez Karola (Win+Alt+R w kliencie Roblox) albo przez agenta w Studio (`tools/marketing/nagraj.py`), gdy Studio jest wolne:
 1. Wyklucie epickiego albo legendarnego peta z pokazem — 12 s, od ostatnich kliknięć w jajko.
-2. Ostatni cios w Strażnika Gaju → brama pęka → przelot do Bagna — 15 s jednym ciągiem.
+2. Ostatni cios w Strażnika Gaju → kłódka drży, pęka, łańcuch spada → przelot nad Bagnem — 15 s jednym ciągiem.
+2a. Król daje klucz przy Bramie Leśnej → brama się otwiera → przelot nad Lasem — 15 s jednym ciągiem.
 3. Przegrana walka ze Strażnikiem postacią z pierwszego poziomu — 10 s.
 4. Spacer po każdej krainie — po 8 s, kamera powoli w ruchu.
 5. Gdy kuźnia będzie w grze: bęben zatrzymuje się na rzadkim przedmiocie — 10 s.
+
+**Ustalone z sesją budującą grę (2.12):** powstaje „tryb nagrania” — atrybut `Workspace.NagranieMarketingu = true` chowa w Studio listę podglądu animacji i etykiety próbne; okien „KUŹNIA · PRÓBA” i „ZBROJOWNIA · PRÓBA” przy nagraniu nie otwierać. Okno Studio musi być na wierzchu (w tle obraz się nie rysuje), więc nagrywamy, gdy Karol nie pracuje przy komputerze, albo Karol nagrywa sam z klienta Roblox. Sesja od gry daje znać, kiedy Studio jest wolne.
 
 **Przed nagraniem:** grafika na najwyższych ustawieniach; wyłączone pomocnicze napisy i listy widoczne dziś w grze testowej (lista „ANIMACJE (podgląd)”, etykiety z nazwami skryptów, dopisek „próba” na szyldzie kuźni); interfejs po angielsku. W klipie nie może być nic, co wygląda na wersję roboczą.
 
