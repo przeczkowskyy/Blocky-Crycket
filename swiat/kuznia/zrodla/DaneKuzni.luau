@@ -49,7 +49,7 @@ return {
 	},
 	kontenery = { "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "LasPotwory" },
 	sygnalWyniku = "WynikWalki",
-	granice = { min = 4, max = 16, sloty = 4, stos = 4, tokenNaWykucie = 1 },
+	granice = { min = 4, max = 16, sloty = 4, stos = 16, tokenNaWykucie = 1 },
 	lup = {
 		zwykly = { sztuk = 1, szansaDrugiej = 0.5 },
 		rzadki = { sztuk = 2, szansaDrugiej = 0 },
@@ -1615,7 +1615,7 @@ return {
 		zly_wsad = "Put ingredients in the slots.",
 		nieznany_skladnik = "Unknown ingredient.",
 		zla_liczba = "Wrong amount.",
-		za_duzy_stos = "Up to 4 of one ingredient per slot.",
+		za_duzy_stos = "Up to 16 of one ingredient.",
 		za_malo = "Add at least 4 ingredients.",
 		za_duzo = "Up to 16 ingredients.",
 		za_duzo_slotow = "Only 4 slots — one ingredient type per slot.",
@@ -1781,7 +1781,7 @@ return {
 			a = { { kula_slime = 4, grzybek_muchomornika = 4, kiel_wilka = 4, mech_trolla = 4, serce_gaju = 1 } },
 			w = { false, "za_duzo", 17 },
 		},
-		{ f = "sprawdzWsad", a = { { kula_slime = 5 } }, w = { false, "za_duzy_stos", 0 } },
+		{ f = "sprawdzWsad", a = { { kula_slime = 5 } }, w = { true, "ok", 5 } },
 		{ f = "sprawdzWsad", a = { { kula_slime = 2.5, grzybek_muchomornika = 2 } }, w = { false, "zla_liczba", 0 } },
 		{ f = "sprawdzWsad", a = { { rzadkosc = 4 } }, w = { false, "nieznany_skladnik", 0 } },
 		{
@@ -5749,5 +5749,5 @@ return {
 			},
 		},
 	},
-	skrot = "850946057497",
+	skrot = "334877d9c154",
 }

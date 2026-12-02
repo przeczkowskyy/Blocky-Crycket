@@ -24,8 +24,9 @@ for i, r in ipairs(Dane.Rzadkosci) do
 	Dane.StopienRzadkosci[r.id] = i
 end
 
--- granice: najmniej 4, najwyżej 16 składników — cztery sloty, w każdym stos do czterech sztuk
-Dane.MIN, Dane.MAX, Dane.SLOTY, Dane.NA_SLOT = 4, 16, 4, 4
+-- granice: najmniej 4, najwyżej 16 składników na jedno wykucie; cztery sloty, w każdym stos jednego składnika
+-- do 16 sztuk (Paweł 1.12: „można dać 16 itemów jednego rodzaju, ale ogólnie na forge maks 16”) — było 4 na slot
+Dane.MIN, Dane.MAX, Dane.SLOTY, Dane.NA_SLOT = 4, 16, 4, 16
 Dane.SZCZESCIE_MAKS = 192 -- 16 sztuk łupu strażnika (12) — ostatni wiersz tabeli szans
 
 -- krainy: przedmiot należy do krainy przez swój stopień w katalogu (IndeksPrzedmioty.stopien)

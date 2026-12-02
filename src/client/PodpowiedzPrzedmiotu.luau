@@ -44,6 +44,16 @@ local wgId: { [string]: any } = {}
 for _, p in ipairs(Dane.przedmioty) do
 	wgId[p.id] = p
 end
+-- rzadkości z danych kuźni (nazwa i kolor) — dla egzemplarzy wykutych w kuźni
+local RZADKOSCI: { [string]: any } = {}
+local KDane: any = nil
+pcall(function()
+	local K = require(RS:WaitForChild("Shared"):WaitForChild("KuzniaDane", 10)) :: any
+	KDane = K
+	for id, r in pairs(K.RzadkoscPoId or {}) do
+		RZADKOSCI[id] = r
+	end
+end)
 
 ------------------------------------------------------------------ GUI (budowane raz)
 local gui = Instance.new("ScreenGui")
@@ -89,6 +99,13 @@ tNazwa.TextWrapped = true
 local tRzadkosc = etykieta("Rarity", FONT, 16, Color3.new(1, 1, 1), 1.5)
 local wiersze: { TextLabel } = {}
 local tWymog = etykieta("Req", FONT_MALY, 14, KREMOWY)
+-- Paweł 2.12: zaklęty przedmiot ma pod statystykami nazwę zaklęcia z tierem (w kolorze rzadkości zaklęcia) i opis,
+-- co robi — te same teksty co w oknie enchantera (KuzniaDane.opisZaklecia)
+local tZaklecie = etykieta("Enchant", FONT_MALY, 15, Color3.fromHex("BFF4FF"))
+tZaklecie.RichText = true
+tZaklecie.TextWrapped = true
+tZaklecie.TextYAlignment = Enum.TextYAlignment.Top
+tZaklecie.Visible = false
 local cena = Instance.new("Frame")
 cena.Name = "Price"
 cena.BackgroundTransparency = 1
@@ -148,6 +165,17 @@ local function statWiersza(id: string): { hex: string, wycinek: { number }? }?
 	return { hex = hex, wycinek = if P.ikonyStatystyk then WYCINKI[id] else nil }
 end
 
+-- ten sam wygląd statystyki dla innych okien (karta wyniku kuźni, Paweł 1.12): kolor napisu i wycinek ikony z arkusza
+function P.wygladStatystyki(id: string?): any
+	local sw = id and statWiersza(id)
+	if not sw then
+		return nil
+	end
+	local wy = sw.wycinek
+	return { hex = sw.hex, obraz = if wy then OBRAZ_PANELU else nil, wycinek = if wy then Vector2.new(wy[1], wy[2]) else nil,
+		rozmiar = Vector2.new(WYCINEK, WYCINEK) }
+end
+
 -- ikonka ZA tekstem wiersza (nil = wiersz bez ikony). Roblox nie umie wstawić obrazka w środek tekstu, więc ikonka
 -- jest osobnym obrazkiem przyklejonym do końca napisu (Paweł 30.11: „wyliczyć długość tekstu i wrzucić kilka pikseli
 -- dalej od końca, na tej samej wysokości”). UWAGA: okienko jest skalowane (UIScale), a TextBounds to piksele ekranu
@@ -199,6 +227,11 @@ end
 ------------------------------------------------------------------ statystyki
 function P.staty(id: string?, ulepszenie: number?): { [string]: number }
 	local w: { [string]: number } = {}
+	-- egzemplarz z kuźni (EkwipunekStan.zKuzni): statystyki wylosowane przy wykuciu zamiast bazowych z katalogu
+	local def = id and Stan.definicja(id)
+	if def and def.staty then
+		return table.clone(def.staty)
+	end
 	local p = id and wgId[id]
 	if not p then
 		return w
@@ -257,6 +290,17 @@ function P.obrazeniaBroni(premia: number?): (number, number)
 	return math.floor(srodek * W.rozrzut_min + 0.5), math.floor(srodek * W.rozrzut_maks + 0.5)
 end
 
+-- obrażenia przedmiotu dla karty wyniku kuźni (Paweł 1.12: „jeśli wypada broń, pokazywać też jej obrażenia przed
+-- statystykami”); nil, gdy to nie broń — tarcza z zakładki WEAPONS ma slot OffHand i obrażeń nie pokazuje, jak tutaj
+function P.obrazeniaPrzedmiotu(id: string?): (number?, number?)
+	local p = id and wgId[id]
+	local d = id and Stan.definicja(id)
+	if ((p and p.slot) or (d and d.slot)) ~= "Weapon" then
+		return nil, nil
+	end
+	return P.obrazeniaBroni(P.staty(id).bron)
+end
+
 ------------------------------------------------------------------ pokazywanie
 local aktywny: GuiObject? = nil
 
@@ -287,8 +331,11 @@ function P.pokaz(id: string?, opcje: any?)
 	local ulep = opcje.ulepszenie or ulepszenieZeStanu(id)
 	tNazwa.Text = (if p then p.nazwa elseif d then d.name else id) .. (if ulep > 0 then "  +" .. ulep else "")
 	local stopien = p and p.stopien or (d and d.stopien) or nil
-	tRzadkosc.Text = "COMMON" .. (if stopien and NAZWY_STOPNI[stopien] then " · " .. NAZWY_STOPNI[stopien] else "")
-	tRzadkosc.TextColor3 = (stopien and Stan.KOLORY_STOPNI[stopien]) or Color3.fromHex("B8C2CC")
+	-- rzadkość egzemplarza z kuźni (D-194) w jej kolorze; przedmioty bez rzadkości — jak dotąd COMMON w kolorze krainy
+	local rz = d and d.rzadkosc and RZADKOSCI[d.rzadkosc]
+	tRzadkosc.Text = (if rz then string.upper(rz.nazwa) else "COMMON")
+		.. (if stopien and NAZWY_STOPNI[stopien] then " · " .. NAZWY_STOPNI[stopien] else "")
+	tRzadkosc.TextColor3 = (if rz then rz.kolor else nil) or (stopien and Stan.KOLORY_STOPNI[stopien]) or Color3.fromHex("B8C2CC")
 
 	-- porównanie z założonym w tym samym slocie
 	local porownaj: { [string]: number }? = nil
@@ -379,6 +426,27 @@ function P.pokaz(id: string?, opcje: any?)
 		wiersze[i].Size = UDim2.fromOffset(SZER - 56, LINIA)
 		y += LINIA
 	end
+	local zakl = if d and d.egz then d.egz.zaklecie else nil
+	if type(zakl) == "table" then
+		local tier = (d :: any).egz.tierZaklecia or 1
+		local nazwaTieru = if KDane and KDane.Tiery and KDane.Tiery[tier] then " " .. KDane.Tiery[tier].nazwa else ""
+		local opis = ""
+		pcall(function()
+			opis = if KDane and KDane.opisZaklecia then KDane.opisZaklecia(zakl, tier) else (zakl.opis or "")
+		end)
+		local rz = RZADKOSCI[zakl.rzadkosc or ""]
+		local hex = if rz and typeof(rz.kolor) == "Color3" then rz.kolor:ToHex() else "BFF4FF"
+		local naglowek = "ENCHANT: " .. string.upper(tostring(zakl.nazwa or zakl.id or "?")) .. nazwaTieru
+		tZaklecie.Text = '<font color="#' .. hex .. '"><b>' .. naglowek .. "</b></font>\n" .. opis
+		local wysZ = TextService:GetTextSize(naglowek .. "\n" .. opis, 15, Enum.Font.GothamBold, Vector2.new(SZER - 56, 1000)).Y
+		y += 6
+		tZaklecie.Position = UDim2.fromOffset(30, y)
+		tZaklecie.Size = UDim2.fromOffset(SZER - 56, wysZ + 4)
+		tZaklecie.Visible = true
+		y += wysZ + 4
+	else
+		tZaklecie.Visible = false
+	end
 	if porownaj and zalozonyId then
 		local zd = wgId[zalozonyId]
 		tWymog.Text = "vs equipped: " .. (if zd then zd.nazwa else zalozonyId)
@@ -414,6 +482,7 @@ function P.pokazUmiejetnosc(info: any)
 		return
 	end
 	tNazwa.Text = info.nazwa or "?"
+	tZaklecie.Visible = false
 	local mana = tonumber(info.mana) or 0
 	tRzadkosc.Text = (info.rodzaj or "SKILL") .. (if mana > 0 then " · " .. mana .. " MANA" else "")
 	tRzadkosc.TextColor3 = if info.rodzaj == "PASSIVE" then Color3.fromHex("9FD7FF") else Color3.fromHex("FFB347")

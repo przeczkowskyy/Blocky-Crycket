@@ -37,6 +37,11 @@ export type Definicja = {
 	kolor: Color3?,
 	poziom: number?, -- poziom ulepszenia u kowala (+N)
 	kowal: boolean?,
+	-- egzemplarz wykuty w kuźni (Stan.zKuzni): rzadkość, wylosowane statystyki i id przedmiotu z katalogu
+	rzadkosc: string?,
+	staty: { [string]: number }?,
+	bazaId: string?,
+	egz: any?, -- ten sam egzemplarz co w kuźni i u enchantera (zaklęcie nałożone u maga widać od razu w EQ)
 }
 
 local Stan = {}
@@ -65,6 +70,26 @@ Stan.KOLORY_STOPNI = KOLORY_STOPNI
 
 -- przedmioty kowala, które gracz posiada: id -> definicja
 local zKowala: { [string]: Definicja } = {}
+-- egzemplarze wykute w kuźni: id egzemplarza -> definicja (Stan.zKuzni)
+local wykute: { [string]: Definicja } = {}
+
+-- katalog przedmiotów (slot i kraina) po id — czytany przy pierwszym wykuciu
+local katalog: { [string]: any }? = nil
+local function katalogPoId(): { [string]: any }
+	if not katalog then
+		local k: { [string]: any } = {}
+		local ok, Dane = pcall(function()
+			return require(RS:WaitForChild("Shared"):WaitForChild("IndeksPrzedmioty")) :: any
+		end)
+		if ok and type(Dane) == "table" then
+			for _, p in ipairs(Dane.przedmioty or {}) do
+				k[p.id] = p
+			end
+		end
+		katalog = k
+	end
+	return katalog :: { [string]: any }
+end
 
 function Stan.definicja(id: string?): Definicja?
 	if id == nil then
@@ -74,7 +99,73 @@ function Stan.definicja(id: string?): Definicja?
 	if i then
 		return i
 	end
-	return zKowala[id]
+	return zKowala[id] or wykute[id]
+end
+
+--[[
+	Paweł 1.12: „wykute przedmioty mają trafiać do ekwipunku gracza”. Kuźnia (dziś atrapa KuzniaAtrapa, docelowo
+	serwer Karola) daje egzemplarz { id, nazwa, rzadkosc, statystyki = { { nazwa, wartosc } }, ikona }. Ten sam
+	przedmiot może wypaść wiele razy z inną rzadkością i statystykami, więc każdy egzemplarz dostaje własne id
+	(„kuznia_<id>_<n>”) i ląduje w plecaku (ITEMS). Slot i kraina z katalogu (Shared.IndeksPrzedmioty).
+	Zwraca id egzemplarza albo nil, gdy plecak jest pełny. Tylko po stronie klienta, jak reszta tego stanu (TEST).
+]]
+local licznikWykutych = 0
+function Stan.zKuzni(egz: any, bezZmiany: boolean?): string?
+	if type(egz) ~= "table" or type(egz.id) ~= "string" then
+		return nil
+	end
+	local kat = katalogPoId()[egz.id]
+	-- slot z egzemplarza (serwer kuźni go podaje), inaczej z katalogu
+	local slot = egz.slot or (if kat then kat.slot else "Weapon")
+	local stopien = if kat then kat.stopien else nil
+	local staty: { [string]: number } = {}
+	if type(egz.staty) == "table" then -- serwer: słownik statystyk egzemplarza
+		for k, v in pairs(egz.staty) do
+			if type(v) == "number" then
+				staty[k] = v
+			end
+		end
+	else
+		for _, s in ipairs(egz.statystyki or {}) do
+			local k = s.id or s.nazwa
+			local v = if type(s.liczba) == "number" then s.liczba else s.wartosc
+			if type(k) == "string" and type(v) == "number" then
+				staty[k] = (staty[k] or 0) + v
+			end
+		end
+	end
+	-- egzemplarz z serwera ma własne uid: ten sam przedmiot wczytany drugi raz tylko odświeża definicję
+	local uid = egz.uid
+	if type(uid) ~= "string" then
+		licznikWykutych += 1
+		uid = "kuznia_" .. egz.id .. "_" .. licznikWykutych
+	end
+	local juzByl = wykute[uid] ~= nil
+	wykute[uid] = {
+		name = tostring(egz.nazwa or egz.id),
+		slot = slot,
+		category = Stan.kategoriaSlotu(slot),
+		icon = egz.ikona or (Ikony :: any)[egz.id] or "",
+		stopien = stopien,
+		kolor = KOLORY_STOPNI[stopien or ""] or KOLORY_STOPNI.start,
+		poziom = 0,
+		rzadkosc = egz.rzadkosc,
+		staty = staty,
+		bazaId = egz.id,
+		egz = egz,
+	}
+	if not juzByl or Stan.gdzieJest(uid) == nil then
+		if not Stan.doPlecaka(uid) then
+			if not juzByl then
+				wykute[uid] = nil
+			end
+			return nil
+		end
+	end
+	if not bezZmiany then
+		Stan.zmieniono()
+	end
+	return uid
 end
 
 function Stan.kategoriaSlotu(slot: string): string
@@ -126,8 +217,110 @@ function Stan.rysujIkone(icon: ImageLabel, id: string?)
 	Stan.rysujDefinicje(icon, Stan.definicja(id))
 end
 
+--[[
+	Paweł 1.12: przedmiot w EQ ma ramkę swojej rzadkości (te same grafiki LosRamka<Rzadkość> co kuźnia, D-195) i — gdy
+	jest zaklęty — ikonkę zaklęcia w prawym dolnym rogu, jak w oknie enchantera. Ramka jest rodzeństwem ikony w slocie
+	(pod ikoną, bo jej wnętrze jest ciemne), dopasowana tak, żeby jej okno pokryło pudełko ikony; ikona idzie o warstwę
+	wyżej. Ikonka zaklęcia to dziecko ikony. Przedmioty bez rzadkości (startowe, sklepowe) wyglądają jak dotąd.
+]]
+local okGrafiki, Grafiki = pcall(function()
+	return require(RS:WaitForChild("Shared"):WaitForChild("SkillTreeIcons"))
+end)
+if not okGrafiki then
+	Grafiki = {}
+end
+-- okno ikony w grafice ramki (tools/kuznia_assets.py → layout.json; to samo co OknaLosowania.RAMKA_WNETRZE)
+local RAMKA_WNETRZE = { 0.1602, 0.2051, 0.8398, 0.8555 }
+
+local function ramkaIZaklecie(icon: ImageLabel, d: Definicja?)
+	local slot = icon.Parent
+	if not slot or not slot:IsA("GuiObject") then
+		return
+	end
+	local bazaZ = icon:GetAttribute("BazowyZIndex")
+	if type(bazaZ) ~= "number" then
+		bazaZ = icon.ZIndex
+		icon:SetAttribute("BazowyZIndex", bazaZ)
+	end
+	local z0 = bazaZ :: number
+	local obraz = if d and d.rzadkosc then (Grafiki :: any)["LosRamka" .. d.rzadkosc] else nil
+	local ramka = slot:FindFirstChild("RamkaRzadkosci") :: ImageLabel?
+	if obraz then
+		if not ramka then
+			local r = Instance.new("ImageLabel")
+			r.Name = "RamkaRzadkosci"
+			r.BackgroundTransparency = 1
+			r.ScaleType = Enum.ScaleType.Stretch
+			r.AnchorPoint = Vector2.new(0.5, 0.5)
+			r.Active = false
+			r.Parent = slot
+			ramka = r
+		end
+		local rm = ramka :: ImageLabel
+		-- Paweł 2.12 (zrzut): ramka ma zakryć CAŁY slot razem z jego obwódką — wcześniej obejmowała tylko ikonę i spod
+		-- spodu wystawał brzeg slotu. Ramka = slot × KRAWEDZ, a ikona przenosi się w okno ramki (zapamiętane położenie
+		-- bazowe wraca, gdy w slocie leży przedmiot bez rzadkości).
+		-- sloty założonego ekwipunku mają w tle okna szerszą drewnianą obwódkę niż sam przycisk (Paweł 2.12, zrzut:
+		-- „ramka ma zasłaniać naszą normalną w całości”) — tam ramka 1,3 slotu; plecak 1,06; atrybut slotu nadpisuje
+		local KRAWEDZ = slot:GetAttribute("RamkaKrawedz")
+		if type(KRAWEDZ) ~= "number" then
+			KRAWEDZ = if string.match(slot.Name, "^Slot_") then 1.3 else 1.06
+		end
+		if icon:GetAttribute("BazowaPozycja") == nil then
+			icon:SetAttribute("BazowaPozycja", icon.Position)
+			icon:SetAttribute("BazowyRozmiar", icon.Size)
+			icon:SetAttribute("BazowaKotwica", icon.AnchorPoint)
+		end
+		local lewo = 0.5 - KRAWEDZ / 2
+		local W = RAMKA_WNETRZE
+		local MARGINES = 0.03
+		rm.Size = UDim2.fromScale(KRAWEDZ, KRAWEDZ)
+		rm.Position = UDim2.fromScale(0.5, 0.5)
+		rm.Image = obraz
+		rm.ZIndex = z0
+		rm.Visible = true
+		icon.AnchorPoint = Vector2.zero
+		icon.Position = UDim2.fromScale(lewo + KRAWEDZ * W[1] + MARGINES, lewo + KRAWEDZ * W[2] + MARGINES)
+		icon.Size = UDim2.fromScale(KRAWEDZ * (W[3] - W[1]) - 2 * MARGINES, KRAWEDZ * (W[4] - W[2]) - 2 * MARGINES)
+		icon.ZIndex = z0 + 1
+	else
+		if ramka then
+			ramka.Visible = false
+		end
+		local poz, roz, kot = icon:GetAttribute("BazowaPozycja"), icon:GetAttribute("BazowyRozmiar"), icon:GetAttribute("BazowaKotwica")
+		if typeof(poz) == "UDim2" and typeof(roz) == "UDim2" then
+			icon.Position, icon.Size = poz, roz
+		end
+		if typeof(kot) == "Vector2" then
+			icon.AnchorPoint = kot
+		end
+		icon.ZIndex = z0
+	end
+	local zakl = if d and d.egz then d.egz.zaklecie else nil
+	local zi = icon:FindFirstChild("Zaklecie") :: ImageLabel?
+	if zakl and type(zakl) == "table" then
+		if not zi then
+			local n = Instance.new("ImageLabel")
+			n.Name = "Zaklecie"
+			n.BackgroundTransparency = 1
+			n.ScaleType = Enum.ScaleType.Fit
+			n.Position = UDim2.fromScale(0.56, 0.56)
+			n.Size = UDim2.fromScale(0.42, 0.42)
+			n.Parent = icon
+			zi = n
+		end
+		local zl = zi :: ImageLabel
+		zl.Image = (Grafiki :: any)[zakl.ikona or ""] or ""
+		zl.ZIndex = icon.ZIndex + 3
+		zl.Visible = true
+	elseif zi then
+		zi.Visible = false
+	end
+end
+
 -- to samo z gotowej definicji (sklep rysuje tak towar, którego gracz jeszcze nie ma)
 function Stan.rysujDefinicje(icon: ImageLabel, d: Definicja?)
+	ramkaIZaklecie(icon, d)
 	icon.Image = d and d.icon or ""
 	local kafelek = icon:FindFirstChild("Kafelek") :: Frame?
 	local bezIkony = d ~= nil and d.icon == ""
@@ -212,6 +405,7 @@ local function wyjmij(id: string)
 		Stan.bag[a][b] = nil
 	end
 end
+Stan.wyjmij = wyjmij
 
 --[[
 	Przedmioty kowala z oferty sklepu: wiersz { id, nazwa, slot, stopien, cena, stan, ulepszenie, … },
@@ -220,6 +414,9 @@ end
 	Pomijamy broń z zestawu podstawowego (cena 0): w EQ jest już broń startowa klasy (Shared.Items, Paweł 18.11).
 ]]
 function Stan.zKowala(oferta: { any })
+	-- znacznik dla synchronizacji EQ ↔ serwery (KuzniaSerwer): dopóki oferty nie ma, EQ nie zna przedmiotów kowala
+	-- i nie wolno z niego zdejmować stroju
+	Stan.ofertaWczytana = true
 	local zmienione = false
 	-- Paweł 30.11 (D-182: „usuń stare przedmioty z ekwipunku, bo tam się na razie pokazują”): gdy klasa gracza ma nowe
 	-- zbroje (wpisy z ikoną 2D w Shared.Items), stare przedmioty katalogu na ciało ludzika nie trafiają do okien —
@@ -244,6 +441,11 @@ function Stan.zKowala(oferta: { any })
 			continue
 		end
 		local posiada = w.stan == "masz" or w.stan == "zalozone"
+		if posiada and w.slot == "Weapon" and (w.cena or 0) == 0 then
+			-- broń startowa kowala: w EQ stoi zamiast niej broń startowa z Shared.Items (inne id) — zapamiętujemy
+			-- powiązanie, żeby założenie / zdjęcie tej broni w EQ dało się przekazać przymierzalni (Paweł 2.12)
+			Stan.bazowaBronKowala = w.id
+		end
 		if not posiada or (w.slot == "Weapon" and (w.cena or 0) == 0) then
 			continue
 		end

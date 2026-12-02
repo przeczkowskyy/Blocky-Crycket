@@ -269,10 +269,31 @@ UIS.InputBegan:Connect(function(input, processed)
 	end
 end)
 
+-- Paweł 1.12: „przy wchodzeniu do enchantera nie ma się otwierać sklep za Robuxy”. Pakiet bazaru Karola przy E
+-- w budynku woła najpierw ReplicatedStorage.OknoMiejsca(id), a zaraz potem HUDButtonPressed(„Shop”), bo w jego danych
+-- mag i zbrojmistrz mają hud = "Shop" (z czasów, gdy „Shop” otwierał sklep za Rybki). Te miejsca mają już własne
+-- okna (enchanter, sklep zbrojmistrza), więc „Shop” tuż po nich ignorujemy. Docelowo: usunąć hud = "Shop" w danych
+-- bazaru (plik Karola) — wtedy ta osłona przestaje być potrzebna.
+local MIEJSCA_Z_WLASNYM_OKNEM = { sklep_magiczny = true, enchanter = true, zbrojownia = true }
+local ostatnieMiejsce = -math.huge
+task.spawn(function()
+	local okna = RS:WaitForChild("OknoMiejsca", 120)
+	if okna and okna:IsA("BindableEvent") then
+		okna.Event:Connect(function(id)
+			if MIEJSCA_Z_WLASNYM_OKNEM[id] then
+				ostatnieMiejsce = os.clock()
+			end
+		end)
+	end
+end)
+
 task.spawn(function()
 	local e = RS:WaitForChild("HUDButtonPressed", 120)
 	if e and e:IsA("BindableEvent") then
 		e.Event:Connect(function(name)
+			if name == "Shop" and os.clock() - ostatnieMiejsce < 0.5 then
+				return
+			end
 			if name == "Shop" then
 				if gui.Enabled and not closing then
 					close()

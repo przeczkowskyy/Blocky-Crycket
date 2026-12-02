@@ -348,16 +348,6 @@ UIS.InputBegan:Connect(function(input)
 	end
 end)
 
--- E przy kowalu (podpowiedź włącza serwer Karola w Play)
-task.spawn(function()
-	local k = workspace:WaitForChild("KowalProba", 60)
-	local e = k and k:WaitForChild("Kuznia", 30)
-	e = e and e:WaitForChild("E", 30)
-	local pp = e and e:WaitForChild("Podpowiedz", 30)
-	if pp and pp:IsA("ProximityPrompt") then
-		pp.Triggered:Connect(otworz)
-	end
-end)
 
 task.spawn(function()
 	while true do
@@ -371,3 +361,18 @@ task.spawn(function()
 		end
 	end
 end)
+
+-- 2.12.2026 (D-214, Paweł: „nie widzę nowych okien w grze”): E przy kowalu otwiera teraz NOWE okno kuźni
+-- (OknoKuzniClient). To okno — ulepszanie i rozbiórka — otwiera przycisk UPGRADE w oknie kuźni
+-- (ReplicatedStorage.HUDButtonPressed „Upgrade”).
+task.spawn(function()
+	local e = game:GetService("ReplicatedStorage"):WaitForChild("HUDButtonPressed", 120)
+	if e and e:IsA("BindableEvent") then
+		e.Event:Connect(function(name)
+			if name == "Upgrade" then
+				otworz()
+			end
+		end)
+	end
+end)
+

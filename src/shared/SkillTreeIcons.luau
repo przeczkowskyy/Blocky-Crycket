@@ -117,7 +117,7 @@ return {
 	LosRamkaLegendary = "rbxassetid://107832794236172",
 	LosRamkaRare = "rbxassetid://112301721198716",
 	LosRamkaUnique = "rbxassetid://115981381590003",
-	MenuIkonaEnchant = "rbxassetid://112476324718608",
+	MenuIkonaEnchant = "rbxassetid://135638789188380",
 	MenuIkonaSprzedaj = "rbxassetid://90232305988744",
 	MenuPierscienKuznia = "rbxassetid://86293889280216",
 	MenuPierscienPrzedmiot = "rbxassetid://138855922943293",

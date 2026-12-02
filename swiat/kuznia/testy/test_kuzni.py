@@ -288,7 +288,10 @@ class TestRegul(unittest.TestCase):
         s = self.ids
         self.assertEqual(LK.sprawdz_wsad(D, {s[0]: 3})[1], "za_malo")
         self.assertEqual(LK.sprawdz_wsad(D, {s[0]: 4, s[1]: 4, s[2]: 4, s[3]: 4, s[4]: 1})[1], "za_duzo")
-        self.assertEqual(LK.sprawdz_wsad(D, {s[0]: 5})[1], "za_duzy_stos")
+        # stos jednego składnika z ustawień (Paweł 2.12: 16, wcześniej 4) — o jeden za dużo odmawia, pełny stos wolno
+        stos = D["granice"]["stos"]
+        self.assertEqual(LK.sprawdz_wsad(D, {s[0]: stos + 1})[1], "za_duzy_stos")
+        self.assertTrue(LK.sprawdz_wsad(D, {s[0]: min(stos, D["granice"]["max"])})[0])
         self.assertEqual(LK.sprawdz_wsad(D, {s[0]: 1, s[1]: 1, s[2]: 1, s[3]: 1, s[4]: 1})[1], "za_duzo_slotow")
         self.assertEqual(LK.sprawdz_wsad(D, {"rzadkosc": 1, s[0]: 4})[1], "nieznany_skladnik")
         self.assertTrue(LK.sprawdz_wsad(D, {s[0]: 4, s[1]: 4, s[2]: 4, s[3]: 4})[0])

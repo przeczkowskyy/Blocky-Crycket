@@ -345,7 +345,44 @@ function M.ramkaPrzedmiotu(parent: Instance?, rzadkosc: string?, kolor: Color3, 
 end
 
 ------------------------------------------------------------ karta wyniku
--- dane = { ikona, nazwa, podtytul, kolor, rzadkosc, linie = { string } }
+-- Wiersz statystyki: napis w kolorze statystyki, odstęp i ikonka ZA napisem; cała grupa wyśrodkowana. Pozycje liczone
+-- z TextBounds jako ułamek szerokości wiersza — UIScale karty skaluje oba tak samo, więc animacja niczego nie psuje.
+local function wierszKarty(parent: GuiObject, l: any, y: number, h: number, z: number)
+	if type(l) == "string" then
+		local t = label(parent, l, { Position = UDim2.fromScale(0.13, y), Size = UDim2.fromScale(0.74, h), TextWrapped = true,
+			TextColor3 = Color3.fromRGB(190, 240, 255), ZIndex = z }, 2)
+		new("UITextSizeConstraint", { MaxTextSize = 30 }, t)
+		return
+	end
+	local row = new("Frame", { BackgroundTransparency = 1, Position = UDim2.fromScale(0.13, y), Size = UDim2.fromScale(0.74, h), ZIndex = z }, parent)
+	local SZER_NAPISU = l.obraz and 0.86 or 1
+	local t = label(row, l.tekst, { Size = UDim2.fromScale(SZER_NAPISU, 1), TextColor3 = l.kolor or Color3.fromRGB(190, 240, 255), ZIndex = z }, 2)
+	if not l.obraz then
+		return
+	end
+	local ik = new("ImageLabel", { BackgroundTransparency = 1, Image = l.obraz, ImageRectOffset = l.wycinek or Vector2.zero,
+		ImageRectSize = l.rozmiar or Vector2.zero, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0, 0.5),
+		Size = UDim2.fromScale(1.25, 1.25), SizeConstraint = Enum.SizeConstraint.RelativeYY, ZIndex = z + 1 }, row)
+	local ODSTEP = 0.03
+	local function ustaw()
+		local W = row.AbsoluteSize.X
+		if W <= 0 then
+			return
+		end
+		local tw = t.TextBounds.X / W
+		local iw = ik.AbsoluteSize.X / W
+		local start = 0.5 - (tw + ODSTEP + iw) / 2
+		t.Position = UDim2.fromScale(start - SZER_NAPISU / 2 + tw / 2, 0)
+		ik.Position = UDim2.fromScale(start + tw + ODSTEP, 0.5)
+	end
+	t:GetPropertyChangedSignal("TextBounds"):Connect(ustaw)
+	row:GetPropertyChangedSignal("AbsoluteSize"):Connect(ustaw)
+	ustaw()
+end
+
+-- dane = { ikona, nazwa, podtytul, kolor, rzadkosc, nowy?, linie = { string | { tekst, kolor?, obraz?, wycinek?, rozmiar? } } }
+-- Układ w ułamkach karty, wszystko wewnątrz ramy płyty (Paweł 1.12: „żeby wszystko mieściło się w ramkach”):
+-- ramka przedmiotu 0,04–0,45 · nazwa 0,46–0,53 · rzadkość 0,54–0,59 · statystyki 0,61–0,82 · OK 0,84–0,925.
 function M.karta(warstwa: GuiObject, plytaImg: any, dane: any, onClose: (() -> ())?)
 	local dim = new("TextButton", { Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
 		BackgroundTransparency = 0.45, BorderSizePixel = 0, ZIndex = 50 }, warstwa)
@@ -361,13 +398,26 @@ function M.karta(warstwa: GuiObject, plytaImg: any, dane: any, onClose: (() -> (
 	tile.Rotation = -25
 	TS:Create(tsc, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 	TS:Create(tile, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Rotation = 0 }):Play()
-	label(card, dane.nazwa, { Position = UDim2.fromScale(0.08, 0.45), Size = UDim2.fromScale(0.84, 0.085), ZIndex = 52 }, 3)
-	label(card, dane.podtytul, { Position = UDim2.fromScale(0.2, 0.54), Size = UDim2.fromScale(0.6, 0.06), TextColor3 = dane.kolor, ZIndex = 52 }, 3)
-	for i, l in ipairs(dane.linie) do
-		label(card, l, { Position = UDim2.fromScale(0.1, 0.6 + i * 0.055), Size = UDim2.fromScale(0.8, 0.05), TextColor3 = Color3.fromRGB(190, 240, 255), ZIndex = 52 }, 2)
+	if dane.nowy then -- nowy przedmiot w katalogu: czerwona plakietka na rogu ramki zamiast linijki nad przyciskiem
+		local znak = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.75, 0.075), Size = UDim2.fromScale(0.2, 0.055),
+			BackgroundColor3 = Color3.fromRGB(232, 62, 62), BorderSizePixel = 0, Rotation = 12, ZIndex = 55 }, card)
+		new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, znak)
+		new("UIStroke", { Color = M.INK, Thickness = 2.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, znak)
+		label(znak, "NEW!", { Position = UDim2.fromScale(0.12, 0.14), Size = UDim2.fromScale(0.76, 0.72), ZIndex = 56 }, 2)
+		local zs = new("UIScale", { Scale = 0 }, znak)
+		TS:Create(zs, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, 0.45), { Scale = 1 }):Play()
 	end
-	local ok = new("TextButton", { Name = "Ok", Text = "", AutoButtonColor = false, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 0.94),
-		Size = UDim2.fromScale(0.42, 0.1), BackgroundColor3 = Color3.fromRGB(72, 196, 92), BorderSizePixel = 0, ZIndex = 52 }, card)
+	label(card, dane.nazwa, { Position = UDim2.fromScale(0.13, 0.46), Size = UDim2.fromScale(0.74, 0.07), ZIndex = 52 }, 3)
+	label(card, dane.podtytul, { Position = UDim2.fromScale(0.22, 0.54), Size = UDim2.fromScale(0.56, 0.05), TextColor3 = dane.kolor, ZIndex = 52 }, 3)
+	local n = #dane.linie
+	local OBSZAR = 0.21
+	local h = if n == 1 and type(dane.linie[1]) == "string" then 0.1 else math.min(0.042, OBSZAR / math.max(n, 1))
+	local gora = 0.61 + (n == 1 and 0 or (OBSZAR - n * h) / 4) -- przy kilku wierszach lekko w dół, ale zawsze nad OK
+	for i, l in ipairs(dane.linie) do
+		wierszKarty(card, l, gora + (i - 1) * h + h * 0.07, h * 0.86, 52)
+	end
+	local ok = new("TextButton", { Name = "Ok", Text = "", AutoButtonColor = false, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 0.925),
+		Size = UDim2.fromScale(0.38, 0.085), BackgroundColor3 = Color3.fromRGB(72, 196, 92), BorderSizePixel = 0, ZIndex = 52 }, card)
 	new("UICorner", { CornerRadius = UDim.new(0.3, 0) }, ok)
 	new("UIStroke", { Color = M.INK, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, ok)
 	label(ok, "OK", { Position = UDim2.fromScale(0.2, 0.15), Size = UDim2.fromScale(0.6, 0.7), ZIndex = 53 }, 3)

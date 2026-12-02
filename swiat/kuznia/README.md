@@ -38,6 +38,9 @@ uzasadnienie: `B&C/Gra/Kuźnia i enchanter — dane i balans (propozycja).md`. J
 - **Dawny łup przedmiotów** z walk działa bez zmian; wyłącza go `swiat/kowal_proba/ustawienia.json → lup.wlaczony =
   false` (potem `dane.py` i `zbuduj.py --skrypty` kowala) — razem z wygaszeniem sklepów.
 
+## Okna Pawła na serwerze (2.12.2026)
+Okna kuźni, enchantera i EQ (`src/client`) rozmawiają z tym serwerem przez moduł `src/client/KuzniaSerwer.luau` (atrapa `KuzniaAtrapa` tylko, gdy serwera brak): wykucie (`szanse` + `wykuj`, kraina wybierana przez serwer, slot losowany z rodzaju okna), zaklinanie, a założenie / zdjęcie egzemplarza w EQ woła `zaloz` / `zdejmij`. Egzemplarze z profilu wczytują się do EQ po wejściu gracza.
+
 ## Styk z oknami Pawła — `ReplicatedStorage/Kuznia` (RemoteFunction)
 Tworzy go serwer kuźni w Play (z dzieckiem `Scenka`, RemoteEvent na scenki z etapu 5). Odmowa zawsze
 `{ ok = false, powod, tekst }` (tekst po angielsku do pokazania graczowi). Limit 1 zapytanie / 0,25 s.
@@ -50,7 +53,7 @@ Tworzy go serwer kuźni w Play (z dzieckiem `Scenka`, RemoteEvent na scenki z et
 | `("zaloz", uid)` | `{ ok, zalozone, przedmiot }` — egzemplarz wchodzi do walki |
 | `("zdejmij", uid \| slot)` | `{ ok, zalozone }` |
 
-`wsad = { [idSkładnika] = ile }` (najwyżej 4 rodzaje, stos ≤ 4, razem 4–16). Szczęście liczy okno lokalnie:
+`wsad = { [idSkładnika] = ile }` (najwyżej 4 rodzaje, stos ≤ 16 — Paweł 2.12.2026, wcześniej 4 — razem 4–16). Szczęście liczy okno lokalnie:
 składnik z krainy niższej niż token liczy `mnoznikNizszejKrainy` (0,5) swojej wartości; tabela szans liniowo między
 wierszami. `statystyki` egzemplarza mają klucze statystyk kowala: `bron`, `pancerz`, `tarcza` (ułamek bloku),
 `Strength`, `Constitution`, `Intelligence`, `Dexterity`, `Luck`.

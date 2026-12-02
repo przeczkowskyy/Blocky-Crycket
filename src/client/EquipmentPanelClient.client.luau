@@ -458,6 +458,21 @@ local DERIVED = {
 }
 
 
+-- Paweł 2.12: karty pokazują wartości Z WALKI — serwer src/server/PodgladBohatera liczy je silnikiem walki z opisu
+-- bohatera (atrybuty + drzewko + pety + przedmioty kowala i kuźni). Podpis pod kartą to to, co statystyka naprawdę
+-- daje: Siła — przedział zwykłego ciosu z bronią, Kondycja — HP, Inteligencja — odporność na magię, Zręczność — unik,
+-- Szczęście — krytyk, Pancerz — obrona fizyczna. Bez serwera (stary stan gry) — dawne wzory DERIVED.
+local podglad: any = nil
+local odswiezKarty: { (boolean) -> () } = {}
+local PODPISY = {
+	Strength = function(p) return "DMG " .. p.ciosOd .. "-" .. p.ciosDo end,
+	Constitution = function(p) return "HP " .. tostring(p.zycie) end,
+	Intelligence = function(p) return "M.DEF " .. math.floor(p.odpornosc + 0.5) end,
+	Dexterity = function(p) return string.format("DODGE %.0f%%", p.unik * 100) end,
+	Luck = function(p) return string.format("CRIT %.0f%%", p.krytyk * 100) end,
+	Armor = function(p) return "DEF " .. math.floor(p.pancerz + 0.5) end,
+}
+
 for _, card in ipairs(panel.Stats:GetChildren()) do
 	-- nazwa karty = statystyka: „Card_Strength” -> „Strength” (atrybuty z .model.json nie przechodzą przez Rojo)
 	local stat = card.Name:match("^Card_(.+)$")
@@ -484,10 +499,19 @@ for _, card in ipairs(panel.Stats:GetChildren()) do
 			if bazowyKolor == nil then
 				bazowyKolor = valueLbl.TextColor3
 			end
-			valueLbl.TextColor3 = if procent > 0 then Color3.fromRGB(138, 240, 255) else bazowyKolor
-			valueLbl.Text = tostring(v)
-			if DERIVED[stat] then
-				subLbl.Text = DERIVED[stat](v)
+			local baza = player:GetAttribute(stat) :: number
+			local zWalki = podglad and podglad.statystyki and podglad.statystyki[stat]
+			if type(zWalki) == "number" then
+				-- wartość z walki; błękit = podniesiona premią (drzewko, pet, przedmiot)
+				valueLbl.TextColor3 = if zWalki > baza then Color3.fromRGB(138, 240, 255) else bazowyKolor
+				valueLbl.Text = tostring(zWalki)
+				subLbl.Text = if PODPISY[stat] then PODPISY[stat](podglad) else subLbl.Text
+			else
+				valueLbl.TextColor3 = if procent > 0 then Color3.fromRGB(138, 240, 255) else bazowyKolor
+				valueLbl.Text = tostring(v)
+				if DERIVED[stat] then
+					subLbl.Text = DERIVED[stat](v)
+				end
 			end
 			if animate then
 				pop(valueLbl, 1.4)
@@ -500,6 +524,7 @@ for _, card in ipairs(panel.Stats:GetChildren()) do
 			end)
 		end
 		refresh(false)
+		table.insert(odswiezKarty, refresh)
 		-- Paweł 23.11: statystyki rosną tylko z treningu i przedmiotów — przyciski „+” (TEST: +1 bez kosztu) usunięte
 		local plus = card:FindFirstChild("PlusButton")
 		if plus and plus:IsA("GuiObject") then
@@ -513,6 +538,112 @@ end
 local GuiService = game:GetService("GuiService")
 -- stan ekwipunku jest wspólny z oknem sklepu (ShopClient): moduł EkwipunekStan obok tego skryptu
 local Stan = require(script.Parent:WaitForChild("EkwipunekStan"))
+
+-- podgląd bohatera z serwera: przy otwarciu okna, po zmianie atrybutów i — NATYCHMIAST — gdy synchronizacja EQ ↔
+-- serwery (KuzniaSerwer) skończy wysyłać założenie / zdjęcie (Paweł 2.12: „przeliczanie strasznie opóźnione”).
+-- Do tej chwili karty pokazują PRZEWIDYWANIE: wartość z ostatniego podglądu ± statystyki przedmiotów, które weszły
+-- do slotów albo z nich wyszły (bez mnożników drzewka i peta — serwer po chwili poprawia o resztę).
+do
+	local okP, PodpowiedzS = pcall(function()
+		return require(script.Parent:WaitForChild("PodpowiedzPrzedmiotu", 10)) :: any
+	end)
+	local GLOWNE = { "Strength", "Constitution", "Intelligence", "Dexterity", "Luck" }
+	local function sumaZalozonych(): { [string]: number }
+		local w: { [string]: number } = {}
+		for _, id in pairs(Stan.equip) do
+			local d = Stan.definicja(id)
+			local st = if d and d.staty then d.staty elseif okP and PodpowiedzS.staty then PodpowiedzS.staty(id) else nil
+			for _, k in ipairs(GLOWNE) do
+				local v = st and st[k]
+				if type(v) == "number" then
+					w[k] = (w[k] or 0) + v
+				end
+			end
+		end
+		return w
+	end
+	local sumaPodgladu: { [string]: number } = {}
+	local function przewidz()
+		if not podglad or not podglad.statystyki then
+			return
+		end
+		local teraz = sumaZalozonych()
+		local zmiana = false
+		for _, k in ipairs(GLOWNE) do
+			local roznica = (teraz[k] or 0) - (sumaPodgladu[k] or 0)
+			if roznica ~= 0 then
+				zmiana = true
+			end
+		end
+		if not zmiana then
+			return
+		end
+		local kopia = table.clone(podglad)
+		kopia.statystyki = table.clone(podglad.statystyki)
+		for _, k in ipairs(GLOWNE) do
+			kopia.statystyki[k] = (kopia.statystyki[k] or 0) + (teraz[k] or 0) - (sumaPodgladu[k] or 0)
+		end
+		local prawdziwy = podglad
+		podglad = kopia
+		for _, f in ipairs(odswiezKarty) do
+			f(gui.Enabled)
+		end
+		podglad = prawdziwy
+	end
+
+	local czekaNa = 0
+	local function pobierz(opoznienie: number)
+		czekaNa += 1
+		local moje = czekaNa
+		task.delay(opoznienie, function()
+			if moje ~= czekaNa then
+				return
+			end
+			local rf = RS:FindFirstChild("PodgladBohatera")
+			if not (rf and rf:IsA("RemoteFunction")) then
+				return
+			end
+			local suma = sumaZalozonych()
+			local ok, w = pcall(function()
+				return (rf :: RemoteFunction):InvokeServer()
+			end)
+			if ok and type(w) == "table" and w.ok then
+				podglad = w
+				sumaPodgladu = suma
+				for _, f in ipairs(odswiezKarty) do
+					f(false)
+				end
+			elseif ok and type(w) == "table" and w.powod == "za_szybko" then
+				pobierz(0.35)
+			end
+		end)
+	end
+	gui:GetPropertyChangedSignal("Enabled"):Connect(function()
+		if gui.Enabled then
+			pobierz(0)
+		end
+	end)
+	Stan.Zmiana.Event:Connect(function()
+		przewidz()
+		pobierz(1) -- zapas, gdyby synchronizacja nie odpowiedziała
+	end)
+	task.spawn(function()
+		local okS, Serwer = pcall(function()
+			return require(script.Parent:WaitForChild("KuzniaSerwer", 10)) :: any
+		end)
+		if okS and type(Serwer) == "table" and Serwer.Zsynchronizowano then
+			Serwer.Zsynchronizowano:Connect(function()
+				pobierz(0)
+			end)
+		end
+	end)
+	for _, a in ipairs({ "Level", "Strength", "Constitution", "Intelligence", "Dexterity", "Luck", "Armor", "Class" }) do
+		player:GetAttributeChangedSignal(a):Connect(function()
+			pobierz(0.3)
+		end)
+	end
+	pobierz(3)
+end
 local DRAG_START = 6 -- px ruchu, po których kliknięcie staje się przeciąganiem
 -- Paweł 26.11: plecak = ITEMS / OTHERS (po 3 strony po 25 slotów) + SKILLS (umiejętności z drzewka)
 local BAG_TABS = { TabItems = "Items", TabOthers = "Others", TabSkills = "Skills" }
@@ -877,6 +1008,35 @@ end)
 -- Najechanie na przedmiot (sloty założone i plecak): nazwa, rzadkość, statystyki (PodpowiedzPrzedmiotu).
 -- Lupa między slotem amuletu a plecakiem przełącza porównanie z przedmiotem założonym w tym samym slocie (+/−/0).
 local Podpowiedz = require(script.Parent:WaitForChild("PodpowiedzPrzedmiotu"))
+
+-- Paweł 2.12: najechanie na kartę statystyki mówi, co ta statystyka daje. Teksty według silnika walki
+-- (src/server/Walka/Statystyki.luau i Umiejetnosci.luau, stałe w Dane.stale) — nie według podpisów pod kartami.
+local OPIS_STATYSTYK = {
+	Strength = { "Hit damage: every point adds +0.75 to each weapon hit.", "Skills that strike use your hit, so they grow too." },
+	Constitution = { "Max health: every point adds +11.5 HP.", "Your class multiplies it (warriors get the most)." },
+	Intelligence = { "Magic resistance: every point blocks 1 magic damage per hit.", "Skill power: your skills hit harder, up to +180%." },
+	Dexterity = { "Dodge chance: grows toward your class limit (60% at most).", "Critical hits deal more damage." },
+	Luck = { "Critical hit chance: from 5% up to 65% (75% at most)." },
+	Armor = { "Physical defense: every point blocks 1.4 physical damage per hit.", "Defense never stops more than 75% of a hit." },
+}
+for _, card in ipairs(panel.Stats:GetChildren()) do
+	local stat = card.Name:match("^Card_(.+)$")
+	if stat and OPIS_STATYSTYK[stat] and card:IsA("GuiObject") then
+		Podpowiedz.podepnijUmiejetnosc(card, function()
+			local linie = table.clone(OPIS_STATYSTYK[stat])
+			-- unik, krytyk i moc umiejętności rosną z malejącym przyrostem (punkty / (punkty + połowa drogi))
+			if stat == "Dexterity" or stat == "Luck" or stat == "Intelligence" then
+				table.insert(linie, "Each point gives a bit less the closer you get to the limit.")
+			end
+			return {
+				nazwa = string.upper(stat),
+				rodzaj = "STAT",
+				opis = linie,
+				stopka = "Items, pets and the skill tree add to it",
+			}
+		end)
+	end
+end
 for _, s in ipairs(allSlots) do
 	Podpowiedz.podepnij(s, function()
 		return get(s), { zalozony = not isBag(s) }
@@ -1216,12 +1376,13 @@ task.spawn(function()
 				end },
 			}
 			if bron then
-				table.insert(pola, { ikona = Menu.Icons.MenuIkonaEnchant, napis = "ENCHANT", kat = 30, skalaIkony = 0.68, onClick = function()
+				table.insert(pola, { ikona = Menu.Icons.MenuIkonaEnchant, napis = "ENCHANT", kat = 30, skalaIkony = 1.25, onClick = function()
 					hudPressed:Fire("Enchanter")
 				end })
 			end
 			table.insert(pola, { ikona = Menu.Icons.KuzniaX, napis = "CANCEL", kat = 270 })
-			Menu.otworz({ przy = s, pierscien = Menu.Icons.MenuPierscienPrzedmiot, srodek = d.icon, skala = 0.8, pola = pola })
+			-- skala 0.65 (było 0.8 — Paweł 1.12: „zmniejsz trochę menu kołowe sprzedaży”)
+			Menu.otworz({ przy = s, pierscien = Menu.Icons.MenuPierscienPrzedmiot, srodek = d.icon, skala = 0.65, pola = pola })
 		end)
 	end
 end)

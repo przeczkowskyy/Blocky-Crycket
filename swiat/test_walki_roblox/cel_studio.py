@@ -41,6 +41,11 @@ def wybierz_studio(sesja, studio_id=None, miejsce=MIEJSCE):
         place = int(okno.get("placeId"))
     except (TypeError, ValueError):
         place = None
+    if place is None:
+        # 2.12.2026: lista okien Studio w trybie Edit podaje placeId tylko w nazwie („Blocky&Crycket (placeId: 1294…)”)
+        import re
+        m = re.search(r"placeId:\s*(\d+)", str(okno.get("name") or ""))
+        place = int(m.group(1)) if m else None
     if place != miejsce:
         sys.exit("Okno %s to inne miejsce (%s, placeId %s), a nie miejsce gry (placeId %d) — przerywam."
                  % (_id(okno), okno.get("name") or "?", okno.get("placeId"), miejsce))

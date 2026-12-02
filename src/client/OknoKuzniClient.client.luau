@@ -4,7 +4,7 @@
 
 	- Lewa strona: katalog WEAPONS / ARMOR — wszystkie przedmioty danego rodzaju; niezdobyte pod „?”, zdobyte w ramce
 	  rzadkości, ułożone od Common do Unique.
-	- Środek: sylwetka tego, co gracz kuje, cztery gniazda na składniki (stos do 4 sztuk, razem 4–16), wskaźnik
+	- Środek: sylwetka tego, co gracz kuje, cztery gniazda na składniki (stos do 16 sztuk jednego składnika, razem 4–16), wskaźnik
 	  szczęścia, szanse rzadkości, przycisk FORGE i „?” z prawdziwymi szansami przy obecnym szczęściu.
 	- Prawa strona: składniki gracza z wartością szczęścia; kliknięcie wrzuca sztukę, kliknięcie gniazda ją oddaje.
 	- FORGE: uderzenia młota, bęben z rzadkościami, mocniejsza animacja przy Epic / Legendary / Unique, karta wyniku.
@@ -19,13 +19,33 @@ local RunService = game:GetService("RunService")
 
 local L = require(script.Parent:WaitForChild("OknaLosowania"))
 local Dane = require(RS:WaitForChild("Shared"):WaitForChild("KuzniaDane"))
-local Dostawca = require(script.Parent:WaitForChild("KuzniaAtrapa"))
+-- dostawca danych: PRAWDZIWY serwer kuźni (swiat/kuznia, ReplicatedStorage/Kuznia), a gdy go nie ma — atrapa
+-- (Paweł 2.12: wykute przedmioty mają naprawdę dodawać statystyki; serwer zapisuje je w profilu i daje je walce)
+local Atrapa = require(script.Parent:WaitForChild("KuzniaAtrapa"))
+local Serwer = require(script.Parent:WaitForChild("KuzniaSerwer")) :: any
+local Dostawca: any = if Serwer.dostepny() then Serwer else Atrapa
 local Menu = require(script.Parent:WaitForChild("MenuKolowe"))
+-- ekwipunek gracza: wykuty przedmiot trafia do plecaka (Paweł 1.12)
+local okStan, Ekwipunek = pcall(function()
+	return require(script.Parent:WaitForChild("EkwipunekStan", 10)) :: any
+end)
+if not okStan or type(Ekwipunek) ~= "table" or not Ekwipunek.zKuzni then
+	Ekwipunek = nil
+end
+-- kolory i ikony statystyk z podpowiedzi przedmiotu (karta wyniku pokazuje statystyki tak samo)
+local okPodp, Podpowiedz = pcall(function()
+	return require(script.Parent:WaitForChild("PodpowiedzPrzedmiotu", 10)) :: any
+end)
+if not okPodp or type(Podpowiedz) ~= "table" or not Podpowiedz.wygladStatystyki then
+	Podpowiedz = nil
+end
 local Icons, new, label = L.Icons, L.new, L.label
 
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui"):WaitForChild("OknoKuzni")
-local PLYTA_SLICE = Rect.new(70, 70, 869, 391)
+-- cięcie 9-polowe ZA wcięciem narożnika (sięga ok. 105 px) — przy 70 px kawałek narożnika rozciągał się wzdłuż krawędzi
+-- i ciemne tło wchodziło na ramkę (Paweł 1.12: „background nachodzi na ramkę”)
+local PLYTA_SLICE = Rect.new(112, 112, 827, 349)
 local PLYTA = { image = Icons.KuzniaPlyta, slice = PLYTA_SLICE }
 -- bęben kuźni z grafiki (tools/kuznia_assets.py → layout.json: okno w ułamkach, proporcje ramy)
 local BEBEN = Icons.KuzniaBeben1 and { image = Icons.KuzniaBeben1, okno = { 0.0898, 0.309, 0.9092, 0.7901 }, proporcje = 1024 / 424 } or nil
@@ -48,6 +68,11 @@ label(win, "FORGE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.from
 local closeButton = new("ImageButton", { Name = "CloseButton", BackgroundTransparency = 1, Image = Icons.KuzniaX or "", ScaleType = Enum.ScaleType.Fit,
 	AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.935, 0.19), Size = UDim2.fromScale(0.05, 0.085), ZIndex = 5 }, win)
 L.pressable(closeButton)
+-- UPGRADE: przejście do dawnego okna kowala (ulepszanie i rozbiórka przedmiotów — D-214: osobna zakładka)
+local upgradeButton = new("ImageButton", { Name = "Upgrade", BackgroundTransparency = 1, Image = Icons.KuzniaTabOff or "", ScaleType = Enum.ScaleType.Fit,
+	AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.125, 0.19), Size = UDim2.fromScale(0.11, 0.075), ZIndex = 5 }, win)
+label(upgradeButton, "UPGRADE", { Position = UDim2.fromScale(0.16, 0.3), Size = UDim2.fromScale(0.68, 0.4), ZIndex = 6 }, 2.5)
+L.pressable(upgradeButton)
 -- wnętrze ramy (tools/kuznia_assets.py → layout.json), z marginesem
 local inner = new("Frame", { Name = "Wnetrze", BackgroundTransparency = 1, Position = UDim2.fromScale(0.082, 0.235), Size = UDim2.fromScale(0.836, 0.625) }, win)
 
@@ -330,18 +355,12 @@ for id, t in pairs(tabs) do
 			rysujListy()
 			return
 		end
-		-- ARMOR: menu kołowe wokół zakładki — pole na każdy rodzaj zbroi, z ikoną prawdziwego przedmiotu tego rodzaju
+		-- ARMOR: menu kołowe wokół zakładki — pole na każdy rodzaj zbroi z zamgloną sylwetką przedmiotu i pytajnikiem
+		-- (Paweł 1.12: „w menu kołowym wykuwania ikonki przedmiotów z pytajnikami”)
 		local pola = {}
 		for _, r in ipairs(Dane.Rodzaje) do
 			if r.zakladka == "Armor" then
-				local ikona = Icons[r.sylwetka]
-				for _, p in ipairs(stan and stan.katalog or {}) do
-					if p.rodzaj == r.id and p.ikona then
-						ikona = p.ikona
-						break
-					end
-				end
-				table.insert(pola, { ikona = ikona, napis = r.skrot, onClick = function()
+				table.insert(pola, { ikona = Icons[r.sylwetka], napis = r.skrot, onClick = function()
 					zakladka, rodzaj = "Armor", r.id
 					rysujListy()
 				end })
@@ -423,14 +442,36 @@ forgeBtn.Activated:Connect(function()
 		local stopien = Dane.StopienRzadkosci[r.id]
 		L.rzadkieTrafienie(scena, r.kolor, r.nazwa .. "!", stopien, true)
 		task.delay(stopien >= 3 and 1.1 or 0.25, function()
+			-- statystyki jak w podpowiedzi broni: nazwa i liczba w kolorze statystyki, odstęp, ikonka (Paweł 1.12)
 			local linie = {}
+			-- broń: najpierw obrażenia (jak wiersz „Damage” w podpowiedzi — kolor i mieczyk), potem statystyki
+			local od, doo = nil, nil
+			if Podpowiedz and w.przedmiot.staty and w.przedmiot.slot == "Weapon" then
+				-- egzemplarz z serwera: obrażenia z JEGO premii „bron”, nie z bazy katalogu
+				od, doo = Podpowiedz.obrazeniaBroni(w.przedmiot.staty.bron)
+			elseif Podpowiedz and Podpowiedz.obrazeniaPrzedmiotu then
+				od, doo = Podpowiedz.obrazeniaPrzedmiotu(w.przedmiot.id)
+			end
+			if od then
+				local wy = Podpowiedz.wygladStatystyki("bron")
+				table.insert(linie, { tekst = "Damage  " .. od .. "-" .. doo, kolor = wy and Color3.fromHex(wy.hex) or nil,
+					obraz = wy and wy.obraz, wycinek = wy and wy.wycinek, rozmiar = wy and wy.rozmiar })
+			end
 			for _, s in ipairs(w.przedmiot.statystyki) do
-				table.insert(linie, "+" .. s.wartosc .. " " .. s.nazwa)
+				if od and s.id == "bron" then
+					continue -- premia do obrażeń jest już w wierszu „Damage”
+				end
+				local wy = Podpowiedz and Podpowiedz.wygladStatystyki(s.id or s.nazwa)
+				table.insert(linie, { tekst = s.nazwa .. "  " .. s.wartosc, kolor = wy and Color3.fromHex(wy.hex) or nil,
+					obraz = wy and wy.obraz, wycinek = wy and wy.wycinek, rozmiar = wy and wy.rozmiar })
 			end
-			if w.nowy then
-				table.insert(linie, "NEW IN YOUR CATALOG!")
-			end
-			L.karta(scena, PLYTA, { ikona = w.przedmiot.ikona, nazwa = string.upper(w.przedmiot.nazwa), podtytul = r.nazwa, kolor = r.kolor, rzadkosc = r.id, linie = linie }, function()
+			L.karta(scena, PLYTA, { ikona = w.przedmiot.ikona, nazwa = string.upper(w.przedmiot.nazwa), podtytul = r.nazwa, kolor = r.kolor, rzadkosc = r.id,
+				linie = linie, nowy = w.nowy }, function()
+				-- OK na karcie: przedmiot ląduje w plecaku (zakładka ITEMS); pełny plecak — napis zamiast cichej straty
+				if Ekwipunek and not Ekwipunek.zKuzni(w.przedmiot) then
+					local ekran = workspace.CurrentCamera.ViewportSize
+					Menu.napis(Vector2.new(ekran.X / 2, ekran.Y * 0.4), "BACKPACK FULL!", Color3.fromRGB(255, 110, 90))
+				end
 				L.scenka("koniec", "kuznia")
 				zajete = false
 				pokazOkno(true)
@@ -478,3 +519,76 @@ if RunService:IsStudio() then
 		end
 	end)
 end
+
+-- UPGRADE: zamknij kuźnię i otwórz dawne okno ulepszania (OknoKowalaClient słucha „Upgrade”)
+upgradeButton.Activated:Connect(function()
+	if zajete then
+		return
+	end
+	gui.Enabled = false
+	local e = RS:FindFirstChild("HUDButtonPressed")
+	if e and e:IsA("BindableEvent") then
+		e:Fire("Upgrade")
+	end
+end)
+
+-- E przy kowalu (Workspace/KowalProba/Kuznia/E/Podpowiedz — podpowiedź włącza serwer Karola w Play) otwiera to okno.
+-- Tymczasowe okno Karola „KUŹNIA · PRÓBA” otwiera się na to samo E — zamykamy je jego haczykiem, bez zmian w jego plikach.
+task.spawn(function()
+	local k = workspace:WaitForChild("KowalProba", 60)
+	local e = k and k:WaitForChild("Kuznia", 30)
+	e = e and e:WaitForChild("E", 30)
+	local pp = e and e:WaitForChild("Podpowiedz", 30)
+	if pp and pp:IsA("ProximityPrompt") then
+		pp.Triggered:Connect(function()
+			if not gui.Enabled then
+				open()
+			end
+			task.spawn(function()
+				for _ = 1, 3 do
+					task.wait(0.05)
+					local s = k:FindFirstChild("Sygnaly")
+					local f = s and s:FindFirstChild("SterowanieKlienta")
+					if f and f:IsA("BindableFunction") then
+						pcall(function()
+							f:Invoke("zamknij")
+						end)
+					end
+				end
+			end)
+		end)
+	end
+end)
+
+-- Serwer kuźni: może powstać chwilę po starcie klienta — wtedy przełączamy dostawcę i wczytujemy egzemplarze z zapisu
+-- gracza do EQ; od tej chwili założenie / zdjęcie egzemplarza w EQ idzie do serwera (statystyki i zaklęcie w walce)
+task.spawn(function()
+	if Dostawca ~= Serwer and not Serwer.dostepny(60) then
+		return
+	end
+	Dostawca = Serwer
+	if Ekwipunek then
+		Serwer.synchronizujEkwipunek(Ekwipunek, function(tekst)
+			local ekran = workspace.CurrentCamera.ViewportSize
+			Menu.napis(Vector2.new(ekran.X / 2, ekran.Y * 0.4), string.upper(tekst), Color3.fromRGB(255, 110, 90))
+		end)
+		-- profil gracza wczytuje się chwilę po wejściu: kilka prób, aż serwer odpowie
+		for _ = 1, 10 do
+			if Serwer.wczytajDoEkwipunku(Ekwipunek) then
+				break
+			end
+			if Serwer.ostatniStan then
+				break
+			end
+			task.wait(3)
+		end
+		if not Serwer.ekwipunekGotowy then -- serwer nie odpowiedział: EQ i tak przejmuje synchronizację przedmiotów kowala
+			Serwer.ekwipunekGotowy = true
+			Ekwipunek.zmieniono()
+		end
+	end
+	if gui.Enabled then
+		rysujListy()
+	end
+end)
+

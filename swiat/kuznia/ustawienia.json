@@ -43,7 +43,7 @@
     "kontenery": ["LasPasGra", "BagnoPasGra", "DzunglaPasGra", "LasPotwory"],
     "sygnal": "WynikWalki"
   },
-  "granice": {"min": 4, "max": 16, "sloty": 4, "stos": 4, "tokenNaWykucie": 1},
+  "granice": {"min": 4, "max": 16, "sloty": 4, "stos": 16, "tokenNaWykucie": 1},
   "lup": {
     "zwykly": {"sztuk": 1, "szansaDrugiej": 0.5},
     "rzadki": {"sztuk": 2, "szansaDrugiej": 0},
@@ -207,7 +207,7 @@
     "zly_wsad": "Put ingredients in the slots.",
     "nieznany_skladnik": "Unknown ingredient.",
     "zla_liczba": "Wrong amount.",
-    "za_duzy_stos": "Up to 4 of one ingredient per slot.",
+    "za_duzy_stos": "Up to 16 of one ingredient.",
     "za_malo": "Add at least 4 ingredients.",
     "za_duzo": "Up to 16 ingredients.",
     "za_duzo_slotow": "Only 4 slots — one ingredient type per slot.",

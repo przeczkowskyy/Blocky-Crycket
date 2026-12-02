@@ -17,7 +17,15 @@ local RunService = game:GetService("RunService")
 
 local L = require(script.Parent:WaitForChild("OknaLosowania"))
 local Dane = require(RS:WaitForChild("Shared"):WaitForChild("KuzniaDane"))
-local Dostawca = require(script.Parent:WaitForChild("KuzniaAtrapa"))
+-- dostawca: PRAWDZIWY serwer enchantera (ReplicatedStorage/Enchanter, swiat/kuznia), a gdy go nie ma — atrapa (Paweł 2.12)
+local Atrapa = require(script.Parent:WaitForChild("KuzniaAtrapa"))
+local Serwer = require(script.Parent:WaitForChild("KuzniaSerwer")) :: any
+local Dostawca: any = if Serwer.dostepny() then Serwer.enchanter else Atrapa
+task.spawn(function()
+	if Dostawca == Atrapa and Serwer.dostepny(60) then
+		Dostawca = Serwer.enchanter
+	end
+end)
 local Menu = require(script.Parent:WaitForChild("MenuKolowe"))
 local Icons, new, label = L.Icons, L.new, L.label
 
@@ -152,7 +160,10 @@ local function rysuj()
 				return
 			end
 			Menu.otworz({ przy = b, pierscien = Icons.MenuPierscienPrzedmiot, srodek = p.ikona, skala = 0.8, pola = {
-				{ ikona = Icons.MenuIkonaSprzedaj, napis = "SELL", podpis = "+" .. Dostawca.cenaSprzedazy(p) .. " FISH", kat = 150, onClick = function(gdzie)
+				{ ikona = Icons.MenuIkonaSprzedaj, napis = "SELL", podpis = (function()
+					local cena = Dostawca.cenaSprzedazy(p)
+					return if cena then "+" .. cena .. " FISH" else "SOON"
+				end)(), kat = 150, onClick = function(gdzie)
 					local w = Dostawca.sprzedaj(i)
 					if w.ok then
 						Menu.napis(gdzie, "+" .. w.rybki .. " FISH (PREVIEW)")
@@ -160,7 +171,7 @@ local function rysuj()
 						rysuj()
 					end
 				end },
-				{ ikona = Icons.MenuIkonaEnchant, napis = "ENCHANT", kat = 30, skalaIkony = 0.68, onClick = function()
+				{ ikona = Icons.MenuIkonaEnchant, napis = "ENCHANT", kat = 30, skalaIkony = 1.25, onClick = function()
 					wybrany = i
 					rysuj()
 				end },
@@ -274,6 +285,13 @@ guzik.Activated:Connect(function()
 	if not w.ok then
 		return say(w.tekst or "Cannot enchant")
 	end
+	-- EQ rysuje ikonkę zaklęcia z tego samego egzemplarza — niech przerysuje sloty (Paweł 1.12)
+	local okE, Ekw = pcall(function()
+		return require(script.Parent:WaitForChild("EkwipunekStan", 5)) :: any
+	end)
+	if okE and type(Ekw) == "table" and Ekw.zmieniono then
+		Ekw.zmieniono()
+	end
 	zajete = true
 	-- SCENKA: okno znika, w świecie gra animacja maga (Karol — sygnał ScenkaLosowania), mały bęben stoi u dołu ekranu
 	pokazOkno(false)
@@ -340,3 +358,16 @@ if RunService:IsStudio() then
 		end
 	end)
 end
+
+-- E przy magu: pakiet bazaru woła ReplicatedStorage.OknoMiejsca („sklep_magiczny” — ShopClient przekazuje to jako
+-- „enchanter”; docelowo pakiet Karola wyśle „enchanter” wprost) — otwieramy okno enchantera.
+task.spawn(function()
+	local okna = RS:WaitForChild("OknoMiejsca", 120)
+	if okna and okna:IsA("BindableEvent") then
+		okna.Event:Connect(function(id)
+			if id == "enchanter" and not gui.Enabled then
+				open()
+			end
+		end)
+	end
+end)

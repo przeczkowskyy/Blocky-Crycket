@@ -72,6 +72,7 @@ end
 local okna = bindable("OknoMiejsca")
 okna:SetAttribute("zbrojownia", true)
 okna:SetAttribute("sklep_magiczny", true)
+okna:SetAttribute("enchanter", true) -- miejsce z danych Karola (wygaszenie.sklepMagiczny.oknoMiejsca)
 
 ------------------------------------------------------------ serwer sklepu Karola (SklepProba)
 local function sklepProba(): Instance?
@@ -526,6 +527,11 @@ end
 
 ------------------------------------------------------------ otwieranie i zamykanie
 local function open(id: string)
+	-- 2.12.2026 (D-214): sklep maga zastępuje enchanter — E przy magu otwiera okno enchantera (OknoEnchanteraClient)
+	if id == "sklep_magiczny" then
+		okna:Fire("enchanter")
+		return
+	end
 	local s = SKLEPY[id]
 	if not s then
 		return
