@@ -1,9 +1,11 @@
-// Panel v2 — jeden ekran („mapa studia”): pięć pokojów, kamera wlatuje w pokój (D-217, D-220).
+// Panel v2 — jeden ekran („mapa studia”): pięć pokojów, kamera wlatuje w pokój, przewodnik głosowy prowadzi (D-217, D-220, D-223).
 // Czyta te same trasy GET co dotychczasowy panel (działa też w lustrze tylko do czytania); zapisuje tylko decyzje o raportach.
 import { api, plik, enc, STATYCZNY } from "../wspolne/api.js";
 import { Sluch, mow, ucisz, maMowe, maSluch, rozpoznajKomende, ustawSilnikMowy, odtworz, podzielNaZdania, sluchajMowienia } from "./glos.js";
 import { Rozmowa, mozliwosci } from "../wspolne/rozmowa.js";
-import "./miasto.js";
+import "./tlo3d.js";
+import { ustawZrodloKuli } from "./kula3d.js";
+import * as przewodnik from "./przewodnik.js";
 
 const POKOJE = {
   dzis: { t: "Dziś", h: "var(--zloto)", ik: "dzis", poz: [0, 0] },
@@ -26,7 +28,8 @@ const STARE_RAPORTY_MS = 3 * DOBA;                             // raporty czekaj
 const stan = { d: null, m: null, gra: "wszystkie", otwarty: null, sprawa: 0, licznik: 0, wizyta: null,
   prowadzi: false, sluch: null, sluchStan: "", napisy: [], czeka: null, dzialMowiony: null,
   scena: { jest: null, wersja: 0, moja: 0, zapisy: null, obce: null }, zdanie: null, zdanieCzekam: null,
-  rozmowa: null, pokoj: null, glos: "", glosy: null };
+  rozmowa: null, pokoj: null, glos: "", glosy: null,
+  przew: { dostepny: false, powod: "", agent: "", ty: "", wyciszony: false } };
 const $ = (id) => document.getElementById(id);
 const plansza = $("plansza"), widok = $("widok"), przewijak = $("przewijak"), szczegol = $("szczegol"), mapka = $("mapka");
 const sasiadL = $("sasiad-l"), sasiadP = $("sasiad-p");
@@ -35,72 +38,8 @@ const CZAS = bezRuchu ? 0 : 560;
 
 // ---------------------------------------------------------------- drobne narzędzia
 function e(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
-// Kot w wizjerze — agent panelu. Sprite 16 × 16 pikseli: k = obrys, o = futro, d = pręga, w = pyszczek, v = ramka wizjera,
-// c = szkło wizjera, p = nos. Oczy (mrugają) i otwarte usta (gdy agent mówi) są osobnymi warstwami.
-const KOT_PIKSELE = [
-  "..kk........kk..",
-  ".kook......kook.",
-  ".kopok....kopok.",
-  ".koooookkoooook.",
-  "kooodooooooodook",
-  "kooooooooooooook",
-  "kvvvvvvvvvvvvvvk",
-  "kvccccccccccccvk",
-  "kvccccccccccccvk",
-  "kvvvvvvvvvvvvvvk",
-  "koooowwppwwooook",
-  "kooowwwkkwwwoook",
-  ".koowwwwwwwwook.",
-  "..kkowwwwwwokk..",
-  "....kkkkkkkk....",
-  "................",
-];
-const KOT_KOLORY = { k: "#120c1f", o: "#ff9a3d", d: "#d9691c", w: "#ffe7c4", v: "#0c4d57", c: "#2de2e6", p: "#ff5fa2" };
-const KOT_SVG = (() => {
-  let rysunek = "";
-  KOT_PIKSELE.forEach((wiersz, y) => {
-    for (let x = 0; x < wiersz.length; x++) {
-      const z = wiersz[x];
-      if (z === ".") continue;
-      let dl = 1;
-      while (wiersz[x + dl] === z) dl++;
-      rysunek += '<rect x="' + x + '" y="' + y + '" width="' + dl + '" height="1" fill="' + KOT_KOLORY[z] + '"/>';
-      x += dl - 1;
-    }
-  });
-  return '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">' + rysunek +
-    '<g class="kot-oczy"><rect x="4" y="7" width="2" height="2" fill="#f4ffff"/><rect x="10" y="7" width="2" height="2" fill="#f4ffff"/></g>' +
-    '<g class="kot-usta"><rect x="7" y="11" width="2" height="2" fill="#7a1638"/></g></svg>';
-})();
-function kula(kl) { return '<div class="kot ' + (kl || "") + '" aria-hidden="true">' + KOT_SVG + "</div>"; }
-
-// Ikony z pikseli (siatka 12 × 12).
-const IKONY = {
-  dzis: [".....##.....", ".....##.....", ".#........#.", "...######...", "...######...", "##.######.##", "##.######.##", "...######...", "...######...", ".#........#.", ".....##.....", ".....##....."],
-  mik: ["....####....", "....####....", "....####....", "....####....", ".#..####..#.", ".#..####..#.", ".#..####..#.", ".##......##.", "..########..", ".....##.....", ".....##.....", "...######..."],
-  pomysl: ["...######...", "..########..", ".##########.", ".##########.", ".##########.", "..########..", "...######...", "....####....", "....####....", "............", "....####....", "....####...."],
-  plan: [".##.........", ".#########..", ".#########..", ".#########..", ".#########..", ".#########..", ".##.........", ".##.........", ".##.........", ".##.........", ".##.........", "####........"],
-  klip: ["############", "#..........#", "#..##......#", "#..####....#", "#..######..#", "#..########.", "#..######..#", "#..####....#", "#..##......#", "#..........#", "############", "............"],
-  wstecz: ["............", ".....#......", "....##......", "...###......", "..##########", ".###########", ".###########", "..##########", "...###......", "....##......", ".....#......", "............"],
-  plus: ["............", ".....##.....", ".....##.....", ".....##.....", ".....##.....", ".##########.", ".##########.", ".....##.....", ".....##.....", ".....##.....", ".....##.....", "............"],
-  raport: [".########...", ".#......##..", ".#.####..#..", ".#.......#..", ".#.#####.#..", ".#.......#..", ".#.#####.#..", ".#.......#..", ".#.###...#..", ".#.......#..", ".#########..", "............"],
-  pytanie: ["...######...", "..##....##..", "..##....##..", "........##..", ".......##...", "......##....", ".....##.....", ".....##.....", "............", ".....##.....", ".....##.....", "............"],
-  zasady: [".##########.", ".#........#.", ".#......#.#.", ".#.....##.#.", ".#.#..##..#.", ".#.####...#.", ".#..##....#.", "..#......#..", "...#....#...", "....#..#....", ".....##.....", "............"],
-};
-function ik(n) {
-  const mapa = IKONY[n] || IKONY.raport;
-  let d = "";
-  mapa.forEach((wiersz, y) => {
-    for (let x = 0; x < wiersz.length; x++) {
-      if (wiersz[x] !== "#") continue;
-      let dl = 1;
-      while (wiersz[x + dl] === "#") dl++;
-      d += "M" + x + " " + y + "h" + dl + "v1h-" + dl + "z";
-      x += dl - 1;
-    }
-  });
-  return '<svg class="ik" viewBox="0 0 12 12" aria-hidden="true"><path d="' + d + '"/></svg>';
-}
+function ik(n) { return '<svg class="ik"><use href="#i-' + n + '"/></svg>'; }
+function kula(kl) { return '<canvas class="orb ' + (kl || "") + '" aria-hidden="true"></canvas>'; }   // kula przewodnika (kula3d.js)
 function dwie(n) { return ("0" + n).slice(-2); }
 function godzina(iso) { const t = new Date(iso); return isNaN(t) ? "" : dwie(t.getHours()) + ":" + dwie(t.getMinutes()); }
 function czysty(md) {
@@ -293,7 +232,7 @@ const KAFLE = {
       '<span class="powiedz">agent prowadzi po kolei</span></div>' : '<p class="pusto">Nic nie czeka na decyzję.</p>';
     return glowaKafla("sesja", "agent prowadzi rozmowę") + '<div class="sesja-uklad"><div class="szyna tylko-duzy">' + szyna + '</div><div class="scena tylko-duzy">' + scena +
       '</div><div class="sesja-prawa">' + kula() + '<div class="skrot"><div class="licz h">' + m.sprawy.length + '</div><p><b>' + odmiana(m.sprawy.length, "sprawa czeka", "sprawy czekają", "spraw czeka") +
-      '</b></p></div><span class="guzik">' + ik("mik") + "Dołącz</span></div></div>";
+      '</b></p></div><span class="guzik" data-przewodnik>' + ik("mik") + (stan.przew.dostepny ? "Rozmawiaj" : "Dołącz") + "</span></div></div>";
   },
   wytwornia(m) {
     const grupa = (p) => (/prototyp|test|publiczna/.test(p.etap) ? "b" : p.etap === "ocena" ? "p" : "");
@@ -366,7 +305,7 @@ const POKOJ = {
     const akcje = (s.typ === "raport" ? '<button type="button" class="guzik" data-decyzja="zaakceptowane"' + blokada + '>Akceptuję</button><button type="button" class="guzik drugi" data-decyzja="do_poprawy"' + blokada + ">Do poprawy</button>"
       : '<button type="button" class="guzik" data-odpowiedz' + blokada + ">Zapisz odpowiedź</button>") + '<button type="button" class="guzik drugi" data-zdanie' + blokada + '>Co myślisz?</button><button type="button" class="guzik drugi" data-krok="1">Dalej</button>';
     return glowaPokoju("sesja", "Sesja", "",
-      '<button class="guzik" type="button" data-prowadz>' + ik("mik") + (stan.prowadzi ? "Zatrzymaj agenta" : "Agent prowadzi: włącz") + "</button>") +
+      '<button class="guzik" type="button" data-prowadz>' + ik("mik") + napisPrzyciskuAgenta() + "</button>") +
       '<div class="ses-pasek"><span class="mono">sprawa ' + (stan.sprawa + 1) + " z " + m.sprawy.length + '</span><div class="odcinki">' + odcinki + "</div></div>" +
       '<div class="ses"><div class="szyna wielka">' + szyna + '</div><div class="scena wielka">' + scenaKadr(s, m, true) + '<div class="mowi">' + kula("mala") + "<p>„" + e(kwestia(s)) + "”</p></div>" +
       (s.typ === "pytanie" ? '<textarea class="pole-odp" id="odp-tekst" rows="3" placeholder="Wpisz odpowiedź albo powiedz: „odpowiedź…” i jej treść"' + (STATYCZNY ? " disabled" : "") + "></textarea>"
@@ -469,22 +408,24 @@ function ustawSprawe(i) {
   stan.sprawa = ((i % n) + n) % n;
   if (stan.otwarty === "sesja") pokaz("sesja", true);
 }
-async function decyzja(wartosc, komentarz) {
-  const s = stan.m.sprawy[stan.sprawa];
+async function decyzja(wartosc, komentarz, cel) {             // cel: sprawa, której dotyczy zapis (domyślnie ta na ekranie)
+  const s = cel || stan.m.sprawy[stan.sprawa];
   if (!s || s.typ !== "raport" || STATYCZNY) return;
-  const cialo = { wartosc: wartosc };
-  komentarz = String(komentarz || (wartosc === "do_poprawy" ? ($("odp-tekst") || {}).value || "" : "")).trim();
+  const cialo = { wartosc: wartosc }, naEkranie = (stan.m.sprawy[stan.sprawa] || {}).id;
+  komentarz = String(komentarz || (wartosc === "do_poprawy" && !cel ? ($("odp-tekst") || {}).value || "" : "")).trim();
   if (komentarz) cialo.komentarz = komentarz;
   try {
     await api("/api/raporty/" + enc(s.id) + "/decyzja", { metoda: "POST", cialo: cialo });
     grzanka(wartosc === "zaakceptowane" ? "Zaakceptowane: " + s.tytul : "Do poprawy: " + s.tytul);
     await odswiez(true);
+    zostanNa(naEkranie === s.id ? null : naEkranie);
+    poZapisie((wartosc === "zaakceptowane" ? "akceptacja" : "do poprawy") + ", raport „" + skroc(s.tytul, 80) + "”");
     wyslijScene({ zapisano: true, sprawa: (stan.m.sprawy[stan.sprawa] || {}).id || "" });
     zapowiedz();
   } catch (err) { grzanka(err.message || "Nie udało się zapisać decyzji.", true); }
 }
-async function zapiszOdpowiedz(tekst) {
-  const s = stan.m.sprawy[stan.sprawa];
+async function zapiszOdpowiedz(tekst, cel) {
+  const s = cel || stan.m.sprawy[stan.sprawa], naEkranie = (stan.m.sprawy[stan.sprawa] || {}).id;
   tekst = String(tekst || "").trim();
   if (!s || s.typ !== "pytanie" || STATYCZNY) return;
   if (tekst.length < 2) { grzanka("Odpowiedź jest pusta.", true); return; }
@@ -492,8 +433,10 @@ async function zapiszOdpowiedz(tekst) {
     await api("/api/sejf/pytania/" + enc(s.nr) + "/odpowiedz", { metoda: "POST", cialo: { tekst: tekst, wersja: ((stan.d.plan || {}).wersje || {}).pytania } });
     grzanka("Odpowiedź zapisana: " + skroc(s.tytul, 60));
     const pole = $("odp-tekst");
-    if (pole) pole.value = "";
+    if (pole && !cel) pole.value = "";
     await odswiez(true);
+    zostanNa(naEkranie === s.id ? null : naEkranie);
+    poZapisie("odpowiedź na pytanie „" + skroc(s.tytul, 80) + "”");
     wyslijScene({ zapisano: true, sprawa: (stan.m.sprawy[stan.sprawa] || {}).id || "" });
     zapowiedz();
   } catch (err) {
@@ -589,6 +532,7 @@ function idzDo(id) {                                            // agent (albo k
 }
 
 function panelAgenta() {
+  if (stan.przew.dostepny) return panelPrzewodnika();
   const opis = !stan.prowadzi ? "Agent czeka. Włącz prowadzenie, a zacznie mówić i słuchać."
     : stan.sluchStan === "brak_zgody" ? "Brak zgody na mikrofon — agent mówi, ale Was nie słyszy. Decyzje klikacie."
     : !maSluch() ? "Ta przeglądarka nie rozpoznaje mowy — agent mówi, decyzje klikacie. Słuchanie działa w Chrome i Edge."
@@ -693,8 +637,8 @@ function cofnij(glosem) {
 }
 function zaplanuj(opis, wykonaj) {
   if (STATYCZNY) { mow("W podglądzie tylko do czytania nie zapisuję decyzji."); return; }
-  if (stan.czeka) clearInterval(stan.czeka.zegar);
-  const c = { opis: opis, zostalo: 6, zegar: 0 };
+  if (stan.czeka) { const poprzedni = stan.czeka; clearInterval(poprzedni.zegar); stan.czeka = null; poprzedni.wykonaj(); }   // kolejna decyzja potwierdza poprzednią — żaden zapis nie przepada
+  const c = { opis: opis, zostalo: 6, zegar: 0, wykonaj: wykonaj };
   c.zegar = setInterval(() => {
     c.zostalo -= 1;
     if (c.zostalo > 0) { odswiezAgenta(); return; }
@@ -716,9 +660,9 @@ function komenda(k) {
   if (k.typ === "wstecz") { krok(-1); return; }
   if (!s) return;
   if (stan.scena.obce && /^(akceptuj|popraw|odpowiedz)$/.test(k.typ)) return;   // druga osoba już to odlicza — nie dublujemy podpisu
-  if (s.typ === "raport" && k.typ === "akceptuj") zaplanuj("„Akceptujemy” — " + skroc(s.tytul, 70), () => decyzja("zaakceptowane"));
-  else if (s.typ === "raport" && k.typ === "popraw") zaplanuj("„Do poprawy” — " + skroc(s.tytul, 70) + (k.reszta ? ": " + skroc(k.reszta, 120) : ""), () => decyzja("do_poprawy", k.reszta));
-  else if (s.typ === "pytanie" && k.typ === "odpowiedz") zaplanuj("Odpowiedź: „" + skroc(k.reszta, 160) + "”", () => zapiszOdpowiedz(k.reszta));
+  if (s.typ === "raport" && k.typ === "akceptuj") zaplanuj("„Akceptujemy” — " + skroc(s.tytul, 70), () => decyzja("zaakceptowane", "", s));
+  else if (s.typ === "raport" && k.typ === "popraw") zaplanuj("„Do poprawy” — " + skroc(s.tytul, 70) + (k.reszta ? ": " + skroc(k.reszta, 120) : ""), () => decyzja("do_poprawy", k.reszta, s));
+  else if (s.typ === "pytanie" && k.typ === "odpowiedz") zaplanuj("Odpowiedź: „" + skroc(k.reszta, 160) + "”", () => zapiszOdpowiedz(k.reszta, s));
   else if (s.typ === "pytanie" && k.typ === "akceptuj") mow("To pytanie otwarte. Powiedz: odpowiedź, a potem jej treść.");
   else if (k.typ === "zdanie") poprosOZdanie();
 }
@@ -751,6 +695,158 @@ function prowadz(wlacz) {
   if (stan.otwarty === "sesja") pokaz("sesja", true);
 }
 window.bcSymulujMowe = (tekst) => naMowe({ tekst: String(tekst), koncowy: true });   // do prób bez mikrofonu (konsola przeglądarki)
+
+// ---------------------------------------------------------------- przewodnik głosowy (ElevenLabs): prowadzi po całym panelu
+// Agent mówi i słucha w usłudze ElevenLabs, a ekranem steruje narzędziami poniżej. Zapis decyzji zawsze przechodzi
+// przez kartę odliczania (zaplanuj) i dostaje podpis osoby przy tej przeglądarce — agent niczego nie podpisuje.
+const ja = () => (stan.m && stan.m.ja && stan.m.ja.kto) || "Ty";
+const dzienSlowami = (d) => DNI_PELNE[d.getDay()] + " " + d.getDate() + " " + MIESIACE[d.getMonth()];
+function trescSprawy(i) {
+  const m = stan.m, s = m.sprawy[i];
+  if (!s) return "Kolejka spraw jest pusta.";
+  return JSON.stringify({ numer: i + 1, wszystkich: m.sprawy.length, rodzaj: s.typ === "raport" ? "raport do akceptacji" : "pytanie otwarte", dzial: s.dzial,
+    tytul: s.tytul, pytanie: s.pytanie || "", opis: skroc(s.opis, 700), dla_kogo: NAZWA_OSOBY[s.osoba] || "", ma_obraz: !!s.obraz, autor: s.autor || "" });
+}
+function trescPokoju(id) {
+  const m = stan.m;
+  if (id === "sesja") return m.sprawy.length ? "W kolejce jest spraw: " + m.sprawy.length + ". Na ekranie: " + trescSprawy(stan.sprawa) : "Nic nie czeka na decyzję.";
+  if (id === "dzis") return JSON.stringify({ czeka_spraw: m.sprawy.length, dla_karola: m.licz.karol, dla_pawla: m.licz.pawel, wspolne: m.licz.razem, raporty: m.licz.raporty,
+    pilnych_zadan: m.pilne.length, prace_w_toku: m.prace.slice(0, 4).map((x) => x.tytul || ""), ostatnie_raporty: m.nowosci.slice(0, 5).map((x) => x.t) });
+  if (id === "plan") {
+    const h = m.harm;
+    return h ? JSON.stringify({ dni_do_premiery: h.doPremiery, premiera: h.premOd ? dzienSlowami(h.premOd) : "", uwaga: "terminy to propozycja agenta, ludzie ich jeszcze nie zatwierdzili",
+      watki: h.wiersze.map((w) => ({ co: w.n, kto: w.kto, koniec: dzienSlowami(w.do) })), zadania_zrobione: m.zrobione, zadania_otwarte: m.otwarte }) : "Nie ma jeszcze harmonogramu z terminami.";
+  }
+  if (id === "wytwornia") return JSON.stringify({ pomyslow: m.pomysly.length, lista: m.pomysly.slice(0, 12).map((x) => ({ nazwa: x.nazwa, etap: m.nazwyEtapow[x.etap] || x.etap || "", ocena_na_30: x.ocena_agenta })) });
+  if (id === "marketing") { const k = m.mkt || {}; return JSON.stringify({ klipow_do_akceptacji: k.czeka || 0, najnowszy_klip: (k.najnowszy || {}).tytul || "", kredytow_zostalo: (k.budzet || {}).zostalo, konta_podlaczone: !!(k.postiz || {}).konta }); }
+  return JSON.stringify({ pokoje: KOLEJ.map((x) => POKOJE[x].t), czeka_spraw: m.sprawy.length, dni_do_premiery: (m.harm || {}).doPremiery });
+}
+function pokazSpraweAgenta(i) {
+  const n = stan.m.sprawy.length;
+  if (!n) return "Kolejka spraw jest pusta.";
+  stan.sprawa = Math.max(0, Math.min(n - 1, i));
+  if (stan.otwarty === "sesja") pokaz("sesja", true); else otworz("sesja");
+  wyslijScene({ sprawa: stan.m.sprawy[stan.sprawa].id, pokoj: "sesja" });
+  return trescSprawy(stan.sprawa);
+}
+const NARZEDZIA = {
+  stan_panelu: () => JSON.stringify({ pokoj_na_ekranie: stan.otwarty || "calosc", rozmawia: ja(), czeka_spraw: stan.m.sprawy.length, dzialy: stan.m.dzialy.map((d) => d.n + ": " + d.sprawy.length),
+    biezaca_sprawa: stan.m.sprawy.length ? JSON.parse(trescSprawy(stan.sprawa)) : null, zapis_w_toku: stan.czeka ? stan.czeka.opis : "", dni_do_premiery: (stan.m.harm || {}).doPremiery, tylko_do_czytania: STATYCZNY }),
+  pokaz_pokoj: (a) => {
+    const id = String(a.pokoj || "");
+    if (id !== "calosc" && !POKOJE[id]) return "Nie ma takiego pokoju. Są: calosc, dzis, sesja, wytwornia, plan, marketing.";
+    idzDo(id === "calosc" ? "" : id);
+    return trescPokoju(id === "calosc" ? "" : id);
+  },
+  pokaz_sprawe: (a) => pokazSpraweAgenta((parseInt(a.numer, 10) || 1) - 1),
+  nastepna_sprawa: () => (stan.sprawa + 1 >= stan.m.sprawy.length
+    ? "To była ostatnia sprawa w kolejce." + (stan.m.sprawy.length > 1 ? " Wcześniejsze sprawy bez decyzji nadal czekają — pokaz_sprawe z numerem 1 wraca na początek." : "")
+    : pokazSpraweAgenta(stan.sprawa + 1)),
+  poprzednia_sprawa: () => (stan.sprawa <= 0 ? "To jest pierwsza sprawa w kolejce. " + trescSprawy(0) : pokazSpraweAgenta(stan.sprawa - 1)),
+  zapisz_decyzje: (a) => {
+    const s = stan.m.sprawy[stan.sprawa], popraw = a.decyzja === "do_poprawy";
+    if (STATYCZNY) return "To jest podgląd tylko do czytania. Decyzje zapisuje się w panelu na komputerze.";
+    if (!s) return "Nie ma sprawy na ekranie.";
+    if (s.typ !== "raport") return "Na ekranie jest pytanie otwarte. Potrzebna jest treść odpowiedzi — użyj zapisz_odpowiedz.";
+    if (a.decyzja !== "akceptuje" && !popraw) return "Nieznana decyzja. Dozwolone: akceptuje, do_poprawy.";
+    if (stan.scena.obce) return "Druga osoba właśnie zapisuje tę sprawę.";
+    const kom = popraw ? String(a.komentarz || "").trim() : "";
+    zaplanuj((popraw ? "„Do poprawy” — " : "„Akceptuję” — ") + skroc(s.tytul, 70) + (kom ? ": " + skroc(kom, 120) : ""), () => decyzja(popraw ? "do_poprawy" : "zaakceptowane", kom, s));
+    return "Zaplanowane: " + (popraw ? "do poprawy" : "akceptacja") + ", raport „" + skroc(s.tytul, 80) + "”. Zapis za 6 sekund z podpisem: " + ja() + ". Powiedz to jednym zdaniem i przejdź dalej narzędziem nastepna_sprawa.";
+  },
+  zapisz_odpowiedz: (a) => {
+    const s = stan.m.sprawy[stan.sprawa], tekst = String(a.tekst || "").trim();
+    if (STATYCZNY) return "To jest podgląd tylko do czytania. Odpowiedzi zapisuje się w panelu na komputerze.";
+    if (!s) return "Nie ma sprawy na ekranie.";
+    if (s.typ !== "pytanie") return "Na ekranie jest raport, nie pytanie. Użyj zapisz_decyzje.";
+    if (tekst.length < 2) return "Brakuje treści odpowiedzi.";
+    if (stan.scena.obce) return "Druga osoba właśnie zapisuje tę sprawę.";
+    zaplanuj("Odpowiedź: „" + skroc(tekst, 160) + "”", () => zapiszOdpowiedz(tekst, s));
+    return "Zaplanowane: odpowiedź na pytanie „" + skroc(s.tytul, 80) + "”. Zapis za 6 sekund z podpisem: " + ja() + ". Powiedz to jednym zdaniem i przejdź dalej narzędziem nastepna_sprawa.";
+  },
+  cofnij_zapis: () => { if (!stan.czeka) return "Nic się teraz nie zapisuje."; cofnij(false); return "Cofnięte — nic nie zostało zapisane."; },
+};
+window.bcNarzedziaPrzewodnika = NARZEDZIA;                        // do prób narzędzi przewodnika bez rozmowy (konsola przeglądarki)
+function rysujDok() {
+  const dok = $("dok");
+  if (!dok) return;
+  const p = stan.przew, t = przewodnik.trybRozmowy(), akt = przewodnik.aktywny();
+  dok.hidden = !p.dostepny && !akt;
+  dok.dataset.tryb = t;
+  $("dok-tytul").textContent = t === "laczy" ? "Łączę…" : t === "mowi" ? "Przewodnik mówi" : t === "slucha" ? (p.wyciszony ? "Mikrofon wyciszony" : "Słucham") : "Przewodnik";
+  $("dok-napis").textContent = akt ? p.agent || "…" : "Poprowadzę Cię głosem po całym panelu.";
+  $("dok-ty").textContent = akt && p.ty ? "Ty: " + p.ty : "";
+  $("dok-start").querySelector("span").textContent = akt ? "Zakończ" : "Rozmawiaj";
+  $("dok-start").classList.toggle("drugi", akt);
+  $("dok-cisza").hidden = !akt;
+  $("dok-cisza").textContent = p.wyciszony ? "Włącz mikrofon" : "Wycisz";
+  document.body.classList.toggle("z-dokiem", !dok.hidden);
+  document.body.classList.toggle("przewodnik-aktywny", akt);
+  if (akt || t === "wyl") document.body.classList.toggle("agent-mowi", t === "mowi");
+}
+const napisPrzyciskuAgenta = () => (stan.przew.dostepny ? (przewodnik.aktywny() ? "Zakończ rozmowę" : "Rozmawiaj z przewodnikiem") : stan.prowadzi ? "Zatrzymaj agenta" : "Agent prowadzi: włącz");
+function panelPrzewodnika() {
+  return '<section class="blok"><h3>Przewodnik</h3><div class="pole"><span class="podpis">' + (przewodnik.aktywny() ? "Rozmowa trwa — mów normalnie. Zapisuję dopiero po Twoich słowach, z odliczaniem na cofnięcie."
+    : "Prowadzi głosem przez sprawy i pokoje. Zaczyna od razu od pierwszej sprawy.") + '</span><div id="napisy" class="napisy"></div><div id="czeka"></div><div id="zdanie"></div>' +
+    '<details class="prywatnosc"><summary>Prywatność głosu</summary><p>Rozmowa z przewodnikiem idzie przez usługę ElevenLabs: trafia tam dźwięk z mikrofonu i treść rozmowy (także do modelu językowego, z którego ta usługa korzysta). Nie włączaj jej przy rozmowach o pieniądzach, umowach albo ludziach.</p></details></div></section>';
+}
+function powiedzPrzewodnikowi(tekst) { if (przewodnik.aktywny()) przewodnik.kontekst(tekst); }
+function poZapisie(opis) {
+  if (!przewodnik.aktywny()) return;
+  przewodnik.kontekst("Zapis wykonany: " + opis + ". " + (stan.m.sprawy.length ? "Na ekranie jest teraz: " + trescSprawy(stan.sprawa) : "Kolejka spraw jest pusta."));
+}
+function zostanNa(id) {                                         // po odświeżeniu kolejki ekran zostaje na tej samej sprawie
+  if (!id) return;
+  const i = stan.m.sprawy.findIndex((x) => x.id === id);
+  if (i >= 0 && i !== stan.sprawa) { stan.sprawa = i; if (stan.otwarty === "sesja") pokaz("sesja", true); }
+}
+async function przewodnikStart() {
+  if (przewodnik.aktywny() || !stan.m) return;
+  if (!stan.przew.dostepny) { otworz("sesja"); return; }
+  if (stan.prowadzi) prowadz(false);                            // dawny tryb głosowy ustępuje przewodnikowi
+  const m = stan.m, n = m.sprawy.length, imie = String(ja()).split(" ")[0];
+  if (n) {
+    stan.sprawa = 0;
+    if (stan.otwarty === "sesja") pokaz("sesja", true); else otworz("sesja");
+    wyslijScene({ sprawa: m.sprawy[0].id, pokoj: "sesja" });
+  }
+  const zmienne = { imie: imie === "Ty" ? "" : imie,
+    powitanie: n ? odmiana(n, "Czeka jedna sprawa.", "Czekają " + n + " sprawy.", "Czeka " + n + " spraw.") : "Nic nie czeka dziś na decyzję.",
+    pierwsza: n ? "Zaczynam od pierwszej, masz ją na ekranie. " + kwestia(m.sprawy[0]) : "Mogę pokazać plan do premiery albo to, co zmieniło się ostatnio. Co wolisz?" };
+  Object.assign(stan.przew, { agent: "", ty: "", wyciszony: false });
+  ustawSilnikMowy(() => Promise.resolve(false));                // w rozmowie z przewodnikiem dawny głos milczy
+  try {
+    const r = await api("/api/przewodnik/rozmowa", { metoda: "POST", cialo: {}, czas: 20000 });
+    await przewodnik.start({ adres: r.signed_url, zmienne: zmienne, narzedzia: NARZEDZIA,
+      naTryb: () => { rysujDok(); },
+      naWypowiedz: (w) => {
+        if (w.kto === "agent") stan.przew.agent = skroc(w.tekst, 240);
+        else if (w.kto === "ty") { stan.przew.ty = skroc(w.tekst, 120); stan.napisy.push({ tekst: w.tekst, koncowy: true }); if (stan.napisy.length > 12) stan.napisy.shift(); odswiezAgenta(); }
+        rysujDok();
+      },
+      naBlad: (k) => grzanka("Przewodnik: " + skroc(k, 160), true),
+      naKoniec: (powod) => {
+        ustawGlos(stan.glos, true);
+        if (powod) grzanka("Rozmowa z przewodnikiem przerwana: " + skroc(powod, 140), true);
+        rysujDok();
+        if (stan.otwarty === "sesja") pokaz("sesja", true);
+      } });
+    rysujDok();
+    if (stan.otwarty === "sesja") pokaz("sesja", true);
+  } catch (err) {
+    ustawGlos(stan.glos, true);
+    grzanka(err.message || "Nie udało się zacząć rozmowy z przewodnikiem.", true);
+    rysujDok();
+  }
+}
+function przelaczPrzewodnika() { if (przewodnik.aktywny()) przewodnik.stop(); else przewodnikStart(); }
+async function wczytajPrzewodnika() {
+  const s = STATYCZNY ? null : await pobierz("/api/przewodnik");
+  Object.assign(stan.przew, { dostepny: !!(s && s.dostepny), powod: (s && s.powod) || "" });
+  rysujDok();
+  if (stan.m) rysujPlansze();
+  if (stan.otwarty) pokaz(stan.otwarty, true);
+}
 
 // ---------------------------------------------------------------- pasek, taśma, odświeżanie
 function rysujPasek(d) {
@@ -786,7 +882,11 @@ async function odswiez(wymus) {
 }
 
 // ---------------------------------------------------------------- zdarzenia
-plansza.addEventListener("click", (ev) => { const k = ev.target.closest(".pokoj"); if (k) otworz(k.dataset.id); });
+plansza.addEventListener("click", (ev) => {
+  if (ev.target.closest("[data-przewodnik]")) { przewodnikStart(); return; }
+  const k = ev.target.closest(".pokoj");
+  if (k) { otworz(k.dataset.id); powiedzPrzewodnikowi("Człowiek sam otworzył pokój " + POKOJE[k.dataset.id].t + ". " + trescPokoju(k.dataset.id)); }
+});
 plansza.addEventListener("keydown", (ev) => {
   if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList.contains("pokoj")) { ev.preventDefault(); otworz(ev.target.dataset.id); }
 });
@@ -796,22 +896,26 @@ plansza.addEventListener("pointermove", (ev) => {
   const r = k.getBoundingClientRect();
   k.style.setProperty("--mx", ev.clientX - r.left + "px");
   k.style.setProperty("--my", ev.clientY - r.top + "px");
+  k.style.setProperty("--ry", (((ev.clientX - r.left) / r.width - 0.5) * 5).toFixed(2) + "deg");     // kafel przechyla się za wskaźnikiem
+  k.style.setProperty("--rx", ((0.5 - (ev.clientY - r.top) / r.height) * 5).toFixed(2) + "deg");
 });
 szczegol.addEventListener("click", (ev) => {
   const idz = ev.target.closest("[data-idz]"), sprawa = ev.target.closest("[data-sprawa]"), dec = ev.target.closest("[data-decyzja]"), krokEl = ev.target.closest("[data-krok]");
   if (idz) otworz(idz.dataset.idz);
-  else if (ev.target.closest("[data-prowadz]")) prowadz(!stan.prowadzi);
+  else if (ev.target.closest("[data-prowadz]")) { if (stan.przew.dostepny) przelaczPrzewodnika(); else prowadz(!stan.prowadzi); }
   else if (ev.target.closest("[data-cofnij]")) cofnij(false);
   else if (ev.target.closest("[data-zdanie]")) poprosOZdanie();
   else if (ev.target.closest("[data-proba-glosu]")) mow("Cześć, tu agent panelu. Tak brzmi ten głos.");
   else if (ev.target.closest("[data-rozmowa]")) rozmowaAkcja(ev.target.closest("[data-rozmowa]").dataset.rozmowa);
   else if (ev.target.closest("[data-odpowiedz]")) zapiszOdpowiedz(($("odp-tekst") || {}).value);
   else if (dec) decyzja(dec.dataset.decyzja);
-  else if (krokEl) krok(Number(krokEl.dataset.krok));
-  else if (sprawa) { ustawSprawe(Number(sprawa.dataset.sprawa)); wyslijScene({ sprawa: (stan.m.sprawy[stan.sprawa] || {}).id || "" }); zapowiedz(); }
+  else if (krokEl) { krok(Number(krokEl.dataset.krok)); powiedzPrzewodnikowi("Człowiek sam przeszedł do sprawy: " + trescSprawy(stan.sprawa)); }
+  else if (sprawa) { ustawSprawe(Number(sprawa.dataset.sprawa)); wyslijScene({ sprawa: (stan.m.sprawy[stan.sprawa] || {}).id || "" }); zapowiedz(); powiedzPrzewodnikowi("Człowiek sam wybrał sprawę: " + trescSprawy(stan.sprawa)); }
 });
 $("wstecz").addEventListener("click", zamknij);
 $("agent-pasek").addEventListener("click", () => prowadz(false));
+$("dok-start").addEventListener("click", przelaczPrzewodnika);
+$("dok-cisza").addEventListener("click", () => { stan.przew.wyciszony = !stan.przew.wyciszony; przewodnik.wycisz(stan.przew.wyciszony); rysujDok(); });
 szczegol.addEventListener("change", (ev) => { if (ev.target.id === "glos-wybor") ustawGlos(ev.target.value); });
 mapka.addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) otworz(b.dataset.do); });
 [sasiadL, sasiadP].forEach((b) => b.addEventListener("click", () => otworz(b.dataset.do)));
@@ -836,8 +940,12 @@ window.addEventListener("resize", () => { if (stan.otwarty) celujOdRazu(stan.otw
 
 // ---------------------------------------------------------------- start
 (async function start() {
-  document.querySelectorAll("svg.ik use").forEach((u) => { u.parentNode.outerHTML = ik((u.getAttribute("href") || "").replace("#i-", "")); });   // ikony z pikseli także w pasku
-  sluchajMowienia((czy) => document.body.classList.toggle("agent-mowi", !!czy));
+  sluchajMowienia((czy) => { if (!przewodnik.aktywny()) document.body.classList.toggle("agent-mowi", !!czy); });
+  ustawZrodloKuli(() => {
+    if (przewodnik.aktywny()) return { tryb: przewodnik.trybRozmowy(), poziom: przewodnik.poziom() };
+    const mowi = document.body.classList.contains("agent-mowi");
+    return { tryb: mowi ? "mowi" : stan.prowadzi ? "slucha" : "wyl", poziom: mowi ? 0.45 + 0.3 * Math.sin(Date.now() / 110) : 0 };
+  });
   if (window.BC_BEZ_STAREGO === true) document.documentElement.classList.add("bez-starego");   // lekki eksport: nie ma starych widoków
   try {
     stan.wizyta = localStorage.getItem("bc.v2.wizyta");
@@ -847,6 +955,7 @@ window.addEventListener("resize", () => { if (stan.otwarty) celujOdRazu(stan.otw
   setInterval(tyk, 20000);
   await odswiez(true);
   wczytajGlosy();
+  wczytajPrzewodnika();
   const zHasha = location.hash.slice(1);
   if (POKOJE[zHasha]) otworz(zHasha, true);
   setTimeout(() => { try { localStorage.setItem("bc.v2.wizyta", new Date().toISOString()); } catch (err) { /* nic */ } }, 45000);

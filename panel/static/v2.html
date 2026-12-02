@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0915">
+<meta name="theme-color" content="#06070d">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
 <title>Panel B&amp;C</title>
@@ -26,7 +26,7 @@
   <symbol id="i-zasady" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
 </svg>
 
-<canvas class="miasto" id="miasto" aria-hidden="true"></canvas>
+<canvas class="tlo3d" id="tlo3d" aria-hidden="true"></canvas>
 
 <header class="pasek">
   <div class="znak"><b>B&amp;C</b><span>Panel</span></div>
@@ -60,6 +60,13 @@
   <button class="sasiad l" id="sasiad-l" type="button"><svg class="ik"><use href="#i-wstecz"/></svg><span></span></button>
   <button class="sasiad p" id="sasiad-p" type="button"><svg class="ik"><use href="#i-wstecz"/></svg><span></span></button>
 </main>
+
+<aside class="dok" id="dok" aria-label="Przewodnik głosowy" hidden>
+  <canvas class="orb" aria-hidden="true"></canvas>
+  <div class="dok-tresc"><strong id="dok-tytul">Przewodnik</strong><p id="dok-napis" aria-live="polite"></p><small id="dok-ty"></small></div>
+  <button class="guzik drugi maly" id="dok-cisza" type="button" hidden>Wycisz</button>
+  <button class="guzik" id="dok-start" type="button"><svg class="ik"><use href="#i-mik"/></svg><span>Rozmawiaj</span></button>
+</aside>
 
 <footer class="tasma">
   <span class="zywo"><i></i>na żywo</span>

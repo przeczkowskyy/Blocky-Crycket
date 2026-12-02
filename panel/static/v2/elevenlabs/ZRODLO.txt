@@ -1,0 +1,3 @@
+Biblioteka ElevenLabs do rozmowy w przegladarce: pakiet npm @elevenlabs/client 1.39.0 (licencja MIT, zob. LICENSE.txt),
+pobrany 2026-12-02. lib.iife.js to gotowa paczka z folderu dist, rawAudioProcessor.js i audioConcatProcessor.js z folderu worklets.
+Trzymane lokalnie, bo zabezpieczenia panelu nie wpuszczaja skryptow z internetu. Aktualizacja: npm pack @elevenlabs/client i podmiana tych trzech plikow.

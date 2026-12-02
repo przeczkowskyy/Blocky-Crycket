@@ -52,14 +52,15 @@ from bc.http import Aplikacja, Odp, Strumien, Zadanie, mime_pliku  # noqa: E402
 from bc.rdzen import BladHTTP  # noqa: E402
 
 MODULY = ["sejf", "zapis", "wytwornia", "gitsync", "obecnosc", "studio", "podglad", "analityka", "telemetria", "assety",
-          "raporty", "prace", "marketing", "agent", "zadania_agenta", "glos", "sesje", "telegram", "statyczny"]
+          "raporty", "prace", "marketing", "agent", "zadania_agenta", "glos", "sesje", "przewodnik", "telegram", "statyczny"]
 ROZSZERZENIA_STATIC = {".html", ".js", ".mjs", ".css", ".json", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico",
                        ".woff2", ".glb", ".md", ".txt", ".map"}
 LIMIT_JSON = 4 * 1024 * 1024
 LIMIT_BINARNY = 100 * 1024 * 1024
 NAGLOWKI_POSREDNIKA = ("X-Forwarded-For", "Forwarded", "Cf-Connecting-Ip", "Cf-Ray", "X-Real-Ip", "X-Forwarded-Host")
 CSP = ("default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; "
-       "script-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'")
+       "script-src 'self'; connect-src 'self' https://api.elevenlabs.io wss://api.elevenlabs.io; worker-src 'self' blob:; "
+       "frame-ancestors 'none'; base-uri 'none'")   # elevenlabs: rozmowa z przewodnikiem głosowym (bc/przewodnik.py)
 
 STAN = {"start": None, "port": None, "lan": False, "token": None, "klucz_lokalny": None, "hosty": set(), "adresy_lan": []}
 APP = Aplikacja()

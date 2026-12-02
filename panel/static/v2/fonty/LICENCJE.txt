@@ -1,5 +1,5 @@
-Czcionki w tym folderze pochodzą z Google Fonts (pobrane 2026-12-02), podzbiory latin i latin-ext, format woff2.
+Czcionki w tym folderze pochodzą z Google Fonts (pobrane 2026-12-01), podzbiory latin i latin-ext, format woff2.
 Wszystkie na licencji SIL Open Font License 1.1 (https://openfontlicense.org):
-- Press Start 2P — The Press Start 2P Project Authors (CodeMan38)
-- VT323 — The VT323 Project Authors (Peter Hull)
-- Chakra Petch — The Chakra Petch Project Authors (Cadson Demak)
+- Unbounded — The Unbounded Project Authors (https://github.com/w3f/unbounded)
+- Manrope — The Manrope Project Authors (https://github.com/sharanda/manrope)
+- JetBrains Mono — The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
