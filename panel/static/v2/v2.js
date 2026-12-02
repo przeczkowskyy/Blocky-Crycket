@@ -7,6 +7,8 @@ import "./tlo3d.js";
 import { ustawZrodloKuli } from "./kula3d.js";
 import * as przewodnik from "./przewodnik.js";
 
+const BEZ_ZAPISU = STATYCZNY && window.BC_CHMURA !== true;       // lustro tylko do czytania; w chmurze zapis idzie do skrzynki
+
 const POKOJE = {
   dzis: { t: "Dziś", h: "var(--zloto)", ik: "dzis", poz: [0, 0] },
   sesja: { t: "Sesja", h: "var(--fiolet)", ik: "mik", poz: [0, 1] },
@@ -29,7 +31,8 @@ const stan = { d: null, m: null, gra: "wszystkie", otwarty: null, sprawa: 0, lic
   prowadzi: false, sluch: null, sluchStan: "", napisy: [], czeka: null, dzialMowiony: null,
   scena: { jest: null, wersja: 0, moja: 0, zapisy: null, obce: null }, zdanie: null, zdanieCzekam: null,
   rozmowa: null, pokoj: null, glos: "", glosy: null,
-  przew: { dostepny: false, powod: "", agent: "", ty: "", wyciszony: false } };
+  przew: { dostepny: false, powod: "", agent: "", ty: "", wyciszony: false },
+  nakladka: { raporty: {}, pytania: {} } };                       // w chmurze: sprawy już tam rozstrzygnięte, których panel jeszcze nie odebrał
 const $ = (id) => document.getElementById(id);
 const plansza = $("plansza"), widok = $("widok"), przewijak = $("przewijak"), szczegol = $("szczegol"), mapka = $("mapka");
 const sasiadL = $("sasiad-l"), sasiadP = $("sasiad-p");
@@ -90,7 +93,15 @@ async function wczytaj() {
       marketing = { czeka: czeka.length, najnowszy: czeka[0] || (m.klipy || [])[0] || null, budzet: m.budzet || null, postiz: m.postiz || null };
     }
   }
-  return { plan, raporty, prace, wyt, obec, mkt: marketing, ja, konf, harm };
+  if (window.BC_CHMURA === true) {
+    const n = await chmura("/api/chmura/nakladka").catch(() => null);
+    if (n) {
+      const nk = { raporty: {}, pytania: {} };
+      (n.wpisy || []).forEach((w) => { (w.typ === "decyzja" ? nk.raporty : nk.pytania)[w.cel] = true; });
+      stan.nakladka = nk;
+    }
+  }
+  return { plan, raporty, prace, wyt, obec, mkt: marketing, ja, konf, harm, nakladka: JSON.stringify(stan.nakladka) };
 }
 
 function dzienOd(napis) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(napis || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
@@ -124,10 +135,10 @@ function wlasciciel(kto) {
 function zbuduj(d) {
   const w = (o) => stan.gra === "wszystkie" || !o.gra || o.gra === stan.gra;
   const plan = d.plan || {};
-  const pytania = (plan.pytania || []).filter((q) => q.otwarte && !q.nieaktualne && w(q));
+  const pytania = (plan.pytania || []).filter((q) => q.otwarte && !q.nieaktualne && w(q) && !stan.nakladka.pytania[q.nr]);
   const wszystkieRaporty = ((d.raporty || {}).raporty || []).filter(w);
   const obrazRaportu = (r) => (r.zrzuty && r.zrzuty.length ? plik("/api/raporty/" + enc(r.id) + "/plik/" + enc(r.zrzuty[0])) : null);
-  let sprawy = wszystkieRaporty.filter((r) => r.status === "czeka").map((r) => ({
+  let sprawy = wszystkieRaporty.filter((r) => r.status === "czeka" && !stan.nakladka.raporty[r.id]).map((r) => ({
     typ: "raport", id: r.id, dzial: Date.now() - Date.parse(r.czas) > STARE_RAPORTY_MS ? "Starsze raporty" : "Raporty", tytul: r.tytul, pytanie: r.pytanie || "", opis: czysty(r.opis_md), czas: r.czas, autor: r.kto, obraz: obrazRaportu(r), osoba: "raporty",
   })).concat(pytania.map((q) => ({
     typ: "pytanie", id: "p" + q.nr, nr: q.nr, dzial: dzialPytania(q), tytul: bezImienia(q.tytul), opis: czysty(q.tresc_md), osoba: ktoOdpowiada(q.tytul), obraz: null,
@@ -294,7 +305,7 @@ const POKOJ = {
   sesja(m) {                                                    // prosty ekran: kula, omawianie i bieżąca sprawa na dole
     if (stan.sprawa >= m.sprawy.length) stan.sprawa = 0;
     const s = m.sprawy[stan.sprawa], n = m.sprawy.length;
-    const blokada = STATYCZNY ? ' disabled title="Podgląd tylko do czytania — decyzje w panelu na komputerze"' : "";
+    const blokada = BEZ_ZAPISU ? ' disabled title="Podgląd tylko do czytania — decyzje w panelu na komputerze"' : "";
     let karta = '<div class="karta-sprawy pusta"><strong>Nic nie czeka na decyzję.</strong></div>';
     if (s) {
       const raport = s.typ === "raport";
@@ -303,7 +314,7 @@ const POKOJ = {
         (s.obraz ? '<button type="button" class="miniatura" data-powieksz aria-label="Powiększ obraz"><img src="' + e(s.obraz) + '" alt=""></button>' : "") +
         '<div class="ks-tresc"><span class="mono wersaliki">' + (raport ? "raport" : "pytanie") + " · " + (stan.sprawa + 1) + " z " + n + "</span><strong>" + e(s.tytul) + "</strong>" +
         (raport && s.pytanie ? "<small>" + e(s.pytanie) + "</small>" : "") +
-        '<textarea class="pole-odp niskie" id="odp-tekst" rows="1" placeholder="' + (raport ? "Co poprawić?" : "Twoja odpowiedź") + '"' + (raport ? " hidden" : "") + (STATYCZNY ? " disabled" : "") + "></textarea></div>" +
+        '<textarea class="pole-odp niskie" id="odp-tekst" rows="1" placeholder="' + (raport ? "Co poprawić?" : "Twoja odpowiedź") + '"' + (raport ? " hidden" : "") + (BEZ_ZAPISU ? " disabled" : "") + "></textarea></div>" +
         '<div class="ks-akcje">' + (raport ? '<button type="button" class="guzik" data-decyzja="zaakceptowane"' + blokada + '>Akceptuję</button><button type="button" class="guzik drugi" data-popraw' + blokada + ">Do poprawy</button>"
           : '<button type="button" class="guzik" data-odpowiedz' + blokada + ">Zapisz</button>") + "</div>" +
         '<button type="button" class="strzalka p" data-krok="1" aria-label="Następna sprawa">' + ik("wstecz") + "</button></div>";
@@ -413,12 +424,13 @@ function ustawSprawe(i) {
 }
 async function decyzja(wartosc, komentarz, cel) {             // cel: sprawa, której dotyczy zapis (domyślnie ta na ekranie)
   const s = cel || stan.m.sprawy[stan.sprawa];
-  if (!s || s.typ !== "raport" || STATYCZNY) return;
+  if (!s || s.typ !== "raport" || BEZ_ZAPISU) return;
   const cialo = { wartosc: wartosc }, naEkranie = (stan.m.sprawy[stan.sprawa] || {}).id;
   komentarz = String(komentarz || (wartosc === "do_poprawy" && !cel ? ($("odp-tekst") || {}).value || "" : "")).trim();
   if (komentarz) cialo.komentarz = komentarz;
   try {
-    await api("/api/raporty/" + enc(s.id) + "/decyzja", { metoda: "POST", cialo: cialo });
+    if (window.BC_CHMURA === true) { await chmura("/api/raporty/" + enc(s.id) + "/decyzja", cialo); stan.nakladka.raporty[s.id] = true; }
+    else await api("/api/raporty/" + enc(s.id) + "/decyzja", { metoda: "POST", cialo: cialo });
     grzanka(wartosc === "zaakceptowane" ? "Zaakceptowane: " + s.tytul : "Do poprawy: " + s.tytul);
     await odswiez(true);
     zostanNa(naEkranie === s.id ? null : naEkranie);
@@ -430,10 +442,11 @@ async function decyzja(wartosc, komentarz, cel) {             // cel: sprawa, kt
 async function zapiszOdpowiedz(tekst, cel) {
   const s = cel || stan.m.sprawy[stan.sprawa], naEkranie = (stan.m.sprawy[stan.sprawa] || {}).id;
   tekst = String(tekst || "").trim();
-  if (!s || s.typ !== "pytanie" || STATYCZNY) return;
+  if (!s || s.typ !== "pytanie" || BEZ_ZAPISU) return;
   if (tekst.length < 2) { grzanka("Odpowiedź jest pusta.", true); return; }
   try {
-    await api("/api/sejf/pytania/" + enc(s.nr) + "/odpowiedz", { metoda: "POST", cialo: { tekst: tekst, wersja: ((stan.d.plan || {}).wersje || {}).pytania } });
+    if (window.BC_CHMURA === true) { await chmura("/api/sejf/pytania/" + enc(s.nr) + "/odpowiedz", { tekst: tekst }); stan.nakladka.pytania[s.nr] = true; }
+    else await api("/api/sejf/pytania/" + enc(s.nr) + "/odpowiedz", { metoda: "POST", cialo: { tekst: tekst, wersja: ((stan.d.plan || {}).wersje || {}).pytania } });
     grzanka("Odpowiedź zapisana: " + skroc(s.tytul, 60));
     const pole = $("odp-tekst");
     if (pole && !cel) pole.value = "";
@@ -639,7 +652,7 @@ function cofnij(glosem) {
   if (glosem || stan.prowadzi) mow("Cofnięte.");
 }
 function zaplanuj(opis, wykonaj) {
-  if (STATYCZNY) { mow("W podglądzie tylko do czytania nie zapisuję decyzji."); return; }
+  if (BEZ_ZAPISU) { mow("W podglądzie tylko do czytania nie zapisuję decyzji."); return; }
   if (stan.czeka) { const poprzedni = stan.czeka; clearInterval(poprzedni.zegar); stan.czeka = null; poprzedni.wykonaj(); }   // kolejna decyzja potwierdza poprzednią — żaden zapis nie przepada
   const c = { opis: opis, zostalo: 6, zegar: 0, wykonaj: wykonaj };
   c.zegar = setInterval(() => {
@@ -704,8 +717,10 @@ window.bcSymulujMowe = (tekst) => naMowe({ tekst: String(tekst), koncowy: true }
 // przez kartę odliczania (zaplanuj) i dostaje podpis osoby przy tej przeglądarce — agent niczego nie podpisuje.
 const CHMURA = window.BC_CHMURA === true;                        // podgląd w chmurze: mały serwer zna osobę (ciasteczko) i wydaje adres rozmowy
 const ktoWChmurze = () => { try { return decodeURIComponent((document.cookie.match(/(?:^|; )bc_kto=([^;]*)/) || [])[1] || ""); } catch (err) { return ""; } };
-async function chmura(sciezka, wyslij) {
-  const r = await fetch(sciezka, { method: wyslij ? "POST" : "GET", cache: "no-store", credentials: "same-origin" });
+async function chmura(sciezka, cialo) {                         // cialo: brak = GET, true = POST bez treści, obiekt = POST z JSON
+  const zTrescia = cialo && cialo !== true;
+  const r = await fetch(sciezka, { method: cialo === undefined ? "GET" : "POST", cache: "no-store", credentials: "same-origin",
+    headers: zTrescia ? { "Content-Type": "application/json" } : undefined, body: zTrescia ? JSON.stringify(cialo) : undefined });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(d.blad || "Serwer panelu w chmurze odpowiedział błędem " + r.status + ".");
   return d;
@@ -742,7 +757,7 @@ function pokazSpraweAgenta(i) {
 }
 const NARZEDZIA = {
   stan_panelu: () => JSON.stringify({ pokoj_na_ekranie: stan.otwarty || "calosc", rozmawia: ja(), czeka_spraw: stan.m.sprawy.length, dzialy: stan.m.dzialy.map((d) => d.n + ": " + d.sprawy.length),
-    biezaca_sprawa: stan.m.sprawy.length ? JSON.parse(trescSprawy(stan.sprawa)) : null, zapis_w_toku: stan.czeka ? stan.czeka.opis : "", dni_do_premiery: (stan.m.harm || {}).doPremiery, tylko_do_czytania: STATYCZNY }),
+    biezaca_sprawa: stan.m.sprawy.length ? JSON.parse(trescSprawy(stan.sprawa)) : null, zapis_w_toku: stan.czeka ? stan.czeka.opis : "", dni_do_premiery: (stan.m.harm || {}).doPremiery, tylko_do_czytania: BEZ_ZAPISU }),
   pokaz_pokoj: (a) => {
     const id = String(a.pokoj || "");
     if (id !== "calosc" && !POKOJE[id]) return "Nie ma takiego pokoju. Są: calosc, dzis, sesja, wytwornia, plan, marketing.";
@@ -756,7 +771,7 @@ const NARZEDZIA = {
   poprzednia_sprawa: () => (stan.sprawa <= 0 ? "To jest pierwsza sprawa w kolejce. " + trescSprawy(0) : pokazSpraweAgenta(stan.sprawa - 1)),
   zapisz_decyzje: (a) => {
     const s = stan.m.sprawy[stan.sprawa], popraw = a.decyzja === "do_poprawy";
-    if (STATYCZNY) return "To jest podgląd tylko do czytania. Decyzje zapisuje się w panelu na komputerze.";
+    if (BEZ_ZAPISU) return "To jest podgląd tylko do czytania. Decyzje zapisuje się w panelu na komputerze.";
     if (!s) return "Nie ma sprawy na ekranie.";
     if (s.typ !== "raport") return "Na ekranie jest pytanie otwarte. Potrzebna jest treść odpowiedzi — użyj zapisz_odpowiedz.";
     if (a.decyzja !== "akceptuje" && !popraw) return "Nieznana decyzja. Dozwolone: akceptuje, do_poprawy.";
@@ -767,7 +782,7 @@ const NARZEDZIA = {
   },
   zapisz_odpowiedz: (a) => {
     const s = stan.m.sprawy[stan.sprawa], tekst = String(a.tekst || "").trim();
-    if (STATYCZNY) return "To jest podgląd tylko do czytania. Odpowiedzi zapisuje się w panelu na komputerze.";
+    if (BEZ_ZAPISU) return "To jest podgląd tylko do czytania. Odpowiedzi zapisuje się w panelu na komputerze.";
     if (!s) return "Nie ma sprawy na ekranie.";
     if (s.typ !== "pytanie") return "Na ekranie jest raport, nie pytanie. Użyj zapisz_decyzje.";
     if (tekst.length < 2) return "Brakuje treści odpowiedzi.";
@@ -871,7 +886,7 @@ function rysujPasek(d) {
   const ja = (CHMURA && ktoWChmurze()) || (d.ja || {}).kto || "", obecni = ((d.obec || {}).panel || []).filter((o) => o.kto && o.kto !== ja).slice(0, 3);
   $("ludzie").innerHTML = (ja ? '<div class="osoba"><i class="awatar">' + e(inicjal(ja)) + "</i><span><strong>" + e(ja.split(" ")[0]) + "</strong> · tutaj</span></div>" : "") +
     obecni.map((o) => '<div class="osoba"><i class="awatar" style="--pierscien:var(--fiolet)">' + e(inicjal(o.kto)) + "</i><span><strong>" + e(String(o.kto).split(" ")[0]) + "</strong> · w panelu</span></div>").join("");
-  $("tryb-czytania").hidden = !STATYCZNY;
+  $("tryb-czytania").hidden = !BEZ_ZAPISU;
 }
 function rysujTasme(m) {
   const pozycje = m.raportyOstatnie.map((r) => "<span><b>" + godzina(r.czas) + "</b><em>" + e(String(r.kto || "").replace(/Claude(?: Code)?/, "agent")) + "</em>" + e(r.tytul) + "</span>").join("");
@@ -881,7 +896,7 @@ function tyk() { const d = new Date(); $("zegar").textContent = dwie(d.getHours(
 async function odswiez(wymus) {
   const d = await wczytaj();
   if (!d.plan && !d.raporty) { if (!stan.d) $("laduje").textContent = "Nie udało się wczytać danych panelu."; return; }
-  const odcisk = JSON.stringify([d.plan && d.plan.wersje, d.raporty, d.prace, d.mkt, (d.harm || {}).zmieniono, (d.obec || {}).panel]);
+  const odcisk = JSON.stringify([d.plan && d.plan.wersje, d.raporty, d.prace, d.mkt, (d.harm || {}).zmieniono, (d.obec || {}).panel, d.nakladka]);
   if (!wymus && odcisk === stan.odcisk) return;
   stan.odcisk = odcisk;
   stan.d = d;
@@ -979,6 +994,6 @@ window.addEventListener("resize", () => { if (stan.otwarty) celujOdRazu(stan.otw
   const zHasha = location.hash.slice(1);
   if (POKOJE[zHasha]) otworz(zHasha, true);
   setTimeout(() => { try { localStorage.setItem("bc.v2.wizyta", new Date().toISOString()); } catch (err) { /* nic */ } }, 45000);
-  if (!STATYCZNY) setInterval(() => { if (!document.hidden) odswiez(false); }, 60000);
+  if (!BEZ_ZAPISU) setInterval(() => { if (!document.hidden) odswiez(false); }, 60000);
   if (!STATYCZNY) setInterval(sprawdzScene, 1200);
 })();

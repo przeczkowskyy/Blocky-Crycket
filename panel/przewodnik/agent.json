@@ -109,7 +109,7 @@
         "built_in_tools": {"end_call": {"type": "system", "name": "end_call", "description": "", "params": {"system_tool_type": "end_call"}}}
       }
     },
-    "tts": {"voice_id": "Xb7hH8MSUJpSbSDYk0k2", "model_id": "eleven_v4_turbo"},
+    "tts": {"voice_id": "Xb7hH8MSUJpSbSDYk0k2", "model_id": "eleven_v4_turbo", "expressive_mode": true, "stability": 0.5, "similarity_boost": 0.55, "agent_output_audio_format": "pcm_48000"},
     "turn": {"turn_timeout": 12, "turn_eagerness": "eager"},
     "conversation": {"max_duration_seconds": 1500},
     "asr": {"keywords": ["akceptuję", "akceptujemy", "do poprawy", "cofnij", "Blocky", "Crycket", "Paweł", "Karol", "Wytwórnia", "kuźnia"]}

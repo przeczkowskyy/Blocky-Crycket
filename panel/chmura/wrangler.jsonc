@@ -1,6 +1,6 @@
-// Panel B&C w chmurze — podgląd nowego ekranu pod stałym adresem (D-223, D-217).
-// Pliki do pokazania buduje `python panel/narzedzia/chmura.py przygotuj` (folder publiczne/, poza gitem).
-// Sekrety ustawia `chmura.py wdroz`: KOD_DOSTEPU i ELEVENLABS_API_KEY — nigdy nie wpisuj ich tutaj.
+// Panel B&C w chmurze — nowy ekran pod stałym adresem (D-223, D-217).
+// Pliki do pokazania buduje i wdraża `python panel/narzedzia/chmura.py wdroz` (folder publiczne/, poza gitem).
+// Sekrety ustawia to samo polecenie: KOD_KAROL, KOD_PAWEL, KLUCZ_SKRZYNKI, ELEVENLABS_API_KEY — nigdy nie wpisuj ich tutaj.
 {
   "name": "bc-panel",
   "main": "src/worker.js",
@@ -12,6 +12,14 @@
     "html_handling": "none",
     "not_found_handling": "none"
   },
+  // skrzynka decyzji i odpowiedzi zapisanych w chmurze (tabela `skrzynka`, schemat w schemat.sql)
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bc-panel-skrzynka",
+      "database_id": "466d4538-9b20-40ea-8c51-e733c9000e9e"
+    }
+  ],
   "observability": {
     "enabled": true,
     "traces": { "enabled": true }
