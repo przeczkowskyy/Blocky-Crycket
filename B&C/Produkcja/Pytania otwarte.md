@@ -1601,6 +1601,7 @@ Dopisek z 2026-12-02 nocą (agent Karola): Karol skłania się ku (d) — chce j
 Dopisek z 2026-12-02 wieczorem (agent Karola): Karol wpisał klucz ElevenLabs do `.env` i zlecił agenta-przewodnika — to wybór wariantu (d), zapisany jako D-223 z jego podpisem. Agent jest utworzony (konto w planie darmowym: 15 minut rozmów na miesiąc). Zgoda Pawła na to, że jego głos też pójdzie do ElevenLabs, jest częścią potwierdzenia D-223.
 Rozstrzyga: D-223
 **Odpowiedź:**
+- Karol (kod osobisty w chmurze, 2026-12-02): Zgadzamy się na opcję włączaną przyciskiem.
 
 ## 154. Paweł: animacje ataku według rodzaju broni — zgoda?
 - Karol 2.12: każdy rodzaj broni ma mieć własny atak — miecz tnie, topór rąbie, dzida pcha, proca i łuk strzelają z miejsca, kostur rzuca czar.
