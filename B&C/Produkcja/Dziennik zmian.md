@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-02 wieczór · Claude Code u Karola (marketing: wymiana stanu z sesją budującą grę)
+- **Skąd:** sesja od prac nad grą zapytała o stan (na prośbę Karola). Sesja marketingowa nie prowadzi nowego panelu — odesłała do sesji od jego przebudowy i przekazała stan marketingu.
+- **Ustalone między sesjami:** sesja od gry dorobi „tryb nagrania” (`Workspace.NagranieMarketingu`), który chowa w Studio podglądy i etykiety próbne; da znać, kiedy Studio jest wolne; do płynnego nagrania okno Studio musi być na wierzchu. Prace nad grą nie zużywają teraz kredytów Higgsfield.
+- **Dopisane w notatkach marketingu:** zmiany w grze ważne dla serii — pierwszą bramę otwiera klucz od króla, a bramy między krainami pękają same po Strażniku (kłódka drży, pęka, łańcuch spada, przelot); koty jako bohaterowie w walce; nowy wygląd miasteczka. Lista nagrań z gry uzupełniona o scenę z kluczem.
+- **Pliki:** [[Seria z historią — Zamknięte bramy (propozycja)]], [[Plan treści — pierwsze dwa tygodnie]].
+
 ## 2026-12-02 · Claude Code u Karola (ruch ataku według rodzaju broni; miecze Wojownika na kocie)
 - **Skąd:** propozycja D-222 (Karol 2.12: osobny atak dla procy, łuku, miecza, topora, dzidy) i plan kotów, etap 3; Karol: „Tak, proszę zrób to”.
 - **Ruch ataku według broni (`swiat/test_walki2`, `swiat/postacie`):** rodzaj broni z jednej listy (`swiat/postacie/kot_bronie.py`, pole `rodzaj` w katalogu kowala, zgadywanie po nazwie dla nowych broni); aktor walki bierze broń od kowala albo startową. Ataki: miecz — cięcie, młot i kij — uderzenie z góry, topór (tasak) — rąbnięcie, dzida (pogrzebacz) — pchnięcie, sztylet — pchnięcie, proca — strzał z kamykiem, łuk — naciągnięcie i strzała; kostur Maga bez zmian. Proca i łuk nie podchodzą do celu, pocisk dolatuje w chwili trafienia z dziennika. Łuk w lewej łapie, własny spoczynek i chód. Liczby walki bez zmian.

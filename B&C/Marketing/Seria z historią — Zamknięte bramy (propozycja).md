@@ -10,7 +10,7 @@ tags: [marketing, seria, lore, klipy, ai]
 
 ## Założenia serii
 - **Bohater:** rudy pręgowany kot w białej koszuli i niebieskich spodenkach, z drewnianym mieczem (wygląd z gry). Mały, zadziorny, nie czyta tabliczek ostrzegawczych.
-- **Świat:** tylko to, co jest w grze: brama z kłódką i łańcuchami, Strażnik Gaju, potem Strażnik Topieli i Wąż Stu Lian, król z kluczem, krainy Las → Bagno → Dżungla → Pustynia.
+- **Świat:** tylko to, co jest w grze: brama z kłódką i łańcuchami, Strażnik Gaju, potem Strażnik Topieli i Wąż Stu Lian, król z kluczem do pierwszej bramy (zob. niżej), krainy Las → Bagno → Dżungla → Pustynia.
 - **Ton:** zwiastun wielkiego filmu, który w ostatniej sekundzie puszcza oko (humor w duchu gry).
 - **Budowa odcinka:** hak w pierwszej klatce (historia od środka) → zagrożenie → zwrot z humorem → ostatnia klatka wraca do pierwszej (pętla). Bez planszy tytułowej i końcowej; mała etykieta serii u góry i plakietka „AI”.
 - **Język:** angielski, lektor mówi co innego niż napisy na ekranie.
@@ -39,6 +39,12 @@ tags: [marketing, seria, lore, klipy, ai]
 - **Odc. 3 — „Round two”:** kot wraca do Strażnika z patelnią zamiast miecza (prawdziwa broń z gry).
 - **Odc. 4 — „What's behind it”:** brama pęka; za nią bagno i coś, co mruga w wodzie.
 - **Odc. 5 — „ROAR”:** jajko, groźny ryk w ciemności… i „mew”.
+
+## Zmiany w grze ważne dla serii (2.12.2026, według sesji budującej grę)
+- **Bramy — dwa rodzaje:** pierwszą bramę (z miasteczka do Lasu) otwiera **klucz od króla**, potem kamera przelatuje nad Lasem. Bramy między krainami nie mają klucza: po pokonaniu Strażnika kłódka drży, pęka i spada łańcuch, potem przelot nad nową krainą. Brama z kłódką i łańcuchami oraz Strażnik Gaju wyglądają jak w odcinku 1.
+- **Bohater:** Wojownik i Zwiadowca walczą jako koty rasy gracza; atak zależy od broni (proca i łuk strzelają z miejsca). Domyślny rudy kot w białej koszuli zostaje; zbroje, hełmy i kocie nakrycia głowy widać tylko po założeniu.
+- **Miasteczko:** przy portalu stoi gniazdo na gem, portal ma spiralę cząsteczek; w miejscu sali treningowej jest większa zagroda petów, obok kowala kuźnia; nowe niebo z konturami chmur.
+- Pomysły na odcinki poniżej powstały przed tymi zmianami i przed decyzją, że historię piszą Karol i Paweł — traktować je jako luźne podpowiedzi.
 
 ## Stan (1.12.2026)
 - [x] Kadry kluczowe odcinka 1 (brama, Strażnik, zbliżenie na kota) — wierne grze.
