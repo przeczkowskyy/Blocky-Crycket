@@ -65,6 +65,9 @@ SKRYPTY = [(plik, "ModuleScript", "Moduly/" + plik[:-len(".luau")], None) for pl
     ("LogikaStrojow.luau", "ModuleScript", "Moduly/LogikaStrojow", None),
     ("Ubieranie.luau", "ModuleScript", "Moduly/Ubieranie", None),
     ("OknoStrojow.luau", "ModuleScript", "Moduly/OknoStrojow", None),
+    # D-207 etap 3–4 (2.12.2026): zbroje Wojownika i poprawki nakryć głowy na kocie w świecie — czyta go klient kotów
+    # ras (src/client/KotRasySwiatClient) obok StrojeKota; dane z swiat/postacie/pula_wojownika_stroje.py
+    ("StrojeKotaWojownika.luau", "ModuleScript", "Moduly/StrojeKotaWojownika", None),
     ("SerwerStrojow.server.luau", "Script", "SerwerStrojow", "Server"),
     ("KlientStrojow.client.luau", "Script", "KlientStrojow", "Client"),
 ]

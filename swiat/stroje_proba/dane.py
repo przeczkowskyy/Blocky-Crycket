@@ -49,6 +49,9 @@ EKWIPUNEK_BRONI = os.path.join(REPO, "swiat", "postacie", "wynik", "bronie_klas"
 # 29.11.2026 (Paweł: „wgrajmy te nowe itemki do gry”, D-182; agent Pawła): zbroje zestawów Lasu z puli Lv 1–10 — bez brył
 # przymierzalni i bez akcesorium; bryły na kota rysuje klient (src/shared/StrojeKota.luau) z atrybutu stroju
 KATALOG_ZESTAWOW = os.path.join(REPO, "swiat", "postacie", "zestawy_sklep.json")
+# 2.12.2026 (D-207 etap 3, agent Karola): zbroje Wojownika z puli Lv 1–10 — ten sam format co zestawy Lasu, bryły na kota
+# w zrodla/StrojeKotaWojownika.luau (moduł czyta klient kotów ras obok StrojeKota)
+KATALOG_ZBROI_WOJOWNIKA = os.path.join(REPO, "swiat", "postacie", "pula_wojownika_sklep.json")
 ID_PULI = "pula"
 NAZWA_PULI = "broń Lv 1–10"
 ZRODLA = os.path.join(TU, "zrodla")
@@ -350,10 +353,13 @@ def _zbroje_puli(klucz, K):
     """Zbroje zestawów Lasu z puli Lv 1–10 (zestawy_sklep.json, D-182) → przedmioty bez segmentów i bez akcesorium.
     Przymierzalnia zna je, żeby kowal mógł je założyć (atrybut stroju gracza); na kocie rysuje je klient
     (src/shared/StrojeKota.luau). Dochodzą do stopnia „pula” klasy, po broniach."""
-    if not os.path.isfile(KATALOG_ZESTAWOW):
+    wpisy = []
+    for katalog_puli in (KATALOG_ZESTAWOW, KATALOG_ZBROI_WOJOWNIKA):
+        if os.path.isfile(katalog_puli):
+            wpisy += [p for p in _czytaj_json(katalog_puli)["przedmioty"] if p["klasa"] == klucz]
+    if not wpisy:
         return collections.OrderedDict()
-    wpisy = sorted((p for p in _czytaj_json(KATALOG_ZESTAWOW)["przedmioty"] if p["klasa"] == klucz),
-                   key=lambda p: (p["poziom"], p["id"]))
+    wpisy = sorted(wpisy, key=lambda p: (p["poziom"], p["id"]))
     wynik = collections.OrderedDict()
     for p in wpisy:
         if p.get("czesci") or not p.get("stroj_kota") or p["slot"] == "Weapon":

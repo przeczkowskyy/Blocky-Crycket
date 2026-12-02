@@ -1,0 +1,863 @@
+{
+ "opis": "Zbroje Wojownika (pula Lv 1-10, 5 zestawów z arkuszy Pawła) jako przedmioty gry — czwarty katalog w formacie zestawy_sklep.json, czytany przez kowala i przymierzalnię. WYGENEROWANE przez swiat/postacie/pula_wojownika_stroje.py — nie edytować ręcznie. Status: propozycja (D-207), LICZBY ROBOCZE.",
+ "status": "propozycja",
+ "wersja": 1,
+ "modul_strojow": "swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+ "przedmioty": [
+  {
+   "id": "kot_rycerz_podworkowy_helm",
+   "nazwa": "Garnek po Zupie",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw podworkowy z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 60,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 1,
+    "Constitution": 1
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "podworkowy",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_podworkowy/ekwipunek/ikony/kot_rycerz_podworkowy_helm_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_podworkowy_helm",
+   "nazwa_en": "Soup Pot Helmet",
+   "ikona_roblox": "rbxassetid://138372446131902"
+  },
+  {
+   "id": "kot_rycerz_podworkowy_zbroja",
+   "nazwa": "Napierśnik z Tary",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw podworkowy z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 90,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 2
+   },
+   "krok": {
+    "pancerz": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "podworkowy",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_podworkowy/ekwipunek/ikony/kot_rycerz_podworkowy_zbroja_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_podworkowy_zbroja",
+   "nazwa_en": "Washboard Breastplate",
+   "ikona_roblox": "rbxassetid://87671722046193"
+  },
+  {
+   "id": "kot_rycerz_podworkowy_pas",
+   "nazwa": "Sznurek do Snopków",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw podworkowy z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 40,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 1
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "podworkowy",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_podworkowy/ekwipunek/ikony/kot_rycerz_podworkowy_pas_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_podworkowy_pas",
+   "nazwa_en": "Twine Belt",
+   "ikona_roblox": "rbxassetid://73843788027644"
+  },
+  {
+   "id": "kot_rycerz_podworkowy_rekawice",
+   "nazwa": "Rękawice z Dziurawych Skarpet",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw podworkowy z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 45,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 1
+   },
+   "krok": {
+    "Strength": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "podworkowy",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_podworkowy/ekwipunek/ikony/kot_rycerz_podworkowy_rekawice_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_podworkowy_rekawice",
+   "nazwa_en": "Holey Sock Gloves",
+   "ikona_roblox": "rbxassetid://116190632940250"
+  },
+  {
+   "id": "kot_rycerz_podworkowy_buty",
+   "nazwa": "Kalosze Dziadka",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw podworkowy z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 45,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 1
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "podworkowy",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_podworkowy/ekwipunek/ikony/kot_rycerz_podworkowy_buty_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_podworkowy_buty",
+   "nazwa_en": "Grandpa's Wellies",
+   "ikona_roblox": "rbxassetid://70886354226549"
+  },
+  {
+   "id": "kot_rycerz_targowy_helm",
+   "nazwa": "Durszlak Bojowy",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw targowy z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 130,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 1,
+    "Constitution": 2
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "targowy",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_targowy/ekwipunek/ikony/kot_rycerz_targowy_helm_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_targowy_helm",
+   "nazwa_en": "Battle Colander",
+   "ikona_roblox": "rbxassetid://74923478755444"
+  },
+  {
+   "id": "kot_rycerz_targowy_zbroja",
+   "nazwa": "Kolczuga z Kapsli",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw targowy z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 200,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 3
+   },
+   "krok": {
+    "pancerz": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "targowy",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_targowy/ekwipunek/ikony/kot_rycerz_targowy_zbroja_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_targowy_zbroja",
+   "nazwa_en": "Bottle Cap Mail",
+   "ikona_roblox": "rbxassetid://103913638342882"
+  },
+  {
+   "id": "kot_rycerz_targowy_pas",
+   "nazwa": "Pas z Uprzęży",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw targowy z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 90,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 2
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "targowy",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_targowy/ekwipunek/ikony/kot_rycerz_targowy_pas_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_targowy_pas",
+   "nazwa_en": "Harness Belt",
+   "ikona_roblox": "rbxassetid://121011059609090"
+  },
+  {
+   "id": "kot_rycerz_targowy_rekawice",
+   "nazwa": "Rękawice Ogrodnika",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw targowy z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 100,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 2
+   },
+   "krok": {
+    "Strength": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "targowy",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_targowy/ekwipunek/ikony/kot_rycerz_targowy_rekawice_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_targowy_rekawice",
+   "nazwa_en": "Gardening Gloves",
+   "ikona_roblox": "rbxassetid://87124000034272"
+  },
+  {
+   "id": "kot_rycerz_targowy_buty",
+   "nazwa": "Trepy z Podkową",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw targowy z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 100,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 2
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "targowy",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_targowy/ekwipunek/ikony/kot_rycerz_targowy_buty_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_targowy_buty",
+   "nazwa_en": "Horseshoe Clogs",
+   "ikona_roblox": "rbxassetid://100339048671198"
+  },
+  {
+   "id": "kot_rycerz_kuchenny_helm",
+   "nazwa": "Kask z Kubła",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw kuchenny z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 205,
+   "poziom": 5,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 2,
+    "Constitution": 3
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "kuchenny",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_kuchenny/ekwipunek/ikony/kot_rycerz_kuchenny_helm_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_kuchenny_helm",
+   "nazwa_en": "Bucket Helmet",
+   "ikona_roblox": "rbxassetid://117375112037697"
+  },
+  {
+   "id": "kot_rycerz_kuchenny_zbroja",
+   "nazwa": "Napierśnik z Patelni",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw kuchenny z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 305,
+   "poziom": 5,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 4
+   },
+   "krok": {
+    "pancerz": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "kuchenny",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_kuchenny/ekwipunek/ikony/kot_rycerz_kuchenny_zbroja_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_kuchenny_zbroja",
+   "nazwa_en": "Frying Pan Breastplate",
+   "ikona_roblox": "rbxassetid://103118501229175"
+  },
+  {
+   "id": "kot_rycerz_kuchenny_pas",
+   "nazwa": "Pas z Łańcucha Studni",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw kuchenny z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 135,
+   "poziom": 5,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 3
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "kuchenny",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_kuchenny/ekwipunek/ikony/kot_rycerz_kuchenny_pas_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_kuchenny_pas",
+   "nazwa_en": "Well Chain Belt",
+   "ikona_roblox": "rbxassetid://86076108694612"
+  },
+  {
+   "id": "kot_rycerz_kuchenny_rekawice",
+   "nazwa": "Mitenki z Łańcucha",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw kuchenny z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 155,
+   "poziom": 5,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 3
+   },
+   "krok": {
+    "Strength": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "kuchenny",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_kuchenny/ekwipunek/ikony/kot_rycerz_kuchenny_rekawice_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_kuchenny_rekawice",
+   "nazwa_en": "Chain Mittens",
+   "ikona_roblox": "rbxassetid://113543997746626"
+  },
+  {
+   "id": "kot_rycerz_kuchenny_buty",
+   "nazwa": "Kapcie Pancerne",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw kuchenny z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 155,
+   "poziom": 5,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 3
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "kuchenny",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_kuchenny/ekwipunek/ikony/kot_rycerz_kuchenny_buty_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_kuchenny_buty",
+   "nazwa_en": "Armored Slippers",
+   "ikona_roblox": "rbxassetid://124151288569685"
+  },
+  {
+   "id": "kot_rycerz_mleczarz_helm",
+   "nazwa": "Hełm z Bańki na Mleko",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw mleczarz z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 275,
+   "poziom": 7,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 2,
+    "Constitution": 4
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mleczarz",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_mleczarz/ekwipunek/ikony/kot_rycerz_mleczarz_helm_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_mleczarz_helm",
+   "nazwa_en": "Milk Churn Helmet",
+   "ikona_roblox": "rbxassetid://107334633565203"
+  },
+  {
+   "id": "kot_rycerz_mleczarz_zbroja",
+   "nazwa": "Przeszywanica Babci",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw mleczarz z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 415,
+   "poziom": 7,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 5
+   },
+   "krok": {
+    "pancerz": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mleczarz",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_mleczarz/ekwipunek/ikony/kot_rycerz_mleczarz_zbroja_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_mleczarz_zbroja",
+   "nazwa_en": "Granny's Gambeson",
+   "ikona_roblox": "rbxassetid://124971004746966"
+  },
+  {
+   "id": "kot_rycerz_mleczarz_pas",
+   "nazwa": "Pas z Klamrą Patelni",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw mleczarz z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 185,
+   "poziom": 7,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 4
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mleczarz",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_mleczarz/ekwipunek/ikony/kot_rycerz_mleczarz_pas_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_mleczarz_pas",
+   "nazwa_en": "Pan Buckle Belt",
+   "ikona_roblox": "rbxassetid://124506297177033"
+  },
+  {
+   "id": "kot_rycerz_mleczarz_rekawice",
+   "nazwa": "Rękawice Szermiercze",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw mleczarz z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 205,
+   "poziom": 7,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 4
+   },
+   "krok": {
+    "Strength": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mleczarz",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_mleczarz/ekwipunek/ikony/kot_rycerz_mleczarz_rekawice_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_mleczarz_rekawice",
+   "nazwa_en": "Fencing Gloves",
+   "ikona_roblox": "rbxassetid://125737662139185"
+  },
+  {
+   "id": "kot_rycerz_mleczarz_buty",
+   "nazwa": "Buty Mleczarza",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw mleczarz z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 205,
+   "poziom": 7,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 4
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "mleczarz",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_mleczarz/ekwipunek/ikony/kot_rycerz_mleczarz_buty_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_mleczarz_buty",
+   "nazwa_en": "Milkman Boots",
+   "ikona_roblox": "rbxassetid://77090443095698"
+  },
+  {
+   "id": "kot_rycerz_giermek_helm",
+   "nazwa": "Hełm Giermka",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw giermek z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 390,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 3,
+    "Constitution": 5
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "giermek",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_giermek/ekwipunek/ikony/kot_rycerz_giermek_helm_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_giermek_helm",
+   "nazwa_en": "Squire Helmet",
+   "ikona_roblox": "rbxassetid://134622685415934"
+  },
+  {
+   "id": "kot_rycerz_giermek_zbroja",
+   "nazwa": "Kirys Giermka",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw giermek z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 585,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 6
+   },
+   "krok": {
+    "pancerz": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "giermek",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_giermek/ekwipunek/ikony/kot_rycerz_giermek_zbroja_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_giermek_zbroja",
+   "nazwa_en": "Squire Cuirass",
+   "ikona_roblox": "rbxassetid://99805311907812"
+  },
+  {
+   "id": "kot_rycerz_giermek_pas",
+   "nazwa": "Pas Giermka",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw giermek z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 260,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 5
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "giermek",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_giermek/ekwipunek/ikony/kot_rycerz_giermek_pas_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_giermek_pas",
+   "nazwa_en": "Squire Belt",
+   "ikona_roblox": "rbxassetid://82700036024027"
+  },
+  {
+   "id": "kot_rycerz_giermek_rekawice",
+   "nazwa": "Rękawice Giermka",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw giermek z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 295,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 5
+   },
+   "krok": {
+    "Strength": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "giermek",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_giermek/ekwipunek/ikony/kot_rycerz_giermek_rekawice_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_giermek_rekawice",
+   "nazwa_en": "Squire Gloves",
+   "ikona_roblox": "rbxassetid://122769246757560"
+  },
+  {
+   "id": "kot_rycerz_giermek_buty",
+   "nazwa": "Trzewiki Giermka",
+   "opis": "zbroja Wojownika puli Lv 1-10 (D-207 etap 3): zestaw giermek z arkusza Pawła, bryły na kota w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 295,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 5
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "giermek",
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_giermek/ekwipunek/ikony/kot_rycerz_giermek_buty_ikona.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "kot_rycerz_giermek_buty",
+   "nazwa_en": "Squire Boots",
+   "ikona_roblox": "rbxassetid://107552804944138"
+  }
+ ]
+}

@@ -86,7 +86,8 @@ class TestDanych(unittest.TestCase):
         # 29.11.2026 (D-182): pula to 10 broni i 40 zbroi zestawów Lasu (po 4 na slot i klasę); 2.12.2026 (D-207 etap 3):
         # + 5 mieczy Wojownika
         self.assertEqual(len([i for i in pula if D["przedmioty"][i]["slot"] == "Weapon"]), 15)
-        self.assertEqual(len(pula), 55)
+        # 2.12.2026 (D-207 etap 3, część 2): + 25 zbroi Wojownika (pula_wojownika_sklep.json, po 5 na slot)
+        self.assertEqual(len(pula), 80)
         self.assertEqual(sorted({D["przedmioty"][i]["klasa"] for i in pula}), ["mag", "wojownik", "zwiadowca"])
         for k in ("mag", "zwiadowca", "wojownik"):
             bronie = [i for i in D["klasy"][k]["wszystkie"] if D["przedmioty"][i]["slot"] == "Weapon"
@@ -108,6 +109,19 @@ class TestDanych(unittest.TestCase):
         self.assertIn("zwiad_luk_tropiciela", zal)
         self.assertEqual(sum(1 for i in zal if P[i]["slot"] == "Weapon"), 1)
 
+    def test_1w_zbroje_wojownika(self):
+        """2.12.2026 (D-207 etap 3, część 2): 25 zbroi Wojownika z puli (pula_wojownika_sklep.json) — po 5 na slot,
+        Lv 1/3/5/7/10 jak miecze zestawów, cena i statystyki rosną; zakłada się wyższy poziom tego samego stopnia."""
+        P = D["przedmioty"]
+        woj = [i for i, x in P.items() if x.get("pula") and x["klasa"] == "wojownik" and x["slot"] != "Weapon"]
+        self.assertEqual(len(woj), 25)
+        for slot in ("Helmet", "Chest", "Belt", "Gloves", "Boots"):
+            wl = sorted((i for i in woj if P[i]["slot"] == slot), key=lambda i: P[i]["poziom"])
+            self.assertEqual([P[i]["poziom"] for i in wl], [1, 3, 5, 7, 10], slot)
+            self.assertTrue(all(i in D["klasy"]["wojownik"]["wszystkie"] for i in wl), slot)
+        self.assertTrue(LK.czy_zalozyc(D, ["kot_rycerz_podworkowy_helm"], "kot_rycerz_giermek_helm"))
+        self.assertFalse(LK.czy_zalozyc(D, ["kot_rycerz_giermek_helm"], "kot_rycerz_targowy_helm"))
+
     def test_1a_aktualne(self):
         zle, _D, _p = DANE.aktualny()
         self.assertEqual(zle, [], "uruchom python -B swiat/kowal_proba/dane.py")
@@ -123,7 +137,8 @@ class TestDanych(unittest.TestCase):
         self.assertEqual(czesci_start, {"rycerz_nogawice", "zwiadowca_spodnie"})
         # 29.11.2026 (D-182): + 40 zbroi zestawów Lasu z puli Lv 1–10 (swiat/postacie/zestawy_sklep.json)
         # 2.12.2026 (D-207 etap 3): + 5 mieczy Wojownika z puli Lv 1–10 (bronie_klas_sklep.json)
-        self.assertEqual((len(D["przedmioty"]), len(D["czesci"])), (127, 8))
+        # 2.12.2026 (D-207 etap 3, część 2): + 25 zbroi Wojownika z puli Lv 1–10 (pula_wojownika_sklep.json)
+        self.assertEqual((len(D["przedmioty"]), len(D["czesci"])), (152, 8))
         self.assertEqual(sorted(startowe), sorted(DANE.ustawienia()["przedmioty"]), "stopień startowy = ustawienia kowala")
         for k, Kl in D["klasy"].items():
             self.assertEqual(Kl["przedmioty"], [i for i in Kl["wszystkie"] if D["przedmioty"][i]["nrStopnia"] == 0], k)

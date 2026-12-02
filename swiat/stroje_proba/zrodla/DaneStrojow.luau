@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 3f81eea2c394.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 568d0853a0af.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "3f81eea2c394"
+D.skrot = "568d0853a0af"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -234,7 +234,38 @@ D.klasy["wojownik"] = {
 		{
 			id = "pula",
 			nazwa = "broń Lv 1–10",
-			przedmioty = { "kot_rycerz_podworkowy_miecz", "kot_rycerz_targowy_miecz", "kot_rycerz_kuchenny_miecz", "kot_rycerz_mleczarz_miecz", "kot_rycerz_giermek_miecz" },
+			przedmioty = {
+				"kot_rycerz_podworkowy_miecz",
+				"kot_rycerz_targowy_miecz",
+				"kot_rycerz_kuchenny_miecz",
+				"kot_rycerz_mleczarz_miecz",
+				"kot_rycerz_giermek_miecz",
+				"kot_rycerz_podworkowy_buty",
+				"kot_rycerz_podworkowy_helm",
+				"kot_rycerz_podworkowy_pas",
+				"kot_rycerz_podworkowy_rekawice",
+				"kot_rycerz_podworkowy_zbroja",
+				"kot_rycerz_targowy_buty",
+				"kot_rycerz_targowy_helm",
+				"kot_rycerz_targowy_pas",
+				"kot_rycerz_targowy_rekawice",
+				"kot_rycerz_targowy_zbroja",
+				"kot_rycerz_kuchenny_buty",
+				"kot_rycerz_kuchenny_helm",
+				"kot_rycerz_kuchenny_pas",
+				"kot_rycerz_kuchenny_rekawice",
+				"kot_rycerz_kuchenny_zbroja",
+				"kot_rycerz_mleczarz_buty",
+				"kot_rycerz_mleczarz_helm",
+				"kot_rycerz_mleczarz_pas",
+				"kot_rycerz_mleczarz_rekawice",
+				"kot_rycerz_mleczarz_zbroja",
+				"kot_rycerz_giermek_buty",
+				"kot_rycerz_giermek_helm",
+				"kot_rycerz_giermek_pas",
+				"kot_rycerz_giermek_rekawice",
+				"kot_rycerz_giermek_zbroja",
+			},
 		},
 	},
 }
@@ -1837,6 +1868,256 @@ D.przedmioty["mag_kostur_ucznia"] = {
 	},
 }
 D.przedmioty["mag_kostur_ucznia"].segmenty = {}
+D.przedmioty["kot_rycerz_podworkowy_buty"] = {
+	nazwa = "Kalosze Dziadka",
+	slot = "Boots",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_podworkowy_buty",
+}
+D.przedmioty["kot_rycerz_podworkowy_buty"].segmenty = {}
+D.przedmioty["kot_rycerz_podworkowy_helm"] = {
+	nazwa = "Garnek po Zupie",
+	slot = "Helmet",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_podworkowy_helm",
+}
+D.przedmioty["kot_rycerz_podworkowy_helm"].segmenty = {}
+D.przedmioty["kot_rycerz_podworkowy_pas"] = {
+	nazwa = "Sznurek do Snopków",
+	slot = "Belt",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_podworkowy_pas",
+}
+D.przedmioty["kot_rycerz_podworkowy_pas"].segmenty = {}
+D.przedmioty["kot_rycerz_podworkowy_rekawice"] = {
+	nazwa = "Rękawice z Dziurawych Skarpet",
+	slot = "Gloves",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_podworkowy_rekawice",
+}
+D.przedmioty["kot_rycerz_podworkowy_rekawice"].segmenty = {}
+D.przedmioty["kot_rycerz_podworkowy_zbroja"] = {
+	nazwa = "Napierśnik z Tary",
+	slot = "Chest",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_podworkowy_zbroja",
+}
+D.przedmioty["kot_rycerz_podworkowy_zbroja"].segmenty = {}
+D.przedmioty["kot_rycerz_targowy_buty"] = {
+	nazwa = "Trepy z Podkową",
+	slot = "Boots",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_targowy_buty",
+}
+D.przedmioty["kot_rycerz_targowy_buty"].segmenty = {}
+D.przedmioty["kot_rycerz_targowy_helm"] = {
+	nazwa = "Durszlak Bojowy",
+	slot = "Helmet",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_targowy_helm",
+}
+D.przedmioty["kot_rycerz_targowy_helm"].segmenty = {}
+D.przedmioty["kot_rycerz_targowy_pas"] = {
+	nazwa = "Pas z Uprzęży",
+	slot = "Belt",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_targowy_pas",
+}
+D.przedmioty["kot_rycerz_targowy_pas"].segmenty = {}
+D.przedmioty["kot_rycerz_targowy_rekawice"] = {
+	nazwa = "Rękawice Ogrodnika",
+	slot = "Gloves",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_targowy_rekawice",
+}
+D.przedmioty["kot_rycerz_targowy_rekawice"].segmenty = {}
+D.przedmioty["kot_rycerz_targowy_zbroja"] = {
+	nazwa = "Kolczuga z Kapsli",
+	slot = "Chest",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_targowy_zbroja",
+}
+D.przedmioty["kot_rycerz_targowy_zbroja"].segmenty = {}
+D.przedmioty["kot_rycerz_kuchenny_buty"] = {
+	nazwa = "Kapcie Pancerne",
+	slot = "Boots",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_kuchenny_buty",
+}
+D.przedmioty["kot_rycerz_kuchenny_buty"].segmenty = {}
+D.przedmioty["kot_rycerz_kuchenny_helm"] = {
+	nazwa = "Kask z Kubła",
+	slot = "Helmet",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_kuchenny_helm",
+}
+D.przedmioty["kot_rycerz_kuchenny_helm"].segmenty = {}
+D.przedmioty["kot_rycerz_kuchenny_pas"] = {
+	nazwa = "Pas z Łańcucha Studni",
+	slot = "Belt",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_kuchenny_pas",
+}
+D.przedmioty["kot_rycerz_kuchenny_pas"].segmenty = {}
+D.przedmioty["kot_rycerz_kuchenny_rekawice"] = {
+	nazwa = "Mitenki z Łańcucha",
+	slot = "Gloves",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_kuchenny_rekawice",
+}
+D.przedmioty["kot_rycerz_kuchenny_rekawice"].segmenty = {}
+D.przedmioty["kot_rycerz_kuchenny_zbroja"] = {
+	nazwa = "Napierśnik z Patelni",
+	slot = "Chest",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_kuchenny_zbroja",
+}
+D.przedmioty["kot_rycerz_kuchenny_zbroja"].segmenty = {}
+D.przedmioty["kot_rycerz_mleczarz_buty"] = {
+	nazwa = "Buty Mleczarza",
+	slot = "Boots",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_mleczarz_buty",
+}
+D.przedmioty["kot_rycerz_mleczarz_buty"].segmenty = {}
+D.przedmioty["kot_rycerz_mleczarz_helm"] = {
+	nazwa = "Hełm z Bańki na Mleko",
+	slot = "Helmet",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_mleczarz_helm",
+}
+D.przedmioty["kot_rycerz_mleczarz_helm"].segmenty = {}
+D.przedmioty["kot_rycerz_mleczarz_pas"] = {
+	nazwa = "Pas z Klamrą Patelni",
+	slot = "Belt",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_mleczarz_pas",
+}
+D.przedmioty["kot_rycerz_mleczarz_pas"].segmenty = {}
+D.przedmioty["kot_rycerz_mleczarz_rekawice"] = {
+	nazwa = "Rękawice Szermiercze",
+	slot = "Gloves",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_mleczarz_rekawice",
+}
+D.przedmioty["kot_rycerz_mleczarz_rekawice"].segmenty = {}
+D.przedmioty["kot_rycerz_mleczarz_zbroja"] = {
+	nazwa = "Przeszywanica Babci",
+	slot = "Chest",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_mleczarz_zbroja",
+}
+D.przedmioty["kot_rycerz_mleczarz_zbroja"].segmenty = {}
+D.przedmioty["kot_rycerz_giermek_buty"] = {
+	nazwa = "Trzewiki Giermka",
+	slot = "Boots",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_giermek_buty",
+}
+D.przedmioty["kot_rycerz_giermek_buty"].segmenty = {}
+D.przedmioty["kot_rycerz_giermek_helm"] = {
+	nazwa = "Hełm Giermka",
+	slot = "Helmet",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_giermek_helm",
+}
+D.przedmioty["kot_rycerz_giermek_helm"].segmenty = {}
+D.przedmioty["kot_rycerz_giermek_pas"] = {
+	nazwa = "Pas Giermka",
+	slot = "Belt",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_giermek_pas",
+}
+D.przedmioty["kot_rycerz_giermek_pas"].segmenty = {}
+D.przedmioty["kot_rycerz_giermek_rekawice"] = {
+	nazwa = "Rękawice Giermka",
+	slot = "Gloves",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_giermek_rekawice",
+}
+D.przedmioty["kot_rycerz_giermek_rekawice"].segmenty = {}
+D.przedmioty["kot_rycerz_giermek_zbroja"] = {
+	nazwa = "Kirys Giermka",
+	slot = "Chest",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	strojKota = "kot_rycerz_giermek_zbroja",
+}
+D.przedmioty["kot_rycerz_giermek_zbroja"].segmenty = {}
 D.przedmioty["zwiad_kaptur_z_worka"] = {
 	nazwa = "Kaptur z Worka po Ziemniakach",
 	slot = "Helmet",

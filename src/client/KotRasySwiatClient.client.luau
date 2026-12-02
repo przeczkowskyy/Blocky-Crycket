@@ -219,8 +219,26 @@ end
 local okStroje, StrojeKota = pcall(function()
 	return require(RS:WaitForChild("Shared"):WaitForChild("StrojeKota", 5))
 end)
+-- agent Karola, 2.12 (D-207 etap 3–4): zbroje i hełmy Wojownika oraz poprawione kocie nakrycia głowy (kaptury
+-- Zwiadowcy, opaska) ubiera moduł pakietu przymierzalni Workspace/StrojeProba/Moduly/StrojeKotaWojownika — ten sam
+-- format i to samo API co StrojeKota (moduł Pawła bez zmian). Przedmiot, który ten moduł zna, bierzemy z niego;
+-- resztę z StrojeKota (po niej S.ukryjDodatkowo chowa włosy, których StrojeKota nie zna). Moduł szukany bez czekania;
+-- gdy dojdzie później, znacznik „#w” w napisie stroju przebuduje kota.
+local strojeWojownika: any = nil
+local function modulWojownika(): any
+	if strojeWojownika == nil then
+		local sp = workspace:FindFirstChild("StrojeProba")
+		local moduly = sp and sp:FindFirstChild("Moduly")
+		local m = moduly and moduly:FindFirstChild("StrojeKotaWojownika")
+		if m and m:IsA("ModuleScript") then
+			local ok, w = pcall(require, m)
+			strojeWojownika = if ok and type(w) == "table" and type(w.przedmioty) == "table" then w else false
+		end
+	end
+	return strojeWojownika or nil
+end
 local function napisStroju(gracz: Player?, klasa: string): string
-	if not (okStroje and gracz) then
+	if not gracz then
 		return ""
 	end
 	local k = KLASA_KOWALA[klasa]
@@ -228,14 +246,38 @@ local function napisStroju(gracz: Player?, klasa: string): string
 	local b = gracz:GetAttribute("StrojKotaProba")
 	-- surowy napis (tani — liczony co klatkę do porównania); znane id wybiera dopiero ubierz
 	return (if type(a) == "string" then a else "") .. "," .. (if type(b) == "string" then b else "")
+		.. (if modulWojownika() then ",#w" else "")
 end
 local function ubierz(s: any, gracz: Player?, klasa: string, skala: number)
 	s.stroj = napisStroju(gracz, klasa)
-	if not okStroje or s.stroj == "" or s.stroj == "," then
+	local W = modulWojownika()
+	if not (okStroje or W) or s.stroj == "" or s.stroj == "," then
 		return
 	end
-	for _, d in ipairs(StrojeKota.zalozListe(s.model, s.stroj, skala)) do
-		table.insert(s.czesci, d)
+	local ids = {}
+	for id in string.gmatch(s.stroj, "[^,%s]+") do
+		local zestaw = (W and W.zestaw(id)) or (okStroje and StrojeKota.zestawy[id])
+		if zestaw then
+			for _, cz in ipairs(zestaw) do
+				table.insert(ids, cz)
+			end
+		else
+			table.insert(ids, id)
+		end
+	end
+	for _, id in ipairs(ids) do
+		local nowe = {}
+		if W and W.ma(id) then
+			nowe = W.zaloz(s.model, id, skala)
+		elseif okStroje and StrojeKota.przedmioty[id] then
+			nowe = StrojeKota.zaloz(s.model, id, skala)
+			if W then
+				W.ukryjDodatkowo(s.model, id)
+			end
+		end
+		for _, d in ipairs(nowe) do
+			table.insert(s.czesci, d)
+		end
 	end
 end
 

@@ -47,6 +47,9 @@ KATALOG_BRONI = os.path.join(REPO, "swiat", "postacie", "bronie_klas_sklep.json"
 # 29.11.2026 (Paweł: „wgrajmy te nowe itemki do gry”, D-182; agent Pawła): zbroje zestawów Lasu z puli Lv 1–10 — trzeci
 # katalog w tym samym formacie (swiat/postacie/zestawy_sklep.py; liczby robocze), doklejany tak samo jak bronie puli
 KATALOG_ZESTAWOW = os.path.join(REPO, "swiat", "postacie", "zestawy_sklep.json")
+# 2.12.2026 (D-207 etap 3, agent Karola): zbroje Wojownika z puli Lv 1–10 (5 zestawów z arkuszy Pawła, bryły na kota
+# w swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau) — czwarty katalog w tym samym formacie, doklejany tak samo
+KATALOG_ZBROI_WOJOWNIKA = os.path.join(REPO, "swiat", "postacie", "pula_wojownika_sklep.json")
 STOPIEN_STARTOWY = "start"
 BAZAR = os.path.join(REPO, "swiat", "miasteczko_bazar")
 ZESTAWY_BOHATEROW = ("rycerz", "zwiadowca", "kot_mag")
@@ -74,9 +77,10 @@ def katalog_sklepu():
     if os.path.isfile(KATALOG_BRONI):
         with open(KATALOG_BRONI, encoding="utf-8") as f:
             KS["przedmioty"] = list(KS["przedmioty"]) + list(json.load(f)["przedmioty"])
-    if os.path.isfile(KATALOG_ZESTAWOW):
-        with open(KATALOG_ZESTAWOW, encoding="utf-8") as f:
-            KS["przedmioty"] = list(KS["przedmioty"]) + list(json.load(f)["przedmioty"])
+    for katalog_puli in (KATALOG_ZESTAWOW, KATALOG_ZBROI_WOJOWNIKA):
+        if os.path.isfile(katalog_puli):
+            with open(katalog_puli, encoding="utf-8") as f:
+                KS["przedmioty"] = list(KS["przedmioty"]) + list(json.load(f)["przedmioty"])
     return KS
 
 
@@ -596,6 +600,10 @@ def _luau(v, wciecie=1):
     jedna = "{ " + ", ".join(czesci) + " }" if czesci else "{}"
     if len(jedna) <= 110 and "\n" not in jedna:
         return jedna
+    # 2.12.2026: wcięcia tylko dla dwóch pierwszych poziomów — zbroje Wojownika (D-207) przesunęły moduł ponad limit
+    # Source 200 000 znaków; głębsze poziomy bez tabulatorów (ta sama tabela Luau, tekst o ok. 30 tys. znaków krótszy)
+    if wciecie > 2:
+        return "{" + chr(10) + "".join(c + "," + chr(10) for c in czesci) + "}"
     return "{\n" + "".join(tab + c + ",\n" for c in czesci) + "\t" * (wciecie - 1) + "}"
 
 

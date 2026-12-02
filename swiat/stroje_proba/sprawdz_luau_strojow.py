@@ -48,6 +48,7 @@ SET_ATTRIBUTE = {
     "Ubieranie.luau": {"model"},
     "OknoStrojow.luau": set(),
     "LogikaStrojow.luau": set(),
+    "StrojeKotaWojownika.luau": {"m"},          # atrybut Slot na własnym modelu przedmiotu (jak StrojeKota)
 }
 DESTROY = {
     "SerwerStrojow.server.luau": {"script.Parent"},
@@ -55,6 +56,7 @@ DESTROY = {
     "Ubieranie.luau": {"model", "d", "c"},
     "OknoStrojow.luau": {"d", "self.gui"},
     "LogikaStrojow.luau": set(),
+    "StrojeKotaWojownika.luau": {"dz", "stary", "f"},   # własne bryły stroju i folder StrojKota na kocie
 }
 ZAKAZANE_ZASOBY = ["rbxassetid://", "InsertService", "MarketplaceService", "GetAsync", "PostAsync", "http://",
                    "https://", "DataStoreService", "TeleportService"]
