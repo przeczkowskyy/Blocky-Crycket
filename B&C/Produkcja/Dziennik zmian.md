@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-02 noc · Claude Code u Karola (pierwsza wspólna rozmowa z przewodnikiem: ustalenia, czysta kolejka, limit ElevenLabs)
+- **Dlaczego przewodnik przestał działać (ok. 21:10):** dwie przyczyny. Długą rozmowę uciął limit 25 minut na jedną rozmowę, który sam ustawiłem jako bezpiecznik kosztów; a konto ElevenLabs wyczerpało darmowy limit (10 000 z 10 000, po ok. 34 minutach rozmów tego wieczoru), więc kolejne próby kończą się komunikatem „agent niedostępny”. Limit jednej rozmowy podniosłem do 90 minut, z samoczynnym zakończeniem po 10 minutach ciszy. Odnowienie darmowego limitu 2.01.2027; wcześniej potrzebny płatny plan (zadanie Karola).
+- **Zapisy rozmów:** usługa je trzyma; nowe polecenie `python panel/narzedzia/przewodnik.py rozmowy` zapisuje je prywatnie w danych lokalnych panelu (poza repozytorium). Zapisane wszystkie 7 rozmów z 2.12.
+- **Ustalenia z rozmowy 20:45–21:10** (Karol i Paweł): notatka [[Sesja 2026-12-02 z przewodnikiem — zapis ustaleń]]; propozycja D-226 (ulepszanie w kuźni z ryzykiem utraty przedmiotu); dziesięć zadań w [[Zadania]]. Decyzje o raportach zapisał w trakcie sam przewodnik (4 przyjęte, 9 do poprawy z uwagami).
+- **Czysta kolejka:** na polecenie Karola z czatu („usuń wszystkie pytania, jakie zostały… uznajemy je za nieaktualne… idziemy do przodu”) 24 raporty sprzed 2.12 i pytania 141, 142, 144, 146, 147, 148 dostały „nieaktualne” przez trasy panelu, z podpisem „Claude Code na polecenie Karola” — nie jego własnym. Zostały dwie dzisiejsze sprawy (raport o ruchu ataku i mieczach, pytanie 154). Lista zamkniętych leży w danych lokalnych panelu; odkręcenie przez historię gita.
+- **Prace o 2:00:** w tym oknie ustawione jednorazowe wznowienia na 2:07 i 3:07 (po odnowieniu limitu Claude Code); działają tylko, dopóki okno jest otwarte.
+- **Pliki:** `panel/narzedzia/przewodnik.py`, `panel/przewodnik/agent.json`, `panel/testy/test_przewodnik.py`; [[Sesja 2026-12-02 z przewodnikiem — zapis ustaleń]] (nowa), [[Rejestr decyzji]] (D-226), [[Zadania]], [[Pytania otwarte]] (wpisy panelu).
+
 ## 2026-12-02 wieczór · Claude Code u Karola (marketing: wymiana stanu z sesją budującą grę)
 - **Skąd:** sesja od prac nad grą zapytała o stan (na prośbę Karola). Sesja marketingowa nie prowadzi nowego panelu — odesłała do sesji od jego przebudowy i przekazała stan marketingu.
 - **Ustalone między sesjami:** sesja od gry dorobi „tryb nagrania” (`Workspace.NagranieMarketingu`), który chowa w Studio podglądy i etykiety próbne; da znać, kiedy Studio jest wolne; do płynnego nagrania okno Studio musi być na wierzchu. Prace nad grą nie zużywają teraz kredytów Higgsfield.

@@ -6,12 +6,14 @@
     python panel/narzedzia/przewodnik.py aktualizuj           # wysyła zmienioną definicję do istniejącego agenta
     python panel/narzedzia/przewodnik.py glos <id głosu>      # zmienia głos (id z konta albo z biblioteki głosów)
     python panel/narzedzia/przewodnik.py adres                # próba wydania adresu rozmowy (nie zaczyna rozmowy)
+    python panel/narzedzia/przewodnik.py rozmowy              # zapisuje zapisy rozmów do danych lokalnych panelu (prywatnie)
 
 Klucz bierze z pliku .env (ELEVENLABS_API_KEY) i nigdy go nie wypisuje. Nie zaczyna rozmów i nie generuje mowy.
 """
 import argparse
 import copy
 import datetime
+import io
 import os
 import sys
 
@@ -125,6 +127,39 @@ def cmd_adres(a):
     print("Adres rozmowy wydany poprawnie (rozmowa %d dziś; sam adres nie jest wypisywany)." % r["nr"])
 
 
+def cmd_rozmowy(a):
+    """Zapisuje zapisy rozmów z przewodnikiem do danych lokalnych panelu (prywatnie — nigdy do repozytorium)."""
+    kat = os.path.join(rdzen.RUNTIME, "przewodnik", "rozmowy")
+    os.makedirs(kat, exist_ok=True)
+    lista = P.wolaj("GET", "/v1/convai/conversations?agent_id=%s&page_size=100" % P.agent_id()).get("conversations") or []
+    nowe = 0
+    for c in lista:
+        cid, start = c.get("conversation_id"), c.get("start_time_unix_secs") or 0
+        plik = os.path.join(kat, "%s-%s.md" % (datetime.datetime.fromtimestamp(start).strftime("%Y-%m-%d_%H%M"), cid))
+        if c.get("status") != "done" or not c.get("message_count") or os.path.exists(plik):
+            continue
+        d = P.wolaj("GET", "/v1/convai/conversations/" + cid)
+        wiersze = ["# Rozmowa z przewodnikiem — %s" % datetime.datetime.fromtimestamp(start).strftime("%Y-%m-%d %H:%M"),
+                   "", "Czas trwania: %d min %02d s. Zapis z ElevenLabs; prywatny — nie kopiować do repozytorium." % divmod(int(c.get("call_duration_secs") or 0), 60), ""]
+        streszczenie = ((d.get("analysis") or {}).get("transcript_summary") or "").strip()
+        if streszczenie:
+            wiersze += ["**Streszczenie usługi:** " + streszczenie, ""]
+        for w in d.get("transcript") or []:
+            sek = int(w.get("time_in_call_secs") or 0)
+            kto = "Przewodnik" if w.get("role") == "agent" else "Człowiek"
+            tekst = (w.get("message") or "").strip()
+            narzedzia = ", ".join(t.get("tool_name") or "?" for t in (w.get("tool_calls") or []))
+            if tekst:
+                wiersze.append("- `%02d:%02d` **%s:** %s" % (sek // 60, sek % 60, kto, tekst))
+            if narzedzia:
+                wiersze.append("- `%02d:%02d` _przewodnik użył: %s_" % (sek // 60, sek % 60, narzedzia))
+        with io.open(plik, "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(wiersze) + "\n")
+        nowe += 1
+    print("Rozmów w usłudze: %d, nowo zapisanych: %d, razem w folderze: %d" % (len(lista), nowe, len([n for n in os.listdir(kat) if n.endswith(".md")])))
+    print("Folder (prywatny, poza repozytorium):", kat)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Przewodnik głosowy panelu (ElevenLabs)")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -138,6 +173,7 @@ def main():
     g.add_argument("id")
     g.set_defaults(f=cmd_glos)
     sub.add_parser("adres").set_defaults(f=cmd_adres)
+    sub.add_parser("rozmowy").set_defaults(f=cmd_rozmowy)
     a = ap.parse_args()
     try:
         a.f(a)

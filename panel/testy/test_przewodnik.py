@@ -117,7 +117,8 @@ class TestPrzewodnik(unittest.TestCase):
         agent = d["conversation_config"]["agent"]
         self.assertEqual(agent["language"], "pl")
         self.assertTrue(d["platform_settings"]["auth"]["enable_auth"], "agent musi wymagać adresu z podpisem")
-        self.assertLessEqual(d["conversation_config"]["conversation"]["max_duration_seconds"], 1800)
+        self.assertLessEqual(d["conversation_config"]["conversation"]["max_duration_seconds"], 7200)
+        self.assertGreater(d["conversation_config"]["turn"]["silence_end_call_timeout"], 0, "zapomniana rozmowa ma się sama kończyć")
         with io.open(os.path.join(PANEL, "static", "v2", "v2.js"), encoding="utf-8") as f:
             ekran = f.read()
         blok = ekran[ekran.index("const NARZEDZIA = {"):ekran.index("window.bcNarzedziaPrzewodnika")]

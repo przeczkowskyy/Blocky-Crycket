@@ -1359,3 +1359,11 @@ Gra: wspolne
 - **Podpis decyzji w rozmowie we dwóch:** decyzję wypowiedzianą głosem zapisuje przeglądarka osoby, u której działa przewodnik, i ona ją podpisuje — przewodnik nie rozróżnia głosów. Każdy może zamiast tego kliknąć własny przycisk i podpisać sam.
 - **Wygląd:** Karol wstrzymuje dalsze zmiany wyglądu panelu („na razie nad UI się zatrzymamy”).
 - Uwaga agenta (D-114): **zgadzam się** — wspólna rozmowa w panelu domyka to, po co powstał przewodnik (decyzje obu osób w jednym miejscu), a zamrożenie wyglądu to to, co proponowałem przy D-223. Do wiadomości: połączenie głosowe jest bezpośrednie, bez serwera pośredniczącego — w rzadkich sieciach może się nie zestawić; wtedy trzeba będzie dodać pośrednika (płatny po przekroczeniu darmowego progu). Rozwija D-223 i D-224.
+
+### D-226 Kuźnia: ulepszanie z ryzykiem utraty przedmiotu, w jednym oknie z wykuwaniem
+💡 propozycja · gra / kuźnia · 2026-12-02 · źródło: [[Sesja 2026-12-02 z przewodnikiem — zapis ustaleń]] (Karol i Paweł w rozmowie z przewodnikiem, ok. 20:52–20:56) · zaproponowali: Paweł i Karol 2026-12-02
+- **Jedno miejsce:** wykuwanie i ulepszanie są u Kowala, w jednym oknie; z boku strzałka (zakładka) przełącza między nimi z animacją przejścia.
+- **Ulepszanie:** gracz wkłada przedmiot i wybiera, o ile stopni rzadkości chce go podnieść naraz (nawet ze zwykłego do legendarnego); im większy skok, tym mniejsza szansa. Kosztuje Rybki. Wynik pokazuje animacja koła.
+- **Ryzyko:** nieudana próba oznacza utratę przedmiotu („duże ryzyko, duża nagroda”); najbezpieczniejszy jest jeden stopień. Padł też pomysł osobnego przedmiotu, który chroni przed utratą — bez rozstrzygnięcia.
+- **Kto:** okno i logikę losowania robi Paweł (kuźnię prowadzi on).
+- Uwaga agenta (D-114): **zgadzam się z poprawką** — ryzyko daje emocje i powód do zbierania przedmiotów, ale utrata przedmiotu u dzieci łatwo kończy się wyjściem z gry; proponuję od pierwszej wersji przedmiot ochronny albo jawny procent szansy przed kliknięciem. Zastępuje otwarte szczegóły kuźni z pytań 146–148 (zamknięte 2.12 jako nieaktualne).
