@@ -1,0 +1,6 @@
+{
+ "kto": "Karol",
+ "czas": "2026-12-02T20:49:54+01:00",
+ "wartosc": "do_poprawy",
+ "komentarz": "Bariery działają, ale trzeba dopracować ogrodzenia mapy, aby gracz nie widział pustki ani lewitującej mapy, na przykład patrząc w prawo po wyjściu poza bramę miasta."
+}
