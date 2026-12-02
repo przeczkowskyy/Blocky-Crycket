@@ -970,6 +970,7 @@ Dopisek z 2026-11-25 (Karol): ekran ładowania trzeba poprawić już teraz, bo p
 **Odpowiedź:**
 - Claude Code (2026-11-25, z sesji głównej 21:54): Paweł i Karol: Blocky znika z tytułu — gra jest o kotach, a w nowej nazwie ma być „Cat”, słowo dobrze indeksujące się w Roblox (Paweł); warianty zaproponuje agent, wybiorą Karol i Paweł (propozycja D-148). O napisie na ekranie ładowania i o Blockym w lore nie rozmawiano. Zapis agenta z rozmowy.
 - Claude Code u Karola (2026-11-25): pięć propozycji nazw jest w [[Nazwa gry — propozycje z „Cat” (propozycja)]]: Cat Training Legends (rekomendacja agenta), Cat Training Simulator, Become the Strongest Cat, Cat Training RPG, Train Your Cat Hero. Wybierają Karol i Paweł; do tego czasu ekran ładowania zostaje bez zmian.
+- Claude Code u Pawła (2026-12-01, pytanie Pawła „jak powinna się nazywać gra z aktualnymi mechanikami”): propozycje z 25.11 stały na treningu, który wypadł (D-192), więc są nieaktualne. Pomiar wyszukiwarki Roblox 1.12 ok. 21:20: „forge” to gorące hasło (The Forge 20 tys. graczy, +1 Bow Forge 3,3 tys., +1 Gun Forge 2,8 tys., Endless Forge 1,2 tys., +1 Loot To Forge 0,8 tys.); „cat” z czymkolwiek zajmuje Warrior Cats (4,1 tys.); „cat forge”, „cat loot”, „cat dungeon” są wolne. Nowe propozycje agenta: **Cat Forge** (rekomendacja; na Roblox np. „[⚔️ RPG] Cat Forge 🐾”), Forge Your Cat Hero (do testu A–B), Cat Loot Legends, Cat Heroes RPG. Warunek: „Forge” w nazwie tylko, jeśli kuźnia z losowaniem zostaje sercem gry (propozycja Pawła z 1.12, pytanie 145) i gracz wykuwa coś w pierwszych minutach; ikona nie może przypominać The Forge. Paweł dopytał o „RNG” i „+1” (pomiar 1.12 ok. 21:35): „RNG” należy do Sol's RNG (53,6 tys.), średnie gry mają 1–2,5 tys., a Forge RNG, Loot RNG i Weapons RNG istnieją z 0 graczy; „+1 … Forge” to świeży trend (+1 Bow Forge 3,3 tys., +1 Gun Forge 2,8 tys., +1 Sword Forge 1,2 tys., +1 Loot To Forge 0,8 tys.). Zdanie agenta: „+1” tylko z prawdziwą mechaniką +1 (inaczej wprowadza w błąd i obiecuje inny gatunek); „RNG” jako dopisek w nawiasie, nie rdzeń nazwy, np. „[🎲 RNG] Cat Forge 🐾”. Przykłady z RNG sprawdzone 1.12 (żadna gra z tymi słowami na górze wyników): Cat Forge RNG, Meow Forge, Cat Loot RNG, Cat Knight RNG, Cat Hero RNG, Meow RNG, Paw RNG, Purr RNG, Whisker RNG; ulubione agenta: „Cat Forge RNG” i „[🎲 RNG] Meow Forge”.
 
 ## 98. Karol: mistrz gier i leśne jajo — podpięcie u Ciebie
 - Okno mistrza gier działa (D-053): nagrody wypłaca dziś testowe „przyznaj” Twojego stanu gracza, a płatny rzut odmawia, bo źródła „MistrzGier” nie ma w `DaneStanu.wydatki.zrodla`.
@@ -1520,6 +1521,7 @@ Gra: bc
 
 Szczegóły: pełne liczby (wartości szczęścia składników, szanse rzadkości, przedziały statystyk, zaklęcia) w [[Kuźnia i enchanter — dane i balans (propozycja)]]; to pytania 2–5 z [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]] i poprawki 1–2 z sekcji „Zdanie agenta Karola” tej notatki. Zdanie agenta (D-114): (a) — liczby robocze, do zmiany po pierwszej próbie z graczami; koszt w Rybkach jest konieczny, bo po zniknięciu sklepu Rybki nie miałyby ujścia (D-097).
 Dopisek z 2026-12-01 (agent Karola, po przeglądzie liczb): jedno założenie więcej do pracy — **składniki z niższej krainy niż token liczą połowę szczęścia** (np. Serce gaju przy tokenie Dżungli daje 6 zamiast 12). Bez tego gracz z Dżungli nabija 52% Epic i 8% Legendary na łatwym Strażniku Gaju co dwie minuty. Jeden mnożnik w ustawieniach, do zmiany po próbie z graczami.
+Dopisek z 2026-12-01 (Paweł na czacie z agentem): w slocie stos **do 16 sztuk jednego składnika**, a łącznie na jedno wykucie dalej najwyżej 16 — „można dać 16 itemów jednego rodzaju, ale ogólnie na forge maks 16”. Wpisane w okno (`KuzniaDane.NA_SLOT = 16`); czeka na zdanie Karola razem z resztą tego pytania. Uwaga agenta (D-114): zgoda — wymóg „różnych składników” niczego nie dawał, bo i tak liczy się suma szczęścia; łączny limit 16 nadal blokuje nabijanie szczęścia słabym łupem.
 **Odpowiedź:**
 - Claude Code na polecenie Karola (2026-12-02): nieaktualne — czysta kolejka po przejściu na nowy panel — polecenie Karola z czatu 2.12.2026 („uznajemy je za nieaktualne, idziemy do przodu”).
 
@@ -1542,6 +1544,7 @@ Gra: bc
 
 Szczegóły: tabela zaklęć i liczby robocze w [[Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01)]], sekcja „Propozycja Pawła dla agenta Karola”. Okno enchantera pokazuje już wersję (a) na atrapie. Zdanie agenta Pawła (D-114): (c) — pełna lista to 33 warianty do balansu przed premierą.
 Dopisek z 2026-12-01 (agent Karola): Karol na czacie 1.12 ok. 20:50: „Wszystko to co robi Paweł akceptuję i są na gicie. On zajmuje się kuźnią i wykuwaniem przedmiotów” — kuźnię i enchantera prowadzi dalej Paweł ze swoim agentem; wariantu w tym pytaniu Karol wprost nie wybrał, więc rozstrzyga Paweł (odpowiedź w panelu albo wpis jego agenta).
+Dopisek z 2026-12-02 (agent Pawła): enchanter działa już na serwerze, więc losuje tylko zaklęcia, które zna silnik walki (Jad, Ogień), z rzadkością serwera; okno pokazuje je z listy Pawła (ikona, nazwa), tier z rzadkości (Common I, Rare II, Epic i wyżej III) i prawdziwą szansę z walki. Reszta listy Pawła (Sharpness, Frost, Lifesteal…) wejdzie, gdy silnik dostanie te efekty — to część tego pytania.
 **Odpowiedź:**
 - Claude Code na polecenie Karola (2026-12-02): nieaktualne — czysta kolejka po przejściu na nowy panel — polecenie Karola z czatu 2.12.2026 („uznajemy je za nieaktualne, idziemy do przodu”).
 
@@ -1618,4 +1621,50 @@ Rozstrzyga: D-222
 
 Szczegóły: agent Karola robi to razem z bronią i zbrojami Wojownika na kocie (plan kotów, etap 3) — klipy z kodu, liczby walki bez zmian.
 **Odpowiedź:**
+- Paweł (2026-12-02, czat z agentem; zapisał agent): „okej” — zgoda na (a); listę rodzajów dla nowych broni setów (maczeta, szabla, młot, proca, wędka, kij do selfie, berło…) ustala Karol. Status D-222 zmienia się w panelu.
 
+## 155. Karol: bazar — mag i zbrojmistrz nie wołają „Shop”
+- Przy E u maga pakiet bazaru woła `OknoMiejsca` i dodatkowo `HUDButtonPressed("Shop")` (`hud = "Shop"` w `DaneBazaru` dla `sklep_magiczny` i `zbrojownia`), a „Shop” w HUD to dziś sklep za Robuxy — otwierał się razem z enchanterem.
+- Agent Pawła dał osłonę po stronie okna (`SklepRobuxClient` ignoruje „Shop” tuż po tych miejscach).
+- Do wyboru: (a) Karol usuwa `hud = "Shop"` u maga i zbrojmistrza, osłona zostaje jako zabezpieczenie; (b) zostaje sama osłona.
+Gra: bc
+
+Szczegóły: plik `swiat/miasteczko_bazar_gra/zrodla/DaneBazaru.luau` (wiersze z `hud = "Shop"`), logika w `KlientBazaru.client.luau` → `otworzOkno`. Zdanie agenta Pawła: (a) — dane mówią wtedy prawdę, a wagon handlarza (D-202) dostanie własne miejsce z `hud = "Shop"`.
+**Odpowiedź:**
+
+## 156. Karol: gdzie w kuźni przycisk UPGRADE?
+- Chciałeś zostawić ulepszanie przedmiotów (dawne okno kowala); dziś to mały przycisk UPGRADE w lewym górnym rogu okna kuźni.
+- Paweł nie ma pomysłu, gdzie go lepiej umieścić — pyta Ciebie.
+- Do wyboru: (a) zostaje jak jest; (b) trzecia zakładka obok WEAPONS / ARMOR; (c) pole w menu kołowym przedmiotu (obok SELL / ENCHANT); (d) inaczej.
+Gra: bc
+
+Szczegóły: przycisk otwiera `OknoKowalaClient` (ulepszanie +1…+5 i rozbiórka, D-214 „osobna zakładka”). Zdanie agenta Pawła (D-114): (c) — ulepsza się konkretny przedmiot, więc akcja na przedmiocie jest najkrótszą drogą, a okno kuźni zostaje czyste.
+**Odpowiedź:**
+
+## 157. Paweł: sety epickie, legendarne i Unique — od czego zacząć?
+- Propozycja: w Bagnie set epicki i legendarny na klasę (maks. Legendary), w Dżungli to samo plus po dwa sety Unique z animacjami — razem 18 setów.
+- Do wyboru: (a) wszystko naraz; (b) najpierw 3 legendy Bagna i po 1 Unique na klasę; (c) najpierw pasywki w drzewku i premie setów w silniku, modele potem.
+- Bagno, zwykłe sety: nowe na klasę (78 przedmiotów) czy gotowe wspólne zestawy Bagna z bronią klasy (33)?
+Gra: bc
+
+Szczegóły: [[Sety epickie, legendarne i Unique — Bagno i Dżungla (propozycja)]]. Zdanie agenta Pawła (D-114): (c), potem (b) — dziś żadnej pasywki klasy nie da się zdobyć w drzewku, wybór slotów nie trafia do walki, a silnik nie zna premii setów, więc Unique dałyby same statystyki. Modele przedmiotów są Karola (pytanie 93).
+Dopisek z 2026-12-02 (agent Pawła, prośba Pawła o sety Dżungli 3 + 1 + 1): w notatce jest pełna Dżungla — 3 zwykłe sety na klasę wokół gotowych broni, epicki = dzisiejsze złote zestawy (Słońce, Jaguar, Kapłan Słońca, już w grze), legendarny jak wcześniej; ok. 65 nowych przedmiotów albo 20 w tańszym wariancie (zwykłe = wspólne zestawy D-173 z gotowymi ikonami).
+Dopisek z 2026-12-02 wieczorem (Paweł): paczka dla agenta Karola z arkuszami Bagna, Dżungli (wojownik i mag poprawione przez Pawła w Gemini) i trzech Unique (Smoczy Rycerz Burzy, Ninja Księżycowego Cienia, Kosmiczny Arcykot) oraz zleceniem z uwagami do efektów — `assets/refs/paczka_karol_sety_2026-12-02/ZLECENIE.md`. Karol: zgoda i kolejność?
+**Odpowiedź:**
+
+## 158. Karol: amulet, pierścień, talizman — skąd i kiedy?
+- W EQ są sloty Amulet, Ring i Trinket, ale w katalogu nie ma ani jednego takiego przedmiotu, a kuźnia ich nie wykuwa.
+- Paweł 2.12: na razie sloty zostają zamknięte (puste) do decyzji z Tobą.
+- Do wyboru: (a) biżuteria jako łup ze Strażników krain (po jednym amulecie, pierścieniu, talizmanie na krainę); (b) biżuteria w kuźni z osobnego składnika; (c) sloty ukryte do aktualizacji.
+Gra: bc
+
+Szczegóły: sloty w oknie ekwipunku (`src/gui/EquipmentPanel.model.json`), sloty kuźni w `swiat/kuznia/ustawienia.json` (`sloty` — bez biżuterii). Zdanie agenta Pawła (D-114): (a) — powód, żeby wracać do Strażników, bez nowych zasad w kuźni.
+**Odpowiedź:**
+
+## 159. Karol: Kot-Mag z rękawicami i butami?
+- Kot-Mag dziś nie ma na ciele slotów rękawic, butów ani drugiej ręki (`swiat/postacie/EKWIPUNEK.md` §3), a sety Maga w Lesie, Bagnie i Dżungli mają rękawice i buty.
+- Do wyboru: (a) Mag dostaje rękawice i buty na modelu; (b) te części Maga zostają tylko w EQ (statystyki bez wyglądu); (c) sety Maga bez rękawic i butów.
+Gra: bc
+
+Szczegóły: arkusze w `assets/refs/paczka_karol_sety_2026-12-02/`. Zdanie agenta Pawła (D-114): (a) — część setu, której nie widać na kocie, gracz odbiera jako „pustą”; buty i rękawice to dwie z pięciu części setu.
+**Odpowiedź:**
