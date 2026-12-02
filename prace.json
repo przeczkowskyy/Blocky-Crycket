@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-02T20:54:03+01:00",
+ "aktualizacja": "2026-12-02T21:05:08+01:00",
  "prace": [
   {
    "id": "bronie-wojownika",
    "tytul": "Ruchy ataku według rodzaju broni i miecze Wojownika na kocie (D-222, D-207 etap 3)",
    "stan": "w_toku",
-   "etap": "Próba w Play: 7 walk według broni",
+   "etap": "Gotowe: próby, raport w panelu",
    "start": "2026-12-02T20:02:09+01:00",
    "koniec_szacowany": "2026-12-03T00:02:09+01:00",
-   "aktualizacja": "2026-12-02T20:46:11+01:00",
+   "aktualizacja": "2026-12-02T21:05:08+01:00",
    "obszary": [
     "swiat/test_walki2/**",
     "swiat/postacie/kot_*.py",
