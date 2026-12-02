@@ -166,7 +166,7 @@ function zbuduj(d) {
 function obrecz(m) {
   const klocki = ["karol", "pawel", "razem", "raporty"].map((o) => new Array(m.licz[o] + 1).join('<i style="--k:' + KOLOR_OSOBY[o] + '"></i>')).join("");
   return '<div class="licznik-spraw"><div class="bloki-glowa"><div class="licz h">' + m.sprawy.length + "</div><span>" +
-    odmiana(m.sprawy.length, "sprawa czeka", "sprawy czekają", "spraw czeka") + '</span></div><div class="bloki" aria-hidden="true">' + klocki + "</div></div>";
+    odmiana(m.sprawy.length, "sprawa czeka", "sprawy czekają", "spraw czeka") + '</span></div><div class="bloki' + (m.sprawy.length > 40 ? " duzo" : "") + '" aria-hidden="true">' + klocki + "</div></div>";   // przy długiej kolejce klocki są mniejsze
 }
 function opisObreczy(m) {
   return '<ul class="obrecz-opis tylko-duzy">' + ["karol", "pawel", "razem", "raporty"].filter((o) => m.licz[o]).map((o) =>
@@ -699,7 +699,15 @@ window.bcSymulujMowe = (tekst) => naMowe({ tekst: String(tekst), koncowy: true }
 // ---------------------------------------------------------------- przewodnik głosowy (ElevenLabs): prowadzi po całym panelu
 // Agent mówi i słucha w usłudze ElevenLabs, a ekranem steruje narzędziami poniżej. Zapis decyzji zawsze przechodzi
 // przez kartę odliczania (zaplanuj) i dostaje podpis osoby przy tej przeglądarce — agent niczego nie podpisuje.
-const ja = () => (stan.m && stan.m.ja && stan.m.ja.kto) || "Ty";
+const CHMURA = window.BC_CHMURA === true;                        // podgląd w chmurze: mały serwer zna osobę (ciasteczko) i wydaje adres rozmowy
+const ktoWChmurze = () => { try { return decodeURIComponent((document.cookie.match(/(?:^|; )bc_kto=([^;]*)/) || [])[1] || ""); } catch (err) { return ""; } };
+async function chmura(sciezka, wyslij) {
+  const r = await fetch(sciezka, { method: wyslij ? "POST" : "GET", cache: "no-store", credentials: "same-origin" });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.blad || "Serwer panelu w chmurze odpowiedział błędem " + r.status + ".");
+  return d;
+}
+const ja = () => (CHMURA && ktoWChmurze()) || (stan.m && stan.m.ja && stan.m.ja.kto) || "Ty";
 const dzienSlowami = (d) => DNI_PELNE[d.getDay()] + " " + d.getDate() + " " + MIESIACE[d.getMonth()];
 function trescSprawy(i) {
   const m = stan.m, s = m.sprawy[i];
@@ -816,7 +824,7 @@ async function przewodnikStart() {
   Object.assign(stan.przew, { agent: "", ty: "", wyciszony: false });
   ustawSilnikMowy(() => Promise.resolve(false));                // w rozmowie z przewodnikiem dawny głos milczy
   try {
-    const r = await api("/api/przewodnik/rozmowa", { metoda: "POST", cialo: {}, czas: 20000 });
+    const r = CHMURA ? await chmura("/api/przewodnik/rozmowa", true) : await api("/api/przewodnik/rozmowa", { metoda: "POST", cialo: {}, czas: 20000 });
     await przewodnik.start({ adres: r.signed_url, zmienne: zmienne, narzedzia: NARZEDZIA,
       naTryb: () => { rysujDok(); },
       naWypowiedz: (w) => {
@@ -841,7 +849,7 @@ async function przewodnikStart() {
 }
 function przelaczPrzewodnika() { if (przewodnik.aktywny()) przewodnik.stop(); else przewodnikStart(); }
 async function wczytajPrzewodnika() {
-  const s = STATYCZNY ? null : await pobierz("/api/przewodnik");
+  const s = CHMURA ? await chmura("/api/przewodnik").catch(() => null) : STATYCZNY ? null : await pobierz("/api/przewodnik");
   Object.assign(stan.przew, { dostepny: !!(s && s.dostepny), powod: (s && s.powod) || "" });
   rysujDok();
   if (stan.m) rysujPlansze();
@@ -853,7 +861,7 @@ function rysujPasek(d) {
   const lista = ((d.konf || {}).gry || {}).lista || [];
   $("gry").innerHTML = [{ id: "wszystkie", nazwa: "Wszystko" }].concat(lista.filter((g) => g.stan === "aktywna" || g.id === stan.gra)).map((g) =>
     '<button type="button" data-gra="' + e(g.id) + '" aria-pressed="' + (g.id === stan.gra) + '">' + e(g.nazwa) + "</button>").join("");
-  const ja = (d.ja || {}).kto || "", obecni = ((d.obec || {}).panel || []).filter((o) => o.kto && o.kto !== ja).slice(0, 3);
+  const ja = (CHMURA && ktoWChmurze()) || (d.ja || {}).kto || "", obecni = ((d.obec || {}).panel || []).filter((o) => o.kto && o.kto !== ja).slice(0, 3);
   $("ludzie").innerHTML = (ja ? '<div class="osoba"><i class="awatar">' + e(inicjal(ja)) + "</i><span><strong>" + e(ja.split(" ")[0]) + "</strong> · tutaj</span></div>" : "") +
     obecni.map((o) => '<div class="osoba"><i class="awatar" style="--pierscien:var(--fiolet)">' + e(inicjal(o.kto)) + "</i><span><strong>" + e(String(o.kto).split(" ")[0]) + "</strong> · w panelu</span></div>").join("");
   $("tryb-czytania").hidden = !STATYCZNY;

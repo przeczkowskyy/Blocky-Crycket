@@ -74,6 +74,16 @@ class TestLekkiEksport(unittest.TestCase):
             self.assertFalse(os.path.isdir(os.path.join(self.cel, "api", "raporty", rid)), rid)
         self.assertEqual(w["pliki"], sum(len(n) for _, _, n in os.walk(self.cel)))
 
+    def test_wersja_dla_chmury_ma_znacznik(self):
+        eksport_v2.eksportuj(self.cel, pelne=self.pelne)
+        with open(os.path.join(self.cel, "tryb.js"), encoding="utf-8") as f:
+            self.assertNotIn("BC_CHMURA", f.read())               # zwykły lekki eksport nie pyta żadnego serwera
+        eksport_v2.eksportuj(self.cel, pelne=self.pelne, chmura=True)
+        with open(os.path.join(self.cel, "tryb.js"), encoding="utf-8") as f:
+            tryb = f.read()
+        self.assertIn("window.BC_CHMURA = true;", tryb)
+        self.assertIn("window.BC_BEZ_STAREGO = true;", tryb)
+
     def test_ponowny_eksport_czysci_folder(self):
         _plik(os.path.join(self.cel, "stary_plik.txt"))
         eksport_v2.eksportuj(self.cel, pelne=self.pelne)

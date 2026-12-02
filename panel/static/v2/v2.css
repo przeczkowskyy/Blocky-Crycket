@@ -599,6 +599,8 @@ body.z-dokiem .plansza { padding-bottom: calc(var(--dok-wys) + 18px); }
 .bloki-glowa span { font: 700 15px/1.2 var(--f-tekst); color: var(--tekst); padding-bottom: 4px; }
 .bloki { display: grid; grid-template-columns: repeat(auto-fill, 18px); gap: 5px; }
 .bloki i { height: 18px; border-radius: 5px; background: var(--k); box-shadow: 0 0 12px color-mix(in srgb, var(--k) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.55); animation: zapal 0.55s var(--krzywa) backwards; }
+.bloki.duzo { grid-template-columns: repeat(auto-fill, 11px); gap: 4px; }
+.bloki.duzo i { height: 11px; border-radius: 3px; }
 .bloki i:nth-child(2n) { animation-delay: 0.08s; }
 .bloki i:nth-child(3n) { animation-delay: 0.16s; }
 .bloki i:nth-child(5n) { animation-delay: 0.26s; }
@@ -612,7 +614,11 @@ body.z-dokiem .plansza { padding-bottom: calc(var(--dok-wys) + 18px); }
 .obrecz-opis { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .dzis-prawa { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "nowe nowe" "teraz pilne"; align-items: end; gap: 12px 18px; }
 .dzis-prawa > .modul:nth-child(1) { grid-area: teraz; }
-.dzis-prawa > .modul:nth-child(2) { grid-area: nowe; align-self: stretch; min-height: 0; }
+.dzis-prawa > .modul:nth-child(2) { grid-area: nowe; align-self: stretch; min-height: 84px; }
+/* praca w toku na kaflu: jedna linia, żeby długi tytuł nie zabierał miejsca zdjęciom */
+.pokoj .teraz:not(.duze) { padding: 8px 10px; }
+.pokoj .teraz:not(.duze) .kadr { width: 56px; height: 40px; }
+.pokoj .teraz:not(.duze) .opis-t b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dzis-prawa > .licznik-rzad { grid-area: pilne; }
 .tasma-zdjec { flex: 1; min-height: 0; grid-template-columns: 1.7fr 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
 .tasma-zdjec .kadr { aspect-ratio: auto; min-height: 0; border-radius: 12px; }

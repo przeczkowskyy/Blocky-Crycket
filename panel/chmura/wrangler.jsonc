@@ -1,0 +1,23 @@
+// Panel B&C w chmurze — podgląd nowego ekranu pod stałym adresem (D-223, D-217).
+// Pliki do pokazania buduje `python panel/narzedzia/chmura.py przygotuj` (folder publiczne/, poza gitem).
+// Sekrety ustawia `chmura.py wdroz`: KOD_DOSTEPU i ELEVENLABS_API_KEY — nigdy nie wpisuj ich tutaj.
+{
+  "name": "bc-panel",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-02",
+  "assets": {
+    "directory": "./publiczne",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  "vars": {
+    // identyfikator agenta-przewodnika; nie jest sekretem, bo agent wymaga adresu z podpisem
+    "AGENT_ID": "agent_2001m8vyewt1en0v0dxm251z34af"
+  }
+}

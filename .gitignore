@@ -49,3 +49,8 @@ B&C/**/*.md.*.tmp
 # lokalnie zostają oryginały sprzed obróbki i składanki do odsłuchu
 assets/audio/**/oryginaly/
 assets/audio/przeglad/
+
+# panel w chmurze: zbudowane pliki, pamięć wranglera i ustawienia próby lokalnej
+panel/chmura/publiczne/
+panel/chmura/.wrangler/
+panel/chmura/.dev.vars

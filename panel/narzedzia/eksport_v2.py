@@ -39,8 +39,9 @@ def _kopiuj(zrodlo, cel):
     shutil.copyfile(zrodlo, cel)
 
 
-def eksportuj(folder, pelne=None):
-    """Zapisuje lekki eksport w `folder`. `pelne` = gotowe pełne lustro (do testów); bez niego powstaje tymczasowe."""
+def eksportuj(folder, pelne=None, chmura=False):
+    """Zapisuje lekki eksport w `folder`. `pelne` = gotowe pełne lustro (do testów); bez niego powstaje tymczasowe.
+    `chmura` = wersja dla panelu w chmurze: ekran pyta mały serwer o przewodnika głosowego (znacznik `window.BC_CHMURA`)."""
     tmp = None
     if pelne is None:
         tmp = tempfile.mkdtemp(prefix="bc_lustro_")
@@ -60,7 +61,7 @@ def eksportuj(folder, pelne=None):
         _kopiuj(os.path.join(pelne, "v2.html"), os.path.join(folder, "index.html"))     # strona główna = nowy ekran
         shutil.copytree(os.path.join(pelne, "v2"), os.path.join(folder, "v2"))
         with open(os.path.join(folder, "tryb.js"), "a", encoding="utf-8", newline="\n") as f:
-            f.write("window.BC_BEZ_STAREGO = true;\n")
+            f.write("window.BC_BEZ_STAREGO = true;\n" + ("window.BC_CHMURA = true;\n" if chmura else ""))
         for t in TRASY:
             nazwa = klucz(t) + ".json"
             zrodlo = os.path.join(pelne, "dane", nazwa)
@@ -95,8 +96,9 @@ def eksportuj(folder, pelne=None):
 def main():
     ap = argparse.ArgumentParser(description="Lekki eksport nowego ekranu panelu (tylko do czytania).")
     ap.add_argument("--do", required=True, help="folder wyjściowy (poza repozytorium albo ignorowany przez git)")
+    ap.add_argument("--chmura", action="store_true", help="wersja dla panelu w chmurze (z przewodnikiem głosowym)")
     a = ap.parse_args()
-    w = eksportuj(os.path.abspath(a.do))
+    w = eksportuj(os.path.abspath(a.do), chmura=a.chmura)
     print("Lekki eksport: %d plików, %.1f MB, zrzutów raportów: %d -> %s" % (w["pliki"], w["bajty"] / 1048576.0, w["zrzuty"], w["folder"]))
     if w["braki"]:
         print("Brak danych tras (pokoje pokażą stan pusty): " + ", ".join(w["braki"]))
