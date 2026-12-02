@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "przeczkowskyy",
  "nazwa": "przeczkowskyy",
- "aktualizacja": "2026-12-02T19:45:15+01:00",
+ "aktualizacja": "2026-12-02T19:59:20+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -24,9 +24,10 @@
    "id": "kuznia-serwer",
    "tytul": "Kuznia, enchanter i EQ na serwerze kuzni",
    "stan": "w_toku",
+   "etap": "Kuznia i EQ na serwerze gotowe, dalej Index i grafiki",
    "start": "2026-12-02T19:45:15+01:00",
    "koniec_szacowany": "2026-12-02T22:45:15+01:00",
-   "aktualizacja": "2026-12-02T19:45:15+01:00",
+   "aktualizacja": "2026-12-02T19:59:20+01:00",
    "obszary": [
     "studio:Kuznia",
     "src/client/OknoKuzniClient.client.luau",
