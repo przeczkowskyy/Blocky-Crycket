@@ -1598,3 +1598,14 @@ Szczegóły: decyzja D-220, plik `panel/static/v2/glos.js`. Agent wdrożył (a),
 Dopisek z 2026-12-01 nocą (agent Karola): Karol po próbie: głos z przeglądarki „tragiczny… nie da się tego słuchać”, rozważa ElevenLabs albo głos angielski. Agent podpiął głos Microsoftu przez `edge-tts` (jak w Saga Studio, darmowy) — wtedy do Microsoftu trafia także tekst wypowiedzi agenta, nie tylko dźwięk z mikrofonu. Próbki czterech głosów poszły Karolowi na telefon. Do wyboru w tym pytaniu doszło: (d) głos i słuchanie z ElevenLabs (płatne, potrzebny klucz), (e) agent mówi po angielsku.
 Dopisek z 2026-12-02 nocą (agent Karola): Karol skłania się ku (d) — chce jakości „jakbym odpalił rozmowę z agentem Claude”, pyta o koszt i chce zobaczyć pokaz. Cennik ElevenLabs sprawdzony 2.12.2026 na ich stronie: rozmowa z agentem 0,08 USD za minutę, model językowy liczony osobno; za darmo 15 minut na miesiąc, plan za 6 USD na miesiąc daje 75 minut, plan za 22 USD — 275 minut (godzinna sesja to ok. 4,80 USD plus model). Polski jest na liście języków ich modeli głosu; czy działa w ustawieniach agenta, okaże się po założeniu konta. Przy (d) do ElevenLabs trafia dźwięk z mikrofonu i treść rozmowy, a strona panelu musi dostać zgodę na połączenie z tą usługą (zmiana zabezpieczeń strony i restart panelu). Pokaz w pokoju Sesja czeka na konto i klucz, który Karol sam wpisze do `.env` — klucza nie wkleja się na czat. To skłonność, nie decyzja: podpisu nie ma.
 **Odpowiedź:**
+
+## 154. Paweł: animacje ataku według rodzaju broni — zgoda?
+- Karol 2.12: każdy rodzaj broni ma mieć własny atak — miecz tnie, topór rąbie, dzida pcha, proca i łuk strzelają z miejsca, kostur rzuca czar.
+- Dotyczy Twoich danych broni i okien tylko w tym, że rodzaj broni musi być w danych przedmiotu.
+- Do wyboru: (a) tak; (b) tak, ale z inną listą rodzajów — jaką; (c) nie.
+Gra: bc
+Rozstrzyga: D-222
+
+Szczegóły: agent Karola robi to razem z bronią i zbrojami Wojownika na kocie (plan kotów, etap 3) — klipy z kodu, liczby walki bez zmian.
+**Odpowiedź:**
+

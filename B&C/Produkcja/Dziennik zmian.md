@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-02 · Claude Code u Karola (animacje ataku według rodzaju broni — propozycja; panel i tunel po restarcie)
+- **Skąd:** Karol na czacie 2.12 ok. 18:55, po obejrzeniu zrzutów kotów w walce: „takie same animacje ataku są co do mieczyka, tak i na przykład do procy… proca to jest oczywiście broń strzelana, więc powinna być osobna animacja do procy… do zwiadowcy, do maga jest inna, do wojownika będzie inna. Będzie też inna w zależności od tego, czy wojownik uderza toporem czy mieczem… inna w zależności od tego, czy to jest proca, czy łuk… czy na przykład dzida”; do tego „Tak, proszę zrób to” — start broni i zbroi Wojownika na kocie oraz kocich nakryć głowy (etapy 3–4 planu kotów).
+- **Zapis:** propozycja D-222 (animacje ataku według rodzaju broni, nie tylko klasy) w [[Rejestr decyzji]], pytanie 154 do Pawła w [[Pytania otwarte]], zadanie w [[Zadania]].
+- **Usługi:** komputer był wyłączony — panel i tunel uruchomione ponownie, nowy link dla Pawła przekazany Karolowi plikiem; Studio otwarte w trybie edycji.
+
 ## 2026-12-02 · Claude Code u Karola (koty klas w walce: Wojownik i Zwiadowca walczą jako koty)
 - **Skąd:** D-207 (sesja 30.11: „tylko koty”), plan `swiat/postacie/KOTY_KLAS_PLAN.md` (etap 2, wariant A); Karol 1.12 ok. 23:10: „kontynuujemy prace na tyle, ile możemy”.
 - **Co zrobione (`swiat/test_walki2`, `swiat/postacie`):** aktor walki Wojownika i Zwiadowcy ma szkielet kota (jak Mag od 29.11) z bryłami rasy gracza i bronią klasy w łapie (kij z kamieniem, proca; broń od kowala tak jak u Maga). Klipy walki generowane kodem na kocim szkielecie — Wojownik: atak, cięcie, miażdżący cios, kamienna skóra, blok kijem; Zwiadowca: atak procą, uderzenie z góry, strzał, skupienie; wspólne: wiwat, unik, trafienie, upadek. Liczby walki, silnik i choreografie bez zmian. Ludzcy aktorzy zostają w repo, w grze ich nie ma.
