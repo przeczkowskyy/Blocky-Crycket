@@ -227,12 +227,9 @@ const KAFLE = {
   },
   sesja(m) {
     const s = m.sprawy[stan.sprawa] || m.sprawy[0];
-    const szyna = m.dzialy.map((dz) => '<div class="dzial' + (s && dz.n === s.dzial ? " teraz" : "") + '" style="--k:' + dz.k + '"><span>' + e(dz.n) + "</span>" + pipki(dz) + "</div>").join("");
-    const scena = s ? scenaKadr(s, m, false) + '<div class="akcje">' + (s.typ === "raport" ? '<span class="guzik maly">Akceptuję</span><span class="guzik drugi maly">Do poprawy</span>' : '<span class="guzik drugi maly">Omów w rozmowie</span>') +
-      '<span class="powiedz">agent prowadzi po kolei</span></div>' : '<p class="pusto">Nic nie czeka na decyzję.</p>';
-    return glowaKafla("sesja", "agent prowadzi rozmowę") + '<div class="sesja-uklad"><div class="szyna tylko-duzy">' + szyna + '</div><div class="scena tylko-duzy">' + scena +
-      '</div><div class="sesja-prawa">' + kula() + '<div class="skrot"><div class="licz h">' + m.sprawy.length + '</div><p><b>' + odmiana(m.sprawy.length, "sprawa czeka", "sprawy czekają", "spraw czeka") +
-      '</b></p></div><span class="guzik" data-przewodnik>' + ik("mik") + (stan.przew.dostepny ? "Rozmawiaj" : "Dołącz") + "</span></div></div>";
+    return glowaKafla("sesja") + '<div class="sesja-uklad prosty"><div class="sesja-prawa">' + kula() + '<div class="skrot"><div class="licz h">' + m.sprawy.length + '</div><p><b>' +
+      odmiana(m.sprawy.length, "sprawa czeka", "sprawy czekają", "spraw czeka") + '</b></p></div><span class="guzik" data-przewodnik>' + ik("mik") + (stan.przew.dostepny ? "Rozmawiaj" : "Dołącz") +
+      '</span></div><div class="scena tylko-duzy">' + (s ? scenaKadr(s, m, false) : "") + "</div></div>";
   },
   wytwornia(m) {
     const grupa = (p) => (/prototyp|test|publiczna/.test(p.etap) ? "b" : p.etap === "ocena" ? "p" : "");
@@ -294,26 +291,29 @@ const POKOJ = {
       '<section class="blok"><h3>Pilne zadania <b>' + m.pilne.length + '</b></h3><ul class="lista-pilne">' + (m.moje.length ? m.moje : m.pilne).slice(0, 5).map((z) => "<li>" + e(skroc(czysty(z.tekst_md), 150)) + "</li>").join("") +
       '</ul><a class="lacze" href="' + STARY("pytania") + '">Wszystkie zadania i pytania w dotychczasowym widoku</a></section></div>';
   },
-  sesja(m) {
-    if (!m.sprawy.length) return glowaPokoju("sesja", "Sesja", "Nic nie czeka na decyzję. Rozmowę głosową otworzysz w dotychczasowym widoku.", '<a class="guzik" href="' + STARY("sesja") + '">' + ik("mik") + "Rozmowa głosowa</a>");
+  sesja(m) {                                                    // prosty ekran: kula, omawianie i bieżąca sprawa na dole
     if (stan.sprawa >= m.sprawy.length) stan.sprawa = 0;
-    const s = m.sprawy[stan.sprawa];
-    const odcinki = m.sprawy.map((x, i) => '<i class="' + (i === stan.sprawa ? "teraz" : "") + '" style="--k:' + (KOLOR_DZIALU[x.dzial] || "var(--fiolet)") + '"></i>').join("");
-    const szyna = m.dzialy.map((dz) => '<button type="button" class="dzial' + (dz.n === s.dzial ? " teraz" : "") + '" style="--k:' + dz.k + '" data-sprawa="' + m.sprawy.indexOf(dz.sprawy[0]) + '"><span>' + e(dz.n) + "</span>" + pipki(dz) +
-      '</button><div class="pozycje" style="--k:' + dz.k + '">' + dz.sprawy.map((x) => '<span class="' + (x === s ? "teraz" : "") + '" data-sprawa="' + m.sprawy.indexOf(x) + '">' + e(skroc(x.tytul, 34)) + "</span>").join("") + "</div>").join("");
+    const s = m.sprawy[stan.sprawa], n = m.sprawy.length;
     const blokada = STATYCZNY ? ' disabled title="Podgląd tylko do czytania — decyzje w panelu na komputerze"' : "";
-    const akcje = (s.typ === "raport" ? '<button type="button" class="guzik" data-decyzja="zaakceptowane"' + blokada + '>Akceptuję</button><button type="button" class="guzik drugi" data-decyzja="do_poprawy"' + blokada + ">Do poprawy</button>"
-      : '<button type="button" class="guzik" data-odpowiedz' + blokada + ">Zapisz odpowiedź</button>") + '<button type="button" class="guzik drugi" data-zdanie' + blokada + '>Co myślisz?</button><button type="button" class="guzik drugi" data-krok="1">Dalej</button>';
-    return glowaPokoju("sesja", "Sesja", "",
-      '<button class="guzik" type="button" data-prowadz>' + ik("mik") + napisPrzyciskuAgenta() + "</button>") +
-      '<div class="ses-pasek"><span class="mono">sprawa ' + (stan.sprawa + 1) + " z " + m.sprawy.length + '</span><div class="odcinki">' + odcinki + "</div></div>" +
-      '<div class="ses"><div class="szyna wielka">' + szyna + '</div><div class="scena wielka">' + scenaKadr(s, m, true) + '<div class="mowi">' + kula("mala") + "<p>„" + e(kwestia(s)) + "”</p></div>" +
-      (s.typ === "pytanie" ? '<textarea class="pole-odp" id="odp-tekst" rows="3" placeholder="Wpisz odpowiedź albo powiedz: „odpowiedź…” i jej treść"' + (STATYCZNY ? " disabled" : "") + "></textarea>"
-        : '<textarea class="pole-odp niskie" id="odp-tekst" rows="1" placeholder="Co poprawić? (przy „Do poprawy”; można też powiedzieć: „do poprawy: …”)"' + (STATYCZNY ? " disabled" : "") + "></textarea>") +
-      '<div class="akcje">' + akcje + '</div><div class="powiedz">' + (s.typ === "raport" ? "powiedzcie: <b>„akceptujemy”</b> · <b>„do poprawy”</b> · <b>„następne”</b>" : "powiedzcie: <b>„odpowiedź: …”</b> · <b>„następne”</b>") +
-      ' · <b>„cofnij”</b></div><a class="lacze" href="' + STARY("sesja") + '">Nagrywanie i notatki z rozmowy (dotychczasowy widok)</a></div>' +
-      '<div class="blok" style="gap:16px">' + panelRozmowy() + panelAgenta() + '<section class="blok"><h3>' + (s.typ === "raport" ? "Co się zmieniło" : "O co chodzi") + '</h3><p class="tresc-sprawy">' + e(skroc(s.opis, 900)) + "</p>" +
-      (s.typ === "raport" ? '<span class="mono">' + e(s.autor || "") + " · " + godzina(s.czas) + "</span>" : '<span class="mono">pytanie ' + s.nr + " · odpowiada: " + NAZWA_OSOBY[s.osoba] + "</span>") + "</section></div></div>";
+    let karta = '<div class="karta-sprawy pusta"><strong>Nic nie czeka na decyzję.</strong></div>';
+    if (s) {
+      const raport = s.typ === "raport";
+      karta = '<div class="karta-sprawy" style="--k:' + (KOLOR_DZIALU[s.dzial] || "var(--fiolet)") + '">' +
+        '<button type="button" class="strzalka" data-krok="-1" aria-label="Poprzednia sprawa">' + ik("wstecz") + "</button>" +
+        (s.obraz ? '<button type="button" class="miniatura" data-powieksz aria-label="Powiększ obraz"><img src="' + e(s.obraz) + '" alt=""></button>' : "") +
+        '<div class="ks-tresc"><span class="mono wersaliki">' + (raport ? "raport" : "pytanie") + " · " + (stan.sprawa + 1) + " z " + n + "</span><strong>" + e(s.tytul) + "</strong>" +
+        (raport && s.pytanie ? "<small>" + e(s.pytanie) + "</small>" : "") +
+        '<textarea class="pole-odp niskie" id="odp-tekst" rows="1" placeholder="' + (raport ? "Co poprawić?" : "Twoja odpowiedź") + '"' + (raport ? " hidden" : "") + (STATYCZNY ? " disabled" : "") + "></textarea></div>" +
+        '<div class="ks-akcje">' + (raport ? '<button type="button" class="guzik" data-decyzja="zaakceptowane"' + blokada + '>Akceptuję</button><button type="button" class="guzik drugi" data-popraw' + blokada + ">Do poprawy</button>"
+          : '<button type="button" class="guzik" data-odpowiedz' + blokada + ">Zapisz</button>") + "</div>" +
+        '<button type="button" class="strzalka p" data-krok="1" aria-label="Następna sprawa">' + ik("wstecz") + "</button></div>";
+    }
+    return '<div class="scena-przewodnika">' + (STATYCZNY ? "" : '<div class="sp-rozmowa" id="rozmowa">' + trescRozmowy() + "</div>") +
+      '<div class="sp-srodek">' + kula("wielka") + '<span class="sp-stan" id="sp-stan"></span><p class="sp-napis" id="sp-napis" aria-live="polite"></p><small class="sp-ty" id="sp-ty"></small>' +
+      '<button class="guzik" type="button" data-prowadz>' + ik("mik") + napisPrzyciskuAgenta() + "</button></div>" +
+      '<div class="sp-dol"><div id="czeka"></div><div id="zdanie"></div>' + karta + '<details class="prywatnosc"><summary>Prywatność głosu</summary><p>' +
+      (stan.przew.dostepny ? "Rozmowa z przewodnikiem idzie przez usługę ElevenLabs: trafia tam dźwięk z mikrofonu i treść rozmowy. Nie włączaj jej przy rozmowach o pieniądzach, umowach albo ludziach."
+        : "Słuchanie na żywo to rozpoznawanie mowy przeglądarki: dźwięk trafia do jej producenta (Google albo Microsoft).") + "</p></details></div></div>";
   },
   wytwornia(m) {
     const kl = (p) => (/prototyp|test|publiczna/.test(p.etap) ? "b" : p.etap === "ocena" ? "p" : "");
@@ -346,6 +346,7 @@ function pokoj(id) { return plansza.querySelector('[data-id="' + id + '"]'); }
 function ustawHash(id) { try { if (location.hash.slice(1) !== id) location.hash = id; } catch (err) { /* nic */ } }
 function sasiedni(id, krok) { const i = KOLEJ.indexOf(id); return KOLEJ[(i + krok + KOLEJ.length) % KOLEJ.length]; }
 function odswiezNawigacje() {
+  document.body.dataset.pokoj = stan.otwarty || "";
   mapka.querySelectorAll("button").forEach((b) => b.setAttribute("aria-current", stan.otwarty ? String(b.dataset.do === stan.otwarty) : "false"));
   if (!stan.otwarty) return;
   [[sasiadL, -1], [sasiadP, 1]].forEach(([b, krok]) => { const id = sasiedni(stan.otwarty, krok); b.dataset.do = id; b.querySelector("span").textContent = POKOJE[id].t; b.setAttribute("aria-label", "Przejdź: " + POKOJE[id].t); });
@@ -365,7 +366,9 @@ function pokaz(id, bezFokusu) {
   requestAnimationFrame(() => szczegol.classList.add("widac"));
   const h = szczegol.querySelector("h1");
   if (h && !bezFokusu) h.focus({ preventScroll: true });
+  document.body.classList.remove("obraz-duzy");
   odswiezAgenta();
+  rysujDok();
 }
 function otworz(id, odRazu) {
   if (!POKOJE[id] || stan.otwarty === id || !stan.m) return;
@@ -788,6 +791,10 @@ function rysujDok() {
   $("dok-start").classList.toggle("drugi", akt);
   $("dok-cisza").hidden = !akt;
   $("dok-cisza").textContent = p.wyciszony ? "Włącz mikrofon" : "Wycisz";
+  const scStan = $("sp-stan"), scNapis = $("sp-napis"), scTy = $("sp-ty");               // te same napisy na środku pokoju Sesja
+  if (scStan) scStan.textContent = akt ? $("dok-tytul").textContent : "";
+  if (scNapis) scNapis.textContent = akt ? p.agent || "" : "";
+  if (scTy) scTy.textContent = akt && p.ty ? "Ty: " + p.ty : "";
   document.body.classList.toggle("z-dokiem", !dok.hidden);
   document.body.classList.toggle("przewodnik-aktywny", akt);
   if (akt || t === "wyl") document.body.classList.toggle("agent-mowi", t === "mowi");
@@ -916,6 +923,11 @@ szczegol.addEventListener("click", (ev) => {
   else if (ev.target.closest("[data-proba-glosu]")) mow("Cześć, tu agent panelu. Tak brzmi ten głos.");
   else if (ev.target.closest("[data-rozmowa]")) rozmowaAkcja(ev.target.closest("[data-rozmowa]").dataset.rozmowa);
   else if (ev.target.closest("[data-odpowiedz]")) zapiszOdpowiedz(($("odp-tekst") || {}).value);
+  else if (ev.target.closest("[data-powieksz]")) document.body.classList.toggle("obraz-duzy");
+  else if (ev.target.closest("[data-popraw]")) {                // pierwsze kliknięcie odsłania pole „co poprawić”, drugie zapisuje
+    const pole = $("odp-tekst"), guzik = ev.target.closest("[data-popraw]");
+    if (pole && pole.hidden) { pole.hidden = false; pole.focus(); guzik.textContent = "Wyślij do poprawy"; } else decyzja("do_poprawy");
+  }
   else if (dec) decyzja(dec.dataset.decyzja);
   else if (krokEl) { krok(Number(krokEl.dataset.krok)); powiedzPrzewodnikowi("Człowiek sam przeszedł do sprawy: " + trescSprawy(stan.sprawa)); }
   else if (sprawa) { ustawSprawe(Number(sprawa.dataset.sprawa)); wyslijScene({ sprawa: (stan.m.sprawy[stan.sprawa] || {}).id || "" }); zapowiedz(); powiedzPrzewodnikowi("Człowiek sam wybrał sprawę: " + trescSprawy(stan.sprawa)); }

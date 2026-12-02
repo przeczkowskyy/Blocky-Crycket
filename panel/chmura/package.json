@@ -1,0 +1,5 @@
+{
+  "name": "blocky-crycket",
+  "private": true,
+  "description": "Panel B&C w chmurze (Cloudflare Workers). Nazwa tego pakietu jest też nazwą adresu konta przy pierwszym wdrożeniu: <nazwa>.workers.dev. Wdrożenie: python panel/narzedzia/chmura.py wdroz"
+}
