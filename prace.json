@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "przeczkowskyy",
  "nazwa": "przeczkowskyy",
- "aktualizacja": "2026-12-03T00:32:41+01:00",
+ "aktualizacja": "2026-12-03T00:41:17+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -24,10 +24,10 @@
    "id": "ulepszacz",
    "tytul": "Okno ulepszania w kuzni (kolo szans)",
    "stan": "w_toku",
-   "etap": "Okno i serwer gotowe, grafiki czekaja na zgode",
+   "etap": "poprawki grafik kola, podestu i przycisku",
    "start": "2026-12-03T00:17:34+01:00",
-   "koniec_szacowany": "2026-12-03T04:17:34+01:00",
-   "aktualizacja": "2026-12-03T00:32:41+01:00",
+   "koniec_szacowany": "2026-12-03T01:41:17+01:00",
+   "aktualizacja": "2026-12-03T00:41:17+01:00",
    "obszary": [
     "studio:Kuznia",
     "src/client/OknoKuzniClient.client.luau",
