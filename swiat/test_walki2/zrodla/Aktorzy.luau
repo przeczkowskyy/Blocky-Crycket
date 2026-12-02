@@ -9,7 +9,10 @@
 	muchomornik, lesny_troll, straznik_lasu):
 		Aktorzy.kolejnosc                 lista kluczy w kolejności tabeli
 		Aktorzy.wpis(klucz)               wiersz tabeli (pola opisane w aktorzy.py; wymiary w studach)
-		Aktorzy.klip(klucz, akcja)        nazwa klipu dla akcji albo id umiejętności; nil = brak klipu (ruch proceduralny)
+		Aktorzy.klip(klucz, akcja, rodzaj?)  nazwa klipu dla akcji albo id umiejętności; nil = brak klipu (ruch
+		                                  proceduralny); rodzaj = rodzaj broni w łapie (D-222: wpis.klipyBroni[rodzaj])
+		Aktorzy.rodzajBroni(klucz, model) → rodzaj broni, którą aktor trzyma (atrybut BronKowala → TabelaAktorow
+		                                  .rodzajeBroni, bez broni od kowala — broń startowa klasy .bronStartowa)
 		Aktorzy.nowy(klucz, cfZiemi, opcje?) → aktor
 			cfZiemi: CFrame punktu na ziemi pod aktorem, LookVector = przód (np. Ustawienia.miejsce("gracz"))
 			opcje.rodzic  gdzie wstawić klon (domyślnie kontener; walka: własny folder sceny)
@@ -26,6 +29,8 @@
 		Aktorzy.tenSamSzkielet(model, wzor) → boolean   czy kości i stawy aktora są takie jak we wzorze rasy
 	aktor:
 		aktor.klucz, aktor.wpis, aktor.model, aktor.hrp, aktor.klipy (odtwarzacz z modułu Klipy),
+		aktor.rodzajBroni (D-222: „miecz”, „topor”, „mlot”, „dzida”, „sztylet”, „proca”, „luk”, „kostur” albo nil;
+		  też atrybut modelu RodzajBroni) — maKlip, graj, chwila i punkt biorą najpierw klip i punkt tego rodzaju,
 		aktor.liczbaCzesci (widoczne bryły, bez skorupy), aktor.liczbaInstancji
 		aktor:graj(akcja, opcjeKlipu?) → tor | nil   akcja = AKCJE z tabeli albo id umiejętności; nil = brak klipu.
 			opcjeKlipu jak Klipy:graj, plus opcjeKlipu.naTrafieniu = fn(tor) — wołane w chwili trafienia z tabeli
@@ -62,10 +67,15 @@ function Aktorzy.wpis(klucz: string)
 	return Tabela.aktorzy[klucz]
 end
 
-function Aktorzy.klip(klucz: string, akcja: string): string?
+function Aktorzy.klip(klucz: string, akcja: string, rodzaj: string?): string?
 	local w = Tabela.aktorzy[klucz]
 	if not w then
 		return nil
+	end
+	-- D-222: klip według rodzaju broni w łapie (cięcie mieczem, rąbnięcie toporem, strzał z procy i z łuku…)
+	local kb = rodzaj and w.klipyBroni and w.klipyBroni[rodzaj]
+	if kb and type(kb[akcja]) == "string" then
+		return kb[akcja]
 	end
 	local k = w.klipy[akcja]
 	if k == nil then
@@ -373,6 +383,12 @@ local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: a
 			end
 		end
 		local p, r = a.kot.pos, a.kot.rot
+		-- D-222: chwyt walki rodzaju broni (proca od kowala trzymana jak proca startowa — tak liczone są klipy)
+		local rb = Tabela.rodzajeBroni and Tabela.rodzajeBroni[id]
+		local cw = rb and Tabela.chwytWalki and Tabela.chwytWalki[rb]
+		if cw then
+			p, r = cw.pos, cw.rot
+		end
 		local korekta = CFrame.new(-p[1], p[2], -p[3]) * CFrame.fromOrientation(math.rad(-r[1]), math.rad(r[2]), math.rad(-r[3]))
 		local h = uchwyt:Clone()
 		h.Name = a.nazwa
@@ -563,6 +579,16 @@ local function zRasa(klucz: string, wpis: any, wzor: Model, model: Model, rasa: 
 	return rasa
 end
 
+-- rodzaj broni w łapie aktora (D-222): broń od kowala (atrybut BronKowala) albo broń startowa klasy
+function Aktorzy.rodzajBroni(klucz: string, model: Model): string?
+	local id = model:GetAttribute("BronKowala")
+	local r = type(id) == "string" and Tabela.rodzajeBroni and Tabela.rodzajeBroni[id] or nil
+	if r == nil and Tabela.bronStartowa then
+		r = Tabela.bronStartowa[klucz]
+	end
+	return r
+end
+
 function Aktorzy.model(klucz: string, opcje: any?): Model
 	opcje = opcje or {}
 	local wpis = Tabela.aktorzy[klucz]
@@ -581,6 +607,9 @@ function Aktorzy.model(klucz: string, opcje: any?): Model
 		model:Destroy()
 		model = zeStrojem(klucz, wzor, opcje.stroj) or wzor:Clone()
 		pcall(bronKowalaKota, klucz, wzor, model, opcje.stroj)
+	end
+	if wpis.rola == "klasa" then
+		model:SetAttribute("RodzajBroni", Aktorzy.rodzajBroni(klucz, model))
 	end
 	return model
 end
@@ -706,6 +735,8 @@ function Aktorzy.nowy(klucz: string, cfZiemi: CFrame, opcje: any?)
 	self.hrp = hrp
 	self.przesuniecieKorzenia = CFrame.new(wpis.hrp[1], wpis.hrp[2], wpis.hrp[3])
 	self.liczbaCzesci = #bryly(model)
+	local rb = model:GetAttribute("RodzajBroni")
+	self.rodzajBroni = if type(rb) == "string" then rb else nil
 	Aktorzy.obrys(model, opcje.obrys)
 	if Ustawienia.POKAZ_PUNKTOW then
 		for _, a in model:GetDescendants() do
@@ -738,7 +769,7 @@ function Aktorzy.nowy(klucz: string, cfZiemi: CFrame, opcje: any?)
 end
 
 function Aktor:maKlip(akcja: string): string?
-	return Aktorzy.klip(self.klucz, akcja)
+	return Aktorzy.klip(self.klucz, akcja, self.rodzajBroni)
 end
 
 function Aktor:chwila(akcja: string): number?
@@ -794,7 +825,9 @@ function Aktor:punkt(nazwa: string): CFrame?
 	if nazwa == "Pasek" then
 		return self:cfZiemi() * CFrame.new(0, self.wpis.pasek, 0)
 	end
-	local a = self.model:FindFirstChild("Punkt_" .. nazwa, true)
+	-- D-222: punkt według rodzaju broni (łuk w lewej łapie: strzała leci z łuku, punkt PociskLuk)
+	local pb = self.rodzajBroni and self.wpis.punktyBroni and self.wpis.punktyBroni[self.rodzajBroni]
+	local a = self.model:FindFirstChild("Punkt_" .. ((pb and pb[nazwa]) or nazwa), true)
 	return if a and a:IsA("Attachment") then a.WorldCFrame else nil
 end
 

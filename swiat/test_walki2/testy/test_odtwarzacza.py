@@ -416,6 +416,37 @@ class Pokrycie(unittest.TestCase):
             if w.get("pocisk"):
                 self.assertIn(w["pocisk"], Zrodla.POCISKI)
 
+    def test_choreografia_wedlug_broni(self):
+        """D-222: zwykły cios i umiejętność według rodzaju broni (Choreografie.ATAK_BRONI, UMIEJETNOSCI_BRONI): rodzaje
+        z kot_bronie.py, broń strzelana = styl „pocisk” z istniejącym pociskiem i wybuchem; wpis umiejętności według
+        broni ma pola czasu (POLA_CZASU) jak wpis ogólny; odtwarzacz bierze rodzaj z aktora (wpisChoreo)."""
+        sys.path.insert(0, REPO)
+        from swiat.postacie import kot_bronie as KB
+        ab, ub = CH["ATAK_BRONI"], CH["UMIEJETNOSCI_BRONI"]
+        for r in KB.STRZELANE:
+            self.assertIn(r, ab, "broń strzelana %s bez choreografii pocisku" % r)
+        for r, w in ab.items():
+            self.assertIn(r, KB.RODZAJE)
+            self.assertEqual(w["styl"], "pocisk" if r in KB.STRZELANE else w["styl"])
+            self.assertIn(w["styl"], Zrodla.CHOREO)
+            if w.get("pocisk"):
+                self.assertIn(w["pocisk"], Zrodla.POCISKI, "%s: brak Pocisk.%s" % (r, w["pocisk"]))
+            if w.get("wybuch"):
+                self.assertIn(w["wybuch"], Zrodla.WYBUCHY, "%s: brak Wybuch.%s" % (r, w["wybuch"]))
+        for r, um in ub.items():
+            self.assertIn(r, KB.RODZAJE)
+            for uid, w in um.items():
+                ogolny = CH["UMIEJETNOSCI"][uid]
+                for pole in CH["POLA_CZASU"]:
+                    self.assertEqual(w.get(pole), ogolny.get(pole), "%s/%s: pole czasu %s inne niż we wpisie ogólnym"
+                                     % (r, uid, pole))
+                for pole, rej in (("pocisk", Zrodla.POCISKI), ("wybuch", Zrodla.WYBUCHY)):
+                    if w.get(pole):
+                        self.assertIn(w[pole], rej, "%s/%s: brak %s %s" % (r, uid, pole, w[pole]))
+        kod = self._funkcja_odtwarzacza("function Sesja:wpisChoreo(")
+        for kawalek in ("aktor.rodzajBroni", "Ch.UMIEJETNOSCI_BRONI[rodzaj]", "Ch.ATAK_BRONI[rodzaj]"):
+            self.assertIn(kawalek, kod)
+
     def test_efekty_maja_wyglad_ikone_i_znaczek(self):
         self.assertEqual(set(S.EFEKTY), set(Zrodla.EFEKTY), "efekty w danych i w Choreografie.EFEKTY różnią się: %s"
                          % sorted(set(S.EFEKTY) ^ set(Zrodla.EFEKTY)))

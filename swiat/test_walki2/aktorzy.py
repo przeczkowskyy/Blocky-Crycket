@@ -241,6 +241,12 @@ AKTORZY_KOTY = [
      # klipy z własnym ruchem całej postaci: unik (odskok i powrót), blok (odepchnięcie 0,28 w tył), miażdżący cios
      # (wyskok 0,65 i wypad 0,35), kamienna skóra (przysiad przy tupnięciu)
      "ruch_w_klipie": ["unik", "blok", "miazdzacy_cios", "kamienna_skora"],
+     # D-222 (2.12.2026): klipy według RODZAJU BRONI w łapie (swiat/postacie/kot_bronie.py) — akcja albo id
+     # umiejętności -> klip; czego tu nie ma, gra jak w „klipy” / „umiejetnosci”. Miecz = cięcie (domyślny „atak”).
+     "bronie": {"mlot": {"atak": "atak_mlot", "krytyk": "atak_mlot"},
+                "topor": {"atak": "atak_topor", "krytyk": "atak_topor"},
+                "dzida": {"atak": "atak_pchniecie", "krytyk": "atak_pchniecie"},
+                "sztylet": {"atak": "atak_pchniecie", "krytyk": "atak_pchniecie"}},
      "zastepcze_klipy": []},
     # Kot-Zwiadowca: proca (widełki 1,22 studa od chwytu); Pocisk = środek widełek (stąd leci strzała umiejętności).
     {"klucz": "zwiadowca", "dane": "kot_zwiadowca", "probki": "kod", "rola": "klasa", "nazwa": "Zwiadowca",
@@ -248,12 +254,23 @@ AKTORZY_KOTY = [
      "klipy": {"spoczynek": "idle", "ruch": "chod", "atak": "atak", "krytyk": "atak", "blok": None, "unik": "unik",
                "trafienie": "trafienie", "upadek": "upadek", "radosc": "wiwat"},
      "umiejetnosci": {"uderzenie_z_gory": "uderzenie_z_gory", "zatruta_strzala": "strzal", "skupienie": "skupienie"},
+     # PociskLuk = łuk w lewej łapie (D-222): stąd leci strzała, gdy kot ma łuk (bronie.luk.punkty)
      "punkty": {"Bron": ("KosturAttachment", (0.08, 0.0, 1.2)), "Pocisk": ("KosturAttachment", (0.08, 0.0, 1.0)),
+                "PociskLuk": ("LeftGripAttachment", (0, 0, 0)),
                 "Piers": ("BodyFrontAttachment", (0, 0, 0))},
      "chwile_modulu": True,
-     "chwile": {"unik": round(11 / 30.0, 3)},
+     "chwile": {"unik": round(11 / 30.0, 3), "unik_luk": round(11 / 30.0, 3)},
      # unik (odskok), uderzenie z góry (wyskok 1 studa i lądowanie 0,5 dalej), skupienie (przysiad i wyprost)
-     "ruch_w_klipie": ["unik", "uderzenie_z_gory", "skupienie"],
+     "ruch_w_klipie": ["unik", "uderzenie_z_gory", "skupienie", "unik_luk", "uderzenie_z_gory_luk", "skupienie_luk"],
+     # D-222 (2.12.2026): klipy według RODZAJU BRONI (kot_bronie.py). Proca i łuk strzelają z miejsca (choreografia
+     # „pocisk”: Choreografie.ATAK_BRONI); łuk w lewej łapie ma własny spoczynek, chód i wersje klipów wspólnych
+     # (kot_zwiadowca.WARIANTY_LUKU), a pocisk leci z punktu PociskLuk. Sztylet = szybkie pchnięcie (domyślny „atak”).
+     "bronie": {"proca": {"atak": "atak_proca", "krytyk": "atak_proca"},
+                "miecz": {"atak": "atak_ciecie", "krytyk": "atak_ciecie"},
+                "luk": {"spoczynek": "idle_luk", "ruch": "chod_luk", "atak": "atak_luk", "krytyk": "atak_luk",
+                        "unik": "unik_luk", "trafienie": "trafienie_luk", "upadek": "upadek_luk", "radosc": "wiwat_luk",
+                        "zatruta_strzala": "strzal_luk", "uderzenie_z_gory": "uderzenie_z_gory_luk",
+                        "skupienie": "skupienie_luk", "punkty": {"Pocisk": "PociskLuk"}}},
      "zastepcze_klipy": []},
 ]
 _KOTY = {a["klucz"]: a for a in AKTORZY_KOTY}
@@ -324,6 +341,10 @@ def _chwile(rig, dane, wpis):
     for kl in wpis["umiejetnosci"].values():
         if kl:
             klipy.add(kl)
+    for r in (wpis.get("bronie") or {}).values():          # klipy ataku według rodzaju broni (D-222)
+        for akcja, kl in r.items():
+            if akcja in ("atak", "krytyk") or akcja in wpis["umiejetnosci"]:
+                klipy.add(kl)
     wynik = {}
     for nazwa in sorted(klipy):
         kl = rig.klipy[nazwa]
@@ -419,7 +440,8 @@ def przygotuj(wpisy, liniowo=False):
             c[12] = _hex(w["kolory"].get(_hex(c[12]), c[12]))
         nazwy_klipow = {k["n"] for k in d["klipy"]}
         brak = [v for v in list(w["klipy"].values()) + list(w["umiejetnosci"].values()) + w.get("ruch_w_klipie", [])
-                + w.get("celowanie", [])
+                + w.get("celowanie", []) + [k for r in (w.get("bronie") or {}).values() for a, k in r.items()
+                                            if a != "punkty"]
                 if v and v not in nazwy_klipow]
         if brak:
             sys.exit("%s: tabela wskazuje klipy, których nie ma: %s (są: %s)"

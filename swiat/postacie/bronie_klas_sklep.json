@@ -1,5 +1,5 @@
 {
- "opis": "Bronie Maga i Zwiadowcy (pula Lv 1-10) jako przedmioty gry — drugi katalog obok sklep_przedmioty.json, te same pola wpisu. WYGENEROWANE przez swiat/postacie/bronie_klas_sklep.py — nie edytować ręcznie. Status: propozycja, LICZBY ROBOCZE.",
+ "opis": "Bronie Maga, Zwiadowcy i Wojownika (pula Lv 1-10) jako przedmioty gry — drugi katalog obok sklep_przedmioty.json, te same pola wpisu. WYGENEROWANE przez swiat/postacie/bronie_klas_sklep.py — nie edytować ręcznie. Status: propozycja, LICZBY ROBOCZE.",
  "status": "propozycja",
  "wersja": 1,
  "kontener": "ReplicatedStorage/BronieKlas",
@@ -39,7 +39,8 @@
    "chwyt": "rozdzka",
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
-   "ikona_roblox": "rbxassetid://84907332708348"
+   "ikona_roblox": "rbxassetid://84907332708348",
+   "rodzaj": "kostur"
   },
   {
    "id": "mag_kostur_z_miotly",
@@ -77,7 +78,8 @@
    "chwyt": "drzewce",
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
-   "ikona_roblox": "rbxassetid://73948961084878"
+   "ikona_roblox": "rbxassetid://73948961084878",
+   "rodzaj": "kostur"
   },
   {
    "id": "mag_walek_czarodziejski",
@@ -115,7 +117,8 @@
    "chwyt": "miecz",
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
-   "ikona_roblox": "rbxassetid://76821207350979"
+   "ikona_roblox": "rbxassetid://76821207350979",
+   "rodzaj": "kostur"
   },
   {
    "id": "mag_rozdzka_ze_swieczki",
@@ -153,7 +156,8 @@
    "chwyt": "rozdzka",
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
-   "ikona_roblox": "rbxassetid://120086401556569"
+   "ikona_roblox": "rbxassetid://120086401556569",
+   "rodzaj": "kostur"
   },
   {
    "id": "mag_kostur_ucznia",
@@ -191,7 +195,8 @@
    "chwyt": "drzewce",
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
-   "ikona_roblox": "rbxassetid://81130849751144"
+   "ikona_roblox": "rbxassetid://81130849751144",
+   "rodzaj": "kostur"
   },
   {
    "id": "zwiad_proca_z_galezi",
@@ -227,7 +232,8 @@
    "chwyt": "proca",
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
-   "ikona_roblox": "rbxassetid://88443827869989"
+   "ikona_roblox": "rbxassetid://88443827869989",
+   "rodzaj": "proca"
   },
   {
    "id": "zwiad_luk_z_wieszaka",
@@ -264,7 +270,8 @@
    "chwyt": "luk",
    "lapa": "lewa",
    "zaczep": "LeftGripAttachment",
-   "ikona_roblox": "rbxassetid://95890663840529"
+   "ikona_roblox": "rbxassetid://95890663840529",
+   "rodzaj": "luk"
   },
   {
    "id": "zwiad_noz_do_masla",
@@ -301,7 +308,8 @@
    "chwyt": "miecz",
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
-   "ikona_roblox": "rbxassetid://78117130092048"
+   "ikona_roblox": "rbxassetid://78117130092048",
+   "rodzaj": "miecz"
   },
   {
    "id": "zwiad_sztylet_z_szyszki",
@@ -338,7 +346,8 @@
    "chwyt": "miecz",
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
-   "ikona_roblox": "rbxassetid://82943053367365"
+   "ikona_roblox": "rbxassetid://82943053367365",
+   "rodzaj": "sztylet"
   },
   {
    "id": "zwiad_luk_tropiciela",
@@ -375,7 +384,262 @@
    "chwyt": "luk",
    "lapa": "lewa",
    "zaczep": "LeftGripAttachment",
-   "ikona_roblox": "rbxassetid://110256058556217"
+   "ikona_roblox": "rbxassetid://110256058556217",
+   "rodzaj": "luk"
+  },
+  {
+   "id": "kot_rycerz_podworkowy_miecz",
+   "nazwa": "Miecz ze Sztachety",
+   "opis": "miecz puli Lv 1-10 (D-207 etap 3): model z arkusza Pawła, pojedynczy",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 40,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 1
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_podworkowy/ikony/kot_rycerz_podworkowy_miecz_ikona.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "kot_rycerz_podworkowy_miecz",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": null,
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -41.641,
+     -61.118,
+     62.764
+    ]
+   }
+  },
+  {
+   "id": "kot_rycerz_targowy_miecz",
+   "nazwa": "Tasak Rzeźnika Bolka",
+   "opis": "miecz puli Lv 1-10 (D-207 etap 3): model z arkusza Pawła, pojedynczy",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 150,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 1,
+    "Strength": 1
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_targowy/ikony/kot_rycerz_targowy_miecz_ikona.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "kot_rycerz_targowy_miecz",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": null,
+   "rodzaj": "topor",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -41.641,
+     -61.118,
+     62.764
+    ]
+   }
+  },
+  {
+   "id": "kot_rycerz_kuchenny_miecz",
+   "nazwa": "Pogrzebacz z Kominka",
+   "opis": "miecz puli Lv 1-10 (D-207 etap 3): model z arkusza Pawła, pojedynczy",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 275,
+   "poziom": 5,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 2,
+    "Strength": 1
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_kuchenny/ikony/kot_rycerz_kuchenny_miecz_ikona.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "kot_rycerz_kuchenny_miecz",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": null,
+   "rodzaj": "dzida",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -41.641,
+     -61.118,
+     62.764
+    ]
+   }
+  },
+  {
+   "id": "kot_rycerz_mleczarz_miecz",
+   "nazwa": "Zardzewiały Kordelas",
+   "opis": "miecz puli Lv 1-10 (D-207 etap 3): model z arkusza Pawła, pojedynczy",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 425,
+   "poziom": 7,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 2,
+    "Strength": 2
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_mleczarz/ikony/kot_rycerz_mleczarz_miecz_ikona.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "kot_rycerz_mleczarz_miecz",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": null,
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -41.641,
+     -61.118,
+     62.764
+    ]
+   }
+  },
+  {
+   "id": "kot_rycerz_giermek_miecz",
+   "nazwa": "Miecz Giermka",
+   "opis": "miecz puli Lv 1-10 (D-207 etap 3): model z arkusza Pawła, pojedynczy",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 650,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 3,
+    "Strength": 2
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/pula_wojownika_giermek/ikony/kot_rycerz_giermek_miecz_ikona.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "kot_rycerz_giermek_miecz",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": null,
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -41.641,
+     -61.118,
+     62.764
+    ]
+   }
   }
  ]
 }

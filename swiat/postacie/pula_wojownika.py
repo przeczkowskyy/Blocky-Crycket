@@ -946,6 +946,24 @@ def _mleczarz():
 _BUDOWA = {"giermek": _giermek, "podworkowy": _podworkowy, "targowy": _targowy, "kuchenny": _kuchenny, "mleczarz": _mleczarz}
 
 
+def bronie_do_gry():
+    """Miecze puli w grze (D-207 etap 3, 2.12.2026): jak bronie_klas.BRONIE — lista (id, nazwa, klasa, chwyt, plik
+    GLB, plik ekwipunek.json z korektą kota, zestaw) w kolejności kolumn arkusza Pawła. Modele: przebuduj.py
+    pula_wojownika_<zestaw> (wynik/pula_wojownika_<zestaw>/przedmioty/<id>.glb). Czytają: bronie_klas_roblox.py
+    (wgranie i akcesoria ReplicatedStorage/BronieKlas), bronie_klas_sklep.py (katalog kowala). Zestawu (premii za
+    komplet) w grze jeszcze nie ma — zbroje Wojownika to następna praca, więc „zestaw” = False także u Giermka."""
+    wynik = []
+    for z in sorted(ZESTAWY, key=lambda k: ZESTAWY[k]["kolumna"]):
+        if z not in _BUDOWA:
+            continue
+        id_ = _id(z, "miecz")
+        katalog = os.path.join(TU, "wynik", "pula_wojownika_" + z)
+        wynik.append((id_, ZESTAWY[z]["przedmioty"]["miecz"], "wojownik", CHWYT_BRONI[z],
+                      os.path.join(katalog, "przedmioty", id_ + ".glb"),
+                      os.path.join(katalog, "ekwipunek", "ekwipunek.json"), False))
+    return wynik
+
+
 # --------------------------------------------------------------------------- API
 def zrobione():
     """Zestawy, które mają już modele (kolejność kolumn Pawła)."""

@@ -58,7 +58,7 @@
       ]
     }
   },
-  "opis": "Zasoby Model broni Maga i Zwiadowcy (GLB z wynik/bronie_klas/przedmioty) wgrane do Roblox przez Studio. Pisze swiat/postacie/bronie_klas_roblox.py — nie edytować ręcznie.",
+  "opis": "Zasoby Model broni Maga i Zwiadowcy (GLB z wynik/bronie_klas/przedmioty) i mieczy Wojownika (GLB z wynik/pula_wojownika_<zestaw>/przedmioty) wgrane do Roblox przez Studio. Pisze swiat/postacie/bronie_klas_roblox.py — nie edytować ręcznie.",
   "zgoda": "Karol 2026-11-14: modele i materiały do gry B&C bez pytania, póki gra jest w testach",
   "mag_walek_czarodziejski": {
     "etap": "zasob",
@@ -255,8 +255,128 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 6
+      "Y180": 4
     },
-    "sprawdzono": "2026-11-27 21:11"
+    "sprawdzono": "2026-12-02 20:35"
+  },
+  "kot_rycerz_podworkowy_miecz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/pula_wojownika_podworkowy/przedmioty/kot_rycerz_podworkowy_miecz.glb",
+    "sha256": "467b56f7e9772569d80ecb263bd356dfedf45d72f51583d8a591c7d1054bcd14",
+    "czas": "2026-12-02 20:33",
+    "operacja": "93d053c8-2833-4840-8104-91382aa0a0e7",
+    "asset": "105000644826742",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/kot_rycerz_podworkowy_miecz",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0,
+        -0.745,
+        0.097
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "kot_rycerz_targowy_miecz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/pula_wojownika_targowy/przedmioty/kot_rycerz_targowy_miecz.glb",
+    "sha256": "e3b0d9ade441c32591353e9e3f70f41254a44514e5c41743a22b639065ee51ef",
+    "czas": "2026-12-02 20:33",
+    "operacja": "4bfa468a-705f-4f9f-aea7-8878804a4806",
+    "asset": "139019408459119",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/kot_rycerz_targowy_miecz",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.259,
+        -0.5,
+        0.005
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "kot_rycerz_kuchenny_miecz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/pula_wojownika_kuchenny/przedmioty/kot_rycerz_kuchenny_miecz.glb",
+    "sha256": "aea3aaf9ca6c4222d3d12d6cdfaeecbf702151ad5700c117b86027fdaa112169",
+    "czas": "2026-12-02 20:34",
+    "operacja": "ec4bc31d-50cf-4e91-8452-8ed38beac91b",
+    "asset": "105552758197029",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/kot_rycerz_kuchenny_miecz",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.016,
+        -0.84,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "kot_rycerz_mleczarz_miecz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/pula_wojownika_mleczarz/przedmioty/kot_rycerz_mleczarz_miecz.glb",
+    "sha256": "4361f562b18cd709841a3cabba1dce5434e67ca2362ec2ba6eb92e96c2d32ecd",
+    "czas": "2026-12-02 20:34",
+    "operacja": "60bad561-28d7-42ef-8102-7d398f3cc479",
+    "asset": "139706681911770",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/kot_rycerz_mleczarz_miecz",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.2335,
+        -0.72,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "kot_rycerz_giermek_miecz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/pula_wojownika_giermek/przedmioty/kot_rycerz_giermek_miecz.glb",
+    "sha256": "a8a362d5274c20dd17f3bdee4c0e0a9fcefe1d595b4dabb4b4014ced6807217a",
+    "czas": "2026-12-02 20:34",
+    "operacja": "054ad7fb-78a4-497c-aaa0-c9db1e46c23c",
+    "asset": "129882737484695",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/kot_rycerz_giermek_miecz",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0,
+        -0.71,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
   }
 }

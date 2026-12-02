@@ -86,6 +86,47 @@ który już walczy. Razem ok. 14–22 h pracy i 2–3 mln tokenów — przy limi
   cios, „Uderzenie z góry”) w raporcie panelu r-20261202-002145-efbe; reszta klipów sprawdzona tylko danymi.
   Miejsce zapisane (wersja 767), nieopublikowane.
 
+## Etap 3 — wynik, część 1 (2.12.2026): ruch ataku według broni (D-222) i miecze Wojownika
+
+- **Rodzaj broni** — jedno miejsce `swiat/postacie/kot_bronie.py` (jawna lista id → rodzaj + zgadywanie po nazwie dla
+  broni spoza listy); w katalogu kowala `bronie_klas_sklep.json` nowe pole `rodzaj`. Startowe: kij z kamieniem —
+  `mlot`, proca — `proca`, Mag — `kostur`. Miecze: Sztacheta, Kordelas, Giermek — `miecz`; Tasak Rzeźnika — `topor`
+  (tasakiem się rąbie); Pogrzebacz z Kominka — `dzida` (kłuje). Zwiadowca: nóż — `miecz`, sztylet — `sztylet`,
+  łuki — `luk`. Mag zawsze `kostur` (klipy bez zmian).
+- **Klipy rodzaju** (kod, 30 kl./s, chwila trafienia / wypuszczenia): Wojownik `atak` cięcie 0,8 s (0,33), `atak_mlot`
+  uderzenie z góry 0,8 s (0,40), `atak_topor` rąbnięcie z zamachu 0,93 s (0,50), `atak_pchniecie` 0,73 s (0,37);
+  Zwiadowca `atak_proca` 0,9 s (0,53), `atak_luk` 1,0 s (0,60), `strzal_luk` („Zatruta strzała” z łuku) 1,4 s (0,90),
+  `atak_ciecie` (nóż) 0,67 s (0,33), sztylet — dawny `atak` (pchnięcie, 0,27). Łuk w LEWEJ łapie (jak w danych broni):
+  łuk pionowo przed kotem, lico do celu, prawa łapa naciąga cięciwę do barku (ułożenie dłoni liczone z ułożenia łuku,
+  `kot_walka.luk`); z łukiem własny spoczynek i chód (`idle_luk`, `chod_luk`) i wersje `_luk` klipów wspólnych
+  (radość, unik, trafienie, upadek, uderzenie z góry, skupienie) — inaczej łuk wchodził w tułów do 0,45 studa.
+  Klipy wspólne z Kotem-Magiem: broń odchylona od głowy (miecze wchodziły w głowę do 0,37). Skille Wojownika bez
+  nowych klipów (cięcie, miażdżący cios, kamienna skóra, blok — sprawdzone z każdym mieczem).
+- **Odgrywanie:** aktor walki zna rodzaj broni w łapie (broń od kowala → tabela `rodzajeBroni`, bez niej broń startowa
+  klasy), gra klip rodzaju; proca i łuk strzelają z miejsca (choreografia `pocisk`, bez doskoku) — kamyk / strzała
+  leci z broni i dolatuje w chwili trafienia z dziennika; z procy „Zatruta strzała” to zatruty kamyk. Proca od kowala
+  w walce trzymana jak proca startowa (tak liczone są klipy). Liczby walki, silnik i dzienniki bez zmian.
+- **Miecze w grze:** 5 modeli z `pula_wojownika` wgranych jako zasoby Model (moderacja Approved, prawo Use dla gry),
+  akcesoria w `ReplicatedStorage/BronieKlas` (15 broni), katalog kowala z liczbami roboczymi (Lv 1/3/5/7/10,
+  40–650 Rybek, Broń + Siła), dane przymierzalni (korekta kota w katalogu) — broń od kowala trafia na `StaffPivot`
+  w walce i do łapy w świecie (klient kotów Pawła bierze ją z `BronieKlas` bez zmian). Ikon mieczy w Roblox jeszcze nie
+  ma (rendery z Blendera w `wynik/pula_wojownika_<zestaw>/ikony/`).
+- **Kontrola przenikania** (`kot_wojownik.py --kontrola --bron <id>`, łuk: `test_aktorow.py` KlipyWedlugBroni):
+  ruch własnego rodzaju czysty dla każdej broni; zostaje: blok z tasakiem 1 klatka 0,17 studa w głowie, kamienna skóra
+  z Mieczem ze Sztachety do 0,10, łuk w upadku (leżący kot) do 0,7 w ziemi, muśnięcia włosów elfa ≤ 0,08.
+- **Próby (2.12.2026):** bez Studio — `test_aktorow.py` 22 × OK, `test_odtwarzacza.py` 21 × OK (4644 dzienniki),
+  silnik `tools/walka/test_walki.py` 73 × OK (bez zmian), testy kowala 36, przymierzalni 30 i kuźni 14 × OK (liczby
+  przedmiotów +5), `publikacja_bc.py --sprawdz` — wszystkie pakiety gotowe do wydania. Studio, Edit: `test_rasy_edit.py`
+  OK. **Play** (`testy/proba_broni_play.py`, znacznik próby, broń daje haczyk kowala „daj”): 7 walk w Lesie z Leśnym
+  Slime'em — kij (`atak_mlot`), Miecz Giermka (`atak`), Tasak (`atak_topor`), Pogrzebacz (`atak_pchniecie`), proca
+  startowa i Proca z Gałęzi (`atak_proca`, kamyk był w scenie i zniknął, zwykły cios w stylu „pocisk”, przesunięcie
+  aktora ≤ 0,42 studa), Łuk z Wieszaka (w lewej łapie, `idle_luk` i `atak_luk`, strzała była i zniknęła, 0,33 studa);
+  w każdej: atrybut `RodzajBroni` jak w tabeli, broń przyspawana do `StaffPivot` (łuk do `LeftHand`), wynik klienta =
+  wynik serwera, niezgodności many i pasków 0, błędy obsługi 0, konsola czysta. **Obrazu brak:** widok rysował 59 kl./s,
+  ale zrzuty narzędzia Studio miały czarną scenę 3D (sam interfejs) — dwie próby (`testy/zrzuty_broni.py`), więc
+  wszystko sprawdzone danymi. Miejsce zapisane (wersja 780), nieopublikowane. Kuźni w Studio nie przebudowano (strona
+  Pawła): miecze są w jej danych w repo, w Studio dojdą po `swiat/kuznia/zbuduj.py --skrypty`.
+
 ## Po stronie Pawła
 
 - Okno ekwipunku: zakładanie stroju i broni (atrybut `StrojProba_<klasa>`, ten sam co dziś kowal) — etap 5.
@@ -97,10 +138,9 @@ który już walczy. Razem ok. 14–22 h pracy i 2–3 mln tokenów — przy limi
 
 ## Zostaje po etapie 2
 
-- Łuki od kowala (Zwiadowca): w walce trzyma je lewa łapa (korekta chwytu z danych broni), a klipy Zwiadowcy grają
-  procą w prawej — strzał z łuku wygląda jak gest. Osobny klip łuku albo łuk w prawej łapie — przy etapie 3.
-- Choreografie bez zmian: strzała Zwiadowcy leci z procy (wygląd pocisku „strzala” z danych umiejętności), kadr
-  „miażdżącego ciosu” liczy zamach 3,5 studa nad głową (dla kota z kijem to za dużo — kamera szersza niż trzeba).
+- ~~Łuki od kowala: klipy grają procą w prawej~~ — zrobione w etapie 3 (klipy łuku w lewej łapie, D-222).
+- ~~Strzała Zwiadowcy leci z procy~~ — z procy leci zatruty kamyk (D-222). Kadr „miażdżącego ciosu” nadal liczy
+  zamach 3,5 studa nad głową (dla kota to za dużo — kamera szersza niż trzeba).
 - `swiat/areny_walki/kamery.py` liczy kadry z wymiarów ludzkich aktorów (`aktorzy.AKTORZY`) — przy następnej
   zmianie aren przełączyć na `AKTORZY_GRY`.
 - Klipy kota nadal tylko z danych (moduł Klipy walki, Motor6D.Transform) — w walce nie potrzebują wgrania animacji;

@@ -738,6 +738,41 @@ Pocisk.strzala = function(fx, od, do_, czas, opcje)
 		{ grot2, CFrame.new(0, -0.27, -1.9) * CFrame.Angles(0, 0, math.pi) },
 		{ lotka, CFrame.new(0, 0, 1.3) }, { lotka2, CFrame.new(0, 0, 1.3) } }, od, do_, czas, opcje)
 end
+-- strzała ze zwykłego ataku łukiem (D-222): ten sam kształt, bez trucizny — metalowy grot, białe lotki, jasna smuga
+Pocisk.strzala_zwykla = function(fx, od, do_, czas, opcje)
+	local drzewce = fx:czesc({ Name = "Strzala", Size = Vector3.new(0.2, 0.2, 3.0), Color = hex("#C99A62"), Material = Enum.Material.SmoothPlastic })
+	local grot = fx:czesc({ Klasa = "WedgePart", Name = "StrzalaGrot", Size = Vector3.new(0.12, 0.5, 0.8), Color = hex("#B8C2CC"), Material = Enum.Material.Metal })
+	local grot2 = fx:czesc({ Klasa = "WedgePart", Name = "StrzalaGrot", Size = Vector3.new(0.12, 0.5, 0.8), Color = hex("#B8C2CC"), Material = Enum.Material.Metal })
+	local lotka = fx:czesc({ Name = "StrzalaLotka", Size = Vector3.new(0.7, 0.07, 0.65), Color = hex("#F4F1E8"), Material = Enum.Material.SmoothPlastic })
+	local lotka2 = fx:czesc({ Name = "StrzalaLotka", Size = Vector3.new(0.07, 0.7, 0.65), Color = hex("#F4F1E8"), Material = Enum.Material.SmoothPlastic })
+	fx:trail(drzewce, Vector3.new(0, 0.25, 1.3), Vector3.new(0, -0.25, 1.3), hex("#FFFFFF"), 0.3, 1.3)
+	if opcje.luk == nil then
+		opcje.luk = 0.6
+	end
+	return lot(fx, { { drzewce, CFrame.identity },
+		{ grot, CFrame.new(0, 0.25, -1.8) },
+		{ grot2, CFrame.new(0, -0.25, -1.8) * CFrame.Angles(0, 0, math.pi) },
+		{ lotka, CFrame.new(0, 0, 1.2) }, { lotka2, CFrame.new(0, 0, 1.2) } }, od, do_, czas, opcje)
+end
+-- kamyk z procy (D-222): szary otoczak z jasną smugą, lekki łuk lotu, wiruje
+Pocisk.kamyk = function(fx, od, do_, czas, opcje)
+	local g = fx:czesc({ Name = "Kamyk", Shape = Enum.PartType.Ball, Size = Vector3.new(0.55, 0.55, 0.55), Color = hex("#8D949C"), Material = Enum.Material.Slate })
+	fx:trail(g, Vector3.new(0, 0.18, 0), Vector3.new(0, -0.18, 0), hex("#E6E6E6"), 0.22)
+	opcje.wirowanie = 0.5
+	return lot(fx, { { g, CFrame.identity } }, od, do_, czas, opcje)
+end
+-- zatruty kamyk z procy („Zatruta strzała” z procy): zielona otoczka, zielona smuga i słabe światło
+Pocisk.kamyk_trujacy = function(fx, od, do_, czas, opcje)
+	local g = fx:czesc({ Name = "Kamyk", Shape = Enum.PartType.Ball, Size = Vector3.new(0.55, 0.55, 0.55), Color = hex("#6E7A63"), Material = Enum.Material.Slate })
+	local o = fx:czesc({ Name = "KamykTrucizna", Shape = Enum.PartType.Ball, Size = Vector3.one * 0.9, Color = hex("#8BEA4E"), Transparency = 0.5 })
+	fx:trail(g, Vector3.new(0, 0.22, 0), Vector3.new(0, -0.22, 0), hex("#8BEA4E"), 0.35)
+	opcje.swiatlo = fx:nowa("PointLight", { Color = hex("#8BEA4E"), Range = 3, Brightness = 1.2 }, g)
+	opcje.wirowanie = 0.5
+	if opcje.luk == nil then
+		opcje.luk = 0.45
+	end
+	return lot(fx, { { g, CFrame.identity }, { o, CFrame.identity } }, od, do_, czas, opcje)
+end
 Pocisk.kula_ognia = function(fx, od, do_, czas, opcje)
 	local g = fx:czesc({ Name = "KulaOgnia", Shape = Enum.PartType.Ball, Size = Vector3.one * 1.2, Color = hex("#FFE14A") })
 	local o = fx:czesc({ Name = "KulaOgniaPlomien", Shape = Enum.PartType.Ball, Size = Vector3.one * 1.9, Color = hex("#FF7A1F"), Transparency = 0.35 })

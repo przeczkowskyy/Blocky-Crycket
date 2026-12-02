@@ -324,6 +324,10 @@ def _bronie_puli(klucz, K):
                                                     ("rot", list(c["rot"]))])
     wynik = collections.OrderedDict()
     for p in wpisy:
+        if p["id"] not in kot and p.get("kot"):
+            # miecze Wojownika (D-207 etap 3, 2.12.2026): korekta kota w samym katalogu (z ekwipunek.json zestawu puli)
+            kot[p["id"]] = collections.OrderedDict([("zaczep", p["kot"]["zaczep"]), ("pos", list(p["kot"]["pos"])),
+                                                    ("rot", list(p["kot"]["rot"]))])
         if p["id"] not in kot:
             raise BladDanych("broń puli %s: brak korekty chwytu kota w %s" % (p["id"], os.path.relpath(EKWIPUNEK_BRONI, REPO)))
         if p["slot"] != "Weapon" or p.get("czesci") or not p.get("akcesorium"):

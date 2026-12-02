@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Próba w Play: ruch ataku według rodzaju broni (D-222) i miecze Wojownika na kocie (D-207 etap 3), 2.12.2026.
+
+    python -B swiat/test_walki2/testy/proba_broni_play.py [--studio <id>] [--wyj <folder>] [--tylko B1,B5]
+
+Jak proba_kotow_play.py (ten sam próbnik walki, znacznik próby — prawdziwy zapis gracza nietknięty; cudzy Play: czekamy
+co 2 min, najwyżej 12 min, i nie zatrzymujemy), ale gracz dostaje broń od kowala atrybutem StrojProba_<klasa> (ten sam,
+który pisze kowal; po próbie wraca poprzednia wartość). Walki w Lesie z Leśnym Slime'em (rasa Human):
+  B1 Wojownik, broń startowa (kij z kamieniem)  → rodzaj mlot,  klip atak_mlot (uderzenie z góry), doskok do celu
+  B2 Wojownik, Miecz Giermka                    → miecz, atak (cięcie)
+  B3 Wojownik, Tasak Rzeźnika Bolka             → topor, atak_topor (rąbnięcie)
+  B4 Wojownik, Pogrzebacz z Kominka             → dzida, atak_pchniecie (pchnięcie)
+  B5 Zwiadowca, broń startowa (proca)           → proca, atak_proca: strzał z miejsca, kamyk leci i znika
+  B6 Zwiadowca, Łuk z Wieszaka (lewa łapa)       → luk, atak_luk + idle_luk: strzał z miejsca, strzała leci i znika
+  B7 Zwiadowca, Proca z Gałęzi (od kowala)       → proca, chwyt walki procy startowej
+Dla każdej: aktor gracza jest kotem, atrybut RodzajBroni, broń w łapie (spaw do StaffPivot, łuk do LeftHand), zagrany
+klip rodzaju (dziennik ZagraneKlipy), pociski w scenie (Kamyk / Strzala: były i zniknęły), przesunięcie aktora gracza
+(broń strzelana: bez doskoku), wynik klienta = wynik serwera, bez niezgodności many i pasków i bez błędów obsługi.
+  B8 konsola bez błędów naszych pakietów
+Wynik: <wyj>/wynik.json. Kod 0 = wszystko OK, 1 = błąd, 2 = brak warunków.
+"""
+import argparse
+import json
+import os
+import sys
+import time
+
+sys.dont_write_bytecode = True
+TU = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, TU)
+from sesja_play import SesjaPlay, log, StudioMCP, wybierz_studio  # noqa: E402
+import proba_kotow_play as PK  # noqa: E402
+
+# (kod, klasa, id broni od kowala albo None = startowa, rodzaj, klip zwykłego ataku, strzelana)
+WALKI = (
+    ("B1", "wojownik", None, "mlot", "atak_mlot", False),
+    ("B2", "wojownik", "kot_rycerz_giermek_miecz", "miecz", "atak", False),
+    ("B3", "wojownik", "kot_rycerz_targowy_miecz", "topor", "atak_topor", False),
+    ("B4", "wojownik", "kot_rycerz_kuchenny_miecz", "dzida", "atak_pchniecie", False),
+    ("B5", "zwiadowca", None, "proca", "atak_proca", True),
+    ("B6", "zwiadowca", "zwiad_luk_z_wieszaka", "luk", "atak_luk", True),
+    ("B7", "zwiadowca", "zwiad_proca_z_galezi", "proca", "atak_proca", True),
+)
+
+# próbnik z proba_kotow_play + pociski w scenie, przesunięcie aktora gracza i rodzaj broni
+PROBNIK = PK.PROBNIK.replace(
+    '''local zagrane = ""''',
+    '''local zagrane = ""
+local pociskiMax, probekZPociskiem, pociskiNaKoniec, przes, start0 = 0, 0, 0, 0, nil
+local nazwyPociskow, stylZwyklego, zwykly = {}, {}, false''').replace(
+    '''	stan = ster:Invoke("stan")''',
+    '''	stan = ster:Invoke("stan")
+	-- zwykły cios gracza (bez umiejętności): styl choreografii i przesunięcie aktora tylko w tym czasie
+	zwykly = stan.kto == "gracz" and (stan.typ == "cios" or stan.typ == "krytyk" or stan.typ == "blok" or stan.typ == "unik")
+		and (stan.umiejetnosc == nil or stan.umiejetnosc == "")
+	if zwykly then stylZwyklego[tostring(stan.styl)] = true end''').replace(
+    '''	if model.Parent then
+		zagrane = model:GetAttribute("ZagraneKlipy") or zagrane''',
+    '''	if model.Parent then
+		zagrane = model:GetAttribute("ZagraneKlipy") or zagrane
+		local np = 0
+		for _, c in model.Parent:GetChildren() do
+			if c:IsA("BasePart") and (c.Name == "Kamyk" or c.Name == "Strzala" or c.Name == "PociskIskra") then
+				np += 1
+				nazwyPociskow[c.Name] = true
+			end
+		end
+		pociskiMax = math.max(pociskiMax, np)
+		if np > 0 then probekZPociskiem += 1 end
+		pociskiNaKoniec = np
+		local hrp = model:FindFirstChild("HumanoidRootPart")
+		if hrp then
+			if not start0 then start0 = hrp.Position end
+			if zwykly then
+				przes = math.max(przes, ((hrp.Position - start0) * Vector3.new(1, 0, 1)).Magnitude)
+			end
+		end''').replace(
+    '''w.zagrane = zagrane''',
+    '''w.zagrane = zagrane
+w.rodzajBroni = model:GetAttribute("RodzajBroni")
+w.pociskiMax, w.probekZPociskiem, w.pociskiNaKoniec, w.przesuniecie = pociskiMax, probekZPociskiem, pociskiNaKoniec, przes
+local np = {}
+for x in nazwyPociskow do table.insert(np, x) end
+w.nazwyPociskow = np
+local sz = {}
+for x in stylZwyklego do table.insert(sz, x) end
+w.stylZwyklego = sz''')
+
+
+def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--studio", default=None)
+    ap.add_argument("--wyj", default=os.path.join(TU, "..", "klatki", "proba_broni"))
+    ap.add_argument("--tylko", default="")
+    a = ap.parse_args()
+    tylko = {x for x in a.tylko.split(",") if x}
+    assert "pociskiMax" in PROBNIK and "rodzajBroni" in PROBNIK, "próbnik: podmiana nie weszła"
+    os.makedirs(a.wyj, exist_ok=True)
+    wynik = {"czas": time.strftime("%Y-%m-%d %H:%M:%S"), "punkty": {}}
+    sciezka = os.path.join(a.wyj, "wynik.json")
+
+    def zapisz():
+        with open(sciezka, "w", encoding="utf-8") as f:
+            json.dump(wynik, f, ensure_ascii=False, indent=1)
+
+    def punkt(kod, ok, opis, dane=None):
+        wynik["punkty"][kod] = {"ok": ok, "opis": opis, "dane": dane}
+        zapisz()
+        log("%-4s %s  %s" % (kod, {True: "OK", False: "BŁĄD", None: "?"}[ok], opis))
+
+    with StudioMCP(timeout=60) as s:
+        sid = wybierz_studio(s, a.studio)
+        for i in range(7):
+            st = s.call("get_studio_state", {"studio_id": sid})["text"]
+            if "Current Studio Mode: Edit" in st:
+                break
+            log("Studio nie w Edit (ktoś gra?) — czekam 2 min (%d/6)" % (i + 1))
+            if i == 6:
+                wynik["przerwane"] = "Studio nie wróciło do Edit w 12 min"
+                zapisz()
+                return 2
+            time.sleep(120)
+
+    with SesjaPlay(a.studio, timeout=240) as sp:
+        js = lambda kod, dm="Client", t=200: json.loads(sp.luau(kod, dm, timeout=t))  # noqa: E731
+        KP, J, GRACZ = PK.KP, PK.J, PK.GRACZ
+        fps = js('local n = 0 local c = game:GetService("RunService").RenderStepped:Connect(function() n += 1 end) '
+                 'task.wait(2) c:Disconnect() return tostring(n / 2)')
+        pchaj = float(fps) < 1.0
+        wynik["fps"] = fps
+        log("widok rysuje %s kl./s%s" % (fps, " — scena pchana haczykiem „przewin”" if pchaj else ""))
+        stare = js(GRACZ + 'return game:GetService("HttpService"):JSONEncode({ w = g:GetAttribute("StrojProba_wojownik"), '
+                   'z = g:GetAttribute("StrojProba_zwiadowca"), r = g:GetAttribute("Race") })', "Server")
+        wynik["atrybuty_przed"] = stare
+        sp.luau(KP + 'k:SetAttribute("TestBohater", true) k:SetAttribute("TestBezSesji", true) return "ok"', "Server")
+        gotowy = js(KP + 'local t0 = os.clock() while os.clock() - t0 < 40 and not k:GetAttribute("SerwerGotowy") do task.wait(0.5) end '
+                    'return H:JSONEncode({ serwer = k:GetAttribute("SerwerGotowy"), potworow = #k.Stan:GetChildren() })', "Server", 60)
+        log("las:", gotowy)
+        sp.luau(GRACZ + 'g:SetAttribute("Race", "Human") return "ok"', "Server")
+        for kod, klasa, bron, rodzaj, klip, strzelana in WALKI:
+            if tylko and kod not in tylko:
+                continue
+            try:
+                atr = "StrojProba_" + klasa
+                bo = sp.luau(KP + 'return tostring(k.Sygnaly.SterowanieKlienta:Invoke("bohater", "%s", "auto"))' % klasa)
+                time.sleep(1.5)
+                # broń od kowala PO wyborze bohatera: kowal zdejmuje ze stroju przedmioty, których gracz nie ma
+                # (L.strojDoUstawienia), więc najpierw haczyk kowala „daj” (zapis próby wyłączony — prawdziwy profil
+                # nietknięty), potem atrybut stroju jak po założeniu u kowala
+                if bron:
+                    daj = sp.luau(GRACZ + 'local r = workspace.KowalProba.Sygnaly.SterowanieSerwera:Invoke("daj", g, "%s") '
+                                  'return tostring(r and r.ok)' % bron, "Server")
+                    log("kowal daj %s: %s" % (bron, daj))
+                sp.luau(GRACZ + ('g:SetAttribute("%s", %s) return "ok"' % (atr, '"%s"' % bron if bron else "nil")), "Server")
+                time.sleep(0.5)
+                atr_po = sp.luau(GRACZ + 'return tostring(g:GetAttribute("%s"))' % atr, "Server")
+                proby, start = [], False
+                for _ in range(4):
+                    cel = js(KP + J + 'for _, c in k.Stan:GetChildren() do if c:GetAttribute("Gatunek") == "lesny_slime" '
+                             'and c:GetAttribute("Stan") ~= "zajety" then return H:JSONEncode({ id = c.Name, p = J(c:GetAttribute("Pozycja")) }) end end '
+                             'return H:JSONEncode({})', "Server")
+                    if not cel:
+                        proby.append("brak slime'a")
+                        time.sleep(3)
+                        continue
+                    p = cel["p"]
+                    sp.luau(GRACZ + 'local hrp = g.Character.HumanoidRootPart local p = Vector3.new(%f, %f, %f) '
+                            'hrp.Parent:PivotTo(CFrame.lookAt(p, p + Vector3.new(1, 0, 0))) hrp.AssemblyLinearVelocity = Vector3.zero '
+                            'return "ok"' % (p[0] - 4, p[1] + 3.2, p[2]), "Server")
+                    time.sleep(0.8)
+                    r = sp.luau(KP + 'k:SetAttribute("OstatniaOdmowa", nil) return tostring(k.Sygnaly.SterowanieKlienta:Invoke("walcz", "%s"))' % cel["id"])
+                    time.sleep(2.0)
+                    trwa = js('return game:GetService("HttpService"):JSONEncode(workspace.TestWalki2.Sygnaly.Sterowanie:Invoke("stan"))')
+                    odm = sp.luau(KP + 'return tostring(k:GetAttribute("OstatniaOdmowa"))')
+                    proby.append({"id": cel["id"], "walcz": r, "faza": trwa.get("faza"), "odmowa": odm})
+                    if trwa.get("faza") in ("prosba", "odtwarzanie"):
+                        start = True
+                        break
+                    time.sleep(4)
+                if not start:
+                    punkt(kod, False, "%s/%s: walka nie ruszyła: %s" % (klasa, bron, proby), {"bohater": bo, "proby": proby})
+                    continue
+                w = js(PROBNIK.replace("__KLUCZ__", klasa).replace("__PCHAJ__", "true" if pchaj else "false"), "Client", 240)
+                serwer = js(KP + J + 'return H:JSONEncode(J({ ostatnia = k:GetAttribute("SerwerOstatniaWalka"), '
+                            'licznik = k:GetAttribute("SerwerLicznikWalk") }))', "Server")
+                zagrane = [x.split("@")[0] for x in (w.get("zagrane") or "").split(",") if x]
+                nazwy = sorted({x.split(":")[0] for x in zagrane})
+                kosci = w.get("kosci") or []
+                grupy = w.get("grupy") or {}
+                bronie = [n for n in grupy if n.startswith("BronStartowa_") or n.startswith("Bron_")]
+                spaw = grupy.get(bronie[0], {}).get("spaw") if bronie else None
+                oczek_spaw = ["LeftHand"] if rodzaj == "luk" else ["StaffPivot"]
+                oczek_grupa = ("Bron_" + bron) if bron else None
+                kl = w.get("klient") or {}
+                atak_zagrany = klip in nazwy
+                pociski_ok = (not strzelana) or (w.get("pociskiMax", 0) >= 1 and w.get("pociskiNaKoniec", 1) == 0)
+                style = w.get("stylZwyklego") or []
+                ruch_ok = (w.get("przesuniecie", 0) < 2.0 and style == ["pocisk"]) if strzelana else ("wrecz" in style)
+                ok = (not w.get("brak") and "Tail" in kosci and "StaffPivot" in kosci
+                      and w.get("rodzajBroni") == rodzaj and len(bronie) == 1 and spaw == oczek_spaw
+                      and (oczek_grupa is None or bronie[0] == oczek_grupa)
+                      and (rodzaj != "luk" or "idle_luk" in nazwy)
+                      and atak_zagrany and pociski_ok and ruch_ok and w.get("koniecFazy")
+                      and kl.get("wynik") not in (None, "") and not kl.get("many") and not kl.get("paski")
+                      and not kl.get("bledy"))
+                punkt(kod, bool(ok), "%s z %s: rodzaj %s (oczek. %s), broń %s → %s; klip ataku %s %s; klipy %s; pociski: "
+                      "najwięcej %s naraz (%s), próbek z pociskiem %s, na koniec %s; zwykły cios: styl %s, przesunięcie aktora %.2f st; "
+                      "wynik klienta %s, serwer %s; many/paski/błędy %s/%s/%s" % (
+                          klasa, bron or "broń startowa", w.get("rodzajBroni"), rodzaj, bronie, spaw, klip,
+                          "ZAGRANY" if atak_zagrany else "NIE ZAGRANY", nazwy, w.get("pociskiMax"), w.get("nazwyPociskow"),
+                          w.get("probekZPociskiem"), w.get("pociskiNaKoniec"), style, w.get("przesuniecie") or 0,
+                          kl.get("wynik"), serwer.get("ostatnia"), kl.get("many"), kl.get("paski"), kl.get("bledy")),
+                      {"probnik": {k: v for k, v in w.items() if k not in ("katy", "odBroni")}, "serwer": serwer,
+                       "proby": proby, "zagrane": zagrane, "atrybut_przed_walka": atr_po})
+            except Exception as e:  # noqa: BLE001
+                punkt(kod, False, "%s/%s: wyjątek %s" % (klasa, bron, str(e)[:300]))
+            try:
+                sp.luau('workspace.TestWalki2.Sygnaly.Sterowanie:Invoke("zamknij") return "ok"')
+            except Exception:  # noqa: BLE001
+                pass
+            time.sleep(3)
+        # przywrócenie atrybutów gracza (broń od kowala, rasa) i znaczników lasu
+        def lua(v):
+            return '"%s"' % v if isinstance(v, str) else "nil"
+        sp.luau(GRACZ + 'g:SetAttribute("StrojProba_wojownik", %s) g:SetAttribute("StrojProba_zwiadowca", %s) '
+                'g:SetAttribute("Race", %s) return "ok"' % (lua(stare.get("w")), lua(stare.get("z")), lua(stare.get("r"))),
+                "Server")
+        sp.luau(KP + 'k:SetAttribute("TestBezSesji", nil) return "ok"', "Server")
+        kons = sp.konsola()
+        nasze = [x for x in kons.splitlines() if any(t in x for t in ("TestWalki2", "Aktorzy", "Klipy", "Odtwarzacz", "LasPasGra",
+                                                                       "StrojeProba", "KlientPotworow", "Efekty"))
+                 and any(t in x.lower() for t in ("error", "błąd", "blad", "warn", "stack", "nil"))]
+        wynik["konsola_ogon"] = kons.splitlines()[-80:]
+        punkt("B8", not nasze, "konsola: %d wierszy z naszych pakietów z błędem/ostrzeżeniem%s" % (
+            len(nasze), (": %s" % nasze[:6]) if nasze else ""), nasze[:30])
+    wynik["edit_po"] = getattr(sp, "edit_po", None)
+    zapisz()
+    zle = [k for k, v in wynik["punkty"].items() if v["ok"] is False]
+    log("WYNIK:", "OK" if not zle else "błędy w %s" % zle, "| Studio w Edit po próbie:", wynik["edit_po"])
+    return 0 if not zle else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

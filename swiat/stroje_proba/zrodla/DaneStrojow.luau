@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót c2ffe33e131c.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 3f81eea2c394.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "c2ffe33e131c"
+D.skrot = "3f81eea2c394"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -230,6 +230,11 @@ D.klasy["wojownik"] = {
 				"rycerz_dzungla_miecz",
 				"rycerz_dzungla_tarcza",
 			},
+		},
+		{
+			id = "pula",
+			nazwa = "broń Lv 1–10",
+			przedmioty = { "kot_rycerz_podworkowy_miecz", "kot_rycerz_targowy_miecz", "kot_rycerz_kuchenny_miecz", "kot_rycerz_mleczarz_miecz", "kot_rycerz_giermek_miecz" },
 		},
 	},
 }
@@ -1590,6 +1595,86 @@ D.przedmioty["kot_mag_kostur"].segmenty = {
 		{0,"Odlamek",0.44,2.14,0,0,-2.35619,-0.34907,0.1,0.16,0.1,"9B4DFF",5,""},
 	} },
 }
+D.przedmioty["kot_rycerz_podworkowy_miecz"] = {
+	nazwa = "Miecz ze Sztachety",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "kot_rycerz_podworkowy_miecz",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -41.641, -61.118, 62.764 } },
+	},
+}
+D.przedmioty["kot_rycerz_podworkowy_miecz"].segmenty = {}
+D.przedmioty["kot_rycerz_targowy_miecz"] = {
+	nazwa = "Tasak Rzeźnika Bolka",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "kot_rycerz_targowy_miecz",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -41.641, -61.118, 62.764 } },
+	},
+}
+D.przedmioty["kot_rycerz_targowy_miecz"].segmenty = {}
+D.przedmioty["kot_rycerz_kuchenny_miecz"] = {
+	nazwa = "Pogrzebacz z Kominka",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "kot_rycerz_kuchenny_miecz",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -41.641, -61.118, 62.764 } },
+	},
+}
+D.przedmioty["kot_rycerz_kuchenny_miecz"].segmenty = {}
+D.przedmioty["kot_rycerz_mleczarz_miecz"] = {
+	nazwa = "Zardzewiały Kordelas",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "kot_rycerz_mleczarz_miecz",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -41.641, -61.118, 62.764 } },
+	},
+}
+D.przedmioty["kot_rycerz_mleczarz_miecz"].segmenty = {}
+D.przedmioty["kot_rycerz_giermek_miecz"] = {
+	nazwa = "Miecz Giermka",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "kot_rycerz_giermek_miecz",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -41.641, -61.118, 62.764 } },
+	},
+}
+D.przedmioty["kot_rycerz_giermek_miecz"].segmenty = {}
 D.przedmioty["zwiad_proca_z_galezi"] = {
 	nazwa = "Proca z Gałęzi",
 	slot = "Weapon",

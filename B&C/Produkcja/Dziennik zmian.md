@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-02 · Claude Code u Karola (ruch ataku według rodzaju broni; miecze Wojownika na kocie)
+- **Skąd:** propozycja D-222 (Karol 2.12: osobny atak dla procy, łuku, miecza, topora, dzidy) i plan kotów, etap 3; Karol: „Tak, proszę zrób to”.
+- **Ruch ataku według broni (`swiat/test_walki2`, `swiat/postacie`):** rodzaj broni z jednej listy (`swiat/postacie/kot_bronie.py`, pole `rodzaj` w katalogu kowala, zgadywanie po nazwie dla nowych broni); aktor walki bierze broń od kowala albo startową. Ataki: miecz — cięcie, młot i kij — uderzenie z góry, topór (tasak) — rąbnięcie, dzida (pogrzebacz) — pchnięcie, sztylet — pchnięcie, proca — strzał z kamykiem, łuk — naciągnięcie i strzała; kostur Maga bez zmian. Proca i łuk nie podchodzą do celu, pocisk dolatuje w chwili trafienia z dziennika. Łuk w lewej łapie, własny spoczynek i chód. Liczby walki bez zmian.
+- **Miecze Wojownika:** pięć mieczy z puli Wojownika (podwórkowy, targowy, kuchenny, mleczarza, giermka) wgranych do Roblox (zgoda Karola na modele z 14.11), w `BronieKlas`, w katalogu kowala (liczby robocze: Lv 1/3/5/7/10, 40–650 Rybek) i w przymierzalni; w walce w łapie kota.
+- **Sprawdzenie:** testy aktorów 22, odtwarzacza 21, silnika 73, kowala 36, przymierzalni 30, kuźni 14 — zielone; wersja do wydania nadal przechodzi; próba w Play 7/7 danymi (kij, miecz, tasak, pogrzebacz, proca startowa, łuk, proca od kowala — właściwy ruch, pocisk pojawia się i znika, wynik zgodny z serwerem, konsola czysta). Zrzutów brak — scena 3D w tle wyszła czarna. Wersja miejsca 780; raport w panelu r-20261202-210508-e432.
+- **Znane usterki:** umiejętności Wojownika nie mają osobnego ruchu na każdy miecz (blok z tasakiem i kamienna skóra z jednym mieczem lekko wchodzą w głowę), łuk w upadku częściowo w ziemi, kadr miażdżącego ciosu za szeroki.
+- **Do Pawła:** wpisy mieczy w jego danych przedmiotów i Indexie, przebudowa kuźni w Studio (zadanie w [[Zadania]]); ikony mieczy czekają na wgranie obrazów.
+- **Pliki:** `swiat/postacie/` (`kot_bronie.py`, `kot_walka.py`, `kot_wojownik.py`, `kot_zwiadowca.py`, `pula_wojownika.py`, `bronie_klas_*`, `KOTY_KLAS_PLAN.md`), `swiat/test_walki2/`, dane kowala, przymierzalni i kuźni (wygenerowane); [[Zadania]].
+
 ## 2026-12-02 · Panel (ludzie)
 - Karol (kod osobisty w chmurze): odpowiedź na pytanie 140 ([[Pytania otwarte]])
 

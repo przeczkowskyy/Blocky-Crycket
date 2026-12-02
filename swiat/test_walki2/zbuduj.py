@@ -393,12 +393,39 @@ def wyglad_roblox(d, w):
     return materialy, czesci
 
 
+# D-222 (2.12.2026): proca od kowala ma w świecie chwyt rodzaju „proca” (chwyty.py: 30° na zewnątrz), a klipy Zwiadowcy
+# trzymają procę wzdłuż osi łapy jak procę startową — w walce proca od kowala dostaje chwyt procy startowej (pos i rot
+# w układzie biblioteki, jak akcesorium.kot; kontrola przenikania: czysto we wszystkich klipach Zwiadowcy)
+CHWYT_WALKI = {"proca": {"pos": [-0.12, 0.03, 0.0], "rot": [-90.0, 0.0, 0.0]}}
+
+
+def rodzaje_broni():
+    """Tabela rodzajów broni dla aktorów walki (D-222): id broni -> rodzaj (jawna lista kot_bronie.BRONIE i pole
+    „rodzaj” katalogu kowala swiat/postacie/bronie_klas_sklep.json), rodzaj broni startowej klasy, rodzaje strzelane
+    i chwyt walki rodzaju."""
+    from swiat.postacie import kot_bronie as KB
+    rodzaje = dict(KB.BRONIE)
+    katalog = os.path.join(REPO, "swiat", "postacie", "bronie_klas_sklep.json")
+    if os.path.isfile(katalog):
+        import json
+        with open(katalog, encoding="utf-8") as fk:
+            przedmioty = json.load(fk)["przedmioty"]
+        for p in przedmioty:
+            rodzaje[p["id"]] = p.get("rodzaj") or KB.rodzaj(p["id"], p.get("nazwa"), p.get("chwyt"), p.get("klasa"))
+    bledy = [r for r in list(rodzaje.values()) + list(KB.STARTOWE.values()) if r not in KB.RODZAJE]
+    if bledy:
+        raise ValueError("nieznane rodzaje broni: %s" % sorted(set(bledy)))
+    return {"rodzajeBroni": dict(sorted(rodzaje.items())), "bronStartowa": dict(KB.STARTOWE),
+            "strzelane": {r: True for r in KB.STRZELANE}, "chwytWalki": CHWYT_WALKI}
+
+
 def moduly_danych():
     """(ścieżka, źródło) modułów wygenerowanych z tabeli aktorów i dane/<klucz>.json, plus dane do szablonów."""
     naglowek = "-- Wygenerowane przez swiat/test_walki2/zbuduj.py z %s — nie edytuj ręcznie.\n" + STRAZNIK_MODULU
     # aktorzy GRY (D-207, 1.12.2026): Wojownik i Zwiadowca jako koty (aktorzy.AKTORZY_KOTY, dane/kot_<klasa>.json);
     # ludzcy aktorzy klas zostają w aktorzy.AKTORZY tylko jako dane odniesienia innych pakietów
     tabela = {"kolejnosc": [w["klucz"] for w in A.AKTORZY_GRY], "akcje": A.AKCJE, "aktorzy": {}}
+    tabela.update(rodzaje_broni())
     dane_aktorow, szablony = [], []
     for w in A.AKTORZY_GRY:
         d = A.wczytaj_wpis(w)
@@ -421,6 +448,9 @@ def moduly_danych():
             "hrp": d["hrp"], "punkty": [p[0] for p in d["punkty"]],
             "liczbaCzesci": len(d["czesci"]),
             "lezy": obwiednia_lezenia(d) or False,
+            # D-222: klipy i punkty według rodzaju broni w łapie (aktorzy.py „bronie”; rodzaj: kot_bronie.py)
+            "klipyBroni": {r: {a: k for a, k in v.items() if a != "punkty"} for r, v in (w.get("bronie") or {}).items()},
+            "punktyBroni": {r: dict(v["punkty"]) for r, v in (w.get("bronie") or {}).items() if v.get("punkty")},
         }
         geo = geometria_ciosu(d)
         tabela["aktorzy"][w["klucz"]].update(geo)

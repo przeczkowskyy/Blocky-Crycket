@@ -662,6 +662,42 @@ return {
 			poziom = 17,
 			baza = { Strength = 6, Constitution = 6 },
 		},
+		kot_rycerz_podworkowy_miecz = {
+			id = "kot_rycerz_podworkowy_miecz",
+			nazwa = "Miecz ze Sztachety",
+			slot = "Weapon",
+			klasa = "wojownik",
+			kraina = "las",
+			poziom = 1,
+			baza = { bron = 1 },
+		},
+		kot_rycerz_targowy_miecz = {
+			id = "kot_rycerz_targowy_miecz",
+			nazwa = "Tasak Rzeźnika Bolka",
+			slot = "Weapon",
+			klasa = "wojownik",
+			kraina = "las",
+			poziom = 3,
+			baza = { bron = 1, Strength = 1 },
+		},
+		kot_rycerz_kuchenny_miecz = {
+			id = "kot_rycerz_kuchenny_miecz",
+			nazwa = "Pogrzebacz z Kominka",
+			slot = "Weapon",
+			klasa = "wojownik",
+			kraina = "las",
+			poziom = 5,
+			baza = { bron = 2, Strength = 1 },
+		},
+		kot_rycerz_mleczarz_miecz = {
+			id = "kot_rycerz_mleczarz_miecz",
+			nazwa = "Zardzewiały Kordelas",
+			slot = "Weapon",
+			klasa = "wojownik",
+			kraina = "las",
+			poziom = 7,
+			baza = { bron = 2, Strength = 2 },
+		},
 		rycerz_las_miecz = {
 			id = "rycerz_las_miecz",
 			nazwa = "Liściasty Miecz Gaju",
@@ -670,6 +706,15 @@ return {
 			kraina = "las",
 			poziom = 7,
 			baza = { bron = 2 },
+		},
+		kot_rycerz_giermek_miecz = {
+			id = "kot_rycerz_giermek_miecz",
+			nazwa = "Miecz Giermka",
+			slot = "Weapon",
+			klasa = "wojownik",
+			kraina = "las",
+			poziom = 10,
+			baza = { bron = 3, Strength = 2 },
 		},
 		rycerz_las_tarcza = {
 			id = "rycerz_las_tarcza",
@@ -1321,7 +1366,18 @@ return {
 			},
 		},
 		wojownik = {
-			Weapon = { las = { "rycerz_las_miecz" }, bagno = { "rycerz_bagno_miecz" }, dzungla = { "rycerz_dzungla_miecz" } },
+			Weapon = {
+				las = {
+					"kot_rycerz_podworkowy_miecz",
+					"kot_rycerz_targowy_miecz",
+					"kot_rycerz_kuchenny_miecz",
+					"kot_rycerz_mleczarz_miecz",
+					"rycerz_las_miecz",
+					"kot_rycerz_giermek_miecz",
+				},
+				bagno = { "rycerz_bagno_miecz" },
+				dzungla = { "rycerz_dzungla_miecz" },
+			},
 			OffHand = { las = { "rycerz_las_tarcza" }, bagno = { "rycerz_bagno_tarcza" }, dzungla = { "rycerz_dzungla_tarcza" } },
 			Helmet = { las = { "rycerz_las_helm" }, bagno = { "rycerz_bagno_helm" }, dzungla = { "rycerz_dzungla_helm" } },
 			Chest = { las = { "rycerz_las_zbroja" }, bagno = { "rycerz_bagno_zbroja" }, dzungla = { "rycerz_dzungla_zbroja" } },
@@ -1445,7 +1501,12 @@ return {
 			"kot_mag_dzungla_pas",
 		},
 		wojownik = {
+			"kot_rycerz_podworkowy_miecz",
+			"kot_rycerz_targowy_miecz",
+			"kot_rycerz_kuchenny_miecz",
+			"kot_rycerz_mleczarz_miecz",
 			"rycerz_las_miecz",
+			"kot_rycerz_giermek_miecz",
 			"rycerz_las_tarcza",
 			"rycerz_las_helm",
 			"rycerz_las_zbroja",
@@ -2045,7 +2106,20 @@ return {
 				},
 			},
 		},
-		{ f = "pula", a = { "wojownik", "Weapon", "las" }, w = { { "rycerz_las_miecz" } } },
+		{
+			f = "pula",
+			a = { "wojownik", "Weapon", "las" },
+			w = {
+				{
+					"kot_rycerz_podworkowy_miecz",
+					"kot_rycerz_targowy_miecz",
+					"kot_rycerz_kuchenny_miecz",
+					"kot_rycerz_mleczarz_miecz",
+					"rycerz_las_miecz",
+					"kot_rycerz_giermek_miecz",
+				},
+			},
+		},
 		{ f = "pula", a = { "wojownik", "OffHand", "las" }, w = { { "rycerz_las_tarcza" } } },
 		{ f = "pula", a = { "wojownik", "Helmet", "las" }, w = { { "rycerz_las_helm" } } },
 		{ f = "pula", a = { "wojownik", "Chest", "las" }, w = { { "rycerz_las_zbroja" } } },
@@ -2182,7 +2256,7 @@ return {
 		{
 			f = "rzutStatystyk",
 			a = {
-				"mag_kapcie_z_pomponem",
+				"kot_rycerz_mleczarz_miecz",
 				"epic",
 				"dzungla",
 				{
@@ -2200,12 +2274,12 @@ return {
 					0.4078622507599535,
 				},
 			},
-			w = { { Dexterity = 1, Constitution = 6 } },
+			w = { { bron = 3, Strength = 3, Constitution = 6 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"mag_pas_z_fiolkami",
+				"mag_kostur_ucznia",
 				"legendary",
 				"las",
 				{
@@ -2223,12 +2297,12 @@ return {
 					0.3772579935982212,
 				},
 			},
-			w = { { Constitution = 6, Strength = 4 } },
+			w = { { bron = 5, Intelligence = 7, Strength = 4 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"mag_sandaly_pielgrzyma",
+				"mag_rekawice_alchemika",
 				"unique",
 				"bagno",
 				{
@@ -2246,12 +2320,12 @@ return {
 					0.555324171487201,
 				},
 			},
-			w = { { Dexterity = 4, Luck = 8 } },
+			w = { { Intelligence = 7, Luck = 8 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"mag_turban_z_recznika",
+				"mag_szata_z_zaslony",
 				"common",
 				"dzungla",
 				{
@@ -2269,12 +2343,12 @@ return {
 					0.7992092436941812,
 				},
 			},
-			w = { { Constitution = 2, Intelligence = 4 } },
+			w = { { pancerz = 4, Constitution = 2 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"rycerz_bagno_tarcza",
+				"rycerz_bagno_buty",
 				"rare",
 				"las",
 				{
@@ -2292,12 +2366,12 @@ return {
 					0.8897484450682744,
 				},
 			},
-			w = { { tarcza = 0.05, Constitution = 2 } },
+			w = { { Dexterity = 7 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"rycerz_dzungla_tarcza",
+				"rycerz_dzungla_buty",
 				"epic",
 				"bagno",
 				{
@@ -2315,12 +2389,12 @@ return {
 					0.30216705093070073,
 				},
 			},
-			w = { { tarcza = 0.08, Constitution = 4, Intelligence = 4 } },
+			w = { { Dexterity = 15, Intelligence = 4 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"rycerz_las_tarcza",
+				"rycerz_las_buty",
 				"legendary",
 				"dzungla",
 				{
@@ -2338,12 +2412,12 @@ return {
 					0.25947561261770513,
 				},
 			},
-			w = { { tarcza = 0.04, Constitution = 14 } },
+			w = { { Dexterity = 6, Constitution = 12 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"zwiad_kubrak_drwala",
+				"zwiad_buty_klusownika",
 				"unique",
 				"las",
 				{
@@ -2361,12 +2435,12 @@ return {
 					0.8843360115943086,
 				},
 			},
-			w = { { pancerz = 7, Intelligence = 4 } },
+			w = { { Dexterity = 8, Intelligence = 4 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"zwiad_opaska_z_lopianu",
+				"zwiad_lapcie_z_lyka",
 				"common",
 				"bagno",
 				{
@@ -2384,12 +2458,12 @@ return {
 					0.31554849235816174,
 				},
 			},
-			w = { { pancerz = 2, Dexterity = 3 } },
+			w = { { Dexterity = 2 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"zwiad_proca_z_galezi",
+				"zwiad_pas_klusownika",
 				"rare",
 				"dzungla",
 				{
@@ -2407,12 +2481,12 @@ return {
 					0.8946100921737974,
 				},
 			},
-			w = { { bron = 1 } },
+			w = { { Constitution = 6 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"zwiadowca_bagno_kaptur",
+				"zwiad_rekawice_zbieracza_jagod",
 				"epic",
 				"las",
 				{
@@ -2430,12 +2504,12 @@ return {
 					0.8606357661455291,
 				},
 			},
-			w = { { pancerz = 6, Dexterity = 8, Intelligence = 2 } },
+			w = { { Strength = 3, Intelligence = 2 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"zwiadowca_dzungla_kaptur",
+				"zwiadowca_bagno_luk",
 				"legendary",
 				"bagno",
 				{
@@ -2453,12 +2527,12 @@ return {
 					0.6200810821182245,
 				},
 			},
-			w = { { pancerz = 14, Dexterity = 18, Strength = 8 } },
+			w = { { bron = 8, Luck = 8, Strength = 8 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"zwiadowca_las_kaptur",
+				"zwiadowca_dzungla_luk",
 				"unique",
 				"dzungla",
 				{
@@ -2476,12 +2550,12 @@ return {
 					0.4519926047956022,
 				},
 			},
-			w = { { pancerz = 4, Dexterity = 6, Intelligence = 12 } },
+			w = { { bron = 12, Luck = 10, Intelligence = 12 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"kot_mag_bagno_kostur",
+				"zwiadowca_las_luk",
 				"common",
 				"las",
 				{
@@ -2499,12 +2573,12 @@ return {
 					0.020772231939855446,
 				},
 			},
-			w = { { bron = 4, Intelligence = 4 } },
+			w = { { bron = 2, Luck = 2 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"kot_mag_las_kapelusz",
+				"kot_mag_bagno_szata",
 				"rare",
 				"bagno",
 				{
@@ -2522,12 +2596,12 @@ return {
 					0.10646362660336206,
 				},
 			},
-			w = { { Constitution = 2, Intelligence = 3 } },
+			w = { { pancerz = 13, Constitution = 5 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"mag_kapelusz_z_gazety",
+				"kot_mag_las_pas",
 				"epic",
 				"dzungla",
 				{
@@ -2545,12 +2619,12 @@ return {
 					0.3095466180094406,
 				},
 			},
-			w = { { Constitution = 2, Intelligence = 3, Dexterity = 6 } },
+			w = { { Strength = 3, Constitution = 3, Dexterity = 6 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"mag_peleryna_z_obrusa",
+				"mag_filcowe_buty",
 				"legendary",
 				"las",
 				{
@@ -2568,12 +2642,12 @@ return {
 					0.5558916837672009,
 				},
 			},
-			w = { { pancerz = 7, Constitution = 2, Intelligence = 4 } },
+			w = { { Dexterity = 9, Intelligence = 4 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"mag_szarfa_w_gwiazdki",
+				"mag_pantofle_z_zawijasem",
 				"unique",
 				"bagno",
 				{
@@ -2591,12 +2665,12 @@ return {
 					0.8277371466318486,
 				},
 			},
-			w = { { Constitution = 4, Strength = 8 } },
+			w = { { Dexterity = 6, Strength = 8 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"mag_walek_czarodziejski",
+				"mag_rozdzka_z_patyka",
 				"common",
 				"dzungla",
 				{
@@ -2614,12 +2688,12 @@ return {
 					0.4756110541479627,
 				},
 			},
-			w = { { bron = 2, Intelligence = 1 } },
+			w = { { bron = 1 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"rycerz_bagno_zbroja",
+				"mag_sznur_od_szlafroka",
 				"rare",
 				"las",
 				{
@@ -2637,12 +2711,12 @@ return {
 					0.1059915774155018,
 				},
 			},
-			w = { { pancerz = 9 } },
+			w = { { Constitution = 1 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"rycerz_dzungla_zbroja",
+				"rycerz_bagno_pas",
 				"epic",
 				"bagno",
 				{
@@ -2660,12 +2734,12 @@ return {
 					0.23854528643012984,
 				},
 			},
-			w = { { pancerz = 18, Strength = 4 } },
+			w = { { Constitution = 6, Strength = 4 } },
 		},
 		{
 			f = "rzutStatystyk",
 			a = {
-				"rycerz_las_zbroja",
+				"rycerz_dzungla_pas",
 				"legendary",
 				"dzungla",
 				{
@@ -2683,7 +2757,7 @@ return {
 					0.41632600267070075,
 				},
 			},
-			w = { { pancerz = 8, Dexterity = 12 } },
+			w = { { Constitution = 13, Dexterity = 12 } },
 		},
 		{
 			f = "ocena",
@@ -5675,5 +5749,5 @@ return {
 			},
 		},
 	},
-	skrot = "bf04323c4e65",
+	skrot = "850946057497",
 }

@@ -192,7 +192,7 @@ class TestDane(unittest.TestCase):
         w_danych = {i: P for i, P in D["przedmioty"].items() if P.get("stopien")}
         self.assertEqual(len(nowe), 60)
         self.assertEqual(set(nowe), set(w_danych))
-        self.assertEqual(len(D["przedmioty"]), 130)   # 80 + 10 broni puli + 40 zbroi puli (D-182)
+        self.assertEqual(len(D["przedmioty"]), 135)   # 80 + 15 broni puli (5 mieczy od 2.12) + 40 zbroi puli (D-182)
         self.assertEqual({p["id"] for p in SKLEP["przedmioty"]} | {p["id"] for p in BRONIE_PULI}
                          | {p["id"] for p in ZBROJE_PULI}, set(D["przedmioty"]))
         for i, P in w_danych.items():
@@ -208,7 +208,8 @@ class TestDane(unittest.TestCase):
             # stopień „pula” (bronie Lv 1–10, 27.11.2026) na końcu — u Maga i Zwiadowcy; sprawdza go test_2b
             stopnie_kl = [s for s in K["stopnie"] if s["id"] != DN.ID_PULI]
             self.assertEqual([s["id"] for s in stopnie_kl], STOPNIE)
-            self.assertEqual([s["id"] for s in K["stopnie"]][len(STOPNIE):], [] if klasa == "wojownik" else [DN.ID_PULI])
+            # od 2.12.2026 (D-207 etap 3) także Wojownik ma stopień puli (5 mieczy)
+            self.assertEqual([s["id"] for s in K["stopnie"]][len(STOPNIE):], [DN.ID_PULI])
             for s in stopnie_kl:
                 self.assertEqual(set(s["przedmioty"]), {i for i, k in nowe.items()
                                                         if k["klasa"] == klasa and k["stopien"] == s["id"]})
@@ -377,7 +378,9 @@ class TestLogika(unittest.TestCase):
                 # i buty Maga istnieją tylko w puli (dotąd Mag nie miał tych slotów)
                 pula = [i for i in o["przedmioty"] if i in PULA or i in ZBROJE]
                 zbroja = o["slot"] in ("Helmet", "Chest", "Gloves", "Belt", "Boots")
-                ile = 0 if k == "wojownik" else (5 if o["slot"] == "Weapon" else (4 if zbroja else 0))
+                # 2.12.2026: Wojownik ma 5 mieczy puli (D-207 etap 3), zbroi puli jeszcze nie
+                ile = (5 if o["slot"] == "Weapon" else 0) if k == "wojownik" else \
+                    (5 if o["slot"] == "Weapon" else (4 if zbroja else 0))
                 self.assertEqual(len(pula), ile, (k, o["slot"]))
                 reszta = len(o["przedmioty"]) - len(pula)
                 if k == "mag" and o["slot"] in ("Gloves", "Boots"):
@@ -517,7 +520,7 @@ class TestLuau(unittest.TestCase):
         it = LM.Interpreter()
         Dl = LM.z_luau(_luau_dane(it))
         self.assertEqual(set(Dl["przedmioty"]), set(D["przedmioty"]))
-        self.assertEqual(len(Dl["przedmioty"]), 130)
+        self.assertEqual(len(Dl["przedmioty"]), 135)
         self.assertFalse(Dl.get("brakStopni"))
         for i, P in D["przedmioty"].items():
             Pl = Dl["przedmioty"][i]
@@ -545,8 +548,8 @@ class TestLuau(unittest.TestCase):
         Ll = it.wykonaj(czytaj("LogikaStrojow.luau"), "LogikaStrojow.luau")[0]
         Dp = LM.z_luau(Dl)
         self.assertEqual(list(Dp["brakStopni"]), ["bagno"])
-        self.assertEqual(len(Dp["przedmioty"]), 110)   # 60 + 10 broni puli + 40 zbroi puli (w module głównym)
-        self.assertEqual([s["id"] for s in Dp["klasy"]["wojownik"]["stopnie"]], ["las", "dzungla"])
+        self.assertEqual(len(Dp["przedmioty"]), 115)   # 60 + 15 broni puli + 40 zbroi puli (w module głównym)
+        self.assertEqual([s["id"] for s in Dp["klasy"]["wojownik"]["stopnie"]], ["las", "dzungla", "pula"])   # pula: 2.12
         self.assertEqual(self.wolaj(it, Ll, "zestaw", Dl, "wojownik", "bagno"), [False, "nieznany_zestaw"])
         self.assertEqual(self.wolaj(it, Ll, "normalizuj", Dl, "wojownik", LM.do_luau(["rycerz_bagno_helm"])),
                          [False, "nieznany_przedmiot"])
@@ -757,6 +760,10 @@ class TestKod(unittest.TestCase):
         # rasy gracza z własnym ostrzeżeniem [TestWalki2] w Aktorzy.model — szerszy wycinek łapał je przez pomyłkę
         poczatek = t.index("local function zeStrojem")
         cialo = t[poczatek:t.index("\nend\n", poczatek) + 5]
+        # od 1.12.2026 kontener przymierzalni szuka funkcja modulUbierania (wołana z zeStrojem i bronKowalaKota)
+        if "modulUbierania()" in cialo:
+            p2 = t.index("local function modulUbierania")
+            cialo += t[p2:t.index("\nend\n", p2) + 5]
         self.assertIn('workspace:FindFirstChild("StrojeProba")', cialo)
         self.assertIn('GetAttribute("Wygenerowane") == true', cialo)
         self.assertIn("pcall(", cialo)

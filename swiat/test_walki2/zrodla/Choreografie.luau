@@ -61,6 +61,23 @@ Ch.ATAK = {
 	mag = { styl = "pocisk", pocisk = "iskra", wybuch = "iskra", predkosc = 20 }, -- zwykły atak Maga jest magiczny: mały pocisk z kostura
 }
 
+--[[ D-222 (2.12.2026, propozycja Karola): zwykły cios WEDŁUG RODZAJU BRONI w łapie aktora (aktor.rodzajBroni z tabeli
+	aktorów: swiat/postacie/kot_bronie.py) — ważniejszy niż ATAK aktora; rodzaj bez wpisu gra ATAK aktora albo
+	ZWYKLY_CIOS (cięcie, rąbnięcie, uderzenie z góry, pchnięcie — różnią się klipem, nie choreografią). Broń strzelana
+	nie podchodzi do celu: kot strzela z miejsca, pocisk leci z punktu Pocisk (proca — widełki, łuk — PociskLuk w lewej
+	łapie) i dolatuje w chwili trafienia z dziennika. Liczby walki bez zmian. ]]
+Ch.ATAK_BRONI = {
+	proca = { styl = "pocisk", pocisk = "kamyk", wybuch = "cios", predkosc = 19, luk = 0.45 },
+	luk = { styl = "pocisk", pocisk = "strzala_zwykla", wybuch = "cios", predkosc = 22 },
+}
+-- umiejętność według rodzaju broni (jak UMIEJETNOSCI_AKTORA: wpis zastępuje ogólny, pola POLA_CZASU takie same jak we
+-- wpisie ogólnym — test pilnuje; zmienia się tylko wygląd): z procy leci zatruty kamyk zamiast strzały
+Ch.UMIEJETNOSCI_BRONI = {
+	proca = {
+		zatruta_strzala = { styl = "pocisk", pocisk = "kamyk_trujacy", wybuch = "trucizna", predkosc = 16, stronaKamery = -1 },
+	},
+}
+
 -- umiejętność bez wpisu (gdyby się trafiła): magiczna → pocisk, inna → cios wręcz
 Ch.ZASTEPCZY = {
 	magiczne = { styl = "pocisk", pocisk = "iskra", wybuch = "iskra" },

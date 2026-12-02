@@ -52,9 +52,15 @@ PRZOD, GORA, DOL, TYL, BOK = (0, 0, 1), (0, 1, 0), (0, -1, 0), (0, 0, -1), (1, 0
 PRZOD_BRONI = {"wojownik": BOK, "zwiadowca": (-1, 0, 0)}
 _DOMYSLNY = [BOK]
 _kostur_kota_maga = KM._kostur
+# odchylenie osi broni na zewnątrz (w prawo) w klipach wspólnych z Kotem-Magiem (radość, unik, trafienie, upadek):
+# kostur Kota-Maga stoi w nich pionowo tuż przy głowie, a miecze z puli (chwyt „miecz”: 20° do przodu i obrót 45°
+# w łapie) i szerokie bronie wchodziły wtedy w głowę (D-222, 2.12.2026: kontrola --bron, do 0,37 studa)
+ODCHYL_WSPOLNYCH = (-0.45, 0.0, 0.0)
+_ODCHYL = [(0.0, 0.0, 0.0)]
 
 
 def _kostur_bokiem(p, pz, cel, os, przod=None, biegun=(-1, -1, 0)):
+    os = tuple(os[i] + _ODCHYL[0][i] for i in range(3))
     return _kostur_kota_maga(p, pz, cel, os, przod=_DOMYSLNY[0] if przod is None else przod, biegun=biegun)
 
 
@@ -119,19 +125,75 @@ def petla(k, pz, cykle):
     return k
 
 
-def spoczynek_i_chod(p, poza_bazowa, chod_dl=20, idle_dl=60):
+# --------------------------------------------------------------------- łuk w lewej łapie (D-222, 2.12.2026)
+# Łuk od kowala trzyma LEWA łapa (chwyty.py: rodzaj „luk”, LeftGripAttachment z korektą kota) — tak jest w danych broni
+# i w świecie, więc klipy łuku ustawiają LEWĄ łapę tak, żeby łuk stał pionowo przed kotem, plecami do celu, a prawa łapa
+# (pusta — z łukiem nie ma procy) naciąga cięciwę. Obrót łuku w ramce dłoni jest stały (zaczep · korekta), więc
+# z żądanego ułożenia łuku liczy się ułożenie dłoni i odwrotna kinematyka łapy (KM._reka).
+def _r0_luku(p):
+    from swiat.postacie import chwyty as CH
+    zaczep, _pos, ob = CH.KOREKTY_KOTA["luk"]
+    return KM.mnoz(KM.macierz_obrotu(*p.zaczepy[zaczep]["r"]), KM.macierz_obrotu(*ob))
+
+
+def luk(p, pz, cel, os=(0.12, 1, 0), przod=PRZOD, biegun=(1, -1, 0)):
+    """Lewa łapa z łukiem: nadgarstek w `cel` (od lewego barku, osie modelu), oś łuku (+Y modelu łuku, ramiona)
+    wzdłuż `os`, lico łuku (+Z, ramiona wygięte ku łucznikowi, cięciwa z tyłu) w stronę `przod` (do celu)."""
+    A = KM._n(os)
+    F = KM._n(tuple(przod[i] - KM._sk(przod, A) * A[i] for i in range(3)))
+    Rb = KM._kolumny(KM._kr(A, F), A, F)
+    Rh = KM.mnoz(Rb, KM._tr(_r0_luku(p)))
+    return KM._reka(p, pz, "Left", cel=cel, biegun=biegun, os=(Rh[0][1], Rh[1][1], Rh[2][1]),
+                    przod=(Rh[0][2], Rh[1][2], Rh[2][2]))
+
+
+def os_luku(p, kl, f):
+    """(oś łuku, lico łuku, nadgarstek lewej łapy) w świecie modelu w klatce f klipu — do kontroli klipów łuku."""
+    W = KM._fk(p, KM._poza_klatki(p, kl, f))
+    R = KM.mnoz(W["LeftHand"][0], _r0_luku(p))
+    return (R[0][1], R[1][1], R[2][1]), (R[0][2], R[1][2], R[2][2]), W["LeftHand"][1]
+
+
+def z_lukiem(p, id_luku="zwiad_luk_z_wieszaka"):
+    """Kopia postaci z łukiem od kowala na lewej łapie (korekta kota rodzaju „luk”), bez broni w prawej łapie — do
+    kontroli przenikania klipów łuku."""
+    import copy
+    from swiat.postacie import bronie_klas as BK
+    from swiat.postacie import chwyty as CH
+    q = copy.deepcopy(p)
+    q._bryly = None
+    q.zalozone = [z for z in q.zalozone if z[1] != ZACZEP_BRONI]     # z łukiem nie ma procy w prawej łapie
+    akc = {"zwiad_luk_z_wieszaka": BK.luk_z_wieszaka, "zwiad_luk_tropiciela": BK.luk_tropiciela}[id_luku]()
+    zaczep, pos, ob = CH.KOREKTY_KOTA["luk"]
+    q.zaloz(akc, zaczep=zaczep, pos=pos, obrot=ob)
+    return q
+
+
+def spoczynek_i_chod(p, poza_bazowa, chod_dl=20, idle_dl=60, nazwy=("idle", "chod")):
     """Spoczynek (pętla 2 s, oddech Kota-Maga) na pozie bazowej klasy i chód (pętla, kroki Kota-Maga) z tym samym
-    trzymaniem broni; poza bazowa = funkcja (p, nogi_proste) -> wynik KM._poza z ustawionymi łapami."""
-    petla(p.klip("idle", idle_dl, petla=True), poza_bazowa(p, False), ODDECH)
-    petla(p.klip("chod", chod_dl, petla=True), poza_bazowa(p, True), KROKI)
+    trzymaniem broni; poza bazowa = funkcja (p, nogi_proste) -> wynik KM._poza z ustawionymi łapami. nazwy = nazwy
+    klipów (spoczynek i chód z inną bronią, np. „idle_luk”, „chod_luk”)."""
+    petla(p.klip(nazwy[0], idle_dl, petla=True), poza_bazowa(p, False), ODDECH)
+    petla(p.klip(nazwy[1], chod_dl, petla=True), poza_bazowa(p, True), KROKI)
+
+
+def baza(p, klip="idle"):
+    """Poza z klatki 0 klipu (jak KM._baza, ale dla dowolnego klipu spoczynku, np. „idle_luk”)."""
+    k = next(k for k in p.klipy if k.nazwa == klip)
+    return {n: tuple(round(v, 3) for v in (k.wartosc(n, "obrot", 0) or (0, 0, 0))) for n in KM.KOSCI}
 
 
 def wspolne(p):
-    """Klipy Kota-Maga liczone na tej postaci (po spoczynku — biorą z niego pozę początku i końca)."""
-    KM.wiwat(p)
-    KM.unik(p)
-    KM.trafienie(p)
-    KM.upadek(p)
+    """Klipy Kota-Maga liczone na tej postaci (po spoczynku — biorą z niego pozę początku i końca); oś broni odchylona
+    na zewnątrz o ODCHYL_WSPOLNYCH (z dala od głowy)."""
+    _ODCHYL[0] = ODCHYL_WSPOLNYCH
+    try:
+        KM.wiwat(p)
+        KM.unik(p)
+        KM.trafienie(p)
+        KM.upadek(p)
+    finally:
+        _ODCHYL[0] = (0.0, 0.0, 0.0)
 
 
 def szablon(klasa, odn, id, nazwa):
@@ -152,10 +214,11 @@ CIALO_BRONI = ("Head", "LeftEar", "RightEar", "UpperTorso", "LowerTorso", "LeftU
 GLOWA = ("Head", "LeftEar", "RightEar")
 
 
-def kontrola(p, margines=0.06, krok=0.15, klipy_=None, ziemia_od=None):
+def kontrola(p, margines=0.06, krok=0.15, klipy_=None, ziemia_od=None, cialo_broni=CIALO_BRONI):
     """Liczbowa kontrola klipów z kluczem w każdej klatce: broń (bryły na StaffPivot) w ciele (głowa, uszy, tułów,
     nogi, lewa łapa, ogon) głębiej niż `margines`, łapy w głowie i uszach, broń pod ziemią (> margines) poza
-    upadkiem od klatki `ziemia_od` (broń leży na ziemi). Zwraca {klip: [(klatka, co, w czym, głębokość)]}."""
+    upadkiem od klatki `ziemia_od` (broń leży na ziemi); cialo_broni = kości, w które broń nie może wejść (łuk
+    w lewej łapie: bez lewej łapy). Zwraca {klip: [(klatka, co, w czym, głębokość)]}."""
     br = KM._bryly(p)
     bron_ = [(b, KM._siatka(b, krok)) for b in br if b["zrodlo"] != "cialo"]
     lapy = [(b, KM._siatka(b, krok)) for b in br if b["zrodlo"] == "cialo" and b["kosc"] in KM.KONCZYNY]
@@ -193,7 +256,7 @@ def kontrola(p, margines=0.06, krok=0.15, klipy_=None, ziemia_od=None):
                             gm, gdzie = g, b["n"]
                 return gm, gdzie
             najg = {}
-            for zestaw, kosci, co in ((bron_, CIALO_BRONI, "bron"), (lapy, GLOWA, "lapa")):
+            for zestaw, kosci, co in ((bron_, cialo_broni, "bron"), (lapy, GLOWA, "lapa")):
                 for b, pkt in zestaw:
                     R, t = W[b["kosc"]]
                     for q in pkt:
@@ -248,20 +311,47 @@ def glowna(modul):
             i = arg.index("--rasy")
             rasy = arg[i + 1].split(",")
             del arg[i:i + 2]
+        bron_ = None
+        if "--bron" in arg:        # --bron kot_rycerz_targowy_miecz — broń z puli (chwyt z chwyty.py) zamiast startowej
+            i = arg.index("--bron")
+            bron_ = arg[i + 1]
+            del arg[i:i + 2]
         wybrane = [a for a in arg if not a.startswith("--")] or None
         zle = 0
         for r in rasy:
-            print("=== ciało: kot rasy %s (świat) z bronią i klipami walki" % r)
-            zle += wypisz_kontrole(kontrola(na_rasie(r, modul.KLASA, modul.odniesienie()), klipy_=wybrane,
+            print("=== ciało: kot rasy %s (świat) z bronią %s i klipami walki" % (r, bron_ or "startową"))
+            zle += wypisz_kontrole(kontrola(na_rasie(r, modul.KLASA, modul.odniesienie(), bron_), klipy_=wybrane,
                                             ziemia_od={"upadek": KM.UPADEK_LOT[0][2]}))
         sys.exit(1 if zle or b else 0)
 
 
-def na_rasie(rasa, klasa, odn):
+def bron_puli(id_):
+    """(akcesorium, rodzaj chwytu) broni z puli Lv 1–10 po id: miecze Wojownika (pula_wojownika) albo bronie Maga
+    i Zwiadowcy (bronie_klas)."""
+    if id_.startswith("kot_rycerz_"):
+        from swiat.postacie import pula_wojownika as PW
+        zestaw = id_[len("kot_rycerz_"):-len("_miecz")]
+        akc = PW.przedmioty(zestaw)[PW.RZECZY.index("miecz")].segmenty[0]["akc"]
+        return akc, PW.CHWYT_BRONI[zestaw]
+    from swiat.postacie import bronie_klas as BK
+    wpis = next(b for b in BK.BRONIE if b[0] == id_)
+    return next(a for a in BK.akcesoria() if a.id == id_), wpis[3]
+
+
+def na_rasie(rasa, klasa, odn, bron_=None):
     """Kot rasy ze świata (swiat/postacie/koty_wg_rzutow.py — te bryły przenosi walka na aktora) z bronią klasy
-    i klipami walki: na nim kontrola przenikania (głowa kotów ras jest większa niż Kota-Maga, są włosy)."""
+    (albo bronią z puli `bron_` na korekcie kota jej rodzaju chwytu — jak w grze) i klipami walki: na nim kontrola
+    przenikania (głowa kotów ras jest większa niż Kota-Maga, są włosy)."""
     from swiat.postacie import koty_wg_rzutow as KR
     p = KR.zbuduj_kota(rasa)
     p.klipy = []
-    zaloz_bron(p, klasa)
+    if bron_:
+        from swiat.postacie import chwyty as CH
+        akc, chwyt = bron_puli(bron_)
+        zaczep, pos, ob = CH.KOREKTY_KOTA[chwyt]
+        if zaczep != ZACZEP_BRONI:
+            raise ValueError("broń %s (chwyt %s) nie jest w prawej łapie" % (bron_, chwyt))
+        p.zaloz(akc, zaczep=zaczep, pos=pos, obrot=ob)
+    else:
+        zaloz_bron(p, klasa)
     return KM.kopiuj_klipy(odn, p)

@@ -44,6 +44,25 @@ pasywki), **pomijanie walk (D-078)** z decyzją serwera, **zestawy postaci i lus
 i gotowy skrypt prób w Studio — patrz „Etap 10 — dziennik v3 i pomijanie walk”. **Wdrożone w Studio w nocy
 17.11.2026** (silnik v3 we wszystkich trzech kontenerach, próby w Play) — patrz „Wdrożenie v3 w Studio (17.11.2026, noc)”.
 
+## Ruch ataku według rodzaju broni (2.12.2026, D-222 — propozycja Karola) i miecze Wojownika (D-207 etap 3)
+
+- **Rodzaj broni** (jedno miejsce: `swiat/postacie/kot_bronie.py` — jawna lista id → rodzaj, zgadywanie po nazwie dla
+  broni spoza listy; w katalogu kowala pole `rodzaj`): `miecz` cięcie, `topor` rąbnięcie, `mlot` uderzenie z góry,
+  `dzida` pchnięcie, `sztylet` krótkie pchnięcie, `proca` i `luk` strzał z miejsca, `kostur` czar (Mag bez zmian).
+- **Aktor** (`Aktorzy.luau`): rodzaj broni w łapie = broń od kowala (atrybut `BronKowala` → tabela `rodzajeBroni`)
+  albo broń startowa klasy (`bronStartowa`); atrybut modelu `RodzajBroni`, pole `aktor.rodzajBroni`. `maKlip`, `graj`,
+  `chwila` i `punkt` biorą najpierw klip i punkt rodzaju (`klipyBroni`, `punktyBroni` z `aktorzy.py` → „bronie”).
+  Proca od kowala dostaje w walce chwyt procy startowej (`chwytWalki` w `zbuduj.py`) — tak liczone są klipy.
+- **Choreografia** (`Choreografie.luau`): `ATAK_BRONI` (proca — kamyk, łuk — strzała: styl `pocisk`, kot nie podchodzi,
+  pocisk leci z punktu `Pocisk` / `PociskLuk` i trafia w chwili trafienia z dziennika), `UMIEJETNOSCI_BRONI` (z procy
+  „Zatruta strzała” to zatruty kamyk; pola czasu jak we wpisie ogólnym). Pociski w `Efekty3D`: `kamyk`,
+  `kamyk_trujacy`, `strzala_zwykla`. Liczby walki, silnik i dzienniki bez zmian.
+- **Klipy** (kod, bez Blendera): Wojownik `atak_mlot`, `atak_topor`, `atak_pchniecie`; Zwiadowca `atak_proca`,
+  `atak_luk`, `strzal_luk`, `atak_ciecie` oraz z łukiem w LEWEJ łapie: `idle_luk`, `chod_luk` i wersje `_luk` klipów
+  wspólnych (`kot_zwiadowca.WARIANTY_LUKU`). Kontrola z bronią z puli: `python -B swiat/postacie/kot_wojownik.py
+  --kontrola --bron kot_rycerz_targowy_miecz`.
+- **Próba w Play:** `testy/proba_broni_play.py` (7 walk: kij, trzy rodzaje mieczy, proca, łuk, proca od kowala).
+
 ## Koty klas w walce: Wojownik i Zwiadowca jako koty (1.12.2026, D-207 etap 2, wariant A — propozycja)
 
 Sesja 30.11 („tylko koty”): każda klasa walczy kotem. Plan: `swiat/postacie/KOTY_KLAS_PLAN.md`.
@@ -792,6 +811,7 @@ wczytania zostają piksele. 15 obrazów wgranych 27.11.2026 o 17:10, moderacja �
 | `testy/sprawdz_edit.py` | tryb Edit, tylko odczyt: moduły się wczytują, serwerowa postać wzorcowa + kopia silnika = Python |
 | `testy/test_rasy_edit.py` | tryb Edit, tylko odczyt (29.11.2026): bohater w wyglądzie rasy gracza — 7 ras × 3 klasy, bryły na kościach, szkielet, broń startowa i od kowala; `--zrodlo` = źródło z repo przed wdrożeniem |
 | `testy/proba_kotow_play.py` | tryb Play (1.12.2026, D-207): Wojownik i Zwiadowca jako koty w 4 walkach w Lesie (Human, Elf, DarkElf) — szkielet kota, rasa, broń w łapie, zagrane klipy, wynik, wszystkie klipy ręcznie, konsola; dane z gry, bez obrazu (`--bez-walk`, `--wyj`) |
+| `testy/proba_broni_play.py` | tryb Play (2.12.2026, D-222): 7 walk w Lesie z bronią od kowala (atrybut `StrojProba_<klasa>`, po próbie przywrócony) — rodzaj broni aktora, klip ataku rodzaju, pociski proca/łuk (były i zniknęły), bez doskoku przy broni strzelanej, wynik, konsola (`--tylko B1,B5`) |
 | `testy/test_walki_play.py` | pełny test w trybie Play (wynik w `testy/wynik_play.json`) |
 | `testy/test_poprawek_play.py` | test Play poprawek po przeglądzie: kadr kamery w chwili trafienia, „−0”, napis i wygląd spowolnienia, odmiana w panelu wyniku, komunikat odmowy, paski / tura / ikony efektów na ekranie = stan silnika (wynik w `testy/wynik_poprawek.json`) |
 | `testy/test_dopieszczenia_play.py` | etap 6–7: test Play poprawek D1–D7 i uwag przeglądu (finał z twarzą zwycięzcy, lot pocisków w czasie „jak w grze” z zasłanianiem strzały, napisy klatka po klatce w całych walkach, twarz potwora z graczem w kadrze, dźwięki, slime w upadku, tempo ×2/×4 z wilkiem) → `testy/wynik_dopieszczenia.json` |

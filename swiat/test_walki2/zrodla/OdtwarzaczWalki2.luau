@@ -1007,10 +1007,15 @@ end
 local ATAKI = { cios = true, krytyk = true, blok = true, unik = true }
 
 function Sesja:wpisChoreo(z, klucz: string)
+	-- D-222: rodzaj broni w łapie atakującego (proca i łuk strzelają z miejsca — Choreografie.ATAK_BRONI)
+	local aktor = self.aktorzy and self.aktorzy[z.kto]
+	local rodzaj = aktor and aktor.rodzajBroni
 	if z.umiejetnosc ~= "" then
-		-- własny wygląd umiejętności u tego aktora (Choreografie.UMIEJETNOSCI_AKTORA — Dżungla), inaczej wpis ogólny
+		-- własny wygląd umiejętności u tego aktora (Choreografie.UMIEJETNOSCI_AKTORA — Dżungla), potem według broni
+		-- (UMIEJETNOSCI_BRONI), inaczej wpis ogólny
 		local wa = Ch.UMIEJETNOSCI_AKTORA and Ch.UMIEJETNOSCI_AKTORA[klucz]
-		local w = (wa and wa[z.umiejetnosc]) or Ch.UMIEJETNOSCI[z.umiejetnosc]
+		local wb = rodzaj and Ch.UMIEJETNOSCI_BRONI and Ch.UMIEJETNOSCI_BRONI[rodzaj]
+		local w = (wa and wa[z.umiejetnosc]) or (wb and wb[z.umiejetnosc]) or Ch.UMIEJETNOSCI[z.umiejetnosc]
 		if w then
 			return w, true
 		end
@@ -1021,7 +1026,8 @@ function Sesja:wpisChoreo(z, klucz: string)
 		end
 		return (if z.rodzaj == "magiczne" then Ch.ZASTEPCZY.magiczne else Ch.ZASTEPCZY.fizyczne), false
 	end
-	return Ch.ATAK[klucz] or Ch.ZWYKLY_CIOS, true
+	local ab = rodzaj and Ch.ATAK_BRONI and Ch.ATAK_BRONI[rodzaj]
+	return ab or Ch.ATAK[klucz] or Ch.ZWYKLY_CIOS, true
 end
 
 function Sesja:zaplanuj(walka)
@@ -1737,11 +1743,12 @@ Choreo.pocisk = function(self, ev)
 		local piers = self:piers(z.cel)
 		local pow = self:powierzchnia(z.cel, start, piers) or piers
 		-- ile przed środkiem pocisku jest jego przód (grot strzały 2,1 studa; Efekty3D liczy z tego koniec lotu)
-		local przod = c.grot or (if nazwa == "strzala" then 2.1 elseif nazwa == "lod" then 0.85 else 0.35)
+		local strzala = nazwa == "strzala" or nazwa == "strzala_zwykla"
+		local przod = c.grot or (if strzala then 2.1 elseif nazwa == "lod" then 0.85 else 0.35)
 		ev.punktTrafienia = pow
 		self.fx:pocisk(nazwa, start, pow, math.max(0.05, ev.lot - sp), {
 			luk = c.luk, chybiony = z.typ == "unik", grot = przod,
-			zostaw = if nazwa == "strzala" and z.typ ~= "unik" then 0.75 else nil,
+			zostaw = if strzala and z.typ ~= "unik" then 0.75 else nil,
 			przyczep = function()
 				return D:cfZiemi()
 			end,
@@ -1752,8 +1759,10 @@ Choreo.pocisk = function(self, ev)
 				self.fx:wybuch(c.wybuch, pow:Lerp(self:piers(z.cel), 0.3), s)
 			end)
 		end
-		if c.pocisk == "strzala" then
+		if strzala then
 			self:dzwiek("strzal", 1.0)
+		elseif nazwa == "kamyk" or nazwa == "kamyk_trujacy" then
+			self:dzwiek("strzal", 1.3) -- proca (D-222): ten sam świst, wyżej
 		elseif c.dzwiekWypuszczenia then
 			self:dzwiekZdarzenia(c.dzwiekWypuszczenia, "czar", 1.0) -- własny wygląd aktora: kłąb pyłku, plunięcie jadem
 		elseif not ev.dzwiekArkusza then

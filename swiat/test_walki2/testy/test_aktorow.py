@@ -367,13 +367,63 @@ class KotyKlasWGrze(unittest.TestCase):
             g = d["grupy"].index(self.KOT_BRON[k])
             bron = [c for c in d["czesci"] if c[14] == g]
             zle = []
+            # klipy łuku (D-222) gra kot z łukiem w lewej łapie, bez procy — łuk sprawdza test_klipy_luku
+            luk = {v for a, v in (A.PO_KLUCZU_GRY[k].get("bronie") or {}).get("luk", {}).items() if a != "punkty"}
             for kl in d["klipy"]:
+                if kl["n"] in luk:
+                    continue
                 for f in range(kl["dl"] + 1):
                     pozy = r.pozy(r.transformy(kl["n"], f))
                     if any(w_pudle(p, pozy[glowa], rozmiar, MARGINES) for c in bron
                            for p in punkty_probne(r.czesc_cf(c, pozy), c[9:12])):
                         zle.append((kl["n"], f))
             self.assertEqual(zle, [], "%s: broń w głowie: %s" % (k, zle[:8]))
+
+
+class KlipyWedlugBroni(unittest.TestCase):
+    """D-222 (2.12.2026): klipy ataku według rodzaju broni w łapie (swiat/postacie/kot_bronie.py)."""
+
+    def test_tabela_rodzajow(self):
+        from swiat.postacie import kot_bronie as KB
+        self.assertEqual(KB.sprawdz(), [])
+        for k in ("wojownik", "zwiadowca"):
+            w = A.PO_KLUCZU_GRY[k]
+            d = A.wczytaj_wpis(w)
+            nazwy = {kl["n"] for kl in d["klipy"]}
+            for rodzaj, r in w["bronie"].items():
+                self.assertIn(rodzaj, KB.RODZAJE, "%s: nieznany rodzaj %s" % (k, rodzaj))
+                for akcja, kl in r.items():
+                    if akcja == "punkty":
+                        for _p, cel in kl.items():
+                            self.assertIn(cel, [p[0] for p in d["punkty"]], "%s/%s: brak punktu %s" % (k, rodzaj, cel))
+                        continue
+                    self.assertTrue(akcja in A.AKCJE or akcja in w["umiejetnosci"], "%s/%s: akcja %s" % (k, rodzaj, akcja))
+                    self.assertIn(kl, nazwy, "%s/%s: brak klipu %s" % (k, rodzaj, kl))
+                    if akcja in ("atak", "krytyk") or akcja in w["umiejetnosci"]:
+                        self.assertIn(kl, d["chwile"], "%s/%s: klip %s bez chwili trafienia" % (k, rodzaj, kl))
+        # każdy rodzaj broni, który kot klasy może dostać, ma ruch: startowa klasy i bronie puli tej klasy
+        for b, r in KB.BRONIE.items():
+            klasa = "wojownik" if b.startswith("kot_rycerz") or b in ("kij_z_kamieniem", "StarterClub") else \
+                "zwiadowca" if b.startswith("zwiad_") or b in ("proca", "StarterSlingshot") else None
+            if klasa and r not in ("miecz", "sztylet") and r != KB.STARTOWE[klasa]:
+                self.assertIn(r, A.PO_KLUCZU_GRY[klasa]["bronie"], "%s (%s): brak klipów rodzaju %s" % (b, klasa, r))
+
+    def test_klipy_luku(self):
+        """Łuk od kowala w lewej łapie (bez procy) nie wchodzi w ciało kota w spoczynku, chodzie i strzale; oś łuku
+        w chwili wypuszczenia pionowo (±25°), lico do celu."""
+        from swiat.postacie import kot_walka as KW
+        from swiat.postacie import kot_zwiadowca as KZ
+        odn = KZ.odniesienie()
+        cialo = tuple(n for n in KW.CIALO_BRONI if n not in ("LeftUpperArm", "LeftLowerArm", "LeftHand"))
+        p = KW.z_lukiem(KW.na_rasie("czlowiek", "zwiadowca", odn))
+        wynik = KW.kontrola(p, klipy_=["idle_luk", "chod_luk", "atak_luk", "strzal_luk"], cialo_broni=cialo,
+                            margines=0.07)
+        self.assertEqual({k: v for k, v in wynik.items() if v}, {})
+        kl = {k.nazwa: k for k in odn.klipy}
+        for nazwa in ("atak_luk", "strzal_luk"):
+            os_, przod, _n = KW.os_luku(odn, kl[nazwa], KZ.CHWILE[nazwa])
+            self.assertGreater(os_[1], math.cos(math.radians(25)), "%s: łuk nie stoi pionowo %s" % (nazwa, os_))
+            self.assertGreater(przod[2], 0.9, "%s: lico łuku nie do celu %s" % (nazwa, przod))
 
 
 def raport_przenikania():
