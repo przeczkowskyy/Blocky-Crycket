@@ -1,0 +1,29 @@
+{
+ "id": "r-20261202-192423-7cfd",
+ "tytul": "Panel: przewodnik głosowy, neon 3D, dostęp z internetu",
+ "opis_md": "**Co to jest:** nowa wersja nowego ekranu panelu według decyzji Karola z 2.12 — przewodnik głosowy, neon z animacjami 3D i przygotowany dostęp z internetu. Zastępuje wersję pixelową z nocy.\n\n**Przewodnik głosowy**\n- Na dole każdego ekranu jest pasek z kulą i przyciskiem „Rozmawiaj”.\n- Przewodnik zaczyna od pierwszej sprawy: pokazuje ją i pyta o decyzję. Sam przełącza pokoje i sprawy.\n- Decyzję zapisuje dopiero po Twoich słowach („akceptuję”, „do poprawy, bo…”), z odliczaniem 6 sekund na cofnięcie i z Twoim podpisem.\n- Rozmowa idzie przez usługę ElevenLabs: trafia tam dźwięk z mikrofonu i treść rozmowy.\n\n**Wygląd**\n- Wrócił neon. Tło to siatka w perspektywie, kafle wlatują z głębi i przechylają się za wskaźnikiem, kula przewodnika jest trójwymiarowa i reaguje na głos.\n- Zrzuty są nieruchome — ruch widać dopiero na żywo.\n\n**Dostęp z internetu (dla Pawła)**\n- Przygotowana wersja „w chmurze”: ten sam ekran za kodem dostępu, tylko do czytania, z przewodnikiem.\n- Sprawdzona na komputerze Karola; pod stały adres trafi po zalogowaniu do Cloudflare.\n\n**Czego jeszcze nie ma i co nie było sprawdzone**\n- Prawdziwej rozmowy nikt jeszcze nie odbył — pierwszą robi Karol po ponownym uruchomieniu panelu. Konto ElevenLabs jest w planie darmowym: 15 minut rozmów na miesiąc.\n- Przewodnik rozmawia z jedną osobą naraz; druga widzi, co pokazuje, ale go nie słyszy.\n- W chmurze nie zapisuje się decyzji i dane są z chwili wdrożenia.\n\n**Do oceny:** czy taki wygląd zostaje do premiery i czy przewodnik prowadzi tak, jak chcecie (głos, tempo, kolejność).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-02T19:24:23+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Rejestr decyzji.md",
+   "etykieta": "Decyzja o przewodniku i wyglądzie"
+  },
+  {
+   "typ": "plik",
+   "cel": "panel/przewodnik/agent.json",
+   "etykieta": "Polecenie i narzędzia przewodnika"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg"
+ ],
+ "pytanie": "Czy ten wygląd i przewodnik głosowy zostają do premiery?",
+ "gra": "wspolne"
+}
