@@ -2,26 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-02T22:03:21+01:00",
- "prace": [
-  {
-   "id": "zbroje-wojownika",
-   "tytul": "Zbroje i hełmy Wojownika na kocie, kocie nakrycia głowy, ikony (D-207 etap 3–4)",
-   "stan": "w_toku",
-   "etap": "Próba w Play: zestawy Wojownika i nakrycia",
-   "start": "2026-12-02T21:07:01+01:00",
-   "koniec_szacowany": "2026-12-03T01:07:01+01:00",
-   "aktualizacja": "2026-12-02T21:59:16+01:00",
-   "obszary": [
-    "swiat/postacie/pula_wojownika*.py",
-    "swiat/postacie/zestaw_*.py",
-    "swiat/stroje_proba/**",
-    "swiat/kowal_proba/**",
-    "studio:StrojeProba",
-    "studio:KowalProba"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-02T22:06:53+01:00",
+ "prace": []
 }
