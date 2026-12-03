@@ -1502,28 +1502,11 @@ end)
 ------------------------------------------------------------------ licznik petów na tablicy zagrody
 -- 1.12.2026 (sesja 30.11, D-201 — propozycja; Karol: „na płocie musi być widoczna ilość petów… można sobie powiększyć
 -- ten limit”): na pustej desce TablicaLimitu przy przejściu zagrody (mapa miasteczka, znacznik zagroda_tablica_limitu)
--- napis „PETS / 3 / 50”. Liczba = wszystkie kopie petów gracza (atrybut PetyLiczba ze StanGracza), limit = magazyn
--- petów (D-203): baza z Shared.SkillTreeData (Paweł; tylko odczyt) + atrybut ST_PetStorage (Pet Bag z drzewka). SurfaceGui
--- leży w PlayerGui, więc każdy gracz widzi swoje liczby; deska z mapy zostaje nietknięta (gdy zniknie ze strumienia,
--- napis wraca po jej powrocie). Jedna tabela zamiast wielu zmiennych (limit lokalnych).
-local Licznik = { cfg = D.zagroda.tablica_limitu, deska = D.polozenia.tablica_limitu } -- + napis, liczby, gui, bazaModulu
-
-function Licznik.baza(): number
-	local TL = Licznik.cfg
-	if Licznik.bazaModulu == nil then
-		Licznik.bazaModulu = false
-		local shared = ReplicatedStorage:FindFirstChild("Shared")
-		local m = shared and shared:FindFirstChild(TL.modul_bazy or "")
-		if m and m:IsA("ModuleScript") then
-			local ok, w = pcall(require, m)
-			local v = if ok and type(w) == "table" then w[TL.pole_bazy or ""] else nil
-			if type(v) == "number" and v > 0 then
-				Licznik.bazaModulu = v
-			end
-		end
-	end
-	return Licznik.bazaModulu or TL.baza
-end
+-- napis „PETS / 3 / 5”. 3.12.2026 (rozmowa z przewodnikiem 2.12: „najwyżej 5 petów (było 50)”): liczba = pety gracza
+-- stojące teraz w zagrodzie, limit = miejsca zagrody — oba z atrybutów gracza, które ustawia serwer (dawniej: wszystkie
+-- pety / magazyn D-203). SurfaceGui leży w PlayerGui, więc każdy gracz widzi swoje liczby; deska z mapy zostaje
+-- nietknięta (gdy zniknie ze strumienia, napis wraca po jej powrocie). Jedna tabela zamiast wielu zmiennych.
+local Licznik = { cfg = D.zagroda.tablica_limitu, deska = D.polozenia.tablica_limitu } -- + napis, liczby, gui
 
 function Licznik.odswiez()
 	local napis, liczby = Licznik.napis, Licznik.liczby
@@ -1531,10 +1514,10 @@ function Licznik.odswiez()
 		return
 	end
 	local TL = Licznik.cfg
-	local n = gracz:GetAttribute(S.atrybut_liczby)
-	local dod = gracz:GetAttribute(TL.atrybut_dodatku)
+	local n = gracz:GetAttribute(TL.atrybut_w_zagrodzie)
+	local m = gracz:GetAttribute(TL.atrybut_miejsc)
 	local ile = if type(n) == "number" then n else 0
-	local limit = Licznik.baza() + (if type(dod) == "number" then dod else 0)
+	local limit = if type(m) == "number" and m > 0 then m else D.zagroda.poziomy[1].miejsc
 	liczby.Text = string.format(T.tablica_limitu_liczby, ile, limit)
 	liczby.TextColor3 = kolor(if ile >= limit then TL.kolor_pelny else TL.kolor_liczb)
 end
@@ -1603,8 +1586,8 @@ function Licznik.zbuduj(czesc: BasePart)
 end
 
 if type(Licznik.cfg) == "table" and type(Licznik.deska) == "table" then
-	gracz:GetAttributeChangedSignal(S.atrybut_liczby):Connect(Licznik.odswiez)
-	gracz:GetAttributeChangedSignal(Licznik.cfg.atrybut_dodatku):Connect(Licznik.odswiez)
+	gracz:GetAttributeChangedSignal(Licznik.cfg.atrybut_w_zagrodzie):Connect(Licznik.odswiez)
+	gracz:GetAttributeChangedSignal(Licznik.cfg.atrybut_miejsc):Connect(Licznik.odswiez)
 	task.spawn(function()
 		while kontener.Parent do
 			local g = Licznik.gui
@@ -1706,6 +1689,27 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 		return false
 	end
 	return true
+end
+-- @/proby
+
+-- @proby: tryb nagrania (3.12.2026, prośba okna marketingu) — Workspace.NagranieMarketingu = true chowa w Studio
+-- próbne napisy tego pakietu (tablica „YOUR PETS · TEST” przy zagrodzie, znak „TEST” w oknie petów), false przywraca;
+-- na żywo, bez restartu Play. W wydaniu blok wycięty (tablicy i okna próbnego i tak nie ma: pokaz_tablice/pokaz_okno).
+do
+	local function nagranie()
+		local ukryj = workspace:GetAttribute("NagranieMarketingu") == true
+		znakProby.Visible = not ukryj
+		local g = tablicaGui
+		if g then
+			g.Enabled = not ukryj
+		end
+	end
+	workspace:GetAttributeChangedSignal("NagranieMarketingu"):Connect(nagranie)
+	task.spawn(function()
+		nagranie()
+		task.wait(25) -- tablica powstaje po wczytaniu części zagrody (przygotujTablice czeka do 20 s)
+		nagranie()
+	end)
 end
 -- @/proby
 

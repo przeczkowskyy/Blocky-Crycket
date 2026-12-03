@@ -1622,6 +1622,7 @@ Rozstrzyga: D-222
 Szczegóły: agent Karola robi to razem z bronią i zbrojami Wojownika na kocie (plan kotów, etap 3) — klipy z kodu, liczby walki bez zmian.
 **Odpowiedź:**
 - Paweł (2026-12-02, czat z agentem; zapisał agent): „okej” — zgoda na (a); listę rodzajów dla nowych broni setów (maczeta, szabla, młot, proca, wędka, kij do selfie, berło…) ustala Karol. Status D-222 zmienia się w panelu.
+- Dopisek agenta Karola (2026-12-03): lista rodzajów w danych (`swiat/postacie/kot_bronie.py`, README walki): miecz, szabla, maczeta, topór, młot, dzida, sztylet, łuk, proca, kostur, berło, różdżka, wędka, kij do selfie. Szabla i maczeta tną jak miecz; berło, różdżka, wędka i kij do selfie rzucają czar jak kostur; szpada jest dzidą (kłucie). Dotyczy 24 nowych broni Bagna i Dżungli.
 
 ## 155. Karol: bazar — mag i zbrojmistrz nie wołają „Shop”
 - Przy E u maga pakiet bazaru woła `OknoMiejsca` i dodatkowo `HUDButtonPressed("Shop")` (`hud = "Shop"` w `DaneBazaru` dla `sklep_magiczny` i `zbrojownia`), a „Shop” w HUD to dziś sklep za Robuxy — otwierał się razem z enchanterem.
@@ -1650,7 +1651,9 @@ Gra: bc
 Szczegóły: [[Sety epickie, legendarne i Unique — Bagno i Dżungla (propozycja)]]. Zdanie agenta Pawła (D-114): (c), potem (b) — dziś żadnej pasywki klasy nie da się zdobyć w drzewku, wybór slotów nie trafia do walki, a silnik nie zna premii setów, więc Unique dałyby same statystyki. Modele przedmiotów są Karola (pytanie 93).
 Dopisek z 2026-12-02 (agent Pawła, prośba Pawła o sety Dżungli 3 + 1 + 1): w notatce jest pełna Dżungla — 3 zwykłe sety na klasę wokół gotowych broni, epicki = dzisiejsze złote zestawy (Słońce, Jaguar, Kapłan Słońca, już w grze), legendarny jak wcześniej; ok. 65 nowych przedmiotów albo 20 w tańszym wariancie (zwykłe = wspólne zestawy D-173 z gotowymi ikonami).
 Dopisek z 2026-12-02 wieczorem (Paweł): paczka dla agenta Karola z arkuszami Bagna, Dżungli (wojownik i mag poprawione przez Pawła w Gemini) i trzech Unique (Smoczy Rycerz Burzy, Ninja Księżycowego Cienia, Kosmiczny Arcykot) oraz zleceniem z uwagami do efektów — `assets/refs/paczka_karol_sety_2026-12-02/ZLECENIE.md`. Karol: zgoda i kolejność?
+Dopisek z 2026-12-03 (Karol na Telegramie, zapisał agent Karola): „Paweł miał na myśli, że jesteśmy gotowi do modelowania broni — wszystkie miniaturki broni są gotowe na gicie”. Agent czyta to jako zgodę na start od **broni** (24 zwykłe i epickie Bagna i Dżungli: ikony z 29.11 w `assets/processed/ZestawyIkony/Bron_*.png` i arkusze z 2.12 w paczce); przy dwóch rozbieżnościach z `ZLECENIE.md` przyjmuje propozycje Pawła jako założenie robocze — zwykłe Bagna z 29.11, epickie Bagna z arkusza 2.12, epickie Dżungli nowe z arkusza (broń z gry zostaje zwykłym przedmiotem krainy). Bronie legend i Unique powstaną razem z ich setami (mają efekty). Kolejność setów (a / b / c) i zwykłe sety Bagna (78 czy 33) nadal do wyboru.
 **Odpowiedź:**
+- Karol (2026-12-03, czat z agentem; zapisał agent): „modelujemy wszystko to co Paweł wypushował — wedle ikon UI” — zgoda na całą paczkę (wariant a), modele według ikon i arkuszy. Kolejność robocza agenta: bronie zwykłe i epickie Bagna i Dżungli → Kosmiczny Arcykot (wzór efektów) → legendy Bagna i Dżungli → dwa pozostałe Unique → zwykłe i epickie zbroje i tarcze; zwykłe sety Bagna nowe na klasę, jak na arkuszach.
 
 ## 158. Karol: amulet, pierścień, talizman — skąd i kiedy?
 - W EQ są sloty Amulet, Ring i Trinket, ale w katalogu nie ma ani jednego takiego przedmiotu, a kuźnia ich nie wykuwa.
@@ -1668,6 +1671,38 @@ Gra: bc
 
 Szczegóły: arkusze w `assets/refs/paczka_karol_sety_2026-12-02/`. Zdanie agenta Pawła (D-114): (a) — część setu, której nie widać na kocie, gracz odbiera jako „pustą”; buty i rękawice to dwie z pięciu części setu.
 **Odpowiedź:**
+- Dopisek agenta Karola (2026-12-03): Karol kazał modelować całą paczkę Pawła, więc rękawice i buty Maga powstają jako modele zakładane na kota (roboczo wariant a); jeśli zostanie (b) albo (c), modele zostaną tylko ikonami.
+
+## 160. Paweł: „UI trenera” — jaki trener, skoro trening wypadł?
+- Paweł 3.12 (Telegram): jego agent zrobi m.in. „UI trenera”.
+- Trener i Training Center wypadły z gry 30.11 (D-192, obaj na głos); tego dnia zdjęte z miejsca, kod w szufladzie.
+- Do wyboru: (a) trener wraca do B&C w nowej roli (jakiej?) — to zmiana D-192, więc nowa decyzja; (b) chodzi o inną grę z szuflady (Pet Arena, BONK, Ring Potworów); (c) chodzi o inne okno, np. drzewko.
+Gra: bc
+
+Szczegóły: polecenie przez /promot u Karola 3.12: „Agent Pawła zajmie się robieniem nowego hexagonalnego drzewka, zrobieniem UI trenera, ogarnieciem sklepu robuxowego,” — wiadomość urwana na przecinku, może brakować dalszych punktów. Drzewko (D-204) i sklep Robuxowy (D-202) są już zapisane jako prace agenta Pawła w [[Zadania]]. Zdanie agenta Karola (D-114): D-192 wypadł, bo trening AFK dawał postęp bez kupowania przedmiotów; jeśli trener ma wrócić jako sprzedawca wzmacniaczy (dawna D-164), taniej dołożyć je jako produkty w sklepie Robuxowym (D-202) niż budować drugie okno i NPC. Jeśli to inna gra — dopisać do niej, nie do B&C.
+**Odpowiedź:**
+
+## 161. Karol: bot Telegrama odstawiony — wyłączyć go razem z /promot?
+- Karol 3.12: „Nie korzystamy już z bota Telegrama na ten moment… jedynym źródłem wiedzy i harmonogramu pracy jest nasz nowy dashboard”.
+- Bot nadal działa: sam wysyła do grupy alerty o decyzjach i powiadomienia (GitHub, marketing, nakładające się prace) i przyjmuje `/promot`.
+- Do wyboru: (a) wyciszyć wysyłkę do grupy, `/promot` z telefonu zostaje; (b) wyłączyć całego bota razem z `/promot`; (c) zostawić bez zmian.
+Gra: wspolne
+
+Szczegóły: stan z 3.12 ok. 8:30 — bot ma dwa otwarte alerty z 16.11 (D-087, D-089); według niego na drugi podpis Pawła czeka 68 decyzji, na podpis Karola 2. Karol użył `/promot` jeszcze 3.12 o 7:12 i 7:13, w kolejce poleceń leży jedno polecenie. Paweł pisał na Telegramie 3.12 (pytanie 160) — nie wiadomo, czy wie o odstawieniu. Zdanie agenta (D-114): wariant (a) — wyciszenie zatrzymuje to, co przeszkadzało (stare alerty i powiadomienia), a nie odbiera wydawania poleceń agentowi z telefonu przez `/promot`. Koszt (a): mała zmiana w panelu i jego ponowne uruchomienie, ok. 30 min; koszt (b): minuta, odwracalne — ustawienia bota zostają na komputerze Karola. Zmienia odpowiedź Karola z 14.11 pod pytaniem 29 (kanał: Telegram); propozycja D-227. Do odpowiedzi agent niczego w bocie nie zmienia.
+Rozstrzyga: D-227
+**Odpowiedź:**
+- Karol (2026-12-03, w rozmowie z Claude Code): wariant (a) — wyciszyć, `/promot` zostaje. Chwilę później: „Wyłączamy proces decyzyjny na Telegramie. Tą logikę zatrzymujemy teraz w dashboardzie”. Wdrożone 3.12 ok. 8:27: bot działa w trybie „tylko polecenia”.
+
+## 162. Decyzje bez drugiego podpisu: gdzie potwierdzać bez Telegrama?
+- Druga osoba potwierdzała decyzje przyciskami na Telegramie (D-043); nowy panel pokazuje tylko raporty i pytania.
+- Na podpis Pawła czeka 68 decyzji (najstarsze z 12.11, część już nieaktualna), na podpis Karola 2.
+- Do wyboru: (a) decyzje do potwierdzenia trafiają do kolejki w pokoju Sesja nowego panelu (zgoda / brak zgody / do rozmowy), także pod adresem w chmurze; (b) najpierw porządek — przegląd listy na sesji głównej, nieaktualne zamykacie sami, dopiero potem (a); (c) na razie nic — potwierdzanie zostaje tylko w dotychczasowym widoku panelu.
+Gra: wspolne
+
+Szczegóły: potwierdzanie działa dziś w dotychczasowym widoku panelu (na komputerze z panelem albo przez tunel); pod adresem w chmurze go nie ma. Zdanie agenta (D-114): (b), potem (a) — bez porządku nowa kolejka zaczęłaby od 68 starych spraw i powtórzyła kłopot z botem. Listę z podziałem „wygląda na nieaktualną / nadal ważna” agent może przygotować na agendę sesji (ok. 1 h); statusy zmieniacie sami, podpisów agent nie stawia. Koszt (a): ok. 2–3 h pracy nad panelem, bez zmiany wyglądu (trzeci rodzaj sprawy w tej samej karcie). Propozycja D-227.
+Rozstrzyga: D-227
+**Odpowiedź:**
+- Karol (2026-12-03, w rozmowie z Claude Code): wariant (a) — od razu do nowego panelu. Dopowiedział, że decyzje z Telegrama są „prawdopodobnie nieaktualne”; agent ich hurtem nie zamknął (uzasadnienie przy D-227) — w karcie decyzji jest przycisk „Nieaktualna”. Wdrożone 3.12: decyzje czekające na daną osobę są na końcu jej kolejki w pokoju Sesja, także w chmurze.
 
 ## 163. Ulepszanie w kuźni: mnożnik statystyk czy stopnie rzadkości?
 - D-226 (rozmowa 2.12): gracz wybiera, o ile stopni rzadkości podnieść przedmiot naraz; Paweł 3.12: mnożniki ×2, ×4, ×8, ×16 jak w upgraderze.

@@ -351,8 +351,10 @@ def podstawa():
     if not (isinstance(RW.get("mnoznik"), (int, float)) and 0.5 <= RW["mnoznik"] <= 2.0):
         raise BladDanych("rozmiar_w_swiecie.mnoznik musi być liczbą w 0,5…2")
     TL = U["zagroda"].get("tablica_limitu")
-    if TL and not (isinstance(TL.get("baza"), int) and TL["baza"] > 0 and TL.get("atrybut_dodatku")):
-        raise BladDanych("zagroda.tablica_limitu: baza (liczba całkowita > 0) i atrybut_dodatku są wymagane")
+    if TL and not (TL.get("atrybut_w_zagrodzie") and TL.get("atrybut_miejsc")):
+        raise BladDanych("zagroda.tablica_limitu: atrybut_w_zagrodzie i atrybut_miejsc są wymagane (3.12.2026: PETS n / 5)")
+    if U["zagroda"]["poziomy"][-1]["miejsc"] > 5:
+        raise BladDanych("zagroda.poziomy: najwyżej 5 miejsc (rozmowa z przewodnikiem 2.12.2026: „najwyżej 5 petów”)")
     LC = U["licznik_ceny"]
     if LC["tryb"] not in TRYBY_LICZNIKA:
         raise BladDanych("licznik_ceny.tryb %r spoza %s" % (LC["tryb"], TRYBY_LICZNIKA))

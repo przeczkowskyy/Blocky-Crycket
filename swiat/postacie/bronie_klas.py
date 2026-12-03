@@ -107,6 +107,27 @@ def _akc(id_, ikona_obrot):
     return Akcesorium(id_, nazwa, zaczep=zaczep, typ="Bron", paleta=PALETA, ikona_obrot=ikona_obrot, chwyt=chwyt)
 
 
+# cięciwy łuków poza siatką (3.12.2026, Karol po filmie postawy łucznika: „cięciwa się nie napręża”): id łuku →
+# {gora, dol, srodek, promien, kolor, swieci} w układzie broni; w grze dwa Beam między zaczepami uchwytu
+# Cieciwa_Gora / Cieciwa_Naciag / Cieciwa_Dol (bronie_klas_roblox.py), w walce naciąga je łapa
+# (swiat/test_walki2/zrodla/CieciwaLuku.luau). Wypełnia _cieciwa przy budowie łuku.
+CIECIWY = {}
+
+
+def _cieciwa(a, polowa, z, gr, ton, swieci=False):
+    """Cięciwa łuku (końce ±polowa w Y na głębokości z, grubość gr) — zapis w CIECIWY zamiast bryły w siatce."""
+    CIECIWY[a.id] = {"gora": [0.0, round(polowa, 4), round(z, 4)], "dol": [0.0, round(-polowa, 4), round(z, 4)],
+                     "srodek": [0.0, 0.0, round(z, 4)], "promien": round(gr / 2.0, 4), "kolor": PALETA[ton],
+                     "swieci": bool(swieci), "zrodlo": "swiat/postacie/bronie_klas.py (_cieciwa): poza siatką GLB"}
+
+
+def cieciwa(id_):
+    """Cięciwa łuku puli (CIECIWY; buduje łuk, gdy jeszcze go nie budowano) albo None."""
+    if id_ not in CIECIWY and id_ in BUDOWNICZE:
+        BUDOWNICZE[id_]()
+    return CIECIWY.get(id_)
+
+
 def _kierunek(p0, p1):
     """(długość, obrót) bryły, której oś +Y biegnie od p0 do p1. W płaszczyźnie XY — sam obrót wokół Z (lokalne X
     zostaje w płaszczyźnie), w płaszczyźnie YZ — obrót (a, 0|180, 0) (lokalne X = ±X modelu)."""
@@ -378,15 +399,22 @@ def proca_z_galezi():
                     (gr + 0.05, 0.05, gr + 0.05), "guma", "polysk", rot=rot, segm=6, faza=0.0)
         konce.append([p0[i] + (kon[i] - p0[i]) * 0.82 for i in range(3)])
     sk = (0.0, 0.86, 0.32)                                              # skórka z kamykiem przed licem
-    for i, k in enumerate(konce):
-        k = (k[0], k[1], 0.1)
-        _pret(a, "Guma %d" % i, k, sk, 0.05, "guma", "polysk", ksztalt="blok", glab=0.04)
-    a.blok("Sakiewka", sk, (0.3, 0.17, 0.1), "skora_ciemna", "matowy", faza=0.03)
-    a.blok("Sakiewka szew", (0.0, sk[1], sk[2] - 0.055), (0.32, 0.04, 0.03), "skora", "matowy", faza=0.0)
-    a.kula("Kamyk", (0.0, sk[1] + 0.01, sk[2] + 0.07), (0.17, 0.15, 0.15), "kamien", "matowy", segm=6)
-    a.blok("Kamyk blask", (-0.03, sk[1] + 0.05, sk[2] + 0.135), (0.05, 0.03, 0.02), "kamien_jasny", "matowy",
-           faza=0.0)
+    # gumki, sakiewka i kamyk poza siatką (3.12.2026, jak Proca z Wyrzuconego Drewna — Karol: „proca ma być
+    # skierowana do przeciwnika”): w grze dwa Beam od ramion widełek do kieszonki, a kieszonka z kamykiem jedzie
+    # w walce za lewą łapą (swiat/test_walki2/zrodla/CieciwaLuku.luau)
+    _guma(a, [(k[0], k[1], 0.1) for k in konce], sk, 0.05, "guma", (0.3, 0.17, 0.1), "skora_ciemna", 0.17, "kamien")
     return a
+
+
+def _guma(a, konce, kieszonka, gr, ton, rozmiar_kieszonki, ton_kieszonki, kamyk, ton_kamyka):
+    """Gumka procy (końce przy ramionach widełek: konce[0] — lewe ramię, konce[1] — prawe, kieszonka w spoczynku)
+    — zapis w CIECIWY (rodzaj „proca”, jak bronie_gladkie.guma_z_opisu) zamiast brył w siatce."""
+    CIECIWY[a.id] = {"rodzaj": "proca", "gora": [round(v, 4) for v in konce[0]],
+                     "dol": [round(v, 4) for v in konce[1]], "srodek": [round(v, 4) for v in kieszonka],
+                     "promien": round(gr / 2.0, 4), "kolor": PALETA[ton], "swieci": False,
+                     "kieszonka": {"rozmiar": list(rozmiar_kieszonki), "kolor": PALETA[ton_kieszonki]},
+                     "kamyk": {"rozmiar": kamyk, "kolor": PALETA[ton_kamyka]},
+                     "zrodlo": "swiat/postacie/bronie_klas.py (_guma): poza siatką GLB"}
 
 
 # --------------------------------------------------------------------------- ZWIADOWCA 2. Łuk z Wieszaka
@@ -409,7 +437,7 @@ def luk_z_wieszaka():
         a.blok("Slad " + s, (0.0, zn * 0.41, -0.07), (0.125, 0.05, 0.155), "wieszak_ciemny", "matowy",
                rot=(-zn * 13, 0, 0), faza=0.0)
         koniec = (0.71, -0.31)
-    a.blok("Cieciwa", (0, 0, koniec[1]), (0.035, 2 * koniec[0], 0.035), "cieciwa", "matowy", faza=0.0)
+    _cieciwa(a, koniec[0], koniec[1], 0.035, "cieciwa")                 # poza siatką: dwa Beam w grze
     # haczyk: szyjka do przodu z tulejką, potem zawinięcie w górę i do tyłu (otwarte w dół, jak w wieszaku)
     a.walec("Tulejka", (0, 0.0, 0.12), (0.09, 0.05, 0.09), "drut_cien", "metal", rot=(90, 0, 0), segm=8, faza=0.0)
     a.walec("Szyjka", (0, 0.0, 0.22), (0.05, 0.2, 0.05), "drut", "metal", rot=(90, 0, 0), segm=6, faza=0.0)
@@ -512,7 +540,7 @@ def luk_tropiciela():
         _pret(a, "Lok %s 1" % s, (0.0, zn * (y + 0.06), z + 0.08), (0.0, zn * (y - 0.02), z + 0.12), 0.045,
               "pnacze_jasne")
         koniec = (y, z)
-    a.blok("Cieciwa", (0, 0, koniec[1] - 0.02), (0.03, 2 * koniec[0], 0.03), "cieciwa_nieb", "poswiata", faza=0.0)
+    _cieciwa(a, koniec[0], koniec[1] - 0.02, 0.03, "cieciwa_nieb", swieci=True)  # poza siatką: dwa Beam w grze
     # piórko na sznurku pod górnym końcem (na zewnątrz łuku, +X)
     yk, zk = koniec[0] - 0.1, koniec[1] + 0.02
     a.blok("Sznurek piora", (0.09, yk - 0.06, zk), (0.025, 0.14, 0.025), "sznurek", "matowy", rot=(0, 0, 25),

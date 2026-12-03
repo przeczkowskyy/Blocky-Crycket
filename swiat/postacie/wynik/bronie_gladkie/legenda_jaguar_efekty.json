@@ -1,0 +1,144 @@
+{
+ "id": "legenda_jaguar",
+ "nazwa": "Łuk Jaguara Cienia",
+ "set": "Pióra Jaguara Cienia",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFC83D",
+ "kolor_efektu2": "9A5CF0",
+ "efekty": "puls,smuga,krytyk",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "majdan; początek rozbłysku cętek przy krytyku"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.0,
+    0.1
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "złote iskry z cętek (krytyk)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "początek fioletowej smugi strzału: cięciwa w majdanie"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "koniec smugi: przed łukiem (kierunek strzału +Z)"
+  },
+  "Cieciwa_Gora": {
+   "pos": [
+    0.0,
+    0.8382,
+    -0.354
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "górne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+  },
+  "Cieciwa_Dol": {
+   "pos": [
+    0.0,
+    -0.8352,
+    -0.354
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dolne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+  },
+  "Cieciwa_Srodek": {
+   "pos": [
+    0.0,
+    0.0015,
+    -0.354
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek cięciwy w spoczynku; przy naciągu odciąga go łapa"
+  }
+ },
+ "czesci": {
+  "Swiec_Cetki": {
+   "neon": "FFC83D",
+   "puls": 0.5
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.5,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ },
+ "kolor_smugi": "9A5CF0",
+ "cieciwa": {
+  "siatka": "Cieciwa",
+  "stan": "spoczynek: prosta",
+  "promien": 0.012,
+  "punkty": {
+   "Cieciwa_Gora": [
+    0.0,
+    0.8382,
+    -0.354
+   ],
+   "Cieciwa_Dol": [
+    0.0,
+    -0.8352,
+    -0.354
+   ],
+   "Cieciwa_Srodek": [
+    0.0,
+    0.0015,
+    -0.354
+   ]
+  },
+  "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol"
+ }
+}

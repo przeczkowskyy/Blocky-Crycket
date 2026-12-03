@@ -1,0 +1,82 @@
+{
+ "id": "legenda_kaplan_zacmienia",
+ "nazwa": "Berło Zaćmienia",
+ "set": "Kapłan Zaćmienia",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFC23A",
+ "kolor_efektu2": "FF8A1E",
+ "efekty": "aura,puls,krytyk",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0515,
+    1.1714,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek tarczy zaćmienia; początek złotych promieni (Kula ognia, krytyk)"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0515,
+    1.1714,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "iskry i żar z korony (aura)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0515,
+    0.7214,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dół smugi: kołyska (zapas, bez słowa smuga)"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0515,
+    1.5214,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "góra smugi: nad koroną (zapas)"
+  }
+ },
+ "czesci": {
+  "Swiec_Korona": {
+   "neon": "FFC23A",
+   "puls": 0.7,
+   "migotanie": true
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.6,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ }
+}

@@ -1,5 +1,16 @@
 # Miasteczko jako ciasny bazar — scena z klocków
 
+> **3.12.2026 — otoczenie całej mapy (propozycja; sesja z przewodnikiem 2.12, „Do poprawy w grze” pkt 3).** Osobny
+> kontener `Workspace/OtoczenieMapy` (341 części, bez kolizji i cienia, 9 modeli z ModelStreamingMode = Persistent):
+> płyty ziemi do horyzontu (wierzch −1,0 — pod ziemią tła, kolory dalekiej ziemi miasta, Bagna, Dżungli i piasku za
+> Dżunglą), dwie płyty „Spód linii krain” (wierzch −4) i zamknięty pierścień gór na elipsie wokół mapy (środek X 1850,
+> Z −700, półosie 3200 × 2000; ostrosłupy na cokole, pas lasu, grzbiet nigdzie niżej niż 105 st). Mapy, ich tło
+> i cudze sceny bez zmian. Generator i kontrola: `python -B swiat/miasteczko_bazar/otoczenie.py [--sprawdz]` →
+> `otoczenie/czesci.json`; Studio: `python -B swiat/miasteczko_bazar/otoczenie_studio.py [--sucho|--sprawdz|--usun]`.
+> Pomiar promieniami z kamer gracza (zoom do 128 st, obrót 360°, 230 punktów pola gry): przed 33 178 promieni spod
+> horyzontu w pustkę na 1 052 480, po 0. Gdy powstanie Pustynia (rezerwacja X 2360…4460, |v| ≤ 90): płyta ziemi
+> otoczenia leży pod nią na −1,0 — zwęzić `WYCIECIE` do końca Pustyni, jeśli jej mapa ma doły.
+
 > **30.11.2026 — miasteczko bez treningu (sesja główna Karola i Pawła).** Training Center zniknął w całości (budynek,
 > plac treningowy ze stanowiskami AFK, moduł `budynki/training_center.py` — w historii gita, znaczniki `training_center`
 > i `trening_afk`, kod koloru, łącznik z karczmą, mur zachodni od sali, skrzynka `sala_poza_polem`). Na jego miejscu

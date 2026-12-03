@@ -1,8 +1,9 @@
 --[[
 	KlientBramKrain — bramy na końcu krain u klienta (Script, RunContext = Client, w kontenerze Workspace/BramyKrain;
 	budowa: swiat/bramy_krain/zbuduj.py). Propozycja 29.11.2026 (polecenie Pawła: animacje otwierania pozostałych bram
-	w duchu Bramy Leśnej); przebieg od 1.12.2026 (Karol, sesja główna 30.11): klucz nie trafia do gracza, brama otwiera
-	się sama po strażniku, razem z przelotem przez krainę za bramą. Wariant odwracalny: pakiety krain bez zmian,
+	w duchu Bramy Leśnej); przebieg od 3.12.2026 (rozmowa z przewodnikiem 2.12): po strażniku jedna scenka na wzór sceny
+	z królem — klucz wypada ze strażnika, kot go podnosi i otwiera nim bramę, od razu przelot przez krainę za bramą.
+	Klucz nie trafia do gracza (sesja 30.11) — jest tylko w scenie. Wariant odwracalny: pakiety krain bez zmian,
 	usunięcie kontenera przywraca dzisiejsze bramy.
 
 	Sygnał: wygraną rozstrzyga serwer pasa krainy — ustawia atrybut gracza strażnika (np. PokonalStraznikaLasu = true).
@@ -11,10 +12,10 @@
 		• strażnik pokonany W TEJ sesji, gdy gracz jest w tej krainie: KlientPasa chowa wrota (jak dotąd), a tu w ich
 		  miejscu stoją lokalne kopie z kłódką i niewidzialną zaporą (stan „czeka”). Gdy gracz nie walczy i nie ogląda
 		  innej scenki (kamera za graczem od D.scena.spokoj_s s, bez przelotu, chmur i blokady walki) i jest w krainie
-		  bramy (prostokąt DanePasa.wejscie), gra jedna sekwencja (ScenkaKrainy.otwarcie): kamera przecina na bramę bez
-		  względu na odległość, kłódka pęka, wrota się otwierają, zaraz potem przelot przez krainę za bramą (serwer
-		  cutscenki zapisuje „widział”), kamera wraca za gracza. Gracz poza krainą (np. teleport zaraz po wygranej) —
-		  sekwencja czeka na jego powrót;
+		  bramy (prostokąt DanePasa.wejscie), gra jedna scenka (ScenkaKrainy.otwarcie): klucz wypada z miejsca
+		  strażnika przed kota, kot go podnosi, idzie do bramy (daleko — cięcie pod kłódkę), wbija klucz, kłódka pęka,
+		  wrota się otwierają, zaraz potem przelot przez krainę za bramą (serwer cutscenki zapisuje „widział”), kamera
+		  wraca za gracza. Gracz poza krainą (np. teleport zaraz po wygranej) — scenka czeka na jego powrót;
 		• strażnik pokonany wcześniej (atrybut już przy wejściu albo postęp wczytany z zapisu, gdy gracz jest poza tą
 		  krainą): wrota stoją otwarte (kopie na zawiasach), bez kłódki i bez sekwencji.
 	Haczyki testowe: Sygnaly/SterowanieKlienta ("stan" · "sekwencja", id · "zamknij", id).
@@ -88,7 +89,7 @@ local function wKrainie(w): boolean
 end
 
 local function otwarte(w)
-	SK.zdejmij(w.o)
+	SK.zdejmij(w.o, true) -- brama otwarta: oryginalna kłódka, łańcuch i czarne pasy zostają schowane (wrota chowa KlientPasa)
 	w.o = nil
 	local ok, o = pcall(function()
 		local o = { folder = Instance.new("Folder"), schowane = {}, korpus = {}, ogniwa = {}, skrzydla = {} }
@@ -221,13 +222,34 @@ end)
 -- "zamknij", id → brama znów zamknięta u klienta, jak tuż po wygranej (nakładka od nowa, stan „czeka” — sekwencja
 -- ruszy sama przy spokoju; tylko do prób, bez względu na atrybut)
 -- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
+-- ile czarnych pasów „Szczelina” z oryginalnych skrzydeł jest jeszcze widocznych (po nakładce: 0)
+local function szczelinyWidoczne(x): number?
+	if not x.b then
+		return nil
+	end
+	local n = 0
+	for _, p in x.b.szczeliny do
+		if p.Parent and p.LocalTransparencyModifier < 0.99 then
+			n += 1
+		end
+	end
+	return n
+end
+
 sterowanie.OnInvoke = function(co, id)
 	if co == "stan" then
 		local w = {}
 		for k, x in bramy do
 			w[k] = { stan = x.stan, mapa = x.b ~= nil, pokonany = pokonany(x.cfg), wKrainie = wKrainie(x),
+				szczeliny = if x.b then #x.b.szczeliny else nil, szczelinyWidoczne = szczelinyWidoczne(x),
+				zwlok = kontener:GetAttribute("BramaKrainyZwlok"),
+				zwlokJest = x.o ~= nil and x.o.folder ~= nil and x.o.folder.Parent ~= nil
+					and x.o.folder:FindFirstChild("ZwlokStraznika") ~= nil,
 				przed = if x.b then { x.b.przed.X, x.b.przed.Y, x.b.przed.Z } else nil,
-				zapora = x.o ~= nil and x.o.zapora ~= nil, etap = kontener:GetAttribute("BramaKrainyEtap") }
+				zapora = x.o ~= nil and x.o.zapora ~= nil, etap = kontener:GetAttribute("BramaKrainyEtap"),
+				klucz = x.o ~= nil and x.o.folder ~= nil and (x.o.folder:FindFirstChild("BramaKlucz") ~= nil
+					or x.o.folder:FindFirstChild("Klucz trzon") ~= nil), -- (klucz z Blendera albo z klocków)
+				czasy = kontener:GetAttribute("BramaKrainyCzasy") }
 		end
 		return w
 	end

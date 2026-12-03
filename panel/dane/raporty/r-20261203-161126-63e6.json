@@ -1,0 +1,14 @@
+{
+ "id": "r-20261203-161126-63e6",
+ "tytul": "Bramy krain: boss leży, bez czarnych pasków",
+ "opis_md": "Dwie poprawki po filmie Karola ze scenki bramy krainy (klucz od strażnika).\n\n**1. Pokonany strażnik leży.** W scence strażnik pada (ten sam klip „upadek”, który gra walka na finale) i zostaje na ziemi, dopóki kamera nie odejdzie pod kłódkę. Klucz wyskakuje z leżącego ciała, nie z pustego miejsca. Po scence zwłoki znikają, reszta świata jak dotąd. W próbie wyszło: strażnik 14,3 → 5,0 studa wysokości (leży).\n\n**2. Czarne paski.** Były dwie przyczyny:\n- na skrzydłach bramy są czarne pasy „Szczelina” (część mapy), które w zbliżeniu scenki ucinają się za listwami i wyglądają jak błąd — teraz są schowane (u gracza; mapa bez zmian);\n- pasy kinowe znikały na ok. 1,7 s na początku przelotu i wjeżdżały od nowa grubsze — to był prawdziwy błąd, poprawiony. Pasy kinowe w scence są celowe i znikają po niej.\n\n**Czego nie widać:** okno Studio w tle nie rysuje, więc nie ma zrzutu ani filmu z gry (plansza to klatka z poprzedniego filmu i schemat klipu). Próba w Play (jedna): 9/16 — poprawki (B01, B07) OK; pozostałe błędy wynikają z przerwanego limitem czasu przelotu (okno w tle), tak samo przerwany został przelot po scence króla, której nie ruszałem. Pasy kinowe w przelocie (B08) wymagają obejrzenia przy oknie na wierzchu.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T16:11:26+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Czy po obejrzeniu w grze boss leży dobrze, a paski zniknęły?",
+ "gra": "bc"
+}

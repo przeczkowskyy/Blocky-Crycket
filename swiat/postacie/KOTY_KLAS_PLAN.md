@@ -145,3 +145,19 @@ który już walczy. Razem ok. 14–22 h pracy i 2–3 mln tokenów — przy limi
   zmianie aren przełączyć na `AKTORZY_GRY`.
 - Klipy kota nadal tylko z danych (moduł Klipy walki, Motor6D.Transform) — w walce nie potrzebują wgrania animacji;
   wgrania wymagają tylko klipy ruchu kota w świecie (etap 6).
+
+## Bronie setów Bagna i Dżungli (3.12.2026, zlecenie Pawła 2.12, Karol 3.12: „wedle ikon UI”)
+
+- **24 bronie** (po 4 na klasę i krainę: sety 1–3 zwykłe i set epicki) — modele według ikon z UI:
+  `bronie_bagna.py`, `bronie_dzungli.py`, część wspólna `bronie_setow.py` (lista do gry, ekwipunek.json, plansze),
+  plansza ikona | trzy ujęcia: `bronie_setow_ujecia.py <kraina>`. Bagno: zwykłe z ikon 29.11, epickie z arkusza 2.12
+  (Kłodokłap, Rechotek, Bulgotnik; ikony wycięte bez podpisów i wgrane — `bronie_setow_ikony.json`). Dżungla: ikony
+  29.11, epickie z arkusza (Ostrze Słonecznego Kamienia, Łuk Jaguara, Kostur Złotego Słońca); dawne bronie Słońca
+  z katalogu sklepu zostają.
+- **W grze** tym samym torem co miecze Wojownika: zasoby Model i akcesoria w `ReplicatedStorage/BronieKlas`, katalog
+  kowala `bronie_klas_sklep.json` (stopień krainy, pula „Bagno, Lv 11-20” / „Dżungla, Lv 21-30”, liczby robocze),
+  pula kuźni krainy (`swiat/kuznia/dane.py` na ustawieniach Pawła), przymierzalnia, walka. Łuk Zwiadowcy = broń główna
+  (slot Weapon, lewa łapa, jak łuki puli Lv 1–10). Krainy w grze: `bronie_setow.W_GRZE`.
+- **Rodzaj broni** — pełna lista (pytanie 154): miecz, szabla, maczeta, topór, młot, dzida, sztylet, łuk, proca,
+  kostur, berło, różdżka, wędka, kij do selfie; bez nowych klipów (`kot_bronie.RUCH`: szabla i maczeta = miecz,
+  berło, różdżka, wędka, kij do selfie = kostur). Szpada (Komarza Szpada) = dzida (pchnięcie).

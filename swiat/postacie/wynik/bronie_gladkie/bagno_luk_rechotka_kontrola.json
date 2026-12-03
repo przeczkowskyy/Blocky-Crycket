@@ -1,0 +1,26 @@
+{
+ "idle_luk": {
+  "odstep": 0.325,
+  "bryla": "Ogon zawijas (TailTip)",
+  "klatka": 32,
+  "ziemia": 0.2,
+  "klatka_ziemi": 30,
+  "czysto": true
+ },
+ "chod_luk": {
+  "odstep": 0.113,
+  "bryla": "Ogon pasek 0 (TailTip)",
+  "klatka": 12,
+  "ziemia": 0.18,
+  "klatka_ziemi": 8,
+  "czysto": true
+ },
+ "atak_luk": {
+  "odstep": 0.081,
+  "bryla": "Ogon zawijas (TailTip)",
+  "klatka": 18,
+  "ziemia": 0.248,
+  "klatka_ziemi": 0,
+  "czysto": true
+ }
+}

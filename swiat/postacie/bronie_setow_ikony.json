@@ -1,0 +1,49 @@
+{
+  "obrazy": {
+    "Bron_BagnoEpicki_Wojownik": {
+      "plik": "assets/processed/ZestawyIkony/Bron_BagnoEpicki_Wojownik.png",
+      "sha256": "6f7b1970223edb524a8ff68490539122795ab9fd91c4cfeba91e54ef7e743ca5",
+      "operacja": "61b6abaa-f64b-4fa2-a3ba-7c71d7fb5c8f",
+      "operacja_sha256": "6f7b1970223edb524a8ff68490539122795ab9fd91c4cfeba91e54ef7e743ca5",
+      "wgrano": "2026-12-03 08:28",
+      "zgoda": "Karol 14.11 i 29.11.2026: modele, tekstury i ikony do gry B&C bez pytania, póki gra jest w testach; zlecenie 3.12.2026 (bronie setów Bagna i Dżungli): wgrywanie modeli, siatek i ikon dozwolone",
+      "decal": "81935169338920",
+      "moderacja_decal": "Approved",
+      "obraz": "111575403425962",
+      "wgrany_sha256": "6f7b1970223edb524a8ff68490539122795ab9fd91c4cfeba91e54ef7e743ca5",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "Bron_BagnoEpicki_Zwiadowca": {
+      "plik": "assets/processed/ZestawyIkony/Bron_BagnoEpicki_Zwiadowca.png",
+      "sha256": "5b1b26d881beab82b3d7f55bd044b2443f530d1a34b860c4c8f23001298b6db8",
+      "operacja": "f6620604-d4ef-4d6f-8f5d-fc860557c0f1",
+      "operacja_sha256": "5b1b26d881beab82b3d7f55bd044b2443f530d1a34b860c4c8f23001298b6db8",
+      "wgrano": "2026-12-03 08:28",
+      "zgoda": "Karol 14.11 i 29.11.2026: modele, tekstury i ikony do gry B&C bez pytania, póki gra jest w testach; zlecenie 3.12.2026 (bronie setów Bagna i Dżungli): wgrywanie modeli, siatek i ikon dozwolone",
+      "decal": "77742386214793",
+      "moderacja_decal": "Approved",
+      "obraz": "108141767420553",
+      "wgrany_sha256": "5b1b26d881beab82b3d7f55bd044b2443f530d1a34b860c4c8f23001298b6db8",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "Bron_BagnoEpicki_Mag": {
+      "plik": "assets/processed/ZestawyIkony/Bron_BagnoEpicki_Mag.png",
+      "sha256": "fc98f04b1201f53561c693e453125e1adf4f0385702cb5267257d316cd3fff7d",
+      "operacja": "54dbe690-67a3-4d64-a820-28259669dc86",
+      "operacja_sha256": "fc98f04b1201f53561c693e453125e1adf4f0385702cb5267257d316cd3fff7d",
+      "wgrano": "2026-12-03 08:28",
+      "zgoda": "Karol 14.11 i 29.11.2026: modele, tekstury i ikony do gry B&C bez pytania, póki gra jest w testach; zlecenie 3.12.2026 (bronie setów Bagna i Dżungli): wgrywanie modeli, siatek i ikon dozwolone",
+      "decal": "87192814407634",
+      "moderacja_decal": "Approved",
+      "obraz": "135963095953779",
+      "wgrany_sha256": "fc98f04b1201f53561c693e453125e1adf4f0385702cb5267257d316cd3fff7d",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    }
+  },
+  "opis_zestawu": "ikony epickich broni Bagna (wycięte z arkusza Pawła bagno_5_bronie.jpg, 2.12.2026; podpisy pominięte)",
+  "zgoda": "Karol 14.11 i 29.11.2026: modele, tekstury i ikony do gry B&C bez pytania, póki gra jest w testach; zlecenie 3.12.2026 (bronie setów Bagna i Dżungli): wgrywanie modeli, siatek i ikon dozwolone",
+  "opis": "Obrazy wgrane do Roblox. Rejestr pisze tools/wgraj_obrazy.py — nie edytować ręcznie."
+}

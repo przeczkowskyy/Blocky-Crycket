@@ -53,6 +53,7 @@ local kontener = moduly.Parent
 local Ustawienia = require(moduly:WaitForChild("Ustawienia"))
 local Klipy = require(moduly:WaitForChild("Klipy"))
 local Tabela = require(moduly:WaitForChild("TabelaAktorow"))
+local CieciwaLuku = require(moduly:WaitForChild("CieciwaLuku")) -- cięciwa łuku naciągana łapą (3.12.2026)
 local folderDanych = moduly:WaitForChild("DaneAktorow")
 
 local Aktorzy = {}
@@ -362,9 +363,15 @@ local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: a
 	if type(ids) ~= "table" or not bronie then
 		return false
 	end
+	local ustawiono, maBron, maTarcze = false, false, false
 	for _, id in ids do
 		local prz = U.D.przedmioty[id]
 		local a = prz and prz.akcesorium
+		-- 3.12.2026: tarcza Wojownika (slot OffHand, lewa łapa kota) obok broni — po jednej z każdego slotu
+		local tarcza = prz ~= nil and prz.slot == "OffHand"
+		if a and ((tarcza and maTarcze) or (not tarcza and maBron)) then
+			continue
+		end
 		local wzorBroni = a and a.kot and bronie:FindFirstChild(a.nazwa)
 		local uchwyt = wzorBroni and wzorBroni:FindFirstChild("Handle")
 		local zaczepBroni = uchwyt and uchwyt:FindFirstChild(a.zaczep)
@@ -375,7 +382,7 @@ local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: a
 		end
 		local kosci = koscPoNazwie(model)
 		for _, g in model:GetChildren() do
-			if g:IsA("Model") then
+			if not tarcza and g:IsA("Model") then
 				local k = koscTrzymana(g, kosci)
 				if k and k.Name ~= "LeftHand" then
 					g:Destroy()
@@ -408,14 +415,20 @@ local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: a
 		w.C0 = c0
 		w.Parent = h
 		local g = Instance.new("Model")
-		g.Name = "Bron_" .. a.nazwa
+		g.Name = (if tarcza then "Tarcza_" else "Bron_") .. a.nazwa
 		h.Parent = g
 		g.Parent = model
-		model:SetAttribute("StrojBronie", 1)
-		model:SetAttribute("BronKowala", id)
-		return true
+		if tarcza then
+			maTarcze = true
+			model:SetAttribute("TarczaKowala", id)
+		else
+			maBron = true
+			model:SetAttribute("StrojBronie", 1)
+			model:SetAttribute("BronKowala", id)
+		end
+		ustawiono = true
 	end
-	return false
+	return ustawiono
 end
 
 -- zasięg brył wzdłuż osi `os` od punktu `o` (od, do)
@@ -523,6 +536,143 @@ local function bronStartowa(klucz: string, wzor: Model, model: Model): boolean
 	return true
 end
 
+--[[ Gumka procy startowej w walce (3.12.2026, jak proca od kowala — Karol: „proca ma być skierowana do przeciwnika”).
+	Proca startowa (grupa szablonu z bryłami GUMA_PROCY albo model ze świata BronStartowa_Weapon_Scout_Kot) ma gumki,
+	skórkę i kamyk jako sztywne bryły. Tu znikają, a w ich miejsce na jednej z brył procy (nośnik) powstają zaczepy
+	Guma_Gora, Guma_Dol (końce pasków przy ramionach widełek), Guma_Srodek i Guma_Naciag (skórka), dwa Beam i części
+	Guma_Kieszonka, Guma_Kamyk ze spawem RuchEfektu — te same, które importer daje procy od kowala; naciąga je lewa
+	łapa (CieciwaLuku), a kamyk startuje ze środka widełek (Aktor:punkt). Bryły gumy w modelu ze świata (bez nazw)
+	to te, które leżą w miejscu brył gumy szablonu (≤ 0,12 studa od nich względem kości broni, ta sama klasa).
+	Brak którejkolwiek bryły = proca zostaje ze sztywną gumką (false). ]]
+local GUMA_PROCY = { "Guma 0", "Guma 1", "Skorka", "Kamyk" }
+local function gumaProcyStartowej(wzor: Model, model: Model): boolean
+	for _, d in model:GetDescendants() do
+		if d:IsA("Attachment") and d.Name == "Guma_Naciag" then
+			return false -- proca od kowala: gumka z importu
+		end
+	end
+	local wzorGrupa: Model? = nil
+	for _, g in wzor:GetChildren() do
+		if g:IsA("Model") and g:FindFirstChild("Skorka", true) and g:FindFirstChild("Guma 0", true) then
+			wzorGrupa = g
+			break
+		end
+	end
+	if not wzorGrupa then
+		return false
+	end
+	local grupa: Model? = nil
+	for _, g in model:GetChildren() do
+		if g:IsA("Model") and (g.Name == wzorGrupa.Name or string.sub(g.Name, 1, 13) == "BronStartowa_") then
+			grupa = g
+			break
+		end
+	end
+	local kosciW, kosciM = koscPoNazwie(wzor), koscPoNazwie(model)
+	local koscW = koscTrzymana(wzorGrupa, kosciW)
+	local kosc = koscW and kosciM[koscW.Name]
+	if not (grupa and koscW and kosc) then
+		return false
+	end
+	local czesci = {}
+	for _, d in grupa:GetDescendants() do
+		if d:IsA("BasePart") and d.Transparency < 1 then
+			table.insert(czesci, d)
+		end
+	end
+	local gumy: { [string]: BasePart } = {}
+	local zajete = {}
+	for _, nazwa in GUMA_PROCY do
+		local w = wzorGrupa:FindFirstChild(nazwa, true)
+		if not (w and w:IsA("BasePart")) then
+			return false
+		end
+		local lokW = koscW.CFrame:ToObjectSpace(w.CFrame).Position
+		local naj, odl = nil, 0.12
+		for _, c in czesci do
+			if not zajete[c] and c.Name == nazwa then
+				naj, odl = c, -1
+				break
+			end
+			if not zajete[c] and c.ClassName == w.ClassName then
+				local d = (kosc.CFrame:ToObjectSpace(c.CFrame).Position - lokW).Magnitude
+				if d < odl then
+					naj, odl = c, d
+				end
+			end
+		end
+		if not naj then
+			return false
+		end
+		gumy[nazwa] = naj
+		zajete[naj] = true
+	end
+	local nosnik: BasePart? = nil
+	for _, c in czesci do
+		if not zajete[c] and (nosnik == nil or c.Size.Magnitude > (nosnik :: BasePart).Size.Magnitude) then
+			nosnik = c
+		end
+	end
+	if not nosnik then
+		return false
+	end
+	local skorka, kamyk = gumy["Skorka"], gumy["Kamyk"]
+	-- koniec paska gumy przy ramieniu widełek: ten dalej od skórki
+	local function koniecPaska(g: BasePart): Vector3
+		local a = g.CFrame * Vector3.new(0, g.Size.Y / 2, 0)
+		local b = g.CFrame * Vector3.new(0, -g.Size.Y / 2, 0)
+		return if (a - skorka.Position).Magnitude >= (b - skorka.Position).Magnitude then a else b
+	end
+	local function zaczep(nazwa: string, swiat: Vector3): Attachment
+		local a = Instance.new("Attachment")
+		a.Name = nazwa
+		a.CFrame = CFrame.new(nosnik.CFrame:PointToObjectSpace(swiat))
+		a.Parent = nosnik
+		return a
+	end
+	local g = zaczep("Guma_Gora", koniecPaska(gumy["Guma 0"]))
+	local d = zaczep("Guma_Dol", koniecPaska(gumy["Guma 1"]))
+	local s = zaczep("Guma_Srodek", skorka.Position)
+	local n = zaczep("Guma_Naciag", skorka.Position)
+	local pasek = gumy["Guma 0"]
+	local szer = math.max(0.05, math.min(pasek.Size.X, pasek.Size.Z))
+	for _, para in { { "Guma_Gorna", g, n }, { "Guma_Dolna", n, d } } do
+		local b = Instance.new("Beam")
+		b.Name = para[1]
+		b.Attachment0, b.Attachment1 = para[2], para[3]
+		b.Color = ColorSequence.new(pasek.Color)
+		b.Transparency = NumberSequence.new(0)
+		b.Width0, b.Width1 = szer, szer
+		b.FaceCamera = true
+		b.Segments = 1
+		b.Texture = ""
+		b.Parent = nosnik
+	end
+	-- kieszonka i kamyk: kopie skórki i kamyka, spaw RuchEfektu w samej części (CieciwaLuku przesuwa jego C0)
+	for nazwa, wz in { Guma_Kieszonka = skorka, Guma_Kamyk = kamyk } do
+		local c = wz:Clone()
+		c.Name = nazwa
+		for _, x in c:GetChildren() do
+			if spaw(x) or x:IsA("Attachment") or x:IsA("LuaSourceContainer") then
+				x:Destroy()
+			end
+		end
+		c.Anchored = false
+		c.CanCollide, c.CanTouch, c.CanQuery, c.Massless = false, false, false, true
+		c.CFrame = nosnik.CFrame * CFrame.new(s.Position)
+		local w = Instance.new("Weld")
+		w.Name = "RuchEfektu"
+		w.Part0, w.Part1, w.C0 = nosnik, c, CFrame.new(s.Position)
+		w.Parent = c
+		c.Parent = nosnik
+	end
+	for _, x in gumy do
+		x:Destroy()
+	end
+	model:SetAttribute("GumaProcyStartowej", true)
+	return true
+end
+
 local function naRase(klucz: string, wzor: Model, model: Model, rasaWzor: Model): number
 	local kosci = koscPoNazwie(model)
 	local stawyAktora = stawy(model)
@@ -582,6 +732,17 @@ end
 -- rodzaj broni w łapie aktora (D-222): broń od kowala (atrybut BronKowala) albo broń startowa klasy
 function Aktorzy.rodzajBroni(klucz: string, model: Model): string?
 	local id = model:GetAttribute("BronKowala")
+	if type(id) ~= "string" and Tabela.rodzajeBroni then
+		-- 3.12.2026: broń Maga zakłada moduł strojów (grupa Bron_<id>, bez atrybutu BronKowala) — rodzaj z nazwy grupy
+		-- (różdżka, wędka, kij do selfie…; ruch Maga i tak ten sam — czar kostura)
+		for _, g in model:GetChildren() do
+			local nazwa = g.Name
+			if g:IsA("Model") and string.sub(nazwa, 1, 5) == "Bron_" and Tabela.rodzajeBroni[string.sub(nazwa, 6)] then
+				id = string.sub(nazwa, 6)
+				break
+			end
+		end
+	end
 	local r = type(id) == "string" and Tabela.rodzajeBroni and Tabela.rodzajeBroni[id] or nil
 	if r == nil and Tabela.bronStartowa then
 		r = Tabela.bronStartowa[klucz]
@@ -609,6 +770,10 @@ function Aktorzy.model(klucz: string, opcje: any?): Model
 		pcall(bronKowalaKota, klucz, wzor, model, opcje.stroj)
 	end
 	if wpis.rola == "klasa" then
+		local okG, bladG = pcall(gumaProcyStartowej, wzor, model)
+		if not okG then
+			warn("[TestWalki2] aktor " .. klucz .. " z procą startową bez gumki: " .. tostring(bladG))
+		end
 		model:SetAttribute("RodzajBroni", Aktorzy.rodzajBroni(klucz, model))
 	end
 	return model
@@ -762,6 +927,7 @@ function Aktorzy.nowy(klucz: string, cfZiemi: CFrame, opcje: any?)
 	model.Parent = opcje.rodzic or kontener
 	self.liczbaInstancji = #model:GetDescendants() + 1
 	self.klipy = Klipy.nowy(model, d, { reczny = opcje.reczny })
+	self.cieciwa = if CieciwaLuku.podepnij then CieciwaLuku.podepnij(self) else nil -- łuk z zaczepami cięciwy
 	if not opcje.bezSpoczynku then
 		self:spoczynek(0)
 	end
@@ -824,6 +990,12 @@ end
 function Aktor:punkt(nazwa: string): CFrame?
 	if nazwa == "Pasek" then
 		return self:cfZiemi() * CFrame.new(0, self.wpis.pasek, 0)
+	end
+	-- proca z gumką (3.12.2026, Karol: „proca ma być skierowana do przeciwnika”): kamyk startuje ze środka widełek
+	-- procy, którą kot NAPRAWDĘ trzyma (końce gumek Guma_Gora / Guma_Dol), a nie z punktu procy startowej szablonu
+	local cc = self.cieciwa
+	if nazwa == "Pocisk" and cc and cc.rodzaj and cc.rodzaj.nazwa == "proca" and cc.gora.Parent and cc.dol.Parent then
+		return CFrame.new((cc.gora.WorldPosition + cc.dol.WorldPosition) / 2)
 	end
 	-- D-222: punkt według rodzaju broni (łuk w lewej łapie: strzała leci z łuku, punkt PociskLuk)
 	local pb = self.rodzajBroni and self.wpis.punktyBroni and self.wpis.punktyBroni[self.rodzajBroni]

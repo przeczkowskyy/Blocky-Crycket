@@ -55,6 +55,9 @@ POLA_WYLICZANE = ("status", "komentarzy", "gra_skad")          # przysłane prze
 RX_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$")
 RX_PLIK = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$")
 ROZSZERZENIA_OBRAZOW = (".png", ".jpg", ".jpeg", ".webp", ".gif")
+ROZSZERZENIA_FILMOW = (".mp4", ".webm")                        # krótki film z gry (scenka, animacja) — od 3.12.2026
+MAX_FILMY = 2
+MAX_FILM_BAJTY = 8 * 1024 * 1024                               # dane panelu idą do repozytorium, więc film ma być krótki
 
 _zapis_lock = threading.Lock()
 
@@ -293,6 +296,23 @@ def _przygotuj_zrzut(sciezka):
     return (".jpg" if ext == ".jpg" else ext), dane
 
 
+def _przygotuj_film(sciezka):
+    """Czyta krótki film z dysku i zwraca (rozszerzenie, bajty). Przyjmuje MP4 i WEBM do 8 MB, bez przeróbek."""
+    if not os.path.isfile(sciezka):
+        raise BladHTTP(400, "Nie ma pliku filmu: %s" % sciezka)
+    rozmiar = os.path.getsize(sciezka)
+    if rozmiar > MAX_FILM_BAJTY:
+        raise BladHTTP(400, "Film %s ma %.1f MB — limit to 8 MB (skróć go albo zmniejsz rozdzielczość)"
+                       % (os.path.basename(sciezka), rozmiar / 1048576))
+    with open(sciezka, "rb") as f:
+        dane = f.read()
+    if dane[4:8] == b"ftyp":
+        return ".mp4", dane
+    if dane[:4] == b"\x1a\x45\xdf\xa3":
+        return ".webm", dane
+    raise BladHTTP(400, "Plik %s nie jest filmem MP4 ani WEBM" % os.path.basename(sciezka))
+
+
 # --------------------------------------------------------------------------- raporty
 def _uzupelnij(r, decyzja, liczniki):
     """Dokłada pola wyliczane: decyzja, status, komentarzy."""
@@ -306,6 +326,7 @@ def _uzupelnij(r, decyzja, liczniki):
         out["status"] = "informacja" if r.get("rodzaj") == "informacja" else "czeka"
     out.setdefault("komponenty", [])
     out.setdefault("zrzuty", [])
+    out.setdefault("filmy", [])
     out["komentarzy"] = liczniki.get(r.get("id"), 0)
     return gry.oznacz_raport(out)                              # `gra`, `gra_skad` (bez rejestru gier — bez zmian)
 
@@ -389,8 +410,9 @@ def sprawdz_raport(dane):
 
 
 def dodaj_raport(tytul, opis_md="", rodzaj="wdrozenie", komponenty=None, migawka=None, pytanie=None, kto=None,
-                 zrzuty=None, gra=None):
-    """Tworzy raport. `zrzuty` = lista ścieżek obrazów na dysku (kopiowane do załączników), `gra` = identyfikator
+                 zrzuty=None, gra=None, filmy=None):
+    """Tworzy raport. `zrzuty` = lista ścieżek obrazów na dysku (kopiowane do załączników), `filmy` = ścieżki krótkich
+    filmów MP4/WEBM (do 8 MB, najwyżej 2), `gra` = identyfikator
     z rejestru gier (bc/gry.py; bez niego gra wynika z tytułu przy odczycie). Zwraca raport."""
     dane = {"tytul": tytul, "opis_md": opis_md or "", "rodzaj": rodzaj or "wdrozenie", "komponenty": komponenty or []}
     if migawka:
@@ -409,6 +431,9 @@ def dodaj_raport(tytul, opis_md="", rodzaj="wdrozenie", komponenty=None, migawka
     if len(sciezki) > MAX_ZRZUTY:
         raise BladHTTP(400, "Za dużo zrzutów (%d, najwyżej %d)" % (len(sciezki), MAX_ZRZUTY))
     gotowe = [_przygotuj_zrzut(s) for s in sciezki]            # najpierw wszystko sprawdź, potem zapisuj
+    if len(filmy or []) > MAX_FILMY:
+        raise BladHTTP(400, "Za dużo filmów (%d, najwyżej %d)" % (len(filmy), MAX_FILMY))
+    filmy_gotowe = [_przygotuj_film(s) for s in list(filmy or [])]
     with _zapis_lock:
         for _ in range(50):
             rid = rdzen.nowe_id("r")
@@ -422,6 +447,12 @@ def dodaj_raport(tytul, opis_md="", rodzaj="wdrozenie", komponenty=None, migawka
             nazwy.append(nazwa)
         r = {"id": rid, "tytul": czyste["tytul"], "opis_md": czyste["opis_md"], "kto": _kto(kto), "czas": rdzen.teraz(),
              "rodzaj": czyste["rodzaj"], "komponenty": czyste["komponenty"], "zrzuty": nazwy}
+        if filmy_gotowe:
+            r["filmy"] = []
+            for i, (ext, bajty) in enumerate(filmy_gotowe, 1):
+                nazwa = "film_%d%s" % (i, ext)
+                rdzen.zapisz_bajty(os.path.join(_kat_zalacznikow(rid), nazwa), bajty)
+                r["filmy"].append(nazwa)
         for pole in ("migawka", "pytanie", "gra"):
             if czyste.get(pole):
                 r[pole] = czyste[pole]
@@ -527,7 +558,7 @@ def _post_decyzja(z):
 def _get_plik(z):
     rid = _sprawdz_id(z.params["id"])
     nazwa = z.params["nazwa"]
-    if not RX_PLIK.match(nazwa) or os.path.splitext(nazwa)[1].lower() not in ROZSZERZENIA_OBRAZOW:
+    if not RX_PLIK.match(nazwa) or os.path.splitext(nazwa)[1].lower() not in ROZSZERZENIA_OBRAZOW + ROZSZERZENIA_FILMOW:
         raise BladHTTP(404, "Nie ma takiego pliku")
     sciezka = rdzen.w_katalogu(_kat_zalacznikow(rid), nazwa)
     return Odp.plik(sciezka, pamiec_s=86400)

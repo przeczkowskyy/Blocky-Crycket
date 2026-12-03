@@ -2,7 +2,7 @@ RAPORT — bronie_klas
 BRONIE KLAS — Mag i Zwiadowca, pula Lv 1–10 (10 broni według ikon z 27.11.2026). Status: propozycja (nazwy
 
 Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
-Źródło: swiat/postacie/bronie_klas.py · wygenerowano 27.11.2026 poleceniem:
+Źródło: swiat/postacie/bronie_klas.py · wygenerowano 03.12.2026 poleceniem:
   python -B swiat/postacie/przebuduj.py bronie_klas
 Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
 
@@ -71,7 +71,7 @@ MODEL na_kocie_mag_kostur_ucznia „Kot — Kostur Ucznia” (r15)
 
 MODEL na_kocie_zwiad_proca_z_galezi „Kot — Proca z Gałęzi” (r15)
   wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 3,15 × 3,82 × 2,10
-  trójkąty: 2896 (siatek: 20)
+  trójkąty: 2780 (siatek: 20)
   budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
   kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
   klipy: idle 60 kl. 2,00 s pętla
@@ -80,8 +80,8 @@ MODEL na_kocie_zwiad_proca_z_galezi „Kot — Proca z Gałęzi” (r15)
   OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
 
 MODEL na_kocie_zwiad_luk_z_wieszaka „Kot — Łuk z Wieszaka” (r15)
-  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,76 × 3,82 × 2,10
-  trójkąty: 3256 (siatek: 20)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,75 × 3,82 × 2,10
+  trójkąty: 3244 (siatek: 20)
   budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
   kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
   klipy: idle 60 kl. 2,00 s pętla
@@ -110,8 +110,8 @@ MODEL na_kocie_zwiad_sztylet_z_szyszki „Kot — Sztylet z Szyszki” (r15)
   OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
 
 MODEL na_kocie_zwiad_luk_tropiciela „Kot — Łuk Tropiciela” (r15)
-  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,74 × 3,82 × 2,15
-  trójkąty: 3184 (siatek: 20)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,89 × 3,82 × 2,10
+  trójkąty: 3172 (siatek: 20)
   budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
   kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
   klipy: idle 60 kl. 2,00 s pętla
@@ -126,11 +126,11 @@ mag_kostur_z_miotly    RightGripAttachment        Bron         860  0,97 × 3,54
 mag_walek_czarodziejski RightGripAttachment        Bron         692  0,38 × 2,23 × 0,36   (-0,00; -0,78; -0,00) 
 mag_rozdzka_ze_swieczki RightGripAttachment        Bron         776  0,32 × 1,69 × 0,28   (-0,01; -0,52; 0,00)  
 mag_kostur_ucznia      RightGripAttachment        Bron         664  0,95 × 3,45 × 0,24   (-0,01; -0,83; -0,00) 
-zwiad_proca_z_galezi   RightGripAttachment        Bron         364  1,04 × 1,77 × 0,61   (0,02; -0,43; -0,16)  
-zwiad_luk_z_wieszaka   LeftGripAttachment         Bron         724  0,15 × 1,60 × 0,81   (-0,00; -0,00; -0,07) 
+zwiad_proca_z_galezi   RightGripAttachment        Bron         248  1,04 × 1,77 × 0,30   (0,02; -0,43; -0,00)  
+zwiad_luk_z_wieszaka   LeftGripAttachment         Bron         712  0,15 × 1,60 × 0,81   (-0,00; -0,00; -0,07) 
 zwiad_noz_do_masla     RightGripAttachment        Bron         284  0,34 × 1,66 × 0,20   (-0,01; -0,48; -0,00) 
 zwiad_sztylet_z_szyszki RightGripAttachment        Bron         784  0,36 × 1,91 × 0,36   (-0,00; -0,17; -0,00) 
-zwiad_luk_tropiciela   LeftGripAttachment         Bron         652  0,45 × 1,89 × 0,40   (-0,05; -0,00; 0,10)  
+zwiad_luk_tropiciela   LeftGripAttachment         Bron         640  0,45 × 1,89 × 0,40   (-0,05; -0,00; 0,10)  
 attachment_pos = minus środek skrzynki siatki od punktu zaczepienia (w ramce zaczepu, przód +Z);
 importer stawia środek MeshPart w środku skrzynki, więc tak trzeba ustawić Attachment w Handle.
 
@@ -188,16 +188,16 @@ KONTROLA EKSPORTÓW
 - mag_rozdzka_ze_swieczki.glb: siatki 1, kości 0, trójkąty 776, wzrost 1.69 st., akcje brak -> ZGODNE
 - mag_kostur_ucznia.fbx: siatki 1, kości 0, trójkąty 664, wzrost 3.45 st., akcje brak -> ZGODNE
 - mag_kostur_ucznia.glb: siatki 1, kości 0, trójkąty 664, wzrost 3.45 st., akcje brak -> ZGODNE
-- zwiad_proca_z_galezi.fbx: siatki 1, kości 0, trójkąty 364, wzrost 1.77 st., akcje brak -> ZGODNE
-- zwiad_proca_z_galezi.glb: siatki 1, kości 0, trójkąty 364, wzrost 1.77 st., akcje brak -> ZGODNE
-- zwiad_luk_z_wieszaka.fbx: siatki 1, kości 0, trójkąty 724, wzrost 1.60 st., akcje brak -> ZGODNE
-- zwiad_luk_z_wieszaka.glb: siatki 1, kości 0, trójkąty 724, wzrost 1.60 st., akcje brak -> ZGODNE
+- zwiad_proca_z_galezi.fbx: siatki 1, kości 0, trójkąty 248, wzrost 1.77 st., akcje brak -> ZGODNE
+- zwiad_proca_z_galezi.glb: siatki 1, kości 0, trójkąty 248, wzrost 1.77 st., akcje brak -> ZGODNE
+- zwiad_luk_z_wieszaka.fbx: siatki 1, kości 0, trójkąty 712, wzrost 1.60 st., akcje brak -> ZGODNE
+- zwiad_luk_z_wieszaka.glb: siatki 1, kości 0, trójkąty 712, wzrost 1.60 st., akcje brak -> ZGODNE
 - zwiad_noz_do_masla.fbx: siatki 1, kości 0, trójkąty 284, wzrost 1.66 st., akcje brak -> ZGODNE
 - zwiad_noz_do_masla.glb: siatki 1, kości 0, trójkąty 284, wzrost 1.66 st., akcje brak -> ZGODNE
 - zwiad_sztylet_z_szyszki.fbx: siatki 1, kości 0, trójkąty 784, wzrost 1.91 st., akcje brak -> ZGODNE
 - zwiad_sztylet_z_szyszki.glb: siatki 1, kości 0, trójkąty 784, wzrost 1.91 st., akcje brak -> ZGODNE
-- zwiad_luk_tropiciela.fbx: siatki 1, kości 0, trójkąty 652, wzrost 1.89 st., akcje brak -> ZGODNE
-- zwiad_luk_tropiciela.glb: siatki 1, kości 0, trójkąty 652, wzrost 1.89 st., akcje brak -> ZGODNE
+- zwiad_luk_tropiciela.fbx: siatki 1, kości 0, trójkąty 640, wzrost 1.89 st., akcje brak -> ZGODNE
+- zwiad_luk_tropiciela.glb: siatki 1, kości 0, trójkąty 640, wzrost 1.89 st., akcje brak -> ZGODNE
 
 PLIKI
 - na_kocie_mag_rozdzka_z_patyka_plansza.jpg

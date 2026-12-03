@@ -165,12 +165,13 @@
    "rzad": "północ"
   },
   {
-   "id": "zbrojownia",
-   "modul": "zbrojownia",
+   "id": "kuznia",
+   "modul": "kuznia",
    "x": 50.4,
    "z": -31.0,
    "ry": -3,
-   "rzad": "północ"
+   "rzad": "północ",
+   "zmiana_0312": "3.12.2026 (rozmowa Karola i Pawła z przewodnikiem 2.12: „kuźnia ma stanąć dokładnie tam, gdzie był sklep z bronią (sklepu już nie ma)”): kuźnia kowala w obrysie i bryle dawnej zbrojowni (20 × 20 st, moduł kuznia.py); zbrojmistrz, lada i jego punkt E zniknęły. Do 2.12 kuźnia 11 × 16 st stała w rzędzie południowym (x 23,1; z 30,2) — tam wrócił stragan z klockami."
   },
   {
    "id": "brama_twierdzy",
@@ -189,15 +190,6 @@
    },
    "typ": "dzialka",
    "nazwa": "Brama Twierdzy — przejście na działkę gracza (Twierdza z kopalniami, D-049, D-063)"
-  },
-  {
-   "id": "kuznia",
-   "modul": "kuznia",
-   "x": 23.1,
-   "z": 30.2,
-   "ry": 180,
-   "rzad": "południe",
-   "zmiana_3011": "30.11.2026 (sesja główna: kowal dostaje własny budynek w ciągu sklep–mag–kowal): kuźnia 11 × 16 st naprzeciw sklepu maga, w miejscu straganu „klocki” (stragan na placu handlarza); szerzej się nie da — między Bramą Twierdzy a Wrotami lochów jest 12,2 st"
   },
   {
    "id": "brama_lochow",
@@ -273,6 +265,17 @@
    ],
    "towar": "klocki",
    "zmiana_3011": "30.11.2026: z miejsca kuźni na plac handlarza (dawna zagroda), przy tylnej krawędzi"
+  },
+  {
+   "x": 23.0,
+   "z": 26.6,
+   "ry": 184,
+   "kolory": [
+    "dach_lochy",
+    "biel"
+   ],
+   "towar": "klocki",
+   "zmiana_0312": "3.12.2026: kuźnia przeniesiona w miejsce dawnej zbrojowni — w jej starym miejscu (rząd południowy, między Bramą Twierdzy a Wrotami lochów) znów stragan z klockami, jak przed 30.11"
   }
  ],
  "domy": [
@@ -749,7 +752,7 @@
    "kolor": "dach_sklep"
   },
   {
-   "do": "zbrojownia",
+   "do": "kuznia",
    "kolor": "dach_zbrojownia"
   },
   {
@@ -759,10 +762,6 @@
   {
    "do": "brama_lochow",
    "kolor": "dach_lochy"
-  },
-  {
-   "do": "kuznia",
-   "kolor": "dach_stajnia"
   }
  ],
  "cele_czasu": {
@@ -771,5 +770,6 @@
   "opis": "z miejsca startu: do każdego sklepu ≤ 5 s, do portalu krain ≤ 6 s (sesja 16.11)"
  },
  "zmiana_2811": "28.11.2026 (D-168, Karol: „Duża przeróbka, lecimy”): plac większy o ok. 50% — rząd północny o 7 st na północ, południowy o 7 st na południe (uliczka 28 → 42 st, plac 34 × 40 → 38 × 54), budynki przy placu lekko obrócone frontem ku środkowi; kulisy odsunięte (za salą Training Center o 16 st, bo sala urosła o 11 st w tył); budynki w stylu low poly (styl.py); portal, Brama Twierdzy i Wrota lochów „w budowie”.",
- "zmiana_3011": "30.11.2026 (sesja główna Karola i Pawła: trening wypada z gry): Training Center (budynek, plac treningowy ze stanowiskami AFK, znaczniki training_center i trening_afk, kod koloru, łącznik z karczmą, mur zachodni od sali) zniknął; na jego miejscu większa zagroda petów (44 × 28 st); w miejscu dawnej zagrody plac handlarza z dwoma straganami; kowal dostał kuźnię naprzeciw sklepu maga (dawne stanowisko kowala przy Bramie Leśnej usunięte w swiat/kowal_proba); dom zachodni północny wrócił, w rogu pn.-zach. dom kulis."
+ "zmiana_3011": "30.11.2026 (sesja główna Karola i Pawła: trening wypada z gry): Training Center (budynek, plac treningowy ze stanowiskami AFK, znaczniki training_center i trening_afk, kod koloru, łącznik z karczmą, mur zachodni od sali) zniknął; na jego miejscu większa zagroda petów (44 × 28 st); w miejscu dawnej zagrody plac handlarza z dwoma straganami; kowal dostał kuźnię naprzeciw sklepu maga (dawne stanowisko kowala przy Bramie Leśnej usunięte w swiat/kowal_proba); dom zachodni północny wrócił, w rogu pn.-zach. dom kulis.",
+ "zmiana_0312": "3.12.2026 (rozmowa z przewodnikiem 2.12, punkt 5): kuźnia kowala w miejscu dawnej zbrojowni (rząd północny, ten sam obrys 20 × 20); sklepu z bronią i zbrojmistrza nie ma; w starym miejscu kuźni (rząd południowy) stragan z klockami."
 }

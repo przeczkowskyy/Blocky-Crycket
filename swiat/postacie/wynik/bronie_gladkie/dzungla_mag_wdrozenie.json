@@ -1,0 +1,225 @@
+{
+ "status": "propozycja",
+ "metoda": "swiat/postacie/bronie_gladkie.py (+ bronie_gladkie_dzungla_mag.py)",
+ "kraina": "dzungla",
+ "klasa": "mag",
+ "modul_krainy": "swiat/postacie/bronie_dzungli.py",
+ "rejestracja": "from swiat.postacie.bronie_gladkie_dzungla_mag import zarejestruj; zarejestruj()  (BG.BRONIE/AKTORZY/NAZWY/POCHYLENIE)",
+ "do_zrobienia": [],
+ "bronie": {
+  "dzungla_kij_do_selfie": {
+   "nazwa": "Kij do Selfie",
+   "klasa": "mag",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla1_Mag.png",
+   "glb": "swiat/postacie/wynik/bronie_gladkie/dzungla_kij_do_selfie.glb",
+   "zastepuje": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_kij_do_selfie.glb",
+   "chwyt": "drzewce",
+   "rodzaj": "kij_do_selfie",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ],
+    "pochylenie_wlasne": null
+   },
+   "trojkaty": 3330,
+   "kontrola": {
+    "idle": {
+     "odstep": 0.098,
+     "bryla": "Kepka mala (Head)",
+     "klatka": 8,
+     "ziemia": 0.11,
+     "klatka_ziemi": 0,
+     "czysto": true
+    },
+    "chod": {
+     "odstep": 0.111,
+     "bryla": "Kepka mala (Head)",
+     "klatka": 15,
+     "ziemia": 0.057,
+     "klatka_ziemi": 7,
+     "czysto": true
+    },
+    "atak": {
+     "odstep": 0.096,
+     "bryla": "Kepka mala (Head)",
+     "klatka": 25,
+     "ziemia": 0.11,
+     "klatka_ziemi": 0,
+     "czysto": true
+    }
+   },
+   "punkt_chwytu": "(0, 0, 0) siatki = środek pięści; oś broni +Y, lico +Z (konwencja chwyty.py)"
+  },
+  "dzungla_kokosowa_laska": {
+   "nazwa": "Kokosowa Laska",
+   "klasa": "mag",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla2_Mag.png",
+   "glb": "swiat/postacie/wynik/bronie_gladkie/dzungla_kokosowa_laska.glb",
+   "zastepuje": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_kokosowa_laska.glb",
+   "chwyt": "drzewce",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ],
+    "pochylenie_wlasne": null
+   },
+   "trojkaty": 3282,
+   "kontrola": {
+    "idle": {
+     "odstep": 0.114,
+     "bryla": "Kepka mala (Head)",
+     "klatka": 8,
+     "ziemia": 0.084,
+     "klatka_ziemi": 0,
+     "czysto": true
+    },
+    "chod": {
+     "odstep": 0.124,
+     "bryla": "Kepka mala (Head)",
+     "klatka": 15,
+     "ziemia": 0.032,
+     "klatka_ziemi": 7,
+     "czysto": true
+    },
+    "atak": {
+     "odstep": 0.115,
+     "bryla": "Kepka mala (Head)",
+     "klatka": 25,
+     "ziemia": 0.084,
+     "klatka_ziemi": 0,
+     "czysto": true
+    }
+   },
+   "punkt_chwytu": "(0, 0, 0) siatki = środek pięści; oś broni +Y, lico +Z (konwencja chwyty.py)"
+  },
+  "dzungla_papuzi_kostur": {
+   "nazwa": "Papuzi Kostur",
+   "klasa": "mag",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla3_Mag.png",
+   "glb": "swiat/postacie/wynik/bronie_gladkie/dzungla_papuzi_kostur.glb",
+   "zastepuje": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_papuzi_kostur.glb",
+   "chwyt": "drzewce",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -39.081,
+     -78.829,
+     77.865
+    ],
+    "pochylenie_wlasne": [
+     10.0,
+     0.0,
+     -20.0,
+     -30.0
+    ]
+   },
+   "trojkaty": 4064,
+   "kontrola": {
+    "idle": {
+     "odstep": 0.166,
+     "bryla": "Was P1 (Head)",
+     "klatka": 10,
+     "ziemia": 0.08,
+     "klatka_ziemi": 0,
+     "czysto": true
+    },
+    "chod": {
+     "odstep": 0.187,
+     "bryla": "Was P1 (Head)",
+     "klatka": 7,
+     "ziemia": 0.044,
+     "klatka_ziemi": 7,
+     "czysto": true
+    },
+    "atak": {
+     "odstep": 0.065,
+     "bryla": "Kepka mala (Head)",
+     "klatka": 5,
+     "ziemia": 0.08,
+     "klatka_ziemi": 0,
+     "czysto": true
+    }
+   },
+   "punkt_chwytu": "(0, 0, 0) siatki = środek pięści; oś broni +Y, lico +Z (konwencja chwyty.py)"
+  },
+  "dzungla_kostur_slonca": {
+   "nazwa": "Kostur Złotego Słońca",
+   "klasa": "mag",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla4_Mag.png",
+   "glb": "swiat/postacie/wynik/bronie_gladkie/dzungla_kostur_slonca.glb",
+   "zastepuje": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_kostur_slonca.glb",
+   "chwyt": "drzewce",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -70.0,
+     -90.0,
+     100.0
+    ],
+    "pochylenie_wlasne": [
+     0.0,
+     10.0,
+     -20.0,
+     0.0
+    ]
+   },
+   "trojkaty": 1548,
+   "kontrola": {
+    "idle": {
+     "odstep": 0.127,
+     "bryla": "Kepka mala (Head)",
+     "klatka": 10,
+     "ziemia": 0.119,
+     "klatka_ziemi": 0,
+     "czysto": true
+    },
+    "chod": {
+     "odstep": 0.147,
+     "bryla": "Kepka mala (Head)",
+     "klatka": 15,
+     "ziemia": 0.06,
+     "klatka_ziemi": 7,
+     "czysto": true
+    },
+    "atak": {
+     "odstep": 0.119,
+     "bryla": "Was P0 (Head)",
+     "klatka": 19,
+     "ziemia": 0.119,
+     "klatka_ziemi": 0,
+     "czysto": true
+    }
+   },
+   "punkt_chwytu": "(0, 0, 0) siatki = środek pięści; oś broni +Y, lico +Z (konwencja chwyty.py)"
+  }
+ }
+}

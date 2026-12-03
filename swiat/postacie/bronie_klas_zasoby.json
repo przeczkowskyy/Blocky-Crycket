@@ -58,7 +58,7 @@
       ]
     }
   },
-  "opis": "Zasoby Model broni Maga i Zwiadowcy (GLB z wynik/bronie_klas/przedmioty) i mieczy Wojownika (GLB z wynik/pula_wojownika_<zestaw>/przedmioty) wgrane do Roblox przez Studio. Pisze swiat/postacie/bronie_klas_roblox.py — nie edytować ręcznie.",
+  "opis": "Zasoby Model broni Maga i Zwiadowcy (GLB z wynik/bronie_klas/przedmioty), mieczy Wojownika (GLB z wynik/pula_wojownika_<zestaw>/przedmioty) i broni setów (wynik/bronie_<kraina>/przedmioty) wgrane do Roblox przez Studio. Pisze swiat/postacie/bronie_klas_roblox.py — nie edytować ręcznie.",
   "zgoda": "Karol 2026-11-14: modele i materiały do gry B&C bez pytania, póki gra jest w testach",
   "mag_walek_czarodziejski": {
     "etap": "zasob",
@@ -135,10 +135,36 @@
   "zwiad_proca_z_galezi": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_proca_z_galezi.glb",
-    "sha256": "4f896e398e715fb51eda24ee2a4b6b2cb06da1c524a891c9be0919a30aa4e2fb",
-    "czas": "2026-11-27 21:09",
-    "operacja": "d4bb5906-2b0e-4279-90a7-03c3e6efbf43",
-    "asset": "112623929537195",
+    "sha256": "1bfa5dc3f40df5f905d2c291aa5faf5db220a0374d8e3b6cc83c7d4f2dc6b534",
+    "czas": "2026-12-03 15:59",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_proca_z_galezi.glb",
+        "sha256": "4f896e398e715fb51eda24ee2a4b6b2cb06da1c524a891c9be0919a30aa4e2fb",
+        "czas": "2026-11-27 21:09",
+        "operacja": "d4bb5906-2b0e-4279-90a7-03c3e6efbf43",
+        "asset": "112623929537195",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/zwiad_proca_z_galezi",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            -0.019,
+            -0.428,
+            0.1585
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "f0d4ff39-c771-451c-9e51-b077547831e8",
+    "asset": "134011539674672",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/zwiad_proca_z_galezi",
@@ -147,7 +173,7 @@
       "pos": [
         -0.019,
         -0.428,
-        0.1585
+        0.0
       ],
       "rot": [
         0,
@@ -159,10 +185,36 @@
   "zwiad_luk_z_wieszaka": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_luk_z_wieszaka.glb",
-    "sha256": "e9ab1d6c96a65c8a5677ee0f8a70e9b8b8099a44d4db3ab1f61ef1ecd0fc7ae8",
-    "czas": "2026-11-27 21:09",
-    "operacja": "9163f2d6-4c3e-4401-bffa-9ff484fc7544",
-    "asset": "94227783025221",
+    "sha256": "e91ba96f602768055929ffa715fe51b01ec306c8c95870333c183ab07839557b",
+    "czas": "2026-12-03 15:00",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_luk_z_wieszaka.glb",
+        "sha256": "e9ab1d6c96a65c8a5677ee0f8a70e9b8b8099a44d4db3ab1f61ef1ecd0fc7ae8",
+        "czas": "2026-11-27 21:09",
+        "operacja": "9163f2d6-4c3e-4401-bffa-9ff484fc7544",
+        "asset": "94227783025221",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/zwiad_luk_z_wieszaka",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            0.0,
+            0.071
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "0b30bb8c-6410-49fd-9a71-aa038dc94811",
+    "asset": "106974450608232",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/zwiad_luk_z_wieszaka",
@@ -231,10 +283,36 @@
   "zwiad_luk_tropiciela": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_luk_tropiciela.glb",
-    "sha256": "a3c5ffb05a9047a8183b386946b394bdf57ccef1f869d2edc7bbdaee1c1c1784",
-    "czas": "2026-11-27 21:09",
-    "operacja": "2ea394db-aa7d-436a-a6f9-71bc27372e28",
-    "asset": "113928002303156",
+    "sha256": "281ad412632e00b4e855ea097de55c5e287ee14ec3d9e437dc4985074381492b",
+    "czas": "2026-12-03 15:00",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_luk_tropiciela.glb",
+        "sha256": "a3c5ffb05a9047a8183b386946b394bdf57ccef1f869d2edc7bbdaee1c1c1784",
+        "czas": "2026-11-27 21:09",
+        "operacja": "2ea394db-aa7d-436a-a6f9-71bc27372e28",
+        "asset": "113928002303156",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/zwiad_luk_tropiciela",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.048,
+            0.0,
+            -0.098
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "01a135f7-09b9-4d09-b7fa-1cac2c60d4eb",
+    "asset": "107886180301008",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/zwiad_luk_tropiciela",
@@ -255,9 +333,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 4
+      "Y180": 7
     },
-    "sprawdzono": "2026-12-02 20:35"
+    "sprawdzono": "2026-12-03 18:40"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -371,6 +449,2050 @@
         0.0,
         -0.71,
         0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "bagno_miecz_z_wiosla": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_miecz_z_wiosla.glb",
+    "sha256": "0de9136c202ccd1b729bccbd5f5fcf27f846c213cb3391bf20c8718bfc53cb8e",
+    "czas": "2026-12-03 12:16",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_miecz_z_wiosla.glb",
+        "sha256": "83b499a9de65d012dd5582e5e38e315ae6acd1b3bad985fee9b2cf57c9c84275",
+        "czas": "2026-12-03 08:42",
+        "operacja": "6092c0e9-466a-4138-8e98-a589e9aa5c88",
+        "asset": "115553025064048",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_miecz_z_wiosla",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.0,
+            -0.735,
+            0.002
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "745d25bb-ee60-44cd-ac9f-65fd1684ced1",
+    "asset": "102248043381258",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/bagno_miecz_z_wiosla",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.09,
+        -0.8355,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "bagno_miecz_z_huby": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_miecz_z_huby.glb",
+    "sha256": "fed572de4e7be3e6f8fccc2b80ead0fe8932681cb0d4aa7fb7006b06f00e3873",
+    "czas": "2026-12-03 11:13",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_miecz_z_huby.glb",
+        "sha256": "f1c6f81e789e42070bd66f6c84083e2dad96780520a6e063d9b9cdc50a8ef812",
+        "czas": "2026-12-03 08:42",
+        "operacja": "ac431245-61ef-407a-a873-289b15c8d677",
+        "asset": "80094006143859",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_miecz_z_huby",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            -0.0145,
+            -0.71,
+            -0.0025
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "1f2abe86-6fdf-4106-8e3f-1120af533ecb",
+    "asset": "102354317334877",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/bagno_miecz_z_huby",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.015,
+        -0.922,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "bagno_komarza_szpada": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_komarza_szpada.glb",
+    "sha256": "db5cf0ece77751fe6d0898efcb931e529ae77bb3689ac76bdeaf829b549f0527",
+    "czas": "2026-12-03 12:17",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_komarza_szpada.glb",
+        "sha256": "d15ac8f02f4e6e55648d79fe8c551e4733ab5f0b27423de781febce19407c20e",
+        "czas": "2026-12-03 08:42",
+        "operacja": "62b3b890-ab6d-4892-ad93-0b82cb5fd5f1",
+        "asset": "72675451226967",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_komarza_szpada",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.011,
+            -0.915,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "9d80e05b-4b09-41ef-ab52-fe9aa6a861c1",
+    "asset": "98332175437791",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/bagno_komarza_szpada",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0695,
+        -0.903,
+        -0.0015
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "bagno_zebata_szabla": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_zebata_szabla.glb",
+    "sha256": "c23a5b57d8c96d181664866d308505e4f7d9453576870407d754b4249acc2b66",
+    "czas": "2026-12-03 12:17",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_zebata_szabla.glb",
+        "sha256": "6b5f305a147a8829e4663a456d88964f59e1a3dc6ac466bd1453e114ba5353b9",
+        "czas": "2026-12-03 08:42",
+        "operacja": "4551a4d8-b9b8-421a-9644-53f1eba708a6",
+        "asset": "77106583638629",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_zebata_szabla",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.039,
+            -0.78,
+            0.005
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "439c0d47-55d1-476b-b991-1b4882051039",
+    "asset": "126011889871702",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/bagno_zebata_szabla",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.084,
+        -0.9475,
+        0.0155
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "bagno_proca_z_drewna": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_proca_z_drewna.glb",
+    "sha256": "31c7ab3695ef13447a065f4564127e5bb17eeea458690ca12c11dc382766bf74",
+    "czas": "2026-12-03 18:38",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_proca_z_drewna.glb",
+        "sha256": "b0a4465cac1d48733096185ab949af598a6ee2c8dce0c1d6078c43f1bf327169",
+        "czas": "2026-12-03 08:42",
+        "operacja": "9f0a96b8-69e8-4f90-9b4b-c97c90e6d91d",
+        "asset": "119140572840159",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_proca_z_drewna",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.007,
+            -0.4085,
+            0.149
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_proca_z_drewna.glb",
+        "sha256": "25b6514c34696a927629fc24fbe4f1fd16e05c24d237b092a952e72dce854bfb",
+        "czas": "2026-12-03 12:17",
+        "operacja": "6496bcfc-2f99-4bdb-86c9-610d6aac30f7",
+        "asset": "126966089058869",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_proca_z_drewna",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            -0.1575,
+            -0.3085,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_proca_z_drewna.glb",
+        "sha256": "b9b178d18ecf267f1b1a9e03a90488d06c104797384788e74868235598a63b4f",
+        "czas": "2026-12-03 15:00",
+        "operacja": "526417bc-0dd6-418a-af66-e1f24248050d",
+        "asset": "94389885128725",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_proca_z_drewna",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            -0.1035,
+            -0.3085,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "c9282d85-dd3f-4e80-8b6d-bd3ebe8bb907",
+    "asset": "76591944841492",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/bagno_proca_z_drewna",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.104,
+        -0.3135,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "bagno_trzcinowy_luk": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_trzcinowy_luk.glb",
+    "sha256": "9fe8cfde3b6d62af10665b40ec391f09133fdded2d52458c5a7f61da90863e31",
+    "czas": "2026-12-03 15:00",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_trzcinowy_luk.glb",
+        "sha256": "395b4057fe0d5663ff2534cef8de8157dc76340bdebe77031cc380a44a2184d3",
+        "czas": "2026-12-03 08:43",
+        "operacja": "bae0d883-dd19-49e4-9848-dba7a0cacf32",
+        "asset": "81392432128748",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_trzcinowy_luk",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.068,
+            -0.0755,
+            -0.144
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_trzcinowy_luk.glb",
+        "sha256": "ed1f06c54a39f05d6f2975a515f6dc9a34f5ade69779e0c4f93a411ad86f51a2",
+        "czas": "2026-12-03 12:17",
+        "operacja": "3c1133a2-4cae-4c41-a813-a12add0fdcdf",
+        "asset": "80314903614780",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_trzcinowy_luk",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0475,
+            -0.005,
+            -0.0975
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "a6d1d5c1-6005-479e-9fe6-f62c911c93b8",
+    "asset": "76405812619422",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/bagno_trzcinowy_luk",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0475,
+        -0.005,
+        -0.0975
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "bagno_luk_wazki": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_luk_wazki.glb",
+    "sha256": "a8e2e8810bcfe11428733caa2b4c24aa154af02bf7118d4e3b3d325829bd09d0",
+    "czas": "2026-12-03 15:00",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_luk_wazki.glb",
+        "sha256": "e301ed0f99a590d46594daf3cebec6a5e1584b0973b7df7ce755112d5acfdaf5",
+        "czas": "2026-12-03 08:43",
+        "operacja": "d3093d82-2478-4717-81c4-0833da9765a9",
+        "asset": "111050306167158",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_luk_wazki",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            0.0,
+            0.122
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_luk_wazki.glb",
+        "sha256": "c8ce5a6ad73eba969334e6649b4734c39250654bffc33673781999c5b8af7026",
+        "czas": "2026-12-03 12:17",
+        "operacja": "187232de-6292-499d-a653-3cf694e25b9f",
+        "asset": "97772388242739",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_luk_wazki",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.012,
+            -0.003,
+            0.0775
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "873bfe31-f124-458b-ac95-0d8fe4c23037",
+    "asset": "109479384038608",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/bagno_luk_wazki",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.012,
+        -0.003,
+        0.0775
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "bagno_luk_rechotka": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_luk_rechotka.glb",
+    "sha256": "a4102a2ce543fed357c5a680f6716dd8c842befc6f45250c019ae8220560c882",
+    "czas": "2026-12-03 15:00",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_luk_rechotka.glb",
+        "sha256": "06447718ae0264981eae8b2b86fd505e6705b72061c96c2450abafad22ff6eda",
+        "czas": "2026-12-03 08:43",
+        "operacja": "d7160377-a7b3-45a9-bdf4-26e302ff54da",
+        "asset": "93253647901601",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_luk_rechotka",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            0.0,
+            -0.117
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_luk_rechotka.glb",
+        "sha256": "4217641f2ff1bfdec935016693f9f0a51451d00b357a9eb268bce33ba7034549",
+        "czas": "2026-12-03 11:13",
+        "operacja": "6fe92119-83a4-41ff-aa8a-d04d14c29ba1",
+        "asset": "117427969538978",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_luk_rechotka",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.106,
+            -0.0345,
+            -0.104
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_luk_rechotka.glb",
+        "sha256": "41b8bb809302eafd5fbee8ef54cfeea7d14b96fd9b79a9a2a3f748a10884aa71",
+        "czas": "2026-12-03 12:18",
+        "operacja": "b7d7fe63-e8bd-4def-9665-50c339ae477b",
+        "asset": "133147960904832",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_luk_rechotka",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.1035,
+            0.047,
+            -0.2085
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "dccd486b-23d2-42ec-9190-a784064fdbe9",
+    "asset": "86576768666311",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/bagno_luk_rechotka",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.1035,
+        0.047,
+        -0.2085
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "bagno_wedka_czarodzieja": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_wedka_czarodzieja.glb",
+    "sha256": "9c774c9d0d9a891bdc38c7ca7b6672f6175a790a33d8725ee2edb0dc1444ef14",
+    "czas": "2026-12-03 12:18",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_wedka_czarodzieja.glb",
+        "sha256": "d09e381e0403277fec376dfe155e8f23c8dd54b76aca47b46888323d30fcdaef",
+        "czas": "2026-12-03 08:43",
+        "operacja": "815ada56-7162-4bb8-8d6d-ab2b8628a7d6",
+        "asset": "120363632035351",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_wedka_czarodzieja",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.189,
+            -0.88,
+            0.1325
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "e76139f5-5341-4c93-aaf8-16d696e91129",
+    "asset": "117848367962266",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/bagno_wedka_czarodzieja",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.2335,
+        -0.1805,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "bagno_kostur_zarodnikow": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_kostur_zarodnikow.glb",
+    "sha256": "9a5604b9e0b8a2b2aeb3586aed25fd00856f35996387269fe04f5fe86985878c",
+    "czas": "2026-12-03 11:13",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_kostur_zarodnikow.glb",
+        "sha256": "8337ea790ec79a5ec135090d0bd84545104bb2e87138ddaf33d29c25b1ffcd69",
+        "czas": "2026-12-03 08:43",
+        "operacja": "b96fd502-0c4e-44f4-b4c2-7fdf0696fc80",
+        "asset": "85739351048140",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_kostur_zarodnikow",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.02,
+            -0.723,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "75f78e05-f245-47db-9548-8d1d47001732",
+    "asset": "125880386181189",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/bagno_kostur_zarodnikow",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.032,
+        -0.2235,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "bagno_kostur_swietlikow": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_kostur_swietlikow.glb",
+    "sha256": "922cbdbe1d1b42e7daa5f7ca5c16b6221ca9ff62d1a5f95c7fcf8aa8369391a2",
+    "czas": "2026-12-03 12:18",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_kostur_swietlikow.glb",
+        "sha256": "4d9546e819cc97bc91564a0e7d3386d50d1e7b411a5060ce1d0b652b5461d880",
+        "czas": "2026-12-03 08:44",
+        "operacja": "f9518592-52e5-4f31-8784-e03bef2d1004",
+        "asset": "80403946176996",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_kostur_swietlikow",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            -0.1255,
+            -0.8635,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "74cc983a-12d2-42f2-a3ea-e5764c9f3e7e",
+    "asset": "123696963933422",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/bagno_kostur_swietlikow",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.306,
+        -0.198,
+        0.0635
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "bagno_kostur_bulgotnika": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_kostur_bulgotnika.glb",
+    "sha256": "c009a6b98601d64e4828322b7649896393ce3f080a68be8c972fe20c0a1f896e",
+    "czas": "2026-12-03 12:18",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_kostur_bulgotnika.glb",
+        "sha256": "7dbf03de4746e2c2aab877d5105f80870c0cf40a3d5cac259b23897168794483",
+        "czas": "2026-12-03 08:44",
+        "operacja": "a28e896c-6b8b-4f49-b2e6-ae88c6e251f7",
+        "asset": "113144671556235",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_kostur_bulgotnika",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            -0.061,
+            -0.87,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "35a0eeda-74a8-4b60-bd45-0e21150d315b",
+    "asset": "112563161453022",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/bagno_kostur_bulgotnika",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0025,
+        -0.2045,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "dzungla_maczeta_turysty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_maczeta_turysty.glb",
+    "sha256": "c7b6a78aea3ab9c9d7765e2051910fbbb24a78983167f1b0ade814833e7bf650",
+    "czas": "2026-12-03 12:34",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_maczeta_turysty.glb",
+        "sha256": "a13ea92c51d11477b56c8b1b2d3acf0a3f97eef739cd96fbe8ddd73825c712d1",
+        "czas": "2026-12-03 09:04",
+        "operacja": "4fe83e33-0352-4572-a920-e7f389690651",
+        "asset": "77256942903476",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_maczeta_turysty",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            -0.0225,
+            -0.511,
+            0.0105
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "639ae82a-a405-4c40-8b28-20e5a503e349",
+    "asset": "106882640196152",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/dzungla_maczeta_turysty",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.1015,
+        -0.782,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "dzungla_ananasowy_miecz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_ananasowy_miecz.glb",
+    "sha256": "d208c72e6d4fadf0e7734c4b76a081dc327b4d3e50a726da567e3508aa36824a",
+    "czas": "2026-12-03 12:34",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_ananasowy_miecz.glb",
+        "sha256": "ff6929ecb89bc67eb0c1079516294ecb8641d045adc678fcb6eeb95ee656fb91",
+        "czas": "2026-12-03 09:05",
+        "operacja": "a308f669-a084-4c16-a3a5-c9689b9f2f7b",
+        "asset": "118418257242973",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_ananasowy_miecz",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.006,
+            -0.86,
+            -0.0355
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "71d44c48-fdd8-4b2f-9604-1d7f9f533033",
+    "asset": "95729329582406",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/dzungla_ananasowy_miecz",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.007,
+        -0.693,
+        0.098
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "dzungla_pierzasta_szabla": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_pierzasta_szabla.glb",
+    "sha256": "86eb70a1d83ba33e015365b6ec6442895e8db7537e8361814e60b826d3279fa2",
+    "czas": "2026-12-03 12:34",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_pierzasta_szabla.glb",
+        "sha256": "a71282a2583225f7faffa96c3a5c90aab448d95f9af43c776c0cf95b18e57ba5",
+        "czas": "2026-12-03 09:05",
+        "operacja": "3c38faeb-68ac-462d-aa31-834b781283a0",
+        "asset": "112210939679120",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_pierzasta_szabla",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.1915,
+            -0.5275,
+            0.022
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "1841876a-e556-4563-8775-06d72c69f1fa",
+    "asset": "119400636322162",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/dzungla_pierzasta_szabla",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.2795,
+        -0.774,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "dzungla_ostrze_slonca": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_ostrze_slonca.glb",
+    "sha256": "94d7ae8d9f6594d0d468ee449934a5a1264d163ad1ebbc5d209c9dfbbde1a57e",
+    "czas": "2026-12-03 18:39",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_ostrze_slonca.glb",
+        "sha256": "8c4fc6ccaa583d97bc1e5de4b6eab6a250ee38e9edd6c70d0a5c57f5b23ff72f",
+        "czas": "2026-12-03 09:05",
+        "operacja": "d5b955c4-c9d0-4282-8181-7f924fd2556d",
+        "asset": "132544229492448",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_ostrze_slonca",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.0,
+            -0.8,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_ostrze_slonca.glb",
+        "sha256": "1deba594417f603e470c1841f837d1643534f900a9096fa166daee1e883658c2",
+        "czas": "2026-12-03 12:34",
+        "operacja": "795e1cc2-a7d6-427f-a3db-363d2ad61d79",
+        "asset": "121759549107326",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_ostrze_slonca",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.0245,
+            -0.8675,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "1990fa20-e388-4f13-ba9a-3c193539c8f6",
+    "asset": "114298886428365",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/dzungla_ostrze_slonca",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0245,
+        -0.8675,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "dzungla_luk_z_mapa": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_luk_z_mapa.glb",
+    "sha256": "1ccfedbcd46a7535fc184448435e14d13a588d8f3cc9e78b92ac340eee529cf5",
+    "czas": "2026-12-03 18:39",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_luk_z_mapa.glb",
+        "sha256": "bd4336d8f1d63595eedc7b1c4f1836f1065dbb216cdbcc9fa569016622b0e8af",
+        "czas": "2026-12-03 09:05",
+        "operacja": "416a2630-8f28-4b76-a329-8266a5cd17cf",
+        "asset": "84637740038247",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_luk_z_mapa",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            0.0,
+            -0.0325
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_luk_z_mapa.glb",
+        "sha256": "11a5ae441cc170b27ce994153563f82a4484ef914c9daca35c787e81e17cc1bf",
+        "czas": "2026-12-03 12:35",
+        "operacja": "1d59c2bd-041e-4119-bfc9-e11d0aeb4849",
+        "asset": "107218337697909",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_luk_z_mapa",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            0.0,
+            -0.0575
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_luk_z_mapa.glb",
+        "sha256": "8dd9b4ff9ff7d3a4d587c94e6874402d3c25267d787f91488e78d06ce1debbe9",
+        "czas": "2026-12-03 15:01",
+        "operacja": "476597e3-2288-4a96-b356-9ee85c913c27",
+        "asset": "127010596460886",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_luk_z_mapa",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            0.0,
+            -0.0575
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "11520afe-12c8-4650-94e8-0ed9b5249af9",
+    "asset": "112364614713110",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/dzungla_luk_z_mapa",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.051,
+        0.0,
+        -0.0675
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "dzungla_bananowy_luk": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_bananowy_luk.glb",
+    "sha256": "7c8d40ba83ecb678b89fb561a0f91c97a7ab132e1a19f3a7c48fe51398235998",
+    "czas": "2026-12-03 15:01",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_bananowy_luk.glb",
+        "sha256": "a84927f3882c2576dc43d4e587e6efb83ab980a6d1376d947cff633886982e87",
+        "czas": "2026-12-03 09:05",
+        "operacja": "60920605-eabf-48c1-ae81-2a68df2a44d5",
+        "asset": "132140031225354",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_bananowy_luk",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            0.0,
+            -0.207
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_bananowy_luk.glb",
+        "sha256": "7c0e09787ffb96c93016c90a8e417896b250d7d38deb6cd359afd3c9741f9f60",
+        "czas": "2026-12-03 12:35",
+        "operacja": "8a4612fe-8b04-454f-afa3-0cfc2ece4bc3",
+        "asset": "134480993221718",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_bananowy_luk",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            -0.03,
+            -0.1945
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "5160af1b-3431-4d6a-954c-675045f6caf0",
+    "asset": "70774185874056",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/dzungla_bananowy_luk",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.03,
+        -0.1685
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "dzungla_teczowy_luk": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_teczowy_luk.glb",
+    "sha256": "e98d8075430ee43b47b578088a7b6e13b4765932be7c3b491863c9ba7ffacae4",
+    "czas": "2026-12-03 15:01",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_teczowy_luk.glb",
+        "sha256": "b431a1ba85c5a91403316c7978d7f3c961cace3fa7d83721267c766942764d0c",
+        "czas": "2026-12-03 09:06",
+        "operacja": "96920618-dc28-42cd-a46c-10cebc150f2a",
+        "asset": "103822923049919",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_teczowy_luk",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            0.0,
+            0.003
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_teczowy_luk.glb",
+        "sha256": "fb559596ccdec0dbe47b09ce33272d8df60f43c2ac0fcba13881dbd24a1fbf3a",
+        "czas": "2026-12-03 12:35",
+        "operacja": "268d7a8a-df31-4115-ae6a-c739930f0300",
+        "asset": "134537271186977",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_teczowy_luk",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            -0.0005,
+            0.0,
+            -0.0345
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "317d949f-f2e4-4379-ad9c-8ebbf52661a8",
+    "asset": "135015654438767",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/dzungla_teczowy_luk",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.0005,
+        0.0,
+        -0.0345
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "dzungla_luk_jaguara": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_luk_jaguara.glb",
+    "sha256": "9b3c2cd48ee3d097a8c5ca48dfdd7bcb14548896d1bf9cf0b4166633151b3462",
+    "czas": "2026-12-03 15:01",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_luk_jaguara.glb",
+        "sha256": "1e6aa17729ad976fe1edd1ae175231c982407e185de1ce0da0e75e85039c14fc",
+        "czas": "2026-12-03 09:06",
+        "operacja": "c6c3b70e-cd32-49dd-947c-16051d6c3b1a",
+        "asset": "120420378623359",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_luk_jaguara",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            -0.004,
+            0.0,
+            -0.1765
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_luk_jaguara.glb",
+        "sha256": "15fdb1818d532d5db88cb12999e0495bb28f78c192450f6a18b22428f1bb30a8",
+        "czas": "2026-12-03 12:35",
+        "operacja": "948173c4-159d-4248-9208-c3a6c64a31e5",
+        "asset": "73638928604597",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_luk_jaguara",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            0.0,
+            -0.094
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "cd503778-a174-437a-87d3-21bbb1d4955a",
+    "asset": "74260180488474",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/dzungla_luk_jaguara",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        0.0,
+        -0.094
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "dzungla_kij_do_selfie": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_kij_do_selfie.glb",
+    "sha256": "738ae1952f5a1edf7a2ef3b0c39cddf2374f7600b0e96bf7edab561c2a917bff",
+    "czas": "2026-12-03 18:39",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_kij_do_selfie.glb",
+        "sha256": "8af71674d01dfcce198645e7541bc165fb400da8e16163d72e278e83c9523bed",
+        "czas": "2026-12-03 09:06",
+        "operacja": "62a810f5-0529-422b-a0e6-c9f660e95de5",
+        "asset": "107643400047824",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_kij_do_selfie",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.0345,
+            -0.9285,
+            0.035
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_kij_do_selfie.glb",
+        "sha256": "3105389336225cd0a21ac680d860c3f7ee63f4df3ed8405f3917056850d76a56",
+        "czas": "2026-12-03 12:35",
+        "operacja": "ea99aee7-f4fb-4420-9fe3-392767fc2d4f",
+        "asset": "74061410699925",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_kij_do_selfie",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.0185,
+            -0.2665,
+            0.042
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "631261c4-e9b5-4509-b741-50b90a53d9ba",
+    "asset": "109464399003869",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/dzungla_kij_do_selfie",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0095,
+        -0.282,
+        0.042
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "dzungla_kokosowa_laska": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_kokosowa_laska.glb",
+    "sha256": "62229d393f3ab76c2dfec9aa837624f59c7d2ff4ebea31127f472bee3accf62a",
+    "czas": "2026-12-03 12:35",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_kokosowa_laska.glb",
+        "sha256": "63bcf86272731cdec07824b2b847b5166b1ec3df48f69fa0d814d2cfe0e8cac9",
+        "czas": "2026-12-03 09:06",
+        "operacja": "0a0e3b38-f098-4e87-85ca-20f419363761",
+        "asset": "117877688458023",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_kokosowa_laska",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.02,
+            -0.7275,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "4693d4d6-dd88-44a7-ade2-db53d277ac51",
+    "asset": "92221217160108",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/dzungla_kokosowa_laska",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.008,
+        -0.216,
+        0.012
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "dzungla_papuzi_kostur": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_papuzi_kostur.glb",
+    "sha256": "38d2b2f95bc07d8e2fd40ca6bbc2a0c6a218e9d6093b3d209ca360fec936d4a3",
+    "czas": "2026-12-03 18:39",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_papuzi_kostur.glb",
+        "sha256": "4811e9b9a91a8192bed8be522004aaa63ffa35747db875b44fe8527a6c439963",
+        "czas": "2026-12-03 09:06",
+        "operacja": "19a7c114-8232-4716-a792-3c73f5662841",
+        "asset": "118363601787850",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_papuzi_kostur",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.0,
+            -0.8225,
+            0.0175
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_papuzi_kostur.glb",
+        "sha256": "0292a49f53df9c6bbd72d6e392075c206c2db07a74001660184965a1afb34f8f",
+        "czas": "2026-12-03 12:36",
+        "operacja": "ab03abc4-4d3d-42fa-a0ac-71813a279b5f",
+        "asset": "84470148333052",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_papuzi_kostur",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.12,
+            -0.213,
+            0.024
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "fcaa56af-61df-467a-8614-b8d1f1fafd57",
+    "asset": "98009637273335",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/dzungla_papuzi_kostur",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.12,
+        -0.213,
+        0.024
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "dzungla_kostur_slonca": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_kostur_slonca.glb",
+    "sha256": "08aac0a6a1d9819b993a02ae4be4d66a21f72b6914a05499c354e23c03edeb2a",
+    "czas": "2026-12-03 12:36",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_kostur_slonca.glb",
+        "sha256": "f799ea8c25b5400888fcd8cc465ac686d7aef730e2250b334826f27710ffbba3",
+        "czas": "2026-12-03 09:06",
+        "operacja": "5ce7fe1e-c13c-418d-b536-df43959b7f47",
+        "asset": "98585142715780",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_kostur_slonca",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.0,
+            -0.7965,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "a00d3e86-fba3-4fa8-98e7-50160eb9b03e",
+    "asset": "134253662004151",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/dzungla_kostur_slonca",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.01,
+        -0.2185,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "unique_arcykot": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/unique_arcykot.glb",
+    "sha256": "e45c5a34a5ef8661976116d50ddef6c8b4aea53f99cef396dbc4a49fda65e3e1",
+    "czas": "2026-12-03 13:32",
+    "operacja": "49ef3bd0-8234-47d7-b0cd-acd4aa5a4345",
+    "asset": "131086571511889",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/unique_arcykot",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.015,
+        -0.162,
+        -0.015
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "legenda_arcydruid": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/legenda_arcydruid.glb",
+    "sha256": "7bffc7c7760a524a2f389b861f4d1507bd39a115dc264a6520d318bf051e699c",
+    "czas": "2026-12-03 14:15",
+    "operacja": "7f61d0ad-27c9-48c0-adc2-5408a658e260",
+    "asset": "113332251920194",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/legenda_arcydruid",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0365,
+        -0.1805,
+        0.0225
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "legenda_jaguar": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/legenda_jaguar.glb",
+    "sha256": "9325f0deb8b3d6396b8dd561bbcec88c01686a366db7a1fb83a627b3a39179ca",
+    "czas": "2026-12-03 14:16",
+    "operacja": "959e9dd0-9623-4dd7-8b3e-e2c0e56f515a",
+    "asset": "115975266088103",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/legenda_jaguar",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        0.0,
+        -0.0945
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "legenda_kaplan_zacmienia": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/legenda_kaplan_zacmienia.glb",
+    "sha256": "49c8311363f7f8eff7c6bd9d29d95d7dd3957bba4839d3f8ffac30409ae8075a",
+    "czas": "2026-12-03 14:16",
+    "operacja": "a3d79f30-d091-47eb-8dde-3be0389f0258",
+    "asset": "70942582410094",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/legenda_kaplan_zacmienia",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0265,
+        -0.207,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "legenda_krol_topieli": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/legenda_krol_topieli.glb",
+    "sha256": "6bf41df5cec6e3fe2a5112b86e4dfec82bc58491c5e57479d91227096f11b947",
+    "czas": "2026-12-03 14:16",
+    "operacja": "938c7e34-a1fb-424a-9886-736edef30e6b",
+    "asset": "80810353483069",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/legenda_krol_topieli",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.011,
+        -0.883,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "legenda_lowca_ognikow": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/legenda_lowca_ognikow.glb",
+    "sha256": "3305500a8139391129174859b51f16af6700a6fc46d9e40f74c9eca310d4ec2c",
+    "czas": "2026-12-03 14:16",
+    "operacja": "7837e7ff-e384-4920-882a-9a7c218d3898",
+    "asset": "74338396617960",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/legenda_lowca_ognikow",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        0.069,
+        -0.0945
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "legenda_pancernik": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/legenda_pancernik.glb",
+    "sha256": "3f23c2714a17e7d7cf50dbb63836f2b74c3cd4e3aef5e63d076929a49c46d52c",
+    "czas": "2026-12-03 14:16",
+    "operacja": "c2b4315e-b40c-483e-bde8-8473e53e9fbe",
+    "asset": "114292543889126",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/legenda_pancernik",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0705,
+        -0.445,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "unique_ninja": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/unique_ninja.glb",
+    "sha256": "d67aedac583d019ad9331d5f80c48163eb7c0e438d40f7493da741d9ac58622f",
+    "czas": "2026-12-03 14:16",
+    "operacja": "3af04b1a-f156-42ac-a5d6-fbc3197be475",
+    "asset": "129334596089956",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/unique_ninja",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.011,
+        -0.212
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "unique_smok": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/unique_smok.glb",
+    "sha256": "58265011c07e6fdae5e3bdd061055eb78e517c3db4ea2762042ec9efc37dca5c",
+    "czas": "2026-12-03 14:16",
+    "operacja": "33b2d5e7-11d9-4cda-8888-0cb8d1827155",
+    "asset": "98856991580829",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/unique_smok",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.028,
+        -0.875,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_kolo_ratunkowe": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_kolo_ratunkowe.glb",
+    "sha256": "693acaef56cb99797142fe7c61631d2e29163f811441c40053fcba7de6829adc",
+    "czas": "2026-12-03 16:58",
+    "operacja": "8bb3f198-8e50-4505-953b-1e12e19fbc4a",
+    "asset": "117808430122801",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_kolo_ratunkowe",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.0355,
+        -0.2105,
+        0.1955
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_kapelusz_muchomora": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_kapelusz_muchomora.glb",
+    "sha256": "877e91acedabedbebaf1e0be6139505c3eaf132fee0564d7b0b203bbf9aee653",
+    "czas": "2026-12-03 16:59",
+    "operacja": "5eb28525-71ad-4d66-a6e6-71de804637ba",
+    "asset": "84783007822338",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_kapelusz_muchomora",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.3,
+        0.2455
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_packa_na_muchy": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_packa_na_muchy.glb",
+    "sha256": "2dddbeede56dce80e6d6d97a6cfb6d45873202a03d9178a0a434378420feb8e8",
+    "czas": "2026-12-03 16:59",
+    "operacja": "993278f0-893c-48d4-9180-9186ec082010",
+    "asset": "83535192646069",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_packa_na_muchy",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.1505,
+        0.1185
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_pancerz_klodoklapa": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_pancerz_klodoklapa.glb",
+    "sha256": "b7c98ac3a6e74f8b8c3b9e71fa643ad42705f7224ce01aa181a3365f2144af78",
+    "czas": "2026-12-03 16:59",
+    "operacja": "7c841635-071d-44b1-9cb7-01047c2f91b5",
+    "asset": "126304148558105",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_pancerz_klodoklapa",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.038,
+        -0.2975,
+        0.2145
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_muszla_przyplywu": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_muszla_przyplywu.glb",
+    "sha256": "56475609b133d1b52fbc35f550a8d1cc4083d9719a1a9737d12d307fab5ddf47",
+    "czas": "2026-12-03 16:59",
+    "operacja": "9f270429-de74-48c9-ba6a-2a361cb2994f",
+    "asset": "138507283848476",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_muszla_przyplywu",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.0005,
+        -0.2945,
+        0.187
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_parasol_plazowy": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_parasol_plazowy.glb",
+    "sha256": "743b09dca1b28871120504c7253d3f001f57b60216e720f6ec1c3e67ce84bcca",
+    "czas": "2026-12-03 16:59",
+    "operacja": "0340994b-bfb5-46d4-862c-4ef822eecee9",
+    "asset": "93547044750174",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_parasol_plazowy",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.058,
+        -0.2255,
+        0.2435
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_plaster_ananasa": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_plaster_ananasa.glb",
+    "sha256": "144c23c88a41a8adc379bdfe8bc86815968be6a891e07de37dac9d0adc71d48c",
+    "czas": "2026-12-03 16:59",
+    "operacja": "4422c14e-48b4-4992-911c-1d239bfa0f63",
+    "asset": "89669661351293",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_plaster_ananasa",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.3,
+        0.1295
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_kolo_sterowe": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_kolo_sterowe.glb",
+    "sha256": "762dfa678c31de724638c29d25739c901a2c3dbd6942273c2fc94a4a26beca2a",
+    "czas": "2026-12-03 17:00",
+    "operacja": "d7aa9bb0-1a80-427b-8932-3808992f7b15",
+    "asset": "93056404442734",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_kolo_sterowe",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.3,
+        0.1245
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_zwiniety_pancernik": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_pancernik.glb",
+    "sha256": "efe01acef71bfd3e26ad998c22b70db73768608bc1cef58268686c545700464b",
+    "czas": "2026-12-03 18:39",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_pancernik.glb",
+        "sha256": "575f670958ee007bb1035a3f937d423c93499efd14a582c0123b3d2fa077fdb9",
+        "czas": "2026-12-03 17:00",
+        "operacja": "373baefd-04d4-43a1-beaa-af5c83bc1d24",
+        "asset": "94553102914394",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/tarcza_zwiniety_pancernik",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            -0.037,
+            -0.2785,
+            0.297
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "ca429e4d-5b0f-4741-9577-0c156f2b8ea8",
+    "asset": "72601669346402",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_zwiniety_pancernik",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.047,
+        -0.2785,
+        0.297
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_skrzydlo_smoka": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_skrzydlo_smoka.glb",
+    "sha256": "631926d2270075b7aa99addfe02f0524d603f138eb5731cd0a05ee7891e15222",
+    "czas": "2026-12-03 18:39",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_skrzydlo_smoka.glb",
+        "sha256": "6537f21f0917f9bb0878452a79d5b5377b6b0ffc9fd124dbd7c117471fc106dc",
+        "czas": "2026-12-03 17:00",
+        "operacja": "cf1a59ee-5206-48b1-ac74-7615eea34101",
+        "asset": "81059995768321",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/tarcza_skrzydlo_smoka",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            -0.059,
+            -0.2785,
+            0.1085
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "8ecdb58a-cad6-4519-83d1-cd2a1fabfbc4",
+    "asset": "107534110180025",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_skrzydlo_smoka",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.0505,
+        -0.3745,
+        0.1085
       ],
       "rot": [
         0,

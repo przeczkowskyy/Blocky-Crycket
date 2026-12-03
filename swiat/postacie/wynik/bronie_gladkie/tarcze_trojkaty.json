@@ -1,0 +1,37 @@
+{
+ "kolo_ratunkowe": {
+  "tarcza_kolo_ratunkowe": 3016
+ },
+ "kapelusz_muchomora": {
+  "tarcza_kapelusz_muchomora": 2428
+ },
+ "packa_na_muchy": {
+  "tarcza_packa_na_muchy": 3266
+ },
+ "pancerz_klodoklapa": {
+  "tarcza_pancerz_klodoklapa": 3624
+ },
+ "muszla_przyplywu": {
+  "tarcza_muszla_przyplywu": 2024,
+  "Swiec_Perla": 252,
+  "Swiec_Woda": 724
+ },
+ "parasol_plazowy": {
+  "tarcza_parasol_plazowy": 2268
+ },
+ "plaster_ananasa": {
+  "tarcza_plaster_ananasa": 2152
+ },
+ "kolo_sterowe": {
+  "tarcza_kolo_sterowe": 3640
+ },
+ "zwiniety_pancernik": {
+  "tarcza_zwiniety_pancernik": 3220,
+  "Swiec_Runy": 874
+ },
+ "skrzydlo_smoka": {
+  "tarcza_skrzydlo_smoka": 2876,
+  "Swiec_Pekniecia": 496,
+  "Swiec_Krysztal": 288
+ }
+}

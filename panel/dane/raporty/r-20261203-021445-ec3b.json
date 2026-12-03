@@ -1,0 +1,29 @@
+{
+ "id": "r-20261203-021445-ec3b",
+ "tytul": "Panel: film i wszystkie zrzuty w karcie sprawy, przewodnik milczy przy naradzie",
+ "opis_md": "**Co to jest:** nocna praca nad panelem po Waszej rozmowie z przewodnikiem z 2.12 — to, o co prosiliście przy raportach z gry.\n\n**Co doszło**\n- **Film w raporcie.** Agenci mogą dołączyć do raportu krótki film z gry (scenka, animacja). W karcie sprawy film jest pierwszy; kliknięcie powiększa go i włącza z dźwiękiem.\n- **Wszystkie zrzuty, nie tylko pierwszy.** Karta pokazuje licznik (na przykład „1 / 3”); kolejne kliknięcia przechodzą po obrazach, po ostatnim powiększenie się zamyka.\n- **Przewodnik pokazuje obrazy.** Na prośbę „pokaż zdjęcie” albo „pokaż następne” sam powiększa obraz albo film.\n- **Przewodnik milczy przy naradzie.** Gdy mówicie do siebie nawzajem, ma nie odpowiadać i niczego nie zapisywać; zdanie rzucone w trakcie narady nie jest decyzją.\n- To samo działa pod adresem w chmurze dla Pawła.\n\n**Ten raport jest przykładem:** ma film (próbny — trzy widoki panelu po 2 sekundy) i dwa zrzuty. Kliknijcie miniaturę w karcie.\n\n**Czego nie sprawdziłem:** zachowania przewodnika w prawdziwej rozmowie — darmowy limit ElevenLabs jest wyczerpany, więc milczenie przy naradzie i pokazywanie obrazów na prośbę ocenicie dopiero po zmianie planu.\n\n**Bez zmian wyglądu** poza licznikiem i znakiem filmu na miniaturze.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T02:14:45+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "panel/bc/raporty.py",
+   "etykieta": "Film w raporcie"
+  },
+  {
+   "typ": "plik",
+   "cel": "panel/przewodnik/agent.json",
+   "etykieta": "Polecenie przewodnika"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "pytanie": "Czy film i kolejne obrazy w karcie sprawy działają tak, jak chcieliście?",
+ "gra": "wspolne"
+}

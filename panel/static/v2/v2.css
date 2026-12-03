@@ -737,7 +737,12 @@ body.agent-mowi .sp-stan { color: var(--roz); }
 }
 .karta-sprawy.pusta { justify-content: center; padding: 22px; color: var(--cichy); }
 .miniatura { flex: none; width: 200px; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; cursor: zoom-in; background: #0d0f1a; }
-.miniatura img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.miniatura { position: relative; }
+.miniatura img, .miniatura video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.miniatura b { position: absolute; right: 6px; bottom: 6px; padding: 3px 7px; border-radius: 8px; background: rgba(6, 7, 13, 0.82); font: 500 10.5px/1 var(--f-mono); color: var(--tekst); }
+.miniatura i { position: absolute; left: 8px; bottom: 7px; width: 0; height: 0; border-left: 11px solid #fff; border-block: 7px solid transparent; filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.9)); }   /* znak: to jest film */
+body.obraz-duzy .miniatura video { object-fit: contain; }
+body.obraz-duzy .miniatura i { display: none; }
 .ks-tresc { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; text-align: left; }
 .ks-tresc .mono { color: var(--k, var(--cichy)); }
 .ks-tresc strong { font-size: 17px; line-height: 1.3; text-wrap: balance; }
@@ -745,6 +750,7 @@ body.agent-mowi .sp-stan { color: var(--roz); }
 .ks-tresc .pole-odp { margin-top: 4px; }
 .ks-akcje { flex: none; display: flex; gap: 8px; }
 .ks-akcje .guzik { height: 44px; padding: 0 16px; }
+.ks-akcje.cztery { display: grid; grid-template-columns: 1fr 1fr; }   /* decyzja do potwierdzenia: cztery akcje w dwóch rzędach */
 .strzalka { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--cichy); box-shadow: inset 0 0 0 1px var(--linia-2); }
 .strzalka:hover { color: var(--tekst); }
 .strzalka .ik { width: 16px; height: 16px; }
@@ -764,3 +770,77 @@ body.obraz-duzy .miniatura img { object-fit: contain; }
   .orb.wielka { width: 210px; height: 210px; }
   .sp-rozmowa { align-self: stretch; justify-content: center; }
 }
+/* ==== przyciski neonowe (3.12.2026) ==== */
+/* Przycisk to „rurka” neonu: ciemne szkło, świecąca obwódka i poświata w kolorze --n. Kolor mówi, co przycisk robi:
+   złoty — główna akcja, zielony — zgoda, koralowy — sprzeciw i poprawki, błękitny — rozmowa, szary — odłożenie. */
+.guzik {
+  --n: var(--zloto);
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--n) 26%, transparent), color-mix(in srgb, var(--n) 9%, transparent) 55%, color-mix(in srgb, var(--n) 16%, transparent)),
+    rgba(8, 10, 19, 0.78);
+  color: color-mix(in srgb, var(--n) 28%, #fff);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 14px color-mix(in srgb, var(--n) 75%, transparent);
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--n) 88%, #fff 0%),
+    inset 0 1px 0 1.5px color-mix(in srgb, #fff 26%, transparent),
+    inset 0 0 20px -7px var(--n),
+    0 0 18px -5px var(--n),
+    0 12px 30px -16px var(--n);
+  transition: transform 0.16s var(--krzywa), box-shadow 0.22s, background 0.22s, color 0.22s;
+}
+.guzik .ik { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--n) 80%, transparent)); }
+.guzik::after { display: block; background: linear-gradient(105deg, transparent 38%, color-mix(in srgb, var(--n) 45%, #fff) 50%, transparent 62%); opacity: 0.28; mix-blend-mode: screen; }
+.guzik:hover {
+  filter: none;
+  transform: translateY(-1px);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--n) 38%, transparent), color-mix(in srgb, var(--n) 16%, transparent) 55%, color-mix(in srgb, var(--n) 26%, transparent)),
+    rgba(8, 10, 19, 0.7);
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 1.5px var(--n),
+    inset 0 1px 0 1.5px color-mix(in srgb, #fff 40%, transparent),
+    inset 0 0 26px -6px var(--n),
+    0 0 30px -4px var(--n),
+    0 16px 36px -14px var(--n);
+}
+.guzik:active { transform: translateY(1px) scale(0.985); box-shadow: inset 0 0 0 1.5px var(--n), inset 0 0 30px -4px var(--n), 0 0 12px -4px var(--n); }
+.guzik:focus-visible { outline: 2px solid color-mix(in srgb, var(--n) 70%, #fff); outline-offset: 3px; }
+/* drugi plan: ta sama rurka, ale przygaszona — świeci dopiero po najechaniu */
+.guzik.drugi {
+  --n: var(--fiolet);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--n) 12%, transparent), color-mix(in srgb, var(--n) 4%, transparent)), rgba(8, 10, 19, 0.7);
+  color: color-mix(in srgb, var(--n) 42%, #fff);
+  font-weight: 700;
+  text-shadow: none;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--n) 62%, transparent), inset 0 0 16px -9px var(--n), 0 0 14px -8px var(--n);
+}
+.guzik.drugi::after { display: none; }
+.guzik.drugi:hover {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--n) 24%, transparent), color-mix(in srgb, var(--n) 10%, transparent)), rgba(8, 10, 19, 0.66);
+  color: #fff;
+  text-shadow: 0 0 14px color-mix(in srgb, var(--n) 75%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--n), inset 0 0 22px -7px var(--n), 0 0 26px -5px var(--n);
+}
+/* kolor według znaczenia (karta sprawy, odliczanie, dok rozmowy) */
+.guzik[data-decyzja="zaakceptowane"], .guzik[data-potwierdz="zgoda"] { --n: var(--ok); }
+.guzik[data-popraw], .guzik[data-potwierdz="sprzeciw"], .guzik[data-wyjdz] { --n: var(--koral); }
+.guzik[data-potwierdz="rozmowa"] { --n: var(--blekit); }
+.guzik[data-potwierdz="nieaktualna"], .guzik[data-cofnij] { --n: #8f99bd; }
+button.guzik:disabled { opacity: 0.5; text-shadow: none; transform: none; box-shadow: inset 0 0 0 1.5px var(--linia-2); background: rgba(8, 10, 19, 0.6); color: var(--cichy); }
+button.guzik:disabled::after { display: none; }
+/* okrągłe strzałki i powrót: ta sama obwódka, poświata po najechaniu */
+.strzalka { transition: color 0.2s, box-shadow 0.22s, transform 0.16s var(--krzywa); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fiolet) 45%, transparent); }
+.strzalka:hover { color: #fff; box-shadow: inset 0 0 0 1.5px var(--fiolet), inset 0 0 14px -5px var(--fiolet), 0 0 20px -5px var(--fiolet); }
+.strzalka:active { transform: scale(0.94); }
+.strzalka:focus-visible, .wstecz:focus-visible { outline: 2px solid var(--fiolet); outline-offset: 3px; }
+.wstecz { transition: box-shadow 0.22s, color 0.2s; }
+.wstecz:hover { box-shadow: inset 0 0 0 1.5px var(--zloto), 0 0 20px -6px var(--zloto); }
+@media (prefers-reduced-motion: reduce) {
+  .guzik, .strzalka { transition: none; }
+  .guzik:hover, .guzik:active, .strzalka:active { transform: none; }
+}
+/* ==== koniec: przyciski neonowe ==== */

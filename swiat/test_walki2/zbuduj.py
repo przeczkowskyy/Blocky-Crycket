@@ -62,6 +62,7 @@ STRAZNIK_MODULU = 'if not game:GetService("RunService"):IsStudio() then\n\tretur
 SKRYPTY = [
     ("zrodla/Ustawienia.luau", "ModuleScript", "Moduly/Ustawienia", None),
     ("zrodla/Klipy.luau", "ModuleScript", "Moduly/Klipy", None),
+    ("zrodla/CieciwaLuku.luau", "ModuleScript", "Moduly/CieciwaLuku", None),  # cięciwa łuku za łapą (3.12)
     ("zrodla/Aktorzy.luau", "ModuleScript", "Moduly/Aktorzy", None),
     # etap 2: serwer, odtwarzacz, interfejs
     ("zrodla/Wzorcowe.luau", "ModuleScript", "Moduly/Wzorcowe", None),
@@ -405,18 +406,36 @@ def rodzaje_broni():
     i chwyt walki rodzaju."""
     from swiat.postacie import kot_bronie as KB
     rodzaje = dict(KB.BRONIE)
-    katalog = os.path.join(REPO, "swiat", "postacie", "bronie_klas_sklep.json")
-    if os.path.isfile(katalog):
-        import json
-        with open(katalog, encoding="utf-8") as fk:
-            przedmioty = json.load(fk)["przedmioty"]
+    import json
+    przedmioty = []
+    # 3.12.2026: także bronie Unique (bronie_unique_sklep.json) — bez tego Miecz Gromu grał ruch broni startowej (młot)
+    for nazwa in ("bronie_klas_sklep.json", "bronie_unique_sklep.json"):
+        katalog = os.path.join(REPO, "swiat", "postacie", nazwa)
+        if os.path.isfile(katalog):
+            with open(katalog, encoding="utf-8") as fk:
+                przedmioty += json.load(fk)["przedmioty"]
+    if przedmioty:
         for p in przedmioty:
+            if p.get("slot") == "OffHand":
+                continue                     # tarcza (3.12.2026) nie jest bronią: bez rodzaju ruchu ataku
             rodzaje[p["id"]] = p.get("rodzaj") or KB.rodzaj(p["id"], p.get("nazwa"), p.get("chwyt"), p.get("klasa"))
     bledy = [r for r in list(rodzaje.values()) + list(KB.STARTOWE.values()) if r not in KB.RODZAJE]
     if bledy:
         raise ValueError("nieznane rodzaje broni: %s" % sorted(set(bledy)))
     return {"rodzajeBroni": dict(sorted(rodzaje.items())), "bronStartowa": dict(KB.STARTOWE),
-            "strzelane": {r: True for r in KB.STRZELANE}, "chwytWalki": CHWYT_WALKI}
+            "strzelane": {r: True for r in KB.RODZAJE if KB.ruch(r) in KB.STRZELANE}, "chwytWalki": CHWYT_WALKI}
+
+
+def bronie_aktora(w):
+    """„bronie” aktora (aktorzy.py: rodzaj -> klipy i punkty) z rodzajami bez własnych klipów (3.12.2026, pełna
+    lista rodzajów): szabla i maczeta biorą wpis miecza, różdżka, berło, wędka, kij do selfie — kostura
+    (kot_bronie.RUCH). Rodzaj, którego ruch nie ma wpisu, gra jak dotąd domyślne klipy aktora."""
+    from swiat.postacie import kot_bronie as KB
+    bronie = dict(w.get("bronie") or {})
+    for r in KB.RODZAJE:
+        if r not in bronie and KB.ruch(r) in bronie:
+            bronie[r] = bronie[KB.ruch(r)]
+    return bronie
 
 
 def moduly_danych():
@@ -449,8 +468,8 @@ def moduly_danych():
             "liczbaCzesci": len(d["czesci"]),
             "lezy": obwiednia_lezenia(d) or False,
             # D-222: klipy i punkty według rodzaju broni w łapie (aktorzy.py „bronie”; rodzaj: kot_bronie.py)
-            "klipyBroni": {r: {a: k for a, k in v.items() if a != "punkty"} for r, v in (w.get("bronie") or {}).items()},
-            "punktyBroni": {r: dict(v["punkty"]) for r, v in (w.get("bronie") or {}).items() if v.get("punkty")},
+            "klipyBroni": {r: {a: k for a, k in v.items() if a != "punkty"} for r, v in bronie_aktora(w).items()},
+            "punktyBroni": {r: dict(v["punkty"]) for r, v in bronie_aktora(w).items() if v.get("punkty")},
         }
         geo = geometria_ciosu(d)
         tabela["aktorzy"][w["klucz"]].update(geo)

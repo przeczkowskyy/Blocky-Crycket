@@ -1,0 +1,83 @@
+{
+ "id": "tarcza_zwiniety_pancernik",
+ "nazwa": "Zwinięty Pancernik",
+ "set": "Pancernik Ruin",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "3DF0E4",
+ "kolor_efektu2": "B8FFF8",
+ "efekty": "puls,krytyk",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.06,
+    0.37,
+    0.82
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek kuli pancernika; początek rozbłysku run przy bloku"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.1,
+    0.5,
+    0.82
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "iskry z run na pasach pancerza"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    -0.5,
+    -0.2,
+    0.52
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dół tarczy: łapy (zapas, bez słowa smuga)"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.75,
+    0.67
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "góra tarczy: kula (zapas)"
+  }
+ },
+ "czesci": {
+  "Swiec_Runy": {
+   "neon": "3DF0E4",
+   "puls": 0.9
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.55,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ },
+ "rodzaj": "tarcza",
+ "uwaga": "runy rozbłyskują cyjanem przy bloku (zlecenie Pawła); słowo „blok” klient efektów dziś nie zna — na razie `krytyk` (wybuch z Efekt_Orbita), do dodania przy wdrożeniu"
+}

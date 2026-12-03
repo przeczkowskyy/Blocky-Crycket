@@ -1,0 +1,32 @@
+{
+ "id": "r-20261203-142800-a123",
+ "tytul": "Legendy i Unique w grze: 6 legend, Miecz Gromu i Łuk Nowiu z efektami",
+ "opis_md": "Do gry weszło **8 broni z efektami**: 2 Unique (Miecz Gromu i Łuk Nowiu) oraz 6 legend Bagna i Dżungli. Razem z Kosturem Czarnej Dziury jest już 9 broni z efektami.\n\n**Co jest w grze**\n- Każda broń jest wgrana do Roblox i wstawiona do zbiorczego folderu broni w grze. Ma świecące części Neon, a te z planetami albo ognikami — także części krążące. Ma też zaczepy efektów, a Unique dodatkowo tęczową obwódkę.\n- Łuki (Łowcy Ogników, Jaguara Cienia, Nowiu) mają cięciwę z pracy nad cięciwą: dwa cienkie odcinki, które naciąga łapa.\n- Poprawki kolorów:\n  - Miecz Gromu ma klingę stalowo-niebieską z fasetami i jaśniejszą krawędzią.\n  - Łuk Nowiu ma srebrno-niebieski połysk zamiast płaskiej bieli.\n- Miecz Gromu ma migające łuki elektryczne wzdłuż klingi. Wokół Łuku Nowiu opada srebrny pył.\n\n**Katalog i kuźnia**\n- Legendy weszły do zwykłego katalogu jako legendary, na szczycie puli swojej krainy: Bagno Lv 20, Dżungla Lv 30, wyżej niż epickie. Liczby są robocze.\n- Pula kuźni jest wygenerowana (`DaneKuzni.luau`). Kuźni w Studio nie przebudowywałem.\n- Unique są w osobnym katalogu (`bronie_unique_sklep.json`), którego kowal i kuźnia nie czytają.\n- Przymierzalnia w Studio jest przebudowana.\n\n**Próba Play**\nJedna sesja: 8 broni w świecie i 3 walki (Wojownik, Zwiadowca, Mag). **Wszystkie 20 punktów OK.**\n- W świecie każda broń jest rozpoznana jako własna kota gracza:\n  - ogniki i świetliki krążą;\n  - łuki mają cięciwę z dwóch odcinków;\n  - Unique mają tęczową obwódkę;\n  - po schowaniu broni efekty gasną.\n- W walce:\n  - Miecz Gromu: 11 zamachów ze smugą;\n  - Łuk Nowiu: 12 zamachów i 4 krytyki;\n  - Kostur Pradawnej Ropuchy: 8 zamachów i 5 krytyków.\n- Konsola bez błędów.\n\n**Plansze**\n1. Zbiorcza legend.\n2. Miecz Gromu.\n3. Łuk Nowiu.\n\n**Czego jeszcze nie ma**\n- Ikon Unique i legend w Roblox: w oknach broń ma kafelek z nazwą.\n- Kowala i kuźni z legendami w Studio: dane są gotowe, kuźnię przebudowuje Paweł.\n- Finałów pełnej many.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T14:28:00+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/efekty_broni/README.md",
+   "etykieta": "Wzór efektów broni"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/bronie_unique_sklep.json",
+   "etykieta": "Katalog Unique"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/bronie_klas_sklep.json",
+   "etykieta": "Katalog broni (z legendami)"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "pytanie": "Czy legendy, Miecz Gromu i Łuk Nowiu mogą tak zostać w grze?",
+ "gra": "bc"
+}

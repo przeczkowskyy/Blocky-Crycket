@@ -1,0 +1,302 @@
+RAPORT — bronie_bagna
+BRONIE SETÓW BAGNA — 12 broni (po 4 na klasę: sety 1–3 zwykłe i set epicki), modele 3D według ikon z UI.
+
+Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
+Źródło: swiat/postacie/bronie_bagna.py · wygenerowano 03.12.2026 poleceniem:
+  python -B swiat/postacie/przebuduj.py bronie_bagna
+Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
+
+PODSUMOWANIE
+- modele z kośćmi: na_kocie_bagno_miecz_z_wiosla, na_kocie_bagno_miecz_z_huby, na_kocie_bagno_komarza_szpada, na_kocie_bagno_zebata_szabla, na_kocie_bagno_proca_z_drewna, na_kocie_bagno_trzcinowy_luk, na_kocie_bagno_luk_wazki, na_kocie_bagno_luk_rechotka, na_kocie_bagno_wedka_czarodzieja, na_kocie_bagno_kostur_zarodnikow, na_kocie_bagno_kostur_swietlikow, na_kocie_bagno_kostur_bulgotnika
+- przedmioty (akcesoria): 12
+- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 60 plików, zgodnych 60
+- ostrzeżenia z raportu: 12; uwagi podglądu: 12
+
+ZNANE SŁABOŚCI
+- Propozycja: nazwy i sety z notatki sejfu i zlecenia Pawła (2.12.2026); wygląd według ikon z UI — zwykłe z 29.11, epickie z arkusza 2.12 (bagno_5_bronie.jpg, podpisy modelu pominięte).
+- Efekty z ikon (iskry i pył zarodników, poświata świetlika i spławika, bąbelki eliksiru w powietrzu) nie są geometrią; świecą tylko bryły z materiałem świecącym (świetlik, eliksir).
+- Komarza Szpada ma rodzaj „dzida” (pchnięcie), choć to szpada — szpadą się kłuje, jak Pogrzebaczem z Kominka.
+- Łuki w slocie Weapon trzymane w LEWEJ łapie (jak Łuk z Wieszaka i Łuk Tropiciela z puli Lv 1–10).
+- Siatka szpady, świetlików i procy to kratka z cienkich prętów (bez przezroczystości), skrzydła ważki — płaskie elipsy w jasnym kolorze.
+
+MODEL na_kocie_bagno_miecz_z_wiosla „Kot — Miecz z Wiosła” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,52 × 3,82 × 2,13
+  trójkąty: 4140 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: bagno_miecz_z_wiosla na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_bagno_miecz_z_huby „Kot — Miecz z Huby” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,58 × 3,82 × 2,10
+  trójkąty: 5796 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: bagno_miecz_z_huby na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_bagno_komarza_szpada „Kot — Komarza Szpada” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,41 × 3,82 × 2,11
+  trójkąty: 4890 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: bagno_komarza_szpada na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_bagno_zebata_szabla „Kot — Zębata Szabla Kłodokłapa” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,59 × 3,82 × 2,10
+  trójkąty: 6228 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: bagno_zebata_szabla na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_bagno_proca_z_drewna „Kot — Proca z Wyrzuconego Drewna” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 3,09 × 3,82 × 2,10
+  trójkąty: 3912 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: bagno_proca_z_drewna na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_bagno_trzcinowy_luk „Kot — Trzcinowy Łuk” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,82 × 3,82 × 2,14
+  trójkąty: 4280 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: bagno_trzcinowy_luk na LeftGripAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_bagno_luk_wazki „Kot — Łuk Ważki” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,79 × 3,82 × 2,14
+  trójkąty: 4160 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: bagno_luk_wazki na LeftGripAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_bagno_luk_rechotka „Kot — Łuk Rechotka” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,88 × 3,82 × 2,10
+  trójkąty: 5260 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: bagno_luk_rechotka na LeftGripAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_bagno_wedka_czarodzieja „Kot — Wędka Czarodzieja” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,33 × 3,82 × 2,10
+  trójkąty: 4538 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: bagno_wedka_czarodzieja na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_bagno_kostur_zarodnikow „Kot — Kostur Zarodników” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,68 × 3,82 × 2,10
+  trójkąty: 5120 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: bagno_kostur_zarodnikow na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_bagno_kostur_swietlikow „Kot — Kostur z Siatką na Świetliki” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,74 × 3,82 × 2,10
+  trójkąty: 5364 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: bagno_kostur_swietlikow na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_bagno_kostur_bulgotnika „Kot — Kostur Bulgotnika” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,69 × 3,82 × 2,10
+  trójkąty: 6452 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: bagno_kostur_bulgotnika na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+PRZEDMIOTY (każdy = jedna sztywna siatka; (0,0,0) = punkt zaczepienia)
+id                     zaczep                     typ       trójk.  wymiary              attachment_pos        
+bagno_miecz_z_wiosla   RightGripAttachment        Bron        1608  0,68 × 2,67 × 0,22   (-0,00; -0,73; -0,00) 
+bagno_miecz_z_huby     RightGripAttachment        Bron        3264  0,86 × 2,52 × 0,34   (0,01; -0,71; 0,00)   
+bagno_komarza_szpada   RightGripAttachment        Bron        2358  0,75 × 2,79 × 0,72   (-0,01; -0,92; -0,00) 
+bagno_zebata_szabla    RightGripAttachment        Bron        3696  0,67 × 2,56 × 0,23   (-0,04; -0,78; -0,01) 
+bagno_proca_z_drewna   RightGripAttachment        Bron        1380  1,02 × 1,78 × 0,55   (-0,01; -0,41; -0,15) 
+bagno_trzcinowy_luk    LeftGripAttachment         Bron        1748  0,41 × 1,73 × 0,73   (-0,07; -0,07; 0,14)  
+bagno_luk_wazki        LeftGripAttachment         Bron        1628  0,16 × 1,86 × 0,96   (-0,00; -0,00; -0,12) 
+bagno_luk_rechotka     LeftGripAttachment         Bron        2728  0,42 × 1,64 × 0,78   (-0,00; -0,00; 0,12)  
+bagno_wedka_czarodzieja RightGripAttachment        Bron        2006  0,57 × 3,45 × 0,46   (-0,19; -0,88; -0,13) 
+bagno_kostur_zarodnikow RightGripAttachment        Bron        2588  0,90 × 3,22 × 0,90   (-0,02; -0,72; -0,00) 
+bagno_kostur_swietlikow RightGripAttachment        Bron        2832  0,74 × 3,55 × 0,83   (0,13; -0,86; -0,00)  
+bagno_kostur_bulgotnika RightGripAttachment        Bron        3920  0,78 × 3,54 × 0,66   (0,06; -0,87; -0,00)  
+attachment_pos = minus środek skrzynki siatki od punktu zaczepienia (w ramce zaczepu, przód +Z);
+importer stawia środek MeshPart w środku skrzynki, więc tak trzeba ustawić Attachment w Handle.
+
+
+UWAGI PODGLĄDU
+- na_kocie_bagno_komarza_szpada: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_bagno_kostur_bulgotnika: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_bagno_kostur_swietlikow: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_bagno_kostur_zarodnikow: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_bagno_luk_rechotka: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_bagno_luk_wazki: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_bagno_miecz_z_huby: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_bagno_miecz_z_wiosla: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_bagno_proca_z_drewna: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_bagno_trzcinowy_luk: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_bagno_wedka_czarodzieja: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_bagno_zebata_szabla: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+
+KONTROLA EKSPORTÓW
+- na_kocie_bagno_miecz_z_wiosla.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_bagno_miecz_z_wiosla__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_bagno_miecz_z_wiosla|Scene 1-61 -> ZGODNE
+- na_kocie_bagno_miecz_z_wiosla.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_bagno_miecz_z_huby.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_bagno_miecz_z_huby__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_bagno_miecz_z_huby|Scene 1-61 -> ZGODNE
+- na_kocie_bagno_miecz_z_huby.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_bagno_komarza_szpada.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_bagno_komarza_szpada__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_bagno_komarza_szpada|Scene 1-61 -> ZGODNE
+- na_kocie_bagno_komarza_szpada.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_bagno_zebata_szabla.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_bagno_zebata_szabla__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_bagno_zebata_szabla|Scene 1-61 -> ZGODNE
+- na_kocie_bagno_zebata_szabla.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_bagno_proca_z_drewna.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_bagno_proca_z_drewna__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_bagno_proca_z_drewna|Scene 1-61 -> ZGODNE
+- na_kocie_bagno_proca_z_drewna.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_bagno_trzcinowy_luk.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_bagno_trzcinowy_luk__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_bagno_trzcinowy_luk|Scene 1-61 -> ZGODNE
+- na_kocie_bagno_trzcinowy_luk.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_bagno_luk_wazki.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_bagno_luk_wazki__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_bagno_luk_wazki|Scene 1-61 -> ZGODNE
+- na_kocie_bagno_luk_wazki.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_bagno_luk_rechotka.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_bagno_luk_rechotka__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_bagno_luk_rechotka|Scene 1-61 -> ZGODNE
+- na_kocie_bagno_luk_rechotka.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_bagno_wedka_czarodzieja.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_bagno_wedka_czarodzieja__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_bagno_wedka_czarodzieja|Scene 1-61 -> ZGODNE
+- na_kocie_bagno_wedka_czarodzieja.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_bagno_kostur_zarodnikow.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_bagno_kostur_zarodnikow__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_bagno_kostur_zarodnikow|Scene 1-61 -> ZGODNE
+- na_kocie_bagno_kostur_zarodnikow.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_bagno_kostur_swietlikow.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_bagno_kostur_swietlikow__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_bagno_kostur_swietlikow|Scene 1-61 -> ZGODNE
+- na_kocie_bagno_kostur_swietlikow.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_bagno_kostur_bulgotnika.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_bagno_kostur_bulgotnika__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_bagno_kostur_bulgotnika|Scene 1-61 -> ZGODNE
+- na_kocie_bagno_kostur_bulgotnika.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- bagno_miecz_z_wiosla.fbx: siatki 1, kości 0, trójkąty 1608, wzrost 2.67 st., akcje brak -> ZGODNE
+- bagno_miecz_z_wiosla.glb: siatki 1, kości 0, trójkąty 1608, wzrost 2.67 st., akcje brak -> ZGODNE
+- bagno_miecz_z_huby.fbx: siatki 1, kości 0, trójkąty 3264, wzrost 2.52 st., akcje brak -> ZGODNE
+- bagno_miecz_z_huby.glb: siatki 1, kości 0, trójkąty 3264, wzrost 2.52 st., akcje brak -> ZGODNE
+- bagno_komarza_szpada.fbx: siatki 1, kości 0, trójkąty 2358, wzrost 2.79 st., akcje brak -> ZGODNE
+- bagno_komarza_szpada.glb: siatki 1, kości 0, trójkąty 2358, wzrost 2.79 st., akcje brak -> ZGODNE
+- bagno_zebata_szabla.fbx: siatki 1, kości 0, trójkąty 3696, wzrost 2.56 st., akcje brak -> ZGODNE
+- bagno_zebata_szabla.glb: siatki 1, kości 0, trójkąty 3696, wzrost 2.56 st., akcje brak -> ZGODNE
+- bagno_proca_z_drewna.fbx: siatki 1, kości 0, trójkąty 1380, wzrost 1.78 st., akcje brak -> ZGODNE
+- bagno_proca_z_drewna.glb: siatki 1, kości 0, trójkąty 1380, wzrost 1.78 st., akcje brak -> ZGODNE
+- bagno_trzcinowy_luk.fbx: siatki 1, kości 0, trójkąty 1748, wzrost 1.73 st., akcje brak -> ZGODNE
+- bagno_trzcinowy_luk.glb: siatki 1, kości 0, trójkąty 1748, wzrost 1.73 st., akcje brak -> ZGODNE
+- bagno_luk_wazki.fbx: siatki 1, kości 0, trójkąty 1628, wzrost 1.86 st., akcje brak -> ZGODNE
+- bagno_luk_wazki.glb: siatki 1, kości 0, trójkąty 1628, wzrost 1.86 st., akcje brak -> ZGODNE
+- bagno_luk_rechotka.fbx: siatki 1, kości 0, trójkąty 2728, wzrost 1.64 st., akcje brak -> ZGODNE
+- bagno_luk_rechotka.glb: siatki 1, kości 0, trójkąty 2728, wzrost 1.64 st., akcje brak -> ZGODNE
+- bagno_wedka_czarodzieja.fbx: siatki 1, kości 0, trójkąty 2006, wzrost 3.45 st., akcje brak -> ZGODNE
+- bagno_wedka_czarodzieja.glb: siatki 1, kości 0, trójkąty 2006, wzrost 3.45 st., akcje brak -> ZGODNE
+- bagno_kostur_zarodnikow.fbx: siatki 1, kości 0, trójkąty 2588, wzrost 3.22 st., akcje brak -> ZGODNE
+- bagno_kostur_zarodnikow.glb: siatki 1, kości 0, trójkąty 2588, wzrost 3.22 st., akcje brak -> ZGODNE
+- bagno_kostur_swietlikow.fbx: siatki 1, kości 0, trójkąty 2832, wzrost 3.55 st., akcje brak -> ZGODNE
+- bagno_kostur_swietlikow.glb: siatki 1, kości 0, trójkąty 2832, wzrost 3.55 st., akcje brak -> ZGODNE
+- bagno_kostur_bulgotnika.fbx: siatki 1, kości 0, trójkąty 3920, wzrost 3.54 st., akcje brak -> ZGODNE
+- bagno_kostur_bulgotnika.glb: siatki 1, kości 0, trójkąty 3920, wzrost 3.54 st., akcje brak -> ZGODNE
+
+PLIKI
+- na_kocie_bagno_miecz_z_wiosla_plansza.jpg
+- na_kocie_bagno_miecz_z_huby_plansza.jpg
+- na_kocie_bagno_komarza_szpada_plansza.jpg
+- na_kocie_bagno_zebata_szabla_plansza.jpg
+- na_kocie_bagno_proca_z_drewna_plansza.jpg
+- na_kocie_bagno_trzcinowy_luk_plansza.jpg
+- na_kocie_bagno_luk_wazki_plansza.jpg
+- na_kocie_bagno_luk_rechotka_plansza.jpg
+- na_kocie_bagno_wedka_czarodzieja_plansza.jpg
+- na_kocie_bagno_kostur_zarodnikow_plansza.jpg
+- na_kocie_bagno_kostur_swietlikow_plansza.jpg
+- na_kocie_bagno_kostur_bulgotnika_plansza.jpg
+- przedmioty/bagno_miecz_z_wiosla.fbx
+- przedmioty/bagno_miecz_z_wiosla.glb
+- przedmioty/bagno_miecz_z_wiosla_tekstury/
+- ikony/bagno_miecz_z_wiosla_ikona.png
+- przedmioty/bagno_miecz_z_huby.fbx
+- przedmioty/bagno_miecz_z_huby.glb
+- przedmioty/bagno_miecz_z_huby_tekstury/
+- ikony/bagno_miecz_z_huby_ikona.png
+- przedmioty/bagno_komarza_szpada.fbx
+- przedmioty/bagno_komarza_szpada.glb
+- przedmioty/bagno_komarza_szpada_tekstury/
+- ikony/bagno_komarza_szpada_ikona.png
+- przedmioty/bagno_zebata_szabla.fbx
+- przedmioty/bagno_zebata_szabla.glb
+- przedmioty/bagno_zebata_szabla_tekstury/
+- ikony/bagno_zebata_szabla_ikona.png
+- przedmioty/bagno_proca_z_drewna.fbx
+- przedmioty/bagno_proca_z_drewna.glb
+- przedmioty/bagno_proca_z_drewna_tekstury/
+- ikony/bagno_proca_z_drewna_ikona.png
+- przedmioty/bagno_trzcinowy_luk.fbx
+- przedmioty/bagno_trzcinowy_luk.glb
+- przedmioty/bagno_trzcinowy_luk_tekstury/
+- ikony/bagno_trzcinowy_luk_ikona.png
+- przedmioty/bagno_luk_wazki.fbx
+- przedmioty/bagno_luk_wazki.glb
+- przedmioty/bagno_luk_wazki_tekstury/
+- ikony/bagno_luk_wazki_ikona.png
+- przedmioty/bagno_luk_rechotka.fbx
+- przedmioty/bagno_luk_rechotka.glb
+- przedmioty/bagno_luk_rechotka_tekstury/
+- ikony/bagno_luk_rechotka_ikona.png
+- przedmioty/bagno_wedka_czarodzieja.fbx
+- przedmioty/bagno_wedka_czarodzieja.glb
+- przedmioty/bagno_wedka_czarodzieja_tekstury/
+- ikony/bagno_wedka_czarodzieja_ikona.png
+- przedmioty/bagno_kostur_zarodnikow.fbx
+- przedmioty/bagno_kostur_zarodnikow.glb
+- przedmioty/bagno_kostur_zarodnikow_tekstury/
+- ikony/bagno_kostur_zarodnikow_ikona.png
+- przedmioty/bagno_kostur_swietlikow.fbx
+- przedmioty/bagno_kostur_swietlikow.glb
+- przedmioty/bagno_kostur_swietlikow_tekstury/
+- ikony/bagno_kostur_swietlikow_ikona.png
+- przedmioty/bagno_kostur_bulgotnika.fbx
+- przedmioty/bagno_kostur_bulgotnika.glb
+- przedmioty/bagno_kostur_bulgotnika_tekstury/
+- ikony/bagno_kostur_bulgotnika_ikona.png
+- bronie_bagna_ikony_arkusz.jpg
+- ekwipunek.json
+- bronie_bagna_porownanie.png
+- bronie_bagna_na_kocie.jpg
+- raport.json
+- raport.txt

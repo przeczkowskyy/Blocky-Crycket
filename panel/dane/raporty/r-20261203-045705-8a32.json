@@ -1,0 +1,13 @@
+{
+ "id": "r-20261203-045705-8a32",
+ "tytul": "Otoczenie mapy: bez pustki i lewitującej mapy",
+ "opis_md": "**Co się zmieniło:** wokół całej mapy (miasteczko, Las, Bagno, Dżungla) ziemia ciągnie się teraz do horyzontu, a całość zamyka daleki pierścień gór w stylu tła: ostrosłupy na wspólnym cokole, pas lasu u ich stóp, za Dżunglą piasek i ochrowe stoliwa. To osobny kontener „OtoczenieMapy” — mapy miasteczka i krain, ich kulisy i dotychczasowe tło są nietknięte.\n\n**Jak mierzone:** z 230 miejsc pola gry (miasteczko, Las, Bagno, Dżungla, przejścia i plac za bramą Dżungli) puszczone promienie z kamery gracza: zoom od bliska do maksimum (128 st), obrót dookoła, w kadrze kamery. Liczy się każdy promień spod horyzontu, który nie trafia w nic.\n- przed: pustkę było widać prawie z każdego miejsca — 33 tys. takich promieni (ok. 3%), głównie przy maksymalnym oddaleniu kamery, tuż pod horyzontem;\n- po: zero, w trybie edycji i w Play (na serwerze i u gracza — otoczenie jest stale wczytane, także poza zasięgiem streamingu).\n\n**Skąd były dziury:** ziemia tła kończyła się 600–700 st od mapy, a płyta pod spodem jest przezroczysta; dziura w ziemi na południe od miasteczka (wycięta pod podglądy low poly); koniec gruntu za Dżunglą.\n\n**Do decyzji:** „lewitująca mapa” za Bramą Leśną po prawej to podgląd low poly miasteczka Pawła (nie część gry, przed publikacją ma trafić do schowka). Teraz stoi na ziemi, ale w Studio nadal go widać z gry.\n\n**Telefon:** +341 prostych części (ok. 1,4% świata miasteczka i krain), bez kolizji, bez cienia, bez tekstur.\n\nStatus: propozycja — do obejrzenia w Studio (najlepiej z daleka i przy maksymalnym oddaleniu kamery).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T04:57:05+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

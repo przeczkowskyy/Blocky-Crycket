@@ -1,0 +1,26 @@
+{
+ "chod": {
+  "odstep": 0.354,
+  "bryla": "Futro biodra (LowerTorso)",
+  "klatka": 15,
+  "ziemia": 0.883,
+  "klatka_ziemi": 7,
+  "czysto": true
+ },
+ "idle_miecz": {
+  "odstep": 0.165,
+  "bryla": "Prega bok P1 (UpperTorso)",
+  "klatka": 0,
+  "ziemia": 0.231,
+  "klatka_ziemi": 0,
+  "czysto": true
+ },
+ "atak": {
+  "odstep": 0.166,
+  "bryla": "Kepka mala (Head)",
+  "klatka": 7,
+  "ziemia": 0.921,
+  "klatka_ziemi": 0,
+  "czysto": true
+ }
+}

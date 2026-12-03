@@ -2,8 +2,8 @@
   "obrazy": {
     "Niebo_Ft": {
       "plik": "assets/processed/Niebo/Niebo_Ft.png",
-      "sha256": "0f294359215a5b25f1bee1e66a1546c60e1b44aa5cd5bdc4c979541019a3f583",
-      "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i obrazy do gry bez pytania; sesja 30.11: popraw niebo",
+      "sha256": "56c8ebde80fe363d5c6f353701f6a186b345d6deb04a743996e9d2028ea2a064",
+      "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i obrazy do gry bez pytania; rozmowa z przewodnikiem 2.12: chmury mają się ruszać i lepiej wyglądać, obrys za gruby",
       "historia": [
         {
           "obraz": "100495971484917",
@@ -15,22 +15,33 @@
           "operacja": "75eb5fe0-f9b0-47d5-b387-03b73b96a977",
           "operacja_sha256": "b1ddac434c5551f0983f3337ae8d16ea25dbcbbb3e0ccc5121feae57e7355a8f",
           "wgrano": "2026-11-29 20:14"
+        },
+        {
+          "obraz": "79727985711215",
+          "decal": "80485190357444",
+          "wgrany_sha256": "0f294359215a5b25f1bee1e66a1546c60e1b44aa5cd5bdc4c979541019a3f583",
+          "uzycie_gry": true,
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "b149c88b-25af-4673-a409-9813208a25fe",
+          "operacja_sha256": "0f294359215a5b25f1bee1e66a1546c60e1b44aa5cd5bdc4c979541019a3f583",
+          "wgrano": "2026-12-01 21:44"
         }
       ],
-      "operacja": "b149c88b-25af-4673-a409-9813208a25fe",
-      "operacja_sha256": "0f294359215a5b25f1bee1e66a1546c60e1b44aa5cd5bdc4c979541019a3f583",
-      "wgrano": "2026-12-01 21:44",
-      "decal": "80485190357444",
+      "operacja": "717b5e1e-1e38-4082-be64-dbd6c5e9c591",
+      "operacja_sha256": "56c8ebde80fe363d5c6f353701f6a186b345d6deb04a743996e9d2028ea2a064",
+      "wgrano": "2026-12-03 03:57",
+      "decal": "137866269803588",
       "moderacja_decal": "Approved",
-      "obraz": "79727985711215",
-      "wgrany_sha256": "0f294359215a5b25f1bee1e66a1546c60e1b44aa5cd5bdc4c979541019a3f583",
+      "obraz": "84935642130666",
+      "wgrany_sha256": "56c8ebde80fe363d5c6f353701f6a186b345d6deb04a743996e9d2028ea2a064",
       "uzycie_gry": true,
       "moderacja": "Approved"
     },
     "Niebo_Bk": {
       "plik": "assets/processed/Niebo/Niebo_Bk.png",
-      "sha256": "1dd70acf188486e02ac6f8e95d089e3b84a543d649538b638c0c57ead218a70d",
-      "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i obrazy do gry bez pytania; sesja 30.11: popraw niebo",
+      "sha256": "099f6b2af75d9b3ea07801a5dcb49935dbfbc0ef831af63cf399af82beee09c6",
+      "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i obrazy do gry bez pytania; rozmowa z przewodnikiem 2.12: chmury mają się ruszać i lepiej wyglądać, obrys za gruby",
       "historia": [
         {
           "obraz": "72043600668740",
@@ -42,22 +53,33 @@
           "operacja": "ea3876e2-9f71-4c53-847d-0da528f9c79f",
           "operacja_sha256": "66a2b3bc146163a6ba245f5926960e89486b3d192f31a001f818c129a4654742",
           "wgrano": "2026-11-29 20:14"
+        },
+        {
+          "obraz": "135811244866171",
+          "decal": "79817771124829",
+          "wgrany_sha256": "1dd70acf188486e02ac6f8e95d089e3b84a543d649538b638c0c57ead218a70d",
+          "uzycie_gry": true,
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "abd37993-73f1-4677-ac1d-ac878711682b",
+          "operacja_sha256": "1dd70acf188486e02ac6f8e95d089e3b84a543d649538b638c0c57ead218a70d",
+          "wgrano": "2026-12-01 21:44"
         }
       ],
-      "operacja": "abd37993-73f1-4677-ac1d-ac878711682b",
-      "operacja_sha256": "1dd70acf188486e02ac6f8e95d089e3b84a543d649538b638c0c57ead218a70d",
-      "wgrano": "2026-12-01 21:44",
-      "decal": "79817771124829",
+      "operacja": "c55323d2-6142-49f1-8b79-50bb945a9d9a",
+      "operacja_sha256": "099f6b2af75d9b3ea07801a5dcb49935dbfbc0ef831af63cf399af82beee09c6",
+      "wgrano": "2026-12-03 03:57",
+      "decal": "115903510093201",
       "moderacja_decal": "Approved",
-      "obraz": "135811244866171",
-      "wgrany_sha256": "1dd70acf188486e02ac6f8e95d089e3b84a543d649538b638c0c57ead218a70d",
+      "obraz": "115865637750055",
+      "wgrany_sha256": "099f6b2af75d9b3ea07801a5dcb49935dbfbc0ef831af63cf399af82beee09c6",
       "uzycie_gry": true,
       "moderacja": "Approved"
     },
     "Niebo_Lf": {
       "plik": "assets/processed/Niebo/Niebo_Lf.png",
-      "sha256": "29e74335874ac0d896ab68fe79d184a34ae492c1d8f2604efad72d3c568f71f9",
-      "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i obrazy do gry bez pytania; sesja 30.11: popraw niebo",
+      "sha256": "8a5cc4f21c299eb1faa45066a6034ddbf404c6f94140454c12689dea975644fc",
+      "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i obrazy do gry bez pytania; rozmowa z przewodnikiem 2.12: chmury mają się ruszać i lepiej wyglądać, obrys za gruby",
       "historia": [
         {
           "obraz": "130856610054772",
@@ -69,22 +91,33 @@
           "operacja": "76dd8a75-bcdd-4f0e-923c-229863f64f42",
           "operacja_sha256": "c985a367f1a7e2243480f0a778ef3ddde934c5b3742eb7b6446b33c2443f5d75",
           "wgrano": "2026-11-29 20:14"
+        },
+        {
+          "obraz": "138242325783662",
+          "decal": "128844432987427",
+          "wgrany_sha256": "29e74335874ac0d896ab68fe79d184a34ae492c1d8f2604efad72d3c568f71f9",
+          "uzycie_gry": true,
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "660ae1d8-4a7c-4a6e-84c4-ac394fcfd94e",
+          "operacja_sha256": "29e74335874ac0d896ab68fe79d184a34ae492c1d8f2604efad72d3c568f71f9",
+          "wgrano": "2026-12-01 21:44"
         }
       ],
-      "operacja": "660ae1d8-4a7c-4a6e-84c4-ac394fcfd94e",
-      "operacja_sha256": "29e74335874ac0d896ab68fe79d184a34ae492c1d8f2604efad72d3c568f71f9",
-      "wgrano": "2026-12-01 21:44",
-      "decal": "128844432987427",
+      "operacja": "c3b489a0-fa0a-45c1-871e-2bf2b02757e8",
+      "operacja_sha256": "8a5cc4f21c299eb1faa45066a6034ddbf404c6f94140454c12689dea975644fc",
+      "wgrano": "2026-12-03 03:57",
+      "decal": "116513869207917",
       "moderacja_decal": "Approved",
-      "obraz": "138242325783662",
-      "wgrany_sha256": "29e74335874ac0d896ab68fe79d184a34ae492c1d8f2604efad72d3c568f71f9",
+      "obraz": "138449254529425",
+      "wgrany_sha256": "8a5cc4f21c299eb1faa45066a6034ddbf404c6f94140454c12689dea975644fc",
       "uzycie_gry": true,
       "moderacja": "Approved"
     },
     "Niebo_Rt": {
       "plik": "assets/processed/Niebo/Niebo_Rt.png",
-      "sha256": "026593b2de3c1c80d58a7424c6a781e8efe0f7180c697642ed8656739f57adba",
-      "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i obrazy do gry bez pytania; sesja 30.11: popraw niebo",
+      "sha256": "5fb2f30bbc72f670077e5fa1725bb363e2207002228e2bd1ce248e4f79057d3c",
+      "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i obrazy do gry bez pytania; rozmowa z przewodnikiem 2.12: chmury mają się ruszać i lepiej wyglądać, obrys za gruby",
       "historia": [
         {
           "obraz": "137620575101974",
@@ -96,22 +129,33 @@
           "operacja": "f09286e3-9e23-4b38-aea5-e1a693a4c1e9",
           "operacja_sha256": "eb3d5808366d328d685c3b39f57a64723dfa1ab6fe8f38765785c0942e4f50cc",
           "wgrano": "2026-11-29 20:14"
+        },
+        {
+          "obraz": "128455378642694",
+          "decal": "126427229057423",
+          "wgrany_sha256": "026593b2de3c1c80d58a7424c6a781e8efe0f7180c697642ed8656739f57adba",
+          "uzycie_gry": true,
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "96c46085-9cf5-450e-99d4-bb152ed954f1",
+          "operacja_sha256": "026593b2de3c1c80d58a7424c6a781e8efe0f7180c697642ed8656739f57adba",
+          "wgrano": "2026-12-01 21:44"
         }
       ],
-      "operacja": "96c46085-9cf5-450e-99d4-bb152ed954f1",
-      "operacja_sha256": "026593b2de3c1c80d58a7424c6a781e8efe0f7180c697642ed8656739f57adba",
-      "wgrano": "2026-12-01 21:44",
-      "decal": "126427229057423",
+      "operacja": "2a1f1509-1a8d-48ec-8305-d289c2f47a9b",
+      "operacja_sha256": "5fb2f30bbc72f670077e5fa1725bb363e2207002228e2bd1ce248e4f79057d3c",
+      "wgrano": "2026-12-03 03:57",
+      "decal": "95048380181913",
       "moderacja_decal": "Approved",
-      "obraz": "128455378642694",
-      "wgrany_sha256": "026593b2de3c1c80d58a7424c6a781e8efe0f7180c697642ed8656739f57adba",
+      "obraz": "100686163629430",
+      "wgrany_sha256": "5fb2f30bbc72f670077e5fa1725bb363e2207002228e2bd1ce248e4f79057d3c",
       "uzycie_gry": true,
       "moderacja": "Approved"
     },
     "Niebo_Up": {
       "plik": "assets/processed/Niebo/Niebo_Up.png",
-      "sha256": "fd1b28352f0174b8422aa673277006de4584e8d43588b334da3878e4bd09a4c7",
-      "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i obrazy do gry bez pytania; sesja 30.11: popraw niebo",
+      "sha256": "9c1a4f312b8aa35dce4aabd79e4aed72f8f16bc0a37ae9b2c6716d3b059a0153",
+      "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i obrazy do gry bez pytania; rozmowa z przewodnikiem 2.12: chmury mają się ruszać i lepiej wyglądać, obrys za gruby",
       "historia": [
         {
           "obraz": "136678843284595",
@@ -123,15 +167,26 @@
           "operacja": "4313c2ef-1761-4c43-ac71-b22b559e7d5f",
           "operacja_sha256": "117d5c7c35dc3ca96bdf27661000e6cb3c1ef5071142520bed6e0c501d6aa873",
           "wgrano": "2026-11-29 20:14"
+        },
+        {
+          "obraz": "80743818876555",
+          "decal": "74103779417653",
+          "wgrany_sha256": "fd1b28352f0174b8422aa673277006de4584e8d43588b334da3878e4bd09a4c7",
+          "uzycie_gry": true,
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "494614f5-2b07-47f2-97fc-78497dcc1ed7",
+          "operacja_sha256": "fd1b28352f0174b8422aa673277006de4584e8d43588b334da3878e4bd09a4c7",
+          "wgrano": "2026-12-01 21:44"
         }
       ],
-      "operacja": "494614f5-2b07-47f2-97fc-78497dcc1ed7",
-      "operacja_sha256": "fd1b28352f0174b8422aa673277006de4584e8d43588b334da3878e4bd09a4c7",
-      "wgrano": "2026-12-01 21:44",
-      "decal": "74103779417653",
+      "operacja": "263ef544-acc1-42d5-b25d-3f5ad3c81f3e",
+      "operacja_sha256": "9c1a4f312b8aa35dce4aabd79e4aed72f8f16bc0a37ae9b2c6716d3b059a0153",
+      "wgrano": "2026-12-03 03:58",
+      "decal": "140722562697522",
       "moderacja_decal": "Approved",
-      "obraz": "80743818876555",
-      "wgrany_sha256": "fd1b28352f0174b8422aa673277006de4584e8d43588b334da3878e4bd09a4c7",
+      "obraz": "109129148762637",
+      "wgrany_sha256": "9c1a4f312b8aa35dce4aabd79e4aed72f8f16bc0a37ae9b2c6716d3b059a0153",
       "uzycie_gry": true,
       "moderacja": "Approved"
     },
@@ -150,7 +205,7 @@
       "moderacja": "Approved"
     }
   },
-  "opis_zestawu": "B&C: kreskówkowe niebo (skybox)",
-  "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i ikony do gry bez pytania; sesja główna 29.11: „walić standardowe niebo Roblox i dodać jakieś ciekawsze, kreskówkowe”; 29.11 ok. 20:00: „Tak - zrób wszystko co konieczne” | Karol 29.11.2026: stała zgoda na tekstury i obrazy do gry bez pytania; sesja 30.11: popraw niebo",
+  "opis_zestawu": "Kreskowkowe niebo B&C, wersja 3 (cienszy kontur)",
+  "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i ikony do gry bez pytania; sesja główna 29.11: „walić standardowe niebo Roblox i dodać jakieś ciekawsze, kreskówkowe”; 29.11 ok. 20:00: „Tak - zrób wszystko co konieczne” | Karol 29.11.2026: stała zgoda na tekstury i obrazy do gry bez pytania; sesja 30.11: popraw niebo | Karol 29.11.2026: stała zgoda na tekstury i obrazy do gry bez pytania; rozmowa z przewodnikiem 2.12: chmury mają się ruszać i lepiej wyglądać, obrys za gruby",
   "opis": "Obrazy wgrane do Roblox. Rejestr pisze tools/wgraj_obrazy.py — nie edytować ręcznie."
 }

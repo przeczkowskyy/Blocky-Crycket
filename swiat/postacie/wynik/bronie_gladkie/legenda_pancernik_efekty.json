@@ -1,0 +1,81 @@
+{
+ "id": "legenda_pancernik",
+ "nazwa": "Kamienny Młot Pancernika Ruin",
+ "set": "Pancernik Ruin",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "3DF0E4",
+ "kolor_efektu2": "B8FFF8",
+ "efekty": "puls,krytyk",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.4174,
+    0.7291,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek płyty topora; początek wybuchu krytyka (kamienne okruchy i cyjan)"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.3545,
+    0.7794,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "iskry z run na płycie topora"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.6512,
+    1.0309,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "góra krawędzi ostrza"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.5054,
+    0.352,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dół krawędzi ostrza"
+  }
+ },
+ "czesci": {
+  "Swiec_Runy": {
+   "neon": "3DF0E4",
+   "puls": 0.9
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.55,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ }
+}

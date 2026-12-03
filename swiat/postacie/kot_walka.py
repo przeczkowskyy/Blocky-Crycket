@@ -19,7 +19,9 @@ kości, stawy i zaczepy — kot_mag._postac), więc w walce działa na nich prze
     Kota-Maga na pozie bazowej klasy, klucz w każdej klatce. Plik kot_mag.py bez zmian (prywatna kopia modułu).
 
 Klipy umiejętności: kot_wojownik.py, kot_zwiadowca.py. Kontrola liczbowa: `python -B swiat/postacie/kot_wojownik.py
---kontrola` (broń w głowie, uszach, tułowiu i nogach, łapa w głowie, broń pod ziemią).
+--kontrola` (broń w głowie, uszach, tułowiu i nogach, łapa w głowie, broń pod ziemią). Klipy łuku (postawa łucznika,
+3.12.2026): `python -B swiat/postacie/kot_zwiadowca.py --kontrola-luku [--rasy golas,czlowiek]` — każdy łuk gry
+(pula Lv 1–10 i łuki gładkie Bagna i Dżungli z siatki, z cięciwą) na każdym ciele rasy, łapy, ziemia.
 """
 import importlib.util
 import math
@@ -107,8 +109,10 @@ def odniesienie(id, nazwa, klasa):
     return zaloz_bron(p, klasa)
 
 
-def petla(k, pz, cykle):
-    """Klip zapętlony z kluczem w każdej klatce: poza `pz` (wynik KM._poza) + suma drgań sinusoidalnych `cykle`."""
+def petla(k, pz, cykle, klatka=None):
+    """Klip zapętlony z kluczem w każdej klatce: poza `pz` (wynik KM._poza) + suma drgań sinusoidalnych `cykle`.
+    klatka(t, pf) — opcjonalnie ustawia w pozie klatki pf (słownik jak z KM._poza, t = 0…1) łapy odwrotną kinematyką
+    (łuk w lewej łapie prowadzony środkiem chwytu, nie kątem barku)."""
     dl = k.dlugosc
     for f in range(dl + 1):
         t = f / float(dl)
@@ -119,6 +123,11 @@ def petla(k, pz, cykle):
             cel = pr if kanal == "przes" else ob[kosc]
             for i in range(3):
                 cel[i] += amp[i] * s + (srodek[i] if srodek else 0.0)
+        if klatka:
+            pf = {n: {"obrot": tuple(ob[n]) if n in ob else (0.0, 0.0, 0.0)} for n in KM.KOSCI + KM.NOSNE}
+            pf["LowerTorso"]["przes"] = tuple(pr)
+            klatka(t, pf)
+            ob = {n: pf[n]["obrot"] for n in KM.KOSCI}
         for n in KM.KOSCI:
             k.klucz(f, n, obrot=tuple(round(v, 3) for v in ob[n]), wyg="liniowo")
         k.klucz(f, "LowerTorso", przes=tuple(round(v, 4) for v in pr), wyg="liniowo")
@@ -147,6 +156,40 @@ def luk(p, pz, cel, os=(0.12, 1, 0), przod=PRZOD, biegun=(1, -1, 0)):
                     przod=(Rh[0][2], Rh[1][2], Rh[2][2]))
 
 
+def chwyt_luku_w_dloni(p):
+    """Środek chwytu łuku (początek modelu łuku = korekta rodzaju „luk”) w układzie stawu lewej dłoni."""
+    from swiat.postacie import chwyty as CH
+    zaczep, pos, _ob = CH.KOREKTY_KOTA["luk"]
+    z = p.zaczepy[zaczep]
+    o = KM.razy_wektor(KM.macierz_obrotu(*z["r"]), pos)
+    return tuple(z["p"][i] + o[i] for i in range(3))
+
+
+def luk_w_chwycie(p, pz, chwyt, os=(0.0, 1, 0), przod=PRZOD, biegun=(1, -0.5, -0.3), od_barku=False):
+    """Lewa łapa z łukiem ustawiona po ŚRODKU CHWYTU łuku (poprawka postawy łucznika, 3.12.2026): środek chwytu
+    w punkcie `chwyt` (osie modelu; od_barku=True — od lewego barku, inaczej od początku modelu), oś łuku wzdłuż `os`,
+    lico do `przod` (cięciwa po drugiej stronie). Korekta chwytu „luk” przesuwa łuk o ok. 0,33 studa od nadgarstka
+    i obraca go względem dłoni — stąd nadgarstek liczony z łuku, a nie odwrotnie (KW.luk ustawia nadgarstek).
+    biegun = kierunek łokcia. Gdy łapa nie sięga (bark → nadgarstek ponad 0,62), nadgarstek staje na granicy zasięgu."""
+    A = KM._n(os)
+    F = KM._n(tuple(przod[i] - KM._sk(przod, A) * A[i] for i in range(3)))
+    Rh = KM.mnoz(KM._kolumny(KM._kr(A, F), A, F), KM._tr(_r0_luku(p)))
+    g = KM.razy_wektor(Rh, chwyt_luku_w_dloni(p))
+    bark = KM._fk(p, pz)["LeftUpperArm"][1]
+    cel = tuple((bark[i] if od_barku else 0.0) + chwyt[i] - g[i] - bark[i] for i in range(3))
+    return KM._reka(p, pz, "Left", cel=cel, biegun=biegun, os=(Rh[0][1], Rh[1][1], Rh[2][1]),
+                    przod=(Rh[0][2], Rh[1][2], Rh[2][2]))
+
+
+def prawa_lapka(p, pz, cel, palce=(0, -1, 0), wnetrze=BOK, biegun=(-1, -1, 0), swiat=False):
+    """Prawa (pusta) łapka — lustro kot_mag._lapka: nadgarstek w `cel` (od prawego barku, osie modelu; swiat=True —
+    od początku modelu), palce w stronę `palce`, wnętrze łapki `wnetrze`. Łuk trzyma lewa łapa, więc prawa naciąga."""
+    if swiat:
+        bark = KM._fk(p, pz)["RightUpperArm"][1]
+        cel = tuple(cel[i] - bark[i] for i in range(3))
+    return KM._reka(p, pz, "Right", cel=cel, biegun=biegun, os=tuple(-v for v in palce), przod=wnetrze)
+
+
 def os_luku(p, kl, f):
     """(oś łuku, lico łuku, nadgarstek lewej łapy) w świecie modelu w klatce f klipu — do kontroli klipów łuku."""
     W = KM._fk(p, KM._poza_klatki(p, kl, f))
@@ -169,12 +212,14 @@ def z_lukiem(p, id_luku="zwiad_luk_z_wieszaka"):
     return q
 
 
-def spoczynek_i_chod(p, poza_bazowa, chod_dl=20, idle_dl=60, nazwy=("idle", "chod")):
+def spoczynek_i_chod(p, poza_bazowa, chod_dl=20, idle_dl=60, nazwy=("idle", "chod"), oddech=ODDECH, kroki=KROKI,
+                     klatka_idle=None, klatka_chodu=None):
     """Spoczynek (pętla 2 s, oddech Kota-Maga) na pozie bazowej klasy i chód (pętla, kroki Kota-Maga) z tym samym
     trzymaniem broni; poza bazowa = funkcja (p, nogi_proste) -> wynik KM._poza z ustawionymi łapami. nazwy = nazwy
-    klipów (spoczynek i chód z inną bronią, np. „idle_luk”, „chod_luk”)."""
-    petla(p.klip(nazwy[0], idle_dl, petla=True), poza_bazowa(p, False), ODDECH)
-    petla(p.klip(nazwy[1], chod_dl, petla=True), poza_bazowa(p, True), KROKI)
+    klipów (spoczynek i chód z inną bronią, np. „idle_luk”, „chod_luk”); oddech, kroki = własne drgania; klatka_* =
+    łapy w każdej klatce (petla, argument klatka)."""
+    petla(p.klip(nazwy[0], idle_dl, petla=True), poza_bazowa(p, False), oddech, klatka_idle)
+    petla(p.klip(nazwy[1], chod_dl, petla=True), poza_bazowa(p, True), kroki, klatka_chodu)
 
 
 def baza(p, klip="idle"):
@@ -285,6 +330,143 @@ def wypisz_kontrole(wynik):
     return zle
 
 
+# --------------------------------------------------------------- kontrola klipów łuku (postawa łucznika, 3.12.2026)
+KLIPY_LUKU = ("idle_luk", "chod_luk", "atak_luk", "strzal_luk")
+LUKI_PULI = ("zwiad_luk_z_wieszaka", "zwiad_luk_tropiciela")
+RASY_KONTROLI = ("golas", "czlowiek", "polbog", "goblin", "mroczny_elf", "elf", "ork")
+# włosy i wąsy są miękkie (warkocze elfa wiszą przed barkami, boczne pasma u mrocznego elfa) — wypisywane osobno
+MIEKKIE = ("Was", "Wlosy", "Warkocz", "Kosmyk", "Grzywka", "Kok", "Pasmo")
+
+
+def _punkty_glb(sciezka, krok=0.05):
+    """Wierzchołki siatki GLB (układ broni) + punkty co `krok` na długich krawędziach trójkątów (cięciwa łuku to
+    długi walec — same wierzchołki to tylko jej końce)."""
+    import json
+    import struct
+    import numpy as np
+    with open(sciezka, "rb") as f:
+        b = f.read()
+    n = struct.unpack("<I", b[12:16])[0]
+    j = json.loads(b[20:20 + n])
+    bin0 = 20 + n + 8
+
+    def dane(i, k):
+        a = j["accessors"][i]
+        bv = j["bufferViews"][a["bufferView"]]
+        o = bin0 + bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+        dt = np.dtype({5126: "<f4", 5125: "<u4", 5123: "<u2", 5121: "u1"}[a["componentType"]])
+        return np.frombuffer(b[o:o + dt.itemsize * a["count"] * k], dtype=dt).reshape(-1, k)
+    wyn = []
+    for m in j["meshes"]:
+        for pr in m["primitives"]:
+            P = dane(pr["attributes"]["POSITION"], 3).astype(float)
+            wyn.append(P)
+            if "indices" in pr:
+                I = dane(pr["indices"], 1).astype(int).reshape(-1, 3)
+                for a_, b_ in ((0, 1), (1, 2), (2, 0)):
+                    A, B = P[I[:, a_]], P[I[:, b_]]
+                    L = np.linalg.norm(B - A, axis=1)
+                    for A1, B1, L1 in zip(A[L > krok], B[L > krok], L[L > krok]):
+                        t = np.linspace(0, 1, int(np.ceil(L1 / krok)) + 1)[1:-1, None]
+                        wyn.append(A1 + (B1 - A1) * t)
+    P = np.concatenate(wyn)
+    _u, idx = np.unique(np.round(P / 0.03).astype(int), axis=0, return_index=True)
+    return P[np.sort(idx)]
+
+
+def _luk_na_postaci(p, id_):
+    """(kość, punkty łuku w układzie stawu kości) — łuk puli (bryły bronie_klas) albo łuk gładki z siatki GLB
+    (wynik/bronie_gladkie, korekta z bronie_gladkie: rodzaj „luk” albo własne pochylenie broni), jak w grze."""
+    import numpy as np
+    from swiat.postacie import chwyty as CH
+    if id_ in LUKI_PULI:
+        q = z_lukiem(p, id_)
+        br = [b for b in KM._bryly(q) if b["zrodlo"] == id_]
+        return br[0]["kosc"], np.concatenate([np.array(KM._siatka(b, 0.05)) for b in br])
+    from swiat.postacie import bronie_gladkie as BG
+    from swiat.postacie import pula_wojownika as PW
+    zaczep, pos, ob = BG.korekta(id_)
+    Rs, ts = PW._rama_korekty(p, zaczep, pos, ob)
+    return p.zaczepy[zaczep]["kosc"], _punkty_glb(os.path.join(BG.WYNIK, id_ + ".glb")) @ Rs.T + ts
+
+
+def kontrola_luku(modul, rasy=RASY_KONTROLI, luki=None, klipy_=KLIPY_LUKU, krok_klatek=1):
+    """Klipy łuku Kota-Zwiadowcy klatka po klatce na ciałach ras ze świata (i gołym ciele odniesienia): każdy łuk gry
+    (pula Lv 1–10 z bronie_klas i łuki gładkie Bagna i Dżungli z siatki GLB, z cięciwą) względem ciała (głowa, uszy,
+    tułów, nogi, ogon, prawa łapa), najniższy punkt łuku nad ziemią, łapy (przedramię i dłoń) względem ciała. Zwraca
+    {rasa: {klip: {"luk": (odstęp, bryła, łuk, klatka), "luk_miekkie": …, "ziemia": (y, łuk, klatka),
+    "lapy": (odstęp, łapa→bryła, klatka), "lapy_miekkie": …}}}; odstęp < 0 = wchodzi. Miękkie = włosy i wąsy."""
+    import copy
+    import numpy as np
+    from swiat.postacie import bronie_gladkie as BG
+    from swiat.postacie import pula_wojownika as PW
+    if luki is None:
+        luki = [i for i in BG.AKTORZY if BG.AKTORZY[i]["chwyt"] == "luk"] + list(LUKI_PULI)
+    odn = modul.odniesienie()
+    lewa = ("LeftUpperArm", "LeftLowerArm", "LeftHand")
+    prawa = ("RightUpperArm", "RightLowerArm", "RightHand")
+    wynik = {}
+    for rasa in rasy:
+        if rasa == "golas":
+            p = copy.deepcopy(odn)
+            p.zalozone = []
+        else:
+            p = na_rasie(rasa, "zwiadowca", odn)
+            p.zalozone = [z for z in p.zalozone if z[1] != ZACZEP_BRONI]
+        p._bryly = None
+        br = [b for b in KM._bryly(p) if b["zrodlo"] == "cialo"]
+        lp = {i: _luk_na_postaci(p, i) for i in luki}
+        lapy = {}
+        for b in br:
+            if b["kosc"] in ("LeftLowerArm", "LeftHand", "RightLowerArm", "RightHand"):
+                lapy.setdefault(b["kosc"], []).append(np.array(KM._siatka(b, 0.05)))
+        lapy = {k: np.concatenate(v) for k, v in lapy.items()}
+        wynik[rasa] = {}
+        for kl in p.klipy:
+            if kl.nazwa not in klipy_:
+                continue
+            r = {"luk": (9.0, "", "", -1), "luk_miekkie": (9.0, "", "", -1), "ziemia": (9.0, "", -1),
+                 "lapy": (9.0, "", -1), "lapy_miekkie": (9.0, "", -1)}
+            for f in range(0, kl.dlugosc + 1, krok_klatek):
+                W = {k: (np.asarray(v[0]), np.asarray(v[1])) for k, v in KM._fk(p, KM._poza_klatki(p, kl, f)).items()}
+
+                def odstep(S, b):
+                    Rk, tk = W[b["kosc"]]
+                    return float(PW._odleglosc(b, (S - tk) @ Rk).min())
+                for i, (kosc, P) in lp.items():
+                    S = P @ W[kosc][0].T + W[kosc][1]
+                    if S[:, 1].min() < r["ziemia"][0]:
+                        r["ziemia"] = (round(float(S[:, 1].min()), 3), i, f)
+                    for b in br:
+                        if b["kosc"] in lewa:
+                            continue
+                        od = odstep(S, b)
+                        klucz = "luk_miekkie" if b["n"].startswith(MIEKKIE) else "luk"
+                        if od < r[klucz][0]:
+                            r[klucz] = (round(od, 3), "%s (%s)" % (b["n"], b["kosc"]), i, f)
+                for kosc, P in lapy.items():
+                    S = P @ W[kosc][0].T + W[kosc][1]
+                    for b in br:
+                        if b["kosc"] in lewa + prawa or (kosc.startswith("Left") and b["kosc"].startswith("Right")):
+                            continue
+                        od = odstep(S, b)
+                        klucz = "lapy_miekkie" if b["n"].startswith(MIEKKIE) else "lapy"
+                        if od < r[klucz][0]:
+                            r[klucz] = (round(od, 3), "%s→%s (%s)" % (kosc, b["n"], b["kosc"]), f)
+            wynik[rasa][kl.nazwa] = r
+    return wynik
+
+
+def wypisz_kontrole_luku(wynik):
+    for rasa, kl in wynik.items():
+        print("=== ciało: %s" % rasa)
+        for nazwa, r in kl.items():
+            print("  %-10s łuk %+.2f %s %s kl.%d | włosy/wąsy %+.2f | ziemia %+.2f | łapy %+.2f %s kl.%d | "
+                  "łapy-włosy %+.2f" % (nazwa, r["luk"][0], r["luk"][2], r["luk"][1], r["luk"][3],
+                                        r["luk_miekkie"][0], r["ziemia"][0], r["lapy"][0], r["lapy"][1],
+                                        r["lapy"][2], r["lapy_miekkie"][0]))
+
+
 def chwile_sekundy(modul, p):
     """CHWILE modułu ({klip: klatka}) w sekundach — do opisu w README i raporcie."""
     fps = {k.nazwa: k.fps for k in p.klipy}
@@ -302,6 +484,11 @@ def glowna(modul):
     for x in b[:8]:
         print("  B", x)
     print("chwile (s):", chwile_sekundy(modul, p))
+    if "--kontrola-luku" in sys.argv:          # klipy łuku Zwiadowcy: każdy łuk gry na każdym ciele rasy
+        arg = sys.argv[1:]
+        rasy = arg[arg.index("--rasy") + 1].split(",") if "--rasy" in arg else RASY_KONTROLI
+        wypisz_kontrole_luku(kontrola_luku(modul, rasy=rasy))
+        return
     if "--kontrola" in sys.argv:
         # --rasy czlowiek,elf — ciała kotów ras z świata (koty_wg_rzutow: większa głowa, włosy); pozostałe argumenty
         # bez „--” — wybrane klipy

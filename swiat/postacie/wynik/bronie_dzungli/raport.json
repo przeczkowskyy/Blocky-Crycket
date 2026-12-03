@@ -1,0 +1,7929 @@
+{
+ "modul": "bronie_dzungli",
+ "modele": [
+  {
+   "id": "na_kocie_dzungla_maczeta_turysty",
+   "nazwa": "Kot — Maczeta Turysty",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "LowerTorso_Geo",
+     "kosc": "LowerTorso",
+     "trojkaty": 176,
+     "wierzcholki": 96,
+     "wymiary": [
+      1.3,
+      0.88,
+      1.155
+     ],
+     "min": [
+      -0.65,
+      0.12,
+      -0.66
+     ],
+     "max": [
+      0.65,
+      1.0,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "UpperTorso_Geo",
+     "kosc": "UpperTorso",
+     "trojkaty": 228,
+     "wierzcholki": 138,
+     "wymiary": [
+      1.36,
+      0.85,
+      1.0
+     ],
+     "min": [
+      -0.68,
+      1.0,
+      -0.505
+     ],
+     "max": [
+      0.68,
+      1.85,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "Head_Geo",
+     "kosc": "Head",
+     "trojkaty": 680,
+     "wierzcholki": 400,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ],
+     "min": [
+      -1.08,
+      1.85,
+      -0.74
+     ],
+     "max": [
+      1.08,
+      3.15,
+      0.825
+     ]
+    },
+    {
+     "nazwa": "LeftUpperArm_Geo",
+     "kosc": "LeftUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftLowerArm_Geo",
+     "kosc": "LeftLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftHand_Geo",
+     "kosc": "LeftHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      0.67,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      1.05,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftUpperLeg_Geo",
+     "kosc": "LeftUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      0.09,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      0.51,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "LeftLowerLeg_Geo",
+     "kosc": "LeftLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      0.1,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      0.5,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftFoot_Geo",
+     "kosc": "LeftFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      0.03,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      0.57,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "RightUpperArm_Geo",
+     "kosc": "RightUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightLowerArm_Geo",
+     "kosc": "RightLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightHand_Geo",
+     "kosc": "RightHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      -1.05,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      -0.67,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightUpperLeg_Geo",
+     "kosc": "RightUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      -0.51,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      -0.09,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "RightLowerLeg_Geo",
+     "kosc": "RightLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      -0.5,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      -0.1,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightFoot_Geo",
+     "kosc": "RightFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      -0.57,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      -0.03,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "LeftEar_Geo",
+     "kosc": "LeftEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      0.392,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      0.973,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "RightEar_Geo",
+     "kosc": "RightEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      -0.973,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      -0.392,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "Tail_Geo",
+     "kosc": "Tail",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.894,
+      0.32,
+      0.806
+     ],
+     "min": [
+      0.013,
+      0.08,
+      -1.205
+     ],
+     "max": [
+      0.907,
+      0.4,
+      -0.399
+     ]
+    },
+    {
+     "nazwa": "TailTip_Geo",
+     "kosc": "TailTip",
+     "trojkaty": 264,
+     "wierzcholki": 144,
+     "wymiary": [
+      0.627,
+      1.433,
+      0.728
+     ],
+     "min": [
+      0.429,
+      0.055,
+      -1.239
+     ],
+     "max": [
+      1.056,
+      1.488,
+      -0.511
+     ]
+    },
+    {
+     "nazwa": "dzungla_maczeta_turysty_Akc",
+     "kosc": "StaffPivot",
+     "trojkaty": 1344,
+     "wierzcholki": 758,
+     "wymiary": [
+      0.799,
+      2.509,
+      0.967
+     ],
+     "min": [
+      -1.334,
+      0.137,
+      -0.158
+     ],
+     "max": [
+      -0.535,
+      2.646,
+      0.809
+     ]
+    }
+   ],
+   "trojkaty_razem": 3876,
+   "tekstury": {
+    "rozmiar_px": 64,
+    "kolory_materialy": 27
+   },
+   "typ": "r15",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    2.18,
+    3.822,
+    2.096
+   ],
+   "wymiary_z_akcesoriami": [
+    2.424,
+    3.822,
+    2.096
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -1.334,
+     0.0,
+     -1.239
+    ],
+    [
+     1.09,
+     3.822,
+     0.857
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "HumanoidRootNode",
+    "LowerTorso",
+    "UpperTorso",
+    "Head",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "LeftEar",
+    "RightEar",
+    "Tail",
+    "TailTip",
+    "HatPivot",
+    "StaffPivot"
+   ],
+   "zaczepy": [
+    "FaceCenterAttachment",
+    "FaceFrontAttachment",
+    "HatAttachment",
+    "HairAttachment",
+    "NeckAttachment",
+    "BodyFrontAttachment",
+    "BodyBackAttachment",
+    "LeftCollarAttachment",
+    "RightCollarAttachment",
+    "WaistCenterAttachment",
+    "WaistFrontAttachment",
+    "WaistBackAttachment",
+    "LeftShoulderAttachment",
+    "LeftGripAttachment",
+    "LeftFootAttachment",
+    "RightShoulderAttachment",
+    "RightGripAttachment",
+    "RightFootAttachment",
+    "KapeluszAttachment",
+    "KosturAttachment"
+   ],
+   "znaczniki_att": [
+    "FaceCenter_Att",
+    "FaceFront_Att",
+    "Hat_Att",
+    "Hair_Att",
+    "Neck_Att",
+    "BodyFront_Att",
+    "BodyBack_Att",
+    "LeftCollar_Att",
+    "RightCollar_Att",
+    "WaistCenter_Att",
+    "WaistFront_Att",
+    "WaistBack_Att",
+    "LeftShoulder_Att",
+    "LeftGrip_Att",
+    "LeftFoot_Att",
+    "RightShoulder_Att",
+    "RightGrip_Att",
+    "RightFoot_Att",
+    "Kapelusz_Att",
+    "Kostur_Att",
+    "Root_Att"
+   ],
+   "klipy": [
+    {
+     "n": "idle",
+     "dlugosc": 60,
+     "fps": 30,
+     "sekundy": 2.0,
+     "petla": true
+    }
+   ],
+   "akcesoria": [
+    {
+     "id": "dzungla_maczeta_turysty",
+     "zaczep": "KosturAttachment",
+     "eksport": false
+    }
+   ],
+   "grupy_ciala": {
+    "Head": {
+     "trojkaty": 680,
+     "limit": 4000,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ]
+    },
+    "Torso": {
+     "trojkaty": 404,
+     "limit": 1750,
+     "wymiary": [
+      1.36,
+      1.73,
+      1.155
+     ]
+    },
+    "LeftArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "RightArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "LeftLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    },
+    "RightLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    }
+   },
+   "ostrzezenia": [
+    "ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)"
+   ]
+  },
+  {
+   "id": "na_kocie_dzungla_ananasowy_miecz",
+   "nazwa": "Kot — Ananasowy Miecz",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "LowerTorso_Geo",
+     "kosc": "LowerTorso",
+     "trojkaty": 176,
+     "wierzcholki": 96,
+     "wymiary": [
+      1.3,
+      0.88,
+      1.155
+     ],
+     "min": [
+      -0.65,
+      0.12,
+      -0.66
+     ],
+     "max": [
+      0.65,
+      1.0,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "UpperTorso_Geo",
+     "kosc": "UpperTorso",
+     "trojkaty": 228,
+     "wierzcholki": 138,
+     "wymiary": [
+      1.36,
+      0.85,
+      1.0
+     ],
+     "min": [
+      -0.68,
+      1.0,
+      -0.505
+     ],
+     "max": [
+      0.68,
+      1.85,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "Head_Geo",
+     "kosc": "Head",
+     "trojkaty": 680,
+     "wierzcholki": 400,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ],
+     "min": [
+      -1.08,
+      1.85,
+      -0.74
+     ],
+     "max": [
+      1.08,
+      3.15,
+      0.825
+     ]
+    },
+    {
+     "nazwa": "LeftUpperArm_Geo",
+     "kosc": "LeftUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftLowerArm_Geo",
+     "kosc": "LeftLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftHand_Geo",
+     "kosc": "LeftHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      0.67,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      1.05,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftUpperLeg_Geo",
+     "kosc": "LeftUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      0.09,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      0.51,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "LeftLowerLeg_Geo",
+     "kosc": "LeftLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      0.1,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      0.5,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftFoot_Geo",
+     "kosc": "LeftFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      0.03,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      0.57,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "RightUpperArm_Geo",
+     "kosc": "RightUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightLowerArm_Geo",
+     "kosc": "RightLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightHand_Geo",
+     "kosc": "RightHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      -1.05,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      -0.67,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightUpperLeg_Geo",
+     "kosc": "RightUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      -0.51,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      -0.09,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "RightLowerLeg_Geo",
+     "kosc": "RightLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      -0.5,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      -0.1,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightFoot_Geo",
+     "kosc": "RightFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      -0.57,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      -0.03,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "LeftEar_Geo",
+     "kosc": "LeftEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      0.392,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      0.973,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "RightEar_Geo",
+     "kosc": "RightEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      -0.973,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      -0.392,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "Tail_Geo",
+     "kosc": "Tail",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.894,
+      0.32,
+      0.806
+     ],
+     "min": [
+      0.013,
+      0.08,
+      -1.205
+     ],
+     "max": [
+      0.907,
+      0.4,
+      -0.399
+     ]
+    },
+    {
+     "nazwa": "TailTip_Geo",
+     "kosc": "TailTip",
+     "trojkaty": 264,
+     "wierzcholki": 144,
+     "wymiary": [
+      0.627,
+      1.433,
+      0.728
+     ],
+     "min": [
+      0.429,
+      0.055,
+      -1.239
+     ],
+     "max": [
+      1.056,
+      1.488,
+      -0.511
+     ]
+    },
+    {
+     "nazwa": "dzungla_ananasowy_miecz_Akc",
+     "kosc": "StaffPivot",
+     "trojkaty": 1120,
+     "wierzcholki": 650,
+     "wymiary": [
+      0.621,
+      2.32,
+      0.978
+     ],
+     "min": [
+      -1.357,
+      0.564,
+      -0.16
+     ],
+     "max": [
+      -0.736,
+      2.884,
+      0.818
+     ]
+    }
+   ],
+   "trojkaty_razem": 3652,
+   "tekstury": {
+    "rozmiar_px": 64,
+    "kolory_materialy": 21
+   },
+   "typ": "r15",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    2.18,
+    3.822,
+    2.096
+   ],
+   "wymiary_z_akcesoriami": [
+    2.447,
+    3.822,
+    2.096
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -1.357,
+     0.0,
+     -1.239
+    ],
+    [
+     1.09,
+     3.822,
+     0.857
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "HumanoidRootNode",
+    "LowerTorso",
+    "UpperTorso",
+    "Head",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "LeftEar",
+    "RightEar",
+    "Tail",
+    "TailTip",
+    "HatPivot",
+    "StaffPivot"
+   ],
+   "zaczepy": [
+    "FaceCenterAttachment",
+    "FaceFrontAttachment",
+    "HatAttachment",
+    "HairAttachment",
+    "NeckAttachment",
+    "BodyFrontAttachment",
+    "BodyBackAttachment",
+    "LeftCollarAttachment",
+    "RightCollarAttachment",
+    "WaistCenterAttachment",
+    "WaistFrontAttachment",
+    "WaistBackAttachment",
+    "LeftShoulderAttachment",
+    "LeftGripAttachment",
+    "LeftFootAttachment",
+    "RightShoulderAttachment",
+    "RightGripAttachment",
+    "RightFootAttachment",
+    "KapeluszAttachment",
+    "KosturAttachment"
+   ],
+   "znaczniki_att": [
+    "FaceCenter_Att",
+    "FaceFront_Att",
+    "Hat_Att",
+    "Hair_Att",
+    "Neck_Att",
+    "BodyFront_Att",
+    "BodyBack_Att",
+    "LeftCollar_Att",
+    "RightCollar_Att",
+    "WaistCenter_Att",
+    "WaistFront_Att",
+    "WaistBack_Att",
+    "LeftShoulder_Att",
+    "LeftGrip_Att",
+    "LeftFoot_Att",
+    "RightShoulder_Att",
+    "RightGrip_Att",
+    "RightFoot_Att",
+    "Kapelusz_Att",
+    "Kostur_Att",
+    "Root_Att"
+   ],
+   "klipy": [
+    {
+     "n": "idle",
+     "dlugosc": 60,
+     "fps": 30,
+     "sekundy": 2.0,
+     "petla": true
+    }
+   ],
+   "akcesoria": [
+    {
+     "id": "dzungla_ananasowy_miecz",
+     "zaczep": "KosturAttachment",
+     "eksport": false
+    }
+   ],
+   "grupy_ciala": {
+    "Head": {
+     "trojkaty": 680,
+     "limit": 4000,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ]
+    },
+    "Torso": {
+     "trojkaty": 404,
+     "limit": 1750,
+     "wymiary": [
+      1.36,
+      1.73,
+      1.155
+     ]
+    },
+    "LeftArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "RightArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "LeftLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    },
+    "RightLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    }
+   },
+   "ostrzezenia": [
+    "ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)"
+   ]
+  },
+  {
+   "id": "na_kocie_dzungla_pierzasta_szabla",
+   "nazwa": "Kot — Pierzasta Szabla",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "LowerTorso_Geo",
+     "kosc": "LowerTorso",
+     "trojkaty": 176,
+     "wierzcholki": 96,
+     "wymiary": [
+      1.3,
+      0.88,
+      1.155
+     ],
+     "min": [
+      -0.65,
+      0.12,
+      -0.66
+     ],
+     "max": [
+      0.65,
+      1.0,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "UpperTorso_Geo",
+     "kosc": "UpperTorso",
+     "trojkaty": 228,
+     "wierzcholki": 138,
+     "wymiary": [
+      1.36,
+      0.85,
+      1.0
+     ],
+     "min": [
+      -0.68,
+      1.0,
+      -0.505
+     ],
+     "max": [
+      0.68,
+      1.85,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "Head_Geo",
+     "kosc": "Head",
+     "trojkaty": 680,
+     "wierzcholki": 400,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ],
+     "min": [
+      -1.08,
+      1.85,
+      -0.74
+     ],
+     "max": [
+      1.08,
+      3.15,
+      0.825
+     ]
+    },
+    {
+     "nazwa": "LeftUpperArm_Geo",
+     "kosc": "LeftUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftLowerArm_Geo",
+     "kosc": "LeftLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftHand_Geo",
+     "kosc": "LeftHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      0.67,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      1.05,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftUpperLeg_Geo",
+     "kosc": "LeftUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      0.09,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      0.51,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "LeftLowerLeg_Geo",
+     "kosc": "LeftLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      0.1,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      0.5,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftFoot_Geo",
+     "kosc": "LeftFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      0.03,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      0.57,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "RightUpperArm_Geo",
+     "kosc": "RightUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightLowerArm_Geo",
+     "kosc": "RightLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightHand_Geo",
+     "kosc": "RightHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      -1.05,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      -0.67,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightUpperLeg_Geo",
+     "kosc": "RightUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      -0.51,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      -0.09,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "RightLowerLeg_Geo",
+     "kosc": "RightLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      -0.5,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      -0.1,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightFoot_Geo",
+     "kosc": "RightFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      -0.57,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      -0.03,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "LeftEar_Geo",
+     "kosc": "LeftEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      0.392,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      0.973,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "RightEar_Geo",
+     "kosc": "RightEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      -0.973,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      -0.392,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "Tail_Geo",
+     "kosc": "Tail",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.894,
+      0.32,
+      0.806
+     ],
+     "min": [
+      0.013,
+      0.08,
+      -1.205
+     ],
+     "max": [
+      0.907,
+      0.4,
+      -0.399
+     ]
+    },
+    {
+     "nazwa": "TailTip_Geo",
+     "kosc": "TailTip",
+     "trojkaty": 264,
+     "wierzcholki": 144,
+     "wymiary": [
+      0.627,
+      1.433,
+      0.728
+     ],
+     "min": [
+      0.429,
+      0.055,
+      -1.239
+     ],
+     "max": [
+      1.056,
+      1.488,
+      -0.511
+     ]
+    },
+    {
+     "nazwa": "dzungla_pierzasta_szabla_Akc",
+     "kosc": "StaffPivot",
+     "trojkaty": 1536,
+     "wierzcholki": 840,
+     "wymiary": [
+      1.122,
+      2.825,
+      0.797
+     ],
+     "min": [
+      -1.5,
+      -0.018,
+      -0.138
+     ],
+     "max": [
+      -0.378,
+      2.807,
+      0.659
+     ]
+    }
+   ],
+   "trojkaty_razem": 4068,
+   "tekstury": {
+    "rozmiar_px": 64,
+    "kolory_materialy": 23
+   },
+   "typ": "r15",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    2.18,
+    3.822,
+    2.096
+   ],
+   "wymiary_z_akcesoriami": [
+    2.59,
+    3.84,
+    2.096
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -1.5,
+     -0.018,
+     -1.239
+    ],
+    [
+     1.09,
+     3.822,
+     0.857
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "HumanoidRootNode",
+    "LowerTorso",
+    "UpperTorso",
+    "Head",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "LeftEar",
+    "RightEar",
+    "Tail",
+    "TailTip",
+    "HatPivot",
+    "StaffPivot"
+   ],
+   "zaczepy": [
+    "FaceCenterAttachment",
+    "FaceFrontAttachment",
+    "HatAttachment",
+    "HairAttachment",
+    "NeckAttachment",
+    "BodyFrontAttachment",
+    "BodyBackAttachment",
+    "LeftCollarAttachment",
+    "RightCollarAttachment",
+    "WaistCenterAttachment",
+    "WaistFrontAttachment",
+    "WaistBackAttachment",
+    "LeftShoulderAttachment",
+    "LeftGripAttachment",
+    "LeftFootAttachment",
+    "RightShoulderAttachment",
+    "RightGripAttachment",
+    "RightFootAttachment",
+    "KapeluszAttachment",
+    "KosturAttachment"
+   ],
+   "znaczniki_att": [
+    "FaceCenter_Att",
+    "FaceFront_Att",
+    "Hat_Att",
+    "Hair_Att",
+    "Neck_Att",
+    "BodyFront_Att",
+    "BodyBack_Att",
+    "LeftCollar_Att",
+    "RightCollar_Att",
+    "WaistCenter_Att",
+    "WaistFront_Att",
+    "WaistBack_Att",
+    "LeftShoulder_Att",
+    "LeftGrip_Att",
+    "LeftFoot_Att",
+    "RightShoulder_Att",
+    "RightGrip_Att",
+    "RightFoot_Att",
+    "Kapelusz_Att",
+    "Kostur_Att",
+    "Root_Att"
+   ],
+   "klipy": [
+    {
+     "n": "idle",
+     "dlugosc": 60,
+     "fps": 30,
+     "sekundy": 2.0,
+     "petla": true
+    }
+   ],
+   "akcesoria": [
+    {
+     "id": "dzungla_pierzasta_szabla",
+     "zaczep": "KosturAttachment",
+     "eksport": false
+    }
+   ],
+   "grupy_ciala": {
+    "Head": {
+     "trojkaty": 680,
+     "limit": 4000,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ]
+    },
+    "Torso": {
+     "trojkaty": 404,
+     "limit": 1750,
+     "wymiary": [
+      1.36,
+      1.73,
+      1.155
+     ]
+    },
+    "LeftArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "RightArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "LeftLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    },
+    "RightLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    }
+   },
+   "ostrzezenia": [
+    "ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)"
+   ]
+  },
+  {
+   "id": "na_kocie_dzungla_ostrze_slonca",
+   "nazwa": "Kot — Ostrze Słonecznego Kamienia",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "LowerTorso_Geo",
+     "kosc": "LowerTorso",
+     "trojkaty": 176,
+     "wierzcholki": 96,
+     "wymiary": [
+      1.3,
+      0.88,
+      1.155
+     ],
+     "min": [
+      -0.65,
+      0.12,
+      -0.66
+     ],
+     "max": [
+      0.65,
+      1.0,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "UpperTorso_Geo",
+     "kosc": "UpperTorso",
+     "trojkaty": 228,
+     "wierzcholki": 138,
+     "wymiary": [
+      1.36,
+      0.85,
+      1.0
+     ],
+     "min": [
+      -0.68,
+      1.0,
+      -0.505
+     ],
+     "max": [
+      0.68,
+      1.85,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "Head_Geo",
+     "kosc": "Head",
+     "trojkaty": 680,
+     "wierzcholki": 400,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ],
+     "min": [
+      -1.08,
+      1.85,
+      -0.74
+     ],
+     "max": [
+      1.08,
+      3.15,
+      0.825
+     ]
+    },
+    {
+     "nazwa": "LeftUpperArm_Geo",
+     "kosc": "LeftUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftLowerArm_Geo",
+     "kosc": "LeftLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftHand_Geo",
+     "kosc": "LeftHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      0.67,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      1.05,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftUpperLeg_Geo",
+     "kosc": "LeftUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      0.09,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      0.51,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "LeftLowerLeg_Geo",
+     "kosc": "LeftLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      0.1,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      0.5,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftFoot_Geo",
+     "kosc": "LeftFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      0.03,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      0.57,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "RightUpperArm_Geo",
+     "kosc": "RightUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightLowerArm_Geo",
+     "kosc": "RightLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightHand_Geo",
+     "kosc": "RightHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      -1.05,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      -0.67,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightUpperLeg_Geo",
+     "kosc": "RightUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      -0.51,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      -0.09,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "RightLowerLeg_Geo",
+     "kosc": "RightLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      -0.5,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      -0.1,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightFoot_Geo",
+     "kosc": "RightFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      -0.57,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      -0.03,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "LeftEar_Geo",
+     "kosc": "LeftEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      0.392,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      0.973,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "RightEar_Geo",
+     "kosc": "RightEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      -0.973,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      -0.392,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "Tail_Geo",
+     "kosc": "Tail",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.894,
+      0.32,
+      0.806
+     ],
+     "min": [
+      0.013,
+      0.08,
+      -1.205
+     ],
+     "max": [
+      0.907,
+      0.4,
+      -0.399
+     ]
+    },
+    {
+     "nazwa": "TailTip_Geo",
+     "kosc": "TailTip",
+     "trojkaty": 264,
+     "wierzcholki": 144,
+     "wymiary": [
+      0.627,
+      1.433,
+      0.728
+     ],
+     "min": [
+      0.429,
+      0.055,
+      -1.239
+     ],
+     "max": [
+      1.056,
+      1.488,
+      -0.511
+     ]
+    },
+    {
+     "nazwa": "dzungla_ostrze_slonca_Akc",
+     "kosc": "StaffPivot",
+     "trojkaty": 1284,
+     "wierzcholki": 724,
+     "wymiary": [
+      0.676,
+      2.608,
+      1.041
+     ],
+     "min": [
+      -1.37,
+      0.372,
+      -0.182
+     ],
+     "max": [
+      -0.694,
+      2.98,
+      0.859
+     ]
+    }
+   ],
+   "trojkaty_razem": 3816,
+   "tekstury": {
+    "rozmiar_px": 64,
+    "kolory_materialy": 21
+   },
+   "typ": "r15",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    2.18,
+    3.822,
+    2.096
+   ],
+   "wymiary_z_akcesoriami": [
+    2.46,
+    3.822,
+    2.098
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -1.37,
+     0.0,
+     -1.239
+    ],
+    [
+     1.09,
+     3.822,
+     0.859
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "HumanoidRootNode",
+    "LowerTorso",
+    "UpperTorso",
+    "Head",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "LeftEar",
+    "RightEar",
+    "Tail",
+    "TailTip",
+    "HatPivot",
+    "StaffPivot"
+   ],
+   "zaczepy": [
+    "FaceCenterAttachment",
+    "FaceFrontAttachment",
+    "HatAttachment",
+    "HairAttachment",
+    "NeckAttachment",
+    "BodyFrontAttachment",
+    "BodyBackAttachment",
+    "LeftCollarAttachment",
+    "RightCollarAttachment",
+    "WaistCenterAttachment",
+    "WaistFrontAttachment",
+    "WaistBackAttachment",
+    "LeftShoulderAttachment",
+    "LeftGripAttachment",
+    "LeftFootAttachment",
+    "RightShoulderAttachment",
+    "RightGripAttachment",
+    "RightFootAttachment",
+    "KapeluszAttachment",
+    "KosturAttachment"
+   ],
+   "znaczniki_att": [
+    "FaceCenter_Att",
+    "FaceFront_Att",
+    "Hat_Att",
+    "Hair_Att",
+    "Neck_Att",
+    "BodyFront_Att",
+    "BodyBack_Att",
+    "LeftCollar_Att",
+    "RightCollar_Att",
+    "WaistCenter_Att",
+    "WaistFront_Att",
+    "WaistBack_Att",
+    "LeftShoulder_Att",
+    "LeftGrip_Att",
+    "LeftFoot_Att",
+    "RightShoulder_Att",
+    "RightGrip_Att",
+    "RightFoot_Att",
+    "Kapelusz_Att",
+    "Kostur_Att",
+    "Root_Att"
+   ],
+   "klipy": [
+    {
+     "n": "idle",
+     "dlugosc": 60,
+     "fps": 30,
+     "sekundy": 2.0,
+     "petla": true
+    }
+   ],
+   "akcesoria": [
+    {
+     "id": "dzungla_ostrze_slonca",
+     "zaczep": "KosturAttachment",
+     "eksport": false
+    }
+   ],
+   "grupy_ciala": {
+    "Head": {
+     "trojkaty": 680,
+     "limit": 4000,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ]
+    },
+    "Torso": {
+     "trojkaty": 404,
+     "limit": 1750,
+     "wymiary": [
+      1.36,
+      1.73,
+      1.155
+     ]
+    },
+    "LeftArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "RightArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "LeftLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    },
+    "RightLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    }
+   },
+   "ostrzezenia": [
+    "ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)"
+   ]
+  },
+  {
+   "id": "na_kocie_dzungla_luk_z_mapa",
+   "nazwa": "Kot — Łuk z Mapą Skarbów",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "LowerTorso_Geo",
+     "kosc": "LowerTorso",
+     "trojkaty": 176,
+     "wierzcholki": 96,
+     "wymiary": [
+      1.3,
+      0.88,
+      1.155
+     ],
+     "min": [
+      -0.65,
+      0.12,
+      -0.66
+     ],
+     "max": [
+      0.65,
+      1.0,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "UpperTorso_Geo",
+     "kosc": "UpperTorso",
+     "trojkaty": 228,
+     "wierzcholki": 138,
+     "wymiary": [
+      1.36,
+      0.85,
+      1.0
+     ],
+     "min": [
+      -0.68,
+      1.0,
+      -0.505
+     ],
+     "max": [
+      0.68,
+      1.85,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "Head_Geo",
+     "kosc": "Head",
+     "trojkaty": 680,
+     "wierzcholki": 400,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ],
+     "min": [
+      -1.08,
+      1.85,
+      -0.74
+     ],
+     "max": [
+      1.08,
+      3.15,
+      0.825
+     ]
+    },
+    {
+     "nazwa": "LeftUpperArm_Geo",
+     "kosc": "LeftUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftLowerArm_Geo",
+     "kosc": "LeftLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftHand_Geo",
+     "kosc": "LeftHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      0.67,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      1.05,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftUpperLeg_Geo",
+     "kosc": "LeftUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      0.09,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      0.51,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "LeftLowerLeg_Geo",
+     "kosc": "LeftLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      0.1,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      0.5,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftFoot_Geo",
+     "kosc": "LeftFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      0.03,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      0.57,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "RightUpperArm_Geo",
+     "kosc": "RightUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightLowerArm_Geo",
+     "kosc": "RightLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightHand_Geo",
+     "kosc": "RightHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      -1.05,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      -0.67,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightUpperLeg_Geo",
+     "kosc": "RightUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      -0.51,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      -0.09,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "RightLowerLeg_Geo",
+     "kosc": "RightLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      -0.5,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      -0.1,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightFoot_Geo",
+     "kosc": "RightFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      -0.57,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      -0.03,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "LeftEar_Geo",
+     "kosc": "LeftEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      0.392,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      0.973,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "RightEar_Geo",
+     "kosc": "RightEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      -0.973,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      -0.392,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "Tail_Geo",
+     "kosc": "Tail",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.894,
+      0.32,
+      0.806
+     ],
+     "min": [
+      0.013,
+      0.08,
+      -1.205
+     ],
+     "max": [
+      0.907,
+      0.4,
+      -0.399
+     ]
+    },
+    {
+     "nazwa": "TailTip_Geo",
+     "kosc": "TailTip",
+     "trojkaty": 264,
+     "wierzcholki": 144,
+     "wymiary": [
+      0.627,
+      1.433,
+      0.728
+     ],
+     "min": [
+      0.429,
+      0.055,
+      -1.239
+     ],
+     "max": [
+      1.056,
+      1.488,
+      -0.511
+     ]
+    },
+    {
+     "nazwa": "dzungla_luk_z_mapa_Akc",
+     "kosc": "LeftHand",
+     "trojkaty": 1556,
+     "wierzcholki": 862,
+     "wymiary": [
+      1.054,
+      1.118,
+      1.181
+     ],
+     "min": [
+      0.685,
+      0.573,
+      -0.363
+     ],
+     "max": [
+      1.739,
+      1.691,
+      0.818
+     ]
+    }
+   ],
+   "trojkaty_razem": 4088,
+   "tekstury": {
+    "rozmiar_px": 64,
+    "kolory_materialy": 20
+   },
+   "typ": "r15",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    2.18,
+    3.822,
+    2.096
+   ],
+   "wymiary_z_akcesoriami": [
+    2.829,
+    3.822,
+    2.096
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -1.09,
+     0.0,
+     -1.239
+    ],
+    [
+     1.739,
+     3.822,
+     0.857
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "HumanoidRootNode",
+    "LowerTorso",
+    "UpperTorso",
+    "Head",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "LeftEar",
+    "RightEar",
+    "Tail",
+    "TailTip",
+    "HatPivot",
+    "StaffPivot"
+   ],
+   "zaczepy": [
+    "FaceCenterAttachment",
+    "FaceFrontAttachment",
+    "HatAttachment",
+    "HairAttachment",
+    "NeckAttachment",
+    "BodyFrontAttachment",
+    "BodyBackAttachment",
+    "LeftCollarAttachment",
+    "RightCollarAttachment",
+    "WaistCenterAttachment",
+    "WaistFrontAttachment",
+    "WaistBackAttachment",
+    "LeftShoulderAttachment",
+    "LeftGripAttachment",
+    "LeftFootAttachment",
+    "RightShoulderAttachment",
+    "RightGripAttachment",
+    "RightFootAttachment",
+    "KapeluszAttachment",
+    "KosturAttachment"
+   ],
+   "znaczniki_att": [
+    "FaceCenter_Att",
+    "FaceFront_Att",
+    "Hat_Att",
+    "Hair_Att",
+    "Neck_Att",
+    "BodyFront_Att",
+    "BodyBack_Att",
+    "LeftCollar_Att",
+    "RightCollar_Att",
+    "WaistCenter_Att",
+    "WaistFront_Att",
+    "WaistBack_Att",
+    "LeftShoulder_Att",
+    "LeftGrip_Att",
+    "LeftFoot_Att",
+    "RightShoulder_Att",
+    "RightGrip_Att",
+    "RightFoot_Att",
+    "Kapelusz_Att",
+    "Kostur_Att",
+    "Root_Att"
+   ],
+   "klipy": [
+    {
+     "n": "idle",
+     "dlugosc": 60,
+     "fps": 30,
+     "sekundy": 2.0,
+     "petla": true
+    }
+   ],
+   "akcesoria": [
+    {
+     "id": "dzungla_luk_z_mapa",
+     "zaczep": "LeftGripAttachment",
+     "eksport": false
+    }
+   ],
+   "grupy_ciala": {
+    "Head": {
+     "trojkaty": 680,
+     "limit": 4000,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ]
+    },
+    "Torso": {
+     "trojkaty": 404,
+     "limit": 1750,
+     "wymiary": [
+      1.36,
+      1.73,
+      1.155
+     ]
+    },
+    "LeftArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "RightArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "LeftLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    },
+    "RightLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    }
+   },
+   "ostrzezenia": [
+    "ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)"
+   ]
+  },
+  {
+   "id": "na_kocie_dzungla_bananowy_luk",
+   "nazwa": "Kot — Bananowy Łuk",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "LowerTorso_Geo",
+     "kosc": "LowerTorso",
+     "trojkaty": 176,
+     "wierzcholki": 96,
+     "wymiary": [
+      1.3,
+      0.88,
+      1.155
+     ],
+     "min": [
+      -0.65,
+      0.12,
+      -0.66
+     ],
+     "max": [
+      0.65,
+      1.0,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "UpperTorso_Geo",
+     "kosc": "UpperTorso",
+     "trojkaty": 228,
+     "wierzcholki": 138,
+     "wymiary": [
+      1.36,
+      0.85,
+      1.0
+     ],
+     "min": [
+      -0.68,
+      1.0,
+      -0.505
+     ],
+     "max": [
+      0.68,
+      1.85,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "Head_Geo",
+     "kosc": "Head",
+     "trojkaty": 680,
+     "wierzcholki": 400,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ],
+     "min": [
+      -1.08,
+      1.85,
+      -0.74
+     ],
+     "max": [
+      1.08,
+      3.15,
+      0.825
+     ]
+    },
+    {
+     "nazwa": "LeftUpperArm_Geo",
+     "kosc": "LeftUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftLowerArm_Geo",
+     "kosc": "LeftLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftHand_Geo",
+     "kosc": "LeftHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      0.67,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      1.05,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftUpperLeg_Geo",
+     "kosc": "LeftUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      0.09,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      0.51,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "LeftLowerLeg_Geo",
+     "kosc": "LeftLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      0.1,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      0.5,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftFoot_Geo",
+     "kosc": "LeftFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      0.03,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      0.57,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "RightUpperArm_Geo",
+     "kosc": "RightUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightLowerArm_Geo",
+     "kosc": "RightLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightHand_Geo",
+     "kosc": "RightHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      -1.05,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      -0.67,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightUpperLeg_Geo",
+     "kosc": "RightUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      -0.51,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      -0.09,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "RightLowerLeg_Geo",
+     "kosc": "RightLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      -0.5,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      -0.1,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightFoot_Geo",
+     "kosc": "RightFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      -0.57,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      -0.03,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "LeftEar_Geo",
+     "kosc": "LeftEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      0.392,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      0.973,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "RightEar_Geo",
+     "kosc": "RightEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      -0.973,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      -0.392,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "Tail_Geo",
+     "kosc": "Tail",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.894,
+      0.32,
+      0.806
+     ],
+     "min": [
+      0.013,
+      0.08,
+      -1.205
+     ],
+     "max": [
+      0.907,
+      0.4,
+      -0.399
+     ]
+    },
+    {
+     "nazwa": "TailTip_Geo",
+     "kosc": "TailTip",
+     "trojkaty": 264,
+     "wierzcholki": 144,
+     "wymiary": [
+      0.627,
+      1.433,
+      0.728
+     ],
+     "min": [
+      0.429,
+      0.055,
+      -1.239
+     ],
+     "max": [
+      1.056,
+      1.488,
+      -0.511
+     ]
+    },
+    {
+     "nazwa": "dzungla_bananowy_luk_Akc",
+     "kosc": "LeftHand",
+     "trojkaty": 1572,
+     "wierzcholki": 842,
+     "wymiary": [
+      0.934,
+      1.023,
+      1.068
+     ],
+     "min": [
+      0.856,
+      0.703,
+      -0.312
+     ],
+     "max": [
+      1.79,
+      1.726,
+      0.756
+     ]
+    }
+   ],
+   "trojkaty_razem": 4104,
+   "tekstury": {
+    "rozmiar_px": 64,
+    "kolory_materialy": 17
+   },
+   "typ": "r15",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    2.18,
+    3.822,
+    2.096
+   ],
+   "wymiary_z_akcesoriami": [
+    2.88,
+    3.822,
+    2.096
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -1.09,
+     0.0,
+     -1.239
+    ],
+    [
+     1.79,
+     3.822,
+     0.857
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "HumanoidRootNode",
+    "LowerTorso",
+    "UpperTorso",
+    "Head",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "LeftEar",
+    "RightEar",
+    "Tail",
+    "TailTip",
+    "HatPivot",
+    "StaffPivot"
+   ],
+   "zaczepy": [
+    "FaceCenterAttachment",
+    "FaceFrontAttachment",
+    "HatAttachment",
+    "HairAttachment",
+    "NeckAttachment",
+    "BodyFrontAttachment",
+    "BodyBackAttachment",
+    "LeftCollarAttachment",
+    "RightCollarAttachment",
+    "WaistCenterAttachment",
+    "WaistFrontAttachment",
+    "WaistBackAttachment",
+    "LeftShoulderAttachment",
+    "LeftGripAttachment",
+    "LeftFootAttachment",
+    "RightShoulderAttachment",
+    "RightGripAttachment",
+    "RightFootAttachment",
+    "KapeluszAttachment",
+    "KosturAttachment"
+   ],
+   "znaczniki_att": [
+    "FaceCenter_Att",
+    "FaceFront_Att",
+    "Hat_Att",
+    "Hair_Att",
+    "Neck_Att",
+    "BodyFront_Att",
+    "BodyBack_Att",
+    "LeftCollar_Att",
+    "RightCollar_Att",
+    "WaistCenter_Att",
+    "WaistFront_Att",
+    "WaistBack_Att",
+    "LeftShoulder_Att",
+    "LeftGrip_Att",
+    "LeftFoot_Att",
+    "RightShoulder_Att",
+    "RightGrip_Att",
+    "RightFoot_Att",
+    "Kapelusz_Att",
+    "Kostur_Att",
+    "Root_Att"
+   ],
+   "klipy": [
+    {
+     "n": "idle",
+     "dlugosc": 60,
+     "fps": 30,
+     "sekundy": 2.0,
+     "petla": true
+    }
+   ],
+   "akcesoria": [
+    {
+     "id": "dzungla_bananowy_luk",
+     "zaczep": "LeftGripAttachment",
+     "eksport": false
+    }
+   ],
+   "grupy_ciala": {
+    "Head": {
+     "trojkaty": 680,
+     "limit": 4000,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ]
+    },
+    "Torso": {
+     "trojkaty": 404,
+     "limit": 1750,
+     "wymiary": [
+      1.36,
+      1.73,
+      1.155
+     ]
+    },
+    "LeftArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "RightArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "LeftLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    },
+    "RightLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    }
+   },
+   "ostrzezenia": [
+    "ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)"
+   ]
+  },
+  {
+   "id": "na_kocie_dzungla_teczowy_luk",
+   "nazwa": "Kot — Tęczowy Łuk",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "LowerTorso_Geo",
+     "kosc": "LowerTorso",
+     "trojkaty": 176,
+     "wierzcholki": 96,
+     "wymiary": [
+      1.3,
+      0.88,
+      1.155
+     ],
+     "min": [
+      -0.65,
+      0.12,
+      -0.66
+     ],
+     "max": [
+      0.65,
+      1.0,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "UpperTorso_Geo",
+     "kosc": "UpperTorso",
+     "trojkaty": 228,
+     "wierzcholki": 138,
+     "wymiary": [
+      1.36,
+      0.85,
+      1.0
+     ],
+     "min": [
+      -0.68,
+      1.0,
+      -0.505
+     ],
+     "max": [
+      0.68,
+      1.85,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "Head_Geo",
+     "kosc": "Head",
+     "trojkaty": 680,
+     "wierzcholki": 400,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ],
+     "min": [
+      -1.08,
+      1.85,
+      -0.74
+     ],
+     "max": [
+      1.08,
+      3.15,
+      0.825
+     ]
+    },
+    {
+     "nazwa": "LeftUpperArm_Geo",
+     "kosc": "LeftUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftLowerArm_Geo",
+     "kosc": "LeftLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftHand_Geo",
+     "kosc": "LeftHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      0.67,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      1.05,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftUpperLeg_Geo",
+     "kosc": "LeftUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      0.09,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      0.51,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "LeftLowerLeg_Geo",
+     "kosc": "LeftLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      0.1,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      0.5,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftFoot_Geo",
+     "kosc": "LeftFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      0.03,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      0.57,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "RightUpperArm_Geo",
+     "kosc": "RightUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightLowerArm_Geo",
+     "kosc": "RightLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightHand_Geo",
+     "kosc": "RightHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      -1.05,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      -0.67,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightUpperLeg_Geo",
+     "kosc": "RightUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      -0.51,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      -0.09,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "RightLowerLeg_Geo",
+     "kosc": "RightLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      -0.5,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      -0.1,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightFoot_Geo",
+     "kosc": "RightFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      -0.57,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      -0.03,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "LeftEar_Geo",
+     "kosc": "LeftEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      0.392,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      0.973,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "RightEar_Geo",
+     "kosc": "RightEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      -0.973,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      -0.392,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "Tail_Geo",
+     "kosc": "Tail",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.894,
+      0.32,
+      0.806
+     ],
+     "min": [
+      0.013,
+      0.08,
+      -1.205
+     ],
+     "max": [
+      0.907,
+      0.4,
+      -0.399
+     ]
+    },
+    {
+     "nazwa": "TailTip_Geo",
+     "kosc": "TailTip",
+     "trojkaty": 264,
+     "wierzcholki": 144,
+     "wymiary": [
+      0.627,
+      1.433,
+      0.728
+     ],
+     "min": [
+      0.429,
+      0.055,
+      -1.239
+     ],
+     "max": [
+      1.056,
+      1.488,
+      -0.511
+     ]
+    },
+    {
+     "nazwa": "dzungla_teczowy_luk_Akc",
+     "kosc": "LeftHand",
+     "trojkaty": 1624,
+     "wierzcholki": 882,
+     "wymiary": [
+      0.983,
+      1.078,
+      1.285
+     ],
+     "min": [
+      0.689,
+      0.555,
+      -0.403
+     ],
+     "max": [
+      1.672,
+      1.633,
+      0.882
+     ]
+    }
+   ],
+   "trojkaty_razem": 4156,
+   "tekstury": {
+    "rozmiar_px": 64,
+    "kolory_materialy": 21
+   },
+   "typ": "r15",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    2.18,
+    3.822,
+    2.096
+   ],
+   "wymiary_z_akcesoriami": [
+    2.762,
+    3.822,
+    2.121
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -1.09,
+     0.0,
+     -1.239
+    ],
+    [
+     1.672,
+     3.822,
+     0.882
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "HumanoidRootNode",
+    "LowerTorso",
+    "UpperTorso",
+    "Head",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "LeftEar",
+    "RightEar",
+    "Tail",
+    "TailTip",
+    "HatPivot",
+    "StaffPivot"
+   ],
+   "zaczepy": [
+    "FaceCenterAttachment",
+    "FaceFrontAttachment",
+    "HatAttachment",
+    "HairAttachment",
+    "NeckAttachment",
+    "BodyFrontAttachment",
+    "BodyBackAttachment",
+    "LeftCollarAttachment",
+    "RightCollarAttachment",
+    "WaistCenterAttachment",
+    "WaistFrontAttachment",
+    "WaistBackAttachment",
+    "LeftShoulderAttachment",
+    "LeftGripAttachment",
+    "LeftFootAttachment",
+    "RightShoulderAttachment",
+    "RightGripAttachment",
+    "RightFootAttachment",
+    "KapeluszAttachment",
+    "KosturAttachment"
+   ],
+   "znaczniki_att": [
+    "FaceCenter_Att",
+    "FaceFront_Att",
+    "Hat_Att",
+    "Hair_Att",
+    "Neck_Att",
+    "BodyFront_Att",
+    "BodyBack_Att",
+    "LeftCollar_Att",
+    "RightCollar_Att",
+    "WaistCenter_Att",
+    "WaistFront_Att",
+    "WaistBack_Att",
+    "LeftShoulder_Att",
+    "LeftGrip_Att",
+    "LeftFoot_Att",
+    "RightShoulder_Att",
+    "RightGrip_Att",
+    "RightFoot_Att",
+    "Kapelusz_Att",
+    "Kostur_Att",
+    "Root_Att"
+   ],
+   "klipy": [
+    {
+     "n": "idle",
+     "dlugosc": 60,
+     "fps": 30,
+     "sekundy": 2.0,
+     "petla": true
+    }
+   ],
+   "akcesoria": [
+    {
+     "id": "dzungla_teczowy_luk",
+     "zaczep": "LeftGripAttachment",
+     "eksport": false
+    }
+   ],
+   "grupy_ciala": {
+    "Head": {
+     "trojkaty": 680,
+     "limit": 4000,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ]
+    },
+    "Torso": {
+     "trojkaty": 404,
+     "limit": 1750,
+     "wymiary": [
+      1.36,
+      1.73,
+      1.155
+     ]
+    },
+    "LeftArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "RightArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "LeftLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    },
+    "RightLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    }
+   },
+   "ostrzezenia": [
+    "ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)"
+   ]
+  },
+  {
+   "id": "na_kocie_dzungla_luk_jaguara",
+   "nazwa": "Kot — Łuk Jaguara",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "LowerTorso_Geo",
+     "kosc": "LowerTorso",
+     "trojkaty": 176,
+     "wierzcholki": 96,
+     "wymiary": [
+      1.3,
+      0.88,
+      1.155
+     ],
+     "min": [
+      -0.65,
+      0.12,
+      -0.66
+     ],
+     "max": [
+      0.65,
+      1.0,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "UpperTorso_Geo",
+     "kosc": "UpperTorso",
+     "trojkaty": 228,
+     "wierzcholki": 138,
+     "wymiary": [
+      1.36,
+      0.85,
+      1.0
+     ],
+     "min": [
+      -0.68,
+      1.0,
+      -0.505
+     ],
+     "max": [
+      0.68,
+      1.85,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "Head_Geo",
+     "kosc": "Head",
+     "trojkaty": 680,
+     "wierzcholki": 400,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ],
+     "min": [
+      -1.08,
+      1.85,
+      -0.74
+     ],
+     "max": [
+      1.08,
+      3.15,
+      0.825
+     ]
+    },
+    {
+     "nazwa": "LeftUpperArm_Geo",
+     "kosc": "LeftUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftLowerArm_Geo",
+     "kosc": "LeftLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftHand_Geo",
+     "kosc": "LeftHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      0.67,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      1.05,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftUpperLeg_Geo",
+     "kosc": "LeftUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      0.09,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      0.51,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "LeftLowerLeg_Geo",
+     "kosc": "LeftLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      0.1,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      0.5,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftFoot_Geo",
+     "kosc": "LeftFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      0.03,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      0.57,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "RightUpperArm_Geo",
+     "kosc": "RightUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightLowerArm_Geo",
+     "kosc": "RightLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightHand_Geo",
+     "kosc": "RightHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      -1.05,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      -0.67,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightUpperLeg_Geo",
+     "kosc": "RightUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      -0.51,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      -0.09,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "RightLowerLeg_Geo",
+     "kosc": "RightLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      -0.5,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      -0.1,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightFoot_Geo",
+     "kosc": "RightFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      -0.57,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      -0.03,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "LeftEar_Geo",
+     "kosc": "LeftEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      0.392,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      0.973,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "RightEar_Geo",
+     "kosc": "RightEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      -0.973,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      -0.392,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "Tail_Geo",
+     "kosc": "Tail",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.894,
+      0.32,
+      0.806
+     ],
+     "min": [
+      0.013,
+      0.08,
+      -1.205
+     ],
+     "max": [
+      0.907,
+      0.4,
+      -0.399
+     ]
+    },
+    {
+     "nazwa": "TailTip_Geo",
+     "kosc": "TailTip",
+     "trojkaty": 264,
+     "wierzcholki": 144,
+     "wymiary": [
+      0.627,
+      1.433,
+      0.728
+     ],
+     "min": [
+      0.429,
+      0.055,
+      -1.239
+     ],
+     "max": [
+      1.056,
+      1.488,
+      -0.511
+     ]
+    },
+    {
+     "nazwa": "dzungla_luk_jaguara_Akc",
+     "kosc": "LeftHand",
+     "trojkaty": 1688,
+     "wierzcholki": 932,
+     "wymiary": [
+      0.949,
+      1.068,
+      1.268
+     ],
+     "min": [
+      0.827,
+      0.668,
+      -0.404
+     ],
+     "max": [
+      1.776,
+      1.736,
+      0.864
+     ]
+    }
+   ],
+   "trojkaty_razem": 4220,
+   "tekstury": {
+    "rozmiar_px": 64,
+    "kolory_materialy": 18
+   },
+   "typ": "r15",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    2.18,
+    3.822,
+    2.096
+   ],
+   "wymiary_z_akcesoriami": [
+    2.866,
+    3.822,
+    2.103
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -1.09,
+     0.0,
+     -1.239
+    ],
+    [
+     1.776,
+     3.822,
+     0.864
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "HumanoidRootNode",
+    "LowerTorso",
+    "UpperTorso",
+    "Head",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "LeftEar",
+    "RightEar",
+    "Tail",
+    "TailTip",
+    "HatPivot",
+    "StaffPivot"
+   ],
+   "zaczepy": [
+    "FaceCenterAttachment",
+    "FaceFrontAttachment",
+    "HatAttachment",
+    "HairAttachment",
+    "NeckAttachment",
+    "BodyFrontAttachment",
+    "BodyBackAttachment",
+    "LeftCollarAttachment",
+    "RightCollarAttachment",
+    "WaistCenterAttachment",
+    "WaistFrontAttachment",
+    "WaistBackAttachment",
+    "LeftShoulderAttachment",
+    "LeftGripAttachment",
+    "LeftFootAttachment",
+    "RightShoulderAttachment",
+    "RightGripAttachment",
+    "RightFootAttachment",
+    "KapeluszAttachment",
+    "KosturAttachment"
+   ],
+   "znaczniki_att": [
+    "FaceCenter_Att",
+    "FaceFront_Att",
+    "Hat_Att",
+    "Hair_Att",
+    "Neck_Att",
+    "BodyFront_Att",
+    "BodyBack_Att",
+    "LeftCollar_Att",
+    "RightCollar_Att",
+    "WaistCenter_Att",
+    "WaistFront_Att",
+    "WaistBack_Att",
+    "LeftShoulder_Att",
+    "LeftGrip_Att",
+    "LeftFoot_Att",
+    "RightShoulder_Att",
+    "RightGrip_Att",
+    "RightFoot_Att",
+    "Kapelusz_Att",
+    "Kostur_Att",
+    "Root_Att"
+   ],
+   "klipy": [
+    {
+     "n": "idle",
+     "dlugosc": 60,
+     "fps": 30,
+     "sekundy": 2.0,
+     "petla": true
+    }
+   ],
+   "akcesoria": [
+    {
+     "id": "dzungla_luk_jaguara",
+     "zaczep": "LeftGripAttachment",
+     "eksport": false
+    }
+   ],
+   "grupy_ciala": {
+    "Head": {
+     "trojkaty": 680,
+     "limit": 4000,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ]
+    },
+    "Torso": {
+     "trojkaty": 404,
+     "limit": 1750,
+     "wymiary": [
+      1.36,
+      1.73,
+      1.155
+     ]
+    },
+    "LeftArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "RightArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "LeftLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    },
+    "RightLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    }
+   },
+   "ostrzezenia": [
+    "ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)"
+   ]
+  },
+  {
+   "id": "na_kocie_dzungla_kij_do_selfie",
+   "nazwa": "Kot — Kij do Selfie",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "LowerTorso_Geo",
+     "kosc": "LowerTorso",
+     "trojkaty": 176,
+     "wierzcholki": 96,
+     "wymiary": [
+      1.3,
+      0.88,
+      1.155
+     ],
+     "min": [
+      -0.65,
+      0.12,
+      -0.66
+     ],
+     "max": [
+      0.65,
+      1.0,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "UpperTorso_Geo",
+     "kosc": "UpperTorso",
+     "trojkaty": 228,
+     "wierzcholki": 138,
+     "wymiary": [
+      1.36,
+      0.85,
+      1.0
+     ],
+     "min": [
+      -0.68,
+      1.0,
+      -0.505
+     ],
+     "max": [
+      0.68,
+      1.85,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "Head_Geo",
+     "kosc": "Head",
+     "trojkaty": 680,
+     "wierzcholki": 400,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ],
+     "min": [
+      -1.08,
+      1.85,
+      -0.74
+     ],
+     "max": [
+      1.08,
+      3.15,
+      0.825
+     ]
+    },
+    {
+     "nazwa": "LeftUpperArm_Geo",
+     "kosc": "LeftUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftLowerArm_Geo",
+     "kosc": "LeftLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftHand_Geo",
+     "kosc": "LeftHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      0.67,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      1.05,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftUpperLeg_Geo",
+     "kosc": "LeftUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      0.09,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      0.51,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "LeftLowerLeg_Geo",
+     "kosc": "LeftLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      0.1,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      0.5,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftFoot_Geo",
+     "kosc": "LeftFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      0.03,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      0.57,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "RightUpperArm_Geo",
+     "kosc": "RightUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightLowerArm_Geo",
+     "kosc": "RightLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightHand_Geo",
+     "kosc": "RightHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      -1.05,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      -0.67,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightUpperLeg_Geo",
+     "kosc": "RightUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      -0.51,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      -0.09,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "RightLowerLeg_Geo",
+     "kosc": "RightLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      -0.5,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      -0.1,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightFoot_Geo",
+     "kosc": "RightFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      -0.57,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      -0.03,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "LeftEar_Geo",
+     "kosc": "LeftEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      0.392,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      0.973,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "RightEar_Geo",
+     "kosc": "RightEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      -0.973,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      -0.392,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "Tail_Geo",
+     "kosc": "Tail",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.894,
+      0.32,
+      0.806
+     ],
+     "min": [
+      0.013,
+      0.08,
+      -1.205
+     ],
+     "max": [
+      0.907,
+      0.4,
+      -0.399
+     ]
+    },
+    {
+     "nazwa": "TailTip_Geo",
+     "kosc": "TailTip",
+     "trojkaty": 264,
+     "wierzcholki": 144,
+     "wymiary": [
+      0.627,
+      1.433,
+      0.728
+     ],
+     "min": [
+      0.429,
+      0.055,
+      -1.239
+     ],
+     "max": [
+      1.056,
+      1.488,
+      -0.511
+     ]
+    },
+    {
+     "nazwa": "dzungla_kij_do_selfie_Akc",
+     "kosc": "StaffPivot",
+     "trojkaty": 1236,
+     "wierzcholki": 672,
+     "wymiary": [
+      0.676,
+      3.717,
+      0.24
+     ],
+     "min": [
+      -1.496,
+      0.044,
+      -0.055
+     ],
+     "max": [
+      -0.82,
+      3.761,
+      0.185
+     ]
+    }
+   ],
+   "trojkaty_razem": 3768,
+   "tekstury": {
+    "rozmiar_px": 64,
+    "kolory_materialy": 20
+   },
+   "typ": "r15",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    2.18,
+    3.822,
+    2.096
+   ],
+   "wymiary_z_akcesoriami": [
+    2.586,
+    3.822,
+    2.096
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -1.496,
+     0.0,
+     -1.239
+    ],
+    [
+     1.09,
+     3.822,
+     0.857
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "HumanoidRootNode",
+    "LowerTorso",
+    "UpperTorso",
+    "Head",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "LeftEar",
+    "RightEar",
+    "Tail",
+    "TailTip",
+    "HatPivot",
+    "StaffPivot"
+   ],
+   "zaczepy": [
+    "FaceCenterAttachment",
+    "FaceFrontAttachment",
+    "HatAttachment",
+    "HairAttachment",
+    "NeckAttachment",
+    "BodyFrontAttachment",
+    "BodyBackAttachment",
+    "LeftCollarAttachment",
+    "RightCollarAttachment",
+    "WaistCenterAttachment",
+    "WaistFrontAttachment",
+    "WaistBackAttachment",
+    "LeftShoulderAttachment",
+    "LeftGripAttachment",
+    "LeftFootAttachment",
+    "RightShoulderAttachment",
+    "RightGripAttachment",
+    "RightFootAttachment",
+    "KapeluszAttachment",
+    "KosturAttachment"
+   ],
+   "znaczniki_att": [
+    "FaceCenter_Att",
+    "FaceFront_Att",
+    "Hat_Att",
+    "Hair_Att",
+    "Neck_Att",
+    "BodyFront_Att",
+    "BodyBack_Att",
+    "LeftCollar_Att",
+    "RightCollar_Att",
+    "WaistCenter_Att",
+    "WaistFront_Att",
+    "WaistBack_Att",
+    "LeftShoulder_Att",
+    "LeftGrip_Att",
+    "LeftFoot_Att",
+    "RightShoulder_Att",
+    "RightGrip_Att",
+    "RightFoot_Att",
+    "Kapelusz_Att",
+    "Kostur_Att",
+    "Root_Att"
+   ],
+   "klipy": [
+    {
+     "n": "idle",
+     "dlugosc": 60,
+     "fps": 30,
+     "sekundy": 2.0,
+     "petla": true
+    }
+   ],
+   "akcesoria": [
+    {
+     "id": "dzungla_kij_do_selfie",
+     "zaczep": "KosturAttachment",
+     "eksport": false
+    }
+   ],
+   "grupy_ciala": {
+    "Head": {
+     "trojkaty": 680,
+     "limit": 4000,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ]
+    },
+    "Torso": {
+     "trojkaty": 404,
+     "limit": 1750,
+     "wymiary": [
+      1.36,
+      1.73,
+      1.155
+     ]
+    },
+    "LeftArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "RightArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "LeftLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    },
+    "RightLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    }
+   },
+   "ostrzezenia": [
+    "ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)"
+   ]
+  },
+  {
+   "id": "na_kocie_dzungla_kokosowa_laska",
+   "nazwa": "Kot — Kokosowa Laska",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "LowerTorso_Geo",
+     "kosc": "LowerTorso",
+     "trojkaty": 176,
+     "wierzcholki": 96,
+     "wymiary": [
+      1.3,
+      0.88,
+      1.155
+     ],
+     "min": [
+      -0.65,
+      0.12,
+      -0.66
+     ],
+     "max": [
+      0.65,
+      1.0,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "UpperTorso_Geo",
+     "kosc": "UpperTorso",
+     "trojkaty": 228,
+     "wierzcholki": 138,
+     "wymiary": [
+      1.36,
+      0.85,
+      1.0
+     ],
+     "min": [
+      -0.68,
+      1.0,
+      -0.505
+     ],
+     "max": [
+      0.68,
+      1.85,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "Head_Geo",
+     "kosc": "Head",
+     "trojkaty": 680,
+     "wierzcholki": 400,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ],
+     "min": [
+      -1.08,
+      1.85,
+      -0.74
+     ],
+     "max": [
+      1.08,
+      3.15,
+      0.825
+     ]
+    },
+    {
+     "nazwa": "LeftUpperArm_Geo",
+     "kosc": "LeftUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftLowerArm_Geo",
+     "kosc": "LeftLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftHand_Geo",
+     "kosc": "LeftHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      0.67,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      1.05,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftUpperLeg_Geo",
+     "kosc": "LeftUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      0.09,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      0.51,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "LeftLowerLeg_Geo",
+     "kosc": "LeftLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      0.1,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      0.5,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftFoot_Geo",
+     "kosc": "LeftFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      0.03,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      0.57,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "RightUpperArm_Geo",
+     "kosc": "RightUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightLowerArm_Geo",
+     "kosc": "RightLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightHand_Geo",
+     "kosc": "RightHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      -1.05,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      -0.67,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightUpperLeg_Geo",
+     "kosc": "RightUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      -0.51,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      -0.09,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "RightLowerLeg_Geo",
+     "kosc": "RightLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      -0.5,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      -0.1,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightFoot_Geo",
+     "kosc": "RightFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      -0.57,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      -0.03,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "LeftEar_Geo",
+     "kosc": "LeftEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      0.392,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      0.973,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "RightEar_Geo",
+     "kosc": "RightEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      -0.973,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      -0.392,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "Tail_Geo",
+     "kosc": "Tail",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.894,
+      0.32,
+      0.806
+     ],
+     "min": [
+      0.013,
+      0.08,
+      -1.205
+     ],
+     "max": [
+      0.907,
+      0.4,
+      -0.399
+     ]
+    },
+    {
+     "nazwa": "TailTip_Geo",
+     "kosc": "TailTip",
+     "trojkaty": 264,
+     "wierzcholki": 144,
+     "wymiary": [
+      0.627,
+      1.433,
+      0.728
+     ],
+     "min": [
+      0.429,
+      0.055,
+      -1.239
+     ],
+     "max": [
+      1.056,
+      1.488,
+      -0.511
+     ]
+    },
+    {
+     "nazwa": "dzungla_kokosowa_laska_Akc",
+     "kosc": "StaffPivot",
+     "trojkaty": 1296,
+     "wierzcholki": 704,
+     "wymiary": [
+      0.597,
+      3.221,
+      0.574
+     ],
+     "min": [
+      -1.417,
+      0.072,
+      -0.257
+     ],
+     "max": [
+      -0.82,
+      3.293,
+      0.317
+     ]
+    }
+   ],
+   "trojkaty_razem": 3828,
+   "tekstury": {
+    "rozmiar_px": 64,
+    "kolory_materialy": 17
+   },
+   "typ": "r15",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    2.18,
+    3.822,
+    2.096
+   ],
+   "wymiary_z_akcesoriami": [
+    2.507,
+    3.822,
+    2.096
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -1.417,
+     0.0,
+     -1.239
+    ],
+    [
+     1.09,
+     3.822,
+     0.857
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "HumanoidRootNode",
+    "LowerTorso",
+    "UpperTorso",
+    "Head",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "LeftEar",
+    "RightEar",
+    "Tail",
+    "TailTip",
+    "HatPivot",
+    "StaffPivot"
+   ],
+   "zaczepy": [
+    "FaceCenterAttachment",
+    "FaceFrontAttachment",
+    "HatAttachment",
+    "HairAttachment",
+    "NeckAttachment",
+    "BodyFrontAttachment",
+    "BodyBackAttachment",
+    "LeftCollarAttachment",
+    "RightCollarAttachment",
+    "WaistCenterAttachment",
+    "WaistFrontAttachment",
+    "WaistBackAttachment",
+    "LeftShoulderAttachment",
+    "LeftGripAttachment",
+    "LeftFootAttachment",
+    "RightShoulderAttachment",
+    "RightGripAttachment",
+    "RightFootAttachment",
+    "KapeluszAttachment",
+    "KosturAttachment"
+   ],
+   "znaczniki_att": [
+    "FaceCenter_Att",
+    "FaceFront_Att",
+    "Hat_Att",
+    "Hair_Att",
+    "Neck_Att",
+    "BodyFront_Att",
+    "BodyBack_Att",
+    "LeftCollar_Att",
+    "RightCollar_Att",
+    "WaistCenter_Att",
+    "WaistFront_Att",
+    "WaistBack_Att",
+    "LeftShoulder_Att",
+    "LeftGrip_Att",
+    "LeftFoot_Att",
+    "RightShoulder_Att",
+    "RightGrip_Att",
+    "RightFoot_Att",
+    "Kapelusz_Att",
+    "Kostur_Att",
+    "Root_Att"
+   ],
+   "klipy": [
+    {
+     "n": "idle",
+     "dlugosc": 60,
+     "fps": 30,
+     "sekundy": 2.0,
+     "petla": true
+    }
+   ],
+   "akcesoria": [
+    {
+     "id": "dzungla_kokosowa_laska",
+     "zaczep": "KosturAttachment",
+     "eksport": false
+    }
+   ],
+   "grupy_ciala": {
+    "Head": {
+     "trojkaty": 680,
+     "limit": 4000,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ]
+    },
+    "Torso": {
+     "trojkaty": 404,
+     "limit": 1750,
+     "wymiary": [
+      1.36,
+      1.73,
+      1.155
+     ]
+    },
+    "LeftArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "RightArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "LeftLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    },
+    "RightLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    }
+   },
+   "ostrzezenia": [
+    "ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)"
+   ]
+  },
+  {
+   "id": "na_kocie_dzungla_papuzi_kostur",
+   "nazwa": "Kot — Papuzi Kostur",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "LowerTorso_Geo",
+     "kosc": "LowerTorso",
+     "trojkaty": 176,
+     "wierzcholki": 96,
+     "wymiary": [
+      1.3,
+      0.88,
+      1.155
+     ],
+     "min": [
+      -0.65,
+      0.12,
+      -0.66
+     ],
+     "max": [
+      0.65,
+      1.0,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "UpperTorso_Geo",
+     "kosc": "UpperTorso",
+     "trojkaty": 228,
+     "wierzcholki": 138,
+     "wymiary": [
+      1.36,
+      0.85,
+      1.0
+     ],
+     "min": [
+      -0.68,
+      1.0,
+      -0.505
+     ],
+     "max": [
+      0.68,
+      1.85,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "Head_Geo",
+     "kosc": "Head",
+     "trojkaty": 680,
+     "wierzcholki": 400,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ],
+     "min": [
+      -1.08,
+      1.85,
+      -0.74
+     ],
+     "max": [
+      1.08,
+      3.15,
+      0.825
+     ]
+    },
+    {
+     "nazwa": "LeftUpperArm_Geo",
+     "kosc": "LeftUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftLowerArm_Geo",
+     "kosc": "LeftLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftHand_Geo",
+     "kosc": "LeftHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      0.67,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      1.05,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftUpperLeg_Geo",
+     "kosc": "LeftUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      0.09,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      0.51,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "LeftLowerLeg_Geo",
+     "kosc": "LeftLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      0.1,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      0.5,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftFoot_Geo",
+     "kosc": "LeftFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      0.03,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      0.57,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "RightUpperArm_Geo",
+     "kosc": "RightUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightLowerArm_Geo",
+     "kosc": "RightLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightHand_Geo",
+     "kosc": "RightHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      -1.05,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      -0.67,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightUpperLeg_Geo",
+     "kosc": "RightUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      -0.51,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      -0.09,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "RightLowerLeg_Geo",
+     "kosc": "RightLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      -0.5,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      -0.1,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightFoot_Geo",
+     "kosc": "RightFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      -0.57,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      -0.03,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "LeftEar_Geo",
+     "kosc": "LeftEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      0.392,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      0.973,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "RightEar_Geo",
+     "kosc": "RightEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      -0.973,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      -0.392,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "Tail_Geo",
+     "kosc": "Tail",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.894,
+      0.32,
+      0.806
+     ],
+     "min": [
+      0.013,
+      0.08,
+      -1.205
+     ],
+     "max": [
+      0.907,
+      0.4,
+      -0.399
+     ]
+    },
+    {
+     "nazwa": "TailTip_Geo",
+     "kosc": "TailTip",
+     "trojkaty": 264,
+     "wierzcholki": 144,
+     "wymiary": [
+      0.627,
+      1.433,
+      0.728
+     ],
+     "min": [
+      0.429,
+      0.055,
+      -1.239
+     ],
+     "max": [
+      1.056,
+      1.488,
+      -0.511
+     ]
+    },
+    {
+     "nazwa": "dzungla_papuzi_kostur_Akc",
+     "kosc": "StaffPivot",
+     "trojkaty": 2700,
+     "wierzcholki": 1470,
+     "wymiary": [
+      0.777,
+      3.408,
+      0.235
+     ],
+     "min": [
+      -1.555,
+      0.072,
+      -0.07
+     ],
+     "max": [
+      -0.778,
+      3.48,
+      0.165
+     ]
+    }
+   ],
+   "trojkaty_razem": 5232,
+   "tekstury": {
+    "rozmiar_px": 64,
+    "kolory_materialy": 21
+   },
+   "typ": "r15",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    2.18,
+    3.822,
+    2.096
+   ],
+   "wymiary_z_akcesoriami": [
+    2.645,
+    3.822,
+    2.096
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -1.555,
+     0.0,
+     -1.239
+    ],
+    [
+     1.09,
+     3.822,
+     0.857
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "HumanoidRootNode",
+    "LowerTorso",
+    "UpperTorso",
+    "Head",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "LeftEar",
+    "RightEar",
+    "Tail",
+    "TailTip",
+    "HatPivot",
+    "StaffPivot"
+   ],
+   "zaczepy": [
+    "FaceCenterAttachment",
+    "FaceFrontAttachment",
+    "HatAttachment",
+    "HairAttachment",
+    "NeckAttachment",
+    "BodyFrontAttachment",
+    "BodyBackAttachment",
+    "LeftCollarAttachment",
+    "RightCollarAttachment",
+    "WaistCenterAttachment",
+    "WaistFrontAttachment",
+    "WaistBackAttachment",
+    "LeftShoulderAttachment",
+    "LeftGripAttachment",
+    "LeftFootAttachment",
+    "RightShoulderAttachment",
+    "RightGripAttachment",
+    "RightFootAttachment",
+    "KapeluszAttachment",
+    "KosturAttachment"
+   ],
+   "znaczniki_att": [
+    "FaceCenter_Att",
+    "FaceFront_Att",
+    "Hat_Att",
+    "Hair_Att",
+    "Neck_Att",
+    "BodyFront_Att",
+    "BodyBack_Att",
+    "LeftCollar_Att",
+    "RightCollar_Att",
+    "WaistCenter_Att",
+    "WaistFront_Att",
+    "WaistBack_Att",
+    "LeftShoulder_Att",
+    "LeftGrip_Att",
+    "LeftFoot_Att",
+    "RightShoulder_Att",
+    "RightGrip_Att",
+    "RightFoot_Att",
+    "Kapelusz_Att",
+    "Kostur_Att",
+    "Root_Att"
+   ],
+   "klipy": [
+    {
+     "n": "idle",
+     "dlugosc": 60,
+     "fps": 30,
+     "sekundy": 2.0,
+     "petla": true
+    }
+   ],
+   "akcesoria": [
+    {
+     "id": "dzungla_papuzi_kostur",
+     "zaczep": "KosturAttachment",
+     "eksport": false
+    }
+   ],
+   "grupy_ciala": {
+    "Head": {
+     "trojkaty": 680,
+     "limit": 4000,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ]
+    },
+    "Torso": {
+     "trojkaty": 404,
+     "limit": 1750,
+     "wymiary": [
+      1.36,
+      1.73,
+      1.155
+     ]
+    },
+    "LeftArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "RightArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "LeftLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    },
+    "RightLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    }
+   },
+   "ostrzezenia": [
+    "ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)"
+   ]
+  },
+  {
+   "id": "na_kocie_dzungla_kostur_slonca",
+   "nazwa": "Kot — Kostur Złotego Słońca",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "LowerTorso_Geo",
+     "kosc": "LowerTorso",
+     "trojkaty": 176,
+     "wierzcholki": 96,
+     "wymiary": [
+      1.3,
+      0.88,
+      1.155
+     ],
+     "min": [
+      -0.65,
+      0.12,
+      -0.66
+     ],
+     "max": [
+      0.65,
+      1.0,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "UpperTorso_Geo",
+     "kosc": "UpperTorso",
+     "trojkaty": 228,
+     "wierzcholki": 138,
+     "wymiary": [
+      1.36,
+      0.85,
+      1.0
+     ],
+     "min": [
+      -0.68,
+      1.0,
+      -0.505
+     ],
+     "max": [
+      0.68,
+      1.85,
+      0.495
+     ]
+    },
+    {
+     "nazwa": "Head_Geo",
+     "kosc": "Head",
+     "trojkaty": 680,
+     "wierzcholki": 400,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ],
+     "min": [
+      -1.08,
+      1.85,
+      -0.74
+     ],
+     "max": [
+      1.08,
+      3.15,
+      0.825
+     ]
+    },
+    {
+     "nazwa": "LeftUpperArm_Geo",
+     "kosc": "LeftUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftLowerArm_Geo",
+     "kosc": "LeftLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      0.63,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      1.09,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "LeftHand_Geo",
+     "kosc": "LeftHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      0.67,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      1.05,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftUpperLeg_Geo",
+     "kosc": "LeftUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      0.09,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      0.51,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "LeftLowerLeg_Geo",
+     "kosc": "LeftLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      0.1,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      0.5,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "LeftFoot_Geo",
+     "kosc": "LeftFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      0.03,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      0.57,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "RightUpperArm_Geo",
+     "kosc": "RightUpperArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.42,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.43,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.85,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightLowerArm_Geo",
+     "kosc": "RightLowerArm",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.46,
+      0.36,
+      0.46
+     ],
+     "min": [
+      -1.09,
+      1.07,
+      -0.23
+     ],
+     "max": [
+      -0.63,
+      1.43,
+      0.23
+     ]
+    },
+    {
+     "nazwa": "RightHand_Geo",
+     "kosc": "RightHand",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.38,
+      0.32,
+      0.39
+     ],
+     "min": [
+      -1.05,
+      0.72,
+      -0.19
+     ],
+     "max": [
+      -0.67,
+      1.04,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightUpperLeg_Geo",
+     "kosc": "RightUpperLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.42,
+      0.3,
+      0.42
+     ],
+     "min": [
+      -0.51,
+      0.45,
+      -0.21
+     ],
+     "max": [
+      -0.09,
+      0.75,
+      0.21
+     ]
+    },
+    {
+     "nazwa": "RightLowerLeg_Geo",
+     "kosc": "RightLowerLeg",
+     "trojkaty": 44,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "min": [
+      -0.5,
+      0.165,
+      -0.2
+     ],
+     "max": [
+      -0.1,
+      0.465,
+      0.2
+     ]
+    },
+    {
+     "nazwa": "RightFoot_Geo",
+     "kosc": "RightFoot",
+     "trojkaty": 156,
+     "wierzcholki": 88,
+     "wymiary": [
+      0.54,
+      0.18,
+      1.082
+     ],
+     "min": [
+      -0.57,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      -0.03,
+      0.18,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "LeftEar_Geo",
+     "kosc": "LeftEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      0.392,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      0.973,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "RightEar_Geo",
+     "kosc": "RightEar",
+     "trojkaty": 40,
+     "wierzcholki": 24,
+     "wymiary": [
+      0.581,
+      0.69,
+      0.343
+     ],
+     "min": [
+      -0.973,
+      3.132,
+      -0.203
+     ],
+     "max": [
+      -0.392,
+      3.822,
+      0.14
+     ]
+    },
+    {
+     "nazwa": "Tail_Geo",
+     "kosc": "Tail",
+     "trojkaty": 88,
+     "wierzcholki": 48,
+     "wymiary": [
+      0.894,
+      0.32,
+      0.806
+     ],
+     "min": [
+      0.013,
+      0.08,
+      -1.205
+     ],
+     "max": [
+      0.907,
+      0.4,
+      -0.399
+     ]
+    },
+    {
+     "nazwa": "TailTip_Geo",
+     "kosc": "TailTip",
+     "trojkaty": 264,
+     "wierzcholki": 144,
+     "wymiary": [
+      0.627,
+      1.433,
+      0.728
+     ],
+     "min": [
+      0.429,
+      0.055,
+      -1.239
+     ],
+     "max": [
+      1.056,
+      1.488,
+      -0.511
+     ]
+    },
+    {
+     "nazwa": "dzungla_kostur_slonca_Akc",
+     "kosc": "StaffPivot",
+     "trojkaty": 1616,
+     "wierzcholki": 874,
+     "wymiary": [
+      0.916,
+      3.456,
+      0.45
+     ],
+     "min": [
+      -1.619,
+      0.034,
+      -0.195
+     ],
+     "max": [
+      -0.703,
+      3.49,
+      0.255
+     ]
+    }
+   ],
+   "trojkaty_razem": 4148,
+   "tekstury": {
+    "rozmiar_px": 64,
+    "kolory_materialy": 17
+   },
+   "typ": "r15",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    2.18,
+    3.822,
+    2.096
+   ],
+   "wymiary_z_akcesoriami": [
+    2.709,
+    3.822,
+    2.096
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -1.619,
+     0.0,
+     -1.239
+    ],
+    [
+     1.09,
+     3.822,
+     0.857
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "HumanoidRootNode",
+    "LowerTorso",
+    "UpperTorso",
+    "Head",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "LeftEar",
+    "RightEar",
+    "Tail",
+    "TailTip",
+    "HatPivot",
+    "StaffPivot"
+   ],
+   "zaczepy": [
+    "FaceCenterAttachment",
+    "FaceFrontAttachment",
+    "HatAttachment",
+    "HairAttachment",
+    "NeckAttachment",
+    "BodyFrontAttachment",
+    "BodyBackAttachment",
+    "LeftCollarAttachment",
+    "RightCollarAttachment",
+    "WaistCenterAttachment",
+    "WaistFrontAttachment",
+    "WaistBackAttachment",
+    "LeftShoulderAttachment",
+    "LeftGripAttachment",
+    "LeftFootAttachment",
+    "RightShoulderAttachment",
+    "RightGripAttachment",
+    "RightFootAttachment",
+    "KapeluszAttachment",
+    "KosturAttachment"
+   ],
+   "znaczniki_att": [
+    "FaceCenter_Att",
+    "FaceFront_Att",
+    "Hat_Att",
+    "Hair_Att",
+    "Neck_Att",
+    "BodyFront_Att",
+    "BodyBack_Att",
+    "LeftCollar_Att",
+    "RightCollar_Att",
+    "WaistCenter_Att",
+    "WaistFront_Att",
+    "WaistBack_Att",
+    "LeftShoulder_Att",
+    "LeftGrip_Att",
+    "LeftFoot_Att",
+    "RightShoulder_Att",
+    "RightGrip_Att",
+    "RightFoot_Att",
+    "Kapelusz_Att",
+    "Kostur_Att",
+    "Root_Att"
+   ],
+   "klipy": [
+    {
+     "n": "idle",
+     "dlugosc": 60,
+     "fps": 30,
+     "sekundy": 2.0,
+     "petla": true
+    }
+   ],
+   "akcesoria": [
+    {
+     "id": "dzungla_kostur_slonca",
+     "zaczep": "KosturAttachment",
+     "eksport": false
+    }
+   ],
+   "grupy_ciala": {
+    "Head": {
+     "trojkaty": 680,
+     "limit": 4000,
+     "wymiary": [
+      2.16,
+      1.3,
+      1.565
+     ]
+    },
+    "Torso": {
+     "trojkaty": 404,
+     "limit": 1750,
+     "wymiary": [
+      1.36,
+      1.73,
+      1.155
+     ]
+    },
+    "LeftArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "RightArm": {
+     "trojkaty": 264,
+     "limit": 1248,
+     "wymiary": [
+      0.46,
+      1.13,
+      0.46
+     ]
+    },
+    "LeftLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    },
+    "RightLeg": {
+     "trojkaty": 244,
+     "limit": 1248,
+     "wymiary": [
+      0.54,
+      0.75,
+      1.082
+     ]
+    }
+   },
+   "ostrzezenia": [
+    "ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)"
+   ]
+  },
+  {
+   "id": "dzungla_maczeta_turysty",
+   "nazwa": "Maczeta Turysty",
+   "rodzaj": "akcesorium",
+   "siatki": [
+    {
+     "nazwa": "dzungla_maczeta_turysty",
+     "kosc": null,
+     "trojkaty": 1344,
+     "wierzcholki": 758,
+     "wymiary": [
+      0.845,
+      2.638,
+      0.187
+     ],
+     "min": [
+      -0.445,
+      -0.808,
+      -0.083
+     ],
+     "max": [
+      0.4,
+      1.83,
+      0.104
+     ]
+    }
+   ],
+   "trojkaty_razem": 1344,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 16
+   },
+   "zaczep": "RightGripAttachment",
+   "typ_roblox": "Bron",
+   "zakres_od_zaczepu": [
+    [
+     -0.445,
+     -0.808,
+     -0.083
+    ],
+    [
+     0.4,
+     1.83,
+     0.104
+    ]
+   ],
+   "srodek_skrzynki_od_zaczepu": [
+    -0.022,
+    0.511,
+    0.01
+   ],
+   "ostrzezenia": []
+  },
+  {
+   "id": "dzungla_ananasowy_miecz",
+   "nazwa": "Ananasowy Miecz",
+   "rodzaj": "akcesorium",
+   "siatki": [
+    {
+     "nazwa": "dzungla_ananasowy_miecz",
+     "kosc": null,
+     "trojkaty": 1120,
+     "wierzcholki": 650,
+     "wymiary": [
+      0.474,
+      2.48,
+      0.509
+     ],
+     "min": [
+      -0.231,
+      -0.38,
+      -0.29
+     ],
+     "max": [
+      0.243,
+      2.1,
+      0.219
+     ]
+    }
+   ],
+   "trojkaty_razem": 1120,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 10
+   },
+   "zaczep": "RightGripAttachment",
+   "typ_roblox": "Bron",
+   "zakres_od_zaczepu": [
+    [
+     -0.231,
+     -0.38,
+     -0.29
+    ],
+    [
+     0.243,
+     2.1,
+     0.219
+    ]
+   ],
+   "srodek_skrzynki_od_zaczepu": [
+    0.006,
+    0.86,
+    -0.035
+   ],
+   "ostrzezenia": []
+  },
+  {
+   "id": "dzungla_pierzasta_szabla",
+   "nazwa": "Pierzasta Szabla",
+   "rodzaj": "akcesorium",
+   "siatki": [
+    {
+     "nazwa": "dzungla_pierzasta_szabla",
+     "kosc": null,
+     "trojkaty": 1536,
+     "wierzcholki": 840,
+     "wymiary": [
+      0.975,
+      2.907,
+      0.2
+     ],
+     "min": [
+      -0.296,
+      -0.926,
+      -0.078
+     ],
+     "max": [
+      0.679,
+      1.981,
+      0.122
+     ]
+    }
+   ],
+   "trojkaty_razem": 1536,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 12
+   },
+   "zaczep": "RightGripAttachment",
+   "typ_roblox": "Bron",
+   "zakres_od_zaczepu": [
+    [
+     -0.296,
+     -0.926,
+     -0.078
+    ],
+    [
+     0.679,
+     1.981,
+     0.122
+    ]
+   ],
+   "srodek_skrzynki_od_zaczepu": [
+    0.192,
+    0.528,
+    0.022
+   ],
+   "ostrzezenia": []
+  },
+  {
+   "id": "dzungla_ostrze_slonca",
+   "nazwa": "Ostrze Słonecznego Kamienia",
+   "rodzaj": "akcesorium",
+   "siatki": [
+    {
+     "nazwa": "dzungla_ostrze_slonca",
+     "kosc": null,
+     "trojkaty": 1284,
+     "wierzcholki": 724,
+     "wymiary": [
+      0.666,
+      2.8,
+      0.2
+     ],
+     "min": [
+      -0.333,
+      -0.6,
+      -0.1
+     ],
+     "max": [
+      0.333,
+      2.2,
+      0.1
+     ]
+    }
+   ],
+   "trojkaty_razem": 1284,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 10
+   },
+   "zaczep": "RightGripAttachment",
+   "typ_roblox": "Bron",
+   "zakres_od_zaczepu": [
+    [
+     -0.333,
+     -0.6,
+     -0.1
+    ],
+    [
+     0.333,
+     2.2,
+     0.1
+    ]
+   ],
+   "srodek_skrzynki_od_zaczepu": [
+    0.0,
+    0.8,
+    0.0
+   ],
+   "ostrzezenia": []
+  },
+  {
+   "id": "dzungla_luk_z_mapa",
+   "nazwa": "Łuk z Mapą Skarbów",
+   "rodzaj": "akcesorium",
+   "siatki": [
+    {
+     "nazwa": "dzungla_luk_z_mapa",
+     "kosc": null,
+     "trojkaty": 1556,
+     "wierzcholki": 862,
+     "wymiary": [
+      0.26,
+      1.628,
+      0.825
+     ],
+     "min": [
+      -0.13,
+      -0.814,
+      -0.445
+     ],
+     "max": [
+      0.13,
+      0.814,
+      0.38
+     ]
+    }
+   ],
+   "trojkaty_razem": 1556,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 9
+   },
+   "zaczep": "LeftGripAttachment",
+   "typ_roblox": "Bron",
+   "zakres_od_zaczepu": [
+    [
+     -0.13,
+     -0.814,
+     -0.445
+    ],
+    [
+     0.13,
+     0.814,
+     0.38
+    ]
+   ],
+   "srodek_skrzynki_od_zaczepu": [
+    0.0,
+    0.0,
+    -0.033
+   ],
+   "ostrzezenia": []
+  },
+  {
+   "id": "dzungla_bananowy_luk",
+   "nazwa": "Bananowy Łuk",
+   "rodzaj": "akcesorium",
+   "siatki": [
+    {
+     "nazwa": "dzungla_bananowy_luk",
+     "kosc": null,
+     "trojkaty": 1572,
+     "wierzcholki": 842,
+     "wymiary": [
+      0.26,
+      1.468,
+      0.704
+     ],
+     "min": [
+      -0.13,
+      -0.734,
+      -0.559
+     ],
+     "max": [
+      0.13,
+      0.734,
+      0.145
+     ]
+    }
+   ],
+   "trojkaty_razem": 1572,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 6
+   },
+   "zaczep": "LeftGripAttachment",
+   "typ_roblox": "Bron",
+   "zakres_od_zaczepu": [
+    [
+     -0.13,
+     -0.734,
+     -0.559
+    ],
+    [
+     0.13,
+     0.734,
+     0.145
+    ]
+   ],
+   "srodek_skrzynki_od_zaczepu": [
+    0.0,
+    0.0,
+    -0.207
+   ],
+   "ostrzezenia": []
+  },
+  {
+   "id": "dzungla_teczowy_luk",
+   "nazwa": "Tęczowy Łuk",
+   "rodzaj": "akcesorium",
+   "siatki": [
+    {
+     "nazwa": "dzungla_teczowy_luk",
+     "kosc": null,
+     "trojkaty": 1624,
+     "wierzcholki": 882,
+     "wymiary": [
+      0.164,
+      1.802,
+      0.684
+     ],
+     "min": [
+      -0.082,
+      -0.901,
+      -0.339
+     ],
+     "max": [
+      0.082,
+      0.901,
+      0.345
+     ]
+    }
+   ],
+   "trojkaty_razem": 1624,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 10
+   },
+   "zaczep": "LeftGripAttachment",
+   "typ_roblox": "Bron",
+   "zakres_od_zaczepu": [
+    [
+     -0.082,
+     -0.901,
+     -0.339
+    ],
+    [
+     0.082,
+     0.901,
+     0.345
+    ]
+   ],
+   "srodek_skrzynki_od_zaczepu": [
+    0.0,
+    0.0,
+    0.003
+   ],
+   "ostrzezenia": []
+  },
+  {
+   "id": "dzungla_luk_jaguara",
+   "nazwa": "Łuk Jaguara",
+   "rodzaj": "akcesorium",
+   "siatki": [
+    {
+     "nazwa": "dzungla_luk_jaguara",
+     "kosc": null,
+     "trojkaty": 1688,
+     "wierzcholki": 932,
+     "wymiary": [
+      0.178,
+      1.762,
+      0.553
+     ],
+     "min": [
+      -0.093,
+      -0.881,
+      -0.453
+     ],
+     "max": [
+      0.085,
+      0.881,
+      0.1
+     ]
+    }
+   ],
+   "trojkaty_razem": 1688,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 7
+   },
+   "zaczep": "LeftGripAttachment",
+   "typ_roblox": "Bron",
+   "zakres_od_zaczepu": [
+    [
+     -0.093,
+     -0.881,
+     -0.453
+    ],
+    [
+     0.085,
+     0.881,
+     0.1
+    ]
+   ],
+   "srodek_skrzynki_od_zaczepu": [
+    -0.004,
+    0.0,
+    -0.176
+   ],
+   "ostrzezenia": []
+  },
+  {
+   "id": "dzungla_kij_do_selfie",
+   "nazwa": "Kij do Selfie",
+   "rodzaj": "akcesorium",
+   "siatki": [
+    {
+     "nazwa": "dzungla_kij_do_selfie",
+     "kosc": null,
+     "trojkaty": 1236,
+     "wierzcholki": 672,
+     "wymiary": [
+      0.719,
+      3.697,
+      0.24
+     ],
+     "min": [
+      -0.325,
+      -0.92,
+      -0.085
+     ],
+     "max": [
+      0.394,
+      2.777,
+      0.155
+     ]
+    }
+   ],
+   "trojkaty_razem": 1236,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 9
+   },
+   "zaczep": "RightGripAttachment",
+   "typ_roblox": "Bron",
+   "zakres_od_zaczepu": [
+    [
+     -0.325,
+     -0.92,
+     -0.085
+    ],
+    [
+     0.394,
+     2.777,
+     0.155
+    ]
+   ],
+   "srodek_skrzynki_od_zaczepu": [
+    0.035,
+    0.929,
+    0.035
+   ],
+   "ostrzezenia": []
+  },
+  {
+   "id": "dzungla_kokosowa_laska",
+   "nazwa": "Kokosowa Laska",
+   "rodzaj": "akcesorium",
+   "siatki": [
+    {
+     "nazwa": "dzungla_kokosowa_laska",
+     "kosc": null,
+     "trojkaty": 1296,
+     "wierzcholki": 704,
+     "wymiary": [
+      0.546,
+      3.225,
+      0.574
+     ],
+     "min": [
+      -0.253,
+      -0.885,
+      -0.287
+     ],
+     "max": [
+      0.293,
+      2.34,
+      0.287
+     ]
+    }
+   ],
+   "trojkaty_razem": 1296,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 6
+   },
+   "zaczep": "RightGripAttachment",
+   "typ_roblox": "Bron",
+   "zakres_od_zaczepu": [
+    [
+     -0.253,
+     -0.885,
+     -0.287
+    ],
+    [
+     0.293,
+     2.34,
+     0.287
+    ]
+   ],
+   "srodek_skrzynki_od_zaczepu": [
+    0.02,
+    0.727,
+    0.0
+   ],
+   "ostrzezenia": []
+  },
+  {
+   "id": "dzungla_papuzi_kostur",
+   "nazwa": "Papuzi Kostur",
+   "rodzaj": "akcesorium",
+   "siatki": [
+    {
+     "nazwa": "dzungla_papuzi_kostur",
+     "kosc": null,
+     "trojkaty": 2700,
+     "wierzcholki": 1470,
+     "wymiary": [
+      0.78,
+      3.415,
+      0.235
+     ],
+     "min": [
+      -0.39,
+      -0.885,
+      -0.1
+     ],
+     "max": [
+      0.39,
+      2.53,
+      0.135
+     ]
+    }
+   ],
+   "trojkaty_razem": 2700,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 10
+   },
+   "zaczep": "RightGripAttachment",
+   "typ_roblox": "Bron",
+   "zakres_od_zaczepu": [
+    [
+     -0.39,
+     -0.885,
+     -0.1
+    ],
+    [
+     0.39,
+     2.53,
+     0.135
+    ]
+   ],
+   "srodek_skrzynki_od_zaczepu": [
+    0.0,
+    0.822,
+    0.018
+   ],
+   "ostrzezenia": []
+  },
+  {
+   "id": "dzungla_kostur_slonca",
+   "nazwa": "Kostur Złotego Słońca",
+   "rodzaj": "akcesorium",
+   "siatki": [
+    {
+     "nazwa": "dzungla_kostur_slonca",
+     "kosc": null,
+     "trojkaty": 1616,
+     "wierzcholki": 874,
+     "wymiary": [
+      0.886,
+      3.453,
+      0.45
+     ],
+     "min": [
+      -0.443,
+      -0.93,
+      -0.225
+     ],
+     "max": [
+      0.443,
+      2.523,
+      0.225
+     ]
+    }
+   ],
+   "trojkaty_razem": 1616,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 6
+   },
+   "zaczep": "RightGripAttachment",
+   "typ_roblox": "Bron",
+   "zakres_od_zaczepu": [
+    [
+     -0.443,
+     -0.93,
+     -0.225
+    ],
+    [
+     0.443,
+     2.523,
+     0.225
+    ]
+   ],
+   "srodek_skrzynki_od_zaczepu": [
+    0.0,
+    0.796,
+    0.0
+   ],
+   "ostrzezenia": []
+  }
+ ],
+ "uwagi_podgladu": [
+  "na_kocie_dzungla_ananasowy_miecz: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15",
+  "na_kocie_dzungla_bananowy_luk: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15",
+  "na_kocie_dzungla_kij_do_selfie: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15",
+  "na_kocie_dzungla_kokosowa_laska: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15",
+  "na_kocie_dzungla_kostur_slonca: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15",
+  "na_kocie_dzungla_luk_jaguara: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15",
+  "na_kocie_dzungla_luk_z_mapa: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15",
+  "na_kocie_dzungla_maczeta_turysty: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15",
+  "na_kocie_dzungla_ostrze_slonca: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15",
+  "na_kocie_dzungla_papuzi_kostur: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15",
+  "na_kocie_dzungla_pierzasta_szabla: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15",
+  "na_kocie_dzungla_teczowy_luk: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15"
+ ],
+ "kontrola": [
+  "na_kocie_dzungla_maczeta_turysty.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE",
+  "na_kocie_dzungla_maczeta_turysty__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_maczeta_turysty|Scene 1-61 -> ZGODNE",
+  "na_kocie_dzungla_maczeta_turysty.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE",
+  "na_kocie_dzungla_ananasowy_miecz.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE",
+  "na_kocie_dzungla_ananasowy_miecz__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_ananasowy_miecz|Scene 1-61 -> ZGODNE",
+  "na_kocie_dzungla_ananasowy_miecz.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE",
+  "na_kocie_dzungla_pierzasta_szabla.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE",
+  "na_kocie_dzungla_pierzasta_szabla__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_pierzasta_szabla|Scene 1-61 -> ZGODNE",
+  "na_kocie_dzungla_pierzasta_szabla.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE",
+  "na_kocie_dzungla_ostrze_slonca.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE",
+  "na_kocie_dzungla_ostrze_slonca__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_ostrze_slonca|Scene 1-61 -> ZGODNE",
+  "na_kocie_dzungla_ostrze_slonca.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE",
+  "na_kocie_dzungla_luk_z_mapa.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE",
+  "na_kocie_dzungla_luk_z_mapa__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_luk_z_mapa|Scene 1-61 -> ZGODNE",
+  "na_kocie_dzungla_luk_z_mapa.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE",
+  "na_kocie_dzungla_bananowy_luk.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE",
+  "na_kocie_dzungla_bananowy_luk__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_bananowy_luk|Scene 1-61 -> ZGODNE",
+  "na_kocie_dzungla_bananowy_luk.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE",
+  "na_kocie_dzungla_teczowy_luk.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE",
+  "na_kocie_dzungla_teczowy_luk__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_teczowy_luk|Scene 1-61 -> ZGODNE",
+  "na_kocie_dzungla_teczowy_luk.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE",
+  "na_kocie_dzungla_luk_jaguara.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE",
+  "na_kocie_dzungla_luk_jaguara__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_luk_jaguara|Scene 1-61 -> ZGODNE",
+  "na_kocie_dzungla_luk_jaguara.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE",
+  "na_kocie_dzungla_kij_do_selfie.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE",
+  "na_kocie_dzungla_kij_do_selfie__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_kij_do_selfie|Scene 1-61 -> ZGODNE",
+  "na_kocie_dzungla_kij_do_selfie.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE",
+  "na_kocie_dzungla_kokosowa_laska.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE",
+  "na_kocie_dzungla_kokosowa_laska__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_kokosowa_laska|Scene 1-61 -> ZGODNE",
+  "na_kocie_dzungla_kokosowa_laska.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE",
+  "na_kocie_dzungla_papuzi_kostur.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE",
+  "na_kocie_dzungla_papuzi_kostur__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_papuzi_kostur|Scene 1-61 -> ZGODNE",
+  "na_kocie_dzungla_papuzi_kostur.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE",
+  "na_kocie_dzungla_kostur_slonca.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE",
+  "na_kocie_dzungla_kostur_slonca__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_kostur_slonca|Scene 1-61 -> ZGODNE",
+  "na_kocie_dzungla_kostur_slonca.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE",
+  "dzungla_maczeta_turysty.fbx: siatki 1, kości 0, trójkąty 1344, wzrost 2.64 st., akcje brak -> ZGODNE",
+  "dzungla_maczeta_turysty.glb: siatki 1, kości 0, trójkąty 1344, wzrost 2.64 st., akcje brak -> ZGODNE",
+  "dzungla_ananasowy_miecz.fbx: siatki 1, kości 0, trójkąty 1120, wzrost 2.48 st., akcje brak -> ZGODNE",
+  "dzungla_ananasowy_miecz.glb: siatki 1, kości 0, trójkąty 1120, wzrost 2.48 st., akcje brak -> ZGODNE",
+  "dzungla_pierzasta_szabla.fbx: siatki 1, kości 0, trójkąty 1536, wzrost 2.91 st., akcje brak -> ZGODNE",
+  "dzungla_pierzasta_szabla.glb: siatki 1, kości 0, trójkąty 1536, wzrost 2.91 st., akcje brak -> ZGODNE",
+  "dzungla_ostrze_slonca.fbx: siatki 1, kości 0, trójkąty 1284, wzrost 2.80 st., akcje brak -> ZGODNE",
+  "dzungla_ostrze_slonca.glb: siatki 1, kości 0, trójkąty 1284, wzrost 2.80 st., akcje brak -> ZGODNE",
+  "dzungla_luk_z_mapa.fbx: siatki 1, kości 0, trójkąty 1556, wzrost 1.63 st., akcje brak -> ZGODNE",
+  "dzungla_luk_z_mapa.glb: siatki 1, kości 0, trójkąty 1556, wzrost 1.63 st., akcje brak -> ZGODNE",
+  "dzungla_bananowy_luk.fbx: siatki 1, kości 0, trójkąty 1572, wzrost 1.47 st., akcje brak -> ZGODNE",
+  "dzungla_bananowy_luk.glb: siatki 1, kości 0, trójkąty 1572, wzrost 1.47 st., akcje brak -> ZGODNE",
+  "dzungla_teczowy_luk.fbx: siatki 1, kości 0, trójkąty 1624, wzrost 1.80 st., akcje brak -> ZGODNE",
+  "dzungla_teczowy_luk.glb: siatki 1, kości 0, trójkąty 1624, wzrost 1.80 st., akcje brak -> ZGODNE",
+  "dzungla_luk_jaguara.fbx: siatki 1, kości 0, trójkąty 1688, wzrost 1.76 st., akcje brak -> ZGODNE",
+  "dzungla_luk_jaguara.glb: siatki 1, kości 0, trójkąty 1688, wzrost 1.76 st., akcje brak -> ZGODNE",
+  "dzungla_kij_do_selfie.fbx: siatki 1, kości 0, trójkąty 1236, wzrost 3.70 st., akcje brak -> ZGODNE",
+  "dzungla_kij_do_selfie.glb: siatki 1, kości 0, trójkąty 1236, wzrost 3.70 st., akcje brak -> ZGODNE",
+  "dzungla_kokosowa_laska.fbx: siatki 1, kości 0, trójkąty 1296, wzrost 3.23 st., akcje brak -> ZGODNE",
+  "dzungla_kokosowa_laska.glb: siatki 1, kości 0, trójkąty 1296, wzrost 3.23 st., akcje brak -> ZGODNE",
+  "dzungla_papuzi_kostur.fbx: siatki 1, kości 0, trójkąty 2700, wzrost 3.42 st., akcje brak -> ZGODNE",
+  "dzungla_papuzi_kostur.glb: siatki 1, kości 0, trójkąty 2700, wzrost 3.42 st., akcje brak -> ZGODNE",
+  "dzungla_kostur_slonca.fbx: siatki 1, kości 0, trójkąty 1616, wzrost 3.45 st., akcje brak -> ZGODNE",
+  "dzungla_kostur_slonca.glb: siatki 1, kości 0, trójkąty 1616, wzrost 3.45 st., akcje brak -> ZGODNE"
+ ]
+}

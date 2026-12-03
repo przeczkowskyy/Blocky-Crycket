@@ -1,0 +1,91 @@
+---
+name: modele-z-ikon
+description: Modele 3D przedmiotów kota (bronie, tarcze, zbroje) gładkie i wierne ikonom UI — metoda w Blenderze, chwyt sprawdzany w klipach walki, efekty legend i Unique, wdrożenie do Roblox, podział pracy między modele (Sonnet buduje, Opus sprawdza, Unique zawsze mocniejszy model) i oszczędzanie tokenów. Użyj ZAWSZE, gdy budujesz albo poprawiasz model przedmiotu, zbroi, tarczy lub broni według ikony albo arkusza, wdrażasz go do gry, ustawiasz chwyt w łapie albo planujesz taką serię dla agentów — także gdy ktoś mówi „modele z ikon”, „gładkie”, „zbroje 3D”, „przedmioty 3D”, „wedle ikon UI”.
+---
+
+# Modele 3D z ikon UI (BLOCKY & CRYCKET)
+
+Metoda wypracowana 3.12.2026 przy 24 broniach Bagna i Dżungli, 6 legendach, 3 Unique i 10 tarczach. Wszystkie są w grze. Karol przyjął styl słowami: „te wszystkie modele są fantastyczne, good enough, lecimy dalej tym stylem”.
+
+## Czego chcą ludzie (wymagania jakości)
+- **Gładko i czysto, wiernie ikonie.** Model składany kodem z prostych brył został odrzucony dwa razy z rzędu (hełmy: „zbyt kwadratowe”, bronie: „nie są gładkie i clean”). Ikony są grube, kreskówkowe i miękkie, a model ma wyglądać tak samo.
+- **Detal z ikony:** owijki, nity, zęby, pióra, słoje, kropki. Sylwetka ma być czytelna z kamery walki na telefonie.
+- **Chwyt jak w dobrych grach.** Rękojeść przechodzi przez środek pięści, łuk stoi pionowo w lewej łapie z pięścią na majdanie, kostur trzymany w połowie wysokości z dołem przy stopie, tarcza siedzi na lewej łapie. Nic nie może wchodzić w ciało.
+- **Na kocie** (`swiat/postacie/EKWIPUNEK.md`):
+  - twarz zawsze odsłonięta;
+  - uszy w hełmie albo w osłonach w kształcie uszu;
+  - rękawice tylko na dłoń, buty do kolana;
+  - przy pasie małe rzeczy z boku.
+- **Iskry, dym, poświaty i płomienie z ikony to efekty, nie geometria.**
+
+## Metoda (Blender, kodem)
+Wzorzec: `swiat/postacie/bronie_gladkie.py`. Najpierw przeczytaj sekcję „JAK DODAĆ NOWĄ BROŃ” na górze, potem `bronie_gladkie_blender.py`.
+- **Szablony rodzin:** `miecz()` (miecz, szabla, maczeta, szpada), `luk()`, `kostur()` (kostur, wędka, berło), proca, tarcza (`bronie_gladkie_tarcze.py`). Przy nowej sztuce ustawiasz tylko parametry i ozdoby z ikony.
+- **Moduły serii:** `bronie_gladkie_bagno.py`, `_dzungla.py`, `_dzungla_mag.py`, `_legendy.py`, `_unique.py`, `_tarcze.py`. Wpisy trzymaj we własnym module i nie przerabiaj wspólnych funkcji. Jeśli musisz, rób to zgodnie wstecz.
+- **Kształt z ikony:**
+  - sylwetkę płaskich części (ostrza, łęczyska, płyty) bierz z konturu maski ikony;
+  - linię środkową i grubość odczytuj wiersz po wierszu;
+  - położenie ozdób bierz z plam koloru.
+- **Części okrągłe** rób z profili (lathe, screw), z krzywych z grubością albo z metaballi. Nigdy z gołych prostopadłościanów.
+- **Wykończenie:**
+  - Bevel, Subdivision tam, gdzie forma jest miękka;
+  - Shade Smooth i Weighted Normal, potem Decimate;
+  - budżet 1,5–4 tys. trójkątów na część stałą;
+  - proporcje grubsze niż „realistyczne”;
+  - kolory jako czyste plamy w 2–3 tonach z ikony, bez szumu.
+- **Plansza każdej sztuki:** ikona | przód | bok | 3/4 | kot w spoczynku | kot w ataku. Do tego jedna plansza zbiorcza serii.
+
+## Chwyt i kontrola klatek
+- Zaczepy i rodzaje chwytu są w `swiat/postacie/chwyty.py`. Rodzaje broni (ruch ataku według rodzaju, D-222) są w `kot_bronie.py`, w tabeli `RUCH`.
+- Kontrolę odstępu przedmiotu od ciała licz klatka po klatce w prawdziwych klipach klasy: spoczynek, chód i atak, a przy tarczach i łukach także klipy wspólne. Klipy kotów są w `swiat/postacie/kot_walka.py`, `kot_wojownik.py`, `kot_zwiadowca.py` i `kot_mag.py`.
+  - Margines co najmniej +0,05 studa, na gołym ciele i w stroju, razem z częściami krążącymi.
+  - Gdy chwyt rodzajowy przenika, dobierz własne pochylenie przeszukaniem siatki pochyleń.
+- **Łuk:** cięciwa nie jest w siatce. Dwa Beamy idą za prawą łapą przy naciągu (`swiat/test_walki2/zrodla/CieciwaLuku.luau`, `swiat/test_walki2/cieciwa.py`).
+  - Nowy łuk to szablon `luk()` albo osobna siatka `Cieciwa` z punktami `Cieciwa_Gora`, `Cieciwa_Dol` i `Cieciwa_Srodek`.
+  - Proca ma to samo z przedrostkiem `Guma_`.
+  - Postawa łucznika v3 jest w `kot_zwiadowca.py`.
+- **Tarcza:** stałe przesunięcie od głowy jest w `swiat/postacie/tarcze_chwyt.py`.
+- **Zbroje Wojownika na kocie:** `swiat/postacie/pula_wojownika_stroje.py`, `pula_wojownika.py` oraz moduł `swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau`.
+  - Przenikanie ma wynosić 0 na 7 rasach.
+  - Poziom detalu, który Karol przyjął: plansza `swiat/postacie/wynik/_pula_wojownika/d0312_helmy_przed_po.jpg`.
+
+## Efekty legend i Unique
+Wzór jest w `swiat/efekty_broni/README.md`. Klient to `KlientEfektowBroni.client.luau`.
+- Części świecące to osobne siatki `Swiec_<nazwa>` (Neon, jeden kolor na część).
+- Części krążące to `Orbita_*`; kręci nimi klient, nie szkielet.
+- Zaczepy: `Efekt_Iskry`, `Efekt_Orbita`, `Efekt_Smuga0/1`, `Efekt_Luk*`.
+- Atrybuty: `Rzadkosc`, `KolorEfektu`, `Efekty`. Do tego plik `<id>_efekty.json`.
+- Unique ma tęczową obwódkę (D-195).
+- Budżet na telefon:
+  - własna postać: do 40 cząsteczek/s;
+  - inni gracze: połowa i bez światła;
+  - niska jakość grafiki: same `Swiec_`.
+
+## Wdrożenie do gry
+1. Wgranie i wstawienie robi `swiat/postacie/bronie_klas_roblox.py` (wiele siatek, efekty, cięciwa i gumka). Numery zasobów trafiają do `bronie_klas_zasoby.json`, a akcesoria do `ReplicatedStorage/BronieKlas`. Modele wolno wgrywać bez pytania. Publikacji miejsca nie robisz.
+2. Katalogi:
+   - `bronie_klas_sklep.json` (krainy, legendy na szczycie puli);
+   - `bronie_unique_sklep.json` (Unique: pula wspólna, w kuźni wyłączone ustawieniem Pawła);
+   - `tarcze_gra.py`.
+3. Przymierzalnia: `python swiat/stroje_proba/zbuduj.py --skrypty`. Kowal: `swiat/kowal_proba/dane.py`. Pilnuj limitu 200 000 znaków na skrypt danych.
+4. Kuźnia: `DaneKuzni.luau` generuje tylko `swiat/kuznia/dane.py` na ustawieniach Pawła. Przed generowaniem porównaj z origin/main.
+5. Ikony: `swiat/postacie/bronie_efekty_ikony.py` (obróbka, wgranie, rejestr). Okna EQ, kuźni i sklepu biorą ikony z `Shared.Items` / `Shared.IkonyPrzedmiotow`. Linie do wklejenia wypisuje polecenie `bronie_efekty_ikony.py luau`.
+6. Próba Play przez narzędzie próby ze znacznikiem: `swiat/test_walki2/testy/proba_broni_play.py --partia …`, `swiat/efekty_broni/testy/proba_play.py`.
+   - **Studio ma włączony dostęp do zapisów graczy (DataStore).** Rób jedną sesję i nigdy nie zmieniaj zapisu gracza.
+   - Gdy człowiek siedzi przy komputerze, nie wysuwaj okna Studio. Zrzuty wychodzą wtedy czarne, więc rób plansze z Blendera.
+
+## Podział pracy między modele i oszczędzanie tokenów
+- **Najpierw jedna sztuka do akceptacji człowieka.** Dopiero potem seria. Karol chce zobaczyć pierwszą sztukę, zanim ruszy cała seria.
+- **Sonnet buduje** na gotowych szablonach i przepisach, z najwyżej 2 rundami poprawek na sztukę. **Opus sprawdza** planszę zbiorczą klasy i wskazuje poprawki. Robi też nowe systemy (efekty, cięciwa) i pilota nowej metody.
+- **Unique zawsze robi mocniejszy model** (Opus albo Fable), nigdy Sonnet. Słabsze sztuki poprawia się na końcu, w razie potrzeby Fablem.
+- **Oszczędnie:**
+  - każdy render czytaj raz;
+  - porównuj na jednej planszy zbiorczej;
+  - jeden film na serię;
+  - krótki raport;
+  - nie wznawiaj agentów z ogromnym kontekstem, tylko uruchom nowego z krótkim zadaniem.
+- **Orientacyjnie (3.12):**
+  - próba 3 broni na Opusie razem z budową narzędzia: ok. 1 mln tokenów i 3 h;
+  - broń na szablonie: Opus 4–5 min, Sonnet ok. 8 min.
+- **Do gry od razu** (Karol): to, nad czym pracujemy, wchodzi do gry bez czekania. Każdą wypchniętą sztukę pokaż człowiekowi z planszą i jednym zdaniem oceny.
+- Pracę rejestruj w `panel/narzedzia/praca.py` z obszarami i `--stop-przy-kolizji`. Nie wchodź w pliki drugiej osoby.

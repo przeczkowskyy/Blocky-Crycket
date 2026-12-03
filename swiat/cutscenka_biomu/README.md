@@ -13,7 +13,11 @@ gracz dostaje krótką cutscenkę; przy kolejnych wejściach jej nie ma. Widzi j
 1. **Oprawa:** zasłona, czarne pasy u góry i dołu (po 11% wysokości), plansza z nazwą biomu. HUD, pozostałe
    ekrany, lista graczy, czat i podpowiedzi E znikają na czas cutscenki i wracają po niej. **Pominąć się nie da**
    (wcześniejsze ustalenie właściciela); przycisk **POMIŃ** (dotyk, mysz, Spacja, Enter, B na padzie) jest w kodzie
-   i pojawia się dopiero po włączeniu przełącznika `Pomijanie`.
+   i pojawia się dopiero po włączeniu przełącznika `Pomijanie`. **Wyjątek (3.12.2026):** ekran `BramaKino` — czarne pasy
+   scenki bramy (`swiat/brama_klodka`, `Kot.kino`), po której zaraz idzie przelot — zostaje na ekranie bez przerwy
+   (`POMIJANE_GUI` w `KlientCutscenki`); wcześniej chowaliśmy go razem z HUD-em, więc na ok. 1,7 s pasy znikały, a potem
+   wjeżdżały własne, grubsze (na filmie z próby wyglądało to jak migające czarne paski). Własne pasy przelotu wjeżdżają
+   na pasy bramy (grubsze o ok. 2% wysokości), a po przelocie pasy bramy zdejmuje scenka bramy.
 2. **Przelot (8,6 s):** kamera startuje za plecami gracza, mija inkubator, zwalnia nad każdą przegrodą z potworami
    (krótki podpis z nazwą przegrody) i nad leżem rzadkiego potwora, zniża się przez wejście areny.
 3. **Strażnik (2,6 s):** zbliżenie z dołu, napis z imieniem strażnika, klip ryku (haczyk klienta potworów), dźwięk
@@ -48,6 +52,9 @@ z `BohaterSwiat` i pet zostają przy postaci — pakiet ich nie rusza.
   odpowiada `"zamowienie"` (id, zgoda) i gra przelot jak „odtworz” — tylko krainy przejętej, z prawem wejścia
   (`wymaganie`), jeszcze nie widzianej, gdy nic innego nie trwa; „widział” zapisuje jak zwykle (przy wejściu się nie
   powtarza). Klient przy pytaniu nie odmawia z powodu kamery Scriptable, gdy atrybut kamery wskazuje tę krainę.
+  **Od 3.12.2026** (rozmowa z przewodnikiem 2.12: jedna płynna scenka bez cięć na czarno) taki przelot zaczyna się bez
+  czarnej zasłony: kamera w 1,1 s przelatuje z ujęcia otwartej bramy na początek trasy krainy (`DOLOT_PO_BRAMIE`
+  w `KlientCutscenki`), dalej lot jak zwykle; koniec przelotu (krótkie przyciemnienie i powrót za gracza) bez zmian.
 
 ## Trasy (liczone z map, nie wpisane ręcznie)
 `dane.py` czyta `krotki/znaczniki.json` i `krotki/czesci.json` każdego biomu oraz moduł danych pakietu gry. Węzły:

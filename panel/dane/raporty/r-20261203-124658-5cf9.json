@@ -1,0 +1,15 @@
+{
+ "id": "r-20261203-124658-5cf9",
+ "tytul": "Bronie gładkie — Dżungla w grze",
+ "opis_md": "12 broni Dżungli (4 Wojownika, 4 Zwiadowcy, 4 Maga) metodą gładką z ikon UI jest w grze. Modele wgrane do Roblox (nowe zasoby, stare w historii), podmienione w ReplicatedStorage/BronieKlas, chwyt w łapie i dane przymierzalni przebudowane. Próba Play ze znacznikiem próby (bez zapisu gracza): 13/13 punktów OK — każda broń jest w łapie (łuki w lewej, reszta w prawej), gra klip swojego rodzaju (maczeta, miecz, szabla, łuk, kostur, kij do selfie), pociski Maga i Zwiadowcy lecą i znikają, konsola czysta. Do poprawy na koniec według oceny Opusa: Ostrze Słonecznego Kamienia, Łuk z Mapą Skarbów, Kij do Selfie, Papuzi Kostur.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T12:46:58+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}

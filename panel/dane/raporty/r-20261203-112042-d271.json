@@ -1,0 +1,19 @@
+{
+ "id": "r-20261203-112042-d271",
+ "tytul": "Bronie od nowa — próba trzech (gładkie, chwyt)",
+ "opis_md": "**Trzy bronie Bagna zbudowane od nowa metodą „Blender porządnie, za darmo” i podmienione w grze.** Status: propozycja (próba metody). Pozostałych 21 broni nie ruszałem.\n\n**Co jest nowe w modelach**\n- Kształt pochodzi z ikony UI. Klinga ma kontur odczytany z czarnej linii ikony. Łęczysko i drzewce mają linię środkową i grubość odczytaną wiersz po wierszu, huby i grzyby stoją w miejscach i rozmiarach plam z ikony.\n- Części okrągłe są z profili, a nie z prostopadłościanów: huby są warstwowe, z podwiniętym brzegiem, kapelusz to kopuła z kropkami, a żabka jest z miękkich kul.\n- Każda broń to jedna gładka siatka z jednym materiałem, kolory w 2–3 tonach z ikony:\n  - Miecz z Huby: 3744 trójkąty,\n  - Łuk Rechotka: 3878 trójkątów,\n  - Kostur Zarodników: 3448 trójkątów.\n- Do Miecza z Huby weszły trzy uwagi koordynatora: warstwowe huby, oliwkowy mech w 2 tonach i spoczynek z boku ciała, ostrzem w dół i lekko do przodu.\n\n**Chwyt (sprawdzony liczbowo w każdej klatce klipów walki klasy)**\n- Miecz, Kot-Wojownik: środek pięści wypada w połowie rękojeści.\n  - Chwyt wspólny dla mieczy wbijał huby w głowę na 0,10 studa, więc ten miecz ma własny obrót w łapie.\n  - Nowy klip spoczynku `idle_miecz` dla rodzaju „miecz”: łapa z boku, ostrze w dół i do przodu. Obowiązuje wszystkie miecze, szable i maczety. Dla Miecza Giermka z puli kontrola też jest czysta.\n  - Odstępy od ciała: spoczynek +0,17, chód +0,21, atak +0,03 studa.\n- Łuk, Kot-Zwiadowca: stoi pionowo w lewej łapie, łapa na owijce, cięciwa od strony ciała. Żabka siedzi tuż pod chwytem, na zewnątrz, żeby było ją widać; na ikonie siedzi na środku, gdzie jest łapa. Odstępy: +0,24, +0,16, +0,01.\n- Kostur, Kot-Mag: chwyt na ok. 41% wysokości, dół przy stopie (0,03–0,08 nad ziemią). Odstępy: +0,10, +0,11, +0,10.\n\n**Wdrożenie**\n- Nowe zasoby Model: 102354317334877 (miecz), 117427969538978 (łuk), 125880386181189 (kostur). Stare zasoby są zapisane w historii.\n- Podmienione w `ReplicatedStorage/BronieKlas`.\n- Dane chwytu przebudowane: katalog kowala, przymierzalnia (moduły `StrojeProba`) oraz walka (szablon i klipy Wojownika w `TestWalki2`).\n- Próba Play: 4/4.\n  - Miecz w `StaffPivot`, gra klip `idle_miecz` i cięcie.\n  - Łuk w `LeftHand`, strzała leci.\n  - Kostur w `StaffPivot`, leci iskra.\n  - Konsola bez błędów.\n- Zrzutu z gry brak: przechwycenie ekranu w Play dało czarny widok 3D.\n\n**Chwyt poza walką** (świat, prośba Pawła z 26.11: broń prawie pozioma) został bez zmian. Propozycja do decyzji Pawła:\n- w świecie broń trzymana tak samo jak w przymierzalni i walce, czyli według rodzaju i danych przedmiotu;\n- miecz z boku ciała, ostrzem w dół i do przodu;\n- łuk pionowo w lewej łapie;\n- kostur pionowo w prawej łapie, dół przy stopie.\n\nDzięki temu ten sam przedmiot wygląda wszędzie jednakowo.\n\n**Znane ograniczenia**\n- Korekta upadku (broń leży na ziemi po klipie upadku) jest wciąż liczona z porannych brył. Szerszy miecz może w tym klipie lekko wejść w ziemię.\n- Kropki na kapeluszu są kanciaste z bliska, z kamery gry tego nie widać.\n\nModuł metody: `swiat/postacie/bronie_gladkie.py`, z opisem, jak dodać nową broń. Szacunek: ok. 30–45 min na broń przy gotowej metodzie.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T11:20:42+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/bronie_gladkie.py",
+   "etykieta": "Moduł metody"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

@@ -173,105 +173,58 @@
     5.1,
     -37.019
    ]
-  },
-  {
-   "typ": "sklep",
-   "id": "zbrojownia",
-   "swiat": [
-    1044.899,
-    0.5,
-    -730.974
-   ],
-   "stoisko": [
-    1044.899,
-    0.5,
-    -730.974
-   ],
-   "podpowiedz": [
-    1045.213,
-    5.1,
-    -736.966
-   ],
-   "grupa_zaczepu": "Workspace/MiasteczkoBazar/Zbrojownia/_Interakcja",
-   "czesc_stoiska": "Punkt E zbrojownia",
-   "czesc_podpowiedzi": "Podpowiedź E zbrojownia",
-   "sklep": "zbrojownia",
-   "nazwa": "Zbrojownia — broń i pancerz",
-   "okno": "Okno sklepu (Paweł)",
-   "postac": "zbrojmistrz",
-   "model": "Workspace/MiasteczkoBazar/Zbrojownia/Zbrojmistrz",
-   "kier": [
-    -0.0523,
-    0.0,
-    0.9986
-   ],
-   "bazar": [
-    50.899,
-    0.5,
-    -30.974
-   ],
-   "stoisko_bazar": [
-    50.899,
-    0.5,
-    -30.974
-   ],
-   "podpowiedz_bazar": [
-    51.213,
-    5.1,
-    -36.966
-   ]
   }
  ],
  "kuznia": {
   "typ": "kuznia",
   "id": "kuznia",
   "swiat": [
-   1015.1,
+   1045.106,
    0.3,
-   -676.2
+   -725.355
   ],
   "stoisko": [
-   1015.1,
+   1045.106,
    0.3,
-   -676.2
+   -725.355
   ],
   "podpowiedz": [
-   1014.9,
+   1044.477,
    1.8,
-   -674.2
+   -727.691
   ],
   "punkt": [
-   1016.5,
+   1044.92,
    0.65,
-   -669.4
+   -731.373
   ],
   "kowadlo": [
-   1016.75,
+   1044.54,
    0.65,
-   -671.9
+   -728.89
   ],
   "kier": [
+   -0.0523,
    0.0,
-   0.0,
-   -1.0
+   0.9986
   ],
   "budynek": "Kuznia",
   "nazwa": "Kuźnia — kowal (E i model stawia swiat/kowal_proba)",
-  "opis": "stoisko = gdzie staje gracz przy E kowala; podpowiedz = zaczep E; punkt = stopy kowala (przodem do kier, za kowadłem)",
+  "opis": "stoisko = gdzie staje gracz przy E kowala; podpowiedz = zaczep E; punkt = stopy kowala (przodem do kier, za kowadłem); 3.12.2026: w miejscu dawnej zbrojowni",
   "bazar": [
-   21.1,
+   51.106,
    0.3,
-   23.8
+   -25.355
   ],
   "stoisko_bazar": [
-   21.1,
+   51.106,
    0.3,
-   23.8
+   -25.355
   ],
   "podpowiedz_bazar": [
-   20.9,
+   50.477,
    1.8,
-   25.8
+   -27.691
   ]
  },
  "plac_handlarza": {
@@ -398,13 +351,13 @@
     "swiat": [
      910.5,
      0.5,
-     -731.8
+     -739.1
     ],
     "opis": "miejsce na odstawionego peta (Zagroda petów)",
     "bazar": [
      -83.5,
      0.5,
-     -31.8
+     -39.1
     ]
    },
    {
@@ -413,73 +366,28 @@
     "swiat": [
      937.5,
      0.5,
-     -731.8
+     -739.1
     ],
     "opis": "miejsce na odstawionego peta (Zagroda petów)",
     "bazar": [
      -56.5,
      0.5,
-     -31.8
+     -39.1
     ]
    },
    {
     "typ": "miejsce_peta",
     "id": "zagroda_miejsce_5",
     "swiat": [
-     910.5,
+     924.0,
      0.5,
      -739.1
     ],
     "opis": "miejsce na odstawionego peta (Zagroda petów)",
     "bazar": [
-     -83.5,
+     -70.0,
      0.5,
      -39.1
-    ]
-   },
-   {
-    "typ": "miejsce_peta",
-    "id": "zagroda_miejsce_6",
-    "swiat": [
-     937.5,
-     0.5,
-     -739.1
-    ],
-    "opis": "miejsce na odstawionego peta (Zagroda petów)",
-    "bazar": [
-     -56.5,
-     0.5,
-     -39.1
-    ]
-   },
-   {
-    "typ": "miejsce_peta",
-    "id": "zagroda_miejsce_7",
-    "swiat": [
-     918.2,
-     0.5,
-     -738.8
-    ],
-    "opis": "miejsce na odstawionego peta (Zagroda petów)",
-    "bazar": [
-     -75.8,
-     0.5,
-     -38.8
-    ]
-   },
-   {
-    "typ": "miejsce_peta",
-    "id": "zagroda_miejsce_8",
-    "swiat": [
-     929.8,
-     0.5,
-     -738.8
-    ],
-    "opis": "miejsce na odstawionego peta (Zagroda petów)",
-    "bazar": [
-     -64.2,
-     0.5,
-     -38.8
     ]
    }
   ],
@@ -819,7 +727,7 @@
   },
   {
    "typ": "wejscie",
-   "id": "wejscie_Zbrojownia",
+   "id": "wejscie_Kuznia",
    "swiat": [
     1044.376,
     0.3,
@@ -832,7 +740,7 @@
    ],
    "szer": 12.8,
    "wys": 12.3,
-   "budynek": "Zbrojownia",
+   "budynek": "Kuznia",
    "opis": "światło wejścia (szerokość × wysokość nad posadzką) — jedno wejście do budynku",
    "bazar": [
     50.376,
@@ -861,29 +769,6 @@
     0.0,
     0.27,
     29.0
-   ]
-  },
-  {
-   "typ": "wejscie",
-   "id": "wejscie_Kuznia",
-   "swiat": [
-    1017.1,
-    0.3,
-    -677.8
-   ],
-   "kier": [
-    0.0,
-    0.0,
-    -1.0
-   ],
-   "szer": 8.8,
-   "wys": 10.35,
-   "budynek": "Kuznia",
-   "opis": "otwarty front kuźni (30.11.2026)",
-   "bazar": [
-    23.1,
-    0.3,
-    22.2
    ]
   },
   {
@@ -961,23 +846,22 @@
   "PortalKrain": 180,
   "Tablica": 39,
   "SklepMagiczny": 409,
-  "Zbrojownia": 446,
+  "Kuznia": 440,
   "BramaTwierdzy": 98,
-  "Kuznia": 153,
   "BramaLochow": 112,
   "StudniaPomnik": 73,
   "BramaLesna": 85,
   "Domy": 445,
   "Kulisy/Domy": 2840,
-  "Stragany": 87,
+  "Stragany": 116,
   "PlacHandlarza": 9,
   "Mury": 91,
   "Rekwizyty": 250,
   "Kulisy i tło": 300,
   "Niewidzialne": 8,
   "Start": 7,
-  "Uliczka (kody)": 59,
-  "Zielsko (kępki, kwiatki)": 296,
+  "Uliczka (kody)": 52,
+  "Zielsko (kępki, kwiatki)": 295,
   "Tlo/Miasto/Ziemia": 13,
   "Tlo/Miasto/Przedmiescia": 217,
   "Tlo/Miasto/Dzielnice": 178,
@@ -1091,13 +975,13 @@
    "swiat": [
     910.5,
     0.5,
-    -731.8
+    -739.1
    ],
    "opis": "miejsce na odstawionego peta (Zagroda petów)",
    "bazar": [
     -83.5,
     0.5,
-    -31.8
+    -39.1
    ]
   },
   {
@@ -1106,73 +990,28 @@
    "swiat": [
     937.5,
     0.5,
-    -731.8
+    -739.1
    ],
    "opis": "miejsce na odstawionego peta (Zagroda petów)",
    "bazar": [
     -56.5,
     0.5,
-    -31.8
+    -39.1
    ]
   },
   {
    "typ": "miejsce_peta",
    "id": "zagroda_miejsce_5",
    "swiat": [
-    910.5,
+    924.0,
     0.5,
     -739.1
    ],
    "opis": "miejsce na odstawionego peta (Zagroda petów)",
    "bazar": [
-    -83.5,
+    -70.0,
     0.5,
     -39.1
-   ]
-  },
-  {
-   "typ": "miejsce_peta",
-   "id": "zagroda_miejsce_6",
-   "swiat": [
-    937.5,
-    0.5,
-    -739.1
-   ],
-   "opis": "miejsce na odstawionego peta (Zagroda petów)",
-   "bazar": [
-    -56.5,
-    0.5,
-    -39.1
-   ]
-  },
-  {
-   "typ": "miejsce_peta",
-   "id": "zagroda_miejsce_7",
-   "swiat": [
-    918.2,
-    0.5,
-    -738.8
-   ],
-   "opis": "miejsce na odstawionego peta (Zagroda petów)",
-   "bazar": [
-    -75.8,
-    0.5,
-    -38.8
-   ]
-  },
-  {
-   "typ": "miejsce_peta",
-   "id": "zagroda_miejsce_8",
-   "swiat": [
-    929.8,
-    0.5,
-    -738.8
-   ],
-   "opis": "miejsce na odstawionego peta (Zagroda petów)",
-   "bazar": [
-    -64.2,
-    0.5,
-    -38.8
    ]
   },
   {
@@ -1453,7 +1292,7 @@
   },
   {
    "typ": "wejscie",
-   "id": "wejscie_Zbrojownia",
+   "id": "wejscie_Kuznia",
    "swiat": [
     1044.376,
     0.3,
@@ -1466,7 +1305,7 @@
    ],
    "szer": 12.8,
    "wys": 12.3,
-   "budynek": "Zbrojownia",
+   "budynek": "Kuznia",
    "opis": "światło wejścia (szerokość × wysokość nad posadzką) — jedno wejście do budynku",
    "bazar": [
     50.376,
@@ -1475,50 +1314,55 @@
    ]
   },
   {
-   "typ": "sklep",
-   "id": "zbrojownia",
+   "typ": "kuznia",
+   "id": "kuznia",
    "swiat": [
-    1044.899,
-    0.5,
-    -730.974
+    1045.106,
+    0.3,
+    -725.355
    ],
    "stoisko": [
-    1044.899,
-    0.5,
-    -730.974
+    1045.106,
+    0.3,
+    -725.355
    ],
    "podpowiedz": [
-    1045.213,
-    5.1,
-    -736.966
+    1044.477,
+    1.8,
+    -727.691
    ],
-   "grupa_zaczepu": "Workspace/MiasteczkoBazar/Zbrojownia/_Interakcja",
-   "czesc_stoiska": "Punkt E zbrojownia",
-   "czesc_podpowiedzi": "Podpowiedź E zbrojownia",
-   "sklep": "zbrojownia",
-   "nazwa": "Zbrojownia — broń i pancerz",
-   "okno": "Okno sklepu (Paweł)",
-   "postac": "zbrojmistrz",
-   "model": "Workspace/MiasteczkoBazar/Zbrojownia/Zbrojmistrz",
+   "punkt": [
+    1044.92,
+    0.65,
+    -731.373
+   ],
+   "kowadlo": [
+    1044.54,
+    0.65,
+    -728.89
+   ],
    "kier": [
     -0.0523,
     0.0,
     0.9986
    ],
+   "budynek": "Kuznia",
+   "nazwa": "Kuźnia — kowal (E i model stawia swiat/kowal_proba)",
+   "opis": "stoisko = gdzie staje gracz przy E kowala; podpowiedz = zaczep E; punkt = stopy kowala (przodem do kier, za kowadłem); 3.12.2026: w miejscu dawnej zbrojowni",
    "bazar": [
-    50.899,
-    0.5,
-    -30.974
+    51.106,
+    0.3,
+    -25.355
    ],
    "stoisko_bazar": [
-    50.899,
-    0.5,
-    -30.974
+    51.106,
+    0.3,
+    -25.355
    ],
    "podpowiedz_bazar": [
-    51.213,
-    5.1,
-    -36.966
+    50.477,
+    1.8,
+    -27.691
    ]
   },
   {
@@ -1584,81 +1428,6 @@
     0.0,
     0.27,
     29.0
-   ]
-  },
-  {
-   "typ": "wejscie",
-   "id": "wejscie_Kuznia",
-   "swiat": [
-    1017.1,
-    0.3,
-    -677.8
-   ],
-   "kier": [
-    0.0,
-    0.0,
-    -1.0
-   ],
-   "szer": 8.8,
-   "wys": 10.35,
-   "budynek": "Kuznia",
-   "opis": "otwarty front kuźni (30.11.2026)",
-   "bazar": [
-    23.1,
-    0.3,
-    22.2
-   ]
-  },
-  {
-   "typ": "kuznia",
-   "id": "kuznia",
-   "swiat": [
-    1015.1,
-    0.3,
-    -676.2
-   ],
-   "stoisko": [
-    1015.1,
-    0.3,
-    -676.2
-   ],
-   "podpowiedz": [
-    1014.9,
-    1.8,
-    -674.2
-   ],
-   "punkt": [
-    1016.5,
-    0.65,
-    -669.4
-   ],
-   "kowadlo": [
-    1016.75,
-    0.65,
-    -671.9
-   ],
-   "kier": [
-    0.0,
-    0.0,
-    -1.0
-   ],
-   "budynek": "Kuznia",
-   "nazwa": "Kuźnia — kowal (E i model stawia swiat/kowal_proba)",
-   "opis": "stoisko = gdzie staje gracz przy E kowala; podpowiedz = zaczep E; punkt = stopy kowala (przodem do kier, za kowadłem)",
-   "bazar": [
-    21.1,
-    0.3,
-    23.8
-   ],
-   "stoisko_bazar": [
-    21.1,
-    0.3,
-    23.8
-   ],
-   "podpowiedz_bazar": [
-    20.9,
-    1.8,
-    25.8
    ]
   },
   {

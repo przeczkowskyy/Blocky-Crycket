@@ -1,0 +1,1438 @@
+{
+ "czas": "2026-12-03 12:37:41",
+ "punkty": {
+  "I1": {
+   "ok": true,
+   "opis": "wojownik z dzungla_maczeta_turysty: rodzaj maczeta (oczek. maczeta), broń ['Bron_dzungla_maczeta_turysty'] → ['StaffPivot']; klip ataku atak ZAGRANY; klipy ['atak', 'blok', 'ciecie', 'idle_miecz', 'trafienie', 'unik', 'wiwat']; pociski: najwięcej 0 naraz ([]), próbek z pociskiem 0, na koniec 0; zwykły cios: styl ['wrecz'], przesunięcie aktora 6.08 st; wynik klienta wygrana, serwer s1-1/wojownik/auto→1/wygrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 20.960504999995464,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "maczeta",
+     "szukanie": 0.017304099994362332,
+     "nazwyPociskow": [],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "przesuniecie": 6.0791015625,
+     "pociskiNaKoniec": 0,
+     "grupy": {
+      "Bron_dzungla_maczeta_turysty": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 1
+      }
+     },
+     "stylZwyklego": [
+      "wrecz"
+     ],
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 10,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "ciecie"
+     ],
+     "pociskiMax": 0,
+     "kosci": [
+      "TailTip",
+      "LowerTorso",
+      "UpperTorso",
+      "Head",
+      "LeftEar",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "LeftUpperLeg",
+      "RightHand",
+      "RightUpperArm",
+      "RightLowerArm",
+      "StaffPivot",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "RightEar",
+      "RightLowerLeg",
+      "RightFoot",
+      "RightUpperLeg",
+      "LeftHand",
+      "HatPivot",
+      "Tail"
+     ],
+     "probek": 81,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.wojownik_lokalny",
+     "probekZPociskiem": 0,
+     "bronKowala": "dzungla_maczeta_turysty",
+     "zagrane": "idle_miecz:2.00:1.00@64405.01,atak:0.80:1.00@64406.27,blok:0.80:1.00@64407.33,atak:0.80:1.00@64408.41,unik:0.93:1.20@64409.46,atak:0.80:1.00@64410.47,blok:0.80:1.00@64411.54,ciecie:1.00:1.00@64412.79,trafienie:0.67:0.90@64417.60,atak:0.80:1.00@64420.74,wiwat:1.00:1.00@64425.87",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-1/wojownik/auto→1/wygrana",
+     "licznik": 1
+    },
+    "proby": [
+     {
+      "id": "s1-1",
+      "walcz": "true",
+      "faza": "brak",
+      "odmowa": "brak_postaci"
+     },
+     {
+      "id": "s1-1",
+      "walcz": "true",
+      "faza": "brak",
+      "odmowa": "brak_postaci"
+     },
+     {
+      "id": "s1-1",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle_miecz:2.00:1.00",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "unik:0.93:1.20",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "ciecie:1.00:1.00",
+     "trafienie:0.67:0.90",
+     "atak:0.80:1.00",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "dzungla_maczeta_turysty"
+   }
+  },
+  "I2": {
+   "ok": true,
+   "opis": "wojownik z dzungla_ananasowy_miecz: rodzaj miecz (oczek. miecz), broń ['Bron_dzungla_ananasowy_miecz'] → ['StaffPivot']; klip ataku atak ZAGRANY; klipy ['atak', 'blok', 'ciecie', 'idle_miecz', 'trafienie', 'wiwat']; pociski: najwięcej 0 naraz ([]), próbek z pociskiem 0, na koniec 0; zwykły cios: styl ['wrecz'], przesunięcie aktora 6.08 st; wynik klienta wygrana, serwer s1-2/wojownik/auto→2/wygrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 46.23012139999628,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "miecz",
+     "szukanie": 0.011222799999814015,
+     "nazwyPociskow": [],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "przesuniecie": 6.0791015625,
+     "pociskiNaKoniec": 0,
+     "grupy": {
+      "Bron_dzungla_ananasowy_miecz": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 1
+      }
+     },
+     "stylZwyklego": [
+      "wrecz"
+     ],
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 30,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "ciecie"
+     ],
+     "pociskiMax": 0,
+     "kosci": [
+      "TailTip",
+      "LowerTorso",
+      "UpperTorso",
+      "Head",
+      "LeftEar",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "LeftUpperLeg",
+      "RightHand",
+      "RightUpperArm",
+      "RightLowerArm",
+      "StaffPivot",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "RightEar",
+      "RightLowerLeg",
+      "RightFoot",
+      "RightUpperLeg",
+      "LeftHand",
+      "HatPivot",
+      "Tail"
+     ],
+     "probek": 178,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.wojownik_lokalny",
+     "probekZPociskiem": 0,
+     "bronKowala": "dzungla_ananasowy_miecz",
+     "zagrane": "idle_miecz:2.00:1.00@64434.71,blok:0.80:1.00@64436.06,atak:0.80:1.00@64437.06,trafienie:0.67:1.15@64438.47,atak:0.80:1.00@64439.13,trafienie:0.67:0.90@64441.79,ciecie:1.00:1.00@64444.60,blok:0.80:1.00@64446.39,atak:0.80:1.00@64447.66,blok:0.80:1.00@64448.81,atak:0.80:1.00@64449.86,blok:0.80:1.00@64451.00,atak:0.80:1.00@64452.33,blok:0.80:1.00@64456.53,ciecie:1.00:1.00@64457.93,blok:0.80:1.00@64459.53,atak:0.80:1.00@64460.60,blok:0.80:1.00@64461.74,atak:0.80:1.00@64462.72,blok:0.80:1.00@64463.80,atak:0.80:1.00@64464.87,trafienie:0.67:1.15@64466.59,ciecie:1.00:1.00@64468.12,trafienie:0.67:1.15@64469.94,atak:0.80:1.00@64470.67,blok:0.80:1.00@64471.80,atak:0.80:1.00@64472.87,blok:0.80:1.00@64474.40,atak:0.80:1.00@64475.94,wiwat:1.00:1.00@64481.08",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-2/wojownik/auto→2/wygrana",
+     "licznik": 2
+    },
+    "proby": [
+     {
+      "id": "s1-2",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle_miecz:2.00:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "trafienie:0.67:0.90",
+     "ciecie:1.00:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "ciecie:1.00:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "ciecie:1.00:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "dzungla_ananasowy_miecz"
+   }
+  },
+  "I3": {
+   "ok": true,
+   "opis": "wojownik z dzungla_pierzasta_szabla: rodzaj szabla (oczek. szabla), broń ['Bron_dzungla_pierzasta_szabla'] → ['StaffPivot']; klip ataku atak ZAGRANY; klipy ['atak', 'blok', 'ciecie', 'idle_miecz', 'trafienie', 'upadek']; pociski: najwięcej 0 naraz ([]), próbek z pociskiem 0, na koniec 0; zwykły cios: styl ['wrecz'], przesunięcie aktora 6.08 st; wynik klienta przegrana, serwer s1-3/wojownik/auto→3/przegrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 38.44698570000037,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "szabla",
+     "szukanie": 0.012578200003190432,
+     "nazwyPociskow": [],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "przegrana",
+      "paski": 0
+     },
+     "przesuniecie": 6.0791015625,
+     "pociskiNaKoniec": 0,
+     "grupy": {
+      "Bron_dzungla_pierzasta_szabla": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 1
+      }
+     },
+     "stylZwyklego": [
+      "wrecz"
+     ],
+     "stan": {
+      "zwyciezca": "wrog",
+      "faza": "wynik",
+      "zdarzen": 20,
+      "pokonany": "gracz"
+     },
+     "umiejetnosciGracza": [
+      "ciecie"
+     ],
+     "pociskiMax": 0,
+     "kosci": [
+      "TailTip",
+      "LowerTorso",
+      "UpperTorso",
+      "Head",
+      "LeftEar",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "LeftUpperLeg",
+      "RightHand",
+      "RightUpperArm",
+      "RightLowerArm",
+      "StaffPivot",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "RightEar",
+      "RightLowerLeg",
+      "RightFoot",
+      "RightUpperLeg",
+      "LeftHand",
+      "HatPivot",
+      "Tail"
+     ],
+     "probek": 148,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.wojownik_lokalny",
+     "probekZPociskiem": 0,
+     "bronKowala": "dzungla_pierzasta_szabla",
+     "zagrane": "idle_miecz:2.00:1.00@64489.79,atak:0.80:1.00@64491.05,blok:0.80:1.00@64492.11,atak:0.80:1.00@64493.18,trafienie:0.67:1.15@64494.65,atak:0.80:1.00@64495.38,blok:0.80:1.00@64496.52,ciecie:1.00:1.00@64497.71,trafienie:0.67:0.90@64499.92,atak:0.80:1.00@64502.72,trafienie:0.67:1.15@64504.12,ciecie:1.00:1.00@64504.99,trafienie:0.67:0.90@64508.17,atak:0.80:1.00@64511.04,blok:0.80:1.00@64515.57,atak:0.80:1.00@64517.12,blok:0.80:1.00@64521.11,ciecie:1.00:1.00@64522.37,upadek:2.00:1.05@64524.52",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-3/wojownik/auto→3/przegrana",
+     "licznik": 3
+    },
+    "proby": [
+     {
+      "id": "s1-3",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle_miecz:2.00:1.00",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "ciecie:1.00:1.00",
+     "trafienie:0.67:0.90",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "ciecie:1.00:1.00",
+     "trafienie:0.67:0.90",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "ciecie:1.00:1.00",
+     "upadek:2.00:1.05"
+    ],
+    "atrybut_przed_walka": "dzungla_pierzasta_szabla"
+   }
+  },
+  "I4": {
+   "ok": true,
+   "opis": "wojownik z dzungla_ostrze_slonca: rodzaj miecz (oczek. miecz), broń ['Bron_dzungla_ostrze_slonca'] → ['StaffPivot']; klip ataku atak ZAGRANY; klipy ['atak', 'blok', 'ciecie', 'idle_miecz', 'trafienie', 'wiwat']; pociski: najwięcej 0 naraz ([]), próbek z pociskiem 0, na koniec 0; zwykły cios: styl ['wrecz'], przesunięcie aktora 6.25 st; wynik klienta wygrana, serwer s1-3/wojownik/auto→3/wygrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 26.699513200001093,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "miecz",
+     "szukanie": 0.017236600004252978,
+     "nazwyPociskow": [],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "przesuniecie": 6.2529296875,
+     "pociskiNaKoniec": 0,
+     "grupy": {
+      "Bron_dzungla_ostrze_slonca": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 1
+      }
+     },
+     "stylZwyklego": [
+      "wrecz"
+     ],
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 14,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "ciecie"
+     ],
+     "pociskiMax": 0,
+     "kosci": [
+      "TailTip",
+      "LowerTorso",
+      "UpperTorso",
+      "Head",
+      "LeftEar",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "LeftUpperLeg",
+      "RightHand",
+      "RightUpperArm",
+      "RightLowerArm",
+      "StaffPivot",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "RightEar",
+      "RightLowerLeg",
+      "RightFoot",
+      "RightUpperLeg",
+      "LeftHand",
+      "HatPivot",
+      "Tail"
+     ],
+     "probek": 103,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.wojownik_lokalny",
+     "probekZPociskiem": 0,
+     "bronKowala": "dzungla_ostrze_slonca",
+     "zagrane": "idle_miecz:2.00:1.00@64537.02,trafienie:0.67:1.15@64538.69,atak:0.80:1.00@64539.44,trafienie:0.67:1.15@64540.84,atak:0.80:1.00@64541.92,blok:0.80:1.00@64546.04,atak:0.80:1.00@64547.31,trafienie:0.67:1.15@64548.78,ciecie:1.00:1.00@64549.78,blok:0.80:1.00@64551.24,atak:0.80:1.00@64552.31,blok:0.80:1.00@64553.65,atak:0.80:1.00@64555.18,trafienie:0.67:1.15@64559.52,atak:0.80:1.00@64560.25,wiwat:1.00:1.00@64563.90",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-3/wojownik/auto→3/wygrana",
+     "licznik": 4
+    },
+    "proby": [
+     {
+      "id": "s1-3",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle_miecz:2.00:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "ciecie:1.00:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "dzungla_ostrze_slonca"
+   }
+  },
+  "I5": {
+   "ok": true,
+   "opis": "zwiadowca z dzungla_luk_z_mapa: rodzaj luk (oczek. luk), broń ['Bron_dzungla_luk_z_mapa'] → ['LeftHand']; klip ataku atak_luk ZAGRANY; klipy ['atak_luk', 'idle_luk', 'trafienie_luk', 'uderzenie_z_gory_luk', 'unik_luk', 'upadek_luk']; pociski: najwięcej 1 naraz (['Strzala']), próbek z pociskiem 46, na koniec 0; zwykły cios: styl ['pocisk'], przesunięcie aktora 0.30 st; wynik klienta przegrana, serwer s1-4/zwiadowca/auto→1/przegrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 41.58316249999916,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "luk",
+     "szukanie": 0.010219600000709761,
+     "nazwyPociskow": [
+      "Strzala"
+     ],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "przegrana",
+      "paski": 0
+     },
+     "przesuniecie": 0.300537109375,
+     "pociskiNaKoniec": 0,
+     "grupy": {
+      "Bron_dzungla_luk_z_mapa": {
+       "spaw": [
+        "LeftHand"
+       ],
+       "bryly": 1
+      }
+     },
+     "stylZwyklego": [
+      "pocisk"
+     ],
+     "stan": {
+      "zwyciezca": "wrog",
+      "faza": "wynik",
+      "zdarzen": 21,
+      "pokonany": "gracz"
+     },
+     "umiejetnosciGracza": [
+      "uderzenie_z_gory"
+     ],
+     "pociskiMax": 1,
+     "kosci": [
+      "HatPivot",
+      "LeftUpperLeg",
+      "LowerTorso",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "RightUpperArm",
+      "RightHand",
+      "UpperTorso",
+      "RightLowerArm",
+      "Head",
+      "RightEar",
+      "StaffPivot",
+      "LeftLowerArm",
+      "LeftUpperArm",
+      "TailTip",
+      "Tail",
+      "LeftEar",
+      "RightLowerLeg",
+      "RightFoot",
+      "RightUpperLeg",
+      "LeftHand"
+     ],
+     "probek": 160,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.zwiadowca_lokalny",
+     "probekZPociskiem": 46,
+     "bronKowala": "dzungla_luk_z_mapa",
+     "zagrane": "idle_luk:2.00:1.00@64572.64,trafienie_luk:0.67:1.15@64574.20,atak_luk:1.00:2.00@64574.74,unik_luk:0.93:1.20@64576.06,atak_luk:1.00:1.71@64576.87,unik_luk:0.93:1.20@64580.40,atak_luk:1.00:2.00@64581.45,trafienie_luk:0.67:0.90@64584.33,uderzenie_z_gory_luk:1.20:1.00@64586.93,trafienie_luk:0.67:1.15@64589.12,atak_luk:1.00:2.00@64589.66,unik_luk:0.93:1.20@64591.00,atak_luk:1.00:1.71@64591.79,trafienie_luk:0.67:0.90@64595.72,uderzenie_z_gory_luk:1.20:1.00@64598.46,unik_luk:0.93:1.20@64600.27,atak_luk:1.00:2.40@64601.13,trafienie_luk:0.67:0.90@64603.93,atak_luk:1.00:1.71@64606.33,upadek_luk:2.00:1.05@64610.60",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-4/zwiadowca/auto→1/przegrana",
+     "licznik": 5
+    },
+    "proby": [
+     {
+      "id": "s1-4",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle_luk:2.00:1.00",
+     "trafienie_luk:0.67:1.15",
+     "atak_luk:1.00:2.00",
+     "unik_luk:0.93:1.20",
+     "atak_luk:1.00:1.71",
+     "unik_luk:0.93:1.20",
+     "atak_luk:1.00:2.00",
+     "trafienie_luk:0.67:0.90",
+     "uderzenie_z_gory_luk:1.20:1.00",
+     "trafienie_luk:0.67:1.15",
+     "atak_luk:1.00:2.00",
+     "unik_luk:0.93:1.20",
+     "atak_luk:1.00:1.71",
+     "trafienie_luk:0.67:0.90",
+     "uderzenie_z_gory_luk:1.20:1.00",
+     "unik_luk:0.93:1.20",
+     "atak_luk:1.00:2.40",
+     "trafienie_luk:0.67:0.90",
+     "atak_luk:1.00:1.71",
+     "upadek_luk:2.00:1.05"
+    ],
+    "atrybut_przed_walka": "dzungla_luk_z_mapa"
+   }
+  },
+  "I6": {
+   "ok": true,
+   "opis": "zwiadowca z dzungla_bananowy_luk: rodzaj luk (oczek. luk), broń ['Bron_dzungla_bananowy_luk'] → ['LeftHand']; klip ataku atak_luk ZAGRANY; klipy ['atak_luk', 'idle_luk', 'trafienie_luk', 'uderzenie_z_gory_luk', 'unik_luk', 'wiwat_luk']; pociski: najwięcej 1 naraz (['Strzala']), próbek z pociskiem 24, na koniec 0; zwykły cios: styl ['pocisk'], przesunięcie aktora 0.25 st; wynik klienta wygrana, serwer s1-4/zwiadowca/auto→1/wygrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 36.67398089999915,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "luk",
+     "szukanie": 0.011488399999507237,
+     "nazwyPociskow": [
+      "Strzala"
+     ],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "przesuniecie": 0.250244140625,
+     "pociskiNaKoniec": 0,
+     "grupy": {
+      "Bron_dzungla_bananowy_luk": {
+       "spaw": [
+        "LeftHand"
+       ],
+       "bryly": 1
+      }
+     },
+     "stylZwyklego": [
+      "pocisk"
+     ],
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 23,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "uderzenie_z_gory"
+     ],
+     "pociskiMax": 1,
+     "kosci": [
+      "HatPivot",
+      "LeftUpperLeg",
+      "LowerTorso",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "RightUpperArm",
+      "RightHand",
+      "UpperTorso",
+      "RightLowerArm",
+      "Head",
+      "RightEar",
+      "StaffPivot",
+      "LeftLowerArm",
+      "LeftUpperArm",
+      "TailTip",
+      "Tail",
+      "LeftEar",
+      "RightLowerLeg",
+      "RightFoot",
+      "RightUpperLeg",
+      "LeftHand"
+     ],
+     "probek": 141,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.zwiadowca_lokalny",
+     "probekZPociskiem": 24,
+     "bronKowala": "dzungla_bananowy_luk",
+     "zagrane": "idle_luk:2.00:1.00@64622.97,trafienie_luk:0.67:1.15@64624.57,atak_luk:1.00:2.40@64625.18,unik_luk:0.93:1.20@64626.37,atak_luk:1.00:2.00@64627.18,unik_luk:0.93:1.20@64628.44,atak_luk:1.00:2.40@64629.24,trafienie_luk:0.67:1.15@64631.12,uderzenie_z_gory_luk:1.20:1.00@64632.45,trafienie_luk:0.67:0.90@64638.44,atak_luk:1.00:2.00@64640.85,unik_luk:0.93:1.20@64642.38,atak_luk:1.00:2.00@64643.44,unik_luk:0.93:1.20@64645.04,uderzenie_z_gory_luk:1.20:1.00@64646.04,unik_luk:0.93:1.20@64647.84,atak_luk:1.00:2.00@64648.63,trafienie_luk:0.67:1.15@64650.30,atak_luk:1.00:2.00@64650.85,trafienie_luk:0.67:0.90@64652.78,uderzenie_z_gory_luk:1.20:1.00@64655.70,wiwat_luk:1.00:1.00@64659.70",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-4/zwiadowca/auto→1/wygrana",
+     "licznik": 6
+    },
+    "proby": [
+     {
+      "id": "s1-4",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle_luk:2.00:1.00",
+     "trafienie_luk:0.67:1.15",
+     "atak_luk:1.00:2.40",
+     "unik_luk:0.93:1.20",
+     "atak_luk:1.00:2.00",
+     "unik_luk:0.93:1.20",
+     "atak_luk:1.00:2.40",
+     "trafienie_luk:0.67:1.15",
+     "uderzenie_z_gory_luk:1.20:1.00",
+     "trafienie_luk:0.67:0.90",
+     "atak_luk:1.00:2.00",
+     "unik_luk:0.93:1.20",
+     "atak_luk:1.00:2.00",
+     "unik_luk:0.93:1.20",
+     "uderzenie_z_gory_luk:1.20:1.00",
+     "unik_luk:0.93:1.20",
+     "atak_luk:1.00:2.00",
+     "trafienie_luk:0.67:1.15",
+     "atak_luk:1.00:2.00",
+     "trafienie_luk:0.67:0.90",
+     "uderzenie_z_gory_luk:1.20:1.00",
+     "wiwat_luk:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "dzungla_bananowy_luk"
+   }
+  },
+  "I7": {
+   "ok": true,
+   "opis": "zwiadowca z dzungla_teczowy_luk: rodzaj luk (oczek. luk), broń ['Bron_dzungla_teczowy_luk'] → ['LeftHand']; klip ataku atak_luk ZAGRANY; klipy ['atak_luk', 'idle_luk', 'trafienie_luk', 'uderzenie_z_gory_luk', 'unik_luk', 'wiwat_luk']; pociski: najwięcej 1 naraz (['Strzala']), próbek z pociskiem 23, na koniec 0; zwykły cios: styl ['pocisk'], przesunięcie aktora 0.21 st; wynik klienta wygrana, serwer s1-5/zwiadowca/auto→1/wygrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 23.5189148999998,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "luk",
+     "szukanie": 0.01789439999993192,
+     "nazwyPociskow": [
+      "Strzala"
+     ],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "przesuniecie": 0.208251953125,
+     "pociskiNaKoniec": 0,
+     "grupy": {
+      "Bron_dzungla_teczowy_luk": {
+       "spaw": [
+        "LeftHand"
+       ],
+       "bryly": 1
+      }
+     },
+     "stylZwyklego": [
+      "pocisk"
+     ],
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 14,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "uderzenie_z_gory"
+     ],
+     "pociskiMax": 1,
+     "kosci": [
+      "HatPivot",
+      "LeftUpperLeg",
+      "LowerTorso",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "RightUpperArm",
+      "RightHand",
+      "UpperTorso",
+      "RightLowerArm",
+      "Head",
+      "RightEar",
+      "StaffPivot",
+      "LeftLowerArm",
+      "LeftUpperArm",
+      "TailTip",
+      "Tail",
+      "LeftEar",
+      "RightLowerLeg",
+      "RightFoot",
+      "RightUpperLeg",
+      "LeftHand"
+     ],
+     "probek": 91,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.zwiadowca_lokalny",
+     "probekZPociskiem": 23,
+     "bronKowala": "dzungla_teczowy_luk",
+     "zagrane": "idle_luk:2.00:1.00@64668.43,trafienie_luk:0.67:1.15@64670.11,atak_luk:1.00:2.00@64670.65,unik_luk:0.93:1.20@64671.90,atak_luk:1.00:2.40@64672.70,trafienie_luk:0.67:1.15@64674.30,atak_luk:1.00:2.40@64674.83,trafienie_luk:0.67:1.15@64676.70,uderzenie_z_gory_luk:1.20:1.00@64677.98,trafienie_luk:0.67:1.15@64682.70,atak_luk:1.00:1.71@64683.31,trafienie_luk:0.67:1.15@64687.24,atak_luk:1.00:2.00@64688.31,wiwat_luk:1.00:1.00@64692.10",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-5/zwiadowca/auto→1/wygrana",
+     "licznik": 7
+    },
+    "proby": [
+     {
+      "id": "s1-5",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle_luk:2.00:1.00",
+     "trafienie_luk:0.67:1.15",
+     "atak_luk:1.00:2.00",
+     "unik_luk:0.93:1.20",
+     "atak_luk:1.00:2.40",
+     "trafienie_luk:0.67:1.15",
+     "atak_luk:1.00:2.40",
+     "trafienie_luk:0.67:1.15",
+     "uderzenie_z_gory_luk:1.20:1.00",
+     "trafienie_luk:0.67:1.15",
+     "atak_luk:1.00:1.71",
+     "trafienie_luk:0.67:1.15",
+     "atak_luk:1.00:2.00",
+     "wiwat_luk:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "dzungla_teczowy_luk"
+   }
+  },
+  "I8": {
+   "ok": true,
+   "opis": "zwiadowca z dzungla_luk_jaguara: rodzaj luk (oczek. luk), broń ['Bron_dzungla_luk_jaguara'] → ['LeftHand']; klip ataku atak_luk ZAGRANY; klipy ['atak_luk', 'idle_luk', 'trafienie_luk', 'uderzenie_z_gory_luk', 'unik_luk', 'wiwat_luk']; pociski: najwięcej 1 naraz (['Strzala']), próbek z pociskiem 45, na koniec 0; zwykły cios: styl ['pocisk'], przesunięcie aktora 0.21 st; wynik klienta wygrana, serwer s1-6/zwiadowca/auto→2/wygrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 43.66426810000121,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "luk",
+     "szukanie": 0.020811200003663544,
+     "nazwyPociskow": [
+      "Strzala"
+     ],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "przesuniecie": 0.205322265625,
+     "pociskiNaKoniec": 0,
+     "grupy": {
+      "Bron_dzungla_luk_jaguara": {
+       "spaw": [
+        "LeftHand"
+       ],
+       "bryly": 1
+      }
+     },
+     "stylZwyklego": [
+      "pocisk"
+     ],
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 23,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "uderzenie_z_gory"
+     ],
+     "pociskiMax": 1,
+     "kosci": [
+      "HatPivot",
+      "LeftUpperLeg",
+      "LowerTorso",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "RightUpperArm",
+      "RightHand",
+      "UpperTorso",
+      "RightLowerArm",
+      "Head",
+      "RightEar",
+      "StaffPivot",
+      "LeftLowerArm",
+      "LeftUpperArm",
+      "TailTip",
+      "Tail",
+      "LeftEar",
+      "RightLowerLeg",
+      "RightFoot",
+      "RightUpperLeg",
+      "LeftHand"
+     ],
+     "probek": 168,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.zwiadowca_lokalny",
+     "probekZPociskiem": 45,
+     "bronKowala": "dzungla_luk_jaguara",
+     "zagrane": "idle_luk:2.00:1.00@64700.83,unik_luk:0.93:1.20@64702.11,atak_luk:1.00:2.40@64702.90,trafienie_luk:0.67:1.15@64704.44,atak_luk:1.00:1.71@64705.03,unik_luk:0.93:1.20@64708.57,atak_luk:1.00:1.71@64709.64,trafienie_luk:0.67:1.15@64713.43,uderzenie_z_gory_luk:1.20:1.00@64714.11,unik_luk:0.93:1.20@64715.97,atak_luk:1.00:1.71@64716.77,trafienie_luk:0.67:0.90@64720.70,atak_luk:1.00:2.40@64723.31,trafienie_luk:0.67:0.90@64726.11,uderzenie_z_gory_luk:1.20:1.00@64728.70,trafienie_luk:0.67:1.15@64730.91,atak_luk:1.00:2.40@64731.44,unik_luk:0.93:1.20@64732.90,atak_luk:1.00:1.71@64733.71,trafienie_luk:0.67:1.15@64737.84,uderzenie_z_gory_luk:1.20:1.00@64739.17,wiwat_luk:1.00:1.00@64744.64",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-6/zwiadowca/auto→2/wygrana",
+     "licznik": 8
+    },
+    "proby": [
+     {
+      "id": "s1-6",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle_luk:2.00:1.00",
+     "unik_luk:0.93:1.20",
+     "atak_luk:1.00:2.40",
+     "trafienie_luk:0.67:1.15",
+     "atak_luk:1.00:1.71",
+     "unik_luk:0.93:1.20",
+     "atak_luk:1.00:1.71",
+     "trafienie_luk:0.67:1.15",
+     "uderzenie_z_gory_luk:1.20:1.00",
+     "unik_luk:0.93:1.20",
+     "atak_luk:1.00:1.71",
+     "trafienie_luk:0.67:0.90",
+     "atak_luk:1.00:2.40",
+     "trafienie_luk:0.67:0.90",
+     "uderzenie_z_gory_luk:1.20:1.00",
+     "trafienie_luk:0.67:1.15",
+     "atak_luk:1.00:2.40",
+     "unik_luk:0.93:1.20",
+     "atak_luk:1.00:1.71",
+     "trafienie_luk:0.67:1.15",
+     "uderzenie_z_gory_luk:1.20:1.00",
+     "wiwat_luk:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "dzungla_luk_jaguara"
+   }
+  },
+  "I9": {
+   "ok": true,
+   "opis": "mag z dzungla_kij_do_selfie: rodzaj kij_do_selfie (oczek. kij_do_selfie), broń ['Bron_dzungla_kij_do_selfie'] → ['StaffPivot']; klip ataku atak ZAGRANY; klipy ['atak', 'idle', 'kula_ognia', 'trafienie', 'unik', 'upadek']; pociski: najwięcej 1 naraz (['PociskIskra']), próbek z pociskiem 5, na koniec 0; zwykły cios: styl ['pocisk'], przesunięcie aktora 0.00 st; wynik klienta przegrana, serwer s1-7/mag/auto→3/przegrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 29.607232299997122,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "kij_do_selfie",
+     "szukanie": 0.020839899996644817,
+     "nazwyPociskow": [
+      "PociskIskra"
+     ],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "przegrana",
+      "paski": 0
+     },
+     "stylZwyklego": [
+      "pocisk"
+     ],
+     "przesuniecie": 0,
+     "grupy": {
+      "Bron_dzungla_kij_do_selfie": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 1
+      }
+     },
+     "stan": {
+      "zwyciezca": "wrog",
+      "faza": "wynik",
+      "zdarzen": 17,
+      "pokonany": "gracz"
+     },
+     "umiejetnosciGracza": [
+      "kula_ognia"
+     ],
+     "pociskiMax": 1,
+     "pociskiNaKoniec": 0,
+     "probek": 114,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.mag_lokalny",
+     "probekZPociskiem": 5,
+     "kosci": [
+      "LeftHand",
+      "LeftFoot",
+      "LowerTorso",
+      "LeftEar",
+      "UpperTorso",
+      "Head",
+      "TailTip",
+      "Tail",
+      "RightLowerArm",
+      "RightUpperArm",
+      "RightHand",
+      "StaffPivot",
+      "HatPivot",
+      "RightUpperLeg",
+      "RightLowerLeg",
+      "RightFoot",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "RightEar",
+      "LeftUpperLeg",
+      "LeftLowerLeg"
+     ],
+     "zagrane": "idle:2.00:1.00@64753.38,trafienie:0.67:0.90@64756.21,atak:0.87:1.33@64758.68,unik:0.93:1.20@64759.87,atak:0.87:1.00@64760.67,trafienie:0.67:1.15@64762.28,kula_ognia:1.80:2.60@64762.88,trafienie:0.67:1.15@64765.61,atak:0.87:1.33@64766.66,trafienie:0.67:1.15@64768.21,atak:0.87:1.33@64768.74,trafienie:0.67:0.90@64771.60,kula_ognia:1.80:2.60@64774.00,trafienie:0.67:1.15@64776.73,atak:0.87:1.00@64777.27,upadek:2.00:1.05@64779.27",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-7/mag/auto→3/przegrana",
+     "licznik": 9
+    },
+    "proby": [
+     {
+      "id": "s1-7",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle:2.00:1.00",
+     "trafienie:0.67:0.90",
+     "atak:0.87:1.33",
+     "unik:0.93:1.20",
+     "atak:0.87:1.00",
+     "trafienie:0.67:1.15",
+     "kula_ognia:1.80:2.60",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.33",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.33",
+     "trafienie:0.67:0.90",
+     "kula_ognia:1.80:2.60",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.00",
+     "upadek:2.00:1.05"
+    ],
+    "atrybut_przed_walka": "dzungla_kij_do_selfie"
+   }
+  },
+  "I10": {
+   "ok": true,
+   "opis": "mag z dzungla_kokosowa_laska: rodzaj kostur (oczek. kostur), broń ['Bron_dzungla_kokosowa_laska'] → ['StaffPivot']; klip ataku atak ZAGRANY; klipy ['atak', 'idle', 'kula_ognia', 'trafienie', 'wiwat']; pociski: najwięcej 1 naraz (['PociskIskra']), próbek z pociskiem 4, na koniec 0; zwykły cios: styl ['pocisk'], przesunięcie aktora 0.00 st; wynik klienta wygrana, serwer s1-7/mag/auto→3/wygrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 17.280055600000196,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "kostur",
+     "szukanie": 0.018014499997661915,
+     "nazwyPociskow": [
+      "PociskIskra"
+     ],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "stylZwyklego": [
+      "pocisk"
+     ],
+     "przesuniecie": 0,
+     "grupy": {
+      "Bron_dzungla_kokosowa_laska": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 1
+      }
+     },
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 8,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "kula_ognia"
+     ],
+     "pociskiMax": 1,
+     "pociskiNaKoniec": 0,
+     "probek": 67,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.mag_lokalny",
+     "probekZPociskiem": 4,
+     "kosci": [
+      "LeftHand",
+      "LeftFoot",
+      "LowerTorso",
+      "LeftEar",
+      "UpperTorso",
+      "Head",
+      "TailTip",
+      "Tail",
+      "RightLowerArm",
+      "RightUpperArm",
+      "RightHand",
+      "StaffPivot",
+      "HatPivot",
+      "RightUpperLeg",
+      "RightLowerLeg",
+      "RightFoot",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "RightEar",
+      "LeftUpperLeg",
+      "LeftLowerLeg"
+     ],
+     "zagrane": "idle:2.00:1.00@64791.71,atak:0.87:1.00@64792.86,trafienie:0.67:1.15@64796.53,atak:0.87:1.33@64797.06,trafienie:0.67:1.15@64798.59,atak:0.87:1.00@64799.19,trafienie:0.67:1.15@64803.18,kula_ognia:1.80:2.09@64804.26,wiwat:1.00:1.00@64809.04",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-7/mag/auto→3/wygrana",
+     "licznik": 10
+    },
+    "proby": [
+     {
+      "id": "s1-7",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle:2.00:1.00",
+     "atak:0.87:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.33",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.00",
+     "trafienie:0.67:1.15",
+     "kula_ognia:1.80:2.09",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "dzungla_kokosowa_laska"
+   }
+  },
+  "I11": {
+   "ok": true,
+   "opis": "mag z dzungla_papuzi_kostur: rodzaj kostur (oczek. kostur), broń ['Bron_dzungla_papuzi_kostur'] → ['StaffPivot']; klip ataku atak ZAGRANY; klipy ['atak', 'idle', 'kula_ognia', 'trafienie', 'unik', 'wiwat']; pociski: najwięcej 1 naraz (['PociskIskra']), próbek z pociskiem 10, na koniec 0; zwykły cios: styl ['pocisk'], przesunięcie aktora 0.00 st; wynik klienta wygrana, serwer s1-8/mag/auto→1/wygrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 31.85400490000029,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "kostur",
+     "szukanie": 0.020192299998598173,
+     "nazwyPociskow": [
+      "PociskIskra"
+     ],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "stylZwyklego": [
+      "pocisk"
+     ],
+     "przesuniecie": 0,
+     "grupy": {
+      "Bron_dzungla_papuzi_kostur": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 1
+      }
+     },
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 18,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "kula_ognia"
+     ],
+     "pociskiMax": 1,
+     "pociskiNaKoniec": 0,
+     "probek": 123,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.mag_lokalny",
+     "probekZPociskiem": 10,
+     "kosci": [
+      "LeftHand",
+      "LeftFoot",
+      "LowerTorso",
+      "LeftEar",
+      "UpperTorso",
+      "Head",
+      "TailTip",
+      "Tail",
+      "RightLowerArm",
+      "RightUpperArm",
+      "RightHand",
+      "StaffPivot",
+      "HatPivot",
+      "RightUpperLeg",
+      "RightLowerLeg",
+      "RightFoot",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "RightEar",
+      "LeftUpperLeg",
+      "LeftLowerLeg"
+     ],
+     "zagrane": "idle:2.00:1.00@64817.83,atak:0.87:1.33@64818.90,trafienie:0.67:1.15@64820.44,atak:0.87:1.00@64821.03,trafienie:0.67:1.15@64824.77,atak:0.87:1.00@64825.30,unik:0.93:1.20@64826.84,kula_ognia:1.80:2.60@64827.91,trafienie:0.67:1.15@64830.36,atak:0.87:1.00@64830.90,atak:0.87:1.00@64833.09,trafienie:0.67:0.90@64835.03,kula_ognia:1.80:2.60@64837.71,trafienie:0.67:1.15@64840.16,atak:0.87:1.00@64840.77,trafienie:0.67:1.15@64844.51,atak:0.87:1.00@64845.04,wiwat:1.00:1.00@64849.57",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-8/mag/auto→1/wygrana",
+     "licznik": 11
+    },
+    "proby": [
+     {
+      "id": "s1-8",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle:2.00:1.00",
+     "atak:0.87:1.33",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.00",
+     "unik:0.93:1.20",
+     "kula_ognia:1.80:2.60",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.00",
+     "atak:0.87:1.00",
+     "trafienie:0.67:0.90",
+     "kula_ognia:1.80:2.60",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.00",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "dzungla_papuzi_kostur"
+   }
+  },
+  "I12": {
+   "ok": true,
+   "opis": "mag z dzungla_kostur_slonca: rodzaj kostur (oczek. kostur), broń ['Bron_dzungla_kostur_slonca'] → ['StaffPivot']; klip ataku atak ZAGRANY; klipy ['atak', 'idle', 'kula_ognia', 'trafienie', 'unik', 'wiwat']; pociski: najwięcej 1 naraz (['PociskIskra']), próbek z pociskiem 8, na koniec 0; zwykły cios: styl ['pocisk'], przesunięcie aktora 0.00 st; wynik klienta wygrana, serwer s1-9/mag/auto→1/wygrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 24.598737499996787,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "kostur",
+     "szukanie": 0.018975699997099582,
+     "nazwyPociskow": [
+      "PociskIskra"
+     ],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "stylZwyklego": [
+      "pocisk"
+     ],
+     "przesuniecie": 0,
+     "grupy": {
+      "Bron_dzungla_kostur_slonca": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 1
+      }
+     },
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 16,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "kula_ognia"
+     ],
+     "pociskiMax": 1,
+     "pociskiNaKoniec": 0,
+     "probek": 95,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.mag_lokalny",
+     "probekZPociskiem": 8,
+     "kosci": [
+      "LeftHand",
+      "LeftFoot",
+      "LowerTorso",
+      "LeftEar",
+      "UpperTorso",
+      "Head",
+      "TailTip",
+      "Tail",
+      "RightLowerArm",
+      "RightUpperArm",
+      "RightHand",
+      "StaffPivot",
+      "HatPivot",
+      "RightUpperLeg",
+      "RightLowerLeg",
+      "RightFoot",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "RightEar",
+      "LeftUpperLeg",
+      "LeftLowerLeg"
+     ],
+     "zagrane": "idle:2.00:1.00@64858.49,atak:0.87:1.00@64859.57,unik:0.93:1.20@64860.89,atak:0.87:1.00@64861.71,trafienie:0.67:1.15@64863.36,atak:0.87:1.33@64863.89,trafienie:0.67:0.90@64865.77,kula_ognia:1.80:2.60@64868.43,unik:0.93:1.20@64870.51,atak:0.87:1.00@64871.31,trafienie:0.67:1.15@64872.97,atak:0.87:1.00@64873.57,trafienie:0.67:1.15@64877.83,kula_ognia:1.80:2.09@64878.90,wiwat:1.00:1.00@64883.03",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-9/mag/auto→1/wygrana",
+     "licznik": 12
+    },
+    "proby": [
+     {
+      "id": "s1-9",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle:2.00:1.00",
+     "atak:0.87:1.00",
+     "unik:0.93:1.20",
+     "atak:0.87:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.33",
+     "trafienie:0.67:0.90",
+     "kula_ognia:1.80:2.60",
+     "unik:0.93:1.20",
+     "atak:0.87:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.00",
+     "trafienie:0.67:1.15",
+     "kula_ognia:1.80:2.09",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "dzungla_kostur_slonca"
+   }
+  },
+  "I13": {
+   "ok": true,
+   "opis": "konsola: 0 wierszy z naszych pakietów z błędem/ostrzeżeniem",
+   "dane": []
+  }
+ },
+ "fps": 15,
+ "atrybuty_przed": {
+  "r": "Human",
+  "w": "rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza"
+ },
+ "konsola_ogon": [
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "ContentId: rbxassetid://93176299614448 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://90226663439862 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://128453699842247 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://117701939539623 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://121799268329020 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://80406225715472 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://113957004364440 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://127723348977040 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://121723531980503 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://93176299614448 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://90226663439862 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://128453699842247 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://117701939539623 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://121799268329020 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://80406225715472 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://113957004364440 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://127723348977040 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://121723531980503 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://73722632452265 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://110555397867071 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://115288527293164 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://93176299614448 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://90226663439862 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://128453699842247 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://117701939539623 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://80406225715472 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://113957004364440 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://127723348977040 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://121723531980503 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://73722632452265 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://110555397867071 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://115288527293164 failed due to: Asset content representation is being generated",
+  "[LasPasGra] walka s1-1 wojownik/auto→1 lesny_slime 1 → wygrana, 14,5 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-2 wojownik/auto→2 lesny_slime 2 → wygrana, 39,0 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-3 wojownik/auto→3 lesny_slime 3 → przegrana, 27,9 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-3 wojownik/auto→3 lesny_slime 3 → wygrana, 20,8 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-4 zwiadowca/auto→1 lesny_slime 1 → przegrana, 29,3 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-4 zwiadowca/auto→1 lesny_slime 1 → wygrana, 29,3 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-5 zwiadowca/auto→1 lesny_slime 1 → wygrana, 18,7 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-6 zwiadowca/auto→2 lesny_slime 2 → wygrana, 31,3 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-7 mag/auto→3 lesny_slime 3 → przegrana, 23,2 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-7 mag/auto→3 lesny_slime 3 → wygrana, 13,2 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-8 mag/auto→1 lesny_slime 1 → wygrana, 25,9 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-9 mag/auto→1 lesny_slime 1 → wygrana, 21,0 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable"
+ ],
+ "edit_po": true
+}

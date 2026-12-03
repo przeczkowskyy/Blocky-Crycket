@@ -1,0 +1,437 @@
+{
+ "status": "propozycja",
+ "metoda": "swiat/postacie/bronie_gladkie.py (+ bronie_gladkie_dzungla.py)",
+ "kraina": "dzungla",
+ "modul_krainy": "swiat/postacie/bronie_dzungli.py",
+ "rejestracja": "from swiat.postacie.bronie_gladkie_dzungla import zarejestruj; zarejestruj()  (BG.BRONIE/AKTORZY/NAZWY/POCHYLENIE — bronie_setow.gladkie() i ekwipunek_json())",
+ "bronie": {
+  "dzungla_maczeta_turysty": {
+   "nazwa": "Maczeta Turysty",
+   "klasa": "wojownik",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla1_Wojownik.png",
+   "glb": "swiat/postacie/wynik/bronie_gladkie/dzungla_maczeta_turysty.glb",
+   "zastepuje": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_maczeta_turysty.glb",
+   "chwyt": "miecz",
+   "rodzaj": "maczeta",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -64.293,
+     -73.524,
+     75.092
+    ],
+    "pochylenie_wlasne": [
+     5.0,
+     5.0,
+     20.0,
+     -45.0
+    ]
+   },
+   "trojkaty": 3854,
+   "kontrola": {
+    "chod": {
+     "odstep": 0.078,
+     "bryla": "Was P1 (Head)",
+     "klatka": 6,
+     "ziemia": 0.774,
+     "klatka_ziemi": 7,
+     "czysto": true
+    },
+    "idle_miecz": {
+     "odstep": 0.074,
+     "bryla": "Glowa (Head)",
+     "klatka": 8,
+     "ziemia": 0.473,
+     "klatka_ziemi": 0,
+     "czysto": true
+    },
+    "atak": {
+     "odstep": 0.085,
+     "bryla": "Futro tulow (UpperTorso)",
+     "klatka": 16,
+     "ziemia": 0.589,
+     "klatka_ziemi": 14,
+     "czysto": true
+    }
+   },
+   "punkt_chwytu": "(0, 0, 0) siatki = środek pięści; oś broni +Y, lico +Z (konwencja chwyty.py)"
+  },
+  "dzungla_ananasowy_miecz": {
+   "nazwa": "Ananasowy Miecz",
+   "klasa": "wojownik",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla2_Wojownik.png",
+   "glb": "swiat/postacie/wynik/bronie_gladkie/dzungla_ananasowy_miecz.glb",
+   "zastepuje": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_ananasowy_miecz.glb",
+   "chwyt": "miecz",
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -25.014,
+     -82.198,
+     86.698
+    ],
+    "pochylenie_wlasne": [
+     5.0,
+     5.0,
+     -20.0,
+     -45.0
+    ]
+   },
+   "trojkaty": 3742,
+   "kontrola": {
+    "chod": {
+     "odstep": 0.13,
+     "bryla": "Was P1 (Head)",
+     "klatka": 0,
+     "ziemia": 0.792,
+     "klatka_ziemi": 7,
+     "czysto": true
+    },
+    "idle_miecz": {
+     "odstep": 0.065,
+     "bryla": "Futro tulow (UpperTorso)",
+     "klatka": 30,
+     "ziemia": 0.674,
+     "klatka_ziemi": 0,
+     "czysto": true
+    },
+    "atak": {
+     "odstep": 0.005,
+     "bryla": "Kepka mala (Head)",
+     "klatka": 7,
+     "ziemia": 0.709,
+     "klatka_ziemi": 14,
+     "czysto": true
+    }
+   },
+   "punkt_chwytu": "(0, 0, 0) siatki = środek pięści; oś broni +Y, lico +Z (konwencja chwyty.py)"
+  },
+  "dzungla_pierzasta_szabla": {
+   "nazwa": "Pierzasta Szabla",
+   "klasa": "wojownik",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla3_Wojownik.png",
+   "glb": "swiat/postacie/wynik/bronie_gladkie/dzungla_pierzasta_szabla.glb",
+   "zastepuje": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_pierzasta_szabla.glb",
+   "chwyt": "miecz",
+   "rodzaj": "szabla",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -9.886,
+     91.865,
+     -83.496
+    ],
+    "pochylenie_wlasne": [
+     5.0,
+     5.0,
+     20.0,
+     60.0
+    ]
+   },
+   "trojkaty": 3848,
+   "kontrola": {
+    "chod": {
+     "odstep": 0.174,
+     "bryla": "Kepka (Head)",
+     "klatka": 16,
+     "ziemia": 0.195,
+     "klatka_ziemi": 17,
+     "czysto": true
+    },
+    "idle_miecz": {
+     "odstep": 0.049,
+     "bryla": "Prega bok P1 (UpperTorso)",
+     "klatka": 0,
+     "ziemia": 0.632,
+     "klatka_ziemi": 0,
+     "czysto": true
+    },
+    "atak": {
+     "odstep": 0.024,
+     "bryla": "Kepka (Head)",
+     "klatka": 12,
+     "ziemia": 0.151,
+     "klatka_ziemi": 2,
+     "czysto": true
+    }
+   },
+   "punkt_chwytu": "(0, 0, 0) siatki = środek pięści; oś broni +Y, lico +Z (konwencja chwyty.py)"
+  },
+  "dzungla_ostrze_slonca": {
+   "nazwa": "Ostrze Słonecznego Kamienia",
+   "klasa": "wojownik",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla4_Wojownik.png",
+   "glb": "swiat/postacie/wynik/bronie_gladkie/dzungla_ostrze_slonca.glb",
+   "zastepuje": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_ostrze_slonca.glb",
+   "chwyt": "miecz",
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -85.0,
+     5.0,
+     0.0
+    ],
+    "pochylenie_wlasne": [
+     5.0,
+     5.0,
+     0.0,
+     0.0
+    ]
+   },
+   "trojkaty": 3788,
+   "kontrola": {
+    "chod": {
+     "odstep": 0.163,
+     "bryla": "Was P1 (Head)",
+     "klatka": 19,
+     "ziemia": 0.682,
+     "klatka_ziemi": 7,
+     "czysto": true
+    },
+    "idle_miecz": {
+     "odstep": 0.189,
+     "bryla": "Prega bok P1 (UpperTorso)",
+     "klatka": 0,
+     "ziemia": 0.516,
+     "klatka_ziemi": 0,
+     "czysto": true
+    },
+    "atak": {
+     "odstep": 0.1,
+     "bryla": "Kepka mala (Head)",
+     "klatka": 17,
+     "ziemia": 0.549,
+     "klatka_ziemi": 14,
+     "czysto": true
+    }
+   },
+   "punkt_chwytu": "(0, 0, 0) siatki = środek pięści; oś broni +Y, lico +Z (konwencja chwyty.py)"
+  },
+  "dzungla_luk_z_mapa": {
+   "nazwa": "Łuk z Mapą Skarbów",
+   "klasa": "zwiadowca",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla1_Zwiadowca.png",
+   "glb": "swiat/postacie/wynik/bronie_gladkie/dzungla_luk_z_mapa.glb",
+   "zastepuje": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_luk_z_mapa.glb",
+   "chwyt": "luk",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0,
+     0.08,
+     0.0
+    ],
+    "rot": [
+     90.0,
+     90.0,
+     0.0
+    ],
+    "pochylenie_wlasne": null
+   },
+   "trojkaty": 3418,
+   "kontrola": {
+    "idle_luk": {
+     "odstep": 0.064,
+     "bryla": "Was L0 (Head)",
+     "klatka": 40,
+     "ziemia": 0.633,
+     "klatka_ziemi": 30,
+     "czysto": true
+    },
+    "chod_luk": {
+     "odstep": 0.085,
+     "bryla": "Futro biodra (LowerTorso)",
+     "klatka": 9,
+     "ziemia": 0.643,
+     "klatka_ziemi": 7,
+     "czysto": true
+    },
+    "atak_luk": {
+     "odstep": 0.013,
+     "bryla": "Futro biodra (LowerTorso)",
+     "klatka": 29,
+     "ziemia": 0.645,
+     "klatka_ziemi": 28,
+     "czysto": true
+    }
+   },
+   "punkt_chwytu": "(0, 0, 0) siatki = środek pięści; oś broni +Y, lico +Z (konwencja chwyty.py)"
+  },
+  "dzungla_bananowy_luk": {
+   "nazwa": "Bananowy Łuk",
+   "klasa": "zwiadowca",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla2_Zwiadowca.png",
+   "glb": "swiat/postacie/wynik/bronie_gladkie/dzungla_bananowy_luk.glb",
+   "zastepuje": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_bananowy_luk.glb",
+   "chwyt": "luk",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0,
+     0.08,
+     0.0
+    ],
+    "rot": [
+     90.0,
+     90.0,
+     0.0
+    ],
+    "pochylenie_wlasne": null
+   },
+   "trojkaty": 2648,
+   "kontrola": {
+    "idle_luk": {
+     "odstep": 0.262,
+     "bryla": "Ogon zawijas (TailTip)",
+     "klatka": 32,
+     "ziemia": 0.352,
+     "klatka_ziemi": 30,
+     "czysto": true
+    },
+    "chod_luk": {
+     "odstep": 0.182,
+     "bryla": "Ogon pasek 1 (TailTip)",
+     "klatka": 11,
+     "ziemia": 0.34,
+     "klatka_ziemi": 8,
+     "czysto": true
+    },
+    "atak_luk": {
+     "odstep": 0.034,
+     "bryla": "Ogon zawijas (TailTip)",
+     "klatka": 18,
+     "ziemia": 0.415,
+     "klatka_ziemi": 0,
+     "czysto": true
+    }
+   },
+   "punkt_chwytu": "(0, 0, 0) siatki = środek pięści; oś broni +Y, lico +Z (konwencja chwyty.py)"
+  },
+  "dzungla_teczowy_luk": {
+   "nazwa": "Tęczowy Łuk",
+   "klasa": "zwiadowca",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla3_Zwiadowca.png",
+   "glb": "swiat/postacie/wynik/bronie_gladkie/dzungla_teczowy_luk.glb",
+   "zastepuje": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_teczowy_luk.glb",
+   "chwyt": "luk",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0,
+     0.08,
+     0.0
+    ],
+    "rot": [
+     90.0,
+     90.0,
+     0.0
+    ],
+    "pochylenie_wlasne": null
+   },
+   "trojkaty": 3580,
+   "kontrola": {
+    "idle_luk": {
+     "odstep": 0.262,
+     "bryla": "Ogon pasek 2 (TailTip)",
+     "klatka": 38,
+     "ziemia": 0.368,
+     "klatka_ziemi": 30,
+     "czysto": true
+    },
+    "chod_luk": {
+     "odstep": 0.142,
+     "bryla": "Ogon pasek 0 (TailTip)",
+     "klatka": 11,
+     "ziemia": 0.336,
+     "klatka_ziemi": 8,
+     "czysto": true
+    },
+    "atak_luk": {
+     "odstep": 0.024,
+     "bryla": "Was L1 (Head)",
+     "klatka": 18,
+     "ziemia": 0.423,
+     "klatka_ziemi": 0,
+     "czysto": true
+    }
+   },
+   "punkt_chwytu": "(0, 0, 0) siatki = środek pięści; oś broni +Y, lico +Z (konwencja chwyty.py)"
+  },
+  "dzungla_luk_jaguara": {
+   "nazwa": "Łuk Jaguara",
+   "klasa": "zwiadowca",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla4_Zwiadowca.png",
+   "glb": "swiat/postacie/wynik/bronie_gladkie/dzungla_luk_jaguara.glb",
+   "zastepuje": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_luk_jaguara.glb",
+   "chwyt": "luk",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0,
+     0.08,
+     0.0
+    ],
+    "rot": [
+     90.0,
+     90.0,
+     0.0
+    ],
+    "pochylenie_wlasne": null
+   },
+   "trojkaty": 3396,
+   "kontrola": {
+    "idle_luk": {
+     "odstep": 0.246,
+     "bryla": "Ogon pasek 2 (TailTip)",
+     "klatka": 38,
+     "ziemia": 0.356,
+     "klatka_ziemi": 30,
+     "czysto": true
+    },
+    "chod_luk": {
+     "odstep": 0.137,
+     "bryla": "Ogon pasek 0 (TailTip)",
+     "klatka": 11,
+     "ziemia": 0.327,
+     "klatka_ziemi": 8,
+     "czysto": true
+    },
+    "atak_luk": {
+     "odstep": 0.02,
+     "bryla": "Was L1 (Head)",
+     "klatka": 18,
+     "ziemia": 0.41,
+     "klatka_ziemi": 0,
+     "czysto": true
+    }
+   },
+   "punkt_chwytu": "(0, 0, 0) siatki = środek pięści; oś broni +Y, lico +Z (konwencja chwyty.py)"
+  }
+ }
+}

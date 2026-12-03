@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Zagroda petów — miejsce, gdzie gracz odstawia pety, które zwykle chodzą za bohaterem (D-085). Sama zagroda: otwarty
-wybieg za płotkiem z przejściem na uliczkę, osiem miejsc na odstawione pety (znaczniki `zagroda_miejsce_1…8`, w kształcie
-litery U wokół przejścia: po trzy przy bocznych płotach, dwa przy tylnym — tu pety pojawiają się w zagrodzie i stąd
+wybieg za płotkiem z przejściem na uliczkę, pięć miejsc na odstawione pety (znaczniki `zagroda_miejsce_1…5`, w kształcie
+litery U wokół przejścia: po dwa przy bocznych płotach, jedno przy tylnym; do 2.12.2026 osiem — tu pety pojawiają się w zagrodzie i stąd
 liczony jest wybieg, po którym chodzą luzem), miski, koryto i siano. Opiekunka Jagoda stoi PRZED zagrodą, obok
 przejścia od strony uliczki (E → okno zagrody, okno w HUD robi Paweł), więc nie zasłania petów. Jajek tu nie ma: jajka
 są w inkubatorach biomów (D-060). Bez szyldu, bez bramki, bez budy i budki opiekunki (ustalenia z 25–26.11.2026).
@@ -37,10 +37,11 @@ KOD = "dach_wylegarnia"
 Y_WYBIEGU = 0.2
 # opiekunka przed zagrodą: na bruku uliczki (y 0 = wierzch bruku), obok prawego słupka przejścia, twarzą do uliczki
 OPIEKUNKA = (7.6, OBRYS[1] / 2.0 + 1.8)
-# osiem miejsc na odstawione pety (układ modułu: +z = przejście i uliczka): 1–2 przy przejściu, potem w głąb, 7–8 przy
-# tylnym płocie; kolejność = kolejność odblokowania (2 → 4 → 6 → 8). 30.11.2026: rozstaw z 29.11 (wybieg 26 × 20)
-# przeskalowany do 44 × 28 (x × 22/13, z × 14/10)
-MIEJSCA = ((-13.5, 6.4), (13.5, 6.4), (-13.5, -0.8), (13.5, -0.8), (-13.5, -8.1), (13.5, -8.1), (-5.8, -7.8), (5.8, -7.8))
+# pięć miejsc na odstawione pety (układ modułu: +z = przejście i uliczka): 1–2 przy przejściu, 3–4 w tylnych narożnikach
+# wybiegu, 5 przy tylnym płocie na środku — równo co ok. 14 st wzdłuż litery U, ten sam obrys co dawniej (prostokąt
+# wybiegu liczony z miejsc się nie zmienia). 3.12.2026 (rozmowa z przewodnikiem 2.12: „zagroda: najwyżej 5 petów”):
+# było osiem miejsc (2 → 4 → 6 → 8); 30.11.2026: rozstaw z 29.11 (wybieg 26 × 20) przeskalowany do 44 × 28
+MIEJSCA = ((-13.5, 6.4), (13.5, 6.4), (-13.5, -8.1), (13.5, -8.1), (0.0, -8.1))
 
 ZIELEN_LAKI = "6DB33F"
 ZIEMIA_SCIEZKI = "B98A5A"

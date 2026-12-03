@@ -1,0 +1,302 @@
+RAPORT — bronie_dzungli
+BRONIE SETÓW DŻUNGLI — 12 broni (po 4 na klasę: sety 1–3 zwykłe i set epicki), modele 3D według ikon z UI.
+
+Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
+Źródło: swiat/postacie/bronie_dzungli.py · wygenerowano 03.12.2026 poleceniem:
+  python -B swiat/postacie/przebuduj.py bronie_dzungli
+Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
+
+PODSUMOWANIE
+- modele z kośćmi: na_kocie_dzungla_maczeta_turysty, na_kocie_dzungla_ananasowy_miecz, na_kocie_dzungla_pierzasta_szabla, na_kocie_dzungla_ostrze_slonca, na_kocie_dzungla_luk_z_mapa, na_kocie_dzungla_bananowy_luk, na_kocie_dzungla_teczowy_luk, na_kocie_dzungla_luk_jaguara, na_kocie_dzungla_kij_do_selfie, na_kocie_dzungla_kokosowa_laska, na_kocie_dzungla_papuzi_kostur, na_kocie_dzungla_kostur_slonca
+- przedmioty (akcesoria): 12
+- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 60 plików, zgodnych 60
+- ostrzeżenia z raportu: 12; uwagi podglądu: 12
+
+ZNANE SŁABOŚCI
+- Propozycja: nazwy i sety z notatki sejfu i zlecenia Pawła (2.12.2026); wygląd według ikon z UI z 29.11 (arkusz dzungla_5_bronie.jpg).
+- Epickie bronie z arkusza (Ostrze Słonecznego Kamienia, Łuk Jaguara, Kostur Złotego Słońca); dawne bronie Słońca z katalogu sklepu zostają w grze jako zwykłe przedmioty krainy.
+- Poświaty z ikon (kryształ ostrza, kokos, kij do selfie) to efekty — świecą tylko bryły z materiałem świecącym.
+- Kij do Selfie ma rodzaj „kij_do_selfie”, w walce gra czar kostura (osobny ruch nie jest tani).
+- Łuki w slocie Weapon trzymane w LEWEJ łapie (jak łuki puli Lv 1–10 i Bagna).
+
+MODEL na_kocie_dzungla_maczeta_turysty „Kot — Maczeta Turysty” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,42 × 3,82 × 2,10
+  trójkąty: 3876 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: dzungla_maczeta_turysty na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_dzungla_ananasowy_miecz „Kot — Ananasowy Miecz” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,45 × 3,82 × 2,10
+  trójkąty: 3652 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: dzungla_ananasowy_miecz na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_dzungla_pierzasta_szabla „Kot — Pierzasta Szabla” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,59 × 3,84 × 2,10
+  trójkąty: 4068 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: dzungla_pierzasta_szabla na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_dzungla_ostrze_slonca „Kot — Ostrze Słonecznego Kamienia” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,46 × 3,82 × 2,10
+  trójkąty: 3816 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: dzungla_ostrze_slonca na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_dzungla_luk_z_mapa „Kot — Łuk z Mapą Skarbów” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,83 × 3,82 × 2,10
+  trójkąty: 4088 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: dzungla_luk_z_mapa na LeftGripAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_dzungla_bananowy_luk „Kot — Bananowy Łuk” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,88 × 3,82 × 2,10
+  trójkąty: 4104 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: dzungla_bananowy_luk na LeftGripAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_dzungla_teczowy_luk „Kot — Tęczowy Łuk” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,76 × 3,82 × 2,12
+  trójkąty: 4156 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: dzungla_teczowy_luk na LeftGripAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_dzungla_luk_jaguara „Kot — Łuk Jaguara” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,87 × 3,82 × 2,10
+  trójkąty: 4220 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: dzungla_luk_jaguara na LeftGripAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_dzungla_kij_do_selfie „Kot — Kij do Selfie” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,59 × 3,82 × 2,10
+  trójkąty: 3768 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: dzungla_kij_do_selfie na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_dzungla_kokosowa_laska „Kot — Kokosowa Laska” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,51 × 3,82 × 2,10
+  trójkąty: 3828 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: dzungla_kokosowa_laska na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_dzungla_papuzi_kostur „Kot — Papuzi Kostur” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,65 × 3,82 × 2,10
+  trójkąty: 5232 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: dzungla_papuzi_kostur na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+MODEL na_kocie_dzungla_kostur_slonca „Kot — Kostur Złotego Słońca” (r15)
+  wymiary ciała: 2,18 × 3,82 × 2,10; z akcesoriami: 2,71 × 3,82 × 2,10
+  trójkąty: 4148 (siatek: 20)
+  budżety ciała R15: Head 680/4000, Torso 404/1750, LeftArm 264/1248, RightArm 264/1248, LeftLeg 244/1248, RightLeg 244/1248
+  kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
+  klipy: idle 60 kl. 2,00 s pętla
+  punkty zaczepienia: FaceCenterAttachment, FaceFrontAttachment, HatAttachment, HairAttachment, NeckAttachment, BodyFrontAttachment, BodyBackAttachment, LeftCollarAttachment, RightCollarAttachment, WaistCenterAttachment, WaistFrontAttachment, WaistBackAttachment, LeftShoulderAttachment, LeftGripAttachment, LeftFootAttachment, RightShoulderAttachment, RightGripAttachment, RightFootAttachment, KapeluszAttachment, KosturAttachment
+  założone: dzungla_kostur_slonca na KosturAttachment (tylko podgląd, bez eksportu)
+  OSTRZEŻENIE: ciało razem: wys 3.82 poza 4.00…10.00 studa (dotyczy ciała awatara; NPC to nie blokuje)
+
+PRZEDMIOTY (każdy = jedna sztywna siatka; (0,0,0) = punkt zaczepienia)
+id                     zaczep                     typ       trójk.  wymiary              attachment_pos        
+dzungla_maczeta_turysty RightGripAttachment        Bron        1344  0,84 × 2,64 × 0,19   (0,02; -0,51; -0,01)  
+dzungla_ananasowy_miecz RightGripAttachment        Bron        1120  0,47 × 2,48 × 0,51   (-0,01; -0,86; 0,04)  
+dzungla_pierzasta_szabla RightGripAttachment        Bron        1536  0,97 × 2,91 × 0,20   (-0,19; -0,53; -0,02) 
+dzungla_ostrze_slonca  RightGripAttachment        Bron        1284  0,67 × 2,80 × 0,20   (-0,00; -0,80; -0,00) 
+dzungla_luk_z_mapa     LeftGripAttachment         Bron        1556  0,26 × 1,63 × 0,82   (-0,00; -0,00; 0,03)  
+dzungla_bananowy_luk   LeftGripAttachment         Bron        1572  0,26 × 1,47 × 0,70   (-0,00; -0,00; 0,21)  
+dzungla_teczowy_luk    LeftGripAttachment         Bron        1624  0,16 × 1,80 × 0,68   (-0,00; -0,00; -0,00) 
+dzungla_luk_jaguara    LeftGripAttachment         Bron        1688  0,18 × 1,76 × 0,55   (0,00; -0,00; 0,18)   
+dzungla_kij_do_selfie  RightGripAttachment        Bron        1236  0,72 × 3,70 × 0,24   (-0,04; -0,93; -0,04) 
+dzungla_kokosowa_laska RightGripAttachment        Bron        1296  0,55 × 3,23 × 0,57   (-0,02; -0,73; -0,00) 
+dzungla_papuzi_kostur  RightGripAttachment        Bron        2700  0,78 × 3,42 × 0,23   (-0,00; -0,82; -0,02) 
+dzungla_kostur_slonca  RightGripAttachment        Bron        1616  0,89 × 3,45 × 0,45   (-0,00; -0,80; -0,00) 
+attachment_pos = minus środek skrzynki siatki od punktu zaczepienia (w ramce zaczepu, przód +Z);
+importer stawia środek MeshPart w środku skrzynki, więc tak trzeba ustawić Attachment w Handle.
+
+
+UWAGI PODGLĄDU
+- na_kocie_dzungla_ananasowy_miecz: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_dzungla_bananowy_luk: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_dzungla_kij_do_selfie: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_dzungla_kokosowa_laska: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_dzungla_kostur_slonca: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_dzungla_luk_jaguara: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_dzungla_luk_z_mapa: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_dzungla_maczeta_turysty: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_dzungla_ostrze_slonca: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_dzungla_papuzi_kostur: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_dzungla_pierzasta_szabla: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+- na_kocie_dzungla_teczowy_luk: kości spoza standardu R15 (LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot) — w Roblox to już nie zwykły R15
+
+KONTROLA EKSPORTÓW
+- na_kocie_dzungla_maczeta_turysty.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_dzungla_maczeta_turysty__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_maczeta_turysty|Scene 1-61 -> ZGODNE
+- na_kocie_dzungla_maczeta_turysty.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_dzungla_ananasowy_miecz.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_dzungla_ananasowy_miecz__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_ananasowy_miecz|Scene 1-61 -> ZGODNE
+- na_kocie_dzungla_ananasowy_miecz.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_dzungla_pierzasta_szabla.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_dzungla_pierzasta_szabla__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_pierzasta_szabla|Scene 1-61 -> ZGODNE
+- na_kocie_dzungla_pierzasta_szabla.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_dzungla_ostrze_slonca.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_dzungla_ostrze_slonca__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_ostrze_slonca|Scene 1-61 -> ZGODNE
+- na_kocie_dzungla_ostrze_slonca.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_dzungla_luk_z_mapa.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_dzungla_luk_z_mapa__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_luk_z_mapa|Scene 1-61 -> ZGODNE
+- na_kocie_dzungla_luk_z_mapa.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_dzungla_bananowy_luk.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_dzungla_bananowy_luk__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_bananowy_luk|Scene 1-61 -> ZGODNE
+- na_kocie_dzungla_bananowy_luk.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_dzungla_teczowy_luk.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_dzungla_teczowy_luk__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_teczowy_luk|Scene 1-61 -> ZGODNE
+- na_kocie_dzungla_teczowy_luk.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_dzungla_luk_jaguara.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_dzungla_luk_jaguara__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_luk_jaguara|Scene 1-61 -> ZGODNE
+- na_kocie_dzungla_luk_jaguara.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_dzungla_kij_do_selfie.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_dzungla_kij_do_selfie__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_kij_do_selfie|Scene 1-61 -> ZGODNE
+- na_kocie_dzungla_kij_do_selfie.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_dzungla_kokosowa_laska.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_dzungla_kokosowa_laska__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_kokosowa_laska|Scene 1-61 -> ZGODNE
+- na_kocie_dzungla_kokosowa_laska.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_dzungla_papuzi_kostur.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_dzungla_papuzi_kostur__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_papuzi_kostur|Scene 1-61 -> ZGODNE
+- na_kocie_dzungla_papuzi_kostur.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- na_kocie_dzungla_kostur_slonca.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje brak -> ZGODNE
+- na_kocie_dzungla_kostur_slonca__idle.fbx: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje na_kocie_dzungla_kostur_slonca|Scene 1-61 -> ZGODNE
+- na_kocie_dzungla_kostur_slonca.glb: siatki 40, kości 23, trójkąty 2784, wzrost 3.82 st., akcje idle 0-60 -> ZGODNE
+- dzungla_maczeta_turysty.fbx: siatki 1, kości 0, trójkąty 1344, wzrost 2.64 st., akcje brak -> ZGODNE
+- dzungla_maczeta_turysty.glb: siatki 1, kości 0, trójkąty 1344, wzrost 2.64 st., akcje brak -> ZGODNE
+- dzungla_ananasowy_miecz.fbx: siatki 1, kości 0, trójkąty 1120, wzrost 2.48 st., akcje brak -> ZGODNE
+- dzungla_ananasowy_miecz.glb: siatki 1, kości 0, trójkąty 1120, wzrost 2.48 st., akcje brak -> ZGODNE
+- dzungla_pierzasta_szabla.fbx: siatki 1, kości 0, trójkąty 1536, wzrost 2.91 st., akcje brak -> ZGODNE
+- dzungla_pierzasta_szabla.glb: siatki 1, kości 0, trójkąty 1536, wzrost 2.91 st., akcje brak -> ZGODNE
+- dzungla_ostrze_slonca.fbx: siatki 1, kości 0, trójkąty 1284, wzrost 2.80 st., akcje brak -> ZGODNE
+- dzungla_ostrze_slonca.glb: siatki 1, kości 0, trójkąty 1284, wzrost 2.80 st., akcje brak -> ZGODNE
+- dzungla_luk_z_mapa.fbx: siatki 1, kości 0, trójkąty 1556, wzrost 1.63 st., akcje brak -> ZGODNE
+- dzungla_luk_z_mapa.glb: siatki 1, kości 0, trójkąty 1556, wzrost 1.63 st., akcje brak -> ZGODNE
+- dzungla_bananowy_luk.fbx: siatki 1, kości 0, trójkąty 1572, wzrost 1.47 st., akcje brak -> ZGODNE
+- dzungla_bananowy_luk.glb: siatki 1, kości 0, trójkąty 1572, wzrost 1.47 st., akcje brak -> ZGODNE
+- dzungla_teczowy_luk.fbx: siatki 1, kości 0, trójkąty 1624, wzrost 1.80 st., akcje brak -> ZGODNE
+- dzungla_teczowy_luk.glb: siatki 1, kości 0, trójkąty 1624, wzrost 1.80 st., akcje brak -> ZGODNE
+- dzungla_luk_jaguara.fbx: siatki 1, kości 0, trójkąty 1688, wzrost 1.76 st., akcje brak -> ZGODNE
+- dzungla_luk_jaguara.glb: siatki 1, kości 0, trójkąty 1688, wzrost 1.76 st., akcje brak -> ZGODNE
+- dzungla_kij_do_selfie.fbx: siatki 1, kości 0, trójkąty 1236, wzrost 3.70 st., akcje brak -> ZGODNE
+- dzungla_kij_do_selfie.glb: siatki 1, kości 0, trójkąty 1236, wzrost 3.70 st., akcje brak -> ZGODNE
+- dzungla_kokosowa_laska.fbx: siatki 1, kości 0, trójkąty 1296, wzrost 3.23 st., akcje brak -> ZGODNE
+- dzungla_kokosowa_laska.glb: siatki 1, kości 0, trójkąty 1296, wzrost 3.23 st., akcje brak -> ZGODNE
+- dzungla_papuzi_kostur.fbx: siatki 1, kości 0, trójkąty 2700, wzrost 3.42 st., akcje brak -> ZGODNE
+- dzungla_papuzi_kostur.glb: siatki 1, kości 0, trójkąty 2700, wzrost 3.42 st., akcje brak -> ZGODNE
+- dzungla_kostur_slonca.fbx: siatki 1, kości 0, trójkąty 1616, wzrost 3.45 st., akcje brak -> ZGODNE
+- dzungla_kostur_slonca.glb: siatki 1, kości 0, trójkąty 1616, wzrost 3.45 st., akcje brak -> ZGODNE
+
+PLIKI
+- na_kocie_dzungla_maczeta_turysty_plansza.jpg
+- na_kocie_dzungla_ananasowy_miecz_plansza.jpg
+- na_kocie_dzungla_pierzasta_szabla_plansza.jpg
+- na_kocie_dzungla_ostrze_slonca_plansza.jpg
+- na_kocie_dzungla_luk_z_mapa_plansza.jpg
+- na_kocie_dzungla_bananowy_luk_plansza.jpg
+- na_kocie_dzungla_teczowy_luk_plansza.jpg
+- na_kocie_dzungla_luk_jaguara_plansza.jpg
+- na_kocie_dzungla_kij_do_selfie_plansza.jpg
+- na_kocie_dzungla_kokosowa_laska_plansza.jpg
+- na_kocie_dzungla_papuzi_kostur_plansza.jpg
+- na_kocie_dzungla_kostur_slonca_plansza.jpg
+- przedmioty/dzungla_maczeta_turysty.fbx
+- przedmioty/dzungla_maczeta_turysty.glb
+- przedmioty/dzungla_maczeta_turysty_tekstury/
+- ikony/dzungla_maczeta_turysty_ikona.png
+- przedmioty/dzungla_ananasowy_miecz.fbx
+- przedmioty/dzungla_ananasowy_miecz.glb
+- przedmioty/dzungla_ananasowy_miecz_tekstury/
+- ikony/dzungla_ananasowy_miecz_ikona.png
+- przedmioty/dzungla_pierzasta_szabla.fbx
+- przedmioty/dzungla_pierzasta_szabla.glb
+- przedmioty/dzungla_pierzasta_szabla_tekstury/
+- ikony/dzungla_pierzasta_szabla_ikona.png
+- przedmioty/dzungla_ostrze_slonca.fbx
+- przedmioty/dzungla_ostrze_slonca.glb
+- przedmioty/dzungla_ostrze_slonca_tekstury/
+- ikony/dzungla_ostrze_slonca_ikona.png
+- przedmioty/dzungla_luk_z_mapa.fbx
+- przedmioty/dzungla_luk_z_mapa.glb
+- przedmioty/dzungla_luk_z_mapa_tekstury/
+- ikony/dzungla_luk_z_mapa_ikona.png
+- przedmioty/dzungla_bananowy_luk.fbx
+- przedmioty/dzungla_bananowy_luk.glb
+- przedmioty/dzungla_bananowy_luk_tekstury/
+- ikony/dzungla_bananowy_luk_ikona.png
+- przedmioty/dzungla_teczowy_luk.fbx
+- przedmioty/dzungla_teczowy_luk.glb
+- przedmioty/dzungla_teczowy_luk_tekstury/
+- ikony/dzungla_teczowy_luk_ikona.png
+- przedmioty/dzungla_luk_jaguara.fbx
+- przedmioty/dzungla_luk_jaguara.glb
+- przedmioty/dzungla_luk_jaguara_tekstury/
+- ikony/dzungla_luk_jaguara_ikona.png
+- przedmioty/dzungla_kij_do_selfie.fbx
+- przedmioty/dzungla_kij_do_selfie.glb
+- przedmioty/dzungla_kij_do_selfie_tekstury/
+- ikony/dzungla_kij_do_selfie_ikona.png
+- przedmioty/dzungla_kokosowa_laska.fbx
+- przedmioty/dzungla_kokosowa_laska.glb
+- przedmioty/dzungla_kokosowa_laska_tekstury/
+- ikony/dzungla_kokosowa_laska_ikona.png
+- przedmioty/dzungla_papuzi_kostur.fbx
+- przedmioty/dzungla_papuzi_kostur.glb
+- przedmioty/dzungla_papuzi_kostur_tekstury/
+- ikony/dzungla_papuzi_kostur_ikona.png
+- przedmioty/dzungla_kostur_slonca.fbx
+- przedmioty/dzungla_kostur_slonca.glb
+- przedmioty/dzungla_kostur_slonca_tekstury/
+- ikony/dzungla_kostur_slonca_ikona.png
+- bronie_dzungli_ikony_arkusz.jpg
+- ekwipunek.json
+- bronie_dzungli_porownanie.png
+- bronie_dzungli_na_kocie.jpg
+- raport.json
+- raport.txt

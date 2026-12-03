@@ -2,7 +2,7 @@ RAPORT — pula_wojownika_targowy
 PULA WOJOWNIKA Lv 1–10 — arkusz Targowy (kolumna 2) na kocie-wojowniku. Status: propozycja.
 
 Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
-Źródło: swiat/postacie/pula_wojownika_targowy.py · wygenerowano 26.11.2026 poleceniem:
+Źródło: swiat/postacie/pula_wojownika_targowy.py · wygenerowano 03.12.2026 poleceniem:
   python -B swiat/postacie/przebuduj.py pula_wojownika_targowy
 Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
 
@@ -24,8 +24,8 @@ ZNANE SŁABOŚCI
 - W Roblox Studio nic z tego nie było budowane ani oglądane; nic nie zostało wgrane.
 
 MODEL pula_wojownika_targowy „Kot-wojownik — Targowy” (r15)
-  wymiary ciała: 2,20 × 3,15 × 2,24; z akcesoriami: 2,77 × 4,04 × 2,24
-  trójkąty: 5976 (siatek: 19)
+  wymiary ciała: 2,20 × 3,15 × 2,24; z akcesoriami: 2,78 × 4,04 × 2,24
+  trójkąty: 8092 (siatek: 19)
   budżety ciała R15: Head 680/4000, Torso 2376/1750, LeftArm 452/1248, RightArm 344/1248, LeftLeg 312/1248, RightLeg 312/1248
   kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
   klipy: idle 60 kl. 2,00 s pętla
@@ -36,7 +36,7 @@ MODEL pula_wojownika_targowy „Kot-wojownik — Targowy” (r15)
 
 PRZEDMIOTY (każdy = jedna sztywna siatka; (0,0,0) = punkt zaczepienia)
 id                     zaczep                     typ       trójk.  wymiary              attachment_pos        
-kot_rycerz_targowy_helm HatAttachment              Hat          856  2,30 × 1,65 × 1,80   (-0,00; -0,04; 0,01)  
+kot_rycerz_targowy_helm HatAttachment              Hat         2972  2,31 × 1,65 × 1,84   (-0,00; -0,04; -0,00) 
 kot_rycerz_targowy_miecz RightGripAttachment        Bron         292  0,75 × 1,72 × 0,19   (0,26; -0,50; -0,01)  
 attachment_pos = minus środek skrzynki siatki od punktu zaczepienia (w ramce zaczepu, przód +Z);
 importer stawia środek MeshPart w środku skrzynki, więc tak trzeba ustawić Attachment w Handle.
@@ -59,8 +59,8 @@ KONTROLA EKSPORTÓW
 - pula_wojownika_targowy.fbx: siatki 38, kości 23, trójkąty 5080, wzrost 3.15 st., akcje brak -> ZGODNE
 - pula_wojownika_targowy__idle.fbx: siatki 38, kości 23, trójkąty 5080, wzrost 3.15 st., akcje pula_wojownika_targowy|Scene 1-61 -> ZGODNE
 - pula_wojownika_targowy.glb: siatki 38, kości 23, trójkąty 5080, wzrost 3.15 st., akcje idle 0-60 -> ZGODNE
-- kot_rycerz_targowy_helm.fbx: siatki 1, kości 0, trójkąty 856, wzrost 1.65 st., akcje brak -> ZGODNE
-- kot_rycerz_targowy_helm.glb: siatki 1, kości 0, trójkąty 856, wzrost 1.65 st., akcje brak -> ZGODNE
+- kot_rycerz_targowy_helm.fbx: siatki 1, kości 0, trójkąty 2972, wzrost 1.65 st., akcje brak -> ZGODNE
+- kot_rycerz_targowy_helm.glb: siatki 1, kości 0, trójkąty 2972, wzrost 1.65 st., akcje brak -> ZGODNE
 - kot_rycerz_targowy_miecz.fbx: siatki 1, kości 0, trójkąty 292, wzrost 1.72 st., akcje brak -> ZGODNE
 - kot_rycerz_targowy_miecz.glb: siatki 1, kości 0, trójkąty 292, wzrost 1.72 st., akcje brak -> ZGODNE
 - ekwipunek: pula_wojownika_targowy_cialo.fbx: siatki 55, kości 23, trójkąty 2964, wzrost 3.82 st., akcje brak -> ZGODNE

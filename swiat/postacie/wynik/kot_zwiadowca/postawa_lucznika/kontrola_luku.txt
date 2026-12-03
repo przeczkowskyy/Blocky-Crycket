@@ -1,0 +1,74 @@
+# Kontrola klipów łuku (python -B swiat/postacie/kot_zwiadowca.py --kontrola-luku), 3.12.2026
+## PO poprawce
+=== ciało: golas
+  idle_luk   łuk +0.06 zwiad_luk_tropiciela Kepka mala (Head) kl.38 | włosy/wąsy +0.47 | ziemia +0.26 | łapy +0.06 LeftLowerArm→Futro tulow (UpperTorso) kl.27 | łapy-włosy +0.42
+  chod_luk   łuk +0.07 zwiad_luk_tropiciela Kepka mala (Head) kl.18 | włosy/wąsy +0.53 | ziemia +0.25 | łapy +0.07 LeftLowerArm→Futro tulow (UpperTorso) kl.6 | łapy-włosy +0.43
+  strzal_luk łuk +0.11 zwiad_luk_tropiciela Kepka mala (Head) kl.41 | włosy/wąsy +0.18 | ziemia +0.27 | łapy -0.03 LeftLowerArm→Glowa (Head) kl.16 | łapy-włosy +0.24
+  atak_luk   łuk +0.11 zwiad_luk_tropiciela Kepka mala (Head) kl.29 | włosy/wąsy +0.18 | ziemia +0.27 | łapy -0.03 LeftLowerArm→Glowa (Head) kl.11 | łapy-włosy +0.24
+=== ciało: czlowiek
+  idle_luk   łuk +0.18 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.31 | włosy/wąsy +0.52 | ziemia +0.26 | łapy +0.02 LeftLowerArm→Koszulka (UpperTorso) kl.35 | łapy-włosy +0.51
+  chod_luk   łuk +0.17 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.6 | włosy/wąsy +0.57 | ziemia +0.25 | łapy +0.02 LeftLowerArm→Koszulka (UpperTorso) kl.6 | łapy-włosy +0.50
+  strzal_luk łuk +0.19 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.0 | włosy/wąsy +0.10 | ziemia +0.27 | łapy -0.03 LeftLowerArm→Glowa (Head) kl.14 | łapy-włosy +0.32
+  atak_luk   łuk +0.19 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.0 | włosy/wąsy +0.10 | ziemia +0.27 | łapy -0.03 LeftLowerArm→Glowa (Head) kl.10 | łapy-włosy +0.32
+=== ciało: polbog
+  idle_luk   łuk +0.18 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.31 | włosy/wąsy +0.51 | ziemia +0.26 | łapy +0.02 LeftLowerArm→Koszulka (UpperTorso) kl.35 | łapy-włosy +0.49
+  chod_luk   łuk +0.17 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.6 | włosy/wąsy +0.56 | ziemia +0.25 | łapy +0.02 LeftLowerArm→Koszulka (UpperTorso) kl.6 | łapy-włosy +0.47
+  strzal_luk łuk +0.19 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.0 | włosy/wąsy +0.10 | ziemia +0.27 | łapy -0.03 LeftLowerArm→Glowa (Head) kl.14 | łapy-włosy +0.29
+  atak_luk   łuk +0.19 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.0 | włosy/wąsy +0.10 | ziemia +0.27 | łapy -0.03 LeftLowerArm→Glowa (Head) kl.10 | łapy-włosy +0.29
+=== ciało: goblin
+  idle_luk   łuk +0.18 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.31 | włosy/wąsy +0.51 | ziemia +0.26 | łapy +0.02 LeftLowerArm→Koszulka (UpperTorso) kl.35 | łapy-włosy +0.49
+  chod_luk   łuk +0.17 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.6 | włosy/wąsy +0.56 | ziemia +0.25 | łapy +0.02 LeftLowerArm→Koszulka (UpperTorso) kl.6 | łapy-włosy +0.47
+  strzal_luk łuk +0.19 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.0 | włosy/wąsy +0.11 | ziemia +0.27 | łapy -0.03 LeftLowerArm→Glowa (Head) kl.14 | łapy-włosy +0.28
+  atak_luk   łuk +0.19 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.0 | włosy/wąsy +0.11 | ziemia +0.27 | łapy -0.03 LeftLowerArm→Glowa (Head) kl.10 | łapy-włosy +0.28
+=== ciało: mroczny_elf
+  idle_luk   łuk +0.18 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.31 | włosy/wąsy +0.16 | ziemia +0.26 | łapy +0.02 LeftLowerArm→Koszulka (UpperTorso) kl.35 | łapy-włosy +0.07
+  chod_luk   łuk +0.17 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.6 | włosy/wąsy +0.15 | ziemia +0.25 | łapy +0.02 LeftLowerArm→Koszulka (UpperTorso) kl.6 | łapy-włosy +0.04
+  strzal_luk łuk +0.19 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.0 | włosy/wąsy +0.10 | ziemia +0.27 | łapy -0.03 LeftLowerArm→Glowa (Head) kl.14 | łapy-włosy -0.06
+  atak_luk   łuk +0.19 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.0 | włosy/wąsy +0.10 | ziemia +0.27 | łapy -0.03 LeftLowerArm→Glowa (Head) kl.10 | łapy-włosy -0.06
+=== ciało: elf
+  idle_luk   łuk +0.18 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.31 | włosy/wąsy +0.16 | ziemia +0.26 | łapy +0.02 LeftLowerArm→Koszulka (UpperTorso) kl.35 | łapy-włosy +0.00
+  chod_luk   łuk +0.17 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.6 | włosy/wąsy +0.15 | ziemia +0.25 | łapy +0.02 LeftLowerArm→Koszulka (UpperTorso) kl.6 | łapy-włosy -0.03
+  strzal_luk łuk +0.19 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.0 | włosy/wąsy +0.10 | ziemia +0.27 | łapy -0.03 LeftLowerArm→Glowa (Head) kl.14 | łapy-włosy -0.09
+  atak_luk   łuk +0.19 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.0 | włosy/wąsy +0.10 | ziemia +0.27 | łapy -0.03 LeftLowerArm→Glowa (Head) kl.10 | łapy-włosy -0.09
+=== ciało: ork
+  idle_luk   łuk +0.18 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.31 | włosy/wąsy +0.52 | ziemia +0.26 | łapy +0.02 LeftLowerArm→Koszulka (UpperTorso) kl.35 | łapy-włosy +0.55
+  chod_luk   łuk +0.17 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.6 | włosy/wąsy +0.57 | ziemia +0.25 | łapy +0.02 LeftLowerArm→Koszulka (UpperTorso) kl.6 | łapy-włosy +0.53
+  strzal_luk łuk +0.19 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.0 | włosy/wąsy +0.10 | ziemia +0.27 | łapy -0.03 LeftLowerArm→Glowa (Head) kl.14 | łapy-włosy +0.35
+  atak_luk   łuk +0.19 bagno_trzcinowy_luk Spodenki (LowerTorso) kl.0 | włosy/wąsy +0.10 | ziemia +0.27 | łapy -0.03 LeftLowerArm→Glowa (Head) kl.10 | łapy-włosy +0.35
+
+## PRZED poprawką (klipy z HEAD)
+=== ciało: golas
+  idle_luk   łuk +0.20 bagno_trzcinowy_luk Ogon pasek 2 (TailTip) kl.32 | włosy/wąsy +0.77 | ziemia +0.20 | łapy -0.05 LeftLowerArm→Ogon zawijas (TailTip) kl.31 | łapy-włosy +0.55
+  chod_luk   łuk +0.11 bagno_luk_rechotka Ogon pasek 0 (TailTip) kl.12 | włosy/wąsy +0.71 | ziemia +0.18 | łapy -0.03 LeftLowerArm→Ogon zawijas (TailTip) kl.16 | łapy-włosy +0.57
+  strzal_luk łuk +0.01 bagno_trzcinowy_luk Ogon zawijas (TailTip) kl.29 | włosy/wąsy -0.02 | ziemia +0.25 | łapy -0.42 RightHand→Futro tulow (UpperTorso) kl.11 | łapy-włosy +0.35
+  atak_luk   łuk +0.01 bagno_trzcinowy_luk Ogon zawijas (TailTip) kl.18 | włosy/wąsy -0.01 | ziemia +0.25 | łapy -0.42 RightHand→Futro tulow (UpperTorso) kl.8 | łapy-włosy +0.35
+=== ciało: czlowiek
+  idle_luk   łuk +0.10 bagno_trzcinowy_luk Ogon pasek 2 (TailTip) kl.37 | włosy/wąsy +0.77 | ziemia +0.20 | łapy +0.04 LeftLowerArm→Ogon koncowka (TailTip) kl.37 | łapy-włosy +0.62
+  chod_luk   łuk +0.11 bagno_luk_rechotka Ogon nasada (Tail) kl.12 | włosy/wąsy +0.71 | ziemia +0.18 | łapy +0.05 LeftHand→Ogon koncowka (TailTip) kl.17 | łapy-włosy +0.61
+  strzal_luk łuk +0.03 bagno_trzcinowy_luk Ogon koncowka (TailTip) kl.4 | włosy/wąsy -0.01 | ziemia +0.25 | łapy -0.46 RightHand→Koszulka (UpperTorso) kl.11 | łapy-włosy +0.42
+  atak_luk   łuk +0.03 bagno_trzcinowy_luk Ogon koncowka (TailTip) kl.3 | włosy/wąsy -0.01 | ziemia +0.25 | łapy -0.46 RightHand→Koszulka (UpperTorso) kl.8 | łapy-włosy +0.42
+=== ciało: polbog
+  idle_luk   łuk +0.12 zwiad_luk_tropiciela Ogon koncowka (TailTip) kl.36 | włosy/wąsy +0.76 | ziemia +0.20 | łapy +0.04 LeftLowerArm→Ogon koncowka (TailTip) kl.37 | łapy-włosy +0.60
+  chod_luk   łuk +0.11 bagno_luk_rechotka Ogon nasada (Tail) kl.12 | włosy/wąsy +0.69 | ziemia +0.18 | łapy +0.05 LeftHand→Ogon koncowka (TailTip) kl.17 | łapy-włosy +0.57
+  strzal_luk łuk +0.03 bagno_trzcinowy_luk Ogon koncowka (TailTip) kl.4 | włosy/wąsy -0.01 | ziemia +0.25 | łapy -0.46 RightHand→Koszulka (UpperTorso) kl.11 | łapy-włosy +0.38
+  atak_luk   łuk +0.03 bagno_trzcinowy_luk Ogon koncowka (TailTip) kl.3 | włosy/wąsy -0.01 | ziemia +0.25 | łapy -0.46 RightHand→Koszulka (UpperTorso) kl.8 | łapy-włosy +0.38
+=== ciało: goblin
+  idle_luk   łuk -0.02 dzungla_bananowy_luk Ogon kepka 1 (TailTip) kl.24 | włosy/wąsy +0.77 | ziemia +0.20 | łapy -0.02 LeftLowerArm→Ogon kepka 2 (TailTip) kl.23 | łapy-włosy +0.61
+  chod_luk   łuk -0.01 dzungla_bananowy_luk Ogon kepka 1 (TailTip) kl.19 | włosy/wąsy +0.70 | ziemia +0.18 | łapy -0.02 LeftHand→Ogon kepka 1 (TailTip) kl.18 | łapy-włosy +0.58
+  strzal_luk łuk -0.06 bagno_luk_wazki Ogon kepka 1 (TailTip) kl.36 | włosy/wąsy -0.01 | ziemia +0.25 | łapy -0.46 RightHand→Koszulka (UpperTorso) kl.11 | łapy-włosy +0.33
+  atak_luk   łuk -0.07 bagno_trzcinowy_luk Ogon kepka 1 (TailTip) kl.28 | włosy/wąsy -0.01 | ziemia +0.25 | łapy -0.46 RightHand→Koszulka (UpperTorso) kl.8 | łapy-włosy +0.33
+=== ciało: mroczny_elf
+  idle_luk   łuk +0.09 bagno_trzcinowy_luk Plomyk jezyk 0 (TailTip) kl.28 | włosy/wąsy +0.49 | ziemia +0.20 | łapy +0.04 LeftHand→Plomyk (TailTip) kl.32 | łapy-włosy +0.11
+  chod_luk   łuk +0.11 bagno_trzcinowy_luk Plomyk jezyk 0 (TailTip) kl.19 | włosy/wąsy +0.46 | ziemia +0.18 | łapy +0.03 LeftHand→Plomyk (TailTip) kl.18 | łapy-włosy +0.09
+  strzal_luk łuk +0.02 bagno_trzcinowy_luk Plomyk jezyk 0 (TailTip) kl.37 | włosy/wąsy -0.01 | ziemia +0.25 | łapy -0.46 RightHand→Koszulka (UpperTorso) kl.11 | łapy-włosy -0.06
+  atak_luk   łuk +0.04 bagno_trzcinowy_luk Plomyk jezyk 0 (TailTip) kl.28 | włosy/wąsy -0.01 | ziemia +0.25 | łapy -0.46 RightHand→Koszulka (UpperTorso) kl.8 | łapy-włosy -0.06
+=== ciało: elf
+  idle_luk   łuk -0.02 bagno_trzcinowy_luk Kita (TailTip) kl.37 | włosy/wąsy +0.49 | ziemia +0.20 | łapy -0.07 LeftLowerArm→Kita czubek (TailTip) kl.24 | łapy-włosy +0.11
+  chod_luk   łuk -0.01 dzungla_teczowy_luk Kita (TailTip) kl.11 | włosy/wąsy +0.46 | ziemia +0.18 | łapy -0.06 LeftLowerArm→Kita czubek (TailTip) kl.19 | łapy-włosy +0.09
+  strzal_luk łuk -0.04 dzungla_bananowy_luk Kita czubek (TailTip) kl.17 | włosy/wąsy -0.06 | ziemia +0.25 | łapy -0.46 RightHand→Koszulka (UpperTorso) kl.11 | łapy-włosy -0.09
+  atak_luk   łuk -0.05 bagno_trzcinowy_luk Kita zabek (TailTip) kl.28 | włosy/wąsy -0.06 | ziemia +0.25 | łapy -0.46 RightHand→Koszulka (UpperTorso) kl.8 | łapy-włosy -0.08
+=== ciało: ork
+  idle_luk   łuk +0.10 bagno_trzcinowy_luk Ogon pasek 2 (TailTip) kl.37 | włosy/wąsy +0.77 | ziemia +0.20 | łapy +0.04 LeftLowerArm→Ogon koncowka (TailTip) kl.37 | łapy-włosy +0.65
+  chod_luk   łuk +0.11 bagno_luk_rechotka Ogon nasada (Tail) kl.12 | włosy/wąsy +0.71 | ziemia +0.18 | łapy +0.05 LeftHand→Ogon koncowka (TailTip) kl.17 | łapy-włosy +0.62
+  strzal_luk łuk +0.03 bagno_trzcinowy_luk Ogon koncowka (TailTip) kl.4 | włosy/wąsy -0.01 | ziemia +0.25 | łapy -0.46 RightHand→Koszulka (UpperTorso) kl.11 | łapy-włosy +0.44
+  atak_luk   łuk +0.03 bagno_trzcinowy_luk Ogon koncowka (TailTip) kl.3 | włosy/wąsy -0.01 | ziemia +0.25 | łapy -0.46 RightHand→Koszulka (UpperTorso) kl.8 | łapy-włosy +0.44

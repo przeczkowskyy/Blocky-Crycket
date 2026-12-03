@@ -1,0 +1,106 @@
+{
+ "id": "legenda_arcydruid",
+ "nazwa": "Kostur Pradawnej Ropuchy",
+ "set": "Arcydruid Pradawnej Ropuchy",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5DE08B",
+ "kolor_efektu2": "E8FF7E",
+ "efekty": "orbita,puls,aura",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    -0.0627,
+    0.8813,
+    0.02
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek zielonej kuli; oś Y = oś orbity trzech świetlików (promień 0,42)"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    -0.0627,
+    0.8813,
+    0.02
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "zarodniki światła wokół kuli i kapelusza ropuchy (aura)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    -0.0627,
+    0.3813,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dół smugi: drzewce pod kulą (zapas, bez słowa smuga)"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    -0.0627,
+    1.1813,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "góra smugi: nad ropuchą (zapas)"
+  }
+ },
+ "czesci": {
+  "Swiec_Kula": {
+   "neon": "5DE08B",
+   "puls": 0.8
+  },
+  "Orbita_1": {
+   "neon": "E8FF7E",
+   "orbita": 1.0,
+   "promien": 0.42,
+   "kat": 10.0,
+   "puls": 0.6,
+   "migotanie": true
+  },
+  "Orbita_2": {
+   "neon": "E8FF7E",
+   "orbita": 1.0,
+   "promien": 0.42,
+   "kat": 130.0,
+   "puls": 0.6,
+   "migotanie": true
+  },
+  "Orbita_3": {
+   "neon": "E8FF7E",
+   "orbita": 1.0,
+   "promien": 0.42,
+   "kat": 250.0,
+   "puls": 0.6,
+   "migotanie": true
+  }
+ },
+ "orbita": {
+  "predkosc": 50,
+  "os": "Efekt_Orbita",
+  "kepler": false
+ },
+ "promien_efektu": 0.6,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "idle": {
+  "odstep": 0.257,
+  "bryla": "Kepka mala (Head)",
+  "klatka": 8,
+  "ziemia": 0.099,
+  "klatka_ziemi": 0,
+  "czysto": true
+ },
+ "chod": {
+  "odstep": 0.276,
+  "bryla": "Kepka mala (Head)",
+  "klatka": 0,
+  "ziemia": 0.046,
+  "klatka_ziemi": 7,
+  "czysto": true
+ },
+ "atak": {
+  "odstep": 0.229,
+  "bryla": "Was P1 (Head)",
+  "klatka": 21,
+  "ziemia": 0.099,
+  "klatka_ziemi": 0,
+  "czysto": true
+ }
+}

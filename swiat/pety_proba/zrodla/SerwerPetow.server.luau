@@ -288,6 +288,21 @@ local function zapiszWybor(gracz: Player, w: any)
 	end
 end
 
+-- 3.12.2026 (rozmowa z przewodnikiem 2.12: „najwyżej 5 petów”): licznik na tablicy zagrody „PETS n / 5” — ile petów
+-- gracza stoi teraz w zagrodzie i ile ma ona miejsc; atrybuty gracza czyta KlientPetow (tablica_limitu)
+local function licznikZagrody(gracz: Player, z)
+	local TL = D.zagroda.tablica_limitu
+	if type(TL) ~= "table" or type(z) ~= "table" or type(z.stoja) ~= "table" then
+		return
+	end
+	if gracz:GetAttribute(TL.atrybut_w_zagrodzie) ~= #z.stoja then
+		gracz:SetAttribute(TL.atrybut_w_zagrodzie, #z.stoja)
+	end
+	if gracz:GetAttribute(TL.atrybut_miejsc) ~= z.miejsc then
+		gracz:SetAttribute(TL.atrybut_miejsc, z.miejsc)
+	end
+end
+
 -- co D.zagroda.tik_s: Rybki za pety stojące w zagrodzie od poprzedniego razu (tylko gracz w grze, z wczytanym profilem)
 local function naliczZagrode(gracz: Player, t: number)
 	if not graczOk(gracz) or gracz:GetAttribute(S.atrybut_wczytania) == false or not wczytanyWybor[gracz] then
@@ -296,14 +311,15 @@ local function naliczZagrode(gracz: Player, t: number)
 	end
 	local poprz = tikZagrody[gracz]
 	tikZagrody[gracz] = t
-	if poprz == nil then
-		return nil
-	end
 	local st = wolajPety("stan", gracz)
 	if not st or not st.ok then
 		return nil
 	end
 	local z = stanZagrody(gracz, st)
+	licznikZagrody(gracz, z)
+	if poprz == nil then
+		return nil
+	end
 	local ile, reszta = L.tik(D, resztaZagrody[gracz] or 0, z.stawka_s, t - poprz)
 	resztaZagrody[gracz] = reszta
 	if ile < 1 then
@@ -353,8 +369,10 @@ local function wyslijListe(gracz: Player)
 		zdarzenia:FireClient(gracz, "lista", { brak = true, tekst = D.teksty.brak_stanu })
 		return
 	end
+	local z = stanZagrody(gracz, st)
+	licznikZagrody(gracz, z)
 	zdarzenia:FireClient(gracz, "lista", { wiersze = L.wierszeZagrody(D, st.kopie, st.aktywny), aktywny = st.aktywny,
-		zagroda = stanZagrody(gracz, st) })
+		zagroda = z })
 end
 
 local function wybierz(gracz: Player, pet: any, bezZasiegu: boolean?)

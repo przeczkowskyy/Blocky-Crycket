@@ -1,0 +1,501 @@
+{
+ "legenda_krol_topieli": {
+  "nazwa": "Szabla Króla Topieli (Król Topieli, legenda Bagna)",
+  "klasa": "wojownik",
+  "rzadkosc": "legendary",
+  "rodzaj": "szabla",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/legenda_krol_topieli.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/legenda_krol_topieli_efekty.json",
+  "siatki": {
+   "legenda_krol_topieli": 3818,
+   "Swiec_Perly": 588,
+   "Swiec_Woda": 1628
+  },
+  "trojkaty": {
+   "czesc_stala": 6034,
+   "krazace": 0,
+   "razem": 6034
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_wojownik",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -75.0,
+    -80.0,
+    90.0
+   ],
+   "pochylenie": [
+    0.0,
+    10.0,
+    0.0,
+    -15.0
+   ]
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "chod": {
+    "odstep": 0.206,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 15,
+    "ziemia": 0.777,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.206,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 15
+   },
+   "idle_miecz": {
+    "odstep": 0.182,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 0,
+    "ziemia": 0.279,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.182,
+    "orbita_bryla": "Prega bok P1 (UpperTorso)",
+    "orbita_klatka": 0
+   },
+   "atak": {
+    "odstep": 0.115,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.793,
+    "klatka_ziemi": 14,
+    "czysto": true,
+    "orbita_odstep": 0.115,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 8
+   }
+  },
+  "efekty": "aura,puls,smuga,krytyk",
+  "kolor_efektu": "7AD2F2",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/legenda_krol_topieli_plansza.jpg"
+ },
+ "legenda_lowca_ognikow": {
+  "nazwa": "Łuk Łowcy Błędnych Ogników (legenda Bagna)",
+  "klasa": "zwiadowca",
+  "rzadkosc": "legendary",
+  "rodzaj": "luk",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/legenda_lowca_ognikow.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/legenda_lowca_ognikow_efekty.json",
+  "siatki": {
+   "legenda_lowca_ognikow": 3088,
+   "Orbita_1": 80,
+   "Orbita_2": 80,
+   "Orbita_3": 80,
+   "Cieciwa": 144
+  },
+  "trojkaty": {
+   "czesc_stala": 3232,
+   "krazace": 240,
+   "razem": 3472
+  },
+  "chwyt": {
+   "rodzaj": "luk",
+   "aktor": "kot_zwiadowca",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "obrot": [
+    90.0,
+    90.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "cieciwa": {
+   "siatka": "Cieciwa",
+   "stan": "spoczynek: prosta",
+   "promien": 0.012,
+   "punkty": {
+    "Cieciwa_Gora": [
+     0.0,
+     0.7382,
+     -0.3086
+    ],
+    "Cieciwa_Dol": [
+     0.0,
+     -0.8841,
+     -0.3086
+    ],
+    "Cieciwa_Srodek": [
+     0.0,
+     -0.073,
+     -0.3086
+    ]
+   },
+   "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol"
+  },
+  "kontrola": {
+   "idle_luk": {
+    "odstep": 0.232,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 30,
+    "ziemia": 0.332,
+    "klatka_ziemi": 10,
+    "czysto": true,
+    "orbita_odstep": 0.161,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 26
+   },
+   "chod_luk": {
+    "odstep": 0.208,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 6,
+    "ziemia": 0.323,
+    "klatka_ziemi": 17,
+    "czysto": true,
+    "orbita_odstep": 0.174,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 18
+   },
+   "atak_luk": {
+    "odstep": 0.211,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 2,
+    "ziemia": 0.338,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.19,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 0
+   }
+  },
+  "efekty": "orbita,smuga,aura",
+  "kolor_efektu": "6DF3D8",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/legenda_lowca_ognikow_plansza.jpg"
+ },
+ "legenda_arcydruid": {
+  "nazwa": "Kostur Pradawnej Ropuchy (Arcydruid, legenda Bagna)",
+  "klasa": "mag",
+  "rzadkosc": "legendary",
+  "rodzaj": "kostur",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/legenda_arcydruid.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/legenda_arcydruid_efekty.json",
+  "siatki": {
+   "legenda_arcydruid": 3592,
+   "Swiec_Kula": 400,
+   "Orbita_1": 80,
+   "Orbita_2": 80,
+   "Orbita_3": 80
+  },
+  "trojkaty": {
+   "czesc_stala": 3992,
+   "krazace": 240,
+   "razem": 4232
+  },
+  "chwyt": {
+   "rodzaj": "drzewce",
+   "aktor": "kot_mag",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "obrot": [
+    -90.0,
+    5.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "idle": {
+    "odstep": 0.08,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.083,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.077,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 8
+   },
+   "chod": {
+    "odstep": 0.085,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 15,
+    "ziemia": 0.03,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.088,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 15
+   },
+   "atak": {
+    "odstep": 0.077,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 25,
+    "ziemia": 0.083,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.075,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 25
+   }
+  },
+  "efekty": "orbita,puls,aura",
+  "kolor_efektu": "5DE08B",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/legenda_arcydruid_plansza.jpg"
+ },
+ "legenda_pancernik": {
+  "nazwa": "Kamienny Młot Pancernika Ruin (legenda Dżungli)",
+  "klasa": "wojownik",
+  "rzadkosc": "legendary",
+  "rodzaj": "mlot",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/legenda_pancernik.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/legenda_pancernik_efekty.json",
+  "siatki": {
+   "legenda_pancernik": 2168,
+   "Swiec_Runy": 1832
+  },
+  "trojkaty": {
+   "czesc_stala": 4000,
+   "krazace": 0,
+   "razem": 4000
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_wojownik",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -90.0,
+    20.0,
+    0.0
+   ],
+   "pochylenie": [
+    0.0,
+    20.0,
+    0.0,
+    0.0
+   ]
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "chod": {
+    "odstep": 0.211,
+    "bryla": "Was P1 (Head)",
+    "klatka": 18,
+    "ziemia": 0.752,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.211,
+    "orbita_bryla": "Was P1 (Head)",
+    "orbita_klatka": 18
+   },
+   "idle_miecz": {
+    "odstep": 0.079,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 0,
+    "ziemia": 0.258,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.079,
+    "orbita_bryla": "Prega bok P1 (UpperTorso)",
+    "orbita_klatka": 0
+   },
+   "atak": {
+    "odstep": 0.101,
+    "bryla": "Was P1 (Head)",
+    "klatka": 3,
+    "ziemia": 0.79,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.101,
+    "orbita_bryla": "Was P1 (Head)",
+    "orbita_klatka": 3
+   }
+  },
+  "efekty": "puls,krytyk",
+  "kolor_efektu": "3DF0E4",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/legenda_pancernik_plansza.jpg"
+ },
+ "legenda_jaguar": {
+  "nazwa": "Łuk Jaguara Cienia (legenda Dżungli)",
+  "klasa": "zwiadowca",
+  "rzadkosc": "legendary",
+  "rodzaj": "luk",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/legenda_jaguar.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/legenda_jaguar_efekty.json",
+  "siatki": {
+   "legenda_jaguar": 3952,
+   "Swiec_Cetki": 1600,
+   "Cieciwa": 144
+  },
+  "trojkaty": {
+   "czesc_stala": 5696,
+   "krazace": 0,
+   "razem": 5696
+  },
+  "chwyt": {
+   "rodzaj": "luk",
+   "aktor": "kot_zwiadowca",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "obrot": [
+    90.0,
+    90.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "cieciwa": {
+   "siatka": "Cieciwa",
+   "stan": "spoczynek: prosta",
+   "promien": 0.012,
+   "punkty": {
+    "Cieciwa_Gora": [
+     0.0,
+     0.8382,
+     -0.354
+    ],
+    "Cieciwa_Dol": [
+     0.0,
+     -0.8352,
+     -0.354
+    ],
+    "Cieciwa_Srodek": [
+     0.0,
+     0.0015,
+     -0.354
+    ]
+   },
+   "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol"
+  },
+  "kontrola": {
+   "idle_luk": {
+    "odstep": 0.084,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 32,
+    "ziemia": 0.351,
+    "klatka_ziemi": 10,
+    "czysto": true,
+    "orbita_odstep": 0.084,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 32
+   },
+   "chod_luk": {
+    "odstep": 0.109,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 3,
+    "ziemia": 0.332,
+    "klatka_ziemi": 17,
+    "czysto": true,
+    "orbita_odstep": 0.109,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 3
+   },
+   "atak_luk": {
+    "odstep": 0.126,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 0,
+    "ziemia": 0.357,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.126,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 0
+   }
+  },
+  "efekty": "puls,smuga,krytyk",
+  "kolor_efektu": "FFC83D",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/legenda_jaguar_plansza.jpg"
+ },
+ "legenda_kaplan_zacmienia": {
+  "nazwa": "Berło Zaćmienia (Kapłan Zaćmienia, legenda Dżungli)",
+  "klasa": "mag",
+  "rzadkosc": "legendary",
+  "rodzaj": "berlo",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/legenda_kaplan_zacmienia.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/legenda_kaplan_zacmienia_efekty.json",
+  "siatki": {
+   "legenda_kaplan_zacmienia": 2736,
+   "Swiec_Korona": 1216
+  },
+  "trojkaty": {
+   "czesc_stala": 3952,
+   "krazace": 0,
+   "razem": 3952
+  },
+  "chwyt": {
+   "rodzaj": "drzewce",
+   "aktor": "kot_mag",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "obrot": [
+    -80.0,
+    -165.0,
+    180.0
+   ],
+   "pochylenie": [
+    -10.0,
+    15.0,
+    0.0,
+    0.0
+   ]
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "idle": {
+    "odstep": 0.142,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "ziemia": 0.17,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.142,
+    "orbita_bryla": "Kepka (Head)",
+    "orbita_klatka": 8
+   },
+   "chod": {
+    "odstep": 0.137,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 5,
+    "ziemia": 0.094,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.137,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 5
+   },
+   "atak": {
+    "odstep": 0.137,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 13,
+    "ziemia": 0.17,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.137,
+    "orbita_bryla": "Futro tulow (UpperTorso)",
+    "orbita_klatka": 13
+   }
+  },
+  "efekty": "aura,puls,krytyk",
+  "kolor_efektu": "FFC23A",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/legenda_kaplan_zacmienia_plansza.jpg"
+ }
+}

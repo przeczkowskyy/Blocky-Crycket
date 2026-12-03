@@ -1,6 +1,6 @@
 {
   "opis": "Pakiety gry B&C (swiat/) w wersji do wydania — lista i kolejność dla tools/publikacja_bc.py. Pakiet = katalog swiat/<pakiet> z zbuduj.py; kontenery = to, co pakiet stawia w Workspace; wydanie/proby = argumenty zbuduj.py (do wydania narzędzie dokłada --publikacja); haczyki_testowe = BindableFunction tylko dla prób (w wydaniu ich nie ma, a kod w źródle stoi między -- @proby i -- @/proby); haczyki_gry = Sygnaly/Sterowanie*, z których korzysta kod gry (src/ Pawła albo inne pakiety) — zostają w wydaniu. BindableFunction nie przechodzi przez sieć: klient nie wywoła haczyka serwera.",
-  "stan_na": "2026-12-01",
+  "stan_na": "2026-12-03",
   "pakiety": [
     {"pakiet": "stan_gracza", "kontenery": ["StanGracza"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
      "haczyki_testowe": [],
@@ -57,7 +57,13 @@
      "haczyki_testowe": ["Sygnaly/SterowanieKlienta"], "haczyki_gry": {},
      "uwagi": "bez --skrypty: pełna budowa (mały kontener)"},
     {"pakiet": "dzwiek_gra", "kontenery": ["DzwiekGra"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
-     "haczyki_testowe": ["Sygnaly/SterowanieMuzyki"], "haczyki_gry": {}}
+     "haczyki_testowe": ["Sygnaly/SterowanieMuzyki"], "haczyki_gry": {}},
+    {"pakiet": "niebo", "kontenery": ["NieboRuch"], "wydanie": [], "proby": [],
+     "haczyki_testowe": ["Sygnaly/SterowanieKlienta"], "haczyki_gry": {},
+     "uwagi": "chmury w ruchu (3.12.2026): klient obraca Lighting.NieboKreskowka przez SkyboxOrientation; bez części; pełna budowa (mały kontener)"},
+    {"pakiet": "efekty_broni", "kontenery": ["EfektyBroni"], "wydanie": [], "proby": [],
+     "haczyki_testowe": ["Sygnaly/SterowanieKlienta"], "haczyki_gry": {},
+     "uwagi": "efekty broni legendarnych i Unique (3.12.2026, propozycja): klient czyta tag EfektyBroni i atrybuty uchwytu (Rzadkosc, KolorEfektu, Efekty) i tworzy efekty lokalnie; wzór w swiat/efekty_broni/README.md; pełna budowa (mały kontener)"}
   ],
   "poza_wydaniem": {
     "pet_arena": "osobna gra (własny --publikacja)",
@@ -66,6 +72,6 @@
     "trening_proba": "odłożone do szuflady 30.11 (trening wypadł z gry)",
     "zabawki": "osobna gra",
     "podglady": "kontenery *Podglad w Workspace (Paweł: LasLowPolyPodglad, MiasteczkoLowPolyPodglad, PetyBagnaPodglad, PetyDzungliPodglad, PetLasuPodglad, KotyZestawyPodglad; Karol: JajkaBiomowPodglad, JajkoKorowePodglad) — nie są częścią gry; trzy mają skrypty bez strażnika (ruch petów / slime), więc w wydaniu ruszą — przenieść do ServerStorage/Podglady przed publikacją (decyzja autorów)",
-    "mapy_bez_skryptow": "LasPas, BagnoPas, DzunglaPas, *Tlo, MiasteczkoBazar, WyborKlasy, WyborKlasyBaza — same części, bez strażnika"
+    "mapy_bez_skryptow": "LasPas, BagnoPas, DzunglaPas, *Tlo, MiasteczkoBazar, OtoczenieMapy, WyborKlasy, WyborKlasyBaza — same części, bez strażnika"
   }
 }

@@ -112,7 +112,7 @@ def _tekst_opisu(a):
 def cmd_dodaj(a):
     gra = gry.sprawdz_gre(a.gra, "--gra")                     # przed zapisem: nieznana gra = błąd, nic nie powstaje
     r = raporty.dodaj_raport(a.tytul, _tekst_opisu(a), a.rodzaj, [_komponent(s) for s in a.komponent or []],
-                             a.migawka, a.pytanie, kto=a.kto or _domyslny_kto(), zrzuty=a.zrzut or [], gra=gra)
+                             a.migawka, a.pytanie, kto=a.kto or _domyslny_kto(), zrzuty=a.zrzut or [], gra=gra, filmy=a.film or [])
     if a.json:
         _wypisz(json.dumps(r, ensure_ascii=False, indent=1))
     else:
@@ -231,6 +231,7 @@ def main(argv=None):
     d.add_argument("--komponent", action="append", help="typ:cel[:Etykieta], typ = studio|notatka|plik|migawka")
     d.add_argument("--migawka", help="id migawki podglądu 3D")
     d.add_argument("--zrzut", action="append", help="obraz do załączenia (PNG/JPG/WEBP/GIF, limit 3 MB)")
+    d.add_argument("--film", action="append", help="krótki film z gry: scenka, animacja (MP4 albo WEBM, do 8 MB, najwyżej 2)")
     d.add_argument("--pytanie", help="pytanie do ludzi (przy rodzaju „pytanie”)")
     d.add_argument("--kto", help="autor (domyślnie „Claude (<imię z git>)”)")
     d.add_argument("--gra", help="gra z rejestru gier (np. bc, smok, wspolne); bez tego — po tytule albo domyślna")

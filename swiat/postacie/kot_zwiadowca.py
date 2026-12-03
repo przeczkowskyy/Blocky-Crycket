@@ -18,13 +18,19 @@ klipów rodzaju: swiat/test_walki2/aktorzy.py „bronie”). Broń strzelana nie
 pocisk leci z broni (odtwarzacz walki, choreografia „pocisk”):
   atak              sztylet — szybkie pchnięcie (jak wyżej)
   atak_proca        proca (broń startowa) 0,9 s: bokiem, naciągnięcie gumy, WYPUSZCZENIE kamyka kl. 16, powrót
-  atak_luk          łuk 1,0 s: lewym barkiem do celu, łuk w LEWEJ łapie pionowo przed kotem, prawa łapa naciąga cięciwę
-                    do barku, WYPUSZCZENIE strzały kl. 18, powrót
+  atak_luk          łuk 1,0 s (postawa łucznika, poprawka 3.12.2026): łuk unosi się (kl. 3), kot staje lewym barkiem
+                    do celu, lewa łapa wyciąga łuk przed siebie na wysokości barku, pionowo, lico do celu, prawa łapa
+                    sięga po cięciwę (kl. 8) i naciąga ją do policzka (kl. 12), przytrzymanie z drżeniem (kl. 12–17),
+                    WYPUSZCZENIE strzały kl. 18: prawa łapa odskakuje do tyłu, łuk drga; powrót (kl. 22–30)
   strzal_luk        „Zatruta strzała” z łuku 1,4 s: to samo dłużej, z drżeniem naciągu, WYPUSZCZENIE kl. 27
+  idle_luk, chod_luk  łuk pionowo w lewej łapie z boku ciała, na wysokości pasa i biodra, lekko przed bokiem, cięciwa
+                    od strony ciała, ogon za kotem; w chodzie łuk kołysze się z krokiem (bez przechyłu w nogi i ogon)
   atak_ciecie       nóż — cięcie (klip cięcia Kota-Wojownika, kot_wojownik.atak)
 
     python -B swiat/postacie/kot_zwiadowca.py --kontrola [--rasy czlowiek,elf]
+    python -B swiat/postacie/kot_zwiadowca.py --kontrola-luku [--rasy golas,czlowiek]   # każdy łuk gry, każda rasa
 """
+import math
 import os
 import sys
 
@@ -57,18 +63,61 @@ def poza_bazowa(p, nogi_proste=False):
     return pz
 
 
-# z łukiem (D-222): łuk w lewej łapie przy boku, pionowo, lekko na zewnątrz, lico do przodu; prawa łapa pusta, luźno
-LUK_PRZY_BOKU = dict(cel=(0.4, -0.42, 0.24), os=(0.32, 1, 0.12), przod=(0.3, 0, 1))
-PRAWA_LUZEM = dict(cel=(-0.42, -0.45, 0.2), os=(-0.2, 1, 0.3))
+# ------------------------------------------------- z łukiem: postawa łucznika (poprawka 3.12.2026, Karol: „ewidentnie
+# mamy problem z postawą łucznika” — łuk wisiał nisko z tyłu przy nodze i ogonie, w ataku był przed brzuchem, a kot nie
+# naciągał cięciwy). Łuk w LEWEJ łapie prowadzi środek chwytu (KW.luk_w_chwycie), nie nadgarstek: korekta chwytu
+# „luk” odsuwa łuk o 0,33 studa od nadgarstka. Prawa łapa pusta (z łukiem nie ma procy).
+# Spoczynek: łuk pionowo z boku ciała, środek chwytu na wysokości pasa i biodra (y 1,33; bark 1,70), lekko przed bokiem
+# (z 0,3), lico na zewnątrz i do przodu, cięciwa od strony ciała; ogon odsunięty do tyłu (dawniej wznosił się przy
+# lewym boku — tam, gdzie wisi łuk). Łapy kota sięgają 0,62 studa, więc chwyt nie może być niżej i dalej z przodu.
+# Od 3.12.2026 (pięść na majdanie — chwyty.py „luk”: przedramię prostopadle do łuku, lico od wnętrza łapki) łapa
+# trzyma łuk z przedramieniem do przodu i łokciem przy boku; łuk z boku ciała, cięciwa od strony ciała.
+# (dobrane przeszukaniem 3.12.2026: cięciwa ≥ +0,10 od głowy, łuk ≥ +0,03 od przedramienia, nadgarstek zgięty ≤ 25°)
+LUK_SPOCZYNEK = dict(chwyt=(1.2, 1.42, 0.47), os=(0.32, 1, 0.1), przod=(0.25, 0, -0.18), biegun=(1.35, -1, -1))
+PRAWA_LUZEM = dict(cel=(-0.4, -0.43, 0.18), palce=(-0.1, -1, 0.15), wnetrze=(1, 0, 0.2))
+OGON_LUK = dict(Tail=(24, 50, 0), TailTip=(-10, 0, 0))
+# dawne ułożenie łuku przy boku (D-222, 2.12.2026) — zostaje w środku wariantów klipów wspólnych (_warianty_z_lukiem)
+LUK_WARIANTOW = dict(cel=(0.4, -0.42, 0.24), os=(0.32, 1, 0.12), przod=(0.3, 0, 1))
+LEWA_LAPA = ("LeftUpperArm", "LeftLowerArm", "LeftHand")
+# oddech i kroki z łukiem: lewa łapa nie kołysze się kątem barku (łuk by się przechylał o ±25° i wchodził w biodro),
+# tylko środek chwytu przesuwa się z oddechem / krokiem (_klatka_luku); ogon za kotem kołysze się słabiej
+ODDECH_LUK = tuple(("Tail", "obrot", (0, 8, 3), 1, 0.0, None) if c[0] == "Tail" else
+                   ("TailTip", "obrot", (0, 8, 6), 1, 0.3, None) if c[0] == "TailTip" else c
+                   for c in KW.ODDECH if c[0] not in LEWA_LAPA)
+KROKI_LUK = tuple(c for c in KW.KROKI if c[0] not in LEWA_LAPA + ("Tail", "TailTip")) + (
+    ("Tail", "obrot", (0, 10, 3), 1, 0.2, None), ("TailTip", "obrot", (0, 12, 6), 1, 0.05, None))
 
 
 def poza_bazowa_luk(p, nogi_proste=False):
     nogi = {} if nogi_proste else dict(LeftUpperLeg=(-6, 0, 4), RightUpperLeg=(-6, 0, -4), LeftLowerLeg=(10, 0, 0),
                                        RightLowerLeg=(10, 0, 0))
-    pz = _poza(p, dict(UpperTorso=(3, 0, 0), Head=(-2, 0, 0), Tail=(24, 0, 0), TailTip=(18, 0, 0), **nogi))
-    _kostur(p, pz, **PRAWA_LUZEM)
-    KW.luk(p, pz, **LUK_PRZY_BOKU)
+    pz = _poza(p, dict(UpperTorso=(3, 0, 0), Head=(-2, 0, 0), **dict(OGON_LUK, **nogi)))
+    KW.prawa_lapka(p, pz, **PRAWA_LUZEM)
+    KW.luk_w_chwycie(p, pz, **LUK_SPOCZYNEK)
     return pz
+
+
+def _klatka_luku(p, ruch):
+    """Lewa łapa w klatce pętli: środek chwytu i oś łuku z LUK_SPOCZYNEK przesunięte o ruch(t) -> (dx, dy, dz,
+    pochylenie osi łuku do przodu w stopniach)."""
+    def klatka(t, pf):
+        dx, dy, dz, poch = ruch(t)
+        G, (ox, oy, oz) = LUK_SPOCZYNEK["chwyt"], LUK_SPOCZYNEK["os"]
+        c, s = math.cos(math.radians(poch)), math.sin(math.radians(poch))
+        KW.luk_w_chwycie(p, pf, **dict(LUK_SPOCZYNEK, chwyt=(G[0] + dx, G[1] + dy, G[2] + dz),
+                                       os=(ox, oy * c - oz * s, oy * s + oz * c)))
+    return klatka
+
+
+def spoczynek_i_chod_luk(p):
+    """idle_luk (oddech: chwyt unosi się o 0,012) i chod_luk (łuk pionowo z boku kołysze się z krokiem: ±0,08 do
+    przodu, ±6°, podskok 0–0,06 dwa razy na cykl)."""
+    KW.spoczynek_i_chod(p, poza_bazowa_luk, nazwy=("idle_luk", "chod_luk"), oddech=ODDECH_LUK, kroki=KROKI_LUK,
+                        klatka_idle=_klatka_luku(p, lambda t: (0.0, 0.012 * math.sin(2 * math.pi * (t + 0.25)), 0.0,
+                                                               0.0)),
+                        klatka_chodu=_klatka_luku(p, lambda t: (0.0, 0.03 + 0.03 * math.sin(4 * math.pi * t),
+                                                                0.08 * math.sin(2 * math.pi * t),
+                                                                6.0 * math.sin(2 * math.pi * t))))
 
 
 def atak(p, dl=20):
@@ -133,40 +182,112 @@ def uderzenie_z_gory(p, dl=36):
     return k
 
 
-def strzal(p, dl=42, nazwa="strzal", czasy=(0, 4, 10, 16, 26, 27, 33, 37, 42)):
-    """Strzał z procy: kot staje bokiem (biodra +34°, tułów +8°, głowa z powrotem do celu), proca przed prawym barkiem
-    wyciągnięta do celu i pochylona ku niemu (widełki przed pyszczkiem, bokiem — obrót widełek koło policzka wchodził
-    w głowę), lewa łapa naciąga przy lewym barku. Krótsza wersja (zwykły atak procą): atak_proca."""
+# proca — POSTAWA v3 (runda 2, 3.12.2026; lustro łucznika: kot PRAWYM barkiem do celu, pierś w bok). Karol: „proca
+# ma być skierowana do przeciwnika”. W v2 lewa łapa w wysunięciu przechodziła przez pierś (do −0,44 w koszulce),
+# lewe przedramię leżało przed piersią (−0,18), gumka procy startowej wchodziła w głowę (−0,11), a kieszonka
+# procy startowej celowała 13° obok celu. Wymóg jak dla łuku: ≥ 0,05 studa w każdej klatce, gołe ciało i koszulka,
+# trzy proce (startowa, Proca z Gałęzi, Proca z Wyrzuconego Drewna — gumki poza siatką, CieciwaLuku). Liczby
+# z przeszukania pozy naciągu (oba ciała, trzy proce: łapy, gumka, kieszonka z kamykiem, siatki proc, kierunek
+# kieszonka → środek widełek ≤ 7–9° od celu dla każdej procy):
+#   • kot bokiem (biodra PROCA_V3["th"]), głowa do celu;
+#   • prawa łapa: środek widełek (średnio 0,97 od chwytu) w W, oś procy wzdłuż „os” (az, el), lico do celu
+#     obrócone wokół osi o „lic”, łokieć „biegun_p”;
+#   • lewa łapa: punkt chwytu łapki (kieszonka) w N, palce, wnętrze, łokieć — za lewym bokiem tułowia.
+PROCA_V3 = dict(th=83.288, ut=(-13.169, -14.754, 13.769), glowa=(0.33, -83.346, 23.289), W=(0.652, 2.436, 1.331), os=(96.24, 42.517),
+                lic=59.431, biegun_p=(60.102, -33.168), N=(0.6, 2.453, -0.809), palce=(106.945, 21.357), wnetrze=-178.365,
+                biegun_l=(-136.593, -73.011),
+                nogi=dict(Tail=(30, -20, 0), TailTip=(-5, 0, 0), RightUpperLeg=(-14, 0, -10), LeftUpperLeg=(6, 0, 10),
+                          RightLowerLeg=(18, 0, 0), LeftLowerLeg=(10, 0, 0)))
+WIDLY_OD_CHWYTU = 0.97                          # środek widełek od chwytu (średnio z trzech proc gry)
+PROCA_V3_SIEGA = 0.111
+PROCA_V3_ODSKOK = (0.344, 0.05, -0.12)
+PROCA_V3_PO = dict(cel=(0.575, 1.8, -1.0), palce=(0.0, -1.0, 0.1), wnetrze=(-1.019, 0.0, 0.0), biegun=(-0.282, 0.291,
+                   -0.86))
+PROCA_V3_DRGA = dict(lic=6.0, W=(0.051, -0.058, 0.04))
+# wysunięcie (i cofnięcie) procy: kot w pół obrotu, proca uniesiona przed prawym barkiem, lewa łapka przy boku
+PROCA_V3_WYSUW = dict(th=26.183, ut=(0.0, 9.73, 0.044), glowa=(-2.013, -89.917, 0.087), cel=(0.15, -0.2, 0.599),
+                      os=(0.25, 0.607, 0.441), lapka=(0.55, -0.413, 0.215), ogon=(-6.47, 41.723, 0.0))
+# dawne nazwy (testy): linia strzału z procy = środek widełek
+PROCA_X, PROCA_Y = PROCA_V3["W"][0], PROCA_V3["W"][1]
+WIDLY_SRODEK = PROCA_V3["W"]
+
+
+PROCA_V3_OGON = (25.988, -20.0, 0.016)
+
+
+def _stan_procy_v3(B, **zmiany):
+    v = PROCA_V3
+    d = dict(LowerTorso={"obrot": (0, v["th"], 0)}, UpperTorso=v["ut"], Head=v["glowa"],
+             **dict(v["nogi"], Tail=PROCA_V3_OGON))
+    d.update(zmiany)
+    return _z(B, **d)
+
+
+def _proca_przed(p, pz, drga=False):
+    """Prawa łapa z procą przed piersią (postawa v3): środek widełek w W, oś procy „os”, lico do celu."""
+    v = PROCA_V3
+    a = KM._n(_kier(*v["os"]))
+    F0 = KM._n(tuple((0.0, 0.0, 1.0)[i] - a[2] * a[i] for i in range(3)))
+    Bv = KM._kr(a, F0)
+    l = math.radians(v["lic"] + (PROCA_V3_DRGA["lic"] if drga else 0.0))
+    F = tuple(F0[i] * math.cos(l) + Bv[i] * math.sin(l) for i in range(3))
+    dw = PROCA_V3_DRGA["W"] if drga else (0.0, 0.0, 0.0)
+    w = (v["W"][0] + dw[0], v["W"][1] + dw[1], v["W"][2] + dw[2])
+    bark = KM._fk(p, pz)["RightUpperArm"][1]
+    g = tuple(w[i] - a[i] * WIDLY_OD_CHWYTU - bark[i] for i in range(3))
+    _kostur(p, pz, cel=g, os=a, przod=F, biegun=_kier(*v["biegun_p"]))
+
+
+def _lewa_swiat(p, pz, cel, palce=(0, 0.1, 1), wnetrze=(-1, 0, 0), biegun=(-0.2, -1, -0.6)):
+    """Lewa łapka z nadgarstkiem w punkcie `cel` (bezwzględnie, osie modelu)."""
+    bark = KM._fk(p, pz)["LeftUpperArm"][1]
+    _lapka(p, pz, cel=tuple(cel[i] - bark[i] for i in range(3)), palce=palce, wnetrze=wnetrze, biegun=biegun)
+
+
+def lewa_na_kieszonce(p, pz, dz=0.0, przes=(0.0, 0.0, 0.0)):
+    """Lewa łapka z punktem chwytu (kieszonka procy) w N (+ dz wzdłuż strzału, + przes)."""
+    v = PROCA_V3
+    palce = KM._n(_kier(*v["palce"]))
+    n = (v["N"][0] + przes[0], v["N"][1] + przes[1], v["N"][2] + dz + przes[2])
+    _lewa_swiat(p, pz, tuple(n[i] - 0.11 * palce[i] for i in range(3)), palce=palce, wnetrze=_kier(v["wnetrze"], 0.0),
+                biegun=_kier(*v["biegun_l"]))
+
+
+def strzal(p, dl=42, nazwa="strzal", czasy=(0, 4, 7, 16, 26, 27, 33, 37, 42)):
+    """Strzał z procy, postawa v3: kot obraca się prawym barkiem do celu i wysuwa procę (lewa łapka przy boku), staje
+    bokiem z procą przed piersią, lewa łapa łapie kieszonkę (czasy[2]), odciąga ją za lewy bok (czasy[3]),
+    przytrzymuje z drżeniem, puszcza (WYPUSZCZENIE w czasy[5]) — odskok łapki, łapka opada, powrót. Krótsza wersja:
+    atak_proca. Runda 2: proca stoi w miejscu strzału (czasy[2]) 2–3 klatki PRZED sięgnięciem gumki (cieciwa.KLATKI
+    „siega”), więc gumka idzie do łapki, gdy proca już nie rusza się przy głowie."""
     k = p.klip(nazwa, dl, petla=False)
     c = czasy
     B = KM._baza(p)
-    bokiem = dict(LowerTorso={"obrot": (0, 34, 0)}, UpperTorso=(0, 8, 0), Head=(-4, -40, 0), Tail=(30, -20, 0),
-                  TailTip=(20, 0, 0), LeftUpperLeg=(-10, 0, 8), RightUpperLeg=(-10, 0, -8), LeftLowerLeg=(16, 0, 0),
-                  RightLowerLeg=(16, 0, 0))
-    celuje = _poza(p, _z(B, LeftEar=(-6, 0, -4), RightEar=(-6, 0, 4), **bokiem))
-    _kostur(p, celuje, cel=(0.0, -0.15, 0.6), os=(0, 1, 0.55))
-    _lapka(p, celuje, cel=(-0.2, -0.28, 0.5), palce=(-0.3, 0, 1), wnetrze=(-1, 0, 0))
-    naciaga = _poza(p, _z(B, LeftEar=(-22, 0, -10), RightEar=(-22, 0, 10),
-                          **dict(bokiem, UpperTorso=(-4, 12, 0), Tail=(40, -20, 0))))
-    _kostur(p, naciaga, cel=(0.0, -0.15, 0.6), os=(0, 1, 0.58))
-    _lapka(p, naciaga, cel=(0.1, -0.25, 0.15), palce=(-0.3, 0, 1), wnetrze=(-1, 0, 0))
-    puszcza = _poza(p, _z(B, LeftEar=(8, 0, 4), RightEar=(8, 0, -4),
-                          **dict(bokiem, UpperTorso=(-6, 12, 0), Tail=(50, -20, 0), TailTip=(30, 0, 0))))
-    _kostur(p, puszcza, cel=(0.0, -0.1, 0.58), os=(0, 1, 0.4))
-    _lapka(p, puszcza, cel=(0.42, -0.15, -0.1), palce=(1, 0.3, -0.3), wnetrze=(0, 0, -1))
-    po = _poza(p, _z(B, LeftEar=(4, 0, 2), RightEar=(4, 0, -2), **dict(bokiem, UpperTorso=(-2, 10, 0))))
-    _kostur(p, po, cel=(-0.05, -0.15, 0.6), os=(0, 1, 0.5))
-    _lapka(p, po, cel=(0.35, -0.3, 0.0), palce=(0.6, -0.6, 0), wnetrze=(0, 0, -1))
+    ws = PROCA_V3_WYSUW
+    pol = dict(LowerTorso={"obrot": (0, ws["th"], 0)}, UpperTorso=ws["ut"], Head=ws["glowa"], Tail=ws["ogon"])
+    lapka = dict(LAPKA_LUZEM, cel=ws["lapka"])
+    wysuw = _poza(p, _z(B, **pol))
+    _kostur(p, wysuw, cel=ws["cel"], os=ws["os"], przod=(0, 0, 1))
+    _lapka(p, wysuw, **lapka)
+    celuje = _poza(p, _stan_procy_v3(B, LeftEar=(-6, 0, -4), RightEar=(-6, 0, 4)))
+    _proca_przed(p, celuje)
+    lewa_na_kieszonce(p, celuje, dz=PROCA_V3_SIEGA)
+    naciaga = _poza(p, _stan_procy_v3(B, LeftEar=(-22, 0, -10), RightEar=(-22, 0, 10)))
+    _proca_przed(p, naciaga)
+    lewa_na_kieszonce(p, naciaga)
+    puszcza = _poza(p, _stan_procy_v3(B, LeftEar=(8, 0, 4), RightEar=(8, 0, -4), TailTip=(5, 0, 0)))
+    _proca_przed(p, puszcza, drga=True)
+    lewa_na_kieszonce(p, puszcza, przes=PROCA_V3_ODSKOK)
+    po = _poza(p, _stan_procy_v3(B, LeftEar=(4, 0, 2), RightEar=(4, 0, -2)))
+    _proca_przed(p, po)
+    _lewa_swiat(p, po, **PROCA_V3_PO)
+    cofa = _poza(p, _z(B, **pol))
+    _kostur(p, cofa, cel=ws["cel"], os=ws["os"], przod=(0, 0, 1))
+    _lapka(p, cofa, **lapka)
 
     def zycie(f):
         w = KM._okno(f, c[3], c[4], 2)
         return {"RightHand": (2.5 * w * KM._fala(f, 3), 0, 0), "LeftHand": (0, 0, 3 * w * KM._fala(f, 3, 0.3)),
                 "UpperTorso": (0, 0, 1.2 * w * KM._fala(f, 4)), "TailTip": (0, 12 * KM._fala(f, 21), 0)}
-    # wejście i wyjście: proca najpierw wysunięta przed prawy bark (nie przechodzi koło policzka)
-    wysuw = _poza(p, _z(B, UpperTorso=(2, 4, 0)))
-    _kostur(p, wysuw, cel=(-0.35, -0.28, 0.52), os=(-0.1, 0.8, 0.6))
-    cofa = _poza(p, _z(B, UpperTorso=(2, 4, 0)))
-    _kostur(p, cofa, cel=(-0.35, -0.28, 0.52), os=(-0.1, 0.8, 0.6))
     KM._sekwencja(k, c, (KM._koniec(p, B), wysuw, celuje, naciaga, naciaga, puszcza, po, cofa, KM._koniec(p, B)),
                   wyg={4: "liniowo"}, zycie=zycie)
     return k
@@ -174,50 +295,156 @@ def strzal(p, dl=42, nazwa="strzal", czasy=(0, 4, 10, 16, 26, 27, 33, 37, 42)):
 
 def atak_proca(p):
     """Zwykły atak procą (0,9 s): ten sam strzał co „Zatruta strzała”, szybciej — wypuszczenie kamyka kl. 16."""
-    return strzal(p, dl=27, nazwa="atak_proca", czasy=(0, 3, 7, 11, 15, 16, 20, 24, 27))
+    return strzal(p, dl=27, nazwa="atak_proca", czasy=(0, 3, 5, 11, 15, 16, 20, 24, 27))
 
 
-# łuk: kot staje LEWYM barkiem do celu (biodra −36°, tułów −8°, głowa z powrotem do celu), lewa łapa wyciąga łuk do
-# celu, łuk pionowo (lekko na zewnątrz), lico do celu, cięciwa od strony kota; prawa łapa (pusta) naciąga cięciwę
-LUK_BOKIEM = dict(LowerTorso={"obrot": (0, -36, 0)}, UpperTorso=(0, -8, 0), Head=(-4, 40, 0), Tail=(30, 20, 0),
-                  TailTip=(20, 0, 0), LeftUpperLeg=(-10, 0, 8), RightUpperLeg=(-10, 0, -8), LeftLowerLeg=(16, 0, 0),
-                  RightLowerLeg=(16, 0, 0))
-LUK_WYCIAGNIETY = dict(cel=(-0.08, -0.16, 0.6), os=(0.3, 1, 0.05), przod=P)
+# łuk — atak, POSTAWA ŁUCZNIKA v3 (runda 2, 3.12.2026; v2 z rana: kot bokiem, łuk przed piersią). Karol: „łuk może
+# być za blisko ciała i jak będzie, to będzie bug”. Wymóg: odstęp POWIERZCHNI ≥ 0,05 studa w każdej klatce, na gołym
+# ciele i na kocie rasy w koszulce, dla 9 łuków gry (swiat/test_walki2/cieciwa.py --kontrola). W v2 prawe przedramię
+# leżało przed piersią (−0,17, w koszulce −0,23), cięciwa ocierała dolny brzeg głowy, a przy obrocie łuk dotykał
+# koszulki. Łapki kota sięgają 0,62 studa, przedramię i łapka mają 0,42 grubości, koszulka sięga 0,545 przed środek
+# tułowia — strzała mieści się tylko przed piersią kota stojącego bokiem, a łapa na cięciwie tylko ZA prawym bokiem:
+#   • kot bokiem (biodra LUK_V3["th"], lewy bark do celu), głowa do celu, przechylona od cięciwy;
+#   • linia strzały x = AX, y = AY (cel w +Z), równoległa do celu; nock (punkt chwytu prawej łapki) w z = NZ — za
+#     prawym bokiem tułowia, łapka palcami od piersi (palce), łokieć na zewnątrz (biegun_p) — dłuższy naciąg niż w v2;
+#   • łuk w lewej łapie (pięść na tyle majdanu): punkt PociskLuk (środek chwytu + 0,5 wzdłuż lica) leży na linii
+#     strzały, oś łuku pochylona górą do celu o alfa i odchylona górą na zewnątrz o beta;
+#   • liczby z przeszukania pozy naciągu (oba ciała, 9 łuków: łapy, cięciwa w naciągu i w spoczynku z przeskokiem,
+#     strzała z lotkami, siatki łuków), pozy pośrednie (unoszenie, puszczenie, po strzale) sprawdzone kontrolą klatek.
+LUK_V3 = dict(th=-87.5, ut=(3.567, 0.518, 0.541), glowa=(-21.061, 96.311, -28.13), AX=-0.789, AY=1.541, GZ=1.12,
+              alfa=27.827, beta=-12.415, NZ=-1.074, palce=(-102.463, -25.321), wnetrze=-112.725, biegun_p=(-94.631,
+              70.749), biegun_l=(180, -73.356), nogi=dict(Tail=(30, 20, 0), TailTip=(-5, 0, 0), LeftUpperLeg=(-14, 0,
+              10), RightUpperLeg=(6, 0, -10), LeftLowerLeg=(18, 0, 0), RightLowerLeg=(10, 0, 0)))
+# zmiany w pozach pośrednich: łapka przed sięgnięciem i po strzale (nadgarstek bezwzględnie, palce, łokieć),
+# odskok łapki przy puszczeniu (przesunięcie nocka), drgnięcie łuku (przesunięcie chwytu, pochylenie)
+LUK_V3_PO = dict(cel=(-0.15, 1.35, -1.08), palce=(0.0, -1.0, 0.1), wnetrze=(1.0, 0.0, 0.0), biegun=(0.2, 0.3, -1.0))
+LUK_V3_ODSKOK = (-0.12, 0.06, -0.12)
+LUK_V3_DRGA = dict(chwyt=(0.0, 0.02, 0.04), alfa=5.0)
+LUK_V3_SIEGA = 0.05                 # przy sięgnięciu nock 0,05 bliżej łuku (cięciwa dochodzi do łapy, potem naciąg)
+# klatka pośrednia obrotu (wejście i powrót): kot obraca się bokiem RAZEM z łukiem ze spoczynku
+LUK_V3_OBROT = dict(th=-50.0, glowa=(-6.0, 50.0, -8.0), prawa=(-0.5, -0.4, 0.1), mieszaj=0.0, luk_przes=(0.0, 0.0, 0.0))
+# dawne nazwy (testy, plansze): linia strzały
+LINIA_X, LINIA_Y = LUK_V3["AX"], LUK_V3["AY"]
+
+
+def _kier(az, el):
+    a, e = math.radians(az), math.radians(el)
+    return (math.cos(e) * math.sin(a), math.sin(e), math.cos(e) * math.cos(a))
+
+
+def _os_luku_v3(alfa, beta):
+    """Oś łuku: pionowo, pochylona górą do celu (+Z) o alfa i odchylona górą na zewnątrz (−X) o beta (stopnie)."""
+    a, b = math.radians(alfa), math.radians(beta)
+    return (-math.cos(a) * math.sin(b), math.cos(a) * math.cos(b), math.sin(a))
+
+
+def _lico_v3(os_):
+    A = KM._n(os_)
+    return KM._n(tuple((0.0, 0.0, 1.0)[i] - A[2] * A[i] for i in range(3)))
+
+
+def _stan_luk_v3(B, **zmiany):
+    v = LUK_V3
+    d = dict(LowerTorso={"obrot": (0, v["th"], 0)}, UpperTorso=v["ut"], Head=v["glowa"], **v["nogi"])
+    d.update(zmiany)
+    return _z(B, **d)
+
+
+def luk_v3(p, pz, drga=False):
+    """Lewa łapa z łukiem w postawie v3: PociskLuk na linii strzały (AX, AY)."""
+    v = LUK_V3
+    alfa = v["alfa"] + (LUK_V3_DRGA["alfa"] if drga else 0.0)
+    o = _os_luku_v3(alfa, v["beta"])
+    F = _lico_v3(o)
+    d = LUK_V3_DRGA["chwyt"] if drga else (0.0, 0.0, 0.0)
+    chwyt = (v["AX"] - 0.5 * F[0] + d[0], v["AY"] - 0.5 * F[1] + d[1], v["GZ"] + d[2])
+    return KW.luk_w_chwycie(p, pz, chwyt=chwyt, os=o, przod=(0, 0, 1), biegun=_kier(*v["biegun_l"]))
+
+
+def prawa_na_cieciwie(p, pz, dz=0.0, przes=(0.0, 0.0, 0.0)):
+    """Prawa łapka z nockiem (punkt chwytu łapki) na linii strzały w z = NZ + dz (+ przes)."""
+    v = LUK_V3
+    palce = KM._n(_kier(*v["palce"]))
+    nock = (v["AX"] + przes[0], v["AY"] + przes[1], v["NZ"] + dz + przes[2])
+    cel = tuple(nock[i] - 0.11 * palce[i] for i in range(3))
+    return KW.prawa_lapka(p, pz, cel=cel, palce=palce, wnetrze=_kier(v["wnetrze"], 0.0), biegun=_kier(*v["biegun_p"]),
+                          swiat=True)
+
+
+def luk_obrot(p, pz):
+    """Łuk w klatce pośredniej obrotu: ułożenie ze spoczynku obrócone z tułowiem, zmieszane z ułożeniem v3 (mieszaj)
+    i przesunięte (luk_przes) — łuk mija tułów w drodze z boku przed pierś."""
+    wo, v = LUK_V3_OBROT, LUK_V3
+    r = _obrocone(LUK_SPOCZYNEK, wo["th"])
+    o3 = _os_luku_v3(v["alfa"], v["beta"])
+    F = _lico_v3(o3)
+    c3 = (v["AX"] - 0.5 * F[0], v["AY"] - 0.5 * F[1], v["GZ"])
+    a = min(1.0, max(0.0, wo["mieszaj"]))
+    chwyt = tuple(r["chwyt"][i] * (1 - a) + c3[i] * a + wo["luk_przes"][i] for i in range(3))
+    o = KM._n(tuple(KM._n(r["os"])[i] * (1 - a) + o3[i] * a for i in range(3)))
+    pr = KM._n(tuple(KM._n(r["przod"])[i] * (1 - a) + (0.0, 0.0, 1.0)[i] * a for i in range(3)))
+    return KW.luk_w_chwycie(p, pz, chwyt=chwyt, os=o, przod=pr,
+                            biegun=r["biegun"] if a < 0.5 else _kier(*v["biegun_l"]))
 
 
 def strzal_luk(p, dl=42, nazwa="strzal_luk", czasy=(0, 5, 11, 17, 26, 27, 33, 37, 42)):
-    """Strzał z łuku (łuk w LEWEJ łapie, KW.luk); krótsza wersja (zwykły atak łukiem): atak_luk."""
+    """Strzał z łuku, postawa łucznika v3 (łuk w LEWEJ łapie, KW.luk_w_chwycie): kot obraca się bokiem z łukiem
+    (klatka pośrednia), unosi łuk przed pierś (lico do celu), prawa łapa łapie cięciwę za prawym bokiem (czasy[2]),
+    naciąga (czasy[3]), przytrzymuje z drżeniem, puszcza (WYPUSZCZENIE w czasy[5]) — odskok łapki i drgnięcie łuku,
+    łapka opada, powrót. Krótsza wersja (zwykły atak łukiem): atak_luk."""
     k = p.klip(nazwa, dl, petla=False)
     c = czasy
     B = KW.baza(p, "idle_luk")             # zaczyna się i kończy w spoczynku z łukiem
-    wysuw = _poza(p, _z(B, UpperTorso=(2, -4, 0)))
-    KW.luk(p, wysuw, cel=(0.05, -0.32, 0.45), os=(0.35, 1, 0.3), przod=P)
-    _kostur(p, wysuw, cel=(-0.4, -0.38, 0.3), os=(-0.2, 1, 0.45))
-    celuje = _poza(p, _z(B, LeftEar=(-6, 0, -4), RightEar=(-6, 0, 4), **LUK_BOKIEM))
-    KW.luk(p, celuje, **LUK_WYCIAGNIETY)
-    _kostur(p, celuje, cel=(0.34, -0.12, 0.42), os=(0.2, 1, 0.3))
-    naciaga = _poza(p, _z(B, LeftEar=(-22, 0, -10), RightEar=(-22, 0, 10),
-                          **dict(LUK_BOKIEM, UpperTorso=(-4, -12, 0), Tail=(40, 20, 0))))
-    KW.luk(p, naciaga, **LUK_WYCIAGNIETY)
-    _kostur(p, naciaga, cel=(0.06, -0.12, 0.16), os=(0.2, 1, 0.1))
-    puszcza = _poza(p, _z(B, LeftEar=(8, 0, 4), RightEar=(8, 0, -4),
-                          **dict(LUK_BOKIEM, UpperTorso=(-6, -12, 0), Tail=(50, 20, 0), TailTip=(30, 0, 0))))
-    KW.luk(p, puszcza, cel=(-0.08, -0.14, 0.56), os=(0.3, 1, 0.05), przod=P)
-    _kostur(p, puszcza, cel=(-0.3, 0.02, -0.12), os=(-0.4, 1, -0.2))
-    po = _poza(p, _z(B, LeftEar=(4, 0, 2), RightEar=(4, 0, -2), **dict(LUK_BOKIEM, UpperTorso=(-2, -10, 0))))
-    KW.luk(p, po, **LUK_WYCIAGNIETY)
-    _kostur(p, po, cel=(-0.25, -0.12, -0.05), os=(-0.4, 1, -0.1))
-    cofa = _poza(p, _z(B, UpperTorso=(2, -4, 0)))
-    KW.luk(p, cofa, cel=(0.05, -0.32, 0.45), os=(0.35, 1, 0.3), przod=P)
-    _kostur(p, cofa, cel=(-0.4, -0.38, 0.3), os=(-0.2, 1, 0.45))
+    # wejście: kot obraca się bokiem RAZEM z łukiem (klatka pośrednia: łuk ze spoczynku obrócony z tułowiem o −43°,
+    # wciąż z boku ciała), potem łuk przed pierś przed tułowiem — łuk i cięciwa nie przecinają tułowia
+    wo = LUK_V3_OBROT
+    obrot = _z(B, LowerTorso={"obrot": (0, wo["th"], 0)}, UpperTorso=(0, 0, 0), Head=wo["glowa"])
+    prawa_obrot = dict(PRAWA_LUZEM, cel=wo["prawa"])
+    wysuwa = _poza(p, obrot)
+    luk_obrot(p, wysuwa)
+    KW.prawa_lapka(p, wysuwa, **prawa_obrot)
+    unosi = _poza(p, _stan_luk_v3(B))
+    luk_v3(p, unosi)
+    KW.prawa_lapka(p, unosi, swiat=True, **LUK_V3_PO)
+    chwyta = _poza(p, _stan_luk_v3(B, LeftEar=(-6, 0, -4), RightEar=(-6, 0, 4)))
+    luk_v3(p, chwyta)
+    prawa_na_cieciwie(p, chwyta, dz=LUK_V3_SIEGA)
+    naciaga = _poza(p, _stan_luk_v3(B, LeftEar=(-22, 0, -10), RightEar=(-22, 0, 10)))
+    luk_v3(p, naciaga)
+    prawa_na_cieciwie(p, naciaga)
+    puszcza = _poza(p, _stan_luk_v3(B, LeftEar=(8, 0, 4), RightEar=(8, 0, -4), Tail=(40, 20, 0), TailTip=(5, 0, 0)))
+    luk_v3(p, puszcza, drga=True)
+    prawa_na_cieciwie(p, puszcza, przes=LUK_V3_ODSKOK)
+    po = _poza(p, _stan_luk_v3(B, LeftEar=(4, 0, 2), RightEar=(4, 0, -2)))
+    luk_v3(p, po)
+    KW.prawa_lapka(p, po, swiat=True, **LUK_V3_PO)
+    cofa = _poza(p, _stan_luk_v3(B))
+    luk_v3(p, cofa)
+    KW.prawa_lapka(p, cofa, swiat=True, **LUK_V3_PO)
+    wraca = _poza(p, obrot)
+    luk_obrot(p, wraca)
+    KW.prawa_lapka(p, wraca, **prawa_obrot)
 
     def zycie(f):
         w = KM._okno(f, c[3], c[4], 2)
-        return {"RightHand": (2.5 * w * KM._fala(f, 3), 0, 0), "LeftHand": (0, 0, 2 * w * KM._fala(f, 3, 0.3)),
-                "UpperTorso": (0, 0, 1.2 * w * KM._fala(f, 4)), "TailTip": (0, 12 * KM._fala(f, 21), 0)}
-    KM._sekwencja(k, c, (KM._koniec(p, B), wysuw, celuje, naciaga, naciaga, puszcza, po, cofa, KM._koniec(p, B)),
-                  wyg={4: "liniowo"}, zycie=zycie)
+        return {"RightHand": (2.5 * w * KM._fala(f, 3), 0, 0), "LeftHand": (0, 0, 1.5 * w * KM._fala(f, 3, 0.3)),
+                "UpperTorso": (0, 0, 1.0 * w * KM._fala(f, 4)), "TailTip": (0, 10 * KM._fala(f, 21), 0)}
+    m1, m2 = (c[0] + c[1]) / 2.0, (c[7] + c[8]) / 2.0
+    KM._sekwencja(k, (c[0], m1) + tuple(c[1:8]) + (m2, c[8]),
+                  (KM._koniec(p, B), wysuwa, unosi, chwyta, naciaga, naciaga, puszcza, po, cofa, wraca,
+                   KM._koniec(p, B)), wyg={5: "liniowo"}, zycie=zycie)
     return k
+
+
+def _obrocone(luk, kat):
+    """Ułożenie łuku (luk_w_chwycie, bezwzględne) obrócone wokół osi pionowej modelu o `kat` stopni — tak jak tułów
+    o ten kąt (ujemny: lewy bark do przodu)."""
+    a = math.radians(kat)
+    c, s = math.cos(a), math.sin(a)
+
+    def r(v):
+        return (v[0] * c + v[2] * s, v[1], -v[0] * s + v[2] * c)
+    return dict(luk, chwyt=r(luk["chwyt"]), os=r(luk["os"]), przod=r(luk["przod"]), biegun=r(luk["biegun"]))
 
 
 def atak_luk(p):
@@ -261,25 +488,35 @@ WARIANTY_LUKU = ("wiwat", "unik", "trafienie", "upadek", "uderzenie_z_gory", "sk
 
 def _warianty_z_lukiem(p):
     import swiat.postacie.kot_zwiadowca as ja
-    stary_baza, stary_lapka_km, stary_lapka = KM._baza, KM._lapka, ja._lapka
+    stary_baza, stary_koniec, stary_lapka_km, stary_lapka = KM._baza, KM._koniec, KM._lapka, ja._lapka
+    # pierwsza i ostatnia klatka = spoczynek z łukiem (idle_luk); pozy pośrednie, które nie ustawiają lewej łapy,
+    # biorą ją z dawnego spoczynku z łukiem (LUK_WARIANTOW: łuk przy boku, lico do przodu), łapki wariantów (KW.luk)
+    # mają to samo ułożenie łuku — środek tych klipów jak przed poprawką postawy łucznika (3.12.2026)
+    B_idle = KW.baza(p, "idle_luk")
+    pz = _poza(p, dict(B_idle))
+    KW.luk(p, pz, **LUK_WARIANTOW)
+    B_mieszana = dict(B_idle, **{n: tuple(round(v, 3) for v in pz[n]["obrot"]) for n in LEWA_LAPA})
 
     def baza_luku(q):
-        return KW.baza(q, "idle_luk")
+        return dict(B_mieszana)
+
+    def koniec_luku(q, B):
+        return _poza(q, dict(B_idle))
 
     def lapka_z_lukiem(q, pz, cel, palce=(0, -1, 0), wnetrze=KM.PRZOD, biegun=(1, -1, 0)):
-        return KW.luk(q, pz, cel=cel, os=LUK_PRZY_BOKU["os"], przod=LUK_PRZY_BOKU["przod"], biegun=biegun)
+        return KW.luk(q, pz, cel=cel, os=LUK_WARIANTOW["os"], przod=LUK_WARIANTOW["przod"], biegun=biegun)
     funkcje = {"wiwat": KM.wiwat, "unik": KM.unik, "trafienie": KM.trafienie, "upadek": KM.upadek,
                "uderzenie_z_gory": uderzenie_z_gory, "skupienie": skupienie}
     for nazwa in WARIANTY_LUKU:
         stary = next(k for k in p.klipy if k.nazwa == nazwa)
         stary.nazwa = nazwa + "__zwykly"
-        KM._baza = baza_luku
+        KM._baza, KM._koniec = baza_luku, koniec_luku
         KM._lapka = ja._lapka = lapka_z_lukiem
         KW._ODCHYL[0] = KW.ODCHYL_WSPOLNYCH if nazwa in ("wiwat", "unik", "trafienie", "upadek") else (0.0, 0.0, 0.0)
         try:
             funkcje[nazwa](p)
         finally:
-            KM._baza, KM._lapka, ja._lapka = stary_baza, stary_lapka_km, stary_lapka
+            KM._baza, KM._koniec, KM._lapka, ja._lapka = stary_baza, stary_koniec, stary_lapka_km, stary_lapka
             KW._ODCHYL[0] = (0.0, 0.0, 0.0)
         nowy = next(k for k in p.klipy if k.nazwa == nazwa)
         nowy.nazwa = nazwa + "_luk"
@@ -288,7 +525,7 @@ def _warianty_z_lukiem(p):
 
 def klipy(p):
     KW.spoczynek_i_chod(p, poza_bazowa)
-    KW.spoczynek_i_chod(p, poza_bazowa_luk, nazwy=("idle_luk", "chod_luk"))
+    spoczynek_i_chod_luk(p)
     KW.wspolne(p)
     atak(p)
     uderzenie_z_gory(p)

@@ -12,6 +12,11 @@ Ustawienia bota: plik `telegram.json` w danych lokalnych panelu (rdzen.RUNTIME, 
 Plik jest czytany przy starcie i po każdej zmianie (czas modyfikacji). Brak pliku albo tokenu = Telegram wyłączony;
 panel działa dalej, a potwierdzanie w samym panelu działa bez bota.
 
+Tryb „tylko polecenia” (3.12.2026, pole `"tylko_polecenia": true` w tym samym pliku): proces decyzyjny jest
+w panelu, nie na Telegramie. Bot nie wysyła wtedy niczego sam z siebie (alerty o decyzjach, wiadomości innych
+modułów do grup, ponawianie zaległych), a kliknięcie starego przycisku i komenda /czeka dostają tylko odesłanie
+do panelu — nic nie trafia do sejfu. Polecenia dla agenta (/promot i reszta) działają bez zmian.
+
 Bezpieczeństwo:
 - token nigdy nie trafia do logu, odpowiedzi API ani komunikatu błędu (`_bez_tokenu`; adres z tokenem składa tylko
   `_wywolaj` i nie wychodzi poza tę funkcję);
@@ -75,6 +80,8 @@ RX_NAZWA_BOTA = re.compile(r"^[A-Za-z0-9_]{3,64}$")
 RX_KOMENDA = re.compile(r"^(/[A-Za-z0-9_]{1,64})(?:@([A-Za-z0-9_]{1,64}))?(?=\s|$)\s*(.*)$", re.S)
 KOMENDY_AGENTA = ("/promot", "/prompt", "/kolejka", "/uruchom", "/usun")
 PROMOTY_CO_S = 5                                               # sprawdzanie, czy przebieg agenta z Telegrama skończył
+BEZ_DECYZJI = ("Decyzje potwierdzamy teraz w panelu zespołu, nie na Telegramie. Tutaj działają tylko polecenia "
+               "dla agenta (/promot).")
 POMOC_PROMOT = ("Polecenie dla agenta: /promot Imię treść — np. „/promot Karol sprawdź ostatni raport”. Treść może "
                 "mieć kilka linii. Każda osoba ma swojego bota, a polecenie dla agenta danej osoby obsługuje jej bot. "
                 "Polecenie od innej osoby trafia do kolejki uwag właściciela agenta (/kolejka).")
@@ -126,7 +133,8 @@ def ustawienia():
     with _ust_lock:
         if _ust_pamiec["dane"] is not None and _ust_pamiec["stan"] == stan:
             return _ust_pamiec["dane"]
-        wynik = {"wlaczony": False, "token": None, "bot": "", "osoby": {}, "grupy": {}, "blad": None}
+        wynik = {"wlaczony": False, "token": None, "bot": "", "osoby": {}, "grupy": {}, "blad": None,
+                 "tylko_polecenia": False}
         if stan is not None:
             d = rdzen.czytaj_json(p, None)
             if not isinstance(d, dict):
@@ -138,6 +146,7 @@ def ustawienia():
                     token = ""
                 bot = str(d.get("bot") or "").strip().lstrip("@")
                 wynik.update(token=token or None, wlaczony=bool(token),
+                             tylko_polecenia=d.get("tylko_polecenia") is True,
                              bot=bot if RX_NAZWA_BOTA.match(bot) else "",
                              osoby={k: v for k, v in _identyfikatory(d.get("osoby")).items() if v},
                              grupy=_identyfikatory(d.get("grupy"), ujemne_tylko=True))
@@ -360,7 +369,7 @@ class Bot:
 
     def _zadanie(self, z):
         ustaw = ustawienia()
-        if not ustaw["wlaczony"]:
+        if not ustaw["wlaczony"] or ustaw.get("tylko_polecenia"):
             return
         try:
             if z.get("typ") == "status":
@@ -381,6 +390,8 @@ class Bot:
         """Wiadomość z pytaniem do grupy (albo prywatnie do osoby, gdy grup nie ma). Błąd sieci = alert czeka
         w `zalegle` i idzie przy następnej okazji. → liczba wysłanych wiadomości."""
         ustaw = ustaw or ustawienia()
+        if ustaw.get("tylko_polecenia"):
+            return 0
         d = _decyzja(ident)
         if not d or not d.get("czeka_na"):
             self._zapomnij_zalegly(ident)
@@ -453,7 +464,7 @@ class Bot:
         błąd trafia do stanu bota. → liczba wysłanych wiadomości."""
         ustaw = ustaw or ustawienia()
         tekst = str(tekst or "").strip()
-        if not ustaw["wlaczony"] or not tekst:
+        if not ustaw["wlaczony"] or ustaw.get("tylko_polecenia") or not tekst:
             return 0
         wyslane = 0
         for czat in ustaw["grupy"]:
@@ -528,6 +539,8 @@ class Bot:
         if not kto:
             return self._odpowiedz_klik(klik, "Nie znam Cię. Osoba przy komputerze z panelem musi dopisać Cię "
                                               "w ustawieniach bota.", alert=True)
+        if ustaw.get("tylko_polecenia"):
+            return self._odpowiedz_klik(klik, BEZ_DECYZJI, alert=True)
         dane = str(klik.get("data") or "")
         m = RX_DANE_NASTEPNE.match(dane)
         if m:
@@ -608,6 +621,9 @@ class Bot:
 
     def _komenda(self, polecenie, czat, uid, kto, ustaw):
         cid = czat.get("id")
+        if ustaw.get("tylko_polecenia") and polecenie in ("/start", "/pomoc", "/help", "/czeka"):
+            return self._wyslij(cid, BEZ_DECYZJI if polecenie == "/czeka" else BEZ_DECYZJI + "\n" + POMOC_PROMOT,
+                                html_tak=False)
         if polecenie == "/start":
             if kto:
                 return self._wyslij(cid, "Cześć, %s! Znam Cię. Gdy druga osoba podejmie decyzję w panelu, dostaniesz "
@@ -936,7 +952,8 @@ class Bot:
         u = ustawienia()
         st = _czytaj_stan()
         return {"wlaczony": u["wlaczony"], "bot": u["bot"], "osoby": len(u["osoby"]), "grupy": len(u["grupy"]),
-                "blad_ustawien": u["blad"], "odbior": bool(self._watki) and self.odbior_dziala,
+                "blad_ustawien": u["blad"], "tylko_polecenia": u["tylko_polecenia"],
+                "odbior": bool(self._watki) and self.odbior_dziala,
                 "ostatni_kontakt": self.ostatni_kontakt,
                 "ostatni_blad": dict(self.ostatni_blad) if self.ostatni_blad else None,
                 "zalegle": len(st.get("zalegle") or [])}

@@ -187,11 +187,43 @@ local function bronZKowala(gracz: Player?, klasa: string): Accessory?
 	end
 	for id in string.gmatch(napis, "[^,]+") do
 		local a = bronie:FindFirstChild(id)
-		if a and a:IsA("Accessory") then
+		if a and a:IsA("Accessory") and a:GetAttribute("Chwyt") ~= "tarcza" then -- tarcza: tarczaZKowala niżej
 			return a
 		end
 	end
 	return nil
+end
+-- agent Karola, 3.12 (tarcze Wojownika, swiat/postacie/tarcze_gra.py): tarcza od kowala (slot OffHand) to Accessory z
+-- BronieKlas z atrybutem Chwyt = "tarcza" i korektą chwytu kota (KotZaczep, KotPos, KotRot — układ biblioteki postaci, jak
+-- akcesorium.kot w danych przymierzalni); leży na lewej łapie kota, więc idzie za klipami (wiwat, unik, ciosy)
+local function tarczaZKowala(gracz: Player?, klasa: string): Accessory?
+	local bronie = RS:FindFirstChild("BronieKlas")
+	local k = KLASA_KOWALA[klasa]
+	local napis = gracz and k and gracz:GetAttribute("StrojProba_" .. k)
+	if not (bronie and type(napis) == "string") then
+		return nil
+	end
+	for id in string.gmatch(napis, "[^,]+") do
+		local a = bronie:FindFirstChild(id)
+		if a and a:IsA("Accessory") and a:GetAttribute("Chwyt") == "tarcza" then
+			return a
+		end
+	end
+	return nil
+end
+local function trzyLiczby(v: any): { number }?
+	if type(v) ~= "string" then
+		return nil
+	end
+	local t = {}
+	for x in string.gmatch(v, "[^,]+") do
+		local n = tonumber(x)
+		if not n then
+			return nil
+		end
+		table.insert(t, n)
+	end
+	return if #t == 3 then t else nil
 end
 local function idBroni(gracz: Player, klasa: string): string
 	local a = bronZKowala(gracz, klasa)
@@ -307,15 +339,57 @@ local function dajBron(s: any, klasa: string, gracz: Player?)
 	for _, d in ipairs(b:GetDescendants()) do
 		if d:IsA("BasePart") then
 			d.Anchored, d.CanCollide, d.CanQuery, d.CanTouch, d.Massless = false, false, false, false, true
-			local w = Instance.new("WeldConstraint")
-			w.Part0, w.Part1 = zaczep.Parent, d
-			w.Parent = d
+			-- agent Karola, 3.12: część efektu broni (Swiec_, planety) ma własny spaw RuchEfektu do uchwytu, który
+			-- obraca klient efektów — drugi spaw do łapy by go zablokował
+			if not d:FindFirstChild("RuchEfektu") then
+				local w = Instance.new("WeldConstraint")
+				w.Part0, w.Part1 = zaczep.Parent, d
+				w.Parent = d
+			end
 			table.insert(czesci, d)
 			table.insert(s.czesci, d)
 		end
 	end
 	b.Parent = s.model
 	s.bron, s.bronCzesci = b, czesci
+end
+
+-- tarcza na lewej łapie kota: uchwyt (Handle z Swiec_*, które mają własny spaw RuchEfektu) kładziemy tak jak Ubieranie
+-- (korekta w układzie biblioteki → układ Roblox: pos (−x, y, −z), kąty (−rx, ry, −rz); akcesorium wgrane z obrotem Y180)
+local function dajTarcze(s: any, klasa: string, gracz: Player?)
+	local a = tarczaZKowala(gracz, klasa)
+	if not a then
+		return
+	end
+	local uchwyt = a:FindFirstChild("Handle")
+	local zaczepTarczy = uchwyt and uchwyt:FindFirstChild("LeftGripAttachment")
+	local p, r = trzyLiczby(a:GetAttribute("KotPos")), trzyLiczby(a:GetAttribute("KotRot"))
+	local cel = s.model:FindFirstChild(a:GetAttribute("KotZaczep") or "LeftGripAttachment", true)
+	if not (p and r and uchwyt and uchwyt:IsA("BasePart") and zaczepTarczy and zaczepTarczy:IsA("Attachment") and cel
+		and cel:IsA("Attachment") and cel.Parent and cel.Parent:IsA("BasePart")) then
+		return
+	end
+	local korekta = CFrame.new(-p[1], p[2], -p[3]) * CFrame.fromOrientation(math.rad(-r[1]), math.rad(r[2]), math.rad(-r[3]))
+	local h = uchwyt:Clone()
+	h.Name = "Tarcza"
+	for _, d in ipairs(h:GetDescendants()) do
+		if d:IsA("BasePart") then
+			d.Anchored, d.CanCollide, d.CanQuery, d.CanTouch, d.Massless = false, false, false, false, true
+			table.insert(s.czesci, d)
+		elseif d:IsA("LuaSourceContainer") then
+			d:Destroy()
+		end
+	end
+	h.Anchored, h.CanCollide, h.CanQuery, h.CanTouch, h.Massless = false, false, false, false, true
+	local c0 = cel.CFrame * korekta * zaczepTarczy.CFrame:Inverse()
+	h.CFrame = cel.Parent.CFrame * c0
+	local w = Instance.new("Weld")
+	w.Name = "SpawTarczy"
+	w.Part0, w.Part1, w.C0 = cel.Parent, h, c0
+	w.Parent = h
+	h.Parent = s.model
+	table.insert(s.czesci, h)
+	s.tarczaId = a.Name
 end
 
 local function zbuduj(gracz: Player, rasa: string, klasa: string, char: Model)
@@ -326,6 +400,8 @@ local function zbuduj(gracz: Player, rasa: string, klasa: string, char: Model)
 	end
 	local m = wzor:Clone()
 	m.Name = gracz.Name
+	-- agent Karola, 3.12 (efekty broni Unique i legend, swiat/efekty_broni): czyj kot — pełne efekty tylko na własnym
+	m:SetAttribute("WlascicielId", gracz.UserId)
 	local skala = folder:GetAttribute("Skala") or 1
 	if skala ~= 1 then
 		m:ScaleTo(skala)
@@ -346,6 +422,7 @@ local function zbuduj(gracz: Player, rasa: string, klasa: string, char: Model)
 		end
 	end
 	dajBron(s, klasa, gracz) -- w pozie spoczynkowej, zanim ruszą klipy
+	dajTarcze(s, klasa, gracz) -- agent Karola, 3.12: tarcza Wojownika na lewej łapie
 	ubierz(s, gracz, klasa, skala) -- strój na kocie (też w pozie spoczynkowej)
 	m.Parent = lokalne
 	local ac = m:FindFirstChildOfClass("AnimationController")
@@ -684,6 +761,13 @@ if RunService:IsStudio() then
 		b.Parent = panel
 	end
 	panel.Parent = gui
+	-- tryb nagrania (agent Karola, 3.12.2026, prośba okna marketingu): Workspace.NagranieMarketingu = true chowa listę,
+	-- false przywraca — na żywo, bez restartu Play
+	local function nagranie()
+		panel.Visible = workspace:GetAttribute("NagranieMarketingu") ~= true
+	end
+	workspace:GetAttributeChangedSignal("NagranieMarketingu"):Connect(nagranie)
+	nagranie()
 end
 
 -- slot widać wtedy, gdy gracz ma kota i widać zwykły HUD (nie przy wyborze klasy, w walce ani przy stole mistrza gier)

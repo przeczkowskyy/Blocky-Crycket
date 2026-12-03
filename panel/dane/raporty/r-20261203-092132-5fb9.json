@@ -1,0 +1,14 @@
+{
+ "id": "r-20261203-092132-5fb9",
+ "tytul": "Bronie setów Dżungli: 12 modeli według ikon z UI w grze (razem z Bagnem 24)",
+ "opis_md": "**12 broni setów Dżungli** (po 4 na klasę: trzy zwykłe i jedna epicka) ma modele 3D według ikon z UI i jest w grze: u kowala, w puli kuźni Dżungli, w przymierzalni i w walce. To druga i ostatnia partia broni zwykłych i epickich — razem z Bagnem jest 24. Status: propozycja (nazwy i liczby robocze).\n\n**Plansza 1** — każda broń: ikona z UI | model z przodu, z boku i w 3/4. **Plansza 2** — kot z każdą bronią w łapie (z Blendera; Studio w tle nie rysuje sceny, więc zrzutu z gry nie ma).\n\n| Klasa | Zwykłe (Lv 21 / 23 / 25) | Epicka (Lv 28) |\n|---|---|---|\n| Wojownik | Maczeta Turysty (maczeta = cięcie), Ananasowy Miecz, Pierzasta Szabla (szabla = cięcie) | Ostrze Słonecznego Kamienia |\n| Zwiadowca | Łuk z Mapą Skarbów, Bananowy Łuk, Tęczowy Łuk | Łuk Jaguara |\n| Mag | Kij do Selfie (czar jak kostur), Kokosowa Laska, Papuzi Kostur | Kostur Złotego Słońca |\n\n**Co zrobione**\n- Wygląd według ikon z 29.11: metka i breloczek przy maczecie, ananas jako rękojeść, pęk piór przy szabli, zwój mapy na łuku, banan jako łuk, cętki i jadeit na Łuku Jaguara, telefon z kryształem na kiju do selfie, kokos ze świecącym pęknięciem, złote jajo w obręczy, złote słońce ze szmaragdem. Poświaty z ikon to efekty, nie bryły.\n- Epickie bronie są nowe, z arkusza. Dawne bronie Słońca (Zębaty Miecz Słońca, Łuk Słońca z Kołczanem, Berło Słońca) zostają u kowala jako zwykłe przedmioty krainy — nic nie usunąłem.\n- Kowal: 4 nowe bronie na klasę w stopniu Dżungli, ceny 1600–3200 Rybek (liczby robocze). Kuźnia: bronie w puli Dżungli, dane wygenerowane z ustawień Pawła.\n- Poprawka z próby Bagna: Mag z wędką, różdżką albo kijem do selfie ma teraz w walce właściwy rodzaj broni (ruch bez zmian: czar).\n\n**Próby**\n- Testy kowala, przymierzalni, kuźni i walki zielone. Wersja do wydania przechodzi.\n- Próba w Play, 6 walk: maczeta, Ostrze Słońca, Bananowy Łuk, Łuk Jaguara, kij do selfie i wędka z Bagna. Wszystkie OK: broń w łapie, właściwy ruch, strzały lecą, wynik klienta = wynik serwera, konsola czysta.\n- Miejsce zapisane (wersja 813), nieopublikowane.\n\n**Uwagi**\n- Liście ananasa w chodzie mijają przedramię kota o włos (0,04 studa przy progu 0,05) — nie przenikają. Łuki w lewej łapie w chodzie lekko muskają ogon, tak samo jak łuki z pierwszej puli.\n- Kuźnia w Studio nadal na starszej wersji danych — przebudowa skryptów kuźni to strona Pawła.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T09:21:32+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

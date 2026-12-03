@@ -1,0 +1,16 @@
+{
+ "id": "r-20261203-040203-8ab9",
+ "tytul": "Niebo: chmury w ruchu i cieńszy obrys",
+ "opis_md": "Poprawka nieba z rozmowy z przewodnikiem 2.12 („chmury mają się ruszać i lepiej wyglądać; obrys jest za gruby”).\n\n**Chmury w ruchu.** Całe niebo powoli obraca się wokół pionu, więc chmury płyną nad miasteczkiem i krainami. Robi to Roblox (obrót skyboxa), a nie nowe części: nic nie wisi przed kamerą, a telefon tego nie odczuje. Tempo: pełny obrót w 10 minut, czyli chmura przechodzi przez ekran w niecałe 3 minuty. Wszyscy gracze widzą to samo niebo. Film pokazuje prawdziwe tempo (14 s).\n\n**Cieńszy obrys i ładniejsze chmury.** Obrys jest teraz o połowę cieńszy (granatowy, lekko przejrzysty, nie czarny). Chmury mają płaski spód z każdej strony i miękki cień, a kłęby rozdzielają krótkie jasne kreski. Jest ich 34 zamiast 47, więc horyzont nie jest już zapchany.\n\n**Sprawdzone:** próba w grze 6 z 6 (niebo się obraca w miasteczku i w lesie, konsola bez błędów nieba). Studio zapisane, wersja 799. Gra nie jest opublikowana.\n\nNa zrzucie: u góry miasteczko w grze, niżej cztery strony nieba.\n\nTempo da się zmienić bez kodu: atrybut StopniNaSekunde w Workspace → NieboRuch (teraz 0,6).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T04:02:03+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}

@@ -140,8 +140,9 @@ class TestBazar(unittest.TestCase):
 
     def test_stanowiska_z_bazaru(self):
         self.assertEqual([s["klucz"] for s in self.S], [m for m in self.M if self.M[m].get("npc")])
-        self.assertEqual(len(self.S), 5)   # 30.11.2026: bez trenera (training_center)
-        self.assertEqual(len({s["npc"] for s in self.S}), 5)
+        self.assertEqual(len(self.S), 4)   # 30.11.2026: bez trenera (training_center); 3.12.2026: bez zbrojmistrza
+        self.assertEqual(len({s["npc"] for s in self.S}), 4)
+        self.assertNotIn("zbrojownia", [s["klucz"] for s in self.S])     # w miejscu zbrojowni stoi kuźnia kowala
         for s in self.S:
             m = self.M[s["klucz"]]
             self.assertEqual(s["npc"], m["npc"])

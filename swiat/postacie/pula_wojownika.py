@@ -21,6 +21,10 @@ Jak to jest zbudowane (kontrakt swiat/postacie/EKWIPUNEK.md, bez nowego systemu)
     i dwie osłony w kształcie kocich uszu w materiale hełmu (_oslony_uszu); osłony mieszczą całe uszy w pozie
     spoczynku (pomiar: --uszy), hełm deklaruje ukrywa=("Uszy",) — ubierz() zdejmuje gołe bryły kości
     LeftEar/RightEar (EKWIPUNEK.md pkt 14), w danych gry pole „ukrywa”: ["Uszy"];
+  - hełmy OKRĄGŁE (Karol 2.12.2026: „zbyt kwadratowe”, przerobione 3.12): pas na wysokości głowy w rzucie prostokąta
+    o mocno zaokrąglonych rogach (_owal — obejmuje sześcienną głowę), nad głową walce eliptyczne i elipsoidy, nity,
+    kropki i dziurki na krzywiźnie (_na_elipsoidzie, _na_walcu, _na_owalu); nic nie schodzi poniżej brzegu poza
+    częściami na twarz/kark (osłony policzków, pasek, makaron), bo ikona i upadek widzą hełm od spodu;
   - broń deklaruje RODZAJ CHWYTU (Akcesorium.chwyt, Karol 26.11.2026): pięć mieczy puli to „miecz” (tabela rodzajów
     i korekty kota: swiat/postacie/chwyty.py, EKWIPUNEK.md pkt 15). Pochylenie dobrane kontrolą --ruch: broń
     względem wszystkich brył ciała i ziemi w chodzie i spoczynku (zapas ≥ 0,05) i ziemia w klipach walki.
@@ -155,7 +159,7 @@ def _helm(zestaw):
     """Akcesorium hełmu: (0,0,0) = HatAttachment (środek górnej ściany głowy kota; głowa 1,65 × 1,3 × 1,4, jej
     środek w (0, −0,65, 0)); oczy sięgają do y = −0,30, wąsy i mordka leżą przy z = +0,70…0,75."""
     return Akcesorium(_id(zestaw, "helm"), ZESTAWY[zestaw]["przedmioty"]["helm"], zaczep="HatAttachment", typ="Hat",
-                      paleta=PALETA, ikona_obrot=(-22, 25, 0))      # przód hełmu ku kamerze ikon (patrzy z góry)
+                      paleta=PALETA, ikona_obrot=(-10, 25, 0))      # przód ku kamerze ikon, wierzch kopuły widać (3.12)
 
 
 def _bron(zestaw):
@@ -205,6 +209,107 @@ def _oslony_uszu(a, kolor, mat="metal", ozdoba=None):
                 ozdoba(a, zn)
 
 
+# --------------------------------------------------------------------------- okrągłe hełmy (Karol 2.12.2026:
+# „hełmy są zbyt kwadratowe, musimy być bardziej detalowi”). Głowa kota to sześcian, więc pas hełmu na wysokości
+# głowy (od brzegu nad oczami do czubka) musi objąć jej pionowe krawędzie: w rzucie to prostokąt o mocno
+# zaokrąglonych rogach (_owal). Nad czubkiem głowy hełm jest już naprawdę okrągły: walce eliptyczne i elipsoidy
+# (w grze SpecialMesh Cylinder / Sphere — gładkie), a nity, kropki i dziurki leżą na krzywiźnie (_na_elipsoidzie,
+# _na_walcu, _na_owalu).
+SEGM = 24               # ściany boczne dużych walców i elipsoid w Blenderze (w Roblox walec i kula są gładkie)
+PAS_A, PAS_B, PAS_R = 0.97, 0.86, 0.42     # pas hełmu: połowa szerokości, połowa głębokości, promień rogu
+# głowa Kota-Maga 1,65 × 1,4: róg (0,825; 0,70) leży 0,38 od środka rogu pasa (0,55; 0,44) — 0,04 zapasu
+
+
+def _owal(a, nazwa, y, wys, A=PAS_A, B=PAS_B, r=PAS_R, kolor="stal", mat="metal"):
+    """Pas o rzucie prostokąta z zaokrąglonymi rogami: połowy A (X) i B (Z), promień rogu r, środek (0, y, 0).
+    Sześć części Roblox: dwa bloki na krzyż i cztery pionowe walce w rogach, wszystkie tej samej wysokości (wspólne
+    ściany mają ten sam kolor, więc nie migoczą; krótsze rogi zostawiałyby szczeliny między warstwami)."""
+    a.blok(nazwa, (0, y, 0), (2 * A, wys, 2 * (B - r)), kolor, mat, faza=0.0)
+    a.blok(nazwa, (0, y, 0), (2 * (A - r), wys, 2 * B), kolor, mat, faza=0.0)
+    for sx in (1, -1):
+        for sz in (1, -1):
+            a.walec(nazwa + " rog", (sx * (A - r), y, sz * (B - r)), (2 * r, wys, 2 * r), kolor, mat,
+                    faza=0.0, segm=SEGM)
+
+
+def _os_y_na(n):
+    """Kąty obrotu (rx, ry, rz), które kładą oś Y bryły wzdłuż wektora n (oś X bryły zostaje pozioma)."""
+    d = math.sqrt(sum(v * v for v in n))
+    n = [v / d for v in n]
+    if abs(n[1]) > 0.999:
+        x = [1.0, 0.0, 0.0]
+    else:
+        x = [n[2], 0.0, -n[0]]                        # (0, 1, 0) × n
+        dx = math.sqrt(x[0] ** 2 + x[2] ** 2)
+        x = [v / dx for v in x]
+    z = [x[1] * n[2] - x[2] * n[1], x[2] * n[0] - x[0] * n[2], x[0] * n[1] - x[1] * n[0]]
+    return katy_z_macierzy(tuple(tuple((x, n, z)[j][i] for j in range(3)) for i in range(3)))
+
+
+def _na_elipsoidzie(c, pol, th, ph, wysun=0.0):
+    """(punkt, obrót) na elipsoidzie: środek c, półosie pol, wysokość kątowa th (0 = równik, 90 = szczyt), azymut ph
+    (0 = przód +Z, 90 = lewa +X); obrót kładzie oś Y bryły wzdłuż normalnej, wysun — odsunięcie wzdłuż normalnej."""
+    t, f = math.radians(th), math.radians(ph)
+    u = (math.cos(t) * math.sin(f), math.sin(t), math.cos(t) * math.cos(f))
+    n = [u[i] / pol[i] for i in range(3)]
+    d = math.sqrt(sum(v * v for v in n))
+    return tuple(c[i] + pol[i] * u[i] + wysun * n[i] / d for i in range(3)), _os_y_na(n)
+
+
+def _na_walcu(A, B, y, ph, wysun=0.0):
+    """(punkt, obrót) na pionowym walcu eliptycznym o półosiach A, B (oś w (0, *, 0)), azymut ph jak wyżej."""
+    f = math.radians(ph)
+    n = [math.sin(f) / A, 0.0, math.cos(f) / B]
+    d = math.sqrt(n[0] ** 2 + n[2] ** 2)
+    return (A * math.sin(f) + wysun * n[0] / d, y, B * math.cos(f) + wysun * n[2] / d), _os_y_na(n)
+
+
+def _na_owalu(rog, y, t=0.0, A=PAS_A, B=PAS_B, r=PAS_R, wysun=0.0):
+    """(punkt, obrót) na pasie _owal: rog = (sx, sz) — środek łuku rogu pod 45°; (sx, 0) — bok (t = z na boku),
+    (0, sz) — przód albo tył (t = x)."""
+    sx, sz = rog
+    if sx and sz:
+        k = math.sqrt(0.5)
+        return ((sx * (A - r + (r + wysun) * k), y, sz * (B - r + (r + wysun) * k)),
+                _os_y_na((sx * k, 0.0, sz * k)))
+    if sx:
+        return (sx * (A + wysun), y, t), _os_y_na((sx, 0.0, 0.0))
+    return (t, y, sz * (B + wysun)), _os_y_na((0.0, 0.0, sz))
+
+
+def _grzebien(a, c, pol, kolor, szer=0.16, grub=0.07, od=-10, krok=25, nity=(), kolor_nitow="zloto"):
+    """Grzebień hełmu: listwa z prostych odcinków po łuku elipsoidy (środek c, półosie pol) w płaszczyźnie YZ, od
+    czoła (wysokość kątowa od, azymut 0) przez szczyt po kark (azymut 180), co krok stopni; odcinek wystaje ok. 0,04
+    ponad kopułę. nity — wysokości kątowe (0…180) złotych nitów na grzebieniu. Część Roblox na odcinek i na nit."""
+    def punkt(th):
+        return _na_elipsoidzie(c, pol, th, 0) if th <= 90 else _na_elipsoidzie(c, pol, 180 - th, 180)
+
+    def normalna(q):
+        n = [(q[i] - c[i]) / pol[i] ** 2 for i in range(3)]
+        d = math.sqrt(sum(v * v for v in n))
+        return [v / d for v in n]
+    katy = list(range(od, 180 - od + 1, krok))
+    for t1, t2 in zip(katy, katy[1:]):
+        p1, p2 = punkt(t1)[0], punkt(t2)[0]
+        m = [(p1[i] + p2[i]) / 2 for i in range(3)]
+        n = normalna(m)
+        dl = math.sqrt(sum((p2[i] - p1[i]) ** 2 for i in range(3))) + 0.03
+        a.blok("Grzebien", tuple(m[i] + 0.02 * n[i] for i in range(3)), (szer, grub, dl), kolor, "metal",
+               rot=_os_y_na(n), faza=0.01)
+    for th in nity:
+        q = punkt(th)[0]
+        n = normalna(q)
+        a.kula("Nit grzebienia", tuple(q[i] + 0.045 * n[i] for i in range(3)), 0.08, kolor_nitow, "metal")
+
+
+def _kropka(a, nazwa, miejsce, sr, grub, kolor, mat="metal", sz=None):
+    """Płaski krążek (nit, kropka, dziurka) o średnicy sr (sz — druga średnica, owal) i grubości grub w miejscu
+    (punkt, obrót) z _na_*: oś krążka wzdłuż normalnej, środek na powierzchni. Jedna część Roblox."""
+    (p, rot) = miejsce
+    with a.uklad(pos=p, obrot=rot):
+        a.walec(nazwa, (0.0, 0.0, 0.0), (sr, grub, sr if sz is None else sz), kolor, mat, faza=0.0, segm=12)
+
+
 # --------------------------------------------------------------------------- 5. ZESTAW GIERMKA
 def _giermek():
     """Arkusz `zestaw_giermek.jpg`: stalowy hełm z nitami, obręczą, osłonami policzków i niebieskim piórem; stalowy
@@ -215,43 +320,54 @@ def _giermek():
     Z = "giermek"
     wynik = {}
 
-    # --- hełm: niska kopuła jak na arkuszu i dwie osłony w kształcie kocich uszu (Karol 26.11.2026: sylwetka kota
-    # zostaje); osłony mieszczą uszy, uszy schowane (ukrywa „Uszy”)
+    # --- hełm (3.12.2026: okrągły, więcej szczegółów — Karol 2.12: „zbyt kwadratowe”): nitowana obręcz
+    # o zaokrąglonych rogach, gładka kopuła (elipsoida), grzebień od czoła po kark z nitami, kształtne osłony policzków
+    # z obszyciem, wygięta osłona karku, przetarcia i wgniecenie; złota gałka z niebieskim piórem (z dutką); dwie
+    # osłony w kształcie kocich uszu (Karol 26.11.2026: sylwetka kota zostaje; uszy schowane — ukrywa „Uszy”)
     prz = _nowy(Z, "helm")
     a = _helm(Z)
-    # obręcz i dolny pas obejmują kanciastą głowę; nad głową kopuła z ośmiokątnych walców (okrąglejsza sylwetka,
-    # każdy walec to jedna część Roblox)
-    a.blok("Obrecz", (0, -0.19, -0.01), (1.94, 0.14, 1.7), "stal_cien", "metal", faza=0.03)
-    a.blok("Kopula dol", (0, -0.04, -0.01), (1.86, 0.2, 1.62), "stal", "metal", faza=0.04)
-    a.walec("Kopula", (0, 0.16, -0.01), (1.84, 0.22, 1.6), "stal", "metal", faza=0.05)
-    a.walec("Kopula srodek", (0, 0.36, -0.01), (1.46, 0.2, 1.26), "stal", "metal", faza=0.05)
-    a.walec("Kopula gora", (0, 0.53, -0.01), (0.98, 0.16, 0.84), "stal", "metal", faza=0.04)
-    # jaśniejszy pas przez środek kopuły (przód, wierzch, tył) z nitami
-    a.blok("Pas kopuly przod", (0, 0.05, 0.815), (0.2, 0.38, 0.05), "stal_jasna", "metal", faza=0.0)
-    a.blok("Pas schodka przod", (0, 0.36, 0.635), (0.2, 0.2, 0.05), "stal_jasna", "metal", faza=0.0)
-    a.blok("Pas kopuly wierzch", (0, 0.625, -0.01), (0.2, 0.03, 0.88), "stal_jasna", "metal", faza=0.0)
-    a.blok("Pas kopuly tyl", (0, 0.05, -0.835), (0.2, 0.38, 0.05), "stal_jasna", "metal", faza=0.0)
-    for i, y in enumerate((-0.04, 0.15)):
-        a.blok("Nit pasa %d" % i, (0, y, 0.85), (0.07, 0.07, 0.04), "zloto", "metal", faza=0.0)
-    for x in (-0.66, -0.33, 0.33, 0.66):
-        a.blok("Nit obreczy", (x, -0.19, 0.88), (0.07, 0.07, 0.04), "zloto", "metal", faza=0.0)
+    OB = dict(A=0.99, B=0.88, r=0.44)
+    _owal(a, "Obrecz", -0.1275, 0.315, kolor="stal_cien", **OB)                 # od -0.285 (nad oczami) do 0.03
+    # kopuła: elipsoida, której spód kończy się na brzegu (-0,28) — nic nie wystaje spod hełmu (ikona i upadek
+    # widzą hełm od spodu); najszersza w 0,14, tuż nad obręczą
+    KC, KP = (0, 0.14, 0), (0.98, 0.42, 0.87)
+    a.kula("Kopula", KC, tuple(2 * v for v in KP), "stal", "metal", segm=SEGM)
+    _grzebien(a, KC, KP, "stal_jasna", nity=(27.5, 52.5, 127.5, 152.5))
+    for x in (-0.46, -0.22, 0.22, 0.46):
+        _kropka(a, "Nit obreczy", _na_owalu((0, 1), -0.13, t=x, **OB), 0.08, 0.05, "zloto")
+    for sx in (1, -1):
+        for sz in (1, -1):
+            _kropka(a, "Nit obreczy", _na_owalu((sx, sz), -0.13, **OB), 0.08, 0.05, "zloto")
+        _kropka(a, "Nit obreczy tyl", _na_owalu((0, -1), -0.13, t=sx * 0.3, **OB), 0.08, 0.05, "zloto")
     for zn in (1, -1):
-        # osłony policzków: nad kępkami futra (y > −0,74), przednia krawędź 0,14 za płaszczyzną twarzy
-        a.blok("Oslona policzka", (zn * 0.94, -0.45, 0.22), (0.1, 0.42, 0.7), "stal", "metal",
-               rot=(0, 0, zn * 6), faza=0.03)
-        a.blok("Nit oslony", (zn * 1.0, -0.33, 0.44), (0.04, 0.07, 0.07), "zloto", "metal", faza=0.0)
-    a.blok("Oslona karku", (0, -0.42, -0.83), (1.66, 0.36, 0.1), "stal", "metal", rot=(8, 0, 0), faza=0.03)
-    # niebieskie pióro na złotej gałce: spłaszczone elipsoidy (jedna część Roblox każda), wygięte do tyłu,
-    # płaszczyzna skręcona o 40°, żeby z 3/4 było widać szeroki bok
-    a.kula("Galka", (0, 0.67, -0.05), (0.18, 0.14, 0.18), "zloto", "metal")
-    with a.uklad(pos=(0, 0.69, -0.08), obrot=(0, 40, 0)):
+        # osłona policzka na zawiasie pod obręczą, dół odchylony na zewnątrz; nad kępkami futra (y > −0,74), przednia
+        # krawędź ok. 0,2 za płaszczyzną wąsów; przód osłony schodzi niżej (klin), brzeg z jaśniejszym obszyciem
+        with a.uklad(pos=(zn * 0.955, -0.27, 0.2), obrot=(0, 0, zn * 6)):
+            a.blok("Oslona policzka", (0, -0.15, 0), (0.1, 0.3, 0.62), "stal", "metal", faza=0.03)
+            a.klin("Oslona policzka dol", (0, -0.38, 0), (0.1, 0.16, 0.62), "stal", "metal", rot=(0, 0, 180),
+                   faza=0.02)
+            a.blok("Obszycie policzka", (0, -0.21, 0.3), (0.12, 0.42, 0.05), "stal_jasna", "metal", faza=0.0)
+            a.kula("Nit policzka", (zn * 0.055, -0.12, 0.1), (0.04, 0.08, 0.08), "zloto", "metal")
+    # osłona karku z dwóch płyt odchylonych coraz bardziej do tyłu (wygięta jak blacha)
+    with a.uklad(pos=(0, -0.27, -0.86)):
+        a.blok("Oslona karku", (0, -0.09, -0.02), (1.3, 0.18, 0.1), "stal", "metal", rot=(10, 0, 0), faza=0.03)
+        a.blok("Oslona karku dol", (0, -0.25, -0.07), (1.2, 0.16, 0.1), "stal", "metal", rot=(28, 0, 0), faza=0.03)
+    _kropka(a, "Przetarcie", _na_elipsoidzie(KC, KP, 28, -32), 0.2, 0.02, "stal_jasna", sz=0.1)
+    _kropka(a, "Przetarcie", _na_elipsoidzie(KC, KP, 40, 145), 0.16, 0.02, "stal_jasna", sz=0.08)
+    _kropka(a, "Wgniecenie", _na_elipsoidzie(KC, KP, 36, 40), 0.14, 0.02, "stal_cien")
+    # niebieskie pióro na złotej gałce (na szczycie grzebienia): spłaszczone elipsoidy wygięte do tyłu, z ciemną
+    # dutką; płaszczyzna skręcona o 40°, żeby z 3/4 było widać szeroki bok
+    a.walec("Galka podstawa", (0, 0.615, 0), (0.2, 0.05, 0.2), "zloto_ciemne", "metal", faza=0.0, segm=12)
+    a.kula("Galka", (0, 0.66, 0), (0.18, 0.14, 0.18), "zloto", "metal")
+    with a.uklad(pos=(0, 0.68, -0.03), obrot=(0, 40, 0)):
         with a.uklad(obrot=(-22, 0, 0)):
-            a.kula("Pioro", (0, 0.36, 0), (0.09, 0.78, 0.4), "pioro", "matowy", segm=8)
+            a.kula("Pioro", (0, 0.36, 0), (0.09, 0.78, 0.4), "pioro", "matowy", segm=12)
+            a.kula("Pioro dutka", (0, 0.34, 0), (0.11, 0.7, 0.06), "pioro_ciemne", "matowy", segm=8)
             with a.uklad(pos=(0, 0.66, 0), obrot=(-62, 0, 0)):
-                a.kula("Pioro koniec", (0, 0.16, 0), (0.08, 0.42, 0.26), "pioro_ciemne", "matowy", segm=8)
+                a.kula("Pioro koniec", (0, 0.16, 0), (0.08, 0.42, 0.26), "pioro_ciemne", "matowy", segm=12)
     # osłony uszu: stal ze złotym nitem (uszy kota schowane, sylwetka kota zostaje)
-    _oslony_uszu(a, "stal", ozdoba=lambda a, zn: a.blok("Oslona ucha nit", (zn * 0.03, 0.12, 0.275),
-                                                         (0.07, 0.07, 0.04), "zloto", "metal", faza=0.0))
+    _oslony_uszu(a, "stal", ozdoba=lambda a, zn: a.kula("Oslona ucha nit", (zn * 0.03, 0.12, 0.27), 0.08,
+                                                        "zloto", "metal"))
     prz.na_zaczepie(a)
     wynik["helm"] = prz
 
@@ -374,38 +490,48 @@ def _podworkowy():
     Z = "podworkowy"
     wynik = {}
 
-    # --- hełm: garnek do góry dnem (kanciasty, zaokrąglony fazą, obejmuje głowę; brzeg tuż nad oczami) i dwie
+    # --- hełm (3.12.2026: okrągły garnek): emaliowany garnek do góry dnem — pas o zaokrąglonych rogach obejmuje
+    # głowę, biały zawinięty brzeg tuż nad oczami, nad głową okrągłe dno z ciemnym pierścieniem, okrągłe białe kropki
+    # dookoła (także na rogach), poziome uchwyty-pętle z prętów, odpryski emalii, nitka makaronu przy brzegu; dwie
     # emaliowane osłony w kształcie kocich uszu (uszy schowane, ukrywa „Uszy”)
     prz = _nowy(Z, "helm")
     a = _helm(Z)
-    a.blok("Garnek", (0, -0.09, -0.01), (1.92, 0.36, 1.68), "emalia", "polysk", faza=0.04)
-    a.walec("Garnek gora", (0, 0.25, -0.01), (1.92, 0.34, 1.68), "emalia", "polysk", faza=0.06)
-    a.walec("Dno", (0, 0.44, -0.01), (1.5, 0.05, 1.3), "emalia_ciemna", "polysk", faza=0.02)
-    a.blok("Brzeg", (0, -0.25, -0.01), (1.98, 0.07, 1.74), "emalia_biala", "polysk", faza=0.02)
-    for zn in (1, -1):                                         # uchwyty-pętle po bokach
-        a.blok("Uchwyt", (zn * 1.11, 0.0, 0), (0.06, 0.24, 0.32), "emalia", "polysk", faza=0.02)
-        for y in (-0.1, 0.1):
-            a.blok("Uchwyt ramie", (zn * 1.02, y, 0), (0.16, 0.06, 0.32), "emalia", "polysk", faza=0.02)
-    for i, (x, y, zz) in enumerate(((-0.6, -0.1, 0.835), (0.0, -0.12, 0.835), (0.58, -0.08, 0.835),
-                                     (-0.2, 0.3, 0.835), (0.22, 0.2, 0.835))):
-        a.blok("Kropka %d" % i, (x, y, zz), (0.16, 0.15, 0.03), "emalia_biala", "polysk", faza=0.0)
-    for zn in (1, -1):
-        for zz, y in ((0.3, -0.1), (-0.2, 0.3)):
-            a.blok("Kropka bok", (zn * 0.975, y, zz), (0.03, 0.15, 0.16), "emalia_biala", "polysk", faza=0.0)
-    a.blok("Kropka tyl", (0.3, 0.1, -0.855), (0.16, 0.15, 0.03), "emalia_biala", "polysk", faza=0.0)
-    a.blok("Odprysk", (0.32, 0.03, 0.835), (0.22, 0.1, 0.03), "rdza", "matowy", rot=(0, 0, 14), faza=0.0)
-    a.blok("Odprysk bok", (-0.975, -0.12, -0.2), (0.03, 0.12, 0.26), "rdza", "matowy", faza=0.0)
+    BR = dict(A=1.01, B=0.90, r=0.45)
+    _owal(a, "Brzeg", -0.25, 0.07, kolor="emalia_biala", mat="polysk", **BR)    # od -0.285
+    _owal(a, "Garnek", 0.0325, 0.495, kolor="emalia", mat="polysk")             # od -0.215 do 0.28
+    a.walec("Garnek dno", (0, 0.31, 0), (1.88, 0.1, 1.66), "emalia", "polysk", faza=0.02, segm=SEGM)
+    a.walec("Dno", (0, 0.365, 0), (1.56, 0.02, 1.36), "emalia_ciemna", "polysk", faza=0.0, segm=SEGM)
+    a.walec("Dno srodek", (0, 0.37, 0), (1.24, 0.02, 1.06), "emalia", "polysk", faza=0.0, segm=SEGM)
+    for zn in (1, -1):                                         # uchwyty: poziome pętle z prętów po bokach
+        for zz in (0.17, -0.17):
+            a.walec("Uchwyt ramie", (zn * 1.04, 0.06, zz), (0.07, 0.16, 0.07), "emalia", "polysk", rot=(0, 0, 90),
+                    faza=0.0, segm=12)
+        a.walec("Uchwyt", (zn * 1.12, 0.06, 0), (0.08, 0.42, 0.08), "emalia", "polysk", rot=(90, 0, 0), faza=0.0,
+                segm=12)
+    for i, (x, y) in enumerate(((-0.42, -0.07), (-0.1, 0.16), (0.22, -0.09), (0.46, 0.15))):
+        _kropka(a, "Kropka %d" % i, _na_owalu((0, 1), y, t=x), 0.17, 0.03, "emalia_biala", "polysk")
+    for rog, y in (((1, 1), 0.02), ((-1, 1), 0.12), ((1, -1), 0.15), ((-1, -1), -0.05)):
+        _kropka(a, "Kropka rog", _na_owalu(rog, y), 0.17, 0.03, "emalia_biala", "polysk")
+    for sx in (1, -1):
+        _kropka(a, "Kropka bok", _na_owalu((sx, 0), -0.1, t=-0.3), 0.17, 0.03, "emalia_biala", "polysk")
+    for x, y in ((0.28, 0.12), (-0.3, -0.06)):
+        _kropka(a, "Kropka tyl", _na_owalu((0, -1), y, t=x), 0.17, 0.03, "emalia_biala", "polysk")
+    # odpryski emalii aż do blachy: nachodzące owalne płatki (nieregularny kształt), także na białym brzegu
+    _kropka(a, "Odprysk", _na_owalu((0, 1), 0.2, t=-0.3), 0.2, 0.035, "rdza", "matowy", sz=0.1)
+    _kropka(a, "Odprysk", _na_owalu((0, 1), 0.245, t=-0.23), 0.1, 0.035, "rdza", "matowy", sz=0.08)
+    _kropka(a, "Odprysk rog", _na_owalu((1, -1), -0.08), 0.15, 0.035, "rdza", "matowy", sz=0.1)
+    _kropka(a, "Odprysk brzegu", _na_owalu((-1, 1), -0.25, **BR), 0.14, 0.03, "rdza", "matowy", sz=0.05)
     # nitka makaronu zwisa z przedniego rogu garnka, tuż za krawędzią twarzy (poza oczami i policzkiem, nad wąsami)
     with a.uklad(pos=(0.9, -0.28, 0.8)):
-        a.blok("Makaron", (0, -0.12, 0), (0.065, 0.26, 0.06), "makaron", "polysk", rot=(0, 0, 12), faza=0.0)
-        a.blok("Makaron dol", (0.0, -0.35, 0.01), (0.065, 0.26, 0.06), "makaron", "polysk", rot=(0, 0, -18),
-               faza=0.0)
-        a.blok("Makaron koniec", (0.05, -0.5, 0.02), (0.065, 0.12, 0.06), "makaron", "polysk", rot=(0, 0, 30),
-               faza=0.0)
-    # osłony uszu: czerwona emalia z białą kropką, jak garnek
-    _oslony_uszu(a, "emalia", "polysk", ozdoba=lambda a, zn: a.blok("Oslona ucha kropka", (zn * 0.03, 0.16, 0.275),
-                                                                   (0.15, 0.14, 0.03), "emalia_biala", "polysk",
-                                                                   faza=0.0))
+        a.walec("Makaron", (0, -0.12, 0), (0.065, 0.26, 0.065), "makaron", "polysk", rot=(0, 0, 12), faza=0.0)
+        a.walec("Makaron dol", (0.0, -0.35, 0.01), (0.065, 0.26, 0.065), "makaron", "polysk", rot=(0, 0, -18),
+                faza=0.0)
+        a.walec("Makaron koniec", (0.05, -0.5, 0.02), (0.065, 0.12, 0.065), "makaron", "polysk", rot=(0, 0, 30),
+                faza=0.0)
+    # osłony uszu: czerwona emalia z okrągłą białą kropką, jak garnek
+    _oslony_uszu(a, "emalia", "polysk", ozdoba=lambda a, zn: a.walec(
+        "Oslona ucha kropka", (zn * 0.03, 0.16, 0.275), (0.15, 0.03, 0.15), "emalia_biala", "polysk", rot=(90, 0, 0),
+        faza=0.0, segm=12))
     prz.na_zaczepie(a)
     wynik["helm"] = prz
 
@@ -531,35 +657,44 @@ def _targowy():
     Z = "targowy"
     wynik = {}
 
-    # --- hełm: durszlak (kopuła z ośmiokątnych walców nad głową, dziurki, uchwyty, stopka na wierzchu) i dwie
-    # dziurkowane osłony w kształcie kocich uszu (uszy schowane, ukrywa „Uszy”)
+    # --- hełm (3.12.2026: okrągły durszlak): płaski brzeg i niski pas o zaokrąglonych rogach, nad głową gładka
+    # półkula w rzędach okrągłych dziurek, stopka-pierścień z otworem na wierzchu, uchwyty z drutu przy brzegu,
+    # wgniecenie, rozpięty skórzany pasek pod brodę z nitami, klamrą i dziurkami; dwie dziurkowane osłony
+    # w kształcie kocich uszu (uszy schowane, ukrywa „Uszy”)
     prz = _nowy(Z, "helm")
     a = _helm(Z)
-    a.blok("Brzeg", (0, -0.24, -0.01), (2.04, 0.07, 1.8), "stal_jasna", "metal", faza=0.02)
-    a.blok("Durszlak", (0, -0.08, -0.01), (1.88, 0.28, 1.64), "stal", "metal", faza=0.04)
-    a.walec("Kopula", (0, 0.14, -0.01), (1.84, 0.2, 1.6), "stal", "metal", faza=0.05)
-    a.walec("Kopula gora", (0, 0.32, -0.01), (1.44, 0.18, 1.24), "stal", "metal", faza=0.05)
-    a.walec("Stopka", (0, 0.46, -0.01), (0.92, 0.1, 0.8), "stal_cien", "metal", faza=0.02)
-    a.walec("Stopka brzeg", (0, 0.52, -0.01), (0.98, 0.03, 0.86), "stal_jasna", "metal", faza=0.0)
-    for i, (x, y) in enumerate(((-0.6, -0.1), (-0.3, -0.02), (0.0, -0.12), (0.3, -0.02), (0.6, -0.1),
-                                (-0.45, 0.14), (-0.15, 0.17), (0.15, 0.14), (0.45, 0.17),
-                                (-0.2, 0.33), (0.2, 0.33))):
-        zz = 0.825 if y < 0.04 else (0.8 if y < 0.25 else 0.62)
-        a.blok("Dziurka %d" % i, (x, y, zz), (0.07, 0.07, 0.03), "otwor", "matowy", faza=0.0)
-    for zn in (1, -1):
-        for zz in (0.25, -0.3):
-            a.blok("Dziurka bok", (zn * 0.955, -0.06, zz), (0.03, 0.07, 0.07), "otwor", "matowy", faza=0.0)
-        a.blok("Uchwyt", (zn * 1.12, -0.06, 0), (0.06, 0.2, 0.3), "stal_jasna", "metal", faza=0.02)
-        for y in (-0.15, 0.03):
-            a.blok("Uchwyt ramie", (zn * 1.03, y, 0), (0.16, 0.05, 0.3), "stal_jasna", "metal", faza=0.01)
-        # rozpięty pasek pod brodę: zwisa przy policzku przed kępkami futra, nad wąsami
+    _owal(a, "Brzeg", -0.255, 0.06, A=1.03, B=0.92, r=0.46, kolor="stal_jasna")  # od -0.285
+    _owal(a, "Durszlak", -0.09, 0.27, kolor="stal")                              # od -0.225 do 0.045
+    KC, KP = (0, 0.15, 0), (0.97, 0.435, 0.86)        # spód elipsoidy na brzegu (-0,285): nic nie wystaje spod
+    a.kula("Kopula", KC, tuple(2 * v for v in KP), "stal", "metal", segm=SEGM)
+    for th, fs in ((18, (0, 32, -32, 64, -64, 128, -128, 160, -160)), (45, (16, -16, 48, -48, 150, -150, 180)),
+                   (68, (0, 120, -120))):
+        for ph in fs:
+            _kropka(a, "Dziurka", _na_elipsoidzie(KC, KP, th, ph), 0.075, 0.03, "otwor", "matowy")
+    _kropka(a, "Wgniecenie", _na_elipsoidzie(KC, KP, 32, -48), 0.16, 0.02, "stal_cien", sz=0.11)
+    a.walec("Stopka", (0, 0.595, 0), (0.8, 0.15, 0.7), "stal_cien", "metal", faza=0.0, segm=SEGM)
+    a.walec("Stopka brzeg", (0, 0.665, 0), (0.86, 0.03, 0.76), "stal_jasna", "metal", faza=0.0, segm=SEGM)
+    a.walec("Stopka otwor", (0, 0.675, 0), (0.64, 0.02, 0.56), "otwor", "matowy", faza=0.0, segm=SEGM)
+    for zn in (1, -1):                                         # uchwyty: poziome pętle z drutu tuż nad brzegiem
+        for zz in (0.15, -0.15):
+            a.walec("Uchwyt ramie", (zn * 1.05, -0.2, zz), (0.045, 0.16, 0.045), "stal_jasna", "metal",
+                    rot=(0, 0, 90), faza=0.0)
+        a.walec("Uchwyt", (zn * 1.13, -0.2, 0), (0.05, 0.36, 0.05), "stal_jasna", "metal", rot=(90, 0, 0), faza=0.0)
+        # rozpięty pasek pod brodę: zwisa przy policzku przed kępkami futra, nad wąsami; nit u góry
         a.blok("Pasek", (zn * 0.99, -0.52, 0.56), (0.05, 0.52, 0.1), "skora", "matowy", rot=(0, 0, zn * 4),
                faza=0.0)
-    a.blok("Pasek klamra", (-1.02, -0.66, 0.56), (0.05, 0.1, 0.13), "mosiadz", "metal", faza=0.0)
-    # osłony uszu: stal durszlaka z dwiema dziurkami
+        a.walec("Nit paska", (zn * 1.02, -0.31, 0.56), (0.07, 0.03, 0.07), "mosiadz", "metal", rot=(0, 0, 90),
+                faza=0.0, segm=12)
+    a.blok("Pasek klamra", (-1.03, -0.66, 0.56), (0.05, 0.12, 0.14), "mosiadz", "metal", faza=0.0)
+    a.blok("Pasek klamra srodek", (-1.04, -0.66, 0.56), (0.04, 0.07, 0.08), "skora_ciemna", "matowy", faza=0.0)
+    for y in (-0.62, -0.7):
+        a.walec("Dziurka paska", (1.03, y, 0.56), (0.035, 0.02, 0.035), "otwor", "matowy", rot=(0, 0, 90),
+                faza=0.0)
+    # osłony uszu: stal durszlaka z dwiema okrągłymi dziurkami
     def _dziurki(a, zn):
         for y in (0.1, 0.36):
-            a.blok("Oslona ucha dziurka", (zn * 0.035, y, 0.275), (0.07, 0.07, 0.03), "otwor", "matowy", faza=0.0)
+            a.walec("Oslona ucha dziurka", (zn * 0.035, y, 0.27), (0.075, 0.03, 0.075), "otwor", "matowy",
+                    rot=(90, 0, 0), faza=0.0)
     _oslony_uszu(a, "stal", ozdoba=_dziurki)
     prz.na_zaczepie(a)
     wynik["helm"] = prz
@@ -667,29 +802,46 @@ def _kuchenny():
     Z = "kuchenny"
     wynik = {}
 
-    # --- hełm: kubeł do góry dnem, lekko zsunięty na tył głowy, i dwie blaszane osłony w kształcie kocich uszu
-    # (uszy schowane, ukrywa „Uszy”)
+    # --- hełm (3.12.2026: okrągły kubeł): blaszany kubeł do góry dnem, lekko zsunięty na tył głowy — zawinięty
+    # brzeg, pas o zaokrąglonych rogach z dwiema okrągłymi dziurami „na oczy” w ramkach (na blasze nad oczami kota),
+    # wyżej zwężające się walce z przetłoczeniami, dno z zawinięciem, szew z tyłu, wgniecenia, rdza, łata na nitach,
+    # kabłąk z drewnianym uchwytem przerzucony do tyłu; dwie blaszane osłony w kształcie kocich uszu (uszy schowane,
+    # ukrywa „Uszy”)
     prz = _nowy(Z, "helm")
     a = _helm(Z)
-    with a.uklad(obrot=(-6, 0, 0)):
-        a.blok("Brzeg", (0, -0.25, -0.01), (2.0, 0.07, 1.76), "stal_jasna", "metal", faza=0.02)
-        a.blok("Kubel", (0, -0.1, -0.01), (1.92, 0.3, 1.68), "stal", "metal", faza=0.03)
-        a.walec("Kubel srodek", (0, 0.21, -0.01), (1.84, 0.34, 1.6), "stal", "metal", faza=0.03)
-        a.walec("Kubel gora", (0, 0.48, -0.01), (1.66, 0.22, 1.44), "stal", "metal", faza=0.03)
-        a.walec("Kubel dno", (0, 0.61, -0.01), (1.5, 0.05, 1.3), "stal_cien", "metal", faza=0.02)
-        for i, y in enumerate((0.03, 0.37)):
-            a.walec("Przetloczenie %d" % i, (0, y, -0.01), (1.87, 0.03, 1.63), "stal_cien", "metal", faza=0.0)
+    # przechył 4° do tyłu: pas sięga do 0,07, żeby tylny górny róg głowy został w środku (sprawdzone punktami)
+    with a.uklad(obrot=(-4, 0, 0)):
+        _owal(a, "Brzeg", -0.25, 0.07, A=1.01, B=0.90, r=0.45, kolor="stal_jasna")   # od -0.285
+        _owal(a, "Kubel", -0.0725, 0.285, kolor="stal")                             # od -0.215 do 0.07
+        a.walec("Przetloczenie 0", (0, 0.075, 0), (1.92, 0.04, 1.70), "stal_cien", "metal", faza=0.0, segm=SEGM)
+        a.walec("Kubel srodek", (0, 0.175, 0), (1.88, 0.2, 1.66), "stal", "metal", faza=0.0, segm=SEGM)
+        a.walec("Przetloczenie 1", (0, 0.28, 0), (1.86, 0.04, 1.64), "stal_cien", "metal", faza=0.0, segm=SEGM)
+        a.walec("Kubel gora", (0, 0.38, 0), (1.78, 0.2, 1.56), "stal", "metal", faza=0.0, segm=SEGM)
+        a.walec("Kubel dno brzeg", (0, 0.495, 0), (1.8, 0.05, 1.58), "stal_jasna", "metal", faza=0.0, segm=SEGM)
+        a.walec("Kubel dno", (0, 0.52, 0), (1.6, 0.03, 1.38), "stal_cien", "metal", faza=0.0, segm=SEGM)
         for zn in (1, -1):                                  # dziury „na oczy” — na blasze nad oczami kota
-            a.walec("Dziura", (zn * 0.36, -0.08, 0.83), (0.24, 0.04, 0.2), "otwor", "matowy", rot=(90, 0, 0),
-                    faza=0.0)
-            a.blok("Ucho kabla", (zn * 0.975, -0.12, 0.0), (0.04, 0.12, 0.12), "stal_ciemna", "metal", faza=0.0)
-        a.blok("Wgniecenie", (0.3, 0.5, 0.715), (0.2, 0.12, 0.03), "stal_ciemna", "metal", rot=(0, 0, 25), faza=0.0)
-        # kabłąk przerzucony do tyłu: boki wzdłuż skroni, łuk za potylicą, drewniany uchwyt
+            _kropka(a, "Dziura ramka", _na_owalu((0, 1), -0.09, t=zn * 0.34), 0.29, 0.03, "stal_ciemna", sz=0.24)
+            _kropka(a, "Dziura", _na_owalu((0, 1), -0.09, t=zn * 0.34, wysun=0.006), 0.22, 0.03, "otwor", "matowy",
+                    sz=0.18)
+        _kropka(a, "Wgniecenie", _na_walcu(0.89, 0.78, 0.39, 28), 0.2, 0.02, "stal_ciemna", sz=0.12)
+        _kropka(a, "Wgniecenie", _na_walcu(0.94, 0.83, 0.17, -130), 0.16, 0.02, "stal_ciemna", sz=0.1)
+        _kropka(a, "Rdza", _na_owalu((-1, 1), -0.1), 0.18, 0.03, "rdza_jasna", "matowy", sz=0.12)
+        _kropka(a, "Rdza", _na_walcu(0.94, 0.83, 0.19, -40), 0.12, 0.025, "rdza_jasna", "matowy", sz=0.09)
+        a.blok("Szew", (0, -0.09, -0.875), (0.06, 0.25, 0.04), "stal_cien", "metal", faza=0.0)
+        a.blok("Szew gora", (0, 0.175, -0.835), (0.06, 0.2, 0.04), "stal_cien", "metal", faza=0.0)
+        m = _na_walcu(0.94, 0.83, 0.18, 48)                 # łata z jaśniejszej blachy na dwóch nitach
+        with a.uklad(pos=m[0], obrot=m[1]):
+            a.blok("Lata", (0, 0, 0), (0.26, 0.03, 0.17), "wiadro", "metal", faza=0.0)
+            for x in (-0.1, 0.1):
+                a.walec("Nit laty", (x, 0.02, -0.055), (0.045, 0.03, 0.045), "stal_ciemna", "metal", faza=0.0)
+        # kabłąk przerzucony do tyłu: okrągłe ucha na bokach, pręty wzdłuż skroni, łuk za potylicą, drewniany uchwyt
         for zn in (1, -1):
+            _kropka(a, "Ucho kabla", _na_owalu((zn, 0), -0.12), 0.16, 0.04, "stal_ciemna")
+            _kropka(a, "Nit kabla", _na_owalu((zn, 0), -0.12, wysun=0.02), 0.06, 0.03, "stal_jasna")
             a.blok("Kablak bok", (zn * 1.01, -0.32, -0.42), (0.04, 0.04, 0.86), "stal_ciemna", "metal",
                    rot=(-28, 0, 0), faza=0.0)
         a.blok("Kablak tyl", (0, -0.52, -0.84), (2.02, 0.04, 0.04), "stal_ciemna", "metal", faza=0.0)
-        a.walec("Uchwyt kablaka", (0, -0.52, -0.84), (0.1, 0.5, 0.1), "drewno", "matowy", rot=(0, 0, 90))
+        a.walec("Uchwyt kablaka", (0, -0.52, -0.84), (0.1, 0.5, 0.1), "drewno", "matowy", rot=(0, 0, 90), segm=12)
     # osłony uszu: blacha kubła z wgnieceniem (na uszach głowy, bez przechylenia kubła)
     _oslony_uszu(a, "stal", ozdoba=lambda a, zn: a.blok("Oslona ucha wgniecenie", (zn * 0.02, 0.2, 0.275),
                                                          (0.14, 0.1, 0.03), "stal_ciemna", "metal",
@@ -816,23 +968,41 @@ def _mleczarz():
     Z = "mleczarz"
     wynik = {}
 
-    # --- hełm: bańka na mleko i dwie blaszane osłony w kształcie kocich uszu po bokach szyjki (uszy schowane,
-    # ukrywa „Uszy”)
+    # --- hełm (3.12.2026: okrągła bańka, bardziej rycerska): podstawa i pas o zaokrąglonych rogach, okrągły brzuch
+    # z obręczami, zaokrąglone ramiona (elipsoida), szyjka z kołnierzem, pokrywka z kabłączkiem; wizjer w ramce jak
+    # w hełmie garnczkowym — z pionową listwą na nitach i otworami oddechowymi; uchwyty z prętów, błyski blachy;
+    # dwie blaszane osłony w kształcie kocich uszu po bokach szyjki (uszy schowane, ukrywa „Uszy”)
     prz = _nowy(Z, "helm")
     a = _helm(Z)
-    a.blok("Brzeg", (0, -0.25, -0.01), (2.0, 0.07, 1.76), "stal_cien", "metal", faza=0.02)
-    a.blok("Banka", (0, -0.1, -0.01), (1.92, 0.32, 1.68), "stal", "metal", faza=0.03)
-    a.walec("Banka gora", (0, 0.24, -0.01), (1.92, 0.36, 1.68), "stal", "metal", faza=0.04)
-    a.walec("Ramiona banki", (0, 0.47, -0.01), (1.46, 0.12, 1.28), "stal", "metal", faza=0.05)
-    a.walec("Szyjka", (0, 0.66, -0.01), (0.74, 0.28, 0.66), "stal", "metal", faza=0.02)
-    a.walec("Pokrywka brzeg", (0, 0.83, -0.01), (0.94, 0.08, 0.84), "stal_cien", "metal", faza=0.02)
-    a.walec("Pokrywka", (0, 0.89, -0.01), (0.78, 0.05, 0.7), "stal_jasna", "metal", faza=0.02)
-    a.blok("Wizjer", (0, -0.07, 0.835), (0.95, 0.11, 0.03), "otwor", "matowy", faza=0.0)
-    a.blok("Blysk", (-0.55, 0.2, 0.8), (0.12, 0.34, 0.03), "stal_jasna", "metal", faza=0.0)
-    for zn in (1, -1):                       # uchwyty na brzuchu bańki (nad nim boki zajmują osłony uszu)
-        a.blok("Uchwyt", (zn * 1.12, -0.08, 0), (0.06, 0.2, 0.3), "stal_jasna", "metal", faza=0.02)
+    _owal(a, "Podstawa", -0.245, 0.08, A=1.0, B=0.89, r=0.44, kolor="stal_cien")    # od -0.285
+    _owal(a, "Banka", -0.0825, 0.245, kolor="stal")                                # od -0.205 do 0.04
+    for i, y in enumerate((0.045, 0.285)):
+        a.walec("Obrecz %d" % i, (0, y, 0), (1.92, 0.04, 1.7), "stal_cien", "metal", faza=0.0, segm=SEGM)
+    a.walec("Banka gora", (0, 0.165, 0), (1.9, 0.24, 1.68), "stal", "metal", faza=0.0, segm=SEGM)
+    a.kula("Ramiona banki", (0, 0.285, 0), (1.9, 0.6, 1.68), "stal", "metal", segm=SEGM)
+    a.walec("Szyjka", (0, 0.62, 0), (0.72, 0.34, 0.64), "stal", "metal", faza=0.0, segm=SEGM)
+    a.walec("Kolnierz", (0, 0.56, 0), (0.84, 0.05, 0.76), "stal_cien", "metal", faza=0.0, segm=SEGM)
+    a.walec("Pokrywka brzeg", (0, 0.81, 0), (0.96, 0.08, 0.86), "stal_cien", "metal", faza=0.01, segm=SEGM)
+    a.kula("Pokrywka", (0, 0.85, 0), (0.82, 0.2, 0.74), "stal_jasna", "metal", segm=SEGM)
+    for x in (-0.13, 0.13):
+        a.blok("Kablaczek slupek", (x, 0.96, 0), (0.05, 0.1, 0.06), "stal_ciemna", "metal", faza=0.0)
+    a.blok("Kablaczek", (0, 1.02, 0), (0.32, 0.05, 0.07), "stal_ciemna", "metal", faza=0.01)
+    # wizjer w jasnej ramce, nad nim pionowa listwa na nitach (krzyż jak w hełmie garnczkowym), otwory oddechowe
+    a.blok("Wizjer", (0, -0.075, 0.862), (0.95, 0.11, 0.03), "otwor", "matowy", faza=0.0)
+    for y in (-0.005, -0.145):
+        a.blok("Ramka wizjera", (0, y, 0.865), (1.03, 0.035, 0.03), "stal_jasna", "metal", faza=0.0)
+    a.blok("Listwa", (0, 0.15, 0.855), (0.14, 0.3, 0.04), "stal_jasna", "metal", faza=0.0)
+    for x, y, z in ((0, 0.08, 0.875), (0, 0.22, 0.875), (-0.47, -0.005, 0.88), (0.47, -0.005, 0.88)):
+        a.walec("Nit", (x, y, z), (0.06, 0.03, 0.06), "stal_ciemna", "metal", rot=(90, 0, 0), faza=0.0)
+    for y, ph in ((0.11, -30), (0.2, -38), (0.2, -22)):
+        _kropka(a, "Otwor oddechowy", _na_walcu(0.95, 0.84, y, ph), 0.05, 0.03, "otwor", "matowy")
+    for zn in (1, -1):                        # uchwyty z prętów na brzuchu bańki (nad nim boki zajmują osłony uszu)
         for y in (-0.17, 0.01):
-            a.blok("Uchwyt ramie", (zn * 1.03, y, 0), (0.16, 0.05, 0.3), "stal_jasna", "metal", faza=0.01)
+            a.walec("Uchwyt ramie", (zn * 1.04, y, 0), (0.06, 0.16, 0.06), "stal_jasna", "metal", rot=(0, 0, 90),
+                    faza=0.0)
+        a.walec("Uchwyt", (zn * 1.12, -0.08, 0), (0.07, 0.26, 0.07), "stal_jasna", "metal", faza=0.0, segm=12)
+    _kropka(a, "Blysk", _na_walcu(0.95, 0.84, 0.165, 38), 0.08, 0.02, "stal_jasna", sz=0.2)
+    _kropka(a, "Blysk", _na_owalu((1, 1), -0.09), 0.08, 0.02, "stal_jasna", sz=0.2)
     # osłony uszu: blacha bańki z jasnym błyskiem, po bokach szyjki
     _oslony_uszu(a, "stal", ozdoba=lambda a, zn: a.blok("Oslona ucha blysk", (-zn * 0.06, 0.18, 0.275),
                                                          (0.06, 0.3, 0.03), "stal_jasna", "metal",

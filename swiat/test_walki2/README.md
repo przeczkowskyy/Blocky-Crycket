@@ -49,6 +49,12 @@ i gotowy skrypt prób w Studio — patrz „Etap 10 — dziennik v3 i pomijanie 
 - **Rodzaj broni** (jedno miejsce: `swiat/postacie/kot_bronie.py` — jawna lista id → rodzaj, zgadywanie po nazwie dla
   broni spoza listy; w katalogu kowala pole `rodzaj`): `miecz` cięcie, `topor` rąbnięcie, `mlot` uderzenie z góry,
   `dzida` pchnięcie, `sztylet` krótkie pchnięcie, `proca` i `luk` strzał z miejsca, `kostur` czar (Mag bez zmian).
+- **Pełna lista rodzajów (3.12.2026, strona Karola — pytanie 154, Paweł się zgodził):** miecz, szabla, maczeta, topór,
+  młot, dzida, sztylet, łuk, proca, kostur, berło, różdżka, wędka, kij do selfie. Rodzaj bez własnych klipów gra ruch
+  podobnej broni (`kot_bronie.RUCH`): **szabla i maczeta = cięcie miecza**, **berło, różdżka, wędka i kij do selfie =
+  czar kostura** (Mag zawsze rzuca czar; osobny ruch kija do selfie nie jest tani — na później). W tabeli aktorów
+  (`zbuduj.bronie_aktora`) taki rodzaj dostaje wpis klipów swojego ruchu, a `strzelane` liczy się z ruchu. Szpadę
+  (Komarza Szpada) zapisano jako `dzida` — szpadą się kłuje. Bronie setów Bagna i Dżungli: `swiat/postacie/bronie_setow.py`.
 - **Aktor** (`Aktorzy.luau`): rodzaj broni w łapie = broń od kowala (atrybut `BronKowala` → tabela `rodzajeBroni`)
   albo broń startowa klasy (`bronStartowa`); atrybut modelu `RodzajBroni`, pole `aktor.rodzajBroni`. `maKlip`, `graj`,
   `chwila` i `punkt` biorą najpierw klip i punkt rodzaju (`klipyBroni`, `punktyBroni` z `aktorzy.py` → „bronie”).
@@ -62,6 +68,116 @@ i gotowy skrypt prób w Studio — patrz „Etap 10 — dziennik v3 i pomijanie 
   wspólnych (`kot_zwiadowca.WARIANTY_LUKU`). Kontrola z bronią z puli: `python -B swiat/postacie/kot_wojownik.py
   --kontrola --bron kot_rycerz_targowy_miecz`.
 - **Próba w Play:** `testy/proba_broni_play.py` (7 walk: kij, trzy rodzaje mieczy, proca, łuk, proca od kowala).
+
+## Łuk i proca bez przenikania, kierunek do celu — postawa v3 (3.12.2026, runda 2, propozycja)
+
+Karol 3.12: „Łuk może być za blisko ciała i jak będzie, to będzie bug”, „Proca ma być skierowana do przeciwnika”.
+- **Kontrola klatek:** `python -B swiat/test_walki2/cieciwa.py --kontrola` → `swiat/postacie/wynik/kot_zwiadowca/
+  cieciwa/kontrola.txt`: każda klatka `idle_luk`, `chod_luk`, `atak_luk`, `strzal_luk`, `atak_proca`, `strzal`, gołe ciało
+  i kot rasy w koszulce (człowiek), 9 łuków i 3 proce; odstęp POWIERZCHNI od powierzchni (cięciwa z grubością Beam,
+  strzała 0,1 z lotkami-krzyżem 0,3, gumka, kieszonka-elipsoida, siatka broni, łapy), w każdej fazie (przed, rampa,
+  sięga, naciąg, puszczenie, drgnięcie, powrót). Wyjątki z założenia: łapa na cięciwie / kieszonce (do klatki puszczenia
+  włącznie) i jej przedramię ≤ 0,3 od naciągu, pięść na łuku dla drzewca, lotki przy łapie na cięciwie. Wymóg ≥ 0,05.
+- **Postawa łucznika v3** (`kot_zwiadowca.py`: `LUK_V3`, `luk_v3`, `prawa_na_cieciwie`, `LUK_V3_*`): nock (łapka na
+  cięciwie) ZA prawym bokiem tułowia, dłuższy naciąg, łapka palcami od piersi; łuk pochylony górą do celu i odchylony
+  górą na zewnątrz; liczby z przeszukania pozy naciągu (oba ciała, 9 łuków) i strojenia póz pośrednich kontrolą klatek.
+- **Proca v3** (`PROCA_V3`, `PROCA_V3_*`): kieszonka w lewej łapce za lewym bokiem, widełki przed piersią; kierunek
+  kieszonka → środek widełek dla każdej z 3 proc ≤ 6° od celu; proca stoi w miejscu strzału 2 klatki przed sięgnięciem
+  gumki (`atak_proca` czasy[2] = 5, `strzal` = 7).
+- **Pięść obejmuje tył majdanu** (`chwyty.py` „luk”: pos (0, 0,08, 0)): cięciwa w spoczynku była 0,005 od łapki
+  w koszulce (Łuk Tropiciela). Przeskok cięciwy po puszczeniu najwyżej `PRZESKOK_MAX` = 0,03 studa przed spoczynek
+  (`cieciwa.py`, `CieciwaLuku.luau`) — dawniej do 0,15, w pięść.
+- **Gumka procy startowej** (`Aktorzy.luau`, `gumaProcyStartowej`): w walce bryły „Guma 0/1”, „Skorka”, „Kamyk” procy
+  startowej (szablon albo model ze świata `BronStartowa_Weapon_Scout_Kot` — bryły rozpoznane po miejscu względem bryły
+  szablonu) znikają, a w ich miejsce zaczepy `Guma_*`, dwa Beam i kieszonka z kamykiem jak u procy od kowala; atrybut
+  modelu `GumaProcyStartowej`. Plików Pawła (`bronie_startowe.py`, `WyborKlasyModele`) nie zmieniono.
+- **Proca z Gałęzi** (`bronie_klas.py` `_guma`): gumki, sakiewka i kamyk poza siatką (wpis `CIECIWY`, rodzaj „proca”),
+  nowy zasób Model wgrany i wstawiony do `BronieKlas` (zaczepy `Guma_*`).
+- **Kamyk startuje z widełek trzymanej procy** (`Aktor:punkt("Pocisk")`: środek `Guma_Gora`/`Guma_Dol`), nie z punktu
+  procy startowej szablonu.
+- **Próba Play** `testy/proba_broni_play.py --partia lucznik` (L1–L7 + konsola): kąt strzały na cięciwie i kieszonki
+  w lewej łapce względem przodu aktora i kierunku na przeciwnika, pierwszy odcinek lotu pocisku względem kierunku na
+  przeciwnika (≤ 12°), start kamyka przy widełkach, gumka procy startowej.
+- Testy: `testy/test_aktorow.py` (uruchamiać osobno od `test_strojow.py`; `zbuduj` importowany pod nazwą pakietu).
+- **Wynik (najgorsza klatka z obu ciał, ta sama miara przed i po):** prawa łapka −0,23 → −0,04 (w naciągu +0,01),
+  lewa łapka przy procy −0,44 → 0,00, cięciwa −0,09 → −0,05, strzała z lotkami −0,14 → −0,03 (w naciągu 0,00), siatka
+  łuku −0,09 → −0,09 (Łuk Rechotka w koszulce w klatce obrotu 27; w naciągu −0,02), gumka −0,11 → +0,02, kieszonka
+  −0,10 → 0,00, siatka procy −0,03 → −0,02, kierunek kieszonki 13° → ≤ 6°. **Wymogu 0,05 nie osiągnięto** w koszulce:
+  przeszukanie pozy naciągu (oba ciała, 9 łuków) daje najwyżej ok. 0,00 — koszulka sięga 0,545 przed środek tułowia,
+  łapki i przedramiona mają 0,42 grubości, a zasięg łapki to 0,62. Na gołym ciele zostają: łuk w chodzie przy kępce
+  głowy (−0,02, Łuk Tropiciela, klip chodu bez zmian) i oś strzały przy przedramieniu łapki na cięciwie (0,00).
+
+## Cięciwa łuku i gumka procy za łapą, postawa v2 (3.12.2026 — po uwagach Karola, propozycja)
+
+Karol po filmie postawy łucznika: „broń nie ma fizyki… cięciwa się nie napręża… kot trzyma łuk w jednej ręce”, potem:
+„strzała jest za duża, a postawa strzały jest do zmiany… ręka, która trzyma łuk, jest zbugowana”, „proca ma być
+skierowana do przeciwnika”, „łuk jest za blisko ciała”.
+- **Łuk bez cięciwy w siatce.** Szablony łuku (`bronie_gladkie_bagno.luk`, `bronie_gladkie_dzungla.luk_rodzina`)
+  dalej opisują część „cieciwa”, ale `bronie_gladkie.blender()` wyjmuje ją z opisu przed Blenderem
+  (`cieciwa_osobno`) i zapisuje `wynik/bronie_gladkie/<id>_cieciwa.json` (końce na łęczysku, środek na wysokości
+  chwytu, promień, kolor). Proca (`guma_osobno`): gumki i koszyczek poza siatką. Łuki puli Lv 1–10:
+  `bronie_klas._cieciwa` → `bronie_klas.CIECIWY`.
+- **W Roblox** (`bronie_klas_roblox.py` USTAW): w uchwycie zaczepy `Cieciwa_Gora`, `Cieciwa_Dol`, `Cieciwa_Srodek`,
+  ruchomy `Cieciwa_Naciag` i dwa Beam (`Cieciwa_Gorna`, `Cieciwa_Dolna`, FaceCamera, szerokość = średnica cięciwy,
+  najmniej 0,035). Proca: to samo z przedrostkiem `Guma_` (Gora/Dol = końce ramion widełek) i części
+  `Guma_Kieszonka`, `Guma_Kamyk` ze spawem `RuchEfektu` w sobie. Klon uchwytu (przymierzalnia, świat) ma prostą
+  cięciwę bez kodu.
+- **W walce:** moduł `zrodla/CieciwaLuku.luau` (w `Aktorzy.nowy` jedna linia `CieciwaLuku.podepnij(self)`), co klatkę
+  obrazu (PreRender): według toru klipu (`atak_luk`, `strzal_luk`, `atak_proca`, `strzal`) i klatek `KLATKI`
+  (te same w `cieciwa.py`) naciąg przychodzi do łapy w 3 klatki przed sięgnięciem, idzie za zaczepem chwytu łapy
+  (łuk: prawa, proca: lewa) do puszczenia, potem wraca z drgnięciem (e^(−25t)·cos(47t), przeskok przed spoczynek
+  ×0,4). Łuk: strzała na cięciwie (`StrzalaNaCieciwie`: od łapy przez punkt PociskLuk), ugięcie (MeshPart.Size:
+  −5% wysokości, +15% głębokości, zaczepy skalują się z siatką). Proca: kieszonka jedzie z naciągiem, kamyk znika od
+  puszczenia do końca toru. Atrybuty modelu do prób: `CieciwaNaciagMax`, `CieciwaOdLapy`, `CieciwaStrzaly`.
+- **Łuki z efektami (legendy, Unique):** osobna siatka `Cieciwa` z GLB znika przy `wstaw`, zaczepy `Cieciwa_*`
+  z `<id>_efekty.json` (zaczepy) dostają te same Beam; kolor z pola `cieciwa.kolor` w tym pliku (brak → `2A2420`).
+  **Konwencja dla nowych łuków:** szablon `luk()` z częścią „cieciwa” (wtedy nic więcej) albo osobna siatka
+  `Cieciwa` + puste punkty `Cieciwa_Gora`, `Cieciwa_Dol`, `Cieciwa_Srodek` w układzie broni (chwyt 0, oś +Y, lico
+  +Z, cięciwa po −Z) i `cieciwa: {punkty, promien, kolor}` w `<id>_efekty.json`; bez własnego pochylenia w łapie.
+- **Chwyt łuku** (`chwyty.py` „luk”): pięść na majdanie — środek chwytu w łapce, ramiona wzdłuż osi X dłoni, lico
+  −Z dłoni; własne pochylenia łuków usunięte (Rechotka, Bananowy, Łowca Ogników).
+- **Postawa v2** (`kot_zwiadowca.py`, liczby z przeszukania marginesów): łucznik bokiem (biodra −86°), głowa do
+  celu, łuk daleko przed piersią, linia strzały 0,635 przed środkiem ciała na wysokości 1,61, strzała równoległa
+  do celu (≤ 6°); wejście i powrót przez klatkę pośrednią (łuk obraca się z tułowiem). Proca: lustro (prawy bark
+  do celu, widełki z boku głowy na 2,1, kieszonka na linii strzału ≤ 8°). Spoczynek z łukiem: przedramię do przodu,
+  łuk z boku, cięciwa ≥ +0,10 od głowy.
+- **Strzała mniejsza** (Efekty3D `strzala`, `strzala_zwykla` = strzała na cięciwie): drzewce 1,6, grot 0,32,
+  lotki 0,3; `grot = 1.09` w Choreografie (czubek trafia w powierzchnię celu).
+- **Kontrola i podgląd:** `python -B swiat/test_walki2/cieciwa.py` (liczby, cięciwy łuków),
+  `testy/plansza_cieciwy.py` (plansza Blendera; `--film <mp4>` tempo gry i ×3, `--zblizenie`),
+  `testy/test_aktorow.py` (`CieciwaLuku`, `test_postawa_lucznika`), wyniki: `swiat/postacie/wynik/kot_zwiadowca/
+  cieciwa/` (`kontrola.txt` — najmniejsze odstępy w każdej fazie, plansza, filmy). Próba Play:
+  `testy/proba_broni_play.py --partia lucznik` (L1–L4 łuki, L5 proca).
+
+## Postawa łucznika v1 (3.12.2026 — zastąpiona postawą v2 wyżej)
+
+Karol po planszy Łuku Rechotka: „ewidentnie mamy problem z postawą łucznika” (łuk wisiał nisko z tyłu przy nodze
+i ogonie, w ataku był przed brzuchem, kot nie naciągał cięciwy). Klipy Kota-Zwiadowcy z łukiem w `swiat/postacie/
+kot_zwiadowca.py` (wspólne narzędzia w `kot_walka.py`):
+- **Łuk prowadzi środek chwytu** (`kot_walka.luk_w_chwycie`): korekta chwytu „luk” (chwyty.py, ta sama w grze)
+  odsuwa łuk o 0,33 studa od nadgarstka i obraca go względem dłoni, więc nadgarstek liczy się z położenia łuku.
+- **`idle_luk`, `chod_luk`:** łuk pionowo w lewej łapie z boku ciała, środek chwytu na wysokości pasa i biodra
+  (y 1,33, bark 1,70), lekko przed bokiem, lico na zewnątrz i do przodu — cięciwa od strony ciała; ogon odsunięty za
+  kota (dawniej wznosił się przy lewym boku, gdzie wisi łuk). W chodzie lewa łapa nie kołysze się kątem barku (łuk
+  przechylał się o ±25° i wchodził w biodro) — środek chwytu przesuwa się z krokiem (±0,08 do przodu, ±6°).
+- **`atak_luk` (i `strzal_luk`, ta sama sekwencja dłużej):** unosi łuk (kl. 3), kot staje lewym barkiem do celu,
+  głowa do celu i lekko w górę, lewa łapa wyciąga łuk przed siebie na wysokości barku (pionowo, 17° na zewnątrz, lico
+  do celu), prawa łapa sięga do przodu po cięciwę (kl. 8) i naciąga ją do policzka (kl. 12), przytrzymanie z drżeniem
+  (kl. 12–17), **puszczenie kl. 18** (bez zmian: `CHWILE`): prawa łapa odskakuje do tyłu i na zewnątrz, łuk drga,
+  powrót do spoczynku (kl. 22–30). Cięciwa się nie wygina (łuk to jedna siatka), a łapy kota (0,62 studa) nie sięgają
+  cięciwy wyciągniętego łuku — naciąg to ruch łapy od przodu do policzka.
+- **Strzała z łuku:** punkt `PociskLuk` = środek chwytu łuku + 0,5 studa wzdłuż lica (`aktorzy.punkt_luku`, układ
+  zaczepu `LeftGripAttachment` rigu Roblox) — dawniej był w samym zaczepie, w łapie, 0,33 od łuku.
+- **Warianty klipów wspólnych** (`wiwat_luk`, `unik_luk`, …): pierwsza i ostatnia klatka to nowy spoczynek z łukiem,
+  środek klipów z dawnym ułożeniem łuku (`LUK_WARIANTOW`) — kontrola jak przed poprawką.
+- **Kontrola:** `python -B swiat/postacie/kot_zwiadowca.py --kontrola-luku` — każdy łuk gry (pula Lv 1–10 z brył
+  i 7 łuków gładkich Bagna i Dżungli z siatki GLB, z cięciwą, z własnym pochyleniem w łapie) na gołym ciele i 6 ciałach
+  ras, każda klatka: łuk ≥ +0,06 od ciała (głowa, uszy, tułów, nogi, ogon, prawa łapa), ≥ +0,10 od wąsów, ziemia
+  ≥ +0,25; przed poprawką łuk wchodził w ogon (do −0,07), prawa łapa w tułów (−0,46). Zostają styki: lewe przedramię
+  z dolną krawędzią głowy w przytrzymaniu (−0,03), warkocz elfa (−0,09) i boczne pasmo mrocznego elfa (−0,06) — włosy
+  wiszą przed barkiem i przy policzku. Test: `testy/test_aktorow.py` (`test_postawa_lucznika`, `test_klipy_luku`).
+- **Próba w Play:** `testy/proba_broni_play.py --partia lucznik` (Łuk z Wieszaka, Łuk Rechotka, Bananowy i Tęczowy
+  Łuk; start strzały przy `PociskLuk`, 0,5 od uchwytu łuku, na wysokości barku).
 
 ## Koty klas w walce: Wojownik i Zwiadowca jako koty (1.12.2026, D-207 etap 2, wariant A — propozycja)
 
@@ -811,7 +927,7 @@ wczytania zostają piksele. 15 obrazów wgranych 27.11.2026 o 17:10, moderacja �
 | `testy/sprawdz_edit.py` | tryb Edit, tylko odczyt: moduły się wczytują, serwerowa postać wzorcowa + kopia silnika = Python |
 | `testy/test_rasy_edit.py` | tryb Edit, tylko odczyt (29.11.2026): bohater w wyglądzie rasy gracza — 7 ras × 3 klasy, bryły na kościach, szkielet, broń startowa i od kowala; `--zrodlo` = źródło z repo przed wdrożeniem |
 | `testy/proba_kotow_play.py` | tryb Play (1.12.2026, D-207): Wojownik i Zwiadowca jako koty w 4 walkach w Lesie (Human, Elf, DarkElf) — szkielet kota, rasa, broń w łapie, zagrane klipy, wynik, wszystkie klipy ręcznie, konsola; dane z gry, bez obrazu (`--bez-walk`, `--wyj`) |
-| `testy/proba_broni_play.py` | tryb Play (2.12.2026, D-222): 7 walk w Lesie z bronią od kowala (atrybut `StrojProba_<klasa>`, po próbie przywrócony) — rodzaj broni aktora, klip ataku rodzaju, pociski proca/łuk (były i zniknęły), bez doskoku przy broni strzelanej, wynik, konsola (`--tylko B1,B5`) |
+| `testy/proba_broni_play.py` | tryb Play (2.12.2026, D-222): 7 walk w Lesie z bronią od kowala (atrybut `StrojProba_<klasa>`, po próbie przywrócony) — rodzaj broni aktora, klip ataku rodzaju, pociski proca/łuk (były i zniknęły), bez doskoku przy broni strzelanej, wynik, konsola (`--tylko B1,B5`); partie broni `--partia …`, w tym `lucznik` (3.12.2026: start strzały z łuku) |
 | `testy/test_walki_play.py` | pełny test w trybie Play (wynik w `testy/wynik_play.json`) |
 | `testy/test_poprawek_play.py` | test Play poprawek po przeglądzie: kadr kamery w chwili trafienia, „−0”, napis i wygląd spowolnienia, odmiana w panelu wyniku, komunikat odmowy, paski / tura / ikony efektów na ekranie = stan silnika (wynik w `testy/wynik_poprawek.json`) |
 | `testy/test_dopieszczenia_play.py` | etap 6–7: test Play poprawek D1–D7 i uwag przeglądu (finał z twarzą zwycięzcy, lot pocisków w czasie „jak w grze” z zasłanianiem strzały, napisy klatka po klatce w całych walkach, twarz potwora z graczem w kadrze, dźwięki, slime w upadku, tempo ×2/×4 z wilkiem) → `testy/wynik_dopieszczenia.json` |

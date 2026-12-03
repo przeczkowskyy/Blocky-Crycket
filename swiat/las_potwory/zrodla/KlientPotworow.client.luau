@@ -1170,7 +1170,13 @@ end
 -- jeden panel na ekranie (17.11.2026): przycisk i okno tylko w lesie tego kontenera; ScreenGui zostaje włączony
 -- (Enabled przełącza odtwarzacz walki, gdy chowa GUI na czas walki — tu go nie ruszamy)
 local function odswiezWidocznoscPanelu()
-	local widac = wLesie()
+	-- 3.12.2026: panel bohatera to próba („YOUR HERO (TEST)”, „Your hero: … · LV …”) — w wydaniu gracze go nie widzą
+	local ukryty = true
+	-- @proby: w Studio panel widać; tryb nagrania (prośba okna marketingu): Workspace.NagranieMarketingu = true chowa
+	-- go na żywo (pętla co 0,5 s), false przywraca
+	ukryty = workspace:GetAttribute("NagranieMarketingu") == true
+	-- @/proby
+	local widac = wLesie() and not ukryty
 	if panelPrzycisk and panelPrzycisk.Visible ~= widac then
 		panelPrzycisk.Visible = widac
 	end

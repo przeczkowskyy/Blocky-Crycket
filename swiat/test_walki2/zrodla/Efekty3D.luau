@@ -718,15 +718,16 @@ Pocisk.iskra = function(fx, od, do_, czas, opcje)
 	fx:nowa("PointLight", { Color = hex("#B07CFF"), Range = 8, Brightness = 2 }, g)
 	return lot(fx, { { g, CFrame.identity }, { o, CFrame.identity } }, od, do_, czas, opcje)
 end
--- strzała (poprawka D2): większa i czytelna jako strzała z daleka — jasne drzewce, świecący zielony grot (trucizna),
--- dwie czerwone lotki na krzyż, zielona smuga i poświata; leci 0,45–0,7 s lekkim łukiem
+-- strzała (poprawka D2, zmniejszona 3.12.2026 — Karol: „strzała jest za duża”): ta sama strzała co na cięciwie łuku
+-- (CieciwaLuku: drzewce 1,6, grot 0,32 przed środkiem o 0,93, lotki za środkiem o 0,62 — od lotek do grotu ok.
+-- 1,9 studa, tyle co naciąg łuku Kota-Zwiadowcy); świecący zielony grot (trucizna), czerwone lotki, zielona smuga
 Pocisk.strzala = function(fx, od, do_, czas, opcje)
-	local drzewce = fx:czesc({ Name = "Strzala", Size = Vector3.new(0.22, 0.22, 3.2), Color = hex("#E0B07A"), Material = Enum.Material.SmoothPlastic })
-	local grot = fx:czesc({ Klasa = "WedgePart", Name = "StrzalaGrot", Size = Vector3.new(0.12, 0.55, 0.85), Color = hex("#8BEA4E") })
-	local grot2 = fx:czesc({ Klasa = "WedgePart", Name = "StrzalaGrot", Size = Vector3.new(0.12, 0.55, 0.85), Color = hex("#8BEA4E") })
-	local lotka = fx:czesc({ Name = "StrzalaLotka", Size = Vector3.new(0.75, 0.07, 0.7), Color = hex("#E8364F"), Material = Enum.Material.SmoothPlastic })
-	local lotka2 = fx:czesc({ Name = "StrzalaLotka", Size = Vector3.new(0.07, 0.75, 0.7), Color = hex("#E8364F"), Material = Enum.Material.SmoothPlastic })
-	fx:trail(drzewce, Vector3.new(0, 0.28, 1.4), Vector3.new(0, -0.28, 1.4), hex("#8BEA4E"), 0.4, 1.4)
+	local drzewce = fx:czesc({ Name = "Strzala", Size = Vector3.new(0.1, 0.1, 1.6), Color = hex("#E0B07A"), Material = Enum.Material.SmoothPlastic })
+	local grot = fx:czesc({ Klasa = "WedgePart", Name = "StrzalaGrot", Size = Vector3.new(0.06, 0.24, 0.32), Color = hex("#8BEA4E") })
+	local grot2 = fx:czesc({ Klasa = "WedgePart", Name = "StrzalaGrot", Size = Vector3.new(0.06, 0.24, 0.32), Color = hex("#8BEA4E") })
+	local lotka = fx:czesc({ Name = "StrzalaLotka", Size = Vector3.new(0.3, 0.03, 0.32), Color = hex("#E8364F"), Material = Enum.Material.SmoothPlastic })
+	local lotka2 = fx:czesc({ Name = "StrzalaLotka", Size = Vector3.new(0.03, 0.3, 0.32), Color = hex("#E8364F"), Material = Enum.Material.SmoothPlastic })
+	fx:trail(drzewce, Vector3.new(0, 0.12, 0.62), Vector3.new(0, -0.12, 0.62), hex("#8BEA4E"), 0.4, 0.7)
 	-- słabe światło o małym zasięgu, gaśnie przy dolocie (wcześniej Range 7 / Brightness 2,5 barwiło cały cel na zielono)
 	opcje.swiatlo = fx:nowa("PointLight", { Color = hex("#8BEA4E"), Range = 3, Brightness = 1.2 }, grot)
 	if opcje.luk == nil then
@@ -734,25 +735,25 @@ Pocisk.strzala = function(fx, od, do_, czas, opcje)
 	end
 	-- dwa kliny (pełna ściana z tyłu, ostrze z przodu, −Z) tworzą grot w kształcie rombu
 	return lot(fx, { { drzewce, CFrame.identity },
-		{ grot, CFrame.new(0, 0.27, -1.9) },
-		{ grot2, CFrame.new(0, -0.27, -1.9) * CFrame.Angles(0, 0, math.pi) },
-		{ lotka, CFrame.new(0, 0, 1.3) }, { lotka2, CFrame.new(0, 0, 1.3) } }, od, do_, czas, opcje)
+		{ grot, CFrame.new(0, 0.12, -0.93) },
+		{ grot2, CFrame.new(0, -0.12, -0.93) * CFrame.Angles(0, 0, math.pi) },
+		{ lotka, CFrame.new(0, 0, 0.62) }, { lotka2, CFrame.new(0, 0, 0.62) } }, od, do_, czas, opcje)
 end
 -- strzała ze zwykłego ataku łukiem (D-222): ten sam kształt, bez trucizny — metalowy grot, białe lotki, jasna smuga
 Pocisk.strzala_zwykla = function(fx, od, do_, czas, opcje)
-	local drzewce = fx:czesc({ Name = "Strzala", Size = Vector3.new(0.2, 0.2, 3.0), Color = hex("#C99A62"), Material = Enum.Material.SmoothPlastic })
-	local grot = fx:czesc({ Klasa = "WedgePart", Name = "StrzalaGrot", Size = Vector3.new(0.12, 0.5, 0.8), Color = hex("#B8C2CC"), Material = Enum.Material.Metal })
-	local grot2 = fx:czesc({ Klasa = "WedgePart", Name = "StrzalaGrot", Size = Vector3.new(0.12, 0.5, 0.8), Color = hex("#B8C2CC"), Material = Enum.Material.Metal })
-	local lotka = fx:czesc({ Name = "StrzalaLotka", Size = Vector3.new(0.7, 0.07, 0.65), Color = hex("#F4F1E8"), Material = Enum.Material.SmoothPlastic })
-	local lotka2 = fx:czesc({ Name = "StrzalaLotka", Size = Vector3.new(0.07, 0.7, 0.65), Color = hex("#F4F1E8"), Material = Enum.Material.SmoothPlastic })
-	fx:trail(drzewce, Vector3.new(0, 0.25, 1.3), Vector3.new(0, -0.25, 1.3), hex("#FFFFFF"), 0.3, 1.3)
+	local drzewce = fx:czesc({ Name = "Strzala", Size = Vector3.new(0.1, 0.1, 1.6), Color = hex("#C99A62"), Material = Enum.Material.SmoothPlastic })
+	local grot = fx:czesc({ Klasa = "WedgePart", Name = "StrzalaGrot", Size = Vector3.new(0.06, 0.24, 0.32), Color = hex("#B8C2CC"), Material = Enum.Material.Metal })
+	local grot2 = fx:czesc({ Klasa = "WedgePart", Name = "StrzalaGrot", Size = Vector3.new(0.06, 0.24, 0.32), Color = hex("#B8C2CC"), Material = Enum.Material.Metal })
+	local lotka = fx:czesc({ Name = "StrzalaLotka", Size = Vector3.new(0.3, 0.03, 0.32), Color = hex("#F4F1E8"), Material = Enum.Material.SmoothPlastic })
+	local lotka2 = fx:czesc({ Name = "StrzalaLotka", Size = Vector3.new(0.03, 0.3, 0.32), Color = hex("#F4F1E8"), Material = Enum.Material.SmoothPlastic })
+	fx:trail(drzewce, Vector3.new(0, 0.12, 0.62), Vector3.new(0, -0.12, 0.62), hex("#FFFFFF"), 0.3, 0.6)
 	if opcje.luk == nil then
 		opcje.luk = 0.6
 	end
 	return lot(fx, { { drzewce, CFrame.identity },
-		{ grot, CFrame.new(0, 0.25, -1.8) },
-		{ grot2, CFrame.new(0, -0.25, -1.8) * CFrame.Angles(0, 0, math.pi) },
-		{ lotka, CFrame.new(0, 0, 1.2) }, { lotka2, CFrame.new(0, 0, 1.2) } }, od, do_, czas, opcje)
+		{ grot, CFrame.new(0, 0.12, -0.93) },
+		{ grot2, CFrame.new(0, -0.12, -0.93) * CFrame.Angles(0, 0, math.pi) },
+		{ lotka, CFrame.new(0, 0, 0.62) }, { lotka2, CFrame.new(0, 0, 0.62) } }, od, do_, czas, opcje)
 end
 -- kamyk z procy (D-222): szary otoczak z jasną smugą, lekki łuk lotu, wiruje
 Pocisk.kamyk = function(fx, od, do_, czas, opcje)

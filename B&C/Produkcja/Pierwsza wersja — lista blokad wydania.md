@@ -1,0 +1,139 @@
+---
+status: propozycja
+tags: [produkcja, wydanie, roadmapa, d-210]
+---
+# Pierwsza wersja — lista blokad wydania
+
+## Opis
+Lista „bez tego nie wydajemy” do D-210 (robocza data: koniec tygodnia, ok. 5–6.12.2026), której na sesji 30.11 „nadal nie padło” ([[Sesja główna 2026-11-30 — zapis ustaleń]], temat 12). Spisana w czwartek 3.12 wieczorem przez agenta Karola na podstawie stanu w repo (kod, `tools/publikacja_bc.py`, zadania, dziennik); Studio i tryb Play nie były używane, więc stan świata w Studio pochodzi z zadań i dziennika, nie z oględzin.
+
+To jest **propozycja agenta, nie ustalenie.** D-210, D-207, D-209, D-200 i D-192 (trening wypadł) to propozycje z sesji 30.11, zapisane „na głos, bez podpisu”; D-214 (kuźnia) ma podpis Karola i czeka na podpis Pawła. Ta lista niczego nie robi kanonem.
+
+### Wniosek w trzech zdaniach
+- **Data 5–6.12 jest realna tylko jako pierwsza prywatna publikacja z próbą na telefonie, nie jako wydanie publiczne.** Realna data publiczna: **wtorek 8.12** (rezerwa do środy 9.12). Najwcześniej niedziela wieczór 6.12, ale tylko jeśli piątkowa i sobotnia próba przejdą bez poprawek — nie liczyłbym na to.
+- Powód: trzy rzeczy, od których zależy, czy gra w ogóle działa u gracza (zapis, animacje kota, prawa do zasobów), **nigdy nie szły poza Studio**. Da się je sprawdzić dopiero po pierwszej publikacji, a każda znaleziona usterka to poprawka, ponowna publikacja i ponowna próba. Tak wyszło z Pet Areną 21.11.
+- Druga rozbieżność: D-210 mówi o **czterech krainach**, a w grze są **trzy** (Las, Bagno, Dżungla; za Dżunglą brama i tabliczka „DESERT — COMING SOON”) — pytanie 1 niżej.
+
+### Co już jest gotowe (sprawdzone w repo 3.12)
+- Pakiety Karola do wydania: `python -B tools/publikacja_bc.py --sprawdz` dał **22 z 22 pakietów OK** (strażnik „tylko Studio” zdejmowany sam, znaczniki prób wycięte). Część Karola z pytania 90 (odpowiedź: wariant a) jest więc zrobiona.
+- Same koty (D-207): etapy 1–4 zrobione — każda klasa chodzi i walczy kotem, bronie, tarcze, efekty legend i Unique oraz zbroje i hełmy Wojownika są w grze. Zostają etap 5 (strój w oknie ekwipunku) i 6 (wgranie klipów, sprzątanie) — patrz B4 i W4.
+- Kuźnia i enchanter: serwer działa (próby w Play 12/12 i 13/13 z 1.12), okna Pawła są; brakuje przebudowy kuźni w Studio i ikon (B6).
+- Bramy krain ze scenką klucza, koniec treści z tabliczką „coming soon” za Dżunglą.
+
+> [!warning] Uwaga agenta (D-114)
+> Nie polecam wydania publicznego 5–6.12. Prywatna publikacja w sobotę rano i próba na telefonie — tak. Publiczne ustawienie dopiero po jednym pełnym cyklu „próba → poprawki → druga próba”. Koszt czekania: 2–3 dni. Koszt wydania bez próby: gracz traci zapis albo kot sunie bez animacji w pierwszym tygodniu, a pierwsze opinie i pierwsza fala graczy zostają z grą na długo (moja ocena, nie liczba). Zmienię zdanie, jeśli prywatna publikacja w piątek wieczorem przejdzie próbę z telefonu i z drugiego konta bez poprawek.
+> Pozostałe elementy z sesji 30.11 (drzewko heksagonalne, sklep Robuxowy, pełny poradnik, zbroje 3D Bagna i Dżungli, ulepszanie z ryzykiem) nie są potrzebne do przejścia gry — proponuję je jako aktualizacje (sekcja 3).
+
+## 1. Blokery — bez nich gra nie działa u gracza albo traci zapis
+
+### B1. Strażnik „tylko Studio” w czterech skryptach Pawła
+- **Dlaczego blokuje:** pierwsza linia skryptów kończy je poza Studio, więc w opublikowanej grze nie ruszy jajko Lasu (pierwszy pet) ani okno petów: `src/server/JajkoKorowe.server.luau:29`, `src/server/OknoPetow.server.luau:31`, `src/client/JajkoKoroweClient.client.luau:52`, `src/client/OknoPetowClient.client.luau:23`. Skróty K i L w oknach kuźni i enchantera działają tylko w Studio i mogą zostać.
+- **Kto i ile:** Paweł (jego pliki), ok. 30 min z próbą w Play.
+- **Stan dziś:** nie zrobione — strażnik jest w czterech miejscach (sprawdzone w repo). Zadanie w [[Zadania]] otwarte.
+
+### B2. Podglądy poza `Workspace`
+- **Dlaczego blokuje:** kontenery podglądów trafiają do graczy razem ze światem. `KotyZestawyPodglad` to 5460 części i ok. 70 błędów tekstur w konsoli, a trzy podglądy mają skrypty bez strażnika (ruch petów, slime), więc w wydaniu ruszą. Na telefonie to pamięć i klatki, na każdym urządzeniu — spam w konsoli.
+- **Kto i ile:** Paweł dla swoich sześciu (`KotyZestawyPodglad`, `LasLowPolyPodglad`, `MiasteczkoLowPolyPodglad`, `PetyDzungliPodglad`, `PetLasuPodglad`, `PetyBagnaPodglad`) ok. 45 min — do `ServerStorage` albo usunąć; agent Karola dla swoich dwóch (`JajkaBiomowPodglad`, `JajkoKorowePodglad`) ok. 10 min.
+- **Stan dziś:** nie zrobione. Narzędzie wydania ich nie rusza (to „decyzja autorów”, `tools/publikacja_bc.json`).
+
+### B3. Zapis profilu na prawdziwym serwerze
+- **Dlaczego blokuje:** zapis jest włączony (D-110), ale ani razu nie działał poza Studio — w Studio pisze do osobnego magazynu `…_Studio`. Z przeglądu 30.11 zostało pięć niesprawdzonych zgłoszeń: blokada sesji przy wejściu, wyścig przy wyjściu, **gra na pustym profilu przy zajętej blokadzie (ryzyko nadpisania zapisu)**, kolejność zapisu (flaga Strażnika przed Diamentami, płatne ulepszenie Kowala), limit czasu `InvokeServer` w walce; szóste (trening w trakcie wczytywania) odpadło razem z treningiem. Gracz, który po wyjściu traci postęp, nie wraca.
+- **Kto i ile:** agent Karola 3–5 h (przegląd `swiat/stan_gracza`, testy, poprawki) + ok. 30 min człowieka na prywatnej publikacji: wejść, pograć 5 minut (walka, jajko, wykucie), wyjść, wejść ponownie, a potem wejść z dwóch urządzeń naraz.
+- **Stan dziś:** kod i testy są (UpdateAsync, blokada sesji 600 s); zadanie „zapis profilu przed premierą” otwarte. Do sprawdzenia przy okazji: egzemplarze z kuźni (`uid`), składniki, tokeny krain, założone przedmioty, drzewko (kod ma pakiet `drzewko`; README stanu gracza nadal pisze, że drzewko się nie zapisuje — do poprawienia).
+
+### B4. Animacje kota w świecie
+- **Dlaczego blokuje:** klipy ruchu kota (spoczynek, chód, bieg, skok, spadanie, upadek) i cztery klipy scenki bramy z kluczem rejestruje `KeyframeSequenceProvider:RegisterKeyframeSequence`, które działa tylko w Studio. W opublikowanej grze kod tylko ostrzega („poza Studio trzeba wgrać animacje”), a każdy kot gracza ślizga się bez ruchu. Klipy walki idą z danych i wgrania nie potrzebują; reszta klipów w `KotRasySwiatClient` to podgląd tylko w Studio.
+- **Kto i ile:** człowiek z prawem wgrania animacji — ok. 10 klipów, ok. 1 h w Animation Editor (czy Open Cloud przyjmie animacje, nie sprawdzałem); potem agent Karola 2–3 h: podmiana na id zasobów w `src/client/KotRasySwiatClient.client.luau` (plik Pawła — potrzebna jego zgoda) i w `swiat/brama_klodka/zrodla/KotScenki.luau`, próba z dwóch kont.
+- **Stan dziś:** nie zrobione — etap 6 planu `swiat/postacie/KOTY_KLAS_PLAN.md`. **Zależy od B5:** animacje trzeba wgrać pod właściciela gry.
+
+### B5. Właściciel gry i prawa do zasobów
+- **Dlaczego blokuje:** modele, dźwięki i animacje leżą na kontach Karola i Pawła; w grze opublikowanej na innym koncie mogą się nie wczytać (w sejfie od dawna: muzyka „zagra po nadaniu grze praw do pliku”, zasoby „udostępnić grze albo wgrać na grupę”). Przeniesienie gry do grupy po publikacji to ten sam kłopot od nowa.
+- **Kto i ile:** decyzja ludzi (10 minut), potem udostępnienie albo ponowne wgranie 1–2 h i próba z drugiego konta 30 min (wchodzi osoba, która nie jest właścicielem miejsca: czy widać modele, czy gra muzyka i animacje).
+- **Stan dziś:** otwarte od 14.11 — D-044 mówi „jedna gra w grupie”, Karol odpowiedział „Paweł stworzy grupę”, ale nie ma śladu, że grupa jest, a zadanie założenia grupy czeka (pytanie 31, zob. sekcja 5).
+
+### B6. Kuźnia i jej katalog w Studio
+- **Dlaczego blokuje:** kuźnia to główna pętla (D-214), a w Studio leży starsza wersja danych — 24 bronie Bagna i Dżungli, 6 legend, 3 Unique i 10 tarcz nie wypadają z wykuwania. Tych przedmiotów brak też w `Shared.Items` i `Shared.IkonyPrzedmiotow` (okna ekwipunku, kuźni, sklepu), czyli wykuty przedmiot nie ma ikony. Do tego puste pule: serwer odmawia wykucia („pusta pula”) drugiej ręki Maga oraz butów i rękawic w Bagnie i Dżungli.
+- **Kto i ile:** Paweł 2–3 h: przebudowa `python swiat/kuznia/zbuduj.py --skrypty` (15 min), ikony (ok. 1 h; gotowe linie z `python -B swiat/postacie/bronie_efekty_ikony.py luau`), puste pule — dopisać albo schować kategorię (30–60 min), próba: każda z sześciu kategorii w każdej krainie daje wynik.
+- **Stan dziś:** dane w repo gotowe (3.12 wieczorem: `DaneKuzni.luau` zawiera już legendy, tarcze i Unique), do Studio nic nie wgrano — kuźnię przebudowuje Paweł, agent Karola jej nie nadpisuje.
+
+### B7. Przejście gry bez treningu, do końca
+- **Dlaczego blokuje:** od 30.11 trening nie istnieje (D-192), statystyki idą z przedmiotów, drzewka i petów, a ostatnie liczby balansu pochodzą z 29.11 — sprzed D-192 i D-214. Nikt nie sprawdził, że Strażnicy trzech krain są do pokonania na przedmiotach z kuźni, że pierwsze wykucie przychodzi w kilka minut (założenie D-214: ok. 5 minut, 3–4 walki) i że nie ma ślepego zaułka. D-210 chce „totalnie losowego gracza” przed wydaniem.
+- **Kto i ile:** agent Karola 3–4 h (symulator `swiat/przejscie_gry`, próba dymna w Play od startu do tabliczki „DESERT — COMING SOON”, liczby kuźni) + człowiek: jedno przejście na żywo, ok. 1,5 h.
+- **Stan dziś:** niezaczęte — zadanie D-200 czeka „na wdrożenie zmian”. Tu wystarczy „da się przejść”; dokładne tempo (godzina na krainę) jest w W2.
+
+### B8. Atrapy po testach
+- **Dlaczego blokuje:** (a) okno sklepu Robuxowego pokazuje ceny 49–999 Robuxów, ale każdy produkt ma `produkt = 0` i nie ma serwera paragonów (`ProcessReceipt`) — nic nie sprzedaje, więc to atrapa, którą zobaczą dzieci; (b) `PlayerStatsDefaults.server.luau` ma `Gems = 1000` z dopiskiem „przed premierą wrócić do 0” (stan gracza zwykle to nadpisuje, ale lepiej nie ryzykować).
+- **Kto i ile:** Paweł 30–45 min: schować przycisk i okno Robux do czasu prawdziwego sklepu (zrobienie go naprawdę to dzień+, zob. sekcja 3), `Gems = 0`.
+- **Stan dziś:** nie zrobione (sprawdzone w repo).
+
+### B9. Publikacja, strona gry i próba na telefonie
+- **Co:** (a) `python -B tools/publikacja_bc.py --wydanie` w Studio i kontrola znaczników; (b) Plik → Opublikuj klika człowiek (uprawnienie Open Cloud do publikacji miejsca nie jest nadane) i sprawdzenie `Updated`; (c) wejście z telefonu i z drugiego konta: zapis, animacje, muzyka, jajko, kuźnia, okna; (d) strona gry: ikona, miniatury, opis, ocena wieku (kwestionariusz w Creator Hub — sprawdzić aktualne wymagania) i zmiana prywatnej na publiczną; (e) `--proby`, żeby wrócić do wersji do prób.
+- **Dlaczego blokuje:** 21.11 Pet Arena poszła do testerów z kontenerem usuniętym przez strażnika i „nie działała na telefonie”. Telefon jest też jedynym miejscem, gdzie wyjdą rozmiary okien (przegląd 30.11: przyciski 13–30 px, czat zasłania panel gracza, drzewko się nie mieści).
+- **Kto i ile:** agent Karola 1–1,5 h (build, kontrola); Karol albo Paweł 1–2 h na kliknięcia i telefon; strona gry ok. 1 h (stan ikony i miniatur nieznany — sprawdzić).
+- **Stan dziś:** narzędzie gotowe i sprawdzone offline; build w Studio dla obecnego stanu nie był jeszcze sprawdzany w tej notatce.
+
+## 2. Ważne, ale do obejścia — wydanie możliwe, tylko gorsze
+
+- **W1. Cztery krainy (D-210).** Z trzema krainami i tabliczką „coming soon” da się wydać; z czterema nie przed ok. 14.12 (pytanie 1). Wybór ludzi.
+- **W2. Tempo: godzina na krainę (D-200).** Symulator z 29.11 (przed zmianami z 30.11) dawał ok. 80 min na trzy krainy, a plan to ok. 3 godziny. Przy krótkiej grze gracz skończy w pierwszej sesji i nie ma po co wrócić. Do wydania wystarczy B7; przeliczenie i łagodne rosnięcie starszych potworów — pierwsza aktualizacja albo noc po wydaniu. Agent Karola, 4–6 h.
+- **W3. Poradnik (D-209).** Pełny „start od przegranej z bossem, król prowadzi po ekwipunku i drzewku” to dni pracy i wymaga wyboru wariantu K albo A z [[Poradnik — pierwsze minuty gracza (propozycja)]]; pytanie 142 zamknięto jako „nieaktualne”, nie rozstrzygnięto. Na wydanie proponuję wersję minimalną: 10 Diamentów na start, wskazówki z `wskazowki_gry` (jajko, pierwsza walka, pierwsze wykucie), król z kluczem jak dziś. Agent Karola ok. 3–4 h, okna po stronie Pawła. Ryzyko pominięcia: nowy gracz bez prowadzenia odpada w pierwszych minutach (do sprawdzenia próbą „losowego gracza” z B7).
+- **W4. Zbroje na kocie (etap 5 „same koty”).** Zbroje Bagna i Dżungli nie mają jeszcze modeli 3D (robi je agent Pawła, najpierw 3 Unique i 6 legend). Statystyki działają, ale kot wygląda tak samo. Nie sprawdziłem, czy wykuta zbroja pojawia się na kocie w ogóle: serwer kuźni nie ustawia atrybutu `StrojProba_<klasa>`, a okno ekwipunku jest u Pawła. Jeśli próba pokaże, że zbroje nie wchodzą na kota — albo etap 5 (Paweł okno, agent Karola atrybut, 2–4 h), albo zbroje zdjęte z puli na pierwszą wersję (zostają bronie, tarcze, efekty).
+- **W5. Ekran ładowania i polskie teksty (Paweł, 1–2 h).** Pierwszy ekran gry ma stary napis „ŁADOWANIE PRZYGODY…”, wskazówki o Twierdzy i dropperach (Twierdzy w grze nie ma) i ludzkiego rycerza; w grze zostały też polskie napisy („Kup jajko”, „Jajko już pęka…”), a język gry to angielski (D-045). Źródło ekranu: `tools/studio/build_loading_screen.luau`.
+- **W6. Okna na telefonie i wydajność.** Poprawki z próby w B9 (okna kuźni, enchantera, ekwipunku, drzewka) — 2–4 h u Pawła; pomiar walki i scenki na tanim telefonie (cel 30 klatek/s) i do ok. 2500 ruchomych części petów przy 12 graczach. Jeśli telefon okaże się nieużywalny, zamienia się w bloker.
+- **W7. Znane luki kuźni.** Szansa zaklęcia według rzadkości nie działa w walce (stałe 30% Jad i 25% Ogień), premie setów (2 i 4 części) nie są w silniku, składniki nie pokazują się na ekranie łupu — działa, ale „bez fajerwerków”; moment do nagrania (bęben, rzadkie trafienie) jest najważniejszy dla marketingu, więc ekran łupu warto zrobić przed wydaniem (Paweł, ok. 1 h).
+- **W8. Pomiar po wydaniu.** Własna telemetria (D-023) nie jest włączona; bez niej widać tylko statystyki Creator Hub (retencja, długość sesji). Dla „bety na test rynku” (D-149) to wystarczy na start; włączenie to 1–2 h i klucz tylko do odczytu.
+- **W9. Marketing.** Pierwszy post dopiero po sprawdzonym wydaniu, nie przed; klipy z gry nagrane do tej pory są w kolejce.
+
+## 3. Po wydaniu
+- Pustynia i kolejne krainy (Karol: „noc dla agenta”), lochy (D-210, odpowiedź na pytanie 106 — wariant b).
+- Drzewko heksagonalne i nowe UI (D-204, Paweł); zakładka MONSTERS w Indexie i nagroda za pełny Index (pytanie 141).
+- Sklep Robuxowy naprawdę (D-202): produkty w Creator Hub, serwer paragonów, bez losowań (D-015), skill `roblox-monetization`.
+- Ulepszanie przedmiotów z ryzykiem utraty (D-226) — przy publiczności „także najmłodsi” (D-022) ostrożnie z mechaniką utraty przedmiotu; zdanie agenta do omówienia przy wdrożeniu.
+- Zbroje 3D pozostałych zestawów, premie setów w silniku, fontanna (D-211), Twierdza i walki petów (D-149).
+- Pełny poradnik z D-209, przeliczenie tempa (W2), balans po danych z prawdziwych graczy.
+
+## 4. Kolejność na 4–6.12
+
+Szacunek łączny po stronie agenta Karola: ok. 10–14 h pracy (B2–B4, B7, B9), czyli rzędu 1,5–2 mln tokenów — wyceniam po godzinowym koszcie planu „same koty” (ok. 0,15 mln na godzinę); mieści się w tygodniu, ale tylko przy jednej–dwóch pracach naraz (zasada „agenci na Opus, mniej naraz”). Po stronie Pawła ok. 4–6 h w Studio.
+
+**Piątek 4.12**
+- *Rano, 10 minut obaj:* decyzje z sekcji 5 (trzy krainy, zakres prac Pawła, właściciel gry — pytanie 31).
+- *Paweł (przed południem, ok. 4 h):* B1, B2 (swoje sześć), B8, B6 (przebudowa kuźni, ikony, puste pule). W tym czasie jego agent nie robi drzewka ani zbroi — obie prace konkurują o to samo Studio.
+- *Agent Karola (dzień):* B2 (swoje dwa), potem B3 (przegląd zapisu i poprawki), potem B7 (symulacja i próba dymna).
+- *Karol albo Paweł (popołudnie, ok. 1 h):* B4 — wgranie klipów kota pod ustalonego właściciela (po B5); agent Karola podmienia id i próbuje.
+- *Noc piątek → sobota (agent Karola, Studio na wierzchu, ekran zaciemniony):* B9 a: `--wydanie`, kontrola, próba w Play; Paweł w tym czasie strona gry (ikona, miniatury, opis, ocena wieku).
+
+**Sobota 5.12**
+- *Rano:* Plik → Opublikuj (Karol albo Paweł, wersja prywatna), sprawdzenie `Updated`; próba z telefonu i z drugiego konta (ok. 1 h, obaj). Lista błędów trafia do zadań.
+- *Reszta dnia:* poprawki — Karol (zapis, animacje, przejście), Paweł (okna na telefonie, ekran ładowania, W5–W7); wieczorem druga publikacja.
+
+**Niedziela 6.12**
+- *Przejście gry od zera przez człowieka* (ok. 1,5 h, „losowy gracz”) z wyjściem i powrotem w połowie (zapis); wieczorem decyzja „wydajemy / jeszcze dzień”. Wydanie publiczne tego dnia tylko, jeśli obie próby przeszły czysto.
+
+**Poniedziałek 7.12** — rezerwa na poprawki z niedzieli, brak nowych funkcji.
+**Wtorek 8.12** — przełączenie na publiczną rano (Karol albo Paweł), obserwacja przez cały dzień (liczba graczy, błędy w konsoli serwera, zapisy). **Środa 9.12** — rezerwa.
+
+## 5. Pytania do ludzi
+
+**Pierwsza wersja: trzy krainy czy cztery?**
+- D-210 mówi o czterech krainach po ok. godzinie; w grze są trzy (Las, Bagno, Dżungla), za Dżunglą brama i tabliczka „DESERT — COMING SOON”.
+- (a) Wydajemy trzy krainy, Pustynia jako pierwsza aktualizacja (polecam); (b) czekamy na Pustynię z wydaniem; (c) inaczej.
+- Gra: bc · Dotyczy: D-210
+- Szczegóły: Pustyni nie ma w grze — brak mapy pasa, potworów, strażnika, zestawów przedmiotów i jajek (paczka setów Pawła z 2.12 obejmuje Las, Bagno i Dżunglę); Karol 19.11 wstrzymał ją (D-106). Szacunek agenta dla (b): 4–6 dni pracy obu stron, wydanie ok. 14–16.12; to szacunek agenta, nie pomiar. Przy (a) gracz po Strażniku Dżungli kończy treść; tabliczka jest, ale lepiej, żeby wtedy też dostał nagrodę i powód powrotu (farma składników, nowe wykucia).
+**Odpowiedź:**
+
+**Co z prac Pawła wchodzi do pierwszej wersji?**
+- Agent Pawła pracuje nad drzewkiem heksagonalnym (D-204), sklepem Robuxowym (D-202), „UI trenera” (pytanie 160) i zbrojami 3D; żadne z nich nie jest potrzebne do przejścia gry.
+- (a) Do wydania tylko to, co gotowe i sprawdzone do niedzieli 6.12: stare drzewko zostaje, sklep Robux schowany, zbroje bez modeli 3D zostają statystykami; reszta w aktualizacjach (polecam); (b) czekamy na nowe drzewko i sklep Robux — wydanie o kilka dni później (ile — poda Paweł).
+- Gra: bc
+- Szczegóły: prace z listy B (B1, B2, B6, B8) zajmują Pawła w Studio przez piątek przed południem, a zbroje 3D i drzewko konkurują z nimi o to samo okno. (a) oznacza też wydanie bez przychodu: sklep Robuxowy schowany, pierwsza fala graczy zagra za darmo — zgodne z „betą na test rynku” (D-149), ale warto to powiedzieć wprost. Zmienię zdanie na (b), jeśli Paweł powie, że nowe drzewko jest gotowe do wdrożenia i zapisu (zapis drzewka to osobne ryzyko dla B3: nowe id węzłów unieważnią stare zapisy).
+**Odpowiedź:**
+
+**Pytanie 31 (grupa i właściciel gry) — do odpowiedzi w piątek rano.**
+- To nie jest nowe pytanie: [[Pytania otwarte]] ma je od 14.11 (D-044), z częściową odpowiedzią Karola („Paweł stworzy grupę”).
+- Brakuje: czy grupa już jest, na czyim koncie publikujemy pierwszą wersję i czy zasoby obu osób są dla niej udostępnione — od tego zależy B4 i B5. Odpowiedź wpisać tam, nie tutaj.
+
+## Powiązane
+- [[00 Start]] · [[Rejestr decyzji]] (D-210, D-207, D-209, D-200, D-214, D-226) · [[Zadania]] · [[Pytania otwarte]] (31, 90, 142)
+- [[Sesja główna 2026-11-30 — zapis ustaleń]] · [[Plan playtestu przed premierą]] · [[Poradnik — pierwsze minuty gracza (propozycja)]] · [[Kuźnia i enchanter — dane i balans (propozycja)]] · [[Telemetria gry]] · [[Prompt dla agenta Pawła — zbroje 3D z ikon (2026-12-03)]]
+- Narzędzie wydania: `tools/publikacja_bc.py`, lista pakietów `tools/publikacja_bc.json`; plan kotów: `swiat/postacie/KOTY_KLAS_PLAN.md`

@@ -1,0 +1,932 @@
+{
+ "czas": "2026-12-03 17:36:00",
+ "punkty": {
+  "T1": {
+   "ok": true,
+   "opis": "wojownik z bagno_miecz_z_wiosla: rodzaj miecz (oczek. miecz), broń ['Bron_bagno_miecz_z_wiosla'] → ['StaffPivot']; klip ataku atak ZAGRANY; klipy ['atak', 'blok', 'ciecie', 'idle_miecz', 'trafienie', 'unik', 'wiwat']; pociski: najwięcej 0 naraz ([]), próbek z pociskiem 0, na koniec 0; zwykły cios: styl ['wrecz'], przesunięcie aktora 6.10 st; wynik klienta wygrana, serwer s1-1/wojownik/auto→1/wygrana; many/paski/błędy 0/0/0; tarcza tarcza_kolo_ratunkowe: grupy ['Tarcza_tarcza_kolo_ratunkowe'], spaw ['LeftHand']",
+   "dane": {
+    "probnik": {
+     "widoczne": 155,
+     "czas": 27.483618400001433,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "miecz",
+     "szukanie": 0.01914010000473354,
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "nazwyPociskow": [],
+     "przesuniecie": 6.10498046875,
+     "pociskiNaKoniec": 0,
+     "cieciwa": {
+      "katyLotu": [],
+      "katStrzaly": 0,
+      "katProcy": 0,
+      "katyStrzaly": [],
+      "katProcyWrog": 0,
+      "kamykZnikal": false,
+      "katLotu": 0,
+      "katAktora": 0,
+      "probekProcy": 0,
+      "beamy": 0,
+      "katyProcy": []
+     },
+     "grupy": {
+      "Bron_bagno_miecz_z_wiosla": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 1
+      },
+      "Tarcza_tarcza_kolo_ratunkowe": {
+       "spaw": [
+        "LeftHand"
+       ],
+       "bryly": 1
+      }
+     },
+     "stylZwyklego": [
+      "wrecz"
+     ],
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 13,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "ciecie"
+     ],
+     "pociskiMax": 0,
+     "zagrane": "idle_miecz:2.00:1.00@82306.47,trafienie:0.67:1.15@82308.08,atak:0.80:1.00@82308.75,unik:0.93:1.20@82309.81,atak:0.80:1.00@82310.75,trafienie:0.67:0.90@82313.42,ciecie:1.00:1.00@82316.28,trafienie:0.67:1.15@82321.01,atak:0.80:1.00@82322.29,trafienie:0.67:0.90@82325.00,atak:0.80:1.00@82327.68,blok:0.80:1.00@82328.82,ciecie:1.00:1.00@82330.07,wiwat:1.00:1.00@82333.88",
+     "probek": 106,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.wojownik_lokalny",
+     "probekZPociskiem": 0,
+     "rasa": "Human",
+     "bronKowala": "bagno_miecz_z_wiosla",
+     "kosci": [
+      "HatPivot",
+      "LowerTorso",
+      "UpperTorso",
+      "RightEar",
+      "Head",
+      "RightUpperArm",
+      "RightLowerArm",
+      "Tail",
+      "TailTip",
+      "LeftEar",
+      "LeftUpperLeg",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "RightUpperLeg",
+      "RightLowerLeg",
+      "RightFoot",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "LeftHand",
+      "RightHand",
+      "StaffPivot"
+     ]
+    },
+    "serwer": {
+     "ostatnia": "s1-1/wojownik/auto→1/wygrana",
+     "licznik": 1
+    },
+    "proby": [
+     {
+      "id": "s1-1",
+      "walcz": "true",
+      "faza": "brak",
+      "odmowa": "brak_postaci"
+     },
+     {
+      "id": "s1-1",
+      "walcz": "true",
+      "faza": "brak",
+      "odmowa": "brak_postaci"
+     },
+     {
+      "id": "s1-1",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle_miecz:2.00:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "unik:0.93:1.20",
+     "atak:0.80:1.00",
+     "trafienie:0.67:0.90",
+     "ciecie:1.00:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "trafienie:0.67:0.90",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "ciecie:1.00:1.00",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "bagno_miecz_z_wiosla,tarcza_kolo_ratunkowe"
+   }
+  },
+  "T2": {
+   "ok": true,
+   "opis": "wojownik z bagno_zebata_szabla: rodzaj szabla (oczek. szabla), broń ['Bron_bagno_zebata_szabla'] → ['StaffPivot']; klip ataku atak ZAGRANY; klipy ['atak', 'ciecie', 'idle_miecz', 'trafienie', 'unik', 'wiwat']; pociski: najwięcej 0 naraz ([]), próbek z pociskiem 0, na koniec 0; zwykły cios: styl ['wrecz'], przesunięcie aktora 6.25 st; wynik klienta wygrana, serwer s1-2/wojownik/auto→2/wygrana; many/paski/błędy 0/0/0; tarcza tarcza_pancerz_klodoklapa: grupy ['Tarcza_tarcza_pancerz_klodoklapa'], spaw ['LeftHand']",
+   "dane": {
+    "probnik": {
+     "widoczne": 155,
+     "czas": 38.99656500000856,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "szabla",
+     "szukanie": 0.009326500003226101,
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "nazwyPociskow": [],
+     "przesuniecie": 6.25146484375,
+     "pociskiNaKoniec": 0,
+     "cieciwa": {
+      "katyLotu": [],
+      "katStrzaly": 0,
+      "katProcy": 0,
+      "katyStrzaly": [],
+      "katProcyWrog": 0,
+      "kamykZnikal": false,
+      "katLotu": 0,
+      "katAktora": 0,
+      "probekProcy": 0,
+      "beamy": 0,
+      "katyProcy": []
+     },
+     "grupy": {
+      "Tarcza_tarcza_pancerz_klodoklapa": {
+       "spaw": [
+        "LeftHand"
+       ],
+       "bryly": 1
+      },
+      "Bron_bagno_zebata_szabla": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 1
+      }
+     },
+     "stylZwyklego": [
+      "wrecz"
+     ],
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 24,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "ciecie"
+     ],
+     "pociskiMax": 0,
+     "zagrane": "idle_miecz:2.00:1.00@82342.86,trafienie:0.67:1.15@82344.46,atak:0.80:1.00@82345.26,trafienie:0.67:1.15@82346.73,atak:0.80:1.00@82347.40,unik:0.93:1.20@82348.40,atak:0.80:1.00@82349.40,trafienie:0.67:1.15@82351.06,ciecie:1.00:1.00@82352.59,trafienie:0.67:0.90@82355.65,atak:0.80:1.00@82358.19,trafienie:0.67:1.15@82359.59,atak:0.80:1.00@82360.38,trafienie:0.67:1.15@82362.40,ciecie:1.00:1.00@82363.79,trafienie:0.67:0.90@82367.00,atak:0.80:1.00@82369.85,trafienie:0.67:1.15@82374.18,atak:0.80:1.00@82375.00,unik:0.93:1.20@82376.60,ciecie:1.00:1.00@82378.13,wiwat:1.00:1.00@82381.85",
+     "probek": 150,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.wojownik_lokalny",
+     "probekZPociskiem": 0,
+     "rasa": "Human",
+     "bronKowala": "bagno_zebata_szabla",
+     "kosci": [
+      "HatPivot",
+      "LowerTorso",
+      "UpperTorso",
+      "RightEar",
+      "Head",
+      "RightUpperArm",
+      "RightLowerArm",
+      "Tail",
+      "TailTip",
+      "LeftEar",
+      "LeftUpperLeg",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "RightUpperLeg",
+      "RightLowerLeg",
+      "RightFoot",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "LeftHand",
+      "RightHand",
+      "StaffPivot"
+     ]
+    },
+    "serwer": {
+     "ostatnia": "s1-2/wojownik/auto→2/wygrana",
+     "licznik": 2
+    },
+    "proby": [
+     {
+      "id": "s1-2",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle_miecz:2.00:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "unik:0.93:1.20",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "ciecie:1.00:1.00",
+     "trafienie:0.67:0.90",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "ciecie:1.00:1.00",
+     "trafienie:0.67:0.90",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "unik:0.93:1.20",
+     "ciecie:1.00:1.00",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "bagno_zebata_szabla,tarcza_pancerz_klodoklapa"
+   }
+  },
+  "T3": {
+   "ok": true,
+   "opis": "wojownik z legenda_krol_topieli: rodzaj szabla (oczek. szabla), broń ['Bron_legenda_krol_topieli'] → ['StaffPivot']; klip ataku atak ZAGRANY; klipy ['atak', 'blok', 'ciecie', 'idle_miecz', 'trafienie', 'wiwat']; pociski: najwięcej 0 naraz ([]), próbek z pociskiem 0, na koniec 0; zwykły cios: styl ['wrecz'], przesunięcie aktora 6.08 st; wynik klienta wygrana, serwer s1-3/wojownik/auto→3/wygrana; many/paski/błędy 0/0/0; tarcza tarcza_muszla_przyplywu: grupy ['Tarcza_tarcza_muszla_przyplywu'], spaw ['LeftHand']",
+   "dane": {
+    "probnik": {
+     "widoczne": 159,
+     "czas": 29.078234599990537,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "szabla",
+     "szukanie": 0.010899399989284575,
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "nazwyPociskow": [],
+     "przesuniecie": 6.0791015625,
+     "pociskiNaKoniec": 0,
+     "cieciwa": {
+      "katyLotu": [],
+      "katStrzaly": 0,
+      "katProcy": 0,
+      "katyStrzaly": [],
+      "katProcyWrog": 0,
+      "kamykZnikal": false,
+      "katLotu": 0,
+      "katAktora": 0,
+      "probekProcy": 0,
+      "beamy": 0,
+      "katyProcy": []
+     },
+     "grupy": {
+      "Tarcza_tarcza_muszla_przyplywu": {
+       "spaw": [
+        "LeftHand",
+        "tarcza_muszla_przyplywu"
+       ],
+       "bryly": 3
+      },
+      "Bron_legenda_krol_topieli": {
+       "spaw": [
+        "legenda_krol_topieli",
+        "StaffPivot"
+       ],
+       "bryly": 3
+      }
+     },
+     "stylZwyklego": [
+      "wrecz"
+     ],
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 15,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "ciecie"
+     ],
+     "pociskiMax": 0,
+     "zagrane": "idle_miecz:2.00:1.00@82390.67,trafienie:0.67:0.90@82393.60,atak:0.80:1.00@82396.20,trafienie:0.67:1.15@82397.68,atak:0.80:1.00@82398.41,trafienie:0.67:1.15@82399.80,ciecie:1.00:1.00@82400.81,blok:0.80:1.00@82402.48,atak:0.80:1.00@82403.68,blok:0.80:1.00@82404.81,atak:0.80:1.00@82405.87,blok:0.80:1.00@82406.94,atak:0.80:1.00@82408.27,trafienie:0.67:0.90@82412.93,ciecie:1.00:1.00@82416.01,wiwat:1.00:1.00@82419.81",
+     "probek": 112,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.wojownik_lokalny",
+     "probekZPociskiem": 0,
+     "rasa": "Human",
+     "bronKowala": "legenda_krol_topieli",
+     "kosci": [
+      "HatPivot",
+      "LowerTorso",
+      "UpperTorso",
+      "RightEar",
+      "Head",
+      "RightUpperArm",
+      "RightLowerArm",
+      "Tail",
+      "TailTip",
+      "LeftEar",
+      "LeftUpperLeg",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "RightUpperLeg",
+      "RightLowerLeg",
+      "RightFoot",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "LeftHand",
+      "RightHand",
+      "StaffPivot"
+     ]
+    },
+    "serwer": {
+     "ostatnia": "s1-3/wojownik/auto→3/wygrana",
+     "licznik": 3
+    },
+    "proby": [
+     {
+      "id": "s1-3",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle_miecz:2.00:1.00",
+     "trafienie:0.67:0.90",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "ciecie:1.00:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "trafienie:0.67:0.90",
+     "ciecie:1.00:1.00",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "legenda_krol_topieli,tarcza_muszla_przyplywu"
+   }
+  },
+  "T4": {
+   "ok": true,
+   "opis": "wojownik z dzungla_ananasowy_miecz: rodzaj miecz (oczek. miecz), broń ['Bron_dzungla_ananasowy_miecz'] → ['StaffPivot']; klip ataku atak ZAGRANY; klipy ['atak', 'blok', 'ciecie', 'idle_miecz', 'trafienie', 'wiwat']; pociski: najwięcej 0 naraz ([]), próbek z pociskiem 0, na koniec 0; zwykły cios: styl ['wrecz'], przesunięcie aktora 6.08 st; wynik klienta wygrana, serwer s1-4/wojownik/auto→1/wygrana; many/paski/błędy 0/0/0; tarcza tarcza_plaster_ananasa: grupy ['Tarcza_tarcza_plaster_ananasa'], spaw ['LeftHand']",
+   "dane": {
+    "probnik": {
+     "widoczne": 155,
+     "czas": 37.941436200009775,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "miecz",
+     "szukanie": 0.018148500006645918,
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "nazwyPociskow": [],
+     "przesuniecie": 6.0791015625,
+     "pociskiNaKoniec": 0,
+     "cieciwa": {
+      "katyLotu": [],
+      "katStrzaly": 0,
+      "katProcy": 0,
+      "katyStrzaly": [],
+      "katProcyWrog": 0,
+      "kamykZnikal": false,
+      "katLotu": 0,
+      "katAktora": 0,
+      "probekProcy": 0,
+      "beamy": 0,
+      "katyProcy": []
+     },
+     "grupy": {
+      "Bron_dzungla_ananasowy_miecz": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 1
+      },
+      "Tarcza_tarcza_plaster_ananasa": {
+       "spaw": [
+        "LeftHand"
+       ],
+       "bryly": 1
+      }
+     },
+     "stylZwyklego": [
+      "wrecz"
+     ],
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 26,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "ciecie"
+     ],
+     "pociskiMax": 0,
+     "zagrane": "idle_miecz:2.00:1.00@82428.77,atak:0.80:1.00@82430.05,blok:0.80:1.00@82431.18,atak:0.80:1.00@82432.51,blok:0.80:1.00@82436.58,atak:0.80:1.00@82437.59,blok:0.80:1.00@82438.98,ciecie:1.00:1.00@82440.45,trafienie:0.67:1.15@82442.25,atak:0.80:1.00@82443.00,blok:0.80:1.00@82444.18,atak:0.80:1.00@82445.19,trafienie:0.67:1.15@82446.93,ciecie:1.00:1.00@82448.38,trafienie:0.67:1.15@82450.26,atak:0.80:1.00@82451.05,trafienie:0.67:1.15@82452.46,atak:0.80:1.00@82453.25,trafienie:0.67:1.15@82454.92,atak:0.80:1.00@82455.66,trafienie:0.67:1.15@82457.32,ciecie:1.00:1.00@82458.73,blok:0.80:1.00@82460.32,atak:0.80:1.00@82461.65,wiwat:1.00:1.00@82466.79",
+     "probek": 146,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.wojownik_lokalny",
+     "probekZPociskiem": 0,
+     "rasa": "Human",
+     "bronKowala": "dzungla_ananasowy_miecz",
+     "kosci": [
+      "HatPivot",
+      "LowerTorso",
+      "UpperTorso",
+      "RightEar",
+      "Head",
+      "RightUpperArm",
+      "RightLowerArm",
+      "Tail",
+      "TailTip",
+      "LeftEar",
+      "LeftUpperLeg",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "RightUpperLeg",
+      "RightLowerLeg",
+      "RightFoot",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "LeftHand",
+      "RightHand",
+      "StaffPivot"
+     ]
+    },
+    "serwer": {
+     "ostatnia": "s1-4/wojownik/auto→1/wygrana",
+     "licznik": 4
+    },
+    "proby": [
+     {
+      "id": "s1-4",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle_miecz:2.00:1.00",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "ciecie:1.00:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "ciecie:1.00:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "ciecie:1.00:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "dzungla_ananasowy_miecz,tarcza_plaster_ananasa"
+   }
+  },
+  "T5": {
+   "ok": true,
+   "opis": "wojownik z legenda_pancernik: rodzaj mlot (oczek. mlot), broń ['Bron_legenda_pancernik'] → ['StaffPivot']; klip ataku atak_mlot ZAGRANY; klipy ['atak_mlot', 'blok', 'ciecie', 'idle', 'trafienie', 'unik', 'wiwat']; pociski: najwięcej 0 naraz ([]), próbek z pociskiem 0, na koniec 0; zwykły cios: styl ['wrecz'], przesunięcie aktora 6.11 st; wynik klienta wygrana, serwer s1-5/wojownik/auto→1/wygrana; many/paski/błędy 0/0/0; tarcza tarcza_zwiniety_pancernik: grupy ['Tarcza_tarcza_zwiniety_pancernik'], spaw ['LeftHand']",
+   "dane": {
+    "probnik": {
+     "widoczne": 157,
+     "czas": 53.158095300008426,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "mlot",
+     "szukanie": 0.011843900007079355,
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "nazwyPociskow": [],
+     "przesuniecie": 6.110107421875,
+     "pociskiNaKoniec": 0,
+     "cieciwa": {
+      "katyLotu": [],
+      "katStrzaly": 0,
+      "katProcy": 0,
+      "katyStrzaly": [],
+      "katProcyWrog": 0,
+      "kamykZnikal": false,
+      "katLotu": 0,
+      "katAktora": 0,
+      "probekProcy": 0,
+      "beamy": 0,
+      "katyProcy": []
+     },
+     "grupy": {
+      "Tarcza_tarcza_zwiniety_pancernik": {
+       "spaw": [
+        "LeftHand",
+        "tarcza_zwiniety_pancernik"
+       ],
+       "bryly": 2
+      },
+      "Bron_legenda_pancernik": {
+       "spaw": [
+        "legenda_pancernik",
+        "StaffPivot"
+       ],
+       "bryly": 2
+      }
+     },
+     "stylZwyklego": [
+      "wrecz"
+     ],
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 37,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "ciecie"
+     ],
+     "pociskiMax": 0,
+     "zagrane": "idle:2.00:1.00@82475.65,atak_mlot:0.80:1.00@82476.85,blok:0.80:1.00@82477.98,atak_mlot:0.80:1.00@82478.99,trafienie:0.67:1.15@82480.46,atak_mlot:0.80:1.00@82481.18,trafienie:0.67:1.15@82482.71,ciecie:1.00:1.00@82483.66,trafienie:0.67:1.15@82485.78,atak_mlot:0.80:1.00@82486.98,trafienie:0.67:1.15@82488.53,atak_mlot:0.80:1.00@82489.12,trafienie:0.67:1.15@82490.60,ciecie:1.00:1.00@82491.46,trafienie:0.67:1.15@82493.66,atak_mlot:0.80:1.00@82494.39,blok:0.80:1.00@82495.78,atak_mlot:0.80:1.00@82496.99,trafienie:0.67:1.15@82498.51,atak_mlot:0.80:1.00@82499.12,trafienie:0.67:1.15@82500.58,ciecie:1.00:1.00@82501.45,blok:0.80:1.00@82503.05,atak_mlot:0.80:1.00@82504.31,unik:0.93:1.20@82508.64,atak_mlot:0.80:1.00@82509.79,blok:0.80:1.00@82510.91,atak_mlot:0.80:1.00@82511.91,trafienie:0.67:1.15@82513.44,ciecie:1.00:1.00@82514.31,trafienie:0.67:0.90@82517.46,atak_mlot:0.80:1.00@82519.99,blok:0.80:1.00@82521.38,atak_mlot:0.80:1.00@82522.51,trafienie:0.67:1.15@82523.99,ciecie:1.00:1.00@82524.99,wiwat:1.00:1.00@82528.71",
+     "probek": 204,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.wojownik_lokalny",
+     "probekZPociskiem": 0,
+     "rasa": "Human",
+     "bronKowala": "legenda_pancernik",
+     "kosci": [
+      "HatPivot",
+      "LowerTorso",
+      "UpperTorso",
+      "RightEar",
+      "Head",
+      "RightUpperArm",
+      "RightLowerArm",
+      "Tail",
+      "TailTip",
+      "LeftEar",
+      "LeftUpperLeg",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "RightUpperLeg",
+      "RightLowerLeg",
+      "RightFoot",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "LeftHand",
+      "RightHand",
+      "StaffPivot"
+     ]
+    },
+    "serwer": {
+     "ostatnia": "s1-5/wojownik/auto→1/wygrana",
+     "licznik": 5
+    },
+    "proby": [
+     {
+      "id": "s1-5",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle:2.00:1.00",
+     "atak_mlot:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak_mlot:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "atak_mlot:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "ciecie:1.00:1.00",
+     "trafienie:0.67:1.15",
+     "atak_mlot:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "atak_mlot:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "ciecie:1.00:1.00",
+     "trafienie:0.67:1.15",
+     "atak_mlot:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak_mlot:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "atak_mlot:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "ciecie:1.00:1.00",
+     "blok:0.80:1.00",
+     "atak_mlot:0.80:1.00",
+     "unik:0.93:1.20",
+     "atak_mlot:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak_mlot:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "ciecie:1.00:1.00",
+     "trafienie:0.67:0.90",
+     "atak_mlot:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak_mlot:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "ciecie:1.00:1.00",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "legenda_pancernik,tarcza_zwiniety_pancernik"
+   }
+  },
+  "T6": {
+   "ok": true,
+   "opis": "(powtórzone po poprawce tabeli rodzajów broni o katalog Unique) wojownik z unique_smok: rodzaj miecz (oczek. miecz), broń ['Bron_unique_smok'] → ['StaffPivot']; klip ataku atak ZAGRANY; klipy ['atak', 'ciecie', 'idle_miecz', 'trafienie', 'wiwat']; pociski: najwięcej 0 naraz ([]), próbek z pociskiem 0, na koniec 0; zwykły cios: styl ['wrecz'], przesunięcie aktora 5.64 st; wynik klienta wygrana, serwer s1-1/wojownik/auto→1/wygrana; many/paski/błędy 0/0/0; tarcza tarcza_skrzydlo_smoka: grupy ['Tarcza_tarcza_skrzydlo_smoka'], spaw ['LeftHand']",
+   "dane": {
+    "probnik": {
+     "widoczne": 159,
+     "czas": 14.352047100008349,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "miecz",
+     "szukanie": 0.017167300000437535,
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "nazwyPociskow": [],
+     "przesuniecie": 5.643798828125,
+     "pociskiNaKoniec": 0,
+     "cieciwa": {
+      "katyLotu": [],
+      "katStrzaly": 0,
+      "katProcy": 0,
+      "katyStrzaly": [],
+      "katProcyWrog": 0,
+      "kamykZnikal": false,
+      "katLotu": 0,
+      "katAktora": 0,
+      "probekProcy": 0,
+      "beamy": 0,
+      "katyProcy": []
+     },
+     "grupy": {
+      "Tarcza_tarcza_skrzydlo_smoka": {
+       "spaw": [
+        "LeftHand",
+        "tarcza_skrzydlo_smoka"
+       ],
+       "bryly": 3
+      },
+      "Bron_unique_smok": {
+       "spaw": [
+        "unique_smok",
+        "StaffPivot"
+       ],
+       "bryly": 3
+      }
+     },
+     "stylZwyklego": [
+      "wrecz"
+     ],
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 5,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "ciecie"
+     ],
+     "pociskiMax": 0,
+     "zagrane": "idle_miecz:2.00:1.00@82802.56,atak:0.80:1.00@82803.82,trafienie:0.67:0.90@82806.55,atak:0.80:1.00@82809.16,trafienie:0.67:1.15@82810.62,ciecie:1.00:1.00@82811.63,wiwat:1.00:1.00@82816.90",
+     "probek": 56,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.wojownik_lokalny",
+     "probekZPociskiem": 0,
+     "rasa": "Human",
+     "bronKowala": "unique_smok",
+     "kosci": [
+      "HatPivot",
+      "LeftUpperArm",
+      "LowerTorso",
+      "UpperTorso",
+      "Head",
+      "RightLowerLeg",
+      "RightFoot",
+      "RightUpperLeg",
+      "RightHand",
+      "StaffPivot",
+      "RightUpperArm",
+      "RightLowerArm",
+      "TailTip",
+      "Tail",
+      "LeftEar",
+      "LeftLowerArm",
+      "RightEar",
+      "LeftLowerLeg",
+      "LeftUpperLeg",
+      "LeftFoot",
+      "LeftHand"
+     ]
+    },
+    "serwer": {
+     "ostatnia": "s1-1/wojownik/auto→1/wygrana",
+     "licznik": 1
+    },
+    "proby": [
+     {
+      "id": "s1-1",
+      "walcz": "true",
+      "faza": "brak",
+      "odmowa": "brak_postaci"
+     },
+     {
+      "id": "s1-1",
+      "walcz": "true",
+      "faza": "brak",
+      "odmowa": "brak_postaci"
+     },
+     {
+      "id": "s1-1",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle_miecz:2.00:1.00",
+     "atak:0.80:1.00",
+     "trafienie:0.67:0.90",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "ciecie:1.00:1.00",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": ""
+   }
+  },
+  "TS": {
+   "ok": true,
+   "opis": "świat: kot gracza z tarczą Koło Ratunkowe na lewej łapie: {'folder': True, 'widoczna': True, 'spaw': 'LeftHand', 'modele': 1, 'rozmiar': [1.2408485412597656, 1.4707902669906616, 0.8766903281211853], 'tarcza': True}",
+   "dane": {
+    "folder": true,
+    "widoczna": true,
+    "spaw": "LeftHand",
+    "modele": 1,
+    "rozmiar": [
+     1.2408485412597656,
+     1.4707902669906616,
+     0.8766903281211853
+    ],
+    "tarcza": true
+   }
+  },
+  "T7": {
+   "ok": true,
+   "opis": "konsola: 0 wierszy z naszych pakietów z błędem/ostrzeżeniem",
+   "dane": []
+  }
+ },
+ "fps": 15,
+ "atrybuty_przed": {
+  "r": "Human",
+  "w": "rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza"
+ },
+ "konsola_ogon": [
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "ContentId: rbxassetid://85512104469572 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://85512104469572 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://135719944399918 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://135719944399918 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://111748925756413 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://111748925756413 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://99980811362554 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://99980811362554 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://91303296830599 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://91303296830599 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://103819582854729 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://103819582854729 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://107383635916301 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://107383635916301 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://98393319023698 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://98393319023698 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://138024301696891 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://138024301696891 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://119042257757212 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://119042257757212 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://85512104469572 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://135719944399918 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://111748925756413 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://99980811362554 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://91303296830599 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://103819582854729 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://107383635916301 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://98393319023698 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://138024301696891 failed due to: Asset content representation is being generated",
+  "ContentId: rbxassetid://119042257757212 failed due to: Asset content representation is being generated",
+  "[LasPasGra] walka s1-1 wojownik/auto→1 lesny_slime 1 → wygrana, 18,9 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-2 wojownik/auto→2 lesny_slime 2 → wygrana, 30,5 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-3 wojownik/auto→3 lesny_slime 3 → wygrana, 21,6 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-4 wojownik/auto→1 lesny_slime 1 → wygrana, 33,3 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-5 wojownik/auto→1 lesny_slime 1 → wygrana, 47,2 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-6 wojownik/auto→2 lesny_slime 2 → wygrana, 28,1 s",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable"
+ ],
+ "edit_po": true,
+ "uwaga": "T6 powtórzone osobnym przebiegiem (klatki/proba_broni_tarcze_t6): pierwszy przebieg wykazał brak rodzaju broni Unique w tabeli aktorów (poprawione w swiat/test_walki2/zbuduj.py)"
+}

@@ -124,6 +124,28 @@ async function zapisOdpowiedzi(request, env, kto, nr) {
   if (!d || tekst.length < 2 || tekst.length > 4000) return json({ blad: "Odpowiedź musi mieć od 2 do 4000 znaków." }, 400);
   return doSkrzynki(env, kto, "odpowiedz", String(Number(nr)), { tekst: tekst });
 }
+/** Stan decyzji, który osoba widziała na ekranie (status i pierwszy podpis) — panel porównuje go z Rejestrem przed zapisem. */
+function wobecZ(w) {
+  if (!w || typeof w !== "object") return null;
+  const status = String(w.status || ""), kto = String(w.kto || "").trim(), data = String(w.data || "");
+  if ((status !== "zatwierdzona" && status !== "odrzucona") || !kto || kto.length > 60 || !/^\d{4}-\d{2}-\d{2}$/.test(data)) return null;
+  return { status: status, kto: kto, data: data };
+}
+/** Odpowiedź drugiej osoby na decyzję z jednym podpisem (D-043): zgoda, sprzeciw albo rozmowa. */
+async function zapisPotwierdzenia(request, env, kto, ident) {
+  const d = await cialo(request), wobec = d && wobecZ(d.wobec), powod = String((d && d.uzasadnienie) || "").trim();
+  if (!d || ["zgoda", "sprzeciw", "rozmowa"].indexOf(d.odpowiedz) < 0) return json({ blad: "Odpowiedź musi być: zgoda, sprzeciw albo rozmowa." }, 400);
+  if (powod.length > 1000) return json({ blad: "Uzasadnienie jest za długie." }, 400);
+  if (!wobec) return json({ blad: "Brakuje stanu decyzji — odśwież stronę i spróbuj jeszcze raz." }, 400);
+  return doSkrzynki(env, kto, "potwierdzenie", ident, { odpowiedz: d.odpowiedz, uzasadnienie: powod, wobec: wobec });
+}
+/** W chmurze status decyzji można zmienić tylko na „nieaktualna” (porządkowanie kolejki potwierdzeń). */
+async function zapisNieaktualnej(request, env, kto, ident) {
+  const d = await cialo(request), wobec = d && wobecZ(d.wobec);
+  if (!d || d.status !== "nieaktualna") return json({ blad: "W chmurze decyzję można tylko oznaczyć jako nieaktualną." }, 400);
+  if (!wobec) return json({ blad: "Brakuje stanu decyzji — odśwież stronę i spróbuj jeszcze raz." }, 400);
+  return doSkrzynki(env, kto, "status", ident, { status: "nieaktualna", wobec: wobec });
+}
 /** Wpisy, których panel na komputerze jeszcze nie odebrał — ekran pokazuje te sprawy jako załatwione. */
 async function nakladka(env) {
   const w = await env.DB.prepare("SELECT typ, cel, kto, czas FROM skrzynka WHERE odebrano = 0 ORDER BY czas LIMIT 500").all();
@@ -222,6 +244,8 @@ export default {
       if (m && metoda === "POST") return zapisDecyzji(request, env, kto, m[1]);
       m = /^\/api\/sejf\/pytania\/(\d{1,4})\/odpowiedz$/.exec(sciezka);
       if (m && metoda === "POST") return zapisOdpowiedzi(request, env, kto, m[1]);
+      m = /^\/api\/sejf\/decyzje\/(D-\d{1,4})\/(potwierdzenie|status)$/.exec(sciezka);
+      if (m && metoda === "POST") return m[2] === "status" ? zapisNieaktualnej(request, env, kto, m[1]) : zapisPotwierdzenia(request, env, kto, m[1]);
       if (metoda !== "GET" && metoda !== "HEAD") return json({ blad: "Tej zmiany nie da się zrobić w chmurze — zrób ją w panelu na komputerze." }, 405);
       if (sciezka === "/" || sciezka === "/index.html") return odpowiedz("", 302, "text/plain; charset=utf-8", [["Location", "/v2.html"]]);
       const plik = await env.ASSETS.fetch(request);

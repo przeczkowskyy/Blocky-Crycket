@@ -1,0 +1,22 @@
+{
+ "id": "r-20261203-122806-19ec",
+ "tytul": "Bronie gładkie — Bagno",
+ "opis_md": "Pozostałe **dziewięć broni Bagna** zrobiłem metodą „bronie gładkie z ikon UI”. To ta sama metoda, którą Karol przyjął 3.12 na próbie trzech broni. Poprawiłem też **Łuk Rechotka**. Wszystko jest już w grze. Status: propozycja.\n\n**Co zrobione**\n- Bronie budują trzy szablony rodzin (prośba Karola o koszt): *miecz* (miecz, szabla, maczeta, szpada), *łuk* (wygięcie w C z ikony, cięciwa, owijka) i *kostur* (kostur i wędka). Każda broń ustawia tylko swoje parametry i ozdoby z ikony. Proca ma własny builder.\n- Kształt pochodzi z ikony: kontur, linia środkowa i grubość odczytane wiersz po wierszu oraz plamy koloru. Części okrągłe powstają z profili. Siatka jest gładko cieniowana, jedna, z jednym materiałem, a kolor leży w czystych plamach.\n- **Łuk Rechotka** jest znowu wygięty w C. Końce łęczyska dochodzą do końców cięciwy jak na ikonie. Wcześniej łęczysko biegło prawie równolegle do cięciwy. Żabka została przy chwycie. Tę samą zasadę stosują wszystkie łuki (Trzcinowy, Ważki) i proca (widełki z ikony).\n- **Chwyt sprawdziłem na kocie własnej klasy** w każdej klatce spoczynku, chodu i ataku. Przy chwycie dla danego rodzaju broni pięć broni wchodziło w głowę albo w ogon. Dostały własne pochylenie w łapie, dobrane przeszukaniem: Miecz z Wiosła, Komarza Szpada, Zębata Szabla, Proca i Łuk Rechotka. Klipów Zwiadowcy nie ruszałem.\n\n| Broń | Trójkąty | Chwyt | Najmniejszy odstęp od ciała |\n|---|---|---|---|\n| Miecz z Wiosła | 3302 | prawa łapa, pochylenie własne | +0,10 |\n| Komarza Szpada | 4100 | prawa łapa, pochylenie własne | +0,06 |\n| Zębata Szabla Kłodokłapa | 3946 | prawa łapa, pochylenie własne | +0,17 |\n| Proca z Wyrzuconego Drewna | 3314 | prawa łapa, widełki w górę, pochylenie własne | −0,01 (wąs, styk w ataku) |\n| Trzcinowy Łuk | 3494 | lewa łapa, pionowo | −0,01 (wąs, styk w ataku) |\n| Łuk Ważki | 3496 | lewa łapa, pionowo | +0,01 |\n| Łuk Rechotka | 3890 | lewa łapa, pionowo, pochylenie własne | +0,08 |\n| Wędka Czarodzieja | 3482 | ok. 42% od dołu, dół przy stopie | +0,04 |\n| Kostur z Siatką na Świetliki | 3832 | ok. 42% od dołu | +0,05 |\n| Kostur Bulgotnika | 4008 | ok. 42% od dołu | +0,02 |\n\n**Wdrożenie:** wgrałem 10 nowych zasobów Model (wszystkie zaakceptowane, gra ma prawo „Use”). Stare zasoby są w historii. Podmieniłem akcesoria w `ReplicatedStorage/BronieKlas` i przebudowałem chwyt: `ekwipunek.json` Bagna, katalog kowala oraz moduły `DaneStrojow*` w przymierzalni i walce. Dane kowala się nie zmieniły.\n\n**Próba w grze:** jedna sesja Play ze znacznikiem próby, zapis gracza wyłączony. Wynik 11 na 11. Każda broń leży w łapie, gra klip swojego rodzaju i strzela pociskiem tam, gdzie powinna. Konsola jest czysta, a Studio wróciło do trybu Edit. Zrzutu z gry nie robiłem.\n\n**Co odbiega od ikon:**\n- Siatki są nieprzezroczyste (Roblox ma jeden materiał na siatkę), czyli kratka na jasnym tle.\n- Świetlik siedzi na siatce w obręczy. Blask i iskry z ikon to efekty, nie geometria.\n- Wędka i Kostur z Siatką są odbite w osi X, żeby spławik i worek były na zewnątrz prawej łapy, z dala od głowy kota. Na planszy patrzymy na nie od tyłu, więc wyglądają jak na ikonie.\n- Kosz szpady to kopuła w kratkę zamiast ukośnego splotu.\n- Ważka ma dwa skrzydła (tyle widać na ikonie).\n\nPlansza każdej broni jest osobno w `swiat/postacie/wynik/bronie_gladkie/<id>_plansza.jpg`, a plansza zbiorcza w `bronie_gladkie_bagno.jpg`.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T12:28:06+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/BronieKlas",
+   "etykieta": "BronieKlas"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg"
+ ],
+ "gra": "bc"
+}

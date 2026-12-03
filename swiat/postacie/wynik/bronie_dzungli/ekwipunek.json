@@ -1,0 +1,1136 @@
+{
+ "modul": "bronie_dzungli",
+ "pula": "Dżungla, Lv 21-30",
+ "kraina": "dzungla",
+ "klasy": [
+  "wojownik",
+  "zwiadowca",
+  "mag"
+ ],
+ "status": "propozycja",
+ "korekty_chwytu": {
+  "HatAttachment": {
+   "zaczep": "KapeluszAttachment",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  "RightGripAttachment": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0,
+    0
+   ],
+   "rot": [
+    -90,
+    0,
+    0
+   ]
+  },
+  "miecz": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "rot": [
+    -41.641,
+    -61.118,
+    62.764
+   ]
+  },
+  "rozdzka": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    -30.0,
+    10.0,
+    0.0
+   ]
+  },
+  "drzewce": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "rot": [
+    -90.0,
+    5.0,
+    0.0
+   ]
+  },
+  "proca": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "rot": [
+    -85.0,
+    30.0,
+    0.0
+   ]
+  },
+  "luk": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "rot": [
+    90.0,
+    90.0,
+    0.0
+   ]
+  },
+  "tarcza": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "ksiega": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.2,
+    0.4,
+    -0.2
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "rodzaje_chwytu": {
+  "miecz": {
+   "lapa": "prawa",
+   "zaczep_standardowy": "RightGripAttachment",
+   "opis": "broń jednoręczna (miecz, tasak, pałka, pogrzebacz): pięść na rękojeści, ostrze w górę, pochylone 20° do przodu i 10° na zewnątrz, obrócone o 45° wokół własnej osi (wewnętrzna krawędź z dala od przedramienia), rękojeść nisko i z przodu łapy",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -41.641,
+     -61.118,
+     62.764
+    ]
+   },
+   "upadek": "prawa"
+  },
+  "rozdzka": {
+   "lapa": "prawa",
+   "zaczep_standardowy": "RightGripAttachment",
+   "opis": "różdżka: lekki chwyt przy końcu, czubek do przodu i w górę",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     -30.0,
+     10.0,
+     0.0
+    ]
+   },
+   "upadek": "prawa"
+  },
+  "drzewce": {
+   "lapa": "prawa",
+   "zaczep_standardowy": "RightGripAttachment",
+   "opis": "kostur, włócznia, chorągiew: drzewce pionowo wzdłuż łapy, dół przy ziemi (chwyt kostura Kota-Maga, odsunięty o 0,04 na zewnątrz i 5° od rękawa; nazwa „drzewce” jak w bibliotece)",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "upadek": "prawa"
+  },
+  "proca": {
+   "lapa": "prawa",
+   "zaczep_standardowy": "RightGripAttachment",
+   "opis": "proca: rękojeść w pięści, widełki w górę, skórka z kamykiem do przodu",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -85.0,
+     30.0,
+     0.0
+    ]
+   },
+   "upadek": "prawa"
+  },
+  "luk": {
+   "lapa": "lewa",
+   "zaczep_standardowy": "LeftGripAttachment",
+   "opis": "łuk: pięść lewej łapy na majdanie (pięść obejmuje tył majdanu, środek chwytu 0,08 przed środkiem łapki), ramiona łuku prostopadle do przedramienia, lico od wnętrza łapki — przy łapie wyciągniętej do celu łuk stoi pionowo",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0,
+     0.08,
+     0.0
+    ],
+    "rot": [
+     90.0,
+     90.0,
+     0.0
+    ]
+   },
+   "upadek": "lewa"
+  },
+  "tarcza": {
+   "lapa": "lewa",
+   "zaczep_standardowy": "LeftGripAttachment",
+   "opis": "tarcza: na lewym przedramieniu (pasy na łapie), lico na zewnątrz — jak tarcza Rycerza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0,
+     0.0,
+     0.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "upadek": "lewa"
+  },
+  "ksiega": {
+   "lapa": "lewa",
+   "zaczep_standardowy": "LeftGripAttachment",
+   "opis": "księga: mała, zamknięta, trzymana za górną krawędź w lewej łapie, wisi przed bokiem (odsunięta do przodu i na zewnątrz, z dala od ogona), okładką do przodu i na zewnątrz",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.2,
+     0.4,
+     -0.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "upadek": "lewa"
+  }
+ },
+ "upadek": {
+  "klip": "upadek",
+  "fps": 30,
+  "zapas": 0.02,
+  "przejscie": "a = clamp((klatka - od_klatki) / (do_klatki - od_klatki), 0, 1); C0 = C0_chwytu:Lerp(C0_upadku, a); C0_x = zaczep * CFrame.new(pos) * CFrame.fromOrientation(rot w radianach); po klipie z powrotem korekta chwytu",
+  "grupy": {
+   "prawa": {
+    "zaczep": "KosturAttachment",
+    "kosc": "StaffPivot",
+    "od_klatki": 22,
+    "do_klatki": 33,
+    "ulozenie": "broń wypada z łapy w kl. 22 (jak kostur Kota-Maga) i w locie obraca się do ułożenia kostura: leży płasko przed kotem, oś broni poziomo wzdłuż leżącego kota, lico (+Z) do ziemi, rękojeść w miejscu lądowania kostura (kl. 33), podniesiona tak, żeby najniższy punkt był 0,02 nad ziemią"
+   },
+   "helm": {
+    "zaczep": "KapeluszAttachment",
+    "kosc": "HatPivot",
+    "od_klatki": 30,
+    "do_klatki": 40,
+    "ulozenie": "hełm zsuwa się z głowy w kl. 30 (jak kapelusz Kota-Maga) i w locie prostuje się: stoi na ziemi obok głowy kopułą do góry (obrót wokół pionu jak kapelusz, −30°), odsunięty od głowy, najniższy punkt 0,02 nad ziemią; okno przejścia (domyślnie kl. 30→40) dobiera budowa dla każdego hełmu — krótsze, gdy hełm szybciej schodzi z głowy"
+   },
+   "lewa": {
+    "zaczep": "LeftGripAttachment",
+    "kosc": "LeftHand",
+    "od_klatki": 20,
+    "do_klatki": 32,
+    "ulozenie": "lewa łapa nie ma kości nośnej: przedmiot zostaje przy łapie i w czasie upadania (domyślnie kl. 20, kolana miękną, → kl. 32, kot leży; okno dobiera budowa tak, żeby w żadnej klatce nie zszedł pod ziemię) kładzie się płasko na ziemi pod łapą (najcieńszą osią pionowo), skręcony wokół pionu tak, żeby jak najmniej wchodził w leżącego kota; tylko przedmiot, który w stałym chwycie schodzi pod ziemię"
+   }
+  }
+ },
+ "przedmioty": [
+  {
+   "id": "dzungla_maczeta_turysty",
+   "nazwa": "Maczeta Turysty",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "dzungla_maczeta_turysty",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.08,
+      0.08,
+      0.03
+     ],
+     "rot": [
+      -64.293,
+      -73.524,
+      75.092
+     ],
+     "chwyt": "miecz",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       0.1729,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": null,
+     "glb": "wynik/bronie_dzungli/przedmioty/dzungla_maczeta_turysty.glb",
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3854,
+     "attachment_pos": [
+      0.1013,
+      -0.7819,
+      -0.0002
+     ],
+     "wymiary": [
+      1.291,
+      2.548,
+      0.254
+     ]
+    }
+   ],
+   "rodzaj": "maczeta",
+   "rzadkosc": "zwykly",
+   "set": "Turysta z Maczetą",
+   "kraina": "dzungla",
+   "plik_ikony": "wynik/bronie_dzungli/ikony/dzungla_maczeta_turysty_ikona.png",
+   "ikona_klucz": "Bron_Dzungla1_Wojownik",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla1_Wojownik.png",
+   "ikona": "rbxassetid://121803418052850"
+  },
+  {
+   "id": "dzungla_ananasowy_miecz",
+   "nazwa": "Ananasowy Miecz",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "dzungla_ananasowy_miecz",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.08,
+      0.08,
+      0.03
+     ],
+     "rot": [
+      -25.014,
+      -82.198,
+      86.698
+     ],
+     "chwyt": "miecz",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       0.0574,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": null,
+     "glb": "wynik/bronie_dzungli/przedmioty/dzungla_ananasowy_miecz.glb",
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3742,
+     "attachment_pos": [
+      0.007,
+      -0.6928,
+      -0.098
+     ],
+     "wymiary": [
+      0.786,
+      2.24,
+      0.604
+     ]
+    }
+   ],
+   "rodzaj": "miecz",
+   "rzadkosc": "zwykly",
+   "set": "Ananasowy Rycerz",
+   "kraina": "dzungla",
+   "plik_ikony": "wynik/bronie_dzungli/ikony/dzungla_ananasowy_miecz_ikona.png",
+   "ikona_klucz": "Bron_Dzungla2_Wojownik",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla2_Wojownik.png",
+   "ikona": "rbxassetid://86113164738546"
+  },
+  {
+   "id": "dzungla_pierzasta_szabla",
+   "nazwa": "Pierzasta Szabla",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "dzungla_pierzasta_szabla",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.08,
+      0.08,
+      0.03
+     ],
+     "rot": [
+      -9.886,
+      91.865,
+      -83.496
+     ],
+     "chwyt": "miecz",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       0.155,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": null,
+     "glb": "wynik/bronie_dzungli/przedmioty/dzungla_pierzasta_szabla.glb",
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3848,
+     "attachment_pos": [
+      -0.2791,
+      -0.774,
+      0.0
+     ],
+     "wymiary": [
+      1.065,
+      3.916,
+      0.267
+     ]
+    }
+   ],
+   "rodzaj": "szabla",
+   "rzadkosc": "zwykly",
+   "set": "Papuzi Pirat",
+   "kraina": "dzungla",
+   "plik_ikony": "wynik/bronie_dzungli/ikony/dzungla_pierzasta_szabla_ikona.png",
+   "ikona_klucz": "Bron_Dzungla3_Wojownik",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla3_Wojownik.png",
+   "ikona": "rbxassetid://117583096104106"
+  },
+  {
+   "id": "dzungla_ostrze_slonca",
+   "nazwa": "Ostrze Słonecznego Kamienia",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "dzungla_ostrze_slonca",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.08,
+      0.08,
+      0.03
+     ],
+     "rot": [
+      -85.0,
+      5.0,
+      0.0
+     ],
+     "chwyt": "miecz",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       0.1771,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": null,
+     "glb": "wynik/bronie_dzungli/przedmioty/dzungla_ostrze_slonca.glb",
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3788,
+     "attachment_pos": [
+      -0.0241,
+      -0.8673,
+      0.0
+     ],
+     "wymiary": [
+      0.987,
+      2.805,
+      0.331
+     ]
+    }
+   ],
+   "rodzaj": "miecz",
+   "rzadkosc": "epicki",
+   "set": "Słońce",
+   "kraina": "dzungla",
+   "plik_ikony": "wynik/bronie_dzungli/ikony/dzungla_ostrze_slonca_ikona.png",
+   "ikona_klucz": "Bron_Dzungla4_Wojownik",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla4_Wojownik.png",
+   "ikona": "rbxassetid://114795956570772"
+  },
+  {
+   "id": "dzungla_luk_z_mapa",
+   "nazwa": "Łuk z Mapą Skarbów",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "dzungla_luk_z_mapa",
+     "kosc": "LeftHand",
+     "zakrywa": false,
+     "zaczep": "LeftGripAttachment",
+     "pos": [
+      0.0,
+      0.08,
+      0.0
+     ],
+     "rot": [
+      90.0,
+      90.0,
+      0.0
+     ],
+     "chwyt": "luk",
+     "zaczep_standardowy": "LeftGripAttachment",
+     "korekta_upadku": {
+      "grupa": "lewa",
+      "od_klatki": 20,
+      "do_klatki": 32,
+      "pos": [
+       0.3111,
+       0.0195,
+       0.0544
+      ],
+      "rot": [
+       75.681,
+       -150.345,
+       40.943
+      ]
+     },
+     "fbx": null,
+     "glb": "wynik/bronie_dzungli/przedmioty/dzungla_luk_z_mapa.glb",
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3418,
+     "attachment_pos": [
+      0.0507,
+      0.0,
+      0.0675
+     ],
+     "wymiary": [
+      0.252,
+      1.73,
+      0.687
+     ]
+    }
+   ],
+   "rodzaj": "luk",
+   "rzadkosc": "zwykly",
+   "set": "Poszukiwacz Skarbów",
+   "kraina": "dzungla",
+   "plik_ikony": "wynik/bronie_dzungli/ikony/dzungla_luk_z_mapa_ikona.png",
+   "ikona_klucz": "Bron_Dzungla1_Zwiadowca",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla1_Zwiadowca.png",
+   "ikona": "rbxassetid://115590358257710"
+  },
+  {
+   "id": "dzungla_bananowy_luk",
+   "nazwa": "Bananowy Łuk",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "dzungla_bananowy_luk",
+     "kosc": "LeftHand",
+     "zakrywa": false,
+     "zaczep": "LeftGripAttachment",
+     "pos": [
+      0.0,
+      0.08,
+      0.0
+     ],
+     "rot": [
+      90.0,
+      90.0,
+      0.0
+     ],
+     "chwyt": "luk",
+     "zaczep_standardowy": "LeftGripAttachment",
+     "korekta_upadku": {
+      "grupa": "lewa",
+      "od_klatki": 20,
+      "do_klatki": 32,
+      "pos": [
+       0.3107,
+       0.0195,
+       0.0543
+      ],
+      "rot": [
+       74.411,
+       -148.632,
+       42.99
+      ]
+     },
+     "fbx": null,
+     "glb": "wynik/bronie_dzungli/przedmioty/dzungla_bananowy_luk.glb",
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 2648,
+     "attachment_pos": [
+      0.0,
+      -0.0299,
+      0.1685
+     ],
+     "wymiary": [
+      0.411,
+      1.783,
+      0.665
+     ]
+    }
+   ],
+   "rodzaj": "luk",
+   "rzadkosc": "zwykly",
+   "set": "Bananowy Łucznik",
+   "kraina": "dzungla",
+   "plik_ikony": "wynik/bronie_dzungli/ikony/dzungla_bananowy_luk_ikona.png",
+   "ikona_klucz": "Bron_Dzungla2_Zwiadowca",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla2_Zwiadowca.png",
+   "ikona": "rbxassetid://95271794710209"
+  },
+  {
+   "id": "dzungla_teczowy_luk",
+   "nazwa": "Tęczowy Łuk",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "dzungla_teczowy_luk",
+     "kosc": "LeftHand",
+     "zakrywa": false,
+     "zaczep": "LeftGripAttachment",
+     "pos": [
+      0.0,
+      0.08,
+      0.0
+     ],
+     "rot": [
+      90.0,
+      90.0,
+      0.0
+     ],
+     "chwyt": "luk",
+     "zaczep_standardowy": "LeftGripAttachment",
+     "korekta_upadku": {
+      "grupa": "lewa",
+      "od_klatki": 20,
+      "do_klatki": 32,
+      "pos": [
+       0.3593,
+       0.0101,
+       0.0628
+      ],
+      "rot": [
+       74.762,
+       -146.185,
+       44.814
+      ]
+     },
+     "fbx": null,
+     "glb": "wynik/bronie_dzungli/przedmioty/dzungla_teczowy_luk.glb",
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3580,
+     "attachment_pos": [
+      0.0006,
+      0.0,
+      0.0349
+     ],
+     "wymiary": [
+      0.17,
+      1.901,
+      0.619
+     ]
+    }
+   ],
+   "rodzaj": "luk",
+   "rzadkosc": "zwykly",
+   "set": "Tęczowa Papuga",
+   "kraina": "dzungla",
+   "plik_ikony": "wynik/bronie_dzungli/ikony/dzungla_teczowy_luk_ikona.png",
+   "ikona_klucz": "Bron_Dzungla3_Zwiadowca",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla3_Zwiadowca.png",
+   "ikona": "rbxassetid://135072666030727"
+  },
+  {
+   "id": "dzungla_luk_jaguara",
+   "nazwa": "Łuk Jaguara",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "dzungla_luk_jaguara",
+     "kosc": "LeftHand",
+     "zakrywa": false,
+     "zaczep": "LeftGripAttachment",
+     "pos": [
+      0.0,
+      0.08,
+      0.0
+     ],
+     "rot": [
+      90.0,
+      90.0,
+      0.0
+     ],
+     "chwyt": "luk",
+     "zaczep_standardowy": "LeftGripAttachment",
+     "korekta_upadku": {
+      "grupa": "lewa",
+      "od_klatki": 20,
+      "do_klatki": 32,
+      "pos": [
+       0.3414,
+       0.0136,
+       0.0597
+      ],
+      "rot": [
+       73.333,
+       -143.686,
+       47.195
+      ]
+     },
+     "fbx": null,
+     "glb": "wynik/bronie_dzungli/przedmioty/dzungla_luk_jaguara.glb",
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3396,
+     "attachment_pos": [
+      0.0,
+      0.0,
+      0.0943
+     ],
+     "wymiary": [
+      0.228,
+      1.92,
+      0.5
+     ]
+    }
+   ],
+   "rodzaj": "luk",
+   "rzadkosc": "epicki",
+   "set": "Jaguar",
+   "kraina": "dzungla",
+   "plik_ikony": "wynik/bronie_dzungli/ikony/dzungla_luk_jaguara_ikona.png",
+   "ikona_klucz": "Bron_Dzungla4_Zwiadowca",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla4_Zwiadowca.png",
+   "ikona": "rbxassetid://116735594395482"
+  },
+  {
+   "id": "dzungla_kij_do_selfie",
+   "nazwa": "Kij do Selfie",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "dzungla_kij_do_selfie",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.12,
+      0.03,
+      0.0
+     ],
+     "rot": [
+      -90.0,
+      5.0,
+      0.0
+     ],
+     "chwyt": "drzewce",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       0.1219,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": null,
+     "glb": "wynik/bronie_dzungli/przedmioty/dzungla_kij_do_selfie.glb",
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3330,
+     "attachment_pos": [
+      -0.0097,
+      -0.2818,
+      -0.042
+     ],
+     "wymiary": [
+      0.784,
+      2.59,
+      0.28
+     ]
+    }
+   ],
+   "rodzaj": "kij_do_selfie",
+   "rzadkosc": "zwykly",
+   "set": "Influencer Dżungli",
+   "kraina": "dzungla",
+   "plik_ikony": "wynik/bronie_dzungli/ikony/dzungla_kij_do_selfie_ikona.png",
+   "ikona_klucz": "Bron_Dzungla1_Mag",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla1_Mag.png",
+   "ikona": "rbxassetid://70749843542117"
+  },
+  {
+   "id": "dzungla_kokosowa_laska",
+   "nazwa": "Kokosowa Laska",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "dzungla_kokosowa_laska",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.12,
+      0.03,
+      0.0
+     ],
+     "rot": [
+      -90.0,
+      5.0,
+      0.0
+     ],
+     "chwyt": "drzewce",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       -0.0081,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": null,
+     "glb": "wynik/bronie_dzungli/przedmioty/dzungla_kokosowa_laska.glb",
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3282,
+     "attachment_pos": [
+      0.0082,
+      -0.216,
+      -0.0118
+     ],
+     "wymiary": [
+      0.818,
+      2.485,
+      0.841
+     ]
+    }
+   ],
+   "rodzaj": "kostur",
+   "rzadkosc": "zwykly",
+   "set": "Kokosowy Szaman",
+   "kraina": "dzungla",
+   "plik_ikony": "wynik/bronie_dzungli/ikony/dzungla_kokosowa_laska_ikona.png",
+   "ikona_klucz": "Bron_Dzungla2_Mag",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla2_Mag.png",
+   "ikona": "rbxassetid://82786514560088"
+  },
+  {
+   "id": "dzungla_papuzi_kostur",
+   "nazwa": "Papuzi Kostur",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "dzungla_papuzi_kostur",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.12,
+      0.03,
+      0.0
+     ],
+     "rot": [
+      -39.081,
+      -78.829,
+      77.865
+     ],
+     "chwyt": "drzewce",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       0.1419,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": null,
+     "glb": "wynik/bronie_dzungli/przedmioty/dzungla_papuzi_kostur.glb",
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 4064,
+     "attachment_pos": [
+      -0.12,
+      -0.2131,
+      -0.024
+     ],
+     "wymiary": [
+      1.173,
+      2.511,
+      0.322
+     ]
+    }
+   ],
+   "rodzaj": "kostur",
+   "rzadkosc": "zwykly",
+   "set": "Papuzi Wróżbita",
+   "kraina": "dzungla",
+   "plik_ikony": "wynik/bronie_dzungli/ikony/dzungla_papuzi_kostur_ikona.png",
+   "ikona_klucz": "Bron_Dzungla3_Mag",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla3_Mag.png",
+   "ikona": "rbxassetid://115654964529174"
+  },
+  {
+   "id": "dzungla_kostur_slonca",
+   "nazwa": "Kostur Złotego Słońca",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "dzungla_kostur_slonca",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.12,
+      0.03,
+      0.0
+     ],
+     "rot": [
+      -70.0,
+      -90.0,
+      100.0
+     ],
+     "chwyt": "drzewce",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       0.1169,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": null,
+     "glb": "wynik/bronie_dzungli/przedmioty/dzungla_kostur_slonca.glb",
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 1548,
+     "attachment_pos": [
+      0.0105,
+      -0.2187,
+      0.0
+     ],
+     "wymiary": [
+      1.04,
+      2.479,
+      0.304
+     ]
+    }
+   ],
+   "rodzaj": "kostur",
+   "rzadkosc": "epicki",
+   "set": "Kapłan Słońca",
+   "kraina": "dzungla",
+   "plik_ikony": "wynik/bronie_dzungli/ikony/dzungla_kostur_slonca_ikona.png",
+   "ikona_klucz": "Bron_Dzungla4_Mag",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Dzungla4_Mag.png",
+   "ikona": "rbxassetid://116719499137381"
+  }
+ ]
+}

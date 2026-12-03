@@ -1,0 +1,177 @@
+{
+ "id": "unique_ninja",
+ "nazwa": "Łuk Nowiu",
+ "set": "Ninja Księżycowego Cienia",
+ "klasa": "zwiadowca",
+ "rzadkosc": "unique",
+ "kolor_efektu": "DDE6FF",
+ "kolor_efektu2": "9FB4FF",
+ "efekty": "aura,opad,puls,smuga,krytyk,pryzmat,swiatlo",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.0,
+    -0.1317
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "majdan: srebrny pył opada"
+  },
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "majdan: krąg srebrnych odłamków (krytyk)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0,
+    -0.8672,
+    -0.4389
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "dół smugi: dolny koniec łęczyska"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0,
+    0.8928,
+    -0.4389
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "góra smugi: górny koniec łęczyska"
+  },
+  "Cieciwa_Gora": {
+   "pos": [
+    0.0,
+    0.8928,
+    -0.4389
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "górny zaczep cięciwy (koniec łęczyska)"
+  },
+  "Cieciwa_Dol": {
+   "pos": [
+    0.0,
+    -0.8672,
+    -0.4389
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "dolny zaczep cięciwy (koniec łęczyska)"
+  },
+  "Cieciwa_Srodek": {
+   "pos": [
+    0.0,
+    0.0128,
+    -0.4389
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "środek cięciwy w spoczynku (odciąga łapa)"
+  }
+ },
+ "cieciwa": {
+  "siatka": "Cieciwa",
+  "gora": [
+   0.0,
+   0.8928,
+   -0.4389
+  ],
+  "dol": [
+   0.0,
+   -0.8672,
+   -0.4389
+  ],
+  "srodek": [
+   0.0,
+   0.0128,
+   -0.4389
+  ],
+  "promien": 0.012,
+  "kolor": "E8ECF6",
+  "swieci": true,
+  "opis": "cięciwa prosta w spoczynku; w grze dwa odcinki Gora–Srodek i Srodek–Dol, środek za łapą"
+ },
+ "czesci": {
+  "Swiec_Sierpy": {
+   "neon": "DCE6FF",
+   "puls": 0.5
+  },
+  "Swiec_Grzbiet": {
+   "neon": "F2F6FF",
+   "puls": 0.35
+  }
+ },
+ "orbita": {
+  "predkosc": 0
+ },
+ "promien_efektu": 0.5,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 10,
+  "wlasna_ruch_max": 26,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_"
+ },
+ "gra": {
+  "w_grze": true,
+  "klasa": "zwiadowca",
+  "chwyt": "luk",
+  "rodzaj": "luk",
+  "poziom": 30,
+  "cena": 0,
+  "baza": {
+   "bron": 12,
+   "Luck": 8
+  },
+  "krok": {
+   "bron": 2,
+   "Luck": 1
+  },
+  "pula": "Unique (wspólna dla wszystkich krain)",
+  "kraina": null,
+  "glowna": "unique_ninja",
+  "kot": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    90.0,
+    90.0,
+    0.0
+   ]
+  }
+ }
+}

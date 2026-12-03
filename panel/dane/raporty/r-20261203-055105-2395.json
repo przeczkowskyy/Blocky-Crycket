@@ -1,0 +1,14 @@
+{
+ "id": "r-20261203-055105-2395",
+ "tytul": "Hełmy Wojownika na kocie: więcej szczegółów",
+ "opis_md": "Po uwadze Karola z 2.12 („hełmy są zbyt kwadratowe”) pięć hełmów Wojownika jest okrągłych i ma więcej szczegółów. Na planszy: przód i bok przed zmianą i po niej oraz nowe hełmy w grze na kotach ras.\n\n- **Garnek po Zupie** (31 → 46 brył): okrągłe białe kropki dookoła garnka, zawinięty biały brzeg, dno z pierścieniem, uchwyty-pętle, odpryski emalii, makaron.\n- **Durszlak Bojowy** (38 → 58): gładka półkula w rzędach dziurek, stopka z otworem, druciane uchwyty, pasek pod brodę z klamrą, wgniecenie.\n- **Kask z Kubła** (22 → 45): zwężający się kubeł z przetłoczeniami, dziury na oczy w ramkach, szew, łata na nitach, rdza, kabłąk.\n- **Hełm z Bańki na Mleko** (21 → 48), bardziej rycerski: zaokrąglone ramiona, pokrywka z kabłączkiem, wizjer w ramce z pionową listwą na nitach i otworami oddechowymi.\n- **Hełm Giermka** (29 → 53): kopuła z grzebieniem i nitami od czoła po kark, nitowana obręcz, osłony policzków z obszyciem, osłona karku, przetarcia, pióro.\n\nSprawdzone: na 7 rasach nic nie przenika, narożniki głowy są w środku hełmu, uszy w osłonach wystają jak dotąd (42–46%), cały komplet ma najwyżej 199 części (limit 220). Nowe ikony hełmów są wgrane i zatwierdzone. Przymierzalnia w Studio zaktualizowana, próba w Play przeszła (5 zestawów, 2 rasy, konsola czysta), miejsce zapisane (wersja 807), nie opublikowane.\n\nStatus: propozycja, czeka na ocenę Karola.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T05:51:05+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

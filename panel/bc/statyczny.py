@@ -286,7 +286,7 @@ def eksportuj(app, folder, czas=None):
         if not rid:
             continue
         trasa("/api/raporty/%s" % enc(rid))
-        for nazwa in r.get("zrzuty") or []:
+        for nazwa in list(r.get("zrzuty") or []) + list(r.get("filmy") or []):
             plik("/api/raporty/%s/plik/%s" % (enc(rid), enc(nazwa)))
         cele.add(("raport", rid))
         for k in r.get("komponenty") or []:

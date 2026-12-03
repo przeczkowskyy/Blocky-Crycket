@@ -65,10 +65,12 @@ class TestLekkiEksport(unittest.TestCase):
         self.assertFalse(jest("app.js") or jest("wspolne/ui.js") or os.path.isdir(os.path.join(self.cel, "api", "assety")))
         self.assertFalse(jest("dane/" + klucz("/api/assety") + ".json"))
         self.assertEqual(w["braki"], [eksport_v2.TRASY[-1]])
-        # zrzuty: 8 najnowszych (r-12 … r-05, z czego r-06 nie ma zrzutów) + czekający r-01; zawsze tylko pierwszy zrzut
-        self.assertEqual(w["zrzuty"], 8)
+        # zrzuty: 8 najnowszych (r-12 … r-05, z czego r-06 nie ma zrzutów) po pierwszym zrzucie + czekający r-01 ze wszystkimi
+        self.assertEqual(w["zrzuty"], 9)
         for rid in ("r-12", "r-05", "r-01"):
             self.assertTrue(jest("api/raporty/%s/plik/zrzut_1.jpg" % rid), rid)
+        self.assertTrue(jest("api/raporty/r-01/plik/zrzut_2.jpg"))    # sprawa do decyzji: wszystkie obrazy
+        for rid in ("r-12", "r-05"):
             self.assertFalse(jest("api/raporty/%s/plik/zrzut_2.jpg" % rid), rid)
         for rid in ("r-04", "r-02"):
             self.assertFalse(os.path.isdir(os.path.join(self.cel, "api", "raporty", rid)), rid)

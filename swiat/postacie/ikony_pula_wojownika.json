@@ -6,18 +6,27 @@
       "klasa": "wojownik",
       "zestaw": "podworkowy",
       "plik": "assets/processed/ZestawyIkony/Zestaw_Wojownik1_Helm.png",
-      "sha256": "8d79c75616b52d141079bbcbdbf96dbcfda97c9cebca8c649d772026ebf851b7",
+      "sha256": "4619a0928a30439153b628339495848a8db5e70c77767f7f2744a943faaf0514",
       "render": "swiat/postacie/wynik/pula_wojownika_podworkowy/ekwipunek/ikony/kot_rycerz_podworkowy_helm_ikona.png",
-      "operacja": "fb96e238-4608-4fc8-afe2-6c7c511ce969",
-      "operacja_sha256": "8d79c75616b52d141079bbcbdbf96dbcfda97c9cebca8c649d772026ebf851b7",
-      "wgrano": "2026-12-02 21:53",
-      "decal": "123117748529911",
+      "operacja": "d90c328a-8ae6-44b3-90a0-7e44c16a7892",
+      "operacja_sha256": "4619a0928a30439153b628339495848a8db5e70c77767f7f2744a943faaf0514",
+      "wgrano": "2026-12-03 05:41",
+      "decal": "81064497240042",
       "moderacja_decal": "Approved",
-      "obraz": "138372446131902",
-      "wgrany_sha256": "8d79c75616b52d141079bbcbdbf96dbcfda97c9cebca8c649d772026ebf851b7",
+      "wgrany_sha256": "4619a0928a30439153b628339495848a8db5e70c77767f7f2744a943faaf0514",
+      "poprzednie": [
+        {
+          "obraz": "138372446131902",
+          "decal": "123117748529911",
+          "wgrany_sha256": "8d79c75616b52d141079bbcbdbf96dbcfda97c9cebca8c649d772026ebf851b7",
+          "moderacja": "Approved",
+          "wgrano": "2026-12-02 21:53"
+        }
+      ],
+      "obraz": "111482410273870",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_podworkowy_zbroja": {
       "klucz": "Zestaw_Wojownik1_Klata",
@@ -36,7 +45,7 @@
       "wgrany_sha256": "ddc42ffe2a557870be30fdb49e2831233e0a54a329468cdb71558ae525a770b6",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_podworkowy_rekawice": {
       "klucz": "Zestaw_Wojownik1_Rekawice",
@@ -55,7 +64,7 @@
       "wgrany_sha256": "9582092169e6767d3eb92126cc0e1c2e53f5ba74ddac7c8e04ab1fc6c93d8d15",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_podworkowy_pas": {
       "klucz": "Zestaw_Wojownik1_Pas",
@@ -74,7 +83,7 @@
       "wgrany_sha256": "fc5e6fd0185e745fe6724a5af7959a455637cfa9d223159e0dba3bdbb59f5082",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_podworkowy_buty": {
       "klucz": "Zestaw_Wojownik1_Buty",
@@ -93,7 +102,7 @@
       "wgrany_sha256": "9818b87c599e98a92aa9616720828834d7989bb2ea71104d04615dedd5bd5099",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_podworkowy_miecz": {
       "klucz": "Zestaw_Wojownik1_Bron",
@@ -112,7 +121,7 @@
       "wgrany_sha256": "dcb465fc58aeacb6feb3884c933d2302fa6ae90b471d36bb700c5512620ab7b9",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_targowy_helm": {
       "klucz": "Zestaw_Wojownik2_Helm",
@@ -120,18 +129,27 @@
       "klasa": "wojownik",
       "zestaw": "targowy",
       "plik": "assets/processed/ZestawyIkony/Zestaw_Wojownik2_Helm.png",
-      "sha256": "63cd7808a6b170278e7870ce4709653d621c05110c43ef77714bb8c563d70839",
+      "sha256": "99dba077d8b951cf838569a0c5f3f139ad707b8e2581199cea732a3d7066998c",
       "render": "swiat/postacie/wynik/pula_wojownika_targowy/ekwipunek/ikony/kot_rycerz_targowy_helm_ikona.png",
-      "operacja": "9fb4d20b-244e-4d01-b39f-507f86071e95",
-      "operacja_sha256": "63cd7808a6b170278e7870ce4709653d621c05110c43ef77714bb8c563d70839",
-      "wgrano": "2026-12-02 21:53",
-      "decal": "83127402244583",
+      "operacja": "d691d613-c3c4-4c63-ae29-acdda771a054",
+      "operacja_sha256": "99dba077d8b951cf838569a0c5f3f139ad707b8e2581199cea732a3d7066998c",
+      "wgrano": "2026-12-03 05:41",
+      "decal": "78326103649757",
       "moderacja_decal": "Approved",
-      "obraz": "74923478755444",
-      "wgrany_sha256": "63cd7808a6b170278e7870ce4709653d621c05110c43ef77714bb8c563d70839",
+      "wgrany_sha256": "99dba077d8b951cf838569a0c5f3f139ad707b8e2581199cea732a3d7066998c",
+      "poprzednie": [
+        {
+          "obraz": "74923478755444",
+          "decal": "83127402244583",
+          "wgrany_sha256": "63cd7808a6b170278e7870ce4709653d621c05110c43ef77714bb8c563d70839",
+          "moderacja": "Approved",
+          "wgrano": "2026-12-02 21:53"
+        }
+      ],
+      "obraz": "133909161707738",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_targowy_zbroja": {
       "klucz": "Zestaw_Wojownik2_Klata",
@@ -150,7 +168,7 @@
       "wgrany_sha256": "b4d12831de70405d8156d828567e9e8afb5fd40abafebeb832fbc4af4811e22f",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_targowy_rekawice": {
       "klucz": "Zestaw_Wojownik2_Rekawice",
@@ -169,7 +187,7 @@
       "wgrany_sha256": "0e5373457f829b64eb5e153ac4255dc6fdddf42131d7d7c38d08c81cd5315636",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_targowy_pas": {
       "klucz": "Zestaw_Wojownik2_Pas",
@@ -188,7 +206,7 @@
       "wgrany_sha256": "1f02a497aa42de9f39d1b727dc4f520d3349799d9d8e319ab973ba81ef8c4e34",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_targowy_buty": {
       "klucz": "Zestaw_Wojownik2_Buty",
@@ -207,7 +225,7 @@
       "wgrany_sha256": "461a4f0b21552f4664b0c2bf0b86607a29b414804e26e41686f76ca7d9ca3dc1",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_targowy_miecz": {
       "klucz": "Zestaw_Wojownik2_Bron",
@@ -226,7 +244,7 @@
       "wgrany_sha256": "b370e3824008df729dd3433b076c5e60f98419e4fee9a7821290e90f7a46d528",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_kuchenny_helm": {
       "klucz": "Zestaw_Wojownik3_Helm",
@@ -234,18 +252,27 @@
       "klasa": "wojownik",
       "zestaw": "kuchenny",
       "plik": "assets/processed/ZestawyIkony/Zestaw_Wojownik3_Helm.png",
-      "sha256": "3a505a05304896d02d94ea89ffd08c8e81f1a4de3075b7b0c8df4e3094773f2b",
+      "sha256": "0deb69bf993b92f2c01a7cc9ba71b72d94f0c7140dd474599674a1829ea5519c",
       "render": "swiat/postacie/wynik/pula_wojownika_kuchenny/ekwipunek/ikony/kot_rycerz_kuchenny_helm_ikona.png",
-      "operacja": "8be05f40-0e3e-49bd-9293-3b17c63f4164",
-      "operacja_sha256": "3a505a05304896d02d94ea89ffd08c8e81f1a4de3075b7b0c8df4e3094773f2b",
-      "wgrano": "2026-12-02 21:54",
-      "decal": "133983572076959",
+      "operacja": "b8eb1d09-f0d5-4d05-ab71-1835af4fdcbd",
+      "operacja_sha256": "0deb69bf993b92f2c01a7cc9ba71b72d94f0c7140dd474599674a1829ea5519c",
+      "wgrano": "2026-12-03 05:41",
+      "decal": "138129275286802",
       "moderacja_decal": "Approved",
-      "obraz": "117375112037697",
-      "wgrany_sha256": "3a505a05304896d02d94ea89ffd08c8e81f1a4de3075b7b0c8df4e3094773f2b",
+      "wgrany_sha256": "0deb69bf993b92f2c01a7cc9ba71b72d94f0c7140dd474599674a1829ea5519c",
+      "poprzednie": [
+        {
+          "obraz": "117375112037697",
+          "decal": "133983572076959",
+          "wgrany_sha256": "3a505a05304896d02d94ea89ffd08c8e81f1a4de3075b7b0c8df4e3094773f2b",
+          "moderacja": "Approved",
+          "wgrano": "2026-12-02 21:54"
+        }
+      ],
+      "obraz": "83551247747979",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_kuchenny_zbroja": {
       "klucz": "Zestaw_Wojownik3_Klata",
@@ -264,7 +291,7 @@
       "wgrany_sha256": "08f9df52eff6892baba8a5edb605e92a80bcc95ed7e056d6457f954d07bba9cd",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_kuchenny_rekawice": {
       "klucz": "Zestaw_Wojownik3_Rekawice",
@@ -283,7 +310,7 @@
       "wgrany_sha256": "3f60e0b250f379dd68c3fed9dcad59ecba14fa8c009c8044f76125666b4c0c79",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_kuchenny_pas": {
       "klucz": "Zestaw_Wojownik3_Pas",
@@ -302,7 +329,7 @@
       "wgrany_sha256": "c658815b50e447c6a55c16b50aafd095298204187386fea779e3ea0deacb5041",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_kuchenny_buty": {
       "klucz": "Zestaw_Wojownik3_Buty",
@@ -321,7 +348,7 @@
       "wgrany_sha256": "619ce4ca7db6b5cdd80d315c180e5f59364f8aac90e115024d3a727b5cfdb3a5",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_kuchenny_miecz": {
       "klucz": "Zestaw_Wojownik3_Bron",
@@ -340,7 +367,7 @@
       "wgrany_sha256": "4c9c6148e564d29b192a9d73e8e50bf5e1faf6d050345ccdd4eb5f6e8569c822",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_mleczarz_helm": {
       "klucz": "Zestaw_Wojownik4_Helm",
@@ -348,18 +375,27 @@
       "klasa": "wojownik",
       "zestaw": "mleczarz",
       "plik": "assets/processed/ZestawyIkony/Zestaw_Wojownik4_Helm.png",
-      "sha256": "b822e5f50a7640f5cf7d1e6e3ba2a9edde1af23451528198e81bc5dc4e83c9e0",
+      "sha256": "74704431276d93e30f41db5ecdded3ce5acd242a6ec7d986338e0c25fd84b1ae",
       "render": "swiat/postacie/wynik/pula_wojownika_mleczarz/ekwipunek/ikony/kot_rycerz_mleczarz_helm_ikona.png",
-      "operacja": "0be6a2cb-006b-417a-b9fd-f32bb4150e6b",
-      "operacja_sha256": "b822e5f50a7640f5cf7d1e6e3ba2a9edde1af23451528198e81bc5dc4e83c9e0",
-      "wgrano": "2026-12-02 21:54",
-      "decal": "81123267409033",
+      "operacja": "43d112d5-0d5b-43b6-9a14-cacbe5458802",
+      "operacja_sha256": "74704431276d93e30f41db5ecdded3ce5acd242a6ec7d986338e0c25fd84b1ae",
+      "wgrano": "2026-12-03 05:41",
+      "decal": "103953825481112",
       "moderacja_decal": "Approved",
-      "obraz": "107334633565203",
-      "wgrany_sha256": "b822e5f50a7640f5cf7d1e6e3ba2a9edde1af23451528198e81bc5dc4e83c9e0",
+      "wgrany_sha256": "74704431276d93e30f41db5ecdded3ce5acd242a6ec7d986338e0c25fd84b1ae",
+      "poprzednie": [
+        {
+          "obraz": "107334633565203",
+          "decal": "81123267409033",
+          "wgrany_sha256": "b822e5f50a7640f5cf7d1e6e3ba2a9edde1af23451528198e81bc5dc4e83c9e0",
+          "moderacja": "Approved",
+          "wgrano": "2026-12-02 21:54"
+        }
+      ],
+      "obraz": "83344888529559",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_mleczarz_zbroja": {
       "klucz": "Zestaw_Wojownik4_Klata",
@@ -378,7 +414,7 @@
       "wgrany_sha256": "32702d9609e43e1094ba843508276e0c4dd3bcc1bb78ff9ab2a74e7fbe53c92d",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_mleczarz_rekawice": {
       "klucz": "Zestaw_Wojownik4_Rekawice",
@@ -397,7 +433,7 @@
       "wgrany_sha256": "0fe4b3d279332fccb8d430830d15f02013e68221f6578519700dc97ae6b6aed3",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_mleczarz_pas": {
       "klucz": "Zestaw_Wojownik4_Pas",
@@ -416,7 +452,7 @@
       "wgrany_sha256": "b48dea0809ebb6ae5553159967a641211b5a17075e8d562920156914742a2038",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_mleczarz_buty": {
       "klucz": "Zestaw_Wojownik4_Buty",
@@ -435,7 +471,7 @@
       "wgrany_sha256": "c0c446c3378fbc7be0f5a61965b2f8594f3a9ea14af0fe218a9ef0b55cec14c8",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_mleczarz_miecz": {
       "klucz": "Zestaw_Wojownik4_Bron",
@@ -454,7 +490,7 @@
       "wgrany_sha256": "307735d771508b82165d39d50203e54533df7f21dc82f072cf13b2499a044aa8",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_giermek_helm": {
       "klucz": "Zestaw_Wojownik5_Helm",
@@ -462,18 +498,27 @@
       "klasa": "wojownik",
       "zestaw": "giermek",
       "plik": "assets/processed/ZestawyIkony/Zestaw_Wojownik5_Helm.png",
-      "sha256": "cac61291c2c04b874769de01790e004d71f55802355a87814a502b7758fab307",
+      "sha256": "95a5c8b13f6b7937e53e2dd1d7210d5d7ab07ad9432d4a54448752b55347af5f",
       "render": "swiat/postacie/wynik/pula_wojownika_giermek/ekwipunek/ikony/kot_rycerz_giermek_helm_ikona.png",
-      "operacja": "e1f686b8-b033-45f1-823d-fb3af10357d4",
-      "operacja_sha256": "cac61291c2c04b874769de01790e004d71f55802355a87814a502b7758fab307",
-      "wgrano": "2026-12-02 21:54",
-      "decal": "116245169793157",
+      "operacja": "4b7dccdf-3e19-4e61-8ec6-6fd623839a8a",
+      "operacja_sha256": "95a5c8b13f6b7937e53e2dd1d7210d5d7ab07ad9432d4a54448752b55347af5f",
+      "wgrano": "2026-12-03 05:41",
+      "decal": "111878653811722",
       "moderacja_decal": "Approved",
-      "obraz": "134622685415934",
-      "wgrany_sha256": "cac61291c2c04b874769de01790e004d71f55802355a87814a502b7758fab307",
+      "wgrany_sha256": "95a5c8b13f6b7937e53e2dd1d7210d5d7ab07ad9432d4a54448752b55347af5f",
+      "poprzednie": [
+        {
+          "obraz": "134622685415934",
+          "decal": "116245169793157",
+          "wgrany_sha256": "cac61291c2c04b874769de01790e004d71f55802355a87814a502b7758fab307",
+          "moderacja": "Approved",
+          "wgrano": "2026-12-02 21:54"
+        }
+      ],
+      "obraz": "72843024744628",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_giermek_zbroja": {
       "klucz": "Zestaw_Wojownik5_Klata",
@@ -492,7 +537,7 @@
       "wgrany_sha256": "e4030649ac37e19b70b4487eb6c566d5dd9be3418cdd0f23554e6addebb8e712",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_giermek_rekawice": {
       "klucz": "Zestaw_Wojownik5_Rekawice",
@@ -511,7 +556,7 @@
       "wgrany_sha256": "5fc098dafdae9d5c8d6f5b89a83db31387d280d2141963c7376838e9e539d3dc",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_giermek_pas": {
       "klucz": "Zestaw_Wojownik5_Pas",
@@ -530,7 +575,7 @@
       "wgrany_sha256": "a11a4e5c4a64c1ff151dd8490715523a2c67d5becc5cf709647610d0730c1481",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_giermek_buty": {
       "klucz": "Zestaw_Wojownik5_Buty",
@@ -549,7 +594,7 @@
       "wgrany_sha256": "42fadd8b658a99598ba81108fa0774917750ee1e68c9965955ff2ba4490c6e9a",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     },
     "kot_rycerz_giermek_miecz": {
       "klucz": "Zestaw_Wojownik5_Bron",
@@ -568,7 +613,7 @@
       "wgrany_sha256": "677783d4433bad3041dd8cf92ad416528af401f5cacb3222cab03b04a8f91444",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-12-02 21:55"
+      "moderacja_sprawdzona": "2026-12-03 05:43"
     }
   },
   "opis": "Ikony mieczy i zbroi Wojownika (pula Lv 1–10): rendery z Blendera po obróbce, wgrane do Roblox. Klucz = id przedmiotu. Rejestr pisze swiat/postacie/pula_wojownika_ikony.py — nie edytować ręcznie. Nazwy to propozycja, nie kanon.",
