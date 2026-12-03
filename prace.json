@@ -2,20 +2,33 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T05:27:08+01:00",
+ "aktualizacja": "2026-12-03T05:31:39+01:00",
  "prace": [
   {
    "id": "helmy-detal",
    "tytul": "Hełmy Wojownika na kocie bardziej szczegółowe (mniej kwadratowe)",
    "stan": "w_toku",
-   "etap": "hełmy przerobione, kontrole i przebudowa w Blenderze",
+   "etap": "ikony hełmów: obróbka i wgranie",
    "start": "2026-12-03T04:59:08+01:00",
    "koniec_szacowany": "2026-12-03T07:59:08+01:00",
-   "aktualizacja": "2026-12-03T05:19:16+01:00",
+   "aktualizacja": "2026-12-03T05:28:46+01:00",
    "obszary": [
     "swiat/postacie/pula_wojownika*.py",
     "swiat/stroje_proba/**",
     "studio:StrojeProba"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "przebudowa-pula_wojownika_targowy",
+   "tytul": "Przebudowa modelu pula_wojownika_targowy",
+   "stan": "w_toku",
+   "start": "2026-12-03T05:31:39+01:00",
+   "koniec_szacowany": "2026-12-03T05:51:39+01:00",
+   "aktualizacja": "2026-12-03T05:31:39+01:00",
+   "obszary": [
+    "model:pula_wojownika_targowy"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
