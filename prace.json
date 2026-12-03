@@ -2,20 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T19:58:09+01:00",
- "prace": [
-  {
-   "id": "arkusz-wszystkiego",
-   "tytul": "Arkusz wszystkich modeli ekwipunku",
-   "stan": "w_toku",
-   "start": "2026-12-03T19:58:09+01:00",
-   "koniec_szacowany": "2026-12-03T20:38:09+01:00",
-   "aktualizacja": "2026-12-03T19:58:09+01:00",
-   "obszary": [
-    "swiat/postacie/wynik/_zestawienie"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-03T20:07:35+01:00",
+ "prace": []
 }
