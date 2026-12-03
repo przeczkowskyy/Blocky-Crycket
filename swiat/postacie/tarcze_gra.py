@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""TARCZE WOJOWNIKA W GRZE — dane przedmiotów (slot OffHand) z wynik/bronie_gladkie/tarcze_wdrozenie.json (modele:
+bronie_gladkie_tarcze.py, 10 tarcz: Bagno, Dżungla, epicka, dwie legendy, Unique). Status: propozycja; LICZBY ROBOCZE
+(Karol 3.12.2026: „ceny i statystyki robocze, w skali epickich i legend”; premie, nazwy i ceny do decyzji ludzi).
+
+Czyta: bronie_klas_roblox.py (wgranie GLB, akcesoria w BronieKlas: zaczep LeftGripAttachment, części Swiec_*, efekty),
+bronie_klas_sklep.py (katalog kowala i Unique), swiat/stroje_proba/dane.py (przymierzalnia, przez katalogi).
+
+Wpis katalogu: slot OffHand, klasa wojownik, chwyt „tarcza” (lewa łapa), kot = (zaczep, pos, rot) z tarcze_wdrozenie.json
+(układ biblioteki postaci, jak korekta chwytu broni), pula krainy jak bronie setów, kuźnia bierze je z puli swojej krainy
+(klasa × slot × kraina). Unique (Skrzydło Smoka Burzy) nie jest sprzedawana ani wykuwana — osobny katalog Unique.
+"""
+import json
+import os
+import sys
+
+sys.dont_write_bytecode = True
+TU = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(TU))
+WYNIK = os.path.join(TU, "wynik", "bronie_gladkie")
+WDROZENIE = os.path.join(WYNIK, "tarcze_wdrozenie.json")
+POLA_UNIQUE = "Unique (wspólna dla wszystkich krain)"
+PULE = {"bagno": "Bagno, Lv 11-20", "dzungla": "Dżungla, Lv 21-30"}
+# rzadkość tarczy z notatki sejfu → rzadkość pola „rzadkosc” katalogów (jak bronie setów: zwykły / epicki / legendary / unique)
+RZADKOSC = {"rzadka": "zwykly", "epicka": "epicki", "legendarna": "legendary", "unique": "unique"}
+# LICZBY ROBOCZE: klucz wdrożenia -> (wymagany poziom, cena w Rybkach, baza +0, krok za ulepszenie). Poziomy jak broń tego
+# samego setu (Bagno 11 / 13 / 15, epicka 18, legenda 20; Dżungla 21 / 23 / 25, legenda 30), cena ok. 3/4 ceny broni setu;
+# Kondycja i blok tarczy (ułamek 0–0,1) rosną z poziomem; Unique poza łańcuchem, mocniejsza od legend.
+LICZBY = {
+    "kolo_ratunkowe": (11, 600, {"Constitution": 2, "tarcza": 0.04}, {"tarcza": 0.01}),
+    "kapelusz_muchomora": (13, 750, {"Constitution": 3, "tarcza": 0.05}, {"tarcza": 0.01}),
+    "packa_na_muchy": (15, 900, {"Constitution": 3, "tarcza": 0.06}, {"tarcza": 0.01}),
+    "pancerz_klodoklapa": (18, 1300, {"Constitution": 4, "tarcza": 0.07}, {"Constitution": 1, "tarcza": 0.01}),
+    "muszla_przyplywu": (20, 1700, {"Constitution": 5, "tarcza": 0.08}, {"Constitution": 1, "tarcza": 0.01}),
+    "parasol_plazowy": (21, 1400, {"Constitution": 5, "tarcza": 0.06}, {"tarcza": 0.01}),
+    "plaster_ananasa": (23, 1600, {"Constitution": 5, "tarcza": 0.07}, {"tarcza": 0.01}),
+    "kolo_sterowe": (25, 1800, {"Constitution": 6, "tarcza": 0.07}, {"tarcza": 0.01}),
+    "zwiniety_pancernik": (30, 3000, {"Constitution": 8, "tarcza": 0.09}, {"Constitution": 1, "tarcza": 0.01}),
+    "skrzydlo_smoka": (30, 0, {"Constitution": 10, "tarcza": 0.1}, {"Constitution": 1, "tarcza": 0.01}),
+}
+
+
+# PRZESUNIĘCIE tarczy w układzie MODELU tarczy (x, y, z: y wzdłuż przedramienia ku łokciu, z = na zewnątrz): ujemne y = ku
+# nadgarstkowi, dodatnie z = od przedramienia. Dobrane kontrolą klatek (tarcze_chwyt.py kontrola, 3.12.2026): przy samym
+# chwycie z bronie_gladkie_tarcze.py tarcza wchodziła o 0,08 st w czapkę/głowę w klipach z uniesioną lewą łapą (wiwat, unik,
+# ciosy specjalne atak_mlot, miazdzacy_cios, kamienna_skora). Jedno przesunięcie na stałe (bez przełączania w klipach) —
+# w żadnym klipie nie wchodzi w ciało (≥ +0,0), idle/chód/atak z zapasem ≥ 0,3, ziemia ≥ 0. Zmienia tylko `pos` kota.
+PRZESUNIECIE_DOM = (0.0, -0.15, 0.30)
+PRZESUNIECIE = {"skrzydlo_smoka": (0.0, -0.15, 0.38), "muszla_przyplywu": (0.0, -0.02, 0.40)}
+
+
+def pos_z_przesunieciem(pos, rot, d):
+    """pos + R(rot)·d: przesunięcie d w układzie modelu tarczy jako zmiana pos w układzie zaczepu (obrót rot bez zmian)."""
+    from swiat.postacie.biblioteka.postac import macierz_obrotu
+    R = macierz_obrotu(*rot)
+    return [round(float(pos[i] + sum(R[i][j] * d[j] for j in range(3))), 4) for i in range(3)]
+
+
+def _json(p):
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def tarcze_do_gry(tylko=None):
+    """Tarcze z modelem (GLB) gotowe do gry: lista słowników {id, klucz, nazwa, zestaw, klasa, kraina, rzadkosc,
+    rzadkosc_zrodlo, glb, efekty_json, efekty, kot, poziom, cena, baza, krok, pula, miecz_zestawu, ikona_plik}."""
+    if not os.path.isfile(WDROZENIE):
+        return []
+    wynik = []
+    for klucz, w in _json(WDROZENIE).items():
+        if klucz not in LICZBY:
+            continue
+        glb = os.path.join(REPO, w["glb"])
+        if not os.path.isfile(glb) or (tylko and w["id"] not in tylko):
+            continue
+        ef = _json(os.path.join(REPO, w["efekty_json"])) if w.get("efekty_json") else None
+        c = w["chwyt"]
+        d = PRZESUNIECIE.get(klucz, PRZESUNIECIE_DOM)
+        poziom, cena, baza, krok = LICZBY[klucz]
+        wynik.append({
+            "id": w["id"], "klucz": klucz, "nazwa": w["nazwa"], "zestaw": w["zestaw"], "klasa": w["klasa"],
+            "kraina": w.get("kraina"), "rzadkosc": RZADKOSC[w["rzadkosc"]], "rzadkosc_zrodlo": w["rzadkosc"],
+            "glb": glb, "efekty_json": os.path.join(REPO, w["efekty_json"]) if w.get("efekty_json") else None,
+            "efekty": ef, "kot": {"zaczep": c["zaczep"], "pos": pos_z_przesunieciem(c["pos"], c["rot"], d), "rot": list(c["rot"])},
+            "przesuniecie": list(d),
+            "poziom": poziom, "cena": cena, "baza": dict(baza), "krok": dict(krok),
+            "pula": PULE[w["kraina"]] if w.get("kraina") else POLA_UNIQUE, "miecz_zestawu": w.get("miecz_zestawu"),
+            "ikona_plik": w["ikona"]})
+    return wynik
+
+
+def main():
+    for s in (sys.stdout, sys.stderr):
+        if hasattr(s, "reconfigure"):
+            s.reconfigure(encoding="utf-8")
+    for t in tarcze_do_gry():
+        print("%-28s %-10s %-10s Lv %-2d %5d Rybek  %s  efekty: %s" % (
+            t["id"], t["kraina"] or "unique", t["rzadkosc"], t["poziom"], t["cena"], t["baza"],
+            (t["efekty"] or {}).get("efekty", "-")))
+
+
+if __name__ == "__main__":
+    main()

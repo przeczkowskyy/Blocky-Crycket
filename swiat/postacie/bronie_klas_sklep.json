@@ -1985,7 +1985,7 @@
    "chwyt": "drzewce",
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
-   "ikona_roblox": null,
+   "ikona_roblox": "rbxassetid://111716705929837",
    "rodzaj": "kostur",
    "kot": {
     "zaczep": "KosturAttachment",
@@ -2041,7 +2041,7 @@
    "chwyt": "luk",
    "lapa": "lewa",
    "zaczep": "LeftGripAttachment",
-   "ikona_roblox": null,
+   "ikona_roblox": "rbxassetid://95255994129198",
    "rodzaj": "luk",
    "kot": {
     "zaczep": "LeftGripAttachment",
@@ -2097,7 +2097,7 @@
    "chwyt": "drzewce",
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
-   "ikona_roblox": null,
+   "ikona_roblox": "rbxassetid://96214612123172",
    "rodzaj": "berlo",
    "kot": {
     "zaczep": "KosturAttachment",
@@ -2153,7 +2153,7 @@
    "chwyt": "miecz",
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
-   "ikona_roblox": null,
+   "ikona_roblox": "rbxassetid://74326997345861",
    "rodzaj": "szabla",
    "kot": {
     "zaczep": "KosturAttachment",
@@ -2209,7 +2209,7 @@
    "chwyt": "luk",
    "lapa": "lewa",
    "zaczep": "LeftGripAttachment",
-   "ikona_roblox": null,
+   "ikona_roblox": "rbxassetid://116672786450974",
    "rodzaj": "luk",
    "kot": {
     "zaczep": "LeftGripAttachment",
@@ -2265,7 +2265,7 @@
    "chwyt": "miecz",
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
-   "ikona_roblox": null,
+   "ikona_roblox": "rbxassetid://88225851621591",
    "rodzaj": "mlot",
    "kot": {
     "zaczep": "KosturAttachment",
@@ -2278,6 +2278,497 @@
      -90.0,
      20.0,
      0.0
+    ]
+   },
+   "rzadkosc": "legendary",
+   "set": "Pancernik Ruin",
+   "kraina": "dzungla",
+   "efekty": "puls,krytyk"
+  },
+  {
+   "id": "tarcza_kolo_ratunkowe",
+   "nazwa": "Koło Ratunkowe",
+   "opis": "tarcza setu Flisak (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 2,
+    "tarcza": 0.04
+   },
+   "krok": {
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_kolo_ratunkowe_ikona.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "tarcza_kolo_ratunkowe",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://109967422408964",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Flisak",
+   "kraina": "bagno"
+  },
+  {
+   "id": "tarcza_kapelusz_muchomora",
+   "nazwa": "Kapelusz Muchomora",
+   "opis": "tarcza setu Rycerz Muchomor (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 750,
+   "poziom": 13,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 3,
+    "tarcza": 0.05
+   },
+   "krok": {
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_kapelusz_muchomora_ikona.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "tarcza_kapelusz_muchomora",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://100953875185909",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Rycerz Muchomor",
+   "kraina": "bagno"
+  },
+  {
+   "id": "tarcza_packa_na_muchy",
+   "nazwa": "Wielka Packa na Muchy",
+   "opis": "tarcza setu Komarnik (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 15,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 3,
+    "tarcza": 0.06
+   },
+   "krok": {
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_packa_na_muchy_ikona.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "tarcza_packa_na_muchy",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://81221437771537",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Komarnik",
+   "kraina": "bagno"
+  },
+  {
+   "id": "tarcza_pancerz_klodoklapa",
+   "nazwa": "Tarcza z Pancerza Kłodokłapa",
+   "opis": "tarcza setu Pancerz Kłodokłapa (epicka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 1300,
+   "poziom": 18,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 4,
+    "tarcza": 0.07
+   },
+   "krok": {
+    "Constitution": 1,
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_pancerz_klodoklapa_ikona.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "tarcza_pancerz_klodoklapa",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://83674522778272",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "epicki",
+   "set": "Pancerz Kłodokłapa",
+   "kraina": "bagno"
+  },
+  {
+   "id": "tarcza_muszla_przyplywu",
+   "nazwa": "Muszla Przypływu",
+   "opis": "tarcza setu Król Topieli (legendarna): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 1700,
+   "poziom": 20,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 5,
+    "tarcza": 0.08
+   },
+   "krok": {
+    "Constitution": 1,
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_muszla_przyplywu_ikona.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "tarcza_muszla_przyplywu",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://90844639567320",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.156,
+     -0.3345,
+     0.2356
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "legendary",
+   "set": "Król Topieli",
+   "kraina": "bagno",
+   "efekty": "aura,puls,krytyk"
+  },
+  {
+   "id": "tarcza_parasol_plazowy",
+   "nazwa": "Parasol Plażowy",
+   "opis": "tarcza setu Turysta z Maczetą (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 1400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 5,
+    "tarcza": 0.06
+   },
+   "krok": {
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_parasol_plazowy_ikona.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "tarcza_parasol_plazowy",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://85102310828535",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Turysta z Maczetą",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "tarcza_plaster_ananasa",
+   "nazwa": "Plaster Ananasa",
+   "opis": "tarcza setu Ananasowy Rycerz (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 1600,
+   "poziom": 23,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 5,
+    "tarcza": 0.07
+   },
+   "krok": {
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_plaster_ananasa_ikona.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "tarcza_plaster_ananasa",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://115684515434168",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Ananasowy Rycerz",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "tarcza_kolo_sterowe",
+   "nazwa": "Koło Sterowe",
+   "opis": "tarcza setu Papuzi Pirat (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 1800,
+   "poziom": 25,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 6,
+    "tarcza": 0.07
+   },
+   "krok": {
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_kolo_sterowe_ikona.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "tarcza_kolo_sterowe",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://105185378092680",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Papuzi Pirat",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "tarcza_zwiniety_pancernik",
+   "nazwa": "Zwinięty Pancernik",
+   "opis": "tarcza setu Pancernik Ruin (legendarna): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 3000,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 8,
+    "tarcza": 0.09
+   },
+   "krok": {
+    "Constitution": 1,
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_pancernik_ikona.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "tarcza_zwiniety_pancernik",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://83051618119419",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
     ]
    },
    "rzadkosc": "legendary",

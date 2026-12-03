@@ -10,6 +10,10 @@ ReplicatedStorage/BronieKlas z gotowymi akcesoriami (Accessory: Handle + zaczep 
     python -B swiat/postacie/bronie_klas_roblox.py sprawdz     # tylko odczyt: co jest w kontenerze
     (--studio <studio_id>, gdy otwartych jest kilka okien Studio; --tylko id1,id2 — wybrane bronie)
 
+Tarcze Wojownika (3.12.2026, tarcze_gra.py): akcesoria slotu OffHand z zaczepem LeftGripAttachment (Chwyt = „tarcza”), legendy
+i Unique z częściami Swiec_* i efektami; korekta chwytu kota w atrybutach KotZaczep, KotPos, KotRot (świat: KotRasySwiatClient).
+Ikony 2D legend, Unique i tarcz: rejestr bronie_efekty_ikony.json (atrybut Ikona).
+
 Pliki: swiat/postacie/wynik/bronie_klas/przedmioty/<id>.glb (przebuduj.py bronie_klas) — folder wyników postaci
 jest zatwierdzony w Studio do wgrywania; gdy Studio odrzuci plik, skrypt przerywa (nie szuka innego folderu).
 Wgrywanie: konto osoby zalogowanej w Studio (MCP open_cloud_invoke), zgoda Karola z 14.11.2026 — modele i materiały
@@ -415,6 +419,7 @@ def bronie(tylko=None):
     # bronie setów Bagna i Dżungli (3.12.2026): modele z bronie_<kraina>.py, ikona z UI, ten sam kontener
     from swiat.postacie import bronie_setow as BS
     ikony = BS.ikony_roblox()
+    ikony_efektow = ikony                                 # (rejestr ikon legend, Unique i tarcz scala ikony_roblox)
     for s in BS.bronie_do_gry():
         if tylko and s["id"] not in tylko:
             continue
@@ -441,6 +446,25 @@ def bronie(tylko=None):
                       "ikona": g.get("ikona_roblox") or "", "glowna": g.get("glowna") or e["id"], "efekty": d,
                       "dodatki": {"Rodzaj": g["rodzaj"], "Rzadkosc": d["rzadkosc"], "Kraina": g.get("kraina") or "",
                                   "Set": d.get("set") or ""}})
+    # tarcze Wojownika (3.12.2026, tarcze_gra.py): lewa łapa kota (LeftGripAttachment), jedna siatka albo siatka główna +
+    # Swiec_* z efektami (legendy i Unique); korekta chwytu kota w atrybutach (świat: KotRasySwiatClient kładzie tarczę
+    # bez danych strojów — te same liczby co w katalogu: zaczep, pos, rot w układzie biblioteki postaci)
+    from swiat.postacie import tarcze_gra as TG
+    for t in TG.tarcze_do_gry():
+        if tylko and t["id"] not in tylko:
+            continue
+        k = t["kot"]
+        w = {"id": t["id"], "nazwa": t["nazwa"], "klasa": t["klasa"], "chwyt": "tarcza", "klucz": None, "zestaw": False,
+             "glb": t["glb"], "lapa": "lewa", "zaczep": "LeftGripAttachment",
+             "zrodlo": "swiat/postacie/tarcze_gra.py (modele: bronie_gladkie_tarcze.py)",
+             "ikona": (ikony_efektow.get(t["id"]) or {}).get("obraz", ""),
+             "dodatki": {"Rodzaj": "tarcza", "Rzadkosc": t["rzadkosc"], "Kraina": t["kraina"] or "", "Set": t["zestaw"],
+                         "Slot": "OffHand", "KotZaczep": k["zaczep"],
+                         "KotPos": ",".join(repr(float(x)) for x in k["pos"]),
+                         "KotRot": ",".join(repr(float(x)) for x in k["rot"])}}
+        if t["efekty"]:
+            w["glowna"], w["efekty"] = t["id"], t["efekty"]
+        wynik.append(w)
     for b in wynik:                                       # cięciwa łuku poza siatką (3.12.2026)
         b["cieciwa"] = cieciwa_broni(b)
     return wynik

@@ -406,12 +406,18 @@ def rodzaje_broni():
     i chwyt walki rodzaju."""
     from swiat.postacie import kot_bronie as KB
     rodzaje = dict(KB.BRONIE)
-    katalog = os.path.join(REPO, "swiat", "postacie", "bronie_klas_sklep.json")
-    if os.path.isfile(katalog):
-        import json
-        with open(katalog, encoding="utf-8") as fk:
-            przedmioty = json.load(fk)["przedmioty"]
+    import json
+    przedmioty = []
+    # 3.12.2026: także bronie Unique (bronie_unique_sklep.json) — bez tego Miecz Gromu grał ruch broni startowej (młot)
+    for nazwa in ("bronie_klas_sklep.json", "bronie_unique_sklep.json"):
+        katalog = os.path.join(REPO, "swiat", "postacie", nazwa)
+        if os.path.isfile(katalog):
+            with open(katalog, encoding="utf-8") as fk:
+                przedmioty += json.load(fk)["przedmioty"]
+    if przedmioty:
         for p in przedmioty:
+            if p.get("slot") == "OffHand":
+                continue                     # tarcza (3.12.2026) nie jest bronią: bez rodzaju ruchu ataku
             rodzaje[p["id"]] = p.get("rodzaj") or KB.rodzaj(p["id"], p.get("nazwa"), p.get("chwyt"), p.get("klasa"))
     bledy = [r for r in list(rodzaje.values()) + list(KB.STARTOWE.values()) if r not in KB.RODZAJE]
     if bledy:

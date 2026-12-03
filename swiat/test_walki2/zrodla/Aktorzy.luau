@@ -363,9 +363,15 @@ local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: a
 	if type(ids) ~= "table" or not bronie then
 		return false
 	end
+	local ustawiono, maBron, maTarcze = false, false, false
 	for _, id in ids do
 		local prz = U.D.przedmioty[id]
 		local a = prz and prz.akcesorium
+		-- 3.12.2026: tarcza Wojownika (slot OffHand, lewa łapa kota) obok broni — po jednej z każdego slotu
+		local tarcza = prz ~= nil and prz.slot == "OffHand"
+		if a and ((tarcza and maTarcze) or (not tarcza and maBron)) then
+			continue
+		end
 		local wzorBroni = a and a.kot and bronie:FindFirstChild(a.nazwa)
 		local uchwyt = wzorBroni and wzorBroni:FindFirstChild("Handle")
 		local zaczepBroni = uchwyt and uchwyt:FindFirstChild(a.zaczep)
@@ -376,7 +382,7 @@ local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: a
 		end
 		local kosci = koscPoNazwie(model)
 		for _, g in model:GetChildren() do
-			if g:IsA("Model") then
+			if not tarcza and g:IsA("Model") then
 				local k = koscTrzymana(g, kosci)
 				if k and k.Name ~= "LeftHand" then
 					g:Destroy()
@@ -409,14 +415,20 @@ local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: a
 		w.C0 = c0
 		w.Parent = h
 		local g = Instance.new("Model")
-		g.Name = "Bron_" .. a.nazwa
+		g.Name = (if tarcza then "Tarcza_" else "Bron_") .. a.nazwa
 		h.Parent = g
 		g.Parent = model
-		model:SetAttribute("StrojBronie", 1)
-		model:SetAttribute("BronKowala", id)
-		return true
+		if tarcza then
+			maTarcze = true
+			model:SetAttribute("TarczaKowala", id)
+		else
+			maBron = true
+			model:SetAttribute("StrojBronie", 1)
+			model:SetAttribute("BronKowala", id)
+		end
+		ustawiono = true
 	end
-	return false
+	return ustawiono
 end
 
 -- zasięg brył wzdłuż osi `os` od punktu `o` (od, do)

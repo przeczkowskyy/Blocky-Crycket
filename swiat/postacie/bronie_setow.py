@@ -116,6 +116,9 @@ def ikony_roblox():
     for k, e in (_json(IKONY_SETOW).get("obrazy") or {}).items():     # rejestr tools/wgraj_obrazy.py
         if e.get("obraz"):
             wynik[k] = {"obraz": "rbxassetid://" + str(e["obraz"]), "moderacja": e.get("moderacja")}
+    # legendy, Unique i tarcze Wojownika (3.12.2026): klucz = id broni, rejestr bronie_efekty_ikony.json
+    from swiat.postacie import bronie_efekty_ikony as BEI
+    wynik.update(BEI.ikony_roblox())
     return wynik
 
 

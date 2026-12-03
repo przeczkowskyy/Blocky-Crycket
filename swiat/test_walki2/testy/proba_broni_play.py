@@ -68,6 +68,16 @@ WALKI = (
     ("B7", "zwiadowca", "zwiad_proca_z_galezi", "proca", "atak_proca", True),
 )
 PARTIE = {
+    # 3.12.2026: tarcze Wojownika (swiat/postacie/tarcze_gra.py) w lewej łapie kota obok miecza zestawu: zwykła, epicka,
+    # dwie legendy ze świeceniem (Bagno, Dżungla) i Unique z łukami elektrycznymi — jedna sesja Play
+    "tarcze": (
+        ("T1", "wojownik", "bagno_miecz_z_wiosla+tarcza_kolo_ratunkowe", "miecz", "atak", False),
+        ("T2", "wojownik", "bagno_zebata_szabla+tarcza_pancerz_klodoklapa", "szabla", "atak", False),
+        ("T3", "wojownik", "legenda_krol_topieli+tarcza_muszla_przyplywu", "szabla", "atak", False),
+        ("T4", "wojownik", "dzungla_ananasowy_miecz+tarcza_plaster_ananasa", "miecz", "atak", False),
+        ("T5", "wojownik", "legenda_pancernik+tarcza_zwiniety_pancernik", "mlot", "atak_mlot", False),
+        ("T6", "wojownik", "unique_smok+tarcza_skrzydlo_smoka", "miecz", "atak", False),
+    ),
     "bagno": (
         ("S1", "wojownik", "bagno_zebata_szabla", "szabla", "atak", False),
         ("S2", "wojownik", "bagno_komarza_szpada", "dzida", "atak_pchniecie", False),
@@ -348,6 +358,11 @@ def main():
         for kod, klasa, bron, rodzaj, klip, strzelana in walki:
             if tylko and kod not in tylko:
                 continue
+            # 3.12.2026 (partia „tarcze”): „broń+tarcza” = miecz zestawu w prawej łapie i tarcza w lewej (OffHand)
+            elementy = bron.split("+") if bron else []
+            tarcza = elementy[1] if len(elementy) > 1 else None
+            bron_napis = ",".join(elementy) if elementy else None
+            bron = elementy[0] if elementy else None
             try:
                 atr = "StrojProba_" + klasa
                 bo = sp.luau(KP + 'return tostring(k.Sygnaly.SterowanieKlienta:Invoke("bohater", "%s", "auto"))' % klasa)
@@ -355,11 +370,21 @@ def main():
                 # broń od kowala PO wyborze bohatera: kowal zdejmuje ze stroju przedmioty, których gracz nie ma
                 # (L.strojDoUstawienia), więc najpierw haczyk kowala „daj” (zapis próby wyłączony — prawdziwy profil
                 # nietknięty), potem atrybut stroju jak po założeniu u kowala
-                if bron:
+                niedane = []
+                for przedmiot in elementy:
                     daj = sp.luau(GRACZ + 'local r = workspace.KowalProba.Sygnaly.SterowanieSerwera:Invoke("daj", g, "%s") '
-                                  'return tostring(r and r.ok)' % bron, "Server")
-                    log("kowal daj %s: %s" % (bron, daj))
-                sp.luau(GRACZ + ('g:SetAttribute("%s", %s) return "ok"' % (atr, '"%s"' % bron if bron else "nil")), "Server")
+                                  'return tostring(r and r.ok)' % przedmiot, "Server")
+                    log("kowal daj %s: %s" % (przedmiot, daj))
+                    if daj != "true":
+                        niedane.append(przedmiot)
+                sp.luau(GRACZ + ('g:SetAttribute("%s", %s) return "ok"' % (atr, '"%s"' % bron_napis if bron_napis else "nil")),
+                        "Server")
+                if niedane:
+                    # Unique nie ma w katalogu kowala (nie są sprzedawane) — kowal zdejmuje je ze stroju; podgląd w świecie
+                    # i w walce czyta atrybut u KLIENTA, więc strój ustawiamy tam (jak swiat/efekty_broni/testy/proba_play.py)
+                    time.sleep(1.0)
+                    sp.luau('game:GetService("Players").LocalPlayer:SetAttribute("%s", "%s") return "ok"' % (atr, bron_napis),
+                            "Client")
                 time.sleep(0.5)
                 atr_po = sp.luau(GRACZ + 'return tostring(g:GetAttribute("%s"))' % atr, "Server")
                 proby, start = [], False
@@ -450,7 +475,13 @@ def main():
                                   and (bron is not None or rodzaj != "proca" or cw.get("gumaStartowej")))
                     if rodzaj == "proca":
                         start_ok = True
-                ok = (cieciwa_ok and start_ok and not w.get("brak") and "Tail" in kosci and "StaffPivot" in kosci
+                # tarcza (3.12.2026): dokładnie jedna grupa Tarcza_<id>, spawana do lewej dłoni (Handle z częściami Swiec_ idzie
+                # za nią własnym spawem), widoczna; kot nosi ją w klipach walki razem z mieczem
+                grupy_tarcz = [n for n in grupy if n.startswith("Tarcza_")]
+                spaw_tarczy = [x for x in (grupy.get("Tarcza_" + tarcza, {}).get("spaw") or []) if x in kosci] if tarcza else []
+                tarcza_ok = (tarcza is None) or (grupy_tarcz == ["Tarcza_" + tarcza] and spaw_tarczy == ["LeftHand"]
+                                                 and w.get("widoczne", 0) > 0)
+                ok = (tarcza_ok and cieciwa_ok and start_ok and not w.get("brak") and "Tail" in kosci and "StaffPivot" in kosci
                       and w.get("rodzajBroni") == rodzaj and len(bronie) == 1 and spaw == oczek_spaw
                       and (oczek_grupa is None or bronie[0] == oczek_grupa)
                       and (rodzaj != "luk" or "idle_luk" in nazwy)
@@ -464,7 +495,8 @@ def main():
                           "ZAGRANY" if atak_zagrany else "NIE ZAGRANY", nazwy, w.get("pociskiMax"), w.get("nazwyPociskow"),
                           w.get("probekZPociskiem"), w.get("pociskiNaKoniec"), style, w.get("przesuniecie") or 0,
                           kl.get("wynik"), serwer.get("ostatnia"), kl.get("many"), kl.get("paski"), kl.get("bledy"),
-                          ("; start strzały %s; cięciwa %s" % (ss, cw)) if a.partia == "lucznik" else ""),
+                          (("; start strzały %s; cięciwa %s" % (ss, cw)) if a.partia == "lucznik" else "")
+                          + (("; tarcza %s: grupy %s, spaw %s" % (tarcza, grupy_tarcz, spaw_tarczy)) if tarcza else "")),
                       {"probnik": {k: v for k, v in w.items() if k not in ("katy", "odBroni")}, "serwer": serwer,
                        "proby": proby, "zagrane": zagrane, "atrybut_przed_walka": atr_po})
             except Exception as e:  # noqa: BLE001
@@ -474,6 +506,27 @@ def main():
             except Exception:  # noqa: BLE001
                 pass
             time.sleep(3)
+        if a.partia == "tarcze" and not tylko:
+            # TS: kot w ŚWIECIE (KotRasySwiatClient, kopia kota w workspace.KotyRasSwiatLokalne) nosi tarczę na lewej łapie —
+            # strój jak po założeniu u kowala, klient przebudowuje kota sam (zmiana atrybutu StrojProba_wojownik)
+            try:
+                sp.luau(GRACZ + 'g:SetAttribute("StrojProba_wojownik", "bagno_miecz_z_wiosla,tarcza_kolo_ratunkowe") '
+                        'return "ok"', "Server")
+                sw = {}
+                for _ in range(8):
+                    time.sleep(1.5)
+                    sw = js('local H = game:GetService("HttpService") local f = workspace:FindFirstChild("KotyRasSwiatLokalne") '
+                            'local w = { folder = f ~= nil, modele = f and #f:GetChildren() or 0 } '
+                            'local m = f and f:FindFirstChildOfClass("Model") local t = m and m:FindFirstChild("Tarcza") '
+                            'w.tarcza = t ~= nil if t then local s = t:FindFirstChild("SpawTarczy") '
+                            'w.spaw = s and s.Part0 and s.Part0.Name w.widoczna = t.Transparency < 1 '
+                            'w.rozmiar = { t.Size.X, t.Size.Y, t.Size.Z } end return H:JSONEncode(w)')
+                    if sw.get("tarcza"):
+                        break
+                punkt("TS", bool(sw.get("tarcza")) and sw.get("spaw") == "LeftHand" and bool(sw.get("widoczna")),
+                      "świat: kot gracza z tarczą Koło Ratunkowe na lewej łapie: %s" % sw, sw)
+            except Exception as e:  # noqa: BLE001
+                punkt("TS", False, "świat: wyjątek %s" % str(e)[:300])
         # przywrócenie atrybutów gracza (broń od kowala, rasa) i znaczników lasu
         def lua(v):
             return '"%s"' % v if isinstance(v, str) else "nil"

@@ -88,7 +88,7 @@ class TestDanych(unittest.TestCase):
         # 3.12.2026: + 24 bronie setów Bagna i Dżungli (bronie_setow.py; stopnie bagno i dzungla, pule krain)
         self.assertEqual(len([i for i in pula if D["przedmioty"][i]["slot"] == "Weapon"]), 45)   # + 6 legend (3.12.2026)
         # 2.12.2026 (D-207 etap 3, część 2): + 25 zbroi Wojownika (pula_wojownika_sklep.json, po 5 na slot)
-        self.assertEqual(len(pula), 110)   # + 6 legend krain (3.12.2026)
+        self.assertEqual(len(pula), 119)   # + 6 legend krain i 9 tarcz Wojownika (3.12.2026)
         self.assertEqual(sorted({D["przedmioty"][i]["klasa"] for i in pula}), ["mag", "wojownik", "zwiadowca"])
         for k in ("mag", "zwiadowca", "wojownik"):
             bronie = [i for i in D["klasy"][k]["wszystkie"] if D["przedmioty"][i]["slot"] == "Weapon"
@@ -126,11 +126,30 @@ class TestDanych(unittest.TestCase):
         self.assertIn("zwiad_luk_tropiciela", zal)
         self.assertEqual(sum(1 for i in zal if P[i]["slot"] == "Weapon"), 1)
 
+    def test_1t_tarcze_wojownika(self):
+        """3.12.2026: 9 tarcz Wojownika krain (tarcze_gra.py; Unique poza kowalem) — slot OffHand w puli swojej krainy,
+        poziom, cena i moc rosną w obrębie slotu; wyższa tarcza zakłada się sama, niższa czeka; broń i tarcza nie
+        wypierają się nawzajem."""
+        P = D["przedmioty"]
+        tarcze = sorted((i for i, x in P.items() if x.get("pula") and x["slot"] == "OffHand"), key=lambda i: P[i]["poziom"])
+        self.assertEqual(len(tarcze), 9)
+        self.assertEqual({P[i]["klasa"] for i in tarcze}, {"wojownik"})
+        self.assertEqual([P[i]["stopien"] for i in tarcze], ["bagno"] * 5 + ["dzungla"] * 4)
+        lancuch = [i for i in tarcze if not i.endswith(("muszla_przyplywu", "zwiniety_pancernik"))]   # legendy poza łańcuchem
+        for a, b in zip(lancuch, lancuch[1:]):
+            self.assertGreater(P[b]["poziom"], P[a]["poziom"], b)
+            self.assertGreater(P[b]["cena"], P[a]["cena"], b)
+        self.assertTrue(all(i in D["klasy"]["wojownik"]["wszystkie"] for i in tarcze))
+        self.assertTrue(LK.czy_zalozyc(D, ["tarcza_kolo_ratunkowe"], "tarcza_packa_na_muchy"))
+        self.assertFalse(LK.czy_zalozyc(D, ["tarcza_packa_na_muchy"], "tarcza_kolo_ratunkowe"))
+        self.assertTrue(LK.czy_zalozyc(D, ["bagno_miecz_z_huby"], "tarcza_packa_na_muchy"))
+
     def test_1w_zbroje_wojownika(self):
         """2.12.2026 (D-207 etap 3, część 2): 25 zbroi Wojownika z puli (pula_wojownika_sklep.json) — po 5 na slot,
         Lv 1/3/5/7/10 jak miecze zestawów, cena i statystyki rosną; zakłada się wyższy poziom tego samego stopnia."""
         P = D["przedmioty"]
-        woj = [i for i, x in P.items() if x.get("pula") and x["klasa"] == "wojownik" and x["slot"] != "Weapon"]
+        woj = [i for i, x in P.items() if x.get("pula") and x["klasa"] == "wojownik"
+               and x["slot"] not in ("Weapon", "OffHand")]       # tarcze (OffHand, 3.12.2026): test_1t
         self.assertEqual(len(woj), 25)
         for slot in ("Helmet", "Chest", "Belt", "Gloves", "Boots"):
             wl = sorted((i for i in woj if P[i]["slot"] == slot), key=lambda i: P[i]["poziom"])
@@ -156,7 +175,7 @@ class TestDanych(unittest.TestCase):
         # 2.12.2026 (D-207 etap 3): + 5 mieczy Wojownika z puli Lv 1–10 (bronie_klas_sklep.json)
         # 2.12.2026 (D-207 etap 3, część 2): + 25 zbroi Wojownika z puli Lv 1–10 (pula_wojownika_sklep.json)
         # 3.12.2026: + 24 bronie setów Bagna i Dżungli (bronie_klas_sklep.json, bronie_setow.py)
-        self.assertEqual((len(D["przedmioty"]), len(D["czesci"])), (182, 8))   # + 6 legend krain (3.12.2026)
+        self.assertEqual((len(D["przedmioty"]), len(D["czesci"])), (191, 8))   # + 6 legend krain i 9 tarcz (3.12.2026)
         self.assertEqual(sorted(startowe), sorted(DANE.ustawienia()["przedmioty"]), "stopień startowy = ustawienia kowala")
         for k, Kl in D["klasy"].items():
             self.assertEqual(Kl["przedmioty"], [i for i in Kl["wszystkie"] if D["przedmioty"][i]["nrStopnia"] == 0], k)

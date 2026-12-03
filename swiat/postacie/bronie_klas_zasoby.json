@@ -333,9 +333,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 1
+      "Y180": 7
     },
-    "sprawdzono": "2026-12-03 16:00"
+    "sprawdzono": "2026-12-03 17:09"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -2081,6 +2081,246 @@
         -0.028,
         -0.875,
         0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_kolo_ratunkowe": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_kolo_ratunkowe.glb",
+    "sha256": "693acaef56cb99797142fe7c61631d2e29163f811441c40053fcba7de6829adc",
+    "czas": "2026-12-03 16:58",
+    "operacja": "8bb3f198-8e50-4505-953b-1e12e19fbc4a",
+    "asset": "117808430122801",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_kolo_ratunkowe",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.0355,
+        -0.2105,
+        0.1955
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_kapelusz_muchomora": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_kapelusz_muchomora.glb",
+    "sha256": "877e91acedabedbebaf1e0be6139505c3eaf132fee0564d7b0b203bbf9aee653",
+    "czas": "2026-12-03 16:59",
+    "operacja": "5eb28525-71ad-4d66-a6e6-71de804637ba",
+    "asset": "84783007822338",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_kapelusz_muchomora",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.3,
+        0.2455
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_packa_na_muchy": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_packa_na_muchy.glb",
+    "sha256": "2dddbeede56dce80e6d6d97a6cfb6d45873202a03d9178a0a434378420feb8e8",
+    "czas": "2026-12-03 16:59",
+    "operacja": "993278f0-893c-48d4-9180-9186ec082010",
+    "asset": "83535192646069",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_packa_na_muchy",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.1505,
+        0.1185
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_pancerz_klodoklapa": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_pancerz_klodoklapa.glb",
+    "sha256": "b7c98ac3a6e74f8b8c3b9e71fa643ad42705f7224ce01aa181a3365f2144af78",
+    "czas": "2026-12-03 16:59",
+    "operacja": "7c841635-071d-44b1-9cb7-01047c2f91b5",
+    "asset": "126304148558105",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_pancerz_klodoklapa",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.038,
+        -0.2975,
+        0.2145
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_muszla_przyplywu": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_muszla_przyplywu.glb",
+    "sha256": "56475609b133d1b52fbc35f550a8d1cc4083d9719a1a9737d12d307fab5ddf47",
+    "czas": "2026-12-03 16:59",
+    "operacja": "9f270429-de74-48c9-ba6a-2a361cb2994f",
+    "asset": "138507283848476",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_muszla_przyplywu",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.0005,
+        -0.2945,
+        0.187
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_parasol_plazowy": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_parasol_plazowy.glb",
+    "sha256": "743b09dca1b28871120504c7253d3f001f57b60216e720f6ec1c3e67ce84bcca",
+    "czas": "2026-12-03 16:59",
+    "operacja": "0340994b-bfb5-46d4-862c-4ef822eecee9",
+    "asset": "93547044750174",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_parasol_plazowy",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.058,
+        -0.2255,
+        0.2435
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_plaster_ananasa": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_plaster_ananasa.glb",
+    "sha256": "144c23c88a41a8adc379bdfe8bc86815968be6a891e07de37dac9d0adc71d48c",
+    "czas": "2026-12-03 16:59",
+    "operacja": "4422c14e-48b4-4992-911c-1d239bfa0f63",
+    "asset": "89669661351293",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_plaster_ananasa",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.3,
+        0.1295
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_kolo_sterowe": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_kolo_sterowe.glb",
+    "sha256": "762dfa678c31de724638c29d25739c901a2c3dbd6942273c2fc94a4a26beca2a",
+    "czas": "2026-12-03 17:00",
+    "operacja": "d7aa9bb0-1a80-427b-8932-3808992f7b15",
+    "asset": "93056404442734",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_kolo_sterowe",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.3,
+        0.1245
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_zwiniety_pancernik": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_pancernik.glb",
+    "sha256": "575f670958ee007bb1035a3f937d423c93499efd14a582c0123b3d2fa077fdb9",
+    "czas": "2026-12-03 17:00",
+    "operacja": "373baefd-04d4-43a1-beaa-af5c83bc1d24",
+    "asset": "94553102914394",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_zwiniety_pancernik",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.037,
+        -0.2785,
+        0.297
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_skrzydlo_smoka": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_skrzydlo_smoka.glb",
+    "sha256": "6537f21f0917f9bb0878452a79d5b5377b6b0ffc9fd124dbd7c117471fc106dc",
+    "czas": "2026-12-03 17:00",
+    "operacja": "cf1a59ee-5206-48b1-ac74-7615eea34101",
+    "asset": "81059995768321",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_skrzydlo_smoka",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.059,
+        -0.2785,
+        0.1085
       ],
       "rot": [
         0,

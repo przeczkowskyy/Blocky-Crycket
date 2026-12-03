@@ -1,0 +1,13 @@
+{
+ "id": "r-20261203-174556-30f4",
+ "tytul": "Tarcze na kocie i ikony legend, Unique i tarcz",
+ "opis_md": "**Kot-Wojownik nosi tarczę na lewej łapie, a legendy, Unique i tarcze mają ikony 2D do okien.**\n\n- **Tarcze (10):** Koło Ratunkowe, Kapelusz Muchomora, Wielka Packa na Muchy, Tarcza z Pancerza Kłodokłapa (epicka), Muszla Przypływu (legenda, świeci perła i woda), Parasol Plażowy, Plaster Ananasa, Koło Sterowe, Zwinięty Pancernik (legenda, świecą runy) i Skrzydło Smoka Burzy (Unique, łuki elektryczne). Modele wgrane do Roblox, akcesoria w `ReplicatedStorage/BronieKlas` (zaczep `LeftGripAttachment`).\n- **Gdzie je widać:** w przymierzalni (strój = broń + tarcza), w walce (aktor gracza: tarcza w lewej łapie obok miecza) i w świecie (kot gracza). U kowala 9 tarcz krain w puli Bagna i Dżungli (slot OffHand, Wojownik), więc kuźnia ma je w puli swojej krainy; Unique leży w osobnym katalogu jak inne Unique.\n- **Liczby robocze (do decyzji ludzi):** Bagno Lv 11 / 13 / 15 / 18 (epicka) / 20 (legenda), 600–1700 Rybek; Dżungla Lv 21 / 23 / 25 / 30 (legenda), 1400–3000 Rybek; Kondycja i blok tarczy rosną z poziomem, Unique poza łańcuchem (Lv 30, Kondycja 10, blok 0,10).\n- **Klipy z uniesioną łapą:** tarcza wchodziła o 0,08 st w czapkę przy wiwacie, uniku i ciosach specjalnych. Przesunąłem ją na stałe w stronę nadgarstka i na zewnątrz (0,15 / 0,3 st) — w żadnym klipie nie wchodzi w ciało, idle, chód i atak mają zapas ponad 0,3. Jedyny drobiazg: Muszla Przypływu w ataku młotem ok. −0,02 st (ma wysoki dolny brzeg, mocniejsze przesunięcie wbijało ją w ziemię).\n- **Ikony 2D (19):** 6 legend, 3 Unique i 10 tarcz — 512 px, wgrane do Roblox (wszystkie zatwierdzone), wpisane w `ikona_roblox` katalogów i atrybut `Ikona` akcesoriów.\n\n**Czego jeszcze nie widać w oknach:** okna Pawła (EQ, kuźnia, sklep) biorą ikonę przedmiotu z `Shared.Items` i `Shared.IkonyPrzedmiotow` — to jego pliki, nie ruszałem. Lista gotowych linii `id = \"rbxassetid://…\"` do wklejenia: `python -B swiat/postacie/bronie_efekty_ikony.py luau`. Kuźni w Studio nie przebudowywałem (dane w repozytorium są gotowe).\n\nSzczegóły: `swiat/postacie/tarcze_gra.py` (dane), `tarcze_chwyt.py` (kontrola klatek), `wynik/bronie_gladkie/tarcze_przesuniecie.json`.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T17:45:56+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

@@ -40,7 +40,7 @@
    "chwyt": "drzewce",
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
-   "ikona_roblox": null,
+   "ikona_roblox": "rbxassetid://121232220554907",
    "rodzaj": "kostur",
    "kot": {
     "zaczep": "KosturAttachment",
@@ -96,7 +96,7 @@
    "chwyt": "luk",
    "lapa": "lewa",
    "zaczep": "LeftGripAttachment",
-   "ikona_roblox": null,
+   "ikona_roblox": "rbxassetid://102873605806687",
    "rodzaj": "luk",
    "kot": {
     "zaczep": "LeftGripAttachment",
@@ -152,7 +152,7 @@
    "chwyt": "miecz",
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
-   "ikona_roblox": null,
+   "ikona_roblox": "rbxassetid://79951565305596",
    "rodzaj": "miecz",
    "kot": {
     "zaczep": "KosturAttachment",
@@ -171,6 +171,62 @@
    "set": "Smoczy Rycerz Burzy",
    "kraina": null,
    "efekty": "aura,luki,puls,smuga,krytyk,pryzmat,swiatlo"
+  },
+  {
+   "id": "tarcza_skrzydlo_smoka",
+   "nazwa": "Skrzydło Smoka Burzy",
+   "opis": "tarcza setu Smoczy Rycerz Burzy (unique): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "OffHand",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 10,
+    "tarcza": 0.1
+   },
+   "krok": {
+    "Constitution": 1,
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_skrzydlo_smoka_ikona.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "akcesorium": "tarcza_skrzydlo_smoka",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://75676347314669",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.1292,
+     -0.2771,
+     0.3509
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "unique",
+   "set": "Smoczy Rycerz Burzy",
+   "kraina": null,
+   "efekty": "aura,luki,puls,krytyk,pryzmat,swiatlo"
   }
  ]
 }

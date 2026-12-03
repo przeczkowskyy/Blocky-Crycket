@@ -25,6 +25,10 @@ stopni, a pula idzie według poziomu). Wpis ma te same pola co katalog sklepu (u
     epickie Bagna: bronie_setow_ikony.json), kot = korekta chwytu z wynik/bronie_<kraina>/ekwipunek.json, do tego
     rzadkosc (zwykly / epicki), set (nazwa setu z notatki — premii za komplet gra jeszcze nie liczy, zestaw = null)
     i kraina. Łuk Zwiadowcy jest bronią główną: slot Weapon, lewa łapa (jak łuki puli Lv 1–10).
+Tarcze Wojownika (3.12.2026, tarcze_gra.py): slot OffHand, chwyt „tarcza” (lewa łapa kota, LeftGripAttachment), rodzaj „tarcza”
+(nie ruch ataku), pula krainy i stopień krainy jak bronie setów; 9 tarcz krain (w tym dwie legendarne z efektami) w tym katalogu
+— kuźnia bierze je z puli klasa × slot OffHand × kraina — i Skrzydło Smoka Burzy (Unique) w katalogu Unique. Łańcuch kontroli
+„poziom, cena i moc rosną” liczony osobno dla slotu Weapon i OffHand.
 Stopień: pula Lv 1–10 leży w stopniu leśnym (nr 1) — kowal i okna liczą stopnie (zakładanie po kupnie, zakładki), a
 w jednym stopniu kolejność idzie według wymaganego poziomu.
 
@@ -214,15 +218,19 @@ def zbierz():
             wpis.update({"rzadkosc": s["rzadkosc"], "set": s["set"], "kraina": s["kraina"]})
         przedmioty.append(wpis)
     przedmioty += legendy(nr, staty, {p["id"] for p in przedmioty} | zajete, KB)
+    przedmioty += tarcze(nr, staty, {p["id"] for p in przedmioty} | zajete)
     for klasa in WAGA:
         # legendy (3.12.2026) leżą na szczycie puli swojej krainy — mocniejsze od pierwszych broni następnej
-        # krainy, więc poza łańcuchem; porównane osobno z epicką bronią swojej krainy (legendy())
-        wl = sorted((p for p in przedmioty if p["klasa"] == klasa and p.get("rzadkosc") != "legendary"),
-                    key=lambda p: p["poziom"])
-        for a, b in zip(wl, wl[1:]):
-            moc_a, moc_b = sum(a["baza"].values()), sum(b["baza"].values())
-            if not (b["poziom"] > a["poziom"] and b["cena"] > a["cena"] and moc_b > moc_a):
-                raise BladDanych("klasa %s: %s → %s — poziom, cena i statystyki mają rosnąć" % (klasa, a["id"], b["id"]))
+        # krainy, więc poza łańcuchem; porównane osobno z epicką bronią swojej krainy (legendy()). Tarcze (OffHand)
+        # mają własny łańcuch obok broni — poziom, cena i statystyki rosną w obrębie slotu
+        for slot in ("Weapon", "OffHand"):
+            wl = sorted((p for p in przedmioty if p["klasa"] == klasa and p["slot"] == slot
+                         and p.get("rzadkosc") != "legendary"), key=lambda p: p["poziom"])
+            for a, b in zip(wl, wl[1:]):
+                moc_a, moc_b = sum(a["baza"].values()), sum(b["baza"].values())
+                if not (b["poziom"] > a["poziom"] and b["cena"] > a["cena"] and moc_b > moc_a):
+                    raise BladDanych("klasa %s: %s → %s — poziom, cena i statystyki mają rosnąć" % (klasa, a["id"],
+                                                                                                 b["id"]))
     return {"opis": "Bronie Maga, Zwiadowcy i Wojownika (pula Lv 1-10, bronie setów Bagna i Dżungli i ich legendy) "
                     "jako przedmioty gry — drugi katalog obok "
                     "sklep_przedmioty.json, te same pola wpisu. WYGENEROWANE przez swiat/postacie/bronie_klas_sklep.py "
@@ -276,6 +284,61 @@ def legendy(nr, staty, zajete, KB):
     return wynik
 
 
+def _wpis_tarczy(t, nr, staty, stopien):
+    """Wpis katalogu dla tarczy Wojownika (tarcze_gra.py): slot OffHand, lewa łapa kota, kot = korekta chwytu."""
+    for k in list(t["baza"]) + list(t["krok"]):
+        if k not in staty:
+            raise BladDanych("tarcza %s: nieznana statystyka %s" % (t["id"], k))
+    if not os.path.isfile(t["ikona_plik"] if os.path.isabs(t["ikona_plik"]) else os.path.join(REPO, t["ikona_plik"])):
+        raise BladDanych("tarcza %s: brak ikony %s" % (t["id"], t["ikona_plik"]))
+    sprzedawana = bool(t["kraina"])
+    w = {
+        "id": t["id"], "nazwa": t["nazwa"],
+        "opis": "tarcza setu %s (%s): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze"
+                % (t["zestaw"], t["rzadkosc_zrodlo"]),
+        "klasa": t["klasa"], "stopien": stopien, "nr_stopnia": nr[stopien] if stopien else None, "slot": "OffHand",
+        "sprzedawany": sprzedawana, "cena": t["cena"], "poziom": t["poziom"], "podstawowy": False, "waga": WAGA[t["klasa"]],
+        "baza": t["baza"], "krok": t["krok"], "kategoria": "Weapons", "cialo": "dowolne", "klasy": [t["klasa"]],
+        "czesc_od": None, "ukrywa": [], "zestaw": None, "czesci": [], "ikona": t["ikona_plik"], "pula": t["pula"],
+        "akcesorium": t["id"], "chwyt": "tarcza", "lapa": "lewa", "zaczep": ZACZEP["lewa"],
+        "ikona_roblox": t.get("ikona_roblox"), "rodzaj": "tarcza", "kot": dict(t["kot"]),
+        "rzadkosc": t["rzadkosc"], "set": t["zestaw"], "kraina": t["kraina"]}
+    if t["efekty"]:
+        w["efekty"] = t["efekty"]["efekty"]
+    return w
+
+
+def _tarcze_z_ikonami():
+    from swiat.postacie import bronie_efekty_ikony as BEI
+    from swiat.postacie import tarcze_gra as TG
+    ik = BEI.ikony_roblox()
+    wynik = TG.tarcze_do_gry()
+    for t in wynik:
+        t["ikona_roblox"] = (ik.get(t["id"]) or {}).get("obraz")
+    return wynik
+
+
+def tarcze(nr, staty, zajete):
+    """Tarcze Wojownika krain (bez Unique) → wpisy zwykłego katalogu: stopień krainy, pula krainy, sprzedawane (kuźnia
+    bierze pulę z katalogu kowala: klasa × slot OffHand × kraina). Legendarne tarcze leżą poza łańcuchem, jak legendy broni
+    — porównane z epicką tarczą swojej krainy."""
+    wynik = []
+    epickie = {}
+    tarcze_ = [t for t in _tarcze_z_ikonami() if t["kraina"]]
+    for t in tarcze_:
+        if t["rzadkosc"] == "epicki":
+            epickie[t["kraina"]] = t
+    for t in tarcze_:
+        if t["id"] in zajete:
+            raise BladDanych("tarcza %s już jest w katalogu" % t["id"])
+        ep = epickie.get(t["kraina"])
+        if t["rzadkosc"] == "legendary" and ep and not (
+                t["poziom"] > ep["poziom"] and t["cena"] > ep["cena"] and sum(t["baza"].values()) > sum(ep["baza"].values())):
+            raise BladDanych("tarcza %s: poziom, cena i statystyki mają być wyżej niż epicka %s" % (t["id"], ep["id"]))
+        wynik.append(_wpis_tarczy(t, nr, staty, t["kraina"]))
+    return wynik
+
+
 def zbierz_unique():
     """Katalog broni z efektami (te same pola wpisu co bronie_klas_sklep.json) — dane z <id>_efekty.json → „gra”."""
     from swiat.postacie import bronie_gladkie_unique as BGU
@@ -309,6 +372,12 @@ def zbierz_unique():
             "ikona_roblox": g.get("ikona_roblox"), "rodzaj": g["rodzaj"], "kot": dict(g["kot"]),
             "rzadkosc": d["rzadkosc"], "set": d.get("set"), "kraina": g.get("kraina"),
             "efekty": d["efekty"]})
+    for t in _tarcze_z_ikonami():
+        if t["kraina"]:
+            continue                      # tarcze krain: zwykły katalog (tarcze())
+        if t["id"] in zajete or any(p["id"] == t["id"] for p in przedmioty):
+            raise BladDanych("tarcza %s już jest w katalogu" % t["id"])
+        przedmioty.append(_wpis_tarczy(t, {}, staty, None))
     return {"opis": "Bronie z efektami (Unique, później legendy) jako przedmioty gry — osobny katalog: kowal i kuźnia "
                     "go nie czytają (Unique: pula wspólna wszystkich krain, w kuźni wyłączona — szanse.unique.aktywne "
                     "= false), czyta przymierzalnia. WYGENEROWANE przez swiat/postacie/bronie_klas_sklep.py — nie "

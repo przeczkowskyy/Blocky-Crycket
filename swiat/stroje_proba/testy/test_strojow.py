@@ -71,8 +71,12 @@ UNIQUE = (json.load(open(DN.KATALOG_UNIQUE, encoding="utf-8"))["przedmioty"]
 BRONIE_PULI = BRONIE_PULI + UNIQUE
 # 3.12.2026: + legendy krain (rzadkość legendary w bronie_klas_sklep.json) i Unique — liczone z katalogów
 LEGENDY = [p for p in BRONIE_PULI if p.get("rzadkosc") == "legendary"]
-ILE_UNIQUE = {k: sum(1 for p in UNIQUE + LEGENDY if p["klasa"] == k) for k in ("wojownik", "zwiadowca", "mag")}
-NOWE_BRONIE = len(UNIQUE) + len(LEGENDY)
+# 3.12.2026: tarcze Wojownika (slot OffHand, akcesorium w lewej łapie kota) są w tych samych katalogach — liczone osobno
+TARCZE = [p for p in BRONIE_PULI if p["slot"] == "OffHand"]
+ILE_UNIQUE = {k: sum(1 for p in UNIQUE + LEGENDY if p["klasa"] == k and p["slot"] == "Weapon")
+              for k in ("wojownik", "zwiadowca", "mag")}
+NOWE_BRONIE = (len(UNIQUE) + len(LEGENDY)
+               + len([p for p in TARCZE if p.get("rzadkosc") not in ("legendary", "unique")]))
 
 
 def czytaj(plik):
@@ -408,6 +412,8 @@ class TestLogika(unittest.TestCase):
                     (13 if o["slot"] == "Weapon" else (4 if zbroja else 0))
                 if o["slot"] == "Weapon":
                     ile += ILE_UNIQUE[k]
+                if o["slot"] == "OffHand" and k == "wojownik":
+                    ile = len(TARCZE)                  # 9 tarcz krain i Skrzydło Smoka Burzy (Unique)
                 self.assertEqual(len(pula), ile, (k, o["slot"]))
                 reszta = len(o["przedmioty"]) - len(pula)
                 if k == "mag" and o["slot"] in ("Gloves", "Boots"):

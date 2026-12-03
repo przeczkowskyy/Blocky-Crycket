@@ -338,8 +338,10 @@ def _bronie_puli(klucz, K):
                                                     ("rot", list(p["kot"]["rot"]))])
         if p["id"] not in kot:
             raise BladDanych("broń puli %s: brak korekty chwytu kota w %s" % (p["id"], os.path.relpath(EKWIPUNEK_BRONI, REPO)))
-        if p["slot"] != "Weapon" or p.get("czesci") or not p.get("akcesorium"):
-            raise BladDanych("broń puli %s: slot Weapon, bez brył, z akcesorium" % p["id"])
+        # 3.12.2026: tarcze Wojownika (tarcze_gra.py) — slot OffHand, chwyt „tarcza” w lewej łapie kota, też akcesorium
+        if (p["slot"] not in ("Weapon", "OffHand") or (p["slot"] == "OffHand" and p.get("chwyt") != "tarcza")
+                or p.get("czesci") or not p.get("akcesorium")):
+            raise BladDanych("broń puli %s: slot Weapon (albo tarcza w OffHand), bez brył, z akcesorium" % p["id"])
         wynik[p["id"]] = collections.OrderedDict([
             ("nazwa", p["nazwa"]), ("slot", p["slot"]), ("kategoria", p["kategoria"]), ("cialo", p["cialo"]),
             ("klasy", list(p["klasy"])), ("czescOd", None), ("ukrywa", []), ("zestaw", p["zestaw"]),

@@ -777,6 +777,9 @@ def bronie_do_gry(tylko=None):
         g = d.get("gra") or {}
         if not g.get("w_grze") or (tylko and d["id"] not in tylko):
             continue
+        if not g.get("ikona_roblox"):                       # ikona 2D wgrana do Roblox (bronie_efekty_ikony.json, 3.12.2026)
+            from swiat.postacie import bronie_efekty_ikony as BEI
+            g["ikona_roblox"] = (BEI.ikony_roblox().get(d["id"]) or {}).get("obraz")
         glb = os.path.join(WYNIK, d["id"] + ".glb")
         if not os.path.isfile(glb):
             continue

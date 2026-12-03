@@ -18,6 +18,7 @@ ma podstawowy zestaw z bronią i zbroją (Wojownik — także z tarczą, bo blok
 statystyki i liczby; koszty ulepszeń rosną; kuźnia stoi w wolnym miejscu bazaru (obrys bez cudzych części od bruku do
 wysokości dachu, poza środkowym pasem uliczki, punkt E dalej niż `odstep_e` od cudzych punktów E).
 """
+import collections
 import hashlib
 import json
 import math
@@ -585,7 +586,15 @@ def _klucz(k):
     return k if (_IDENT.match(k) and k not in _SLOWA) else "[%s]" % _napis(k)
 
 
+class _Ref:
+    """Odwołanie do lokalnej zmiennej modułu (wspólne tabele — mniej znaków w module danych)."""
+    def __init__(self, nazwa):
+        self.nazwa = nazwa
+
+
 def _luau(v, wciecie=1):
+    if isinstance(v, _Ref):
+        return v.nazwa
     if v is None:
         return "nil"
     if isinstance(v, (bool, int, float)):
@@ -616,7 +625,19 @@ def luau_danych(D):
     naglowek = ("--[[\n\tDaneKowala — WYGENEROWANE przez swiat/kowal_proba/dane.py z ustawienia.json, katalogu przedmiotów\n"
                 "\t(swiat/postacie/przedmioty.json), wzoru postaci (tools/walka) i mapy bazaru. NIE EDYTUJ RĘCZNIE: zmień źródło\n"
                 "\ti uruchom python -B swiat/kowal_proba/dane.py (testy i zbuduj.py --sucho pilnują aktualności). Status: propozycja.\n]]\n")
-    return naglowek + STRAZNIK + _luau(D) + "\n"
+    # 3.12.2026 (tarcze Wojownika w katalogu): moduł danych ma limit 200 000 znaków, a tabela „koszt” jest ta sama dla
+    # wszystkich przedmiotów o jednej wadze — leży raz w lokalnej zmiennej, przedmioty ją tylko wskazują (logika tylko czyta)
+    wspolne, kopia, przedmioty_ = collections.OrderedDict(), dict(D), collections.OrderedDict()
+    for pid, p in D["przedmioty"].items():
+        k = json.dumps(p["koszt"], sort_keys=True)
+        if k not in wspolne:
+            wspolne[k] = ("KOSZT%d" % (len(wspolne) + 1), p["koszt"])
+        q = dict(p)
+        q["koszt"] = _Ref(wspolne[k][0])
+        przedmioty_[pid] = q
+    kopia["przedmioty"] = przedmioty_
+    lokalne = "".join("local %s = %s\n" % (n, _luau(v)) for n, v in wspolne.values())
+    return naglowek + STRAZNIK.replace("\n\nreturn ", "\n\n" + lokalne + "return ") + _luau(kopia) + "\n"
 
 
 def luau_rigu(R):
