@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T08:31:24+01:00",
+ "aktualizacja": "2026-12-03T08:35:34+01:00",
  "prace": [
   {
    "id": "bronie-setow",
@@ -35,19 +35,6 @@
     "panel/bc/telegram.py",
     "panel/bc/chmura.py",
     "panel/chmura/src/worker.js"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "przebudowa-bronie_bagna",
-   "tytul": "Przebudowa modelu bronie_bagna",
-   "stan": "w_toku",
-   "start": "2026-12-03T08:31:24+01:00",
-   "koniec_szacowany": "2026-12-03T08:51:24+01:00",
-   "aktualizacja": "2026-12-03T08:31:24+01:00",
-   "obszary": [
-    "model:bronie_bagna"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
