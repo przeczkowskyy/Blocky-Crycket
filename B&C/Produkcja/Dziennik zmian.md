@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 nad ranem · Claude Code u Karola (marketing: wyklucie jajka nagrane, trzeci klip z rozgrywki)
+- **Skąd:** sesja budująca grę poprawiła próbę jajek (naciskała E w trakcie przelotu Lasu) i dała drugie okno w Studio (4:20–4:50).
+- **Nagrane (4:20–4:23, Studio oddane w Edit o 4:23):** wyklucie Leśnego Jajka w trybie nagrania — próba przeszła w całości dwa razy. Pierwsze nagranie urwało się przed sceną, bo narzędzie Studio zapisuje tylko pierwsze 30 s; drugie zaczyna się od kroku tuż przed sceną i ma całe wyklucie (20 s).
+- **Klip:** „co siedzi w Leśnym Jajku” (12,6 s) w kolejce zakładki Marketing — razem czekają cztery klipy (odcinek 1 serii i trzy z rozgrywki).
+- **Zgłoszone sesji budującej grę (trafiło na listę Pawła):** brak haczyka na rzadkość wyklucia (pokaz epickiego peta do klipu) i stary ekran ładowania z ludzkim rycerzem i polskim napisem.
+- **Narzędzia:** `tools/marketing/nagraj.py` — start nagrania od kroku z logu próby (`--od-wiersza`).
+- **Pliki:** `tools/marketing/nagraj.py`, `.claude/skills/marketing/SKILL.md`; [[Plan treści — pierwsze dwa tygodnie]], [[Zadania]].
+
 ## 2026-12-03 · Claude Code u Karola (próba leśnego jajka naprawiona)
 - **Skąd:** zgłoszenie okna marketingu 3.12 ok. 3:50 — próba leśnego jajka stawała, bo E przy jajku bez Rybek nie dawało reakcji.
 - **Przyczyna:** gra działa — przy pierwszym wejściu do Lasu leci przelot krainy, a na jego czas klient cutscenki wyłącza podpowiedzi E; próba naciskała E w trakcie przelotu. Po przelocie gracz bez Rybek dostaje na karcie jajka „You need 300 fish more…”.
