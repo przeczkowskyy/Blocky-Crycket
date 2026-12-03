@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T03:11:39+01:00",
+ "aktualizacja": "2026-12-03T03:22:21+01:00",
  "prace": [
   {
    "id": "kuznia-zbrojownia-zagroda",
    "tytul": "Kuźnia w miejscu zbrojowni, zagroda na 5 petów, tryb nagrania dla marketingu",
    "stan": "w_toku",
-   "etap": "Rozpoznanie: kuźnia, zagroda, tryb nagrania",
+   "etap": "Repo: mapa, kowal, zagroda gotowe; bazar i NPC",
    "start": "2026-12-03T03:00:18+01:00",
    "koniec_szacowany": "2026-12-03T05:30:18+01:00",
-   "aktualizacja": "2026-12-03T03:02:33+01:00",
+   "aktualizacja": "2026-12-03T03:20:56+01:00",
    "obszary": [
     "mapa:miasteczko_bazar",
     "studio:MiasteczkoBazar",
