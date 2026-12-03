@@ -1,0 +1,15 @@
+{
+ "id": "r-20261203-095338-b394",
+ "tytul": "Panel: przyciski neonowe",
+ "opis_md": "**Co to jest:** przyciski nowego panelu są teraz neonowe, jak reszta ekranu (prośba Karola z 3.12).\n\n**Co się zmieniło**\n- Zamiast pełnego żółtego tła: ciemne szkło, świecąca obwódka i poświata.\n- **Kolor mówi, co przycisk robi:** złoty — główna akcja, zielony — zgoda i akceptacja, koralowy — brak zgody i „do poprawy”, błękitny — „do rozmowy”, szary — „nieaktualna” i „cofnij”.\n- Po najechaniu przycisk rozjaśnia się i lekko unosi. Strzałki i przycisk powrotu mają tę samą obwódkę.\n- Układ, rozmiary i teksty bez zmian. Działa też pod adresem w chmurze.\n\n**Zrzuty:** pokój Sesja z kartą decyzji, karta raportu w powiększeniu, telefon.\n\n**Znana rzecz (nie z tej zmiany):** w niskim oknie, do ok. 800 px wysokości, kafle Dziś i Sesja ucinają zawartość. Zapisane jako osobne zadanie.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T09:53:38+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "wspolne"
+}
