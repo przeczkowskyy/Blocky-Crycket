@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T05:34:34+01:00",
+ "aktualizacja": "2026-12-03T05:34:38+01:00",
  "prace": [
   {
    "id": "helmy-detal",
    "tytul": "Hełmy Wojownika na kocie bardziej szczegółowe (mniej kwadratowe)",
    "stan": "w_toku",
-   "etap": "ikony hełmów: obróbka i wgranie",
+   "etap": "wdrożenie przymierzalni w Studio, próba w Play",
    "start": "2026-12-03T04:59:08+01:00",
    "koniec_szacowany": "2026-12-03T07:59:08+01:00",
-   "aktualizacja": "2026-12-03T05:28:46+01:00",
+   "aktualizacja": "2026-12-03T05:34:36+01:00",
    "obszary": [
     "swiat/postacie/pula_wojownika*.py",
     "swiat/stroje_proba/**",
@@ -29,6 +29,19 @@
    "aktualizacja": "2026-12-03T05:34:34+01:00",
    "obszary": [
     "model:pula_wojownika_kuchenny"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "przebudowa-pula_wojownika_mleczarz",
+   "tytul": "Przebudowa modelu pula_wojownika_mleczarz",
+   "stan": "w_toku",
+   "start": "2026-12-03T05:34:38+01:00",
+   "koniec_szacowany": "2026-12-03T05:54:38+01:00",
+   "aktualizacja": "2026-12-03T05:34:38+01:00",
+   "obszary": [
+    "model:pula_wojownika_mleczarz"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
