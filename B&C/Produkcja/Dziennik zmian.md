@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (bronie gładkie Dżungli w grze)
+- **Wdrożenie (Sonnet, 12:47):** 12 broni gładkich Dżungli (Wojownik, Zwiadowca, Mag) wgranych do Roblox i podmienionych w `ReplicatedStorage/BronieKlas`; moduły Dżungli dołączone w `_dolacz_krainy()`; dane przymierzalni przebudowane (obrót w łapie ośmiu broni); kowal, walka i kuźnia bez zmian (rodzaje broni te same). Próba Play 13/13 ze znacznikiem próby. Raport r-20261203-124658-5cf9. Wszystkie 24 zwykłe i epickie bronie Bagna i Dżungli są w grze w nowej metodzie.
+- **Pliki:** `swiat/postacie/bronie_gladkie*.py`, `bronie_klas_*`, `wynik/bronie_dzungli/ekwipunek.json`, `swiat/stroje_proba/zrodla/`, `swiat/test_walki2/testy/proba_broni_play.py`; [[Zadania]].
+
 ## 2026-12-03 · Claude Code u Karola (bronie gładkie: Bagno w grze, Dżungla — modele)
 - **Bagno (wdrożone, 12:28):** 9 broni metodą gładką z ikon UI plus Łuk Rechotka wygięty w C, na szablonach rodzin (`swiat/postacie/bronie_gladkie_bagno.py`: miecz, łuk, kostur; proca osobno). Chwyt w pięści sprawdzony klatka po klatce w klipach walki, pięć broni z własnym pochyleniem. 10 modeli wgranych i podmienionych w `ReplicatedStorage/BronieKlas`, dane przymierzalni przebudowane, próba Play 11/11 ze znacznikiem próby (bez zapisu gracza). Raport r-20261203-122806-19ec.
 - **Dżungla (modele, bez wdrożenia):** 8 broni Wojownika i Zwiadowcy (Opus, ok. 4–5 min na broń dzięki szablonom) i 4 bronie Maga (Sonnet, ok. 8 min na broń, sprawdzone przez Opusa). Plansze każdej broni w `swiat/postacie/wynik/bronie_gladkie/`.

@@ -461,15 +461,17 @@ POCHYLENIE = {
 }
 
 
-def zarejestruj():
-    """Wpisy do katalogów bronie_gladkie (BRONIE, AKTORZY, NAZWY, POCHYLENIE) — w pamięci procesu."""
+def zarejestruj(bg=None):
+    """Wpisy do katalogów bronie_gladkie (BRONIE, AKTORZY, NAZWY, POCHYLENIE) — w pamięci procesu; wywołuje je
+    bronie_gladkie._dolacz_krainy() przy imporcie (3.12.2026: Dżungla w grze)."""
+    bg = bg or BG
     for i, f in BRONIE.items():
-        BG.BRONIE[i] = f
-        BG.AKTORZY[i] = AKTORZY[i]
-        BG.NAZWY[i] = NAZWY[i]
+        bg.BRONIE[i] = f
+        bg.AKTORZY[i] = AKTORZY[i]
+        bg.NAZWY[i] = NAZWY[i]
         if i in POCHYLENIE:
-            BG.POCHYLENIE[i] = POCHYLENIE[i]
-    return BG
+            bg.POCHYLENIE[i] = POCHYLENIE[i]
+    return bg
 
 
 def krotka(i):

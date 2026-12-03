@@ -316,9 +316,9 @@
       0.03
      ],
      "rot": [
-      -41.641,
-      -61.118,
-      62.764
+      -64.293,
+      -73.524,
+      75.092
      ],
      "chwyt": "miecz",
      "zaczep_standardowy": "RightGripAttachment",
@@ -337,18 +337,19 @@
        0.0
       ]
      },
-     "fbx": "wynik/bronie_dzungli/przedmioty/dzungla_maczeta_turysty.fbx",
+     "fbx": null,
      "glb": "wynik/bronie_dzungli/przedmioty/dzungla_maczeta_turysty.glb",
-     "trojkaty": 1344,
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3854,
      "attachment_pos": [
-      0.0227,
-      -0.5112,
-      -0.0107
+      0.1013,
+      -0.7819,
+      -0.0002
      ],
      "wymiary": [
-      0.845,
-      2.638,
-      0.186
+      1.291,
+      2.548,
+      0.254
      ]
     }
    ],
@@ -385,9 +386,9 @@
       0.03
      ],
      "rot": [
-      -41.641,
-      -61.118,
-      62.764
+      -25.014,
+      -82.198,
+      86.698
      ],
      "chwyt": "miecz",
      "zaczep_standardowy": "RightGripAttachment",
@@ -406,18 +407,19 @@
        0.0
       ]
      },
-     "fbx": "wynik/bronie_dzungli/przedmioty/dzungla_ananasowy_miecz.fbx",
+     "fbx": null,
      "glb": "wynik/bronie_dzungli/przedmioty/dzungla_ananasowy_miecz.glb",
-     "trojkaty": 1120,
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3742,
      "attachment_pos": [
-      -0.0061,
-      -0.86,
-      0.0355
+      0.007,
+      -0.6928,
+      -0.098
      ],
      "wymiary": [
-      0.475,
-      2.48,
-      0.509
+      0.786,
+      2.24,
+      0.604
      ]
     }
    ],
@@ -454,9 +456,9 @@
       0.03
      ],
      "rot": [
-      -41.641,
-      -61.118,
-      62.764
+      -9.886,
+      91.865,
+      -83.496
      ],
      "chwyt": "miecz",
      "zaczep_standardowy": "RightGripAttachment",
@@ -475,18 +477,19 @@
        0.0
       ]
      },
-     "fbx": "wynik/bronie_dzungli/przedmioty/dzungla_pierzasta_szabla.fbx",
+     "fbx": null,
      "glb": "wynik/bronie_dzungli/przedmioty/dzungla_pierzasta_szabla.glb",
-     "trojkaty": 1536,
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3848,
      "attachment_pos": [
-      -0.1916,
-      -0.5274,
-      -0.0223
+      -0.2791,
+      -0.774,
+      0.0
      ],
      "wymiary": [
-      0.975,
-      2.907,
-      0.2
+      1.065,
+      3.916,
+      0.267
      ]
     }
    ],
@@ -523,9 +526,9 @@
       0.03
      ],
      "rot": [
-      -41.641,
-      -61.118,
-      62.764
+      -85.0,
+      5.0,
+      0.0
      ],
      "chwyt": "miecz",
      "zaczep_standardowy": "RightGripAttachment",
@@ -544,18 +547,19 @@
        0.0
       ]
      },
-     "fbx": "wynik/bronie_dzungli/przedmioty/dzungla_ostrze_slonca.fbx",
+     "fbx": null,
      "glb": "wynik/bronie_dzungli/przedmioty/dzungla_ostrze_slonca.glb",
-     "trojkaty": 1284,
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3518,
      "attachment_pos": [
-      0.0,
-      -0.8,
+      -0.024,
+      -0.8673,
       0.0
      ],
      "wymiary": [
-      0.666,
-      2.8,
-      0.2
+      0.987,
+      2.805,
+      0.237
      ]
     }
    ],
@@ -613,18 +617,19 @@
        -10.611
       ]
      },
-     "fbx": "wynik/bronie_dzungli/przedmioty/dzungla_luk_z_mapa.fbx",
+     "fbx": null,
      "glb": "wynik/bronie_dzungli/przedmioty/dzungla_luk_z_mapa.glb",
-     "trojkaty": 1556,
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3382,
      "attachment_pos": [
+      0.0001,
       0.0,
-      0.0,
-      0.0327
+      0.0573
      ],
      "wymiary": [
-      0.26,
-      1.629,
-      0.825
+      0.151,
+      1.73,
+      0.675
      ]
     }
    ],
@@ -661,9 +666,9 @@
       0.0
      ],
      "rot": [
-      -3.149,
-      -48.362,
-      45.274
+      6.879,
+      -75.84,
+      38.955
      ],
      "chwyt": "luk",
      "zaczep_standardowy": "LeftGripAttachment",
@@ -682,18 +687,19 @@
        -10.759
       ]
      },
-     "fbx": "wynik/bronie_dzungli/przedmioty/dzungla_bananowy_luk.fbx",
+     "fbx": null,
      "glb": "wynik/bronie_dzungli/przedmioty/dzungla_bananowy_luk.glb",
-     "trojkaty": 1572,
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 2824,
      "attachment_pos": [
       0.0,
-      0.0,
-      0.2071
+      -0.0299,
+      0.1945
      ],
      "wymiary": [
-      0.26,
-      1.467,
-      0.704
+      0.411,
+      1.783,
+      0.717
      ]
     }
    ],
@@ -751,18 +757,19 @@
        -11.104
       ]
      },
-     "fbx": "wynik/bronie_dzungli/przedmioty/dzungla_teczowy_luk.fbx",
+     "fbx": null,
      "glb": "wynik/bronie_dzungli/przedmioty/dzungla_teczowy_luk.glb",
-     "trojkaty": 1624,
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3586,
      "attachment_pos": [
+      0.0006,
       0.0,
-      0.0,
-      -0.0028
+      0.0349
      ],
      "wymiary": [
-      0.164,
-      1.801,
-      0.684
+      0.17,
+      1.901,
+      0.619
      ]
     }
    ],
@@ -820,18 +827,19 @@
        -10.803
       ]
      },
-     "fbx": "wynik/bronie_dzungli/przedmioty/dzungla_luk_jaguara.fbx",
+     "fbx": null,
      "glb": "wynik/bronie_dzungli/przedmioty/dzungla_luk_jaguara.glb",
-     "trojkaty": 1688,
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3572,
      "attachment_pos": [
-      0.004,
       0.0,
-      0.1764
+      0.0,
+      0.0943
      ],
      "wymiary": [
-      0.178,
-      1.762,
-      0.553
+      0.228,
+      1.92,
+      0.5
      ]
     }
    ],
@@ -889,18 +897,19 @@
        0.0
       ]
      },
-     "fbx": "wynik/bronie_dzungli/przedmioty/dzungla_kij_do_selfie.fbx",
+     "fbx": null,
      "glb": "wynik/bronie_dzungli/przedmioty/dzungla_kij_do_selfie.glb",
-     "trojkaty": 1236,
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 2756,
      "attachment_pos": [
-      -0.0346,
-      -0.9285,
-      -0.035
+      -0.0186,
+      -0.2662,
+      -0.042
      ],
      "wymiary": [
-      0.72,
-      3.697,
-      0.24
+      0.755,
+      2.559,
+      0.28
      ]
     }
    ],
@@ -958,18 +967,19 @@
        0.0
       ]
      },
-     "fbx": "wynik/bronie_dzungli/przedmioty/dzungla_kokosowa_laska.fbx",
+     "fbx": null,
      "glb": "wynik/bronie_dzungli/przedmioty/dzungla_kokosowa_laska.glb",
-     "trojkaty": 1296,
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3282,
      "attachment_pos": [
-      -0.02,
-      -0.7275,
-      0.0
+      0.0082,
+      -0.216,
+      -0.0118
      ],
      "wymiary": [
-      0.546,
-      3.225,
-      0.574
+      0.818,
+      2.485,
+      0.841
      ]
     }
    ],
@@ -1006,9 +1016,9 @@
       0.0
      ],
      "rot": [
-      -90.0,
-      5.0,
-      0.0
+      -39.081,
+      -78.829,
+      77.865
      ],
      "chwyt": "drzewce",
      "zaczep_standardowy": "RightGripAttachment",
@@ -1027,18 +1037,19 @@
        0.0
       ]
      },
-     "fbx": "wynik/bronie_dzungli/przedmioty/dzungla_papuzi_kostur.fbx",
+     "fbx": null,
      "glb": "wynik/bronie_dzungli/przedmioty/dzungla_papuzi_kostur.glb",
-     "trojkaty": 2700,
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3728,
      "attachment_pos": [
-      0.0,
-      -0.8225,
-      -0.0176
+      -0.12,
+      -0.2131,
+      -0.024
      ],
      "wymiary": [
-      0.78,
-      3.415,
-      0.235
+      1.173,
+      2.511,
+      0.322
      ]
     }
    ],
@@ -1075,9 +1086,9 @@
       0.0
      ],
      "rot": [
+      -70.0,
       -90.0,
-      5.0,
-      0.0
+      100.0
      ],
      "chwyt": "drzewce",
      "zaczep_standardowy": "RightGripAttachment",
@@ -1096,18 +1107,19 @@
        0.0
       ]
      },
-     "fbx": "wynik/bronie_dzungli/przedmioty/dzungla_kostur_slonca.fbx",
+     "fbx": null,
      "glb": "wynik/bronie_dzungli/przedmioty/dzungla_kostur_slonca.glb",
-     "trojkaty": 1616,
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 1548,
      "attachment_pos": [
-      0.0,
-      -0.7967,
+      0.0105,
+      -0.2187,
       0.0
      ],
      "wymiary": [
-      0.887,
-      3.453,
-      0.45
+      1.04,
+      2.479,
+      0.304
      ]
     }
    ],

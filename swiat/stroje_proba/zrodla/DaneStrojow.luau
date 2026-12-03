@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 8ce5b1a3f259.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót dc37db5061eb.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "8ce5b1a3f259"
+D.skrot = "dc37db5061eb"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -1806,7 +1806,7 @@ D.przedmioty["dzungla_maczeta_turysty"] = {
 		zaczep = "RightGripAttachment",
 		chwyt = "miecz",
 		lapa = "prawa",
-		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -41.641, -61.118, 62.764 } },
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -64.293, -73.524, 75.092 } },
 	},
 }
 D.przedmioty["dzungla_maczeta_turysty"].segmenty = {}
@@ -1822,7 +1822,7 @@ D.przedmioty["dzungla_ananasowy_miecz"] = {
 		zaczep = "RightGripAttachment",
 		chwyt = "miecz",
 		lapa = "prawa",
-		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -41.641, -61.118, 62.764 } },
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -25.014, -82.198, 86.698 } },
 	},
 }
 D.przedmioty["dzungla_ananasowy_miecz"].segmenty = {}
@@ -1838,7 +1838,7 @@ D.przedmioty["dzungla_pierzasta_szabla"] = {
 		zaczep = "RightGripAttachment",
 		chwyt = "miecz",
 		lapa = "prawa",
-		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -41.641, -61.118, 62.764 } },
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -9.886, 91.865, -83.496 } },
 	},
 }
 D.przedmioty["dzungla_pierzasta_szabla"].segmenty = {}
@@ -1854,7 +1854,7 @@ D.przedmioty["dzungla_ostrze_slonca"] = {
 		zaczep = "RightGripAttachment",
 		chwyt = "miecz",
 		lapa = "prawa",
-		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -41.641, -61.118, 62.764 } },
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -85, 5, 0 } },
 	},
 }
 D.przedmioty["dzungla_ostrze_slonca"].segmenty = {}
@@ -2031,7 +2031,7 @@ D.przedmioty["dzungla_bananowy_luk"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.2, 0.25, 0 }, rot = { -3.149, -48.362, 45.274 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.2, 0.25, 0 }, rot = { 6.879, -75.84, 38.955 } },
 	},
 }
 D.przedmioty["dzungla_bananowy_luk"].segmenty = {}
@@ -2256,7 +2256,7 @@ D.przedmioty["dzungla_papuzi_kostur"] = {
 		zaczep = "RightGripAttachment",
 		chwyt = "drzewce",
 		lapa = "prawa",
-		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -90, 5, 0 } },
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -39.081, -78.829, 77.865 } },
 	},
 }
 D.przedmioty["dzungla_papuzi_kostur"].segmenty = {}
@@ -2272,7 +2272,7 @@ D.przedmioty["dzungla_kostur_slonca"] = {
 		zaczep = "RightGripAttachment",
 		chwyt = "drzewce",
 		lapa = "prawa",
-		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -90, 5, 0 } },
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -70, -90, 100 } },
 	},
 }
 D.przedmioty["dzungla_kostur_slonca"].segmenty = {}

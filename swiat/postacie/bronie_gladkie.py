@@ -1065,7 +1065,7 @@ def _dolacz_krainy():
     i bronie Bagna): każdy dopisuje swoje wpisy do BRONIE, AKTORZY, NAZWY, POCHYLENIE i KLUCZE tego modułu funkcją
     zarejestruj(bg). Moduł bez tej funkcji jest pomijany."""
     import importlib
-    for nazwa in ("bronie_gladkie_bagno",):
+    for nazwa in ("bronie_gladkie_bagno", "bronie_gladkie_dzungla", "bronie_gladkie_dzungla_mag"):
         try:
             m = importlib.import_module("swiat.postacie." + nazwa)
         except ModuleNotFoundError as e:

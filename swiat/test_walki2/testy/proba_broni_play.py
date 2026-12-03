@@ -34,6 +34,8 @@ Partia „gladkie” (3.12.2026, swiat/postacie/bronie_gladkie.py): G1 Miecz z H
 Zarodników — nowe modele, G4 konsola.
 Partia „gladkie_bagno” (3.12.2026, swiat/postacie/bronie_gladkie_bagno.py): H1–H10 pozostałe bronie Bagna i Łuk
 Rechotka z poprawionym wygięciem, H11 konsola.
+Partia „gladkie_dzungla” (3.12.2026, bronie_gladkie_dzungla.py i bronie_gladkie_dzungla_mag.py): I1–I12 wszystkie
+12 broni Dżungli (4 Wojownika, 4 Zwiadowcy, 4 Maga), I13 konsola.
 Wynik: <wyj>/wynik.json. Kod 0 = wszystko OK, 1 = błąd, 2 = brak warunków.
 """
 import argparse
@@ -95,6 +97,21 @@ PARTIE = {
         ("H8", "mag", "bagno_wedka_czarodzieja", "wedka", "atak", True),
         ("H9", "mag", "bagno_kostur_swietlikow", "kostur", "atak", True),
         ("H10", "mag", "bagno_kostur_bulgotnika", "kostur", "atak", True),
+    ),
+    # 3.12.2026: 12 broni Dżungli metodą gładką (bronie_gladkie_dzungla.py i _mag.py) — jedna sesja Play na wszystkie
+    "gladkie_dzungla": (
+        ("I1", "wojownik", "dzungla_maczeta_turysty", "maczeta", "atak", False),
+        ("I2", "wojownik", "dzungla_ananasowy_miecz", "miecz", "atak", False),
+        ("I3", "wojownik", "dzungla_pierzasta_szabla", "szabla", "atak", False),
+        ("I4", "wojownik", "dzungla_ostrze_slonca", "miecz", "atak", False),
+        ("I5", "zwiadowca", "dzungla_luk_z_mapa", "luk", "atak_luk", True),
+        ("I6", "zwiadowca", "dzungla_bananowy_luk", "luk", "atak_luk", True),
+        ("I7", "zwiadowca", "dzungla_teczowy_luk", "luk", "atak_luk", True),
+        ("I8", "zwiadowca", "dzungla_luk_jaguara", "luk", "atak_luk", True),
+        ("I9", "mag", "dzungla_kij_do_selfie", "kij_do_selfie", "atak", True),
+        ("I10", "mag", "dzungla_kokosowa_laska", "kostur", "atak", True),
+        ("I11", "mag", "dzungla_papuzi_kostur", "kostur", "atak", True),
+        ("I12", "mag", "dzungla_kostur_slonca", "kostur", "atak", True),
     ),
 }
 
