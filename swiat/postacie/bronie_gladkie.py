@@ -32,6 +32,10 @@ GLB zastępuje wynik/bronie_<kraina>/przedmioty/<id>.glb (bronie_setow.po_przebu
 przebudowa krainy ich nie nadpisze), a bronie_setow.ekwipunek_json bierze chwyt z korekta() niżej.
 
 JAK DODAĆ NOWĄ BROŃ (reszta Bagna i Dżungli, legendy, Unique, tarcze):
+  0. Od 3.12.2026 (prośba Karola o koszt) są SZABLONY RODZIN w bronie_gladkie_bagno.py: miecz(…) — miecz, szabla,
+     maczeta, szpada; luk(…) — wygięcie w C z ikony, cięciwa, owijka, końcówki; kostur(…) — kostur i wędka, chwyt
+     w ~42%, lustro X; broń podaje tylko parametry i ozdoby z ikony. Bronie krainy w osobnym module z funkcją
+     zarejestruj(bg), dołączanym w _dolacz_krainy() na końcu tego pliku (tam też Łuk Rechotka po poprawce wygięcia).
   1. Funkcja budowy `<nazwa>()` jak miecz_z_huby / luk_rechotka / kostur_zarodnikow: `ikona(klucz)` → maski koloru
      (`maska`, `plamy`, `najwieksza`) → kontur (`krawedzie_konturu` + `prosta_ransac` dla płaskich części zasłoniętych
      ozdobami, `profil_szerokosci`, środek pasa wiersz po wierszu dla drzewców i łęczysk) → `Skala` (długość broni
@@ -612,158 +616,10 @@ def _lok(punkty, kat_calk, r0, r1, znak, krok=20.0):
 
 
 def luk_rechotka():
-    """Łęczysko z grubej zielonej łodygi: linia środkowa i grubość z ikony (środek zielonego pasa wiersz po wierszu,
-    pod żabą dopasowany łuk), końce zwinięte w ślimaki na zewnątrz jak na ikonie, różowy język-cięciwa z węzłami na
-    końcach, ciemniejsza owijka pod łapą, żabka z wywieszonym językiem uczepiona łęczyska tuż pod chwytem (na ikonie
-    siedzi na środku — tam jest łapa kota). Płaszczyzna łuku YZ, cięciwa po −Z (ku łucznikowi), chwyt (0, 0, 0)."""
-    import numpy as np
-    im = ikona("Bron_BagnoEpicki_Zwiadowca")
-    alfa = im[..., 3] > 128
-    ys_a = np.nonzero(alfa.any(1))[0]
-    y_gora, y_dol = int(ys_a.min()), int(ys_a.max())
-    ziel = maska(im, h=(60, 130), s=(0.3, 1.0), v=(0.25, 1.0), domknij=1)
-    roz = maska(im, h=(300, 360), s=(0.25, 1.0), v=(0.4, 1.0)) | maska(im, h=(0, 15), s=(0.25, 0.8), v=(0.5, 1.0))
-    plamy_z = plamy(ziel, 30)
-    zaba = next(b for b in plamy_z if b[3][2] > 90 and b[3][3] > 120)          # najszersza zielona plama = żaba
-    zx0, zy0, zw, zh = zaba[3]
-    # cięciwa: różowe piksele w lewej części, wiązania = najwyższa i najniższa różowa plama przy cięciwie
-    rp = plamy(roz, 30)
-    cieciwa = next(b for b in rp if b[3][3] > 200)
-    x_c = float(np.median(np.nonzero(roz[int(cieciwa[1])])[0]))
-    y_w0 = min(b[3][1] + b[3][3] / 2.0 for b in rp if b[0] < x_c + 30)
-    y_w1 = float(cieciwa[3][1] + cieciwa[3][3] - 14)
-    # łęczysko: środek zielonego pasa w każdym wierszu (na prawo od cięciwy), wiersze żaby pominięte
-    y_l0, y_l1 = int(y_w0 + 6), int(y_w1 - 22)
-    ys, xs, ws = [], [], []
-    for y in range(y_l0, y_l1 + 1):
-        if zy0 - 4 <= y <= zy0 + zh + 4:
-            continue
-        kol = np.nonzero(ziel[y, int(x_c) + 12:])[0] + int(x_c) + 12
-        if len(kol) < 4:
-            continue
-        # najdłuższy ciągły odcinek
-        przerwy = np.nonzero(np.diff(kol) > 2)[0]
-        odc = np.split(kol, przerwy + 1)
-        o = max(odc, key=len)
-        ys.append(y)
-        xs.append((o.min() + o.max()) / 2.0)
-        ws.append(len(o))
-    ys, xs, ws = np.array(ys, float), np.array(xs), np.array(ws, float)
-    pelne = np.arange(y_l0, y_l1 + 1, dtype=float)
-    # pod żabą: wielomian 3. stopnia dopasowany do łęczyska nad i pod żabą (łuk bez skoku)
-    wsp = np.polyfit(ys, xs, 4)
-    xs_p = np.where((pelne >= zy0 - 4) & (pelne <= zy0 + zh + 4), np.polyval(wsp, pelne), np.interp(pelne, ys, xs))
-    ws_p = np.interp(pelne, ys, wygladz(ws, 9))
-    xs_p = wygladz(xs_p, 15)
-    y_mid = (y_w0 + y_w1) / 2.0
-    s = 2.0 / float(y_dol - y_gora)
-    gx = float(np.interp(y_mid, pelne, xs_p))
-    S = Skala(s, gx, y_mid)
-    # linia łęczyska w (Z, Y): Z = (x − gx)·s (cięciwa po −Z), Y = (y_mid − y)·s
-    kroki = list(range(0, len(pelne), 15)) + [len(pelne) - 1]
-    linia = [(S.x(xs_p[i]), S.y(pelne[i])) for i in kroki]
-    promien = [max(0.055, S.d(ws_p[i] / 2.0 - OBRYS_PX * 0.5) * 1.45) for i in kroki]
-    r_konc = promien[0]
-    gora = _lok(linia[::-1][-2:][::-1] if False else [linia[1], linia[0]], 320, 0.085, 0.03,
-                -1 if linia[0][0] < linia[1][0] else 1)
-    # kierunek skrętu: zawijas ma iść na zewnątrz (+Z)
-    for znak in (1, -1):
-        g = _lok([linia[1], linia[0]], 330, 0.11, 0.04, znak)
-        if g[3][0] > linia[0][0]:
-            gora = g
-            break
-    for znak in (1, -1):
-        d = _lok([linia[-2], linia[-1]], 330, 0.11, 0.04, znak)
-        if d[3][0] > linia[-1][0]:
-            dol = d
-            break
-    sciezka = gora[::-1] + linia + dol
-    pr = ([r_konc * (0.62 + 0.38 * i / len(gora)) for i in range(len(gora))] + promien +
-          [promien[-1] * (1.0 - 0.38 * (i + 1) / len(dol)) for i in range(len(dol))])
-    dl = [0.0]
-    for i in range(1, len(sciezka)):
-        dl.append(dl[-1] + math.dist(sciezka[i], sciezka[i - 1]))
-    L = dl[-1]
-    i_g = min(range(len(sciezka)), key=lambda i: abs(sciezka[i][1]) + (9 if i < len(gora) or
-                                                                        i >= len(gora) + len(linia) else 0))
-    t_g = dl[i_g] / L
-    czesci = [{"typ": "loft", "nazwa": "leczysko", "punkty": [[0.0, _r(y), _r(z)] for z, y in sciezka],
-               "a": [_r(r * 0.92) for r in pr], "b": [_r(r) for r in pr], "n": 2.0, "segm": 14, "szer": (1, 0, 0),
-               "konce": ["kopula", "kopula"], "ton": "zaba", "bez_decymacji": True,
-               "tony": [{"ton": "zaba_jasna", "kat": [70, 110]},
-                        {"ton": "owijka", "t": [t_g - 0.05, t_g + 0.05]},
-                        {"ton": "owijka_jasna", "t": [t_g - 0.022, t_g - 0.01]},
-                        {"ton": "owijka_jasna", "t": [t_g + 0.01, t_g + 0.022]}],
-               "waga_budzetu": 1.0}]
-    # cięciwa (różowy język) i węzły na końcach
-    zc = S.x(x_c)
-    yc0, yc1 = S.y(y_w0), S.y(y_w1)
-    czesci.append({"typ": "loft", "nazwa": "cieciwa", "punkty": [[0, _r(yc0), _r(zc)], [0, _r((yc0 + yc1) / 2), _r(zc)],
-                                                                  [0, _r(yc1), _r(zc)]],
-                   "a": 0.028, "b": 0.028, "n": 2.0, "segm": 10, "szer": (1, 0, 0), "konce": ["kopula", "kopula"],
-                   "ton": "jezyk"})
-    wezly = []
-    for yy in (yc0, yc1):
-        i_w = min(range(len(linia)), key=lambda i: abs(linia[i][1] - yy))
-        zl = linia[i_w][0]
-        for k in range(4):
-            f = k / 3.0
-            wezly.append([0.0, _r(yy + (0.015 if yy > 0 else -0.015) * (1 - 2 * f)), _r(zc + (zl - zc) * f),
-                          0.065, 0.06, 0.06])
-    czesci.append({"typ": "kule", "nazwa": "wezly", "kule": wezly, "rozdz": 0.016, "ton": "jezyk_ciemny"})
-    # żabka: pod chwytem, na łęczysku od strony +X (w lewej łapie kota to strona na zewnątrz — żabka widoczna, nie
-    # przy boku kota), pyszczkiem na zewnątrz i lekko do celu (+Z)
-    uz = S.d(zh) * 0.9                                        # wysokość żabki (jak na ikonie)
-    i_z = min(range(len(linia)), key=lambda i: abs(linia[i][1] + 0.12 - 0.5 * uz))
-    zc_z, yc_z = linia[i_z]
-    yc_z -= 0.12 + 0.5 * uz - linia[i_z][1] + linia[i_z][1]
-    yc_z = -0.13 - 0.5 * uz
-    zc_z = float(np.interp(-yc_z, [-y for _z, y in linia], [z for z, _y in linia]))
-    przod = np.array([1.0, 0.0, 0.35])
-    przod /= np.linalg.norm(przod)
-    gora_f = np.array([0.0, 1.0, 0.0])
-    prawo = np.cross(gora_f, przod)
-    c0 = np.array([0.06, yc_z, zc_z + 0.02])
-
-    def fp(x, y, z):
-        v = c0 + prawo * (x * uz) + gora_f * (y * uz) + przod * (z * uz)
-        return [_r(v[0]), _r(v[1]), _r(v[2])]
-    kule_z = [fp(0, -0.05, 0) + [_r(0.4 * uz), _r(0.42 * uz), _r(0.36 * uz)],
-              fp(0, 0.3, 0.06) + [_r(0.4 * uz), _r(0.31 * uz), _r(0.36 * uz)]]
-    for zn in (1, -1):
-        kule_z += [fp(zn * 0.24, -0.15, 0.04) + [_r(0.19 * uz), _r(0.24 * uz), _r(0.22 * uz)],
-                   fp(zn * 0.25, -0.34, 0.15) + [_r(0.17 * uz), _r(0.09 * uz), _r(0.17 * uz)],
-                   fp(zn * 0.22, 0.06, 0.17) + [_r(0.11 * uz), _r(0.17 * uz), _r(0.11 * uz)],
-                   fp(zn * 0.22, -0.06, 0.25) + [_r(0.12 * uz), _r(0.08 * uz), _r(0.12 * uz)]]
-    plamki = [{"p": fp(zn * 0.12, 0.05 + 0.1 * k, -0.24), "r": _r(0.07 * uz), "ton": "zaba_ciemna"}
-              for zn in (1, -1) for k in range(2)]
-    czesci.append({"typ": "kule", "nazwa": "zabka", "kule": kule_z, "rozdz": 0.02, "prog": 0.5, "ton": "zaba_jasna",
-                   "tony": [{"ton": "brzuch", "n": [float(przod[0]) * 0.94, -0.34, float(przod[2]) * 0.94, 0.62],
-                             "y": [yc_z - 0.3 * uz, yc_z + 0.16 * uz]},
-                            {"ton": "zaba_ciemna", "ny": [-1.0, -0.6]}],
-                   "kropki": plamki, "waga_budzetu": 0.9})
-    for zn in (1, -1):                                       # oczy: kule z czarną źrenicą ku przodowi
-        o = fp(zn * 0.16, 0.5, 0.12)
-        czesci.append({"typ": "obrot", "nazwa": "oko", "profil": [[_r(0.12 * uz * math.sin(math.radians(a))),
-                                                                   _r(-0.12 * uz * math.cos(math.radians(a)))]
-                                                                  for a in range(0, 181, 20)],
-                       "srodek": o, "segm": 12, "ton": "oko",
-                       "kropki": [{"kier": [float(przod[0] + prawo[0] * zn * 0.25), 0.1, float(przod[2] + prawo[2] * zn * 0.25)],
-                                   "r": 38, "ton": "zrenica"}], "bez_decymacji": True})
-    jez = [fp(0.04, 0.2, 0.3), fp(0.07, 0.08, 0.38), fp(0.1, -0.08, 0.4), fp(0.12, -0.2, 0.36)]
-    czesci.append({"typ": "loft", "nazwa": "jezyk zabki", "punkty": jez, "a": [_r(0.06 * uz), _r(0.075 * uz),
-                                                                              _r(0.08 * uz), _r(0.07 * uz)],
-                   "b": _r(0.025 * uz), "n": 2.2, "segm": 10, "szer": [float(prawo[0]), 0.0, float(prawo[2])],
-                   "konce": ["kopula", "kopula"], "ton": "jezyk",
-                   "tony": [{"ton": "jezyk_ciemny", "kat": [80, 100]}]})
-    paleta = {"zaba": "64973C", "zaba_ciemna": "466F2A", "zaba_jasna": "8DBB55", "brzuch": "D3DB8E",
-              "owijka": "35561F", "owijka_jasna": "7EA94A", "jezyk": "E58AA0", "jezyk_ciemny": "C2627E",
-              "oko": "F1D33E", "zrenica": "1E1A14"}
-    return {"id": "bagno_luk_rechotka", "klucz": "Bron_BagnoEpicki_Zwiadowca", "paleta": paleta, "budzet": 4000,
-            "czesci": czesci, "zaczep": "LeftGripAttachment", "skala_px": s,
-            "ujecia": [{"nazwa": "przod", "obrot": (0, -90, 0), "kamera": (0.0, 0.12, 1.0)},
-                       {"nazwa": "bok", "obrot": (0, 0, 0), "kamera": (0.0, 0.12, 1.0)},
-                       {"nazwa": "trzy_czwarte", "obrot": (-12, -55, 0), "kamera": (0.0, 0.1, 1.0)}]}
+    """Łuk Rechotka — od 3.12.2026 (poprawka wygięcia w C po planszy próby) budowany szablonem łuku
+    w bronie_gladkie_bagno.py (luk_rechotka): łęczysko dochodzi do końców cięciwy jak na ikonie."""
+    from swiat.postacie import bronie_gladkie_bagno as BB
+    return BB.luk_rechotka()
 
 
 # =========================================================================== MAG: Kostur Zarodników
@@ -916,6 +772,9 @@ NAZWY = {"bagno_miecz_z_huby": "Miecz z Huby", "bagno_luk_rechotka": "Łuk Recho
 # Kota-Wojownika; przeszukanie siatki pochyleń (każda klatka chodu i ataku, co 3. spoczynku): (5°, 15°, −20°, 30°) —
 # spoczynek +0,17, chód +0,22, atak +0,03, ziemia +0,80 studa.
 POCHYLENIE = {"bagno_miecz_z_huby": (5.0, 15.0, -20.0, 30.0)}
+# id broni → klucz ikony UI (plansza); moduły krain dopisują swoje (bronie_gladkie_<kraina>.zarejestruj)
+KLUCZE = {"bagno_miecz_z_huby": "Bron_Bagno2_Wojownik", "bagno_luk_rechotka": "Bron_BagnoEpicki_Zwiadowca",
+          "bagno_kostur_zarodnikow": "Bron_Bagno2_Mag"}
 
 
 def korekta(id_):
@@ -1004,8 +863,14 @@ def buduj(ids, tmp):
                          "kosc": kosc, "R0": R0, "t0": t0, "klip": klip, "klatka": klatka, "kierunek": w["kamera"],
                          "tmp": tmp, "wyj": os.path.join(tmp, "%s_kot_%s.jpg" % (i, poza)), "rozmiar": 760})
     blender({"wyj": WYNIK, "tmp": tmp, "koty": koty}, tmp)
-    with open(os.path.join(WYNIK, "trojkaty.json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump({i: wynik[i]["trojkaty"] for i in ids}, f, ensure_ascii=False, indent=1)
+    p_tr = os.path.join(WYNIK, "trojkaty.json")
+    tr = {}
+    if os.path.isfile(p_tr):
+        with open(p_tr, encoding="utf-8") as f:
+            tr = json.load(f)
+    tr.update({i: wynik[i]["trojkaty"] for i in ids})
+    with open(p_tr, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(tr, f, ensure_ascii=False, indent=1)
     return wynik
 
 
@@ -1107,8 +972,7 @@ def plansza(id_, tmp, kontr=None, trojkaty=None):
     w = AKTORZY[id_]
     dr.text((18, 14), "%s — model gładki z ikony UI (propozycja, próba metody)" % NAZWY[id_], font=fb, fill="#ffffff")
     from PIL import Image as I
-    klucz = {"bagno_miecz_z_huby": "Bron_Bagno2_Wojownik", "bagno_luk_rechotka": "Bron_BagnoEpicki_Zwiadowca",
-             "bagno_kostur_zarodnikow": "Bron_Bagno2_Mag"}[id_]
+    klucz = KLUCZE[id_]
     rano_model, rano_kot = _rano(id_)
     rzad1 = [("Ikona z UI", I.open(os.path.join(FOLDER_IKON, klucz + ".png")).convert("RGBA"), "#2c2540"),
              ("Nowy model — przód", I.open(os.path.join(tmp, id_ + "_przod.png")).convert("RGBA"), "#2c2540"),
@@ -1195,6 +1059,24 @@ def main(argv):
                                                                          v["ziemia"], "" if v["czysto"] else "  UWAGA"))
     return 0
 
+
+def _dolacz_krainy():
+    """Bronie krain w osobnych modułach (3.12.2026: bronie_gladkie_bagno.py — szablony rodzin miecz / łuk / kostur
+    i bronie Bagna): każdy dopisuje swoje wpisy do BRONIE, AKTORZY, NAZWY, POCHYLENIE i KLUCZE tego modułu funkcją
+    zarejestruj(bg). Moduł bez tej funkcji jest pomijany."""
+    import importlib
+    for nazwa in ("bronie_gladkie_bagno",):
+        try:
+            m = importlib.import_module("swiat.postacie." + nazwa)
+        except ModuleNotFoundError as e:
+            if e.name != "swiat.postacie." + nazwa:
+                raise
+            continue
+        if hasattr(m, "zarejestruj"):
+            m.zarejestruj(sys.modules[__name__])
+
+
+_dolacz_krainy()
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

@@ -1,25 +1,25 @@
 {
  "idle_luk": {
-  "odstep": 0.24,
-  "bryla": "Ogon pasek 2 (TailTip)",
-  "klatka": 38,
-  "ziemia": 0.426,
+  "odstep": 0.325,
+  "bryla": "Ogon zawijas (TailTip)",
+  "klatka": 32,
+  "ziemia": 0.2,
   "klatka_ziemi": 30,
   "czysto": true
  },
  "chod_luk": {
-  "odstep": 0.158,
-  "bryla": "Ogon pasek 1 (TailTip)",
-  "klatka": 10,
-  "ziemia": 0.41,
+  "odstep": 0.113,
+  "bryla": "Ogon pasek 0 (TailTip)",
+  "klatka": 12,
+  "ziemia": 0.18,
   "klatka_ziemi": 8,
   "czysto": true
  },
  "atak_luk": {
-  "odstep": 0.012,
-  "bryla": "Was L1 (Head)",
-  "klatka": 20,
-  "ziemia": 0.479,
+  "odstep": 0.081,
+  "bryla": "Ogon zawijas (TailTip)",
+  "klatka": 18,
+  "ziemia": 0.248,
   "klatka_ziemi": 0,
   "czysto": true
  }

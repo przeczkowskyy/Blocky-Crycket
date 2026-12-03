@@ -32,6 +32,8 @@ Słonecznego Kamienia (miecz), D3 Bananowy Łuk, D4 Łuk Jaguara, D5 Kij do Self
 D6 Wędka Czarodzieja (rodzaj u Maga po poprawce Aktorzy.rodzajBroni), D7 konsola.
 Partia „gladkie” (3.12.2026, swiat/postacie/bronie_gladkie.py): G1 Miecz z Huby, G2 Łuk Rechotka, G3 Kostur
 Zarodników — nowe modele, G4 konsola.
+Partia „gladkie_bagno” (3.12.2026, swiat/postacie/bronie_gladkie_bagno.py): H1–H10 pozostałe bronie Bagna i Łuk
+Rechotka z poprawionym wygięciem, H11 konsola.
 Wynik: <wyj>/wynik.json. Kod 0 = wszystko OK, 1 = błąd, 2 = brak warunków.
 """
 import argparse
@@ -79,6 +81,20 @@ PARTIE = {
         ("G1", "wojownik", "bagno_miecz_z_huby", "miecz", "atak", False),
         ("G2", "zwiadowca", "bagno_luk_rechotka", "luk", "atak_luk", True),
         ("G3", "mag", "bagno_kostur_zarodnikow", "kostur", "atak", True),
+    ),
+    # 3.12.2026: pozostałe bronie Bagna metodą gładką (swiat/postacie/bronie_gladkie_bagno.py) i Łuk Rechotka
+    # z poprawionym wygięciem — jedna sesja Play na wszystkie
+    "gladkie_bagno": (
+        ("H1", "wojownik", "bagno_miecz_z_wiosla", "miecz", "atak", False),
+        ("H2", "wojownik", "bagno_komarza_szpada", "dzida", "atak_pchniecie", False),
+        ("H3", "wojownik", "bagno_zebata_szabla", "szabla", "atak", False),
+        ("H4", "zwiadowca", "bagno_proca_z_drewna", "proca", "atak_proca", True),
+        ("H5", "zwiadowca", "bagno_trzcinowy_luk", "luk", "atak_luk", True),
+        ("H6", "zwiadowca", "bagno_luk_wazki", "luk", "atak_luk", True),
+        ("H7", "zwiadowca", "bagno_luk_rechotka", "luk", "atak_luk", True),
+        ("H8", "mag", "bagno_wedka_czarodzieja", "wedka", "atak", True),
+        ("H9", "mag", "bagno_kostur_swietlikow", "kostur", "atak", True),
+        ("H10", "mag", "bagno_kostur_bulgotnika", "kostur", "atak", True),
     ),
 }
 

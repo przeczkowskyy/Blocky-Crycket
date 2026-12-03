@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót ed9e60941315.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 8ce5b1a3f259.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "ed9e60941315"
+D.skrot = "8ce5b1a3f259"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -1742,7 +1742,7 @@ D.przedmioty["bagno_miecz_z_wiosla"] = {
 		zaczep = "RightGripAttachment",
 		chwyt = "miecz",
 		lapa = "prawa",
-		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -41.641, -61.118, 62.764 } },
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -80, -90, 105 } },
 	},
 }
 D.przedmioty["bagno_miecz_z_wiosla"].segmenty = {}
@@ -1774,7 +1774,7 @@ D.przedmioty["bagno_komarza_szpada"] = {
 		zaczep = "RightGripAttachment",
 		chwyt = "miecz",
 		lapa = "prawa",
-		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -41.641, -61.118, 62.764 } },
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -63.905, 114.587, -101.61 } },
 	},
 }
 D.przedmioty["bagno_komarza_szpada"].segmenty = {}
@@ -1790,7 +1790,7 @@ D.przedmioty["bagno_zebata_szabla"] = {
 		zaczep = "RightGripAttachment",
 		chwyt = "miecz",
 		lapa = "prawa",
-		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -41.641, -61.118, 62.764 } },
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -78.232, 129.383, -115.723 } },
 	},
 }
 D.przedmioty["bagno_zebata_szabla"].segmenty = {}
@@ -1951,7 +1951,7 @@ D.przedmioty["bagno_proca_z_drewna"] = {
 		zaczep = "RightGripAttachment",
 		chwyt = "proca",
 		lapa = "prawa",
-		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -85, 30, 0 } },
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -62.867, 64.231, -25.769 } },
 	},
 }
 D.przedmioty["bagno_proca_z_drewna"].segmenty = {}
@@ -1999,7 +1999,7 @@ D.przedmioty["bagno_luk_rechotka"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.2, 0.25, 0 }, rot = { -3.149, -48.362, 45.274 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.2, 0.25, 0 }, rot = { 3.722, -71.946, 39.315 } },
 	},
 }
 D.przedmioty["bagno_luk_rechotka"].segmenty = {}

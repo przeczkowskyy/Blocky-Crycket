@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (bronie gładkie: Bagno w grze, Dżungla — modele)
+- **Bagno (wdrożone, 12:28):** 9 broni metodą gładką z ikon UI plus Łuk Rechotka wygięty w C, na szablonach rodzin (`swiat/postacie/bronie_gladkie_bagno.py`: miecz, łuk, kostur; proca osobno). Chwyt w pięści sprawdzony klatka po klatce w klipach walki, pięć broni z własnym pochyleniem. 10 modeli wgranych i podmienionych w `ReplicatedStorage/BronieKlas`, dane przymierzalni przebudowane, próba Play 11/11 ze znacznikiem próby (bez zapisu gracza). Raport r-20261203-122806-19ec.
+- **Dżungla (modele, bez wdrożenia):** 8 broni Wojownika i Zwiadowcy (Opus, ok. 4–5 min na broń dzięki szablonom) i 4 bronie Maga (Sonnet, ok. 8 min na broń, sprawdzone przez Opusa). Plansze każdej broni w `swiat/postacie/wynik/bronie_gladkie/`.
+- **Do poprawy na koniec (ocena Opusa):** Ostrze Słonecznego Kamienia, Łuk z Mapą Skarbów, Kij do Selfie, Papuzi Kostur, Proca z Wyrzuconego Drewna — w [[Zadania]].
+- **Pliki:** `swiat/postacie/` (`bronie_gladkie.py`, `bronie_gladkie_bagno.py`, `bronie_gladkie_dzungla*.py`, `bronie_klas_*`, `wynik/bronie_gladkie/`), `swiat/stroje_proba/zrodla/`, `swiat/test_walki2/testy/proba_broni_play.py`; [[Zadania]].
+
 ## 2026-12-03 · Claude Code u Karola (workflow broni gładkich: Sonnet buduje, Opus sprawdza)
 - **Karol 3.12 ok. 12:00:** po próbie trzech broni („kierunek jest właściwy”) i próbie tańszego modelu (Kokosowa Laska, Mag Dżungli — ok. 10 min i ok. 220 tys. tokenów zamiast ok. 1 mln tokenów i 3 godzin na trzy bronie przy budowie narzędzia na Opusie): „idziemy tym workflowem. Raportuj mi każdą wypchaną broń. Na samym końcu te bronie, które wyjdą słabo, poprawimy nawet Fablem.”
 - **Workflow:** Sonnet buduje bronie na szablonach rodzin (miecz, łuk, kostur) z najwyżej dwiema rundami poprawek; agent główny (Opus) sprawdza planszę każdej klasy i wskazuje poprawki; każda broń ma osobną planszę i trafia do Karola przy pushu. Trwają: Bagno (9 broni i wygięcie Łuku Rechotka, Opus, z wdrożeniem), Dżungla — Wojownik i Zwiadowca (Opus, same modele), Dżungla — Mag (Sonnet, same modele). Postawa łucznika (klipy Kota-Zwiadowcy) po wdrożeniu Bagna — w [[Zadania]].
