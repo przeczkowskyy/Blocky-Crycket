@@ -127,6 +127,11 @@ def _zloz_kota(k):
                 if i:
                     o.data = w.data.copy()
                     bpy.context.scene.collection.objects.link(o)
+                    # kopia dziedziczy przypięcie pierwowzoru do kości Left… (grupa wierzchołków i modyfikator):
+                    # bez czyszczenia siatka szła za średnią obu kości i prawa strona „wisiała” w ruchu
+                    o.vertex_groups.clear()
+                    for mod in list(o.modifiers):
+                        o.modifiers.remove(mod)
                 o.matrix_world = Matrix.Translation(C3 @ t) @ M @ mw
                 bpy.context.view_layer.update()
                 BP.przypnij(o, m["arm"], kosc)
