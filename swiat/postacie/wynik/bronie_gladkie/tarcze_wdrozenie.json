@@ -1729,5 +1729,199 @@
    "czysto": true
   },
   "odbiega_od_ikony": "5 zachodzących pasów wokół głowy; głowa uproszczona (stożek z uszami), łapy jako dwa walce; 6 run na pasach i znak na czole (ikona ma ok. 12)"
+ },
+ "skrzydlo_smoka": {
+  "id": "tarcza_skrzydlo_smoka",
+  "nazwa": "Skrzydło Smoka Burzy",
+  "zestaw": "Smoczy Rycerz Burzy",
+  "kraina": null,
+  "rzadkosc": "unique",
+  "klasa": "wojownik",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "miecz_zestawu": "unique_smok",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/tarcza_skrzydlo_smoka.glb",
+  "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_skrzydlo_smoka_ikona.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/tarcza_skrzydlo_smoka_plansza.jpg",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/tarcza_skrzydlo_smoka_efekty.json",
+  "siatki": {
+   "tarcza_skrzydlo_smoka": 2876,
+   "Swiec_Pekniecia": 496,
+   "Swiec_Krysztal": 288
+  },
+  "trojkaty": 3660,
+  "zaczep": "LeftGripAttachment",
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "uwaga": "GLB: lico +Z, punkt (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; tarcza leży po zewnętrznej stronie lewego przedramienia (środek tarczy ok. (0, 0.30, 0.42))"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.46,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 36,
+    "miecz": 2.267,
+    "miecz_klatka": 30,
+    "ziemia": 0.773,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.341,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 14,
+    "miecz": 2.307,
+    "miecz_klatka": 12,
+    "ziemia": 0.59,
+    "klatka_ziemi": 16,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": -0.101,
+    "bryla": "Glowa (Head)",
+    "klatka": 14,
+    "miecz": 1.9,
+    "miecz_klatka": 10,
+    "ziemia": 0.805,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "unik": {
+    "odstep": -0.063,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 1.902,
+    "miecz_klatka": 7,
+    "ziemia": 0.715,
+    "klatka_ziemi": 11,
+    "czysto": false
+   },
+   "trafienie": {
+    "odstep": 0.331,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 4,
+    "miecz": 2.358,
+    "miecz_klatka": 16,
+    "ziemia": 0.782,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.368,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 32,
+    "miecz": 2.126,
+    "miecz_klatka": 0,
+    "ziemia": 0.407,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.355,
+    "bryla": "Was L1 (Head)",
+    "klatka": 15,
+    "miecz": 2.216,
+    "miecz_klatka": 15,
+    "ziemia": 0.701,
+    "klatka_ziemi": 16,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": -0.109,
+    "bryla": "Glowa (Head)",
+    "klatka": 8,
+    "miecz": 1.976,
+    "miecz_klatka": 8,
+    "ziemia": 0.589,
+    "klatka_ziemi": 16,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.09,
+    "bryla": "Kepka (Head)",
+    "klatka": 13,
+    "miecz": 2.09,
+    "miecz_klatka": 12,
+    "ziemia": 0.654,
+    "klatka_ziemi": 20,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.41,
+    "bryla": "Was L1 (Head)",
+    "klatka": 15,
+    "miecz": 1.971,
+    "miecz_klatka": 15,
+    "ziemia": 0.683,
+    "klatka_ziemi": 16,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.349,
+    "bryla": "Was L1 (Head)",
+    "klatka": 17,
+    "miecz": 1.548,
+    "miecz_klatka": 19,
+    "ziemia": 0.741,
+    "klatka_ziemi": 21,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 18,
+    "miecz": 2.042,
+    "miecz_klatka": 18,
+    "ziemia": 0.532,
+    "klatka_ziemi": 30,
+    "czysto": false
+   },
+   "kamienna_skora": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "miecz": 2.018,
+    "miecz_klatka": 23,
+    "ziemia": 0.782,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": 0.522,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 9,
+    "miecz": 1.968,
+    "miecz_klatka": 3,
+    "ziemia": 0.768,
+    "klatka_ziemi": 15,
+    "czysto": true
+   }
+  },
+  "kontrola_wymagana": {
+   "odstep_ciala": 0.341,
+   "odstep_miecza": 2.126,
+   "ziemia": 0.407,
+   "zapas": 0.05,
+   "czysto": true
+  },
+  "odbiega_od_ikony": "kości: krawędź natarcia, lewy brzeg i 2 palce (na ikonie ok. 5 żeber); dolny brzeg wygładzony — szpice i wcięcia bez drobnych postrzępień; błyskawice uproszczone do 8 pęknięć i 5 żyłek (Swiec_), poświata to efekt; tęczowy połysk krawędzi to obwódka Unique (pryzmat), nie tekstura; dodane (styl Miecza Gromu, na ikonie brak): złota oprawa z kryształem na nadgarstku i złoty pierścień rogu"
  }
 }

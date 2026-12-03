@@ -28,5 +28,10 @@
  "zwiniety_pancernik": {
   "tarcza_zwiniety_pancernik": 2728,
   "Swiec_Runy": 874
+ },
+ "skrzydlo_smoka": {
+  "tarcza_skrzydlo_smoka": 2876,
+  "Swiec_Pekniecia": 496,
+  "Swiec_Krysztal": 288
  }
 }

@@ -17,7 +17,8 @@ nowych setów” notatki sejfu „Sety epickie, legendarne i Unique — Bagno i 
   tarcza_plaster_ananasa      Plaster Ananasa (Ananasowy Rycerz, Dżungla)         — Ananasowy Miecz
   tarcza_kolo_sterowe         Koło Sterowe (Papuzi Pirat, Dżungla)                — Pierzasta Szabla
   tarcza_zwiniety_pancernik   Zwinięty Pancernik (legenda, Pancernik Ruin)        — Kamienny Młot Pancernika Ruin; Swiec_Runy
-NIE tu: Skrzydło Smoka Burzy (Unique — Unique zawsze robi mocniejszy model).
+  tarcza_skrzydlo_smoka       Skrzydło Smoka Burzy (Unique, Smoczy Rycerz Burzy)  — Miecz Gromu; Swiec_Pekniecia, Swiec_Krysztal,
+                              łuki elektryczne Efekt_Luk0–5, tęczowa obwódka Unique (słowo „pryzmat”)
 
 Metoda jak przy broniach: kontur i proporcje z ikony (arkusz → wycinek, tło usunięte), profile obrotowe, lofty z zaokrągleniem,
 czyste plamy koloru (paleta 2–3 tonów na materiał, jedna tekstura), Blender w tle (bronie_gladkie_legendy_blender.py:
@@ -81,6 +82,7 @@ IKONY = {
     "plaster_ananasa": ((310, 430, 560, 720), 3.0, True),
     "kolo_sterowe": ((555, 420, 860, 740), 3.0, True),
     "zwiniety_pancernik": ((855, 430, 1110, 735), 3.0, False),
+    "skrzydlo_smoka": ((1110, 390, 1376, 750), 3.0, False),
 }
 NAZWY_PL = {
     "kolo_ratunkowe": "Koło Ratunkowe (Flisak, Bagno)",
@@ -92,20 +94,24 @@ NAZWY_PL = {
     "plaster_ananasa": "Plaster Ananasa (Ananasowy Rycerz, Dżungla)",
     "kolo_sterowe": "Koło Sterowe (Papuzi Pirat, Dżungla)",
     "zwiniety_pancernik": "Zwinięty Pancernik (legenda, Pancernik Ruin, Dżungla)",
+    "skrzydlo_smoka": "Skrzydło Smoka Burzy (Unique, Smoczy Rycerz Burzy)",
 }
 ZESTAWY = {"kolo_ratunkowe": ("Flisak", "bagno", "rzadka"), "kapelusz_muchomora": ("Rycerz Muchomor", "bagno", "rzadka"),
            "packa_na_muchy": ("Komarnik", "bagno", "rzadka"), "pancerz_klodoklapa": ("Pancerz Kłodokłapa", "bagno", "epicka"),
            "muszla_przyplywu": ("Król Topieli", "bagno", "legendarna"),
            "parasol_plazowy": ("Turysta z Maczetą", "dzungla", "rzadka"),
            "plaster_ananasa": ("Ananasowy Rycerz", "dzungla", "rzadka"), "kolo_sterowe": ("Papuzi Pirat", "dzungla", "rzadka"),
-           "zwiniety_pancernik": ("Pancernik Ruin", "dzungla", "legendarna")}
+           "zwiniety_pancernik": ("Pancernik Ruin", "dzungla", "legendarna"),
+           "skrzydlo_smoka": ("Smoczy Rycerz Burzy", None, "unique")}     # Unique: wspólna pula, bez krainy
 # miecz zestawu (prawa łapa kota, id z bronie_gladkie), z którym tarcza jest kontrolowana i pokazywana na planszy
 MIECZE = {"kolo_ratunkowe": "bagno_miecz_z_wiosla", "kapelusz_muchomora": "bagno_miecz_z_huby",
           "packa_na_muchy": "bagno_komarza_szpada", "pancerz_klodoklapa": "bagno_zebata_szabla",
           "muszla_przyplywu": "legenda_krol_topieli", "parasol_plazowy": "dzungla_maczeta_turysty",
           "plaster_ananasa": "dzungla_ananasowy_miecz", "kolo_sterowe": "dzungla_pierzasta_szabla",
-          "zwiniety_pancernik": "legenda_pancernik"}
+          "zwiniety_pancernik": "legenda_pancernik", "skrzydlo_smoka": "unique_smok"}
 LEGENDY = ("muszla_przyplywu", "zwiniety_pancernik")
+UNIQUE = ("skrzydlo_smoka",)
+Z_EFEKTAMI = LEGENDY + UNIQUE          # tarcze z <id>_efekty.json
 
 
 def idt(slug):
@@ -785,6 +791,230 @@ def zwiniety_pancernik():
     return opis_tarczy("zwiniety_pancernik", paleta, cz, 3300, siatki, efekty=ef)
 
 
+# =========================================================================== UNIQUE: Skrzydło Smoka Burzy (Smoczy Rycerz Burzy)
+# Współrzędne w px wycinka ikony ×3 (tarcza_skrzydlo_smoka_ikona.png). Kości wychodzą z nadgarstka u nasady rogu:
+# E = krawędź natarcia (prawy brzeg, liczona z konturu), F3 = lewy brzeg do płata (z konturu), F2 i F1 = palce do
+# szpiców dolnego brzegu. Pęknięcia i żyłki = zygzaki błyskawic z ikony (uproszczone).
+SK_WYSOKOSC = 1.4      # 1,6 próbowane: klipy umiejętności Wojownika wkładały róg w głowę (−0,2 studa)
+SK_STAW = (332.0, 128.0)
+SK_PALCE = {"F2": [(322, 150), (312, 300), (300, 450), (288, 600), (270, 740), (245, 858)],
+            "F1": [(345, 150), (372, 300), (400, 450), (425, 600), (445, 750), (455, 860), (452, 955)]}
+SK_ROG = [(322, 124), (300, 104), (274, 80), (248, 58), (226, 44)]
+SK_PEKNIECIA = [
+    [(280, 357), (330, 352), (368, 392), (388, 410), (423, 388), (468, 410), (500, 402)],
+    [(500, 402), (508, 350), (512, 300), (520, 262)],
+    [(500, 402), (540, 432), (575, 445), (605, 470), (615, 500), (650, 500)],
+    [(480, 415), (470, 455), (452, 500), (430, 540), (400, 562), (360, 590), (300, 592), (248, 600), (238, 640)],
+    [(190, 462), (218, 490), (262, 487), (272, 530), (242, 562), (248, 600)],
+    [(400, 562), (430, 600), (456, 640), (482, 680), (500, 712), (518, 758)],
+    [(528, 590), (560, 622), (588, 660), (610, 700), (640, 748)],
+    [(530, 505), (575, 512), (600, 545), (640, 535)]]
+SK_ZYLKI = [[(330, 352), (318, 318), (326, 286)], [(452, 500), (420, 482), (394, 472)], [(300, 592), (290, 640), (302, 690)],
+            [(588, 660), (558, 692), (548, 730)], [(262, 487), (242, 442), (252, 404)]]
+
+
+def _przepr(pts, krok):
+    """Łamana przepróbkowana co `krok` (px)."""
+    import numpy as np
+    P_ = np.asarray(pts, float)
+    d = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(P_, axis=0), axis=1))]
+    n = max(2, int(round(d[-1] / krok)) + 1)
+    t = np.linspace(0.0, d[-1], n)
+    return np.stack([np.interp(t, d, P_[:, 0]), np.interp(t, d, P_[:, 1])], 1)
+
+
+def _sk_geometria():
+    """Skrzydło z ikony: maska, kości, podział błony na pola kości (najbliższa kość), przekroje błony wzdłuż każdej kości
+    (środek i półszerokość pola w poprzek kości) i wysokość lica błony hz(px) — do kładzenia kości, pęknięć i zaczepów."""
+    import numpy as np
+    from scipy.spatial import cKDTree
+    rgba = usun_tlo(_rgb_wycinka("skrzydlo_smoka"), False)
+    m = rgba[..., 3] > 128
+    H, W = m.shape
+    ys, xs = np.nonzero(m)
+    s = SK_WYSOKOSC / float(ys.max() - ys.min())
+    xc, yc = float(xs.mean()), float(ys.mean())
+
+    def wiersz(y):
+        return xs[ys == y]
+    yb = int(ys.max())
+    E = [(348.0, 100.0)] + [(float(wiersz(y).max()) - 26.0, float(y)) for y in range(170, 1000, 40)] + \
+        [(float(wiersz(yb).mean()), yb - 16.0)]
+    # F3: lewy brzeg do płata; dwa ostatnie punkty schodzą przez płat (błona płata ma swoje przekroje, pręt kończy się
+    # na szpicu płata)
+    F3 = [(318.0, 140.0)] + [(float(wiersz(y).min()) + 24.0, float(y)) for y in range(180, 430, 40)] + \
+         [(150.0, 458.0), (100.0, 488.0), (62.0, 522.0), (68.0, 590.0), (94.0, 650.0)]
+    kosci = {"E": E, "F1": SK_PALCE["F1"], "F2": SK_PALCE["F2"], "F3": F3}
+    gl = {k: _przepr(BG.chaikin(np.asarray(v, float), 2), 6.0) for k, v in kosci.items()}
+    prety = {k: (_przepr(BG.chaikin(np.asarray(v[:-2], float), 2), 6.0) if k == "F3" else gl[k]) for k, v in kosci.items()}
+    nazwy = list(gl)
+    pr = np.concatenate([gl[k] for k in nazwy])
+    et = np.concatenate([[i] * len(gl[k]) for i, k in enumerate(nazwy)])
+    _d, idx = cKDTree(pr).query(np.stack([xs, ys], 1).astype(float))
+    lab = np.full(m.shape, -1, int)
+    lab[ys, xs] = et[idx]
+    przek = {}
+    for i, k in enumerate(nazwy):
+        Pk = _przepr(gl[k], 34.0)
+        T = np.gradient(Pk, axis=0)
+        T /= np.linalg.norm(T, axis=1)[:, None]
+        N = np.stack([-T[:, 1], T[:, 0]], 1)
+        e = np.zeros((len(Pk), 2))
+        for j, p in enumerate(Pk):
+            for si, sg in enumerate((1.0, -1.0)):
+                r = 0
+                while r < 420:
+                    x, y = int(round(p[0] + sg * N[j, 0] * (r + 1))), int(round(p[1] + sg * N[j, 1] * (r + 1)))
+                    if not (0 <= x < W and 0 <= y < H) or lab[y, x] != i:
+                        break
+                    r += 1
+                e[j, si] = r
+        e[:, 0], e[:, 1] = BG.wygladz(e[:, 0], 3), BG.wygladz(e[:, 1], 3)
+        C = Pk + N * ((e[:, 0] - e[:, 1]) / 2.0)[:, None]
+        Bp = (e[:, 0] + e[:, 1]) / 2.0 + 3.0
+        ok = Bp >= 5.0
+        przek[k] = {"C": C[ok], "T": T[ok], "N": N[ok], "B": Bp[ok], "A": np.clip(0.5 * Bp[ok] * s, 0.012, 0.04)}
+    CC = np.concatenate([v["C"] for v in przek.values()])
+    TT = np.concatenate([v["T"] for v in przek.values()])
+    NN = np.concatenate([v["N"] for v in przek.values()])
+    BBp = np.concatenate([v["B"] for v in przek.values()])
+    AA = np.concatenate([v["A"] for v in przek.values()])
+
+    def hz(q):
+        """Wysokość lica błony (studa nad tylną płaszczyzną) w punkcie q (px); poza błoną 0,05."""
+        d = np.asarray(q, float) - CC
+        dt = np.abs((d * TT).sum(1))
+        u = np.abs((d * NN).sum(1)) / BBp
+        w = (dt <= 19.0) & (u <= 1.0)
+        if not w.any():
+            return 0.05
+        return float((AA[w] * (1.0 + (1.0 - u[w] ** 2.2) ** (1.0 / 2.2))).max())
+    return {"m": m, "lab": lab, "s": s, "xc": xc, "yc": yc, "kosci": gl, "prety": prety, "przek": przek, "hz": hz}
+
+
+@tarcza("skrzydlo_smoka")
+def skrzydlo_smoka():
+    """Skrzydło Smoka Burzy (Unique, Smoczy Rycerz Burzy — do Miecza Gromu): złożone smocze skrzydło z ciemnej stali,
+    wysokość 1,4 studa, obrys z ikony. Błona: po jednym pasie na kość (krawędź natarcia, lewy brzeg do płata, dwa palce),
+    każdy pas to przekroje pola kości w poprzek kości (soczewka — błona najgrubsza przy kości, w dolinach między kośćmi
+    cieńsza), więc dolny brzeg ma szpice i wcięcia jak na ikonie. Kości to jasne stalowe pręty na błonie, u nasady
+    staw z rogiem i złotym pierścieniem. Na nadgarstku złota trójkątna oprawa z kryształem jak u Miecza Gromu
+    (Swiec_Krysztal). Pęknięcia (zygzaki błyskawic z ikony) i cienkie żyłki to Swiec_Pekniecia (błękit elektryczny).
+    Iskry między żebrami to efekt (łuki Efekt_Luk0–5), tęczowy połysk krawędzi to obwódka Unique (pryzmat) — nie
+    geometria."""
+    import numpy as np
+    g = _sk_geometria()
+    s, xc, yc, hz = g["s"], g["xc"], g["yc"], g["hz"]
+
+    def Pp(q, z):
+        return P((q[0] - xc) * s, -(q[1] - yc) * s, z)
+    cz = []
+    # ---- błona: pas na kość (soczewka), na przemian dwa tony, spód ciemniejszy
+    for k_, (k, pr) in enumerate(g["przek"].items()):
+        cz.append({"typ": "loft", "nazwa": "błona %s" % k, "punkty": [Pp(c, a) for c, a in zip(pr["C"], pr["A"])],
+                   "a": [_r(a) for a in pr["A"]], "b": [_r(b * s) for b in pr["B"]], "n": 2.2, "segm": 8,
+                   "szer": (0, 0, 1), "konce": ["kopula", "kopula"], "kopula": 0.9,
+                   "ton": "blona" if k_ % 2 == 0 else "blona_2", "tony": [{"ton": "blona_c", "n": [0, 0, -1, 0.3]}]})
+    # ---- kości: pręty na grzbiecie błony
+    R_KOSCI = {"E": (0.032, 0.016), "F1": (0.022, 0.01), "F2": (0.022, 0.01), "F3": (0.026, 0.012)}
+    for k, pts in g["prety"].items():
+        Q = _przepr(pts, 40.0)
+        n_ = len(Q)
+        r0, r1 = R_KOSCI[k]
+        rr = [r0 + (r1 - r0) * (j / float(n_ - 1)) ** 1.3 for j in range(n_)]
+        pret = BB.rurka("kość %s" % k, [Pp(q, hz(q) - 0.3 * r) for q, r in zip(Q, rr)], 1.0, "kosc",
+                        [{"ton": "kosc_j", "n": [0, 0, 1, 0.55]}, {"ton": "kosc_c", "n": [0, 0, -1, 0.2]}],
+                        konce=("kopula", "kopula"), segm=6, szer=(0, 0, 1))
+        pret.update({"a": [_r(r) for r in rr], "b": [_r(r) for r in rr], "bez_decymacji": True})
+        cz.append(pret)
+    # ---- staw, róg i złoty pierścień u nasady rogu
+    J = np.asarray(SK_STAW)
+    cz.append(kula_t("staw", ((J[0] - xc) * s, -(J[1] - yc) * s, 0.05), 0.065, "kosc", segm=12, n=8,
+                     tony=[{"ton": "kosc_j", "n": [0, 0.3, 0.9, 0.6]}]))
+    Q = _przepr(BG.chaikin(np.asarray(SK_ROG, float), 2), 12.0)
+    n_ = len(Q)
+    rr = [0.046 * (1.0 - j / float(n_ - 1)) ** 0.8 + 0.005 for j in range(n_)]
+    rog = BB.rurka("róg", [Pp(q, 0.07) for q in Q], 1.0, "rog",
+                   [{"ton": "rog_j", "n": [0, 0, 1, 0.5]}, {"ton": "rog_c", "n": [0.6, -0.6, 0, 0.3]}],
+                   konce=("plaski", "szpic"), segm=8, szer=(0, 0, 1))
+    rog.update({"a": [_r(r) for r in rr], "b": [_r(r) for r in rr], "bez_decymacji": True})
+    cz.append(rog)
+    d = np.array([Q[2][0] - Q[0][0], -(Q[2][1] - Q[0][1])])
+    d /= np.linalg.norm(d)
+    c0 = Pp(Q[1], 0.07)
+    e2 = (d[1], -d[0], 0.0)
+    ring = elipsa_pkt(c0, (0.0, 0.0, 1.0), e2, 0.056, 0.056, n=16)
+    cz.append(BB.rurka("pierścień rogu", ring, 0.017, "zloto", [{"ton": "zloto_jasne", "n": [0, 0, 1, 0.5]},
+                                                                  {"ton": "zloto_ciemne", "n": [0, 0, -1, 0.2]}],
+                       konce=("otwarty", "otwarty"), segm=6, szer=(float(d[0]), float(d[1]), 0.0), bez_decymacji=True))
+    # ---- złota oprawa i kryształ na nadgarstku (jak u nasady klingi Miecza Gromu)
+    kier = np.array([395.0, 360.0]) - J
+    kier /= np.linalg.norm(kier)
+
+    def trojkat(nazwa, od, dl, pol, gr, z, ton, siatka=None, wyk=4.0, tony=None):
+        pts, bb_ = [], []
+        for i in range(7):
+            t = i / 6.0
+            pts.append(Pp(J + kier * (od + dl * t), z))
+            bb_.append(_r(max(0.006, pol * (1.0 - t) ** 1.05)))
+        c_ = {"typ": "loft", "nazwa": nazwa, "punkty": pts, "a": gr, "b": bb_, "n": wyk, "segm": 12, "szer": (0, 0, 1),
+              "konce": ["plaski", "kopula"], "kopula": 0.5, "ton": ton, "bez_decymacji": True}
+        if tony:
+            c_["tony"] = tony
+        if siatka:
+            c_["siatka"] = siatka
+        return c_
+    cz.append(trojkat("oprawa kryształu", -5.0, 0.24 / s, 0.075, 0.03, 0.10, "zloto_jasne",
+                      tony=[{"ton": "zloto", "n": [0, -0.5, 0.5, 0.3]}, {"ton": "zloto_ciemne", "n": [0, 0, -1, 0.2]}]))
+    cz.append(trojkat("kryształ", 6.0, 0.19 / s, 0.05, 0.04, 0.115, "neon_krysztal", siatka="Swiec_Krysztal", wyk=3.0))
+    # ---- Swiec_Pekniecia: pęknięcia (zygzaki błyskawic) i żyłki na licu błony
+    for grupa, r0, nazwa in ((SK_PEKNIECIA, 0.011, "pęknięcie"), (SK_ZYLKI, 0.0065, "żyłka")):
+        for j, pl in enumerate(grupa):
+            n_ = len(pl)
+            rr = [_r(r0 * (0.55 + 0.45 * math.sin(math.pi * (i + 0.5) / n_))) for i in range(n_)]
+            c_ = BB.rurka("%s %d" % (nazwa, j), [Pp(q, hz(q) + 0.002) for q in pl], 1.0, "neon_piorun",
+                          konce=("szpic", "szpic"), segm=4, szer=(0, 0, 1))
+            c_.update({"a": [_r(0.8 * r) for r in rr], "b": rr, "siatka": "Swiec_Pekniecia"})
+            cz.append(c_)
+    cz += mocowanie()
+    paleta = {"blona": "434C6E", "blona_2": "3A4262", "blona_c": "2A3048",
+              "kosc": "6F7CA2", "kosc_j": "909EC4", "kosc_c": "48557A",
+              "rog": "8C9CC0", "rog_j": "B9C7E4", "rog_c": "5E6C90",
+              "zloto": "D9A440", "zloto_jasne": "F3CF78", "zloto_ciemne": "A2742A",
+              "neon_piorun": "5FD3FF", "neon_krysztal": "2EC8FF", "pas": "4A4248", "pas_ciemny": "2C262C"}
+    siatki = {idt("skrzydlo_smoka"): {"budzet": 2700}, "Swiec_Pekniecia": {"budzet": 650, "neon": "5FD3FF"},
+              "Swiec_Krysztal": {"budzet": 150, "neon": "2EC8FF"}}
+    # ---- efekty (wzór efekty_broni/README.md; jak Miecz Gromu: aura, łuki, puls, krytyk, pryzmat, światło)
+    def na_kosci(k, f):
+        Qk = g["kosci"][k]
+        return Qk[int(round(f * (len(Qk) - 1)))]
+    zaczepy = {
+        "Efekt_Iskry": LG.zaczep(Pp((xc, yc), hz((xc, yc)) + 0.05), (0, 0, 0), "środek błony: aura iskier między żebrami"),
+        "Efekt_Orbita": LG.zaczep(Pp(J + kier * (6.0 + 0.06 / s), 0.16), (0, 0, 0),
+                                  "kryształ na nadgarstku: wybuch krytyka (piorun)"),
+        "Efekt_Smuga0": LG.zaczep(Pp(na_kosci("F1", 1.0), 0.06), (0, 0, 0), "dół tarczy: szpic palca (zapas, bez słowa smuga)"),
+        "Efekt_Smuga1": LG.zaczep(Pp(SK_ROG[-1], 0.07), (0, 0, 0), "góra tarczy: szpic rogu (zapas)")}
+    for n_, (k0, f0, k1, f1) in enumerate((("F3", 0.55, "F2", 0.45), ("F2", 0.62, "F1", 0.55), ("F1", 0.45, "E", 0.5))):
+        for j, (k, f) in enumerate(((k0, f0), (k1, f1))):
+            q = na_kosci(k, f)
+            zaczepy["Efekt_Luk%d" % (2 * n_ + j)] = LG.zaczep(Pp(q, hz(q) + 0.02), (0, 0, 0),
+                                                              "łuk %d: kość %s (iskry przeskakują między żebrami)" % (n_ + 1, k))
+    ef = LG.efekty_wzor(
+        idt("skrzydlo_smoka"), "Skrzydło Smoka Burzy", "Smoczy Rycerz Burzy", "wojownik", "4FC3FF", "FFFFFF",
+        "aura,luki,puls,krytyk,pryzmat,swiatlo", zaczepy,
+        {"Swiec_Pekniecia": {"neon": "5FD3FF", "puls": 0.9, "migotanie": True},
+         "Swiec_Krysztal": {"neon": "2EC8FF", "puls": 0.7}}, 0.6)
+    ef["rzadkosc"] = "unique"
+    ef["rodzaj"] = "tarcza"
+    ef["budzet_czasteczek"] = {"wlasna_spoczynek": 10, "wlasna_ruch_max": 20, "inni": "połowa, bez PointLight",
+                               "niska_jakosc": "same Swiec_ (bez cząsteczek, łuków, światła i obwódki)"}
+    ef["uwaga"] = ("Unique do Miecza Gromu (ten sam błękit i złoto): łuki elektryczne parami Efekt_Luk0–1, 2–3, 4–5 między "
+                   "kośćmi skrzydła; tęczowa obwódka = słowo „pryzmat” (D-195). Przy bloku błysk pioruna — słowa „blok” klient "
+                   "efektów dziś nie zna, na razie `krytyk` (wybuch z Efekt_Orbita). Z mieczem w drugiej łapie: razem "
+                   "20 cząsteczek/s w spoczynku.")
+    return opis_tarczy("skrzydlo_smoka", paleta, cz, 3500, siatki, efekty=ef)
+
+
 # =========================================================================== katalog, chwyt, rejestracja w bronie_gladkie
 # Kot-Wojownik: lewa łapa = tarcza (LeftGripAttachment, rodzaj „tarcza” z chwyty.py), prawa = miecz zestawu.
 KLIPY = ("idle_miecz", "chod", "atak")
@@ -1010,6 +1240,7 @@ ODCHYLKI = {          # slug → co odbiega od ikony (tekst na planszy i w tarcz
     "parasol_plazowy": "8 płatów zamiast 10; kitki tylko z dolnej połowy brzegu; trzonek bez rozwidlenia",
     "plaster_ananasa": "włókna jako 16 klinów dwóch żółci (na ikonie cienkie promienie); skórka z 20 guzami bez ostrych kolców",
     "kolo_sterowe": "uchwyty krótsze (do 0,62 od środka); bez nitów na piaście; 8 nitów na obręczy",
+    "skrzydlo_smoka": "kości: krawędź natarcia, lewy brzeg i 2 palce (na ikonie ok. 5 żeber); dolny brzeg wygładzony — szpice i wcięcia bez drobnych postrzępień; błyskawice uproszczone do 8 pęknięć i 5 żyłek (Swiec_), poświata to efekt; tęczowy połysk krawędzi to obwódka Unique (pryzmat), nie tekstura; dodane (styl Miecza Gromu, na ikonie brak): złota oprawa z kryształem na nadgarstku i złoty pierścień rogu",
     "zwiniety_pancernik": "5 zachodzących pasów wokół głowy; głowa uproszczona (stożek z uszami), łapy jako dwa walce; 6 run na pasach i znak na czole (ikona ma ok. 12)",
 }
 
@@ -1020,7 +1251,7 @@ def plansza(slug, kontr, tr):
     from PIL import Image, ImageDraw
     fn, fb, fs = BG._czcionki()
     i = idt(slug)
-    ef = _wczytaj(i + "_efekty.json") if slug in LEGENDY else None
+    ef = _wczytaj(i + "_efekty.json") if slug in Z_EFEKTAMI else None
     K, KH, NAG, LIN = 440, 440, 44, 8
     W, H = 5 * K, 70 + NAG + KH + 40 + LIN * 30 + 20
     im = Image.new("RGB", (W, H), "#1d1729")
@@ -1116,7 +1347,7 @@ def wdrozenie(slugi):
     for s in slugi:
         i = idt(s)
         zaczep, pos, rot = BG.korekta(i)
-        ef = _wczytaj(i + "_efekty.json") if s in LEGENDY else None
+        ef = _wczytaj(i + "_efekty.json") if s in Z_EFEKTAMI else None
         zest, kraina, rzad = ZESTAWY[s]
         k = kontr.get(s, {})
         ob, mc, zi = podsumuj(k) if k else (None, None, None)
