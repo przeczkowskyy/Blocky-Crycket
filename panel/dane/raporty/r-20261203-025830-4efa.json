@@ -1,0 +1,14 @@
+{
+ "id": "r-20261203-025830-4efa",
+ "tytul": "Bramy krain: scenka z kluczem jak u króla",
+ "opis_md": "Punkt 4 „Do poprawy w grze” z rozmowy 2.12: po pokonaniu strażnika krainy rusza **jedna scenka na wzór sceny z królem** (plansza 8 chwil z nagrania próby obok, Brama Bagna; drugi obraz to pierwsza klatka GIF-a — panel zapisuje obrazy jako JPG, więc animowany GIF i film z próby są na komputerze Karola).\n\n**Jak przebiega (ok. 11 s + przelot):**\n1. Kamera płynnie odjeżdża nad kota i miejsce walki — ze strażnika błysk, wypada klucz krainy, leci łukiem i odbija się przed kotem („A KEY!”).\n2. Kot podchodzi i podnosi klucz („SWAMP KEY!” / „JUNGLE KEY!” / „DESERT KEY!”), klucz iskrzy w łapie.\n3. Kot rusza do bramy — gdy droga jest wolna, idzie szybkim krokiem z kamerą za plecami; gdy na drodze stoi strażnik albo filar, po chwili cięcie pod kłódkę (jak u króla).\n4. Skok, wbicie klucza, przekręcenie („OPEN!”), kłódka pęka z okrzykiem krainy, łańcuch i klucz spadają, skrzydła się otwierają.\n5. **Bez czarnej zasłony** kamera wlatuje przez otwartą bramę w przelot nowej krainy; na końcu przelotu wraca za kota.\n\nKlucz jest tylko w scenie — do ekwipunku nic nie trafia. Przez całą scenkę czarne pasy, bez E i drążka; przelot zapisuje się jako obejrzany i nie powtarza przy wejściu. Brama do Pustyni: ta sama scenka, bez przelotu (kamera wraca od razu).\n\n**Próby w Play (3.12):** Bagno 14/14, Dżungla 14/14, Pustynia 14/14 (z regresją sceny króla) — etapy po kolei, kamera Custom, E włączone, prędkość chodu jak przed scenką, konsola bez błędów bram. Wersja miejsca 793. Liczby walki i serwer pasa bez zmian.\n\nDo oceny: w próbie strażnik stał cały (nie był naprawdę pokonany) — po prawdziwej walce kadr może wyglądać inaczej.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T02:58:30+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}
