@@ -1,0 +1,26 @@
+{
+ "chod": {
+  "odstep": 0.13,
+  "bryla": "Was P1 (Head)",
+  "klatka": 0,
+  "ziemia": 0.792,
+  "klatka_ziemi": 7,
+  "czysto": true
+ },
+ "idle_miecz": {
+  "odstep": 0.065,
+  "bryla": "Futro tulow (UpperTorso)",
+  "klatka": 30,
+  "ziemia": 0.674,
+  "klatka_ziemi": 0,
+  "czysto": true
+ },
+ "atak": {
+  "odstep": 0.005,
+  "bryla": "Kepka mala (Head)",
+  "klatka": 7,
+  "ziemia": 0.709,
+  "klatka_ziemi": 14,
+  "czysto": true
+ }
+}

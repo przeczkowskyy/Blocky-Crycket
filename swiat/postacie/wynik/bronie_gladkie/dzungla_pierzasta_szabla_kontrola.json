@@ -1,0 +1,26 @@
+{
+ "chod": {
+  "odstep": 0.174,
+  "bryla": "Kepka (Head)",
+  "klatka": 16,
+  "ziemia": 0.195,
+  "klatka_ziemi": 17,
+  "czysto": true
+ },
+ "idle_miecz": {
+  "odstep": 0.049,
+  "bryla": "Prega bok P1 (UpperTorso)",
+  "klatka": 0,
+  "ziemia": 0.632,
+  "klatka_ziemi": 0,
+  "czysto": true
+ },
+ "atak": {
+  "odstep": 0.024,
+  "bryla": "Kepka (Head)",
+  "klatka": 12,
+  "ziemia": 0.151,
+  "klatka_ziemi": 2,
+  "czysto": true
+ }
+}
