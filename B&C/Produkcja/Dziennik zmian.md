@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (Telegram odstawiony; priorytet: wszystkie bronie)
+- **Karol na czacie 3.12 ok. 8:15:** „Nie korzystamy już z bota Telegrama na ten moment, skoro ma tyle nieaktualnych decyzji. Teraz naszym jedynym źródłem wiedzy i harmonogramu pracy jest nasz nowy dashboard”. Powód: bot pytał Pawła o 68 decyzji czekających na drugi podpis, najstarsze z 12.11, w tym już nieaktualne (trening, BONK, prywatne repozytorium). Agent Karola nie wysyła już nic na Telegram. Okno panelu dostało wiadomość, bo bot jest jego. Decyzja o wyłączeniu bota należy do Karola i tego okna. Statusy decyzji bez zmian.
+- **Priorytet (Karol):** modele 3D broni w Blenderze według paczek UI broni Pawła, „żeby to zrobić dobrze dla wszystkich broni”. Bronie legend i Unique idą przed ich setami — partia 2 po 24 zwykłych i epickich. Plan w [[Zadania]].
+- **Pliki:** [[Zadania]], ten dziennik.
+
 ## 2026-12-03 · Claude Code u Karola (cała paczka setów Pawła do modelowania; start od broni)
 - **Skąd:** Karol na czacie 3.12 rano: „modelujemy wszystko to co Paweł wypushował — wedle ikon UI” (paczka Pawła z 2.12, `assets/refs/paczka_karol_sety_2026-12-02/`).
 - **Zapisane:** odpowiedź Karola pod pytaniem 157 (wariant a — cała paczka, modele według ikon i arkuszy, zwykłe sety Bagna nowe na klasę) i dopisek agenta pod pytaniem 159 (rękawice i buty Maga roboczo jako modele na kocie) w [[Pytania otwarte]]. Statusy i podpisy bez zmian.
