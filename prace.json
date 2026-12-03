@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T11:15:25+01:00",
+ "aktualizacja": "2026-12-03T11:21:45+01:00",
  "prace": [
   {
    "id": "bronie-od-nowa-proba",
@@ -16,26 +16,6 @@
     "swiat/postacie/bronie*",
     "swiat/postacie/kot_bronie.py",
     "studio:BronieKota"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "bronie-od-nowa-wdrozenie",
-   "tytul": "Bronie od nowa: wdrożenie trzech",
-   "stan": "w_toku",
-   "etap": "Próba Play trzech broni",
-   "start": "2026-12-03T10:58:10+01:00",
-   "koniec_szacowany": "2026-12-03T12:15:25+01:00",
-   "aktualizacja": "2026-12-03T11:15:25+01:00",
-   "obszary": [
-    "swiat/postacie/kot_wojownik.py",
-    "swiat/test_walki2/aktorzy.py",
-    "swiat/test_walki2/dane/*",
-    "swiat/stroje_proba/zrodla/*",
-    "studio:BronieKlas",
-    "studio:StrojeProba",
-    "studio:TestWalki2"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
