@@ -2,6 +2,22 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T12:28:10+01:00",
- "prace": []
+ "aktualizacja": "2026-12-03T12:30:15+01:00",
+ "prace": [
+  {
+   "id": "postawa-lucznika",
+   "tytul": "Postawa łucznika",
+   "stan": "w_toku",
+   "start": "2026-12-03T12:30:15+01:00",
+   "koniec_szacowany": "2026-12-03T14:30:15+01:00",
+   "aktualizacja": "2026-12-03T12:30:15+01:00",
+   "obszary": [
+    "swiat/postacie/kot_zwiadowca.py",
+    "swiat/postacie/kot_walka.py",
+    "swiat/test_walki2"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
