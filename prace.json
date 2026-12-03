@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T16:35:34+01:00",
+ "aktualizacja": "2026-12-03T16:47:52+01:00",
  "prace": [
   {
    "id": "tarcza-unique",
    "tytul": "Tarcza Unique: Skrzydło Smoka Burzy",
    "stan": "w_toku",
+   "etap": "Blender: model i kontrola chwytu",
    "start": "2026-12-03T16:35:34+01:00",
-   "koniec_szacowany": "2026-12-03T17:35:34+01:00",
-   "aktualizacja": "2026-12-03T16:35:34+01:00",
+   "koniec_szacowany": "2026-12-03T17:27:52+01:00",
+   "aktualizacja": "2026-12-03T16:47:52+01:00",
    "obszary": [
     "swiat/postacie/wynik/bronie_gladkie/tarcza_skrzydlo*"
    ],
