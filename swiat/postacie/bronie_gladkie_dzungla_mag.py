@@ -255,9 +255,12 @@ def kij_do_selfie():
         prof = [(0.0, -0.022), (r - 0.015, -0.022), (r, -0.012), (r, 0.012), (r - 0.015, 0.022), (0.0, 0.022)]
         czesci.append({"typ": "obrot", "nazwa": "kolnierz", "profil": [[_r(a), _r(b)] for a, b in prof],
                        "srodek": [_r(S.x(cx)), _r(S.y(y)), 0.0], "segm": 16, "ton": "stal_ciemna"})
-    # telefon: płyta o zaokrąglonych rogach (profil szerokości = prostokąt z promieniem narożnika)
-    xc, yc = 384.5, 285.0
-    hx, hy, rc, zb = 76.5 * s, 42.0 * s, 0.045, 0.04
+    # telefon: płyta o zaokrąglonych rogach (profil szerokości = prostokąt z promieniem narożnika). Poprawka 3.12.2026
+    # (Karol: „telefonu nie widać — szare bryły”): jasna obudowa jak na ikonie, wymiary z ikony (x 300–465, y 238–335),
+    # cieńsza, na licu ekran z odblaskiem; kryształ wyżej, nad telefonem, żeby nie dzielił go na dwie bryły
+    xc, yc = 382.5, 286.0
+    hx_px, hy_px = 81.0, 47.0
+    hx, hy, rc, zb = hx_px * s, hy_px * s, 0.05, 0.034
     xs = [hx * math.cos(math.pi * i / 12.0) for i in range(13)]
     pk, a = [], []
     for x in xs:
@@ -269,14 +272,27 @@ def kij_do_selfie():
                    "szer": (0, 1, 0), "konce": ["kopula", "kopula"], "kopula": 0.9, "ton": "telefon_ciemny",
                    "tony": [{"ton": "telefon", "kat": [50, 130]}, {"ton": "telefon_jasny", "kat": [60, 120],
                                                                    "t": [0.55, 0.95]}], "bez_decymacji": True})
-    czesci.append({"typ": "obrot", "nazwa": "obiektyw", "srodek": [_r(S.x(318)), _r(S.y(288)), _r(zb - 0.004)],
-                   "rot": (90, 0, 0), "segm": 12, "ton": "obiektyw",
-                   "profil": [[0.0, 0.016], [0.026, 0.016], [0.04, 0.008], [0.046, -0.006]],
+    # ekran: szyba na licu (lewa ramka szersza — kamerka jak na ikonie), u góry jaśniejsza
+    sx0, sx1, hy_e = xc - hx_px + 19, xc + hx_px - 9, (hy_px - 9) * s
+    czesci.append({"typ": "loft", "nazwa": "ekran", "punkty": [[_r(S.x(sx0 + (sx1 - sx0) * f)), _r(S.y(yc)), _r(zb - 0.001)]
+                                                              for f in (0.0, 0.25, 0.5, 0.75, 1.0)],
+                   "a": _r(hy_e), "b": 0.006, "n": 6.0, "segm": 20, "szer": (0, 1, 0), "konce": ["plaski", "plaski"],
+                   "ton": "ekran", "tony": [{"ton": "ekran_jasny", "y": [_r(S.y(yc) + hy_e * 0.25), 9.0]},
+                                            {"ton": "telefon_ciemny", "koniec": True}], "bez_decymacji": True})
+    # odblask: dwa skośne jasne pasy na szybie (szeroki z lewej, wąski z prawej — poza klamrą i kryształem)
+    for x0, x1, pol in ((319, 339, 0.02), (424, 444, 0.011)):
+        pk = [[_r(S.x(x0 + (x1 - x0) * f)), _r(S.y(yc + (hy_px - 13) * (1 - 2 * f))), _r(zb + 0.0055)]
+              for f in (0.0, 0.5, 1.0)]
+        czesci.append({"typ": "loft", "nazwa": "odblask", "punkty": pk, "a": 0.002, "b": pol, "n": 4.0, "segm": 8,
+                       "szer": (0, 0, 1), "konce": ["plaski", "plaski"], "ton": "odblask", "bez_decymacji": True})
+    czesci.append({"typ": "obrot", "nazwa": "obiektyw", "srodek": [_r(S.x(xc - hx_px + 9)), _r(S.y(yc)), _r(zb - 0.002)],
+                   "rot": (90, 0, 0), "segm": 10, "ton": "obiektyw",
+                   "profil": [[0.0, 0.009], [0.012, 0.009], [0.017, 0.004], [0.019, -0.004]],
                    "tony": [{"ton": "szkielko", "seg": [0, 0.5]}]})
     # kryształ: sześciokątny graniastosłup ze szpicem, lekko spłaszczony w głąb
-    rk = 0.105
-    czesci.append({"typ": "obrot", "nazwa": "krysztal", "srodek": [_r(S.x(376)), 0.0, 0.05], "segm": 6, "skala": (1, 1, 0.72),
-                   "profil": [[0.0, _r(S.y(285))], [_r(rk), _r(S.y(268))], [_r(rk), _r(S.y(205))], [0.0, _r(S.y(157))]],
+    rk = 0.1
+    czesci.append({"typ": "obrot", "nazwa": "krysztal", "srodek": [_r(S.x(373)), 0.0, 0.06], "segm": 6, "skala": (1, 1, 0.72),
+                   "profil": [[0.0, _r(S.y(266))], [_r(rk), _r(S.y(252))], [_r(rk), _r(S.y(200))], [0.0, _r(S.y(150))]],
                    "ton": "krysztal", "bez_decymacji": True,
                    "tony": [{"ton": "krysztal_jasny", "seg": [2, 2.5]}],
                    "kropki": [{"kier": [-0.8, 0.2, 0.6], "r": 50, "ton": "krysztal_jasny"},
@@ -290,8 +306,9 @@ def kij_do_selfie():
                        "ton": "klamra", "tony": [{"ton": "klamra_jasna", "kat": [300, 360]}], "bez_decymacji": True})
     paleta = {"gumka": "4E4C56", "gumka_jasna": "6C6872", "gumka_ciemna": "38333F", "niebieski": "4A92D2",
               "stal": "A5A8B5", "stal_jasna": "D4D9E0", "stal_cien": "74708C", "stal_ciemna": "45454F",
-              "zlacze": "4A4A58", "zlacze_jasne": "767C88", "telefon": "C6D6DF", "telefon_ciemny": "8793A2",
-              "telefon_jasny": "E2F6FA", "obiektyw": "2C2E36", "szkielko": "5E7E9C", "klamra": "585D68",
+              "zlacze": "4A4A58", "zlacze_jasne": "767C88", "telefon": "E4ECF2", "telefon_ciemny": "A3AEBE",
+              "telefon_jasny": "F6FBFF", "obiektyw": "2C2E36", "szkielko": "5E7E9C", "ekran": "5AA6DC",
+              "ekran_jasny": "8CCDF0", "odblask": "FAFEFF", "klamra": "585D68",
               "klamra_jasna": "86909A", "krysztal": "38B4EC", "krysztal_jasny": "A6F0F6", "krysztal_ciemny": "1C66A4"}
     return {"id": "dzungla_kij_do_selfie", "klucz": "Bron_Dzungla1_Mag", "paleta": paleta, "budzet": 4000,
             "czesci": czesci, "zaczep": "RightGripAttachment", "skala_px": s, "ujecia": _ujecia()}
@@ -355,6 +372,16 @@ def papuzi_kostur():
     czesci.append({"typ": "loft", "nazwa": "obrecz", "punkty": pr, "a": 0.072, "b": 0.066, "n": 2.0, "segm": 12,
                    "szer": (0, 0, 1), "konce": ["kopula", "kopula"], "ton": "pierscien",
                    "tony": [{"ton": "pierscien_ciemny", "kat": [250, 290]}, {"ton": "pierscien_jasny", "kat": [70, 110]}]})
+    # kremowa tarcza w obręczy (poprawka 3.12.2026, Karol: „brakuje kremowej tarczy, złote jajo wisi w powietrzu”):
+    # płaski dysk do wewnętrznej krawędzi obręczy, jaśniejszy w środku, ciemniejszy brzeg; jajo osadzone w nim
+    R_d = Rs - 0.05
+    czesci.append({"typ": "obrot", "nazwa": "tarcza obreczy", "srodek": [_r(S.x(cxr)), _r(S.y(cyr)), 0.0],
+                   "rot": (90, 0, 0), "segm": 28, "ton": "krem", "bez_decymacji": True,
+                   "profil": [[0.0, 0.032], [_r(R_d * 0.55), 0.031], [_r(R_d * 0.9), 0.025], [_r(R_d), 0.012],
+                              [_r(R_d), -0.012], [_r(R_d * 0.9), -0.025], [_r(R_d * 0.55), -0.031], [0.0, -0.032]],
+                   "tony": [{"ton": "krem_ciemny", "seg": [2, 4]}],
+                   "kropki": [{"kier": [0, 1, 0], "r": 78, "ton": "krem_jasny"},
+                              {"kier": [0, -1, 0], "r": 78, "ton": "krem_jasny"}]})
     czesci.append({"typ": "obrot", "nazwa": "sek obreczy", "srodek": [_r(S.x(456)), _r(S.y(284)), 0.058],
                    "rot": (90, 0, 0), "segm": 12, "ton": "pierscien_ciemny",
                    "profil": [[0.0, 0.02], [0.03, 0.02], [0.05, 0.008], [0.058, -0.012]],
@@ -383,7 +410,8 @@ def papuzi_kostur():
               "zloto": "EEB83E", "zloto_jasne": "FCEFA0", "zloto_ciemne": "B27425",
               "sznurek": "D0A874", "sznurek_cien": "8E6C4E",
               "pioro_zolty": "F6CD50", "pioro_pom": "E8923A", "pioro_czerw": "D64240", "pioro_czerw_jasny": "E8704E",
-              "pioro_roz": "CC5272", "pioro_roz_jasny": "E88AA0", "pioro_nieb": "4570D0", "pioro_nieb_jasny": "7E9CE8"}
+              "pioro_roz": "CC5272", "pioro_roz_jasny": "E88AA0", "pioro_nieb": "4570D0", "pioro_nieb_jasny": "7E9CE8",
+              "krem": "FBEDC2", "krem_jasny": "FFF9E6", "krem_ciemny": "E6CF96"}
     return {"id": "dzungla_papuzi_kostur", "klucz": "Bron_Dzungla3_Mag", "paleta": paleta, "budzet": 4400,
             "czesci": czesci, "zaczep": "RightGripAttachment", "skala_px": s, "ujecia": _ujecia()}
 

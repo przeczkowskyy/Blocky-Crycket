@@ -534,6 +534,21 @@ def ostrze_slonca():
         glownia={"y": (108, 432), "okno": (320, 445), "b": lambda t: 0.06 - 0.022 * t, "n": 1.5, "y_dol": 470,
                  "wygl": (3, 3), "krok": 7, "ton": "zloto", "konce": ("plaski", "szpic"), "waga": 0.8,
                  "tony": [{"ton": "zloto_jasne", "u": [-1.01, -0.02]}, {"ton": "zloto_ciemne", "u": [0.02, 1.01]}]})
+    # poprawka 3.12.2026 (Karol: „na ikonie to kryształ z fasetami”): głownia jak oszlifowany kryształ — przekrój
+    # romb (n = 1, 8 ścian: grań środkowa i płaskie szlify), grubość łamana co ok. 40 px (załamania światła między
+    # fasetami) i cztery pasy tonów w poprzek (jasna lewa krawędź, najjaśniejszy szlif przy grani, złoty, ciemny prawy)
+    # z ukośnymi błyskami faset (jodełka ku czubkowi), bez decymacji, żeby szlify zostały ostre
+    gl = czesci[0]
+    gl.update({"n": 1.0, "segm": 8, "bez_decymacji": True})
+    gl["b"] = [_r(v * (1.0 + 0.13 * (1.0 - abs(((i / 4.0) % 2.0) - 1.0) * 2.0))) for i, v in enumerate(gl["b"])]
+    tony = [{"ton": "zloto_jasne", "u": [-1.01, -0.5]}, {"ton": "krysztal", "u": [-0.5, 0.0]},
+            {"ton": "zloto", "u": [0.0, 0.5]}, {"ton": "zloto_ciemne", "u": [0.5, 1.01]}]
+    for k in range(3):                                       # ukośne błyski faset: pas przesunięty w każdej kolumnie
+        t0 = 0.1 + 0.3 * k
+        for u0, u1, dt, ton in ((-1.01, -0.5, 0.0, "krysztal"), (-0.5, 0.0, 0.035, "blysk_zlota"),
+                                (0.0, 0.5, 0.035, "zloto_jasne"), (0.5, 1.01, 0.0, "zloto")):
+            tony.append({"ton": ton, "u": [u0, u1], "t": [t0 + dt * 1.6, t0 + dt * 1.6 + 0.06]})
+    gl["tony"] = tony
     ziel = BG.maska(im, h=(90, 170), s=(0.3, 1.0), v=(0.25, 1.0))
     pl_z = BG.plamy(ziel, 300)
     romb = next(b for b in pl_z if b[1] < 440)
@@ -577,9 +592,9 @@ def ostrze_slonca():
         czesci.append(promien("promien %d" % k, baza, czub, S, sz, 0.05, "zloto",
                               tony=[{"ton": "zloto_jasne", "kat": [0, 180]}]))
     ox, oy = oko[0], oko[1]
-    r_oko = oko[3][2] / 2.0 + 4
-    czesci.append(torus("oprawa oka", S.p(ox, oy, 0.0), S.d(r_oko + 3), S.d(4.5), "zloto_jasne", rot=(90, 0, 0), segm=20))
-    czesci.append(kula("oko slonca", S.p(ox, oy, 0.0), (S.d(r_oko), S.d(r_oko), 0.1), "szmaragd", segm=18, n_prof=9,
+    r_oko = (oko[3][2] / 2.0 + 4) * 1.4                       # poprawka 3.12: szmaragd jak na ikonie (był za mały)
+    czesci.append(torus("oprawa oka", S.p(ox, oy, 0.0), S.d(r_oko + 3), S.d(5.5), "zloto_jasne", rot=(90, 0, 0), segm=22))
+    czesci.append(kula("oko slonca", S.p(ox, oy, 0.0), (S.d(r_oko), S.d(r_oko), 0.12), "szmaragd", segm=20, n_prof=9,
                        rot=(90, 0, 0), bez_decymacji=True,
                        tony=[{"ton": "szmaragd_ciemny", "ny": [-1.0, -0.3]}],
                        kropki=[{"kier": [-0.45, 0.6, 0.0], "r": 16, "ton": "blysk"}]))
@@ -593,7 +608,7 @@ def ostrze_slonca():
                        kropki=[{"kier": [-0.45, 0.6, 0.0], "r": 18, "ton": "blysk"}]))
     paleta = {"zloto": "E8A535", "zloto_jasne": "FFE27A", "zloto_ciemne": "C47E1E", "skora": "7A4A34",
               "skora_ciemna": "4A2C20", "szmaragd": "2FA55A", "szmaragd_jasny": "7FDB98", "szmaragd_ciemny": "1A6E3A",
-              "blysk": "E8FFF0"}
+              "blysk": "E8FFF0", "krysztal": "FFF1A8", "blysk_zlota": "FFFBE2"}
     return {"id": "dzungla_ostrze_slonca", "klucz": "Bron_Dzungla4_Wojownik", "paleta": paleta, "budzet": 3800,
             "czesci": czesci, "zaczep": "RightGripAttachment", "skala_px": S.s,
             "ujecia": ujecia_miecza("Bron_Dzungla4_Wojownik")}
@@ -742,32 +757,88 @@ def luk_z_mapa():
         czesci.append(pierscien(L, y, "bambus_ciemny", grubosc=0.3, powieksz=1.0))
     for y in (ys[0] + 14, ys[0] + 22, ys[-1] - 22, ys[-1] - 14, 286, 424):
         czesci.append(pierscien(L, y, "sznurek", grubosc=0.32, powieksz=1.12))
-    # mapa: płyta z plamy pergaminu, za łęczyskiem i cięciwą (+X), plamy lądu i znak skarbu na obu stronach
+    # mapa (poprawka 3.12.2026, Karol: „płaskie kartony z kółkami” → zwinięta, pofalowana mapa z wyspą i czerwonym X):
+    # jeden arkusz pergaminu z plamy ikony (obie części po bokach łęczyska), po zewnętrznej stronie łęczyska (−X: po
+    # stronie +X mapa wchodziła w głowę i tułów kota w chodzie i strzale), pofalowany w głąb
+    # (fala wzdłuż szerokości mapy), prawy brzeg zwinięty w rulon; wyspa (plama lądu z ikony) i czerwony krzyżyk to
+    # cienkie płytki na tej samej fali, grubsze od arkusza — widać je z obu stron
     import cv2
-    mapa_m = BG.maska(im, h=(5, 50), s=(0.06, 0.55), v=(0.6, 1.0), okno=(240, 260, 540, 500), domknij=4)
+    mapa_m = BG.maska(im, h=(5, 50), s=(0.06, 0.55), v=(0.6, 1.0), okno=(240, 260, 560, 520), domknij=4)
     n_l, lab = cv2.connectedComponents(mapa_m.astype(np.uint8), connectivity=8)
-    for j, b in enumerate(BG.plamy(mapa_m, 1500)[:2]):
+    arkusz = np.zeros(mapa_m.shape, bool)
+    for b in BG.plamy(mapa_m, 1500)[:2]:
         x0, y0, w, h = b[3]
         sub = lab[y0:y0 + h, x0:x0 + w]
         vals, cnt = np.unique(sub[sub > 0], return_counts=True)
-        mj = lab == vals[np.argmax(cnt)]
-        pl = plyta_z_maski(mj, S, "mapa %d" % j, "papier", 0.012, krok=10, poszerz=OBRYS, n=4.0,
-                           konce=("plaski", "plaski"),
-                           os_=(np.array([b[0], b[1]]), np.array([0.0, 1.0]), np.array([1.0, 0.0])),
-                           tony=[{"ton": "papier_cien", "fala": [0.25, 14, -2.0], "ny": [-2.0, 2.0]}])
-        czesci.append(do_luku(pl, xo=0.05 + 0.012 * j))
-    lad = BG.maska(im, h=(10, 40), s=(0.35, 0.8), v=(0.35, 0.75), okno=(240, 260, 380, 500))
-    skarb = BG.maska(im, h=(345, 20), s=(0.5, 1.0), v=(0.4, 1.0), okno=(240, 260, 380, 500))
-    for nazwa, mk, ton in (("lad", lad, "lad"), ("skarb", skarb, "skarb")):
-        for j, b in enumerate(BG.plamy(mk, 60)[:2]):
-            r = S.d(math.sqrt(b[2] / math.pi)) * 1.05
-            for xo in (0.05 - 0.014, 0.05 + 0.014):
-                c = B(b[0], b[1], xo)
-                czesci.append(kula("%s %d" % (nazwa, j), c, (0.004, r * 1.1, r * 1.35), ton, segm=14, n_prof=7,
-                                   bez_decymacji=True))
+        arkusz |= lab == vals[np.argmax(cnt)]
+    ys_l, xs_l, _ws_l = L["linia"]
+    x_st = float(np.interp(390, ys_l, xs_l))                 # łęczysko na wysokości mapy
+    XO, A_F, P_F, G_A = -0.085, 0.018, 118.0, 0.009           # odsunięcie, amplituda i okres fali (px), pół grubości
+
+    def fala(x):
+        return XO + A_F * math.sin(2 * math.pi * (x - x_st) / P_F)
+
+    def kolumny(m, krok, poszerz):
+        """Przekroje plamy co `krok` px wzdłuż x ikony: (x, środek y, pół wysokości px)."""
+        yy, xx = np.nonzero(m)
+        wyn = []
+        for x in np.arange(xx.min(), xx.max() + 1, krok):
+            sel = np.abs(xx - x) <= krok * 0.6
+            if sel.sum() < 2:
+                continue
+            lo, hi = yy[sel].min() - poszerz, yy[sel].max() + poszerz
+            wyn.append((float(x), (lo + hi) / 2.0, (hi - lo) / 2.0))
+        return wyn
+
+    def plat(nazwa, m, krok, poszerz, gr, ton, **kw):
+        kol = kolumny(m, krok, poszerz)
+        pol = BG.wygladz([k[2] for k in kol], 3)
+        # środek przekroju wygładzony mocno: przy skoku środka (postrzępiony brzeg, przerwa za łęczyskiem) ramka loftu
+        # obracała się i wysokość płata szła w głąb (X)
+        cy = BG.wygladz([k[1] for k in kol], 9)
+        d = {"typ": "loft", "nazwa": nazwa, "punkty": [B(k[0], y, fala(k[0])) for k, y in zip(kol, cy)],
+             "a": [_r(S.d(max(2.0, h))) for h in pol], "b": gr, "n": 4.0, "segm": 12, "szer": (0, 1, 0),
+             "konce": ["plaski", "plaski"], "ton": ton}
+        d.update(kw)
+        return d
+    czesci.append(plat("mapa", arkusz, 7, OBRYS, G_A, "papier",
+                       tony=[{"ton": "papier_cien", "n": [0, 0, 1, 0.12]}, {"ton": "papier_brzeg", "koniec": True}]))
+    # rulon na prawym brzegu (zwinięta część mapy): walec wzdłuż brzegu, wypchnięty na zewnątrz fali
+    kol = kolumny(arkusz, 7, OBRYS)
+    xr, yr, hr = kol[-1]
+    r_rul = 0.036
+    czesci.append(pret("rulon", [B(xr - 2, yr - hr * 0.92, fala(xr) - r_rul * 0.6), B(xr - 2, yr, fala(xr) - r_rul * 0.7),
+                                 B(xr - 2, yr + hr * 0.92, fala(xr) - r_rul * 0.6)], r_rul, "papier", segm=14,
+                       konce=("plaski", "plaski"),
+                       tony=[{"ton": "papier_cien", "kat": [200, 340]}, {"ton": "papier_brzeg", "koniec": True}]))
+    czesci.append(pret("rulon srodek", [B(xr - 2, yr - hr * 0.94, fala(xr) - r_rul * 0.6),
+                                        B(xr - 2, yr + hr * 0.94, fala(xr) - r_rul * 0.6)], r_rul * 0.45, "lad",
+                       segm=8, konce=("plaski", "plaski")))
+    # wyspa: płytka z plamy lądu (kształt z ikony) na fali arkusza
+    lad = BG.maska(im, h=(10, 40), s=(0.35, 0.8), v=(0.35, 0.75), okno=(240, 260, 460, 520), domknij=2)
+    pl = BG.plamy(lad, 60)
+    if pl:
+        x0, y0, w, h = pl[0][3]
+        wysp = np.zeros(lad.shape, bool)
+        wysp[y0:y0 + h, x0:x0 + w] = lad[y0:y0 + h, x0:x0 + w]
+        wysp = cv2.dilate(wysp.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool)   # wyraźniejsza
+        czesci.append(plat("wyspa", wysp, 4, 1.0, G_A + 0.006, "lad", segm=10, bez_decymacji=True,
+                           tony=[{"ton": "lad_jasny", "kat": [60, 120]}]))
+    # czerwony X w miejscu czerwonej plamy z ikony (dwie skośne belki na fali)
+    skarb = BG.maska(im, h=(345, 20), s=(0.5, 1.0), v=(0.4, 1.0), okno=(240, 260, 460, 520))
+    ps = BG.plamy(skarb, 60)
+    if ps:
+        cx, cy, pole = ps[0][0], ps[0][1], ps[0][2]
+        hx = max(20.0, math.sqrt(pole) * 0.9)
+        for k, sg in enumerate((1.0, -1.0)):
+            pk = [B(cx + hx * f, cy + sg * hx * f, fala(cx + hx * f)) for f in (-1.0, -0.5, 0.0, 0.5, 1.0)]
+            czesci.append({"typ": "loft", "nazwa": "krzyzyk %d" % k, "punkty": pk, "a": _r(G_A + 0.007),
+                           "b": _r(S.d(7.5)), "n": 3.0, "segm": 10, "szer": (1, 0, 0), "konce": ["kopula", "kopula"],
+                           "kopula": 0.9, "ton": "skarb", "bez_decymacji": True})
     paleta = {"bambus": "C2BE68", "bambus_jasny": "DCD98E", "bambus_ciemny": "8E8A3C", "sznurek": "C9A46A",
-              "sznurek_ciemny": "7A5A30", "owijka": "B48A58", "cieciwa": "8A6A40", "papier": "EAD3A8",
-              "papier_cien": "CDAF80", "lad": "9A6A3A", "skarb": "C8402E"}
+              "sznurek_ciemny": "7A5A30", "owijka": "B48A58", "cieciwa": "8A6A40", "papier": "E4C690",
+              "papier_cien": "C9A66C", "papier_brzeg": "A9834E", "lad": "86582E", "lad_jasny": "A07040",
+              "skarb": "D0402C"}
     return {"id": "dzungla_luk_z_mapa", "klucz": "Bron_Dzungla1_Zwiadowca", "paleta": paleta, "budzet": 3400,
             "czesci": czesci, "zaczep": "LeftGripAttachment", "skala_px": S.s, "ujecia": ujecia_luku("Bron_Dzungla1_Zwiadowca")}
 

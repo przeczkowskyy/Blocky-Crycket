@@ -1,0 +1,25 @@
+{
+ "id": "r-20261203-184639-e0a1",
+ "tytul": "Poprawki 7 słabszych sztuk: przed i po (w grze)",
+ "opis_md": "Poprawiłem 7 sztuk, które w ocenie wypadły najsłabiej. Wszystkie są już w grze, w kontenerze BronieKlas. Na planszy w każdym wierszu: ikona, model przed, model po i kot z nową sztuką w spoczynku i w ataku.\n\n**Co się zmieniło**\n1. **Ostrze Słonecznego Kamienia:** klinga wygląda jak oszlifowany kryształ (fasety z błyskami, ostra grań). Szmaragd w jelcu jest 1,4 raza większy.\n2. **Łuk z Mapą Skarbów:** zamiast płaskich kartonów jest jedna pofalowana mapa z zawiniętym w rulon brzegiem, brązową wyspą i dużym czerwonym X. Mapa jest teraz po zewnętrznej stronie łuku, bo od strony kota wchodziła w głowę.\n3. **Kij do Selfie:** telefon ma jasną obudowę, niebieski ekran z dwoma odblaskami i kamerkę. Kryształ jest wyżej, nad telefonem, więc nie dzieli go już na dwie szare bryły.\n4. **Papuzi Kostur:** kremowa tarcza wypełnia obręcz, a złote jajo jest w nią wprawione.\n5. **Proca z Wyrzuconego Drewna:** widełki są 1,75 raza grubsze, a trzon 1,3 raza: to teraz gruby biały konar jak na ikonie. Gumka i kieszonka działają jak dotąd.\n6. **Tarcza Zwinięty Pancernik:** pancerz ma ciepłe kamienne tony. Głowa jest okrągła, z krótkim pyskiem, nosem, uszami, świecącym okiem i znakiem na czole.\n7. **Tarcza Skrzydło Smoka Burzy:** urosła z 1,4 do 1,75 studa. Żeby róg nie wchodził w głowę w ciosach Wojownika, skrzydło jest odchylone o 35° i lekko uniesione. W żadnym z 14 klipów walki nie wchodzi w kota.\n\n**Kontrola chwytu** (klatka po klatce, odstęp od ciała):\n- miecz, kij, kostur, proca i obie tarcze mają co najmniej +0,07 studa;\n- mapa łuku ma +0,11.\n\n**Uwaga:** łęczysko łuku w końcówce strzału (klatka 29) jest +0,01 od bioder. Tak samo było przed poprawką i tak samo mają inne łuki w postawie łucznika. To sprawa postawy, nie modelu, i jej nie ruszałem.\n\n**Próba w grze:** jedna sesja Play ze znacznikiem próby (zapis gracza nietknięty), wynik 8 na 8 OK. Każda sztuka jest w łapie, a obie tarcze na lewej łapie obok miecza zestawu. Klip ataku zagrany, walka wygrana, konsola bez błędów.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T18:46:39+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/BronieKlas",
+   "etykieta": "BronieKlas (akcesoria broni i tarcz)"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/wynik/bronie_gladkie/poprawki7_przed_po.jpg",
+   "etykieta": "Plansza przed i po"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Czy te 7 sztuk jest teraz dość wierne ikonom, czy któraś wymaga jeszcze poprawki?",
+ "gra": "bc"
+}

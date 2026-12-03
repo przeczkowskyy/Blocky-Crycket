@@ -740,14 +740,21 @@ def zwiniety_pancernik():
                      [{"ton": "kamien_c", "ny": [-1.0, -0.2]}], konce=("kopula", "kopula"), segm=8, szer=(0, 0, 1))
         r.update({"a": [_r(0.052 * t) for t in tap], "b": [_r(0.075 * t) for t in tap], "n": 2.2, "bez_decymacji": True})
         cz.append(r)
-    # głowa: stożkowaty loft od potylicy (we wnętrzu kuli) do nosa, uszy, łapy, ogon
-    g = {"typ": "loft", "nazwa": "głowa", "punkty": [P(-0.28, -0.1, 0.3), P(-0.43, -0.18, 0.27), P(-0.55, -0.25, 0.21), P(-0.62, -0.3, 0.17)],
-         "a": [0.17, 0.16, 0.13, 0.08], "b": [0.19, 0.18, 0.14, 0.085], "n": 2.2, "segm": 10, "szer": (0, 0, 1),
-         "konce": ["kopula", "kopula"], "ton": "kamien_h", "tony": [{"ton": "kamien_c", "ny": [-1.0, -0.4]}], "bez_decymacji": True}
-    cz.append(g)
-    for k, (x, y, z, dx) in enumerate(((-0.22, 0.0, 0.3, 0.1), (-0.38, 0.04, 0.26, -0.05))):
-        cz.append(obrot_t("ucho %d" % k, [(0.0, 0.0), (0.065, 0.0), (0.032, 0.1), (0.0, 0.15)], "kamien_h", (x, y, z), segm=6,
-                          rot_dod=rot_normalna((dx, 1.0, 0.3))))
+    # głowa (poprawka 3.12.2026, Karol: „głowa spiczasta” → zaokrąglona i wyraźna): okrągła czaszka wtopiona w kulę,
+    # krótki tępy pysk z zaokrąglonym końcem i ciemnym nosem, dwa pasy płytek na pysku, duże zaokrąglone ucho i mniejsze
+    GC, GR = (-0.38, -0.15, 0.3), 0.185
+    cz.append(kula_t("czaszka", GC, GR, "kamien_h", skala=(1.0, 0.85, 1.0), segm=16, n=9,
+                     tony=[{"ton": "kamien_c", "ny": [-1.0, -0.55]}]))
+    cz.append({"typ": "loft", "nazwa": "pysk", "punkty": [P(-0.45, -0.2, 0.29), P(-0.53, -0.255, 0.25), P(-0.6, -0.3, 0.215)],
+               "a": [0.135, 0.12, 0.1], "b": [0.145, 0.128, 0.108], "n": 2.0, "segm": 14, "szer": (0, 0, 1),
+               "konce": ["plaski", "kopula"], "kopula": 0.95, "ton": "kamien_h",
+               "tony": [{"ton": "kamien_c", "ny": [-1.0, -0.5]}, {"ton": "kamien_c", "t": [0.3, 0.4]},
+                        {"ton": "kamien_c", "t": [0.66, 0.74]}], "bez_decymacji": True})
+    cz.append(kula_t("nos", (-0.675, -0.345, 0.2), 0.042, "nos", segm=10, n=6))
+    for k, (x, y, z, dx, sk) in enumerate(((-0.3, 0.0, 0.33, 0.25, 1.25), (-0.45, -0.01, 0.27, -0.2, 0.9))):
+        cz.append(obrot_t("ucho %d" % k, [(0.0, 0.0), (0.07 * sk, 0.0), (0.068 * sk, 0.06 * sk), (0.05 * sk, 0.12 * sk),
+                                          (0.024 * sk, 0.155 * sk), (0.0, 0.162 * sk)], "kamien_h", (x, y, z), segm=10,
+                          rot_dod=rot_normalna((dx, 1.0, 0.3)), tony=[{"ton": "kamien_c", "seg": [0, 1]}]))
     for k, (x0, y0, x1, y1, z) in enumerate(((-0.4, -0.3, -0.34, -0.55, 0.15), (-0.2, -0.36, -0.1, -0.56, 0.12))):
         l = BB.rurka("łapa %d" % k, [P(x0, y0, z), P((x0 + x1) / 2.0, (y0 + y1) / 2.0, z), P(x1, y1, z)], 1.0, "kamien_h",
                      konce=("kopula", "kopula"), segm=7, szer=(0, 0, 1))
@@ -769,14 +776,16 @@ def zwiniety_pancernik():
             pts = [(p[0] + sz * (u * math.cos(al) - v * math.sin(al)), p[1] + sz * (u * math.sin(al) + v * math.cos(al)), z)
                    for u, v in linia]
             runy.append(dict(rura("runa %d.%d" % (n_, j), pts, 0.014, "neon_runy", konce=("kopula", "kopula"), segm=3), siatka="Swiec_Runy"))
-    for j, linia in enumerate(LG.GLIFY["e"]):                              # znak na czole
-        pts = [(-0.36 + 0.05 * u, -0.07 + 0.05 * v, 0.4) for u, v in linia]
+    for j, linia in enumerate(LG.GLIFY["e"]):                              # znak na czole (na czaszce)
+        pts = [(-0.37 + 0.05 * u, -0.08 + 0.05 * v, 0.448) for u, v in linia]
         runy.append(dict(rura("czoło %d" % j, pts, 0.013, "neon_runy", konce=("kopula", "kopula"), segm=3), siatka="Swiec_Runy"))
-    runy.append(dict(kula_t("oko", (-0.46, -0.17, 0.33), 0.045, "neon_runy", skala=(1.0, 0.4, 0.75), segm=8, n=5), siatka="Swiec_Runy"))
+    runy.append(dict(kula_t("oko", (-0.47, -0.125, 0.425), 0.045, "neon_runy", skala=(1.0, 0.45, 0.75), segm=8, n=5),
+                     siatka="Swiec_Runy"))
     cz += runy
     cz += mocowanie()
-    paleta = {"kamien": "A2AFAB", "kamien_j": "BBC8C3", "kamien_c": "6D7D79", "kamien_h": "B0BDB9", "neon_runy": "3DF0E4",
-              "pas": "5A3F28", "pas_ciemny": "3E2A1A"}
+    # ciepłe kamienne tony z ikony (poprawka 3.12.2026: „za szara”) — piaskowiec zamiast szaroniebieskiego
+    paleta = {"kamien": "A39A84", "kamien_j": "BDB39A", "kamien_c": "6F6655", "kamien_h": "B0A68E", "nos": "4E463C",
+              "neon_runy": "3DF0E4", "pas": "5A3F28", "pas_ciemny": "3E2A1A"}
     siatki = {idt("zwiniety_pancernik"): {"budzet": 3300}, "Swiec_Runy": {"budzet": 900, "neon": "3DF0E4"}}
     ef = LG.efekty_wzor(
         idt("zwiniety_pancernik"), "Zwinięty Pancernik", "Pancernik Ruin", "wojownik", "3DF0E4", "B8FFF8", "puls,krytyk",
@@ -795,7 +804,14 @@ def zwiniety_pancernik():
 # Współrzędne w px wycinka ikony ×3 (tarcza_skrzydlo_smoka_ikona.png). Kości wychodzą z nadgarstka u nasady rogu:
 # E = krawędź natarcia (prawy brzeg, liczona z konturu), F3 = lewy brzeg do płata (z konturu), F2 i F1 = palce do
 # szpiców dolnego brzegu. Pęknięcia i żyłki = zygzaki błyskawic z ikony (uproszczone).
-SK_WYSOKOSC = 1.4      # 1,6 próbowane: klipy umiejętności Wojownika wkładały róg w głowę (−0,2 studa)
+SK_WYSOKOSC = 1.75     # 3.12.2026: 1,4 → 1,75 (Unique za małe); 1,6 bez przesunięcia tarczy wkładało róg w głowę
+# 1,75 studa przy stałym przesunięciu tarczy (tarcze_gra.PRZESUNIECIE) wkładało górny róg (staw z rogiem) w głowę w
+# klipach wiwat, atak_mlot, kamienna_skora i miazdzacy_cios, a szpic dołu w ziemię (idle_miecz). Skrzydło jest więc
+# odchylone w płaszczyźnie tarczy o SK_OBROT (stopnie, ujemne = zgodnie z ruchem wskazówek zegara patrząc na lico:
+# staw z rogiem odchodzi od głowy, szpic w bok) i uniesione o SK_UNIES — dobrane przeszukaniem siatki (obrót,
+# uniesienie, skala) kontrolą wszystkich klipów walki z przesunięciem tarczy. Pasy mocowania bez zmian.
+SK_OBROT = -35.0
+SK_UNIES = 0.08
 SK_STAW = (332.0, 128.0)
 SK_PALCE = {"F2": [(322, 150), (312, 300), (300, 450), (288, 600), (270, 740), (245, 858)],
             "F1": [(345, 150), (372, 300), (400, 450), (425, 600), (445, 750), (455, 860), (452, 955)]}
@@ -895,7 +911,8 @@ def _sk_geometria():
 @tarcza("skrzydlo_smoka")
 def skrzydlo_smoka():
     """Skrzydło Smoka Burzy (Unique, Smoczy Rycerz Burzy — do Miecza Gromu): złożone smocze skrzydło z ciemnej stali,
-    wysokość 1,4 studa, obrys z ikony. Błona: po jednym pasie na kość (krawędź natarcia, lewy brzeg do płata, dwa palce),
+    wysokość 1,75 studa (3.12.2026, było 1,4), odchylone o SK_OBROT w płaszczyźnie tarczy, obrys z ikony. Błona: po
+    jednym pasie na kość (krawędź natarcia, lewy brzeg do płata, dwa palce),
     każdy pas to przekroje pola kości w poprzek kości (soczewka — błona najgrubsza przy kości, w dolinach między kośćmi
     cieńsza), więc dolny brzeg ma szpice i wcięcia jak na ikonie. Kości to jasne stalowe pręty na błonie, u nasady
     staw z rogiem i złotym pierścieniem. Na nadgarstku złota trójkątna oprawa z kryształem jak u Miecza Gromu
@@ -905,9 +922,14 @@ def skrzydlo_smoka():
     import numpy as np
     g = _sk_geometria()
     s, xc, yc, hz = g["s"], g["xc"], g["yc"], g["hz"]
+    ca, sa = math.cos(math.radians(SK_OBROT)), math.sin(math.radians(SK_OBROT))
+
+    def XY(q):
+        x, y = (q[0] - xc) * s, -(q[1] - yc) * s
+        return x * ca - y * sa, x * sa + y * ca + SK_UNIES
 
     def Pp(q, z):
-        return P((q[0] - xc) * s, -(q[1] - yc) * s, z)
+        return P(*XY(q), z)
     cz = []
     # ---- błona: pas na kość (soczewka), na przemian dwa tony, spód ciemniejszy
     for k_, (k, pr) in enumerate(g["przek"].items()):
@@ -929,7 +951,7 @@ def skrzydlo_smoka():
         cz.append(pret)
     # ---- staw, róg i złoty pierścień u nasady rogu
     J = np.asarray(SK_STAW)
-    cz.append(kula_t("staw", ((J[0] - xc) * s, -(J[1] - yc) * s, 0.05), 0.065, "kosc", segm=12, n=8,
+    cz.append(kula_t("staw", (*XY(J), 0.05), 0.065, "kosc", segm=12, n=8,
                      tony=[{"ton": "kosc_j", "n": [0, 0.3, 0.9, 0.6]}]))
     Q = _przepr(BG.chaikin(np.asarray(SK_ROG, float), 2), 12.0)
     n_ = len(Q)
@@ -940,6 +962,7 @@ def skrzydlo_smoka():
     rog.update({"a": [_r(r) for r in rr], "b": [_r(r) for r in rr], "bez_decymacji": True})
     cz.append(rog)
     d = np.array([Q[2][0] - Q[0][0], -(Q[2][1] - Q[0][1])])
+    d = np.array([d[0] * ca - d[1] * sa, d[0] * sa + d[1] * ca])
     d /= np.linalg.norm(d)
     c0 = Pp(Q[1], 0.07)
     e2 = (d[1], -d[0], 0.0)
@@ -1241,7 +1264,7 @@ ODCHYLKI = {          # slug → co odbiega od ikony (tekst na planszy i w tarcz
     "plaster_ananasa": "włókna jako 16 klinów dwóch żółci (na ikonie cienkie promienie); skórka z 20 guzami bez ostrych kolców",
     "kolo_sterowe": "uchwyty krótsze (do 0,62 od środka); bez nitów na piaście; 8 nitów na obręczy",
     "skrzydlo_smoka": "kości: krawędź natarcia, lewy brzeg i 2 palce (na ikonie ok. 5 żeber); dolny brzeg wygładzony — szpice i wcięcia bez drobnych postrzępień; błyskawice uproszczone do 8 pęknięć i 5 żyłek (Swiec_), poświata to efekt; tęczowy połysk krawędzi to obwódka Unique (pryzmat), nie tekstura; dodane (styl Miecza Gromu, na ikonie brak): złota oprawa z kryształem na nadgarstku i złoty pierścień rogu",
-    "zwiniety_pancernik": "5 zachodzących pasów wokół głowy; głowa uproszczona (stożek z uszami), łapy jako dwa walce; 6 run na pasach i znak na czole (ikona ma ok. 12)",
+    "zwiniety_pancernik": "5 zachodzących pasów wokół głowy; głowa: okrągła czaszka, krótki pysk z dwoma pasami płytek i nosem, dwa uszy; łapy jako dwa walce; 6 run na pasach i znak na czole (ikona ma ok. 12)",
 }
 
 

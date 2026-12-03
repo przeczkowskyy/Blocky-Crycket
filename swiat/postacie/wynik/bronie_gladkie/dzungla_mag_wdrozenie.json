@@ -29,10 +29,10 @@
     ],
     "pochylenie_wlasne": null
    },
-   "trojkaty": 2756,
+   "trojkaty": 3330,
    "kontrola": {
     "idle": {
-     "odstep": 0.107,
+     "odstep": 0.098,
      "bryla": "Kepka mala (Head)",
      "klatka": 8,
      "ziemia": 0.11,
@@ -40,7 +40,7 @@
      "czysto": true
     },
     "chod": {
-     "odstep": 0.121,
+     "odstep": 0.111,
      "bryla": "Kepka mala (Head)",
      "klatka": 15,
      "ziemia": 0.057,
@@ -48,7 +48,7 @@
      "czysto": true
     },
     "atak": {
-     "odstep": 0.106,
+     "odstep": 0.096,
      "bryla": "Kepka mala (Head)",
      "klatka": 25,
      "ziemia": 0.11,
@@ -136,7 +136,7 @@
      -30.0
     ]
    },
-   "trojkaty": 3728,
+   "trojkaty": 4064,
    "kontrola": {
     "idle": {
      "odstep": 0.166,

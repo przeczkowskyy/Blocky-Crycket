@@ -27,7 +27,7 @@
  },
  "dzungla_kij_do_selfie": {
   "idle": {
-   "odstep": 0.107,
+   "odstep": 0.098,
    "bryla": "Kepka mala (Head)",
    "klatka": 8,
    "ziemia": 0.11,
@@ -35,7 +35,7 @@
    "czysto": true
   },
   "chod": {
-   "odstep": 0.121,
+   "odstep": 0.111,
    "bryla": "Kepka mala (Head)",
    "klatka": 15,
    "ziemia": 0.057,
@@ -43,7 +43,7 @@
    "czysto": true
   },
   "atak": {
-   "odstep": 0.106,
+   "odstep": 0.096,
    "bryla": "Kepka mala (Head)",
    "klatka": 25,
    "ziemia": 0.11,

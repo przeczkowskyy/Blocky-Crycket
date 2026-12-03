@@ -1,25 +1,25 @@
 {
  "idle": {
-  "odstep": 0.351,
+  "odstep": 0.339,
   "bryla": "Futro biodra (LowerTorso)",
   "klatka": 0,
-  "ziemia": 0.84,
+  "ziemia": 0.83,
   "klatka_ziemi": 0,
   "czysto": true
  },
  "chod": {
-  "odstep": 0.282,
+  "odstep": 0.27,
   "bryla": "Futro biodra (LowerTorso)",
   "klatka": 15,
-  "ziemia": 0.781,
+  "ziemia": 0.772,
   "klatka_ziemi": 7,
   "czysto": true
  },
  "atak_proca": {
-  "odstep": -0.014,
-  "bryla": "Was P1 (Head)",
-  "klatka": 13,
-  "ziemia": 0.84,
+  "odstep": 0.118,
+  "bryla": "Futro tulow (UpperTorso)",
+  "klatka": 3,
+  "ziemia": 0.83,
   "klatka_ziemi": 0,
   "czysto": true
  }

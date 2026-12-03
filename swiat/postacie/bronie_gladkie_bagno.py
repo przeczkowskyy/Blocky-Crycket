@@ -1499,8 +1499,11 @@ def proca_z_drewna():
     """Wybielony konar w Y: trzon i dwa ramiona z linii środkowych ikony (szerokość prostopadła do gałęzi), sęk
     z prawej, ścięte końce; zielone owijki na końcach ramion (wiersze z maski koloru), dwie gumki do koszyczka
     z zielonej siatki (jajo w kratkę: białe oczka, zielone sznurki), prawa gumka za lewym ramieniem jak na ikonie.
-    Chwyt w połowie trzonu, widełki w górę (rodzaj „proca”)."""
+    Chwyt w połowie trzonu, widełki w górę (rodzaj „proca”). Poprawka 3.12.2026 (Karol: „widełki cienkie, na ikonie
+    to gruba biała gałąź”): ramiona 1,75 raza grubsze (z owijkami), trzon 1,3 raza — sylwetka grubego konaru z ikony.
+    Gumki i koszyczek idą poza siatkę (guma_osobno), więc ich końce zostają na osi ramion."""
     import numpy as np
+    K_RAM, K_TRZ = 1.75, 1.3
     bg = _bg()
     im = ikona_cala("Bron_Bagno1_Zwiadowca")
     alfa = im[..., 3] > 128
@@ -1534,7 +1537,7 @@ def proca_z_drewna():
     # trzon: od dołu do rozwidlenia
     j = probki(len(yh), 10)[::-1]
     pt = [S.p((Lh[i] + Rh[i]) / 2, yh[i]) for i in j]
-    rt = [_r(S.d((Rh[i] - Lh[i]) / 2 + 1.5)) for i in j]
+    rt = [_r(S.d((Rh[i] - Lh[i]) / 2 + 1.5) * K_TRZ) for i in j]
     pt.append(S.p((Lh[0] + Rh[0]) / 2, y_kr - 22))
     rt.append(_r(rt[-1] * 1.05))
     czesci.append({"typ": "loft", "nazwa": "trzon", "punkty": pt, "a": rt, "b": [_r(r * 0.92) for r in rt], "n": 2.0,
@@ -1549,7 +1552,7 @@ def proca_z_drewna():
         ws = bg.wygladz(poprawka_skosu(xs, ys, ws), 9)
         j = probki(len(ys), 10)[::-1]                                 # od rozwidlenia w górę
         pr = [S.p((Lh[0] + Rh[0]) / 2, y_kr + 12)] + [S.p(xs[i], ys[i]) for i in j]
-        rr = [_r(rt[-1] * 0.9)] + [_r(max(0.04, S.d(ws[i] / 2 + 1.5))) for i in j]
+        rr = [_r(rt[-1] * 0.9)] + [_r(max(0.06, S.d(ws[i] / 2 + 1.5) * K_RAM)) for i in j]
         ramiona[strona] = [ys, xs, ws]
         czesci.append({"typ": "loft", "nazwa": "ramie " + strona, "punkty": pr, "a": rr, "b": [_r(r * 0.92) for r in rr],
                        "n": 2.0, "segm": 14, "szer": (1, 0, 0), "konce": ["kopula", "plaski"], "ton": "drewno",
@@ -1561,7 +1564,7 @@ def proca_z_drewna():
             o0, o1 = min(wz), max(wz)
             yo = np.linspace(o1, o0, 5)
             po = [S.p(float(np.interp(y, ys, xs)), y) for y in yo]
-            ro = [_r(S.d(float(np.interp(y, ys, ws)) / 2 + 1.5) + 0.022) for y in yo]
+            ro = [_r(max(0.06, S.d(float(np.interp(y, ys, ws)) / 2 + 1.5) * K_RAM) + 0.022) for y in yo]
             czesci.append({"typ": "loft", "nazwa": "owijka " + strona, "punkty": po, "a": ro, "b": ro, "n": 2.0,
                            "segm": 14, "szer": (1, 0, 0), "konce": ["plaski", "plaski"], "ton": "zielony",
                            "tony": pasy(0.05, 0.95, 4, "zielony_ciemny", 0.3) + [{"ton": "zielony_jasny", "kat": [150, 210]}],

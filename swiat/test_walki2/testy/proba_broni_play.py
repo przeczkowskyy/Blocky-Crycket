@@ -36,6 +36,8 @@ Partia „gladkie_bagno” (3.12.2026, swiat/postacie/bronie_gladkie_bagno.py): 
 Rechotka z poprawionym wygięciem, H11 konsola.
 Partia „gladkie_dzungla” (3.12.2026, bronie_gladkie_dzungla.py i bronie_gladkie_dzungla_mag.py): I1–I12 wszystkie
 12 broni Dżungli (4 Wojownika, 4 Zwiadowcy, 4 Maga), I13 konsola.
+Partia „poprawki7” (3.12.2026): P1–P7 siedem poprawionych sztuk (Ostrze Słonecznego Kamienia, Łuk z Mapą Skarbów, Kij do
+Selfie, Papuzi Kostur, Proca z Wyrzuconego Drewna, tarcze Zwinięty Pancernik i Skrzydło Smoka Burzy), P8 konsola.
 Partia „lucznik” (3.12.2026, postawa łucznika — kot_zwiadowca.py: idle_luk, chod_luk, atak_luk): L1 Łuk z Wieszaka
 (pula Lv 1–10), L2 Łuk Rechotka (Bagno), L3 Bananowy Łuk, L4 Tęczowy Łuk (Dżungla), L5 Proca z Wyrzuconego Drewna (3.12, gumka za łapą),
 L6 proca startowa (gumka Guma_* w walce), L7 Proca z Gałęzi (pula, gumka poza siatką), L8 konsola; kierunek: strzała
@@ -141,6 +143,17 @@ PARTIE = {
         # 3.12.2026, runda 2: gumka procy startowej (Aktorzy.gumaProcyStartowej) i Procy z Gałęzi (pula, nowy model)
         ("L6", "zwiadowca", None, "proca", "atak_proca", True),
         ("L7", "zwiadowca", "zwiad_proca_z_galezi", "proca", "atak_proca", True),
+    ),
+    # 3.12.2026: poprawki 7 najsłabszych sztuk (nowe modele: kryształowa klinga, zwinięta mapa, telefon z ekranem,
+    # kremowa tarcza w obręczy, gruba proca, pancernik z okrągłą głową, większe Skrzydło Smoka Burzy)
+    "poprawki7": (
+        ("P1", "wojownik", "dzungla_ostrze_slonca", "miecz", "atak", False),
+        ("P2", "zwiadowca", "dzungla_luk_z_mapa", "luk", "atak_luk", True),
+        ("P3", "mag", "dzungla_kij_do_selfie", "kij_do_selfie", "atak", True),
+        ("P4", "mag", "dzungla_papuzi_kostur", "kostur", "atak", True),
+        ("P5", "zwiadowca", "bagno_proca_z_drewna", "proca", "atak_proca", True),
+        ("P6", "wojownik", "legenda_pancernik+tarcza_zwiniety_pancernik", "mlot", "atak_mlot", False),
+        ("P7", "wojownik", "unique_smok+tarcza_skrzydlo_smoka", "miecz", "atak", False),
     ),
 }
 

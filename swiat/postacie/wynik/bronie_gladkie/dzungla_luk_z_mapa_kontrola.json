@@ -1,26 +1,26 @@
 {
  "idle_luk": {
-  "odstep": 0.253,
-  "bryla": "Ogon pasek 2 (TailTip)",
-  "klatka": 32,
-  "ziemia": 0.441,
+  "odstep": 0.064,
+  "bryla": "Was L0 (Head)",
+  "klatka": 40,
+  "ziemia": 0.633,
   "klatka_ziemi": 30,
   "czysto": true
  },
  "chod_luk": {
-  "odstep": 0.172,
-  "bryla": "Ogon pasek 1 (TailTip)",
-  "klatka": 11,
-  "ziemia": 0.417,
-  "klatka_ziemi": 8,
+  "odstep": 0.085,
+  "bryla": "Futro biodra (LowerTorso)",
+  "klatka": 9,
+  "ziemia": 0.643,
+  "klatka_ziemi": 7,
   "czysto": true
  },
  "atak_luk": {
-  "odstep": 0.049,
-  "bryla": "Was L1 (Head)",
-  "klatka": 18,
-  "ziemia": 0.497,
-  "klatka_ziemi": 0,
+  "odstep": 0.013,
+  "bryla": "Futro biodra (LowerTorso)",
+  "klatka": 29,
+  "ziemia": 0.645,
+  "klatka_ziemi": 28,
   "czysto": true
  }
 }

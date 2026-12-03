@@ -550,16 +550,16 @@
      "fbx": null,
      "glb": "wynik/bronie_dzungli/przedmioty/dzungla_ostrze_slonca.glb",
      "model": "gladki (swiat/postacie/bronie_gladkie.py)",
-     "trojkaty": 3518,
+     "trojkaty": 3788,
      "attachment_pos": [
-      -0.024,
+      -0.0241,
       -0.8673,
       0.0
      ],
      "wymiary": [
       0.987,
       2.805,
-      0.237
+      0.331
      ]
     }
    ],
@@ -620,16 +620,16 @@
      "fbx": null,
      "glb": "wynik/bronie_dzungli/przedmioty/dzungla_luk_z_mapa.glb",
      "model": "gladki (swiat/postacie/bronie_gladkie.py)",
-     "trojkaty": 3388,
+     "trojkaty": 3418,
      "attachment_pos": [
-      0.0001,
+      0.0507,
       0.0,
-      0.0573
+      0.0675
      ],
      "wymiary": [
-      0.151,
+      0.252,
       1.73,
-      0.675
+      0.687
      ]
     }
    ],
@@ -900,15 +900,15 @@
      "fbx": null,
      "glb": "wynik/bronie_dzungli/przedmioty/dzungla_kij_do_selfie.glb",
      "model": "gladki (swiat/postacie/bronie_gladkie.py)",
-     "trojkaty": 2756,
+     "trojkaty": 3330,
      "attachment_pos": [
-      -0.0186,
-      -0.2662,
+      -0.0097,
+      -0.2818,
       -0.042
      ],
      "wymiary": [
-      0.755,
-      2.559,
+      0.784,
+      2.59,
       0.28
      ]
     }
@@ -1040,7 +1040,7 @@
      "fbx": null,
      "glb": "wynik/bronie_dzungli/przedmioty/dzungla_papuzi_kostur.glb",
      "model": "gladki (swiat/postacie/bronie_gladkie.py)",
-     "trojkaty": 3728,
+     "trojkaty": 4064,
      "attachment_pos": [
       -0.12,
       -0.2131,

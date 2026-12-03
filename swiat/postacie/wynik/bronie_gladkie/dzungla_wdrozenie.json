@@ -200,13 +200,13 @@
      0.0
     ]
    },
-   "trojkaty": 3518,
+   "trojkaty": 3788,
    "kontrola": {
     "chod": {
      "odstep": 0.163,
      "bryla": "Was P1 (Head)",
      "klatka": 19,
-     "ziemia": 0.686,
+     "ziemia": 0.682,
      "klatka_ziemi": 7,
      "czysto": true
     },
@@ -222,7 +222,7 @@
      "odstep": 0.1,
      "bryla": "Kepka mala (Head)",
      "klatka": 17,
-     "ziemia": 0.545,
+     "ziemia": 0.549,
      "klatka_ziemi": 14,
      "czysto": true
     }
@@ -240,41 +240,41 @@
    "kot": {
     "zaczep": "LeftGripAttachment",
     "pos": [
-     0.2,
-     0.25,
+     0.0,
+     0.08,
      0.0
     ],
     "rot": [
-     -3.149,
-     -48.362,
-     45.274
+     90.0,
+     90.0,
+     0.0
     ],
     "pochylenie_wlasne": null
    },
-   "trojkaty": 3382,
+   "trojkaty": 3418,
    "kontrola": {
     "idle_luk": {
-     "odstep": 0.253,
-     "bryla": "Ogon pasek 2 (TailTip)",
-     "klatka": 32,
-     "ziemia": 0.441,
+     "odstep": 0.064,
+     "bryla": "Was L0 (Head)",
+     "klatka": 40,
+     "ziemia": 0.633,
      "klatka_ziemi": 30,
      "czysto": true
     },
     "chod_luk": {
-     "odstep": 0.172,
-     "bryla": "Ogon pasek 1 (TailTip)",
-     "klatka": 11,
-     "ziemia": 0.417,
-     "klatka_ziemi": 8,
+     "odstep": 0.085,
+     "bryla": "Futro biodra (LowerTorso)",
+     "klatka": 9,
+     "ziemia": 0.643,
+     "klatka_ziemi": 7,
      "czysto": true
     },
     "atak_luk": {
-     "odstep": 0.049,
-     "bryla": "Was L1 (Head)",
-     "klatka": 18,
-     "ziemia": 0.497,
-     "klatka_ziemi": 0,
+     "odstep": 0.013,
+     "bryla": "Futro biodra (LowerTorso)",
+     "klatka": 29,
+     "ziemia": 0.645,
+     "klatka_ziemi": 28,
      "czysto": true
     }
    },
@@ -291,23 +291,18 @@
    "kot": {
     "zaczep": "LeftGripAttachment",
     "pos": [
-     0.2,
-     0.25,
+     0.0,
+     0.08,
      0.0
     ],
     "rot": [
-     6.879,
-     -75.84,
-     38.955
+     90.0,
+     90.0,
+     0.0
     ],
-    "pochylenie_wlasne": [
-     40.0,
-     40.0,
-     -55.0,
-     -20.0
-    ]
+    "pochylenie_wlasne": null
    },
-   "trojkaty": 2824,
+   "trojkaty": 2648,
    "kontrola": {
     "idle_luk": {
      "odstep": 0.262,
@@ -347,18 +342,18 @@
    "kot": {
     "zaczep": "LeftGripAttachment",
     "pos": [
-     0.2,
-     0.25,
+     0.0,
+     0.08,
      0.0
     ],
     "rot": [
-     -3.149,
-     -48.362,
-     45.274
+     90.0,
+     90.0,
+     0.0
     ],
     "pochylenie_wlasne": null
    },
-   "trojkaty": 3586,
+   "trojkaty": 3580,
    "kontrola": {
     "idle_luk": {
      "odstep": 0.262,
@@ -398,18 +393,18 @@
    "kot": {
     "zaczep": "LeftGripAttachment",
     "pos": [
-     0.2,
-     0.25,
+     0.0,
+     0.08,
      0.0
     ],
     "rot": [
-     -3.149,
-     -48.362,
-     45.274
+     90.0,
+     90.0,
+     0.0
     ],
     "pochylenie_wlasne": null
    },
-   "trojkaty": 3572,
+   "trojkaty": 3396,
    "kontrola": {
     "idle_luk": {
      "odstep": 0.246,

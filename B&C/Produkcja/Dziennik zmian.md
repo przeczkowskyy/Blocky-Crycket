@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (poprawki 7 słabszych sztuk)
+- **Opus, w grze (18:46):** Ostrze Słonecznego Kamienia — klinga z przekrojem rombu i fasetami, większy szmaragd; Łuk z Mapą Skarbów — pofalowany pergamin z rulonem, wyspą i czerwonym X (po zewnętrznej stronie łuku); Kij do Selfie — telefon z ekranem, odblaskami i kamerką; Papuzi Kostur — kremowa tarcza w obręczy z wprawionym jajem; Proca z Wyrzuconego Drewna — widełki 1,75 raza grubsze; tarcza Zwinięty Pancernik — ciepły piaskowiec, okrągła głowa; Skrzydło Smoka Burzy — 1,75 studa (było 1,4), odchylone o 35°, żeby róg nie wchodził w głowę. 7 modeli wgranych na nowo, próba Play 8/8. Raport r-20261203-184639-e0a1.
+- **Uwaga:** łęczyska w ostatniej klatce strzału są 0,005–0,03 studa od bioder (postawa łucznika, nie model).
+- **Pliki:** `swiat/postacie/bronie_gladkie_*.py`, `bronie_klas_zasoby.json`, wyniki w `wynik/bronie_gladkie/`, `swiat/test_walki2/testy/proba_broni_play.py`.
+
 ## 2026-12-03 · Claude Code u Karola (zbroje przechodzą do Pawła; skill modele-z-ikon)
 - **Karol 3.12 wieczorem:** „Paweł powiedział, że zrobi zbroje 3D modele, więc my nie musimy tego robić. Wypchnij na gita cały workflow i optymalizacje, które mamy, żeby jego agent był równie mądry. Wystaw takie polecenie agentowi Pawła przez gita.” Pilot zbroi Smoczego Rycerza Burzy u Karola zatrzymany zaraz po starcie, bez plików.
 - **Dla agenta Pawła:** skill `.claude/skills/modele-z-ikon/SKILL.md` (metoda gładka z ikon, szablony, chwyt i kontrola klatek, cięciwa i gumka, wzór efektów, wdrożenie, ikony, zasady prób przy włączonym dostępie Studio do zapisów graczy, podział pracy Sonnet/Opus/Fable, Unique zawsze mocniejszym modelem, oszczędzanie tokenów, koszty) oraz polecenie [[Prompt dla agenta Pawła — zbroje 3D z ikon (2026-12-03)]] (kolejność: Unique i legendy, potem zwykłe; styk ze stroną Karola; pytania 158, 159). Wskazanie skilla dopisane w `CLAUDE.md`.
