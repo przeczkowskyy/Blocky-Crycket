@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T12:18:22+01:00",
+ "aktualizacja": "2026-12-03T12:19:47+01:00",
  "prace": [
   {
    "id": "bronie-gladkie-bagno",
    "tytul": "Bronie gładkie: Bagno",
    "stan": "w_toku",
-   "etap": "Modele gotowe (2 rundy), wdrożenie: GLB, ekwipunek, kowal, Studio",
+   "etap": "Wgrane i wstawione do BronieKlas; próba Play (10 broni)",
    "start": "2026-12-03T11:23:54+01:00",
-   "koniec_szacowany": "2026-12-03T14:30:00+01:00",
-   "aktualizacja": "2026-12-03T12:13:14+01:00",
+   "koniec_szacowany": "2026-12-03T14:00:00+01:00",
+   "aktualizacja": "2026-12-03T12:19:47+01:00",
    "obszary": [
     "swiat/postacie/bronie*",
     "swiat/stroje_proba",
