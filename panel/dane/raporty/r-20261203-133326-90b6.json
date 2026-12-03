@@ -1,0 +1,28 @@
+{
+ "id": "r-20261203-133326-90b6",
+ "tytul": "Postawa łucznika: naciąg i strzał",
+ "opis_md": "Poprawka po Twojej uwadze do Łuku Rechotka („ewidentnie mamy problem z postawą łucznika”). Zmieniłem klipy Kota-Zwiadowcy z łukiem: spoczynek, chód i atak łukiem (ta sama sekwencja jest też w „Zatrutej strzale” z łuku). Plansza pokazuje przed i po, druga plansza wszystkie 9 łuków gry, a film atak w tempie gry i w zwolnieniu.\n\n**Spoczynek i chód**\n- Łuk stoi pionowo w lewej łapie, z boku ciała, na wysokości pasa i biodra, trochę przed bokiem. Cięciwa jest od strony ciała.\n- Ogon jest za kotem. Wcześniej zawijał się przy lewym boku, czyli tam, gdzie wisi łuk.\n- W chodzie łuk kołysze się z krokiem, ale już się nie przechyla. Wcześniej przechylał się o ok. 25° i wchodził w biodro.\n\n**Atak**\n1. Kot unosi łuk i staje lewym barkiem do celu.\n2. Lewa łapa wyciąga łuk przed siebie na wysokości barku, łuk stoi pionowo.\n3. Prawa łapa sięga do przodu po cięciwę i ciągnie do policzka.\n4. Krótkie przytrzymanie z drżeniem.\n5. Puszczenie w tej samej chwili co dotąd: prawa łapa odskakuje do tyłu, łuk drga.\n6. Powrót do spoczynku.\n\nStrzała wylatuje teraz z łuku, na wysokości barku, w stronę przeciwnika. Wcześniej startowała z łapy, ok. 0,3 studa od łuku.\n\n**Czego się nie da przy tej budowie kota**\n- Łapki sięgają tylko 0,62 studa, a głowa zaczyna się tuż nad barkiem.\n- Prawa łapa nie dosięga więc cięciwy wyciągniętego łuku. Naciąg to ruch łapy od przodu do policzka.\n- Cięciwa się nie wygina, bo łuk to jedna siatka.\n- Łuku nie da się podnieść wyżej niż bark. Lewa łapa weszłaby wtedy w głowę.\n\n**Kontrola klatka po klatce** (9 łuków: pula Lv 1–10, Bagno, Dżungla, z własnymi pochyleniami w łapie; gołe ciało i 6 ras)\n- Łuk nie wchodzi w głowę, uszy, tułów, nogi, ogon ani prawą łapę: odstęp co najmniej 0,06 studa.\n- Łuk nie schodzi pod ziemię: co najmniej 0,25 studa nad nią.\n- Przed poprawką łuk wchodził w ogon goblina i elfa, a prawa łapa w ataku na 0,46 studa w tułów.\n- Zostają drobne styki: lewe przedramię dotyka dolnej krawędzi głowy (0,03 studa). U elfa przedramię zahacza o warkocz wiszący przed barkiem, a u mrocznego elfa prawa łapa o pasmo włosów przy policzku.\n\n**Wdrożenie i próba w Studio**\n- Dane walki i szablon Zwiadowcy przebudowałem w Studio, w kontenerze próby walki.\n- Zrobiłem jedną próbę Play ze znacznikiem próby. Zapis gracza nie był ruszany.\n- Kot walczył 4 razy ze slime'em w Lesie: Łuk z Wieszaka, Łuk Rechotka, Bananowy Łuk i Tęczowy Łuk.\n- W każdej walce łuk był w lewej łapie, zagrały spoczynek i atak łukiem, strzała poleciała i zniknęła, kot strzelał z miejsca.\n- Wynik u gracza zgadzał się z serwerem, konsola była czysta.\n- Strzała startuje 0,5 studa przed uchwytem łuku, na wysokości barku.\n- Pierwsze sprawdzenie startu strzały oznaczyło 4 walki jako błąd. Warunek był za ostry, bo próba widzi strzałę dopiero w locie. Poprawiłem go w skrypcie próby. Po poprawce 4 z 4 walk są dobre.\n\nSzczegóły: pliki `swiat/postacie/kot_zwiadowca.py`, `kot_walka.py`, `swiat/test_walki2/aktorzy.py` (punkt startu strzały), README próby walki (sekcja „Postawa łucznika”).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T13:33:26+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/kot_zwiadowca.py",
+   "etykieta": "Klipy Kota-Zwiadowcy"
+  },
+  {
+   "typ": "studio",
+   "cel": "Workspace.TestWalki2",
+   "etykieta": "Próba walki"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}
