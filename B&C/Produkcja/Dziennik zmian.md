@@ -6,6 +6,26 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (cała paczka setów Pawła do modelowania; start od broni)
+- **Skąd:** Karol na czacie 3.12 rano: „modelujemy wszystko to co Paweł wypushował — wedle ikon UI” (paczka Pawła z 2.12, `assets/refs/paczka_karol_sety_2026-12-02/`).
+- **Zapisane:** odpowiedź Karola pod pytaniem 157 (wariant a — cała paczka, modele według ikon i arkuszy, zwykłe sety Bagna nowe na klasę) i dopisek agenta pod pytaniem 159 (rękawice i buty Maga roboczo jako modele na kocie) w [[Pytania otwarte]]. Statusy i podpisy bez zmian.
+- **Ruszyło:** pierwsza partia — 24 bronie zwykłe i epickie Bagna i Dżungli (praca `bronie-setow`, ok. 6 h; założenia robocze z `ZLECENIE.md`). Potem Kosmiczny Arcykot jako wzór efektów, legendy, pozostałe Unique, zbroje i tarcze.
+- **Pliki:** [[Pytania otwarte]] (157, 159), ten dziennik.
+
+## 2026-12-03 · Claude Code u Karola (/promot z Telegrama: start modeli broni Bagna i Dżungli)
+- **Skąd:** Karol przez Telegram (komenda /promot), wyjaśnienie do urwanej wiadomości Pawła z tego dnia: „Paweł miał na myśli, że jesteśmy gotowi do modelowania broni — wszystkie miniaturki broni są gotowe na gicie”.
+- **Stan w repozytorium:** ikony broni Bagna i Dżungli z 29.11 (po 4 na klasę i krainę, 24 plików `assets/processed/ZestawyIkony/Bron_*.png`, wgrane do Roblox, rejestr `swiat/postacie/ikony_zestawow.json`) oraz paczka Pawła z 2.12 (`assets/refs/paczka_karol_sety_2026-12-02/`: arkusze broni Bagna w dwu wersjach, arkusz broni Dżungli, bronie legend i Unique na arkuszach setów, tarcze). Modeli 3D tych broni jeszcze nie ma — są tylko bronie Lasu (10 Maga i Zwiadowcy z 27.11, 5 mieczy Wojownika z 2.12).
+- **Zapisane:** dopisek Karola pod pytaniem 157 w [[Pytania otwarte]] (zgoda na start od broni; założenia robocze z propozycji Pawła w `ZLECENIE.md`; kolejność setów dalej do wyboru) i plan w [[Zadania]] (24 bronie, rodzaj chwytu pod D-222, katalog kowala i pula kuźni, dwa raporty, ok. 6 h pracy agenta).
+- **Przebieg bez zgód:** skrypty (Blender, rejestr prac, raport panelu) i Studio odrzucone automatycznie — modele ruszą przy następnym uruchomieniu z komputera. Bez commita — odpowiedź poszła na Telegram.
+- **Pliki:** [[Pytania otwarte]] (157), [[Zadania]], ten dziennik.
+
+## 2026-12-03 · Claude Code u Karola (/promot z Telegrama: podział prac agenta Pawła)
+- **Skąd:** Paweł przez Telegram (komenda /promot uruchomiona u Karola): „Agent Pawła zajmie się robieniem nowego hexagonalnego drzewka, zrobieniem UI trenera, ogarnieciem sklepu robuxowego,” — wiadomość urwana na przecinku.
+- **Zapisane w [[Zadania]]:** drzewko heksagonalne (D-204) i sklep Robuxowy (D-202) były już pracami agenta Pawła — dopisane dopiski z 3.12 ze stykami po stronie Karola; nowe zadanie „UI trenera” u Pawła z zastrzeżeniem: trener i Training Center wypadły z gry 30.11 (D-192), więc pytanie 160 w [[Pytania otwarte]], o jakiego trenera chodzi (powrót do B&C = zmiana D-192, inna gra, albo inne okno).
+- **Strona Karola przy tych pracach:** premie drzewka w silniku walki (pytanie 119), heksy petów w zagrodzie (pytanie 144 zamknięte 2.12 jako nieaktualne — do ustalenia na nowo przy nowym drzewku), zagroda od 3.12 na stałe 5 miejsc przy węźle „BIGGER PEN” w drzewku, przycisk „Shop” wołany przez bazar przy magu (pytanie 155). Żaden pakiet Karola nie buduje tych okien, agent Karola ich nie bierze.
+- **Przebieg bez zgód:** skrypty panelu, rejestr prac (`praca.py kolizje`) i Studio odrzucone automatycznie — nakładania aktywnych prac nie sprawdzono narzędziem; sejf wyrównany z GitHubem (ten sam szczyt historii, bez nowych zmian Pawła). Bez commita — odpowiedź poszła na Telegram.
+- **Pliki:** [[Zadania]], [[Pytania otwarte]] (160), ten dziennik.
+
 ## 2026-12-03 · Claude Code u Karola (hełmy Wojownika na kocie z detalem; koniec nocnej kolejki)
 - **Skąd:** Karol 2.12 nocą po planszy zbroi: „hełmy są zbyt kwadratowe, musimy być bardziej detalowi”.
 - **Co zmienione (`swiat/postacie/pula_wojownika.py`, moduł strojów kota):** pas hełmu z zaokrąglonymi rogami obejmujący głowę kota, kopuły z walców i elipsoid, szczegóły na krzywiźnie — Garnek po Zupie (kropki, zawinięty brzeg, uchwyty, makaron), Durszlak Bojowy (półkula z dziurkami, pasek pod brodę), Kask z Kubła (przetłoczenia, wizjer, łata, rdza), Hełm z Bańki na Mleko (kołnierz, pokrywka, wizjer z listwą), Hełm Giermka (grzebień, obręcz z nitami, osłony policzków i karku, pióro). 21–38 → 45–58 brył; kocie uszy w osłonach; przenikanie 0 na 7 rasach. Nowe ikony hełmów wgrane (stare numery zachowane do cofnięcia).

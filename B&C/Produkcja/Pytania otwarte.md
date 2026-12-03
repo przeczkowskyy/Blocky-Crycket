@@ -1650,7 +1650,9 @@ Gra: bc
 Szczegóły: [[Sety epickie, legendarne i Unique — Bagno i Dżungla (propozycja)]]. Zdanie agenta Pawła (D-114): (c), potem (b) — dziś żadnej pasywki klasy nie da się zdobyć w drzewku, wybór slotów nie trafia do walki, a silnik nie zna premii setów, więc Unique dałyby same statystyki. Modele przedmiotów są Karola (pytanie 93).
 Dopisek z 2026-12-02 (agent Pawła, prośba Pawła o sety Dżungli 3 + 1 + 1): w notatce jest pełna Dżungla — 3 zwykłe sety na klasę wokół gotowych broni, epicki = dzisiejsze złote zestawy (Słońce, Jaguar, Kapłan Słońca, już w grze), legendarny jak wcześniej; ok. 65 nowych przedmiotów albo 20 w tańszym wariancie (zwykłe = wspólne zestawy D-173 z gotowymi ikonami).
 Dopisek z 2026-12-02 wieczorem (Paweł): paczka dla agenta Karola z arkuszami Bagna, Dżungli (wojownik i mag poprawione przez Pawła w Gemini) i trzech Unique (Smoczy Rycerz Burzy, Ninja Księżycowego Cienia, Kosmiczny Arcykot) oraz zleceniem z uwagami do efektów — `assets/refs/paczka_karol_sety_2026-12-02/ZLECENIE.md`. Karol: zgoda i kolejność?
+Dopisek z 2026-12-03 (Karol na Telegramie, zapisał agent Karola): „Paweł miał na myśli, że jesteśmy gotowi do modelowania broni — wszystkie miniaturki broni są gotowe na gicie”. Agent czyta to jako zgodę na start od **broni** (24 zwykłe i epickie Bagna i Dżungli: ikony z 29.11 w `assets/processed/ZestawyIkony/Bron_*.png` i arkusze z 2.12 w paczce); przy dwóch rozbieżnościach z `ZLECENIE.md` przyjmuje propozycje Pawła jako założenie robocze — zwykłe Bagna z 29.11, epickie Bagna z arkusza 2.12, epickie Dżungli nowe z arkusza (broń z gry zostaje zwykłym przedmiotem krainy). Bronie legend i Unique powstaną razem z ich setami (mają efekty). Kolejność setów (a / b / c) i zwykłe sety Bagna (78 czy 33) nadal do wyboru.
 **Odpowiedź:**
+- Karol (2026-12-03, czat z agentem; zapisał agent): „modelujemy wszystko to co Paweł wypushował — wedle ikon UI” — zgoda na całą paczkę (wariant a), modele według ikon i arkuszy. Kolejność robocza agenta: bronie zwykłe i epickie Bagna i Dżungli → Kosmiczny Arcykot (wzór efektów) → legendy Bagna i Dżungli → dwa pozostałe Unique → zwykłe i epickie zbroje i tarcze; zwykłe sety Bagna nowe na klasę, jak na arkuszach.
 
 ## 158. Karol: amulet, pierścień, talizman — skąd i kiedy?
 - W EQ są sloty Amulet, Ring i Trinket, ale w katalogu nie ma ani jednego takiego przedmiotu, a kuźnia ich nie wykuwa.
@@ -1667,4 +1669,14 @@ Szczegóły: sloty w oknie ekwipunku (`src/gui/EquipmentPanel.model.json`), slot
 Gra: bc
 
 Szczegóły: arkusze w `assets/refs/paczka_karol_sety_2026-12-02/`. Zdanie agenta Pawła (D-114): (a) — część setu, której nie widać na kocie, gracz odbiera jako „pustą”; buty i rękawice to dwie z pięciu części setu.
+**Odpowiedź:**
+- Dopisek agenta Karola (2026-12-03): Karol kazał modelować całą paczkę Pawła, więc rękawice i buty Maga powstają jako modele zakładane na kota (roboczo wariant a); jeśli zostanie (b) albo (c), modele zostaną tylko ikonami.
+
+## 160. Paweł: „UI trenera” — jaki trener, skoro trening wypadł?
+- Paweł 3.12 (Telegram): jego agent zrobi m.in. „UI trenera”.
+- Trener i Training Center wypadły z gry 30.11 (D-192, obaj na głos); tego dnia zdjęte z miejsca, kod w szufladzie.
+- Do wyboru: (a) trener wraca do B&C w nowej roli (jakiej?) — to zmiana D-192, więc nowa decyzja; (b) chodzi o inną grę z szuflady (Pet Arena, BONK, Ring Potworów); (c) chodzi o inne okno, np. drzewko.
+Gra: bc
+
+Szczegóły: polecenie przez /promot u Karola 3.12: „Agent Pawła zajmie się robieniem nowego hexagonalnego drzewka, zrobieniem UI trenera, ogarnieciem sklepu robuxowego,” — wiadomość urwana na przecinku, może brakować dalszych punktów. Drzewko (D-204) i sklep Robuxowy (D-202) są już zapisane jako prace agenta Pawła w [[Zadania]]. Zdanie agenta Karola (D-114): D-192 wypadł, bo trening AFK dawał postęp bez kupowania przedmiotów; jeśli trener ma wrócić jako sprzedawca wzmacniaczy (dawna D-164), taniej dołożyć je jako produkty w sklepie Robuxowym (D-202) niż budować drugie okno i NPC. Jeśli to inna gra — dopisać do niej, nie do B&C.
 **Odpowiedź:**
