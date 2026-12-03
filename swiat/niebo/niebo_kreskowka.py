@@ -3,23 +3,29 @@
 """Kreskówkowe niebo B&C (sesja główna 29.11.2026, Karol: „walić standardowe niebo Roblox i dodać jakieś ciekawsze,
 na jakiś taki kreskówkowy styl”; Paweł: „taki kreskówkowy styl”).
 
-Wersja 2 (sesja główna 30.11.2026, Paweł o wersji 1: „strasznie basic… zwykłe niebieskie, chmurki takie narysowane… żeby
-te chmurki miały też jakieś kontury, może by ich więcej było”; Karol: „popraw też niebo, żeby było ładniejsze”):
-wyraźny ciemny kontur chmur (granatowo-fioletowy, ok. 0,5° — kilka razy grubszy niż kreska wersji 1), ok. dwa razy więcej
-chmur (47 zamiast 25: kilka olbrzymich nisko nad horyzontem, duże, średnie, kilka wysokich i drobne), cień pod każdym kłębem.
+Wersja 2 (sesja 30.11.2026): wyraźny ciemny kontur ok. 0,42–0,70° i 47 chmur w dwóch tonach z płaskim spodem.
+Wersja 3 (rozmowa z przewodnikiem 2.12.2026: „chmury mają się ruszać i lepiej wyglądać; obrys jest za gruby. Sama większa
+liczba chmur nie wystarczyła”):
+  • kontur cieńszy, bliżej wersji 1: 0,25–0,30° (zależnie od wielkości chmury), granatowy, krycie 70% — na niebie wychodzi
+    ciemnoniebieski, nie czarny;
+  • kształt: każda chmura rysowana jak płaski rysunek zwrócony do gracza (rzut gnomoniczny wokół jej środka), więc spód
+    jest prostą poziomą kreską z każdego kierunku patrzenia, a wysokie chmury nie wyginają się w „bumerangi”; obrys
+    to kopuła: korpus (kapsuła) + 3–6 kłębów na górze, największy blisko środka, drobne kłęby na ramionach;
+  • miękki cień: każdy kłąb ciemnieje łagodnie ku dołowi (światło z góry, lekko z lewej), spód chmury ma łagodny
+    lawendowy pas zamiast twardej dwutonowej plamy, a tam, gdzie kłąb zachodzi na niższy, jest cienka jasna kreska
+    wewnętrzna (krycie 40%) — kłęby widać jako osobne;
+  • mniej chmur (34 zamiast 47), lżej rozstawione — ruch daje obrót nieba (swiat/niebo/zbuduj.py → Workspace/NieboRuch,
+    Sky.SkyboxOrientation), więc nie trzeba zapychać horyzontu.
 
-Sześć ścian skyboxa liczonych z KIERUNKU patrzenia (dla każdego piksela ściany wektor z środka sześcianu), więc
-ściany schodzą się bez szwów niezależnie od tego, która jest która — o ile przypisanie ścian do kierunków zgadza się
-z Robloxem (MAPA niżej; sprawdzone zrzutami w Studio, patrz README). Kontur i cień też są liczone w przestrzeni
-kierunków (odległość kątowa od brzegu chmury), a nie na płaskim obrazie ściany — dlatego nie ma przerw na krawędziach ścian.
-
-Wygląd: nasycony błękit — jaśniejszy, prawie miętowy przy horyzoncie, głęboki w zenicie; chmury z kłębów (koła na sferze)
-z płaskim spodem, w dwóch tonach (biel u góry, chłodny lawendowy cień u dołu każdego kłębu), otoczone ciemnym konturem.
-Chmury bliżej horyzontu rysowane najpierw, wyższe na nich — daje głębię. Wynik deterministyczny (ziarno).
+Sześć ścian skyboxa liczonych z KIERUNKU patrzenia (dla każdego piksela ściany wektor ze środka sześcianu), więc
+ściany schodzą się bez szwów — o ile przypisanie ścian do kierunków zgadza się z Robloxem (MAPA i ROBLOX niżej;
+sprawdzone zrzutami w Studio 29.11). Kontur i cień liczone w płaszczyźnie każdej chmury, nie na płaskim obrazie
+ściany — dlatego nie ma przerw na krawędziach ścian. Wynik deterministyczny (ziarno).
 
     python -B swiat/niebo/niebo_kreskowka.py                  # 6 × PNG 1024 do assets/processed/Niebo/
     python -B swiat/niebo/niebo_kreskowka.py --bok 256 --wyj <katalog>   # szybki podgląd
     python -B swiat/niebo/niebo_kreskowka.py --plansza <plik.png>         # rozłożony sześcian (krzyż) do obejrzenia
+    python -B swiat/niebo/niebo_kreskowka.py --widok <plik.png>           # cztery widoki „oczami gracza” (pole 70°)
 """
 import argparse
 import math
@@ -53,19 +59,21 @@ SRODEK = np.array([92, 178, 246], np.float32) / 255
 HORYZONT = np.array([196, 238, 255], np.float32) / 255
 DOL = np.array([150, 205, 232], np.float32) / 255
 BIEL = np.array([255, 255, 255], np.float32) / 255
-CIEN = np.array([186, 196, 238], np.float32) / 255      # lawendowy cień u dołu kłębów
-KONTUR = np.array([52, 46, 112], np.float32) / 255      # ciemny granatowo-fioletowy kontur
+CIEN = np.array([200, 208, 242], np.float32) / 255      # łagodny lawendowy cień (wersja 2: 186,196,238 — twardszy)
+KRESKA = np.array([150, 160, 214], np.float32) / 255    # kreska wewnętrzna między kłębami
+KONTUR = np.array([46, 56, 124], np.float32) / 255      # granatowy kontur (wersja 2: 52,46,112 kryjący w 100%)
 
-# Ustawienia chmur (stopnie kątowe na sferze). Grubość konturu rośnie z wielkością chmury: drobne ok. 0,45°, olbrzymie 0,7°
-# (na ekranie przy polu widzenia 70° to ok. 6–10 pikseli — wersja 1 miała ok. 0,25° w połowie krycia).
-KONTUR_MIN, KONTUR_PRZYROST, KONTUR_MAX = 0.42, 0.025, 0.70
-# kategoria: (liczba, szerokość, wysokość, wysokość spodu nad horyzontem) — zakresy (od, do)
+# Kontur (stopnie kątowe): drobne chmury 0,25°, olbrzymie 0,30°; krycie 70% (wersja 1: 0,25° przy 55%; wersja 2: 0,42–0,70°
+# przy 100%). Na ekranie telefonu przy polu widzenia 70° to ok. 3–4 piksele.
+KONTUR_MIN, KONTUR_MAX, KONTUR_KRYCIE = 0.25, 0.30, 0.70
+KRESKA_GRUBOSC, KRESKA_KRYCIE = 0.12, 0.40
+# kategoria: (liczba, szerokość, wysokość, wysokość spodu nad horyzontem) — zakresy (od, do), stopnie
 KATEGORIE = [
-    ("olbrzymia", 3, (40, 58), (17, 26), (2.5, 6.0)),
-    ("duża", 10, (22, 34), (10, 16), (6.0, 18.0)),
-    ("średnia", 12, (14, 21), (6.0, 10.0), (15.0, 27.0)),
-    ("wysoka", 4, (12, 18), (5.0, 8.0), (30.0, 44.0)),
-    ("drobna", 18, (8, 13), (3.0, 5.0), (2.0, 11.0)),
+    ("olbrzymia", 3, (40, 54), (15, 21), (1.5, 4.5)),
+    ("duża", 8, (22, 32), (9.0, 13.5), (5.0, 15.0)),
+    ("średnia", 9, (14, 20), (6.0, 9.0), (12.0, 25.0)),
+    ("wysoka", 4, (11, 16), (4.5, 7.0), (28.0, 42.0)),
+    ("drobna", 10, (7, 11), (3.0, 4.5), (2.0, 12.0)),
 ]
 
 
@@ -82,148 +90,207 @@ def _wektor(az, el):
     return np.array([math.cos(e) * math.sin(a), math.sin(e), -math.cos(e) * math.cos(a)], np.float32)
 
 
-def _kleby_chmury(rng, az, el0, szer, wys):
-    """Kłęby jednej chmury: rząd niskich kłębów przy spodzie (płaska podstawa), pięć–sześć dużych kłębów wyżej (największe
-    pośrodku) i kilka drobnych na „ramionach” — dla kalafiorowego, kreskówkowego brzegu."""
-    pol = szer / 2
-
-    def zwezenie(x):
-        return max(math.cos(math.pi / 2 * min(abs(x) / pol, 1.0)), 0.0) ** 0.7
-
-    kleby = []
-
-    def dodaj(x, r, c):
-        el = el0 + r * c
-        kleby.append((_wektor(az + x / max(math.cos(math.radians(el)), 0.3), el), math.radians(r)))
-
-    n_pod = int(round(szer / (0.5 * wys))) + 2
-    for i in range(n_pod):                                   # podstawa
-        x = -pol * 0.94 + (i + rng.uniform(-0.15, 0.15)) / max(n_pod - 1, 1) * pol * 1.88
-        dodaj(x, wys * rng.uniform(0.2, 0.3) * (0.45 + 0.55 * zwezenie(x)) + 0.5, rng.uniform(0.4, 0.7))
-    n_top = int(round(szer / (0.85 * wys))) + 2
-    for i in range(n_top):                                   # kłęby górne
-        x = -pol * 0.84 + (i + rng.uniform(0.15, 0.85)) / n_top * pol * 1.68
-        dodaj(x, wys * rng.uniform(0.36, 0.52) * (0.3 + 0.7 * zwezenie(x)) + 0.6, rng.uniform(0.5, 0.85))
-    for _ in range(2 + int(szer / 14)):                      # drobne kłęby na ramionach
-        x = rng.uniform(-0.92, 0.92) * pol
-        dodaj(x, wys * rng.uniform(0.1, 0.18) + 0.3, rng.uniform(1.6, 3.6) * (0.3 + 0.7 * zwezenie(x)) + 0.4)
-    return kleby
-
-
-def chmury(ziarno=29):
-    """Lista chmur: słowniki {kleby: [(wektor, promień w radianach)], el0: spód w stopniach, wys: wysokość w stopniach}.
-    Rozmieszczenie losowe z odrzucaniem zbyt bliskich środków (lekkie zachodzenie dozwolone). Posortowane od najniższych —
-    rysowane w tej kolejności, więc wyższe leżą na niższych."""
-    rng = np.random.default_rng(ziarno)
-    umieszczone = []                                          # (środek wektor, szerokość)
-    wynik = []
-    for nazwa, ile, (s0, s1), (h0, h1), (e0, e1) in KATEGORIE:
-        for _ in range(ile):
-            najlepszy = None
-            for _proba in range(300):
-                az = rng.uniform(0, 360)
-                szer = rng.uniform(s0, s1)
-                wys = rng.uniform(h0, h1)
-                el0 = rng.uniform(e0, e1)
-                c = _wektor(az, el0 + wys * 0.4)
-                # najmniejszy „zapas” odległości do już położonych: 1 = dokładnie styk połówek szerokości
-                zapas = min([math.degrees(math.acos(float(np.clip(c @ c2, -1, 1)))) / (0.5 * (szer + s2) * 0.8)
-                             for c2, s2 in umieszczone] or [9.0])
-                if najlepszy is None or zapas > najlepszy[0]:
-                    najlepszy = (zapas, az, szer, wys, el0, c)
-                if zapas >= 1.1:
-                    break
-            _z, az, szer, wys, el0, c = najlepszy
-            umieszczone.append((c, szer))
-            kleby = _kleby_chmury(rng, az, el0, szer, wys)
-            # faktyczna wysokość (czubek najwyższego kłębu nad spodem) — do grubości kreski i cienia
-            czub = max(math.degrees(math.asin(float(np.clip(k[0][1], -1, 1)))) + math.degrees(k[1]) for k in kleby)
-            h = max(czub - el0, 1.0)
-            wynik.append({"kleby": kleby, "el0": el0, "wys": h, "nazwa": nazwa, "n": _normalna_spodu(az, el0)})
-    wynik.sort(key=lambda ch: ch["el0"])
-    return wynik
-
-
 def _gladko(x, a, b):
     t = np.clip((x - a) / (b - a), 0, 1)
     return t * t * (3 - 2 * t)
 
 
-def _normalna_spodu(az, el0):
-    """Spód chmury to płaszczyzna przez środek sześcianu, styczna do równoleżnika w środku chmury (koło wielkie). Koło wielkie
-    na ekranie jest PROSTĄ (rzut perspektywiczny), więc spód wygląda jak płaski nawet przy szerokim polu widzenia; równoleżnik
-    wyginałby się w uśmiech i pochylał chmury z boku ekranu. Zwraca wektor jednostkowy skierowany w górę."""
-    p = _wektor(az, el0)
-    t = np.array([math.cos(math.radians(az)), 0.0, math.sin(math.radians(az))], np.float32)    # kierunek „na wschód”
-    n = np.cross(t, p)
-    return (n / np.linalg.norm(n)).astype(np.float32)
-
-
 def _smin(a, b, k):
-    """Gładkie minimum (zaokrągla narożnik przecięcia kłębów ze spodem)."""
+    """Gładkie minimum (zaokrągla narożnik przecięcia obrysu ze spodem)."""
     h = np.maximum(k - np.abs(a - b), 0) / k
     return np.minimum(a, b) - h * h * k * 0.25
 
 
-def _sd(D, kleby, n, k):
-    """Odległość kątowa (radiany, dodatnia w środku) od brzegu chmury dla kierunków D (N×3): suma kół ucięta płaskim spodem
-    z zaokrąglonymi rogami (k). W środku to dolna granica głębokości (dość dobra), na zewnątrz — dokładna odległość od
-    najbliższego koła albo spodu."""
-    sd = np.full(D.shape[0], -1e3, np.float32)
-    for c, r in kleby:
-        sd = np.maximum(sd, r - np.arccos(np.clip(D @ c, -1, 1)))
-    return _smin(sd, np.arcsin(np.clip(D @ n, -1, 1)), k)
+# ------------------------------------------------------------------ kształt chmury (płaski rysunek, stopnie płaszczyzny)
+
+def _ksztalt(rng, W, H):
+    """Kłęby chmury w jej płaszczyźnie: x w prawo od środka, y w górę od spodu (stopnie). Zwraca (korpus, kłęby):
+    korpus = (x0, x1, y, r) — pozioma kapsuła; kłęby = [(x, y, r)] w kolejności rysowania (później = na wierzchu).
+    Górny obrys to kopuła z wierzchołkiem lekko obok środka; kłęby leżą na niej, więc między nimi są „doliny”."""
+    pol = W / 2
+    szczyt = rng.uniform(-0.18, 0.18) * pol
+    ostrosc = rng.uniform(1.7, 2.4)
+
+    def gora(x):
+        s = (x - szczyt) / (pol + abs(szczyt))
+        return H * max(1 - abs(s) ** ostrosc, 0.0) ** 0.55
+
+    r_k = min(0.3 * H, 0.2 * W)
+    korpus = (-pol + r_k * 1.1, pol - r_k * 1.1, r_k * 0.75, r_k)       # niski korpus: wierzch ok. 0,5 H (zakryty kłębami)
+    kleby = []
+    # końce: kłąb przy każdym brzegu (zaokrągla boki), wyższy niż korpus
+    for zn in (-1, 1):
+        r = H * rng.uniform(0.3, 0.37)
+        kleby.append((zn * (pol - r), r * rng.uniform(0.8, 1.0), r))
+    # górne kłęby na kopule: im bliżej szczytu, tym większe
+    n = int(np.clip(round(W / H * 1.45), 3, 7))
+    xs = np.linspace(-pol * 0.68, pol * 0.68, n) + rng.uniform(-0.07, 0.07, n) * pol
+    gorne = []
+    for x in xs:
+        blisko = 1 - min(abs(x - szczyt) / pol, 1.0)
+        r = H * (0.26 + 0.24 * blisko) * rng.uniform(0.9, 1.1)
+        r = min(r, gora(x) * 0.62)
+        gorne.append((float(x), gora(x) - r, r))
+    gorne.sort(key=lambda k: k[2])                 # największy (przy szczycie) rysowany ostatni — leży na wierzchu
+    # drobne kłęby na ramionach (łamią symetrię)
+    drobne = []
+    for _ in range(1 + int(W / 18)):
+        x = rng.uniform(-0.85, 0.85) * pol
+        r = H * rng.uniform(0.13, 0.2)
+        drobne.append((float(x), gora(x) - r * rng.uniform(0.7, 1.0), r))
+    return korpus, kleby + drobne + gorne
 
 
-def _w_dol(D, n, kat):
-    """Kierunki D przesunięte o `kat` radianów w dół (w stronę przeciwną do normalnej spodu n)."""
-    X = D - math.sin(kat) * n
-    return (X / np.linalg.norm(X, axis=1, keepdims=True)).astype(np.float32)
+def chmury(ziarno=29):
+    """Lista chmur: słowniki {c, t, b: wektory płaszczyzny (środek, prawo, góra), W, H, korpus, kleby, R: promień kąta
+    obejmującego (rad), w: grubość konturu (°), el0, nazwa}. Rozmieszczenie losowe z odrzucaniem zbyt bliskich środków.
+    Posortowane od najniższych — rysowane w tej kolejności, więc wyższe (bliższe graczowi) leżą na niższych."""
+    rng = np.random.default_rng(ziarno)
+    umieszczone = []                                          # (środek wektor, szerokość)
+    wynik = []
+    for nazwa, ile, (s0, s1), (h0, h1), (e0, e1) in KATEGORIE:
+        start = rng.uniform(0, 360)
+        for i in range(ile):
+            najlepszy = None
+            for _proba in range(300):
+                # azymut: najpierw w „swoim” wycinku (równo dookoła), później dowolnie
+                az = (start + (i + rng.uniform(0.1, 0.9)) * 360 / ile) % 360 if _proba < 60 else rng.uniform(0, 360)
+                szer = rng.uniform(s0, s1)
+                wys = rng.uniform(h0, h1)
+                el0 = rng.uniform(e0, e1)
+                c = _wektor(az, el0 + wys * 0.5)
+                zapas = min([math.degrees(math.acos(float(np.clip(c @ c2, -1, 1)))) / (0.5 * (szer + s2) * 0.85)
+                             for c2, s2 in umieszczone] or [9.0])
+                if najlepszy is None or zapas > najlepszy[0]:
+                    najlepszy = (zapas, az, szer, wys, el0, c)
+                if zapas >= 1.05:
+                    break
+            _z, az, szer, wys, el0, c = najlepszy
+            umieszczone.append((c, szer))
+            korpus, kleby = _ksztalt(rng, szer, wys)
+            a = math.radians(az)
+            t = np.array([math.cos(a), 0.0, math.sin(a)], np.float32)
+            b = np.cross(t, c)                                # w górę (prostopadle do c i t)
+            b = (b / np.linalg.norm(b)).astype(np.float32)
+            if b[1] < 0:
+                b = -b
+            zasieg = max(math.hypot(szer / 2 + 1.0, wys / 2 + 1.0) * 1.08, 2.0)
+            w = KONTUR_MIN + (KONTUR_MAX - KONTUR_MIN) * float(np.clip((wys - 3.0) / 18.0, 0, 1))
+            wynik.append({"c": c, "t": t, "b": b, "W": szer, "H": wys, "korpus": korpus, "kleby": kleby,
+                          "R": math.radians(min(zasieg, 60.0)), "w": w, "el0": el0, "nazwa": nazwa})
+    wynik.sort(key=lambda ch: ch["el0"])
+    return wynik
+
+
+# ------------------------------------------------------------------ rysowanie
+
+def _odl_kapsuly(X, Y, x0, x1, y, r):
+    dx = X - np.clip(X, x0, x1)
+    return r - np.sqrt(dx * dx + (Y - y) ** 2)
+
+
+def _chmura(K, D, piks, ch):
+    """Nakłada chmurę `ch` na kolory K (N×3) dla kierunków D (N×3); piks = rozmiar piksela (rad) dla każdego kierunku."""
+    c = ch["c"]
+    dc = D @ c
+    idx = np.nonzero(dc > math.cos(ch["R"]))[0]
+    if idx.size == 0:
+        return
+    Ds, dcs = D[idx], dc[idx]
+    st = 180.0 / math.pi
+    P = Ds / dcs[:, None]
+    X = (P @ ch["t"]) * st                                    # stopnie płaszczyzny chmury
+    Y = (P @ ch["b"]) * st + ch["H"] / 2                      # od spodu
+    pk = piks[idx] * st / (dcs * dcs)                         # piksel w stopniach płaszczyzny
+    W, H, w = ch["W"], ch["H"], ch["w"]
+
+    x0, x1, yk, rk = ch["korpus"]
+    sd = _odl_kapsuly(X, Y, x0, x1, yk, rk)
+    odl = []                                                  # (odległość od środka, r) dla każdego kłębu
+    for (kx, ky, kr) in ch["kleby"]:
+        d = np.sqrt((X - kx) ** 2 + (Y - ky) ** 2)
+        odl.append(d)
+        sd = np.maximum(sd, kr - d)
+    sd_gora = sd                                              # obrys bez spodu (głębokość kresek wewnętrznych)
+    sd = _smin(sd, Y, max(0.12 * H, 0.6))                     # płaski spód z zaokrąglonymi rogami
+    wypelnienie = _gladko(sd, -pk, pk)
+    obrys = _gladko(sd, -w - pk, -w + pk) * KONTUR_KRYCIE
+    if not np.any(obrys > 0):
+        return
+
+    # cień: właściciel piksela = ostatni rysowany kłąb, który go zawiera; cień rośnie łagodnie ku dołowi kłębu
+    cien_kleb = _gladko(-(Y - yk) / rk, 0.0, 1.1)                                   # korpus: jak kłąb, ku dołowi
+    for d, (kx, ky, kr) in zip(odl, ch["kleby"]):
+        wewn = d < kr
+        tt = ((Y - ky) * 0.85 - (X - kx) * 0.3) / kr                                    # światło z góry, lekko z lewej
+        cien_kleb = np.where(wewn, _gladko(-tt, 0.0, 1.1), cien_kleb)
+    pas = _gladko(-Y, -0.34 * H, -0.03 * H)                                             # łagodny pas przy spodzie
+    cien = np.clip(np.maximum(0.45 * cien_kleb, 0.9 * pas), 0, 1)
+
+    # kreski wewnętrzne: brzeg kłębu nieprzykryty późniejszymi kłębami, w dolnej części kłębu, z dala od konturu
+    kreska = np.zeros_like(X)
+    przykryte = np.zeros_like(X)
+    for d, (kx, ky, kr) in reversed(list(zip(odl, ch["kleby"]))):
+        pierscien = 1.0 - _gladko(np.abs(d - kr), KRESKA_GRUBOSC * 0.5, KRESKA_GRUBOSC * 0.5 + pk)
+        dolna = _gladko(-(Y - ky) / kr, -0.35, 0.15)
+        kreska = np.maximum(kreska, pierscien * dolna * (1 - przykryte))
+        przykryte = np.maximum(przykryte, _gladko(kr - d, -pk, pk))
+    # krótkie łuki od „dolin” obrysu do środka: przy konturze pełne, głębiej znikają (nie rysujemy całych kół)
+    kreska *= _gladko(sd, w * 1.2, w * 3.0) * (1 - _gladko(sd_gora, 0.05 * H, 0.14 * H)) * KRESKA_KRYCIE
+
+    kol = BIEL * (1 - cien[:, None]) + CIEN * cien[:, None]
+    kol = kol * (1 - kreska[:, None]) + KRESKA * kreska[:, None]
+    k = K[idx]
+    k = k * (1 - obrys[:, None]) + KONTUR * obrys[:, None]
+    k = k * (1 - wypelnienie[:, None]) + kol * wypelnienie[:, None]
+    K[idx] = k
+
+
+def _tlo(D):
+    el = np.degrees(np.arcsin(np.clip(D[:, 1], -1, 1)))
+    t1 = _gladko(el, 0, 18)[:, None]
+    t2 = _gladko(el, 16, 108)[:, None]                 # bez płaskiego „plateau” w zenicie
+    kolor = HORYZONT * (1 - t1) + SRODEK * t1
+    kolor = kolor * (1 - t2) + ZENIT * t2
+    pod = _gladko(-el, 0, 12)[:, None]
+    return (kolor * (1 - pod) + DOL * pod).astype(np.float32)
+
+
+def koloruj(D, piks, CH):
+    K = _tlo(D)
+    for ch in CH:
+        _chmura(K, D, piks, ch)
+    return K
+
+
+def _obraz(K, ksztalt):
+    return Image.fromarray((np.clip(K.reshape(ksztalt + (3,)), 0, 1) * 255 + 0.5).astype(np.uint8), "RGB")
 
 
 def sciana(bok, nazwa, CH):
-    d = _kierunki(bok, nazwa)
-    el = np.degrees(np.arcsin(np.clip(d[..., 1], -1, 1)))
-    # tło: gradient po wysokości
-    t1 = _gladko(el, 0, 18)[..., None]
-    t2 = _gladko(el, 16, 108)[..., None]               # bez płaskiego „plateau” w zenicie (był widoczny ciemny placek)
-    kolor = HORYZONT * (1 - t1) + SRODEK * t1
-    kolor = kolor * (1 - t2) + ZENIT * t2
-    pod = _gladko(-el, 0, 12)[..., None]
-    kolor = kolor * (1 - pod) + DOL * pod
+    D = _kierunki(bok, nazwa).reshape(-1, 3)
+    # rozmiar piksela w radianach (antyaliasing): ściana patrzona od środka — na rogach piksel jest mniejszy kątowo
+    piks = (2.0 / bok) * np.max(np.abs(D), axis=1) ** 2 * 1.15
+    return _obraz(koloruj(D, piks, CH), (bok, bok))
 
-    D = d.reshape(-1, 3)
-    K = kolor.reshape(-1, 3)
-    # rozmiar piksela w radianach (do antyaliasingu): ściana patrzona od środka — na rogach piksel jest mniejszy kątowo
-    piks_wszystkie = (2.0 / bok) * np.max(np.abs(D), axis=1) ** 2 * 1.15
-    for ch in CH:
-        kleby, n, wys = ch["kleby"], ch["n"], ch["wys"]
-        w = math.radians(min(KONTUR_MIN + KONTUR_PRZYROST * wys, KONTUR_MAX))     # grubość konturu (na zewnątrz brzegu)
-        przes = math.radians(float(np.clip(0.26 * wys, 0.9, 3.4)))                # wysokość pasa cienia
-        zaokr = math.radians(max(0.12 * wys, 0.7))                                # promień zaokrąglenia rogów spodu
-        margines = w + 0.01
-        # piksele w pobliżu chmury (tani test iloczynem skalarnym), reszta bez zmian
-        bliskie = np.zeros(D.shape[0], bool)
-        for c, r in kleby:
-            bliskie |= (D @ c) > math.cos(min(r + margines, math.pi / 2))
-        bliskie &= (D @ n) > -math.sin(margines)
-        idx = np.nonzero(bliskie)[0]
-        if idx.size == 0:
-            continue
-        Ds = D[idx]
-        piks = piks_wszystkie[idx]
-        sd = _sd(Ds, kleby, n, zaokr)
-        wewn = _gladko(sd, -piks, piks)                                           # wypełnienie
-        obrys = _gladko(sd, -w - piks, -w + piks)                                 # wypełnienie + kontur na zewnątrz
-        # cień: piksel jest w cieniu, gdy punkt przesunięty w dół o `przes` leży poza chmurą (pas pod każdym kłębem i spodem)
-        cien = 1.0 - _gladko(_sd(_w_dol(Ds, n, przes), kleby, n, zaokr), -2.2 * piks, 2.2 * piks)
-        ch_kolor = BIEL * (1 - cien[:, None]) + CIEN * cien[:, None]
-        k = K[idx]
-        k = k * (1 - obrys[:, None]) + KONTUR * obrys[:, None]
-        k = k * (1 - wewn[:, None]) + ch_kolor * wewn[:, None]
-        K[idx] = k
-    kolor = K.reshape(kolor.shape)
-    return Image.fromarray((np.clip(kolor, 0, 1) * 255 + 0.5).astype(np.uint8), "RGB")
+
+def widok(CH, az, pochylenie=12.0, pole=70.0, szer=960, wys=540):
+    """Widok z kamery gracza (pole widzenia pionowe `pole`, kamera obrócona o `az`, uniesiona o `pochylenie`)."""
+    f = _wektor(az, pochylenie)
+    a = math.radians(az)
+    prawo = np.array([math.cos(a), 0.0, math.sin(a)], np.float32)
+    gora = np.cross(prawo, f)
+    gora = gora / np.linalg.norm(gora)
+    if gora[1] < 0:
+        gora = -gora
+    th = math.tan(math.radians(pole) / 2)
+    xs = ((np.arange(szer) + 0.5) / szer * 2 - 1) * th * szer / wys
+    ys = (1 - (np.arange(wys) + 0.5) / wys * 2) * th
+    U, V = np.meshgrid(xs, ys)
+    D = f[None, :] + U.reshape(-1, 1) * prawo[None, :] + V.reshape(-1, 1) * gora[None, :]
+    D = (D / np.linalg.norm(D, axis=1, keepdims=True)).astype(np.float32)
+    piks = (2 * th / wys) * (D @ f) ** 2
+    return _obraz(koloruj(D, piks, CH), (wys, szer))
 
 
 def plansza(obrazy, plik):
@@ -237,16 +304,31 @@ def plansza(obrazy, plik):
     p.save(plik, optimize=True)
 
 
+def plansza_widokow(CH, plik, szer=960, wys=540):
+    p = Image.new("RGB", (2 * szer, 2 * wys))
+    for i, az in enumerate((0, 90, 180, 270)):
+        p.paste(widok(CH, az, szer=szer, wys=wys), ((i % 2) * szer, (i // 2) * wys))
+    p.save(plik, optimize=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Kreskówkowe niebo B&C (6 ścian skyboxa)")
     ap.add_argument("--bok", type=int, default=1024)
     ap.add_argument("--wyj", default=WYJ)
     ap.add_argument("--ziarno", type=int, default=29)
     ap.add_argument("--plansza")
+    ap.add_argument("--widok", help="plik PNG: cztery widoki z kamery gracza (bez zapisu ścian, gdy podany sam)")
+    ap.add_argument("--bez-scian", action="store_true", help="tylko --widok, bez liczenia sześciu ścian")
     a = ap.parse_args()
     CH = chmury(a.ziarno)
     print("chmur: %d (%s)" % (len(CH), ", ".join("%s %d" % (n, sum(1 for c in CH if c["nazwa"] == n))
                                                   for n, *_ in KATEGORIE)))
+    print("kontur: %.2f–%.2f°, krycie %d%%" % (min(c["w"] for c in CH), max(c["w"] for c in CH), KONTUR_KRYCIE * 100))
+    if a.widok:
+        plansza_widokow(CH, a.widok)
+        print("widoki:", a.widok)
+    if a.bez_scian:
+        return
     os.makedirs(a.wyj, exist_ok=True)
     obrazy = {}
     for n in MAPA:

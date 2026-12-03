@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (niebo w ruchu, cieńszy obrys; nagrania marketingu)
+- **Skąd:** rozmowa z przewodnikiem 2.12 („chmury mają się ruszać i lepiej wyglądać; obrys jest za gruby”); nocne wznowienie 3.12.
+- **Niebo (`swiat/niebo`):** generator w wersji 3 — kontur 0,25–0,30° w kolorze granatowym przy 70% krycia (był 0,42–0,70° pełny), 34 chmury zamiast 47, każda jak obrazek zwrócony do gracza (prosty spód z każdego kierunku), miękki cień zamiast twardego podziału. Ruch: powolny obrót nieba wokół pionu (`Sky.SkyboxOrientation`, 0,6°/s, pełny obrót w 10 min, kąt z czasu serwera — u wszystkich to samo niebo); zero dodatkowych części, więc nic nie zasłania kamery. Nowy pakiet z budową (`zbuduj.py`, także `--publikacja`), skrypt klienta, testy 13/13, próba w Play 6/6. Pięć ścian wgranych i podmienionych z punktem historii; stare identyfikatory w rejestrze do cofnięcia. Wersja miejsca 799; raport z filmem r-20261203-040203-8ab9.
+- **Marketing w Studio (3:45–3:54, po sygnale):** okno marketingu nagrało scenkę króla z przelotem Lasu i nowe scenki bram Bagna i Dżungli z trybem nagrania; zgłosiło, że próba leśnego jajka staje (zadanie w [[Zadania]]).
+- **Pliki:** `swiat/niebo/` (`niebo_kreskowka.py`, `zbuduj.py`, `zrodla/KlientNieba.client.luau`, `testy/`, plansze `podglad_0312.png`, `widok_0312.png`), `assets/processed/Niebo/`, `tools/publikacja_bc.json`; [[Zadania]].
+
 ## 2026-12-03 noc · Claude Code u Karola (marketing: nagrania bram z gry i dwa klipy z rozgrywki)
 - **Skąd:** sesja budująca grę dała okno w Studio (3:45–4:45) i tryb nagrania (`Workspace.NagranieMarketingu`); nagrania są na liście w [[Plan treści — pierwsze dwa tygodnie]].
 - **Nagrane (3:44–3:54, Studio oddane w Edit o 3:54):** próbą pakietu bramy — król daje klucz i przelot Lasu, brama do Bagna i brama do Dżungli ze scenką klucza i przelotem. Wszystkie kroki próby wyszły dobrze. Nagrania 2544 × 1104, ok. 30 prawdziwych klatek na sekundę, bez listy animacji i panelu bohatera. W miejscu i w plikach gry nic nie zmieniane.
