@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "przeczkowskyy",
  "nazwa": "przeczkowskyy",
- "aktualizacja": "2026-12-03T22:54:16+01:00",
+ "aktualizacja": "2026-12-03T23:34:36+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -24,10 +24,10 @@
    "id": "zbroje-pilot-smoczy-rycerz",
    "tytul": "Pilot zbroi 3D: Smoczy Rycerz Burzy (Unique W)",
    "stan": "w_toku",
-   "etap": "poprawki modelu po uwagach Pawła",
+   "etap": "wersja 2 i filmy gotowe, czeka na zgodę na wgranie",
    "start": "2026-12-03T21:31:05+01:00",
-   "koniec_szacowany": "2026-12-04T01:54:16+01:00",
-   "aktualizacja": "2026-12-03T22:54:16+01:00",
+   "koniec_szacowany": "2026-12-04T02:34:36+01:00",
+   "aktualizacja": "2026-12-03T23:34:36+01:00",
    "obszary": [
     "model:zbroja-smoczy-rycerz-burzy",
     "swiat/postacie/zbroje_gladkie*"
