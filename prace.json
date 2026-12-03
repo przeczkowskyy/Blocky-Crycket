@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T05:20:42+01:00",
+ "aktualizacja": "2026-12-03T05:26:56+01:00",
  "prace": [
   {
    "id": "helmy-detal",
@@ -55,19 +55,6 @@
    "aktualizacja": "2026-12-03T05:20:38+01:00",
    "obszary": [
     "model:pula_wojownika_mleczarz"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "przebudowa-pula_wojownika_podworkowy",
-   "tytul": "Przebudowa modelu pula_wojownika_podworkowy",
-   "stan": "w_toku",
-   "start": "2026-12-03T05:20:26+01:00",
-   "koniec_szacowany": "2026-12-03T05:40:26+01:00",
-   "aktualizacja": "2026-12-03T05:20:26+01:00",
-   "obszary": [
-    "model:pula_wojownika_podworkowy"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
