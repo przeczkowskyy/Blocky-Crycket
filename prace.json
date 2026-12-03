@@ -2,25 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T16:49:54+01:00",
- "prace": [
-  {
-   "id": "tarcze-wdrozenie",
-   "tytul": "Tarcze na kocie i ikony",
-   "stan": "w_toku",
-   "start": "2026-12-03T16:48:48+01:00",
-   "koniec_szacowany": "2026-12-03T19:48:48+01:00",
-   "aktualizacja": "2026-12-03T16:48:48+01:00",
-   "obszary": [
-    "swiat/postacie/bronie_klas*",
-    "swiat/stroje_proba",
-    "swiat/test_walki2",
-    "swiat/kowal_proba",
-    "swiat/kuznia/zrodla/DaneKuzni.luau",
-    "studio:BronieKota"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-03T17:46:03+01:00",
+ "prace": []
 }
