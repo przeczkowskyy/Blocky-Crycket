@@ -213,17 +213,67 @@ def zbierz():
             wpis["kot"] = _korekta_kota(pid, s["ekwipunek"])
             wpis.update({"rzadkosc": s["rzadkosc"], "set": s["set"], "kraina": s["kraina"]})
         przedmioty.append(wpis)
+    przedmioty += legendy(nr, staty, {p["id"] for p in przedmioty} | zajete, KB)
     for klasa in WAGA:
-        wl = sorted((p for p in przedmioty if p["klasa"] == klasa), key=lambda p: p["poziom"])
+        # legendy (3.12.2026) leżą na szczycie puli swojej krainy — mocniejsze od pierwszych broni następnej
+        # krainy, więc poza łańcuchem; porównane osobno z epicką bronią swojej krainy (legendy())
+        wl = sorted((p for p in przedmioty if p["klasa"] == klasa and p.get("rzadkosc") != "legendary"),
+                    key=lambda p: p["poziom"])
         for a, b in zip(wl, wl[1:]):
             moc_a, moc_b = sum(a["baza"].values()), sum(b["baza"].values())
             if not (b["poziom"] > a["poziom"] and b["cena"] > a["cena"] and moc_b > moc_a):
                 raise BladDanych("klasa %s: %s → %s — poziom, cena i statystyki mają rosnąć" % (klasa, a["id"], b["id"]))
-    return {"opis": "Bronie Maga, Zwiadowcy i Wojownika (pula Lv 1-10 i bronie setów Bagna i Dżungli) jako przedmioty "
-                    "gry — drugi katalog obok "
+    return {"opis": "Bronie Maga, Zwiadowcy i Wojownika (pula Lv 1-10, bronie setów Bagna i Dżungli i ich legendy) "
+                    "jako przedmioty gry — drugi katalog obok "
                     "sklep_przedmioty.json, te same pola wpisu. WYGENEROWANE przez swiat/postacie/bronie_klas_sklep.py "
                     "— nie edytować ręcznie. Status: propozycja, LICZBY ROBOCZE.",
             "status": "propozycja", "wersja": 1, "kontener": KONTENER, "przedmioty": przedmioty}
+
+
+def legendy(nr, staty, zajete, KB):
+    """Legendy krain (bronie z efektami, bronie_gladkie_unique.bronie_do_gry() z krainą) → wpisy zwykłego katalogu:
+    stopień krainy, pula krainy, rzadkość legendary, sprzedawane jak epickie (kuźnia bierze pulę z katalogu kowala).
+    Poziom, cena i statystyki wyżej niż epicka broń tej samej klasy i krainy."""
+    from swiat.postacie import bronie_gladkie_unique as BGU
+    from swiat.postacie import bronie_setow as BS
+    epickie = {}
+    for s in BS.bronie_do_gry():
+        if s["rzadkosc"] == "epicki":
+            epickie[(s["klasa"], s["kraina"])] = s["id"]
+    wynik = []
+    for e in BGU.bronie_do_gry():
+        d, g = e["dane"], e["dane"]["gra"]
+        if not g.get("kraina"):
+            continue
+        pid = d["id"]
+        if pid in zajete:
+            raise BladDanych("legenda %s już jest w katalogu" % pid)
+        for k in list(g["baza"]) + list(g["krok"]):
+            if k not in staty:
+                raise BladDanych("legenda %s: nieznana statystyka %s" % (pid, k))
+        ep = epickie.get((g["klasa"], g["kraina"]))
+        if ep and ep in LICZBY:
+            pz, cena, baza, _k = LICZBY[ep]
+            if not (g["poziom"] > pz and g["cena"] > cena and sum(g["baza"].values()) > sum(baza.values())):
+                raise BladDanych("legenda %s: poziom, cena i statystyki mają być wyżej niż epicka %s" % (pid, ep))
+        if KB.rodzaj(pid, d["nazwa"], g["chwyt"], g["klasa"]) not in KB.RODZAJE and g["rodzaj"] not in KB.RODZAJE:
+            raise BladDanych("legenda %s: nieznany rodzaj %s" % (pid, g["rodzaj"]))
+        lapa = LAPA.get(g["chwyt"], "prawa")
+        ikona = g.get("ikona_plik") or "swiat/postacie/wynik/bronie_gladkie/%s_ikona.png" % pid
+        if not os.path.isfile(os.path.join(REPO, ikona)):
+            raise BladDanych("legenda %s: brak ikony %s" % (pid, ikona))
+        wynik.append({
+            "id": pid, "nazwa": d["nazwa"],
+            "opis": "broń legendarnego setu %s (%s): model z ikony arkusza, efekty według swiat/efekty_broni "
+                    "(pojedyncza, premia setu jeszcze nie w grze)" % (d.get("set") or "", BS.KRAINY[g["kraina"]]["nazwa"]),
+            "klasa": g["klasa"], "stopien": g["kraina"], "nr_stopnia": nr[g["kraina"]], "slot": "Weapon",
+            "sprzedawany": True, "cena": g["cena"], "poziom": g["poziom"], "podstawowy": False, "waga": WAGA[g["klasa"]],
+            "baza": g["baza"], "krok": g["krok"], "kategoria": "Weapons", "cialo": "dowolne", "klasy": [g["klasa"]],
+            "czesc_od": None, "ukrywa": [], "zestaw": None, "czesci": [], "ikona": ikona, "pula": g["pula"],
+            "akcesorium": pid, "chwyt": g["chwyt"], "lapa": lapa, "zaczep": ZACZEP[lapa],
+            "ikona_roblox": g.get("ikona_roblox"), "rodzaj": g["rodzaj"], "kot": dict(g["kot"]),
+            "rzadkosc": "legendary", "set": d.get("set"), "kraina": g["kraina"], "efekty": d["efekty"]})
+    return wynik
 
 
 def zbierz_unique():
@@ -236,6 +286,8 @@ def zbierz_unique():
     for e in BGU.bronie_do_gry():
         d, g = e["dane"], e["dane"]["gra"]
         pid = d["id"]
+        if g.get("kraina"):
+            continue                      # legendy krain: zwykły katalog (legendy())
         if pid in zajete:
             raise BladDanych("broń %s już jest w katalogu kowala" % pid)
         for k in list(g["baza"]) + list(g["krok"]):

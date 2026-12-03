@@ -524,7 +524,9 @@ def przypadki(D):
                                      "powod": "" if ok else w, "ile": info["cena"] if ok else info,
                                      "czesc": (info.get("czesc") or "") if ok else ""})
         for nr, dn in enumerate((dane, kupione)):
-            for napis in (None, ",".join(dn["przedmioty"])):
+            # 3.12.2026 (legendy w katalogu): moduł danych ma limit 200 000 znaków — dla danych startowych napis
+            # „wszystkie przedmioty” daje te same założone co nil (sprawdzone), więc ten przypadek jest pomijany
+            for napis in ((None,) if nr == 0 else (None, ",".join(dn["przedmioty"]))):
                 zal = LK.zalozone(D, k, dn, napis)
                 for poziom, zloto in ((6, 400), (30, 100000)):
                     of = LK.oferta(D, dn, k, poziom, zloto, zal)

@@ -278,7 +278,8 @@ local function dodaj(uchwyt: Instance)
 	local orbita = uchwyt:FindFirstChild("Efekt_Orbita")
 	for _, c in uchwyt:GetChildren() do
 		if c:IsA("BasePart") then
-			if string.sub(c.Name, 1, 6) == "Swiec_" then
+			-- puls: części Swiec_ i każda inna część Neon z atrybutem Puls (np. ogniki legend krążące po orbicie)
+			if string.sub(c.Name, 1, 6) == "Swiec_" or (c:GetAttribute("Puls") ~= nil and c.Material == Enum.Material.Neon) then
 				table.insert(st.swiec, { czesc = c, kolor = c.Color, puls = c:GetAttribute("Puls") or 0.3,
 					migotanie = c:GetAttribute("Migotanie") == true })
 			end

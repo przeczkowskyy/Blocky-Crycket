@@ -59,6 +59,118 @@
    "set": "Kosmiczny Arcykot",
    "kraina": null,
    "efekty": "aura,wciaganie,orbita,wir,puls,smuga,pyl,krytyk,pryzmat,swiatlo"
+  },
+  {
+   "id": "unique_ninja",
+   "nazwa": "Łuk Nowiu",
+   "opis": "broń Ninja Księżycowego Cienia (unique): model z ikony arkusza, efekty według swiat/efekty_broni (pojedyncza, premia setu jeszcze nie w grze)",
+   "klasa": "zwiadowca",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Weapon",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 12,
+    "Luck": 8
+   },
+   "krok": {
+    "bron": 2,
+    "Luck": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/unique_ninja_ikona.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "akcesorium": "unique_ninja",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": null,
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.2,
+     0.25,
+     0.0
+    ],
+    "rot": [
+     -3.149,
+     -48.362,
+     45.274
+    ]
+   },
+   "rzadkosc": "unique",
+   "set": "Ninja Księżycowego Cienia",
+   "kraina": null,
+   "efekty": "aura,opad,puls,smuga,krytyk,pryzmat,swiatlo"
+  },
+  {
+   "id": "unique_smok",
+   "nazwa": "Miecz Gromu",
+   "opis": "broń Smoczy Rycerz Burzy (unique): model z ikony arkusza, efekty według swiat/efekty_broni (pojedyncza, premia setu jeszcze nie w grze)",
+   "klasa": "wojownik",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Weapon",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 12,
+    "Strength": 8
+   },
+   "krok": {
+    "bron": 2,
+    "Strength": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/unique_smok_ikona.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "akcesorium": "unique_smok",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": null,
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -79.176,
+     -62.461,
+     71.563
+    ]
+   },
+   "rzadkosc": "unique",
+   "set": "Smoczy Rycerz Burzy",
+   "kraina": null,
+   "efekty": "aura,luki,puls,smuga,krytyk,pryzmat,swiatlo"
   }
  ]
 }

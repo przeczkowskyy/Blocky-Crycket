@@ -255,9 +255,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 9
+      "Y180": 7
     },
-    "sprawdzono": "2026-12-03 12:37"
+    "sprawdzono": "2026-12-03 14:17"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -1619,6 +1619,198 @@
         0.015,
         -0.162,
         -0.015
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "legenda_arcydruid": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/legenda_arcydruid.glb",
+    "sha256": "7bffc7c7760a524a2f389b861f4d1507bd39a115dc264a6520d318bf051e699c",
+    "czas": "2026-12-03 14:15",
+    "operacja": "7f61d0ad-27c9-48c0-adc2-5408a658e260",
+    "asset": "113332251920194",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/legenda_arcydruid",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0365,
+        -0.1805,
+        0.0225
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "legenda_jaguar": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/legenda_jaguar.glb",
+    "sha256": "9325f0deb8b3d6396b8dd561bbcec88c01686a366db7a1fb83a627b3a39179ca",
+    "czas": "2026-12-03 14:16",
+    "operacja": "959e9dd0-9623-4dd7-8b3e-e2c0e56f515a",
+    "asset": "115975266088103",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/legenda_jaguar",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        0.0,
+        -0.0945
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "legenda_kaplan_zacmienia": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/legenda_kaplan_zacmienia.glb",
+    "sha256": "49c8311363f7f8eff7c6bd9d29d95d7dd3957bba4839d3f8ffac30409ae8075a",
+    "czas": "2026-12-03 14:16",
+    "operacja": "a3d79f30-d091-47eb-8dde-3be0389f0258",
+    "asset": "70942582410094",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/legenda_kaplan_zacmienia",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0265,
+        -0.207,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "legenda_krol_topieli": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/legenda_krol_topieli.glb",
+    "sha256": "6bf41df5cec6e3fe2a5112b86e4dfec82bc58491c5e57479d91227096f11b947",
+    "czas": "2026-12-03 14:16",
+    "operacja": "938c7e34-a1fb-424a-9886-736edef30e6b",
+    "asset": "80810353483069",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/legenda_krol_topieli",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.011,
+        -0.883,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "legenda_lowca_ognikow": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/legenda_lowca_ognikow.glb",
+    "sha256": "3305500a8139391129174859b51f16af6700a6fc46d9e40f74c9eca310d4ec2c",
+    "czas": "2026-12-03 14:16",
+    "operacja": "7837e7ff-e384-4920-882a-9a7c218d3898",
+    "asset": "74338396617960",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/legenda_lowca_ognikow",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        0.069,
+        -0.0945
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "legenda_pancernik": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/legenda_pancernik.glb",
+    "sha256": "3f23c2714a17e7d7cf50dbb63836f2b74c3cd4e3aef5e63d076929a49c46d52c",
+    "czas": "2026-12-03 14:16",
+    "operacja": "c2b4315e-b40c-483e-bde8-8473e53e9fbe",
+    "asset": "114292543889126",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/legenda_pancernik",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0705,
+        -0.445,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "unique_ninja": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/unique_ninja.glb",
+    "sha256": "d67aedac583d019ad9331d5f80c48163eb7c0e438d40f7493da741d9ac58622f",
+    "czas": "2026-12-03 14:16",
+    "operacja": "3af04b1a-f156-42ac-a5d6-fbc3197be475",
+    "asset": "129334596089956",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/unique_ninja",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.011,
+        -0.212
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "unique_smok": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/unique_smok.glb",
+    "sha256": "58265011c07e6fdae5e3bdd061055eb78e517c3db4ea2762042ec9efc37dca5c",
+    "czas": "2026-12-03 14:16",
+    "operacja": "33b2d5e7-11d9-4cda-8888-0cb8d1827155",
+    "asset": "98856991580829",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/unique_smok",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.028,
+        -0.875,
+        0.0
       ],
       "rot": [
         0,

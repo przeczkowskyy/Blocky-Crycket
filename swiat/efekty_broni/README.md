@@ -5,9 +5,11 @@ jeden powtarzalny wzór efektów w modelu, a nie efekty „na sztywno”. Wzór 
 Czarnej Dziury** (Kosmiczny Arcykot, Unique), model w `swiat/postacie/bronie_gladkie_unique.py`. Według tego samego
 wzoru powstają legendy Bagna i Dżungli oraz pozostałe dwa Unique.
 
-Status: **propozycja**. Stan 3.12.2026: Kostur Czarnej Dziury wgrany (zasób Model 131086571511889) i wstawiony do
-`ReplicatedStorage/BronieKlas`; pakiet zbudowany w Studio (Workspace/EfektyBroni); Miecz Gromu i Łuk Nowiu (Unique
-Wojownika i Zwiadowcy) mają modele i plansze, czekają na ocenę Karola przed wgraniem.
+Status: **propozycja**. Stan 3.12.2026 (Karol: „mogą od razu wchodzić do gry”): w `ReplicatedStorage/BronieKlas`
+są 3 Unique (Kostur Czarnej Dziury, Miecz Gromu, Łuk Nowiu) i 6 legend Bagna i Dżungli
+(`swiat/postacie/bronie_gladkie_legendy.py`); pakiet zbudowany w Studio (Workspace/EfektyBroni). Łuki z efektami
+mają cięciwę z pracy „cieciwa-luku” (dwa Beam między zaczepami `Cieciwa_*`; sztywna siatka `Cieciwa` z GLB jest przy
+wstawianiu usuwana).
 
 ## 1. Co broń niesie w modelu (GLB)
 
@@ -59,7 +61,9 @@ akcesorium z `ReplicatedStorage/BronieKlas`. Dlatego wszystko, czego potrzebują
 1. Model: GLB `swiat/postacie/wynik/bronie_gladkie/<id>.glb` z siatkami nazwanymi jak w tabeli z punktu 1 (bryła
    główna = `<id>`), np. moduł z funkcją jak `arcykot()` / `smok()` / `ninja()` i Blender
    `bronie_gladkie_unique_blender.py` (pole `"siatka"` w części, `"siatki": {nazwa: {budzet, neon}}`).
-2. Dane: `wynik/bronie_gladkie/<id>_efekty.json` w formacie z punktu 1 plus sekcja **`gra`**: `w_grze` (true, gdy
+2. Dane: `wynik/bronie_gladkie/<id>_efekty.json` w formacie z punktu 1 plus sekcja **`gra`** (legendy jej nie mają
+   — moduł legend przebudowuje swoje pliki — więc ich dane gry są w `bronie_gladkie_unique.GRA_LEGEND`, a chwyt
+   kota z `legendy_wdrozenie.json`): `w_grze` (true, gdy
    broń ma iść do gry), `klasa`, `chwyt` (miecz / drzewce / luk …), `rodzaj`, `poziom`, `cena`, `baza`, `krok`,
    `pula`, `kraina` (Unique: null), `glowna` (nazwa bryły głównej), `kot` (korekta chwytu kota: zaczep, pos, rot —
    z `bronie_gladkie.korekta()`), opcjonalnie `ikona_roblox`.
@@ -70,10 +74,13 @@ akcesorium z `ReplicatedStorage/BronieKlas`. Dlatego wszystko, czego potrzebują
         python -B swiat/postacie/bronie_klas_sklep.py            # katalog bronie_unique_sklep.json
         python -B swiat/stroje_proba/dane.py                      # przymierzalnia (stopień „pula”)
         python -B swiat/stroje_proba/zbuduj.py --skrypty
-        python -B swiat/efekty_broni/testy/proba_play.py --bron <id> --klasa <mag|wojownik|zwiadowca>
+        python -B swiat/efekty_broni/testy/proba_play.py --bronie <id,id,…> --walki <id,…>
 
-   `bronie_unique_sklep.json` czyta tylko przymierzalnia — kowal i kuźnia go nie czytają (Unique nie są sprzedawane,
-   w kuźni `szanse.unique.aktywne = false`). Legendy w puli krain wejdą do katalogu kowala decyzją ludzi.
+   Unique (`kraina: null`) idą do `bronie_unique_sklep.json`, który czyta tylko przymierzalnia — kowal i kuźnia go
+   nie czytają (Unique nie są sprzedawane, w kuźni `szanse.unique.aktywne = false`). Legendy (z krainą) idą do
+   zwykłego `bronie_klas_sklep.json` jako `legendary` na szczycie puli krainy (Bagno Lv 20, Dżungla Lv 30, wyżej niż
+   epickie) — stąd kowal (`swiat/kowal_proba/dane.py`) i pula kuźni (`swiat/kuznia/dane.py` → `DaneKuzni.luau`;
+   kuźnię w Studio przebudowuje Paweł).
 4. Cięciwa łuku jako osobny obiekt (Łuk Nowiu): siatka `Cieciwa` (prosta, w spoczynku), zaczepy `Cieciwa_Gora`,
    `Cieciwa_Dol`, `Cieciwa_Srodek` w `zaczepy` i sekcja `cieciwa` (końce, środek, promień) — w grze zastąpią ją dwa
    odcinki z środkiem odciąganym łapą (praca „cieciwa-luku”).
@@ -146,12 +153,12 @@ w modelu z atrybutem `WlascicielId` równym `UserId` gracza. Każda inna broń d
 | Kostur Czarnej Dziury (Arcykot, U) ✔ | Ramiona (fiolet), Pierscien (złoto), Gwiazdy | 3 planety; wir galaktyki | aura, wciaganie, orbita, wir, puls, smuga, pyl, krytyk, pryzmat, swiatlo |
 | Miecz Gromu (Smoczy Rycerz Burzy, U) — model ✔ | Krysztal, Piorun (błękit) | — | aura, luki, puls, smuga, krytyk, pryzmat, swiatlo |
 | Łuk Nowiu (Ninja Księżycowego Cienia, U) — model ✔ | Sierpy, Grzbiet (srebro); osobna `Cieciwa` | — | aura, opad, puls, smuga, krytyk, pryzmat, swiatlo |
-| broń Króla Topieli (L) | perły (turkus) | — | aura (krople), smuga, krytyk |
-| broń Łowcy Błędnych Ogników (L) | ogniki | 3 ogniki | orbita, smuga, aura |
-| broń Arcydruida Pradawnej Ropuchy (L) | kula w łapach ropuchy | świetliki | orbita, puls, aura |
-| broń Pancernika Ruin (L) | runy (cyjan) | — | puls, krytyk |
-| Łuk Cienia (Jaguar Cienia, L) | cętki (złoto) | — | smuga, krytyk |
-| Berło Zaćmienia (Kapłan Zaćmienia, L) | korona światła | — | aura, puls, krytyk |
+| Szabla Króla Topieli (L) ✔ | Perly, Woda (turkus) | — | aura, puls, smuga, krytyk |
+| Łuk Łowcy Błędnych Ogników (L) ✔ | — | 3 ogniki (Neon, puls) | orbita, smuga, aura |
+| Kostur Pradawnej Ropuchy (Arcydruid, L) ✔ | Kula (zieleń) | 3 świetliki | orbita, puls, aura |
+| Kamienny Młot Pancernika Ruin (L) ✔ | Runy (cyjan) | — | puls, krytyk |
+| Łuk Jaguara Cienia (L) ✔ | Cetki (złoto) | — | puls, smuga, krytyk |
+| Berło Zaćmienia (Kapłan Zaćmienia, L) ✔ | Korona | — | aura, puls, krytyk |
 
 ## 7. Budowa
 

@@ -483,10 +483,12 @@ def smok():
         pk.append([0.0, yy(y), 0.0])
         a.append(_r(max(0.012, w_half * f)))
         b.append(_r(max(0.01, 0.036 * (0.4 + 0.6 * f))))
-    czesci.append({"typ": "klin", "nazwa": "klinga", "punkty": pk, "a": a, "b": b, "n": 1.25, "segm": 24,
+    # szlif kryształu jak na ikonie: przekrój romb (płaskie fasety), pasy faset od jasnej krawędzi po ciemną
+    czesci.append({"typ": "klin", "nazwa": "klinga", "punkty": pk, "a": a, "b": b, "n": 1.05, "segm": 28,
                    "szer": (1, 0, 0), "konce": ["plaski", "kopula"], "kopula": 0.4, "ton": "stal",
-                   "tony": [{"ton": "stal_jasna", "u": [-0.82, -0.02]}, {"ton": "stal_ciemna", "u": [0.02, 0.82]},
-                            {"ton": "faza", "u": [-1.01, -0.82]}, {"ton": "faza_ciemna", "u": [0.82, 1.01]}],
+                   "tony": [{"ton": "faza", "u": [-1.01, -0.86]}, {"ton": "stal_jasna", "u": [-0.86, -0.4]},
+                            {"ton": "stal_blysk", "u": [-0.4, -0.02]}, {"ton": "stal", "u": [0.02, 0.4]},
+                            {"ton": "stal_ciemna", "u": [0.4, 0.86]}, {"ton": "faza_ciemna", "u": [0.86, 1.01]}],
                    "waga_budzetu": 1.0})
     # ---- Swiec_Piorun: zygzak pioruna na obu płazach (od kryształu ku sztychowi), błękit elektryczny
     zyg = [(378, 412), (370, 370), (388, 330), (366, 285), (384, 240), (372, 200), (380, 165)]
@@ -532,7 +534,8 @@ def smok():
     czesci.append(_sfera("glowica", (0.0, -R_REK - 0.05 - r_g * 0.8, 0.0), r_g, "srebro", segm=16, n=9,
                          skala=(1.0, 0.82, 1.0), tony=[{"ton": "srebro_ciemne", "ny": [-1.0, -0.4]}],
                          kropki=[{"kier": [-0.5, 0.6, 0.6], "r": 22, "ton": "srebro_jasne"}]))
-    paleta = {"stal": "8E9CC0", "stal_jasna": "C9D6EE", "stal_ciemna": "5E6B92", "faza": "E6F0FF", "faza_ciemna": "7A88B0",
+    paleta = {"stal": "7E93C4", "stal_jasna": "B8CBEE", "stal_blysk": "D6E4FA", "stal_ciemna": "4F5F94",
+              "faza": "F4F9FF", "faza_ciemna": "8DA2D4",
               "zloto": "D9A440", "zloto_jasne": "F3CF78", "zloto_ciemne": "A2742A", "skora": "4A4248", "skora_ciemna": "2C262C",
               "srebro": "A9BAD4", "srebro_jasne": "E2ECFA", "srebro_ciemne": "6E7E9A",
               "neon_piorun": "5FD3FF", "neon_krysztal": "2EC8FF"}
@@ -559,7 +562,7 @@ def smok():
         "orbita": {"predkosc": 0}, "promien_efektu": 0.5,
         "budzet_czasteczek": {"wlasna_spoczynek": 10, "wlasna_ruch_max": 26, "inni": "połowa, bez PointLight",
                               "niska_jakosc": "same Swiec_"},
-        "gra": {"w_grze": False, "klasa": "wojownik", "chwyt": "miecz", "rodzaj": "miecz", "poziom": 30, "cena": 0,
+        "gra": {"w_grze": True, "klasa": "wojownik", "chwyt": "miecz", "rodzaj": "miecz", "poziom": 30, "cena": 0,
                 "baza": {"bron": 12, "Strength": 8}, "krok": {"bron": 2, "Strength": 1}, "pula": POLA_UNIQUE,
                 "kraina": None, "glowna": "unique_smok", "kot": None},
     }
@@ -622,12 +625,14 @@ def ninja():
                        "n": 2.0, "segm": 6, "szer": (1, 0, 0), "konce": ["kopula", "kopula"], "ton": "neon_grzbiet",
                        "bez_decymacji": True})
         return cz
-    paleta = {"leczysko": "C3CEE4", "leczysko_jasne": "EEF3FF", "leczysko_ciemne": "8090B4", "owijka": "4A4E5C",
+    paleta = {"leczysko": "A9BCE0", "leczysko_jasne": "E6EFFF", "leczysko_ciemne": "6478A8", "leczysko_blysk": "F7FBFF",
+              "owijka": "4A4E5C",
               "owijka_ciemna": "2A2C36", "cieciwa": "E8ECF6", "neon_sierp": "DCE6FF", "neon_grzbiet": "F2F6FF"}
     with _IkonyZWyniku():
         d = BB.luk("unique_ninja", k, 2.0, maska, cieciwa, y_chwytu=384.0, konce=("ikona", "ikona"),
                    pomin=((305, 368), (398, 455)), ozdoby=ozdoby, paleta=paleta, budzet=2600, grubosc=1.0, rmin=0.035,
-                   tony=[{"ton": "leczysko_jasne", "kat": [60, 120]}, {"ton": "leczysko_ciemne", "kat": [240, 300]}],
+                   tony=[{"ton": "leczysko_jasne", "kat": [45, 135]}, {"ton": "leczysko_blysk", "kat": [80, 100]},
+                         {"ton": "leczysko_ciemne", "kat": [215, 325]}],
                    owijka={"od": 362, "do": 404, "ton": "owijka", "pas": "owijka_ciemna", "n": 5, "grubosc": 0.012},
                    cieciwa_r=0.012)
     for cz in d["czesci"]:
@@ -667,13 +672,14 @@ def ninja():
             "Cieciwa_Srodek": {"pos": srodek, "rot": [0, 0, 0], "opis": "środek cięciwy w spoczynku (odciąga łapa)"},
         },
         "cieciwa": {"siatka": "Cieciwa", "gora": gora, "dol": dol, "srodek": srodek, "promien": 0.012,
+                    "kolor": "E8ECF6", "swieci": True,
                     "opis": "cięciwa prosta w spoczynku; w grze dwa odcinki Gora–Srodek i Srodek–Dol, środek za łapą"},
         "czesci": {"Swiec_Sierpy": {"neon": "DCE6FF", "puls": 0.5},
                    "Swiec_Grzbiet": {"neon": "F2F6FF", "puls": 0.35}},
         "orbita": {"predkosc": 0}, "promien_efektu": 0.5,
         "budzet_czasteczek": {"wlasna_spoczynek": 10, "wlasna_ruch_max": 26, "inni": "połowa, bez PointLight",
                               "niska_jakosc": "same Swiec_"},
-        "gra": {"w_grze": False, "klasa": "zwiadowca", "chwyt": "luk", "rodzaj": "luk", "poziom": 30, "cena": 0,
+        "gra": {"w_grze": True, "klasa": "zwiadowca", "chwyt": "luk", "rodzaj": "luk", "poziom": 30, "cena": 0,
                 "baza": {"bron": 12, "Luck": 8}, "krok": {"bron": 2, "Luck": 1}, "pula": POLA_UNIQUE,
                 "kraina": None, "glowna": "unique_ninja", "kot": None},
     }
@@ -714,6 +720,47 @@ def zarejestruj(bg=None):
 
 
 # =========================================================================== bronie z efektami w grze
+# Legendy Bagna i Dżungli (bronie_gladkie_legendy.py, Sonnet + kontrola Opusa, 3.12.2026): ich <id>_efekty.json nie
+# mają sekcji „gra” (moduł legend może je przebudować) — dane przedmiotu gry są tutaj, chwyt kota z
+# legendy_wdrozenie.json. Karol 3.12: „mogą od razu wchodzić do gry”. Pula kuźni swojej krainy jako legendary:
+# Bagno Lv 11–20 (legenda Lv 20), Dżungla Lv 21–30 (legenda Lv 30); LICZBY ROBOCZE — wyżej niż epickie krainy.
+GRA_LEGEND = {
+    "legenda_krol_topieli": {"kraina": "bagno", "poziom": 20, "cena": 1900, "baza": {"bron": 7, "Strength": 5},
+                             "krok": {"bron": 1, "Strength": 1}},
+    "legenda_lowca_ognikow": {"kraina": "bagno", "poziom": 20, "cena": 1800, "baza": {"bron": 7, "Luck": 5},
+                              "krok": {"bron": 1, "Luck": 1}},
+    "legenda_arcydruid": {"kraina": "bagno", "poziom": 20, "cena": 2300, "baza": {"bron": 7, "Intelligence": 6},
+                          "krok": {"bron": 1, "Intelligence": 1}},
+    "legenda_pancernik": {"kraina": "dzungla", "poziom": 30, "cena": 3400, "baza": {"bron": 10, "Strength": 7},
+                          "krok": {"bron": 1, "Strength": 1}},
+    "legenda_jaguar": {"kraina": "dzungla", "poziom": 30, "cena": 3300, "baza": {"bron": 10, "Luck": 7},
+                       "krok": {"bron": 1, "Luck": 1}},
+    "legenda_kaplan_zacmienia": {"kraina": "dzungla", "poziom": 30, "cena": 4000, "baza": {"bron": 10, "Intelligence": 8},
+                                 "krok": {"bron": 1, "Intelligence": 1}},
+}
+
+
+def _gra_legendy(id_):
+    """Sekcja „gra” legendy z GRA_LEGEND i legendy_wdrozenie.json (klasa, rodzaj, chwyt kota) albo None."""
+    if id_ not in GRA_LEGEND:
+        return None
+    p = os.path.join(WYNIK, "legendy_wdrozenie.json")
+    if not os.path.isfile(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        w = json.load(f).get(id_)
+    if not w:
+        return None
+    c = w["chwyt"]
+    g = dict(GRA_LEGEND[id_])
+    g.update({"w_grze": True, "klasa": w["klasa"], "chwyt": c["rodzaj"], "rodzaj": w["rodzaj"], "glowna": id_,
+              "kot": {"zaczep": c["zaczep"], "pos": list(c["pos"]), "rot": list(c["obrot"])},
+              "ikona_plik": "swiat/postacie/wynik/bronie_gladkie/%s_ikona.png" % id_})
+    from swiat.postacie import bronie_setow as BS
+    g["pula"] = BS.KRAINY[g["kraina"]]["pula"]
+    return g
+
+
 def bronie_do_gry(tylko=None):
     """Bronie z efektami gotowe do gry — z plików wynik/bronie_gladkie/<id>_efekty.json, które mają sekcję „gra”
     z w_grze = true i GLB obok (Unique z tego modułu i legendy z bronie_gladkie_legendy.py — ten sam format, bez zmian
@@ -725,6 +772,8 @@ def bronie_do_gry(tylko=None):
     for sc in sorted(glob.glob(os.path.join(WYNIK, "*_efekty.json"))):
         with open(sc, encoding="utf-8") as f:
             d = json.load(f)
+        if not d.get("gra") and _gra_legendy(d.get("id")):
+            d["gra"] = _gra_legendy(d["id"])
         g = d.get("gra") or {}
         if not g.get("w_grze") or (tylko and d["id"] not in tylko):
             continue

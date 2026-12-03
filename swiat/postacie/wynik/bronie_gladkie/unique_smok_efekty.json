@@ -135,7 +135,7 @@
   "niska_jakosc": "same Swiec_"
  },
  "gra": {
-  "w_grze": false,
+  "w_grze": true,
   "klasa": "wojownik",
   "chwyt": "miecz",
   "rodzaj": "miecz",

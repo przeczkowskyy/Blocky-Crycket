@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót ddf08b8cf3c7.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 5b97f7a3f9c0.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "ddf08b8cf3c7"
+D.skrot = "5b97f7a3f9c0"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -244,10 +244,13 @@ D.klasy["wojownik"] = {
 				"bagno_miecz_z_huby",
 				"bagno_komarza_szpada",
 				"bagno_zebata_szabla",
+				"legenda_krol_topieli",
 				"dzungla_maczeta_turysty",
 				"dzungla_ananasowy_miecz",
 				"dzungla_pierzasta_szabla",
 				"dzungla_ostrze_slonca",
+				"legenda_pancernik",
+				"unique_smok",
 				"kot_rycerz_podworkowy_buty",
 				"kot_rycerz_podworkowy_helm",
 				"kot_rycerz_podworkowy_pas",
@@ -588,10 +591,13 @@ D.klasy["zwiadowca"] = {
 				"bagno_trzcinowy_luk",
 				"bagno_luk_wazki",
 				"bagno_luk_rechotka",
+				"legenda_lowca_ognikow",
 				"dzungla_luk_z_mapa",
 				"dzungla_bananowy_luk",
 				"dzungla_teczowy_luk",
 				"dzungla_luk_jaguara",
+				"legenda_jaguar",
+				"unique_ninja",
 				"zwiad_kaptur_z_worka",
 				"zwiad_kurtka_z_kory",
 				"zwiad_pasek_z_pnacza",
@@ -848,10 +854,12 @@ D.klasy["mag"] = {
 				"bagno_kostur_zarodnikow",
 				"bagno_kostur_swietlikow",
 				"bagno_kostur_bulgotnika",
+				"legenda_arcydruid",
 				"dzungla_kij_do_selfie",
 				"dzungla_kokosowa_laska",
 				"dzungla_papuzi_kostur",
 				"dzungla_kostur_slonca",
+				"legenda_kaplan_zacmienia",
 				"unique_arcykot",
 				"mag_kapcie_z_pomponem",
 				"mag_rekawice_do_zmywania",
@@ -1795,6 +1803,22 @@ D.przedmioty["bagno_zebata_szabla"] = {
 	},
 }
 D.przedmioty["bagno_zebata_szabla"].segmenty = {}
+D.przedmioty["legenda_krol_topieli"] = {
+	nazwa = "Szabla Króla Topieli",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "legenda_krol_topieli",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -75, -80, 90 } },
+	},
+}
+D.przedmioty["legenda_krol_topieli"].segmenty = {}
 D.przedmioty["dzungla_maczeta_turysty"] = {
 	nazwa = "Maczeta Turysty",
 	slot = "Weapon",
@@ -1859,6 +1883,38 @@ D.przedmioty["dzungla_ostrze_slonca"] = {
 	},
 }
 D.przedmioty["dzungla_ostrze_slonca"].segmenty = {}
+D.przedmioty["legenda_pancernik"] = {
+	nazwa = "Kamienny Młot Pancernika Ruin",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "legenda_pancernik",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -90, 20, 0 } },
+	},
+}
+D.przedmioty["legenda_pancernik"].segmenty = {}
+D.przedmioty["unique_smok"] = {
+	nazwa = "Miecz Gromu",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "unique_smok",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -79.176, -62.461, 71.563 } },
+	},
+}
+D.przedmioty["unique_smok"].segmenty = {}
 D.przedmioty["zwiad_proca_z_galezi"] = {
 	nazwa = "Proca z Gałęzi",
 	slot = "Weapon",
@@ -2004,6 +2060,22 @@ D.przedmioty["bagno_luk_rechotka"] = {
 	},
 }
 D.przedmioty["bagno_luk_rechotka"].segmenty = {}
+D.przedmioty["legenda_lowca_ognikow"] = {
+	nazwa = "Łuk Łowcy Błędnych Ogników",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "legenda_lowca_ognikow",
+		zaczep = "LeftGripAttachment",
+		chwyt = "luk",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.2, 0.25, 0 }, rot = { 4.3, -57.1, 35.51 } },
+	},
+}
+D.przedmioty["legenda_lowca_ognikow"].segmenty = {}
 D.przedmioty["dzungla_luk_z_mapa"] = {
 	nazwa = "Łuk z Mapą Skarbów",
 	slot = "Weapon",
@@ -2068,6 +2140,38 @@ D.przedmioty["dzungla_luk_jaguara"] = {
 	},
 }
 D.przedmioty["dzungla_luk_jaguara"].segmenty = {}
+D.przedmioty["legenda_jaguar"] = {
+	nazwa = "Łuk Jaguara Cienia",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "legenda_jaguar",
+		zaczep = "LeftGripAttachment",
+		chwyt = "luk",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.2, 0.25, 0 }, rot = { -3.15, -48.36, 45.27 } },
+	},
+}
+D.przedmioty["legenda_jaguar"].segmenty = {}
+D.przedmioty["unique_ninja"] = {
+	nazwa = "Łuk Nowiu",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "unique_ninja",
+		zaczep = "LeftGripAttachment",
+		chwyt = "luk",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.2, 0.25, 0 }, rot = { -3.149, -48.362, 45.274 } },
+	},
+}
+D.przedmioty["unique_ninja"].segmenty = {}
 D.przedmioty["mag_rozdzka_z_patyka"] = {
 	nazwa = "Różdżka z Patyka",
 	slot = "Weapon",
@@ -2213,6 +2317,22 @@ D.przedmioty["bagno_kostur_bulgotnika"] = {
 	},
 }
 D.przedmioty["bagno_kostur_bulgotnika"].segmenty = {}
+D.przedmioty["legenda_arcydruid"] = {
+	nazwa = "Kostur Pradawnej Ropuchy",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "legenda_arcydruid",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -90, 5, 0 } },
+	},
+}
+D.przedmioty["legenda_arcydruid"].segmenty = {}
 D.przedmioty["dzungla_kij_do_selfie"] = {
 	nazwa = "Kij do Selfie",
 	slot = "Weapon",
@@ -2277,6 +2397,22 @@ D.przedmioty["dzungla_kostur_slonca"] = {
 	},
 }
 D.przedmioty["dzungla_kostur_slonca"].segmenty = {}
+D.przedmioty["legenda_kaplan_zacmienia"] = {
+	nazwa = "Berło Zaćmienia",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "legenda_kaplan_zacmienia",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -80, -165, 180 } },
+	},
+}
+D.przedmioty["legenda_kaplan_zacmienia"].segmenty = {}
 D.przedmioty["unique_arcykot"] = {
 	nazwa = "Kostur Czarnej Dziury",
 	slot = "Weapon",

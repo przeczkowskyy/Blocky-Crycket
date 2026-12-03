@@ -118,6 +118,8 @@
    -0.4389
   ],
   "promien": 0.012,
+  "kolor": "E8ECF6",
+  "swieci": true,
   "opis": "cięciwa prosta w spoczynku; w grze dwa odcinki Gora–Srodek i Srodek–Dol, środek za łapą"
  },
  "czesci": {
@@ -141,7 +143,7 @@
   "niska_jakosc": "same Swiec_"
  },
  "gra": {
-  "w_grze": false,
+  "w_grze": true,
   "klasa": "zwiadowca",
   "chwyt": "luk",
   "rodzaj": "luk",
