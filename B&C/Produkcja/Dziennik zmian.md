@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (bronie setów odrzucone — przebudowa gładka, poprawa chwytu)
+- **Karol 3.12 ok. 9:30 po planszach 24 broni:** „Bronie są dosyć słabo wymodelowane. Nie są gładkie i clean tak, jak bym chciał. Poza tym nie zwróciłeś uwagi na sposób trzymania broni w ręce gracza — źle te podglądy wyglądają.” Partia 2 (bronie legend i Unique) zatrzymana zaraz po starcie, bez zmian w plikach.
+- **Wybór metody (Karol):** „Blender porządnie, za darmo”. Odrzucone: generator 3D z ikony (Hunyuan3D w Higgsfield, 11 kredytów za przedmiot, na koncie 9) i Roblox AI z opisu (próbny model w Studio usunięty z punktami historii). Próba na trzech broniach: kontur z ikony, profile, zaokrąglenia i wygładzenie, grubsze proporcje, chwyt przez środek pięści (łuk pionowo w lewej łapie, kostur w połowie wysokości) sprawdzany w pozie z gry. Bronie z rana zostają w grze do podmiany.
+- **Pliki:** [[Zadania]], ten dziennik.
+
 ## 2026-12-03 · Claude Code u Karola (24 bronie Bagna i Dżungli według ikon UI Pawła)
 - **Skąd:** Karol 3.12 rano: „modelujemy wszystko to co Paweł wypushował — wedle ikon UI”, priorytet: wszystkie bronie, zrobione dobrze. Partia 1 z paczki Pawła (`assets/refs/paczka_karol_sety_2026-12-02/ZLECENIE.md`), praca `bronie-setow` 8:00–9:21.
 - **Bronie (Blender → Roblox):** Bagno — Miecz z Wiosła, Miecz z Huby, Komarza Szpada, epicka Zębata Szabla Kłodokłapa; Proca z Wyrzuconego Drewna, Trzcinowy Łuk, Łuk Ważki, epicki Łuk Rechotka; Wędka Czarodzieja, Kostur Zarodników, Kostur z Siatką na Świetliki, epicki Kostur Bulgotnika (zwykłe Lv 11/13/15, epickie 18). Dżungla — Maczeta Turysty, Ananasowy Miecz, Pierzasta Szabla, epickie Ostrze Słonecznego Kamienia; Łuk z Mapą Skarbów, Bananowy Łuk, Tęczowy Łuk, epicki Łuk Jaguara; Kij do Selfie, Kokosowa Laska, Papuzi Kostur, epicki Kostur Złotego Słońca (zwykłe Lv 21/23/25, epickie 28). Zaokrąglone i fazowane bryły z detalami z ikon; każda porównana z ikoną z UI z trzech ujęć i poprawiona w 2–3 rundach. Iskry i poświaty z ikon to efekty, nie geometria.
