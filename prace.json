@@ -2,8 +2,22 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T12:47:04+01:00",
+ "aktualizacja": "2026-12-03T12:48:17+01:00",
  "prace": [
+  {
+   "id": "bronie-legend-unique",
+   "tytul": "Bronie legend i Unique: wzór efektów",
+   "stan": "w_toku",
+   "start": "2026-12-03T12:48:17+01:00",
+   "koniec_szacowany": "2026-12-03T14:48:17+01:00",
+   "aktualizacja": "2026-12-03T12:48:17+01:00",
+   "obszary": [
+    "swiat/postacie/bronie_gladkie_unique*",
+    "swiat/efekty_broni"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
   {
    "id": "postawa-lucznika",
    "tytul": "Postawa łucznika",
