@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (lista blokad pierwszego wydania)
+- **Skąd:** Karol 3.12 wieczorem „lecimy dalej, ile nam zostało z naszej części” — część z paczki Pawła (bronie, tarcze) skończona, robocza data wydania z D-210 (5–6.12) bez listy „bez tego nie wydajemy”.
+- **Co:** projekt listy w [[Pierwsza wersja — lista blokad wydania]] (propozycja, ze stanu repo; Studio nieużywane): 9 blokerów z podziałem Karol / Paweł / decyzja ludzi, rzeczy do obejścia, po wydaniu, kolejność na 4–6.12 i trzy pytania. Wniosek agenta: 5–6.12 realne jako prywatna publikacja z próbą na telefonie, publicznie ok. 8.12. Rozbieżność: D-210 mówi o czterech krainach, w grze są trzy.
+- **Pliki:** nowa notatka; [[Zadania]] (odnośnik przy zadaniu pierwszej wersji; bronie i tarcze z paczki Pawła oznaczone jako zrobione, zbroje u Pawła).
+
 ## 2026-12-03 · Claude Code u Karola (poprawki 7 słabszych sztuk)
 - **Opus, w grze (18:46):** Ostrze Słonecznego Kamienia — klinga z przekrojem rombu i fasetami, większy szmaragd; Łuk z Mapą Skarbów — pofalowany pergamin z rulonem, wyspą i czerwonym X (po zewnętrznej stronie łuku); Kij do Selfie — telefon z ekranem, odblaskami i kamerką; Papuzi Kostur — kremowa tarcza w obręczy z wprawionym jajem; Proca z Wyrzuconego Drewna — widełki 1,75 raza grubsze; tarcza Zwinięty Pancernik — ciepły piaskowiec, okrągła głowa; Skrzydło Smoka Burzy — 1,75 studa (było 1,4), odchylone o 35°, żeby róg nie wchodził w głowę. 7 modeli wgranych na nowo, próba Play 8/8. Raport r-20261203-184639-e0a1.
 - **Uwaga:** łęczyska w ostatniej klatce strzału są 0,005–0,03 studa od bioder (postawa łucznika, nie model).
