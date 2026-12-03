@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T08:46:17+01:00",
+ "aktualizacja": "2026-12-03T08:57:20+01:00",
  "prace": [
   {
    "id": "bronie-setow",
    "tytul": "Bronie setów Bagna i Dżungli",
    "stan": "w_toku",
-   "etap": "Bagno: modele gotowe, przebudowa w Blenderze",
+   "etap": "Bagno: wdrożenie danych do Studio (kowal, przymierzalnia, walka)",
    "start": "2026-12-03T07:57:59+01:00",
    "koniec_szacowany": "2026-12-03T13:30:00+01:00",
-   "aktualizacja": "2026-12-03T08:22:58+01:00",
+   "aktualizacja": "2026-12-03T08:46:54+01:00",
    "obszary": [
     "swiat/postacie/bronie*",
     "swiat/postacie/kot_bronie.py",
