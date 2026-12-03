@@ -14,12 +14,13 @@ Złoto (atrybut Gold, w grze „Rybki”) próba ustawia wprost, jak próby pet�
 LISTA (OK / BŁĄD / ?):
   S00 Edit: skrypty Pawła w Studio = pliki repo; skrypty spoczynku w kontenerze; które jajka biomów stoją
   S01 Play: serwer petów gotowy, podpowiedzi E „Kup jajko” na punktach stojących jajek, inne E w pobliżu (wypisane)
-  Dla każdego jajka (L = leśne, B = Bagno, D = Dżungla):
+  Dla każdego jajka (L = leśne, B = Bagno, D = Dżungla) — po przestawieniu gracza próba czeka na koniec przelotu krainy
+  (pierwsze wejście, swiat/cutscenka_biomu; leśne jajo stoi w obszarze Lasu), bo w przelocie podpowiedzi E są wyłączone:
   x0 karta nad punktem E (tytuł, cena = cena jajka, szanse) i jajo przygotowane przez klienta (rdzeń, obrys)
   x1 spoczynek: jeden „pisarz” CFrame jaja (zmian na klatkę ≈ 1), blask żył 0,35–0,6
   x2 brak Złota (Gold = 0): prawdziwe E → odmowa, bez wyklucia i scenki, nic nie zabrane (zagroda może dopisać Rybkę)
   x3 zakup prawdziwym E: wyklucie TEGO jajka u kupującego, Gold − cena, scenka (kino), Wyklucie = true, quest „jajka” +1
-  D4 drugi E w trakcie scenki (Dżungla; bez Dżungli — Bagno, bez obu — leśne) → odmowa „pęka”, Złoto zabrane raz
+  D4 drugi E w trakcie scenki (Dżungla; bez Dżungli — Bagno, bez obu — leśne) → odmowa „pęka”, Złoto zabrane raz (zagroda może dopisać Rybkę)
   x5 5 kliknięć (spacja): blask rośnie, rozpad (jajo → skorupy), odlot kawałka, słup; Final +1; w scence jeden pisarz
      (zmian CFrame na klatkę liczone tylko, gdy jajo widać — po BOOM jest niewidoczne i nikt go nie rusza)
   x6 kolory: światło rdzenia i iskry = KolorZyl jajka (leśne 53E89A), KolorRzadkosci = kolor trafionego peta
@@ -144,6 +145,33 @@ for _, n in ipairs({ "LasPasGra", "BagnoPasGra" }) do
 end
 gracz:SetAttribute("PokonalStraznikaBagna", true)
 return H:JSONEncode(o)''',
+    # przelot krainy przy pierwszym wejściu (swiat/cutscenka_biomu): leśne jajo stoi w obszarze Lasu, więc po przestawieniu
+    # gracza serwer puszcza ok. 11 s przelotu, a klient na ten czas wyłącza ProximityPromptService — E nic wtedy nie robi
+    # (znalezione 3.12.2026: L2/L3 bez odmowy i bez wyklucia). Czekamy jak gracz, który wszedł do krainy.
+    "przelot_serwer": GR + r'''
+local k = workspace:FindFirstChild("CutscenkaBiomu")
+local h = k and k:FindFirstChild("Sygnaly") and k.Sygnaly:FindFirstChild("SterowanieCutscenki")
+if not h then
+	return H:JSONEncode({ brak = true })
+end
+local ok, st = pcall(function() return h:Invoke("gracz", gracz) end)
+if not ok or type(st) ~= "table" then
+	return H:JSONEncode({ blad = tostring(st) })
+end
+local o = { faza = st.faza, biom = false, czeka = false }
+local okD, D = pcall(require, k.Moduly.DaneCutscenki)
+local okL, L = pcall(require, k.Moduly.LogikaCutscenki)
+local hrp = gracz.Character and gracz.Character:FindFirstChild("HumanoidRootPart")
+if okD and okL and hrp then
+	local b = D.biomy[L.biomPunktu(D.biomy, hrp.Position.X, hrp.Position.Y, hrp.Position.Z)]
+	if b then
+		o.biom = b.id
+		o.czeka = not (st.widziane or {})[b.id] and (b.wymaganie == nil or gracz:GetAttribute(b.wymaganie) == true)
+	end
+end
+return H:JSONEncode(o)''',
+    "przelot_klient": (H + 'return H:JSONEncode({ pps = game:GetService("ProximityPromptService").Enabled, '
+                       'kamera = tostring(workspace.CurrentCamera.CameraType) })'),
     "przelot": ('local k = workspace:FindFirstChild("__K__") local lp = game:GetService("Players").LocalPlayer '
                 'local h = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart") '
                 'local p = k and k:FindFirstChild("Sygnaly") and (k.Sygnaly.SterowaniePasaKlienta:Invoke("stan") or {}).przelot '
@@ -411,6 +439,14 @@ def stosunek(z, k):
 
 
 def main():
+    # wyjście przekierowane do pliku (np. proba.log okna marketingu) ma na Windows stronę cp1250 — strzałka „→” w opisie
+    # L3 wywracała próbę (UnicodeEncodeError, 3.12.2026); nagraj.py czyta log jako UTF-8
+    for _s in (sys.stdout, sys.stderr):
+        if hasattr(_s, "reconfigure"):
+            try:
+                _s.reconfigure(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):
+                pass
     argv = sys.argv[1:]
     if not argv or argv[0].startswith("--"):
         sys.exit(__doc__)
@@ -594,6 +630,31 @@ def main():
                     czekaj_na(lambda: luau(podstaw(KOD["przelot"], K=J["pas"]), "Client") == "true", 6, 0.4)
                     czekaj_na(lambda: luau(podstaw(KOD["przelot"], K=J["pas"]), "Client") == "false", 45, 1.0)
                 do_jajka()
+                # przelot krainy (pierwsze wejście) — w tym czasie podpowiedzi E są wyłączone; czekamy na jego koniec
+                t_p, stan_p = time.time(), {}
+
+                def wolny_do_e():
+                    sv = js(KOD["przelot_serwer"], "Server")
+                    kl = js(KOD["przelot_klient"], "Client")
+                    stan_p.update(serwer=sv, klient=kl)
+                    return (sv.get("brak") or (sv.get("faza") == "brak" and not sv.get("czeka"))) \
+                        and kl.get("pps") is True and kl.get("kamera") == "Enum.CameraType.Custom"
+                for proba_p in range(2):
+                    time.sleep(1.0)
+                    gotowe = czekaj_na(wolny_do_e, 60 if proba_p == 0 else 30, 1.0)
+                    stan_p["czekanie_s"] = round(time.time() - t_p, 1)
+                    zapisz(T + "_przelot" + ("" if proba_p == 0 else "2"), dict(stan_p))
+                    if gotowe and stan_p["czekanie_s"] <= 3:
+                        break
+                    log("przelot krainy %s: czekałem %.0f s%s" % (
+                        stan_p.get("serwer", {}).get("biom"), stan_p["czekanie_s"],
+                        "" if gotowe else " — NIE skończył się (podpowiedzi E %s, kamera %s, faza %s)" % (
+                            stan_p.get("klient", {}).get("pps"), stan_p.get("klient", {}).get("kamera"),
+                            stan_p.get("serwer", {}).get("faza"))))
+                    # po przelocie gracz bywa gdzie indziej (B: w obszarze Lasu) — z powrotem do jajka i jeszcze raz
+                    # sprawdzamy, czy nie zaczyna się przelot krainy jajka
+                    do_jajka()
+                    t_p = time.time()
                 # ------------------------------------------------ x0 karta i przygotowanie
                 ks = czekaj_na(lambda: (lambda a: a if (a.get("jajko") or {}).get("rdzen") and any(
                     k.get("adornee") == J["punkt"] and k.get("Cena") for k in a.get("karty", [])) else None)(
@@ -659,7 +720,9 @@ def main():
                     g4 = gold()
                     nowe = [o["tekst"] for o in r["odmowy"][odm_przed:]]
                     zapisz(T + "4", {"odmowy": nowe, "gold": g4, "wyklucia": len(r["wyklucia"])})
-                    punkt(T + "4", any("pęka" in t for t in nowe) and g4 == g3 and len(r["wyklucia"]) == 1,
+                    # zagroda (od 3.12 do 5 petów) dopisuje Rybki w trakcie próby — „zabrane raz” = nie ubyło ceny drugi raz
+                    punkt(T + "4", any("pęka" in t for t in nowe) and g4 is not None and g3 is not None
+                          and g3 <= g4 <= g3 + 10 and len(r["wyklucia"]) == 1,
                           "drugi E w scence: odmowy %s, Gold %s (było %s), wykluć %d" % (nowe, g4, g3, len(r["wyklucia"])))
                 else:
                     time.sleep(0.4)

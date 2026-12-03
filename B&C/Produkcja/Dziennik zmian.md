@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (próba leśnego jajka naprawiona)
+- **Skąd:** zgłoszenie okna marketingu 3.12 ok. 3:50 — próba leśnego jajka stawała, bo E przy jajku bez Rybek nie dawało reakcji.
+- **Przyczyna:** gra działa — przy pierwszym wejściu do Lasu leci przelot krainy, a na jego czas klient cutscenki wyłącza podpowiedzi E; próba naciskała E w trakcie przelotu. Po przelocie gracz bez Rybek dostaje na karcie jajka „You need 300 fish more…”.
+- **Poprawka (`swiat/jajka_biomow/testy/proba_play.py`):** próba czeka na koniec przelotu i wraca do jajka, log w UTF-8, sprawdzenie Rybek w Dżungli dopuszcza dopisek z zagrody. Wynik: leśne 14/14, wszystkie jajka 36/36. Plików Pawła nie trzeba zmieniać.
+- **Uwaga projektowa:** leśne jajo stoi w obszarze przelotu Lasu, więc przy pierwszym wejściu przez ok. 11 s nie da się go kupić.
+
 ## 2026-12-03 · Claude Code u Karola (niebo w ruchu, cieńszy obrys; nagrania marketingu)
 - **Skąd:** rozmowa z przewodnikiem 2.12 („chmury mają się ruszać i lepiej wyglądać; obrys jest za gruby”); nocne wznowienie 3.12.
 - **Niebo (`swiat/niebo`):** generator w wersji 3 — kontur 0,25–0,30° w kolorze granatowym przy 70% krycia (był 0,42–0,70° pełny), 34 chmury zamiast 47, każda jak obrazek zwrócony do gracza (prosty spód z każdego kierunku), miękki cień zamiast twardego podziału. Ruch: powolny obrót nieba wokół pionu (`Sky.SkyboxOrientation`, 0,6°/s, pełny obrót w 10 min, kąt z czasu serwera — u wszystkich to samo niebo); zero dodatkowych części, więc nic nie zasłania kamery. Nowy pakiet z budową (`zbuduj.py`, także `--publikacja`), skrypt klienta, testy 13/13, próba w Play 6/6. Pięć ścian wgranych i podmienionych z punktem historii; stare identyfikatory w rejestrze do cofnięcia. Wersja miejsca 799; raport z filmem r-20261203-040203-8ab9.
