@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (panel: przyciski neonowe)
+- **Skąd:** Karol na czacie 3.12 ok. 9:45, po obejrzeniu karty decyzji: „Popracuj nad UI przyciskami, aby również były podobne neonowe”. To jego prośba o zmianę wyglądu mimo zamrożenia z D-225 — dotyczy tylko przycisków.
+- **Co się zmieniło:** każdy przycisk nowego panelu to teraz ciemne szkło ze świecącą obwódką i poświatą zamiast pełnego żółtego tła. Kolor mówi, co przycisk robi: złoty — główna akcja (rozmowa, zapis odpowiedzi), zielony — zgoda i akceptacja, koralowy — brak zgody i „do poprawy”, błękitny — „do rozmowy”, szary — „nieaktualna” i „cofnij”. Po najechaniu przycisk rozjaśnia się i lekko unosi; strzałki i przycisk powrotu dostały tę samą obwódkę. Układ, rozmiary i teksty bez zmian; przy ograniczonym ruchu w systemie przyciski się nie poruszają.
+- **Sprawdzone:** zrzuty przed i po na panelu Karola — karta raportu, pytania i decyzji, cały panel w oknach 1536×864 i 1920×1080, telefon 390×844; bez błędów strony, nic nie zapisane. W niskim oknie (do ok. 800 px wysokości) przycisk „Rozmawiaj” w kaflu Sesja jest ucięty u dołu, a w kaflu Dziś bloki nachodzą na siebie — tak było też przed zmianą, to osobna sprawa układu kafli.
+- **Pliki:** `panel/static/v2/v2.css` (warstwa „przyciski neonowe” na końcu pliku); [[Zadania]].
+
 ## 2026-12-03 · Claude Code u Karola (bronie setów odrzucone — przebudowa gładka, poprawa chwytu)
 - **Karol 3.12 ok. 9:30 po planszach 24 broni:** „Bronie są dosyć słabo wymodelowane. Nie są gładkie i clean tak, jak bym chciał. Poza tym nie zwróciłeś uwagi na sposób trzymania broni w ręce gracza — źle te podglądy wyglądają.” Partia 2 (bronie legend i Unique) zatrzymana zaraz po starcie, bez zmian w plikach.
 - **Wybór metody (Karol):** „Blender porządnie, za darmo”. Odrzucone: generator 3D z ikony (Hunyuan3D w Higgsfield, 11 kredytów za przedmiot, na koncie 9) i Roblox AI z opisu (próbny model w Studio usunięty z punktami historii). Próba na trzech broniach: kontur z ikony, profile, zaokrąglenia i wygładzenie, grubsze proporcje, chwyt przez środek pięści (łuk pionowo w lewej łapie, kostur w połowie wysokości) sprawdzany w pozie z gry. Bronie z rana zostają w grze do podmiany.

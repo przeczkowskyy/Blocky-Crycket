@@ -110,6 +110,8 @@ tags: [produkcja, zadania]
 - [x] 2026-12-03: Panel: raporty z gry ze zrzutami z gry i krótkim filmem przy ruchu; karta sprawy pokazuje wszystkie obrazy i film (`raport.py dodaj --film`) (z rozmowy z przewodnikiem 2.12, [[Sesja 2026-12-02 z przewodnikiem — zapis ustaleń]]) · agent: Karol · #wysoki #gra/wspolne
 - [x] 2026-12-03: Panel: bot Telegrama wyciszony — zostają tylko polecenia dla agenta (`/promot`); alerty, powiadomienia i potwierdzanie decyzji na Telegramie wyłączone (D-227) #gra/wspolne
 - [x] 2026-12-03: Panel: decyzje z jednym podpisem w kolejce pokoju Sesja — zgoda, brak zgody, do rozmowy albo nieaktualna; także pod adresem w chmurze (D-227) #gra/wspolne
+- [x] 2026-12-03: Panel: przyciski neonowe — świecąca obwódka, kolor według znaczenia (prośba Karola) #gra/wspolne
+- [ ] Panel: w niskim oknie (do ok. 800 px) kafle Dziś i Sesja ucinają zawartość — poprawić układ kafli #gra/wspolne
 - [ ] Paweł: przejść w nowym panelu decyzje czekające na jego podpis (są na końcu kolejki, od najnowszych; nieaktualne zamknąć przyciskiem) #gra/wspolne
 - [ ] Panel: we wspólnej rozmowie pokazać obu osobom decyzję, którą potwierdza jedna z nich (dziś każdy widzi tylko decyzje czekające na niego) #gra/wspolne
 - [x] 2026-12-03: (ustawione, do oceny w rozmowie po zmianie planu ElevenLabs; przerywania sobie przy wtrąceniach to nie zmienia) Przewodnik: nie reagować, gdy ludzie mówią do siebie, i nie przerywać sobie przy wtrąceniach (z rozmowy z przewodnikiem 2.12, [[Sesja 2026-12-02 z przewodnikiem — zapis ustaleń]]) · agent: Karol · #średni #gra/wspolne
