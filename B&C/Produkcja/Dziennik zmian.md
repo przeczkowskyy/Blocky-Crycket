@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (otoczenie mapy bez pustki)
+- **Skąd:** rozmowa z przewodnikiem 2.12 („z kilku miejsc widać pustkę i lewitującą mapę… ma nie być takiego miejsca nigdzie”); nocne wznowienie 3.12.
+- **Pomiar:** rzuty promieni z 230 punktów pola gry (miasteczko, trzy krainy, przejścia, za Dżunglą), kamera gracza w pięciu ustawieniach do maksymalnego oddalenia, osiem kierunków — 33 178 dziur przed (ziemia tła kończyła się, płyta podstawy przezroczysta, wycięcie w ziemi pod podglądami Pawła na południe od miasteczka, brak gruntu za Dżunglą), 0 po, w Edit i w Play.
+- **Co dołożone (`swiat/miasteczko_bazar/otoczenie.py`, kontener `OtoczenieMapy`):** 28 płyt gruntu do horyzontu w kolorach sąsiedniego tła, spód linii krain, pierścień gór z pasem lasu (za Dżunglą wydmy); 341 części bez kolizji i cienia, zawsze wczytane (poza promieniem streamingu); +1,4% części świata. Przeloty, scenki bram i makieta Teleportu nietknięte. „Lewitująca mapa” za Bramą Leśną to podgląd miasteczka Pawła — teraz stoi na ziemi, przed wydaniem ma trafić poza grę.
+- **Sprawdzenie:** `otoczenie.py --sprawdz`, `sprawdz.py` i wersja do wydania przechodzą; próba przejścia miasteczko → Las 7/8 (punkt P05 ma nieaktualne oczekiwanie — zadanie); wersja miejsca 804; raport z planszą przed/po r-20261203-045705-8a32.
+- **Pliki:** `swiat/miasteczko_bazar/otoczenie.py`, `otoczenie/czesci.json`, `otoczenie_studio.py`, `README.md`, `tools/publikacja_bc.json`; [[Zadania]].
+
 ## 2026-12-03 nad ranem · Claude Code u Karola (marketing: wyklucie jajka nagrane, trzeci klip z rozgrywki)
 - **Skąd:** sesja budująca grę poprawiła próbę jajek (naciskała E w trakcie przelotu Lasu) i dała drugie okno w Studio (4:20–4:50).
 - **Nagrane (4:20–4:23, Studio oddane w Edit o 4:23):** wyklucie Leśnego Jajka w trybie nagrania — próba przeszła w całości dwa razy. Pierwsze nagranie urwało się przed sceną, bo narzędzie Studio zapisuje tylko pierwsze 30 s; drugie zaczyna się od kroku tuż przed sceną i ma całe wyklucie (20 s).

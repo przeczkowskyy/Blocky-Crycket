@@ -69,6 +69,6 @@
     "trening_proba": "odłożone do szuflady 30.11 (trening wypadł z gry)",
     "zabawki": "osobna gra",
     "podglady": "kontenery *Podglad w Workspace (Paweł: LasLowPolyPodglad, MiasteczkoLowPolyPodglad, PetyBagnaPodglad, PetyDzungliPodglad, PetLasuPodglad, KotyZestawyPodglad; Karol: JajkaBiomowPodglad, JajkoKorowePodglad) — nie są częścią gry; trzy mają skrypty bez strażnika (ruch petów / slime), więc w wydaniu ruszą — przenieść do ServerStorage/Podglady przed publikacją (decyzja autorów)",
-    "mapy_bez_skryptow": "LasPas, BagnoPas, DzunglaPas, *Tlo, MiasteczkoBazar, WyborKlasy, WyborKlasyBaza — same części, bez strażnika"
+    "mapy_bez_skryptow": "LasPas, BagnoPas, DzunglaPas, *Tlo, MiasteczkoBazar, OtoczenieMapy, WyborKlasy, WyborKlasyBaza — same części, bez strażnika"
   }
 }
