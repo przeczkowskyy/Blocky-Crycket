@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (zbroje i hełmy Wojownika na kocie, kocie nakrycia głowy; nocne wznowienie)
+- **Zbroje Wojownika (2.12 wieczorem, przerwane limitem konta o 99%):** pięć zestawów (podwórkowy, targowy, kuchenny, mleczarza, giermka — 25 przedmiotów) przeniesionych z Blendera na koty ras w osobnym module `StrojeKotaWojownika` (moduł strojów Pawła bez zmian; klient kotów czyta nasz moduł najpierw); zestawy u kowala (Lv 1/3/5/7/10, 40–585 Rybek) i w przymierzalni. Kaptury Zwiadowcy niższe, opaska z łopianu wyżej, włosy schowane pod turbanem i kapeluszem — przenikanie 0 na 7 rasach. 30 ikon (zbroje i miecze) wgranych. Dane kuźni przegenerowane na ustawieniach Pawła z nowym katalogiem kowala. Próba w Play 16/16, wersja miejsca 782. Bez zrzutów z gry; plansza z Blendera pokazana Karolowi.
+- **Uwaga Karola po planszy:** „hełmy są zbyt kwadratowe, musimy być bardziej detalowi” — zadanie w [[Zadania]].
+- **Nocne wznowienie 3.12 o 2:08** (po odnowieniu limitu, zgodnie z zapisem rozmowy z przewodnikiem): ruszyła kolejka gry z tej rozmowy — najpierw scenka bram krain z kluczem (praca `bramy-scenka-klucz`), potem kuźnia w miejscu zbrojowni i zagroda na 5 petów, niebo z ruchem chmur, otoczenie mapy, hełmy. Karol zgodził się 2.12, żeby nocą, gdy nie ma go przy komputerze, agenci wysuwali okno Studio na wierzch dla zrzutów i nagrań.
+- **Pliki:** `swiat/postacie/pula_wojownika_stroje.py`, `pula_wojownika_sklep.json`, `pula_wojownika_ikony.py`, `ikony_pula_wojownika.json`, `swiat/stroje_proba/`, `swiat/kowal_proba/`, `src/client/KotRasySwiatClient.client.luau`, `assets/processed/ZestawyIkony/`; [[Zadania]].
+
 ## 2026-12-02 noc · Claude Code u Pawła (braki w setach: tarcze, pytania do Karola)
 - **Dopisek:** arkusz tarcz od Pawła (Gemini) w paczce: `tarcze_nowych_setow.jpg`; na prośbę Pawła („dorzuć do tego dla Karola i pushnij mu to na gita”) paczka i praca sesji wysłane na GitHub.
 - **Skąd:** Paweł 2.12 o liście braków: sety Wojownika do Lasu są na gicie (`assets/refs/przedmioty_rycerz/`, pula Lv 1–10, z tarczami), Las nie ma setów epickich ani legendarnych („tak ustaliliśmy”), biżuteria zamknięta do decyzji z Karolem, trzeba koncepcji tarcz do nowych setów Wojownika, łuk Zwiadowcy „ustalimy”, rodzaj broni i rękawice/buty Maga — „zapytaj Karola”.
