@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 noc · Claude Code u Karola (marketing: nagrania bram z gry i dwa klipy z rozgrywki)
+- **Skąd:** sesja budująca grę dała okno w Studio (3:45–4:45) i tryb nagrania (`Workspace.NagranieMarketingu`); nagrania są na liście w [[Plan treści — pierwsze dwa tygodnie]].
+- **Nagrane (3:44–3:54, Studio oddane w Edit o 3:54):** próbą pakietu bramy — król daje klucz i przelot Lasu, brama do Bagna i brama do Dżungli ze scenką klucza i przelotem. Wszystkie kroki próby wyszły dobrze. Nagrania 2544 × 1104, ok. 30 prawdziwych klatek na sekundę, bez listy animacji i panelu bohatera. W miejscu i w plikach gry nic nie zmieniane.
+- **Klipy:** dwa klipy z prawdziwej rozgrywki (po ok. 16 s, 1080 × 1920, głośność ok. −15 LUFS) w kolejce zakładki Marketing, z opisami na TikToka i Instagram; bez etykiety AI.
+- **Nie wyszło:** wyklucie jajka — próba jajek trzy razy zatrzymała się na kroku z klawiszem E przy leśnym jajku (także bez trybu nagrania i nagrywarki); zgłoszone sesji budującej grę.
+- **Narzędzia:** `tools/marketing/tryb_nagrania.py` (ustawia tryb nagrania w trwającym Play), `tools/marketing/nagraj.py` (czekanie na cudzy Play, opóźnienie, koniec nagrania po kroku z logu próby, ponawianie startu); opis w skillu `marketing`.
+- **Pliki:** `tools/marketing/`, `.claude/skills/marketing/SKILL.md`; [[Plan treści — pierwsze dwa tygodnie]], [[Zadania]]. Nagrania i klipy leżą poza repozytorium.
+
 ## 2026-12-03 · Claude Code u Karola (kuźnia w miejscu zbrojowni, zagroda na 5 petów, tryb nagrania)
 - **Skąd:** rozmowa z przewodnikiem 2.12 („kuźnia dokładnie tam, gdzie był sklep z bronią”, „zagroda najwyżej 5 petów”) i prośba okna marketingu o tryb nagrania; nocne wznowienie 3.12.
 - **Kuźnia (`swiat/miasteczko_bazar`, `swiat/kowal_proba`):** nowy moduł `budynki/kuznia.py` w bryle dawnej zbrojowni (rząd północny): palenisko z kominem i dymem, miech, kowadło z rozżarzoną sztabą, stojak z bronią, manekin w zbroi, szyld z młotem. Moduł zbrojowni usunięty (w historii repo), zbrojmistrz i jego punkt E zniknęli z mapy i bazaru. Kowal stoi przy kowadle, E (przed kowadłem, wyżej, zasięg 6) otwiera okno kuźni Pawła od frontu i z boku; 4,2 s ze startu. W starym miejscu kuźni znów stragan z klockami.

@@ -44,10 +44,18 @@ Do nagrania przez Karola (Win+Alt+R w kliencie Roblox) albo przez agenta w Studi
 
 **Przed nagraniem:** grafika na najwyższych ustawieniach; wyłączone pomocnicze napisy i listy widoczne dziś w grze testowej (lista „ANIMACJE (podgląd)”, etykiety z nazwami skryptów, dopisek „próba” na szyldzie kuźni); interfejs po angielsku. W klipie nie może być nic, co wygląda na wersję roboczą.
 
+## Nagrane 3.12.2026 w nocy (okno w Studio od sesji budującej grę)
+- **Król daje klucz przy Bramie Leśnej → brama się otwiera → przelot nad Lasem → Strażnik Gaju** (30 s surowego nagrania).
+- **Brama do Bagna:** klucz wypada ze Strażnika, kot go podnosi, otwiera kłódkę, przelot nad Bagnem, Strażnik Topieli (29 s).
+- **Brama do Dżungli:** ta sama scenka z kluczem i przelot nad Dżunglą (surowe nagranie, jeszcze niezmontowane).
+- Nagrania: 2544 × 1104, ok. 30 prawdziwych klatek na sekundę, w trybie nagrania (bez listy animacji i panelu bohatera).
+- **Dwa klipy z rozgrywki w kolejce** (po ok. 16 s, pion, hak + dźwięk gry + cicha muzyka): „klucz po Strażniku i brama do Bagna” oraz „król daje klucz do pierwszej bramy”. Bez etykiety AI — to prawdziwa gra.
+- **Wyklucie jajka nie nagrane:** próba jajek pada na kroku z klawiszem E przy jajku (także bez naszych dodatków) — zgłoszone sesji budującej grę, wracamy po jej sygnale.
+
 ## Co blokuje start
 - Konta (krok Karola; Postiz odłożony — wgrywanie ręczne z paczki w panelu), plan Plus w Higgsfield (zostało 9,37 kredytu).
 - Ocena odcinka 1 przez Karola: głos lektora, muzyka i to, czy seria idzie dalej.
-- Nagrania z gry: Studio jest zajęte budową gry; w grze testowej są widoczne napisy pomocnicze.
+- Nagrania z gry: bramy nagrane 3.12; brakuje wyklucia jajka (czeka na poprawkę próby) i walki ze Strażnikiem.
 
 ## Powiązane
 - [[Formaty klipów]] · [[Seria z historią — Zamknięte bramy (propozycja)]] · [[Konta — zestaw startowy]] · [[Obsada wirtualnych streamerów]] · [[Studio marketingowe — plan]] · [[Wyniki klipów]]
