@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T02:47:12+01:00",
+ "aktualizacja": "2026-12-03T02:58:50+01:00",
  "prace": [
   {
    "id": "bramy-scenka-klucz",
    "tytul": "Bramy krain: scenka z kluczem jak u króla, z nagraniem do panelu",
    "stan": "w_toku",
-   "etap": "próba Bagno 14/14 i nagranie gotowe; próby Dżungli i Pustyni",
+   "etap": "gotowe: próby 14/14 (Bagno, Dżungla, Pustynia), raport w panelu, wersja 793",
    "start": "2026-12-03T02:08:24+01:00",
    "koniec_szacowany": "2026-12-03T05:08:24+01:00",
-   "aktualizacja": "2026-12-03T02:47:12+01:00",
+   "aktualizacja": "2026-12-03T02:58:50+01:00",
    "obszary": [
     "swiat/bramy_krain/**",
     "swiat/brama_klodka/**",
