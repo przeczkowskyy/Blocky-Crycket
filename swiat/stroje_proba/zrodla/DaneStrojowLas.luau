@@ -1,5 +1,5 @@
 --[[
-	DaneStrojowLas — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót b7b63e64fa1d.
+	DaneStrojowLas — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót cb8c51a1c687.
 	Przedmioty stopnia „las” (D-106, swiat/postacie/stopnie.py): 20 sztuk, zapis jak w DaneStrojow.
 	Nie czytaj tego modułu wprost — scala go DaneStrojow (materiały brył to indeksy w jego D.materialy).
 ]]

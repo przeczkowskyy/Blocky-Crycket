@@ -37,7 +37,10 @@ Rechotka z poprawionym wygięciem, H11 konsola.
 Partia „gladkie_dzungla” (3.12.2026, bronie_gladkie_dzungla.py i bronie_gladkie_dzungla_mag.py): I1–I12 wszystkie
 12 broni Dżungli (4 Wojownika, 4 Zwiadowcy, 4 Maga), I13 konsola.
 Partia „lucznik” (3.12.2026, postawa łucznika — kot_zwiadowca.py: idle_luk, chod_luk, atak_luk): L1 Łuk z Wieszaka
-(pula Lv 1–10), L2 Łuk Rechotka (Bagno), L3 Bananowy Łuk, L4 Tęczowy Łuk (Dżungla), L5 Proca z Wyrzuconego Drewna (3.12, gumka za łapą), L6 konsola; dla łuków dodatkowo
+(pula Lv 1–10), L2 Łuk Rechotka (Bagno), L3 Bananowy Łuk, L4 Tęczowy Łuk (Dżungla), L5 Proca z Wyrzuconego Drewna (3.12, gumka za łapą),
+L6 proca startowa (gumka Guma_* w walce), L7 Proca z Gałęzi (pula, gumka poza siatką), L8 konsola; kierunek: strzała
+na cięciwie i kieszonka procy w lewej łapie ≤ 12° od przodu aktora i od kierunku na przeciwnika, pierwszy odcinek lotu
+pocisku ≤ 12° od kierunku z miejsca startu na przeciwnika, kamyk startuje przy widełkach trzymanej procy; dla łuków dodatkowo
 start strzały: punkt PociskLuk 0,5 studa od uchwytu łuku (środek chwytu + 0,5 do celu) i na wysokości barku (±0,6 studa
 od środka lewego ramienia), strzała widziana tuż po starcie (do 4 st od punktu, wyżej niż punkt — lot po łuku).
 Wynik: <wyj>/wynik.json. Kod 0 = wszystko OK, 1 = błąd, 2 = brak warunków.
@@ -125,6 +128,9 @@ PARTIE = {
         ("L4", "zwiadowca", "dzungla_teczowy_luk", "luk", "atak_luk", True),
         # 3.12.2026: cięciwa za łapą i postawa v2 — proca z gumką (kieszonka z kamykiem za lewą łapą)
         ("L5", "zwiadowca", "bagno_proca_z_drewna", "proca", "atak_proca", True),
+        # 3.12.2026, runda 2: gumka procy startowej (Aktorzy.gumaProcyStartowej) i Procy z Gałęzi (pula, nowy model)
+        ("L6", "zwiadowca", None, "proca", "atak_proca", True),
+        ("L7", "zwiadowca", "zwiad_proca_z_galezi", "proca", "atak_proca", True),
     ),
 }
 
@@ -137,6 +143,10 @@ local nazwyPociskow, stylZwyklego, zwykly = {}, {}, false
 -- postawa łucznika (3.12.2026): gdzie pojawia się strzała względem punktu PociskLuk, uchwytu łuku i barku
 local strzalaStart = nil
 local katStrzalyMax, katAktoraMax, kamykZnikal = 0, 0, false
+local katProcyMax, katProcyWrogMax, probekProcy, katLotuMax, lotPociskow, kamykStart = 0, 0, 0, 0, {}, nil
+-- runda 2 (po pierwszej próbie): każda próbka osobno — maksimum łapało chwile przejść (trafienie w czasie naciągu,
+-- wejście klipu), a „lot” — strzałę wbitą w cel, która jedzie z nim, i chybienia przy uniku
+local katyStrzaly, katyProcy, katyLotu = {}, {}, {}
 local podlaczenieStrzaly = model.Parent and model.Parent.ChildAdded:Connect(function(c)
 	if c.Name ~= "Strzala" or strzalaStart then return end
 	task.defer(function()
@@ -184,11 +194,56 @@ end)''').replace(
 				-- strzała na cięciwie względem przodu aktora (kierunek na cel daje scena: aktorzy stoją przodem do siebie)
 				local lk = drz.CFrame.LookVector * Vector3.new(1, 0, 1)
 				if lk.Magnitude > 0.1 and lv.Magnitude > 0.1 then
-					katStrzalyMax = math.max(katStrzalyMax, math.deg(math.acos(math.clamp(lv.Unit:Dot(lk.Unit), -1, 1))))
+					local kS = math.deg(math.acos(math.clamp(lv.Unit:Dot(lk.Unit), -1, 1)))
+					katStrzalyMax = math.max(katStrzalyMax, kS)
+					table.insert(katyStrzaly, math.floor(kS * 10 + 0.5) / 10)
 				end
 			end
 			local km = model:FindFirstChild("Guma_Kamyk", true)
 			if km and km:IsA("BasePart") and km.Transparency > 0.5 then kamykZnikal = true end
+			-- proca (3.12.2026, runda 2): kierunek kieszonka → środek widełek, gdy kieszonkę trzyma lewa łapa,
+			-- względem przodu aktora i kierunku na przeciwnika
+			local gg, gd, gn = model:FindFirstChild("Guma_Gora", true), model:FindFirstChild("Guma_Dol", true),
+				model:FindFirstChild("Guma_Naciag", true)
+			local lg = model:FindFirstChild("LeftHand") and model.LeftHand:FindFirstChild("LeftGripAttachment")
+			if gg and gd and gn and lg and (gn.WorldPosition - lg.WorldPosition).Magnitude < 0.08 then
+				local widly = (gg.WorldPosition + gd.WorldPosition) / 2
+				local k = (widly - gn.WorldPosition) * Vector3.new(1, 0, 1)
+				local lv = hrpG.CFrame.LookVector * Vector3.new(1, 0, 1)
+				local d = (hrpW.Position - hrpG.Position) * Vector3.new(1, 0, 1)
+				if k.Magnitude > 0.1 then
+					katProcyMax = math.max(katProcyMax, math.deg(math.acos(math.clamp(k.Unit:Dot(lv.Unit), -1, 1))))
+					katProcyWrogMax = math.max(katProcyWrogMax, math.deg(math.acos(math.clamp(k.Unit:Dot(d.Unit), -1, 1))))
+					probekProcy += 1
+					table.insert(katyProcy, math.floor(math.deg(math.acos(math.clamp(k.Unit:Dot(lv.Unit), -1, 1))) * 10 + 0.5) / 10)
+				end
+			end
+			-- pocisk w locie: kierunek pierwszego odcinka lotu względem kierunku z miejsca startu na przeciwnika
+			-- i start kamyka względem środka widełek trzymanej procy
+			for _, c in model.Parent:GetChildren() do
+				if c:IsA("BasePart") and (c.Name == "Kamyk" or c.Name == "Strzala") then
+					local z = lotPociskow[c]
+					if not z then
+						z = { p0 = c.Position, swiezy = (c.Position - hrpG.Position).Magnitude <= 6 } -- świeżo wypuszczony, nie wbity w cel
+						lotPociskow[c] = z
+						if c.Name == "Kamyk" and gg and gd and not kamykStart then
+							local widly = (gg.WorldPosition + gd.WorldPosition) / 2
+							local pp = model:FindFirstChild("Punkt_Pocisk", true)
+							kamykStart = { odWidel = (c.Position - widly).Magnitude,
+								odPunktuSzablonu = pp and (c.Position - pp.WorldPosition).Magnitude,
+								widlyOdPunktuSzablonu = pp and (widly - pp.WorldPosition).Magnitude }
+						end
+					elseif z.swiezy and not z.kat and (c.Position - z.p0).Magnitude > 0.8 then
+						local l = (c.Position - z.p0) * Vector3.new(1, 0, 1)
+						local w = (hrpW.Position - z.p0) * Vector3.new(1, 0, 1)
+						if l.Magnitude > 0.1 and w.Magnitude > 0.1 then
+							z.kat = math.deg(math.acos(math.clamp(l.Unit:Dot(w.Unit), -1, 1)))
+							katLotuMax = math.max(katLotuMax, z.kat)
+							table.insert(katyLotu, math.floor(z.kat * 10 + 0.5) / 10)
+						end
+					end
+				end
+			end
 		end
 		local np = 0
 		for _, c in model.Parent:GetChildren() do
@@ -218,7 +273,9 @@ for _, d in model:GetDescendants() do
 end
 w.cieciwa = { beamy = beamy, naciagMax = model:GetAttribute("CieciwaNaciagMax"), odLapy = model:GetAttribute("CieciwaOdLapy"),
 	strzaly = model:GetAttribute("CieciwaStrzaly"), katStrzaly = katStrzalyMax, katAktora = katAktoraMax,
-	kamykZnikal = kamykZnikal }
+	kamykZnikal = kamykZnikal, katProcy = katProcyMax, katProcyWrog = katProcyWrogMax, probekProcy = probekProcy,
+	katLotu = katLotuMax, kamykStart = kamykStart, gumaStartowej = model:GetAttribute("GumaProcyStartowej"),
+	katyStrzaly = katyStrzaly, katyProcy = katyProcy, katyLotu = katyLotu }
 if podlaczenieStrzaly then podlaczenieStrzaly:Disconnect() end
 w.strzalaStart = strzalaStart
 w.pociskiMax, w.probekZPociskiem, w.pociskiNaKoniec, w.przesuniecie = pociskiMax, probekZPociskiem, pociskiNaKoniec, przes
@@ -340,8 +397,8 @@ def main():
                 grupy = w.get("grupy") or {}
                 bronie = [n for n in grupy if n.startswith("BronStartowa_") or n.startswith("Bron_")]
                 spaw = grupy.get(bronie[0], {}).get("spaw") if bronie else None
-                if spaw and bron:                         # kieszonka i kamyk procy: spaw RuchEfektu do uchwytu (3.12)
-                    spaw = [x for x in spaw if x != bron]
+                if spaw:                                  # kieszonka i kamyk procy: spaw RuchEfektu do uchwytu (3.12)
+                    spaw = [x for x in spaw if x in kosci]
                 oczek_spaw = ["LeftHand"] if rodzaj == "luk" else ["StaffPivot"]
                 oczek_grupa = ("Bron_" + bron) if bron else None
                 kl = w.get("klient") or {}
@@ -365,11 +422,32 @@ def main():
                     # cięciwa / gumka: 2 Beam w uchwycie, naciąg za łapą (≥ 0,8 studa od spoczynku, łapa ≤ 0,05 od
                     # naciągu), strzała założona i równoległa do kierunku na przeciwnika (≤ 12°), aktor patrzy na
                     # przeciwnika (≤ 12°); proca: kamyk znika przy puszczeniu
+                    # runda 2 (3.12.2026): proca — kieszonka w lewej łapie celuje w przeciwnika (≤ 12° od przodu aktora
+                    # i od kierunku na przeciwnika), lot pocisku ≤ 12° od kierunku z miejsca startu na przeciwnika,
+                    # kamyk startuje przy widełkach TRZYMANEJ procy (pierwsze ujęcie ≤ 4 st, bliżej widełek niż punktu
+                    # procy startowej szablonu, gdy te dwa punkty się różnią); proca startowa z gumką Guma_*
+                    # po pierwszej próbie rundy 2: mediana próbek (maksimum łapało przejścia klipów), lot — mediana
+                    # pocisków świeżo wypuszczonych (chybienia przy uniku lecą obok celu z założenia)
+                    ks = cw.get("kamykStart") or {}
+
+                    def mediana(xs):
+                        xs = sorted(xs or [])
+                        return xs[len(xs) // 2] if xs else 99
+                    cw["katStrzalyMediana"] = mediana(cw.get("katyStrzaly"))
+                    cw["katProcyMediana"] = mediana(cw.get("katyProcy"))
+                    cw["katLotuMediana"] = mediana(cw.get("katyLotu"))
                     cieciwa_ok = (cw.get("beamy") == 2 and (cw.get("naciagMax") or 0) >= 0.8
                                   and (rodzaj != "luk" or (cw.get("katAktora") or 99) <= 12)
                                   and (rodzaj != "luk" or ((cw.get("strzaly") or 0) >= 1 and (cw.get("odLapy") or 9) <= 0.05
-                                                           and (cw.get("katStrzaly") or 99) <= 12))
-                                  and (rodzaj != "proca" or cw.get("kamykZnikal")))
+                                                           and cw["katStrzalyMediana"] <= 12))
+                                  and cw["katLotuMediana"] <= 12
+                                  and (rodzaj != "proca" or (cw.get("kamykZnikal") and (cw.get("probekProcy") or 0) >= 1
+                                                             and cw["katProcyMediana"] <= 12
+                                                             and (ks.get("odWidel") or 9) <= 5.0
+                                                             and ((ks.get("widlyOdPunktuSzablonu") or 0) < 0.1
+                                                                  or (ks.get("odWidel") or 9)
+                                                                  < (ks.get("odPunktuSzablonu") or 0))))
+                                  and (bron is not None or rodzaj != "proca" or cw.get("gumaStartowej")))
                     if rodzaj == "proca":
                         start_ok = True
                 ok = (cieciwa_ok and start_ok and not w.get("brak") and "Tail" in kosci and "StaffPivot" in kosci

@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (łuk i proca, runda 2: mniej przenikania, kierunek do celu)
+- **Zmiany:** postawa łucznika v3 (prawa łapka trzyma cięciwę za prawym bokiem, łuk pochylony do celu i odchylony na zewnątrz), proca v3 (kieszonka za lewym bokiem, celuje do celu ≤ 6° dla 3 proc), pięść na tyle majdanu, drgnięcie cięciwy najwyżej 0,03 studa, kamyk startuje z widełek trzymanej procy, gumka za łapą także w procy startowej i Procy z Gałęzi (wgrana na nowo). Kontrola klatek liczy teraz powierzchnię z grubością cięciwy, strzały i lotek.
+- **Wynik:** najgorsze przenikanie prawej łapki z −0,23 do −0,04, lewej (proca) z −0,44 do 0,00, cięciwy z −0,09 do −0,05, strzały z −0,14 do −0,03; w koszulce progu +0,05 nie dało się osiągnąć (koszulka sięga 0,545 przed tułów, łapka 0,62). Play: strzały lecą 1–2,4° od kierunku na przeciwnika, kamyki 0–6,5°; strzała na cięciwie w większości próbek ok. 1°, w części ok. 40° przy mieszaniu ruchów (strzała ukrywana w takiej chwili). Raport r-20261203-163518-821e.
+- **Zostało:** Łuk Rechotka dotyka koszulki w klatkach obrotu (−0,09), cięciwa Rechotki ociera dolny brzeg głowy; klipy wspólne z łukiem i łuki legend poza kontrolą.
+- **Pliki:** `swiat/postacie/` (`kot_zwiadowca.py`, `chwyty.py`, `bronie_klas*`, wyniki), `swiat/stroje_proba/zrodla/`, `swiat/test_walki2/`.
+
 ## 2026-12-03 · Claude Code u Karola (9 tarcz nowych setów — modele)
 - **Tarcze Wojownika (Sonnet, modele bez wdrożenia):** Bagno — Koło Ratunkowe, Kapelusz Muchomora, Wielka Packa na Muchy, epicka Tarcza z Pancerza Kłodokłapa, legendarna Muszla Przypływu (świeci perła i woda); Dżungla — Parasol Plażowy, Plaster Ananasa, Koło Sterowe, legendarny Zwinięty Pancernik (świecą runy). Metoda gładka z ikon, 2,2–3,6 tys. trójkątów, chwyt w lewej łapie sprawdzony w spoczynku, chodzie i ataku z mieczem zestawu (margines ≥ +0,17). Plansza `swiat/postacie/wynik/bronie_gladkie/tarcze_plansza.jpg`. Skrzydło Smoka Burzy (Unique) zrobi Opus.
 - **Do wdrożenia:** Kot-Wojownik dziś nie nosi tarczy (tarcze to przedmioty OffHand z klocków dla dawnego modelu człowieka, blok = parada bronią). Trzeba pokazać tarczę na lewej łapie kota w przymierzalni, w świecie i w walce, dopisać wpisy do katalogu i puli kowala oraz ikony; w klipach z uniesioną lewą łapą (wiwat, unik, ciosy specjalne) tarcza dotyka policzka — do poprawy przy wdrożeniu. Premie, nazwy i ceny tarcz — do decyzji ludzi.

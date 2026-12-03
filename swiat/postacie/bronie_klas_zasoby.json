@@ -135,10 +135,36 @@
   "zwiad_proca_z_galezi": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_proca_z_galezi.glb",
-    "sha256": "4f896e398e715fb51eda24ee2a4b6b2cb06da1c524a891c9be0919a30aa4e2fb",
-    "czas": "2026-11-27 21:09",
-    "operacja": "d4bb5906-2b0e-4279-90a7-03c3e6efbf43",
-    "asset": "112623929537195",
+    "sha256": "1bfa5dc3f40df5f905d2c291aa5faf5db220a0374d8e3b6cc83c7d4f2dc6b534",
+    "czas": "2026-12-03 15:59",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_proca_z_galezi.glb",
+        "sha256": "4f896e398e715fb51eda24ee2a4b6b2cb06da1c524a891c9be0919a30aa4e2fb",
+        "czas": "2026-11-27 21:09",
+        "operacja": "d4bb5906-2b0e-4279-90a7-03c3e6efbf43",
+        "asset": "112623929537195",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/zwiad_proca_z_galezi",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            -0.019,
+            -0.428,
+            0.1585
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "f0d4ff39-c771-451c-9e51-b077547831e8",
+    "asset": "134011539674672",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/zwiad_proca_z_galezi",
@@ -147,7 +173,7 @@
       "pos": [
         -0.019,
         -0.428,
-        0.1585
+        0.0
       ],
       "rot": [
         0,
@@ -307,9 +333,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 9
+      "Y180": 1
     },
-    "sprawdzono": "2026-12-03 15:03"
+    "sprawdzono": "2026-12-03 16:00"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",

@@ -18,7 +18,8 @@
 	  • od sięgnięcia do puszczenia Naciag = punkt chwytu prawej łapy (RightGripAttachment): cięciwa jest V-ką do łapy,
 	    na niej strzała (od łapy przez punkt PociskLuk łuku — ta sama, która za chwilę poleci z Efekty3D),
 	  • od puszczenia: Naciag = Srodek + przesunięcie · e^(−TLUMIENIE·t) · cos(OMEGA·t) (t = czas klipu od puszczenia —
-	    zwalnia razem ze sceną), strzała znika (w tej chwili odtwarzacz wypuszcza pocisk z punktu PociskLuk),
+	    zwalnia razem ze sceną; przeskok przed spoczynek najwyżej PRZESKOK_MAX), strzała znika (w tej chwili odtwarzacz
+	    wypuszcza pocisk z punktu PociskLuk),
 	  • ramiona łuku uginają się: siatka uchwytu (MeshPart.Size) ściska się wzdłuż ramion o SCISK i pogłębia ku
 	    cięciwie o GLEBIA przy pełnym naciągu, a zaczepy cięciwy skalują się z nią (końce cięciwy zostają na końcach
 	    łęczyska).
@@ -64,6 +65,7 @@ C.RAMPA = 3 -- klatek
 C.TLUMIENIE = 25 -- 1/s (przeskok ok. −19% po 2 klatkach)
 C.OMEGA = 47 -- rad/s (półokres ok. 2 klatki)
 C.PRZESKOK = 0.4 -- przeskok przed spoczynek (ku majdanowi) słabszy: cięciwa nie wchodzi w pięść na łuku
+C.PRZESKOK_MAX = 0.03 -- studa: i najwyżej tyle przed spoczynek (runda 2: przy długim naciągu było do 0,15 — w pięść)
 C.SCISK = 0.05 -- ugięcie przy pełnym naciągu: ułamek wysokości łuku (końce bliżej siebie)
 C.GLEBIA = 0.15 -- i ułamek głębokości (końce ku cięciwie)
 -- strzała na cięciwie: jak Efekty3D Pocisk.strzala_zwykla (zwykły atak) i Pocisk.strzala (Zatruta strzała)
@@ -255,6 +257,18 @@ local function torLuku(klipy, R)
 	return naj
 end
 
+-- łączna waga innych torów (przejście do trafienia / uniku w czasie naciągu): próba Play 3.12 (runda 2) widziała
+-- strzałę na cięciwie 34–42° od celu w części próbek, gdy poza była mieszana — wtedy strzały nie pokazujemy
+local function wagaInnych(klipy, tor): number
+	local w = 0
+	for _, t in (klipy and klipy.tory) or {} do
+		if t ~= tor then
+			w += t.waga
+		end
+	end
+	return w
+end
+
 function Obiekt:punktLapy(): Vector3
 	local z = self.zaczepReki
 	if z and z.Parent then
@@ -293,7 +307,7 @@ function Obiekt:krok()
 					self.naciagMax = od
 					self.model:SetAttribute("CieciwaNaciagMax", math.floor(od * 100 + 0.5) / 100)
 				end
-				if R.strzala and tor.waga >= 0.99 and not schowany then
+				if R.strzala and tor.waga >= 0.99 and wagaInnych(self.aktor.klipy, tor) < 0.05 and not schowany then
 					-- strzała od łapy przez punkt PociskLuk łuku (0,5 studa przed chwytem, tam startuje pocisk)
 					local nock = cf:PointToWorldSpace(naciag)
 					local cel = self.aktor.punkt and self.aktor:punkt("Pocisk")
@@ -308,7 +322,12 @@ function Obiekt:krok()
 			end
 		elseif tPo and self.d0 then
 			wypuszczony = true
-			naciag = self.S + self.d0 * (drganie(tPo) * tor.waga)
+			local v = drganie(tPo)
+			local d = self.d0 * (v * tor.waga)
+			if v < 0 and d.Magnitude > C.PRZESKOK_MAX then
+				d = d.Unit * C.PRZESKOK_MAX -- przeskok przed spoczynek najwyżej PRZESKOK_MAX (pięść na łuku)
+			end
+			naciag = self.S + d
 			if tPo > 0.6 then
 				self.d0 = nil
 			end

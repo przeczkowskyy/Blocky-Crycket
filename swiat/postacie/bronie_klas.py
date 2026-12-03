@@ -399,15 +399,22 @@ def proca_z_galezi():
                     (gr + 0.05, 0.05, gr + 0.05), "guma", "polysk", rot=rot, segm=6, faza=0.0)
         konce.append([p0[i] + (kon[i] - p0[i]) * 0.82 for i in range(3)])
     sk = (0.0, 0.86, 0.32)                                              # skórka z kamykiem przed licem
-    for i, k in enumerate(konce):
-        k = (k[0], k[1], 0.1)
-        _pret(a, "Guma %d" % i, k, sk, 0.05, "guma", "polysk", ksztalt="blok", glab=0.04)
-    a.blok("Sakiewka", sk, (0.3, 0.17, 0.1), "skora_ciemna", "matowy", faza=0.03)
-    a.blok("Sakiewka szew", (0.0, sk[1], sk[2] - 0.055), (0.32, 0.04, 0.03), "skora", "matowy", faza=0.0)
-    a.kula("Kamyk", (0.0, sk[1] + 0.01, sk[2] + 0.07), (0.17, 0.15, 0.15), "kamien", "matowy", segm=6)
-    a.blok("Kamyk blask", (-0.03, sk[1] + 0.05, sk[2] + 0.135), (0.05, 0.03, 0.02), "kamien_jasny", "matowy",
-           faza=0.0)
+    # gumki, sakiewka i kamyk poza siatką (3.12.2026, jak Proca z Wyrzuconego Drewna — Karol: „proca ma być
+    # skierowana do przeciwnika”): w grze dwa Beam od ramion widełek do kieszonki, a kieszonka z kamykiem jedzie
+    # w walce za lewą łapą (swiat/test_walki2/zrodla/CieciwaLuku.luau)
+    _guma(a, [(k[0], k[1], 0.1) for k in konce], sk, 0.05, "guma", (0.3, 0.17, 0.1), "skora_ciemna", 0.17, "kamien")
     return a
+
+
+def _guma(a, konce, kieszonka, gr, ton, rozmiar_kieszonki, ton_kieszonki, kamyk, ton_kamyka):
+    """Gumka procy (końce przy ramionach widełek: konce[0] — lewe ramię, konce[1] — prawe, kieszonka w spoczynku)
+    — zapis w CIECIWY (rodzaj „proca”, jak bronie_gladkie.guma_z_opisu) zamiast brył w siatce."""
+    CIECIWY[a.id] = {"rodzaj": "proca", "gora": [round(v, 4) for v in konce[0]],
+                     "dol": [round(v, 4) for v in konce[1]], "srodek": [round(v, 4) for v in kieszonka],
+                     "promien": round(gr / 2.0, 4), "kolor": PALETA[ton], "swieci": False,
+                     "kieszonka": {"rozmiar": list(rozmiar_kieszonki), "kolor": PALETA[ton_kieszonki]},
+                     "kamyk": {"rozmiar": kamyk, "kolor": PALETA[ton_kamyka]},
+                     "zrodlo": "swiat/postacie/bronie_klas.py (_guma): poza siatką GLB"}
 
 
 # --------------------------------------------------------------------------- ZWIADOWCA 2. Łuk z Wieszaka

@@ -69,6 +69,44 @@ i gotowy skrypt prób w Studio — patrz „Etap 10 — dziennik v3 i pomijanie 
   --kontrola --bron kot_rycerz_targowy_miecz`.
 - **Próba w Play:** `testy/proba_broni_play.py` (7 walk: kij, trzy rodzaje mieczy, proca, łuk, proca od kowala).
 
+## Łuk i proca bez przenikania, kierunek do celu — postawa v3 (3.12.2026, runda 2, propozycja)
+
+Karol 3.12: „Łuk może być za blisko ciała i jak będzie, to będzie bug”, „Proca ma być skierowana do przeciwnika”.
+- **Kontrola klatek:** `python -B swiat/test_walki2/cieciwa.py --kontrola` → `swiat/postacie/wynik/kot_zwiadowca/
+  cieciwa/kontrola.txt`: każda klatka `idle_luk`, `chod_luk`, `atak_luk`, `strzal_luk`, `atak_proca`, `strzal`, gołe ciało
+  i kot rasy w koszulce (człowiek), 9 łuków i 3 proce; odstęp POWIERZCHNI od powierzchni (cięciwa z grubością Beam,
+  strzała 0,1 z lotkami-krzyżem 0,3, gumka, kieszonka-elipsoida, siatka broni, łapy), w każdej fazie (przed, rampa,
+  sięga, naciąg, puszczenie, drgnięcie, powrót). Wyjątki z założenia: łapa na cięciwie / kieszonce (do klatki puszczenia
+  włącznie) i jej przedramię ≤ 0,3 od naciągu, pięść na łuku dla drzewca, lotki przy łapie na cięciwie. Wymóg ≥ 0,05.
+- **Postawa łucznika v3** (`kot_zwiadowca.py`: `LUK_V3`, `luk_v3`, `prawa_na_cieciwie`, `LUK_V3_*`): nock (łapka na
+  cięciwie) ZA prawym bokiem tułowia, dłuższy naciąg, łapka palcami od piersi; łuk pochylony górą do celu i odchylony
+  górą na zewnątrz; liczby z przeszukania pozy naciągu (oba ciała, 9 łuków) i strojenia póz pośrednich kontrolą klatek.
+- **Proca v3** (`PROCA_V3`, `PROCA_V3_*`): kieszonka w lewej łapce za lewym bokiem, widełki przed piersią; kierunek
+  kieszonka → środek widełek dla każdej z 3 proc ≤ 6° od celu; proca stoi w miejscu strzału 2 klatki przed sięgnięciem
+  gumki (`atak_proca` czasy[2] = 5, `strzal` = 7).
+- **Pięść obejmuje tył majdanu** (`chwyty.py` „luk”: pos (0, 0,08, 0)): cięciwa w spoczynku była 0,005 od łapki
+  w koszulce (Łuk Tropiciela). Przeskok cięciwy po puszczeniu najwyżej `PRZESKOK_MAX` = 0,03 studa przed spoczynek
+  (`cieciwa.py`, `CieciwaLuku.luau`) — dawniej do 0,15, w pięść.
+- **Gumka procy startowej** (`Aktorzy.luau`, `gumaProcyStartowej`): w walce bryły „Guma 0/1”, „Skorka”, „Kamyk” procy
+  startowej (szablon albo model ze świata `BronStartowa_Weapon_Scout_Kot` — bryły rozpoznane po miejscu względem bryły
+  szablonu) znikają, a w ich miejsce zaczepy `Guma_*`, dwa Beam i kieszonka z kamykiem jak u procy od kowala; atrybut
+  modelu `GumaProcyStartowej`. Plików Pawła (`bronie_startowe.py`, `WyborKlasyModele`) nie zmieniono.
+- **Proca z Gałęzi** (`bronie_klas.py` `_guma`): gumki, sakiewka i kamyk poza siatką (wpis `CIECIWY`, rodzaj „proca”),
+  nowy zasób Model wgrany i wstawiony do `BronieKlas` (zaczepy `Guma_*`).
+- **Kamyk startuje z widełek trzymanej procy** (`Aktor:punkt("Pocisk")`: środek `Guma_Gora`/`Guma_Dol`), nie z punktu
+  procy startowej szablonu.
+- **Próba Play** `testy/proba_broni_play.py --partia lucznik` (L1–L7 + konsola): kąt strzały na cięciwie i kieszonki
+  w lewej łapce względem przodu aktora i kierunku na przeciwnika, pierwszy odcinek lotu pocisku względem kierunku na
+  przeciwnika (≤ 12°), start kamyka przy widełkach, gumka procy startowej.
+- Testy: `testy/test_aktorow.py` (uruchamiać osobno od `test_strojow.py`; `zbuduj` importowany pod nazwą pakietu).
+- **Wynik (najgorsza klatka z obu ciał, ta sama miara przed i po):** prawa łapka −0,23 → −0,04 (w naciągu +0,01),
+  lewa łapka przy procy −0,44 → 0,00, cięciwa −0,09 → −0,05, strzała z lotkami −0,14 → −0,03 (w naciągu 0,00), siatka
+  łuku −0,09 → −0,09 (Łuk Rechotka w koszulce w klatce obrotu 27; w naciągu −0,02), gumka −0,11 → +0,02, kieszonka
+  −0,10 → 0,00, siatka procy −0,03 → −0,02, kierunek kieszonki 13° → ≤ 6°. **Wymogu 0,05 nie osiągnięto** w koszulce:
+  przeszukanie pozy naciągu (oba ciała, 9 łuków) daje najwyżej ok. 0,00 — koszulka sięga 0,545 przed środek tułowia,
+  łapki i przedramiona mają 0,42 grubości, a zasięg łapki to 0,62. Na gołym ciele zostają: łuk w chodzie przy kępce
+  głowy (−0,02, Łuk Tropiciela, klip chodu bez zmian) i oś strzały przy przedramieniu łapki na cięciwie (0,00).
+
 ## Cięciwa łuku i gumka procy za łapą, postawa v2 (3.12.2026 — po uwagach Karola, propozycja)
 
 Karol po filmie postawy łucznika: „broń nie ma fizyki… cięciwa się nie napręża… kot trzyma łuk w jednej ręce”, potem:

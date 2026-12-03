@@ -89,7 +89,7 @@
    "zaczep": "LeftGripAttachment",
    "pos": [
     0.0,
-    0.0,
+    0.08,
     0.0
    ],
    "rot": [
@@ -205,12 +205,12 @@
   "luk": {
    "lapa": "lewa",
    "zaczep_standardowy": "LeftGripAttachment",
-   "opis": "łuk: pięść lewej łapy na majdanie (środek chwytu w środku łapki), ramiona łuku prostopadle do przedramienia, lico od wnętrza łapki — przy łapie wyciągniętej do celu łuk stoi pionowo",
+   "opis": "łuk: pięść lewej łapy na majdanie (pięść obejmuje tył majdanu, środek chwytu 0,08 przed środkiem łapki), ramiona łuku prostopadle do przedramienia, lico od wnętrza łapki — przy łapie wyciągniętej do celu łuk stoi pionowo",
    "kot": {
     "zaczep": "LeftGripAttachment",
     "pos": [
      0.0,
-     0.0,
+     0.08,
      0.0
     ],
     "rot": [
@@ -741,7 +741,7 @@
       "do_klatki": 33,
       "pos": [
        -0.08,
-       -0.1881,
+       0.1287,
        0.0
       ],
       "rot": [
@@ -752,16 +752,16 @@
      },
      "fbx": "wynik/bronie_klas/przedmioty/zwiad_proca_z_galezi.fbx",
      "glb": "wynik/bronie_klas/przedmioty/zwiad_proca_z_galezi.glb",
-     "trojkaty": 364,
+     "trojkaty": 248,
      "attachment_pos": [
       0.0189,
       -0.4278,
-      -0.1584
+      0.0
      ],
      "wymiary": [
       1.038,
       1.766,
-      0.613
+      0.297
      ]
     }
    ],
@@ -769,7 +769,7 @@
    "ikona": "rbxassetid://88443827869989",
    "ikona_klucz": "ItemBranchSlingshot",
    "roblox": {
-    "model": "rbxassetid://112623929537195",
+    "model": "rbxassetid://134011539674672",
     "moderacja": "Approved",
     "akcesorium": "ReplicatedStorage/BronieKlas/zwiad_proca_z_galezi",
     "zaczep_w_handle": {
@@ -777,7 +777,7 @@
      "pos": [
       -0.019,
       -0.428,
-      0.1585
+      0.0
      ],
      "rot": [
       0,
@@ -808,7 +808,7 @@
      "zaczep": "LeftGripAttachment",
      "pos": [
       0.0,
-      0.0,
+      0.08,
       0.0
      ],
      "rot": [
@@ -823,9 +823,9 @@
       "od_klatki": 20,
       "do_klatki": 32,
       "pos": [
-       0.3514,
-       -0.0684,
-       0.0614
+       0.3659,
+       0.0088,
+       0.064
       ],
       "rot": [
        78.162,
@@ -852,7 +852,7 @@
    "ikona": "rbxassetid://95890663840529",
    "ikona_klucz": "ItemHangerBow",
    "roblox": {
-    "model": "rbxassetid://94227783025221",
+    "model": "rbxassetid://106974450608232",
     "moderacja": "Approved",
     "akcesorium": "ReplicatedStorage/BronieKlas/zwiad_luk_z_wieszaka",
     "zaczep_w_handle": {
@@ -1057,7 +1057,7 @@
      "zaczep": "LeftGripAttachment",
      "pos": [
       0.0,
-      0.0,
+      0.08,
       0.0
      ],
      "rot": [
@@ -1072,9 +1072,9 @@
       "od_klatki": 20,
       "do_klatki": 32,
       "pos": [
-       0.2975,
-       -0.0579,
-       0.052
+       0.312,
+       0.0193,
+       0.0546
       ],
       "rot": [
        16.007,
@@ -1101,7 +1101,7 @@
    "ikona": "rbxassetid://110256058556217",
    "ikona_klucz": "ItemTrackerBow",
    "roblox": {
-    "model": "rbxassetid://113928002303156",
+    "model": "rbxassetid://107886180301008",
     "moderacja": "Approved",
     "akcesorium": "ReplicatedStorage/BronieKlas/zwiad_luk_tropiciela",
     "zaczep_w_handle": {

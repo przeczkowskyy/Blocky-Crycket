@@ -1,235 +1,757 @@
-Cięciwa łuku i gumka procy — najmniejszy odstęp od ciała w każdej fazie (3.12.2026, swiat/test_walki2/cieciwa.py; ujemny = wchodzi)
-
-== Cięciwa (oba odcinki) i strzała na cięciwie, 9 łuków gry, atak_luk i strzal_luk, każda klatka
-bagno_luk_rechotka     atak_luk   drgniecie  cieciwa  +0.095 Futro tulow/UpperTorso kl.21
-bagno_luk_rechotka     atak_luk   naciag     cieciwa  +0.022 Glowa/Head kl.15
-bagno_luk_rechotka     atak_luk   naciag     kat      +5.800  kl.15
-bagno_luk_rechotka     atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
-bagno_luk_rechotka     atak_luk   powrot     cieciwa  +0.127 Glowa/Head kl.30
-bagno_luk_rechotka     atak_luk   przed      cieciwa  +0.099 Brzuszek/UpperTorso kl.4
-bagno_luk_rechotka     atak_luk   puszczenie cieciwa  +0.044 Futro tulow/UpperTorso kl.19
-bagno_luk_rechotka     atak_luk   rampa      cieciwa  +0.060 Glowa/Head kl.7
-bagno_luk_rechotka     atak_luk   siega      cieciwa  +0.027 Glowa/Head kl.11
-bagno_luk_rechotka     atak_luk   siega      kat      +4.900  kl.11
-bagno_luk_rechotka     atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
-bagno_luk_rechotka     strzal_luk drgniecie  cieciwa  +0.068 Futro tulow/UpperTorso kl.30
-bagno_luk_rechotka     strzal_luk naciag     cieciwa  +0.022 Glowa/Head kl.24
-bagno_luk_rechotka     strzal_luk naciag     kat      +5.900  kl.19
-bagno_luk_rechotka     strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
-bagno_luk_rechotka     strzal_luk powrot     cieciwa  +0.096 Brzuszek dol/LowerTorso kl.38
-bagno_luk_rechotka     strzal_luk przed      cieciwa  +0.096 Brzuszek dol/LowerTorso kl.4
-bagno_luk_rechotka     strzal_luk puszczenie cieciwa  +0.040 Futro tulow/UpperTorso kl.28
-bagno_luk_rechotka     strzal_luk rampa      cieciwa  +0.061 Glowa/Head kl.10
-bagno_luk_rechotka     strzal_luk siega      cieciwa  +0.027 Glowa/Head kl.16
-bagno_luk_rechotka     strzal_luk siega      kat      +4.900  kl.15
-bagno_luk_rechotka     strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
-bagno_luk_wazki        atak_luk   drgniecie  cieciwa  +0.083 Futro przedramie/LeftLowerArm kl.24
-bagno_luk_wazki        atak_luk   naciag     cieciwa  +0.052 Brzuszek/UpperTorso kl.15
-bagno_luk_wazki        atak_luk   naciag     kat      +5.800  kl.15
-bagno_luk_wazki        atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
-bagno_luk_wazki        atak_luk   powrot     cieciwa  +0.123 Futro biodra/LowerTorso kl.27
-bagno_luk_wazki        atak_luk   przed      cieciwa  +0.085 Futro przedramie/LeftLowerArm kl.3
-bagno_luk_wazki        atak_luk   puszczenie cieciwa  +0.036 Futro przedramie/LeftLowerArm kl.20
-bagno_luk_wazki        atak_luk   rampa      cieciwa  +0.063 Brzuszek/UpperTorso kl.7
-bagno_luk_wazki        atak_luk   siega      cieciwa  +0.055 Brzuszek/UpperTorso kl.11
-bagno_luk_wazki        atak_luk   siega      kat      +4.900  kl.11
-bagno_luk_wazki        atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
-bagno_luk_wazki        strzal_luk drgniecie  cieciwa  +0.079 Futro tulow/UpperTorso kl.30
-bagno_luk_wazki        strzal_luk naciag     cieciwa  +0.052 Brzuszek/UpperTorso kl.24
-bagno_luk_wazki        strzal_luk naciag     kat      +5.900  kl.19
-bagno_luk_wazki        strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
-bagno_luk_wazki        strzal_luk powrot     cieciwa  +0.085 Futro przedramie/LeftLowerArm kl.36
-bagno_luk_wazki        strzal_luk przed      cieciwa  +0.085 Futro przedramie/LeftLowerArm kl.5
-bagno_luk_wazki        strzal_luk puszczenie cieciwa  +0.040 Futro tulow/UpperTorso kl.27
-bagno_luk_wazki        strzal_luk rampa      cieciwa  +0.064 Brzuszek/UpperTorso kl.10
-bagno_luk_wazki        strzal_luk siega      cieciwa  +0.055 Brzuszek/UpperTorso kl.16
-bagno_luk_wazki        strzal_luk siega      kat      +4.900  kl.15
-bagno_luk_wazki        strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
-bagno_trzcinowy_luk    atak_luk   drgniecie  cieciwa  +0.104 Futro tulow/UpperTorso kl.21
-bagno_trzcinowy_luk    atak_luk   naciag     cieciwa  +0.052 Brzuszek/UpperTorso kl.14
-bagno_trzcinowy_luk    atak_luk   naciag     kat      +5.800  kl.15
-bagno_trzcinowy_luk    atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
-bagno_trzcinowy_luk    atak_luk   powrot     cieciwa  +0.133 Futro biodra/LowerTorso kl.27
-bagno_trzcinowy_luk    atak_luk   przed      cieciwa  +0.116 Futro przedramie/LeftLowerArm kl.3
-bagno_trzcinowy_luk    atak_luk   puszczenie cieciwa  +0.039 Futro tulow/UpperTorso kl.18
-bagno_trzcinowy_luk    atak_luk   rampa      cieciwa  +0.062 Brzuszek/UpperTorso kl.7
-bagno_trzcinowy_luk    atak_luk   siega      cieciwa  +0.055 Brzuszek/UpperTorso kl.11
-bagno_trzcinowy_luk    atak_luk   siega      kat      +4.900  kl.11
-bagno_trzcinowy_luk    atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
-bagno_trzcinowy_luk    strzal_luk drgniecie  cieciwa  +0.075 Futro tulow/UpperTorso kl.30
-bagno_trzcinowy_luk    strzal_luk naciag     cieciwa  +0.052 Brzuszek/UpperTorso kl.23
-bagno_trzcinowy_luk    strzal_luk naciag     kat      +5.900  kl.19
-bagno_trzcinowy_luk    strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
-bagno_trzcinowy_luk    strzal_luk powrot     cieciwa  +0.111 Futro biodra/LowerTorso kl.38
-bagno_trzcinowy_luk    strzal_luk przed      cieciwa  +0.111 Futro biodra/LowerTorso kl.4
-bagno_trzcinowy_luk    strzal_luk puszczenie cieciwa  +0.039 Futro tulow/UpperTorso kl.27
-bagno_trzcinowy_luk    strzal_luk rampa      cieciwa  +0.063 Brzuszek/UpperTorso kl.10
-bagno_trzcinowy_luk    strzal_luk siega      cieciwa  +0.054 Brzuszek/UpperTorso kl.16
-bagno_trzcinowy_luk    strzal_luk siega      kat      +4.900  kl.15
-bagno_trzcinowy_luk    strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
-dzungla_bananowy_luk   atak_luk   drgniecie  cieciwa  +0.098 Brzuszek/UpperTorso kl.22
-dzungla_bananowy_luk   atak_luk   naciag     cieciwa  +0.052 Brzuszek/UpperTorso kl.15
-dzungla_bananowy_luk   atak_luk   naciag     kat      +5.800  kl.15
-dzungla_bananowy_luk   atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
-dzungla_bananowy_luk   atak_luk   powrot     cieciwa  +0.142 Brzuszek/UpperTorso kl.27
-dzungla_bananowy_luk   atak_luk   przed      cieciwa  +0.098 Brzuszek/UpperTorso kl.3
-dzungla_bananowy_luk   atak_luk   puszczenie cieciwa  +0.043 Futro tulow/UpperTorso kl.19
-dzungla_bananowy_luk   atak_luk   rampa      cieciwa  +0.062 Brzuszek/UpperTorso kl.7
-dzungla_bananowy_luk   atak_luk   siega      cieciwa  +0.055 Brzuszek/UpperTorso kl.11
-dzungla_bananowy_luk   atak_luk   siega      kat      +4.900  kl.11
-dzungla_bananowy_luk   atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
-dzungla_bananowy_luk   strzal_luk drgniecie  cieciwa  +0.069 Futro tulow/UpperTorso kl.30
-dzungla_bananowy_luk   strzal_luk naciag     cieciwa  +0.052 Brzuszek/UpperTorso kl.24
-dzungla_bananowy_luk   strzal_luk naciag     kat      +5.900  kl.19
-dzungla_bananowy_luk   strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
-dzungla_bananowy_luk   strzal_luk powrot     cieciwa  +0.098 Brzuszek/UpperTorso kl.36
-dzungla_bananowy_luk   strzal_luk przed      cieciwa  +0.098 Brzuszek/UpperTorso kl.5
-dzungla_bananowy_luk   strzal_luk puszczenie cieciwa  +0.038 Futro tulow/UpperTorso kl.28
-dzungla_bananowy_luk   strzal_luk rampa      cieciwa  +0.063 Brzuszek/UpperTorso kl.10
-dzungla_bananowy_luk   strzal_luk siega      cieciwa  +0.055 Brzuszek/UpperTorso kl.16
-dzungla_bananowy_luk   strzal_luk siega      kat      +4.900  kl.15
-dzungla_bananowy_luk   strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
-dzungla_luk_jaguara    atak_luk   drgniecie  cieciwa  +0.011 Futro przedramie/LeftLowerArm kl.24
-dzungla_luk_jaguara    atak_luk   naciag     cieciwa  +0.053 Brzuszek/UpperTorso kl.15
-dzungla_luk_jaguara    atak_luk   naciag     kat      +5.800  kl.15
-dzungla_luk_jaguara    atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
-dzungla_luk_jaguara    atak_luk   powrot     cieciwa  +0.072 Lapka/LeftHand kl.27
-dzungla_luk_jaguara    atak_luk   przed      cieciwa  +0.014 Futro przedramie/LeftLowerArm kl.4
-dzungla_luk_jaguara    atak_luk   puszczenie cieciwa  -0.019 Lapka/LeftHand kl.20
-dzungla_luk_jaguara    atak_luk   rampa      cieciwa  +0.014 Futro przedramie/LeftLowerArm kl.5
-dzungla_luk_jaguara    atak_luk   siega      cieciwa  +0.056 Brzuszek/UpperTorso kl.11
-dzungla_luk_jaguara    atak_luk   siega      kat      +4.900  kl.11
-dzungla_luk_jaguara    atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
-dzungla_luk_jaguara    strzal_luk drgniecie  cieciwa  +0.011 Futro przedramie/LeftLowerArm kl.33
-dzungla_luk_jaguara    strzal_luk naciag     cieciwa  +0.053 Brzuszek/UpperTorso kl.24
-dzungla_luk_jaguara    strzal_luk naciag     kat      +5.900  kl.19
-dzungla_luk_jaguara    strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
-dzungla_luk_jaguara    strzal_luk powrot     cieciwa  +0.014 Futro przedramie/LeftLowerArm kl.37
-dzungla_luk_jaguara    strzal_luk przed      cieciwa  +0.014 Futro przedramie/LeftLowerArm kl.7
-dzungla_luk_jaguara    strzal_luk puszczenie cieciwa  -0.019 Lapka/LeftHand kl.29
-dzungla_luk_jaguara    strzal_luk rampa      cieciwa  +0.014 Futro przedramie/LeftLowerArm kl.8
-dzungla_luk_jaguara    strzal_luk siega      cieciwa  +0.056 Brzuszek/UpperTorso kl.16
-dzungla_luk_jaguara    strzal_luk siega      kat      +4.900  kl.15
-dzungla_luk_jaguara    strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
-dzungla_luk_z_mapa     atak_luk   drgniecie  cieciwa  +0.013 Futro przedramie/LeftLowerArm kl.24
-dzungla_luk_z_mapa     atak_luk   naciag     cieciwa  +0.053 Brzuszek/UpperTorso kl.15
-dzungla_luk_z_mapa     atak_luk   naciag     kat      +5.800  kl.15
-dzungla_luk_z_mapa     atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
-dzungla_luk_z_mapa     atak_luk   powrot     cieciwa  +0.075 Lapka/LeftHand kl.27
-dzungla_luk_z_mapa     atak_luk   przed      cieciwa  +0.015 Futro przedramie/LeftLowerArm kl.4
-dzungla_luk_z_mapa     atak_luk   puszczenie cieciwa  -0.014 Lapka/LeftHand kl.20
-dzungla_luk_z_mapa     atak_luk   rampa      cieciwa  +0.015 Futro przedramie/LeftLowerArm kl.5
-dzungla_luk_z_mapa     atak_luk   siega      cieciwa  +0.056 Brzuszek/UpperTorso kl.11
-dzungla_luk_z_mapa     atak_luk   siega      kat      +4.900  kl.11
-dzungla_luk_z_mapa     atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
-dzungla_luk_z_mapa     strzal_luk drgniecie  cieciwa  +0.013 Futro przedramie/LeftLowerArm kl.33
-dzungla_luk_z_mapa     strzal_luk naciag     cieciwa  +0.053 Brzuszek/UpperTorso kl.24
-dzungla_luk_z_mapa     strzal_luk naciag     kat      +5.900  kl.19
-dzungla_luk_z_mapa     strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
-dzungla_luk_z_mapa     strzal_luk powrot     cieciwa  +0.015 Futro przedramie/LeftLowerArm kl.37
-dzungla_luk_z_mapa     strzal_luk przed      cieciwa  +0.015 Futro przedramie/LeftLowerArm kl.7
-dzungla_luk_z_mapa     strzal_luk puszczenie cieciwa  -0.014 Lapka/LeftHand kl.29
-dzungla_luk_z_mapa     strzal_luk rampa      cieciwa  +0.015 Futro przedramie/LeftLowerArm kl.8
-dzungla_luk_z_mapa     strzal_luk siega      cieciwa  +0.056 Brzuszek/UpperTorso kl.16
-dzungla_luk_z_mapa     strzal_luk siega      kat      +4.900  kl.15
-dzungla_luk_z_mapa     strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
-dzungla_teczowy_luk    atak_luk   drgniecie  cieciwa  +0.031 Futro przedramie/LeftLowerArm kl.24
-dzungla_teczowy_luk    atak_luk   naciag     cieciwa  +0.052 Brzuszek/UpperTorso kl.15
-dzungla_teczowy_luk    atak_luk   naciag     kat      +5.800  kl.15
-dzungla_teczowy_luk    atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
-dzungla_teczowy_luk    atak_luk   powrot     cieciwa  +0.081 Futro biodra/LowerTorso kl.29
-dzungla_teczowy_luk    atak_luk   przed      cieciwa  +0.034 Futro przedramie/LeftLowerArm kl.4
-dzungla_teczowy_luk    atak_luk   puszczenie cieciwa  -0.001 Futro przedramie/LeftLowerArm kl.20
-dzungla_teczowy_luk    atak_luk   rampa      cieciwa  +0.034 Futro przedramie/LeftLowerArm kl.5
-dzungla_teczowy_luk    atak_luk   siega      cieciwa  +0.056 Brzuszek/UpperTorso kl.11
-dzungla_teczowy_luk    atak_luk   siega      kat      +4.900  kl.11
-dzungla_teczowy_luk    atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
-dzungla_teczowy_luk    strzal_luk drgniecie  cieciwa  +0.031 Futro przedramie/LeftLowerArm kl.33
-dzungla_teczowy_luk    strzal_luk naciag     cieciwa  +0.052 Brzuszek/UpperTorso kl.21
-dzungla_teczowy_luk    strzal_luk naciag     kat      +5.900  kl.19
-dzungla_teczowy_luk    strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
-dzungla_teczowy_luk    strzal_luk powrot     cieciwa  +0.034 Futro przedramie/LeftLowerArm kl.37
-dzungla_teczowy_luk    strzal_luk przed      cieciwa  +0.034 Futro przedramie/LeftLowerArm kl.7
-dzungla_teczowy_luk    strzal_luk puszczenie cieciwa  -0.010 Futro przedramie/LeftLowerArm kl.29
-dzungla_teczowy_luk    strzal_luk rampa      cieciwa  +0.034 Futro przedramie/LeftLowerArm kl.8
-dzungla_teczowy_luk    strzal_luk siega      cieciwa  +0.055 Brzuszek/UpperTorso kl.16
-dzungla_teczowy_luk    strzal_luk siega      kat      +4.900  kl.15
-dzungla_teczowy_luk    strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
-zwiad_luk_tropiciela   atak_luk   drgniecie  cieciwa  +0.011 Futro przedramie/LeftLowerArm kl.21
-zwiad_luk_tropiciela   atak_luk   naciag     cieciwa  +0.054 Brzuszek/UpperTorso kl.15
-zwiad_luk_tropiciela   atak_luk   naciag     kat      +5.800  kl.15
-zwiad_luk_tropiciela   atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
-zwiad_luk_tropiciela   atak_luk   powrot     cieciwa  +0.042 Lapka/LeftHand kl.28
-zwiad_luk_tropiciela   atak_luk   przed      cieciwa  +0.011 Futro przedramie/LeftLowerArm kl.3
-zwiad_luk_tropiciela   atak_luk   puszczenie cieciwa  -0.052 Lapka/LeftHand kl.20
-zwiad_luk_tropiciela   atak_luk   rampa      cieciwa  +0.011 Futro przedramie/LeftLowerArm kl.5
-zwiad_luk_tropiciela   atak_luk   siega      cieciwa  +0.057 Brzuszek/UpperTorso kl.11
-zwiad_luk_tropiciela   atak_luk   siega      kat      +4.900  kl.11
-zwiad_luk_tropiciela   atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
-zwiad_luk_tropiciela   strzal_luk drgniecie  cieciwa  -0.000 Futro przedramie/LeftLowerArm kl.30
-zwiad_luk_tropiciela   strzal_luk naciag     cieciwa  +0.054 Brzuszek/UpperTorso kl.24
-zwiad_luk_tropiciela   strzal_luk naciag     kat      +5.900  kl.19
-zwiad_luk_tropiciela   strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
-zwiad_luk_tropiciela   strzal_luk powrot     cieciwa  +0.011 Futro przedramie/LeftLowerArm kl.36
-zwiad_luk_tropiciela   strzal_luk przed      cieciwa  +0.011 Futro przedramie/LeftLowerArm kl.5
-zwiad_luk_tropiciela   strzal_luk puszczenie cieciwa  -0.052 Lapka/LeftHand kl.29
-zwiad_luk_tropiciela   strzal_luk rampa      cieciwa  +0.011 Futro przedramie/LeftLowerArm kl.8
-zwiad_luk_tropiciela   strzal_luk siega      cieciwa  +0.056 Brzuszek/UpperTorso kl.16
-zwiad_luk_tropiciela   strzal_luk siega      kat      +4.900  kl.15
-zwiad_luk_tropiciela   strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
-zwiad_luk_z_wieszaka   atak_luk   drgniecie  cieciwa  +0.050 Futro przedramie/LeftLowerArm kl.24
-zwiad_luk_z_wieszaka   atak_luk   naciag     cieciwa  +0.053 Brzuszek/UpperTorso kl.14
-zwiad_luk_z_wieszaka   atak_luk   naciag     kat      +5.800  kl.15
-zwiad_luk_z_wieszaka   atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
-zwiad_luk_z_wieszaka   atak_luk   powrot     cieciwa  +0.109 Futro biodra/LowerTorso kl.29
-zwiad_luk_z_wieszaka   atak_luk   przed      cieciwa  +0.052 Futro przedramie/LeftLowerArm kl.3
-zwiad_luk_z_wieszaka   atak_luk   puszczenie cieciwa  +0.004 Futro przedramie/LeftLowerArm kl.20
-zwiad_luk_z_wieszaka   atak_luk   rampa      cieciwa  +0.052 Futro przedramie/LeftLowerArm kl.5
-zwiad_luk_z_wieszaka   atak_luk   siega      cieciwa  +0.056 Brzuszek/UpperTorso kl.11
-zwiad_luk_z_wieszaka   atak_luk   siega      kat      +4.900  kl.11
-zwiad_luk_z_wieszaka   atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
-zwiad_luk_z_wieszaka   strzal_luk drgniecie  cieciwa  +0.050 Futro przedramie/LeftLowerArm kl.33
-zwiad_luk_z_wieszaka   strzal_luk naciag     cieciwa  +0.053 Brzuszek/UpperTorso kl.23
-zwiad_luk_z_wieszaka   strzal_luk naciag     kat      +5.900  kl.19
-zwiad_luk_z_wieszaka   strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
-zwiad_luk_z_wieszaka   strzal_luk powrot     cieciwa  +0.052 Futro przedramie/LeftLowerArm kl.36
-zwiad_luk_z_wieszaka   strzal_luk przed      cieciwa  +0.052 Futro przedramie/LeftLowerArm kl.5
-zwiad_luk_z_wieszaka   strzal_luk puszczenie cieciwa  +0.009 Futro przedramie/LeftLowerArm kl.29
-zwiad_luk_z_wieszaka   strzal_luk rampa      cieciwa  +0.052 Futro przedramie/LeftLowerArm kl.8
-zwiad_luk_z_wieszaka   strzal_luk siega      cieciwa  +0.055 Brzuszek/UpperTorso kl.16
-zwiad_luk_z_wieszaka   strzal_luk siega      kat      +4.900  kl.15
-zwiad_luk_z_wieszaka   strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
-
-== Gumka procy (Proca z Wyrzuconego Drewna), atak_proca i strzal, każda klatka
-bagno_proca_z_drewna   atak_proca drgniecie  cieciwa  +0.255 Prega ramie/RightUpperArm kl.21
-bagno_proca_z_drewna   atak_proca naciag     cieciwa  +0.077 Glowa/Head kl.12
-bagno_proca_z_drewna   atak_proca naciag     kat      +6.900  kl.11
-bagno_proca_z_drewna   atak_proca powrot     cieciwa  +0.224 Kepka mala/Head kl.26
-bagno_proca_z_drewna   atak_proca przed      cieciwa  +0.224 Kepka mala/Head kl.1
-bagno_proca_z_drewna   atak_proca puszczenie cieciwa  +0.124 Glowa/Head kl.16
-bagno_proca_z_drewna   atak_proca rampa      cieciwa  -0.020 Glowa/Head kl.6
-bagno_proca_z_drewna   atak_proca siega      cieciwa  +0.026 Glowa/Head kl.7
-bagno_proca_z_drewna   atak_proca siega      kat      +6.700  kl.10
-bagno_proca_z_drewna   strzal     drgniecie  cieciwa  +0.238 Futro ramie/RightUpperArm kl.30
-bagno_proca_z_drewna   strzal     naciag     cieciwa  +0.076 Glowa/Head kl.24
-bagno_proca_z_drewna   strzal     naciag     kat      +8.200  kl.19
-bagno_proca_z_drewna   strzal     powrot     cieciwa  +0.221 Kepka mala/Head kl.40
-bagno_proca_z_drewna   strzal     przed      cieciwa  +0.224 Prega ramie/RightUpperArm kl.1
-bagno_proca_z_drewna   strzal     puszczenie cieciwa  +0.124 Glowa/Head kl.27
-bagno_proca_z_drewna   strzal     rampa      cieciwa  +0.005 Glowa/Head kl.9
-bagno_proca_z_drewna   strzal     siega      cieciwa  +0.026 Glowa/Head kl.10
-bagno_proca_z_drewna   strzal     siega      kat      +6.800  kl.15
-
-== Łuk (siatka) i łapy vs ciało — kot_zwiadowca.py --kontrola-luku
-kot_zwiadowca części: 130 kości: 23 klipy: idle 2.00 s, chod 0.67 s, idle_luk 2.00 s, chod_luk 0.67 s, wiwat 1.00 s, unik 0.93 s, trafienie 0.67 s, upadek 2.00 s, atak 0.67 s, uderzenie_z_gory 1.20 s, strzal 1.40 s, atak_proca 0.90 s, strzal_luk 1.40 s, atak_luk 1.00 s, atak_ciecie 0.67 s, skupienie 1.20 s, wiwat_luk 1.00 s, unik_luk 0.93 s, trafienie_luk 0.67 s, upadek_luk 2.00 s, uderzenie_z_gory_luk 1.20 s, skupienie_luk 1.20 s | błędy: 0
-chwile (s): {'atak': 0.267, 'uderzenie_z_gory': 0.733, 'strzal': 0.9, 'skupienie': 0.467, 'trafienie': 0.133, 'uderzenie_z_gory_luk': 0.733, 'skupienie_luk': 0.467, 'trafienie_luk': 0.133, 'atak_proca': 0.533, 'atak_luk': 0.6, 'strzal_luk': 0.9, 'atak_ciecie': 0.333}
-=== ciało: golas
-  idle_luk   łuk +0.01 zwiad_luk_tropiciela Kepka (Head) kl.42 | włosy/wąsy -0.02 | ziemia +0.48 | łapy +0.10 LeftLowerArm→Kepka mala (Head) kl.40 | łapy-włosy +0.42
-  chod_luk   łuk -0.03 dzungla_bananowy_luk Kepka mala (Head) kl.12 | włosy/wąsy -0.01 | ziemia +0.48 | łapy +0.11 LeftLowerArm→Futro tulow (UpperTorso) kl.13 | łapy-włosy +0.43
-  strzal_luk łuk -0.03 bagno_luk_rechotka Futro tulow (UpperTorso) kl.4 | włosy/wąsy -0.01 | ziemia +0.49 | łapy -0.17 RightLowerArm→Futro tulow (UpperTorso) kl.27 | łapy-włosy +0.31
-  atak_luk   łuk -0.02 bagno_luk_rechotka Futro tulow (UpperTorso) kl.27 | włosy/wąsy +0.01 | ziemia +0.49 | łapy -0.17 RightLowerArm→Futro tulow (UpperTorso) kl.18 | łapy-włosy +0.30
-=== ciało: czlowiek
-  idle_luk   łuk -0.02 dzungla_bananowy_luk Koszulka rabek (UpperTorso) kl.60 | włosy/wąsy -0.01 | ziemia +0.48 | łapy +0.07 LeftLowerArm→Koszulka (UpperTorso) kl.33 | łapy-włosy +0.49
-  chod_luk   łuk -0.04 dzungla_bananowy_luk Koszulka rabek (UpperTorso) kl.16 | włosy/wąsy -0.01 | ziemia +0.48 | łapy +0.06 LeftLowerArm→Koszulka (UpperTorso) kl.12 | łapy-włosy +0.46
-  strzal_luk łuk -0.09 bagno_luk_rechotka Koszulka (UpperTorso) kl.38 | włosy/wąsy +0.00 | ziemia +0.49 | łapy -0.23 RightLowerArm→Koszulka (UpperTorso) kl.27 | łapy-włosy +0.39
-  atak_luk   łuk -0.08 bagno_luk_rechotka Koszulka (UpperTorso) kl.27 | włosy/wąsy +0.02 | ziemia +0.49 | łapy -0.23 RightLowerArm→Koszulka (UpperTorso) kl.18 | łapy-włosy +0.39
+Łuk i proca Kota-Zwiadowcy — najmniejszy odstęp powierzchni w każdej fazie (swiat/test_walki2/cieciwa.py --kontrola; ciała: golas,czlowiek; ujemny = wchodzi; wymóg ≥ +0.05; kat = stopnie od kierunku do celu)
+lapy                   atak_luk   przed      lapa_lewa   +0.002 czlowiek kl.3   LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_luk   przed      lapa_prawa  -0.033 czlowiek kl.2   RightHand→Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_luk   przed      miekkie     +0.319 golas    kl.1   LeftLowerArm→Was L1/Head
+lapy                   atak_luk   rampa      lapa_lewa   +0.002 czlowiek kl.5   LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_luk   rampa      lapa_prawa  -0.029 czlowiek kl.7   RightLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_luk   rampa      miekkie     +9.000 golas    kl.5   LeftLowerArm→
+lapy                   atak_luk   siega      lapa_lewa   +0.002 czlowiek kl.8   LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_luk   siega      lapa_prawa  -0.017 czlowiek kl.8   RightLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_luk   siega      miekkie     +9.000 golas    kl.8   LeftLowerArm→
+lapy                   atak_luk   naciag     lapa_lewa   +0.002 czlowiek kl.12  LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_luk   naciag     lapa_prawa  +0.007 czlowiek kl.12  RightLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_luk   naciag     miekkie     +9.000 golas    kl.12  LeftLowerArm→
+lapy                   atak_luk   puszczenie lapa_lewa   +0.026 czlowiek kl.19  LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_luk   puszczenie lapa_prawa  +0.021 czlowiek kl.19  RightLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_luk   puszczenie miekkie     +0.953 golas    kl.18  LeftHand→Was P1/Head
+lapy                   atak_luk   drgniecie  lapa_lewa   +0.002 czlowiek kl.22  LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_luk   drgniecie  lapa_prawa  +0.064 czlowiek kl.20  RightLowerArm→Glowa/Head
+lapy                   atak_luk   drgniecie  miekkie     +0.957 golas    kl.20  LeftHand→Was P1/Head
+lapy                   atak_luk   powrot     lapa_lewa   +0.002 czlowiek kl.26  LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_luk   powrot     lapa_prawa  -0.039 czlowiek kl.27  RightHand→Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_luk   powrot     miekkie     +0.339 golas    kl.29  LeftLowerArm→Was L1/Head
+lapy                   atak_proca przed      lapa_lewa   +0.021 golas    kl.0   LeftLowerArm→Ogon zawijas/TailTip   <-- PONIŻEJ 0.05
+lapy                   atak_proca przed      lapa_prawa  +0.001 czlowiek kl.3   RightLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_proca przed      miekkie     +0.350 golas    kl.1   RightLowerArm→Was P1/Head
+lapy                   atak_proca rampa      lapa_lewa   +0.001 czlowiek kl.5   LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_proca rampa      lapa_prawa  +0.032 czlowiek kl.4   RightLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_proca rampa      miekkie     +0.414 golas    kl.6   RightLowerArm→Was L1/Head
+lapy                   atak_proca siega      lapa_lewa   +0.014 czlowiek kl.7   LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_proca siega      lapa_prawa  +0.068 czlowiek kl.7   RightLowerArm→Mordka/Head
+lapy                   atak_proca siega      miekkie     +0.414 golas    kl.10  RightLowerArm→Was L1/Head
+lapy                   atak_proca naciag     lapa_lewa   +0.053 czlowiek kl.15  LeftLowerArm→Koszulka/UpperTorso
+lapy                   atak_proca naciag     lapa_prawa  +0.068 czlowiek kl.11  RightLowerArm→Mordka/Head
+lapy                   atak_proca naciag     miekkie     +0.414 golas    kl.15  RightLowerArm→Was L1/Head
+lapy                   atak_proca puszczenie lapa_lewa   +0.081 czlowiek kl.16  LeftLowerArm→Koszulka/UpperTorso
+lapy                   atak_proca puszczenie lapa_prawa  +0.085 czlowiek kl.17  RightLowerArm→Koszulka/UpperTorso
+lapy                   atak_proca puszczenie miekkie     +0.446 golas    kl.17  RightLowerArm→Was L1/Head
+lapy                   atak_proca drgniecie  lapa_lewa   +0.041 czlowiek kl.22  LeftHand→Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_proca drgniecie  lapa_prawa  +0.016 czlowiek kl.23  RightLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_proca drgniecie  miekkie     +0.414 golas    kl.20  RightLowerArm→Was L1/Head
+lapy                   atak_proca powrot     lapa_lewa   +0.001 golas    kl.27  LeftLowerArm→Ogon zawijas/TailTip   <-- PONIŻEJ 0.05
+lapy                   atak_proca powrot     lapa_prawa  +0.001 czlowiek kl.24  RightLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   atak_proca powrot     miekkie     +0.350 golas    kl.26  RightLowerArm→Was P1/Head
+lapy                   chod_luk   chod       lapa_lewa   +0.067 czlowiek kl.12  LeftLowerArm→Koszulka/UpperTorso
+lapy                   chod_luk   chod       lapa_prawa  +0.107 czlowiek kl.17  RightLowerArm→Koszulka/UpperTorso
+lapy                   chod_luk   chod       miekkie     +0.480 golas    kl.19  LeftHand→Was L1/Head
+lapy                   idle_luk   spoczynek  lapa_lewa   +0.091 czlowiek kl.60  LeftLowerArm→Koszulka/UpperTorso
+lapy                   idle_luk   spoczynek  lapa_prawa  +0.108 czlowiek kl.0   RightLowerArm→Koszulka/UpperTorso
+lapy                   idle_luk   spoczynek  miekkie     +0.465 golas    kl.40  LeftLowerArm→Was L1/Head
+lapy                   strzal     przed      lapa_lewa   +0.021 golas    kl.0   LeftLowerArm→Ogon zawijas/TailTip   <-- PONIŻEJ 0.05
+lapy                   strzal     przed      lapa_prawa  +0.001 czlowiek kl.4   RightLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal     przed      miekkie     +0.388 golas    kl.2   RightLowerArm→Was P1/Head
+lapy                   strzal     rampa      lapa_lewa   +0.001 czlowiek kl.7   LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal     rampa      lapa_prawa  +0.068 czlowiek kl.7   RightLowerArm→Mordka/Head
+lapy                   strzal     rampa      miekkie     +0.414 golas    kl.9   RightLowerArm→Was L1/Head
+lapy                   strzal     siega      lapa_lewa   +0.014 czlowiek kl.10  LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal     siega      lapa_prawa  +0.068 czlowiek kl.10  RightLowerArm→Mordka/Head
+lapy                   strzal     siega      miekkie     +0.414 golas    kl.15  RightLowerArm→Was L1/Head
+lapy                   strzal     naciag     lapa_lewa   +0.053 czlowiek kl.26  LeftLowerArm→Koszulka/UpperTorso
+lapy                   strzal     naciag     lapa_prawa  +0.068 czlowiek kl.16  RightLowerArm→Mordka/Head
+lapy                   strzal     naciag     miekkie     +0.414 golas    kl.26  RightLowerArm→Was L1/Head
+lapy                   strzal     puszczenie lapa_lewa   +0.081 czlowiek kl.28  LeftLowerArm→Koszulka/UpperTorso
+lapy                   strzal     puszczenie lapa_prawa  +0.086 czlowiek kl.28  RightLowerArm→Koszulka/UpperTorso
+lapy                   strzal     puszczenie miekkie     +0.449 golas    kl.28  RightLowerArm→Was L1/Head
+lapy                   strzal     drgniecie  lapa_lewa   +0.077 czlowiek kl.34  LeftHand→Koszulka rabek/UpperTorso
+lapy                   strzal     drgniecie  lapa_prawa  +0.057 czlowiek kl.34  RightLowerArm→Koszulka/UpperTorso
+lapy                   strzal     drgniecie  miekkie     +0.414 golas    kl.33  RightLowerArm→Was L1/Head
+lapy                   strzal     powrot     lapa_lewa   +0.021 golas    kl.42  LeftLowerArm→Ogon zawijas/TailTip   <-- PONIŻEJ 0.05
+lapy                   strzal     powrot     lapa_prawa  +0.001 czlowiek kl.37  RightLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal     powrot     miekkie     +0.348 golas    kl.40  RightLowerArm→Was P1/Head
+lapy                   strzal_luk przed      lapa_lewa   +0.002 czlowiek kl.5   LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal_luk przed      lapa_prawa  -0.021 czlowiek kl.4   RightHand→Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal_luk przed      miekkie     +0.342 golas    kl.2   LeftLowerArm→Was L1/Head
+lapy                   strzal_luk rampa      lapa_lewa   +0.002 czlowiek kl.8   LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal_luk rampa      lapa_prawa  -0.027 czlowiek kl.10  RightLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal_luk rampa      miekkie     +9.000 golas    kl.8   LeftLowerArm→
+lapy                   strzal_luk siega      lapa_lewa   +0.002 czlowiek kl.11  LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal_luk siega      lapa_prawa  -0.017 czlowiek kl.11  RightLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal_luk siega      miekkie     +9.000 golas    kl.11  LeftLowerArm→
+lapy                   strzal_luk naciag     lapa_lewa   +0.002 czlowiek kl.17  LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal_luk naciag     lapa_prawa  +0.007 czlowiek kl.17  RightLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal_luk naciag     miekkie     +0.962 golas    kl.21  LeftHand→Was P1/Head
+lapy                   strzal_luk puszczenie lapa_lewa   +0.028 czlowiek kl.28  LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal_luk puszczenie lapa_prawa  +0.027 czlowiek kl.27  RightLowerArm→Glowa/Head   <-- PONIŻEJ 0.05
+lapy                   strzal_luk puszczenie miekkie     +0.953 golas    kl.27  LeftHand→Was P1/Head
+lapy                   strzal_luk drgniecie  lapa_lewa   +0.002 czlowiek kl.33  LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal_luk drgniecie  lapa_prawa  +0.020 czlowiek kl.29  RightLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal_luk drgniecie  miekkie     +0.955 golas    kl.29  LeftHand→Was P1/Head
+lapy                   strzal_luk powrot     lapa_lewa   +0.002 czlowiek kl.35  LeftLowerArm→Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal_luk powrot     lapa_prawa  -0.021 czlowiek kl.38  RightHand→Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+lapy                   strzal_luk powrot     miekkie     +0.342 golas    kl.40  LeftLowerArm→Was L1/Head
+bagno_luk_rechotka     atak_luk   przed      cieciwa     -0.001 czlowiek kl.3   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     atak_luk   przed      luk         -0.060 czlowiek kl.2   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     atak_luk   przed      miekkie     -0.016 golas    kl.0   Was L1/Head
+bagno_luk_rechotka     atak_luk   rampa      cieciwa     -0.045 czlowiek kl.6   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     atak_luk   rampa      luk         -0.023 czlowiek kl.5   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     atak_luk   rampa      miekkie     +0.362 golas    kl.7   Was P1/Head
+bagno_luk_rechotka     atak_luk   siega      cieciwa     -0.012 czlowiek kl.11  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     atak_luk   siega      kat         +1.012 golas    kl.11  
+bagno_luk_rechotka     atak_luk   siega      luk         -0.012 czlowiek kl.11  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     atak_luk   siega      miekkie     +0.338 golas    kl.11  Was P1/Head
+bagno_luk_rechotka     atak_luk   siega      strzala     -0.025 czlowiek kl.8   Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     atak_luk   naciag     cieciwa     -0.020 czlowiek kl.15  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     atak_luk   naciag     kat         +0.958 golas    kl.16  
+bagno_luk_rechotka     atak_luk   naciag     luk         -0.017 czlowiek kl.16  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     atak_luk   naciag     miekkie     +0.335 golas    kl.15  Was P1/Head
+bagno_luk_rechotka     atak_luk   naciag     strzala     +0.003 golas    kl.14  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     atak_luk   puszczenie cieciwa     -0.021 czlowiek kl.18  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     atak_luk   puszczenie luk         -0.029 czlowiek kl.18  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     atak_luk   puszczenie miekkie     +0.311 golas    kl.18  Was P1/Head
+bagno_luk_rechotka     atak_luk   drgniecie  cieciwa     -0.001 czlowiek kl.23  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     atak_luk   drgniecie  luk         -0.023 czlowiek kl.25  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     atak_luk   drgniecie  miekkie     +0.466 golas    kl.22  Was P1/Head
+bagno_luk_rechotka     atak_luk   powrot     cieciwa     -0.001 czlowiek kl.26  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     atak_luk   powrot     luk         -0.087 czlowiek kl.27  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     atak_luk   powrot     miekkie     -0.016 golas    kl.30  Was L1/Head
+bagno_luk_rechotka     chod_luk   chod       cieciwa     -0.007 czlowiek kl.16  Glowa/Head   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     chod_luk   chod       luk         -0.024 czlowiek kl.15  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     chod_luk   chod       miekkie     -0.031 czlowiek kl.6   Was L1/Head
+bagno_luk_rechotka     idle_luk   spoczynek  cieciwa     +0.068 czlowiek kl.51  Glowa/Head
+bagno_luk_rechotka     idle_luk   spoczynek  luk         -0.003 czlowiek kl.9   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     idle_luk   spoczynek  miekkie     -0.041 golas    kl.52  Was L1/Head
+bagno_luk_rechotka     strzal_luk przed      cieciwa     -0.001 czlowiek kl.5   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     strzal_luk przed      luk         -0.080 czlowiek kl.4   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     strzal_luk przed      miekkie     -0.016 golas    kl.0   Was L1/Head
+bagno_luk_rechotka     strzal_luk rampa      cieciwa     -0.035 czlowiek kl.10  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     strzal_luk rampa      luk         -0.023 czlowiek kl.8   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     strzal_luk rampa      miekkie     +0.362 golas    kl.10  Was P1/Head
+bagno_luk_rechotka     strzal_luk siega      cieciwa     -0.013 czlowiek kl.16  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     strzal_luk siega      kat         +0.993 golas    kl.16  
+bagno_luk_rechotka     strzal_luk siega      luk         -0.012 czlowiek kl.16  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     strzal_luk siega      miekkie     +0.338 golas    kl.16  Was P1/Head
+bagno_luk_rechotka     strzal_luk siega      strzala     -0.025 czlowiek kl.11  Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     strzal_luk naciag     cieciwa     -0.020 czlowiek kl.24  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     strzal_luk naciag     kat         +0.940 golas    kl.22  
+bagno_luk_rechotka     strzal_luk naciag     luk         -0.022 czlowiek kl.22  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     strzal_luk naciag     miekkie     +0.335 golas    kl.21  Was P1/Head
+bagno_luk_rechotka     strzal_luk naciag     strzala     +0.003 golas    kl.20  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     strzal_luk puszczenie cieciwa     -0.021 czlowiek kl.27  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     strzal_luk puszczenie luk         -0.029 czlowiek kl.27  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     strzal_luk puszczenie miekkie     +0.311 golas    kl.27  Was P1/Head
+bagno_luk_rechotka     strzal_luk drgniecie  cieciwa     -0.001 czlowiek kl.33  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     strzal_luk drgniecie  luk         -0.023 czlowiek kl.34  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     strzal_luk drgniecie  miekkie     +0.466 golas    kl.33  Was P1/Head
+bagno_luk_rechotka     strzal_luk powrot     cieciwa     -0.001 czlowiek kl.35  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     strzal_luk powrot     luk         -0.080 czlowiek kl.38  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_rechotka     strzal_luk powrot     miekkie     -0.016 golas    kl.42  Was L1/Head
+bagno_luk_wazki        atak_luk   przed      cieciwa     +0.013 czlowiek kl.1   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        atak_luk   przed      luk         +0.003 czlowiek kl.1   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        atak_luk   przed      miekkie     +0.079 czlowiek kl.0   Was L1/Head
+bagno_luk_wazki        atak_luk   rampa      cieciwa     -0.030 czlowiek kl.6   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        atak_luk   rampa      luk         +0.134 czlowiek kl.7   Koszulka/UpperTorso
+bagno_luk_wazki        atak_luk   rampa      miekkie     +0.408 golas    kl.7   Was P1/Head
+bagno_luk_wazki        atak_luk   siega      cieciwa     -0.002 czlowiek kl.11  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        atak_luk   siega      kat         +1.012 golas    kl.11  
+bagno_luk_wazki        atak_luk   siega      luk         +0.132 czlowiek kl.11  Koszulka/UpperTorso
+bagno_luk_wazki        atak_luk   siega      miekkie     +0.374 golas    kl.11  Was P1/Head
+bagno_luk_wazki        atak_luk   siega      strzala     -0.025 czlowiek kl.8   Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+bagno_luk_wazki        atak_luk   naciag     cieciwa     -0.010 czlowiek kl.15  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        atak_luk   naciag     kat         +0.958 golas    kl.16  
+bagno_luk_wazki        atak_luk   naciag     luk         +0.127 czlowiek kl.13  Koszulka/UpperTorso
+bagno_luk_wazki        atak_luk   naciag     miekkie     +0.371 golas    kl.15  Was P1/Head
+bagno_luk_wazki        atak_luk   naciag     strzala     +0.003 golas    kl.14  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+bagno_luk_wazki        atak_luk   puszczenie cieciwa     -0.009 czlowiek kl.18  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        atak_luk   puszczenie luk         +0.124 czlowiek kl.18  Koszulka/UpperTorso
+bagno_luk_wazki        atak_luk   puszczenie miekkie     +0.360 golas    kl.18  Was P1/Head
+bagno_luk_wazki        atak_luk   drgniecie  cieciwa     +0.019 czlowiek kl.22  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        atak_luk   drgniecie  luk         +0.136 czlowiek kl.20  Koszulka/UpperTorso
+bagno_luk_wazki        atak_luk   drgniecie  miekkie     +0.561 golas    kl.22  Was P1/Head
+bagno_luk_wazki        atak_luk   powrot     cieciwa     +0.005 czlowiek kl.29  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        atak_luk   powrot     luk         -0.015 czlowiek kl.29  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        atak_luk   powrot     miekkie     +0.079 czlowiek kl.30  Was L1/Head
+bagno_luk_wazki        chod_luk   chod       cieciwa     +0.022 czlowiek kl.14  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        chod_luk   chod       luk         -0.016 czlowiek kl.17  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        chod_luk   chod       miekkie     +0.054 golas    kl.16  Was L0/Head
+bagno_luk_wazki        idle_luk   spoczynek  cieciwa     +0.037 czlowiek kl.53  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        idle_luk   spoczynek  luk         +0.007 czlowiek kl.60  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        idle_luk   spoczynek  miekkie     -0.018 czlowiek kl.32  Was L1/Head
+bagno_luk_wazki        strzal_luk przed      cieciwa     +0.008 czlowiek kl.1   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        strzal_luk przed      luk         -0.021 czlowiek kl.1   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        strzal_luk przed      miekkie     +0.079 czlowiek kl.0   Was L1/Head
+bagno_luk_wazki        strzal_luk rampa      cieciwa     -0.026 czlowiek kl.10  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        strzal_luk rampa      luk         +0.134 czlowiek kl.10  Koszulka/UpperTorso
+bagno_luk_wazki        strzal_luk rampa      miekkie     +0.407 golas    kl.10  Was P1/Head
+bagno_luk_wazki        strzal_luk siega      cieciwa     -0.002 czlowiek kl.16  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        strzal_luk siega      kat         +0.993 golas    kl.16  
+bagno_luk_wazki        strzal_luk siega      luk         +0.132 czlowiek kl.16  Koszulka/UpperTorso
+bagno_luk_wazki        strzal_luk siega      miekkie     +0.374 golas    kl.16  Was P1/Head
+bagno_luk_wazki        strzal_luk siega      strzala     -0.025 czlowiek kl.11  Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+bagno_luk_wazki        strzal_luk naciag     cieciwa     -0.010 czlowiek kl.24  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        strzal_luk naciag     kat         +0.940 golas    kl.22  
+bagno_luk_wazki        strzal_luk naciag     luk         +0.122 czlowiek kl.22  Koszulka/UpperTorso
+bagno_luk_wazki        strzal_luk naciag     miekkie     +0.371 golas    kl.24  Was P1/Head
+bagno_luk_wazki        strzal_luk naciag     strzala     +0.003 golas    kl.20  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+bagno_luk_wazki        strzal_luk puszczenie cieciwa     -0.009 czlowiek kl.27  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        strzal_luk puszczenie luk         +0.124 czlowiek kl.27  Koszulka/UpperTorso
+bagno_luk_wazki        strzal_luk puszczenie miekkie     +0.360 golas    kl.27  Was P1/Head
+bagno_luk_wazki        strzal_luk drgniecie  cieciwa     +0.017 czlowiek kl.31  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        strzal_luk drgniecie  luk         +0.130 czlowiek kl.29  Koszulka/UpperTorso
+bagno_luk_wazki        strzal_luk drgniecie  miekkie     +0.561 golas    kl.33  Was P1/Head
+bagno_luk_wazki        strzal_luk powrot     cieciwa     +0.008 czlowiek kl.41  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        strzal_luk powrot     luk         -0.021 czlowiek kl.41  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_luk_wazki        strzal_luk powrot     miekkie     +0.079 czlowiek kl.42  Was L1/Head
+bagno_proca_z_drewna   atak_proca przed      guma        +0.141 czlowiek kl.1   Rekaw/RightUpperArm
+bagno_proca_z_drewna   atak_proca przed      kieszonka   +0.049 czlowiek kl.0   Rekaw/RightUpperArm   <-- PONIŻEJ 0.05
+bagno_proca_z_drewna   atak_proca przed      miekkie     +0.005 czlowiek kl.1   Was P0/Head
+bagno_proca_z_drewna   atak_proca przed      proca       +0.101 czlowiek kl.1   Glowa/Head
+bagno_proca_z_drewna   atak_proca rampa      guma        +0.060 czlowiek kl.6   Glowa/Head
+bagno_proca_z_drewna   atak_proca rampa      kieszonka   -0.004 czlowiek kl.5   Glowa/Head   <-- PONIŻEJ 0.05
+bagno_proca_z_drewna   atak_proca rampa      miekkie     +0.220 golas    kl.4   Was L1/Head
+bagno_proca_z_drewna   atak_proca rampa      proca       +0.258 czlowiek kl.4   Glowa/Head
+bagno_proca_z_drewna   atak_proca siega      guma        +0.074 golas    kl.10  Futro przedramie/LeftLowerArm
+bagno_proca_z_drewna   atak_proca siega      kat         +5.950 golas    kl.10  
+bagno_proca_z_drewna   atak_proca siega      kieszonka   +0.237 golas    kl.7   Futro ramie/LeftUpperArm
+bagno_proca_z_drewna   atak_proca siega      miekkie     +0.285 golas    kl.10  Was L1/Head
+bagno_proca_z_drewna   atak_proca siega      proca       +0.280 czlowiek kl.7   Glowa/Head
+bagno_proca_z_drewna   atak_proca naciag     guma        +0.068 czlowiek kl.13  Glowa/Head
+bagno_proca_z_drewna   atak_proca naciag     kat         +5.868 golas    kl.14  
+bagno_proca_z_drewna   atak_proca naciag     kieszonka   +0.248 golas    kl.12  Futro ramie/LeftUpperArm
+bagno_proca_z_drewna   atak_proca naciag     miekkie     +0.264 golas    kl.13  Was L1/Head
+bagno_proca_z_drewna   atak_proca naciag     proca       +0.266 czlowiek kl.13  Glowa/Head
+bagno_proca_z_drewna   atak_proca puszczenie guma        +0.028 czlowiek kl.16  Glowa/Head   <-- PONIŻEJ 0.05
+bagno_proca_z_drewna   atak_proca puszczenie miekkie     +0.327 golas    kl.16  Was L1/Head
+bagno_proca_z_drewna   atak_proca puszczenie proca       +0.311 czlowiek kl.17  Glowa/Head
+bagno_proca_z_drewna   atak_proca drgniecie  guma        +0.285 czlowiek kl.21  Glowa/Head
+bagno_proca_z_drewna   atak_proca drgniecie  miekkie     +0.220 golas    kl.22  Was L1/Head
+bagno_proca_z_drewna   atak_proca drgniecie  proca       +0.240 czlowiek kl.21  Glowa/Head
+bagno_proca_z_drewna   atak_proca powrot     guma        +0.141 czlowiek kl.26  Rekaw/RightUpperArm
+bagno_proca_z_drewna   atak_proca powrot     miekkie     +0.005 czlowiek kl.26  Was P0/Head
+bagno_proca_z_drewna   atak_proca powrot     proca       +0.101 czlowiek kl.26  Glowa/Head
+bagno_proca_z_drewna   strzal     przed      guma        +0.132 czlowiek kl.1   Rekaw/RightUpperArm
+bagno_proca_z_drewna   strzal     przed      kieszonka   +0.049 czlowiek kl.0   Rekaw/RightUpperArm   <-- PONIŻEJ 0.05
+bagno_proca_z_drewna   strzal     przed      miekkie     +0.024 czlowiek kl.1   Was P1/Head
+bagno_proca_z_drewna   strzal     przed      proca       +0.172 golas    kl.1   Kepka mala/Head
+bagno_proca_z_drewna   strzal     rampa      guma        +0.060 czlowiek kl.9   Glowa/Head
+bagno_proca_z_drewna   strzal     rampa      kieszonka   -0.004 czlowiek kl.8   Glowa/Head   <-- PONIŻEJ 0.05
+bagno_proca_z_drewna   strzal     rampa      miekkie     +0.288 golas    kl.9   Was L1/Head
+bagno_proca_z_drewna   strzal     rampa      proca       +0.280 czlowiek kl.7   Glowa/Head
+bagno_proca_z_drewna   strzal     siega      guma        +0.073 golas    kl.15  Futro przedramie/LeftLowerArm
+bagno_proca_z_drewna   strzal     siega      kat         +5.939 golas    kl.15  
+bagno_proca_z_drewna   strzal     siega      kieszonka   +0.237 golas    kl.10  Futro ramie/LeftUpperArm
+bagno_proca_z_drewna   strzal     siega      miekkie     +0.285 golas    kl.15  Was L1/Head
+bagno_proca_z_drewna   strzal     siega      proca       +0.280 czlowiek kl.10  Glowa/Head
+bagno_proca_z_drewna   strzal     naciag     guma        +0.068 czlowiek kl.19  Glowa/Head
+bagno_proca_z_drewna   strzal     naciag     kat         +5.514 golas    kl.23  
+bagno_proca_z_drewna   strzal     naciag     kieszonka   +0.248 golas    kl.24  Futro ramie/LeftUpperArm
+bagno_proca_z_drewna   strzal     naciag     miekkie     +0.264 golas    kl.19  Was L1/Head
+bagno_proca_z_drewna   strzal     naciag     proca       +0.266 czlowiek kl.19  Glowa/Head
+bagno_proca_z_drewna   strzal     puszczenie guma        +0.028 czlowiek kl.27  Glowa/Head   <-- PONIŻEJ 0.05
+bagno_proca_z_drewna   strzal     puszczenie miekkie     +0.327 golas    kl.27  Was L1/Head
+bagno_proca_z_drewna   strzal     puszczenie proca       +0.314 czlowiek kl.28  Glowa/Head
+bagno_proca_z_drewna   strzal     drgniecie  guma        +0.285 czlowiek kl.34  Glowa/Head
+bagno_proca_z_drewna   strzal     drgniecie  miekkie     +0.338 golas    kl.34  Was L1/Head
+bagno_proca_z_drewna   strzal     drgniecie  proca       +0.240 czlowiek kl.34  Glowa/Head
+bagno_proca_z_drewna   strzal     powrot     guma        +0.132 czlowiek kl.41  Rekaw/RightUpperArm
+bagno_proca_z_drewna   strzal     powrot     miekkie     +0.027 czlowiek kl.41  Was P1/Head
+bagno_proca_z_drewna   strzal     powrot     proca       +0.103 czlowiek kl.40  Glowa/Head
+bagno_trzcinowy_luk    atak_luk   przed      cieciwa     +0.021 czlowiek kl.4   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    atak_luk   przed      luk         -0.010 czlowiek kl.1   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    atak_luk   przed      miekkie     +0.027 golas    kl.0   Was L1/Head
+bagno_trzcinowy_luk    atak_luk   rampa      cieciwa     -0.029 czlowiek kl.6   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    atak_luk   rampa      luk         +0.123 czlowiek kl.7   Koszulka/UpperTorso
+bagno_trzcinowy_luk    atak_luk   rampa      miekkie     +0.440 golas    kl.7   Was P1/Head
+bagno_trzcinowy_luk    atak_luk   siega      cieciwa     -0.015 czlowiek kl.10  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    atak_luk   siega      kat         +1.012 golas    kl.11  
+bagno_trzcinowy_luk    atak_luk   siega      luk         +0.120 czlowiek kl.8   Koszulka/UpperTorso
+bagno_trzcinowy_luk    atak_luk   siega      miekkie     +0.415 golas    kl.11  Was P1/Head
+bagno_trzcinowy_luk    atak_luk   siega      strzala     -0.025 czlowiek kl.8   Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    atak_luk   naciag     cieciwa     -0.011 czlowiek kl.15  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    atak_luk   naciag     kat         +0.958 golas    kl.16  
+bagno_trzcinowy_luk    atak_luk   naciag     luk         +0.114 czlowiek kl.13  Koszulka/UpperTorso
+bagno_trzcinowy_luk    atak_luk   naciag     miekkie     +0.412 golas    kl.15  Was P1/Head
+bagno_trzcinowy_luk    atak_luk   naciag     strzala     +0.003 golas    kl.14  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    atak_luk   puszczenie cieciwa     -0.012 czlowiek kl.18  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    atak_luk   puszczenie luk         +0.109 czlowiek kl.18  Koszulka/UpperTorso
+bagno_trzcinowy_luk    atak_luk   puszczenie miekkie     +0.388 golas    kl.18  Was P1/Head
+bagno_trzcinowy_luk    atak_luk   drgniecie  cieciwa     +0.014 czlowiek kl.22  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    atak_luk   drgniecie  luk         +0.122 czlowiek kl.20  Koszulka/UpperTorso
+bagno_trzcinowy_luk    atak_luk   drgniecie  miekkie     +0.505 golas    kl.25  Was P1/Head
+bagno_trzcinowy_luk    atak_luk   powrot     cieciwa     +0.020 czlowiek kl.26  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    atak_luk   powrot     luk         -0.022 czlowiek kl.29  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    atak_luk   powrot     miekkie     +0.027 golas    kl.30  Was L1/Head
+bagno_trzcinowy_luk    chod_luk   chod       cieciwa     +0.042 czlowiek kl.14  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    chod_luk   chod       luk         -0.015 czlowiek kl.18  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    chod_luk   chod       miekkie     +0.006 czlowiek kl.6   Was L1/Head
+bagno_trzcinowy_luk    idle_luk   spoczynek  cieciwa     +0.057 czlowiek kl.0   Koszulka rabek/UpperTorso
+bagno_trzcinowy_luk    idle_luk   spoczynek  luk         -0.002 czlowiek kl.60  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    idle_luk   spoczynek  miekkie     -0.022 golas    kl.43  Was L1/Head
+bagno_trzcinowy_luk    strzal_luk przed      cieciwa     +0.021 czlowiek kl.7   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    strzal_luk przed      luk         -0.025 czlowiek kl.1   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    strzal_luk przed      miekkie     +0.027 golas    kl.0   Was L1/Head
+bagno_trzcinowy_luk    strzal_luk rampa      cieciwa     -0.024 czlowiek kl.10  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    strzal_luk rampa      luk         +0.123 czlowiek kl.10  Koszulka/UpperTorso
+bagno_trzcinowy_luk    strzal_luk rampa      miekkie     +0.440 golas    kl.10  Was P1/Head
+bagno_trzcinowy_luk    strzal_luk siega      cieciwa     -0.015 czlowiek kl.14  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    strzal_luk siega      kat         +0.993 golas    kl.16  
+bagno_trzcinowy_luk    strzal_luk siega      luk         +0.120 czlowiek kl.11  Koszulka/UpperTorso
+bagno_trzcinowy_luk    strzal_luk siega      miekkie     +0.415 golas    kl.16  Was P1/Head
+bagno_trzcinowy_luk    strzal_luk siega      strzala     -0.025 czlowiek kl.11  Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    strzal_luk naciag     cieciwa     -0.011 czlowiek kl.24  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    strzal_luk naciag     kat         +0.940 golas    kl.22  
+bagno_trzcinowy_luk    strzal_luk naciag     luk         +0.109 czlowiek kl.22  Koszulka/UpperTorso
+bagno_trzcinowy_luk    strzal_luk naciag     miekkie     +0.412 golas    kl.21  Was P1/Head
+bagno_trzcinowy_luk    strzal_luk naciag     strzala     +0.003 golas    kl.20  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    strzal_luk puszczenie cieciwa     -0.012 czlowiek kl.27  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    strzal_luk puszczenie luk         +0.109 czlowiek kl.27  Koszulka/UpperTorso
+bagno_trzcinowy_luk    strzal_luk puszczenie miekkie     +0.388 golas    kl.27  Was P1/Head
+bagno_trzcinowy_luk    strzal_luk drgniecie  cieciwa     +0.013 czlowiek kl.31  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    strzal_luk drgniecie  luk         +0.115 czlowiek kl.29  Koszulka/UpperTorso
+bagno_trzcinowy_luk    strzal_luk drgniecie  miekkie     +0.505 golas    kl.34  Was P1/Head
+bagno_trzcinowy_luk    strzal_luk powrot     cieciwa     +0.020 czlowiek kl.35  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    strzal_luk powrot     luk         -0.025 czlowiek kl.41  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+bagno_trzcinowy_luk    strzal_luk powrot     miekkie     +0.027 golas    kl.42  Was L1/Head
+dzungla_bananowy_luk   atak_luk   przed      cieciwa     +0.015 czlowiek kl.4   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   atak_luk   przed      luk         -0.055 czlowiek kl.2   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   atak_luk   przed      miekkie     +0.012 golas    kl.0   Was L1/Head
+dzungla_bananowy_luk   atak_luk   rampa      cieciwa     -0.030 czlowiek kl.6   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   atak_luk   rampa      luk         +0.046 czlowiek kl.7   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   atak_luk   rampa      miekkie     +0.423 golas    kl.7   Was P1/Head
+dzungla_bananowy_luk   atak_luk   siega      cieciwa     -0.006 czlowiek kl.8   Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   atak_luk   siega      kat         +1.012 golas    kl.11  
+dzungla_bananowy_luk   atak_luk   siega      luk         +0.045 czlowiek kl.8   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   atak_luk   siega      miekkie     +0.397 golas    kl.11  Was P1/Head
+dzungla_bananowy_luk   atak_luk   siega      strzala     -0.025 czlowiek kl.8   Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   atak_luk   naciag     cieciwa     -0.007 czlowiek kl.15  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   atak_luk   naciag     kat         +0.958 golas    kl.16  
+dzungla_bananowy_luk   atak_luk   naciag     luk         +0.043 czlowiek kl.13  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   atak_luk   naciag     miekkie     +0.394 golas    kl.15  Was P1/Head
+dzungla_bananowy_luk   atak_luk   naciag     strzala     +0.003 golas    kl.14  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   atak_luk   puszczenie cieciwa     -0.008 czlowiek kl.18  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   atak_luk   puszczenie luk         +0.035 czlowiek kl.18  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   atak_luk   puszczenie miekkie     +0.360 golas    kl.18  Was P1/Head
+dzungla_bananowy_luk   atak_luk   drgniecie  cieciwa     +0.011 czlowiek kl.22  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   atak_luk   drgniecie  luk         +0.042 czlowiek kl.20  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   atak_luk   drgniecie  miekkie     +0.502 golas    kl.22  Was P1/Head
+dzungla_bananowy_luk   atak_luk   powrot     cieciwa     +0.015 czlowiek kl.26  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   atak_luk   powrot     luk         -0.058 czlowiek kl.29  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   atak_luk   powrot     miekkie     +0.012 golas    kl.30  Was L1/Head
+dzungla_bananowy_luk   chod_luk   chod       cieciwa     +0.048 golas    kl.12  Kepka/Head   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   chod_luk   chod       luk         -0.038 czlowiek kl.16  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   chod_luk   chod       miekkie     -0.011 golas    kl.16  Was L1/Head
+dzungla_bananowy_luk   idle_luk   spoczynek  cieciwa     +0.094 czlowiek kl.60  Koszulka rabek/UpperTorso
+dzungla_bananowy_luk   idle_luk   spoczynek  luk         -0.023 czlowiek kl.60  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   idle_luk   spoczynek  miekkie     -0.026 czlowiek kl.29  Was L1/Head
+dzungla_bananowy_luk   strzal_luk przed      cieciwa     +0.015 czlowiek kl.7   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   strzal_luk przed      luk         -0.048 czlowiek kl.1   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   strzal_luk przed      miekkie     -0.001 czlowiek kl.1   Was L1/Head
+dzungla_bananowy_luk   strzal_luk rampa      cieciwa     -0.026 czlowiek kl.10  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   strzal_luk rampa      luk         +0.046 czlowiek kl.10  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   strzal_luk rampa      miekkie     +0.423 golas    kl.10  Was P1/Head
+dzungla_bananowy_luk   strzal_luk siega      cieciwa     -0.006 czlowiek kl.11  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   strzal_luk siega      kat         +0.993 golas    kl.16  
+dzungla_bananowy_luk   strzal_luk siega      luk         +0.045 czlowiek kl.11  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   strzal_luk siega      miekkie     +0.397 golas    kl.16  Was P1/Head
+dzungla_bananowy_luk   strzal_luk siega      strzala     -0.025 czlowiek kl.11  Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   strzal_luk naciag     cieciwa     -0.007 czlowiek kl.21  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   strzal_luk naciag     kat         +0.940 golas    kl.22  
+dzungla_bananowy_luk   strzal_luk naciag     luk         +0.040 czlowiek kl.19  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   strzal_luk naciag     miekkie     +0.394 golas    kl.24  Was P1/Head
+dzungla_bananowy_luk   strzal_luk naciag     strzala     +0.003 golas    kl.20  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   strzal_luk puszczenie cieciwa     -0.008 czlowiek kl.27  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   strzal_luk puszczenie luk         +0.035 czlowiek kl.27  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   strzal_luk puszczenie miekkie     +0.360 golas    kl.27  Was P1/Head
+dzungla_bananowy_luk   strzal_luk drgniecie  cieciwa     +0.013 czlowiek kl.31  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   strzal_luk drgniecie  luk         +0.039 czlowiek kl.29  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   strzal_luk drgniecie  miekkie     +0.502 golas    kl.33  Was P1/Head
+dzungla_bananowy_luk   strzal_luk powrot     cieciwa     +0.015 czlowiek kl.37  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   strzal_luk powrot     luk         -0.048 czlowiek kl.41  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_bananowy_luk   strzal_luk powrot     miekkie     -0.001 czlowiek kl.41  Was L1/Head
+dzungla_luk_jaguara    atak_luk   przed      cieciwa     +0.006 czlowiek kl.1   Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    atak_luk   przed      luk         -0.019 czlowiek kl.2   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    atak_luk   przed      miekkie     +0.125 golas    kl.0   Was L1/Head
+dzungla_luk_jaguara    atak_luk   rampa      cieciwa     -0.025 czlowiek kl.7   Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    atak_luk   rampa      luk         +0.104 czlowiek kl.5   Koszulka rabek/UpperTorso
+dzungla_luk_jaguara    atak_luk   rampa      miekkie     +0.461 golas    kl.7   Was P1/Head
+dzungla_luk_jaguara    atak_luk   siega      cieciwa     -0.010 czlowiek kl.10  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    atak_luk   siega      kat         +1.012 golas    kl.11  
+dzungla_luk_jaguara    atak_luk   siega      luk         +0.115 czlowiek kl.8   Koszulka rabek/UpperTorso
+dzungla_luk_jaguara    atak_luk   siega      miekkie     +0.420 golas    kl.11  Was P1/Head
+dzungla_luk_jaguara    atak_luk   siega      strzala     -0.025 czlowiek kl.8   Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    atak_luk   naciag     cieciwa     -0.009 czlowiek kl.15  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    atak_luk   naciag     kat         +0.958 golas    kl.16  
+dzungla_luk_jaguara    atak_luk   naciag     luk         +0.108 czlowiek kl.13  Koszulka rabek/UpperTorso
+dzungla_luk_jaguara    atak_luk   naciag     miekkie     +0.417 golas    kl.15  Was P1/Head
+dzungla_luk_jaguara    atak_luk   naciag     strzala     +0.003 golas    kl.14  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    atak_luk   puszczenie cieciwa     -0.009 czlowiek kl.18  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    atak_luk   puszczenie luk         +0.105 czlowiek kl.18  Koszulka/UpperTorso
+dzungla_luk_jaguara    atak_luk   puszczenie miekkie     +0.375 golas    kl.18  Was P1/Head
+dzungla_luk_jaguara    atak_luk   drgniecie  cieciwa     +0.048 golas    kl.20  Futro przedramie/LeftLowerArm   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    atak_luk   drgniecie  luk         +0.104 czlowiek kl.25  Koszulka rabek/UpperTorso
+dzungla_luk_jaguara    atak_luk   drgniecie  miekkie     +0.625 golas    kl.25  Was P1/Head
+dzungla_luk_jaguara    atak_luk   powrot     cieciwa     -0.012 czlowiek kl.29  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    atak_luk   powrot     luk         -0.023 czlowiek kl.29  Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    atak_luk   powrot     miekkie     +0.125 golas    kl.30  Was L1/Head
+dzungla_luk_jaguara    chod_luk   chod       cieciwa     +0.008 czlowiek kl.16  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    chod_luk   chod       luk         -0.007 czlowiek kl.19  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    chod_luk   chod       miekkie     +0.073 golas    kl.16  Was L1/Head
+dzungla_luk_jaguara    idle_luk   spoczynek  cieciwa     +0.036 czlowiek kl.0   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    idle_luk   spoczynek  luk         +0.021 czlowiek kl.0   Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    idle_luk   spoczynek  miekkie     +0.014 czlowiek kl.39  Was L1/Head
+dzungla_luk_jaguara    strzal_luk przed      cieciwa     -0.005 czlowiek kl.1   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    strzal_luk przed      luk         -0.017 czlowiek kl.1   Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    strzal_luk przed      miekkie     +0.089 golas    kl.1   Was L1/Head
+dzungla_luk_jaguara    strzal_luk rampa      cieciwa     -0.026 czlowiek kl.10  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    strzal_luk rampa      luk         +0.104 czlowiek kl.8   Koszulka rabek/UpperTorso
+dzungla_luk_jaguara    strzal_luk rampa      miekkie     +0.460 golas    kl.10  Was P1/Head
+dzungla_luk_jaguara    strzal_luk siega      cieciwa     -0.011 czlowiek kl.13  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    strzal_luk siega      kat         +0.993 golas    kl.16  
+dzungla_luk_jaguara    strzal_luk siega      luk         +0.115 czlowiek kl.11  Koszulka rabek/UpperTorso
+dzungla_luk_jaguara    strzal_luk siega      miekkie     +0.419 golas    kl.16  Was P1/Head
+dzungla_luk_jaguara    strzal_luk siega      strzala     -0.025 czlowiek kl.11  Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    strzal_luk naciag     cieciwa     -0.009 czlowiek kl.24  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    strzal_luk naciag     kat         +0.940 golas    kl.22  
+dzungla_luk_jaguara    strzal_luk naciag     luk         +0.102 czlowiek kl.22  Koszulka rabek/UpperTorso
+dzungla_luk_jaguara    strzal_luk naciag     miekkie     +0.417 golas    kl.24  Was P1/Head
+dzungla_luk_jaguara    strzal_luk naciag     strzala     +0.003 golas    kl.20  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    strzal_luk puszczenie cieciwa     -0.009 czlowiek kl.27  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    strzal_luk puszczenie luk         +0.105 czlowiek kl.27  Koszulka/UpperTorso
+dzungla_luk_jaguara    strzal_luk puszczenie miekkie     +0.375 golas    kl.27  Was P1/Head
+dzungla_luk_jaguara    strzal_luk drgniecie  cieciwa     +0.047 golas    kl.29  Futro przedramie/LeftLowerArm   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    strzal_luk drgniecie  luk         +0.104 czlowiek kl.34  Koszulka rabek/UpperTorso
+dzungla_luk_jaguara    strzal_luk drgniecie  miekkie     +0.625 golas    kl.34  Was P1/Head
+dzungla_luk_jaguara    strzal_luk powrot     cieciwa     -0.005 czlowiek kl.41  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    strzal_luk powrot     luk         -0.017 czlowiek kl.41  Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_luk_jaguara    strzal_luk powrot     miekkie     +0.089 golas    kl.41  Was L1/Head
+dzungla_luk_z_mapa     atak_luk   przed      cieciwa     +0.001 czlowiek kl.1   Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     atak_luk   przed      luk         -0.016 czlowiek kl.1   Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     atak_luk   przed      miekkie     +0.129 czlowiek kl.0   Was L1/Head
+dzungla_luk_z_mapa     atak_luk   rampa      cieciwa     -0.026 czlowiek kl.6   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     atak_luk   rampa      luk         -0.006 czlowiek kl.7   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     atak_luk   rampa      miekkie     +0.470 golas    kl.7   Was P1/Head
+dzungla_luk_z_mapa     atak_luk   siega      cieciwa     -0.011 czlowiek kl.9   Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     atak_luk   siega      kat         +1.012 golas    kl.11  
+dzungla_luk_z_mapa     atak_luk   siega      luk         -0.009 czlowiek kl.11  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     atak_luk   siega      miekkie     +0.435 golas    kl.11  Was P1/Head
+dzungla_luk_z_mapa     atak_luk   siega      strzala     -0.025 czlowiek kl.8   Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     atak_luk   naciag     cieciwa     -0.011 czlowiek kl.15  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     atak_luk   naciag     kat         +0.958 golas    kl.16  
+dzungla_luk_z_mapa     atak_luk   naciag     luk         -0.010 czlowiek kl.14  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     atak_luk   naciag     miekkie     +0.432 golas    kl.15  Was P1/Head
+dzungla_luk_z_mapa     atak_luk   naciag     strzala     +0.003 golas    kl.14  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     atak_luk   puszczenie cieciwa     -0.006 czlowiek kl.18  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     atak_luk   puszczenie luk         +0.010 czlowiek kl.18  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     atak_luk   puszczenie miekkie     +0.397 golas    kl.18  Was P1/Head
+dzungla_luk_z_mapa     atak_luk   drgniecie  cieciwa     +0.052 czlowiek kl.22  Koszulka/UpperTorso
+dzungla_luk_z_mapa     atak_luk   drgniecie  luk         +0.005 czlowiek kl.22  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     atak_luk   drgniecie  miekkie     +0.636 golas    kl.25  Was P1/Head
+dzungla_luk_z_mapa     atak_luk   powrot     cieciwa     -0.012 czlowiek kl.29  Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     atak_luk   powrot     luk         -0.027 czlowiek kl.29  Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     atak_luk   powrot     miekkie     +0.129 czlowiek kl.30  Was L1/Head
+dzungla_luk_z_mapa     chod_luk   chod       cieciwa     +0.017 czlowiek kl.16  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     chod_luk   chod       luk         +0.028 czlowiek kl.9   Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     chod_luk   chod       miekkie     +0.107 golas    kl.16  Was L1/Head
+dzungla_luk_z_mapa     idle_luk   spoczynek  cieciwa     +0.047 czlowiek kl.0   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     idle_luk   spoczynek  luk         +0.026 czlowiek kl.11  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     idle_luk   spoczynek  miekkie     +0.023 czlowiek kl.32  Was L1/Head
+dzungla_luk_z_mapa     strzal_luk przed      cieciwa     -0.005 czlowiek kl.1   Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     strzal_luk przed      luk         -0.017 czlowiek kl.1   Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     strzal_luk przed      miekkie     +0.121 golas    kl.1   Was L1/Head
+dzungla_luk_z_mapa     strzal_luk rampa      cieciwa     -0.022 czlowiek kl.10  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     strzal_luk rampa      luk         -0.006 czlowiek kl.10  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     strzal_luk rampa      miekkie     +0.469 golas    kl.10  Was P1/Head
+dzungla_luk_z_mapa     strzal_luk siega      cieciwa     -0.011 czlowiek kl.13  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     strzal_luk siega      kat         +0.993 golas    kl.16  
+dzungla_luk_z_mapa     strzal_luk siega      luk         -0.009 czlowiek kl.16  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     strzal_luk siega      miekkie     +0.435 golas    kl.16  Was P1/Head
+dzungla_luk_z_mapa     strzal_luk siega      strzala     -0.025 czlowiek kl.11  Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     strzal_luk naciag     cieciwa     -0.011 czlowiek kl.24  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     strzal_luk naciag     kat         +0.940 golas    kl.22  
+dzungla_luk_z_mapa     strzal_luk naciag     luk         -0.010 czlowiek kl.20  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     strzal_luk naciag     miekkie     +0.432 golas    kl.21  Was P1/Head
+dzungla_luk_z_mapa     strzal_luk naciag     strzala     +0.003 golas    kl.20  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     strzal_luk puszczenie cieciwa     -0.006 czlowiek kl.27  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     strzal_luk puszczenie luk         +0.010 czlowiek kl.27  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     strzal_luk puszczenie miekkie     +0.397 golas    kl.27  Was P1/Head
+dzungla_luk_z_mapa     strzal_luk drgniecie  cieciwa     +0.052 golas    kl.29  Futro przedramie/LeftLowerArm
+dzungla_luk_z_mapa     strzal_luk drgniecie  luk         +0.004 czlowiek kl.32  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     strzal_luk drgniecie  miekkie     +0.636 golas    kl.34  Was P1/Head
+dzungla_luk_z_mapa     strzal_luk powrot     cieciwa     -0.005 czlowiek kl.41  Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     strzal_luk powrot     luk         -0.017 czlowiek kl.41  Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_luk_z_mapa     strzal_luk powrot     miekkie     +0.121 golas    kl.41  Was L1/Head
+dzungla_teczowy_luk    atak_luk   przed      cieciwa     -0.007 czlowiek kl.1   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    atak_luk   przed      luk         -0.010 czlowiek kl.2   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    atak_luk   przed      miekkie     +0.136 czlowiek kl.0   Was L1/Head
+dzungla_teczowy_luk    atak_luk   rampa      cieciwa     -0.027 czlowiek kl.7   Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    atak_luk   rampa      luk         +0.145 czlowiek kl.7   Koszulka/UpperTorso
+dzungla_teczowy_luk    atak_luk   rampa      miekkie     +0.433 golas    kl.7   Was P1/Head
+dzungla_teczowy_luk    atak_luk   siega      cieciwa     -0.009 czlowiek kl.8   Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    atak_luk   siega      kat         +1.012 golas    kl.11  
+dzungla_teczowy_luk    atak_luk   siega      luk         +0.143 czlowiek kl.8   Koszulka/UpperTorso
+dzungla_teczowy_luk    atak_luk   siega      miekkie     +0.393 golas    kl.11  Was P1/Head
+dzungla_teczowy_luk    atak_luk   siega      strzala     -0.025 czlowiek kl.8   Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    atak_luk   naciag     cieciwa     -0.012 czlowiek kl.15  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    atak_luk   naciag     kat         +0.958 golas    kl.16  
+dzungla_teczowy_luk    atak_luk   naciag     luk         +0.136 czlowiek kl.16  Koszulka rabek/UpperTorso
+dzungla_teczowy_luk    atak_luk   naciag     miekkie     +0.390 golas    kl.15  Was P1/Head
+dzungla_teczowy_luk    atak_luk   naciag     strzala     +0.003 golas    kl.14  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    atak_luk   puszczenie cieciwa     -0.010 czlowiek kl.18  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    atak_luk   puszczenie luk         +0.132 czlowiek kl.18  Koszulka/UpperTorso
+dzungla_teczowy_luk    atak_luk   puszczenie miekkie     +0.359 golas    kl.18  Was P1/Head
+dzungla_teczowy_luk    atak_luk   drgniecie  cieciwa     +0.043 czlowiek kl.22  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    atak_luk   drgniecie  luk         +0.143 czlowiek kl.20  Koszulka/UpperTorso
+dzungla_teczowy_luk    atak_luk   drgniecie  miekkie     +0.631 golas    kl.22  Was P1/Head
+dzungla_teczowy_luk    atak_luk   powrot     cieciwa     -0.021 czlowiek kl.29  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    atak_luk   powrot     luk         -0.008 czlowiek kl.29  Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    atak_luk   powrot     miekkie     +0.136 czlowiek kl.30  Was L1/Head
+dzungla_teczowy_luk    chod_luk   chod       cieciwa     +0.005 czlowiek kl.16  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    chod_luk   chod       luk         +0.006 czlowiek kl.16  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    chod_luk   chod       miekkie     +0.096 golas    kl.16  Was L1/Head
+dzungla_teczowy_luk    idle_luk   spoczynek  cieciwa     +0.026 czlowiek kl.60  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    idle_luk   spoczynek  luk         +0.029 czlowiek kl.60  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    idle_luk   spoczynek  miekkie     +0.014 czlowiek kl.30  Was L1/Head
+dzungla_teczowy_luk    strzal_luk przed      cieciwa     -0.019 czlowiek kl.1   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    strzal_luk przed      luk         -0.004 czlowiek kl.1   Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    strzal_luk przed      miekkie     +0.136 czlowiek kl.0   Was L1/Head
+dzungla_teczowy_luk    strzal_luk rampa      cieciwa     -0.026 czlowiek kl.10  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    strzal_luk rampa      luk         +0.145 czlowiek kl.10  Koszulka/UpperTorso
+dzungla_teczowy_luk    strzal_luk rampa      miekkie     +0.432 golas    kl.10  Was P1/Head
+dzungla_teczowy_luk    strzal_luk siega      cieciwa     -0.009 czlowiek kl.11  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    strzal_luk siega      kat         +0.993 golas    kl.16  
+dzungla_teczowy_luk    strzal_luk siega      luk         +0.143 czlowiek kl.11  Koszulka/UpperTorso
+dzungla_teczowy_luk    strzal_luk siega      miekkie     +0.392 golas    kl.16  Was P1/Head
+dzungla_teczowy_luk    strzal_luk siega      strzala     -0.025 czlowiek kl.11  Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    strzal_luk naciag     cieciwa     -0.012 czlowiek kl.24  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    strzal_luk naciag     kat         +0.940 golas    kl.22  
+dzungla_teczowy_luk    strzal_luk naciag     luk         +0.128 czlowiek kl.19  Koszulka rabek/UpperTorso
+dzungla_teczowy_luk    strzal_luk naciag     miekkie     +0.390 golas    kl.24  Was P1/Head
+dzungla_teczowy_luk    strzal_luk naciag     strzala     +0.003 golas    kl.20  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    strzal_luk puszczenie cieciwa     -0.010 czlowiek kl.27  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    strzal_luk puszczenie luk         +0.132 czlowiek kl.27  Koszulka/UpperTorso
+dzungla_teczowy_luk    strzal_luk puszczenie miekkie     +0.359 golas    kl.27  Was P1/Head
+dzungla_teczowy_luk    strzal_luk drgniecie  cieciwa     +0.043 czlowiek kl.31  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    strzal_luk drgniecie  luk         +0.138 czlowiek kl.29  Koszulka/UpperTorso
+dzungla_teczowy_luk    strzal_luk drgniecie  miekkie     +0.635 golas    kl.33  Was P1/Head
+dzungla_teczowy_luk    strzal_luk powrot     cieciwa     -0.019 czlowiek kl.41  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    strzal_luk powrot     luk         -0.004 czlowiek kl.41  Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+dzungla_teczowy_luk    strzal_luk powrot     miekkie     +0.136 czlowiek kl.42  Was L1/Head
+proca                  atak_proca przed      guma        +0.267 czlowiek kl.1   Rumieniec P/Head
+proca                  atak_proca przed      kieszonka   +0.274 czlowiek kl.1   Rekaw/RightUpperArm
+proca                  atak_proca przed      miekkie     -0.009 golas    kl.1   Was P1/Head
+proca                  atak_proca przed      proca       +0.005 czlowiek kl.1   Glowa/Head   <-- PONIŻEJ 0.05
+proca                  atak_proca rampa      guma        +0.175 czlowiek kl.6   Glowa/Head
+proca                  atak_proca rampa      kieszonka   +0.062 czlowiek kl.6   Koszulka/UpperTorso
+proca                  atak_proca rampa      miekkie     +0.149 golas    kl.4   Was L1/Head
+proca                  atak_proca rampa      proca       +0.044 czlowiek kl.4   Glowa/Head   <-- PONIŻEJ 0.05
+proca                  atak_proca siega      guma        +0.080 golas    kl.8   Futro przedramie/LeftLowerArm
+proca                  atak_proca siega      kat         +3.264 golas    kl.10  
+proca                  atak_proca siega      kieszonka   +0.178 golas    kl.7   Futro ramie/LeftUpperArm
+proca                  atak_proca siega      miekkie     +0.306 golas    kl.8   Was L1/Head
+proca                  atak_proca siega      proca       +0.140 czlowiek kl.7   Glowa/Head
+proca                  atak_proca naciag     guma        +0.081 golas    kl.11  Futro przedramie/LeftLowerArm
+proca                  atak_proca naciag     kat         +3.189 golas    kl.12  
+proca                  atak_proca naciag     kieszonka   +0.187 golas    kl.12  Futro ramie/LeftUpperArm
+proca                  atak_proca naciag     miekkie     +0.282 golas    kl.13  Was L1/Head
+proca                  atak_proca naciag     proca       +0.127 czlowiek kl.13  Glowa/Head
+proca                  atak_proca puszczenie guma        +0.018 golas    kl.16  Glowa/Head   <-- PONIŻEJ 0.05
+proca                  atak_proca puszczenie miekkie     +0.329 golas    kl.16  Was L1/Head
+proca                  atak_proca puszczenie proca       +0.170 czlowiek kl.17  Glowa/Head
+proca                  atak_proca drgniecie  guma        +0.427 czlowiek kl.22  Glowa/Head
+proca                  atak_proca drgniecie  miekkie     +0.076 czlowiek kl.23  Was L1/Head
+proca                  atak_proca drgniecie  proca       +0.044 czlowiek kl.22  Glowa/Head   <-- PONIŻEJ 0.05
+proca                  atak_proca powrot     guma        +0.267 czlowiek kl.26  Rumieniec P/Head
+proca                  atak_proca powrot     miekkie     -0.009 golas    kl.26  Was P1/Head
+proca                  atak_proca powrot     proca       +0.005 czlowiek kl.26  Glowa/Head   <-- PONIŻEJ 0.05
+proca                  strzal     przed      guma        +0.397 golas    kl.1   Futro przedramie/RightLowerArm
+proca                  strzal     przed      kieszonka   +0.288 golas    kl.2   Futro przedramie/RightLowerArm
+proca                  strzal     przed      miekkie     +0.075 czlowiek kl.0   Was P1/Head
+proca                  strzal     przed      proca       +0.051 czlowiek kl.6   Glowa/Head
+proca                  strzal     rampa      guma        +0.175 czlowiek kl.9   Koszulka/UpperTorso
+proca                  strzal     rampa      kieszonka   +0.060 czlowiek kl.9   Koszulka/UpperTorso
+proca                  strzal     rampa      miekkie     +0.335 golas    kl.9   Was L1/Head
+proca                  strzal     rampa      proca       +0.140 czlowiek kl.7   Glowa/Head
+proca                  strzal     siega      guma        +0.079 golas    kl.11  Futro przedramie/LeftLowerArm
+proca                  strzal     siega      kat         +3.257 golas    kl.15  
+proca                  strzal     siega      kieszonka   +0.178 golas    kl.10  Futro ramie/LeftUpperArm
+proca                  strzal     siega      miekkie     +0.306 golas    kl.12  Was L1/Head
+proca                  strzal     siega      proca       +0.140 czlowiek kl.10  Glowa/Head
+proca                  strzal     naciag     guma        +0.081 golas    kl.16  Futro przedramie/LeftLowerArm
+proca                  strzal     naciag     kat         +1.897 golas    kl.19  
+proca                  strzal     naciag     kieszonka   +0.187 golas    kl.24  Futro ramie/LeftUpperArm
+proca                  strzal     naciag     miekkie     +0.282 golas    kl.19  Was L1/Head
+proca                  strzal     naciag     proca       +0.127 czlowiek kl.19  Glowa/Head
+proca                  strzal     puszczenie guma        +0.018 golas    kl.27  Glowa/Head   <-- PONIŻEJ 0.05
+proca                  strzal     puszczenie miekkie     +0.329 golas    kl.27  Was L1/Head
+proca                  strzal     puszczenie proca       +0.174 czlowiek kl.28  Glowa/Head
+proca                  strzal     drgniecie  guma        +0.472 czlowiek kl.34  Glowa/Head
+proca                  strzal     drgniecie  miekkie     +0.318 golas    kl.34  Was L1/Head
+proca                  strzal     drgniecie  proca       +0.082 czlowiek kl.34  Glowa/Head
+proca                  strzal     powrot     guma        +0.266 czlowiek kl.40  Rumieniec P/Head
+proca                  strzal     powrot     miekkie     -0.009 golas    kl.40  Was P1/Head
+proca                  strzal     powrot     proca       -0.017 czlowiek kl.40  Glowa/Head   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   przed      cieciwa     +0.016 czlowiek kl.1   Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   przed      luk         -0.062 czlowiek kl.2   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   przed      miekkie     +0.155 czlowiek kl.0   Was L1/Head
+zwiad_luk_tropiciela   atak_luk   rampa      cieciwa     -0.027 czlowiek kl.7   Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   rampa      luk         +0.003 czlowiek kl.7   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   rampa      miekkie     +0.496 golas    kl.7   Was P1/Head
+zwiad_luk_tropiciela   atak_luk   siega      cieciwa     -0.009 czlowiek kl.8   Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   siega      kat         +1.012 golas    kl.11  
+zwiad_luk_tropiciela   atak_luk   siega      luk         +0.002 czlowiek kl.11  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   siega      miekkie     +0.457 golas    kl.11  Was P1/Head
+zwiad_luk_tropiciela   atak_luk   siega      strzala     -0.025 czlowiek kl.8   Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   naciag     cieciwa     -0.009 czlowiek kl.15  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   naciag     kat         +0.958 golas    kl.16  
+zwiad_luk_tropiciela   atak_luk   naciag     luk         -0.003 czlowiek kl.16  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   naciag     miekkie     +0.454 golas    kl.15  Was P1/Head
+zwiad_luk_tropiciela   atak_luk   naciag     strzala     +0.003 golas    kl.14  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   puszczenie cieciwa     -0.006 czlowiek kl.18  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   puszczenie luk         -0.011 czlowiek kl.18  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   puszczenie miekkie     +0.407 golas    kl.18  Was P1/Head
+zwiad_luk_tropiciela   atak_luk   drgniecie  cieciwa     +0.022 golas    kl.20  Futro przedramie/LeftLowerArm   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   drgniecie  luk         -0.000 czlowiek kl.20  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   drgniecie  miekkie     +0.659 golas    kl.25  Was P1/Head
+zwiad_luk_tropiciela   atak_luk   powrot     cieciwa     +0.004 czlowiek kl.29  Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   powrot     luk         -0.071 czlowiek kl.27  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   atak_luk   powrot     miekkie     +0.140 golas    kl.29  Was L1/Head
+zwiad_luk_tropiciela   chod_luk   chod       cieciwa     +0.037 czlowiek kl.15  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   chod_luk   chod       luk         -0.022 golas    kl.11  Kepka mala/Head   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   chod_luk   chod       miekkie     +0.093 golas    kl.16  Was L1/Head
+zwiad_luk_tropiciela   idle_luk   spoczynek  cieciwa     +0.067 czlowiek kl.60  Koszulka rabek/UpperTorso
+zwiad_luk_tropiciela   idle_luk   spoczynek  luk         +0.012 golas    kl.42  Kepka/Head   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   idle_luk   spoczynek  miekkie     +0.041 czlowiek kl.40  Was L1/Head
+zwiad_luk_tropiciela   strzal_luk przed      cieciwa     +0.012 czlowiek kl.1   Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   strzal_luk przed      luk         -0.062 czlowiek kl.4   Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   strzal_luk przed      miekkie     +0.023 golas    kl.1   Was L1/Head
+zwiad_luk_tropiciela   strzal_luk rampa      cieciwa     -0.020 czlowiek kl.10  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   strzal_luk rampa      luk         +0.003 czlowiek kl.10  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   strzal_luk rampa      miekkie     +0.495 golas    kl.10  Was P1/Head
+zwiad_luk_tropiciela   strzal_luk siega      cieciwa     -0.009 czlowiek kl.11  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   strzal_luk siega      kat         +0.993 golas    kl.16  
+zwiad_luk_tropiciela   strzal_luk siega      luk         +0.002 czlowiek kl.16  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   strzal_luk siega      miekkie     +0.456 golas    kl.16  Was P1/Head
+zwiad_luk_tropiciela   strzal_luk siega      strzala     -0.025 czlowiek kl.11  Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   strzal_luk naciag     cieciwa     -0.009 czlowiek kl.24  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   strzal_luk naciag     kat         +0.940 golas    kl.22  
+zwiad_luk_tropiciela   strzal_luk naciag     luk         -0.008 czlowiek kl.22  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   strzal_luk naciag     miekkie     +0.454 golas    kl.24  Was P1/Head
+zwiad_luk_tropiciela   strzal_luk naciag     strzala     +0.003 golas    kl.20  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   strzal_luk puszczenie cieciwa     -0.006 czlowiek kl.27  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   strzal_luk puszczenie luk         -0.011 czlowiek kl.27  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   strzal_luk puszczenie miekkie     +0.407 golas    kl.27  Was P1/Head
+zwiad_luk_tropiciela   strzal_luk drgniecie  cieciwa     +0.020 golas    kl.29  Futro przedramie/LeftLowerArm   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   strzal_luk drgniecie  luk         -0.005 czlowiek kl.29  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   strzal_luk drgniecie  miekkie     +0.659 golas    kl.34  Was P1/Head
+zwiad_luk_tropiciela   strzal_luk powrot     cieciwa     +0.012 czlowiek kl.41  Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   strzal_luk powrot     luk         -0.062 czlowiek kl.38  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_tropiciela   strzal_luk powrot     miekkie     +0.023 golas    kl.41  Was L1/Head
+zwiad_luk_z_wieszaka   atak_luk   przed      cieciwa     -0.008 czlowiek kl.1   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   atak_luk   przed      luk         -0.016 czlowiek kl.1   Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   atak_luk   przed      miekkie     +0.095 czlowiek kl.0   Was L1/Head
+zwiad_luk_z_wieszaka   atak_luk   rampa      cieciwa     -0.026 czlowiek kl.7   Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   atak_luk   rampa      luk         +0.100 czlowiek kl.7   Koszulka/UpperTorso
+zwiad_luk_z_wieszaka   atak_luk   rampa      miekkie     +0.480 golas    kl.7   Was P1/Head
+zwiad_luk_z_wieszaka   atak_luk   siega      cieciwa     -0.014 czlowiek kl.11  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   atak_luk   siega      kat         +1.012 golas    kl.11  
+zwiad_luk_z_wieszaka   atak_luk   siega      luk         +0.098 czlowiek kl.8   Koszulka/UpperTorso
+zwiad_luk_z_wieszaka   atak_luk   siega      miekkie     +0.452 golas    kl.11  Was P1/Head
+zwiad_luk_z_wieszaka   atak_luk   siega      strzala     -0.025 czlowiek kl.8   Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   atak_luk   naciag     cieciwa     -0.023 czlowiek kl.15  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   atak_luk   naciag     kat         +0.958 golas    kl.16  
+zwiad_luk_z_wieszaka   atak_luk   naciag     luk         +0.095 czlowiek kl.16  Koszulka/UpperTorso
+zwiad_luk_z_wieszaka   atak_luk   naciag     miekkie     +0.449 golas    kl.15  Was P1/Head
+zwiad_luk_z_wieszaka   atak_luk   naciag     strzala     +0.003 golas    kl.14  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   atak_luk   puszczenie cieciwa     -0.009 czlowiek kl.18  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   atak_luk   puszczenie luk         +0.097 czlowiek kl.18  Koszulka/UpperTorso
+zwiad_luk_z_wieszaka   atak_luk   puszczenie miekkie     +0.427 golas    kl.18  Was P1/Head
+zwiad_luk_z_wieszaka   atak_luk   drgniecie  cieciwa     +0.034 czlowiek kl.22  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   atak_luk   drgniecie  luk         +0.104 czlowiek kl.20  Koszulka/UpperTorso
+zwiad_luk_z_wieszaka   atak_luk   drgniecie  miekkie     +0.613 golas    kl.22  Was P1/Head
+zwiad_luk_z_wieszaka   atak_luk   powrot     cieciwa     -0.017 czlowiek kl.29  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   atak_luk   powrot     luk         -0.025 czlowiek kl.29  Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   atak_luk   powrot     miekkie     +0.095 czlowiek kl.30  Was L1/Head
+zwiad_luk_z_wieszaka   chod_luk   chod       cieciwa     +0.012 czlowiek kl.16  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   chod_luk   chod       luk         -0.015 czlowiek kl.13  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   chod_luk   chod       miekkie     +0.049 golas    kl.16  Was L1/Head
+zwiad_luk_z_wieszaka   idle_luk   spoczynek  cieciwa     +0.023 czlowiek kl.5   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   idle_luk   spoczynek  luk         +0.009 czlowiek kl.60  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   idle_luk   spoczynek  miekkie     -0.008 czlowiek kl.33  Was L1/Head
+zwiad_luk_z_wieszaka   strzal_luk przed      cieciwa     -0.014 czlowiek kl.1   Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   strzal_luk przed      luk         -0.019 czlowiek kl.1   Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   strzal_luk przed      miekkie     +0.077 czlowiek kl.1   Was L1/Head
+zwiad_luk_z_wieszaka   strzal_luk rampa      cieciwa     -0.026 czlowiek kl.10  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   strzal_luk rampa      luk         +0.100 czlowiek kl.10  Koszulka/UpperTorso
+zwiad_luk_z_wieszaka   strzal_luk rampa      miekkie     +0.479 golas    kl.10  Was P1/Head
+zwiad_luk_z_wieszaka   strzal_luk siega      cieciwa     -0.015 czlowiek kl.16  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   strzal_luk siega      kat         +0.993 golas    kl.16  
+zwiad_luk_z_wieszaka   strzal_luk siega      luk         +0.098 czlowiek kl.11  Koszulka/UpperTorso
+zwiad_luk_z_wieszaka   strzal_luk siega      miekkie     +0.452 golas    kl.16  Was P1/Head
+zwiad_luk_z_wieszaka   strzal_luk siega      strzala     -0.025 czlowiek kl.11  Koszulka/UpperTorso (lotki)   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   strzal_luk naciag     cieciwa     -0.023 czlowiek kl.21  Dekolt/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   strzal_luk naciag     kat         +0.940 golas    kl.22  
+zwiad_luk_z_wieszaka   strzal_luk naciag     luk         +0.092 czlowiek kl.22  Koszulka/UpperTorso
+zwiad_luk_z_wieszaka   strzal_luk naciag     miekkie     +0.449 golas    kl.21  Was P1/Head
+zwiad_luk_z_wieszaka   strzal_luk naciag     strzala     +0.003 golas    kl.20  Futro przedramie/RightLowerArm   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   strzal_luk puszczenie cieciwa     -0.009 czlowiek kl.27  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   strzal_luk puszczenie luk         +0.097 czlowiek kl.27  Koszulka/UpperTorso
+zwiad_luk_z_wieszaka   strzal_luk puszczenie miekkie     +0.427 golas    kl.27  Was P1/Head
+zwiad_luk_z_wieszaka   strzal_luk drgniecie  cieciwa     +0.034 czlowiek kl.31  Koszulka/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   strzal_luk drgniecie  luk         +0.100 czlowiek kl.29  Koszulka/UpperTorso
+zwiad_luk_z_wieszaka   strzal_luk drgniecie  miekkie     +0.613 golas    kl.33  Was P1/Head
+zwiad_luk_z_wieszaka   strzal_luk powrot     cieciwa     -0.014 czlowiek kl.41  Koszulka rabek/UpperTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   strzal_luk powrot     luk         -0.019 czlowiek kl.41  Spodenki/LowerTorso   <-- PONIŻEJ 0.05
+zwiad_luk_z_wieszaka   strzal_luk powrot     miekkie     +0.077 czlowiek kl.41  Was L1/Head
+zwiad_proca_z_galezi   atak_proca przed      guma        +0.238 czlowiek kl.1   Rumieniec P/Head
+zwiad_proca_z_galezi   atak_proca przed      kieszonka   +0.367 czlowiek kl.1   Mordka/Head
+zwiad_proca_z_galezi   atak_proca przed      miekkie     -0.008 golas    kl.1   Was P0/Head
+zwiad_proca_z_galezi   atak_proca przed      proca       +0.070 czlowiek kl.1   Glowa/Head
+zwiad_proca_z_galezi   atak_proca rampa      guma        +0.202 czlowiek kl.6   Glowa/Head
+zwiad_proca_z_galezi   atak_proca rampa      kieszonka   +0.134 czlowiek kl.6   Koszulka/UpperTorso
+zwiad_proca_z_galezi   atak_proca rampa      miekkie     +0.157 czlowiek kl.4   Was L1/Head
+zwiad_proca_z_galezi   atak_proca rampa      proca       +0.155 czlowiek kl.4   Glowa/Head
+zwiad_proca_z_galezi   atak_proca siega      guma        +0.111 golas    kl.10  Futro przedramie/LeftLowerArm
+zwiad_proca_z_galezi   atak_proca siega      kat         +2.096 golas    kl.10  
+zwiad_proca_z_galezi   atak_proca siega      kieszonka   +0.212 golas    kl.7   Futro ramie/LeftUpperArm
+zwiad_proca_z_galezi   atak_proca siega      miekkie     +0.357 golas    kl.10  Was L1/Head
+zwiad_proca_z_galezi   atak_proca siega      proca       +0.239 czlowiek kl.7   Glowa/Head
+zwiad_proca_z_galezi   atak_proca naciag     guma        +0.108 golas    kl.13  Futro przedramie/LeftLowerArm
+zwiad_proca_z_galezi   atak_proca naciag     kat         +2.033 golas    kl.12  
+zwiad_proca_z_galezi   atak_proca naciag     kieszonka   +0.224 golas    kl.12  Futro ramie/LeftUpperArm
+zwiad_proca_z_galezi   atak_proca naciag     miekkie     +0.334 golas    kl.13  Was L1/Head
+zwiad_proca_z_galezi   atak_proca naciag     proca       +0.227 czlowiek kl.13  Glowa/Head
+zwiad_proca_z_galezi   atak_proca puszczenie guma        +0.036 czlowiek kl.16  Glowa/Head   <-- PONIŻEJ 0.05
+zwiad_proca_z_galezi   atak_proca puszczenie miekkie     +0.380 golas    kl.16  Was L1/Head
+zwiad_proca_z_galezi   atak_proca puszczenie proca       +0.268 czlowiek kl.17  Glowa/Head
+zwiad_proca_z_galezi   atak_proca drgniecie  guma        +0.410 czlowiek kl.22  Mordka/Head
+zwiad_proca_z_galezi   atak_proca drgniecie  miekkie     +0.138 czlowiek kl.23  Was L1/Head
+zwiad_proca_z_galezi   atak_proca drgniecie  proca       +0.155 czlowiek kl.22  Glowa/Head
+zwiad_proca_z_galezi   atak_proca powrot     guma        +0.238 czlowiek kl.26  Rumieniec P/Head
+zwiad_proca_z_galezi   atak_proca powrot     miekkie     -0.008 golas    kl.26  Was P0/Head
+zwiad_proca_z_galezi   atak_proca powrot     proca       +0.070 czlowiek kl.26  Glowa/Head
+zwiad_proca_z_galezi   strzal     przed      guma        +0.338 czlowiek kl.1   Rumieniec P/Head
+zwiad_proca_z_galezi   strzal     przed      kieszonka   +0.436 czlowiek kl.1   Rekaw/RightUpperArm
+zwiad_proca_z_galezi   strzal     przed      miekkie     +0.064 golas    kl.1   Was P1/Head
+zwiad_proca_z_galezi   strzal     przed      proca       +0.134 golas    kl.1   Kepka mala/Head
+zwiad_proca_z_galezi   strzal     rampa      guma        +0.202 czlowiek kl.9   Glowa/Head
+zwiad_proca_z_galezi   strzal     rampa      kieszonka   +0.132 czlowiek kl.9   Koszulka/UpperTorso
+zwiad_proca_z_galezi   strzal     rampa      miekkie     +0.380 golas    kl.9   Was L1/Head
+zwiad_proca_z_galezi   strzal     rampa      proca       +0.239 czlowiek kl.7   Glowa/Head
+zwiad_proca_z_galezi   strzal     siega      guma        +0.110 golas    kl.15  Futro przedramie/LeftLowerArm
+zwiad_proca_z_galezi   strzal     siega      kat         +2.092 golas    kl.15  
+zwiad_proca_z_galezi   strzal     siega      kieszonka   +0.212 golas    kl.10  Futro ramie/LeftUpperArm
+zwiad_proca_z_galezi   strzal     siega      miekkie     +0.357 golas    kl.14  Was L1/Head
+zwiad_proca_z_galezi   strzal     siega      proca       +0.239 czlowiek kl.10  Glowa/Head
+zwiad_proca_z_galezi   strzal     naciag     guma        +0.107 golas    kl.18  Futro przedramie/LeftLowerArm
+zwiad_proca_z_galezi   strzal     naciag     kat         +1.176 golas    kl.19  
+zwiad_proca_z_galezi   strzal     naciag     kieszonka   +0.224 golas    kl.24  Futro ramie/LeftUpperArm
+zwiad_proca_z_galezi   strzal     naciag     miekkie     +0.334 golas    kl.22  Was L1/Head
+zwiad_proca_z_galezi   strzal     naciag     proca       +0.227 czlowiek kl.22  Glowa/Head
+zwiad_proca_z_galezi   strzal     puszczenie guma        +0.036 czlowiek kl.27  Glowa/Head   <-- PONIŻEJ 0.05
+zwiad_proca_z_galezi   strzal     puszczenie miekkie     +0.380 golas    kl.27  Was L1/Head
+zwiad_proca_z_galezi   strzal     puszczenie proca       +0.271 czlowiek kl.28  Glowa/Head
+zwiad_proca_z_galezi   strzal     drgniecie  guma        +0.455 czlowiek kl.34  Glowa/Head
+zwiad_proca_z_galezi   strzal     drgniecie  miekkie     +0.339 golas    kl.34  Was L1/Head
+zwiad_proca_z_galezi   strzal     drgniecie  proca       +0.178 czlowiek kl.34  Glowa/Head
+zwiad_proca_z_galezi   strzal     powrot     guma        +0.284 czlowiek kl.40  Rumieniec P/Head
+zwiad_proca_z_galezi   strzal     powrot     miekkie     +0.026 czlowiek kl.41  Was P1/Head
+zwiad_proca_z_galezi   strzal     powrot     proca       +0.049 czlowiek kl.40  Glowa/Head   <-- PONIŻEJ 0.05

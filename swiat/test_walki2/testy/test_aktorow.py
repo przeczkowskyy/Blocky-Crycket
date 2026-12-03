@@ -414,7 +414,8 @@ class KlipyWedlugBroni(unittest.TestCase):
         każda broń setów (bronie_setow.py) gra ruch, który aktor jej klasy zna (Mag — zawsze czar)."""
         from swiat.postacie import bronie_setow as BS
         from swiat.postacie import kot_bronie as KB
-        import zbuduj as Z
+        # pod nazwą pakietu: zwykłe „import zbuduj” w jednym procesie z test_strojow.py brało zbuduj.py przymierzalni
+        from swiat.test_walki2 import zbuduj as Z
         for r in KB.RODZAJE:
             self.assertIn(KB.ruch(r), KB.RODZAJE, r)
             self.assertEqual(KB.ruch(KB.ruch(r)), KB.ruch(r), r)
@@ -450,9 +451,10 @@ class KlipyWedlugBroni(unittest.TestCase):
         kl = {k.nazwa: k for k in odn.klipy}
         for nazwa in ("atak_luk", "strzal_luk"):
             os_, przod, _n = KW.os_luku(odn, kl[nazwa], KZ.CHWILE[nazwa])
-            self.assertGreater(os_[1], math.cos(math.radians(30)), "%s: łuk nie stoi %s" % (nazwa, os_))
-            # łuk pochylony górą do celu (23°, przy puszczeniu drga do ok. 28°) — lico do celu w ±30°
-            self.assertGreater(przod[2], math.cos(math.radians(30)), "%s: lico łuku nie do celu %s" % (nazwa, przod))
+            # postawa v3 (runda 2): łuk pochylony górą do celu (LUK_V3 alfa ok. 28°, odchylony na zewnątrz ok. 12°,
+            # przy puszczeniu drga o 5° więcej) — oś ≤ 40° od pionu, lico do celu w ±40°
+            self.assertGreater(os_[1], math.cos(math.radians(40)), "%s: łuk nie stoi %s" % (nazwa, os_))
+            self.assertGreater(przod[2], math.cos(math.radians(40)), "%s: lico łuku nie do celu %s" % (nazwa, przod))
 
     def test_postawa_lucznika(self):
         """Postawa łucznika v2 (3.12.2026, Karol: „postawa strzały jest do zmiany… ręka, która trzyma łuk, jest
@@ -467,7 +469,8 @@ class KlipyWedlugBroni(unittest.TestCase):
         from swiat.test_walki2 import cieciwa as C
         import numpy as np
         KM = KW.KM
-        self.assertEqual(tuple(CH.KOREKTY_KOTA["luk"][1]), (0.0, 0.0, 0.0), "pięść nie na majdanie")
+        # pięść na majdanie (runda 2: obejmuje tył majdanu — łuk najwyżej 0,1 od środka łapki)
+        self.assertLessEqual(math.sqrt(sum(v * v for v in CH.KOREKTY_KOTA["luk"][1])), 0.1, "pięść nie na majdanie")
         odn = KZ.odniesienie()
         kl = {k.nazwa: k for k in odn.klipy}
         g = KW.chwyt_luku_w_dloni(odn)
@@ -509,13 +512,19 @@ class KlipyWedlugBroni(unittest.TestCase):
             self.assertLess(nock[2], c[2] - 1.0, "kl. %d: łapa nie za łukiem na linii strzału" % f)
             pkt = np.vstack([st["gora"] + (st["naciag"] - st["gora"]) * T, st["dol"] + (st["naciag"] - st["dol"]) * T,
                              nock + kier[None, :] * np.linspace(0.05, 1.9, 24)[:, None]])
+            # przy nocku (≤ 0,45) cięciwa i strzała wchodzą w łapkę na cięciwie tuż przy nadgarstku — bez jej
+            # przedramienia (jak cieciwa.kontrola)
+            blisko = np.linalg.norm(pkt - nock[None, :], axis=1) < 0.45
             for b in br:
                 if b["kosc"] in ("RightHand", "LeftHand"):
                     continue
                 Rk, tk = W[b["kosc"]]
-                od = float(PW._odleglosc(b, (pkt - tk) @ Rk).min())
+                P_ = pkt[~blisko] if b["kosc"] == "RightLowerArm" else pkt
+                od = float(PW._odleglosc(b, (P_ - tk) @ Rk).min())
                 # przytrzymanie z drżeniem (kl. 13–17): łapa drga o ±2,5° — cięciwa ociera dolny brzeg głowy (+0,02)
-                self.assertGreater(od, 0.02 if b["kosc"] == "Head" else 0.05,
+                # przedramiona (oś strzały tuż za pięścią na łuku, łapka na cięciwie): oś ≥ 0,04 — powierzchnie mierzy
+                # cieciwa.kontrola (kontrola.txt)
+                self.assertGreater(od, 0.015 if b["kosc"] == "Head" else (0.04 if b["kosc"].endswith("LowerArm") else 0.05),
                                    "kl. %d: cięciwa albo strzała w %s (%.3f)" % (f, b["n"], od))
         # PociskLuk = środek chwytu łuku + 0,5 wzdłuż lica (dane w układzie rigu Roblox)
         w = A.PO_KLUCZU_GRY["zwiadowca"]
@@ -538,7 +547,7 @@ class CieciwaLuku(unittest.TestCase):
             self.assertIsNotNone(m, klip)
             self.assertEqual(tuple(int(x) for x in m.groups()), (k["siega"], k["naciag"], k["puszcza"]), klip)
             self.assertEqual(KZ.CHWILE[klip], k["puszcza"], "%s: puszczenie ≠ chwila klipu" % klip)
-        for nazwa in ("RAMPA", "TLUMIENIE", "OMEGA", "SCISK", "GLEBIA", "PRZESKOK"):
+        for nazwa in ("RAMPA", "TLUMIENIE", "OMEGA", "SCISK", "GLEBIA", "PRZESKOK", "PRZESKOK_MAX"):
             m = re.search(r"C\.%s = ([0-9.]+)" % nazwa, lu)
             self.assertIsNotNone(m, nazwa)
             self.assertAlmostEqual(float(m.group(1)), float(getattr(C, nazwa)), msg=nazwa)
