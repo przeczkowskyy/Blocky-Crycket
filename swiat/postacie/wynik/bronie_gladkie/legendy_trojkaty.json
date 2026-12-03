@@ -1,0 +1,34 @@
+{
+ "legenda_krol_topieli": {
+  "legenda_krol_topieli": 3818,
+  "Swiec_Perly": 588,
+  "Swiec_Woda": 1628
+ },
+ "legenda_lowca_ognikow": {
+  "legenda_lowca_ognikow": 3088,
+  "Orbita_1": 80,
+  "Orbita_2": 80,
+  "Orbita_3": 80,
+  "Cieciwa": 144
+ },
+ "legenda_arcydruid": {
+  "legenda_arcydruid": 3592,
+  "Swiec_Kula": 400,
+  "Orbita_1": 80,
+  "Orbita_2": 80,
+  "Orbita_3": 80
+ },
+ "legenda_pancernik": {
+  "legenda_pancernik": 2168,
+  "Swiec_Runy": 1832
+ },
+ "legenda_jaguar": {
+  "legenda_jaguar": 3952,
+  "Swiec_Cetki": 1600,
+  "Cieciwa": 144
+ },
+ "legenda_kaplan_zacmienia": {
+  "legenda_kaplan_zacmienia": 2736,
+  "Swiec_Korona": 1216
+ }
+}

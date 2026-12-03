@@ -1,0 +1,85 @@
+{
+ "id": "legenda_krol_topieli",
+ "nazwa": "Szabla Króla Topieli",
+ "set": "Król Topieli",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "7AD2F2",
+ "kolor_efektu2": "86F5E4",
+ "efekty": "aura,puls,smuga,krytyk",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    -0.0188,
+    1.0883,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek klingi; początek wybuchu krytyka (fontanna wody)"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    -0.2603,
+    1.1997,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "krople wody spadające z fali (aura)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    -0.0188,
+    0.3231,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dół smugi: nad jelcem"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    -0.1228,
+    2.1729,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "góra smugi: sztych"
+  }
+ },
+ "czesci": {
+  "Swiec_Perly": {
+   "neon": "86F5E4",
+   "puls": 0.7
+  },
+  "Swiec_Woda": {
+   "neon": "7AD2F2",
+   "puls": 0.2
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.55,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ }
+}

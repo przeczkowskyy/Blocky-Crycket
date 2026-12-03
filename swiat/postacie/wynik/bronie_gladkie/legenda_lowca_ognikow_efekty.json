@@ -1,0 +1,161 @@
+{
+ "id": "legenda_lowca_ognikow",
+ "nazwa": "Łuk Łowcy Błędnych Ogników",
+ "set": "Łowca Błędnych Ogników",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "6DF3D8",
+ "kolor_efektu2": "B8FFF0",
+ "efekty": "orbita,smuga,aura",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    0.944,
+    -0.2857
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "górny koniec łęczyska; oś Y = oś orbity trzech ogników (promień 0,22)"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.944,
+    -0.2857
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "płomyki ogników na górnym końcu (aura); drugi koniec łęczyska: Efekt_Smuga0 − 1,9 Y"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "początek smugi strzału: cięciwa w majdanie"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0,
+    0.0,
+    0.45
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "koniec smugi: przed łukiem (kierunek strzału +Z)"
+  },
+  "Cieciwa_Gora": {
+   "pos": [
+    0.0,
+    0.7382,
+    -0.3086
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "górne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+  },
+  "Cieciwa_Dol": {
+   "pos": [
+    0.0,
+    -0.8841,
+    -0.3086
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dolne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+  },
+  "Cieciwa_Srodek": {
+   "pos": [
+    0.0,
+    -0.073,
+    -0.3086
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek cięciwy w spoczynku; przy naciągu odciąga go łapa"
+  }
+ },
+ "czesci": {
+  "Orbita_1": {
+   "neon": "6DF3D8",
+   "orbita": 1.0,
+   "promien": 0.22,
+   "kat": 20.0,
+   "puls": 0.5
+  },
+  "Orbita_2": {
+   "neon": "6DF3D8",
+   "orbita": 1.0,
+   "promien": 0.22,
+   "kat": 140.0,
+   "puls": 0.5
+  },
+  "Orbita_3": {
+   "neon": "6DF3D8",
+   "orbita": 1.0,
+   "promien": 0.22,
+   "kat": 260.0,
+   "puls": 0.5
+  }
+ },
+ "orbita": {
+  "predkosc": 70,
+  "os": "Efekt_Orbita",
+  "kepler": false
+ },
+ "promien_efektu": 0.5,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ },
+ "cieciwa": {
+  "siatka": "Cieciwa",
+  "stan": "spoczynek: prosta",
+  "promien": 0.012,
+  "punkty": {
+   "Cieciwa_Gora": [
+    0.0,
+    0.7382,
+    -0.3086
+   ],
+   "Cieciwa_Dol": [
+    0.0,
+    -0.8841,
+    -0.3086
+   ],
+   "Cieciwa_Srodek": [
+    0.0,
+    -0.073,
+    -0.3086
+   ]
+  },
+  "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol"
+ }
+}
