@@ -416,7 +416,19 @@ def rodzaje_broni():
     if bledy:
         raise ValueError("nieznane rodzaje broni: %s" % sorted(set(bledy)))
     return {"rodzajeBroni": dict(sorted(rodzaje.items())), "bronStartowa": dict(KB.STARTOWE),
-            "strzelane": {r: True for r in KB.STRZELANE}, "chwytWalki": CHWYT_WALKI}
+            "strzelane": {r: True for r in KB.RODZAJE if KB.ruch(r) in KB.STRZELANE}, "chwytWalki": CHWYT_WALKI}
+
+
+def bronie_aktora(w):
+    """„bronie” aktora (aktorzy.py: rodzaj -> klipy i punkty) z rodzajami bez własnych klipów (3.12.2026, pełna
+    lista rodzajów): szabla i maczeta biorą wpis miecza, różdżka, berło, wędka, kij do selfie — kostura
+    (kot_bronie.RUCH). Rodzaj, którego ruch nie ma wpisu, gra jak dotąd domyślne klipy aktora."""
+    from swiat.postacie import kot_bronie as KB
+    bronie = dict(w.get("bronie") or {})
+    for r in KB.RODZAJE:
+        if r not in bronie and KB.ruch(r) in bronie:
+            bronie[r] = bronie[KB.ruch(r)]
+    return bronie
 
 
 def moduly_danych():
@@ -449,8 +461,8 @@ def moduly_danych():
             "liczbaCzesci": len(d["czesci"]),
             "lezy": obwiednia_lezenia(d) or False,
             # D-222: klipy i punkty według rodzaju broni w łapie (aktorzy.py „bronie”; rodzaj: kot_bronie.py)
-            "klipyBroni": {r: {a: k for a, k in v.items() if a != "punkty"} for r, v in (w.get("bronie") or {}).items()},
-            "punktyBroni": {r: dict(v["punkty"]) for r, v in (w.get("bronie") or {}).items() if v.get("punkty")},
+            "klipyBroni": {r: {a: k for a, k in v.items() if a != "punkty"} for r, v in bronie_aktora(w).items()},
+            "punktyBroni": {r: dict(v["punkty"]) for r, v in bronie_aktora(w).items() if v.get("punkty")},
         }
         geo = geometria_ciosu(d)
         tabela["aktorzy"][w["klucz"]].update(geo)

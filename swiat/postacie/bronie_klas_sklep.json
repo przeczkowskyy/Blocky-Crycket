@@ -1,5 +1,5 @@
 {
- "opis": "Bronie Maga, Zwiadowcy i Wojownika (pula Lv 1-10) jako przedmioty gry — drugi katalog obok sklep_przedmioty.json, te same pola wpisu. WYGENEROWANE przez swiat/postacie/bronie_klas_sklep.py — nie edytować ręcznie. Status: propozycja, LICZBY ROBOCZE.",
+ "opis": "Bronie Maga, Zwiadowcy i Wojownika (pula Lv 1-10 i bronie setów Bagna i Dżungli) jako przedmioty gry — drugi katalog obok sklep_przedmioty.json, te same pola wpisu. WYGENEROWANE przez swiat/postacie/bronie_klas_sklep.py — nie edytować ręcznie. Status: propozycja, LICZBY ROBOCZE.",
  "status": "propozycja",
  "wersja": 1,
  "kontener": "ReplicatedStorage/BronieKlas",
@@ -40,7 +40,7 @@
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
    "ikona_roblox": "rbxassetid://84907332708348",
-   "rodzaj": "kostur"
+   "rodzaj": "rozdzka"
   },
   {
    "id": "mag_kostur_z_miotly",
@@ -157,7 +157,7 @@
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
    "ikona_roblox": "rbxassetid://120086401556569",
-   "rodzaj": "kostur"
+   "rodzaj": "rozdzka"
   },
   {
    "id": "mag_kostur_ucznia",
@@ -640,6 +640,1314 @@
      62.764
     ]
    }
+  },
+  {
+   "id": "bagno_miecz_z_wiosla",
+   "nazwa": "Miecz z Wiosła",
+   "opis": "broń setu Flisak (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 800,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 4,
+    "Strength": 2
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Bagno1_Wojownik.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "bagno_miecz_z_wiosla",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://72364528640454",
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -41.641,
+     -61.118,
+     62.764
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Flisak",
+   "kraina": "bagno"
+  },
+  {
+   "id": "bagno_miecz_z_huby",
+   "nazwa": "Miecz z Huby",
+   "opis": "broń setu Rycerz Muchomor (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 950,
+   "poziom": 13,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 4,
+    "Strength": 3
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Bagno2_Wojownik.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "bagno_miecz_z_huby",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://93201803467754",
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -41.641,
+     -61.118,
+     62.764
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Rycerz Muchomor",
+   "kraina": "bagno"
+  },
+  {
+   "id": "bagno_komarza_szpada",
+   "nazwa": "Komarza Szpada",
+   "opis": "broń setu Komarnik (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 1100,
+   "poziom": 15,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 5,
+    "Strength": 3
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Bagno3_Wojownik.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "bagno_komarza_szpada",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://117674847525009",
+   "rodzaj": "dzida",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -41.641,
+     -61.118,
+     62.764
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Komarnik",
+   "kraina": "bagno"
+  },
+  {
+   "id": "bagno_zebata_szabla",
+   "nazwa": "Zębata Szabla Kłodokłapa",
+   "opis": "broń setu Pancerz Kłodokłapa (Bagno, epicka): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 1500,
+   "poziom": 18,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 6,
+    "Strength": 4
+   },
+   "krok": {
+    "bron": 1,
+    "Strength": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_BagnoEpicki_Wojownik.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "bagno_zebata_szabla",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://111575403425962",
+   "rodzaj": "szabla",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -41.641,
+     -61.118,
+     62.764
+    ]
+   },
+   "rzadkosc": "epicki",
+   "set": "Pancerz Kłodokłapa",
+   "kraina": "bagno"
+  },
+  {
+   "id": "bagno_proca_z_drewna",
+   "nazwa": "Proca z Wyrzuconego Drewna",
+   "opis": "broń setu Szperacz (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 700,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 4,
+    "Luck": 2
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Bagno1_Zwiadowca.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "bagno_proca_z_drewna",
+   "chwyt": "proca",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://95675667681300",
+   "rodzaj": "proca",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -85.0,
+     30.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Szperacz",
+   "kraina": "bagno"
+  },
+  {
+   "id": "bagno_trzcinowy_luk",
+   "nazwa": "Trzcinowy Łuk",
+   "opis": "broń setu Trzcinowy Włóczęga (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 13,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 4,
+    "Luck": 3
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Bagno2_Zwiadowca.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "bagno_trzcinowy_luk",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://124155063451310",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.2,
+     0.25,
+     0.0
+    ],
+    "rot": [
+     -3.149,
+     -48.362,
+     45.274
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Trzcinowy Włóczęga",
+   "kraina": "bagno"
+  },
+  {
+   "id": "bagno_luk_wazki",
+   "nazwa": "Łuk Ważki",
+   "opis": "broń setu Łowca Ważek (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 1000,
+   "poziom": 15,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 5,
+    "Luck": 3
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Bagno3_Zwiadowca.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "bagno_luk_wazki",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://80724430664324",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.2,
+     0.25,
+     0.0
+    ],
+    "rot": [
+     -3.149,
+     -48.362,
+     45.274
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Łowca Ważek",
+   "kraina": "bagno"
+  },
+  {
+   "id": "bagno_luk_rechotka",
+   "nazwa": "Łuk Rechotka",
+   "opis": "broń setu Strój Rechotka (Bagno, epicka): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 1400,
+   "poziom": 18,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 6,
+    "Luck": 4
+   },
+   "krok": {
+    "bron": 1,
+    "Luck": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_BagnoEpicki_Zwiadowca.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "bagno_luk_rechotka",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://108141767420553",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.2,
+     0.25,
+     0.0
+    ],
+    "rot": [
+     -3.149,
+     -48.362,
+     45.274
+    ]
+   },
+   "rzadkosc": "epicki",
+   "set": "Strój Rechotka",
+   "kraina": "bagno"
+  },
+  {
+   "id": "bagno_wedka_czarodzieja",
+   "nazwa": "Wędka Czarodzieja",
+   "opis": "broń setu Czarodziej Wędkarz (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 4,
+    "Intelligence": 3
+   },
+   "krok": {
+    "bron": 1,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Bagno1_Mag.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "bagno_wedka_czarodzieja",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://128320871571268",
+   "rodzaj": "wedka",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Czarodziej Wędkarz",
+   "kraina": "bagno"
+  },
+  {
+   "id": "bagno_kostur_zarodnikow",
+   "nazwa": "Kostur Zarodników",
+   "opis": "broń setu Zarodnikarz (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 1100,
+   "poziom": 13,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 4,
+    "Intelligence": 4
+   },
+   "krok": {
+    "bron": 1,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Bagno2_Mag.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "bagno_kostur_zarodnikow",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://132085132957457",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Zarodnikarz",
+   "kraina": "bagno"
+  },
+  {
+   "id": "bagno_kostur_swietlikow",
+   "nazwa": "Kostur z Siatką na Świetliki",
+   "opis": "broń setu Świetlikarz (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 1300,
+   "poziom": 15,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 5,
+    "Intelligence": 4
+   },
+   "krok": {
+    "bron": 1,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Bagno3_Mag.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "bagno_kostur_swietlikow",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://90167252582020",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Świetlikarz",
+   "kraina": "bagno"
+  },
+  {
+   "id": "bagno_kostur_bulgotnika",
+   "nazwa": "Kostur Bulgotnika",
+   "opis": "broń setu Szaty Bulgotnika (Bagno, epicka): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 1800,
+   "poziom": 18,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 6,
+    "Intelligence": 5
+   },
+   "krok": {
+    "bron": 1,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_BagnoEpicki_Mag.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "bagno_kostur_bulgotnika",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://135963095953779",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "epicki",
+   "set": "Szaty Bulgotnika",
+   "kraina": "bagno"
+  },
+  {
+   "id": "dzungla_maczeta_turysty",
+   "nazwa": "Maczeta Turysty",
+   "opis": "broń setu Turysta z Maczetą (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 1700,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 7,
+    "Strength": 4
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Dzungla1_Wojownik.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "dzungla_maczeta_turysty",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://121803418052850",
+   "rodzaj": "maczeta",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -41.641,
+     -61.118,
+     62.764
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Turysta z Maczetą",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_ananasowy_miecz",
+   "nazwa": "Ananasowy Miecz",
+   "opis": "broń setu Ananasowy Rycerz (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 1900,
+   "poziom": 23,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 7,
+    "Strength": 5
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Dzungla2_Wojownik.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "dzungla_ananasowy_miecz",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://86113164738546",
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -41.641,
+     -61.118,
+     62.764
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Ananasowy Rycerz",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_pierzasta_szabla",
+   "nazwa": "Pierzasta Szabla",
+   "opis": "broń setu Papuzi Pirat (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 2100,
+   "poziom": 25,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 8,
+    "Strength": 5
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Dzungla3_Wojownik.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "dzungla_pierzasta_szabla",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://117583096104106",
+   "rodzaj": "szabla",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -41.641,
+     -61.118,
+     62.764
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Papuzi Pirat",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_ostrze_slonca",
+   "nazwa": "Ostrze Słonecznego Kamienia",
+   "opis": "broń setu Słońce (Dżungla, epicka): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 2700,
+   "poziom": 28,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 9,
+    "Strength": 6
+   },
+   "krok": {
+    "bron": 1,
+    "Strength": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Dzungla4_Wojownik.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "dzungla_ostrze_slonca",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://114795956570772",
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -41.641,
+     -61.118,
+     62.764
+    ]
+   },
+   "rzadkosc": "epicki",
+   "set": "Słońce",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_luk_z_mapa",
+   "nazwa": "Łuk z Mapą Skarbów",
+   "opis": "broń setu Poszukiwacz Skarbów (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 1600,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 7,
+    "Luck": 4
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Dzungla1_Zwiadowca.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "dzungla_luk_z_mapa",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://115590358257710",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.2,
+     0.25,
+     0.0
+    ],
+    "rot": [
+     -3.149,
+     -48.362,
+     45.274
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Poszukiwacz Skarbów",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_bananowy_luk",
+   "nazwa": "Bananowy Łuk",
+   "opis": "broń setu Bananowy Łucznik (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 1800,
+   "poziom": 23,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 7,
+    "Luck": 5
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Dzungla2_Zwiadowca.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "dzungla_bananowy_luk",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://95271794710209",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.2,
+     0.25,
+     0.0
+    ],
+    "rot": [
+     -3.149,
+     -48.362,
+     45.274
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Bananowy Łucznik",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_teczowy_luk",
+   "nazwa": "Tęczowy Łuk",
+   "opis": "broń setu Tęczowa Papuga (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 2000,
+   "poziom": 25,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 8,
+    "Luck": 5
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Dzungla3_Zwiadowca.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "dzungla_teczowy_luk",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://135072666030727",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.2,
+     0.25,
+     0.0
+    ],
+    "rot": [
+     -3.149,
+     -48.362,
+     45.274
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Tęczowa Papuga",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_luk_jaguara",
+   "nazwa": "Łuk Jaguara",
+   "opis": "broń setu Jaguar (Dżungla, epicka): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 2600,
+   "poziom": 28,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 9,
+    "Luck": 6
+   },
+   "krok": {
+    "bron": 1,
+    "Luck": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Dzungla4_Zwiadowca.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "dzungla_luk_jaguara",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://116735594395482",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.2,
+     0.25,
+     0.0
+    ],
+    "rot": [
+     -3.149,
+     -48.362,
+     45.274
+    ]
+   },
+   "rzadkosc": "epicki",
+   "set": "Jaguar",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_kij_do_selfie",
+   "nazwa": "Kij do Selfie",
+   "opis": "broń setu Influencer Dżungli (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 2000,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 7,
+    "Intelligence": 5
+   },
+   "krok": {
+    "bron": 1,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Dzungla1_Mag.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "dzungla_kij_do_selfie",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://70749843542117",
+   "rodzaj": "kij_do_selfie",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Influencer Dżungli",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_kokosowa_laska",
+   "nazwa": "Kokosowa Laska",
+   "opis": "broń setu Kokosowy Szaman (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 2250,
+   "poziom": 23,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 7,
+    "Intelligence": 6
+   },
+   "krok": {
+    "bron": 1,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Dzungla2_Mag.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "dzungla_kokosowa_laska",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://82786514560088",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Kokosowy Szaman",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_papuzi_kostur",
+   "nazwa": "Papuzi Kostur",
+   "opis": "broń setu Papuzi Wróżbita (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 2500,
+   "poziom": 25,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 8,
+    "Intelligence": 6
+   },
+   "krok": {
+    "bron": 1,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Dzungla3_Mag.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "dzungla_papuzi_kostur",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://115654964529174",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "Papuzi Wróżbita",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_kostur_slonca",
+   "nazwa": "Kostur Złotego Słońca",
+   "opis": "broń setu Kapłan Słońca (Dżungla, epicka): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 3200,
+   "poziom": 28,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 9,
+    "Intelligence": 7
+   },
+   "krok": {
+    "bron": 1,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Bron_Dzungla4_Mag.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "dzungla_kostur_slonca",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://116719499137381",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "epicki",
+   "set": "Kapłan Słońca",
+   "kraina": "dzungla"
   }
  ]
 }

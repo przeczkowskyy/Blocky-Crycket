@@ -301,7 +301,9 @@ class TestKupnaNaAtrapie(unittest.TestCase):
         for k in ("mag", "zwiadowca"):
             dane, napis = self.start(k)
             portfel = Portfel(10 ** 6)
-            pula = sorted((p for p in BRONIE_PULI if p["klasa"] == k and p["slot"] == "Weapon"), key=lambda p: p["poziom"])
+            # 3.12.2026: w katalogu broni są też bronie setów Bagna (pula „Bagno, Lv 11-20”) — tu tylko pula Lv 1–10
+            pula = sorted((p for p in BRONIE_PULI if p["klasa"] == k and p["slot"] == "Weapon"
+                           and p.get("pula") == "Lv 1-10"), key=lambda p: p["poziom"])
             self.assertEqual(len(pula), 5)
             for p in pula:
                 przed = LK.mod(DK, k, dane, LK.zalozone(DK, k, dane, napis))

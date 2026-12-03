@@ -1,0 +1,761 @@
+{
+ "czas": "2026-12-03 08:48:07",
+ "punkty": {
+  "S1": {
+   "ok": true,
+   "opis": "wojownik z bagno_zebata_szabla: rodzaj szabla (oczek. szabla), broń ['Bron_bagno_zebata_szabla'] → ['StaffPivot']; klip ataku atak ZAGRANY; klipy ['atak', 'blok', 'ciecie', 'idle', 'trafienie', 'wiwat']; pociski: najwięcej 0 naraz ([]), próbek z pociskiem 0, na koniec 0; zwykły cios: styl ['wrecz'], przesunięcie aktora 6.08 st; wynik klienta wygrana, serwer s1-1/wojownik/auto→1/wygrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 28.86972949999472,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "szabla",
+     "szukanie": 0.02135160000034375,
+     "nazwyPociskow": [],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "przesuniecie": 6.0791015625,
+     "pociskiNaKoniec": 0,
+     "grupy": {
+      "Bron_bagno_zebata_szabla": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 1
+      }
+     },
+     "stylZwyklego": [
+      "wrecz"
+     ],
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 20,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "ciecie"
+     ],
+     "pociskiMax": 0,
+     "kosci": [
+      "HatPivot",
+      "Head",
+      "UpperTorso",
+      "RightEar",
+      "LowerTorso",
+      "LeftEar",
+      "RightHand",
+      "StaffPivot",
+      "RightUpperArm",
+      "RightLowerArm",
+      "LeftUpperLeg",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "RightLowerLeg",
+      "RightUpperLeg",
+      "TailTip",
+      "Tail",
+      "LeftHand",
+      "RightFoot"
+     ],
+     "probek": 111,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.wojownik_lokalny",
+     "probekZPociskiem": 0,
+     "bronKowala": "bagno_zebata_szabla",
+     "zagrane": "idle:2.00:1.00@50634.35,atak:0.80:1.00@50635.63,blok:0.80:1.00@50636.77,atak:0.80:1.00@50637.77,trafienie:0.67:0.90@50640.37,ciecie:1.00:1.00@50643.30,trafienie:0.67:1.15@50645.37,atak:0.80:1.00@50646.56,trafienie:0.67:1.15@50647.96,atak:0.80:1.00@50648.70,blok:0.80:1.00@50649.77,ciecie:1.00:1.00@50651.09,trafienie:0.67:1.15@50653.50,atak:0.80:1.00@50654.76,trafienie:0.67:1.15@50656.17,atak:0.80:1.00@50656.97,blok:0.80:1.00@50658.09,ciecie:1.00:1.00@50659.37,wiwat:1.00:1.00@50663.17",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-1/wojownik/auto→1/wygrana",
+     "licznik": 1
+    },
+    "proby": [
+     {
+      "id": "s1-1",
+      "walcz": "true",
+      "faza": "brak",
+      "odmowa": "brak_postaci"
+     },
+     {
+      "id": "s1-1",
+      "walcz": "true",
+      "faza": "brak",
+      "odmowa": "brak_postaci"
+     },
+     {
+      "id": "s1-1",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle:2.00:1.00",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "atak:0.80:1.00",
+     "trafienie:0.67:0.90",
+     "ciecie:1.00:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "ciecie:1.00:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.80:1.00",
+     "blok:0.80:1.00",
+     "ciecie:1.00:1.00",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "bagno_zebata_szabla"
+   }
+  },
+  "S2": {
+   "ok": true,
+   "opis": "wojownik z bagno_komarza_szpada: rodzaj dzida (oczek. dzida), broń ['Bron_bagno_komarza_szpada'] → ['StaffPivot']; klip ataku atak_pchniecie ZAGRANY; klipy ['atak_pchniecie', 'blok', 'ciecie', 'idle', 'trafienie', 'unik', 'wiwat']; pociski: najwięcej 0 naraz ([]), próbek z pociskiem 0, na koniec 0; zwykły cios: styl ['wrecz'], przesunięcie aktora 6.06 st; wynik klienta wygrana, serwer s1-2/wojownik/auto→2/wygrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 29.740840899998148,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "dzida",
+     "szukanie": 0.017562399996677414,
+     "nazwyPociskow": [],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "przesuniecie": 6.064208984375,
+     "pociskiNaKoniec": 0,
+     "grupy": {
+      "Bron_bagno_komarza_szpada": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 1
+      }
+     },
+     "stylZwyklego": [
+      "wrecz"
+     ],
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 21,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "ciecie"
+     ],
+     "pociskiMax": 0,
+     "kosci": [
+      "HatPivot",
+      "Head",
+      "UpperTorso",
+      "RightEar",
+      "LowerTorso",
+      "LeftEar",
+      "RightHand",
+      "StaffPivot",
+      "RightUpperArm",
+      "RightLowerArm",
+      "LeftUpperLeg",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "RightLowerLeg",
+      "RightUpperLeg",
+      "TailTip",
+      "Tail",
+      "LeftHand",
+      "RightFoot"
+     ],
+     "probek": 115,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.wojownik_lokalny",
+     "probekZPociskiem": 0,
+     "bronKowala": "bagno_komarza_szpada",
+     "zagrane": "idle:2.00:1.00@50672.07,trafienie:0.67:1.15@50673.67,atak_pchniecie:0.73:1.00@50674.46,trafienie:0.67:1.15@50675.92,atak_pchniecie:0.73:1.00@50676.59,blok:0.80:1.00@50677.72,atak_pchniecie:0.73:1.00@50678.73,trafienie:0.67:0.90@50680.47,ciecie:1.00:1.00@50683.60,trafienie:0.67:1.15@50685.40,atak_pchniecie:0.73:1.00@50686.12,unik:0.93:1.20@50687.27,atak_pchniecie:0.73:1.00@50688.20,trafienie:0.67:1.15@50690.20,ciecie:1.00:1.00@50691.67,trafienie:0.67:1.15@50693.47,atak_pchniecie:0.73:1.00@50694.19,trafienie:0.67:1.15@50695.66,atak_pchniecie:0.73:1.00@50696.66,wiwat:1.00:1.00@50701.86",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-2/wojownik/auto→2/wygrana",
+     "licznik": 2
+    },
+    "proby": [
+     {
+      "id": "s1-2",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle:2.00:1.00",
+     "trafienie:0.67:1.15",
+     "atak_pchniecie:0.73:1.00",
+     "trafienie:0.67:1.15",
+     "atak_pchniecie:0.73:1.00",
+     "blok:0.80:1.00",
+     "atak_pchniecie:0.73:1.00",
+     "trafienie:0.67:0.90",
+     "ciecie:1.00:1.00",
+     "trafienie:0.67:1.15",
+     "atak_pchniecie:0.73:1.00",
+     "unik:0.93:1.20",
+     "atak_pchniecie:0.73:1.00",
+     "trafienie:0.67:1.15",
+     "ciecie:1.00:1.00",
+     "trafienie:0.67:1.15",
+     "atak_pchniecie:0.73:1.00",
+     "trafienie:0.67:1.15",
+     "atak_pchniecie:0.73:1.00",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "bagno_komarza_szpada"
+   }
+  },
+  "S3": {
+   "ok": true,
+   "opis": "zwiadowca z bagno_luk_rechotka: rodzaj luk (oczek. luk), broń ['Bron_bagno_luk_rechotka'] → ['LeftHand']; klip ataku atak_luk ZAGRANY; klipy ['atak_luk', 'idle_luk', 'trafienie_luk', 'uderzenie_z_gory_luk', 'unik_luk', 'wiwat_luk']; pociski: najwięcej 1 naraz (['Strzala']), próbek z pociskiem 36, na koniec 0; zwykły cios: styl ['pocisk'], przesunięcie aktora 0.41 st; wynik klienta wygrana, serwer s1-3/zwiadowca/auto→3/wygrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 29.027884000002814,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "luk",
+     "szukanie": 0.019018400002096314,
+     "nazwyPociskow": [
+      "Strzala"
+     ],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "przesuniecie": 0.4130859375,
+     "pociskiNaKoniec": 0,
+     "grupy": {
+      "Bron_bagno_luk_rechotka": {
+       "spaw": [
+        "LeftHand"
+       ],
+       "bryly": 1
+      }
+     },
+     "stylZwyklego": [
+      "pocisk"
+     ],
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 16,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "uderzenie_z_gory"
+     ],
+     "pociskiMax": 1,
+     "kosci": [
+      "HatPivot",
+      "LowerTorso",
+      "RightUpperLeg",
+      "Head",
+      "RightEar",
+      "UpperTorso",
+      "RightLowerArm",
+      "RightHand",
+      "RightUpperArm",
+      "StaffPivot",
+      "LeftEar",
+      "TailTip",
+      "Tail",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "LeftUpperLeg",
+      "RightLowerLeg",
+      "RightFoot",
+      "LeftLowerArm",
+      "LeftUpperArm",
+      "LeftHand"
+     ],
+     "probek": 112,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.zwiadowca_lokalny",
+     "probekZPociskiem": 36,
+     "bronKowala": "bagno_luk_rechotka",
+     "zagrane": "idle_luk:2.00:1.00@50710.56,unik_luk:0.93:1.20@50711.77,atak_luk:1.00:2.40@50712.63,trafienie_luk:0.67:1.15@50714.16,atak_luk:1.00:1.71@50714.69,trafienie_luk:0.67:1.15@50718.62,uderzenie_z_gory_luk:1.20:1.00@50719.96,trafienie_luk:0.67:1.15@50722.03,atak_luk:1.00:1.71@50722.63,unik_luk:0.93:1.20@50726.02,atak_luk:1.00:2.00@50726.82,unik_luk:0.93:1.20@50728.62,atak_luk:1.00:1.71@50729.69,trafienie_luk:0.67:1.15@50733.43,uderzenie_z_gory_luk:1.20:1.00@50734.23,wiwat_luk:1.00:1.00@50739.77",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-3/zwiadowca/auto→3/wygrana",
+     "licznik": 3
+    },
+    "proby": [
+     {
+      "id": "s1-3",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle_luk:2.00:1.00",
+     "unik_luk:0.93:1.20",
+     "atak_luk:1.00:2.40",
+     "trafienie_luk:0.67:1.15",
+     "atak_luk:1.00:1.71",
+     "trafienie_luk:0.67:1.15",
+     "uderzenie_z_gory_luk:1.20:1.00",
+     "trafienie_luk:0.67:1.15",
+     "atak_luk:1.00:1.71",
+     "unik_luk:0.93:1.20",
+     "atak_luk:1.00:2.00",
+     "unik_luk:0.93:1.20",
+     "atak_luk:1.00:1.71",
+     "trafienie_luk:0.67:1.15",
+     "uderzenie_z_gory_luk:1.20:1.00",
+     "wiwat_luk:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "bagno_luk_rechotka"
+   }
+  },
+  "S4": {
+   "ok": true,
+   "opis": "zwiadowca z bagno_proca_z_drewna: rodzaj proca (oczek. proca), broń ['Bron_bagno_proca_z_drewna'] → ['StaffPivot']; klip ataku atak_proca ZAGRANY; klipy ['atak_proca', 'idle', 'trafienie', 'uderzenie_z_gory', 'unik', 'wiwat']; pociski: najwięcej 1 naraz (['Kamyk']), próbek z pociskiem 10, na koniec 0; zwykły cios: styl ['pocisk'], przesunięcie aktora 0.41 st; wynik klienta wygrana, serwer s1-4/zwiadowca/auto→1/wygrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 29.95742120000068,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "proca",
+     "szukanie": 0.020189800001389813,
+     "nazwyPociskow": [
+      "Kamyk"
+     ],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "przesuniecie": 0.410888671875,
+     "pociskiNaKoniec": 0,
+     "grupy": {
+      "Bron_bagno_proca_z_drewna": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 1
+      }
+     },
+     "stylZwyklego": [
+      "pocisk"
+     ],
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 17,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "uderzenie_z_gory"
+     ],
+     "pociskiMax": 1,
+     "kosci": [
+      "HatPivot",
+      "LowerTorso",
+      "RightUpperLeg",
+      "Head",
+      "RightEar",
+      "UpperTorso",
+      "RightLowerArm",
+      "RightHand",
+      "RightUpperArm",
+      "StaffPivot",
+      "LeftEar",
+      "TailTip",
+      "Tail",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "LeftUpperLeg",
+      "RightLowerLeg",
+      "RightFoot",
+      "LeftLowerArm",
+      "LeftUpperArm",
+      "LeftHand"
+     ],
+     "probek": 115,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.zwiadowca_lokalny",
+     "probekZPociskiem": 10,
+     "bronKowala": "bagno_proca_z_drewna",
+     "zagrane": "idle:2.00:1.00@50748.50,trafienie:0.67:0.90@50751.38,atak_proca:0.90:1.78@50753.85,trafienie:0.67:1.15@50755.51,atak_proca:0.90:2.60@50756.05,trafienie:0.67:1.15@50757.57,uderzenie_z_gory:1.20:1.00@50758.38,trafienie:0.67:0.90@50760.77,atak_proca:0.90:2.60@50763.39,unik:0.93:1.20@50764.51,atak_proca:0.90:1.78@50765.37,unik:0.93:1.20@50766.64,uderzenie_z_gory:1.20:1.00@50767.70,trafienie:0.67:1.15@50773.04,atak_proca:0.90:1.78@50774.12,wiwat:1.00:1.00@50778.58",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-4/zwiadowca/auto→1/wygrana",
+     "licznik": 4
+    },
+    "proby": [
+     {
+      "id": "s1-4",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle:2.00:1.00",
+     "trafienie:0.67:0.90",
+     "atak_proca:0.90:1.78",
+     "trafienie:0.67:1.15",
+     "atak_proca:0.90:2.60",
+     "trafienie:0.67:1.15",
+     "uderzenie_z_gory:1.20:1.00",
+     "trafienie:0.67:0.90",
+     "atak_proca:0.90:2.60",
+     "unik:0.93:1.20",
+     "atak_proca:0.90:1.78",
+     "unik:0.93:1.20",
+     "uderzenie_z_gory:1.20:1.00",
+     "trafienie:0.67:1.15",
+     "atak_proca:0.90:1.78",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "bagno_proca_z_drewna"
+   }
+  },
+  "S5": {
+   "ok": false,
+   "opis": "mag z bagno_wedka_czarodzieja: rodzaj kostur (oczek. wedka), broń ['Bron_bagno_wedka_czarodzieja'] → ['StaffPivot']; klip ataku atak ZAGRANY; klipy ['atak', 'idle', 'kula_ognia', 'trafienie', 'wiwat']; pociski: najwięcej 1 naraz (['PociskIskra']), próbek z pociskiem 3, na koniec 0; zwykły cios: styl ['pocisk'], przesunięcie aktora 0.07 st; wynik klienta wygrana, serwer s1-5/mag/auto→1/wygrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 15.685106299999461,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "kostur",
+     "szukanie": 0.028906400002597366,
+     "nazwyPociskow": [
+      "PociskIskra"
+     ],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "stylZwyklego": [
+      "pocisk"
+     ],
+     "przesuniecie": 0.067626953125,
+     "grupy": {
+      "Bron_bagno_wedka_czarodzieja": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 1
+      }
+     },
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 7,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "kula_ognia"
+     ],
+     "pociskiMax": 1,
+     "pociskiNaKoniec": 0,
+     "probek": 61,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.mag_lokalny",
+     "probekZPociskiem": 3,
+     "kosci": [
+      "TailTip",
+      "LeftHand",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "LowerTorso",
+      "UpperTorso",
+      "LeftEar",
+      "Head",
+      "Tail",
+      "RightLowerArm",
+      "RightUpperArm",
+      "RightHand",
+      "StaffPivot",
+      "HatPivot",
+      "RightEar",
+      "RightUpperLeg",
+      "LeftUpperLeg",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "RightLowerLeg",
+      "RightFoot"
+     ],
+     "zagrane": "idle:2.00:1.00@50787.25,trafienie:0.67:1.15@50788.86,atak:0.87:1.00@50789.43,trafienie:0.67:1.15@50791.09,atak:0.87:1.00@50791.63,trafienie:0.67:0.90@50795.56,kula_ognia:1.80:2.09@50798.15,wiwat:1.00:1.00@50802.95",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-5/mag/auto→1/wygrana",
+     "licznik": 5
+    },
+    "proby": [
+     {
+      "id": "s1-5",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle:2.00:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.00",
+     "trafienie:0.67:0.90",
+     "kula_ognia:1.80:2.09",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "bagno_wedka_czarodzieja"
+   }
+  },
+  "S6": {
+   "ok": true,
+   "opis": "mag z bagno_kostur_bulgotnika: rodzaj kostur (oczek. kostur), broń ['Bron_bagno_kostur_bulgotnika'] → ['StaffPivot']; klip ataku atak ZAGRANY; klipy ['atak', 'idle', 'kula_ognia', 'trafienie', 'wiwat']; pociski: najwięcej 1 naraz (['PociskIskra']), próbek z pociskiem 6, na koniec 0; zwykły cios: styl ['pocisk'], przesunięcie aktora 0.01 st; wynik klienta wygrana, serwer s1-6/mag/auto→2/wygrana; many/paski/błędy 0/0/0",
+   "dane": {
+    "probnik": {
+     "widoczne": 154,
+     "czas": 27.47040669999842,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "rodzajBroni": "kostur",
+     "szukanie": 0.021522799994272646,
+     "nazwyPociskow": [
+      "PociskIskra"
+     ],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "stylZwyklego": [
+      "pocisk"
+     ],
+     "przesuniecie": 0.0078125,
+     "grupy": {
+      "Bron_bagno_kostur_bulgotnika": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 1
+      }
+     },
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 18,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "kula_ognia"
+     ],
+     "pociskiMax": 1,
+     "pociskiNaKoniec": 0,
+     "probek": 106,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.mag_lokalny",
+     "probekZPociskiem": 6,
+     "kosci": [
+      "TailTip",
+      "LeftHand",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "LowerTorso",
+      "UpperTorso",
+      "LeftEar",
+      "Head",
+      "Tail",
+      "RightLowerArm",
+      "RightUpperArm",
+      "RightHand",
+      "StaffPivot",
+      "HatPivot",
+      "RightEar",
+      "RightUpperLeg",
+      "LeftUpperLeg",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "RightLowerLeg",
+      "RightFoot"
+     ],
+     "zagrane": "idle:2.00:1.00@50811.64,trafienie:0.67:1.15@50813.26,atak:0.87:1.00@50813.80,trafienie:0.67:1.15@50815.45,atak:0.87:1.00@50816.05,trafienie:0.67:1.15@50818.00,kula_ognia:1.80:2.09@50819.05,trafienie:0.67:1.15@50822.45,atak:0.87:1.00@50823.05,trafienie:0.67:0.90@50825.60,kula_ognia:1.80:2.60@50828.53,trafienie:0.67:0.90@50832.18,atak:0.87:1.00@50834.67,wiwat:1.00:1.00@50839.26",
+     "rasa": "Human"
+    },
+    "serwer": {
+     "ostatnia": "s1-6/mag/auto→2/wygrana",
+     "licznik": 6
+    },
+    "proby": [
+     {
+      "id": "s1-6",
+      "walcz": "true",
+      "faza": "odtwarzanie",
+      "odmowa": "nil"
+     }
+    ],
+    "zagrane": [
+     "idle:2.00:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.00",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.00",
+     "trafienie:0.67:1.15",
+     "kula_ognia:1.80:2.09",
+     "trafienie:0.67:1.15",
+     "atak:0.87:1.00",
+     "trafienie:0.67:0.90",
+     "kula_ognia:1.80:2.60",
+     "trafienie:0.67:0.90",
+     "atak:0.87:1.00",
+     "wiwat:1.00:1.00"
+    ],
+    "atrybut_przed_walka": "bagno_kostur_bulgotnika"
+   }
+  },
+  "S7": {
+   "ok": true,
+   "opis": "konsola: 0 wierszy z naszych pakietów z błędem/ostrzeżeniem",
+   "dane": []
+  }
+ },
+ "fps": 15,
+ "atrybuty_przed": {
+  "r": "Human",
+  "w": "rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza"
+ },
+ "konsola_ogon": [
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "[LasPasGra] walka s1-1 wojownik/auto→1 lesny_slime 1 → wygrana, 25,6 s",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "[LasPasGra] walka s1-2 wojownik/auto→2 lesny_slime 2 → wygrana, 26,1 s",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-3 zwiadowca/auto→3 lesny_slime 3 → wygrana, 22,5 s",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-4 zwiadowca/auto→1 lesny_slime 1 → wygrana, 22,3 s",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-5 mag/auto→1 lesny_slime 1 → wygrana, 11,7 s",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable",
+  "[LasPasGra] walka s1-6 mag/auto→2 lesny_slime 2 → wygrana, 22,3 s",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "Failed to upload TexturePack (Reason: PublishService AssetUpload failed. Info: Referenced Asset 5 is NOT found. ErrorCode: InvalidArgument). PBR textures may not be visible in game. Change a TextureId property to retry.",
+  "[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Custom back to Enum.CameraType.Scriptable"
+ ],
+ "edit_po": true
+}

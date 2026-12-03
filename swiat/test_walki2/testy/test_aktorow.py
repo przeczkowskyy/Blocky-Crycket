@@ -408,6 +408,34 @@ class KlipyWedlugBroni(unittest.TestCase):
             if klasa and r not in ("miecz", "sztylet") and r != KB.STARTOWE[klasa]:
                 self.assertIn(r, A.PO_KLUCZU_GRY[klasa]["bronie"], "%s (%s): brak klipów rodzaju %s" % (b, klasa, r))
 
+    def test_rodzaje_bez_wlasnych_klipow(self):
+        """3.12.2026 (pełna lista rodzajów broni strony Karola, pytanie 154): każdy rodzaj ma ruch (kot_bronie.RUCH);
+        rodzaj bez własnych klipów dostaje w tabeli aktora wpis swojego ruchu (szabla = miecz, różdżka = kostur…);
+        każda broń setów (bronie_setow.py) gra ruch, który aktor jej klasy zna (Mag — zawsze czar)."""
+        from swiat.postacie import bronie_setow as BS
+        from swiat.postacie import kot_bronie as KB
+        import zbuduj as Z
+        for r in KB.RODZAJE:
+            self.assertIn(KB.ruch(r), KB.RODZAJE, r)
+            self.assertEqual(KB.ruch(KB.ruch(r)), KB.ruch(r), r)
+        for w in A.AKTORZY_KOTY:
+            b = Z.bronie_aktora(w)
+            for r in KB.RODZAJE:
+                if KB.ruch(r) in (w.get("bronie") or {}):
+                    self.assertEqual(b[r], w["bronie"][KB.ruch(r)], (w["klucz"], r))
+        self.assertEqual(Z.rodzaje_broni()["strzelane"], {"proca": True, "luk": True})
+        domyslne = {"wojownik": "miecz", "zwiadowca": "sztylet"}         # ruch domyślnego „atak” aktora klasy
+        sety = BS.bronie_do_gry()
+        self.assertTrue(sety)
+        for s in sety:
+            self.assertEqual(KB.rodzaj(s["id"], s["nazwa"], s["chwyt"], s["klasa"]), s["rodzaj"], s["id"])
+            ruch = KB.ruch(s["rodzaj"])
+            if s["klasa"] == "mag":
+                self.assertEqual(ruch, "kostur", s["id"])
+            else:
+                self.assertTrue(ruch == domyslne[s["klasa"]] or ruch in A.PO_KLUCZU_GRY[s["klasa"]]["bronie"],
+                                "%s: ruch %s bez klipów aktora %s" % (s["id"], ruch, s["klasa"]))
+
     def test_klipy_luku(self):
         """Łuk od kowala w lewej łapie (bez procy) nie wchodzi w ciało kota w spoczynku, chodzie i strzale; oś łuku
         w chwili wypuszczenia pionowo (±25°), lico do celu."""

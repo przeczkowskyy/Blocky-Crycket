@@ -582,6 +582,17 @@ end
 -- rodzaj broni w łapie aktora (D-222): broń od kowala (atrybut BronKowala) albo broń startowa klasy
 function Aktorzy.rodzajBroni(klucz: string, model: Model): string?
 	local id = model:GetAttribute("BronKowala")
+	if type(id) ~= "string" and Tabela.rodzajeBroni then
+		-- 3.12.2026: broń Maga zakłada moduł strojów (grupa Bron_<id>, bez atrybutu BronKowala) — rodzaj z nazwy grupy
+		-- (różdżka, wędka, kij do selfie…; ruch Maga i tak ten sam — czar kostura)
+		for _, g in model:GetChildren() do
+			local nazwa = g.Name
+			if g:IsA("Model") and string.sub(nazwa, 1, 5) == "Bron_" and Tabela.rodzajeBroni[string.sub(nazwa, 6)] then
+				id = string.sub(nazwa, 6)
+				break
+			end
+		end
+	end
 	local r = type(id) == "string" and Tabela.rodzajeBroni and Tabela.rodzajeBroni[id] or nil
 	if r == nil and Tabela.bronStartowa then
 		r = Tabela.bronStartowa[klucz]

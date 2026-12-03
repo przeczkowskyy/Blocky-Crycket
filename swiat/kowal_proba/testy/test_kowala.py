@@ -85,9 +85,10 @@ class TestDanych(unittest.TestCase):
         pula = [i for i, P in D["przedmioty"].items() if P.get("pula")]
         # 29.11.2026 (D-182): pula to 10 broni i 40 zbroi zestawów Lasu (po 4 na slot i klasę); 2.12.2026 (D-207 etap 3):
         # + 5 mieczy Wojownika
-        self.assertEqual(len([i for i in pula if D["przedmioty"][i]["slot"] == "Weapon"]), 15)
+        # 3.12.2026: + 24 bronie setów Bagna i Dżungli (bronie_setow.py; stopnie bagno i dzungla, pule krain)
+        self.assertEqual(len([i for i in pula if D["przedmioty"][i]["slot"] == "Weapon"]), 39)
         # 2.12.2026 (D-207 etap 3, część 2): + 25 zbroi Wojownika (pula_wojownika_sklep.json, po 5 na slot)
-        self.assertEqual(len(pula), 80)
+        self.assertEqual(len(pula), 104)
         self.assertEqual(sorted({D["przedmioty"][i]["klasa"] for i in pula}), ["mag", "wojownik", "zwiadowca"])
         for k in ("mag", "zwiadowca", "wojownik"):
             bronie = [i for i in D["klasy"][k]["wszystkie"] if D["przedmioty"][i]["slot"] == "Weapon"
@@ -95,6 +96,22 @@ class TestDanych(unittest.TestCase):
             poz = [D["przedmioty"][i]["poziom"] for i in bronie]
             self.assertEqual(poz, sorted(poz), k)
             self.assertEqual(len(bronie), 6, k)   # 5 z puli + broń stopnia leśnego
+            # 3.12.2026: stopień bagienny — 4 bronie setów (Lv 11/13/15/18) + dawna broń stopnia (Lv 15), według poziomu
+            bagno = [i for i in D["klasy"][k]["wszystkie"] if D["przedmioty"][i]["slot"] == "Weapon"
+                     and D["przedmioty"][i]["nrStopnia"] == 2]
+            poz = [D["przedmioty"][i]["poziom"] for i in bagno]
+            self.assertEqual(poz, sorted(poz), k)
+            self.assertEqual(len(bagno), 5, k)
+            self.assertEqual(sorted(D["przedmioty"][i]["poziom"] for i in bagno if D["przedmioty"][i].get("pula")),
+                             [11, 13, 15, 18], k)
+            # stopień dżungli: 4 bronie setów (Lv 21/23/25/28) + dawna broń stopnia (np. Berło Słońca, Lv 22)
+            dz = [i for i in D["klasy"][k]["wszystkie"] if D["przedmioty"][i]["slot"] == "Weapon"
+                  and D["przedmioty"][i]["nrStopnia"] == 3]
+            poz = [D["przedmioty"][i]["poziom"] for i in dz]
+            self.assertEqual(poz, sorted(poz), k)
+            self.assertEqual(len(dz), 5, k)
+            self.assertEqual(sorted(D["przedmioty"][i]["poziom"] for i in dz if D["przedmioty"][i].get("pula")),
+                             [21, 23, 25, 28], k)
         P = D["przedmioty"]
         self.assertTrue(LK.czy_zalozyc(D, ["kot_mag_kostur"], "mag_rozdzka_z_patyka"))          # start → las
         self.assertTrue(LK.czy_zalozyc(D, ["mag_rozdzka_z_patyka"], "mag_kostur_ucznia"))       # Lv 1 → Lv 10
@@ -138,7 +155,8 @@ class TestDanych(unittest.TestCase):
         # 29.11.2026 (D-182): + 40 zbroi zestawów Lasu z puli Lv 1–10 (swiat/postacie/zestawy_sklep.json)
         # 2.12.2026 (D-207 etap 3): + 5 mieczy Wojownika z puli Lv 1–10 (bronie_klas_sklep.json)
         # 2.12.2026 (D-207 etap 3, część 2): + 25 zbroi Wojownika z puli Lv 1–10 (pula_wojownika_sklep.json)
-        self.assertEqual((len(D["przedmioty"]), len(D["czesci"])), (152, 8))
+        # 3.12.2026: + 24 bronie setów Bagna i Dżungli (bronie_klas_sklep.json, bronie_setow.py)
+        self.assertEqual((len(D["przedmioty"]), len(D["czesci"])), (176, 8))
         self.assertEqual(sorted(startowe), sorted(DANE.ustawienia()["przedmioty"]), "stopień startowy = ustawienia kowala")
         for k, Kl in D["klasy"].items():
             self.assertEqual(Kl["przedmioty"], [i for i in Kl["wszystkie"] if D["przedmioty"][i]["nrStopnia"] == 0], k)

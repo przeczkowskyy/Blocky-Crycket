@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Bronie Maga i Zwiadowcy (swiat/postacie/bronie_klas.py) i miecze Wojownika z puli (pula_wojownika.bronie_do_gry,
-od 2.12.2026) → Roblox: zasoby Model z GLB i kontener
+"""Bronie Maga i Zwiadowcy (swiat/postacie/bronie_klas.py), miecze Wojownika z puli (pula_wojownika.bronie_do_gry,
+od 2.12.2026) i bronie setów Bagna i Dżungli (bronie_setow.bronie_do_gry, od 3.12.2026) → Roblox: zasoby Model z GLB i kontener
 ReplicatedStorage/BronieKlas z gotowymi akcesoriami (Accessory: Handle + zaczep dłoni). Status: propozycja.
 
     python -B swiat/postacie/bronie_klas_roblox.py --sucho     # bez Studio: pliki, stan wgrań, plan
@@ -230,8 +230,9 @@ def stan():
 
 def zapisz_stan(s):
     s = dict(s)
-    s["opis"] = ("Zasoby Model broni Maga i Zwiadowcy (GLB z wynik/bronie_klas/przedmioty) i mieczy Wojownika (GLB z "
-                 "wynik/pula_wojownika_<zestaw>/przedmioty) wgrane do Roblox przez Studio. "
+    s["opis"] = ("Zasoby Model broni Maga i Zwiadowcy (GLB z wynik/bronie_klas/przedmioty), mieczy Wojownika (GLB z "
+                 "wynik/pula_wojownika_<zestaw>/przedmioty) i broni setów (wynik/bronie_<kraina>/przedmioty) wgrane "
+                 "do Roblox przez Studio. "
                  "Pisze swiat/postacie/bronie_klas_roblox.py — nie edytować ręcznie.")
     s["zgoda"] = "Karol 2026-11-14: modele i materiały do gry B&C bez pytania, póki gra jest w testach"
     tmp = STAN + ".tmp"
@@ -259,6 +260,20 @@ def bronie(tylko=None):
         wynik.append({"id": id_, "nazwa": nazwa, "klasa": klasa, "chwyt": chwyt, "klucz": None, "zestaw": zestaw,
                       "glb": glb, "lapa": "prawa", "zaczep": "RightGripAttachment",
                       "zrodlo": "swiat/postacie/pula_wojownika.py"})
+    # bronie setów Bagna i Dżungli (3.12.2026): modele z bronie_<kraina>.py, ikona z UI, ten sam kontener
+    from swiat.postacie import bronie_setow as BS
+    ikony = BS.ikony_roblox()
+    for s in BS.bronie_do_gry():
+        if tylko and s["id"] not in tylko:
+            continue
+        lewa = s["chwyt"] == "luk"
+        wynik.append({"id": s["id"], "nazwa": s["nazwa"], "klasa": s["klasa"], "chwyt": s["chwyt"],
+                      "klucz": s["ikona_klucz"], "zestaw": False, "glb": s["glb"],
+                      "lapa": "lewa" if lewa else "prawa", "zaczep": "LeftGripAttachment" if lewa else
+                      "RightGripAttachment", "zrodlo": "swiat/postacie/%s.py" % BS.KRAINY[s["kraina"]]["modul"],
+                      "ikona": (ikony.get(s["ikona_klucz"]) or {}).get("obraz", ""),
+                      "dodatki": {"Rodzaj": s["rodzaj"], "Rzadkosc": s["rzadkosc"], "Kraina": s["kraina"],
+                                  "Set": s["set"]}})
     return wynik
 
 
@@ -537,8 +552,8 @@ def wstaw(lista, st, s, sid, luau):
              "poswiata": "7FD3FF" if b["zestaw"] else None,
              "atrybuty": {"Wygenerowane": True, "Zrodlo": b["zrodlo"], "IdPrzedmiotu": b["id"],
                           "Nazwa": b["nazwa"], "Klasa": b["klasa"], "Chwyt": b["chwyt"], "Lapa": b["lapa"],
-                          "Zestaw": bool(b["zestaw"]), "Ikona": ik.get("obraz", ""),
-                          "ZasobModelu": str(st[b["id"]]["asset"]), "ObrotImportu": obrot}}
+                          "Zestaw": bool(b["zestaw"]), "Ikona": b.get("ikona") or ik.get("obraz", ""),
+                          "ZasobModelu": str(st[b["id"]]["asset"]), "ObrotImportu": obrot, **(b.get("dodatki") or {})}}
         print("  " + luau(kod(USTAW, JSON=json.dumps(json.dumps(P, ensure_ascii=False), ensure_ascii=False))))
         st[b["id"]]["kontener"] = "ReplicatedStorage/%s/%s" % (KONTENER, b["id"])
         st[b["id"]]["zaczep"] = {"nazwa": b["zaczep"], "pos": pos, "rot": rot}

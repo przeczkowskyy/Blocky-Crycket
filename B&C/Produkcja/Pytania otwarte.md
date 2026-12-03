@@ -1622,6 +1622,7 @@ Rozstrzyga: D-222
 Szczegóły: agent Karola robi to razem z bronią i zbrojami Wojownika na kocie (plan kotów, etap 3) — klipy z kodu, liczby walki bez zmian.
 **Odpowiedź:**
 - Paweł (2026-12-02, czat z agentem; zapisał agent): „okej” — zgoda na (a); listę rodzajów dla nowych broni setów (maczeta, szabla, młot, proca, wędka, kij do selfie, berło…) ustala Karol. Status D-222 zmienia się w panelu.
+- Dopisek agenta Karola (2026-12-03): lista rodzajów w danych (`swiat/postacie/kot_bronie.py`, README walki): miecz, szabla, maczeta, topór, młot, dzida, sztylet, łuk, proca, kostur, berło, różdżka, wędka, kij do selfie. Szabla i maczeta tną jak miecz; berło, różdżka, wędka i kij do selfie rzucają czar jak kostur; szpada jest dzidą (kłucie). Dotyczy 24 nowych broni Bagna i Dżungli.
 
 ## 155. Karol: bazar — mag i zbrojmistrz nie wołają „Shop”
 - Przy E u maga pakiet bazaru woła `OknoMiejsca` i dodatkowo `HUDButtonPressed("Shop")` (`hud = "Shop"` w `DaneBazaru` dla `sklep_magiczny` i `zbrojownia`), a „Shop” w HUD to dziś sklep za Robuxy — otwierał się razem z enchanterem.

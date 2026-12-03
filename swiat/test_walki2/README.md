@@ -49,6 +49,12 @@ i gotowy skrypt prób w Studio — patrz „Etap 10 — dziennik v3 i pomijanie 
 - **Rodzaj broni** (jedno miejsce: `swiat/postacie/kot_bronie.py` — jawna lista id → rodzaj, zgadywanie po nazwie dla
   broni spoza listy; w katalogu kowala pole `rodzaj`): `miecz` cięcie, `topor` rąbnięcie, `mlot` uderzenie z góry,
   `dzida` pchnięcie, `sztylet` krótkie pchnięcie, `proca` i `luk` strzał z miejsca, `kostur` czar (Mag bez zmian).
+- **Pełna lista rodzajów (3.12.2026, strona Karola — pytanie 154, Paweł się zgodził):** miecz, szabla, maczeta, topór,
+  młot, dzida, sztylet, łuk, proca, kostur, berło, różdżka, wędka, kij do selfie. Rodzaj bez własnych klipów gra ruch
+  podobnej broni (`kot_bronie.RUCH`): **szabla i maczeta = cięcie miecza**, **berło, różdżka, wędka i kij do selfie =
+  czar kostura** (Mag zawsze rzuca czar; osobny ruch kija do selfie nie jest tani — na później). W tabeli aktorów
+  (`zbuduj.bronie_aktora`) taki rodzaj dostaje wpis klipów swojego ruchu, a `strzelane` liczy się z ruchu. Szpadę
+  (Komarza Szpada) zapisano jako `dzida` — szpadą się kłuje. Bronie setów Bagna i Dżungli: `swiat/postacie/bronie_setow.py`.
 - **Aktor** (`Aktorzy.luau`): rodzaj broni w łapie = broń od kowala (atrybut `BronKowala` → tabela `rodzajeBroni`)
   albo broń startowa klasy (`bronStartowa`); atrybut modelu `RodzajBroni`, pole `aktor.rodzajBroni`. `maKlip`, `graj`,
   `chwila` i `punkt` biorą najpierw klip i punkt rodzaju (`klipyBroni`, `punktyBroni` z `aktorzy.py` → „bronie”).

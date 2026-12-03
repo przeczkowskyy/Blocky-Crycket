@@ -3,6 +3,7 @@
 """Próba w Play: ruch ataku według rodzaju broni (D-222) i miecze Wojownika na kocie (D-207 etap 3), 2.12.2026.
 
     python -B swiat/test_walki2/testy/proba_broni_play.py [--studio <id>] [--wyj <folder>] [--tylko B1,B5]
+    python -B swiat/test_walki2/testy/proba_broni_play.py --partia bagno     # bronie setów Bagna (3.12.2026)
 
 Jak proba_kotow_play.py (ten sam próbnik walki, znacznik próby — prawdziwy zapis gracza nietknięty; cudzy Play: czekamy
 co 2 min, najwyżej 12 min, i nie zatrzymujemy), ale gracz dostaje broń od kowala atrybutem StrojProba_<klasa> (ten sam,
@@ -18,6 +19,17 @@ Dla każdej: aktor gracza jest kotem, atrybut RodzajBroni, broń w łapie (spaw 
 klip rodzaju (dziennik ZagraneKlipy), pociski w scenie (Kamyk / Strzala: były i zniknęły), przesunięcie aktora gracza
 (broń strzelana: bez doskoku), wynik klienta = wynik serwera, bez niezgodności many i pasków i bez błędów obsługi.
   B8 konsola bez błędów naszych pakietów
+Partia „bagno” (3.12.2026, bronie setów — swiat/postacie/bronie_bagna.py; nowe rodzaje grają ruch podobnej broni):
+  S1 Wojownik, Zębata Szabla Kłodokłapa → szabla (ruch miecza), atak (cięcie)
+  S2 Wojownik, Komarza Szpada          → dzida, atak_pchniecie
+  S3 Zwiadowca, Łuk Rechotka (lewa łapa) → luk, atak_luk + idle_luk, strzała
+  S4 Zwiadowca, Proca z Wyrzuconego Drewna → proca, atak_proca, kamyk
+  S5 Mag, Wędka Czarodzieja             → wedka (ruch kostura), atak: iskra z broni
+  S6 Mag, Kostur Bulgotnika (epicki)    → kostur, atak: iskra z broni
+  S7 konsola bez błędów naszych pakietów
+Partia „dzungla” (3.12.2026, swiat/postacie/bronie_dzungli.py): D1 Maczeta Turysty (maczeta = cięcie), D2 Ostrze
+Słonecznego Kamienia (miecz), D3 Bananowy Łuk, D4 Łuk Jaguara, D5 Kij do Selfie (Mag: rodzaj kij_do_selfie, czar),
+D6 Wędka Czarodzieja (rodzaj u Maga po poprawce Aktorzy.rodzajBroni), D7 konsola.
 Wynik: <wyj>/wynik.json. Kod 0 = wszystko OK, 1 = błąd, 2 = brak warunków.
 """
 import argparse
@@ -42,6 +54,24 @@ WALKI = (
     ("B6", "zwiadowca", "zwiad_luk_z_wieszaka", "luk", "atak_luk", True),
     ("B7", "zwiadowca", "zwiad_proca_z_galezi", "proca", "atak_proca", True),
 )
+PARTIE = {
+    "bagno": (
+        ("S1", "wojownik", "bagno_zebata_szabla", "szabla", "atak", False),
+        ("S2", "wojownik", "bagno_komarza_szpada", "dzida", "atak_pchniecie", False),
+        ("S3", "zwiadowca", "bagno_luk_rechotka", "luk", "atak_luk", True),
+        ("S4", "zwiadowca", "bagno_proca_z_drewna", "proca", "atak_proca", True),
+        ("S5", "mag", "bagno_wedka_czarodzieja", "wedka", "atak", True),
+        ("S6", "mag", "bagno_kostur_bulgotnika", "kostur", "atak", True),
+    ),
+    "dzungla": (
+        ("D1", "wojownik", "dzungla_maczeta_turysty", "maczeta", "atak", False),
+        ("D2", "wojownik", "dzungla_ostrze_slonca", "miecz", "atak", False),
+        ("D3", "zwiadowca", "dzungla_bananowy_luk", "luk", "atak_luk", True),
+        ("D4", "zwiadowca", "dzungla_luk_jaguara", "luk", "atak_luk", True),
+        ("D5", "mag", "dzungla_kij_do_selfie", "kij_do_selfie", "atak", True),
+        ("D6", "mag", "bagno_wedka_czarodzieja", "wedka", "atak", True),   # poprawka rodzaju u Maga (S5 Bagna)
+    ),
+}
 
 # próbnik z proba_kotow_play + pociski w scenie, przesunięcie aktora gracza i rodzaj broni
 PROBNIK = PK.PROBNIK.replace(
@@ -95,7 +125,12 @@ def main():
     ap.add_argument("--studio", default=None)
     ap.add_argument("--wyj", default=os.path.join(TU, "..", "klatki", "proba_broni"))
     ap.add_argument("--tylko", default="")
+    ap.add_argument("--partia", default="", choices=[""] + sorted(PARTIE))
     a = ap.parse_args()
+    walki = PARTIE[a.partia] if a.partia else WALKI
+    kod_konsoli = (walki[0][0][0] + str(len(walki) + 1)) if a.partia else "B8"
+    if a.partia and a.wyj == os.path.join(TU, "..", "klatki", "proba_broni"):
+        a.wyj = os.path.join(TU, "..", "klatki", "proba_broni_" + a.partia)
     tylko = {x for x in a.tylko.split(",") if x}
     assert "pociskiMax" in PROBNIK and "rodzajBroni" in PROBNIK, "próbnik: podmiana nie weszła"
     os.makedirs(a.wyj, exist_ok=True)
@@ -133,14 +168,15 @@ def main():
         wynik["fps"] = fps
         log("widok rysuje %s kl./s%s" % (fps, " — scena pchana haczykiem „przewin”" if pchaj else ""))
         stare = js(GRACZ + 'return game:GetService("HttpService"):JSONEncode({ w = g:GetAttribute("StrojProba_wojownik"), '
-                   'z = g:GetAttribute("StrojProba_zwiadowca"), r = g:GetAttribute("Race") })', "Server")
+                   'z = g:GetAttribute("StrojProba_zwiadowca"), m = g:GetAttribute("StrojProba_mag"), '
+                   'r = g:GetAttribute("Race") })', "Server")
         wynik["atrybuty_przed"] = stare
         sp.luau(KP + 'k:SetAttribute("TestBohater", true) k:SetAttribute("TestBezSesji", true) return "ok"', "Server")
         gotowy = js(KP + 'local t0 = os.clock() while os.clock() - t0 < 40 and not k:GetAttribute("SerwerGotowy") do task.wait(0.5) end '
                     'return H:JSONEncode({ serwer = k:GetAttribute("SerwerGotowy"), potworow = #k.Stan:GetChildren() })', "Server", 60)
         log("las:", gotowy)
         sp.luau(GRACZ + 'g:SetAttribute("Race", "Human") return "ok"', "Server")
-        for kod, klasa, bron, rodzaj, klip, strzelana in WALKI:
+        for kod, klasa, bron, rodzaj, klip, strzelana in walki:
             if tylko and kod not in tylko:
                 continue
             try:
@@ -226,15 +262,15 @@ def main():
         def lua(v):
             return '"%s"' % v if isinstance(v, str) else "nil"
         sp.luau(GRACZ + 'g:SetAttribute("StrojProba_wojownik", %s) g:SetAttribute("StrojProba_zwiadowca", %s) '
-                'g:SetAttribute("Race", %s) return "ok"' % (lua(stare.get("w")), lua(stare.get("z")), lua(stare.get("r"))),
-                "Server")
+                'g:SetAttribute("StrojProba_mag", %s) g:SetAttribute("Race", %s) return "ok"' % (
+                    lua(stare.get("w")), lua(stare.get("z")), lua(stare.get("m")), lua(stare.get("r"))), "Server")
         sp.luau(KP + 'k:SetAttribute("TestBezSesji", nil) return "ok"', "Server")
         kons = sp.konsola()
         nasze = [x for x in kons.splitlines() if any(t in x for t in ("TestWalki2", "Aktorzy", "Klipy", "Odtwarzacz", "LasPasGra",
                                                                        "StrojeProba", "KlientPotworow", "Efekty"))
                  and any(t in x.lower() for t in ("error", "błąd", "blad", "warn", "stack", "nil"))]
         wynik["konsola_ogon"] = kons.splitlines()[-80:]
-        punkt("B8", not nasze, "konsola: %d wierszy z naszych pakietów z błędem/ostrzeżeniem%s" % (
+        punkt(kod_konsoli, not nasze, "konsola: %d wierszy z naszych pakietów z błędem/ostrzeżeniem%s" % (
             len(nasze), (": %s" % nasze[:6]) if nasze else ""), nasze[:30])
     wynik["edit_po"] = getattr(sp, "edit_po", None)
     zapisz()

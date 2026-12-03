@@ -1,0 +1,1124 @@
+{
+ "modul": "bronie_bagna",
+ "pula": "Bagno, Lv 11-20",
+ "kraina": "bagno",
+ "klasy": [
+  "wojownik",
+  "zwiadowca",
+  "mag"
+ ],
+ "status": "propozycja",
+ "korekty_chwytu": {
+  "HatAttachment": {
+   "zaczep": "KapeluszAttachment",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  "RightGripAttachment": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0,
+    0
+   ],
+   "rot": [
+    -90,
+    0,
+    0
+   ]
+  },
+  "miecz": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "rot": [
+    -41.641,
+    -61.118,
+    62.764
+   ]
+  },
+  "rozdzka": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    -30.0,
+    10.0,
+    0.0
+   ]
+  },
+  "drzewce": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "rot": [
+    -90.0,
+    5.0,
+    0.0
+   ]
+  },
+  "proca": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "rot": [
+    -85.0,
+    30.0,
+    0.0
+   ]
+  },
+  "luk": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.2,
+    0.25,
+    0.0
+   ],
+   "rot": [
+    -3.149,
+    -48.362,
+    45.274
+   ]
+  },
+  "tarcza": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "ksiega": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.2,
+    0.4,
+    -0.2
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "rodzaje_chwytu": {
+  "miecz": {
+   "lapa": "prawa",
+   "zaczep_standardowy": "RightGripAttachment",
+   "opis": "broń jednoręczna (miecz, tasak, pałka, pogrzebacz): pięść na rękojeści, ostrze w górę, pochylone 20° do przodu i 10° na zewnątrz, obrócone o 45° wokół własnej osi (wewnętrzna krawędź z dala od przedramienia), rękojeść nisko i z przodu łapy",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -41.641,
+     -61.118,
+     62.764
+    ]
+   },
+   "upadek": "prawa"
+  },
+  "rozdzka": {
+   "lapa": "prawa",
+   "zaczep_standardowy": "RightGripAttachment",
+   "opis": "różdżka: lekki chwyt przy końcu, czubek do przodu i w górę",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     -30.0,
+     10.0,
+     0.0
+    ]
+   },
+   "upadek": "prawa"
+  },
+  "drzewce": {
+   "lapa": "prawa",
+   "zaczep_standardowy": "RightGripAttachment",
+   "opis": "kostur, włócznia, chorągiew: drzewce pionowo wzdłuż łapy, dół przy ziemi (chwyt kostura Kota-Maga, odsunięty o 0,04 na zewnątrz i 5° od rękawa; nazwa „drzewce” jak w bibliotece)",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "upadek": "prawa"
+  },
+  "proca": {
+   "lapa": "prawa",
+   "zaczep_standardowy": "RightGripAttachment",
+   "opis": "proca: rękojeść w pięści, widełki w górę, skórka z kamykiem do przodu",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -85.0,
+     30.0,
+     0.0
+    ]
+   },
+   "upadek": "prawa"
+  },
+  "luk": {
+   "lapa": "lewa",
+   "zaczep_standardowy": "LeftGripAttachment",
+   "opis": "łuk: majdan w lewej łapie, górne ramię pochylone do przodu i na zewnątrz (z dala od przedramienia), łuk obrócony bokiem do patrzącego z przodu — widać jego wygięcie",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.2,
+     0.25,
+     0.0
+    ],
+    "rot": [
+     -3.149,
+     -48.362,
+     45.274
+    ]
+   },
+   "upadek": "lewa"
+  },
+  "tarcza": {
+   "lapa": "lewa",
+   "zaczep_standardowy": "LeftGripAttachment",
+   "opis": "tarcza: na lewym przedramieniu (pasy na łapie), lico na zewnątrz — jak tarcza Rycerza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0,
+     0.0,
+     0.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "upadek": "lewa"
+  },
+  "ksiega": {
+   "lapa": "lewa",
+   "zaczep_standardowy": "LeftGripAttachment",
+   "opis": "księga: mała, zamknięta, trzymana za górną krawędź w lewej łapie, wisi przed bokiem (odsunięta do przodu i na zewnątrz, z dala od ogona), okładką do przodu i na zewnątrz",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.2,
+     0.4,
+     -0.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "upadek": "lewa"
+  }
+ },
+ "upadek": {
+  "klip": "upadek",
+  "fps": 30,
+  "zapas": 0.02,
+  "przejscie": "a = clamp((klatka - od_klatki) / (do_klatki - od_klatki), 0, 1); C0 = C0_chwytu:Lerp(C0_upadku, a); C0_x = zaczep * CFrame.new(pos) * CFrame.fromOrientation(rot w radianach); po klipie z powrotem korekta chwytu",
+  "grupy": {
+   "prawa": {
+    "zaczep": "KosturAttachment",
+    "kosc": "StaffPivot",
+    "od_klatki": 22,
+    "do_klatki": 33,
+    "ulozenie": "broń wypada z łapy w kl. 22 (jak kostur Kota-Maga) i w locie obraca się do ułożenia kostura: leży płasko przed kotem, oś broni poziomo wzdłuż leżącego kota, lico (+Z) do ziemi, rękojeść w miejscu lądowania kostura (kl. 33), podniesiona tak, żeby najniższy punkt był 0,02 nad ziemią"
+   },
+   "helm": {
+    "zaczep": "KapeluszAttachment",
+    "kosc": "HatPivot",
+    "od_klatki": 30,
+    "do_klatki": 40,
+    "ulozenie": "hełm zsuwa się z głowy w kl. 30 (jak kapelusz Kota-Maga) i w locie prostuje się: stoi na ziemi obok głowy kopułą do góry (obrót wokół pionu jak kapelusz, −30°), odsunięty od głowy, najniższy punkt 0,02 nad ziemią; okno przejścia (domyślnie kl. 30→40) dobiera budowa dla każdego hełmu — krótsze, gdy hełm szybciej schodzi z głowy"
+   },
+   "lewa": {
+    "zaczep": "LeftGripAttachment",
+    "kosc": "LeftHand",
+    "od_klatki": 20,
+    "do_klatki": 32,
+    "ulozenie": "lewa łapa nie ma kości nośnej: przedmiot zostaje przy łapie i w czasie upadania (domyślnie kl. 20, kolana miękną, → kl. 32, kot leży; okno dobiera budowa tak, żeby w żadnej klatce nie zszedł pod ziemię) kładzie się płasko na ziemi pod łapą (najcieńszą osią pionowo), skręcony wokół pionu tak, żeby jak najmniej wchodził w leżącego kota; tylko przedmiot, który w stałym chwycie schodzi pod ziemię"
+   }
+  }
+ },
+ "przedmioty": [
+  {
+   "id": "bagno_miecz_z_wiosla",
+   "nazwa": "Miecz z Wiosła",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "bagno_miecz_z_wiosla",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.08,
+      0.08,
+      0.03
+     ],
+     "rot": [
+      -41.641,
+      -61.118,
+      62.764
+     ],
+     "chwyt": "miecz",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       0.1645,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": "wynik/bronie_bagna/przedmioty/bagno_miecz_z_wiosla.fbx",
+     "glb": "wynik/bronie_bagna/przedmioty/bagno_miecz_z_wiosla.glb",
+     "trojkaty": 1608,
+     "attachment_pos": [
+      0.0,
+      -0.735,
+      -0.002
+     ],
+     "wymiary": [
+      0.68,
+      2.67,
+      0.224
+     ]
+    }
+   ],
+   "rodzaj": "miecz",
+   "rzadkosc": "zwykly",
+   "set": "Flisak",
+   "kraina": "bagno",
+   "plik_ikony": "wynik/bronie_bagna/ikony/bagno_miecz_z_wiosla_ikona.png",
+   "ikona_klucz": "Bron_Bagno1_Wojownik",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Bagno1_Wojownik.png",
+   "ikona": "rbxassetid://72364528640454"
+  },
+  {
+   "id": "bagno_miecz_z_huby",
+   "nazwa": "Miecz z Huby",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "bagno_miecz_z_huby",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.08,
+      0.08,
+      0.03
+     ],
+     "rot": [
+      -41.641,
+      -61.118,
+      62.764
+     ],
+     "chwyt": "miecz",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       0.1069,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": "wynik/bronie_bagna/przedmioty/bagno_miecz_z_huby.fbx",
+     "glb": "wynik/bronie_bagna/przedmioty/bagno_miecz_z_huby.glb",
+     "trojkaty": 3264,
+     "attachment_pos": [
+      0.0142,
+      -0.71,
+      0.0024
+     ],
+     "wymiary": [
+      0.861,
+      2.52,
+      0.345
+     ]
+    }
+   ],
+   "rodzaj": "miecz",
+   "rzadkosc": "zwykly",
+   "set": "Rycerz Muchomor",
+   "kraina": "bagno",
+   "plik_ikony": "wynik/bronie_bagna/ikony/bagno_miecz_z_huby_ikona.png",
+   "ikona_klucz": "Bron_Bagno2_Wojownik",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Bagno2_Wojownik.png",
+   "ikona": "rbxassetid://93201803467754"
+  },
+  {
+   "id": "bagno_komarza_szpada",
+   "nazwa": "Komarza Szpada",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "bagno_komarza_szpada",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.08,
+      0.08,
+      0.03
+     ],
+     "rot": [
+      -41.641,
+      -61.118,
+      62.764
+     ],
+     "chwyt": "miecz",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       -0.0846,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": "wynik/bronie_bagna/przedmioty/bagno_komarza_szpada.fbx",
+     "glb": "wynik/bronie_bagna/przedmioty/bagno_komarza_szpada.glb",
+     "trojkaty": 2358,
+     "attachment_pos": [
+      -0.0114,
+      -0.915,
+      0.0
+     ],
+     "wymiary": [
+      0.746,
+      2.79,
+      0.723
+     ]
+    }
+   ],
+   "rodzaj": "dzida",
+   "rzadkosc": "zwykly",
+   "set": "Komarnik",
+   "kraina": "bagno",
+   "plik_ikony": "wynik/bronie_bagna/ikony/bagno_komarza_szpada_ikona.png",
+   "ikona_klucz": "Bron_Bagno3_Wojownik",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Bagno3_Wojownik.png",
+   "ikona": "rbxassetid://117674847525009"
+  },
+  {
+   "id": "bagno_zebata_szabla",
+   "nazwa": "Zębata Szabla Kłodokłapa",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "bagno_zebata_szabla",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.08,
+      0.08,
+      0.03
+     ],
+     "rot": [
+      -41.641,
+      -61.118,
+      62.764
+     ],
+     "chwyt": "miecz",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       0.1569,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": "wynik/bronie_bagna/przedmioty/bagno_zebata_szabla.fbx",
+     "glb": "wynik/bronie_bagna/przedmioty/bagno_zebata_szabla.glb",
+     "trojkaty": 3696,
+     "attachment_pos": [
+      -0.0389,
+      -0.7802,
+      -0.005
+     ],
+     "wymiary": [
+      0.665,
+      2.56,
+      0.23
+     ]
+    }
+   ],
+   "rodzaj": "szabla",
+   "rzadkosc": "epicki",
+   "set": "Pancerz Kłodokłapa",
+   "kraina": "bagno",
+   "plik_ikony": "wynik/bronie_bagna/ikony/bagno_zebata_szabla_ikona.png",
+   "ikona_klucz": "Bron_BagnoEpicki_Wojownik",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_BagnoEpicki_Wojownik.png",
+   "ikona": "rbxassetid://111575403425962"
+  },
+  {
+   "id": "bagno_proca_z_drewna",
+   "nazwa": "Proca z Wyrzuconego Drewna",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "bagno_proca_z_drewna",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.12,
+      0.03,
+      0.0
+     ],
+     "rot": [
+      -85.0,
+      30.0,
+      0.0
+     ],
+     "chwyt": "proca",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       -0.1461,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": "wynik/bronie_bagna/przedmioty/bagno_proca_z_drewna.fbx",
+     "glb": "wynik/bronie_bagna/przedmioty/bagno_proca_z_drewna.glb",
+     "trojkaty": 1380,
+     "attachment_pos": [
+      -0.0071,
+      -0.4087,
+      -0.149
+     ],
+     "wymiary": [
+      1.019,
+      1.777,
+      0.548
+     ]
+    }
+   ],
+   "rodzaj": "proca",
+   "rzadkosc": "zwykly",
+   "set": "Szperacz",
+   "kraina": "bagno",
+   "plik_ikony": "wynik/bronie_bagna/ikony/bagno_proca_z_drewna_ikona.png",
+   "ikona_klucz": "Bron_Bagno1_Zwiadowca",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Bagno1_Zwiadowca.png",
+   "ikona": "rbxassetid://95675667681300"
+  },
+  {
+   "id": "bagno_trzcinowy_luk",
+   "nazwa": "Trzcinowy Łuk",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "bagno_trzcinowy_luk",
+     "kosc": "LeftHand",
+     "zakrywa": false,
+     "zaczep": "LeftGripAttachment",
+     "pos": [
+      0.2,
+      0.25,
+      0.0
+     ],
+     "rot": [
+      -3.149,
+      -48.362,
+      45.274
+     ],
+     "chwyt": "luk",
+     "zaczep_standardowy": "LeftGripAttachment",
+     "korekta_upadku": {
+      "grupa": "lewa",
+      "od_klatki": 20,
+      "do_klatki": 26,
+      "pos": [
+       0.2467,
+       0.2409,
+       0.0082
+      ],
+      "rot": [
+       -8.468,
+       -21.47,
+       -10.051
+      ]
+     },
+     "fbx": "wynik/bronie_bagna/przedmioty/bagno_trzcinowy_luk.fbx",
+     "glb": "wynik/bronie_bagna/przedmioty/bagno_trzcinowy_luk.glb",
+     "trojkaty": 1748,
+     "attachment_pos": [
+      -0.0681,
+      -0.0754,
+      0.144
+     ],
+     "wymiary": [
+      0.414,
+      1.728,
+      0.728
+     ]
+    }
+   ],
+   "rodzaj": "luk",
+   "rzadkosc": "zwykly",
+   "set": "Trzcinowy Włóczęga",
+   "kraina": "bagno",
+   "plik_ikony": "wynik/bronie_bagna/ikony/bagno_trzcinowy_luk_ikona.png",
+   "ikona_klucz": "Bron_Bagno2_Zwiadowca",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Bagno2_Zwiadowca.png",
+   "ikona": "rbxassetid://124155063451310"
+  },
+  {
+   "id": "bagno_luk_wazki",
+   "nazwa": "Łuk Ważki",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "bagno_luk_wazki",
+     "kosc": "LeftHand",
+     "zakrywa": false,
+     "zaczep": "LeftGripAttachment",
+     "pos": [
+      0.2,
+      0.25,
+      0.0
+     ],
+     "rot": [
+      -3.149,
+      -48.362,
+      45.274
+     ],
+     "chwyt": "luk",
+     "zaczep_standardowy": "LeftGripAttachment",
+     "korekta_upadku": {
+      "grupa": "lewa",
+      "od_klatki": 20,
+      "do_klatki": 30,
+      "pos": [
+       0.4031,
+       0.2105,
+       0.0355
+      ],
+      "rot": [
+       71.824,
+       -48.967,
+       -40.277
+      ]
+     },
+     "fbx": "wynik/bronie_bagna/przedmioty/bagno_luk_wazki.fbx",
+     "glb": "wynik/bronie_bagna/przedmioty/bagno_luk_wazki.glb",
+     "trojkaty": 1628,
+     "attachment_pos": [
+      0.0,
+      0.0,
+      -0.1224
+     ],
+     "wymiary": [
+      0.164,
+      1.857,
+      0.964
+     ]
+    }
+   ],
+   "rodzaj": "luk",
+   "rzadkosc": "zwykly",
+   "set": "Łowca Ważek",
+   "kraina": "bagno",
+   "plik_ikony": "wynik/bronie_bagna/ikony/bagno_luk_wazki_ikona.png",
+   "ikona_klucz": "Bron_Bagno3_Zwiadowca",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Bagno3_Zwiadowca.png",
+   "ikona": "rbxassetid://80724430664324"
+  },
+  {
+   "id": "bagno_luk_rechotka",
+   "nazwa": "Łuk Rechotka",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "bagno_luk_rechotka",
+     "kosc": "LeftHand",
+     "zakrywa": false,
+     "zaczep": "LeftGripAttachment",
+     "pos": [
+      0.2,
+      0.25,
+      0.0
+     ],
+     "rot": [
+      -3.149,
+      -48.362,
+      45.274
+     ],
+     "chwyt": "luk",
+     "zaczep_standardowy": "LeftGripAttachment",
+     "korekta_upadku": {
+      "grupa": "lewa",
+      "od_klatki": 20,
+      "do_klatki": 26,
+      "pos": [
+       0.2739,
+       0.2356,
+       0.0129
+      ],
+      "rot": [
+       74.456,
+       -51.361,
+       137.4
+      ]
+     },
+     "fbx": "wynik/bronie_bagna/przedmioty/bagno_luk_rechotka.fbx",
+     "glb": "wynik/bronie_bagna/przedmioty/bagno_luk_rechotka.glb",
+     "trojkaty": 2728,
+     "attachment_pos": [
+      0.0,
+      0.0,
+      0.1168
+     ],
+     "wymiary": [
+      0.425,
+      1.638,
+      0.784
+     ]
+    }
+   ],
+   "rodzaj": "luk",
+   "rzadkosc": "epicki",
+   "set": "Strój Rechotka",
+   "kraina": "bagno",
+   "plik_ikony": "wynik/bronie_bagna/ikony/bagno_luk_rechotka_ikona.png",
+   "ikona_klucz": "Bron_BagnoEpicki_Zwiadowca",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_BagnoEpicki_Zwiadowca.png",
+   "ikona": "rbxassetid://108141767420553"
+  },
+  {
+   "id": "bagno_wedka_czarodzieja",
+   "nazwa": "Wędka Czarodzieja",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "bagno_wedka_czarodzieja",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.12,
+      0.03,
+      0.0
+     ],
+     "rot": [
+      -90.0,
+      5.0,
+      0.0
+     ],
+     "chwyt": "drzewce",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       -0.083,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": "wynik/bronie_bagna/przedmioty/bagno_wedka_czarodzieja.fbx",
+     "glb": "wynik/bronie_bagna/przedmioty/bagno_wedka_czarodzieja.glb",
+     "trojkaty": 2006,
+     "attachment_pos": [
+      -0.1888,
+      -0.88,
+      -0.1325
+     ],
+     "wymiary": [
+      0.568,
+      3.45,
+      0.455
+     ]
+    }
+   ],
+   "rodzaj": "wedka",
+   "rzadkosc": "zwykly",
+   "set": "Czarodziej Wędkarz",
+   "kraina": "bagno",
+   "plik_ikony": "wynik/bronie_bagna/ikony/bagno_wedka_czarodzieja_ikona.png",
+   "ikona_klucz": "Bron_Bagno1_Mag",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Bagno1_Mag.png",
+   "ikona": "rbxassetid://128320871571268"
+  },
+  {
+   "id": "bagno_kostur_zarodnikow",
+   "nazwa": "Kostur Zarodników",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "bagno_kostur_zarodnikow",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.12,
+      0.03,
+      0.0
+     ],
+     "rot": [
+      -90.0,
+      5.0,
+      0.0
+     ],
+     "chwyt": "drzewce",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       -0.1731,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": "wynik/bronie_bagna/przedmioty/bagno_kostur_zarodnikow.fbx",
+     "glb": "wynik/bronie_bagna/przedmioty/bagno_kostur_zarodnikow.glb",
+     "trojkaty": 2588,
+     "attachment_pos": [
+      -0.02,
+      -0.723,
+      0.0
+     ],
+     "wymiary": [
+      0.9,
+      3.216,
+      0.9
+     ]
+    }
+   ],
+   "rodzaj": "kostur",
+   "rzadkosc": "zwykly",
+   "set": "Zarodnikarz",
+   "kraina": "bagno",
+   "plik_ikony": "wynik/bronie_bagna/ikony/bagno_kostur_zarodnikow_ikona.png",
+   "ikona_klucz": "Bron_Bagno2_Mag",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Bagno2_Mag.png",
+   "ikona": "rbxassetid://132085132957457"
+  },
+  {
+   "id": "bagno_kostur_swietlikow",
+   "nazwa": "Kostur z Siatką na Świetliki",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "bagno_kostur_swietlikow",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.12,
+      0.03,
+      0.0
+     ],
+     "rot": [
+      -90.0,
+      5.0,
+      0.0
+     ],
+     "chwyt": "drzewce",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       -0.1406,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": "wynik/bronie_bagna/przedmioty/bagno_kostur_swietlikow.fbx",
+     "glb": "wynik/bronie_bagna/przedmioty/bagno_kostur_swietlikow.glb",
+     "trojkaty": 2832,
+     "attachment_pos": [
+      0.1254,
+      -0.8635,
+      0.0
+     ],
+     "wymiary": [
+      0.739,
+      3.547,
+      0.835
+     ]
+    }
+   ],
+   "rodzaj": "kostur",
+   "rzadkosc": "zwykly",
+   "set": "Świetlikarz",
+   "kraina": "bagno",
+   "plik_ikony": "wynik/bronie_bagna/ikony/bagno_kostur_swietlikow_ikona.png",
+   "ikona_klucz": "Bron_Bagno3_Mag",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_Bagno3_Mag.png",
+   "ikona": "rbxassetid://90167252582020"
+  },
+  {
+   "id": "bagno_kostur_bulgotnika",
+   "nazwa": "Kostur Bulgotnika",
+   "slot": "Weapon",
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [
+    {
+     "id": "bagno_kostur_bulgotnika",
+     "kosc": "StaffPivot",
+     "zakrywa": false,
+     "zaczep": "KosturAttachment",
+     "pos": [
+      -0.12,
+      0.03,
+      0.0
+     ],
+     "rot": [
+      -90.0,
+      5.0,
+      0.0
+     ],
+     "chwyt": "drzewce",
+     "zaczep_standardowy": "RightGripAttachment",
+     "korekta_upadku": {
+      "grupa": "prawa",
+      "od_klatki": 22,
+      "do_klatki": 33,
+      "pos": [
+       -0.08,
+       -0.0531,
+       0.0
+      ],
+      "rot": [
+       -90.0,
+       0.0,
+       0.0
+      ]
+     },
+     "fbx": "wynik/bronie_bagna/przedmioty/bagno_kostur_bulgotnika.fbx",
+     "glb": "wynik/bronie_bagna/przedmioty/bagno_kostur_bulgotnika.glb",
+     "trojkaty": 3920,
+     "attachment_pos": [
+      0.0612,
+      -0.87,
+      0.0
+     ],
+     "wymiary": [
+      0.782,
+      3.54,
+      0.66
+     ]
+    }
+   ],
+   "rodzaj": "kostur",
+   "rzadkosc": "epicki",
+   "set": "Szaty Bulgotnika",
+   "kraina": "bagno",
+   "plik_ikony": "wynik/bronie_bagna/ikony/bagno_kostur_bulgotnika_ikona.png",
+   "ikona_klucz": "Bron_BagnoEpicki_Mag",
+   "ikona_ui": "assets/processed/ZestawyIkony/Bron_BagnoEpicki_Mag.png",
+   "ikona": "rbxassetid://135963095953779"
+  }
+ ]
+}
