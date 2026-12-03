@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T13:52:42+01:00",
+ "aktualizacja": "2026-12-03T13:58:39+01:00",
  "prace": [
   {
    "id": "bronie-legend-unique",
    "tytul": "Bronie legend i Unique: wdrożenie Arcykota i efektów",
    "stan": "w_toku",
-   "etap": "Styk z walką gotowy (OdtwarzaczWalki2), Aktorzy nieruszany; próba Play",
+   "etap": "Arcykot: końcowa próba Play; plansze Smoka i Ninji gotowe",
    "start": "2026-12-03T13:25:56+01:00",
-   "koniec_szacowany": "2026-12-03T15:39:53+01:00",
-   "aktualizacja": "2026-12-03T13:49:53+01:00",
+   "koniec_szacowany": "2026-12-03T14:58:39+01:00",
+   "aktualizacja": "2026-12-03T13:58:39+01:00",
    "obszary": [
     "swiat/postacie/bronie_gladkie_unique*",
     "swiat/efekty_broni",
