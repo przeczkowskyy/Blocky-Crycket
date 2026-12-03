@@ -3,7 +3,8 @@
 Co robi:
   * trzyma w danych lokalnych panelu (poza repozytorium) osobiste kody wejścia Karola i Pawła oraz klucz skrzynki,
   * buduje lekki eksport nowego ekranu i wdraża go razem z małym serwerem (`panel/chmura/`),
-  * w działającym panelu co minutę odbiera skrzynkę z chmury: decyzje o raportach i odpowiedzi na pytania zapisane
+  * w działającym panelu co minutę odbiera skrzynkę z chmury: decyzje o raportach, odpowiedzi na pytania i (od 3.12)
+    potwierdzenia decyzji z jednym podpisem zapisane
     przez adres w chmurze trafiają do sejfu i danych panelu z podpisem osoby, do której należał kod; stała
     synchronizacja panelu wypycha je potem na GitHub. Po zmianie danych odświeża też to, co widać w chmurze.
 Pilnowanie działa tylko tam, gdzie wykonano `python panel/narzedzia/chmura.py wdroz` (znacznik w danych lokalnych),
@@ -202,6 +203,27 @@ def zastosuj(wpis):
     if wpis.get("typ") == "odpowiedz":
         zapis.odpowiedz(int(cel), dane.get("tekst"), (sejf.plan().get("wersje") or {}).get("pytania"), kto, ZNACZNIK)
         return "odpowiedź na pytanie %s (%s)" % (cel, kto)
+    if wpis.get("typ") in ("potwierdzenie", "status"):
+        # decyzja z jednym podpisem (D-043): odpowiedź drugiej osoby albo oznaczenie jako nieaktualnej. `wobec` to stan,
+        # który osoba widziała w chmurze — inny niż w Rejestrze oznacza, że decyzja zmieniła się po drodze (nie zapisuję).
+        if not re.match(r"^D-\d{1,4}$", cel):
+            return "pominięte: zły identyfikator decyzji"
+        wobec = dane.get("wobec") if isinstance(dane.get("wobec"), dict) else {}
+        odcisk = sejf.odcisk_decyzji(cel, wobec.get("status"),
+                                     {"zdecydowal": {"kto": wobec.get("kto"), "data": wobec.get("data")}})
+        if wpis.get("typ") == "potwierdzenie":
+            zapis.potwierdz_decyzje(cel, dane.get("odpowiedz"), dane.get("uzasadnienie") or None, None, kto, ZNACZNIK,
+                                    odcisk=odcisk)
+            return "potwierdzenie %s: %s (%s)" % (cel, dane.get("odpowiedz"), kto)
+        if dane.get("status") != "nieaktualna":
+            return "pominięte: w chmurze decyzję można tylko oznaczyć jako nieaktualną"
+        plan = sejf.plan()
+        d = next((x for x in plan.get("decyzje") or [] if x.get("id") == cel), None)
+        if not d or sejf.kanoniczne(d.get("czeka_na")) != sejf.kanoniczne(kto) or \
+                sejf.odcisk_decyzji(cel, d.get("status"), d) != odcisk:
+            return "pominięte: decyzja zmieniła się albo nie czeka na tę osobę"
+        zapis.zmien_status_decyzji(cel, "nieaktualna", None, (plan.get("wersje") or {}).get("decyzje"), kto, ZNACZNIK)
+        return "decyzja %s oznaczona jako nieaktualna (%s)" % (cel, kto)
     return "pominięte: nieznany rodzaj wpisu"
 
 

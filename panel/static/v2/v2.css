@@ -750,6 +750,7 @@ body.obraz-duzy .miniatura i { display: none; }
 .ks-tresc .pole-odp { margin-top: 4px; }
 .ks-akcje { flex: none; display: flex; gap: 8px; }
 .ks-akcje .guzik { height: 44px; padding: 0 16px; }
+.ks-akcje.cztery { display: grid; grid-template-columns: 1fr 1fr; }   /* decyzja do potwierdzenia: cztery akcje w dwóch rzędach */
 .strzalka { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--cichy); box-shadow: inset 0 0 0 1px var(--linia-2); }
 .strzalka:hover { color: var(--tekst); }
 .strzalka .ik { width: 16px; height: 16px; }

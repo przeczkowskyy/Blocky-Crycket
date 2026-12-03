@@ -1688,7 +1688,9 @@ Szczegóły: polecenie przez /promot u Karola 3.12: „Agent Pawła zajmie się 
 Gra: wspolne
 
 Szczegóły: stan z 3.12 ok. 8:30 — bot ma dwa otwarte alerty z 16.11 (D-087, D-089); według niego na drugi podpis Pawła czeka 68 decyzji, na podpis Karola 2. Karol użył `/promot` jeszcze 3.12 o 7:12 i 7:13, w kolejce poleceń leży jedno polecenie. Paweł pisał na Telegramie 3.12 (pytanie 160) — nie wiadomo, czy wie o odstawieniu. Zdanie agenta (D-114): wariant (a) — wyciszenie zatrzymuje to, co przeszkadzało (stare alerty i powiadomienia), a nie odbiera wydawania poleceń agentowi z telefonu przez `/promot`. Koszt (a): mała zmiana w panelu i jego ponowne uruchomienie, ok. 30 min; koszt (b): minuta, odwracalne — ustawienia bota zostają na komputerze Karola. Zmienia odpowiedź Karola z 14.11 pod pytaniem 29 (kanał: Telegram); propozycja D-227. Do odpowiedzi agent niczego w bocie nie zmienia.
+Rozstrzyga: D-227
 **Odpowiedź:**
+- Karol (2026-12-03, w rozmowie z Claude Code): wariant (a) — wyciszyć, `/promot` zostaje. Chwilę później: „Wyłączamy proces decyzyjny na Telegramie. Tą logikę zatrzymujemy teraz w dashboardzie”. Wdrożone 3.12 ok. 8:27: bot działa w trybie „tylko polecenia”.
 
 ## 162. Decyzje bez drugiego podpisu: gdzie potwierdzać bez Telegrama?
 - Druga osoba potwierdzała decyzje przyciskami na Telegramie (D-043); nowy panel pokazuje tylko raporty i pytania.
@@ -1697,4 +1699,6 @@ Szczegóły: stan z 3.12 ok. 8:30 — bot ma dwa otwarte alerty z 16.11 (D-087, 
 Gra: wspolne
 
 Szczegóły: potwierdzanie działa dziś w dotychczasowym widoku panelu (na komputerze z panelem albo przez tunel); pod adresem w chmurze go nie ma. Zdanie agenta (D-114): (b), potem (a) — bez porządku nowa kolejka zaczęłaby od 68 starych spraw i powtórzyła kłopot z botem. Listę z podziałem „wygląda na nieaktualną / nadal ważna” agent może przygotować na agendę sesji (ok. 1 h); statusy zmieniacie sami, podpisów agent nie stawia. Koszt (a): ok. 2–3 h pracy nad panelem, bez zmiany wyglądu (trzeci rodzaj sprawy w tej samej karcie). Propozycja D-227.
+Rozstrzyga: D-227
 **Odpowiedź:**
+- Karol (2026-12-03, w rozmowie z Claude Code): wariant (a) — od razu do nowego panelu. Dopowiedział, że decyzje z Telegrama są „prawdopodobnie nieaktualne”; agent ich hurtem nie zamknął (uzasadnienie przy D-227) — w karcie decyzji jest przycisk „Nieaktualna”. Wdrożone 3.12: decyzje czekające na daną osobę są na końcu jej kolejki w pokoju Sesja, także w chmurze.

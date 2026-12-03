@@ -26,6 +26,7 @@ const DNI_PELNE = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek",
 const MIESIACE = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
 const DOBA = 86400000;
 const HARMONOGRAM = "B&C/Produkcja/Harmonogram.md";
+const DZIAL_DECYZJI = "Decyzje do potwierdzenia";               // decyzje z jednym podpisem, które czekają na osobę patrzącą
 const STARE_RAPORTY_MS = 3 * DOBA;                             // raporty czekające dłużej idą na koniec kolejki Sesji
 
 const stan = { d: null, m: null, gra: "wszystkie", otwarty: null, sprawa: 0, licznik: 0, wizyta: null,
@@ -34,7 +35,7 @@ const stan = { d: null, m: null, gra: "wszystkie", otwarty: null, sprawa: 0, lic
   rozmowa: null, pokoj: null, glos: "", glosy: null,
   przew: { dostepny: false, powod: "", agent: "", ty: "", wyciszony: false },
   medium: 0, mediumDla: null,                                    // który obraz albo film bieżącej sprawy jest na karcie
-  nakladka: { raporty: {}, pytania: {} } };                       // w chmurze: sprawy już tam rozstrzygnięte, których panel jeszcze nie odebrał
+  nakladka: { raporty: {}, pytania: {}, decyzje: {} } };                       // w chmurze: sprawy już tam rozstrzygnięte, których panel jeszcze nie odebrał
 const $ = (id) => document.getElementById(id);
 const plansza = $("plansza"), widok = $("widok"), przewijak = $("przewijak"), szczegol = $("szczegol"), mapka = $("mapka");
 const sasiadL = $("sasiad-l"), sasiadP = $("sasiad-p");
@@ -98,14 +99,16 @@ async function wczytaj() {
   if (window.BC_CHMURA === true) {
     const n = await chmura("/api/chmura/nakladka").catch(() => null);
     if (n) {
-      const nk = { raporty: {}, pytania: {} };
-      (n.wpisy || []).forEach((w) => { (w.typ === "decyzja" ? nk.raporty : nk.pytania)[w.cel] = true; });
+      const nk = { raporty: {}, pytania: {}, decyzje: {} };
+      (n.wpisy || []).forEach((w) => { (w.typ === "decyzja" ? nk.raporty : w.typ === "odpowiedz" ? nk.pytania : nk.decyzje)[w.cel] = true; });
       stan.nakladka = nk;
     }
   }
   return { plan, raporty, prace, wyt, obec, mkt: marketing, ja, konf, harm, nakladka: JSON.stringify(stan.nakladka) };
 }
 
+function kanon(t) { return (String(t || "").trim().split(/\s+/)[0] || "").toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }   // „Paweł Nowak” → „pawel”, jak w bc/sejf.py
+function dzienKrotko(napis) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(napis || ""); return m ? +m[3] + "." + +m[2] : ""; }
 function dzienOd(napis) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(napis || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
 function harmonogram(md) {
   if (!md) return null;
@@ -147,14 +150,26 @@ function zbuduj(d) {
   })).concat(pytania.map((q) => ({
     typ: "pytanie", id: "p" + q.nr, nr: q.nr, dzial: dzialPytania(q), tytul: bezImienia(q.tytul), opis: czysty(q.tresc_md), osoba: ktoOdpowiada(q.tytul), obraz: null,
   })));
+  // decyzje z jednym podpisem (D-043): w kolejce są te, które czekają na osobę patrzącą — od najnowszych, na samym końcu
+  const jaKto = kanon((window.BC_CHMURA === true && ktoWChmurze()) || (d.ja || {}).kto);
+  const czekajace = (plan.decyzje || []).filter((x) => x.czeka_na && x.zdecydowal && w(x) && !stan.nakladka.decyzje[x.id]);
+  const numerD = (x) => parseInt(String(x.id).slice(2), 10) || 0;
+  sprawy = sprawy.concat(czekajace.filter((x) => jaKto && kanon(x.czeka_na) === jaKto).sort((a, b) => numerD(b) - numerD(a)).map((x) => ({
+    typ: "decyzja", id: x.id, dzial: DZIAL_DECYZJI, tytul: x.id + " · " + x.tytul, opis: czysty(String(x.opis_md || "").replace(/^Gra:\s*\S+\s*$/m, "")), osoba: jaKto === "karol" ? "karol" : "pawel", obraz: null,
+    pytanie: String(x.zdecydowal.kto || "").trim().split(/\s+/)[0] + (x.status === "odrzucona" ? " odrzucił " : " zatwierdził ") + dzienKrotko(x.zdecydowal.data) + ". Potwierdzasz?",
+    wobec: { status: x.status, kto: x.zdecydowal.kto || "", data: x.zdecydowal.data || "" },
+  })));
+  const naPodpis = czekajace.filter((x) => !jaKto || kanon(x.czeka_na) !== jaKto).length;   // czekają na drugą osobę — nie moja kolejka
   const nazwy = [];
   sprawy.forEach((s) => { if (nazwy.indexOf(s.dzial) < 0) nazwy.push(s.dzial); });
   const stare = nazwy.indexOf("Starsze raporty");
   if (stare >= 0) nazwy.push(nazwy.splice(stare, 1)[0]);       // najpierw świeże raporty i pytania, zaległe raporty na końcu
+  const zaDec = nazwy.indexOf(DZIAL_DECYZJI);
+  if (zaDec >= 0) nazwy.push(nazwy.splice(zaDec, 1)[0]);       // decyzje do potwierdzenia po wszystkim innym
   sprawy = nazwy.reduce((lista, n) => lista.concat(sprawy.filter((s) => s.dzial === n)), []);
   const dzialy = nazwy.map((n) => ({ n: n, k: KOLOR_DZIALU[n] || "var(--fiolet)", sprawy: sprawy.filter((s) => s.dzial === n) }));
-  const licz = { karol: 0, pawel: 0, razem: 0, raporty: 0 };
-  sprawy.forEach((s) => { licz[s.osoba] += 1; });
+  const licz = { karol: 0, pawel: 0, razem: 0, raporty: 0, decyzje: 0 };
+  sprawy.forEach((s) => { licz[s.osoba] += 1; if (s.typ === "decyzja") licz.decyzje += 1; });
 
   const odKiedy = stan.wizyta ? Date.parse(stan.wizyta) : Date.now() - 6 * 3600000;
   const poCzasie = wszystkieRaporty.slice().sort((a, b) => Date.parse(b.czas) - Date.parse(a.czas));
@@ -171,7 +186,7 @@ function zbuduj(d) {
 
   const pomysly = ((d.wyt || {}).pomysly || []).slice().sort((a, b) => (b.ocena_agenta || 0) - (a.ocena_agenta || 0));
   return {
-    sprawy, dzialy, licz, nowosci, saNowe: nowe.length > 0, prace, pilne, moje, zrobione, otwarte, pomysly,
+    sprawy, dzialy, licz, naPodpis, nowosci, saNowe: nowe.length > 0, prace, pilne, moje, zrobione, otwarte, pomysly,
     nazwyEtapow: (d.wyt || {}).nazwy_etapow || {}, harm: harmonogram((d.harm || {}).tresc_md), mkt: d.mkt, ja: d.ja || {},
     obecni: ((d.obec || {}).panel || []), raportyOstatnie: poCzasie.slice(0, 8),
   };
@@ -206,6 +221,7 @@ function etykietaSprawy(s, m) {
 }
 function kwestia(s) {
   if (s.typ === "raport") return s.pytanie ? s.tytul + ". " + s.pytanie : "Pokazuję Wam: " + s.tytul + ". Akceptujecie?";
+  if (s.typ === "decyzja") return s.tytul + ". " + s.pytanie;
   return s.tytul;
 }
 function scenaKadr(s, m, duza) {
@@ -312,14 +328,16 @@ const POKOJ = {
     const blokada = BEZ_ZAPISU ? ' disabled title="Podgląd tylko do czytania — decyzje w panelu na komputerze"' : "";
     let karta = '<div class="karta-sprawy pusta"><strong>Nic nie czeka na decyzję.</strong></div>';
     if (s) {
-      const raport = s.typ === "raport";
+      const raport = s.typ === "raport", dec = s.typ === "decyzja";
       karta = '<div class="karta-sprawy" style="--k:' + (KOLOR_DZIALU[s.dzial] || "var(--fiolet)") + '">' +
         '<button type="button" class="strzalka" data-krok="-1" aria-label="Poprzednia sprawa">' + ik("wstecz") + "</button>" +
         miniatura(s) +
-        '<div class="ks-tresc"><span class="mono wersaliki">' + (raport ? "raport" : "pytanie") + " · " + (stan.sprawa + 1) + " z " + n + "</span><strong>" + e(s.tytul) + "</strong>" +
-        (raport && s.pytanie ? "<small>" + e(s.pytanie) + "</small>" : "") +
-        '<textarea class="pole-odp niskie" id="odp-tekst" rows="1" placeholder="' + (raport ? "Co poprawić?" : "Twoja odpowiedź") + '"' + (raport ? " hidden" : "") + (BEZ_ZAPISU ? " disabled" : "") + "></textarea></div>" +
-        '<div class="ks-akcje">' + (raport ? '<button type="button" class="guzik" data-decyzja="zaakceptowane"' + blokada + '>Akceptuję</button><button type="button" class="guzik drugi" data-popraw' + blokada + ">Do poprawy</button>"
+        '<div class="ks-tresc"><span class="mono wersaliki">' + (raport ? "raport" : dec ? "decyzja" : "pytanie") + " · " + (stan.sprawa + 1) + " z " + n + "</span><strong>" + e(s.tytul) + "</strong>" +
+        ((raport || dec) && s.pytanie ? "<small>" + e(s.pytanie) + "</small>" : "") +
+        '<textarea class="pole-odp niskie" id="odp-tekst" rows="1" placeholder="' + (raport ? "Co poprawić?" : dec ? "Dlaczego brak zgody? Możesz zostawić puste." : "Twoja odpowiedź") + '"' + (raport || dec ? " hidden" : "") + (BEZ_ZAPISU ? " disabled" : "") + "></textarea></div>" +
+        '<div class="ks-akcje' + (dec ? " cztery" : "") + '">' + (raport ? '<button type="button" class="guzik" data-decyzja="zaakceptowane"' + blokada + '>Akceptuję</button><button type="button" class="guzik drugi" data-popraw' + blokada + ">Do poprawy</button>"
+          : dec ? '<button type="button" class="guzik" data-potwierdz="zgoda"' + blokada + '>Zgoda</button><button type="button" class="guzik drugi" data-potwierdz="sprzeciw"' + blokada + ">Brak zgody</button>" +
+            '<button type="button" class="guzik drugi" data-potwierdz="rozmowa"' + blokada + '>Do rozmowy</button><button type="button" class="guzik drugi" data-potwierdz="nieaktualna"' + blokada + ">Nieaktualna</button>"
           : '<button type="button" class="guzik" data-odpowiedz' + blokada + ">Zapisz</button>") + "</div>" +
         '<button type="button" class="strzalka p" data-krok="1" aria-label="Następna sprawa">' + ik("wstecz") + "</button></div>";
     }
@@ -442,6 +460,28 @@ async function decyzja(wartosc, komentarz, cel) {             // cel: sprawa, kt
     wyslijScene({ zapisano: true, sprawa: (stan.m.sprawy[stan.sprawa] || {}).id || "" });
     zapowiedz();
   } catch (err) { grzanka(err.message || "Nie udało się zapisać decyzji.", true); }
+}
+const NAPIS_POTWIERDZENIA = { zgoda: "Zgoda", sprzeciw: "Brak zgody", rozmowa: "Do rozmowy na sesji", nieaktualna: "Nieaktualna" };
+async function potwierdzDecyzje(akcja, powod, cel) {          // odpowiedź drugiej osoby na decyzję z jednym podpisem (D-043) albo oznaczenie jej jako nieaktualnej
+  const s = cel || stan.m.sprawy[stan.sprawa], naEkranie = (stan.m.sprawy[stan.sprawa] || {}).id;
+  if (!s || s.typ !== "decyzja" || BEZ_ZAPISU || !NAPIS_POTWIERDZENIA[akcja]) return;
+  const nieakt = akcja === "nieaktualna", sciezka = "/api/sejf/decyzje/" + enc(s.id) + (nieakt ? "/status" : "/potwierdzenie");
+  const cialo = nieakt ? { status: "nieaktualna" } : { odpowiedz: akcja };
+  powod = String(powod || "").trim();
+  if (powod && akcja === "sprzeciw") cialo.uzasadnienie = powod.slice(0, 900);
+  try {
+    if (window.BC_CHMURA === true) { cialo.wobec = s.wobec; await chmura(sciezka, cialo); stan.nakladka.decyzje[s.id] = true; }
+    else { cialo.wersja = ((stan.d.plan || {}).wersje || {}).decyzje; await api(sciezka, { metoda: "POST", cialo: cialo }); }
+    grzanka(NAPIS_POTWIERDZENIA[akcja] + ": " + skroc(s.tytul, 70));
+    await odswiez(true);
+    zostanNa(naEkranie === s.id ? null : naEkranie);
+    poZapisie(NAPIS_POTWIERDZENIA[akcja].toLowerCase() + ", decyzja „" + skroc(s.tytul, 80) + "”");
+    wyslijScene({ zapisano: true, sprawa: (stan.m.sprawy[stan.sprawa] || {}).id || "" });
+    zapowiedz();
+  } catch (err) {
+    grzanka(err.status === 409 ? "Rejestr decyzji zmienił się w międzyczasie — odświeżam, spróbuj jeszcze raz." : err.message || "Nie udało się zapisać.", true);
+    if (err.status === 409) odswiez(true);
+  }
 }
 async function zapiszOdpowiedz(tekst, cel) {
   const s = cel || stan.m.sprawy[stan.sprawa], naEkranie = (stan.m.sprawy[stan.sprawa] || {}).id;
@@ -684,6 +724,7 @@ function komenda(k) {
   if (s.typ === "raport" && k.typ === "akceptuj") zaplanuj("„Akceptujemy” — " + skroc(s.tytul, 70), () => decyzja("zaakceptowane", "", s));
   else if (s.typ === "raport" && k.typ === "popraw") zaplanuj("„Do poprawy” — " + skroc(s.tytul, 70) + (k.reszta ? ": " + skroc(k.reszta, 120) : ""), () => decyzja("do_poprawy", k.reszta, s));
   else if (s.typ === "pytanie" && k.typ === "odpowiedz") zaplanuj("Odpowiedź: „" + skroc(k.reszta, 160) + "”", () => zapiszOdpowiedz(k.reszta, s));
+  else if (s.typ === "decyzja" && k.typ === "akceptuj") zaplanuj("„Zgoda” — " + skroc(s.tytul, 70), () => potwierdzDecyzje("zgoda", "", s));
   else if (s.typ === "pytanie" && k.typ === "akceptuj") mow("To pytanie otwarte. Powiedz: odpowiedź, a potem jej treść.");
   else if (k.typ === "zdanie") poprosOZdanie();
 }
@@ -701,8 +742,8 @@ function prowadz(wlacz) {
     stan.sluchStan = "";
     stan.sluch.start();
     stan.dzialMowiony = null;
-    const razem = stan.m.sprawy.length, rap = stan.m.licz.raporty;
-    const wstep = "Cześć. " + odmiana(razem, "Czeka jedna sprawa", "Czekają " + razem + " sprawy", "Czeka " + razem + " spraw") + ": raporty " + rap + ", pytania " + (razem - rap) + ". Zaczynam.";
+    const razem = stan.m.sprawy.length, rap = stan.m.licz.raporty, ileDec = stan.m.licz.decyzje || 0;
+    const wstep = "Cześć. " + odmiana(razem, "Czeka jedna sprawa", "Czekają " + razem + " sprawy", "Czeka " + razem + " spraw") + ": raporty " + rap + ", pytania " + (razem - rap - ileDec) + (ileDec ? ", decyzje do potwierdzenia " + ileDec : "") + ". Zaczynam.";
     if (stan.glos !== "przegladarka" || maMowe()) {
       przygotujMowe(wstep);
       mow(wstep).then((doKonca) => { if (doKonca) zapowiedz(); });
@@ -760,7 +801,7 @@ function pokazMedium(i) {                                       // i: numer od 0
 function trescSprawy(i) {
   const m = stan.m, s = m.sprawy[i];
   if (!s) return "Kolejka spraw jest pusta.";
-  return JSON.stringify({ numer: i + 1, wszystkich: m.sprawy.length, rodzaj: s.typ === "raport" ? "raport do akceptacji" : "pytanie otwarte", dzial: s.dzial,
+  return JSON.stringify({ numer: i + 1, wszystkich: m.sprawy.length, rodzaj: s.typ === "raport" ? "raport do akceptacji" : s.typ === "decyzja" ? "decyzja z jednym podpisem, czeka na potwierdzenie osoby: " + ja() : "pytanie otwarte", dzial: s.dzial,
     tytul: s.tytul, pytanie: s.pytanie || "", opis: skroc(s.opis, 700), dla_kogo: NAZWA_OSOBY[s.osoba] || "", obrazow: (s.media || []).filter((x) => !x.film).length, filmow: (s.media || []).filter((x) => x.film).length, autor: s.autor || "" });
 }
 function trescPokoju(id) {
@@ -786,7 +827,7 @@ function pokazSpraweAgenta(i) {
   return trescSprawy(stan.sprawa);
 }
 const NARZEDZIA = {
-  stan_panelu: () => JSON.stringify({ pokoj_na_ekranie: stan.otwarty || "calosc", rozmawia: ja(), czeka_spraw: stan.m.sprawy.length, dzialy: stan.m.dzialy.map((d) => d.n + ": " + d.sprawy.length),
+  stan_panelu: () => JSON.stringify({ pokoj_na_ekranie: stan.otwarty || "calosc", rozmawia: ja(), czeka_spraw: stan.m.sprawy.length, decyzji_na_podpis_drugiej_osoby: stan.m.naPodpis || 0, dzialy: stan.m.dzialy.map((d) => d.n + ": " + d.sprawy.length),
     biezaca_sprawa: stan.m.sprawy.length ? JSON.parse(trescSprawy(stan.sprawa)) : null, zapis_w_toku: stan.czeka ? stan.czeka.opis : "", dni_do_premiery: (stan.m.harm || {}).doPremiery, tylko_do_czytania: BEZ_ZAPISU }),
   pokaz_pokoj: (a) => {
     const id = String(a.pokoj || "");
@@ -803,6 +844,14 @@ const NARZEDZIA = {
     const s = stan.m.sprawy[stan.sprawa], popraw = a.decyzja === "do_poprawy";
     if (BEZ_ZAPISU) return "To jest podgląd tylko do czytania. Decyzje zapisuje się w panelu na komputerze.";
     if (!s) return "Nie ma sprawy na ekranie.";
+    if (s.typ === "decyzja") {                                  // decyzja z jednym podpisem: odpowiada tylko osoba, na którą czeka
+      const akcja = { zgoda: "zgoda", brak_zgody: "sprzeciw", do_rozmowy: "rozmowa", nieaktualna: "nieaktualna" }[a.decyzja];
+      if (!akcja) return "Na ekranie jest decyzja do potwierdzenia. Dozwolone: zgoda, brak_zgody, do_rozmowy, nieaktualna.";
+      if (stan.scena.obce) return "Druga osoba właśnie zapisuje tę sprawę.";
+      const powod = akcja === "sprzeciw" ? String(a.komentarz || "").trim() : "";
+      zaplanuj("„" + NAPIS_POTWIERDZENIA[akcja] + "” — " + skroc(s.tytul, 70) + (powod ? ": " + skroc(powod, 120) : ""), () => potwierdzDecyzje(akcja, powod, s));
+      return "Zaplanowane: " + NAPIS_POTWIERDZENIA[akcja].toLowerCase() + ", decyzja „" + skroc(s.tytul, 80) + "”. Zapis za 6 sekund z podpisem: " + ja() + ". Powiedz to jednym zdaniem i przejdź dalej narzędziem nastepna_sprawa.";
+    }
     if (s.typ !== "raport") return "Na ekranie jest pytanie otwarte. Potrzebna jest treść odpowiedzi — użyj zapisz_odpowiedz.";
     if (a.decyzja !== "akceptuje" && !popraw) return "Nieznana decyzja. Dozwolone: akceptuje, do_poprawy.";
     if (stan.scena.obce) return "Druga osoba właśnie zapisuje tę sprawę.";
@@ -1058,6 +1107,11 @@ szczegol.addEventListener("click", (ev) => {
   else if (ev.target.closest("[data-popraw]")) {                // pierwsze kliknięcie odsłania pole „co poprawić”, drugie zapisuje
     const pole = $("odp-tekst"), guzik = ev.target.closest("[data-popraw]");
     if (pole && pole.hidden) { pole.hidden = false; pole.focus(); guzik.textContent = "Wyślij do poprawy"; } else decyzja("do_poprawy");
+  }
+  else if (ev.target.closest("[data-potwierdz]")) {             // „Brak zgody”: pierwsze kliknięcie odsłania pole na powód, drugie zapisuje; pozostałe zapisują od razu
+    const guzik = ev.target.closest("[data-potwierdz]"), akcja = guzik.dataset.potwierdz, pole = $("odp-tekst");
+    if (akcja === "sprzeciw" && pole && pole.hidden) { pole.hidden = false; pole.focus(); guzik.textContent = "Zapisz brak zgody"; }
+    else potwierdzDecyzje(akcja, akcja === "sprzeciw" && pole ? pole.value : "");
   }
   else if (dec) decyzja(dec.dataset.decyzja);
   else if (krokEl) { krok(Number(krokEl.dataset.krok)); powiedzPrzewodnikowi("Człowiek sam przeszedł do sprawy: " + trescSprawy(stan.sprawa)); }

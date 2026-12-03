@@ -61,6 +61,34 @@ class TestChmura(unittest.TestCase):
             C.zastosuj(wpis)
         o.assert_called_once_with(153, "Zgoda.", "w1", "Paweł", "kod osobisty w chmurze")
 
+    def test_potwierdzenie_decyzji_ze_skrzynki_niesie_stan_widziany_w_chmurze(self):
+        wobec = {"status": "zatwierdzona", "kto": "Karol Balucki", "data": "2026-12-01"}
+        wpis = {"id": "c", "kto": "Paweł", "typ": "potwierdzenie", "cel": "D-218",
+                "dane": {"odpowiedz": "zgoda", "uzasadnienie": "", "wobec": wobec}}
+        with mock.patch.object(zapis, "potwierdz_decyzje") as p:
+            self.assertIn("zgoda", C.zastosuj(wpis))
+            self.assertIn("pominięte", C.zastosuj(dict(wpis, cel="../D-218")))
+        p.assert_called_once()
+        self.assertEqual(p.call_args[0], ("D-218", "zgoda", None, None, "Paweł", "kod osobisty w chmurze"))
+        self.assertEqual(p.call_args[1], {"odcisk": sejf.odcisk_decyzji(
+            "D-218", "zatwierdzona", {"zdecydowal": {"kto": "Karol Balucki", "data": "2026-12-01"}})})
+
+    def test_nieaktualna_ze_skrzynki_tylko_dla_czekajacej_i_niezmienionej(self):
+        wobec = {"status": "zatwierdzona", "kto": "Paweł", "data": "2026-11-27"}
+        d = {"id": "D-163", "status": "zatwierdzona", "zdecydowal": {"kto": "Paweł", "data": "2026-11-27"}, "czeka_na": "Karol"}
+        wpis = {"id": "d", "kto": "Karol", "typ": "status", "cel": "D-163", "dane": {"status": "nieaktualna", "wobec": wobec}}
+        with mock.patch.object(sejf, "plan", return_value={"decyzje": [d], "wersje": {"decyzje": "w7"}}), \
+                mock.patch.object(zapis, "zmien_status_decyzji") as z:
+            self.assertIn("nieaktualna (Karol)", C.zastosuj(wpis))
+            z.assert_called_once_with("D-163", "nieaktualna", None, "w7", "Karol", "kod osobisty w chmurze")
+            z.reset_mock()
+            self.assertIn("pominięte", C.zastosuj(dict(wpis, kto="Paweł")))                   # nie na niego czeka
+            self.assertIn("pominięte", C.zastosuj(dict(wpis, dane={"status": "zatwierdzona", "wobec": wobec})))
+            self.assertIn("pominięte", C.zastosuj(dict(wpis, dane={"status": "nieaktualna",
+                                                                  "wobec": dict(wobec, data="2026-11-20")})))
+            self.assertIn("pominięte", C.zastosuj(dict(wpis, cel="D-999")))                   # nie ma takiej decyzji
+            z.assert_not_called()
+
     def test_obca_osoba_i_nieznany_rodzaj_sa_pomijane(self):
         self.assertIn("pominięte", C.zastosuj({"kto": "Ktoś", "typ": "decyzja", "cel": "x", "dane": {}}))
         self.assertIn("pominięte", C.zastosuj({"kto": "Karol", "typ": "inne", "cel": "x", "dane": {}}))
