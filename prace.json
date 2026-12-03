@@ -2,26 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T09:15:19+01:00",
- "prace": [
-  {
-   "id": "bronie-setow",
-   "tytul": "Bronie setów Bagna i Dżungli",
-   "stan": "w_toku",
-   "etap": "Dżungla: wdrożenie do Studio i próba Play",
-   "start": "2026-12-03T07:57:59+01:00",
-   "koniec_szacowany": "2026-12-03T11:30:00+01:00",
-   "aktualizacja": "2026-12-03T09:15:19+01:00",
-   "obszary": [
-    "swiat/postacie/bronie*",
-    "swiat/postacie/kot_bronie.py",
-    "swiat/test_walki2",
-    "swiat/kowal_proba",
-    "swiat/kuznia/zrodla/DaneKuzni.luau",
-    "studio:BronieKota"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-03T09:21:50+01:00",
+ "prace": []
 }
