@@ -226,6 +226,23 @@ PO_KLUCZU = {a["klucz"]: a for a in AKTORZY}
 #   probki  "kod" = klipy mają klucz w każdej klatce (kot_walka.py), próbki liniowe są dokładne — bez Blendera
 # Punkty na zaczepie kostura (KosturAttachment, kość StaffPivot): oś broni to +Z zaczepu w układzie rigu Roblox (jak
 # kryształ kostura Maga), więc punkt idzie za bronią także wtedy, gdy wypada z łapy w upadku.
+WYLOT_STRZALY = 0.5          # studa przed środkiem chwytu łuku, wzdłuż lica łuku (do celu)
+
+
+def punkt_luku(przed=WYLOT_STRZALY):
+    """Punkt PociskLuk (postawa łucznika, 3.12.2026): środek chwytu łuku w lewej łapie (korekta rodzaju „luk” z
+    chwyty.py — ta sama, którą gra kładzie łuk od kowala) przesunięty o `przed` wzdłuż lica łuku, w układzie zaczepu
+    LeftGripAttachment rigu Roblox (sprzężenie obrotem 180° wokół Y: (x, y, z) -> (−x, y, −z)). Dawniej punkt był
+    w samym zaczepie (0,33 studa od łuku, w łapie). Strzała (3 studa, środek w punkcie) startuje z grotem przed łukiem,
+    a lotkami przy cięciwie i barku — w chwili wypuszczenia lico łuku patrzy na cel (kot_zwiadowca.LUK_DRGA)."""
+    from swiat.postacie import chwyty as CH
+    from swiat.postacie.biblioteka.postac import macierz_obrotu
+    zaczep, pos, ob = CH.KOREKTY_KOTA["luk"]
+    R = macierz_obrotu(*ob)
+    p = [pos[i] + R[i][2] * przed for i in range(3)]
+    return zaczep, (round(-p[0], 4), round(p[1], 4), round(-p[2], 4))
+
+
 AKTORZY_KOTY = [
     # Kot-Wojownik: kij z kamieniem (kamień 1,2 studa od chwytu), bez tarczy — blok to parada kijem (bez punktu
     # Tarcza odtwarzacz pokazuje paradę przy broni). Chwile z kot_wojownik.CHWILE.
@@ -256,9 +273,10 @@ AKTORZY_KOTY = [
      "klipy": {"spoczynek": "idle", "ruch": "chod", "atak": "atak", "krytyk": "atak", "blok": None, "unik": "unik",
                "trafienie": "trafienie", "upadek": "upadek", "radosc": "wiwat"},
      "umiejetnosci": {"uderzenie_z_gory": "uderzenie_z_gory", "zatruta_strzala": "strzal", "skupienie": "skupienie"},
-     # PociskLuk = łuk w lewej łapie (D-222): stąd leci strzała, gdy kot ma łuk (bronie.luk.punkty)
+     # PociskLuk = łuk w lewej łapie (D-222): stąd leci strzała, gdy kot ma łuk (bronie.luk.punkty); od 3.12.2026
+     # z łuku (środek chwytu + 0,5 do celu, punkt_luku), na wysokości barku w ataku łukiem
      "punkty": {"Bron": ("KosturAttachment", (0.08, 0.0, 1.2)), "Pocisk": ("KosturAttachment", (0.08, 0.0, 1.0)),
-                "PociskLuk": ("LeftGripAttachment", (0, 0, 0)),
+                "PociskLuk": punkt_luku(),
                 "Piers": ("BodyFrontAttachment", (0, 0, 0))},
      "chwile_modulu": True,
      "chwile": {"unik": round(11 / 30.0, 3), "unik_luk": round(11 / 30.0, 3)},

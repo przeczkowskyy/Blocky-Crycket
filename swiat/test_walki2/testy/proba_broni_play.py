@@ -36,6 +36,10 @@ Partia „gladkie_bagno” (3.12.2026, swiat/postacie/bronie_gladkie_bagno.py): 
 Rechotka z poprawionym wygięciem, H11 konsola.
 Partia „gladkie_dzungla” (3.12.2026, bronie_gladkie_dzungla.py i bronie_gladkie_dzungla_mag.py): I1–I12 wszystkie
 12 broni Dżungli (4 Wojownika, 4 Zwiadowcy, 4 Maga), I13 konsola.
+Partia „lucznik” (3.12.2026, postawa łucznika — kot_zwiadowca.py: idle_luk, chod_luk, atak_luk): L1 Łuk z Wieszaka
+(pula Lv 1–10), L2 Łuk Rechotka (Bagno), L3 Bananowy Łuk, L4 Tęczowy Łuk (Dżungla), L5 konsola; dla łuków dodatkowo
+start strzały: punkt PociskLuk 0,5 studa od uchwytu łuku (środek chwytu + 0,5 do celu) i na wysokości barku (±0,6 studa
+od środka lewego ramienia), strzała widziana tuż po starcie (do 4 st od punktu, wyżej niż punkt — lot po łuku).
 Wynik: <wyj>/wynik.json. Kod 0 = wszystko OK, 1 = błąd, 2 = brak warunków.
 """
 import argparse
@@ -113,6 +117,13 @@ PARTIE = {
         ("I11", "mag", "dzungla_papuzi_kostur", "kostur", "atak", True),
         ("I12", "mag", "dzungla_kostur_slonca", "kostur", "atak", True),
     ),
+    # 3.12.2026: postawa łucznika (kot_zwiadowca.py) — łuki puli, Bagna i Dżungli z różnym pochyleniem w łapie
+    "lucznik": (
+        ("L1", "zwiadowca", "zwiad_luk_z_wieszaka", "luk", "atak_luk", True),
+        ("L2", "zwiadowca", "bagno_luk_rechotka", "luk", "atak_luk", True),
+        ("L3", "zwiadowca", "dzungla_bananowy_luk", "luk", "atak_luk", True),
+        ("L4", "zwiadowca", "dzungla_teczowy_luk", "luk", "atak_luk", True),
+    ),
 }
 
 # próbnik z proba_kotow_play + pociski w scenie, przesunięcie aktora gracza i rodzaj broni
@@ -120,7 +131,27 @@ PROBNIK = PK.PROBNIK.replace(
     '''local zagrane = ""''',
     '''local zagrane = ""
 local pociskiMax, probekZPociskiem, pociskiNaKoniec, przes, start0 = 0, 0, 0, 0, nil
-local nazwyPociskow, stylZwyklego, zwykly = {}, {}, false''').replace(
+local nazwyPociskow, stylZwyklego, zwykly = {}, {}, false
+-- postawa łucznika (3.12.2026): gdzie pojawia się strzała względem punktu PociskLuk, uchwytu łuku i barku
+local strzalaStart = nil
+local podlaczenieStrzaly = model.Parent and model.Parent.ChildAdded:Connect(function(c)
+	if c.Name ~= "Strzala" or strzalaStart then return end
+	task.defer(function()
+		local pk = model:FindFirstChild("Punkt_PociskLuk", true)
+		local bark = model:FindFirstChild("LeftUpperArm")
+		local uchwyt
+		for _, g in model:GetChildren() do
+			if g:IsA("Model") and g.Name:sub(1, 5) == "Bron_" then
+				for _, d in g:GetDescendants() do
+					if d:IsA("Attachment") and d.Name == "LeftGripAttachment" then uchwyt = d end
+				end
+			end
+		end
+		local p = pk and pk.WorldPosition
+		strzalaStart = { odPunktu = p and (c.Position - p).Magnitude, punktOdUchwytu = (p and uchwyt) and (p - uchwyt.WorldPosition).Magnitude,
+			punktNadBarkiem = (p and bark) and (p.Y - bark.Position.Y), strzalaNadBarkiem = bark and (c.Position.Y - bark.Position.Y) }
+	end)
+end)''').replace(
     '''	stan = ster:Invoke("stan")''',
     '''	stan = ster:Invoke("stan")
 	-- zwykły cios gracza (bez umiejętności): styl choreografii i przesunięcie aktora tylko w tym czasie
@@ -151,6 +182,8 @@ local nazwyPociskow, stylZwyklego, zwykly = {}, {}, false''').replace(
     '''w.zagrane = zagrane''',
     '''w.zagrane = zagrane
 w.rodzajBroni = model:GetAttribute("RodzajBroni")
+if podlaczenieStrzaly then podlaczenieStrzaly:Disconnect() end
+w.strzalaStart = strzalaStart
 w.pociskiMax, w.probekZPociskiem, w.pociskiNaKoniec, w.przesuniecie = pociskiMax, probekZPociskiem, pociskiNaKoniec, przes
 local np = {}
 for x in nazwyPociskow do table.insert(np, x) end
@@ -277,7 +310,17 @@ def main():
                 pociski_ok = (not strzelana) or (w.get("pociskiMax", 0) >= 1 and w.get("pociskiNaKoniec", 1) == 0)
                 style = w.get("stylZwyklego") or []
                 ruch_ok = (w.get("przesuniecie", 0) < 2.0 and style == ["pocisk"]) if strzelana else ("wrecz" in style)
-                ok = (not w.get("brak") and "Tail" in kosci and "StaffPivot" in kosci
+                ss = w.get("strzalaStart") or {}
+                start_ok = True
+                if a.partia == "lucznik":
+                    # strzała jest widziana dopiero po 1–2 klatkach lotu (widok w Play ok. 15 kl./s, 22 st/s), więc
+                    # „odPunktu” to droga już przebyta (próba 3.12.2026: 0,85–3,0) — warunek: do 4 st i nad punktem
+                    # (lot po łuku w górę), punkt 0,5 od uchwytu łuku i na wysokości barku
+                    start_ok = (bool(ss) and (ss.get("odPunktu") or 9) <= 4.0
+                                and (ss.get("strzalaNadBarkiem") or -9) >= (ss.get("punktNadBarkiem") or 9) - 0.05
+                                and abs((ss.get("punktOdUchwytu") or 9) - 0.5) <= 0.06
+                                and abs(ss.get("punktNadBarkiem") or 9) <= 0.6)
+                ok = (start_ok and not w.get("brak") and "Tail" in kosci and "StaffPivot" in kosci
                       and w.get("rodzajBroni") == rodzaj and len(bronie) == 1 and spaw == oczek_spaw
                       and (oczek_grupa is None or bronie[0] == oczek_grupa)
                       and (rodzaj != "luk" or "idle_luk" in nazwy)
@@ -286,11 +329,12 @@ def main():
                       and not kl.get("bledy"))
                 punkt(kod, bool(ok), "%s z %s: rodzaj %s (oczek. %s), broń %s → %s; klip ataku %s %s; klipy %s; pociski: "
                       "najwięcej %s naraz (%s), próbek z pociskiem %s, na koniec %s; zwykły cios: styl %s, przesunięcie aktora %.2f st; "
-                      "wynik klienta %s, serwer %s; many/paski/błędy %s/%s/%s" % (
+                      "wynik klienta %s, serwer %s; many/paski/błędy %s/%s/%s%s" % (
                           klasa, bron or "broń startowa", w.get("rodzajBroni"), rodzaj, bronie, spaw, klip,
                           "ZAGRANY" if atak_zagrany else "NIE ZAGRANY", nazwy, w.get("pociskiMax"), w.get("nazwyPociskow"),
                           w.get("probekZPociskiem"), w.get("pociskiNaKoniec"), style, w.get("przesuniecie") or 0,
-                          kl.get("wynik"), serwer.get("ostatnia"), kl.get("many"), kl.get("paski"), kl.get("bledy")),
+                          kl.get("wynik"), serwer.get("ostatnia"), kl.get("many"), kl.get("paski"), kl.get("bledy"),
+                          ("; start strzały %s" % ss) if a.partia == "lucznik" else ""),
                       {"probnik": {k: v for k, v in w.items() if k not in ("katy", "odBroni")}, "serwer": serwer,
                        "proby": proby, "zagrane": zagrane, "atrybut_przed_walka": atr_po})
             except Exception as e:  # noqa: BLE001

@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (postawa łucznika)
+- **Skąd:** Karol 3.12 po planszy Łuku Rechotka: „ewidentnie mamy problem z postawą łucznika”.
+- **Klipy Kota-Zwiadowcy (`swiat/postacie/kot_zwiadowca.py`, `kot_walka.py`):** łuk ustawiany po środku chwytu łuku, nie po nadgarstku; `idle_luk` — łuk pionowo z boku na wysokości pasa, ogon za kotem; `chod_luk` — łuk pionowo, przesuwa się z krokiem; `atak_luk` (i `strzal_luk`) — bark do celu, łuk przed siebie na wysokości barku, prawa łapa od cięciwy do policzka, przytrzymanie, puszczenie w tej samej klatce co dotąd, powrót. Strzała startuje z łuku (`aktorzy.punkt_luku`).
+- **Sprawdzenie:** kontrola klatka po klatce 9 łuków na 6 rasach czysta (zostały drobne styki przedramienia z głową i z włosami elfów), testy aktorów 24/24, próba Play 4/4 ze znacznikiem próby. Raport r-20261203-133326-90b6 z planszą przed i po oraz filmem.
+- **Pliki:** `swiat/postacie/kot_zwiadowca.py`, `kot_walka.py`, `wynik/kot_zwiadowca/postawa_lucznika/`, `swiat/test_walki2/` (`aktorzy.py`, `dane/kot_zwiadowca.json`, `README.md`, testy, `klatki/proba_broni_lucznik/`); [[Zadania]].
+
 ## 2026-12-03 · Claude Code u Karola (styl broni przyjęty; Unique zawsze mocniejszym modelem)
 - **Karol po planszy i filmie Kostura Czarnej Dziury (Unique Kosmicznego Arcykota, z efektami: planety na orbicie, obrót galaktyki, smuga, wybuch krytyka, tęczowa obwódka):** „Przecież te wszystkie modele są fantastyczne. Good enough. Możemy lecieć dalej tym stylem. Oczywiście pozwalam na dobrowolne poprawki przez ciebie.” Potem: „Unique zawsze robimy wyższymi modelami.”
 - **Podział pracy:** bronie Unique (Arcykot, Smoczy Rycerz Burzy, Ninja Księżycowego Cienia) robi Opus; 6 legend Bagna i Dżungli robi Sonnet według wzoru efektów (`swiat/efekty_broni/README.md`), Opus sprawdza. Kostur Czarnej Dziury: ciemniejsza, głęboka galaktyka (poprawka agenta), wdrożenie z systemem efektów i do przymierzalni; w kuźni Unique dalej wyłączone (ustawienia Pawła).

@@ -453,6 +453,46 @@ class KlipyWedlugBroni(unittest.TestCase):
             self.assertGreater(os_[1], math.cos(math.radians(25)), "%s: łuk nie stoi pionowo %s" % (nazwa, os_))
             self.assertGreater(przod[2], 0.9, "%s: lico łuku nie do celu %s" % (nazwa, przod))
 
+    def test_postawa_lucznika(self):
+        """Poprawka postawy łucznika (3.12.2026, Karol): w spoczynku i chodzie łuk pionowo z boku ciała, na wysokości
+        pasa i biodra, nie z tyłu przy ogonie; w ataku łuk wyciągnięty przed siebie na wysokości barku, prawa łapa
+        przy policzku w naciągu, odskakuje do tyłu po puszczeniu; strzała startuje z łuku (PociskLuk)."""
+        from swiat.postacie import kot_walka as KW
+        from swiat.postacie import kot_zwiadowca as KZ
+        KM = KW.KM
+        odn = KZ.odniesienie()
+        kl = {k.nazwa: k for k in odn.klipy}
+        g = KW.chwyt_luku_w_dloni(odn)
+
+        def stan(nazwa, f):
+            W = KM._fk(odn, KM._poza_klatki(odn, kl[nazwa], f))
+            R, t = W["LeftHand"]
+            chwyt = tuple(t[i] + KM.razy_wektor(R, g)[i] for i in range(3))
+            os_, _p, _n = KW.os_luku(odn, kl[nazwa], f)
+            return chwyt, os_, W
+        for nazwa in ("idle_luk", "chod_luk"):
+            for f in range(kl[nazwa].dlugosc + 1):
+                c, os_, W = stan(nazwa, f)
+                self.assertGreater(c[0], 1.0, "%s kl. %d: łuk nie z boku ciała %s" % (nazwa, f, c))
+                self.assertTrue(0.9 < c[1] < 1.5, "%s kl. %d: łuk nie na wysokości pasa i biodra %s" % (nazwa, f, c))
+                self.assertGreater(c[2], 0.1, "%s kl. %d: łuk z tyłu %s" % (nazwa, f, c))
+                self.assertGreater(os_[1], math.cos(math.radians(20)), "%s kl. %d: łuk nie pionowo %s" % (nazwa, f, os_))
+        for f in range(12, 18):                                   # przytrzymanie naciągu w atak_luk
+            c, os_, W = stan("atak_luk", f)
+            bark = W["LeftUpperArm"][1]
+            self.assertLess(abs(c[1] - bark[1]), 0.15, "kl. %d: łuk nie na wysokości barku %s / %s" % (f, c, bark))
+            self.assertGreater(c[2] - bark[2], 0.35, "kl. %d: łuk nie przed barkiem %s / %s" % (f, c, bark))
+            reka, glowa = W["RightHand"][1], W["Head"][1]
+            self.assertTrue(reka[0] < -1.0 and reka[1] > glowa[1] - 0.3,
+                            "kl. %d: prawa łapa nie przy policzku %s" % (f, reka))
+        r12, r22 = stan("atak_luk", 12)[2]["RightHand"][1], stan("atak_luk", 22)[2]["RightHand"][1]
+        self.assertLess(r22[2], r12[2] - 0.3, "prawa łapa nie odskakuje do tyłu po puszczeniu")
+        # PociskLuk = środek chwytu łuku + 0,5 wzdłuż lica (dane w układzie rigu Roblox)
+        w = A.PO_KLUCZU_GRY["zwiadowca"]
+        self.assertEqual(w["punkty"]["PociskLuk"], A.punkt_luku())
+        d = A.wczytaj_wpis(w)
+        self.assertIn("PociskLuk", [p[0] for p in d["punkty"]])
+
 
 def raport_przenikania():
     """Wypisuje przenikanie broni we WSZYSTKICH klipach (także modeli z swiat/postacie/)."""

@@ -69,6 +69,36 @@ i gotowy skrypt prób w Studio — patrz „Etap 10 — dziennik v3 i pomijanie 
   --kontrola --bron kot_rycerz_targowy_miecz`.
 - **Próba w Play:** `testy/proba_broni_play.py` (7 walk: kij, trzy rodzaje mieczy, proca, łuk, proca od kowala).
 
+## Postawa łucznika (3.12.2026 — poprawka po uwadze Karola, propozycja)
+
+Karol po planszy Łuku Rechotka: „ewidentnie mamy problem z postawą łucznika” (łuk wisiał nisko z tyłu przy nodze
+i ogonie, w ataku był przed brzuchem, kot nie naciągał cięciwy). Klipy Kota-Zwiadowcy z łukiem w `swiat/postacie/
+kot_zwiadowca.py` (wspólne narzędzia w `kot_walka.py`):
+- **Łuk prowadzi środek chwytu** (`kot_walka.luk_w_chwycie`): korekta chwytu „luk” (chwyty.py, ta sama w grze)
+  odsuwa łuk o 0,33 studa od nadgarstka i obraca go względem dłoni, więc nadgarstek liczy się z położenia łuku.
+- **`idle_luk`, `chod_luk`:** łuk pionowo w lewej łapie z boku ciała, środek chwytu na wysokości pasa i biodra
+  (y 1,33, bark 1,70), lekko przed bokiem, lico na zewnątrz i do przodu — cięciwa od strony ciała; ogon odsunięty za
+  kota (dawniej wznosił się przy lewym boku, gdzie wisi łuk). W chodzie lewa łapa nie kołysze się kątem barku (łuk
+  przechylał się o ±25° i wchodził w biodro) — środek chwytu przesuwa się z krokiem (±0,08 do przodu, ±6°).
+- **`atak_luk` (i `strzal_luk`, ta sama sekwencja dłużej):** unosi łuk (kl. 3), kot staje lewym barkiem do celu,
+  głowa do celu i lekko w górę, lewa łapa wyciąga łuk przed siebie na wysokości barku (pionowo, 17° na zewnątrz, lico
+  do celu), prawa łapa sięga do przodu po cięciwę (kl. 8) i naciąga ją do policzka (kl. 12), przytrzymanie z drżeniem
+  (kl. 12–17), **puszczenie kl. 18** (bez zmian: `CHWILE`): prawa łapa odskakuje do tyłu i na zewnątrz, łuk drga,
+  powrót do spoczynku (kl. 22–30). Cięciwa się nie wygina (łuk to jedna siatka), a łapy kota (0,62 studa) nie sięgają
+  cięciwy wyciągniętego łuku — naciąg to ruch łapy od przodu do policzka.
+- **Strzała z łuku:** punkt `PociskLuk` = środek chwytu łuku + 0,5 studa wzdłuż lica (`aktorzy.punkt_luku`, układ
+  zaczepu `LeftGripAttachment` rigu Roblox) — dawniej był w samym zaczepie, w łapie, 0,33 od łuku.
+- **Warianty klipów wspólnych** (`wiwat_luk`, `unik_luk`, …): pierwsza i ostatnia klatka to nowy spoczynek z łukiem,
+  środek klipów z dawnym ułożeniem łuku (`LUK_WARIANTOW`) — kontrola jak przed poprawką.
+- **Kontrola:** `python -B swiat/postacie/kot_zwiadowca.py --kontrola-luku` — każdy łuk gry (pula Lv 1–10 z brył
+  i 7 łuków gładkich Bagna i Dżungli z siatki GLB, z cięciwą, z własnym pochyleniem w łapie) na gołym ciele i 6 ciałach
+  ras, każda klatka: łuk ≥ +0,06 od ciała (głowa, uszy, tułów, nogi, ogon, prawa łapa), ≥ +0,10 od wąsów, ziemia
+  ≥ +0,25; przed poprawką łuk wchodził w ogon (do −0,07), prawa łapa w tułów (−0,46). Zostają styki: lewe przedramię
+  z dolną krawędzią głowy w przytrzymaniu (−0,03), warkocz elfa (−0,09) i boczne pasmo mrocznego elfa (−0,06) — włosy
+  wiszą przed barkiem i przy policzku. Test: `testy/test_aktorow.py` (`test_postawa_lucznika`, `test_klipy_luku`).
+- **Próba w Play:** `testy/proba_broni_play.py --partia lucznik` (Łuk z Wieszaka, Łuk Rechotka, Bananowy i Tęczowy
+  Łuk; start strzały przy `PociskLuk`, 0,5 od uchwytu łuku, na wysokości barku).
+
 ## Koty klas w walce: Wojownik i Zwiadowca jako koty (1.12.2026, D-207 etap 2, wariant A — propozycja)
 
 Sesja 30.11 („tylko koty”): każda klasa walczy kotem. Plan: `swiat/postacie/KOTY_KLAS_PLAN.md`.
@@ -817,7 +847,7 @@ wczytania zostają piksele. 15 obrazów wgranych 27.11.2026 o 17:10, moderacja �
 | `testy/sprawdz_edit.py` | tryb Edit, tylko odczyt: moduły się wczytują, serwerowa postać wzorcowa + kopia silnika = Python |
 | `testy/test_rasy_edit.py` | tryb Edit, tylko odczyt (29.11.2026): bohater w wyglądzie rasy gracza — 7 ras × 3 klasy, bryły na kościach, szkielet, broń startowa i od kowala; `--zrodlo` = źródło z repo przed wdrożeniem |
 | `testy/proba_kotow_play.py` | tryb Play (1.12.2026, D-207): Wojownik i Zwiadowca jako koty w 4 walkach w Lesie (Human, Elf, DarkElf) — szkielet kota, rasa, broń w łapie, zagrane klipy, wynik, wszystkie klipy ręcznie, konsola; dane z gry, bez obrazu (`--bez-walk`, `--wyj`) |
-| `testy/proba_broni_play.py` | tryb Play (2.12.2026, D-222): 7 walk w Lesie z bronią od kowala (atrybut `StrojProba_<klasa>`, po próbie przywrócony) — rodzaj broni aktora, klip ataku rodzaju, pociski proca/łuk (były i zniknęły), bez doskoku przy broni strzelanej, wynik, konsola (`--tylko B1,B5`) |
+| `testy/proba_broni_play.py` | tryb Play (2.12.2026, D-222): 7 walk w Lesie z bronią od kowala (atrybut `StrojProba_<klasa>`, po próbie przywrócony) — rodzaj broni aktora, klip ataku rodzaju, pociski proca/łuk (były i zniknęły), bez doskoku przy broni strzelanej, wynik, konsola (`--tylko B1,B5`); partie broni `--partia …`, w tym `lucznik` (3.12.2026: start strzały z łuku) |
 | `testy/test_walki_play.py` | pełny test w trybie Play (wynik w `testy/wynik_play.json`) |
 | `testy/test_poprawek_play.py` | test Play poprawek po przeglądzie: kadr kamery w chwili trafienia, „−0”, napis i wygląd spowolnienia, odmiana w panelu wyniku, komunikat odmowy, paski / tura / ikony efektów na ekranie = stan silnika (wynik w `testy/wynik_poprawek.json`) |
 | `testy/test_dopieszczenia_play.py` | etap 6–7: test Play poprawek D1–D7 i uwag przeglądu (finał z twarzą zwycięzcy, lot pocisków w czasie „jak w grze” z zasłanianiem strzały, napisy klatka po klatce w całych walkach, twarz potwora z graczem w kadrze, dźwięki, slime w upadku, tempo ×2/×4 z wilkiem) → `testy/wynik_dopieszczenia.json` |
