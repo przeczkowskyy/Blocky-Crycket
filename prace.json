@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T08:35:34+01:00",
+ "aktualizacja": "2026-12-03T08:46:17+01:00",
  "prace": [
   {
    "id": "bronie-setow",
@@ -19,22 +19,6 @@
     "swiat/kowal_proba",
     "swiat/kuznia/zrodla/DaneKuzni.luau",
     "studio:BronieKota"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "panel-potwierdzenia",
-   "tytul": "Panel: wyciszenie bota i potwierdzanie decyzji w nowym panelu",
-   "stan": "w_toku",
-   "start": "2026-12-03T08:23:12+01:00",
-   "koniec_szacowany": "2026-12-03T11:23:12+01:00",
-   "aktualizacja": "2026-12-03T08:23:12+01:00",
-   "obszary": [
-    "panel/static/v2/v2.js",
-    "panel/bc/telegram.py",
-    "panel/bc/chmura.py",
-    "panel/chmura/src/worker.js"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
