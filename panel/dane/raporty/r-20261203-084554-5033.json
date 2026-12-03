@@ -1,0 +1,21 @@
+{
+ "id": "r-20261203-084554-5033",
+ "tytul": "Panel: decyzje potwierdzacie w pokoju Sesja, bot Telegrama wyciszony",
+ "opis_md": "**Co to jest:** decyzje potwierdzacie teraz w panelu, nie na Telegramie (decyzja Karola z 3.12, czeka na Pawła).\n\n**Co się zmieniło**\n- **Pokój Sesja ma trzeci rodzaj sprawy: decyzję do potwierdzenia.** Gdy jedno z Was coś zatwierdzi, drugie dostaje to na końcu swojej kolejki, od najnowszych.\n- **Cztery odpowiedzi:** Zgoda · Brak zgody (z miejscem na powód) · Do rozmowy (temat idzie na agendę sesji głównej) · Nieaktualna (decyzja przestaje obowiązywać).\n- **Działa też pod adresem w chmurze**, czyli z telefonu i bez komputera Karola przy sobie; zapis trafia do rejestru z Waszym imieniem i datą.\n- **Bot Telegrama** nie wysyła już alertów ani powiadomień. Zostaje tylko `/promot`.\n\n**Ile czeka**\n- Na Pawła: 76 decyzji (najnowsza to właśnie ta o Telegramie, najstarsze z 13.11).\n- Na Karola: 2 — obie o Training Center, które wypadło z gry 30.11.\n\n**Skąd były dwie różne liczby:** to jeden rejestr. Bot liczył decyzje czekające na drugi podpis, a panel pokazywał tylko raporty i pytania. Siedmiu decyzji z 1–2.12 panel w ogóle nie liczył przez inny zapis podpisu — poprawione.\n\n**Ważne:** starych decyzji nie zamknąłem hurtem jako nieaktualnych. Większość nadal obowiązuje (na nich stoi gra i panel). Zamykacie je sami, po jednej, przyciskiem „Nieaktualna”.\n\n**Czego nie sprawdziłem:** prawdziwego potwierdzenia przez Pawła od chmury do GitHuba (próba przeszła na nieistniejącej decyzji) i prowadzenia przez przewodnika głosem — limit ElevenLabs jest wyczerpany.\n\n**Kliknięcie zapisuje od razu**, bez odliczania — tak jak „Akceptuję” przy raporcie. Jeśli wolicie kilka sekund na cofnięcie, napiszcie w „Do poprawy”.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T08:45:54+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Produkcja/Rejestr decyzji",
+   "etykieta": "D-227 w rejestrze"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "wspolne"
+}
