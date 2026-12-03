@@ -93,9 +93,8 @@
     "mistrz_gier": {"skala": 1.1, "przesun": [0, -0.06, -0.3],
                     "opis": "siedzi na stołku karczmy (wierzch 1,45 st nad posadzką, 0,2 st za figurą): biodra o 0,06 st niżej niż stojąc, 0,3 st w tył"},
     "sklep_magiczny": {"skala": 1.15},
-    "zbrojownia": {"skala": 1.15},
     "zagroda_petow": {"skala": 1.1},
-    "opis": "klucz = id miejsca bazaru (miejsca.json); który NPC tam stoi, mówi pakiet bazaru (pole „npc” miejsca); skala i przesunięcie (układ postaci: x w lewo postaci, y w górę, z do przodu; w studach świata) to wybór tego pakietu"
+    "opis": "3.12.2026: bez zbrojowni (w jej miejscu kuźnia kowala; zbrojmistrz Radomir zostaje w danych — kotwice i próby — ale w bazarze nie stoi). klucz = id miejsca bazaru (miejsca.json); który NPC tam stoi, mówi pakiet bazaru (pole „npc” miejsca); skala i przesunięcie (układ postaci: x w lewo postaci, y w górę, z do przodu; w studach świata) to wybór tego pakietu"
   },
   "obce_modele": [
     {"klucz": "kowal", "npc": "kowal", "model": "Workspace/KowalProba/Kuznia/Kowal", "dol": 6.05, "przod": 2.7,

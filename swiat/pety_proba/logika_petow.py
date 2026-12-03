@@ -296,10 +296,10 @@ def miejsca_zagrody(D, poziom):
 def cena_ulepszenia(D, poziom):
     """Cena NASTĘPNEGO poziomu zagrody albo None (najwyższy poziom)."""
     poz = D["zagroda"]["poziomy"]
-    i = int(poziom) if _calkowita_nieujemna(poziom) else 1
+    i = max(1, int(poziom)) if _calkowita_nieujemna(poziom) else 1     # 3.12.2026: poziom 0 = 1 (też przy jednym poziomie)
     if i >= len(poz):
         return None
-    return poz[max(1, i)]["cena"]
+    return poz[i]["cena"]
 
 
 def czysty_wybor(D, wybor):

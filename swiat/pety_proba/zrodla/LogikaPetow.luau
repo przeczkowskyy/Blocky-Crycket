@@ -380,11 +380,11 @@ end
 
 function L.cenaUlepszenia(D, poziom): number?
 	local poz = D.zagroda.poziomy
-	local i = if calkowitaNieujemna(poziom) then poziom else 1
+	local i = math.max(1, if calkowitaNieujemna(poziom) then poziom else 1) -- 3.12.2026: poziom 0 = 1 (też przy jednym poziomie)
 	if i >= #poz then
 		return nil
 	end
-	return poz[math.max(1, i) + 1].cena
+	return poz[i + 1].cena
 end
 
 function L.czystyWybor(D, wybor)

@@ -1,7 +1,7 @@
 --[[
 	DaneBazaru — WYGENEROWANE przez swiat/miasteczko_bazar_gra/dane.py z miejsca.json i swiat/miasteczko_bazar/
 	znaczniki.json (+ uklad.json bazaru). Nie edytuj ręcznie: zmień źródła i uruchom dane.py.
-	Skrót danych: 42953cb7d1e9
+	Skrót danych: 1676d8a9102c
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -69,7 +69,7 @@ return {
 		czesci_x = { 874, 1066 },
 		czesci_z = { -810, -590 },
 	},
-	kolejnosc = { "karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia", "zagroda_petow", "dzialka", "lochy", "portal_krain", "brama_lesna" },
+	kolejnosc = { "karczma", "mistrz_gier", "sklep_magiczny", "zagroda_petow", "dzialka", "lochy", "portal_krain", "brama_lesna" },
 	miejsca = {
 		karczma = {
 			id = "karczma",
@@ -121,23 +121,6 @@ return {
 			dymek_nad = { 1022.93, 8.5, -737.019 },
 			model = "Workspace/MiasteczkoBazar/SklepMagiczny/Mag",
 			czesc_mapy = "Workspace/MiasteczkoBazar/SklepMagiczny/_Interakcja/Podpowiedź E sklep_magiczny",
-		},
-		zbrojownia = {
-			id = "zbrojownia",
-			akcja = "okno",
-			obiekt = "Armorer",
-			akcja_tekst = "Shop",
-			postac = "Zbrojmistrz",
-			dymek = "Armorer: weapons and armor coming soon.",
-			zasieg = 10,
-			hud = "Shop",
-			znacznik = "sklepy/zbrojownia",
-			znacznik_id = "zbrojownia",
-			punkt = { 1045.213, 5.1, -736.966 },
-			stoisko = { 1044.899, 0.5, -730.974 },
-			dymek_nad = { 1045.213, 8.5, -736.966 },
-			model = "Workspace/MiasteczkoBazar/Zbrojownia/Zbrojmistrz",
-			czesc_mapy = "Workspace/MiasteczkoBazar/Zbrojownia/_Interakcja/Podpowiedź E zbrojownia",
 		},
 		zagroda_petow = {
 			id = "zagroda_petow",
@@ -365,34 +348,6 @@ return {
 		},
 		{
 			f = "decyzja",
-			opis = "E: zbrojownia",
-			id = "zbrojownia",
-			stan = {
-				ostatnieE = -1000000000,
-				ostatniePrzejscie = -1000000000,
-				wTrakcie = false,
-				lochy = false,
-			},
-			teraz = 10,
-			swiat = {
-				odleglosc = 5,
-				chmury = true,
-				las = true,
-				poziom = 1,
-			},
-			wynik = {
-				akcja = "okno",
-				id = "zbrojownia",
-			},
-			stan_po = {
-				ostatnieE = 10,
-				ostatniePrzejscie = -1000000000,
-				wTrakcie = false,
-				lochy = false,
-			},
-		},
-		{
-			f = "decyzja",
 			opis = "E: zagroda_petow",
 			id = "zagroda_petow",
 			stan = {
@@ -535,8 +490,8 @@ return {
 		},
 		{
 			f = "decyzja",
-			opis = "zbrojownia: za daleko",
-			id = "zbrojownia",
+			opis = "sklep_magiczny: za daleko",
+			id = "sklep_magiczny",
 			stan = {
 				ostatnieE = -1000000000,
 				ostatniePrzejscie = -1000000000,
@@ -563,8 +518,8 @@ return {
 		},
 		{
 			f = "decyzja",
-			opis = "zbrojownia: na granicy zasięgu",
-			id = "zbrojownia",
+			opis = "sklep_magiczny: na granicy zasięgu",
+			id = "sklep_magiczny",
 			stan = {
 				ostatnieE = -1000000000,
 				ostatniePrzejscie = -1000000000,
@@ -580,7 +535,7 @@ return {
 			},
 			wynik = {
 				akcja = "okno",
-				id = "zbrojownia",
+				id = "sklep_magiczny",
 			},
 			stan_po = {
 				ostatnieE = 10,
@@ -1069,7 +1024,7 @@ return {
 				},
 				{
 					typ = "e",
-					id = "zbrojownia",
+					id = "sklep_magiczny",
 					teraz = 2,
 					swiat = {
 						odleglosc = 5,
@@ -1134,7 +1089,7 @@ return {
 				},
 				{
 					akcja = "okno",
-					id = "zbrojownia",
+					id = "sklep_magiczny",
 				},
 				{
 					akcja = "las",
@@ -1531,21 +1486,21 @@ return {
 		{
 			f = "dymek",
 			opis = "dymek: nic się nie otworzyło",
-			id = "zbrojownia",
+			id = "sklep_magiczny",
 			otwarto = false,
 			wynik = true,
 		},
 		{
 			f = "dymek",
 			opis = "dymek: okno się otworzyło",
-			id = "zbrojownia",
+			id = "sklep_magiczny",
 			otwarto = "EquipmentPanel",
 			wynik = false,
 		},
 		{
 			f = "dymek",
 			opis = "dymek: okno zgłoszone atrybutem",
-			id = "zbrojownia",
+			id = "sklep_magiczny",
 			otwarto = false,
 			zgloszone = true,
 			wynik = false,
@@ -1553,7 +1508,7 @@ return {
 		{
 			f = "dymek",
 			opis = "dymek: dymki wyłączone",
-			id = "zbrojownia",
+			id = "sklep_magiczny",
 			otwarto = false,
 			wylaczone = true,
 			wynik = false,
@@ -1561,15 +1516,15 @@ return {
 		{
 			f = "dymek",
 			opis = "dymek: na liście BezDymku",
-			id = "zbrojownia",
+			id = "sklep_magiczny",
 			otwarto = false,
-			bez = "karczma, zbrojownia",
+			bez = "karczma, sklep_magiczny",
 			wynik = false,
 		},
 		{
 			f = "dymek",
 			opis = "dymek: nie na liście BezDymku",
-			id = "zbrojownia",
+			id = "sklep_magiczny",
 			otwarto = false,
 			bez = "karczma,mistrz_gier",
 			wynik = true,
@@ -1577,7 +1532,7 @@ return {
 		{
 			f = "dymek",
 			opis = "dymek: pusta lista BezDymku",
-			id = "zbrojownia",
+			id = "sklep_magiczny",
 			otwarto = false,
 			bez = "",
 			wynik = true,
@@ -1585,11 +1540,11 @@ return {
 		{
 			f = "dymek",
 			opis = "dymek: lista z przecinkiem na końcu",
-			id = "zbrojownia",
+			id = "sklep_magiczny",
 			otwarto = false,
-			bez = "zbrojownia,",
+			bez = "sklep_magiczny,",
 			wynik = false,
 		},
 	},
-	skrot = "42953cb7d1e9",
+	skrot = "1676d8a9102c",
 }

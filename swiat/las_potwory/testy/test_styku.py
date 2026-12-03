@@ -128,7 +128,8 @@ class TestAtrybutow(unittest.TestCase):
         # 17.11.2026: podpis banera po Strażniku może podmienić klient lasu-pasa (lokalny atrybut kontenera LasPasGra)
         pas = czytaj(REPO, "swiat", "las_pas_gra", "zrodla", "KlientPasa.client.luau")
         self.assertIn('kontener:SetAttribute("PodpisBaneraStraznika", PODPIS_BRAMY)', pas)
-        brak = napisy(KLIENT, "GetAttribute") - serwer - odtwarzacz - szablon - {"PodpisBaneraStraznika"}
+        # 3.12.2026: tryb nagrania — atrybut Workspace.NagranieMarketingu ustawia okno marketingu w Studio (blok @proby)
+        brak = napisy(KLIENT, "GetAttribute") - serwer - odtwarzacz - szablon - {"PodpisBaneraStraznika", "NagranieMarketingu"}
         self.assertEqual(sorted(brak), [])
         self.assertIn("OstatniWynik", odtwarzacz)
         self.assertIn("Skora", szablon)

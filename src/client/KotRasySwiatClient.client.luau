@@ -684,6 +684,13 @@ if RunService:IsStudio() then
 		b.Parent = panel
 	end
 	panel.Parent = gui
+	-- tryb nagrania (agent Karola, 3.12.2026, prośba okna marketingu): Workspace.NagranieMarketingu = true chowa listę,
+	-- false przywraca — na żywo, bez restartu Play
+	local function nagranie()
+		panel.Visible = workspace:GetAttribute("NagranieMarketingu") ~= true
+	end
+	workspace:GetAttributeChangedSignal("NagranieMarketingu"):Connect(nagranie)
+	nagranie()
 end
 
 -- slot widać wtedy, gdy gracz ma kota i widać zwykły HUD (nie przy wyborze klasy, w walce ani przy stole mistrza gier)

@@ -80,14 +80,14 @@
   "kot_mag_pas":        {"podstawowy": false, "waga": 1.75, "baza": {"Constitution": 2, "Strength": 1}, "krok": {"Constitution": 1, "Strength": 1}}
  },
  "kuznia": {
-  "opis": "30.11.2026 (sesja główna Karola i Pawła: kowal dostaje własny budynek w ciągu sklep–mag–kowal, bo stał za blisko bramy): kuźnię z klocków stawia MAPA BAZARU (swiat/miasteczko_bazar/budynki/kuznia.py, rząd południowy naprzeciw sklepu maga, grupa Kuznia) — model = \"mapa\". Ten pakiet stawia już tylko kowala (za kowadłem mapy, przodem do uliczki), punkt E i niewidzialne zaczepy efektów (żar, sztaba, napis szyldu) w miejscach części mapy o tych nazwach. Dawne stanowisko przy Bramie Leśnej (srodek_bazar 55,5; 8,75, własna kuźnia 9 × 8,5) usunięte. Środek = układ kowala: srodek_bazar to punkt (0,3; 0,65) układu modułu kuźni mapy, ry jak kuźnia (180), więc kowal (0,3; −1,05) stoi w KOWAL modułu, a kowadło 2,5 st przed nim. dane.py sprawdza odstęp punktu E od innych E i zakres kuźni z czesci.json bazaru (grupa Kuznia). 1.12.2026 (próba K04 z 30.11: kamera oparta o słup frontu, punkt E nisko przy nogach poza ekranem, E nie działało): punkt E na osi kuźni tuż przed kowadłem (0,55 st przed jego licem) i wyżej (wysokosc_e nad podłogą: nad blatem kowadła, na wysokości głowy kota), zasięg 6 — E widać z uliczki, z progu i ze środka, od frontu i z boku.",
+  "opis": "30.11.2026 (sesja główna Karola i Pawła: kowal dostaje własny budynek w ciągu sklep–mag–kowal, bo stał za blisko bramy): kuźnię z klocków stawia MAPA BAZARU (swiat/miasteczko_bazar/budynki/kuznia.py, rząd południowy naprzeciw sklepu maga, grupa Kuznia) — model = \"mapa\". Ten pakiet stawia już tylko kowala (za kowadłem mapy, przodem do uliczki), punkt E i niewidzialne zaczepy efektów (żar, sztaba, napis szyldu) w miejscach części mapy o tych nazwach. Dawne stanowisko przy Bramie Leśnej (srodek_bazar 55,5; 8,75, własna kuźnia 9 × 8,5) usunięte. Środek = układ kowala: srodek_bazar to punkt (0,3; 0,65) układu modułu kuźni mapy, ry jak kuźnia (180), więc kowal (0,3; −1,05) stoi w KOWAL modułu, a kowadło 2,5 st przed nim. dane.py sprawdza odstęp punktu E od innych E i zakres kuźni z czesci.json bazaru (grupa Kuznia). 1.12.2026 (próba K04 z 30.11: kamera oparta o słup frontu, punkt E nisko przy nogach poza ekranem, E nie działało): punkt E na osi kuźni tuż przed kowadłem (0,55 st przed jego licem) i wyżej (wysokosc_e nad podłogą: nad blatem kowadła, na wysokości głowy kota), zasięg 6 — E widać z uliczki, z progu i ze środka, od frontu i z boku. 3.12.2026 (rozmowa Karola i Pawła z przewodnikiem 2.12: „kuźnia ma stanąć dokładnie tam, gdzie był sklep z bronią (sklepu już nie ma)”): kuźnia mapy stoi w miejscu i bryle dawnej zbrojowni (rząd północny, 20 × 20 st, ry −3 jak budynek); srodek_bazar = budynek (50,4; −31) + obrót o ry punktu (0,2; 0,65) modułu kuźni, więc kowal (0,3; −1,05) stoi w KOWAL modułu (0,5; −0,4), a kowadło 2,5 st przed nim. Zbrojmistrza i jego punktu E nie ma — odstęp E sprawdzany od sklepu maga (sąsiad z zachodu).",
   "wysokosc_e": 3.4,
   "model": "mapa",
   "grupa_mapy": "Kuznia",
   "zaczepy_z_mapy": ["Żar", "Sztaba", "Szyld"],
-  "srodek_bazar": [22.8, 29.55],
-  "obrys": [11.0, 16.0],
-  "ry": 180,
+  "srodek_bazar": [50.566, -30.34],
+  "obrys": [20.0, 20.0],
+  "ry": -3,
   "y_podlogi": 0.3,
   "wysokosc_maks": 12.5,
   "pas_uliczki": 4.0,
@@ -97,7 +97,7 @@
   "zasieg": 6,
   "zapas_serwera": 4,
   "zasieg_okna": 14,
-  "inne_e": ["las/brama_lesna", "lochy/punkt_e", "sklepy/zbrojownia"]
+  "inne_e": ["las/brama_lesna", "lochy/punkt_e", "sklepy/sklep_magiczny"]
  },
  "kowal": {"modul": "kowal", "id": "kowal", "klip": "kucie", "klip_radosci": "radosc", "skala": 1.0},
  "limit_zapytan_s": 0.2,

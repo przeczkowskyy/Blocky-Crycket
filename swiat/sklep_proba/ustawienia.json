@@ -8,6 +8,8 @@
   "opis": "Miejsce bazaru (swiat/miasteczko_bazar_gra/miejsca.json) i jego znacznik (swiat/miasteczko_bazar/znaczniki.json). Okno otwiera zdarzenie okien bazaru po E przy zbrojmistrzu; odległość serwer liczy od stoiska.",
   "id": "zbrojownia",
   "znacznik": "sklepy/zbrojownia",
+  "znacznik_mapy": "kuznia",
+  "_znacznik_mapy": "3.12.2026 (rozmowa Karola i Pawła z przewodnikiem 2.12: „kuźnia ma stanąć dokładnie tam, gdzie był sklep z bronią (sklepu już nie ma)”): zbrojmistrza i jego E w bazarze już nie ma — w miejscu zbrojowni stoi kuźnia. Odległość przy kupnie (okno sklepu Pawła z HUD) serwer liczy od stoiska kowala w kuźni (znacznik mapy „kuznia”, prawie to samo miejsce co dawne stoisko zbrojmistrza); okno próbne tego pakietu nie otwiera się, bo nikt nie wysyła zdarzenia „zbrojownia”. Bez tego pola — dawne miejsce bazaru (id, znacznik).",
   "zdarzenie_okien": "OknoMiejsca",
   "zasieg": 10,
   "zapas_serwera": 6,

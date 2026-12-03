@@ -347,7 +347,7 @@ def sprawdz_znaczniki(Z):
               "tablica_limitu", "sklep", "lochy", "las", "polaczenie_las", "wejscie", "blokada"):
         if t not in typy:
             blad("brak znacznika typu %s" % t)
-    for i in ("karczma", "mistrz_gier", "zbrojownia", "sklep_magiczny", "zagroda_petow", "portal_krain", "kuznia",
+    for i in ("karczma", "mistrz_gier", "sklep_magiczny", "zagroda_petow", "portal_krain", "kuznia",
               "wejscie_Kuznia", "plac_handlarza", "zagroda_tablica_limitu", "brama_twierdzy", "tablica_ranking",
               "brama_lesna", "polaczenie_las", "start"):
         if i not in ids:
@@ -357,6 +357,11 @@ def sprawdz_znaczniki(Z):
             blad("sprzedawca %s bez identyfikatora sklepu" % z["id"])
         if z["id"] in ("training_center", "trening_afk") or z["typ"] == "training_center":
             blad("znacznik Training Center %s — trening wypadł z gry 30.11.2026" % z["id"])
+        if z["id"] == "zbrojownia":
+            blad("znacznik zbrojowni — od 3.12.2026 w jej miejscu stoi kuźnia (sklepu z bronią nie ma)")
+    n_pet = sum(1 for z in wsz if z["typ"] == "miejsce_peta")
+    if n_pet != 5:
+        blad("zagroda: %d miejsc petów (od 3.12.2026 najwyżej 5 petów w zagrodzie — 5 znaczników)" % n_pet)
     for k in ("training_center", "trening_afk"):
         if k in Z:
             blad("blok %s w znaczniki.json — trening wypadł z gry 30.11.2026" % k)

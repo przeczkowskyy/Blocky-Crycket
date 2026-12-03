@@ -244,7 +244,8 @@ class TestZnacznikow(unittest.TestCase):
         pominiete = set(K["pominiete"])
         self.assertEqual(sorted(z_podpowiedzia - uzyte - pominiete), [], "punkt E bez podpowiedzi i bez powodu")
         # 30.11.2026: bez training_center (trening wypadł z gry; na miejscu sali stoi zagroda petów)
-        self.assertEqual(sorted(uzyte), sorted({"karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia",
+        # 3.12.2026: bez zbrojowni (w jej miejscu kuźnia — E kowala stawia swiat/kowal_proba)
+        self.assertEqual(sorted(uzyte), sorted({"karczma", "mistrz_gier", "sklep_magiczny",
                                                 "zagroda_petow", "brama_twierdzy", "brama_lochow",
                                                 "portal_krain", "brama_lesna"}))
         # każdy znacznik jest użyty, pominięty z powodem albo jest wejściem do budynku
@@ -273,10 +274,11 @@ class TestZnacznikow(unittest.TestCase):
         self.assertEqual(len(D["kolejnosc"]), len(set(D["kolejnosc"])))
         # 26.11.2026: 13 → 11 (bez przejść stare ↔ nowe miasteczko); 29.11.2026: 11 → 10 (tablica bez E — questy
         # otwiera karczmarz, pytanie 105)
-        self.assertEqual(len(D["kolejnosc"]), 9)   # 30.11.2026: bez training_center
+        self.assertEqual(len(D["kolejnosc"]), 8)   # 30.11.2026: bez training_center; 3.12.2026: bez zbrojowni
         okna = {mid for mid in M if M[mid]["akcja"] in ("okno", "lochy")}
-        self.assertEqual(okna, {"karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia",
+        self.assertEqual(okna, {"karczma", "mistrz_gier", "sklep_magiczny",
                                 "zagroda_petow", "dzialka", "lochy"})
+        self.assertNotIn("zbrojownia", M)          # 3.12.2026: sklepu z bronią nie ma, w miejscu zbrojowni kuźnia
         # 29.11.2026 (pytanie 105): E przy karczmarzu otwiera okno questów Pawła (zdarzenie okien z id „tablica”)
         self.assertEqual(M["karczma"].get("okno"), "tablica")
         self.assertEqual(M["karczma"]["akcja_tekst"], "Quests")
@@ -384,10 +386,10 @@ class TestLogiki(unittest.TestCase):
         self.assertIsNone(tworcy.search(D["tablica"]["stopka"]), D["tablica"]["stopka"])
 
     def test_3b_odleglosc_i_spam(self):
-        z = M["zbrojownia"]["zasieg"] + D["podpowiedz"]["zapas"]
-        self.assertEqual(LB.decyzja(D, "zbrojownia", LB.nowy_stan(), 10.0, swiat(odleglosc=z + 0.01))["powod"], "za_daleko")
-        self.assertEqual(LB.decyzja(D, "zbrojownia", LB.nowy_stan(), 10.0, swiat(odleglosc=z))["akcja"], "okno")
-        self.assertEqual(LB.decyzja(D, "zbrojownia", LB.nowy_stan(), 10.0, swiat(odleglosc=None))["akcja"], "okno")
+        z = M["sklep_magiczny"]["zasieg"] + D["podpowiedz"]["zapas"]
+        self.assertEqual(LB.decyzja(D, "sklep_magiczny", LB.nowy_stan(), 10.0, swiat(odleglosc=z + 0.01))["powod"], "za_daleko")
+        self.assertEqual(LB.decyzja(D, "sklep_magiczny", LB.nowy_stan(), 10.0, swiat(odleglosc=z))["akcja"], "okno")
+        self.assertEqual(LB.decyzja(D, "sklep_magiczny", LB.nowy_stan(), 10.0, swiat(odleglosc=None))["akcja"], "okno")
         s = LB.nowy_stan()
         self.assertEqual(LB.decyzja(D, "karczma", s, 10.0, swiat())["akcja"], "okno")
         self.assertEqual(LB.decyzja(D, "karczma", s, 10.0 + D["czasy"]["odstep_e_s"] / 2, swiat())["powod"], "spam")
@@ -448,7 +450,7 @@ class TestLogiki(unittest.TestCase):
                     if koniec_przejscia[1]:
                         ostatni_udany = koniec_przejscia[0]
                     koniec_przejscia = None
-                mid = rnd.choice(["brama_lesna", "brama_lesna", "brama_lesna", "zbrojownia"])
+                mid = rnd.choice(["brama_lesna", "brama_lesna", "brama_lesna", "sklep_magiczny"])
                 w = LB.decyzja(D, mid, s, t, swiat())
                 if w["akcja"] == "las":
                     self.assertIsNone(koniec_przejscia, "dwa przejścia naraz")

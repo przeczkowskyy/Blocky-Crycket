@@ -133,12 +133,10 @@
     "pokaz_okno": false,
     "pokaz_tablice": false,
     "_pokaz": "29.11.2026 (Karol: „UI twoje pety już może w ogóle się nie pokazywać, bo już mamy zastępstwo” — okno PETS z HUD Pawła): pokaz_okno = false chowa okno „YOUR PETS · TEST” (E opiekunki otwiera tylko okno PETS), pokaz_tablice = false chowa tablicę zagrody w świecie (napis, słupki, daszek); serwer, zagroda (Rybki co tik, wybór petów, ulepszenia), sprzedaż, jajka i haczyki działają bez zmian. true przywraca widok. Uwaga: ulepszenie miejsc zagrody („More slots”), przyciski „To pen / From pen” i „Rarest” są tylko w ukrytym oknie — bez niego zagroda ma pierwszy poziom (2 miejsca) i wybór domyślny (najrzadsze).",
-    "_rybki": "25.11.2026 (sesja główna, propozycja): pety stojące w zagrodzie dają Rybki (atrybut Gold, D-146) na sekundę, tylko gdy gracz jest w grze; pet idący za graczem (i pet na wyprawie — wypraw jeszcze nie ma) nie stoi w zagrodzie. Miejsca 2 → 4 → 6 → 8, ulepszenie u opiekunki Jagody za Rybki. LICZBY ROBOCZE / PRZYJĘTE, DO ZMIANY: stawki_s, mnozniki_jajek, poziomy[].cena, tik_s — rachunek: ekonomia_zagrody.py.",
+    "_rybki": "25.11.2026 (sesja główna, propozycja): pety stojące w zagrodzie dają Rybki (atrybut Gold, D-146) na sekundę, tylko gdy gracz jest w grze; pet idący za graczem (i pet na wyprawie — wypraw jeszcze nie ma) nie stoi w zagrodzie. Miejsca 2 → 4 → 6 → 8, ulepszenie u opiekunki Jagody za Rybki (od 3.12.2026: jeden poziom, 5 miejsc — pole _miejsca). LICZBY ROBOCZE / PRZYJĘTE, DO ZMIANY: stawki_s, mnozniki_jajek, poziomy[].cena, tik_s — rachunek: ekonomia_zagrody.py.",
+    "_miejsca": "3.12.2026 (rozmowa Karola i Pawła z przewodnikiem 2.12: „zagroda: najwyżej 5 petów (było 50); wielkość petów i licznik na tablicy są w porządku”): w zagrodzie stoi najwyżej 5 petów gracza — jeden poziom, 5 miejsc od początku, bez ulepszania (okno z ulepszeniem i tak jest schowane: pokaz_okno = false; było 2 → 4 → 6 → 8). Na mapie 5 znaczników zagroda_miejsce_N. Magazyn petów Pawła (D-203, 50 + Pet Bag) bez zmian. Ścieżkę ulepszeń przywraca dopisanie kolejnych poziomów (miejsca rosną, cena > 0).",
     "poziomy": [
-      {"miejsc": 2, "cena": 0},
-      {"miejsc": 4, "cena": 1000},
-      {"miejsc": 6, "cena": 3000},
-      {"miejsc": 8, "cena": 7500}
+      {"miejsc": 5, "cena": 0}
     ],
     "cel_ulepszenia": "zagroda_miejsca",
     "stawki_s": {"pospolity": 0.015, "zwykly": 0.025, "rzadki": 0.04, "epicki": 0.065, "legendarny": 0.1},
@@ -166,15 +164,13 @@
       "prob": 8
     },
     "tablica_limitu": {
-      "_opis": "1.12.2026 (sesja 30.11, D-201 — propozycja; Karol: „na płocie musi być widoczna ilość petów… można sobie powiększyć ten limit”): licznik petów na pustej desce TablicaLimitu przy przejściu zagrody (znacznik mapy zagroda_tablica_limitu — dane_petow.py czyta z niego część, grupę i stronę deski). Napis dokłada KlientPetow (SurfaceGui w PlayerGui gracza, każdy widzi swoje liczby; mapy nie przebudowujemy). Liczba = wszystkie kopie petów gracza (atrybut PetyLiczba ze StanGracza — to samo liczy magazyn petów Pawła), limit = magazyn petów D-203: baza (SkillTreeData.PET_STORAGE_BASE z ReplicatedStorage.Shared, gdy jest; inaczej „baza” niżej) + atrybut gracza ST_PetStorage (ulepszenia Pet Bag z drzewka Pawła). Ten sam limit blokuje kupno jajka (src/server/JajkoKorowe.server.luau). Pełny magazyn = liczby w kolorze kolor_pelny.",
-      "baza": 50,
-      "modul_bazy": "SkillTreeData",
-      "pole_bazy": "PET_STORAGE_BASE",
-      "atrybut_dodatku": "ST_PetStorage",
+      "_opis": "1.12.2026 (sesja 30.11, D-201 — propozycja; Karol: „na płocie musi być widoczna ilość petów… można sobie powiększyć ten limit”): licznik petów na pustej desce TablicaLimitu przy przejściu zagrody (znacznik mapy zagroda_tablica_limitu — dane_petow.py czyta z niego część, grupę i stronę deski). Napis dokłada KlientPetow (SurfaceGui w PlayerGui gracza, każdy widzi swoje liczby; mapy nie przebudowujemy). 3.12.2026 (rozmowa z przewodnikiem 2.12: „najwyżej 5 petów (było 50)”): „PETS n / 5” = ile petów gracza stoi teraz w zagrodzie / ile miejsc ma zagroda (dawniej: wszystkie pety / magazyn D-203). Liczby podaje serwer atrybutami gracza (atrybut_w_zagrodzie, atrybut_miejsc — co tik zagrody i po każdej zmianie listy); bez nich klient pokazuje 0 / miejsca pierwszego poziomu. Pełna zagroda = liczby w kolorze kolor_pelny.",
+      "atrybut_w_zagrodzie": "PetyWZagrodzie",
+      "atrybut_miejsc": "MiejscaZagrody",
       "piksele_na_stud": 60,
       "kolor": "FFF6E0",
       "kolor_liczb": "FFD84A",
-      "kolor_pelny": "FF6B5B",
+      "kolor_pelny": "8CE865",
       "kolor_obrysu": "2E2022",
       "obrys": 5,
       "zasieg": 140

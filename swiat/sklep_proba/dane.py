@@ -46,6 +46,15 @@ def ustawienia():
 
 def miejsce(U):
     M = U["miejsce"]
+    if M.get("znacznik_mapy"):
+        # 3.12.2026: zbrojownia zniknęła (w jej miejscu kuźnia) — stoisko kowala ze znaczników mapy, bez miejsca bazaru
+        z = _json(ZNACZNIKI).get(M["znacznik_mapy"])
+        if not isinstance(z, dict) or not isinstance(z.get("swiat"), list):
+            raise BladDanych("znacznik mapy %s bez położenia" % M["znacznik_mapy"])
+        if not (0 < M["zasieg"] <= M["zasieg_okna"]) or M["zapas_serwera"] < 0:
+            raise BladDanych("miejsce: zasięgi")
+        return {"id": M["id"], "zdarzenie": M["zdarzenie_okien"], "punkt": [round(float(v), 3) for v in z["swiat"]],
+                "zasieg": M["zasieg"], "zapasSerwera": M["zapas_serwera"], "zasiegOkna": M["zasieg_okna"], "postac": ""}
     m = next((x for x in _json(MIEJSCA)["miejsca"] if x.get("id") == M["id"]), None)
     if m is None or m.get("akcja") != "okno" or m.get("znacznik") != M["znacznik"]:
         raise BladDanych("miejsce bazaru %s: brak, nie otwiera okna albo inny znacznik" % M["id"])

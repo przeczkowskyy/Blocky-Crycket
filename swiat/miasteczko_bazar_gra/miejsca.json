@@ -27,8 +27,6 @@
      "obiekt": "Game Master", "akcja_tekst": "Play", "postac": "Mistrz gier", "dymek": "Game Master: the dice game starts soon."},
     {"id": "sklep_magiczny", "znacznik": "sklepy/sklep_magiczny", "akcja": "okno", "hud": "Shop", "gui": null, "npc": "mag",
      "obiekt": "Mage", "akcja_tekst": "Shop", "postac": "Mag", "dymek": "Mage: the shop is still closed."},
-    {"id": "zbrojownia", "znacznik": "sklepy/zbrojownia", "akcja": "okno", "hud": "Shop", "gui": null, "npc": "zbrojmistrz",
-     "obiekt": "Armorer", "akcja_tekst": "Shop", "postac": "Zbrojmistrz", "dymek": "Armorer: weapons and armor coming soon."},
     {"id": "zagroda_petow", "znacznik": "zagroda/punkt_e", "akcja": "okno", "hud": "Pets", "gui": null, "npc": "opiekunka",
      "obiekt": "Keeper", "akcja_tekst": "Pet Pen", "postac": "Opiekunka", "dymek": "Keeper: the pet pen is still closed."},
     {"id": "dzialka", "znacznik": "dzialka", "akcja": "okno", "hud": null, "gui": null,
@@ -53,7 +51,7 @@
              "kolor_zablokowany": "24525A", "kolor_zablokowany_2": "3A2A5C", "przejscie_s": 0.8,
              "opis": "29.11.2026 (sesja główna: portal „dużo większy”, cząsteczki, „gracza tak wciąga, pożera”): efekty klienta (zrodla/EfektyPortalu.luau) — nazwy części mapy (złote ramiona wiru u gracza schowane; odłamki kołysane jako kopie), zasięg w st, obroty płytki cząsteczek wiru w rad/s (odblokowany, zablokowany, przy wciąganiu), kołysanie odłamków w st, iskry na sekundę, kolory, czas wciągnięcia w s, promień spirali w st, poszerzenie kąta kamery w stopniach; środek wiru i kierunek ze znacznika portal_krain_wir. 1.12.2026 (Karol 30.11: „żeby do teleportu wpadały jakieś partikle… a nie takie żółte kreski, które się kręcą”): zamiast kręcących się złotych ramion cząsteczki zasysane do środka (wir_*: na sekundę, prędkość w st/s, kolory); przed odblokowaniem portalu (atrybut gracza atrybut_odblokowania ≠ true, D-205) ciemniejsze i wolniejsze (*_zablokowany), w czasie scenki odblokowania (atrybut kontenera TeleportChmury atrybut_scenki) jeszcze ciemne; przejście kolorów przejscie_s s; bez wgrywania tekstur (wbudowane cząsteczki Robloxa)"},
   "pominiete": {
-    "kuznia": "kuźnia (30.11.2026, swiat/miasteczko_bazar/budynki/kuznia.py): E kowala i jego model stawia pakiet swiat/kowal_proba (KowalProba/Kuznia/E) — znacznik mapy służy czasom biegu i ustawieniom kowala",
+    "kuznia": "kuźnia (30.11.2026, swiat/miasteczko_bazar/budynki/kuznia.py; od 3.12.2026 w miejscu dawnej zbrojowni — zbrojmistrza i jego E nie ma, sklepu z bronią też): E kowala i jego model stawia pakiet swiat/kowal_proba (KowalProba/Kuznia/E) — znacznik mapy służy czasom biegu i ustawieniom kowala",
     "plac_handlarza": "plac pod wózek handlarza (30.11.2026) — sklep za Robuxy buduje Paweł ze swoim agentem; na razie bez E",
     "zagroda_tablica_limitu": "pusta deska przy przejściu zagrody (30.11.2026) — licznik petów podepnie osobna praca, bez E",
     "studnia_pomnik": "punkt orientacyjny, nie sprzedawca ani przejście — bez E (zadanie wymienia 11 miejsc)",

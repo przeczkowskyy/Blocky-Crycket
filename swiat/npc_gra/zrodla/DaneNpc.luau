@@ -1,7 +1,7 @@
 --[[
 	DaneNpc — WYGENEROWANE przez swiat/npc_gra/dane.py z ustawienia.json, modułów postaci (swiat/postacie)
 	i pakietu bazaru (miejsca.json, znaczniki.json, czesci.json). NIE EDYTUJ RĘCZNIE: zmień źródło i uruchom
-	python -B swiat/npc_gra/dane.py. Kąty wzroku w radianach. Skrót danych: ebe1e25eb9df. Status: propozycja (D-109).
+	python -B swiat/npc_gra/dane.py. Kąty wzroku w radianach. Skrót danych: 3833e124080a. Status: propozycja (D-109).
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -110,7 +110,7 @@ return {
 			powitanie = "Good steel awaits!",
 			klipy = { spoczynek = "spoczynek", powitanie = "powitanie", gest = "gest" },
 			gest_razy = 1,
-			skala = 1.15,
+			skala = 1,
 			rig = "Rig_zbrojmistrz",
 			wysokosc = 5.92,
 			czubek = 5.92,
@@ -171,15 +171,6 @@ return {
 			rola = "Mage · Shop",
 		},
 		{
-			klucz = "zbrojownia",
-			npc = "zbrojmistrz",
-			poz = { 1045.245, 0.5, -737.565 },
-			kier = { -0.0524, 0.9986 },
-			skala = 1.15,
-			zastepuje = "Workspace/MiasteczkoBazar/Zbrojownia/Zbrojmistrz",
-			rola = "Armorer · Shop",
-		},
-		{
 			klucz = "zagroda_petow",
 			npc = "opiekunka",
 			poz = { 931.6, 0.3, -715.2 },
@@ -190,5 +181,5 @@ return {
 		},
 	},
 	obce = { { klucz = "kowal", npc = "kowal", model = "Workspace/KowalProba/Kuznia/Kowal", dol = 6.05, przod = 2.7 } },
-	skrot = "ebe1e25eb9df",
+	skrot = "3833e124080a",
 }

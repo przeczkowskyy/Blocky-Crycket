@@ -13,7 +13,7 @@ Wymaga: kontener Workspace/NpcGra (zbuduj.py), mapa bazaru w Studio, Studio w tr
       promieni, stopy na posadzce, figury z klocków schowane u gracza (kolizje figur zostają)
   N03 tabliczki: imię i rola (rola z miejsca bazaru)
   N04 spoczynek: głowy NPC w zasięgu animacji się ruszają; NPC dalej niż zasięg stoją (uśpione)
-  N05 powitanie: po podejściu do zbrojmistrza klip powitania i tekst nad tabliczką — raz
+  N05 powitanie: po podejściu do maga (3.12.2026: zbrojmistrza w bazarze nie ma) klip powitania i tekst nad tabliczką — raz
   N06 wzrok: gracz z lewej strony opiekunki → głowa i tułów skręcają w lewo, w stronę gracza
   N07 gest na polecenie: Polecenie „graj” → gest, po jego czasie powrót do spoczynku
   N08 NPC z kotwicy i z polecenia (30.11.2026: zbrojmistrz i opiekunka zamiast trenera i golema): kotwica z tagiem (serwer) i „postaw” (klient) stawiają NPC, „usun” go zdejmuje
@@ -442,20 +442,20 @@ def main():
               % (len(ruch), min(ruch or [0]), max(ruch or [0]), sum(1 for x in k2["stanowiska"] if x["tryb"] == "uspiony"))
               if not zle else "; ".join(zle))
 
-        # N05: powitanie zbrojmistrza
-        zb = st["zbrojownia"]
-        przed = (stanowisko(czekaj(sp, lambda k: True, limit=0), "zbrojownia") or {}).get("powitan", 0)
+        # N05: powitanie (3.12.2026: mag — zbrojmistrza w bazarze już nie ma, w miejscu zbrojowni stoi kuźnia)
+        zb = st["sklep_magiczny"]
+        przed = (stanowisko(czekaj(sp, lambda k: True, limit=0), "sklep_magiczny") or {}).get("powitan", 0)
         przenies(sp, miejsce_gracza(zb, 30), zb["poz"])
         time.sleep(1.0)
         przenies(sp, [zb["stoisko"][0], zb["stoisko"][1] + 3.2, zb["stoisko"][2]], [zb["poz"][0], zb["stoisko"][1] + 3.2, zb["poz"][2]])
-        k = czekaj(sp, lambda k: (stanowisko(k, "zbrojownia") or {}).get("powitan", 0) > przed, limit=5)
-        x = stanowisko(k, "zbrojownia") or {}
+        k = czekaj(sp, lambda k: (stanowisko(k, "sklep_magiczny") or {}).get("powitan", 0) > przed, limit=5)
+        x = stanowisko(k, "sklep_magiczny") or {}
         widac = x.get("powitanieWidac")
-        time.sleep(D["npc"]["zbrojmistrz"]["dlugosci"]["powitanie"] + 1.0)
-        x2 = stanowisko(czekaj(sp, lambda k: True, limit=0), "zbrojownia") or {}
+        time.sleep(D["npc"][zb["npc"]]["dlugosci"]["powitanie"] + 1.0)
+        x2 = stanowisko(czekaj(sp, lambda k: True, limit=0), "sklep_magiczny") or {}
         punkt("N05", x.get("powitan", 0) == przed + 1 and x.get("klip") == "powitanie" and widac is True and x2.get("powitan") == przed + 1
               and x2.get("klip") in ("spoczynek", "gest"),
-              "zbrojmistrz: powitań %s → %s, klip %s, tekst widać %s; po klipie: %s, powitań %s"
+              "mag: powitań %s → %s, klip %s, tekst widać %s; po klipie: %s, powitań %s"
               % (przed, x.get("powitan"), x.get("klip"), widac, x2.get("klip"), x2.get("powitan")))
 
         # N06: wzrok opiekunki — gracz przed nią, po jej lewej

@@ -207,7 +207,7 @@ def przypadki(D):
     for mid in D["kolejnosc"]:
         P.append(_przypadek_decyzji(D, "E: %s" % mid, mid, n, 10.0, _swiat()))
     # 2. odległość, spam, nieznane
-    for mid in ("zbrojownia", "brama_lesna"):
+    for mid in ("sklep_magiczny", "brama_lesna"):
         z = D["miejsca"][mid]["zasieg"] + zasieg
         P.append(_przypadek_decyzji(D, "%s: za daleko" % mid, mid, n, 10.0, _swiat(odleglosc=z + 0.5)))
         P.append(_przypadek_decyzji(D, "%s: na granicy zasięgu" % mid, mid, n, 10.0, _swiat(odleglosc=z)))
@@ -244,7 +244,7 @@ def przypadki(D):
         {"typ": "e", "id": "brama_lesna", "teraz": 0.5, "swiat": sw},
         {"typ": "koniec", "ok": True, "teraz": 1.0},
         {"typ": "e", "id": "brama_lesna", "teraz": 1.5, "swiat": sw},
-        {"typ": "e", "id": "zbrojownia", "teraz": 2.0, "swiat": sw},
+        {"typ": "e", "id": "sklep_magiczny", "teraz": 2.0, "swiat": sw},
         {"typ": "e", "id": "brama_lesna", "teraz": 4.1, "swiat": sw},
         {"typ": "poczatek"},
         {"typ": "koniec", "ok": False, "teraz": 4.5},
@@ -277,12 +277,12 @@ def przypadki(D):
             ("okno się otworzyło", "EquipmentPanel", None, None, None),
             ("okno zgłoszone atrybutem", False, True, None, None),
             ("dymki wyłączone", False, None, True, None),
-            ("na liście BezDymku", False, None, None, "karczma, zbrojownia"),
+            ("na liście BezDymku", False, None, None, "karczma, sklep_magiczny"),
             ("nie na liście BezDymku", False, None, None, "karczma,mistrz_gier"),
             ("pusta lista BezDymku", False, None, None, ""),
-            ("lista z przecinkiem na końcu", False, None, None, "zbrojownia,")):
-        p = {"f": "dymek", "opis": "dymek: %s" % opis, "id": "zbrojownia", "otwarto": otwarto, "zgloszone": zgloszone,
-             "wylaczone": wylaczone, "bez": bez, "wynik": dymek_okna("zbrojownia", otwarto, zgloszone, wylaczone, bez)}
+            ("lista z przecinkiem na końcu", False, None, None, "sklep_magiczny,")):
+        p = {"f": "dymek", "opis": "dymek: %s" % opis, "id": "sklep_magiczny", "otwarto": otwarto, "zgloszone": zgloszone,
+             "wylaczone": wylaczone, "bez": bez, "wynik": dymek_okna("sklep_magiczny", otwarto, zgloszone, wylaczone, bez)}
         P.append(p)
     # bez None w przypadkach (nil w Luau = brak klucza)
     for p in P:

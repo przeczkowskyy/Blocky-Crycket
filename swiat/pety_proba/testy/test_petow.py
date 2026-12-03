@@ -170,9 +170,11 @@ class TestDanych(unittest.TestCase):
         self.assertEqual(G["tablica_limitu"]["grupa"], tl["grupa"].split("/")[1:])
         self.assertEqual(G["tablica_limitu"]["czesc"], tl["czesc"])
         self.assertAlmostEqual(sum(v * v for v in G["tablica_limitu"]["normalna"]), 1.0, places=3)
-        # 25.11.2026: tyle miejsc, ile znaczników zagroda_miejsce_N ma mapa (było 6, przebudowa miasta daje 8)
+        # 25.11.2026: tyle miejsc, ile znaczników zagroda_miejsce_N ma mapa (było 6, przebudowa miasta daje 8);
+        # 3.12.2026 (rozmowa z przewodnikiem 2.12: „najwyżej 5 petów”): 5 znaczników = 5 miejsc zagrody
         self.assertEqual(len(G["miejsca_petow"]), len(baz["miejsca_petow"]))
-        self.assertIn(len(G["miejsca_petow"]), (6, 8))
+        self.assertEqual(len(G["miejsca_petow"]), U["zagroda"]["poziomy"][-1]["miejsc"])
+        self.assertEqual(len(G["miejsca_petow"]), 5)
 
     def test_1e_rozmiar_i_licznik_na_tablicy(self):
         """1.12.2026 (sesja 30.11, D-201): pety w świecie lekko większe jednym mnożnikiem (różnice skal gatunków
@@ -190,14 +192,20 @@ class TestDanych(unittest.TestCase):
         wb, W = D["polozenia"]["wybieg"], U["zagroda"]["wybieg"]
         n = len(D["polozenia"]["miejsca_petow"])
         self.assertLess(n * math.pi * (W["odstep"] * m / 2.0) ** 2, 0.5 * 4 * wb["pol_x"] * wb["pol_z"])
+        # 3.12.2026 (rozmowa z przewodnikiem 2.12: „najwyżej 5 petów (było 50)”): „PETS n / 5” = pety w zagrodzie /
+        # miejsca zagrody (atrybuty gracza od serwera), nie wszystkie pety / magazyn
         TL = D["zagroda"]["tablica_limitu"]
-        self.assertEqual(TL["atrybut_dodatku"], "ST_PetStorage")
-        self.assertEqual(TL["baza"], 50)
+        self.assertEqual((TL["atrybut_w_zagrodzie"], TL["atrybut_miejsc"]), ("PetyWZagrodzie", "MiejscaZagrody"))
+        self.assertNotIn("atrybut_dodatku", TL)
         for pole in set(re.findall(r"\bTL\.(\w+)", k)):
             self.assertIn(pole, TL, "tablica_limitu.%s" % pole)
-        self.assertIn("GetAttributeChangedSignal(S.atrybut_liczby)", k)
+        self.assertIn("GetAttributeChangedSignal(Licznik.cfg.atrybut_w_zagrodzie)", k)
+        self.assertNotIn("PET_STORAGE", k)
+        sv = bez_komentarzy(czytaj(ZR, "SerwerPetow.server.luau"))
+        self.assertIn("SetAttribute(TL.atrybut_w_zagrodzie, #z.stoja)", sv)
+        self.assertIn("SetAttribute(TL.atrybut_miejsc, z.miejsc)", sv)
         self.assertIn('Instance.new("SurfaceGui")', k)
-        self.assertEqual(D["teksty"]["tablica_limitu_liczby"] % (3, 50), "3 / 50")
+        self.assertEqual(D["teksty"]["tablica_limitu_liczby"] % (3, 5), "3 / 5")
         self.assertEqual(D["teksty"]["tablica_limitu_tytul"], "PETS")
 
     def test_1d_teksty_dla_gracza(self):
@@ -538,7 +546,7 @@ class TestZagrody(unittest.TestCase):
             for x in j["pula"]:
                 p = LP.pet(D, x)
                 self.assertAlmostEqual(p["rybki_s"], Z["stawki_s"][p["rzadkosc"]] * Z["mnozniki_jajek"][j["id"]], 4)
-        self.assertEqual([p["miejsc"] for p in Z["poziomy"]], [2, 4, 6, 8])
+        self.assertEqual([p["miejsc"] for p in Z["poziomy"]], [5])     # 3.12.2026: najwyżej 5 petów, bez ulepszania
         self.assertEqual(LP.stawka(D, "obcy"), 0)
 
     def test_3h_kto_stoi_w_zagrodzie(self):
@@ -565,10 +573,10 @@ class TestZagrody(unittest.TestCase):
         self.assertEqual(LP.tik(D, 0, 1, 10 ** 6)[0], D["zagroda"]["tik_maks_s"])
 
     def test_3i_szesc_albo_osiem_znacznikow(self):
-        """Mapa może mieć 6 albo 8 znaczników zagroda_miejsce_N: dane biorą tyle, ile jest; logika miejsc (2–8) od mapy
-        nie zależy, a klient stawia najwyżej tyle modeli, ile znaczników."""
+        """Mapa może mieć 5, 6 albo 8 znaczników zagroda_miejsce_N: dane biorą tyle, ile jest; logika miejsc (od 3.12.2026
+        jeden poziom, 5) od mapy nie zależy, a klient stawia najwyżej tyle modeli, ile znaczników."""
         stary = DP._znaczniki
-        for n in (6, 8):
+        for n in (5, 6, 8):
             def podmiana(sciezka, n=n):
                 z = stary(sciezka)
                 if "zagroda" in z:
@@ -583,7 +591,7 @@ class TestZagrody(unittest.TestCase):
             finally:
                 DP._znaczniki = stary
             self.assertEqual(len(Dn["polozenia"]["miejsca_petow"]), n)
-            self.assertEqual(LP.miejsca_zagrody(Dn, 4), 8)
+            self.assertEqual(LP.miejsca_zagrody(Dn, 4), 5)
         k = bez_komentarzy(KLIENT)
         self.assertIn("local miejsca = D.polozenia.miejsca_petow", k)
         self.assertIn("if i < #miejsca then", k)
@@ -720,13 +728,25 @@ class _Wywolanie:
         return w[0] if w else None
 
 
+# 3.12.2026: drabina miejsc zagrody sprzed rozmowy z przewodnikiem (2 → 4 → 6 → 8) — tylko do prób mechanizmu ulepszania
+# i pełnej zagrody; w grze zagroda ma jeden poziom (5 miejsc, ustawienia.json → zagroda.poziomy)
+DRABINA_ZAGRODY = [{"miejsc": 2, "cena": 0}, {"miejsc": 4, "cena": 1000}, {"miejsc": 6, "cena": 3000},
+                   {"miejsc": 8, "cena": 7500}]
+
+
 @unittest.skipIf(LM is None, "brak tools/walka/luau_mini.py — Luau nie wykonany")
 class TestSerweraOffline(unittest.TestCase):
     """Prawdziwy SerwerPetow i prawdziwy SerwerStanu w jednym interpreterze z atrapą Roblox."""
 
-    def uruchom(self, stan_gracza=True, zloto=0, tryb=None, cena=None):
+    def uruchom(self, stan_gracza=True, zloto=0, tryb=None, cena=None, poziomy=None):
         import atrapa_roblox as AR
         dane = DANE_LUAU
+        if poziomy:  # 3.12.2026: zagroda ma jeden poziom (5 miejsc) — próby ulepszania i pełnej zagrody na drabinie
+            stary = "poziomy = { %s }," % ", ".join("{ miejsc = %d, cena = %d }" % (p["miejsc"], p["cena"])
+                                                     for p in D["zagroda"]["poziomy"])
+            self.assertEqual(dane.count(stary), 1)
+            dane = dane.replace(stary, "poziomy = { %s }," % ", ".join(
+                "{ miejsc = %d, cena = %d }" % (p["miejsc"], p["cena"]) for p in poziomy))
         if tryb:   # przełącznik licznika ceny w danych (jak zmiana ustawienia.json → dane_petow.py)
             stary = 'licznik_ceny = { tryb = "%s" }' % D["licznik_ceny"]["tryb"]
             self.assertEqual(dane.count(stary), 1)
@@ -1193,8 +1213,8 @@ class TestSerweraOffline(unittest.TestCase):
         """Więcej miejsc u opiekunki: cena z poziomu, Rybki przez WydajZloto (licznik ulepszeń = poziom), za mało =
         odmowa z kwotą bez zmian, najwyższy poziom = odmowa; z daleka — odmowa; pety ponad miejsca nic nie dają."""
         Z = D["zagroda"]
-        poz = Z["poziomy"]
-        self.uruchom(zloto=300 * 6)
+        poz = DRABINA_ZAGRODY      # 3.12.2026: w grze jeden poziom (5) — mechanizm ulepszania na drabinie z 25.11
+        self.uruchom(zloto=300 * 6, poziomy=poz)
         self.kup_las(0.0, 0.6, 0.8, 0.95, 0.99)  # pięć petów lasu, pierwszy za graczem → 4 chętne do zagrody
         self.assertEqual(self.atr("Gold"), 300)
         st = self.zagroda()["stan"]
@@ -1228,12 +1248,12 @@ class TestSerweraOffline(unittest.TestCase):
         stan = self.hak("stan", self.gracz.t)["pety"]
         self.assertEqual(stan["wydatki"][Z["cel_ulepszenia"]], len(poz) - 1)
         self.assertEqual(self.kp.atrybuty.get("LicznikUlepszen"), len(poz) - 1)
-        self.assertEqual(self.sw.ostrzezenia, [])
+        self.assertEqual([x for x in self.sw.ostrzezenia if not re.search(r"zgodno\S* logiki: (poziom|miejsca)_zagrody", x)], [])  # drabina ≠ dane
 
     def test_5l_wybor_do_zagrody_i_zapis(self):
         """„Do zagrody” / „Z zagrody” (wybór ręczny w DanePakietu), pet za graczem nie wchodzi do zagrody, pełna zagroda,
         „Najrzadsze” wraca do wyboru domyślnego; po ponownym wczytaniu profilu wybór zostaje."""
-        self.uruchom(zloto=300 * 4)
+        self.uruchom(zloto=300 * 4, poziomy=DRABINA_ZAGRODY)    # pełna zagroda przy 2 miejscach (drabina z 25.11)
         self.kup_las(0.0, 0.6, 0.8, 0.95)        # Żołędziak (za graczem), Ślimak, Liściolis, Świetlikówka
         self.assertEqual(self.zagroda()["stan"]["stoja"], ["swietlikowka", "lisciolis"])
         w = self.hak("zagroda_zmien", self.gracz.t, "lisciolis", False)
@@ -1264,6 +1284,21 @@ class TestSerweraOffline(unittest.TestCase):
         zl = self.atr("Gold")
         self.sw.krok(60)
         self.assertEqual(self.atr("Gold"), zl)
+        self.assertEqual([x for x in self.sw.ostrzezenia if not re.search(r"zgodno\S* logiki: (poziom|miejsca)_zagrody", x)], [])  # drabina ≠ dane
+
+    def test_5k2_piec_miejsc_i_licznik_na_tablicy(self):
+        """3.12.2026 (rozmowa z przewodnikiem 2.12: „zagroda: najwyżej 5 petów”): jeden poziom, 5 miejsc od początku,
+        ulepszenia nie ma; serwer podaje licznik tablicy „PETS n / 5” atrybutami gracza."""
+        Z, TL = D["zagroda"], D["zagroda"]["tablica_limitu"]
+        self.uruchom(zloto=300 * 5)
+        self.kup_las(0.0, 0.6, 0.8, 0.95, 0.99)  # pięć petów lasu, pierwszy za graczem → 4 w zagrodzie
+        st = self.zagroda()["stan"]
+        self.assertEqual((st["poziom"], st["miejsc"], st["miejsc_maks"], len(st["stoja"])), (1, 5, 5, 4))
+        self.assertNotIn("cena", st)
+        self.sw.krok(Z["tik_s"])
+        self.assertEqual((self.atr(TL["atrybut_w_zagrodzie"]), self.atr(TL["atrybut_miejsc"])), (4, 5))
+        w = self.hak("ulepsz", self.gracz.t)
+        self.assertEqual((w["ok"], w["powod"]), (False, "max"))
         self.assertEqual(self.sw.ostrzezenia, [])
 
     def test_5m_bez_przychodu_w_stanie_gracza(self):

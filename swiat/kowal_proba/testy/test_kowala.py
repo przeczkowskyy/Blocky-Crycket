@@ -169,8 +169,10 @@ class TestDanych(unittest.TestCase):
         mn, mx = kz["zakres"]["min"], kz["zakres"]["max"]
         self.assertGreaterEqual(mn[0] - X0, g["pole_gry_x"][0])
         self.assertLessEqual(mx[0] - X0, g["pole_gry_x"][1])
-        self.assertGreaterEqual(mn[2] - Z0, 4.0, "kuźnia poza środkowym pasem uliczki (południowa strona)")
-        self.assertLessEqual(mx[2] - Z0, g["pole_gry_z"][1])
+        # 3.12.2026: kuźnia w miejscu dawnej zbrojowni — rząd północny (z < 0); do 2.12 rząd południowy
+        self.assertLessEqual(mx[2] - Z0, -4.0, "kuźnia poza środkowym pasem uliczki (północna strona)")
+        b = next(x for x in uk["budynki"] if x["id"] == "kuznia")        # obrys na ziemi (dach z okapem wystaje dalej)
+        self.assertGreaterEqual(b["z"] - DANE.ustawienia()["kuznia"]["obrys"][1] / 2.0, g["pole_gry_z"][0])
         for s, odl in kz["odstepyE"].items():
             self.assertGreaterEqual(odl, DANE.ustawienia()["kuznia"]["odstep_e"], s)
         self.assertLess(math.hypot(kz["e"][0] - kz["kowal"][0], kz["e"][2] - kz["kowal"][2]), kz["zasieg"] + 1,
