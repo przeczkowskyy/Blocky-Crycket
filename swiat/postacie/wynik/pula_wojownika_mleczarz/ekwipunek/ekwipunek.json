@@ -350,7 +350,7 @@
      "korekta_upadku": {
       "grupa": "helm",
       "od_klatki": 30,
-      "do_klatki": 36,
+      "do_klatki": 38,
       "pos": [
        0.6533,
        0.2316,
@@ -364,11 +364,11 @@
      },
      "fbx": "wynik/pula_wojownika_mleczarz/przedmioty/kot_rycerz_mleczarz_helm.fbx",
      "glb": "wynik/pula_wojownika_mleczarz/przedmioty/kot_rycerz_mleczarz_helm.glb",
-     "trojkaty": 732,
+     "trojkaty": 3192,
      "attachment_pos": [
       0.0,
-      -0.315,
-      0.01
+      -0.38,
+      -0.003
      ]
     }
    ],

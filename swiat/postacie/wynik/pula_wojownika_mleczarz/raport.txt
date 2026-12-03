@@ -2,7 +2,7 @@ RAPORT — pula_wojownika_mleczarz
 PULA WOJOWNIKA Lv 1–10 — arkusz Mleczarz (kolumna 4) na kocie-wojowniku. Status: propozycja.
 
 Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
-Źródło: swiat/postacie/pula_wojownika_mleczarz.py · wygenerowano 26.11.2026 poleceniem:
+Źródło: swiat/postacie/pula_wojownika_mleczarz.py · wygenerowano 03.12.2026 poleceniem:
   python -B swiat/postacie/przebuduj.py pula_wojownika_mleczarz
 Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
 
@@ -24,8 +24,8 @@ ZNANE SŁABOŚCI
 - W Roblox Studio nic z tego nie było budowane ani oglądane; nic nie zostało wgrane.
 
 MODEL pula_wojownika_mleczarz „Kot-wojownik — Mleczarz” (r15)
-  wymiary ciała: 2,30 × 3,15 × 2,10; z akcesoriami: 2,91 × 4,09 × 2,11
-  trójkąty: 5064 (siatek: 19)
+  wymiary ciała: 2,30 × 3,15 × 2,10; z akcesoriami: 2,92 × 4,22 × 2,13
+  trójkąty: 7524 (siatek: 19)
   budżety ciała R15: Head 680/4000, Torso 1596/1750, LeftArm 356/1248, RightArm 332/1248, LeftLeg 212/1248, RightLeg 308/1248
   kości (23): Root, HumanoidRootNode, LowerTorso, UpperTorso, Head, LeftUpperArm, LeftLowerArm, LeftHand, LeftUpperLeg, LeftLowerLeg, LeftFoot, RightUpperArm, RightLowerArm, RightHand, RightUpperLeg, RightLowerLeg, RightFoot, LeftEar, RightEar, Tail, TailTip, HatPivot, StaffPivot
   klipy: idle 60 kl. 2,00 s pętla
@@ -35,7 +35,7 @@ MODEL pula_wojownika_mleczarz „Kot-wojownik — Mleczarz” (r15)
 
 PRZEDMIOTY (każdy = jedna sztywna siatka; (0,0,0) = punkt zaczepienia)
 id                     zaczep                     typ       trójk.  wymiary              attachment_pos        
-kot_rycerz_mleczarz_helm HatAttachment              Hat          732  2,30 × 1,20 × 1,76   (-0,00; -0,32; 0,01)  
+kot_rycerz_mleczarz_helm HatAttachment              Hat         3192  2,31 × 1,33 × 1,78   (-0,00; -0,38; -0,00) 
 kot_rycerz_mleczarz_miecz RightGripAttachment        Bron         496  0,89 × 2,20 × 0,20   (0,23; -0,72; -0,00)  
 attachment_pos = minus środek skrzynki siatki od punktu zaczepienia (w ramce zaczepu, przód +Z);
 importer stawia środek MeshPart w środku skrzynki, więc tak trzeba ustawić Attachment w Handle.
@@ -59,8 +59,8 @@ KONTROLA EKSPORTÓW
 - pula_wojownika_mleczarz.fbx: siatki 38, kości 23, trójkąty 4088, wzrost 3.15 st., akcje brak -> ZGODNE
 - pula_wojownika_mleczarz__idle.fbx: siatki 38, kości 23, trójkąty 4088, wzrost 3.15 st., akcje pula_wojownika_mleczarz|Scene 1-61 -> ZGODNE
 - pula_wojownika_mleczarz.glb: siatki 38, kości 23, trójkąty 4088, wzrost 3.15 st., akcje idle 0-60 -> ZGODNE
-- kot_rycerz_mleczarz_helm.fbx: siatki 1, kości 0, trójkąty 732, wzrost 1.20 st., akcje brak -> ZGODNE
-- kot_rycerz_mleczarz_helm.glb: siatki 1, kości 0, trójkąty 732, wzrost 1.20 st., akcje brak -> ZGODNE
+- kot_rycerz_mleczarz_helm.fbx: siatki 1, kości 0, trójkąty 3192, wzrost 1.33 st., akcje brak -> ZGODNE
+- kot_rycerz_mleczarz_helm.glb: siatki 1, kości 0, trójkąty 3192, wzrost 1.33 st., akcje brak -> ZGODNE
 - kot_rycerz_mleczarz_miecz.fbx: siatki 1, kości 0, trójkąty 496, wzrost 2.20 st., akcje brak -> ZGODNE
 - kot_rycerz_mleczarz_miecz.glb: siatki 1, kości 0, trójkąty 496, wzrost 2.20 st., akcje brak -> ZGODNE
 - ekwipunek: pula_wojownika_mleczarz_cialo.fbx: siatki 55, kości 23, trójkąty 2964, wzrost 3.82 st., akcje brak -> ZGODNE

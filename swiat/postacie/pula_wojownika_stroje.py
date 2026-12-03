@@ -177,16 +177,27 @@ def dopasuj(b):
     cK, hK, cR, hR = pudla()[b["kosc"]]
     k = [hR[i] / hK[i] for i in range(3)]
     p = [cR[i] + (b["p"][i] - cK[i]) * k[i] for i in range(3)]
+    R = macierz_obrotu(*b["r"])
+    pion = None
     if b["kosc"] == "Head":
         # głowa rasy jest wyższa o 0,2 przy tym samym spodzie: to, co nad czubkiem głowy Kota-Maga (kopuła, garnek,
         # pióro), tylko idzie w górę — nie rozciąga się, żeby hełm nie urósł nad uszy; niżej (obręcz, policzki)
         # skala jak reszta klocka
         gora_k = cK[1] + hK[1]
-        if b["p"][1] > gora_k:
+
+        def f(y):
+            return cR[1] + (y - cK[1]) * k[1] if y <= gora_k else cR[1] + hR[1] + (y - gora_k)
+        y0, y1 = b["p"][1] - b["s"][1] / 2, b["p"][1] + b["s"][1] / 2
+        if b["k"] in ("blok", "walec") and R[1][1] > 0.9999 and y0 < gora_k < y1:
+            # bryła stojąca pionowo przez czubek głowy (pas hełmu od brzegu nad oczami w górę): dół rośnie z głową,
+            # góra tylko się przesuwa — brzeg zostaje nad oczami, a pas dalej styka się z warstwami nad nim
+            pion = (f(y0) + f(y1)) / 2, f(y1) - f(y0)
+        elif b["p"][1] > gora_k:
             k[1] = 1.0
-            p[1] = cR[1] + hR[1] + (b["p"][1] - gora_k)
-    R = macierz_obrotu(*b["r"])
+            p[1] = f(b["p"][1])
     s = [b["s"][j] * math.sqrt(sum((k[i] * R[i][j]) ** 2 for i in range(3))) for j in range(3)]
+    if pion is not None:
+        p[1], s[1] = pion
     return dict(b, p=p, s=s)
 
 
@@ -504,9 +515,14 @@ def postac_w_stroju(rasa, wpisy, id_, nazwa):
         for b in w["bryly"]:
             sr = p.kosci[b["kosc"]]["srodek"]
             r = katy_z_macierzy(b["R"]) if "R" in b else b["r"]
-            nowe.append({"k": b["k"], "n": "Stroj " + b["n"], "kosc": b["kosc"], "s": tuple(b["s"]),
-                         "p": tuple(b["p"][i] + sr[i] for i in range(3)), "r": tuple(r), "c": b["c"],
-                         "m": b.get("m", "matowy"), "f": 0.02 if b["k"] == "blok" else 0.0})
+            d = {"k": b["k"], "n": "Stroj " + b["n"], "kosc": b["kosc"], "s": tuple(b["s"]),
+                 "p": tuple(b["p"][i] + sr[i] for i in range(3)), "r": tuple(r), "c": b["c"],
+                 "m": b.get("m", "matowy"), "f": 0.02 if b["k"] == "blok" else 0.0}
+            if b["k"] in ("walec", "kula"):            # w Roblox walec i kula są gładkie — gęsty podział w podglądzie
+                d["seg"] = 24
+                if b["k"] == "walec":
+                    d["gora"] = 1.0
+            nowe.append(d)
     p.czesci = zostaja + nowe
     p._bryly = None
     p._pkt = None

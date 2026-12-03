@@ -366,22 +366,22 @@
     {
      "nazwa": "kot_rycerz_mleczarz_helm_Akc",
      "kosc": "HatPivot",
-     "trojkaty": 732,
-     "wierzcholki": 408,
+     "trojkaty": 3192,
+     "wierzcholki": 1692,
      "wymiary": [
-      2.3,
-      1.2,
-      1.76
+      2.31,
+      1.33,
+      1.785
      ],
      "min": [
-      -1.15,
+      -1.155,
       2.885,
       -0.89
      ],
      "max": [
-      1.15,
-      4.085,
-      0.87
+      1.155,
+      4.215,
+      0.895
      ]
     },
     {
@@ -406,7 +406,7 @@
      ]
     }
    ],
-   "trojkaty_razem": 5064,
+   "trojkaty_razem": 7524,
    "tekstury": {
     "rozmiar_px": 64,
     "kolory_materialy": 37
@@ -419,9 +419,9 @@
     2.099
    ],
    "wymiary_z_akcesoriami": [
-    2.91,
-    4.09,
-    2.109
+    2.915,
+    4.22,
+    2.134
    ],
    "zakres_z_akcesoriami": [
     [
@@ -430,9 +430,9 @@
      -1.239
     ],
     [
-     1.15,
-     4.085,
-     0.87
+     1.155,
+     4.215,
+     0.895
     ]
    ],
    "kosci": [
@@ -594,48 +594,48 @@
     {
      "nazwa": "kot_rycerz_mleczarz_helm",
      "kosc": null,
-     "trojkaty": 732,
-     "wierzcholki": 408,
+     "trojkaty": 3192,
+     "wierzcholki": 1692,
      "wymiary": [
-      2.3,
-      1.2,
-      1.76
+      2.31,
+      1.33,
+      1.785
      ],
      "min": [
-      -1.15,
+      -1.155,
       -0.285,
       -0.89
      ],
      "max": [
-      1.15,
-      0.915,
-      0.87
+      1.155,
+      1.045,
+      0.895
      ]
     }
    ],
-   "trojkaty_razem": 732,
+   "trojkaty_razem": 3192,
    "tekstury": {
     "rozmiar_px": 32,
-    "kolory_materialy": 4
+    "kolory_materialy": 5
    },
    "zaczep": "HatAttachment",
    "typ_roblox": "Hat",
    "zakres_od_zaczepu": [
     [
-     -1.15,
+     -1.155,
      -0.285,
      -0.89
     ],
     [
-     1.15,
-     0.915,
-     0.87
+     1.155,
+     1.045,
+     0.895
     ]
    ],
    "srodek_skrzynki_od_zaczepu": [
     0.0,
-    0.315,
-    -0.01
+    0.38,
+    0.003
    ],
    "ostrzezenia": []
   },
@@ -701,8 +701,8 @@
   "pula_wojownika_mleczarz.fbx: siatki 38, kości 23, trójkąty 4088, wzrost 3.15 st., akcje brak -> ZGODNE",
   "pula_wojownika_mleczarz__idle.fbx: siatki 38, kości 23, trójkąty 4088, wzrost 3.15 st., akcje pula_wojownika_mleczarz|Scene 1-61 -> ZGODNE",
   "pula_wojownika_mleczarz.glb: siatki 38, kości 23, trójkąty 4088, wzrost 3.15 st., akcje idle 0-60 -> ZGODNE",
-  "kot_rycerz_mleczarz_helm.fbx: siatki 1, kości 0, trójkąty 732, wzrost 1.20 st., akcje brak -> ZGODNE",
-  "kot_rycerz_mleczarz_helm.glb: siatki 1, kości 0, trójkąty 732, wzrost 1.20 st., akcje brak -> ZGODNE",
+  "kot_rycerz_mleczarz_helm.fbx: siatki 1, kości 0, trójkąty 3192, wzrost 1.33 st., akcje brak -> ZGODNE",
+  "kot_rycerz_mleczarz_helm.glb: siatki 1, kości 0, trójkąty 3192, wzrost 1.33 st., akcje brak -> ZGODNE",
   "kot_rycerz_mleczarz_miecz.fbx: siatki 1, kości 0, trójkąty 496, wzrost 2.20 st., akcje brak -> ZGODNE",
   "kot_rycerz_mleczarz_miecz.glb: siatki 1, kości 0, trójkąty 496, wzrost 2.20 st., akcje brak -> ZGODNE",
   "ekwipunek: pula_wojownika_mleczarz_cialo.fbx: siatki 55, kości 23, trójkąty 2964, wzrost 3.82 st., akcje brak -> ZGODNE",

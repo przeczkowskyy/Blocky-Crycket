@@ -366,22 +366,22 @@
     {
      "nazwa": "kot_rycerz_giermek_helm_Akc",
      "kosc": "HatPivot",
-     "trojkaty": 744,
-     "wierzcholki": 430,
+     "trojkaty": 2904,
+     "wierzcholki": 1558,
      "wymiary": [
       2.134,
-      2.11,
-      1.802
+      2.164,
+      1.913
      ],
      "min": [
       -1.067,
-      2.508,
-      -0.902
+      2.444,
+      -1.001
      ],
      "max": [
       1.067,
-      4.618,
-      0.9
+      4.608,
+      0.912
      ]
     },
     {
@@ -406,7 +406,7 @@
      ]
     }
    ],
-   "trojkaty_razem": 4496,
+   "trojkaty_razem": 6656,
    "tekstury": {
     "rozmiar_px": 64,
     "kolory_materialy": 24
@@ -420,8 +420,8 @@
    ],
    "wymiary_z_akcesoriami": [
     2.537,
-    4.623,
-    2.139
+    4.613,
+    2.151
    ],
    "zakres_z_akcesoriami": [
     [
@@ -431,8 +431,8 @@
     ],
     [
      1.14,
-     4.618,
-     0.9
+     4.608,
+     0.912
     ]
    ],
    "kosci": [
@@ -594,48 +594,48 @@
     {
      "nazwa": "kot_rycerz_giermek_helm",
      "kosc": null,
-     "trojkaty": 744,
-     "wierzcholki": 430,
+     "trojkaty": 2904,
+     "wierzcholki": 1558,
      "wymiary": [
       2.134,
-      2.11,
-      1.802
+      2.164,
+      1.913
      ],
      "min": [
       -1.067,
-      -0.662,
-      -0.902
+      -0.726,
+      -1.001
      ],
      "max": [
       1.067,
-      1.448,
-      0.9
+      1.438,
+      0.912
      ]
     }
    ],
-   "trojkaty_razem": 744,
+   "trojkaty_razem": 2904,
    "tekstury": {
     "rozmiar_px": 32,
-    "kolory_materialy": 6
+    "kolory_materialy": 7
    },
    "zaczep": "HatAttachment",
    "typ_roblox": "Hat",
    "zakres_od_zaczepu": [
     [
      -1.067,
-     -0.662,
-     -0.902
+     -0.726,
+     -1.001
     ],
     [
      1.067,
-     1.448,
-     0.9
+     1.438,
+     0.912
     ]
    ],
    "srodek_skrzynki_od_zaczepu": [
     0.0,
-    0.393,
-    -0.001
+    0.356,
+    -0.044
    ],
    "ostrzezenia": []
   },
@@ -700,8 +700,8 @@
   "pula_wojownika_giermek.fbx: siatki 38, kości 23, trójkąty 3632, wzrost 3.15 st., akcje brak -> ZGODNE",
   "pula_wojownika_giermek__idle.fbx: siatki 38, kości 23, trójkąty 3632, wzrost 3.15 st., akcje pula_wojownika_giermek|Scene 1-61 -> ZGODNE",
   "pula_wojownika_giermek.glb: siatki 38, kości 23, trójkąty 3632, wzrost 3.15 st., akcje idle 0-60 -> ZGODNE",
-  "kot_rycerz_giermek_helm.fbx: siatki 1, kości 0, trójkąty 744, wzrost 2.11 st., akcje brak -> ZGODNE",
-  "kot_rycerz_giermek_helm.glb: siatki 1, kości 0, trójkąty 744, wzrost 2.11 st., akcje brak -> ZGODNE",
+  "kot_rycerz_giermek_helm.fbx: siatki 1, kości 0, trójkąty 2904, wzrost 2.16 st., akcje brak -> ZGODNE",
+  "kot_rycerz_giermek_helm.glb: siatki 1, kości 0, trójkąty 2904, wzrost 2.16 st., akcje brak -> ZGODNE",
   "kot_rycerz_giermek_miecz.fbx: siatki 1, kości 0, trójkąty 372, wzrost 2.58 st., akcje brak -> ZGODNE",
   "kot_rycerz_giermek_miecz.glb: siatki 1, kości 0, trójkąty 372, wzrost 2.58 st., akcje brak -> ZGODNE",
   "ekwipunek: pula_wojownika_giermek_cialo.fbx: siatki 55, kości 23, trójkąty 2964, wzrost 3.82 st., akcje brak -> ZGODNE",

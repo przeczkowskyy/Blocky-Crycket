@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (hełmy Wojownika na kocie z detalem; koniec nocnej kolejki)
+- **Skąd:** Karol 2.12 nocą po planszy zbroi: „hełmy są zbyt kwadratowe, musimy być bardziej detalowi”.
+- **Co zmienione (`swiat/postacie/pula_wojownika.py`, moduł strojów kota):** pas hełmu z zaokrąglonymi rogami obejmujący głowę kota, kopuły z walców i elipsoid, szczegóły na krzywiźnie — Garnek po Zupie (kropki, zawinięty brzeg, uchwyty, makaron), Durszlak Bojowy (półkula z dziurkami, pasek pod brodę), Kask z Kubła (przetłoczenia, wizjer, łata, rdza), Hełm z Bańki na Mleko (kołnierz, pokrywka, wizjer z listwą), Hełm Giermka (grzebień, obręcz z nitami, osłony policzków i karku, pióro). 21–38 → 45–58 brył; kocie uszy w osłonach; przenikanie 0 na 7 rasach. Nowe ikony hełmów wgrane (stare numery zachowane do cofnięcia).
+- **Sprawdzenie:** testy przymierzalni 31 i kowala 37, kontrola modeli, wersja do wydania przechodzi; Play 16/16 (5 zestawów × 2 rasy); wersja miejsca 807; raport z planszą przed/po r-20261203-055105-2395. Zrzutów z gry brak — o 5:50 ktoś był przy komputerze.
+- **Koniec nocnej kolejki 3.12:** zrobione wszystkie punkty gry z rozmowy z przewodnikiem 2.12 (bramy z kluczem, kuźnia w zbrojowni, zagroda na 5, niebo w ruchu, otoczenie mapy) oraz hełmy, naprawa próby jajek i tryb nagrania dla marketingu.
+- **Pliki:** `swiat/postacie/pula_wojownika.py`, `pula_wojownika_stroje.py`, `pula_wojownika_ikony.py`, `pula_wojownika_sklep.json`, `ikony_pula_wojownika.json`, plansze w `swiat/postacie/wynik/`, `swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau`, `assets/processed/ZestawyIkony/`; [[Zadania]].
+
 ## 2026-12-03 · Claude Code u Karola (otoczenie mapy bez pustki)
 - **Skąd:** rozmowa z przewodnikiem 2.12 („z kilku miejsc widać pustkę i lewitującą mapę… ma nie być takiego miejsca nigdzie”); nocne wznowienie 3.12.
 - **Pomiar:** rzuty promieni z 230 punktów pola gry (miasteczko, trzy krainy, przejścia, za Dżunglą), kamera gracza w pięciu ustawieniach do maksymalnego oddalenia, osiem kierunków — 33 178 dziur przed (ziemia tła kończyła się, płyta podstawy przezroczysta, wycięcie w ziemi pod podglądami Pawła na południe od miasteczka, brak gruntu za Dżunglą), 0 po, w Edit i w Play.

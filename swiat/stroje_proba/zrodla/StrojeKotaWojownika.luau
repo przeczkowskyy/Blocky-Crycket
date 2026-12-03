@@ -44,31 +44,46 @@ local WLOSY_HELMU = { "^Wlosy", "^Kucyk", "^Kok", "^Sznurek", "^Irokez", "^Grzyw
 
 -- @dane-wojownika (WYGENEROWANE: swiat/postacie/pula_wojownika_stroje.py — nie edytować ręcznie)
 P.kot_rycerz_podworkowy_helm = { nazwa = "Soup Pot Helmet", nazwa_pl = "Garnek po Zupie", slot = "Helmet", klasa = "wojownik", zestaw = "podworkowy", uszy = { kolor = "D2382E", srodek = "A82D25" }, ukrywa = WLOSY_HELMU, czesci = {
-	c("Head", "blok", { 2.025, 0.426, 1.848 }, { 0, 0.787, 0.011 }, "D2382E"), -- Garnek
-	c("Head", "walec", { 2.025, 0.34, 1.848 }, { 0, 1.14, 0.011 }, "D2382E"), -- Garnek gora
-	c("Head", "walec", { 1.582, 0.05, 1.43 }, { 0, 1.33, 0.011 }, "A1261F"), -- Dno
-	c("Head", "blok", { 2.088, 0.083, 1.914 }, { 0, 0.598, 0.011 }, "F4EFE6"), -- Brzeg
-	c("Head", "blok", { 0.063, 0.24, 0.352 }, { -1.171, 0.89, 0 }, "D2382E"), -- Uchwyt
-	c("Head", "blok", { 0.169, 0.071, 0.352 }, { -1.076, 0.775, 0 }, "D2382E"), -- Uchwyt ramie
-	c("Head", "blok", { 0.169, 0.06, 0.352 }, { -1.076, 0.99, 0 }, "D2382E"), -- Uchwyt ramie
-	c("Head", "blok", { 0.063, 0.24, 0.352 }, { 1.171, 0.89, 0 }, "D2382E"), -- Uchwyt
-	c("Head", "blok", { 0.169, 0.071, 0.352 }, { 1.076, 0.775, 0 }, "D2382E"), -- Uchwyt ramie
-	c("Head", "blok", { 0.169, 0.06, 0.352 }, { 1.076, 0.99, 0 }, "D2382E"), -- Uchwyt ramie
-	c("Head", "blok", { 0.169, 0.178, 0.033 }, { 0.633, 0.775, -0.918 }, "F4EFE6"), -- Kropka 0
-	c("Head", "blok", { 0.169, 0.178, 0.033 }, { 0, 0.752, -0.918 }, "F4EFE6"), -- Kropka 1
-	c("Head", "blok", { 0.169, 0.178, 0.033 }, { -0.612, 0.799, -0.918 }, "F4EFE6"), -- Kropka 2
-	c("Head", "blok", { 0.169, 0.15, 0.033 }, { 0.211, 1.19, -0.918 }, "F4EFE6"), -- Kropka 3
-	c("Head", "blok", { 0.169, 0.15, 0.033 }, { -0.232, 1.09, -0.918 }, "F4EFE6"), -- Kropka 4
-	c("Head", "blok", { 0.032, 0.178, 0.176 }, { -1.028, 0.775, -0.33 }, "F4EFE6"), -- Kropka bok
-	c("Head", "blok", { 0.032, 0.15, 0.176 }, { -1.028, 1.19, 0.22 }, "F4EFE6"), -- Kropka bok
-	c("Head", "blok", { 0.032, 0.178, 0.176 }, { 1.028, 0.775, -0.33 }, "F4EFE6"), -- Kropka bok
-	c("Head", "blok", { 0.032, 0.15, 0.176 }, { 1.028, 1.19, 0.22 }, "F4EFE6"), -- Kropka bok
-	c("Head", "blok", { 0.169, 0.15, 0.033 }, { -0.316, 0.99, 0.941 }, "F4EFE6"), -- Kropka tyl
-	c("Head", "blok", { 0.231, 0.1, 0.033 }, { -0.337, 0.92, -0.918 }, "8A4A22", { 0, 0, -14 }), -- Odprysk
-	c("Head", "blok", { 0.032, 0.142, 0.286 }, { 1.028, 0.752, 0.22 }, "8A4A22"), -- Odprysk bok
-	c("Head", "blok", { 0.069, 0.307, 0.066 }, { -0.949, 0.42, -0.88 }, "F3D98B", { 0, 0, -12 }), -- Makaron
-	c("Head", "blok", { 0.069, 0.305, 0.066 }, { -0.949, 0.147, -0.891 }, "F3D98B", { 0, 0, 18 }), -- Makaron dol
-	c("Head", "blok", { 0.071, 0.138, 0.066 }, { -1.002, -0.03, -0.902 }, "F3D98B", { 0, 0, -30 }), -- Makaron koniec
+	c("Head", "blok", { 2.13, 0.083, 0.99 }, { 0, 0.598, 0 }, "F4EFE6"), -- Brzeg
+	c("Head", "blok", { 1.181, 0.083, 1.98 }, { 0, 0.598, 0 }, "F4EFE6"), -- Brzeg
+	c("Head", "walec", { 0.97, 0.083 }, { -0.591, 0.598, -0.495 }, "F4EFE6"), -- Brzeg rog
+	c("Head", "walec", { 0.97, 0.083 }, { -0.591, 0.598, 0.495 }, "F4EFE6"), -- Brzeg rog
+	c("Head", "walec", { 0.97, 0.083 }, { 0.591, 0.598, -0.495 }, "F4EFE6"), -- Brzeg rog
+	c("Head", "walec", { 0.97, 0.083 }, { 0.591, 0.598, 0.495 }, "F4EFE6"), -- Brzeg rog
+	c("Head", "blok", { 2.046, 0.531, 0.968 }, { 0, 0.905, 0 }, "D2382E"), -- Garnek
+	c("Head", "blok", { 1.16, 0.531, 1.892 }, { 0, 0.905, 0 }, "D2382E"), -- Garnek
+	c("Head", "walec", { 0.905, 0.531 }, { -0.58, 0.905, -0.484 }, "D2382E"), -- Garnek rog
+	c("Head", "walec", { 0.905, 0.531 }, { -0.58, 0.905, 0.484 }, "D2382E"), -- Garnek rog
+	c("Head", "walec", { 0.905, 0.531 }, { 0.58, 0.905, -0.484 }, "D2382E"), -- Garnek rog
+	c("Head", "walec", { 0.905, 0.531 }, { 0.58, 0.905, 0.484 }, "D2382E"), -- Garnek rog
+	c("Head", "walec", { 1.983, 0.1, 1.826 }, { 0, 1.2, 0 }, "D2382E"), -- Garnek dno
+	c("Head", "walec", { 1.645, 0.02, 1.496 }, { 0, 1.255, 0 }, "A1261F"), -- Dno
+	c("Head", "walec", { 1.308, 0.02, 1.166 }, { 0, 1.26, 0 }, "D2382E"), -- Dno srodek
+	c("Head", "walec", { 0.07, 0.169, 0.077 }, { -1.097, 0.95, -0.187 }, "D2382E", { 0, 0, -90 }), -- Uchwyt ramie
+	c("Head", "walec", { 0.07, 0.169, 0.077 }, { -1.097, 0.95, 0.187 }, "D2382E", { 0, 0, -90 }), -- Uchwyt ramie
+	c("Head", "walec", { 0.082, 0.462 }, { -1.181, 0.95, 0 }, "D2382E", { -90, 0, 0 }), -- Uchwyt
+	c("Head", "walec", { 0.07, 0.169, 0.077 }, { 1.097, 0.95, -0.187 }, "D2382E", { 0, 0, -90 }), -- Uchwyt ramie
+	c("Head", "walec", { 0.07, 0.169, 0.077 }, { 1.097, 0.95, 0.187 }, "D2382E", { 0, 0, -90 }), -- Uchwyt ramie
+	c("Head", "walec", { 0.082, 0.462 }, { 1.181, 0.95, 0 }, "D2382E", { -90, 0, 0 }), -- Uchwyt
+	c("Head", "walec", { 0.179, 0.033, 0.201 }, { 0.443, 0.811, -0.946 }, "F4EFE6", { -90, 0, 0 }), -- Kropka 0
+	c("Head", "walec", { 0.175, 0.033 }, { 0.105, 1.05, -0.946 }, "F4EFE6", { -90, 0, 0 }), -- Kropka 1
+	c("Head", "walec", { 0.179, 0.033, 0.201 }, { -0.232, 0.787, -0.946 }, "F4EFE6", { -90, 0, 0 }), -- Kropka 2
+	c("Head", "walec", { 0.175, 0.033 }, { -0.485, 1.04, -0.946 }, "F4EFE6", { -90, 0, 0 }), -- Kropka 3
+	c("Head", "walec", { 0.183, 0.032, 0.17 }, { -0.893, 0.91, -0.811 }, "F4EFE6", { -90, 0, 45 }), -- Kropka rog
+	c("Head", "walec", { 0.183, 0.032, 0.17 }, { 0.893, 1.01, -0.811 }, "F4EFE6", { -90, 0, -45 }), -- Kropka rog
+	c("Head", "walec", { 0.183, 0.032, 0.17 }, { -0.893, 1.04, 0.811 }, "F4EFE6", { -90, 0, 135 }), -- Kropka rog
+	c("Head", "walec", { 0.183, 0.032, 0.201 }, { 0.893, 0.834, 0.811 }, "F4EFE6", { -90, 0, -135 }), -- Kropka rog
+	c("Head", "walec", { 0.187, 0.032, 0.201 }, { -1.023, 0.775, 0.33 }, "F4EFE6", { -90, 0, 90 }), -- Kropka bok
+	c("Head", "walec", { 0.187, 0.032, 0.201 }, { 1.023, 0.775, 0.33 }, "F4EFE6", { -90, 0, -90 }), -- Kropka bok
+	c("Head", "walec", { 0.175, 0.033 }, { -0.295, 1.01, 0.946 }, "F4EFE6", { -90, 0, 180 }), -- Kropka tyl
+	c("Head", "walec", { 0.179, 0.033, 0.201 }, { 0.316, 0.823, 0.946 }, "F4EFE6", { -90, 0, 180 }), -- Kropka tyl
+	c("Head", "walec", { 0.211, 0.039, 0.1 }, { 0.316, 1.09, -0.946 }, "8A4A22", { -90, 0, 0 }), -- Odprysk
+	c("Head", "walec", { 0.105, 0.039, 0.08 }, { 0.243, 1.135, -0.946 }, "8A4A22", { -90, 0, 0 }), -- Odprysk
+	c("Head", "walec", { 0.162, 0.038, 0.118 }, { -0.893, 0.799, 0.811 }, "8A4A22", { -90, 0, 135 }), -- Odprysk rog
+	c("Head", "walec", { 0.151, 0.032, 0.059 }, { 0.926, 0.598, -0.845 }, "8A4A22", { -90, 0, -45 }), -- Odprysk brzegu
+	c("Head", "walec", { 0.07, 0.307 }, { -0.949, 0.42, -0.88 }, "F3D98B", { 0, 0, -12 }), -- Makaron
+	c("Head", "walec", { 0.07, 0.305 }, { -0.949, 0.147, -0.891 }, "F3D98B", { 0, 0, 18 }), -- Makaron dol
+	c("Head", "walec", { 0.071, 0.138 }, { -1.002, -0.03, -0.902 }, "F3D98B", { 0, 0, -30 }), -- Makaron koniec
 } }
 P.kot_rycerz_podworkowy_zbroja = { nazwa = "Washboard Breastplate", nazwa_pl = "Napierśnik z Tary", slot = "Chest", klasa = "wojownik", zestaw = "podworkowy", czesci = {
 	c("UpperTorso", "blok", { 0.147, 1.107, 0.143 }, { 0.487, -0.107, -0.69 }, "9A6A3C"), -- Noga tary
@@ -147,36 +162,56 @@ P.kot_rycerz_podworkowy_buty = { nazwa = "Grandpa's Wellies", nazwa_pl = "Kalosz
 	c("RightLowerLeg", "blok", { 0.653, 0.057, 0.632 }, { 0.008, -0.147, 0 }, "5C4026"), -- Bloto cholewy
 } }
 P.kot_rycerz_targowy_helm = { nazwa = "Battle Colander", nazwa_pl = "Durszlak Bojowy", slot = "Helmet", klasa = "wojownik", zestaw = "targowy", uszy = { kolor = "A9B3C4", srodek = "878F9D" }, ukrywa = WLOSY_HELMU, czesci = {
-	c("Head", "blok", { 2.151, 0.083, 1.98 }, { 0, 0.609, 0.011 }, "D3DBE7", nil, "Metal"), -- Brzeg
-	c("Head", "blok", { 1.983, 0.332, 1.804 }, { 0, 0.799, 0.011 }, "A9B3C4", nil, "Metal"), -- Durszlak
-	c("Head", "walec", { 1.94, 0.2, 1.76 }, { 0, 1.03, 0.011 }, "A9B3C4", nil, "Metal"), -- Kopula
-	c("Head", "walec", { 1.519, 0.18, 1.364 }, { 0, 1.21, 0.011 }, "A9B3C4", nil, "Metal"), -- Kopula gora
-	c("Head", "walec", { 0.97, 0.1, 0.88 }, { 0, 1.35, 0.011 }, "8592A8", nil, "Metal"), -- Stopka
-	c("Head", "walec", { 1.033, 0.03, 0.946 }, { 0, 1.41, 0.011 }, "D3DBE7", nil, "Metal"), -- Stopka brzeg
-	c("Head", "blok", { 0.074, 0.083, 0.033 }, { 0.633, 0.775, -0.907 }, "2B2018"), -- Dziurka 0
-	c("Head", "blok", { 0.074, 0.083, 0.033 }, { 0.316, 0.87, -0.907 }, "2B2018"), -- Dziurka 1
-	c("Head", "blok", { 0.074, 0.083, 0.033 }, { 0, 0.752, -0.907 }, "2B2018"), -- Dziurka 2
-	c("Head", "blok", { 0.074, 0.083, 0.033 }, { -0.316, 0.87, -0.907 }, "2B2018"), -- Dziurka 3
-	c("Head", "blok", { 0.074, 0.083, 0.033 }, { -0.633, 0.775, -0.907 }, "2B2018"), -- Dziurka 4
-	c("Head", "blok", { 0.074, 0.07, 0.033 }, { 0.475, 1.03, -0.88 }, "2B2018"), -- Dziurka 5
-	c("Head", "blok", { 0.074, 0.07, 0.033 }, { 0.158, 1.06, -0.88 }, "2B2018"), -- Dziurka 6
-	c("Head", "blok", { 0.074, 0.07, 0.033 }, { -0.158, 1.03, -0.88 }, "2B2018"), -- Dziurka 7
-	c("Head", "blok", { 0.074, 0.07, 0.033 }, { -0.475, 1.06, -0.88 }, "2B2018"), -- Dziurka 8
-	c("Head", "blok", { 0.074, 0.07, 0.033 }, { 0.211, 1.22, -0.682 }, "2B2018"), -- Dziurka 9
-	c("Head", "blok", { 0.074, 0.07, 0.033 }, { -0.211, 1.22, -0.682 }, "2B2018"), -- Dziurka 10
-	c("Head", "blok", { 0.032, 0.083, 0.077 }, { -1.007, 0.823, -0.275 }, "2B2018"), -- Dziurka bok
-	c("Head", "blok", { 0.032, 0.083, 0.077 }, { -1.007, 0.823, 0.33 }, "2B2018"), -- Dziurka bok
-	c("Head", "blok", { 0.063, 0.237, 0.33 }, { -1.181, 0.823, 0 }, "D3DBE7", nil, "Metal"), -- Uchwyt
-	c("Head", "blok", { 0.169, 0.059, 0.33 }, { -1.086, 0.716, 0 }, "D3DBE7", nil, "Metal"), -- Uchwyt ramie
-	c("Head", "blok", { 0.169, 0.05, 0.33 }, { -1.086, 0.92, 0 }, "D3DBE7", nil, "Metal"), -- Uchwyt ramie
+	c("Head", "blok", { 2.172, 0.071, 1.012 }, { 0, 0.592, 0 }, "D3DBE7", nil, "Metal"), -- Brzeg
+	c("Head", "blok", { 1.202, 0.071, 2.024 }, { 0, 0.592, 0 }, "D3DBE7", nil, "Metal"), -- Brzeg
+	c("Head", "walec", { 0.991, 0.071 }, { -0.601, 0.592, -0.506 }, "D3DBE7", nil, "Metal"), -- Brzeg rog
+	c("Head", "walec", { 0.991, 0.071 }, { -0.601, 0.592, 0.506 }, "D3DBE7", nil, "Metal"), -- Brzeg rog
+	c("Head", "walec", { 0.991, 0.071 }, { 0.601, 0.592, -0.506 }, "D3DBE7", nil, "Metal"), -- Brzeg rog
+	c("Head", "walec", { 0.991, 0.071 }, { 0.601, 0.592, 0.506 }, "D3DBE7", nil, "Metal"), -- Brzeg rog
+	c("Head", "blok", { 2.046, 0.308, 0.968 }, { 0, 0.781, 0 }, "A9B3C4", nil, "Metal"), -- Durszlak
+	c("Head", "blok", { 1.16, 0.308, 1.892 }, { 0, 0.781, 0 }, "A9B3C4", nil, "Metal"), -- Durszlak
+	c("Head", "walec", { 0.905, 0.308 }, { -0.58, 0.781, -0.484 }, "A9B3C4", nil, "Metal"), -- Durszlak rog
+	c("Head", "walec", { 0.905, 0.308 }, { -0.58, 0.781, 0.484 }, "A9B3C4", nil, "Metal"), -- Durszlak rog
+	c("Head", "walec", { 0.905, 0.308 }, { 0.58, 0.781, -0.484 }, "A9B3C4", nil, "Metal"), -- Durszlak rog
+	c("Head", "walec", { 0.905, 0.308 }, { 0.58, 0.781, 0.484 }, "A9B3C4", nil, "Metal"), -- Durszlak rog
+	c("Head", "kula", { 2.046, 0.87, 1.892 }, { 0, 1.04, 0 }, "A9B3C4", nil, "Metal"), -- Kopula
+	c("Head", "walec", { 0.078, 0.032 }, { 0, 1.174, -0.9 }, "2B2018", { -57.28, 0, 0 }), -- Dziurka
+	c("Head", "walec", { 0.079, 0.032 }, { -0.516, 1.174, -0.763 }, "2B2018", { -59.9, 15.53, 24.79 }), -- Dziurka
+	c("Head", "walec", { 0.079, 0.032 }, { 0.516, 1.174, -0.763 }, "2B2018", { -59.9, -15.53, -24.79 }), -- Dziurka
+	c("Head", "walec", { 0.082, 0.031, 0.077 }, { -0.874, 1.174, -0.394 }, "2B2018", { -71.2, 30.36, 56.04 }), -- Dziurka
+	c("Head", "walec", { 0.082, 0.031, 0.077 }, { 0.874, 1.174, -0.394 }, "2B2018", { -71.2, -30.36, -56.04 }), -- Dziurka
+	c("Head", "walec", { 0.079, 0.032 }, { -0.767, 1.174, 0.554 }, "2B2018", { -114.52, 25.22, 136.95 }), -- Dziurka
+	c("Head", "walec", { 0.079, 0.032 }, { 0.767, 1.174, 0.554 }, "2B2018", { -114.52, -25.22, -136.95 }), -- Dziurka
+	c("Head", "walec", { 0.078, 0.032 }, { -0.333, 1.174, 0.845 }, "2B2018", { -121.76, 9.64, 164.86 }), -- Dziurka
+	c("Head", "walec", { 0.078, 0.032 }, { 0.333, 1.174, 0.845 }, "2B2018", { -121.76, -9.64, -164.86 }), -- Dziurka
+	c("Head", "walec", { 0.08, 0.031 }, { -0.199, 1.348, -0.643 }, "2B2018", { -27.37, 12.72, 6.5 }), -- Dziurka
+	c("Head", "walec", { 0.08, 0.031 }, { 0.199, 1.348, -0.643 }, "2B2018", { -27.37, -12.72, -6.5 }), -- Dziurka
+	c("Head", "walec", { 0.08, 0.03 }, { -0.538, 1.348, -0.448 }, "2B2018", { -33.69, 39.33, 22.9 }), -- Dziurka
+	c("Head", "walec", { 0.08, 0.03 }, { 0.538, 1.348, -0.448 }, "2B2018", { -33.69, -39.33, -22.9 }), -- Dziurka
+	c("Head", "walec", { 0.08, 0.031 }, { -0.362, 1.348, 0.579 }, "2B2018", { -151.06, 24.13, 167.26 }), -- Dziurka
+	c("Head", "walec", { 0.08, 0.031 }, { 0.362, 1.348, 0.579 }, "2B2018", { -151.06, -24.13, -167.26 }), -- Dziurka
+	c("Head", "walec", { 0.08, 0.031 }, { 0, 1.348, 0.669 }, "2B2018", { -153.17, 0, 180 }), -- Dziurka
+	c("Head", "walec", { 0.081, 0.03 }, { 0, 1.443, -0.354 }, "2B2018", { -11.55, 0, 0 }), -- Dziurka
+	c("Head", "walec", { 0.081, 0.03 }, { -0.332, 1.443, 0.177 }, "2B2018", { -161.06, 55.45, 164.22 }), -- Dziurka
+	c("Head", "walec", { 0.081, 0.03 }, { 0.332, 1.443, 0.177 }, "2B2018", { -161.06, -55.45, -164.22 }), -- Dziurka
+	c("Head", "walec", { 0.172, 0.021, 0.116 }, { 0.645, 1.271, -0.537 }, "8592A8", { -46.85, -33.96, -30.79 }, "Metal"), -- Wgniecenie
+	c("Head", "walec", { 0.844, 0.15, 0.77 }, { 0, 1.485, 0 }, "8592A8", nil, "Metal"), -- Stopka
+	c("Head", "walec", { 0.907, 0.03, 0.836 }, { 0, 1.555, 0 }, "D3DBE7", nil, "Metal"), -- Stopka brzeg
+	c("Head", "walec", { 0.675, 0.02, 0.616 }, { 0, 1.565, 0 }, "2B2018"), -- Stopka otwor
+	c("Head", "walec", { 0.053, 0.169, 0.05 }, { -1.107, 0.657, -0.165 }, "D3DBE7", { 0, 0, -90 }, "Metal"), -- Uchwyt ramie
+	c("Head", "walec", { 0.053, 0.169, 0.05 }, { -1.107, 0.657, 0.165 }, "D3DBE7", { 0, 0, -90 }, "Metal"), -- Uchwyt ramie
+	c("Head", "walec", { 0.053, 0.396, 0.059 }, { -1.192, 0.657, 0 }, "D3DBE7", { -90, 0, 0 }, "Metal"), -- Uchwyt
 	c("Head", "blok", { 0.053, 0.616, 0.11 }, { -1.044, 0.278, -0.616 }, "8C5631", { 0, 0, -4 }), -- Pasek
-	c("Head", "blok", { 0.032, 0.083, 0.077 }, { 1.007, 0.823, -0.275 }, "2B2018"), -- Dziurka bok
-	c("Head", "blok", { 0.032, 0.083, 0.077 }, { 1.007, 0.823, 0.33 }, "2B2018"), -- Dziurka bok
-	c("Head", "blok", { 0.063, 0.237, 0.33 }, { 1.181, 0.823, 0 }, "D3DBE7", nil, "Metal"), -- Uchwyt
-	c("Head", "blok", { 0.169, 0.059, 0.33 }, { 1.086, 0.716, 0 }, "D3DBE7", nil, "Metal"), -- Uchwyt ramie
-	c("Head", "blok", { 0.169, 0.05, 0.33 }, { 1.086, 0.92, 0 }, "D3DBE7", nil, "Metal"), -- Uchwyt ramie
+	c("Head", "walec", { 0.083, 0.032, 0.077 }, { -1.076, 0.526, -0.616 }, "C9A13A", { 0, 0, -90 }, "Metal"), -- Nit paska
+	c("Head", "walec", { 0.053, 0.169, 0.05 }, { 1.107, 0.657, -0.165 }, "D3DBE7", { 0, 0, -90 }, "Metal"), -- Uchwyt ramie
+	c("Head", "walec", { 0.053, 0.169, 0.05 }, { 1.107, 0.657, 0.165 }, "D3DBE7", { 0, 0, -90 }, "Metal"), -- Uchwyt ramie
+	c("Head", "walec", { 0.053, 0.396, 0.059 }, { 1.192, 0.657, 0 }, "D3DBE7", { -90, 0, 0 }, "Metal"), -- Uchwyt
 	c("Head", "blok", { 0.053, 0.616, 0.11 }, { 1.044, 0.278, -0.616 }, "8C5631", { 0, 0, 4 }), -- Pasek
-	c("Head", "blok", { 0.053, 0.118, 0.143 }, { 1.076, 0.112, -0.616 }, "C9A13A", nil, "Metal"), -- Pasek klamra
+	c("Head", "walec", { 0.083, 0.032, 0.077 }, { 1.076, 0.526, -0.616 }, "C9A13A", { 0, 0, -90 }, "Metal"), -- Nit paska
+	c("Head", "blok", { 0.053, 0.142, 0.154 }, { 1.086, 0.112, -0.616 }, "C9A13A", nil, "Metal"), -- Pasek klamra
+	c("Head", "blok", { 0.042, 0.083, 0.088 }, { 1.097, 0.112, -0.616 }, "5A361D"), -- Pasek klamra srodek
+	c("Head", "walec", { 0.041, 0.021, 0.039 }, { -1.086, 0.159, -0.616 }, "2B2018", { 0, 0, -90 }), -- Dziurka paska
+	c("Head", "walec", { 0.041, 0.021, 0.039 }, { -1.086, 0.064, -0.616 }, "2B2018", { 0, 0, -90 }), -- Dziurka paska
 } }
 P.kot_rycerz_targowy_zbroja = { nazwa = "Bottle Cap Mail", nazwa_pl = "Kolczuga z Kapsli", slot = "Chest", klasa = "wojownik", zestaw = "targowy", zakrywa = { "LowerTorso", "UpperTorso" }, czesci = {
 	c("UpperTorso", "blok", { 1.517, 0.971, 1.178 }, { 0, -0.005, -0.006 }, "4A4955"), -- Siatka
@@ -265,22 +300,45 @@ P.kot_rycerz_targowy_buty = { nazwa = "Horseshoe Clogs", nazwa_pl = "Trepy z Pod
 	c("RightFoot", "blok", { 0.37, 0.048, 0.061 }, { 0, 0.21, -0.56 }, "A9B3C4", { 16, 0, 0 }, "Metal"), -- Podkowa luk
 } }
 P.kot_rycerz_kuchenny_helm = { nazwa = "Bucket Helmet", nazwa_pl = "Kask z Kubła", slot = "Helmet", klasa = "wojownik", zestaw = "kuchenny", uszy = { kolor = "A9B3C4", srodek = "878F9D" }, ukrywa = WLOSY_HELMU, czesci = {
-	c("Head", "blok", { 2.109, 0.083, 1.938 }, { 0, 0.598, -0.018 }, "D3DBE7", { 6, 0, 0 }, "Metal"), -- Brzeg
-	c("Head", "blok", { 2.025, 0.355, 1.85 }, { 0, 0.775, -0.001 }, "A9B3C4", { 6, 0, 0 }, "Metal"), -- Kubel
-	c("Head", "walec", { 1.94, 0.34, 1.758 }, { 0, 1.098, 0.035 }, "A9B3C4", { 6, 0, 0 }, "Metal"), -- Kubel srodek
-	c("Head", "walec", { 1.751, 0.22, 1.582 }, { 0, 1.366, 0.066 }, "A9B3C4", { 6, 0, 0 }, "Metal"), -- Kubel gora
-	c("Head", "walec", { 1.582, 0.05, 1.429 }, { 0, 1.496, 0.081 }, "8592A8", { 6, 0, 0 }, "Metal"), -- Kubel dno
-	c("Head", "walec", { 1.972, 0.03, 1.791 }, { 0, 0.919, 0.014 }, "8592A8", { 6, 0, 0 }, "Metal"), -- Przetloczenie 0
-	c("Head", "walec", { 1.972, 0.03, 1.791 }, { 0, 1.257, 0.053 }, "8592A8", { 6, 0, 0 }, "Metal"), -- Przetloczenie 1
-	c("Head", "walec", { 0.253, 0.044, 0.2 }, { -0.38, 0.897, -0.917 }, "2B2018", { -84, 0, 0 }), -- Dziura
-	c("Head", "blok", { 0.042, 0.142, 0.132 }, { -1.028, 0.752, -0.014 }, "4F596E", { 6, 0, 0 }, "Metal"), -- Ucho kabla
-	c("Head", "walec", { 0.253, 0.044, 0.2 }, { 0.38, 0.897, -0.917 }, "2B2018", { -84, 0, 0 }), -- Dziura
-	c("Head", "blok", { 0.042, 0.142, 0.132 }, { 1.028, 0.752, -0.014 }, "4F596E", { 6, 0, 0 }, "Metal"), -- Ucho kabla
-	c("Head", "blok", { 0.209, 0.121, 0.033 }, { -0.316, 1.462, -0.725 }, "4F596E", { 6, 0, -25 }, "Metal"), -- Wgniecenie
-	c("Head", "blok", { 0.042, 0.046, 0.969 }, { -1.065, 0.465, 0.423 }, "4F596E", { 34, 0, 0 }, "Metal"), -- Kablak bok
-	c("Head", "blok", { 0.042, 0.046, 0.969 }, { 1.065, 0.465, 0.423 }, "4F596E", { 34, 0, 0 }, "Metal"), -- Kablak bok
-	c("Head", "blok", { 2.13, 0.047, 0.044 }, { 0, 0.177, 0.859 }, "4F596E", { 6, 0, 0 }, "Metal"), -- Kablak tyl
-	c("Head", "walec", { 0.118, 0.527, 0.11 }, { 0, 0.177, 0.859 }, "9A6A3C", { 6, 0, -90 }), -- Uchwyt kablaka
+	c("Head", "blok", { 2.13, 0.083, 0.99 }, { 0, 0.598, -0.019 }, "D3DBE7", { 4, 0, 0 }, "Metal"), -- Brzeg
+	c("Head", "blok", { 1.181, 0.083, 1.981 }, { 0, 0.598, -0.019 }, "D3DBE7", { 4, 0, 0 }, "Metal"), -- Brzeg
+	c("Head", "walec", { 0.97, 0.083 }, { -0.591, 0.635, -0.513 }, "D3DBE7", { 4, 0, 0 }, "Metal"), -- Brzeg rog
+	c("Head", "walec", { 0.97, 0.083 }, { -0.591, 0.561, 0.475 }, "D3DBE7", { 4, 0, 0 }, "Metal"), -- Brzeg rog
+	c("Head", "walec", { 0.97, 0.083 }, { 0.591, 0.635, -0.513 }, "D3DBE7", { 4, 0, 0 }, "Metal"), -- Brzeg rog
+	c("Head", "walec", { 0.97, 0.083 }, { 0.591, 0.561, 0.475 }, "D3DBE7", { 4, 0, 0 }, "Metal"), -- Brzeg rog
+	c("Head", "blok", { 2.046, 0.338, 0.968 }, { 0, 0.808, -0.006 }, "A9B3C4", { 4, 0, 0 }, "Metal"), -- Kubel
+	c("Head", "blok", { 1.16, 0.338, 1.893 }, { 0, 0.808, -0.006 }, "A9B3C4", { 4, 0, 0 }, "Metal"), -- Kubel
+	c("Head", "walec", { 0.905, 0.338 }, { -0.58, 0.844, -0.488 }, "A9B3C4", { 4, 0, 0 }, "Metal"), -- Kubel rog
+	c("Head", "walec", { 0.905, 0.338 }, { -0.58, 0.772, 0.477 }, "A9B3C4", { 4, 0, 0 }, "Metal"), -- Kubel rog
+	c("Head", "walec", { 0.905, 0.338 }, { 0.58, 0.844, -0.488 }, "A9B3C4", { 4, 0, 0 }, "Metal"), -- Kubel rog
+	c("Head", "walec", { 0.905, 0.338 }, { 0.58, 0.772, 0.477 }, "A9B3C4", { 4, 0, 0 }, "Metal"), -- Kubel rog
+	c("Head", "walec", { 2.025, 0.04, 1.869 }, { 0, 0.965, 0.006 }, "8592A8", { 4, 0, 0 }, "Metal"), -- Przetloczenie 0
+	c("Head", "walec", { 1.983, 0.2, 1.825 }, { 0, 1.065, 0.013 }, "A9B3C4", { 4, 0, 0 }, "Metal"), -- Kubel srodek
+	c("Head", "walec", { 1.961, 0.04, 1.803 }, { 0, 1.169, 0.021 }, "8592A8", { 4, 0, 0 }, "Metal"), -- Przetloczenie 1
+	c("Head", "walec", { 1.877, 0.2, 1.715 }, { 0, 1.269, 0.029 }, "A9B3C4", { 4, 0, 0 }, "Metal"), -- Kubel gora
+	c("Head", "walec", { 1.898, 0.05, 1.737 }, { 0, 1.384, 0.038 }, "D3DBE7", { 4, 0, 0 }, "Metal"), -- Kubel dno brzeg
+	c("Head", "walec", { 1.687, 0.03, 1.517 }, { 0, 1.409, 0.04 }, "8592A8", { 4, 0, 0 }, "Metal"), -- Kubel dno
+	c("Head", "walec", { 0.306, 0.033, 0.284 }, { -0.359, 0.858, -0.951 }, "4F596E", { -86, 0, 0 }, "Metal"), -- Dziura ramka
+	c("Head", "walec", { 0.232, 0.033, 0.213 }, { -0.359, 0.859, -0.957 }, "2B2018", { -86, 0, 0 }), -- Dziura
+	c("Head", "walec", { 0.306, 0.033, 0.284 }, { 0.359, 0.858, -0.951 }, "4F596E", { -86, 0, 0 }, "Metal"), -- Dziura ramka
+	c("Head", "walec", { 0.232, 0.033, 0.213 }, { 0.359, 0.859, -0.957 }, "2B2018", { -86, 0, 0 }), -- Dziura
+	c("Head", "walec", { 0.213, 0.022, 0.12 }, { -0.441, 1.327, -0.726 }, "4F596E", { -86, 0, 24.99 }, "Metal"), -- Wgniecenie
+	c("Head", "walec", { 0.173, 0.022, 0.1 }, { 0.759, 1.022, 0.599 }, "4F596E", { -86, 0, -133.54 }, "Metal"), -- Wgniecenie
+	c("Head", "walec", { 0.194, 0.032, 0.142 }, { 0.893, 0.836, -0.816 }, "B0683A", { -86, 0, -45 }), -- Rdza
+	c("Head", "walec", { 0.128, 0.027, 0.09 }, { 0.637, 1.124, -0.683 }, "B0683A", { -86, 0, -36.53 }), -- Rdza
+	c("Head", "blok", { 0.063, 0.296, 0.044 }, { 0, 0.715, 0.953 }, "8592A8", { 4, 0, 0 }, "Metal"), -- Szew
+	c("Head", "blok", { 0.063, 0.2, 0.044 }, { 0, 1.006, 0.93 }, "8592A8", { 4, 0, 0 }, "Metal"), -- Szew gora
+	c("Head", "blok", { 0.28, 0.032, 0.17 }, { -0.737, 1.108, -0.596 }, "9EA6B4", { -86, 0, 44.44 }, "Metal"), -- Lata
+	c("Head", "walec", { 0.048, 0.032, 0.045 }, { -0.676, 1.169, -0.684 }, "4F596E", { -86, 0, 44.44 }, "Metal"), -- Nit laty
+	c("Head", "walec", { 0.048, 0.032, 0.045 }, { -0.827, 1.159, -0.53 }, "4F596E", { -86, 0, 44.44 }, "Metal"), -- Nit laty
+	c("Head", "walec", { 0.176, 0.042, 0.189 }, { -1.023, 0.752, -0.009 }, "4F596E", { -86, 0, 90 }, "Metal"), -- Ucho kabla
+	c("Head", "walec", { 0.066, 0.032, 0.071 }, { -1.044, 0.752, -0.009 }, "D3DBE7", { -86, 0, 90 }, "Metal"), -- Nit kabla
+	c("Head", "blok", { 0.042, 0.046, 0.967 }, { -1.065, 0.481, 0.436 }, "4F596E", { 32, 0, 0 }, "Metal"), -- Kablak bok
+	c("Head", "walec", { 0.176, 0.042, 0.189 }, { 1.023, 0.752, -0.009 }, "4F596E", { -86, 0, -90 }, "Metal"), -- Ucho kabla
+	c("Head", "walec", { 0.066, 0.032, 0.071 }, { 1.044, 0.752, -0.009 }, "D3DBE7", { -86, 0, -90 }, "Metal"), -- Nit kabla
+	c("Head", "blok", { 0.042, 0.046, 0.967 }, { 1.065, 0.481, 0.436 }, "4F596E", { 32, 0, 0 }, "Metal"), -- Kablak bok
+	c("Head", "blok", { 2.13, 0.047, 0.044 }, { 0, 0.21, 0.882 }, "4F596E", { 4, 0, 0 }, "Metal"), -- Kablak tyl
+	c("Head", "walec", { 0.118, 0.527, 0.11 }, { 0, 0.21, 0.882 }, "9A6A3C", { 4, 0, -90 }), -- Uchwyt kablaka
 } }
 P.kot_rycerz_kuchenny_zbroja = { nazwa = "Frying Pan Breastplate", nazwa_pl = "Napierśnik z Patelni", slot = "Chest", klasa = "wojownik", zestaw = "kuchenny", czesci = {
 	c("UpperTorso", "walec", { 0.769, 0.143 }, { -0.374, -0.05, -0.654 }, "4A4750", { -90, 0, 0 }, "Metal"), -- Patelnia
@@ -361,21 +419,48 @@ P.kot_rycerz_kuchenny_buty = { nazwa = "Armored Slippers", nazwa_pl = "Kapcie Pa
 	c("RightFoot", "blok", { 0.048, 0.037, 0.437 }, { 0, 0.177, -0.357 }, "D8B26A", { 0, -30, 0 }), -- Sznurek
 } }
 P.kot_rycerz_mleczarz_helm = { nazwa = "Milk Churn Helmet", nazwa_pl = "Hełm z Bańki na Mleko", slot = "Helmet", klasa = "wojownik", zestaw = "mleczarz", uszy = { kolor = "A9B3C4", srodek = "878F9D" }, ukrywa = WLOSY_HELMU, czesci = {
-	c("Head", "blok", { 2.109, 0.083, 1.936 }, { 0, 0.598, 0.011 }, "8592A8", nil, "Metal"), -- Brzeg
-	c("Head", "blok", { 2.025, 0.379, 1.848 }, { 0, 0.775, 0.011 }, "A9B3C4", nil, "Metal"), -- Banka
-	c("Head", "walec", { 2.025, 0.36, 1.848 }, { 0, 1.13, 0.011 }, "A9B3C4", nil, "Metal"), -- Banka gora
-	c("Head", "walec", { 1.54, 0.12, 1.408 }, { 0, 1.36, 0.011 }, "A9B3C4", nil, "Metal"), -- Ramiona banki
-	c("Head", "walec", { 0.78, 0.28, 0.726 }, { 0, 1.55, 0.011 }, "A9B3C4", nil, "Metal"), -- Szyjka
-	c("Head", "walec", { 0.991, 0.08, 0.924 }, { 0, 1.72, 0.011 }, "8592A8", nil, "Metal"), -- Pokrywka brzeg
-	c("Head", "walec", { 0.823, 0.05, 0.77 }, { 0, 1.78, 0.011 }, "D3DBE7", nil, "Metal"), -- Pokrywka
-	c("Head", "blok", { 1.002, 0.13, 0.033 }, { 0, 0.811, -0.918 }, "2B2018"), -- Wizjer
-	c("Head", "blok", { 0.127, 0.34, 0.033 }, { 0.58, 1.09, -0.88 }, "D3DBE7", nil, "Metal"), -- Blysk
-	c("Head", "blok", { 0.063, 0.237, 0.33 }, { -1.181, 0.799, 0 }, "D3DBE7", nil, "Metal"), -- Uchwyt
-	c("Head", "blok", { 0.169, 0.059, 0.33 }, { -1.086, 0.692, 0 }, "D3DBE7", nil, "Metal"), -- Uchwyt ramie
-	c("Head", "blok", { 0.169, 0.05, 0.33 }, { -1.086, 0.9, 0 }, "D3DBE7", nil, "Metal"), -- Uchwyt ramie
-	c("Head", "blok", { 0.063, 0.237, 0.33 }, { 1.181, 0.799, 0 }, "D3DBE7", nil, "Metal"), -- Uchwyt
-	c("Head", "blok", { 0.169, 0.059, 0.33 }, { 1.086, 0.692, 0 }, "D3DBE7", nil, "Metal"), -- Uchwyt ramie
-	c("Head", "blok", { 0.169, 0.05, 0.33 }, { 1.086, 0.9, 0 }, "D3DBE7", nil, "Metal"), -- Uchwyt ramie
+	c("Head", "blok", { 2.109, 0.095, 0.99 }, { 0, 0.603, 0 }, "8592A8", nil, "Metal"), -- Podstawa
+	c("Head", "blok", { 1.181, 0.095, 1.958 }, { 0, 0.603, 0 }, "8592A8", nil, "Metal"), -- Podstawa
+	c("Head", "walec", { 0.948, 0.095 }, { -0.591, 0.603, -0.495 }, "8592A8", nil, "Metal"), -- Podstawa rog
+	c("Head", "walec", { 0.948, 0.095 }, { -0.591, 0.603, 0.495 }, "8592A8", nil, "Metal"), -- Podstawa rog
+	c("Head", "walec", { 0.948, 0.095 }, { 0.591, 0.603, -0.495 }, "8592A8", nil, "Metal"), -- Podstawa rog
+	c("Head", "walec", { 0.948, 0.095 }, { 0.591, 0.603, 0.495 }, "8592A8", nil, "Metal"), -- Podstawa rog
+	c("Head", "blok", { 2.046, 0.279, 0.968 }, { 0, 0.79, 0 }, "A9B3C4", nil, "Metal"), -- Banka
+	c("Head", "blok", { 1.16, 0.279, 1.892 }, { 0, 0.79, 0 }, "A9B3C4", nil, "Metal"), -- Banka
+	c("Head", "walec", { 0.905, 0.279 }, { -0.58, 0.79, -0.484 }, "A9B3C4", nil, "Metal"), -- Banka rog
+	c("Head", "walec", { 0.905, 0.279 }, { -0.58, 0.79, 0.484 }, "A9B3C4", nil, "Metal"), -- Banka rog
+	c("Head", "walec", { 0.905, 0.279 }, { 0.58, 0.79, -0.484 }, "A9B3C4", nil, "Metal"), -- Banka rog
+	c("Head", "walec", { 0.905, 0.279 }, { 0.58, 0.79, 0.484 }, "A9B3C4", nil, "Metal"), -- Banka rog
+	c("Head", "walec", { 2.025, 0.04, 1.87 }, { 0, 0.935, 0 }, "8592A8", nil, "Metal"), -- Obrecz 0
+	c("Head", "walec", { 2.025, 0.04, 1.87 }, { 0, 1.175, 0 }, "8592A8", nil, "Metal"), -- Obrecz 1
+	c("Head", "walec", { 2.004, 0.24, 1.848 }, { 0, 1.055, 0 }, "A9B3C4", nil, "Metal"), -- Banka gora
+	c("Head", "kula", { 2.004, 0.6, 1.848 }, { 0, 1.175, 0 }, "A9B3C4", nil, "Metal"), -- Ramiona banki
+	c("Head", "walec", { 0.759, 0.34, 0.704 }, { 0, 1.51, 0 }, "A9B3C4", nil, "Metal"), -- Szyjka
+	c("Head", "walec", { 0.861, 0.05 }, { 0, 1.45, 0 }, "8592A8", nil, "Metal"), -- Kolnierz
+	c("Head", "walec", { 1.012, 0.08, 0.946 }, { 0, 1.7, 0 }, "8592A8", nil, "Metal"), -- Pokrywka brzeg
+	c("Head", "kula", { 0.865, 0.2, 0.814 }, { 0, 1.74, 0 }, "D3DBE7", nil, "Metal"), -- Pokrywka
+	c("Head", "blok", { 0.053, 0.1, 0.066 }, { 0.137, 1.85, 0 }, "4F596E", nil, "Metal"), -- Kablaczek slupek
+	c("Head", "blok", { 0.053, 0.1, 0.066 }, { -0.137, 1.85, 0 }, "4F596E", nil, "Metal"), -- Kablaczek slupek
+	c("Head", "blok", { 0.337, 0.05, 0.077 }, { 0, 1.91, 0 }, "4F596E", nil, "Metal"), -- Kablaczek
+	c("Head", "blok", { 1.002, 0.13, 0.033 }, { 0, 0.805, -0.948 }, "2B2018"), -- Wizjer
+	c("Head", "blok", { 1.086, 0.035, 0.033 }, { 0, 0.885, -0.952 }, "D3DBE7", nil, "Metal"), -- Ramka wizjera
+	c("Head", "blok", { 1.086, 0.041, 0.033 }, { 0, 0.722, -0.952 }, "D3DBE7", nil, "Metal"), -- Ramka wizjera
+	c("Head", "blok", { 0.148, 0.3, 0.044 }, { 0, 1.04, -0.941 }, "D3DBE7", nil, "Metal"), -- Listwa
+	c("Head", "walec", { 0.062, 0.033 }, { 0, 0.97, -0.963 }, "4F596E", { -90, 0, 0 }, "Metal"), -- Nit
+	c("Head", "walec", { 0.062, 0.033 }, { 0, 1.11, -0.963 }, "4F596E", { -90, 0, 0 }, "Metal"), -- Nit
+	c("Head", "walec", { 0.062, 0.033 }, { 0.496, 0.885, -0.968 }, "4F596E", { -90, 0, 0 }, "Metal"), -- Nit
+	c("Head", "walec", { 0.062, 0.033 }, { -0.496, 0.885, -0.968 }, "4F596E", { -90, 0, 0 }, "Metal"), -- Nit
+	c("Head", "walec", { 0.053, 0.033, 0.05 }, { 0.501, 1, -0.8 }, "2B2018", { -90, 0, -27.04 }), -- Otwor oddechowy
+	c("Head", "walec", { 0.053, 0.033, 0.05 }, { 0.617, 1.09, -0.728 }, "2B2018", { -90, 0, -34.64 }), -- Otwor oddechowy
+	c("Head", "walec", { 0.051, 0.033 }, { 0.375, 1.09, -0.857 }, "2B2018", { -90, 0, -19.66 }), -- Otwor oddechowy
+	c("Head", "walec", { 0.071, 0.169, 0.066 }, { -1.097, 0.692, 0 }, "D3DBE7", { 0, 0, -90 }, "Metal"), -- Uchwyt ramie
+	c("Head", "walec", { 0.06, 0.169, 0.066 }, { -1.097, 0.9, 0 }, "D3DBE7", { 0, 0, -90 }, "Metal"), -- Uchwyt ramie
+	c("Head", "walec", { 0.075, 0.295 }, { -1.181, 0.792, 0 }, "D3DBE7", nil, "Metal"), -- Uchwyt
+	c("Head", "walec", { 0.071, 0.169, 0.066 }, { 1.097, 0.692, 0 }, "D3DBE7", { 0, 0, -90 }, "Metal"), -- Uchwyt ramie
+	c("Head", "walec", { 0.06, 0.169, 0.066 }, { 1.097, 0.9, 0 }, "D3DBE7", { 0, 0, -90 }, "Metal"), -- Uchwyt ramie
+	c("Head", "walec", { 0.075, 0.295 }, { 1.181, 0.792, 0 }, "D3DBE7", nil, "Metal"), -- Uchwyt
+	c("Head", "walec", { 0.086, 0.022, 0.2 }, { -0.617, 1.055, -0.728 }, "D3DBE7", { -90, 0, 34.64 }, "Metal"), -- Blysk
+	c("Head", "walec", { 0.086, 0.022, 0.237 }, { -0.893, 0.787, -0.811 }, "D3DBE7", { -90, 0, 45 }, "Metal"), -- Blysk
 } }
 P.kot_rycerz_mleczarz_zbroja = { nazwa = "Granny's Gambeson", nazwa_pl = "Przeszywanica Babci", slot = "Chest", klasa = "wojownik", zestaw = "mleczarz", zakrywa = { "LowerTorso", "UpperTorso" }, czesci = {
 	c("UpperTorso", "blok", { 1.54, 0.971, 1.202 }, { 0, -0.005, -0.006 }, "F3E6CC"), -- Kamizelka
@@ -455,29 +540,53 @@ P.kot_rycerz_mleczarz_buty = { nazwa = "Milkman Boots", nazwa_pl = "Buty Mleczar
 	c("RightLowerLeg", "blok", { 0.653, 0.034, 0.632 }, { 0.008, -0.113, 0 }, "BFC5D0"), -- Fala
 } }
 P.kot_rycerz_giermek_helm = { nazwa = "Squire Helmet", nazwa_pl = "Hełm Giermka", slot = "Helmet", klasa = "wojownik", zestaw = "giermek", uszy = { kolor = "A9B3C4", srodek = "878F9D" }, ukrywa = WLOSY_HELMU, czesci = {
-	c("Head", "blok", { 2.046, 0.166, 1.87 }, { 0, 0.669, 0.011 }, "8592A8", nil, "Metal"), -- Obrecz
-	c("Head", "blok", { 1.961, 0.237, 1.782 }, { 0, 0.846, 0.011 }, "A9B3C4", nil, "Metal"), -- Kopula dol
-	c("Head", "walec", { 1.94, 0.22, 1.76 }, { 0, 1.05, 0.011 }, "A9B3C4", nil, "Metal"), -- Kopula
-	c("Head", "walec", { 1.54, 0.2, 1.386 }, { 0, 1.25, 0.011 }, "A9B3C4", nil, "Metal"), -- Kopula srodek
-	c("Head", "walec", { 1.033, 0.16, 0.924 }, { 0, 1.42, 0.011 }, "A9B3C4", nil, "Metal"), -- Kopula gora
-	c("Head", "blok", { 0.211, 0.38, 0.055 }, { 0, 0.94, -0.896 }, "D3DBE7", nil, "Metal"), -- Pas kopuly przod
-	c("Head", "blok", { 0.211, 0.2, 0.055 }, { 0, 1.25, -0.699 }, "D3DBE7", nil, "Metal"), -- Pas schodka przod
-	c("Head", "blok", { 0.211, 0.03, 0.968 }, { 0, 1.515, 0.011 }, "D3DBE7", nil, "Metal"), -- Pas kopuly wierzch
-	c("Head", "blok", { 0.211, 0.38, 0.055 }, { 0, 0.94, 0.918 }, "D3DBE7", nil, "Metal"), -- Pas kopuly tyl
-	c("Head", "blok", { 0.074, 0.083, 0.044 }, { 0, 0.846, -0.935 }, "E8B93A", nil, "Metal"), -- Nit pasa 0
-	c("Head", "blok", { 0.074, 0.07, 0.044 }, { 0, 1.04, -0.935 }, "E8B93A", nil, "Metal"), -- Nit pasa 1
-	c("Head", "blok", { 0.074, 0.083, 0.044 }, { 0.696, 0.669, -0.968 }, "E8B93A", nil, "Metal"), -- Nit obreczy
-	c("Head", "blok", { 0.074, 0.083, 0.044 }, { 0.348, 0.669, -0.968 }, "E8B93A", nil, "Metal"), -- Nit obreczy
-	c("Head", "blok", { 0.074, 0.083, 0.044 }, { -0.348, 0.669, -0.968 }, "E8B93A", nil, "Metal"), -- Nit obreczy
-	c("Head", "blok", { 0.074, 0.083, 0.044 }, { -0.696, 0.669, -0.968 }, "E8B93A", nil, "Metal"), -- Nit obreczy
-	c("Head", "blok", { 0.106, 0.497, 0.77 }, { -0.991, 0.361, -0.242 }, "A9B3C4", { 0, 0, -6 }, "Metal"), -- Oslona policzka
-	c("Head", "blok", { 0.042, 0.083, 0.077 }, { -1.055, 0.503, -0.484 }, "E8B93A", nil, "Metal"), -- Nit oslony
-	c("Head", "blok", { 0.106, 0.497, 0.77 }, { 0.991, 0.361, -0.242 }, "A9B3C4", { 0, 0, 6 }, "Metal"), -- Oslona policzka
-	c("Head", "blok", { 0.042, 0.083, 0.077 }, { 1.055, 0.503, -0.484 }, "E8B93A", nil, "Metal"), -- Nit oslony
-	c("Head", "blok", { 1.751, 0.426, 0.11 }, { 0, 0.396, 0.913 }, "A9B3C4", { -8, 0, 0 }, "Metal"), -- Oslona karku
-	c("Head", "kula", { 0.19, 0.14, 0.198 }, { 0, 1.56, 0.055 }, "E8B93A", nil, "Metal"), -- Galka
-	c("Head", "kula", { 0.097, 0.789, 0.428 }, { 0.091, 1.914, 0.202 }, "4C79C9", { 27.81, 36.58, -17.45 }), -- Pioro
-	c("Head", "kula", { 0.086, 0.454, 0.26 }, { 0.275, 2.209, 0.43 }, "2D4F94", { 85.4, 3.85, -39.85 }), -- Pioro koniec
+	c("Head", "blok", { 2.088, 0.364, 0.968 }, { 0, 0.738, 0 }, "8592A8", nil, "Metal"), -- Obrecz
+	c("Head", "blok", { 1.16, 0.364, 1.936 }, { 0, 0.738, 0 }, "8592A8", nil, "Metal"), -- Obrecz
+	c("Head", "walec", { 0.948, 0.364 }, { -0.58, 0.738, -0.484 }, "8592A8", nil, "Metal"), -- Obrecz rog
+	c("Head", "walec", { 0.948, 0.364 }, { -0.58, 0.738, 0.484 }, "8592A8", nil, "Metal"), -- Obrecz rog
+	c("Head", "walec", { 0.948, 0.364 }, { 0.58, 0.738, -0.484 }, "8592A8", nil, "Metal"), -- Obrecz rog
+	c("Head", "walec", { 0.948, 0.364 }, { 0.58, 0.738, 0.484 }, "8592A8", nil, "Metal"), -- Obrecz rog
+	c("Head", "kula", { 2.067, 0.84, 1.914 }, { 0, 1.03, 0 }, "A9B3C4", nil, "Metal"), -- Kopula
+	c("Head", "blok", { 0.169, 0.077, 0.213 }, { 0, 1.05, -0.955 }, "D3DBE7", { -84.83, 0, 0 }, "Metal"), -- Grzebien
+	c("Head", "blok", { 0.169, 0.073, 0.282 }, { 0, 1.234, -0.844 }, "D3DBE7", { -42.84, 0, 0 }, "Metal"), -- Grzebien
+	c("Head", "blok", { 0.169, 0.071, 0.379 }, { 0, 1.374, -0.576 }, "D3DBE7", { -20.33, 0, 0 }, "Metal"), -- Grzebien
+	c("Head", "blok", { 0.169, 0.07, 0.439 }, { 0, 1.45, -0.205 }, "D3DBE7", { -6.11, 0, 0 }, "Metal"), -- Grzebien
+	c("Head", "blok", { 0.169, 0.07, 0.439 }, { 0, 1.45, 0.205 }, "D3DBE7", { -173.89, 0, 180 }, "Metal"), -- Grzebien
+	c("Head", "blok", { 0.169, 0.071, 0.379 }, { 0, 1.374, 0.576 }, "D3DBE7", { -159.67, 0, 180 }, "Metal"), -- Grzebien
+	c("Head", "blok", { 0.169, 0.073, 0.282 }, { 0, 1.234, 0.844 }, "D3DBE7", { -137.16, 0, 180 }, "Metal"), -- Grzebien
+	c("Head", "blok", { 0.169, 0.077, 0.213 }, { 0, 1.05, 0.955 }, "D3DBE7", { -95.17, 0, 180 }, "Metal"), -- Grzebien
+	c("Head", "kula", { 0.084, 0.08, 0.088 }, { 0, 1.257, -0.883 }, "E8B93A", nil, "Metal"), -- Nit grzebienia
+	c("Head", "kula", { 0.084, 0.08, 0.088 }, { 0, 1.405, -0.6 }, "E8B93A", nil, "Metal"), -- Nit grzebienia
+	c("Head", "kula", { 0.084, 0.08, 0.088 }, { 0, 1.405, 0.6 }, "E8B93A", nil, "Metal"), -- Nit grzebienia
+	c("Head", "kula", { 0.084, 0.08, 0.088 }, { 0, 1.257, 0.883 }, "E8B93A", nil, "Metal"), -- Nit grzebienia
+	c("Head", "walec", { 0.084, 0.055, 0.095 }, { 0.485, 0.74, -0.968 }, "E8B93A", { -90, 0, 0 }, "Metal"), -- Nit obreczy
+	c("Head", "walec", { 0.084, 0.055, 0.095 }, { 0.232, 0.74, -0.968 }, "E8B93A", { -90, 0, 0 }, "Metal"), -- Nit obreczy
+	c("Head", "walec", { 0.084, 0.055, 0.095 }, { -0.232, 0.74, -0.968 }, "E8B93A", { -90, 0, 0 }, "Metal"), -- Nit obreczy
+	c("Head", "walec", { 0.084, 0.055, 0.095 }, { -0.485, 0.74, -0.968 }, "E8B93A", { -90, 0, 0 }, "Metal"), -- Nit obreczy
+	c("Head", "walec", { 0.086, 0.054, 0.095 }, { -0.908, 0.74, -0.826 }, "E8B93A", { -90, 0, 45 }, "Metal"), -- Nit obreczy
+	c("Head", "walec", { 0.086, 0.054, 0.095 }, { -0.908, 0.74, 0.826 }, "E8B93A", { -90, 0, 135 }, "Metal"), -- Nit obreczy
+	c("Head", "walec", { 0.084, 0.055, 0.095 }, { -0.316, 0.74, 0.968 }, "E8B93A", { -90, 0, 180 }, "Metal"), -- Nit obreczy tyl
+	c("Head", "walec", { 0.086, 0.054, 0.095 }, { 0.908, 0.74, -0.826 }, "E8B93A", { -90, 0, -45 }, "Metal"), -- Nit obreczy
+	c("Head", "walec", { 0.086, 0.054, 0.095 }, { 0.908, 0.74, 0.826 }, "E8B93A", { -90, 0, -135 }, "Metal"), -- Nit obreczy
+	c("Head", "walec", { 0.084, 0.055, 0.095 }, { 0.316, 0.74, 0.968 }, "E8B93A", { -90, 0, 180 }, "Metal"), -- Nit obreczy tyl
+	c("Head", "blok", { 0.106, 0.355, 0.682 }, { -1.024, 0.397, -0.22 }, "A9B3C4", { 0, 0, -6 }, "Metal"), -- Oslona policzka
+	c("Head", "klin", { 0.106, 0.189, 0.682 }, { -1.049, 0.126, -0.22 }, "A9B3C4", { -180, 0, 6 }, "Metal"), -- Oslona policzka dol
+	c("Head", "blok", { 0.127, 0.497, 0.055 }, { -1.03, 0.326, -0.55 }, "D3DBE7", { 0, 0, -6 }, "Metal"), -- Obszycie policzka
+	c("Head", "kula", { 0.042, 0.095, 0.088 }, { -1.078, 0.439, -0.33 }, "E8B93A", { 0, 0, -6 }, "Metal"), -- Nit policzka
+	c("Head", "blok", { 0.106, 0.355, 0.682 }, { 1.024, 0.397, -0.22 }, "A9B3C4", { 0, 0, 6 }, "Metal"), -- Oslona policzka
+	c("Head", "klin", { 0.106, 0.189, 0.682 }, { 1.049, 0.126, -0.22 }, "A9B3C4", { -180, 0, -6 }, "Metal"), -- Oslona policzka dol
+	c("Head", "blok", { 0.127, 0.497, 0.055 }, { 1.03, 0.326, -0.55 }, "D3DBE7", { 0, 0, 6 }, "Metal"), -- Obszycie policzka
+	c("Head", "kula", { 0.042, 0.095, 0.088 }, { 1.078, 0.439, -0.33 }, "E8B93A", { 0, 0, 6 }, "Metal"), -- Nit policzka
+	c("Head", "blok", { 1.371, 0.213, 0.11 }, { 0, 0.467, 0.968 }, "A9B3C4", { -10, 0, 0 }, "Metal"), -- Oslona karku
+	c("Head", "blok", { 1.265, 0.187, 0.112 }, { 0, 0.278, 1.023 }, "A9B3C4", { -28, 0, 0 }, "Metal"), -- Oslona karku dol
+	c("Head", "walec", { 0.213, 0.021, 0.105 }, { 0.484, 1.227, -0.717 }, "D3DBE7", { -45.2, -21.35, -20.13 }, "Metal"), -- Przetarcie
+	c("Head", "walec", { 0.171, 0.02, 0.085 }, { -0.454, 1.3, 0.6 }, "D3DBE7", { -146.84, 27.49, 163.22 }, "Metal"), -- Przetarcie
+	c("Head", "walec", { 0.149, 0.02 }, { -0.537, 1.277, -0.593 }, "8592A8", { -38.36, 30.29, 21.76 }, "Metal"), -- Wgniecenie
+	c("Head", "walec", { 0.215, 0.05 }, { 0, 1.505, 0 }, "B98A22", nil, "Metal"), -- Galka podstawa
+	c("Head", "kula", { 0.19, 0.14, 0.198 }, { 0, 1.55, 0 }, "E8B93A", nil, "Metal"), -- Galka
+	c("Head", "kula", { 0.097, 0.789, 0.428 }, { 0.091, 1.904, 0.147 }, "4C79C9", { 27.81, 36.58, -17.45 }), -- Pioro
+	c("Head", "kula", { 0.118, 0.708, 0.064 }, { 0.086, 1.885, 0.14 }, "2D4F94", { 27.81, 36.58, -17.45 }), -- Pioro dutka
+	c("Head", "kula", { 0.086, 0.454, 0.26 }, { 0.275, 2.199, 0.375 }, "2D4F94", { 85.4, 3.85, -39.85 }), -- Pioro koniec
 } }
 P.kot_rycerz_giermek_zbroja = { nazwa = "Squire Cuirass", nazwa_pl = "Kirys Giermka", slot = "Chest", klasa = "wojownik", zestaw = "giermek", zakrywa = { "LeftUpperArm", "LowerTorso", "RightUpperArm", "UpperTorso" }, czesci = {
 	c("UpperTorso", "blok", { 1.517, 0.971, 1.178 }, { 0, -0.005, -0.006 }, "3F6DB3"), -- Przeszywanica

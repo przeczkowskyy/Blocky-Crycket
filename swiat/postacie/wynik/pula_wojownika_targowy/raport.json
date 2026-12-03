@@ -366,22 +366,22 @@
     {
      "nazwa": "kot_rycerz_targowy_helm_Akc",
      "kosc": "HatPivot",
-     "trojkaty": 856,
-     "wierzcholki": 504,
+     "trojkaty": 2972,
+     "wierzcholki": 1602,
      "wymiary": [
-      2.3,
+      2.31,
       1.645,
-      1.8
+      1.84
      ],
      "min": [
-      -1.15,
+      -1.155,
       2.389,
-      -0.91
+      -0.92
      ],
      "max": [
-      1.15,
+      1.155,
       4.034,
-      0.89
+      0.92
      ]
     },
     {
@@ -406,7 +406,7 @@
      ]
     }
    ],
-   "trojkaty_razem": 5976,
+   "trojkaty_razem": 8092,
    "tekstury": {
     "rozmiar_px": 64,
     "kolory_materialy": 31
@@ -419,7 +419,7 @@
     2.242
    ],
    "wymiary_z_akcesoriami": [
-    2.773,
+    2.778,
     4.039,
     2.242
    ],
@@ -430,7 +430,7 @@
      -1.239
     ],
     [
-     1.15,
+     1.155,
      4.034,
      1.003
     ]
@@ -595,48 +595,48 @@
     {
      "nazwa": "kot_rycerz_targowy_helm",
      "kosc": null,
-     "trojkaty": 856,
-     "wierzcholki": 504,
+     "trojkaty": 2972,
+     "wierzcholki": 1602,
      "wymiary": [
-      2.3,
+      2.31,
       1.645,
-      1.8
+      1.84
      ],
      "min": [
-      -1.15,
+      -1.155,
       -0.781,
-      -0.91
+      -0.92
      ],
      "max": [
-      1.15,
+      1.155,
       0.864,
-      0.89
+      0.92
      ]
     }
    ],
-   "trojkaty_razem": 856,
+   "trojkaty_razem": 2972,
    "tekstury": {
     "rozmiar_px": 32,
-    "kolory_materialy": 6
+    "kolory_materialy": 7
    },
    "zaczep": "HatAttachment",
    "typ_roblox": "Hat",
    "zakres_od_zaczepu": [
     [
-     -1.15,
+     -1.155,
      -0.781,
-     -0.91
+     -0.92
     ],
     [
-     1.15,
+     1.155,
      0.864,
-     0.89
+     0.92
     ]
    ],
    "srodek_skrzynki_od_zaczepu": [
     0.0,
     0.041,
-    -0.01
+    0.0
    ],
    "ostrzezenia": []
   },
@@ -701,8 +701,8 @@
   "pula_wojownika_targowy.fbx: siatki 38, kości 23, trójkąty 5080, wzrost 3.15 st., akcje brak -> ZGODNE",
   "pula_wojownika_targowy__idle.fbx: siatki 38, kości 23, trójkąty 5080, wzrost 3.15 st., akcje pula_wojownika_targowy|Scene 1-61 -> ZGODNE",
   "pula_wojownika_targowy.glb: siatki 38, kości 23, trójkąty 5080, wzrost 3.15 st., akcje idle 0-60 -> ZGODNE",
-  "kot_rycerz_targowy_helm.fbx: siatki 1, kości 0, trójkąty 856, wzrost 1.65 st., akcje brak -> ZGODNE",
-  "kot_rycerz_targowy_helm.glb: siatki 1, kości 0, trójkąty 856, wzrost 1.65 st., akcje brak -> ZGODNE",
+  "kot_rycerz_targowy_helm.fbx: siatki 1, kości 0, trójkąty 2972, wzrost 1.65 st., akcje brak -> ZGODNE",
+  "kot_rycerz_targowy_helm.glb: siatki 1, kości 0, trójkąty 2972, wzrost 1.65 st., akcje brak -> ZGODNE",
   "kot_rycerz_targowy_miecz.fbx: siatki 1, kości 0, trójkąty 292, wzrost 1.72 st., akcje brak -> ZGODNE",
   "kot_rycerz_targowy_miecz.glb: siatki 1, kości 0, trójkąty 292, wzrost 1.72 st., akcje brak -> ZGODNE",
   "ekwipunek: pula_wojownika_targowy_cialo.fbx: siatki 55, kości 23, trójkąty 2964, wzrost 3.82 st., akcje brak -> ZGODNE",

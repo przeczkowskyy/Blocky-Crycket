@@ -1,0 +1,938 @@
+{
+ "czas": "2026-12-02 21:59:17",
+ "punkty": {
+  "P0": {
+   "ok": true,
+   "opis": "gotowość: {'kowal': True, 'koty': True, 'modul': True, 'przedmiotow': 25, 'fps': '59.5'}",
+   "dane": {
+    "kowal": true,
+    "koty": true,
+    "modul": true,
+    "przedmiotow": 25,
+    "fps": "59.5"
+   }
+  },
+  "W1": {
+   "ok": true,
+   "opis": "Wojownik/Human, zestaw podworkowy: 5 przedmiotów na kocie, 93 brył + 36 osłon uszu, na kościach, odchyłka 0.0001",
+   "dane": {
+    "atrybut": "rycerz_miecz,rycerz_tarcza,kot_rycerz_podworkowy_buty,kot_rycerz_podworkowy_helm,kot_rycerz_podworkowy_pas,kot_rycerz_podworkowy_rekawice,kot_rycerz_podworkowy_zbroja",
+    "kowal": [
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     }
+    ],
+    "kot": {
+     "kot": true,
+     "zle": [],
+     "przedmioty": {
+      "kot_rycerz_podworkowy_helm": {
+       "oslon": 36,
+       "wlosyWidac": 0,
+       "bryl": 25,
+       "naKosci": 61,
+       "zrodlo": "wojownik",
+       "spec": 25,
+       "jest": true,
+       "uszyWidac": 0
+      },
+      "kot_rycerz_podworkowy_zbroja": {
+       "oslon": 0,
+       "bryl": 18,
+       "zrodlo": "wojownik",
+       "spec": 18,
+       "jest": true,
+       "naKosci": 18
+      },
+      "kot_rycerz_podworkowy_buty": {
+       "oslon": 0,
+       "bryl": 15,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 15,
+       "jest": true,
+       "naKosci": 15
+      },
+      "kot_rycerz_podworkowy_pas": {
+       "oslon": 0,
+       "bryl": 16,
+       "zrodlo": "wojownik",
+       "spec": 16,
+       "jest": true,
+       "naKosci": 16
+      },
+      "kot_rycerz_podworkowy_rekawice": {
+       "oslon": 0,
+       "bryl": 19,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 19,
+       "jest": true,
+       "naKosci": 19
+      }
+     },
+     "klasa": "Warrior",
+     "maxOdch": 6.404049781849608e-05,
+     "rasa": "Human"
+    }
+   }
+  },
+  "W2": {
+   "ok": true,
+   "opis": "Wojownik/Human, zestaw targowy: 5 przedmiotów na kocie, 108 brył + 36 osłon uszu, na kościach, odchyłka 0.0001",
+   "dane": {
+    "atrybut": "rycerz_miecz,rycerz_tarcza,kot_rycerz_targowy_buty,kot_rycerz_targowy_helm,kot_rycerz_targowy_pas,kot_rycerz_targowy_rekawice,kot_rycerz_targowy_zbroja",
+    "kowal": [
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     }
+    ],
+    "kot": {
+     "kot": true,
+     "zle": [],
+     "przedmioty": {
+      "kot_rycerz_targowy_pas": {
+       "oslon": 0,
+       "bryl": 15,
+       "zrodlo": "wojownik",
+       "spec": 15,
+       "jest": true,
+       "naKosci": 15
+      },
+      "kot_rycerz_targowy_buty": {
+       "oslon": 0,
+       "bryl": 16,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 16,
+       "jest": true,
+       "naKosci": 16
+      },
+      "kot_rycerz_targowy_rekawice": {
+       "oslon": 0,
+       "bryl": 15,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 15,
+       "jest": true,
+       "naKosci": 15
+      },
+      "kot_rycerz_targowy_helm": {
+       "oslon": 36,
+       "wlosyWidac": 0,
+       "bryl": 30,
+       "naKosci": 66,
+       "zrodlo": "wojownik",
+       "spec": 30,
+       "jest": true,
+       "uszyWidac": 0
+      },
+      "kot_rycerz_targowy_zbroja": {
+       "oslon": 0,
+       "bryl": 32,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 32,
+       "jest": true,
+       "naKosci": 32
+      }
+     },
+     "klasa": "Warrior",
+     "maxOdch": 5.5868567869765684e-05,
+     "rasa": "Human"
+    }
+   }
+  },
+  "W3": {
+   "ok": true,
+   "opis": "Wojownik/Human, zestaw kuchenny: 5 przedmiotów na kocie, 86 brył + 36 osłon uszu, na kościach, odchyłka 0.0001",
+   "dane": {
+    "atrybut": "rycerz_miecz,rycerz_tarcza,kot_rycerz_kuchenny_buty,kot_rycerz_kuchenny_helm,kot_rycerz_kuchenny_pas,kot_rycerz_kuchenny_rekawice,kot_rycerz_kuchenny_zbroja",
+    "kowal": [
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     }
+    ],
+    "kot": {
+     "kot": true,
+     "zle": [],
+     "przedmioty": {
+      "kot_rycerz_kuchenny_buty": {
+       "oslon": 0,
+       "bryl": 14,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 14,
+       "jest": true,
+       "naKosci": 14
+      },
+      "kot_rycerz_kuchenny_zbroja": {
+       "oslon": 0,
+       "bryl": 15,
+       "zrodlo": "wojownik",
+       "spec": 15,
+       "jest": true,
+       "naKosci": 15
+      },
+      "kot_rycerz_kuchenny_helm": {
+       "oslon": 36,
+       "wlosyWidac": 0,
+       "bryl": 16,
+       "naKosci": 52,
+       "zrodlo": "wojownik",
+       "spec": 16,
+       "jest": true,
+       "uszyWidac": 0
+      },
+      "kot_rycerz_kuchenny_rekawice": {
+       "oslon": 0,
+       "bryl": 22,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 22,
+       "jest": true,
+       "naKosci": 22
+      },
+      "kot_rycerz_kuchenny_pas": {
+       "oslon": 0,
+       "bryl": 19,
+       "zrodlo": "wojownik",
+       "spec": 19,
+       "jest": true,
+       "naKosci": 19
+      }
+     },
+     "klasa": "Warrior",
+     "maxOdch": 5.855601921211928e-05,
+     "rasa": "Human"
+    }
+   }
+  },
+  "W4": {
+   "ok": true,
+   "opis": "Wojownik/Human, zestaw mleczarz: 5 przedmiotów na kocie, 84 brył + 36 osłon uszu, na kościach, odchyłka 0.0001",
+   "dane": {
+    "atrybut": "rycerz_miecz,rycerz_tarcza,kot_rycerz_mleczarz_buty,kot_rycerz_mleczarz_helm,kot_rycerz_mleczarz_pas,kot_rycerz_mleczarz_rekawice,kot_rycerz_mleczarz_zbroja",
+    "kowal": [
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     }
+    ],
+    "kot": {
+     "kot": true,
+     "zle": [],
+     "przedmioty": {
+      "kot_rycerz_mleczarz_pas": {
+       "oslon": 0,
+       "bryl": 12,
+       "zrodlo": "wojownik",
+       "spec": 12,
+       "jest": true,
+       "naKosci": 12
+      },
+      "kot_rycerz_mleczarz_rekawice": {
+       "oslon": 0,
+       "bryl": 12,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 12,
+       "jest": true,
+       "naKosci": 12
+      },
+      "kot_rycerz_mleczarz_buty": {
+       "oslon": 0,
+       "bryl": 12,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 12,
+       "jest": true,
+       "naKosci": 12
+      },
+      "kot_rycerz_mleczarz_zbroja": {
+       "oslon": 0,
+       "bryl": 33,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 33,
+       "jest": true,
+       "naKosci": 33
+      },
+      "kot_rycerz_mleczarz_helm": {
+       "oslon": 36,
+       "wlosyWidac": 0,
+       "bryl": 15,
+       "naKosci": 51,
+       "zrodlo": "wojownik",
+       "spec": 15,
+       "jest": true,
+       "uszyWidac": 0
+      }
+     },
+     "klasa": "Warrior",
+     "maxOdch": 6.047533679520711e-05,
+     "rasa": "Human"
+    }
+   }
+  },
+  "W5": {
+   "ok": true,
+   "opis": "Wojownik/Human, zestaw giermek: 5 przedmiotów na kocie, 104 brył + 36 osłon uszu, na kościach, odchyłka 0.0001",
+   "dane": {
+    "atrybut": "rycerz_miecz,rycerz_tarcza,kot_rycerz_giermek_buty,kot_rycerz_giermek_helm,kot_rycerz_giermek_pas,kot_rycerz_giermek_rekawice,kot_rycerz_giermek_zbroja",
+    "kowal": [
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     }
+    ],
+    "kot": {
+     "kot": true,
+     "zle": [],
+     "przedmioty": {
+      "kot_rycerz_giermek_zbroja": {
+       "oslon": 0,
+       "bryl": 32,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 32,
+       "jest": true,
+       "naKosci": 32
+      },
+      "kot_rycerz_giermek_rekawice": {
+       "oslon": 0,
+       "bryl": 18,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 18,
+       "jest": true,
+       "naKosci": 18
+      },
+      "kot_rycerz_giermek_buty": {
+       "oslon": 0,
+       "bryl": 18,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 18,
+       "jest": true,
+       "naKosci": 18
+      },
+      "kot_rycerz_giermek_pas": {
+       "oslon": 0,
+       "bryl": 13,
+       "zrodlo": "wojownik",
+       "spec": 13,
+       "jest": true,
+       "naKosci": 13
+      },
+      "kot_rycerz_giermek_helm": {
+       "oslon": 36,
+       "wlosyWidac": 0,
+       "bryl": 23,
+       "naKosci": 59,
+       "zrodlo": "wojownik",
+       "spec": 23,
+       "jest": true,
+       "uszyWidac": 0
+      }
+     },
+     "klasa": "Warrior",
+     "maxOdch": 6.760092946933582e-05,
+     "rasa": "Human"
+    }
+   }
+  },
+  "W6": {
+   "ok": true,
+   "opis": "Wojownik/Elf, zestaw podworkowy: 5 przedmiotów na kocie, 93 brył + 36 osłon uszu, na kościach, odchyłka 0.0001",
+   "dane": {
+    "atrybut": "rycerz_miecz,rycerz_tarcza,kot_rycerz_podworkowy_buty,kot_rycerz_podworkowy_helm,kot_rycerz_podworkowy_pas,kot_rycerz_podworkowy_rekawice,kot_rycerz_podworkowy_zbroja",
+    "kowal": [
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     }
+    ],
+    "kot": {
+     "kot": true,
+     "zle": [],
+     "przedmioty": {
+      "kot_rycerz_podworkowy_helm": {
+       "oslon": 36,
+       "wlosyWidac": 0,
+       "bryl": 25,
+       "naKosci": 61,
+       "zrodlo": "wojownik",
+       "spec": 25,
+       "jest": true,
+       "uszyWidac": 0
+      },
+      "kot_rycerz_podworkowy_zbroja": {
+       "oslon": 0,
+       "bryl": 18,
+       "zrodlo": "wojownik",
+       "spec": 18,
+       "jest": true,
+       "naKosci": 18
+      },
+      "kot_rycerz_podworkowy_buty": {
+       "oslon": 0,
+       "bryl": 15,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 15,
+       "jest": true,
+       "naKosci": 15
+      },
+      "kot_rycerz_podworkowy_pas": {
+       "oslon": 0,
+       "bryl": 16,
+       "zrodlo": "wojownik",
+       "spec": 16,
+       "jest": true,
+       "naKosci": 16
+      },
+      "kot_rycerz_podworkowy_rekawice": {
+       "oslon": 0,
+       "bryl": 19,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 19,
+       "jest": true,
+       "naKosci": 19
+      }
+     },
+     "klasa": "Warrior",
+     "maxOdch": 5.991142097627744e-05,
+     "rasa": "Elf"
+    }
+   }
+  },
+  "W7": {
+   "ok": true,
+   "opis": "Wojownik/Elf, zestaw targowy: 5 przedmiotów na kocie, 108 brył + 36 osłon uszu, na kościach, odchyłka 0.0001",
+   "dane": {
+    "atrybut": "rycerz_miecz,rycerz_tarcza,kot_rycerz_targowy_buty,kot_rycerz_targowy_helm,kot_rycerz_targowy_pas,kot_rycerz_targowy_rekawice,kot_rycerz_targowy_zbroja",
+    "kowal": [
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     }
+    ],
+    "kot": {
+     "kot": true,
+     "zle": [],
+     "przedmioty": {
+      "kot_rycerz_targowy_pas": {
+       "oslon": 0,
+       "bryl": 15,
+       "zrodlo": "wojownik",
+       "spec": 15,
+       "jest": true,
+       "naKosci": 15
+      },
+      "kot_rycerz_targowy_buty": {
+       "oslon": 0,
+       "bryl": 16,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 16,
+       "jest": true,
+       "naKosci": 16
+      },
+      "kot_rycerz_targowy_rekawice": {
+       "oslon": 0,
+       "bryl": 15,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 15,
+       "jest": true,
+       "naKosci": 15
+      },
+      "kot_rycerz_targowy_helm": {
+       "oslon": 36,
+       "wlosyWidac": 0,
+       "bryl": 30,
+       "naKosci": 66,
+       "zrodlo": "wojownik",
+       "spec": 30,
+       "jest": true,
+       "uszyWidac": 0
+      },
+      "kot_rycerz_targowy_zbroja": {
+       "oslon": 0,
+       "bryl": 32,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 32,
+       "jest": true,
+       "naKosci": 32
+      }
+     },
+     "klasa": "Warrior",
+     "maxOdch": 6.0766116803279147e-05,
+     "rasa": "Elf"
+    }
+   }
+  },
+  "W8": {
+   "ok": true,
+   "opis": "Wojownik/Elf, zestaw kuchenny: 5 przedmiotów na kocie, 86 brył + 36 osłon uszu, na kościach, odchyłka 0.0001",
+   "dane": {
+    "atrybut": "rycerz_miecz,rycerz_tarcza,kot_rycerz_kuchenny_buty,kot_rycerz_kuchenny_helm,kot_rycerz_kuchenny_pas,kot_rycerz_kuchenny_rekawice,kot_rycerz_kuchenny_zbroja",
+    "kowal": [
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     }
+    ],
+    "kot": {
+     "kot": true,
+     "zle": [],
+     "przedmioty": {
+      "kot_rycerz_kuchenny_buty": {
+       "oslon": 0,
+       "bryl": 14,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 14,
+       "jest": true,
+       "naKosci": 14
+      },
+      "kot_rycerz_kuchenny_zbroja": {
+       "oslon": 0,
+       "bryl": 15,
+       "zrodlo": "wojownik",
+       "spec": 15,
+       "jest": true,
+       "naKosci": 15
+      },
+      "kot_rycerz_kuchenny_helm": {
+       "oslon": 36,
+       "wlosyWidac": 0,
+       "bryl": 16,
+       "naKosci": 52,
+       "zrodlo": "wojownik",
+       "spec": 16,
+       "jest": true,
+       "uszyWidac": 0
+      },
+      "kot_rycerz_kuchenny_rekawice": {
+       "oslon": 0,
+       "bryl": 22,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 22,
+       "jest": true,
+       "naKosci": 22
+      },
+      "kot_rycerz_kuchenny_pas": {
+       "oslon": 0,
+       "bryl": 19,
+       "zrodlo": "wojownik",
+       "spec": 19,
+       "jest": true,
+       "naKosci": 19
+      }
+     },
+     "klasa": "Warrior",
+     "maxOdch": 5.974166197120212e-05,
+     "rasa": "Elf"
+    }
+   }
+  },
+  "W9": {
+   "ok": true,
+   "opis": "Wojownik/Elf, zestaw mleczarz: 5 przedmiotów na kocie, 84 brył + 36 osłon uszu, na kościach, odchyłka 0.0001",
+   "dane": {
+    "atrybut": "rycerz_miecz,rycerz_tarcza,kot_rycerz_mleczarz_buty,kot_rycerz_mleczarz_helm,kot_rycerz_mleczarz_pas,kot_rycerz_mleczarz_rekawice,kot_rycerz_mleczarz_zbroja",
+    "kowal": [
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     }
+    ],
+    "kot": {
+     "kot": true,
+     "zle": [],
+     "przedmioty": {
+      "kot_rycerz_mleczarz_pas": {
+       "oslon": 0,
+       "bryl": 12,
+       "zrodlo": "wojownik",
+       "spec": 12,
+       "jest": true,
+       "naKosci": 12
+      },
+      "kot_rycerz_mleczarz_rekawice": {
+       "oslon": 0,
+       "bryl": 12,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 12,
+       "jest": true,
+       "naKosci": 12
+      },
+      "kot_rycerz_mleczarz_buty": {
+       "oslon": 0,
+       "bryl": 12,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 12,
+       "jest": true,
+       "naKosci": 12
+      },
+      "kot_rycerz_mleczarz_zbroja": {
+       "oslon": 0,
+       "bryl": 33,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 33,
+       "jest": true,
+       "naKosci": 33
+      },
+      "kot_rycerz_mleczarz_helm": {
+       "oslon": 36,
+       "wlosyWidac": 0,
+       "bryl": 15,
+       "naKosci": 51,
+       "zrodlo": "wojownik",
+       "spec": 15,
+       "jest": true,
+       "uszyWidac": 0
+      }
+     },
+     "klasa": "Warrior",
+     "maxOdch": 6.047533679520711e-05,
+     "rasa": "Elf"
+    }
+   }
+  },
+  "W10": {
+   "ok": true,
+   "opis": "Wojownik/Elf, zestaw giermek: 5 przedmiotów na kocie, 104 brył + 36 osłon uszu, na kościach, odchyłka 0.0001",
+   "dane": {
+    "atrybut": "rycerz_miecz,rycerz_tarcza,kot_rycerz_giermek_buty,kot_rycerz_giermek_helm,kot_rycerz_giermek_pas,kot_rycerz_giermek_rekawice,kot_rycerz_giermek_zbroja",
+    "kowal": [
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     },
+     {
+      "ok": true,
+      "zalozony": true
+     }
+    ],
+    "kot": {
+     "kot": true,
+     "zle": [],
+     "przedmioty": {
+      "kot_rycerz_giermek_zbroja": {
+       "oslon": 0,
+       "bryl": 32,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 32,
+       "jest": true,
+       "naKosci": 32
+      },
+      "kot_rycerz_giermek_rekawice": {
+       "oslon": 0,
+       "bryl": 18,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 18,
+       "jest": true,
+       "naKosci": 18
+      },
+      "kot_rycerz_giermek_buty": {
+       "oslon": 0,
+       "bryl": 18,
+       "zakryteWidac": 0,
+       "zrodlo": "wojownik",
+       "spec": 18,
+       "jest": true,
+       "naKosci": 18
+      },
+      "kot_rycerz_giermek_pas": {
+       "oslon": 0,
+       "bryl": 13,
+       "zrodlo": "wojownik",
+       "spec": 13,
+       "jest": true,
+       "naKosci": 13
+      },
+      "kot_rycerz_giermek_helm": {
+       "oslon": 36,
+       "wlosyWidac": 0,
+       "bryl": 23,
+       "naKosci": 59,
+       "zrodlo": "wojownik",
+       "spec": 23,
+       "jest": true,
+       "uszyWidac": 0
+      }
+     },
+     "klasa": "Warrior",
+     "maxOdch": 5.871909161214717e-05,
+     "rasa": "Elf"
+    }
+   }
+  },
+  "N1": {
+   "ok": true,
+   "opis": "Scout/Elf, tropiciel_kaptur (poprawka): 15 brył, 36 osłon uszu, uszy/włosy schowane",
+   "dane": {
+    "kot": true,
+    "zle": [],
+    "przedmioty": {
+     "tropiciel_kaptur": {
+      "oslon": 36,
+      "wlosyWidac": 0,
+      "bryl": 15,
+      "naKosci": 51,
+      "zrodlo": "poprawka",
+      "spec": 15,
+      "jest": true,
+      "uszyWidac": 0
+     }
+    },
+    "klasa": "Scout",
+    "maxOdch": 4.7255027311621234e-05,
+    "rasa": "Elf"
+   }
+  },
+  "N2": {
+   "ok": true,
+   "opis": "Scout/Goblin, zwiad_opaska_z_lopianu (poprawka): 8 brył, 0 osłon uszu, uszy/włosy schowane",
+   "dane": {
+    "kot": true,
+    "zle": [],
+    "przedmioty": {
+     "zwiad_opaska_z_lopianu": {
+      "oslon": 0,
+      "bryl": 8,
+      "zrodlo": "poprawka",
+      "spec": 8,
+      "jest": true,
+      "naKosci": 8
+     }
+    },
+    "klasa": "Scout",
+    "maxOdch": 4.933154923492111e-05,
+    "rasa": "Goblin"
+   }
+  },
+  "N3": {
+   "ok": true,
+   "opis": "Scout/Human, zwiad_kaptur_z_worka (poprawka): 17 brył, 36 osłon uszu, uszy/włosy schowane",
+   "dane": {
+    "kot": true,
+    "zle": [],
+    "przedmioty": {
+     "zwiad_kaptur_z_worka": {
+      "oslon": 36,
+      "wlosyWidac": 0,
+      "bryl": 17,
+      "naKosci": 53,
+      "zrodlo": "poprawka",
+      "spec": 17,
+      "jest": true,
+      "uszyWidac": 0
+     }
+    },
+    "klasa": "Scout",
+    "maxOdch": 5.543841689359397e-05,
+    "rasa": "Human"
+   }
+  },
+  "N4": {
+   "ok": true,
+   "opis": "Mage/Elf, mag_turban_z_recznika (StrojeKota): 7 brył, 36 osłon uszu, uszy/włosy schowane",
+   "dane": {
+    "kot": true,
+    "zle": [],
+    "przedmioty": {
+     "mag_turban_z_recznika": {
+      "oslon": 36,
+      "wlosyWidac": 0,
+      "bryl": 7,
+      "naKosci": 43,
+      "zrodlo": "StrojeKota",
+      "spec": 7,
+      "jest": true,
+      "uszyWidac": 0
+     }
+    },
+    "klasa": "Mage",
+    "maxOdch": 5.146611147210933e-05,
+    "rasa": "Elf"
+   }
+  },
+  "K1": {
+   "ok": true,
+   "opis": "konsola: bez błędów naszych skryptów",
+   "dane": []
+  }
+ },
+ "wynik": "OK"
+}

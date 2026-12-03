@@ -8,6 +8,7 @@ ikony_pula_wojownika.json (D-207 etap 3, część 2). Status: propozycja (nazwy 
     python -B swiat/postacie/pula_wojownika_ikony.py wgraj --sucho   # co zostałoby wgrane (nic nie wysyła)
     python -B swiat/postacie/pula_wojownika_ikony.py wgraj           # wgrywa TYLKO ikony bez numeru obrazu albo zmienione
     python -B swiat/postacie/pula_wojownika_ikony.py moderacja       # odświeża stan moderacji
+    … --rzeczy helm[,buty]   # obrob / stan / wgraj tylko dla tych rzeczy (3.12.2026: nowe ikony samych hełmów)
 
 Źródło: ikony przedmiotów renderowane przez przebuduj.py pula_wojownika_<zestaw> (512 px, przezroczyste tło,
 komiksowy obrys): wynik/pula_wojownika_<zestaw>/ekwipunek/ikony/kot_rycerz_<zestaw>_<rzecz>_ikona.png. Obróbka jak
@@ -41,6 +42,7 @@ ZESTAWY = ("podworkowy", "targowy", "kuchenny", "mleczarz", "giermek")
 RZECZY = (("helm", "Helm"), ("zbroja", "Klata"), ("rekawice", "Rekawice"), ("pas", "Pas"), ("buty", "Buty"),
           ("miecz", "Bron"))
 ZGODA = "Karol 2026-11-29 (tekstury i ikony do gry bez pytania) i 2026-12-02 („Tak, proszę zrób to”)"
+TYLKO = None            # --rzeczy: zbiór rzeczy (helm, zbroja, …), które obrabiamy i wgrywamy; None = wszystkie
 
 
 def ikony():
@@ -48,6 +50,8 @@ def ikony():
     wynik = []
     for n, z in enumerate(ZESTAWY, 1):
         for rzecz, slot in RZECZY:
+            if TYLKO is not None and rzecz not in TYLKO:
+                continue
             pid = "kot_rycerz_%s_%s" % (z, rzecz)
             klucz = "Zestaw_Wojownik%d_%s" % (n, slot)
             render = os.path.join(TU, "wynik", "pula_wojownika_" + z, "ekwipunek", "ikony", pid + "_ikona.png")
@@ -120,6 +124,19 @@ def cmd_wgraj(a):
         print("do wgrania: %d %s" % (len(lista), ", ".join(lista)))
         print("sucho: nic nie wysłano (Studio nieużywane)")
         return
+    # nowa wersja pliku po wgraniu (3.12.2026: hełmy przerobione): stary obraz idzie do historii „poprzednie”, a nowy
+    # dostaje numer obrazu jak przy pierwszym wgraniu (IB.cmd_wgraj pyta o obraz tylko wpisy bez pola „obraz”)
+    for pid, *_ in ikony():
+        e = d["ikony"][pid]
+        if e.get("obraz") and e.get("wgrany_sha256") != e["sha256"]:
+            nowy_decal = e.get("operacja_sha256") == e["sha256"]       # nowa wersja już wysłana, decal jest nowy
+            stary = {k: e[k] for k in ("obraz", "wgrany_sha256", "moderacja") if e.get(k)}
+            if not nowy_decal and e.get("decal"):
+                stary["decal"] = e["decal"]
+            e.setdefault("poprzednie", []).append(stary)
+            for k in ("obraz", "moderacja", "moderacja_sprawdzona", "uzycie_gry") + (
+                    () if nowy_decal else ("decal", "moderacja_decal")):
+                e.pop(k, None)
     zapisz(d)
     stare = (IB.JSON, IB.IKONY, IB.POCZEKALNIA, IB.ZGODA, IB.wczytaj, IB.zapisz, IB.uzupelnij, IB.cmd_luau)
     try:
@@ -157,7 +174,14 @@ def main():
     ap.add_argument("polecenie", choices=["obrob", "stan", "wgraj", "moderacja"])
     ap.add_argument("--sucho", action="store_true")
     ap.add_argument("--studio", default=None)
+    ap.add_argument("--rzeczy", default=None, help="np. helm albo helm,buty — tylko te ikony")
     a = ap.parse_args()
+    global TYLKO
+    if a.rzeczy:
+        TYLKO = set(a.rzeczy.split(","))
+        nie = TYLKO - {r for r, _s in RZECZY}
+        if nie:
+            raise SystemExit("nieznane rzeczy: %s" % ", ".join(sorted(nie)))
     {"obrob": cmd_obrob, "stan": cmd_stan, "wgraj": cmd_wgraj, "moderacja": cmd_moderacja}[a.polecenie](a)
 
 

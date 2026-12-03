@@ -352,8 +352,8 @@
       "od_klatki": 30,
       "do_klatki": 38,
       "pos": [
-       0.5745,
-       0.6024,
+       0.5602,
+       0.6695,
        0.183
       ],
       "rot": [
@@ -364,11 +364,11 @@
      },
      "fbx": "wynik/pula_wojownika_giermek/przedmioty/kot_rycerz_giermek_helm.fbx",
      "glb": "wynik/pula_wojownika_giermek/przedmioty/kot_rycerz_giermek_helm.glb",
-     "trojkaty": 744,
+     "trojkaty": 2904,
      "attachment_pos": [
       0.0,
-      -0.393,
-      0.001
+      -0.356,
+      0.044
      ]
     }
    ],
