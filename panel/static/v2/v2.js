@@ -33,6 +33,7 @@ const stan = { d: null, m: null, gra: "wszystkie", otwarty: null, sprawa: 0, lic
   scena: { jest: null, wersja: 0, moja: 0, zapisy: null, obce: null }, zdanie: null, zdanieCzekam: null,
   rozmowa: null, pokoj: null, glos: "", glosy: null,
   przew: { dostepny: false, powod: "", agent: "", ty: "", wyciszony: false },
+  medium: 0, mediumDla: null,                                    // który obraz albo film bieżącej sprawy jest na karcie
   nakladka: { raporty: {}, pytania: {} } };                       // w chmurze: sprawy już tam rozstrzygnięte, których panel jeszcze nie odebrał
 const $ = (id) => document.getElementById(id);
 const plansza = $("plansza"), widok = $("widok"), przewijak = $("przewijak"), szczegol = $("szczegol"), mapka = $("mapka");
@@ -141,6 +142,8 @@ function zbuduj(d) {
   const obrazRaportu = (r) => (r.zrzuty && r.zrzuty.length ? plik("/api/raporty/" + enc(r.id) + "/plik/" + enc(r.zrzuty[0])) : null);
   let sprawy = wszystkieRaporty.filter((r) => r.status === "czeka" && !stan.nakladka.raporty[r.id]).map((r) => ({
     typ: "raport", id: r.id, dzial: Date.now() - Date.parse(r.czas) > STARE_RAPORTY_MS ? "Starsze raporty" : "Raporty", tytul: r.tytul, pytanie: r.pytanie || "", opis: czysty(r.opis_md), czas: r.czas, autor: r.kto, obraz: obrazRaportu(r), osoba: "raporty",
+    media: (r.filmy || []).map((n) => ({ film: true, adres: plik("/api/raporty/" + enc(r.id) + "/plik/" + enc(n)) }))
+      .concat((r.zrzuty || []).map((n) => ({ film: false, adres: plik("/api/raporty/" + enc(r.id) + "/plik/" + enc(n)) }))),
   })).concat(pytania.map((q) => ({
     typ: "pytanie", id: "p" + q.nr, nr: q.nr, dzial: dzialPytania(q), tytul: bezImienia(q.tytul), opis: czysty(q.tresc_md), osoba: ktoOdpowiada(q.tytul), obraz: null,
   })));
@@ -312,7 +315,7 @@ const POKOJ = {
       const raport = s.typ === "raport";
       karta = '<div class="karta-sprawy" style="--k:' + (KOLOR_DZIALU[s.dzial] || "var(--fiolet)") + '">' +
         '<button type="button" class="strzalka" data-krok="-1" aria-label="Poprzednia sprawa">' + ik("wstecz") + "</button>" +
-        (s.obraz ? '<button type="button" class="miniatura" data-powieksz aria-label="Powiększ obraz"><img src="' + e(s.obraz) + '" alt=""></button>' : "") +
+        miniatura(s) +
         '<div class="ks-tresc"><span class="mono wersaliki">' + (raport ? "raport" : "pytanie") + " · " + (stan.sprawa + 1) + " z " + n + "</span><strong>" + e(s.tytul) + "</strong>" +
         (raport && s.pytanie ? "<small>" + e(s.pytanie) + "</small>" : "") +
         '<textarea class="pole-odp niskie" id="odp-tekst" rows="1" placeholder="' + (raport ? "Co poprawić?" : "Twoja odpowiedź") + '"' + (raport ? " hidden" : "") + (BEZ_ZAPISU ? " disabled" : "") + "></textarea></div>" +
@@ -729,11 +732,36 @@ async function chmura(sciezka, cialo) {                         // cialo: brak =
 }
 const ja = () => (CHMURA && ktoWChmurze()) || (stan.m && stan.m.ja && stan.m.ja.kto) || "Ty";
 const dzienSlowami = (d) => DNI_PELNE[d.getDay()] + " " + d.getDate() + " " + MIESIACE[d.getMonth()];
+function trescMedium(s) {                                       // bieżący obraz albo film sprawy (film, jeśli jest, idzie pierwszy)
+  const lista = s.media || [], nr = Math.min(stan.medium, lista.length - 1), m = lista[nr];
+  if (!m) return "";
+  return (m.film ? '<video src="' + e(m.adres) + '" muted loop autoplay playsinline></video><i></i>' : '<img src="' + e(m.adres) + '" alt="">') +
+    (lista.length > 1 ? "<b>" + (nr + 1) + " / " + lista.length + "</b>" : "");
+}
+function miniatura(s) {
+  if (stan.mediumDla !== s.id) { stan.mediumDla = s.id; stan.medium = 0; }
+  return (s.media || []).length ? '<button type="button" class="miniatura" data-powieksz aria-label="Powiększ obraz">' + trescMedium(s) + "</button>" : "";
+}
+function pokazMedium(i) {                                       // i: numer od 0 — pokazuje na całym ekranie; poza zakresem zamyka powiększenie
+  const s = stan.m.sprawy[stan.sprawa], lista = (s && s.media) || [], k = szczegol.querySelector(".miniatura");
+  if (!k || i < 0 || i >= lista.length) {
+    document.body.classList.remove("obraz-duzy");
+    stan.medium = 0;
+    if (k && s) k.innerHTML = trescMedium(s);
+    return false;
+  }
+  stan.medium = i;
+  k.innerHTML = trescMedium(s);
+  document.body.classList.add("obraz-duzy");
+  const film = k.querySelector("video");
+  if (film) { film.controls = true; film.muted = false; film.play().catch(() => { film.muted = true; film.play().catch(() => {}); }); }
+  return true;
+}
 function trescSprawy(i) {
   const m = stan.m, s = m.sprawy[i];
   if (!s) return "Kolejka spraw jest pusta.";
   return JSON.stringify({ numer: i + 1, wszystkich: m.sprawy.length, rodzaj: s.typ === "raport" ? "raport do akceptacji" : "pytanie otwarte", dzial: s.dzial,
-    tytul: s.tytul, pytanie: s.pytanie || "", opis: skroc(s.opis, 700), dla_kogo: NAZWA_OSOBY[s.osoba] || "", ma_obraz: !!s.obraz, autor: s.autor || "" });
+    tytul: s.tytul, pytanie: s.pytanie || "", opis: skroc(s.opis, 700), dla_kogo: NAZWA_OSOBY[s.osoba] || "", obrazow: (s.media || []).filter((x) => !x.film).length, filmow: (s.media || []).filter((x) => x.film).length, autor: s.autor || "" });
 }
 function trescPokoju(id) {
   const m = stan.m;
@@ -791,6 +819,15 @@ const NARZEDZIA = {
     if (stan.scena.obce) return "Druga osoba właśnie zapisuje tę sprawę.";
     zaplanuj("Odpowiedź: „" + skroc(tekst, 160) + "”", () => zapiszOdpowiedz(tekst, s));
     return "Zaplanowane: odpowiedź na pytanie „" + skroc(s.tytul, 80) + "”. Zapis za 6 sekund z podpisem: " + ja() + ". Powiedz to jednym zdaniem i przejdź dalej narzędziem nastepna_sprawa.";
+  },
+  pokaz_obraz: (a) => {
+    const s = stan.m.sprawy[stan.sprawa], lista = (s && s.media) || [], n = parseInt(a.numer, 10) || 0;
+    if (!lista.length) return "Ta sprawa nie ma obrazów ani filmu.";
+    if (n <= 0) { pokazMedium(-1); return "Zamknąłem powiększenie."; }
+    if (n > lista.length) return "Ta sprawa ma tylko " + lista.length + " (obrazy i filmy razem).";
+    if (stan.otwarty !== "sesja") return "Najpierw pokaż sprawę (pokaz_sprawe), potem obraz.";
+    pokazMedium(n - 1);
+    return "Na całym ekranie jest teraz " + (lista[n - 1].film ? "film" : "obraz") + " " + n + " z " + lista.length + ".";
   },
   cofnij_zapis: () => { if (!stan.czeka) return "Nic się teraz nie zapisuje."; cofnij(false); return "Cofnięte — nic nie zostało zapisane."; },
 };
@@ -1017,7 +1054,7 @@ szczegol.addEventListener("click", (ev) => {
   else if (ev.target.closest("[data-proba-glosu]")) mow("Cześć, tu agent panelu. Tak brzmi ten głos.");
   else if (ev.target.closest("[data-rozmowa]")) rozmowaAkcja(ev.target.closest("[data-rozmowa]").dataset.rozmowa);
   else if (ev.target.closest("[data-odpowiedz]")) zapiszOdpowiedz(($("odp-tekst") || {}).value);
-  else if (ev.target.closest("[data-powieksz]")) document.body.classList.toggle("obraz-duzy");
+  else if (ev.target.closest("[data-powieksz]")) pokazMedium(document.body.classList.contains("obraz-duzy") ? stan.medium + 1 : stan.medium);   // kolejne kliknięcia: następny obraz, po ostatnim zamknij
   else if (ev.target.closest("[data-popraw]")) {                // pierwsze kliknięcie odsłania pole „co poprawić”, drugie zapisuje
     const pole = $("odp-tekst"), guzik = ev.target.closest("[data-popraw]");
     if (pole && pole.hidden) { pole.hidden = false; pole.focus(); guzik.textContent = "Wyślij do poprawy"; } else decyzja("do_poprawy");

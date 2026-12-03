@@ -126,7 +126,11 @@ class TestPrzewodnik(unittest.TestCase):
         u_agenta = {t["name"] for t in agent["prompt"]["tools"] if t["type"] == "client"}
         self.assertEqual(u_agenta, w_ekranie)
         for t in agent["prompt"]["tools"]:
-            self.assertTrue(t.get("expects_response"), t["name"])
+            if t["type"] == "client":
+                self.assertTrue(t.get("expects_response"), t["name"])
+        systemowe = {t["name"] for t in agent["prompt"]["tools"] if t["type"] == "system"}
+        self.assertIn("skip_turn", systemowe, "przewodnik ma umieć milczeć, gdy ludzie rozmawiają między sobą")
+        self.assertNotIn("built_in_tools", agent["prompt"], "usługa pomija wbudowane narzędzia podane poza listą tools")
         for zmienna in re.findall(r"\{\{([a-z_]+)\}\}", agent["first_message"] + agent["prompt"]["prompt"]):
             self.assertIn(zmienna, agent["dynamic_variables"]["dynamic_variable_placeholders"])
             self.assertIn(zmienna + ":", ekran, "ekran nie podaje zmiennej " + zmienna)

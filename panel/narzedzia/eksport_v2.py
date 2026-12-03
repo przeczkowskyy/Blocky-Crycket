@@ -76,12 +76,16 @@ def eksportuj(folder, pelne=None, chmura=False):
                 raporty = (json.load(f) or {}).get("raporty") or []
             raporty.sort(key=lambda r: r.get("czas") or "", reverse=True)
             for i, r in enumerate(raporty):
-                if not r.get("zrzuty") or not (r.get("status") == "czeka" or i < ILE_NAJNOWSZYCH):
+                czeka = r.get("status") == "czeka"
+                if not (czeka or i < ILE_NAJNOWSZYCH):
                     continue
-                wzgl = os.path.join("api", "raporty", enc(r["id"]), "plik", enc(r["zrzuty"][0]))
-                if os.path.isfile(os.path.join(pelne, wzgl)):
-                    _kopiuj(os.path.join(pelne, wzgl), os.path.join(folder, wzgl))
-                    zrzuty += 1
+                # sprawa czekająca na decyzję: wszystkie zrzuty i filmy (ekran pokazuje je w karcie); pozostałe: pierwszy zrzut
+                nazwy = list(r.get("zrzuty") or []) + list(r.get("filmy") or []) if czeka else list(r.get("zrzuty") or [])[:1]
+                for nazwa in nazwy:
+                    wzgl = os.path.join("api", "raporty", enc(r["id"]), "plik", enc(nazwa))
+                    if os.path.isfile(os.path.join(pelne, wzgl)):
+                        _kopiuj(os.path.join(pelne, wzgl), os.path.join(folder, wzgl))
+                        zrzuty += 1
         pliki, bajty = 0, 0
         for korzen, _, nazwy in os.walk(folder):
             for n in nazwy:
