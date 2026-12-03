@@ -244,6 +244,43 @@ def rendery_kota(z, prz, tmp, ujecia=UJECIA_KOTA):
     return [k["wyj"] for k in koty]
 
 
+def film(zestaw_id, tmp, rasa="czlowiek", kadr="bohater", rozmiar=640, fps=30):
+    """Krótki film z Blendera: kot w całej zbroi — spoczynek, chód, atak. Części Swiec_* pulsują, między zaczepami
+    Efekt_Luk* migają łuki (podgląd tego, co w grze robi klient efektów; cząsteczki i obwódka są tylko w Roblox)."""
+    import subprocess
+    z = opis_zestawu(zestaw_id)
+    prz = [_uzupelnij(p) for p in z["przedmioty"]]
+    zbroje = [{"glb": os.path.join(WYNIK, p["id"] + ".glb"), "siatki": p["siatki"]} for p in prz]
+    p, pak = _kot(rasa, z, tmp)
+    dl = {k.nazwa: k.dlugosc for k in p.klipy}
+    krok = 30.0 / fps
+    sek = [["idle", 0, min(dl["idle"], 44), krok], ["chod", 0, dl["chod"], krok], ["chod", krok, dl["chod"], krok],
+           ["atak", 0, dl["atak"], krok], ["idle", 0, 10, krok], ["atak", 0, dl["atak"], krok],
+           ["idle", 0, min(dl["idle"], 30), krok]]
+    luki = []
+    for q in prz:
+        zacz = (q.get("efekty") or {}).get("zaczepy") or {}
+        glowna = q.get("glowna") or next(n for n, o in q["siatki"].items() if not o.get("neon"))
+        i = 0
+        while "Efekt_Luk%d" % i in zacz and "Efekt_Luk%d" % (i + 1) in zacz:
+            a, b = zacz["Efekt_Luk%d" % i]["pos"], zacz["Efekt_Luk%d" % (i + 1)]["pos"]
+            dlug = sum((a[j] - b[j]) ** 2 for j in range(3)) ** 0.5
+            luki.append({"kosc": q["siatki"][glowna]["kosc"], "p0": a, "p1": b, "rozrzut": min(0.22, 0.11 * dlug)})
+            i += 2
+    klatki = os.path.join(tmp, "film_%s_%s" % (zestaw_id, kadr))
+    os.makedirs(klatki, exist_ok=True)
+    _blender({"wyj": WYNIK, "tmp": tmp, "filmy": [{
+        "plik_pakietu": pak, "id_modelu": p.id, "zbroje": zbroje, "tmp": tmp, "wyj": klatki, "sekwencja": sek,
+        "luki": luki, "kierunek": KADRY[kadr], "rozmiar": rozmiar, "fps": fps, "margines": 1.16}]}, tmp)
+    wyj = os.path.join(WYNIK, "%s_film_%s.mp4" % (zestaw_id, kadr))
+    import imageio_ffmpeg
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-framerate", str(fps), "-i",
+                    os.path.join(klatki, "klatka_%04d.jpg"), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "21",
+                    "-movflags", "+faststart", wyj], check=True)
+    print("film:", wyj, "%.1f MB" % (os.path.getsize(wyj) / 1e6))
+    return wyj
+
+
 # =========================================================================== kontrola przenikania (numpy)
 def _siatki(prz):
     with open(os.path.join(WYNIK, prz["id"] + "_siatki.json"), encoding="utf-8") as f:
@@ -549,6 +586,10 @@ def main(argv):
                 kontr = json.load(f)
         if co in ("plansza", "wszystko"):
             plansza(zestaw, kontr)
+        if co == "film":
+            kadry = [a.split("=", 1)[1] for a in argv if a.startswith("--kadr=")] or ["bohater"]
+            for kadr in kadry:
+                film(zestaw, tmp, kadr=kadr)
 
 
 def _dolacz():

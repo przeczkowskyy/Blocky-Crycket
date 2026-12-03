@@ -1725,7 +1725,7 @@ Szczegóły: serwer kuźni przyjmie dodatkowy argument przy „ulepsz”, gdy pr
 ## 165. Zbroje gładkie: czy styl pilota Smoczego Rycerza przyjmujemy?
 - Pilot: pełna zbroja Unique Wojownika z gładkich siatek, plansza `swiat/postacie/wynik/zbroje_gladkie/unique_smok_plansza.jpg`.
 - Do wyboru: (a) przyjmujemy styl, reszta zbroi tą metodą; (b) poprawki do pilota — jakie; (c) inna metoda.
-- Osobno: hełm jest pudełkowaty, bo głowa kota to sześcian — zostawić, czy zaokrąglić kosztem większego hełmu?
+- Wersja 2 (3.12 w nocy, po uwadze Pawła): hełm zaokrąglony i większy, z pyskiem i płytami karku; są też dwa filmy z animacjami w raporcie panelu.
 Gra: bc
 
 Szczegóły: zbroje były dotąd z klocków; nowy tor opisuje wpis w [[Dziennik zmian]] z 3.12 w nocy. Kirys, rękawice i buty chowają klocki ciała, które zastępują (pole „zakrywa”). Osłony uszu robi gra z uszu rasy, jak przy innych hełmach. Zdanie agenta Pawła (D-114): (a), z jedną uwagą — przed serią zmierzyć odstęp zbroi od Miecza Gromu i tarczy w klipach walki.

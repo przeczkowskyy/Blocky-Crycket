@@ -50,74 +50,80 @@ def _efekty(id_, nazwa, zaczepy, czesci, efekty):
 # =========================================================================== hełm: głowa smoka, twarz w paszczy
 def helm():
     S, SO = "Helm", "Swiec_Oczy"
-    cz = []
-    # tylna skorupa: kark i boki głowy; przód chowa się w głowie (z do +0,47 < 0,77) — twarz zostaje odsłonięta
-    # (cztery zachodzące płyty karku, każda rozszerza się ku dołowi — jak łuska na szyi smoka)
-    plyty = [(2.00, 1.01, 0.69), (2.02, 1.04, 0.72), (2.075, 1.033, 0.715), (2.29, 1.005, 0.695),
-             (2.295, 1.04, 0.72), (2.35, 1.033, 0.715), (2.57, 1.005, 0.695),
-             (2.575, 1.04, 0.72), (2.63, 1.033, 0.715), (2.85, 1.005, 0.695),
-             (2.855, 1.04, 0.72), (2.91, 1.033, 0.715), (3.16, 1.02, 0.705)]
-    cz.append(loft(S, [(0, y, -0.20) for y, _a, _b in plyty], [a for _y, a, _b in plyty],
-                   [b for _y, _a, b in plyty], "l", n=4.5, segm=28, kopula=0.06, bez_decymacji=True,
-                   tony=[{"y": [2.295, 2.35], "ton": "lj"}, {"y": [2.575, 2.63], "ton": "lj"},
-                         {"y": [2.855, 2.91], "ton": "lj"}, {"ny": [-1.0, -0.5], "ton": "c"},
-                         {"y": [1.9, 2.075], "ton": "z"}, {"kat": [197, 216], "ton": "z"},
-                         {"kat": [324, 343], "ton": "z"}]))
-    # czaszka nad czołem: okrywa wierzch głowy, dolna krawędź tuż nad oczami kota
-    cz.append(loft(S, [(0, 3.10, 0.0), (0, 3.26, 0.0), (0, 3.43, 0.0), (0, 3.55, -0.02)],
-                   [1.035, 1.04, 1.035, 0.91], [0.935, 0.94, 0.935, 0.81], "l", n=4.5, segm=28, kopula=0.3, ile=8,
-                   bez_decymacji=True,
-                   tony=[{"ny": [0.55, 1.0], "ton": "lj"}, {"y": [2.9, 3.135], "kat": [205, 335], "ton": "z"}]))
-    # górna szczęka (pysk) nad czołem, lekko uniesiona
-    cz.append(loft(S, [(0, 3.27, 0.55), (0, 3.30, 0.95), (0, 3.33, 1.25), (0, 3.36, 1.45)],
-                   [0.64, 0.56, 0.47, 0.36], [0.25, 0.22, 0.19, 0.15], "l", n=2.6, segm=20, kopula=0.55, ile=7,
-                   tony=[{"ny": [0.5, 1.0], "ton": "lj"}, {"ny": [-1.0, -0.5], "ton": "c"}]))
+    N = 2.8          # zaokrąglony przekrój (wersja 2, Paweł 3.12: „ulepszmy go jak najbardziej”): pudełko głowy mieści
+    cz = []          # się w nim dzięki większym półosiom (róg głowy 0,87 × 0,77)
+    # tylna skorupa czaszki: kark i boki głowy z trzech zachodzących płyt (każda lekko rozchylona u dołu, jasny rant);
+    # przód chowa się w głowie (z do +0,74 < 0,77) — twarz odsłonięta, z boku widać tylko wąski pasek policzka
+    plyty = [(2.00, 1.175, 0.865), (2.03, 1.19, 0.875), (2.10, 1.185, 0.872), (2.36, 1.16, 0.855),
+             (2.365, 1.19, 0.875), (2.42, 1.185, 0.872), (2.68, 1.16, 0.855),
+             (2.685, 1.19, 0.875), (2.74, 1.185, 0.872), (3.00, 1.16, 0.855),
+             (3.005, 1.185, 0.872), (3.06, 1.18, 0.87), (3.22, 1.165, 0.86)]
+    cz.append(loft(S, [(0, y, -0.135) for y, _a, _b in plyty], [a for _y, a, _b in plyty],
+                   [b for _y, _a, b in plyty], "l", n=N, segm=32, kopula=0.06, bez_decymacji=True,
+                   tony=[{"y": [2.365, 2.42], "ton": "lj"}, {"y": [2.685, 2.74], "ton": "lj"},
+                         {"y": [3.005, 3.06], "ton": "lj"}, {"ny": [-1.0, -0.5], "ton": "c"},
+                         {"y": [1.9, 2.1], "ton": "z"}, {"kat": [198, 219], "ton": "z"},
+                         {"kat": [321, 342], "ton": "z"}]))
+    # sklepienie czaszki: okrywa wierzch głowy, okap tuż nad oczami kota, łagodna kopuła zamiast płaskiego wieka
+    ky = [3.06, 3.20, 3.37, 3.52, 3.64, 3.72]
+    ka = [1.15, 1.175, 1.17, 1.09, 0.96, 0.76]
+    kb = [1.03, 1.055, 1.05, 0.97, 0.85, 0.66]
+    cz.append(loft(S, [(0, y, -0.02) for y in ky], ka, kb, "l", n=N, segm=32, konce=("plaski", "kopula"),
+                   kopula=0.45, ile=12, bez_decymacji=True,
+                   tony=[{"ny": [0.55, 1.0], "ton": "lj"}, {"y": [2.9, 3.115], "kat": [205, 335], "ton": "z"}]))
+    # pysk (górna szczęka): masywny, zwęża się ku nozdrzom; spód tuż nad oczami kota
+    cz.append(loft(S, [(0, 3.38, 0.45), (0, 3.36, 0.95), (0, 3.32, 1.30), (0, 3.29, 1.60), (0, 3.28, 1.82)],
+                   [0.95, 0.80, 0.62, 0.50, 0.40], [0.33, 0.31, 0.26, 0.22, 0.17], "l", n=2.6, segm=24, kopula=0.6,
+                   ile=10, tony=[{"ny": [0.5, 1.0], "ton": "lj"}, {"ny": [-1.0, -0.45], "ton": "c"}]))
+    cz.append(kula(S, (0, 3.39, 1.76), 0.2, "l", skala=(1.75, 0.82, 1.0), segm=12, n=6,          # nos
+                   tony=[{"ny": [0.4, 1.0], "ton": "lj"}]))
     for zn in (1, -1):
-        cz.append(kula(S, (0.16 * zn, 3.505, 1.36), 0.066, "ld", skala=(1.0, 0.8, 1.2), segm=8, n=5))     # nozdrza
-    # łuki brwiowe (złoto) nad oczami smoka
-    cz += obie(loft(S, [(0.42, 3.445, 0.97), (0.72, 3.50, 0.955), (0.99, 3.475, 0.72), (1.055, 3.39, 0.38)],
-                    0.062, 0.055, "z", segm=8, szer=(0, 1, 0), kopula=0.8, ile=7))
-    # oczy smoka: świecą
-    cz.append(kula(SO, (0.72, 3.255, 0.925), 0.14, "n", skala=(1.0, 0.56, 0.42), rot=(0, 0, 16), segm=12, n=6))
-    cz.append(kula(SO, (-0.72, 3.255, 0.925), 0.14, "n", skala=(1.0, 0.56, 0.42), rot=(0, 0, -16), segm=12, n=6))
-    # dolna szczęka pod pyszczkiem kota
-    cz.append(loft(S, [(0, 2.00, 0.10), (0, 1.99, 0.60), (0, 1.975, 1.00), (0, 1.965, 1.28)],
-                   [0.98, 0.92, 0.68, 0.42], [0.10, 0.10, 0.09, 0.075], "l", n=2.5, segm=20, kopula=0.5, ile=7,
-                   tony=[{"ny": [-0.35, 0.35], "ton": "z"}, {"ny": [0.35, 1.0], "ton": "c"}]))
-    # kły: górne zwisają z pyska, dolne stoją na szczęce
-    for x, z, y, dl, r in ((0.52, 0.98, 3.07, 0.11, 0.05), (0.43, 1.14, 3.10, 0.11, 0.048),
-                           (0.34, 1.30, 3.14, 0.12, 0.048), (0.24, 1.45, 3.18, 0.23, 0.06),
-                           (0.08, 1.52, 3.22, 0.10, 0.042)):
-        cz += obie(stozek(S, (x, y + 0.04, z), (x, y - dl, z + 0.02), r, "k"))
-    for x, z, dl, r in ((0.52, 1.00, 0.25, 0.066), (0.33, 1.22, 0.16, 0.05), (0.70, 0.84, 0.15, 0.05),
-                        (0.12, 1.31, 0.13, 0.044)):
+        cz.append(kula(S, (0.2 * zn, 3.47, 1.86), 0.07, "c", skala=(1.0, 0.8, 1.1), segm=8, n=5))        # nozdrza
+    # łuki brwiowe: ciężkie, opadają ku nosowi (gniewne spojrzenie)
+    cz += obie(loft(S, [(0.30, 3.50, 1.16), (0.66, 3.59, 1.10), (0.98, 3.58, 0.86), (1.13, 3.47, 0.45)],
+                    [0.085, 0.10, 0.095, 0.07], [0.07, 0.085, 0.08, 0.06], "lj", segm=8, szer=(0, 1, 0), kopula=0.8,
+                    ile=8))
+    # oczy smoka: świecące migdały na narożniku pyska, widoczne z przodu i z boku
+    cz += obie(kula(SO, (0.80, 3.36, 1.01), 0.185, "n", skala=(1.0, 0.5, 0.42), rot=(0, 40, 14), segm=12, n=6))
+    # dolna szczęka pod pyszczkiem kota, ze złotym rantem
+    cz.append(loft(S, [(0, 1.99, 0.05), (0, 1.985, 0.60), (0, 1.975, 1.05), (0, 1.98, 1.36), (0, 2.0, 1.54)],
+                   [1.03, 0.97, 0.76, 0.56, 0.38], [0.10, 0.10, 0.10, 0.09, 0.075], "l", n=2.6, segm=24, kopula=0.5,
+                   ile=9, tony=[{"ny": [-0.4, 0.4], "ton": "z"}, {"ny": [0.4, 1.0], "ton": "c"}]))
+    # kły: górne zwisają spod pyska (krótkie nad oczami kota, kieł na przedzie), dolne stoją na szczęce
+    for x, z, dl, r in ((0.60, 0.98, 0.09, 0.05), (0.50, 1.22, 0.10, 0.05), (0.39, 1.50, 0.20, 0.064),
+                        (0.26, 1.72, 0.11, 0.046), (0.09, 1.86, 0.09, 0.04)):
+        cz += obie(stozek(S, (x, 3.12, z), (x, 3.06 - dl, z + 0.02), r, "k"))
+    for x, z, dl, r in ((0.72, 0.86, 0.14, 0.05), (0.55, 1.04, 0.26, 0.068), (0.37, 1.26, 0.16, 0.05),
+                        (0.22, 1.42, 0.13, 0.046), (0.08, 1.50, 0.10, 0.04)):
         cz += obie(stozek(S, (x, 2.02, z), (x * 0.97, 2.05 + dl, z - 0.01), r, "k"))
-    # rogi: duże z tyłu głowy (za uszami), małe na policzkach; złota nasada i końcówka
+    # rogi: duże z tyłu głowy (za uszami), mniejsze na skroniach; złota nasada i jasna końcówka
     rog = [{"t": [0.0, 0.13], "ton": "z"}, {"t": [0.13, 0.19], "ton": "zd"}, {"t": [0.74, 1.0], "ton": "zj"}]
-    cz += obie(loft(S, [(0.42, 3.40, -0.60), (0.60, 3.74, -0.92), (0.76, 4.02, -1.32), (0.86, 4.18, -1.72)],
-                    [0.17, 0.14, 0.09, 0.02], [0.17, 0.14, 0.09, 0.02], "k", segm=10, konce=("kopula", "szpic"),
+    cz += obie(loft(S, [(0.46, 3.44, -0.56), (0.64, 3.80, -0.92), (0.81, 4.09, -1.36), (0.93, 4.26, -1.82)],
+                    [0.195, 0.16, 0.10, 0.02], [0.195, 0.16, 0.10, 0.02], "k", segm=10, konce=("kopula", "szpic"),
                     kopula=0.5, ile=12, tony=rog, bez_decymacji=True))
-    cz += obie(loft(S, [(0.99, 2.72, -0.45), (1.15, 2.84, -0.82), (1.22, 2.99, -1.18)],
-                    [0.10, 0.07, 0.015], [0.10, 0.07, 0.015], "k", segm=8, konce=("kopula", "szpic"), kopula=0.5,
+    cz += obie(loft(S, [(1.07, 2.80, -0.42), (1.25, 2.93, -0.82), (1.34, 3.10, -1.24)],
+                    [0.115, 0.08, 0.015], [0.115, 0.08, 0.015], "k", segm=8, konce=("kopula", "szpic"), kopula=0.5,
                     ile=9, tony=rog, bez_decymacji=True))
-    cz += obie(stozek(S, (1.01, 2.30, -0.28), (1.22, 2.26, -0.60), 0.06, "k"))
-    cz += obie(stozek(S, (1.01, 2.15, 0.02), (1.20, 2.09, -0.25), 0.052, "k"))
-    # grzebień wzdłuż czaszki
-    for z, y, h in ((0.32, 3.64, 0.20), (-0.02, 3.70, 0.28), (-0.38, 3.66, 0.30), (-0.70, 3.54, 0.26)):
-        cz.append(stozek(S, (0, y, z), (0, y + h, z - 0.15), 0.095, "ld", segm=8,
+    cz += obie(stozek(S, (1.10, 2.34, -0.24), (1.35, 2.29, -0.62), 0.07, "k"))
+    cz += obie(stozek(S, (1.11, 2.16, 0.04), (1.33, 2.09, -0.26), 0.058, "k"))
+    # grzebień: po pysku, przez czaszkę i w dół karku
+    for z, y, h, r in ((1.28, 3.52, 0.10, 0.06), (0.92, 3.62, 0.14, 0.075)):
+        cz.append(stozek(S, (0, y, z), (0, y + h, z - 0.10), r, "ld", segm=8, tony=[{"t": [0.55, 1.0], "ton": "lj"}]))
+    for z, y, h in ((0.34, 3.70, 0.26), (-0.02, 3.76, 0.36), (-0.40, 3.71, 0.38), (-0.76, 3.56, 0.34)):
+        cz.append(stozek(S, (0, y, z), (0, y + h, z - 0.18), 0.12, "ld", segm=8,
                          tony=[{"t": [0.55, 1.0], "ton": "lj"}]))
-    for y, h in ((3.20, 0.24), (2.92, 0.22), (2.64, 0.20), (2.36, 0.17)):                # grzbiet po karku
-        cz.append(stozek(S, (0, y, -0.88), (0, y + h * 0.75, -0.90 - h), 0.085, "ld", segm=8,
+    for y, h in ((3.18, 0.30), (2.86, 0.28), (2.54, 0.25), (2.24, 0.21)):                # grzbiet po karku
+        cz.append(stozek(S, (0, y, -0.95), (0, y + h * 0.75, -0.97 - h), 0.11, "ld", segm=8,
                          tony=[{"t": [0.55, 1.0], "ton": "lj"}]))
     efekty = _efekty("unique_smok_helm", "Hełm Smoczego Rycerza Burzy", {
-        "Efekt_Iskry": {"pos": [0.0, 4.0, -1.3], "opis": "między rogami: iskry"},
-        "Efekt_Luk0": {"pos": [0.86, 4.18, -1.72], "opis": "szpic lewego rogu"},
-        "Efekt_Luk1": {"pos": [-0.86, 4.18, -1.72], "opis": "szpic prawego rogu"},
-        "Efekt_Chmura": {"pos": [0.0, 4.75, -0.2], "opis": "chmurka burzowa nad głową"}},
+        "Efekt_Iskry": {"pos": [0.0, 4.05, -1.35], "opis": "między rogami: iskry"},
+        "Efekt_Luk0": {"pos": [0.93, 4.26, -1.82], "opis": "szpic lewego rogu"},
+        "Efekt_Luk1": {"pos": [-0.93, 4.26, -1.82], "opis": "szpic prawego rogu"},
+        "Efekt_Chmura": {"pos": [0.0, 4.95, -0.2], "opis": "chmurka burzowa nad głową"}},
         {SO: {"neon": NEON, "puls": 0.8}}, "luki,puls,chmura,pryzmat")
     return {"id": "unique_smok_helm", "rzecz": "helm", "nazwa": "Hełm Smoczego Rycerza Burzy",
             "nazwa_en": "Storm Dragon Helm", "paleta": PALETA, "ikona": _ikona(30, 292),
-            "siatki": {S: {"kosc": "Head", "budzet": 5600}, SO: {"kosc": "Head", "budzet": 300, "neon": NEON}},
+            "siatki": {S: {"kosc": "Head", "budzet": 6200}, SO: {"kosc": "Head", "budzet": 300, "neon": NEON}},
             "czesci": cz, "uszy": {"kolor": PALETA["l"], "srodek": PALETA["z"]},
             "ukrywa": ZG.WLOSY_HELMU + ("^Warkocz",),
             # brwi, powieki i blizna rasy wchodzą górą pod okap hełmu, jak pod daszek (twarz zostaje odsłonięta)
@@ -189,18 +195,19 @@ def klata():
     for sciezka, s0, s1 in PEKNIECIA_TYL:
         cz.append(_pekniecie(SP, sciezka, s0, s1, tyl=True))
     # naramiennik (lewy; prawy = ta sama siatka obrócona o 180° wokół Y): łeb smoka pyskiem na zewnątrz
-    cz.append(loft(SN, [(0.60, 1.72, 0), (0.84, 1.79, 0), (1.05, 1.80, 0), (1.26, 1.74, 0), (1.40, 1.66, 0)],
-                   [0.34, 0.43, 0.42, 0.37, 0.18], [0.20, 0.24, 0.25, 0.20, 0.11], "l", n=2.6, segm=20,
+    cz.append(loft(SN, [(0.58, 1.72, 0), (0.84, 1.80, 0), (1.08, 1.815, 0), (1.32, 1.76, 0), (1.50, 1.68, 0)],
+                   [0.36, 0.47, 0.47, 0.40, 0.21], [0.21, 0.25, 0.265, 0.22, 0.125], "l", n=2.6, segm=20,
                    szer=(0, 0, 1), kopula=0.6, ile=9,
                    tony=[{"ny": [0.5, 1.0], "ton": "lj"}, {"ny": [-0.8, -0.12], "ton": "z"},
                          {"ny": [-1.0, -0.8], "ton": "c"}]))
     rog = [{"t": [0.0, 0.2], "ton": "z"}, {"t": [0.75, 1.0], "ton": "zj"}]
     for zn in (1, -1):
-        cz.append(kula(SNO, (1.16, 1.975, 0.22 * zn), 0.06, "n", skala=(1.25, 0.6, 0.85), segm=8, n=5))
-        cz.append(loft(SN, [(1.00, 1.98, 0.26 * zn), (1.10, 2.15, 0.32 * zn), (1.22, 2.28, 0.38 * zn)],
-                       [0.072, 0.05, 0.012], [0.072, 0.05, 0.012], "k", segm=8, konce=("kopula", "szpic"),
+        cz.append(kula(SNO, (1.24, 2.0, 0.25 * zn), 0.078, "n", skala=(1.3, 0.6, 0.85), segm=8, n=5))
+        cz.append(loft(SN, [(1.02, 2.0, 0.29 * zn), (1.10, 2.19, 0.36 * zn), (1.20, 2.33, 0.44 * zn)],
+                       [0.08, 0.055, 0.012], [0.08, 0.055, 0.012], "k", segm=8, konce=("kopula", "szpic"),
                        kopula=0.5, ile=7, tony=rog, bez_decymacji=True))
-        cz.append(kula(SN, (1.38, 1.745, 0.07 * zn), 0.035, "ld", segm=6, n=4))                       # nozdrza
+        cz.append(kula(SN, (1.47, 1.775, 0.08 * zn), 0.04, "c", segm=6, n=4))                         # nozdrza
+        cz.append(stozek(SN, (1.38, 1.66, 0.13 * zn), (1.41, 1.56, 0.14 * zn), 0.036, "k", segm=6))     # kły
     efekty = _efekty("unique_smok_klata", "Zbroja Smoczego Rycerza Burzy", {
         "Efekt_Iskry": {"pos": [0.0, 1.45, 0.76], "opis": "środek napierśnika: iskry z pęknięć"},
         "Efekt_Luk0": {"pos": [0.60, 1.70, 0.55], "opis": "łuk 1: lewy górny koniec pęknięcia"},
@@ -226,15 +233,18 @@ def rekawice():
     S = "Rekawica"
     X = 0.86
     cz = []
-    cz.append(loft(S, [(X, 1.07, 0), (X, 0.98, 0), (X, 0.86, 0), (X, 0.74, 0), (X, 0.67, 0)],
-                   [0.315, 0.285, 0.29, 0.285, 0.24], [0.315, 0.285, 0.30, 0.295, 0.24], "l", n=3.0, segm=20,
+    cz.append(loft(S, [(X, 1.09, 0), (X, 0.98, 0), (X, 0.86, 0), (X, 0.74, 0), (X, 0.67, 0)],
+                   [0.345, 0.29, 0.295, 0.29, 0.245], [0.345, 0.29, 0.305, 0.30, 0.245], "l", n=3.0, segm=20,
                    kopula=0.3, ile=11,
                    tony=[{"y": [0.60, 0.72], "ton": "ld"}, {"y": [0.79, 0.825], "ton": "ld"},
                          {"y": [0.95, 0.985], "ton": "zd"}, {"y": [0.985, 1.3], "ton": "z"}]))
     for dx in (-0.17, 0.0, 0.17):
         cz.append(kula(S, (X + dx, 0.775, 0.275), 0.082, "lj", skala=(1.0, 1.15, 0.8), segm=8, n=5))     # kłykcie
-        cz.append(stozek(S, (X + dx, 0.70, 0.21), (X + dx, 0.575, 0.37), 0.058, "pz", srodek=(X + dx, 0.64, 0.31),
+        cz.append(stozek(S, (X + dx, 0.70, 0.21), (X + dx, 0.53, 0.40), 0.068, "pz", srodek=(X + dx, 0.63, 0.33),
                          tony=[{"t": [0.6, 1.0], "ton": "pzj"}]))
+    for dx, dz in ((0.0, 0.30), (0.0, -0.30), (0.30, 0.0), (-0.30, 0.0)):       # złote szpice mankietu (jak na ikonie)
+        cz.append(stozek(S, (X + dx, 1.05, dz), (X + dx * 1.12, 1.23, dz * 1.12), 0.075, "z", segm=6,
+                         tony=[{"t": [0.6, 1.0], "ton": "zj"}]))
     efekty = _efekty("unique_smok_rekawice", "Rękawice Smoczego Rycerza Burzy", {
         "Efekt_Iskry": {"pos": [X, 0.9, 0.0], "opis": "lewa dłoń: iskry (prawa lustrzanie)"}}, {}, "pryzmat")
     return {"id": "unique_smok_rekawice", "rzecz": "rekawice", "nazwa": "Rękawice Smoczego Rycerza Burzy",
@@ -259,9 +269,9 @@ def pas():
         zn = -1.0 if tyl else 1.0
         return (x + nx * wys, 0.77, CZ + zn * (z + nz * wys))
     # oprawa i kryształ z przodu
-    cz.append(kula(S, (0, 0.77, CZ + B + 0.005), 0.215, "s", skala=(1.0, 1.12, 0.26), segm=6, n=4,
+    cz.append(kula(S, (0, 0.77, CZ + B + 0.005), 0.25, "s", skala=(1.0, 1.14, 0.26), segm=6, n=4,
                    tony=[{"ny": [-1.0, -0.2], "ton": "sd"}], bez_decymacji=True))
-    cz.append(klejnot(SK, (0, 0.77, CZ + B + 0.05), 0.125, 0.185, "nk", segm=6, skala=(1.0, 1.0, 0.6)))
+    cz.append(klejnot(SK, (0, 0.77, CZ + B + 0.055), 0.155, 0.225, "nk", segm=6, skala=(1.0, 1.0, 0.6)))
     for x in (0.34, -0.34):                                                   # klamry obok kryształu
         p = na_pasie(x, wys=0.012)
         cz.append(loft(S, [(p[0], 0.685, p[2]), (p[0], 0.855, p[2])], 0.07, 0.045, "s", n=4.0, segm=8,
@@ -279,7 +289,7 @@ def pas():
                                                                        "neon": NEON_K}},
             "czesci": cz, "efekty": efekty, "okrywa": [("LowerTorso", (-0.75, -0.18, -0.67), (0.75, -0.03, 0.62))],
             "przechodzi": ["^Ogon u nasady"],                                        # ogon wychodzi spod pasa
-            "ujecia": [{"nazwa": "czesc", "kamera": (0.35, 0.45, 1.0)}]}
+            "ujecia": [{"nazwa": "czesc", "kamera": (0.3, 0.15, 1.0)}]}
 
 
 # =========================================================================== buty: smocze łapy z łuską i pazurami

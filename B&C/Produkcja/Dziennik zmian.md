@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 noc · Claude Code u Pawła (Smoczy Rycerz Burzy: poprawki modelu i film z animacjami)
+- **Skąd:** Paweł po obejrzeniu pilota: „popraw jeszcze ten model, ulepszmy go jak najbardziej możliwe, potem pokaż mi jeszcze animacje i lecimy dalej z tematem”.
+- **Model, wersja 2 (propozycja):** hełm przebudowany na łeb smoka — zaokrąglona czaszka z kopułą zamiast pudełka, masywny pysk z nosem i nozdrzami, ciężkie brwi, świecące oczy na narożnikach pyska (widać je z przodu i z boku), dolna szczęka ze złotym rantem, większe rogi i grzebień od pyska po kark, kark z trzech zachodzących płyt. Większe naramienniki-smoki z kłami, rękawice ze złotymi szpicami mankietu i dłuższymi pazurami, większy kryształ pasa. Razem ok. 17 tys. trójkątów (hełm 7,6 tys. — ponad zwykły budżet części, świadomie dla sztuki Unique).
+- **Kontrola 7 ras po zmianach:** pokrycie bez dziur (zapas +0,03 studa), spoczynek czysty, w ruchu najwięcej 0,22 studa (przedramię przy hełmie w jednej klatce skoku; przed zmianą 0,16) — cena większego, okrągłego hełmu.
+- **Animacje:** dwa filmy z Blendera (przód i tył 3/4): spoczynek, chód, dwa ataki; części świecące pulsują, między rogami i po kirysie migają łuki. To podgląd — cząsteczki, chmurkę burzową i tęczową obwódkę gra dopiero Roblox. Nowe polecenie: `python -B swiat/postacie/zbroje_gladkie.py film unique_smok --kadr=bohater --kadr=tyl34`.
+- **Nadal nie w grze:** wgranie modeli do Roblox zostało zatrzymane dwa razy (folder niezatwierdzony w Studio, potem odmowa uprawnień sesji agenta) — czeka na wyraźną zgodę Pawła. Odstęp od Miecza Gromu i tarczy nadal niezmierzony.
+- **Pliki:** `swiat/postacie/zbroje_gladkie_unique.py`, `zbroje_gladkie.py`, `zbroje_gladkie_blender.py`, plansza `swiat/postacie/wynik/zbroje_gladkie/unique_smok_plansza.jpg`, raport w panelu z filmami; [[Pytania otwarte]] (165).
+
 ## 2026-12-03 noc · Claude Code u Pawła (pilot zbroi gładkich: Smoczy Rycerz Burzy)
 - **Skąd:** Paweł 3.12 w nocy: „pushnij Karolowi co zrobiliśmy i zaczynaj pracę wedle jego polecenia” — polecenie [[Prompt dla agenta Pawła — zbroje 3D z ikon (2026-12-03)]], skill `modele-z-ikon`.
 - **Zdanie agenta (D-114):** zgoda z poprawką — pilot jednej zbroi teraz, cała seria (ok. 155 części) dopiero po blokerach wydania Pawła B1, B2, B6 z [[Pierwsza wersja — lista blokad wydania]]; Paweł kazał zacząć, pilot jest zgodny z tym zdaniem.

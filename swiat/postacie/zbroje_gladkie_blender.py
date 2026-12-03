@@ -96,8 +96,8 @@ def ujecia(d, obiekty, wyj, rozmiar=760):
     return pliki
 
 
-def kot(k):
-    """Kot rasy w zbroi (wszystkie GLB) w klatce klipu: siatki przypięte do kości w pozie spoczynku."""
+def _zloz_kota(k):
+    """Kot rasy w zbroi (wszystkie GLB): siatki przypięte do kości w pozie spoczynku. Zwraca (model, siatki zbroi)."""
     with open(k["plik_pakietu"], encoding="utf-8") as f:
         pak = json.load(f)
     d = next(m for m in pak["modele"] if m["id"] == k["id_modelu"])
@@ -132,6 +132,12 @@ def kot(k):
                 BP.przypnij(o, m["arm"], kosc)
                 o.matrix_parent_inverse = Matrix.Identity(4)
                 zbroja.append(o)
+    return m, zbroja
+
+
+def kot(k):
+    """Kot rasy w zbroi w jednej klatce klipu."""
+    m, zbroja = _zloz_kota(k)
     sc = bpy.context.scene
     BP.przygotuj_render(sc, 32)
     BP.ustaw_akcje(m["arm"], m["akcje"][k["klip"]])
@@ -145,6 +151,94 @@ def kot(k):
     BP.kamera(sc, k.get("kierunek", BP.BOHATER), BP.punkty(model), False, margines=1.08, ogniskowa=BP.OGNISKOWA)
     BP.renderuj(sc, k["wyj"], k.get("rozmiar", 760))
     log("KOT", k["wyj"])
+
+
+def _gniazda_swiecenia():
+    """[(gniazdo siły świecenia, wartość wyjściowa)] materiałów części Swiec_* (po imporcie GLB)."""
+    wynik = []
+    for mat in bpy.data.materials:
+        if "_Neon" not in mat.name or not mat.use_nodes:
+            continue
+        for n in mat.node_tree.nodes:
+            g = None
+            if n.type == "BSDF_PRINCIPLED":
+                g = n.inputs.get("Emission Strength")
+            elif n.type == "EMISSION":
+                g = n.inputs.get("Strength")
+            if g is not None:
+                wynik.append((g, float(g.default_value) or 1.0))
+    return wynik
+
+
+def _luk(nazwa, arm, kosc, kolor):
+    """Łuk elektryczny do podglądu (w grze: Beam klienta efektów): cienka rurka z siatki (8 pierścieni po 4
+    wierzchołki) przypięta do kości; położenia wierzchołków w pozie spoczynku zmienia co klatkę `_ustaw_luk`."""
+    me = bpy.data.meshes.new(nazwa)
+    sciany = [(j * 4 + i, j * 4 + (i + 1) % 4, (j + 1) * 4 + (i + 1) % 4, (j + 1) * 4 + i)
+              for j in range(7) for i in range(4)]
+    me.from_pydata([(0.0, 0.0, 0.001 * i) for i in range(32)], [], sciany)
+    me.materials.append(U.material_neon(nazwa + "_mat", kolor, sila=7.0))
+    ob = bpy.data.objects.new(nazwa, me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.matrix_world = Matrix.Identity(4)
+    bpy.context.view_layer.update()
+    BP.przypnij(ob, arm, kosc)
+    ob.matrix_parent_inverse = Matrix.Identity(4)
+    return ob
+
+
+def _ustaw_luk(ob, a, b, rozrzut, rnd, r=0.028):
+    os_ = (b - a).normalized()
+    u = os_.cross(Vector((0.3, 0.5, 0.8))).normalized()
+    v = os_.cross(u)
+    for j in range(8):
+        t = j / 7.0
+        d = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))) * rozrzut * math.sin(math.pi * t)
+        q = a.lerp(b, t) + d
+        for i, w in enumerate((u, v, -u, -v)):
+            ob.data.vertices[j * 4 + i].co = q + w * r
+    ob.data.update()
+
+
+def film(k):
+    """Klatki filmu: kot w zbroi w kolejnych klipach, stała kamera. Podgląd efektów Unique: puls części świecących
+    (jak klient efektów) i migające łuki między zaczepami Efekt_Luk*. Cząsteczki i obwódkę gra dopiero Roblox."""
+    import random
+    m, zbroja = _zloz_kota(k)
+    sc = bpy.context.scene
+    BP.przygotuj_render(sc, int(k.get("probki", 16)))
+    BP.ustaw_akcje(m["arm"], m["akcje"][k["sekwencja"][0][0]])
+    sc.frame_set(0)
+    bpy.context.view_layer.update()
+    model = m["render"] + zbroja
+    roz = max(BP.wymiary(BP.skrzynka(model)))
+    BP.dodaj_obrys(m["render"], max(0.02, 0.0085 * roz))
+    BP.podloze(max(8.0, roz * 3))
+    BP.kamera(sc, k.get("kierunek", BP.BOHATER), BP.punkty(model), False, margines=k.get("margines", 1.3),
+              ogniskowa=BP.OGNISKOWA)
+    gniazda = _gniazda_swiecenia()
+    luki = []
+    for i, l in enumerate(k.get("luki", [])):
+        ob = _luk("Luk%d" % i, m["arm"], l["kosc"], l.get("kolor", "DDF7FF"))
+        luki.append((ob, C3 @ Vector(l["p0"]), C3 @ Vector(l["p1"]), float(l.get("rozrzut", 0.14))))
+    fps, nr = float(k.get("fps", 15)), 0
+    for klip, f0, f1, krok in k["sekwencja"]:
+        BP.ustaw_akcje(m["arm"], m["akcje"][klip])
+        f = float(f0)
+        while f <= f1 + 1e-6:
+            sc.frame_set(int(f), subframe=f - int(f))
+            t = nr / fps
+            for g, baza in gniazda:
+                g.default_value = baza * (1.0 + 0.75 * math.sin(2 * math.pi * t / 1.1))
+            rnd = random.Random(1000 + nr)
+            for ob, a, b, roz_l in luki:
+                ob.hide_render = rnd.random() > 0.62
+                _ustaw_luk(ob, a, b, roz_l, rnd)
+            bpy.context.view_layer.update()
+            BP.renderuj(sc, os.path.join(k["wyj"], "klatka_%04d.jpg" % nr), k.get("rozmiar", 540))
+            nr += 1
+            f += krok
+    log("FILM", k["wyj"], nr, "klatek")
 
 
 def main():
@@ -174,6 +268,8 @@ def main():
             json.dump(wynik, f)
     for k in opis.get("koty", []):
         kot(k)
+    for k in opis.get("filmy", []):
+        film(k)
 
 
 if __name__ == "__main__":

@@ -6,3 +6,4 @@ wynik/**/*.blend
 # Stan wgrywania zasobów (numer konta i surowe odpowiedzi Open Cloud) zostaje tylko na komputerze, z którego wgrywano.
 wynik/_roblox/wgranie_*.json
 wynik/zbroje_gladkie/*_siatki.json
+wynik/zbroje_gladkie/*.mp4
