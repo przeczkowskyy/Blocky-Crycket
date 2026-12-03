@@ -2,6 +2,38 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T11:21:48+01:00",
- "prace": []
+ "aktualizacja": "2026-12-03T11:23:59+01:00",
+ "prace": [
+  {
+   "id": "bronie-gladkie-bagno",
+   "tytul": "Bronie gładkie: Bagno",
+   "stan": "w_toku",
+   "start": "2026-12-03T11:23:54+01:00",
+   "koniec_szacowany": "2026-12-03T15:23:54+01:00",
+   "aktualizacja": "2026-12-03T11:23:54+01:00",
+   "obszary": [
+    "swiat/postacie/bronie*",
+    "swiat/stroje_proba",
+    "swiat/kowal_proba",
+    "swiat/test_walki2",
+    "studio:BronieKota"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "bronie-gladkie-dzungla",
+   "tytul": "Bronie gładkie: Dżungla (modele)",
+   "stan": "w_toku",
+   "start": "2026-12-03T11:23:53+01:00",
+   "koniec_szacowany": "2026-12-03T16:23:53+01:00",
+   "aktualizacja": "2026-12-03T11:23:53+01:00",
+   "obszary": [
+    "swiat/postacie/bronie_gladkie_dzungla*",
+    "swiat/postacie/wynik/bronie_gladkie/dzungla*"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
