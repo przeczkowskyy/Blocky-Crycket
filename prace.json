@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T14:15:52+01:00",
+ "aktualizacja": "2026-12-03T14:17:25+01:00",
  "prace": [
   {
    "id": "bronie-legend-unique-wdrozenie",
    "tytul": "Legendy i Unique: wdrożenie 8 broni z efektami",
    "stan": "w_toku",
-   "etap": "Wgrywanie 8 broni do Roblox",
+   "etap": "Wstawianie 8 broni do BronieKlas",
    "start": "2026-12-03T14:13:31+01:00",
-   "koniec_szacowany": "2026-12-03T16:30:52+01:00",
-   "aktualizacja": "2026-12-03T14:15:52+01:00",
+   "koniec_szacowany": "2026-12-03T16:17:25+01:00",
+   "aktualizacja": "2026-12-03T14:17:25+01:00",
    "obszary": [
     "swiat/postacie/bronie_klas_*",
     "swiat/postacie/bronie_gladkie_unique*",
@@ -27,10 +27,10 @@
    "id": "cieciwa-luku",
    "tytul": "Cięciwa łuku napina się za łapą",
    "stan": "w_toku",
-   "etap": "Łuki bez cięciwy w siatce: przebudowa GLB",
+   "etap": "Podgląd łuku gotowy (film); czekam na decyzję, potem proca i wdrożenie",
    "start": "2026-12-03T13:49:48+01:00",
    "koniec_szacowany": "2026-12-03T16:49:00+01:00",
-   "aktualizacja": "2026-12-03T14:04:12+01:00",
+   "aktualizacja": "2026-12-03T14:16:12+01:00",
    "obszary": [
     "swiat/test_walki2",
     "swiat/postacie/bronie_gladkie*",
