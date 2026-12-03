@@ -30,6 +30,7 @@ The goal behind every task is a Roblox game that earns and has a real chance to 
 - All nodes use `$ignoreUnknownInstances: true`; content that exists only in `Blocky&Crycket.rbxl` is invisible to file tools. Never edit the `.rbxl`.
 - Figma → GUI: skill `figma-to-roblox` (`.claude/skills/figma-to-roblox/SKILL.md`).
 - Asset pipeline (new graphics: Higgsfield → processing → Figma → Roblox Open Cloud): skill `asset` (`.claude/skills/asset/SKILL.md`, rules in `references/project-rules.md`), tools in `tools/*.py`, registry `assets/manifest.json`, secrets in `.env` (gitignored — never print it). Upload to Roblox ONLY after the user's explicit "tak". Status: `B&C/Technika/Pipeline assetów.md`.
+- 3D models of the cat's items (weapons, shields, armor) from UI icons: skill `modele-z-ikon` (`.claude/skills/modele-z-ikon/SKILL.md`) — smooth method in Blender, grip checked in combat clips, legendary/Unique effects, deployment, which model builds what (Unique always a stronger model) and token saving.
 - `ReplicatedFirst` (loading screen) is not mapped by Rojo; its reproducible source is `tools/studio/build_loading_screen.luau` (run via Roblox Studio MCP).
 
 ## Git (GitHub)

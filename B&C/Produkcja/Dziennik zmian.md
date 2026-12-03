@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (zbroje przechodzą do Pawła; skill modele-z-ikon)
+- **Karol 3.12 wieczorem:** „Paweł powiedział, że zrobi zbroje 3D modele, więc my nie musimy tego robić. Wypchnij na gita cały workflow i optymalizacje, które mamy, żeby jego agent był równie mądry. Wystaw takie polecenie agentowi Pawła przez gita.” Pilot zbroi Smoczego Rycerza Burzy u Karola zatrzymany zaraz po starcie, bez plików.
+- **Dla agenta Pawła:** skill `.claude/skills/modele-z-ikon/SKILL.md` (metoda gładka z ikon, szablony, chwyt i kontrola klatek, cięciwa i gumka, wzór efektów, wdrożenie, ikony, zasady prób przy włączonym dostępie Studio do zapisów graczy, podział pracy Sonnet/Opus/Fable, Unique zawsze mocniejszym modelem, oszczędzanie tokenów, koszty) oraz polecenie [[Prompt dla agenta Pawła — zbroje 3D z ikon (2026-12-03)]] (kolejność: Unique i legendy, potem zwykłe; styk ze stroną Karola; pytania 158, 159). Wskazanie skilla dopisane w `CLAUDE.md`.
+- **Pliki:** `.claude/skills/modele-z-ikon/SKILL.md`, `CLAUDE.md`, [[Prompt dla agenta Pawła — zbroje 3D z ikon (2026-12-03)]], [[Zadania]].
+
 ## 2026-12-03 · Claude Code u Karola (tarcze na kocie, ikony legend, Unique i tarcz)
 - **Tarcze w grze (17:46):** 10 tarcz (9 krain + Skrzydło Smoka Burzy, Unique) wgranych i wstawionych do `BronieKlas` z zaczepem lewej łapy; Kot-Wojownik po raz pierwszy nosi tarczę — w przymierzalni (strój = broń + tarcza), w walce (`Aktorzy.luau`, grupa `Tarcza_<id>`) i w świecie (`KotRasySwiatClient`). Tarcza na stałe odsunięta od głowy, żeby nie wchodziła w policzek przy wiwacie, uniku i ciosach specjalnych (9 z 10 czyste; Muszla Przypływu −0,02 w ataku młotem). Wpisy w katalogu kowala i puli kuźni krain (Bagno Lv 11–20, Dżungla Lv 21–30, liczby robocze do decyzji), Unique w `bronie_unique_sklep.json`. Próba Play T1–T7 OK. Raport r-20261203-174556-30f4.
 - **Ikony:** 19 ikon (6 legend, 3 Unique, 10 tarcz) wgranych (`assets/processed/BronieEfektyIkony/`, rejestr `swiat/postacie/bronie_efekty_ikony.json`), w polu `ikona_roblox` i atrybucie `Ikona` akcesoriów. Okna Pawła (EQ, kuźnia, sklep) biorą ikony z jego `Shared.Items` / `IkonyPrzedmiotow` — wpisy do dodania przez Pawła, zadanie w [[Zadania]].
