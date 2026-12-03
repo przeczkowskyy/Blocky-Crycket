@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (okno panelu: bot Telegrama — stan i dwa pytania)
+- **Skąd:** wiadomość z okna gry o słowach Karola z 3.12 ok. 8:15 (wpis niżej): bot Telegrama odstawiony, nowy panel jedynym źródłem wiedzy i harmonogramu.
+- **Stan bota (sprawdzony, bez zmian):** działa; sam wysyła do grupy alerty o decyzjach i powiadomienia (GitHub, marketing, nakładające się prace) i przyjmuje `/promot` (Karol użył go 3.12 o 7:12 i 7:13). Według bota na podpis Pawła czeka 68 decyzji, na podpis Karola 2. Nowy panel i wersja w chmurze nie pokazują decyzji do potwierdzenia — tylko raporty i pytania.
+- **Zapisane:** propozycja D-227 w [[Rejestr decyzji]]; pytania 161 (wyciszyć bota czy wyłączyć razem z `/promot`) i 162 (gdzie potwierdzać decyzje bez Telegrama) w [[Pytania otwarte]]. Niczego w bocie ani w statusach decyzji nie zmieniłem.
+- **Pliki:** [[Rejestr decyzji]], [[Pytania otwarte]], ten dziennik.
+
 ## 2026-12-03 · Claude Code u Karola (Telegram odstawiony; priorytet: wszystkie bronie)
 - **Karol na czacie 3.12 ok. 8:15:** „Nie korzystamy już z bota Telegrama na ten moment, skoro ma tyle nieaktualnych decyzji. Teraz naszym jedynym źródłem wiedzy i harmonogramu pracy jest nasz nowy dashboard”. Powód: bot pytał Pawła o 68 decyzji czekających na drugi podpis, najstarsze z 12.11, w tym już nieaktualne (trening, BONK, prywatne repozytorium). Agent Karola nie wysyła już nic na Telegram. Okno panelu dostało wiadomość, bo bot jest jego. Decyzja o wyłączeniu bota należy do Karola i tego okna. Statusy decyzji bez zmian.
 - **Priorytet (Karol):** modele 3D broni w Blenderze według paczek UI broni Pawła, „żeby to zrobić dobrze dla wszystkich broni”. Bronie legend i Unique idą przed ich setami — partia 2 po 24 zwykłych i epickich. Plan w [[Zadania]].

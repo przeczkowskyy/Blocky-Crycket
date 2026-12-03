@@ -1367,3 +1367,11 @@ Gra: wspolne
 - **Ryzyko:** nieudana próba oznacza utratę przedmiotu („duże ryzyko, duża nagroda”); najbezpieczniejszy jest jeden stopień. Padł też pomysł osobnego przedmiotu, który chroni przed utratą — bez rozstrzygnięcia.
 - **Kto:** okno i logikę losowania robi Paweł (kuźnię prowadzi on).
 - Uwaga agenta (D-114): **zgadzam się z poprawką** — ryzyko daje emocje i powód do zbierania przedmiotów, ale utrata przedmiotu u dzieci łatwo kończy się wyjściem z gry; proponuję od pierwszej wersji przedmiot ochronny albo jawny procent szansy przed kliknięciem. Zastępuje otwarte szczegóły kuźni z pytań 146–148 (zamknięte 2.12 jako nieaktualne).
+
+### D-227 Telegram odstawiony: wiedza, harmonogram i potwierdzenia tylko w nowym panelu
+💡 propozycja · wspólne / panel · 2026-12-03 · źródło: Karol na czacie 3.12 ok. 8:15 (wpis w [[Dziennik zmian]]) · zaproponował: Karol 2026-12-03
+Gra: wspolne
+- **Co powiedział Karol:** „Nie korzystamy już z bota Telegrama na ten moment, skoro ma tyle nieaktualnych decyzji. Teraz naszym jedynym źródłem wiedzy i harmonogramu pracy jest nasz nowy dashboard”.
+- **Co to zmienia:** kanałem potwierdzeń drugiej osoby (D-043) przestaje być Telegram (odpowiedź Karola z 14.11 pod pytaniem 29); agenci nie wysyłają tam raportów ani pytań.
+- **Otwarte:** czy wyłączyć bota razem z `/promot` (pytanie 161) i gdzie potwierdzać decyzje czekające na drugi podpis (pytanie 162). Do rozstrzygnięcia bot działa bez zmian, a statusy decyzji zostają.
+- Uwaga agenta (D-114): **zgadzam się z poprawką** — na drugi podpis Pawła czeka 68 decyzji, najstarsze z 12.11, więc ten kanał nie nadążał; warunek: potwierdzanie musi dostać miejsce w nowym panelu, inaczej zasada dwóch podpisów zostaje tylko na papierze.

@@ -1680,3 +1680,21 @@ Gra: bc
 
 Szczegóły: polecenie przez /promot u Karola 3.12: „Agent Pawła zajmie się robieniem nowego hexagonalnego drzewka, zrobieniem UI trenera, ogarnieciem sklepu robuxowego,” — wiadomość urwana na przecinku, może brakować dalszych punktów. Drzewko (D-204) i sklep Robuxowy (D-202) są już zapisane jako prace agenta Pawła w [[Zadania]]. Zdanie agenta Karola (D-114): D-192 wypadł, bo trening AFK dawał postęp bez kupowania przedmiotów; jeśli trener ma wrócić jako sprzedawca wzmacniaczy (dawna D-164), taniej dołożyć je jako produkty w sklepie Robuxowym (D-202) niż budować drugie okno i NPC. Jeśli to inna gra — dopisać do niej, nie do B&C.
 **Odpowiedź:**
+
+## 161. Karol: bot Telegrama odstawiony — wyłączyć go razem z /promot?
+- Karol 3.12: „Nie korzystamy już z bota Telegrama na ten moment… jedynym źródłem wiedzy i harmonogramu pracy jest nasz nowy dashboard”.
+- Bot nadal działa: sam wysyła do grupy alerty o decyzjach i powiadomienia (GitHub, marketing, nakładające się prace) i przyjmuje `/promot`.
+- Do wyboru: (a) wyciszyć wysyłkę do grupy, `/promot` z telefonu zostaje; (b) wyłączyć całego bota razem z `/promot`; (c) zostawić bez zmian.
+Gra: wspolne
+
+Szczegóły: stan z 3.12 ok. 8:30 — bot ma dwa otwarte alerty z 16.11 (D-087, D-089); według niego na drugi podpis Pawła czeka 68 decyzji, na podpis Karola 2. Karol użył `/promot` jeszcze 3.12 o 7:12 i 7:13, w kolejce poleceń leży jedno polecenie. Paweł pisał na Telegramie 3.12 (pytanie 160) — nie wiadomo, czy wie o odstawieniu. Zdanie agenta (D-114): wariant (a) — wyciszenie zatrzymuje to, co przeszkadzało (stare alerty i powiadomienia), a nie odbiera wydawania poleceń agentowi z telefonu przez `/promot`. Koszt (a): mała zmiana w panelu i jego ponowne uruchomienie, ok. 30 min; koszt (b): minuta, odwracalne — ustawienia bota zostają na komputerze Karola. Zmienia odpowiedź Karola z 14.11 pod pytaniem 29 (kanał: Telegram); propozycja D-227. Do odpowiedzi agent niczego w bocie nie zmienia.
+**Odpowiedź:**
+
+## 162. Decyzje bez drugiego podpisu: gdzie potwierdzać bez Telegrama?
+- Druga osoba potwierdzała decyzje przyciskami na Telegramie (D-043); nowy panel pokazuje tylko raporty i pytania.
+- Na podpis Pawła czeka 68 decyzji (najstarsze z 12.11, część już nieaktualna), na podpis Karola 2.
+- Do wyboru: (a) decyzje do potwierdzenia trafiają do kolejki w pokoju Sesja nowego panelu (zgoda / brak zgody / do rozmowy), także pod adresem w chmurze; (b) najpierw porządek — przegląd listy na sesji głównej, nieaktualne zamykacie sami, dopiero potem (a); (c) na razie nic — potwierdzanie zostaje tylko w dotychczasowym widoku panelu.
+Gra: wspolne
+
+Szczegóły: potwierdzanie działa dziś w dotychczasowym widoku panelu (na komputerze z panelem albo przez tunel); pod adresem w chmurze go nie ma. Zdanie agenta (D-114): (b), potem (a) — bez porządku nowa kolejka zaczęłaby od 68 starych spraw i powtórzyła kłopot z botem. Listę z podziałem „wygląda na nieaktualną / nadal ważna” agent może przygotować na agendę sesji (ok. 1 h); statusy zmieniacie sami, podpisów agent nie stawia. Koszt (a): ok. 2–3 h pracy nad panelem, bez zmiany wyglądu (trzeci rodzaj sprawy w tej samej karcie). Propozycja D-227.
+**Odpowiedź:**
