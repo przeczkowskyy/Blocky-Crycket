@@ -336,6 +336,43 @@ class TestKlikniecia(Baza):
         self.assertIn("Paweł: zgoda (w panelu)", zmiany[-1]["text"])
 
 
+class TestTylkoPolecenia(Baza):
+    """Tryb „tylko polecenia” (3.12.2026): decyzje potwierdza się w panelu, bot nie wysyła niczego sam z siebie."""
+    def setUp(self):
+        super().setUp()
+        self.ustaw(dict(USTAWIENIA, tylko_polecenia=True))
+
+    def test_bez_alertow_i_powiadomien(self):
+        self.zatwierdz_w_panelu()
+        self.assertEqual(self.bot.wyslij_do_grup("Karol wysłał zmiany"), 0)
+        self.assertEqual(self.bot.wyslij_alert("D-006"), 0)
+        self.bot.ponow_zalegle()
+        self.assertEqual(self.atrapa.zadania("sendMessage"), [])
+        self.assertEqual(self.atrapa.zadania("editMessageText"), [])
+        self.assertTrue(self.bot.stan()["tylko_polecenia"])
+        self.assertIn("zdecydował: Karol", self.tekst("decyzje"))                     # zapis w panelu działa dalej
+
+    def test_klikniecie_i_czeka_odsylaja_do_panelu(self):
+        przed = self.tekst("decyzje")
+        odp = self.klik("p:D-002:z:%s" % telegram._odcisk(telegram._decyzja("D-002")))
+        self.assertIn("w panelu", odp["text"])
+        self.klik("c:5")
+        self.assertEqual(self.tekst("decyzje"), przed)                               # nic nie trafia do sejfu
+        self.assertEqual(self.atrapa.zadania("sendMessage"), [])
+        self.napisz("/czeka")
+        self.assertEqual(self.wyslane(), [telegram.BEZ_DECYZJI])
+        self.assertNotIn("inline_keyboard", json.dumps(self.atrapa.zadania("sendMessage")))
+        self.napisz("/pomoc")
+        self.assertIn("/promot", self.wyslane()[-1])
+        self.assertNotIn("/czeka", self.wyslane()[-1])
+
+    def test_wylaczenie_trybu_przywraca_alerty(self):
+        self.ustaw(USTAWIENIA)
+        self.assertFalse(self.bot.stan()["tylko_polecenia"])
+        self.zatwierdz_w_panelu()
+        self.assertEqual(len(self.atrapa.zadania("sendMessage")), 1)
+
+
 class TestKomendyIOdbior(Baza):
     def dopisz_decyzje(self, ile):
         bloki = "".join("### D-%03d Decyzja numer %d\n✅ zatwierdzona · test · zdecydował: Karol %s\nOpis.\n\n"
