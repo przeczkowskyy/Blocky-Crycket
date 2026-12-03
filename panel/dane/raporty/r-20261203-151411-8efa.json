@@ -1,0 +1,29 @@
+{
+ "id": "r-20261203-151411-8efa",
+ "tytul": "Łuk: cięciwa napina się za łapą",
+ "opis_md": "**Co jest w grze (Studio, bez publikacji):**\n- **Cięciwa łuku i gumka procy działają.** Łuk nie ma już sztywnej cięciwy w modelu. Cięciwę rysują dwa cienkie odcinki (Beam), które w walce idą za prawą łapą, robią się V-ką i po strzale wracają z drgnięciem. Na cięciwie leży strzała. Ramiona łuku lekko się uginają. W przymierzalni i w świecie cięciwa jest prosta.\n- **Proca (Proca z Wyrzuconego Drewna):** gumki od widełek do kieszonki z kamykiem. Kieszonkę odciąga lewa łapa, kamyk znika w chwili strzału i leci z widełek.\n- **Nowa postawa łucznika (zwykły atak i Zatruta strzała):**\n  - kot stoi bokiem, lewym barkiem do celu, głowa patrzy na cel;\n  - łuk trzymany daleko przed piersią;\n  - prawa łapa odciąga cięciwę pod głowę;\n  - strzała leży równolegle do celu (odchylenie ok. 5°) i nie zmienia kierunku przy puszczeniu.\n- **Postawa z procą:** lustro łucznika — prawy bark do celu, widełki z boku głowy, gumki na wierzchu. Kieszonka jest na linii strzału (odchylenie 6–8°).\n- **Mniejsza strzała:** drzewce 1,6 zamiast 3,0, cieńszy grot i lotki. To ta sama strzała na cięciwie i w locie.\n- **Łapa trzymająca łuk:** pięść siedzi na środku łuku (wcześniej łuk wisiał 0,33 studa obok łapy). Dotyczy wszystkich łuków, także legend (Łowca Ogników, Jaguar Cienia) i Łuku Nowiu.\n\n**Najmniejsze odstępy od ciała** (studa; liczone w każdej klatce, 9 łuków, oba klipy; minus = wchodzi w ciało):\n| faza | cięciwa | strzała |\n|---|---|---|\n| sięgnięcie | +0,027 (dolny brzeg głowy) | +0,064 |\n| naciąg i przytrzymanie | +0,022 (głowa, drżenie łapy) | +0,060 |\n| puszczenie | −0,052 (pięść na łuku, Łuk Tropiciela) | — |\n| drgnięcie | 0,000 (przedramię) | — |\n| przejścia (obrót, powrót) | +0,011 | — |\n\n- Łuk (sam model) od ciała: w naciągu powyżej 0, w przejściach do −0,03 od gołego ciała i do −0,09 od koszulki.\n- Proca, gumki: naciąg +0,076, sięgnięcie +0,026, w jednej klatce przejścia −0,02 (głowa).\n\n**Próba Play:**\n- 2 odcinki cięciwy przy każdej broni;\n- naciąg 1,9–2,35 studa za łapą;\n- strzała zakładana 7–8 razy w walce;\n- kamyk procy znika przy strzale;\n- konsola czysta.\n\nMoje nowe warunki kąta w próbie dały błąd. Mierzyły jednak największy kąt z całej walki (w finale zwycięzca obraca się do kamery o 47°). Pomiar w Studio na wdrożonych danych: strzała 4,9° od kierunku na cel, proca 6,5–8,2°. Próbnik jest już poprawiony na następny raz.\n\n**Niedoskonałe:**\n- prawe przedramię dotyka piersi przy naciągu (ok. 0,12);\n- cięciwa w naciągu ociera dolny brzeg głowy (+0,02, mniej niż prosiłeś: ok. 0,05);\n- przy puszczeniu cięciwa dotyka pięści na łuku;\n- w pierwszych i ostatnich 3 klatkach (obrót kota) łuk lekko dotyka koszulki;\n- naciąg jest krótki, bo łapki kota sięgają tylko 0,64 studa.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T15:14:11+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/BronieKlas",
+   "etykieta": "BronieKlas"
+  },
+  {
+   "typ": "studio",
+   "cel": "Workspace/TestWalki2",
+   "etykieta": "TestWalki2"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "gra": "bc"
+}
