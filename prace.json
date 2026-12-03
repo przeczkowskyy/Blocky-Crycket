@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T12:13:14+01:00",
+ "aktualizacja": "2026-12-03T12:18:19+01:00",
  "prace": [
   {
    "id": "bronie-gladkie-bagno",
@@ -26,10 +26,10 @@
    "id": "bronie-gladkie-dzungla-mag",
    "tytul": "Bronie gładkie: Mag Dżungli (próba Sonneta)",
    "stan": "w_toku",
-   "etap": "poprawki Kokosowej Laski + 3 pozostałe bronie Maga",
+   "etap": "gotowe: 4 bronie Maga, plansze do oceny",
    "start": "2026-12-03T11:41:27+01:00",
-   "koniec_szacowany": "2026-12-03T13:15:00+01:00",
-   "aktualizacja": "2026-12-03T11:55:36+01:00",
+   "koniec_szacowany": "2026-12-03T12:20:00+01:00",
+   "aktualizacja": "2026-12-03T12:18:19+01:00",
    "obszary": [
     "swiat/postacie/bronie_gladkie_dzungla_mag*",
     "swiat/postacie/wynik/bronie_gladkie/dzungla_mag*"
