@@ -1,0 +1,70 @@
+{
+ "id": "unique_smok_klata",
+ "nazwa": "Zbroja Smoczego Rycerza Burzy",
+ "set": "Smoczy Rycerz Burzy",
+ "klasa": "wojownik",
+ "rzadkosc": "unique",
+ "kolor_efektu": "4FC3FF",
+ "kolor_efektu2": "FFFFFF",
+ "efekty": "aura,luki,puls,krytyk,pryzmat",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.45,
+    0.76
+   ],
+   "opis": "środek napierśnika: iskry z pęknięć"
+  },
+  "Efekt_Luk0": {
+   "pos": [
+    0.6,
+    1.7,
+    0.55
+   ],
+   "opis": "łuk 1: lewy górny koniec pęknięcia"
+  },
+  "Efekt_Luk1": {
+   "pos": [
+    -0.64,
+    1.36,
+    0.5
+   ],
+   "opis": "łuk 1: prawy środek"
+  },
+  "Efekt_Luk2": {
+   "pos": [
+    0.64,
+    1.68,
+    -0.52
+   ],
+   "opis": "łuk 2 (plecy): lewa góra"
+  },
+  "Efekt_Luk3": {
+   "pos": [
+    -0.64,
+    1.5,
+    -0.52
+   ],
+   "opis": "łuk 2 (plecy): prawa strona"
+  }
+ },
+ "czesci": {
+  "Swiec_Pekniecia": {
+   "neon": "5FD3FF",
+   "puls": 0.9,
+   "migotanie": true
+  },
+  "Swiec_OczyNaramiennika": {
+   "neon": "5FD3FF",
+   "puls": 0.8
+  }
+ },
+ "slowa": "słowa jak w swiat/efekty_broni/README.md (gra je klient efektów broni): puls, luki, aura, pyl, krytyk, pryzmat; własne zbroi: chmura (StrojeKotaSiatki)",
+ "budzet_czasteczek": {
+  "cala_zbroja_spoczynek": 13,
+  "cala_zbroja_ruch": 19,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_"
+ }
+}

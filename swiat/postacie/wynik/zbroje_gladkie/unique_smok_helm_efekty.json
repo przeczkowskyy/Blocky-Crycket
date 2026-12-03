@@ -1,0 +1,57 @@
+{
+ "id": "unique_smok_helm",
+ "nazwa": "Hełm Smoczego Rycerza Burzy",
+ "set": "Smoczy Rycerz Burzy",
+ "klasa": "wojownik",
+ "rzadkosc": "unique",
+ "kolor_efektu": "4FC3FF",
+ "kolor_efektu2": "FFFFFF",
+ "efekty": "luki,puls,chmura,pryzmat",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    4.0,
+    -1.3
+   ],
+   "opis": "między rogami: iskry"
+  },
+  "Efekt_Luk0": {
+   "pos": [
+    0.86,
+    4.18,
+    -1.72
+   ],
+   "opis": "szpic lewego rogu"
+  },
+  "Efekt_Luk1": {
+   "pos": [
+    -0.86,
+    4.18,
+    -1.72
+   ],
+   "opis": "szpic prawego rogu"
+  },
+  "Efekt_Chmura": {
+   "pos": [
+    0.0,
+    4.75,
+    -0.2
+   ],
+   "opis": "chmurka burzowa nad głową"
+  }
+ },
+ "czesci": {
+  "Swiec_Oczy": {
+   "neon": "5FD3FF",
+   "puls": 0.8
+  }
+ },
+ "slowa": "słowa jak w swiat/efekty_broni/README.md (gra je klient efektów broni): puls, luki, aura, pyl, krytyk, pryzmat; własne zbroi: chmura (StrojeKotaSiatki)",
+ "budzet_czasteczek": {
+  "cala_zbroja_spoczynek": 13,
+  "cala_zbroja_ruch": 19,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_"
+ }
+}

@@ -256,6 +256,21 @@ end)
 -- format i to samo API co StrojeKota (moduł Pawła bez zmian). Przedmiot, który ten moduł zna, bierzemy z niego;
 -- resztę z StrojeKota (po niej S.ukryjDodatkowo chowa włosy, których StrojeKota nie zna). Moduł szukany bez czekania;
 -- gdy dojdzie później, znacznik „#w” w napisie stroju przebuduje kota.
+-- agent Pawła, 3.12 (polecenie Karola: zbroje 3D z ikon): zbroje z gładkich siatek ubiera Shared.StrojeKotaSiatki
+-- (wzory w ReplicatedStorage.ZbrojeKota); przedmiot, który ten moduł zna, bierzemy z niego w pierwszej kolejności.
+-- Moduł szukany bez czekania (jak moduł Wojownika niżej): gdy go nie ma w miejscu, nic się nie opóźnia.
+local strojeSiatki: any = nil
+local function modulSiatek(): any
+	if strojeSiatki == nil then
+		local wspolne = RS:FindFirstChild("Shared")
+		local ms = wspolne and wspolne:FindFirstChild("StrojeKotaSiatki")
+		if ms and ms:IsA("ModuleScript") then
+			local ok, w = pcall(require, ms)
+			strojeSiatki = if ok and type(w) == "table" then w else false
+		end
+	end
+	return strojeSiatki or nil
+end
 local strojeWojownika: any = nil
 local function modulWojownika(): any
 	if strojeWojownika == nil then
@@ -283,12 +298,13 @@ end
 local function ubierz(s: any, gracz: Player?, klasa: string, skala: number)
 	s.stroj = napisStroju(gracz, klasa)
 	local W = modulWojownika()
-	if not (okStroje or W) or s.stroj == "" or s.stroj == "," then
+	local Z = modulSiatek()
+	if not (okStroje or W or Z) or s.stroj == "" or s.stroj == "," then
 		return
 	end
 	local ids = {}
 	for id in string.gmatch(s.stroj, "[^,%s]+") do
-		local zestaw = (W and W.zestaw(id)) or (okStroje and StrojeKota.zestawy[id])
+		local zestaw = (Z and Z.zestaw(id)) or (W and W.zestaw(id)) or (okStroje and StrojeKota.zestawy[id])
 		if zestaw then
 			for _, cz in ipairs(zestaw) do
 				table.insert(ids, cz)
@@ -299,7 +315,9 @@ local function ubierz(s: any, gracz: Player?, klasa: string, skala: number)
 	end
 	for _, id in ipairs(ids) do
 		local nowe = {}
-		if W and W.ma(id) then
+		if Z and Z.ma(id) then
+			nowe = Z.zaloz(s.model, id, skala)
+		elseif W and W.ma(id) then
 			nowe = W.zaloz(s.model, id, skala)
 		elseif okStroje and StrojeKota.przedmioty[id] then
 			nowe = StrojeKota.zaloz(s.model, id, skala)

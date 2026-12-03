@@ -1,0 +1,342 @@
+--!nonstrict
+--[[
+	StrojeKotaSiatki — zbroje kota z GŁADKICH SIATEK (modele z Blendera według ikon; polecenie Karola 3.12.2026,
+	pilot: Smoczy Rycerz Burzy). PROPOZYCJA. Wzory przedmiotów leżą w ReplicatedStorage.ZbrojeKota (kontener
+	wygenerowany przez swiat/postacie/zbroje_gladkie_roblox.py): Model <id> z siatkami MeshPart.
+
+	Atrybuty siatki: Kosc (kość kota), Poz (Vector3 — środek siatki względem środka kości, układ kości), Para
+	(„x” — ta sama siatka także na kości Right…, „y180” — tam obrócona o 180° wokół Y), Neon (kolor świecenia).
+	Atrybuty modelu: Slot, Nazwa, NazwaPL, Zestaw, UszyKolor / UszySrodek (osłony z prawdziwych uszu rasy, jak
+	w StrojeKota), Ukrywa (wzorce nazw brył głowy, po przecinku), Zakrywa (kości, których bryły ciała chowa zbroja).
+	Zestawy: atrybuty kontenera Zestaw_<nazwa> = „id,id,…”.
+
+	Efekty legend i Unique gra klient efektów broni Karola (Workspace/EfektyBroni, swiat/efekty_broni/README.md) —
+	bez zmian w nim: bryła z atrybutem Glowna jest dla niego „uchwytem” (tag EfektyBroni, atrybuty Efekty,
+	KolorEfektu, Rzadkosc, zaczepy Efekt_*), a pozostałe siatki przedmiotu wiszą pod nią jako dzieci (Swiec_*
+	pulsują, tęczowa obwódka Unique obejmuje cały przedmiot). Spawy zostają do kości — hierarchia ich nie zmienia.
+	Własne słowo zbroi: „chmura” — chmurka burzowa z błyskami nad zaczepem Efekt_Chmura (ten moduł).
+
+	API jak StrojeKota / StrojeKotaWojownika:
+		S.ma(id) -> boolean      S.zestaw(nazwa) -> { id }?      S.zaloz(model, id, skala?) -> { BasePart }
+		S.zdejmij(model)
+	Używa go klient kotów ras (src/client/KotRasySwiatClient.client.luau) przed pozostałymi modułami strojów.
+]]
+
+local RS = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local S = {}
+local KONTENER = "ZbrojeKota"
+local FOLDER = "StrojKota"
+local SKALA_OSLONY = 1.16
+local TAG_EFEKTOW = "EfektyBroni"
+
+-- chmurki burzowe: [emiter chmury] = { bryla, blysk, nastepny }; gasną razem ze schowanym kotem (walka, stół)
+local chmury: { [ParticleEmitter]: any } = {}
+local petlaChmur: RBXScriptConnection? = nil
+
+local function pilnujChmur()
+	if petlaChmur then
+		return
+	end
+	local czas = 0
+	petlaChmur = RunService.Heartbeat:Connect(function(dt)
+		czas += dt
+		if czas < 0.2 then
+			return
+		end
+		czas = 0
+		local teraz, zostalo = os.clock(), false
+		for e, c in pairs(chmury) do
+			if e.Parent == nil or not e:IsDescendantOf(game) then
+				chmury[e] = nil
+			else
+				zostalo = true
+				local widac = c.bryla.Transparency < 0.99 and c.bryla.LocalTransparencyModifier < 0.99
+				e.Enabled = widac
+				if widac and teraz >= c.nastepny then
+					c.blysk:Emit(2)
+					c.nastepny = teraz + 1.4 + math.random() * 2.2
+				end
+			end
+		end
+		if not zostalo and petlaChmur then
+			petlaChmur:Disconnect()
+			petlaChmur = nil
+		end
+	end)
+end
+
+local function chmura(bryla: BasePart, zaczep: Attachment, kolor: Color3, sk: number)
+	local e = Instance.new("ParticleEmitter")
+	e.Name = "EfektChmura"
+	e.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	e.Color = ColorSequence.new(Color3.fromRGB(58, 66, 92), Color3.fromRGB(104, 116, 150))
+	e.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.55 * sk), NumberSequenceKeypoint.new(0.4, 0.95 * sk),
+		NumberSequenceKeypoint.new(1, 0.7 * sk) })
+	e.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.25, 0.35),
+		NumberSequenceKeypoint.new(0.75, 0.45), NumberSequenceKeypoint.new(1, 1) })
+	e.Lifetime = NumberRange.new(1.6, 2.3)
+	e.Rate = 3
+	e.Speed = NumberRange.new(0.1, 0.25)
+	e.SpreadAngle = Vector2.new(180, 180)
+	e.Rotation = NumberRange.new(0, 360)
+	e.RotSpeed = NumberRange.new(-18, 18)
+	e.LightEmission, e.LightInfluence = 0.15, 0.4
+	e.LockedToPart = true
+	e.Parent = zaczep
+	local b = Instance.new("ParticleEmitter")
+	b.Name = "EfektBlysk"
+	b.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	b.Color = ColorSequence.new(Color3.new(1, 1, 1), kolor)
+	b.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.5 * sk), NumberSequenceKeypoint.new(1, 0.08 * sk) })
+	b.Transparency = NumberSequence.new(0, 1)
+	b.Lifetime = NumberRange.new(0.14, 0.28)
+	b.Rate = 0
+	b.Speed = NumberRange.new(1.6 * sk, 3 * sk)
+	b.EmissionDirection = Enum.NormalId.Bottom
+	b.SpreadAngle = Vector2.new(35, 35)
+	b.LightEmission, b.LightInfluence = 1, 0
+	b.LockedToPart = true
+	b.Parent = zaczep
+	chmury[e] = { bryla = bryla, blysk = b, nastepny = os.clock() + 1 }
+	pilnujChmur()
+end
+
+local function kontener(): Instance?
+	local k = RS:FindFirstChild(KONTENER)
+	return if k and k:GetAttribute("Wygenerowane") == true then k else nil
+end
+
+local function wzor(id: string): Model?
+	local k = kontener()
+	local m = k and k:FindFirstChild(id)
+	return if m and m:IsA("Model") then m else nil
+end
+
+function S.ma(id: string): boolean
+	return wzor(id) ~= nil
+end
+
+function S.zestaw(nazwa: string): { string }?
+	local k = kontener()
+	local napis = k and k:GetAttribute("Zestaw_" .. nazwa)
+	if type(napis) ~= "string" then
+		return nil
+	end
+	local ids = {}
+	for id in string.gmatch(napis, "[^,%s]+") do
+		table.insert(ids, id)
+	end
+	return ids
+end
+
+-- widoczne bryły ciała przypięte do kości (bez brył stroju)
+local function przypiete(model: Instance, kosc: BasePart): { BasePart }
+	local w = {}
+	local stroj = model:FindFirstChild(FOLDER)
+	for _, d in ipairs(model:GetDescendants()) do
+		if d:IsA("WeldConstraint") or d:IsA("Weld") then
+			local inny = (d.Part0 == kosc and d.Part1) or (d.Part1 == kosc and d.Part0) or nil
+			if inny and inny:IsA("BasePart") and inny.Transparency < 0.9 and not (stroj and inny:IsDescendantOf(stroj)) then
+				table.insert(w, inny)
+			end
+		end
+	end
+	return w
+end
+
+-- osłony uszu w kształcie uszu rasy (jak StrojeKota): kopie brył ucha powiększone wokół środka ucha
+local function oslonyUszu(model: Instance, kolor: string, srodekKolor: string, rodzic: Instance, nowe: { BasePart })
+	for _, nazwa in ipairs({ "RightEar", "LeftEar" }) do
+		local kosc = model:FindFirstChild(nazwa, true)
+		if kosc and kosc:IsA("BasePart") then
+			local czesci = przypiete(model, kosc)
+			local lo, hi = Vector3.one * math.huge, Vector3.one * -math.huge
+			for _, p in ipairs(czesci) do
+				local rel, pol = kosc.CFrame:ToObjectSpace(p.CFrame), p.Size / 2
+				for _, sx in ipairs({ -1, 1 }) do
+					for _, sy in ipairs({ -1, 1 }) do
+						for _, sz in ipairs({ -1, 1 }) do
+							local r = rel:PointToWorldSpace(Vector3.new(pol.X * sx, pol.Y * sy, pol.Z * sz))
+							lo, hi = lo:Min(r), hi:Max(r)
+						end
+					end
+				end
+			end
+			local srodek = (lo + hi) / 2
+			for i, p in ipairs(czesci) do
+				if not string.find(p.Name, "kepka") then
+					local k = p:Clone()
+					for _, dz in ipairs(k:GetChildren()) do
+						if not dz:IsA("DataModelMesh") then
+							dz:Destroy()
+						end
+					end
+					local rel = kosc.CFrame:ToObjectSpace(p.CFrame)
+					k.Name = string.format("oslona_%s_%02d", nazwa, i)
+					k.Size = p.Size * SKALA_OSLONY
+					k.CFrame = kosc.CFrame * (CFrame.new(srodek + (rel.Position - srodek) * SKALA_OSLONY) * rel.Rotation)
+					k.Color = Color3.fromHex(if string.find(p.Name, "srodek") then srodekKolor else kolor)
+					k.Material = Enum.Material.SmoothPlastic
+					k.Transparency = 0
+					k.Anchored, k.CanCollide, k.CanQuery, k.CanTouch, k.Massless = false, false, false, false, true
+					local w = Instance.new("WeldConstraint")
+					w.Part0, w.Part1 = kosc, k
+					w.Parent = k
+					k.Parent = rodzic
+					table.insert(nowe, k)
+				end
+			end
+			for _, p in ipairs(czesci) do
+				p.Transparency = 1 -- prawdziwe ucho siedzi pod osłoną
+			end
+		end
+	end
+end
+
+local function schowajNaGlowie(model: Instance, wzorce: { string })
+	local glowa = model:FindFirstChild("Head", true)
+	if not (glowa and glowa:IsA("BasePart")) then
+		return
+	end
+	for _, p in ipairs(przypiete(model, glowa)) do
+		for _, w in ipairs(wzorce) do
+			if string.find(p.Name, w) then
+				p.Transparency = 1
+				break
+			end
+		end
+	end
+end
+
+local function lista(napis: any): { string }
+	local w = {}
+	if type(napis) == "string" then
+		for x in string.gmatch(napis, "[^,%s]+") do
+			table.insert(w, x)
+		end
+	end
+	return w
+end
+
+function S.zaloz(model: Instance, id: string, skala: number?): { BasePart }
+	local nowe: { BasePart } = {}
+	local def = wzor(id)
+	if not def then
+		return nowe
+	end
+	local sk = skala or 1
+	local f = model:FindFirstChild(FOLDER)
+	if not f then
+		f = Instance.new("Folder")
+		f.Name = FOLDER
+		f.Parent = model
+	end
+	local stary = f:FindFirstChild(id)
+	if stary then
+		stary:Destroy()
+	end
+	local m = Instance.new("Model")
+	m.Name = id
+	m:SetAttribute("Slot", def:GetAttribute("Slot"))
+	-- zbroja chowa bryły ciała rasy na kościach, które w całości zastępuje (tułów pod kirysem, dłoń w rękawicy)
+	for _, nazwa in ipairs(lista(def:GetAttribute("Zakrywa"))) do
+		local kosc = model:FindFirstChild(nazwa, true)
+		if kosc and kosc:IsA("BasePart") then
+			for _, p in ipairs(przypiete(model, kosc)) do
+				p.Transparency = 1
+			end
+		end
+	end
+	local glowny: BasePart? = nil
+	local reszta: { BasePart } = {}
+	for _, cz in ipairs(def:GetChildren()) do
+		if cz:IsA("MeshPart") then
+			local nazwaKosci = cz:GetAttribute("Kosc")
+			local poz = cz:GetAttribute("Poz")
+			local para = cz:GetAttribute("Para")
+			if type(nazwaKosci) == "string" and typeof(poz) == "Vector3" then
+				local strony = { { nazwaKosci, poz, CFrame.identity } }
+				if para == "x" or para == "y180" then
+					local druga = string.gsub(nazwaKosci, "^Left", "Right")
+					if para == "x" then
+						table.insert(strony, { druga, Vector3.new(-poz.X, poz.Y, poz.Z), CFrame.identity })
+					else
+						table.insert(strony, { druga, Vector3.new(-poz.X, poz.Y, -poz.Z), CFrame.Angles(0, math.pi, 0) })
+					end
+				end
+				for i, strona in ipairs(strony) do
+					local kosc = model:FindFirstChild(strona[1], true)
+					if kosc and kosc:IsA("BasePart") then
+						local p = cz:Clone()
+						p.Name = cz.Name .. (if i == 2 then "_P" else "")
+						p.Size = cz.Size * sk
+						p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.Massless = false, false, false, false, true
+						p.CastShadow = false
+						p.CFrame = kosc.CFrame * CFrame.new(strona[2] * sk) * strona[3]
+						local w = Instance.new("WeldConstraint")
+						w.Part0, w.Part1 = kosc, p
+						w.Parent = p
+						if cz:GetAttribute("Glowna") == true and i == 1 then
+							glowny = p
+							for _, a in ipairs(p:GetChildren()) do
+								if a:IsA("Attachment") then
+									a.Position *= sk
+								end
+							end
+						else
+							for _, a in ipairs(p:GetChildren()) do
+								if a:IsA("Attachment") then
+									a:Destroy() -- kopia pary bryły głównej: zaczepy efektów tylko po lewej stronie
+								end
+							end
+							table.insert(reszta, p)
+						end
+						table.insert(nowe, p)
+					end
+				end
+			end
+		end
+	end
+	-- pozostałe siatki pod bryłą główną: klient efektów widzi Swiec_* jako dzieci „uchwytu”, obwódka obejmuje całość
+	local rodzic: Instance = glowny or m
+	if glowny then
+		glowny.Parent = m
+	end
+	for _, p in ipairs(reszta) do
+		p.Parent = rodzic
+	end
+	local uszyKolor, uszySrodek = def:GetAttribute("UszyKolor"), def:GetAttribute("UszySrodek")
+	if type(uszyKolor) == "string" then
+		oslonyUszu(model, uszyKolor, if type(uszySrodek) == "string" then uszySrodek else uszyKolor, rodzic, nowe)
+	end
+	local ukrywa = lista(def:GetAttribute("Ukrywa"))
+	if #ukrywa > 0 then
+		schowajNaGlowie(model, ukrywa)
+	end
+	m.Parent = f
+	local efekty = glowny and glowny:GetAttribute("Efekty")
+	if glowny and type(efekty) == "string" and efekty ~= "" then
+		local zaczep = glowny:FindFirstChild("Efekt_Chmura")
+		if zaczep and zaczep:IsA("Attachment") and string.find("," .. efekty .. ",", ",chmura,", 1, true) then
+			local kolor = glowny:GetAttribute("KolorEfektu")
+			chmura(glowny, zaczep, if typeof(kolor) == "Color3" then kolor else Color3.fromRGB(79, 195, 255), sk)
+		end
+		glowny:AddTag(TAG_EFEKTOW) -- po złożeniu: klient efektów czyta dzieci bryły w chwili dodania
+	end
+	return nowe
+end
+
+function S.zdejmij(model: Instance)
+	local f = model:FindFirstChild(FOLDER)
+	if f then
+		for _, d in ipairs(f:GetChildren()) do
+			if wzor(d.Name) then
+				d:Destroy()
+			end
+		end
+	end
+end
+
+return S

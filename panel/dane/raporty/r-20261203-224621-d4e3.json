@@ -1,0 +1,20 @@
+{
+ "id": "r-20261203-224621-d4e3",
+ "tytul": "Zbroja Smoczy Rycerz Burzy — pilot zbroi gładkich",
+ "opis_md": "**Pilot zbroi gładkich** (polecenie Karola z 3.12, skill `modele-z-ikon`): pełna zbroja Unique Wojownika — hełm, kirys z naramiennikami, rękawice, pas, buty — z gładkich siatek z Blendera, przypiętych do kości kota.\n\n- **Plansza:** ikony z arkusza Pawła, modele części, kot w całej zbroi (człowiek z przodu, z boku, z tyłu i w ataku; ork, elf, demon).\n- **Kontrola 7 ras:** głowa, barki i biodra zakryte bez dziur, detale w spoczynku czyste, w ruchu najwięcej 0,16 studa ponad gołe ciało (poziom przyjętych zbroi z klocków).\n- **Efekty Unique (podpięte, jeszcze nieobejrzane w grze):** pulsujące oczy smoka, pęknięcia i kryształ, łuki elektryczne między rogami i po kirysie, chmurka burzowa nad hełmem, pył spod łap, tęczowa obwódka.\n- **Jeszcze nie w grze:** modele czekają na zatwierdzenie folderu wgrywania w Studio Pawła; potem jedna próba Play.\n- **Słabe strony, które widzę:** hełm jest pudełkowaty (głowa kota to sześcian), pas i rękawice są uproszczone względem ikon, a odstęp od Miecza Gromu i tarczy nie jest jeszcze zmierzony.\n\nReszta zbroi (2 Unique, 6 legend, potem pozostałe) rusza dopiero po ocenie tego pilota.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-03T22:46:21+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/wynik/zbroje_gladkie/unique_smok_plansza.jpg",
+   "etykieta": "Plansza"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Czy przyjmujemy ten styl dla reszty zbroi (pytanie 165)? Co poprawić w pilocie?",
+ "gra": "bc"
+}

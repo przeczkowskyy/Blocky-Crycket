@@ -1,0 +1,28 @@
+{
+ "id": "unique_smok_rekawice",
+ "nazwa": "Rękawice Smoczego Rycerza Burzy",
+ "set": "Smoczy Rycerz Burzy",
+ "klasa": "wojownik",
+ "rzadkosc": "unique",
+ "kolor_efektu": "4FC3FF",
+ "kolor_efektu2": "FFFFFF",
+ "efekty": "pryzmat",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.86,
+    0.9,
+    0.0
+   ],
+   "opis": "lewa dłoń: iskry (prawa lustrzanie)"
+  }
+ },
+ "czesci": {},
+ "slowa": "słowa jak w swiat/efekty_broni/README.md (gra je klient efektów broni): puls, luki, aura, pyl, krytyk, pryzmat; własne zbroi: chmura (StrojeKotaSiatki)",
+ "budzet_czasteczek": {
+  "cala_zbroja_spoczynek": 13,
+  "cala_zbroja_ruch": 19,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_"
+ }
+}
