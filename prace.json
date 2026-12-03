@@ -2,6 +2,26 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T15:14:39+01:00",
- "prace": []
+ "aktualizacja": "2026-12-03T15:21:45+01:00",
+ "prace": [
+  {
+   "id": "lucznik-przenikania",
+   "tytul": "Łuk i proca: bez przenikania",
+   "stan": "w_toku",
+   "start": "2026-12-03T15:21:45+01:00",
+   "koniec_szacowany": "2026-12-03T17:21:45+01:00",
+   "aktualizacja": "2026-12-03T15:21:45+01:00",
+   "obszary": [
+    "swiat/postacie/kot_zwiadowca.py",
+    "swiat/postacie/chwyty.py",
+    "swiat/test_walki2",
+    "swiat/postacie/bronie_klas*",
+    "swiat/stroje_proba",
+    "studio:TestWalki2",
+    "studio:BronieKota"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
