@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T09:46:03+01:00",
+ "aktualizacja": "2026-12-03T10:04:11+01:00",
  "prace": [
   {
    "id": "bronie-od-nowa-proba",
    "tytul": "Bronie od nowa: próba trzech",
    "stan": "w_toku",
-   "etap": "Analiza ikon i moduł bronie_gladkie",
+   "etap": "Pierwsza broń (Miecz z Huby) gotowa — czeka na ocenę",
    "start": "2026-12-03T09:35:07+01:00",
-   "koniec_szacowany": "2026-12-03T11:46:02+01:00",
-   "aktualizacja": "2026-12-03T09:46:02+01:00",
+   "koniec_szacowany": "2026-12-03T12:04:11+01:00",
+   "aktualizacja": "2026-12-03T10:04:11+01:00",
    "obszary": [
     "swiat/postacie/bronie*",
     "swiat/postacie/kot_bronie.py",
