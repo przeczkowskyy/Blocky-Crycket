@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (workflow broni gładkich: Sonnet buduje, Opus sprawdza)
+- **Karol 3.12 ok. 12:00:** po próbie trzech broni („kierunek jest właściwy”) i próbie tańszego modelu (Kokosowa Laska, Mag Dżungli — ok. 10 min i ok. 220 tys. tokenów zamiast ok. 1 mln tokenów i 3 godzin na trzy bronie przy budowie narzędzia na Opusie): „idziemy tym workflowem. Raportuj mi każdą wypchaną broń. Na samym końcu te bronie, które wyjdą słabo, poprawimy nawet Fablem.”
+- **Workflow:** Sonnet buduje bronie na szablonach rodzin (miecz, łuk, kostur) z najwyżej dwiema rundami poprawek; agent główny (Opus) sprawdza planszę każdej klasy i wskazuje poprawki; każda broń ma osobną planszę i trafia do Karola przy pushu. Trwają: Bagno (9 broni i wygięcie Łuku Rechotka, Opus, z wdrożeniem), Dżungla — Wojownik i Zwiadowca (Opus, same modele), Dżungla — Mag (Sonnet, same modele). Postawa łucznika (klipy Kota-Zwiadowcy) po wdrożeniu Bagna — w [[Zadania]].
+- **Uwaga:** w Studio jest włączony dostęp do zapisów graczy (DataStore). Przy próbie trzech broni dodatkowa sesja Play bez znacznika próby na chwilę zmieniła broń w stroju postaci Karola (przywrócone przed końcem). Agentom zabroniono takich sesji.
+- **Pliki:** [[Zadania]], ten dziennik.
+
 ## 2026-12-03 · Claude Code u Karola (bronie od nowa — próba trzech: gładkie modele z ikon, chwyt, wdrożenie)
 - **Skąd:** Karol odrzucił poranne 24 bronie („nie są gładkie i clean”, zły chwyt w łapie) i wybrał metodę „Blender porządnie, za darmo”; próba na trzech: Miecz z Huby, Łuk Rechotka, Kostur Zarodników. Po pierwszej planszy Karol: „ta miniatura 3D wygląda bardzo dobrze, kierunek jest właściwy… ten miecz jest już wystarczająco dobry i akceptuję go” — potem trzy uwagi koordynatora (warstwowe huby, oliwkowy mech w 2 tonach, spoczynek z boku ciała) wprowadzone.
 - **Metoda (moduł `swiat/postacie/bronie_gladkie.py` + `bronie_gladkie_blender.py`):** ikona prostowana (oś sylwetki pionowo), kształty z ikony — kontur klingi z czarnej linii (krawędzie zasłonięte hubami z prostej RANSAC), linia środkowa i grubość łęczyska i drzewca wiersz po wierszu, położenia hub i grzybów z plam koloru; części z profili (loft superelipsy, bryły obrotowe, metaballe), gładkie cieniowanie, Weighted Normal, budżet przez Decimate; kolor 2–3 tony na materiał z ikony (tekstura-paleta, jedna siatka, jeden materiał). Trójkąty: miecz 3744, łuk 3878, kostur 3448. W module opis, jak dodać nową broń.
