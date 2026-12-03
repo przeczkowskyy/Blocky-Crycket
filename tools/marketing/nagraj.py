@@ -8,6 +8,8 @@
     python tools/marketing/nagraj.py --nazwa jajko --czekaj-na-play 120 --do-wiersza proba.log "L3 (OK|B)" --po 14
         # obok cudzej próby w Play: zaczyna, gdy Play ruszy, kończy `--po` s po pojawieniu się wzorca w logu próby
         # (albo po --sekundy, jeśli wzorzec się nie pojawi) — nagranie kończy się, zanim próba wyłączy Play
+    Uwaga: narzędzie Studio zapisuje najwyżej 30 s od startu nagrania. Dłuższą próbę nagrywaj od kroku tuż przed sceną:
+        --od-wiersza proba.log " L2 OK" --do-wiersza proba.log " L8 " --po 1
 
 Plik ląduje w katalogu marketingu (`%LOCALAPPDATA%\\BlockyCrycket\\marketing\\nagrania\\RRRRMMDD-GGMM_<nazwa>.mp4`),
 poza repozytorium. Dalej: scenariusz montażu (`tools/marketing/montaz.py`) i kolejka (`panel/narzedzia/marketing.py`).
@@ -49,6 +51,9 @@ def main():
                     help="zakończ nagranie, gdy w pliku LOG pojawi się wiersz pasujący do WZORCA (wyrażenie regularne)")
     ap.add_argument("--po", type=float, default=3.0, help="ile sekund nagrywać jeszcze po wzorcu z --do-wiersza")
     ap.add_argument("--opoznienie", type=float, default=0.0, help="ile sekund odczekać po starcie cudzego Play")
+    ap.add_argument("--od-wiersza", nargs=2, metavar=("LOG", "WZORZEC"), default=None,
+                    help="zacznij nagranie dopiero, gdy w pliku LOG pojawi się wiersz pasujący do WZORCA "
+                         "(narzędzie Studio zapisuje tylko pierwsze 30 s nagrania — zaczynaj tuż przed sceną)")
     a = ap.parse_args()
     nazwa = re.sub(r"[^\w-]", "_", a.nazwa, flags=re.UNICODE)[:40] or "scena"
     cel_kat = os.path.join(katalog_marketingu(), "nagrania")
@@ -82,6 +87,19 @@ def main():
                 time.sleep(6.0)                                # gra się ładuje, ekran ładowania znika
             if a.opoznienie > 0 and not wlaczylem:
                 time.sleep(a.opoznienie)
+            if a.od_wiersza:
+                log_start, wz_start = a.od_wiersza[0], re.compile(a.od_wiersza[1])
+                t_od = time.time()
+                while time.time() - t_od < 300:
+                    try:
+                        with open(log_start, encoding="utf-8", errors="replace") as f:
+                            if any(wz_start.search(w) for w in f):
+                                break
+                    except OSError:
+                        pass
+                    time.sleep(0.25)
+                else:
+                    raise StudioError("wzorzec startu nie pojawił się w logu przez 300 s")
             # tuż po starcie Play klient gry bywa jeszcze nieosiągalny — próbujemy do 25 s
             for proba in range(25):
                 r = call("video_capture", {"is_start": True, "datamodel_type": "Client"})
