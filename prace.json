@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T04:23:46+01:00",
+ "aktualizacja": "2026-12-03T04:34:17+01:00",
  "prace": [
   {
    "id": "otoczenie-mapy",
    "tytul": "Otoczenie mapy bez pustki i lewitującej mapy (miasteczko i krainy)",
    "stan": "w_toku",
+   "etap": "pomiar przed gotowy, generator tla",
    "start": "2026-12-03T04:19:44+01:00",
    "koniec_szacowany": "2026-12-03T07:49:44+01:00",
-   "aktualizacja": "2026-12-03T04:19:44+01:00",
+   "aktualizacja": "2026-12-03T04:33:18+01:00",
    "obszary": [
     "mapa:miasteczko_bazar",
     "studio:MiasteczkoBazar",
