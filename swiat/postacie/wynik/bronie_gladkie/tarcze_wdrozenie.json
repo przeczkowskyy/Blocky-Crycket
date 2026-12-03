@@ -1,0 +1,1733 @@
+{
+ "kolo_ratunkowe": {
+  "id": "tarcza_kolo_ratunkowe",
+  "nazwa": "Koło Ratunkowe",
+  "zestaw": "Flisak",
+  "kraina": "bagno",
+  "rzadkosc": "rzadka",
+  "klasa": "wojownik",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "miecz_zestawu": "bagno_miecz_z_wiosla",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/tarcza_kolo_ratunkowe.glb",
+  "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_kolo_ratunkowe_ikona.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/tarcza_kolo_ratunkowe_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "tarcza_kolo_ratunkowe": 3016
+  },
+  "trojkaty": 3016,
+  "zaczep": "LeftGripAttachment",
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "uwaga": "GLB: lico +Z, punkt (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; tarcza leży po zewnętrznej stronie lewego przedramienia (środek tarczy ok. (0, 0.30, 0.42))"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.404,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 38,
+    "miecz": 2.197,
+    "miecz_klatka": 30,
+    "ziemia": 0.555,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.252,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 15,
+    "miecz": 2.245,
+    "miecz_klatka": 0,
+    "ziemia": 0.314,
+    "klatka_ziemi": 16,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 11,
+    "miecz": 1.973,
+    "miecz_klatka": 0,
+    "ziemia": 0.565,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "unik": {
+    "odstep": -0.07,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 1.971,
+    "miecz_klatka": 7,
+    "ziemia": 0.512,
+    "klatka_ziemi": 1,
+    "czysto": false
+   },
+   "trafienie": {
+    "odstep": 0.408,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 5,
+    "miecz": 2.294,
+    "miecz_klatka": 16,
+    "ziemia": 0.582,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.381,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 34,
+    "miecz": 2.089,
+    "miecz_klatka": 0,
+    "ziemia": 0.268,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.317,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 6,
+    "miecz": 1.964,
+    "miecz_klatka": 15,
+    "ziemia": 0.437,
+    "klatka_ziemi": 17,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 2.041,
+    "miecz_klatka": 8,
+    "ziemia": 0.418,
+    "klatka_ziemi": 18,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.141,
+    "bryla": "Kepka (Head)",
+    "klatka": 13,
+    "miecz": 1.906,
+    "miecz_klatka": 18,
+    "ziemia": 0.418,
+    "klatka_ziemi": 21,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.346,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 7,
+    "miecz": 1.93,
+    "miecz_klatka": 7,
+    "ziemia": 0.499,
+    "klatka_ziemi": 16,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.311,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 8,
+    "miecz": 1.2,
+    "miecz_klatka": 18,
+    "ziemia": 0.454,
+    "klatka_ziemi": 21,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 20,
+    "miecz": 2.073,
+    "miecz_klatka": 20,
+    "ziemia": 0.415,
+    "klatka_ziemi": 34,
+    "czysto": false
+   },
+   "kamienna_skora": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 29,
+    "miecz": 2.061,
+    "miecz_klatka": 21,
+    "ziemia": 0.582,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": 0.511,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 9,
+    "miecz": 1.962,
+    "miecz_klatka": 3,
+    "ziemia": 0.557,
+    "klatka_ziemi": 15,
+    "czysto": true
+   }
+  },
+  "kontrola_wymagana": {
+   "odstep_ciala": 0.252,
+   "odstep_miecza": 1.964,
+   "ziemia": 0.268,
+   "zapas": 0.05,
+   "czysto": true
+  },
+  "odbiega_od_ikony": "otwór zamknięty od tyłu ciemnym dnem (inaczej prześwitują pasy i kot); lina uproszczona (łuk, nitka przez lico, dwa zwoje, krótki ogon); bez odblasków"
+ },
+ "kapelusz_muchomora": {
+  "id": "tarcza_kapelusz_muchomora",
+  "nazwa": "Kapelusz Muchomora",
+  "zestaw": "Rycerz Muchomor",
+  "kraina": "bagno",
+  "rzadkosc": "rzadka",
+  "klasa": "wojownik",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "miecz_zestawu": "bagno_miecz_z_huby",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/tarcza_kapelusz_muchomora.glb",
+  "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_kapelusz_muchomora_ikona.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/tarcza_kapelusz_muchomora_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "tarcza_kapelusz_muchomora": 2428
+  },
+  "trojkaty": 2428,
+  "zaczep": "LeftGripAttachment",
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "uwaga": "GLB: lico +Z, punkt (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; tarcza leży po zewnętrznej stronie lewego przedramienia (środek tarczy ok. (0, 0.30, 0.42))"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.429,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 38,
+    "miecz": 2.247,
+    "miecz_klatka": 30,
+    "ziemia": 0.541,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.264,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 15,
+    "miecz": 2.273,
+    "miecz_klatka": 5,
+    "ziemia": 0.474,
+    "klatka_ziemi": 17,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": -0.079,
+    "bryla": "Kepka (Head)",
+    "klatka": 10,
+    "miecz": 2.086,
+    "miecz_klatka": 10,
+    "ziemia": 0.643,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "unik": {
+    "odstep": -0.073,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 2.1,
+    "miecz_klatka": 7,
+    "ziemia": 0.572,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "trafienie": {
+    "odstep": 0.394,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 5,
+    "miecz": 2.356,
+    "miecz_klatka": 0,
+    "ziemia": 0.572,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.369,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 34,
+    "miecz": 2.05,
+    "miecz_klatka": 0,
+    "ziemia": 0.5,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.341,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 6,
+    "miecz": 2.27,
+    "miecz_klatka": 15,
+    "ziemia": 0.572,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": -0.079,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "miecz": 2.082,
+    "miecz_klatka": 8,
+    "ziemia": 0.572,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.151,
+    "bryla": "Kepka (Head)",
+    "klatka": 13,
+    "miecz": 2.151,
+    "miecz_klatka": 12,
+    "ziemia": 0.572,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.369,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 7,
+    "miecz": 1.905,
+    "miecz_klatka": 7,
+    "ziemia": 0.572,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.323,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 8,
+    "miecz": 1.122,
+    "miecz_klatka": 19,
+    "ziemia": 0.572,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 18,
+    "miecz": 2.149,
+    "miecz_klatka": 16,
+    "ziemia": 0.572,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "kamienna_skora": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 19,
+    "miecz": 2.21,
+    "miecz_klatka": 21,
+    "ziemia": 0.572,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": 0.522,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 9,
+    "miecz": 1.881,
+    "miecz_klatka": 3,
+    "ziemia": 0.549,
+    "klatka_ziemi": 15,
+    "czysto": true
+   }
+  },
+  "kontrola_wymagana": {
+   "odstep_ciala": 0.264,
+   "odstep_miecza": 2.05,
+   "ziemia": 0.474,
+   "zapas": 0.05,
+   "czysto": true
+  },
+  "odbiega_od_ikony": "12 kropek zamiast ok. 20 (płaskie dyski); trzon tylko krótki, z tyłu; blaszki od spodu (tył tarczy)"
+ },
+ "packa_na_muchy": {
+  "id": "tarcza_packa_na_muchy",
+  "nazwa": "Wielka Packa na Muchy",
+  "zestaw": "Komarnik",
+  "kraina": "bagno",
+  "rzadkosc": "rzadka",
+  "klasa": "wojownik",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "miecz_zestawu": "bagno_komarza_szpada",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/tarcza_packa_na_muchy.glb",
+  "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_packa_na_muchy_ikona.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/tarcza_packa_na_muchy_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "tarcza_packa_na_muchy": 3266
+  },
+  "trojkaty": 3266,
+  "zaczep": "LeftGripAttachment",
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "uwaga": "GLB: lico +Z, punkt (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; tarcza leży po zewnętrznej stronie lewego przedramienia (środek tarczy ok. (0, 0.30, 0.42))"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.399,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 38,
+    "miecz": 2.265,
+    "miecz_klatka": 30,
+    "ziemia": 0.706,
+    "klatka_ziemi": 24,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.304,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 15,
+    "miecz": 2.241,
+    "miecz_klatka": 5,
+    "ziemia": 0.55,
+    "klatka_ziemi": 17,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 14,
+    "miecz": 2.035,
+    "miecz_klatka": 10,
+    "ziemia": 0.746,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "unik": {
+    "odstep": -0.072,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 2.033,
+    "miecz_klatka": 7,
+    "ziemia": 0.663,
+    "klatka_ziemi": 11,
+    "czysto": false
+   },
+   "trafienie": {
+    "odstep": 0.377,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 5,
+    "miecz": 2.359,
+    "miecz_klatka": 16,
+    "ziemia": 0.711,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.372,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 32,
+    "miecz": 1.949,
+    "miecz_klatka": 0,
+    "ziemia": 0.312,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.314,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 6,
+    "miecz": 2.213,
+    "miecz_klatka": 14,
+    "ziemia": 0.574,
+    "klatka_ziemi": 15,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 2.031,
+    "miecz_klatka": 8,
+    "ziemia": 0.455,
+    "klatka_ziemi": 15,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.144,
+    "bryla": "Kepka (Head)",
+    "klatka": 13,
+    "miecz": 2.078,
+    "miecz_klatka": 12,
+    "ziemia": 0.495,
+    "klatka_ziemi": 18,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.34,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 7,
+    "miecz": 2.122,
+    "miecz_klatka": 15,
+    "ziemia": 0.562,
+    "klatka_ziemi": 15,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.294,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 8,
+    "miecz": 1.601,
+    "miecz_klatka": 15,
+    "ziemia": 0.623,
+    "klatka_ziemi": 19,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": -0.074,
+    "bryla": "Kepka (Head)",
+    "klatka": 18,
+    "miecz": 2.053,
+    "miecz_klatka": 16,
+    "ziemia": 0.389,
+    "klatka_ziemi": 30,
+    "czysto": false
+   },
+   "kamienna_skora": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 2.052,
+    "miecz_klatka": 23,
+    "ziemia": 0.711,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": 0.513,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 9,
+    "miecz": 2.081,
+    "miecz_klatka": 4,
+    "ziemia": 0.698,
+    "klatka_ziemi": 15,
+    "czysto": true
+   }
+  },
+  "kontrola_wymagana": {
+   "odstep_ciala": 0.304,
+   "odstep_miecza": 1.949,
+   "ziemia": 0.312,
+   "zapas": 0.05,
+   "czysto": true
+  },
+  "odbiega_od_ikony": "siatka to pełna jasna płyta z prętami 5×7 (na ikonie 7×8, przezroczysta); komar uproszczony (3 nogi, skrzydła bez żyłek); bez pęknięć drewna"
+ },
+ "pancerz_klodoklapa": {
+  "id": "tarcza_pancerz_klodoklapa",
+  "nazwa": "Tarcza z Pancerza Kłodokłapa",
+  "zestaw": "Pancerz Kłodokłapa",
+  "kraina": "bagno",
+  "rzadkosc": "epicka",
+  "klasa": "wojownik",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "miecz_zestawu": "bagno_zebata_szabla",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/tarcza_pancerz_klodoklapa.glb",
+  "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_pancerz_klodoklapa_ikona.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/tarcza_pancerz_klodoklapa_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "tarcza_pancerz_klodoklapa": 3624
+  },
+  "trojkaty": 3624,
+  "zaczep": "LeftGripAttachment",
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "uwaga": "GLB: lico +Z, punkt (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; tarcza leży po zewnętrznej stronie lewego przedramienia (środek tarczy ok. (0, 0.30, 0.42))"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.367,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 38,
+    "miecz": 2.194,
+    "miecz_klatka": 30,
+    "ziemia": 0.543,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.202,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 15,
+    "miecz": 2.239,
+    "miecz_klatka": 1,
+    "ziemia": 0.456,
+    "klatka_ziemi": 17,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": -0.085,
+    "bryla": "Glowa (Head)",
+    "klatka": 14,
+    "miecz": 1.977,
+    "miecz_klatka": 10,
+    "ziemia": 0.637,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "unik": {
+    "odstep": -0.078,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 2.002,
+    "miecz_klatka": 7,
+    "ziemia": 0.562,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "trafienie": {
+    "odstep": 0.32,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 5,
+    "miecz": 2.298,
+    "miecz_klatka": 0,
+    "ziemia": 0.562,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.372,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 32,
+    "miecz": 2.062,
+    "miecz_klatka": 0,
+    "ziemia": 0.462,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.278,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 6,
+    "miecz": 2.089,
+    "miecz_klatka": 15,
+    "ziemia": 0.562,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 2.035,
+    "miecz_klatka": 8,
+    "ziemia": 0.562,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.078,
+    "bryla": "Glowa (Head)",
+    "klatka": 13,
+    "miecz": 1.99,
+    "miecz_klatka": 18,
+    "ziemia": 0.562,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.305,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 7,
+    "miecz": 1.972,
+    "miecz_klatka": 15,
+    "ziemia": 0.562,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.237,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 8,
+    "miecz": 1.297,
+    "miecz_klatka": 18,
+    "ziemia": 0.562,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 18,
+    "miecz": 2.111,
+    "miecz_klatka": 20,
+    "ziemia": 0.542,
+    "klatka_ziemi": 30,
+    "czysto": false
+   },
+   "kamienna_skora": {
+    "odstep": -0.078,
+    "bryla": "Kepka (Head)",
+    "klatka": 19,
+    "miecz": 2.113,
+    "miecz_klatka": 25,
+    "ziemia": 0.562,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": 0.473,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 9,
+    "miecz": 2.036,
+    "miecz_klatka": 10,
+    "ziemia": 0.542,
+    "klatka_ziemi": 15,
+    "czysto": true
+   }
+  },
+  "kontrola_wymagana": {
+   "odstep_ciala": 0.202,
+   "odstep_miecza": 2.062,
+   "ziemia": 0.456,
+   "zapas": 0.05,
+   "czysto": true
+  },
+  "odbiega_od_ikony": "obrys okrągły z pięcioma sękami zamiast poszarpanej kłody; 16 kłów (na ikonie ok. 24); bez słojów wokół oka"
+ },
+ "muszla_przyplywu": {
+  "id": "tarcza_muszla_przyplywu",
+  "nazwa": "Muszla Przypływu",
+  "zestaw": "Król Topieli",
+  "kraina": "bagno",
+  "rzadkosc": "legendarna",
+  "klasa": "wojownik",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "miecz_zestawu": "legenda_krol_topieli",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/tarcza_muszla_przyplywu.glb",
+  "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_muszla_przyplywu_ikona.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/tarcza_muszla_przyplywu_plansza.jpg",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/tarcza_muszla_przyplywu_efekty.json",
+  "siatki": {
+   "tarcza_muszla_przyplywu": 2024,
+   "Swiec_Perla": 252,
+   "Swiec_Woda": 724
+  },
+  "trojkaty": 3000,
+  "zaczep": "LeftGripAttachment",
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "uwaga": "GLB: lico +Z, punkt (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; tarcza leży po zewnętrznej stronie lewego przedramienia (środek tarczy ok. (0, 0.30, 0.42))"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.394,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 38,
+    "miecz": 2.237,
+    "miecz_klatka": 30,
+    "ziemia": 0.457,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.241,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 16,
+    "miecz": 2.282,
+    "miecz_klatka": 1,
+    "ziemia": 0.445,
+    "klatka_ziemi": 16,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 11,
+    "miecz": 2.058,
+    "miecz_klatka": 0,
+    "ziemia": 0.637,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "unik": {
+    "odstep": -0.077,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 2.052,
+    "miecz_klatka": 7,
+    "ziemia": 0.482,
+    "klatka_ziemi": 11,
+    "czysto": false
+   },
+   "trafienie": {
+    "odstep": 0.37,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 4,
+    "miecz": 2.343,
+    "miecz_klatka": 11,
+    "ziemia": 0.51,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.372,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 32,
+    "miecz": 2.093,
+    "miecz_klatka": 0,
+    "ziemia": 0.157,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.305,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 6,
+    "miecz": 2.184,
+    "miecz_klatka": 15,
+    "ziemia": 0.372,
+    "klatka_ziemi": 15,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "miecz": 2.082,
+    "miecz_klatka": 8,
+    "ziemia": 0.271,
+    "klatka_ziemi": 15,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.118,
+    "bryla": "Kepka (Head)",
+    "klatka": 13,
+    "miecz": 2.104,
+    "miecz_klatka": 12,
+    "ziemia": 0.292,
+    "klatka_ziemi": 18,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.331,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 7,
+    "miecz": 1.96,
+    "miecz_klatka": 15,
+    "ziemia": 0.364,
+    "klatka_ziemi": 15,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.291,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 8,
+    "miecz": 1.243,
+    "miecz_klatka": 18,
+    "ziemia": 0.42,
+    "klatka_ziemi": 19,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": -0.078,
+    "bryla": "Kepka (Head)",
+    "klatka": 16,
+    "miecz": 2.155,
+    "miecz_klatka": 18,
+    "ziemia": 0.202,
+    "klatka_ziemi": 30,
+    "czysto": false
+   },
+   "kamienna_skora": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 2.093,
+    "miecz_klatka": 23,
+    "ziemia": 0.51,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": 0.488,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 9,
+    "miecz": 1.865,
+    "miecz_klatka": 3,
+    "ziemia": 0.464,
+    "klatka_ziemi": 9,
+    "czysto": true
+   }
+  },
+  "kontrola_wymagana": {
+   "odstep_ciala": 0.241,
+   "odstep_miecza": 2.093,
+   "ziemia": 0.157,
+   "zapas": 0.05,
+   "czysto": true
+  },
+  "odbiega_od_ikony": "11 żeber (na ikonie 9); woda jako gładki strumień i lustro w misie, bez zawijasów (to efekt); opalizacja i poświata perły to efekt"
+ },
+ "parasol_plazowy": {
+  "id": "tarcza_parasol_plazowy",
+  "nazwa": "Parasol Plażowy",
+  "zestaw": "Turysta z Maczetą",
+  "kraina": "dzungla",
+  "rzadkosc": "rzadka",
+  "klasa": "wojownik",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "miecz_zestawu": "dzungla_maczeta_turysty",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/tarcza_parasol_plazowy.glb",
+  "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_parasol_plazowy_ikona.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/tarcza_parasol_plazowy_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "tarcza_parasol_plazowy": 2268
+  },
+  "trojkaty": 2268,
+  "zaczep": "LeftGripAttachment",
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "uwaga": "GLB: lico +Z, punkt (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; tarcza leży po zewnętrznej stronie lewego przedramienia (środek tarczy ok. (0, 0.30, 0.42))"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.367,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 38,
+    "miecz": 2.139,
+    "miecz_klatka": 30,
+    "ziemia": 0.564,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.166,
+    "bryla": "Ogon pasek 1 (TailTip)",
+    "klatka": 14,
+    "miecz": 2.193,
+    "miecz_klatka": 0,
+    "ziemia": 0.473,
+    "klatka_ziemi": 17,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 20,
+    "miecz": 1.875,
+    "miecz_klatka": 10,
+    "ziemia": 0.662,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "unik": {
+    "odstep": -0.078,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 1.846,
+    "miecz_klatka": 7,
+    "ziemia": 0.585,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "trafienie": {
+    "odstep": 0.341,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 5,
+    "miecz": 2.247,
+    "miecz_klatka": 0,
+    "ziemia": 0.585,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.36,
+    "bryla": "Palce (LeftFoot)",
+    "klatka": 16,
+    "miecz": 1.924,
+    "miecz_klatka": 0,
+    "ziemia": 0.384,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.28,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 6,
+    "miecz": 1.932,
+    "miecz_klatka": 15,
+    "ziemia": 0.249,
+    "klatka_ziemi": 14,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "miecz": 1.968,
+    "miecz_klatka": 8,
+    "ziemia": 0.357,
+    "klatka_ziemi": 15,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.089,
+    "bryla": "Kepka (Head)",
+    "klatka": 13,
+    "miecz": 1.898,
+    "miecz_klatka": 15,
+    "ziemia": 0.211,
+    "klatka_ziemi": 18,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.309,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 7,
+    "miecz": 1.7,
+    "miecz_klatka": 10,
+    "ziemia": 0.237,
+    "klatka_ziemi": 14,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.268,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 8,
+    "miecz": 1.473,
+    "miecz_klatka": 17,
+    "ziemia": 0.347,
+    "klatka_ziemi": 19,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": -0.077,
+    "bryla": "Kepka (Head)",
+    "klatka": 16,
+    "miecz": 1.932,
+    "miecz_klatka": 20,
+    "ziemia": 0.27,
+    "klatka_ziemi": 30,
+    "czysto": false
+   },
+   "kamienna_skora": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 1.931,
+    "miecz_klatka": 21,
+    "ziemia": 0.585,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": 0.473,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 9,
+    "miecz": 1.672,
+    "miecz_klatka": 3,
+    "ziemia": 0.565,
+    "klatka_ziemi": 15,
+    "czysto": true
+   }
+  },
+  "kontrola_wymagana": {
+   "odstep_ciala": 0.166,
+   "odstep_miecza": 1.924,
+   "ziemia": 0.249,
+   "zapas": 0.05,
+   "czysto": true
+  },
+  "odbiega_od_ikony": "8 płatów zamiast 10; kitki tylko z dolnej połowy brzegu; trzonek bez rozwidlenia"
+ },
+ "plaster_ananasa": {
+  "id": "tarcza_plaster_ananasa",
+  "nazwa": "Plaster Ananasa",
+  "zestaw": "Ananasowy Rycerz",
+  "kraina": "dzungla",
+  "rzadkosc": "rzadka",
+  "klasa": "wojownik",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "miecz_zestawu": "dzungla_ananasowy_miecz",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/tarcza_plaster_ananasa.glb",
+  "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_plaster_ananasa_ikona.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/tarcza_plaster_ananasa_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "tarcza_plaster_ananasa": 2152
+  },
+  "trojkaty": 2152,
+  "zaczep": "LeftGripAttachment",
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "uwaga": "GLB: lico +Z, punkt (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; tarcza leży po zewnętrznej stronie lewego przedramienia (środek tarczy ok. (0, 0.30, 0.42))"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.382,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 38,
+    "miecz": 2.156,
+    "miecz_klatka": 30,
+    "ziemia": 0.54,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.212,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 15,
+    "miecz": 2.115,
+    "miecz_klatka": 5,
+    "ziemia": 0.476,
+    "klatka_ziemi": 17,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 14,
+    "miecz": 1.967,
+    "miecz_klatka": 10,
+    "ziemia": 0.655,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "unik": {
+    "odstep": -0.076,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 1.965,
+    "miecz_klatka": 7,
+    "ziemia": 0.568,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "trafienie": {
+    "odstep": 0.346,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 4,
+    "miecz": 2.26,
+    "miecz_klatka": 0,
+    "ziemia": 0.568,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.372,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 32,
+    "miecz": 1.802,
+    "miecz_klatka": 0,
+    "ziemia": 0.479,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.293,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 6,
+    "miecz": 2.25,
+    "miecz_klatka": 19,
+    "ziemia": 0.568,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "miecz": 1.875,
+    "miecz_klatka": 8,
+    "ziemia": 0.568,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.099,
+    "bryla": "Kepka (Head)",
+    "klatka": 13,
+    "miecz": 2.037,
+    "miecz_klatka": 12,
+    "ziemia": 0.568,
+    "klatka_ziemi": 28,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.318,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 7,
+    "miecz": 1.957,
+    "miecz_klatka": 15,
+    "ziemia": 0.568,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.271,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 8,
+    "miecz": 1.673,
+    "miecz_klatka": 18,
+    "ziemia": 0.568,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 18,
+    "miecz": 1.882,
+    "miecz_klatka": 16,
+    "ziemia": 0.564,
+    "klatka_ziemi": 30,
+    "czysto": false
+   },
+   "kamienna_skora": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "miecz": 1.876,
+    "miecz_klatka": 23,
+    "ziemia": 0.568,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": 0.477,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 9,
+    "miecz": 2.057,
+    "miecz_klatka": 2,
+    "ziemia": 0.543,
+    "klatka_ziemi": 15,
+    "czysto": true
+   }
+  },
+  "kontrola_wymagana": {
+   "odstep_ciala": 0.212,
+   "odstep_miecza": 1.802,
+   "ziemia": 0.476,
+   "zapas": 0.05,
+   "czysto": true
+  },
+  "odbiega_od_ikony": "włókna jako 16 klinów dwóch żółci (na ikonie cienkie promienie); skórka z 20 guzami bez ostrych kolców"
+ },
+ "kolo_sterowe": {
+  "id": "tarcza_kolo_sterowe",
+  "nazwa": "Koło Sterowe",
+  "zestaw": "Papuzi Pirat",
+  "kraina": "dzungla",
+  "rzadkosc": "rzadka",
+  "klasa": "wojownik",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "miecz_zestawu": "dzungla_pierzasta_szabla",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/tarcza_kolo_sterowe.glb",
+  "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_kolo_sterowe_ikona.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/tarcza_kolo_sterowe_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "tarcza_kolo_sterowe": 3640
+  },
+  "trojkaty": 3640,
+  "zaczep": "LeftGripAttachment",
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "uwaga": "GLB: lico +Z, punkt (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; tarcza leży po zewnętrznej stronie lewego przedramienia (środek tarczy ok. (0, 0.30, 0.42))"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.386,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 36,
+    "miecz": 2.085,
+    "miecz_klatka": 30,
+    "ziemia": 0.563,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.208,
+    "bryla": "Ogon pasek 1 (TailTip)",
+    "klatka": 13,
+    "miecz": 2.132,
+    "miecz_klatka": 1,
+    "ziemia": 0.505,
+    "klatka_ziemi": 17,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 20,
+    "miecz": 1.854,
+    "miecz_klatka": 0,
+    "ziemia": 0.71,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "unik": {
+    "odstep": -0.079,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 1.959,
+    "miecz_klatka": 7,
+    "ziemia": 0.585,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "trafienie": {
+    "odstep": 0.38,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 6,
+    "miecz": 2.196,
+    "miecz_klatka": 0,
+    "ziemia": 0.585,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.379,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 36,
+    "miecz": 1.929,
+    "miecz_klatka": 0,
+    "ziemia": 0.467,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.297,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 6,
+    "miecz": 2.132,
+    "miecz_klatka": 3,
+    "ziemia": 0.585,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": -0.079,
+    "bryla": "Kepka (Head)",
+    "klatka": 9,
+    "miecz": 1.971,
+    "miecz_klatka": 8,
+    "ziemia": 0.585,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.109,
+    "bryla": "Kepka (Head)",
+    "klatka": 13,
+    "miecz": 1.902,
+    "miecz_klatka": 12,
+    "ziemia": 0.585,
+    "klatka_ziemi": 28,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.326,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 7,
+    "miecz": 2.18,
+    "miecz_klatka": 15,
+    "ziemia": 0.585,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.295,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 8,
+    "miecz": 1.689,
+    "miecz_klatka": 9,
+    "ziemia": 0.585,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 20,
+    "miecz": 2.019,
+    "miecz_klatka": 16,
+    "ziemia": 0.546,
+    "klatka_ziemi": 30,
+    "czysto": false
+   },
+   "kamienna_skora": {
+    "odstep": -0.079,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 1.978,
+    "miecz_klatka": 23,
+    "ziemia": 0.585,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": 0.5,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 9,
+    "miecz": 1.974,
+    "miecz_klatka": 10,
+    "ziemia": 0.563,
+    "klatka_ziemi": 15,
+    "czysto": true
+   }
+  },
+  "kontrola_wymagana": {
+   "odstep_ciala": 0.208,
+   "odstep_miecza": 1.929,
+   "ziemia": 0.467,
+   "zapas": 0.05,
+   "czysto": true
+  },
+  "odbiega_od_ikony": "uchwyty krótsze (do 0,62 od środka); bez nitów na piaście; 8 nitów na obręczy"
+ },
+ "zwiniety_pancernik": {
+  "id": "tarcza_zwiniety_pancernik",
+  "nazwa": "Zwinięty Pancernik",
+  "zestaw": "Pancernik Ruin",
+  "kraina": "dzungla",
+  "rzadkosc": "legendarna",
+  "klasa": "wojownik",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "miecz_zestawu": "legenda_pancernik",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_pancernik.glb",
+  "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_pancernik_ikona.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_pancernik_plansza.jpg",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_pancernik_efekty.json",
+  "siatki": {
+   "tarcza_zwiniety_pancernik": 2728,
+   "Swiec_Runy": 874
+  },
+  "trojkaty": 3602,
+  "zaczep": "LeftGripAttachment",
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "uwaga": "GLB: lico +Z, punkt (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; tarcza leży po zewnętrznej stronie lewego przedramienia (środek tarczy ok. (0, 0.30, 0.42))"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.37,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 38,
+    "miecz": 2.122,
+    "miecz_klatka": 30,
+    "ziemia": 0.497,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.218,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 15,
+    "miecz": 2.173,
+    "miecz_klatka": 0,
+    "ziemia": 0.429,
+    "klatka_ziemi": 17,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 13,
+    "miecz": 1.941,
+    "miecz_klatka": 0,
+    "ziemia": 0.611,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "unik": {
+    "odstep": -0.056,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": 1.971,
+    "miecz_klatka": 7,
+    "ziemia": 0.541,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "trafienie": {
+    "odstep": 0.379,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 5,
+    "miecz": 2.225,
+    "miecz_klatka": 0,
+    "ziemia": 0.541,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.368,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 32,
+    "miecz": 2.058,
+    "miecz_klatka": 0,
+    "ziemia": 0.477,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.281,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 6,
+    "miecz": 2.169,
+    "miecz_klatka": 15,
+    "ziemia": 0.541,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "miecz": 2.018,
+    "miecz_klatka": 8,
+    "ziemia": 0.535,
+    "klatka_ziemi": 19,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.102,
+    "bryla": "Kepka (Head)",
+    "klatka": 13,
+    "miecz": 2.002,
+    "miecz_klatka": 12,
+    "ziemia": 0.508,
+    "klatka_ziemi": 18,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.308,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 7,
+    "miecz": 1.768,
+    "miecz_klatka": 7,
+    "ziemia": 0.541,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.271,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 8,
+    "miecz": 1.33,
+    "miecz_klatka": 18,
+    "ziemia": 0.541,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": -0.073,
+    "bryla": "Kepka (Head)",
+    "klatka": 18,
+    "miecz": 2.08,
+    "miecz_klatka": 20,
+    "ziemia": 0.504,
+    "klatka_ziemi": 30,
+    "czysto": false
+   },
+   "kamienna_skora": {
+    "odstep": -0.076,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "miecz": 2.149,
+    "miecz_klatka": 21,
+    "ziemia": 0.541,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": 0.479,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 9,
+    "miecz": 1.736,
+    "miecz_klatka": 3,
+    "ziemia": 0.512,
+    "klatka_ziemi": 15,
+    "czysto": true
+   }
+  },
+  "kontrola_wymagana": {
+   "odstep_ciala": 0.218,
+   "odstep_miecza": 2.058,
+   "ziemia": 0.429,
+   "zapas": 0.05,
+   "czysto": true
+  },
+  "odbiega_od_ikony": "5 zachodzących pasów wokół głowy; głowa uproszczona (stożek z uszami), łapy jako dwa walce; 6 run na pasach i znak na czole (ikona ma ok. 12)"
+ }
+}

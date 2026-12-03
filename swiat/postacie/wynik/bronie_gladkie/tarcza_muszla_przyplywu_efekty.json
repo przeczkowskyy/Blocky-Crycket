@@ -1,0 +1,87 @@
+{
+ "id": "tarcza_muszla_przyplywu",
+ "nazwa": "Muszla Przypływu",
+ "set": "Król Topieli",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "6FDCF0",
+ "kolor_efektu2": "E8FFFB",
+ "efekty": "aura,puls,krytyk",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    0.27,
+    0.59
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek perły; początek rozbłysku przy bloku (fontanna wody)"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.05,
+    -0.32,
+    0.48
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "krople wody spadające ze strumienia (aura)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0,
+    -0.36,
+    0.44
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dół tarczy: koniec strumienia (zapas, bez słowa smuga)"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0,
+    0.92,
+    0.47
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "góra tarczy: brzeg górnej połowy muszli (zapas)"
+  }
+ },
+ "czesci": {
+  "Swiec_Perla": {
+   "neon": "E8FFFB",
+   "puls": 0.8
+  },
+  "Swiec_Woda": {
+   "neon": "6FDCF0",
+   "puls": 0.25
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.6,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ },
+ "rodzaj": "tarcza",
+ "uwaga": "tarcza: słowa efektów jak legendy; przy bloku klient powinien dać rozbłysk perły i plusk (słowo „blok” — klient efektów go dziś nie zna, na razie `krytyk`)"
+}

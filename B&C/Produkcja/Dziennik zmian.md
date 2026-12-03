@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (9 tarcz nowych setów — modele)
+- **Tarcze Wojownika (Sonnet, modele bez wdrożenia):** Bagno — Koło Ratunkowe, Kapelusz Muchomora, Wielka Packa na Muchy, epicka Tarcza z Pancerza Kłodokłapa, legendarna Muszla Przypływu (świeci perła i woda); Dżungla — Parasol Plażowy, Plaster Ananasa, Koło Sterowe, legendarny Zwinięty Pancernik (świecą runy). Metoda gładka z ikon, 2,2–3,6 tys. trójkątów, chwyt w lewej łapie sprawdzony w spoczynku, chodzie i ataku z mieczem zestawu (margines ≥ +0,17). Plansza `swiat/postacie/wynik/bronie_gladkie/tarcze_plansza.jpg`. Skrzydło Smoka Burzy (Unique) zrobi Opus.
+- **Do wdrożenia:** Kot-Wojownik dziś nie nosi tarczy (tarcze to przedmioty OffHand z klocków dla dawnego modelu człowieka, blok = parada bronią). Trzeba pokazać tarczę na lewej łapie kota w przymierzalni, w świecie i w walce, dopisać wpisy do katalogu i puli kowala oraz ikony; w klipach z uniesioną lewą łapą (wiwat, unik, ciosy specjalne) tarcza dotyka policzka — do poprawy przy wdrożeniu. Premie, nazwy i ceny tarcz — do decyzji ludzi.
+- **Pliki:** `swiat/postacie/bronie_gladkie_tarcze*.py`, `wynik/bronie_gladkie/tarcz*`.
+
 ## 2026-12-03 · Claude Code u Karola (bramy krain: boss leży, czarne paski)
 - **Skąd:** Karol po filmie scenki bram: boss ma leżeć pokonany, a na bramie były czarne paski.
 - **Zmiany:** nowy `swiat/bramy_krain/zrodla/ZwlokStraznika.luau` — lokalny klon strażnika pada klipem „upadek”, ciemnieje i leży do etapu `skok`; klucz wypada z jego środka; zapasowo przewrócenie bryły. Paski: cienkie czarne „Szczeliny” na skrzydłach bramy (z mapy) w zbliżeniu wyglądały jak błąd — w scenie schowane; `KlientCutscenki` chował ekran pasów kinowych `BramaKino` razem z HUD, więc przez ok. 1,7 s pasów nie było, potem wracały grubsze — dodany do `POMIJANE_GUI`.
