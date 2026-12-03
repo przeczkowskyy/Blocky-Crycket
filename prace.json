@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T11:13:35+01:00",
+ "aktualizacja": "2026-12-03T11:15:25+01:00",
  "prace": [
   {
    "id": "bronie-od-nowa-proba",
@@ -24,10 +24,10 @@
    "id": "bronie-od-nowa-wdrozenie",
    "tytul": "Bronie od nowa: wdrożenie trzech",
    "stan": "w_toku",
-   "etap": "Wgrywanie 3 modeli i podmiana w BronieKlas",
+   "etap": "Próba Play trzech broni",
    "start": "2026-12-03T10:58:10+01:00",
-   "koniec_szacowany": "2026-12-03T12:43:35+01:00",
-   "aktualizacja": "2026-12-03T11:13:35+01:00",
+   "koniec_szacowany": "2026-12-03T12:15:25+01:00",
+   "aktualizacja": "2026-12-03T11:15:25+01:00",
    "obszary": [
     "swiat/postacie/kot_wojownik.py",
     "swiat/test_walki2/aktorzy.py",
