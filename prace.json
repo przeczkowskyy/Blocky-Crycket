@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T04:04:01+01:00",
+ "aktualizacja": "2026-12-03T04:14:23+01:00",
  "prace": [
   {
    "id": "jajko-proba",
    "tytul": "Próba leśnego jajka: brak reakcji E bez Rybek — diagnoza i naprawa",
    "stan": "w_toku",
+   "etap": "Lesne 14/14 OK; proba wszystkich jajek",
    "start": "2026-12-03T04:04:01+01:00",
    "koniec_szacowany": "2026-12-03T05:19:01+01:00",
-   "aktualizacja": "2026-12-03T04:04:01+01:00",
+   "aktualizacja": "2026-12-03T04:10:30+01:00",
    "obszary": [
     "swiat/jajka_biomow/**",
     "swiat/pety_proba/**",
