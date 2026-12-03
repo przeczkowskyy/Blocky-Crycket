@@ -243,7 +243,9 @@ AKTORZY_KOTY = [
      "ruch_w_klipie": ["unik", "blok", "miazdzacy_cios", "kamienna_skora"],
      # D-222 (2.12.2026): klipy według RODZAJU BRONI w łapie (swiat/postacie/kot_bronie.py) — akcja albo id
      # umiejętności -> klip; czego tu nie ma, gra jak w „klipy” / „umiejetnosci”. Miecz = cięcie (domyślny „atak”).
-     "bronie": {"mlot": {"atak": "atak_mlot", "krytyk": "atak_mlot"},
+     # miecz: spoczynek z boku ciała, ostrzem w dół (idle_miecz, 3.12.2026 — długie miecze w gardzie przecinały brzuch)
+     "bronie": {"miecz": {"spoczynek": "idle_miecz"},
+                "mlot": {"atak": "atak_mlot", "krytyk": "atak_mlot"},
                 "topor": {"atak": "atak_topor", "krytyk": "atak_topor"},
                 "dzida": {"atak": "atak_pchniecie", "krytyk": "atak_pchniecie"},
                 "sztylet": {"atak": "atak_pchniecie", "krytyk": "atak_pchniecie"}},

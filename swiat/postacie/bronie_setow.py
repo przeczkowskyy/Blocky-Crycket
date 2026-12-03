@@ -124,10 +124,33 @@ def plik_ikony_ui(klucz):
 
 
 # --------------------------------------------------------------------------- dane dla gry
+def gladkie():
+    """{id: ścieżka GLB} broni przebudowanych metodą gładką (swiat/postacie/bronie_gladkie.py, Karol 3.12.2026) —
+    ich GLB zastępuje model z brył w wynik/bronie_<kraina>/przedmioty, a chwyt może mieć własny obrót."""
+    from swiat.postacie import bronie_gladkie as BG
+    return {i: os.path.join(BG.WYNIK, i + ".glb") for i in BG.BRONIE if os.path.isfile(os.path.join(BG.WYNIK, i + ".glb"))}
+
+
+def kopiuj_gladkie(m, cel):
+    """Gładkie GLB do cel/przedmioty (po przebudowie krainy — przebudowa brył ich nie nadpisze). Zwraca listę id."""
+    import shutil
+    ids = [b[0] for b in m.BRONIE]
+    wynik = []
+    for i, glb in gladkie().items():
+        if i in ids:
+            os.makedirs(os.path.join(cel, "przedmioty"), exist_ok=True)
+            shutil.copyfile(glb, os.path.join(cel, "przedmioty", i + ".glb"))
+            wynik.append(i)
+    return wynik
+
+
 def ekwipunek_json(m, cel):
-    """Dane broni dla gry (format ekwipunek.json bronie_klas.py): korekta kota według rodzaju chwytu, korekta upadku,
-    ikona z UI w Roblox, pliki modelu, attachment_pos i wymiary z GLB."""
+    """Dane broni dla gry (format ekwipunek.json bronie_klas.py): korekta kota według rodzaju chwytu (broń gładka
+    z własnym obrotem w łapie: bronie_gladkie.korekta), korekta upadku, ikona z UI w Roblox, pliki modelu,
+    attachment_pos i wymiary z GLB."""
+    from swiat.postacie import bronie_gladkie as BG
     from swiat.postacie import bronie_klas as BK
+    gl = gladkie()
     ik = ikony_roblox()
     opisy = []
     for b in m.BRONIE:
@@ -142,6 +165,12 @@ def ekwipunek_json(m, cel):
                                                                               "rot")}
         for kon in ("fbx", "glb"):
             cz[kon] = "wynik/%s/przedmioty/%s.%s" % (m.ID, id_, kon)
+        if id_ in gl:                                       # model gładki: tylko GLB, chwyt z bronie_gladkie
+            cz["fbx"] = None
+            cz["model"] = "gladki (swiat/postacie/bronie_gladkie.py)"
+            if id_ in BG.AKTORZY:
+                zz, pos, rot = BG.korekta(id_)
+                cz["zaczep"], cz["pos"], cz["rot"] = zz, [round(v, 4) for v in pos], [round(v, 3) for v in rot]
         glb = os.path.join(cel, "przedmioty", id_ + ".glb")
         if os.path.isfile(glb):
             mn, mx, tr = BK.glb_dane(glb)
@@ -256,7 +285,9 @@ def plansza_na_kocie(m, cel, wynik, szer=2400):
 
 
 def po_przebudowie(m, cel):
-    """przebuduj.py: ekwipunek.json (z attachment_pos z GLB) i dwie plansze do oceny w wynik/<moduł>/."""
+    """przebuduj.py: ekwipunek.json (z attachment_pos z GLB) i dwie plansze do oceny w wynik/<moduł>/; najpierw
+    gładkie GLB (bronie_gladkie.py) zastępują modele z brył tych samych broni."""
+    kopiuj_gladkie(m, cel)
     with open(os.path.join(cel, "ekwipunek.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(ekwipunek_json(m, cel), f, ensure_ascii=False, indent=1)
     plansza_porownania(m, os.path.join(cel, m.ID + "_porownanie.png"), cel)

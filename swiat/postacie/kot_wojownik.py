@@ -6,6 +6,7 @@ Broń: kij z kamieniem (broń startowa Wojownika w proporcjach kota, jak w świe
 kostura. Tarczy nie ma (kot w świecie jej nie nosi) — blok to parada kijem (odtwarzacz bez punktu Tarcza pokazuje
 paradę bronią). Klipy (klucz w każdej klatce; kl./s 30):
   idle            spoczynek 2 s: lekki przysiad, kij uniesiony skosem przed sobą, lewa łapa w gardzie, oddech
+  idle_miecz      spoczynek z mieczem 2 s (rodzaj „miecz”, 3.12.2026): łapa z boku ciała, ostrze w dół i do przodu
   chod            chód 0,67 s: kroki Kota-Maga, kij jak w spoczynku
   atak            cięcie 0,8 s: zamach za prawy bark, skośne cięcie z wypadem, TRAFIENIE kl. 10
   ciecie          umiejętność „Cięcie” 1 s: skręt i zamach w bok, poziome cięcie przed sobą z krokiem, TRAFIENIE kl. 15
@@ -48,6 +49,22 @@ _z, _poza, _kostur, _lapka = KM._z, KM._poza, KM._kostur, KM._lapka
 # kij w spoczynku: nadgarstek przed prawym biodrem, kij skosem w górę, do przodu i na zewnątrz
 KIJ_BAZA = dict(cel=(-0.48, -0.4, 0.26), os=(-0.25, 1, 0.55))
 LAPKA_GARDA = dict(cel=(0.4, -0.36, 0.36), palce=(0, -0.3, 1), wnetrze=(-0.5, 1, 0))
+
+
+# miecz w spoczynku (D-222, Karol 3.12.2026 przy Mieczu z Huby: „miecz przecina brzuch po skosie”): łapa opuszczona
+# z boku ciała, ostrze w dół i lekko do przodu (nad ziemią), lewa łapka luźno — klip „idle_miecz” rodzaju „miecz”
+# (aktorzy.py „bronie”; szabla i maczeta biorą wpis miecza). Chód i ataki bez zmian (kij / miecz w gardzie).
+MIECZ_SPOCZYNEK = dict(cel=(-0.26, -0.45, 0.22), os=(-0.25, -0.15, 1.0))   # Miecz z Huby: ciało +0,18, ziemia +0,17
+LAPKA_LUZNO = dict(cel=(0.16, -0.6, 0.06), palce=(0, -1, 0.1), wnetrze=(-1, 0, 0))
+
+
+def poza_spoczynku_miecza(p, nogi_proste=False):
+    nogi = {} if nogi_proste else dict(LeftUpperLeg=(-4, 0, 3), RightUpperLeg=(-4, 0, -3), LeftLowerLeg=(7, 0, 0),
+                                       RightLowerLeg=(7, 0, 0))
+    pz = _poza(p, dict(UpperTorso=(2, 0, 0), Head=(-2, 0, 0), Tail=(20, 0, 0), TailTip=(15, 0, 0), **nogi))
+    _kostur(p, pz, **MIECZ_SPOCZYNEK)
+    _lapka(p, pz, **LAPKA_LUZNO)
+    return pz
 
 
 def poza_bazowa(p, nogi_proste=False):
@@ -317,6 +334,7 @@ def blok(p, dl=24):
 def klipy(p):
     KW.spoczynek_i_chod(p, poza_bazowa)
     KW.wspolne(p)
+    KW.petla(p.klip("idle_miecz", 60, petla=True), poza_spoczynku_miecza(p), KW.ODDECH)
     atak(p)
     atak_mlot(p)
     atak_topor(p)

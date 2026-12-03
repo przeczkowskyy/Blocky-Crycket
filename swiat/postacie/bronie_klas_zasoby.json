@@ -255,9 +255,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 6
+      "Y180": 2
     },
-    "sprawdzono": "2026-12-03 09:07"
+    "sprawdzono": "2026-12-03 11:14"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -406,19 +406,45 @@
   "bagno_miecz_z_huby": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_miecz_z_huby.glb",
-    "sha256": "f1c6f81e789e42070bd66f6c84083e2dad96780520a6e063d9b9cdc50a8ef812",
-    "czas": "2026-12-03 08:42",
-    "operacja": "ac431245-61ef-407a-a873-289b15c8d677",
-    "asset": "80094006143859",
+    "sha256": "fed572de4e7be3e6f8fccc2b80ead0fe8932681cb0d4aa7fb7006b06f00e3873",
+    "czas": "2026-12-03 11:13",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_miecz_z_huby.glb",
+        "sha256": "f1c6f81e789e42070bd66f6c84083e2dad96780520a6e063d9b9cdc50a8ef812",
+        "czas": "2026-12-03 08:42",
+        "operacja": "ac431245-61ef-407a-a873-289b15c8d677",
+        "asset": "80094006143859",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_miecz_z_huby",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            -0.0145,
+            -0.71,
+            -0.0025
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "1f2abe86-6fdf-4106-8e3f-1120af533ecb",
+    "asset": "102354317334877",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/bagno_miecz_z_huby",
     "zaczep": {
       "nazwa": "RightGripAttachment",
       "pos": [
-        -0.0145,
-        -0.71,
-        -0.0025
+        0.015,
+        -0.922,
+        0.0
       ],
       "rot": [
         0,
@@ -550,19 +576,45 @@
   "bagno_luk_rechotka": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_luk_rechotka.glb",
-    "sha256": "06447718ae0264981eae8b2b86fd505e6705b72061c96c2450abafad22ff6eda",
-    "czas": "2026-12-03 08:43",
-    "operacja": "d7160377-a7b3-45a9-bdf4-26e302ff54da",
-    "asset": "93253647901601",
+    "sha256": "4217641f2ff1bfdec935016693f9f0a51451d00b357a9eb268bce33ba7034549",
+    "czas": "2026-12-03 11:13",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_luk_rechotka.glb",
+        "sha256": "06447718ae0264981eae8b2b86fd505e6705b72061c96c2450abafad22ff6eda",
+        "czas": "2026-12-03 08:43",
+        "operacja": "d7160377-a7b3-45a9-bdf4-26e302ff54da",
+        "asset": "93253647901601",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_luk_rechotka",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            0.0,
+            -0.117
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "6fe92119-83a4-41ff-aa8a-d04d14c29ba1",
+    "asset": "117427969538978",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/bagno_luk_rechotka",
     "zaczep": {
       "nazwa": "LeftGripAttachment",
       "pos": [
-        0.0,
-        0.0,
-        -0.117
+        0.106,
+        -0.0345,
+        -0.104
       ],
       "rot": [
         0,
@@ -598,18 +650,44 @@
   "bagno_kostur_zarodnikow": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_kostur_zarodnikow.glb",
-    "sha256": "8337ea790ec79a5ec135090d0bd84545104bb2e87138ddaf33d29c25b1ffcd69",
-    "czas": "2026-12-03 08:43",
-    "operacja": "b96fd502-0c4e-44f4-b4c2-7fdf0696fc80",
-    "asset": "85739351048140",
+    "sha256": "9a5604b9e0b8a2b2aeb3586aed25fd00856f35996387269fe04f5fe86985878c",
+    "czas": "2026-12-03 11:13",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_kostur_zarodnikow.glb",
+        "sha256": "8337ea790ec79a5ec135090d0bd84545104bb2e87138ddaf33d29c25b1ffcd69",
+        "czas": "2026-12-03 08:43",
+        "operacja": "b96fd502-0c4e-44f4-b4c2-7fdf0696fc80",
+        "asset": "85739351048140",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_kostur_zarodnikow",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.02,
+            -0.723,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "75f78e05-f245-47db-9548-8d1d47001732",
+    "asset": "125880386181189",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/bagno_kostur_zarodnikow",
     "zaczep": {
       "nazwa": "RightGripAttachment",
       "pos": [
-        0.02,
-        -0.723,
+        -0.032,
+        -0.2235,
         0.0
       ],
       "rot": [

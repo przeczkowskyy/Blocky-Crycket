@@ -335,6 +335,9 @@ def main():
     ap.add_argument("--sucho", action="store_true", help="bez Studio: sprawdź pliki i pokaż plan")
     ap.add_argument("--studio", default=None)
     ap.add_argument("--tylko", default="", help="id broni po przecinku")
+    ap.add_argument("--nowa-wersja", action="store_true",
+                    help="wgraj: broń, której GLB zmienił się od wgrania (np. model gładki z bronie_gladkie.py), "
+                         "dostaje NOWY zasób — stary wpis idzie do historii „poprzednie” (świadomie, z --tylko)")
     a = ap.parse_args()
     tylko = set(x for x in a.tylko.split(",") if x)
     lista = bronie(tylko)
@@ -386,6 +389,16 @@ def main():
             return kod_http, dane, r["text"] or "", bool(r["is_error"])
 
         if a.co == "wgraj":
+            if a.nowa_wersja:
+                if not tylko:
+                    sys.exit("--nowa-wersja tylko z --tylko <id,…> (świadomie, broń po broni)")
+                for b in lista:
+                    z = st.get(b["id"]) or {}
+                    if z.get("asset") and z.get("sha256") != sha256(b["glb"]):
+                        stare = {k: v for k, v in z.items() if k != "poprzednie"}
+                        st[b["id"]] = {"poprzednie": (z.get("poprzednie") or []) + [stare]}
+                        print("  %s: poprzedni zasób %s do historii — wgrywam nową wersję" % (b["id"], z["asset"]))
+                zapisz_stan(st)
             wgraj(lista, st, luau, chmura, RI, StudioError)
         elif a.co == "wstaw":
             wstaw(lista, st, s, sid, luau)
@@ -413,7 +426,8 @@ def wgraj(lista, st, luau, chmura, RI, StudioError):
                                                                 os.path.relpath(STAN, REPO)))
         if not z.get("operacja"):
             z = {"etap": "wysylanie", "plik": os.path.relpath(plik, REPO).replace(os.sep, "/"), "sha256": sha256(plik),
-                 "czas": time.strftime("%Y-%m-%d %H:%M"), **({"nieudane": z["nieudane"]} if z.get("nieudane") else {})}
+                 "czas": time.strftime("%Y-%m-%d %H:%M"), **({"nieudane": z["nieudane"]} if z.get("nieudane") else {}),
+                 **({"poprzednie": z["poprzednie"]} if z.get("poprzednie") else {})}
             st[b["id"]] = z
             zapisz_stan(st)                                   # BEZ tego zapisu nie wysyłamy
             try:

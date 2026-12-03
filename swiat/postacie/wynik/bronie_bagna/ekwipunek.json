@@ -385,9 +385,9 @@
       0.03
      ],
      "rot": [
-      -41.641,
-      -61.118,
-      62.764
+      -79.285,
+      107.693,
+      -91.937
      ],
      "chwyt": "miecz",
      "zaczep_standardowy": "RightGripAttachment",
@@ -406,18 +406,19 @@
        0.0
       ]
      },
-     "fbx": "wynik/bronie_bagna/przedmioty/bagno_miecz_z_huby.fbx",
+     "fbx": null,
      "glb": "wynik/bronie_bagna/przedmioty/bagno_miecz_z_huby.glb",
-     "trojkaty": 3264,
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3744,
      "attachment_pos": [
-      0.0142,
-      -0.71,
-      0.0024
+      -0.0153,
+      -0.9222,
+      0.0
      ],
      "wymiary": [
-      0.861,
-      2.52,
-      0.345
+      0.956,
+      2.522,
+      0.361
      ]
     }
    ],
@@ -820,18 +821,19 @@
        137.4
       ]
      },
-     "fbx": "wynik/bronie_bagna/przedmioty/bagno_luk_rechotka.fbx",
+     "fbx": null,
      "glb": "wynik/bronie_bagna/przedmioty/bagno_luk_rechotka.glb",
-     "trojkaty": 2728,
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3878,
      "attachment_pos": [
-      0.0,
-      0.0,
-      0.1168
+      -0.1058,
+      -0.0345,
+      0.104
      ],
      "wymiary": [
-      0.425,
-      1.638,
-      0.784
+      0.348,
+      1.811,
+      0.575
      ]
     }
    ],
@@ -958,18 +960,19 @@
        0.0
       ]
      },
-     "fbx": "wynik/bronie_bagna/przedmioty/bagno_kostur_zarodnikow.fbx",
+     "fbx": null,
      "glb": "wynik/bronie_bagna/przedmioty/bagno_kostur_zarodnikow.glb",
-     "trojkaty": 2588,
+     "model": "gladki (swiat/postacie/bronie_gladkie.py)",
+     "trojkaty": 3448,
      "attachment_pos": [
-      -0.02,
-      -0.723,
+      0.0319,
+      -0.2233,
       0.0
      ],
      "wymiary": [
-      0.9,
-      3.216,
-      0.9
+      0.876,
+      2.513,
+      0.823
      ]
     }
    ],

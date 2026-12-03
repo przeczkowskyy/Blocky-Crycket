@@ -30,6 +30,8 @@ Partia „bagno” (3.12.2026, bronie setów — swiat/postacie/bronie_bagna.py;
 Partia „dzungla” (3.12.2026, swiat/postacie/bronie_dzungli.py): D1 Maczeta Turysty (maczeta = cięcie), D2 Ostrze
 Słonecznego Kamienia (miecz), D3 Bananowy Łuk, D4 Łuk Jaguara, D5 Kij do Selfie (Mag: rodzaj kij_do_selfie, czar),
 D6 Wędka Czarodzieja (rodzaj u Maga po poprawce Aktorzy.rodzajBroni), D7 konsola.
+Partia „gladkie” (3.12.2026, swiat/postacie/bronie_gladkie.py): G1 Miecz z Huby, G2 Łuk Rechotka, G3 Kostur
+Zarodników — nowe modele, G4 konsola.
 Wynik: <wyj>/wynik.json. Kod 0 = wszystko OK, 1 = błąd, 2 = brak warunków.
 """
 import argparse
@@ -70,6 +72,13 @@ PARTIE = {
         ("D4", "zwiadowca", "dzungla_luk_jaguara", "luk", "atak_luk", True),
         ("D5", "mag", "dzungla_kij_do_selfie", "kij_do_selfie", "atak", True),
         ("D6", "mag", "bagno_wedka_czarodzieja", "wedka", "atak", True),   # poprawka rodzaju u Maga (S5 Bagna)
+    ),
+    # 3.12.2026: bronie gładkie (swiat/postacie/bronie_gladkie.py) — nowe modele w BronieKlas, Miecz z Huby z własnym
+    # chwytem i spoczynkiem idle_miecz (rodzaj miecz)
+    "gladkie": (
+        ("G1", "wojownik", "bagno_miecz_z_huby", "miecz", "atak", False),
+        ("G2", "zwiadowca", "bagno_luk_rechotka", "luk", "atak_luk", True),
+        ("G3", "mag", "bagno_kostur_zarodnikow", "kostur", "atak", True),
     ),
 }
 
