@@ -2,6 +2,25 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T05:52:55+01:00",
- "prace": []
+ "aktualizacja": "2026-12-03T07:57:59+01:00",
+ "prace": [
+  {
+   "id": "bronie-setow",
+   "tytul": "Bronie setów Bagna i Dżungli",
+   "stan": "w_toku",
+   "start": "2026-12-03T07:57:59+01:00",
+   "koniec_szacowany": "2026-12-03T13:57:59+01:00",
+   "aktualizacja": "2026-12-03T07:57:59+01:00",
+   "obszary": [
+    "swiat/postacie/bronie*",
+    "swiat/postacie/kot_bronie.py",
+    "swiat/test_walki2",
+    "swiat/kowal_proba",
+    "swiat/kuznia/zrodla/DaneKuzni.luau",
+    "studio:BronieKota"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
