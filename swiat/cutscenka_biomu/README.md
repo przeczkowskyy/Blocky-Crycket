@@ -48,6 +48,9 @@ z `BohaterSwiat` i pet zostają przy postaci — pakiet ich nie rusza.
   odpowiada `"zamowienie"` (id, zgoda) i gra przelot jak „odtworz” — tylko krainy przejętej, z prawem wejścia
   (`wymaganie`), jeszcze nie widzianej, gdy nic innego nie trwa; „widział” zapisuje jak zwykle (przy wejściu się nie
   powtarza). Klient przy pytaniu nie odmawia z powodu kamery Scriptable, gdy atrybut kamery wskazuje tę krainę.
+  **Od 3.12.2026** (rozmowa z przewodnikiem 2.12: jedna płynna scenka bez cięć na czarno) taki przelot zaczyna się bez
+  czarnej zasłony: kamera w 1,1 s przelatuje z ujęcia otwartej bramy na początek trasy krainy (`DOLOT_PO_BRAMIE`
+  w `KlientCutscenki`), dalej lot jak zwykle; koniec przelotu (krótkie przyciemnienie i powrót za gracza) bez zmian.
 
 ## Trasy (liczone z map, nie wpisane ręcznie)
 `dane.py` czyta `krotki/znaczniki.json` i `krotki/czesci.json` każdego biomu oraz moduł danych pakietu gry. Węzły:

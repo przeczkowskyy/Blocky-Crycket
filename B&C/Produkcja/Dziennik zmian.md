@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (bramy krain: scenka z kluczem jak u króla)
+- **Skąd:** rozmowa Karola i Pawła z przewodnikiem 2.12 (punkt „Bramy krain” w [[Sesja 2026-12-02 z przewodnikiem — zapis ustaleń]]): jedna płynna scenka na wzór sceny z królem, nagranie do panelu; wznowienie nocne po odnowieniu limitu.
+- **Scenka (`swiat/bramy_krain`, `swiat/cutscenka_biomu`):** po pokonaniu strażnika krainy kamera odjeżdża nad kota, ze strażnika z błyskiem wypada świecący klucz i odbija się przed kotem; kot podnosi klucz, idzie do bramy (przy przeszkodzie na drodze — cięcie pod kłódkę jak u króla), wbija i przekręca klucz, kłódka pęka, łańcuch i klucz opadają, skrzydła się otwierają i od razu, bez czarnej zasłony, kamera wlatuje przez bramę w przelot nowej krainy; przy Pustyni bez przelotu. Klucz istnieje tylko w scenie, nie w ekwipunku. Ok. 25 s z przelotem. Część kodu klucza odzyskana z historii (usunięty 1.12).
+- **Sprawdzenie:** testy bramy 26 i cutscenki 40, wersja do wydania przechodzi; próba w Play 14/14 dla bram do Bagna, Dżungli i Pustyni (z regresją sceny króla); wersja miejsca 793. Nagranie zrobione nocą przy oknie Studio na wierzchu i zaciemnionym ekranie (zgoda Karola 2.12) — GIF i plansza poszły Karolowi, raport w panelu r-20261203-025830-4efa (panel zapisuje obrazy jako JPG, więc GIF widać tam jako pierwszą klatkę; film czeka na obsługę filmów w panelu).
+- **Uwaga:** przy pierwszym Play Studio pokazało okno o modyfikacji pakietów wyłączającej ich automatyczną aktualizację (pusta lista) — agent kliknął OK, które niczego nie cofa; przyczyna nieznana.
+- **Pliki:** `swiat/bramy_krain/` (`ScenkaKrainy.luau`, `dane.py`, `DaneBramKrain.luau`, `KlientBramKrain.client.luau`, `README.md`), `swiat/cutscenka_biomu/` (`KlientCutscenki.client.luau`, `README.md`), `swiat/brama_klodka/testy/proba_krola.py`; [[Zadania]].
+
 ## 2026-12-03 noc · Claude Code u Karola (panel: film i wszystkie zrzuty w karcie sprawy, przewodnik milczy przy naradzie)
 - **Skąd:** samoczynne wznowienie o 2:07 (prośba Karola z 2.12: po odnowieniu limitu prace mają ruszyć same) i zadania z [[Sesja 2026-12-02 z przewodnikiem — zapis ustaleń]]. Okno gry dostało umówione szturchnięcie o wznowienie swojej kolejki.
 - **Film w raporcie:** `raport.py dodaj --film plik.mp4` (MP4 albo WEBM, do 8 MB, najwyżej 2) — dla scenek i animacji. Film zapisuje się obok zrzutów (`film_1.mp4`), raport dostaje pole `filmy`. Lustro i wersja w chmurze kopiują filmy i wszystkie zrzuty spraw czekających na decyzję.

@@ -3,7 +3,7 @@
 """Próba scenki „król daje klucz” przy Bramie Leśnej w Play (29.11.2026) + krótkie demo wideo — wyniki POZA repo.
 
     python -B swiat/brama_klodka/testy/proba_krola.py <folder wyników POZA repo> [--studio <id>] [--bez-filmu] [--kowal]
-                                                      [--bramy-krain [--brama bagno|dzungla|pustynia]]
+                                                      [--bramy-krain [--brama bagno|dzungla|pustynia]] [--film-tylko-bramy]
 
 Play tylko przez tools/studio_mcp.py (znacznik próby: serwer stanu gracza nie czyta i nie pisze prawdziwego zapisu;
 pakiet bramy i tak jest w trybie próby — stan bramy tylko w pamięci). Przebieg:
@@ -18,11 +18,14 @@ pakiet bramy i tak jest w trybie próby — stan bramy tylko w pamięci). Przebi
   K06 po scence: król zniknął, kamera Custom, skrypt Animate postaci włączony, korzeń postaci nie zakotwiczony;
   K07 konsola bez błędów pakietu (BramaKlodka / scenka króla / KotScenki / CutscenkaBiomu);
   K08 (1.12.2026) zaraz po otwarciu — w tej samej scenie — przelot przez Las (serwer cutscenki: „widział” Las, licznik +1).
-  --bramy-krain (swiat/bramy_krain, ten sam Play; od 1.12.2026 bez klucza): gracz w krainie 45 st przed bramą, serwer
-  ustawia PokonalStraznikaLasu jak po wygranej ze Strażnikiem Gaju → B01 kłódka i łańcuch Bagna, wrota zamknięte;
-  B02 sekwencja rusza sama (bez klucza: bez wyrzutu, podnoszenia, skoku); B03 w tej samej sekwencji przelot przez
-  Bagno (serwer: „widział”, licznik +1); B04 kamera Custom, E włączone, postać wolna, zapora i pasy zdjęte, brama
-  otwarta; B05 wejście do Bagna po sekwencji nie powtarza przelotu; zrzuty z dopiskiem _0112.
+  --bramy-krain (swiat/bramy_krain, ten sam Play; od 3.12.2026 scenka z kluczem jak u króla): gracz w krainie 45 st
+  przed bramą, serwer ustawia PokonalStraznikaLasu jak po wygranej ze Strażnikiem Gaju → B01 kłódka i łańcuch Bagna,
+  wrota zamknięte; B02 scenka rusza sama, a jej etapy idą po kolei (atrybut BramaKrainyCzasy): klucz (wypada ze
+  strażnika) → podnosi (kot) → marsz → skok → wisi → obrot → pekniecie → wrota → przelot → koniec, klucz widać w scenie;
+  B03 w tej samej scenie przelot przez Bagno (serwer: „widział”, licznik +1); B04 kamera Custom, E włączone, postać
+  wolna (Animate, prędkość jak przed scenką), zapora, pasy i klucz zdjęte, brama otwarta; B05 wejście do Bagna po
+  scenie nie powtarza przelotu; B06 konsola bez błędów bram krain; zrzuty z dopiskiem _0312.
+  --film-tylko-bramy: film tylko scenki bramy krainy (scenka króla bez filmu).
 Film: narzędzie MCP video_capture (obraz gry z dźwiękiem), ffmpeg tnie do 1280 × 720; plansza klatek obok filmu.
 """
 import json
@@ -118,6 +121,8 @@ KOD_BK = {
     "stan": H + BK + 'if not BK then return H:JSONEncode({ brak = true }) end '
                      'return H:JSONEncode(BK.Sygnaly.SterowanieKlienta:Invoke("stan"))',
     "etap": BK + 'return tostring(BK and BK:GetAttribute("BramaKrainyEtap"))',
+    "czasy": BK + 'return tostring(BK and BK:GetAttribute("BramaKrainyCzasy"))',
+    "marsz": BK + 'return tostring(BK and BK:GetAttribute("BramaKrainyMarsz"))',
     "przed": H + ('local k = workspace:FindFirstChild("%s") local m = k and k:FindFirstChild("DanePasa", true) '
                   'local d = m and require(m) return H:JSONEncode(d and d.przedBrama.punkt or {})') % GRA_B,
     "ustaw": GR + ('local r = gracz.Character.HumanoidRootPart r.AssemblyLinearVelocity = Vector3.zero '
@@ -138,9 +143,12 @@ KOD_CS = {
     "trwa": CS + 'return tostring(c ~= nil and c:GetAttribute("KlientTrwa") == true)',
     # po sekwencji: kamera, E, drążek, kotwica postaci
     "po": H + ('local lp = game:GetService("Players").LocalPlayer local r = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart") '
+               'local h = lp.Character and lp.Character:FindFirstChildOfClass("Humanoid") '
+               'local a = lp.Character and lp.Character:FindFirstChild("Animate") '
                'return H:JSONEncode({ kamera = workspace.CurrentCamera.CameraType.Name, '
                'e = game:GetService("ProximityPromptService").Enabled, kotwica = r ~= nil and r.Anchored, '
-               'zapora = workspace:FindFirstChild("ZaporaBramyKrainy") ~= nil, kino = lp.PlayerGui:FindFirstChild("BramaKino") ~= nil })'),
+               'zapora = workspace:FindFirstChild("ZaporaBramyKrainy") ~= nil, kino = lp.PlayerGui:FindFirstChild("BramaKino") ~= nil, '
+               'ws = h and h.WalkSpeed, animate = a ~= nil and not a.Disabled })'),
 }
 KW = 'local k = workspace:FindFirstChild("KowalProba") '
 KOD_KW = {
@@ -199,9 +207,13 @@ def kowal_e(call, luau, js, czekaj, punkt, zapisz, zrzut):
         time.sleep(0.5)
 
 
+ETAPY_BRAMY = ["klucz", "podnosi", "marsz", "skok", "wisi", "obrot", "pekniecie", "wrota", "przelot", "koniec"]
+
+
 def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film, zrzut):
-    """Brama krainy (swiat/bramy_krain) w tym samym Play, od 1.12.2026: po „wygranej” ze strażnikiem (haczyk: atrybut
-    jak z serwera pasa) brama otwiera się sama i zaraz leci przelot krainy za bramą — jedna sekwencja, bez klucza."""
+    """Brama krainy (swiat/bramy_krain) w tym samym Play, od 3.12.2026: po „wygranej” ze strażnikiem (haczyk: atrybut
+    jak z serwera pasa) jedna scenka na wzór sceny z królem — klucz wypada ze strażnika, kot go podnosi i otwiera nim
+    bramę, zaraz przelot krainy za bramą; klucz tylko w scenie (do ekwipunku nic nie przybywa)."""
     stan = js(KOD_BK["stan"], "Client")
     zapisz("bramy_krain_start", stan)
     przed = js(KOD_BK["przed"], "Server")
@@ -214,34 +226,47 @@ def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film, zrzut):
     # dalsze krainy wpuszczają tylko gracza, który pokonał strażników wcześniejszych (serwer pasa cofa resztę)
     for wczesniejszy in {"dzungla": ["PokonalStraznikaLasu"], "pustynia": ["PokonalStraznikaLasu", "PokonalStraznikaBagna"]}.get(ID_BRAMY, []):
         luau(GR + 'gracz:SetAttribute("%s", true) return "ok"' % wczesniejszy, "Server")
-    # gracz w krainie, 45 st przed przedbramiem (kamera ma przeciąć na bramę bez względu na odległość)
+    # gracz w krainie, 45 st przed przedbramiem (za miejscem strażnika — klucz leci od strażnika ku kotowi)
     luau(KOD_BK["ustaw"] % (x - 45, y + 4, zz, x, y + 4, zz), "Server")
     time.sleep(3.0)
     stan = js(KOD_BK["stan"], "Client")
     punkt("B01", (stan.get(ID_BRAMY) or {}).get("stan") == "zamknieta",
           "brama %s zamknięta z kłódką krainy: %s" % (ID_BRAMY, stan.get(ID_BRAMY) or {}))
+    # wejście do krainy bramy mogło puścić jej przelot (serwer cutscenki pamięta „widział” po swojemu) — próba zaczyna
+    # się, gdy kamera wróciła za gracza i nic nie trwa (jak po prawdziwej walce: scenka czeka na spokój)
+    spokoj = czekaj(lambda: (lambda p: p if p.get("kamera") == "Custom" and luau(KOD_CS["trwa"], "Client") == "false"
+                                       else None)(js(KOD_CS["po"], "Client")), 45, 0.5)
+    zapisz("spokoj_przed_pokonaniem", bool(spokoj))
+    time.sleep(1.0)
     cs0 = js(KOD_CS["gracz"], "Server")
     zapisz("przelot_przed", cs0)
+    po0 = js(KOD_CS["po"], "Client")
+    zapisz("przed_scenka_bramy", po0)
     klip = False
     if film:
         r = call("video_capture", {"is_start": True, "datamodel_type": "Client"})
         klip = not r["is_error"]
+        zapisz("film_bramy_start", time.time())
     luau(KOD_BK["pokonal"], "Server")
     t0 = time.time()
-    etapy, zrobione = [], set()
-    while time.time() - t0 < 90:
+    zapisz("pokonal_t0", t0)
+    etapy, zrobione, klucz_w_scenie = [], set(), None
+    # zrzuty w chwilach: klucz w locie, klucz w łapie, wrota, przelot (zrzut wstrzymuje odpytywanie — kolejność etapów
+    # i tak daje atrybut BramaKrainyCzasy)
+    chwile = {"klucz": (1.5, "klucz_wypada"), "podnosi": (1.0, "kot_podnosi_klucz"), "wrota": (0.9, "otwarcie"),
+              "przelot": (6.0, "przelot")}
+    while time.time() - t0 < 120:
         v = luau(KOD_BK["etap"], "Client").strip('"')
         if not etapy or etapy[-1][0] != v:
             etapy.append((v, round(time.time() - t0, 2)))
             print("  brama:", v, flush=True)
-        if v == ID_BRAMY + ":wrota" and "wrota" not in zrobione:
-            zrobione.add("wrota")
-            time.sleep(0.9)
-            zrzut("brama_%s_otwarcie_0112" % ID_BRAMY)
-        if v == ID_BRAMY + ":przelot" and "przelot" not in zrobione and luau(KOD_CS["trwa"], "Client") == "true":
-            zrobione.add("przelot")
-            time.sleep(6.0)
-            zrzut("przelot_%s_po_bramie_0112" % ID_BRAMY)
+        n = v.split(":", 1)[-1] if v.startswith(ID_BRAMY + ":") else None
+        if n == "podnosi" and klucz_w_scenie is None:
+            klucz_w_scenie = ((js(KOD_BK["stan"], "Client") or {}).get(ID_BRAMY) or {}).get("klucz")
+        if n in chwile and n not in zrobione and (n != "przelot" or luau(KOD_CS["trwa"], "Client") == "true"):
+            zrobione.add(n)
+            time.sleep(chwile[n][0])
+            zrzut("brama_%s_%s_0312" % (ID_BRAMY, chwile[n][1]))
         if v.endswith(":koniec"):
             break
         time.sleep(0.15)
@@ -255,33 +280,61 @@ def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film, zrzut):
         except (ValueError, KeyError, OSError) as ex:
             print("film bramy: nie wyszedł:", ex, flush=True)
     zapisz("etapy_bramy", etapy)
-    nazwy = [e.split(":", 1)[-1] for e, _ in etapy if e.startswith(ID_BRAMY + ":")]
+    czasy = luau(KOD_BK["czasy"], "Client").strip('"')
+    zapisz("czasy_bramy", czasy)
+    zapisz("marsz_bramy", luau(KOD_BK["marsz"], "Client").strip('"'))
+    # „bagno: start 0.00, klucz 0.01, podnosi 3.10, …” → [(etap, s)]
+    lista = []
+    if czasy.startswith(ID_BRAMY + ":"):
+        for kawalek in czasy.split(":", 1)[1].split(","):
+            e = kawalek.strip().rsplit(" ", 1)
+            if len(e) == 2:
+                lista.append((e[0], float(e[1])))
+    nazwy = [e for e, _ in lista if e != "start"]
     start = next((t for e, t in etapy if e.startswith(ID_BRAMY + ":")), None)
-    punkt("B02", start is not None and start < 12 and not any(n in nazwy for n in ("klucz", "lezy", "podnosi", "niesie", "wisi", "skok")),
-          "sekwencja ruszyła sama po %s s, bez klucza; etapy: %s" % (start, " → ".join("%s@%.1f" % x for x in etapy)))
+    punkt("B02", start is not None and start < 12 and nazwy == ETAPY_BRAMY and klucz_w_scenie is True,
+          "scenka ruszyła sama po %s s; etapy po kolei: %s; klucz w scenie %s"
+          % (start, " → ".join("%s@%.1f" % x for x in lista), klucz_w_scenie))
     cs1 = js(KOD_CS["gracz"], "Server")
     zapisz("przelot_po", cs1)
     ost = cs1.get("ostatnia") or {}
-    punkt("B03", nazwy[-1:] == ["koniec"] and "przelot" in nazwy and nazwy.index("przelot") > nazwy.index("wrota")
-          and ost.get("biom") == ID_BRAMY and ost.get("wynik") == "koniec" and (cs1.get("widziane") or {}).get(ID_BRAMY) is True
-          and (cs1.get("licznik") or 0) == (cs0.get("licznik") or 0) + 1,
-          "przelot krainy %s w tej samej sekwencji: ostatni przelot %s, widział %s, licznik %s → %s"
-          % (ID_BRAMY, ost, (cs1.get("widziane") or {}).get(ID_BRAMY), cs0.get("licznik"), cs1.get("licznik")))
+    if ID_BRAMY == "pustynia":
+        # Pustyni nie ma w pakiecie cutscenki: po otwarciu kamera wraca od razu, licznik przelotów bez zmian
+        punkt("B03", nazwy[-1:] == ["koniec"] and (cs1.get("licznik") or 0) == (cs0.get("licznik") or 0),
+              "Pustynia bez przelotu: etapy kończą się na %s, licznik przelotów %s → %s"
+              % (nazwy[-2:], cs0.get("licznik"), cs1.get("licznik")))
+    else:
+        punkt("B03", nazwy[-1:] == ["koniec"] and "przelot" in nazwy and nazwy.index("przelot") > nazwy.index("wrota")
+              and ost.get("biom") == ID_BRAMY and ost.get("wynik") == "koniec" and (cs1.get("widziane") or {}).get(ID_BRAMY) is True
+              and (cs1.get("licznik") or 0) == (cs0.get("licznik") or 0) + 1,
+              "przelot krainy %s w tej samej scenie: ostatni przelot %s, widział %s, licznik %s → %s"
+              % (ID_BRAMY, ost, (cs1.get("widziane") or {}).get(ID_BRAMY), cs0.get("licznik"), cs1.get("licznik")))
+    time.sleep(1.5)  # klucz, kłódka i ogniwa znikają 2,5 s po otwarciu
     po = js(KOD_CS["po"], "Client")
     st = (js(KOD_BK["stan"], "Client") or {}).get(ID_BRAMY) or {}
     zapisz("po_sekwencji", {"po": po, "brama": st})
     punkt("B04", po.get("kamera") == "Custom" and po.get("e") is True and not po.get("kotwica") and not po.get("zapora")
-          and not po.get("kino") and st.get("stan") == "otwarta",
-          "po sekwencji: kamera %s, E %s, kotwica %s, zapora %s, pasy %s, brama %s"
-          % (po.get("kamera"), po.get("e"), po.get("kotwica"), po.get("zapora"), po.get("kino"), st.get("stan")))
+          and not po.get("kino") and st.get("stan") == "otwarta" and po.get("animate") is True
+          and po.get("ws") == po0.get("ws") and not st.get("klucz"),
+          "po scenie: kamera %s, E %s, kotwica %s, zapora %s, pasy %s, brama %s, Animate %s, prędkość %s (przed %s), klucz %s"
+          % (po.get("kamera"), po.get("e"), po.get("kotwica"), po.get("zapora"), po.get("kino"), st.get("stan"),
+             po.get("animate"), po.get("ws"), po0.get("ws"), st.get("klucz")))
     # ponowne wejście: gracz przechodzi przez bramę do krainy za nią — przelot się nie powtarza
     luau(KOD_BK["ustaw"] % (x + 40, y + 4, zz, x + 80, y + 4, zz), "Server")
     time.sleep(6.0)
     cs2 = js(KOD_CS["gracz"], "Server")
     zapisz("przelot_ponowne_wejscie", cs2)
     punkt("B05", cs2.get("faza") == "brak" and cs2.get("licznik") == cs1.get("licznik"),
-          "wejście do krainy %s po sekwencji: faza %s, licznik przelotów %s → %s"
+          "wejście do krainy %s po scenie: faza %s, licznik przelotów %s → %s"
           % (ID_BRAMY, cs2.get("faza"), cs1.get("licznik"), cs2.get("licznik")))
+    kons = call("get_console_output")["text"] or ""
+    zle = [l for l in kons.splitlines() if ("BramyKrain" in l or "ScenkaKrainy" in l or "KotScenki" in l
+                                            or "CutscenkaBiomu" in l)
+           and any(s in l.lower() for s in ("error", "błąd", "przerwana", "stack", "brak startu", "scenka:"))]
+    inne = [l for l in kons.splitlines() if "error" in l.lower() or "stack begin" in l.lower()]
+    zapisz("konsola_bramy", {"zle": zle[:30], "inne_bledy": inne[-30:]})
+    punkt("B06", not zle, "konsola: %d wpisów bram krain z błędem (innych wierszy z „error” w całej konsoli: %d)"
+          % (len(zle), len(inne)))
 
 
 def main():
@@ -423,7 +476,7 @@ def main():
                 m = [m.get("X", 0), m.get("Y", 0), m.get("Z", 0)]
             luau(KOD["ustaw"] % (m[0] - 30, m[1], m[2], m[0], m[1], m[2]), "Server")
             time.sleep(1.2)
-            if film:
+            if film and "--film-tylko-bramy" not in argv:
                 r = call("video_capture", {"is_start": True, "datamodel_type": "Client"})
                 klip = not r["is_error"]
                 log("film:", r["text"][:120])

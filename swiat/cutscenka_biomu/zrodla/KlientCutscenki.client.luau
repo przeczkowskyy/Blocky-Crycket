@@ -196,6 +196,9 @@ end
 -- scenka bramy oddaje kamerę przelotowi krainy za bramą (1.12.2026, Karol 30.11: otwarcie bramy i przelot to jedna
 -- sekwencja; KotScenki.przelot w swiat/brama_klodka): atrybut kamery = id krainy, kamera Scriptable na ujęciu bramy
 local PRZEKAZANIE = "PrzelotPoBramie"
+-- 3.12.2026 (rozmowa z przewodnikiem 2.12: jedna płynna scenka bez cięć na czarno): po scence bramy przelot zaczyna się
+-- bez czarnej zasłony — kamera w tyle sekund przelatuje z ujęcia otwartej bramy na początek trasy krainy
+local DOLOT_PO_BRAMIE = 1.1
 
 local function zajety(biom)
 	if not postacZyje() then
@@ -537,7 +540,8 @@ local function przygotuj(id, biom)
 		return false
 	end
 	local s = { id = id, biom = biom, b = b, lot = false, t0 = os.clock(), zakonczony = false, pomin = false, sprzatanie = {},
-		klatki = {}, podpisy = 0, rykOd = b.trasa.lot + O.straznik.rykPo }
+		klatki = {}, podpisy = 0, rykOd = b.trasa.lot + O.straznik.rykPo,
+		poBramie = workspace.CurrentCamera:GetAttribute(PRZEKAZANIE) == biom }
 	biezaca = s
 	local ok, blad = xpcall(function()
 		kontener:SetAttribute("KlientTrwa", true)
@@ -554,7 +558,9 @@ local function przygotuj(id, biom)
 		ekranTla.Enabled = true
 		ekranNapisow.Enabled = true
 		uloz()
-		zaslonaDo(0, O.zaslona)
+		if not s.poBramie then
+			zaslonaDo(0, O.zaslona)
+		end
 		if s.zakonczony then
 			return
 		end
@@ -563,9 +569,11 @@ local function przygotuj(id, biom)
 		przejmijKamere(s)
 		rozrzedzMgle(s)
 		wymusStraznika(s)
-		local px, py, pz = L.krzywa(b.trasa.poz, b.trasa.n, b.trasa.krok, 0)
-		local cx, cy, cz = L.krzywa(b.trasa.patrz, b.trasa.n, b.trasa.krok, 0)
-		workspace.CurrentCamera.CFrame = CFrame.lookAt(Vector3.new(px, py, pz), Vector3.new(cx, cy, cz))
+		if not s.poBramie then -- (po scence bramy kamera zostaje na ujęciu bramy — dolot w lot())
+			local px, py, pz = L.krzywa(b.trasa.poz, b.trasa.n, b.trasa.krok, 0)
+			local cx, cy, cz = L.krzywa(b.trasa.patrz, b.trasa.n, b.trasa.krok, 0)
+			workspace.CurrentCamera.CFrame = CFrame.lookAt(Vector3.new(px, py, pz), Vector3.new(cx, cy, cz))
+		end
 	end, debug.traceback)
 	if not ok then
 		zglosBlad("przygotowanie", blad)
@@ -638,6 +646,28 @@ end
 
 local function lot(s)
 	local tr = s.b.trasa
+	if s.poBramie then
+		-- dolot: z ujęcia otwartej bramy płynnie na początek trasy (bez zasłony), potem lot jak zwykle
+		local k = workspace.CurrentCamera
+		local px, py, pz = L.krzywa(tr.poz, tr.n, tr.krok, 0)
+		local cx, cy, cz = L.krzywa(tr.patrz, tr.n, tr.krok, 0)
+		local cel = CFrame.lookAt(Vector3.new(px, py, pz), Vector3.new(cx, cy, cz))
+		local od, f0, t0 = k.CFrame, k.FieldOfView, os.clock()
+		while not s.zakonczony and not s.pomin do
+			local a = math.min(1, (os.clock() - t0) / DOLOT_PO_BRAMIE)
+			local e = a * a * (3 - 2 * a)
+			k.CameraType = Enum.CameraType.Scriptable
+			k.CFrame = od:Lerp(cel, e)
+			k.FieldOfView = f0 + (O.kat - f0) * e
+			if a >= 1 then
+				break
+			end
+			RunService.RenderStepped:Wait()
+		end
+		if s.zakonczony then
+			return
+		end
+	end
 	s.t0 = os.clock()
 	napisNadtytulu.Text = O.plansza.nadtytul
 	napisNazwy.Text = s.b.napis

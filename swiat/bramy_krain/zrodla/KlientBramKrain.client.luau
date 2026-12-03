@@ -1,8 +1,9 @@
 --[[
 	KlientBramKrain — bramy na końcu krain u klienta (Script, RunContext = Client, w kontenerze Workspace/BramyKrain;
 	budowa: swiat/bramy_krain/zbuduj.py). Propozycja 29.11.2026 (polecenie Pawła: animacje otwierania pozostałych bram
-	w duchu Bramy Leśnej); przebieg od 1.12.2026 (Karol, sesja główna 30.11): klucz nie trafia do gracza, brama otwiera
-	się sama po strażniku, razem z przelotem przez krainę za bramą. Wariant odwracalny: pakiety krain bez zmian,
+	w duchu Bramy Leśnej); przebieg od 3.12.2026 (rozmowa z przewodnikiem 2.12): po strażniku jedna scenka na wzór sceny
+	z królem — klucz wypada ze strażnika, kot go podnosi i otwiera nim bramę, od razu przelot przez krainę za bramą.
+	Klucz nie trafia do gracza (sesja 30.11) — jest tylko w scenie. Wariant odwracalny: pakiety krain bez zmian,
 	usunięcie kontenera przywraca dzisiejsze bramy.
 
 	Sygnał: wygraną rozstrzyga serwer pasa krainy — ustawia atrybut gracza strażnika (np. PokonalStraznikaLasu = true).
@@ -11,10 +12,10 @@
 		• strażnik pokonany W TEJ sesji, gdy gracz jest w tej krainie: KlientPasa chowa wrota (jak dotąd), a tu w ich
 		  miejscu stoją lokalne kopie z kłódką i niewidzialną zaporą (stan „czeka”). Gdy gracz nie walczy i nie ogląda
 		  innej scenki (kamera za graczem od D.scena.spokoj_s s, bez przelotu, chmur i blokady walki) i jest w krainie
-		  bramy (prostokąt DanePasa.wejscie), gra jedna sekwencja (ScenkaKrainy.otwarcie): kamera przecina na bramę bez
-		  względu na odległość, kłódka pęka, wrota się otwierają, zaraz potem przelot przez krainę za bramą (serwer
-		  cutscenki zapisuje „widział”), kamera wraca za gracza. Gracz poza krainą (np. teleport zaraz po wygranej) —
-		  sekwencja czeka na jego powrót;
+		  bramy (prostokąt DanePasa.wejscie), gra jedna scenka (ScenkaKrainy.otwarcie): klucz wypada z miejsca
+		  strażnika przed kota, kot go podnosi, idzie do bramy (daleko — cięcie pod kłódkę), wbija klucz, kłódka pęka,
+		  wrota się otwierają, zaraz potem przelot przez krainę za bramą (serwer cutscenki zapisuje „widział”), kamera
+		  wraca za gracza. Gracz poza krainą (np. teleport zaraz po wygranej) — scenka czeka na jego powrót;
 		• strażnik pokonany wcześniej (atrybut już przy wejściu albo postęp wczytany z zapisu, gdy gracz jest poza tą
 		  krainą): wrota stoją otwarte (kopie na zawiasach), bez kłódki i bez sekwencji.
 	Haczyki testowe: Sygnaly/SterowanieKlienta ("stan" · "sekwencja", id · "zamknij", id).
@@ -227,7 +228,10 @@ sterowanie.OnInvoke = function(co, id)
 		for k, x in bramy do
 			w[k] = { stan = x.stan, mapa = x.b ~= nil, pokonany = pokonany(x.cfg), wKrainie = wKrainie(x),
 				przed = if x.b then { x.b.przed.X, x.b.przed.Y, x.b.przed.Z } else nil,
-				zapora = x.o ~= nil and x.o.zapora ~= nil, etap = kontener:GetAttribute("BramaKrainyEtap") }
+				zapora = x.o ~= nil and x.o.zapora ~= nil, etap = kontener:GetAttribute("BramaKrainyEtap"),
+				klucz = x.o ~= nil and x.o.folder ~= nil and (x.o.folder:FindFirstChild("BramaKlucz") ~= nil
+					or x.o.folder:FindFirstChild("Klucz trzon") ~= nil), -- (klucz z Blendera albo z klocków)
+				czasy = kontener:GetAttribute("BramaKrainyCzasy") }
 		end
 		return w
 	end
