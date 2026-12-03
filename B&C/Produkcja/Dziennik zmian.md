@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (styl broni przyjęty; Unique zawsze mocniejszym modelem)
+- **Karol po planszy i filmie Kostura Czarnej Dziury (Unique Kosmicznego Arcykota, z efektami: planety na orbicie, obrót galaktyki, smuga, wybuch krytyka, tęczowa obwódka):** „Przecież te wszystkie modele są fantastyczne. Good enough. Możemy lecieć dalej tym stylem. Oczywiście pozwalam na dobrowolne poprawki przez ciebie.” Potem: „Unique zawsze robimy wyższymi modelami.”
+- **Podział pracy:** bronie Unique (Arcykot, Smoczy Rycerz Burzy, Ninja Księżycowego Cienia) robi Opus; 6 legend Bagna i Dżungli robi Sonnet według wzoru efektów (`swiat/efekty_broni/README.md`), Opus sprawdza. Kostur Czarnej Dziury: ciemniejsza, głęboka galaktyka (poprawka agenta), wdrożenie z systemem efektów i do przymierzalni; w kuźni Unique dalej wyłączone (ustawienia Pawła).
+- **Pliki:** ten dziennik.
+
 ## 2026-12-03 · Claude Code u Karola (bronie gładkie Dżungli w grze)
 - **Wdrożenie (Sonnet, 12:47):** 12 broni gładkich Dżungli (Wojownik, Zwiadowca, Mag) wgranych do Roblox i podmienionych w `ReplicatedStorage/BronieKlas`; moduły Dżungli dołączone w `_dolacz_krainy()`; dane przymierzalni przebudowane (obrót w łapie ośmiu broni); kowal, walka i kuźnia bez zmian (rodzaje broni te same). Próba Play 13/13 ze znacznikiem próby. Raport r-20261203-124658-5cf9. Wszystkie 24 zwykłe i epickie bronie Bagna i Dżungli są w grze w nowej metodzie.
 - **Pliki:** `swiat/postacie/bronie_gladkie*.py`, `bronie_klas_*`, `wynik/bronie_dzungli/ekwipunek.json`, `swiat/stroje_proba/zrodla/`, `swiat/test_walki2/testy/proba_broni_play.py`; [[Zadania]].
