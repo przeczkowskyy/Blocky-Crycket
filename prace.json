@@ -2,23 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T11:21:45+01:00",
- "prace": [
-  {
-   "id": "bronie-od-nowa-proba",
-   "tytul": "Bronie od nowa: próba trzech",
-   "stan": "w_toku",
-   "etap": "Pierwsza broń (Miecz z Huby) gotowa — czeka na ocenę",
-   "start": "2026-12-03T09:35:07+01:00",
-   "koniec_szacowany": "2026-12-03T12:04:11+01:00",
-   "aktualizacja": "2026-12-03T10:04:11+01:00",
-   "obszary": [
-    "swiat/postacie/bronie*",
-    "swiat/postacie/kot_bronie.py",
-    "studio:BronieKota"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-03T11:21:48+01:00",
+ "prace": []
 }
