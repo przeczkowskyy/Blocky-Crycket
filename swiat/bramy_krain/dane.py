@@ -57,6 +57,7 @@ USTAWIENIA = {
         # 3.12.2026 (rozmowa z przewodnikiem 2.12, „Do poprawy w grze” p. 4): jedna scenka na wzór sceny z królem —
         # klucz wypada ze strażnika, kot go podnosi, otwiera nim bramę, zaraz potem przelot krainy za bramą
         "spokoj_s": 2.5,             # tyle sekund spokoju (kamera za graczem, bez walki i scenek) przed scenką
+        "upadek_straznika_s": 1.6,   # pokonany strażnik pada (klip „upadek” albo przewrócenie bryły) i leży do końca ujęcia
         "klucz_max": 30.0,           # klucz wylatuje z miejsca strażnika, najwyżej tyle studów od kota
         "upadek_przed": 6.5,         # klucz ląduje najwyżej tyle studów przed kotem (kot do niego podchodzi)
         "lot_klucza_s": 1.1, "wysokosc_lotu": 7.0,

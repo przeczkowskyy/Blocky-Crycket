@@ -340,7 +340,10 @@ local function zakoncz(ok, powod)
 	end)
 end
 
-local POMIJANE_GUI = { TouchGui = true, Freecam = true, LoadingScreen = true }
+-- BramaKino: czarne pasy scenki bramy (swiat/brama_klodka KotScenki.kino) — przelot po otwarciu bramy jest jej ciągiem
+-- dalszym, więc pasy zostają na ekranie bez przerwy (3.12.2026: wcześniej chowaliśmy je razem z HUD, na ok. 1,7 s ekran
+-- był bez pasów, potem wjeżdżały własne, grubsze — na filmie z próby wyglądało to jak migające czarne paski)
+local POMIJANE_GUI = { TouchGui = true, Freecam = true, LoadingScreen = true, BramaKino = true }
 local ELEMENTY_ROBLOX = { Enum.CoreGuiType.PlayerList, Enum.CoreGuiType.Chat, Enum.CoreGuiType.Backpack,
 	Enum.CoreGuiType.EmotesMenu, Enum.CoreGuiType.Health }
 

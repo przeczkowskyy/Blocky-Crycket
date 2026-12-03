@@ -12,7 +12,7 @@ Kod budowy skopiowany z swiat/bramy_krain/zbuduj.py (te same zasady i szablony).
     python -B swiat/bramy_krain/zbuduj.py --publikacja --studio <id>   # bez strażnika Studio (do opublikowania gry)
 
 Co powstaje (tylko w Workspace/BramyKrain z atrybutem Wygenerowane = true; cudzych obiektów budowa NIE zmienia):
-  Moduly/DaneBramKrain, Moduly/ScenkaKrainy               ModuleScript
+  Moduly/DaneBramKrain, Moduly/ScenkaKrainy, Moduly/ZwlokStraznika   ModuleScript
   Moduly/ScenkaBramy, Moduly/KotScenki                    kopie z swiat/brama_klodka/zrodla (klucz, dymek, dźwięki, kot)
   KlientBramKrain (RunContext = Client), SerwerBramKrain (RunContext = Server)
   Sygnaly/SterowanieKlienta                               BindableFunction — haczyki testowe
@@ -47,6 +47,7 @@ LIMIT_ZRODLA = 199000
 SKRYPTY = [
     ("DaneBramKrain.luau", "ModuleScript", "Moduly/DaneBramKrain", None),
     ("ScenkaKrainy.luau", "ModuleScript", "Moduly/ScenkaKrainy", None),
+    ("ZwlokStraznika.luau", "ModuleScript", "Moduly/ZwlokStraznika", None),
     ("swiat/brama_klodka/zrodla/ScenkaBramy.luau", "ModuleScript", "Moduly/ScenkaBramy", None),
     ("swiat/brama_klodka/zrodla/KotScenki.luau", "ModuleScript", "Moduly/KotScenki", None),
     ("SerwerBramKrain.server.luau", "Script", "SerwerBramKrain", "Server"),

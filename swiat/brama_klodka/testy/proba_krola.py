@@ -3,7 +3,7 @@
 """Próba scenki „król daje klucz” przy Bramie Leśnej w Play (29.11.2026) + krótkie demo wideo — wyniki POZA repo.
 
     python -B swiat/brama_klodka/testy/proba_krola.py <folder wyników POZA repo> [--studio <id>] [--bez-filmu] [--kowal]
-                                                      [--bramy-krain [--brama bagno|dzungla|pustynia]] [--film-tylko-bramy]
+                                                      [--bramy-krain [--brama bagno|dzungla|pustynia]] [--film-tylko-bramy] [--bez-okna]
 
 Play tylko przez tools/studio_mcp.py (znacznik próby: serwer stanu gracza nie czyta i nie pisze prawdziwego zapisu;
 pakiet bramy i tak jest w trybie próby — stan bramy tylko w pamięci). Przebieg:
@@ -25,11 +25,17 @@ pakiet bramy i tak jest w trybie próby — stan bramy tylko w pamięci). Przebi
   B03 w tej samej scenie przelot przez Bagno (serwer: „widział”, licznik +1); B04 kamera Custom, E włączone, postać
   wolna (Animate, prędkość jak przed scenką), zapora, pasy i klucz zdjęte, brama otwarta; B05 wejście do Bagna po
   scenie nie powtarza przelotu; B06 konsola bez błędów bram krain; zrzuty z dopiskiem _0312.
+  B01 sprawdza też, że czarne pasy „Szczelina” oryginalnych skrzydeł są schowane; B07 (3.12.2026, uwaga Karola po filmie):
+  w scence pokonany strażnik leży (zwłoki ze szablonu strażnika, klip „upadek”: wysokość części ≤ 70% stojącego,
+  atrybut BramaKrainyZwlok), a po scence zwłok nie ma; B08: pasy kinowe (BramaKino) nie znikają na czas przelotu
+  (cutscenka nie chowa ich z HUD-em).
   --film-tylko-bramy: film tylko scenki bramy krainy (scenka króla bez filmu).
+  --bez-okna: nie wysuwa okna Studio na wierzch (zrzut i film mogą wyjść czarne, gdy okno w tle nie rysuje).
 Film: narzędzie MCP video_capture (obraz gry z dźwiękiem), ffmpeg tnie do 1280 × 720; plansza klatek obok filmu.
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -129,6 +135,9 @@ KOD_BK = {
                    'r.CFrame = CFrame.lookAt(Vector3.new(%f, %f, %f), Vector3.new(%f, %f, %f)) return "ok"'),
     "pokonal": GR + 'gracz:SetAttribute("%s", true) return "ok"' % ATR_B,
     "zapora": 'return tostring(workspace:FindFirstChild("ZaporaBramyKrainy") ~= nil)',
+    # pasy kinowe scenki bramy: istnieją i są włączone ("true"/"false")
+    "kino": ('local g = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("BramaKino") '
+             'return tostring(g ~= nil and g.Enabled)'),
 }
 
 
@@ -216,6 +225,20 @@ def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film, zrzut):
     bramę, zaraz przelot krainy za bramą; klucz tylko w scenie (do ekwipunku nic nie przybywa)."""
     stan = js(KOD_BK["stan"], "Client")
     zapisz("bramy_krain_start", stan)
+    # okno Studio w tle zwykle nie rysuje (zrzut wisi albo jest czarny) — jeden próbny zrzut z krótkim limitem; gdy nie
+    # wyjdzie albo jest czarny, zrzutów i filmu w scence nie robimy (zrzut wisiałby w trakcie scenki i psuł odpytywanie)
+    rysuje = False
+    cel0 = zrzut("render_sprawdzenie_0312", 20)
+    if cel0:
+        try:
+            from PIL import Image, ImageStat
+            rysuje = ImageStat.Stat(Image.open(cel0).convert("L")).mean[0] > 8
+        except Exception as e:  # noqa: BLE001
+            log("render: ", e)
+    zapisz("studio_rysuje", rysuje)
+    log("Studio w tle rysuje:", rysuje)
+    if not rysuje:
+        film = False
     przed = js(KOD_BK["przed"], "Server")
     if not przed or stan.get("brak"):
         punkt("B01", False, "brak kontenera BramyKrain albo danych %s" % GRA_B)
@@ -230,8 +253,10 @@ def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film, zrzut):
     luau(KOD_BK["ustaw"] % (x - 45, y + 4, zz, x, y + 4, zz), "Server")
     time.sleep(3.0)
     stan = js(KOD_BK["stan"], "Client")
-    punkt("B01", (stan.get(ID_BRAMY) or {}).get("stan") == "zamknieta",
-          "brama %s zamknięta z kłódką krainy: %s" % (ID_BRAMY, stan.get(ID_BRAMY) or {}))
+    sb = stan.get(ID_BRAMY) or {}
+    punkt("B01", sb.get("stan") == "zamknieta" and not sb.get("szczelinyWidoczne"),
+          "brama %s zamknięta z kłódką krainy, czarnych pasów skrzydeł widocznych %s z %s: %s"
+          % (ID_BRAMY, sb.get("szczelinyWidoczne"), sb.get("szczeliny"), sb))
     # wejście do krainy bramy mogło puścić jej przelot (serwer cutscenki pamięta „widział” po swojemu) — próba zaczyna
     # się, gdy kamera wróciła za gracza i nic nie trwa (jak po prawdziwej walce: scenka czeka na spokój)
     spokoj = czekaj(lambda: (lambda p: p if p.get("kamera") == "Custom" and luau(KOD_CS["trwa"], "Client") == "false"
@@ -250,11 +275,11 @@ def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film, zrzut):
     luau(KOD_BK["pokonal"], "Server")
     t0 = time.time()
     zapisz("pokonal_t0", t0)
-    etapy, zrobione, klucz_w_scenie = [], set(), None
+    etapy, zrobione, klucz_w_scenie, zwlok_w_scenie, kino_probki = [], set(), None, None, []
     # zrzuty w chwilach: klucz w locie, klucz w łapie, wrota, przelot (zrzut wstrzymuje odpytywanie — kolejność etapów
     # i tak daje atrybut BramaKrainyCzasy)
     chwile = {"klucz": (1.5, "klucz_wypada"), "podnosi": (1.0, "kot_podnosi_klucz"), "wrota": (0.9, "otwarcie"),
-              "przelot": (6.0, "przelot")}
+              "przelot": (6.0, "przelot")} if rysuje else {}
     while time.time() - t0 < 120:
         v = luau(KOD_BK["etap"], "Client").strip('"')
         if not etapy or etapy[-1][0] != v:
@@ -262,7 +287,10 @@ def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film, zrzut):
             print("  brama:", v, flush=True)
         n = v.split(":", 1)[-1] if v.startswith(ID_BRAMY + ":") else None
         if n == "podnosi" and klucz_w_scenie is None:
-            klucz_w_scenie = ((js(KOD_BK["stan"], "Client") or {}).get(ID_BRAMY) or {}).get("klucz")
+            st_p = (js(KOD_BK["stan"], "Client") or {}).get(ID_BRAMY) or {}
+            klucz_w_scenie, zwlok_w_scenie = st_p.get("klucz"), st_p.get("zwlok")
+        if n in ("wrota", "przelot"):
+            kino_probki.append((n, luau(KOD_BK["kino"], "Client").strip('"')))
         if n in chwile and n not in zrobione and (n != "przelot" or luau(KOD_CS["trwa"], "Client") == "true"):
             zrobione.add(n)
             time.sleep(chwile[n][0])
@@ -319,6 +347,18 @@ def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film, zrzut):
           "po scenie: kamera %s, E %s, kotwica %s, zapora %s, pasy %s, brama %s, Animate %s, prędkość %s (przed %s), klucz %s"
           % (po.get("kamera"), po.get("e"), po.get("kotwica"), po.get("zapora"), po.get("kino"), st.get("stan"),
              po.get("animate"), po.get("ws"), po0.get("ws"), st.get("klucz")))
+    # B07: pokonany strażnik leży w scence (zwłoki z klipu „upadek”), po scence ich nie ma
+    m = re.match(r"^(klip|bryla).*?wysokość ([0-9.]+) z ([0-9.]+)", str(zwlok_w_scenie or ""))
+    lezy = bool(m) and float(m.group(2)) <= 0.7 * float(m.group(3))
+    zapisz("zwlok_w_scenie", zwlok_w_scenie)
+    punkt("B07", lezy and not st.get("zwlokJest"),
+          "strażnik w scence: %s (leży: %s); po scence zwłoki zdjęte: %s" % (zwlok_w_scenie, lezy, not st.get("zwlokJest")))
+    # B08: pasy kinowe nie znikają na czas przelotu (wcześniej cutscenka chowała je z HUD-em)
+    zapisz("kino_probki", kino_probki)
+    w_przelocie = [v for e, v in kino_probki if e == "przelot"]
+    punkt("B08", all(v == "true" for _, v in kino_probki) and (ID_BRAMY == "pustynia" or len(w_przelocie) >= 2),
+          "pasy kinowe w etapach wrota/przelot: %d próbek, wyłączone lub brak: %d (przelot: %d)"
+          % (len(kino_probki), sum(1 for _, v in kino_probki if v != "true"), len(w_przelocie)))
     # ponowne wejście: gracz przechodzi przez bramę do krainy za nią — przelot się nie powtarza
     luau(KOD_BK["ustaw"] % (x + 40, y + 4, zz, x + 80, y + 4, zz), "Server")
     time.sleep(6.0)
@@ -354,7 +394,9 @@ def main():
     # tylko wtedy, gdy nikt nie pracuje przy komputerze (bezczynność ≥ 600 s), jak w demach Pet Areny
     idle = bezczynnosc_s()
     log("bezczynność %.0f s" % idle)
-    if idle >= 600:
+    if "--bez-okna" in argv:
+        log("--bez-okna: okna Studio nie wysuwam (film i zrzuty mogą wyjść czarne, gdy okno w tle nie rysuje)")
+    elif idle >= 600:
         subprocess.run([sys.executable, "-B", os.path.join(REPO, "tools", "studio_okno.py"), "--na-wierzch"], capture_output=True)
     else:
         log("ktoś pracuje przy komputerze — okna Studio nie wysuwam (film może być czarny)")
@@ -396,12 +438,12 @@ def main():
             except ValueError:
                 return {"surowe": t[:300]}
 
-        def zrzut(nazwa):
+        def zrzut(nazwa, limit=120):
             """Zrzut obrazu gry (Client) do folderu wyników jako JPG; błąd zrzutu nie przerywa próby."""
             try:
                 import io
                 from PIL import Image
-                r = call("screen_capture", {"capture_id": nazwa}, timeout=120)
+                r = call("screen_capture", {"capture_id": nazwa}, timeout=limit)
                 if r["is_error"] or not r.get("images"):
                     log("zrzut %s: %s" % (nazwa, (r.get("text") or "brak obrazu")[:120]))
                     return None

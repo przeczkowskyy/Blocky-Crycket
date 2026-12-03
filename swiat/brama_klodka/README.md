@@ -105,7 +105,7 @@ Uwaga: zmiana modułu przesunęła wspólny los generatora, więc cztery kostki 
 | `zrodla/KlientBramy.client.luau` | klient: łańcuchy i kłódka, podpowiedź „Unlock”, wyskok z kluczem, wyłączenie teleportu lokalnie, start scenki |
 | `zrodla/ScenkaBramy.luau` | scenka (kamera, dymek, klucz, kłódka, łańcuchy, skrzydła obracane na zawiasach; modele z Blendera, dźwięki, dalszy ciąg scenki króla od przekręcenia) |
 | `zrodla/KrolBramy.luau`, `zrodla/KotScenki.luau`, `zrodla/RigKrola.luau`, `dane_krola.py` | król przy bramie i scenka „król daje klucz”, kot gracza i klipy łap, rig króla (wygenerowany z `swiat/postacie/npc_krol.py`) |
-| `testy/proba_krola.py` | próba scenki króla w Play z filmem (K01–K07) i — z `--bramy-krain` — bramy do Bagna (B01–B04) |
+| `testy/proba_krola.py` | próba scenki króla w Play z filmem (K01–K07) i — z `--bramy-krain` — bramy do Bagna (B01–B08; `--bez-okna` nie wysuwa okna Studio, zrzuty i film tylko gdy okno w tle rysuje) |
 | `zbuduj.py` | budowa kontenera `Workspace/BramaKlodka` w Studio: `--sucho`, `--skrypty`, `--usun`, `--publikacja`, `--studio` |
 | `przebuduj_brame.py` | przebudowa w Studio tylko modelu bramy z `swiat/miasteczko_bazar/czesci.json` (bez ruszania reszty miasteczka), punkty ChangeHistory |
 | `przejscie_studio.py` | przejście pieszo do Lasu w Studio: łatka zmienionych części miasteczka i Lasu + podmiana `DanePasa` i `DaneCutscenki`, tylko gdy Studio = wersja bazowa (`--sucho`, `--sprawdz`, `--cofnij`, `--baza`) |

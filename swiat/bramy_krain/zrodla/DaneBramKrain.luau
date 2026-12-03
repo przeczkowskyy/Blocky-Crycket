@@ -1,4 +1,4 @@
--- WYGENEROWANY przez swiat/bramy_krain/dane.py — nie edytować ręcznie (skrót be0e33bfd109).
+-- WYGENEROWANY przez swiat/bramy_krain/dane.py — nie edytować ręcznie (skrót b9dbe0a32883).
 -- Bramy krain: kłódki i łańcuchy z Blendera, scenka klucza od strażnika z przelotem krainy (propozycja, 3.12.2026).
 return {
 	wersja = 1,
@@ -76,6 +76,7 @@ return {
 	},
 	scena = {
 		spokoj_s = 2.5,
+		upadek_straznika_s = 1.6,
 		klucz_max = 30.0,
 		upadek_przed = 6.5,
 		lot_klucza_s = 1.1,
@@ -180,5 +181,5 @@ return {
 			tempo = 1.2,
 		},
 	},
-	skrot = "be0e33bfd109",
+	skrot = "b9dbe0a32883",
 }

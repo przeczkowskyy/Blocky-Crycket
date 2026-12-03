@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-03 · Claude Code u Karola (bramy krain: boss leży, czarne paski)
+- **Skąd:** Karol po filmie scenki bram: boss ma leżeć pokonany, a na bramie były czarne paski.
+- **Zmiany:** nowy `swiat/bramy_krain/zrodla/ZwlokStraznika.luau` — lokalny klon strażnika pada klipem „upadek”, ciemnieje i leży do etapu `skok`; klucz wypada z jego środka; zapasowo przewrócenie bryły. Paski: cienkie czarne „Szczeliny” na skrzydłach bramy (z mapy) w zbliżeniu wyglądały jak błąd — w scenie schowane; `KlientCutscenki` chował ekran pasów kinowych `BramaKino` razem z HUD, więc przez ok. 1,7 s pasów nie było, potem wracały grubsze — dodany do `POMIJANE_GUI`.
+- **Sprawdzenie:** testy 26/26, 40/40, 8/8, tryb wydania OK. Próba Play 9/16 przy oknie Studio w tle — błędy z przerwanego przelotu (limit serwera) i niepewnego odczytu pasów; do potwierdzenia próbą z oknem na wierzchu. Raport r-20261203-161126-63e6.
+- **Pliki:** `swiat/bramy_krain/`, `swiat/cutscenka_biomu/`, `swiat/brama_klodka/`; [[Zadania]].
+
 ## 2026-12-03 · Claude Code u Karola (łuk i proca: cięciwa i gumka za łapą, postawa bokiem)
 - **Karol 3.12 po filmach:** „Broń nie ma fizyki… Cięciwa się nie napręża. Kot trzyma łuk w jednej ręce, a nie w dwóch”; potem: „Strzała jest za duża, a postawa strzały jest do zmiany. Ręka, która trzyma łuk, jest zbugowana”; „Proca ma być skierowana do przeciwnika… Łuk może być za blisko ciała”.
 - **W grze (15:14):** łuki bez cięciwy w siatce — cięciwa to dwa odcinki (Beam) między końcami łuku a punktem naciągu, który w walce idzie za prawą łapą i wraca z drgnięciem po strzale; na cięciwie leży strzała, ramiona łuku lekko się uginają (`swiat/test_walki2/zrodla/CieciwaLuku.luau`, importer w `bronie_klas_roblox.py`). Proca z Wyrzuconego Drewna: gumki i kieszonka z kamykiem za lewą łapą. Postawa v2: kot bokiem do celu, łuk przed piersią, strzała równoległa do celu (≤ 6°); proca lustrzanie. Strzała o połowę krótsza (1,6 studa) i cieńsza, ta sama na cięciwie i w locie. Chwyt: pięść na środku łuku (`chwyty.py`). Objęte: 9 łuków, proca, łuki legend i Łuk Nowiu. 10 modeli wgranych na nowo. Raport r-20261203-151411-8efa.

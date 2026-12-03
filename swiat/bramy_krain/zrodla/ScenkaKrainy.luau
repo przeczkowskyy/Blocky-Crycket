@@ -9,8 +9,9 @@
 	Scenka (rozmowa Karola i Pawła z przewodnikiem 2.12.2026, „Do poprawy w grze” p. 4: po pokonaniu strażnika jedna
 	płynna scenka na wzór sceny z królem) — SK.otwarcie, jeden ciąg w trybie kinowym (czarne pasy, bez E i drążka,
 	postacią prowadzi scenka); etapy w atrybucie kontenera BramaKrainyEtap, ich czasy w BramaKrainyCzasy:
-		klucz     — kamera płynnie odjeżdża nad kota i miejsce walki; z miejsca strażnika błysk, klucz krainy wyskakuje,
-		            leci łukiem i ląduje kilka studów przed kotem (odbicie, iskry, „A KEY!”);
+		klucz     — kamera płynnie odjeżdża nad kota i miejsce walki; pokonany strażnik pada i leży do końca ujęcia z kotem
+		            (ZwlokStraznika, klip „upadek”); z leżącego strażnika błysk, klucz krainy wyskakuje, leci łukiem
+		            i ląduje kilka studów przed kotem (odbicie, iskry, „A KEY!”);
 		podnosi   — kot podchodzi do klucza i go podnosi (klip „lapie”, dymek „SWAMP KEY!” itd.);
 		marsz     — kot idzie szybkim krokiem do bramy, kamera za nim; gdy marsz trwa dłużej niż D.scena.marsz_max_s
 		            (gracz daleko od bramy) — cięcie z boku na kłódkę, kot już pod nią (jak w scenie króla);
@@ -24,7 +25,8 @@
 	wbicie, przekręcenie) odzyskany z wersji z 29.11 (git: dc00ed67^, SK.wyrzutKlucza / SK.podnies / SK.scenka).
 
 		SK.brama(cfg) → opis bramy albo nil (mapa jeszcze się nie wczytała)
-		SK.nakladka(b, Dk) → kłódka i łańcuch krainy u klienta (oryginalne chowa); SK.zdejmij(o)
+		SK.nakladka(b, Dk) → kłódka i łańcuch krainy u klienta (oryginalne chowa, razem z czarnymi pasami „Szczelina”
+		                     na skrzydłach); SK.zdejmij(o, zostawSchowane?)
 		SK.skrzydla(b, o, stan) → kopie skrzydeł: "zamkniete" (z zaporą) albo "otwarte"
 		SK.otwarcie(b, Dk, o, kontener) → scenka z kluczem i przelotem krainy; kamera i sterowanie wracają
 ]]
@@ -34,6 +36,7 @@ local RunService = game:GetService("RunService")
 local Moduly = script.Parent
 local S = require(Moduly:WaitForChild("ScenkaBramy"))
 local Kot = require(Moduly:WaitForChild("KotScenki"))
+local Zwlok = require(Moduly:WaitForChild("ZwlokStraznika"))
 
 local SK = {}
 local gracz = Players.LocalPlayer
@@ -264,9 +267,14 @@ function SK.brama(cfg)
 		zawiasy[s] = d.Position + bok * (s * szer / 2)
 		ziemia = math.min(ziemia, d.Position.Y - d.Size.Y / 2)
 	end
-	local inne = {}
+	-- „Szczelina” (0,1 × 8,6 × 0,25, kolor tusz) to czarny pas pośrodku każdego skrzydła; w zbliżeniu sceny widać go jako
+	-- czarne paski ucięte listwami (uwaga Karola 3.12.2026: „brama zbugowana — czarne paski”) — nie kopiujemy ich do
+	-- skrzydeł sceny, a oryginały chowa nakładka (mapa pasa zostaje bez zmian)
+	local inne, szczeliny = {}, {}
 	for _, d in wszystkie do
-		if d ~= klodka and d ~= kablak and d ~= dziurka and not table.find(lancuch, d) then
+		if d.Name == "Szczelina" then
+			table.insert(szczeliny, d)
+		elseif d ~= klodka and d ~= kablak and d ~= dziurka and not table.find(lancuch, d) then
 			local s = if (d.Position - srodek):Dot(bok) < 0 then -1 else 1
 			table.insert(strony[s], d)
 		else
@@ -284,7 +292,7 @@ function SK.brama(cfg)
 	local dz = if dziurka then dziurka.Position else klodka.Position + przod * (klodka.Size.X / 2)
 	return {
 		cfg = cfg, DP = DP, wrota = wrota, klodka = klodka, kablak = kablak, dziurka = dziurka, lancuch = lancuch,
-		strony = strony, zawiasy = zawiasy, znaki = { [-1] = znak(-1), [1] = znak(1) }, inne = inne,
+		strony = strony, zawiasy = zawiasy, znaki = { [-1] = znak(-1), [1] = znak(1) }, inne = inne, szczeliny = szczeliny,
 		srodek = srodek, przod = przod, las = las, bok = bok, ziemia = ziemia, dziurkaPoz = dz + przod * 0.05,
 		straznik = if DP.straznik and DP.straznik.poz then v3(DP.straznik.poz) else nil, przed = przed,
 	}
@@ -361,20 +369,35 @@ function SK.nakladka(b, Dk)
 	if wzor then
 		wzor:Destroy()
 	end
+	for _, p in b.szczeliny do
+		schowaj(o, p)
+	end
 	o.folder.Parent = workspace
 	return o
 end
 
-function SK.zdejmij(o)
+-- zostawSchowane = true: brama jest już otwarta (strażnik pokonany) — oryginalne części zostają schowane, wrota chowa
+-- KlientPasa (przywrócenie ich tu zostawiłoby w otwartej bramie wiszące pasy, kłódkę i łańcuch)
+function SK.zdejmij(o, zostawSchowane)
 	if not o then
 		return
 	end
-	for p, ltm in o.schowane do
-		if p.Parent then
-			p.LocalTransparencyModifier = ltm
+	if not zostawSchowane then
+		for p, ltm in o.schowane do
+			if p.Parent then
+				p.LocalTransparencyModifier = ltm
+			end
 		end
 	end
 	o.schowane = {}
+	if o.zwlok then
+		o.zwlok:usun()
+		o.zwlok = nil
+	end
+	if o.zywy then
+		o.zywy()
+		o.zywy = nil
+	end
 	if o.folder then
 		o.folder:Destroy()
 	end
@@ -532,6 +555,19 @@ function SK.otwarcie(b, Dk, o, kontener)
 	if koty then
 		table.insert(wyklucz, koty)
 	end
+	-- pokonany strażnik w scence (Karol 3.12.2026: „boss został pokonany, więc powinien leżeć w animacji”): klon strażnika
+	-- pada na miejscu walki i leży do końca ujęcia z kotem; w próbie żywy widok strażnika jest na ten czas schowany (po
+	-- prawdziwej walce widoku już nie ma). Po scence stan świata jak dotąd: zwłoki znikają, nic się nie zmienia w grze.
+	local function sprzatnijZwloki()
+		if o.zwlok then
+			o.zwlok:usun()
+			o.zwlok = nil
+		end
+		if o.zywy then
+			o.zywy()
+			o.zywy = nil
+		end
+	end
 	local ok, blad = pcall(function()
 		-- 1. klucz wypada z pokonanego strażnika: kamera płynnie odjeżdża nad kota i miejsce walki
 		etap("klucz")
@@ -551,6 +587,16 @@ function SK.otwarcie(b, Dk, o, kontener)
 		local lad = miejsceUpadku(P, doKlucza, bok, math.min(SC.upadek_przed, math.max(2.5, odl * 0.5)), wyklucz)
 		local lezy = CFrame.fromMatrix(lad, bok, -doKlucza, -UP) -- płasko, licem do góry, główką ku kotowi
 		kl.rot = lezy.Rotation
+		-- strażnik pada przodem do kota (leży tyłem do niego), na gruncie pod miejscem walki
+		o.zywy = Zwlok.schowajZywego(b)
+		local parZ = promien(wyklucz)
+		local rP = workspace:Raycast(P, -UP * 12, parZ)
+		local y0 = if rP then rP.Position.Y else P.Y - 3
+		local rS = workspace:Raycast(Vector3.new(skad.X, y0 + 8, skad.Z), -UP * 24, parZ)
+		local ziemiaS = Vector3.new(skad.X, if rS and math.abs(rS.Position.Y - y0) <= 6 then rS.Position.Y else y0, skad.Z)
+		local zwlok = Zwlok.nowy(b, o.folder, ziemiaS, -doKlucza)
+		o.zwlok = zwlok
+		kontener:SetAttribute("BramaKrainyZwlok", if zwlok then "gotowy" else "brak szablonu strażnika")
 		-- ujęcie z boku i z góry: kot, miejsce strażnika i miejsce upadku w jednym kadrze, z niezasłoniętej strony
 		-- (środek kadru bliżej kota — w próbie 3.12 kot wypadał przy dolnej krawędzi)
 		local srodekKadru = P:Lerp(skad, 0.4) + UP * 1.4
@@ -559,13 +605,27 @@ function SK.otwarcie(b, Dk, o, kontener)
 			bok = -bok
 		end
 		k.ujecie(CFrame.lookAt(P - doKlucza * 8 + bok * 11 + UP * 7, srodekKadru), 3.2, 58)
-		task.wait(0.6)
-		-- błysk w miejscu strażnika, klucz wyskakuje w górę i wiruje
-		iskry(kotwica(o.folder, skad + UP * 1.5), 30, kolor, 1.2, 10)
+		local zrodloKlucza = skad + UP * 1.5
+		if zwlok then
+			-- pokonany strażnik pada (klip „upadek”) i zostaje na ziemi; kamera w tym czasie dojeżdża do ujęcia
+			zwlok:pad(SC.upadek_straznika_s)
+			czekaj(SC.upadek_straznika_s, function(a)
+				zwlok:krok(a)
+			end)
+			-- uderzenie: obłok kurzu; klucz wyskakuje ze środka leżącego ciała
+			iskry(kotwica(o.folder, ziemiaS + UP * 0.8), 28, Color3.fromRGB(196, 180, 146), 1.6, 12)
+			zrodloKlucza = zwlok:srodek()
+			kontener:SetAttribute("BramaKrainyZwlok", zwlok:opis())
+			task.wait(0.2)
+		else
+			task.wait(0.6)
+		end
+		-- błysk w miejscu strażnika (leżącego), klucz wyskakuje w górę i wiruje
+		iskry(kotwica(o.folder, zrodloKlucza), 30, kolor, 1.2, 10)
 		S.dzwiek(Dk, "zlapanie")
-		local gora = skad + UP * 6
+		local gora = zrodloKlucza + UP * 5
 		czekaj(0.4, function(a)
-			klucz.ustawPunkt(CFrame.new(skad:Lerp(gora, S.wyjscie(a, 2))) * CFrame.Angles(0, a * math.pi * 3, 0))
+			klucz.ustawPunkt(CFrame.new(zrodloKlucza:Lerp(gora, S.wyjscie(a, 2))) * CFrame.Angles(0, a * math.pi * 3, 0))
 		end)
 		-- lot łukiem na ziemię przed kotem, kamera prowadzi klucz
 		S.dzwiek(Dk, "rzut")
@@ -668,6 +728,7 @@ function SK.otwarcie(b, Dk, o, kontener)
 		etap("skok")
 		local y = if reszta > 4 then b.ziemia + hum.HipHeight + hrp.Size.Y / 2 else hrp.Position.Y
 		local start = Vector3.new(stoi.X, y, stoi.Z)
+		sprzatnijZwloki() -- kamera odchodzi od strażnika (cięcie pod kłódkę w tej samej klatce): leżącego już nie potrzeba
 		hrp.CFrame = CFrame.lookAt(start, start + b.las)
 		k.ujecie(CFrame.lookAt(b.dziurkaPoz + b.przod * 11.5 - b.bok * 6 + UP * 2.6, b.dziurkaPoz - UP * 0.4), nil, 55, true)
 		ruch:graj("skok", 0.08)
@@ -773,6 +834,7 @@ function SK.otwarcie(b, Dk, o, kontener)
 	end
 	petla:Disconnect()
 	zgasBlask()
+	sprzatnijZwloki() -- zapas: scenka przerwana błędem przed cięciem pod kłódkę
 	pcall(function()
 		ruch:oddaj()
 		hrp.Anchored = false

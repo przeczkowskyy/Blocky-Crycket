@@ -90,6 +90,20 @@ bramie zaczyna się bez czarnej zasłony (dolot kamery przez bramę, `swiat/cuts
 repo (raport w panelu). Uwaga z próby: w trybie próby strażnik stoi (nie jest naprawdę pokonany), więc w kadrze widać go całego;
 po prawdziwej walce scenka zaczyna się dopiero po powrocie kamery do krainy.
 
+## Poprawki po filmie z próby (3.12.2026, uwagi Karola)
+
+- **Pokonany strażnik leży.** `zrodla/ZwlokStraznika.luau`: lokalny klon szablonu strażnika (`ReplicatedStorage/<Stale_NAZWA_SZABLONOW>/<gatunek z DanePasa.straznik>`)
+  pada klipem „upadek” z prototypu walki (ten sam co na finale walki; Strażnik Gaju i Topieli kładą się na plecy, ok. 4–5 studów
+  wysokości), przyciemnia się i zostaje na ziemi do cięcia pod kłódkę (etap `skok`); klucz wyskakuje ze środka leżącego ciała.
+  Bez klipu (brak prototypu): przewrócenie bryły na plecy z odbiciem. W próbie żywy widok strażnika jest na czas scenki schowany
+  (lokalnie) i wraca po niej; po prawdziwej walce widoku już nie ma. Czas upadku: `scena.upadek_straznika_s` (1,6 s).
+- **Czarne paski.** Dwie przyczyny: (1) części „Szczelina” (tusz, 0,1 × 8,6 × 0,25) pośrodku skrzydeł mapy, w zbliżeniu ucięte listwami
+  wyglądały jak czarne paski — nakładka chowa je u klienta, a kopie skrzydeł sceny ich nie mają (mapy pasów bez zmian);
+  (2) pasy kinowe sceny znikały na ok. 1,7 s przy przelocie (`KlientCutscenki` chował `BramaKino` razem z HUD-em) — teraz zostają
+  (`swiat/cutscenka_biomu`). Pasy kinowe w scence są celowe i znikają po niej.
+- Próba: `proba_krola.py --bramy-krain --bez-okna` (B01 pasy schowane, B07 strażnik leży, B08 pasy bez przerwy); testy: `testy/test_bramy_krain.py`.
+  Próba 3.12 przy oknie Studio w tle (nie rysuje, przelot przerywany limitem czasu): B01, B02, B05, B07 OK; B03, B04, B06, B08 — patrz dziennik.
+
 ## Do decyzji (pytanie w `B&C/Produkcja/Pytania otwarte.md`)
 
 - arkusz kłódek Pustyni (i dalszych krain) — bez niego brama Pustyni ma kłódkę z klocków;

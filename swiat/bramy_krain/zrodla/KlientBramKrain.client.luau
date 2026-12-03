@@ -89,7 +89,7 @@ local function wKrainie(w): boolean
 end
 
 local function otwarte(w)
-	SK.zdejmij(w.o)
+	SK.zdejmij(w.o, true) -- brama otwarta: oryginalna kłódka, łańcuch i czarne pasy zostają schowane (wrota chowa KlientPasa)
 	w.o = nil
 	local ok, o = pcall(function()
 		local o = { folder = Instance.new("Folder"), schowane = {}, korpus = {}, ogniwa = {}, skrzydla = {} }
@@ -222,11 +222,29 @@ end)
 -- "zamknij", id → brama znów zamknięta u klienta, jak tuż po wygranej (nakładka od nowa, stan „czeka” — sekwencja
 -- ruszy sama przy spokoju; tylko do prób, bez względu na atrybut)
 -- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
+-- ile czarnych pasów „Szczelina” z oryginalnych skrzydeł jest jeszcze widocznych (po nakładce: 0)
+local function szczelinyWidoczne(x): number?
+	if not x.b then
+		return nil
+	end
+	local n = 0
+	for _, p in x.b.szczeliny do
+		if p.Parent and p.LocalTransparencyModifier < 0.99 then
+			n += 1
+		end
+	end
+	return n
+end
+
 sterowanie.OnInvoke = function(co, id)
 	if co == "stan" then
 		local w = {}
 		for k, x in bramy do
 			w[k] = { stan = x.stan, mapa = x.b ~= nil, pokonany = pokonany(x.cfg), wKrainie = wKrainie(x),
+				szczeliny = if x.b then #x.b.szczeliny else nil, szczelinyWidoczne = szczelinyWidoczne(x),
+				zwlok = kontener:GetAttribute("BramaKrainyZwlok"),
+				zwlokJest = x.o ~= nil and x.o.folder ~= nil and x.o.folder.Parent ~= nil
+					and x.o.folder:FindFirstChild("ZwlokStraznika") ~= nil,
 				przed = if x.b then { x.b.przed.X, x.b.przed.Y, x.b.przed.Z } else nil,
 				zapora = x.o ~= nil and x.o.zapora ~= nil, etap = kontener:GetAttribute("BramaKrainyEtap"),
 				klucz = x.o ~= nil and x.o.folder ~= nil and (x.o.folder:FindFirstChild("BramaKlucz") ~= nil
