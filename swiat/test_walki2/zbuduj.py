@@ -62,6 +62,7 @@ STRAZNIK_MODULU = 'if not game:GetService("RunService"):IsStudio() then\n\tretur
 SKRYPTY = [
     ("zrodla/Ustawienia.luau", "ModuleScript", "Moduly/Ustawienia", None),
     ("zrodla/Klipy.luau", "ModuleScript", "Moduly/Klipy", None),
+    ("zrodla/CieciwaLuku.luau", "ModuleScript", "Moduly/CieciwaLuku", None),  # cięciwa łuku za łapą (3.12)
     ("zrodla/Aktorzy.luau", "ModuleScript", "Moduly/Aktorzy", None),
     # etap 2: serwer, odtwarzacz, interfejs
     ("zrodla/Wzorcowe.luau", "ModuleScript", "Moduly/Wzorcowe", None),

@@ -68,7 +68,8 @@ Ch.ATAK = {
 	łapie) i dolatuje w chwili trafienia z dziennika. Liczby walki bez zmian. ]]
 Ch.ATAK_BRONI = {
 	proca = { styl = "pocisk", pocisk = "kamyk", wybuch = "cios", predkosc = 19, luk = 0.45 },
-	luk = { styl = "pocisk", pocisk = "strzala_zwykla", wybuch = "cios", predkosc = 22 },
+	-- grot = 1,09: od środka mniejszej strzały do czubka (3.12.2026; dawniej odtwarzacz zakładał 2,1)
+	luk = { styl = "pocisk", pocisk = "strzala_zwykla", wybuch = "cios", predkosc = 22, grot = 1.09 },
 }
 -- umiejętność według rodzaju broni (jak UMIEJETNOSCI_AKTORA: wpis zastępuje ogólny, pola POLA_CZASU takie same jak we
 -- wpisie ogólnym — test pilnuje; zmienia się tylko wygląd): z procy leci zatruty kamyk zamiast strzały
@@ -95,7 +96,7 @@ Ch.UMIEJETNOSCI = {
 	-- Zwiadowca
 	uderzenie_z_gory = { styl = "skok", smuga = "#FFFFFF", fala = "#B08A58", wysokosc = 4.5, wstrzas = 0.45 },
 	-- prędkości pocisków (studs/s) od 15.11 niższe: lot 0,45–0,7 s (odtwarzacz i tak pilnuje tych granic)
-	zatruta_strzala = { styl = "pocisk", pocisk = "strzala", wybuch = "trucizna", predkosc = 16, stronaKamery = -1 },
+	zatruta_strzala = { styl = "pocisk", pocisk = "strzala", wybuch = "trucizna", predkosc = 16, stronaKamery = -1, grot = 1.09 },
 	skupienie = { styl = "na_siebie", aura = "zloto" },
 	-- Mag
 	kula_ognia = { styl = "pocisk", pocisk = "kula_ognia", wybuch = "ogien", predkosc = 15, wstrzas = 0.45 },

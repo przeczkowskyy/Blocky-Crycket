@@ -101,21 +101,16 @@
    "aktor": "kot_zwiadowca",
    "zaczep": "LeftGripAttachment",
    "pos": [
-    0.2,
-    0.25,
+    0.0,
+    0.0,
     0.0
    ],
    "obrot": [
-    4.3,
-    -57.1,
-    35.51
-   ],
-   "pochylenie": [
-    50.0,
-    45.0,
-    -55.0,
+    90.0,
+    90.0,
     0.0
-   ]
+   ],
+   "pochylenie": null
   },
   "cieciwa": {
    "siatka": "Cieciwa",
@@ -353,14 +348,14 @@
    "aktor": "kot_zwiadowca",
    "zaczep": "LeftGripAttachment",
    "pos": [
-    0.2,
-    0.25,
+    0.0,
+    0.0,
     0.0
    ],
    "obrot": [
-    -3.15,
-    -48.36,
-    45.27
+    90.0,
+    90.0,
+    0.0
    ],
    "pochylenie": null
   },

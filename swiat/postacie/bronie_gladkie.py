@@ -820,9 +820,96 @@ def kot_z_bronia(id_, klipy=None):
     return p, kosc, [list(r) for r in R0], t0, (zaczep, pos, ob)
 
 
+# =========================================================================== cięciwa łuku osobno (3.12.2026)
+def cieciwa_z_opisu(opis):
+    """Cięciwa łuku z opisu broni (część „cieciwa” — loft wzdłuż łamanej — bez własnej siatki) → {gora, dol, srodek,
+    promien, kolor, swieci} w układzie broni (chwyt 0, oś +Y, lico +Z, cięciwa −Z) albo None. gora / dol = końce
+    łamanej (zaczepienie na łęczysku), srodek = punkt prostej gora–dol na wysokości chwytu (napięta cięciwa jest
+    prosta, choć łamana z ikony bywa lekko wygięta)."""
+    for cz in opis.get("czesci", []):
+        if cz.get("nazwa") != "cieciwa" or cz.get("siatka"):
+            continue
+        pk = [[float(v) for v in p] for p in cz["punkty"]]
+        gora, dol = (pk[0], pk[-1]) if pk[0][1] >= pk[-1][1] else (pk[-1], pk[0])
+        u = gora[1] / (gora[1] - dol[1]) if gora[1] > 0.0 > dol[1] else 0.5
+        srodek = [gora[i] + (dol[i] - gora[i]) * u for i in range(3)]
+        r = cz["a"][0] if isinstance(cz["a"], list) else cz["a"]
+        return {"gora": [round(v, 4) for v in gora], "dol": [round(v, 4) for v in dol],
+                "srodek": [round(v, 4) for v in srodek], "promien": round(float(r), 4),
+                "kolor": (opis.get("paleta") or {}).get(cz.get("ton"), "E8E0CC"), "swieci": False}
+    return None
+
+
+def cieciwa_osobno(opis, wyj):
+    """Karol 3.12 po filmie postawy łucznika: „broń nie ma fizyki… cięciwa się nie napręża”. Cięciwa NIE wchodzi do
+    siatki łuku (GLB): część „cieciwa” znika z opisu, a jej końce i środek idą do wyj/<id>_cieciwa.json — w grze
+    cięciwę rysują dwa Beam między zaczepami Cieciwa_Gora / Cieciwa_Naciag / Cieciwa_Dol uchwytu
+    (bronie_klas_roblox.py, walka: swiat/test_walki2/zrodla/CieciwaLuku.luau). Łuki z osobną siatką `Cieciwa`
+    (legendy, Unique: część z kluczem „siatka”) zostają bez zmian. Zwraca opis cięciwy albo None."""
+    c = cieciwa_z_opisu(opis)
+    if c is None:
+        return None
+    opis["czesci"] = [cz for cz in opis["czesci"] if not (cz.get("nazwa") == "cieciwa" and not cz.get("siatka"))]
+    c["zrodlo"] = "swiat/postacie/bronie_gladkie.py (cieciwa_osobno): część „cieciwa” opisu, poza siatką GLB"
+    os.makedirs(wyj, exist_ok=True)
+    with open(os.path.join(wyj, opis["id"] + "_cieciwa.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(c, f, ensure_ascii=False, indent=1)
+    return c
+
+
+def guma_z_opisu(opis):
+    """Gumka procy z opisu (części „gumka lewy”, „gumka prawy” od ramion widełek do kieszonki i „koszyczek”) →
+    {rodzaj: "proca", gora (koniec lewego ramienia), dol (koniec prawego), srodek (kieszonka w spoczynku), promien,
+    kolor, kieszonka {rozmiar, kolor}, kamyk {rozmiar, kolor}} w układzie broni albo None."""
+    cz = {c.get("nazwa"): c for c in opis.get("czesci", []) if not c.get("siatka")}
+    gl, gp = cz.get("gumka lewy"), cz.get("gumka prawy")
+    if not (gl and gp):
+        return None
+    lewa, prawa = [float(v) for v in gl["punkty"][0]], [float(v) for v in gp["punkty"][0]]
+    k0, k1 = gl["punkty"][-1], gp["punkty"][-1]
+    srodek = [(float(k0[i]) + float(k1[i])) / 2.0 for i in range(3)]
+    r = gl["a"][0] if isinstance(gl["a"], list) else gl["a"]
+    pal = opis.get("paleta") or {}
+    kosz = cz.get("koszyczek")
+    return {"rodzaj": "proca", "gora": [round(v, 4) for v in lewa], "dol": [round(v, 4) for v in prawa],
+            "srodek": [round(v, 4) for v in srodek], "promien": round(float(r), 4),
+            "kolor": pal.get(gl.get("ton"), "549A64"), "swieci": False,
+            "kieszonka": {"rozmiar": [0.24, 0.16, 0.2], "kolor": pal.get(kosz.get("ton") if kosz else None, "FAF8F2")},
+            "kamyk": {"rozmiar": 0.15, "kolor": "8D949C"}}
+
+
+def guma_osobno(opis, wyj):
+    """Proca (3.12.2026, jak cięciwa łuku): gumki i kieszonka NIE wchodzą do siatki — części „gumka lewy”, „gumka
+    prawy” i „koszyczek” znikają z opisu, a końce gumek i kieszonka idą do wyj/<id>_cieciwa.json (rodzaj „proca”). W grze
+    gumki to dwa Beam od ramion widełek do zaczepu naciągu, kieszonka z kamykiem jedzie za łapą
+    (swiat/test_walki2/zrodla/CieciwaLuku.luau)."""
+    c = guma_z_opisu(opis)
+    if c is None:
+        return None
+    opis["czesci"] = [cz for cz in opis["czesci"] if cz.get("siatka") or cz.get("nazwa") not in
+                      ("gumka lewy", "gumka prawy", "koszyczek")]
+    c["zrodlo"] = "swiat/postacie/bronie_gladkie.py (guma_osobno): gumki i koszyczek opisu, poza siatką GLB"
+    os.makedirs(wyj, exist_ok=True)
+    with open(os.path.join(wyj, opis["id"] + "_cieciwa.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(c, f, ensure_ascii=False, indent=1)
+    return c
+
+
+def cieciwa(id_):
+    """Cięciwa łuku gładkiego albo gumka procy (wynik/bronie_gladkie/<id>_cieciwa.json) albo None."""
+    p = os.path.join(WYNIK, id_ + "_cieciwa.json")
+    if not os.path.isfile(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
 # =========================================================================== Blender
 def blender(opis, tmp):
     from swiat.biblioteka.podglad import blender_exe, zajmij_blender, zwolnij_blender
+    for d in opis.get("bronie", []):                   # cięciwa łuku poza siatką (wszystkie szablony łuku naraz)
+        cieciwa_osobno(d, opis.get("wyj") or WYNIK)
+        guma_osobno(d, opis.get("wyj") or WYNIK)
     sciezka = os.path.join(tmp, "opis.json")
     with open(sciezka, "w", encoding="utf-8") as f:
         json.dump(opis, f, ensure_ascii=False)

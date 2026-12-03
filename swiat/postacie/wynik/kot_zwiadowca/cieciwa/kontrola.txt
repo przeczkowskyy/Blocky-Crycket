@@ -1,0 +1,235 @@
+Cięciwa łuku i gumka procy — najmniejszy odstęp od ciała w każdej fazie (3.12.2026, swiat/test_walki2/cieciwa.py; ujemny = wchodzi)
+
+== Cięciwa (oba odcinki) i strzała na cięciwie, 9 łuków gry, atak_luk i strzal_luk, każda klatka
+bagno_luk_rechotka     atak_luk   drgniecie  cieciwa  +0.095 Futro tulow/UpperTorso kl.21
+bagno_luk_rechotka     atak_luk   naciag     cieciwa  +0.022 Glowa/Head kl.15
+bagno_luk_rechotka     atak_luk   naciag     kat      +5.800  kl.15
+bagno_luk_rechotka     atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
+bagno_luk_rechotka     atak_luk   powrot     cieciwa  +0.127 Glowa/Head kl.30
+bagno_luk_rechotka     atak_luk   przed      cieciwa  +0.099 Brzuszek/UpperTorso kl.4
+bagno_luk_rechotka     atak_luk   puszczenie cieciwa  +0.044 Futro tulow/UpperTorso kl.19
+bagno_luk_rechotka     atak_luk   rampa      cieciwa  +0.060 Glowa/Head kl.7
+bagno_luk_rechotka     atak_luk   siega      cieciwa  +0.027 Glowa/Head kl.11
+bagno_luk_rechotka     atak_luk   siega      kat      +4.900  kl.11
+bagno_luk_rechotka     atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
+bagno_luk_rechotka     strzal_luk drgniecie  cieciwa  +0.068 Futro tulow/UpperTorso kl.30
+bagno_luk_rechotka     strzal_luk naciag     cieciwa  +0.022 Glowa/Head kl.24
+bagno_luk_rechotka     strzal_luk naciag     kat      +5.900  kl.19
+bagno_luk_rechotka     strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
+bagno_luk_rechotka     strzal_luk powrot     cieciwa  +0.096 Brzuszek dol/LowerTorso kl.38
+bagno_luk_rechotka     strzal_luk przed      cieciwa  +0.096 Brzuszek dol/LowerTorso kl.4
+bagno_luk_rechotka     strzal_luk puszczenie cieciwa  +0.040 Futro tulow/UpperTorso kl.28
+bagno_luk_rechotka     strzal_luk rampa      cieciwa  +0.061 Glowa/Head kl.10
+bagno_luk_rechotka     strzal_luk siega      cieciwa  +0.027 Glowa/Head kl.16
+bagno_luk_rechotka     strzal_luk siega      kat      +4.900  kl.15
+bagno_luk_rechotka     strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
+bagno_luk_wazki        atak_luk   drgniecie  cieciwa  +0.083 Futro przedramie/LeftLowerArm kl.24
+bagno_luk_wazki        atak_luk   naciag     cieciwa  +0.052 Brzuszek/UpperTorso kl.15
+bagno_luk_wazki        atak_luk   naciag     kat      +5.800  kl.15
+bagno_luk_wazki        atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
+bagno_luk_wazki        atak_luk   powrot     cieciwa  +0.123 Futro biodra/LowerTorso kl.27
+bagno_luk_wazki        atak_luk   przed      cieciwa  +0.085 Futro przedramie/LeftLowerArm kl.3
+bagno_luk_wazki        atak_luk   puszczenie cieciwa  +0.036 Futro przedramie/LeftLowerArm kl.20
+bagno_luk_wazki        atak_luk   rampa      cieciwa  +0.063 Brzuszek/UpperTorso kl.7
+bagno_luk_wazki        atak_luk   siega      cieciwa  +0.055 Brzuszek/UpperTorso kl.11
+bagno_luk_wazki        atak_luk   siega      kat      +4.900  kl.11
+bagno_luk_wazki        atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
+bagno_luk_wazki        strzal_luk drgniecie  cieciwa  +0.079 Futro tulow/UpperTorso kl.30
+bagno_luk_wazki        strzal_luk naciag     cieciwa  +0.052 Brzuszek/UpperTorso kl.24
+bagno_luk_wazki        strzal_luk naciag     kat      +5.900  kl.19
+bagno_luk_wazki        strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
+bagno_luk_wazki        strzal_luk powrot     cieciwa  +0.085 Futro przedramie/LeftLowerArm kl.36
+bagno_luk_wazki        strzal_luk przed      cieciwa  +0.085 Futro przedramie/LeftLowerArm kl.5
+bagno_luk_wazki        strzal_luk puszczenie cieciwa  +0.040 Futro tulow/UpperTorso kl.27
+bagno_luk_wazki        strzal_luk rampa      cieciwa  +0.064 Brzuszek/UpperTorso kl.10
+bagno_luk_wazki        strzal_luk siega      cieciwa  +0.055 Brzuszek/UpperTorso kl.16
+bagno_luk_wazki        strzal_luk siega      kat      +4.900  kl.15
+bagno_luk_wazki        strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
+bagno_trzcinowy_luk    atak_luk   drgniecie  cieciwa  +0.104 Futro tulow/UpperTorso kl.21
+bagno_trzcinowy_luk    atak_luk   naciag     cieciwa  +0.052 Brzuszek/UpperTorso kl.14
+bagno_trzcinowy_luk    atak_luk   naciag     kat      +5.800  kl.15
+bagno_trzcinowy_luk    atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
+bagno_trzcinowy_luk    atak_luk   powrot     cieciwa  +0.133 Futro biodra/LowerTorso kl.27
+bagno_trzcinowy_luk    atak_luk   przed      cieciwa  +0.116 Futro przedramie/LeftLowerArm kl.3
+bagno_trzcinowy_luk    atak_luk   puszczenie cieciwa  +0.039 Futro tulow/UpperTorso kl.18
+bagno_trzcinowy_luk    atak_luk   rampa      cieciwa  +0.062 Brzuszek/UpperTorso kl.7
+bagno_trzcinowy_luk    atak_luk   siega      cieciwa  +0.055 Brzuszek/UpperTorso kl.11
+bagno_trzcinowy_luk    atak_luk   siega      kat      +4.900  kl.11
+bagno_trzcinowy_luk    atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
+bagno_trzcinowy_luk    strzal_luk drgniecie  cieciwa  +0.075 Futro tulow/UpperTorso kl.30
+bagno_trzcinowy_luk    strzal_luk naciag     cieciwa  +0.052 Brzuszek/UpperTorso kl.23
+bagno_trzcinowy_luk    strzal_luk naciag     kat      +5.900  kl.19
+bagno_trzcinowy_luk    strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
+bagno_trzcinowy_luk    strzal_luk powrot     cieciwa  +0.111 Futro biodra/LowerTorso kl.38
+bagno_trzcinowy_luk    strzal_luk przed      cieciwa  +0.111 Futro biodra/LowerTorso kl.4
+bagno_trzcinowy_luk    strzal_luk puszczenie cieciwa  +0.039 Futro tulow/UpperTorso kl.27
+bagno_trzcinowy_luk    strzal_luk rampa      cieciwa  +0.063 Brzuszek/UpperTorso kl.10
+bagno_trzcinowy_luk    strzal_luk siega      cieciwa  +0.054 Brzuszek/UpperTorso kl.16
+bagno_trzcinowy_luk    strzal_luk siega      kat      +4.900  kl.15
+bagno_trzcinowy_luk    strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
+dzungla_bananowy_luk   atak_luk   drgniecie  cieciwa  +0.098 Brzuszek/UpperTorso kl.22
+dzungla_bananowy_luk   atak_luk   naciag     cieciwa  +0.052 Brzuszek/UpperTorso kl.15
+dzungla_bananowy_luk   atak_luk   naciag     kat      +5.800  kl.15
+dzungla_bananowy_luk   atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
+dzungla_bananowy_luk   atak_luk   powrot     cieciwa  +0.142 Brzuszek/UpperTorso kl.27
+dzungla_bananowy_luk   atak_luk   przed      cieciwa  +0.098 Brzuszek/UpperTorso kl.3
+dzungla_bananowy_luk   atak_luk   puszczenie cieciwa  +0.043 Futro tulow/UpperTorso kl.19
+dzungla_bananowy_luk   atak_luk   rampa      cieciwa  +0.062 Brzuszek/UpperTorso kl.7
+dzungla_bananowy_luk   atak_luk   siega      cieciwa  +0.055 Brzuszek/UpperTorso kl.11
+dzungla_bananowy_luk   atak_luk   siega      kat      +4.900  kl.11
+dzungla_bananowy_luk   atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
+dzungla_bananowy_luk   strzal_luk drgniecie  cieciwa  +0.069 Futro tulow/UpperTorso kl.30
+dzungla_bananowy_luk   strzal_luk naciag     cieciwa  +0.052 Brzuszek/UpperTorso kl.24
+dzungla_bananowy_luk   strzal_luk naciag     kat      +5.900  kl.19
+dzungla_bananowy_luk   strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
+dzungla_bananowy_luk   strzal_luk powrot     cieciwa  +0.098 Brzuszek/UpperTorso kl.36
+dzungla_bananowy_luk   strzal_luk przed      cieciwa  +0.098 Brzuszek/UpperTorso kl.5
+dzungla_bananowy_luk   strzal_luk puszczenie cieciwa  +0.038 Futro tulow/UpperTorso kl.28
+dzungla_bananowy_luk   strzal_luk rampa      cieciwa  +0.063 Brzuszek/UpperTorso kl.10
+dzungla_bananowy_luk   strzal_luk siega      cieciwa  +0.055 Brzuszek/UpperTorso kl.16
+dzungla_bananowy_luk   strzal_luk siega      kat      +4.900  kl.15
+dzungla_bananowy_luk   strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
+dzungla_luk_jaguara    atak_luk   drgniecie  cieciwa  +0.011 Futro przedramie/LeftLowerArm kl.24
+dzungla_luk_jaguara    atak_luk   naciag     cieciwa  +0.053 Brzuszek/UpperTorso kl.15
+dzungla_luk_jaguara    atak_luk   naciag     kat      +5.800  kl.15
+dzungla_luk_jaguara    atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
+dzungla_luk_jaguara    atak_luk   powrot     cieciwa  +0.072 Lapka/LeftHand kl.27
+dzungla_luk_jaguara    atak_luk   przed      cieciwa  +0.014 Futro przedramie/LeftLowerArm kl.4
+dzungla_luk_jaguara    atak_luk   puszczenie cieciwa  -0.019 Lapka/LeftHand kl.20
+dzungla_luk_jaguara    atak_luk   rampa      cieciwa  +0.014 Futro przedramie/LeftLowerArm kl.5
+dzungla_luk_jaguara    atak_luk   siega      cieciwa  +0.056 Brzuszek/UpperTorso kl.11
+dzungla_luk_jaguara    atak_luk   siega      kat      +4.900  kl.11
+dzungla_luk_jaguara    atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
+dzungla_luk_jaguara    strzal_luk drgniecie  cieciwa  +0.011 Futro przedramie/LeftLowerArm kl.33
+dzungla_luk_jaguara    strzal_luk naciag     cieciwa  +0.053 Brzuszek/UpperTorso kl.24
+dzungla_luk_jaguara    strzal_luk naciag     kat      +5.900  kl.19
+dzungla_luk_jaguara    strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
+dzungla_luk_jaguara    strzal_luk powrot     cieciwa  +0.014 Futro przedramie/LeftLowerArm kl.37
+dzungla_luk_jaguara    strzal_luk przed      cieciwa  +0.014 Futro przedramie/LeftLowerArm kl.7
+dzungla_luk_jaguara    strzal_luk puszczenie cieciwa  -0.019 Lapka/LeftHand kl.29
+dzungla_luk_jaguara    strzal_luk rampa      cieciwa  +0.014 Futro przedramie/LeftLowerArm kl.8
+dzungla_luk_jaguara    strzal_luk siega      cieciwa  +0.056 Brzuszek/UpperTorso kl.16
+dzungla_luk_jaguara    strzal_luk siega      kat      +4.900  kl.15
+dzungla_luk_jaguara    strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
+dzungla_luk_z_mapa     atak_luk   drgniecie  cieciwa  +0.013 Futro przedramie/LeftLowerArm kl.24
+dzungla_luk_z_mapa     atak_luk   naciag     cieciwa  +0.053 Brzuszek/UpperTorso kl.15
+dzungla_luk_z_mapa     atak_luk   naciag     kat      +5.800  kl.15
+dzungla_luk_z_mapa     atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
+dzungla_luk_z_mapa     atak_luk   powrot     cieciwa  +0.075 Lapka/LeftHand kl.27
+dzungla_luk_z_mapa     atak_luk   przed      cieciwa  +0.015 Futro przedramie/LeftLowerArm kl.4
+dzungla_luk_z_mapa     atak_luk   puszczenie cieciwa  -0.014 Lapka/LeftHand kl.20
+dzungla_luk_z_mapa     atak_luk   rampa      cieciwa  +0.015 Futro przedramie/LeftLowerArm kl.5
+dzungla_luk_z_mapa     atak_luk   siega      cieciwa  +0.056 Brzuszek/UpperTorso kl.11
+dzungla_luk_z_mapa     atak_luk   siega      kat      +4.900  kl.11
+dzungla_luk_z_mapa     atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
+dzungla_luk_z_mapa     strzal_luk drgniecie  cieciwa  +0.013 Futro przedramie/LeftLowerArm kl.33
+dzungla_luk_z_mapa     strzal_luk naciag     cieciwa  +0.053 Brzuszek/UpperTorso kl.24
+dzungla_luk_z_mapa     strzal_luk naciag     kat      +5.900  kl.19
+dzungla_luk_z_mapa     strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
+dzungla_luk_z_mapa     strzal_luk powrot     cieciwa  +0.015 Futro przedramie/LeftLowerArm kl.37
+dzungla_luk_z_mapa     strzal_luk przed      cieciwa  +0.015 Futro przedramie/LeftLowerArm kl.7
+dzungla_luk_z_mapa     strzal_luk puszczenie cieciwa  -0.014 Lapka/LeftHand kl.29
+dzungla_luk_z_mapa     strzal_luk rampa      cieciwa  +0.015 Futro przedramie/LeftLowerArm kl.8
+dzungla_luk_z_mapa     strzal_luk siega      cieciwa  +0.056 Brzuszek/UpperTorso kl.16
+dzungla_luk_z_mapa     strzal_luk siega      kat      +4.900  kl.15
+dzungla_luk_z_mapa     strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
+dzungla_teczowy_luk    atak_luk   drgniecie  cieciwa  +0.031 Futro przedramie/LeftLowerArm kl.24
+dzungla_teczowy_luk    atak_luk   naciag     cieciwa  +0.052 Brzuszek/UpperTorso kl.15
+dzungla_teczowy_luk    atak_luk   naciag     kat      +5.800  kl.15
+dzungla_teczowy_luk    atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
+dzungla_teczowy_luk    atak_luk   powrot     cieciwa  +0.081 Futro biodra/LowerTorso kl.29
+dzungla_teczowy_luk    atak_luk   przed      cieciwa  +0.034 Futro przedramie/LeftLowerArm kl.4
+dzungla_teczowy_luk    atak_luk   puszczenie cieciwa  -0.001 Futro przedramie/LeftLowerArm kl.20
+dzungla_teczowy_luk    atak_luk   rampa      cieciwa  +0.034 Futro przedramie/LeftLowerArm kl.5
+dzungla_teczowy_luk    atak_luk   siega      cieciwa  +0.056 Brzuszek/UpperTorso kl.11
+dzungla_teczowy_luk    atak_luk   siega      kat      +4.900  kl.11
+dzungla_teczowy_luk    atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
+dzungla_teczowy_luk    strzal_luk drgniecie  cieciwa  +0.031 Futro przedramie/LeftLowerArm kl.33
+dzungla_teczowy_luk    strzal_luk naciag     cieciwa  +0.052 Brzuszek/UpperTorso kl.21
+dzungla_teczowy_luk    strzal_luk naciag     kat      +5.900  kl.19
+dzungla_teczowy_luk    strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
+dzungla_teczowy_luk    strzal_luk powrot     cieciwa  +0.034 Futro przedramie/LeftLowerArm kl.37
+dzungla_teczowy_luk    strzal_luk przed      cieciwa  +0.034 Futro przedramie/LeftLowerArm kl.7
+dzungla_teczowy_luk    strzal_luk puszczenie cieciwa  -0.010 Futro przedramie/LeftLowerArm kl.29
+dzungla_teczowy_luk    strzal_luk rampa      cieciwa  +0.034 Futro przedramie/LeftLowerArm kl.8
+dzungla_teczowy_luk    strzal_luk siega      cieciwa  +0.055 Brzuszek/UpperTorso kl.16
+dzungla_teczowy_luk    strzal_luk siega      kat      +4.900  kl.15
+dzungla_teczowy_luk    strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
+zwiad_luk_tropiciela   atak_luk   drgniecie  cieciwa  +0.011 Futro przedramie/LeftLowerArm kl.21
+zwiad_luk_tropiciela   atak_luk   naciag     cieciwa  +0.054 Brzuszek/UpperTorso kl.15
+zwiad_luk_tropiciela   atak_luk   naciag     kat      +5.800  kl.15
+zwiad_luk_tropiciela   atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
+zwiad_luk_tropiciela   atak_luk   powrot     cieciwa  +0.042 Lapka/LeftHand kl.28
+zwiad_luk_tropiciela   atak_luk   przed      cieciwa  +0.011 Futro przedramie/LeftLowerArm kl.3
+zwiad_luk_tropiciela   atak_luk   puszczenie cieciwa  -0.052 Lapka/LeftHand kl.20
+zwiad_luk_tropiciela   atak_luk   rampa      cieciwa  +0.011 Futro przedramie/LeftLowerArm kl.5
+zwiad_luk_tropiciela   atak_luk   siega      cieciwa  +0.057 Brzuszek/UpperTorso kl.11
+zwiad_luk_tropiciela   atak_luk   siega      kat      +4.900  kl.11
+zwiad_luk_tropiciela   atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
+zwiad_luk_tropiciela   strzal_luk drgniecie  cieciwa  -0.000 Futro przedramie/LeftLowerArm kl.30
+zwiad_luk_tropiciela   strzal_luk naciag     cieciwa  +0.054 Brzuszek/UpperTorso kl.24
+zwiad_luk_tropiciela   strzal_luk naciag     kat      +5.900  kl.19
+zwiad_luk_tropiciela   strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
+zwiad_luk_tropiciela   strzal_luk powrot     cieciwa  +0.011 Futro przedramie/LeftLowerArm kl.36
+zwiad_luk_tropiciela   strzal_luk przed      cieciwa  +0.011 Futro przedramie/LeftLowerArm kl.5
+zwiad_luk_tropiciela   strzal_luk puszczenie cieciwa  -0.052 Lapka/LeftHand kl.29
+zwiad_luk_tropiciela   strzal_luk rampa      cieciwa  +0.011 Futro przedramie/LeftLowerArm kl.8
+zwiad_luk_tropiciela   strzal_luk siega      cieciwa  +0.056 Brzuszek/UpperTorso kl.16
+zwiad_luk_tropiciela   strzal_luk siega      kat      +4.900  kl.15
+zwiad_luk_tropiciela   strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
+zwiad_luk_z_wieszaka   atak_luk   drgniecie  cieciwa  +0.050 Futro przedramie/LeftLowerArm kl.24
+zwiad_luk_z_wieszaka   atak_luk   naciag     cieciwa  +0.053 Brzuszek/UpperTorso kl.14
+zwiad_luk_z_wieszaka   atak_luk   naciag     kat      +5.800  kl.15
+zwiad_luk_z_wieszaka   atak_luk   naciag     strzala  +0.060 Brzuszek/UpperTorso kl.14
+zwiad_luk_z_wieszaka   atak_luk   powrot     cieciwa  +0.109 Futro biodra/LowerTorso kl.29
+zwiad_luk_z_wieszaka   atak_luk   przed      cieciwa  +0.052 Futro przedramie/LeftLowerArm kl.3
+zwiad_luk_z_wieszaka   atak_luk   puszczenie cieciwa  +0.004 Futro przedramie/LeftLowerArm kl.20
+zwiad_luk_z_wieszaka   atak_luk   rampa      cieciwa  +0.052 Futro przedramie/LeftLowerArm kl.5
+zwiad_luk_z_wieszaka   atak_luk   siega      cieciwa  +0.056 Brzuszek/UpperTorso kl.11
+zwiad_luk_z_wieszaka   atak_luk   siega      kat      +4.900  kl.11
+zwiad_luk_z_wieszaka   atak_luk   siega      strzala  +0.065 Brzuszek/UpperTorso kl.11
+zwiad_luk_z_wieszaka   strzal_luk drgniecie  cieciwa  +0.050 Futro przedramie/LeftLowerArm kl.33
+zwiad_luk_z_wieszaka   strzal_luk naciag     cieciwa  +0.053 Brzuszek/UpperTorso kl.23
+zwiad_luk_z_wieszaka   strzal_luk naciag     kat      +5.900  kl.19
+zwiad_luk_z_wieszaka   strzal_luk naciag     strzala  +0.060 Brzuszek/UpperTorso kl.20
+zwiad_luk_z_wieszaka   strzal_luk powrot     cieciwa  +0.052 Futro przedramie/LeftLowerArm kl.36
+zwiad_luk_z_wieszaka   strzal_luk przed      cieciwa  +0.052 Futro przedramie/LeftLowerArm kl.5
+zwiad_luk_z_wieszaka   strzal_luk puszczenie cieciwa  +0.009 Futro przedramie/LeftLowerArm kl.29
+zwiad_luk_z_wieszaka   strzal_luk rampa      cieciwa  +0.052 Futro przedramie/LeftLowerArm kl.8
+zwiad_luk_z_wieszaka   strzal_luk siega      cieciwa  +0.055 Brzuszek/UpperTorso kl.16
+zwiad_luk_z_wieszaka   strzal_luk siega      kat      +4.900  kl.15
+zwiad_luk_z_wieszaka   strzal_luk siega      strzala  +0.064 Brzuszek/UpperTorso kl.16
+
+== Gumka procy (Proca z Wyrzuconego Drewna), atak_proca i strzal, każda klatka
+bagno_proca_z_drewna   atak_proca drgniecie  cieciwa  +0.255 Prega ramie/RightUpperArm kl.21
+bagno_proca_z_drewna   atak_proca naciag     cieciwa  +0.077 Glowa/Head kl.12
+bagno_proca_z_drewna   atak_proca naciag     kat      +6.900  kl.11
+bagno_proca_z_drewna   atak_proca powrot     cieciwa  +0.224 Kepka mala/Head kl.26
+bagno_proca_z_drewna   atak_proca przed      cieciwa  +0.224 Kepka mala/Head kl.1
+bagno_proca_z_drewna   atak_proca puszczenie cieciwa  +0.124 Glowa/Head kl.16
+bagno_proca_z_drewna   atak_proca rampa      cieciwa  -0.020 Glowa/Head kl.6
+bagno_proca_z_drewna   atak_proca siega      cieciwa  +0.026 Glowa/Head kl.7
+bagno_proca_z_drewna   atak_proca siega      kat      +6.700  kl.10
+bagno_proca_z_drewna   strzal     drgniecie  cieciwa  +0.238 Futro ramie/RightUpperArm kl.30
+bagno_proca_z_drewna   strzal     naciag     cieciwa  +0.076 Glowa/Head kl.24
+bagno_proca_z_drewna   strzal     naciag     kat      +8.200  kl.19
+bagno_proca_z_drewna   strzal     powrot     cieciwa  +0.221 Kepka mala/Head kl.40
+bagno_proca_z_drewna   strzal     przed      cieciwa  +0.224 Prega ramie/RightUpperArm kl.1
+bagno_proca_z_drewna   strzal     puszczenie cieciwa  +0.124 Glowa/Head kl.27
+bagno_proca_z_drewna   strzal     rampa      cieciwa  +0.005 Glowa/Head kl.9
+bagno_proca_z_drewna   strzal     siega      cieciwa  +0.026 Glowa/Head kl.10
+bagno_proca_z_drewna   strzal     siega      kat      +6.800  kl.15
+
+== Łuk (siatka) i łapy vs ciało — kot_zwiadowca.py --kontrola-luku
+kot_zwiadowca części: 130 kości: 23 klipy: idle 2.00 s, chod 0.67 s, idle_luk 2.00 s, chod_luk 0.67 s, wiwat 1.00 s, unik 0.93 s, trafienie 0.67 s, upadek 2.00 s, atak 0.67 s, uderzenie_z_gory 1.20 s, strzal 1.40 s, atak_proca 0.90 s, strzal_luk 1.40 s, atak_luk 1.00 s, atak_ciecie 0.67 s, skupienie 1.20 s, wiwat_luk 1.00 s, unik_luk 0.93 s, trafienie_luk 0.67 s, upadek_luk 2.00 s, uderzenie_z_gory_luk 1.20 s, skupienie_luk 1.20 s | błędy: 0
+chwile (s): {'atak': 0.267, 'uderzenie_z_gory': 0.733, 'strzal': 0.9, 'skupienie': 0.467, 'trafienie': 0.133, 'uderzenie_z_gory_luk': 0.733, 'skupienie_luk': 0.467, 'trafienie_luk': 0.133, 'atak_proca': 0.533, 'atak_luk': 0.6, 'strzal_luk': 0.9, 'atak_ciecie': 0.333}
+=== ciało: golas
+  idle_luk   łuk +0.01 zwiad_luk_tropiciela Kepka (Head) kl.42 | włosy/wąsy -0.02 | ziemia +0.48 | łapy +0.10 LeftLowerArm→Kepka mala (Head) kl.40 | łapy-włosy +0.42
+  chod_luk   łuk -0.03 dzungla_bananowy_luk Kepka mala (Head) kl.12 | włosy/wąsy -0.01 | ziemia +0.48 | łapy +0.11 LeftLowerArm→Futro tulow (UpperTorso) kl.13 | łapy-włosy +0.43
+  strzal_luk łuk -0.03 bagno_luk_rechotka Futro tulow (UpperTorso) kl.4 | włosy/wąsy -0.01 | ziemia +0.49 | łapy -0.17 RightLowerArm→Futro tulow (UpperTorso) kl.27 | łapy-włosy +0.31
+  atak_luk   łuk -0.02 bagno_luk_rechotka Futro tulow (UpperTorso) kl.27 | włosy/wąsy +0.01 | ziemia +0.49 | łapy -0.17 RightLowerArm→Futro tulow (UpperTorso) kl.18 | łapy-włosy +0.30
+=== ciało: czlowiek
+  idle_luk   łuk -0.02 dzungla_bananowy_luk Koszulka rabek (UpperTorso) kl.60 | włosy/wąsy -0.01 | ziemia +0.48 | łapy +0.07 LeftLowerArm→Koszulka (UpperTorso) kl.33 | łapy-włosy +0.49
+  chod_luk   łuk -0.04 dzungla_bananowy_luk Koszulka rabek (UpperTorso) kl.16 | włosy/wąsy -0.01 | ziemia +0.48 | łapy +0.06 LeftLowerArm→Koszulka (UpperTorso) kl.12 | łapy-włosy +0.46
+  strzal_luk łuk -0.09 bagno_luk_rechotka Koszulka (UpperTorso) kl.38 | włosy/wąsy +0.00 | ziemia +0.49 | łapy -0.23 RightLowerArm→Koszulka (UpperTorso) kl.27 | łapy-włosy +0.39
+  atak_luk   łuk -0.08 bagno_luk_rechotka Koszulka (UpperTorso) kl.27 | włosy/wąsy +0.02 | ziemia +0.49 | łapy -0.23 RightLowerArm→Koszulka (UpperTorso) kl.18 | łapy-włosy +0.39

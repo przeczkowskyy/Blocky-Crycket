@@ -42,8 +42,8 @@ RODZAJE = {
     "proca": {"lapa": "prawa", "zaczep": "RightGripAttachment",
               "opis": "proca: rękojeść w pięści, widełki w górę, skórka z kamykiem do przodu"},
     "luk": {"lapa": "lewa", "zaczep": "LeftGripAttachment",
-            "opis": "łuk: majdan w lewej łapie, górne ramię pochylone do przodu i na zewnątrz (z dala od "
-                    "przedramienia), łuk obrócony bokiem do patrzącego z przodu — widać jego wygięcie"},
+            "opis": "łuk: pięść lewej łapy na majdanie (środek chwytu w środku łapki), ramiona łuku prostopadle do "
+                    "przedramienia, lico od wnętrza łapki — przy łapie wyciągniętej do celu łuk stoi pionowo"},
     "tarcza": {"lapa": "lewa", "zaczep": "LeftGripAttachment",
                "opis": "tarcza: na lewym przedramieniu (pasy na łapie), lico na zewnątrz — jak tarcza Rycerza",
                "przedramie_w_chwycie": True},      # pasy obejmują przedramię: styk z nim to chwyt (--ruch)
@@ -68,7 +68,10 @@ POCHYLENIE_KOTA = {
     "rozdzka": ("KosturAttachment", (-0.08, 0.0, 0.0), (60.0, 10.0, 0.0)),
     "drzewce": ("KosturAttachment", (-0.12, 0.03, 0.0), (0.0, 5.0, 0.0)),
     "proca": ("KosturAttachment", (-0.12, 0.03, 0.0), (5.0, 30.0, 0.0)),
-    "luk": ("LeftGripAttachment", (0.2, 0.25, 0.0), (50.0, 30.0, -55.0)),
+    # łuk (3.12.2026, Karol: „ręka, która trzyma łuk, jest zbugowana” — łuk wisiał 0,33 studa obok łapy): pięść na
+    # majdanie — środek chwytu łuku w środku łapki, ramiona łuku wzdłuż „kciuka” (oś X dłoni), lico od wnętrza łapki
+    # (−Z dłoni), przedramię prostopadle do łuku (oś Y dłoni = oś X łuku) — jak trzyma łuk łucznik
+    "luk": ("LeftGripAttachment", (0.0, 0.0, 0.0), (-90.0, 90.0, -90.0, 180.0)),
     "tarcza": ("LeftGripAttachment", (0.0, 0.0, 0.08), None),         # None: model ma własny obrót (jak u człowieka)
     "ksiega": ("LeftGripAttachment", (0.2, 0.4, -0.2), None),
 }

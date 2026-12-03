@@ -37,7 +37,7 @@ Rechotka z poprawionym wygięciem, H11 konsola.
 Partia „gladkie_dzungla” (3.12.2026, bronie_gladkie_dzungla.py i bronie_gladkie_dzungla_mag.py): I1–I12 wszystkie
 12 broni Dżungli (4 Wojownika, 4 Zwiadowcy, 4 Maga), I13 konsola.
 Partia „lucznik” (3.12.2026, postawa łucznika — kot_zwiadowca.py: idle_luk, chod_luk, atak_luk): L1 Łuk z Wieszaka
-(pula Lv 1–10), L2 Łuk Rechotka (Bagno), L3 Bananowy Łuk, L4 Tęczowy Łuk (Dżungla), L5 konsola; dla łuków dodatkowo
+(pula Lv 1–10), L2 Łuk Rechotka (Bagno), L3 Bananowy Łuk, L4 Tęczowy Łuk (Dżungla), L5 Proca z Wyrzuconego Drewna (3.12, gumka za łapą), L6 konsola; dla łuków dodatkowo
 start strzały: punkt PociskLuk 0,5 studa od uchwytu łuku (środek chwytu + 0,5 do celu) i na wysokości barku (±0,6 studa
 od środka lewego ramienia), strzała widziana tuż po starcie (do 4 st od punktu, wyżej niż punkt — lot po łuku).
 Wynik: <wyj>/wynik.json. Kod 0 = wszystko OK, 1 = błąd, 2 = brak warunków.
@@ -123,6 +123,8 @@ PARTIE = {
         ("L2", "zwiadowca", "bagno_luk_rechotka", "luk", "atak_luk", True),
         ("L3", "zwiadowca", "dzungla_bananowy_luk", "luk", "atak_luk", True),
         ("L4", "zwiadowca", "dzungla_teczowy_luk", "luk", "atak_luk", True),
+        # 3.12.2026: cięciwa za łapą i postawa v2 — proca z gumką (kieszonka z kamykiem za lewą łapą)
+        ("L5", "zwiadowca", "bagno_proca_z_drewna", "proca", "atak_proca", True),
     ),
 }
 
@@ -134,6 +136,7 @@ local pociskiMax, probekZPociskiem, pociskiNaKoniec, przes, start0 = 0, 0, 0, 0,
 local nazwyPociskow, stylZwyklego, zwykly = {}, {}, false
 -- postawa łucznika (3.12.2026): gdzie pojawia się strzała względem punktu PociskLuk, uchwytu łuku i barku
 local strzalaStart = nil
+local katStrzalyMax, katAktoraMax, kamykZnikal = 0, 0, false
 local podlaczenieStrzaly = model.Parent and model.Parent.ChildAdded:Connect(function(c)
 	if c.Name ~= "Strzala" or strzalaStart then return end
 	task.defer(function()
@@ -162,6 +165,31 @@ end)''').replace(
 		zagrane = model:GetAttribute("ZagraneKlipy") or zagrane''',
     '''	if model.Parent then
 		zagrane = model:GetAttribute("ZagraneKlipy") or zagrane
+		-- kierunek: aktor gracza → przeciwnik (płasko) i strzała na cięciwie → pierś przeciwnika
+		local wrog
+		for _, c in model.Parent:GetChildren() do
+			if c ~= model and c:IsA("Model") and c:GetAttribute("Lokalny") then wrog = c end
+		end
+		local hrpG, hrpW = model:FindFirstChild("HumanoidRootPart"), wrog and wrog:FindFirstChild("HumanoidRootPart")
+		if hrpG and hrpW then
+			-- tylko gdy strzała leży na cięciwie (naciąg) — w finale zwycięzca obraca się do kamery (próba 3.12: 47°)
+			local sz = model:FindFirstChild("StrzalaNaCieciwie", true)
+			local drz = sz and sz:FindFirstChild("StrzalaNaCieciwie")
+			if drz and drz:IsA("BasePart") and drz.Transparency < 0.5 then
+				local d = (hrpW.Position - hrpG.Position) * Vector3.new(1, 0, 1)
+				local lv = hrpG.CFrame.LookVector * Vector3.new(1, 0, 1)
+				if d.Magnitude > 0.1 and lv.Magnitude > 0.1 then
+					katAktoraMax = math.max(katAktoraMax, math.deg(math.acos(math.clamp(d.Unit:Dot(lv.Unit), -1, 1))))
+				end
+				-- strzała na cięciwie względem przodu aktora (kierunek na cel daje scena: aktorzy stoją przodem do siebie)
+				local lk = drz.CFrame.LookVector * Vector3.new(1, 0, 1)
+				if lk.Magnitude > 0.1 and lv.Magnitude > 0.1 then
+					katStrzalyMax = math.max(katStrzalyMax, math.deg(math.acos(math.clamp(lv.Unit:Dot(lk.Unit), -1, 1))))
+				end
+			end
+			local km = model:FindFirstChild("Guma_Kamyk", true)
+			if km and km:IsA("BasePart") and km.Transparency > 0.5 then kamykZnikal = true end
+		end
 		local np = 0
 		for _, c in model.Parent:GetChildren() do
 			if c:IsA("BasePart") and (c.Name == "Kamyk" or c.Name == "Strzala" or c.Name == "PociskIskra") then
@@ -182,6 +210,15 @@ end)''').replace(
     '''w.zagrane = zagrane''',
     '''w.zagrane = zagrane
 w.rodzajBroni = model:GetAttribute("RodzajBroni")
+-- cięciwa łuku / gumka procy (3.12.2026, CieciwaLuku): Beam w uchwycie, naciąg za łapą, strzała na cięciwie,
+-- kierunek strzały na cięciwie i aktora do przeciwnika
+local beamy = 0
+for _, d in model:GetDescendants() do
+	if d:IsA("Beam") and (d.Name:sub(1, 8) == "Cieciwa_" or d.Name:sub(1, 5) == "Guma_") then beamy += 1 end
+end
+w.cieciwa = { beamy = beamy, naciagMax = model:GetAttribute("CieciwaNaciagMax"), odLapy = model:GetAttribute("CieciwaOdLapy"),
+	strzaly = model:GetAttribute("CieciwaStrzaly"), katStrzaly = katStrzalyMax, katAktora = katAktoraMax,
+	kamykZnikal = kamykZnikal }
 if podlaczenieStrzaly then podlaczenieStrzaly:Disconnect() end
 w.strzalaStart = strzalaStart
 w.pociskiMax, w.probekZPociskiem, w.pociskiNaKoniec, w.przesuniecie = pociskiMax, probekZPociskiem, pociskiNaKoniec, przes
@@ -303,6 +340,8 @@ def main():
                 grupy = w.get("grupy") or {}
                 bronie = [n for n in grupy if n.startswith("BronStartowa_") or n.startswith("Bron_")]
                 spaw = grupy.get(bronie[0], {}).get("spaw") if bronie else None
+                if spaw and bron:                         # kieszonka i kamyk procy: spaw RuchEfektu do uchwytu (3.12)
+                    spaw = [x for x in spaw if x != bron]
                 oczek_spaw = ["LeftHand"] if rodzaj == "luk" else ["StaffPivot"]
                 oczek_grupa = ("Bron_" + bron) if bron else None
                 kl = w.get("klient") or {}
@@ -320,7 +359,20 @@ def main():
                                 and (ss.get("strzalaNadBarkiem") or -9) >= (ss.get("punktNadBarkiem") or 9) - 0.05
                                 and abs((ss.get("punktOdUchwytu") or 9) - 0.5) <= 0.06
                                 and abs(ss.get("punktNadBarkiem") or 9) <= 0.6)
-                ok = (start_ok and not w.get("brak") and "Tail" in kosci and "StaffPivot" in kosci
+                cw = w.get("cieciwa") or {}
+                cieciwa_ok = True
+                if a.partia == "lucznik":
+                    # cięciwa / gumka: 2 Beam w uchwycie, naciąg za łapą (≥ 0,8 studa od spoczynku, łapa ≤ 0,05 od
+                    # naciągu), strzała założona i równoległa do kierunku na przeciwnika (≤ 12°), aktor patrzy na
+                    # przeciwnika (≤ 12°); proca: kamyk znika przy puszczeniu
+                    cieciwa_ok = (cw.get("beamy") == 2 and (cw.get("naciagMax") or 0) >= 0.8
+                                  and (rodzaj != "luk" or (cw.get("katAktora") or 99) <= 12)
+                                  and (rodzaj != "luk" or ((cw.get("strzaly") or 0) >= 1 and (cw.get("odLapy") or 9) <= 0.05
+                                                           and (cw.get("katStrzaly") or 99) <= 12))
+                                  and (rodzaj != "proca" or cw.get("kamykZnikal")))
+                    if rodzaj == "proca":
+                        start_ok = True
+                ok = (cieciwa_ok and start_ok and not w.get("brak") and "Tail" in kosci and "StaffPivot" in kosci
                       and w.get("rodzajBroni") == rodzaj and len(bronie) == 1 and spaw == oczek_spaw
                       and (oczek_grupa is None or bronie[0] == oczek_grupa)
                       and (rodzaj != "luk" or "idle_luk" in nazwy)
@@ -334,7 +386,7 @@ def main():
                           "ZAGRANY" if atak_zagrany else "NIE ZAGRANY", nazwy, w.get("pociskiMax"), w.get("nazwyPociskow"),
                           w.get("probekZPociskiem"), w.get("pociskiNaKoniec"), style, w.get("przesuniecie") or 0,
                           kl.get("wynik"), serwer.get("ostatnia"), kl.get("many"), kl.get("paski"), kl.get("bledy"),
-                          ("; start strzały %s" % ss) if a.partia == "lucznik" else ""),
+                          ("; start strzały %s; cięciwa %s" % (ss, cw)) if a.partia == "lucznik" else ""),
                       {"probnik": {k: v for k, v in w.items() if k not in ("katy", "odBroni")}, "serwer": serwer,
                        "proby": proby, "zagrane": zagrane, "atrybut_przed_walka": atr_po})
             except Exception as e:  # noqa: BLE001

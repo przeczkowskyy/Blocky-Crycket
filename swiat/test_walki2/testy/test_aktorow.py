@@ -437,8 +437,8 @@ class KlipyWedlugBroni(unittest.TestCase):
                                 "%s: ruch %s bez klipów aktora %s" % (s["id"], ruch, s["klasa"]))
 
     def test_klipy_luku(self):
-        """Łuk od kowala w lewej łapie (bez procy) nie wchodzi w ciało kota w spoczynku, chodzie i strzale; oś łuku
-        w chwili wypuszczenia pionowo (±25°), lico do celu."""
+        """Łuk od kowala w lewej łapie (bez procy) nie wchodzi w ciało kota w spoczynku, chodzie i strzale; postawa
+        łucznika v2 (3.12.2026): w chwili wypuszczenia łuk stoi (oś ≤ 30° od pionu), lico do celu."""
         from swiat.postacie import kot_walka as KW
         from swiat.postacie import kot_zwiadowca as KZ
         odn = KZ.odniesienie()
@@ -450,16 +450,24 @@ class KlipyWedlugBroni(unittest.TestCase):
         kl = {k.nazwa: k for k in odn.klipy}
         for nazwa in ("atak_luk", "strzal_luk"):
             os_, przod, _n = KW.os_luku(odn, kl[nazwa], KZ.CHWILE[nazwa])
-            self.assertGreater(os_[1], math.cos(math.radians(25)), "%s: łuk nie stoi pionowo %s" % (nazwa, os_))
-            self.assertGreater(przod[2], 0.9, "%s: lico łuku nie do celu %s" % (nazwa, przod))
+            self.assertGreater(os_[1], math.cos(math.radians(30)), "%s: łuk nie stoi %s" % (nazwa, os_))
+            # łuk pochylony górą do celu (23°, przy puszczeniu drga do ok. 28°) — lico do celu w ±30°
+            self.assertGreater(przod[2], math.cos(math.radians(30)), "%s: lico łuku nie do celu %s" % (nazwa, przod))
 
     def test_postawa_lucznika(self):
-        """Poprawka postawy łucznika (3.12.2026, Karol): w spoczynku i chodzie łuk pionowo z boku ciała, na wysokości
-        pasa i biodra, nie z tyłu przy ogonie; w ataku łuk wyciągnięty przed siebie na wysokości barku, prawa łapa
-        przy policzku w naciągu, odskakuje do tyłu po puszczeniu; strzała startuje z łuku (PociskLuk)."""
+        """Postawa łucznika v2 (3.12.2026, Karol: „postawa strzały jest do zmiany… ręka, która trzyma łuk, jest
+        zbugowana”): pięść na majdanie (środek chwytu łuku w łapce); w spoczynku i chodzie łuk z boku ciała; w naciągu
+        kot stoi bokiem, łuk daleko przed piersią, prawa łapa na linii strzału za łukiem, strzała równoległa do celu
+        (≤ 10°), cięciwa i strzała co najmniej +0,05 od ciała w naciągu; strzała startuje z łuku (PociskLuk)."""
+        from swiat.postacie import bronie_gladkie as BG
+        from swiat.postacie import chwyty as CH
         from swiat.postacie import kot_walka as KW
         from swiat.postacie import kot_zwiadowca as KZ
+        from swiat.postacie import pula_wojownika as PW
+        from swiat.test_walki2 import cieciwa as C
+        import numpy as np
         KM = KW.KM
+        self.assertEqual(tuple(CH.KOREKTY_KOTA["luk"][1]), (0.0, 0.0, 0.0), "pięść nie na majdanie")
         odn = KZ.odniesienie()
         kl = {k.nazwa: k for k in odn.klipy}
         g = KW.chwyt_luku_w_dloni(odn)
@@ -468,30 +476,93 @@ class KlipyWedlugBroni(unittest.TestCase):
             W = KM._fk(odn, KM._poza_klatki(odn, kl[nazwa], f))
             R, t = W["LeftHand"]
             chwyt = tuple(t[i] + KM.razy_wektor(R, g)[i] for i in range(3))
-            os_, _p, _n = KW.os_luku(odn, kl[nazwa], f)
-            return chwyt, os_, W
+            return chwyt, W
         for nazwa in ("idle_luk", "chod_luk"):
             for f in range(kl[nazwa].dlugosc + 1):
-                c, os_, W = stan(nazwa, f)
-                self.assertGreater(c[0], 1.0, "%s kl. %d: łuk nie z boku ciała %s" % (nazwa, f, c))
-                self.assertTrue(0.9 < c[1] < 1.5, "%s kl. %d: łuk nie na wysokości pasa i biodra %s" % (nazwa, f, c))
+                c, W = stan(nazwa, f)
+                self.assertGreater(c[0], 0.95, "%s kl. %d: łuk nie z boku ciała %s" % (nazwa, f, c))
                 self.assertGreater(c[2], 0.1, "%s kl. %d: łuk z tyłu %s" % (nazwa, f, c))
-                self.assertGreater(os_[1], math.cos(math.radians(20)), "%s kl. %d: łuk nie pionowo %s" % (nazwa, f, os_))
-        for f in range(12, 18):                                   # przytrzymanie naciągu w atak_luk
-            c, os_, W = stan("atak_luk", f)
-            bark = W["LeftUpperArm"][1]
-            self.assertLess(abs(c[1] - bark[1]), 0.15, "kl. %d: łuk nie na wysokości barku %s / %s" % (f, c, bark))
-            self.assertGreater(c[2] - bark[2], 0.35, "kl. %d: łuk nie przed barkiem %s / %s" % (f, c, bark))
-            reka, glowa = W["RightHand"][1], W["Head"][1]
-            self.assertTrue(reka[0] < -1.0 and reka[1] > glowa[1] - 0.3,
-                            "kl. %d: prawa łapa nie przy policzku %s" % (f, reka))
-        r12, r22 = stan("atak_luk", 12)[2]["RightHand"][1], stan("atak_luk", 22)[2]["RightHand"][1]
-        self.assertLess(r22[2], r12[2] - 0.3, "prawa łapa nie odskakuje do tyłu po puszczeniu")
+        p = KZ.odniesienie()
+        p.zalozone = []
+        p._bryly = None
+        br = [b for b in KM._bryly(p) if b["zrodlo"] == "cialo" and not b["n"].startswith("Was")]
+        cc = C.cieciwa_broni("bagno_luk_rechotka")
+        zaczep, pos, ob = BG.korekta("bagno_luk_rechotka")
+        Rs, ts = PW._rama_korekty(p, zaczep, pos, ob)
+
+        def rama(W):
+            R, t = W["LeftHand"]
+            return R @ Rs, R @ ts + t
+        T = np.linspace(0.03, 0.97, 24)[:, None]
+        pam = {}
+        k = C.KLATKI["atak_luk"]
+        for f in range(0, k["puszcza"]):
+            st = C.stan(p, rama, cc, "atak_luk", f, pam)
+            if f < k["siega"]:
+                continue
+            W = C.KW_fk(p, kl["atak_luk"], f)
+            c, _W = stan("atak_luk", f)
+            self.assertLess(c[0], -0.4, "kl. %d: łuk nie przed piersią kota stojącego bokiem %s" % (f, c))
+            self.assertGreater(c[2], 0.9, "kl. %d: łuk nie daleko ku celowi %s" % (f, c))
+            nock, kier = st["strzala"]
+            self.assertLess(math.degrees(math.acos(kier[2])), 10.0, "kl. %d: strzała nie równolegle do celu" % f)
+            self.assertLess(nock[2], c[2] - 1.0, "kl. %d: łapa nie za łukiem na linii strzału" % f)
+            pkt = np.vstack([st["gora"] + (st["naciag"] - st["gora"]) * T, st["dol"] + (st["naciag"] - st["dol"]) * T,
+                             nock + kier[None, :] * np.linspace(0.05, 1.9, 24)[:, None]])
+            for b in br:
+                if b["kosc"] in ("RightHand", "LeftHand"):
+                    continue
+                Rk, tk = W[b["kosc"]]
+                od = float(PW._odleglosc(b, (pkt - tk) @ Rk).min())
+                # przytrzymanie z drżeniem (kl. 13–17): łapa drga o ±2,5° — cięciwa ociera dolny brzeg głowy (+0,02)
+                self.assertGreater(od, 0.02 if b["kosc"] == "Head" else 0.05,
+                                   "kl. %d: cięciwa albo strzała w %s (%.3f)" % (f, b["n"], od))
         # PociskLuk = środek chwytu łuku + 0,5 wzdłuż lica (dane w układzie rigu Roblox)
         w = A.PO_KLUCZU_GRY["zwiadowca"]
         self.assertEqual(w["punkty"]["PociskLuk"], A.punkt_luku())
         d = A.wczytaj_wpis(w)
         self.assertIn("PociskLuk", [p[0] for p in d["punkty"]])
+
+class CieciwaLuku(unittest.TestCase):
+    """Cięciwa łuku za łapą (3.12.2026): liczby gry (zrodla/CieciwaLuku.luau) = liczby planszy (cieciwa.py) = klatki
+    klipów łuku Kota-Zwiadowcy; każdy łuk gry ma cięciwę poza siatką (końce na łęczysku, środek na wysokości chwytu)."""
+
+    def test_liczby_gry_i_planszy(self):
+        import re
+        from swiat.test_walki2 import cieciwa as C
+        from swiat.postacie import kot_zwiadowca as KZ
+        with open(os.path.join(KATALOG, "zrodla", "CieciwaLuku.luau"), encoding="utf-8") as f:
+            lu = f.read()
+        for klip, k in C.KLATKI.items():
+            m = re.search(r"%s = \{ siega = (\d+), naciag = (\d+), puszcza = (\d+) \}" % klip, lu)
+            self.assertIsNotNone(m, klip)
+            self.assertEqual(tuple(int(x) for x in m.groups()), (k["siega"], k["naciag"], k["puszcza"]), klip)
+            self.assertEqual(KZ.CHWILE[klip], k["puszcza"], "%s: puszczenie ≠ chwila klipu" % klip)
+        for nazwa in ("RAMPA", "TLUMIENIE", "OMEGA", "SCISK", "GLEBIA", "PRZESKOK"):
+            m = re.search(r"C\.%s = ([0-9.]+)" % nazwa, lu)
+            self.assertIsNotNone(m, nazwa)
+            self.assertAlmostEqual(float(m.group(1)), float(getattr(C, nazwa)), msg=nazwa)
+
+    def test_drganie_po_puszczeniu(self):
+        from swiat.test_walki2 import cieciwa as C
+        self.assertAlmostEqual(C.drganie(0.0), 1.0)
+        self.assertLess(C.drganie(2 / 30.0), -0.05)              # przeskok na drugą stronę po ok. 2 klatkach (ok. −8%)
+        self.assertLess(abs(C.drganie(8 / 30.0)), 0.05)           # wygaszone w ok. 8 klatkach
+
+    def test_cieciwy_lukow_gry(self):
+        from swiat.test_walki2 import cieciwa as C
+        from swiat.postacie import bronie_gladkie as BG
+        from swiat.postacie import bronie_klas as BK
+        luki = [i for i in BG.AKTORZY if BG.AKTORZY[i]["chwyt"] == "luk"] + [b[0] for b in BK.BRONIE if b[3] == "luk"]
+        self.assertGreaterEqual(len(luki), 9)
+        for i in luki:
+            c = C.cieciwa_broni(i)
+            self.assertIsNotNone(c, i)
+            self.assertGreater(c["gora"][1], 0.5, i)
+            self.assertLess(c["dol"][1], -0.5, i)
+            self.assertLess(c["srodek"][2], -0.1, "%s: cięciwa nie za chwytem (−Z)" % i)
+            self.assertAlmostEqual(c["srodek"][1], 0.0, places=3, msg=i)
+            self.assertRegex(c["kolor"], r"^[0-9A-Fa-f]{6}$", i)
 
 
 def raport_przenikania():

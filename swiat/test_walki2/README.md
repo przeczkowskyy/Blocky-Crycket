@@ -69,7 +69,49 @@ i gotowy skrypt prób w Studio — patrz „Etap 10 — dziennik v3 i pomijanie 
   --kontrola --bron kot_rycerz_targowy_miecz`.
 - **Próba w Play:** `testy/proba_broni_play.py` (7 walk: kij, trzy rodzaje mieczy, proca, łuk, proca od kowala).
 
-## Postawa łucznika (3.12.2026 — poprawka po uwadze Karola, propozycja)
+## Cięciwa łuku i gumka procy za łapą, postawa v2 (3.12.2026 — po uwagach Karola, propozycja)
+
+Karol po filmie postawy łucznika: „broń nie ma fizyki… cięciwa się nie napręża… kot trzyma łuk w jednej ręce”, potem:
+„strzała jest za duża, a postawa strzały jest do zmiany… ręka, która trzyma łuk, jest zbugowana”, „proca ma być
+skierowana do przeciwnika”, „łuk jest za blisko ciała”.
+- **Łuk bez cięciwy w siatce.** Szablony łuku (`bronie_gladkie_bagno.luk`, `bronie_gladkie_dzungla.luk_rodzina`)
+  dalej opisują część „cieciwa”, ale `bronie_gladkie.blender()` wyjmuje ją z opisu przed Blenderem
+  (`cieciwa_osobno`) i zapisuje `wynik/bronie_gladkie/<id>_cieciwa.json` (końce na łęczysku, środek na wysokości
+  chwytu, promień, kolor). Proca (`guma_osobno`): gumki i koszyczek poza siatką. Łuki puli Lv 1–10:
+  `bronie_klas._cieciwa` → `bronie_klas.CIECIWY`.
+- **W Roblox** (`bronie_klas_roblox.py` USTAW): w uchwycie zaczepy `Cieciwa_Gora`, `Cieciwa_Dol`, `Cieciwa_Srodek`,
+  ruchomy `Cieciwa_Naciag` i dwa Beam (`Cieciwa_Gorna`, `Cieciwa_Dolna`, FaceCamera, szerokość = średnica cięciwy,
+  najmniej 0,035). Proca: to samo z przedrostkiem `Guma_` (Gora/Dol = końce ramion widełek) i części
+  `Guma_Kieszonka`, `Guma_Kamyk` ze spawem `RuchEfektu` w sobie. Klon uchwytu (przymierzalnia, świat) ma prostą
+  cięciwę bez kodu.
+- **W walce:** moduł `zrodla/CieciwaLuku.luau` (w `Aktorzy.nowy` jedna linia `CieciwaLuku.podepnij(self)`), co klatkę
+  obrazu (PreRender): według toru klipu (`atak_luk`, `strzal_luk`, `atak_proca`, `strzal`) i klatek `KLATKI`
+  (te same w `cieciwa.py`) naciąg przychodzi do łapy w 3 klatki przed sięgnięciem, idzie za zaczepem chwytu łapy
+  (łuk: prawa, proca: lewa) do puszczenia, potem wraca z drgnięciem (e^(−25t)·cos(47t), przeskok przed spoczynek
+  ×0,4). Łuk: strzała na cięciwie (`StrzalaNaCieciwie`: od łapy przez punkt PociskLuk), ugięcie (MeshPart.Size:
+  −5% wysokości, +15% głębokości, zaczepy skalują się z siatką). Proca: kieszonka jedzie z naciągiem, kamyk znika od
+  puszczenia do końca toru. Atrybuty modelu do prób: `CieciwaNaciagMax`, `CieciwaOdLapy`, `CieciwaStrzaly`.
+- **Łuki z efektami (legendy, Unique):** osobna siatka `Cieciwa` z GLB znika przy `wstaw`, zaczepy `Cieciwa_*`
+  z `<id>_efekty.json` (zaczepy) dostają te same Beam; kolor z pola `cieciwa.kolor` w tym pliku (brak → `2A2420`).
+  **Konwencja dla nowych łuków:** szablon `luk()` z częścią „cieciwa” (wtedy nic więcej) albo osobna siatka
+  `Cieciwa` + puste punkty `Cieciwa_Gora`, `Cieciwa_Dol`, `Cieciwa_Srodek` w układzie broni (chwyt 0, oś +Y, lico
+  +Z, cięciwa po −Z) i `cieciwa: {punkty, promien, kolor}` w `<id>_efekty.json`; bez własnego pochylenia w łapie.
+- **Chwyt łuku** (`chwyty.py` „luk”): pięść na majdanie — środek chwytu w łapce, ramiona wzdłuż osi X dłoni, lico
+  −Z dłoni; własne pochylenia łuków usunięte (Rechotka, Bananowy, Łowca Ogników).
+- **Postawa v2** (`kot_zwiadowca.py`, liczby z przeszukania marginesów): łucznik bokiem (biodra −86°), głowa do
+  celu, łuk daleko przed piersią, linia strzały 0,635 przed środkiem ciała na wysokości 1,61, strzała równoległa
+  do celu (≤ 6°); wejście i powrót przez klatkę pośrednią (łuk obraca się z tułowiem). Proca: lustro (prawy bark
+  do celu, widełki z boku głowy na 2,1, kieszonka na linii strzału ≤ 8°). Spoczynek z łukiem: przedramię do przodu,
+  łuk z boku, cięciwa ≥ +0,10 od głowy.
+- **Strzała mniejsza** (Efekty3D `strzala`, `strzala_zwykla` = strzała na cięciwie): drzewce 1,6, grot 0,32,
+  lotki 0,3; `grot = 1.09` w Choreografie (czubek trafia w powierzchnię celu).
+- **Kontrola i podgląd:** `python -B swiat/test_walki2/cieciwa.py` (liczby, cięciwy łuków),
+  `testy/plansza_cieciwy.py` (plansza Blendera; `--film <mp4>` tempo gry i ×3, `--zblizenie`),
+  `testy/test_aktorow.py` (`CieciwaLuku`, `test_postawa_lucznika`), wyniki: `swiat/postacie/wynik/kot_zwiadowca/
+  cieciwa/` (`kontrola.txt` — najmniejsze odstępy w każdej fazie, plansza, filmy). Próba Play:
+  `testy/proba_broni_play.py --partia lucznik` (L1–L4 łuki, L5 proca).
+
+## Postawa łucznika v1 (3.12.2026 — zastąpiona postawą v2 wyżej)
 
 Karol po planszy Łuku Rechotka: „ewidentnie mamy problem z postawą łucznika” (łuk wisiał nisko z tyłu przy nodze
 i ogonie, w ataku był przed brzuchem, kot nie naciągał cięciwy). Klipy Kota-Zwiadowcy z łukiem w `swiat/postacie/

@@ -859,8 +859,9 @@ KLASY = {"legenda_krol_topieli": "wojownik", "legenda_lowca_ognikow": "zwiadowca
 _AK = {"wojownik": BB._W, "zwiadowca": BB._L, "mag": BB._M}
 AKTORZY = {i: dict(_AK[k]) for i, k in KLASY.items()}
 # własne pochylenie w łapie (do_przodu, na_zewnatrz, skret, wlasny) — dobierane kontrolą (`pochylenie`)
-POCHYLENIE = {"legenda_lowca_ognikow": (50.0, 45.0, -55.0, 0.0),         # idle +0,17, chód +0,18, atak +0,20 (obieg ogników)
-              "legenda_pancernik": (0.0, 20.0, 0.0, 0.0),                # idle +0,08, chód +0,21, atak +0,13 (rodzajowy: −0,23)
+# Łowca Ogników (łuk) miał własne (50°, 45°, −55°, 0°) do dawnego chwytu łuku obok łapy; od 3.12.2026 (pięść na majdanie,
+# postawa łucznika v2) wszystkie łuki mają chwyt rodzajowy chwyty.py „luk”
+POCHYLENIE = {"legenda_pancernik": (0.0, 20.0, 0.0, 0.0),                # idle +0,08, chód +0,21, atak +0,13 (rodzajowy: −0,23)
               "legenda_kaplan_zacmienia": (-10.0, 15.0, 0.0, 0.0),        # idle +0,17, chód +0,16, atak +0,14 (rodzajowy: −0,03)
               "legenda_krol_topieli": (0.0, 10.0, 0.0, -15.0)}   # chód +0,22, spoczynek +0,19, atak +0,12 (rodzajowy: atak −0,05)
 

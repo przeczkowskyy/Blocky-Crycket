@@ -53,6 +53,7 @@ local kontener = moduly.Parent
 local Ustawienia = require(moduly:WaitForChild("Ustawienia"))
 local Klipy = require(moduly:WaitForChild("Klipy"))
 local Tabela = require(moduly:WaitForChild("TabelaAktorow"))
+local CieciwaLuku = require(moduly:WaitForChild("CieciwaLuku")) -- cięciwa łuku naciągana łapą (3.12.2026)
 local folderDanych = moduly:WaitForChild("DaneAktorow")
 
 local Aktorzy = {}
@@ -773,6 +774,7 @@ function Aktorzy.nowy(klucz: string, cfZiemi: CFrame, opcje: any?)
 	model.Parent = opcje.rodzic or kontener
 	self.liczbaInstancji = #model:GetDescendants() + 1
 	self.klipy = Klipy.nowy(model, d, { reczny = opcje.reczny })
+	self.cieciwa = if CieciwaLuku.podepnij then CieciwaLuku.podepnij(self) else nil -- łuk z zaczepami cięciwy
 	if not opcje.bezSpoczynku then
 		self:spoczynek(0)
 	end

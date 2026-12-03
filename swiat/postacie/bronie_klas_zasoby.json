@@ -159,10 +159,36 @@
   "zwiad_luk_z_wieszaka": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_luk_z_wieszaka.glb",
-    "sha256": "e9ab1d6c96a65c8a5677ee0f8a70e9b8b8099a44d4db3ab1f61ef1ecd0fc7ae8",
-    "czas": "2026-11-27 21:09",
-    "operacja": "9163f2d6-4c3e-4401-bffa-9ff484fc7544",
-    "asset": "94227783025221",
+    "sha256": "e91ba96f602768055929ffa715fe51b01ec306c8c95870333c183ab07839557b",
+    "czas": "2026-12-03 15:00",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_luk_z_wieszaka.glb",
+        "sha256": "e9ab1d6c96a65c8a5677ee0f8a70e9b8b8099a44d4db3ab1f61ef1ecd0fc7ae8",
+        "czas": "2026-11-27 21:09",
+        "operacja": "9163f2d6-4c3e-4401-bffa-9ff484fc7544",
+        "asset": "94227783025221",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/zwiad_luk_z_wieszaka",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            0.0,
+            0.071
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "0b30bb8c-6410-49fd-9a71-aa038dc94811",
+    "asset": "106974450608232",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/zwiad_luk_z_wieszaka",
@@ -231,10 +257,36 @@
   "zwiad_luk_tropiciela": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_luk_tropiciela.glb",
-    "sha256": "a3c5ffb05a9047a8183b386946b394bdf57ccef1f869d2edc7bbdaee1c1c1784",
-    "czas": "2026-11-27 21:09",
-    "operacja": "2ea394db-aa7d-436a-a6f9-71bc27372e28",
-    "asset": "113928002303156",
+    "sha256": "281ad412632e00b4e855ea097de55c5e287ee14ec3d9e437dc4985074381492b",
+    "czas": "2026-12-03 15:00",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_luk_tropiciela.glb",
+        "sha256": "a3c5ffb05a9047a8183b386946b394bdf57ccef1f869d2edc7bbdaee1c1c1784",
+        "czas": "2026-11-27 21:09",
+        "operacja": "2ea394db-aa7d-436a-a6f9-71bc27372e28",
+        "asset": "113928002303156",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/zwiad_luk_tropiciela",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.048,
+            0.0,
+            -0.098
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "01a135f7-09b9-4d09-b7fa-1cac2c60d4eb",
+    "asset": "107886180301008",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/zwiad_luk_tropiciela",
@@ -255,9 +307,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 7
+      "Y180": 9
     },
-    "sprawdzono": "2026-12-03 14:17"
+    "sprawdzono": "2026-12-03 15:03"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -582,8 +634,8 @@
   "bagno_proca_z_drewna": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_proca_z_drewna.glb",
-    "sha256": "25b6514c34696a927629fc24fbe4f1fd16e05c24d237b092a952e72dce854bfb",
-    "czas": "2026-12-03 12:17",
+    "sha256": "b9b178d18ecf267f1b1a9e03a90488d06c104797384788e74868235598a63b4f",
+    "czas": "2026-12-03 15:00",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -608,17 +660,41 @@
             0
           ]
         }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_proca_z_drewna.glb",
+        "sha256": "25b6514c34696a927629fc24fbe4f1fd16e05c24d237b092a952e72dce854bfb",
+        "czas": "2026-12-03 12:17",
+        "operacja": "6496bcfc-2f99-4bdb-86c9-610d6aac30f7",
+        "asset": "126966089058869",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_proca_z_drewna",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            -0.1575,
+            -0.3085,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
       }
     ],
-    "operacja": "6496bcfc-2f99-4bdb-86c9-610d6aac30f7",
-    "asset": "126966089058869",
+    "operacja": "526417bc-0dd6-418a-af66-e1f24248050d",
+    "asset": "94389885128725",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/bagno_proca_z_drewna",
     "zaczep": {
       "nazwa": "RightGripAttachment",
       "pos": [
-        -0.1575,
+        -0.1035,
         -0.3085,
         0.0
       ],
@@ -632,8 +708,8 @@
   "bagno_trzcinowy_luk": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_trzcinowy_luk.glb",
-    "sha256": "ed1f06c54a39f05d6f2975a515f6dc9a34f5ade69779e0c4f93a411ad86f51a2",
-    "czas": "2026-12-03 12:17",
+    "sha256": "9fe8cfde3b6d62af10665b40ec391f09133fdded2d52458c5a7f61da90863e31",
+    "czas": "2026-12-03 15:00",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -658,10 +734,34 @@
             0
           ]
         }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_trzcinowy_luk.glb",
+        "sha256": "ed1f06c54a39f05d6f2975a515f6dc9a34f5ade69779e0c4f93a411ad86f51a2",
+        "czas": "2026-12-03 12:17",
+        "operacja": "3c1133a2-4cae-4c41-a813-a12add0fdcdf",
+        "asset": "80314903614780",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_trzcinowy_luk",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0475,
+            -0.005,
+            -0.0975
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
       }
     ],
-    "operacja": "3c1133a2-4cae-4c41-a813-a12add0fdcdf",
-    "asset": "80314903614780",
+    "operacja": "a6d1d5c1-6005-479e-9fe6-f62c911c93b8",
+    "asset": "76405812619422",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/bagno_trzcinowy_luk",
@@ -682,8 +782,8 @@
   "bagno_luk_wazki": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_luk_wazki.glb",
-    "sha256": "c8ce5a6ad73eba969334e6649b4734c39250654bffc33673781999c5b8af7026",
-    "czas": "2026-12-03 12:17",
+    "sha256": "a8e2e8810bcfe11428733caa2b4c24aa154af02bf7118d4e3b3d325829bd09d0",
+    "czas": "2026-12-03 15:00",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -708,10 +808,34 @@
             0
           ]
         }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_luk_wazki.glb",
+        "sha256": "c8ce5a6ad73eba969334e6649b4734c39250654bffc33673781999c5b8af7026",
+        "czas": "2026-12-03 12:17",
+        "operacja": "187232de-6292-499d-a653-3cf694e25b9f",
+        "asset": "97772388242739",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_luk_wazki",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.012,
+            -0.003,
+            0.0775
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
       }
     ],
-    "operacja": "187232de-6292-499d-a653-3cf694e25b9f",
-    "asset": "97772388242739",
+    "operacja": "873bfe31-f124-458b-ac95-0d8fe4c23037",
+    "asset": "109479384038608",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/bagno_luk_wazki",
@@ -732,8 +856,8 @@
   "bagno_luk_rechotka": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_luk_rechotka.glb",
-    "sha256": "41b8bb809302eafd5fbee8ef54cfeea7d14b96fd9b79a9a2a3f748a10884aa71",
-    "czas": "2026-12-03 12:18",
+    "sha256": "a4102a2ce543fed357c5a680f6716dd8c842befc6f45250c019ae8220560c882",
+    "czas": "2026-12-03 15:00",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -782,10 +906,34 @@
             0
           ]
         }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_luk_rechotka.glb",
+        "sha256": "41b8bb809302eafd5fbee8ef54cfeea7d14b96fd9b79a9a2a3f748a10884aa71",
+        "czas": "2026-12-03 12:18",
+        "operacja": "b7d7fe63-e8bd-4def-9665-50c339ae477b",
+        "asset": "133147960904832",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_luk_rechotka",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.1035,
+            0.047,
+            -0.2085
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
       }
     ],
-    "operacja": "b7d7fe63-e8bd-4def-9665-50c339ae477b",
-    "asset": "133147960904832",
+    "operacja": "dccd486b-23d2-42ec-9190-a784064fdbe9",
+    "asset": "86576768666311",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/bagno_luk_rechotka",
@@ -1206,8 +1354,8 @@
   "dzungla_luk_z_mapa": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_luk_z_mapa.glb",
-    "sha256": "11a5ae441cc170b27ce994153563f82a4484ef914c9daca35c787e81e17cc1bf",
-    "czas": "2026-12-03 12:35",
+    "sha256": "8dd9b4ff9ff7d3a4d587c94e6874402d3c25267d787f91488e78d06ce1debbe9",
+    "czas": "2026-12-03 15:01",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1232,10 +1380,34 @@
             0
           ]
         }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_luk_z_mapa.glb",
+        "sha256": "11a5ae441cc170b27ce994153563f82a4484ef914c9daca35c787e81e17cc1bf",
+        "czas": "2026-12-03 12:35",
+        "operacja": "1d59c2bd-041e-4119-bfc9-e11d0aeb4849",
+        "asset": "107218337697909",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_luk_z_mapa",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            0.0,
+            -0.0575
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
       }
     ],
-    "operacja": "1d59c2bd-041e-4119-bfc9-e11d0aeb4849",
-    "asset": "107218337697909",
+    "operacja": "476597e3-2288-4a96-b356-9ee85c913c27",
+    "asset": "127010596460886",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/dzungla_luk_z_mapa",
@@ -1256,8 +1428,8 @@
   "dzungla_bananowy_luk": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_bananowy_luk.glb",
-    "sha256": "7c0e09787ffb96c93016c90a8e417896b250d7d38deb6cd359afd3c9741f9f60",
-    "czas": "2026-12-03 12:35",
+    "sha256": "7c8d40ba83ecb678b89fb561a0f91c97a7ab132e1a19f3a7c48fe51398235998",
+    "czas": "2026-12-03 15:01",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1282,10 +1454,34 @@
             0
           ]
         }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_bananowy_luk.glb",
+        "sha256": "7c0e09787ffb96c93016c90a8e417896b250d7d38deb6cd359afd3c9741f9f60",
+        "czas": "2026-12-03 12:35",
+        "operacja": "8a4612fe-8b04-454f-afa3-0cfc2ece4bc3",
+        "asset": "134480993221718",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_bananowy_luk",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            -0.03,
+            -0.1945
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
       }
     ],
-    "operacja": "8a4612fe-8b04-454f-afa3-0cfc2ece4bc3",
-    "asset": "134480993221718",
+    "operacja": "5160af1b-3431-4d6a-954c-675045f6caf0",
+    "asset": "70774185874056",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/dzungla_bananowy_luk",
@@ -1294,7 +1490,7 @@
       "pos": [
         0.0,
         -0.03,
-        -0.1945
+        -0.1685
       ],
       "rot": [
         0,
@@ -1306,8 +1502,8 @@
   "dzungla_teczowy_luk": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_teczowy_luk.glb",
-    "sha256": "fb559596ccdec0dbe47b09ce33272d8df60f43c2ac0fcba13881dbd24a1fbf3a",
-    "czas": "2026-12-03 12:35",
+    "sha256": "e98d8075430ee43b47b578088a7b6e13b4765932be7c3b491863c9ba7ffacae4",
+    "czas": "2026-12-03 15:01",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1332,10 +1528,34 @@
             0
           ]
         }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_teczowy_luk.glb",
+        "sha256": "fb559596ccdec0dbe47b09ce33272d8df60f43c2ac0fcba13881dbd24a1fbf3a",
+        "czas": "2026-12-03 12:35",
+        "operacja": "268d7a8a-df31-4115-ae6a-c739930f0300",
+        "asset": "134537271186977",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_teczowy_luk",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            -0.0005,
+            0.0,
+            -0.0345
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
       }
     ],
-    "operacja": "268d7a8a-df31-4115-ae6a-c739930f0300",
-    "asset": "134537271186977",
+    "operacja": "317d949f-f2e4-4379-ad9c-8ebbf52661a8",
+    "asset": "135015654438767",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/dzungla_teczowy_luk",
@@ -1356,8 +1576,8 @@
   "dzungla_luk_jaguara": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_luk_jaguara.glb",
-    "sha256": "15fdb1818d532d5db88cb12999e0495bb28f78c192450f6a18b22428f1bb30a8",
-    "czas": "2026-12-03 12:35",
+    "sha256": "9b3c2cd48ee3d097a8c5ca48dfdd7bcb14548896d1bf9cf0b4166633151b3462",
+    "czas": "2026-12-03 15:01",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1382,10 +1602,34 @@
             0
           ]
         }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_dzungli/przedmioty/dzungla_luk_jaguara.glb",
+        "sha256": "15fdb1818d532d5db88cb12999e0495bb28f78c192450f6a18b22428f1bb30a8",
+        "czas": "2026-12-03 12:35",
+        "operacja": "948173c4-159d-4248-9208-c3a6c64a31e5",
+        "asset": "73638928604597",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/dzungla_luk_jaguara",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            0.0,
+            -0.094
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
       }
     ],
-    "operacja": "948173c4-159d-4248-9208-c3a6c64a31e5",
-    "asset": "73638928604597",
+    "operacja": "cd503778-a174-437a-87d3-21bbb1d4955a",
+    "asset": "74260180488474",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/dzungla_luk_jaguara",

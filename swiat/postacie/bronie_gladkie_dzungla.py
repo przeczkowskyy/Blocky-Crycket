@@ -960,9 +960,8 @@ POCHYLENIE = {
     # Ostrze Słońca: rodzajowe — promienie jelca w kępce na głowie w ataku (−0,05); (5°, 5°, 0°, 0°) — chód +0,16,
     # spoczynek +0,19, atak +0,10, ziemia +0,52
     "dzungla_ostrze_slonca": (5.0, 5.0, 0.0, 0.0),
-    # Bananowy Łuk (rodzajowe łuku 50°, 30°, −55°): gruby banan w końcu ogona w ataku (−0,05); siatka 81 pochyleń
-    # wokół rodzajowego: (40°, 40°, −55°, −20°) — spoczynek +0,26, chód +0,18, atak +0,04
-    "dzungla_bananowy_luk": (40.0, 40.0, -55.0, -20.0),
+    # Bananowy Łuk miał własne (40°, 40°, −55°, −20°) do dawnego chwytu łuku obok łapy; od 3.12.2026 (pięść na
+    # majdanie, nowa postawa łucznika) wszystkie łuki mają chwyt rodzajowy
 }
 KLASY = {"wojownik": [i for i, o in OPIS.items() if o[1] == "wojownik"],
          "zwiadowca": [i for i, o in OPIS.items() if o[1] == "zwiadowca"]}

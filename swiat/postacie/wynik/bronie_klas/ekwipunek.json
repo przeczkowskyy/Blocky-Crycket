@@ -88,14 +88,14 @@
   "luk": {
    "zaczep": "LeftGripAttachment",
    "pos": [
-    0.2,
-    0.25,
+    0.0,
+    0.0,
     0.0
    ],
    "rot": [
-    -3.149,
-    -48.362,
-    45.274
+    90.0,
+    90.0,
+    0.0
    ]
   },
   "tarcza": {
@@ -205,18 +205,18 @@
   "luk": {
    "lapa": "lewa",
    "zaczep_standardowy": "LeftGripAttachment",
-   "opis": "łuk: majdan w lewej łapie, górne ramię pochylone do przodu i na zewnątrz (z dala od przedramienia), łuk obrócony bokiem do patrzącego z przodu — widać jego wygięcie",
+   "opis": "łuk: pięść lewej łapy na majdanie (środek chwytu w środku łapki), ramiona łuku prostopadle do przedramienia, lico od wnętrza łapki — przy łapie wyciągniętej do celu łuk stoi pionowo",
    "kot": {
     "zaczep": "LeftGripAttachment",
     "pos": [
-     0.2,
-     0.25,
+     0.0,
+     0.0,
      0.0
     ],
     "rot": [
-     -3.149,
-     -48.362,
-     45.274
+     90.0,
+     90.0,
+     0.0
     ]
    },
    "upadek": "lewa"
@@ -807,35 +807,35 @@
      "zakrywa": false,
      "zaczep": "LeftGripAttachment",
      "pos": [
-      0.2,
-      0.25,
+      0.0,
+      0.0,
       0.0
      ],
      "rot": [
-      -3.149,
-      -48.362,
-      45.274
+      90.0,
+      90.0,
+      0.0
      ],
      "chwyt": "luk",
      "zaczep_standardowy": "LeftGripAttachment",
      "korekta_upadku": {
       "grupa": "lewa",
       "od_klatki": 20,
-      "do_klatki": 28,
+      "do_klatki": 32,
       "pos": [
-       0.4012,
-       0.2108,
-       0.0352
+       0.3514,
+       -0.0684,
+       0.0614
       ],
       "rot": [
-       -1.962,
-       -9.547,
-       -10.858
+       78.162,
+       -123.784,
+       66.589
       ]
      },
      "fbx": "wynik/bronie_klas/przedmioty/zwiad_luk_z_wieszaka.fbx",
      "glb": "wynik/bronie_klas/przedmioty/zwiad_luk_z_wieszaka.glb",
-     "trojkaty": 724,
+     "trojkaty": 712,
      "attachment_pos": [
       0.0,
       0.0,
@@ -1056,14 +1056,14 @@
      "zakrywa": false,
      "zaczep": "LeftGripAttachment",
      "pos": [
-      0.2,
-      0.25,
+      0.0,
+      0.0,
       0.0
      ],
      "rot": [
-      -3.149,
-      -48.362,
-      45.274
+      90.0,
+      90.0,
+      0.0
      ],
      "chwyt": "luk",
      "zaczep_standardowy": "LeftGripAttachment",
@@ -1072,19 +1072,19 @@
       "od_klatki": 20,
       "do_klatki": 32,
       "pos": [
-       0.355,
-       0.2198,
-       0.0271
+       0.2975,
+       -0.0579,
+       0.052
       ],
       "rot": [
-       46.68,
-       64.162,
-       64.458
+       16.007,
+       44.733,
+       4.095
       ]
      },
      "fbx": "wynik/bronie_klas/przedmioty/zwiad_luk_tropiciela.fbx",
      "glb": "wynik/bronie_klas/przedmioty/zwiad_luk_tropiciela.glb",
-     "trojkaty": 652,
+     "trojkaty": 640,
      "attachment_pos": [
       -0.0481,
       0.0,

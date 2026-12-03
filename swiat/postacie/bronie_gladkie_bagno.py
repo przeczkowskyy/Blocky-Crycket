@@ -1656,8 +1656,9 @@ KLUCZE = {"bagno_miecz_z_wiosla": "Bron_Bagno1_Wojownik", "bagno_komarza_szpada"
 POCHYLENIE = {"bagno_miecz_z_wiosla": (0.0, 15.0, -10.0, 0.0),        # najgorszy odstęp +0,10 (spoczynek)
               "bagno_zebata_szabla": (0.0, 15.0, -20.0, 30.0),        # +0,16
               "bagno_komarza_szpada": (0.0, 15.0, -20.0, 45.0),       # +0,06 (rodzajowy: −0,02 w chodzie)
-              "bagno_proca_z_drewna": (15.0, 40.0, 15.0, 0.0),        # −0,01 (wąs w kl. 13 atak_proca — styk)
-              "bagno_luk_rechotka": (40.0, 40.0, -55.0, -15.0)}       # +0,08
+              "bagno_proca_z_drewna": (15.0, 40.0, 15.0, 0.0)}        # −0,01 (wąs w kl. 13 atak_proca — styk)
+# Łuk Rechotka miał własne (40°, 40°, −55°, −15°) do dawnego chwytu łuku obok łapy; od 3.12.2026 (pięść na majdanie,
+# nowa postawa łucznika) wszystkie łuki mają chwyt rodzajowy — klipy łuku liczą łapę z ułożenia łuku
 
 
 def zarejestruj(bg):

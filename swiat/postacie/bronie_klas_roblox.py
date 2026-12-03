@@ -228,6 +228,83 @@ if P.efekty then
 	mp:SetAttribute("PromienEfektu", E.promien)
 	mp:AddTag(E.tag)
 end
+-- cięciwa łuku (3.12.2026): nie ma jej w siatce — zaczepy Cieciwa_Gora, Cieciwa_Dol, Cieciwa_Srodek, ruchomy
+-- Cieciwa_Naciag (w spoczynku = Srodek) i dwa Beam (Gora → Naciag → Dol) w samym uchwycie, więc każdy klon uchwytu
+-- (przymierzalnia, świat, walka) ma prostą cięciwę; w walce naciąga ją łapa (swiat/test_walki2/zrodla/CieciwaLuku.luau).
+-- Łuki z efektami mają zaczepy z <id>_efekty.json, a ich sztywna siatka „Cieciwa” znika.
+local cieciwa = ""
+if P.cieciwa then
+	local Cc = P.cieciwa
+	local pre = Cc.prefiks or "Cieciwa" -- łuk: Cieciwa_*, proca: Guma_* (Gora/Dol = końce ramion widełek)
+	local stara = mp:FindFirstChild("Cieciwa")
+	if stara and stara:IsA("BasePart") then stara:Destroy() end
+	local function zaczepCieciwy(nazwa, pos)
+		local a = mp:FindFirstChild(nazwa)
+		if pos then
+			if not (a and a:IsA("Attachment")) then
+				a = Instance.new("Attachment")
+				a.Name = nazwa
+				a.Parent = mp
+			end
+			a.CFrame = CFrame.new(pos[1], pos[2], pos[3])
+		end
+		return if a and a:IsA("Attachment") then a else nil
+	end
+	local g, d = zaczepCieciwy(pre .. "_Gora", Cc.gora), zaczepCieciwy(pre .. "_Dol", Cc.dol)
+	local s = zaczepCieciwy(pre .. "_Srodek", Cc.srodek)
+	if g and d then
+		if not s then
+			s = zaczepCieciwy(pre .. "_Srodek", { (g.Position.X + d.Position.X) / 2, (g.Position.Y + d.Position.Y) / 2,
+				(g.Position.Z + d.Position.Z) / 2 })
+		end
+		local n = zaczepCieciwy(pre .. "_Naciag", { s.Position.X, s.Position.Y, s.Position.Z })
+		for _, para in { { pre .. "_Gorna", g, n }, { pre .. "_Dolna", n, d } } do
+			local b = Instance.new("Beam")
+			b.Name = para[1]
+			b.Attachment0, b.Attachment1 = para[2], para[3]
+			b.Color = ColorSequence.new(Color3.fromHex(Cc.kolor))
+			b.Transparency = NumberSequence.new(0)
+			b.Width0, b.Width1 = Cc.szerokosc, Cc.szerokosc
+			b.FaceCamera = true
+			b.Segments = 1
+			b.Texture = ""
+			b.LightInfluence = if Cc.swieci then 0 else 1
+			b.LightEmission = if Cc.swieci then 0.6 else 0
+			b.Parent = mp
+		end
+		-- proca: kieszonka i kamyk — części uchwytu ze spawem RuchEfektu w sobie (Aktorzy walki usuwa spawy będące
+		-- dziećmi uchwytu, świat nie dokłada drugiego spawu do łapy); w walce przesuwa je CieciwaLuku
+		local function ruchoma(nazwa, opis, ksztalt)
+			local c = Instance.new("Part")
+			c.Name = nazwa
+			c.Size = Vector3.new(opis.rozmiar[1], opis.rozmiar[2], opis.rozmiar[3])
+			c.Color = Color3.fromHex(opis.kolor)
+			c.Material = if ksztalt == "kamyk" then Enum.Material.Slate else Enum.Material.SmoothPlastic
+			c.Anchored = false
+			c.CanCollide, c.CanTouch, c.CanQuery, c.Massless, c.CastShadow = false, false, false, true, false
+			local sm = Instance.new("SpecialMesh")
+			sm.MeshType = Enum.MeshType.Sphere
+			sm.Parent = c
+			c.CFrame = CFrame.new(s.Position)
+			local w = Instance.new("Weld")
+			w.Name = "RuchEfektu"
+			w.Part0, w.Part1, w.C0 = mp, c, CFrame.new(s.Position)
+			w.Parent = c
+			c.Parent = mp
+		end
+		if Cc.kieszonka then
+			ruchoma(pre .. "_Kieszonka", Cc.kieszonka, "kieszonka")
+		end
+		if Cc.kamyk then
+			ruchoma(pre .. "_Kamyk", Cc.kamyk, "kamyk")
+		end
+		mp:SetAttribute(pre, true)
+		cieciwa = string.format("; %s %.2f st (Beam ×2%s)", pre, (g.Position - d.Position).Magnitude,
+			if Cc.kieszonka then ", kieszonka" else "")
+	else
+		cieciwa = "; UWAGA: cięciwa bez zaczepów Cieciwa_Gora / Cieciwa_Dol"
+	end
+end
 local att = Instance.new("Attachment")
 att.Name = P.zaczep
 att.CFrame = CFrame.new(P.pos[1], P.pos[2], P.pos[3]) * CFrame.fromOrientation(math.rad(P.rot[1]), math.rad(P.rot[2]), math.rad(P.rot[3]))
@@ -245,9 +322,10 @@ mp.Parent = acc
 acc.Parent = k
 imp:Destroy()
 local sa = mp:FindFirstChildWhichIsA("SurfaceAppearance")
-return string.format("OK %s: Handle %.2f×%.2f×%.2f, %s, %s %s%s", acc.Name, mp.Size.X, mp.Size.Y, mp.Size.Z,
+return string.format("OK %s: Handle %.2f×%.2f×%.2f, %s, %s %s%s%s", acc.Name, mp.Size.X, mp.Size.Y, mp.Size.Z,
 	sa and "SurfaceAppearance" or (mp.TextureID ~= "" and "TextureID" or "BEZ TEKSTURY"), att.Name,
-	tostring(att.Position), if P.efekty then string.format("; efekty: %d części, tag %s", #dzieci, P.efekty.tag) else "")
+	tostring(att.Position), if P.efekty then string.format("; efekty: %d części, tag %s", #dzieci, P.efekty.tag) else "",
+	cieciwa)
 '''
 
 SPRAWDZ = r'''
@@ -363,6 +441,8 @@ def bronie(tylko=None):
                       "ikona": g.get("ikona_roblox") or "", "glowna": g.get("glowna") or e["id"], "efekty": d,
                       "dodatki": {"Rodzaj": g["rodzaj"], "Rzadkosc": d["rzadkosc"], "Kraina": g.get("kraina") or "",
                                   "Set": d.get("set") or ""}})
+    for b in wynik:                                       # cięciwa łuku poza siatką (3.12.2026)
+        b["cieciwa"] = cieciwa_broni(b)
     return wynik
 
 
@@ -453,6 +533,47 @@ def efekty_uchwytu(ef, oczek_mn, oczek_mx, obrot):
             "kolor2": ef.get("kolor_efektu2") or ef["kolor_efektu"], "efekty": ef["efekty"],
             "orbita": float((ef.get("orbita") or {}).get("predkosc", 55)), "promien": float(ef.get("promien_efektu", 0.7)),
             "tag": "EfektyBroni"}
+
+
+SZEROKOSC_CIECIWY = 0.035      # najcieńsza cięciwa (Beam, studa) — cieńsza migocze z daleka
+
+
+def cieciwa_broni(b):
+    """Cięciwa łuku z modelu (3.12.2026, nie ma jej w siatce GLB) → {gora, dol, srodek (układ broni albo None — wtedy
+    zaczepy z efektów), promien, kolor, swieci} albo None: łuk puli (bronie_klas.cieciwa), łuk gładki
+    (bronie_gladkie.cieciwa: wynik/bronie_gladkie/<id>_cieciwa.json), łuk z efektami (blok „cieciwa” w efektach)."""
+    if b.get("chwyt") not in ("luk", "proca"):
+        return None
+    if b.get("efekty"):
+        c = (b["efekty"] or {}).get("cieciwa")
+        if not c:
+            return None
+        return {"gora": None, "dol": None, "srodek": None, "promien": c.get("promien") or 0.012,
+                "kolor": c.get("kolor") or "2A2420", "swieci": bool(c.get("swieci"))}
+    from swiat.postacie import bronie_klas as BK
+    from swiat.postacie import bronie_gladkie as BG
+    return BK.cieciwa(b["id"]) if b["id"] in BK.BUDOWNICZE else BG.cieciwa(b["id"])
+
+
+def cieciwa_uchwytu(cc, oczek_mn, oczek_mx, obrot):
+    """Cięciwa dla USTAW: zaczepy w układzie uchwytu (jak zaczepy efektów: punkt minus środek skrzynki siatki, obrót
+    importera), szerokość Beam = średnica cięciwy (co najmniej SZEROKOSC_CIECIWY)."""
+    z = KANDYDACI[obrot]
+    c = [(oczek_mn[i] + oczek_mx[i]) / 2 for i in range(3)]
+
+    def uch(v):
+        return None if v is None else [round((v[i] - c[i]) * z[i], 4) + 0.0 for i in range(3)]
+    proca = cc.get("rodzaj") == "proca"
+    wyn = {"prefiks": "Guma" if proca else "Cieciwa", "gora": uch(cc.get("gora")), "dol": uch(cc.get("dol")),
+           "srodek": uch(cc.get("srodek")), "kolor": cc.get("kolor") or "E8E0CC", "swieci": bool(cc.get("swieci")),
+           "szerokosc": round(max(SZEROKOSC_CIECIWY, 2.0 * float(cc.get("promien") or 0.0)), 4)}
+    if proca:                                         # kieszonka i kamyk (rozmiary w studach, osie uchwytu)
+        k = cc.get("kieszonka") or {"rozmiar": [0.24, 0.16, 0.2], "kolor": "FAF8F2"}
+        km = cc.get("kamyk") or {"rozmiar": 0.15, "kolor": "8D949C"}
+        wyn["kieszonka"] = {"rozmiar": list(k["rozmiar"]), "kolor": k["kolor"]}
+        wyn["kamyk"] = {"rozmiar": [km["rozmiar"]] * 3, "kolor": km["kolor"]}
+        wyn["szerokosc"] = round(max(0.05, wyn["szerokosc"]), 4)
+    return wyn
 
 
 def main():
@@ -714,6 +835,8 @@ def wstaw(lista, st, s, sid, luau):
         if b.get("efekty"):
             P["glowna"] = b["glowna"]
             P["efekty"] = efekty_uchwytu(b["efekty"], w["oczek_mn"], w["oczek_mx"], obrot)
+        if b.get("cieciwa"):
+            P["cieciwa"] = cieciwa_uchwytu(b["cieciwa"], w["oczek_mn"], w["oczek_mx"], obrot)
         print("  " + luau(kod(USTAW, JSON=json.dumps(json.dumps(P, ensure_ascii=False), ensure_ascii=False))))
         st[b["id"]]["kontener"] = "ReplicatedStorage/%s/%s" % (KONTENER, b["id"])
         st[b["id"]]["zaczep"] = {"nazwa": b["zaczep"], "pos": pos, "rot": rot}
