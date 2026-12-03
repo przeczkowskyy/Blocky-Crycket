@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T13:25:56+01:00",
+ "aktualizacja": "2026-12-03T13:27:02+01:00",
  "prace": [
   {
    "id": "bronie-legend-unique",
@@ -41,10 +41,10 @@
    "id": "postawa-lucznika",
    "tytul": "Postawa łucznika",
    "stan": "w_toku",
-   "etap": "Klipy w Blenderze: spoczynek i chód gotowe, strojenie naciągu",
+   "etap": "Klipy, kontrola i plansze gotowe; wdrożenie do Studio",
    "start": "2026-12-03T12:30:15+01:00",
-   "koniec_szacowany": "2026-12-03T15:03:56+01:00",
-   "aktualizacja": "2026-12-03T13:03:56+01:00",
+   "koniec_szacowany": "2026-12-03T14:17:01+01:00",
+   "aktualizacja": "2026-12-03T13:27:01+01:00",
    "obszary": [
     "swiat/postacie/kot_zwiadowca.py",
     "swiat/postacie/kot_walka.py",
