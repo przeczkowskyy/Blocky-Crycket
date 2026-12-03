@@ -1,0 +1,14 @@
+{
+ "id": "r-20261203-085854-9539",
+ "tytul": "Bronie setów Bagna: 12 modeli według ikon z UI w grze (kowal, kuźnia, walka)",
+ "opis_md": "**12 broni setów Bagna** (po 4 na klasę: trzy zwykłe i jedna epicka) ma modele 3D według ikon z UI i jest w grze: u kowala, w puli kuźni Bagna, w przymierzalni i w walce. Status: propozycja (nazwy i liczby robocze).\n\n**Plansza 1** — każda broń: ikona z UI | model z przodu, z boku i w 3/4. **Plansza 2** — kot z każdą bronią w łapie (z Blendera; zrzut ze Studio wyszedł czarny, bo okno Studio było w tle — nie wysuwałem go na wierzch).\n\n| Klasa | Zwykłe (Lv 11 / 13 / 15) | Epicka (Lv 18) |\n|---|---|---|\n| Wojownik | Miecz z Wiosła (miecz), Miecz z Huby (miecz), Komarza Szpada (pchnięcie jak dzida) | Zębata Szabla Kłodokłapa (szabla = cięcie) |\n| Zwiadowca | Proca z Wyrzuconego Drewna, Trzcinowy Łuk, Łuk Ważki | Łuk Rechotka (z żabką) |\n| Mag | Wędka Czarodzieja (wędka = czar), Kostur Zarodników, Kostur z Siatką na Świetliki | Kostur Bulgotnika |\n\n**Co zrobione**\n- Zwykłe według ikon z 29.11, epickie według arkusza z 2.12 (Kłodokłap, Rechotek, Bulgotnik). Ikony epickich wyciąłem z arkusza bez podpisów i wgrałem do Roblox.\n- Więcej detalu niż w pierwszej puli: zaokrąglone formy, owijki, słoje, łuski, zęby, siatki, pióra, muchomorek, żabka. Iskry, poświaty i bąbelki z ikon to efekty, nie bryły.\n- Łuk Zwiadowcy jest bronią główną: slot broni, w lewej łapie (jak łuki z puli Lv 1–10).\n- Rodzaj broni do ruchu ataku (pełna lista: miecz, szabla, maczeta, topór, młot, dzida, sztylet, łuk, proca, kostur, berło, różdżka, wędka, kij do selfie). Bez nowych animacji: szabla i maczeta tną jak miecz, a różdżka, berło, wędka i kij do selfie rzucają czar jak kostur.\n- Kowal: 4 nowe bronie na klasę w stopniu Bagna, ceny 700–1800 Rybek (liczby robocze). Kuźnia: bronie w puli Bagna, dane kuźni wygenerowane z ustawień Pawła.\n\n**Próby**\n- Testy kowala, przymierzalni, kuźni i walki zielone. Wersja do wydania przechodzi.\n- Próba w Play, 6 walk w Lesie: szabla, szpada, łuk z żabką, proca, wędka, Kostur Bulgotnika. Każdą broń widać w łapie, gra właściwy ruch, strzała i kamyk lecą, wynik klienta = wynik serwera, konsola czysta. Jedna uwaga: u Maga z wędką atrybut rodzaju broni pokazywał „kostur” — sam ruch był właściwy (czar). Poprawka jest w kodzie, sprawdzę ją w próbie Dżungli.\n- Miejsce zapisane (wersja 810), nieopublikowane.\n\n**Do decyzji / uwagi**\n- Kuźnia w Studio ma starszą wersję danych niż repo — nie przebudowywałem jej (to strona Pawła). Nowe bronie wejdą tam po przebudowie skryptów kuźni.\n- Dawne bronie setów krain (np. Kościany Tasak Topieli) zostają u kowala obok nowych.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T08:58:54+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}
