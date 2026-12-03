@@ -2,27 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T14:23:58+01:00",
+ "aktualizacja": "2026-12-03T14:28:04+01:00",
  "prace": [
-  {
-   "id": "bronie-legend-unique-wdrozenie",
-   "tytul": "Legendy i Unique: wdrożenie 8 broni z efektami",
-   "stan": "w_toku",
-   "etap": "Próba Play: 8 broni w świecie, 3 walki",
-   "start": "2026-12-03T14:13:31+01:00",
-   "koniec_szacowany": "2026-12-03T15:53:58+01:00",
-   "aktualizacja": "2026-12-03T14:23:58+01:00",
-   "obszary": [
-    "swiat/postacie/bronie_klas_*",
-    "swiat/postacie/bronie_gladkie_unique*",
-    "swiat/postacie/bronie_gladkie_legendy*",
-    "swiat/stroje_proba",
-    "swiat/kuznia/zrodla/DaneKuzni.luau",
-    "studio:BronieKota"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "cieciwa-luku",
    "tytul": "Cięciwa łuku napina się za łapą",
