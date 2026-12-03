@@ -1,0 +1,28 @@
+{
+ "id": "r-20261203-140231-ac55",
+ "tytul": "Unique Arcykota w grze: Kostur Czarnej Dziury z efektami",
+ "opis_md": "**Kostur Czarnej Dziury** (Unique Maga, set Kosmiczny Arcykot) jest w grze razem z systemem efektów broni legend i Unique.\n\n**Co widać**\n- Model jest gładki i wierny ikonie z arkusza Pawła. Ma kręte fioletowe drzewce z dwoma skręconymi pasmami, a na górze galaktykę z czarną dziurą.\n- Kolory galaktyki są głębsze niż w pierwszej wersji: granat i fiolet przechodzą w róż, a wokół dziury jest ciepły pomarańczowo-różowy pierścień.\n- Świecą (Neon) trzy części: spiralne ramiona (fiolet), pierścień (złoto-pomarańcz) i gwiazdy.\n- Trzy małe planety krążą wokół głowicy, a galaktyka powoli się obraca.\n\n**Efekty w grze**\n- W spoczynku świecące części pulsują, a wokół głowicy są iskry i drobinki światła wciągane do dziury.\n- Przy ruchu za bronią sypie się gwiezdny pył.\n- Przy zamachu pojawia się smuga.\n- Przy krytyku jest wybuch iskier.\n- Własna broń ma słabe światło i tęczową obwódkę Unique.\n- Budżet na telefon: najwyżej ok. 40 cząsteczek na sekundę. U innych graczy jest połowa cząsteczek i nie ma światła. Na niskiej grafice świecą tylko części Neon.\n\n**Gdzie to działa**\n- Kot w świecie.\n- Walka: kot gracza z tą bronią, a przy krytyku wybuch.\n- Przymierzalnia.\n\n**Próba Play: wszystkie punkty OK (E1–E5)**\n- Akcesorium ma 6 części efektu i 4 zaczepy.\n- W świecie planeta przesunęła się o 0,8 studa w 1,5 s, broń jest rozpoznana jako własna i ma tęczową obwódkę. Po schowaniu broni efekty gasną.\n- W walce: 10 zamachów ze smugą i 3 krytyki z wybuchem.\n- Konsola bez błędów.\n\nZrzut ze świata wyszedł czarny (okno Studio w tle), dlatego ruch pokazuje film z Blendera.\n\n**Jak założyć w Studio**\nUnique nie ma u kowala (kuźnia Unique jest wyłączona), więc kowal zdejmuje ją ze stroju. Do podglądu:\n1. W Play ustaw postać na Maga.\n2. W konsoli klienta wpisz `game.Players.LocalPlayer:SetAttribute(\"StrojProba_mag\", \"unique_arcykot\")`.\n\n**Czego jeszcze nie ma**\n- Ikony Unique w Roblox: w oknach broń ma kafelek z nazwą.\n- Finału pełnej many (meteor).\n- Wpisu u kowala i w kuźni: czeka na decyzję o puli Unique.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T14:02:31+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/efekty_broni/README.md",
+   "etykieta": "Wzór efektów broni"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/bronie_gladkie_unique.py",
+   "etykieta": "Model Unique"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "pytanie": "Czy Kostur Czarnej Dziury i jego efekty mogą tak zostać w grze?",
+ "gra": "bc"
+}

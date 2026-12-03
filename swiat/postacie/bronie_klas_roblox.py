@@ -87,13 +87,23 @@ local AS = game:GetService("AssetService")
 local k = game:GetService("ReplicatedStorage"):FindFirstChild("__K__")
 local imp = k and k:FindFirstChild("__IMPORT__")
 if not imp then return HS:JSONEncode({ blad = "brak __IMPORT__ w __K__" }) end
-local siatki = {}
+local siatki, nazwy = {}, {}
 for _, d in imp:GetDescendants() do
-	if d:IsA("MeshPart") then table.insert(siatki, d) end
+	if d:IsA("MeshPart") then table.insert(siatki, d) table.insert(nazwy, d.Name) end
 end
-if #siatki ~= 1 then return HS:JSONEncode({ blad = "import ma " .. #siatki .. " siatek (oczekiwana 1)" }) end
-local mp = siatki[1]
-local w = { siatka = mp.Name, klasa = imp.ClassName, size = { mp.Size.X, mp.Size.Y, mp.Size.Z },
+-- broń z efektami (3.12.2026): kilka siatek, bryła główna po nazwie (__GLOWNA__); zwykła broń: dokładnie jedna
+local mp = nil
+if "__GLOWNA__" ~= "" then
+	for _, d in siatki do
+		if d.Name == "__GLOWNA__" then mp = d end
+	end
+	if not mp then return HS:JSONEncode({ blad = "import bez siatki __GLOWNA__ (są: " .. table.concat(nazwy, ", ") .. ")" }) end
+elseif #siatki ~= 1 then
+	return HS:JSONEncode({ blad = "import ma " .. #siatki .. " siatek (oczekiwana 1)" })
+else
+	mp = siatki[1]
+end
+local w = { siatka = mp.Name, siatki = nazwy, klasa = imp.ClassName, size = { mp.Size.X, mp.Size.Y, mp.Size.Z },
 	meshsize = { mp.MeshSize.X, mp.MeshSize.Y, mp.MeshSize.Z },
 	sa = mp:FindFirstChildWhichIsA("SurfaceAppearance") ~= nil, tekstura = mp.TextureID ~= "" }
 local ok, em = pcall(function()
@@ -132,8 +142,21 @@ local P = HS:JSONDecode(__JSON__)
 local k = game:GetService("ReplicatedStorage"):FindFirstChild("__K__")
 local imp = k and k:FindFirstChild(P.import)
 if not imp then return "STOP: brak " .. P.import end
-local mp = imp:FindFirstChildWhichIsA("MeshPart", true)
+local mp = nil
+for _, d in imp:GetDescendants() do
+	if d:IsA("MeshPart") and (P.glowna == nil or d.Name == P.glowna) then mp = d break end
+end
 if not mp then return "STOP: import bez MeshPart" end
+-- broń z efektami (swiat/efekty_broni/README.md): pozostałe siatki importu — położenie względem bryły głównej
+-- zmierzone PRZED ustawieniem uchwytu w zerze
+local dzieci = {}
+if P.efekty then
+	for _, d in imp:GetDescendants() do
+		if d:IsA("MeshPart") and d ~= mp then
+			table.insert(dzieci, { czesc = d, wzgl = mp.CFrame:ToObjectSpace(d.CFrame) })
+		end
+	end
+end
 local stary = k:FindFirstChild(P.id)
 if stary then stary:Destroy() end
 local acc = Instance.new("Accessory")
@@ -150,9 +173,60 @@ mp.Massless = true
 if P.size then
 	mp.Size = Vector3.new(P.size[1], P.size[2], P.size[3])
 end
+local skala = 1
+if P.size then
+	skala = P.size[1] / math.max(mp.Size.X, 1e-4)
+end
 mp.CFrame = CFrame.new()
 for _, d in mp:GetChildren() do
 	if d:IsA("Attachment") or d:IsA("Weld") or d:IsA("WeldConstraint") or d:IsA("Motor6D") then d:Destroy() end
+end
+if P.efekty then
+	local E = P.efekty
+	for _, c in dzieci do
+		local d, wzgl = c.czesc, c.wzgl
+		if skala ~= 1 then
+			d.Size *= skala
+			wzgl = CFrame.new(wzgl.Position * skala) * wzgl.Rotation
+		end
+		for _, x in d:GetChildren() do
+			if x:IsA("Attachment") or x:IsA("JointInstance") or x:IsA("WeldConstraint") then x:Destroy() end
+		end
+		d.Anchored = false
+		d.CanCollide, d.CanTouch, d.CanQuery, d.Massless = false, false, false, true
+		d.CastShadow = false
+		local opis = E.czesci[d.Name] or {}
+		if opis.neon then
+			d.Material = Enum.Material.Neon
+			d.Color = Color3.fromHex(opis.neon)
+			d.TextureID = ""
+			for _, x in d:GetChildren() do
+				if x:IsA("SurfaceAppearance") then x:Destroy() end
+			end
+		end
+		for _, a in { "Puls", "Migotanie", "Orbita", "Wir" } do
+			if opis[a] ~= nil then d:SetAttribute(a, opis[a]) end
+		end
+		d.CFrame = wzgl
+		d.Parent = mp
+		local w = Instance.new("Weld")
+		w.Name = "RuchEfektu" -- w samej części: Aktorzy walki usuwa spawy będące dziećmi uchwytu
+		w.Part0, w.Part1, w.C0 = mp, d, wzgl
+		w.Parent = d
+	end
+	for nazwa, z in E.zaczepy do
+		local a = Instance.new("Attachment")
+		a.Name = nazwa
+		a.CFrame = CFrame.new(z.pos[1], z.pos[2], z.pos[3]) * CFrame.fromOrientation(math.rad(z.rot[1]), math.rad(z.rot[2]), math.rad(z.rot[3]))
+		a.Parent = mp
+	end
+	mp:SetAttribute("Rzadkosc", E.rzadkosc)
+	mp:SetAttribute("KolorEfektu", Color3.fromHex(E.kolor))
+	mp:SetAttribute("KolorEfektu2", Color3.fromHex(E.kolor2))
+	mp:SetAttribute("Efekty", E.efekty)
+	mp:SetAttribute("OrbitaPredkosc", E.orbita)
+	mp:SetAttribute("PromienEfektu", E.promien)
+	mp:AddTag(E.tag)
 end
 local att = Instance.new("Attachment")
 att.Name = P.zaczep
@@ -171,9 +245,9 @@ mp.Parent = acc
 acc.Parent = k
 imp:Destroy()
 local sa = mp:FindFirstChildWhichIsA("SurfaceAppearance")
-return string.format("OK %s: Handle %.2f×%.2f×%.2f, %s, %s %s", acc.Name, mp.Size.X, mp.Size.Y, mp.Size.Z,
+return string.format("OK %s: Handle %.2f×%.2f×%.2f, %s, %s %s%s", acc.Name, mp.Size.X, mp.Size.Y, mp.Size.Z,
 	sa and "SurfaceAppearance" or (mp.TextureID ~= "" and "TextureID" or "BEZ TEKSTURY"), att.Name,
-	tostring(att.Position))
+	tostring(att.Position), if P.efekty then string.format("; efekty: %d części, tag %s", #dzieci, P.efekty.tag) else "")
 '''
 
 SPRAWDZ = r'''
@@ -274,11 +348,27 @@ def bronie(tylko=None):
                       "ikona": (ikony.get(s["ikona_klucz"]) or {}).get("obraz", ""),
                       "dodatki": {"Rodzaj": s["rodzaj"], "Rzadkosc": s["rzadkosc"], "Kraina": s["kraina"],
                                   "Set": s["set"]}})
+    # bronie z efektami — Unique i legendy (3.12.2026, swiat/efekty_broni/README.md): GLB z kilkoma siatkami
+    # (bryła główna = id, Swiec_*, Orbita_*), dane gry i efekty z wynik/bronie_gladkie/<id>_efekty.json
+    from swiat.postacie import bronie_gladkie_unique as BGU
+    for e in BGU.bronie_do_gry():
+        if tylko and e["id"] not in tylko:
+            continue
+        d, g = e["dane"], e["dane"]["gra"]
+        lewa = g["chwyt"] == "luk"
+        wynik.append({"id": e["id"], "nazwa": d["nazwa"], "klasa": g["klasa"], "chwyt": g["chwyt"], "klucz": None,
+                      "zestaw": False, "glb": e["glb"], "lapa": "lewa" if lewa else "prawa",
+                      "zaczep": "LeftGripAttachment" if lewa else "RightGripAttachment",
+                      "zrodlo": "swiat/postacie/bronie_gladkie_unique.py (wzór efektów: swiat/efekty_broni)",
+                      "ikona": g.get("ikona_roblox") or "", "glowna": g.get("glowna") or e["id"], "efekty": d,
+                      "dodatki": {"Rodzaj": g["rodzaj"], "Rzadkosc": d["rzadkosc"], "Kraina": g.get("kraina") or "",
+                                  "Set": d.get("set") or ""}})
     return wynik
 
 
-def glb_ciezkosc(sciezka):
-    """(skrzynka min, max, środek ciężkości unikalnych wierzchołków względem środka skrzynki) z GLB."""
+def glb_ciezkosc(sciezka, siatka=None):
+    """(skrzynka min, max, środek ciężkości unikalnych wierzchołków względem środka skrzynki) z GLB — wszystkich
+    siatek albo tylko siatki o nazwie `siatka` (broń z efektami: bryła główna)."""
     import struct
     with open(sciezka, "rb") as f:
         b = f.read()
@@ -287,6 +377,8 @@ def glb_ciezkosc(sciezka):
     binz = b[20 + n + 8:]
     pkt = set()
     for m in j["meshes"]:
+        if siatka and m.get("name") != siatka:
+            continue
         for pr in m["primitives"]:
             acc = j["accessors"][pr["attributes"]["POSITION"]]
             bv = j["bufferViews"][acc["bufferView"]]
@@ -324,6 +416,43 @@ def uchwyt(oczek_mn, oczek_mx, obrot):
     pos = [round(-c[i] * z[i], 4) + 0.0 for i in range(3)]
     rot = {"bez_obrotu": (0, 180, 0), "Y180": (0, 0, 0), "X180": (0, 0, 180), "Z180": (180, 0, 0)}[obrot]
     return pos, list(rot)
+
+
+# obrót importera → zamiana kątów zaczepu (Ry·Rx·Rz) przy sprzężeniu obrotem o 180°: oś obrotu zmienia znak tam,
+# gdzie obrót odwraca oś (Y180: X i Z, X180: Y i Z, Z180: X i Y)
+ZNAKI_KATOW = {"bez_obrotu": (1, 1, 1), "Y180": (-1, 1, -1), "X180": (1, -1, -1), "Z180": (-1, -1, 1)}
+
+
+def efekty_uchwytu(ef, oczek_mn, oczek_mx, obrot):
+    """Dane efektów dla USTAW: zaczepy Efekt_* w układzie uchwytu (jak zaczep chwytu: punkt minus środek skrzynki
+    bryły głównej, obrót importera), części (neon, puls, orbita z mnożnikiem Keplera, wir), atrybuty uchwytu."""
+    z = KANDYDACI[obrot]
+    k = ZNAKI_KATOW[obrot]
+    c = [(oczek_mn[i] + oczek_mx[i]) / 2 for i in range(3)]
+    zaczepy = {}
+    for n, v in ef["zaczepy"].items():
+        zaczepy[n] = {"pos": [round((v["pos"][i] - c[i]) * z[i], 4) for i in range(3)],
+                      "rot": [round(v["rot"][i] * k[i], 3) + 0.0 for i in range(3)]}
+    orb = {n: v for n, v in ef["czesci"].items() if v.get("orbita")}
+    r_min = min((v.get("promien") or 1.0) for v in orb.values()) if orb else 1.0
+    czesci = {}
+    for n, v in ef["czesci"].items():
+        o = {}
+        if v.get("neon"):
+            o["neon"] = v["neon"]
+            o["Puls"] = float(v.get("puls", 0.3))
+            if v.get("migotanie"):
+                o["Migotanie"] = True
+        if v.get("orbita"):
+            kep = (r_min / v["promien"]) ** 1.5 if (ef.get("orbita") or {}).get("kepler") and v.get("promien") else 1.0
+            o["Orbita"] = round(float(v["orbita"]) * kep, 3)
+        if v.get("wir"):
+            o["Wir"] = float(v["wir"])
+        czesci[n] = o
+    return {"zaczepy": zaczepy, "czesci": czesci, "rzadkosc": ef["rzadkosc"], "kolor": ef["kolor_efektu"],
+            "kolor2": ef.get("kolor_efektu2") or ef["kolor_efektu"], "efekty": ef["efekty"],
+            "orbita": float((ef.get("orbita") or {}).get("predkosc", 55)), "promien": float(ef.get("promien_efektu", 0.7)),
+            "tag": "EfektyBroni"}
 
 
 def main():
@@ -525,10 +654,10 @@ def wstaw(lista, st, s, sid, luau):
         if r["is_error"]:
             sys.exit("%s: insert_asset nie wstawił zasobu %s: %s" % (b["id"], st[b["id"]]["asset"],
                                                                      (r["text"] or "")[:400]))
-        w = json.loads(luau(kod(POMIAR, IMPORT=imp)))
+        w = json.loads(luau(kod(POMIAR, IMPORT=imp, GLOWNA=b.get("glowna") or "")))
         if w.get("blad"):
             sys.exit("%s: %s" % (b["id"], w["blad"]))
-        mn, mx, sr = glb_ciezkosc(b["glb"])
+        mn, mx, sr = glb_ciezkosc(b["glb"], b.get("glowna"))
         w["oczek_mn"], w["oczek_mx"], w["oczek_ciezkosc"] = mn, mx, sr
         w["bledy_obrotu"] = ocen_obrot(sr, w["ciezkosc"], [mx[i] - mn[i] for i in range(3)],
                                        w.get("skrzynka")) if "ciezkosc" in w else {}
@@ -546,6 +675,20 @@ def wstaw(lista, st, s, sid, luau):
         kol = sorted(bo.items(), key=lambda kv: kv[1])
         if kol[1][1] - kol[0][1] > 0.02:                  # rozstrzyga tylko broń, w której kandydaci się różnią
             glosy[kol[0][0]] = glosy.get(kol[0][0], 0) + 1
+    if not glosy and (st.get("_import") or {}).get("obrot") in KANDYDACI:
+        # wybrane bronie są prawie symetryczne (np. sama broń z efektami): obrót importera z poprzedniego pomiaru
+        # na wielu broniach (importer działa zawsze tak samo), z najlepszym dopasowaniem w tym pomiarze, gdy jest
+        poprz = st["_import"]["obrot"]
+        najl = {}
+        for w in pomiary.values():
+            for n, e in (w.get("bledy_obrotu") or {}).items():
+                najl[n] = najl.get(n, 0.0) + e
+        if najl and min(najl, key=najl.get) != poprz:
+            sys.exit("Obrót importera: poprzedni pomiar %s, dopasowanie tych broni %s — sprawdź w Studio" % (
+                poprz, min(najl, key=najl.get)))
+        glosy = {poprz: 0}
+        print("obrót importera z poprzedniego pomiaru (%s, %s); dopasowanie tych broni zgodne" % (
+            poprz, st["_import"].get("sprawdzono")))
     if not glosy:
         sys.exit("Nie da się ustalić obrotu importera (brak pomiaru EditableMesh albo wszystkie bronie symetryczne) "
                  "— akcesoriów nie składam; importy zostają w kontenerze do obejrzenia.")
@@ -568,10 +711,14 @@ def wstaw(lista, st, s, sid, luau):
                           "Nazwa": b["nazwa"], "Klasa": b["klasa"], "Chwyt": b["chwyt"], "Lapa": b["lapa"],
                           "Zestaw": bool(b["zestaw"]), "Ikona": b.get("ikona") or ik.get("obraz", ""),
                           "ZasobModelu": str(st[b["id"]]["asset"]), "ObrotImportu": obrot, **(b.get("dodatki") or {})}}
+        if b.get("efekty"):
+            P["glowna"] = b["glowna"]
+            P["efekty"] = efekty_uchwytu(b["efekty"], w["oczek_mn"], w["oczek_mx"], obrot)
         print("  " + luau(kod(USTAW, JSON=json.dumps(json.dumps(P, ensure_ascii=False), ensure_ascii=False))))
         st[b["id"]]["kontener"] = "ReplicatedStorage/%s/%s" % (KONTENER, b["id"])
         st[b["id"]]["zaczep"] = {"nazwa": b["zaczep"], "pos": pos, "rot": rot}
-    st["_import"] = {"obrot": obrot, "glosy": glosy, "sprawdzono": time.strftime("%Y-%m-%d %H:%M")}
+    if sum(glosy.values()) > 0:
+        st["_import"] = {"obrot": obrot, "glosy": glosy, "sprawdzono": time.strftime("%Y-%m-%d %H:%M")}
     zapisz_stan(st)
     print("gotowe:", luau(kod(KONIEC_KOD, CO="wstawienie broni")))
 

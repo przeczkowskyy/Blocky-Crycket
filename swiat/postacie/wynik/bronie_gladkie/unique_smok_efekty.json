@@ -1,0 +1,169 @@
+{
+ "id": "unique_smok",
+ "nazwa": "Miecz Gromu",
+ "set": "Smoczy Rycerz Burzy",
+ "klasa": "wojownik",
+ "rzadkosc": "unique",
+ "kolor_efektu": "4FC3FF",
+ "kolor_efektu2": "FFFFFF",
+ "efekty": "aura,luki,puls,smuga,krytyk,pryzmat,swiatlo",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.3664,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "środek klingi: aura iskier"
+  },
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    0.8163,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "kryształ: wybuch krytyka"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0,
+    0.5871,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "dół smugi: nasada klingi"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0,
+    2.2832,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "góra smugi: sztych"
+  },
+  "Efekt_Luk0": {
+   "pos": [
+    -0.2573,
+    0.7247,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "łuk 1: lewa krawędź, dół"
+  },
+  "Efekt_Luk1": {
+   "pos": [
+    -0.1544,
+    1.5956,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "łuk 1: lewa krawędź, góra"
+  },
+  "Efekt_Luk2": {
+   "pos": [
+    0.2573,
+    0.9997,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "łuk 2: prawa krawędź, dół"
+  },
+  "Efekt_Luk3": {
+   "pos": [
+    0.1801,
+    1.8248,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "łuk 2: prawa krawędź, góra"
+  }
+ },
+ "czesci": {
+  "Swiec_Krysztal": {
+   "neon": "2EC8FF",
+   "puls": 0.7
+  },
+  "Swiec_Piorun": {
+   "neon": "5FD3FF",
+   "puls": 0.9,
+   "migotanie": true
+  }
+ },
+ "orbita": {
+  "predkosc": 0
+ },
+ "promien_efektu": 0.5,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 10,
+  "wlasna_ruch_max": 26,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_"
+ },
+ "gra": {
+  "w_grze": false,
+  "klasa": "wojownik",
+  "chwyt": "miecz",
+  "rodzaj": "miecz",
+  "poziom": 30,
+  "cena": 0,
+  "baza": {
+   "bron": 12,
+   "Strength": 8
+  },
+  "krok": {
+   "bron": 2,
+   "Strength": 1
+  },
+  "pula": "Unique (wspólna dla wszystkich krain)",
+  "kraina": null,
+  "glowna": "unique_smok",
+  "kot": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "rot": [
+    -79.176,
+    -62.461,
+    71.563
+   ]
+  }
+ }
+}

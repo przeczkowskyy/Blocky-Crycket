@@ -43,6 +43,10 @@ if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
 WYNIK = os.path.join(TU, "bronie_klas_sklep.json")
+# bronie z efektami — Unique (i później legendy) z bronie_gladkie_unique.bronie_do_gry(), 3.12.2026: OSOBNY katalog,
+# którego kowal i kuźnia nie czytają (Unique nie są sprzedawane, kuźnia ma szanse.unique.aktywne = false) — czyta go
+# przymierzalnia (swiat/stroje_proba/dane.py), żeby broń dało się założyć i zobaczyć efekty
+WYNIK_UNIQUE = os.path.join(TU, "bronie_unique_sklep.json")
 IKONY = os.path.join(TU, "ikony_broni.json")
 KATALOG_SKLEPU = os.path.join(TU, "sklep_przedmioty.json")
 STOPIEN = "las"
@@ -222,6 +226,44 @@ def zbierz():
             "status": "propozycja", "wersja": 1, "kontener": KONTENER, "przedmioty": przedmioty}
 
 
+def zbierz_unique():
+    """Katalog broni z efektami (te same pola wpisu co bronie_klas_sklep.json) — dane z <id>_efekty.json → „gra”."""
+    from swiat.postacie import bronie_gladkie_unique as BGU
+    KS = _json(KATALOG_SKLEPU)
+    staty = {s[0] for s in KS["statystyki"]}
+    zajete = {p["id"] for p in KS["przedmioty"]} | {p["id"] for p in wczytaj()["przedmioty"]}
+    przedmioty = []
+    for e in BGU.bronie_do_gry():
+        d, g = e["dane"], e["dane"]["gra"]
+        pid = d["id"]
+        if pid in zajete:
+            raise BladDanych("broń %s już jest w katalogu kowala" % pid)
+        for k in list(g["baza"]) + list(g["krok"]):
+            if k not in staty:
+                raise BladDanych("broń %s: nieznana statystyka %s" % (pid, k))
+        if not g.get("kot"):
+            raise BladDanych("broń %s: brak korekty chwytu kota w %s" % (pid, os.path.relpath(e["efekty"], REPO)))
+        lapa = LAPA.get(g["chwyt"], "prawa")
+        przedmioty.append({
+            "id": pid, "nazwa": d["nazwa"],
+            "opis": "broń %s (%s): model z ikony arkusza, efekty według swiat/efekty_broni (pojedyncza, premia setu "
+                    "jeszcze nie w grze)" % (d.get("set") or "", d["rzadkosc"]),
+            "klasa": g["klasa"], "stopien": None, "nr_stopnia": None, "slot": "Weapon", "sprzedawany": False,
+            "cena": g.get("cena", 0), "poziom": g["poziom"], "podstawowy": False, "waga": WAGA[g["klasa"]],
+            "baza": g["baza"], "krok": g["krok"], "kategoria": "Weapons", "cialo": "dowolne", "klasy": [g["klasa"]],
+            "czesc_od": None, "ukrywa": [], "zestaw": None, "czesci": [],
+            "ikona": os.path.relpath(os.path.join(BGU.WYNIK, pid + "_ikona.png"), REPO).replace(os.sep, "/"),
+            "pula": g["pula"], "akcesorium": pid, "chwyt": g["chwyt"], "lapa": lapa, "zaczep": ZACZEP[lapa],
+            "ikona_roblox": g.get("ikona_roblox"), "rodzaj": g["rodzaj"], "kot": dict(g["kot"]),
+            "rzadkosc": d["rzadkosc"], "set": d.get("set"), "kraina": g.get("kraina"),
+            "efekty": d["efekty"]})
+    return {"opis": "Bronie z efektami (Unique, później legendy) jako przedmioty gry — osobny katalog: kowal i kuźnia "
+                    "go nie czytają (Unique: pula wspólna wszystkich krain, w kuźni wyłączona — szanse.unique.aktywne "
+                    "= false), czyta przymierzalnia. WYGENEROWANE przez swiat/postacie/bronie_klas_sklep.py — nie "
+                    "edytować ręcznie. Status: propozycja, LICZBY ROBOCZE.",
+            "status": "propozycja", "wersja": 1, "kontener": KONTENER, "przedmioty": przedmioty}
+
+
 def tekst(dane):
     return json.dumps(dane, ensure_ascii=False, indent=1) + "\n"
 
@@ -243,13 +285,24 @@ def main(argv):
         print("BŁĄD DANYCH: %s" % e)
         return 1
     t = tekst(dane)
+    try:
+        du = zbierz_unique()
+    except BladDanych as e:
+        print("BŁĄD DANYCH (Unique): %s" % e)
+        return 1
+    tu = tekst(du)
     if "--sprawdz" in argv:
         ok = os.path.isfile(WYNIK) and open(WYNIK, encoding="utf-8").read() == t
+        oku = os.path.isfile(WYNIK_UNIQUE) and open(WYNIK_UNIQUE, encoding="utf-8").read() == tu
         print("bronie_klas_sklep.json: %s (%d broni)" % ("aktualny" if ok else "NIEAKTUALNY", len(dane["przedmioty"])))
-        return 0 if ok else 1
+        print("bronie_unique_sklep.json: %s (%d broni)" % ("aktualny" if oku else "NIEAKTUALNY", len(du["przedmioty"])))
+        return 0 if ok and oku else 1
     with open(WYNIK, "w", encoding="utf-8", newline="\n") as f:
         f.write(t)
-    print("zapisano swiat/postacie/bronie_klas_sklep.json (%d broni)" % len(dane["przedmioty"]))
+    with open(WYNIK_UNIQUE, "w", encoding="utf-8", newline="\n") as f:
+        f.write(tu)
+    print("zapisano swiat/postacie/bronie_klas_sklep.json (%d broni) i bronie_unique_sklep.json (%d)" % (
+        len(dane["przedmioty"]), len(du["przedmioty"])))
     return 0
 
 

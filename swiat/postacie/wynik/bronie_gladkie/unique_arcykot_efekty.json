@@ -1,0 +1,140 @@
+{
+ "id": "unique_arcykot",
+ "nazwa": "Kostur Czarnej Dziury",
+ "set": "Kosmiczny Arcykot",
+ "klasa": "mag",
+ "rzadkosc": "unique",
+ "kolor_efektu": "7A4CFF",
+ "kolor_efektu2": "FF9E78",
+ "efekty": "aura,wciaganie,orbita,wir,puls,smuga,pyl,krytyk,pryzmat,swiatlo",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0182,
+    1.132,
+    0.0
+   ],
+   "rot": [
+    30.0,
+    0.0,
+    -6.0
+   ],
+   "opis": "środek czarnej dziury; oś Y zaczepu = oś orbity planet i wiru galaktyki"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0182,
+    1.132,
+    0.0
+   ],
+   "rot": [
+    30.0,
+    0.0,
+    -6.0
+   ],
+   "opis": "aura i wciąganie drobinek światła (dysk o promieniu PromienEfektu w płaszczyźnie XZ)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0182,
+    0.75,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "dół smugi: kołyska"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0182,
+    1.4062,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "opis": "góra smugi: nad galaktyką"
+  }
+ },
+ "czesci": {
+  "Swiec_Ramiona": {
+   "neon": "5B32D6",
+   "puls": 0.25,
+   "wir": 40
+  },
+  "Swiec_Pierscien": {
+   "neon": "FF9468",
+   "puls": 0.6
+  },
+  "Swiec_Gwiazdy": {
+   "neon": "FFE9A8",
+   "puls": 0.8,
+   "wir": 40,
+   "migotanie": true
+  },
+  "Orbita_1": {
+   "orbita": 1.0,
+   "promien": 0.64,
+   "kat": 35.0
+  },
+  "Orbita_2": {
+   "orbita": 1.0,
+   "promien": 0.68,
+   "kat": 160.0
+  },
+  "Orbita_3": {
+   "orbita": 1.0,
+   "promien": 0.6,
+   "kat": 275.0
+  }
+ },
+ "orbita": {
+  "predkosc": 55,
+  "os": "Efekt_Orbita",
+  "kepler": true
+ },
+ "promien_efektu": 0.75,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 24,
+  "wlasna_ruch_max": 40,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, obwódki, ruchu planet)"
+ },
+ "gra": {
+  "w_grze": true,
+  "klasa": "mag",
+  "chwyt": "drzewce",
+  "rodzaj": "kostur",
+  "poziom": 30,
+  "cena": 0,
+  "baza": {
+   "bron": 12,
+   "Intelligence": 10
+  },
+  "krok": {
+   "bron": 2,
+   "Intelligence": 1
+  },
+  "pula": "Unique (wspólna dla wszystkich krain)",
+  "kraina": null,
+  "glowna": "unique_arcykot",
+  "kot": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "rot": [
+    -70.0,
+    -90.0,
+    110.0
+   ]
+  }
+ }
+}

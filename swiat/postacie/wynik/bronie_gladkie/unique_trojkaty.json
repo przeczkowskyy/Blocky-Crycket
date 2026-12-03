@@ -1,0 +1,22 @@
+{
+ "unique_arcykot": {
+  "unique_arcykot": 2298,
+  "Swiec_Ramiona": 800,
+  "Swiec_Pierscien": 384,
+  "Swiec_Gwiazdy": 192,
+  "Orbita_1": 480,
+  "Orbita_2": 196,
+  "Orbita_3": 196
+ },
+ "unique_smok": {
+  "unique_smok": 2196,
+  "Swiec_Krysztal": 288,
+  "Swiec_Piorun": 312
+ },
+ "unique_ninja": {
+  "unique_ninja": 1792,
+  "Cieciwa": 144,
+  "Swiec_Sierpy": 832,
+  "Swiec_Grzbiet": 516
+ }
+}

@@ -45,6 +45,9 @@ KATALOG_SKLEPU = os.path.join(REPO, "swiat", "postacie", "sklep_przedmioty.json"
 # 27.11.2026 (UI broni, D-167): bronie puli Lv 1–10 Maga i Zwiadowcy — bez brył przymierzalni (czesci = []), na postaci
 # akcesorium z ReplicatedStorage/BronieKlas (Ubieranie.luau); przymierzalnia zna je, żeby kowal mógł je założyć
 KATALOG_BRONI = os.path.join(REPO, "swiat", "postacie", "bronie_klas_sklep.json")
+# bronie z efektami (Unique, później legendy; 3.12.2026): osobny katalog — kowal i kuźnia go nie czytają, przymierzalnia
+# tak (te same pola wpisu, akcesorium z BronieKlas z efektami: swiat/efekty_broni)
+KATALOG_UNIQUE = os.path.join(REPO, "swiat", "postacie", "bronie_unique_sklep.json")
 EKWIPUNEK_BRONI = os.path.join(REPO, "swiat", "postacie", "wynik", "bronie_klas", "ekwipunek.json")  # korekty kota
 # 29.11.2026 (Paweł: „wgrajmy te nowe itemki do gry”, D-182; agent Pawła): zbroje zestawów Lasu z puli Lv 1–10 — bez brył
 # przymierzalni i bez akcesorium; bryły na kota rysuje klient (src/shared/StrojeKota.luau) z atrybutu stroju
@@ -317,8 +320,10 @@ def _bronie_puli(klucz, K):
     w BronieKlas, zaczep dłoni, rodzaj chwytu); w K.stopnie dochodzi stopień „pula” (kolejność według poziomu)."""
     if not os.path.isfile(KATALOG_BRONI):
         return collections.OrderedDict()
-    wpisy = sorted((p for p in _czytaj_json(KATALOG_BRONI)["przedmioty"] if p["klasa"] == klucz),
-                   key=lambda p: (p["poziom"], p["id"]))
+    wszystkie = list(_czytaj_json(KATALOG_BRONI)["przedmioty"])
+    if os.path.isfile(KATALOG_UNIQUE):
+        wszystkie += list(_czytaj_json(KATALOG_UNIQUE)["przedmioty"])
+    wpisy = sorted((p for p in wszystkie if p["klasa"] == klucz), key=lambda p: (p["poziom"], p["id"]))
     kot = {}
     if os.path.isfile(EKWIPUNEK_BRONI):
         for e in _czytaj_json(EKWIPUNEK_BRONI)["przedmioty"]:

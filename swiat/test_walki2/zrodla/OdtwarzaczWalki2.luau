@@ -969,6 +969,10 @@ function Sesja:ustawAktorow(walka)
 		a:graj("spoczynek", { przejscie = 0, petla = true, odCzasu = if strona == "wrog" then 0.9 else 0 })
 		self.utworzono += a.liczbaInstancji
 		self.aktorzy[strona] = a
+		if strona == "gracz" then
+			-- agent Karola, 3.12 (swiat/efekty_broni): kot gracza — pełne efekty broni legend i Unique
+			a.model:SetAttribute("WlascicielId", game:GetService("Players").LocalPlayer.UserId)
+		end
 	end
 end
 
@@ -1572,6 +1576,16 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 			self.ui:napis(glowa, "−" .. tostring(z.obrazenia), "krytykLiczba", nil, 4, kolorLiczby, cel)
 		end
 		self.fx:wybuch("krytyk", piers, s)
+		-- agent Karola, 3.12 (swiat/efekty_broni): krytyk bronią z efektami — licznik EfektKrytyk na uchwycie
+		-- (klient efektów puszcza wybuch z Efekt_Orbita); smugę zamachu klient wykrywa sam
+		local napastnik = self.aktorzy[z.kto]
+		if napastnik and napastnik.model then
+			for _, d in napastnik.model:GetDescendants() do
+				if d:IsA("BasePart") and d:HasTag("EfektyBroni") then
+					d:SetAttribute("EfektKrytyk", (d:GetAttribute("EfektKrytyk") or 0) + 1)
+				end
+			end
+		end
 		if wbud then
 			self:dzwiek("krytyk", 1.0)
 		end

@@ -1602,5 +1602,29 @@
         0
       ]
     }
+  },
+  "unique_arcykot": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/unique_arcykot.glb",
+    "sha256": "e45c5a34a5ef8661976116d50ddef6c8b4aea53f99cef396dbc4a49fda65e3e1",
+    "czas": "2026-12-03 13:32",
+    "operacja": "49ef3bd0-8234-47d7-b0cd-acd4aa5a4345",
+    "asset": "131086571511889",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/unique_arcykot",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.015,
+        -0.162,
+        -0.015
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
   }
 }

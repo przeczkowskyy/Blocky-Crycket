@@ -60,7 +60,10 @@
      "haczyki_testowe": ["Sygnaly/SterowanieMuzyki"], "haczyki_gry": {}},
     {"pakiet": "niebo", "kontenery": ["NieboRuch"], "wydanie": [], "proby": [],
      "haczyki_testowe": ["Sygnaly/SterowanieKlienta"], "haczyki_gry": {},
-     "uwagi": "chmury w ruchu (3.12.2026): klient obraca Lighting.NieboKreskowka przez SkyboxOrientation; bez części; pełna budowa (mały kontener)"}
+     "uwagi": "chmury w ruchu (3.12.2026): klient obraca Lighting.NieboKreskowka przez SkyboxOrientation; bez części; pełna budowa (mały kontener)"},
+    {"pakiet": "efekty_broni", "kontenery": ["EfektyBroni"], "wydanie": [], "proby": [],
+     "haczyki_testowe": ["Sygnaly/SterowanieKlienta"], "haczyki_gry": {},
+     "uwagi": "efekty broni legendarnych i Unique (3.12.2026, propozycja): klient czyta tag EfektyBroni i atrybuty uchwytu (Rzadkosc, KolorEfektu, Efekty) i tworzy efekty lokalnie; wzór w swiat/efekty_broni/README.md; pełna budowa (mały kontener)"}
   ],
   "poza_wydaniem": {
     "pet_arena": "osobna gra (własny --publikacja)",

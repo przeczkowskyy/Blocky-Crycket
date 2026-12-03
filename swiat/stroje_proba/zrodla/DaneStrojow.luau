@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót dc37db5061eb.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót ddf08b8cf3c7.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "dc37db5061eb"
+D.skrot = "ddf08b8cf3c7"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -852,6 +852,7 @@ D.klasy["mag"] = {
 				"dzungla_kokosowa_laska",
 				"dzungla_papuzi_kostur",
 				"dzungla_kostur_slonca",
+				"unique_arcykot",
 				"mag_kapcie_z_pomponem",
 				"mag_rekawice_do_zmywania",
 				"mag_szlafrok_w_gwiazdki",
@@ -2276,6 +2277,22 @@ D.przedmioty["dzungla_kostur_slonca"] = {
 	},
 }
 D.przedmioty["dzungla_kostur_slonca"].segmenty = {}
+D.przedmioty["unique_arcykot"] = {
+	nazwa = "Kostur Czarnej Dziury",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "unique_arcykot",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -70, -90, 110 } },
+	},
+}
+D.przedmioty["unique_arcykot"].segmenty = {}
 D.przedmioty["kot_rycerz_podworkowy_buty"] = {
 	nazwa = "Kalosze Dziadka",
 	slot = "Boots",

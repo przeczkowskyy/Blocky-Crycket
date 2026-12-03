@@ -307,9 +307,13 @@ local function dajBron(s: any, klasa: string, gracz: Player?)
 	for _, d in ipairs(b:GetDescendants()) do
 		if d:IsA("BasePart") then
 			d.Anchored, d.CanCollide, d.CanQuery, d.CanTouch, d.Massless = false, false, false, false, true
-			local w = Instance.new("WeldConstraint")
-			w.Part0, w.Part1 = zaczep.Parent, d
-			w.Parent = d
+			-- agent Karola, 3.12: część efektu broni (Swiec_, planety) ma własny spaw RuchEfektu do uchwytu, który
+			-- obraca klient efektów — drugi spaw do łapy by go zablokował
+			if not d:FindFirstChild("RuchEfektu") then
+				local w = Instance.new("WeldConstraint")
+				w.Part0, w.Part1 = zaczep.Parent, d
+				w.Parent = d
+			end
 			table.insert(czesci, d)
 			table.insert(s.czesci, d)
 		end
@@ -326,6 +330,8 @@ local function zbuduj(gracz: Player, rasa: string, klasa: string, char: Model)
 	end
 	local m = wzor:Clone()
 	m.Name = gracz.Name
+	-- agent Karola, 3.12 (efekty broni Unique i legend, swiat/efekty_broni): czyj kot — pełne efekty tylko na własnym
+	m:SetAttribute("WlascicielId", gracz.UserId)
 	local skala = folder:GetAttribute("Skala") or 1
 	if skala ~= 1 then
 		m:ScaleTo(skala)
