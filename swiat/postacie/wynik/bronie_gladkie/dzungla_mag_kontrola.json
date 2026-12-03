@@ -1,0 +1,106 @@
+{
+ "dzungla_kokosowa_laska": {
+  "idle": {
+   "odstep": 0.114,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 8,
+   "ziemia": 0.084,
+   "klatka_ziemi": 0,
+   "czysto": true
+  },
+  "chod": {
+   "odstep": 0.124,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 15,
+   "ziemia": 0.032,
+   "klatka_ziemi": 7,
+   "czysto": true
+  },
+  "atak": {
+   "odstep": 0.115,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 25,
+   "ziemia": 0.084,
+   "klatka_ziemi": 0,
+   "czysto": true
+  }
+ },
+ "dzungla_kij_do_selfie": {
+  "idle": {
+   "odstep": 0.107,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 8,
+   "ziemia": 0.11,
+   "klatka_ziemi": 0,
+   "czysto": true
+  },
+  "chod": {
+   "odstep": 0.121,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 15,
+   "ziemia": 0.057,
+   "klatka_ziemi": 7,
+   "czysto": true
+  },
+  "atak": {
+   "odstep": 0.106,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 25,
+   "ziemia": 0.11,
+   "klatka_ziemi": 0,
+   "czysto": true
+  }
+ },
+ "dzungla_papuzi_kostur": {
+  "idle": {
+   "odstep": 0.166,
+   "bryla": "Was P1 (Head)",
+   "klatka": 10,
+   "ziemia": 0.08,
+   "klatka_ziemi": 0,
+   "czysto": true
+  },
+  "chod": {
+   "odstep": 0.187,
+   "bryla": "Was P1 (Head)",
+   "klatka": 7,
+   "ziemia": 0.044,
+   "klatka_ziemi": 7,
+   "czysto": true
+  },
+  "atak": {
+   "odstep": 0.065,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 5,
+   "ziemia": 0.08,
+   "klatka_ziemi": 0,
+   "czysto": true
+  }
+ },
+ "dzungla_kostur_slonca": {
+  "idle": {
+   "odstep": 0.127,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 10,
+   "ziemia": 0.119,
+   "klatka_ziemi": 0,
+   "czysto": true
+  },
+  "chod": {
+   "odstep": 0.147,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 15,
+   "ziemia": 0.06,
+   "klatka_ziemi": 7,
+   "czysto": true
+  },
+  "atak": {
+   "odstep": 0.119,
+   "bryla": "Was P0 (Head)",
+   "klatka": 19,
+   "ziemia": 0.119,
+   "klatka_ziemi": 0,
+   "czysto": true
+  }
+ }
+}
