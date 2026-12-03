@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T15:38:52+01:00",
+ "aktualizacja": "2026-12-03T15:42:59+01:00",
  "prace": [
   {
    "id": "bramy-poprawki",
@@ -23,9 +23,10 @@
    "id": "lucznik-przenikania",
    "tytul": "Łuk i proca: bez przenikania",
    "stan": "w_toku",
+   "etap": "Przeszukanie pozy łuku i procy, kontrola marginesów",
    "start": "2026-12-03T15:21:45+01:00",
-   "koniec_szacowany": "2026-12-03T17:21:45+01:00",
-   "aktualizacja": "2026-12-03T15:21:45+01:00",
+   "koniec_szacowany": "2026-12-03T19:30:00+01:00",
+   "aktualizacja": "2026-12-03T15:42:58+01:00",
    "obszary": [
     "swiat/postacie/kot_zwiadowca.py",
     "swiat/postacie/chwyty.py",
