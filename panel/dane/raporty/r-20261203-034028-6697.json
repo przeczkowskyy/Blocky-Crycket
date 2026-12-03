@@ -1,0 +1,15 @@
+{
+ "id": "r-20261203-034028-6697",
+ "tytul": "Miasteczko: kuźnia w miejscu zbrojowni, zagroda na 5 petów, tryb nagrania",
+ "opis_md": "Z rozmowy z przewodnikiem 2.12 (zagroda i kuźnia) oraz prośba okna marketingu.\n\n**Kuźnia w miejscu dawnej zbrojowni.** Kowal Krzesimir stoi teraz w budynku sklepu z bronią (rząd północny, ta sama bryła 20 × 20 st). W środku palenisko z kominem, miech, kowadło, beczka, stojak z bronią, manekin w zbroi; na zewnątrz szyld z młotem i wielki młot na dachu. Zbrojmistrza i jego E nie ma. E kowala otwiera okno kuźni — sprawdzone od frontu i z boku. W starym miejscu kuźni (między Bramą Twierdzy a Wrotami lochów) znów stoi stragan z klockami. Dojście ze startu: 4,2 s (cel: 5 s).\n\n**Zagroda: najwyżej 5 petów.** Pięć miejsc zamiast ośmiu, bez ulepszania. Tablica pokazuje „PETS n / 5”: n to pety, które stoją teraz w zagrodzie. Przy pełnej zagrodzie liczby są zielone. Magazyn petów (50) bez zmian.\n\n**Tryb nagrania.** Włączenie atrybutu Workspace.NagranieMarketingu w Studio na żywo chowa listę „ANIMACJE (podgląd)”, panel „Your hero” w krainach i próbne napisy pakietu petów. Wyłączenie atrybutu przywraca je. W wersji do wydania panel bohatera nie pokazuje się graczom.\n\nPróba w Play: wszystkie punkty zaliczone, konsola bez błędów naszych pakietów. Miejsce zapisane jako wersja 796.\n\nZrzuty: kuźnia z kowalem, zagroda z tablicą 5 / 5, kadr w lesie w trybie nagrania.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-03T03:40:28+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}
