@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T15:57:04+01:00",
+ "aktualizacja": "2026-12-03T16:07:08+01:00",
  "prace": [
   {
    "id": "bramy-poprawki",
    "tytul": "Bramy krain: boss leży, czarne paski",
    "stan": "w_toku",
-   "etap": "kod gotowy, wdrażam do Studio",
+   "etap": "wdrożone do Studio, próba Play (jedna)",
    "start": "2026-12-03T15:38:38+01:00",
-   "koniec_szacowany": "2026-12-03T17:10:00+01:00",
-   "aktualizacja": "2026-12-03T15:57:04+01:00",
+   "koniec_szacowany": "2026-12-03T17:15:00+01:00",
+   "aktualizacja": "2026-12-03T16:07:08+01:00",
    "obszary": [
     "swiat/bramy_krain",
     "swiat/cutscenka_biomu",
