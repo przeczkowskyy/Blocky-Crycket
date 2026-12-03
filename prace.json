@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-03T11:55:36+01:00",
+ "aktualizacja": "2026-12-03T11:55:53+01:00",
  "prace": [
   {
    "id": "bronie-gladkie-bagno",
@@ -25,9 +25,10 @@
    "id": "bronie-gladkie-dzungla",
    "tytul": "Bronie gładkie: Dżungla (modele)",
    "stan": "w_toku",
+   "etap": "Wojownik i Zwiadowca: końcowe przebiegi i plansze",
    "start": "2026-12-03T11:23:53+01:00",
-   "koniec_szacowany": "2026-12-03T16:23:53+01:00",
-   "aktualizacja": "2026-12-03T11:23:53+01:00",
+   "koniec_szacowany": "2026-12-03T12:35:53+01:00",
+   "aktualizacja": "2026-12-03T11:55:53+01:00",
    "obszary": [
     "swiat/postacie/bronie_gladkie_dzungla*",
     "swiat/postacie/wynik/bronie_gladkie/dzungla*"
