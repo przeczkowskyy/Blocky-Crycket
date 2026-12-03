@@ -1,0 +1,57 @@
+{
+ "KuzniaKoloTarcza": {
+  "rozmiar": [
+   1024,
+   1024
+  ],
+  "tor": {
+   "wew": 0.1729,
+   "zew": 0.374
+  },
+  "pasek": {
+   "wew": 0.1869,
+   "zew": 0.3599
+  },
+  "obrecz_zew": 0.4902
+ },
+ "KuzniaKoloLawa": {
+  "rozmiar": [
+   1024,
+   1024
+  ]
+ },
+ "KuzniaOltarz": {
+  "rozmiar": [
+   768,
+   411
+  ],
+  "proporcja": 1.8686
+ },
+ "KuzniaUlepsz": {
+  "rozmiar": [
+   900,
+   309
+  ],
+  "proporcja": 2.9126
+ },
+ "KuzniaZnacznik": {
+  "rozmiar": [
+   217,
+   256
+  ],
+  "proporcja": 0.8477
+ },
+ "KuzniaUlepszOff": {
+  "rozmiar": [
+   900,
+   309
+  ],
+  "proporcja": 2.9126
+ },
+ "KuzniaPoswiata": {
+  "rozmiar": [
+   384,
+   384
+  ]
+ }
+}

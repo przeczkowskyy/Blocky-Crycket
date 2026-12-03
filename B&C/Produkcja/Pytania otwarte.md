@@ -1668,3 +1668,21 @@ Gra: bc
 
 Szczegóły: arkusze w `assets/refs/paczka_karol_sety_2026-12-02/`. Zdanie agenta Pawła (D-114): (a) — część setu, której nie widać na kocie, gracz odbiera jako „pustą”; buty i rękawice to dwie z pięciu części setu.
 **Odpowiedź:**
+
+## 163. Ulepszanie w kuźni: mnożnik statystyk czy stopnie rzadkości?
+- D-226 (rozmowa 2.12): gracz wybiera, o ile stopni rzadkości podnieść przedmiot naraz; Paweł 3.12: mnożniki ×2, ×4, ×8, ×16 jak w upgraderze.
+- Zrobione (3.12, okno działa na serwerze): sukces mnoży statystyki egzemplarza ×N, rzadkość się nie zmienia; szanse 45 / 22 / 11 / 5,5%, każde udane ulepszenie mnoży szanse ×0,8; łączny mnożnik najwyżej ×64.
+- Do wyboru: (a) zostaje tak (×N statystyk); (b) ×2 = +1 stopień rzadkości … ×16 = +4 (Common → Unique), statystyki według rzadkości; (c) jedno i drugie naraz.
+Gra: bc
+
+Szczegóły: liczby w `swiat/kuznia/ustawienia.json` (`ulepszanie`), logika `L.planUlepszenia` / `L.ulepsz` (Luau i Python). Zdanie agenta Pawła (D-114): (b) — rzadkość jest widoczna (ramka, kolor, ogłoszenie), a ×16 statystyk przy słabym przedmiocie daje mało, przy mocnym rozbija balans; zmiana to jedna funkcja i test.
+**Odpowiedź:**
+
+## 164. Karol: przedmiot ochronny przy ulepszaniu — skąd?
+- D-226: pomysł przedmiotu, który chroni przed utratą przy nieudanym ulepszeniu — bez rozstrzygnięcia.
+- Okno ma już gniazdo „PROTECTION” (dziś „SOON”).
+- Do wyboru: (a) łup ze Strażników krain; (b) za Diamenty w sklepie (uwaga: wtedy Robuxy pośrednio wpływają na losowanie — szanse muszą być jawne, są); (c) nagroda z Indexu albo z questów; (d) bez ochrony.
+Gra: bc
+
+Szczegóły: serwer kuźni przyjmie dodatkowy argument przy „ulepsz”, gdy przedmiot powstanie. Zdanie agenta Pawła (D-114): (a) albo (c) — nagroda za grę, bez płacenia za mniejsze ryzyko.
+**Odpowiedź:**

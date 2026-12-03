@@ -109,6 +109,14 @@ local function czystyEgzemplarz(D, e)
 	if type(z) == "table" and type(z.id) == "string" and type(z.rzadkosc) == "string" then
 		w.zaklecie = { id = z.id, rzadkosc = z.rzadkosc }
 	end
+	-- ulepszanie (3.12.2026): liczba udanych ulepszeń i łączny mnożnik — tylko poprawne wartości przechodzą
+	local u, m = e.ulepszen, e.mnoznik
+	if liczba(u) and u == math.floor(u) and u > 0 and u <= 1000 then
+		w.ulepszen = u
+	end
+	if liczba(m) and m > 1 and m <= 1000000 then
+		w.mnoznik = m
+	end
 	return w
 end
 
@@ -654,6 +662,71 @@ end
 
 function L.szansaZaklecia(D, r)
 	return if type(r) == "string" then (D.enchanter.szansaZadzialania[r] or 0) else 0
+end
+
+------------------------------------------------------------------ ulepszanie (okno UPGRADE, Paweł i Karol 3.12.2026)
+-- plan: egzemplarz gracza, mnożnik z D.ulepszanie.mnozniki, łączny mnożnik ≤ limitLaczny; szansa spada z każdym
+-- udanym ulepszeniem (spadekNaPoziom^ulepszeń), koszt rośnie (1 + kosztNaPoziom × ulepszeń)
+function L.planUlepszenia(D, dane, uid, mnoznik)
+	local G = D.ulepszanie
+	if type(uid) ~= "string" then
+		return false, "nie_masz"
+	end
+	local e = L.egzemplarz(dane, uid)
+	if e == nil then
+		return false, "nie_masz"
+	end
+	if type(mnoznik) ~= "number" or not naLiscie(G.mnozniki, mnoznik) then
+		return false, "zly_mnoznik"
+	end
+	local poziom = e.ulepszen or 0
+	local laczny = e.mnoznik or 1
+	if laczny * mnoznik > G.limitLaczny then
+		return false, "limit_ulepszen"
+	end
+	local k = tostring(mnoznik)
+	local szansa = L.zaokr4(G.szanse[k] * G.spadekNaPoziom ^ poziom)
+	local koszt = math.floor(G.koszt[e.kraina] * G.kosztMnoznika[k] * (1 + G.kosztNaPoziom * poziom) + 0.5)
+	return true, { uid = uid, mnoznik = mnoznik, szansa = szansa, koszt = koszt, ulepszen = poziom, laczny = laczny }
+end
+
+-- wynik: los < szansa → statystyki × mnożnik, ulepszeń + 1, łączny × mnożnik; inaczej egzemplarz znika (i ze slotu)
+function L.ulepsz(D, dane, pl, los)
+	local w = kopia(dane)
+	local sukces = los < pl.szansa
+	for i = 1, #w.egzemplarze do
+		local e = w.egzemplarze[i]
+		if e.uid == pl.uid then
+			if sukces then
+				local st = {}
+				for s, v in e.statystyki do
+					st[s] = v * pl.mnoznik
+				end
+				e.statystyki = st
+				e.ulepszen = pl.ulepszen + 1
+				e.mnoznik = pl.laczny * pl.mnoznik
+			else
+				local zostaja = {}
+				for j = 1, #w.egzemplarze do
+					if j ~= i then
+						zostaja[#zostaja + 1] = w.egzemplarze[j]
+					end
+				end
+				w.egzemplarze = zostaja
+				local sloty = {}
+				for slot, u in w.zalozone do
+					if u == pl.uid then
+						sloty[#sloty + 1] = slot
+					end
+				end
+				for j = 1, #sloty do
+					w.zalozone[sloty[j]] = nil
+				end
+			end
+			return w, sukces
+		end
+	end
+	return w, false
 end
 
 ------------------------------------------------------------------ przypadki wzorcowe (z dane.py, liczone lustrem)

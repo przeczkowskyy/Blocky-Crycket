@@ -155,6 +155,8 @@ local function egzemplarzOkna(e: any): any
 	egz.zaklecie, egz.tierZaklecia = zaklecieOkna(e.zaklecie)
 	egz.zalozony = e.zalozony == true
 	egz.poziom = e.poziom
+	egz.ulepszen = tonumber(e.ulepszen) or 0
+	egz.mnoznik = tonumber(e.mnoznik) or 1
 	return egz
 end
 
@@ -238,6 +240,35 @@ function K.wykuj(rodzaj: string, wsad: { [string]: number }): any
 	end
 	return { ok = true, przedmiot = egzemplarzOkna(w.przedmiot), szanse = szanseOkna(sz.szanse), nowy = w.nowy == true,
 		koszt = w.koszt, rybki = w.rybki }
+end
+
+-- ulepszanie (okno UPGRADE, 3.12.2026): plany wszystkich mnożników dla egzemplarza i samo ulepszenie (wynik losuje
+-- serwer; „los” 0..1 to kąt, na którym okno zatrzymuje wskazówkę koła — trafienie w wycinek = los < szansa)
+function K.ulepszenie(uid: string): any
+	local w = wolaj("Kuznia", "ulepszenie", uid)
+	if w.ok and w.przedmiot then
+		w.przedmiot = egzemplarzOkna(w.przedmiot)
+	end
+	return w
+end
+
+function K.ulepsz(uid: string, mnoznik: number): any
+	local w = wolaj("Kuznia", "ulepsz", uid, mnoznik)
+	if w.ok then
+		if w.przedmiot then
+			w.przedmiot = egzemplarzOkna(w.przedmiot)
+		elseif w.zniszczony then
+			K.zapomnij(uid)
+		end
+	end
+	return w
+end
+
+-- zniszczony egzemplarz: znika z pamięci dostawcy (synchronizacja EQ nie próbuje go zakładać)
+local zapomniane: { [string]: boolean } = {}
+function K.zapomnij(uid: string)
+	egzPoUid[uid] = nil
+	zapomniane[uid] = true
 end
 
 function K.zaloz(uid: string): any

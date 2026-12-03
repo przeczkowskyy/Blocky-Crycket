@@ -50,11 +50,21 @@ def main():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     port = srv.server_address[1]
     kod, out = run("tools/studio_mcp.py", "studios")
-    m = re.search(r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})", out)
-    if not m:
-        print("Nie znalazłem otwartego Studio:", out[-200:])
-        return
-    studio = m.group(1)
+    # 3.12.2026: przy kilku oknach Studio bierzemy okno w trybie Edit (pierwsze z listy bywa martwe, „Unavailable”)
+    studio = None
+    try:
+        okna = json.loads(out[out.index("["):out.rindex("]") + 1])
+        edit = [o for o in okna if o.get("mode") == "Edit"]
+        if edit:
+            studio = edit[0].get("id")
+    except (ValueError, KeyError):
+        pass
+    if not studio:
+        m = re.search(r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})", out)
+        if not m:
+            print("Nie znalazłem otwartego Studio:", out[-200:])
+            return
+        studio = m.group(1)
     ok = 0
     for i in range(0, len(kolejka), PACZKA):
         paczka = kolejka[i:i + PACZKA]

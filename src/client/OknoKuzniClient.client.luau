@@ -64,20 +64,31 @@ local function pokazOkno(widac: boolean)
 	win.Visible = widac
 	gui.Backdrop.Visible = widac
 end
-label(win, "FORGE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.168), Size = UDim2.fromScale(0.13, 0.07), TextColor3 = L.GOLD, ZIndex = 3 }, 3)
+local tytul = label(win, "FORGE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.168), Size = UDim2.fromScale(0.13, 0.07), TextColor3 = L.GOLD, ZIndex = 3 }, 3)
 local closeButton = new("ImageButton", { Name = "CloseButton", BackgroundTransparency = 1, Image = Icons.KuzniaX or "", ScaleType = Enum.ScaleType.Fit,
 	AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.935, 0.19), Size = UDim2.fromScale(0.05, 0.085), ZIndex = 5 }, win)
 L.pressable(closeButton)
--- UPGRADE: przejście do dawnego okna kowala (ulepszanie i rozbiórka przedmiotów — D-214: osobna zakładka)
-local upgradeButton = new("ImageButton", { Name = "Upgrade", BackgroundTransparency = 1, Image = Icons.KuzniaTabOff or "", ScaleType = Enum.ScaleType.Fit,
-	AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.125, 0.19), Size = UDim2.fromScale(0.11, 0.075), ZIndex = 5 }, win)
-label(upgradeButton, "UPGRADE", { Position = UDim2.fromScale(0.16, 0.3), Size = UDim2.fromScale(0.68, 0.4), ZIndex = 6 }, 2.5)
-L.pressable(upgradeButton)
+-- strzałki stron (Paweł i Karol 3.12.2026): FORGE ↔ UPGRADE w tym samym oknie, z płynnym przesunięciem stron
+local function strzalka(nazwa: string, obraz: string?, tekst: string, x: number): ImageButton
+	local b = new("ImageButton", { Name = nazwa, BackgroundTransparency = 1, Image = obraz or Icons.KuzniaTabOff or "", ScaleType = Enum.ScaleType.Fit,
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(x, 0.545), Size = UDim2.fromScale(0.15, 0.115), ZIndex = 20 }, win)
+	label(b, tekst, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.58, 0.42), ZIndex = 21 }, 2.5)
+	L.pressable(b)
+	return b
+end
+-- strzałki na skrajach okna, w połowie wysokości wnętrza (Paweł 3.12.2026): prawa prowadzi do ulepszania, lewa wraca do kuźni
+local doUlepszania = strzalka("DoUlepszania", Icons.KuzniaStrzalkaP, "UPGRADE", 0.972)
+local doKuzni = strzalka("DoKuzni", Icons.KuzniaStrzalkaL, "FORGE", 0.028)
+doKuzni.Visible = false
 -- wnętrze ramy (tools/kuznia_assets.py → layout.json), z marginesem
-local inner = new("Frame", { Name = "Wnetrze", BackgroundTransparency = 1, Position = UDim2.fromScale(0.082, 0.235), Size = UDim2.fromScale(0.836, 0.625) }, win)
+local inner = new("Frame", { Name = "Wnetrze", BackgroundTransparency = 1, Position = UDim2.fromScale(0.082, 0.235), Size = UDim2.fromScale(0.836, 0.625),
+	ClipsDescendants = true }, win)
+-- dwie strony obok siebie; przejście przesuwa obie o szerokość wnętrza
+local stronaKuzni = new("Frame", { Name = "StronaKuzni", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, inner)
+local stronaUlepszania = new("Frame", { Name = "StronaUlepszania", BackgroundTransparency = 1, Position = UDim2.fromScale(1.05, 0), Size = UDim2.fromScale(1, 1) }, inner)
 
 local function panel(x: number, w: number): GuiObject
-	local p = L.plyta(inner, PLYTA, { Position = UDim2.fromScale(x, 0), Size = UDim2.fromScale(w, 1) })
+	local p = L.plyta(stronaKuzni, PLYTA, { Position = UDim2.fromScale(x, 0), Size = UDim2.fromScale(w, 1) })
 	if p:IsA("ImageLabel") then
 		p.SliceCenter = PLYTA_SLICE
 	end
@@ -520,17 +531,57 @@ if RunService:IsStudio() then
 	end)
 end
 
--- UPGRADE: zamknij kuźnię i otwórz dawne okno ulepszania (OknoKowalaClient słucha „Upgrade”)
-upgradeButton.Activated:Connect(function()
-	if zajete then
+-- strona UPGRADE (OknoUlepszania): przejście płynnym przesunięciem stron, tytuł i strzałki się zamieniają
+local Ulepszanie = require(script.Parent:WaitForChild("OknoUlepszania")).zbuduj({
+	strona = stronaUlepszania, scena = scena, L = L, Dane = Dane, Icons = Icons, plyta = PLYTA,
+	dostawca = function()
+		return Dostawca
+	end,
+	ekwipunek = Ekwipunek, podpowiedz = Podpowiedz, say = say,
+	zajete = function(v: boolean?)
+		if v ~= nil then
+			zajete = v
+		end
+		return zajete
+	end,
+})
+local naUlepszaniu = false
+local PRZEJSCIE = TweenInfo.new(0.42, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut)
+local function przelacz(ulepszanie: boolean, natychmiast: boolean?)
+	if zajete or naUlepszaniu == ulepszanie then
 		return
 	end
-	gui.Enabled = false
-	local e = RS:FindFirstChild("HUDButtonPressed")
-	if e and e:IsA("BindableEvent") then
-		e:Fire("Upgrade")
+	naUlepszaniu = ulepszanie
+	local cel1 = UDim2.fromScale(if ulepszanie then -1.05 else 0, 0)
+	local cel2 = UDim2.fromScale(if ulepszanie then 0 else 1.05, 0)
+	if natychmiast then
+		stronaKuzni.Position, stronaUlepszania.Position = cel1, cel2
+	else
+		TS:Create(stronaKuzni, PRZEJSCIE, { Position = cel1 }):Play()
+		TS:Create(stronaUlepszania, PRZEJSCIE, { Position = cel2 }):Play()
+		L.sound("tick", 0.35, 0.8)
+	end
+	tytul.Text = if ulepszanie then "UPGRADE" else "FORGE"
+	doUlepszania.Visible = not ulepszanie
+	doKuzni.Visible = ulepszanie
+	if ulepszanie then
+		task.spawn(Ulepszanie.odswiez)
+	else
+		rysujListy()
+	end
+end
+doUlepszania.Activated:Connect(function()
+	przelacz(true)
+end)
+doKuzni.Activated:Connect(function()
+	przelacz(false)
+end)
+gui:GetPropertyChangedSignal("Enabled"):Connect(function()
+	if gui.Enabled and naUlepszaniu then
+		task.spawn(Ulepszanie.odswiez)
 	end
 end)
+
 
 -- E przy kowalu (Workspace/KowalProba/Kuznia/E/Podpowiedz — podpowiedź włącza serwer Karola w Play) otwiera to okno.
 -- Tymczasowe okno Karola „KUŹNIA · PRÓBA” otwiera się na to samo E — zamykamy je jego haczykiem, bez zmian w jego plikach.

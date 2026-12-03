@@ -154,6 +154,17 @@
     "statystyki": ["Strength", "Constitution", "Intelligence", "Dexterity", "Luck"],
     "wartosc": {"las": 2, "bagno": 4, "dzungla": 6}
   },
+  "ulepszanie": {
+    "_komentarz": "Paweł i Karol 3.12.2026 (propozycja): okno UPGRADE w kuźni, koło szans jak „upgrader”. Mnożnik wybiera gracz; sukces mnoży statystyki egzemplarza, porażka niszczy egzemplarz (ochrona — przedmiot do ustalenia z Karolem). Szansa = szanse[mnożnik] × spadekNaPoziom^ulepszeń (każde kolejne udane ulepszenie obniża szanse). Koszt w Rybkach = koszt[kraina] × kosztMnoznika[mnożnik] × (1 + kosztNaPoziom × ulepszeń). Wartość oczekiwana ok. 0,9 (szansa × mnożnik). Łączny mnożnik egzemplarza najwyżej limitLaczny.",
+    "mnozniki": [2, 4, 8, 16],
+    "szanse": {"2": 0.45, "4": 0.22, "8": 0.11, "16": 0.055},
+    "spadekNaPoziom": 0.8,
+    "limitLaczny": 64,
+    "koszt": {"las": 60, "bagno": 150, "dzungla": 300},
+    "kosztMnoznika": {"2": 1, "4": 1.5, "8": 2, "16": 3},
+    "kosztNaPoziom": 0.5,
+    "celWydatku": "ulepszenie"
+  },
   "enchanter": {
     "szanse": {"common": 60, "rare": 28, "epic": 10, "legendary": 2},
     "szansaZadzialania": {"common": 0.15, "rare": 0.25, "epic": 0.35, "legendary": 0.5},
@@ -208,6 +219,8 @@
     "nieznany_skladnik": "Unknown ingredient.",
     "zla_liczba": "Wrong amount.",
     "za_duzy_stos": "Up to 16 of one ingredient.",
+    "zly_mnoznik": "Pick a multiplier: x2, x4, x8 or x16.",
+    "limit_ulepszen": "This item cannot be upgraded any further with this multiplier.",
     "za_malo": "Add at least 4 ingredients.",
     "za_duzo": "Up to 16 ingredients.",
     "za_duzo_slotow": "Only 4 slots — one ingredient type per slot.",

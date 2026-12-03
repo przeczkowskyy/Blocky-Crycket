@@ -154,6 +154,7 @@ def podstawa():
     }
     D["szanse"] = {"tabela": U["szanse"]["tabela"], "unique": dict(U["szanse"]["unique"])}
     D["enchanter"] = enchanter(U, R, krainy, sloty)
+    D["ulepszanie"] = ulepszanie(U, krainy)
     S = U["scenka"]
     D["scenka"] = {k: (dict(v) if isinstance(v, dict) else v) for k, v in S.items() if not k.startswith("_")}
     for r in R["kolejnosc"]:
@@ -200,6 +201,28 @@ def enchanter(U, R, krainy, sloty):
                     "lada": M["lada"]}}
 
 
+def ulepszanie(U, krainy):
+    """Okno UPGRADE (Paweł i Karol 3.12.2026, propozycja): mnożniki, szanse, spadek szans z każdym ulepszeniem, koszt."""
+    G = U["ulepszanie"]
+    m = G["mnozniki"]
+    if not m or any(not isinstance(x, int) or x < 2 for x in m):
+        raise BladDanych("ulepszanie.mnozniki: liczby całkowite ≥ 2")
+    for x in m:
+        k = str(x)
+        if not (0 < G["szanse"].get(k, 0) < 1):
+            raise BladDanych("ulepszanie.szanse.%s: 0 < p < 1" % k)
+        if G["kosztMnoznika"].get(k, 0) <= 0:
+            raise BladDanych("ulepszanie.kosztMnoznika.%s > 0" % k)
+    for k in krainy:
+        if G["koszt"].get(k, 0) < 1:
+            raise BladDanych("ulepszanie.koszt.%s ≥ 1" % k)
+    if not (0 < G["spadekNaPoziom"] <= 1 and G["limitLaczny"] >= max(m) and G["kosztNaPoziom"] >= 0):
+        raise BladDanych("ulepszanie: 0 < spadekNaPoziom ≤ 1, limitLaczny ≥ największy mnożnik, kosztNaPoziom ≥ 0")
+    return {"mnozniki": list(m), "szanse": dict(G["szanse"]), "spadekNaPoziom": G["spadekNaPoziom"],
+            "limitLaczny": G["limitLaczny"], "koszt": dict(G["koszt"]), "kosztMnoznika": dict(G["kosztMnoznika"]),
+            "kosztNaPoziom": G["kosztNaPoziom"], "celWydatku": G["celWydatku"]}
+
+
 # ------------------------------------------------------------------------------------------------ przypadki wzorcowe
 def _nil(v):
     if v is None:
@@ -220,6 +243,7 @@ FUNKCJE = {
     "zaloz": LK.zaloz, "zdejmij": LK.zdejmij, "mod": LK.mod,
     "planZaklecia": LK.plan_zaklecia, "losujZaklecie": LK.losuj_zaklecie, "zaklnij": LK.zaklnij,
     "szansaZaklecia": LK.szansa_zaklecia,
+    "planUlepszenia": LK.plan_ulepszenia, "ulepsz": LK.ulepsz,
 }
 
 
@@ -346,6 +370,21 @@ def przypadki(D):
         dodaj("mod", z1, kl_, {"Weapon": {"bron": 2}}, False, 0.2828)
     dodaj("mod", dict(z1, zalozone={}), kl, {}, False, 0.2828)
     dodaj("czyste", z1)
+    # ulepszanie: plan (każdy mnożnik, zły mnożnik, brak egzemplarza, limit), sukces i porażka (także założonego)
+    for m in (2, 4, 8, 16, 3, "2", None):
+        dodaj("planUlepszenia", z1, e1["uid"], m)
+    dodaj("planUlepszenia", z1, "K999", 2)
+    _ok, pu = LK.plan_ulepszenia(D, z1, e1["uid"], 4)
+    dodaj("ulepsz", z1, pu, 0.1)
+    dodaj("ulepsz", z1, pu, 0.9)
+    u1, _s = LK.ulepsz(D, z1, pu, 0.0)
+    for m in (2, 16):
+        dodaj("planUlepszenia", u1, e1["uid"], m)
+    _ok, pu2 = LK.plan_ulepszenia(D, u1, e1["uid"], 16)
+    u2, _s = LK.ulepsz(D, u1, pu2, 0.0)
+    dodaj("planUlepszenia", u2, e1["uid"], 2)
+    dodaj("czyste", u2)
+    dodaj("czyste", dict(u2, egzemplarze=[dict(e, ulepszen=-1, mnoznik="x") for e in u2["egzemplarze"]]))
     # czyste: dobre, zepsute, nadmiar
     dodaj("czyste", zal)
     dodaj("czyste", None)

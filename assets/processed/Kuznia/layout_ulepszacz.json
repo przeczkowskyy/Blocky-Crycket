@@ -1,0 +1,100 @@
+{
+ "KuzniaTarczaKola": {
+  "rozmiar": [
+   512,
+   512
+  ],
+  "tor": {
+   "wew": 0.262,
+   "zew": 0.392
+  },
+  "przekroj": [
+   0,
+   402,
+   272,
+   238,
+   101,
+   163,
+   161,
+   162,
+   162,
+   279,
+   127,
+   160,
+   159,
+   159,
+   162,
+   162,
+   165,
+   162,
+   162,
+   161,
+   160,
+   162,
+   115,
+   290,
+   165,
+   165,
+   162,
+   159,
+   126,
+   431,
+   265,
+   432
+  ]
+ },
+ "KuzniaPodest": {
+  "rozmiar": [
+   512,
+   512
+  ]
+ },
+ "KuzniaStrzalkaL": {
+  "rozmiar": [
+   1024,
+   458
+  ]
+ },
+ "KuzniaStrzalkaP": {
+  "rozmiar": [
+   1024,
+   458
+  ]
+ },
+ "KuzniaGniazdoOchrony": {
+  "rozmiar": [
+   512,
+   512
+  ]
+ },
+ "KuzniaWskazowka": {
+  "rozmiar": [
+   512,
+   512
+  ]
+ },
+ "KuzniaGuzikX2": {
+  "rozmiar": [
+   512,
+   512
+  ]
+ },
+ "KuzniaGuzikX16": {
+  "rozmiar": [
+   512,
+   512
+  ]
+ },
+ "KuzniaGuzikX4": {
+  "rozmiar": [
+   512,
+   512
+  ]
+ },
+ "KuzniaGuzikX8": {
+  "rozmiar": [
+   512,
+   512
+  ]
+ }
+}

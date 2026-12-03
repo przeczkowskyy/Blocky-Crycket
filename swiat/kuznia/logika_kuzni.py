@@ -63,6 +63,12 @@ def _czysty_egzemplarz(D, e):
     z = e.get("zaklecie")
     if isinstance(z, dict) and isinstance(z.get("id"), str) and isinstance(z.get("rzadkosc"), str):
         w["zaklecie"] = {"id": z["id"], "rzadkosc": z["rzadkosc"]}
+    # ulepszanie (3.12.2026): liczba udanych ulepszeń i łączny mnożnik — tylko poprawne wartości przechodzą
+    u, m = e.get("ulepszen"), e.get("mnoznik")
+    if _liczba(u) and u == math.floor(u) and 0 < u <= 1000:
+        w["ulepszen"] = u
+    if _liczba(m) and 1 < m <= 1000000:
+        w["mnoznik"] = m
     return w
 
 
@@ -494,3 +500,45 @@ def zaklnij(D, dane, uid, losy):
 def szansa_zaklecia(D, r):
     """Rzadkość zaklęcia → szansa zadziałania przy trafieniu (projekt; silnik dziś liczy stałą szansę zaklęcia)."""
     return D["enchanter"]["szansaZadzialania"].get(r, 0) if isinstance(r, str) else 0
+
+
+def plan_ulepszenia(D, dane, uid, mnoznik):
+    """Czy egzemplarz `uid` można ulepszyć mnożnikiem z D.ulepszanie.mnozniki → (True, plan) | (False, powód).
+    plan = {uid, mnoznik, szansa, koszt, ulepszen, laczny}: szansa = szanse[m] × spadekNaPoziom^ulepszeń,
+    koszt = koszt[kraina] × kosztMnoznika[m] × (1 + kosztNaPoziom × ulepszeń), zaokrąglony."""
+    G = D["ulepszanie"]
+    if not isinstance(uid, str):
+        return False, "nie_masz"
+    e = egzemplarz(dane, uid)
+    if e is None:
+        return False, "nie_masz"
+    if isinstance(mnoznik, bool) or not isinstance(mnoznik, int) or mnoznik not in G["mnozniki"]:
+        return False, "zly_mnoznik"
+    poziom = e.get("ulepszen", 0)
+    laczny = e.get("mnoznik", 1)
+    if laczny * mnoznik > G["limitLaczny"]:
+        return False, "limit_ulepszen"
+    k = str(mnoznik)
+    szansa = zaokr4(G["szanse"][k] * G["spadekNaPoziom"] ** poziom)
+    koszt = math.floor(G["koszt"][e["kraina"]] * G["kosztMnoznika"][k] * (1 + G["kosztNaPoziom"] * poziom) + 0.5)
+    return True, {"uid": uid, "mnoznik": mnoznik, "szansa": szansa, "koszt": koszt, "ulepszen": poziom, "laczny": laczny}
+
+
+def ulepsz(D, dane, pl, los):
+    """Wynik ulepszenia według planu: los < szansa → sukces (statystyki × mnożnik, ulepszeń + 1, łączny × mnożnik),
+    inaczej egzemplarz znika (także ze slotu założonych). → nowe dane, sukces."""
+    w = kopia(dane)
+    sukces = los < pl["szansa"]
+    for i, e in enumerate(w["egzemplarze"]):
+        if e["uid"] == pl["uid"]:
+            if sukces:
+                e["statystyki"] = {s: v * pl["mnoznik"] for s, v in e["statystyki"].items()}
+                e["ulepszen"] = pl["ulepszen"] + 1
+                e["mnoznik"] = pl["laczny"] * pl["mnoznik"]
+            else:
+                del w["egzemplarze"][i]
+                for slot in list(w["zalozone"].keys()):
+                    if w["zalozone"][slot] == pl["uid"]:
+                        del w["zalozone"][slot]
+            return w, sukces
+    return w, False

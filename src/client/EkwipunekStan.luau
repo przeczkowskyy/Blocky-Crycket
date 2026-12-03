@@ -109,6 +109,15 @@ end
 	(„kuznia_<id>_<n>”) i ląduje w plecaku (ITEMS). Slot i kraina z katalogu (Shared.IndeksPrzedmioty).
 	Zwraca id egzemplarza albo nil, gdy plecak jest pełny. Tylko po stronie klienta, jak reszta tego stanu (TEST).
 ]]
+-- egzemplarz zniszczony (nieudane ulepszenie w kuźni, 3.12.2026): znika ze slotu albo plecaka i z definicji
+function Stan.usunWykuty(uid: string)
+	if wykute[uid] then
+		Stan.wyjmij(uid)
+		wykute[uid] = nil
+		Stan.zmieniono()
+	end
+end
+
 local licznikWykutych = 0
 function Stan.zKuzni(egz: any, bezZmiany: boolean?): string?
 	if type(egz) ~= "table" or type(egz.id) ~= "string" then

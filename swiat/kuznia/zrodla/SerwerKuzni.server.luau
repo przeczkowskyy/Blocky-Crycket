@@ -103,10 +103,10 @@ local stany = {}   -- [gracz] = { dane, zajety, kolejka, modNapis }
 local ostatnie = {}
 local ostatnieE = {}
 local liczniki = { LicznikWykuc = 0, LicznikSkladnikow = 0, LicznikOdmow = 0, LicznikZalozen = 0, LicznikZaklec = 0,
-	LicznikScenek = 0 }
+	LicznikScenek = 0, LicznikUlepszen = 0, LicznikZniszczen = 0 }
 
 local function dolicz(nazwa, ile)
-	liczniki[nazwa] += ile or 1
+	liczniki[nazwa] = (liczniki[nazwa] or 0) + (ile or 1) -- licznik spoza listy nie może wywrócić płatnej akcji
 	kontener:SetAttribute(nazwa, liczniki[nazwa])
 end
 
@@ -344,7 +344,7 @@ local function widokEgzemplarza(st, e)
 	local Pd = D.przedmioty[e.id]
 	return { uid = e.uid, id = e.id, nazwa = Pd.nazwa, slot = Pd.slot, kraina = e.kraina, rzadkosc = e.rzadkosc,
 		statystyki = L.kopia(e.statystyki), zaklecie = widokZaklecia(e.zaklecie), ikona = ikona(e.id), poziom = Pd.poziom,
-		kiedy = e.kiedy, zalozony = st.dane.zalozone[Pd.slot] == e.uid }
+		kiedy = e.kiedy, zalozony = st.dane.zalozone[Pd.slot] == e.uid, ulepszen = e.ulepszen or 0, mnoznik = e.mnoznik or 1 }
 end
 
 local function widokEnchantera(gracz, st)
@@ -589,6 +589,54 @@ local function zaklnij(gracz, st, uid, ziarno)
 		koszt = pl.koszt, przedmiot = widokEgzemplarza(st, L.egzemplarz(st.dane, uid)) }
 end
 
+-- ulepszanie (okno UPGRADE, Paweł i Karol 3.12.2026): plan → Rybki PRZED losowaniem → wynik z Random serwera →
+-- zapis (sukces: statystyki × mnożnik; porażka: egzemplarz znika) → Modyfikatory, gdy egzemplarz był założony
+local function planyUlepszenia(st, uid)
+	local plany = {}
+	for _, m in D.ulepszanie.mnozniki do
+		local ok, pl = L.planUlepszenia(D, st.dane, uid, m)
+		table.insert(plany, if ok then { mnoznik = m, szansa = pl.szansa, koszt = pl.koszt, dostepny = true }
+			else { mnoznik = m, dostepny = false, powod = pl })
+	end
+	return plany
+end
+
+local function ulepsz(gracz, st, uid, mnoznik, ziarno)
+	local ok, pl = L.planUlepszenia(D, st.dane, uid, mnoznik)
+	if not ok then
+		return odmowa(pl)
+	end
+	local byl = L.egzemplarz(st.dane, uid)
+	local zalozony = byl ~= nil and st.dane.zalozone[D.przedmioty[byl.id].slot] == uid
+	local okW, w = wolaj(sygnalStanu(S.wydaj), gracz, { ile = pl.koszt, zrodlo = S.zrodloWydatku, cel = D.ulepszanie.celWydatku })
+	if not okW or type(w) ~= "table" then
+		return odmowa("nieczynna")
+	end
+	if w.ok ~= true then
+		if w.powod == "za_malo" then
+			local brak = if type(w.brakuje) == "number" then w.brakuje else pl.koszt
+			return odmowa("za_malo_rybek", { brakuje = brak, koszt = pl.koszt, tekst = string.format(T.za_malo_rybek, brak) })
+		end
+		return odmowa("blad", { powodStanu = w.powod })
+	end
+	local r = if ziarno ~= nil then Random.new(ziarno) else los
+	local liczba = r:NextNumber()
+	local nowe, sukces = L.ulepsz(D, st.dane, pl, liczba)
+	if not zapisz(gracz, st, nowe) then
+		warn(P .. string.format("%s zapłacił %d, ale zapis ulepszenia się nie udał", gracz.Name, pl.koszt))
+		return odmowa("blad")
+	end
+	dolicz(if sukces then "LicznikUlepszen" else "LicznikZniszczen")
+	kontener:SetAttribute("OstatnieUlepszenie", string.format("%s:%s:x%d:%s:%.3f", gracz.Name, uid, mnoznik,
+		if sukces then "ok" else "zniszczony", pl.szansa))
+	if zalozony then
+		publikujMod(gracz)
+	end
+	local e = L.egzemplarz(st.dane, uid)
+	return { ok = true, sukces = sukces, los = liczba, szansa = pl.szansa, mnoznik = mnoznik, koszt = pl.koszt,
+		rybki = w.zloto, przedmiot = if e then widokEgzemplarza(st, e) else nil, zniszczony = not sukces }
+end
+
 local function przyKowalu(gracz)
 	local k = workspace:FindFirstChild(K.kontener)
 	local m = k and k:FindFirstChild(K.model)
@@ -611,7 +659,7 @@ local function napisOk(v, maks)
 	return type(v) == "string" and #v >= 1 and #v <= maks
 end
 
-local AKCJE = { stan = true, szanse = true, wykuj = true, zaloz = true, zdejmij = true }
+local AKCJE = { stan = true, szanse = true, wykuj = true, zaloz = true, zdejmij = true, ulepszenie = true, ulepsz = true }
 
 local function prosba(gracz, akcja, a, b, c)
 	local zegar = os.clock()
@@ -669,6 +717,35 @@ local function prosba(gracz, akcja, a, b, c)
 			return odmowa("nie_masz")
 		end
 		return zaloz(gracz, st, a)
+	elseif akcja == "ulepszenie" then
+		if not napisOk(a, 16) then
+			return odmowa("nie_masz")
+		end
+		local e = L.egzemplarz(st.dane, a)
+		if not e then
+			return odmowa("nie_masz")
+		end
+		return { ok = true, uid = a, przedmiot = widokEgzemplarza(st, e), plany = planyUlepszenia(st, a),
+			rybki = liczbaAtrybutu(gracz, S.atrybutZlota, 0), limitLaczny = D.ulepszanie.limitLaczny }
+	elseif akcja == "ulepsz" then
+		if not napisOk(a, 16) then
+			return odmowa("nie_masz")
+		end
+		if type(b) ~= "number" then
+			return odmowa("zly_mnoznik")
+		end
+		local blisko, powod = przyKowalu(gracz)
+		if not blisko then
+			return odmowa(powod)
+		end
+		st.zajety = true
+		local ok, w = pcall(ulepsz, gracz, st, a, b, nil)
+		zwolnij(gracz, st)
+		if not ok then
+			warn(P .. "ulepsz: " .. tostring(w))
+			return odmowa("blad")
+		end
+		return w
 	end
 	if not napisOk(a, 16) then
 		return odmowa("nie_zalozony")
