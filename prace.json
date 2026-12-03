@@ -2,6 +2,24 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-02T22:06:53+01:00",
- "prace": []
+ "aktualizacja": "2026-12-03T02:08:24+01:00",
+ "prace": [
+  {
+   "id": "bramy-scenka-klucz",
+   "tytul": "Bramy krain: scenka z kluczem jak u króla, z nagraniem do panelu",
+   "stan": "w_toku",
+   "start": "2026-12-03T02:08:24+01:00",
+   "koniec_szacowany": "2026-12-03T05:08:24+01:00",
+   "aktualizacja": "2026-12-03T02:08:24+01:00",
+   "obszary": [
+    "swiat/bramy_krain/**",
+    "swiat/brama_klodka/**",
+    "swiat/cutscenka_biomu/**",
+    "studio:BramyKrain",
+    "studio:BramaKlodka"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
