@@ -1,0 +1,19 @@
+{
+ "bagno_komarnik_helm": {
+  "Helm": 3112
+ },
+ "bagno_komarnik_klata": {
+  "Klata": 2304,
+  "Naramiennik": 600
+ },
+ "bagno_komarnik_rekawice": {
+  "Rekawica": 1016
+ },
+ "bagno_komarnik_pas": {
+  "Pas": 1486
+ },
+ "bagno_komarnik_buty": {
+  "But_Golen": 848,
+  "But_Stopa": 640
+ }
+}

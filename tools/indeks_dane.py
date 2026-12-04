@@ -87,9 +87,25 @@ def main():
             f"stopien = {lua_str(x['stopien'])}, poziom = {x.get('poziom', 1)}, cena = {x.get('cena', 0)}, "
             f"sprzedawany = true, pula = true, "
             f"baza = {lua_tab(x.get('baza') or {})}, krok = {lua_tab(x.get('krok') or {})} }},")
+    # 4.12.2026 (Paweł: „każda kraina po kolei dodawaj też do indeksu”): zbroje gładkie — zwykłe i epickie krain,
+    # legendy i Unique (katalogi swiat/postacie/zbroje_gladkie_sklep.py). Znacznik gladka = true: okno Index rysuje
+    # je zestawami z Shared.ZbrojeGladkieIndeks, a w starej liście według stopni je pomija; tu są dla podpowiedzi.
+    gladkie = []
+    for plik in ("zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_sklep.json", "zbroje_gladkie_unique_sklep.json"):
+        sciezka = ROOT / "swiat/postacie" / plik
+        if sciezka.exists():
+            gladkie += json.loads(sciezka.read_text(encoding="utf-8"))["przedmioty"]
+    for x in gladkie:
+        klasy = x.get("klasy") or [x["klasa"]]
+        linie.append(
+            f"\t\t{{ id = {lua_str(x['id'])}, nazwa = {lua_str(x.get('nazwa_en') or x['nazwa'])}, "
+            f"klasy = {{ {', '.join(lua_str(KLASA_GRY.get(k, k)) for k in klasy)} }}, slot = {lua_str(x['slot'])}, "
+            f"stopien = {lua_str(x.get('stopien') or '')}, poziom = {x.get('poziom', 1)}, cena = {x.get('cena', 0)}, "
+            f"sprzedawany = {'true' if x.get('sprzedawany') else 'false'}, pula = true, gladka = true, "
+            f"baza = {lua_tab(x.get('baza') or {})}, krok = {lua_tab(x.get('krok') or {})} }},")
     linie += ["\t},", "}", ""]
     LUAU.write_text("\n".join(linie), encoding="utf-8")
-    print("ok", LUAU.relative_to(ROOT), len(it), "przedmiotów katalogu +", len(pula), "z puli")
+    print("ok", LUAU.relative_to(ROOT), len(it), "przedmiotów katalogu +", len(pula), "z puli +", len(gladkie), "zbroi gładkich")
     if "--bez-ikon" in sys.argv:   # same dane (bez ponownego przycinania ikon z renderów Blendera)
         return
 

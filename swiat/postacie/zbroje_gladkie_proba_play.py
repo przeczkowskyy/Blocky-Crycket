@@ -8,15 +8,19 @@ widoczne w animacjach walki). Status: propozycja.
 Jedna sesja Play przez próbnik Karola (swiat/test_walki2/testy/sesja_play.py — znacznik próby, prawdziwy zapis gracza
 nietknięty; cudzy Play: czekamy, nie zatrzymujemy). Strój ustawiany atrybutem StrojKotaProba TYLKO u klienta (nie idzie
 do serwera ani do zapisu). Sprawdzamy danymi z gry, nie obrazem:
-  Z1 kontener ReplicatedStorage/ZbrojeKota (45 wzorów, 9 zestawów) i moduł Shared.StrojeKotaSiatki ładuje się u klienta
-  Z2 kot w świecie w każdym z 9 zestawów: 5 przedmiotów w folderze StrojKota, siatki przyspawane do kości
+  Z1 kontener ReplicatedStorage/ZbrojeKota (tyle wzorów i zestawów, ile ma numer w zbroje_gladkie_zasoby.json) i moduł
+     Shared.StrojeKotaSiatki ładuje się u klienta
+  Z2 kot w świecie w każdym z 9 zestawów Unique i legend: 5 przedmiotów w folderze StrojKota, siatki przyspawane do kości
+  Z2b to samo dla zestawów zwykłych i epickich krain (bagno_*, dzungla_*), które są już w grze
   Z3 części ruchome (tag RuchZbroi): spaw RuchZbroi zmienia C0 w czasie (pętla klienta działa)
   Z3b ruch zależny od biegu (skrzydła Smoka, szal Ninja): największy kąt części, gdy kot stoi i gdy się porusza
       (postać gracza wodzona po kole o promieniu 3 studów, potem wraca na miejsce)
   Z4 aktor walki zrobiony ręcznie (Aktorzy.nowy + WlascicielId): dostaje zbroję (atrybut ZbrojaWalki, 5 przedmiotów),
      ma broń, zbroja idzie za kośćmi w klipie ataku, skorupy obrysu schowanych brył ukryte
   Z5 prawdziwa walka w Lesie (Wojownik/Human, Leśny Slime): aktor gracza w zbroi do końca walki, wynik bez błędów
-  Z6 konsola bez błędów StrojeKotaSiatki / KotRasySwiat
+  Z6 konsola bez błędów StrojeKotaSiatki / KotRasySwiat / OknoIndeksu
+  Z7 okno Index, zakładka ITEMS: zestawy zbroi gładkich klasy gracza z ikonami; klik w kafelek zakłada część na kota
+     (atrybut StrojKotaProba), klik w część tego samego slotu ją zastępuje, drugi klik zdejmuje
 Wynik: <wyj>/wynik.json. Kod 0 = wszystko OK, 1 = błąd, 2 = brak warunków.
 """
 import argparse
@@ -34,6 +38,80 @@ import proba_kotow_play as PK  # noqa: E402
 
 ZESTAWY = ("unique_smok", "unique_ninja", "unique_arcykot", "legenda_krol_topieli", "legenda_lowca_ognikow",
            "legenda_arcydruid", "legenda_pancernik", "legenda_jaguar", "legenda_kaplan_zacmienia")
+
+def w_grze():
+    """(liczba wzorów z numerem Roblox, [id zestawów krain w grze]) z rejestru zbroje_gladkie_zasoby.json."""
+    with open(os.path.join(TU, "zbroje_gladkie_zasoby.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    ids = [k for k, v in d.items() if isinstance(v, dict) and v.get("asset")]
+    zest = []
+    for k in ids:
+        z = k.rsplit("_", 1)[0]
+        if z not in zest:
+            zest.append(z)
+    return len(ids), len(zest), [z for z in zest if z.startswith(("bagno_", "dzungla_"))]
+
+
+# okno Index: otwarcie, zakładka ITEMS, kafelki zbroi gładkich, przymiarka kliknięciem
+Z7A = r'''
+local H = game:GetService("HttpService")
+local RS = game:GetService("ReplicatedStorage")
+local lp = game:GetService("Players").LocalPlayer
+lp:SetAttribute("StrojKotaProba", nil)
+local gui = lp.PlayerGui:WaitForChild("OknoIndeksu", 10)
+if not gui then return H:JSONEncode({ brak = "gui" }) end
+if not gui.Enabled then RS.HUDButtonPressed:Fire("Index") task.wait(1) end
+return H:JSONEncode({ otwarte = gui.Enabled, klasa = lp:GetAttribute("Class") })
+'''
+Z7B = r'''
+local H = game:GetService("HttpService")
+local lp = game:GetService("Players").LocalPlayer
+local gui = lp.PlayerGui.OknoIndeksu
+local list = gui.Panel.List
+local w = { zestawy = 0, kafle = 0, zIkona = 0, naKocie = 0, postep = gui.Panel.Progress.Text, stroj = lp:GetAttribute("StrojKotaProba") or "" }
+for _, g in list:GetChildren() do
+	if string.sub(g.Name, 1, 5) == "Grid_" then
+		w.zestawy += 1
+		for _, b in g:GetChildren() do
+			if b:IsA("ImageButton") then
+				w.kafle += 1
+				if b.Picture:FindFirstChildOfClass("ImageLabel") then w.zIkona += 1 end
+				for _, t in b:GetChildren() do
+					if t:IsA("TextLabel") and string.find(t.Text, "ON CAT", 1, true) then w.naKocie += 1 end
+				end
+			end
+		end
+	end
+end
+local g = list:FindFirstChild("Grid___ZESTAW__")
+local cel = g and g:FindFirstChild("Item___ID__")
+w.cel = cel ~= nil
+if cel then
+	list.CanvasPosition = Vector2.new(0, math.max(0, cel.AbsolutePosition.Y - list.AbsolutePosition.Y + list.CanvasPosition.Y - 30))
+	task.wait(0.4)
+end
+w.przewiniecie = math.floor(list.CanvasPosition.Y)
+return H:JSONEncode(w)
+'''
+Z7C = r'''
+local H = game:GetService("HttpService")
+local lp = game:GetService("Players").LocalPlayer
+local t0 = os.clock()
+local w = { stroj = lp:GetAttribute("StrojKotaProba") or "", naKocie = false }
+while os.clock() - t0 < 10 and "__ID__" ~= "" do
+	for _, d in workspace:GetDescendants() do
+		if d:IsA("Model") and d.Name == lp.Name and d:GetAttribute("WlascicielId") == lp.UserId and d:FindFirstChild("Tail", true) then
+			local f = d:FindFirstChild("StrojKota")
+			w.naKocie = f ~= nil and f:FindFirstChild("__ID__") ~= nil
+			break
+		end
+	end
+	if w.naKocie then break end
+	task.wait(0.4)
+end
+w.przewiniecie = math.floor(lp.PlayerGui.OknoIndeksu.Panel.List.CanvasPosition.Y)
+return H:JSONEncode(w)
+'''
 
 Z1 = r'''
 local H = game:GetService("HttpService")
@@ -142,7 +220,7 @@ w.stoi = pomiar(2.5)
 local hrp = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")
 if hrp and #lista > 0 then
 	local start, fi = hrp.CFrame, 0
-	w.biegnie = pomiar(2.5, function(dt)
+	w.biegnie = pomiar(4, function(dt)
 		fi += dt * 14 / 3
 		hrp.CFrame = start + Vector3.new(3 * math.cos(fi) - 3, 0, 3 * math.sin(fi))
 	end)
@@ -259,6 +337,7 @@ def main():
     ap.add_argument("--studio", default=None)
     ap.add_argument("--wyj", default=os.path.join(TU, "wynik", "zbroje_gladkie", "_proba_play"))
     ap.add_argument("--bez-walki", action="store_true")
+    ap.add_argument("--bez-indeksu", action="store_true")
     a = ap.parse_args()
     os.makedirs(a.wyj, exist_ok=True)
     wynik = {"czas": time.strftime("%Y-%m-%d %H:%M:%S"), "punkty": {}}
@@ -288,9 +367,10 @@ def main():
 
     with SesjaPlay(a.studio, timeout=240) as sp:
         js = lambda kod, dm="Client", t=200: json.loads(sp.luau(kod, dm, timeout=t))  # noqa: E731
+        ile_wzorow, ile_zestawow, nowe = w_grze()
         z1 = js(Z1)
-        punkt("Z1", bool(z1.get("kontener") and z1.get("wzory") == 45 and z1.get("require") and z1.get("ma")
-                         and len(z1.get("zestawy") or {}) == 9),
+        punkt("Z1", bool(z1.get("kontener") and z1.get("wzory") == ile_wzorow and z1.get("require") and z1.get("ma")
+                         and len(z1.get("zestawy") or {}) == ile_zestawow),
               "kontener %s, wzorów %s, zestawów %s, moduł ładuje się: %s %s" % (
                   z1.get("kontener"), z1.get("wzory"), len(z1.get("zestawy") or {}), z1.get("require"), z1.get("blad") or ""), z1)
         # bohater próby (tryb TestBohater: bez sesji i zapisu) — kot w świecie i klasa gracza
@@ -324,6 +404,16 @@ def main():
         punkt("Z2", not zle, "kot w świecie (bohater %s): %s" % (bo, "; ".join(
             "%s %s prz./%s siatek/%s ruch." % (k.split("_", 1)[1], v.get("przedmioty"), v.get("siatki"), v.get("ruchome"))
             for k, v in opisy.items())) + ("" if not zle else " — ZŁE: %s" % zle), opisy)
+        zle2, opisy2 = [], {}
+        for zid in nowe:
+            w = js(Z2.replace("__STROJ__", zid + "_zbroja").replace("__PRZEDROSTEK__", zid + "_"), "Client", 60)
+            opisy2[zid] = w
+            if not (w.get("przedmioty") == 5 and w.get("siatki", 0) >= 5 and w.get("bezKosci") == 0):
+                zle2.append(zid)
+        if nowe:
+            punkt("Z2b", not zle2, "zestawy krain na kocie w świecie: %d, %s" % (len(nowe), "; ".join(
+                "%s %s prz./%s siatek" % (k, v.get("przedmioty"), v.get("siatki")) for k, v in opisy2.items()))
+                + ("" if not zle2 else " — ZŁE: %s" % zle2), opisy2)
         dobre_b = all(v.get("czesci", 0) > 0 and (v.get("biegnie") or 0) >= (v.get("stoi") or 0) + 5
                       and (v.get("poBiegu") or 99) <= (v.get("stoi") or 0) + 3 for v in bieg.values()) and len(bieg) == 2
         punkt("Z3b", None if niska_b else dobre_b, "ruch zależny od biegu (największy kąt części, stopnie): " + "; ".join(
@@ -378,13 +468,45 @@ def main():
                           {"aktor": z5, "probnik": {k: v for k, v in w.items() if k not in ("katy", "odBroni")}})
             except Exception as e:  # noqa: BLE001
                 punkt("Z5", False, "wyjątek %s" % str(e)[:300])
+        if nowe and not a.bez_indeksu:
+            try:
+                zest_a, zest_b = nowe[1] if len(nowe) > 1 else nowe[0], nowe[0]
+                id_a, id_b = zest_a + "_helm", zest_b + "_helm"
+                okno = js(Z7A, "Client", 60)
+                sp.klik("OknoIndeksu.Panel.TabItems")
+                time.sleep(1.2)
+                kroki = []
+                for zest, id_ in ((zest_a, id_a), (zest_b, id_b), (zest_b, id_b)):
+                    przed = js(Z7B.replace("__ZESTAW__", zest).replace("__ID__", id_), "Client", 60)
+                    sp.klik("OknoIndeksu.Panel.List.Grid_%s.Item_%s" % (zest, id_))
+                    time.sleep(1.2)
+                    po = js(Z7C.replace("__ID__", id_ if len(kroki) < 2 else ""), "Client", 60)
+                    kroki.append({"klik": id_, "przed": przed, "po": po})
+                koniec = js(Z7B.replace("__ZESTAW__", "-").replace("__ID__", "-"), "Client", 60)
+                sp.luau('local RS = game:GetService("ReplicatedStorage") local g = game:GetService("Players").LocalPlayer.PlayerGui.OknoIndeksu '
+                        'if g.Enabled then RS.HUDButtonPressed:Fire("Index") end return "ok"')
+                k1, k2, k3 = kroki
+                ok7 = (okno.get("otwarte") and k1["przed"].get("zestawy", 0) > 0 and k1["przed"].get("kafle") == k1["przed"].get("zestawy") * 5
+                       and k1["przed"].get("zIkona") == k1["przed"].get("kafle") and k1["przed"].get("cel")
+                       and k1["po"].get("stroj") == id_a and k1["po"].get("naKocie")
+                       and k2["przed"].get("naKocie") == 1 and k2["po"].get("stroj") == id_b and k2["po"].get("naKocie")
+                       and k3["po"].get("stroj") == "" and koniec.get("naKocie") == 0
+                       and k3["po"].get("przewiniecie", 0) > 0)
+                punkt("Z7", bool(ok7), "okno Index (klasa %s): zestawów zbroi gładkich %s, kafelków %s, z ikoną %s, „%s”; klik %s → strój „%s”, "
+                      "na kocie %s; klik %s → „%s”, na kocie %s; drugi klik → „%s”; lista po kliknięciu przewinięta do %s px" % (
+                          okno.get("klasa"), k1["przed"].get("zestawy"), k1["przed"].get("kafle"), k1["przed"].get("zIkona"),
+                          k1["przed"].get("postep"), id_a, k1["po"].get("stroj"), k1["po"].get("naKocie"), id_b,
+                          k2["po"].get("stroj"), k2["po"].get("naKocie"), k3["po"].get("stroj"), k3["po"].get("przewiniecie")),
+                      {"okno": okno, "kroki": kroki, "koniec": koniec})
+            except Exception as e:  # noqa: BLE001
+                punkt("Z7", False, "wyjątek %s" % str(e)[:300])
         sp.luau('game:GetService("Players").LocalPlayer:SetAttribute("StrojKotaProba", nil) return "ok"')
         if rasa0 in ("nil", ""):
             sp.luau(PK.GRACZ + 'g:SetAttribute("Race", nil) return "ok"', "Server")
         kon = sp.konsola()
         tekst = kon if isinstance(kon, str) else json.dumps(kon, ensure_ascii=False)
         linie = [x for x in tekst.replace("\\n", "\n").split("\n")
-                 if ("StrojeKotaSiatki" in x or "KotRasySwiat" in x) and ("rror" in x or "łąd" in x or "bez zbroi" in x or "attempt" in x)]
+                 if ("StrojeKotaSiatki" in x or "KotRasySwiat" in x or "OknoIndeksu" in x) and ("rror" in x or "łąd" in x or "bez zbroi" in x or "attempt" in x)]
         punkt("Z6", not linie, "konsola: %d linii błędów naszych modułów%s" % (len(linie), (" — " + " | ".join(linie[:4])[:600]) if linie else ""), linie[:20])
     zle = [k for k, v in wynik["punkty"].items() if v["ok"] is False]
     log("KONIEC:", "wszystko OK" if not zle else "błędy: %s" % zle)

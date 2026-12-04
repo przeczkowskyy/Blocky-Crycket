@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""ZBROJE GŁADKIE jako przedmioty gry — dwa katalogi w formacie pula_wojownika_sklep.json. Status: propozycja
-(4.12.2026, prośba Pawła: „zbuduj mi te modele w grze wraz z ikonami”), LICZBY ROBOCZE.
+"""ZBROJE GŁADKIE jako przedmioty gry — trzy katalogi w formacie pula_wojownika_sklep.json i dane okna Index.
+Status: propozycja (4.12.2026, prośby Pawła: „zbuduj mi te modele w grze wraz z ikonami”, „każda kraina po kolei
+dodawaj też do indeksu”), LICZBY ROBOCZE.
 
-    python -B swiat/postacie/zbroje_gladkie_sklep.py            # zapisuje oba katalogi i wypisuje podsumowanie
+    python -B swiat/postacie/zbroje_gladkie_sklep.py            # zapisuje katalogi, dane Indexu i wypisuje podsumowanie
 
 - zbroje_gladkie_sklep.json — 6 zestawów legendarnych (Bagno Lv 20, Dżungla Lv 30), 30 części;
 - zbroje_gladkie_unique_sklep.json — 3 zestawy Unique (Lv 30, niesprzedawane), 15 części — osobny katalog jak bronie
-  Unique (bronie_unique_sklep.json): czyta go przymierzalnia, kowal i kuźnia nie.
+  Unique (bronie_unique_sklep.json): czyta go przymierzalnia, kowal i kuźnia nie;
+- zbroje_gladkie_krainy_sklep.json — zestawy zwykłe i epickie krain (Bagno od Lv 11, Dżungla od Lv 21);
+- src/shared/ZbrojeGladkieIndeks.luau — zestawy w oknie Index (OknoIndeksuClient): tylko te, których wszystkie części
+  mają już model w Roblox (zbroje_gladkie_zasoby.json). Statystyki do podpowiedzi bierze tools/indeks_dane.py z katalogów.
 
 Na kocie zbroję rysuje src/shared/StrojeKotaSiatki.luau (wzory w ReplicatedStorage/ZbrojeKota) — pole stroj_kota = id.
 Ikony: assets/processed/ZbrojeIkony/<id>.png, numery Roblox z rejestru zbroje_gladkie_ikony.json.
 
 Liczby robocze (do decyzji ludzi — nie są kanonem): statystyki części = część tego samego slotu ze stopnia krainy
-(sklep_przedmioty.json) × 1,25 dla legendy i × 1,5 (stopień Dżungli) dla Unique; cena legendy = cena stopnia × 2,3.
+(sklep_przedmioty.json) × 1 dla zbroi zwykłej, × 1,15 dla epickiej, × 1,25 dla legendy i × 1,5 (stopień Dżungli) dla
+Unique; cena = cena stopnia × 1 (zwykła), × 1,5 (epicka), × 2,3 (legenda).
 """
 import collections
 import json
@@ -27,13 +32,23 @@ if REPO not in sys.path:
     sys.path.insert(0, REPO)
 KATALOG = os.path.join(TU, "zbroje_gladkie_sklep.json")
 KATALOG_UNIQUE = os.path.join(TU, "zbroje_gladkie_unique_sklep.json")
+KATALOG_KRAINY = os.path.join(TU, "zbroje_gladkie_krainy_sklep.json")
+ZASOBY = os.path.join(TU, "zbroje_gladkie_zasoby.json")
+INDEKS_LUAU = os.path.join(REPO, "src", "shared", "ZbrojeGladkieIndeks.luau")
 SLOT = {"helm": "Helmet", "klata": "Chest", "rekawice": "Gloves", "pas": "Belt", "buty": "Boots"}
 KRAINA = {"legenda_krol_topieli": "bagno", "legenda_lowca_ognikow": "bagno", "legenda_arcydruid": "bagno",
           "legenda_pancernik": "dzungla", "legenda_jaguar": "dzungla", "legenda_kaplan_zacmienia": "dzungla"}
 PULA = {"bagno": "Bagno, Lv 11-20", "dzungla": "Dżungla, Lv 21-30"}
 POZIOM = {"bagno": 20, "dzungla": 30}
+POZIOM_OD = {"bagno": 11, "dzungla": 21}
 NR = {"bagno": 2, "dzungla": 3}
 WAGA = {"wojownik": 1, "zwiadowca": 1, "mag": 1.75}
+KLASA_GRY = {"wojownik": "Warrior", "zwiadowca": "Scout", "mag": "Mage"}
+# rzadkość zestawu (pole „rzadkosc” opisu) -> (nazwa w grze, mnożnik statystyk, mnożnik ceny, poziom ponad początek krainy)
+RZADKOSC = {"zwykly": ("common", 1.0, 1.0, 0), "epicki": ("epic", 1.15, 1.5, 5)}
+KOLEJNOSC = {"common": 0, "epic": 1, "legendary": 2, "unique": 3}
+# angielskie nazwy zestawów legend i Unique (zestawy krain mają pole nazwa_en w opisie)
+SETY_EN = {"unique_smok": "Storm Dragon", "unique_ninja": "Moonshadow", "unique_arcykot": "Cosmic Archcat"}
 # statystyki części stopnia krainy: [bagno, dżungla] (sklep_przedmioty.json; Mag nie ma tam rękawic i butów — jak klasy
 # zbrojne, z Inteligencją w rękawicach)
 STOPIEN = {
@@ -60,49 +75,114 @@ def _ikony_roblox():
     return {k: "rbxassetid://%s" % v["obraz"] for k, v in IK.rejestr().items() if v.get("obraz")}
 
 
-def wpisy():
+def _wspolny_poczatek(nazwy):
+    """Najdłuższy wspólny początek (całe słowa) angielskich nazw części — nazwa zestawu legendy."""
+    slowa = [n.split() for n in nazwy if n]
+    w = []
+    for grupa in zip(*slowa):
+        if len(set(grupa)) != 1:
+            break
+        w.append(grupa[0])
+    return " ".join(w)
+
+
+def zestawy():
+    """[(id zestawu, opis, kraina albo None, rzadkość w grze, mnożnik statystyk, mnożnik ceny, poziom, nazwa EN)]."""
     from swiat.postacie import zbroje_gladkie as ZG
     from swiat.postacie import zbroje_gladkie_ikony as IK
-    ikony = _ikony_roblox()
-    legendy, unique = [], []
-    for zid in IK.ZESTAWY:
+    w = []
+    for zid in IK.zestawy():
         z = ZG.opis_zestawu(zid)
-        klasa, uniq = z["klasa"], z["rzadkosc"] == "unique"
-        kraina = None if uniq else KRAINA[zid]
+        rz = z["rzadkosc"]
+        if rz == "unique":
+            kraina, gra, ms, mc, poziom = None, "unique", 1.5, 0.0, 30
+        elif rz in RZADKOSC:
+            kraina = zid.split("_")[0]
+            gra, ms, mc, dp = RZADKOSC[rz]
+            poziom = POZIOM_OD[kraina] + dp
+        else:
+            kraina, gra, ms, mc = KRAINA[zid], "legendary", 1.25, 2.3
+            poziom = POZIOM[kraina]
+        en = (z.get("nazwa_en") or SETY_EN.get(zid) or _wspolny_poczatek([p.get("nazwa_en") for p in z["przedmioty"]])
+              or z["nazwa"].split(" — ")[0])
+        w.append((zid, z, kraina, gra, ms, mc, poziom, en))
+    return w
+
+
+def wpisy():
+    ikony = _ikony_roblox()
+    legendy, unique, krainy = [], [], []
+    for zid, z, kraina, gra, ms, mc, poziom, _en in zestawy():
+        klasa, uniq = z["klasa"], gra == "unique"
         i = 1 if (uniq or kraina == "dzungla") else 0
-        mnoznik = 1.5 if uniq else 1.25
         nazwa_setu = z["nazwa"].split(" — ")[0]
+        rodzaj = {"unique": "unique", "legendary": "legenda", "epic": "epicka", "common": "zwykła"}[gra]
         for p in z["przedmioty"]:
             slot = SLOT[p["rzecz"]]
             baza, krok, ceny = STOPIEN[(klasa, slot)]
             w = collections.OrderedDict([
                 ("id", p["id"]), ("nazwa", p["nazwa"]),
                 ("opis", "zbroja gładka %s (%s): model z ikony arkusza Pawła, na kocie rysuje ją "
-                         "src/shared/StrojeKotaSiatki.luau" % (nazwa_setu, "unique" if uniq else "legenda")),
+                         "src/shared/StrojeKotaSiatki.luau" % (nazwa_setu, rodzaj)),
                 ("klasa", klasa), ("stopien", kraina), ("nr_stopnia", None if uniq else NR[kraina]), ("slot", slot),
-                ("sprzedawany", not uniq), ("cena", 0 if uniq else int(round(ceny[i] * 2.3 / 50.0)) * 50),
-                ("poziom", 30 if uniq else POZIOM[kraina]), ("podstawowy", False), ("waga", WAGA[klasa]),
-                ("baza", {k: int(round(v[i] * mnoznik)) for k, v in baza.items()}),
+                ("sprzedawany", not uniq), ("cena", 0 if uniq else int(round(ceny[i] * mc / 50.0)) * 50),
+                ("poziom", poziom), ("podstawowy", False), ("waga", WAGA[klasa]),
+                ("baza", {k: int(round(v[i] * ms)) for k, v in baza.items()}),
                 ("krok", {k: v[i] for k, v in krok.items()}),
                 ("kategoria", "Armor"), ("cialo", "kot"), ("klasy", [klasa]), ("czesc_od", None), ("ukrywa", []),
                 ("zestaw", zid), ("czesci", []),
                 ("ikona", "assets/processed/ZbrojeIkony/%s.png" % p["id"]),
                 ("pula", "Unique (wspólna dla wszystkich krain)" if uniq else PULA[kraina]),
                 ("stroj_kota", p["id"]), ("nazwa_en", p.get("nazwa_en")),
-                ("rzadkosc", "unique" if uniq else "legendary"), ("set", nazwa_setu), ("kraina", kraina)])
+                ("rzadkosc", gra), ("set", nazwa_setu), ("kraina", kraina)])
             if p["id"] in ikony:
                 w["ikona_roblox"] = ikony[p["id"]]
-            (unique if uniq else legendy).append(w)
-    return legendy, unique
+            (unique if uniq else legendy if gra == "legendary" else krainy).append(w)
+    return legendy, unique, krainy
+
+
+def _lua(s):
+    return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def indeks_luau():
+    """src/shared/ZbrojeGladkieIndeks.luau: zestawy, których wszystkie części mają model w Roblox."""
+    with open(ZASOBY, encoding="utf-8") as f:
+        zasoby = json.load(f)
+    lista = [x for x in zestawy()
+             if all((zasoby.get(p["id"]) or {}).get("asset") for p in x[1]["przedmioty"])]
+    lista.sort(key=lambda x: ({"bagno": 0, "dzungla": 1}.get(x[2], 2), KOLEJNOSC[x[3]]))     # sortowanie stabilne
+    linie = ["-- WYGENEROWANE przez swiat/postacie/zbroje_gladkie_sklep.py — nie edytuj ręcznie.",
+             "-- Zbroje gładkie (wzory w ReplicatedStorage.ZbrojeKota, ubiera je Shared.StrojeKotaSiatki) w oknie Index:",
+             "-- zestaw po zestawie według krain i rzadkości; ikony w Shared.IkonyPrzedmiotow, statystyki w",
+             "-- Shared.IndeksPrzedmioty. Status: propozycja (Paweł 4.12.2026: „dodawaj też do indeksu”).",
+             "return {", "\tzestawy = {"]
+    for zid, z, kraina, gra, _ms, _mc, poziom, en in lista:
+        linie.append("\t\t{ id = %s, nazwa = %s, klasa = %s, kraina = %s, rzadkosc = %s, poziom = %d, przedmioty = {"
+                     % (_lua(zid), _lua(en), _lua(KLASA_GRY[z["klasa"]]), _lua(kraina or ""), _lua(gra), poziom))
+        for p in z["przedmioty"]:
+            linie.append("\t\t\t{ id = %s, nazwa = %s, slot = %s }," % (_lua(p["id"]), _lua(p.get("nazwa_en") or p["nazwa"]),
+                                                                       _lua(SLOT[p["rzecz"]])))
+        linie.append("\t\t} },")
+    linie += ["\t},", "}", ""]
+    with open(INDEKS_LUAU, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(linie))
+    print("%s: %d zestawów (%s)" % (os.path.basename(INDEKS_LUAU), len(lista),
+                                     ", ".join("%s %d" % (k, sum(1 for x in lista if x[3] == k)) for k in KOLEJNOSC)))
+    for x in lista:
+        print("   %-26s %-9s %-9s %s" % (x[0], x[2] or "-", x[3], x[7]))
 
 
 def zapisz():
-    legendy, unique = wpisy()
+    legendy, unique, krainy = wpisy()
     for plik, lista, opis in (
             (KATALOG, legendy, "Zbroje gładkie legendarne (Bagno Lv 20, Dżungla Lv 30; 6 zestawów z arkuszy Pawła) jako "
                                "przedmioty gry — katalog w formacie pula_wojownika_sklep.json, czytany przez przymierzalnię."),
             (KATALOG_UNIQUE, unique, "Zbroje gładkie Unique (3 zestawy z arkusza Pawła) jako przedmioty gry — osobny "
-                                     "katalog jak bronie_unique_sklep.json: czyta go przymierzalnia, kowal i kuźnia nie.")):
+                                     "katalog jak bronie_unique_sklep.json: czyta go przymierzalnia, kowal i kuźnia nie."),
+            (KATALOG_KRAINY, krainy, "Zbroje gładkie zwykłe i epickie krain (Bagno od Lv 11, Dżungla od Lv 21; zestawy "
+                                     "z arkuszy Pawła) jako przedmioty gry — katalog w formacie pula_wojownika_sklep.json; "
+                                     "czyta go tools/indeks_dane.py (podpowiedzi w oknie Index).")):
         d = collections.OrderedDict([
             ("opis", opis + " WYGENEROWANE przez swiat/postacie/zbroje_gladkie_sklep.py — nie edytować ręcznie. "
                             "Status: propozycja (4.12.2026), LICZBY ROBOCZE."),
@@ -113,6 +193,7 @@ def zapisz():
             f.write("\n")
         print("%s: %d przedmiotów, z ikoną Roblox %d" % (os.path.basename(plik), len(lista),
                                                            sum(1 for p in lista if p.get("ikona_roblox"))))
+    indeks_luau()
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""IKONY ZBROI GŁADKICH (3 Unique i 6 legend — 45 części) — format ikon gry z arkuszy Pawła. Status: propozycja
+"""IKONY ZBROI GŁADKICH (3 Unique, 6 legend i zestawy zwykłe / epickie krain) — format ikon gry z arkuszy Pawła. Status: propozycja
 (4.12.2026, prośba Pawła: „zbuduj mi te modele w grze wraz z ikonami”).
 
 Źródło: pole „ikona” przedmiotu (prostokąt na arkuszu zestawu, swiat/postacie/zbroje_gladkie*.py). Format gry jak ikony
@@ -8,6 +8,8 @@ broni z efektami (bronie_efekty_ikony.py): 512 × 512 RGBA, tło usunięte, sylw
 Inaczej niż przy broni zostają wszystkie duże bryły wycinka (rękawice i buty to pary), a nie tylko największa.
 
     python -B swiat/postacie/zbroje_gladkie_ikony.py buduj     # PNG → assets/processed/ZbrojeIkony/<id>.png + plansza
+    python -B swiat/postacie/zbroje_gladkie_ikony.py buduj bagno_   # tylko zestawy o tym początku id (własna plansza)
+    python -B swiat/postacie/zbroje_gladkie_ikony.py pliki bagno_   # ścieżki PNG bez numeru w rejestrze (do wgrania)
     python -B swiat/postacie/zbroje_gladkie_ikony.py lista     # id → obraz Roblox (z rejestru)
     python -B swiat/postacie/zbroje_gladkie_ikony.py luau      # linie `id = "rbxassetid://…",` do IkonyPrzedmiotow
 
@@ -27,13 +29,21 @@ REJESTR = os.path.join(TU, "zbroje_gladkie_ikony.json")
 PLANSZA = os.path.join(TU, "wynik", "zbroje_gladkie", "_ikony_zbroi.jpg")
 ZESTAWY = ("unique_smok", "unique_ninja", "unique_arcykot", "legenda_krol_topieli", "legenda_lowca_ognikow",
            "legenda_arcydruid", "legenda_pancernik", "legenda_jaguar", "legenda_kaplan_zacmienia")
+SERIE = ("bagno_", "dzungla_")          # zestawy zwykłe i epickie krain: wszystkie zarejestrowane o tym początku id
 
 
-def przedmioty():
-    """[(id przedmiotu, ścieżka arkusza, prostokąt ikony, nazwa)] wszystkich zestawów."""
+def zestawy(poczatek=""):
+    from swiat.postacie import zbroje_gladkie as ZG
+    ZG.opis_zestawu(ZESTAWY[0])          # dołącza moduły serii
+    w = list(ZESTAWY) + [z for z in ZG.ZESTAWY if z.startswith(SERIE) and z not in ZESTAWY]
+    return [z for z in w if z.startswith(poczatek)]
+
+
+def przedmioty(poczatek=""):
+    """[(id przedmiotu, ścieżka arkusza, prostokąt ikony, nazwa)] zestawów (wszystkich albo o danym początku id)."""
     from swiat.postacie import zbroje_gladkie as ZG
     w = []
-    for zid in ZESTAWY:
+    for zid in zestawy(poczatek):
         z = ZG.opis_zestawu(zid)
         for p in z["przedmioty"]:
             w.append((p["id"], os.path.join(ZG.PACZKA, z["arkusz"]), tuple(p["ikona"]), p.get("nazwa", p["id"])))
@@ -87,10 +97,11 @@ def ikona512(arkusz, prostokat):
     return out
 
 
-def buduj():
+def buduj(poczatek=""):
     from PIL import Image
     os.makedirs(FOLDER, exist_ok=True)
-    prz = przedmioty()
+    prz = przedmioty(poczatek)
+    plansza = PLANSZA if not poczatek else PLANSZA.replace(".jpg", "_" + poczatek.strip("_") + ".jpg")
     K = 150
     kol = 5
     pl = Image.new("RGB", (kol * K, ((len(prz) + kol - 1) // kol) * K), (58, 52, 70))
@@ -99,9 +110,9 @@ def buduj():
         im.save(os.path.join(FOLDER, id_ + ".png"))
         m = im.resize((K - 10, K - 10), Image.LANCZOS)
         pl.paste(m, ((i % kol) * K + 5, (i // kol) * K + 5), m)
-    pl.save(PLANSZA, quality=88)
+    pl.save(plansza, quality=88)
     print("ikony: %d → %s" % (len(prz), os.path.relpath(FOLDER, REPO)))
-    print("plansza:", PLANSZA)
+    print("plansza:", plansza)
 
 
 def rejestr():
@@ -113,11 +124,17 @@ def rejestr():
 
 def main(argv):
     polecenie = argv[1] if len(argv) > 1 else ""
+    poczatek = argv[2] if len(argv) > 2 else ""
     if polecenie == "buduj":
-        buduj()
+        buduj(poczatek)
+    elif polecenie == "pliki":
+        r = rejestr()
+        for id_, _a, _p, _n in przedmioty(poczatek):
+            if not (r.get(id_) or {}).get("obraz"):
+                print(os.path.join(FOLDER, id_ + ".png"))
     elif polecenie in ("lista", "luau"):
         r = rejestr()
-        for id_, _a, _p, nazwa in przedmioty():
+        for id_, _a, _p, nazwa in przedmioty(poczatek):
             nr = (r.get(id_) or {}).get("obraz")
             if polecenie == "lista":
                 print("%-34s %s" % (id_, nr or "brak"))

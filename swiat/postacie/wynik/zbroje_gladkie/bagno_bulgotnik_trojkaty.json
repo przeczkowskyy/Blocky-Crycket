@@ -1,0 +1,21 @@
+{
+ "bagno_bulgotnik_helm": {
+  "Helm": 2924
+ },
+ "bagno_bulgotnik_klata": {
+  "Szata": 2344,
+  "Szata_Dol": 768,
+  "Rekaw": 600,
+  "Rekaw_Gora": 504
+ },
+ "bagno_bulgotnik_rekawice": {
+  "Rekawica": 1060
+ },
+ "bagno_bulgotnik_pas": {
+  "Pas": 1606
+ },
+ "bagno_bulgotnik_buty": {
+  "But_Golen": 1020,
+  "But_Stopa": 640
+ }
+}

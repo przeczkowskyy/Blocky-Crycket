@@ -1,0 +1,18 @@
+{
+ "bagno_szperacz_helm": {
+  "Helm": 4120
+ },
+ "bagno_szperacz_klata": {
+  "Klata": 2800
+ },
+ "bagno_szperacz_rekawice": {
+  "Rekawica": 792
+ },
+ "bagno_szperacz_pas": {
+  "Pas": 1184
+ },
+ "bagno_szperacz_buty": {
+  "But_Golen": 832,
+  "But_Stopa": 704
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "bagno_zarodnikarz_helm": {
+  "Helm": 2408
+ },
+ "bagno_zarodnikarz_klata": {
+  "Szata": 2392,
+  "Szata_Dol": 768,
+  "Rekaw": 600,
+  "Rekaw_Gora": 504
+ },
+ "bagno_zarodnikarz_rekawice": {
+  "Rekawica": 720
+ },
+ "bagno_zarodnikarz_pas": {
+  "Pas": 1750
+ },
+ "bagno_zarodnikarz_buty": {
+  "But_Stopa": 740
+ }
+}

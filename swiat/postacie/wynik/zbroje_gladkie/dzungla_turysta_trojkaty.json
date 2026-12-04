@@ -1,0 +1,19 @@
+{
+ "dzungla_turysta_helm": {
+  "Helm": 3216
+ },
+ "dzungla_turysta_klata": {
+  "Klata": 2276,
+  "Rekaw_Gora": 504
+ },
+ "dzungla_turysta_rekawice": {
+  "Rekawica": 904
+ },
+ "dzungla_turysta_pas": {
+  "Pas": 1336
+ },
+ "dzungla_turysta_buty": {
+  "But_Golen": 720,
+  "But_Stopa": 856
+ }
+}

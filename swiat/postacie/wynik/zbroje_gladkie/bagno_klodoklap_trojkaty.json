@@ -1,0 +1,19 @@
+{
+ "bagno_klodoklap_helm": {
+  "Helm": 4304
+ },
+ "bagno_klodoklap_klata": {
+  "Klata": 2720,
+  "Naramiennik": 780
+ },
+ "bagno_klodoklap_rekawice": {
+  "Rekawica": 920
+ },
+ "bagno_klodoklap_pas": {
+  "Pas": 1308
+ },
+ "bagno_klodoklap_buty": {
+  "But_Golen": 840,
+  "But_Stopa": 1314
+ }
+}

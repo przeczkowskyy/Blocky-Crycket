@@ -1,0 +1,2804 @@
+{
+ "opis": "Zbroje gładkie zwykłe i epickie krain (Bagno od Lv 11, Dżungla od Lv 21; zestawy z arkuszy Pawła) jako przedmioty gry — katalog w formacie pula_wojownika_sklep.json; czyta go tools/indeks_dane.py (podpowiedzi w oknie Index). WYGENEROWANE przez swiat/postacie/zbroje_gladkie_sklep.py — nie edytować ręcznie. Status: propozycja (4.12.2026), LICZBY ROBOCZE.",
+ "status": "propozycja",
+ "wersja": 1,
+ "modul_strojow": "src/shared/StrojeKotaSiatki.luau",
+ "kontener": "ReplicatedStorage/ZbrojeKota",
+ "przedmioty": [
+  {
+   "id": "bagno_flisak_helm",
+   "nazwa": "Słomkowy Kapelusz Flisaka",
+   "opis": "zbroja gładka Flisak (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 450,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 4,
+    "Constitution": 4
+   },
+   "krok": {
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_flisak",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_flisak_helm.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_flisak_helm",
+   "nazwa_en": "Raftsman's Straw Hat",
+   "rzadkosc": "common",
+   "set": "Flisak",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://91343258338430"
+  },
+  {
+   "id": "bagno_flisak_klata",
+   "nazwa": "Kamizelka Ratunkowa z Korków",
+   "opis": "zbroja gładka Flisak (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 800,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 8
+   },
+   "krok": {
+    "pancerz": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_flisak",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_flisak_klata.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_flisak_klata",
+   "nazwa_en": "Cork Life Vest",
+   "rzadkosc": "common",
+   "set": "Flisak",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://135030550968158"
+  },
+  {
+   "id": "bagno_flisak_rekawice",
+   "nazwa": "Rękawice z Dętki",
+   "opis": "zbroja gładka Flisak (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 6
+   },
+   "krok": {
+    "Strength": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_flisak",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_flisak_rekawice.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_flisak_rekawice",
+   "nazwa_en": "Inner Tube Gloves",
+   "rzadkosc": "common",
+   "set": "Flisak",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://83747432215576"
+  },
+  {
+   "id": "bagno_flisak_pas",
+   "nazwa": "Pas z Liny Cumowniczej",
+   "opis": "zbroja gładka Flisak (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 4
+   },
+   "krok": {
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_flisak",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_flisak_pas.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_flisak_pas",
+   "nazwa_en": "Mooring Rope Belt",
+   "rzadkosc": "common",
+   "set": "Flisak",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://121897707901671"
+  },
+  {
+   "id": "bagno_flisak_buty",
+   "nazwa": "Kalosze z Kotwiczką",
+   "opis": "zbroja gładka Flisak (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 6
+   },
+   "krok": {
+    "Dexterity": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_flisak",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_flisak_buty.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_flisak_buty",
+   "nazwa_en": "Anchor Wellies",
+   "rzadkosc": "common",
+   "set": "Flisak",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://82045077243975"
+  },
+  {
+   "id": "bagno_muchomor_helm",
+   "nazwa": "Hełm z Kapelusza Muchomora",
+   "opis": "zbroja gładka Rycerz Muchomor (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 450,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 4,
+    "Constitution": 4
+   },
+   "krok": {
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_muchomor",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_muchomor_helm.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_muchomor_helm",
+   "nazwa_en": "Toadstool Cap Helm",
+   "rzadkosc": "common",
+   "set": "Rycerz Muchomor",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://101700848752357"
+  },
+  {
+   "id": "bagno_muchomor_klata",
+   "nazwa": "Kirys z Huby",
+   "opis": "zbroja gładka Rycerz Muchomor (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 800,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 8
+   },
+   "krok": {
+    "pancerz": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_muchomor",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_muchomor_klata.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_muchomor_klata",
+   "nazwa_en": "Bracket Fungus Cuirass",
+   "rzadkosc": "common",
+   "set": "Rycerz Muchomor",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://131675399159364"
+  },
+  {
+   "id": "bagno_muchomor_rekawice",
+   "nazwa": "Rękawice z Kory",
+   "opis": "zbroja gładka Rycerz Muchomor (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 6
+   },
+   "krok": {
+    "Strength": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_muchomor",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_muchomor_rekawice.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_muchomor_rekawice",
+   "nazwa_en": "Bark Gloves",
+   "rzadkosc": "common",
+   "set": "Rycerz Muchomor",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://107265675492826"
+  },
+  {
+   "id": "bagno_muchomor_pas",
+   "nazwa": "Pas z Koszyczkiem Kurek",
+   "opis": "zbroja gładka Rycerz Muchomor (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 4
+   },
+   "krok": {
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_muchomor",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_muchomor_pas.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_muchomor_pas",
+   "nazwa_en": "Chanterelle Basket Belt",
+   "rzadkosc": "common",
+   "set": "Rycerz Muchomor",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://113924509872437"
+  },
+  {
+   "id": "bagno_muchomor_buty",
+   "nazwa": "Buty z Purchawkami",
+   "opis": "zbroja gładka Rycerz Muchomor (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 6
+   },
+   "krok": {
+    "Dexterity": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_muchomor",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_muchomor_buty.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_muchomor_buty",
+   "nazwa_en": "Puffball Boots",
+   "rzadkosc": "common",
+   "set": "Rycerz Muchomor",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://127612155752929"
+  },
+  {
+   "id": "bagno_komarnik_helm",
+   "nazwa": "Hełm z Moskitierą",
+   "opis": "zbroja gładka Komarnik (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 450,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 4,
+    "Constitution": 4
+   },
+   "krok": {
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_komarnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_komarnik_helm.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_komarnik_helm",
+   "nazwa_en": "Mosquito Net Helm",
+   "rzadkosc": "common",
+   "set": "Komarnik",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://95738707845816"
+  },
+  {
+   "id": "bagno_komarnik_klata",
+   "nazwa": "Napierśnik z Packą na Muchy",
+   "opis": "zbroja gładka Komarnik (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 800,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 8
+   },
+   "krok": {
+    "pancerz": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_komarnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_komarnik_klata.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_komarnik_klata",
+   "nazwa_en": "Flyswatter Breastplate",
+   "rzadkosc": "common",
+   "set": "Komarnik",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://99791817114980"
+  },
+  {
+   "id": "bagno_komarnik_rekawice",
+   "nazwa": "Rękawice z Siatki",
+   "opis": "zbroja gładka Komarnik (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 6
+   },
+   "krok": {
+    "Strength": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_komarnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_komarnik_rekawice.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_komarnik_rekawice",
+   "nazwa_en": "Mesh Gloves",
+   "rzadkosc": "common",
+   "set": "Komarnik",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://99786895394534"
+  },
+  {
+   "id": "bagno_komarnik_pas",
+   "nazwa": "Pas ze Słoikiem Świetlików",
+   "opis": "zbroja gładka Komarnik (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 4
+   },
+   "krok": {
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_komarnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_komarnik_pas.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_komarnik_pas",
+   "nazwa_en": "Firefly Jar Belt",
+   "rzadkosc": "common",
+   "set": "Komarnik",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://130949778202729"
+  },
+  {
+   "id": "bagno_komarnik_buty",
+   "nazwa": "Buty z Ważkami",
+   "opis": "zbroja gładka Komarnik (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 6
+   },
+   "krok": {
+    "Dexterity": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_komarnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_komarnik_buty.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_komarnik_buty",
+   "nazwa_en": "Dragonfly Boots",
+   "rzadkosc": "common",
+   "set": "Komarnik",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://75693777419064"
+  },
+  {
+   "id": "bagno_klodoklap_helm",
+   "nazwa": "Hełm z Czaszki Kłodokłapa",
+   "opis": "zbroja gładka Pancerz Kłodokłapa (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 700,
+   "poziom": 16,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 5,
+    "Constitution": 5
+   },
+   "krok": {
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_klodoklap",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_klodoklap_helm.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_klodoklap_helm",
+   "nazwa_en": "Logjaw Skull Helm",
+   "rzadkosc": "epic",
+   "set": "Pancerz Kłodokłapa",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://76726209650487"
+  },
+  {
+   "id": "bagno_klodoklap_klata",
+   "nazwa": "Zbroja z Kory i Łusek",
+   "opis": "zbroja gładka Pancerz Kłodokłapa (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 16,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 9
+   },
+   "krok": {
+    "pancerz": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_klodoklap",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_klodoklap_klata.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_klodoklap_klata",
+   "nazwa_en": "Bark and Scale Armor",
+   "rzadkosc": "epic",
+   "set": "Pancerz Kłodokłapa",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://97276574874827"
+  },
+  {
+   "id": "bagno_klodoklap_rekawice",
+   "nazwa": "Rękawice-Paszcze",
+   "opis": "zbroja gładka Pancerz Kłodokłapa (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 16,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 7
+   },
+   "krok": {
+    "Strength": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_klodoklap",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_klodoklap_rekawice.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_klodoklap_rekawice",
+   "nazwa_en": "Jaw Gauntlets",
+   "rzadkosc": "epic",
+   "set": "Pancerz Kłodokłapa",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://92458988052658"
+  },
+  {
+   "id": "bagno_klodoklap_pas",
+   "nazwa": "Pas z Zębów",
+   "opis": "zbroja gładka Pancerz Kłodokłapa (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 16,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 5
+   },
+   "krok": {
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_klodoklap",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_klodoklap_pas.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_klodoklap_pas",
+   "nazwa_en": "Tooth Belt",
+   "rzadkosc": "epic",
+   "set": "Pancerz Kłodokłapa",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://71281592054101"
+  },
+  {
+   "id": "bagno_klodoklap_buty",
+   "nazwa": "Buty z Pazurami",
+   "opis": "zbroja gładka Pancerz Kłodokłapa (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 16,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 7
+   },
+   "krok": {
+    "Dexterity": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_klodoklap",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_klodoklap_buty.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_klodoklap_buty",
+   "nazwa_en": "Clawed Boots",
+   "rzadkosc": "epic",
+   "set": "Pancerz Kłodokłapa",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://71362648514608"
+  },
+  {
+   "id": "bagno_szperacz_helm",
+   "nazwa": "Kaptur z Sieci Rybackiej",
+   "opis": "zbroja gładka Szperacz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 450,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 4,
+    "Dexterity": 6
+   },
+   "krok": {
+    "Luck": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_szperacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_szperacz_helm.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_szperacz_helm",
+   "nazwa_en": "Fishing Net Hood",
+   "rzadkosc": "common",
+   "set": "Szperacz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://126103538732264"
+  },
+  {
+   "id": "bagno_szperacz_klata",
+   "nazwa": "Kurtka z Worka Jutowego",
+   "opis": "zbroja gładka Szperacz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 800,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 8
+   },
+   "krok": {
+    "pancerz": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_szperacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_szperacz_klata.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_szperacz_klata",
+   "nazwa_en": "Burlap Sack Jacket",
+   "rzadkosc": "common",
+   "set": "Szperacz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://135707031331427"
+  },
+  {
+   "id": "bagno_szperacz_rekawice",
+   "nazwa": "Rękawice Wędkarskie bez Palców",
+   "opis": "zbroja gładka Szperacz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 6
+   },
+   "krok": {
+    "Strength": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_szperacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_szperacz_rekawice.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_szperacz_rekawice",
+   "nazwa_en": "Fingerless Fishing Gloves",
+   "rzadkosc": "common",
+   "set": "Szperacz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://82864485117761"
+  },
+  {
+   "id": "bagno_szperacz_pas",
+   "nazwa": "Pas z Pływakami",
+   "opis": "zbroja gładka Szperacz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 4
+   },
+   "krok": {
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_szperacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_szperacz_pas.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_szperacz_pas",
+   "nazwa_en": "Bobber Belt",
+   "rzadkosc": "common",
+   "set": "Szperacz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://117962357413172"
+  },
+  {
+   "id": "bagno_szperacz_buty",
+   "nazwa": "Kalosze z Dziurą",
+   "opis": "zbroja gładka Szperacz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 6
+   },
+   "krok": {
+    "Dexterity": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_szperacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_szperacz_buty.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_szperacz_buty",
+   "nazwa_en": "Leaky Wellies",
+   "rzadkosc": "common",
+   "set": "Szperacz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://132157539496472"
+  },
+  {
+   "id": "bagno_trzcinowy_helm",
+   "nazwa": "Kapelusz z Trzciny",
+   "opis": "zbroja gładka Trzcinowy Włóczęga (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 450,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 4,
+    "Dexterity": 6
+   },
+   "krok": {
+    "Luck": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_trzcinowy",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_trzcinowy_helm.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_trzcinowy_helm",
+   "nazwa_en": "Reed Hat",
+   "rzadkosc": "common",
+   "set": "Trzcinowy Włóczęga",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://120365488152583"
+  },
+  {
+   "id": "bagno_trzcinowy_klata",
+   "nazwa": "Kamizelka z Pałki Wodnej",
+   "opis": "zbroja gładka Trzcinowy Włóczęga (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 800,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 8
+   },
+   "krok": {
+    "pancerz": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_trzcinowy",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_trzcinowy_klata.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_trzcinowy_klata",
+   "nazwa_en": "Cattail Vest",
+   "rzadkosc": "common",
+   "set": "Trzcinowy Włóczęga",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://140336626871471"
+  },
+  {
+   "id": "bagno_trzcinowy_rekawice",
+   "nazwa": "Rękawice z Sitowia",
+   "opis": "zbroja gładka Trzcinowy Włóczęga (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 6
+   },
+   "krok": {
+    "Strength": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_trzcinowy",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_trzcinowy_rekawice.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_trzcinowy_rekawice",
+   "nazwa_en": "Bulrush Gloves",
+   "rzadkosc": "common",
+   "set": "Trzcinowy Włóczęga",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://92055063481743"
+  },
+  {
+   "id": "bagno_trzcinowy_pas",
+   "nazwa": "Pas z Pałek",
+   "opis": "zbroja gładka Trzcinowy Włóczęga (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 4
+   },
+   "krok": {
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_trzcinowy",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_trzcinowy_pas.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_trzcinowy_pas",
+   "nazwa_en": "Cattail Belt",
+   "rzadkosc": "common",
+   "set": "Trzcinowy Włóczęga",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://100575100494306"
+  },
+  {
+   "id": "bagno_trzcinowy_buty",
+   "nazwa": "Łapcie z Sitowia",
+   "opis": "zbroja gładka Trzcinowy Włóczęga (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 6
+   },
+   "krok": {
+    "Dexterity": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_trzcinowy",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_trzcinowy_buty.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_trzcinowy_buty",
+   "nazwa_en": "Bulrush Slippers",
+   "rzadkosc": "common",
+   "set": "Trzcinowy Włóczęga",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://117949149807196"
+  },
+  {
+   "id": "bagno_lowca_wazek_helm",
+   "nazwa": "Gogle Ważki",
+   "opis": "zbroja gładka Łowca Ważek (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 450,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 4,
+    "Dexterity": 6
+   },
+   "krok": {
+    "Luck": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_lowca_wazek",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_lowca_wazek_helm.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_lowca_wazek_helm",
+   "nazwa_en": "Dragonfly Goggles",
+   "rzadkosc": "common",
+   "set": "Łowca Ważek",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://79605863027501"
+  },
+  {
+   "id": "bagno_lowca_wazek_klata",
+   "nazwa": "Kurtka ze Skrzydełkami",
+   "opis": "zbroja gładka Łowca Ważek (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 800,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 8
+   },
+   "krok": {
+    "pancerz": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_lowca_wazek",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_lowca_wazek_klata.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_lowca_wazek_klata",
+   "nazwa_en": "Winged Jacket",
+   "rzadkosc": "common",
+   "set": "Łowca Ważek",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://81501179213054"
+  },
+  {
+   "id": "bagno_lowca_wazek_rekawice",
+   "nazwa": "Rękawice Łapacza",
+   "opis": "zbroja gładka Łowca Ważek (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 6
+   },
+   "krok": {
+    "Strength": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_lowca_wazek",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_lowca_wazek_rekawice.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_lowca_wazek_rekawice",
+   "nazwa_en": "Catcher's Gloves",
+   "rzadkosc": "common",
+   "set": "Łowca Ważek",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://88230221536836"
+  },
+  {
+   "id": "bagno_lowca_wazek_pas",
+   "nazwa": "Pas z Siateczką",
+   "opis": "zbroja gładka Łowca Ważek (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 4
+   },
+   "krok": {
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_lowca_wazek",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_lowca_wazek_pas.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_lowca_wazek_pas",
+   "nazwa_en": "Bug Net Belt",
+   "rzadkosc": "common",
+   "set": "Łowca Ważek",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://90429595457394"
+  },
+  {
+   "id": "bagno_lowca_wazek_buty",
+   "nazwa": "Buty Skoczka",
+   "opis": "zbroja gładka Łowca Ważek (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 6
+   },
+   "krok": {
+    "Dexterity": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_lowca_wazek",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_lowca_wazek_buty.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_lowca_wazek_buty",
+   "nazwa_en": "Hopper Boots",
+   "rzadkosc": "common",
+   "set": "Łowca Ważek",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://74298641240641"
+  },
+  {
+   "id": "bagno_rechotek_helm",
+   "nazwa": "Żabi Kaptur z Oczkami",
+   "opis": "zbroja gładka Strój Rechotka (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 700,
+   "poziom": 16,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 5,
+    "Dexterity": 7
+   },
+   "krok": {
+    "Luck": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_rechotek",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_rechotek_helm.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_rechotek_helm",
+   "nazwa_en": "Froggy Hood",
+   "rzadkosc": "epic",
+   "set": "Strój Rechotka",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://114532655761655"
+  },
+  {
+   "id": "bagno_rechotek_klata",
+   "nazwa": "Kamizelka z Liści Grzybieni",
+   "opis": "zbroja gładka Strój Rechotka (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 16,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 9
+   },
+   "krok": {
+    "pancerz": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_rechotek",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_rechotek_klata.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_rechotek_klata",
+   "nazwa_en": "Lily Pad Vest",
+   "rzadkosc": "epic",
+   "set": "Strój Rechotka",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://111152401336049"
+  },
+  {
+   "id": "bagno_rechotek_rekawice",
+   "nazwa": "Płetwiaste Rękawice z Przyssawkami",
+   "opis": "zbroja gładka Strój Rechotka (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 16,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 7
+   },
+   "krok": {
+    "Strength": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_rechotek",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_rechotek_rekawice.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_rechotek_rekawice",
+   "nazwa_en": "Webbed Sucker Gloves",
+   "rzadkosc": "epic",
+   "set": "Strój Rechotka",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://128013016278023"
+  },
+  {
+   "id": "bagno_rechotek_pas",
+   "nazwa": "Pas z Muszelek",
+   "opis": "zbroja gładka Strój Rechotka (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 16,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 5
+   },
+   "krok": {
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_rechotek",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_rechotek_pas.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_rechotek_pas",
+   "nazwa_en": "Seashell Belt",
+   "rzadkosc": "epic",
+   "set": "Strój Rechotka",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://130392598404618"
+  },
+  {
+   "id": "bagno_rechotek_buty",
+   "nazwa": "Płetwiaste Buty",
+   "opis": "zbroja gładka Strój Rechotka (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 16,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 7
+   },
+   "krok": {
+    "Dexterity": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_rechotek",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_rechotek_buty.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_rechotek_buty",
+   "nazwa_en": "Flipper Boots",
+   "rzadkosc": "epic",
+   "set": "Strój Rechotka",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://103949373588579"
+  },
+  {
+   "id": "bagno_wedkarz_helm",
+   "nazwa": "Kapelusz z Przynętami",
+   "opis": "zbroja gładka Czarodziej Wędkarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 650,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 4,
+    "Intelligence": 6
+   },
+   "krok": {
+    "Constitution": 2,
+    "Intelligence": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_wedkarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_wedkarz_helm.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_wedkarz_helm",
+   "nazwa_en": "Lure Hat",
+   "rzadkosc": "common",
+   "set": "Czarodziej Wędkarz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://102342970343002"
+  },
+  {
+   "id": "bagno_wedkarz_klata",
+   "nazwa": "Kamizelka Wędkarska w Gwiazdki",
+   "opis": "zbroja gładka Czarodziej Wędkarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1000,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 10,
+    "Constitution": 4
+   },
+   "krok": {
+    "pancerz": 4,
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_wedkarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_wedkarz_klata.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_wedkarz_klata",
+   "nazwa_en": "Starry Fishing Vest",
+   "rzadkosc": "common",
+   "set": "Czarodziej Wędkarz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://72520088840866"
+  },
+  {
+   "id": "bagno_wedkarz_rekawice",
+   "nazwa": "Rękawice z Haczykami",
+   "opis": "zbroja gładka Czarodziej Wędkarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 6
+   },
+   "krok": {
+    "Intelligence": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_wedkarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_wedkarz_rekawice.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_wedkarz_rekawice",
+   "nazwa_en": "Hooked Paw Gloves",
+   "rzadkosc": "common",
+   "set": "Czarodziej Wędkarz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://132710970594078"
+  },
+  {
+   "id": "bagno_wedkarz_pas",
+   "nazwa": "Pas z Pudełkiem Haczyków",
+   "opis": "zbroja gładka Czarodziej Wędkarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 550,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 4,
+    "Strength": 4
+   },
+   "krok": {
+    "Constitution": 2,
+    "Strength": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_wedkarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_wedkarz_pas.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_wedkarz_pas",
+   "nazwa_en": "Tackle Box Belt",
+   "rzadkosc": "common",
+   "set": "Czarodziej Wędkarz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://101831831184814"
+  },
+  {
+   "id": "bagno_wedkarz_buty",
+   "nazwa": "Kalosze w Gwiazdki",
+   "opis": "zbroja gładka Czarodziej Wędkarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 6
+   },
+   "krok": {
+    "Dexterity": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_wedkarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_wedkarz_buty.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_wedkarz_buty",
+   "nazwa_en": "Starry Wellies",
+   "rzadkosc": "common",
+   "set": "Czarodziej Wędkarz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://138781980236330"
+  },
+  {
+   "id": "bagno_zarodnikarz_helm",
+   "nazwa": "Kapelusz Kania",
+   "opis": "zbroja gładka Zarodnikarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 650,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 4,
+    "Intelligence": 6
+   },
+   "krok": {
+    "Constitution": 2,
+    "Intelligence": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_zarodnikarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_zarodnikarz_helm.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_zarodnikarz_helm",
+   "nazwa_en": "Parasol Mushroom Hat",
+   "rzadkosc": "common",
+   "set": "Zarodnikarz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://84893620411756"
+  },
+  {
+   "id": "bagno_zarodnikarz_klata",
+   "nazwa": "Szata z Mchu",
+   "opis": "zbroja gładka Zarodnikarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1000,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 10,
+    "Constitution": 4
+   },
+   "krok": {
+    "pancerz": 4,
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_zarodnikarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_zarodnikarz_klata.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_zarodnikarz_klata",
+   "nazwa_en": "Moss Robe",
+   "rzadkosc": "common",
+   "set": "Zarodnikarz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://107600578205304"
+  },
+  {
+   "id": "bagno_zarodnikarz_rekawice",
+   "nazwa": "Rękawiczki z Grzybni",
+   "opis": "zbroja gładka Zarodnikarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 6
+   },
+   "krok": {
+    "Intelligence": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_zarodnikarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_zarodnikarz_rekawice.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_zarodnikarz_rekawice",
+   "nazwa_en": "Mycelium Gloves",
+   "rzadkosc": "common",
+   "set": "Zarodnikarz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://100597416744007"
+  },
+  {
+   "id": "bagno_zarodnikarz_pas",
+   "nazwa": "Pas z Fiolkami Zarodników",
+   "opis": "zbroja gładka Zarodnikarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 550,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 4,
+    "Strength": 4
+   },
+   "krok": {
+    "Constitution": 2,
+    "Strength": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_zarodnikarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_zarodnikarz_pas.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_zarodnikarz_pas",
+   "nazwa_en": "Spore Vial Belt",
+   "rzadkosc": "common",
+   "set": "Zarodnikarz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://71433547657928"
+  },
+  {
+   "id": "bagno_zarodnikarz_buty",
+   "nazwa": "Pantofle z Purchawek",
+   "opis": "zbroja gładka Zarodnikarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 6
+   },
+   "krok": {
+    "Dexterity": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_zarodnikarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_zarodnikarz_buty.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_zarodnikarz_buty",
+   "nazwa_en": "Puffball Slippers",
+   "rzadkosc": "common",
+   "set": "Zarodnikarz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://71734864300085"
+  },
+  {
+   "id": "bagno_swietlikarz_helm",
+   "nazwa": "Szlafmyca z Latarenką",
+   "opis": "zbroja gładka Świetlikarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 650,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 4,
+    "Intelligence": 6
+   },
+   "krok": {
+    "Constitution": 2,
+    "Intelligence": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_swietlikarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_swietlikarz_helm.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_swietlikarz_helm",
+   "nazwa_en": "Lantern Nightcap",
+   "rzadkosc": "common",
+   "set": "Świetlikarz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://116616552121403"
+  },
+  {
+   "id": "bagno_swietlikarz_klata",
+   "nazwa": "Peleryna Nocnego Łowcy",
+   "opis": "zbroja gładka Świetlikarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1000,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 10,
+    "Constitution": 4
+   },
+   "krok": {
+    "pancerz": 4,
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_swietlikarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_swietlikarz_klata.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_swietlikarz_klata",
+   "nazwa_en": "Night Hunter's Cape",
+   "rzadkosc": "common",
+   "set": "Świetlikarz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://126566795073411"
+  },
+  {
+   "id": "bagno_swietlikarz_rekawice",
+   "nazwa": "Mitenki z Siatki",
+   "opis": "zbroja gładka Świetlikarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 6
+   },
+   "krok": {
+    "Intelligence": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_swietlikarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_swietlikarz_rekawice.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_swietlikarz_rekawice",
+   "nazwa_en": "Mesh Mitts",
+   "rzadkosc": "common",
+   "set": "Świetlikarz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://120177393542969"
+  },
+  {
+   "id": "bagno_swietlikarz_pas",
+   "nazwa": "Pas ze Słoikiem Świetlików",
+   "opis": "zbroja gładka Świetlikarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 550,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 4,
+    "Strength": 4
+   },
+   "krok": {
+    "Constitution": 2,
+    "Strength": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_swietlikarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_swietlikarz_pas.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_swietlikarz_pas",
+   "nazwa_en": "Glowworm Jar Belt",
+   "rzadkosc": "common",
+   "set": "Świetlikarz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://85159553056319"
+  },
+  {
+   "id": "bagno_swietlikarz_buty",
+   "nazwa": "Filcowe Buty z Dzwoneczkiem",
+   "opis": "zbroja gładka Świetlikarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 6
+   },
+   "krok": {
+    "Dexterity": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_swietlikarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_swietlikarz_buty.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_swietlikarz_buty",
+   "nazwa_en": "Felt Boots with Bells",
+   "rzadkosc": "common",
+   "set": "Świetlikarz",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://137179678977161"
+  },
+  {
+   "id": "bagno_bulgotnik_helm",
+   "nazwa": "Kapelusz z Bąblami",
+   "opis": "zbroja gładka Szaty Bulgotnika (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1000,
+   "poziom": 16,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 5,
+    "Intelligence": 7
+   },
+   "krok": {
+    "Constitution": 2,
+    "Intelligence": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_bulgotnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_bulgotnik_helm.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_bulgotnik_helm",
+   "nazwa_en": "Bubbling Hat",
+   "rzadkosc": "epic",
+   "set": "Szaty Bulgotnika",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://93890558246192"
+  },
+  {
+   "id": "bagno_bulgotnik_klata",
+   "nazwa": "Szata w Bąble",
+   "opis": "zbroja gładka Szaty Bulgotnika (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1500,
+   "poziom": 16,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 12,
+    "Constitution": 5
+   },
+   "krok": {
+    "pancerz": 4,
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_bulgotnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_bulgotnik_klata.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_bulgotnik_klata",
+   "nazwa_en": "Bubble Robe",
+   "rzadkosc": "epic",
+   "set": "Szaty Bulgotnika",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://73383155563669"
+  },
+  {
+   "id": "bagno_bulgotnik_rekawice",
+   "nazwa": "Rękawice Bulgotnika",
+   "opis": "zbroja gładka Szaty Bulgotnika (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 16,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 7
+   },
+   "krok": {
+    "Intelligence": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_bulgotnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_bulgotnik_rekawice.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_bulgotnik_rekawice",
+   "nazwa_en": "Bubbler's Gloves",
+   "rzadkosc": "epic",
+   "set": "Szaty Bulgotnika",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://94520277129033"
+  },
+  {
+   "id": "bagno_bulgotnik_pas",
+   "nazwa": "Pas z Bulgoczącym Słojem",
+   "opis": "zbroja gładka Szaty Bulgotnika (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 800,
+   "poziom": 16,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 5,
+    "Strength": 5
+   },
+   "krok": {
+    "Constitution": 2,
+    "Strength": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_bulgotnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_bulgotnik_pas.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_bulgotnik_pas",
+   "nazwa_en": "Bubbling Jar Belt",
+   "rzadkosc": "epic",
+   "set": "Szaty Bulgotnika",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://71940831130818"
+  },
+  {
+   "id": "bagno_bulgotnik_buty",
+   "nazwa": "Buty z Błota",
+   "opis": "zbroja gładka Szaty Bulgotnika (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 16,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 7
+   },
+   "krok": {
+    "Dexterity": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "bagno_bulgotnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/bagno_bulgotnik_buty.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "bagno_bulgotnik_buty",
+   "nazwa_en": "Mud Boots",
+   "rzadkosc": "epic",
+   "set": "Szaty Bulgotnika",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://79560025487269"
+  },
+  {
+   "id": "dzungla_turysta_helm",
+   "nazwa": "Kask Korkowy z Wiatraczkiem",
+   "opis": "zbroja gładka Turysta z Maczetą (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 750,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 6,
+    "Constitution": 6
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_turysta",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_turysta_helm.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_turysta_helm",
+   "nazwa_en": "Pinwheel Pith Helmet",
+   "rzadkosc": "common",
+   "set": "Turysta z Maczetą",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_turysta_klata",
+   "nazwa": "Koszula w Ananasy pod Kamizelką",
+   "opis": "zbroja gładka Turysta z Maczetą (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1250,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 12
+   },
+   "krok": {
+    "pancerz": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_turysta",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_turysta_klata.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_turysta_klata",
+   "nazwa_en": "Pineapple Shirt and Vest",
+   "rzadkosc": "common",
+   "set": "Turysta z Maczetą",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_turysta_rekawice",
+   "nazwa": "Rękawice Rowerowe",
+   "opis": "zbroja gładka Turysta z Maczetą (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 9
+   },
+   "krok": {
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_turysta",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_turysta_rekawice.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_turysta_rekawice",
+   "nazwa_en": "Cycling Gloves",
+   "rzadkosc": "common",
+   "set": "Turysta z Maczetą",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_turysta_pas",
+   "nazwa": "Saszetka na Biodro",
+   "opis": "zbroja gładka Turysta z Maczetą (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 6
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_turysta",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_turysta_pas.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_turysta_pas",
+   "nazwa_en": "Fanny Pack",
+   "rzadkosc": "common",
+   "set": "Turysta z Maczetą",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_turysta_buty",
+   "nazwa": "Sandały ze Skarpetami",
+   "opis": "zbroja gładka Turysta z Maczetą (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 9
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_turysta",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_turysta_buty.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_turysta_buty",
+   "nazwa_en": "Socks and Sandals",
+   "rzadkosc": "common",
+   "set": "Turysta z Maczetą",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_ananas_helm",
+   "nazwa": "Hełm z Ananasa",
+   "opis": "zbroja gładka Ananasowy Rycerz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 750,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 6,
+    "Constitution": 6
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_ananas",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_ananas_helm.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_ananas_helm",
+   "nazwa_en": "Pineapple Helm",
+   "rzadkosc": "common",
+   "set": "Ananasowy Rycerz",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_ananas_klata",
+   "nazwa": "Zbroja z Łusek Ananasa",
+   "opis": "zbroja gładka Ananasowy Rycerz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1250,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 12
+   },
+   "krok": {
+    "pancerz": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_ananas",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_ananas_klata.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_ananas_klata",
+   "nazwa_en": "Pineapple Scale Armor",
+   "rzadkosc": "common",
+   "set": "Ananasowy Rycerz",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_ananas_rekawice",
+   "nazwa": "Rękawice z Liści",
+   "opis": "zbroja gładka Ananasowy Rycerz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 9
+   },
+   "krok": {
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_ananas",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_ananas_rekawice.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_ananas_rekawice",
+   "nazwa_en": "Leaf Gauntlets",
+   "rzadkosc": "common",
+   "set": "Ananasowy Rycerz",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_ananas_pas",
+   "nazwa": "Pas z Plastrami Ananasa",
+   "opis": "zbroja gładka Ananasowy Rycerz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 6
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_ananas",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_ananas_pas.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_ananas_pas",
+   "nazwa_en": "Pineapple Slice Belt",
+   "rzadkosc": "common",
+   "set": "Ananasowy Rycerz",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_ananas_buty",
+   "nazwa": "Buty z Łupin",
+   "opis": "zbroja gładka Ananasowy Rycerz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 9
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_ananas",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_ananas_buty.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_ananas_buty",
+   "nazwa_en": "Pineapple Rind Boots",
+   "rzadkosc": "common",
+   "set": "Ananasowy Rycerz",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_pirat_helm",
+   "nazwa": "Kapelusz Pirata z Papugą na Rondzie",
+   "opis": "zbroja gładka Papuzi Pirat (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 750,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 6,
+    "Constitution": 6
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_pirat",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_pirat_helm.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_pirat_helm",
+   "nazwa_en": "Pirate Hat with Parrot",
+   "rzadkosc": "common",
+   "set": "Papuzi Pirat",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_pirat_klata",
+   "nazwa": "Kamizelka w Pióra",
+   "opis": "zbroja gładka Papuzi Pirat (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1250,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 12
+   },
+   "krok": {
+    "pancerz": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_pirat",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_pirat_klata.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_pirat_klata",
+   "nazwa_en": "Feathered Vest",
+   "rzadkosc": "common",
+   "set": "Papuzi Pirat",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_pirat_rekawice",
+   "nazwa": "Rękawice z Piór",
+   "opis": "zbroja gładka Papuzi Pirat (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 9
+   },
+   "krok": {
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_pirat",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_pirat_rekawice.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_pirat_rekawice",
+   "nazwa_en": "Feather Gloves",
+   "rzadkosc": "common",
+   "set": "Papuzi Pirat",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_pirat_pas",
+   "nazwa": "Pas z Kompasem",
+   "opis": "zbroja gładka Papuzi Pirat (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 6
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_pirat",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_pirat_pas.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_pirat_pas",
+   "nazwa_en": "Compass Belt",
+   "rzadkosc": "common",
+   "set": "Papuzi Pirat",
+   "kraina": "dzungla"
+  },
+  {
+   "id": "dzungla_pirat_buty",
+   "nazwa": "Buty z Klamrami",
+   "opis": "zbroja gładka Papuzi Pirat (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 9
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_pirat",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_pirat_buty.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_pirat_buty",
+   "nazwa_en": "Buckled Boots",
+   "rzadkosc": "common",
+   "set": "Papuzi Pirat",
+   "kraina": "dzungla"
+  }
+ ]
+}

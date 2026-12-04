@@ -38,12 +38,14 @@ local function klasa(): string?
 end
 
 -- przedmioty katalogu danego rodzaju dla klasy gracza: bez startowych (pulaBezStartowych) i bez części ukrytych
+-- oraz bez zbroi gładkich (gladka = true): są w katalogu dla podpowiedzi i okna Index, a sposób ich zdobywania
+-- czeka na decyzję ludzi (Pytania otwarte 166)
 local function przedmiotyRodzaju(rodzaj: string): { any }
 	local r = Dane.RodzajPoId[rodzaj]
 	local k = klasa()
 	local w = {}
 	for _, p in ipairs(Katalog.przedmioty) do
-		if r and r.sloty[p.slot] and p.sprzedawany ~= false and Dane.NrKrainy[p.stopien]
+		if r and r.sloty[p.slot] and p.sprzedawany ~= false and not p.gladka and Dane.NrKrainy[p.stopien]
 			and (not k or type(p.klasy) ~= "table" or table.find(p.klasy, k)) then
 			table.insert(w, p)
 		end

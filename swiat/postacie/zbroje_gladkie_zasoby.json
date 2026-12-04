@@ -427,5 +427,545 @@
     "operacja": "b57603bc-8f47-46dd-90a0-76ad1d627dac",
     "asset": "116502702421127",
     "moderacja": "Approved"
+  },
+  "bagno_flisak_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_flisak_helm.glb",
+    "sha256": "5a0b8cdf9ca0ad59105b0c01be0f658475ef0d0d3458bbdc4d34310009674bf5",
+    "czas": "2026-12-04 23:34",
+    "operacja": "4a530ef2-58c0-4049-b9c3-77bd181236b4",
+    "asset": "104788318320919",
+    "moderacja": "Approved"
+  },
+  "bagno_flisak_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_flisak_klata.glb",
+    "sha256": "79f99ac428a1818284de8e4033efe0c7b98dcf7db4db718f6d8deca564c25a2a",
+    "czas": "2026-12-04 23:34",
+    "operacja": "bd47ff7e-9a2e-4c96-899f-b20be482bb68",
+    "asset": "74723245533261",
+    "moderacja": "Approved"
+  },
+  "bagno_flisak_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_flisak_rekawice.glb",
+    "sha256": "c684970c095bddb690cb4edd5f745432a8a80c97745e40da19f54e59a2a5c116",
+    "czas": "2026-12-04 23:34",
+    "operacja": "4fa3a456-e661-4b00-98c6-24a588016dba",
+    "asset": "140152145888825",
+    "moderacja": "Approved"
+  },
+  "bagno_flisak_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_flisak_pas.glb",
+    "sha256": "d6d0b96764b8753a56e25bc8ddef3fe81a1892b05b7ba61fc7bc5f140d2b521d",
+    "czas": "2026-12-04 23:35",
+    "operacja": "d8578d40-e68e-4a5e-a742-e7c5cadaeb6e",
+    "asset": "97031163833536",
+    "moderacja": "Approved"
+  },
+  "bagno_flisak_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_flisak_buty.glb",
+    "sha256": "16aae930f6a369cd48e76f976b9209efa7ba2b9516902856314055fa835b1673",
+    "czas": "2026-12-04 23:35",
+    "operacja": "6e8fd1f9-0609-4e48-b16b-d4111430896b",
+    "asset": "87966882406712",
+    "moderacja": "Approved"
+  },
+  "bagno_muchomor_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_muchomor_helm.glb",
+    "sha256": "03d0856e9ec21308010693a092c6598d2a81db52d5ae86f758e898c2bcb8038f",
+    "czas": "2026-12-04 23:35",
+    "operacja": "d7f3a0e0-5c9b-40ac-a5a5-f7f6c0155b70",
+    "asset": "135618897838878",
+    "moderacja": "Approved"
+  },
+  "bagno_muchomor_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_muchomor_klata.glb",
+    "sha256": "f33c65119e7ade5cb1ad6cd3e511f3344f4cc36b96a19323646e3f4d0631cc60",
+    "czas": "2026-12-04 23:35",
+    "operacja": "fe4f9330-32a7-48ac-98e9-cc7a84d6fada",
+    "asset": "86143569028843",
+    "moderacja": "Approved"
+  },
+  "bagno_muchomor_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_muchomor_rekawice.glb",
+    "sha256": "7e0180aa28e1d23ef0d64783c0ce068ba7377088bcac4a05145a6d5a7c327c49",
+    "czas": "2026-12-04 23:36",
+    "operacja": "ef707c31-6cf0-45af-b0d0-659cd7be038a",
+    "asset": "72322672277302",
+    "moderacja": "Approved"
+  },
+  "bagno_muchomor_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_muchomor_pas.glb",
+    "sha256": "028b01830fa0595c2eb828acecc26148d5c3113cfebea4bfbdba0d0b5b743604",
+    "czas": "2026-12-04 23:36",
+    "operacja": "0b75866d-862f-46a0-b837-173b0a112953",
+    "asset": "109889642822323",
+    "moderacja": "Approved"
+  },
+  "bagno_muchomor_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_muchomor_buty.glb",
+    "sha256": "1198999f8ac226f96ea28cd5d796374bca658f5293436d9dca215e1f65030040",
+    "czas": "2026-12-04 23:36",
+    "operacja": "7f4193da-5a7f-457d-83e6-f136dc119172",
+    "asset": "90855328961699",
+    "moderacja": "Approved"
+  },
+  "bagno_komarnik_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_komarnik_helm.glb",
+    "sha256": "596a11d0e50041c3af5c08fd5f26d4d8313ac2570a90ffee595d1f44e52bb194",
+    "czas": "2026-12-04 23:36",
+    "operacja": "60918226-aa8f-49ba-bdb7-16ecd6be4538",
+    "asset": "138152525882886",
+    "moderacja": "Approved"
+  },
+  "bagno_komarnik_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_komarnik_klata.glb",
+    "sha256": "69485803a20f05d4615257b57632a96e51e390049f31dc1e86fda7f3930c5c78",
+    "czas": "2026-12-04 23:36",
+    "operacja": "fc84ad7b-5db7-475c-a838-029e5b7ef477",
+    "asset": "109202406591327",
+    "moderacja": "Approved"
+  },
+  "bagno_komarnik_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_komarnik_rekawice.glb",
+    "sha256": "57e5e2bc94984eb2ae6a05462abebc412a62b89d57cbc306f5696b3a48d203b6",
+    "czas": "2026-12-04 23:37",
+    "operacja": "4eebc507-5fe7-4be4-ac46-f02a3e7ef131",
+    "asset": "125027454228819",
+    "moderacja": "Approved"
+  },
+  "bagno_komarnik_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_komarnik_pas.glb",
+    "sha256": "a37c9da3cfed868877cd7f24e19c55a616c3aaa7a1cd3c8db8ec615b1e047629",
+    "czas": "2026-12-04 23:37",
+    "operacja": "70bd751c-e020-4bd1-a089-49dd394d0d90",
+    "asset": "140141736780940",
+    "moderacja": "Approved"
+  },
+  "bagno_komarnik_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_komarnik_buty.glb",
+    "sha256": "87c99b919c361c8beb1c2d54ffa0c44c6377d9c4315a5b59bf7a6b896d73de9c",
+    "czas": "2026-12-04 23:37",
+    "operacja": "82513164-b69c-4b6f-bb71-d7c7e58bf991",
+    "asset": "102483801566719",
+    "moderacja": "Approved"
+  },
+  "bagno_klodoklap_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_klodoklap_helm.glb",
+    "sha256": "777d0635a5f4d839c24617e70b4a9ae5e81930a3ac4fc1009f3e212660c0f08d",
+    "czas": "2026-12-04 23:37",
+    "operacja": "eab811e1-6189-4a18-b191-824680d0dda2",
+    "asset": "91476942075800",
+    "moderacja": "Approved"
+  },
+  "bagno_klodoklap_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_klodoklap_klata.glb",
+    "sha256": "9eee17a1f3310c7cdba0d821f3e3991c0d00cb9913087397ffd671a77e88af97",
+    "czas": "2026-12-04 23:38",
+    "operacja": "cc0a8c01-c872-4965-95b9-82307f4c6cb0",
+    "asset": "126875642005044",
+    "moderacja": "Approved"
+  },
+  "bagno_klodoklap_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_klodoklap_rekawice.glb",
+    "sha256": "749bcc213487ae5bebf3e914071710802f9a9dac1be055e69394b5c4b0705053",
+    "czas": "2026-12-04 23:38",
+    "operacja": "d33d87ce-9db8-4c11-94e6-5cf5d2c0e727",
+    "asset": "109429954476571",
+    "moderacja": "Approved"
+  },
+  "bagno_klodoklap_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_klodoklap_pas.glb",
+    "sha256": "34e313476838bc4af2bbac23ce261616083b8d68f945fc7ea0995127e141a131",
+    "czas": "2026-12-04 23:38",
+    "operacja": "b6194357-d60b-4e61-b4c0-99cc56da41bc",
+    "asset": "137389014320790",
+    "moderacja": "Approved"
+  },
+  "bagno_klodoklap_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_klodoklap_buty.glb",
+    "sha256": "25585fc34ba58d061769debbc8422b97365d0ed4a2c0714708f83176df396599",
+    "czas": "2026-12-04 23:38",
+    "operacja": "6b9ac937-dd4c-44bd-8102-33fc19c04d8d",
+    "asset": "125623320687629",
+    "moderacja": "Approved"
+  },
+  "bagno_szperacz_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_szperacz_helm.glb",
+    "sha256": "de0219765b15228fc61b1b019b6878047d0a7ebad931b2741dd6714bbfbce243",
+    "czas": "2026-12-04 23:38",
+    "operacja": "c4c75146-48d1-4722-8f20-552662eb26a9",
+    "asset": "83837374778525",
+    "moderacja": "Approved"
+  },
+  "bagno_szperacz_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_szperacz_klata.glb",
+    "sha256": "048cb22065e93962a7a62a5eb0b5b98e0ebc027fe4f5e47ed6df311dc4398530",
+    "czas": "2026-12-04 23:39",
+    "operacja": "360a6b42-7e35-4419-8c05-73dccd5f9982",
+    "asset": "110067517475224",
+    "moderacja": "Approved"
+  },
+  "bagno_szperacz_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_szperacz_rekawice.glb",
+    "sha256": "739f1b44ac80f8f7343abcd0be16fbe009694cae862d4a72a862c06e4dd7de89",
+    "czas": "2026-12-04 23:39",
+    "operacja": "a6dd16e9-ecd9-4070-9e85-0a1a38d1556c",
+    "asset": "102652531924834",
+    "moderacja": "Approved"
+  },
+  "bagno_szperacz_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_szperacz_pas.glb",
+    "sha256": "0c8dbf92f3136d10d437252d9f749b8b457469ae6111ccb18640193844b0c745",
+    "czas": "2026-12-04 23:39",
+    "operacja": "35117c0b-844b-415f-94f0-3433e9c021cf",
+    "asset": "133463600078258",
+    "moderacja": "Approved"
+  },
+  "bagno_szperacz_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_szperacz_buty.glb",
+    "sha256": "f765ed634781d9303c883cca6112ff7452993a0e131889a6eb74c3ee55dcc871",
+    "czas": "2026-12-04 23:39",
+    "operacja": "c0ba2b40-401d-49bd-a5d0-13c22cdbab5d",
+    "asset": "102536541372010",
+    "moderacja": "Approved"
+  },
+  "bagno_trzcinowy_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_trzcinowy_helm.glb",
+    "sha256": "f92f3d542bd729cf07d5b8bbc78387f72495c8634aa8520ce97b86d7de7a8bba",
+    "czas": "2026-12-04 23:40",
+    "operacja": "5799bfee-1aba-485e-af9e-9c7899d398d3",
+    "asset": "125541598022136",
+    "moderacja": "Approved"
+  },
+  "bagno_trzcinowy_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_trzcinowy_klata.glb",
+    "sha256": "791a69bf34e3b28f08fbfdbf581b13fa87a04d4d93a398a1ad532169c42c8291",
+    "czas": "2026-12-04 23:40",
+    "operacja": "bb183f75-3d46-4f7f-9ca3-7112deb47da2",
+    "asset": "133718528870997",
+    "moderacja": "Approved"
+  },
+  "bagno_trzcinowy_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_trzcinowy_rekawice.glb",
+    "sha256": "1b9ec579bcce55d82287d91b48d00dd0532d594fdd01dc6f4e6c111323279230",
+    "czas": "2026-12-04 23:40",
+    "operacja": "406fa986-1fad-4472-8cdf-cb76f4777931",
+    "asset": "131739460907196",
+    "moderacja": "Approved"
+  },
+  "bagno_trzcinowy_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_trzcinowy_pas.glb",
+    "sha256": "45ea6eea04db374327425263558f0e7a0d53e653dbb83b32e67b4c08e37298b1",
+    "czas": "2026-12-04 23:40",
+    "operacja": "f33d329c-ed65-43a1-acd6-ee8e985516b6",
+    "asset": "112158469255984",
+    "moderacja": "Approved"
+  },
+  "bagno_trzcinowy_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_trzcinowy_buty.glb",
+    "sha256": "9117e7125f69d35b476935733bc3643cc7905500fc2589ddebb86103c7fa34e7",
+    "czas": "2026-12-04 23:40",
+    "operacja": "247e214e-9361-4081-bf9f-93fba7049f58",
+    "asset": "110733397042245",
+    "moderacja": "Approved"
+  },
+  "bagno_lowca_wazek_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_lowca_wazek_helm.glb",
+    "sha256": "23f0b9458792285af25967c123f80dfc5c6e5d2df1c98ce1b8b0e892de820d0a",
+    "czas": "2026-12-04 23:41",
+    "operacja": "5660814e-beed-4743-8277-5e7ab42f3d63",
+    "asset": "75722766310237",
+    "moderacja": "Approved"
+  },
+  "bagno_lowca_wazek_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_lowca_wazek_klata.glb",
+    "sha256": "63973cadd58a4872b311415281ad6454f685894f5ad1769a425ea0ddb386ab60",
+    "czas": "2026-12-04 23:41",
+    "operacja": "61909643-dc08-41d7-baae-38fded042410",
+    "asset": "84350890661856",
+    "moderacja": "Approved"
+  },
+  "bagno_lowca_wazek_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_lowca_wazek_rekawice.glb",
+    "sha256": "174d9383c2bb4a215c171021e58115dff54e2c6e0fc57ca40bf61e55990137d8",
+    "czas": "2026-12-04 23:41",
+    "operacja": "c9a5b95c-d139-4ee3-ba19-b14f42dee5a8",
+    "asset": "89288869853308",
+    "moderacja": "Approved"
+  },
+  "bagno_lowca_wazek_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_lowca_wazek_pas.glb",
+    "sha256": "a526cec80f9cda727762f5187a9718110f77a8062913fffd1010b49ff0a2c85c",
+    "czas": "2026-12-04 23:41",
+    "operacja": "9ca4f304-18cb-45d1-a887-70cd13af98d0",
+    "asset": "122312456725665",
+    "moderacja": "Approved"
+  },
+  "bagno_lowca_wazek_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_lowca_wazek_buty.glb",
+    "sha256": "3541cf45bd4a209ce1afdc27831588b9d1ab2917022a920754bcc09610ccecb2",
+    "czas": "2026-12-04 23:41",
+    "operacja": "eefc47c4-e47e-43ab-98ac-5c7cfce5dbbe",
+    "asset": "122011504251839",
+    "moderacja": "Approved"
+  },
+  "bagno_rechotek_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_rechotek_helm.glb",
+    "sha256": "db486197a5ee917aa6d1b6e25b6198dbbe92d48146dc48d37d729ca6765020c0",
+    "czas": "2026-12-04 23:42",
+    "operacja": "e9ce9a6e-a0a4-4345-beaf-ae91c834231c",
+    "asset": "82358875645308",
+    "moderacja": "Approved"
+  },
+  "bagno_rechotek_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_rechotek_klata.glb",
+    "sha256": "bee9c9246b9f4808c8e54f5cc7cdf3e7ecc2e9479c4934dec4e66c920c9364e2",
+    "czas": "2026-12-04 23:42",
+    "operacja": "43d3135d-4c87-40b5-be0f-46c1b54dc31a",
+    "asset": "125949340126310",
+    "moderacja": "Approved"
+  },
+  "bagno_rechotek_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_rechotek_rekawice.glb",
+    "sha256": "3d2c28fe4ac8e28b28afef5fee05450ff6be2c08230b532f14bc3f9a01f6a755",
+    "czas": "2026-12-04 23:42",
+    "operacja": "23317335-3afe-4004-bd04-00b0f9cce494",
+    "asset": "122959856003440",
+    "moderacja": "Approved"
+  },
+  "bagno_rechotek_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_rechotek_pas.glb",
+    "sha256": "a856da40cf02aff73092299b30724a762bd178dd276e8df2ea8fe6b866f4f329",
+    "czas": "2026-12-04 23:42",
+    "operacja": "3d927fd1-26e5-4ec8-85af-1bf1ae99610e",
+    "asset": "136525784655077",
+    "moderacja": "Approved"
+  },
+  "bagno_rechotek_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_rechotek_buty.glb",
+    "sha256": "e74f27bc0b38113dae805248409b51a15acf299f68666186def7662d5ba5ff56",
+    "czas": "2026-12-04 23:43",
+    "operacja": "35affe37-e807-45ff-91cd-5aa1ad5f921b",
+    "asset": "139589217765618",
+    "moderacja": "Approved"
+  },
+  "bagno_wedkarz_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_wedkarz_helm.glb",
+    "sha256": "987fcf64aeefe6245bacb1f63498098d1d84fc10feea0b8c806a4814cb03c19f",
+    "czas": "2026-12-04 23:43",
+    "operacja": "306e583f-9a2f-4bfc-af8b-f27736b8cbdb",
+    "asset": "109397725643762",
+    "moderacja": "Approved"
+  },
+  "bagno_wedkarz_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_wedkarz_klata.glb",
+    "sha256": "d0aa65856dc943834e0f80a0186a22e9f8a3c8442db330927b190902f7a054f3",
+    "czas": "2026-12-04 23:43",
+    "operacja": "5d292704-7b1b-437f-abf0-f79514b1f188",
+    "asset": "110008078617340",
+    "moderacja": "Approved"
+  },
+  "bagno_wedkarz_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_wedkarz_rekawice.glb",
+    "sha256": "895d5b9a3b6710a69455990dca2f70b57294c724037655657c7d7a42eb2c8645",
+    "czas": "2026-12-04 23:43",
+    "operacja": "9b88971a-6170-49b0-9803-15727a380634",
+    "asset": "120917161281424",
+    "moderacja": "Approved"
+  },
+  "bagno_wedkarz_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_wedkarz_pas.glb",
+    "sha256": "41ecc8b9dfe7c5b26d647bf23df9dc99835e3e3bba14f87481a1a71c29a0e4d6",
+    "czas": "2026-12-04 23:43",
+    "operacja": "95ca5b60-afd1-4e01-a92d-09e6bc372a4e",
+    "asset": "122396881591211",
+    "moderacja": "Approved"
+  },
+  "bagno_wedkarz_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_wedkarz_buty.glb",
+    "sha256": "1a1fea02aa15d518c7835af64ff49027ddf92509fc3ac0072a1237dff9de7b3f",
+    "czas": "2026-12-04 23:44",
+    "operacja": "06ec3acc-9626-4597-baa3-3ecfff7aa04a",
+    "asset": "121499725722068",
+    "moderacja": "Approved"
+  },
+  "bagno_zarodnikarz_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_zarodnikarz_helm.glb",
+    "sha256": "9d91a53f43944da912f9c96343f794c5bcc5dc58b70dc2b7a83c66d94aa32435",
+    "czas": "2026-12-04 23:44",
+    "operacja": "53439fe9-ff93-4e21-9890-bd9f24a38ae2",
+    "asset": "79128817043626",
+    "moderacja": "Approved"
+  },
+  "bagno_zarodnikarz_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_zarodnikarz_klata.glb",
+    "sha256": "468310b0eb46c50e1bbf55425bf79c52f24abc18c607007a49c35e24c0c7febd",
+    "czas": "2026-12-04 23:44",
+    "operacja": "11fc7241-6b01-4984-b816-9a0889a96763",
+    "asset": "85468562124602",
+    "moderacja": "Approved"
+  },
+  "bagno_zarodnikarz_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_zarodnikarz_rekawice.glb",
+    "sha256": "68e972573b7d0ba7f3299ecc3460ec1542fb52fd12b1aa88654340e140087a7f",
+    "czas": "2026-12-04 23:44",
+    "operacja": "a341438e-3ebd-438d-8615-03f9c4fad059",
+    "asset": "87832026962886",
+    "moderacja": "Approved"
+  },
+  "bagno_zarodnikarz_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_zarodnikarz_pas.glb",
+    "sha256": "5f098279786c8f8440db82b58ac6f2799ced86dca5934e0906eb5b66e7dc9ff9",
+    "czas": "2026-12-04 23:44",
+    "operacja": "9580a2f7-0b03-4a6c-8c5d-704317a4d311",
+    "asset": "115472241672491",
+    "moderacja": "Approved"
+  },
+  "bagno_zarodnikarz_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_zarodnikarz_buty.glb",
+    "sha256": "17e72f5b64116fb5eb05b25161c94ff31e5489c4cc5b6026cd911970d1d46589",
+    "czas": "2026-12-04 23:45",
+    "operacja": "c6115101-ae16-4df1-bca6-fa008f0aeea8",
+    "asset": "104423256949531",
+    "moderacja": "Approved"
+  },
+  "bagno_swietlikarz_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_swietlikarz_helm.glb",
+    "sha256": "b0870abfb130cf155e6bf0b28995610083d786679837592b118fba975b680831",
+    "czas": "2026-12-04 23:45",
+    "operacja": "11420692-8b58-4f73-ac47-9aa467c0d517",
+    "asset": "113105128634710",
+    "moderacja": "Approved"
+  },
+  "bagno_swietlikarz_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_swietlikarz_klata.glb",
+    "sha256": "c1339f36c3d4e679fa39aa6839418085b413fad1d2ce8802955e30e0958f13a4",
+    "czas": "2026-12-04 23:45",
+    "operacja": "e00038b3-1c3f-4e0a-854b-de7c7b07c8b5",
+    "asset": "92497365766878",
+    "moderacja": "Approved"
+  },
+  "bagno_swietlikarz_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_swietlikarz_rekawice.glb",
+    "sha256": "4425952fd51bb05d7c808364ef95d5e4722585bfdc298c91fb8d736ba538e559",
+    "czas": "2026-12-04 23:45",
+    "operacja": "336d03c1-ce81-4b44-8c46-215b34dea6cd",
+    "asset": "103160298333285",
+    "moderacja": "Approved"
+  },
+  "bagno_swietlikarz_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_swietlikarz_pas.glb",
+    "sha256": "a0f603b5b6e4c7600d20bf4d7ed5cdf951f7d7f4feb4a7486da9b9df8fcad263",
+    "czas": "2026-12-04 23:46",
+    "operacja": "cdb2769d-143e-41c8-a8c3-2169b8667f90",
+    "asset": "112436652993750",
+    "moderacja": "Approved"
+  },
+  "bagno_swietlikarz_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_swietlikarz_buty.glb",
+    "sha256": "cdc51184d0600863889f930ae8a00e6eac72725902f73dce55824c294850ca4a",
+    "czas": "2026-12-04 23:46",
+    "operacja": "261a438f-c4d8-42a5-bf82-619b5ba36213",
+    "asset": "125975466872832",
+    "moderacja": "Approved"
+  },
+  "bagno_bulgotnik_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_bulgotnik_helm.glb",
+    "sha256": "d8263b027a1e3ef2fb86a3b0aaf8ee9cc4ecdede8aa76b98b6cbe2bba6e18a7b",
+    "czas": "2026-12-04 23:46",
+    "operacja": "988baf6a-e5db-4f2e-ac3e-80446de726f3",
+    "asset": "74570805300967",
+    "moderacja": "Approved"
+  },
+  "bagno_bulgotnik_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_bulgotnik_klata.glb",
+    "sha256": "1271396666af647174ce58e9d8afba66a328cf419a52364a322f03ac2e1ad162",
+    "czas": "2026-12-04 23:46",
+    "operacja": "620cbdfa-20ca-46be-a155-91349e0a9f24",
+    "asset": "116568130741749",
+    "moderacja": "Approved"
+  },
+  "bagno_bulgotnik_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_bulgotnik_rekawice.glb",
+    "sha256": "65c71e3b5f913c676d71da6a7185210a640b06f0c018b393ee06ef99526c196c",
+    "czas": "2026-12-04 23:47",
+    "operacja": "5b85fb76-faba-4682-8f57-fbdeee8a423a",
+    "asset": "88541972649885",
+    "moderacja": "Approved"
+  },
+  "bagno_bulgotnik_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_bulgotnik_pas.glb",
+    "sha256": "e9444b7247197c70ed3a15a6f07acfa817d95f54d0a398e22d46aa3c0db30cdd",
+    "czas": "2026-12-04 23:47",
+    "operacja": "af067943-4e6f-45b6-ac58-8326747f579e",
+    "asset": "109521463478985",
+    "moderacja": "Approved"
+  },
+  "bagno_bulgotnik_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_bulgotnik_buty.glb",
+    "sha256": "f64ea1d075284e2aeb2042bd94bf4c6bdaf61fd073907555431ad0070aed43e8",
+    "czas": "2026-12-04 23:47",
+    "operacja": "7175ce58-458f-440d-858d-04f97b2850b0",
+    "asset": "98921108919022",
+    "moderacja": "Approved"
   }
 }

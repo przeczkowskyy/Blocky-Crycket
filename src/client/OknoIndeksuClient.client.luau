@@ -8,6 +8,8 @@
 	czarna sylwetka i „???”. Najechanie pokazuje rzadkość i umiejętność.
 	Zakładka ITEMS: przedmioty z katalogu Karola (Shared.IndeksPrzedmioty) TYLKO dla klasy gracza (atrybut Class),
 	pogrupowane według krain/stopni (Starter, Forest, Swamp, Jungle), z ikoną (Shared.IkonyPrzedmiotow) i poziomem.
+	Pod nimi zbroje gładkie krain (Shared.ZbrojeGladkieIndeks, Paweł 4.12): zestaw po zestawie — zwykłe, epickie,
+	legendarne, na końcu Unique; klik w kafelek przymierza część na kocie gracza (atrybut StrojKotaProba).
 
 	Otwieranie: przycisk „Index” (ReplicatedStorage.HUDButtonPressed). Zamykanie: X, tło, Esc, znów „Index”
 	albo inny przycisk HUD.
@@ -261,18 +263,60 @@ local okStroje, StrojeKota = pcall(function()
 	return require(Shared:WaitForChild("StrojeKota", 5))
 end)
 local odswiezPrzedmioty: (() -> ())? = nil
+local zachowajPrzewiniecie = false -- po przymiarce lista zostaje w tym samym miejscu
+
+-- Paweł 4.12 („każda kraina po kolei dodawaj też do indeksu”): zbroje gładkie (wzory w ReplicatedStorage.ZbrojeKota,
+-- ubiera je Shared.StrojeKotaSiatki) — zestawy klasy gracza według krain i rzadkości, pod zestawami Lasu. Przymiarka
+-- tym samym atrybutem StrojKotaProba: część z nowej listy zastępuje część tego samego slotu z dowolnego modułu.
+local okGladkie, Gladkie = pcall(function()
+	return require(Shared:WaitForChild("ZbrojeGladkieIndeks", 5))
+end)
+local slotGladkiej: { [string]: string } = {}
+if okGladkie and type(Gladkie) == "table" and type((Gladkie :: any).zestawy) == "table" then
+	for _, z in ipairs((Gladkie :: any).zestawy) do
+		for _, p in ipairs(z.przedmioty) do
+			slotGladkiej[p.id] = p.slot
+		end
+	end
+else
+	okGladkie = false
+end
+local maStroje = okStroje and type(StrojeKota) == "table" and type((StrojeKota :: any).przedmioty) == "table"
+
+local function slotPrzedmiotu(id: string): string?
+	local d = if maStroje then (StrojeKota :: any).przedmioty[id] else nil
+	return if d then d.slot else slotGladkiej[id]
+end
+
+-- id przedmiotów przymierzonych na kocie: znane modułowi StrojeKota (nazwa zestawu rozwinięta na części) i zbroje gładkie
+local function noszone(): { string }
+	local a = player:GetAttribute("StrojKotaProba")
+	local w: { string } = {}
+	if maStroje then
+		for x in string.gmatch((StrojeKota :: any).znane(a), "[^,]+") do
+			table.insert(w, x)
+		end
+	end
+	if type(a) == "string" then
+		for x in string.gmatch(a, "[^,%s]+") do
+			if slotGladkiej[x] and not table.find(w, x) then
+				table.insert(w, x)
+			end
+		end
+	end
+	return w
+end
 
 local function przymierz(id: string)
-	local S = StrojeKota :: any
-	local def = S.przedmioty[id]
-	if not def then
+	local slot = slotPrzedmiotu(id)
+	if not slot then
 		return
 	end
 	local lista, bylo = {}, false
-	for x in string.gmatch(S.znane(player:GetAttribute("StrojKotaProba")), "[^,]+") do
+	for _, x in ipairs(noszone()) do
 		if x == id then
 			bylo = true
-		elseif S.przedmioty[x].slot ~= def.slot then
+		elseif slotPrzedmiotu(x) ~= slot then
 			table.insert(lista, x)
 		end
 	end
@@ -282,15 +326,11 @@ local function przymierz(id: string)
 	player:SetAttribute("StrojKotaProba", table.concat(lista, ","))
 end
 
-local function rysujNowePrzedmioty(klasa: string): boolean
+local function rysujNowePrzedmioty(klasa: string, nosi: { [string]: boolean }): (number, number)
 	if not okStroje or type(StrojeKota) ~= "table" or type((StrojeKota :: any).kolejnoscZestawow) ~= "table" then
-		return false
+		return 0, 0
 	end
 	local S = StrojeKota :: any
-	local nosi: { [string]: boolean } = {}
-	for x in string.gmatch(S.znane(player:GetAttribute("StrojKotaProba")), "[^,]+") do
-		nosi[x] = true
-	end
 	local n, razem = 0, 0
 	for _, klucz in ipairs(S.kolejnoscZestawow) do
 		local ids = S.zestawy[klucz]
@@ -324,6 +364,7 @@ local function rysujNowePrzedmioty(klasa: string): boolean
 				end)
 				b.Activated:Connect(function()
 					przymierz(id)
+					zachowajPrzewiniecie = true
 					if odswiezPrzedmioty then
 						odswiezPrzedmioty()
 					end
@@ -331,32 +372,100 @@ local function rysujNowePrzedmioty(klasa: string): boolean
 			end
 		end
 	end
-	if razem == 0 then
-		return false
+	return n, razem
+end
+
+local NAZWY_KRAIN = { bagno = "Swamp · Lv 11–20", dzungla = "Jungle · Lv 21–30" }
+-- rzadkość zestawu: nazwa i kolor ramki kafelka (zwykła bierze kolor krainy)
+local RZADKOSCI: { [string]: { nazwa: string, kolor: string? } } = {
+	common = { nazwa = "Common" },
+	epic = { nazwa = "Epic", kolor = "B46BFF" },
+	legendary = { nazwa = "Legendary", kolor = "FF8A3D" },
+	unique = { nazwa = "Unique", kolor = "FF5FA8" },
+}
+
+-- zestawy zbroi gładkich klasy gracza, od kolejności `n` w dół listy; zwraca (kolejność, liczbę części)
+local function rysujZbrojeGladkie(klasa: string, n: number, nosi: { [string]: boolean }): (number, number)
+	local razem = 0
+	if not okGladkie then
+		return n, 0
 	end
-	podpis.Text = "New " .. string.upper(klasa) .. " sets — click an item to try it on your cat"
-	postep.Text = string.format("%s ITEMS: %d", string.upper(klasa), razem)
-	return true
+	for _, z in ipairs((Gladkie :: any).zestawy) do
+		if z.klasa == klasa then
+			local rz = RZADKOSCI[z.rzadkosc] or RZADKOSCI.common
+			local kolorKrainy = KOLOR_STOPNIA[z.kraina] or "FF5FA8"
+			local kraina = NAZWY_KRAIN[z.kraina]
+			n += 1
+			naglowek(string.upper(z.nazwa) .. " SET", kolorKrainy, n, if kraina then kraina .. " · " .. rz.nazwa else rz.nazwa)
+			n += 1
+			local g = siatka(n)
+			g.Name = "Grid_" .. z.id
+			for i, p in ipairs(z.przedmioty) do
+				razem += 1
+				local id: string = p.id
+				local kolor = Color3.fromHex(if nosi[id] then "FFC23D" else (rz.kolor or kolorKrainy))
+				local b, obraz = kafelek(g, i, kolor, Color3.fromHex("FFF4DD"))
+				b.Name = "Item_" .. id
+				local ikona = (Ikony :: any)[id]
+				if type(ikona) == "string" and ikona ~= "" then
+					local im = Instance.new("ImageLabel")
+					im.BackgroundTransparency = 1
+					im.Size = UDim2.fromScale(1, 1)
+					im.ScaleType = Enum.ScaleType.Fit
+					im.Image = ikona
+					im.ZIndex = 7
+					im.Parent = obraz
+				else
+					local t = etykieta(obraz, p.nazwa, UDim2.fromScale(1, 1), UDim2.fromScale(0, 0), CIEMNY, 18, FONT_MALY)
+					t.TextWrapped = true
+				end
+				local nazwa = etykieta(b, p.nazwa, UDim2.new(0.92, 0, 0.16, 0), UDim2.new(0.04, 0, 0.71, 0), CIEMNY, 14, FONT_MALY)
+				nazwa.TextWrapped = true
+				etykieta(b, (SLOTY[p.slot] or p.slot) .. (if nosi[id] then " · ON CAT" else ""), UDim2.new(0.92, 0, 0.11, 0),
+					UDim2.new(0.04, 0, 0.86, 0), Color3.fromHex(if nosi[id] then "B5722E" else "8A5A32"), 12, FONT_MALY)
+				Podpowiedz.podepnij(b, function()
+					return id, nil
+				end)
+				b.Activated:Connect(function()
+					przymierz(id)
+					zachowajPrzewiniecie = true
+					if odswiezPrzedmioty then
+						odswiezPrzedmioty()
+					end
+				end)
+			end
+		end
+	end
+	return n, razem
 end
 
 local function rysujPrzedmioty()
+	local przewiniecie = if zachowajPrzewiniecie then lista.CanvasPosition else Vector2.zero
+	zachowajPrzewiniecie = false
 	wyczysc()
 	local klasa = klasaGracza()
-	if rysujNowePrzedmioty(klasa) then
+	local nosi: { [string]: boolean } = {}
+	for _, x in ipairs(noszone()) do
+		nosi[x] = true
+	end
+	local n, razem = rysujNowePrzedmioty(klasa, nosi)
+	if razem > 0 then
+		-- klasa z nowymi zestawami Lasu: pod nimi zbroje gładkie krain, starego katalogu nie ma
+		local _, gladkich = rysujZbrojeGladkie(klasa, n, nosi)
+		podpis.Text = "New " .. string.upper(klasa) .. " sets — click an item to try it on your cat"
+		postep.Text = string.format("%s ITEMS: %d", string.upper(klasa), razem + gladkich)
+		lista.CanvasPosition = przewiniecie
 		return
 	end
 	podpis.Text = "Items for your class: " .. string.upper(klasa)
 	local wg: { [string]: { any } } = {}
-	local razem = 0
 	for _, p in ipairs(Przedmioty.przedmioty) do
-		if table.find(p.klasy, klasa) then
+		if table.find(p.klasy, klasa) and not p.gladka then
 			wg[p.stopien] = wg[p.stopien] or {}
 			table.insert(wg[p.stopien], p)
 			razem += 1
 		end
 	end
-	postep.Text = string.format("%s ITEMS: %d", string.upper(klasa), razem)
-	local n = 0
 	for _, s in ipairs(Przedmioty.stopnie) do
 		local l = wg[s.id]
 		if l and #l > 0 then
@@ -394,6 +503,12 @@ local function rysujPrzedmioty()
 			end
 		end
 	end
+	local _, gladkich = rysujZbrojeGladkie(klasa, n, nosi)
+	if gladkich > 0 then
+		podpis.Text = "Items for your class: " .. string.upper(klasa) .. " — click an armor piece to try it on your cat"
+	end
+	postep.Text = string.format("%s ITEMS: %d", string.upper(klasa), razem + gladkich)
+	lista.CanvasPosition = przewiniecie
 end
 
 odswiezPrzedmioty = rysujPrzedmioty
