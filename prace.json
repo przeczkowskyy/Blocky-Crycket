@@ -2,8 +2,25 @@
  "wersja": 1,
  "osoba": "przeczkowskyy",
  "nazwa": "przeczkowskyy",
- "aktualizacja": "2026-12-04T02:37:14+01:00",
+ "aktualizacja": "2026-12-04T06:14:45+01:00",
  "prace": [
+  {
+   "id": "animacje-unique-zbroi",
+   "tytul": "Ruchome części zbroi Unique (krążenie, kołysanie)",
+   "stan": "w_toku",
+   "start": "2026-12-04T06:14:45+01:00",
+   "koniec_szacowany": "2026-12-04T08:14:45+01:00",
+   "aktualizacja": "2026-12-04T06:14:45+01:00",
+   "obszary": [
+    "swiat/postacie/zbroje_gladkie*.py",
+    "src/shared/StrojeKotaSiatki.luau",
+    "model:unique_smok",
+    "model:unique_ninja",
+    "model:unique_arcykot"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
