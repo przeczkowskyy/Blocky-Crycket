@@ -263,10 +263,28 @@
     "chod:12"
    ],
    [
+    "unique_smok_klata/Swiec_Zyly_P",
+    "RightLowerArm/Prega reka 1",
+    0.117,
+    "atak:6"
+   ],
+   [
+    "unique_smok_klata/Swiec_Zyly_P",
+    "RightLowerArm/Futro przedramie",
+    0.116,
+    "atak:3"
+   ],
+   [
     "unique_smok_klata/Klata",
     "TailTip/Ogon koncowka",
     0.115,
     "atak:21"
+   ],
+   [
+    "unique_smok_klata/Swiec_Zyly_L",
+    "LeftLowerArm/Futro przedramie",
+    0.112,
+    "atak:3"
    ],
    [
     "unique_smok_rekawice/Rekawica (P)",
@@ -329,6 +347,12 @@
     "atak:15"
    ],
    [
+    "unique_smok_klata/Swiec_Zyly_L",
+    "LeftLowerArm/Prega reka 0",
+    0.091,
+    "bieg:3"
+   ],
+   [
     "unique_smok_helm/Helm",
     "RightUpperArm/Rekaw",
     0.085,
@@ -353,6 +377,12 @@
     "atak:9"
    ],
    [
+    "unique_smok_klata/Swiec_Zyly_P",
+    "RightLowerArm/Prega reka 0",
+    0.083,
+    "atak:6"
+   ],
+   [
     "unique_smok_klata/Klata",
     "TailTip/Ogon pasek 2",
     0.079,
@@ -363,6 +393,12 @@
     "Tail/Ogon nasada",
     0.079,
     "chod:3"
+   ],
+   [
+    "unique_smok_klata/Swiec_Zyly_L",
+    "LeftLowerArm/Prega reka 1",
+    0.062,
+    "bieg:3"
    ]
   ],
   "polbog": [
@@ -397,10 +433,22 @@
     "atak:3"
    ],
    [
+    "unique_smok_klata/Swiec_Zyly_P",
+    "RightLowerArm/Futro przedramie",
+    0.116,
+    "atak:3"
+   ],
+   [
     "unique_smok_klata/Klata",
     "TailTip/Ogon koncowka",
     0.115,
     "atak:21"
+   ],
+   [
+    "unique_smok_klata/Swiec_Zyly_L",
+    "LeftLowerArm/Futro przedramie",
+    0.112,
+    "atak:3"
    ],
    [
     "unique_smok_rekawice/Rekawica (P)",
@@ -511,6 +559,18 @@
     "TailTip/Ogon kepka 2",
     0.119,
     "atak:21"
+   ],
+   [
+    "unique_smok_klata/Swiec_Zyly_P",
+    "RightLowerArm/Futro przedramie",
+    0.116,
+    "atak:3"
+   ],
+   [
+    "unique_smok_klata/Swiec_Zyly_L",
+    "LeftLowerArm/Futro przedramie",
+    0.112,
+    "atak:3"
    ],
    [
     "unique_smok_rekawice/Rekawica (P)",
@@ -629,6 +689,12 @@
     "atak:21"
    ],
    [
+    "unique_smok_klata/Swiec_Zyly_P",
+    "RightLowerArm/Futro przedramie",
+    0.116,
+    "atak:3"
+   ],
+   [
     "unique_smok_rekawice/Rekawica",
     "TailTip/Plomyk srodek",
     0.115,
@@ -639,6 +705,12 @@
     "TailTip/Plomyk jezyk 1",
     0.113,
     "skok:15"
+   ],
+   [
+    "unique_smok_klata/Swiec_Zyly_L",
+    "LeftLowerArm/Futro przedramie",
+    0.112,
+    "atak:3"
    ],
    [
     "unique_smok_rekawice/Rekawica (P)",
@@ -713,6 +785,12 @@
     "atak:9"
    ],
    [
+    "unique_smok_klata/Swiec_Zyly_L",
+    "LeftLowerArm/Runa 0",
+    0.072,
+    "atak:6"
+   ],
+   [
     "unique_smok_klata/Klata",
     "TailTip/Plomyk",
     0.069,
@@ -773,6 +851,18 @@
     "TailTip/Kita zabek 2",
     0.126,
     "idle:39"
+   ],
+   [
+    "unique_smok_klata/Swiec_Zyly_P",
+    "RightLowerArm/Futro przedramie",
+    0.116,
+    "atak:3"
+   ],
+   [
+    "unique_smok_klata/Swiec_Zyly_L",
+    "LeftLowerArm/Futro przedramie",
+    0.112,
+    "atak:3"
    ],
    [
     "unique_smok_rekawice/Rekawica (P)",
@@ -879,10 +969,22 @@
     "chod:12"
    ],
    [
+    "unique_smok_klata/Swiec_Zyly_P",
+    "RightLowerArm/Futro przedramie",
+    0.116,
+    "atak:3"
+   ],
+   [
     "unique_smok_klata/Klata",
     "TailTip/Ogon koncowka",
     0.115,
     "atak:21"
+   ],
+   [
+    "unique_smok_klata/Swiec_Zyly_L",
+    "LeftLowerArm/Futro przedramie",
+    0.112,
+    "atak:3"
    ],
    [
     "unique_smok_rekawice/Rekawica (P)",
@@ -965,6 +1067,18 @@
   ],
   "demon": [
    [
+    "unique_smok_klata/Swiec_Zyly_P",
+    "RightLowerArm/Futro przedramie",
+    0.116,
+    "atak:3"
+   ],
+   [
+    "unique_smok_klata/Swiec_Zyly_L",
+    "LeftLowerArm/Futro przedramie",
+    0.112,
+    "atak:3"
+   ],
+   [
     "unique_smok_rekawice/Rekawica (P)",
     "RightUpperArm/Rekaw",
     0.111,
@@ -1026,6 +1140,82 @@
     "ork",
     "LeftLowerArm/Futro przedramie",
     "skok:9"
+   ]
+  },
+  "unique_smok_klata/Skrzydlo_L": {
+   "cialo": [
+    -0.014,
+    "elf",
+    "TailTip/Kita zabek 2",
+    7.21
+   ],
+   "zbroja": [
+    0.001,
+    "unique_smok_klata/Klata",
+    1.38
+   ],
+   "klipy": [
+    0.027,
+    "elf",
+    "TailTip/Kita czubek",
+    "bieg:3"
+   ]
+  },
+  "unique_smok_klata/Swiec_Zyly_L": {
+   "cialo": [
+    -0.42,
+    "elf",
+    "TailTip/Kita czubek",
+    7.21
+   ],
+   "zbroja": [
+    0.0,
+    "unique_smok_klata/Skrzydlo_L",
+    25.25
+   ],
+   "klipy": [
+    -0.191,
+    "goblin",
+    "TailTip/Ogon kepka 1",
+    "spadanie:0"
+   ]
+  },
+  "unique_smok_klata/Skrzydlo_P": {
+   "cialo": [
+    -0.066,
+    "demon",
+    "Head/Glowa",
+    31.93
+   ],
+   "zbroja": [
+    0.005,
+    "unique_smok_klata/Swiec_Pekniecia",
+    26.1
+   ],
+   "klipy": [
+    0.04,
+    "czlowiek",
+    "Head/Glowa",
+    "atak:9"
+   ]
+  },
+  "unique_smok_klata/Swiec_Zyly_P": {
+   "cialo": [
+    -0.592,
+    "czlowiek",
+    "Head/Glowa",
+    31.93
+   ],
+   "zbroja": [
+    0.0,
+    "unique_smok_klata/Skrzydlo_P",
+    25.25
+   ],
+   "klipy": [
+    -0.52,
+    "ork",
+    "Head/Glowa",
+    "bieg:9"
    ]
   },
   "unique_smok_pas/Swiec_Serce": {
