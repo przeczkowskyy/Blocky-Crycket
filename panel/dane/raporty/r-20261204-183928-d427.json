@@ -1,0 +1,23 @@
+{
+ "id": "r-20261204-183928-d427",
+ "tytul": "Zbroje Unique: części ruchome (gromy, szal, planety)",
+ "opis_md": "Trzy zbroje Unique dostały części ruchome. To modele z Blendera — w grze ich jeszcze nie ma.\n\n- **Smoczy Rycerz Burzy:** trzy gromy krążą pod chmurką nad hełmem, kryształ pasa wiruje i unosi się.\n- **Ninja Księżycowego Cienia:** końce szala powiewają za karkiem, końce szarfy kołyszą się, shuriken przy pasie wiruje.\n- **Kosmiczny Arcykot:** dwie planety krążą nad kapeluszem w przeciwne strony, spirala galaktyki się obraca.\n\nKontrola na 7 rasach: żadna ruchoma część nie wchodzi w ciało ani w resztę zbroi, w spoczynku i w klipach świata.\n\nRuch gra moduł zbroi (`StrojeKotaSiatki`), klient efektów broni zostaje bez zmian. Stoi na niskiej jakości grafiki i daleko od kamery.\n\nNie sprawdzone: ruch w grze (modele czekają na zgodę Pawła na wgranie) i odstęp krążących części od broni w dłoni.\n\nOcena razem ze stylem zbroi: pytanie 165.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-04T18:39:28+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/zbroje_gladkie_unique.py",
+   "etykieta": "Opis zbroi Unique"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "gra": "bc"
+}

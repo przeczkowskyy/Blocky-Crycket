@@ -12,7 +12,7 @@
    "pos": [
     0.0,
     0.77,
-    0.8
+    0.942
    ],
    "opis": "kryształ: iskry"
   }
@@ -21,6 +21,11 @@
   "Swiec_Krysztal": {
    "neon": "2EC8FF",
    "puls": 0.7
+  },
+  "Swiec_Serce": {
+   "neon": "2EC8FF",
+   "puls": 0.8,
+   "ruch": "kryształ wiruje (75°/s) i unosi się ±0,03"
   }
  },
  "slowa": "słowa jak w swiat/efekty_broni/README.md (gra je klient efektów broni): puls, luki, aura, pyl, krytyk, pryzmat; własne zbroi: chmura (StrojeKotaSiatki)",

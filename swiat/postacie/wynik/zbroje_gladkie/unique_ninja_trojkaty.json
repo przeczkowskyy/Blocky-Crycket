@@ -1,7 +1,11 @@
 {
  "unique_ninja_helm": {
-  "Helm": 4190,
-  "Swiec_Ksiezyc": 204
+  "Helm": 4194,
+  "Swiec_Ksiezyc": 204,
+  "Szal_A1": 180,
+  "Szal_A2": 180,
+  "Szal_B1": 180,
+  "Szal_B2": 180
  },
  "unique_ninja_klata": {
   "Klata": 2008,
@@ -13,8 +17,11 @@
   "Swiec_Ksiezyc": 204
  },
  "unique_ninja_pas": {
-  "Pas": 1508,
-  "Swiec_Ksiezyc": 204
+  "Pas": 848,
+  "Swiec_Ksiezyc": 204,
+  "Szarfa_A": 120,
+  "Szarfa_B": 120,
+  "Shuriken": 432
  },
  "unique_ninja_buty": {
   "But_Golen": 720,

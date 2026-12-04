@@ -20,6 +20,15 @@
   "Swiec_Ksiezyc": {
    "neon": "DCEBFF",
    "puls": 0.7
+  },
+  "Szarfa_A": {
+   "ruch": "koniec szarfy: kołysanie na boki ±8°"
+  },
+  "Szarfa_B": {
+   "ruch": "koniec szarfy: kołysanie na boki ±8°"
+  },
+  "Shuriken": {
+   "ruch": "shuriken wiruje w miejscu, 150°/s"
   }
  }
 }

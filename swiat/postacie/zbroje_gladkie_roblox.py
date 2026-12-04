@@ -14,7 +14,8 @@ na modele bez pytania, stan zapisywany przed wysłaniem), własny plik stanu zbr
 Wzór przedmiotu w kontenerze: Model <id> (atrybuty Wygenerowane, Slot, Nazwa, NazwaPL, Zestaw, Klasa, Rzadkosc,
 UszyKolor, UszySrodek, Ukrywa, Zakrywa, ZasobModelu), w nim siatki MeshPart o nazwach z GLB. Atrybuty siatki: Kosc
 (kość kota), Poz (Vector3 — środek siatki względem środka kości, układ kości Roblox), Para („x” / „y180” — ta sama
-siatka także na kości Right…), Neon (świecąca: Material Neon, kolor z opisu). Kota ubiera moduł
+siatka także na kości Right…), Neon (świecąca: Material Neon, kolor z opisu), Ruch* (część ruchoma: RuchPunkt, RuchOs,
+RuchPredkosc, RuchKat, RuchOkres, RuchFaza, RuchUnos, RuchUnosOkres, RuchRodzic — z pola „ruch” siatki). Kota ubiera moduł
 src/shared/StrojeKotaSiatki.luau (ReplicatedStorage.Shared).
 
 Importer GLB obraca układ o 180° wokół Y (pomiar z broni, bronie_klas_zasoby.json „_import”): siatka bez obrotu na
@@ -123,6 +124,22 @@ for _, s in ipairs(spec.siatki) do
 	if s.para then p:SetAttribute("Para", s.para) end
 	if s.puls then p:SetAttribute("Puls", s.puls) end
 	if s.migotanie then p:SetAttribute("Migotanie", true) end
+	if s.ruch then
+		-- część ruchoma (StrojeKotaSiatki: Weld „RuchZbroi” i pętla klienta) — punkt i oś w układzie kości Roblox
+		local r = s.ruch
+		p:SetAttribute("Ruch", true)
+		p:SetAttribute("RuchPunkt", Vector3.new(r.punkt[1], r.punkt[2], r.punkt[3]))
+		p:SetAttribute("RuchOs", Vector3.new(r.os[1], r.os[2], r.os[3]))
+		p:SetAttribute("RuchPredkosc", r.predkosc or 0)
+		p:SetAttribute("RuchKat", r.kat or 0)
+		p:SetAttribute("RuchOkres", r.okres or 2.5)
+		p:SetAttribute("RuchFaza", r.faza or 0)
+		if r.unos then
+			p:SetAttribute("RuchUnos", Vector3.new(r.unos[1], r.unos[2], r.unos[3]))
+			p:SetAttribute("RuchUnosOkres", r.unos_okres or 2.5)
+		end
+		if r.rodzic then p:SetAttribute("RuchRodzic", r.rodzic) end
+	end
 	if s.glowna then
 		p:SetAttribute("Glowna", true)
 		for _, z in ipairs(s.zaczepy or {}) do
@@ -209,6 +226,19 @@ def spec_przedmiotu(b, asset):
             s["puls"] = dane_cz["puls"]
         if dane_cz.get("migotanie"):
             s["migotanie"] = True
+        r = p["siatki"][s["nazwa"]].get("ruch")
+        if r:
+            # układ kości Roblox = układ danych obrócony o 180° wokół Y (jak „poz”); kąt obrotu bez zmiany znaku
+            sk = p["siatki"][s["nazwa"]]["srodek"]
+            pl = [r["punkt"][i] - sk[i] for i in range(3)]
+            s["ruch"] = {"punkt": [round(-pl[0], 4), round(pl[1], 4), round(-pl[2], 4)],
+                         "os": [round(-r["os"][0], 5), round(r["os"][1], 5), round(-r["os"][2], 5)],
+                         "predkosc": r.get("predkosc", 0.0), "kat": r.get("kat", 0.0), "okres": r.get("okres", 2.5),
+                         "faza": r.get("faza", 0.0), "rodzic": r.get("rodzic")}
+            if r.get("unos"):
+                u = r["unos"]
+                s["ruch"]["unos"] = [round(-u[0], 4), round(u[1], 4), round(-u[2], 4)]
+                s["ruch"]["unos_okres"] = r.get("unos_okres", 2.5)
         if s["nazwa"] == glowna:
             s["glowna"] = True
             sr = p["siatki"][glowna]["srodek"]

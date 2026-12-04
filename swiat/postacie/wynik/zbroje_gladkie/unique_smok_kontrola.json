@@ -1007,5 +1007,45 @@
     "chod:3"
    ]
   ]
+ },
+ "ruchome": {
+  "unique_smok_helm/Swiec_Gromy": {
+   "cialo": [
+    -0.158,
+    "polbog",
+    "Head/Aureola 13",
+    3.56
+   ],
+   "zbroja": [
+    0.0,
+    "",
+    0.0
+   ],
+   "klipy": [
+    -2.2,
+    "ork",
+    "LeftLowerArm/Futro przedramie",
+    "skok:9"
+   ]
+  },
+  "unique_smok_pas/Swiec_Serce": {
+   "cialo": [
+    -0.232,
+    "ork",
+    "LowerTorso/Klamra",
+    20.26
+   ],
+   "zbroja": [
+    0.0,
+    "",
+    0.0
+   ],
+   "klipy": [
+    -0.396,
+    "czlowiek",
+    "LeftUpperLeg/Nogawka",
+    "bieg:9"
+   ]
+  }
  }
 }

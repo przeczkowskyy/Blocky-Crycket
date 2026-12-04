@@ -96,15 +96,44 @@ def ujecia(d, obiekty, wyj, rozmiar=760):
     return pliki
 
 
+def _macierz_ruchu(r, t):
+    """Ruch części w chwili t w układzie danych (świat kota w spoczynku) — wzór jak zbroje_gladkie.macierz_ruchu."""
+    kat = math.radians(r.get("predkosc", 0.0)) * t
+    if r.get("kat"):
+        kat += math.radians(r["kat"]) * math.sin(2 * math.pi * (t / r.get("okres", 2.5) + r.get("faza", 0.0)))
+    p = Vector(r["punkt"])
+    M = Matrix.Translation(p) @ Matrix.Rotation(kat, 4, Vector(r["os"]).normalized()) @ Matrix.Translation(-p)
+    if r.get("unos"):
+        M = Matrix.Translation(Vector(r["unos"]) * math.sin(2 * math.pi * t / r.get("unos_okres", 2.5))) @ M
+    return M
+
+
+def _rusz_czesci(ruchome, t):
+    """Części ruchome w chwili t: obrót w pozie spoczynku (macierz obiektu działa przed modyfikatorem Armature,
+    więc część idzie dalej za swoją kością)."""
+    C4 = C3.to_4x4()
+    C4T = C3T.to_4x4()
+    opisy = {(z, n): r for _o, _b, r, z, n in ruchome}
+    for o, baza, r, z, n in ruchome:
+        M, ile = _macierz_ruchu(r, t), 0
+        while r.get("rodzic") and (z, r["rodzic"]) in opisy and ile < 5:
+            r = opisy[(z, r["rodzic"])]
+            M = _macierz_ruchu(r, t) @ M
+            ile += 1
+        o.matrix_world = C4 @ M @ C4T @ baza
+
+
 def _zloz_kota(k):
-    """Kot rasy w zbroi (wszystkie GLB): siatki przypięte do kości w pozie spoczynku. Zwraca (model, siatki zbroi)."""
+    """Kot rasy w zbroi (wszystkie GLB): siatki przypięte do kości w pozie spoczynku. Zwraca (model, siatki zbroi);
+    części ruchome (pole „ruch” siatki) zapisuje w k["_ruchome"] jako (obiekt, macierz wyjściowa, ruch, nr, nazwa)."""
+    k["_ruchome"] = []
     with open(k["plik_pakietu"], encoding="utf-8") as f:
         pak = json.load(f)
     d = next(m for m in pak["modele"] if m["id"] == k["id_modelu"])
     BP.nowa_scena(30)
     m = BP.zbuduj_postac(d, k["tmp"])
     zbroja = []
-    for z in k["zbroje"]:
+    for nr, z in enumerate(k["zbroje"]):
         przed = set(bpy.data.objects)
         bpy.ops.import_scene.gltf(filepath=z["glb"])
         nowe = [o for o in bpy.data.objects if o not in przed and o.type == "MESH"]
@@ -137,6 +166,9 @@ def _zloz_kota(k):
                 BP.przypnij(o, m["arm"], kosc)
                 o.matrix_parent_inverse = Matrix.Identity(4)
                 zbroja.append(o)
+                if i == 0 and opis.get("ruch"):
+                    bpy.context.view_layer.update()
+                    k["_ruchome"].append((o, o.matrix_world.copy(), opis["ruch"], nr, nazwa))
     return m, zbroja
 
 
@@ -148,6 +180,8 @@ def kot(k):
     BP.ustaw_akcje(m["arm"], m["akcje"][k["klip"]])
     f = float(k["klatka"])
     sc.frame_set(int(f), subframe=f - int(f))
+    if k.get("chwila_ruchu") is not None:
+        _rusz_czesci(k["_ruchome"], float(k["chwila_ruchu"]))
     bpy.context.view_layer.update()
     model = m["render"] + zbroja
     roz = max(BP.wymiary(BP.skrzynka(model)))
@@ -233,6 +267,7 @@ def film(k):
         while f <= f1 + 1e-6:
             sc.frame_set(int(f), subframe=f - int(f))
             t = nr / fps
+            _rusz_czesci(k["_ruchome"], t)
             for g, baza in gniazda:
                 g.default_value = baza * (1.0 + 0.75 * math.sin(2 * math.pi * t / 1.1))
             rnd = random.Random(1000 + nr)

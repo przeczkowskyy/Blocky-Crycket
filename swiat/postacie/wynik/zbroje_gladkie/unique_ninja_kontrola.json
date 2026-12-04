@@ -495,6 +495,12 @@
     "skok:9"
    ],
    [
+    "unique_ninja_helm/Helm",
+    "TailTip/Ogon kepka 0",
+    0.199,
+    "bieg:3"
+   ],
+   [
     "unique_ninja_klata/Klata",
     "LeftUpperLeg/Nogawka",
     0.156,
@@ -575,8 +581,8 @@
    [
     "unique_ninja_pas/Pas",
     "TailTip/Ogon b",
-    0.101,
-    "skok:9"
+    0.1,
+    "skok:15"
    ],
    [
     "unique_ninja_rekawice/Rekawica (P)",
@@ -595,12 +601,6 @@
     "LeftLowerArm/Lata reka",
     0.086,
     "atak:9"
-   ],
-   [
-    "unique_ninja_helm/Helm",
-    "TailTip/Ogon kepka 2",
-    0.081,
-    "bieg:3"
    ],
    [
     "unique_ninja_pas/Pas",
@@ -853,12 +853,6 @@
     "atak:9"
    ],
    [
-    "unique_ninja_helm/Helm",
-    "TailTip/Kita czubek",
-    0.1,
-    "bieg:3"
-   ],
-   [
     "unique_ninja_rekawice/Rekawica (P)",
     "RightUpperArm/Futro ramie",
     0.097,
@@ -1073,5 +1067,140 @@
     "chod:3"
    ]
   ]
+ },
+ "ruchome": {
+  "unique_ninja_helm/Szal_A1": {
+   "cialo": [
+    -0.111,
+    "demon",
+    "Head/Glowa",
+    4.98
+   ],
+   "zbroja": [
+    0.01,
+    "unique_ninja_helm/Helm",
+    20.26
+   ],
+   "klipy": [
+    -0.294,
+    "ork",
+    "LowerTorso/Pas",
+    "bieg:9"
+   ]
+  },
+  "unique_ninja_helm/Szal_A2": {
+   "cialo": [
+    -0.431,
+    "ork",
+    "LowerTorso/Pas",
+    24.72
+   ],
+   "zbroja": [
+    0.0,
+    "",
+    0.0
+   ],
+   "klipy": [
+    -0.087,
+    "ork",
+    "LowerTorso/Pas",
+    "bieg:9"
+   ]
+  },
+  "unique_ninja_helm/Szal_B1": {
+   "cialo": [
+    -0.131,
+    "demon",
+    "Head/Glowa",
+    14.43
+   ],
+   "zbroja": [
+    0.014,
+    "unique_ninja_helm/Helm",
+    39.15
+   ],
+   "klipy": [
+    -0.258,
+    "elf",
+    "TailTip/Kita zabek 2",
+    "bieg:3"
+   ]
+  },
+  "unique_ninja_helm/Szal_B2": {
+   "cialo": [
+    -0.382,
+    "demon",
+    "Head/Glowa",
+    14.43
+   ],
+   "zbroja": [
+    0.0,
+    "",
+    0.0
+   ],
+   "klipy": [
+    -0.156,
+    "elf",
+    "TailTip/Kita zabek 2",
+    "bieg:3"
+   ]
+  },
+  "unique_ninja_pas/Szarfa_A": {
+   "cialo": [
+    -0.196,
+    "demon",
+    "LowerTorso/Spodenki",
+    39.15
+   ],
+   "zbroja": [
+    0.01,
+    "unique_ninja_pas/Pas",
+    34.16
+   ],
+   "klipy": [
+    -0.296,
+    "ork",
+    "RightUpperLeg/Nogawka",
+    "bieg:3"
+   ]
+  },
+  "unique_ninja_pas/Szarfa_B": {
+   "cialo": [
+    -0.195,
+    "demon",
+    "LowerTorso/Spodenki",
+    8.59
+   ],
+   "zbroja": [
+    0.006,
+    "unique_ninja_pas/Swiec_Ksiezyc",
+    7.21
+   ],
+   "klipy": [
+    -0.295,
+    "czlowiek",
+    "LeftUpperLeg/Nogawka",
+    "bieg:9"
+   ]
+  },
+  "unique_ninja_pas/Shuriken": {
+   "cialo": [
+    -0.154,
+    "ork",
+    "LowerTorso/Pas",
+    2.3
+   ],
+   "zbroja": [
+    0.006,
+    "unique_ninja_klata/Klata",
+    0.4
+   ],
+   "klipy": [
+    -0.279,
+    "czlowiek",
+    "LeftLowerArm/Futro przedramie",
+    "bieg:3"
+   ]
+  }
  }
 }

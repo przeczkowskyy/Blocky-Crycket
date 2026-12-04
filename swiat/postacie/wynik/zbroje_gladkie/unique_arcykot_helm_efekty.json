@@ -26,12 +26,19 @@
  "czesci": {
   "Swiec_Galaktyka": {
    "neon": "E7C7FF",
-   "puls": 0.8
+   "puls": 0.8,
+   "ruch": "spirala galaktyki obraca się w miejscu, 35°/s"
   },
   "Swiec_Gwiazdy": {
    "neon": "FFE08A",
    "puls": 0.9,
    "migotanie": true
+  },
+  "Orbita_Planeta": {
+   "ruch": "planeta z pierścieniem krąży nad kapeluszem, 45°/s"
+  },
+  "Orbita_Ksiezyc": {
+   "ruch": "mała planeta krąży w przeciwną stronę, 110°/s"
   }
  }
 }

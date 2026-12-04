@@ -16,6 +16,16 @@
 	pulsują, tęczowa obwódka Unique obejmuje cały przedmiot). Spawy zostają do kości — hierarchia ich nie zmienia.
 	Własne słowo zbroi: „chmura” — chmurka burzowa z błyskami nad zaczepem Efekt_Chmura (ten moduł).
 
+	Części ruchome zbroi (własny ruch tego modułu, klient efektów broni ich nie rusza): siatka z atrybutem Ruch
+	zamiast WeldConstraint dostaje Weld „RuchZbroi” (Part0 = kość) i tag RuchZbroi, a pętla klienta obraca jego C0
+	wokół punktu i osi w układzie kości:
+		kąt(t) = RuchPredkosc·t + RuchKat·sin(2π·(t / RuchOkres + RuchFaza))        [stopnie/s, stopnie, s, 0–1]
+		C0(t)  = przesunięcie(RuchUnos·sin(2π·t / RuchUnosOkres)) · obrót wokół (RuchPunkt, RuchOs) o kąt(t) · C0
+	RuchPunkt / RuchUnos: Vector3 względem środka kości (studa), RuchOs: wektor jednostkowy. RuchRodzic (nazwa innej
+	siatki ruchomej tego przedmiotu): ruch rodzica składa się z własnym (drugi człon szala idzie za pierwszym).
+	Krążenie (planety) = stała prędkość wokół punktu poza siatką, kołysanie (szal) = RuchKat bez prędkości. Ruch
+	stoi (część w miejscu z modelu) na niskiej jakości grafiki, dalej niż 120 studów od kamery i gdy kot jest schowany.
+
 	API jak StrojeKota / StrojeKotaWojownika:
 		S.ma(id) -> boolean      S.zestaw(nazwa) -> { id }?      S.zaloz(model, id, skala?) -> { BasePart }
 		S.zdejmij(model)
@@ -24,12 +34,15 @@
 
 local RS = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local CollectionService = game:GetService("CollectionService")
 
 local S = {}
 local KONTENER = "ZbrojeKota"
 local FOLDER = "StrojKota"
 local SKALA_OSLONY = 1.16
 local TAG_EFEKTOW = "EfektyBroni"
+local TAG_RUCHU = "RuchZbroi"
+local ZASIEG_RUCHU = 120 -- studa od kamery; dalej części ruchome stoją (jak w kliencie efektów broni)
 
 -- chmurki burzowe: [emiter chmury] = { bryla, blysk, nastepny }; gasną razem ze schowanym kotem (walka, stół)
 local chmury: { [ParticleEmitter]: any } = {}
@@ -101,6 +114,116 @@ local function chmura(bryla: BasePart, zaczep: Attachment, kolor: Color3, sk: nu
 	b.Parent = zaczep
 	chmury[e] = { bryla = bryla, blysk = b, nastepny = os.clock() + 1 }
 	pilnujChmur()
+end
+
+-- ---------------------------------------------------------------------------- części ruchome (tag RuchZbroi)
+local ruchome: { [BasePart]: any } = {}
+local ileRuchomych = 0
+local petlaRuchu: RBXScriptConnection? = nil
+local niskaJakosc = false
+
+local function jakosc(): number
+	local ok, poziom = pcall(function()
+		return UserSettings():GetService("UserGameSettings").SavedQualityLevel.Value
+	end)
+	if not ok or poziom == 0 then
+		return 5 -- automatyczna: jak średnia (tak samo liczy klient efektów broni)
+	end
+	return poziom
+end
+
+local function macierzRuchu(r: any, t: number): CFrame
+	local kat = r.predkosc * t
+	if r.kat ~= 0 then
+		kat += r.kat * math.sin(2 * math.pi * (t / r.okres + r.faza))
+	end
+	local m = CFrame.new(r.punkt) * CFrame.fromAxisAngle(r.os, kat) * CFrame.new(-r.punkt)
+	if r.unos then
+		m = CFrame.new(r.unos * math.sin(2 * math.pi * t / r.unosOkres)) * m
+	end
+	return m
+end
+
+local function krokRuchu()
+	local kamera = workspace.CurrentCamera
+	local oko = if kamera then kamera.CFrame.Position else Vector3.zero
+	local t = os.clock()
+	for p, r in pairs(ruchome) do
+		local gra = not niskaJakosc and p.Transparency < 0.99 and p.LocalTransparencyModifier < 0.99
+			and (p.Position - oko).Magnitude <= ZASIEG_RUCHU
+		if gra then
+			local m = macierzRuchu(r, t)
+			local nazwa, x, ile = r.rodzic, p, 0
+			while nazwa and ile < 4 do -- łańcuch: ruch rodzica przed własnym
+				local rodzic = x.Parent and x.Parent:FindFirstChild(nazwa)
+				local rr = rodzic and ruchome[rodzic]
+				if not rr then
+					break
+				end
+				m = macierzRuchu(rr, t) * m
+				nazwa, x, ile = rr.rodzic, rodzic, ile + 1
+			end
+			r.weld.C0 = m * r.baza
+			r.gra = true
+		elseif r.gra then
+			r.weld.C0 = r.baza
+			r.gra = false
+		end
+	end
+end
+
+local function dodajRuchomy(p: Instance)
+	if not p:IsA("BasePart") or ruchome[p] then
+		return
+	end
+	local w = p:FindFirstChild("RuchZbroi")
+	local baza = p:GetAttribute("RuchBaza")
+	if not (w and w:IsA("Weld")) or typeof(baza) ~= "CFrame" then
+		return
+	end
+	local os_ = p:GetAttribute("RuchOs")
+	local punkt, unos = p:GetAttribute("RuchPunktSk"), p:GetAttribute("RuchUnosSk")
+	ruchome[p] = {
+		weld = w, baza = baza, gra = false,
+		punkt = if typeof(punkt) == "Vector3" then punkt else Vector3.zero,
+		os = if typeof(os_) == "Vector3" and os_.Magnitude > 0.01 then os_.Unit else Vector3.yAxis,
+		predkosc = math.rad(p:GetAttribute("RuchPredkosc") or 0),
+		kat = math.rad(p:GetAttribute("RuchKat") or 0),
+		okres = math.max(0.1, p:GetAttribute("RuchOkres") or 2.5),
+		faza = p:GetAttribute("RuchFaza") or 0,
+		unos = if typeof(unos) == "Vector3" then unos else nil,
+		unosOkres = math.max(0.1, p:GetAttribute("RuchUnosOkres") or 2.5),
+		rodzic = p:GetAttribute("RuchRodzic"),
+	}
+	ileRuchomych += 1
+	if not petlaRuchu then
+		niskaJakosc = jakosc() <= 3
+		petlaRuchu = RunService.Heartbeat:Connect(krokRuchu)
+	end
+end
+
+local function usunRuchomy(p: Instance)
+	if ruchome[p :: any] then
+		ruchome[p :: any] = nil
+		ileRuchomych -= 1
+		if ileRuchomych <= 0 and petlaRuchu then
+			petlaRuchu:Disconnect()
+			petlaRuchu = nil
+		end
+	end
+end
+
+if RunService:IsClient() then
+	CollectionService:GetInstanceAddedSignal(TAG_RUCHU):Connect(dodajRuchomy)
+	CollectionService:GetInstanceRemovedSignal(TAG_RUCHU):Connect(usunRuchomy)
+	for _, p in ipairs(CollectionService:GetTagged(TAG_RUCHU)) do
+		dodajRuchomy(p)
+	end
+	pcall(function()
+		UserSettings():GetService("UserGameSettings"):GetPropertyChangedSignal("SavedQualityLevel"):Connect(function()
+			niskaJakosc = jakosc() <= 3
+		end)
+	end)
 end
 
 local function kontener(): Instance?
@@ -275,9 +398,26 @@ function S.zaloz(model: Instance, id: string, skala: number?): { BasePart }
 						p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.Massless = false, false, false, false, true
 						p.CastShadow = false
 						p.CFrame = kosc.CFrame * CFrame.new(strona[2] * sk) * strona[3]
-						local w = Instance.new("WeldConstraint")
-						w.Part0, w.Part1 = kosc, p
-						w.Parent = p
+						local ruchoma = cz:GetAttribute("Ruch") == true and i == 1 and cz:GetAttribute("Glowna") ~= true
+						if ruchoma then
+							-- część ruchoma: Weld do kości, C0 obraca pętla klienta (tag RuchZbroi)
+							local w = Instance.new("Weld")
+							w.Name = "RuchZbroi"
+							w.Part0, w.Part1 = kosc, p
+							w.C0 = kosc.CFrame:ToObjectSpace(p.CFrame)
+							w.Parent = p
+							p:SetAttribute("RuchBaza", w.C0)
+							local punkt, unos = cz:GetAttribute("RuchPunkt"), cz:GetAttribute("RuchUnos")
+							p:SetAttribute("RuchPunktSk", if typeof(punkt) == "Vector3" then punkt * sk else Vector3.zero)
+							if typeof(unos) == "Vector3" then
+								p:SetAttribute("RuchUnosSk", unos * sk)
+							end
+							p:AddTag(TAG_RUCHU)
+						else
+							local w = Instance.new("WeldConstraint")
+							w.Part0, w.Part1 = kosc, p
+							w.Parent = p
+						end
 						if cz:GetAttribute("Glowna") == true and i == 1 then
 							glowny = p
 							for _, a in ipairs(p:GetChildren()) do

@@ -38,6 +38,30 @@ def _ikona(x0, x1):
     return (x0, RZAD[0], x1, RZAD[1])
 
 
+def _okrag(P, nach, r, kat):
+    """Punkt na okręgu o środku P i promieniu r, pochylonym o `nach`° (przód niżej, tył wyżej): kąt 0 = lewa strona
+    kota, 90 = tył. Zwraca (punkt, styczna, promień, oś okręgu) — oś podaje się jako oś krążenia (ZG.ruch)."""
+    a, f = math.radians(nach), math.radians(kat)
+    n = (0.0, math.cos(a), math.sin(a))
+    e1, e2 = (1.0, 0.0, 0.0), (0.0, math.sin(a), -math.cos(a))
+    rad = tuple(math.cos(f) * e1[i] + math.sin(f) * e2[i] for i in range(3))
+    st = tuple(-math.sin(f) * e1[i] + math.cos(f) * e2[i] for i in range(3))
+    return tuple(P[i] + r * rad[i] for i in range(3)), st, rad, n
+
+
+# gromy krążące pod chmurką burzową nad hełmem (część ruchoma hełmu): środek okręgu, pochylenie, promień
+GROMY = ((0.0, 4.93, -0.2), 8.0, 0.80)
+
+
+def _grom(siatka, kat, wys=0.58):
+    """Zygzak pioruna stojący na okręgu GROMY pod kątem `kat` (świeci; płaszczyzna zygzaka styczna do okręgu)."""
+    c, st, _rad, n = _okrag(GROMY[0], GROMY[1], GROMY[2], kat)
+    pts = [tuple(c[i] + u * st[i] + v * wys * n[i] for i in range(3))
+           for u, v in ((0.06, 0.5), (-0.13, 0.1), (0.08, 0.02), (-0.04, -0.5))]
+    return loft(siatka, pts, [0.062, 0.08, 0.066, 0.014], [0.05, 0.062, 0.05, 0.014], "n", segm=6, szer=st,
+                konce=("kopula", "szpic"), kopula=0.5, bez_decymacji=True)
+
+
 def _efekty(id_, nazwa, zaczepy, czesci, efekty):
     return {"id": id_, "nazwa": nazwa, "set": "Smoczy Rycerz Burzy", "klasa": "wojownik", "rzadkosc": "unique",
             "kolor_efektu": "4FC3FF", "kolor_efektu2": "FFFFFF", "efekty": efekty, "zaczepy": zaczepy,
@@ -116,15 +140,24 @@ def helm():
     for y, h in ((3.18, 0.30), (2.86, 0.28), (2.54, 0.25), (2.24, 0.21)):                # grzbiet po karku
         cz.append(stozek(S, (0, y, -0.95), (0, y + h * 0.75, -0.97 - h), 0.11, "ld", segm=8,
                          tony=[{"t": [0.55, 1.0], "ton": "lj"}]))
+    # trzy gromy krążą pod chmurką burzową (część ruchoma — animacja Unique; w spoczynku stoją jak w modelu)
+    SGR = "Swiec_Gromy"
+    for kat in (305, 65, 185):
+        cz.append(_grom(SGR, kat))
+    os_gromow = _okrag(GROMY[0], GROMY[1], GROMY[2], 0)[3]
     efekty = _efekty("unique_smok_helm", "Hełm Smoczego Rycerza Burzy", {
         "Efekt_Iskry": {"pos": [0.0, 4.05, -1.35], "opis": "między rogami: iskry"},
         "Efekt_Luk0": {"pos": [0.93, 4.26, -1.82], "opis": "szpic lewego rogu"},
         "Efekt_Luk1": {"pos": [-0.93, 4.26, -1.82], "opis": "szpic prawego rogu"},
         "Efekt_Chmura": {"pos": [0.0, 4.95, -0.2], "opis": "chmurka burzowa nad głową"}},
-        {SO: {"neon": NEON, "puls": 0.8}}, "luki,puls,chmura,pryzmat")
+        {SO: {"neon": NEON, "puls": 0.8},
+         SGR: {"neon": NEON, "puls": 0.9, "migotanie": True, "ruch": "trzy gromy krążą pod chmurką, 80°/s"}},
+        "luki,puls,chmura,pryzmat")
     return {"id": "unique_smok_helm", "rzecz": "helm", "nazwa": "Hełm Smoczego Rycerza Burzy",
             "nazwa_en": "Storm Dragon Helm", "paleta": PALETA, "ikona": _ikona(30, 292),
-            "siatki": {S: {"kosc": "Head", "budzet": 6200}, SO: {"kosc": "Head", "budzet": 300, "neon": NEON}},
+            "siatki": {S: {"kosc": "Head", "budzet": 6200}, SO: {"kosc": "Head", "budzet": 300, "neon": NEON},
+                       SGR: {"kosc": "Head", "budzet": 300, "neon": NEON,
+                             "ruch": ZG.ruch(GROMY[0], os_gromow, predkosc=80.0)}},
             "czesci": cz, "uszy": {"kolor": PALETA["l"], "srodek": PALETA["z"]},
             "ukrywa": ZG.WLOSY_HELMU + ("^Warkocz",),
             # brwi, powieki i blizna rasy wchodzą górą pod okap hełmu, jak pod daszek (twarz zostaje odsłonięta)
@@ -272,7 +305,10 @@ def pas():
     # oprawa i kryształ z przodu
     cz.append(kula(S, (0, 0.77, CZ + B + 0.005), 0.25, "s", skala=(1.0, 1.14, 0.26), segm=6, n=4,
                    tony=[{"ny": [-1.0, -0.2], "ton": "sd"}], bez_decymacji=True))
-    cz.append(klejnot(SK, (0, 0.77, CZ + B + 0.055), 0.155, 0.225, "nk", segm=6, skala=(1.0, 1.0, 0.6)))
+    # kryształ burzy unosi się przed oprawą, wiruje i lekko faluje (część ruchoma — animacja Unique); spłaszczony,
+    # żeby obrót było widać także w świeceniu bez cieni
+    SS, ZC = "Swiec_Serce", CZ + B + 0.235
+    cz.append(klejnot(SS, (0, 0.77, ZC), 0.14, 0.225, "nk", segm=4, skala=(1.0, 1.0, 0.5)))
     for x in (0.34, -0.34):                                                   # klamry obok kryształu
         p = na_pasie(x, wys=0.012)
         cz.append(loft(S, [(p[0], 0.685, p[2]), (p[0], 0.855, p[2])], 0.07, 0.045, "s", n=4.0, segm=8,
@@ -282,12 +318,16 @@ def pas():
     for x in (0.845, -0.845):
         cz.append(klejnot(SK, (x, 0.77, CZ), 0.05, 0.075, "nk", segm=4, rot=(0, 90, 0)))
     efekty = _efekty("unique_smok_pas", "Pas Smoczego Rycerza Burzy", {
-        "Efekt_Iskry": {"pos": [0.0, 0.77, 0.80], "opis": "kryształ: iskry"}},
-        {SK: {"neon": NEON_K, "puls": 0.7}}, "puls,pryzmat")
+        "Efekt_Iskry": {"pos": [0.0, 0.77, round(ZC, 3)], "opis": "kryształ: iskry"}},
+        {SK: {"neon": NEON_K, "puls": 0.7},
+         SS: {"neon": NEON_K, "puls": 0.8, "ruch": "kryształ wiruje (75°/s) i unosi się ±0,03"}}, "puls,pryzmat")
     return {"id": "unique_smok_pas", "rzecz": "pas", "nazwa": "Pas Smoczego Rycerza Burzy",
             "nazwa_en": "Storm Dragon Belt", "paleta": PALETA, "ikona": _ikona(835, 1075),
             "siatki": {S: {"kosc": "LowerTorso", "budzet": 1500}, SK: {"kosc": "LowerTorso", "budzet": 400,
-                                                                       "neon": NEON_K}},
+                                                                       "neon": NEON_K},
+                       SS: {"kosc": "LowerTorso", "budzet": 60, "neon": NEON_K,
+                            "ruch": ZG.ruch((0, 0.77, ZC), (0, 1, 0), predkosc=75.0, unos=(0, 0.03, 0),
+                                            unos_okres=2.2)}},
             "czesci": cz, "efekty": efekty, "okrywa": [("LowerTorso", (-0.75, -0.18, -0.67), (0.75, -0.03, 0.62))],
             "przechodzi": ["^Ogon u nasady"],                                        # ogon wychodzi spod pasa
             "ujecia": [{"nazwa": "czesc", "kamera": (0.3, 0.15, 1.0)}]}
@@ -368,18 +408,34 @@ def ninja_helm():
     cz.append(kula(S, (0, 3.21, zf - 0.02), 0.2, "m", skala=(1.0, 1.0, 0.28), segm=14, n=6,
                    tony=[{"ny": [-1.0, -0.3], "ton": "md"}]))
     cz.append(SZ.luk_plaski(SO, (0.03, 3.21, zf + 0.045), 0.105, 55, 305, 0.085, "n", grub=0.03))
-    # szal: dwa końce powiewają za karkiem
-    for x, dl in ((-0.42, 0.62), (-0.2, 0.46)):                              # końce szala na plecach
-        cz.append(loft(S, [(x, 1.97, -0.9), (x - 0.04, 1.97 - dl * 0.5, -1.0), (x - 0.1, 1.97 - dl, -1.04)],
-                       [0.12, 0.12, 0.09], [0.04, 0.035, 0.025], "ad", n=2.4, segm=10, szer=(1, 0, 0), kopula=0.5,
-                       ile=7, tony=[{"kat": [20, 160], "ton": "a"}]))
+    # szal: dwa końce powiewają za karkiem (części ruchome — animacja Unique). Każdy koniec to dwa człony: górny
+    # kołysze się u nasady pod kołnierzem, dolny idzie za nim z opóźnieniem (fala). Po prawej stronie kota, bo ogon
+    # zawija w lewo.
+    siatki_szala, opis_szala = {}, {}
+    for lit, pkt, okres, faza, kat, os_ in (
+            ("A", [(-0.52, 1.97, -0.90), (-0.54, 1.72, -1.01), (-0.56, 1.49, -1.11), (-0.59, 1.24, -1.21),
+                   (-0.63, 0.99, -1.29)], 2.8, 0.0, (11.0, 18.0), (1, 0, 0.25)),
+            ("B", [(-0.13, 1.97, -0.92), (-0.13, 1.76, -1.02), (-0.12, 1.57, -1.11), (-0.11, 1.37, -1.20),
+                   (-0.09, 1.18, -1.27)], 3.3, 0.4, (12.0, 19.0), (1, 0, -0.3))):
+        g, d = "Szal_%s1" % lit, "Szal_%s2" % lit
+        cz.append(loft(g, pkt[:3], [0.17, 0.19, 0.19], [0.045, 0.042, 0.04], "ad", n=2.4, segm=10, szer=(1, 0, 0),
+                       kopula=0.5, ile=5, tony=[{"kat": [20, 160], "ton": "a"}]))
+        cz.append(loft(d, pkt[2:], [0.19, 0.185, 0.13], [0.04, 0.035, 0.026], "ad", n=2.4, segm=10,
+                       szer=(1, 0, 0), kopula=0.5, ile=5,
+                       tony=[{"kat": [20, 160], "ton": "a"}, {"t": [0.7, 1.0], "ton": "aj"}]))
+        siatki_szala[g] = {"kosc": "Head", "budzet": 180,
+                           "ruch": ZG.ruch(pkt[0], os_, kat=kat[0], okres=okres, faza=faza)}
+        siatki_szala[d] = {"kosc": "Head", "budzet": 180,
+                           "ruch": ZG.ruch(pkt[2], os_, kat=kat[1], okres=okres, faza=faza - 0.2, rodzic=g)}
+        opis_szala[g] = {"ruch": "górny człon końca szala: kołysanie ±%d°" % kat[0]}
+        opis_szala[d] = {"ruch": "dolny człon: idzie za górnym, ±%d° z opóźnieniem" % kat[1]}
     ef = _ef_ninja("unique_ninja_helm", "Kaptur Ninja Księżycowego Cienia",
-                   {"Efekt_Iskry": (0.0, 3.22, zf + 0.15)}, {SO: {"neon": NEON_NINJA, "puls": 0.8}},
+                   {"Efekt_Iskry": (0.0, 3.22, zf + 0.15)}, dict({SO: {"neon": NEON_NINJA, "puls": 0.8}}, **opis_szala),
                    "puls,aura,pryzmat")
     return SZ.przedmiot("unique_ninja_helm", "helm", "Kaptur Ninja Księżycowego Cienia", "Moonshadow Hood", PN,
                         _ik_ninja(40, 300, 250, 590),
-                        {S: {"kosc": "Head", "budzet": 4200}, SO: {"kosc": "Head", "budzet": 200,
-                                                                   "neon": NEON_NINJA}},
+                        dict({S: {"kosc": "Head", "budzet": 4200}, SO: {"kosc": "Head", "budzet": 200,
+                                                                        "neon": NEON_NINJA}}, **siatki_szala),
                         cz, uszy={"kolor": PN["a"], "srodek": PN["u"]}, ukrywa=ZG.WLOSY_HELMU + ("^Warkocz",),
                         przechodzi=SZ.TWARZ_PRZECHODZI, okrywa=SZ.GLOWA_OKRYWA, efekty=ef,
                         ujecia=[{"nazwa": "czesc", "kamera": (0.7, 0.22, 1.0)}])
@@ -440,25 +496,35 @@ def ninja_pas():
     cz.append(kula(S, P.przod(0.0), 0.17, "ad", skala=(1.1, 0.9, 0.4), segm=10, n=5, tony=[{"ny": [0.3, 1.0], "ton": "a"}]))
     q = P.przod(0.085)
     cz.append(SZ.luk_plaski(SO, (0.02, q[1], q[2]), 0.085, 55, 305, 0.07, "n", grub=0.026))
-    for x, dl in ((-0.16, 0.34), (0.1, 0.27)):
+    # końce szarfy kołyszą się na boki pod węzłem (części ruchome — animacja Unique)
+    ruchome, opis_r = {}, {}
+    for lit, x, dl, okres, faza in (("A", -0.16, 0.34, 2.4, 0.0), ("B", 0.1, 0.27, 2.9, 0.35)):
         z = P.przod(0.03)[2]
-        cz.append(loft(S, [(x, 0.72, z), (x * 1.2, 0.72 - dl * 0.5, z + 0.03), (x * 1.35, 0.72 - dl, z + 0.01)],
+        n = "Szarfa_" + lit
+        cz.append(loft(n, [(x, 0.72, z), (x * 1.2, 0.72 - dl * 0.5, z + 0.03), (x * 1.35, 0.72 - dl, z + 0.01)],
                        [0.085, 0.08, 0.06], [0.03, 0.028, 0.02], "ad", n=2.4, segm=8, szer=(1, 0, 0), kopula=0.5,
                        ile=6, tony=[{"kat": [250, 290], "ton": "a"}]))
-    # shuriken z lewej strony
+        ruchome[n] = {"kosc": "LowerTorso", "budzet": 120,
+                      "ruch": ZG.ruch((x, 0.74, z), (0.2, 0, 1), kat=8.0, okres=okres, faza=faza)}
+        opis_r[n] = {"ruch": "koniec szarfy: kołysanie na boki ±8°"}
+    # shuriken z lewej strony: wiruje w miejscu (część ruchoma)
     px = P.punkt(0.56, wys=0.03)
     for kat in (0, 90, 45, 135):
         k = math.radians(kat)
         dx, dy = math.cos(k) * (0.15 if kat % 90 == 0 else 0.07), math.sin(k) * (0.15 if kat % 90 == 0 else 0.07)
-        cz.append(loft(S, [(px[0] - dx, px[1] - dy, px[2]), (px[0], px[1], px[2] + 0.01), (px[0] + dx, px[1] + dy, px[2])],
+        cz.append(loft("Shuriken", [(px[0] - dx, px[1] - dy, px[2]), (px[0], px[1], px[2] + 0.01),
+                                    (px[0] + dx, px[1] + dy, px[2])],
                        [0.02, 0.022, 0.02], [0.012, 0.05, 0.012], "m", segm=6, szer=(0, 0, 1), kopula=0.4,
                        bez_decymacji=True))
+    ruchome["Shuriken"] = {"kosc": "LowerTorso", "budzet": 200,
+                           "ruch": ZG.ruch((px[0], px[1], px[2] + 0.005), (0, 0, 1), predkosc=-150.0)}
+    opis_r["Shuriken"] = {"ruch": "shuriken wiruje w miejscu, 150°/s"}
     ef = _ef_ninja("unique_ninja_pas", "Pas Ninja Księżycowego Cienia", {"Efekt_Iskry": (0.0, 0.77, 0.85)},
-                   {SO: {"neon": NEON_NINJA, "puls": 0.7}}, "puls,pryzmat")
+                   dict({SO: {"neon": NEON_NINJA, "puls": 0.7}}, **opis_r), "puls,pryzmat")
     return SZ.przedmiot("unique_ninja_pas", "pas", "Pas Ninja Księżycowego Cienia", "Moonshadow Sash", PN,
                         _ik_ninja(840, 355, 1060, 555),
-                        {S: {"kosc": "LowerTorso", "budzet": 1500},
-                         SO: {"kosc": "LowerTorso", "budzet": 120, "neon": NEON_NINJA}},
+                        dict({S: {"kosc": "LowerTorso", "budzet": 1500},
+                              SO: {"kosc": "LowerTorso", "budzet": 120, "neon": NEON_NINJA}}, **ruchome),
                         cz, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI, efekty=ef,
                         ujecia=[{"nazwa": "czesc", "kamera": (0.3, 0.15, 1.0)}])
 
@@ -490,14 +556,16 @@ def ninja_ksiezycowego_cienia():
 
 # =========================================================================== KOSMICZNY ARCYKOT (Mag)
 # Arkusz unique_3_sety.jpg, rząd 3. Broń zestawu: Kostur Czarnej Dziury (bronie_gladkie_unique.arcykot). Kapelusz
-# z uszami kota (osłony), spirala galaktyki i gwiazdy świecą; planety przy kapeluszu są nieruchome (krążenie części
-# umie tylko klient efektów broni — do uzgodnienia z Karolem).
+# z uszami kota (osłony), spirala galaktyki i gwiazdy świecą; planety krążą nad kapeluszem, a spirala się obraca
+# (części ruchome: pole „ruch” siatki, gra je StrojeKotaSiatki — własny ruch zbroi, bez zmian w kliencie efektów broni).
 PA = {"a": "4A3396", "ad": "30226C", "aj": "6C52C4", "c": "221748",          # tkanina nocnego nieba
       "r": "C65BD6", "rj": "E59AF0",                                          # mgławica, poduszki łap
       "z": "E8B84A", "zj": "F6D27A", "zd": "B07F2A",                          # złoto
       "p": "F0A247", "pj": "F8C987",                                          # planeta
       "u": "F2A07A", "n": "FFE08A", "g": "E7C7FF"}
 NEON_GW, NEON_GAL = "FFE08A", "E7C7FF"
+PLANETA = ((0.0, 4.90, -0.15), 10.0, 1.20)          # okrąg dużej planety: środek, pochylenie (przód niżej), promień
+KSIEZYC = ((0.0, 4.96, -0.15), 0.6)                 # okrąg małej planety: środek, promień (oś w arcykot_helm)
 
 
 def _ef_arcykot(id_, nazwa, zaczepy, czesci, slowa):
@@ -528,18 +596,38 @@ def arcykot_helm():
         rr = 0.93 + (0.68 - 0.93) * (y - 3.2) / 0.52 if y < 3.72 else 0.68 + (0.42 - 0.68) * (y - 3.72) / 0.44
         zz = -0.08 + math.sqrt(max(0.01, (rr * 0.94) ** 2 - x * x)) * 0.97
         cz.append(klejnot(SW, (x, y, zz), r, r * 1.6, "n", segm=4, skala=(1.0, 1.0, 0.6)))
-    # planety przy kapeluszu (nieruchome): z pierścieniem i mała
-    cz.append(kula(S, (1.02, 4.02, 0.12), 0.14, "p", segm=12, n=6, tony=[{"ny": [0.3, 1.0], "ton": "pj"}]))
-    cz.append(kula(S, (1.02, 4.02, 0.12), 0.14, "zj", skala=(2.0, 0.11, 2.0), rot=(18, 0, 24), segm=16, n=4))
-    cz.append(kula(S, (0.52, 4.62, -0.36), 0.085, "r", segm=10, n=5, tony=[{"ny": [0.3, 1.0], "ton": "rj"}]))
+    # planety krążą nad kapeluszem (części ruchome — animacja Unique): duża z pierścieniem wolno po szerokim,
+    # pochylonym okręgu (przód niżej), mała szybciej i w przeciwną stronę po ciaśniejszym. Okręgi leżą nad czubkiem
+    # kapelusza i nad uszami najwyższej rasy (elf: do y 4,45).
+    SPL, SKS = "Orbita_Planeta", "Orbita_Ksiezyc"
+    c1, _st, _rad, os1 = _okrag(PLANETA[0], PLANETA[1], PLANETA[2], 300)
+    cz.append(kula(SPL, c1, 0.19, "p", segm=12, n=6, tony=[{"ny": [0.3, 1.0], "ton": "pj"}]))
+    cz.append(kula(SPL, c1, 0.19, "zj", skala=(1.9, 0.11, 1.9), rot=(18, 0, 24), segm=16, n=4))
+    os2 = (0.19, 0.975, -0.10)
+    d2 = math.sqrt(sum(v * v for v in os2))
+    os2 = tuple(v / d2 for v in os2)
+    # punkt startu małej planety: na okręgu prostopadłym do os2 (rzut kierunku „prawa strona, przód”)
+    kier = (-0.7, 0.0, 0.7)
+    s = sum(kier[i] * os2[i] for i in range(3))
+    kier = tuple(kier[i] - s * os2[i] for i in range(3))
+    dk = math.sqrt(sum(v * v for v in kier))
+    c2 = tuple(KSIEZYC[0][i] + KSIEZYC[1] * kier[i] / dk for i in range(3))
+    cz.append(kula(SKS, c2, 0.12, "r", segm=10, n=5, tony=[{"ny": [0.3, 1.0], "ton": "rj"}]))
     ef = _ef_arcykot("unique_arcykot_helm", "Kapelusz Kosmicznego Arcykota",
                      {"Efekt_Iskry": (0.0, 3.74, 0.7), "Efekt_Chmura": (0.0, 4.9, -0.2)},
-                     {SG: {"neon": NEON_GAL, "puls": 0.8}, SW: {"neon": NEON_GW, "puls": 0.9, "migotanie": True}},
+                     {SG: {"neon": NEON_GAL, "puls": 0.8, "ruch": "spirala galaktyki obraca się w miejscu, 35°/s"},
+                      SW: {"neon": NEON_GW, "puls": 0.9, "migotanie": True},
+                      SPL: {"ruch": "planeta z pierścieniem krąży nad kapeluszem, 45°/s"},
+                      SKS: {"ruch": "mała planeta krąży w przeciwną stronę, 110°/s"}},
                      "puls,aura,pryzmat")
     return SZ.przedmiot("unique_arcykot_helm", "helm", "Kapelusz Kosmicznego Arcykota", "Cosmic Archcat Hat", PA,
                         _ik_arcykot(30, 605, 315, 830),
-                        {S: {"kosc": "Head", "budzet": 3600}, SG: {"kosc": "Head", "budzet": 400, "neon": NEON_GAL},
-                         SW: {"kosc": "Head", "budzet": 200, "neon": NEON_GW}},
+                        {S: {"kosc": "Head", "budzet": 3600},
+                         SG: {"kosc": "Head", "budzet": 400, "neon": NEON_GAL,
+                              "ruch": ZG.ruch((0.0, 3.74, 0.62), (0.0, 0.55, 1.0), predkosc=35.0)},
+                         SW: {"kosc": "Head", "budzet": 200, "neon": NEON_GW},
+                         SPL: {"kosc": "Head", "budzet": 420, "ruch": ZG.ruch(PLANETA[0], os1, predkosc=45.0)},
+                         SKS: {"kosc": "Head", "budzet": 120, "ruch": ZG.ruch(KSIEZYC[0], os2, predkosc=-110.0)}},
                         cz, uszy={"kolor": PA["a"], "srodek": PA["u"]}, ukrywa=ZG.WLOSY_HELMU + ("^Warkocz",),
                         przechodzi=SZ.TWARZ_PRZECHODZI, okrywa=SZ.GLOWA_WIERZCH, efekty=ef,
                         ujecia=[{"nazwa": "czesc", "kamera": (0.5, 0.2, 1.0)}])

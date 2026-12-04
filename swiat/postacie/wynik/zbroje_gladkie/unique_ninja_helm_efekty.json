@@ -20,6 +20,18 @@
   "Swiec_Ksiezyc": {
    "neon": "DCEBFF",
    "puls": 0.8
+  },
+  "Szal_A1": {
+   "ruch": "górny człon końca szala: kołysanie ±11°"
+  },
+  "Szal_A2": {
+   "ruch": "dolny człon: idzie za górnym, ±18° z opóźnieniem"
+  },
+  "Szal_B1": {
+   "ruch": "górny człon końca szala: kołysanie ±12°"
+  },
+  "Szal_B2": {
+   "ruch": "dolny człon: idzie za górnym, ±19° z opóźnieniem"
   }
  }
 }

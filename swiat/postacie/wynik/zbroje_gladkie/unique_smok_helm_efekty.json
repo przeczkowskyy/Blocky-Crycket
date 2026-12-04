@@ -45,6 +45,12 @@
   "Swiec_Oczy": {
    "neon": "5FD3FF",
    "puls": 0.8
+  },
+  "Swiec_Gromy": {
+   "neon": "5FD3FF",
+   "puls": 0.9,
+   "migotanie": true,
+   "ruch": "trzy gromy krążą pod chmurką, 80°/s"
   }
  },
  "slowa": "słowa jak w swiat/efekty_broni/README.md (gra je klient efektów broni): puls, luki, aura, pyl, krytyk, pryzmat; własne zbroi: chmura (StrojeKotaSiatki)",
