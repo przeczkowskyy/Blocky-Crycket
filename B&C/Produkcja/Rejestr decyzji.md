@@ -1377,3 +1377,11 @@ Gra: wspolne
 - **Potwierdzanie decyzji (D-043):** w nowym panelu, w pokoju Sesja. Decyzja z jednym podpisem trafia na koniec kolejki osoby, na którą czeka: zgoda, brak zgody, do rozmowy albo nieaktualna; działa też pod adresem w chmurze — wybór Karola w pytaniu 162. Zmienia odpowiedź Karola z 14.11 pod pytaniem 29 (kanał: Telegram).
 - **Czego to nie zmienia:** decyzje czekające na drugi podpis nadal obowiązują jako robocze ustalenia. Nikt ich hurtem nie unieważnia — o każdej rozstrzyga osoba, na którą czeka.
 - Uwaga agenta (D-114): **zgadzam się z poprawką.** Karol uznał, że decyzje czekające na Telegramie są „prawdopodobnie nieaktualne” — agent ich nie oznaczył jako nieaktualne, bo większość to obowiązujące ustalenia, na których stoi gra i panel (na przykład D-214, D-223–D-225), a „nieaktualna” w Rejestrze znaczy „nie obowiązuje”. Nieaktualne było czekanie na kliknięcie na Telegramie; pojedyncze decyzje zamyka człowiek przyciskiem „Nieaktualna”.
+
+### D-228 Kot w walce nosi tę samą zbroję co w świecie
+💡 propozycja · gra / walka · 2026-12-04 · źródło: Paweł na czacie z agentem 4.12 wieczorem („chciałbym też, aby podczas animacji walk zbroja naszego kotka jak i bronie były widoczne na modelu”) · zaproponował: Paweł 2026-12-04
+Gra: bc
+- **Co się zmienia:** dotąd kot gracza w walce dostawał ze stroju tylko broń i tarczę (uwaga w `swiat/test_walki2/zrodla/Aktorzy.luau`: „ze stroju tylko broń, bez ubrań”). Teraz ma na sobie także zbroję — tę samą, którą nosi w świecie.
+- **Jak:** `src/client/KotRasySwiatClient.client.luau` ubiera aktora walki gracza tą samą funkcją co kota w świecie (zbroje gładkie, zbroje Wojownika z klocków, zestawy Lasu). Moduł walki Karola jest bez zmian; broń i tarczę nadal zakłada on.
+- **Stan:** wdrożone w Studio na prośbę Pawła i sprawdzone w próbie Play 4.12 (zbroja idzie za kośćmi w klipach, walka kończy się bez błędów). Do potwierdzenia przez Karola — pytanie 167.
+- Uwaga agenta (D-114): **zgadzam się** — zdobyta zbroja ma być widać właśnie w walce, bo tam gracz patrzy na kota najdłużej; koszt to kilkanaście dodatkowych siatek na jednym aktorze.

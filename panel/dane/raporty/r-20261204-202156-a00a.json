@@ -1,0 +1,22 @@
+{
+ "id": "r-20261204-202156-a00a",
+ "tytul": "Zbroje gładkie w grze: 45 modeli z ikonami, zbroja w walce, skrzydełka Smoka",
+ "opis_md": "**Co jest w grze od 4.12 wieczorem** (prośba Pawła: „zbuduj mi te modele w grze wraz z ikonami”):\n\n- 45 części zbroi gładkich (3 Unique, 6 legend) jako wzory w `ReplicatedStorage/ZbrojeKota`; 45 ikon w `Shared.IkonyPrzedmiotow`.\n- Kot nosi zbroję w świecie i — nowość — także w walce (D-228, propozycja Pawła; pytanie 167 do Karola). Moduł walki bez zmian.\n- Smoczy Rycerz Burzy dostał na próbę machające skrzydełka (kadry i film w załączniku) — do oceny razem ze stylem, pytanie 165.\n- Próba Play: 6 z 6 punktów (9 zestawów na kocie, części ruchome się ruszają, walka w Lesie bez błędów).\n\n**Czego jeszcze nie ma:** części nie da się zdobyć ani założyć z okna — katalog to propozycja z liczbami roboczymi (pytanie 166). Odstęp zbroi i skrzydeł od broni i tarczy w klipach walki niezmierzony. Zrzutów z gry brak — podgląd z Blendera.\n\n**Jak obejrzeć w Play:** w pasku poleceń klienta ustaw atrybut gracza `StrojKotaProba` na nazwę zestawu, np. `unique_smok_zbroja` (pozostałe nazwy w pytaniu 166).",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-04T20:21:57+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ZbrojeKota",
+   "etykieta": "Wzory zbroi"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}

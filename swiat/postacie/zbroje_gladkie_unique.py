@@ -218,6 +218,71 @@ PEKNIECIA_TYL = (
 )
 
 
+# skrzydła smoka na plecach (części ruchome kirysu; dodatek do ikony — próba dla Pawła 4.12, wyłącza je SKRZYDLA)
+SKRZYDLA = True
+SKRZ_ZAWIAS = (0.30, 1.60, -0.74)                   # nasada lewego skrzydła na plecach kirysu
+SKRZ_OS = (0.0, 0.2, -1.0)                          # oś machania lewego skrzydła (prawe: odbicie)
+
+
+def _skrzydlo(S, SN):
+    """Lewe skrzydło smoka (nietoperzowe): ramię od pleców do nadgarstka, trzy palce z lodowymi szpicami, palec
+    z łokcia, błona w czterech panelach między nimi (końce palców wystają za błonę — ząbki), pazur na nadgarstku;
+    SN = świecące żyły na błonie (jak pęknięcia kirysu). Punkty (x, y) leżą w płaszczyźnie skrzydła odchylonej
+    w tył; nadgarstek trzyma się poniżej y 2,6 przy x < 1,5 (tylny kolec hełmu)."""
+    def zb(x):                                       # głębokość płaszczyzny skrzydła
+        return -0.80 - 0.31 * (x - 0.30)
+
+    def P(q):
+        return (q[0], q[1], zb(q[0]))
+
+    def sr(q0, q1, f=0.5):
+        return (q0[0] + (q1[0] - q0[0]) * f, q0[1] + (q1[1] - q0[1]) * f)
+
+    def panel(k0, k1, d0, d1, do=0.86):
+        """Błona między odcinkami k0–d0 i k1–d1 (k = przy nadgarstku, d = przy końcach palców), ucięta w `do`."""
+        s0, s1 = sr(k0, k1), sr(d0, d1)
+        a0 = max(0.03, 0.53 * math.dist(k0, k1))
+        a1 = 0.53 * math.dist(d0, d1)          # 6% zakładki pod palce — bez szpar
+        pts = [P(sr(s0, s1, f * do)) for f in (0.0, 0.34, 0.67, 1.0)]
+        aa = [a0 + (a1 - a0) * f * do for f in (0.0, 0.34, 0.67, 1.0)]
+        kier = (d0[0] - d1[0], d0[1] - d1[1], zb(d0[0]) - zb(d1[0]))
+        return loft(S, pts, aa, [0.022] * 4, "ld", n=3.0, segm=6, szer=kier, kopula=0.5, bez_decymacji=True)
+
+    H, E, W = (0.30, 1.60), (1.00, 1.90), (1.65, 2.30)
+    T1, T2, T3, T4, B = (2.75, 2.50), (2.50, 1.72), (1.95, 1.47), (1.20, 1.52), (0.50, 1.52)
+    cz = [loft(S, [P(H), P(E), P(W)], [0.10, 0.085, 0.07], [0.10, 0.085, 0.07], "l", segm=8, kopula=0.6, ile=6,
+               tony=[{"ny": [0.4, 1.0], "ton": "lj"}], bez_decymacji=True)]
+    szpic = [{"t": [0.78, 1.0], "ton": "pz"}]
+    cz.append(loft(S, [P(W), P((2.20, 2.62)), P(T1)], [0.06, 0.045, 0.014], [0.06, 0.045, 0.014], "l", segm=6,
+                   konce=("kopula", "szpic"), kopula=0.5, ile=6, tony=szpic, bez_decymacji=True))
+    for p0, p1, r0 in ((W, T2, 0.052), (W, T3, 0.05), (E, T4, 0.048)):
+        cz.append(stozek(S, P(p0), P(p1), r0, "l", segm=6, tony=szpic))
+    cz.append(stozek(S, P(W), P((1.80, 2.58)), 0.055, "pz", segm=6, tony=[{"t": [0.6, 1.0], "ton": "pzj"}]))  # pazur
+    cz.append(panel(W, W, T1, T2))
+    cz.append(panel(W, W, T2, T3))
+    cz.append(panel(W, E, T3, T4, do=0.9))
+    cz.append(panel(E, H, T4, B, do=0.92))
+    zyly = []
+    for linia in (((1.95, 2.32), (2.15, 2.22), (2.10, 2.10), (2.36, 2.04)),
+                  ((1.85, 2.08), (1.98, 1.90), (1.90, 1.82), (2.08, 1.66)),
+                  ((1.42, 1.96), (1.50, 1.76), (1.40, 1.68), (1.52, 1.52))):
+        zyly.append(loft(SN, [P(q) for q in linia], [0.028, 0.03, 0.028, 0.012], [0.04, 0.042, 0.04, 0.032],
+                         "n", segm=4, szer=(1, 0, 0), kopula=0.5, bez_decymacji=True))
+    return cz, zyly
+
+
+def _odbij(czesci, siatka):
+    """Części odbite w X na prawą stronę kota, w siatce `siatka` (kierunek szerokości loftu też odbity)."""
+    wyn = []
+    for c in czesci:
+        k = lustro(c)
+        k["siatka"] = siatka
+        if "szer" in k:
+            k["szer"] = [-k["szer"][0], k["szer"][1], k["szer"][2]]
+        wyn.append(k)
+    return wyn
+
+
 def klata():
     S, SP, SN, SNO = "Klata", "Swiec_Pekniecia", "Naramiennik", "Swiec_OczyNaramiennika"
     cz = []
@@ -242,20 +307,33 @@ def klata():
                        kopula=0.5, ile=7, tony=rog, bez_decymacji=True))
         cz.append(kula(SN, (1.47, 1.775, 0.08 * zn), 0.04, "c", segm=6, n=4))                         # nozdrza
         cz.append(stozek(SN, (1.38, 1.66, 0.13 * zn), (1.41, 1.56, 0.14 * zn), 0.036, "k", segm=6))     # kły
+    skrz_siatki, skrz_opis = {}, {}
+    if SKRZYDLA:
+        lewe, zyly = _skrzydlo("Skrzydlo_L", "Swiec_Zyly_L")
+        cz += lewe + zyly + _odbij(lewe, "Skrzydlo_P") + _odbij(zyly, "Swiec_Zyly_P")
+        for lit, zn in (("L", 1.0), ("P", -1.0)):
+            r = ZG.ruch((SKRZ_ZAWIAS[0] * zn, SKRZ_ZAWIAS[1], SKRZ_ZAWIAS[2]),
+                        (SKRZ_OS[0], SKRZ_OS[1] * zn, SKRZ_OS[2] * zn), kat=11.0, okres=1.7)
+            skrz_siatki["Skrzydlo_" + lit] = {"kosc": "UpperTorso", "budzet": 900, "ruch": r}
+            skrz_siatki["Swiec_Zyly_" + lit] = {"kosc": "UpperTorso", "budzet": 160, "neon": NEON, "ruch": dict(r)}
+            skrz_opis["Skrzydlo_" + lit] = {"ruch": "skrzydło macha ±11°, okres 1,7 s"}
+            skrz_opis["Swiec_Zyly_" + lit] = {"neon": NEON, "puls": 0.9, "migotanie": True,
+                                              "ruch": "żyły idą ze skrzydłem"}
     efekty = _efekty("unique_smok_klata", "Zbroja Smoczego Rycerza Burzy", {
         "Efekt_Iskry": {"pos": [0.0, 1.45, 0.76], "opis": "środek napierśnika: iskry z pęknięć"},
         "Efekt_Luk0": {"pos": [0.60, 1.70, 0.55], "opis": "łuk 1: lewy górny koniec pęknięcia"},
         "Efekt_Luk1": {"pos": [-0.64, 1.36, 0.50], "opis": "łuk 1: prawy środek"},
         "Efekt_Luk2": {"pos": [0.64, 1.68, -0.52], "opis": "łuk 2 (plecy): lewa góra"},
         "Efekt_Luk3": {"pos": [-0.64, 1.50, -0.52], "opis": "łuk 2 (plecy): prawa strona"}},
-        {SP: {"neon": NEON, "puls": 0.9, "migotanie": True}, SNO: {"neon": NEON, "puls": 0.8}},
+        dict({SP: {"neon": NEON, "puls": 0.9, "migotanie": True}, SNO: {"neon": NEON, "puls": 0.8}}, **skrz_opis),
         "aura,luki,puls,krytyk,pryzmat")
     return {"id": "unique_smok_klata", "rzecz": "klata", "nazwa": "Zbroja Smoczego Rycerza Burzy",
             "nazwa_en": "Storm Dragon Plate", "paleta": PALETA, "ikona": _ikona(305, 580),
-            "siatki": {S: {"kosc": "UpperTorso", "budzet": 2400},
-                       SP: {"kosc": "UpperTorso", "budzet": 2600, "neon": NEON},
-                       SN: {"kosc": "LeftUpperArm", "budzet": 1300, "para": "y180"},
-                       SNO: {"kosc": "LeftUpperArm", "budzet": 200, "neon": NEON, "para": "y180"}},
+            "siatki": dict({S: {"kosc": "UpperTorso", "budzet": 2400},
+                            SP: {"kosc": "UpperTorso", "budzet": 2600, "neon": NEON},
+                            SN: {"kosc": "LeftUpperArm", "budzet": 1300, "para": "y180"},
+                            SNO: {"kosc": "LeftUpperArm", "budzet": 200, "neon": NEON, "para": "y180"}},
+                           **skrz_siatki),
             "czesci": cz, "zakrywa": ["UpperTorso"], "efekty": efekty,
             "okrywa": [("LeftUpperArm", (-0.31, 0.12, -0.31), (0.31, 0.24, 0.31))],   # bark pod naramiennikiem
             "przechodzi": ["^Futro ramie", "^Rekaw"],                                # ramię wychodzi spod naramiennika

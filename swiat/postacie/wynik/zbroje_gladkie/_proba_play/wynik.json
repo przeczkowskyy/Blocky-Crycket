@@ -1,0 +1,274 @@
+{
+ "czas": "2026-12-04 20:09:14",
+ "punkty": {
+  "Z1": {
+   "ok": true,
+   "opis": "kontener True, wzorów 45, zestawów 9, moduł ładuje się: True ",
+   "dane": {
+    "wzory": 45,
+    "zestawy": {
+     "Zestaw_unique_smok_zbroja": "unique_smok_helm,unique_smok_klata,unique_smok_rekawice,unique_smok_pas,unique_smok_buty",
+     "Zestaw_legenda_lowca_ognikow_zbroja": "legenda_lowca_ognikow_helm,legenda_lowca_ognikow_klata,legenda_lowca_ognikow_rekawice,legenda_lowca_ognikow_pas,legenda_lowca_ognikow_buty",
+     "Zestaw_unique_ninja_zbroja": "unique_ninja_helm,unique_ninja_klata,unique_ninja_rekawice,unique_ninja_pas,unique_ninja_buty",
+     "Zestaw_legenda_jaguar_zbroja": "legenda_jaguar_helm,legenda_jaguar_klata,legenda_jaguar_rekawice,legenda_jaguar_pas,legenda_jaguar_buty",
+     "Zestaw_legenda_kaplan_zacmienia_zbroja": "legenda_kaplan_zacmienia_helm,legenda_kaplan_zacmienia_klata,legenda_kaplan_zacmienia_rekawice,legenda_kaplan_zacmienia_pas,legenda_kaplan_zacmienia_buty",
+     "Zestaw_legenda_arcydruid_zbroja": "legenda_arcydruid_helm,legenda_arcydruid_klata,legenda_arcydruid_rekawice,legenda_arcydruid_pas,legenda_arcydruid_buty",
+     "Zestaw_legenda_pancernik_zbroja": "legenda_pancernik_helm,legenda_pancernik_klata,legenda_pancernik_rekawice,legenda_pancernik_pas,legenda_pancernik_buty",
+     "Zestaw_unique_arcykot_zbroja": "unique_arcykot_helm,unique_arcykot_klata,unique_arcykot_rekawice,unique_arcykot_pas,unique_arcykot_buty",
+     "Zestaw_legenda_krol_topieli_zbroja": "legenda_krol_topieli_helm,legenda_krol_topieli_klata,legenda_krol_topieli_rekawice,legenda_krol_topieli_pas,legenda_krol_topieli_buty"
+    },
+    "zestaw": [
+     "unique_ninja_helm",
+     "unique_ninja_klata",
+     "unique_ninja_rekawice",
+     "unique_ninja_pas",
+     "unique_ninja_buty"
+    ],
+    "ma": true,
+    "require": true,
+    "modul": true,
+    "kontener": true
+   }
+  },
+  "Z3": {
+   "ok": true,
+   "opis": "części ruchomych 6, ruszają się 6 (stoją: []), jakość grafiki 0",
+   "dane": {
+    "czesci": 6,
+    "jakosc": 0,
+    "ruszaja": 6,
+    "nazwy": []
+   }
+  },
+  "Z2": {
+   "ok": true,
+   "opis": "kot w świecie (bohater true): smok 5 prz./22 siatek/6 ruch.; ninja 5 prz./23 siatek/7 ruch.; arcykot 5 prz./24 siatek/3 ruch.; krol_topieli 5 prz./16 siatek/0 ruch.; lowca_ognikow 5 prz./15 siatek/0 ruch.; arcydruid 5 prz./17 siatek/0 ruch.; pancernik 5 prz./18 siatek/0 ruch.; jaguar 5 prz./17 siatek/0 ruch.; kaplan_zacmienia 5 prz./21 siatek/0 ruch.",
+   "dane": {
+    "unique_smok": {
+     "ruchome": 6,
+     "bezKosci": 0,
+     "nazwy": [
+      "unique_smok_helm",
+      "unique_smok_klata",
+      "unique_smok_rekawice",
+      "unique_smok_pas",
+      "unique_smok_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 22,
+     "siatki": 22
+    },
+    "unique_ninja": {
+     "ruchome": 7,
+     "bezKosci": 0,
+     "nazwy": [
+      "unique_ninja_helm",
+      "unique_ninja_klata",
+      "unique_ninja_rekawice",
+      "unique_ninja_pas",
+      "unique_ninja_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 23,
+     "siatki": 23
+    },
+    "unique_arcykot": {
+     "ruchome": 3,
+     "bezKosci": 0,
+     "nazwy": [
+      "unique_arcykot_helm",
+      "unique_arcykot_klata",
+      "unique_arcykot_rekawice",
+      "unique_arcykot_pas",
+      "unique_arcykot_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 24,
+     "siatki": 24
+    },
+    "legenda_krol_topieli": {
+     "ruchome": 0,
+     "bezKosci": 0,
+     "nazwy": [
+      "legenda_krol_topieli_helm",
+      "legenda_krol_topieli_klata",
+      "legenda_krol_topieli_rekawice",
+      "legenda_krol_topieli_pas",
+      "legenda_krol_topieli_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 16,
+     "siatki": 16
+    },
+    "legenda_lowca_ognikow": {
+     "ruchome": 0,
+     "bezKosci": 0,
+     "nazwy": [
+      "legenda_lowca_ognikow_helm",
+      "legenda_lowca_ognikow_klata",
+      "legenda_lowca_ognikow_rekawice",
+      "legenda_lowca_ognikow_pas",
+      "legenda_lowca_ognikow_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 15,
+     "siatki": 15
+    },
+    "legenda_arcydruid": {
+     "ruchome": 0,
+     "bezKosci": 0,
+     "nazwy": [
+      "legenda_arcydruid_helm",
+      "legenda_arcydruid_klata",
+      "legenda_arcydruid_rekawice",
+      "legenda_arcydruid_pas",
+      "legenda_arcydruid_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 17,
+     "siatki": 17
+    },
+    "legenda_pancernik": {
+     "ruchome": 0,
+     "bezKosci": 0,
+     "nazwy": [
+      "legenda_pancernik_helm",
+      "legenda_pancernik_klata",
+      "legenda_pancernik_rekawice",
+      "legenda_pancernik_pas",
+      "legenda_pancernik_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 18,
+     "siatki": 18
+    },
+    "legenda_jaguar": {
+     "ruchome": 0,
+     "bezKosci": 0,
+     "nazwy": [
+      "legenda_jaguar_helm",
+      "legenda_jaguar_klata",
+      "legenda_jaguar_rekawice",
+      "legenda_jaguar_pas",
+      "legenda_jaguar_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 17,
+     "siatki": 17
+    },
+    "legenda_kaplan_zacmienia": {
+     "ruchome": 0,
+     "bezKosci": 0,
+     "nazwy": [
+      "legenda_kaplan_zacmienia_helm",
+      "legenda_kaplan_zacmienia_klata",
+      "legenda_kaplan_zacmienia_rekawice",
+      "legenda_kaplan_zacmienia_pas",
+      "legenda_kaplan_zacmienia_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 21,
+     "siatki": 21
+    }
+   }
+  },
+  "Z4": {
+   "ok": true,
+   "opis": "aktor ręczny: zbroja rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza,unique_smok_zbroja,#w (5 prz., 22 siatek, 6 ruchomych), broń ['BronStartowa_Weapon_Warrior_Kot'], ruch głowy w ataku 1 st, odchyłka hełmu 0 st, skorupy ukryte/wystają 10/0 ",
+   "dane": {
+    "odchylkaHelmu": 0,
+    "przedmioty": 5,
+    "klasa": "Warrior",
+    "siatki": 22,
+    "skorupyUkryte": 10,
+    "ruchome": 6,
+    "ok": true,
+    "bron": [
+     "BronStartowa_Weapon_Warrior_Kot"
+    ],
+    "ruchGlowy": 1,
+    "zbrojaWalki": "rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza,unique_smok_zbroja,#w",
+    "skorupyWystaja": 0
+   }
+  },
+  "Z5": {
+   "ok": true,
+   "opis": "walka: aktor gracza w zbroi rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza,unique_smok_zbroja,#w (5 prz., 22 siatek, 6 ruchomych), broń None/mlot; fazy ['odtwarzanie', 'wynik'], wynik klienta przegrana, niezgodności 0/0, błędy obsługi 0",
+   "dane": {
+    "aktor": {
+     "zbrojaWalki": "rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza,unique_smok_zbroja,#w",
+     "ruchome": 6,
+     "rodzaj": "mlot",
+     "przedmioty": 5,
+     "siatki": 22
+    },
+    "probnik": {
+     "widoczne": 174,
+     "czas": 41.38615660008509,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "szukanie": 0.011685300036333501,
+     "grupy": {
+      "BronStartowa_Weapon_Warrior_Kot": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 29
+      }
+     },
+     "stan": {
+      "zwyciezca": "wrog",
+      "faza": "wynik",
+      "zdarzen": 21,
+      "pokonany": "gracz"
+     },
+     "umiejetnosciGracza": [
+      "ciecie"
+     ],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "przegrana",
+      "paski": 0
+     },
+     "probek": 158,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.wojownik_lokalny",
+     "kosci": [
+      "LeftFoot",
+      "UpperTorso",
+      "RightHand",
+      "StaffPivot",
+      "RightUpperArm",
+      "RightLowerArm",
+      "LowerTorso",
+      "RightEar",
+      "Head",
+      "Tail",
+      "LeftUpperLeg",
+      "RightUpperLeg",
+      "RightLowerLeg",
+      "TailTip",
+      "RightFoot",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "LeftHand",
+      "LeftEar",
+      "HatPivot",
+      "LeftLowerLeg"
+     ],
+     "zagrane": "idle:2.00:1.00@7956.46,trafienie:0.67:1.15@7958.03,atak_mlot:0.80:1.00@7958.98,trafienie:0.67:0.90@7964.65,atak_mlot:0.80:1.00@7967.21,trafienie:0.67:0.90@7969.01,ciecie:1.00:1.00@7971.93,trafienie:0.67:1.15@7973.81,atak_mlot:0.80:1.00@7974.53,blok:0.80:1.00@7975.68,atak_mlot:0.80:1.00@7976.68,trafienie:0.67:0.90@7979.62,ciecie:1.00:1.00@7982.41,unik:0.93:1.20@7984.21,atak_mlot:0.80:1.00@7985.43,trafienie:0.67:1.15@7986.91,atak_mlot:0.80:1.00@7987.63,blok:0.80:1.00@7988.83,atak_mlot:0.80:1.00@7990.10,upadek:2.00:1.05@7994.69",
+     "rasa": "Human"
+    }
+   }
+  },
+  "Z6": {
+   "ok": true,
+   "opis": "konsola: 0 linii błędów naszych modułów",
+   "dane": []
+  }
+ }
+}

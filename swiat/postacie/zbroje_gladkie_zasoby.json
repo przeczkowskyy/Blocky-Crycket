@@ -1,4 +1,409 @@
 {
- "opis": "Zasoby Model zbroi gładkich kota (GLB z wynik/zbroje_gladkie) wgrane do Roblox przez Studio. Pisze swiat/postacie/zbroje_gladkie_roblox.py — nie edytować ręcznie.",
- "zgoda": "Karol 2026-11-14: modele i materiały do gry B&C bez pytania, póki gra jest w testach"
+  "opis": "Zasoby Model broni Maga i Zwiadowcy (GLB z wynik/bronie_klas/przedmioty), mieczy Wojownika (GLB z wynik/pula_wojownika_<zestaw>/przedmioty) i broni setów (wynik/bronie_<kraina>/przedmioty) wgrane do Roblox przez Studio. Pisze swiat/postacie/bronie_klas_roblox.py — nie edytować ręcznie.",
+  "zgoda": "Karol 2026-11-14: modele i materiały do gry B&C bez pytania, póki gra jest w testach",
+  "unique_ninja_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_ninja_helm.glb",
+    "sha256": "dc0ebdab78dbe9b58354d3af2f03043506305ed90d45194ec66ed38ccac04689",
+    "czas": "2026-12-04 19:48",
+    "operacja": "d8b2d609-17f9-41a6-bd9b-cf8cea6743e0",
+    "asset": "122296274281636",
+    "moderacja": "Approved"
+  },
+  "unique_ninja_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_ninja_klata.glb",
+    "sha256": "11d8b65c2f7603e2e2a582c1c03efc515b64a3128cb3039a95085a63d59876c9",
+    "czas": "2026-12-04 19:48",
+    "operacja": "60c71e28-7eee-4848-9484-b60ff0f3b49c",
+    "asset": "97851718585393",
+    "moderacja": "Approved"
+  },
+  "unique_ninja_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_ninja_rekawice.glb",
+    "sha256": "16bb49d4737acc929d6739bc16e31867de535302b99dee6836f5a5482cfcd0aa",
+    "czas": "2026-12-04 19:49",
+    "operacja": "72f316ce-4675-4649-9fea-dd3897ccef03",
+    "asset": "130603833925703",
+    "moderacja": "Approved"
+  },
+  "unique_ninja_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_ninja_pas.glb",
+    "sha256": "d4aa8a235faf5e1ffbfd60008c0ae9e4f266cff52017837a53b3b0af8c336477",
+    "czas": "2026-12-04 19:49",
+    "operacja": "67f9e364-645e-4615-8352-3afd6e17e807",
+    "asset": "80468023970691",
+    "moderacja": "Approved"
+  },
+  "unique_ninja_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_ninja_buty.glb",
+    "sha256": "05a5f1819d3ecd80b57bc2586340d49625f5cc0e657f61d956d0bd71dd292188",
+    "czas": "2026-12-04 19:49",
+    "operacja": "b5edf371-c16a-4c74-b285-883852b6f73c",
+    "asset": "86894116643753",
+    "moderacja": "Approved"
+  },
+  "unique_arcykot_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_arcykot_helm.glb",
+    "sha256": "3806063b38d4a4d13435e7e120c2e937c70c6ef308ef060576a755953006a05d",
+    "czas": "2026-12-04 19:50",
+    "operacja": "acee2f3e-92c5-43d3-b206-57c59c9f11a3",
+    "asset": "84373073739973",
+    "moderacja": "Approved"
+  },
+  "unique_arcykot_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_arcykot_klata.glb",
+    "sha256": "7c594b079333589b9f627bad419f3bceaabb8c6f67c909178342ec405b317716",
+    "czas": "2026-12-04 19:50",
+    "operacja": "15c0015e-8128-4f2f-93c5-d5e0c0509846",
+    "asset": "74942415983377",
+    "moderacja": "Approved"
+  },
+  "unique_arcykot_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_arcykot_rekawice.glb",
+    "sha256": "f05c89e1eab07b9af65cf8454f9470ee59a98eed6d3e20ac6f64a9c8bf735493",
+    "czas": "2026-12-04 19:50",
+    "operacja": "c3064faa-e6fc-4cdc-b355-7f176bafacfc",
+    "asset": "96229372047735",
+    "moderacja": "Approved"
+  },
+  "unique_arcykot_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_arcykot_pas.glb",
+    "sha256": "4748a0877c42d4dfc3dfe95b702198a5b4bf07f9e7eda5b500d3b88d45ed15b4",
+    "czas": "2026-12-04 19:50",
+    "operacja": "ca8eee38-3b1e-4e36-868b-1fc8e353033a",
+    "asset": "91334403911685",
+    "moderacja": "Approved"
+  },
+  "unique_arcykot_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_arcykot_buty.glb",
+    "sha256": "bb18f6dd1605b369f846f88e4fc8e80585e07ae523bb0ec31a2e108ac9766314",
+    "czas": "2026-12-04 19:50",
+    "operacja": "3d96492b-ac4e-4cbc-afd4-4b18d5836bf8",
+    "asset": "114016168109429",
+    "moderacja": "Approved"
+  },
+  "legenda_krol_topieli_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_krol_topieli_helm.glb",
+    "sha256": "9a01f350703fbba48a828c34da7e0543c2712257176095bdf6fa8355e3bdb89c",
+    "czas": "2026-12-04 19:51",
+    "operacja": "b0829b69-0ab2-480c-b9e9-a6cfa5b2b369",
+    "asset": "92150491878848",
+    "moderacja": "Approved"
+  },
+  "legenda_krol_topieli_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_krol_topieli_klata.glb",
+    "sha256": "fde3315b771425d513d2900873d77a9d3da88265afe457ef3e0c346611594f3f",
+    "czas": "2026-12-04 19:51",
+    "operacja": "458c4700-f10d-4fd2-a62e-f33e5c4b9cd7",
+    "asset": "107581783976205",
+    "moderacja": "Approved"
+  },
+  "legenda_krol_topieli_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_krol_topieli_rekawice.glb",
+    "sha256": "e8205f5a0c0b1c35bfc943253d80632ee0b29ab05e7ec69ee463a0412b1d10bf",
+    "czas": "2026-12-04 19:51",
+    "operacja": "15d21f04-800c-4f6b-babd-fd36a7cc1b46",
+    "asset": "85686922108658",
+    "moderacja": "Approved"
+  },
+  "legenda_krol_topieli_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_krol_topieli_pas.glb",
+    "sha256": "1f91738772e0a18d288968c4c81a851ba31597c53e4ab9816b3f022d7d8a0d6f",
+    "czas": "2026-12-04 19:51",
+    "operacja": "a6658a32-f97b-4538-8b2c-df1b19703b28",
+    "asset": "123556994223982",
+    "moderacja": "Approved"
+  },
+  "legenda_krol_topieli_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_krol_topieli_buty.glb",
+    "sha256": "f3d8c41e678a1307fa17a7f910631a4970ac64853fa8f35035986434251f6134",
+    "czas": "2026-12-04 19:51",
+    "operacja": "76c73d67-ba4f-46b7-ad31-fc43d2649254",
+    "asset": "75013450027233",
+    "moderacja": "Approved"
+  },
+  "legenda_lowca_ognikow_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_lowca_ognikow_helm.glb",
+    "sha256": "cc5a3349d637d2bb26cba903b8610035dce499e774862ef0b8851fb4d380763f",
+    "czas": "2026-12-04 19:51",
+    "operacja": "ab2c6035-4db3-49f6-a173-800fbfa21825",
+    "asset": "74438851593867",
+    "moderacja": "Approved"
+  },
+  "legenda_lowca_ognikow_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_lowca_ognikow_klata.glb",
+    "sha256": "6feaebf3199ce77a7aef28a8778d3cce5208f94b02fa43aefa7f1032c340c512",
+    "czas": "2026-12-04 19:52",
+    "operacja": "4238f709-27f0-4b2d-ab02-74902f86f049",
+    "asset": "75976606068597",
+    "moderacja": "Approved"
+  },
+  "legenda_lowca_ognikow_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_lowca_ognikow_rekawice.glb",
+    "sha256": "d8eefd12c488cc2a846b0c3f2105bb0902220092f725945884d0533c14593657",
+    "czas": "2026-12-04 19:52",
+    "operacja": "eeb6d2ac-4f7a-4b51-ae86-c186db94b7d9",
+    "asset": "138939655128536",
+    "moderacja": "Approved"
+  },
+  "legenda_lowca_ognikow_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_lowca_ognikow_pas.glb",
+    "sha256": "0f49f75d14f1d21ce326d6f58786d5e088bac3c8278999a74f47ec74b30d51cb",
+    "czas": "2026-12-04 19:52",
+    "operacja": "b41b6f02-26f9-4892-9eb1-87a33c68b6f9",
+    "asset": "94678108785904",
+    "moderacja": "Approved"
+  },
+  "legenda_lowca_ognikow_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_lowca_ognikow_buty.glb",
+    "sha256": "97ca474ba0409c18f051fd9083fdd74f9543a1f0f3ea02840575725a993353ab",
+    "czas": "2026-12-04 19:52",
+    "operacja": "430a5f53-ce4c-4374-8ab7-9bc12c656c07",
+    "asset": "96182780555617",
+    "moderacja": "Approved"
+  },
+  "legenda_arcydruid_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_arcydruid_helm.glb",
+    "sha256": "08fb12cc2b85d49898f5e096651fedd54727c19eb646412a00c4d0d03f7fc6c1",
+    "czas": "2026-12-04 19:53",
+    "operacja": "c479cb6a-08c0-4959-8790-b2a26cd2b4e0",
+    "asset": "99359883353096",
+    "moderacja": "Approved"
+  },
+  "legenda_arcydruid_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_arcydruid_klata.glb",
+    "sha256": "12f59badffe908afc6fda85f8cc009fdf25c98c10d99e047069de4e61e69ed7f",
+    "czas": "2026-12-04 19:53",
+    "operacja": "8cde5111-5c6a-4328-8069-55ffa138821e",
+    "asset": "71066527877679",
+    "moderacja": "Approved"
+  },
+  "legenda_arcydruid_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_arcydruid_rekawice.glb",
+    "sha256": "4c7c1d69f8fd631da566c6d8a52b2aaabd925c0f562d2137a04aef0f7806ea6c",
+    "czas": "2026-12-04 19:53",
+    "operacja": "60a4ded6-aac4-4c91-b684-dd2974e36ca6",
+    "asset": "84543902605133",
+    "moderacja": "Approved"
+  },
+  "legenda_arcydruid_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_arcydruid_pas.glb",
+    "sha256": "edadd861bc76ec8f6cf232d6ea0c2d6f1820d93cb012af814b9e0d55833c240a",
+    "czas": "2026-12-04 19:53",
+    "operacja": "7b329752-8851-4a92-9b5e-a5bb89fd8911",
+    "asset": "79368117783702",
+    "moderacja": "Approved"
+  },
+  "legenda_arcydruid_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_arcydruid_buty.glb",
+    "sha256": "a15030a997399fe9d55f157e714a282385a9ba4a9cbe6e61b290cebc7c36ac02",
+    "czas": "2026-12-04 19:53",
+    "operacja": "845d30d2-0717-4a44-af13-d13e0aeffd35",
+    "asset": "90726187993634",
+    "moderacja": "Approved"
+  },
+  "legenda_pancernik_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_pancernik_helm.glb",
+    "sha256": "b190380f6cd8d43e6d2401792669900ca897ddb81da87e4964fa14157a8193d7",
+    "czas": "2026-12-04 19:53",
+    "operacja": "4b6a88c8-d5b8-4f95-8f24-10ea0d2e5f35",
+    "asset": "111306859099250",
+    "moderacja": "Approved"
+  },
+  "legenda_pancernik_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_pancernik_klata.glb",
+    "sha256": "d10bca8f34cfe81c4061aeb2983bb37399f81d2fc8f719b908f054b45e151aa0",
+    "czas": "2026-12-04 19:54",
+    "operacja": "f09c3d4f-263e-4607-9f90-2009825bb0f9",
+    "asset": "104147930386987",
+    "moderacja": "Approved"
+  },
+  "legenda_pancernik_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_pancernik_rekawice.glb",
+    "sha256": "073d033566093335c8921881edc585374b7ce19ada8e9e7044d29344eb7d7662",
+    "czas": "2026-12-04 19:54",
+    "operacja": "b9b67023-c7b9-4799-b642-b8f136a3a198",
+    "asset": "117283876757161",
+    "moderacja": "Approved"
+  },
+  "legenda_pancernik_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_pancernik_pas.glb",
+    "sha256": "71dfd513b01b836ee738a71999de9448dcec62a3c0deea016cea3c66a6d1b957",
+    "czas": "2026-12-04 19:54",
+    "operacja": "f6776da6-5b91-4deb-b05a-d799188e78ca",
+    "asset": "73609397212444",
+    "moderacja": "Approved"
+  },
+  "legenda_pancernik_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_pancernik_buty.glb",
+    "sha256": "39ab33665ed6651b5d3917a83874808f30d0d05ee6dafe67768613a6b1ea059e",
+    "czas": "2026-12-04 19:54",
+    "operacja": "b4e1a76f-1eee-41b1-bba2-554771dd03c6",
+    "asset": "83372033403971",
+    "moderacja": "Approved"
+  },
+  "legenda_jaguar_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_jaguar_helm.glb",
+    "sha256": "e1eb49dba78b589938462603e62e1c033458faa8bc4888624b217c3a227bdf65",
+    "czas": "2026-12-04 19:54",
+    "operacja": "d1d20285-672a-43b0-852d-8590e1bc99be",
+    "asset": "127334437955251",
+    "moderacja": "Approved"
+  },
+  "legenda_jaguar_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_jaguar_klata.glb",
+    "sha256": "d89740beaaef119f1dde6ac7d46010fc5154477ec553a7c9cf63417f34c6a7aa",
+    "czas": "2026-12-04 19:55",
+    "operacja": "a69d96c0-6078-472f-a21a-239c747010ea",
+    "asset": "113923356397432",
+    "moderacja": "Approved"
+  },
+  "legenda_jaguar_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_jaguar_rekawice.glb",
+    "sha256": "98a43b2b0c095fcef74c48a75e89503bc9f443e20148463ddde21fa3ae33ea8a",
+    "czas": "2026-12-04 19:55",
+    "operacja": "927f10b4-da3f-4e79-a021-f276acb5b8da",
+    "asset": "95659689641153",
+    "moderacja": "Approved"
+  },
+  "legenda_jaguar_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_jaguar_pas.glb",
+    "sha256": "47ba6349b8ba81a9eaa79c706092d579b3009076a3a0557b44f5e535a1e1a187",
+    "czas": "2026-12-04 19:55",
+    "operacja": "e573782d-3fd4-45a0-a762-85679c6db96d",
+    "asset": "126115816139902",
+    "moderacja": "Approved"
+  },
+  "legenda_jaguar_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_jaguar_buty.glb",
+    "sha256": "b0e84abf025b32cf39cbe4fe8ff782c20c0212e1300bbc7e4229ac36a9e7279d",
+    "czas": "2026-12-04 19:55",
+    "operacja": "3a8afe3f-4e2d-49b5-8c1b-8ff5393e49aa",
+    "asset": "80629684167872",
+    "moderacja": "Approved"
+  },
+  "legenda_kaplan_zacmienia_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_kaplan_zacmienia_helm.glb",
+    "sha256": "e29042be22ac956e7236d1722be7025260578a84728f7cfc45cc89db778389b8",
+    "czas": "2026-12-04 19:55",
+    "operacja": "1181fa95-4042-4aa0-b5aa-1079b02d83d8",
+    "asset": "108483061146008",
+    "moderacja": "Approved"
+  },
+  "legenda_kaplan_zacmienia_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_kaplan_zacmienia_klata.glb",
+    "sha256": "0181142c1df6e9603b4a4dc8a7dc572b8e6e05e795cb2c50af743a88274dc14b",
+    "czas": "2026-12-04 19:56",
+    "operacja": "cb6a8661-4f8b-4169-b723-935be9a45e4f",
+    "asset": "117129495919939",
+    "moderacja": "Approved"
+  },
+  "legenda_kaplan_zacmienia_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_kaplan_zacmienia_rekawice.glb",
+    "sha256": "a34e03aea353fd5edf741399c4debd01915ce9b58aa7bca9cae2cdce03e6fd89",
+    "czas": "2026-12-04 19:56",
+    "operacja": "b588e259-7b87-4441-9560-a960f995cbb2",
+    "asset": "111807752313311",
+    "moderacja": "Approved"
+  },
+  "legenda_kaplan_zacmienia_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_kaplan_zacmienia_pas.glb",
+    "sha256": "16faab396b8bc5907869063ee9ec02bd15edf2fa08c68c8b9b257b12c9d783d8",
+    "czas": "2026-12-04 19:56",
+    "operacja": "2d2650c9-1c0f-4ea3-a11a-b78d5854c752",
+    "asset": "112388596675844",
+    "moderacja": "Approved"
+  },
+  "legenda_kaplan_zacmienia_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_kaplan_zacmienia_buty.glb",
+    "sha256": "4597c5dce42b2c2127687279b593d4f4838c793acee28402a7cfed11bbc5aa8d",
+    "czas": "2026-12-04 19:56",
+    "operacja": "42ce700b-2a8f-48f4-a00a-c9ef6c1ef0ae",
+    "asset": "130542886889941",
+    "moderacja": "Approved"
+  },
+  "unique_smok_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_smok_helm.glb",
+    "sha256": "cccdafe7abc065a6d125792908c20464a4b38a48a9d1a81020471e0dc256075b",
+    "czas": "2026-12-04 20:07",
+    "operacja": "cde698d0-c9c7-4a0e-ad90-1fd1855d962a",
+    "asset": "120146138239074",
+    "moderacja": "Approved"
+  },
+  "unique_smok_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_smok_klata.glb",
+    "sha256": "b1f1615c761589f18971a846e9e47e0eb4cd7bc68a6ef08ac69de20710d38e2c",
+    "czas": "2026-12-04 20:07",
+    "operacja": "56d48ec4-c55e-45e2-bd6e-e39dd7354001",
+    "asset": "123029426432700",
+    "moderacja": "Approved"
+  },
+  "unique_smok_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_smok_rekawice.glb",
+    "sha256": "33b1c06e2dbde0e174654050849da24f80c917ca9d7fe926ef6e54df712077a4",
+    "czas": "2026-12-04 20:07",
+    "operacja": "a0ede21d-4d57-4466-b651-0b700f70c6be",
+    "asset": "125256636036571",
+    "moderacja": "Approved"
+  },
+  "unique_smok_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_smok_pas.glb",
+    "sha256": "171b6b1db6bd0d34e65823f564b55a9a59e6f20aad19a6c3a15a9d8e22e52780",
+    "czas": "2026-12-04 20:08",
+    "operacja": "0cce62c0-a4d1-42a2-add8-1d70cce8b1e3",
+    "asset": "130966831176964",
+    "moderacja": "Approved"
+  },
+  "unique_smok_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_smok_buty.glb",
+    "sha256": "9f80581a3350b7330ac08bd381f643f9f8c5c37eb95c8499c6df55de20c99094",
+    "czas": "2026-12-04 20:08",
+    "operacja": "b57603bc-8f47-46dd-90a0-76ad1d627dac",
+    "asset": "116502702421127",
+    "moderacja": "Approved"
+  }
 }

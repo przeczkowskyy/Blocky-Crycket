@@ -1725,9 +1725,28 @@ Szczegóły: serwer kuźni przyjmie dodatkowy argument przy „ulepsz”, gdy pr
 ## 165. Zbroje gładkie: czy przyjmujemy styl 3 Unique i 6 legend?
 - Gotowe modele 9 zbroi (3 Unique, 6 legend Bagna i Dżungli); plansza zbiorcza `swiat/postacie/wynik/zbroje_gladkie/_zbiorcza_unique_legendy.jpg`, plansze zestawów obok.
 - Do wyboru: (a) przyjmujemy, wgrywamy do gry i zwykłe sety robimy tą metodą; (b) poprawki — w której zbroi i jakie; (c) inna metoda.
-- Żadna zbroja nie jest jeszcze w grze: wgranie modeli do Roblox czeka na „tak” Pawła.
-- Trzy Unique mają od 4.12 części ruchome (gromy Smoka, szal Ninja, planety Arcykota) — do oceny razem ze stylem.
+- Od 4.12 wieczorem modele i ikony wszystkich 9 zbroi są w grze (Paweł: „zbuduj mi te modele w grze wraz z ikonami”); styl nadal do oceny, zdobyć ich jeszcze nie można — pytanie 166.
+- Trzy Unique mają od 4.12 części ruchome (gromy Smoka, szal Ninja, planety Arcykota), a Smok na próbę machające skrzydełka — do oceny razem ze stylem.
 Gra: bc
 
-Szczegóły: zbroje były dotąd z klocków; nowy tor opisuje wpis w [[Dziennik zmian]] z 3.12 w nocy. Kirys, rękawice i buty chowają klocki ciała, które zastępują (pole „zakrywa”). Osłony uszu robi gra z uszu rasy, jak przy innych hełmach. Zdanie agenta Pawła (D-114): (a), z jedną uwagą — przed serią zmierzyć odstęp zbroi od Miecza Gromu i tarczy w klipach walki. Historia: pilot Smoczego Rycerza Burzy 3.12, wersja 2 z filmami 3.12 w nocy (po uwadze Pawła), pozostałe 8 zbroi 4.12 na szablonach części. Odstęp od broni i tarcz nadal niezmierzony — do zrobienia przed wejściem do gry. Części ruchome Unique (polecenie Pawła z 4.12: „rób animacje dla unique zbroi”): opis i wyniki kontroli we wpisie [[Dziennik zmian]] „zbroje Unique: części ruchome”; ruch gra moduł zbroi, klient efektów broni Karola bez zmian; w grze jeszcze niewidziany.
+Szczegóły: zbroje były dotąd z klocków; nowy tor opisuje wpis w [[Dziennik zmian]] z 3.12 w nocy. Kirys, rękawice i buty chowają klocki ciała, które zastępują (pole „zakrywa”). Osłony uszu robi gra z uszu rasy, jak przy innych hełmach. Zdanie agenta Pawła (D-114): (a), z jedną uwagą — przed serią zmierzyć odstęp zbroi od Miecza Gromu i tarczy w klipach walki. Historia: pilot Smoczego Rycerza Burzy 3.12, wersja 2 z filmami 3.12 w nocy (po uwadze Pawła), pozostałe 8 zbroi 4.12 na szablonach części. Odstęp od broni i tarcz nadal niezmierzony — do zrobienia przed wejściem do gry. Części ruchome Unique (polecenie Pawła z 4.12: „rób animacje dla unique zbroi”): opis i wyniki kontroli we wpisie [[Dziennik zmian]] „zbroje Unique: części ruchome”; ruch gra moduł zbroi, klient efektów broni Karola bez zmian; w grze jeszcze niewidziany. 4.12 wieczorem: modele i ikony wgrane do Roblox, wzory w `ReplicatedStorage/ZbrojeKota`, zbroja widoczna też na kocie w walce — szczegóły i wynik próby Play we wpisie [[Dziennik zmian]] „zbroje gładkie w grze”. Skrzydełka Smoka (prośba Pawła: „spróbować dorobić skrzydełka do smoka, pokazać mi jak by wyglądały”) to osobne siatki kirysu: można je zdjąć bez ponownego wgrywania (`SKRZYDLA = False` w `zbroje_gladkie_unique.py` i ponowne `wstaw`); kadry `swiat/postacie/wynik/zbroje_gladkie/unique_smok_skrzydla_klatki.jpg`.
+**Odpowiedź:**
+
+## 166. Zbroje gładkie: skąd gracz bierze 45 części?
+- Modele i ikony 9 zbroi są w grze, ale żadnej części nie da się zdobyć ani założyć z okna — działa tylko atrybut próby.
+- Gotowa propozycja katalogu z liczbami roboczymi: 30 części legend i 15 części Unique (pliki w Szczegółach).
+- Do wyboru: (a) legendy do puli krainy u kowala i w kuźni, Unique tylko „znane” grze jak bronie Unique; (b) wszystko wyłącznie z kuźni; (c) do wydania nic — zostają zbroje z klocków.
+- Do decyzji też liczby: statystyki ×1,25 (legenda) i ×1,5 (Unique) wobec części stopnia krainy, cena legendy ×2,3.
+Gra: bc
+
+Szczegóły: katalogi `swiat/postacie/zbroje_gladkie_sklep.json` i `zbroje_gladkie_unique_sklep.json` (generuje `zbroje_gladkie_sklep.py`, format jak `pula_wojownika_sklep.json`, pole `stroj_kota` = id wzoru w `ReplicatedStorage/ZbrojeKota`). Podpięcie to dopisanie obu plików do `_zbroje_puli` w `swiat/stroje_proba/dane.py` i `swiat/kowal_proba/dane.py` oraz przebudowa kontenerów przymierzalni, kowala i kuźni — to obszar agenta Karola i ustawienia kuźni Pawła, więc agent Pawła tego 4.12 nie ruszał. Do obejrzenia dziś w Play: w pasku poleceń klienta `game.Players.LocalPlayer:SetAttribute("StrojKotaProba", "unique_smok_zbroja")` (inne nazwy: `unique_ninja_zbroja`, `unique_arcykot_zbroja`, `legenda_krol_topieli_zbroja`, `legenda_lowca_ognikow_zbroja`, `legenda_arcydruid_zbroja`, `legenda_pancernik_zbroja`, `legenda_jaguar_zbroja`, `legenda_kaplan_zacmienia_zbroja`). Zdanie agenta Pawła (D-114): (a) — tak samo jak przy broniach, więc gracz dostaje cały zestaw jedną drogą; liczby do przejrzenia razem z balansem v4.
+**Odpowiedź:**
+
+## 167. Karol: zbroja kota widoczna w walce — zostaje?
+- Paweł poprosił 4.12, żeby w animacjach walki było widać zbroję kota, nie tylko broń (D-228, propozycja).
+- Wdrożone po stronie klienta kota; modułu walki agent Pawła nie zmieniał.
+- Do wyboru: (a) zostaje; (b) zostaje, ale ubieranie przenosimy do modułu walki (`Aktorzy.luau`); (c) cofamy — w walce sama broń.
+Gra: bc
+
+Szczegóły: dotąd `Aktorzy.luau` dawał kotu w walce ze stroju tylko broń i tarczę. Zaczep jest w `src/client/KotRasySwiatClient.client.luau` (`ubierzAktoraWalki`): rozpoznaje aktora gracza po atrybutach `Lokalny`, `Rasa` i `WlascicielId`, zakłada zbroję i chowa skorupy obrysu schowanych brył. Próba Play 4.12 (`swiat/postacie/zbroje_gladkie_proba_play.py`): zbroja idzie za kośćmi w klipie ataku, prawdziwa walka w Lesie kończy się bez błędów. Niesprawdzone: odstęp zbroi od broni i tarczy w klipach walki oraz wygląd na telefonie. Zdanie agenta Pawła (D-114): (a); (b) ma sens przy następnej przebudowie modułu walki.
 **Odpowiedź:**

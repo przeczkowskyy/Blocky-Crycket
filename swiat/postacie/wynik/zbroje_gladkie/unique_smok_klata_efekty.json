@@ -58,6 +58,24 @@
   "Swiec_OczyNaramiennika": {
    "neon": "5FD3FF",
    "puls": 0.8
+  },
+  "Skrzydlo_L": {
+   "ruch": "skrzydło macha ±11°, okres 1,7 s"
+  },
+  "Swiec_Zyly_L": {
+   "neon": "5FD3FF",
+   "puls": 0.9,
+   "migotanie": true,
+   "ruch": "żyły idą ze skrzydłem"
+  },
+  "Skrzydlo_P": {
+   "ruch": "skrzydło macha ±11°, okres 1,7 s"
+  },
+  "Swiec_Zyly_P": {
+   "neon": "5FD3FF",
+   "puls": 0.9,
+   "migotanie": true,
+   "ruch": "żyły idą ze skrzydłem"
   }
  },
  "slowa": "słowa jak w swiat/efekty_broni/README.md (gra je klient efektów broni): puls, luki, aura, pyl, krytyk, pryzmat; własne zbroi: chmura (StrojeKotaSiatki)",

@@ -1,0 +1,1135 @@
+{
+ "opis": "Zbroje gładkie legendarne (Bagno Lv 20, Dżungla Lv 30; 6 zestawów z arkuszy Pawła) jako przedmioty gry — katalog w formacie pula_wojownika_sklep.json, czytany przez przymierzalnię. WYGENEROWANE przez swiat/postacie/zbroje_gladkie_sklep.py — nie edytować ręcznie. Status: propozycja (4.12.2026), LICZBY ROBOCZE.",
+ "status": "propozycja",
+ "wersja": 1,
+ "modul_strojow": "src/shared/StrojeKotaSiatki.luau",
+ "kontener": "ReplicatedStorage/ZbrojeKota",
+ "przedmioty": [
+  {
+   "id": "legenda_krol_topieli_helm",
+   "nazwa": "Hełm Króla Topieli",
+   "opis": "zbroja gładka Król Topieli (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1050,
+   "poziom": 20,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 5,
+    "Constitution": 5
+   },
+   "krok": {
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_krol_topieli",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_krol_topieli_helm.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "legenda_krol_topieli_helm",
+   "nazwa_en": "Drowned King Helm",
+   "rzadkosc": "legendary",
+   "set": "Król Topieli",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://81044660662212"
+  },
+  {
+   "id": "legenda_krol_topieli_klata",
+   "nazwa": "Kirys Króla Topieli",
+   "opis": "zbroja gładka Król Topieli (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1850,
+   "poziom": 20,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 10
+   },
+   "krok": {
+    "pancerz": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_krol_topieli",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_krol_topieli_klata.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "legenda_krol_topieli_klata",
+   "nazwa_en": "Drowned King Cuirass",
+   "rzadkosc": "legendary",
+   "set": "Król Topieli",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://138855671621254"
+  },
+  {
+   "id": "legenda_krol_topieli_rekawice",
+   "nazwa": "Rękawice Króla Topieli",
+   "opis": "zbroja gładka Król Topieli (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 20,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 8
+   },
+   "krok": {
+    "Strength": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_krol_topieli",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_krol_topieli_rekawice.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "legenda_krol_topieli_rekawice",
+   "nazwa_en": "Drowned King Gauntlets",
+   "rzadkosc": "legendary",
+   "set": "Król Topieli",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://128339688223359"
+  },
+  {
+   "id": "legenda_krol_topieli_pas",
+   "nazwa": "Pas Króla Topieli",
+   "opis": "zbroja gładka Król Topieli (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 20,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 5
+   },
+   "krok": {
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_krol_topieli",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_krol_topieli_pas.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "legenda_krol_topieli_pas",
+   "nazwa_en": "Drowned King Belt",
+   "rzadkosc": "legendary",
+   "set": "Król Topieli",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://134388421443890"
+  },
+  {
+   "id": "legenda_krol_topieli_buty",
+   "nazwa": "Buty Króla Topieli",
+   "opis": "zbroja gładka Król Topieli (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 20,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 8
+   },
+   "krok": {
+    "Dexterity": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_krol_topieli",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_krol_topieli_buty.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "legenda_krol_topieli_buty",
+   "nazwa_en": "Drowned King Greaves",
+   "rzadkosc": "legendary",
+   "set": "Król Topieli",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://71510325030565"
+  },
+  {
+   "id": "legenda_lowca_ognikow_helm",
+   "nazwa": "Kaptur Łowcy Błędnych Ogników",
+   "opis": "zbroja gładka Łowca Błędnych Ogników (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1050,
+   "poziom": 20,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 5,
+    "Dexterity": 8
+   },
+   "krok": {
+    "Luck": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_lowca_ognikow",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_lowca_ognikow_helm.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "legenda_lowca_ognikow_helm",
+   "nazwa_en": "Wisp Hunter Hood",
+   "rzadkosc": "legendary",
+   "set": "Łowca Błędnych Ogników",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://87327926517264"
+  },
+  {
+   "id": "legenda_lowca_ognikow_klata",
+   "nazwa": "Strój Łowcy Błędnych Ogników",
+   "opis": "zbroja gładka Łowca Błędnych Ogników (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1850,
+   "poziom": 20,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 10
+   },
+   "krok": {
+    "pancerz": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_lowca_ognikow",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_lowca_ognikow_klata.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "legenda_lowca_ognikow_klata",
+   "nazwa_en": "Wisp Hunter Garb",
+   "rzadkosc": "legendary",
+   "set": "Łowca Błędnych Ogników",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://103826822625012"
+  },
+  {
+   "id": "legenda_lowca_ognikow_rekawice",
+   "nazwa": "Rękawice Łowcy Błędnych Ogników",
+   "opis": "zbroja gładka Łowca Błędnych Ogników (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 20,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 8
+   },
+   "krok": {
+    "Strength": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_lowca_ognikow",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_lowca_ognikow_rekawice.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "legenda_lowca_ognikow_rekawice",
+   "nazwa_en": "Wisp Hunter Gloves",
+   "rzadkosc": "legendary",
+   "set": "Łowca Błędnych Ogników",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://76987649883042"
+  },
+  {
+   "id": "legenda_lowca_ognikow_pas",
+   "nazwa": "Pas Łowcy Błędnych Ogników",
+   "opis": "zbroja gładka Łowca Błędnych Ogników (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 20,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 5
+   },
+   "krok": {
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_lowca_ognikow",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_lowca_ognikow_pas.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "legenda_lowca_ognikow_pas",
+   "nazwa_en": "Wisp Hunter Belt",
+   "rzadkosc": "legendary",
+   "set": "Łowca Błędnych Ogników",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://117557714453580"
+  },
+  {
+   "id": "legenda_lowca_ognikow_buty",
+   "nazwa": "Buty Łowcy Błędnych Ogników",
+   "opis": "zbroja gładka Łowca Błędnych Ogników (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 20,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 8
+   },
+   "krok": {
+    "Dexterity": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_lowca_ognikow",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_lowca_ognikow_buty.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "legenda_lowca_ognikow_buty",
+   "nazwa_en": "Wisp Hunter Boots",
+   "rzadkosc": "legendary",
+   "set": "Łowca Błędnych Ogników",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://124771668925479"
+  },
+  {
+   "id": "legenda_arcydruid_helm",
+   "nazwa": "Kapelusz Arcydruida Pradawnej Ropuchy",
+   "opis": "zbroja gładka Arcydruid Pradawnej Ropuchy (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1500,
+   "poziom": 20,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 5,
+    "Intelligence": 8
+   },
+   "krok": {
+    "Constitution": 2,
+    "Intelligence": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_arcydruid",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_arcydruid_helm.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "legenda_arcydruid_helm",
+   "nazwa_en": "Ancient Toad Archdruid Hat",
+   "rzadkosc": "legendary",
+   "set": "Arcydruid Pradawnej Ropuchy",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://124197765621357"
+  },
+  {
+   "id": "legenda_arcydruid_klata",
+   "nazwa": "Szata Arcydruida Pradawnej Ropuchy",
+   "opis": "zbroja gładka Arcydruid Pradawnej Ropuchy (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 2300,
+   "poziom": 20,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 12,
+    "Constitution": 5
+   },
+   "krok": {
+    "pancerz": 4,
+    "Constitution": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_arcydruid",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_arcydruid_klata.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "legenda_arcydruid_klata",
+   "nazwa_en": "Ancient Toad Archdruid Robe",
+   "rzadkosc": "legendary",
+   "set": "Arcydruid Pradawnej Ropuchy",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://91232953568347"
+  },
+  {
+   "id": "legenda_arcydruid_rekawice",
+   "nazwa": "Rękawice Arcydruida Pradawnej Ropuchy",
+   "opis": "zbroja gładka Arcydruid Pradawnej Ropuchy (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 20,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 8
+   },
+   "krok": {
+    "Intelligence": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_arcydruid",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_arcydruid_rekawice.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "legenda_arcydruid_rekawice",
+   "nazwa_en": "Ancient Toad Archdruid Gloves",
+   "rzadkosc": "legendary",
+   "set": "Arcydruid Pradawnej Ropuchy",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://106295240158243"
+  },
+  {
+   "id": "legenda_arcydruid_pas",
+   "nazwa": "Pas Arcydruida Pradawnej Ropuchy",
+   "opis": "zbroja gładka Arcydruid Pradawnej Ropuchy (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1250,
+   "poziom": 20,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 5,
+    "Strength": 5
+   },
+   "krok": {
+    "Constitution": 2,
+    "Strength": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_arcydruid",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_arcydruid_pas.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "legenda_arcydruid_pas",
+   "nazwa_en": "Ancient Toad Archdruid Belt",
+   "rzadkosc": "legendary",
+   "set": "Arcydruid Pradawnej Ropuchy",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://118619031357561"
+  },
+  {
+   "id": "legenda_arcydruid_buty",
+   "nazwa": "Buty Arcydruida Pradawnej Ropuchy",
+   "opis": "zbroja gładka Arcydruid Pradawnej Ropuchy (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 20,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 8
+   },
+   "krok": {
+    "Dexterity": 2
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_arcydruid",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_arcydruid_buty.png",
+   "pula": "Bagno, Lv 11-20",
+   "stroj_kota": "legenda_arcydruid_buty",
+   "nazwa_en": "Ancient Toad Archdruid Boots",
+   "rzadkosc": "legendary",
+   "set": "Arcydruid Pradawnej Ropuchy",
+   "kraina": "bagno",
+   "ikona_roblox": "rbxassetid://117624355345106"
+  },
+  {
+   "id": "legenda_pancernik_helm",
+   "nazwa": "Hełm Pancernika Ruin",
+   "opis": "zbroja gładka Pancernik Ruin (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1700,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 8,
+    "Constitution": 8
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_pancernik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_pancernik_helm.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "legenda_pancernik_helm",
+   "nazwa_en": "Ruin Armadillo Helm",
+   "rzadkosc": "legendary",
+   "set": "Pancernik Ruin",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://104213270778936"
+  },
+  {
+   "id": "legenda_pancernik_klata",
+   "nazwa": "Kirys Pancernika Ruin",
+   "opis": "zbroja gładka Pancernik Ruin (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 2900,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 15
+   },
+   "krok": {
+    "pancerz": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_pancernik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_pancernik_klata.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "legenda_pancernik_klata",
+   "nazwa_en": "Ruin Armadillo Cuirass",
+   "rzadkosc": "legendary",
+   "set": "Pancernik Ruin",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://115913916641932"
+  },
+  {
+   "id": "legenda_pancernik_rekawice",
+   "nazwa": "Rękawice Pancernika Ruin",
+   "opis": "zbroja gładka Pancernik Ruin (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 11
+   },
+   "krok": {
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_pancernik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_pancernik_rekawice.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "legenda_pancernik_rekawice",
+   "nazwa_en": "Ruin Armadillo Gauntlets",
+   "rzadkosc": "legendary",
+   "set": "Pancernik Ruin",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://115414708019642"
+  },
+  {
+   "id": "legenda_pancernik_pas",
+   "nazwa": "Pas Pancernika Ruin",
+   "opis": "zbroja gładka Pancernik Ruin (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 8
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_pancernik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_pancernik_pas.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "legenda_pancernik_pas",
+   "nazwa_en": "Ruin Armadillo Belt",
+   "rzadkosc": "legendary",
+   "set": "Pancernik Ruin",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://86890838177815"
+  },
+  {
+   "id": "legenda_pancernik_buty",
+   "nazwa": "Buty Pancernika Ruin",
+   "opis": "zbroja gładka Pancernik Ruin (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 11
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_pancernik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_pancernik_buty.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "legenda_pancernik_buty",
+   "nazwa_en": "Ruin Armadillo Greaves",
+   "rzadkosc": "legendary",
+   "set": "Pancernik Ruin",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://73030003533822"
+  },
+  {
+   "id": "legenda_jaguar_helm",
+   "nazwa": "Maska Jaguara Cienia",
+   "opis": "zbroja gładka Pióra Jaguara Cienia (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1700,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 8,
+    "Dexterity": 11
+   },
+   "krok": {
+    "Luck": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_jaguar",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_jaguar_helm.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "legenda_jaguar_helm",
+   "nazwa_en": "Shadow Jaguar Mask",
+   "rzadkosc": "legendary",
+   "set": "Pióra Jaguara Cienia",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://118280685141693"
+  },
+  {
+   "id": "legenda_jaguar_klata",
+   "nazwa": "Peleryna Jaguara Cienia",
+   "opis": "zbroja gładka Pióra Jaguara Cienia (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 2900,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 15
+   },
+   "krok": {
+    "pancerz": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_jaguar",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_jaguar_klata.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "legenda_jaguar_klata",
+   "nazwa_en": "Shadow Jaguar Cape",
+   "rzadkosc": "legendary",
+   "set": "Pióra Jaguara Cienia",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://127143087138263"
+  },
+  {
+   "id": "legenda_jaguar_rekawice",
+   "nazwa": "Pazury Jaguara Cienia",
+   "opis": "zbroja gładka Pióra Jaguara Cienia (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 11
+   },
+   "krok": {
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_jaguar",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_jaguar_rekawice.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "legenda_jaguar_rekawice",
+   "nazwa_en": "Shadow Jaguar Claws",
+   "rzadkosc": "legendary",
+   "set": "Pióra Jaguara Cienia",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://73337418531891"
+  },
+  {
+   "id": "legenda_jaguar_pas",
+   "nazwa": "Pas Jaguara Cienia",
+   "opis": "zbroja gładka Pióra Jaguara Cienia (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 8
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_jaguar",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_jaguar_pas.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "legenda_jaguar_pas",
+   "nazwa_en": "Shadow Jaguar Belt",
+   "rzadkosc": "legendary",
+   "set": "Pióra Jaguara Cienia",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://79746797098541"
+  },
+  {
+   "id": "legenda_jaguar_buty",
+   "nazwa": "Łapy Jaguara Cienia",
+   "opis": "zbroja gładka Pióra Jaguara Cienia (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 11
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_jaguar",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_jaguar_buty.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "legenda_jaguar_buty",
+   "nazwa_en": "Shadow Jaguar Paws",
+   "rzadkosc": "legendary",
+   "set": "Pióra Jaguara Cienia",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://105910389477602"
+  },
+  {
+   "id": "legenda_kaplan_zacmienia_helm",
+   "nazwa": "Korona Kapłana Zaćmienia",
+   "opis": "zbroja gładka Kapłan Zaćmienia (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2400,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 8,
+    "Intelligence": 11
+   },
+   "krok": {
+    "Constitution": 3,
+    "Intelligence": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_kaplan_zacmienia",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_kaplan_zacmienia_helm.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "legenda_kaplan_zacmienia_helm",
+   "nazwa_en": "Eclipse Priest Crown",
+   "rzadkosc": "legendary",
+   "set": "Kapłan Zaćmienia",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://82747996031206"
+  },
+  {
+   "id": "legenda_kaplan_zacmienia_klata",
+   "nazwa": "Szata Kapłana Zaćmienia",
+   "opis": "zbroja gładka Kapłan Zaćmienia (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 3550,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 19,
+    "Constitution": 8
+   },
+   "krok": {
+    "pancerz": 5,
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_kaplan_zacmienia",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_kaplan_zacmienia_klata.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "legenda_kaplan_zacmienia_klata",
+   "nazwa_en": "Eclipse Priest Robe",
+   "rzadkosc": "legendary",
+   "set": "Kapłan Zaćmienia",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://135204908722054"
+  },
+  {
+   "id": "legenda_kaplan_zacmienia_rekawice",
+   "nazwa": "Rękawice Kapłana Zaćmienia",
+   "opis": "zbroja gładka Kapłan Zaćmienia (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 11
+   },
+   "krok": {
+    "Intelligence": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_kaplan_zacmienia",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_kaplan_zacmienia_rekawice.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "legenda_kaplan_zacmienia_rekawice",
+   "nazwa_en": "Eclipse Priest Gloves",
+   "rzadkosc": "legendary",
+   "set": "Kapłan Zaćmienia",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://123955103703056"
+  },
+  {
+   "id": "legenda_kaplan_zacmienia_pas",
+   "nazwa": "Pas Kapłana Zaćmienia",
+   "opis": "zbroja gładka Kapłan Zaćmienia (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1950,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 8,
+    "Strength": 8
+   },
+   "krok": {
+    "Constitution": 3,
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_kaplan_zacmienia",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_kaplan_zacmienia_pas.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "legenda_kaplan_zacmienia_pas",
+   "nazwa_en": "Eclipse Priest Belt",
+   "rzadkosc": "legendary",
+   "set": "Kapłan Zaćmienia",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://98863378321890"
+  },
+  {
+   "id": "legenda_kaplan_zacmienia_buty",
+   "nazwa": "Buty Kapłana Zaćmienia",
+   "opis": "zbroja gładka Kapłan Zaćmienia (legenda): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 11
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "legenda_kaplan_zacmienia",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/legenda_kaplan_zacmienia_buty.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "legenda_kaplan_zacmienia_buty",
+   "nazwa_en": "Eclipse Priest Boots",
+   "rzadkosc": "legendary",
+   "set": "Kapłan Zaćmienia",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://123599692819679"
+  }
+ ]
+}

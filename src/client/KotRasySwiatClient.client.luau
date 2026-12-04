@@ -863,3 +863,58 @@ task.spawn(function()
 		task.wait(0.5)
 	end
 end)
+
+-- agent Pawła, 4.12.2026 (prośba Pawła: „podczas animacji walk zbroja naszego kotka jak i bronie były widoczne na
+-- modelu”): kot gracza w walce (aktor swiat/test_walki2 — model „<klasa>_lokalny” z atrybutami Lokalny, Rasa
+-- i WlascicielId) dostaje tę samą zbroję co kot w świecie, tą samą funkcją `ubierz`. Broń i tarczę zakłada sam moduł
+-- walki (Aktorzy.bronKowalaKota) — tu ich nie ruszamy. Skorupy obrysu brył, które zbroja schowała (włosy pod hełmem,
+-- tułów pod kirysem), też znikają, inaczej czarny brzeg wystawałby spod zbroi. Moduł walki zostaje bez zmian.
+local function ubierzAktoraWalki(m: Model)
+	if m:GetAttribute("ZbrojaWalki") ~= nil or m:GetAttribute("WlascicielId") ~= player.UserId then
+		return
+	end
+	local rasa, klasa = m:GetAttribute("Rasa"), player:GetAttribute("Class")
+	if type(rasa) ~= "string" or type(klasa) ~= "string" then
+		return
+	end
+	m:SetAttribute("ZbrojaWalki", "")
+	local skala = 1
+	local wz = folder and folder:FindFirstChild("Race_" .. rasa)
+	local a, b = m:FindFirstChild("UpperTorso", true), wz and wz:FindFirstChild("UpperTorso", true)
+	if a and b and a:IsA("BasePart") and b:IsA("BasePart") and b.Size.Y > 0 then
+		skala = a.Size.Y / b.Size.Y
+	end
+	local s = { model = m, czesci = {}, stroj = "" }
+	local ok, blad = pcall(ubierz, s, player, klasa, skala)
+	if not ok then
+		warn("[KotRasySwiat] kot w walce bez zbroi: " .. tostring(blad))
+		return
+	end
+	m:SetAttribute("ZbrojaWalki", s.stroj)
+	if #s.czesci > 0 then
+		for _, d in ipairs(m:GetDescendants()) do
+			if d:IsA("BasePart") and d:GetAttribute("Obrys") ~= nil then
+				local w = d:FindFirstChildOfClass("Weld")
+				local c = w and w.Part0
+				if c and c ~= d and c.Transparency >= 1 then
+					d.Transparency = 1
+				end
+			end
+		end
+	end
+end
+workspace.DescendantAdded:Connect(function(d: Instance)
+	if d:IsA("Model") and string.sub(d.Name, -8) == "_lokalny" and d:GetAttribute("Lokalny") == true then
+		if d:GetAttribute("WlascicielId") ~= nil then
+			ubierzAktoraWalki(d)
+		else
+			local pol: RBXScriptConnection? = nil
+			pol = d:GetAttributeChangedSignal("WlascicielId"):Connect(function()
+				if pol then
+					pol:Disconnect()
+				end
+				ubierzAktoraWalki(d)
+			end)
+		end
+	end
+end)

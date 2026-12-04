@@ -1,0 +1,572 @@
+{
+ "opis": "Zbroje gładkie Unique (3 zestawy z arkusza Pawła) jako przedmioty gry — osobny katalog jak bronie_unique_sklep.json: czyta go przymierzalnia, kowal i kuźnia nie. WYGENEROWANE przez swiat/postacie/zbroje_gladkie_sklep.py — nie edytować ręcznie. Status: propozycja (4.12.2026), LICZBY ROBOCZE.",
+ "status": "propozycja",
+ "wersja": 1,
+ "modul_strojow": "src/shared/StrojeKotaSiatki.luau",
+ "kontener": "ReplicatedStorage/ZbrojeKota",
+ "przedmioty": [
+  {
+   "id": "unique_smok_helm",
+   "nazwa": "Hełm Smoczego Rycerza Burzy",
+   "opis": "zbroja gładka Smoczy Rycerz Burzy (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Helmet",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 9,
+    "Constitution": 9
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_smok",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_smok_helm.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_smok_helm",
+   "nazwa_en": "Storm Dragon Helm",
+   "rzadkosc": "unique",
+   "set": "Smoczy Rycerz Burzy",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://104378648616482"
+  },
+  {
+   "id": "unique_smok_klata",
+   "nazwa": "Zbroja Smoczego Rycerza Burzy",
+   "opis": "zbroja gładka Smoczy Rycerz Burzy (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Chest",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 18
+   },
+   "krok": {
+    "pancerz": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_smok",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_smok_klata.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_smok_klata",
+   "nazwa_en": "Storm Dragon Plate",
+   "rzadkosc": "unique",
+   "set": "Smoczy Rycerz Burzy",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://82707981585926"
+  },
+  {
+   "id": "unique_smok_rekawice",
+   "nazwa": "Rękawice Smoczego Rycerza Burzy",
+   "opis": "zbroja gładka Smoczy Rycerz Burzy (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Gloves",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 14
+   },
+   "krok": {
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_smok",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_smok_rekawice.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_smok_rekawice",
+   "nazwa_en": "Storm Dragon Gauntlets",
+   "rzadkosc": "unique",
+   "set": "Smoczy Rycerz Burzy",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://71237656186053"
+  },
+  {
+   "id": "unique_smok_pas",
+   "nazwa": "Pas Smoczego Rycerza Burzy",
+   "opis": "zbroja gładka Smoczy Rycerz Burzy (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Belt",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 9
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_smok",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_smok_pas.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_smok_pas",
+   "nazwa_en": "Storm Dragon Belt",
+   "rzadkosc": "unique",
+   "set": "Smoczy Rycerz Burzy",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://78129795906418"
+  },
+  {
+   "id": "unique_smok_buty",
+   "nazwa": "Buty Smoczego Rycerza Burzy",
+   "opis": "zbroja gładka Smoczy Rycerz Burzy (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Boots",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 14
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_smok",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_smok_buty.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_smok_buty",
+   "nazwa_en": "Storm Dragon Greaves",
+   "rzadkosc": "unique",
+   "set": "Smoczy Rycerz Burzy",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://124854094541548"
+  },
+  {
+   "id": "unique_ninja_helm",
+   "nazwa": "Kaptur Ninja Księżycowego Cienia",
+   "opis": "zbroja gładka Ninja Księżycowego Cienia (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Helmet",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 9,
+    "Dexterity": 14
+   },
+   "krok": {
+    "Luck": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_ninja",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_ninja_helm.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_ninja_helm",
+   "nazwa_en": "Moonshadow Hood",
+   "rzadkosc": "unique",
+   "set": "Ninja Księżycowego Cienia",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://78135695723720"
+  },
+  {
+   "id": "unique_ninja_klata",
+   "nazwa": "Strój Ninja Księżycowego Cienia",
+   "opis": "zbroja gładka Ninja Księżycowego Cienia (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Chest",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 18
+   },
+   "krok": {
+    "pancerz": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_ninja",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_ninja_klata.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_ninja_klata",
+   "nazwa_en": "Moonshadow Garb",
+   "rzadkosc": "unique",
+   "set": "Ninja Księżycowego Cienia",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://107941106289417"
+  },
+  {
+   "id": "unique_ninja_rekawice",
+   "nazwa": "Rękawice Ninja Księżycowego Cienia",
+   "opis": "zbroja gładka Ninja Księżycowego Cienia (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Gloves",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 14
+   },
+   "krok": {
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_ninja",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_ninja_rekawice.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_ninja_rekawice",
+   "nazwa_en": "Moonshadow Wraps",
+   "rzadkosc": "unique",
+   "set": "Ninja Księżycowego Cienia",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://128501946680584"
+  },
+  {
+   "id": "unique_ninja_pas",
+   "nazwa": "Pas Ninja Księżycowego Cienia",
+   "opis": "zbroja gładka Ninja Księżycowego Cienia (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Belt",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 9
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_ninja",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_ninja_pas.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_ninja_pas",
+   "nazwa_en": "Moonshadow Sash",
+   "rzadkosc": "unique",
+   "set": "Ninja Księżycowego Cienia",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://81594623351517"
+  },
+  {
+   "id": "unique_ninja_buty",
+   "nazwa": "Buty Ninja Księżycowego Cienia",
+   "opis": "zbroja gładka Ninja Księżycowego Cienia (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Boots",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 14
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_ninja",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_ninja_buty.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_ninja_buty",
+   "nazwa_en": "Moonshadow Tabi",
+   "rzadkosc": "unique",
+   "set": "Ninja Księżycowego Cienia",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://101204368859569"
+  },
+  {
+   "id": "unique_arcykot_helm",
+   "nazwa": "Kapelusz Kosmicznego Arcykota",
+   "opis": "zbroja gładka Kosmiczny Arcykot (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Helmet",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 9,
+    "Intelligence": 14
+   },
+   "krok": {
+    "Constitution": 3,
+    "Intelligence": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_arcykot",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_arcykot_helm.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_arcykot_helm",
+   "nazwa_en": "Cosmic Archcat Hat",
+   "rzadkosc": "unique",
+   "set": "Kosmiczny Arcykot",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://123675472489112"
+  },
+  {
+   "id": "unique_arcykot_klata",
+   "nazwa": "Szata Kosmicznego Arcykota",
+   "opis": "zbroja gładka Kosmiczny Arcykot (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Chest",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 22,
+    "Constitution": 9
+   },
+   "krok": {
+    "pancerz": 5,
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_arcykot",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_arcykot_klata.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_arcykot_klata",
+   "nazwa_en": "Cosmic Archcat Robe",
+   "rzadkosc": "unique",
+   "set": "Kosmiczny Arcykot",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://126318439558050"
+  },
+  {
+   "id": "unique_arcykot_rekawice",
+   "nazwa": "Rękawice Kosmicznego Arcykota",
+   "opis": "zbroja gładka Kosmiczny Arcykot (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Gloves",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 14
+   },
+   "krok": {
+    "Intelligence": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_arcykot",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_arcykot_rekawice.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_arcykot_rekawice",
+   "nazwa_en": "Cosmic Archcat Paws",
+   "rzadkosc": "unique",
+   "set": "Kosmiczny Arcykot",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://95860860033523"
+  },
+  {
+   "id": "unique_arcykot_pas",
+   "nazwa": "Pas Kosmicznego Arcykota",
+   "opis": "zbroja gładka Kosmiczny Arcykot (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Belt",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 9,
+    "Strength": 9
+   },
+   "krok": {
+    "Constitution": 3,
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_arcykot",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_arcykot_pas.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_arcykot_pas",
+   "nazwa_en": "Cosmic Archcat Belt",
+   "rzadkosc": "unique",
+   "set": "Kosmiczny Arcykot",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://139677280232830"
+  },
+  {
+   "id": "unique_arcykot_buty",
+   "nazwa": "Buty Kosmicznego Arcykota",
+   "opis": "zbroja gładka Kosmiczny Arcykot (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Boots",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 14
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_arcykot",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_arcykot_buty.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_arcykot_buty",
+   "nazwa_en": "Cosmic Archcat Boots",
+   "rzadkosc": "unique",
+   "set": "Kosmiczny Arcykot",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://108717384600544"
+  }
+ ]
+}
