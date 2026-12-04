@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "przeczkowskyy",
  "nazwa": "przeczkowskyy",
- "aktualizacja": "2026-12-04T01:58:24+01:00",
+ "aktualizacja": "2026-12-04T02:37:14+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -16,21 +16,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "zbroje-unique-i-legendy",
-   "tytul": "Zbroje gładkie: 2 Unique i 6 legend",
-   "stan": "w_toku",
-   "etap": "3 Unique gotowe, buduję 6 legend",
-   "start": "2026-12-04T00:50:23+01:00",
-   "koniec_szacowany": "2026-12-04T04:58:24+01:00",
-   "aktualizacja": "2026-12-04T01:58:24+01:00",
-   "obszary": [
-    "model:zbroje-unique-legendy",
-    "swiat/postacie/zbroje_gladkie*"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
