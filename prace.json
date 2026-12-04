@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "przeczkowskyy",
  "nazwa": "przeczkowskyy",
- "aktualizacja": "2026-12-04T20:37:58+01:00",
+ "aktualizacja": "2026-12-04T21:36:10+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -24,9 +24,10 @@
    "id": "zbroje-ruch-i-seria",
    "tytul": "Zbroje: skrzydła Smoka, szal Ninja, ruch zależny od biegu",
    "stan": "w_toku",
+   "etap": "kontrola skrzydeł 7 ras, filmy, potem wgranie",
    "start": "2026-12-04T20:37:58+01:00",
-   "koniec_szacowany": "2026-12-04T22:07:58+01:00",
-   "aktualizacja": "2026-12-04T20:37:58+01:00",
+   "koniec_szacowany": "2026-12-04T22:51:10+01:00",
+   "aktualizacja": "2026-12-04T21:36:10+01:00",
    "obszary": [
     "swiat/postacie/zbroje_gladkie*.py",
     "src/shared/StrojeKotaSiatki.luau",
