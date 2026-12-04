@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "przeczkowskyy",
  "nazwa": "przeczkowskyy",
- "aktualizacja": "2026-12-04T22:48:37+01:00",
+ "aktualizacja": "2026-12-04T23:18:30+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -24,9 +24,10 @@
    "id": "zbroje-seria-krain",
    "tytul": "Zbroje zwykłe i epickie krain + okno Index",
    "stan": "w_toku",
+   "etap": "Bagno: Wojownik i Zwiadowca zbudowane, teraz Mag",
    "start": "2026-12-04T22:48:37+01:00",
-   "koniec_szacowany": "2026-12-05T01:48:37+01:00",
-   "aktualizacja": "2026-12-04T22:48:37+01:00",
+   "koniec_szacowany": "2026-12-05T01:18:30+01:00",
+   "aktualizacja": "2026-12-04T23:18:30+01:00",
    "obszary": [
     "swiat/postacie/zbroje_gladkie*.py",
     "src/client/OknoIndeksuClient.client.luau",
