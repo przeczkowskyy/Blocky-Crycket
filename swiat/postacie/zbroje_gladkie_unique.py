@@ -16,6 +16,7 @@ Iskry i chmurka burzowa z ikony to efekty (zaczepy Efekt_* w <id>_efekty.json), 
 import math
 
 from swiat.postacie import zbroje_gladkie as ZG
+from swiat.postacie import zbroje_gladkie_szablony as SZ
 
 loft, stozek, kula, klejnot, obie, lustro, luski = ZG.loft, ZG.stozek, ZG.kula, ZG.klejnot, ZG.obie, ZG.lustro, ZG.luski
 _r = ZG._r
@@ -333,5 +334,319 @@ def smoczy_rycerz_burzy():
             "przedmioty": [helm(), klata(), rekawice(), pas(), buty()]}
 
 
+# =========================================================================== NINJA KSIĘŻYCOWEGO CIENIA (Zwiadowca)
+# Arkusz unique_3_sety.jpg, rząd 2. Broń zestawu: Łuk Nowiu (bronie_gladkie_unique.ninja) — to samo blade światło
+# księżyca. Kaptur z uszami kota (osłony robi gra), twarz odsłonięta, srebrne naramienniki, owijki.
+PN = {"a": "2F3550", "ad": "1F2337", "aj": "4C5680", "c": "14172A",          # tkanina
+      "m": "B9C2D0", "md": "7E8798", "mj": "E6ECF4",                          # srebro
+      "w": "9A97B4", "wd": "6C6988",                                          # owijki
+      "u": "F0A6B4", "n": "DCEBFF"}
+NEON_NINJA = "DCEBFF"
+
+
+def _ef_ninja(id_, nazwa, zaczepy, czesci, slowa):
+    return SZ.efekty(id_, nazwa, "Ninja Księżycowego Cienia", "zwiadowca", "unique", "CFE4FF", "FFFFFF", zaczepy,
+                     czesci, slowa)
+
+
+def _ik_ninja(x0, y0, x1, y1):
+    return SZ.ikona(ARKUSZ, (x0, y0, x1, y1))
+
+
+def ninja_helm():
+    S, SO = "Helm", "Swiec_Ksiezyc"
+    cz = SZ.kaptur(S, "a", "aj", "c", rant="ad", szpic=0.6)
+    # srebrna opaska na czole z sierpem księżyca
+    pts = []
+    for i in range(9):
+        x = -0.92 + 1.84 * i / 8.0
+        px, pz = SZ.czolo(x, wys=0.035)
+        pts.append((px, 3.2, pz))
+    cz.append(loft(S, pts, 0.03, 0.075, "m", segm=6, szer=(0, 0, 1), kopula=0.5, ile=17,
+                   tony=[{"ny": [0.4, 1.0], "ton": "mj"}, {"ny": [-1.0, -0.4], "ton": "md"}]))
+    zf = SZ.czolo(0.0, wys=0.075)[1]
+    cz.append(kula(S, (0, 3.21, zf - 0.02), 0.2, "m", skala=(1.0, 1.0, 0.28), segm=14, n=6,
+                   tony=[{"ny": [-1.0, -0.3], "ton": "md"}]))
+    cz.append(SZ.luk_plaski(SO, (0.03, 3.21, zf + 0.045), 0.105, 55, 305, 0.085, "n", grub=0.03))
+    # szal: dwa końce powiewają za karkiem
+    for x, dl in ((-0.42, 0.62), (-0.2, 0.46)):                              # końce szala na plecach
+        cz.append(loft(S, [(x, 1.97, -0.9), (x - 0.04, 1.97 - dl * 0.5, -1.0), (x - 0.1, 1.97 - dl, -1.04)],
+                       [0.12, 0.12, 0.09], [0.04, 0.035, 0.025], "ad", n=2.4, segm=10, szer=(1, 0, 0), kopula=0.5,
+                       ile=7, tony=[{"kat": [20, 160], "ton": "a"}]))
+    ef = _ef_ninja("unique_ninja_helm", "Kaptur Ninja Księżycowego Cienia",
+                   {"Efekt_Iskry": (0.0, 3.22, zf + 0.15)}, {SO: {"neon": NEON_NINJA, "puls": 0.8}},
+                   "puls,aura,pryzmat")
+    return SZ.przedmiot("unique_ninja_helm", "helm", "Kaptur Ninja Księżycowego Cienia", "Moonshadow Hood", PN,
+                        _ik_ninja(40, 300, 250, 590),
+                        {S: {"kosc": "Head", "budzet": 4200}, SO: {"kosc": "Head", "budzet": 200,
+                                                                   "neon": NEON_NINJA}},
+                        cz, uszy={"kolor": PN["a"], "srodek": PN["u"]}, ukrywa=ZG.WLOSY_HELMU + ("^Warkocz",),
+                        przechodzi=SZ.TWARZ_PRZECHODZI, okrywa=SZ.GLOWA_OKRYWA, efekty=ef,
+                        ujecia=[{"nazwa": "czesc", "kamera": (0.7, 0.22, 1.0)}])
+
+
+def ninja_klata():
+    S, SO, SN = "Klata", "Swiec_Ksiezyc", "Naramiennik"
+    K = SZ.Kirys(S, "a", "aj", rabek="m", kolnierz="ad", n=3.4,
+                 tony=[{"y": [1.03, 1.2], "ton": "wd"}, {"y": [1.2, 1.225], "ton": "ad"}])
+    cz = [K.bryla()]
+    # skrzyżowane poły gi
+    cz.append(K.zyla(S, [(-0.5, 1.83), (-0.3, 1.62), (-0.08, 1.42), (0.1, 1.24)], "w", s0=0.055, grub=0.03))
+    cz.append(K.zyla(S, [(0.5, 1.83), (0.32, 1.66), (0.14, 1.5), (0.02, 1.4)], "w", s0=0.055, grub=0.03))
+    # węzeł szarfy z sierpem
+    cz.append(K.guz(S, 0.0, 1.115, 0.15, "m", plaski=0.3, tony=[{"ny": [-1.0, -0.3], "ton": "md"}]))
+    p = K.punkt(0.0, 1.115, 0.05)
+    cz.append(SZ.luk_plaski(SO, (0.02, p[1], p[2] + 0.02), 0.075, 55, 305, 0.065, "n", grub=0.026))
+    # dolne płyty (fartuch): trzy srebrne klapy
+    for x in (-0.42, 0.0, 0.42):
+        q = K.punkt(x, 0.97, 0.02)
+        cz.append(kula(S, q, 0.2, "m", skala=(0.95, 0.5, 0.26), segm=10, n=5,
+                       tony=[{"ny": [-1.0, -0.2], "ton": "md"}]))
+    cz += SZ.naramiennik(SN, "m", "mj", rant="md", spod="ad", skala=0.9, plyty=True)
+    ef = _ef_ninja("unique_ninja_klata", "Strój Ninja Księżycowego Cienia", {"Efekt_Iskry": (0.0, 1.12, 0.8)},
+                   {SO: {"neon": NEON_NINJA, "puls": 0.8}}, "puls,pryzmat")
+    return SZ.przedmiot("unique_ninja_klata", "klata", "Strój Ninja Księżycowego Cienia", "Moonshadow Garb", PN,
+                        _ik_ninja(300, 305, 560, 590),
+                        {S: {"kosc": "UpperTorso", "budzet": 2600},
+                         SO: {"kosc": "UpperTorso", "budzet": 200, "neon": NEON_NINJA},
+                         SN: {"kosc": "LeftUpperArm", "budzet": 900, "para": "y180"}},
+                        cz, zakrywa=["UpperTorso"], okrywa=SZ.NARAMIENNIK_OKRYWA, przechodzi=SZ.RAMIE_PRZECHODZI,
+                        efekty=ef, ujecia=[{"nazwa": "czesc", "kamera": (0.45, 0.25, 1.0)}])
+
+
+def ninja_rekawice():
+    S, SO = "Rekawica", "Swiec_Ksiezyc"
+    cz = SZ.rekawica(S, "a", "aj", "ad", mankiet=None, rozchyl=0.32)
+    cz[0]["tony"] += [{"y": [0.895, 0.93], "ton": "w"}, {"y": [0.975, 1.01], "ton": "w"},
+                      {"y": [1.045, 1.3], "ton": "w"}]
+    cz.append(kula(S, SZ.na_dloni(0, 0.0, 0.0), 0.15, "m", skala=(1.0, 1.0, 0.3), segm=12, n=5,
+                   tony=[{"ny": [-1.0, -0.3], "ton": "md"}]))
+    q = SZ.na_dloni(0.015, 0.0, 0.05)
+    cz.append(SZ.luk_plaski(SO, q, 0.07, 55, 305, 0.06, "n", grub=0.024))
+    ef = _ef_ninja("unique_ninja_rekawice", "Rękawice Ninja Księżycowego Cienia", {"Efekt_Iskry": (SZ.RX, 0.86, 0.4)},
+                   {SO: {"neon": NEON_NINJA, "puls": 0.7}}, "puls,pryzmat")
+    return SZ.przedmiot("unique_ninja_rekawice", "rekawice", "Rękawice Ninja Księżycowego Cienia",
+                        "Moonshadow Wraps", PN, _ik_ninja(595, 335, 815, 540),
+                        {S: {"kosc": "LeftHand", "budzet": 1100, "para": "x"},
+                         SO: {"kosc": "LeftHand", "budzet": 120, "neon": NEON_NINJA, "para": "x"}},
+                        cz, zakrywa=SZ.DLONIE_ZAKRYWA, efekty=ef, ujecia=[{"nazwa": "czesc", "kamera": (0.5, 0.3, 1.0)}])
+
+
+def ninja_pas():
+    S, SO = "Pas", "Swiec_Ksiezyc"
+    P = SZ.Pas(S, "ad", brzeg="c")
+    cz = [P.bryla()]
+    # węzeł z sierpem i dwa końce szarfy
+    cz.append(kula(S, P.przod(0.0), 0.17, "ad", skala=(1.1, 0.9, 0.4), segm=10, n=5, tony=[{"ny": [0.3, 1.0], "ton": "a"}]))
+    q = P.przod(0.085)
+    cz.append(SZ.luk_plaski(SO, (0.02, q[1], q[2]), 0.085, 55, 305, 0.07, "n", grub=0.026))
+    for x, dl in ((-0.16, 0.34), (0.1, 0.27)):
+        z = P.przod(0.03)[2]
+        cz.append(loft(S, [(x, 0.72, z), (x * 1.2, 0.72 - dl * 0.5, z + 0.03), (x * 1.35, 0.72 - dl, z + 0.01)],
+                       [0.085, 0.08, 0.06], [0.03, 0.028, 0.02], "ad", n=2.4, segm=8, szer=(1, 0, 0), kopula=0.5,
+                       ile=6, tony=[{"kat": [250, 290], "ton": "a"}]))
+    # shuriken z lewej strony
+    px = P.punkt(0.56, wys=0.03)
+    for kat in (0, 90, 45, 135):
+        k = math.radians(kat)
+        dx, dy = math.cos(k) * (0.15 if kat % 90 == 0 else 0.07), math.sin(k) * (0.15 if kat % 90 == 0 else 0.07)
+        cz.append(loft(S, [(px[0] - dx, px[1] - dy, px[2]), (px[0], px[1], px[2] + 0.01), (px[0] + dx, px[1] + dy, px[2])],
+                       [0.02, 0.022, 0.02], [0.012, 0.05, 0.012], "m", segm=6, szer=(0, 0, 1), kopula=0.4,
+                       bez_decymacji=True))
+    ef = _ef_ninja("unique_ninja_pas", "Pas Ninja Księżycowego Cienia", {"Efekt_Iskry": (0.0, 0.77, 0.85)},
+                   {SO: {"neon": NEON_NINJA, "puls": 0.7}}, "puls,pryzmat")
+    return SZ.przedmiot("unique_ninja_pas", "pas", "Pas Ninja Księżycowego Cienia", "Moonshadow Sash", PN,
+                        _ik_ninja(840, 355, 1060, 555),
+                        {S: {"kosc": "LowerTorso", "budzet": 1500},
+                         SO: {"kosc": "LowerTorso", "budzet": 120, "neon": NEON_NINJA}},
+                        cz, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI, efekty=ef,
+                        ujecia=[{"nazwa": "czesc", "kamera": (0.3, 0.15, 1.0)}])
+
+
+def ninja_buty():
+    SG, SS = "But_Golen", "But_Stopa"
+    cz = SZ.cholewa(SG, "a", "aj", "c")
+    cz[0]["tony"] += [{"y": [0.27, 0.305], "ton": "w"}, {"y": [0.345, 0.38], "ton": "w"},
+                      {"y": [0.42, 0.455], "ton": "w"}]
+    cz += SZ.stopa(SS, "a", "aj", "c", rodzaj="but")
+    cz.append(loft(SS, [(SZ.BX - 0.3, 0.2, 0.2), (SZ.BX, 0.255, 0.2), (SZ.BX + 0.3, 0.2, 0.2)], 0.035, 0.06, "w",
+                   segm=6, szer=(0, 0, 1), kopula=0.5, ile=7))
+    ef = _ef_ninja("unique_ninja_buty", "Buty Ninja Księżycowego Cienia",
+                   {"Efekt_Smuga0": (SZ.BX, 0.02, -0.2), "Efekt_Smuga1": (SZ.BX, 0.02, 0.6)}, {}, "pyl,pryzmat")
+    return SZ.przedmiot("unique_ninja_buty", "buty", "Buty Ninja Księżycowego Cienia", "Moonshadow Tabi", PN,
+                        _ik_ninja(1075, 335, 1320, 545),
+                        {SG: {"kosc": "LeftLowerLeg", "budzet": 900, "para": "x"},
+                         SS: {"kosc": "LeftFoot", "budzet": 900, "para": "x"}},
+                        cz, zakrywa=SZ.BUTY_ZAKRYWA, efekty=ef, glowna=SS,
+                        ujecia=[{"nazwa": "czesc", "kamera": (0.6, 0.35, 1.0)}])
+
+
+def ninja_ksiezycowego_cienia():
+    return {"id": "unique_ninja", "nazwa": "Ninja Księżycowego Cienia — zbroja Unique (Zwiadowca)", "arkusz": ARKUSZ,
+            "podpis": "Zbroja gładka: ikony z arkusza Pawła | model | kot w całej zbroi (3 rasy + demon)",
+            "klasa": "zwiadowca", "rzadkosc": "unique", "bron": "unique_ninja", "tarcza": None,
+            "przedmioty": [ninja_helm(), ninja_klata(), ninja_rekawice(), ninja_pas(), ninja_buty()]}
+
+
+# =========================================================================== KOSMICZNY ARCYKOT (Mag)
+# Arkusz unique_3_sety.jpg, rząd 3. Broń zestawu: Kostur Czarnej Dziury (bronie_gladkie_unique.arcykot). Kapelusz
+# z uszami kota (osłony), spirala galaktyki i gwiazdy świecą; planety przy kapeluszu są nieruchome (krążenie części
+# umie tylko klient efektów broni — do uzgodnienia z Karolem).
+PA = {"a": "4A3396", "ad": "30226C", "aj": "6C52C4", "c": "221748",          # tkanina nocnego nieba
+      "r": "C65BD6", "rj": "E59AF0",                                          # mgławica, poduszki łap
+      "z": "E8B84A", "zj": "F6D27A", "zd": "B07F2A",                          # złoto
+      "p": "F0A247", "pj": "F8C987",                                          # planeta
+      "u": "F2A07A", "n": "FFE08A", "g": "E7C7FF"}
+NEON_GW, NEON_GAL = "FFE08A", "E7C7FF"
+
+
+def _ef_arcykot(id_, nazwa, zaczepy, czesci, slowa):
+    return SZ.efekty(id_, nazwa, "Kosmiczny Arcykot", "mag", "unique", "C9A2FF", "FFE08A", zaczepy, czesci, slowa)
+
+
+def _ik_arcykot(x0, y0, x1, y1):
+    return SZ.ikona(ARKUSZ, (x0, y0, x1, y1))
+
+
+def arcykot_helm():
+    S, SG, SW = "Helm", "Swiec_Galaktyka", "Swiec_Gwiazdy"
+    czubek = ((0.0, 3.2, 0.0, 0.93), (0.0, 3.72, -0.08, 0.68), (-0.1, 4.16, -0.2, 0.42), (-0.36, 4.46, -0.3, 0.21),
+              (-0.7, 4.5, -0.34, 0.035))
+    cz = SZ.kapelusz(S, "a", "aj", "c", wstega="ad", czubek=czubek)
+    # spirala galaktyki na przodzie stożka (płaszczyzna pochylona jak ściana kapelusza)
+    pts, sz = [], []
+    for i in range(26):
+        u = i / 25.0
+        k = math.radians(40 + 560 * u)
+        r = 0.035 + 0.215 * u
+        y = 3.74 + math.sin(k) * r
+        pts.append((0.0 + math.cos(k) * r, y, 0.62 - (y - 3.74) * 0.55))
+        sz.append(0.05 * (1.0 - 0.6 * u))
+    cz.append(loft(SG, pts, [0.03] * len(pts), sz, "g", segm=6, szer=(0, 0, 1), kopula=0.6, bez_decymacji=True))
+    for x, y, r in ((-0.42, 3.55, 0.045), (0.46, 3.62, 0.04), (0.3, 3.98, 0.035), (-0.36, 3.95, 0.03),
+                    (0.05, 4.2, 0.03)):
+        rr = 0.93 + (0.68 - 0.93) * (y - 3.2) / 0.52 if y < 3.72 else 0.68 + (0.42 - 0.68) * (y - 3.72) / 0.44
+        zz = -0.08 + math.sqrt(max(0.01, (rr * 0.94) ** 2 - x * x)) * 0.97
+        cz.append(klejnot(SW, (x, y, zz), r, r * 1.6, "n", segm=4, skala=(1.0, 1.0, 0.6)))
+    # planety przy kapeluszu (nieruchome): z pierścieniem i mała
+    cz.append(kula(S, (1.02, 4.02, 0.12), 0.14, "p", segm=12, n=6, tony=[{"ny": [0.3, 1.0], "ton": "pj"}]))
+    cz.append(kula(S, (1.02, 4.02, 0.12), 0.14, "zj", skala=(2.0, 0.11, 2.0), rot=(18, 0, 24), segm=16, n=4))
+    cz.append(kula(S, (0.52, 4.62, -0.36), 0.085, "r", segm=10, n=5, tony=[{"ny": [0.3, 1.0], "ton": "rj"}]))
+    ef = _ef_arcykot("unique_arcykot_helm", "Kapelusz Kosmicznego Arcykota",
+                     {"Efekt_Iskry": (0.0, 3.74, 0.7), "Efekt_Chmura": (0.0, 4.9, -0.2)},
+                     {SG: {"neon": NEON_GAL, "puls": 0.8}, SW: {"neon": NEON_GW, "puls": 0.9, "migotanie": True}},
+                     "puls,aura,pryzmat")
+    return SZ.przedmiot("unique_arcykot_helm", "helm", "Kapelusz Kosmicznego Arcykota", "Cosmic Archcat Hat", PA,
+                        _ik_arcykot(30, 605, 315, 830),
+                        {S: {"kosc": "Head", "budzet": 3600}, SG: {"kosc": "Head", "budzet": 400, "neon": NEON_GAL},
+                         SW: {"kosc": "Head", "budzet": 200, "neon": NEON_GW}},
+                        cz, uszy={"kolor": PA["a"], "srodek": PA["u"]}, ukrywa=ZG.WLOSY_HELMU + ("^Warkocz",),
+                        przechodzi=SZ.TWARZ_PRZECHODZI, okrywa=SZ.GLOWA_WIERZCH, efekty=ef,
+                        ujecia=[{"nazwa": "czesc", "kamera": (0.5, 0.2, 1.0)}])
+
+
+def arcykot_klata():
+    S, SD, SR, SRG, SW = "Szata", "Szata_Dol", "Rekaw", "Rekaw_Gora", "Swiec_Gwiazdy"
+    K = SZ.Kirys(S, "a", "aj", rabek="z", kolnierz="z", n=3.2)
+    cz = [K.bryla()]
+    for zn in (1, -1):                                                        # złote lamówki rozcięcia szaty
+        cz.append(K.zyla(S, [(0.34 * zn, 1.84), (0.2 * zn, 1.55), (0.1 * zn, 1.25), (0.07 * zn, 1.0)], "z",
+                         s0=0.045, grub=0.03))
+    # gwiazdozbiór kota: gwiazdy i linie
+    gw = [(-0.56, 1.52), (-0.4, 1.7), (-0.24, 1.5), (-0.42, 1.34), (-0.56, 1.52)]
+    cz.append(K.zyla(SW, gw, "n", s0=0.012, grub=0.012, wys=0.008))
+    cz.append(K.zyla(SW, [(-0.42, 1.34), (-0.36, 1.14), (-0.5, 1.06)], "n", s0=0.012, grub=0.012, wys=0.008))
+    for x, y, r in ((-0.56, 1.52, 0.035), (-0.4, 1.7, 0.045), (-0.24, 1.5, 0.035), (-0.42, 1.34, 0.04),
+                    (-0.36, 1.14, 0.03), (-0.5, 1.06, 0.035), (0.44, 1.62, 0.04), (0.56, 1.3, 0.03),
+                    (0.36, 1.16, 0.035)):
+        q = K.punkt(x, y, 0.012)
+        cz.append(klejnot(SW, q, r, r * 1.5, "n", segm=4, skala=(1.0, 1.0, 0.6)))
+    for x, y, r in ((0.3, 1.6, 0.035), (-0.4, 1.3, 0.04), (0.1, 1.2, 0.03)):                # plecy
+        q = K.punkt(x, y, 0.012, tyl=True)
+        cz.append(klejnot(SW, q, r, r * 1.5, "n", segm=4, skala=(1.0, 1.0, 0.6)))
+    cz += SZ.dol_szaty(SD, "a", "aj", rant="z", spod="c", pas_przod="ad")
+    cz += SZ.rekaw(SR, "a", "aj", rant="z", spod="c")
+    cz += SZ.rekaw_gora(SRG, "a", "aj", "c")
+    ef = _ef_arcykot("unique_arcykot_klata", "Szata Kosmicznego Arcykota", {"Efekt_Iskry": (0.0, 1.45, 0.78)},
+                     {SW: {"neon": NEON_GW, "puls": 0.9, "migotanie": True}}, "puls,aura,pryzmat")
+    return SZ.przedmiot("unique_arcykot_klata", "klata", "Szata Kosmicznego Arcykota", "Cosmic Archcat Robe", PA,
+                        _ik_arcykot(320, 610, 575, 855),
+                        {S: {"kosc": "UpperTorso", "budzet": 2400},
+                         SW: {"kosc": "UpperTorso", "budzet": 500, "neon": NEON_GW},
+                         SD: {"kosc": "LowerTorso", "budzet": 900},
+                         SR: {"kosc": "LeftLowerArm", "budzet": 700, "para": "x"},
+                         SRG: {"kosc": "LeftUpperArm", "budzet": 600, "para": "x"}},
+                        cz, zakrywa=["UpperTorso"] + SZ.RAMIONA_ZAKRYWA,
+                        przechodzi=["^Ogon", "^Futro", "^Rekaw", "^Lata", "^Brzuch"],
+                        efekty=ef, ujecia=[{"nazwa": "czesc", "kamera": (0.45, 0.25, 1.0)}])
+
+
+def arcykot_rekawice():
+    S, SW = "Rekawica", "Swiec_Gwiazdy"
+    cz = SZ.rekawica(S, "a", "aj", "ad", mankiet="z", mankiet_cien="zd", pasy=False)
+    cz.append(kula(S, SZ.na_dloni(0, -0.06, -0.01), 0.115, "r", skala=(1.15, 0.9, 0.35), segm=10, n=5))  # poduszka
+    for dx in (-0.14, 0.0, 0.14):
+        cz.append(kula(S, SZ.na_dloni(dx, 0.075, -0.012), 0.052, "r", skala=(1.0, 1.1, 0.4), segm=8, n=4))
+    cz += SZ.pazury(S, "zj", "zj", ile=3, dl=0.55)
+    cz.append(klejnot(SW, (SZ.RX, 1.035, 0.355), 0.05, 0.075, "n", segm=4, skala=(1.0, 1.0, 0.6)))
+    ef = _ef_arcykot("unique_arcykot_rekawice", "Rękawice Kosmicznego Arcykota", {"Efekt_Iskry": (SZ.RX, 0.86, 0.4)},
+                     {SW: {"neon": NEON_GW, "puls": 0.8}}, "puls,pryzmat")
+    return SZ.przedmiot("unique_arcykot_rekawice", "rekawice", "Rękawice Kosmicznego Arcykota", "Cosmic Archcat Paws",
+                        PA, _ik_arcykot(585, 630, 830, 830),
+                        {S: {"kosc": "LeftHand", "budzet": 1200, "para": "x"},
+                         SW: {"kosc": "LeftHand", "budzet": 60, "neon": NEON_GW, "para": "x"}},
+                        cz, zakrywa=SZ.DLONIE_ZAKRYWA, efekty=ef, ujecia=[{"nazwa": "czesc", "kamera": (0.5, 0.3, 1.0)}])
+
+
+def arcykot_pas():
+    S, SP = "Pas", "Swiec_Pierscien"
+    P = SZ.Pas(S, "ad", brzeg="z")
+    cz = [P.bryla()]
+    q = P.przod(0.1)
+    cz.append(kula(S, q, 0.165, "p", segm=14, n=7, tony=[{"ny": [0.3, 1.0], "ton": "pj"}, {"ny": [-0.25, 0.05], "ton": "z"}]))
+    cz.append(kula(SP, q, 0.165, "n", skala=(1.95, 0.1, 1.5), rot=(12, 0, 14), segm=18, n=4))
+    for x in (0.42, -0.42, 0.68, -0.68):
+        cz.append(kula(S, P.punkt(x, wys=0.0), 0.04, "zj", segm=6, n=4))
+    for x in (0.3, -0.3, 0.6, -0.6):
+        cz.append(kula(S, P.punkt(x, tyl=True), 0.04, "zj", segm=6, n=4))
+    ef = _ef_arcykot("unique_arcykot_pas", "Pas Kosmicznego Arcykota", {"Efekt_Iskry": (0.0, 0.77, 0.9)},
+                     {SP: {"neon": NEON_GW, "puls": 0.7}}, "puls,pryzmat")
+    return SZ.przedmiot("unique_arcykot_pas", "pas", "Pas Kosmicznego Arcykota", "Cosmic Archcat Belt", PA,
+                        _ik_arcykot(840, 660, 1060, 800),
+                        {S: {"kosc": "LowerTorso", "budzet": 1500},
+                         SP: {"kosc": "LowerTorso", "budzet": 200, "neon": NEON_GW}},
+                        cz, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI, efekty=ef,
+                        ujecia=[{"nazwa": "czesc", "kamera": (0.3, 0.15, 1.0)}])
+
+
+def arcykot_buty():
+    SG, SS, SK = "But_Golen", "But_Stopa", "Swiec_Kometa"
+    cz = SZ.cholewa(SG, "a", "aj", "c", mankiet="ad")
+    cz += SZ.stopa(SS, "a", "aj", "c", rodzaj="but", nosek="aj")
+    # kometa na cholewie: głowa i warkocz
+    cz.append(kula(SK, (SZ.BX - 0.06, 0.29, 0.283), 0.045, "n", skala=(1.0, 1.0, 0.5), segm=8, n=4))
+    cz.append(stozek(SK, (SZ.BX - 0.04, 0.305, 0.28), (SZ.BX + 0.14, 0.43, 0.24), 0.034, "n", segm=6))
+    ef = _ef_arcykot("unique_arcykot_buty", "Buty Kosmicznego Arcykota",
+                     {"Efekt_Smuga0": (SZ.BX, 0.02, -0.2), "Efekt_Smuga1": (SZ.BX, 0.02, 0.6)},
+                     {SK: {"neon": NEON_GW, "puls": 0.7}}, "pyl,puls,pryzmat")
+    return SZ.przedmiot("unique_arcykot_buty", "buty", "Buty Kosmicznego Arcykota", "Cosmic Archcat Boots", PA,
+                        _ik_arcykot(1065, 615, 1340, 825),
+                        {SG: {"kosc": "LeftLowerLeg", "budzet": 900, "para": "x"},
+                         SK: {"kosc": "LeftLowerLeg", "budzet": 80, "neon": NEON_GW, "para": "x"},
+                         SS: {"kosc": "LeftFoot", "budzet": 900, "para": "x"}},
+                        cz, zakrywa=SZ.BUTY_ZAKRYWA, efekty=ef, glowna=SS,
+                        ujecia=[{"nazwa": "czesc", "kamera": (0.6, 0.35, 1.0)}])
+
+
+def kosmiczny_arcykot():
+    return {"id": "unique_arcykot", "nazwa": "Kosmiczny Arcykot — zbroja Unique (Mag)", "arkusz": ARKUSZ,
+            "podpis": "Zbroja gładka: ikony z arkusza Pawła | model | kot w całej zbroi (3 rasy + demon)",
+            "klasa": "mag", "rzadkosc": "unique", "bron": "unique_arcykot", "tarcza": None,
+            "przedmioty": [arcykot_helm(), arcykot_klata(), arcykot_rekawice(), arcykot_pas(), arcykot_buty()]}
+
+
 def zarejestruj(zg=None):
-    (zg or ZG).ZESTAWY["unique_smok"] = smoczy_rycerz_burzy
+    zg = zg or ZG
+    zg.ZESTAWY["unique_smok"] = smoczy_rycerz_burzy
+    zg.ZESTAWY["unique_ninja"] = ninja_ksiezycowego_cienia
+    zg.ZESTAWY["unique_arcykot"] = kosmiczny_arcykot

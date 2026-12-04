@@ -1,0 +1,27 @@
+{
+ "id": "legenda_jaguar_buty",
+ "nazwa": "Łapy Jaguara Cienia",
+ "set": "Pióra Jaguara Cienia",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFC83D",
+ "kolor_efektu2": "9A5CF0",
+ "efekty": "pyl",
+ "zaczepy": {
+  "Efekt_Smuga0": {
+   "pos": [
+    0.3,
+    0.02,
+    -0.2
+   ]
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.02,
+    0.6
+   ]
+  }
+ },
+ "czesci": {}
+}

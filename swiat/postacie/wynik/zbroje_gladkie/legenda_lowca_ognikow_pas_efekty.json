@@ -1,0 +1,26 @@
+{
+ "id": "legenda_lowca_ognikow_pas",
+ "nazwa": "Pas Łowcy Błędnych Ogników",
+ "set": "Łowca Błędnych Ogników",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "6DF3D8",
+ "kolor_efektu2": "B8FFF0",
+ "efekty": "puls,swiatlo,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.5,
+    0.46,
+    0.8316454792019204
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Latarnia": {
+   "neon": "6DF3D8",
+   "puls": 0.9,
+   "migotanie": true
+  }
+ }
+}

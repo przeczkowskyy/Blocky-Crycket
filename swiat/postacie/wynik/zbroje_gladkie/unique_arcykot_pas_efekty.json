@@ -1,0 +1,25 @@
+{
+ "id": "unique_arcykot_pas",
+ "nazwa": "Pas Kosmicznego Arcykota",
+ "set": "Kosmiczny Arcykot",
+ "klasa": "mag",
+ "rzadkosc": "unique",
+ "kolor_efektu": "C9A2FF",
+ "kolor_efektu2": "FFE08A",
+ "efekty": "puls,pryzmat",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.77,
+    0.9
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Pierscien": {
+   "neon": "FFE08A",
+   "puls": 0.7
+  }
+ }
+}

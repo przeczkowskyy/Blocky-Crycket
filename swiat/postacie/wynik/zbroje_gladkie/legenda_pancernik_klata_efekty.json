@@ -1,0 +1,29 @@
+{
+ "id": "legenda_pancernik_klata",
+ "nazwa": "Kirys Pancernika Ruin",
+ "set": "Pancernik Ruin",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "3DF0E4",
+ "kolor_efektu2": "B8FFF8",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.45,
+    0.8
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Runy": {
+   "neon": "3DF0E4",
+   "puls": 0.9
+  },
+  "Swiec_RunyNaramiennika": {
+   "neon": "3DF0E4",
+   "puls": 0.9
+  }
+ }
+}

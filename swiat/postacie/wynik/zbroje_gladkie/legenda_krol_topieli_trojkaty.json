@@ -1,0 +1,23 @@
+{
+ "legenda_krol_topieli_helm": {
+  "Helm": 4080,
+  "Swiec_Perla": 100
+ },
+ "legenda_krol_topieli_klata": {
+  "Klata": 2504,
+  "Swiec_Woda": 160,
+  "Naramiennik": 664
+ },
+ "legenda_krol_topieli_rekawice": {
+  "Rekawica": 1016,
+  "Swiec_Perla": 64
+ },
+ "legenda_krol_topieli_pas": {
+  "Pas": 1454,
+  "Swiec_Perla": 64
+ },
+ "legenda_krol_topieli_buty": {
+  "But_Golen": 1004,
+  "But_Stopa": 640
+ }
+}

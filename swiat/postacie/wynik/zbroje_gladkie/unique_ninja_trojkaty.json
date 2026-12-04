@@ -1,0 +1,23 @@
+{
+ "unique_ninja_helm": {
+  "Helm": 4190,
+  "Swiec_Ksiezyc": 204
+ },
+ "unique_ninja_klata": {
+  "Klata": 2008,
+  "Swiec_Ksiezyc": 204,
+  "Naramiennik": 600
+ },
+ "unique_ninja_rekawice": {
+  "Rekawica": 776,
+  "Swiec_Ksiezyc": 204
+ },
+ "unique_ninja_pas": {
+  "Pas": 1508,
+  "Swiec_Ksiezyc": 204
+ },
+ "unique_ninja_buty": {
+  "But_Golen": 720,
+  "But_Stopa": 796
+ }
+}

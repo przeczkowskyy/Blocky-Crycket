@@ -1,0 +1,26 @@
+{
+ "id": "legenda_arcydruid_helm",
+ "nazwa": "Kapelusz Arcydruida Pradawnej Ropuchy",
+ "set": "Arcydruid Pradawnej Ropuchy",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5DE08B",
+ "kolor_efektu2": "E8FF7E",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    4.0,
+    0.5
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Swietliki": {
+   "neon": "E8FF7E",
+   "puls": 0.9,
+   "migotanie": true
+  }
+ }
+}

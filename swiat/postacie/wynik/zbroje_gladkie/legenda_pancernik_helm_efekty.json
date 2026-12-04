@@ -1,0 +1,25 @@
+{
+ "id": "legenda_pancernik_helm",
+ "nazwa": "Hełm Pancernika Ruin",
+ "set": "Pancernik Ruin",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "3DF0E4",
+ "kolor_efektu2": "B8FFF8",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    3.44,
+    1.15
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Runy": {
+   "neon": "3DF0E4",
+   "puls": 0.9
+  }
+ }
+}

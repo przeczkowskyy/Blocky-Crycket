@@ -1,0 +1,20 @@
+{
+ "id": "legenda_lowca_ognikow_rekawice",
+ "nazwa": "Rękawice Łowcy Błędnych Ogników",
+ "set": "Łowca Błędnych Ogników",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "6DF3D8",
+ "kolor_efektu2": "B8FFF0",
+ "efekty": "aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.86,
+    0.86,
+    0.4
+   ]
+  }
+ },
+ "czesci": {}
+}

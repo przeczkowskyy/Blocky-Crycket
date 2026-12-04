@@ -1,0 +1,25 @@
+{
+ "id": "legenda_arcydruid_klata",
+ "nazwa": "Szata Arcydruida Pradawnej Ropuchy",
+ "set": "Arcydruid Pradawnej Ropuchy",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5DE08B",
+ "kolor_efektu2": "E8FF7E",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.45,
+    0.78
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Runy": {
+   "neon": "E8FF7E",
+   "puls": 0.8
+  }
+ }
+}

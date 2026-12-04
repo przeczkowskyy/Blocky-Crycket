@@ -1,0 +1,25 @@
+{
+ "id": "legenda_lowca_ognikow_helm",
+ "nazwa": "Kaptur Łowcy Błędnych Ogników",
+ "set": "Łowca Błędnych Ogników",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "6DF3D8",
+ "kolor_efektu2": "B8FFF0",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.95,
+    1.05
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Ognik": {
+   "neon": "6DF3D8",
+   "puls": 0.8
+  }
+ }
+}

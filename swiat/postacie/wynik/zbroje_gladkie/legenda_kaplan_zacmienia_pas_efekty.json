@@ -1,0 +1,26 @@
+{
+ "id": "legenda_kaplan_zacmienia_pas",
+ "nazwa": "Pas Kapłana Zaćmienia",
+ "set": "Kapłan Zaćmienia",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFC23A",
+ "kolor_efektu2": "FF8A1E",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.77,
+    0.95
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Korona": {
+   "neon": "FFC23A",
+   "puls": 0.7,
+   "migotanie": true
+  }
+ }
+}

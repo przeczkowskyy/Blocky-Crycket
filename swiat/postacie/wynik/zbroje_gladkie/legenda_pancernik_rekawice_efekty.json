@@ -1,0 +1,25 @@
+{
+ "id": "legenda_pancernik_rekawice",
+ "nazwa": "Rękawice Pancernika Ruin",
+ "set": "Pancernik Ruin",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "3DF0E4",
+ "kolor_efektu2": "B8FFF8",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.86,
+    0.86,
+    0.4
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Runy": {
+   "neon": "3DF0E4",
+   "puls": 0.9
+  }
+ }
+}

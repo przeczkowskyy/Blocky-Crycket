@@ -1,0 +1,27 @@
+{
+ "id": "legenda_arcydruid_buty",
+ "nazwa": "Buty Arcydruida Pradawnej Ropuchy",
+ "set": "Arcydruid Pradawnej Ropuchy",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5DE08B",
+ "kolor_efektu2": "E8FF7E",
+ "efekty": "pyl",
+ "zaczepy": {
+  "Efekt_Smuga0": {
+   "pos": [
+    0.3,
+    0.02,
+    -0.2
+   ]
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.02,
+    0.6
+   ]
+  }
+ },
+ "czesci": {}
+}

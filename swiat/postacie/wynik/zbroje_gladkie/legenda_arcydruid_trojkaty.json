@@ -1,0 +1,24 @@
+{
+ "legenda_arcydruid_helm": {
+  "Helm": 2824,
+  "Swiec_Swietliki": 144
+ },
+ "legenda_arcydruid_klata": {
+  "Szata": 2184,
+  "Swiec_Runy": 1660,
+  "Szata_Dol": 768,
+  "Rekaw": 600,
+  "Rekaw_Gora": 504
+ },
+ "legenda_arcydruid_rekawice": {
+  "Rekawica": 1326
+ },
+ "legenda_arcydruid_pas": {
+  "Pas": 1376,
+  "Swiec_Oczy": 72
+ },
+ "legenda_arcydruid_buty": {
+  "But_Golen": 1200,
+  "But_Stopa": 688
+ }
+}

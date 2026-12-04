@@ -1,0 +1,27 @@
+{
+ "id": "legenda_kaplan_zacmienia_buty",
+ "nazwa": "Buty Kapłana Zaćmienia",
+ "set": "Kapłan Zaćmienia",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFC23A",
+ "kolor_efektu2": "FF8A1E",
+ "efekty": "pyl",
+ "zaczepy": {
+  "Efekt_Smuga0": {
+   "pos": [
+    0.3,
+    0.02,
+    -0.2
+   ]
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.02,
+    0.6
+   ]
+  }
+ },
+ "czesci": {}
+}

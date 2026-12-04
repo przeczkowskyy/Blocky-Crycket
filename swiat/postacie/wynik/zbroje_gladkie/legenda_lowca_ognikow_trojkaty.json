@@ -1,0 +1,23 @@
+{
+ "legenda_lowca_ognikow_helm": {
+  "Helm": 3796,
+  "Swiec_Ognik": 16
+ },
+ "legenda_lowca_ognikow_klata": {
+  "Klata": 1748,
+  "Swiec_Ognik": 16,
+  "Peleryna": 900,
+  "Naramiennik": 600
+ },
+ "legenda_lowca_ognikow_rekawice": {
+  "Rekawica": 980
+ },
+ "legenda_lowca_ognikow_pas": {
+  "Pas": 1530,
+  "Swiec_Latarnia": 120
+ },
+ "legenda_lowca_ognikow_buty": {
+  "But_Golen": 864,
+  "But_Stopa": 688
+ }
+}

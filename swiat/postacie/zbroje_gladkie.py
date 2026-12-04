@@ -332,6 +332,20 @@ def _skladowe(v, f):
     return [np.array(g, int) for g in grupy.values()]
 
 
+def _nawiniecia(Q, T):
+    """Liczba nawinięć trójkątów T (m×3×3) wokół punktów Q: ≈ 1 w środku zamkniętej bryły, ≈ 0 na zewnątrz."""
+    import numpy as np
+    w = np.zeros(len(Q))
+    for j, q in enumerate(Q):
+        a, b, c = T[:, 0] - q, T[:, 1] - q, T[:, 2] - q
+        la, lb, lc = (np.linalg.norm(x, axis=1) for x in (a, b, c))
+        licz = np.einsum("ij,ij->i", a, np.cross(b, c))
+        mian = (la * lb * lc + np.einsum("ij,ij->i", a, b) * lc + np.einsum("ij,ij->i", b, c) * la
+                + np.einsum("ij,ij->i", c, a) * lb)
+        w[j] = 2.0 * np.arctan2(licz, mian).sum() / (4.0 * np.pi)
+    return w
+
+
 class Powloka:
     """Siatka przedmiotu w układzie środka klocka kości. Siatka to kilka zamkniętych brył, które na siebie nachodzą,
     więc głębokość punktu liczymy w każdej bryle osobno i bierzemy największą (suma brył)."""
@@ -347,17 +361,27 @@ class Powloka:
         self.bryly = []
         for g in _skladowe(v, f):
             P, N = _probki(V, F[g])
-            self.bryly.append((cKDTree(P), P, N, P.min(axis=0) - 0.02, P.max(axis=0) + 0.02))
+            self.bryly.append((cKDTree(P), P, N, P.min(axis=0) - 0.02, P.max(axis=0) + 0.02, V[F[g]]))
         self.promien = float(np.linalg.norm(V, axis=1).max())
 
-    def glebokosc(self, Q):
+    def glebokosc(self, Q, potwierdz=False):
         """Przybliżona głębokość punktów Q w sumie brył: > 0 w środku, < 0 = odległość do najbliższej bryły."""
         import numpy as np
         wyn = np.full(len(Q), -9.0)
-        for drzewo, P, N, lo, hi in self.bryly:
+        for drzewo, P, N, lo, hi, T in self.bryly:
             d, i = drzewo.query(Q)
             g = -np.einsum("ij,ij->i", Q - P[i], N[i])
-            wyn = np.maximum(wyn, np.where(g > 0, np.minimum(g, d), -d))
+            x = np.where(g > 0, np.minimum(g, d), -d)
+            # Znak z normalnej najbliższej próbki myli się daleko od bryły (najbliższa próbka bywa na wewnętrznej
+            # ściance zrośniętych części) — głębokie trafienia potwierdza liczba nawinięć (suma kątów bryłowych).
+            # Wołającemu z `potwierdz` wystarcza największa wartość, więc sprawdzamy od najgłębszego do pierwszego
+            # potwierdzonego.
+            if potwierdz:
+                for j in np.argsort(-x):
+                    if x[j] <= 0.2 or abs(_nawiniecia(Q[j:j + 1], T)[0]) >= 0.5:
+                        break
+                    x[j] = -0.1
+            wyn = np.maximum(wyn, x)
         return wyn
 
 
@@ -473,7 +497,7 @@ def kontrola(zestaw_id, klipy=True, krok_klatek=3, wypisz=True):
                         continue
                     if np.linalg.norm(Qw - c, axis=1).min() > O.promien + 0.05:
                         continue
-                    x = float(O.glebokosc((Qw - c) @ R).max())
+                    x = float(O.glebokosc((Qw - c) @ R, potwierdz=True).max())
                     if x <= 0:
                         continue
                     if golas:
@@ -571,8 +595,62 @@ def plansza(zestaw_id, kontr=None):
     return wyj
 
 
+def przeglad(zestaw_id, K=180, KK=450, dopisek=""):
+    """Mały arkusz do szybkiej oceny przez agenta: ikony | części | kot z przodu, z boku, z tyłu i w ataku."""
+    from PIL import Image
+    from swiat.postacie import bronie_gladkie as BG
+    z = opis_zestawu(zestaw_id)
+    im = Image.new("RGB", (10 * K, K + KK), (244, 241, 234))
+    arkusz = Image.open(os.path.join(PACZKA, z["arkusz"])).convert("RGB")
+    for i, prz in enumerate(z["przedmioty"]):
+        BG._wklej(im, arkusz.crop(prz["ikona"]), i * K, 0, K - 6, K - 6, tlo=(255, 255, 255))
+        cz = os.path.join(CACHE, prz["id"] + "_czesc.png")
+        if os.path.isfile(cz):
+            BG._wklej(im, Image.open(cz), (5 + i) * K, 0, K - 6, K - 6, tlo=(226, 230, 238))
+    for i, (r, k, kd) in enumerate(UJECIA_KOTA[:4]):
+        sc = os.path.join(CACHE, "%s_kot_%s_%s_%s.jpg" % (z["id"], r, k, kd))
+        if os.path.isfile(sc):
+            BG._wklej(im, Image.open(sc), i * KK, K, KK - 4, KK)
+    wyj = os.path.join(CACHE, zestaw_id + "_przeglad%s.jpg" % dopisek)
+    im.save(wyj, quality=86)
+    print("przegląd:", wyj)
+    return wyj
+
+
+def zbiorcza(zestawy, nazwa="_zbiorcza", KK=430, kol=3, tytul="Zbroje gładkie — plansza zbiorcza"):
+    """Plansza zbiorcza serii: każdy zestaw to kot z przodu i w ataku (rendery z ostatniej budowy) z podpisem."""
+    from PIL import Image, ImageDraw, ImageFont
+    from swiat.postacie import bronie_gladkie as BG
+    try:
+        f_tyt = ImageFont.truetype(r"C:\Windows\Fonts\segoeuib.ttf", 34)
+        f_op = ImageFont.truetype(r"C:\Windows\Fonts\segoeuib.ttf", 22)
+    except OSError:
+        f_tyt = f_op = ImageFont.load_default()
+    wier = (len(zestawy) + kol - 1) // kol
+    W, H = kol * 2 * KK + 20 * (kol + 1), 80 + wier * (KK + 50) + 20
+    im = Image.new("RGB", (W, H), (244, 241, 234))
+    d = ImageDraw.Draw(im)
+    d.text((20, 18), tytul, font=f_tyt, fill=(30, 30, 40))
+    for i, zid in enumerate(zestawy):
+        z = opis_zestawu(zid)
+        x, y = 20 + (i % kol) * (2 * KK + 20), 80 + (i // kol) * (KK + 50)
+        for j, (r, k, kd) in enumerate((UJECIA_KOTA[0], UJECIA_KOTA[3])):
+            sc = os.path.join(CACHE, "%s_kot_%s_%s_%s.jpg" % (z["id"], r, k, kd))
+            if os.path.isfile(sc):
+                BG._wklej(im, Image.open(sc), x + j * KK, y, KK - 4, KK)
+        d.text((x + 4, y + KK + 6), z["nazwa"], font=f_op, fill=(40, 40, 50))
+    wyj = os.path.join(WYNIK, nazwa + ".jpg")
+    im.save(wyj, quality=88)
+    print("plansza zbiorcza:", wyj)
+    return wyj
+
+
 def main(argv):
     _dolacz()
+    if argv and argv[0] == "zbiorcza":                     # zbiorcza <nazwa pliku> <zestaw> <zestaw> …
+        zbiorcza([a for a in argv[2:] if not a.startswith("--")] or list(ZESTAWY), nazwa=argv[1] if len(argv) > 1
+                 else "_zbiorcza")
+        return
     co = argv[0] if argv else "wszystko"
     zestaw = argv[1] if len(argv) > 1 else next(iter(ZESTAWY))
     with tempfile.TemporaryDirectory(prefix="zbroje_gladkie_") as tmp:
@@ -586,6 +664,8 @@ def main(argv):
                 kontr = json.load(f)
         if co in ("plansza", "wszystko"):
             plansza(zestaw, kontr)
+            przeglad(zestaw)
+            przeglad(zestaw, K=110, KK=275, dopisek="_maly")
         if co == "film":
             kadry = [a.split("=", 1)[1] for a in argv if a.startswith("--kadr=")] or ["bohater"]
             for kadr in kadry:
@@ -595,7 +675,14 @@ def main(argv):
 def _dolacz():
     if not ZESTAWY:
         from swiat.postacie import zbroje_gladkie_unique as ZU
-        ZU.zarejestruj(sys.modules[__name__] if __name__ != "__main__" else None)
+        ja = sys.modules[__name__] if __name__ != "__main__" else None
+        ZU.zarejestruj(ja)
+        try:
+            from swiat.postacie import zbroje_gladkie_legendy as ZL
+        except ImportError:
+            ZL = None
+        if ZL:
+            ZL.zarejestruj(ja)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,24 @@
+{
+ "legenda_jaguar_helm": {
+  "Helm": 3988,
+  "Swiec_Cetki": 536
+ },
+ "legenda_jaguar_klata": {
+  "Klata": 1628,
+  "Swiec_Cetki": 2448,
+  "Peleryna": 864,
+  "Naramiennik": 708
+ },
+ "legenda_jaguar_rekawice": {
+  "Rekawica": 1428,
+  "Swiec_Cetki": 16
+ },
+ "legenda_jaguar_pas": {
+  "Pas": 1236,
+  "Swiec_Cetki": 144
+ },
+ "legenda_jaguar_buty": {
+  "But_Golen": 940,
+  "But_Stopa": 1260
+ }
+}

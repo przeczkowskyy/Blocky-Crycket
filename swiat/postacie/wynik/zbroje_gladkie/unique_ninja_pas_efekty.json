@@ -1,0 +1,25 @@
+{
+ "id": "unique_ninja_pas",
+ "nazwa": "Pas Ninja Księżycowego Cienia",
+ "set": "Ninja Księżycowego Cienia",
+ "klasa": "zwiadowca",
+ "rzadkosc": "unique",
+ "kolor_efektu": "CFE4FF",
+ "kolor_efektu2": "FFFFFF",
+ "efekty": "puls,pryzmat",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.77,
+    0.85
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Ksiezyc": {
+   "neon": "DCEBFF",
+   "puls": 0.7
+  }
+ }
+}

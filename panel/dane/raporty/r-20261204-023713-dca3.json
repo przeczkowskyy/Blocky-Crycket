@@ -1,0 +1,19 @@
+{
+ "id": "r-20261204-023713-dca3",
+ "tytul": "Zbroje gładkie B&C: 3 Unique i 6 legend — modele do oceny",
+ "opis_md": "Na prośbę Pawła z 4.12 zbudowane pozostałe zbroje z polecenia Karola: 2 Unique i 6 legend. Razem z pilotem to 9 zbroi (45 części).\n\n- **Unique:** Smoczy Rycerz Burzy (Wojownik), Ninja Księżycowego Cienia (Zwiadowca), Kosmiczny Arcykot (Mag).\n- **Legendy Bagna:** Król Topieli (W), Łowca Błędnych Ogników (Z), Arcydruid Pradawnej Ropuchy (M).\n- **Legendy Dżungli:** Zbroja Pancernika Ruin (W), Pióra Jaguara Cienia (Z), Insygnia Kapłana Zaćmienia (M).\n\n**Kontrola 7 ras:** pokrycie bez dziur, detale w spoczynku czyste, w ruchu najwyżej 0,22–0,23 studa (jak w pilocie).\n\n**Stan:** to modele z Blendera — żadna zbroja nie jest jeszcze w grze. Wgranie do Roblox czeka na „tak” Pawła. Nie zmierzony odstęp od broni i tarcz, efekty nie widziane w Play.\n\n**Najsłabsze miejsca według agenta:** kaptury Ninja i Łowcy są pudełkowate (wspólna skorupa hełmu, nie udrapowana tkanina); brąz Króla Topieli zlewa się z rudym futrem kota; hełm Pancernika to gładka kopuła, bez kamiennych bloków z ikony.\n\nOcena: pytanie 165 w Pytaniach otwartych. Plansze poszczególnych zbroi: `swiat/postacie/wynik/zbroje_gladkie/<zestaw>_plansza.jpg`.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-04T02:37:13+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Pytania otwarte",
+   "etykieta": "Pytanie 165"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

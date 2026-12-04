@@ -1,0 +1,25 @@
+{
+ "id": "unique_arcykot_rekawice",
+ "nazwa": "Rękawice Kosmicznego Arcykota",
+ "set": "Kosmiczny Arcykot",
+ "klasa": "mag",
+ "rzadkosc": "unique",
+ "kolor_efektu": "C9A2FF",
+ "kolor_efektu2": "FFE08A",
+ "efekty": "puls,pryzmat",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.86,
+    0.86,
+    0.4
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Gwiazdy": {
+   "neon": "FFE08A",
+   "puls": 0.8
+  }
+ }
+}

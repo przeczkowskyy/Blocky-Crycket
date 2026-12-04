@@ -1,0 +1,27 @@
+{
+ "id": "legenda_lowca_ognikow_buty",
+ "nazwa": "Buty Łowcy Błędnych Ogników",
+ "set": "Łowca Błędnych Ogników",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "6DF3D8",
+ "kolor_efektu2": "B8FFF0",
+ "efekty": "pyl",
+ "zaczepy": {
+  "Efekt_Smuga0": {
+   "pos": [
+    0.3,
+    0.02,
+    -0.2
+   ]
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.02,
+    0.6
+   ]
+  }
+ },
+ "czesci": {}
+}

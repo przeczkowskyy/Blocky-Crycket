@@ -1,0 +1,25 @@
+{
+ "id": "unique_ninja_helm",
+ "nazwa": "Kaptur Ninja Księżycowego Cienia",
+ "set": "Ninja Księżycowego Cienia",
+ "klasa": "zwiadowca",
+ "rzadkosc": "unique",
+ "kolor_efektu": "CFE4FF",
+ "kolor_efektu2": "FFFFFF",
+ "efekty": "puls,aura,pryzmat",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    3.22,
+    1.255
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Ksiezyc": {
+   "neon": "DCEBFF",
+   "puls": 0.8
+  }
+ }
+}

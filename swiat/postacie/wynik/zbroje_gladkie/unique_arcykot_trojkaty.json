@@ -1,0 +1,27 @@
+{
+ "unique_arcykot_helm": {
+  "Helm": 1680,
+  "Swiec_Galaktyka": 384,
+  "Swiec_Gwiazdy": 80
+ },
+ "unique_arcykot_klata": {
+  "Szata": 1688,
+  "Swiec_Gwiazdy": 472,
+  "Szata_Dol": 768,
+  "Rekaw": 600,
+  "Rekaw_Gora": 504
+ },
+ "unique_arcykot_rekawice": {
+  "Rekawica": 1226,
+  "Swiec_Gwiazdy": 16
+ },
+ "unique_arcykot_pas": {
+  "Pas": 1224,
+  "Swiec_Pierscien": 108
+ },
+ "unique_arcykot_buty": {
+  "But_Golen": 720,
+  "Swiec_Kometa": 108,
+  "But_Stopa": 640
+ }
+}

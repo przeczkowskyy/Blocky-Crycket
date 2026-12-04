@@ -1722,11 +1722,11 @@ Gra: bc
 Szczegóły: serwer kuźni przyjmie dodatkowy argument przy „ulepsz”, gdy przedmiot powstanie. Zdanie agenta Pawła (D-114): (a) albo (c) — nagroda za grę, bez płacenia za mniejsze ryzyko.
 **Odpowiedź:**
 
-## 165. Zbroje gładkie: czy styl pilota Smoczego Rycerza przyjmujemy?
-- Pilot: pełna zbroja Unique Wojownika z gładkich siatek, plansza `swiat/postacie/wynik/zbroje_gladkie/unique_smok_plansza.jpg`.
-- Do wyboru: (a) przyjmujemy styl, reszta zbroi tą metodą; (b) poprawki do pilota — jakie; (c) inna metoda.
-- Wersja 2 (3.12 w nocy, po uwadze Pawła): hełm zaokrąglony i większy, z pyskiem i płytami karku; są też dwa filmy z animacjami w raporcie panelu.
+## 165. Zbroje gładkie: czy przyjmujemy styl 3 Unique i 6 legend?
+- Gotowe modele 9 zbroi (3 Unique, 6 legend Bagna i Dżungli); plansza zbiorcza `swiat/postacie/wynik/zbroje_gladkie/_zbiorcza_unique_legendy.jpg`, plansze zestawów obok.
+- Do wyboru: (a) przyjmujemy, wgrywamy do gry i zwykłe sety robimy tą metodą; (b) poprawki — w której zbroi i jakie; (c) inna metoda.
+- Żadna zbroja nie jest jeszcze w grze: wgranie modeli do Roblox czeka na „tak” Pawła.
 Gra: bc
 
-Szczegóły: zbroje były dotąd z klocków; nowy tor opisuje wpis w [[Dziennik zmian]] z 3.12 w nocy. Kirys, rękawice i buty chowają klocki ciała, które zastępują (pole „zakrywa”). Osłony uszu robi gra z uszu rasy, jak przy innych hełmach. Zdanie agenta Pawła (D-114): (a), z jedną uwagą — przed serią zmierzyć odstęp zbroi od Miecza Gromu i tarczy w klipach walki.
+Szczegóły: zbroje były dotąd z klocków; nowy tor opisuje wpis w [[Dziennik zmian]] z 3.12 w nocy. Kirys, rękawice i buty chowają klocki ciała, które zastępują (pole „zakrywa”). Osłony uszu robi gra z uszu rasy, jak przy innych hełmach. Zdanie agenta Pawła (D-114): (a), z jedną uwagą — przed serią zmierzyć odstęp zbroi od Miecza Gromu i tarczy w klipach walki. Historia: pilot Smoczego Rycerza Burzy 3.12, wersja 2 z filmami 3.12 w nocy (po uwadze Pawła), pozostałe 8 zbroi 4.12 na szablonach części. Odstęp od broni i tarcz nadal niezmierzony — do zrobienia przed wejściem do gry.
 **Odpowiedź:**

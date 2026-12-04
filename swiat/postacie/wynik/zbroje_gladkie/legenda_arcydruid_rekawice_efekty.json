@@ -1,0 +1,20 @@
+{
+ "id": "legenda_arcydruid_rekawice",
+ "nazwa": "Rękawice Arcydruida Pradawnej Ropuchy",
+ "set": "Arcydruid Pradawnej Ropuchy",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5DE08B",
+ "kolor_efektu2": "E8FF7E",
+ "efekty": "aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.86,
+    0.86,
+    0.4
+   ]
+  }
+ },
+ "czesci": {}
+}

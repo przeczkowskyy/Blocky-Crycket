@@ -1,0 +1,24 @@
+{
+ "legenda_pancernik_helm": {
+  "Helm": 2580,
+  "Swiec_Runy": 872
+ },
+ "legenda_pancernik_klata": {
+  "Klata": 1408,
+  "Swiec_Runy": 1440,
+  "Naramiennik": 600,
+  "Swiec_RunyNaramiennika": 160
+ },
+ "legenda_pancernik_rekawice": {
+  "Rekawica": 872,
+  "Swiec_Runy": 220
+ },
+ "legenda_pancernik_pas": {
+  "Pas": 992,
+  "Swiec_Runy": 464
+ },
+ "legenda_pancernik_buty": {
+  "But_Golen": 1100,
+  "But_Stopa": 640
+ }
+}

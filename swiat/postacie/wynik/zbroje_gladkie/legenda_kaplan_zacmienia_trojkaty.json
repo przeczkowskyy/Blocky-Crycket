@@ -1,0 +1,26 @@
+{
+ "legenda_kaplan_zacmienia_helm": {
+  "Helm": 2060,
+  "Swiec_Korona": 676
+ },
+ "legenda_kaplan_zacmienia_klata": {
+  "Szata": 2396,
+  "Swiec_Korona": 276,
+  "Szata_Dol": 768,
+  "Rekaw": 600,
+  "Rekaw_Gora": 504,
+  "Naramiennik": 600
+ },
+ "legenda_kaplan_zacmienia_rekawice": {
+  "Rekawica": 712,
+  "Swiec_Korona": 36
+ },
+ "legenda_kaplan_zacmienia_pas": {
+  "Pas": 1288,
+  "Swiec_Korona": 276
+ },
+ "legenda_kaplan_zacmienia_buty": {
+  "But_Golen": 1004,
+  "But_Stopa": 640
+ }
+}

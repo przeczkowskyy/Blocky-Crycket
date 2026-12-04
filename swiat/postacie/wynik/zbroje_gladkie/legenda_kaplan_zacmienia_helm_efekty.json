@@ -1,0 +1,26 @@
+{
+ "id": "legenda_kaplan_zacmienia_helm",
+ "nazwa": "Korona Kapłana Zaćmienia",
+ "set": "Kapłan Zaćmienia",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFC23A",
+ "kolor_efektu2": "FF8A1E",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    3.38,
+    1.35
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Korona": {
+   "neon": "FFC23A",
+   "puls": 0.7,
+   "migotanie": true
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "legenda_kaplan_zacmienia_rekawice",
+ "nazwa": "Rękawice Kapłana Zaćmienia",
+ "set": "Kapłan Zaćmienia",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFC23A",
+ "kolor_efektu2": "FF8A1E",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.86,
+    0.86,
+    0.4
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Korona": {
+   "neon": "FFC23A",
+   "puls": 0.7
+  }
+ }
+}

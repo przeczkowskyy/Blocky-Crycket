@@ -1,0 +1,25 @@
+{
+ "id": "legenda_arcydruid_pas",
+ "nazwa": "Pas Arcydruida Pradawnej Ropuchy",
+ "set": "Arcydruid Pradawnej Ropuchy",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5DE08B",
+ "kolor_efektu2": "E8FF7E",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.77,
+    1.007
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Oczy": {
+   "neon": "E8FF7E",
+   "puls": 0.8
+  }
+ }
+}

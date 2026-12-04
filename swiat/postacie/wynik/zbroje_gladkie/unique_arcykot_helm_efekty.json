@@ -1,0 +1,37 @@
+{
+ "id": "unique_arcykot_helm",
+ "nazwa": "Kapelusz Kosmicznego Arcykota",
+ "set": "Kosmiczny Arcykot",
+ "klasa": "mag",
+ "rzadkosc": "unique",
+ "kolor_efektu": "C9A2FF",
+ "kolor_efektu2": "FFE08A",
+ "efekty": "puls,aura,pryzmat",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    3.74,
+    0.7
+   ]
+  },
+  "Efekt_Chmura": {
+   "pos": [
+    0.0,
+    4.9,
+    -0.2
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Galaktyka": {
+   "neon": "E7C7FF",
+   "puls": 0.8
+  },
+  "Swiec_Gwiazdy": {
+   "neon": "FFE08A",
+   "puls": 0.9,
+   "migotanie": true
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "legenda_krol_topieli_rekawice",
+ "nazwa": "Rękawice Króla Topieli",
+ "set": "Król Topieli",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "7AD2F2",
+ "kolor_efektu2": "86F5E4",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.86,
+    0.86,
+    0.4
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Perla": {
+   "neon": "86F5E4",
+   "puls": 0.7
+  }
+ }
+}

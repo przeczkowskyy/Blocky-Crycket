@@ -1,0 +1,32 @@
+{
+ "id": "unique_arcykot_buty",
+ "nazwa": "Buty Kosmicznego Arcykota",
+ "set": "Kosmiczny Arcykot",
+ "klasa": "mag",
+ "rzadkosc": "unique",
+ "kolor_efektu": "C9A2FF",
+ "kolor_efektu2": "FFE08A",
+ "efekty": "pyl,puls,pryzmat",
+ "zaczepy": {
+  "Efekt_Smuga0": {
+   "pos": [
+    0.3,
+    0.02,
+    -0.2
+   ]
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.02,
+    0.6
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Kometa": {
+   "neon": "FFE08A",
+   "puls": 0.7
+  }
+ }
+}

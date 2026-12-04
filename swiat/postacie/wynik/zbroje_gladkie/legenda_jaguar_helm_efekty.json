@@ -1,0 +1,25 @@
+{
+ "id": "legenda_jaguar_helm",
+ "nazwa": "Maska Jaguara Cienia",
+ "set": "Pióra Jaguara Cienia",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFC83D",
+ "kolor_efektu2": "9A5CF0",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    3.5,
+    1.15
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Cetki": {
+   "neon": "FFC83D",
+   "puls": 0.6
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "legenda_krol_topieli_helm",
+ "nazwa": "Hełm Króla Topieli",
+ "set": "Król Topieli",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "7AD2F2",
+ "kolor_efektu2": "86F5E4",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    3.2,
+    1.24965
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Perla": {
+   "neon": "86F5E4",
+   "puls": 0.8
+  }
+ }
+}
