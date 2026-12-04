@@ -22,10 +22,10 @@
    "puls": 0.7
   },
   "Szarfa_A": {
-   "ruch": "koniec szarfy: kołysanie na boki ±8°"
+   "ruch": "koniec szarfy: kołysanie na boki ±8°, w biegu ±17° i szybciej"
   },
   "Szarfa_B": {
-   "ruch": "koniec szarfy: kołysanie na boki ±8°"
+   "ruch": "koniec szarfy: kołysanie na boki ±8°, w biegu ±17° i szybciej"
   },
   "Shuriken": {
    "ruch": "shuriken wiruje w miejscu, 150°/s"

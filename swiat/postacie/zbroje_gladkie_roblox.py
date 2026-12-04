@@ -6,7 +6,8 @@ ReplicatedStorage/ZbrojeKota z wzorami przedmiotów (Model <id> z siatkami MeshP
     python -B swiat/postacie/zbroje_gladkie_roblox.py plan  [zestaw]   # bez Studio: pliki i stan wgrań
     python -B swiat/postacie/zbroje_gladkie_roblox.py wgraj [zestaw]   # GLB → zasoby Model (konto ze Studio), prawo Use
     python -B swiat/postacie/zbroje_gladkie_roblox.py wstaw [zestaw]   # insert_asset + wzory w ReplicatedStorage/ZbrojeKota
-    (--studio <id>, --nowa-wersja — przedmiot, którego GLB zmienił się od wgrania, dostaje nowy zasób)
+    (--studio <id>, --nowa-wersja — przedmiot, którego GLB zmienił się od wgrania, dostaje nowy zasób;
+     --tylko helm,pas — tylko wskazane przedmioty zestawu)
 
 Wgrywanie i ochrona przed podwójnym wgraniem: funkcje bronie_klas_roblox.py (te same zasady: zgoda Karola z 14.11.2026
 na modele bez pytania, stan zapisywany przed wysłaniem), własny plik stanu zbroje_gladkie_zasoby.json.
@@ -139,6 +140,10 @@ for _, s in ipairs(spec.siatki) do
 			p:SetAttribute("RuchUnosOkres", r.unos_okres or 2.5)
 		end
 		if r.rodzic then p:SetAttribute("RuchRodzic", r.rodzic) end
+		-- ruch zależny od biegu kota: amplituda i okres przy pełnej prędkości, stałe odchylenie
+		if r.bieg_kat then p:SetAttribute("RuchBiegKat", r.bieg_kat) end
+		if r.bieg_okres then p:SetAttribute("RuchBiegOkres", r.bieg_okres) end
+		if r.odchyl then p:SetAttribute("RuchOdchyl", r.odchyl) end
 	end
 	if s.glowna then
 		p:SetAttribute("Glowna", true)
@@ -239,6 +244,9 @@ def spec_przedmiotu(b, asset):
                 u = r["unos"]
                 s["ruch"]["unos"] = [round(-u[0], 4), round(u[1], 4), round(-u[2], 4)]
                 s["ruch"]["unos_okres"] = r.get("unos_okres", 2.5)
+            for pole in ("bieg_kat", "bieg_okres", "odchyl"):     # ruch zależny od biegu kota
+                if r.get(pole) is not None:
+                    s["ruch"][pole] = r[pole]
         if s["nazwa"] == glowna:
             s["glowna"] = True
             sr = p["siatki"][glowna]["srodek"]
@@ -261,10 +269,16 @@ def main():
     ap.add_argument("zestaw", nargs="?", default="unique_smok")
     ap.add_argument("--studio", default=None)
     ap.add_argument("--nowa-wersja", action="store_true")
+    ap.add_argument("--tylko", default=None, help="tylko te przedmioty zestawu (id albo rzeczy po przecinku, np. helm,pas)")
     a = ap.parse_args()
     from swiat.postacie import bronie_klas_roblox as BK
     BK.STAN = STAN                                         # własny plik stanu, te same zasady wgrywania
     _z, lista = przedmioty(a.zestaw)
+    if a.tylko:
+        chce = {x.strip() for x in a.tylko.split(",") if x.strip()}
+        lista = [b for b in lista if b["id"] in chce or b["id"].rsplit("_", 1)[-1] in chce]
+        if not lista:
+            sys.exit("--tylko: żaden przedmiot zestawu %s nie pasuje do %s" % (a.zestaw, sorted(chce)))
     st = BK.stan()
     print("Kontener: ReplicatedStorage/%s · placeId %d" % (KONTENER, BK.MIEJSCE))
     for b in lista:

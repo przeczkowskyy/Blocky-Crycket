@@ -25,6 +25,10 @@
 	siatki ruchomej tego przedmiotu): ruch rodzica składa się z własnym (drugi człon szala idzie za pierwszym).
 	Krążenie (planety) = stała prędkość wokół punktu poza siatką, kołysanie (szal) = RuchKat bez prędkości. Ruch
 	stoi (część w miejscu z modelu) na niskiej jakości grafiki, dalej niż 120 studów od kamery i gdy kot jest schowany.
+	Ruch zależny od biegu kota (Paweł 4.12.2026: „machanie zależne od ruchu”): RuchBiegKat i RuchBiegOkres = amplituda
+	i okres kołysania przy pełnej prędkości, RuchOdchyl = stałe odchylenie (°) przy pełnej prędkości (szal ciągnie się
+	za kotem). Udział biegu 0–1 liczy się z prędkości kości, do której część jest przyspawana (1 → 10 studów/s),
+	wygładzony; faza kołysania narasta z bieżącym okresem, więc zmiana tempa nie daje skoku.
 
 	API jak StrojeKota / StrojeKotaWojownika:
 		S.ma(id) -> boolean      S.zestaw(nazwa) -> { id }?      S.zaloz(model, id, skala?) -> { BasePart }
@@ -43,6 +47,7 @@ local SKALA_OSLONY = 1.16
 local TAG_EFEKTOW = "EfektyBroni"
 local TAG_RUCHU = "RuchZbroi"
 local ZASIEG_RUCHU = 120 -- studa od kamery; dalej części ruchome stoją (jak w kliencie efektów broni)
+local PROG_BIEGU, PELNY_BIEG = 1, 10 -- studa/s kości: poniżej progu kot „stoi”, od pełnego biegu udział = 1
 
 -- chmurki burzowe: [emiter chmury] = { bryla, blysk, nastepny }; gasną razem ze schowanym kotem (walka, stół)
 local chmury: { [ParticleEmitter]: any } = {}
@@ -134,9 +139,11 @@ end
 
 local function macierzRuchu(r: any, t: number): CFrame
 	local kat = r.predkosc * t
-	if r.kat ~= 0 then
-		kat += r.kat * math.sin(2 * math.pi * (t / r.okres + r.faza))
+	local amp = r.kat + (r.biegKat - r.kat) * r.bieg
+	if amp ~= 0 then
+		kat += amp * math.sin(2 * math.pi * ((if r.biegowy then r.fi else t / r.okres) + r.faza))
 	end
+	kat += r.odchyl * r.bieg
 	local m = CFrame.new(r.punkt) * CFrame.fromAxisAngle(r.os, kat) * CFrame.new(-r.punkt)
 	if r.unos then
 		m = CFrame.new(r.unos * math.sin(2 * math.pi * t / r.unosOkres)) * m
@@ -144,10 +151,25 @@ local function macierzRuchu(r: any, t: number): CFrame
 	return m
 end
 
-local function krokRuchu()
+local function krokRuchu(dt: number)
 	local kamera = workspace.CurrentCamera
 	local oko = if kamera then kamera.CFrame.Position else Vector3.zero
 	local t = os.clock()
+	-- najpierw stan każdej części zależnej od biegu (prędkość kości → udział 0–1, faza), potem złożenie łańcuchów
+	for _, r in pairs(ruchome) do
+		if r.biegowy then
+			local kosc, cel = r.weld.Part0, 0
+			if kosc then
+				local poz = kosc.Position
+				if r.poz and dt > 0 then
+					cel = math.clamp(((poz - r.poz).Magnitude / dt - PROG_BIEGU) / (PELNY_BIEG - PROG_BIEGU), 0, 1)
+				end
+				r.poz = poz
+			end
+			r.bieg += (cel - r.bieg) * math.min(1, dt * 6)
+			r.fi = (r.fi + dt / (r.okres + (r.biegOkres - r.okres) * r.bieg)) % 1
+		end
+	end
 	for p, r in pairs(ruchome) do
 		local gra = not niskaJakosc and p.Transparency < 0.99 and p.LocalTransparencyModifier < 0.99
 			and (p.Position - oko).Magnitude <= ZASIEG_RUCHU
@@ -194,7 +216,14 @@ local function dodajRuchomy(p: Instance)
 		unos = if typeof(unos) == "Vector3" then unos else nil,
 		unosOkres = math.max(0.1, p:GetAttribute("RuchUnosOkres") or 2.5),
 		rodzic = p:GetAttribute("RuchRodzic"),
+		bieg = 0, fi = 0, poz = nil,
 	}
+	local r = ruchome[p]
+	local bk, bo, od = p:GetAttribute("RuchBiegKat"), p:GetAttribute("RuchBiegOkres"), p:GetAttribute("RuchOdchyl")
+	r.biegKat = if type(bk) == "number" then math.rad(bk) else r.kat
+	r.biegOkres = if type(bo) == "number" then math.max(0.1, bo) else r.okres
+	r.odchyl = if type(od) == "number" then math.rad(od) else 0
+	r.biegowy = type(bk) == "number" or type(bo) == "number" or type(od) == "number"
 	ileRuchomych += 1
 	if not petlaRuchu then
 		niskaJakosc = jakosc() <= 3

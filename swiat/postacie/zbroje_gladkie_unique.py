@@ -218,19 +218,32 @@ PEKNIECIA_TYL = (
 )
 
 
-# skrzydła smoka na plecach (części ruchome kirysu; dodatek do ikony — próba dla Pawła 4.12, wyłącza je SKRZYDLA)
+# skrzydła smoka na plecach (części ruchome kirysu; dodatek do ikony — Paweł 4.12: „skrzydełka zostają”, „machanie
+# zależne od ruchu”). Wyłącza je SKRZYDLA.
 SKRZYDLA = True
-SKRZ_ZAWIAS = (0.30, 1.60, -0.74)                   # nasada lewego skrzydła na plecach kirysu
-SKRZ_OS = (0.0, 0.2, -1.0)                          # oś machania lewego skrzydła (prawe: odbicie)
+SKRZ_ZAWIAS = (0.14, 1.50, -0.76)                   # nasada lewego skrzydła na plecach kirysu
+SKRZ_OS = (0.0, -0.30, -1.0)                        # oś machania lewego skrzydła (prawe: odbicie); kąt dodatni =
+#                                                     koniec w dół i lekko w przód, ujemny = w górę i w tył (od głowy)
+# machanie: kot stoi — lekkie ±6° co 2,2 s; biegnie — ±13° co 0,55 s wokół skrzydła uniesionego o 8° (zakres
+# −21°…+5°: w dół prawie wcale, bo pod skrzydłem jest ogon i łapa w zamachu)
+SKRZ_RUCH = {"kat": 6.0, "okres": 2.2, "bieg_kat": 13.0, "bieg_okres": 0.55, "odchyl": -8.0}
 
 
 def _skrzydlo(S, SN):
-    """Lewe skrzydło smoka (nietoperzowe): ramię od pleców do nadgarstka, trzy palce z lodowymi szpicami, palec
-    z łokcia, błona w czterech panelach między nimi (końce palców wystają za błonę — ząbki), pazur na nadgarstku;
-    SN = świecące żyły na błonie (jak pęknięcia kirysu). Punkty (x, y) leżą w płaszczyźnie skrzydła odchylonej
-    w tył; nadgarstek trzyma się poniżej y 2,6 przy x < 1,5 (tylny kolec hełmu)."""
-    def zb(x):                                       # głębokość płaszczyzny skrzydła
-        return -0.80 - 0.31 * (x - 0.30)
+    """Lewe skrzydło smoka (nietoperzowe): ramię wychodzi ze środka pleców pod głową, idzie w tył i w górę za
+    kark, potem w bok do nadgarstka; trzy palce z lodowymi szpicami, błona w trzech panelach między nimi i między
+    ostatnim palcem a ramieniem (końce palców wystają za błonę — ząbki), pazur na nadgarstku; SN = świecące żyły
+    na błonie (jak pęknięcia kirysu). Punkty (x, y) leżą na powierzchni skrzydła odchylonej w tył (zb).
+    Droga ramienia wynika z pomiarów na 7 rasach: klocek głowy sięga do y 1,85 (w ataku cofa się do z −1,01),
+    czubek ogona elfa zawija w lewo do y 1,62 przy x od 0,37 — ramię mija oba, bo przy plecach trzyma się x < 0,3,
+    a wyżej idzie już za karkiem (z < −1,2). Pod skrzydłem przy plecach nie ma błony (ogon, łapa w zamachu)."""
+    def zb(x):                                       # głębokość powierzchni skrzydła
+        xs, zs = [0.14, 0.22, 0.40, 1.12], [-0.70, -1.10, -1.32, -1.42]
+        if x >= xs[-1]:
+            return zs[-1] - 0.20 * (x - xs[-1])
+        for i in range(len(xs) - 1):
+            if x <= xs[i + 1]:
+                return zs[i] + (zs[i + 1] - zs[i]) * (x - xs[i]) / (xs[i + 1] - xs[i])
 
     def P(q):
         return (q[0], q[1], zb(q[0]))
@@ -248,24 +261,25 @@ def _skrzydlo(S, SN):
         kier = (d0[0] - d1[0], d0[1] - d1[1], zb(d0[0]) - zb(d1[0]))
         return loft(S, pts, aa, [0.022] * 4, "ld", n=3.0, segm=6, szer=kier, kopula=0.5, bez_decymacji=True)
 
-    H, E, W = (0.30, 1.60), (1.00, 1.90), (1.65, 2.30)
-    T1, T2, T3, T4, B = (2.75, 2.50), (2.50, 1.72), (1.95, 1.47), (1.20, 1.52), (0.50, 1.52)
-    cz = [loft(S, [P(H), P(E), P(W)], [0.10, 0.085, 0.07], [0.10, 0.085, 0.07], "l", segm=8, kopula=0.6, ile=6,
+    H, A1, A2, E, W = (0.14, 1.50), (0.22, 1.62), (0.40, 1.90), (1.12, 2.12), (1.74, 2.46)
+    T1, T2, T3, T4 = (2.82, 2.64), (2.62, 1.88), (2.14, 1.58), (1.62, 1.72)
+    EW = sr(E, W, 0.45)                               # nasada ostatniego palca na ramieniu
+    cz = [loft(S, [P(H), P(A1), P(A2), P(E), P(W)], [0.085, 0.085, 0.085, 0.085, 0.07],
+               [0.085, 0.085, 0.085, 0.085, 0.07], "l", segm=8, kopula=0.6, ile=9,
                tony=[{"ny": [0.4, 1.0], "ton": "lj"}], bez_decymacji=True)]
     szpic = [{"t": [0.78, 1.0], "ton": "pz"}]
-    cz.append(loft(S, [P(W), P((2.20, 2.62)), P(T1)], [0.06, 0.045, 0.014], [0.06, 0.045, 0.014], "l", segm=6,
+    cz.append(loft(S, [P(W), P((2.28, 2.74)), P(T1)], [0.06, 0.045, 0.014], [0.06, 0.045, 0.014], "l", segm=6,
                    konce=("kopula", "szpic"), kopula=0.5, ile=6, tony=szpic, bez_decymacji=True))
-    for p0, p1, r0 in ((W, T2, 0.052), (W, T3, 0.05), (E, T4, 0.048)):
+    for p0, p1, r0 in ((W, T2, 0.052), (W, T3, 0.05), (EW, T4, 0.046)):
         cz.append(stozek(S, P(p0), P(p1), r0, "l", segm=6, tony=szpic))
-    cz.append(stozek(S, P(W), P((1.80, 2.58)), 0.055, "pz", segm=6, tony=[{"t": [0.6, 1.0], "ton": "pzj"}]))  # pazur
+    cz.append(stozek(S, P(W), P((1.88, 2.72)), 0.055, "pz", segm=6, tony=[{"t": [0.6, 1.0], "ton": "pzj"}]))  # pazur
     cz.append(panel(W, W, T1, T2))
     cz.append(panel(W, W, T2, T3))
-    cz.append(panel(W, E, T3, T4, do=0.9))
-    cz.append(panel(E, H, T4, B, do=0.92))
+    cz.append(panel(W, EW, T3, T4, do=0.9))
     zyly = []
-    for linia in (((1.95, 2.32), (2.15, 2.22), (2.10, 2.10), (2.36, 2.04)),
-                  ((1.85, 2.08), (1.98, 1.90), (1.90, 1.82), (2.08, 1.66)),
-                  ((1.42, 1.96), (1.50, 1.76), (1.40, 1.68), (1.52, 1.52))):
+    for linia in (((2.06, 2.48), (2.26, 2.38), (2.21, 2.26), (2.47, 2.20)),
+                  ((1.96, 2.24), (2.09, 2.06), (2.01, 1.98), (2.19, 1.82)),
+                  ((1.70, 2.16), (1.78, 2.00), (1.70, 1.92), (1.80, 1.80))):
         zyly.append(loft(SN, [P(q) for q in linia], [0.028, 0.03, 0.028, 0.012], [0.04, 0.042, 0.04, 0.032],
                          "n", segm=4, szer=(1, 0, 0), kopula=0.5, bez_decymacji=True))
     return cz, zyly
@@ -313,10 +327,13 @@ def klata():
         cz += lewe + zyly + _odbij(lewe, "Skrzydlo_P") + _odbij(zyly, "Swiec_Zyly_P")
         for lit, zn in (("L", 1.0), ("P", -1.0)):
             r = ZG.ruch((SKRZ_ZAWIAS[0] * zn, SKRZ_ZAWIAS[1], SKRZ_ZAWIAS[2]),
-                        (SKRZ_OS[0], SKRZ_OS[1] * zn, SKRZ_OS[2] * zn), kat=11.0, okres=1.7)
+                        (SKRZ_OS[0], SKRZ_OS[1] * zn, SKRZ_OS[2] * zn), kat=SKRZ_RUCH["kat"],
+                        okres=SKRZ_RUCH["okres"], bieg_kat=SKRZ_RUCH["bieg_kat"],
+                        bieg_okres=SKRZ_RUCH["bieg_okres"], odchyl=SKRZ_RUCH["odchyl"])
             skrz_siatki["Skrzydlo_" + lit] = {"kosc": "UpperTorso", "budzet": 900, "ruch": r}
             skrz_siatki["Swiec_Zyly_" + lit] = {"kosc": "UpperTorso", "budzet": 160, "neon": NEON, "ruch": dict(r)}
-            skrz_opis["Skrzydlo_" + lit] = {"ruch": "skrzydło macha ±11°, okres 1,7 s"}
+            skrz_opis["Skrzydlo_" + lit] = {"ruch": "skrzydło macha zależnie od ruchu kota: stoi ±6° co 2,2 s, "
+                                                     "biegnie ±13° co 0,55 s, uniesione o 8°"}
             skrz_opis["Swiec_Zyly_" + lit] = {"neon": NEON, "puls": 0.9, "migotanie": True,
                                               "ruch": "żyły idą ze skrzydłem"}
     efekty = _efekty("unique_smok_klata", "Zbroja Smoczego Rycerza Burzy", {
@@ -458,7 +475,8 @@ def smoczy_rycerz_burzy():
 PN = {"a": "2F3550", "ad": "1F2337", "aj": "4C5680", "c": "14172A",          # tkanina
       "m": "B9C2D0", "md": "7E8798", "mj": "E6ECF4",                          # srebro
       "w": "9A97B4", "wd": "6C6988",                                          # owijki
-      "u": "F0A6B4", "n": "DCEBFF"}
+      "u": "F0A6B4", "n": "DCEBFF",
+      "sz": "5665A2", "szj": "8493CC"}
 NEON_NINJA = "DCEBFF"
 
 
@@ -486,27 +504,38 @@ def ninja_helm():
     cz.append(kula(S, (0, 3.21, zf - 0.02), 0.2, "m", skala=(1.0, 1.0, 0.28), segm=14, n=6,
                    tony=[{"ny": [-1.0, -0.3], "ton": "md"}]))
     cz.append(SZ.luk_plaski(SO, (0.03, 3.21, zf + 0.045), 0.105, 55, 305, 0.085, "n", grub=0.03))
-    # szal: dwa końce powiewają za karkiem (części ruchome — animacja Unique). Każdy koniec to dwa człony: górny
-    # kołysze się u nasady pod kołnierzem, dolny idzie za nim z opóźnieniem (fala). Po prawej stronie kota, bo ogon
-    # zawija w lewo.
+    # szal: węzeł na karku i dwa szerokie końce za plecami (części ruchome — animacja Unique). Paweł 4.12: „niech ninja
+    # ma bardziej ten szal widoczny i niech też falują zgodnie z ruchem” — końce są jaśniejsze od kaptura (księżycowy
+    # granat ze srebrną opaską i jasnym czubkiem), szerokie i odstają w bok poza sylwetkę; kot stoi — lekko się
+    # kołyszą, biegnie — unoszą się za nim i trzepoczą. Każdy koniec to dwa człony: górny rusza się u węzła, dolny idzie
+    # za nim z opóźnieniem (fala). Po prawej stronie kota, bo ogon zawija w lewo.
+    cz.append(kula(S, (-0.27, 2.03, -0.91), 0.17, "sz", skala=(1.25, 0.85, 0.7), segm=10, n=5,
+                   tony=[{"ny": [0.3, 1.0], "ton": "szj"}]))
     siatki_szala, opis_szala = {}, {}
-    for lit, pkt, okres, faza, kat, os_ in (
-            ("A", [(-0.52, 1.97, -0.90), (-0.54, 1.72, -1.01), (-0.56, 1.49, -1.11), (-0.59, 1.24, -1.21),
-                   (-0.63, 0.99, -1.29)], 2.8, 0.0, (11.0, 18.0), (1, 0, 0.25)),
-            ("B", [(-0.13, 1.97, -0.92), (-0.13, 1.76, -1.02), (-0.12, 1.57, -1.11), (-0.11, 1.37, -1.20),
-                   (-0.09, 1.18, -1.27)], 3.3, 0.4, (12.0, 19.0), (1, 0, -0.3))):
+    for lit, pkt, sz, okres, faza, kat, bieg, os_ in (
+            ("A", [(-0.42, 2.00, -0.93), (-0.60, 1.79, -1.11), (-0.80, 1.56, -1.26), (-0.99, 1.31, -1.38),
+                   (-1.15, 1.04, -1.46)], ([0.20, 0.27, 0.29], [0.29, 0.28, 0.17]), 2.8, 0.0, (9.0, 14.0),
+             (0.52, (15.0, 24.0), (30.0, 16.0)), (1, 0, -0.35)),
+            ("B", [(-0.12, 2.00, -0.94), (-0.14, 1.80, -1.09), (-0.18, 1.60, -1.22), (-0.23, 1.39, -1.32),
+                   (-0.27, 1.20, -1.38)], ([0.17, 0.22, 0.23], [0.23, 0.22, 0.14]), 3.3, 0.4, (10.0, 15.0),
+             (0.61, (14.0, 22.0), (26.0, 14.0)), (1, 0, -0.08))):
         g, d = "Szal_%s1" % lit, "Szal_%s2" % lit
-        cz.append(loft(g, pkt[:3], [0.17, 0.19, 0.19], [0.045, 0.042, 0.04], "ad", n=2.4, segm=10, szer=(1, 0, 0),
-                       kopula=0.5, ile=5, tony=[{"kat": [20, 160], "ton": "a"}]))
-        cz.append(loft(d, pkt[2:], [0.19, 0.185, 0.13], [0.04, 0.035, 0.026], "ad", n=2.4, segm=10,
+        cz.append(loft(g, pkt[:3], sz[0], [0.05, 0.048, 0.045], "sz", n=2.4, segm=10, szer=(1, 0, 0),
+                       kopula=0.5, ile=5, tony=[{"kat": [20, 160], "ton": "szj"}]))
+        cz.append(loft(d, pkt[2:], sz[1], [0.045, 0.04, 0.028], "sz", n=2.4, segm=10,
                        szer=(1, 0, 0), kopula=0.5, ile=5,
-                       tony=[{"kat": [20, 160], "ton": "a"}, {"t": [0.7, 1.0], "ton": "aj"}]))
-        siatki_szala[g] = {"kosc": "Head", "budzet": 180,
-                           "ruch": ZG.ruch(pkt[0], os_, kat=kat[0], okres=okres, faza=faza)}
-        siatki_szala[d] = {"kosc": "Head", "budzet": 180,
-                           "ruch": ZG.ruch(pkt[2], os_, kat=kat[1], okres=okres, faza=faza - 0.2, rodzic=g)}
-        opis_szala[g] = {"ruch": "górny człon końca szala: kołysanie ±%d°" % kat[0]}
-        opis_szala[d] = {"ruch": "dolny człon: idzie za górnym, ±%d° z opóźnieniem" % kat[1]}
+                       tony=[{"kat": [20, 160], "ton": "szj"}, {"t": [0.52, 0.66], "ton": "m"},
+                             {"t": [0.84, 1.0], "ton": "mj"}]))
+        siatki_szala[g] = {"kosc": "Head", "budzet": 220,
+                           "ruch": ZG.ruch(pkt[0], os_, kat=kat[0], okres=okres, faza=faza, bieg_kat=bieg[1][0],
+                                           bieg_okres=bieg[0], odchyl=bieg[2][0])}
+        siatki_szala[d] = {"kosc": "Head", "budzet": 220,
+                           "ruch": ZG.ruch(pkt[2], os_, kat=kat[1], okres=okres, faza=faza - 0.2, rodzic=g,
+                                           bieg_kat=bieg[1][1], bieg_okres=bieg[0], odchyl=bieg[2][1])}
+        opis_szala[g] = {"ruch": "górny człon końca szala: stoi ±%d°, w biegu unosi się o %d° i trzepocze ±%d°"
+                                 % (kat[0], bieg[2][0], bieg[1][0])}
+        opis_szala[d] = {"ruch": "dolny człon: idzie za górnym z opóźnieniem, stoi ±%d°, w biegu +%d° i ±%d°"
+                                 % (kat[1], bieg[2][1], bieg[1][1])}
     ef = _ef_ninja("unique_ninja_helm", "Kaptur Ninja Księżycowego Cienia",
                    {"Efekt_Iskry": (0.0, 3.22, zf + 0.15)}, dict({SO: {"neon": NEON_NINJA, "puls": 0.8}}, **opis_szala),
                    "puls,aura,pryzmat")
@@ -583,8 +612,9 @@ def ninja_pas():
                        [0.085, 0.08, 0.06], [0.03, 0.028, 0.02], "ad", n=2.4, segm=8, szer=(1, 0, 0), kopula=0.5,
                        ile=6, tony=[{"kat": [250, 290], "ton": "a"}]))
         ruchome[n] = {"kosc": "LowerTorso", "budzet": 120,
-                      "ruch": ZG.ruch((x, 0.74, z), (0.2, 0, 1), kat=8.0, okres=okres, faza=faza)}
-        opis_r[n] = {"ruch": "koniec szarfy: kołysanie na boki ±8°"}
+                      "ruch": ZG.ruch((x, 0.74, z), (0.2, 0, 1), kat=8.0, okres=okres, faza=faza,
+                                      bieg_kat=17.0, bieg_okres=0.5)}
+        opis_r[n] = {"ruch": "koniec szarfy: kołysanie na boki ±8°, w biegu ±17° i szybciej"}
     # shuriken z lewej strony: wiruje w miejscu (część ruchoma)
     px = P.punkt(0.56, wys=0.03)
     for kat in (0, 90, 45, 135):

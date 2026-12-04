@@ -184,12 +184,16 @@ def _blender(opis, tmp):
         BG.SKRYPT_BLENDERA = stary
 
 
-def ruch(punkt, os_=(0, 1, 0), predkosc=0.0, kat=0.0, okres=2.5, faza=0.0, unos=None, unos_okres=2.5, rodzic=None):
+def ruch(punkt, os_=(0, 1, 0), predkosc=0.0, kat=0.0, okres=2.5, faza=0.0, unos=None, unos_okres=2.5, rodzic=None,
+         bieg_kat=None, bieg_okres=None, odchyl=0.0):
     """Ruch siatki (pole „ruch” w opisie siatki) — gra go StrojeKotaSiatki (pętla klienta), podgląd: polecenie film.
     Obrót wokół `punkt` i osi `os_` (ŚWIAT kota w spoczynku, jak części): kąt(t) = predkosc·t + kat·sin(2π(t/okres +
     faza)) [°/s, °, s, 0–1]. Krążenie = stała `predkosc` wokół punktu poza siatką; kołysanie = sam `kat`. `unos` =
     wektor amplitudy unoszenia (studa, okres `unos_okres`). `rodzic` = nazwa innej ruchomej siatki przedmiotu na tej
-    samej kości, której ruch składa się z własnym (człony szala). Siatka ruchoma nie może mieć „para”."""
+    samej kości, której ruch składa się z własnym (człony szala). Siatka ruchoma nie może mieć „para”.
+    Ruch zależny od biegu kota (Paweł 4.12: „machanie zależne od ruchu”): `bieg_kat` i `bieg_okres` = amplituda
+    i okres kołysania przy pełnej prędkości, `odchyl` = stałe odchylenie (°) przy pełnej prędkości (szal ciągnie się
+    za kotem). Gra miesza je z wartościami spoczynku według prędkości kości (0–1); kontrola i film: parametr `bieg`."""
     d = math.sqrt(sum(float(v) ** 2 for v in os_)) or 1.0
     r = {"punkt": _r(list(punkt)), "os": _r([float(v) / d for v in os_], 5), "predkosc": float(predkosc),
          "kat": float(kat), "okres": float(okres), "faza": float(faza)}
@@ -197,16 +201,34 @@ def ruch(punkt, os_=(0, 1, 0), predkosc=0.0, kat=0.0, okres=2.5, faza=0.0, unos=
         r["unos"], r["unos_okres"] = _r(list(unos)), float(unos_okres)
     if rodzic:
         r["rodzic"] = rodzic
+    if bieg_kat is not None:
+        r["bieg_kat"] = float(bieg_kat)
+    if bieg_okres is not None:
+        r["bieg_okres"] = float(bieg_okres)
+    if odchyl:
+        r["odchyl"] = float(odchyl)
     return r
 
 
-def macierz_ruchu(r, t, srodek=(0.0, 0.0, 0.0)):
+def kat_i_okres(r, bieg=0.0):
+    """Amplituda (°) i okres (s) kołysania przy prędkości `bieg` (0 = kot stoi, 1 = pełny bieg)."""
+    kat, okres = r.get("kat", 0.0), r.get("okres", 2.5)
+    return kat + (r.get("bieg_kat", kat) - kat) * bieg, okres + (r.get("bieg_okres", okres) - okres) * bieg
+
+
+def ma_bieg(r):
+    return bool(r) and any(k in r for k in ("bieg_kat", "bieg_okres", "odchyl"))
+
+
+def macierz_ruchu(r, t, srodek=(0.0, 0.0, 0.0), bieg=0.0):
     """Macierz 4×4 ruchu w chwili t (s) w układzie o początku w `srodek` (świat: (0, 0, 0); układ kości: środek
     klocka kości). Ten sam wzór co StrojeKotaSiatki.macierzRuchu i zbroje_gladkie_blender._macierz_ruchu."""
     import numpy as np
     kat = math.radians(r.get("predkosc", 0.0)) * t
-    if r.get("kat"):
-        kat += math.radians(r["kat"]) * math.sin(2 * math.pi * (t / r.get("okres", 2.5) + r.get("faza", 0.0)))
+    amp, okres = kat_i_okres(r, bieg)
+    if amp:
+        kat += math.radians(amp) * math.sin(2 * math.pi * (t / okres + r.get("faza", 0.0)))
+    kat += math.radians(r.get("odchyl", 0.0)) * bieg
     k = np.array(r["os"], float)
     K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
     R = np.eye(3) + math.sin(kat) * K + (1 - math.cos(kat)) * (K @ K)
@@ -219,7 +241,7 @@ def macierz_ruchu(r, t, srodek=(0.0, 0.0, 0.0)):
     return M
 
 
-def ruch_siatki(prz, nazwa, t, srodek=None):
+def ruch_siatki(prz, nazwa, t, srodek=None, bieg=0.0):
     """Złożony ruch siatki `nazwa` (łańcuch rodziców) w chwili t — macierz 4×4 w układzie środka klocka jej kości."""
     import numpy as np
     opis = prz["siatki"][nazwa]
@@ -229,7 +251,7 @@ def ruch_siatki(prz, nazwa, t, srodek=None):
         r = prz["siatki"][n].get("ruch")
         if not r:
             break
-        M = macierz_ruchu(r, t, s) @ M
+        M = macierz_ruchu(r, t, s, bieg) @ M
         n, ile = r.get("rodzic"), ile + 1
     return M
 
@@ -635,14 +657,16 @@ def _glebokosc_pewna(O, Q):
     return wyn
 
 
-def kontrola_ruchomych(zestaw_id, klipy=True, krok_klatek=3, wypisz=True):
+def kontrola_ruchomych(zestaw_id, klipy=True, krok_klatek=3, wypisz=True, tylko=None, rasy=None):
     """Części ruchome (pole „ruch” siatki) w całym zakresie ruchu — trzy miary (studa):
 
     CIAŁO: największa głębokość bryły ciała kota w części ruchomej, kot w spoczynku, 7 ras. Ujemna = zapas. Uszy
     liczone gołe (osłony uszu z gry są o 16% większe — zapas ma to pokrywać).
     ZBROJA: o ile głębiej niż w modelu punkt części ruchomej wchodzi w inną siatkę zestawu (część wyrastająca
     z hełmu siedzi w nim z założenia; człony jednego łańcucha pomijane).
-    KLIPY: największa głębokość klocka innej kości (łapa przy głowie, ogon) w części ruchomej w klipach świata."""
+    KLIPY: największa głębokość klocka innej kości (łapa przy głowie, ogon) w części ruchomej w klipach świata.
+    Część zależna od biegu: spoczynek i idle przy biegu 0, klipy ruchu przy biegu 1, atak przy obu.
+    tylko = początki nazw siatek do sprawdzenia, rasy = podzbiór ras (szybka próba przy strojeniu kształtu)."""
     import numpy as np
     from swiat.postacie import pula_wojownika_stroje as S
     z = opis_zestawu(zestaw_id)
@@ -652,7 +676,7 @@ def kontrola_ruchomych(zestaw_id, klipy=True, krok_klatek=3, wypisz=True):
     ruchome = []
     for p in prz:
         for nazwa, opis in p["siatki"].items():
-            if opis.get("ruch"):
+            if opis.get("ruch") and (not tylko or nazwa.startswith(tuple(tylko))):
                 O = next((o for _p, o in wszystkie if o.nazwa == p["id"] + "/" + nazwa), None)
                 if O is not None:
                     ruchome.append((p, nazwa, O))
@@ -692,11 +716,12 @@ def kontrola_ruchomych(zestaw_id, klipy=True, krok_klatek=3, wypisz=True):
                 continue
             r2 = p2["siatki"][n2].get("ruch") if not O2.nazwa.endswith("(P)") else None
             d0 = None
-            for t in _chwile(p["siatki"][nazwa]["ruch"], 36 if r2 else 24):
-                M = ruch_siatki(p, nazwa, t)
+            biegi = (0.0, 1.0) if any(ma_bieg(p["siatki"][x].get("ruch")) for x in moje) else (0.0,)
+            for t, bieg in [(t, b) for b in biegi for t in _chwile(p["siatki"][nazwa]["ruch"], 36 if r2 else 24)]:
+                M = ruch_siatki(p, nazwa, t, bieg=bieg)
                 Pw = P @ M[:3, :3].T + M[:3, 3] + sr[O.kosc] - sr[O2.kosc]
                 if r2:
-                    M2 = ruch_siatki(p2, n2, t)
+                    M2 = ruch_siatki(p2, n2, t, bieg=bieg)
                     Pw = (Pw - M2[:3, 3]) @ M2[:3, :3]
                 if np.linalg.norm(Pw, axis=1).min() > O2.promien + 0.05:
                     continue
@@ -706,7 +731,7 @@ def kontrola_ruchomych(zestaw_id, klipy=True, krok_klatek=3, wypisz=True):
                 if nad > wynik[O.nazwa]["zbroja"][0]:
                     wynik[O.nazwa]["zbroja"] = [round(nad, 3), O2.nazwa, round(t, 2)]
     # --- ciało: spoczynek i klipy
-    for rasa in S.RASY:
+    for rasa in (rasy or S.RASY):
         ps, bryly, _stroj = S.scena(rasa, [])
         cialo = [b for b in bryly if not (b["kosc"] == "Head" and S._wzorzec(b["n"], ukrywa))
                  and b["kosc"] not in zakryte]
@@ -742,8 +767,11 @@ def kontrola_ruchomych(zestaw_id, klipy=True, krok_klatek=3, wypisz=True):
                         if glowa(b["kosc"]) == O.kosc or np.linalg.norm(Qw - c, axis=1).min() > zasieg:
                             continue
                         Ql = (Qw - c) @ R
-                        for t in _chwile(p["siatki"][nazwa]["ruch"], 8):
-                            x = w_czesci(O, ruch_siatki(p, nazwa, t), Ql)
+                        rr = p["siatki"][nazwa]["ruch"]            # ruch zależny od biegu kota
+                        zal = any(ma_bieg(p["siatki"][x].get("ruch")) for x in lancuch(p, nazwa))
+                        biegi = (0.0,) if (kl.nazwa == "idle" or not zal) else ((0.0, 1.0) if kl.nazwa == "atak" else (1.0,))
+                        for t, bieg in [(t, b) for b in biegi for t in _chwile(rr, 8)]:
+                            x = w_czesci(O, ruch_siatki(p, nazwa, t, bieg=bieg), Ql)
                             if x is not None and x > w["klipy"][0]:
                                 w["klipy"] = [round(x, 3), rasa, b["kosc"] + "/" + b["n"], "%s:%d" % (kl.nazwa, f)]
     if wypisz:
@@ -900,6 +928,12 @@ def _dolacz():
             ZL = None
         if ZL:
             ZL.zarejestruj(ja)
+        for nazwa in ("zbroje_gladkie_bagno",):          # zwykłe i epickie zestawy krain
+            try:
+                modul = __import__("swiat.postacie." + nazwa, fromlist=["zarejestruj"])
+            except ImportError:
+                continue
+            modul.zarejestruj(ja)
 
 
 if __name__ == "__main__":

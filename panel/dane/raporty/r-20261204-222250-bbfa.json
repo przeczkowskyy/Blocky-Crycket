@@ -1,0 +1,24 @@
+{
+ "id": "r-20261204-222250-bbfa",
+ "tytul": "Zbroje: skrzydła Smoka i szal Ninja machają zależnie od ruchu; pilot zbroi zwykłej",
+ "opis_md": "**Skąd:** Paweł 4.12 w nocy — „skrzydełka zostają”, „machanie zależne od ruchu, niech ninja ma bardziej ten szal widoczny”, „robimy te modele, których jeszcze nie ma w grze”.\n\n**W grze (Studio, bez publikacji):**\n- Skrzydła Smoka przebudowane — ramię wychodzi ze środka pleców i idzie za kark, żeby nie ocierać o ogon, głowę i łapę w zamachu. Kontrola 7 ras: zapas 0,25 studa w spoczynku i 0,10 w klipach.\n- Części ruchome reagują na ruch kota: skrzydła stoją ±6°, w biegu ±13° szybciej i wyżej; szal Ninja w biegu unosi się za kotem i trzepocze.\n- Szal Ninja wyraźniejszy: węzeł i dwa szerokie, jaśniejsze końce.\n- Próba Play: 7 z 7 punktów (skrzydła 6° → 13,6°, szal 20° → 54°, walka bez błędów).\n\n**Do oceny, nie wgrane:** pierwsza zbroja zwykła — Rycerz Muchomor (Wojownik, Bagno). Brakuje 22 zestawów zwykłych i epickich (110 części); seria po ocenie pilota — pytanie 168.\n\nGórny rząd klatek: Smok, dolny: Ninja; trzy pierwsze klatki kot stoi, kolejne idzie. Podglądy są z Blendera, nie z gry.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-04T22:22:50+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Pytania otwarte",
+   "etykieta": "Pytanie 168"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "gra": "bc"
+}

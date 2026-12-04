@@ -11,6 +11,8 @@ do serwera ani do zapisu). Sprawdzamy danymi z gry, nie obrazem:
   Z1 kontener ReplicatedStorage/ZbrojeKota (45 wzorów, 9 zestawów) i moduł Shared.StrojeKotaSiatki ładuje się u klienta
   Z2 kot w świecie w każdym z 9 zestawów: 5 przedmiotów w folderze StrojKota, siatki przyspawane do kości
   Z3 części ruchome (tag RuchZbroi): spaw RuchZbroi zmienia C0 w czasie (pętla klienta działa)
+  Z3b ruch zależny od biegu (skrzydła Smoka, szal Ninja): największy kąt części, gdy kot stoi i gdy się porusza
+      (postać gracza wodzona po kole o promieniu 3 studów, potem wraca na miejsce)
   Z4 aktor walki zrobiony ręcznie (Aktorzy.nowy + WlascicielId): dostaje zbroję (atrybut ZbrojaWalki, 5 przedmiotów),
      ma broń, zbroja idzie za kośćmi w klipie ataku, skorupy obrysu schowanych brył ukryte
   Z5 prawdziwa walka w Lesie (Wojownik/Human, Leśny Slime): aktor gracza w zbroi do końca walki, wynik bez błędów
@@ -104,6 +106,49 @@ task.wait(0.6)
 for p, c0 in przed do
 	local s = p:FindFirstChild("RuchZbroi")
 	if s and not s.C0:FuzzyEq(c0, 1e-4) then w.ruszaja += 1 else table.insert(w.nazwy, p.Name) end
+end
+return H:JSONEncode(w)
+'''
+
+Z3B = r'''
+local H = game:GetService("HttpService")
+local CS = game:GetService("CollectionService")
+local RS = game:GetService("RunService")
+local lp = game:GetService("Players").LocalPlayer
+local w = { czesci = 0 }
+local lista = {}
+for _, p in CS:GetTagged("RuchZbroi") do
+	local s = p:FindFirstChild("RuchZbroi")
+	local baza = p:GetAttribute("RuchBaza")
+	if s and typeof(baza) == "CFrame" and p:IsDescendantOf(workspace)
+		and (p:GetAttribute("RuchBiegKat") or p:GetAttribute("RuchBiegOkres") or p:GetAttribute("RuchOdchyl")) then
+		table.insert(lista, { s = s, baza = baza })
+	end
+end
+w.czesci = #lista
+local function pomiar(czas, krok)
+	local maks, t0 = 0, os.clock()
+	while os.clock() - t0 < czas do
+		local dt = RS.Heartbeat:Wait()
+		if krok then krok(dt) end
+		for _, x in lista do
+			local _, kat = (x.s.C0 * x.baza:Inverse()):ToAxisAngle()
+			maks = math.max(maks, math.deg(kat))
+		end
+	end
+	return math.floor(maks * 10 + 0.5) / 10
+end
+w.stoi = pomiar(2.5)
+local hrp = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")
+if hrp and #lista > 0 then
+	local start, fi = hrp.CFrame, 0
+	w.biegnie = pomiar(2.5, function(dt)
+		fi += dt * 14 / 3
+		hrp.CFrame = start + Vector3.new(3 * math.cos(fi) - 3, 0, 3 * math.sin(fi))
+	end)
+	hrp.CFrame = start
+	task.wait(1.5)
+	w.poBiegu = pomiar(2.5)
 end
 return H:JSONEncode(w)
 '''
@@ -258,7 +303,7 @@ def main():
             sp.luau(PK.GRACZ + 'g:SetAttribute("Race", "Human") return "ok"', "Server")
         bo = sp.luau(PK.KP + 'return tostring(k.Sygnaly.SterowanieKlienta:Invoke("bohater", "wojownik", "auto"))')
         time.sleep(2.0)
-        zle, opisy = [], {}
+        zle, opisy, bieg, niska_b = [], {}, {}, False
         for zid in ZESTAWY:
             w = js(Z2.replace("__STROJ__", zid + "_zbroja").replace("__PRZEDROSTEK__", zid + "_"), "Client", 60)
             opisy[zid] = w
@@ -271,9 +316,19 @@ def main():
                       "części ruchomych %s, ruszają się %s (stoją: %s), jakość grafiki %s%s" % (
                           z3.get("czesci"), z3.get("ruszaja"), z3.get("nazwy"), z3.get("jakosc"),
                           " — niska, ruch wyłączony z założenia" if niska else ""), z3)
+            if zid in ("unique_smok", "unique_ninja"):
+                z3b = js(Z3B, "Client", 60)
+                bieg[zid] = z3b
+                niska_b = niska_b or js('local ok, q = pcall(function() return UserSettings():GetService("UserGameSettings")'
+                                        '.SavedQualityLevel.Value end) return tostring(ok and q or 0)') in (1, 2, 3)
         punkt("Z2", not zle, "kot w świecie (bohater %s): %s" % (bo, "; ".join(
             "%s %s prz./%s siatek/%s ruch." % (k.split("_", 1)[1], v.get("przedmioty"), v.get("siatki"), v.get("ruchome"))
             for k, v in opisy.items())) + ("" if not zle else " — ZŁE: %s" % zle), opisy)
+        dobre_b = all(v.get("czesci", 0) > 0 and (v.get("biegnie") or 0) >= (v.get("stoi") or 0) + 5
+                      and (v.get("poBiegu") or 99) <= (v.get("stoi") or 0) + 3 for v in bieg.values()) and len(bieg) == 2
+        punkt("Z3b", None if niska_b else dobre_b, "ruch zależny od biegu (największy kąt części, stopnie): " + "; ".join(
+            "%s: części %s, stoi %s, biegnie %s, po biegu %s" % (k.split("_", 1)[1], v.get("czesci"), v.get("stoi"),
+                                                               v.get("biegnie"), v.get("poBiegu")) for k, v in bieg.items()), bieg)
         z4 = js(Z4.replace("__STROJ__", "unique_smok_zbroja").replace("__KLUCZ__", "wojownik"), "Client", 120)
         punkt("Z4", bool(z4.get("ok") and z4.get("przedmioty") == 5 and z4.get("bron") and z4.get("skorupyWystaja") == 0
                          and (z4.get("odchylkaHelmu") is not None and z4.get("odchylkaHelmu") < 0.01)),

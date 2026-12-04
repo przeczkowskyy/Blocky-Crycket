@@ -1727,6 +1727,7 @@ Szczegóły: serwer kuźni przyjmie dodatkowy argument przy „ulepsz”, gdy pr
 - Do wyboru: (a) przyjmujemy, wgrywamy do gry i zwykłe sety robimy tą metodą; (b) poprawki — w której zbroi i jakie; (c) inna metoda.
 - Od 4.12 wieczorem modele i ikony wszystkich 9 zbroi są w grze (Paweł: „zbuduj mi te modele w grze wraz z ikonami”); styl nadal do oceny, zdobyć ich jeszcze nie można — pytanie 166.
 - Trzy Unique mają od 4.12 części ruchome (gromy Smoka, szal Ninja, planety Arcykota), a Smok na próbę machające skrzydełka — do oceny razem ze stylem.
+- 4.12 w nocy Paweł: skrzydła Smoka zostają, machanie zależy od ruchu kota, szal Ninja wyraźniejszy (D-229, czeka na Karola); reszta stylu nadal do oceny.
 Gra: bc
 
 Szczegóły: zbroje były dotąd z klocków; nowy tor opisuje wpis w [[Dziennik zmian]] z 3.12 w nocy. Kirys, rękawice i buty chowają klocki ciała, które zastępują (pole „zakrywa”). Osłony uszu robi gra z uszu rasy, jak przy innych hełmach. Zdanie agenta Pawła (D-114): (a), z jedną uwagą — przed serią zmierzyć odstęp zbroi od Miecza Gromu i tarczy w klipach walki. Historia: pilot Smoczego Rycerza Burzy 3.12, wersja 2 z filmami 3.12 w nocy (po uwadze Pawła), pozostałe 8 zbroi 4.12 na szablonach części. Odstęp od broni i tarcz nadal niezmierzony — do zrobienia przed wejściem do gry. Części ruchome Unique (polecenie Pawła z 4.12: „rób animacje dla unique zbroi”): opis i wyniki kontroli we wpisie [[Dziennik zmian]] „zbroje Unique: części ruchome”; ruch gra moduł zbroi, klient efektów broni Karola bez zmian; w grze jeszcze niewidziany. 4.12 wieczorem: modele i ikony wgrane do Roblox, wzory w `ReplicatedStorage/ZbrojeKota`, zbroja widoczna też na kocie w walce — szczegóły i wynik próby Play we wpisie [[Dziennik zmian]] „zbroje gładkie w grze”. Skrzydełka Smoka (prośba Pawła: „spróbować dorobić skrzydełka do smoka, pokazać mi jak by wyglądały”) to osobne siatki kirysu: można je zdjąć bez ponownego wgrywania (`SKRZYDLA = False` w `zbroje_gladkie_unique.py` i ponowne `wstaw`); kadry `swiat/postacie/wynik/zbroje_gladkie/unique_smok_skrzydla_klatki.jpg`.
@@ -1749,4 +1750,14 @@ Szczegóły: katalogi `swiat/postacie/zbroje_gladkie_sklep.json` i `zbroje_gladk
 Gra: bc
 
 Szczegóły: dotąd `Aktorzy.luau` dawał kotu w walce ze stroju tylko broń i tarczę. Zaczep jest w `src/client/KotRasySwiatClient.client.luau` (`ubierzAktoraWalki`): rozpoznaje aktora gracza po atrybutach `Lokalny`, `Rasa` i `WlascicielId`, zakłada zbroję i chowa skorupy obrysu schowanych brył. Próba Play 4.12 (`swiat/postacie/zbroje_gladkie_proba_play.py`): zbroja idzie za kośćmi w klipie ataku, prawdziwa walka w Lesie kończy się bez błędów. Niesprawdzone: odstęp zbroi od broni i tarczy w klipach walki oraz wygląd na telefonie. Zdanie agenta Pawła (D-114): (a); (b) ma sens przy następnej przebudowie modułu walki.
+**Odpowiedź:**
+
+## 168. Zbroje zwykłe: czy Rycerz Muchomor jest wzorem serii?
+- Paweł 4.12: robimy zbroje, których nie ma w grze i których Karol nie robi — to 22 zestawy zwykłe i epickie Bagna i Dżungli (110 części).
+- Gotowa pierwsza sztuka do oceny: Rycerz Muchomor (plansza `swiat/postacie/wynik/zbroje_gladkie/bagno_muchomor_plansza.jpg`), jeszcze nie wgrana.
+- Do wyboru: (a) przyjmujemy, wgrywamy i robimy resztę tą metodą; (b) poprawki pilota — jakie; (c) tylko część zestawów (które).
+- Do decyzji też kolejność: najpierw całe Bagno (12 zestawów) czy po jednym zestawie na klasę z każdej krainy.
+Gra: bc
+
+Szczegóły: lista z `assets/refs/paczka_karol_sety_2026-12-02/ZLECENIE.md`. Bagno — Wojownik: Flisak, Rycerz Muchomor, Komarnik, epicki Pancerz Kłodokłapa; Zwiadowca: Szperacz, Trzcinowy Włóczęga, Łowca Ważek, epicki Strój Rechotka; Mag: Czarodziej Wędkarz, Zarodnikarz, Świetlikarz, epickie Szaty Bulgotnika. Dżungla — Wojownik: Turysta z Maczetą, Ananasowy Rycerz, Papuzi Pirat; Zwiadowca: Poszukiwacz Skarbów, Bananowy Łucznik, Tęczowa Papuga; Mag: Influencer Dżungli, Kokosowy Szaman, Papuzi Wróżbita, epicki Kapłan Słońca. Epickie zbroje Dżungli Wojownika i Zwiadowcy (Słońce, Jaguar) są już w grze z klocków. Zestawy Lasu z klocków zostają bez zmian. Szacunek serii: 21 zestawów po ok. 25 minut pracy agenta, razem 8–10 h; do tego ikony i wgranie (zgoda Pawła przed wgraniem). Otwarte obok: rękawice i buty Kota-Maga (pytanie 159) i skąd gracz bierze części (pytanie 166). Zdanie agenta Pawła (D-114): (a) po obejrzeniu planszy, kolejność — po jednym zestawie na klasę z każdej krainy, żeby każda klasa szybko miała coś nowego; bez odpowiedzi na 166 seria zostaje modelami, których gracz nie zdobędzie.
 **Odpowiedź:**

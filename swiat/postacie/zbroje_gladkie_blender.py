@@ -96,11 +96,16 @@ def ujecia(d, obiekty, wyj, rozmiar=760):
     return pliki
 
 
-def _macierz_ruchu(r, t):
-    """Ruch części w chwili t w układzie danych (świat kota w spoczynku) — wzór jak zbroje_gladkie.macierz_ruchu."""
+def _macierz_ruchu(r, t, bieg=0.0, fi=None):
+    """Ruch części w chwili t w układzie danych (świat kota w spoczynku) — wzór jak zbroje_gladkie.macierz_ruchu.
+    bieg = prędkość kota 0–1 (ruch zależny od biegu); fi = narastająca faza kołysania (film), None = t / okres."""
     kat = math.radians(r.get("predkosc", 0.0)) * t
-    if r.get("kat"):
-        kat += math.radians(r["kat"]) * math.sin(2 * math.pi * (t / r.get("okres", 2.5) + r.get("faza", 0.0)))
+    amp0, okres0 = r.get("kat", 0.0), r.get("okres", 2.5)
+    amp = amp0 + (r.get("bieg_kat", amp0) - amp0) * bieg
+    okres = okres0 + (r.get("bieg_okres", okres0) - okres0) * bieg
+    if amp:
+        kat += math.radians(amp) * math.sin(2 * math.pi * ((t / okres if fi is None else fi) + r.get("faza", 0.0)))
+    kat += math.radians(r.get("odchyl", 0.0)) * bieg
     p = Vector(r["punkt"])
     M = Matrix.Translation(p) @ Matrix.Rotation(kat, 4, Vector(r["os"]).normalized()) @ Matrix.Translation(-p)
     if r.get("unos"):
@@ -108,17 +113,24 @@ def _macierz_ruchu(r, t):
     return M
 
 
-def _rusz_czesci(ruchome, t):
+def _rusz_czesci(ruchome, t, bieg=0.0, stan=None, dt=0.0):
     """Części ruchome w chwili t: obrót w pozie spoczynku (macierz obiektu działa przed modyfikatorem Armature,
     więc część idzie dalej za swoją kością)."""
     C4 = C3.to_4x4()
     C4T = C3T.to_4x4()
     opisy = {(z, n): r for _o, _b, r, z, n in ruchome}
+    fazy = {}
+    if stan is not None:                 # film: faza narasta z okresem zależnym od biegu (bez skoków przy zmianie)
+        for klucz, r in opisy.items():
+            o0 = r.get("okres", 2.5)
+            stan[klucz] = stan.get(klucz, 0.0) + dt / (o0 + (r.get("bieg_okres", o0) - o0) * bieg)
+        fazy = stan
     for o, baza, r, z, n in ruchome:
-        M, ile = _macierz_ruchu(r, t), 0
+        M, ile = _macierz_ruchu(r, t, bieg, fazy.get((z, n))), 0
         while r.get("rodzic") and (z, r["rodzic"]) in opisy and ile < 5:
-            r = opisy[(z, r["rodzic"])]
-            M = _macierz_ruchu(r, t) @ M
+            klucz = (z, r["rodzic"])
+            r = opisy[klucz]
+            M = _macierz_ruchu(r, t, bieg, fazy.get(klucz)) @ M
             ile += 1
         o.matrix_world = C4 @ M @ C4T @ baza
 
@@ -261,13 +273,16 @@ def film(k):
         ob = _luk("Luk%d" % i, m["arm"], l["kosc"], l.get("kolor", "DDF7FF"))
         luki.append((ob, C3 @ Vector(l["p0"]), C3 @ Vector(l["p1"]), float(l.get("rozrzut", 0.14))))
     fps, nr = float(k.get("fps", 15)), 0
+    bieg, stan_ruchu = 0.0, {}
     for klip, f0, f1, krok in k["sekwencja"]:
         BP.ustaw_akcje(m["arm"], m["akcje"][klip])
         f = float(f0)
         while f <= f1 + 1e-6:
             sc.frame_set(int(f), subframe=f - int(f))
             t = nr / fps
-            _rusz_czesci(k["_ruchome"], t)
+            cel = 1.0 if klip in ("chod", "bieg") else 0.0     # jak w grze: prędkość kota wygładzona
+            bieg += (cel - bieg) * min(1.0, 6.0 / fps)
+            _rusz_czesci(k["_ruchome"], t, bieg, stan_ruchu, 1.0 / fps)
             for g, baza in gniazda:
                 g.default_value = baza * (1.0 + 0.75 * math.sin(2 * math.pi * t / 1.1))
             rnd = random.Random(1000 + nr)

@@ -22,16 +22,16 @@
    "puls": 0.8
   },
   "Szal_A1": {
-   "ruch": "górny człon końca szala: kołysanie ±11°"
+   "ruch": "górny człon końca szala: stoi ±9°, w biegu unosi się o 30° i trzepocze ±15°"
   },
   "Szal_A2": {
-   "ruch": "dolny człon: idzie za górnym, ±18° z opóźnieniem"
+   "ruch": "dolny człon: idzie za górnym z opóźnieniem, stoi ±14°, w biegu +16° i ±24°"
   },
   "Szal_B1": {
-   "ruch": "górny człon końca szala: kołysanie ±12°"
+   "ruch": "górny człon końca szala: stoi ±10°, w biegu unosi się o 26° i trzepocze ±14°"
   },
   "Szal_B2": {
-   "ruch": "dolny człon: idzie za górnym, ±19° z opóźnieniem"
+   "ruch": "dolny człon: idzie za górnym z opóźnieniem, stoi ±15°, w biegu +14° i ±22°"
   }
  }
 }

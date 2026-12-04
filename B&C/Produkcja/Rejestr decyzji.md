@@ -1385,3 +1385,11 @@ Gra: bc
 - **Jak:** `src/client/KotRasySwiatClient.client.luau` ubiera aktora walki gracza tą samą funkcją co kota w świecie (zbroje gładkie, zbroje Wojownika z klocków, zestawy Lasu). Moduł walki Karola jest bez zmian; broń i tarczę nadal zakłada on.
 - **Stan:** wdrożone w Studio na prośbę Pawła i sprawdzone w próbie Play 4.12 (zbroja idzie za kośćmi w klipach, walka kończy się bez błędów). Do potwierdzenia przez Karola — pytanie 167.
 - Uwaga agenta (D-114): **zgadzam się** — zdobyta zbroja ma być widać właśnie w walce, bo tam gracz patrzy na kota najdłużej; koszt to kilkanaście dodatkowych siatek na jednym aktorze.
+
+### D-229 Smoczy Rycerz Burzy ma skrzydła; części ruchome zbroi reagują na ruch kota
+✅ zatwierdzona · gra / ekwipunek · 2026-12-04 · źródło: Paweł na czacie z agentem 4.12 w nocy („1. skrzydełka zostają 2. machanie zależne od ruchu, niech ninja ma bardziej ten szal widoczny i niech też falują zgodnie z ruchem”) · zdecydował: Paweł 2026-12-04 · potwierdzenie Karola: czeka (D-043)
+Gra: bc
+- **Co ustalone:** zbroja Unique Smoczy Rycerz Burzy ma na plecach dwa skrzydła (dodatek do ikony z arkusza). Części ruchome zbroi Unique nie machają stale tak samo: gdy kot stoi, ruszają się lekko, gdy się porusza — mocniej i szybciej (skrzydła Smoka, szal i szarfa Ninja).
+- **Jak:** pole „ruch” siatki z wartościami dla biegu (`bieg_kat`, `bieg_okres`, `odchyl`), moduł gry `src/shared/StrojeKotaSiatki.luau` liczy udział biegu z prędkości kości. Opis w [[Dziennik zmian]] z 4.12 w nocy.
+- **Stan:** wdrożone w Studio 4.12 w nocy (nowe zasoby kirysu Smoka i kaptura Ninja), sprawdzone w próbie Play.
+- Uwaga agenta (D-114): **zgadzam się** — ruch zależny od biegu to tani „moment do klipu” dla Unique; koszt to ok. 2,4 tys. trójkątów skrzydeł i jedna pętla klienta, wyłączana na niskiej jakości grafiki.

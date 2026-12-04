@@ -1,5 +1,5 @@
 {
- "czas": "2026-12-04 20:09:14",
+ "czas": "2026-12-04 22:20:09",
  "punkty": {
   "Z1": {
    "ok": true,
@@ -172,6 +172,24 @@
     }
    }
   },
+  "Z3b": {
+   "ok": true,
+   "opis": "ruch zależny od biegu (największy kąt części, stopnie): smok: części 4, stoi 6, biegnie 13.6, po biegu 6; ninja: części 6, stoi 20.4, biegnie 53.6, po biegu 20.4",
+   "dane": {
+    "unique_smok": {
+     "czesci": 4,
+     "biegnie": 13.6,
+     "stoi": 6,
+     "poBiegu": 6
+    },
+    "unique_ninja": {
+     "czesci": 6,
+     "biegnie": 53.6,
+     "stoi": 20.4,
+     "poBiegu": 20.4
+    }
+   }
+  },
   "Z4": {
    "ok": true,
    "opis": "aktor ręczny: zbroja rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza,unique_smok_zbroja,#w (5 prz., 22 siatek, 6 ruchomych), broń ['BronStartowa_Weapon_Warrior_Kot'], ruch głowy w ataku 1 st, odchyłka hełmu 0 st, skorupy ukryte/wystają 10/0 ",
@@ -193,7 +211,7 @@
   },
   "Z5": {
    "ok": true,
-   "opis": "walka: aktor gracza w zbroi rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza,unique_smok_zbroja,#w (5 prz., 22 siatek, 6 ruchomych), broń None/mlot; fazy ['odtwarzanie', 'wynik'], wynik klienta przegrana, niezgodności 0/0, błędy obsługi 0",
+   "opis": "walka: aktor gracza w zbroi rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza,unique_smok_zbroja,#w (5 prz., 22 siatek, 6 ruchomych), broń None/mlot; fazy ['odtwarzanie', 'wynik'], wynik klienta wygrana, niezgodności 0/0, błędy obsługi 0",
    "dane": {
     "aktor": {
      "zbrojaWalki": "rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza,unique_smok_zbroja,#w",
@@ -204,10 +222,10 @@
     },
     "probnik": {
      "widoczne": 174,
-     "czas": 41.38615660008509,
+     "czas": 55.48520889994688,
      "rasaBryly": 153,
      "koniecFazy": true,
-     "szukanie": 0.011685300036333501,
+     "szukanie": 0.011534299934282899,
      "grupy": {
       "BronStartowa_Weapon_Warrior_Kot": {
        "spaw": [
@@ -217,10 +235,10 @@
       }
      },
      "stan": {
-      "zwyciezca": "wrog",
+      "zwyciezca": "gracz",
       "faza": "wynik",
-      "zdarzen": 21,
-      "pokonany": "gracz"
+      "zdarzen": 42,
+      "pokonany": "wrog"
      },
      "umiejetnosciGracza": [
       "ciecie"
@@ -228,39 +246,39 @@
      "klient": {
       "many": 0,
       "bledy": 0,
-      "wynik": "przegrana",
+      "wynik": "wygrana",
       "paski": 0
      },
-     "probek": 158,
+     "probek": 213,
      "fazy": [
       "odtwarzanie",
       "wynik"
      ],
      "model": "Workspace.LasPasGra.ScenaLokalna.wojownik_lokalny",
      "kosci": [
-      "LeftFoot",
+      "TailTip",
       "UpperTorso",
-      "RightHand",
-      "StaffPivot",
-      "RightUpperArm",
-      "RightLowerArm",
+      "Head",
       "LowerTorso",
       "RightEar",
-      "Head",
-      "Tail",
       "LeftUpperLeg",
+      "LeftLowerLeg",
+      "LeftFoot",
+      "RightFoot",
       "RightUpperLeg",
       "RightLowerLeg",
-      "TailTip",
-      "RightFoot",
+      "LeftHand",
       "LeftUpperArm",
       "LeftLowerArm",
-      "LeftHand",
       "LeftEar",
       "HatPivot",
-      "LeftLowerLeg"
+      "RightUpperArm",
+      "RightLowerArm",
+      "RightHand",
+      "StaffPivot",
+      "Tail"
      ],
-     "zagrane": "idle:2.00:1.00@7956.46,trafienie:0.67:1.15@7958.03,atak_mlot:0.80:1.00@7958.98,trafienie:0.67:0.90@7964.65,atak_mlot:0.80:1.00@7967.21,trafienie:0.67:0.90@7969.01,ciecie:1.00:1.00@7971.93,trafienie:0.67:1.15@7973.81,atak_mlot:0.80:1.00@7974.53,blok:0.80:1.00@7975.68,atak_mlot:0.80:1.00@7976.68,trafienie:0.67:0.90@7979.62,ciecie:1.00:1.00@7982.41,unik:0.93:1.20@7984.21,atak_mlot:0.80:1.00@7985.43,trafienie:0.67:1.15@7986.91,atak_mlot:0.80:1.00@7987.63,blok:0.80:1.00@7988.83,atak_mlot:0.80:1.00@7990.10,upadek:2.00:1.05@7994.69",
+     "zagrane": "idle:2.00:1.00@15822.74,trafienie:0.67:1.15@15824.34,atak_mlot:0.80:1.00@15824.99,unik:0.93:1.20@15826.07,atak_mlot:0.80:1.00@15827.04,trafienie:0.67:1.15@15828.53,atak_mlot:0.80:1.00@15829.23,trafienie:0.67:1.15@15831.04,ciecie:1.00:1.00@15832.44,blok:0.80:1.00@15834.04,atak_mlot:0.80:1.00@15835.04,blok:0.80:1.00@15836.24,atak_mlot:0.80:1.00@15837.19,trafienie:0.67:1.15@15838.93,atak_mlot:0.80:1.00@15839.88,trafienie:0.67:1.15@15844.57,ciecie:1.00:1.00@15846.11,trafienie:0.67:1.15@15847.89,atak_mlot:0.80:1.00@15848.59,unik:0.93:1.20@15849.73,atak_mlot:0.80:1.00@15850.66,trafienie:0.67:1.15@15852.69,ciecie:1.00:1.00@15854.11,trafienie:0.67:1.15@15856.01,atak_mlot:0.80:1.00@15856.69,trafienie:0.67:0.90@15859.51,atak_mlot:0.80:1.00@15862.05,trafienie:0.67:1.15@15863.84,ciecie:1.00:1.00@15864.74,blok:0.80:1.00@15866.55,atak_mlot:0.80:1.00@15867.74,trafienie:0.67:1.15@15869.26,atak_mlot:0.80:1.00@15869.91,blok:0.80:1.00@15871.05,atak_mlot:0.80:1.00@15872.05,blok:0.80:1.00@15873.24,ciecie:1.00:1.00@15874.55,wiwat:1.00:1.00@15878.32",
      "rasa": "Human"
     }
    }

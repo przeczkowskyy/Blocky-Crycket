@@ -60,7 +60,7 @@
    "puls": 0.8
   },
   "Skrzydlo_L": {
-   "ruch": "skrzydło macha ±11°, okres 1,7 s"
+   "ruch": "skrzydło macha zależnie od ruchu kota: stoi ±6° co 2,2 s, biegnie ±13° co 0,55 s, uniesione o 8°"
   },
   "Swiec_Zyly_L": {
    "neon": "5FD3FF",
@@ -69,7 +69,7 @@
    "ruch": "żyły idą ze skrzydłem"
   },
   "Skrzydlo_P": {
-   "ruch": "skrzydło macha ±11°, okres 1,7 s"
+   "ruch": "skrzydło macha zależnie od ruchu kota: stoi ±6° co 2,2 s, biegnie ±13° co 0,55 s, uniesione o 8°"
   },
   "Swiec_Zyly_P": {
    "neon": "5FD3FF",
