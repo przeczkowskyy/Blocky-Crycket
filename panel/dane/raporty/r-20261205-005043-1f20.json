@@ -1,0 +1,25 @@
+{
+ "id": "r-20261205-005043-1f20",
+ "tytul": "Zbroje krain: Bagno i Dżungla — 22 zestawy w grze",
+ "opis_md": "**Co to jest:** 22 nowe zestawy zbroi kota (110 części) dla krain Bagno i Dżungla — zwykłe i epickie, zrobione według arkuszy ikon Pawła. Polecenie Pawła z 4.12: „Muchomor popraw… każda kraina po kolei, dodawaj też do indeksu, potem push”.\n\n**Co jest w grze**\n- Bagno: 12 zestawów (4 na klasę, w tym 1 epicki na klasę).\n- Dżungla: 10 zestawów (Wojownik 3, Zwiadowca 3, Mag 4, w tym epicki Kapłan Słońca).\n- Każda część (hełm, klata, rękawice, pas, buty) to osobny model i osobna ikona w Roblox.\n- Okno Index → zakładka ITEMS: pod starą listą są zestawy zbroi klasy gracza, kraina po krainie. Klik w kafelek przymierza część na kocie (tylko u tego gracza, bez zapisu), drugi klik zdejmuje.\n\n**Czego nie ma**\n- Tych części nie da się jeszcze zdobyć w grze — to czeka na pytanie 166 (skąd gracz bierze zbroje gładkie).\n- Statystyki i ceny w katalogu to liczby robocze (propozycja).\n\n**Co widać na obrazach:** plansze z Blendera, po dwa ujęcia każdego zestawu na kocie. To nie są zrzuty z gry.\n\n**Na co spojrzeć**\n- Czy zestawy są czytelne i podobne do ikon. Kilka odbiega: gogle Łowcy Ważek są na pilotce, hełm Kłodokłapa ma pysk nad czołem zamiast całej czaszki, klapki Influencera wyszły jak zakryte pantofle, Tiara Słońca to pełny hełm-kopuła, włókno na szacie Kokosowego Szamana to małe stożki.\n- Pióra i liście: na klatach są płaskie, tęczowe płatki; przy pasach i rękawicach zostały stożki.\n\n**Niesprawdzone:** wygląd w grze okiem człowieka, telefon, drugi gracz, walka w nowych zestawach.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-05T00:50:43+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/UI/Okno Index i podpowiedź przedmiotu (propozycja).md",
+   "etykieta": "Okno Index"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg",
+  "zrzut_6.jpg"
+ ],
+ "pytanie": "Czy zestawy Bagna i Dżungli są czytelne i wystarczająco podobne do ikon?",
+ "gra": "bc"
+}

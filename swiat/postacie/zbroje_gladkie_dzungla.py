@@ -44,13 +44,15 @@ def wachlarz(S, tony, y0=1.02, dl=0.17, r=0.07, katy=(-70, -35, 0, 35, 70), r0=0
 
 
 def piora(S, K, tony, ys=(1.75, 1.55, 1.35, 1.15), xs=(0.3, 0.47, 0.63), dl=0.24, r=0.085, tyl=False):
-    """Rzędy piór (stożki w dół) po obu stronach kirysu: ton rzędu z listy `tony`."""
+    """Rzędy piór albo liści po obu stronach kirysu: płaskie, wydłużone płatki zachodzące na niższy rząd (dolne rzędy
+    kładzione pierwsze, żeby górne je przykrywały); ton rzędu z listy `tony`."""
     wyn = []
-    for i, y in enumerate(ys):
+    for i in reversed(range(len(ys))):
+        y = ys[i]
         for zn in (1, -1):
             for x in xs:
-                wyn.append(stozek(S, K.punkt(x * zn, y, 0.02, tyl), K.punkt(x * zn * 1.03, y - dl, 0.075, tyl), r,
-                                  tony[i % len(tony)], segm=5))
+                wyn.append(K.guz(S, x * zn, y - dl * 0.45, r * 1.55, tony[i % len(tony)], tyl=tyl, plaski=0.34,
+                                 skala=(0.66, 1.0 + dl * 1.6), segm=8, n=4, wys=0.012 * (len(ys) - i)))
     return wyn
 
 
@@ -311,8 +313,581 @@ def pirat():
     return PI.zestaw("Wojownik, Dżungla", [pirat_helm(), pirat_klata(), pirat_rekawice(), pirat_pas(), pirat_buty()])
 
 
+# =========================================================================== POSZUKIWACZ SKARBÓW (Zwiadowca, Dżungla)
+# Kapelusz safari z lupą przy rondzie, kamizelka z kieszeniami i zwojami map, rękawice bez palców, pas z kompasem
+# i latarką, buty trekkingowe.
+PPO = {"a": "C8A96E", "ad": "9C7E48", "aj": "E2C891", "b": "8A6238", "bd": "5E4022", "c": "3A2A14",
+       "n": "A8D8F0", "m": "B0B6BA", "md": "7A8286", "w": "E6D2A0", "wd": "BFA872",
+       "s": "9A6234", "sd": "6C4220", "sj": "BC8250",
+       "g": "3A3F3A", "gd": "262A26", "gj": "565C56", "p": "7A8A62", "y": "E0B84A", "yd": "B08A28",
+       "o": "9A8448", "od": "6E5C2E", "oj": "B8A266", "u": "F0A6B4"}
+PO = Zestaw("dzungla_poszukiwacz", "Poszukiwacz Skarbów", "zwiadowca", ARK_Z, PPO)
+
+
+def poszukiwacz_helm():
+    S = "Helm"
+    cz = kapelusz_plaski(S, "a", "aj", "ad", wstega="b", rondo=1.5, a=0.98, wys=3.84)
+    X, Z = -1.22, 0.62                                                        # lupa na sznurku przy rondzie
+    cz.append(loft(S, [(X, 3.18, Z), (X, 2.98, Z)], 0.015, 0.015, "bd", segm=5, kopula=0.5, bez_decymacji=True))
+    cz.append(kula(S, (X, 2.84, Z), 0.14, "m", skala=(1.0, 1.0, 0.3), segm=12, n=5, tony=[{"ny": [-1.0, -0.3], "ton": "md"}]))
+    cz.append(kula(S, (X, 2.84, Z + 0.02), 0.1, "n", skala=(1.0, 1.0, 0.35), segm=12, n=5))
+    return PO.rzecz("helm", "Kapelusz z Lupą przy Rondzie", "Magnifier Hat", (30, 35, 315, 300),
+                    {S: _s("Head", 3600)}, cz, uszy=PO.uszy, **HAT_KW)
+
+
+def poszukiwacz_klata():
+    S = "Klata"
+    K = SZ.Kirys(S, "a", "aj", rabek="ad", kolnierz="bd", n=3.5)
+    cz = [K.bryla()]
+    cz.append(K.zyla(S, [(0.0, 1.86), (0.0, 1.5), (0.0, 1.0)], "bd", s0=0.03, grub=0.016))
+    for x, y, r in ((-0.4, 1.62, 0.15), (0.4, 1.62, 0.15)):                   # kieszenie na piersi
+        cz.append(K.guz(S, x, y, r, "ad", plaski=0.3, segm=8, n=6))
+        cz.append(K.guz(S, x, y + r * 0.5, r * 0.75, "aj", plaski=0.3, segm=8, n=6, wys=0.02))
+    for x in (-0.52, -0.2, 0.2, 0.52):                                        # ładownice u dołu
+        cz.append(K.guz(S, x, 1.16, 0.13, "s", plaski=0.45, segm=8, n=6, tony=[{"ny": [0.2, 1.0], "ton": "sj"}]))
+    for x, y, dx in ((0.44, 1.66, 0.1), (0.32, 1.66, -0.04), (-0.56, 1.2, -0.1)):   # zwoje map
+        q = K.punkt(x, y, 0.07)
+        cz.append(loft(S, [q, (q[0] + dx, q[1] + 0.34, q[2] + 0.03)], 0.055, 0.055, "w", segm=8,
+                       konce=("plaski", "plaski"), tony=[{"t": [0.86, 1.0], "ton": "wd"}], bez_decymacji=True))
+    return PO.rzecz("klata", "Kamizelka z Kieszeniami na Mapy", "Map Pocket Vest", (340, 35, 620, 300),
+                    {S: _s("UpperTorso", 3600)}, cz, zakrywa=["UpperTorso"])
+
+
+def poszukiwacz_rekawice():
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "g", "gj", "gd", mankiet="gd", mankiet_cien="c")
+    cz.append(kula(S, SZ.na_dloni(0.02, 0.03, 0.0), 0.12, "p", skala=(1.0, 0.9, 0.3), segm=8, n=6))       # łata
+    for dx in (-0.16, 0.0, 0.16):
+        cz.append(kula(S, SZ.na_dloni(dx, -0.2, -0.03), 0.065, "u", segm=6, n=5))                         # palce
+    return PO.rzecz("rekawice", "Rękawice bez Palców", "Fingerless Gloves", (655, 80, 945, 275),
+                    {S: _s("LeftHand", 1200, para="x")}, cz, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def poszukiwacz_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "b", brzeg="bd")
+    cz = [P.bryla()] + P.klamra("m", "md")
+    q = P.punkt(-0.5, wys=0.1)                                                # kompas na łańcuszku
+    cz.append(loft(S, [(q[0], 0.7, q[2] - 0.04), (q[0], 0.56, q[2])], 0.015, 0.015, "md", segm=5, kopula=0.5,
+                   bez_decymacji=True))
+    cz.append(kula(S, (q[0], 0.44, q[2]), 0.13, "m", skala=(1.0, 1.0, 0.35), segm=12, n=5, tony=[{"ny": [-1.0, -0.3], "ton": "md"}]))
+    cz.append(kula(S, (q[0], 0.44, q[2] + 0.03), 0.095, "w", skala=(1.0, 1.0, 0.3), segm=12, n=5))
+    q = P.punkt(0.52, wys=0.1)                                                # latarka
+    cz.append(walec(S, (q[0], 0.4, q[2]), 0.05, 0.24, "y", tony=[{"ny": [-1.0, -0.3], "ton": "yd"}], segm=10))
+    cz.append(walec(S, (q[0], 0.33, q[2]), 0.075, 0.08, "m", segm=10))
+    return PO.rzecz("pas", "Pas z Kompasem i Latarką", "Compass and Flashlight Belt", (980, 70, 1260, 285),
+                    {S: _s("LowerTorso", 1800)}, cz, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def poszukiwacz_buty():
+    SG, SS = "But_Golen", "But_Stopa"
+    cz = SZ.cholewa(SG, "o", "oj", "c", mankiet="od")
+    for y in (0.22, 0.29, 0.36):                                              # sznurowadła
+        cz.append(loft(SG, [(BX - 0.11, y, 0.283), (BX, y + 0.02, 0.295), (BX + 0.11, y, 0.283)], 0.014, 0.014, "aj",
+                       segm=4, kopula=0.5, bez_decymacji=True))
+    cz += SZ.stopa(SS, "o", "oj", "c", rodzaj="but", podeszwa="bd")
+    return PO.rzecz("buty", "Buty Trekkingowe", "Hiking Boots", (1280, 55, 1565, 295),
+                    {SG: _s("LeftLowerLeg", 1100, para="x"), SS: _s("LeftFoot", 900, para="x")}, cz,
+                    zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def poszukiwacz():
+    return PO.zestaw("Zwiadowca, Dżungla", [poszukiwacz_helm(), poszukiwacz_klata(), poszukiwacz_rekawice(),
+                                            poszukiwacz_pas(), poszukiwacz_buty()])
+
+
+# =========================================================================== BANANOWY ŁUCZNIK (Zwiadowca, Dżungla)
+# Opaska z liści banana, kurtka z liści bananowca przewiązana sznurkiem, rękawice ze skórki banana, pleciony pas
+# z kiścią bananów, łapcie z łyka owinięte pnączem.
+PBA = {"l": "5AA83C", "ld": "3A7A28", "lj": "86CC5A", "t": "C8B060", "td": "9A8438", "c": "1E3A14",
+       "y": "F2D23A", "yd": "C8A61E", "yj": "FBE87A", "k": "6A5A2A",
+       "s": "A9834F", "sd": "775A30", "sj": "CBA670", "b": "7A5A38", "bd": "54391E", "bj": "9C7A52", "v": "6E9A3C",
+       "u": "F0A6B4"}
+BA = Zestaw("dzungla_banan", "Bananowy Łucznik", "zwiadowca", ARK_Z, PBA, uszy="l")
+
+
+def banan_helm():
+    S = "Helm"
+    cz = SZ.sklepienie(S, "l", "lj", rant="ld")
+    for i, kat in enumerate(range(0, 360, 30)):                               # wieniec liści
+        p, q = SZ.kopula_pkt(kat, 0.34, -0.02), SZ.kopula_pkt(kat + 12, 0.02, 0.15)
+        cz.append(stozek(S, p, q, 0.15, ("l", "lj", "ld")[i % 3], segm=6))
+    for kat in (40, 140, 90):
+        cz.append(stozek(S, SZ.kopula_pkt(kat, 0.5, -0.02), SZ.kopula_pkt(kat, 0.86, 0.26), 0.13, "lj", segm=6))
+    return BA.rzecz("helm", "Opaska z Liścia Banana", "Banana Leaf Headband", (55, 350, 285, 515),
+                    {S: _s("Head", 3600)}, cz, uszy=BA.uszy, **HAT_KW)
+
+
+def banan_klata():
+    S = "Klata"
+    K = SZ.Kirys(S, "l", "lj", rabek="ld", kolnierz="ld", n=3.5)
+    cz = [K.bryla()]
+    for tyl in (False, True):
+        cz += piora(S, K, ("l", "t", "lj", "t"), ys=(1.78, 1.52, 1.26), xs=(0.26, 0.52), dl=0.3, r=0.13, tyl=tyl)
+    cz.append(K.zyla(S, [(-0.5, 1.8), (-0.2, 1.56), (0.12, 1.3), (0.44, 1.06)], "s", s0=0.03, grub=0.022, wys=0.09))
+    cz.append(K.zyla(S, [(0.5, 1.8), (0.2, 1.56), (-0.12, 1.3), (-0.44, 1.06)], "sd", s0=0.03, grub=0.022, wys=0.085))
+    cz.append(kula(S, K.punkt(0.0, 1.44, 0.11), 0.06, "s", segm=6, n=5))
+    cz += fredzle(S, K, 0.98, "l", dl=0.22, r=0.12, jasny="t")
+    return BA.rzecz("klata", "Kurtka z Liści Bananowca", "Banana Leaf Jacket", (325, 320, 630, 590),
+                    {S: _s("UpperTorso", 3800)}, cz, zakrywa=["UpperTorso"])
+
+
+def banan_rekawice():
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "y", "yj", "yd", mankiet="yd", mankiet_cien="k", pasy=False)
+    cz += wachlarz(S, ("y", "yj", "y"), dl=0.2, r=0.09, katy=(-60, -20, 20, 60))
+    for dx in (-0.12, 0.12):
+        cz.append(loft(S, [SZ.na_dloni(dx, -0.18, 0.0), SZ.na_dloni(dx * 0.8, 0.12, 0.0)], 0.012, 0.022, "yd", segm=4,
+                       szer=(1, 0, 0), kopula=0.5, bez_decymacji=True))
+    return BA.rzecz("rekawice", "Rękawice ze Skórki Banana", "Banana Peel Gloves", (650, 345, 950, 580),
+                    {S: _s("LeftHand", 1200, para="x")}, cz, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def banan_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "s", brzeg="sd")
+    cz = [P.bryla(tony=[{"kat": [k, k + 9], "ton": "sd"} for k in range(0, 360, 20)])]
+    p = P.punkt(0.5, wys=0.08)                                                # kiść bananów
+    X, Z = p[0], p[2]
+    cz.append(kula(S, (X, 0.7, Z), 0.06, "k", segm=6, n=5))
+    for dx, dz in ((-0.14, 0.0), (-0.05, 0.07), (0.05, 0.08), (0.14, 0.02)):
+        cz.append(loft(S, [(X + dx * 0.3, 0.68, Z + dz * 0.4), (X + dx * 0.9, 0.52, Z + dz + 0.05),
+                           (X + dx * 1.15, 0.36, Z + dz + 0.02)], [0.04, 0.07, 0.035], [0.04, 0.07, 0.035], "y", segm=8,
+                       kopula=0.7, ile=5, tony=[{"t": [0.9, 1.0], "ton": "k"}, {"ny": [0.4, 1.0], "ton": "yj"}],
+                       bez_decymacji=True))
+    return BA.rzecz("pas", "Pas z Kiścią Bananów", "Banana Bunch Belt", (980, 360, 1265, 555),
+                    {S: _s("LowerTorso", 1800)}, cz, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def banan_buty():
+    SG, SS = "But_Golen", "But_Stopa"
+    cz = SZ.cholewa(SG, "b", "bj", "c")
+    cz[0].setdefault("tony", [])[0:0] = ([{"y": [y, y + 0.025], "ton": "v"} for y in (0.24, 0.33, 0.42)] +
+                                         [{"kat": [k, k + 6], "ton": "bd"} for k in range(10, 360, 40)])
+    cz += SZ.stopa(SS, "b", "bj", "c", rodzaj="but", podeszwa="bd")
+    for z in (0.24, 0.5):                                                     # pnącza przez stopę
+        cz.append(loft(SS, [(BX - 0.24, 0.2, z), (BX, 0.31, z + 0.02), (BX + 0.24, 0.2, z)], 0.025, 0.035, "v", segm=5,
+                       szer=(0, 0, 1), kopula=0.5, bez_decymacji=True))
+    return BA.rzecz("buty", "Łapcie z Łyka", "Bast Shoes", (1280, 340, 1565, 585),
+                    {SG: _s("LeftLowerLeg", 1000, para="x"), SS: _s("LeftFoot", 1000, para="x")}, cz,
+                    zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def banan():
+    return BA.zestaw("Zwiadowca, Dżungla", [banan_helm(), banan_klata(), banan_rekawice(), banan_pas(), banan_buty()])
+
+
+# =========================================================================== TĘCZOWA PAPUGA (Zwiadowca, Dżungla)
+# Kaptur-papuga z dziobem nad czołem i grzebieniem (twarz kota odsłonięta), pierzasta peleryna, pierzaste rękawice,
+# pas z wiszącymi piórami, buty w piórach z ptasią łapą.
+PPA = {"r": "E0402E", "rd": "B02A1E", "o": "F08A2E", "y": "F4C63A", "g": "4CB84A", "n": "3A9ADC", "f": "7A52C8",
+       "k": "F2B63A", "kd": "C88A1E", "w": "F6F2E8", "c": "1E1612",
+       "b": "7A4A28", "bd": "54301A", "m": "A9B0B4", "md": "767E82",
+       "t": "B88A4A", "td": "8A6230", "tj": "D6AC6A", "p": "F1E8D0", "u": "F0A6B4"}
+PA = Zestaw("dzungla_papuga", "Tęczowa Papuga", "zwiadowca", ARK_Z, PPA, uszy="r")
+
+
+def papuga_helm():
+    S = "Helm"
+    cz = SZ.kaptur(S, "r", "o", "c", rant="y", szpic=0.0)
+    cz[0]["tony"][0:0] = [{"y": [1.9, 2.22], "ton": "n"}, {"y": [2.22, 2.5], "ton": "g"}, {"y": [2.5, 2.74], "ton": "y"}]
+    cz.append(stozek(S, (0, 3.36, 0.8), (0, 3.08, 1.38), 0.27, "k", segm=10, tony=[{"t": [0.7, 1.0], "ton": "kd"}]))   # dziób
+    for zn in (1, -1):                                                        # oczy
+        cz.append(kula(S, (0.56 * zn, 3.5, 0.74), 0.2, "w", skala=(1.0, 1.0, 0.6), segm=12, n=6))
+        cz.append(kula(S, (0.58 * zn, 3.5, 0.84), 0.09, "c", skala=(1.0, 1.0, 0.5), segm=8, n=5))
+        cz.append(stozek(S, (0.5 * zn, 3.68, -0.2), (0.86 * zn, 4.06, -0.42), 0.12, "n", segm=6))        # boczne pióra
+    for z0, z1, h, ton in ((0.26, 0.12, 0.72, "r"), (0.02, -0.26, 0.66, "o"), (-0.24, -0.62, 0.5, "y")):   # grzebień
+        cz.append(stozek(S, (0, 3.66, z0), (0, 3.66 + h, z1), 0.16, ton, segm=6))
+    return PA.rzecz("helm", "Czapka z Grzebieniem Papugi", "Parrot Crest Cap", (45, 570, 280, 880),
+                    {S: _s("Head", 5000)}, cz, uszy=PA.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
+
+
+def papuga_klata():
+    S = "Klata"
+    K = SZ.Kirys(S, "r", "o", rabek="n", kolnierz="rd", n=3.5)
+    cz = [K.bryla()]
+    for tyl in (False, True):
+        cz += piora(S, K, ("r", "o", "y", "g", "n"), ys=(1.8, 1.62, 1.44, 1.26, 1.08), xs=(0.14, 0.32, 0.5, 0.66),
+                    dl=0.24, r=0.085, tyl=tyl)
+    cz += fredzle(S, K, 0.98, "n", dl=0.2, r=0.1, jasny="f")
+    return PA.rzecz("klata", "Pierzasta Peleryna", "Feathered Cape", (335, 615, 630, 870),
+                    {S: _s("UpperTorso", 4200)}, cz, zakrywa=["UpperTorso"])
+
+
+def papuga_rekawice():
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "g", "y", "n", mankiet="n", mankiet_cien="f", pasy=False)
+    cz.append(kula(S, SZ.na_dloni(0.0, 0.0, 0.0), 0.15, "y", skala=(1.0, 1.0, 0.3), segm=8, n=6))
+    cz.append(kula(S, SZ.na_dloni(0.0, 0.0, 0.03), 0.09, "r", skala=(1.0, 1.0, 0.3), segm=8, n=6))
+    cz += wachlarz(S, ("r", "o", "y", "g", "n"), dl=0.2, r=0.08)
+    return PA.rzecz("rekawice", "Pierzaste Rękawice", "Feathered Gloves", (670, 635, 935, 860),
+                    {S: _s("LeftHand", 1300, para="x")}, cz, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def papuga_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "b", brzeg="bd")
+    cz = [P.bryla()] + P.klamra("m", "md")
+    for i, x in enumerate((-0.64, -0.46, -0.28, 0.28, 0.46, 0.64)):           # wiszące pióra
+        q = P.punkt(x, wys=0.06)
+        ton = TECZA[i % len(TECZA)]
+        cz.append(kula(S, (q[0], 0.66, q[2]), 0.035, "y", segm=6, n=4))
+        cz.append(stozek(S, (q[0], 0.64, q[2]), (q[0] * 1.03, 0.34 + 0.04 * (i % 2), q[2] + 0.03), 0.06, ton, segm=5))
+    return PA.rzecz("pas", "Pas z Piórami", "Feather Belt", (965, 650, 1250, 860),
+                    {S: _s("LowerTorso", 1700)}, cz, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def papuga_buty():
+    SG, SS = "But_Golen", "But_Stopa"
+    cz = SZ.cholewa(SG, "r", "o", "c")
+    cz[0].setdefault("tony", [])[0:0] = [{"y": [0.34, 0.43], "ton": "o"}, {"y": [0.26, 0.34], "ton": "y"},
+                                         {"y": [0.2, 0.26], "ton": "g"}, {"y": [0.1, 0.2], "ton": "n"}]
+    for i, kat in enumerate(range(0, 360, 45)):                               # końcówki piór nad stopą
+        k = math.radians(kat)
+        q = (BX + 0.28 * math.cos(k), 0.24, 0.28 * math.sin(k))
+        cz.append(stozek(SG, q, (BX + 0.34 * math.cos(k), 0.13, 0.34 * math.sin(k)), 0.07, ("n", "f")[i % 2], segm=5))
+    cz += SZ.stopa(SS, "t", "tj", "c", rodzaj="lapa", podeszwa="td")
+    cz += SZ.pazury_stopy(SS, "p", "w")
+    return PA.rzecz("buty", "Buty z Pazurkami", "Clawed Boots", (1275, 635, 1570, 880),
+                    {SG: _s("LeftLowerLeg", 1200, para="x"), SS: _s("LeftFoot", 1300, para="x")}, cz,
+                    zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def papuga():
+    return PA.zestaw("Zwiadowca, Dżungla", [papuga_helm(), papuga_klata(), papuga_rekawice(), papuga_pas(),
+                                            papuga_buty()])
+
+
+# =========================================================================== INFLUENCER DŻUNGLI (Mag, Dżungla)
+# Panama z okularami na czole, hawajska koszula w gwiazdki, rękawiczki do ekranu, pas z powerbankiem, klapki
+# w gwiazdki.
+PIN = {"a": "C8A678", "ad": "9A7A4E", "aj": "E2C69C", "c": "2A1E12", "k": "22262C", "kj": "5A6470",
+       "o": "F09A3A", "od": "C87420", "oj": "FFBE6A", "y": "F6DC5A",
+       "t": "7CC8C8", "td": "52A0A0", "tj": "A6E4E0",
+       "b": "7A4A28", "bd": "54301A", "bj": "9A6638", "m": "A9B0B4", "md": "767E82", "n": "4A7AC0", "nd": "2E5490",
+       "f": "3E7AC8", "fd": "2A569A", "fj": "6AA0E4", "g": "5CC8B0", "u": "F0A6B4"}
+IN = Zestaw("dzungla_influencer", "Influencer Dżungli", "mag", ARK_M, PIN)
+
+
+def influencer_helm():
+    S = "Helm"
+    cz = kapelusz_plaski(S, "a", "aj", "ad", wstega="ad", rondo=1.42, a=0.98, wys=3.8)
+    for zn in (1, -1):                                                        # okulary na czole
+        cz.append(kula(S, (0.3 * zn, 3.54, 0.9), 0.21, "k", skala=(1.15, 0.78, 0.3), segm=10, n=6,
+                       tony=[{"ny": [0.35, 1.0], "ton": "kj"}]))
+        cz.append(loft(S, [(0.52 * zn, 3.56, 0.86), (0.9 * zn, 3.5, 0.3)], 0.022, 0.022, "k", segm=5, kopula=0.5,
+                       bez_decymacji=True))
+    cz.append(kula(S, (0.0, 3.56, 0.93), 0.05, "k", skala=(1.6, 0.7, 0.6), segm=6, n=4))
+    return IN.rzecz("helm", "Panama z Okularami na Czole", "Panama with Sunglasses", (55, 55, 275, 180),
+                    {S: _s("Head", 3600)}, cz, uszy=IN.uszy, **HAT_KW)
+
+
+def influencer_klata():
+    S, SRG = "Szata", "Rekaw_Gora"
+    K = SZ.Kirys(S, "o", "oj", rabek="od", kolnierz="oj", n=3.4)
+    cz = [K.bryla()]
+    cz.append(K.zyla(S, [(0.0, 1.84), (0.0, 1.5), (0.0, 1.0)], "od", s0=0.022, grub=0.014))
+    for y in (1.66, 1.42, 1.18):                                              # guziki
+        cz.append(kula(S, K.punkt(0.0, y, 0.035), 0.03, "oj", segm=6, n=4))
+    for tyl in (False, True):                                                 # gwiazdki
+        for x, y in ((-0.44, 1.68), (0.4, 1.56), (-0.3, 1.34), (0.5, 1.22), (-0.52, 1.1), (0.24, 1.76), (0.2, 1.08)):
+            cz.append(K.guz(S, x, y, 0.07, "y", tyl=tyl, plaski=0.3, segm=5, n=4))
+    cz += SZ.rekaw_gora(SRG, "o", "oj", "od")
+    return IN.rzecz("klata", "Hawajska Koszula w Gwiazdki", "Starry Hawaiian Shirt", (325, 20, 565, 215),
+                    {S: _s("UpperTorso", 3400), SRG: _s("LeftUpperArm", 600, para="x")}, cz, **SZATA_KW)
+
+
+def influencer_rekawice():
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "t", "tj", "td", mankiet="td", mankiet_cien="c", pasy=False)
+    for dx in (-0.16, 0.0, 0.16):                                             # opuszki do ekranu
+        cz.append(kula(S, SZ.na_dloni(dx, -0.19, -0.03), 0.06, "tj", segm=6, n=5))
+    return IN.rzecz("rekawice", "Rękawiczki do Ekranu", "Touchscreen Gloves", (615, 50, 820, 185),
+                    {S: _s("LeftHand", 1100, para="x")}, cz, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def influencer_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "b", brzeg="bd")
+    cz = [P.bryla()] + P.klamra("m", "md")
+    q = P.punkt(0.55, wys=0.1)                                                # powerbank na kółku
+    cz.append(loft(S, [(q[0], 0.72, q[2] - 0.04), (q[0], 0.64, q[2])], 0.015, 0.015, "m", segm=5, kopula=0.5,
+                   bez_decymacji=True))
+    cz.append(kula(S, (q[0], 0.5, q[2]), 0.17, "n", skala=(0.72, 1.0, 0.36), segm=8, n=8, tony=[{"ny": [-1.0, -0.3], "ton": "nd"}]))
+    cz.append(kula(S, (q[0], 0.5, q[2] + 0.055), 0.04, "y", skala=(0.7, 1.4, 0.4), segm=6, n=4))
+    q = P.punkt(-0.55, wys=0.08)                                              # kieszonka
+    cz.append(kula(S, (q[0], 0.7, q[2]), 0.14, "b", skala=(0.9, 1.0, 0.6), segm=8, n=6, tony=[{"ny": [0.2, 1.0], "ton": "bj"}]))
+    return IN.rzecz("pas", "Pas z Powerbankiem", "Power Bank Belt", (870, 65, 1080, 165),
+                    {S: _s("LowerTorso", 1700)}, cz, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def influencer_buty():
+    SS = "But_Stopa"
+    cz = SZ.stopa(SS, "f", "fj", "c", rodzaj="but", podeszwa="fd")
+    for zn in (1, -1):                                                        # paski klapka
+        cz.append(loft(SS, [(BX, 0.3, 0.62), (BX + 0.14 * zn, 0.3, 0.4), (BX + 0.25 * zn, 0.2, 0.18)], 0.03, 0.04, "g",
+                       segm=5, kopula=0.5, ile=5, bez_decymacji=True))
+    for dx, z in ((-0.1, 0.26), (0.08, 0.02), (0.0, 0.5)):
+        cz.append(kula(SS, (BX + dx, 0.3, z), 0.05, "y", skala=(1.0, 0.4, 1.0), segm=5, n=4))             # gwiazdki
+    return IN.rzecz("buty", "Klapki w Gwiazdki", "Starry Flip-Flops", (1130, 65, 1345, 190),
+                    {SS: _s("LeftFoot", 1100, para="x")}, cz, zakrywa=STOPY_ZAKRYWA, glowna=SS)
+
+
+def influencer():
+    return IN.zestaw("Mag, Dżungla", [influencer_helm(), influencer_klata(), influencer_rekawice(), influencer_pas(),
+                                      influencer_buty()])
+
+
+# =========================================================================== KOKOSOWY SZAMAN (Mag, Dżungla)
+# Czapka z połówki kokosa, szata z włókna kokosa przewiązana sznurem, rękawice z łupin, pas z kokosowymi miseczkami,
+# sandały z kory.
+PKS = {"k": "6E4A2A", "kd": "4A301A", "kj": "8E6840", "c": "2A1A0C",
+       "w": "A87A48", "wd": "7E5A30", "wj": "C89A64", "s": "B89A62", "sd": "8A7040",
+       "i": "E8DCC0", "id": "C4B490", "b": "6A4A2C", "bd": "48301A", "bj": "8A6844", "u": "F0A6B4"}
+KS = Zestaw("dzungla_kokos", "Kokosowy Szaman", "mag", ARK_M, PKS, uszy="k")
+
+
+def kokos_helm():
+    S = "Helm"
+    cz = SZ.sklepienie(S, "k", "kj", rant="kd")
+    for kat, t in ((255, 0.62), (285, 0.62), (270, 0.8)):                     # trzy oczka kokosa
+        cz.append(kula(S, SZ.kopula_pkt(kat, t, -0.01), 0.07, "kd", skala=(1.0, 0.6, 1.0), segm=8, n=4))
+    for i, kat in enumerate(range(8, 360, 24)):                               # włókna przy brzegu
+        cz.append(stozek(S, SZ.kopula_pkt(kat, 0.14, -0.02), SZ.kopula_pkt(kat + 5, 0.0, 0.08), 0.06, ("w", "wd")[i % 2], segm=4))
+    return KS.rzecz("helm", "Czapka z Połówki Kokosa", "Coconut Half Cap", (82, 203, 252, 312),
+                    {S: _s("Head", 3400)}, cz, uszy=KS.uszy, **HAT_KW)
+
+
+def kokos_klata():
+    S = "Szata"
+    K = SZ.Kirys(S, "w", "wj", rabek="wd", kolnierz="wd", n=3.2,
+                 tony=[{"y": [y, y + 0.022], "ton": "wd"} for y in (1.1, 1.34, 1.52, 1.7)])
+    cz = [K.bryla()]
+    cz.append(K.zyla(S, [(0.3, 1.86), (0.1, 1.6), (-0.16, 1.3)], "wd", s0=0.03, grub=0.018))             # zakładka szaty
+    for tyl in (False, True):                                                 # sznur w pasie
+        cz.append(K.zyla(S, [(-0.72, 1.2), (-0.3, 1.2), (0.3, 1.2), (0.72, 1.2)], "s", s0=0.045, grub=0.03, tyl=tyl))
+    cz.append(kula(S, K.punkt(0.1, 1.2, 0.05), 0.07, "sd", segm=6, n=5))
+    for x, y in ((-0.5, 1.6), (0.46, 1.44), (-0.3, 1.02), (0.5, 1.02), (0.1, 1.76)):                      # kosmyki
+        cz.append(stozek(S, K.punkt(x, y, 0.0), K.punkt(x * 1.04, y - 0.16, 0.07), 0.07, "wj", segm=4))
+    cz += szata_dodatki("w", "wj", rant="wd", spod="c", pas_przod="wd")
+    return KS.rzecz("klata", "Szata z Włókna Kokosa", "Coconut Fiber Robe", (350, 212, 540, 359), szata_siatki(), cz,
+                    **SZATA_KW)
+
+
+def kokos_rekawice():
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "w", "wj", "wd", mankiet="wd", mankiet_cien="c")
+    cz += wachlarz(S, ("w", "wd", "wj"), dl=0.14, r=0.08)
+    cz += wachlarz(S, ("wd", "w", "wj"), y0=0.92, dl=0.1, r=0.07, katy=(-50, -15, 20, 55), r0=0.31)
+    return KS.rzecz("rekawice", "Rękawice z Łupin", "Coconut Husk Gloves", (610, 205, 815, 340),
+                    {S: _s("LeftHand", 1300, para="x")}, cz, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def kokos_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "b", brzeg="bd")
+    cz = [P.bryla()]
+    for x in (-0.42, 0.0, 0.42):                                              # kokosowe miseczki
+        q = P.punkt(x, wys=0.04)
+        cz.append(kula(S, q, 0.18, "k", skala=(1.0, 0.82, 0.5), segm=12, n=6, tony=[{"ny": [-1.0, -0.2], "ton": "kd"}]))
+        cz.append(kula(S, (q[0] * 1.04, q[1] + 0.01, q[2] + 0.06), 0.125, "i", skala=(1.0, 0.8, 0.35), segm=12, n=5,
+                       tony=[{"ny": [-1.0, -0.1], "ton": "id"}]))
+    return KS.rzecz("pas", "Pas z Kokosowymi Miseczkami", "Coconut Bowl Belt", (870, 215, 1080, 315),
+                    {S: _s("LowerTorso", 1700)}, cz, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def kokos_buty():
+    SS = "But_Stopa"
+    cz = SZ.stopa(SS, "b", "bj", "c", rodzaj="but", podeszwa="bd")
+    cz[0].setdefault("tony", [])[0:0] = [{"kat": [k, k + 8], "ton": "bd"} for k in range(0, 360, 36)]     # słoje kory
+    for z in (0.2, 0.46):
+        cz.append(loft(SS, [(BX - 0.24, 0.2, z), (BX, 0.31, z + 0.02), (BX + 0.24, 0.2, z)], 0.03, 0.07, "bd", segm=5,
+                       szer=(0, 0, 1), kopula=0.5, bez_decymacji=True))
+    return KS.rzecz("buty", "Sandały z Kory", "Bark Sandals", (1125, 225, 1345, 325),
+                    {SS: _s("LeftFoot", 1100, para="x")}, cz, zakrywa=STOPY_ZAKRYWA, glowna=SS)
+
+
+def kokos():
+    return KS.zestaw("Mag, Dżungla", [kokos_helm(), kokos_klata(), kokos_rekawice(), kokos_pas(), kokos_buty()])
+
+
+# =========================================================================== PAPUZI WRÓŻBITA (Mag, Dżungla)
+# Biały turban z czerwonym klejnotem i papuzimi piórami, pierzasta szata, rękawice z kolorowych piór, pas
+# z dzwoneczkami, pantofle z piórami.
+PWR = {"w": "F1ECE0", "wd": "CDC6B4", "wj": "FFFFFF", "z": "D9A93A", "zj": "F2CE6A", "zd": "A87A1E",
+       "r": "D8392E", "o": "F08A2E", "y": "F4C63A", "g": "4CB84A", "n": "3A9ADC", "f": "7A52C8",
+       "b": "5A3A22", "bd": "3E2614", "bj": "7A5434", "c": "1E1612", "s": "7A4A28", "sd": "54301A",
+       "t": "B88A5A", "td": "8A6238", "tj": "D4AA78", "u": "F0A6B4"}
+WR = Zestaw("dzungla_wrozbita", "Papuzi Wróżbita", "mag", ARK_M, PWR, uszy="w")
+
+
+def wrozbita_helm():
+    S = "Helm"
+    cz = SZ.sklepienie(S, "w", "wj", rant="wd")
+    cz.append(kula(S, (0, 3.32, -0.02), 1.0, "w", skala=(1.25, 0.25, 1.13), rot=(0, 0, 9), segm=24, n=7,
+                   tony=[{"ny": [-1.0, -0.3], "ton": "wd"}, {"ny": [0.5, 1.0], "ton": "wj"}]))            # zwoje turbanu
+    cz.append(kula(S, (0, 3.52, -0.02), 1.0, "w", skala=(1.12, 0.22, 1.02), rot=(0, 0, -10), segm=24, n=7,
+                   tony=[{"ny": [-1.0, -0.3], "ton": "wd"}, {"ny": [0.5, 1.0], "ton": "wj"}]))
+    q = (0.0, 3.4, 1.12)                                                      # klejnot w złotej oprawie
+    cz.append(kula(S, q, 0.15, "z", skala=(0.85, 1.1, 0.4), segm=10, n=5, tony=[{"ny": [0.4, 1.0], "ton": "zj"}]))
+    cz.append(kula(S, (q[0], q[1], q[2] + 0.04), 0.09, "r", skala=(0.85, 1.1, 0.5), segm=8, n=5))
+    for dx, h, ton in ((0.0, 0.95, "n"), (0.26, 0.8, "r"), (-0.26, 0.8, "y"), (0.46, 0.56, "g"), (-0.46, 0.56, "o")):   # pióra
+        cz.append(stozek(S, (dx * 0.3, 3.56, 0.84), (dx, 3.6 + h, 0.66), 0.13, ton, segm=6))
+    return WR.rzecz("helm", "Turban z Piórami Papugi", "Parrot Feather Turban", (80, 313, 250, 503),
+                    {S: _s("Head", 4200)}, cz, uszy=WR.uszy, **HAT_KW)
+
+
+def wrozbita_klata():
+    S = "Szata"
+    K = SZ.Kirys(S, "b", "bj", rabek="bd", kolnierz="bd", n=3.2)
+    cz = [K.bryla()]
+    cz += piora(S, K, ("r", "o", "y", "g", "n"), ys=(1.8, 1.62, 1.44, 1.26, 1.08), xs=(0.3, 0.47, 0.63))
+    cz += piora(S, K, ("f", "n", "g", "y", "o"), ys=(1.8, 1.62, 1.44, 1.26, 1.08), xs=(0.12, 0.3, 0.47, 0.63), tyl=True)
+    cz += szata_dodatki("b", "bj", rant="f", spod="c", pas_przod="bd")
+    return WR.rzecz("klata", "Pierzasta Szata", "Feathered Robe", (345, 361, 548, 527), szata_siatki(3600), cz,
+                    **SZATA_KW)
+
+
+def wrozbita_rekawice():
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "b", "bj", "bd", mankiet="bd", mankiet_cien="c")
+    cz += wachlarz(S, ("y", "o", "r", "o", "y"), dl=0.2, r=0.08)
+    cz += wachlarz(S, ("g", "n", "f", "n"), y0=0.94, dl=0.13, r=0.07, katy=(-52, -17, 17, 52), r0=0.31)
+    return WR.rzecz("rekawice", "Rękawice z Kolorowych Piór", "Colorful Feather Gloves", (610, 370, 815, 505),
+                    {S: _s("LeftHand", 1300, para="x")}, cz, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def wrozbita_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "s", brzeg="sd")
+    cz = [P.bryla()]
+    for x in (-0.6, -0.36, -0.12, 0.12, 0.36, 0.6):                           # dzwoneczki
+        q = P.punkt(x, wys=0.14)
+        cz.append(loft(S, [(q[0], 0.7, q[2] - 0.08), (q[0], 0.6, q[2])], 0.014, 0.014, "zd", segm=4, kopula=0.5,
+                       bez_decymacji=True))
+        cz.append(kula(S, (q[0], 0.54, q[2]), 0.075, "z", segm=8, n=5, tony=[{"ny": [0.3, 1.0], "ton": "zj"}]))
+        cz.append(kula(S, (q[0], 0.47, q[2]), 0.025, "zd", segm=5, n=4))
+    return WR.rzecz("pas", "Pas z Dzwoneczkami", "Bell Belt", (855, 360, 1095, 480),
+                    {S: _s("LowerTorso", 1800)}, cz, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def wrozbita_buty():
+    SS = "But_Stopa"
+    cz = SZ.stopa(SS, "t", "tj", "c", rodzaj="but", podeszwa="td")
+    for dx, h, ton in ((0.0, 0.34, "n"), (0.12, 0.28, "r"), (-0.12, 0.28, "y")):                          # pióra
+        cz.append(stozek(SS, (BX + dx * 0.4, 0.28, 0.46), (BX + dx, 0.3 + h, 0.3), 0.07, ton, segm=5))
+    return WR.rzecz("buty", "Pantofle z Piórami", "Feathered Slippers", (1125, 380, 1345, 495),
+                    {SS: _s("LeftFoot", 1100, para="x")}, cz, zakrywa=STOPY_ZAKRYWA, glowna=SS)
+
+
+def wrozbita():
+    return WR.zestaw("Mag, Dżungla", [wrozbita_helm(), wrozbita_klata(), wrozbita_rekawice(), wrozbita_pas(),
+                                      wrozbita_buty()])
+
+
+# =========================================================================== KAPŁAN SŁOŃCA (Mag, Dżungla, epicki)
+# Złota tiara z tarczą słońca i jadeitem, złota szata z zieloną lamówką i medalionem słońca, rękawice ze złotymi
+# pierścieniami, szarfa z jadeitowym krążkiem, sandały z jadeitem.
+PKP = {"z": "E0B03A", "zd": "B08420", "zj": "F8DC6E", "c": "4A3208", "j": "3CAA6A", "jd": "247A46", "jj": "7CD89A",
+       "a": "D8B848", "ad": "B0922E", "aj": "F0D878", "w": "F0E6C0",
+       "o": "D8703A", "od": "A84E22", "oj": "F09A5E", "u": "F0A6B4"}
+KP = Zestaw("dzungla_kaplan_slonca", "Kapłan Słońca", "mag", ARK_M, PKP, rzadkosc="epicki", uszy="z")
+
+
+def _slonce(S, p, r, ile=8, dl=None, ton="z", jasny="zj"):
+    """Tarcza słońca w płaszczyźnie XY z promieniami."""
+    dl = dl or r * 0.75
+    wyn = [kula(S, p, r, jasny, skala=(1.0, 1.0, 0.45), segm=12, n=6, tony=[{"ny": [-1.0, -0.2], "ton": ton}])]
+    for i in range(ile):
+        k = 2.0 * math.pi * i / ile + 0.3
+        c, s_ = math.cos(k), math.sin(k)
+        wyn.append(stozek(S, (p[0] + r * 0.8 * c, p[1] + r * 0.8 * s_, p[2]),
+                          (p[0] + (r + dl) * c, p[1] + (r + dl) * s_, p[2]), r * 0.3, ton, segm=4))
+    return wyn
+
+
+def kaplan_slonca_helm():
+    S = "Helm"
+    cz = SZ.sklepienie(S, "z", "zj", rant="zd")
+    cz.append(SZ.opaska(S, "zd", y=3.2, pol=0.11))
+    for x, r in ((0.0, 0.1), (0.44, 0.075), (-0.44, 0.075)):                  # jadeit na obręczy
+        cz.append(kula(S, SZ.czolo_pkt(x, 3.22, 0.05), r, "j", skala=(1.0, 1.0, 0.5), segm=8, n=5,
+                       tony=[{"ny": [0.3, 1.0], "ton": "jj"}]))
+    for kat in (0, 180, 60, 120):                                             # zęby korony z boków i z tyłu
+        cz.append(stozek(S, SZ.kopula_pkt(kat, 0.2, 0.0), SZ.kopula_pkt(kat, 0.62, 0.2), 0.12, "z", segm=5))
+    cz += _slonce(S, (0.0, 3.92, 0.5), 0.26)
+    return KP.rzecz("helm", "Tiara Słońca", "Sun Tiara", (80, 515, 250, 730),
+                    {S: _s("Head", 4200)}, cz, uszy=KP.uszy, **HAT_KW)
+
+
+def kaplan_slonca_klata():
+    S = "Szata"
+    K = SZ.Kirys(S, "a", "aj", rabek="j", kolnierz="z", n=3.2)
+    cz = [K.bryla()]
+    cz.append(K.zyla(S, [(0.0, 1.84), (0.0, 1.5), (0.0, 1.0)], "w", s0=0.16, grub=0.014))                # jasny środek
+    for zn in (1, -1):                                                        # zielona lamówka
+        cz.append(K.zyla(S, [(0.2 * zn, 1.84), (0.18 * zn, 1.5), (0.17 * zn, 1.0)], "j", s0=0.035, grub=0.022))
+    q = K.punkt(0.0, 1.66, 0.06)                                              # medalion słońca
+    cz += _slonce(S, q, 0.12, ile=8)
+    for x, y in ((-0.5, 1.5), (0.5, 1.5), (-0.5, 1.16), (0.5, 1.16)):
+        cz.append(K.guz(S, x, y, 0.06, "j", plaski=0.4, segm=4, n=4))
+    cz += szata_dodatki("a", "aj", rant="j", spod="c", pas_przod="j")
+    return KP.rzecz("klata", "Szata Kapłana Słońca", "Sun Priest Robe", (325, 529, 570, 750), szata_siatki(3200), cz,
+                    **SZATA_KW)
+
+
+def kaplan_slonca_rekawice():
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "z", "zj", "zd", mankiet="j", mankiet_cien="jd", pasy=False)
+    for dx in (-0.14, 0.02, 0.17):                                            # pierścienie z jadeitem
+        cz.append(kula(S, SZ.na_dloni(dx, -0.16, -0.01), 0.05, "j", skala=(1.0, 1.0, 0.5), segm=6, n=5))
+    cz.append(kula(S, SZ.na_dloni(0.0, 0.05, 0.0), 0.08, "j", skala=(1.0, 1.0, 0.4), segm=8, n=5,
+                   tony=[{"ny": [0.3, 1.0], "ton": "jj"}]))
+    return KP.rzecz("rekawice", "Rękawice ze Złotymi Pierścieniami", "Gold Ring Gloves", (615, 570, 820, 715),
+                    {S: _s("LeftHand", 1200, para="x")}, cz, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def kaplan_slonca_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "o", brzeg="od")
+    cz = [P.bryla()]
+    q = P.przod(0.04)                                                         # jadeitowy krążek
+    cz.append(kula(S, q, 0.19, "j", skala=(1.0, 1.0, 0.32), segm=14, n=6, tony=[{"ny": [0.35, 1.0], "ton": "jj"}]))
+    cz.append(kula(S, (q[0], q[1], q[2] + 0.045), 0.07, "jd", skala=(1.0, 1.0, 0.4), segm=10, n=4))
+    for dx, dl, ton in ((-0.34, 0.36, "o"), (-0.24, 0.28, "od")):             # końce szarfy
+        p = P.punkt(dx, wys=0.05)
+        cz.append(loft(S, [(p[0], 0.72, p[2]), (p[0] - 0.02, 0.72 - dl * 0.5, p[2] + 0.04), (p[0] - 0.03, 0.72 - dl, p[2] + 0.03)],
+                       [0.07, 0.085, 0.09], [0.03, 0.03, 0.03], ton, segm=6, szer=(1, 0, 0), kopula=0.4, ile=5,
+                       bez_decymacji=True))
+    return KP.rzecz("pas", "Szarfa z Jadeitem", "Jade Sash", (870, 590, 1075, 740),
+                    {S: _s("LowerTorso", 1700)}, cz, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def kaplan_slonca_buty():
+    SG, SS = "But_Golen", "But_Stopa"
+    cz = SZ.cholewa(SG, "z", "zj", "c", mankiet="zd")
+    for dx, dz in ((0.0, 0.29), (0.2, 0.2), (-0.2, 0.2)):                     # jadeit na cholewie
+        cz.append(kula(SG, (BX + dx, 0.45, dz), 0.05, "j", segm=6, n=4))
+    cz.append(kula(SG, (BX, 0.28, 0.288), 0.07, "j", skala=(1.0, 1.0, 0.4), segm=8, n=5, tony=[{"ny": [0.3, 1.0], "ton": "jj"}]))
+    cz += SZ.stopa(SS, "z", "zj", "c", rodzaj="but", podeszwa="zd")
+    cz.append(loft(SS, [(BX - 0.24, 0.2, 0.36), (BX, 0.31, 0.38), (BX + 0.24, 0.2, 0.36)], 0.03, 0.06, "zd", segm=5,
+                   szer=(0, 0, 1), kopula=0.5, bez_decymacji=True))
+    cz.append(kula(SS, (BX, 0.32, 0.38), 0.05, "j", segm=6, n=4))
+    return KP.rzecz("buty", "Sandały z Jadeitem", "Jade Sandals", (1120, 565, 1355, 730),
+                    {SG: _s("LeftLowerLeg", 1100, para="x"), SS: _s("LeftFoot", 1000, para="x")}, cz,
+                    zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def kaplan_slonca():
+    return KP.zestaw("Mag, Dżungla", [kaplan_slonca_helm(), kaplan_slonca_klata(), kaplan_slonca_rekawice(),
+                                      kaplan_slonca_pas(), kaplan_slonca_buty()])
+
+
 # --- koniec zestawów ---
-DZUNGLA = {"dzungla_turysta": turysta, "dzungla_ananas": ananas, "dzungla_pirat": pirat}
+DZUNGLA = {"dzungla_turysta": turysta, "dzungla_ananas": ananas, "dzungla_pirat": pirat,
+           "dzungla_poszukiwacz": poszukiwacz, "dzungla_banan": banan, "dzungla_papuga": papuga,
+           "dzungla_influencer": influencer, "dzungla_kokos": kokos, "dzungla_wrozbita": wrozbita,
+           "dzungla_kaplan_slonca": kaplan_slonca}
 
 
 def zarejestruj(zg=None):

@@ -1,32 +1,42 @@
 {
- "czas": "2026-12-04 23:58:22",
+ "czas": "2026-12-05 00:48:31",
  "punkty": {
   "Z1": {
    "ok": true,
-   "opis": "kontener True, wzorów 105, zestawów 21, moduł ładuje się: True ",
+   "opis": "kontener True, wzorów 155, zestawów 31, moduł ładuje się: True ",
    "dane": {
-    "wzory": 105,
+    "wzory": 155,
     "zestawy": {
      "Zestaw_bagno_klodoklap_zbroja": "bagno_klodoklap_helm,bagno_klodoklap_klata,bagno_klodoklap_rekawice,bagno_klodoklap_pas,bagno_klodoklap_buty",
      "Zestaw_bagno_bulgotnik_zbroja": "bagno_bulgotnik_helm,bagno_bulgotnik_klata,bagno_bulgotnik_rekawice,bagno_bulgotnik_pas,bagno_bulgotnik_buty",
-     "Zestaw_unique_smok_zbroja": "unique_smok_helm,unique_smok_klata,unique_smok_rekawice,unique_smok_pas,unique_smok_buty",
+     "Zestaw_dzungla_poszukiwacz_zbroja": "dzungla_poszukiwacz_helm,dzungla_poszukiwacz_klata,dzungla_poszukiwacz_rekawice,dzungla_poszukiwacz_pas,dzungla_poszukiwacz_buty",
+     "Zestaw_bagno_muchomor_zbroja": "bagno_muchomor_helm,bagno_muchomor_klata,bagno_muchomor_rekawice,bagno_muchomor_pas,bagno_muchomor_buty",
      "Zestaw_unique_ninja_zbroja": "unique_ninja_helm,unique_ninja_klata,unique_ninja_rekawice,unique_ninja_pas,unique_ninja_buty",
      "Zestaw_legenda_pancernik_zbroja": "legenda_pancernik_helm,legenda_pancernik_klata,legenda_pancernik_rekawice,legenda_pancernik_pas,legenda_pancernik_buty",
+     "Zestaw_bagno_szperacz_zbroja": "bagno_szperacz_helm,bagno_szperacz_klata,bagno_szperacz_rekawice,bagno_szperacz_pas,bagno_szperacz_buty",
+     "Zestaw_unique_arcykot_zbroja": "unique_arcykot_helm,unique_arcykot_klata,unique_arcykot_rekawice,unique_arcykot_pas,unique_arcykot_buty",
+     "Zestaw_bagno_swietlikarz_zbroja": "bagno_swietlikarz_helm,bagno_swietlikarz_klata,bagno_swietlikarz_rekawice,bagno_swietlikarz_pas,bagno_swietlikarz_buty",
      "Zestaw_bagno_flisak_zbroja": "bagno_flisak_helm,bagno_flisak_klata,bagno_flisak_rekawice,bagno_flisak_pas,bagno_flisak_buty",
+     "Zestaw_dzungla_ananas_zbroja": "dzungla_ananas_helm,dzungla_ananas_klata,dzungla_ananas_rekawice,dzungla_ananas_pas,dzungla_ananas_buty",
      "Zestaw_legenda_arcydruid_zbroja": "legenda_arcydruid_helm,legenda_arcydruid_klata,legenda_arcydruid_rekawice,legenda_arcydruid_pas,legenda_arcydruid_buty",
      "Zestaw_bagno_rechotek_zbroja": "bagno_rechotek_helm,bagno_rechotek_klata,bagno_rechotek_rekawice,bagno_rechotek_pas,bagno_rechotek_buty",
+     "Zestaw_dzungla_kaplan_slonca_zbroja": "dzungla_kaplan_slonca_helm,dzungla_kaplan_slonca_klata,dzungla_kaplan_slonca_rekawice,dzungla_kaplan_slonca_pas,dzungla_kaplan_slonca_buty",
      "Zestaw_bagno_komarnik_zbroja": "bagno_komarnik_helm,bagno_komarnik_klata,bagno_komarnik_rekawice,bagno_komarnik_pas,bagno_komarnik_buty",
+     "Zestaw_dzungla_papuga_zbroja": "dzungla_papuga_helm,dzungla_papuga_klata,dzungla_papuga_rekawice,dzungla_papuga_pas,dzungla_papuga_buty",
+     "Zestaw_bagno_zarodnikarz_zbroja": "bagno_zarodnikarz_helm,bagno_zarodnikarz_klata,bagno_zarodnikarz_rekawice,bagno_zarodnikarz_pas,bagno_zarodnikarz_buty",
+     "Zestaw_dzungla_wrozbita_zbroja": "dzungla_wrozbita_helm,dzungla_wrozbita_klata,dzungla_wrozbita_rekawice,dzungla_wrozbita_pas,dzungla_wrozbita_buty",
+     "Zestaw_dzungla_influencer_zbroja": "dzungla_influencer_helm,dzungla_influencer_klata,dzungla_influencer_rekawice,dzungla_influencer_pas,dzungla_influencer_buty",
      "Zestaw_legenda_lowca_ognikow_zbroja": "legenda_lowca_ognikow_helm,legenda_lowca_ognikow_klata,legenda_lowca_ognikow_rekawice,legenda_lowca_ognikow_pas,legenda_lowca_ognikow_buty",
      "Zestaw_legenda_krol_topieli_zbroja": "legenda_krol_topieli_helm,legenda_krol_topieli_klata,legenda_krol_topieli_rekawice,legenda_krol_topieli_pas,legenda_krol_topieli_buty",
      "Zestaw_legenda_jaguar_zbroja": "legenda_jaguar_helm,legenda_jaguar_klata,legenda_jaguar_rekawice,legenda_jaguar_pas,legenda_jaguar_buty",
-     "Zestaw_bagno_szperacz_zbroja": "bagno_szperacz_helm,bagno_szperacz_klata,bagno_szperacz_rekawice,bagno_szperacz_pas,bagno_szperacz_buty",
-     "Zestaw_bagno_lowca_wazek_zbroja": "bagno_lowca_wazek_helm,bagno_lowca_wazek_klata,bagno_lowca_wazek_rekawice,bagno_lowca_wazek_pas,bagno_lowca_wazek_buty",
-     "Zestaw_bagno_swietlikarz_zbroja": "bagno_swietlikarz_helm,bagno_swietlikarz_klata,bagno_swietlikarz_rekawice,bagno_swietlikarz_pas,bagno_swietlikarz_buty",
      "Zestaw_bagno_wedkarz_zbroja": "bagno_wedkarz_helm,bagno_wedkarz_klata,bagno_wedkarz_rekawice,bagno_wedkarz_pas,bagno_wedkarz_buty",
-     "Zestaw_bagno_zarodnikarz_zbroja": "bagno_zarodnikarz_helm,bagno_zarodnikarz_klata,bagno_zarodnikarz_rekawice,bagno_zarodnikarz_pas,bagno_zarodnikarz_buty",
+     "Zestaw_unique_smok_zbroja": "unique_smok_helm,unique_smok_klata,unique_smok_rekawice,unique_smok_pas,unique_smok_buty",
+     "Zestaw_dzungla_pirat_zbroja": "dzungla_pirat_helm,dzungla_pirat_klata,dzungla_pirat_rekawice,dzungla_pirat_pas,dzungla_pirat_buty",
+     "Zestaw_dzungla_kokos_zbroja": "dzungla_kokos_helm,dzungla_kokos_klata,dzungla_kokos_rekawice,dzungla_kokos_pas,dzungla_kokos_buty",
+     "Zestaw_dzungla_banan_zbroja": "dzungla_banan_helm,dzungla_banan_klata,dzungla_banan_rekawice,dzungla_banan_pas,dzungla_banan_buty",
      "Zestaw_legenda_kaplan_zacmienia_zbroja": "legenda_kaplan_zacmienia_helm,legenda_kaplan_zacmienia_klata,legenda_kaplan_zacmienia_rekawice,legenda_kaplan_zacmienia_pas,legenda_kaplan_zacmienia_buty",
-     "Zestaw_bagno_muchomor_zbroja": "bagno_muchomor_helm,bagno_muchomor_klata,bagno_muchomor_rekawice,bagno_muchomor_pas,bagno_muchomor_buty",
-     "Zestaw_unique_arcykot_zbroja": "unique_arcykot_helm,unique_arcykot_klata,unique_arcykot_rekawice,unique_arcykot_pas,unique_arcykot_buty",
+     "Zestaw_dzungla_turysta_zbroja": "dzungla_turysta_helm,dzungla_turysta_klata,dzungla_turysta_rekawice,dzungla_turysta_pas,dzungla_turysta_buty",
+     "Zestaw_bagno_lowca_wazek_zbroja": "bagno_lowca_wazek_helm,bagno_lowca_wazek_klata,bagno_lowca_wazek_rekawice,bagno_lowca_wazek_pas,bagno_lowca_wazek_buty",
      "Zestaw_bagno_trzcinowy_zbroja": "bagno_trzcinowy_helm,bagno_trzcinowy_klata,bagno_trzcinowy_rekawice,bagno_trzcinowy_pas,bagno_trzcinowy_buty"
     },
     "zestaw": [
@@ -186,7 +196,7 @@
   },
   "Z2b": {
    "ok": true,
-   "opis": "zestawy krain na kocie w świecie: 12, bagno_flisak 5 prz./9 siatek; bagno_muchomor 5 prz./11 siatek; bagno_komarnik 5 prz./11 siatek; bagno_klodoklap 5 prz./11 siatek; bagno_szperacz 5 prz./9 siatek; bagno_trzcinowy 5 prz./7 siatek; bagno_lowca_wazek 5 prz./9 siatek; bagno_rechotek 5 prz./9 siatek; bagno_wedkarz 5 prz./9 siatek; bagno_zarodnikarz 5 prz./12 siatek; bagno_swietlikarz 5 prz./10 siatek; bagno_bulgotnik 5 prz./14 siatek",
+   "opis": "zestawy krain na kocie w świecie: 22, bagno_flisak 5 prz./9 siatek; bagno_muchomor 5 prz./11 siatek; bagno_komarnik 5 prz./11 siatek; bagno_klodoklap 5 prz./11 siatek; bagno_szperacz 5 prz./9 siatek; bagno_trzcinowy 5 prz./7 siatek; bagno_lowca_wazek 5 prz./9 siatek; bagno_rechotek 5 prz./9 siatek; bagno_wedkarz 5 prz./9 siatek; bagno_zarodnikarz 5 prz./12 siatek; bagno_swietlikarz 5 prz./10 siatek; bagno_bulgotnik 5 prz./14 siatek; dzungla_turysta 5 prz./11 siatek; dzungla_ananas 5 prz./11 siatek; dzungla_poszukiwacz 5 prz./9 siatek; dzungla_influencer 5 prz./9 siatek; dzungla_kokos 5 prz./12 siatek; dzungla_wrozbita 5 prz./12 siatek; dzungla_kaplan_slonca 5 prz./14 siatek; dzungla_pirat 5 prz./9 siatek; dzungla_banan 5 prz./9 siatek; dzungla_papuga 5 prz./9 siatek",
    "dane": {
     "bagno_flisak": {
      "ruchome": 0,
@@ -355,22 +365,162 @@
      "przedmioty": 5,
      "spawy": 14,
      "siatki": 14
+    },
+    "dzungla_turysta": {
+     "ruchome": 0,
+     "bezKosci": 0,
+     "nazwy": [
+      "dzungla_turysta_helm",
+      "dzungla_turysta_klata",
+      "dzungla_turysta_rekawice",
+      "dzungla_turysta_pas",
+      "dzungla_turysta_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 11,
+     "siatki": 11
+    },
+    "dzungla_ananas": {
+     "ruchome": 0,
+     "bezKosci": 0,
+     "nazwy": [
+      "dzungla_ananas_helm",
+      "dzungla_ananas_klata",
+      "dzungla_ananas_rekawice",
+      "dzungla_ananas_pas",
+      "dzungla_ananas_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 11,
+     "siatki": 11
+    },
+    "dzungla_poszukiwacz": {
+     "ruchome": 0,
+     "bezKosci": 0,
+     "nazwy": [
+      "dzungla_poszukiwacz_helm",
+      "dzungla_poszukiwacz_klata",
+      "dzungla_poszukiwacz_rekawice",
+      "dzungla_poszukiwacz_pas",
+      "dzungla_poszukiwacz_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 9,
+     "siatki": 9
+    },
+    "dzungla_influencer": {
+     "ruchome": 0,
+     "bezKosci": 0,
+     "nazwy": [
+      "dzungla_influencer_helm",
+      "dzungla_influencer_klata",
+      "dzungla_influencer_rekawice",
+      "dzungla_influencer_pas",
+      "dzungla_influencer_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 9,
+     "siatki": 9
+    },
+    "dzungla_kokos": {
+     "ruchome": 0,
+     "bezKosci": 0,
+     "nazwy": [
+      "dzungla_kokos_helm",
+      "dzungla_kokos_klata",
+      "dzungla_kokos_rekawice",
+      "dzungla_kokos_pas",
+      "dzungla_kokos_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 12,
+     "siatki": 12
+    },
+    "dzungla_wrozbita": {
+     "ruchome": 0,
+     "bezKosci": 0,
+     "nazwy": [
+      "dzungla_wrozbita_helm",
+      "dzungla_wrozbita_klata",
+      "dzungla_wrozbita_rekawice",
+      "dzungla_wrozbita_pas",
+      "dzungla_wrozbita_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 12,
+     "siatki": 12
+    },
+    "dzungla_kaplan_slonca": {
+     "ruchome": 0,
+     "bezKosci": 0,
+     "nazwy": [
+      "dzungla_kaplan_slonca_helm",
+      "dzungla_kaplan_slonca_klata",
+      "dzungla_kaplan_slonca_rekawice",
+      "dzungla_kaplan_slonca_pas",
+      "dzungla_kaplan_slonca_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 14,
+     "siatki": 14
+    },
+    "dzungla_pirat": {
+     "ruchome": 0,
+     "bezKosci": 0,
+     "nazwy": [
+      "dzungla_pirat_helm",
+      "dzungla_pirat_klata",
+      "dzungla_pirat_rekawice",
+      "dzungla_pirat_pas",
+      "dzungla_pirat_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 9,
+     "siatki": 9
+    },
+    "dzungla_banan": {
+     "ruchome": 0,
+     "bezKosci": 0,
+     "nazwy": [
+      "dzungla_banan_helm",
+      "dzungla_banan_klata",
+      "dzungla_banan_rekawice",
+      "dzungla_banan_pas",
+      "dzungla_banan_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 9,
+     "siatki": 9
+    },
+    "dzungla_papuga": {
+     "ruchome": 0,
+     "bezKosci": 0,
+     "nazwy": [
+      "dzungla_papuga_helm",
+      "dzungla_papuga_klata",
+      "dzungla_papuga_rekawice",
+      "dzungla_papuga_pas",
+      "dzungla_papuga_buty"
+     ],
+     "przedmioty": 5,
+     "spawy": 9,
+     "siatki": 9
     }
    }
   },
   "Z3b": {
-   "ok": false,
-   "opis": "ruch zależny od biegu (największy kąt części, stopnie): smok: części 4, stoi 6, biegnie 10.9, po biegu 6; ninja: części 6, stoi 20.4, biegnie 34.2, po biegu 20.4",
+   "ok": true,
+   "opis": "ruch zależny od biegu (największy kąt części, stopnie): smok: części 4, stoi 6, biegnie 14.8, po biegu 6; ninja: części 6, stoi 20.4, biegnie 62.3, po biegu 20.4",
    "dane": {
     "unique_smok": {
      "czesci": 4,
-     "biegnie": 10.9,
+     "biegnie": 14.8,
      "stoi": 6,
      "poBiegu": 6
     },
     "unique_ninja": {
      "czesci": 6,
-     "biegnie": 34.2,
+     "biegnie": 62.3,
      "stoi": 20.4,
      "poBiegu": 20.4
     }
@@ -397,7 +547,7 @@
   },
   "Z7": {
    "ok": true,
-   "opis": "okno Index (klasa Warrior): zestawów zbroi gładkich 7, kafelków 35, z ikoną 35, „WARRIOR ITEMS: 91”; klik bagno_muchomor_helm → strój „bagno_muchomor_helm”, na kocie True; klik bagno_flisak_helm → „bagno_flisak_helm”, na kocie True; drugi klik → „”; lista po kliknięciu przewinięta do 361 px",
+   "opis": "okno Index (klasa Warrior): zestawów zbroi gładkich 10, kafelków 50, z ikoną 50, „WARRIOR ITEMS: 106”; klik bagno_muchomor_helm → strój „bagno_muchomor_helm”, na kocie True; klik bagno_flisak_helm → „bagno_flisak_helm”, na kocie True; drugi klik → „”; lista po kliknięciu przewinięta do 538 px",
    "dane": {
     "okno": {
      "klasa": "Warrior",
@@ -408,17 +558,17 @@
       "klik": "bagno_muchomor_helm",
       "przed": {
        "przewiniecie": 1590,
-       "zestawy": 7,
+       "zestawy": 10,
        "cel": true,
-       "zIkona": 35,
-       "kafle": 35,
+       "zIkona": 50,
+       "kafle": 50,
        "stroj": "",
        "naKocie": 0,
-       "postep": "WARRIOR ITEMS: 91"
+       "postep": "WARRIOR ITEMS: 106"
       },
       "po": {
        "stroj": "bagno_muchomor_helm",
-       "przewiniecie": 361,
+       "przewiniecie": 538,
        "naKocie": true
       }
      },
@@ -426,17 +576,17 @@
       "klik": "bagno_flisak_helm",
       "przed": {
        "przewiniecie": 1431,
-       "zestawy": 7,
+       "zestawy": 10,
        "cel": true,
-       "zIkona": 35,
-       "kafle": 35,
+       "zIkona": 50,
+       "kafle": 50,
        "stroj": "bagno_muchomor_helm",
        "naKocie": 1,
-       "postep": "WARRIOR ITEMS: 91"
+       "postep": "WARRIOR ITEMS: 106"
       },
       "po": {
        "stroj": "bagno_flisak_helm",
-       "przewiniecie": 361,
+       "przewiniecie": 538,
        "naKocie": true
       }
      },
@@ -444,30 +594,30 @@
       "klik": "bagno_flisak_helm",
       "przed": {
        "przewiniecie": 1431,
-       "zestawy": 7,
+       "zestawy": 10,
        "cel": true,
-       "zIkona": 35,
-       "kafle": 35,
+       "zIkona": 50,
+       "kafle": 50,
        "stroj": "bagno_flisak_helm",
        "naKocie": 1,
-       "postep": "WARRIOR ITEMS: 91"
+       "postep": "WARRIOR ITEMS: 106"
       },
       "po": {
        "stroj": "",
-       "przewiniecie": 361,
+       "przewiniecie": 538,
        "naKocie": false
       }
      }
     ],
     "koniec": {
-     "przewiniecie": 361,
-     "zestawy": 7,
+     "przewiniecie": 538,
+     "zestawy": 10,
      "cel": false,
-     "zIkona": 35,
-     "kafle": 35,
+     "zIkona": 50,
+     "kafle": 50,
      "stroj": "",
      "naKocie": 0,
-     "postep": "WARRIOR ITEMS: 91"
+     "postep": "WARRIOR ITEMS: 106"
     }
    }
   },

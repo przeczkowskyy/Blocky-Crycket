@@ -1,0 +1,18 @@
+{
+ "dzungla_poszukiwacz_helm": {
+  "Helm": 1612
+ },
+ "dzungla_poszukiwacz_klata": {
+  "Klata": 2456
+ },
+ "dzungla_poszukiwacz_rekawice": {
+  "Rekawica": 904
+ },
+ "dzungla_poszukiwacz_pas": {
+  "Pas": 1536
+ },
+ "dzungla_poszukiwacz_buty": {
+  "But_Golen": 936,
+  "But_Stopa": 640
+ }
+}

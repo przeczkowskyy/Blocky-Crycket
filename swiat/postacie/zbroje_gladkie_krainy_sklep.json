@@ -2292,7 +2292,8 @@
    "nazwa_en": "Pinwheel Pith Helmet",
    "rzadkosc": "common",
    "set": "Turysta z Maczetą",
-   "kraina": "dzungla"
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://88354177889094"
   },
   {
    "id": "dzungla_turysta_klata",
@@ -2328,7 +2329,8 @@
    "nazwa_en": "Pineapple Shirt and Vest",
    "rzadkosc": "common",
    "set": "Turysta z Maczetą",
-   "kraina": "dzungla"
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://131402306025953"
   },
   {
    "id": "dzungla_turysta_rekawice",
@@ -2364,7 +2366,8 @@
    "nazwa_en": "Cycling Gloves",
    "rzadkosc": "common",
    "set": "Turysta z Maczetą",
-   "kraina": "dzungla"
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://102033065067481"
   },
   {
    "id": "dzungla_turysta_pas",
@@ -2400,7 +2403,8 @@
    "nazwa_en": "Fanny Pack",
    "rzadkosc": "common",
    "set": "Turysta z Maczetą",
-   "kraina": "dzungla"
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://88635462663896"
   },
   {
    "id": "dzungla_turysta_buty",
@@ -2436,7 +2440,8 @@
    "nazwa_en": "Socks and Sandals",
    "rzadkosc": "common",
    "set": "Turysta z Maczetą",
-   "kraina": "dzungla"
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://122468009549628"
   },
   {
    "id": "dzungla_ananas_helm",
@@ -2473,7 +2478,8 @@
    "nazwa_en": "Pineapple Helm",
    "rzadkosc": "common",
    "set": "Ananasowy Rycerz",
-   "kraina": "dzungla"
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://136600254666397"
   },
   {
    "id": "dzungla_ananas_klata",
@@ -2509,7 +2515,8 @@
    "nazwa_en": "Pineapple Scale Armor",
    "rzadkosc": "common",
    "set": "Ananasowy Rycerz",
-   "kraina": "dzungla"
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://89324811031891"
   },
   {
    "id": "dzungla_ananas_rekawice",
@@ -2545,7 +2552,8 @@
    "nazwa_en": "Leaf Gauntlets",
    "rzadkosc": "common",
    "set": "Ananasowy Rycerz",
-   "kraina": "dzungla"
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://126242463348831"
   },
   {
    "id": "dzungla_ananas_pas",
@@ -2581,7 +2589,8 @@
    "nazwa_en": "Pineapple Slice Belt",
    "rzadkosc": "common",
    "set": "Ananasowy Rycerz",
-   "kraina": "dzungla"
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://139332727495815"
   },
   {
    "id": "dzungla_ananas_buty",
@@ -2617,7 +2626,8 @@
    "nazwa_en": "Pineapple Rind Boots",
    "rzadkosc": "common",
    "set": "Ananasowy Rycerz",
-   "kraina": "dzungla"
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://110578345832021"
   },
   {
    "id": "dzungla_pirat_helm",
@@ -2654,7 +2664,8 @@
    "nazwa_en": "Pirate Hat with Parrot",
    "rzadkosc": "common",
    "set": "Papuzi Pirat",
-   "kraina": "dzungla"
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://85092925013045"
   },
   {
    "id": "dzungla_pirat_klata",
@@ -2690,7 +2701,8 @@
    "nazwa_en": "Feathered Vest",
    "rzadkosc": "common",
    "set": "Papuzi Pirat",
-   "kraina": "dzungla"
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://140458373695306"
   },
   {
    "id": "dzungla_pirat_rekawice",
@@ -2726,7 +2738,8 @@
    "nazwa_en": "Feather Gloves",
    "rzadkosc": "common",
    "set": "Papuzi Pirat",
-   "kraina": "dzungla"
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://139793590304172"
   },
   {
    "id": "dzungla_pirat_pas",
@@ -2762,7 +2775,8 @@
    "nazwa_en": "Compass Belt",
    "rzadkosc": "common",
    "set": "Papuzi Pirat",
-   "kraina": "dzungla"
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://118077698830769"
   },
   {
    "id": "dzungla_pirat_buty",
@@ -2798,7 +2812,1330 @@
    "nazwa_en": "Buckled Boots",
    "rzadkosc": "common",
    "set": "Papuzi Pirat",
-   "kraina": "dzungla"
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://140047196042259"
+  },
+  {
+   "id": "dzungla_poszukiwacz_helm",
+   "nazwa": "Kapelusz z Lupą przy Rondzie",
+   "opis": "zbroja gładka Poszukiwacz Skarbów (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 750,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 6,
+    "Dexterity": 9
+   },
+   "krok": {
+    "Luck": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_poszukiwacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_poszukiwacz_helm.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_poszukiwacz_helm",
+   "nazwa_en": "Magnifier Hat",
+   "rzadkosc": "common",
+   "set": "Poszukiwacz Skarbów",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://109257708493759"
+  },
+  {
+   "id": "dzungla_poszukiwacz_klata",
+   "nazwa": "Kamizelka z Kieszeniami na Mapy",
+   "opis": "zbroja gładka Poszukiwacz Skarbów (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1250,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 12
+   },
+   "krok": {
+    "pancerz": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_poszukiwacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_poszukiwacz_klata.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_poszukiwacz_klata",
+   "nazwa_en": "Map Pocket Vest",
+   "rzadkosc": "common",
+   "set": "Poszukiwacz Skarbów",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://101400976718773"
+  },
+  {
+   "id": "dzungla_poszukiwacz_rekawice",
+   "nazwa": "Rękawice bez Palców",
+   "opis": "zbroja gładka Poszukiwacz Skarbów (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 9
+   },
+   "krok": {
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_poszukiwacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_poszukiwacz_rekawice.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_poszukiwacz_rekawice",
+   "nazwa_en": "Fingerless Gloves",
+   "rzadkosc": "common",
+   "set": "Poszukiwacz Skarbów",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://137632096041392"
+  },
+  {
+   "id": "dzungla_poszukiwacz_pas",
+   "nazwa": "Pas z Kompasem i Latarką",
+   "opis": "zbroja gładka Poszukiwacz Skarbów (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 6
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_poszukiwacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_poszukiwacz_pas.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_poszukiwacz_pas",
+   "nazwa_en": "Compass and Flashlight Belt",
+   "rzadkosc": "common",
+   "set": "Poszukiwacz Skarbów",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://78135774571261"
+  },
+  {
+   "id": "dzungla_poszukiwacz_buty",
+   "nazwa": "Buty Trekkingowe",
+   "opis": "zbroja gładka Poszukiwacz Skarbów (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 9
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_poszukiwacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_poszukiwacz_buty.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_poszukiwacz_buty",
+   "nazwa_en": "Hiking Boots",
+   "rzadkosc": "common",
+   "set": "Poszukiwacz Skarbów",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://97724756610573"
+  },
+  {
+   "id": "dzungla_banan_helm",
+   "nazwa": "Opaska z Liścia Banana",
+   "opis": "zbroja gładka Bananowy Łucznik (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 750,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 6,
+    "Dexterity": 9
+   },
+   "krok": {
+    "Luck": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_banan",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_banan_helm.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_banan_helm",
+   "nazwa_en": "Banana Leaf Headband",
+   "rzadkosc": "common",
+   "set": "Bananowy Łucznik",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://77778641028108"
+  },
+  {
+   "id": "dzungla_banan_klata",
+   "nazwa": "Kurtka z Liści Bananowca",
+   "opis": "zbroja gładka Bananowy Łucznik (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1250,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 12
+   },
+   "krok": {
+    "pancerz": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_banan",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_banan_klata.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_banan_klata",
+   "nazwa_en": "Banana Leaf Jacket",
+   "rzadkosc": "common",
+   "set": "Bananowy Łucznik",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://133765492016766"
+  },
+  {
+   "id": "dzungla_banan_rekawice",
+   "nazwa": "Rękawice ze Skórki Banana",
+   "opis": "zbroja gładka Bananowy Łucznik (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 9
+   },
+   "krok": {
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_banan",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_banan_rekawice.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_banan_rekawice",
+   "nazwa_en": "Banana Peel Gloves",
+   "rzadkosc": "common",
+   "set": "Bananowy Łucznik",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://131838807222660"
+  },
+  {
+   "id": "dzungla_banan_pas",
+   "nazwa": "Pas z Kiścią Bananów",
+   "opis": "zbroja gładka Bananowy Łucznik (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 6
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_banan",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_banan_pas.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_banan_pas",
+   "nazwa_en": "Banana Bunch Belt",
+   "rzadkosc": "common",
+   "set": "Bananowy Łucznik",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://139297997642034"
+  },
+  {
+   "id": "dzungla_banan_buty",
+   "nazwa": "Łapcie z Łyka",
+   "opis": "zbroja gładka Bananowy Łucznik (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 9
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_banan",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_banan_buty.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_banan_buty",
+   "nazwa_en": "Bast Shoes",
+   "rzadkosc": "common",
+   "set": "Bananowy Łucznik",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://136168927055646"
+  },
+  {
+   "id": "dzungla_papuga_helm",
+   "nazwa": "Czapka z Grzebieniem Papugi",
+   "opis": "zbroja gładka Tęczowa Papuga (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 750,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 6,
+    "Dexterity": 9
+   },
+   "krok": {
+    "Luck": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_papuga",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_papuga_helm.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_papuga_helm",
+   "nazwa_en": "Parrot Crest Cap",
+   "rzadkosc": "common",
+   "set": "Tęczowa Papuga",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://86174669491955"
+  },
+  {
+   "id": "dzungla_papuga_klata",
+   "nazwa": "Pierzasta Peleryna",
+   "opis": "zbroja gładka Tęczowa Papuga (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1250,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 12
+   },
+   "krok": {
+    "pancerz": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_papuga",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_papuga_klata.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_papuga_klata",
+   "nazwa_en": "Feathered Cape",
+   "rzadkosc": "common",
+   "set": "Tęczowa Papuga",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://97788699447792"
+  },
+  {
+   "id": "dzungla_papuga_rekawice",
+   "nazwa": "Pierzaste Rękawice",
+   "opis": "zbroja gładka Tęczowa Papuga (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 9
+   },
+   "krok": {
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_papuga",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_papuga_rekawice.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_papuga_rekawice",
+   "nazwa_en": "Feathered Gloves",
+   "rzadkosc": "common",
+   "set": "Tęczowa Papuga",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://83527317438157"
+  },
+  {
+   "id": "dzungla_papuga_pas",
+   "nazwa": "Pas z Piórami",
+   "opis": "zbroja gładka Tęczowa Papuga (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 6
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_papuga",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_papuga_pas.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_papuga_pas",
+   "nazwa_en": "Feather Belt",
+   "rzadkosc": "common",
+   "set": "Tęczowa Papuga",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://92470244278943"
+  },
+  {
+   "id": "dzungla_papuga_buty",
+   "nazwa": "Buty z Pazurkami",
+   "opis": "zbroja gładka Tęczowa Papuga (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 9
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_papuga",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_papuga_buty.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_papuga_buty",
+   "nazwa_en": "Clawed Boots",
+   "rzadkosc": "common",
+   "set": "Tęczowa Papuga",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://135296722908998"
+  },
+  {
+   "id": "dzungla_influencer_helm",
+   "nazwa": "Panama z Okularami na Czole",
+   "opis": "zbroja gładka Influencer Dżungli (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1050,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 6,
+    "Intelligence": 9
+   },
+   "krok": {
+    "Constitution": 3,
+    "Intelligence": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_influencer",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_influencer_helm.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_influencer_helm",
+   "nazwa_en": "Panama with Sunglasses",
+   "rzadkosc": "common",
+   "set": "Influencer Dżungli",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://86712503641948"
+  },
+  {
+   "id": "dzungla_influencer_klata",
+   "nazwa": "Hawajska Koszula w Gwiazdki",
+   "opis": "zbroja gładka Influencer Dżungli (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1550,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 15,
+    "Constitution": 6
+   },
+   "krok": {
+    "pancerz": 5,
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_influencer",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_influencer_klata.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_influencer_klata",
+   "nazwa_en": "Starry Hawaiian Shirt",
+   "rzadkosc": "common",
+   "set": "Influencer Dżungli",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://137545170387230"
+  },
+  {
+   "id": "dzungla_influencer_rekawice",
+   "nazwa": "Rękawiczki do Ekranu",
+   "opis": "zbroja gładka Influencer Dżungli (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 9
+   },
+   "krok": {
+    "Intelligence": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_influencer",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_influencer_rekawice.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_influencer_rekawice",
+   "nazwa_en": "Touchscreen Gloves",
+   "rzadkosc": "common",
+   "set": "Influencer Dżungli",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://79366383628007"
+  },
+  {
+   "id": "dzungla_influencer_pas",
+   "nazwa": "Pas z Powerbankiem",
+   "opis": "zbroja gładka Influencer Dżungli (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 6,
+    "Strength": 6
+   },
+   "krok": {
+    "Constitution": 3,
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_influencer",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_influencer_pas.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_influencer_pas",
+   "nazwa_en": "Power Bank Belt",
+   "rzadkosc": "common",
+   "set": "Influencer Dżungli",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://97794612666161"
+  },
+  {
+   "id": "dzungla_influencer_buty",
+   "nazwa": "Klapki w Gwiazdki",
+   "opis": "zbroja gładka Influencer Dżungli (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 9
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_influencer",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_influencer_buty.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_influencer_buty",
+   "nazwa_en": "Starry Flip-Flops",
+   "rzadkosc": "common",
+   "set": "Influencer Dżungli",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://100458259256516"
+  },
+  {
+   "id": "dzungla_kokos_helm",
+   "nazwa": "Czapka z Połówki Kokosa",
+   "opis": "zbroja gładka Kokosowy Szaman (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1050,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 6,
+    "Intelligence": 9
+   },
+   "krok": {
+    "Constitution": 3,
+    "Intelligence": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_kokos",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_kokos_helm.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_kokos_helm",
+   "nazwa_en": "Coconut Half Cap",
+   "rzadkosc": "common",
+   "set": "Kokosowy Szaman",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://110918884183354"
+  },
+  {
+   "id": "dzungla_kokos_klata",
+   "nazwa": "Szata z Włókna Kokosa",
+   "opis": "zbroja gładka Kokosowy Szaman (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1550,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 15,
+    "Constitution": 6
+   },
+   "krok": {
+    "pancerz": 5,
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_kokos",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_kokos_klata.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_kokos_klata",
+   "nazwa_en": "Coconut Fiber Robe",
+   "rzadkosc": "common",
+   "set": "Kokosowy Szaman",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://137882634260718"
+  },
+  {
+   "id": "dzungla_kokos_rekawice",
+   "nazwa": "Rękawice z Łupin",
+   "opis": "zbroja gładka Kokosowy Szaman (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 9
+   },
+   "krok": {
+    "Intelligence": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_kokos",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_kokos_rekawice.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_kokos_rekawice",
+   "nazwa_en": "Coconut Husk Gloves",
+   "rzadkosc": "common",
+   "set": "Kokosowy Szaman",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://134526594691005"
+  },
+  {
+   "id": "dzungla_kokos_pas",
+   "nazwa": "Pas z Kokosowymi Miseczkami",
+   "opis": "zbroja gładka Kokosowy Szaman (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 6,
+    "Strength": 6
+   },
+   "krok": {
+    "Constitution": 3,
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_kokos",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_kokos_pas.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_kokos_pas",
+   "nazwa_en": "Coconut Bowl Belt",
+   "rzadkosc": "common",
+   "set": "Kokosowy Szaman",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://103089571575343"
+  },
+  {
+   "id": "dzungla_kokos_buty",
+   "nazwa": "Sandały z Kory",
+   "opis": "zbroja gładka Kokosowy Szaman (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 9
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_kokos",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_kokos_buty.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_kokos_buty",
+   "nazwa_en": "Bark Sandals",
+   "rzadkosc": "common",
+   "set": "Kokosowy Szaman",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://87759537252388"
+  },
+  {
+   "id": "dzungla_wrozbita_helm",
+   "nazwa": "Turban z Piórami Papugi",
+   "opis": "zbroja gładka Papuzi Wróżbita (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1050,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 6,
+    "Intelligence": 9
+   },
+   "krok": {
+    "Constitution": 3,
+    "Intelligence": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_wrozbita",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_wrozbita_helm.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_wrozbita_helm",
+   "nazwa_en": "Parrot Feather Turban",
+   "rzadkosc": "common",
+   "set": "Papuzi Wróżbita",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://113125641891412"
+  },
+  {
+   "id": "dzungla_wrozbita_klata",
+   "nazwa": "Pierzasta Szata",
+   "opis": "zbroja gładka Papuzi Wróżbita (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1550,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 15,
+    "Constitution": 6
+   },
+   "krok": {
+    "pancerz": 5,
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_wrozbita",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_wrozbita_klata.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_wrozbita_klata",
+   "nazwa_en": "Feathered Robe",
+   "rzadkosc": "common",
+   "set": "Papuzi Wróżbita",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://120197606793082"
+  },
+  {
+   "id": "dzungla_wrozbita_rekawice",
+   "nazwa": "Rękawice z Kolorowych Piór",
+   "opis": "zbroja gładka Papuzi Wróżbita (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 9
+   },
+   "krok": {
+    "Intelligence": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_wrozbita",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_wrozbita_rekawice.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_wrozbita_rekawice",
+   "nazwa_en": "Colorful Feather Gloves",
+   "rzadkosc": "common",
+   "set": "Papuzi Wróżbita",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://129671490636704"
+  },
+  {
+   "id": "dzungla_wrozbita_pas",
+   "nazwa": "Pas z Dzwoneczkami",
+   "opis": "zbroja gładka Papuzi Wróżbita (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 6,
+    "Strength": 6
+   },
+   "krok": {
+    "Constitution": 3,
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_wrozbita",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_wrozbita_pas.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_wrozbita_pas",
+   "nazwa_en": "Bell Belt",
+   "rzadkosc": "common",
+   "set": "Papuzi Wróżbita",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://100469584361089"
+  },
+  {
+   "id": "dzungla_wrozbita_buty",
+   "nazwa": "Pantofle z Piórami",
+   "opis": "zbroja gładka Papuzi Wróżbita (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 9
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_wrozbita",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_wrozbita_buty.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_wrozbita_buty",
+   "nazwa_en": "Feathered Slippers",
+   "rzadkosc": "common",
+   "set": "Papuzi Wróżbita",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://138982192957557"
+  },
+  {
+   "id": "dzungla_kaplan_slonca_helm",
+   "nazwa": "Tiara Słońca",
+   "opis": "zbroja gładka Kapłan Słońca (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1600,
+   "poziom": 26,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 7,
+    "Intelligence": 10
+   },
+   "krok": {
+    "Constitution": 3,
+    "Intelligence": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_kaplan_slonca",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_kaplan_slonca_helm.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_kaplan_slonca_helm",
+   "nazwa_en": "Sun Tiara",
+   "rzadkosc": "epic",
+   "set": "Kapłan Słońca",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://85827779700639"
+  },
+  {
+   "id": "dzungla_kaplan_slonca_klata",
+   "nazwa": "Szata Kapłana Słońca",
+   "opis": "zbroja gładka Kapłan Słońca (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 2300,
+   "poziom": 26,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 17,
+    "Constitution": 7
+   },
+   "krok": {
+    "pancerz": 5,
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_kaplan_slonca",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_kaplan_slonca_klata.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_kaplan_slonca_klata",
+   "nazwa_en": "Sun Priest Robe",
+   "rzadkosc": "epic",
+   "set": "Kapłan Słońca",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://88139689124606"
+  },
+  {
+   "id": "dzungla_kaplan_slonca_rekawice",
+   "nazwa": "Rękawice ze Złotymi Pierścieniami",
+   "opis": "zbroja gładka Kapłan Słońca (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 26,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 10
+   },
+   "krok": {
+    "Intelligence": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_kaplan_slonca",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_kaplan_slonca_rekawice.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_kaplan_slonca_rekawice",
+   "nazwa_en": "Gold Ring Gloves",
+   "rzadkosc": "epic",
+   "set": "Kapłan Słońca",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://79963296942719"
+  },
+  {
+   "id": "dzungla_kaplan_slonca_pas",
+   "nazwa": "Szarfa z Jadeitem",
+   "opis": "zbroja gładka Kapłan Słońca (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1300,
+   "poziom": 26,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 7,
+    "Strength": 7
+   },
+   "krok": {
+    "Constitution": 3,
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_kaplan_slonca",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_kaplan_slonca_pas.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_kaplan_slonca_pas",
+   "nazwa_en": "Jade Sash",
+   "rzadkosc": "epic",
+   "set": "Kapłan Słońca",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://101451126148830"
+  },
+  {
+   "id": "dzungla_kaplan_slonca_buty",
+   "nazwa": "Sandały z Jadeitem",
+   "opis": "zbroja gładka Kapłan Słońca (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 26,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 10
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_kaplan_slonca",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_kaplan_slonca_buty.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_kaplan_slonca_buty",
+   "nazwa_en": "Jade Sandals",
+   "rzadkosc": "epic",
+   "set": "Kapłan Słońca",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://136863034817947"
   }
  ]
 }

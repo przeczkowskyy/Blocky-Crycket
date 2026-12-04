@@ -1,0 +1,21 @@
+{
+ "dzungla_kaplan_slonca_helm": {
+  "Helm": 2196
+ },
+ "dzungla_kaplan_slonca_klata": {
+  "Szata": 2304,
+  "Szata_Dol": 768,
+  "Rekaw": 600,
+  "Rekaw_Gora": 504
+ },
+ "dzungla_kaplan_slonca_rekawice": {
+  "Rekawica": 888
+ },
+ "dzungla_kaplan_slonca_pas": {
+  "Pas": 1232
+ },
+ "dzungla_kaplan_slonca_buty": {
+  "But_Golen": 892,
+  "But_Stopa": 766
+ }
+}

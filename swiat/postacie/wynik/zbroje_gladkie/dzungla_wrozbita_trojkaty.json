@@ -1,0 +1,20 @@
+{
+ "dzungla_wrozbita_helm": {
+  "Helm": 2108
+ },
+ "dzungla_wrozbita_klata": {
+  "Szata": 4422,
+  "Szata_Dol": 768,
+  "Rekaw": 600,
+  "Rekaw_Gora": 504
+ },
+ "dzungla_wrozbita_rekawice": {
+  "Rekawica": 1130
+ },
+ "dzungla_wrozbita_pas": {
+  "Pas": 1716
+ },
+ "dzungla_wrozbita_buty": {
+  "But_Stopa": 790
+ }
+}

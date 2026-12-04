@@ -967,5 +967,455 @@
     "operacja": "7175ce58-458f-440d-858d-04f97b2850b0",
     "asset": "98921108919022",
     "moderacja": "Approved"
+  },
+  "dzungla_turysta_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_turysta_helm.glb",
+    "sha256": "cc57d6b12155bd7e8894c8e187d773f5eb937cba02d072041b5405cf01745f1c",
+    "czas": "2026-12-05 00:29",
+    "operacja": "83dbb1b6-cf42-490b-bae2-59ac85ff2ada",
+    "asset": "110578781726659",
+    "moderacja": "Approved"
+  },
+  "dzungla_turysta_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_turysta_klata.glb",
+    "sha256": "579291043e2744c9233beecacd5775447e63f14c478940d47c0544b91eda0df4",
+    "czas": "2026-12-05 00:29",
+    "operacja": "33d3f0cc-8e43-4360-8ec9-af052748a4a6",
+    "asset": "117217201528570",
+    "moderacja": "Approved"
+  },
+  "dzungla_turysta_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_turysta_rekawice.glb",
+    "sha256": "897182baf5f107ae1a2466e3977da0ee56f91b57525badaa46b0fe0297ea6f7a",
+    "czas": "2026-12-05 00:30",
+    "operacja": "85087d92-2cf4-49e3-80a6-d7197f732993",
+    "asset": "113113786490174",
+    "moderacja": "Approved"
+  },
+  "dzungla_turysta_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_turysta_pas.glb",
+    "sha256": "6b8a868322e096a374f19f23874b2ecfad139b8dccbb6a1836b3782a313ea0ec",
+    "czas": "2026-12-05 00:30",
+    "operacja": "f9095f83-2e9b-4899-aeb7-29ef3d583481",
+    "asset": "93006467675564",
+    "moderacja": "Approved"
+  },
+  "dzungla_turysta_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_turysta_buty.glb",
+    "sha256": "48c7d8934318b85e777002633d7dae75a8999d019f0ae7076e428e85ab37c1d6",
+    "czas": "2026-12-05 00:30",
+    "operacja": "01d68f2d-a84d-4fad-867a-dab9be4a9076",
+    "asset": "77811571246391",
+    "moderacja": "Approved"
+  },
+  "dzungla_ananas_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_ananas_helm.glb",
+    "sha256": "bf9e3e241efe253c2b987f16a9967ee3dd47224f215a2eaedc99bc2298af114e",
+    "czas": "2026-12-05 00:30",
+    "operacja": "0a90c97f-7e7b-4180-8f0e-fef69390a8ce",
+    "asset": "103526562644859",
+    "moderacja": "Approved"
+  },
+  "dzungla_ananas_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_ananas_klata.glb",
+    "sha256": "5fceb0a2806c0f020afddcbdb9f11b248d83c3c2b6815871998aeffa6470ed5d",
+    "czas": "2026-12-05 00:31",
+    "operacja": "bcc65c35-4e85-4438-b77b-3df19d54ab07",
+    "asset": "79894800604141",
+    "moderacja": "Approved"
+  },
+  "dzungla_ananas_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_ananas_rekawice.glb",
+    "sha256": "7ca80e9bbf788227ef8687cf375e5f9655a5a25742aadda93e33ff30573fcff7",
+    "czas": "2026-12-05 00:31",
+    "operacja": "ff2370af-f446-4cdd-9f5d-0d6836b16e61",
+    "asset": "113976314066832",
+    "moderacja": "Approved"
+  },
+  "dzungla_ananas_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_ananas_pas.glb",
+    "sha256": "fddc8f75fa117526795519bc093d5bd29dc3119f6a94e4870a1434b3bdb75afc",
+    "czas": "2026-12-05 00:31",
+    "operacja": "5c1126e5-3b1e-4885-bb5b-5dc5e74b4f3b",
+    "asset": "125144259944630",
+    "moderacja": "Approved"
+  },
+  "dzungla_ananas_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_ananas_buty.glb",
+    "sha256": "85e54091dce617d03b10b830a02061956d8850da6b17b6fda787788a33bfcd8e",
+    "czas": "2026-12-05 00:31",
+    "operacja": "1d45a2a8-8516-4371-b757-048c103ba946",
+    "asset": "114981704387910",
+    "moderacja": "Approved"
+  },
+  "dzungla_poszukiwacz_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_poszukiwacz_helm.glb",
+    "sha256": "5a555e4fbe2d314a651218a74845521313a60228edab2838f158fefdee134f42",
+    "czas": "2026-12-05 00:32",
+    "operacja": "b896961a-548c-4198-9145-4eb939294720",
+    "asset": "72546462594270",
+    "moderacja": "Approved"
+  },
+  "dzungla_poszukiwacz_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_poszukiwacz_klata.glb",
+    "sha256": "56513fd939a6c70d808b2c1f3c34fe35d6ce939128d34259f820ade498600277",
+    "czas": "2026-12-05 00:32",
+    "operacja": "b9fcb61d-9fc7-416c-bedd-e9a4e87133ed",
+    "asset": "117229994250165",
+    "moderacja": "Approved"
+  },
+  "dzungla_poszukiwacz_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_poszukiwacz_rekawice.glb",
+    "sha256": "e367901134d19a848df383937f32ac4e0def79b43f6582a3fdde055598914912",
+    "czas": "2026-12-05 00:32",
+    "operacja": "fb1bb02d-b574-44f6-a5e6-9bcbb764cdf1",
+    "asset": "83825653502763",
+    "moderacja": "Approved"
+  },
+  "dzungla_poszukiwacz_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_poszukiwacz_pas.glb",
+    "sha256": "c2d885260668a5a34f9cb3e66185c029bd4b6b6e187bf3f845da8a4c1de1224c",
+    "czas": "2026-12-05 00:32",
+    "operacja": "531426c1-b1a1-4a24-bb24-7b1e02291476",
+    "asset": "128167030001605",
+    "moderacja": "Approved"
+  },
+  "dzungla_poszukiwacz_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_poszukiwacz_buty.glb",
+    "sha256": "814d4a2f3968456547f3748eb356f394e3c4da849d4c3f6329be0631837d6d29",
+    "czas": "2026-12-05 00:32",
+    "operacja": "1d838d2f-5f59-4336-a90b-139923ba3e7c",
+    "asset": "104228760218772",
+    "moderacja": "Approved"
+  },
+  "dzungla_influencer_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_influencer_helm.glb",
+    "sha256": "b0bad5fddf8f6529d5a559b527d2cec3403c47f0e87e9becdabf2e4ed1240054",
+    "czas": "2026-12-05 00:33",
+    "operacja": "7d1b1fab-6a5b-44ab-ad48-8eadd0097a39",
+    "asset": "118803958845221",
+    "moderacja": "Approved"
+  },
+  "dzungla_influencer_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_influencer_klata.glb",
+    "sha256": "df2f55eeacf9a59af0d52c6b4294d649f31b8808995c411eb295fccab1804aa8",
+    "czas": "2026-12-05 00:33",
+    "operacja": "e2d89f21-bc42-41b2-aa97-6bc7dc217da6",
+    "asset": "70553445961426",
+    "moderacja": "Approved"
+  },
+  "dzungla_influencer_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_influencer_rekawice.glb",
+    "sha256": "9d6d572e27c6cf5e8887e405d6e3b15ec1bc3870209b442bc2fc5ce6b5e0547a",
+    "czas": "2026-12-05 00:34",
+    "operacja": "c1c4655e-167a-4092-a01d-aeeb1e238c44",
+    "asset": "78025535856190",
+    "moderacja": "Approved"
+  },
+  "dzungla_influencer_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_influencer_pas.glb",
+    "sha256": "18a35888e35e9b49932a1a5ccdb8e4c7d306ceda5ede565547d37d8e7e9cf6f7",
+    "czas": "2026-12-05 00:34",
+    "operacja": "6dbb9cfb-3d6e-46c9-a0c4-1507cdbd2032",
+    "asset": "127676575982368",
+    "moderacja": "Approved"
+  },
+  "dzungla_influencer_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_influencer_buty.glb",
+    "sha256": "acce19fbab5b8f522a5b168c5cb1829cd07275413493c5df5c6ddb0a2e7c53b3",
+    "czas": "2026-12-05 00:34",
+    "operacja": "8fd0800c-0660-44de-8bdd-4e00980a3c3f",
+    "asset": "84459435735599",
+    "moderacja": "Approved"
+  },
+  "dzungla_kokos_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_kokos_helm.glb",
+    "sha256": "37392cbcf653adca1afd63de942d4f016dc9c9ad583f5861ac2d8fd49e058110",
+    "czas": "2026-12-05 00:34",
+    "operacja": "015381f4-0f31-4dba-b3d8-680316907508",
+    "asset": "122200934519465",
+    "moderacja": "Approved"
+  },
+  "dzungla_kokos_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_kokos_klata.glb",
+    "sha256": "932c5c56ca3d09cabcc0615ab078f1961e5cb05db2fa27e32a26773e06f3cf31",
+    "czas": "2026-12-05 00:34",
+    "operacja": "c58ec0d3-63d5-4f67-a476-fb8e8d291929",
+    "asset": "96907129084006",
+    "moderacja": "Approved"
+  },
+  "dzungla_kokos_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_kokos_rekawice.glb",
+    "sha256": "b143df77d7ee8575221b49579e1dfd9aa7bd11c0ecfb03345a560dd975ce9d90",
+    "czas": "2026-12-05 00:35",
+    "operacja": "c221e349-5d7b-4fad-8f24-3a2696388143",
+    "asset": "73045170615247",
+    "moderacja": "Approved"
+  },
+  "dzungla_kokos_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_kokos_pas.glb",
+    "sha256": "85cc24162550c03413033833f30e82350a4655b9b58a5d4c9316d3774434cd80",
+    "czas": "2026-12-05 00:35",
+    "operacja": "87634b99-6bb0-4f4f-b3d3-b15269f2f221",
+    "asset": "100348700528574",
+    "moderacja": "Approved"
+  },
+  "dzungla_kokos_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_kokos_buty.glb",
+    "sha256": "0e9628a8f98809239251c25294d593b3a001d3b7ebb59db572680c83161a125f",
+    "czas": "2026-12-05 00:35",
+    "operacja": "af37c43a-afa7-464b-b520-c3b20dd217c9",
+    "asset": "138888359389630",
+    "moderacja": "Approved"
+  },
+  "dzungla_wrozbita_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_wrozbita_helm.glb",
+    "sha256": "25f29840b779c2c63268a1c1310a16f506257ba8df08c41e71a55d9dd3823777",
+    "czas": "2026-12-05 00:35",
+    "operacja": "b29918d1-e016-4368-95bf-dadd1310c8e3",
+    "asset": "112012825152180",
+    "moderacja": "Approved"
+  },
+  "dzungla_wrozbita_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_wrozbita_klata.glb",
+    "sha256": "c107e57cec7de74f66acf2226950aa6d1d8ce42cfaf3a30611c4a24d9e50957e",
+    "czas": "2026-12-05 00:36",
+    "operacja": "466ca5a1-449f-4120-ac21-cfdfcf3243cb",
+    "asset": "74672810717633",
+    "moderacja": "Approved"
+  },
+  "dzungla_wrozbita_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_wrozbita_rekawice.glb",
+    "sha256": "56f3e9883d69ad11e8b3ae724c5e25452ad6ead8d39dfd4104c65a5756503e0f",
+    "czas": "2026-12-05 00:36",
+    "operacja": "44d44cbf-bfb0-4019-8de7-ad0ceb30b18e",
+    "asset": "137260466570188",
+    "moderacja": "Approved"
+  },
+  "dzungla_wrozbita_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_wrozbita_pas.glb",
+    "sha256": "3f0340f3eb58d77239b6850c88c310a466bd08ffd53cbc30f9e443904c073100",
+    "czas": "2026-12-05 00:36",
+    "operacja": "0bc9d18b-62b7-4b27-b977-b4a8de81ddbf",
+    "asset": "71315212364843",
+    "moderacja": "Approved"
+  },
+  "dzungla_wrozbita_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_wrozbita_buty.glb",
+    "sha256": "fc624976c75199ff907aa46778593cda040197c727a62c6bdfb896d6464b097c",
+    "czas": "2026-12-05 00:36",
+    "operacja": "a5af103a-1ece-417e-b1d9-83d4c4430b5a",
+    "asset": "135337001038573",
+    "moderacja": "Approved"
+  },
+  "dzungla_kaplan_slonca_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_kaplan_slonca_helm.glb",
+    "sha256": "2c1144c38588253f9626efbca5f317f2a6f168c457ddbe2c020e53a737133618",
+    "czas": "2026-12-05 00:37",
+    "operacja": "06daea06-133e-4a02-ae86-f927c7eb1f10",
+    "asset": "70524152279519",
+    "moderacja": "Approved"
+  },
+  "dzungla_kaplan_slonca_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_kaplan_slonca_klata.glb",
+    "sha256": "bd8588767db67aedaf6eaa138a3e452e0757c4582908c6a02923dc331063513e",
+    "czas": "2026-12-05 00:37",
+    "operacja": "f62ed519-baa0-4cc5-8378-76515ce2b7c6",
+    "asset": "76299005033523",
+    "moderacja": "Approved"
+  },
+  "dzungla_kaplan_slonca_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_kaplan_slonca_rekawice.glb",
+    "sha256": "1568b723594a25c7d69a58a2f2dc9de122e27c442da20fab1c009e4214d9cf94",
+    "czas": "2026-12-05 00:37",
+    "operacja": "30991076-5db7-4fb4-bf3f-88628c347301",
+    "asset": "75633235736273",
+    "moderacja": "Approved"
+  },
+  "dzungla_kaplan_slonca_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_kaplan_slonca_pas.glb",
+    "sha256": "75c9bbc84214307a75c3fef16ec59b876814bca9d7cb364223d69b866e4f774d",
+    "czas": "2026-12-05 00:37",
+    "operacja": "0d0b0914-6969-4150-83d6-a15c7015a8b8",
+    "asset": "81567835230073",
+    "moderacja": "Approved"
+  },
+  "dzungla_kaplan_slonca_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_kaplan_slonca_buty.glb",
+    "sha256": "d967efa94f3fb4cb56903a6f8cdd4f48a986271cc1f42b16eab8567efdcb8f69",
+    "czas": "2026-12-05 00:37",
+    "operacja": "526b1664-3212-4fdc-b170-ce8fcd46d83e",
+    "asset": "109906009010566",
+    "moderacja": "Approved"
+  },
+  "dzungla_pirat_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_pirat_helm.glb",
+    "sha256": "969967b38ff076714b1a69727214d8ecbdd2b4e8d01c17576fc9c5a590ef63fd",
+    "czas": "2026-12-05 00:39",
+    "operacja": "c82fc47e-66b6-470c-9b26-7cc571ba55ae",
+    "asset": "107558817659916",
+    "moderacja": "Approved"
+  },
+  "dzungla_pirat_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_pirat_klata.glb",
+    "sha256": "0e9b60f5da7fa26454da86096d24b8f926cc281813648dd83ffb74b7294ed3cb",
+    "czas": "2026-12-05 00:39",
+    "operacja": "3cb181e4-e06a-4494-9884-739fd6d490bf",
+    "asset": "100317260984001",
+    "moderacja": "Approved"
+  },
+  "dzungla_pirat_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_pirat_rekawice.glb",
+    "sha256": "9e22cb20c38c10f3f16743409296d032036ce3df8f1c646d277a316d75e5eb2f",
+    "czas": "2026-12-05 00:39",
+    "operacja": "96ac787d-90aa-4a3b-bedc-3f8f01cfb286",
+    "asset": "85673628510909",
+    "moderacja": "Approved"
+  },
+  "dzungla_pirat_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_pirat_pas.glb",
+    "sha256": "5ae4c6905dd34d46c874f24725547de3db032a1d2a73ce3feba4b398f1137678",
+    "czas": "2026-12-05 00:39",
+    "operacja": "396400f6-d77b-41e9-a0ae-4e5d9b49ada3",
+    "asset": "78655472103524",
+    "moderacja": "Approved"
+  },
+  "dzungla_pirat_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_pirat_buty.glb",
+    "sha256": "527a7468dc2afbf14dca79b2582001f607e3caac66fc1e75bf32565208218198",
+    "czas": "2026-12-05 00:39",
+    "operacja": "e92218fd-d69c-4ff1-bd89-52ed3513802f",
+    "asset": "94527149337675",
+    "moderacja": "Approved"
+  },
+  "dzungla_banan_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_banan_helm.glb",
+    "sha256": "597f86705c889426b65cc6e9ad9b5c1190ff86852f8698485dcdd262b17f004a",
+    "czas": "2026-12-05 00:40",
+    "operacja": "c85acc89-01f5-44ed-8c52-8f05eef5cc20",
+    "asset": "73730439442061",
+    "moderacja": "Approved"
+  },
+  "dzungla_banan_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_banan_klata.glb",
+    "sha256": "f5796b9097e46a3f705ef57cbe123fe7db0a6997db7c8d63e25e79aa78619a86",
+    "czas": "2026-12-05 00:40",
+    "operacja": "ee9e5965-345d-42c9-a1f6-1309d718ec2e",
+    "asset": "124900010462712",
+    "moderacja": "Approved"
+  },
+  "dzungla_banan_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_banan_rekawice.glb",
+    "sha256": "323b63357bb458b4eb11c85c126440719ca415053408f3c5b5b66b7173c1c360",
+    "czas": "2026-12-05 00:40",
+    "operacja": "30df122d-f661-418a-98f5-4f1021b9ff08",
+    "asset": "113802513506018",
+    "moderacja": "Approved"
+  },
+  "dzungla_banan_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_banan_pas.glb",
+    "sha256": "fa5da0d82f0da8632edd077e540e1e2cd34cb7d02ad507b8460f2db63f6bc340",
+    "czas": "2026-12-05 00:40",
+    "operacja": "0500f4a4-708a-4583-ae64-81ccd89b51ef",
+    "asset": "123070104921089",
+    "moderacja": "Approved"
+  },
+  "dzungla_banan_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_banan_buty.glb",
+    "sha256": "1d9c71f68e76d8bde2aa4fd972d44922b941142360603093ac0bbfd294e1db97",
+    "czas": "2026-12-05 00:41",
+    "operacja": "daa161d7-15d3-4c78-91db-50b84995d28d",
+    "asset": "104607328693197",
+    "moderacja": "Approved"
+  },
+  "dzungla_papuga_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_papuga_helm.glb",
+    "sha256": "22416161a917e689d398d7c33a1ffb8fc0a097b26ce4b7a240bf558f779bfa2d",
+    "czas": "2026-12-05 00:41",
+    "operacja": "092ec79c-0b48-4f58-b2d2-8cd421d2057f",
+    "asset": "93603546956848",
+    "moderacja": "Approved"
+  },
+  "dzungla_papuga_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_papuga_klata.glb",
+    "sha256": "1ad97cc8196711b223100a9a2b31362c163bd15364a6f4379a9679ee16103f8b",
+    "czas": "2026-12-05 00:41",
+    "operacja": "43e68955-45e4-44f7-b45a-c0bd6f367c69",
+    "asset": "134067218135931",
+    "moderacja": "Approved"
+  },
+  "dzungla_papuga_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_papuga_rekawice.glb",
+    "sha256": "31f6515c1560fe8ef09c1742fcf969e7c2cc6d9822c563381bb4d550db2267eb",
+    "czas": "2026-12-05 00:41",
+    "operacja": "53e376e1-ac8d-4a58-bec9-f594e4e3ae5d",
+    "asset": "73781447808827",
+    "moderacja": "Approved"
+  },
+  "dzungla_papuga_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_papuga_pas.glb",
+    "sha256": "d3c2d965160694010bb646579718e526c4224c06042ccc6f25eeceb95ac379c7",
+    "czas": "2026-12-05 00:42",
+    "operacja": "97b4620f-297b-420a-8060-3a38e71516f2",
+    "asset": "127898957814838",
+    "moderacja": "Approved"
+  },
+  "dzungla_papuga_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_papuga_buty.glb",
+    "sha256": "157258cdf4622c06f987647dd9e180ba2e4c28af9095e4f39df8d14c11d763e0",
+    "czas": "2026-12-05 00:42",
+    "operacja": "f49ddb9e-1e0f-447d-a4a1-2b7c8fd5b8ea",
+    "asset": "96001340342889",
+    "moderacja": "Approved"
   }
 }
