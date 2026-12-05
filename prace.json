@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-05T17:40:30+01:00",
+ "aktualizacja": "2026-12-05T17:41:36+01:00",
  "prace": [
   {
    "id": "panel-admina",
@@ -15,6 +15,22 @@
     "swiat/panel_admina",
     "swiat/stan_gracza",
     "studio:PanelAdmina"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "stare-bronie-ramki",
+   "tytul": "Stare bronie z gry, ramki rzadkości zbroi",
+   "stan": "w_toku",
+   "start": "2026-12-05T17:41:36+01:00",
+   "koniec_szacowany": "2026-12-05T20:41:36+01:00",
+   "aktualizacja": "2026-12-05T17:41:36+01:00",
+   "obszary": [
+    "swiat/kowal_proba",
+    "swiat/stroje_proba",
+    "swiat/sklep_proba",
+    "studio:BronieKlas"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
