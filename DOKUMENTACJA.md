@@ -256,7 +256,8 @@ Blocky&Crycket/
 │   ├── bagno_pas/  biomy/       💡 mapa Bagna jako odcinka pasa (zbudowana w Studio 17.11: Workspace/BagnoPas) i zarys biomów 2–8 — do akceptacji
 │   ├── dzwiek_gra/              💡 katalog dźwięków i muzyka stref (Workspace/DzwiekGra); od 18.11 własne utwory Bagna i Dżungli oraz muzyka walki, Strażnika i mini-gier; numery wgranych plików, część czeka na prawa gry i na wgranie
 │   ├── trening_proba/           🗃️ Training Center — ODŁOŻONE 30.11.2026 (D-192, sesja główna: trening wypada z gry, „szuflada na inną grę”); pakiet zostaje w repo, nie jest wdrażany ani sprawdzany w regresji; kod stanowisk AFK leży w `szuflada/trening_afk/` (poza Rojo)
-│   ├── stan_gracza/             💡 jeden właściciel stanu gracza: łup i awans po walce, bohater z klasy i poziomu, pety i wydatki (Workspace/StanGracza)
+│   ├── stan_gracza/             💡 jeden właściciel stanu gracza: łup i awans po walce, bohater z klasy i poziomu, pety i wydatki (Workspace/StanGracza); od 5.12 nowa gra i przywrócenie zapisu dla panelu admina (Sygnaly/ZapisAdmina, do 3 kopii)
+│   ├── panel_admina/            💡 panel admina (5.12.2026): przycisk ADM tylko dla adminów (decyduje serwer), przymierzalnia każdej broni, tarczy i zbroi na kocie bez zmiany zapisu, nowa gra i przywrócenie zapisu (Workspace/PanelAdmina)
 │   ├── bagno_pas_gra/           💡 Bagno jako drugi biom na kodzie lasu-pasa: pięć gatunków, Strażnik Topieli (Workspace/BagnoPasGra)
 │   ├── dzungla_pas/  dzungla_pas_gra/  💡 Dżungla jako trzeci biom: mapa (Workspace/DzunglaPas) i skrypty gry (Workspace/DzunglaPasGra), pięć gatunków, strażnik Wąż Stu Lian
 │   ├── areny_walki/             💡 areny walki zależne od biomu (D-095): las, Bagno, Dżungla, plac ćwiczeń (Workspace/ArenyWalki)

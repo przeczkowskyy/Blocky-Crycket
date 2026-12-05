@@ -96,6 +96,7 @@ Inne pakiety NIE edytują `stan_gracza` — wpływają na bohatera i trzymają s
 | `Sygnaly/Pety` (BindableFunction, 17.11) | pety → stan | `"kup", gracz, { ile, zrodlo, cel, pet, premia }` (wydatek + kopia peta w jednym wywołaniu) · `"aktywny", gracz, { pet, premia }` \| `{ odstaw = true }` · `"stan", gracz` · `"przychod", gracz, { ile, zrodlo, cel }` → `{ ok, zloto, ile }` (25.11.2026: Rybki spoza walki — zagroda petów; źródło z listy `PAKIETY_PRZYCHODOW`, kwota 1…`D.przychody.kwota_maks`, dopisane do `Gold` jak łup, bez premii z modyfikatorów i bez licznika walk) · `"sprzedaj", gracz, { pety = { [id] = n }, ile, zrodlo, cel }` → `{ ok, zloto, ile, kopie }` (26.11.2026: sprzedaż petów — kopie zabrane i Rybki dopisane jednym wywołaniem; za mało kopii → `nie_masz`, ostatnia kopia peta za graczem → `aktywny`, nic nie zmienione; źródło i kwota jak przy `przychod`) |
 | `Zdalne/ZdarzeniaStanu` (RemoteEvent) | serwer → klient | `"awans", poziom, ile` · `"premia", zloto, doswiadczenie, pet` (dodatek peta w pokazanym łupie — czyta go klient `swiat/pety_proba`) · `"przegrana", kara, doswiadczenie` (kara za przegraną w pokazanym łupie — napis `KlientStanu`) · `"brak_punktow"` („+” bez punktu cofnięty) · `"gemy_straznika", n` (Gemy za pierwsze pokonanie strażnika) |
 | | klient → serwer | `"pokaz"` (bez liczb, najwyżej raz na 0,5 s) |
+| `Sygnaly/ZapisAdmina` (BindableFunction, 5.12) | panel admina → stan | `"kopie", gracz` → `{ ok, stan, kopie = { { czas, poziom, klasa, zloto, gemy } } }` (najnowsza pierwsza) · `"nowa_gra", gracz` (obecny profil najpierw do klucza `kopia_<UserId>`, najwyżej `zapis.kopie.maks` = 3; potem rekord bez profilu i bez sesji) · `"przywroc", gracz` (najnowsza kopia wraca do rekordu, obecny zapis idzie na początek kopii; działa też zaraz po nowej grze) → `{ ok, polecenie }` \| `{ ok = false, powod ("zapis_wylaczony" \| "wyjscie" \| "w_toku" \| "po_resecie" \| "bez_zapisu" \| "brak_kopii" \| błąd usługi) }`. W trakcie operacji (`z.reset`) gracz nie zapisuje się wcale, po sukcesie `StanGraczaZapis` = `po_resecie` — ta sesja już nic nie zapisuje, gracz musi wejść do gry na nowo (panel admina go przenosi). Wyjście gracza w trakcie: sesja oddana, profil bez zmian. Kolejka klucza i budżet jak przy zapisie (`ZapisStanu.luau`: `kopie`, `nowaGra`, `przywroc`); liczniki `LicznikNowychGier`, `LicznikPrzywrocen`. Pakiet `swiat/panel_admina` |
 | `Workspace/TreningProba/Sygnaly/PrzyrostStatystyki` | trening → stan | tylko słuchamy (z ponownym podłączeniem po przebudowie) |
 
 Atrybuty gracza, które pisze pakiet: `Level`, `XP`, `XPMax`, `Gold`, `Gems`, `Strength`, `Constitution`,
@@ -491,7 +492,7 @@ z `tools/zapis_prob.py` przeniesiony z „Edit” do serwera; kolejność wywoł
    jeszcze raz (kowal, pety, trening — wzór dla nowych pakietów).
 
 **Jak sprawdzić:**
-- **Offline:** `python -B swiat/stan_gracza/testy/test_zapisu.py` — 25 scenariuszy na atrapie DataStore (z12–z14: próby
+- **Offline:** `python -B swiat/stan_gracza/testy/test_zapisu.py` — 30 scenariuszy na atrapie DataStore (n1–n5, 5.12.2026: nowa gra i przywrócenie z panelu admina — pełny cykl na 3 serwerach, odmowy, limit kopii, błędy usługi, wyjście w trakcie; z12–z14: próby
   gry i magazyn próby; b1–b10, 5.12.2026: przegląd B3 — zajęta blokada, powrót na ten sam serwer, wyjście, zamknięcie,
   utrata sesji, odmowy wczytania, zapis po ważnej zmianie, Gemy strażnika, sloty umiejętności, rozmiar kuźni).
 - **W Studio, na magazynie próby:** `python -B swiat/stan_gracza/testy/proba_zapisu.py <folder poza repo>` — Z00–Z08
@@ -551,7 +552,7 @@ Bez Studio (wszystko pojedynczo, bez wielu procesów):
 ```
 python -B swiat/stan_gracza/dane.py --sprawdz          # DaneStanu.luau aktualny
 python -B swiat/stan_gracza/testy/test_stanu.py        # 56 testów, w tym SerwerStanu i KlientStanu w luau_mini
-python -B swiat/stan_gracza/testy/test_zapisu.py       # 14 scenariuszy zapisu postępu na atrapie DataStore
+python -B swiat/stan_gracza/testy/test_zapisu.py       # 30 scenariuszy zapisu postępu na atrapie DataStore
 python -B swiat/stan_gracza/testy/proba_zapisu.py --sprawdz   # bez Studio: kawałki Luau próby zapisu
 python -B swiat/stan_gracza/sprawdz_luau_stanu.py      # kontrola statyczna Luau
 python -B swiat/stan_gracza/zbuduj.py --sucho          # plan budowy

@@ -70,6 +70,7 @@ INNE = [
     ("BindableFunction", "Sygnaly/Pety"),             # 17.11.2026: pety w profilu (swiat/pety_proba)
     ("BindableFunction", "Sygnaly/Modyfikatory"),     # 18.11.2026: modyfikatory bohatera z pakietów (pety, Kowal)
     ("BindableFunction", "Sygnaly/DanePakietu"),      # 18.11.2026: dane pakietów w profilu
+    ("BindableFunction", "Sygnaly/ZapisAdmina"),      # 5.12.2026: nowa gra / przywróć zapis (swiat/panel_admina)
 ]
 ATRYBUTY_TESTOWE = ["StatystykiKlasy", "KaraPrzegranej", "PunktyStatystyk", "SzczesciePoczatkujacego", "ZapisPostepu",
                     "RozkladyKlas",  # KaraPrzegranej (17.11.2026): false / ułamek kary w Edit
@@ -390,10 +391,16 @@ def main():
                           "z wersji magazynu (DataStore: ListVersionsAsync).")
                 return
             if a.skrypty:
-                wykonaj('local f = workspace:FindFirstChild("%s") if not f or f:GetAttribute("Wygenerowane") ~= true '
+                print("  start:", wykonaj('local f = workspace:FindFirstChild("%s") if not f or f:GetAttribute("Wygenerowane") ~= true '
                         'then return "STOP: brak kontenera — zbuduj całość" end '
                         'game:GetService("ChangeHistoryService"):SetWaypoint("%s: przed wymianą skryptów") '
-                        'f:SetAttribute("Skrot", "%s") return "OK"' % (KONTENER, KONTENER, D["skrot"]))
+                        'f:SetAttribute("Skrot", "%s") '
+                        # 5.12.2026: brakujące obiekty z INNE (np. nowy Sygnaly/ZapisAdmina) dochodzą też przy --skrypty
+                        'local nowe = {} for _, w in { %s } do local cz = string.split(w[2], "/") '
+                        'local r = f:FindFirstChild(cz[1]) if r and not r:FindFirstChild(cz[2]) then '
+                        'local o = Instance.new(w[1]) o.Name = cz[2] o.Parent = r table.insert(nowe, w[2]) end end '
+                        'return "OK" .. (if #nowe > 0 then " (+" .. table.concat(nowe, ", ") .. ")" else "")'
+                        % (KONTENER, KONTENER, D["skrot"], ", ".join('{"%s", "%s"}' % (k, sc) for k, sc in INNE))))
                 skrypty()
                 print("  wydanie:", wykonaj(PUB.kod_kontenera(KONTENER, "stan_gracza", a.publikacja)))
                 print("gotowe: %s (%.0f s)" % (wykonaj(kod_konca("skrypty wymienione")), time.time() - t0))

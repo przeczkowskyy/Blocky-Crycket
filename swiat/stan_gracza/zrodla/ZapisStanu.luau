@@ -34,6 +34,10 @@
 		                                               "brak_dostepu" | "wylaczony"; czeka(n): n-te czekanie na cudzą sesję
 		zapisz(userId, profil | nil, zwolnij, gotowe(ok, powod)) — profil nil: tylko zwolnienie / odświeżenie sesji;
 		                                               zwolnij = true: więcej ponowień (D.zapis.proby_wyjscie)
+		5.12.2026 (panel admina, kopie pod kluczem D.zapis.kopie.klucz .. UserId):
+		kopie(userId, gotowe(ok, lista | powod))     — { { czas, profil } } od najnowszej
+		nowaGra(userId, obecny, gotowe(ok, powod))   — obecny do kopii, rekord bez profilu i sesji (nowy gracz)
+		przywroc(userId, obecny | nil, gotowe(ok, powod)) — najnowsza kopia do rekordu (bez sesji), obecny do kopii
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -266,6 +270,209 @@ function Z.nowy(D, L, S)
 				oddaj(k, koniec, gotowe, true, nil)
 			end
 			proba(1)
+		end)
+	end
+
+	------------------------------------------------------------------ kopie zapasowe (5.12.2026, panel admina)
+	-- Karol 5.12: „nowa gra” i „przywróć poprzedni zapis” z panelu admina (swiat/panel_admina, przez SerwerStanu
+	-- i Sygnaly/ZapisAdmina). Kopie leżą pod kluczem G.kopie.klucz .. UserId w tym samym magazynie:
+	--   { kopie = { { czas, profil }, … } (od najnowszej, najwyżej G.kopie.maks, w granicach G.kopie.limity), zapisano }
+	-- Bez sesji — pisze je tylko serwer, który trzyma sesję gracza. Każda operacja idzie przez kolejkę swojego klucza.
+	local function kluczKopii(userId: number): string
+		return G.kopie.klucz .. tostring(userId)
+	end
+
+	-- jedno UpdateAsync w kolejce klucza, z budżetem i ponowieniami jak zapis; przeksztalc(stary) → nowy rekord albo
+	-- nil (bez zapisu) i drugi wynik: powód odmowy (nil = w porządku); gotowe(ok, powod)
+	local function operacja(k: string, przeksztalc, gotowe)
+		wKolejce(k, function(koniec)
+			local function proba(n: number)
+				if o.wylaczony then
+					oddaj(k, koniec, gotowe, false, "wylaczony")
+					return
+				end
+				local budzet = if S.budzet then S.budzet() else nil
+				if budzet ~= nil and budzet < G.budzet_min and n <= G.proby then
+					S.opoznij(1, function()
+						proba(n + 1)
+					end)
+					return
+				end
+				local powod = nil
+				local ok, blad = aktualizuj(k, function(stary)
+					local nowy, p = przeksztalc(stary)
+					powod = p
+					if p ~= nil then
+						return nil
+					end
+					return nowy
+				end)
+				if not ok then
+					if brakDostepu(blad) then
+						wylacz("brak dostępu do usług danych (Studio: ustawienia gry)")
+						oddaj(k, koniec, gotowe, false, "brak_dostepu")
+						return
+					end
+					if n < G.proby then
+						S.opoznij(odstep(n), function()
+							proba(n + 1)
+						end)
+					else
+						S.log(string.format("operacja %s nie powiodła się po %d próbach: %s", k, n, tostring(blad)))
+						oddaj(k, koniec, gotowe, false, "blad")
+					end
+					return
+				end
+				if powod ~= nil then
+					S.log(k .. ": odmowa (" .. tostring(powod) .. ")")
+					oddaj(k, koniec, gotowe, false, powod)
+					return
+				end
+				oddaj(k, koniec, gotowe, true, nil)
+			end
+			proba(1)
+		end)
+	end
+
+	local function listaKopii(rekord)
+		if type(rekord) == "table" and type(rekord.kopie) == "table" then
+			return rekord.kopie
+		end
+		return {}
+	end
+
+	-- nowa kopia na początek listy; najstarsze odpadają (maks, potem limity rozmiaru — jedna zostaje zawsze)
+	local function zKopia(lista, profil, czas: number)
+		local w = {}
+		if profil ~= nil then
+			table.insert(w, { czas = czas, profil = profil })
+		end
+		for _, x in lista do
+			if #w >= G.kopie.maks then
+				break
+			end
+			table.insert(w, x)
+		end
+		while #w > 1 and L.zapisywalne(D, { kopie = w }, G.kopie.limity) == nil do
+			table.remove(w)
+		end
+		return { kopie = w, zapisano = czas }
+	end
+
+	-- rekord gracza, który wolno nadpisać: bez sesji albo z sesją tego serwera, nie z nowszej wersji gry
+	local function cudzyRekord(stary): string?
+		if stary ~= nil and type(stary) ~= "table" then
+			return "zly_rekord"
+		end
+		local rekord = stary or {}
+		local sesja = rekord.sesja
+		if type(sesja) == "table" and sesja.serwer ~= S.zeton then
+			return "utracona_blokada"
+		end
+		if type(rekord.profil) == "table" and type(rekord.profil.wersja) == "number"
+			and rekord.profil.wersja > D.wersja_profilu then
+			return "przyszla_wersja"
+		end
+		return nil
+	end
+
+	-- o.kopie(userId, gotowe(ok, lista | powod)) — lista { { czas, profil } } od najnowszej; profil po migracji
+	-- i sprawdzeniu jak przy wczytaniu (zła kopia jest pomijana)
+	function o.kopie(userId: number, gotowe)
+		local lista = {}
+		operacja(kluczKopii(userId), function(stary)
+			lista = {}
+			if stary ~= nil and type(stary) ~= "table" then
+				return nil, "zly_rekord_kopii"
+			end
+			for _, x in listaKopii(stary) do
+				if type(x) == "table" and type(x.czas) == "number" then
+					local m = L.migrujProfil(D, x.profil)
+					local c = if m ~= nil then L.czystyProfil(D, m) else nil
+					if c ~= nil then
+						table.insert(lista, { czas = x.czas, profil = c })
+					end
+				end
+			end
+			return nil, nil
+		end, function(ok: boolean, powod)
+			gotowe(ok, if ok then lista else powod)
+		end)
+	end
+
+	-- o.nowaGra(userId, obecny, gotowe(ok, powod)) — 1) obecny profil na początek listy kopii, 2) rekord gracza bez
+	-- profilu i bez sesji: następne wczytanie = nowy gracz. Gdy kopia się nie zapisze, rekord zostaje nietknięty.
+	function o.nowaGra(userId: number, obecny, gotowe)
+		local c, pc = L.czystyProfil(D, obecny)
+		if c == nil then
+			gotowe(false, "zly_profil_" .. tostring(pc))
+			return
+		end
+		local czas = S.teraz()
+		operacja(kluczKopii(userId), function(stary)
+			if stary ~= nil and type(stary) ~= "table" then
+				return nil, "zly_rekord_kopii"
+			end
+			return zKopia(listaKopii(stary), c, czas), nil
+		end, function(ok: boolean, powod)
+			if not ok then
+				gotowe(false, powod)
+				return
+			end
+			operacja(klucz(userId), function(stary)
+				local p = cudzyRekord(stary)
+				if p ~= nil then
+					return nil, p
+				end
+				return { zapisano = S.teraz() }, nil
+			end, gotowe)
+		end)
+	end
+
+	-- o.przywroc(userId, obecny | nil, gotowe(ok, powod)) — najnowsza kopia wraca do rekordu gracza (bez sesji: gracz
+	-- wchodzi od nowa), potem lista kopii: przywrócona zdjęta, a obecny profil (gdy jest) na początek, więc przywracanie
+	-- da się cofnąć. Rekord przed listą: gdy padnie zmiana listy, kopia zostaje (nic nie ginie).
+	function o.przywroc(userId: number, obecny, gotowe)
+		local c = nil
+		if obecny ~= nil then
+			c = L.czystyProfil(D, obecny)
+		end
+		o.kopie(userId, function(ok: boolean, lista)
+			if not ok then
+				gotowe(false, lista)
+				return
+			end
+			local w = lista[1]
+			if w == nil then
+				gotowe(false, "brak_kopii")
+				return
+			end
+			operacja(klucz(userId), function(stary)
+				local p = cudzyRekord(stary)
+				if p ~= nil then
+					return nil, p
+				end
+				return { profil = w.profil, zapisano = S.teraz() }, nil
+			end, function(ok2: boolean, powod2)
+				if not ok2 then
+					gotowe(false, powod2)
+					return
+				end
+				local czas = S.teraz()
+				operacja(kluczKopii(userId), function(stary)
+					local reszta, zdjeta = {}, false
+					for _, x in listaKopii(stary) do
+						if not zdjeta and type(x) == "table" and x.czas == w.czas then
+							zdjeta = true
+						else
+							table.insert(reszta, x)
+						end
+					end
+					return zKopia(reszta, c, czas), nil
+				end, function(ok3: boolean, powod3)
+					gotowe(true, if ok3 then nil else "lista_kopii_" .. tostring(powod3))
+				end)
+			end)
 		end)
 	end
 

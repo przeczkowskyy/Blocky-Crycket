@@ -1,0 +1,22 @@
+{
+ "id": "r-20261205-180312-e07d",
+ "tytul": "Panel admina: przymierzalnia na kocie i nowa gra od zera",
+ "opis_md": "**Jak otworzyć:** w grze mały przycisk **ADM** w prawym górnym rogu. Widzą go tylko admini — decyduje serwer (właściciel miejsca, lista adminów w miejscu, w Studio każdy).\n\n**Przymierzalnia**\n- 293 przedmioty z ikonami: 48 broni, 15 tarcz, po 46 hełmów, napierśników, rękawic, pasów i butów.\n- Filtry: klasa, kraina, slot, rzadkość (dotknięcie = następna wartość).\n- Dotknięcie kafelka = przedmiot od razu na kocie w świecie (jeden na slot, drugie dotknięcie zdejmuje).\n- „Zdejmij wszystko” i „Wróć do ekwipunku”.\n- To tylko wygląd: ekwipunek i zapis się nie zmieniają.\n\n**Zapis**\n- „Nowa gra”: wpisz TAK. Najpierw kopia zapasowa obecnego zapisu (do 3 kopii), potem czysty zapis. Gra wyrzuca cię z serwera — po ponownym wejściu jesteś nowym graczem. W Studio: Stop, potem Play.\n- „Przywróć poprzedni zapis”: dwa dotknięcia. Wraca najnowsza kopia, a obecny zapis idzie do kopii (da się cofnąć).\n\n**Sprawdzone:** próba w Play przez narzędzie prób na magazynie próby (twój prawdziwy zapis nietknięty) 11/11 — przymiarka broni, tarczy, hełmu i zbroi Unique na kocie, nowa gra (kopia z 777 Rybkami, rekord pusty), przywrócenie (Rybki wróciły), odmowy i limity; testy zapisu 30/30, testy panelu 10/10.\n\n**Niesprawdzone:** gracz bez uprawnień w opublikowanej grze, przeniesienie na nowy serwer po resecie (działa tylko w opublikowanej grze), wygląd na telefonie. 5 starych mieczy `kot_rycerz_*` nie ma jeszcze ikony.\n\n**Do spróbowania:** Play → ADM → Przymierzalnia → filtr „Unique” → dotknij miecza i hełmu. Pierwszy playthrough: ADM → Zapis → wpisz TAK → „Nowa gra” → Stop → Play.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-05T18:03:12+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/PanelAdmina",
+   "etykieta": "Panel admina"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/panel_admina/README.md",
+   "etykieta": "README pakietu"
+  }
+ ],
+ "zrzuty": [],
+ "gra": "bc"
+}

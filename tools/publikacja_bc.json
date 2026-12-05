@@ -61,6 +61,9 @@
     {"pakiet": "niebo", "kontenery": ["NieboRuch"], "wydanie": [], "proby": [],
      "haczyki_testowe": ["Sygnaly/SterowanieKlienta"], "haczyki_gry": {},
      "uwagi": "chmury w ruchu (3.12.2026): klient obraca Lighting.NieboKreskowka przez SkyboxOrientation; bez części; pełna budowa (mały kontener)"},
+    {"pakiet": "panel_admina", "kontenery": ["PanelAdmina"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
+     "haczyki_testowe": ["Sygnaly/SterowanieKlienta"], "haczyki_gry": {},
+     "uwagi": "panel admina (5.12.2026, Karol): przymierzalnia na kocie (atrybut gracza PrzymiarkaAdmina, czyta go src/client/KotRasySwiatClient) i nowa gra / przywrócenie zapisu (swiat/stan_gracza, Sygnaly/ZapisAdmina); w wydaniu działa tylko dla adminów — atrybut Admini kontenera i właściciel miejsca, sprawdza serwer"},
     {"pakiet": "efekty_broni", "kontenery": ["EfektyBroni"], "wydanie": [], "proby": [],
      "haczyki_testowe": ["Sygnaly/SterowanieKlienta"], "haczyki_gry": {},
      "uwagi": "efekty broni legendarnych i Unique (3.12.2026, propozycja): klient czyta tag EfektyBroni i atrybuty uchwytu (Rzadkosc, KolorEfektu, Efekty) i tworzy efekty lokalnie; wzór w swiat/efekty_broni/README.md; pełna budowa (mały kontener)"}

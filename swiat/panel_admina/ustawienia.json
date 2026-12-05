@@ -1,0 +1,15 @@
+{
+ "opis": "Panel admina (swiat/panel_admina, Karol 5.12.2026): przymierzalnia na kocie gracza i nowa gra / przywrócenie zapisu. Status: propozycja (narzędzie twórców). zbuduj.py przepisuje te liczby na atrybuty kontenera Workspace/PanelAdmina.",
+ "kontener": "PanelAdmina",
+ "admini": [],
+ "admini_opis": "UserId adminów poza właścicielem miejsca (game.CreatorId — zawsze admin). zbuduj.py dokłada do atrybutu Admini konto, które buduje pakiet w Studio, i nie gubi wpisów już zapisanych w miejscu. Nazw kont ani e-maili tu nie wpisujemy.",
+ "wszyscy_w_studio": true,
+ "ranga_grupy_min": 254,
+ "atrybut_przymiarki": "PrzymiarkaAdmina",
+ "limit_zapytan_s": 0.15,
+ "limit_zapisu_s": 3,
+ "maks_przymiarki": 12,
+ "slowo_potwierdzenia": "TAK",
+ "tekst_wyjscia": "New game ready. Rejoin to start from the beginning.",
+ "tekst_wyjscia_studio": "Panel admina: zapis zmieniony. Zatrzymaj grę (Stop) i włącz Play — zaczniesz od nowa."
+}

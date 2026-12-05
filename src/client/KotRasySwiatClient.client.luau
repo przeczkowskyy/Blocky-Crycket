@@ -178,10 +178,17 @@ end
 -- ją w przymierzalni (atrybut gracza StrojProba_<klasa> = „id,id,…”, widoczny dla wszystkich); model to Accessory
 -- ReplicatedStorage.BronieKlas.<id> (uchwyt Handle, zaczep chwytu = środek pięści, oś broni +Y — jak broń startowa).
 local KLASA_KOWALA = { Warrior = "wojownik", Scout = "zwiadowca", Mage = "mag" }
+-- agent Karola, 5.12 (panel admina, swiat/panel_admina): przymiarka admina — atrybut gracza PrzymiarkaAdmina
+-- („id,id,…”, pisze go tylko serwer panelu) ZASTĘPUJE wygląd z ekwipunku: broń, tarcza i zbroja tylko z tej listy
+-- („” = kot bez niczego, nawet bez broni startowej); brak atrybutu = zwykły wygląd. Zapis i ekwipunek bez zmian.
+local function przymiarkaAdmina(gracz: Player?): string?
+	local v = gracz and gracz:GetAttribute("PrzymiarkaAdmina")
+	return if type(v) == "string" then v else nil
+end
 local function bronZKowala(gracz: Player?, klasa: string): Accessory?
 	local bronie = RS:FindFirstChild("BronieKlas")
 	local k = KLASA_KOWALA[klasa]
-	local napis = gracz and k and gracz:GetAttribute("StrojProba_" .. k)
+	local napis = przymiarkaAdmina(gracz) or (gracz and k and gracz:GetAttribute("StrojProba_" .. k))
 	if not (bronie and type(napis) == "string") then
 		return nil
 	end
@@ -199,7 +206,7 @@ end
 local function tarczaZKowala(gracz: Player?, klasa: string): Accessory?
 	local bronie = RS:FindFirstChild("BronieKlas")
 	local k = KLASA_KOWALA[klasa]
-	local napis = gracz and k and gracz:GetAttribute("StrojProba_" .. k)
+	local napis = przymiarkaAdmina(gracz) or (gracz and k and gracz:GetAttribute("StrojProba_" .. k))
 	if not (bronie and type(napis) == "string") then
 		return nil
 	end
@@ -288,6 +295,10 @@ local function napisStroju(gracz: Player?, klasa: string): string
 	if not gracz then
 		return ""
 	end
+	local przymiarka = przymiarkaAdmina(gracz) -- agent Karola, 5.12: przymiarka admina zamiast ekwipunku
+	if przymiarka then
+		return przymiarka .. ",#p" .. (if modulWojownika() then ",#w" else "")
+	end
 	local k = KLASA_KOWALA[klasa]
 	local a = k and gracz:GetAttribute("StrojProba_" .. k)
 	local b = gracz:GetAttribute("StrojKotaProba")
@@ -340,6 +351,9 @@ local function dajBron(s: any, klasa: string, gracz: Player?)
 	local zKowala = bronZKowala(gracz, klasa) -- agent Karola, 27.11: założona broń z puli zamiast startowej
 	local wlasna = zKowala and modelBroni(zKowala)
 	s.bronId = if wlasna and zKowala then zKowala.Name else ""
+	if przymiarkaAdmina(gracz) and not wlasna then
+		return -- agent Karola, 5.12: przymiarka admina bez broni — kot bez broni (także bez startowej)
+	end
 	local zaczep = s.model:FindFirstChild("RightGripAttachment", true)
 	if not ((wlasna or (wzor and wzor:IsA("Model"))) and zaczep and zaczep:IsA("Attachment")) then
 		return
@@ -535,7 +549,8 @@ local function klatka(gracz: Player, s: any, dt: number)
 		end
 	end
 	-- broń wyjęta albo schowana
-	local wyjeta = gracz:GetAttribute("BronWyjeta") == true
+	-- agent Karola, 5.12: w przymiarce admina broń zawsze w łapie (widać, co się przymierza)
+	local wyjeta = gracz:GetAttribute("BronWyjeta") == true or przymiarkaAdmina(gracz) ~= nil
 	if s.bronCzesci and wyjeta ~= s.bronWidac then
 		s.bronWidac = wyjeta
 		for _, p in ipairs(s.bronCzesci) do

@@ -67,6 +67,8 @@
 		                  | ("przyznaj", gracz, lup) — testy (przyznaj pokazuje łup od razu)
 		                  | ("nagroda", gracz, lup, zrodlo) — nagroda spoza walki (zrodlo z D.nagrody.zrodla, np. „Questy”):
 		                    bez premii peta i Kowala i bez liczników walk (30.11.2026)
+		ZapisAdmina:Invoke("kopie" | "nowa_gra" | "przywroc", gracz) — 5.12.2026, panel admina (swiat/panel_admina):
+		                  kopie zapasowe profilu, nowa gra od zera, przywrócenie najnowszej kopii (opis przy kodzie)
 		WydajZloto:Invoke(gracz, { ile, zrodlo = nazwa kontenera, cel }) → { ok = true, zloto, ile, licznik }
 		                  | { ok = false, powod ("za_malo" z brakuje, zloto, ile | "zla_kwota" | "zle_zrodlo" | …) }
 		Pety:Invoke("kup", gracz, { ile, zrodlo, cel, pet, premia = { zloto, doswiadczenie } }) → jak WydajZloto
@@ -1342,20 +1344,8 @@ local function poZapisie(gracz: Player, z, zwolnij: boolean, ok: boolean, powod:
 	end
 end
 
--- dane bierzemy od razu (atrybuty i profil w tej chwili) i oddajemy ZapisStanu — on pilnuje kolejności zapisów
--- i wczytań gracza (kolejka na klucz, B3); zapis wyjścia idzie raz (BindToClose i PlayerRemoving wołają oba)
-local function zapiszGracza(gracz: Player, zwolnij: boolean, potem)
-	local z = zapisy[gracz]
-	if not z or z.stan ~= "aktywny" or not zapis or z.zwalnia then
-		if potem then
-			potem(false)
-		end
-		return
-	end
-	if zwolnij then
-		z.zwalnia = true
-		publikuj(gracz, true, 0) -- łup zakończonej walki do profilu przed ostatnim zapisem
-	end
+-- profil do zapisu w tej chwili (zapis i kopia zapasowa panelu admina biorą te same dane)
+local function daneDoZapisu(gracz: Player, z)
 	local p = zbierz(gracz)
 	p.atrybuty = atrybutyDoZapisu(gracz, z)
 	local dane = L.profilDoZapisu(D, p)
@@ -1369,6 +1359,25 @@ local function zapiszGracza(gracz: Player, zwolnij: boolean, potem)
 	if gemyCzekaja > 0 then
 		dane.gemy = (dane.gemy or 0) + gemyCzekaja
 	end
+	return dane
+end
+
+-- dane bierzemy od razu (atrybuty i profil w tej chwili) i oddajemy ZapisStanu — on pilnuje kolejności zapisów
+-- i wczytań gracza (kolejka na klucz, B3); zapis wyjścia idzie raz (BindToClose i PlayerRemoving wołają oba)
+local function zapiszGracza(gracz: Player, zwolnij: boolean, potem)
+	local z = zapisy[gracz]
+	-- z.reset: trwa „nowa gra” / „przywróć” z panelu admina — żadnego zapisu w tym czasie (5.12.2026)
+	if not z or z.stan ~= "aktywny" or not zapis or z.zwalnia or z.reset then
+		if potem then
+			potem(false)
+		end
+		return
+	end
+	if zwolnij then
+		z.zwalnia = true
+		publikuj(gracz, true, 0) -- łup zakończonej walki do profilu przed ostatnim zapisem
+	end
+	local dane = daneDoZapisu(gracz, z)
 	wTrakcie += 1
 	z.ostatni = os.clock()
 	zapis.zapisz(gracz.UserId, dane, zwolnij, function(ok: boolean, powod: string?)
@@ -1580,6 +1589,119 @@ kontener:GetAttributeChangedSignal(D.punkty.atrybut_wylacznika):Connect(function
 		przyznajPunkty(g)
 	end
 end)
+
+------------------------------------------------------------------ panel admina: nowa gra i przywrócenie (5.12.2026)
+-- Karol 5.12: „zresetować cały zapis albo stworzyć nowy save — chcę od początku przejść grę”. Sygnaly/ZapisAdmina
+-- (BindableFunction, tylko serwer; uprawnienia sprawdza swiat/panel_admina — sygnał ufa wołającemu jak inne Sygnaly):
+--   Invoke("kopie", gracz)    → { ok, stan, kopie = { { czas, poziom, klasa, zloto, gemy } } } | { ok = false, powod }
+--   Invoke("nowa_gra", gracz) → { ok = true } | { ok = false, powod } — obecny profil na początek listy kopii, rekord bez
+--                               profilu (następne wejście = nowy gracz: wybór klasy, poradnik…)
+--   Invoke("przywroc", gracz) → { ok = true } | { ok = false, powod } — najnowsza kopia wraca do rekordu, obecny profil
+--                               (gdy gra trwa na zapisie) idzie do kopii
+-- W trakcie żadnego innego zapisu gracza (z.reset); po ok serwer już go nie zapisuje (StanGraczaZapis = "po_resecie"),
+-- rekord czeka na ponowne wejście, a panel przenosi gracza (teleport albo wyjście z komunikatem). Wynik najwyżej
+-- po D.zapis.kopie.czekaj_s (potem „czas”; operacja kończy się sama i ustawia stan gracza).
+local zapisAdminaF = sygnaly:FindFirstChild("ZapisAdmina")
+
+local function czekajNaWynik(start)
+	local gotowe, a, b = false, nil, nil
+	start(function(x, y)
+		gotowe, a, b = true, x, y
+	end)
+	local t0 = os.clock()
+	while not gotowe and os.clock() - t0 < D.zapis.kopie.czekaj_s do
+		task.wait(0.1)
+	end
+	if not gotowe then
+		return false, "czas"
+	end
+	return a, b
+end
+
+local function zapisAdmina(polecenie: any, gracz: any)
+	if not graczOk(gracz) then
+		return { ok = false, powod = "zly_gracz" }
+	end
+	local z = zapisy[gracz]
+	local stan = if z then z.stan else "brak"
+	if not zapis or not z then
+		return { ok = false, powod = "zapis_wylaczony", stan = stan }
+	end
+	if polecenie == "kopie" then
+		local ok, lista = czekajNaWynik(function(g)
+			zapis.kopie(gracz.UserId, g)
+		end)
+		if not ok then
+			return { ok = false, powod = tostring(lista), stan = stan }
+		end
+		local w = {}
+		for _, k in lista do
+			local p = k.profil
+			table.insert(w, { czas = k.czas, poziom = p.poziom, klasa = p.idKlasy or "", zloto = p.zloto, gemy = p.gemy })
+		end
+		return { ok = true, stan = stan, kopie = w }
+	end
+	if polecenie ~= "nowa_gra" and polecenie ~= "przywroc" then
+		return { ok = false, powod = "nieznane_polecenie" }
+	end
+	if zamykanie or z.wyszedl then
+		return { ok = false, powod = "wyjscie", stan = stan }
+	end
+	if z.reset then
+		return { ok = false, powod = "w_toku", stan = stan }
+	end
+	if stan ~= "aktywny" and not (stan == "po_resecie" and polecenie == "przywroc") then
+		return { ok = false, powod = if stan == "po_resecie" then "po_resecie" else "bez_zapisu", stan = stan }
+	end
+	local obecny = if stan == "aktywny" then daneDoZapisu(gracz, z) else nil
+	z.reset = true
+	wTrakcie += 1
+	local function koniec(ok: boolean, _powod: any)
+		wTrakcie -= 1
+		z.reset = nil
+		if ok then
+			z.stan = "po_resecie"
+			dolicz(if polecenie == "nowa_gra" then "LicznikNowychGier" else "LicznikPrzywrocen")
+			if gracz.Parent then
+				gracz:SetAttribute("StanGraczaZapis", z.stan)
+			end
+		elseif (z.wyszedl or zamykanie) and z.stan == "aktywny" then
+			-- gracz wyszedł w trakcie (zapis wyjścia był wstrzymany): oddajemy sesję, profil w rekordzie bez zmian
+			wTrakcie += 1
+			zapis.zapisz(gracz.UserId, nil, true, function()
+				wTrakcie -= 1
+			end)
+		end
+	end
+	local ok, powod = czekajNaWynik(function(g)
+		local function wynik(a, b)
+			koniec(a, b)
+			g(a, b)
+		end
+		if polecenie == "nowa_gra" then
+			zapis.nowaGra(gracz.UserId, obecny, wynik)
+		else
+			zapis.przywroc(gracz.UserId, obecny, wynik)
+		end
+	end)
+	if ok then
+		print(P .. string.format("zapis: %s dla gracza %d (panel admina) — rekord czeka na ponowne wejście",
+			polecenie, gracz.UserId))
+		return { ok = true, polecenie = polecenie, ostrzezenie = powod }
+	end
+	return { ok = false, powod = tostring(powod), stan = z.stan }
+end
+
+if zapisAdminaF and zapisAdminaF:IsA("BindableFunction") then
+	zapisAdminaF.OnInvoke = function(polecenie: any, gracz: any)
+		local ok, w = pcall(zapisAdmina, polecenie, gracz)
+		if ok then
+			return w
+		end
+		warn(P .. "ZapisAdmina: " .. tostring(w))
+		return { ok = false, powod = "blad" }
+	end
+end
 
 ------------------------------------------------------------------ haczyk testowy
 local function ktory(g: any): Player?

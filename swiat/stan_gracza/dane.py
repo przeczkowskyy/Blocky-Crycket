@@ -319,7 +319,14 @@ def podstawa():
                       "czeka": "Loading your save...",
                       "bez_zapisu": "Your progress is NOT being saved right now. Please rejoin."},
                   # nowy gracz z włączonym zapisem: wartości startowe zamiast testowych z PlayerStatsDefaults (Paweł)
-                  "start": {"gemy": 0, "zloto": 0}},
+                  "start": {"gemy": 0, "zloto": 0},
+                  # 5.12.2026 (Karol: panel admina, swiat/panel_admina — „nowa gra” i „przywróć poprzedni zapis”):
+                  # kopie zapasowe profilu pod kluczem `klucz` + UserId w tym samym magazynie, lista od najnowszej,
+                  # najwyżej `maks` i w granicach `limity` (najstarsze odpadają; jeden klucz ≤ 4 MB w DataStore);
+                  # Sygnaly/ZapisAdmina czeka na wynik najwyżej `czekaj_s`
+                  "kopie": {"klucz": "kopia_", "maks": 3, "czekaj_s": 30,
+                            "limity": {"wartosci_maks": 250000, "glebokosc_maks": 12, "napis_maks": 200,
+                                       "bajty_maks": 3500000}}},
         "rozklady_klas": {"tryb": ROZKLADY_KLAS, "atrybut": "RozkladyKlas", "tryby": ["wzorcowe", "classdata"]},
         "klasy_pawla": {"folder": "Shared", "modul": "ClassData", "czekaj_s": 10},
         # 30.11.2026: bez klucza „trening” (kontener TreningProba, sygnał PrzyrostStatystyki, atrybuty Wytrenowane… dla

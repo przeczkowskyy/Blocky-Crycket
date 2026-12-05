@@ -750,6 +750,163 @@ class TestZapisuB3(unittest.TestCase):
         self.assertEqual(LS.czyste_dane_pakietu(stary, kuznia)[1], "za_duzo", "przed 5.12 zapis kuźni by przepadał")
 
 
+def klucz_kopii(uid):
+    return G["kopie"]["klucz"] + str(uid)
+
+
+@unittest.skipIf(LM is None, "brak tools/walka/luau_mini.py")
+class TestZapisuAdmina(unittest.TestCase):
+    """Panel admina (5.12.2026, Karol: „nowa gra” i „przywróć poprzedni zapis”, swiat/panel_admina): Sygnaly/ZapisAdmina
+    — kopia obecnego profilu przed wyczyszczeniem, nowy gracz po ponownym wejściu, przywrócenie (i cofnięcie go), limit
+    kopii, odmowy, błędy usługi (rekord nietknięty), wyjście gracza w trakcie, żaden inny zapis w czasie i po resecie."""
+
+    def zagraj(self, s, g, zloto=500):
+        g.ustaw("Class", "Mage")
+        s.lup(g, zloto=zloto, doswiadczenie=12 + 35)  # → 3. poziom
+        self.assertEqual(s.atr(g, "Level"), 3)
+
+    def test_n1_nowa_gra_i_przywrocenie(self):
+        m = AR.Magazyn()
+        a = Serwer(m)
+        g = a.dolacz()
+        self.zagraj(a, g)
+        k0 = a.wywolaj("ZapisAdmina", "kopie", g.t)
+        self.assertEqual((k0["ok"], k0["stan"], len(k0["kopie"])), (True, "aktywny", 0))  # pusta tabela Luau = {}
+        w = a.wywolaj("ZapisAdmina", "nowa_gra", g.t)
+        self.assertTrue(w["ok"], w)
+        r = m.rekordy[klucz(101)]
+        self.assertIsNone(r.get("profil"), "rekord bez profilu: następne wejście = nowy gracz")
+        self.assertIsNone(r.get("sesja"), "sesja oddana — gracz może od razu wejść gdziekolwiek")
+        kopie = m.rekordy[klucz_kopii(101)]["kopie"]
+        self.assertEqual([(k["profil"]["zloto"], k["profil"]["poziom"], k["profil"]["idKlasy"]) for k in kopie],
+                         [(500, 3, "Mage")])
+        self.assertEqual(a.atr(g, "StanGraczaZapis"), "po_resecie")
+        self.assertEqual(a.k.atrybuty.get("LicznikNowychGier"), 1)
+        # gra trwa (panel przenosi gracza), ale nic już nie trafia do rekordu: ani zapis co co_s, ani zapis wyjścia
+        a.lup(g, zloto=9)
+        a.sw.krok(G["co_s"] + G["rozrzut_s"] + 1)
+        a.wyjdz(g)
+        a.zamknij()
+        self.assertIsNone(m.rekordy[klucz(101)].get("profil"))
+        self.assertEqual(a.wywolaj("ZapisAdmina", "nowa_gra", g.t)["powod"], "zly_gracz", "gracza już nie ma")
+        # drugi serwer: nowy gracz (wartości startowe, bez klasy), kopia widoczna w panelu
+        b = Serwer(m)
+        b.sw.czas = a.sw.czas
+        g2 = b.dolacz()
+        self.assertEqual((b.atr(g2, "StanGraczaZapis"), b.atr(g2, "Level"), b.atr(g2, "Gold"), b.atr(g2, "Gems")),
+                         ("aktywny", 1, 0, G["start"]["gemy"]))
+        self.assertIsNone(g2.atrybuty.get("Class") if g2.atrybuty.get("Class") != PAWEL.get("Class") else None)
+        k = b.wywolaj("ZapisAdmina", "kopie", g2.t)
+        self.assertEqual([(x["poziom"], x["klasa"], x["zloto"]) for x in k["kopie"]], [(3, "Mage", 500)])
+        # nowa gra trwa: trochę Złota, potem „przywróć” — wraca stary zapis, a nowa gra idzie do kopii (cofnięcie)
+        b.lup(g2, zloto=7)
+        w = b.wywolaj("ZapisAdmina", "przywroc", g2.t)
+        self.assertTrue(w["ok"], w)
+        self.assertEqual(m.rekordy[klucz(101)]["profil"]["zloto"], 500)
+        self.assertIsNone(m.rekordy[klucz(101)].get("sesja"))
+        self.assertEqual([x["profil"]["zloto"] for x in m.rekordy[klucz_kopii(101)]["kopie"]], [7])
+        b.wyjdz(g2)
+        c = Serwer(m)
+        c.sw.czas = b.sw.czas
+        g3 = c.dolacz()
+        self.assertEqual((c.atr(g3, "Level"), c.atr(g3, "Gold"), c.atr(g3, "Class")), (3, 500, "Mage"))
+        # przywrócenie po przywróceniu = powrót do nowej gry (nic nie ginie)
+        self.assertTrue(c.wywolaj("ZapisAdmina", "przywroc", g3.t)["ok"])
+        self.assertEqual(m.rekordy[klucz(101)]["profil"]["zloto"], 7)
+        self.assertEqual([x["profil"]["zloto"] for x in m.rekordy[klucz_kopii(101)]["kopie"]], [500])
+        self.assertEqual((a.ostrzezenia(), b.ostrzezenia(), c.ostrzezenia()), ([], [], []))
+
+    def test_n2_odmowy(self):
+        m = AR.Magazyn()
+        s = Serwer(m)
+        g = s.dolacz()
+        self.assertEqual(s.wywolaj("ZapisAdmina", "przywroc", g.t)["powod"], "brak_kopii")
+        self.assertEqual(s.wywolaj("ZapisAdmina", "skasuj", g.t)["powod"], "nieznane_polecenie")
+        self.assertEqual(s.wywolaj("ZapisAdmina", "nowa_gra", "nie gracz")["powod"], "zly_gracz")
+        self.assertTrue(s.wywolaj("ZapisAdmina", "nowa_gra", g.t)["ok"])
+        self.assertEqual(s.wywolaj("ZapisAdmina", "nowa_gra", g.t)["powod"], "po_resecie", "drugi raz: zapis już pusty")
+        self.assertEqual(len(m.rekordy[klucz_kopii(101)]["kopie"]), 1, "bez podwójnej kopii")
+        # po resecie wolno przywrócić (gracz jeszcze w grze) — bez odkładania pamięci serwera do kopii
+        self.assertTrue(s.wywolaj("ZapisAdmina", "przywroc", g.t)["ok"])
+        self.assertEqual(len(m.rekordy[klucz_kopii(101)]["kopie"]), 0)
+        # zapis wyłączony (próba gry bez magazynu): nic do czyszczenia
+        s2 = Serwer(AR.Magazyn(), wlaczony=False)
+        g2 = s2.dolacz()
+        self.assertEqual(s2.wywolaj("ZapisAdmina", "nowa_gra", g2.t)["powod"], "zapis_wylaczony")
+        # gracz bez zapisu (wczytanie padło) — odmowa
+        m3 = AR.Magazyn()
+        m3.bledy = 100
+        s3 = Serwer(m3)
+        g3 = s3.dolacz()
+        s3.sw.krok(60)
+        m3.bledy = 0
+        self.assertEqual(s3.wywolaj("ZapisAdmina", "nowa_gra", g3.t)["powod"], "bez_zapisu")
+        self.assertNotIn(klucz_kopii(101), m3.rekordy)
+
+    def test_n3_najwyzej_maks_kopii_od_najnowszej(self):
+        m = AR.Magazyn()
+        czas = None
+        for i in range(G["kopie"]["maks"] + 2):
+            s = Serwer(m)
+            if czas is not None:
+                s.sw.czas = czas + 10
+            g = s.dolacz()
+            s.lup(g, zloto=100 + i)
+            self.assertTrue(s.wywolaj("ZapisAdmina", "nowa_gra", g.t)["ok"])
+            s.wyjdz(g)
+            czas = s.sw.czas
+        kopie = m.rekordy[klucz_kopii(101)]["kopie"]
+        n = G["kopie"]["maks"] + 1
+        self.assertEqual([k["profil"]["zloto"] for k in kopie], [100 + n - j for j in range(G["kopie"]["maks"])])
+        czasy = [k["czas"] for k in kopie]
+        self.assertEqual(czasy, sorted(czasy, reverse=True))
+
+    def test_n4_bledy_uslugi_rekord_nietkniety(self):
+        import copy
+        m = AR.Magazyn()
+        s = Serwer(m)
+        g = s.dolacz()
+        self.zagraj(s, g, zloto=40)
+        s.sw.krok(G["co_s"] + G["rozrzut_s"] + 1)
+        przed = copy.deepcopy(m.rekordy[klucz(101)]["profil"])
+        # kopia nie da się zapisać (usługa pada przez wszystkie próby): rekord nietknięty, gra na zapisie dalej
+        m.bledy = 100
+        w = s.wywolaj("ZapisAdmina", "nowa_gra", g.t)
+        m.bledy = 0
+        self.assertEqual((w["ok"], w["powod"]), (False, "blad"))
+        self.assertEqual(m.rekordy[klucz(101)]["profil"], przed)
+        self.assertNotIn(klucz_kopii(101), m.rekordy)
+        self.assertEqual(s.atr(g, "StanGraczaZapis"), "aktywny")
+        s.lup(g, zloto=2)
+        s.sw.krok(G["co_s"] + G["rozrzut_s"] + 1)
+        self.assertEqual(m.rekordy[klucz(101)]["profil"]["zloto"], 42, "zwykły zapis wrócił po nieudanym resecie")
+        # inny serwer przejął sesję: kopia jest, ale rekordu nie czyścimy (utracona blokada)
+        m.rekordy[klucz(101)]["sesja"] = {"serwer": "inny", "czas": s.sw.czas}
+        w = s.wywolaj("ZapisAdmina", "nowa_gra", g.t)
+        self.assertEqual((w["ok"], w["powod"]), (False, "utracona_blokada"))
+        self.assertEqual(m.rekordy[klucz(101)]["profil"]["zloto"], 42)
+        self.assertEqual(len(m.rekordy[klucz_kopii(101)]["kopie"]), 1)
+
+    def test_n5_wyjscie_w_trakcie_oddaje_sesje(self):
+        m = AR.Magazyn()
+        s = Serwer(m)
+        g = s.dolacz()
+        s.lup(g, zloto=30)
+        s.sw.krok(G["co_s"] + G["rozrzut_s"] + 1)
+        # gracz wychodzi w trakcie zapisu kopii, a zapis rekordu pada: zapis wyjścia był wstrzymany — sesja oddana
+        def wyjscie():
+            s.wyjdz(g)
+            m.bledy = 100
+        m.podczas = wyjscie
+        w = s.wywolaj("ZapisAdmina", "nowa_gra", g.t)
+        m.bledy = 0
+        s.sw.krok(G["odstep_s"] * 64)
+        self.assertFalse(w["ok"])
+        r = m.rekordy[klucz(101)]
+        self.assertEqual(r["profil"]["zloto"], 30, "profil w rekordzie bez zmian")
+        self.assertIsNone(r.get("sesja"), "sesja oddana mimo wstrzymanego zapisu wyjścia")
+
+
 if __name__ == "__main__":
     for strumien in (sys.stdout, sys.stderr):
         if hasattr(strumien, "reconfigure"):

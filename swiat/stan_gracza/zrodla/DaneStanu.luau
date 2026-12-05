@@ -233,6 +233,12 @@ return {
 			bez_zapisu = "Your progress is NOT being saved right now. Please rejoin.",
 		},
 		start = { gemy = 0, zloto = 0 },
+		kopie = {
+			klucz = "kopia_",
+			maks = 3,
+			czekaj_s = 30,
+			limity = { wartosci_maks = 250000, glebokosc_maks = 12, napis_maks = 200, bajty_maks = 3500000 },
+		},
 	},
 	rozklady_klas = { tryb = "wzorcowe", atrybut = "RozkladyKlas", tryby = { "wzorcowe", "classdata" } },
 	klasy_pawla = { folder = "Shared", modul = "ClassData", czekaj_s = 10 },
@@ -2558,5 +2564,5 @@ return {
 			{ znana = 9999, nowa = 10000, pula = 5, wynik = { 9999, 5, "ok" } },
 		},
 	},
-	skrot = "321f20fbce97",
+	skrot = "f4c4b9cfd575",
 }
