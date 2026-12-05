@@ -2,6 +2,25 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-05T18:25:06+01:00",
- "prace": []
+ "aktualizacja": "2026-12-05T18:50:51+01:00",
+ "prace": [
+  {
+   "id": "uwagi-przejazd-0512",
+   "tytul": "Poprawki po pierwszym przejezdzie: lup po walce, mistrz gier, ekwipunek",
+   "stan": "w_toku",
+   "start": "2026-12-05T18:50:51+01:00",
+   "koniec_szacowany": "2026-12-05T20:20:51+01:00",
+   "aktualizacja": "2026-12-05T18:50:51+01:00",
+   "obszary": [
+    "swiat/test_walki2/zrodla/InterfejsWalki2.luau",
+    "swiat/stan_gracza/**",
+    "src/server/MistrzGier.server.luau",
+    "src/client/EquipmentPanelClient.client.luau",
+    "src/client/EkwipunekStan.luau",
+    "src/client/KotRasySwiatClient.client.luau"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
