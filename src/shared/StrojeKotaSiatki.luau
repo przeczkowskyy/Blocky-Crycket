@@ -486,6 +486,18 @@ function S.zaloz(model: Instance, id: string, skala: number?): { BasePart }
 	end
 	m.Parent = f
 	local efekty = glowny and glowny:GetAttribute("Efekty")
+	if glowny and type(efekty) == "string" and string.find(efekty, "pryzmat", 1, true) then
+		-- Paweł 5.12.2026: zbroja bez tęczowej obwódki Unique (słowo „pryzmat” klienta efektów broni); pozostałe
+		-- efekty zostają. Zmiana tylko na kopii założonej na kota — wzór w ZbrojeKota i bronie bez zmian.
+		local bez = {}
+		for nazwa in string.gmatch(efekty, "[^,%s]+") do
+			if nazwa ~= "pryzmat" then
+				table.insert(bez, nazwa)
+			end
+		end
+		efekty = table.concat(bez, ",")
+		glowny:SetAttribute("Efekty", efekty)
+	end
 	if glowny and type(efekty) == "string" and efekty ~= "" then
 		local zaczep = glowny:FindFirstChild("Efekt_Chmura")
 		if zaczep and zaczep:IsA("Attachment") and string.find("," .. efekty .. ",", ",chmura,", 1, true) then

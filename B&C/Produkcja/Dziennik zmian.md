@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Pawła (zbroje Unique bez tęczowej obwódki)
+- **Skąd:** Paweł 5.12, po wyjaśnieniu, skąd obwódka: „dalej widze teczowa obwudke na smoku”. Agent zrozumiał to jako polecenie zdjęcia obwódki ze zbroi.
+- **Co zrobione:** `src/shared/StrojeKotaSiatki.luau` — przy zakładaniu zbroi na kota z kopii bryły głównej znika słowo `pryzmat` z atrybutu `Efekty`, więc klient efektów Karola nie tworzy na niej tęczowego `Highlight`. Pozostałe efekty zbroi (aura, łuki, puls, pył, chmura) zostają. Wzory w `ReplicatedStorage/ZbrojeKota`, klient efektów Karola i **bronie Unique bez zmian** — na broni (np. Miecz Gromu) obwódka nadal jest.
+- **Sprawdzone w Play (jedna sesja, zapis gracza wyłączony):** zbroje Smoka, Ninja i Arcykota na kocie w świecie — 0 obwódek, efekty cząsteczkowe grają, konsola czysta. **Niesprawdzone:** walka, inni gracze, ocena okiem człowieka.
+- **Status:** odwracalne jedną zmianą w module Pawła. D-195 (propozycja, bez podpisu) nie zmienione; pytanie 171 w [[Pytania otwarte]] zostaje otwarte dla broni i dla zdania Karola.
+- Pliki: `src/shared/StrojeKotaSiatki.luau`; notatki: [[Pytania otwarte]] (171).
+
 ## 2026-12-05 · Claude Code u Pawła (zbroje gładkie Wojownika Lasu w grze, poprawki wgrane, ikony tarcz, kuźnia po podziale, bieg ninja, naprawa okien)
 - **Skąd:** polecenia Pawła z 5.12: „dopracuj jeszcez mozliwe jak najlepiej modele zbroi ogarnimijym tenm set wojownika do lasu, ogarnij tarcze powgrywaj co trzeba do stedio porob poprawki temu co ich wymaga” oraz „czemu te unique maja jakas tenczowa obudke i dodajmy specjalna animacje biegu dla setu ninji ktora bedzie na wzor naruto run ze kotek bedzie rece tak do tylu dawac”.
 - **Wojownik Lasu — 5 zestawów gładkich, 25 części, w grze:** Podwórkowy, Targowy, Kuchenny, Mleczarz, Giermek — zbudowane z arkuszy Pawła `assets/refs/przedmioty_rycerz/zestaw_<zestaw>.jpg` w nowym module `swiat/postacie/zbroje_gladkie_las_wojownik.py`. Części mają te same id co przedmioty gry (`kot_rycerz_<zestaw>_{helm,zbroja,rekawice,pas,buty}`), więc w świecie i w walce zastępują modele klockowe (pierwszeństwo `Shared.StrojeKotaSiatki`). Moduł Karola `StrojeKotaWojownika.luau` nietknięty — jego przymierzalnia może nadal pokazywać klockowe. Kontrola na 7 rasach: pokrycie co najmniej +0,024 studa, spoczynek czysty, klipy najwyżej 0,23 studa. `ReplicatedStorage/ZbrojeKota` ma teraz **220 wzorów w 44 zestawach**. Plansza: `swiat/postacie/wynik/zbroje_gladkie/_zbiorcza_las_wojownik.jpg`.

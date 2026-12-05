@@ -1788,7 +1788,7 @@ Szczegóły: propozycja D-233 w [[Rejestr decyzji]]. W grze w Studio od 5.12; pr
 - Do wyboru: (a) zostaje; (b) cieńsza albo słabsza; (c) tylko na broni, bez zbroi; (d) zdjąć w świecie, zostawić w oknach.
 Gra: bc
 
-Szczegóły: obwódkę gra klient efektów Karola (`swiat/efekty_broni/README.md`), obejmuje cały przedmiot — zmiana jest w jego plikach. D-195 to propozycja bez podpisu. Agent niczego nie zmieniał.
+Szczegóły: obwódkę gra klient efektów Karola (`swiat/efekty_broni/README.md`), obejmuje cały przedmiot. D-195 to propozycja bez podpisu. Dopisek 5.12: po słowach Pawła „dalej widze teczowa obwudke na smoku” agent zdjął obwódkę ze **zbroi** Unique (zmiana w module Pawła `StrojeKotaSiatki`, odwracalna); na **broniach** Unique obwódka została — to pliki Karola. Do rozstrzygnięcia zostaje broń i zdanie Karola.
 **Odpowiedź:**
 
 ## 172. Wojownik Lasu: nowe ikony 2D z arkuszy Pawła?
