@@ -1,0 +1,27 @@
+{
+ "id": "r-20261205-191822-88ba",
+ "tytul": "Proce z gumką i koszyczkiem",
+ "opis_md": "Obie proce kota-Zwiadowcy mają teraz gumkę i koszyczek na kamyk, a Proca z Gałęzi (ta, którą Zwiadowca dostaje na start) jest gładka i wierna ikonie zamiast starego klockowego patyka.\n\n**Co się zmieniło**\n- **Proca z Gałęzi:** nowy gładki model z ikony UI — brązowe drewno z pierścieniami, czerwone owijki na obu ramionach, czerwona gumka do skórzanego koszyczka. Zastępuje stary klockowy model w ręce.\n- **Proca z Wyrzuconego Drewna:** zostaje jej gładki model, ale dostała zielony koszyczek z siateczki (jak na ikonie) i zieloną gumkę. Wcześniej koszyczek był białą kulką.\n- **W ataku** gumka naciąga się do lewej łapy kota, a koszyczek jedzie razem z nią (to samo robi test w grze).\n- **Chwyt:** rękojeść przechodzi przez środek pięści. Odstęp od ciała w spoczynku, chodzie i ataku jest dodatni (od +0,12 do +0,34 studa); gumka i koszyczek też nie wchodzą w kota (margines ponad +0,04 w najciaśniejszej klatce, ok. +0,07 w pozostałych).\n\n**Gdzie to jest:** w Studio zamieniono akcesoria `BronieKlas/zwiad_proca_z_galezi` i `BronieKlas/bagno_proca_z_drewna` (tryb Edit, z punktami historii). Nic nie opublikowano, Lighting nietknięty.\n\n**Czego jeszcze nie ma:** próby w trybie Play — Karol grał w Studio, więc nie uruchamiałem Play. Pełna regresja walki pójdzie w nocy. Ocena „na kocie w grze” opiera się na planszach z Blendera i liczbach z kontroli klatek.\n\n**Co ocenić:** czy gumka i koszyczek wyglądają jak na ikonach i czy chwyt w ręce jest dobry.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-05T19:18:22+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/bronie_gladkie_proce.py",
+   "etykieta": "Moduł budujący obie proce"
+  },
+  {
+   "typ": "notatka",
+   "cel": ".claude/skills/modele-z-ikon/SKILL.md",
+   "etykieta": "Metoda modeli z ikon"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "pytanie": "Czy proce z gumką i koszyczkiem wyglądają jak trzeba?",
+ "gra": "bc"
+}
