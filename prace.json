@@ -2,24 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-05T18:20:32+01:00",
- "prace": [
-  {
-   "id": "stare-bronie-ramki",
-   "tytul": "Stare bronie z gry, ramki rzadkości zbroi",
-   "stan": "w_toku",
-   "etap": "Sejf, raport i wypchnięcie",
-   "start": "2026-12-05T17:41:36+01:00",
-   "koniec_szacowany": "2026-12-05T19:10:00+01:00",
-   "aktualizacja": "2026-12-05T18:20:32+01:00",
-   "obszary": [
-    "swiat/kowal_proba",
-    "swiat/stroje_proba",
-    "swiat/sklep_proba",
-    "studio:BronieKlas"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-05T18:25:06+01:00",
+ "prace": []
 }
