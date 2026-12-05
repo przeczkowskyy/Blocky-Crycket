@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 wieczorem · Claude Code u Pawła (scenka kowala przy wykuwaniu)
+- **Skąd:** Paweł 5.12: „tak jak ulepszaliśmy animację maga, ulepszmy animację kowala”.
+- **Co (D-239 💡):** nowy moduł `src/client/ScenkaKowala.luau` — kopia kowala Karola sterowana kodem kuje w rytm bębna coraz szybciej (7 uderzeń), przy każdym trafieniu kreskówkowe iskry z ciemnym obrysem, gwiazdka i pierścień uderzenia, „CLANG!”, metaliczny dźwięk (Pro Sound Effects z Creator Store, darmowy), sztaba rozżarza się, chmurka z „?” puchnie; na koniec wielki zamach (sztaba mieni się kolorami rzadkości) i finałowe „KA-BLANG!” razem z zatrzymaniem bębna, kowal wznosi młot (od Epic podskakuje). Pozy z klipu „kucie” Karola, uderzenie dobrane kinematyką (twarz obucha na wierzchu sztaby, 0,3 st od środka).
+- **Kadr:** `KinoLosowania.luau` — kamera kowala z przodu, z prawej i wyżej; chmurka mniejsza i na sztabie (młot w nią trafia, jak w pierwotnym pomyśle D-236); manekin przy wejściu i tabliczka z imieniem kowala ukryte u gracza na czas scenki. `OknoKuzniClient`: bez zastępczego stukotu, kolory rzadkości do scenki.
+- **Pliki Karola nietknięte:** oryginał kowala ukryty lokalnie, jego wizualia scenki kuźni ukryte, a stukot wyciszony na czas scenki.
+- **Próba w Play:** bez wykuwania na serwerze i bez zmian zapisu gracza; Rare i Legendary bez błędów skryptów (ostrzeżenia tylko o brakującej teksturze PBR miecza `kot_rycerz_kuchenny_miecz`, sprzed tej zmiany). Film 19 s wysłany Pawłowi i w raporcie na panelu.
+- **Wdrożone w Studio** (tryb Edit, punkty historii przed i po, kontrola składni OK): `ScenkaKowala`, `KinoLosowania`, `OknoKuzniClient`.
+- **Pliki:** [[Rejestr decyzji]] (D-239), [[Zadania]].
+
 ## 2026-12-05 wieczorem · Claude Code u Karola (proce z gumką i koszyczkiem)
 - **Skąd:** Karol po pierwszym przejeździe gry: „Trzeba lekko poprawić proce” i „stare dziwne modele w ręce”.
 - **Co:** obie proce Zwiadowcy mają gładki model z ikony UI z gumką i koszyczkiem. **Proca z Gałęzi** (broń startowa) — nowy gładki model zamiast klockowego patyka (drewno z pierścieniami, czerwone owijki, skórzany koszyczek, 2848 trójkątów). **Proca z Wyrzuconego Drewna** — koszyczek jako zielona siateczka (osobna siatka `Guma_Kieszonka`, 3092 trójkąty drewna) zamiast białej kulki. W grze gumka to dwa Beamy od końców ramion do koszyczka, a w ataku koszyczek jedzie razem z lewą łapą kota (test `CieciwaLuku`); wcześniej koszyczek był kulką z klocka, a na planszach Blendera gumki i koszyczka w ogóle nie było.

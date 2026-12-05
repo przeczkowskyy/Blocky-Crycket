@@ -37,6 +37,13 @@ end)
 if not okMaga or type(SM) ~= "table" then
 	SM = nil
 end
+-- scenka kowala przy wykuwaniu (wzór ScenkaMaga): osobny moduł obok
+local okKowala, SKow = pcall(function()
+	return require(script.Parent:WaitForChild("ScenkaKowala", 5)) :: any
+end)
+if not okKowala or type(SKow) ~= "table" then
+	SKow = nil
+end
 
 local K = {}
 local gracz = Players.LocalPlayer
@@ -102,17 +109,21 @@ local function miejsce(rodzaj: string): (Vector3?, Vector3?)
 end
 
 ------------------------------------------------------------ kadr: kamera z boku-przodu, bez ścian między nią a celem
-local function kadr(cel: Vector3, akt: Vector3?, pomin: { Instance }, mag: boolean?): (Vector3, Vector3)
+local function kadr(cel: Vector3, akt: Vector3?, pomin: { Instance }, mag: boolean?, kowal: boolean?): (Vector3, Vector3)
 	local d = if akt then (akt - cel) * Vector3.new(1, 0, 1) else Vector3.new(0, 0, -1)
 	d = if d.Magnitude > 0.1 then d.Unit else Vector3.new(0, 0, -1)
-	-- u maga kadr z przodu i wyżej, żeby zmieścił się uniesiony kostur i krąg na ladzie
-	local patrz = (if akt then cel:Lerp(akt, 0.3) else cel) + Vector3.new(0, if mag then 1.5 else 0.9, 0)
+	-- u maga kadr z przodu i wyżej, żeby zmieścił się uniesiony kostur i krąg na ladzie; u kowala szerzej i wyżej,
+	-- żeby zmieścił się młot nad głową
+	local patrz = (if akt then cel:Lerp(akt, 0.3) else cel) + Vector3.new(0, if mag then 1.5 elseif kowal then 1.4 else 0.9, 0)
 	local rp = RaycastParams.new()
 	rp.FilterType = Enum.RaycastFilterType.Exclude
 	rp.FilterDescendantsInstances = pomin
-	local DYST, WYS = if mag then 8.5 else 7.5, if mag then 3.4 else 2.6
+	local DYST = if mag then 8.5 elseif kowal then 9 else 7.5
+	local WYS = if mag then 3.4 elseif kowal then 4.4 else 2.6
 	local najlepsza, najdalej = nil, -1
-	local katy = if mag then { 18, -18, 8, -8, 30, -30, 45, -45 } else { 35, -35, 55, -55, 15, -15, 80, -80 }
+	local katy = if mag then { 18, -18, 8, -8, 30, -30, 45, -45 }
+		elseif kowal then { -26, -34, -18, -42, -50, 22, 32, 12 } -- z przodu, z prawej i wyżej: głowa kowala nad chmurką
+		else { 35, -35, 55, -55, 15, -15, 80, -80 }
 	for _, kat in katy do
 		local r = math.rad(kat)
 		local kier = -d
@@ -351,6 +362,9 @@ local function sprzataj(s: any)
 	if s.mag then
 		pcall(SM.sprzataj, s)
 	end
+	if s.kowal then
+		pcall(SKow.sprzataj, s)
+	end
 	if s.polaczenie then
 		s.polaczenie:Disconnect()
 		s.polaczenie = nil
@@ -436,7 +450,7 @@ function K.start(rodzaj: string, dane: any)
 	if kow then
 		table.insert(pomin, kow)
 	end
-	local poz, patrz = kadr(cel, akt, pomin, rodzaj == "enchanter")
+	local poz, patrz = kadr(cel, akt, pomin, rodzaj == "enchanter", rodzaj == "kuznia" and SKow ~= nil)
 	s.poz, s.patrz = poz, patrz
 	s.najazd = 0 -- 0 → 1 przy wyniku
 	s.wstrzas = 0
@@ -470,9 +484,21 @@ function K.start(rodzaj: string, dane: any)
 		end
 	end
 
-	-- chmurka mgły z „?” nad kowadłem (do końca bębna)
+	-- kuźnia: scenka kowala (kopia kowala kuje w rytm bębna, iskry, „CLANG!”, rozżarzona sztaba)
+	if rodzaj == "kuznia" and SKow then
+		local ok, w = pcall(SKow.start, s, d)
+		if ok and w then
+			s.kowal = true
+			dym.Rate = 3
+		elseif not ok then
+			warn("[KinoLosowania] scenka kowala: " .. tostring(w))
+		end
+	end
+
+	-- chmurka mgły z „?” nad kowadłem (do końca bębna); przy scence kowala niżej i mniejsza — siedzi na sztabie,
+	-- a młot kowala trafia w nią (D-236: „kowal kuł przedmiot zakryty chmurką”), głowa kowala zostaje nad nią
 	if rodzaj == "kuznia" then
-		local b = billboard(kotw, "Chmurka", 3.4, Vector3.zero)
+		local b = billboard(kotw, "Chmurka", 3.4, if s.kowal then Vector3.new(0, -0.6, 0) else Vector3.zero)
 		local obraz = grafika("KuzniaChmuraPytajnik")
 		local img: GuiObject
 		if obraz then
@@ -518,7 +544,13 @@ function K.start(rodzaj: string, dane: any)
 				warn("[KinoLosowania] scenka maga: " .. tostring(blad))
 			end
 		end
-		if obuch and obuch:IsA("BasePart") then
+		if s.kowal then
+			local ok, blad = pcall(SKow.krok, s, t, dt)
+			if not ok and not s.bladKowala then
+				s.bladKowala = true
+				warn("[KinoLosowania] scenka kowala: " .. tostring(blad))
+			end
+		elseif obuch and obuch:IsA("BasePart") then
 			local y = obuch.Position.Y
 			if poprzY then
 				if y < poprzY - 0.004 then
@@ -541,7 +573,7 @@ function K.start(rodzaj: string, dane: any)
 		-- chmurka oddycha i lekko się buja; po uderzeniu krótko „puchnie”
 		if s.chmurka and not s.wynik and t > 0.5 then
 			local dm = if s.dmuch then math.max(0, 1 - (t - s.dmuch) / 0.2) else 0
-			local k = 1 + math.sin(t * 3.2) * 0.04 + dm * 0.08
+			local k = (1 + math.sin(t * 3.2) * 0.04 + dm * 0.08) * (s.chmurkaSkala or 1)
 			s.chmurka.Size = UDim2.fromScale(k, k)
 			s.chmurka.Rotation = math.sin(t * 1.7) * 6
 		end
@@ -649,6 +681,9 @@ function K.wynik(rodzaj: string, dane: any)
 	end
 	if s.mag then
 		pcall(SM.wynik, s, kol, mocna)
+	end
+	if s.kowal then
+		pcall(SKow.wynik, s, kol, mocna)
 	end
 	s.iskry.Color = ColorSequence.new(kol)
 	s.iskry:Emit(if mocna then 45 else 22)

@@ -1,0 +1,20 @@
+{
+ "id": "r-20261205-204741-b5b5",
+ "tytul": "Scenka kowala przy wykuwaniu — film z gry",
+ "opis_md": "Film z Play w Studio (19 s): dwa wykucia przy kowalu, Rare i Legendary, z prawdziwym bębnem i kartą wyniku.\n\n**Scenka kowala (D-239, propozycja, wzór: scenka maga D-238):**\n- Kowal unosi młot i kuje coraz szybciej w rytm bębna (7 uderzeń). Przy każdym trafieniu: kreskówkowe iskry z ciemnym obrysem, gwiazdka i pierścień uderzenia, „CLANG!”, metaliczny dźwięk i wstrząs kamery.\n- Sztaba na kowadle rozżarza się z każdym uderzeniem. Chmurka z „?” siedzi na sztabie, a młot w nią trafia (pierwotny pomysł z D-236).\n- Ostatnie pół sekundy: wielki zamach nad głową, a sztaba mieni się kolorami rzadkości.\n- Bęben staje → finałowe „KA-BLANG!”, przedmiot się pokazuje, a kowal wznosi młot. Od Epic podskakuje i wymachuje młotem.\n- Pliki Karola nie są ruszane: w scenie gra lokalna kopia kowala z pozami z jego klipu „kucie”.\n\nDo decyzji Pawła: przycisk „pomiń” albo krótsza scenka od drugiego wykucia lub zaklęcia z rzędu — jedna decyzja dla kuźni i maga.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-05T20:47:41+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/ScenkaKowala.luau",
+   "etykieta": "ScenkaKowala"
+  }
+ ],
+ "zrzuty": [],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}

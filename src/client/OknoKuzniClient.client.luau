@@ -436,13 +436,14 @@ forgeBtn.Activated:Connect(function()
 	rysujSrodek()
 	-- SCENKA: okno znika, w świecie gra animacja kowala (Karol — sygnał ScenkaLosowania), bęben kręci się z boku
 	pokazOkno(false)
-	L.scenka("start", "kuznia", { czas = L.CZAS_BEBNA, rodzaj = rodzaj, slot = w.przedmiot.slot, gui = gui })
-	task.spawn(function() -- uderzenia młota: dźwięk zastępczy, dopóki nie ma animacji kowala
-		for i = 1, 5 do
-			L.sound("hit", 0.45, 0.9 + i * 0.05)
-			task.wait(0.5)
+	-- uderzenia młota z dźwiękiem gra scenka kowala (ScenkaKowala); sztaba mieni się kolorami rzadkości powyżej Common
+	local kolory = {}
+	for i, r in ipairs(Dane.Rzadkosci) do
+		if i > 1 then
+			table.insert(kolory, r.kolor)
 		end
-	end)
+	end
+	L.scenka("start", "kuznia", { czas = L.CZAS_BEBNA, rodzaj = rodzaj, slot = w.przedmiot.slot, gui = gui, kolory = kolory })
 	local pula = {}
 	for _, r in ipairs(Dane.Rzadkosci) do
 		table.insert(pula, { id = r.id, tekst = r.nazwa, kolor = r.kolor, plyta = Icons["LosPlyta" .. r.id] })
