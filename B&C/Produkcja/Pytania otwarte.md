@@ -1825,6 +1825,7 @@ Szczegóły: losowa liczba i składniki w ekwipunku (OTHERS) są zrobione 5.12 �
 - 8 grafik z Higgsfield (baner nazwy zwykły / rzadki / boss, pastylki poziomu i rangi, miecze) czeka w `assets/processed/Enemy*.png`; plansza: `assets/raw/EnemyNameplates/kontrola.jpg` (tylko na komputerze Pawła — `assets/raw` nie jest w repo).
 - Paweł: „tak” na wgranie do Roblox? (albo: popraw — co).
 - **Stan 5.12:** wgrane 8 z 8 po „tak” Pawła na czacie z agentem („masz tak na wgranie”); numery w `assets/manifest.json`. Otwarte zostaje tylko podpięcie.
+- **Stan 5.12 (wieczór):** na prośbę Pawła („wyślij Karolowi… żeby je wgrał, jeśli to jego silnik”) raport w panelu dla Karola z planszą 8 grafik i numerami (`r-20261205-171748-19de`).
 - Podpięcie: (a) Karol podmienia rysowane ramki w swoim kliencie potworów; (b) agent Pawła robi to w pliku Karola za jego zgodą; (c) osobna nakładka bez zmian w jego pliku (kruche).
 Gra: bc
 

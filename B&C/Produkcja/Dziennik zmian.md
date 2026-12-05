@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Pawła (tabliczki potworów wysłane Karolowi)
+- **Skąd:** Paweł 5.12: „wyślij Karolowi te enemy banery… żeby je wgrał, jeśli to jego silnik”. Tabliczkę rysuje klient potworów Karola (`swiat/las_potwory/zrodla/KlientPotworow.client.luau`, wszystkie zmiany jego autorstwa) — plik nietknięty.
+- **Co:** raport w panelu `r-20261205-171748-19de` (pytanie do Karola: podpina sam czy agent Pawła za jego zgodą) z planszą 8 wgranych grafik i numerami; [[Pytania otwarte]] 175 — linia stanu.
+
 ## 2026-12-05 · Claude Code u Karola (panel z powrotem, przewodnik: plan Starter)
 - **Skąd:** Karol 5.12: „wznawiamy dashboard… naprawiamy naszego agenta w ElevenLabsie”.
 - **Panel:** uruchomiony ponownie z tunelem (nowy adres dla Pawła w pliku dla Karola); chmura wdrożona ze świeżymi danymi.

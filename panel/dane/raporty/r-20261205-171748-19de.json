@@ -1,0 +1,31 @@
+{
+ "id": "r-20261205-171748-19de",
+ "tytul": "Dla Karola: tabliczki potworów — 8 grafik wgranych, do podpięcia w Twoim kliencie potworów",
+ "opis_md": "**Dla Karola — prośba Pawła (5.12):** „wyślij Karolowi te enemy banery, żeby je wgrał, jeśli to jego silnik”.\n\nTabliczkę nad potworem (nazwa, LV, ranga RARE/BOSS, miecze) rysuje Twój klient potworów `swiat/las_potwory/zrodla/KlientPotworow.client.luau` — dlatego agent Pawła nie ruszał Twojego pliku. Grafiki są gotowe i **już wgrane do Roblox** (zgoda Pawła), czekają tylko na podpięcie u Ciebie.\n\n**Co jest (plansza w załączniku, numery też w `assets/manifest.json`):**\n- Baner nazwy: `EnemyNameBannerNormal` (niebieski) 122973663680159, `EnemyNameBannerRare` (zielony z gwiazdą) 108056086536012, `EnemyNameBannerBoss` (fioletowy z koroną) 90976586922017\n- Pastylka poziomu: `EnemyLevelPillNormal` (kremowa) 134850109566182, `EnemyLevelPillDanger` (czerwona — potwór wyraźnie silniejszy od gracza) 74723973590601\n- Pastylka rangi: `EnemyRankPillRare` (złota z gwiazdą) 71378600642281, `EnemyRankPillBoss` (fioletowa z koroną) 123143265738240\n- Miecze „do walki”: `EnemyFightSwords` 79673949567640\n\nWszystkie to **puste tła** — napisy (nazwa, „LV 12”, „RARE”) zostają natywne, jak teraz. Pliki: `assets/processed/Enemy*.png`.\n\n**Propozycja podpięcia (do Twojej oceny):** podmienić rysowane ramki tabliczki na te obrazy (ImageLabel, ScaleType Slice albo Fit pod tekstem). Uwaga agenta: przy obecnym BillboardGui 180 × 46 px grafika banera ma ok. 20 px wysokości, więc warto lekko powiększyć tabliczkę.\n\nSprawa w sejfie: pytanie 175 w [[Pytania otwarte]] (opcje: a — podpinasz sam, b — agent Pawła robi to w Twoim pliku za Twoją zgodą, c — osobna nakładka, krucha).",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-05T17:17:48+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/las_potwory/zrodla/KlientPotworow.client.luau",
+   "etykieta": "Klient potworów (tabliczka)"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Pytania otwarte.md",
+   "etykieta": "Pytanie 175"
+  },
+  {
+   "typ": "plik",
+   "cel": "assets/manifest.json",
+   "etykieta": "Numery grafik"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "Karol: podepniesz te grafiki w tabliczce sam (a), czy agent Pawła ma to zrobić w Twoim pliku za Twoją zgodą (b)?",
+ "gra": "bc"
+}
