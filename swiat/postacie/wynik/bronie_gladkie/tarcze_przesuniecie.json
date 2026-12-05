@@ -848,5 +848,430 @@
   },
   "ziemia_min": 0.111,
   "czysto": true
+ },
+ "wieko_beczki": {
+  "przesuniecie": [
+   0.0,
+   -0.15,
+   0.3
+  ],
+  "klipy": {
+   "idle": {
+    "odstep": 0.524,
+    "miecz": null,
+    "ziemia": 0.446
+   },
+   "chod": {
+    "odstep": 0.402,
+    "miecz": null,
+    "ziemia": 0.313
+   },
+   "wiwat": {
+    "odstep": 0.067,
+    "miecz": null,
+    "ziemia": 0.501
+   },
+   "unik": {
+    "odstep": 0.156,
+    "miecz": null,
+    "ziemia": 0.473
+   },
+   "trafienie": {
+    "odstep": 0.486,
+    "miecz": null,
+    "ziemia": 0.473
+   },
+   "idle_miecz": {
+    "odstep": 0.385,
+    "miecz": null,
+    "ziemia": 0.265
+   },
+   "atak": {
+    "odstep": 0.438,
+    "miecz": null,
+    "ziemia": 0.413
+   },
+   "atak_mlot": {
+    "odstep": 0.046,
+    "miecz": null,
+    "ziemia": 0.471
+   },
+   "atak_topor": {
+    "odstep": 0.433,
+    "miecz": null,
+    "ziemia": 0.379
+   },
+   "atak_pchniecie": {
+    "odstep": 0.466,
+    "miecz": null,
+    "ziemia": 0.404
+   },
+   "ciecie": {
+    "odstep": 0.535,
+    "miecz": null,
+    "ziemia": 0.473
+   },
+   "miazdzacy_cios": {
+    "odstep": 0.102,
+    "miecz": null,
+    "ziemia": 0.398
+   },
+   "kamienna_skora": {
+    "odstep": 0.072,
+    "miecz": null,
+    "ziemia": 0.473
+   },
+   "blok": {
+    "odstep": 0.539,
+    "miecz": null,
+    "ziemia": 0.439
+   }
+  },
+  "najgorszy": {
+   "klip": "atak_mlot",
+   "odstep": 0.046
+  },
+  "ziemia_min": 0.265,
+  "czysto": true
+ },
+ "szalka_wagi": {
+  "przesuniecie": [
+   0.0,
+   -0.15,
+   0.3
+  ],
+  "klipy": {
+   "idle": {
+    "odstep": 0.529,
+    "miecz": null,
+    "ziemia": 0.501
+   },
+   "chod": {
+    "odstep": 0.397,
+    "miecz": null,
+    "ziemia": 0.216
+   },
+   "wiwat": {
+    "odstep": 0.077,
+    "miecz": null,
+    "ziemia": 0.461
+   },
+   "unik": {
+    "odstep": 0.175,
+    "miecz": null,
+    "ziemia": 0.478
+   },
+   "trafienie": {
+    "odstep": 0.486,
+    "miecz": null,
+    "ziemia": 0.53
+   },
+   "idle_miecz": {
+    "odstep": 0.385,
+    "miecz": null,
+    "ziemia": 0.146
+   },
+   "atak": {
+    "odstep": 0.439,
+    "miecz": null,
+    "ziemia": 0.443
+   },
+   "atak_mlot": {
+    "odstep": 0.059,
+    "miecz": null,
+    "ziemia": 0.418
+   },
+   "atak_topor": {
+    "odstep": 0.43,
+    "miecz": null,
+    "ziemia": 0.424
+   },
+   "atak_pchniecie": {
+    "odstep": 0.467,
+    "miecz": null,
+    "ziemia": 0.486
+   },
+   "ciecie": {
+    "odstep": 0.541,
+    "miecz": null,
+    "ziemia": 0.444
+   },
+   "miazdzacy_cios": {
+    "odstep": 0.116,
+    "miecz": null,
+    "ziemia": 0.355
+   },
+   "kamienna_skora": {
+    "odstep": 0.092,
+    "miecz": null,
+    "ziemia": 0.53
+   },
+   "blok": {
+    "odstep": 0.537,
+    "miecz": null,
+    "ziemia": 0.505
+   }
+  },
+  "najgorszy": {
+   "klip": "atak_mlot",
+   "odstep": 0.059
+  },
+  "ziemia_min": 0.146,
+  "czysto": true
+ },
+ "pokrywka_garnka": {
+  "przesuniecie": [
+   0.0,
+   -0.15,
+   0.3
+  ],
+  "klipy": {
+   "idle": {
+    "odstep": 0.522,
+    "miecz": null,
+    "ziemia": 0.463
+   },
+   "chod": {
+    "odstep": 0.396,
+    "miecz": null,
+    "ziemia": 0.328
+   },
+   "wiwat": {
+    "odstep": 0.058,
+    "miecz": null,
+    "ziemia": 0.52
+   },
+   "unik": {
+    "odstep": 0.152,
+    "miecz": null,
+    "ziemia": 0.486
+   },
+   "trafienie": {
+    "odstep": 0.486,
+    "miecz": null,
+    "ziemia": 0.486
+   },
+   "idle_miecz": {
+    "odstep": 0.385,
+    "miecz": null,
+    "ziemia": 0.266
+   },
+   "atak": {
+    "odstep": 0.438,
+    "miecz": null,
+    "ziemia": 0.486
+   },
+   "atak_mlot": {
+    "odstep": 0.032,
+    "miecz": null,
+    "ziemia": 0.461
+   },
+   "atak_topor": {
+    "odstep": 0.432,
+    "miecz": null,
+    "ziemia": 0.438
+   },
+   "atak_pchniecie": {
+    "odstep": 0.465,
+    "miecz": null,
+    "ziemia": 0.485
+   },
+   "ciecie": {
+    "odstep": 0.532,
+    "miecz": null,
+    "ziemia": 0.486
+   },
+   "miazdzacy_cios": {
+    "odstep": 0.09,
+    "miecz": null,
+    "ziemia": 0.388
+   },
+   "kamienna_skora": {
+    "odstep": 0.063,
+    "miecz": null,
+    "ziemia": 0.486
+   },
+   "blok": {
+    "odstep": 0.537,
+    "miecz": null,
+    "ziemia": 0.464
+   }
+  },
+  "najgorszy": {
+   "klip": "atak_mlot",
+   "odstep": 0.032
+  },
+  "ziemia_min": 0.266,
+  "czysto": true
+ },
+ "dno_banki": {
+  "przesuniecie": [
+   0.0,
+   -0.15,
+   0.3
+  ],
+  "klipy": {
+   "idle": {
+    "odstep": 0.531,
+    "miecz": null,
+    "ziemia": 0.519
+   },
+   "chod": {
+    "odstep": 0.398,
+    "miecz": null,
+    "ziemia": 0.332
+   },
+   "wiwat": {
+    "odstep": 0.081,
+    "miecz": null,
+    "ziemia": 0.528
+   },
+   "unik": {
+    "odstep": 0.18,
+    "miecz": null,
+    "ziemia": 0.544
+   },
+   "trafienie": {
+    "odstep": 0.486,
+    "miecz": null,
+    "ziemia": 0.544
+   },
+   "idle_miecz": {
+    "odstep": 0.385,
+    "miecz": null,
+    "ziemia": 0.275
+   },
+   "atak": {
+    "odstep": 0.446,
+    "miecz": null,
+    "ziemia": 0.52
+   },
+   "atak_mlot": {
+    "odstep": 0.054,
+    "miecz": null,
+    "ziemia": 0.478
+   },
+   "atak_topor": {
+    "odstep": 0.432,
+    "miecz": null,
+    "ziemia": 0.457
+   },
+   "atak_pchniecie": {
+    "odstep": 0.472,
+    "miecz": null,
+    "ziemia": 0.508
+   },
+   "ciecie": {
+    "odstep": 0.543,
+    "miecz": null,
+    "ziemia": 0.535
+   },
+   "miazdzacy_cios": {
+    "odstep": 0.11,
+    "miecz": null,
+    "ziemia": 0.404
+   },
+   "kamienna_skora": {
+    "odstep": 0.088,
+    "miecz": null,
+    "ziemia": 0.544
+   },
+   "blok": {
+    "odstep": 0.537,
+    "miecz": null,
+    "ziemia": 0.522
+   }
+  },
+  "najgorszy": {
+   "klip": "atak_mlot",
+   "odstep": 0.054
+  },
+  "ziemia_min": 0.275,
+  "czysto": true
+ },
+ "giermka": {
+  "przesuniecie": [
+   0.0,
+   -0.15,
+   0.3
+  ],
+  "klipy": {
+   "idle": {
+    "odstep": 0.531,
+    "miecz": null,
+    "ziemia": 0.49
+   },
+   "chod": {
+    "odstep": 0.399,
+    "miecz": null,
+    "ziemia": 0.354
+   },
+   "wiwat": {
+    "odstep": 0.066,
+    "miecz": null,
+    "ziemia": 0.548
+   },
+   "unik": {
+    "odstep": 0.132,
+    "miecz": null,
+    "ziemia": 0.522
+   },
+   "trafienie": {
+    "odstep": 0.505,
+    "miecz": null,
+    "ziemia": 0.522
+   },
+   "idle_miecz": {
+    "odstep": 0.385,
+    "miecz": null,
+    "ziemia": 0.228
+   },
+   "atak": {
+    "odstep": 0.446,
+    "miecz": null,
+    "ziemia": 0.498
+   },
+   "atak_mlot": {
+    "odstep": 0.059,
+    "miecz": null,
+    "ziemia": 0.431
+   },
+   "atak_topor": {
+    "odstep": 0.403,
+    "miecz": null,
+    "ziemia": 0.439
+   },
+   "atak_pchniecie": {
+    "odstep": 0.472,
+    "miecz": null,
+    "ziemia": 0.487
+   },
+   "ciecie": {
+    "odstep": 0.543,
+    "miecz": null,
+    "ziemia": 0.522
+   },
+   "miazdzacy_cios": {
+    "odstep": 0.141,
+    "miecz": null,
+    "ziemia": 0.36
+   },
+   "kamienna_skora": {
+    "odstep": 0.082,
+    "miecz": null,
+    "ziemia": 0.522
+   },
+   "blok": {
+    "odstep": 0.537,
+    "miecz": null,
+    "ziemia": 0.495
+   }
+  },
+  "najgorszy": {
+   "klip": "atak_mlot",
+   "odstep": 0.059
+  },
+  "ziemia_min": 0.228,
+  "czysto": true
  }
 }

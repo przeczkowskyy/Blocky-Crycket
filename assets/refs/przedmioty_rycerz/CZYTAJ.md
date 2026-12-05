@@ -10,4 +10,4 @@ Wzór dla modeli 3D przedmiotów wojownika. Lista nazw i zasady: `B&C/Gra/Przedm
 3. **mleczarza** — dno bańki na mleko w łaty krowy, niebieski brzeg, kropla mleka;
 4. **targowy** — mosiężna szalka wagi z trzema łańcuszkami, kapsle na brzegu, dzwoneczek;
 5. **giermka** — mała tarcza w kształcie latawca, drewno z niebiesko-srebrnymi polami, stalowy brzeg i guz, skórzane paski.
-Slot tarczy (OffHand) ma tylko wojownik (D-062). Wzór dla modeli 3D — do zrobienia u Karola.
+Slot tarczy (OffHand) ma tylko wojownik (D-062). Modele 3D zrobione 5.12.2026: `swiat/postacie/bronie_gladkie_tarcze_las.py` (plansza `swiat/postacie/wynik/bronie_gladkie/tarcze_las_plansza.jpg`).

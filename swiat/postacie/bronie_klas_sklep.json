@@ -2286,6 +2286,276 @@
    "efekty": "puls,krytyk"
   },
   {
+   "id": "tarcza_pokrywka_garnka",
+   "nazwa": "Pokrywka od Garnka",
+   "opis": "tarcza setu kuchenny (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 200,
+   "poziom": 5,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 1,
+    "tarcza": 0.03
+   },
+   "krok": {
+    "tarcza": 0.005
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_pokrywka_garnka_ikona.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "tarcza_pokrywka_garnka",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": null,
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "kuchenny",
+   "kraina": "las"
+  },
+  {
+   "id": "tarcza_wieko_beczki",
+   "nazwa": "Wieko Beczki",
+   "opis": "tarcza setu podworkowy (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 30,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 1,
+    "tarcza": 0.02
+   },
+   "krok": {
+    "tarcza": 0.005
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_wieko_beczki_ikona.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "tarcza_wieko_beczki",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": null,
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "podworkowy",
+   "kraina": "las"
+  },
+  {
+   "id": "tarcza_dno_banki",
+   "nazwa": "Dno Bańki na Mleko",
+   "opis": "tarcza setu mleczarz (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 320,
+   "poziom": 7,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 2,
+    "tarcza": 0.03
+   },
+   "krok": {
+    "tarcza": 0.005
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_dno_banki_ikona.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "tarcza_dno_banki",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": null,
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "mleczarz",
+   "kraina": "las"
+  },
+  {
+   "id": "tarcza_szalka_wagi",
+   "nazwa": "Szalka Wagi",
+   "opis": "tarcza setu targowy (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 110,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 1,
+    "tarcza": 0.025
+   },
+   "krok": {
+    "tarcza": 0.005
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_szalka_wagi_ikona.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "tarcza_szalka_wagi",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": null,
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "targowy",
+   "kraina": "las"
+  },
+  {
+   "id": "tarcza_giermka",
+   "nazwa": "Tarcza Giermka",
+   "opis": "tarcza setu giermek (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 490,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 2,
+    "tarcza": 0.035
+   },
+   "krok": {
+    "tarcza": 0.005
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_giermka_ikona.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "tarcza_giermka",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": null,
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "giermek",
+   "kraina": "las"
+  },
+  {
    "id": "tarcza_kolo_ratunkowe",
    "nazwa": "Koło Ratunkowe",
    "opis": "tarcza setu Flisak (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",

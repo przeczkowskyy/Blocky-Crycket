@@ -21,13 +21,20 @@ REPO = os.path.dirname(os.path.dirname(TU))
 WYNIK = os.path.join(TU, "wynik", "bronie_gladkie")
 WDROZENIE = os.path.join(WYNIK, "tarcze_wdrozenie.json")
 POLA_UNIQUE = "Unique (wspólna dla wszystkich krain)"
-PULE = {"bagno": "Bagno, Lv 11-20", "dzungla": "Dżungla, Lv 21-30"}
+PULE = {"las": "Lv 1-10", "bagno": "Bagno, Lv 11-20", "dzungla": "Dżungla, Lv 21-30"}
+ZASOBY = os.path.join(TU, "bronie_klas_zasoby.json")
 # rzadkość tarczy z notatki sejfu → rzadkość pola „rzadkosc” katalogów (jak bronie setów: zwykły / epicki / legendary / unique)
 RZADKOSC = {"rzadka": "zwykly", "epicka": "epicki", "legendarna": "legendary", "unique": "unique"}
 # LICZBY ROBOCZE: klucz wdrożenia -> (wymagany poziom, cena w Rybkach, baza +0, krok za ulepszenie). Poziomy jak broń tego
 # samego setu (Bagno 11 / 13 / 15, epicka 18, legenda 20; Dżungla 21 / 23 / 25, legenda 30), cena ok. 3/4 ceny broni setu;
 # Kondycja i blok tarczy (ułamek 0–0,1) rosną z poziomem; Unique poza łańcuchem, mocniejsza od legend.
 LICZBY = {
+    # Las (5.12.2026, bronie_gladkie_tarcze_las.py; Paweł: „rób tarcze”): poziom jak zestaw, cena ok. 3/4 miecza zestawu
+    "wieko_beczki": (1, 30, {"Constitution": 1, "tarcza": 0.02}, {"tarcza": 0.005}),
+    "szalka_wagi": (3, 110, {"Constitution": 1, "tarcza": 0.025}, {"tarcza": 0.005}),
+    "pokrywka_garnka": (5, 200, {"Constitution": 1, "tarcza": 0.03}, {"tarcza": 0.005}),
+    "dno_banki": (7, 320, {"Constitution": 2, "tarcza": 0.03}, {"tarcza": 0.005}),
+    "giermka": (10, 490, {"Constitution": 2, "tarcza": 0.035}, {"tarcza": 0.005}),
     "kolo_ratunkowe": (11, 600, {"Constitution": 2, "tarcza": 0.04}, {"tarcza": 0.01}),
     "kapelusz_muchomora": (13, 750, {"Constitution": 3, "tarcza": 0.05}, {"tarcza": 0.01}),
     "packa_na_muchy": (15, 900, {"Constitution": 3, "tarcza": 0.06}, {"tarcza": 0.01}),
@@ -67,12 +74,14 @@ def tarcze_do_gry(tylko=None):
     rzadkosc_zrodlo, glb, efekty_json, efekty, kot, poziom, cena, baza, krok, pula, miecz_zestawu, ikona_plik}."""
     if not os.path.isfile(WDROZENIE):
         return []
+    wgrane = {k for k, v in (_json(ZASOBY) if os.path.isfile(ZASOBY) else {}).items() if isinstance(v, dict) and v.get("asset")}
     wynik = []
     for klucz, w in _json(WDROZENIE).items():
         if klucz not in LICZBY:
             continue
         glb = os.path.join(REPO, w["glb"])
-        if not os.path.isfile(glb) or (tylko and w["id"] not in tylko):
+        # GLB jest tylko na komputerze, który go zbudował (pliki .glb poza gitem) — tarcza już wgrana do Roblox też się liczy
+        if not (os.path.isfile(glb) or w["id"] in wgrane) or (tylko and w["id"] not in tylko):
             continue
         ef = _json(os.path.join(REPO, w["efekty_json"])) if w.get("efekty_json") else None
         c = w["chwyt"]

@@ -23,12 +23,13 @@ if REPO not in sys.path:
 def kontroluj(klucz):
     import numpy as np
     from swiat.postacie import bronie_gladkie_tarcze as T
+    from swiat.postacie import bronie_gladkie_tarcze_las  # noqa: F401 — tarcze Lasu dopisują się do katalogów T
     from swiat.postacie import tarcze_gra as G
     T.zarejestruj()
     d = G.PRZESUNIECIE.get(klucz, G.PRZESUNIECIE_DOM)
     P = T.powierzchnia_glb(os.path.join(T.WYNIK, T.idt(klucz) + ".glb"))
-    mg = os.path.join(T.WYNIK, T.MIECZE[klucz] + ".glb")
-    Pm = T.powierzchnia_glb(mg) if os.path.isfile(mg) else None
+    mg = os.path.join(T.WYNIK, T.MIECZE[klucz] + ".glb") if T.MIECZE.get(klucz) else ""
+    Pm = T.powierzchnia_glb(mg) if mg and os.path.isfile(mg) else None
     k = T.kontrola(klucz, P + np.array(d), Pm, klipy=T.KLIPY_DODATKOWE)
     najgorszy = min(k.items(), key=lambda kv: kv[1]["odstep"])
     wym = [v for n, v in k.items() if n in T.KLIPY]

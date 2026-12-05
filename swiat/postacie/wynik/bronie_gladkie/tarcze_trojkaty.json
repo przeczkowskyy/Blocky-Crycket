@@ -33,5 +33,20 @@
   "tarcza_skrzydlo_smoka": 2876,
   "Swiec_Pekniecia": 496,
   "Swiec_Krysztal": 288
+ },
+ "pokrywka_garnka": {
+  "tarcza_pokrywka_garnka": 1824
+ },
+ "wieko_beczki": {
+  "tarcza_wieko_beczki": 4160
+ },
+ "dno_banki": {
+  "tarcza_dno_banki": 2472
+ },
+ "szalka_wagi": {
+  "tarcza_szalka_wagi": 4824
+ },
+ "giermka": {
+  "tarcza_giermka": 3616
  }
 }

@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Pawła (tarcze 5 zestawów Wojownika Lasu)
+- **Skąd:** polecenie Pawła z 5.12: „6 rób tarcze” — arkusz Pawła `assets/refs/przedmioty_rycerz/tarcze_zestawow.png` (26.11).
+- **Modele:** Wieko Beczki (podwórkowy, Lv 1), Szalka Wagi (targowy, Lv 3), Pokrywka od Garnka (kuchenny, Lv 5), Dno Bańki na Mleko (mleczarz, Lv 7), Tarcza Giermka (giermek, Lv 10) — metoda „gładkie z ikon” (skill `modele-z-ikon`), 1,8–4,8 tys. trójkątów; plansza `swiat/postacie/wynik/bronie_gladkie/tarcze_las_plansza.jpg`. Kontrola chwytu z przesunięciem z gry (`tarcze_chwyt.py`): żaden klip walki nie wchodzi w ciało, ziemia ≥ +0,15. Miecze Lasu to modele z klocków, więc kontrola bez miecza.
+- **Narzędzia (zgodnie wstecz):** `bronie_gladkie_tarcze.py` — arkusz na tarczę i tryb bez gładkiego miecza; `tarcze_gra.py` — liczby robocze tarcz Lasu, pula „Lv 1-10”, tarcza wgrana liczy się też bez lokalnego GLB (GLB są poza gitem — bez tego katalog zbudowany na innym komputerze gubił tarcze).
+- **W grze (Studio):** 5 modeli wgranych (moderacja Approved) i wstawionych do `ReplicatedStorage/BronieKlas`; katalog `bronie_klas_sklep.json` (+5 wpisów; dopisane ręcznie, bo pełna przebudowa na tym komputerze gubiła legendy i Unique bez GLB), kowal, kuźnia (pula Lasu, `DaneKuzni` 195,6 tys. znaków), przymierzalnia, `Shared.IndeksPrzedmioty`. Testy: kowal 38/38 (liczby tarcz zaktualizowane), kuźnia 14/14, przymierzalnia 31/31; sklep 2 błędy były już przed zmianą.
+- **Zostaje:** „tak” Pawła na 5 ikon 2D (gotowe w `assets/processed/BronieEfektyIkony/`), prawo „Use” modeli dla gry (brak zakresu w Studio) — zadanie w [[Zadania]].
+
 ## 2026-12-05 · Claude Code u Pawła (drzewko: pasywki i umiejętności każdej klasy, wybór ze slotów w walce)
 - **Skąd:** polecenie Pawła z 5.12: „2. rozbuduj drzewko o potrzebne elementy, grafiki ikon do tych rzeczy możesz pogenerować w higgsfield”. Decyzja D-232 (podpis Pawła, czeka na Karola).
 - **Drzewko:** gałąź Skills według klasy — po 3 umiejętności aktywne i 4 pasywki na klasę (22 węzły, sloty wspólne), węzły innej klasy niewidoczne i niekupowalne (klient i serwer). `SkillTreeData.forClass`, rodzic z warstwy klasy liczy się na wspólnym heksie (Slot II za Power Slash / Dive Strike / Fireball). Opisy działania z silnika: `tools/skille_dane.py` → `src/shared/SkilleDane.luau`.

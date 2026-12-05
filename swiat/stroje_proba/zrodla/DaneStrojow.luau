@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 6a3062550d0c.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót eadd1350e9d6.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "6a3062550d0c"
+D.skrot = "eadd1350e9d6"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -236,10 +236,15 @@ D.klasy["wojownik"] = {
 			nazwa = "broń Lv 1–10",
 			przedmioty = {
 				"kot_rycerz_podworkowy_miecz",
+				"tarcza_wieko_beczki",
 				"kot_rycerz_targowy_miecz",
+				"tarcza_szalka_wagi",
 				"kot_rycerz_kuchenny_miecz",
+				"tarcza_pokrywka_garnka",
 				"kot_rycerz_mleczarz_miecz",
+				"tarcza_dno_banki",
 				"kot_rycerz_giermek_miecz",
+				"tarcza_giermka",
 				"bagno_miecz_z_wiosla",
 				"tarcza_kolo_ratunkowe",
 				"bagno_miecz_z_huby",
@@ -1685,6 +1690,22 @@ D.przedmioty["kot_rycerz_podworkowy_miecz"] = {
 	},
 }
 D.przedmioty["kot_rycerz_podworkowy_miecz"].segmenty = {}
+D.przedmioty["tarcza_wieko_beczki"] = {
+	nazwa = "Wieko Beczki",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "tarcza_wieko_beczki",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+	},
+}
+D.przedmioty["tarcza_wieko_beczki"].segmenty = {}
 D.przedmioty["kot_rycerz_targowy_miecz"] = {
 	nazwa = "Tasak Rzeźnika Bolka",
 	slot = "Weapon",
@@ -1701,6 +1722,22 @@ D.przedmioty["kot_rycerz_targowy_miecz"] = {
 	},
 }
 D.przedmioty["kot_rycerz_targowy_miecz"].segmenty = {}
+D.przedmioty["tarcza_szalka_wagi"] = {
+	nazwa = "Szalka Wagi",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "tarcza_szalka_wagi",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+	},
+}
+D.przedmioty["tarcza_szalka_wagi"].segmenty = {}
 D.przedmioty["kot_rycerz_kuchenny_miecz"] = {
 	nazwa = "Pogrzebacz z Kominka",
 	slot = "Weapon",
@@ -1717,6 +1754,22 @@ D.przedmioty["kot_rycerz_kuchenny_miecz"] = {
 	},
 }
 D.przedmioty["kot_rycerz_kuchenny_miecz"].segmenty = {}
+D.przedmioty["tarcza_pokrywka_garnka"] = {
+	nazwa = "Pokrywka od Garnka",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "tarcza_pokrywka_garnka",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+	},
+}
+D.przedmioty["tarcza_pokrywka_garnka"].segmenty = {}
 D.przedmioty["kot_rycerz_mleczarz_miecz"] = {
 	nazwa = "Zardzewiały Kordelas",
 	slot = "Weapon",
@@ -1733,6 +1786,22 @@ D.przedmioty["kot_rycerz_mleczarz_miecz"] = {
 	},
 }
 D.przedmioty["kot_rycerz_mleczarz_miecz"].segmenty = {}
+D.przedmioty["tarcza_dno_banki"] = {
+	nazwa = "Dno Bańki na Mleko",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "tarcza_dno_banki",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+	},
+}
+D.przedmioty["tarcza_dno_banki"].segmenty = {}
 D.przedmioty["kot_rycerz_giermek_miecz"] = {
 	nazwa = "Miecz Giermka",
 	slot = "Weapon",
@@ -1749,6 +1818,22 @@ D.przedmioty["kot_rycerz_giermek_miecz"] = {
 	},
 }
 D.przedmioty["kot_rycerz_giermek_miecz"].segmenty = {}
+D.przedmioty["tarcza_giermka"] = {
+	nazwa = "Tarcza Giermka",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "tarcza_giermka",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+	},
+}
+D.przedmioty["tarcza_giermka"].segmenty = {}
 D.przedmioty["bagno_miecz_z_wiosla"] = {
 	nazwa = "Miecz z Wiosła",
 	slot = "Weapon",

@@ -119,12 +119,19 @@ def idt(slug):
 
 
 # =========================================================================== ikony: wycinek arkusza, tło usunięte
+def arkusz(slug):
+    """Ścieżka arkusza ikony: 4. pole wpisu IKONY (tarcze z innych arkuszy, np. Lasu — bronie_gladkie_tarcze_las.py),
+    domyślnie arkusz paczki 2.12."""
+    w = IKONY[slug]
+    return w[3] if len(w) > 3 else os.path.join(PACZKA, ARKUSZ)
+
+
 def _rgb_wycinka(slug):
     import cv2
     import numpy as np
     from PIL import Image
-    okno, k, _d = IKONY[slug]
-    rgb = np.array(Image.open(os.path.join(PACZKA, ARKUSZ)).convert("RGB").crop(okno))
+    okno, k = IKONY[slug][0], IKONY[slug][1]
+    rgb = np.array(Image.open(arkusz(slug)).convert("RGB").crop(okno))
     return cv2.resize(rgb, (int(rgb.shape[1] * k), int(rgb.shape[0] * k)), interpolation=cv2.INTER_LANCZOS4)
 
 
@@ -1135,6 +1142,8 @@ KLIPY_DODATKOWE = ("idle", "blok", "ciecie", "atak_mlot", "atak_topor", "atak_pc
 
 
 def _klipy_mieczy(slug):
+    if not MIECZE.get(slug):                      # tarcza bez gładkiego miecza zestawu (Las: miecze z klocków)
+        return tuple(AKTOR["klipy"])
     return tuple(AKTOR["klipy"]) + tuple(k for k in BG.AKTORZY[MIECZE[slug]]["klipy"] if k not in AKTOR["klipy"])
 
 
@@ -1230,15 +1239,16 @@ def buduj(slugi, tmp):
         i = d["id"]
         if d.get("efekty"):
             _zapisz(i + "_efekty.json", d["efekty"])
-        mid = MIECZE[s]
-        w = BG.AKTORZY[mid]                                   # pozy kota z mieczem zestawu (klipy miecza)
+        mid = MIECZE.get(s)
+        w = BG.AKTORZY[mid] if mid else AKTOR                 # pozy kota z mieczem zestawu (klipy miecza)
         klipy = tuple(dict.fromkeys(KLIPY + tuple(w["klipy"])))
         p, kosc, R0, t0, _k = BG.kot_z_bronia(i, klipy=klipy)
-        _pm, kosc_m, R0m, t0m, _km = BG.kot_z_bronia(mid, klipy=klipy)
         pak = os.path.join(tmp, "kot_%s.json" % i)
         zapisz_json(pakiet([p]), pak)
-        przedm = [{"glb": wynik[i]["glb"], "kosc": kosc, "R0": R0, "t0": t0},
-                  {"glb": os.path.join(WYNIK, mid + ".glb"), "kosc": kosc_m, "R0": R0m, "t0": t0m}]
+        przedm = [{"glb": wynik[i]["glb"], "kosc": kosc, "R0": R0, "t0": t0}]
+        if mid:
+            _pm, kosc_m, R0m, t0m, _km = BG.kot_z_bronia(mid, klipy=klipy)
+            przedm.append({"glb": os.path.join(WYNIK, mid + ".glb"), "kosc": kosc_m, "R0": R0m, "t0": t0m})
         for poza, (klip, klatka) in (("spoczynek", w["spoczynek"]), ("atak", w["atak"])):
             koty.append({"plik_pakietu": pak, "id_modelu": p.id, "akcesorium": "bron_atrapa", "przedmioty": przedm,
                          "klip": klip, "klatka": klatka, "kierunek": AKTOR["kamera"], "tmp": tmp,
@@ -1280,12 +1290,13 @@ def plansza(slug, kontr, tr):
     im = Image.new("RGB", (W, H), "#1d1729")
     dr = ImageDraw.Draw(im)
     dr.text((18, 16), "Tarcza Wojownika: %s — model gładki z ikony (propozycja)" % NAZWY_PL[slug], font=fb, fill="#ffffff")
-    mid = MIECZE[slug]
-    w = BG.AKTORZY[mid]
-    kom = [("ikona z arkusza (%s)" % ARKUSZ, os.path.join(WYNIK, "tarcza_%s_ikona.png" % slug)),
+    mid = MIECZE.get(slug)
+    w = BG.AKTORZY[mid] if mid else AKTOR
+    kom = [("ikona z arkusza (%s)" % os.path.basename(arkusz(slug)), os.path.join(WYNIK, "tarcza_%s_ikona.png" % slug)),
            ("model — przód", os.path.join(CACHE, i + "_przod.png")),
            ("model — 3/4", os.path.join(CACHE, i + "_trzy_czwarte.png")),
-           ("Kot-Wojownik + %s — spoczynek (%s)" % (BG.NAZWY.get(mid, mid).split(" (")[0], w["spoczynek"][0]),
+           ("Kot-Wojownik + %s — spoczynek (%s)" % (BG.NAZWY.get(mid, mid).split(" (")[0], w["spoczynek"][0]) if mid
+            else ("Kot-Wojownik — spoczynek (%s)" % w["spoczynek"][0]),
             os.path.join(CACHE, i + "_kot_spoczynek.jpg")),
            ("atak (%s, klatka %d)" % w["atak"], os.path.join(CACHE, i + "_kot_atak.jpg"))]
     y0 = 70
@@ -1304,8 +1315,9 @@ def plansza(slug, kontr, tr):
         "trójkąty: razem %d (%s)" % (stale, siatki),
         "odstęp tarczy od ciała Kota-Wojownika: " + ", ".join(
             "%s %+.2f" % (k, v["odstep"]) for k, v in kontr.items() if k in KLIPY) + " studa (ujemny = wchodzi; wymagane ≥ +%.2f)" % ZAPAS,
-        "odstęp od miecza zestawu (%s): " % mid + ", ".join(
-            "%s %+.2f" % (k, v["miecz"]) for k, v in kontr.items() if k in KLIPY) + " · ziemia ≥ %+.2f" % zi,
+        ("odstęp od miecza zestawu (%s): " % mid + ", ".join(
+            "%s %+.2f" % (k, v["miecz"]) for k, v in kontr.items() if k in KLIPY) if mid else
+         "bez miecza zestawu w kontroli (miecz setu to model z klocków, bez GLB)") + " · ziemia ≥ %+.2f" % zi,
         "chwyt: rodzaj „tarcza”, %s, pos %s, obrót %s (pochylenie %s)" % (
             zaczep, tuple(round(v, 2) for v in pos), tuple(round(v, 1) for v in rot), POCHYLENIE[i]),
     ]
@@ -1338,7 +1350,7 @@ def zbiorcza(slugi=None):
     H = 70 + rz * (K + 50) + 10
     im = Image.new("RGB", (2 * W1, H), "#1d1729")
     dr = ImageDraw.Draw(im)
-    dr.text((14, 14), "Tarcze Wojownika do nowych setów Bagna i Dżungli — ikona | przód | 3/4 | kot w spoczynku | kot w ataku",
+    dr.text((14, 14), "Tarcze Wojownika — ikona | przód | 3/4 | kot w spoczynku | kot w ataku",
             font=fb, fill="#ffffff")
     kontr, tr = _wczytaj("tarcze_kontrola.json"), _wczytaj("tarcze_trojkaty.json")
     for n, s in enumerate(slugi):
@@ -1376,7 +1388,7 @@ def wdrozenie(slugi):
         ob, mc, zi = podsumuj(k) if k else (None, None, None)
         stare[s] = {
             "id": i, "nazwa": NAZWY_PL[s].split(" (")[0], "zestaw": zest, "kraina": kraina, "rzadkosc": rzad, "klasa": "wojownik",
-            "slot": "OffHand", "rodzaj": "tarcza", "miecz_zestawu": MIECZE[s],
+            "slot": "OffHand", "rodzaj": "tarcza", "miecz_zestawu": MIECZE.get(s),
             "glb": "swiat/postacie/wynik/bronie_gladkie/%s.glb" % i,
             "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_%s_ikona.png" % s,
             "plansza": "swiat/postacie/wynik/bronie_gladkie/tarcza_%s_plansza.jpg" % s,
@@ -1410,12 +1422,13 @@ def szukaj_pochylenia(slug, n_pkt=700, pokaz=8, siatka=None):
     Pt = powierzchnia_glb(glb, 0.06, 4 * n_pkt)
     Pt = Pt[Pt[:, 2] >= ZB - Z_MOCOWANIA]
     Pt = Pt[np.linspace(0, len(Pt) - 1, min(n_pkt, len(Pt))).astype(int)]
-    Pm = powierzchnia_glb(os.path.join(WYNIK, MIECZE[slug] + ".glb"), 0.06, n_pkt)
+    mid = MIECZE.get(slug)
     razem = _klipy_mieczy(slug)
     p, kosc, _R0, _t0, (zaczep, pos, _ob) = BG.kot_z_bronia(i, klipy=razem)
-    pm, kosc_m, _a, _b, (zm, posm, obm) = BG.kot_z_bronia(MIECZE[slug], klipy=razem)
-    Rm, tm = PW._rama_korekty(pm, zm, posm, obm)
-    Qm = Pm @ Rm.T + tm
+    if mid:
+        Pm = powierzchnia_glb(os.path.join(WYNIK, mid + ".glb"), 0.06, n_pkt)
+        pm, kosc_m, _a, _b, (zm, posm, obm) = BG.kot_z_bronia(mid, klipy=razem)
+        Rm, tm = PW._rama_korekty(pm, zm, posm, obm)
     druga = ("RightUpperArm", "RightLowerArm", "RightHand")
     br = [b for b in KM._bryly(p) if b["zrodlo"] == "cialo" and b["kosc"] in CIALO + druga]
     klatki = []
@@ -1424,6 +1437,9 @@ def szukaj_pochylenia(slug, n_pkt=700, pokaz=8, siatka=None):
             continue
         for f in range(0, kl.dlugosc + 1, 2 if kl.dlugosc > 40 else 1):
             W = KM._fk(p, KM._poza_klatki(p, kl, f))
+            if not mid:
+                klatki.append((kl.nazwa, W, None))
+                continue
             Rq, tq = W[kosc_m]
             klatki.append((kl.nazwa, W, np.asarray(Pm @ Rm.T + tm) @ np.asarray(Rq).T + np.asarray(tq)))
     from swiat.postacie import chwyty as CH
@@ -1443,7 +1459,8 @@ def szukaj_pochylenia(slug, n_pkt=700, pokaz=8, siatka=None):
             for b in br:
                 Rk, tk = W[b["kosc"]]
                 m = min(m, float(PW._odleglosc(b, (S - np.asarray(tk)) @ np.asarray(Rk)).min()))
-            m = min(m, float(cKDTree(Sm).query(S)[0].min()))
+            if Sm is not None:
+                m = min(m, float(cKDTree(Sm).query(S)[0].min()))
             naj[nazwa] = m
         odch = sum(abs(a - b) for a, b in zip(poch, POCHYLENIE_DOM))
         mn = min(naj.values()) if ziemia >= 0.0 else -9.0
@@ -1482,13 +1499,13 @@ def main(argv):
     for s in slugi:
         i = idt(s)
         pt = powierzchnia_glb(os.path.join(WYNIK, i + ".glb"))
-        pm = powierzchnia_glb(os.path.join(WYNIK, MIECZE[s] + ".glb"))
+        pm = powierzchnia_glb(os.path.join(WYNIK, MIECZE[s] + ".glb")) if MIECZE.get(s) else None
         kontr[s] = kontrola(s, pt, pm, klipy=() if szybko else KLIPY_DODATKOWE)
         tr[s] = wynik[i]["trojkaty"]
         print(i, tr[s], "razem", sum(tr[s].values()))
         for k, v in kontr[s].items():
             print("  %-15s ciało %+.3f (%s, kl. %d), miecz %+.3f (kl. %d), ziemia %+.3f%s" % (
-                k, v["odstep"], v["bryla"], v["klatka"], v["miecz"], v["miecz_klatka"], v["ziemia"],
+                k, v["odstep"], v["bryla"], v["klatka"], v["miecz"] if v["miecz"] is not None else 9.0, v["miecz_klatka"], v["ziemia"],
                 "" if v["czysto"] else "  UWAGA"))
     _zapisz("tarcze_kontrola.json", kontr)
     _zapisz("tarcze_trojkaty.json", tr)

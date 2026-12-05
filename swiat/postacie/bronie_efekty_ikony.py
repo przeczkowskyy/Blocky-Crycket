@@ -30,7 +30,9 @@ LEGENDY = ("legenda_krol_topieli", "legenda_lowca_ognikow", "legenda_arcydruid",
 UNIQUE = ("unique_arcykot", "unique_smok", "unique_ninja")
 TARCZE_ID = ("tarcza_kolo_ratunkowe", "tarcza_kapelusz_muchomora", "tarcza_packa_na_muchy", "tarcza_pancerz_klodoklapa",
              "tarcza_muszla_przyplywu", "tarcza_parasol_plazowy", "tarcza_plaster_ananasa", "tarcza_kolo_sterowe",
-             "tarcza_zwiniety_pancernik", "tarcza_skrzydlo_smoka")
+             "tarcza_zwiniety_pancernik", "tarcza_skrzydlo_smoka",
+             # 5.12.2026: tarcze Lasu (bronie_gladkie_tarcze_las.py)
+             "tarcza_wieko_beczki", "tarcza_szalka_wagi", "tarcza_pokrywka_garnka", "tarcza_dno_banki", "tarcza_giermka")
 WSZYSTKIE = LEGENDY + UNIQUE + TARCZE_ID
 
 
