@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-05T15:26:58+01:00",
+ "aktualizacja": "2026-12-05T15:35:48+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -16,23 +16,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "kuznia-kino",
-   "tytul": "Kuźnia: kamera kinowa, chmurka z pytajnikiem, bęben z boku",
-   "stan": "w_toku",
-   "etap": "wdrożone, czeka na ocenę Pawła i zgodę na grafiki",
-   "start": "2026-12-05T15:14:04+01:00",
-   "koniec_szacowany": "2026-12-05T15:56:58+01:00",
-   "aktualizacja": "2026-12-05T15:26:58+01:00",
-   "obszary": [
-    "src/client/OknoKuzniClient.client.luau",
-    "src/client/OknaLosowania.luau",
-    "swiat/kuznia/zrodla/KlientScenekKuzni.client.luau",
-    "studio:Kuznia"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
