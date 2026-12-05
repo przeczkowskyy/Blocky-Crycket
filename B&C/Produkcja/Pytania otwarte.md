@@ -1742,6 +1742,8 @@ Gra: bc
 
 Szczegóły: katalogi `swiat/postacie/zbroje_gladkie_sklep.json` i `zbroje_gladkie_unique_sklep.json` (generuje `zbroje_gladkie_sklep.py`, format jak `pula_wojownika_sklep.json`, pole `stroj_kota` = id wzoru w `ReplicatedStorage/ZbrojeKota`). Podpięcie to dopisanie obu plików do `_zbroje_puli` w `swiat/stroje_proba/dane.py` i `swiat/kowal_proba/dane.py` oraz przebudowa kontenerów przymierzalni, kowala i kuźni — to obszar agenta Karola i ustawienia kuźni Pawła, więc agent Pawła tego 4.12 nie ruszał. Do obejrzenia dziś w Play: w pasku poleceń klienta `game.Players.LocalPlayer:SetAttribute("StrojKotaProba", "unique_smok_zbroja")` (inne nazwy: `unique_ninja_zbroja`, `unique_arcykot_zbroja`, `legenda_krol_topieli_zbroja`, `legenda_lowca_ognikow_zbroja`, `legenda_arcydruid_zbroja`, `legenda_pancernik_zbroja`, `legenda_jaguar_zbroja`, `legenda_kaplan_zacmienia_zbroja`). Zdanie agenta Pawła (D-114): (a) — tak samo jak przy broniach, więc gracz dostaje cały zestaw jedną drogą; liczby do przejrzenia razem z balansem v4.
 **Odpowiedź:**
+- Paweł (2026-12-05, czat z agentem; zapisał agent): „b, legendarne wymagają dużo szczęścia a unique jeszcze więcej, na nie są bardzo małe szanse” — wszystkie zbroje gładkie tylko z kuźni.
+Rozstrzyga: D-230
 
 ## 167. Karol: zbroja kota widoczna w walce — zostaje?
 - Paweł poprosił 4.12, żeby w animacjach walki było widać zbroję kota, nie tylko broń (D-228, propozycja).

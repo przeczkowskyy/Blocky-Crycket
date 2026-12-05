@@ -62,7 +62,9 @@ ZAKAZANE_W_CZYSTEJ = ["workspace", "Instance", "task.", "os.", "require", "print
 ZAKAZANE_ZASOBY = ["http" + "://", "https" + "://", "C:" + "\\", "/" + "Users/", "Insert" + "Service",
                    "Marketplace" + "Service", "Process" + "Receipt", "Data" + "Store", "GetAsync", "Asset" + "Service",
                    "rbxasset" + "id"]
-SET_ATTRIBUTE = {"SerwerKuzni.server.luau": {"kontener", "rf", "rfE"}, "KlientScenekKuzni.client.luau": {"kontener"}}
+# Paweł 5.12.2026: serwer kuźni pisze graczowi tylko StrojKuzni_<klasa> (wygląd wykutej zbroi gładkiej) i PelneSety
+# (pełne sety z premią) — nigdy Złota ani tokenów (osobna reguła niżej)
+SET_ATTRIBUTE = {"SerwerKuzni.server.luau": {"kontener", "rf", "rfE", "gracz"}, "KlientScenekKuzni.client.luau": {"kontener"}}
 # klient scenek gra dźwięki z katalogu gry (Workspace/DzwiekGra): identyfikator arkusza czyta z modułu katalogu,
 # więc adres zasobu składa w kodzie — bez żadnego identyfikatora liczbowego w źródle
 ZASOBY_DOZWOLONE = {"KlientScenekKuzni.client.luau": {"rbxasset" + "id"}}
@@ -263,16 +265,21 @@ class TestRegul(unittest.TestCase):
 
     def test_4a_tabela_szans(self):
         T = D["szanse"]["tabela"]
+        U = D["szanse"]["unique"]
         for wiersz in T[1:]:
             s = LK.szanse_z_tabeli(D, wiersz[0])
-            self.assertAlmostEqual(s["common"], wiersz[1], places=6)
+            u = U["procent"] if U["aktywne"] and wiersz[0] >= U["od"] else 0  # Unique zabiera z Common
+            self.assertAlmostEqual(s["common"], wiersz[1] - u, places=6)
+            self.assertAlmostEqual(s["unique"], u, places=6)
             self.assertAlmostEqual(s["legendary"], wiersz[4], places=6)
         s = LK.szanse_z_tabeli(D, 32)  # w pół drogi 16 → 48
         self.assertAlmostEqual(s["epic"], (11.5 + 26) / 2, places=6)
         self.assertEqual(LK.szanse_z_tabeli(D, 1000), LK.szanse_z_tabeli(D, 192))
         for x in (4, 7.5, 16, 50, 192):
             self.assertAlmostEqual(sum(LK.szanse_z_tabeli(D, x).values()), 100, places=6)
-        self.assertEqual(LK.szanse_z_tabeli(D, 96)["unique"], 0)  # Unique nieaktywne, dopóki nie ma przedmiotów
+        # Q166 (b), Paweł 5.12: Unique bardzo rzadkie — tylko od progu szczęścia, poniżej zero
+        self.assertEqual(LK.szanse_z_tabeli(D, U["od"] - 1)["unique"], 0)
+        self.assertLessEqual(LK.szanse_z_tabeli(D, 192)["unique"], 1)
 
     def test_4b_polowa_z_nizszej_krainy(self):
         serce, luska = "serce_gaju", "luska_weza"

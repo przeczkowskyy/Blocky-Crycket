@@ -236,7 +236,7 @@ local function kowalSloty(gracz, klasa)
 		napis = if type(a) == "string" then a else nil
 	end
 	local tarcza = DK.klasy[klasa].tarcza == true
-	local sloty, maTarcze = {}, false
+	local sloty, maTarcze, ids = {}, false, {}
 	for _, id in LKw.zalozone(DK, klasa, dane, napis) do
 		local Pk = DK.przedmioty[id]
 		local st = LKw.statystyki(DK, id, dane.przedmioty[id].poziom)
@@ -244,11 +244,80 @@ local function kowalSloty(gracz, klasa)
 			st.tarcza = nil
 		end
 		sloty[Pk.slot] = st
+		ids[Pk.slot] = id
 		if Pk.slot == "OffHand" then
 			maTarcze = true
 		end
 	end
-	return sloty, tarcza and not maTarcze, if type(DK.blokTarczy) == "number" then DK.blokTarczy else 0
+	return sloty, tarcza and not maTarcze, if type(DK.blokTarczy) == "number" then DK.blokTarczy else 0, ids
+end
+
+------------------------------------------------------------------ premie setów i wygląd wykutej zbroi (Paweł 5.12.2026)
+-- Komplet 5 części zbroi jednego setu (Shared.PremieSetow, propozycja) = procent statystyk: osobne źródło Modyfikatorów
+-- „sety” (pole procent, jak pet). Części liczymy ze slotów: egzemplarz kuźni zastępuje przedmiot kowala w swoim slocie.
+-- Atrybut gracza StrojKuzni_<klasa> = „id,id,…” przedmiotów bazowych założonych egzemplarzy, które mają model na kocie
+-- (zbroje gładkie — Q166 b: tylko z kuźni); ubiera je KotRasySwiatClient razem ze strojem z przymierzalni.
+local PremieSetow = nil
+local function premieSetow()
+	if PremieSetow == nil then
+		local sh = RS:FindFirstChild("Shared")
+		local m = sh and sh:FindFirstChild("PremieSetow")
+		local ok, v = pcall(function()
+			return require(m)
+		end)
+		PremieSetow = if ok and type(v) == "table" then v else false
+	end
+	return PremieSetow or nil
+end
+local ZRODLO_SETOW = "sety"
+
+local function publikujSety(gracz, st, klasa, idsKowala)
+	local PS = premieSetow()
+	if not PS then
+		return
+	end
+	local wSlotach = table.clone(idsKowala or {})
+	local stroj = {}
+	for slot, uid in st.dane.zalozone do
+		local e = L.egzemplarz(st.dane, uid)
+		if e then
+			wSlotach[slot] = e.id
+			if PS.czesc[e.id] then
+				table.insert(stroj, e.id)
+			end
+		end
+	end
+	table.sort(stroj)
+	local napisStroju = table.concat(stroj, ",")
+	if gracz:GetAttribute("StrojKuzni_" .. klasa) ~= napisStroju then
+		gracz:SetAttribute("StrojKuzni_" .. klasa, napisStroju)
+	end
+	local lista = {}
+	for _, id in wSlotach do
+		table.insert(lista, id)
+	end
+	local procent, pelne = PS.premieKompletow(lista)
+	local napis = table.concat(pelne, ",")
+	if napis == st.setyNapis then
+		return
+	end
+	local f = sygnalStanu(S.modyfikatory)
+	if not f then
+		return
+	end
+	local ok, w
+	if napis == "" then
+		ok, w = wolaj(f, "usun", gracz, ZRODLO_SETOW)
+	else
+		ok, w = wolaj(f, "ustaw", gracz, ZRODLO_SETOW, { procent = procent })
+	end
+	if ok and type(w) == "table" and w.ok == true then
+		st.setyNapis = napis
+		gracz:SetAttribute("PelneSety", napis)
+		kontener:SetAttribute("OstatnieSety", gracz.Name .. ":" .. napis)
+	else
+		warn(P .. "Modyfikatory odrzuciły premie setów: " .. tostring(type(w) == "table" and w.powod or w))
+	end
 end
 
 local function napisModu(m)
@@ -272,9 +341,13 @@ local function publikujMod(gracz)
 	end
 	local klasa = klasaGracza(gracz)
 	local m = {}
+	local sloty, bez, blok, idsKowala = kowalSloty(gracz, klasa)
 	if next(st.dane.zalozone) ~= nil then
-		local sloty, bez, blok = kowalSloty(gracz, klasa)
 		m = L.mod(D, st.dane, klasa, sloty, bez, blok)
+	end
+	local okS, bladS = pcall(publikujSety, gracz, st, klasa, idsKowala)
+	if not okS then
+		warn(P .. "premie setów: " .. tostring(bladS))
 	end
 	local napis = napisModu(m)
 	if napis == st.modNapis then

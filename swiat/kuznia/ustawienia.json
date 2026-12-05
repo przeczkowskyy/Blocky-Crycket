@@ -137,7 +137,16 @@
   "szanse": {
     "_komentarz": "Wiersze [szczęście L, Common %, Rare %, Epic %, Legendary %]; między wierszami liniowo; poniżej pierwszego i powyżej ostatniego — wartości skrajne.",
     "tabela": [[4, 85, 12, 3, 0.03], [16, 66, 22, 11.5, 0.5], [48, 39, 33, 26, 2], [96, 22, 33, 40, 5], [192, 10, 30, 52, 8]],
-    "unique": {"aktywne": false, "od": 96, "procent": 1}
+    "unique": {"aktywne": true, "od": 96, "procent": 0.5},
+    "_unique_komentarz": "Q166 (b), Paweł 5.12.2026: Unique tylko przy szczęściu ≥ 96 i z bardzo małą szansą (0,5% zabrane z Common); liczby robocze do balansu.",
+    "stopnie_wg_rzadkosci": {
+      "_komentarz": "Q166 (b), Paweł 5.12.2026: przedmiot setu wypada tylko przy rzadkości swojego stopnia. Dla rzutu rzadkości lista grup stopni próbowanych po kolei; pierwsza niepusta grupa w puli wygrywa, przy pustych — cała pula.",
+      "common": [["zwykly"], ["epicki"]],
+      "rare": [["zwykly"], ["epicki"]],
+      "epic": [["epicki", "zwykly"]],
+      "legendary": [["legendary"], ["epicki", "zwykly"]],
+      "unique": [["unique"], ["legendary"], ["epicki", "zwykly"]]
+    }
   },
   "ochrona": {"pierwszeWykucie": "rare", "bezEpikaMaks": 10, "gwarancjaPoLimicie": "epic"},
   "rzadkosci": {

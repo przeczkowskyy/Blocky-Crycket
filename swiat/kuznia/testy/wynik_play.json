@@ -2,19 +2,20 @@
  "czekaj": {
   "ok": true,
   "zapis": "wyłączony (próba gry)",
-  "zgodnosc": "ok 179",
+  "zgodnosc": "ok 232",
   "poziom": 1,
   "walki": 3,
   "rybki": 0,
   "scenka": true,
+  "gracz": "gracz",
   "rf": "RemoteFunction"
  },
  "lup": {
   "przed": 0,
-  "profil": 2,
-  "poPrzegranej": 2,
-  "po": 2,
-  "ostatni": "gracz:lesny_slime:kula_slime+2"
+  "profil": 1,
+  "poPrzegranej": 1,
+  "po": 1,
+  "ostatni": "gracz:lesny_slime:kula_slime+1"
  },
  "haczyki": {
   "tokeny": {
@@ -28,7 +29,7 @@
    "mech_trolla": 4,
    "pecherz_rechotka": 4,
    "komin_ropuchy": 4,
-   "kula_slime": 12,
+   "kula_slime": 11,
    "kiel_wilka": 4,
    "grzybek_muchomornika": 4
   }
@@ -82,7 +83,7 @@
    {
     "kraina": "las",
     "szczescie": 1,
-    "ile": 12,
+    "ile": 11,
     "nazwa": "Kula slime'a",
     "id": "kula_slime",
     "ranga": "zwykly"
@@ -139,24 +140,24 @@
   "granice": {
    "min": 4,
    "sloty": 4,
-   "stos": 4,
+   "stos": 16,
    "max": 16
   },
   "przyklad": {
    "odkryty": false,
    "kraina": "las",
    "slot": "Weapon",
-   "id": "rycerz_las_miecz",
-   "nazwa": "Liściasty Miecz Gaju",
-   "ikona": "rbxassetid://103490232350587",
-   "poziom": 7
+   "id": "kot_rycerz_podworkowy_miecz",
+   "nazwa": "Miecz ze Sztachety",
+   "ikona": "",
+   "poziom": 1
   },
   "koszty": {
    "dzungla": 450,
    "las": 100,
    "bagno": 250
   },
-  "katalog": 21,
+  "katalog": 120,
   "egzemplarze": 0,
   "rybki": 0,
   "odkryte": 0,
@@ -168,7 +169,7 @@
    {
     "kraina": "las",
     "szczescie": 1,
-    "ile": 12,
+    "ile": 11,
     "nazwa": "Kula slime'a",
     "id": "kula_slime",
     "ranga": "zwykly"
@@ -288,9 +289,11 @@
    "tekst": "You need a land token."
   },
   "stos5": {
+   "tekst": "You need 100 more fish.",
    "ok": false,
-   "powod": "za_duzy_stos",
-   "tekst": "Up to 4 of one ingredient per slot."
+   "powod": "za_malo_rybek",
+   "koszt": 100,
+   "brakuje": 100
   }
  },
  "daleko": "ok",
@@ -301,7 +304,7 @@
  },
  "blisko": {
   "rybki": 2000,
-  "odl": 5.406481742858887
+  "odl": 5.830951690673828
  },
  "wykuj": {
   "odkryty": true,
@@ -320,17 +323,21 @@
    "przedmiot": {
     "kraina": "las",
     "statystyki": {
-     "bron": 3
+     "bron": 3,
+     "Strength": 3,
+     "Constitution": 2
     },
     "slot": "Weapon",
     "zalozony": false,
     "poziom": 7,
+    "id": "kot_rycerz_mleczarz_miecz",
     "uid": "K1",
-    "id": "rycerz_las_miecz",
-    "ikona": "rbxassetid://103490232350587",
-    "nazwa": "Liściasty Miecz Gaju",
-    "rzadkosc": "rare",
-    "kiedy": 1796148995
+    "ulepszen": 0,
+    "kiedy": 1796436244,
+    "ikona": "",
+    "nazwa": "Zardzewiały Kordelas",
+    "rzadkosc": "epic",
+    "mnoznik": 1
    }
   },
   "jestWStanie": true,
@@ -346,7 +353,7 @@
     {
      "kraina": "las",
      "szczescie": 1,
-     "ile": 8,
+     "ile": 7,
      "nazwa": "Kula slime'a",
      "id": "kula_slime",
      "ranga": "zwykly"
@@ -404,7 +411,7 @@
     {
      "kraina": "las",
      "szczescie": 1,
-     "ile": 12,
+     "ile": 11,
      "nazwa": "Kula slime'a",
      "id": "kula_slime",
      "ranga": "zwykly"
@@ -500,17 +507,21 @@
    "przedmiot": {
     "kraina": "las",
     "statystyki": {
-     "bron": 3
+     "bron": 3,
+     "Strength": 3,
+     "Constitution": 2
     },
     "slot": "Weapon",
     "zalozony": true,
     "poziom": 7,
+    "id": "kot_rycerz_mleczarz_miecz",
     "uid": "K1",
-    "id": "rycerz_las_miecz",
-    "ikona": "rbxassetid://103490232350587",
-    "nazwa": "Liściasty Miecz Gaju",
-    "rzadkosc": "rare",
-    "kiedy": 1796148995
+    "ulepszen": 0,
+    "kiedy": 1796436244,
+    "ikona": "",
+    "nazwa": "Zardzewiały Kordelas",
+    "rzadkosc": "epic",
+    "mnoznik": 1
    }
   },
   "zalozone": {
@@ -518,10 +529,13 @@
   }
  },
  "modyfikatory": {
-  "ostatnie": "gracz:bron=3",
+  "ostatnie": "gracz:bron=3,Strength=3,Constitution=2",
   "zlozenie": {
    "ok": true,
-   "statystyki": [],
+   "statystyki": {
+    "Strength": 3,
+    "Constitution": 2
+   },
    "pasywki": [],
    "procent": [],
    "lup": {
@@ -539,14 +553,18 @@
   "kuznia": {
    "ok": true,
    "mod": {
-    "bron": 3
+    "bron": 3,
+    "statystyki": {
+     "Strength": 3,
+     "Constitution": 2
+    }
    },
    "kowal": {
     "Chest": [],
     "OffHand": [],
     "Weapon": []
    },
-   "wyslany": "bron=3",
+   "wyslany": "bron=3,Strength=3,Constitution=2",
    "kowalBezTarczy": false
   }
  },
@@ -557,7 +575,7 @@
  "poZdjeciu": {
   "zgodnosc": {
    "ok": true,
-   "n": 179
+   "n": 232
   },
   "ziarno": {
    "ok": true,
@@ -577,14 +595,16 @@
      "Constitution": 5
     },
     "slot": "Helmet",
-    "kiedy": 1796149002,
-    "poziom": 13,
+    "zalozony": false,
+    "poziom": 11,
+    "id": "bagno_komarnik_helm",
     "uid": "K2",
-    "id": "rycerz_bagno_helm",
-    "ikona": "rbxassetid://103768899386036",
-    "nazwa": "Hełm Topielca",
+    "ulepszen": 0,
+    "kiedy": 1796436251,
+    "ikona": "rbxassetid://95738707845816",
+    "nazwa": "Hełm z Moskitierą",
     "rzadkosc": "common",
-    "zalozony": false
+    "mnoznik": 1
    }
   },
   "zlozenie": {
@@ -605,7 +625,7 @@
   },
   "liczniki": {
    "wykuc": 2,
-   "skladnikow": 2,
+   "skladnikow": 1,
    "odmow": 9
   }
  },
@@ -615,12 +635,12 @@
   [
    "K01 start",
    true,
-   "{\"ok\": true, \"zapis\": \"wyłączony (próba gry)\", \"zgodnosc\": \"ok 179\", \"poziom\": 1, \"walki\": 3, \"rybki\": 0, \"scenka\": true, \"rf\": \"RemoteFunction\"}"
+   "{\"ok\": true, \"zapis\": \"wyłączony (próba gry)\", \"zgodnosc\": \"ok 232\", \"poziom\": 1, \"walki\": 3, \"rybki\": 0, \"scenka\": true, \"gracz\": \"gracz\", \"rf\": \"RemoteFunction\"}"
   ],
   [
    "K02 łup",
    true,
-   "{\"przed\": 0, \"profil\": 2, \"poPrzegranej\": 2, \"po\": 2, \"ostatni\": \"gracz:lesny_slime:kula_slime+2\"}"
+   "{\"przed\": 0, \"profil\": 1, \"poPrzegranej\": 1, \"po\": 1, \"ostatni\": \"gracz:lesny_slime:kula_slime+1\"}"
   ],
   [
    "K03 haczyki",
@@ -630,12 +650,12 @@
   [
    "K04 stan",
    true,
-   "{\"katalog\": 21, \"gwarancja\": \"rare\", \"tokeny\": {\"las\": 2, \"dzungla\": 0, \"bagno\": 1}, \"rybki\": 0, \"klasaKatalogu\": \"wojownik\"}"
+   "{\"katalog\": 120, \"gwarancja\": \"rare\", \"tokeny\": {\"las\": 2, \"dzungla\": 0, \"bagno\": 1}, \"rybki\": 0, \"klasaKatalogu\": \"wojownik\"}"
   ],
   [
    "K05 złe wejścia",
-   true,
-   "{\"powody\": {\"trzy\": \"za_malo\", \"siedemnascie\": \"za_duzo\", \"stos5\": \"za_duzy_stos\", \"brakTokenu\": \"brak_tokenu\", \"rybki\": \"za_malo_rybek\", \"rzadkosc\": \"nieznany_skladnik\", \"zlaAkcja\": \"zla_akcja\"}, \"szanse\": {\"ok\": true, \"kraina\": \"las\", \"gwarancja\": \"rare\", \"szanse\": {\"legendary\": 0.69, \"common\": 0, \"epic\": 13.31, \"unique\": 0, \"rare\": 86}, \"koszt\": 100, \"szczescie\": 20}, \"szanseDz\": {\"ok\": true, \"kraina\": \"dzungla\", \"gwarancja\": \"rare\", \"szanse\": {\"legendary\": 0.88, \"common\": 0, \"epic\": 15.13, \"unique\": 0, \"rare\": 84}, \"koszt\": 450, \"szczescie\": 24}}"
+   false,
+   "{\"powody\": {\"trzy\": \"za_malo\", \"siedemnascie\": \"za_duzo\", \"stos5\": \"za_malo_rybek\", \"brakTokenu\": \"brak_tokenu\", \"rybki\": \"za_malo_rybek\", \"rzadkosc\": \"nieznany_skladnik\", \"zlaAkcja\": \"zla_akcja\"}, \"szanse\": {\"ok\": true, \"kraina\": \"las\", \"gwarancja\": \"rare\", \"szanse\": {\"legendary\": 0.69, \"common\": 0, \"epic\": 13.31, \"unique\": 0, \"rare\": 86}, \"koszt\": 100, \"szczescie\": 20}, \"szanseDz\": {\"ok\": true, \"kraina\": \"dzungla\", \"gwarancja\": \"rare\", \"szanse\": {\"legendary\": 0.88, \"common\": 0, \"epic\": 15.13, \"unique\": 0, \"rare\": 84}, \"koszt\": 450, \"szczescie\": 24}}"
   ],
   [
    "K05b daleko od kowala",
@@ -645,7 +665,7 @@
   [
    "K06 wykuj",
    true,
-   "{\"przedmiot\": {\"kraina\": \"las\", \"statystyki\": {\"bron\": 3}, \"slot\": \"Weapon\", \"zalozony\": false, \"poziom\": 7, \"uid\": \"K1\", \"id\": \"rycerz_las_miecz\", \"ikona\": \"rbxassetid://103490232350587\", \"nazwa\": \"Liściasty Miecz Gaju\", \"rzadkosc\": \"rare\", \"kiedy\": 1796148995}, \"nowy\": true, \"rybki\": [2000, 1900], \"blisko\": {\"rybki\": 2000, \"odl\": 5.406481742858887}}"
+   "{\"przedmiot\": {\"kraina\": \"las\", \"statystyki\": {\"bron\": 3, \"Strength\": 3, \"Constitution\": 2}, \"slot\": \"Weapon\", \"zalozony\": false, \"poziom\": 7, \"id\": \"kot_rycerz_mleczarz_miecz\", \"uid\": \"K1\", \"ulepszen\": 0, \"kiedy\": 1796436244, \"ikona\": \"\", \"nazwa\": \"Zardzewiały Kordelas\", \"rzadkosc\": \"epic\", \"mnoznik\": 1}, \"nowy\": true, \"rybki\": [2000, 1900], \"blisko\": {\"rybki\": 2000, \"odl\": 5.830951690673828}}"
   ],
   [
    "K07a za niski poziom",
@@ -655,7 +675,7 @@
   [
    "K07 załóż → Modyfikatory",
    true,
-   "{\"poziom\": 114, \"modKuzni\": {\"bron\": 3}, \"kowal\": {\"Chest\": [], \"OffHand\": [], \"Weapon\": []}, \"bronPrzed\": 0, \"bronPo\": 3, \"zrodla\": [\"kowal\", \"kuznia\"]}"
+   "{\"poziom\": 114, \"modKuzni\": {\"bron\": 3, \"statystyki\": {\"Strength\": 3, \"Constitution\": 2}}, \"kowal\": {\"Chest\": [], \"OffHand\": [], \"Weapon\": []}, \"bronPrzed\": 0, \"bronPo\": 3, \"zrodla\": [\"kowal\", \"kuznia\"]}"
   ],
   [
    "K07b zdejmij",
@@ -665,7 +685,7 @@
   [
    "K08 wykuj z ziarnem",
    true,
-   "{\"przedmiot\": {\"kraina\": \"bagno\", \"statystyki\": {\"pancerz\": 4, \"Constitution\": 5}, \"slot\": \"Helmet\", \"kiedy\": 1796149002, \"poziom\": 13, \"uid\": \"K2\", \"id\": \"rycerz_bagno_helm\", \"ikona\": \"rbxassetid://103768899386036\", \"nazwa\": \"Hełm Topielca\", \"rzadkosc\": \"common\", \"zalozony\": false}, \"liczniki\": {\"wykuc\": 2, \"skladnikow\": 2, \"odmow\": 9}}"
+   "{\"przedmiot\": {\"kraina\": \"bagno\", \"statystyki\": {\"pancerz\": 4, \"Constitution\": 5}, \"slot\": \"Helmet\", \"zalozony\": false, \"poziom\": 11, \"id\": \"bagno_komarnik_helm\", \"uid\": \"K2\", \"ulepszen\": 0, \"kiedy\": 1796436251, \"ikona\": \"rbxassetid://95738707845816\", \"nazwa\": \"Hełm z Moskitierą\", \"rzadkosc\": \"common\", \"mnoznik\": 1}, \"liczniki\": {\"wykuc\": 2, \"skladnikow\": 1, \"odmow\": 9}}"
   ],
   [
    "K09 konsola",

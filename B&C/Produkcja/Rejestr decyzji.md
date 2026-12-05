@@ -1393,3 +1393,20 @@ Gra: bc
 - **Jak:** pole „ruch” siatki z wartościami dla biegu (`bieg_kat`, `bieg_okres`, `odchyl`), moduł gry `src/shared/StrojeKotaSiatki.luau` liczy udział biegu z prędkości kości. Opis w [[Dziennik zmian]] z 4.12 w nocy.
 - **Stan:** wdrożone w Studio 4.12 w nocy (nowe zasoby kirysu Smoka i kaptura Ninja), sprawdzone w próbie Play.
 - Uwaga agenta (D-114): **zgadzam się** — ruch zależny od biegu to tani „moment do klipu” dla Unique; koszt to ok. 2,4 tys. trójkątów skrzydeł i jedna pętla klienta, wyłączana na niskiej jakości grafiki.
+
+### D-230 Zbroje gładkie tylko z kuźni; legendy i Unique tylko przy rzucie swojej rzadkości
+✅ zatwierdzona · gra / kuźnia · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („1. b, legendarne wymagają dużo szczęścia a unique jeszcze więcej, na nie są bardzo małe szanse”) · zdecydował: Paweł 2026-12-05 · potwierdzenie Karola: czeka (D-043)
+Gra: bc
+- **Co ustalone:** wszystkie zbroje gładkie (zwykłe i epickie Bagna i Dżungli, legendy, Unique — 155 części) gracz zdobywa wyłącznie w kuźni, nie u kowala. Przedmiot setu wypada tylko przy rzucie rzadkości swojego stopnia: legenda tylko przy Legendary, Unique tylko przy Unique, epicki set przy Epic.
+- **Jak:** `swiat/kuznia/ustawienia.json` → `szanse.stopnie_wg_rzadkosci` (dla każdej rzadkości grupy stopni; pusta pula = zapas) i `szanse.unique` = aktywne od szczęścia 96, 0,5% (liczby robocze); `L.pulaRzadkosci` w `LogikaKuzni.luau` i `logika_kuzni.py`. Unique w puli każdej krainy.
+- **Stan:** wdrożone w Studio 5.12, testy kuźni 14/14, próba w Play.
+- Uwaga agenta (D-114): **zgadzam się**, z jednym zastrzeżeniem: przy wielu setach w puli i losowym przedmiocie ze slotu skompletowanie setu to długi grind (przy szczęściu 96 legenda ok. 5%, w tym konkretna część jeszcze rzadziej). Zmienię zdanie po pierwszych pomiarach, ile wykuć gracz robi na sesję — wtedy warto rozważyć ochronę „po N legendach brakująca część setu”.
+
+### D-231 Premia setu za cały komplet, widoczna w opisie przedmiotu
+✅ zatwierdzona · gra / ekwipunek · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („dorób te premie, żeby faktycznie działały za cały kompletny set doliczały te %, niech też się to wyświetla w opisie itemów… Set (nazwa setu) 1/5, premia za całość”) · zdecydował: Paweł 2026-12-05 · potwierdzenie Karola: czeka (D-043)
+Gra: bc
+- **Co ustalone:** komplet 5 części zbroi jednego setu (hełm, klata, rękawice, pas, buty) daje premię procentową do statystyk; podpowiedź przedmiotu pokazuje „Set (nazwa) n/5” i „Full set bonus: …”, zielone z dopiskiem ACTIVE przy komplecie. Progi 2 i 4 części z notatki [[Sety epickie, legendarne i Unique — Bagno i Dżungla (propozycja)]] zastępuje jedna premia za całość.
+- **Liczby (propozycja, do balansu v4):** główna statystyka klasy + druga zmieniana co set; zwykłe Las 5%/3%, Bagno 6%/4%, Dżungla 7%/5%, epickie 10%/6%, legendy 15%/10%, Unique 25%/15%. Źródło: `swiat/postacie/premie_setow.py` → `src/shared/PremieSetow.luau` (44 sety).
+- **Jak:** serwer kuźni co 2 s liczy założone części (egzemplarz kuźni zastępuje przedmiot kowala w slocie) i wysyła wpis Modyfikatory źródła „sety” z polem `procent` (jak pet). Nowe mechaniki z notatki (odbicie, unik w pierwszych turach, finały Unique) — osobna praca w silniku.
+- **Stan:** wdrożone w Studio 5.12; próba w Play: komplet Flisaka z kuźni → Strength +6%, Constitution +4% w złożeniu modyfikatorów walki.
+- Uwaga agenta (D-114): **zgadzam się** — jedna premia za całość jest czytelniejsza dla dziecka niż progi 2/4. Koszt: brak nagrody po drodze; jeśli gracze nie będą zbierać setów, warto wrócić do progu 3/5.

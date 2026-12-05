@@ -106,6 +106,50 @@ tZaklecie.RichText = true
 tZaklecie.TextWrapped = true
 tZaklecie.TextYAlignment = Enum.TextYAlignment.Top
 tZaklecie.Visible = false
+-- Paweł 5.12: przedmiot z setu pokazuje „Set (nazwa) 1/5” i premię za cały komplet (Shared.PremieSetow, propozycja)
+local tZestaw = etykieta("Set", FONT_MALY, 15, Color3.fromHex("9ADD9A"))
+tZestaw.RichText = true
+tZestaw.TextWrapped = true
+tZestaw.TextYAlignment = Enum.TextYAlignment.Top
+tZestaw.Visible = false
+local PremieSetow: any = nil
+pcall(function()
+	PremieSetow = require(RS:WaitForChild("Shared"):WaitForChild("PremieSetow", 10))
+end)
+local KOLOR_SETU = { common = "9ADD9A", epic = "C77DFF", legendary = "FFB13B", unique = "FF5A4E" }
+
+-- id przedmiotu bazowego (egzemplarz kuźni → przedmiot z katalogu)
+local function bazowy(id: string?): string?
+	if not id then
+		return nil
+	end
+	local d = Stan.definicja(id)
+	return if d and d.bazaId then d.bazaId else id
+end
+
+-- tekst setu przedmiotu albo nil: nagłówek z licznikiem założonych części i premia za komplet
+function P.tekstSetu(id: string?): string?
+	local b = bazowy(id)
+	local sid = PremieSetow and b and PremieSetow.czesc[b]
+	if not sid then
+		return nil
+	end
+	local z = PremieSetow.zestawy[sid]
+	local zalozone = {}
+	for _, v in pairs(Stan.equip) do
+		local x = bazowy(v)
+		if x then
+			table.insert(zalozone, x)
+		end
+	end
+	local n = PremieSetow.ileZalozonych(sid, zalozone)
+	local pelny = n >= #z.czesci
+	local hex = KOLOR_SETU[z.rzadkosc] or "9ADD9A"
+	return '<font color="#' .. hex .. '"><b>Set (' .. z.nazwa .. ") " .. n .. "/" .. #z.czesci .. "</b></font>
+"
+		.. '<font color="#' .. (if pelny then "6BE36B" else "9AA3B5") .. '">Full set bonus: ' .. z.opis
+		.. (if pelny then " (ACTIVE)" else "") .. "</font>"
+end
 local cena = Instance.new("Frame")
 cena.Name = "Price"
 cena.BackgroundTransparency = 1
@@ -446,6 +490,19 @@ function P.pokaz(id: string?, opcje: any?)
 		y += wysZ + 4
 	else
 		tZaklecie.Visible = false
+	end
+	local tekstSetu = P.tekstSetu(id)
+	if tekstSetu then
+		tZestaw.Text = tekstSetu
+		local czysty = string.gsub(tekstSetu, "<[^>]+>", "")
+		local wysS = TextService:GetTextSize(czysty, 15, Enum.Font.GothamBold, Vector2.new(SZER - 56, 1000)).Y
+		y += 6
+		tZestaw.Position = UDim2.fromOffset(30, y)
+		tZestaw.Size = UDim2.fromOffset(SZER - 56, wysS + 4)
+		tZestaw.Visible = true
+		y += wysS + 4
+	else
+		tZestaw.Visible = false
 	end
 	if porownaj and zalozonyId then
 		local zd = wgId[zalozonyId]

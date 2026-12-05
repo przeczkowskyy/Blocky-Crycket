@@ -15,7 +15,7 @@
 	L.dodajSkladniki(D, dane, wsad) → dane · L.tokenyDostepne(D, atrybuty, dane) → { las, bagno, dzungla }
 	L.sprawdzWsad(D, wsad) → ok, powod, razem · L.krainaWykucia(D, kraina | nil, wsad) → kraina | nil
 	L.szczescie(D, kraina, wsad) · L.szanseZTabeli(D, L) · L.gwarancja(D, dane) · L.szanseZGwarancja(D, szanse, gw)
-	L.losujRzadkosc(D, szanse, los) · L.pula(D, klasa, slot, kraina) · L.rzutStatystyk(D, id, rzadkosc, kraina, losy)
+	L.losujRzadkosc(D, szanse, los) · L.pula(D, klasa, slot, kraina) · L.pulaRzadkosci(D, pula, r) · L.rzutStatystyk(D, id, rzadkosc, kraina, losy)
 	L.ocena(D, dane, kraina, wsad) → true, { kraina, szczescie, koszt, szanse, gwarancja? } | false, powod
 	L.plan(D, dane, klasa, kraina, slot, wsad, tokeny) → true, ocena + { slot, pula } | false, powod
 	L.wykonaj(D, dane, plan, wsad, losy, kiedy) → dane, egzemplarz, nowy
@@ -395,6 +395,28 @@ function L.pula(D, klasa, slot, kraina)
 	return if P then kopia(P) else {}
 end
 
+-- Q166 (b), Paweł 5.12: przedmiot setu wypada tylko przy rzadkości jego stopnia (lustro pula_rzadkosci)
+function L.pulaRzadkosci(D, p, r)
+	local grupy = D.stopnieRzadkosci[r] or {}
+	for g = 1, #grupy do
+		local grupa = grupy[g]
+		local w = {}
+		for i = 1, #p do
+			local st = D.przedmioty[p[i]].stopien
+			for j = 1, #grupa do
+				if grupa[j] == st then
+					table.insert(w, p[i])
+					break
+				end
+			end
+		end
+		if #w > 0 then
+			return w
+		end
+	end
+	return kopia(p)
+end
+
 function L.rzutStatystyk(D, pid, r, kraina, losy)
 	local P = D.przedmioty[pid]
 	local R = D.rzadkosci[r]
@@ -491,7 +513,7 @@ function L.wykonaj(D, dane, pl, wsad, losy, kiedy)
 	local b = (w.bilansTokenow[k] or 0) - D.granice.tokenNaWykucie
 	w.bilansTokenow[k] = if b ~= 0 then b else nil
 	local r = L.losujRzadkosc(D, pl.szanse, losy[1])
-	local p = pl.pula
+	local p = L.pulaRzadkosci(D, pl.pula, r)
 	local pid = p[math.min(#p, math.floor(losy[2] * #p) + 1)]
 	local e = { uid = string.format("K%d", w.nastepny), id = pid, rzadkosc = r,
 		statystyki = L.rzutStatystyk(D, pid, r, k, losy), kraina = k, kiedy = kiedy }

@@ -275,6 +275,17 @@ def pula(D, klasa, slot, kraina):
     return list(S.get(kraina, [])) if S else []
 
 
+def pula_rzadkosci(D, p, r):
+    """Q166 (b), Paweł 5.12: przedmiot setu wypada tylko przy rzadkości jego stopnia. D["stopnieRzadkosci"][r] to lista
+    grup stopni próbowanych po kolei (np. legendary: [["legendary"], ["epicki", "zwykly"]]); pierwsza niepusta grupa
+    wygrywa, a gdy wszystkie puste — cała pula (kuźnia nigdy nie zostaje bez przedmiotu)."""
+    for grupa in D["stopnieRzadkosci"].get(r, []):
+        w = [pid for pid in p if D["przedmioty"][pid]["stopien"] in grupa]
+        if w:
+            return w
+    return list(p)
+
+
 def rzut_statystyk(D, pid, r, kraina, losy):
     P = D["przedmioty"][pid]
     R = D["rzadkosci"][r]
@@ -358,7 +369,7 @@ def wykonaj(D, dane, pl, wsad, losy, kiedy):
     else:
         w["bilansTokenow"].pop(k, None)
     r = losuj_rzadkosc(D, pl["szanse"], losy[0])
-    p = pl["pula"]
+    p = pula_rzadkosci(D, pl["pula"], r)
     pid = p[min(len(p), math.floor(losy[1] * len(p)) + 1) - 1]
     e = {"uid": "K%d" % w["nastepny"], "id": pid, "rzadkosc": r, "statystyki": rzut_statystyk(D, pid, r, k, losy),
          "kraina": k, "kiedy": kiedy}

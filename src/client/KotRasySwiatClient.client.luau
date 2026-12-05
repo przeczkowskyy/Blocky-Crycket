@@ -291,8 +291,11 @@ local function napisStroju(gracz: Player?, klasa: string): string
 	local k = KLASA_KOWALA[klasa]
 	local a = k and gracz:GetAttribute("StrojProba_" .. k)
 	local b = gracz:GetAttribute("StrojKotaProba")
+	-- Paweł 5.12 (Q166 b): zbroje gładkie wykute w kuźni — atrybut StrojKuzni_<klasa> pisze serwer kuźni
+	local c = k and gracz:GetAttribute("StrojKuzni_" .. k)
 	-- surowy napis (tani — liczony co klatkę do porównania); znane id wybiera dopiero ubierz
 	return (if type(a) == "string" then a else "") .. "," .. (if type(b) == "string" then b else "")
+		.. (if type(c) == "string" and c ~= "" then "," .. c else "")
 		.. (if modulWojownika() then ",#w" else "")
 end
 local function ubierz(s: any, gracz: Player?, klasa: string, skala: number)

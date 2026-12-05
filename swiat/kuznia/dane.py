@@ -73,6 +73,42 @@ def gatunki_potworow():
     return wynik
 
 
+# stopień przedmiotu (grade setu) z katalogów → klucz reguły szanse.stopnie_wg_rzadkosci
+STOPNIE = {None: "zwykly", "zwykly": "zwykly", "common": "zwykly", "epicki": "epicki", "epic": "epicki",
+           "legendary": "legendary", "legendarny": "legendary", "unique": "unique"}
+POSTACIE = os.path.join(REPO, "swiat", "postacie")
+KATALOGI_STOPNI = ["bronie_klas_sklep.json", "zestawy_sklep.json", "pula_wojownika_sklep.json"]
+KATALOGI_ZBROI_KUZNI = ["zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_sklep.json",
+                        "zbroje_gladkie_unique_sklep.json"]
+
+
+def _przedmioty_katalogu(nazwa):
+    sciezka = os.path.join(POSTACIE, nazwa)
+    if not os.path.isfile(sciezka):
+        return []
+    with open(sciezka, encoding="utf-8") as f:
+        return list(json.load(f)["przedmioty"])
+
+
+def stopnie_katalogow():
+    """id → stopień (zwykly / epicki / legendary / unique) przedmiotów kowala z polem rzadkosc."""
+    w = {}
+    for nazwa in KATALOGI_STOPNI:
+        for p in _przedmioty_katalogu(nazwa):
+            if p.get("rzadkosc") not in STOPNIE:
+                raise BladDanych("%s: %s ma nieznany stopień %r" % (nazwa, p["id"], p.get("rzadkosc")))
+            w[p["id"]] = STOPNIE[p.get("rzadkosc")]
+    return w
+
+
+def zbroje_kuzni():
+    """Zbroje gładkie (części zestawów, bez broni) — pula wyłącznie kuźni (Q166 b)."""
+    w = []
+    for nazwa in KATALOGI_ZBROI_KUZNI:
+        w += [p for p in _przedmioty_katalogu(nazwa) if not p.get("czesci") and p["slot"] != "Weapon"]
+    return w
+
+
 def podstawa():
     U = ustawienia()
     DK = kowal()
@@ -98,6 +134,7 @@ def podstawa():
     skladniki.sort(key=lambda s: (krainy[s["kraina"]]["nr"], RANGI.index(s["ranga"])))
     # pula: przedmioty kowala stopni krain, klasa × slot × kraina
     przedmioty, pule, katalog = {}, {}, {}
+    stopnie = stopnie_katalogow()
     for pid, p in sorted(P.items(), key=lambda kv: (kv[1]["klasa"], kv[1]["nrStopnia"], sloty.index(kv[1]["slot"])
                                                     if kv[1]["slot"] in sloty else 99, kv[1]["poziom"], kv[0])):
         if p["stopien"] not in krainy:
@@ -105,9 +142,27 @@ def podstawa():
         if p["slot"] not in sloty:
             raise BladDanych("przedmiot %s: slot %s spoza ustawień" % (pid, p["slot"]))
         przedmioty[pid] = {"id": pid, "nazwa": p["nazwa"], "slot": p["slot"], "klasa": p["klasa"],
-                           "kraina": p["stopien"], "poziom": p["poziom"], "baza": dict(p["baza"])}
+                           "kraina": p["stopien"], "poziom": p["poziom"], "baza": dict(p["baza"]),
+                           "stopien": stopnie.get(pid, "zwykly")}
         pule.setdefault(p["klasa"], {}).setdefault(p["slot"], {}).setdefault(p["stopien"], []).append(pid)
         katalog.setdefault(p["klasa"], []).append(pid)
+    # Q166 (b), Paweł 5.12: zbroje gładkie (Bagno, Dżungla, legendy, Unique) wyłącznie z kuźni — nie ma ich u kowala
+    for z in zbroje_kuzni():
+        pid = z["id"]
+        if pid in przedmioty:
+            raise BladDanych("zbroja gładka %s: id już jest w puli kowala" % pid)
+        if z["slot"] not in sloty or z["slot"] == "Weapon":
+            raise BladDanych("zbroja gładka %s: slot %s" % (pid, z["slot"]))
+        st = STOPNIE.get(z.get("rzadkosc"), "zwykly")
+        gdzie = [z["stopien"]] if z.get("stopien") else list(kolejnosc_krain)  # Unique: każda kraina
+        for k in gdzie:
+            if k not in krainy:
+                raise BladDanych("zbroja gładka %s: kraina %s" % (pid, k))
+        przedmioty[pid] = {"id": pid, "nazwa": z["nazwa"], "slot": z["slot"], "klasa": z["klasa"],
+                           "kraina": gdzie[-1], "poziom": z["poziom"], "baza": dict(z["baza"]), "stopien": st}
+        for k in gdzie:
+            pule.setdefault(z["klasa"], {}).setdefault(z["slot"], {}).setdefault(k, []).append(pid)
+        katalog.setdefault(z["klasa"], []).append(pid)
     staty = [s[0] for s in UK["statystyki"]]
     for s in U["dodatkowa"]["statystyki"]:
         if s not in staty:
@@ -153,6 +208,12 @@ def podstawa():
         "teksty": dict(U["teksty"]),
     }
     D["szanse"] = {"tabela": U["szanse"]["tabela"], "unique": dict(U["szanse"]["unique"])}
+    D["stopnieRzadkosci"] = {r: [list(g) for g in grupy] for r, grupy in U["szanse"]["stopnie_wg_rzadkosci"].items()
+                             if not r.startswith("_")}
+    for r in R["kolejnosc"]:
+        grupy = D["stopnieRzadkosci"].get(r)
+        if not grupy or any(st not in STOPNIE.values() for g in grupy for st in g):
+            raise BladDanych("szanse.stopnie_wg_rzadkosci.%s: lista grup stopni %s" % (r, sorted(set(STOPNIE.values()))))
     D["enchanter"] = enchanter(U, R, krainy, sloty)
     D["ulepszanie"] = ulepszanie(U, krainy)
     S = U["scenka"]
@@ -239,6 +300,7 @@ FUNKCJE = {
     "tokenyDostepne": LK.tokeny_dostepne, "sprawdzWsad": LK.sprawdz_wsad, "krainaWykucia": LK.kraina_wykucia,
     "szczescie": LK.szczescie, "szanseZTabeli": LK.szanse_z_tabeli, "gwarancja": LK.gwarancja,
     "szanseZGwarancja": LK.szanse_z_gwarancja, "losujRzadkosc": LK.losuj_rzadkosc, "pula": LK.pula,
+    "pulaRzadkosci": LK.pula_rzadkosci,
     "rzutStatystyk": LK.rzut_statystyk, "ocena": LK.ocena, "plan": LK.plan, "wykonaj": LK.wykonaj,
     "zaloz": LK.zaloz, "zdejmij": LK.zdejmij, "mod": LK.mod,
     "planZaklecia": LK.plan_zaklecia, "losujZaklecie": LK.losuj_zaklecie, "zaklnij": LK.zaklnij,
@@ -298,6 +360,11 @@ def przypadki(D):
     for x in (0, 0.5, 0.66, 0.7, 0.8799, 0.88, 0.99, 0.999999):
         dodaj("losujRzadkosc", s16, x)
     dodaj("losujRzadkosc", LK.szanse_z_gwarancja(D, s16, "epic"), 0.1)
+    # Q166 (b): pula filtrowana stopniem setu (bagno ma zwykłe, epickie i legendy; Unique w każdej krainie)
+    for kl, sl, k in (("wojownik", "Helmet", "bagno"), ("mag", "Weapon", "dzungla")):
+        p = LK.pula(D, kl, sl, k)
+        for r in D["rzadkosci"]["kolejnosc"]:
+            dodaj("pulaRzadkosci", p, r)
     for kl in D["pule"]:
         for slot in D["sloty"]:
             dodaj("pula", kl, slot, "las")
