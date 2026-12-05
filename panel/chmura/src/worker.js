@@ -85,6 +85,27 @@ async function wejscie(request, env) {
   ]);
 }
 
+// Plan konta ElevenLabs bez kredytów (darmowy plan po wyczerpaniu) — rozmowa milczy, więc ekran ma wiedzieć o tym
+// z góry i wrócić do trybu bez przewodnika. Odczyt pamiętany 10 minut w izolacie; błąd odczytu nie blokuje.
+let limitPlanu = { t: 0, powod: "" };
+async function powodLimitu(env) {
+  if (Date.now() - limitPlanu.t < 600000) return limitPlanu.powod;
+  let powod = "";
+  try {
+    const r = await fetch("https://api.elevenlabs.io/v1/user/subscription",
+      { headers: { "xi-api-key": env.ELEVENLABS_API_KEY, Accept: "application/json" } });
+    if (r.ok) {
+      const d = await r.json();
+      if (d && d.character_limit > 0 && d.character_count >= d.character_limit && !d.can_extend_character_limit) {
+        const kiedy = d.next_character_count_reset_unix ? new Date(d.next_character_count_reset_unix * 1000).toLocaleDateString("pl-PL") : "?";
+        powod = "wyczerpany limit planu ElevenLabs (" + (d.tier || "?") + ") — odnowi się " + kiedy + " albo po zmianie planu na płatny";
+      }
+    }
+  } catch (e) { powod = ""; }
+  limitPlanu = { t: Date.now(), powod };
+  return powod;
+}
+
 async function adresRozmowy(env) {
   if (!env.ELEVENLABS_API_KEY || !env.AGENT_ID) return json({ blad: "Przewodnik głosowy nie jest tu ustawiony." }, 503);
   const r = await fetch("https://api.elevenlabs.io/v1/convai/conversation/get-signed-url?agent_id=" + encodeURIComponent(env.AGENT_ID),
@@ -236,6 +257,8 @@ export default {
       }
       if (sciezka === "/api/przewodnik") {
         const jest = !!(env.ELEVENLABS_API_KEY && env.AGENT_ID);
+        const limit = jest ? await powodLimitu(env) : "";
+        if (limit) return json({ dostepny: false, powod: limit, limit: true });
         return json({ dostepny: jest, powod: jest ? "" : "przewodnik nie jest ustawiony w chmurze" });
       }
       if (sciezka === "/api/przewodnik/rozmowa") return metoda === "POST" ? adresRozmowy(env) : json({ blad: "Tylko POST." }, 405);

@@ -15,6 +15,7 @@ import json
 import os
 import re
 import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -56,9 +57,44 @@ def agent_id():
     return v if isinstance(v, str) and re.fullmatch(r"[A-Za-z0-9_\-]{8,80}", v) else ""
 
 
+_LIMIT = {"t": 0.0, "v": None}
+CZAS_LIMITU = 600                                              # s — jak długo pamiętamy odczyt planu konta
+
+
+def limit_planu():
+    """Powód po polsku, gdy plan konta ElevenLabs nie ma już kredytów i nie dopłaca za nadwyżkę; inaczej None.
+    Odczyt pamiętany 10 minut; gdy usługa nie odpowiada, nie blokujemy przewodnika (None).
+    Bez tego ekran pokazywał przewodnika jako dostępnego, a rozmowa po wyczerpaniu darmowego planu milczała (2–5.12)."""
+    if os.environ.get("BC_PRZEWODNIK_ATRAPA") == "1":
+        return None
+    with _lock:
+        if time.time() - _LIMIT["t"] < CZAS_LIMITU:
+            return _LIMIT["v"]
+    v = None
+    try:
+        d = wolaj("GET", "/v1/user/subscription", czas=8)
+        if isinstance(d, dict):
+            uzyte, limit = d.get("character_count"), d.get("character_limit")
+            if (isinstance(uzyte, (int, float)) and isinstance(limit, (int, float)) and limit > 0
+                    and uzyte >= limit and not d.get("can_extend_character_limit")):
+                reset = d.get("next_character_count_reset_unix")
+                kiedy = datetime.datetime.fromtimestamp(reset).strftime("%d.%m.%Y") if isinstance(reset, (int, float)) else "?"
+                v = ("wyczerpany limit planu ElevenLabs (%s) — odnowi się %s albo po zmianie planu na płatny"
+                     % (d.get("tier") or "?", kiedy))
+    except Exception:                                          # noqa: BLE001 — brak odczytu nie wyłącza przewodnika
+        v = None
+    with _lock:
+        _LIMIT.update(t=time.time(), v=v)
+    return v
+
+
 def stan():
     k, a = klucz(), agent_id()
     powod = "" if (k and a) else ("brak klucza ElevenLabs w pliku .env" if not k else "agent nie jest jeszcze utworzony")
+    if k and a:
+        p = limit_planu()
+        if p:
+            return {"dostepny": False, "powod": p, "limit": True}
     return {"dostepny": bool(k and a), "powod": powod}
 
 
