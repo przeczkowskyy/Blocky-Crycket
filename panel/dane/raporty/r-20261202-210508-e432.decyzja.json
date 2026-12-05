@@ -1,0 +1,6 @@
+{
+ "kto": "Karol Balucki",
+ "czas": "2026-12-05T17:43:42+01:00",
+ "wartosc": "nieaktualne",
+ "komentarz": "nieaktualne — Zrobione w grze: ruch ataku według rodzaju broni i 5 mieczy Wojownika (commit 1f8e68af, 2.12; D-222). Zamknięte przy sprzątaniu kolejki przewodnika 2026-12-05 za zgodą Karola (»Tak, sprzątnij i połącz«); zapisał agent Karola. Cofnięcie: usunąć plik panel/dane/raporty/<id>.decyzja.json albo dać nową decyzję w panelu."
+}

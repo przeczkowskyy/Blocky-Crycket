@@ -1,0 +1,6 @@
+{
+ "kto": "Karol Balucki",
+ "czas": "2026-12-05T17:43:42+01:00",
+ "wartosc": "nieaktualne",
+ "komentarz": "nieaktualne — Zrobione w grze: 12 broni setów Bagna (commity 3f6e67c1 i 847f9829, 3.12; style broni przyjęty 3.12, commit 6528bcd9). Zamknięte przy sprzątaniu kolejki przewodnika 2026-12-05 za zgodą Karola (»Tak, sprzątnij i połącz«); zapisał agent Karola. Cofnięcie: usunąć plik panel/dane/raporty/<id>.decyzja.json albo dać nową decyzję w panelu."
+}

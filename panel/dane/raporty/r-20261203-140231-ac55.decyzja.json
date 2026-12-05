@@ -1,0 +1,6 @@
+{
+ "kto": "Karol Balucki",
+ "czas": "2026-12-05T17:43:42+01:00",
+ "wartosc": "nieaktualne",
+ "komentarz": "nieaktualne — Zrobione w grze: Kostur Czarnej Dziury z systemem efektów broni (commity 7323142a i b0f092ce, 3.12). Tęczowa obwódka Unique ma osobne pytanie (176). Zamknięte przy sprzątaniu kolejki przewodnika 2026-12-05 za zgodą Karola (»Tak, sprzątnij i połącz«); zapisał agent Karola. Cofnięcie: usunąć plik panel/dane/raporty/<id>.decyzja.json albo dać nową decyzję w panelu."
+}

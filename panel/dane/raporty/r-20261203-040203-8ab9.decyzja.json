@@ -1,0 +1,6 @@
+{
+ "kto": "Karol Balucki",
+ "czas": "2026-12-05T17:43:42+01:00",
+ "wartosc": "nieaktualne",
+ "komentarz": "nieaktualne — Zrobione w grze: niebo w ruchu i cieńszy obrys (commit 43b92759, 3.12); późniejsza poprawka ściany górnej jest w osobnym raporcie z 5.12. Zamknięte przy sprzątaniu kolejki przewodnika 2026-12-05 za zgodą Karola (»Tak, sprzątnij i połącz«); zapisał agent Karola. Cofnięcie: usunąć plik panel/dane/raporty/<id>.decyzja.json albo dać nową decyzję w panelu."
+}

@@ -1,0 +1,6 @@
+{
+ "kto": "Karol Balucki",
+ "czas": "2026-12-05T17:43:42+01:00",
+ "wartosc": "nieaktualne",
+ "komentarz": "nieaktualne — Zrobione w grze: otoczenie mapy bez pustki (commit c30412d5, 3.12). Zamknięte przy sprzątaniu kolejki przewodnika 2026-12-05 za zgodą Karola (»Tak, sprzątnij i połącz«); zapisał agent Karola. Cofnięcie: usunąć plik panel/dane/raporty/<id>.decyzja.json albo dać nową decyzję w panelu."
+}
