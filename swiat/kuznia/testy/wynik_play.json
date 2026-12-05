@@ -157,7 +157,7 @@
    "las": 100,
    "bagno": 250
   },
-  "katalog": 120,
+  "katalog": 125,
   "egzemplarze": 0,
   "rybki": 0,
   "odkryte": 0,
@@ -304,7 +304,7 @@
  },
  "blisko": {
   "rybki": 2000,
-  "odl": 5.830951690673828
+  "odl": 5.489531993865967
  },
  "wykuj": {
   "odkryty": true,
@@ -323,20 +323,19 @@
    "przedmiot": {
     "kraina": "las",
     "statystyki": {
-     "bron": 3,
-     "Strength": 3,
-     "Constitution": 2
+     "bron": 2,
+     "Strength": 1
     },
     "slot": "Weapon",
     "zalozony": false,
-    "poziom": 7,
-    "id": "kot_rycerz_mleczarz_miecz",
+    "poziom": 5,
+    "id": "kot_rycerz_kuchenny_miecz",
     "uid": "K1",
     "ulepszen": 0,
-    "kiedy": 1796436244,
+    "kiedy": 1796474964,
     "ikona": "",
-    "nazwa": "Zardzewiały Kordelas",
-    "rzadkosc": "epic",
+    "nazwa": "Pogrzebacz z Kominka",
+    "rzadkosc": "rare",
     "mnoznik": 1
    }
   },
@@ -475,7 +474,7 @@
    "powod": "za_niski_poziom",
    "tekst": "Your level is too low for this item."
   },
-  "poziom": 7
+  "poziom": 5
  },
  "awans": {
   "modPrzed": {
@@ -507,20 +506,19 @@
    "przedmiot": {
     "kraina": "las",
     "statystyki": {
-     "bron": 3,
-     "Strength": 3,
-     "Constitution": 2
+     "bron": 2,
+     "Strength": 1
     },
     "slot": "Weapon",
     "zalozony": true,
-    "poziom": 7,
-    "id": "kot_rycerz_mleczarz_miecz",
+    "poziom": 5,
+    "id": "kot_rycerz_kuchenny_miecz",
     "uid": "K1",
     "ulepszen": 0,
-    "kiedy": 1796436244,
+    "kiedy": 1796474964,
     "ikona": "",
-    "nazwa": "Zardzewiały Kordelas",
-    "rzadkosc": "epic",
+    "nazwa": "Pogrzebacz z Kominka",
+    "rzadkosc": "rare",
     "mnoznik": 1
    }
   },
@@ -529,12 +527,11 @@
   }
  },
  "modyfikatory": {
-  "ostatnie": "gracz:bron=3,Strength=3,Constitution=2",
+  "ostatnie": "gracz:bron=2,Strength=1",
   "zlozenie": {
    "ok": true,
    "statystyki": {
-    "Strength": 3,
-    "Constitution": 2
+    "Strength": 1
    },
    "pasywki": [],
    "procent": [],
@@ -543,7 +540,7 @@
     "zloto": 0
    },
    "tarcza": 0,
-   "bron": 3,
+   "bron": 2,
    "pancerz": 0,
    "zrodla": [
     "kowal",
@@ -553,10 +550,9 @@
   "kuznia": {
    "ok": true,
    "mod": {
-    "bron": 3,
+    "bron": 2,
     "statystyki": {
-     "Strength": 3,
-     "Constitution": 2
+     "Strength": 1
     }
    },
    "kowal": {
@@ -564,7 +560,7 @@
     "OffHand": [],
     "Weapon": []
    },
-   "wyslany": "bron=3,Strength=3,Constitution=2",
+   "wyslany": "bron=2,Strength=1",
    "kowalBezTarczy": false
   }
  },
@@ -600,7 +596,7 @@
     "id": "bagno_komarnik_helm",
     "uid": "K2",
     "ulepszen": 0,
-    "kiedy": 1796436251,
+    "kiedy": 1796474970,
     "ikona": "rbxassetid://95738707845816",
     "nazwa": "Hełm z Moskitierą",
     "rzadkosc": "common",
@@ -650,7 +646,7 @@
   [
    "K04 stan",
    true,
-   "{\"katalog\": 120, \"gwarancja\": \"rare\", \"tokeny\": {\"las\": 2, \"dzungla\": 0, \"bagno\": 1}, \"rybki\": 0, \"klasaKatalogu\": \"wojownik\"}"
+   "{\"katalog\": 125, \"gwarancja\": \"rare\", \"tokeny\": {\"las\": 2, \"dzungla\": 0, \"bagno\": 1}, \"rybki\": 0, \"klasaKatalogu\": \"wojownik\"}"
   ],
   [
    "K05 złe wejścia",
@@ -665,17 +661,17 @@
   [
    "K06 wykuj",
    true,
-   "{\"przedmiot\": {\"kraina\": \"las\", \"statystyki\": {\"bron\": 3, \"Strength\": 3, \"Constitution\": 2}, \"slot\": \"Weapon\", \"zalozony\": false, \"poziom\": 7, \"id\": \"kot_rycerz_mleczarz_miecz\", \"uid\": \"K1\", \"ulepszen\": 0, \"kiedy\": 1796436244, \"ikona\": \"\", \"nazwa\": \"Zardzewiały Kordelas\", \"rzadkosc\": \"epic\", \"mnoznik\": 1}, \"nowy\": true, \"rybki\": [2000, 1900], \"blisko\": {\"rybki\": 2000, \"odl\": 5.830951690673828}}"
+   "{\"przedmiot\": {\"kraina\": \"las\", \"statystyki\": {\"bron\": 2, \"Strength\": 1}, \"slot\": \"Weapon\", \"zalozony\": false, \"poziom\": 5, \"id\": \"kot_rycerz_kuchenny_miecz\", \"uid\": \"K1\", \"ulepszen\": 0, \"kiedy\": 1796474964, \"ikona\": \"\", \"nazwa\": \"Pogrzebacz z Kominka\", \"rzadkosc\": \"rare\", \"mnoznik\": 1}, \"nowy\": true, \"rybki\": [2000, 1900], \"blisko\": {\"rybki\": 2000, \"odl\": 5.489531993865967}}"
   ],
   [
    "K07a za niski poziom",
    true,
-   "{\"uid\": \"K1\", \"wynik\": {\"ok\": false, \"powod\": \"za_niski_poziom\", \"tekst\": \"Your level is too low for this item.\"}, \"poziom\": 7}"
+   "{\"uid\": \"K1\", \"wynik\": {\"ok\": false, \"powod\": \"za_niski_poziom\", \"tekst\": \"Your level is too low for this item.\"}, \"poziom\": 5}"
   ],
   [
    "K07 załóż → Modyfikatory",
    true,
-   "{\"poziom\": 114, \"modKuzni\": {\"bron\": 3, \"statystyki\": {\"Strength\": 3, \"Constitution\": 2}}, \"kowal\": {\"Chest\": [], \"OffHand\": [], \"Weapon\": []}, \"bronPrzed\": 0, \"bronPo\": 3, \"zrodla\": [\"kowal\", \"kuznia\"]}"
+   "{\"poziom\": 114, \"modKuzni\": {\"bron\": 2, \"statystyki\": {\"Strength\": 1}}, \"kowal\": {\"Chest\": [], \"OffHand\": [], \"Weapon\": []}, \"bronPrzed\": 0, \"bronPo\": 2, \"zrodla\": [\"kowal\", \"kuznia\"]}"
   ],
   [
    "K07b zdejmij",
@@ -685,7 +681,7 @@
   [
    "K08 wykuj z ziarnem",
    true,
-   "{\"przedmiot\": {\"kraina\": \"bagno\", \"statystyki\": {\"pancerz\": 4, \"Constitution\": 5}, \"slot\": \"Helmet\", \"zalozony\": false, \"poziom\": 11, \"id\": \"bagno_komarnik_helm\", \"uid\": \"K2\", \"ulepszen\": 0, \"kiedy\": 1796436251, \"ikona\": \"rbxassetid://95738707845816\", \"nazwa\": \"Hełm z Moskitierą\", \"rzadkosc\": \"common\", \"mnoznik\": 1}, \"liczniki\": {\"wykuc\": 2, \"skladnikow\": 1, \"odmow\": 9}}"
+   "{\"przedmiot\": {\"kraina\": \"bagno\", \"statystyki\": {\"pancerz\": 4, \"Constitution\": 5}, \"slot\": \"Helmet\", \"zalozony\": false, \"poziom\": 11, \"id\": \"bagno_komarnik_helm\", \"uid\": \"K2\", \"ulepszen\": 0, \"kiedy\": 1796474970, \"ikona\": \"rbxassetid://95738707845816\", \"nazwa\": \"Hełm z Moskitierą\", \"rzadkosc\": \"common\", \"mnoznik\": 1}, \"liczniki\": {\"wykuc\": 2, \"skladnikow\": 1, \"odmow\": 9}}"
   ],
   [
    "K09 konsola",

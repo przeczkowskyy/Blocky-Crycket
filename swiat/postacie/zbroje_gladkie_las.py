@@ -524,7 +524,7 @@ def zwiad2_klata():
     cz.append(walec(S, q, 0.03, 0.1, "f"))
     cz.append(kula(S, (q[0], q[1] + 0.11, q[2]), 0.07, "o", skala=(1.0, 0.6, 1.0), segm=8, n=5))
     q = K.punkt(-0.38, 1.62, 0.06)                                            # pióro
-    cz.append(stozek(S, q, (q[0] - 0.08, q[1] + 0.3, q[2] + 0.02), 0.05, "f", segm=5))
+    cz.append(SZ.lisc(S, q, (q[0] - 0.08, q[1] + 0.32, q[2] + 0.02), 0.09, "f", grub=0.02))
     return W2.rzecz("klata", "Kamizelka z Kieszeniami", "Pocket Vest", {S: _s("UpperTorso", 3300)}, cz,
                     zakrywa=["UpperTorso"])
 
@@ -663,7 +663,8 @@ def zwiad4_helm():
     S = "Helm"
     cz = SZ.kaptur(S, "a", "aj", "c", rant="b", szpic=0.7)
     q = (0.95, 3.3, -0.35)                                                    # pióro
-    cz.append(stozek(S, q, (1.12, 3.95, -0.75), 0.07, "f", segm=5, srodek=(1.08, 3.65, -0.5)))
+    cz.append(loft(S, [q, (1.08, 3.65, -0.5), (1.12, 3.98, -0.8)], [0.05, 0.14, 0.02], [0.03, 0.035, 0.012], "f", segm=8,
+                   szer=(0, 0, 1), konce=("kopula", "szpic"), kopula=0.5, ile=7))                     # płaskie pióro
     cz.append(szyszka(S, (0.0, 1.95, 0.88), "p", "pj", r=0.075, dl=1.3))
     return W4.rzecz("helm", "Kaptur Kłusownika", "Poacher Hood", {S: _s("Head", 4000)}, cz, uszy=W4.uszy,
                     okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)

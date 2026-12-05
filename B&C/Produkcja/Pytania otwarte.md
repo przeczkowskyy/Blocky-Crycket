@@ -1771,4 +1771,30 @@ Szczegóły: lista z `assets/refs/paczka_karol_sety_2026-12-02/ZLECENIE.md`. Bag
 Gra: bc
 
 Szczegóły: pytanie Pawła z 5.12 („sprawdz czy mamy modele setu lasu dla wojownika”). Zestawy: Podwórkowy, Targowy, Kuchenny, Mleczarz, Giermek (`swiat/postacie/pula_wojownika_sklep.json`, moduł `swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau`); ikony są (`assets/processed/ZestawyIkony/Zestaw_Wojownik1..5_*`). Zdanie agenta (D-114): (c) — jeden zestaw na próbę i ocena obok klockowego; cała seria nie trzyma wydania, więc po blokadach. Wpis w [[Dziennik zmian]] z 5.12.
+**Odpowiedź:** Paweł 5.12 (w rozmowie z agentem, po uwadze agenta): „ogarnimijym tenm set wojownika do lasu” — agent zrozumiał to jako (a), całą pulę Wojownika Lasu (5 zestawów); jeśli chodziło o jeden zestaw, pozostałe cztery da się zdjąć. Zrobione 5.12: 25 części gładkich w grze pod tymi samymi id; modele klockowe w module Karola nietknięte. Sprzeciw agenta zapisany w [[Dziennik zmian]]. Zdanie Karola: czeka. Miecze Wojownika Lasu — bez zmian, nadal klockowe.
+
+## 170. Bieg ninja w komplecie Ninja — zostaje?
+- W całym zestawie Ninja kot biegnie pochylony, z obiema łapami wyciągniętymi do tyłu (polecenie Pawła 5.12, D-233).
+- Działa tylko ze schowaną bronią; z wyjętą bronią jest zwykły bieg.
+- Do wyboru: (a) zostaje; (b) także z wyjętą bronią; (c) poprawić pozę — napisz, co; (d) zdjąć.
+Gra: bc
+
+Szczegóły: propozycja D-233 w [[Rejestr decyzji]]. W grze w Studio od 5.12; próba Play potwierdza, że łapy są za tułowiem i wracają po biegu. Wyglądu nie oceniał człowiek. Zdanie agenta (D-114): zgoda — tani, widoczny z daleka wyróżnik zestawu Unique, dobry na krótki klip.
+**Odpowiedź:**
+
+## 171. Tęczowa obwódka Unique w świecie — zostaje?
+- Przedmioty Unique mają w świecie obwódkę o barwie krążącej po tęczy (efekt `pryzmat`, D-195 — pomysł Karola z sesji 30.11).
+- Paweł zapytał 5.12, skąd się wzięła („czemu te unique maja jakas tenczowa obudke”).
+- Do wyboru: (a) zostaje; (b) cieńsza albo słabsza; (c) tylko na broni, bez zbroi; (d) zdjąć w świecie, zostawić w oknach.
+Gra: bc
+
+Szczegóły: obwódkę gra klient efektów Karola (`swiat/efekty_broni/README.md`), obejmuje cały przedmiot — zmiana jest w jego plikach. D-195 to propozycja bez podpisu. Agent niczego nie zmieniał.
+**Odpowiedź:**
+
+## 172. Wojownik Lasu: nowe ikony 2D z arkuszy Pawła?
+- 25 przedmiotów Wojownika Lasu ma od 5.12 gładkie modele z arkuszy Pawła, a ikony to nadal rendery starych modeli klockowych.
+- Do wyboru: (a) wyciąć 25 ikon z arkuszy Pawła i wgrać (potrzebne „tak”); (b) zostawić obecne.
+Gra: bc
+
+Szczegóły: arkusze `assets/refs/przedmioty_rycerz/zestaw_<zestaw>.jpg`; obecne ikony w `swiat/postacie/ikony_pula_wojownika.json`. Zdanie agenta (D-114): (a) — ikona powinna pokazywać to, co gracz dostaje; koszt mały (wycinki już są, 25 wgrań).
 **Odpowiedź:**

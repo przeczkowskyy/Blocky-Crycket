@@ -594,6 +594,70 @@ local function klatka(gracz: Player, s: any, dt: number)
 	end
 end
 
+-- Bieg ninja (Paweł 5.12.2026: „specjalna animacja biegu dla setu ninja… kotek będzie ręce tak do tyłu dawać”).
+-- PROPOZYCJA: w komplecie 5 części Ninja Księżycowego Cienia, ze schowaną bronią, kot biegnie pochylony do przodu
+-- z obiema łapami odrzuconymi prosto do tyłu. Obroty liczone z kierunków korzenia kota (nie z osi stawów), wpisywane
+-- po Animatorze jak wymach prawej łapy niżej. Po biegu talia i szyja wracają do klipu.
+local NINJA_LAPY, NINJA_POCHYL, NINJA_GLOWA = math.rad(62), math.rad(20), math.rad(13)
+local NINJA_PROSTE = { "LeftElbow", "RightElbow", "LeftWrist", "RightWrist" }
+local function obrotKu(staw: any, z: Vector3, ku: Vector3, kat: number): CFrame
+	if not (staw and staw:IsA("Motor6D") and staw.Part0) then
+		return CFrame.identity
+	end
+	local rama = staw.Part0.CFrame * staw.C0
+	local os = rama:VectorToObjectSpace(z):Cross(rama:VectorToObjectSpace(ku))
+	return if os.Magnitude > 1e-4 then CFrame.fromAxisAngle(os.Unit, kat) else CFrame.identity
+end
+local function nosiKompletNinja(s: any): boolean
+	if s.kompletNinja == nil then
+		local ile = 0
+		for _ in string.gmatch(s.stroj or "", "unique_ninja_%a+") do
+			ile += 1
+		end
+		-- „unique_ninja_zbroja” = cały zestaw naraz (przymiarka i próby)
+		s.kompletNinja = ile >= 5 or string.find(s.stroj or "", "unique_ninja_zbroja", 1, true) ~= nil
+	end
+	return s.kompletNinja
+end
+local function biegNinja(s: any): boolean
+	local wlacz = s.stan == "bieg" and not s.wPowietrzu and not s.wyjeta and not (s.akcja and s.akcja.IsPlaying)
+		and nosiKompletNinja(s)
+	local talia, szyja = s.stawy.Waist, s.stawy.Neck
+	if not wlacz then
+		if s.ninjaBiegnie then -- koniec biegu: oddaj talię i szyję klipom (te stawy nie w każdym klipie mają klucze)
+			s.ninjaBiegnie = false
+			if talia then
+				talia.Transform = CFrame.identity
+			end
+			if szyja then
+				szyja.Transform = CFrame.identity
+			end
+		end
+		return false
+	end
+	s.ninjaBiegnie = true
+	local cf = s.hrp.CFrame
+	local fala = math.sin(os.clock() * 16) * math.rad(4)
+	if talia then
+		talia.Transform = obrotKu(talia, cf.UpVector, cf.LookVector, NINJA_POCHYL)
+	end
+	if szyja then
+		szyja.Transform = obrotKu(szyja, cf.UpVector, -cf.LookVector, NINJA_GLOWA)
+	end
+	for i, nazwa in ipairs({ "LeftShoulder", "RightShoulder" }) do
+		local staw = s.stawy[nazwa]
+		if staw then
+			staw.Transform = obrotKu(staw, -cf.UpVector, -cf.LookVector, NINJA_LAPY + (if i == 1 then fala else -fala))
+		end
+	end
+	for _, nazwa in ipairs(NINJA_PROSTE) do
+		if s.stawy[nazwa] then
+			s.stawy[nazwa].Transform = CFrame.identity
+		end
+	end
+	return true
+end
+
 -- Po Animatorze (PreSimulation): to, co tu wpiszemy w stawy, zostaje do narysowania klatki. Wpisane w pętli
 -- renderowania byłoby nadpisane przez Animator jeszcze przed rysowaniem — dlatego prawa łapa stała w miejscu.
 local function poAnimatorze(gracz: Player, s: any)
@@ -608,6 +672,9 @@ local function poAnimatorze(gracz: Player, s: any)
 				staw.Transform = (a :: any).Transform
 			end
 		end
+		return
+	end
+	if biegNinja(s) then
 		return
 	end
 	if s.akcja and s.akcja.IsPlaying then

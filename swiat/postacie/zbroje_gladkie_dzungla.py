@@ -174,7 +174,9 @@ def ananas_helm():
     for dx, dz, h, ton in ((0.0, 0.0, 0.95, "l"), (0.3, 0.05, 0.72, "lj"), (-0.3, 0.05, 0.72, "lj"), (0.14, -0.26, 0.8, "ld"),
                            (-0.14, -0.26, 0.8, "ld"), (0.5, -0.05, 0.46, "l"), (-0.5, -0.05, 0.46, "l"),
                            (0.0, 0.3, 0.6, "lj")):                           # pióropusz liści
-        cz.append(stozek(S, (dx * 0.35, 3.62, dz * 0.35 - 0.04), (dx, 3.66 + h, dz - 0.04), 0.14, ton, segm=6))
+        d_ = math.hypot(dx, dz)                                              # płaskie liście, licem na zewnątrz
+        cz.append(SZ.lisc(S, (dx * 0.35, 3.6, dz * 0.35 - 0.04), (dx * 1.15, 3.66 + h, dz * 1.15 - 0.04), 0.2, ton,
+                          szer=(dz / d_, 0.0, -dx / d_) if d_ > 0.01 else (1, 0, 0), grub=0.045))
     return AN.rzecz("helm", "Hełm z Ananasa", "Pineapple Helm", (80, 250, 260, 495),
                     {S: _s("Head", 5000)}, cz, uszy=AN.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
 
@@ -558,7 +560,8 @@ def papuga_buty():
     for i, kat in enumerate(range(0, 360, 45)):                               # końcówki piór nad stopą
         k = math.radians(kat)
         q = (BX + 0.28 * math.cos(k), 0.24, 0.28 * math.sin(k))
-        cz.append(stozek(SG, q, (BX + 0.34 * math.cos(k), 0.13, 0.34 * math.sin(k)), 0.07, ("n", "f")[i % 2], segm=5))
+        cz.append(SZ.lisc(SG, q, (BX + 0.35 * math.cos(k), 0.12, 0.35 * math.sin(k)), 0.11, ("n", "f")[i % 2],
+                          szer=(-math.sin(k), 0.0, math.cos(k)), grub=0.03))
     cz += SZ.stopa(SS, "t", "tj", "c", rodzaj="lapa", podeszwa="td")
     cz += SZ.pazury_stopy(SS, "p", "w")
     return PA.rzecz("buty", "Buty z Pazurkami", "Clawed Boots", (1275, 635, 1570, 880),

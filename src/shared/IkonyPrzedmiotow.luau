@@ -243,4 +243,25 @@ return {
 	dzungla_kaplan_slonca_rekawice = "rbxassetid://79963296942719", -- Rękawice ze Złotymi Pierścieniami
 	dzungla_kaplan_slonca_pas = "rbxassetid://101451126148830", -- Szarfa z Jadeitem
 	dzungla_kaplan_slonca_buty = "rbxassetid://136863034817947", -- Sandały z Jadeitem
+	-- bronie legend i Unique oraz tarcze (ikony z bronie_efekty_ikony.py, wgrane 3.12; dopisane 5.12.2026)
+	legenda_krol_topieli = "rbxassetid://74326997345861", -- Szabla Króla Topieli
+	legenda_lowca_ognikow = "rbxassetid://116672786450974", -- Łuk Łowcy Błędnych Ogników
+	legenda_arcydruid = "rbxassetid://111716705929837", -- Kostur Pradawnej Ropuchy
+	legenda_pancernik = "rbxassetid://88225851621591", -- Kamienny Młot Pancernika Ruin
+	legenda_jaguar = "rbxassetid://95255994129198", -- Łuk Jaguara Cienia
+	legenda_kaplan_zacmienia = "rbxassetid://96214612123172", -- Berło Zaćmienia
+	tarcza_kolo_ratunkowe = "rbxassetid://109967422408964", -- Koło Ratunkowe
+	tarcza_kapelusz_muchomora = "rbxassetid://100953875185909", -- Kapelusz Muchomora
+	tarcza_packa_na_muchy = "rbxassetid://81221437771537", -- Wielka Packa na Muchy
+	tarcza_pancerz_klodoklapa = "rbxassetid://83674522778272", -- Tarcza z Pancerza Kłodokłapa
+	tarcza_muszla_przyplywu = "rbxassetid://90844639567320", -- Muszla Przypływu
+	tarcza_parasol_plazowy = "rbxassetid://85102310828535", -- Parasol Plażowy
+	tarcza_plaster_ananasa = "rbxassetid://115684515434168", -- Plaster Ananasa
+	tarcza_kolo_sterowe = "rbxassetid://105185378092680", -- Koło Sterowe
+	tarcza_zwiniety_pancernik = "rbxassetid://83051618119419", -- Zwinięty Pancernik
+	tarcza_wieko_beczki = "rbxassetid://79720626247157", -- Wieko Beczki
+	tarcza_szalka_wagi = "rbxassetid://96136533025949", -- Szalka Wagi
+	tarcza_pokrywka_garnka = "rbxassetid://96862498464041", -- Pokrywka od Garnka
+	tarcza_dno_banki = "rbxassetid://71784035259347", -- Dno Bańki na Mleko
+	tarcza_giermka = "rbxassetid://133253108933962", -- Tarcza Giermka
 }

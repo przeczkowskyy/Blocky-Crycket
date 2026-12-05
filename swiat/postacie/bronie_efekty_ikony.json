@@ -265,9 +265,74 @@
       "wgrany_sha256": "8233b3109cb4c1ea781824196750d670398179e1ce7582209ac716f18813ad71",
       "uzycie_gry": true,
       "moderacja": "Approved"
+    },
+    "tarcza_wieko_beczki": {
+      "plik": "assets/processed/BronieEfektyIkony/tarcza_wieko_beczki.png",
+      "sha256": "2cdb30ff3ccd9e0ce7f43f7d280a3bb8155b4fa1bc7459f9c0c29998097a05dd",
+      "operacja": "4b6b23d7-c7be-4edc-916c-7c5a127b23dd",
+      "operacja_sha256": "2cdb30ff3ccd9e0ce7f43f7d280a3bb8155b4fa1bc7459f9c0c29998097a05dd",
+      "wgrano": "2026-12-05 13:17",
+      "zgoda": "Paweł 2026-12-05: ogarnij tarcze powgrywaj co trzeba do stedio",
+      "decal": "126204621617103",
+      "moderacja_decal": "Approved",
+      "obraz": "79720626247157",
+      "wgrany_sha256": "2cdb30ff3ccd9e0ce7f43f7d280a3bb8155b4fa1bc7459f9c0c29998097a05dd",
+      "moderacja": "Approved"
+    },
+    "tarcza_szalka_wagi": {
+      "plik": "assets/processed/BronieEfektyIkony/tarcza_szalka_wagi.png",
+      "sha256": "a9726aeb812e179e4e2c9d89bf241147615500a998bb20cfe171145d6f08e929",
+      "operacja": "a83d0d19-11a4-4170-b570-6962cdca5324",
+      "operacja_sha256": "a9726aeb812e179e4e2c9d89bf241147615500a998bb20cfe171145d6f08e929",
+      "wgrano": "2026-12-05 13:17",
+      "zgoda": "Paweł 2026-12-05: ogarnij tarcze powgrywaj co trzeba do stedio",
+      "decal": "125416975391481",
+      "moderacja_decal": "Approved",
+      "obraz": "96136533025949",
+      "wgrany_sha256": "a9726aeb812e179e4e2c9d89bf241147615500a998bb20cfe171145d6f08e929",
+      "moderacja": "Approved"
+    },
+    "tarcza_pokrywka_garnka": {
+      "plik": "assets/processed/BronieEfektyIkony/tarcza_pokrywka_garnka.png",
+      "sha256": "0cda5aa724e1875a3e6d6f90fdb88b65033c4c1d87a4039be115ca372c00b654",
+      "operacja": "ce0fd931-c271-4535-b645-5feddf2140d2",
+      "operacja_sha256": "0cda5aa724e1875a3e6d6f90fdb88b65033c4c1d87a4039be115ca372c00b654",
+      "wgrano": "2026-12-05 13:17",
+      "zgoda": "Paweł 2026-12-05: ogarnij tarcze powgrywaj co trzeba do stedio",
+      "decal": "81676961030882",
+      "moderacja_decal": "Approved",
+      "obraz": "96862498464041",
+      "wgrany_sha256": "0cda5aa724e1875a3e6d6f90fdb88b65033c4c1d87a4039be115ca372c00b654",
+      "moderacja": "Approved"
+    },
+    "tarcza_dno_banki": {
+      "plik": "assets/processed/BronieEfektyIkony/tarcza_dno_banki.png",
+      "sha256": "c012b1d92b2287d9e90608b8340173ff7afc7b2d9578c3342816523e85918eab",
+      "operacja": "db7742d1-220a-4973-8ad3-e0ac4ed20bdc",
+      "operacja_sha256": "c012b1d92b2287d9e90608b8340173ff7afc7b2d9578c3342816523e85918eab",
+      "wgrano": "2026-12-05 13:17",
+      "zgoda": "Paweł 2026-12-05: ogarnij tarcze powgrywaj co trzeba do stedio",
+      "decal": "137917896071175",
+      "moderacja_decal": "Approved",
+      "obraz": "71784035259347",
+      "wgrany_sha256": "c012b1d92b2287d9e90608b8340173ff7afc7b2d9578c3342816523e85918eab",
+      "moderacja": "Approved"
+    },
+    "tarcza_giermka": {
+      "plik": "assets/processed/BronieEfektyIkony/tarcza_giermka.png",
+      "sha256": "c5cdec0b184f59774998a020d4f39f261486e43a67c85529630ee60bb278b0a7",
+      "operacja": "f6bf02b4-ab8c-4f55-97e9-9d784816b8bd",
+      "operacja_sha256": "c5cdec0b184f59774998a020d4f39f261486e43a67c85529630ee60bb278b0a7",
+      "wgrano": "2026-12-05 13:17",
+      "zgoda": "Paweł 2026-12-05: ogarnij tarcze powgrywaj co trzeba do stedio",
+      "decal": "135694485562143",
+      "moderacja_decal": "Approved",
+      "obraz": "133253108933962",
+      "wgrany_sha256": "c5cdec0b184f59774998a020d4f39f261486e43a67c85529630ee60bb278b0a7",
+      "moderacja": "Approved"
     }
   },
-  "opis_zestawu": "ikona broni z efektami albo tarczy Wojownika",
-  "zgoda": "Karol 14.11 i 29.11.2026: modele, tekstury i ikony do gry B&C bez pytania, póki gra jest w testach; zlecenie 3.12.2026 (ikony legend, Unique i tarcz Wojownika do okien gry): wgrywanie ikon dozwolone",
+  "opis_zestawu": "ikona tarczy Wojownika (Las)",
+  "zgoda": "Karol 14.11 i 29.11.2026: modele, tekstury i ikony do gry B&C bez pytania, póki gra jest w testach; zlecenie 3.12.2026 (ikony legend, Unique i tarcz Wojownika do okien gry): wgrywanie ikon dozwolone | Paweł 2026-12-05: ogarnij tarcze powgrywaj co trzeba do stedio",
   "opis": "Obrazy wgrane do Roblox. Rejestr pisze tools/wgraj_obrazy.py — nie edytować ręcznie."
 }

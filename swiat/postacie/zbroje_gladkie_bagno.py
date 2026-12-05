@@ -644,7 +644,7 @@ def trzcinowy_helm():
                      czubek=((0.0, 3.2, 0.0, 1.0), (0.0, 3.5, -0.03, 0.66), (0.0, 3.82, -0.05, 0.3), (0.0, 4.0, -0.06, 0.04)))
     cz[1]["tony"][0:0] = [{"y": [y, y + 0.035], "ton": "ad"} for y in (3.3, 3.45, 3.6, 3.75)]          # plecionka
     for dx, dz, h in ((0.0, 0.0, 0.34), (0.12, 0.03, 0.24), (-0.11, -0.02, 0.22)):                      # kiełek
-        cz.append(stozek(S, (0, 3.95, -0.06), (dx * 1.6, 3.98 + h, -0.06 + dz), 0.07, "zj", segm=5))
+        cz.append(SZ.lisc(S, (0, 3.95, -0.06), (dx * 1.6, 3.98 + h, -0.06 + dz), 0.11, "zj", grub=0.03))
     return TW.rzecz("helm", "Kapelusz z Trzciny", "Reed Hat", (40, 300, 310, 520),
                     {S: _s("Head", 3600)}, cz, uszy=TW.uszy, **HAT_KW)
 
@@ -1047,7 +1047,7 @@ def zarodnikarz_pas():
         cz.append(walec(S, (q[0], 0.635, q[2]), 0.04, 0.05, "o", segm=8))
     q = P.punkt(-0.55, wys=0.05)
     for dx, dy in ((-0.1, -0.2), (0.03, -0.26), (0.13, -0.18)):               # listki
-        cz.append(stozek(S, (q[0], 0.7, q[2]), (q[0] + dx, 0.7 + dy, q[2] + 0.04), 0.05, "l", segm=5))
+        cz.append(SZ.lisc(S, (q[0], 0.7, q[2]), (q[0] + dx, 0.7 + dy, q[2] + 0.04), 0.1, "l", grub=0.028))
     return ZA.rzecz("pas", "Pas z Fiolkami Zarodników", "Spore Vial Belt", (855, 335, 1105, 505),
                     {S: _s("LowerTorso", 1800)}, cz, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
 

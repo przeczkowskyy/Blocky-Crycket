@@ -44,12 +44,15 @@ def w_grze():
     with open(os.path.join(TU, "zbroje_gladkie_zasoby.json"), encoding="utf-8") as f:
         d = json.load(f)
     ids = [k for k, v in d.items() if isinstance(v, dict) and v.get("asset")]
-    zest = []
+    zest, las = [], 0
     for k in ids:
+        if not k.startswith(("unique_", "legenda_", "bagno_", "dzungla_")):
+            las += 1                     # zestawy Lasu mają id przedmiotów z katalogu gry (po 5 części na zestaw)
+            continue
         z = k.rsplit("_", 1)[0]
         if z not in zest:
             zest.append(z)
-    return len(ids), len(zest), [z for z in zest if z.startswith(("bagno_", "dzungla_"))]
+    return len(ids), len(zest) + las // 5, [z for z in zest if z.startswith(("bagno_", "dzungla_"))]
 
 
 # okno Index: otwarcie, zakładka ITEMS, kafelki zbroi gładkich, przymiarka kliknięciem
@@ -231,6 +234,43 @@ end
 return H:JSONEncode(w)
 '''
 
+# bieg ninja (Paweł 5.12): w komplecie Ninja obie łapy kota są w biegu jednocześnie za tułowiem, po biegu wracają
+Z8 = r'''
+local H = game:GetService("HttpService")
+local RS = game:GetService("RunService")
+local lp = game:GetService("Players").LocalPlayer
+local char = lp.Character
+local hum, hrp = char and char:FindFirstChildOfClass("Humanoid"), char and char:FindFirstChild("HumanoidRootPart")
+local kot
+for _, d in workspace:GetDescendants() do
+	if d:IsA("Model") and d.Name == lp.Name and d ~= char and d:FindFirstChild("HumanoidRootPart") then kot = d break end
+end
+if not (hum and hrp and kot) then return H:JSONEncode({ brak = true }) end
+local lh, ph = kot:FindFirstChild("LeftHand", true), kot:FindFirstChild("RightHand", true)
+local function pomiar(czas)
+	local suma, n, t0 = 0, 0, os.clock()
+	while os.clock() - t0 < czas do
+		RS.Heartbeat:Wait()
+		local r = kot.HumanoidRootPart.CFrame
+		suma += math.min(r:PointToObjectSpace(lh.Position).Z, r:PointToObjectSpace(ph.Position).Z)
+		n += 1
+	end
+	return math.floor(suma / math.max(n, 1) * 100 + 0.5) / 100
+end
+local w = { stoi = pomiar(1), bron = lp:GetAttribute("BronWyjeta") == true, predkosc = hum.WalkSpeed }
+local start = hrp.CFrame
+hum:MoveTo((start * CFrame.new(0, 0, -40)).Position)
+task.wait(0.9)
+w.biegnie = pomiar(1.4)
+w.predkoscBiegu = math.floor(hrp.AssemblyLinearVelocity.Magnitude * 10) / 10
+hum:MoveTo(hrp.Position)
+task.wait(0.4)
+hrp.CFrame = start
+task.wait(1.6)
+w.poBiegu = pomiar(1)
+return H:JSONEncode(w)
+'''
+
 Z4 = r'''
 local H = game:GetService("HttpService")
 local lp = game:GetService("Players").LocalPlayer
@@ -383,7 +423,7 @@ def main():
             sp.luau(PK.GRACZ + 'g:SetAttribute("Race", "Human") return "ok"', "Server")
         bo = sp.luau(PK.KP + 'return tostring(k.Sygnaly.SterowanieKlienta:Invoke("bohater", "wojownik", "auto"))')
         time.sleep(2.0)
-        zle, opisy, bieg, niska_b = [], {}, {}, False
+        zle, opisy, bieg, niska_b, bieg_ninja = [], {}, {}, False, None
         for zid in ZESTAWY:
             w = js(Z2.replace("__STROJ__", zid + "_zbroja").replace("__PRZEDROSTEK__", zid + "_"), "Client", 60)
             opisy[zid] = w
@@ -399,6 +439,8 @@ def main():
             if zid in ("unique_smok", "unique_ninja"):
                 z3b = js(Z3B, "Client", 60)
                 bieg[zid] = z3b
+                if zid == "unique_ninja":
+                    bieg_ninja = js(Z8, "Client", 60)
                 niska_b = niska_b or js('local ok, q = pcall(function() return UserSettings():GetService("UserGameSettings")'
                                         '.SavedQualityLevel.Value end) return tostring(ok and q or 0)') in (1, 2, 3)
         punkt("Z2", not zle, "kot w świecie (bohater %s): %s" % (bo, "; ".join(
@@ -414,6 +456,12 @@ def main():
             punkt("Z2b", not zle2, "zestawy krain na kocie w świecie: %d, %s" % (len(nowe), "; ".join(
                 "%s %s prz./%s siatek" % (k, v.get("przedmioty"), v.get("siatki")) for k, v in opisy2.items()))
                 + ("" if not zle2 else " — ZŁE: %s" % zle2), opisy2)
+        z8 = bieg_ninja or {}
+        punkt("Z8", bool(z8.get("biegnie") is not None and z8.get("biegnie") >= z8.get("stoi", 0) + 0.35
+                         and abs(z8.get("poBiegu", 9) - z8.get("stoi", 0)) <= 0.15),
+              "bieg ninja: łapa bliższa przodu względem korzenia (study, + = za kotem) — stoi %s, biegnie %s, po biegu %s; "
+              "prędkość %s, broń wyjęta %s" % (z8.get("stoi"), z8.get("biegnie"), z8.get("poBiegu"), z8.get("predkoscBiegu"),
+                                              z8.get("bron")), z8)
         dobre_b = all(v.get("czesci", 0) > 0 and (v.get("biegnie") or 0) >= (v.get("stoi") or 0) + 5
                       and (v.get("poBiegu") or 99) <= (v.get("stoi") or 0) + 3 for v in bieg.values()) and len(bieg) == 2
         punkt("Z3b", None if niska_b else dobre_b, "ruch zależny od biegu (największy kąt części, stopnie): " + "; ".join(

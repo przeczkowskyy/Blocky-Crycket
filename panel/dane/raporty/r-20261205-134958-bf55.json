@@ -1,0 +1,15 @@
+{
+ "id": "r-20261205-134958-bf55",
+ "tytul": "Zbroje: Wojownik Lasu gładki w grze, poprawki wgrane, bieg ninja",
+ "opis_md": "**Co to jest:** zbroje kota po poleceniu Pawła z 5.12 („dopracuj modele zbroi, ogarnijmy ten set wojownika do lasu, ogarnij tarcze, powgrywaj co trzeba do Studio”). Wszystko poniżej **jest w grze** (Studio, miejsce niepublikowane).\n\n**Wojownik Lasu — 5 zestawów gładkich (25 części):** Podwórkowy, Targowy, Kuchenny, Mleczarz, Giermek.\n- Zbudowane z arkuszy Pawła, pod tymi samymi id przedmiotów — w świecie i w walce zastępują modele klockowe.\n- Modele klockowe Karola zostały nietknięte w jego module (przymierzalnia może nadal pokazywać klockowe).\n- Ikony 2D tych 25 przedmiotów to nadal rendery modeli klockowych — pytanie 172 w sejfie.\n\n**Poprawki starszych zbroi:** 29 części w 18 zestawach wgrane jako nowe wersje — 5 peleryn z fałdami i ruchem, poprawki pod ikony, płaskie liście i pióra zamiast stożków.\n\n**Tarcze Lasu:** 5 ikon 2D wgranych; ikony 14 tarcz i 6 broni legend podpięte w oknach gry.\n\n**Kuźnia:** dane podzielone na dwa moduły, wdrożone w Studio; próba Play 11 z 12 (czerwony tylko nieaktualny punkt testu K05).\n\n**Nowe — bieg ninja (propozycja D-233):** w komplecie Ninja, ze schowaną bronią, kot biegnie pochylony z obiema łapami wyciągniętymi do tyłu.\n\n**Naprawa przy okazji:** okna Index, ekwipunku i sklepu nie startowały w Studio od nocy 5.12 (zepsuta kopia modułu podpowiedzi przedmiotu). Naprawione; wszystkie 63 skrypty w Studio zgadzają się z repo.\n\n**Co widać na obrazach:** plansze z Blendera, nie zrzuty z gry. Pierwsza — 5 zestawów Wojownika na kocie. Druga — tarcze Lasu.\n\n**Sprawdzone w Play (jedna sesja, zapis gracza wyłączony):** 220 wzorów i 44 zestawy ładują się, zbroje siedzą na kocie w świecie, części ruchome się ruszają, okno Index otwiera się i zakłada części, bieg ninja działa i puszcza po biegu.\n\n**Niesprawdzone:** wygląd okiem człowieka w grze, kołysanie peleryn (nie mierzone osobno), telefon, drugi gracz, walka w zbroi Wojownika Lasu.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-05T13:49:58+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "Czy gładkie zbroje Wojownika Lasu zostają zamiast klockowych?",
+ "gra": "bc"
+}

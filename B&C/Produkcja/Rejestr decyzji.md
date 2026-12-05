@@ -1419,3 +1419,10 @@ Gra: bc
 - **Stan:** wdrożone w Studio 5.12, próba Play; 18 ikon wygenerowanych (1 arkusz Higgsfield), czekają na zgodę na wgranie.
 - Uwaga agenta (D-114): **zgadzam się** — pasywki to tani sposób, żeby drzewko dawało wybór, a nie tylko procenty. Ryzyko: z 3 slotami i 7 węzłami na klasę najlepsza kombinacja szybko stanie się oczywista; po pomiarach warto sprawdzić, czy gracze wybierają różnie.
 
+### D-233 Bieg ninja: w komplecie Ninja kot biegnie z łapami wyciągniętymi do tyłu
+💡 propozycja · gra / animacje kota · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („dodajmy specjalna animacje biegu dla setu ninji… ze kotek bedzie rece tak do tylu dawac”) · zaproponował: Paweł — polecenie pracy, bez podpisu; zapisał: Claude Code
+Gra: bc
+- W całym zestawie Ninja Księżycowego Cienia (Unique Zwiadowcy, 5 części) kot w biegu pochyla tułów i trzyma obie łapy wyciągnięte prosto do tyłu.
+- Tylko na ziemi i ze schowaną bronią; z wyjętą bronią, w skoku i w akcji zostaje zwykły ruch.
+- **Stan:** w grze w Studio od 5.12 (`KotRasySwiatClient`, nadpisanie stawów po Animatorze, bez nowego klipu); próba Play Z8. Pytanie 170 w [[Pytania otwarte]].
+- Uwaga agenta (D-114): **zgadzam się** — wyróżnik widoczny z daleka kosztuje mało i daje powód, by zebrać cały zestaw. Jeśli się przyjmie, podobny znak ruchu warto dać pozostałym dwóm Unique (Smok, Arcykot), żeby Ninja nie był jedynym.
