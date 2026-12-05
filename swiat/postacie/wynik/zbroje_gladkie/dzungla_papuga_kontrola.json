@@ -183,7 +183,7 @@
    [
     "dzungla_papuga_klata/Klata",
     "RightUpperLeg/Nogawka",
-    0.154,
+    0.155,
     "bieg:3"
    ],
    [
@@ -301,6 +301,12 @@
     "chod:3"
    ],
    [
+    "dzungla_papuga_klata/Peleryna_Dol",
+    "Tail/Ogon pasek",
+    0.079,
+    "skok:15"
+   ],
+   [
     "dzungla_papuga_klata/Klata",
     "TailTip/Ogon pasek 2",
     0.078,
@@ -311,6 +317,18 @@
     "RightLowerArm/Prega reka 0",
     0.074,
     "atak:9"
+   ],
+   [
+    "dzungla_papuga_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.069,
+    "skok:15"
+   ],
+   [
+    "dzungla_papuga_klata/Peleryna_Dol",
+    "TailTip/Ogon pasek 1",
+    0.066,
+    "atak:3"
    ],
    [
     "dzungla_papuga_buty/But_Golen",
@@ -335,7 +353,7 @@
    [
     "dzungla_papuga_klata/Klata",
     "RightUpperLeg/Nogawka",
-    0.154,
+    0.155,
     "bieg:3"
    ],
    [
@@ -411,6 +429,12 @@
     "chod:3"
    ],
    [
+    "dzungla_papuga_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.069,
+    "skok:15"
+   ],
+   [
     "dzungla_papuga_buty/But_Golen",
     "LowerTorso/Spodenki",
     0.062,
@@ -439,7 +463,7 @@
    [
     "dzungla_papuga_klata/Klata",
     "RightUpperLeg/Nogawka",
-    0.154,
+    0.155,
     "bieg:3"
    ],
    [
@@ -463,7 +487,7 @@
    [
     "dzungla_papuga_klata/Klata",
     "TailTip/Ogon kepka 2",
-    0.118,
+    0.119,
     "atak:21"
    ],
    [
@@ -499,8 +523,8 @@
    [
     "dzungla_papuga_pas/Pas",
     "TailTip/Ogon b",
-    0.1,
-    "skok:15"
+    0.101,
+    "skok:9"
    ],
    [
     "dzungla_papuga_rekawice/Rekawica (P)",
@@ -573,7 +597,7 @@
    [
     "dzungla_papuga_klata/Klata",
     "RightUpperLeg/Nogawka",
-    0.154,
+    0.155,
     "bieg:3"
    ],
    [
@@ -591,7 +615,7 @@
    [
     "dzungla_papuga_rekawice/Rekawica",
     "TailTip/Plomyk srodek",
-    0.116,
+    0.115,
     "idle:36"
    ],
    [
@@ -713,7 +737,7 @@
    [
     "dzungla_papuga_klata/Klata",
     "RightUpperLeg/Nogawka",
-    0.154,
+    0.155,
     "bieg:3"
    ],
    [
@@ -725,7 +749,7 @@
    [
     "dzungla_papuga_rekawice/Rekawica",
     "TailTip/Kita zabek",
-    0.129,
+    0.133,
     "idle:48"
    ],
    [
@@ -747,16 +771,16 @@
     "atak:6"
    ],
    [
-    "dzungla_papuga_klata/Klata",
-    "TailTip/Kita",
-    0.11,
-    "chod:12"
-   ],
-   [
     "dzungla_papuga_rekawice/Rekawica",
     "TailTip/Kita",
     0.11,
     "chod:15"
+   ],
+   [
+    "dzungla_papuga_klata/Klata",
+    "TailTip/Kita",
+    0.109,
+    "chod:12"
    ],
    [
     "dzungla_papuga_rekawice/Rekawica",
@@ -801,10 +825,28 @@
     "bieg:6"
    ],
    [
+    "dzungla_papuga_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.082,
+    "skok:15"
+   ],
+   [
     "dzungla_papuga_pas/Pas",
     "TailTip/Kita czubek",
     0.078,
     "skok:3"
+   ],
+   [
+    "dzungla_papuga_klata/Peleryna_Dol",
+    "TailTip/Kita czubek",
+    0.071,
+    "bieg:3"
+   ],
+   [
+    "dzungla_papuga_klata/Peleryna_Dol",
+    "TailTip/Kita",
+    0.067,
+    "bieg:3"
    ],
    [
     "dzungla_papuga_buty/But_Golen",
@@ -829,7 +871,7 @@
    [
     "dzungla_papuga_klata/Klata",
     "RightUpperLeg/Nogawka",
-    0.154,
+    0.155,
     "bieg:3"
    ],
    [
@@ -929,10 +971,28 @@
     "chod:3"
    ],
    [
+    "dzungla_papuga_klata/Peleryna_Dol",
+    "Tail/Ogon pasek",
+    0.079,
+    "skok:15"
+   ],
+   [
     "dzungla_papuga_klata/Klata",
     "TailTip/Ogon pasek 2",
     0.078,
     "idle:39"
+   ],
+   [
+    "dzungla_papuga_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.069,
+    "skok:15"
+   ],
+   [
+    "dzungla_papuga_klata/Peleryna_Dol",
+    "TailTip/Ogon pasek 1",
+    0.066,
+    "atak:3"
    ],
    [
     "dzungla_papuga_buty/But_Golen",
@@ -986,5 +1046,44 @@
    ]
   ]
  },
- "ruchome": {}
+ "ruchome": {
+  "dzungla_papuga_klata/Peleryna": {
+   "cialo": [
+    0.052,
+    "ork",
+    "LowerTorso/Pas",
+    14.43
+   ],
+   "zbroja": [
+    0.039,
+    "dzungla_papuga_klata/Klata",
+    39.15
+   ],
+   "klipy": [
+    0.074,
+    "ork",
+    "LowerTorso/Pas",
+    "atak:6"
+   ]
+  },
+  "dzungla_papuga_klata/Peleryna_Dol": {
+   "cialo": [
+    0.069,
+    "ork",
+    "LowerTorso/Pas",
+    13.05
+   ],
+   "zbroja": [
+    0.048,
+    "dzungla_papuga_pas/Pas",
+    26.1
+   ],
+   "klipy": [
+    0.091,
+    "elf",
+    "TailTip/Kita",
+    "idle:15"
+   ]
+  }
+ }
 }

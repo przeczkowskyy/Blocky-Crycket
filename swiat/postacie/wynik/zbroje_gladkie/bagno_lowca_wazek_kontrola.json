@@ -2,22 +2,12 @@
  "pokrycie": {
   "czlowiek": [
    [
-    "bagno_lowca_wazek_helm",
-    "Head",
-    0.076
-   ],
-   [
     "bagno_lowca_wazek_pas",
     "LowerTorso",
     0.071
    ]
   ],
   "polbog": [
-   [
-    "bagno_lowca_wazek_helm",
-    "Head",
-    0.076
-   ],
    [
     "bagno_lowca_wazek_pas",
     "LowerTorso",
@@ -26,22 +16,12 @@
   ],
   "goblin": [
    [
-    "bagno_lowca_wazek_helm",
-    "Head",
-    0.076
-   ],
-   [
     "bagno_lowca_wazek_pas",
     "LowerTorso",
     0.071
    ]
   ],
   "mroczny_elf": [
-   [
-    "bagno_lowca_wazek_helm",
-    "Head",
-    0.076
-   ],
    [
     "bagno_lowca_wazek_pas",
     "LowerTorso",
@@ -50,11 +30,6 @@
   ],
   "elf": [
    [
-    "bagno_lowca_wazek_helm",
-    "Head",
-    0.076
-   ],
-   [
     "bagno_lowca_wazek_pas",
     "LowerTorso",
     0.071
@@ -62,22 +37,12 @@
   ],
   "ork": [
    [
-    "bagno_lowca_wazek_helm",
-    "Head",
-    0.076
-   ],
-   [
     "bagno_lowca_wazek_pas",
     "LowerTorso",
     0.071
    ]
   ],
   "demon": [
-   [
-    "bagno_lowca_wazek_helm",
-    "Head",
-    0.076
-   ],
    [
     "bagno_lowca_wazek_pas",
     "LowerTorso",
@@ -87,23 +52,49 @@
  },
  "spoczynek": {
   "czlowiek": [],
-  "polbog": [],
-  "goblin": [],
+  "polbog": [
+   [
+    "spoczynek",
+    "Head/Blysk L0",
+    "bagno_lowca_wazek_helm/Helm",
+    0.069
+   ]
+  ],
+  "goblin": [
+   [
+    "spoczynek",
+    "Head/Nos nasada",
+    "bagno_lowca_wazek_helm/Helm",
+    0.061
+   ]
+  ],
   "mroczny_elf": [],
   "elf": [],
   "ork": [],
   "demon": [
    [
     "zamierzone",
-    "Head/Rog L3",
+    "Head/Rog L0",
     "bagno_lowca_wazek_helm/Helm",
-    0.106
+    0.071
    ],
    [
     "zamierzone",
-    "Head/Rog P3",
+    "Head/Rog L1",
     "bagno_lowca_wazek_helm/Helm",
-    0.106
+    0.109
+   ],
+   [
+    "zamierzone",
+    "Head/Rog P0",
+    "bagno_lowca_wazek_helm/Helm",
+    0.071
+   ],
+   [
+    "zamierzone",
+    "Head/Rog P1",
+    "bagno_lowca_wazek_helm/Helm",
+    0.109
    ]
   ]
  },
@@ -447,6 +438,18 @@
   "mroczny_elf": [
    [
     "bagno_lowca_wazek_klata/Klata",
+    "Head/Wlosy tyl plyta",
+    0.196,
+    "bieg:9"
+   ],
+   [
+    "bagno_lowca_wazek_klata/Klata",
+    "Head/Wlosy bok P",
+    0.174,
+    "bieg:9"
+   ],
+   [
+    "bagno_lowca_wazek_klata/Klata",
     "LeftUpperLeg/Nogawka",
     0.156,
     "skok:0"
@@ -462,6 +465,12 @@
     "TailTip/Plomyk",
     0.125,
     "idle:36"
+   ],
+   [
+    "bagno_lowca_wazek_klata/Klata",
+    "Head/Kucyk",
+    0.125,
+    "bieg:9"
    ],
    [
     "bagno_lowca_wazek_pas/Pas",
@@ -500,6 +509,12 @@
     "atak:24"
    ],
    [
+    "bagno_lowca_wazek_klata/Klata",
+    "Head/Wlosy tyl pasmo 0",
+    0.1,
+    "bieg:9"
+   ],
+   [
     "bagno_lowca_wazek_rekawice/Rekawica (P)",
     "RightUpperArm/Futro ramie",
     0.098,
@@ -519,9 +534,27 @@
    ],
    [
     "bagno_lowca_wazek_klata/Klata",
+    "Head/Wlosy tyl pasmo 1",
+    0.095,
+    "bieg:9"
+   ],
+   [
+    "bagno_lowca_wazek_rekawice/Rekawica",
+    "Head/Pasmo L",
+    0.092,
+    "bieg:3"
+   ],
+   [
+    "bagno_lowca_wazek_klata/Klata",
     "TailTip/Plomyk jezyk 1",
     0.09,
     "idle:51"
+   ],
+   [
+    "bagno_lowca_wazek_klata/Klata",
+    "Head/Wlosy tyl pasmo 2",
+    0.089,
+    "spadanie:12"
    ],
    [
     "bagno_lowca_wazek_rekawice/Rekawica (P)",
@@ -531,9 +564,21 @@
    ],
    [
     "bagno_lowca_wazek_rekawice/Rekawica",
+    "Head/Wlosy skron L",
+    0.085,
+    "skok:9"
+   ],
+   [
+    "bagno_lowca_wazek_rekawice/Rekawica",
     "LeftLowerArm/Runa 1",
     0.08,
     "atak:9"
+   ],
+   [
+    "bagno_lowca_wazek_rekawice/Rekawica",
+    "Head/Wlosy bok L",
+    0.08,
+    "skok:9"
    ],
    [
     "bagno_lowca_wazek_rekawice/Rekawica",
@@ -563,6 +608,24 @@
   "elf": [
    [
     "bagno_lowca_wazek_klata/Klata",
+    "Head/Wlosy tyl plyta",
+    0.196,
+    "bieg:9"
+   ],
+   [
+    "bagno_lowca_wazek_klata/Klata",
+    "Head/Wlosy bok P",
+    0.174,
+    "bieg:9"
+   ],
+   [
+    "bagno_lowca_wazek_klata/Klata",
+    "Head/Wlosy tyl pasmo 0",
+    0.163,
+    "bieg:9"
+   ],
+   [
+    "bagno_lowca_wazek_klata/Klata",
     "LeftUpperLeg/Nogawka",
     0.156,
     "skok:0"
@@ -590,6 +653,24 @@
     "TailTip/Kita czubek",
     0.127,
     "idle:36"
+   ],
+   [
+    "bagno_lowca_wazek_klata/Klata",
+    "Head/Wlosy tyl pasmo 1",
+    0.127,
+    "bieg:9"
+   ],
+   [
+    "bagno_lowca_wazek_pas/Pas",
+    "Head/Wlosy tyl pasmo 3",
+    0.125,
+    "bieg:3"
+   ],
+   [
+    "bagno_lowca_wazek_pas/Pas",
+    "Head/Wlosy tyl pasmo 1",
+    0.125,
+    "bieg:9"
    ],
    [
     "bagno_lowca_wazek_klata/Klata",
@@ -652,10 +733,64 @@
     "bieg:6"
    ],
    [
+    "bagno_lowca_wazek_rekawice/Rekawica",
+    "Head/Wlosy skron L",
+    0.085,
+    "skok:9"
+   ],
+   [
+    "bagno_lowca_wazek_pas/Pas",
+    "Head/Warkocz wiazanie P",
+    0.082,
+    "idle:3"
+   ],
+   [
+    "bagno_lowca_wazek_rekawice/Rekawica",
+    "Head/Warkocz L2",
+    0.082,
+    "bieg:3"
+   ],
+   [
+    "bagno_lowca_wazek_klata/Klata",
+    "Head/Wlosy tyl pasmo 2",
+    0.081,
+    "spadanie:0"
+   ],
+   [
+    "bagno_lowca_wazek_rekawice/Rekawica",
+    "Head/Wlosy bok L",
+    0.08,
+    "skok:9"
+   ],
+   [
     "bagno_lowca_wazek_pas/Pas",
     "TailTip/Kita czubek",
     0.078,
     "skok:3"
+   ],
+   [
+    "bagno_lowca_wazek_pas/Pas",
+    "Head/Warkocz wiazanie L",
+    0.077,
+    "chod:9"
+   ],
+   [
+    "bagno_lowca_wazek_rekawice/Rekawica",
+    "Head/Warkocz L0",
+    0.073,
+    "bieg:3"
+   ],
+   [
+    "bagno_lowca_wazek_pas/Pas",
+    "Head/Wlosy tyl pasmo 2",
+    0.071,
+    "bieg:3"
+   ],
+   [
+    "bagno_lowca_wazek_rekawice/Rekawica",
+    "Head/Warkocz L1",
+    0.067,
+    "bieg:3"
    ],
    [
     "bagno_lowca_wazek_buty/But_Golen",

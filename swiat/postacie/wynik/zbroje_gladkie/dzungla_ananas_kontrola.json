@@ -230,7 +230,7 @@
     "dzungla_ananas_rekawice/Rekawica",
     "LeftUpperLeg/Nogawka",
     0.177,
-    "idle:12"
+    "idle:48"
    ],
    [
     "dzungla_ananas_helm/Helm",
@@ -394,7 +394,7 @@
     "dzungla_ananas_rekawice/Rekawica",
     "LeftUpperLeg/Nogawka",
     0.177,
-    "idle:12"
+    "idle:48"
    ],
    [
     "dzungla_ananas_klata/Klata",
@@ -516,7 +516,7 @@
     "dzungla_ananas_rekawice/Rekawica",
     "LeftUpperLeg/Nogawka",
     0.177,
-    "idle:12"
+    "idle:48"
    ],
    [
     "dzungla_ananas_klata/Klata",
@@ -674,7 +674,7 @@
     "dzungla_ananas_rekawice/Rekawica",
     "LeftUpperLeg/Nogawka",
     0.177,
-    "idle:12"
+    "idle:48"
    ],
    [
     "dzungla_ananas_klata/Klata",
@@ -709,7 +709,7 @@
    [
     "dzungla_ananas_rekawice/Rekawica",
     "TailTip/Plomyk srodek",
-    0.116,
+    0.115,
     "idle:36"
    ],
    [
@@ -826,7 +826,7 @@
     "dzungla_ananas_rekawice/Rekawica",
     "LeftUpperLeg/Nogawka",
     0.177,
-    "idle:12"
+    "idle:48"
    ],
    [
     "dzungla_ananas_klata/Klata",
@@ -954,7 +954,7 @@
     "dzungla_ananas_rekawice/Rekawica",
     "LeftUpperLeg/Nogawka",
     0.177,
-    "idle:12"
+    "idle:48"
    ],
    [
     "dzungla_ananas_klata/Klata",
@@ -1088,7 +1088,7 @@
     "dzungla_ananas_rekawice/Rekawica",
     "LeftUpperLeg/Nogawka",
     0.177,
-    "idle:12"
+    "idle:48"
    ],
    [
     "dzungla_ananas_rekawice/Rekawica (P)",

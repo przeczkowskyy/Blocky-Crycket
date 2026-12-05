@@ -335,6 +335,12 @@
     "atak:3"
    ],
    [
+    "legenda_jaguar_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.096,
+    "skok:15"
+   ],
+   [
     "legenda_jaguar_rekawice/Rekawica (P)",
     "RightLowerArm/Prega reka 1",
     0.095,
@@ -393,6 +399,12 @@
     "TailTip/Ogon pasek 2",
     0.069,
     "idle:42"
+   ],
+   [
+    "legenda_jaguar_klata/Peleryna_Dol",
+    "TailTip/Ogon pasek 1",
+    0.063,
+    "atak:3"
    ],
    [
     "legenda_jaguar_buty/But_Golen",
@@ -479,6 +491,12 @@
     "RightUpperArm/Futro ramie",
     0.098,
     "atak:3"
+   ],
+   [
+    "legenda_jaguar_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.096,
+    "skok:15"
    ],
    [
     "legenda_jaguar_klata/Klata",
@@ -645,6 +663,12 @@
     "atak:12"
    ],
    [
+    "legenda_jaguar_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.088,
+    "skok:15"
+   ],
+   [
     "legenda_jaguar_helm/Helm",
     "RightUpperArm/Rekaw",
     0.085,
@@ -777,6 +801,12 @@
     "RightUpperArm/Futro ramie",
     0.098,
     "atak:3"
+   ],
+   [
+    "legenda_jaguar_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.096,
+    "skok:15"
    ],
    [
     "legenda_jaguar_rekawice/Rekawica",
@@ -943,10 +973,22 @@
     "atak:3"
    ],
    [
+    "legenda_jaguar_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.095,
+    "atak:3"
+   ],
+   [
     "legenda_jaguar_buty/But_Stopa",
     "LowerTorso/Ogon u nasady",
     0.093,
     "chod:6"
+   ],
+   [
+    "legenda_jaguar_klata/Peleryna_Dol",
+    "TailTip/Kita",
+    0.09,
+    "bieg:12"
    ],
    [
     "legenda_jaguar_buty/But_Stopa",
@@ -965,6 +1007,12 @@
     "RightUpperArm/Rekaw",
     0.085,
     "atak:18"
+   ],
+   [
+    "legenda_jaguar_klata/Peleryna_Dol",
+    "TailTip/Kita czubek",
+    0.083,
+    "bieg:3"
    ],
    [
     "legenda_jaguar_pas/Pas",
@@ -1089,6 +1137,12 @@
     "atak:3"
    ],
    [
+    "legenda_jaguar_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.096,
+    "skok:15"
+   ],
+   [
     "legenda_jaguar_klata/Klata",
     "TailTip/Ogon srodek",
     0.09,
@@ -1135,6 +1189,12 @@
     "TailTip/Ogon pasek 2",
     0.069,
     "idle:42"
+   ],
+   [
+    "legenda_jaguar_klata/Peleryna_Dol",
+    "TailTip/Ogon pasek 1",
+    0.063,
+    "atak:3"
    ],
    [
     "legenda_jaguar_buty/But_Golen",
@@ -1211,5 +1271,45 @@
     "chod:3"
    ]
   ]
+ },
+ "ruchome": {
+  "legenda_jaguar_klata/Peleryna": {
+   "cialo": [
+    0.06,
+    "ork",
+    "LowerTorso/Pas",
+    39.15
+   ],
+   "zbroja": [
+    0.042,
+    "legenda_jaguar_klata/Klata",
+    39.15
+   ],
+   "klipy": [
+    0.079,
+    "ork",
+    "LowerTorso/Pas",
+    "atak:6"
+   ]
+  },
+  "legenda_jaguar_klata/Peleryna_Dol": {
+   "cialo": [
+    0.078,
+    "ork",
+    "LowerTorso/Pas",
+    9.44
+   ],
+   "zbroja": [
+    0.052,
+    "legenda_jaguar_pas/Pas",
+    26.1
+   ],
+   "klipy": [
+    0.108,
+    "elf",
+    "TailTip/Kita",
+    "idle:3"
+   ]
+  }
  }
 }

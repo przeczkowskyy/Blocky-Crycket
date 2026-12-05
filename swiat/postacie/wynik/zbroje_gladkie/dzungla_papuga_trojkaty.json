@@ -1,15 +1,17 @@
 {
  "dzungla_papuga_helm": {
-  "Helm": 4304
+  "Helm": 4644
  },
  "dzungla_papuga_klata": {
-  "Klata": 5450
+  "Klata": 3892,
+  "Peleryna": 1296,
+  "Peleryna_Dol": 1494
  },
  "dzungla_papuga_rekawice": {
-  "Rekawica": 1090
+  "Rekawica": 1316
  },
  "dzungla_papuga_pas": {
-  "Pas": 1540
+  "Pas": 1730
  },
  "dzungla_papuga_buty": {
   "But_Golen": 1120,

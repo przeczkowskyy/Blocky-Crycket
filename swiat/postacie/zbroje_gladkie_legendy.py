@@ -236,13 +236,14 @@ def lowca_klata():
     cz.append(K.zyla(S, [(0.5, 1.83), (0.32, 1.66), (0.14, 1.5), (0.02, 1.4)], "m", s0=0.045, grub=0.03))
     cz.append(K.guz(S, 0.0, 1.115, 0.1, "m", plaski=0.3, skala=(1.3, 1.0), n=4, tony=[{"ny": [-1.0, -0.3], "ton": "md"}]))
     cz.append(klejnot(SO, K.punkt(0.0, 1.115, 0.04), 0.045, 0.06, "n", segm=4, skala=(1.0, 1.0, 0.6)))
-    cz += _peleryna(SP, "ad", "a", rant="m")
-    for x, y in ((-0.26, 0.74), (0.0, 0.7), (0.26, 0.74)):                    # zawijasy na dole peleryny
-        cz.append(SZ.luk_plaski(SP, (x, y, _plecy_peleryny(y)), 0.06, 0, 290, 0.03, "m", grub=0.018))
+    P = SZ.Plaszcz(ton="ad", jasny="a", rant="m")                             # peleryna z fałdami (5.12), kołysze się
+    cz += P.czesci()
+    for i in (2, 3, 4):                                                       # zawijasy na dole peleryny
+        cz.append(SZ.luk_plaski(P.SD, P.punkt(i, 0.8, 0.0), 0.06, 0, 290, 0.03, "m", grub=0.018))
     cz += SZ.naramiennik(SN, "ad", "a", rant=None, spod="c", skala=0.92)
     return LO.rzecz("klata", "Strój Łowcy Błędnych Ogników", "Wisp Hunter Garb", (268, 340, 500, 605),
                     {S: _s("UpperTorso", 2400), SO: _s("UpperTorso", 60, "6DF3D8"),
-                     SP: _s("UpperTorso", 900), SN: _s("LeftUpperArm", 700, para="y180")}, cz,
+                     **P.siatki(), SN: _s("LeftUpperArm", 700, para="y180")}, cz,
                     {"Efekt_Iskry": (0.0, 1.12, 0.8)}, {SO: {"neon": "6DF3D8", "puls": 0.7}}, "puls",
                     zakrywa=["UpperTorso"], okrywa=SZ.NARAMIENNIK_OKRYWA, przechodzi=SZ.RAMIE_PRZECHODZI)
 
@@ -576,14 +577,16 @@ def jaguar_klata():
     for x, y in ((-0.38, 1.42), (0.34, 1.36), (-0.1, 1.2), (0.42, 1.12), (-0.44, 1.1)):
         q = K.punkt(x, y, 0.016)
         cz.append(SZ.luk_plaski(SO, q, 0.06, 40, 320, 0.032, "n", grub=0.016))
-    cz += _peleryna(SP, "ad", "a", rant="z", tony=[{"y": [1.7, 1.95], "ton": "z"}])
-    for x, y in ((-0.38, 1.5), (0.12, 1.58), (0.42, 1.3), (-0.14, 1.24), (0.2, 0.98), (-0.3, 0.94), (0.0, 0.72)):
-        cz.append(SZ.luk_plaski(SO, (x, y, _plecy_peleryny(y)), 0.075, 40, 320, 0.04, "n", grub=0.02))
+    P = SZ.Plaszcz(ton="ad", jasny="a", rant="z", tony=[{"y": [1.7, 1.95], "ton": "z"}])   # peleryna z fałdami (5.12)
+    cz += P.czesci()
+    for i, t in ((1, 0.3), (2, 0.16), (3, 0.36), (4, 0.2), (5, 0.34), (2, 0.62), (3, 0.8), (4, 0.64), (1, 0.74),
+                 (5, 0.76)):                                                  # złote cętki — w siatce fałd, ruszają się z nią
+        cz.append(SZ.luk_plaski(P.siatka(t), P.punkt(i, t, 0.0), 0.07, 40, 320, 0.04, "z", grub=0.02))
     cz += SZ.naramiennik(SN, "a", "aj", rant="z", spod="c", skala=1.0)
     for x, z in ((0.9, 0.18), (1.12, -0.12), (1.2, 0.2)):
         cz.append(kula(SN, (x, 2.045 - abs(z) * 0.12, z), 0.045, "z", segm=6, n=4))
     return JA.rzecz("klata", "Peleryna Jaguara Cienia", "Shadow Jaguar Cape", (300, 285, 570, 580),
-                    {S: _s("UpperTorso", 2400), SO: _s("UpperTorso", 900, "FFC83D"), SP: _s("UpperTorso", 900),
+                    {S: _s("UpperTorso", 2400), SO: _s("UpperTorso", 900, "FFC83D"), **P.siatki(),
                      SN: _s("LeftUpperArm", 900, para="y180")}, cz,
                     {"Efekt_Iskry": (0.0, 1.45, 0.78)}, {SO: {"neon": "FFC83D", "puls": 0.6}}, "puls,aura",
                     zakrywa=["UpperTorso"], okrywa=SZ.NARAMIENNIK_OKRYWA, przechodzi=SZ.RAMIE_PRZECHODZI)

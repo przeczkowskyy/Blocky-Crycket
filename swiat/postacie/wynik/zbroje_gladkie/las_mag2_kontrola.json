@@ -164,6 +164,12 @@
     "chod:15"
    ],
    [
+    "mag_peleryna_z_obrusa/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.101,
+    "skok:15"
+   ],
+   [
     "mag_sandaly_pielgrzyma/But_Stopa",
     "LowerTorso/Ogon u nasady",
     0.101,
@@ -258,6 +264,12 @@
     "RightLowerArm/Prega reka 0",
     0.066,
     "atak:18"
+   ],
+   [
+    "mag_peleryna_z_obrusa/Peleryna_Dol",
+    "TailTip/Ogon pasek 1",
+    0.062,
+    "atak:3"
    ]
   ],
   "polbog": [
@@ -296,6 +308,12 @@
     "TailTip/Ogon srodek",
     0.108,
     "chod:15"
+   ],
+   [
+    "mag_peleryna_z_obrusa/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.101,
+    "skok:15"
    ],
    [
     "mag_sandaly_pielgrzyma/But_Stopa",
@@ -412,6 +430,12 @@
     "TailTip/Ogon b",
     0.103,
     "chod:15"
+   ],
+   [
+    "mag_peleryna_z_obrusa/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.101,
+    "skok:0"
    ],
    [
     "mag_szarfa_w_gwiazdki/Pas",
@@ -542,6 +566,12 @@
     "atak:24"
    ],
    [
+    "mag_peleryna_z_obrusa/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.101,
+    "skok:15"
+   ],
+   [
     "mag_mitenki_w_gwiazdki/Rekawica",
     "Head/Glowa",
     0.098,
@@ -670,6 +700,12 @@
     "chod:12"
    ],
    [
+    "mag_peleryna_z_obrusa/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.101,
+    "skok:0"
+   ],
+   [
     "mag_mitenki_w_gwiazdki/Rekawica",
     "Head/Glowa",
     0.098,
@@ -680,6 +716,12 @@
     "LowerTorso/Ogon u nasady",
     0.095,
     "chod:6"
+   ],
+   [
+    "mag_peleryna_z_obrusa/Peleryna_Dol",
+    "TailTip/Kita",
+    0.091,
+    "bieg:0"
    ],
    [
     "mag_sandaly_pielgrzyma/But_Stopa",
@@ -704,6 +746,12 @@
     "RightLowerLeg/Lydka",
     0.085,
     "bieg:9"
+   ],
+   [
+    "mag_peleryna_z_obrusa/Peleryna_Dol",
+    "TailTip/Kita czubek",
+    0.082,
+    "bieg:3"
    ],
    [
     "mag_szarfa_w_gwiazdki/Pas",
@@ -768,6 +816,12 @@
     "chod:15"
    ],
    [
+    "mag_peleryna_z_obrusa/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.101,
+    "skok:15"
+   ],
+   [
     "mag_sandaly_pielgrzyma/But_Stopa",
     "LowerTorso/Ogon u nasady",
     0.101,
@@ -820,6 +874,12 @@
     "TailTip/Ogon pasek 2",
     0.067,
     "idle:42"
+   ],
+   [
+    "mag_peleryna_z_obrusa/Peleryna_Dol",
+    "TailTip/Ogon pasek 1",
+    0.062,
+    "atak:3"
    ]
   ],
   "demon": [
@@ -849,5 +909,44 @@
    ]
   ]
  },
- "ruchome": {}
+ "ruchome": {
+  "mag_peleryna_z_obrusa/Peleryna": {
+   "cialo": [
+    0.063,
+    "ork",
+    "LowerTorso/Pas",
+    4.98
+   ],
+   "zbroja": [
+    0.039,
+    "mag_peleryna_z_obrusa/Klata",
+    39.15
+   ],
+   "klipy": [
+    0.083,
+    "ork",
+    "LowerTorso/Pas",
+    "atak:6"
+   ]
+  },
+  "mag_peleryna_z_obrusa/Peleryna_Dol": {
+   "cialo": [
+    0.078,
+    "ork",
+    "LowerTorso/Pas",
+    29.71
+   ],
+   "zbroja": [
+    0.056,
+    "mag_szarfa_w_gwiazdki/Pas",
+    22.49
+   ],
+   "klipy": [
+    0.107,
+    "elf",
+    "TailTip/Kita",
+    "bieg:0"
+   ]
+  }
+ }
 }

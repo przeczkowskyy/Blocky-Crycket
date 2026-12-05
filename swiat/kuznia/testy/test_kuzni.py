@@ -162,7 +162,8 @@ def luau_logika():
     sw = AR.Swiat()
     Dl = sw.it.wykonaj(DANE.luau_danych(D), "DaneKuzni.luau")[0]
     Ll = sw.it.wykonaj(czytaj(ZRODLA, "LogikaKuzni.luau"), "LogikaKuzni.luau")[0]
-    return sw, Dl, Ll
+    Pl = sw.it.wykonaj(DANE.luau_przypadkow(D), "DaneKuzniPrzypadki.luau")[0]
+    return sw, Dl, Ll, Pl
 
 
 def rowne(a, b):
@@ -183,14 +184,14 @@ def rowne(a, b):
 class TestLustra(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sw, cls.Dl, cls.Ll = luau_logika()
+        cls.sw, cls.Dl, cls.Ll, cls.Pl = luau_logika()
 
     def wolaj(self, nazwa, *argi):
         w = self.sw.wolaj(self.Ll.get(nazwa), *[a if isinstance(a, LM.Tabela) else LM.do_luau(a) for a in argi])
         return [LM.z_luau(x) for x in w]
 
     def test_3a_przypadki_wzorcowe(self):
-        ok, n, zle = self.wolaj("sprawdzPrzypadki", self.Dl)
+        ok, n, zle = self.wolaj("sprawdzPrzypadki", self.Dl, self.Pl)
         self.assertTrue(ok, zle)
         self.assertGreater(n, 150)
 

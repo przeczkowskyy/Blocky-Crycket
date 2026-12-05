@@ -16,6 +16,8 @@ Metoda wypracowana 3.12.2026 przy 24 broniach Bagna i Dżungli, 6 legendach, 3 U
   - uszy w hełmie albo w osłonach w kształcie uszu;
   - rękawice tylko na dłoń, buty do kolana;
   - przy pasie małe rzeczy z boku.
+  - peleryna: szablon `Plaszcz` z `swiat/postacie/zbroje_gladkie_szablony.py` (fałdy, dwa segmenty z ruchem), nie płaska płyta;
+  - pióra i liście: płaskie `lisc`, nie stożki (stożki wyglądają jak kolce); opaska, gogle, tiara: `obrecz`, nie pełna kopuła.
 - **Iskry, dym, poświaty i płomienie z ikony to efekty, nie geometria.**
 
 ## Metoda (Blender, kodem)
@@ -68,7 +70,7 @@ Wzór jest w `swiat/efekty_broni/README.md`. Klient to `KlientEfektowBroni.clien
    - `bronie_unique_sklep.json` (Unique: pula wspólna, w kuźni wyłączone ustawieniem Pawła);
    - `tarcze_gra.py`.
 3. Przymierzalnia: `python swiat/stroje_proba/zbuduj.py --skrypty`. Kowal: `swiat/kowal_proba/dane.py`. Pilnuj limitu 200 000 znaków na skrypt danych.
-4. Kuźnia: `DaneKuzni.luau` generuje tylko `swiat/kuznia/dane.py` na ustawieniach Pawła. Przed generowaniem porównaj z origin/main.
+4. Kuźnia: `DaneKuzni.luau` i `DaneKuzniPrzypadki.luau` (przypadki wzorcowe osobno, żeby zmieścić się w limicie znaków) generuje tylko `swiat/kuznia/dane.py` na ustawieniach Pawła. Przed generowaniem porównaj z origin/main.
 5. Ikony: `swiat/postacie/bronie_efekty_ikony.py` (obróbka, wgranie, rejestr). Okna EQ, kuźni i sklepu biorą ikony z `Shared.Items` / `Shared.IkonyPrzedmiotow`. Linie do wklejenia wypisuje polecenie `bronie_efekty_ikony.py luau`.
 6. Próba Play przez narzędzie próby ze znacznikiem: `swiat/test_walki2/testy/proba_broni_play.py --partia …`, `swiat/efekty_broni/testy/proba_play.py`.
    - **Studio ma włączony dostęp do zapisów graczy (DataStore).** Rób jedną sesję i nigdy nie zmieniaj zapisu gracza.

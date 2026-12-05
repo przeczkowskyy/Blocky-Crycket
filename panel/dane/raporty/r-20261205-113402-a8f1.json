@@ -1,0 +1,21 @@
+{
+ "id": "r-20261205-113402-a8f1",
+ "tytul": "Zbroje: nowe peleryny i poprawki pod ikony (jeszcze nie w grze)",
+ "opis_md": "**Co to jest:** poprawki zbroi kota po poleceniu Pawła z 5.12 („popraw modele odbiegające od ikon, ulepsz peleryny”). Zbudowane i sprawdzone w Blenderze. **W grze jeszcze ich nie ma** — Studio nie miało otwartego miejsca, wgranie czeka.\n\n**Peleryny (5 sztuk):** Świetlikarz, Tęczowa Papuga, Łowca Błędnych Ogników, Jaguar Cienia, Peleryna z Obrusa.\n- Fałdy zamiast płaskiej płyty, falisty albo ząbkowany brzeg, wałek kaptura pod głową.\n- Dwa segmenty z ruchem: kołyszą się w staniu, mocniej odchylają w biegu.\n\n**Poprawki pod ikony (18 części):**\n- Gogle Łowcy Ważek — pasek z goglami zamiast pilotki.\n- Hełm Kłodokłapa — doszła dolna szczęka z zębami.\n- Opaska z liścia — wianek zamiast pełnej kopuły.\n- Klapki Influencera — prawdziwe klapki, łapa odkryta.\n- Tiara Słońca — korona z tarczą słońca zamiast kopuły.\n- Pióra, liście i włókno kokosa — płaskie listki zamiast stożków (rękawice, pasy, czapki).\n\n**Co widać na obrazach:** plansze z Blendera. Pierwsza — peleryny na kocie (przód, bok, tył, atak; 4 rasy). Druga i trzecia — ikona nad modelem dla poprawionych zestawów. To nie są zrzuty z gry.\n\n**Osobno:** dane kuźni podzielone na dwa moduły (limit 200 000 znaków na skrypt) — miejsca na ponad 300 kolejnych przedmiotów; też czeka na wdrożenie w Studio.\n\n**Niesprawdzone:** wygląd i ruch peleryn w grze, kuźnia po podziale, telefon, drugi gracz, walka.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-05T11:34:02+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Produkcja/Pytania otwarte",
+   "etykieta": "Pytanie 169"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}

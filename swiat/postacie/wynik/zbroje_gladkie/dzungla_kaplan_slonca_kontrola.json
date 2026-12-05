@@ -4,7 +4,7 @@
    [
     "dzungla_kaplan_slonca_helm",
     "Head",
-    0.076
+    0.116
    ],
    [
     "dzungla_kaplan_slonca_pas",
@@ -16,7 +16,7 @@
    [
     "dzungla_kaplan_slonca_helm",
     "Head",
-    0.076
+    0.116
    ],
    [
     "dzungla_kaplan_slonca_pas",
@@ -28,7 +28,7 @@
    [
     "dzungla_kaplan_slonca_helm",
     "Head",
-    0.076
+    0.116
    ],
    [
     "dzungla_kaplan_slonca_pas",
@@ -40,7 +40,7 @@
    [
     "dzungla_kaplan_slonca_helm",
     "Head",
-    0.076
+    0.116
    ],
    [
     "dzungla_kaplan_slonca_pas",
@@ -52,7 +52,7 @@
    [
     "dzungla_kaplan_slonca_helm",
     "Head",
-    0.076
+    0.116
    ],
    [
     "dzungla_kaplan_slonca_pas",
@@ -64,7 +64,7 @@
    [
     "dzungla_kaplan_slonca_helm",
     "Head",
-    0.076
+    0.116
    ],
    [
     "dzungla_kaplan_slonca_pas",
@@ -76,7 +76,7 @@
    [
     "dzungla_kaplan_slonca_helm",
     "Head",
-    0.076
+    0.116
    ],
    [
     "dzungla_kaplan_slonca_pas",
@@ -87,23 +87,55 @@
  },
  "spoczynek": {
   "czlowiek": [],
-  "polbog": [],
-  "goblin": [],
+  "polbog": [
+   [
+    "spoczynek",
+    "Head/Blysk L0",
+    "dzungla_kaplan_slonca_helm/Helm",
+    0.074
+   ],
+   [
+    "spoczynek",
+    "Head/Blysk P0",
+    "dzungla_kaplan_slonca_helm/Helm",
+    0.062
+   ]
+  ],
+  "goblin": [
+   [
+    "spoczynek",
+    "Head/Nos nasada",
+    "dzungla_kaplan_slonca_helm/Helm",
+    0.066
+   ]
+  ],
   "mroczny_elf": [],
   "elf": [],
   "ork": [],
   "demon": [
    [
     "zamierzone",
-    "Head/Rog L3",
+    "Head/Rog L1",
     "dzungla_kaplan_slonca_helm/Helm",
-    0.106
+    0.075
    ],
    [
     "zamierzone",
-    "Head/Rog P3",
+    "Head/Rog L2",
     "dzungla_kaplan_slonca_helm/Helm",
-    0.106
+    0.119
+   ],
+   [
+    "zamierzone",
+    "Head/Rog P1",
+    "dzungla_kaplan_slonca_helm/Helm",
+    0.075
+   ],
+   [
+    "zamierzone",
+    "Head/Rog P2",
+    "dzungla_kaplan_slonca_helm/Helm",
+    0.119
    ]
   ]
  },

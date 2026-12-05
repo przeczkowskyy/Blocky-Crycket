@@ -23,6 +23,8 @@ loft, stozek, kula, obie, klejnot = ZG.loft, ZG.stozek, ZG.kula, ZG.obie, ZG.kle
 KAMERA = {"helm": (0.7, 0.22, 1.0), "klata": (0.45, 0.25, 1.0), "rekawice": (0.5, 0.3, 1.0),
           "pas": (0.3, 0.15, 1.0), "buty": (0.6, 0.35, 1.0)}
 HELM_KW = dict(ukrywa=ZG.WLOSY_HELMU + ("^Warkocz",), przechodzi=SZ.TWARZ_PRZECHODZI)
+# opaska dookoła głowy: wierzch głowy i włosy zostają na wierzchu (bez „okrywa” i bez chowania włosów)
+OPASKA_KW = dict(przechodzi=list(SZ.TWARZ_PRZECHODZI) + list(ZG.WLOSY_HELMU) + ["^Warkocz"])
 RX, BX = SZ.RX, SZ.BX
 
 
@@ -448,6 +450,14 @@ def klodoklap_helm():
                                                       (0.42, 3.34, 1.5))], 0.17, 0.062, "k")
         cz += zeby(S, [(1.02 * zn, 2.5, 0.42), (1.04 * zn, 2.24, 0.38)], 0.16, 0.06, "k", kier=(0, -0.3, 1))
     cz += zeby(S, [(-0.16, 3.36, 1.64), (0.16, 3.36, 1.64)], 0.15, 0.055, "k")
+    # dolna szczęka pod brodą: pyszczek kota widać między szczękami (ikona: cała paszcza)
+    cz.append(loft(S, [(0, 1.985, 0.6), (0, 1.96, 0.92), (0, 1.945, 1.18), (0, 1.935, 1.36)],
+                   [0.84, 0.72, 0.56, 0.38], [0.115, 0.105, 0.09, 0.07], "a", n=2.6, segm=18, szer=(1, 0, 0),
+                   kopula=0.6, ile=8, tony=[{"ny": [0.5, 1.0], "ton": "kd"}, {"ny": [-1.0, -0.4], "ton": "ad"}]))
+    for zn in (1, -1):
+        cz += zeby(S, [(x * zn, y, z) for x, y, z in ((0.7, 2.05, 0.86), (0.6, 2.03, 1.06), (0.46, 2.01, 1.24))],
+                   0.15, 0.055, "k", kier=(0, 1, 0))
+    cz += zeby(S, [(-0.15, 1.99, 1.4), (0.15, 1.99, 1.4)], 0.14, 0.05, "k", kier=(0, 1, 0))
     for z in (0.3, -0.05, -0.4, -0.72):                                       # grzebień z kory przez środek
         cz.append(stozek(S, (0, 3.68, z), (0, 3.95, z - 0.08), 0.13, "b", segm=6, tony=[{"t": [0.6, 1.0], "ton": "bj"}]))
     return KL.rzecz("helm", "Hełm z Czaszki Kłodokłapa", "Logjaw Skull Helm", (25, 870, 310, 1105),
@@ -703,17 +713,22 @@ LW = Zestaw("bagno_lowca_wazek", "Łowca Ważek", "zwiadowca", ARK_Z, PW, uszy="
 
 
 def lowca_wazek_helm():
+    # ikona: same gogle na skórzanym pasku (bez czapki) — pasek dookoła głowy, gogle na czole
     S = "Helm"
-    cz = SZ.sklepienie(S, "b", "bj", rant="bd")
-    cz.append(SZ.opaska(S, "bd", y=3.2, pol=0.1))
+    cz = [SZ.obrecz(S, "b", y0=3.0, y1=3.27, jasny="bj",
+                    tony=[{"y": [3.0, 3.045], "ton": "bd"}, {"y": [3.225, 3.27], "ton": "bd"}])]
     for zn in (1, -1):                                                        # gogle na czole
-        q = SZ.czolo_pkt(0.36 * zn, 3.36, 0.04)
-        cz.append(kula(S, q, 0.25, "m", skala=(1.0, 1.0, 0.45), segm=12, n=6, tony=[{"ny": [-1.0, -0.2], "ton": "md"}]))
-        cz.append(kula(S, (q[0], q[1], q[2] + 0.07), 0.18, "t", skala=(1.0, 1.0, 0.45), segm=10, n=6,
+        q = SZ.czolo_pkt(0.37 * zn, 3.2, 0.07)
+        cz.append(kula(S, q, 0.25, "m", skala=(1.0, 1.0, 0.5), segm=12, n=6, tony=[{"ny": [-1.0, -0.2], "ton": "md"}]))
+        cz.append(kula(S, (q[0], q[1], q[2] + 0.08), 0.18, "t", skala=(1.0, 1.0, 0.45), segm=10, n=6,
                        tony=[{"ny": [0.2, 1.0], "ton": "tj"}]))
-    cz.append(kula(S, SZ.czolo_pkt(0.0, 3.36, 0.04), 0.08, "md", segm=6, n=5))
+        cz.append(kula(S, (q[0] - 0.06 * zn, q[1] + 0.07, q[2] + 0.155), 0.045, "tj", skala=(1.0, 1.0, 0.4), segm=6, n=4))
+    cz.append(kula(S, SZ.czolo_pkt(0.0, 3.2, 0.07), 0.085, "md", segm=6, n=5))                           # mostek
+    for zn in (1, -1):                                                        # sprzączki paska po bokach
+        q = SZ.kopula_pkt(90 - 90 * zn, 0.0, 0.05, a=1.21, b=1.09)
+        cz.append(kula(S, (q[0], 3.135, q[2]), 0.075, "m", skala=(0.5, 1.2, 1.0), segm=6, n=4))
     return LW.rzecz("helm", "Gogle Ważki", "Dragonfly Goggles", (60, 590, 280, 810),
-                    {S: _s("Head", 3400)}, cz, uszy=LW.uszy, **HAT_KW)
+                    {S: _s("Head", 3000)}, cz, uszy=LW.uszy, **OPASKA_KW)
 
 
 def lowca_wazek_klata():
@@ -1076,20 +1091,23 @@ def swietlikarz_helm():
 
 
 def swietlikarz_klata():
-    S, SP = "Klata", "Peleryna"
+    S = "Klata"
     K = SZ.Kirys(S, "a", "aj", rabek="ad", kolnierz="ad", n=3.2)
     cz = [K.bryla()]
     for x, y in ((-0.42, 1.62), (0.4, 1.7), (-0.2, 1.32), (0.3, 1.24), (0.5, 1.46), (-0.5, 1.16)):       # gwiazdki
         cz.append(K.guz(S, x, y, 0.055, "y", plaski=0.35, segm=5, n=4))
-    cz.append(kula(S, K.punkt(0.0, 1.82, 0.03), 0.07, "y", segm=8, n=5, tony=[{"ny": [0.3, 1.0], "ton": "yj"}]))
-    cz += SZ.peleryna(SP, "a", "aj", rant="ad")
-    import numpy as np
-    for x, y in ((-0.5, 1.6), (0.3, 1.66), (0.0, 1.36), (-0.4, 1.1), (0.52, 1.14), (0.16, 0.86), (-0.6, 0.76),
-                 (0.66, 0.72)):                                               # gwiazdki na pelerynie
-        z = float(np.interp(y, [0.52, 0.8, 1.2, 1.6, 1.84], [-0.92, -0.86, -0.78, -0.71, -0.64])) - 0.068
-        cz.append(kula(SP, (x, y, z), 0.06, "y", skala=(1.0, 1.0, 0.3), segm=5, n=4))
+    cz.append(K.zyla(S, [(-0.4, 1.82), (-0.2, 1.77), (0.0, 1.75), (0.2, 1.77), (0.4, 1.82)], "y", s0=0.028, grub=0.02))
+    cz.append(kula(S, K.punkt(0.0, 1.75, 0.03), 0.075, "y", segm=8, n=5, tony=[{"ny": [0.3, 1.0], "ton": "yj"}]))
+    P = SZ.Plaszcz(ton="a", jasny="aj", rant="ad")                            # peleryna z fałdami, kołysze się
+    cz += P.czesci()
+    cz.append(SZ.zwoj_kaptura(S, "a", "aj"))                                  # opuszczony kaptur na karku
+    for i, t in ((0, 0.34), (1, 0.66), (1, 0.16), (2, 0.42), (3, 0.24), (3, 0.72), (4, 0.4), (5, 0.18), (5, 0.62),
+                 (6, 0.36), (2, 0.86), (4, 0.88)):                            # gwiazdki na pelerynie
+        cz.append(kula(P.siatka(t), P.punkt(i, t, -0.012), 0.05, "y", segm=5, n=4))
+    siatki = {S: _s("UpperTorso", 3000)}
+    siatki.update(P.siatki())
     return SW.rzecz("klata", "Peleryna Nocnego Łowcy", "Night Hunter's Cape", (310, 580, 550, 825),
-                    {S: _s("UpperTorso", 3000), SP: _s("UpperTorso", 1000)}, cz, zakrywa=["UpperTorso"])
+                    siatki, cz, zakrywa=["UpperTorso"])
 
 
 def swietlikarz_rekawice():

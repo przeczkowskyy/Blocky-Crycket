@@ -189,6 +189,12 @@
     "atak:15"
    ],
    [
+    "bagno_swietlikarz_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.1,
+    "skok:0"
+   ],
+   [
     "bagno_swietlikarz_rekawice/Rekawica (P)",
     "RightUpperArm/Futro ramie",
     0.098,
@@ -243,22 +249,10 @@
     "idle:42"
    ],
    [
-    "bagno_swietlikarz_klata/Peleryna",
-    "Tail/Ogon nasada",
-    0.066,
-    "atak:6"
-   ],
-   [
-    "bagno_swietlikarz_klata/Peleryna",
-    "TailTip/Ogon pasek 0",
-    0.064,
-    "atak:6"
-   ],
-   [
-    "bagno_swietlikarz_klata/Peleryna",
-    "Tail/Ogon pasek",
-    0.063,
-    "idle:21"
+    "bagno_swietlikarz_klata/Peleryna_Dol",
+    "TailTip/Ogon pasek 1",
+    0.062,
+    "atak:3"
    ],
    [
     "bagno_swietlikarz_buty/But_Golen",
@@ -317,6 +311,12 @@
     "chod:6"
    ],
    [
+    "bagno_swietlikarz_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.1,
+    "skok:0"
+   ],
+   [
     "bagno_swietlikarz_rekawice/Rekawica (P)",
     "RightUpperArm/Futro ramie",
     0.098,
@@ -345,12 +345,6 @@
     "Tail/Ogon nasada",
     0.078,
     "chod:3"
-   ],
-   [
-    "bagno_swietlikarz_klata/Peleryna",
-    "Tail/Ogon nasada",
-    0.066,
-    "atak:6"
    ],
    [
     "bagno_swietlikarz_buty/But_Golen",
@@ -445,6 +439,12 @@
     "atak:12"
    ],
    [
+    "bagno_swietlikarz_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.093,
+    "skok:0"
+   ],
+   [
     "bagno_swietlikarz_pas/Pas",
     "TailTip/Ogon c",
     0.081,
@@ -531,6 +531,12 @@
     "atak:24"
    ],
    [
+    "bagno_swietlikarz_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.1,
+    "skok:0"
+   ],
+   [
     "bagno_swietlikarz_rekawice/Rekawica (P)",
     "RightUpperArm/Futro ramie",
     0.098,
@@ -589,12 +595,6 @@
     "LowerTorso/Spodenki",
     0.062,
     "skok:0"
-   ],
-   [
-    "bagno_swietlikarz_klata/Peleryna",
-    "Tail/Ogon nasada",
-    0.061,
-    "skok:15"
    ]
   ],
   "elf": [
@@ -659,6 +659,12 @@
     "chod:12"
    ],
    [
+    "bagno_swietlikarz_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.098,
+    "atak:3"
+   ],
+   [
     "bagno_swietlikarz_rekawice/Rekawica (P)",
     "RightUpperArm/Futro ramie",
     0.098,
@@ -683,22 +689,28 @@
     "chod:3"
    ],
    [
+    "bagno_swietlikarz_klata/Peleryna_Dol",
+    "TailTip/Kita",
+    0.089,
+    "bieg:0"
+   ],
+   [
     "bagno_swietlikarz_pas/Pas",
     "TailTip/Kita",
     0.088,
     "bieg:6"
    ],
    [
+    "bagno_swietlikarz_klata/Peleryna_Dol",
+    "TailTip/Kita czubek",
+    0.083,
+    "bieg:3"
+   ],
+   [
     "bagno_swietlikarz_pas/Pas",
     "TailTip/Kita czubek",
     0.078,
     "skok:3"
-   ],
-   [
-    "bagno_swietlikarz_klata/Peleryna",
-    "Tail/Ogon nasada",
-    0.067,
-    "atak:3"
    ],
    [
     "bagno_swietlikarz_buty/But_Golen",
@@ -775,6 +787,12 @@
     "chod:6"
    ],
    [
+    "bagno_swietlikarz_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.1,
+    "skok:0"
+   ],
+   [
     "bagno_swietlikarz_rekawice/Rekawica (P)",
     "RightUpperArm/Futro ramie",
     0.098,
@@ -817,22 +835,10 @@
     "idle:42"
    ],
    [
-    "bagno_swietlikarz_klata/Peleryna",
-    "Tail/Ogon nasada",
-    0.066,
-    "atak:6"
-   ],
-   [
-    "bagno_swietlikarz_klata/Peleryna",
-    "TailTip/Ogon pasek 0",
-    0.064,
-    "atak:6"
-   ],
-   [
-    "bagno_swietlikarz_klata/Peleryna",
-    "Tail/Ogon pasek",
-    0.063,
-    "idle:21"
+    "bagno_swietlikarz_klata/Peleryna_Dol",
+    "TailTip/Ogon pasek 1",
+    0.062,
+    "atak:3"
    ],
    [
     "bagno_swietlikarz_buty/But_Golen",
@@ -880,5 +886,44 @@
    ]
   ]
  },
- "ruchome": {}
+ "ruchome": {
+  "bagno_swietlikarz_klata/Peleryna": {
+   "cialo": [
+    0.063,
+    "ork",
+    "LowerTorso/Pas",
+    4.98
+   ],
+   "zbroja": [
+    0.041,
+    "bagno_swietlikarz_klata/Klata",
+    39.15
+   ],
+   "klipy": [
+    0.083,
+    "ork",
+    "LowerTorso/Pas",
+    "atak:6"
+   ]
+  },
+  "bagno_swietlikarz_klata/Peleryna_Dol": {
+   "cialo": [
+    0.078,
+    "ork",
+    "LowerTorso/Pas",
+    29.71
+   ],
+   "zbroja": [
+    0.056,
+    "bagno_swietlikarz_pas/Pas",
+    22.49
+   ],
+   "klipy": [
+    0.107,
+    "czlowiek",
+    "Tail/Ogon pasek",
+    "atak:6"
+   ]
+  }
+ }
 }

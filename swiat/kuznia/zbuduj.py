@@ -44,6 +44,7 @@ KONTENER = "Kuznia"
 
 SKRYPTY = [
     ("DaneKuzni.luau", "ModuleScript", "Moduly/DaneKuzni", None),
+    ("DaneKuzniPrzypadki.luau", "ModuleScript", "Moduly/DaneKuzniPrzypadki", None),
     ("LogikaKuzni.luau", "ModuleScript", "Moduly/LogikaKuzni", None),
     ("SerwerKuzni.server.luau", "Script", "SerwerKuzni", "Server"),
     ("KlientScenekKuzni.client.luau", "Script", "KlientScenekKuzni", "Client"),

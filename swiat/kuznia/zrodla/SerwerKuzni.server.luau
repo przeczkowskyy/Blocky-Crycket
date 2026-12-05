@@ -52,6 +52,7 @@ local kontener = script.Parent
 local moduly = kontener:WaitForChild("Moduly")
 local D = require(moduly:WaitForChild("DaneKuzni"))
 local L = require(moduly:WaitForChild("LogikaKuzni"))
+local PRZYPADKI = require(moduly:WaitForChild("DaneKuzniPrzypadki"))
 local sterowanie = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieSerwera")
 local S = D.stan
 local K = D.kowal
@@ -59,7 +60,7 @@ local T = D.teksty
 local P = D.prefiks
 local los = Random.new()
 
-local okL, nL, zleL = L.sprawdzPrzypadki(D)
+local okL, nL, zleL = L.sprawdzPrzypadki(D, PRZYPADKI)
 kontener:SetAttribute("ZgodnoscLogiki", if okL then string.format("ok %d", nL) else "BŁĄD: " .. table.concat(zleL, ", "))
 if not okL then
 	warn(P .. "logika ≠ przypadki wzorcowe: " .. table.concat(zleL, ", "))
@@ -946,7 +947,7 @@ end
 
 sterowanie.OnInvoke = function(polecenie, gracz, a, b, c, d)
 	if polecenie == "zgodnosc" then
-		local ok, n, zle = L.sprawdzPrzypadki(D)
+		local ok, n, zle = L.sprawdzPrzypadki(D, PRZYPADKI)
 		return { ok = ok, n = n, zle = zle }
 	end
 	if not graczZ(gracz) then

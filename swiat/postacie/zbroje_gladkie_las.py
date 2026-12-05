@@ -206,8 +206,13 @@ def mag2_klata():
     cz.append(K.guz(S, 0.0, 1.8, 0.09, "g", plaski=0.6, segm=8, n=5))                       # złota wiązka
     cz += [K.zyla(S, [(0.0, 1.8), (0.12 * zn, 1.62), (0.2 * zn, 1.45)], "g", s0=0.025, grub=0.02) for zn in (1, -1)]
     cz += SZ.rekaw_gora(SRG, "w", "aj", "wd")
+    # peleryna na plecach (5.12, „ulepsz modele peleryn”): fałdy w kratkę obrusa, kołyszą się w ruchu
+    P = SZ.Plaszcz(ton="w", jasny=None, rant=None, naprzemian=("w", "nj"), fala=0.06,
+                   tony=[{"y": [y, y + 0.13], "ton": "n"} for y in (0.5, 0.78, 1.06, 1.34, 1.62)])
+    cz += P.czesci()
+    cz.append(SZ.zwoj_kaptura(S, "w", "aj"))
     return M2.rzecz("klata", "Peleryna z Obrusa", "Tablecloth Cape",
-                    {S: _s("UpperTorso", 3300), SRG: _s("LeftUpperArm", 600, para="x")}, cz, **SZATA_KW)
+                    {S: _s("UpperTorso", 3300), SRG: _s("LeftUpperArm", 600, para="x"), **P.siatki()}, cz, **SZATA_KW)
 
 
 def mag2_rekawice():

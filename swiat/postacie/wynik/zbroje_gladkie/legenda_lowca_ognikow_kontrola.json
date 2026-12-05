@@ -323,6 +323,12 @@
     "atak:15"
    ],
    [
+    "legenda_lowca_ognikow_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.1,
+    "skok:0"
+   ],
+   [
     "legenda_lowca_ognikow_rekawice/Rekawica (P)",
     "RightUpperArm/Futro ramie",
     0.098,
@@ -381,6 +387,12 @@
     "TailTip/Ogon pasek 2",
     0.069,
     "idle:42"
+   ],
+   [
+    "legenda_lowca_ognikow_klata/Peleryna_Dol",
+    "TailTip/Ogon pasek 1",
+    0.062,
+    "atak:3"
    ],
    [
     "legenda_lowca_ognikow_buty/But_Golen",
@@ -449,6 +461,12 @@
     "LowerTorso/Ogon u nasady",
     0.101,
     "chod:6"
+   ],
+   [
+    "legenda_lowca_ognikow_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.1,
+    "skok:0"
    ],
    [
     "legenda_lowca_ognikow_rekawice/Rekawica (P)",
@@ -603,6 +621,12 @@
     "atak:12"
    ],
    [
+    "legenda_lowca_ognikow_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.093,
+    "skok:0"
+   ],
+   [
     "legenda_lowca_ognikow_pas/Pas",
     "TailTip/Ogon c",
     0.081,
@@ -705,6 +729,12 @@
     "TailTip/Plomyk",
     0.101,
     "atak:24"
+   ],
+   [
+    "legenda_lowca_ognikow_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.1,
+    "skok:0"
    ],
    [
     "legenda_lowca_ognikow_rekawice/Rekawica (P)",
@@ -865,6 +895,12 @@
     "skok:0"
    ],
    [
+    "legenda_lowca_ognikow_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.097,
+    "atak:3"
+   ],
+   [
     "legenda_lowca_ognikow_buty/But_Stopa",
     "LowerTorso/Ogon u nasady",
     0.095,
@@ -877,10 +913,22 @@
     "chod:3"
    ],
    [
+    "legenda_lowca_ognikow_klata/Peleryna_Dol",
+    "TailTip/Kita",
+    0.088,
+    "bieg:12"
+   ],
+   [
     "legenda_lowca_ognikow_pas/Pas",
     "TailTip/Kita",
     0.088,
     "bieg:6"
+   ],
+   [
+    "legenda_lowca_ognikow_klata/Peleryna_Dol",
+    "TailTip/Kita czubek",
+    0.084,
+    "bieg:3"
    ],
    [
     "legenda_lowca_ognikow_pas/Pas",
@@ -893,12 +941,6 @@
     "LowerTorso/Spodenki",
     0.062,
     "skok:0"
-   ],
-   [
-    "legenda_lowca_ognikow_klata/Peleryna",
-    "TailTip/Kita",
-    0.06,
-    "bieg:3"
    ]
   ],
   "ork": [
@@ -981,6 +1023,12 @@
     "chod:6"
    ],
    [
+    "legenda_lowca_ognikow_klata/Peleryna_Dol",
+    "Tail/Ogon nasada",
+    0.1,
+    "skok:0"
+   ],
+   [
     "legenda_lowca_ognikow_rekawice/Rekawica (P)",
     "RightUpperArm/Futro ramie",
     0.098,
@@ -1021,6 +1069,12 @@
     "TailTip/Ogon pasek 2",
     0.069,
     "idle:42"
+   ],
+   [
+    "legenda_lowca_ognikow_klata/Peleryna_Dol",
+    "TailTip/Ogon pasek 1",
+    0.062,
+    "atak:3"
    ],
    [
     "legenda_lowca_ognikow_buty/But_Golen",
@@ -1073,5 +1127,45 @@
     "chod:3"
    ]
   ]
+ },
+ "ruchome": {
+  "legenda_lowca_ognikow_klata/Peleryna": {
+   "cialo": [
+    0.063,
+    "ork",
+    "LowerTorso/Pas",
+    4.98
+   ],
+   "zbroja": [
+    0.041,
+    "legenda_lowca_ognikow_klata/Klata",
+    39.15
+   ],
+   "klipy": [
+    0.083,
+    "ork",
+    "LowerTorso/Pas",
+    "atak:6"
+   ]
+  },
+  "legenda_lowca_ognikow_klata/Peleryna_Dol": {
+   "cialo": [
+    0.079,
+    "ork",
+    "LowerTorso/Pas",
+    29.71
+   ],
+   "zbroja": [
+    0.057,
+    "legenda_lowca_ognikow_pas/Pas",
+    18.89
+   ],
+   "klipy": [
+    0.105,
+    "ork",
+    "TailTip/Ogon srodek",
+    "bieg:12"
+   ]
+  }
  }
 }

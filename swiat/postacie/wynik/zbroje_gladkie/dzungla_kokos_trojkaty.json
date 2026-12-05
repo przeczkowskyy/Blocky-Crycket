@@ -1,15 +1,15 @@
 {
  "dzungla_kokos_helm": {
-  "Helm": 1832
+  "Helm": 3152
  },
  "dzungla_kokos_klata": {
-  "Szata": 2056,
+  "Szata": 2720,
   "Szata_Dol": 768,
   "Rekaw": 600,
   "Rekaw_Gora": 504
  },
  "dzungla_kokos_rekawice": {
-  "Rekawica": 1130
+  "Rekawica": 1292
  },
  "dzungla_kokos_pas": {
   "Pas": 1416

@@ -481,3 +481,113 @@ def przedmiot(id_, rzecz, nazwa, nazwa_en, paleta, pole_ikony, siatki, czesci, *
          "siatki": siatki, "czesci": czesci}
     d.update(kw)
     return d
+
+
+# =========================================================================== liść / pióro, obręcz, płaszcz (5.12.2026)
+def lisc(S, p0, p1, w, ton, szer=(1, 0, 0), grub=0.028, tony=None, segm=8, nasada=0.45):
+    """Płaski liść albo pióro od nasady p0 do szpica p1: najszerszy (połowa szerokości `w`) w 40% długości,
+    `szer` = kierunek szerokości (płaszczyzna liścia), `grub` = połowa grubości. Zamiast stożka — nie wygląda
+    jak kolec (uwaga do Dżungli, 5.12)."""
+    m = tuple(p0[i] + (p1[i] - p0[i]) * 0.4 for i in range(3))
+    return loft(S, [p0, m, p1], [w * nasada, w, w * 0.08], [grub * 0.8, grub, grub * 0.3], ton, n=2.0, segm=segm,
+                szer=szer, konce=("kopula", "szpic"), kopula=0.5, ile=5, tony=tony or [])
+
+
+def obrecz(S, ton, y0=3.0, y1=3.26, jasny=None, a=1.19, b=1.07, cz=-0.02, n=2.8, tony=None, segm=32):
+    """Opaska dookoła głowy (pasek gogli, wieniec, korona bez dna): pierścień od y0 do y1, wierzch głowy odkryty."""
+    tt = ([{"ny": [0.55, 1.0], "ton": jasny}] if jasny else []) + (tony or [])
+    return loft(S, [(0, y0, cz), (0, (y0 + y1) / 2, cz), (0, y1, cz)], [a, a * 1.006, a], [b, b * 1.006, b], ton, n=n,
+                segm=segm, konce=("plaski", "plaski"), ile=4, bez_decymacji=True, tony=tt)
+
+
+class Plaszcz:
+    """Peleryna z fałdami (Paweł 5.12: „ulepsz modele peleryn”). Zamiast jednego płata — `ile` pionowych fałd
+    ułożonych łukiem wokół pleców, rozszerzonych ku dołowi, z falistym brzegiem (co druga fałda dłuższa o `fala`).
+    Dwa człony: górny (siatka SP) i dolny (SD) — w grze kołyszą się osobno (dolny mocniej), w biegu odchylają się
+    do tyłu. Wymiary pilnują ciała kota: boczne fałdy mijają ramiona (x do ok. 0,68) i pionową część ogona
+    (x 0,70–0,96, z −0,83…−1,09), dół kończy się nad poziomą częścią ogona (y 0,11–0,37)."""
+
+    def __init__(self, SP="Peleryna", SD="Peleryna_Dol", ton="a", jasny="aj", rant="z", dol=0.46, ile=7, kat=44.0,
+                 gora=(0.74, 0.665), spod=(0.82, 0.94), y0=1.84, fala=0.07, zlam=0.5, szpic=False, tony=None,
+                 naprzemian=None, grub=(0.06, 0.115)):
+        self.SP, self.SD, self.ton, self.jasny, self.rant = SP, SD, ton, jasny, rant
+        self.dol, self.ile, self.kat, self.gora, self.spod, self.y0 = dol, ile, kat, gora, spod, y0
+        self.fala, self.zlam, self.szpic, self.tony, self.naprzemian, self.grub = fala, zlam, szpic, tony, naprzemian, grub
+
+    def _kat(self, i):
+        return math.radians(-self.kat + 2.0 * self.kat * i / (self.ile - 1))
+
+    def _dol(self, i):
+        return self.dol + (self.fala if i % 2 else 0.0)
+
+    def _b(self, t):
+        return self.grub[0] + (self.grub[1] - self.grub[0]) * t
+
+    def _a(self, t):
+        krok = 2.0 * math.radians(self.kat) / (self.ile - 1)
+        u = t ** 1.4
+        r = ((self.gora[0] + self.gora[1]) / 2) * (1 - u) + ((self.spod[0] + self.spod[1]) / 2) * u
+        return 0.6 * krok * r
+
+    def os(self, i, t):
+        """Punkt osi fałdy `i` (0 = prawa strona kota … ile-1 = lewa) w `t` (0 = kark, 1 = dół)."""
+        k = self._kat(i)
+        u = t ** 1.4
+        rx = self.gora[0] + (self.spod[0] - self.gora[0]) * u
+        rz = self.gora[1] + (self.spod[1] - self.gora[1]) * u
+        return (rx * math.sin(k), self.y0 + (self._dol(i) - self.y0) * t, -rz * math.cos(k))
+
+    def punkt(self, i, t, wys=0.0):
+        """Punkt na grzbiecie fałdy (do gwiazdek, cętek, znaków na plecach)."""
+        k = self._kat(i)
+        p = self.os(i, t)
+        d = self._b(t) + wys
+        return (p[0] + math.sin(k) * d, p[1], p[2] - math.cos(k) * d)
+
+    def siatka(self, t):
+        """Siatka członu, do którego należy punkt `t` (ozdoba ma się ruszać razem z nim)."""
+        return self.SP if t < self.zlam else self.SD
+
+    def zawias(self, dolny=False):
+        if dolny:
+            return (0.0, self.y0 + (self.dol - self.y0) * self.zlam, -(self.gora[1] + (self.spod[1] - self.gora[1]) * self.zlam ** 1.4))
+        return (0.0, self.y0, -self.gora[1])
+
+    def czesci(self):
+        cz = []
+        for i in range(self.ile):
+            k = self._kat(i)
+            szer = (math.cos(k), 0.0, math.sin(k))
+            ton = self.ton if not self.naprzemian else self.naprzemian[i % len(self.naprzemian)]
+            tt = [{"kat": [55, 125], "ton": self.jasny}] if self.jasny else []
+            tt += list(self.tony or [])
+            if self.rant:
+                tt.append({"y": [self.dol - 0.2, self.dol + self.fala + 0.075], "ton": self.rant})
+            for siatka, t0, t1, konce in ((self.SP, 0.0, self.zlam + 0.07, ("kopula", "kopula")),
+                                          (self.SD, self.zlam, 1.0, ("kopula", "szpic" if self.szpic else "kopula"))):
+                ts = [t0 + (t1 - t0) * j / 3.0 for j in range(4)]
+                aa = [self._a(t) for t in ts]
+                bb = [self._b(t) for t in ts]
+                if konce[1] == "szpic":
+                    aa[-1], bb[-1] = aa[-1] * 0.12, bb[-1] * 0.3
+                cz.append(loft(siatka, [self.os(i, t) for t in ts], aa, bb, ton, n=2.0, segm=10, szer=szer, konce=konce,
+                               kopula=0.5, ile=7, tony=tt))
+        return cz
+
+    def siatki(self, budzet=(1100, 1300), kosc="UpperTorso", stoi=(1.2, 2.0), bieg=(3.0, 5.0), odchyl=(6.0, 9.0),
+               okres=3.4, bieg_okres=0.6):
+        """Opis dwóch siatek z ruchem: kołysanie w spoczynku ±stoi°, w biegu ±bieg° i stałe odchylenie do tyłu."""
+        return {self.SP: {"kosc": kosc, "budzet": budzet[0],
+                          "ruch": ZG.ruch(self.zawias(), (1, 0, 0), kat=stoi[0], okres=okres, bieg_kat=bieg[0],
+                                          bieg_okres=bieg_okres, odchyl=odchyl[0])},
+                self.SD: {"kosc": kosc, "budzet": budzet[1],
+                          "ruch": ZG.ruch(self.zawias(True), (1, 0, 0), kat=stoi[1], okres=okres, faza=-0.15,
+                                          rodzic=self.SP, bieg_kat=bieg[1], bieg_okres=bieg_okres, odchyl=odchyl[1])}}
+
+
+def zwoj_kaptura(S, ton, jasny=None, y=1.75, z=-0.72, pol=0.54, r=(0.15, 0.13)):
+    """Zwój opuszczonego kaptura / kołnierz peleryny na karku, tuż pod głową (przykrywa nasadę fałd)."""
+    tt = [{"ny": [0.45, 1.0], "ton": jasny}] if jasny else []
+    return loft(S, [(-pol, y - 0.03, z + 0.07), (-pol * 0.5, y, z), (0, y + 0.01, z - 0.03), (pol * 0.5, y, z),
+                    (pol, y - 0.03, z + 0.07)], [r[0] * 0.8, r[0], r[0], r[0], r[0] * 0.8],
+                [r[1] * 0.8, r[1], r[1], r[1], r[1] * 0.8], ton, n=2.2, segm=10, szer=(0, 0, 1), kopula=0.6, ile=9, tony=tt)

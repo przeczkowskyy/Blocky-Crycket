@@ -214,7 +214,7 @@
     "dzungla_pirat_rekawice/Rekawica",
     "TailTip/Ogon srodek",
     0.108,
-    "chod:15"
+    "bieg:9"
    ],
    [
     "dzungla_pirat_rekawice/Rekawica",
@@ -235,12 +235,6 @@
     "atak:15"
    ],
    [
-    "dzungla_pirat_rekawice/Rekawica (P)",
-    "RightUpperArm/Futro ramie",
-    0.098,
-    "atak:3"
-   ],
-   [
     "dzungla_pirat_rekawice/Rekawica",
     "Head/Glowa",
     0.098,
@@ -248,8 +242,14 @@
    ],
    [
     "dzungla_pirat_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.097,
+    "atak:6"
+   ],
+   [
+    "dzungla_pirat_rekawice/Rekawica (P)",
     "RightLowerArm/Prega reka 1",
-    0.095,
+    0.094,
     "atak:15"
    ],
    [
@@ -348,7 +348,7 @@
     "dzungla_pirat_rekawice/Rekawica",
     "TailTip/Ogon srodek",
     0.108,
-    "chod:15"
+    "bieg:9"
    ],
    [
     "dzungla_pirat_buty/But_Stopa",
@@ -357,16 +357,16 @@
     "chod:6"
    ],
    [
-    "dzungla_pirat_rekawice/Rekawica (P)",
-    "RightUpperArm/Futro ramie",
-    0.098,
-    "atak:3"
-   ],
-   [
     "dzungla_pirat_rekawice/Rekawica",
     "Head/Glowa",
     0.098,
     "skok:0"
+   ],
+   [
+    "dzungla_pirat_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.097,
+    "atak:6"
    ],
    [
     "dzungla_pirat_klata/Klata",
@@ -451,7 +451,7 @@
    [
     "dzungla_pirat_rekawice/Rekawica",
     "TailTip/Ogon c",
-    0.109,
+    0.108,
     "chod:12"
    ],
    [
@@ -473,16 +473,16 @@
     "skok:15"
    ],
    [
-    "dzungla_pirat_rekawice/Rekawica (P)",
-    "RightUpperArm/Futro ramie",
-    0.098,
-    "atak:3"
-   ],
-   [
     "dzungla_pirat_rekawice/Rekawica",
     "Head/Glowa",
     0.098,
     "skok:0"
+   ],
+   [
+    "dzungla_pirat_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.097,
+    "atak:6"
    ],
    [
     "dzungla_pirat_rekawice/Rekawica",
@@ -561,7 +561,7 @@
    [
     "dzungla_pirat_rekawice/Rekawica",
     "TailTip/Plomyk srodek",
-    0.116,
+    0.115,
     "idle:36"
    ],
    [
@@ -579,7 +579,7 @@
    [
     "dzungla_pirat_rekawice/Rekawica",
     "TailTip/Plomyk jezyk 0",
-    0.103,
+    0.102,
     "chod:18"
    ],
    [
@@ -589,16 +589,16 @@
     "atak:24"
    ],
    [
-    "dzungla_pirat_rekawice/Rekawica (P)",
-    "RightUpperArm/Futro ramie",
-    0.098,
-    "atak:3"
-   ],
-   [
     "dzungla_pirat_rekawice/Rekawica",
     "Head/Glowa",
     0.098,
     "skok:0"
+   ],
+   [
+    "dzungla_pirat_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.097,
+    "atak:6"
    ],
    [
     "dzungla_pirat_klata/Klata",
@@ -609,20 +609,20 @@
    [
     "dzungla_pirat_rekawice/Rekawica",
     "TailTip/Plomyk jezyk 1",
-    0.095,
+    0.094,
     "chod:15"
-   ],
-   [
-    "dzungla_pirat_rekawice/Rekawica (P)",
-    "RightLowerArm/Runa 0",
-    0.086,
-    "atak:9"
    ],
    [
     "dzungla_pirat_helm/Helm",
     "RightUpperArm/Rekaw",
     0.085,
     "atak:18"
+   ],
+   [
+    "dzungla_pirat_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 0",
+    0.085,
+    "atak:12"
    ],
    [
     "dzungla_pirat_rekawice/Rekawica",
@@ -689,7 +689,7 @@
    [
     "dzungla_pirat_rekawice/Rekawica",
     "TailTip/Kita zabek",
-    0.129,
+    0.132,
     "idle:48"
    ],
    [
@@ -729,16 +729,16 @@
     "chod:12"
    ],
    [
-    "dzungla_pirat_rekawice/Rekawica (P)",
-    "RightUpperArm/Futro ramie",
-    0.098,
-    "atak:3"
-   ],
-   [
     "dzungla_pirat_rekawice/Rekawica",
     "Head/Glowa",
     0.098,
     "skok:0"
+   ],
+   [
+    "dzungla_pirat_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.097,
+    "atak:6"
    ],
    [
     "dzungla_pirat_buty/But_Stopa",
@@ -836,7 +836,7 @@
     "dzungla_pirat_rekawice/Rekawica",
     "TailTip/Ogon srodek",
     0.108,
-    "chod:15"
+    "bieg:9"
    ],
    [
     "dzungla_pirat_rekawice/Rekawica",
@@ -851,16 +851,16 @@
     "chod:6"
    ],
    [
-    "dzungla_pirat_rekawice/Rekawica (P)",
-    "RightUpperArm/Futro ramie",
-    0.098,
-    "atak:3"
-   ],
-   [
     "dzungla_pirat_rekawice/Rekawica",
     "Head/Glowa",
     0.098,
     "skok:0"
+   ],
+   [
+    "dzungla_pirat_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.097,
+    "atak:6"
    ],
    [
     "dzungla_pirat_klata/Klata",
@@ -915,14 +915,14 @@
    [
     "dzungla_pirat_rekawice/Rekawica",
     "TailTip/Grot ogona",
-    0.101,
+    0.102,
     "chod:12"
    ],
    [
     "dzungla_pirat_rekawice/Rekawica (P)",
     "RightUpperArm/Futro ramie",
-    0.098,
-    "atak:3"
+    0.097,
+    "atak:6"
    ],
    [
     "dzungla_pirat_helm/Helm",

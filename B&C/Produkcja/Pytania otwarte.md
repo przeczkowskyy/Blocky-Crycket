@@ -1763,3 +1763,12 @@ Gra: bc
 
 Szczegóły: lista z `assets/refs/paczka_karol_sety_2026-12-02/ZLECENIE.md`. Bagno — Wojownik: Flisak, Rycerz Muchomor, Komarnik, epicki Pancerz Kłodokłapa; Zwiadowca: Szperacz, Trzcinowy Włóczęga, Łowca Ważek, epicki Strój Rechotka; Mag: Czarodziej Wędkarz, Zarodnikarz, Świetlikarz, epickie Szaty Bulgotnika. Dżungla — Wojownik: Turysta z Maczetą, Ananasowy Rycerz, Papuzi Pirat; Zwiadowca: Poszukiwacz Skarbów, Bananowy Łucznik, Tęczowa Papuga; Mag: Influencer Dżungli, Kokosowy Szaman, Papuzi Wróżbita, epicki Kapłan Słońca. Epickie zbroje Dżungli Wojownika i Zwiadowcy (Słońce, Jaguar) są już w grze z klocków. Zestawy Lasu z klocków zostają bez zmian. Szacunek serii: 21 zestawów po ok. 25 minut pracy agenta, razem 8–10 h; do tego ikony i wgranie (zgoda Pawła przed wgraniem). Otwarte obok: rękawice i buty Kota-Maga (pytanie 159) i skąd gracz bierze części (pytanie 166). Zdanie agenta Pawła (D-114): (a) po obejrzeniu planszy, kolejność — po jednym zestawie na klasę z każdej krainy, żeby każda klasa szybko miała coś nowego; bez odpowiedzi na 166 seria zostaje modelami, których gracz nie zdobędzie.
 **Odpowiedź:** Paweł 4.12 w nocy (w rozmowie z agentem): „Muchomor popraw 2 każda kraina po kolei dodawaj też do indeksu, potem push” — czyli (b) poprawki pilota i kolejność kraina po krainie. Paweł nie wskazał, co poprawić; agent poprawił Muchomora według własnej oceny (półki huby, rękawice, pas). Stan 5.12: całe Bagno (12 zestawów) i cała Dżungla (10 zestawów) w grze i w oknie Index — seria 22 zestawów skończona. Dwa wpisy w [[Dziennik zmian]] z 5.12.
+
+## 169. Las, Wojownik: robić gładkie zbroje z ikon?
+- 5 zestawów Wojownika Lasu (25 części) ma w grze tylko modele klockowe z modułu Karola; Mag i Zwiadowca Lasu mają od 5.12 gładkie.
+- Do wyboru: (a) 25 części gładkich z ikon pod tymi samymi id, zamiast klockowych; (b) zostają klockowe; (c) najpierw jeden zestaw na próbę obok klockowego.
+- To modele przyjęte przez Karola 3.12, więc potrzebne jest też jego zdanie. Osobno: miecze Wojownika Lasu (dziś klockowe, tarcze już gładkie).
+Gra: bc
+
+Szczegóły: pytanie Pawła z 5.12 („sprawdz czy mamy modele setu lasu dla wojownika”). Zestawy: Podwórkowy, Targowy, Kuchenny, Mleczarz, Giermek (`swiat/postacie/pula_wojownika_sklep.json`, moduł `swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau`); ikony są (`assets/processed/ZestawyIkony/Zestaw_Wojownik1..5_*`). Zdanie agenta (D-114): (c) — jeden zestaw na próbę i ocena obok klockowego; cała seria nie trzyma wydania, więc po blokadach. Wpis w [[Dziennik zmian]] z 5.12.
+**Odpowiedź:**

@@ -176,12 +176,6 @@
     "chod:15"
    ],
    [
-    "dzungla_influencer_buty/But_Stopa",
-    "LowerTorso/Ogon u nasady",
-    0.101,
-    "chod:6"
-   ],
-   [
     "dzungla_influencer_rekawice/Rekawica (P)",
     "RightLowerArm/Prega reka 0",
     0.101,
@@ -248,10 +242,10 @@
     "atak:9"
    ],
    [
-    "dzungla_influencer_buty/But_Stopa",
-    "Tail/Ogon nasada",
-    0.078,
-    "chod:3"
+    "dzungla_influencer_pas/Pas",
+    "LeftFoot/Lapa",
+    0.082,
+    "skok:15"
    ],
    [
     "dzungla_influencer_klata/Szata",
@@ -310,12 +304,6 @@
     "chod:15"
    ],
    [
-    "dzungla_influencer_buty/But_Stopa",
-    "LowerTorso/Ogon u nasady",
-    0.101,
-    "chod:6"
-   ],
-   [
     "dzungla_influencer_rekawice/Rekawica",
     "Head/Glowa",
     0.098,
@@ -346,10 +334,10 @@
     "bieg:9"
    ],
    [
-    "dzungla_influencer_buty/But_Stopa",
-    "Tail/Ogon nasada",
-    0.078,
-    "chod:3"
+    "dzungla_influencer_pas/Pas",
+    "LeftFoot/Lapa",
+    0.082,
+    "skok:15"
    ]
   ],
   "goblin": [
@@ -463,6 +451,12 @@
    ],
    [
     "dzungla_influencer_pas/Pas",
+    "LeftFoot/Lapa",
+    0.082,
+    "skok:15"
+   ],
+   [
+    "dzungla_influencer_pas/Pas",
     "TailTip/Ogon c",
     0.081,
     "skok:9"
@@ -484,12 +478,6 @@
     "RightLowerArm/Lata reka",
     0.07,
     "atak:3"
-   ],
-   [
-    "dzungla_influencer_buty/But_Stopa",
-    "LowerTorso/Ogon u nasady",
-    0.065,
-    "chod:3"
    ],
    [
     "dzungla_influencer_klata/Rekaw_Gora",
@@ -596,6 +584,12 @@
     "bieg:9"
    ],
    [
+    "dzungla_influencer_pas/Pas",
+    "LeftFoot/Lapa",
+    0.082,
+    "skok:15"
+   ],
+   [
     "dzungla_influencer_rekawice/Rekawica",
     "LeftLowerArm/Runa 1",
     0.08,
@@ -694,18 +688,6 @@
     "skok:0"
    ],
    [
-    "dzungla_influencer_buty/But_Stopa",
-    "LowerTorso/Ogon u nasady",
-    0.095,
-    "chod:6"
-   ],
-   [
-    "dzungla_influencer_buty/But_Stopa",
-    "Tail/Ogon nasada",
-    0.091,
-    "chod:3"
-   ],
-   [
     "dzungla_influencer_pas/Pas",
     "TailTip/Kita",
     0.088,
@@ -722,6 +704,12 @@
     "RightLowerLeg/Lydka",
     0.085,
     "bieg:9"
+   ],
+   [
+    "dzungla_influencer_pas/Pas",
+    "LeftFoot/Lapa",
+    0.082,
+    "skok:15"
    ],
    [
     "dzungla_influencer_pas/Pas",
@@ -786,12 +774,6 @@
     "chod:15"
    ],
    [
-    "dzungla_influencer_buty/But_Stopa",
-    "LowerTorso/Ogon u nasady",
-    0.101,
-    "chod:6"
-   ],
-   [
     "dzungla_influencer_rekawice/Rekawica",
     "Head/Glowa",
     0.098,
@@ -828,10 +810,10 @@
     "skok:12"
    ],
    [
-    "dzungla_influencer_buty/But_Stopa",
-    "Tail/Ogon nasada",
-    0.078,
-    "chod:3"
+    "dzungla_influencer_pas/Pas",
+    "LeftFoot/Lapa",
+    0.082,
+    "skok:15"
    ],
    [
     "dzungla_influencer_klata/Szata",
@@ -858,12 +840,6 @@
     "TailTip/Ogon srodek",
     0.068,
     "atak:21"
-   ],
-   [
-    "dzungla_influencer_buty/But_Stopa",
-    "LowerTorso/Ogon u nasady",
-    0.062,
-    "chod:3"
    ]
   ]
  },

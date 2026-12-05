@@ -26,7 +26,7 @@
 	Enchanter (etap 2): L.planZaklecia(D, dane, uid) → true, { uid, kraina, koszt, poprzednie? } | false, powod
 	L.losujZaklecie(D, losy) → { id, rzadkosc } (losy[1] rzadkość ze stałej tabeli, losy[2] zaklęcie z puli)
 	L.zaklnij(D, dane, uid, losy) → dane, zaklecie, poprzednie | nil · L.szansaZaklecia(D, rzadkosc) → 0..1
-	L.sprawdzPrzypadki(D) → ok, n, zle
+	L.sprawdzPrzypadki(D, przypadki) → ok, n, zle   (przypadki = moduł DaneKuzniPrzypadki)
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -786,11 +786,12 @@ local function arg(v)
 	return v
 end
 
-function L.sprawdzPrzypadki(D)
+function L.sprawdzPrzypadki(D, przypadki)
+	przypadki = przypadki or D.przypadki or {}
 	local zle = {}
 	local n = 0
-	for i = 1, #D.przypadki do
-		local c = D.przypadki[i]
+	for i = 1, #przypadki do
+		local c = przypadki[i]
 		local a = c.a
 		local fn = L[c.f]
 		local ok = false

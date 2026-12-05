@@ -11,7 +11,7 @@ uzasadnienie: `B&C/Gra/Kuźnia i enchanter — dane i balans (propozycja).md`. J
 | Plik | Co to |
 |---|---|
 | `ustawienia.json` | liczby i teksty (składniki, szanse, koszty, ochrona, rzut statystyk, `mnoznik_nizszej_krainy` = 0,5) |
-| `dane.py` | generator `zrodla/DaneKuzni.luau` z ustawień i katalogu kowala (pula = przedmioty stopni las/bagno/dzungla), `--sprawdz`; sprawdza gatunki z danymi potworów krain |
+| `dane.py` | generator `zrodla/DaneKuzni.luau` i `zrodla/DaneKuzniPrzypadki.luau` (przypadki wzorcowe osobno — Source jednego skryptu ma limit 200 000 znaków) z ustawień i katalogu kowala (pula = przedmioty stopni las/bagno/dzungla), `--sprawdz`; sprawdza gatunki z danymi potworów krain |
 | `logika_kuzni.py` + `zrodla/LogikaKuzni.luau` | czysta logika z lustrem: szczęście wsadu, kraina z tokenu, szanse (interpolacja), losowanie rzadkości i przedmiotu, rzut statystyk, ochrona, wejście, zakładanie, wpis Modyfikatory |
 | `zrodla/SerwerKuzni.server.luau` | zdalne funkcje `Kuznia` i `Enchanter`, łup składników, płatność, egzemplarze, zaklęcia, Modyfikatory, zdarzenie `Scenka`, haczyki testowe |
 | `zrodla/KlientScenekKuzni.client.luau` | klient: scenki kuźni (sylwetka, iskry, błysk rzadkości) i maga (krąg runiczny, gest maga), dźwięki z katalogu gry |
@@ -107,7 +107,7 @@ innych argumentów; bęben odgrywa `zaklecie` z odpowiedzi; pytanie o rzadsze `p
 
 ## Polecenia
 ```
-python -B swiat/kuznia/dane.py                 # DaneKuzni.luau z ustawień
+python -B swiat/kuznia/dane.py                 # DaneKuzni.luau i DaneKuzniPrzypadki.luau z ustawień
 python -B swiat/kuznia/testy/test_kuzni.py     # testy bez Studio
 python -B swiat/kuznia/zbuduj.py [--sucho | --skrypty | --usun]
 python -B swiat/kuznia/testy/proba_play.py     # próba w Play (sama włącza i wyłącza Play, bez zapisu postępu)

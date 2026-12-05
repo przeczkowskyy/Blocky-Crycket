@@ -2,22 +2,12 @@
  "pokrycie": {
   "czlowiek": [
    [
-    "dzungla_banan_helm",
-    "Head",
-    0.076
-   ],
-   [
     "dzungla_banan_pas",
     "LowerTorso",
     0.071
    ]
   ],
   "polbog": [
-   [
-    "dzungla_banan_helm",
-    "Head",
-    0.076
-   ],
    [
     "dzungla_banan_pas",
     "LowerTorso",
@@ -26,22 +16,12 @@
   ],
   "goblin": [
    [
-    "dzungla_banan_helm",
-    "Head",
-    0.076
-   ],
-   [
     "dzungla_banan_pas",
     "LowerTorso",
     0.071
    ]
   ],
   "mroczny_elf": [
-   [
-    "dzungla_banan_helm",
-    "Head",
-    0.076
-   ],
    [
     "dzungla_banan_pas",
     "LowerTorso",
@@ -50,11 +30,6 @@
   ],
   "elf": [
    [
-    "dzungla_banan_helm",
-    "Head",
-    0.076
-   ],
-   [
     "dzungla_banan_pas",
     "LowerTorso",
     0.071
@@ -62,22 +37,12 @@
   ],
   "ork": [
    [
-    "dzungla_banan_helm",
-    "Head",
-    0.076
-   ],
-   [
     "dzungla_banan_pas",
     "LowerTorso",
     0.071
    ]
   ],
   "demon": [
-   [
-    "dzungla_banan_helm",
-    "Head",
-    0.076
-   ],
    [
     "dzungla_banan_pas",
     "LowerTorso",
@@ -87,23 +52,37 @@
  },
  "spoczynek": {
   "czlowiek": [],
-  "polbog": [],
-  "goblin": [],
+  "polbog": [
+   [
+    "spoczynek",
+    "Head/Blysk L0",
+    "dzungla_banan_helm/Helm",
+    0.069
+   ]
+  ],
+  "goblin": [
+   [
+    "spoczynek",
+    "Head/Nos nasada",
+    "dzungla_banan_helm/Helm",
+    0.061
+   ]
+  ],
   "mroczny_elf": [],
   "elf": [],
   "ork": [],
   "demon": [
    [
     "zamierzone",
-    "Head/Rog L3",
+    "Head/Rog L1",
     "dzungla_banan_helm/Helm",
-    0.106
+    0.139
    ],
    [
     "zamierzone",
-    "Head/Rog P3",
+    "Head/Rog P1",
     "dzungla_banan_helm/Helm",
-    0.106
+    0.139
    ]
   ]
  },
@@ -543,6 +522,12 @@
    ],
    [
     "dzungla_banan_rekawice/Rekawica",
+    "Head/Pasmo L",
+    0.092,
+    "bieg:3"
+   ],
+   [
+    "dzungla_banan_rekawice/Rekawica",
     "LeftUpperLeg/Nogawka",
     0.089,
     "idle:48"
@@ -555,9 +540,21 @@
    ],
    [
     "dzungla_banan_rekawice/Rekawica",
+    "Head/Wlosy skron L",
+    0.085,
+    "skok:9"
+   ],
+   [
+    "dzungla_banan_rekawice/Rekawica",
     "LeftLowerArm/Runa 1",
     0.08,
     "atak:9"
+   ],
+   [
+    "dzungla_banan_rekawice/Rekawica",
+    "Head/Wlosy bok L",
+    0.08,
+    "skok:9"
    ],
    [
     "dzungla_banan_rekawice/Rekawica",
@@ -623,9 +620,39 @@
    ],
    [
     "dzungla_banan_rekawice/Rekawica",
+    "Head/Warkocz wiazanie L",
+    0.128,
+    "idle:51"
+   ],
+   [
+    "dzungla_banan_rekawice/Rekawica",
+    "Head/Warkocz L4",
+    0.128,
+    "chod:3"
+   ],
+   [
+    "dzungla_banan_rekawice/Rekawica",
     "TailTip/Kita czubek",
     0.127,
     "idle:36"
+   ],
+   [
+    "dzungla_banan_rekawice/Rekawica",
+    "Head/Warkocz L2",
+    0.126,
+    "atak:3"
+   ],
+   [
+    "dzungla_banan_pas/Pas",
+    "Head/Wlosy tyl pasmo 3",
+    0.125,
+    "bieg:3"
+   ],
+   [
+    "dzungla_banan_pas/Pas",
+    "Head/Wlosy tyl pasmo 1",
+    0.125,
+    "bieg:9"
    ],
    [
     "dzungla_banan_klata/Klata",
@@ -658,6 +685,18 @@
     "chod:12"
    ],
    [
+    "dzungla_banan_rekawice/Rekawica",
+    "Head/Warkocz koniec L",
+    0.105,
+    "idle:54"
+   ],
+   [
+    "dzungla_banan_rekawice/Rekawica",
+    "Head/Warkocz L3",
+    0.098,
+    "bieg:6"
+   ],
+   [
     "dzungla_banan_rekawice/Rekawica (P)",
     "RightUpperArm/Futro ramie",
     0.098,
@@ -688,10 +727,64 @@
     "bieg:6"
    ],
    [
+    "dzungla_banan_rekawice/Rekawica",
+    "Head/Wlosy skron L",
+    0.085,
+    "skok:9"
+   ],
+   [
+    "dzungla_banan_pas/Pas",
+    "Head/Warkocz wiazanie P",
+    0.082,
+    "idle:3"
+   ],
+   [
+    "dzungla_banan_rekawice/Rekawica",
+    "Head/Wlosy bok L",
+    0.08,
+    "skok:9"
+   ],
+   [
     "dzungla_banan_pas/Pas",
     "TailTip/Kita czubek",
     0.078,
     "skok:3"
+   ],
+   [
+    "dzungla_banan_pas/Pas",
+    "Head/Warkocz wiazanie L",
+    0.077,
+    "chod:9"
+   ],
+   [
+    "dzungla_banan_rekawice/Rekawica",
+    "Head/Warkocz L0",
+    0.073,
+    "bieg:3"
+   ],
+   [
+    "dzungla_banan_pas/Pas",
+    "Head/Wlosy tyl pasmo 2",
+    0.071,
+    "bieg:3"
+   ],
+   [
+    "dzungla_banan_klata/Klata",
+    "Head/Wlosy tyl pasmo 1",
+    0.068,
+    "bieg:9"
+   ],
+   [
+    "dzungla_banan_klata/Klata",
+    "Head/Wlosy tyl pasmo 3",
+    0.067,
+    "bieg:3"
+   ],
+   [
+    "dzungla_banan_rekawice/Rekawica",
+    "Head/Warkocz L1",
+    0.067,
+    "bieg:3"
    ],
    [
     "dzungla_banan_buty/But_Golen",
