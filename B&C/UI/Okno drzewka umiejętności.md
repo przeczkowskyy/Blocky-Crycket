@@ -224,7 +224,7 @@ Negative Prompt: realistic 3D, photorealism, plastic texture, blurry, external d
 - [ ] Balans cen i procentów
 - [x] 2026-12-05 (Paweł: „rozbuduj drzewko o potrzebne elementy, pasywki itp.”, [[Rejestr decyzji]] D-232): **gałąź Skills według klasy** — każda klasa ma swoje 3 umiejętności aktywne i 4 pasywki silnika (Wojownik: Power Slash, Crushing Blow, Stone Skin, Shield Block, War Cry, Colossus, Armor Render, Battle Rhythm; Zwiadowca: Dive Strike, Poison Arrow, Focus, Agility, Hunter's Eye, Adrenaline, Flurry; Mag: Fireball, Ice Bolt, Barrier, Mana Flow, Toxic Stacks, Focused Magic, Magic Missile). Węzły innej klasy niewidoczne i niekupowalne; sloty wspólne. Opisy działania w podpowiedzi z danych silnika (`tools/skille_dane.py`).
 - [x] 2026-12-05: **wybór ze slotów działa w walce** — `SkillSloty.server` pisze `SkillLoadoutSilnik`, serwer stanu gracza wstawia te umiejętności do opisu bohatera (tylko aktywne i pasywki klasy, najwyżej 3; pusta lista = domyślne według poziomu); wybór zapisuje się między sesjami (prefiks `SkillLoadout`). Próba Play: Zwiadowca, Agility + Dive Strike → opis walki `zwinnosc, uderzenie_z_gory`, kontrola silnika OK.
-- [ ] 18 nowych ikon (arkusz `assets/raw/HexIkonyKlasy/v1.png`, wycięte do `assets/processed/DrzewkoHeksy/`) czeka na „tak” Pawła do wgrania — do tego czasu nowe heksy są bez obrazka
+- [x] 2026-12-05: 18 nowych ikon (arkusz `assets/raw/HexIkonyKlasy/v1.png`, wycięte do `assets/processed/DrzewkoHeksy/`) wgrane przez Studio po „tak” Pawła, numery w `src/shared/SkillTreeIcons.luau` (z `tools/drzewko_heksy_build.py`)
 
 ## Powiązane
 - [[Drzewko umiejętności postaci]] · [[Okno ekwipunku]] · [[Twierdza (Tycoon)]] · [[Pety]] · [[Pipeline assetów]] · [[00 Start]]

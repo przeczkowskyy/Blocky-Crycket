@@ -9472,164 +9472,254 @@
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexColossus.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:17:58+00:00",
+      "approved_sha256": "1a3b548013eea732e605dde270ca236e3c597770d8160fd813c850926d6e3a4a",
+      "roblox_image": "85054060561499",
+      "updated_at": "2026-12-05T13:17:58+00:00"
     },
     "HexRender": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexRender.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:17:58+00:00",
+      "approved_sha256": "4ba53d4f913494b1201703054c073649089401b72f7f7ac54fdd9a4b875c4903",
+      "roblox_image": "133399529097998",
+      "updated_at": "2026-12-05T13:17:58+00:00"
     },
     "HexBattleRhythm": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexBattleRhythm.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:17:58+00:00",
+      "approved_sha256": "88a0fa28ca74ac4b3058b6118af0a0f229d867a7f05474347b52fdfb1032fcf8",
+      "roblox_image": "123774513418779",
+      "updated_at": "2026-12-05T13:17:58+00:00"
     },
     "HexDiveStrike": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexDiveStrike.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:17:58+00:00",
+      "approved_sha256": "1cd70be6933610fc45ba305a3a3aeb620fb99117d87c82cc785c427597fa552e",
+      "roblox_image": "74632870566859",
+      "updated_at": "2026-12-05T13:17:58+00:00"
     },
     "HexPoisonArrow": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexPoisonArrow.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:17:59+00:00",
+      "approved_sha256": "ff6c2e265bd9bb37d7fca57dcc3e9c1582a92cdc3a55721aa3e660b392250a1d",
+      "roblox_image": "139993127945727",
+      "updated_at": "2026-12-05T13:17:59+00:00"
     },
     "HexFocus": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexFocus.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:17:59+00:00",
+      "approved_sha256": "73893185e091124c39568b68c5a8a0ed4ee432aaf573d067c461f64e9b91f4ee",
+      "roblox_image": "94854181837222",
+      "updated_at": "2026-12-05T13:17:59+00:00"
     },
     "HexAgility": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexAgility.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:17:59+00:00",
+      "approved_sha256": "628d545a5ff4907c02619156c7b1b20c8ea6aa156a7e4f85a628a62dbcfc712e",
+      "roblox_image": "72452150635382",
+      "updated_at": "2026-12-05T13:17:59+00:00"
     },
     "HexHuntersEye": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexHuntersEye.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:17:59+00:00",
+      "approved_sha256": "47ee6d14cc8556f99320b105c0bf6b5cc317c01425dfc98784441ced719f0f0d",
+      "roblox_image": "96162446688736",
+      "updated_at": "2026-12-05T13:17:59+00:00"
     },
     "HexAdrenaline": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexAdrenaline.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:17:59+00:00",
+      "approved_sha256": "67ff6a41890d64a804f8e6dec8f14cf152a401611b1f0695c74fac12756ba503",
+      "roblox_image": "102621851276185",
+      "updated_at": "2026-12-05T13:17:59+00:00"
     },
     "HexFlurry": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexFlurry.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:18:25+00:00",
+      "approved_sha256": "1cef79b3a75aa4cdf3f123f802c2942627f7c48da92051fee70281aae51b75b6",
+      "roblox_image": "107790183796429",
+      "updated_at": "2026-12-05T13:18:26+00:00"
     },
     "HexFireball": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexFireball.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:18:26+00:00",
+      "approved_sha256": "1fb0d5ee81fe4bb48235537cc758a3cd70eb7c8340c9cb8643959980d633178c",
+      "roblox_image": "73705967207488",
+      "updated_at": "2026-12-05T13:18:26+00:00"
     },
     "HexIceBolt": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexIceBolt.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:18:26+00:00",
+      "approved_sha256": "f3595d23cbb80cdecca1fd9817d04ab9f7e3dfe514307b4553544cc2a9a025ee",
+      "roblox_image": "115893334632969",
+      "updated_at": "2026-12-05T13:18:26+00:00"
     },
     "HexBarrier": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexBarrier.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:18:26+00:00",
+      "approved_sha256": "12a5d448358a52fbdfd83041f79418f5d9323422e490ddc084b89a594f3ec655",
+      "roblox_image": "124463680595524",
+      "updated_at": "2026-12-05T13:18:26+00:00"
     },
     "HexPoisonStacks": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexPoisonStacks.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:18:26+00:00",
+      "approved_sha256": "73bb8200bb99380cec2c2801fe14eeec64c1e3a06ed000635c03a10e640dfd13",
+      "roblox_image": "92548769629505",
+      "updated_at": "2026-12-05T13:18:26+00:00"
     },
     "HexManaFlow": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexManaFlow.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:18:26+00:00",
+      "approved_sha256": "613531ff0065c974b47ec4f8462f93124e87a0edbaae129a9b2f6b7eac4b84c4",
+      "roblox_image": "133205396807189",
+      "updated_at": "2026-12-05T13:18:26+00:00"
     },
     "HexFocusedMagic": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexFocusedMagic.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:18:27+00:00",
+      "approved_sha256": "d3b1f59dbfbc5d980cfddde8a9353d35160389c5aa9b4f5b04f1ae145c95deef",
+      "roblox_image": "120696288814843",
+      "updated_at": "2026-12-05T13:18:27+00:00"
     },
     "HexMagicMissile": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexMagicMissile.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:18:27+00:00",
+      "approved_sha256": "c9291b8d0e34746f85bfa81a040a69833a88edaab8b727806ecc9e6592fef9f6",
+      "roblox_image": "128951249341433",
+      "updated_at": "2026-12-05T13:18:27+00:00"
     },
     "HexResurrect": {
       "created_at": "2026-12-05T02:19:18+00:00",
       "history": [],
       "category": "icon",
-      "status": "processed",
+      "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexResurrect.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
-      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”"
+      "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "approved_by_user": true,
+      "approved_at": "2026-12-05T13:18:27+00:00",
+      "approved_sha256": "54e165427f9e6677607f177c06ea2a5ffe96fcc851f1bad236bb10f823ad1121",
+      "roblox_image": "121981956817737",
+      "updated_at": "2026-12-05T13:18:27+00:00"
     }
   },
-  "updated_at": "2026-12-02T23:51:54+00:00"
+  "updated_at": "2026-12-05T13:18:27+00:00"
 }
