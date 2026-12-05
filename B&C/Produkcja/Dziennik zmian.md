@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Pawła (projekt scenki maga przy zaklinaniu)
+- **Skąd:** Paweł 5.12: „zobaczmy, co można zrobić… korzystając z referencji w internecie, lepszą animację czarowania maga przy zaklinaniu”.
+- **Co:** przegląd dzisiejszej scenki (krąg z kresek, klip `gest` niezgrany z bębnem, brak przedmiotu na ladzie) i zasad z sieci (zapowiedź → kanał → trafienie, trafienie od dotarcia czaru, kolor = rodzaj, narastający dźwięk); scenorys 4 faz zgrany z bębnem 3,3 s i plansza 4 kadrów z Higgsfield (1 obraz, tylko projekt). Nic w grze nie zmienione.
+- **Pliki:** nowa notatka [[Scenka maga przy zaklinaniu — projekt (propozycja)]], [[Rejestr decyzji]] (D-238 💡, odnośnik w D-236), [[Pytania otwarte]] 179, [[Zadania]] (decyzja o scenie maga), raport w panelu.
+
 ## 2026-12-05 wieczorem · Claude Code u Karola (poprawki po pierwszym przejeździe: łup po walce, mistrz gier, ekwipunek, stare przedmioty)
 - **Skąd:** Karol po pierwszym przejeździe gry (zrzuty na czacie): „Dalej są stare itemy. I stare dziwne modele w ręce — podstawowe. Trzeba lekko poprawić proce. Dużo bugów UI… Podczas przenoszenia itemu ramka się nie rusza, a powinna. Ramka rzadkości powinna zajmować cały ten niebieski blok i przeciągnięcia powinny działać płynnie. Tokeny lasu i inne tokeny już po Victory nie powinny się pokazywać — teraz mamy elementy z moba. Pokazujmy, ile elementów dostaliśmy po wygranej walce”; „Mistrz gier — jego gry nie powinny być darmowe”; o ENCHANT w kółku przedmiotu: „Pytanie do sesji z Pawłem”.
 - **Stare przedmioty:** źródłem był `giveStarterWeapon` w oknie ekwipunku Pawła — po wyborze klasy wkładał starą broń z `Shared.Items` (Stone Club, Curly Staff, Slingshot), która nie ma odpowiednika u kowala; serwer dostawał wtedy strój bez broni, więc kot w świecie trzymał prosty model z klocków (`WyborKlasyModele.Weapon_<Klasa>_Kot`). Usunięte razem z testowym „Scrap” w slocie talizmanu; broń i strój na start daje zestaw podstawowy kowala (Proca z Gałęzi, Różdżka z Patyka, Miecz ze Sztachety). W świecie bez założonej broni łapa jest pusta, a slot „1” na dole pokazuje ikonę założonej broni (bez starej ikony procy).

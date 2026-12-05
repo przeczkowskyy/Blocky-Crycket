@@ -1453,7 +1453,7 @@ Gra: bc
 - Enchanter: ta sama kamera i najazd na ladę maga, bez chmurki.
 - Poprawka 5.12 (Paweł: „żeby wszystko było bardziej na kowadle i broń nie lewitowała, tylko leżała na kowadle”): chmurka mniejsza, dołem na kowadle; dym i iskry z kowadła; broń i tarcza pojawiają się leżąc płasko wzdłuż kowadła (bez kręcenia), zbroja stoi na kowadle przodem do kamery; rozżarzona sztaba na ten czas znika; najazd kamery niżej. „Jeśli będzie gorsze, zmienimy.”
 - **Cofnięte 5.12** (Paweł: „wróćmy jednak do poprzedniej animacji, jest chyba jednak trochę lepsza”): poprawka „na kowadle” wycofana — wraca wersja z chmurką nad kowadłem i przedmiotem obracającym się nad nim (`KinoLosowania.luau` jak w commicie b5af55a8).
-- Propozycja agenta 5.12 (pytanie Pawła „czy u maga przedmiot pojawia się na stole i mag rzuca w niego czar?” — **nie ma tego**; jest tylko gest maga, krąg run na ladzie i błysk): w trakcie bębna model przedmiotu leży w kręgu run na ladzie, mag macha kosturem, promienie czaru z kryształu trafiają w przedmiot (błysk przy każdym), na koniec rozbłysk w kolorze zaklęcia. Czeka na odpowiedź Pawła.
+- Propozycja agenta 5.12 (rozpisana w D-238; pytanie Pawła „czy u maga przedmiot pojawia się na stole i mag rzuca w niego czar?” — **nie ma tego**; jest tylko gest maga, krąg run na ladzie i błysk): w trakcie bębna model przedmiotu leży w kręgu run na ladzie, mag macha kosturem, promienie czaru z kryształu trafiają w przedmiot (błysk przy każdym), na koniec rozbłysk w kolorze zaklęcia. Czeka na odpowiedź Pawła.
 - **Stan:** wdrożone w Studio 5.12 (`src/client/KinoLosowania.luau`, `OknaLosowania`, okna kuźni i enchantera), próba logiki w Play; grafiki (chmurka, dym, iskra, rozbłysk) wgrane 5.12 po „tak” Pawła i podpięte (`SkillTreeIcons`), zapis miejsca 901.
 - Uwaga agenta (D-114): **zgadzam się** — moment odsłonięcia łupu to to, co gracze nagrywają i co trzyma przy kuźni; prawdziwy model na kowadle zamiast samej karty daje „wow” za darmo, bo modele już są. Ryzyko: scenka trwa ok. 5–6 s przy każdym wykuciu — przy seryjnym kuciu może męczyć; wtedy przycisk „pomiń” albo skrócona wersja od drugiego wykucia w sesji.
 
@@ -1464,3 +1464,11 @@ Gra: bc
 - Przy okazji: lista ma margines z lewej i z góry — lewa kolumna ramek nie jest już ucinana.
 - **Stan:** kod w `src/client/OknoIndeksuClient.client.luau` (pasek budowany w kodzie, `.model.json` bez zmian).
 - Uwaga agenta (D-114): zgadzam się — przy 31 zestawach lista była za długa na telefon; zakładki krain są też naturalnym miejscem na licznik „zebrane / wszystkie” w krainie, który napędza kolekcjonowanie.
+
+### D-238 Enchanter: scenka maga — przedmiot w kręgu run, czar w przedmiot w rytm bębna, reakcja maga
+💡 propozycja · UI / enchanter, animacja · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („zobaczmy, co można zrobić, ewentualnie skleić w designie, korzystając z referencji w internecie, lepszą animację czarowania maga przy zaklinaniu”)
+Gra: bc
+- Cztery fazy zgrane z bębnem 3,3 s: zapowiedź (mag unosi kostur, kryształ się ładuje, prawdziwy model przedmiotu kładzie się w kręgu run na ladzie), kanał (wygięty promień z kryształu w przedmiot, runy z kręgu, mały błysk przy każdym przeskoku bębna), napięcie (trzy kule w kolorach zaklęć krążą coraz szybciej, słupy światła, drżenie kamery), odsłonięcie (rozbłysk w kolorze rzadkości zaklęcia, przedmiot pionowo w aurze, mag zadowolony; od Epic mocniej).
+- Potrzebny nowy klip maga `zaklinanie` i rozbudowa efektów w plikach Karola (`npc_mag.py`, `KlientScenekKuzni.client.luau`) albo efekty po stronie `KinoLosowania.luau` (Paweł) — pytanie 179 w [[Pytania otwarte]].
+- Projekt i scenorys: [[Scenka maga przy zaklinaniu — projekt (propozycja)]]; plansza 4 kadrów w raporcie na panelu.
+- Uwaga agenta (D-114): zgadzam się — zaklinanie to moment hazardu, który się nagrywa; ryzyko zmęczenia przy seryjnym zaklinaniu (ok. 4,8 s) → „pomiń” albo skrót ok. 2 s od drugiego zaklęcia w ciągu minuty.

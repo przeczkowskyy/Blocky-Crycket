@@ -1,0 +1,14 @@
+{
+ "id": "r-20261205-191310-4c91",
+ "tytul": "Scenka maga przy zaklinaniu — projekt i scenorys",
+ "opis_md": "**Projekt scenki maga przy zaklinaniu (prośba Pawła 5.12).** Plansza to scenorys z Higgsfield — pokazuje pomysł, nie jest grafiką do gry.\n\nDziś: krąg z kresek nad ladą, klip `gest` maga (2 s, niezgrany z bębnem), błysk na końcu. Brakuje przedmiotu gracza na ladzie i czaru „w przedmiot”.\n\nPropozycja (4 fazy w rytm bębna 3,3 s):\n1. **Zapowiedź (0–0,6 s):** mag unosi kostur, kryształ się ładuje; prawdziwy model przedmiotu kładzie się w kręgu run na ladzie.\n2. **Kanał (0,6–1,8 s):** wygięty promień z kryształu w przedmiot, runy unoszą się z kręgu, mały błysk przy każdym przeskoku bębna.\n3. **Napięcie (1,8–3,3 s):** trzy kule w kolorach zaklęć krążą coraz szybciej, słupy światła, mag się pochyla, kamera drży.\n4. **Odsłonięcie (3,3–4,8 s):** rozbłysk w kolorze rzadkości zaklęcia, przedmiot staje w aurze, mag zadowolony (od Epic mocniej), potem karta wyniku.\n\nPotrzeba: nowy klip maga `zaklinanie` (plik Karola `npc_mag.py`) i efekty — u Karola w `KlientScenekKuzni` albo u Pawła w `KinoLosowania` (tam już jest model przedmiotu i kamera). Ok. 2–3 h agenta + próba w Play.\n\nZasady z sieci: zapowiedź → szybkie wypuszczenie → trafienie liczone od dotarcia czaru; kolor mówi, co to za czar; dźwięk narasta i pęka „dingiem”.\n\nSejf: [[Scenka maga przy zaklinaniu — projekt (propozycja)]], D-238, pytanie 179.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-05T19:13:10+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "179",
+ "gra": "bc"
+}

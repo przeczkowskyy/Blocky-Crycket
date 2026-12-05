@@ -1882,3 +1882,12 @@ Gra: bc
 
 Szczegóły: menu kołowe w `src/client/EquipmentPanelClient.client.luau`, okno `src/client/OknoEnchanteraClient.client.luau` (D-214). Zdanie agenta Karola (D-114): (b) — jedno miejsce zaklinania daje magowi rolę w miasteczku i powód, żeby do niego wracać, a kółko zostaje proste (SELL, CANCEL). Zmienię zdanie, jeśli w testach gracze często zaklinają i chodzenie do maga ich zniechęca — wtedy (a).
 **Odpowiedź:**
+
+## 179. Scenka maga przy zaklinaniu: robimy i kto?
+- Projekt: 4 fazy w rytm bębna, przedmiot w kręgu run, promień z kostura, reakcja maga (D-238, scenorys w panelu).
+- Paweł: robimy tę wersję? (albo: zmień — co).
+- Kto: (a) Karol w swoich plikach (klip maga i efekty); (b) agent Pawła w plikach Karola za jego zgodą; (c) efekty u Pawła w `KinoLosowania.luau`, Karol dorabia tylko klip `zaklinanie`.
+Gra: bc
+
+Szczegóły: raport w panelu `r-20261205-191310-4c91` (scenorys 4 kadrów); notatka [[Scenka maga przy zaklinaniu — projekt (propozycja)]]. Zdanie agenta: (c) — model przedmiotu i kamera już są w `KinoLosowania`, a klip maga to obszar `model:npc_mag` Karola; ok. 2–3 h pracy agenta plus próba w Play.
+**Odpowiedź:**
