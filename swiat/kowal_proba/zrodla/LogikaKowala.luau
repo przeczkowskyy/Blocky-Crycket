@@ -7,7 +7,7 @@
 	Jeden egzemplarz przedmiotu na id (z poziomem ulepszenia) + zapasowe egzemplarze z łupu (`zapas`). Rozbiórka bierze
 	tylko zapas. Funkcje zmieniające zwracają NOWĄ tabelę — serwer podmienia swoją dopiero po udanym zapisie.
 
-	L.nowe(D) · L.czyste(D, v) · L.klasaZ(D, Class) · L.posiada(dane, id) · L.podstawowe(D, dane, klasa) → dane, dodane
+	L.nowe(D) · L.czyste(D, v) · L.zamiany(D, v) → { { stary, nowy | false } } · L.klasaZ(D, Class) · L.posiada(dane, id) · L.podstawowe(D, dane, klasa) → dane, dodane
 	L.statystyki(D, id, poziom) · L.koszt(D, id, poziom) → { zloto, materialy } | nil
 	L.zalozone(D, klasa, dane, napisStroju | nil) → { id… } · L.mod(D, klasa, dane, zalozone) → wpis Modyfikatory
 	L.dostepne(D, dane) → napis · L.strojDoUstawienia(D, klasa, dane, napis | nil) → napis | nil (bez zmian)
@@ -19,7 +19,11 @@
 	Sklep (D-106): L.kup(D, dane, klasa, poziom, zloto, id) → true, dane, { id, cena, czesc? } | false, powod, brakuje
 	L.oferta(D, dane, klasa, poziom, zloto, zalozone) → { { id, nazwa, slot, stopien, cena, poziom, stan, staty… } }
 	L.stacNa(D, dane, klasa, poziom, zloto) → n · L.czyZalozyc(D, zalozone, id) · L.strojZPrzedmiotem(D, napis, id)
-	D.klasy[k].przedmioty = lista startowa (łup, okno kowala), D.klasy[k].wszystkie = z przedmiotami do kupienia.
+	D.klasy[k].przedmioty = lista startowa (łup, okno kowala; P.startowy), D.klasy[k].wszystkie = z przedmiotami do kupienia.
+	5.12.2026 (Karol: „finalnie wyczyścić z gry stare bronie”): dawnych przedmiotów (ludzcy bohaterowie, stopnie D-106)
+	nie ma w D.przedmioty; D.zamienniki[stary id] = aktualny przedmiot tej samej klasy i slotu albo false. L.czyste
+	przepisuje stary zapis (poziom ulepszenia = większy, zapasy się sumują), L.strojDoUstawienia — napis stroju,
+	a L.zamiany podaje listę zmian do logu serwera.
 	L.opisBohatera(D, opis) · L.komunikat(D, powod, ile) · L.zNapisu / L.naNapis · L.sprawdzPrzypadki(D) → ok, n, zle
 ]]
 if not game:GetService("RunService"):IsStudio() then
@@ -64,11 +68,22 @@ function L.czyste(D, dane)
 	local p = dane.przedmioty
 	if type(p) == "table" then
 		for id, v in p do
-			if type(id) == "string" and D.przedmioty[id] ~= nil and type(v) == "table" then
-				w.przedmioty[id] = {
-					poziom = if calkowita(v.poziom, 0, D.ulepszenie.maks) then v.poziom else 0,
-					zapas = if calkowita(v.zapas, 0, 999) then v.zapas else 0,
-				}
+			if type(id) ~= "string" or type(v) ~= "table" then
+				continue
+			end
+			-- dawny przedmiot (zapis sprzed 5.12.2026) → zamiennik; bez zamiennika odpada (L.zamiany → log serwera)
+			local cel = if D.przedmioty[id] ~= nil then id else (D.zamienniki and D.zamienniki[id])
+			if type(cel) ~= "string" or D.przedmioty[cel] == nil then
+				continue
+			end
+			local poziom = if calkowita(v.poziom, 0, D.ulepszenie.maks) then v.poziom else 0
+			local zapas = if calkowita(v.zapas, 0, 999) then v.zapas else 0
+			local byl = w.przedmioty[cel]
+			if byl then
+				byl.poziom = math.max(byl.poziom, poziom)
+				byl.zapas = math.min(999, byl.zapas + zapas)
+			else
+				w.przedmioty[cel] = { poziom = poziom, zapas = zapas }
 			end
 		end
 	end
@@ -79,6 +94,27 @@ function L.czyste(D, dane)
 			if type(nazwa) == "string" and D.klasy[nazwa] ~= nil and v == true then
 				w.klasy[nazwa] = true
 			end
+		end
+	end
+	return w
+end
+
+-- stare albo nieznane id w zapisie gracza → { { stary, nowy = zamiennik | false } } (po kolei), do logu serwera
+function L.zamiany(D, dane)
+	local w = {}
+	if type(dane) ~= "table" or type(dane.przedmioty) ~= "table" then
+		return w
+	end
+	for id, v in dane.przedmioty do
+		if type(id) == "string" and D.przedmioty[id] == nil and type(v) == "table" then
+			local z = D.zamienniki and D.zamienniki[id]
+			-- po kolei według starego id (wstawianie; lista krótka, a interpreter testów nie zna table.sort)
+			local i = #w + 1
+			while i > 1 and w[i - 1].stary > id do
+				w[i] = w[i - 1]
+				i -= 1
+			end
+			w[i] = { stary = id, nowy = if type(z) == "string" and D.przedmioty[z] ~= nil then z else false }
 		end
 	end
 	return w
@@ -244,6 +280,17 @@ function L.strojDoUstawienia(D, klasa, dane, napis)
 		return L.naNapis(L.zalozone(D, klasa, dane, nil))
 	end
 	local ids = L.zNapisu(napis) or {}
+	-- 5.12.2026: dawne id w stroju (zapis sprzed czystki) → zamiennik
+	local zmienione = false
+	for i, id in ids do
+		if D.przedmioty[id] == nil and D.czesci[id] == nil and D.zamienniki then
+			local z = D.zamienniki[id]
+			if type(z) == "string" and D.przedmioty[z] ~= nil then
+				ids[i] = z
+				zmienione = true
+			end
+		end
+	end
 	local zb = {}
 	for _, id in ids do
 		zb[id] = true
@@ -262,7 +309,7 @@ function L.strojDoUstawienia(D, klasa, dane, napis)
 			zle = true
 		end
 	end
-	if not zle then
+	if not zle and not zmienione then
 		return nil
 	end
 	local w = {}
@@ -434,7 +481,9 @@ function L.oferta(D, dane, klasa, poziom, zloto, zal)
 		local ulepszenie = if L.posiada(dane, id) then dane.przedmioty[id].poziom else 0
 		table.insert(w, { id = id, nazwa = P.nazwa, slot = P.slot, slotNazwa = D.sloty[P.slot], stopien = P.stopien,
 			nrStopnia = P.nrStopnia, cena = P.cena, poziom = P.poziom, stan = stan, brakuje = brakuje,
-			ulepszenie = ulepszenie, staty = L.tekstStatLista(D, L.statystyki(D, id, ulepszenie)) })
+			ulepszenie = ulepszenie, staty = L.tekstStatLista(D, L.statystyki(D, id, ulepszenie)),
+			-- 5.12.2026: rzadkość (Common / Rare / Epic / Legendary / Unique) — ramka LosRamka<Rzadkość> w oknach Pawła
+			rzadkosc = P.rzadkosc })
 	end
 	return w
 end
@@ -596,14 +645,14 @@ function L.widok(D, dane, klasa, zal, zloto, bohater)
 	-- dzisiejsza lista klasy (stopień startowy) + posiadane przedmioty kupione w sklepie; założone kupione na początku
 	local lista = {}
 	for _, id in D.klasy[klasa].wszystkie do
-		if D.przedmioty[id].nrStopnia == 0 or L.posiada(dane, id) then
+		if D.przedmioty[id].startowy or L.posiada(dane, id) then
 			table.insert(lista, id)
 		end
 	end
 	local wiersze = {}
 	local pierwsze = {}
 	for _, id in lista do
-		if D.przedmioty[id].nrStopnia > 0 and table.find(zal, id) ~= nil then
+		if not D.przedmioty[id].startowy and table.find(zal, id) ~= nil then
 			pierwsze[id] = true
 			table.insert(wiersze, L.wiersz(D, dane, klasa, id, zal, zloto))
 		end
@@ -707,6 +756,9 @@ function L.sprawdzPrzypadki(D)
 	end
 	for i, p in P.czyste do
 		sprawdz("czyste", i, p.wynik, L.czyste(D, arg(p.v)))
+	end
+	for i, p in P.zamiany or {} do
+		sprawdz("zamiany", i, p.wynik, L.zamiany(D, arg(p.v)))
 	end
 	for i, p in P.mod do
 		local zal = L.zalozone(D, p.klasa, p.dane, arg(p.napis))

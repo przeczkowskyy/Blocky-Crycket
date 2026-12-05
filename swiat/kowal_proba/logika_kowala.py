@@ -43,13 +43,22 @@ def czyste(D, dane):
     p = dane.get("przedmioty")
     if isinstance(p, dict):
         for pid, v in p.items():
-            if pid in D["przedmioty"] and isinstance(v, dict):
-                poz = v.get("poziom")
-                zap = v.get("zapas")
-                w["przedmioty"][pid] = {
-                    "poziom": int(poz) if _calkowita(poz, 0, D["ulepszenie"]["maks"]) else 0,
-                    "zapas": int(zap) if _calkowita(zap, 0, 999) else 0,
-                }
+            if not isinstance(pid, str) or not isinstance(v, dict):
+                continue
+            # 5.12.2026: dawny przedmiot (zapis sprzed czystki) → zamiennik; bez zamiennika odpada (zamiany → log)
+            cel = pid if pid in D["przedmioty"] else D.get("zamienniki", {}).get(pid)
+            if not isinstance(cel, str) or cel not in D["przedmioty"]:
+                continue
+            poz = v.get("poziom")
+            zap = v.get("zapas")
+            poz = int(poz) if _calkowita(poz, 0, D["ulepszenie"]["maks"]) else 0
+            zap = int(zap) if _calkowita(zap, 0, 999) else 0
+            if cel in w["przedmioty"]:
+                b = w["przedmioty"][cel]
+                b["poziom"] = max(b["poziom"], poz)
+                b["zapas"] = min(999, b["zapas"] + zap)
+            else:
+                w["przedmioty"][cel] = {"poziom": poz, "zapas": zap}
     for k in ("materialy", "bezLupu"):
         v = dane.get(k)
         w[k] = int(v) if _calkowita(v, 0, 999999) else 0
@@ -59,6 +68,18 @@ def czyste(D, dane):
             if nazwa in D["klasy"] and v is True:
                 w["klasy"][nazwa] = True
     return w
+
+
+def zamiany(D, dane):
+    """Stare albo nieznane id w zapisie gracza → [{stary, nowy: zamiennik | False}] po kolei (do logu serwera)."""
+    w = []
+    if not isinstance(dane, dict) or not isinstance(dane.get("przedmioty"), dict):
+        return w
+    for pid, v in dane["przedmioty"].items():
+        if isinstance(pid, str) and pid not in D["przedmioty"] and isinstance(v, dict):
+            z = D.get("zamienniki", {}).get(pid)
+            w.append({"stary": pid, "nowy": z if isinstance(z, str) and z in D["przedmioty"] else False})
+    return sorted(w, key=lambda x: x["stary"])
 
 
 def klasa_z(D, id_klasy):
@@ -173,6 +194,14 @@ def stroj_do_ustawienia(D, klasa, dane, napis):
     if napis is None:
         return na_napis(zalozone(D, klasa, dane, None))
     ids = z_napisu(napis) or []
+    # 5.12.2026: dawne id w stroju (zapis sprzed czystki) → zamiennik
+    zmienione = False
+    for i, pid in enumerate(ids):
+        if pid not in D["przedmioty"] and pid not in D["czesci"]:
+            z = D.get("zamienniki", {}).get(pid)
+            if isinstance(z, str) and z in D["przedmioty"]:
+                ids[i] = z
+                zmienione = True
     zb = set(ids)
     dobre, zle = [], False
     for pid in ids:
@@ -185,7 +214,7 @@ def stroj_do_ustawienia(D, klasa, dane, napis):
             dobre.append(pid)
         else:
             zle = True
-    if not zle:
+    if not zle and not zmienione:
         return None
     return na_napis([pid for pid in D["klasy"][klasa]["wszystkie"] if pid in set(dobre)])
 
@@ -340,7 +369,8 @@ def oferta(D, dane, klasa, poziom, zloto, zal):
         w.append({"id": pid, "nazwa": P["nazwa"], "slot": P["slot"], "slotNazwa": D["sloty"][P["slot"]],
                   "stopien": P["stopien"], "nrStopnia": P["nrStopnia"], "cena": P["cena"], "poziom": P["poziom"],
                   "stan": stan, "brakuje": brakuje, "ulepszenie": ulepszenie,
-                  "staty": tekst_stat_lista(D, statystyki(D, pid, ulepszenie))})
+                  "staty": tekst_stat_lista(D, statystyki(D, pid, ulepszenie)),
+                  "rzadkosc": P["rzadkosc"]})
     return w
 
 
@@ -477,10 +507,10 @@ def wiersz(D, dane, klasa, pid, zal, zloto):
 
 
 def lista_okna(D, dane, klasa):
-    """Przedmioty w oknie kowala: dzisiejsza lista klasy (stopień startowy, także nieposiadane — wypadają z walk)
+    """Przedmioty w oknie kowala: lista startowa klasy (P.startowy — Lv 1 Lasu, także nieposiadane — wypadają z walk)
     i posiadane przedmioty kupione w sklepie. Gracz, który nic nie kupił, widzi listę jak dawniej."""
     return [pid for pid in D["klasy"][klasa]["wszystkie"]
-            if D["przedmioty"][pid]["nrStopnia"] == 0 or posiada(dane, pid)]
+            if D["przedmioty"][pid].get("startowy") or posiada(dane, pid)]
 
 
 def widok(D, dane, klasa, zal, zloto, bohater):
@@ -489,7 +519,7 @@ def widok(D, dane, klasa, zal, zloto, bohater):
     nieposiadane ze stopnia startowego)."""
     T = D["teksty"]
     lista = lista_okna(D, dane, klasa)
-    kupione_zalozone = [pid for pid in lista if D["przedmioty"][pid]["nrStopnia"] > 0 and pid in zal]
+    kupione_zalozone = [pid for pid in lista if not D["przedmioty"][pid].get("startowy") and pid in zal]
     kol = (kupione_zalozone + [pid for pid in lista if posiada(dane, pid) and pid not in kupione_zalozone]
            + [pid for pid in lista if not posiada(dane, pid)])
     uwaga = ""

@@ -191,9 +191,19 @@ local function zaladuj(gracz)
 	end
 	local klasa = L.klasaZ(D, gracz:GetAttribute(S.atrybutKlasy))
 	local dane = L.czyste(D, v)
+	-- 5.12.2026 (czystka starych przedmiotów): dawne id z zapisu → zamiennik tej samej klasy i slotu albo pominięcie;
+	-- każda zmiana do logu serwera, a przepisany zapis od razu do profilu
+	local zamiany = L.zamiany(D, v)
+	for _, z in zamiany do
+		if z.nowy then
+			print(D.prefiks .. "zapis " .. gracz.Name .. ": dawny przedmiot " .. z.stary .. " → " .. z.nowy)
+		else
+			warn(D.prefiks .. "zapis " .. gracz.Name .. ": dawny przedmiot " .. z.stary .. " pominięty (brak odpowiednika)")
+		end
+	end
 	local st = { dane = dane, klasa = klasa, tokeny = {}, zajety = false }
 	local poPodstawowym, dodane = L.podstawowe(D, dane, klasa)
-	if v == nil or #dodane > 0 then
+	if v == nil or #dodane > 0 or #zamiany > 0 then
 		zapisz(gracz, st, poPodstawowym)
 	end
 	-- tokeny krainy: punkt wyjścia (bez losowania za to, co gracz już miał)

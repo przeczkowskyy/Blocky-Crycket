@@ -3,6 +3,15 @@ status: propozycja
 ---
 # Kowal na próbę — przedmioty z liczbami, łup, rozbiórka i ulepszanie (D-102, D-051)
 
+> **5.12.2026 — stare przedmioty zdjęte z gry.** Kowal zna już tylko przedmioty puli: bronie i tarcze krain
+> (`bronie_klas_sklep.json`, w tym legendy i Unique), zbroje Lasu i miecze Wojownika Lasu — 124 sztuki, każda z
+> rzadkością okna (`rzadkosc`: Common / Rare / Epic / Legendary / Unique; zbroje Lasu Common). Dawne przedmioty bohaterów
+> (`sklep_przedmioty.json`, `przedmioty.json`, stopnie D-106) nie trafiają do danych. Zestaw podstawowy klasy =
+> przedmioty puli Lv 1 z `ustawienia.json → podstawowe`; łup losuje z przedmiotów Common Lasu do Lv 1 (`start`).
+> Stary zapis: każde dawne id przechodzi na najbliższy aktualny przedmiot tej samej klasy i slotu (`D.zamienniki`,
+> poziom = wyższy z dwóch, zapas sumowany), bez odpowiednika — pominięte; serwer pisze to do konsoli i zapisuje profil
+> od nowa (test 5n). `katalog()` zostaje pusty tylko dla zgodności z danymi kuźni.
+
 > **30.11.2026 — kowal w nowej kuźni (sesja główna Karola i Pawła: „ciąg sklep–mag–kowal”).** Kuźnię z klocków stawia
 > teraz mapa bazaru (`swiat/miasteczko_bazar/budynki/kuznia.py`, rząd południowy naprzeciw sklepu maga). Ten pakiet
 > (`ustawienia.json → kuznia.model = "mapa"`) stawia tylko kowala za kowadłem mapy, punkt E i niewidzialne zaczepy efektów

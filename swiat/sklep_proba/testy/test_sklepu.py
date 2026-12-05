@@ -73,13 +73,22 @@ NOWE_W_PRZYMIERZALNI = os.path.isfile(_STOPIEN_LAS) and '"rycerz_las_zbroja"' in
 BRONIE_PULI = json.loads(czytaj(REPO, "swiat", "postacie", "bronie_klas_sklep.json"))["przedmioty"]
 # 29.11.2026 (D-182): 40 zbroi zestawów Lasu z puli Lv 1–10 (swiat/postacie/zestawy_sklep.json) — ten sam tor co bronie
 BRONIE_PULI = BRONIE_PULI + json.loads(czytaj(REPO, "swiat", "postacie", "zestawy_sklep.json"))["przedmioty"]
+# 2.12.2026 (D-207): zbroje Wojownika Lasu (pula_wojownika_sklep.json)
+BRONIE_PULI = BRONIE_PULI + json.loads(czytaj(REPO, "swiat", "postacie", "pula_wojownika_sklep.json"))["przedmioty"]
 
 
 def nowe(klasa, slot=None, nr=None):
-    return [i for i in DK["klasy"][klasa]["wszystkie"] if DK["przedmioty"][i]["nrStopnia"] > 0
-            and not DK["przedmioty"][i].get("pula")
-            and (slot is None or DK["przedmioty"][i]["slot"] == slot)
-            and (nr is None or DK["przedmioty"][i]["nrStopnia"] == nr)]
+    """5.12.2026 (czystka starych przedmiotów): dawnych przedmiotów stopni D-106 nie ma — „nowe” to przedmioty puli do
+    kupienia, po jednym na stopień i slot (najwyższy poziom zwykłej rzadkości), bez podstawowego zestawu; po kolei
+    stopniami i slotami."""
+    w = {}
+    for i in DK["klasy"][klasa]["wszystkie"]:
+        P = DK["przedmioty"][i]
+        if P["podstawowy"] or P["rzadkosc"] != "Common" or (slot is not None and P["slot"] != slot) \
+                or (nr is not None and P["nrStopnia"] != nr):
+            continue
+        w[(P["nrStopnia"], P["slot"])] = i      # „wszystkie” idą poziomem w górę — zostaje najwyższy
+    return list(w.values())
 
 
 # ------------------------------------------------------------------------------------------------ 1. dane
@@ -89,26 +98,24 @@ class TestDanych(unittest.TestCase):
         self.assertEqual(zle, [], "uruchom python -B swiat/sklep_proba/dane.py")
 
     def test_1b_spojnosc_z_katalogiem(self):
+        """5.12.2026: sklep sprzedaje tylko przedmioty puli na kota; dawny katalog (D-106, ludzcy bohaterowie) zostaje
+        w repo jako historia, a jego przedmioty są w kowalu tylko tabelą zamienników."""
         sprzedawane = [p for p in KATALOG["przedmioty"] if p["sprzedawany"]]
-        czesci = [p for p in KATALOG["przedmioty"] if not p["sprzedawany"]]
-        self.assertEqual((len(sprzedawane), len(czesci)), (72, 8))
-        self.assertEqual(len(BRONIE_PULI), 50)   # 10 broni + 40 zbroi puli
-        sprzedawane = sprzedawane + BRONIE_PULI
-        self.assertEqual(set(DK["przedmioty"]), {p["id"] for p in sprzedawane})
-        for p in sprzedawane:
+        self.assertEqual(len(sprzedawane), 72)
+        self.assertFalse({p["id"] for p in KATALOG["przedmioty"]} & set(DK["przedmioty"]), "dawne poza sklepem")
+        self.assertEqual(set(DK["zamienniki"]), {p["id"] for p in sprzedawane})
+        self.assertEqual(len(BRONIE_PULI), 124)   # 59 broni i tarcz, 40 zbroi Maga i Zwiadowcy, 25 zbroi Wojownika
+        self.assertEqual(set(DK["przedmioty"]), {p["id"] for p in BRONIE_PULI if p["sprzedawany"]})
+        for p in BRONIE_PULI:
             P = DK["przedmioty"][p["id"]]
             for pole_k, pole_d in (("cena", "cena"), ("poziom", "poziom"), ("stopien", "stopien"),
                                    ("nr_stopnia", "nrStopnia"), ("slot", "slot"), ("klasa", "klasa"),
-                                   ("nazwa", "nazwa"), ("baza", "baza"), ("krok", "krok"), ("waga", "waga"),
-                                   ("podstawowy", "podstawowy")):
+                                   ("nazwa", "nazwa"), ("baza", "baza"), ("krok", "krok"), ("waga", "waga")):
                 self.assertEqual(P[pole_d], p[pole_k], "%s.%s" % (p["id"], pole_k))
-        self.assertEqual(DK["czesci"], {p["id"]: p["czesc_od"] for p in czesci})
+        self.assertEqual(DK["czesci"], {})
         self.assertEqual([(s["id"], s["nr"], s["nazwa"]) for s in D["stopnie"]],
                          [(s["id"], s["nr"], s["nazwa"]) for s in KATALOG["stopnie"]])
         self.assertEqual([s["id"] for s in DK["stopnie"]], [s["id"] for s in D["stopnie"]])
-        for k, Kl in DK["klasy"].items():
-            bez_puli = [i for i in Kl["wszystkie"] if not DK["przedmioty"][i].get("pula")]
-            self.assertEqual(len(bez_puli), 4 * len(Kl["przedmioty"]), k)
 
     def test_1c_teksty_dla_gracza(self):
         zle = re.compile(r"(swiat/|D-\d|atrybut|Studio|pakiet|SklepProba|KowalProba|_|\bid\b)")
@@ -283,6 +290,8 @@ class TestKupnaNaAtrapie(unittest.TestCase):
                 pula = sorted((p for p in BRONIE_PULI if p["klasa"] == k and p["slot"] == slot), key=lambda p: p["poziom"])
                 self.assertEqual(len(pula), 4, (k, slot))
                 for p in pula:
+                    if p["id"] in dane["przedmioty"]:  # 5.12.2026: zbroja Lv 1 to podstawowy zestaw
+                        continue
                     przed = LK.mod(DK, k, dane, LK.zalozone(DK, k, dane, napis))
                     dane, napis, r = kup_na_atrapie(dane, k, 30, portfel, p["id"], napis)
                     self.assertTrue(r["ok"] and r["zalozony"], (p["id"], r))
@@ -306,6 +315,8 @@ class TestKupnaNaAtrapie(unittest.TestCase):
                            and p.get("pula") == "Lv 1-10"), key=lambda p: p["poziom"])
             self.assertEqual(len(pula), 5)
             for p in pula:
+                if p["id"] in dane["przedmioty"]:      # 5.12.2026: broń Lv 1 to podstawowy zestaw
+                    continue
                 przed = LK.mod(DK, k, dane, LK.zalozone(DK, k, dane, napis))
                 dane, napis, r = kup_na_atrapie(dane, k, 30, portfel, p["id"], napis)
                 self.assertTrue(r["ok"] and r["zalozony"], (p["id"], r))
@@ -313,9 +324,6 @@ class TestKupnaNaAtrapie(unittest.TestCase):
                 self.assertNotEqual(przed, po, "%s zmienia wpis Modyfikatory" % p["id"])
             zal = LK.zalozone(DK, k, dane, napis)
             self.assertIn(pula[-1]["id"], zal)
-            las = nowe(k, "Weapon", 1)[0]
-            dane, napis, r = kup_na_atrapie(dane, k, 30, portfel, las, napis)
-            self.assertTrue(r["ok"] and not r["zalozony"], (las, r))
             bagno = nowe(k, "Weapon", 2)[0]
             dane, napis, r = kup_na_atrapie(dane, k, 30, portfel, bagno, napis)
             self.assertTrue(r["ok"] and r["zalozony"], (bagno, r))
@@ -341,12 +349,13 @@ class TestKupnaNaAtrapie(unittest.TestCase):
             self.assertEqual(portfel.zloto, 10 ** 6 - suma)
             self.assertTrue(all(w[1:] == ("KowalProba", "zakup_przedmiotu") for w in portfel.wydatki))
             zal = LK.zalozone(DK, k, dane, napis)
-            self.assertEqual({DK["przedmioty"][i]["nrStopnia"] for i in zal}, {3}, "na końcu cały komplet Dżungli")
+            # 5.12.2026: broń z Dżungli, zbroje z Lasu (zbroje Bagna i Dżungli daje kuźnia Pawła, nie sklep)
+            self.assertEqual({DK["przedmioty"][i]["nrStopnia"] for i in zal if DK["przedmioty"][i]["slot"] == "Weapon"},
+                             {3}, "na końcu broń Dżungli")
             self.assertEqual(len(zal), len({DK["przedmioty"][i]["slot"] for i in zal}), "jeden przedmiot na slot")
-            # do kupienia zostają nieposiadane przedmioty startowe i bronie puli (te kupuje test_3p)
+            # do kupienia zostaje każdy nieposiadany przedmiot klasy
             self.assertEqual(LK.stac_na(DK, dane, k, 30, 10 ** 6),
-                             len([i for i in DK["klasy"][k]["przedmioty"] if i not in dane["przedmioty"]])
-                             + sum(1 for p in BRONIE_PULI if p["klasa"] == k))
+                             len([i for i in DK["klasy"][k]["wszystkie"] if i not in dane["przedmioty"]]))
 
     def test_3b_odmowy(self):
         dane, napis = self.start("wojownik")
@@ -355,7 +364,6 @@ class TestKupnaNaAtrapie(unittest.TestCase):
         przypadki = [
             ("nie_ma", 30, 10 ** 5, "nieznany_przedmiot", 0),
             (17, 30, 10 ** 5, "nieznany_przedmiot", 0),
-            (DK["czescCalosci"][nowe("wojownik", "Chest", 1)[0]], 30, 10 ** 5, "czesc_zbroi", 0),
             (nowe("mag")[0], 30, 10 ** 5, "inna_klasa", 0),
             (DK["klasy"]["wojownik"]["podstawowe"][0], 30, 10 ** 5, "masz", 0),
             (pid, P["poziom"] - 2, 10 ** 5, "za_niski_poziom", 2),
@@ -371,9 +379,10 @@ class TestKupnaNaAtrapie(unittest.TestCase):
     def test_3c_dwa_razy_i_regula_zakladania(self):
         dane, napis = self.start("wojownik")
         portfel = Portfel(10 ** 5)
-        bagno, las = nowe("wojownik", "Helmet", 2)[0], nowe("wojownik", "Helmet", 1)[0]
+        # 5.12.2026: sklep ma Bagno i Dżunglę tylko w broni i tarczach — reguła na broni (podstawowa broń Lv 1 w slocie)
+        bagno, las = nowe("wojownik", "Weapon", 2)[0], nowe("wojownik", "Weapon", 1)[0]
         dane, napis, r = kup_na_atrapie(dane, "wojownik", 30, portfel, bagno, napis)
-        self.assertTrue(r["ok"] and r["zalozony"], "pusty slot: zakłada się sam")
+        self.assertTrue(r["ok"] and r["zalozony"], "wyższy stopień: zakłada się sam")
         po = portfel.zloto
         dane, napis, r = kup_na_atrapie(dane, "wojownik", 30, portfel, bagno, napis)
         self.assertEqual((r["ok"], r["powod"], portfel.zloto), (False, "masz", po), "drugie kupno nie zabiera Złota")
@@ -383,14 +392,18 @@ class TestKupnaNaAtrapie(unittest.TestCase):
         self.assertIn(bagno, napis.split(","))
         napis = LK.stroj_z_przedmiotem(DK, napis, las)        # ręczne „Załóż”
         self.assertEqual([i for i in LK.zalozone(DK, "wojownik", dane, napis)
-                          if DK["przedmioty"][i]["slot"] == "Helmet"], [las])
-        # ten sam stopień zostaje dotychczasowy: startowy hełm z łupu nie zdejmuje kupionego leśnego
+                          if DK["przedmioty"][i]["slot"] == "Weapon"], [las])
+        # ten sam stopień, niższy poziom: startowy hełm z łupu (Lv 1) nie zdejmuje kupionego leśnego (Lv 10)
+        helm = nowe("wojownik", "Helmet", 1)[0]
+        dane, napis, r = kup_na_atrapie(dane, "wojownik", 30, portfel, helm, napis)
+        self.assertTrue(r["ok"] and r["zalozony"], r)
         start_helm = next(i for i in DK["klasy"]["wojownik"]["przedmioty"] if DK["przedmioty"][i]["slot"] == "Helmet")
         self.assertFalse(LK.czy_zalozyc(DK, LK.zalozone(DK, "wojownik", dane, napis), start_helm))
-        # zbroja: nowa wypiera starą razem z jej częścią
+        # zbroja: nowa wypiera starą w tym samym slocie
         zbroja = nowe("wojownik", "Chest", 1)[0]
-        n2 = LK.stroj_z_przedmiotem(DK, "rycerz_miecz,rycerz_zbroja,rycerz_nogawice,rycerz_tarcza", zbroja)
-        self.assertEqual(n2, "rycerz_miecz,rycerz_tarcza," + zbroja)
+        n2 = LK.stroj_z_przedmiotem(DK, "kot_rycerz_podworkowy_miecz,kot_rycerz_podworkowy_zbroja,tarcza_wieko_beczki",
+                                    zbroja)
+        self.assertEqual(n2, "kot_rycerz_podworkowy_miecz,tarcza_wieko_beczki," + zbroja)
 
     def test_3d_lup_tylko_ze_stopnia_startowego(self):
         for k in DK["klasy"]:
@@ -400,7 +413,7 @@ class TestKupnaNaAtrapie(unittest.TestCase):
                 _w, lup = LK.lup(DK, dane, k, "straznik", 0.0, i / 200.0)
                 ids.add(lup["id"])
             self.assertEqual(ids, set(DK["klasy"][k]["przedmioty"]), "łup = dzisiejsza lista klasy")
-            self.assertTrue(all(DK["przedmioty"][i]["nrStopnia"] == 0 for i in ids))
+            self.assertTrue(all(DK["przedmioty"][i]["startowy"] for i in ids))
             # okno kowala gracza, który nic nie kupił: tylko dzisiejsze przedmioty
             w = LK.widok(DK, dane, k, LK.zalozone(DK, k, dane, None), 0, "")
             self.assertEqual([x["id"] for x in w["wiersze"]],
@@ -503,20 +516,18 @@ class TestSerwerow(TK.SerweryOffline, unittest.TestCase):
         self.assertEqual([o for o in self.sw.ostrzezenia if "Proba" in o], [])
 
     def test_4c_zbroja_z_czescia_i_regula_zakladania(self):
+        """5.12.2026: zbroja puli wypiera podstawową; broń Bagna i leśna — reguła zakładania (części zbroi już nie ma)."""
         if not NOWE_W_PRZYMIERZALNI:
             self.skipTest("przymierzalnia nie zna jeszcze nowych przedmiotów")
         self.start(zloto=20000)
         zbroja = nowe("wojownik", "Chest", 1)[0]
-        czesc = DK["czescCalosci"][zbroja]
         r = self.prosba("kup", zbroja)
         self.assertTrue(r["ok"] and r["zalozony"], r)
         stroj = self.stroj_teraz()
         self.assertIn(zbroja, stroj)
-        self.assertIn(czesc, stroj, "część zbroi idzie razem ze zbroją")
-        self.assertNotIn("rycerz_zbroja", stroj, "wyższy stopień zastępuje startową zbroję")
-        self.assertNotIn("rycerz_nogawice", stroj)
+        self.assertNotIn("kot_rycerz_podworkowy_zbroja", stroj, "wyższy poziom zastępuje podstawową zbroję")
         # wyższy stopień najpierw, potem niższy: dotychczasowy zostaje, „Załóż” zmienia ręcznie
-        bagno, las = nowe("wojownik", "Helmet", 2)[0], nowe("wojownik", "Helmet", 1)[0]
+        bagno, las = nowe("wojownik", "Weapon", 2)[0], nowe("wojownik", "Weapon", 1)[0]
         self.assertTrue(self.prosba("kup", bagno)["zalozony"])
         r = self.prosba("kup", las)
         self.assertTrue(r["ok"], r)
@@ -526,13 +537,13 @@ class TestSerwerow(TK.SerweryOffline, unittest.TestCase):
         self.assertNotIn(las, self.stroj_teraz())
         stan = {o["id"]: o["stan"] for o in r["widok"]["oferta"]}
         self.assertEqual((stan[bagno], stan[las]), ("zalozone", "masz"))
-        m_bagno = self.mody()["pancerz"]
+        m_bagno = self.mody()["bron"]
         r = self.prosba("zaloz", las)
         self.assertTrue(r["ok"] and r["zalozony"], r)
         self.assertIn(las, self.stroj_teraz())
         self.assertNotIn(bagno, self.stroj_teraz())
-        self.assertEqual(self.mody()["pancerz"] - m_bagno, DK["przedmioty"][las]["baza"].get("pancerz", 0)
-                         - DK["przedmioty"][bagno]["baza"].get("pancerz", 0), "liczy się założony, nie każdy posiadany")
+        self.assertEqual(self.mody()["bron"] - m_bagno, DK["przedmioty"][las]["baza"].get("bron", 0)
+                         - DK["przedmioty"][bagno]["baza"].get("bron", 0), "liczy się założony, nie każdy posiadany")
         self.assertEqual([o for o in self.sw.ostrzezenia if "Proba" in o], [])
 
     def test_4d_odmowy(self):
@@ -540,7 +551,7 @@ class TestSerwerow(TK.SerweryOffline, unittest.TestCase):
         pid = nowe("wojownik", "Helmet", 1)[0]
         P = DK["przedmioty"][pid]
         zloto0, dane0 = self.atr("Gold"), self.posiadane()
-        for x, powod in (("nie_ma", "nieznany_przedmiot"), (DK["czescCalosci"][nowe("wojownik", "Chest", 1)[0]], "czesc_zbroi"),
+        for x, powod in (("nie_ma", "nieznany_przedmiot"), ("rycerz_bagno_helm", "nieznany_przedmiot"),
                          (nowe("mag")[0], "inna_klasa"), (DK["klasy"]["wojownik"]["podstawowe"][0], "masz")):
             r = self.prosba("kup", x)
             self.assertEqual((r["ok"], r["powod"]), (False, powod), x)
@@ -618,13 +629,13 @@ class TestSerwerow(TK.SerweryOffline, unittest.TestCase):
 
     def test_4h_bez_przymierzalni(self):
         self.start(stroje=False)
-        bagno, las = nowe("wojownik", "Helmet", 2)[0], nowe("wojownik", "Helmet", 1)[0]
+        bagno, las = nowe("wojownik", "Weapon", 2)[0], nowe("wojownik", "Weapon", 1)[0]
         self.assertTrue(self.prosba("kup", bagno)["zalozony"], "bez przymierzalni liczy się najwyższy stopień w slocie")
-        m = self.mody()["pancerz"]
+        m = self.mody()["bron"]
         r = self.prosba("kup", las)
         self.assertTrue(r["ok"])
         self.assertFalse(r["zalozony"])
-        self.assertEqual(self.mody()["pancerz"], m)
+        self.assertEqual(self.mody()["bron"], m)
         self.assertEqual(self.prosba("zaloz", las)["ok"], False)
 
 

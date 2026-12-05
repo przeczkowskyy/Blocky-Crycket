@@ -1,22 +1,29 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Generator danych kowala na próbę (swiat/kowal_proba) — z ustawienia.json, katalogu przedmiotów
-(swiat/postacie/przedmioty.json), wzoru postaci (tools/walka/wzorcowe.py, dane_walki.json), mapy bazaru
-(swiat/miasteczko_bazar: uklad.json, czesci.json, znaczniki.json) i modelu kowala (swiat/postacie/kowal.py).
+"""Generator danych kowala na próbę (swiat/kowal_proba) — z ustawienia.json, katalogów przedmiotów puli
+(swiat/postacie/bronie_klas_sklep.json, zestawy_sklep.json, pula_wojownika_sklep.json), wzoru postaci
+(tools/walka/wzorcowe.py, dane_walki.json), mapy bazaru (swiat/miasteczko_bazar: uklad.json, czesci.json, znaczniki.json)
+i modelu kowala (swiat/postacie/kowal.py).
 
     python -B swiat/kowal_proba/dane.py            # zapisuje zrodla/DaneKowala.luau, zrodla/RigKowal.luau, kuznia/czesci.json
     python -B swiat/kowal_proba/dane.py --sprawdz  # tylko sprawdza, czy pliki są aktualne (kod 1, gdy nie)
 
-Przedmioty: dzisiejsze 18 (stopień startowy) ma liczby w ustawienia.json; 54 nowe przedmioty do kupienia (D-106)
-oraz ceny, wymagane poziomy i stopnie wszystkich 72 pochodzą z katalogu sklepu swiat/postacie/sklep_przedmioty.json
-(tylko odczyt). Łup z walk losuje wyłącznie z listy startowej klasy (klasy[k].przedmioty); klasy[k].wszystkie to
-wszystkie przedmioty klasy po stopniach i slotach.
+Przedmioty (5.12.2026, Karol: „finalnie wyczyścić z gry stare bronie”): tylko przedmioty puli na kota — bronie i tarcze
+puli krain (Las, Bagno, Dżungla, legendy), zbroje zestawów Lasu Maga i Zwiadowcy, zbroje Wojownika Lasu. Dawny stopień
+startowy (18 przedmiotów ludzkich bohaterów z przedmioty.json) i przedmioty stopni D-106 (swiat/postacie/
+sklep_przedmioty.json) NIE trafiają już do gry — z katalogu sklepu zostają tylko nazwy i numery stopni, a jego dawne
+przedmioty służą wyłącznie do tabeli zamienników (`zamienniki`: stary id → najbliższy aktualny przedmiot tej samej
+klasy i slotu albo false), którą LogikaKowala.czyste przepisuje stare zapisy graczy.
+Podstawowy zestaw klasy (raz na klasę, za darmo) = ustawienia.podstawowe (przedmioty puli Lv 1); lista startowa klasy
+(łup z walk, okno kowala) = przedmioty puli Lasu do poziomu ustawienia.start.poziom_maks; klasy[k].wszystkie = wszystkie
+przedmioty klasy po stopniach i slotach. Rzadkość przedmiotu (ramka w oknach Pawła) = pole „rzadkosc” katalogu
+(zwykly/rzadki/epicki/legendary/unique → Common/Rare/Epic/Legendary/Unique; brak = Common).
 
-Co sprawdza (błąd = BladDanych, nic nie jest zapisywane): każdy CAŁY przedmiot bohatera z katalogu (zestawy rycerz,
-kot_mag, zwiadowca; bez części zbroi „czesc_od”) ma wpis w ustawieniach i odwrotnie; slot i klasa z katalogu; każda klasa
-ma podstawowy zestaw z bronią i zbroją (Wojownik — także z tarczą, bo blok tarczy ze wzoru należy do tarczy); znane
-statystyki i liczby; koszty ulepszeń rosną; kuźnia stoi w wolnym miejscu bazaru (obrys bez cudzych części od bruku do
-wysokości dachu, poza środkowym pasem uliczki, punkt E dalej niż `odstep_e` od cudzych punktów E).
+Co sprawdza (błąd = BladDanych, nic nie jest zapisywane): podstawowy zestaw każdej klasy z bronią i zbroją (Wojownik —
+także z tarczą, bo blok tarczy ze wzoru należy do tarczy); znane statystyki i liczby; koszty ulepszeń rosną; żaden
+dawny przedmiot nie wraca do danych; zamiennik ma tę samą klasę i slot; kuźnia stoi w wolnym miejscu bazaru (obrys bez
+cudzych części od bruku do wysokości dachu, poza środkowym pasem uliczki, punkt E dalej niż `odstep_e` od cudzych
+punktów E).
 """
 import collections
 import hashlib
@@ -40,7 +47,6 @@ ZRODLA = os.path.join(TU, "zrodla")
 PLIK_DANYCH = "DaneKowala.luau"
 PLIK_RIGU = "RigKowal.luau"
 PLIK_KUZNI = os.path.join(TU, "kuznia", "czesci.json")
-KATALOG = os.path.join(REPO, "swiat", "postacie", "przedmioty.json")
 KATALOG_SKLEPU = os.path.join(REPO, "swiat", "postacie", "sklep_przedmioty.json")
 # 27.11.2026 (UI broni, D-167): bronie Maga i Zwiadowcy z puli Lv 1–10 — drugi katalog w tym samym formacie, doklejany
 # do przedmiotów katalogu sklepu (swiat/postacie/bronie_klas_sklep.py; liczby robocze); kilka broni w jednym stopniu
@@ -53,8 +59,11 @@ KATALOG_ZESTAWOW = os.path.join(REPO, "swiat", "postacie", "zestawy_sklep.json")
 KATALOG_ZBROI_WOJOWNIKA = os.path.join(REPO, "swiat", "postacie", "pula_wojownika_sklep.json")
 STOPIEN_STARTOWY = "start"
 BAZAR = os.path.join(REPO, "swiat", "miasteczko_bazar")
-ZESTAWY_BOHATEROW = ("rycerz", "zwiadowca", "kot_mag")
 KOLEJNOSC_SLOTOW = ["Weapon", "OffHand", "Chest", "Helmet", "Gloves", "Boots", "Belt"]
+# rzadkość z katalogu → nazwa ramki w oknach Pawła (Shared.SkillTreeIcons: LosRamka<Rzadkość>, D-195)
+RZADKOSC_OKNA = {None: "Common", "": "Common", "zwykly": "Common", "common": "Common", "rzadki": "Rare",
+                 "rare": "Rare", "epicki": "Epic", "epic": "Epic", "legendary": "Legendary",
+                 "legendarny": "Legendary", "unique": "Unique"}
 
 
 class BladDanych(Exception):
@@ -66,19 +75,14 @@ def ustawienia():
         return json.load(f)
 
 
-def katalog():
-    with open(KATALOG, encoding="utf-8") as f:
-        return json.load(f)
-
-
 def katalog_sklepu():
-    """Katalog sklepu + bronie puli (KATALOG_BRONI, wpisy z polem „pula”) na końcu listy przedmiotów."""
+    """Stopnie z katalogu sklepu (nazwy i numery) + przedmioty puli (KATALOG_BRONI, KATALOG_ZESTAWOW,
+    KATALOG_ZBROI_WOJOWNIKA). Dawne przedmioty katalogu sklepu (D-106 i stopień startowy) są w KS["dawne"]."""
     with open(KATALOG_SKLEPU, encoding="utf-8") as f:
         KS = json.load(f)
-    if os.path.isfile(KATALOG_BRONI):
-        with open(KATALOG_BRONI, encoding="utf-8") as f:
-            KS["przedmioty"] = list(KS["przedmioty"]) + list(json.load(f)["przedmioty"])
-    for katalog_puli in (KATALOG_ZESTAWOW, KATALOG_ZBROI_WOJOWNIKA):
+    KS["dawne"] = list(KS["przedmioty"])
+    KS["przedmioty"] = []
+    for katalog_puli in (KATALOG_BRONI, KATALOG_ZESTAWOW, KATALOG_ZBROI_WOJOWNIKA):
         if os.path.isfile(katalog_puli):
             with open(katalog_puli, encoding="utf-8") as f:
                 KS["przedmioty"] = list(KS["przedmioty"]) + list(json.load(f)["przedmioty"])
@@ -127,28 +131,33 @@ def _wpis(G, staty, pid, nazwa, slot, klasa, u, sklep):
             "krok": {k: u["krok"][k] for k in staty if k in u["krok"]},
             "koszt": {"zloto": zl, "materialy": mat},
             "cena": sklep["cena"], "poziom": sklep["poziom"], "stopien": sklep["stopien"],
-            "nrStopnia": sklep["nr_stopnia"], **({"pula": sklep["pula"]} if sklep.get("pula") else {})}
+            "nrStopnia": sklep["nr_stopnia"], "rzadkosc": rzadkosc_okna(pid, sklep.get("rzadkosc")),
+            **({"pula": sklep["pula"]} if sklep.get("pula") else {})}
 
 
-def przedmioty(U, K, KS):
-    """Całe przedmioty bohaterów z katalogu + liczby z ustawień (dzisiejsze 18, stopień startowy) i nowe przedmioty
-    do kupienia z katalogu sklepu KS (54: stopnie las, bagno, dzungla) → (przedmioty, części zbroi, klasy).
-    Ceny, wymagane poziomy i stopnie WSZYSTKICH wpisów pochodzą z katalogu sklepu."""
+def rzadkosc_okna(pid, r):
+    if r not in RZADKOSC_OKNA:
+        raise BladDanych("przedmiot %s: nieznana rzadkość %r" % (pid, r))
+    return RZADKOSC_OKNA[r]
+
+
+def katalog():
+    """Zgodność z kuźnią Pawła (swiat/kuznia/dane.py woła DK.przedmioty(UK, DK.katalog(), DK.katalog_sklepu())):
+    dawny katalog bohaterów nie trafia już do gry — zwraca pusty."""
+    return {"przedmioty": []}
+
+
+def przedmioty(U, KS, KS_nowy=None):
+    """Wołane też w dawnej postaci przedmioty(U, katalog, KS) — wtedy liczy się trzeci argument.
+    Przedmioty puli z katalogów KS (bronie i tarcze krain, zbroje Lasu) → (przedmioty, części zbroi, klasy).
+    Ceny, wymagane poziomy, stopnie, statystyki i rzadkość pochodzą z katalogów; podstawowy zestaw klasy
+    z ustawienia.podstawowe, lista startowa (łup, okno kowala) — przedmioty stopnia leśnego do ustawienia.start."""
+    if KS_nowy is not None:
+        KS = KS_nowy
     sloty = U["sloty"]
     staty = [s[0] for s in U["statystyki"]]
     tarcze = klasy_z_tarcza()
     klasy = list(U["nazwy_klas"])
-    kat = [p for p in K["przedmioty"] if p["zestaw"] in ZESTAWY_BOHATEROW]
-    calosci = [p for p in kat if not p.get("czesc_od")]
-    czesci = {p["id"]: p["czesc_od"] for p in kat if p.get("czesc_od")}
-    ids_kat = {p["id"] for p in calosci}
-    ids_ust = set(U["przedmioty"])
-    if ids_kat != ids_ust:
-        raise BladDanych("ustawienia.przedmioty ≠ katalog: brak %s, nadmiar %s" % (sorted(ids_kat - ids_ust),
-                                                                                 sorted(ids_ust - ids_kat)))
-    for c, cal in czesci.items():
-        if cal not in ids_kat:
-            raise BladDanych("część %s: całość %s spoza katalogu" % (c, cal))
     G = U["ulepszenie"]
     maks = G["maks"]
     if len(G["zloto"]) != maks or len(G["materialy"]) != maks:
@@ -160,87 +169,94 @@ def przedmioty(U, K, KS):
     sklep = {p["id"]: p for p in KS["przedmioty"]}
     if len(sklep) != len(KS["przedmioty"]):
         raise BladDanych("katalog sklepu: powtórzone id")
+    dawne = {p["id"] for p in KS["dawne"]}
+    if dawne & set(sklep):
+        raise BladDanych("dawny przedmiot w katalogu puli: %s" % sorted(dawne & set(sklep)))
     nr_stopni = {s["id"]: s["nr"] for s in KS["stopnie"]}
-    if nr_stopni.get(STOPIEN_STARTOWY) != 0:
-        raise BladDanych("katalog sklepu: stopień startowy ma mieć numer 0")
+    podst = U["podstawowe"]
+    wszystkie_podst = {i for k in klasy for i in podst.get(k, [])}
 
-    def pola_sklepu(pid):
-        s = sklep.get(pid)
-        if s is None or not s.get("sprzedawany"):
-            raise BladDanych("przedmiot %s: brak sprzedawanego wpisu w katalogu sklepu" % pid)
-        if nr_stopni.get(s["stopien"]) != s["nr_stopnia"]:
-            raise BladDanych("przedmiot %s: stopień %s ≠ numer %s" % (pid, s["stopien"], s["nr_stopnia"]))
-        for pole in ("cena", "poziom"):
-            v = s[pole]
-            if isinstance(v, bool) or not isinstance(v, int) or v < (1 if pole == "poziom" else 0):
-                raise BladDanych("przedmiot %s: %s w katalogu sklepu = %r" % (pid, pole, v))
-        return s
-
-    wynik = {}
-    for p in calosci:
-        u = U["przedmioty"][p["id"]]
-        klasa = (p.get("klasy") or [None])[0]
-        if klasa not in klasy or len(p.get("klasy") or []) != 1:
-            raise BladDanych("przedmiot %s: jedna klasa z %s" % (p["id"], klasy))
-        if p["slot"] not in sloty:
-            raise BladDanych("przedmiot %s: slot %s spoza ustawienia.sloty" % (p["id"], p["slot"]))
-        _sprawdz_liczby(p["id"], u, klasa, p["slot"], staty, tarcze)
-        s = pola_sklepu(p["id"])
-        # dzisiejszy przedmiot: liczby zostają z ustawień kowala; katalog sklepu ma mówić to samo
-        if s["stopien"] != STOPIEN_STARTOWY or s["klasa"] != klasa or s["slot"] != p["slot"] or any(
-                s[pole] != u[pole] for pole in ("podstawowy", "waga", "baza", "krok")):
-            raise BladDanych("przedmiot %s: katalog sklepu ≠ ustawienia kowala (stopień, klasa, slot albo liczby)"
-                             % p["id"])
-        if bool(u["podstawowy"]) != (s["cena"] == 0):
-            raise BladDanych("przedmiot %s: cena 0 tylko dla zestawu podstawowego" % p["id"])
-        wynik[p["id"]] = _wpis(G, staty, p["id"], p["nazwa"], p["slot"], klasa, u, s)
-    # nowe przedmioty do kupienia: cały wpis z katalogu sklepu (bez ręcznego przepisywania do ustawień)
+    wynik, czesci = {}, {}
     for s in KS["przedmioty"]:
         pid = s["id"]
-        if pid in wynik or pid in czesci:
-            continue
         if not s.get("sprzedawany"):
             cal = s.get("czesc_od")
             if cal not in sklep or not sklep[cal].get("sprzedawany"):
                 raise BladDanych("część %s: całość %s spoza katalogu sklepu" % (pid, cal))
             czesci[pid] = cal
             continue
-        if s["stopien"] == STOPIEN_STARTOWY:
-            raise BladDanych("przedmiot %s: stopień startowy spoza ustawień kowala" % pid)
         klasa = s["klasa"]
         if klasa not in klasy or s["slot"] not in sloty:
             raise BladDanych("przedmiot %s: klasa %s albo slot %s spoza ustawień" % (pid, klasa, s["slot"]))
-        if s.get("podstawowy") or s["cena"] < 1:
-            raise BladDanych("przedmiot %s: nowy przedmiot nie należy do zestawu podstawowego i ma cenę" % pid)
-        pola_sklepu(pid)
+        if nr_stopni.get(s["stopien"]) != s["nr_stopnia"]:
+            raise BladDanych("przedmiot %s: stopień %s ≠ numer %s" % (pid, s["stopien"], s["nr_stopnia"]))
+        for pole in ("cena", "poziom"):
+            v = s[pole]
+            if isinstance(v, bool) or not isinstance(v, int) or v < 1:
+                raise BladDanych("przedmiot %s: %s w katalogu = %r" % (pid, pole, v))
         _sprawdz_liczby(pid, s, klasa, s["slot"], staty, tarcze)
-        wynik[pid] = _wpis(G, staty, pid, s["nazwa"], s["slot"], klasa, s, s)
+        u = dict(s, podstawowy=pid in wszystkie_podst)
+        wynik[pid] = _wpis(G, staty, pid, s["nazwa"], s["slot"], klasa, u, s)
     for cz, cal in czesci.items():
         if cal not in wynik or wynik[cal]["slot"] != "Chest":
             raise BladDanych("część %s: całość %s nie jest zbroją z danych" % (cz, cal))
+    start = U["start"]
     kl = {}
     for k in klasy:
-        # w stopniu i slocie według wymaganego poziomu (kilka broni puli w jednym stopniu — wyżej = później)
+        # w stopniu i slocie według wymaganego poziomu (kilka przedmiotów puli w jednym stopniu — wyżej = później)
         wszystkie = sorted((i for i, P in wynik.items() if P["klasa"] == k),
                            key=lambda i: (wynik[i]["nrStopnia"], KOLEJNOSC_SLOTOW.index(wynik[i]["slot"]),
                                           wynik[i]["poziom"], i))
-        # „przedmioty” = dzisiejsza lista klasy (stopień startowy): z niej losuje łup i ona ustawia okno kowala
-        ids = [i for i in wszystkie if wynik[i]["nrStopnia"] == 0]
-        # jeden przedmiot stopnia na slot — poza bronią puli (D-142: pule według poziomu, nie stopnia)
-        para = [(wynik[i]["nrStopnia"], wynik[i]["slot"]) for i in wszystkie if not wynik[i].get("pula")]
-        if len(set(para)) != len(para):
-            raise BladDanych("klasa %s: dwa przedmioty jednego stopnia w jednym slocie" % k)
-        sloty_kl = [wynik[i]["slot"] for i in ids]
-        if len(set(sloty_kl)) != len(sloty_kl):
-            raise BladDanych("klasa %s: dwa przedmioty w jednym slocie — logika zakłada jeden na slot" % k)
-        podst = [i for i in ids if wynik[i]["podstawowy"]]
-        sl = {wynik[i]["slot"] for i in podst}
-        if not {"Weapon", "Chest"} <= sl:
-            raise BladDanych("klasa %s: podstawowy zestaw bez broni albo zbroi" % k)
+        # lista startowa: przedmioty stopnia leśnego do poziomu start.poziom_maks — z niej losuje łup i ona ustawia
+        # okno kowala (dawniej stopień startowy ludzkich bohaterów)
+        ids = [i for i in wszystkie if wynik[i]["stopien"] == start["stopien"] and wynik[i]["poziom"] <= start["poziom_maks"]
+               and wynik[i]["rzadkosc"] == "Common"]
+        if not ids:
+            raise BladDanych("klasa %s: pusta lista startowa (łup)" % k)
+        lista_podst = list(podst.get(k) or [])
+        for i in lista_podst:
+            if i not in wynik or wynik[i]["klasa"] != k:
+                raise BladDanych("podstawowe.%s: %s spoza przedmiotów klasy" % (k, i))
+        sl = [wynik[i]["slot"] for i in lista_podst]
+        if len(set(sl)) != len(sl) or not {"Weapon", "Chest"} <= set(sl):
+            raise BladDanych("klasa %s: podstawowy zestaw — po jednym przedmiocie na slot, z bronią i zbroją" % k)
         if tarcze.get(k) and "OffHand" not in sl:
             raise BladDanych("klasa %s: podstawowy zestaw bez tarczy (blok tarczy ze wzoru należy do tarczy)" % k)
-        kl[k] = {"przedmioty": ids, "podstawowe": podst, "tarcza": bool(tarcze.get(k)), "wszystkie": wszystkie}
+        for i in wszystkie:
+            wynik[i]["startowy"] = i in ids
+        kl[k] = {"przedmioty": ids, "podstawowe": [i for i in wszystkie if i in lista_podst],
+                 "tarcza": bool(tarcze.get(k)), "wszystkie": wszystkie}
+    for k in podst:
+        if k not in klasy and not k.startswith("_"):
+            raise BladDanych("podstawowe: nieznana klasa %s" % k)
     return wynik, czesci, kl
+
+
+def zamienniki(P, KS):
+    """Dawne przedmioty (katalog sklepu D-106 i stopień startowy) → najbliższy aktualny przedmiot tej samej klasy
+    i slotu: zwykły (Common), o największym wymaganym poziomie nie wyższym niż dawny (gdy takiego nie ma — o
+    najniższym); false = brak odpowiednika (np. druga ręka Zwiadowcy) — serwer pomija go z wpisem w logu."""
+    w = {}
+    for s in KS["dawne"]:
+        if not s.get("sprzedawany"):
+            continue
+        kand = [i for i, X in P.items() if X["klasa"] == s["klasa"] and X["slot"] == s["slot"]
+                and X["rzadkosc"] == "Common"]
+        if not kand:
+            w[s["id"]] = False
+            continue
+        nizej = [i for i in kand if P[i]["poziom"] <= s["poziom"]]
+        if nizej:
+            w[s["id"]] = max(nizej, key=lambda i: (P[i]["poziom"], P[i]["nrStopnia"], i))
+        else:
+            w[s["id"]] = min(kand, key=lambda i: (P[i]["poziom"], P[i]["nrStopnia"], i))
+    for stary, nowy in w.items():
+        if stary in P:
+            raise BladDanych("dawny przedmiot %s wraca do danych" % stary)
+        if nowy and (P[nowy]["klasa"], P[nowy]["slot"]) != next((s["klasa"], s["slot"]) for s in KS["dawne"]
+                                                                if s["id"] == stary):
+            raise BladDanych("zamiennik %s → %s: inna klasa albo slot" % (stary, nowy))
+    return w
 
 
 # ------------------------------------------------------------------------------------------------ kuźnia w bazarze
@@ -401,9 +417,8 @@ def rig_kowala(U):
 # ------------------------------------------------------------------------------------------------ dane całe
 def podstawa():
     U = ustawienia()
-    K = katalog()
     KS = katalog_sklepu()
-    P, czesci, klasy = przedmioty(U, K, KS)
+    P, czesci, klasy = przedmioty(U, KS)
     s, kz, e, kowal, x0z0 = scena_kuzni(U)
     miejsce = sprawdz_miejsce(U, kz, e, x0z0, s)
     from kuznia import PODLOGA
@@ -432,6 +447,8 @@ def podstawa():
         "przedmioty": P,
         "czesci": czesci,
         "czescCalosci": {cal: cz for cz, cal in czesci.items()},
+        # 5.12.2026: stare id z zapisów graczy (dawne przedmioty) → aktualny przedmiot albo false (LogikaKowala.czyste)
+        "zamienniki": zamienniki(P, KS),
         "stopnie": [{"id": s["id"], "nr": s["nr"], "nazwa": s["nazwa"]} for s in KS["stopnie"]],
         "sklep": {"sygnal": U["sklep"]["sygnal"], "celWydatku": U["sklep"]["cel_wydatku"],
                   "atrybutPoziomu": U["sklep"]["atrybut_poziomu"], "atrybutStacNa": U["sklep"]["atrybut_stac_na"]},
@@ -462,12 +479,18 @@ def copy_dane(dane):
 
 def przypadki(D):
     """Wejścia i wyniki liczone lustrem (logika_kowala.py) — Luau sprawdza je w Studio (LogikaKowala.sprawdzPrzypadki)."""
-    P = {"czyste": [], "mod": [], "koszt": [], "rozbierz": [], "plan": [], "lup": [], "stroj": [], "ranga": [],
-         "widok": [], "opis": [], "odmiana": [], "mozna": [], "kup": [], "oferta": [], "zaloz": []}
+    P = {"czyste": [], "zamiany": [], "mod": [], "koszt": [], "rozbierz": [], "plan": [], "lup": [], "stroj": [],
+         "ranga": [], "widok": [], "opis": [], "odmiana": [], "mozna": [], "kup": [], "oferta": [], "zaloz": []}
+    # 5.12.2026: dawne id (rycerz_miecz, kot_mag_kostur, zwiadowca_luk bez zamiennika) w zapisach graczy
     for v in (None, "zle", {"przedmioty": {"rycerz_miecz": {"poziom": 3, "zapas": 1}, "nieznany": {"poziom": 1}},
                             "materialy": 7.5, "bezLupu": 2, "klasy": {"wojownik": True, "obcy": True}},
-              {"przedmioty": {"kot_mag_kostur": {"poziom": 99, "zapas": -1}}, "materialy": -3}):
+              {"przedmioty": {"kot_mag_kostur": {"poziom": 99, "zapas": -1}}, "materialy": -3},
+              {"przedmioty": {"rycerz_miecz": {"poziom": 2, "zapas": 3}, "kot_rycerz_podworkowy_miecz": {"poziom": 4,
+                              "zapas": 1}, "rycerz_las_miecz": {"poziom": 1, "zapas": 0}, "zwiadowca_luk": {"poziom": 5},
+                              "rycerz_bagno_zbroja": {"poziom": 6, "zapas": 2}}, "materialy": 12,
+               "klasy": {"wojownik": True}}):
         P["czyste"].append({"v": _nil(v), "wynik": LK.czyste(D, v)})
+        P["zamiany"].append({"v": _nil(v), "wynik": LK.zamiany(D, v)})
     for k in D["klasy"]:
         pusta = LK.nowe(D)
         dane, _ = LK.podstawowe(D, pusta, k)
@@ -495,7 +518,9 @@ def przypadki(D):
         P["lup"].append({"klasa": k, "dane": ochr, "ranga": "zwykly", "l1": 0.99, "l2": 0.5, "wynik": w, "lup": _nil(wyn)})
         ids = D["klasy"][k]["przedmioty"]
         czesc = next((c for c, cal in D["czesci"].items() if D["przedmioty"][cal]["klasa"] == k), None)
-        for napis in (None, "", ",".join(ids), ids[0] + "," + ids[-1], ",".join(ids + ([czesc] if czesc else []))):
+        stare = [x for x, z in D["zamienniki"].items() if z and D["przedmioty"][z]["klasa"] == k][:3]
+        for napis in (None, "", ",".join(ids), ids[0] + "," + ids[-1], ",".join(ids + ([czesc] if czesc else [])),
+                      ",".join(stare), ",".join(stare + [ids[0], "nieznany"])):
             P["stroj"].append({"klasa": k, "dane": dane, "napis": _nil(napis),
                                "wynik": _nil(LK.stroj_do_ustawienia(D, k, dane, napis))})
         for zl in (0, 149, 150, 10000):

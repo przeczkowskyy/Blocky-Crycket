@@ -59,26 +59,14 @@
  ],
  "sloty": {"Helmet": "Helmet", "Chest": "Chest armor", "Gloves": "Gloves", "Boots": "Boots", "Belt": "Belt", "Weapon": "Weapon",
            "OffHand": "Off-hand"},
- "przedmioty": {
-  "rycerz_miecz":       {"podstawowy": true,  "waga": 1, "baza": {}, "krok": {"bron": 1}},
-  "rycerz_zbroja":      {"podstawowy": true,  "waga": 1, "baza": {}, "krok": {"pancerz": 3}},
-  "rycerz_tarcza":      {"podstawowy": true,  "waga": 1, "baza": {}, "krok": {"tarcza": 0.01}},
-  "rycerz_helm":        {"podstawowy": false, "waga": 1, "baza": {"pancerz": 2, "Constitution": 1}, "krok": {"Constitution": 1}},
-  "rycerz_rekawice":    {"podstawowy": false, "waga": 1, "baza": {"Strength": 2}, "krok": {"Strength": 1}},
-  "rycerz_buty":        {"podstawowy": false, "waga": 1, "baza": {"Dexterity": 2}, "krok": {"Dexterity": 1}},
-  "rycerz_pas":         {"podstawowy": false, "waga": 1, "baza": {"Constitution": 1}, "krok": {"Constitution": 1}},
-  "zwiadowca_sztylet":  {"podstawowy": true,  "waga": 1, "baza": {}, "krok": {"bron": 1}},
-  "zwiadowca_kurtka":   {"podstawowy": true,  "waga": 1, "baza": {}, "krok": {"pancerz": 3}},
-  "zwiadowca_luk":      {"podstawowy": false, "waga": 1, "baza": {"Luck": 2}, "krok": {"bron": 1}},
-  "zwiadowca_kaptur":   {"podstawowy": false, "waga": 1, "baza": {"pancerz": 2, "Dexterity": 1}, "krok": {"Luck": 1}},
-  "zwiadowca_rekawice": {"podstawowy": false, "waga": 1, "baza": {"Strength": 1}, "krok": {"Strength": 1}},
-  "zwiadowca_buty":     {"podstawowy": false, "waga": 1, "baza": {"Dexterity": 2}, "krok": {"Dexterity": 1}},
-  "zwiadowca_pas":      {"podstawowy": false, "waga": 1, "baza": {"Constitution": 1}, "krok": {"Constitution": 1}},
-  "kot_mag_kostur":     {"podstawowy": true,  "waga": 1.75, "baza": {}, "krok": {"bron": 1, "Intelligence": 1}},
-  "kot_mag_szata":      {"podstawowy": true,  "waga": 1.75, "baza": {}, "krok": {"pancerz": 3, "Constitution": 1}},
-  "kot_mag_kapelusz":   {"podstawowy": false, "waga": 1.75, "baza": {"Constitution": 2, "Intelligence": 2}, "krok": {"Constitution": 1, "Intelligence": 1}},
-  "kot_mag_pas":        {"podstawowy": false, "waga": 1.75, "baza": {"Constitution": 2, "Strength": 1}, "krok": {"Constitution": 1, "Strength": 1}}
+ "_przedmioty": "5.12.2026 (Karol: „finalnie wyczyścić z gry stare bronie”): dawny stopień startowy ludzkich bohaterów (18 przedmiotów z liczbami w tym pliku) i przedmioty stopni D-106 nie trafiają już do gry; zapisane w profilach zamienia dane.py (tabela zamienników) na najbliższy aktualny przedmiot tej samej klasy i slotu.",
+ "podstawowe": {
+  "_opis": "Podstawowy zestaw klasy (raz na klasę, za darmo, przy pierwszym wyborze klasy): przedmioty puli Lv 1 na kota — broń i zbroja, u Wojownika także tarcza (blok tarczy ze wzoru należy do tarczy). Liczby i ceny z katalogów puli.",
+  "wojownik": ["kot_rycerz_podworkowy_miecz", "tarcza_wieko_beczki", "kot_rycerz_podworkowy_zbroja"],
+  "zwiadowca": ["zwiad_proca_z_galezi", "zwiad_kurtka_z_kory"],
+  "mag": ["mag_rozdzka_z_patyka", "mag_szlafrok_w_gwiazdki"]
  },
+ "start": {"_opis": "Lista startowa klasy (łup z walk, okno kowala): zwykłe przedmioty stopnia leśnego do tego poziomu (dawniej stopień startowy).", "stopien": "las", "poziom_maks": 1},
  "kuznia": {
   "opis": "30.11.2026 (sesja główna Karola i Pawła: kowal dostaje własny budynek w ciągu sklep–mag–kowal, bo stał za blisko bramy): kuźnię z klocków stawia MAPA BAZARU (swiat/miasteczko_bazar/budynki/kuznia.py, rząd południowy naprzeciw sklepu maga, grupa Kuznia) — model = \"mapa\". Ten pakiet stawia już tylko kowala (za kowadłem mapy, przodem do uliczki), punkt E i niewidzialne zaczepy efektów (żar, sztaba, napis szyldu) w miejscach części mapy o tych nazwach. Dawne stanowisko przy Bramie Leśnej (srodek_bazar 55,5; 8,75, własna kuźnia 9 × 8,5) usunięte. Środek = układ kowala: srodek_bazar to punkt (0,3; 0,65) układu modułu kuźni mapy, ry jak kuźnia (180), więc kowal (0,3; −1,05) stoi w KOWAL modułu, a kowadło 2,5 st przed nim. dane.py sprawdza odstęp punktu E od innych E i zakres kuźni z czesci.json bazaru (grupa Kuznia). 1.12.2026 (próba K04 z 30.11: kamera oparta o słup frontu, punkt E nisko przy nogach poza ekranem, E nie działało): punkt E na osi kuźni tuż przed kowadłem (0,55 st przed jego licem) i wyżej (wysokosc_e nad podłogą: nad blatem kowadła, na wysokości głowy kota), zasięg 6 — E widać z uliczki, z progu i ze środka, od frontu i z boku. 3.12.2026 (rozmowa Karola i Pawła z przewodnikiem 2.12: „kuźnia ma stanąć dokładnie tam, gdzie był sklep z bronią (sklepu już nie ma)”): kuźnia mapy stoi w miejscu i bryle dawnej zbrojowni (rząd północny, 20 × 20 st, ry −3 jak budynek); srodek_bazar = budynek (50,4; −31) + obrót o ry punktu (0,2; 0,65) modułu kuźni, więc kowal (0,3; −1,05) stoi w KOWAL modułu (0,5; −0,4), a kowadło 2,5 st przed nim. Zbrojmistrza i jego punktu E nie ma — odstęp E sprawdzany od sklepu maga (sąsiad z zachodu).",
   "wysokosc_e": 3.4,

@@ -95,32 +95,31 @@ class TestDanych(unittest.TestCase):
                       and D["przedmioty"][i]["nrStopnia"] == 1]
             poz = [D["przedmioty"][i]["poziom"] for i in bronie]
             self.assertEqual(poz, sorted(poz), k)
-            self.assertEqual(len(bronie), 6, k)   # 5 z puli + broń stopnia leśnego
-            # 3.12.2026: stopień bagienny — 4 bronie setów (Lv 11/13/15/18) + dawna broń stopnia (Lv 15), według poziomu
+            self.assertEqual(len(bronie), 5, k)   # 5 z puli (5.12.2026: bez dawnej broni stopnia leśnego)
+            # 3.12.2026: stopień bagienny — 4 bronie setów (Lv 11/13/15/18), według poziomu (5.12: bez dawnej broni stopnia)
             bagno = [i for i in D["klasy"][k]["wszystkie"] if D["przedmioty"][i]["slot"] == "Weapon"
                      and D["przedmioty"][i]["nrStopnia"] == 2]
             poz = [D["przedmioty"][i]["poziom"] for i in bagno]
             self.assertEqual(poz, sorted(poz), k)
-            self.assertEqual(len(bagno), 6, k)   # 3.12.2026: + legenda Bagna (Lv 20, legendary)
+            self.assertEqual(len(bagno), 5, k)   # 3.12.2026: + legenda Bagna (Lv 20, legendary)
             self.assertEqual(sorted(D["przedmioty"][i]["poziom"] for i in bagno if D["przedmioty"][i].get("pula")),
                              [11, 13, 15, 18, 20], k)
-            # stopień dżungli: 4 bronie setów (Lv 21/23/25/28) + dawna broń stopnia (np. Berło Słońca, Lv 22)
+            # stopień dżungli: 4 bronie setów (Lv 21/23/25/28) (5.12: bez dawnej broni stopnia)
             dz = [i for i in D["klasy"][k]["wszystkie"] if D["przedmioty"][i]["slot"] == "Weapon"
                   and D["przedmioty"][i]["nrStopnia"] == 3]
             poz = [D["przedmioty"][i]["poziom"] for i in dz]
             self.assertEqual(poz, sorted(poz), k)
-            self.assertEqual(len(dz), 6, k)   # 3.12.2026: + legenda Dżungli (Lv 30, legendary)
+            self.assertEqual(len(dz), 5, k)   # 3.12.2026: + legenda Dżungli (Lv 30, legendary)
             self.assertEqual(sorted(D["przedmioty"][i]["poziom"] for i in dz if D["przedmioty"][i].get("pula")),
                              [21, 23, 25, 28, 30], k)
         P = D["przedmioty"]
-        self.assertTrue(LK.czy_zalozyc(D, ["kot_mag_kostur"], "mag_rozdzka_z_patyka"))          # start → las
+        self.assertTrue(LK.czy_zalozyc(D, [], "mag_rozdzka_z_patyka"))                          # pusty slot
         self.assertTrue(LK.czy_zalozyc(D, ["mag_rozdzka_z_patyka"], "mag_kostur_ucznia"))       # Lv 1 → Lv 10
         self.assertFalse(LK.czy_zalozyc(D, ["mag_kostur_ucznia"], "mag_kostur_z_miotly"))       # Lv 10 → Lv 3
-        self.assertFalse(LK.czy_zalozyc(D, ["mag_rozdzka_ze_swieczki"], "kot_mag_las_kostur"))  # Lv 7 = Lv 7
-        self.assertFalse(LK.czy_zalozyc(D, ["kot_mag_bagno_kostur"], "mag_kostur_ucznia"))      # bagno > las
-        self.assertTrue(LK.czy_zalozyc(D, ["mag_kostur_ucznia"], "kot_mag_bagno_kostur"))
+        self.assertFalse(LK.czy_zalozyc(D, ["bagno_kostur_swietlikow"], "mag_kostur_ucznia"))   # bagno > las
+        self.assertTrue(LK.czy_zalozyc(D, ["mag_kostur_ucznia"], "bagno_kostur_swietlikow"))
         zal = LK.zalozone(D, "zwiadowca", {"przedmioty": {i: {"poziom": 0, "zapas": 0} for i in
-                                                         ("zwiadowca_sztylet", "zwiad_proca_z_galezi",
+                                                         ("zwiad_proca_z_galezi",
                                                           "zwiad_luk_tropiciela", "zwiad_noz_do_masla")},
                                            "materialy": 0}, None)
         self.assertIn("zwiad_luk_tropiciela", zal)
@@ -165,31 +164,43 @@ class TestDanych(unittest.TestCase):
         self.assertEqual(zle, [], "uruchom python -B swiat/kowal_proba/dane.py")
 
     def test_1b_katalog_i_podstawowe(self):
-        K = DANE.katalog()
-        bohaterow = [p for p in K["przedmioty"] if p["zestaw"] in DANE.ZESTAWY_BOHATEROW]
-        self.assertEqual(len(bohaterow), 20)
-        # D-106: do dzisiejszych 18 całych + 2 części doszły 54 przedmioty do kupienia + 6 części (katalog sklepu)
-        startowe = [i for i, P in D["przedmioty"].items() if P["nrStopnia"] == 0]
-        czesci_start = {c for c, cal in D["czesci"].items() if D["przedmioty"][cal]["nrStopnia"] == 0}
-        self.assertEqual(len(startowe) + len(czesci_start), 20)
-        self.assertEqual(czesci_start, {"rycerz_nogawice", "zwiadowca_spodnie"})
-        # 29.11.2026 (D-182): + 40 zbroi zestawów Lasu z puli Lv 1–10 (swiat/postacie/zestawy_sklep.json)
-        # 2.12.2026 (D-207 etap 3): + 5 mieczy Wojownika z puli Lv 1–10 (bronie_klas_sklep.json)
-        # 2.12.2026 (D-207 etap 3, część 2): + 25 zbroi Wojownika z puli Lv 1–10 (pula_wojownika_sklep.json)
-        # 3.12.2026: + 24 bronie setów Bagna i Dżungli (bronie_klas_sklep.json, bronie_setow.py)
-        self.assertEqual((len(D["przedmioty"]), len(D["czesci"])), (196, 8))   # + 6 legend krain i 9 tarcz (3.12.2026), + 5 tarcz Lasu (5.12)
-        self.assertEqual(sorted(startowe), sorted(DANE.ustawienia()["przedmioty"]), "stopień startowy = ustawienia kowala")
+        """5.12.2026 (Karol: „finalnie wyczyścić z gry stare bronie”): w danych tylko przedmioty puli na kota; dawny
+        stopień startowy (ludzcy bohaterowie) i stopnie D-106 są tylko w tabeli zamienników."""
+        KS = DANE.katalog_sklepu()
+        dawne = [p for p in KS["dawne"] if p.get("sprzedawany")]
+        self.assertEqual(len(dawne), 72)
+        self.assertEqual(sorted(D["zamienniki"]), sorted(p["id"] for p in dawne), "każdy dawny przedmiot ma wpis")
+        self.assertFalse(set(D["zamienniki"]) & set(D["przedmioty"]), "dawne nie wracają do danych")
+        self.assertFalse(set(p["id"] for p in KS["dawne"]) & set(D["czesci"]), "dawne części zbroi też nie")
+        for stary, nowy in D["zamienniki"].items():
+            s0 = next(p for p in dawne if p["id"] == stary)
+            if nowy:
+                self.assertEqual((D["przedmioty"][nowy]["klasa"], D["przedmioty"][nowy]["slot"]),
+                                 (s0["klasa"], s0["slot"]), stary)
+                self.assertEqual(D["przedmioty"][nowy]["rzadkosc"], "Common", stary)
+            else:
+                self.assertEqual(s0["slot"], "OffHand", "bez odpowiednika tylko druga ręka Zwiadowcy: %s" % stary)
+        self.assertEqual(D["zamienniki"]["rycerz_miecz"], "kot_rycerz_podworkowy_miecz")
+        self.assertEqual(D["zamienniki"]["kot_mag_kostur"], "mag_rozdzka_z_patyka")
+        self.assertIs(D["zamienniki"]["zwiadowca_luk"], False)
+        # bronie i tarcze puli (59), zbroje Lasu Maga i Zwiadowcy (40), zbroje Wojownika (25); części zbroi już nie ma
+        self.assertEqual((len(D["przedmioty"]), len(D["czesci"])), (124, 0))
+        self.assertEqual(sorted({P["nrStopnia"] for P in D["przedmioty"].values()}), [1, 2, 3])
+        self.assertTrue(all(P["rzadkosc"] in ("Common", "Rare", "Epic", "Legendary", "Unique")
+                            for P in D["przedmioty"].values()))
+        U = DANE.ustawienia()
         for k, Kl in D["klasy"].items():
-            self.assertEqual(Kl["przedmioty"], [i for i in Kl["wszystkie"] if D["przedmioty"][i]["nrStopnia"] == 0], k)
-            self.assertFalse(any(D["przedmioty"][i]["podstawowy"] for i in Kl["wszystkie"] if i not in Kl["przedmioty"]))
-        for k, Kl in D["klasy"].items():
+            self.assertEqual(sorted(Kl["podstawowe"]), sorted(U["podstawowe"][k]), k)
+            self.assertEqual(Kl["przedmioty"], [i for i in Kl["wszystkie"] if D["przedmioty"][i]["startowy"]], k)
+            self.assertTrue(all(D["przedmioty"][i]["poziom"] <= U["start"]["poziom_maks"] for i in Kl["przedmioty"]))
+            self.assertFalse(any(D["przedmioty"][i]["podstawowy"] for i in Kl["wszystkie"] if i not in Kl["podstawowe"]))
             sloty = [D["przedmioty"][i]["slot"] for i in Kl["przedmioty"]]
             self.assertEqual(len(sloty), len(set(sloty)), k)
             podst = {D["przedmioty"][i]["slot"] for i in Kl["podstawowe"]}
             self.assertTrue({"Weapon", "Chest"} <= podst, k)
             self.assertEqual("OffHand" in podst, Kl["tarcza"], k)
             for i in Kl["podstawowe"]:
-                self.assertEqual(D["przedmioty"][i]["baza"], {}, "podstawowy %s ma liczyć się jak dziś" % i)
+                self.assertEqual(D["przedmioty"][i]["poziom"], 1, "podstawowy %s z puli Lv 1" % i)
 
     def test_1c_koszty(self):
         for pid, P in D["przedmioty"].items():
@@ -306,11 +317,18 @@ class TestBalansu(unittest.TestCase):
         return self.LS.opis_z_modyfikatorami(self.Ds, o, self.LS.zloz_modyfikatory(self.Ds, [czysty]))
 
     def test_2a_podstawowy_zestaw_jak_dzis(self):
+        """5.12.2026: podstawowy zestaw to przedmioty puli Lv 1 — mała premia (broń +1, pancerz +2, u Wojownika blok
+        +2% i Kondycja +1) zamiast zera dawnego zestawu ludzkich bohaterów."""
         for k in D["klasy"]:
             s = LK.podstawowe(D, LK.nowe(D), k)[0]
-            self.assertEqual(LK.mod(D, k, s, LK.zalozone(D, k, s, None)), {}, k)
-            for L in range(1, 31):
-                self.assertEqual(self.bohater(k, L, s), self.bohater(k, L, None), "%s L%d" % (k, L))
+            m = LK.mod(D, k, s, LK.zalozone(D, k, s, None))
+            self.assertLessEqual(m.get("bron", 0), 1, k)
+            self.assertLessEqual(m.get("pancerz", 0), 2, k)
+            self.assertLessEqual(m.get("tarcza", 0), 0.02, k)
+            self.assertLessEqual(sum((m.get("statystyki") or {}).values()), 1, k)
+            for L in (1, 10, 30):
+                o, o0 = self.bohater(k, L, s), self.bohater(k, L, None)
+                self.assertGreaterEqual(o["bron"]["obrazenia"], o0["bron"]["obrazenia"], "%s L%d" % (k, L))
 
     def test_2b_wpisy_przechodza_walidacje_stanu(self):
         los = random.Random(3)
@@ -332,16 +350,20 @@ class TestBalansu(unittest.TestCase):
         self.assertAlmostEqual(LK.mod(D, "wojownik", s, LK.zalozone(D, "wojownik", s, None))["tarcza"], -D["blokTarczy"])
         self.assertEqual(self.bohater("wojownik", 5, s)["tarcza"]["blok"], 0)
         s2 = _zestaw("wojownik", 3)
-        self.assertAlmostEqual(self.bohater("wojownik", 5, s2)["tarcza"]["blok"], D["blokTarczy"] + 0.03)
+        self.assertAlmostEqual(self.bohater("wojownik", 5, s2)["tarcza"]["blok"],
+                               D["blokTarczy"] + LK.statystyki(D, tarcza, 3)["tarcza"])
 
     def test_2d_pelny_zestaw_klas_kosztuje_tyle_samo(self):
         sumy = {}
         for k, Kl in D["klasy"].items():
             sumy[k] = (sum(sum(D["przedmioty"][i]["koszt"]["zloto"]) for i in Kl["przedmioty"]),
                        sum(sum(D["przedmioty"][i]["koszt"]["materialy"]) for i in Kl["przedmioty"]))
+        # 5.12.2026: lista startowa = przedmioty puli Lv 1 (Wojownik 7 z tarczą, Mag i Zwiadowca po 6, wagi z katalogów
+        # puli — liczby robocze); pełne ulepszenie listy kosztuje klasy najwyżej 15% różnicy (dawniej 3% i 6% przy
+        # zestawach ludzkich bohaterów)
         for k in sumy:
-            self.assertLess(abs(sumy[k][0] - sumy["wojownik"][0]) / sumy["wojownik"][0], 0.03, sumy)
-            self.assertLess(abs(sumy[k][1] - sumy["wojownik"][1]) / sumy["wojownik"][1], 0.06, sumy)
+            self.assertLess(abs(sumy[k][0] - sumy["wojownik"][0]) / sumy["wojownik"][0], 0.15, sumy)
+            self.assertLess(abs(sumy[k][1] - sumy["wojownik"][1]) / sumy["wojownik"][1], 0.15, sumy)
 
     def test_2e_pelny_zestaw_silniejszy_i_rowny(self):
         """Mała próba silnikiem: pełny zestaw +0 i najwyższy poziom dają więcej niż dziś, a klasy zostają blisko."""
@@ -362,7 +384,9 @@ class TestBalansu(unittest.TestCase):
             self.assertGreater(wyniki[(k, "pelny0")], wyniki[(k, "dzis")], k)
             self.assertGreater(wyniki[(k, "maks")], wyniki[(k, "pelny0")] + 0.1, k)
         maks = [wyniki[(k, "maks")] for k in D["klasy"]]
-        self.assertLess(max(maks) - min(maks), 0.12, wyniki)
+        # 5.12.2026: lista startowa z puli Lv 1 (liczby robocze katalogów puli) — rozrzut klas do 0,15 (dawniej 0,12
+        # przy zestawach ludzkich bohaterów)
+        self.assertLess(max(maks) - min(maks), 0.15, wyniki)
 
 
 # ------------------------------------------------------------------------------------------------ 3. lustro
@@ -787,9 +811,10 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
             self.assertIn(p, stroj.split(","))
         m = self.mody()
         self.assertIn("kowal", m["zrodla"])
-        self.assertEqual(m["bron"], 0)
-        self.assertEqual(m["tarcza"], 0)
-        self.assertEqual(self.bohater_stanu()["tarcza"]["blok"], D["blokTarczy"])
+        # 5.12.2026: podstawowy zestaw z puli Lv 1 (Miecz ze Sztachety, Wieko Beczki, zbroja Podwórkowa)
+        self.assertEqual(m["bron"], 1)
+        self.assertAlmostEqual(m["tarcza"], 0.02)
+        self.assertAlmostEqual(self.bohater_stanu()["tarcza"]["blok"], D["blokTarczy"] + 0.02)
         self.assertEqual(self.sw.ostrzezenia, [])
         self.assertGreater(n, 100)
 
@@ -814,6 +839,38 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         self.assertEqual(self.hak("stan", self.gracz.t)["dane"], przed)
         self.assertTrue(self.kuznia_("widok")["ok"])
         self.assertEqual([o for o in self.sw.ostrzezenia if "odrzucon" in o], [])
+
+    def test_5n_stare_przedmioty_w_zapisie(self):
+        """5.12.2026 (czystka starych broni): profil z dawnymi przedmiotami (ludzki Rycerz, stopnie D-106) i dawnym
+        strojem wczytuje się bez błędu — dawne id zamienione na odpowiedniki tej samej klasy i slotu (poziom ulepszenia
+        zostaje, zapasy się sumują), bez odpowiednika pominięte z ostrzeżeniem; zapis od razu przepisany."""
+        self.uruchom()
+        f = self.inne["DanePakietu"]
+        stare = {"wersja": 1, "materialy": 9, "bezLupu": 0, "klasy": {"wojownik": True},
+                 "przedmioty": {"rycerz_miecz": {"poziom": 3, "zapas": 1}, "rycerz_tarcza": {"poziom": 1, "zapas": 0},
+                                "rycerz_zbroja": {"poziom": 2, "zapas": 0}, "rycerz_bagno_miecz": {"poziom": 4, "zapas": 2},
+                                "zwiadowca_luk": {"poziom": 5, "zapas": 0}}}
+        w = self.sw.wolaj(f.t.get("OnInvoke"), "zapisz", self.gracz.t, D["stan"]["pakiet"], LM.do_luau(stare))
+        self.assertEqual(LM.z_luau(w[0]), {"ok": True})
+        self.gracz.ustaw("StrojProba_wojownik", "rycerz_miecz,rycerz_tarcza,rycerz_zbroja,rycerz_nogawice")
+        self.gracz.ustaw("StanGraczaWczytany", False)
+        self.gracz.ustaw("StanGraczaWczytany", True)
+        dane = self.hak("stan", self.gracz.t)["dane"]
+        self.assertEqual(dane["przedmioty"], {
+            "kot_rycerz_podworkowy_miecz": {"poziom": 3, "zapas": 1}, "tarcza_wieko_beczki": {"poziom": 1, "zapas": 0},
+            "kot_rycerz_podworkowy_zbroja": {"poziom": 2, "zapas": 0}, "bagno_komarza_szpada": {"poziom": 4, "zapas": 2}})
+        self.assertEqual(dane["materialy"], 9)
+        w = self.sw.wolaj(f.t.get("OnInvoke"), "czytaj", self.gracz.t, D["stan"]["pakiet"])
+        self.assertEqual(LM.z_luau(w[0])["przedmioty"], dane["przedmioty"], "przepisany zapis od razu w profilu")
+        stroj = self.atr("StrojProba_wojownik").split(",")
+        for p in ("kot_rycerz_podworkowy_miecz", "tarcza_wieko_beczki", "kot_rycerz_podworkowy_zbroja"):
+            self.assertIn(p, stroj)
+        self.assertFalse([p for p in stroj if p.startswith("rycerz_")], stroj)
+        self.assertEqual([o for o in self.sw.ostrzezenia if "zwiadowca_luk" in o and "pominięty" in o].__len__(), 1)
+        self.assertEqual([o for o in self.sw.ostrzezenia if "odrzucon" in o], [])
+        self.assertTrue(self.kuznia_("widok")["ok"])
+        oferta = self.sklep("oferta")
+        self.assertTrue(oferta["ok"], oferta)
 
     def test_5b_lup_z_tokenow_nowy_przedmiot_zalozony(self):
         self.uruchom()
@@ -923,15 +980,19 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         r = self.stroj("zaloz", "wojownik", helm)
         self.assertEqual(r["powod"], "nie_masz", "przymierzalnia nie zakłada nieposiadanego")
         # przy kowalu inne odmowy zostają jak dawniej (próba strojów S04): cudza klasa, część zbroi, nieznany przedmiot
-        self.assertEqual(self.stroj("zaloz", "wojownik", "kot_mag_kapelusz")["powod"], "przedmiot_innej_klasy")
+        self.assertEqual(self.stroj("zaloz", "wojownik", "mag_szpiczasty_lejek")["powod"], "przedmiot_innej_klasy")
         self.assertEqual(self.stroj("zaloz", "wojownik", "rycerz_nogawice")["powod"], "czesc_zbroi")
         self.assertEqual(self.stroj("zaloz", "wojownik", "nie_ma")["powod"], "nieznany_przedmiot")
         self.assertEqual(self.stroj("dawny", "wojownik")["powod"], "dawny_niedostepny")
+        # 5.12.2026: zestaw „komplet” przymierzalni to dawny strój ludzkiego Rycerza — przy kowalu gracz go nie ma
         r = self.stroj("zestaw", "wojownik", "komplet")
         self.assertTrue(r["ok"], r)
         self.assertNotIn(helm, r["stroj"].split(","))
-        self.assertIn("rycerz_nogawice", r["stroj"].split(","), "część zbroi idzie z całością")
-        self.assertEqual(self.mody()["tarcza"], 0, "tarcza znowu założona")
+        self.assertNotIn("rycerz_nogawice", r["stroj"].split(","), "dawnej części zbroi nikt już nie ma")
+        tarcza = next(p for p in D["klasy"]["wojownik"]["podstawowe"] if D["przedmioty"][p]["slot"] == "OffHand")
+        r = self.stroj("zaloz", "wojownik", tarcza)
+        self.assertTrue(r["ok"], r)
+        self.assertAlmostEqual(self.mody()["tarcza"], 0.02, msg="tarcza znowu założona")
 
     def test_5h_przymierzalnia_bez_kowala_jak_dawniej(self):
         self.uruchom(stan_gracza=False)
@@ -999,7 +1060,9 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         self.assertTrue(self.hak("daj", self.gracz.t, helm)["ok"])
         st = self.hak("stan", self.gracz.t)
         self.assertIn(helm, st["zalozone"])
-        self.assertEqual(self.mody()["pancerz"], D["przedmioty"][helm]["baza"]["pancerz"])
+        zbroja = next(p for p in D["klasy"]["wojownik"]["podstawowe"] if D["przedmioty"][p]["slot"] == "Chest")
+        self.assertEqual(self.mody()["pancerz"], D["przedmioty"][helm]["baza"]["pancerz"]
+                         + D["przedmioty"][zbroja]["baza"]["pancerz"])
 
 
 # ------------------------------------------------------------------------------------------------ 6. narzędzia
