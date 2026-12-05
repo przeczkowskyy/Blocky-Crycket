@@ -4,6 +4,8 @@
 // (ciasteczko) i z panelu na komputerze (żeton w nagłówku — adres i żeton podaje serwer panelu).
 // Każda strona wysyła jedną ścieżkę dźwięku ze swojego „miksera”: własny mikrofon, a u osoby, u której działa
 // przewodnik — także jego głos. Dzięki temu druga osoba słyszy przewodnika bez osobnej rozmowy z usługą.
+import { obserwujBramke, ustawieniaMikrofonu as ustawieniaMikrofonuPrzewodnika } from "./przewodnik.js";
+
 const SERWERY = [{ urls: "stun:stun.cloudflare.com:3478" }, { urls: "stun:stun.l.google.com:19302" }];
 const OKRES_SPOKOJNY = 7000, OKRES_W_ROZMOWIE = 2000, OKRES_ZESTAWIANIA = 700;
 
@@ -12,6 +14,14 @@ let osoby = [], scenaWersja = null, poSygnale = 0, zegar = 0, szybkoDo = 0;
 let wRozmowie = false, prowadze = false, wyciszony = false;
 let mikser = null, wyjscie = null, mikrofon = null, pc = null, robieOferte = false, ignoruje = false;
 let zdalny = null, glosnik = null, miernik = null, probki = null;
+// Gdy u tej osoby mówi przewodnik, jego głos może wrócić przez mikrofon (własny albo drugiej osoby) i zabrzmieć jak pogłos.
+// Dlatego w tym czasie własny mikrofon idzie do drugiej osoby ciszej, a jej głos z głośnika jest przyciszony (bramka echa, bramka.js).
+const GLOSNOSC_WYSYLKI_PRZY_PRZEWODNIKU = 0.25, GLOSNOSC_ODBIORU_PRZY_PRZEWODNIKU = 0.2;
+let bramkaMikrofonu = null, przewodnikMowi = false, obserwujeBramke = false;
+function ustawGlosnosci() {
+  try { if (bramkaMikrofonu && mikser) bramkaMikrofonu.gain.setTargetAtTime(przewodnikMowi ? GLOSNOSC_WYSYLKI_PRZY_PRZEWODNIKU : 1, mikser.currentTime, 0.02); } catch (err) { /* nic */ }
+  try { if (glosnik) glosnik.volume = przewodnikMowi ? GLOSNOSC_ODBIORU_PRZY_PRZEWODNIKU : 1; } catch (err) { /* nic */ }
+}
 
 export const dostepny = () => !!ust;
 export const jestem = () => (ust ? ust.ja : "");
@@ -66,6 +76,7 @@ function otworzPolaczenie() {
     zdalny = ev.streams[0] || new MediaStream([ev.track]);
     if (!glosnik) { glosnik = new Audio(); glosnik.autoplay = true; }
     glosnik.srcObject = zdalny;
+    ustawGlosnosci();
     glosnik.play().catch(() => {});
     try { miernik = mikser.createAnalyser(); miernik.fftSize = 256; probki = new Uint8Array(miernik.fftSize); mikser.createMediaStreamSource(zdalny).connect(miernik); } catch (err) { miernik = null; }
   };
@@ -120,16 +131,20 @@ function petla() {
 /** Włącza pokój: o = { baza: "" albo adres chmury, zeton, ja, naStan(), naScene(scena), naGlos(strumień albo null) }. */
 export function ustaw(o) {
   ust = o;
+  if (!obserwujeBramke) { obserwujeBramke = true; obserwujBramke((s) => { przewodnikMowi = !s.drugi; ustawGlosnosci(); }); }
   puls().then(petla);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) puls(); });
 }
 /** Dołącza do rozmowy: mikrofon, mikser i ogłoszenie obecności. Rzuca, gdy nie ma zgody na mikrofon. */
 export async function dolacz() {
   if (!ust || wRozmowie) return;
-  mikrofon = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  mikrofon = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, voiceIsolation: true, channelCount: 1 } });
   mikser = new (window.AudioContext || window.webkitAudioContext)();
   wyjscie = mikser.createMediaStreamDestination();
-  mikser.createMediaStreamSource(mikrofon).connect(wyjscie);
+  bramkaMikrofonu = mikser.createGain();                         // tędy własny mikrofon idzie do drugiej osoby; ściszany, gdy mówi przewodnik
+  mikser.createMediaStreamSource(mikrofon).connect(bramkaMikrofonu);
+  bramkaMikrofonu.connect(wyjscie);
+  ustawGlosnosci();
   await mikser.resume().catch(() => {});
   wRozmowie = true;
   wyciszony = false;
@@ -145,7 +160,7 @@ export function rozlacz() {
   zamknijPolaczenie();
   if (mikrofon) mikrofon.getTracks().forEach((t) => t.stop());
   if (mikser) mikser.close().catch(() => {});
-  mikrofon = mikser = wyjscie = null;
+  mikrofon = mikser = wyjscie = bramkaMikrofonu = null;
   puls().then(petla);
   oglos();
 }
@@ -162,6 +177,13 @@ export function dolozDoWysylki(strumien) {
   const zrodlo = mikser.createMediaStreamSource(strumien);
   zrodlo.connect(wyjscie);
   return () => { try { zrodlo.disconnect(); } catch (err) { /* nic */ } };
+}
+/** Do diagnozy w konsoli (`bcPokoj.diagnozaDzwieku()`): co przeglądarka naprawdę włączyła w mikrofonach i czy bramka echa ściszyła dźwięk. */
+export function diagnozaDzwieku() {
+  let pokoj = null;
+  try { const t = mikrofon && mikrofon.getAudioTracks()[0], u = t && t.getSettings(); if (u) pokoj = { echoCancellation: u.echoCancellation, noiseSuppression: u.noiseSuppression, autoGainControl: u.autoGainControl, wlaczony: t.enabled }; } catch (err) { /* nic */ }
+  return { mikrofonPokoju: pokoj, mikrofonPrzewodnika: ustawieniaMikrofonuPrzewodnika(), przewodnikMowi: przewodnikMowi,
+    glosnoscOdbioru: glosnik ? glosnik.volume : null, glosnoscWysylki: bramkaMikrofonu ? bramkaMikrofonu.gain.value : null };
 }
 /** Pokazuje drugiej osobie tę samą sprawę albo pokój. */
 export function pokazInnym(zmiana) {
