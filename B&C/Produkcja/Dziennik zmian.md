@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Karola (Karol przyjmuje decyzje Pawła, które są w grze)
+- **Skąd:** Karol 5.12 na czacie (pytanie agenta o 8 decyzji Pawła): „Przyjmuję wszystko”.
+- **Co:** D-229–D-232 — `potwierdził: Karol 2026-12-05` (były z podpisem Pawła); D-233 (bieg ninja), D-234 (dobicia broniami Unique), D-235 (składniki w łupie) — z propozycji Pawła na ✅ z podpisem Karola, czekają na potwierdzenie Pawła; D-236 (kamera kinowa w kuźni) — nieaktualna, bo Paweł 5.12 cofnął kuźnię do poprzedniej animacji. D-237 (zakładki Indexu) bez zmian.
+- **Pliki:** [[Rejestr decyzji]].
+
 ## 2026-12-05 · Claude Code u Karola (tabliczki potworów: zgoda Karola dla agenta Pawła)
 - **Skąd:** Karol 5.12 na czacie: „Zgadzam się z jego implementacją, którą wrzucił na GitHuba” (ramki/tabliczki potworów, np. na slime).
 - **Co:** odpowiedź pod pytaniem 175 w [[Pytania otwarte]] — wariant (b): agent Pawła podpina 8 grafik w `swiat/las_potwory/zrodla/KlientPotworow.client.luau` (plik Karola) i lekko powiększa tabliczkę.

@@ -1387,7 +1387,7 @@ Gra: bc
 - Uwaga agenta (D-114): **zgadzam się** — zdobyta zbroja ma być widać właśnie w walce, bo tam gracz patrzy na kota najdłużej; koszt to kilkanaście dodatkowych siatek na jednym aktorze.
 
 ### D-229 Smoczy Rycerz Burzy ma skrzydła; części ruchome zbroi reagują na ruch kota
-✅ zatwierdzona · gra / ekwipunek · 2026-12-04 · źródło: Paweł na czacie z agentem 4.12 w nocy („1. skrzydełka zostają 2. machanie zależne od ruchu, niech ninja ma bardziej ten szal widoczny i niech też falują zgodnie z ruchem”) · zdecydował: Paweł 2026-12-04 · potwierdzenie Karola: czeka (D-043)
+✅ zatwierdzona · gra / ekwipunek · 2026-12-04 · źródło: Paweł na czacie z agentem 4.12 w nocy („1. skrzydełka zostają 2. machanie zależne od ruchu, niech ninja ma bardziej ten szal widoczny i niech też falują zgodnie z ruchem”) · zdecydował: Paweł 2026-12-04 · potwierdził: Karol 2026-12-05
 Gra: bc
 - **Co ustalone:** zbroja Unique Smoczy Rycerz Burzy ma na plecach dwa skrzydła (dodatek do ikony z arkusza). Części ruchome zbroi Unique nie machają stale tak samo: gdy kot stoi, ruszają się lekko, gdy się porusza — mocniej i szybciej (skrzydła Smoka, szal i szarfa Ninja).
 - **Jak:** pole „ruch” siatki z wartościami dla biegu (`bieg_kat`, `bieg_okres`, `odchyl`), moduł gry `src/shared/StrojeKotaSiatki.luau` liczy udział biegu z prędkości kości. Opis w [[Dziennik zmian]] z 4.12 w nocy.
@@ -1395,7 +1395,7 @@ Gra: bc
 - Uwaga agenta (D-114): **zgadzam się** — ruch zależny od biegu to tani „moment do klipu” dla Unique; koszt to ok. 2,4 tys. trójkątów skrzydeł i jedna pętla klienta, wyłączana na niskiej jakości grafiki.
 
 ### D-230 Zbroje gładkie tylko z kuźni; legendy i Unique tylko przy rzucie swojej rzadkości
-✅ zatwierdzona · gra / kuźnia · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („1. b, legendarne wymagają dużo szczęścia a unique jeszcze więcej, na nie są bardzo małe szanse”) · zdecydował: Paweł 2026-12-05 · potwierdzenie Karola: czeka (D-043)
+✅ zatwierdzona · gra / kuźnia · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („1. b, legendarne wymagają dużo szczęścia a unique jeszcze więcej, na nie są bardzo małe szanse”) · zdecydował: Paweł 2026-12-05 · potwierdził: Karol 2026-12-05
 Gra: bc
 - **Co ustalone:** wszystkie zbroje gładkie (zwykłe i epickie Bagna i Dżungli, legendy, Unique — 155 części) gracz zdobywa wyłącznie w kuźni, nie u kowala. Przedmiot setu wypada tylko przy rzucie rzadkości swojego stopnia: legenda tylko przy Legendary, Unique tylko przy Unique, epicki set przy Epic.
 - **Jak:** `swiat/kuznia/ustawienia.json` → `szanse.stopnie_wg_rzadkosci` (dla każdej rzadkości grupy stopni; pusta pula = zapas) i `szanse.unique` = aktywne od szczęścia 96, 0,5% (liczby robocze); `L.pulaRzadkosci` w `LogikaKuzni.luau` i `logika_kuzni.py`. Unique w puli każdej krainy.
@@ -1403,7 +1403,7 @@ Gra: bc
 - Uwaga agenta (D-114): **zgadzam się**, z jednym zastrzeżeniem: przy wielu setach w puli i losowym przedmiocie ze slotu skompletowanie setu to długi grind (przy szczęściu 96 legenda ok. 5%, w tym konkretna część jeszcze rzadziej). Zmienię zdanie po pierwszych pomiarach, ile wykuć gracz robi na sesję — wtedy warto rozważyć ochronę „po N legendach brakująca część setu”.
 
 ### D-231 Premia setu za cały komplet, widoczna w opisie przedmiotu
-✅ zatwierdzona · gra / ekwipunek · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („dorób te premie, żeby faktycznie działały za cały kompletny set doliczały te %, niech też się to wyświetla w opisie itemów… Set (nazwa setu) 1/5, premia za całość”) · zdecydował: Paweł 2026-12-05 · potwierdzenie Karola: czeka (D-043)
+✅ zatwierdzona · gra / ekwipunek · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („dorób te premie, żeby faktycznie działały za cały kompletny set doliczały te %, niech też się to wyświetla w opisie itemów… Set (nazwa setu) 1/5, premia za całość”) · zdecydował: Paweł 2026-12-05 · potwierdził: Karol 2026-12-05
 Gra: bc
 - **Co ustalone:** komplet 5 części zbroi jednego setu (hełm, klata, rękawice, pas, buty) daje premię procentową do statystyk; podpowiedź przedmiotu pokazuje „Set (nazwa) n/5” i „Full set bonus: …”, zielone z dopiskiem ACTIVE przy komplecie. Progi 2 i 4 części z notatki [[Sety epickie, legendarne i Unique — Bagno i Dżungla (propozycja)]] zastępuje jedna premia za całość.
 - **Liczby (propozycja, do balansu v4):** główna statystyka klasy + druga zmieniana co set; zwykłe Las 5%/3%, Bagno 6%/4%, Dżungla 7%/5%, epickie 10%/6%, legendy 15%/10%, Unique 25%/15%. Źródło: `swiat/postacie/premie_setow.py` → `src/shared/PremieSetow.luau` (44 sety).
@@ -1412,7 +1412,7 @@ Gra: bc
 - Uwaga agenta (D-114): **zgadzam się** — jedna premia za całość jest czytelniejsza dla dziecka niż progi 2/4. Koszt: brak nagrody po drodze; jeśli gracze nie będą zbierać setów, warto wrócić do progu 3/5.
 
 ### D-232 Drzewko: pasywki i umiejętności każdej klasy; wybór ze slotów działa w walce
-✅ zatwierdzona · gra / drzewko umiejętności · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („2. rozbuduj drzewko o potrzebne elementy, grafiki ikon do tych rzeczy możesz pogenerować w higgsfield”; wcześniej: „czy umiejętności pasywne też są do odblokowania w drzewku”) · zdecydował: Paweł 2026-12-05 · potwierdzenie Karola: czeka (D-043)
+✅ zatwierdzona · gra / drzewko umiejętności · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („2. rozbuduj drzewko o potrzebne elementy, grafiki ikon do tych rzeczy możesz pogenerować w higgsfield”; wcześniej: „czy umiejętności pasywne też są do odblokowania w drzewku”) · zdecydował: Paweł 2026-12-05 · potwierdził: Karol 2026-12-05
 Gra: bc
 - **Co ustalone:** w gałęzi Skills drzewka gracz odblokowuje umiejętności aktywne i pasywki swojej klasy (wszystkie 13 pasywek klas z silnika walki); umiejętność albo pasywkę wkłada do jednego z 3 slotów, a walka używa tego wyboru.
 - **Jak (propozycja agenta, do przejrzenia):** węzły klas dzielą heksy (każda klasa widzi swoją warstwę); pasywka kosztuje 1 poziom, umiejętności aktywne mają po 5 poziomów jak dotąd (poziomy umiejętności nadal bez działania w silniku — notatka [[Okno drzewka umiejętności]]). Wybór: atrybut `SkillLoadoutSilnik` → serwer stanu gracza; pusta lista = stare zachowanie (umiejętności według poziomu).
@@ -1420,7 +1420,7 @@ Gra: bc
 - Uwaga agenta (D-114): **zgadzam się** — pasywki to tani sposób, żeby drzewko dawało wybór, a nie tylko procenty. Ryzyko: z 3 slotami i 7 węzłami na klasę najlepsza kombinacja szybko stanie się oczywista; po pomiarach warto sprawdzić, czy gracze wybierają różnie.
 
 ### D-233 Bieg ninja: w komplecie Ninja kot biegnie z łapami wyciągniętymi do tyłu
-💡 propozycja · gra / animacje kota · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („dodajmy specjalna animacje biegu dla setu ninji… ze kotek bedzie rece tak do tylu dawac”) · zaproponował: Paweł — polecenie pracy, bez podpisu; zapisał: Claude Code
+✅ zatwierdzona · gra / animacje kota · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („dodajmy specjalna animacje biegu dla setu ninji… ze kotek bedzie rece tak do tylu dawac”) · zaproponował: Paweł · przyjęcie: Karol na czacie z agentem 5.12, „przyjmuję wszystko”, co już jest w grze · zdecydował: Karol 2026-12-05 · potwierdzenie Pawła: czeka (D-043)
 Gra: bc
 - W całym zestawie Ninja Księżycowego Cienia (Unique Zwiadowcy, 5 części) kot w biegu pochyla tułów i trzyma obie łapy wyciągnięte prosto do tyłu.
 - Tylko na ziemi i ze schowaną bronią; z wyjętą bronią, w skoku i w akcji zostaje zwykły ruch.
@@ -1428,7 +1428,7 @@ Gra: bc
 - Uwaga agenta (D-114): **zgadzam się** — wyróżnik widoczny z daleka kosztuje mało i daje powód, by zebrać cały zestaw. Jeśli się przyjmie, podobny znak ruchu warto dać pozostałym dwóm Unique (Smok, Arcykot), żeby Ninja nie był jedynym.
 
 ### D-234 Dobicia broniami Unique: efekt przy ciosie kończącym (pilot: Miecz Gromu)
-💡 propozycja · gra / walka, efekty · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („moze tez zroibmy jakas epickie animacje pokonywania przeciwnikow unique broniami”) · zaproponował: Paweł — bez podpisu; zapisał: Claude Code
+✅ zatwierdzona · gra / walka, efekty · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („moze tez zroibmy jakas epickie animacje pokonywania przeciwnikow unique broniami”) · zaproponował: Paweł · przyjęcie: Karol na czacie z agentem 5.12, „przyjmuję wszystko”, co już jest w grze · zdecydował: Karol 2026-12-05 · potwierdzenie Pawła: czeka (D-043)
 Gra: bc
 - Gdy gracz wygrywa walkę bronią Unique, cios kończący dostaje własny, krótki efekt (ok. 1,5 s) na istniejącym ujęciu pokonanego — bez wydłużania walki.
 - Pilot w grze w Studio od 5.12: Miecz Gromu — potrójny piorun z nieba, błysk, fala, iskry, łuki na pokonanym (`DobiciaUniqueClient`, próba Play 4 z 4). Pozostałe dwie bronie (Łuk Nowiu, Kostur Czarnej Dziury) nie zrobione.
@@ -1437,7 +1437,7 @@ Gra: bc
 - **Zmiana kierunku 5.12 (Paweł, dyktowane — bez podpisu):** dobicie ma być scenką **po** pokonaniu, nie efektem w chwili ciosu: życie na zerze, wróg jeszcze stoi, kinowe ujęcie na niego, spadający kreskówkowy niebieski piorun, prześwietlenie wroga z czymś śmiesznym w środku. Wersja 3 pilota tak działa (ok. 2,3 s, walka na ten czas staje; w środku rybia ość) — czyli pierwszy punkt („bez wydłużania walki”) przestaje obowiązywać. Wyglądu nikt jeszcze nie widział.
 
 ### D-235 Łup z potworów: składniki kuźni w losowej liczbie zamiast tokenów krain, widoczne w ekwipunku
-💡 propozycja · game design / łup, kuźnia · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 (dyktowane: „żeby zamiast tych tokenów krain dropiły te składniki w losowej ilości… i żeby trafiały do ekwipunku gracza… ważna rzecz bardzo”) · zaproponował: Paweł — bez podpisu; zapisał: Claude Code
+✅ zatwierdzona · game design / łup, kuźnia · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 (dyktowane: „żeby zamiast tych tokenów krain dropiły te składniki w losowej ilości… i żeby trafiały do ekwipunku gracza… ważna rzecz bardzo”) · zaproponował: Paweł · przyjęcie: Karol na czacie z agentem 5.12, „przyjmuję wszystko”, co już jest w grze · zdecydował: Karol 2026-12-05 · potwierdzenie Pawła: czeka (D-043)
 Gra: bc
 - Potwór po wygranej daje składnik swojego gatunku w **losowej liczbie** (roboczo: zwykły 1–3, rzadki 2–4, strażnik 3–6) — **zrobione 5.12**.
 - Składniki widać w **ekwipunku, zakładka OTHERS**, jako stosy z liczbą sztuk — **zrobione 5.12**.
@@ -1445,7 +1445,7 @@ Gra: bc
 - Uwaga agenta (D-114): **zgadzam się** — jedna waluta mniej do zrozumienia, a łup staje się namacalny. Zmienię zdanie, jeśli bez tokenu gracze kują od razu przedmioty najwyższej krainy ze składników niższej (wtedy potrzebny próg: co najmniej połowa wsadu z danej krainy).
 
 ### D-236 Kuźnia i enchanter: kamera kinowa, chmurka z pytajnikiem nad kowadłem, prawdziwy przedmiot na koniec bębna
-💡 propozycja · UI / kuźnia, enchanter · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („chcieliśmy, żeby kamera przechodziła w tryb kinowy, w tle obracał się bęben i kowal faktycznie kuł na kowadle jakiś przedmiot, który do końca bębna byłby zakryty chmurką z pytajnikiem/mgłą”; „ulepsz ją, wygeneruj sobie potrzebne rzeczy… żeby znikała też podpowiedź w tej animacji”)
+🗃️ nieaktualna · UI / kuźnia, enchanter · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („chcieliśmy, żeby kamera przechodziła w tryb kinowy, w tle obracał się bęben i kowal faktycznie kuł na kowadle jakiś przedmiot, który do końca bębna byłby zakryty chmurką z pytajnikiem/mgłą”; „ulepsz ją, wygeneruj sobie potrzebne rzeczy… żeby znikała też podpowiedź w tej animacji”) · nieaktualna: Paweł cofnął kuźnię do poprzedniej animacji 5.12 (commit bda97f8a); oznaczył agent Karola za zgodą Karola 2026-12-05
 Gra: bc
 - Po FORGE okno znika, kamera płynnie przejeżdża na kowadło i kowala (kadr z boku-przodu, sam omija ściany), pasy kinowe, HUD, dymek „E” i własna postać znikają; bęben kręci się na dole ekranu.
 - Nad kowadłem chmurka mgły z „?”, dym, iskry w rytm młota kowala (z ruchu obucha), lekki wstrząs kamery przy uderzeniu.
