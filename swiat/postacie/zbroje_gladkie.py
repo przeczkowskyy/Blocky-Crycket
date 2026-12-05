@@ -928,7 +928,7 @@ def _dolacz():
             ZL = None
         if ZL:
             ZL.zarejestruj(ja)
-        for nazwa in ("zbroje_gladkie_bagno", "zbroje_gladkie_dzungla"):          # zwykłe i epickie zestawy krain
+        for nazwa in ("zbroje_gladkie_bagno", "zbroje_gladkie_dzungla", "zbroje_gladkie_las"):          # zwykłe i epickie zestawy krain
             try:
                 modul = __import__("swiat.postacie." + nazwa, fromlist=["zarejestruj"])
             except ImportError:

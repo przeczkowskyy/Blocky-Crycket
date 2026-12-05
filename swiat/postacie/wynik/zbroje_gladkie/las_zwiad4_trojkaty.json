@@ -1,0 +1,21 @@
+{
+ "zwiad_kaptur_klusownika": {
+  "Helm": 4004
+ },
+ "zwiad_plaszcz_z_mchu": {
+  "Szata": 1944,
+  "Szata_Dol": 768,
+  "Rekaw": 600,
+  "Rekaw_Gora": 504
+ },
+ "zwiad_rekawice_z_pajeczyny": {
+  "Rekawica": 1036
+ },
+ "zwiad_pas_klusownika": {
+  "Pas": 1088
+ },
+ "zwiad_buty_klusownika": {
+  "But_Golen": 1140,
+  "But_Stopa": 676
+ }
+}

@@ -1,0 +1,1327 @@
+{
+ "pokrycie": {
+  "czlowiek": [
+   [
+    "mag_szpiczasty_lejek",
+    "Head",
+    0.052
+   ],
+   [
+    "mag_sznur_od_szlafroka",
+    "LowerTorso",
+    0.107
+   ]
+  ],
+  "polbog": [
+   [
+    "mag_szpiczasty_lejek",
+    "Head",
+    0.052
+   ],
+   [
+    "mag_sznur_od_szlafroka",
+    "LowerTorso",
+    0.107
+   ]
+  ],
+  "goblin": [
+   [
+    "mag_szpiczasty_lejek",
+    "Head",
+    0.052
+   ],
+   [
+    "mag_sznur_od_szlafroka",
+    "LowerTorso",
+    0.107
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "mag_szpiczasty_lejek",
+    "Head",
+    0.052
+   ],
+   [
+    "mag_sznur_od_szlafroka",
+    "LowerTorso",
+    0.107
+   ]
+  ],
+  "elf": [
+   [
+    "mag_szpiczasty_lejek",
+    "Head",
+    0.052
+   ],
+   [
+    "mag_sznur_od_szlafroka",
+    "LowerTorso",
+    0.107
+   ]
+  ],
+  "ork": [
+   [
+    "mag_szpiczasty_lejek",
+    "Head",
+    0.052
+   ],
+   [
+    "mag_sznur_od_szlafroka",
+    "LowerTorso",
+    0.107
+   ]
+  ],
+  "demon": [
+   [
+    "mag_szpiczasty_lejek",
+    "Head",
+    0.052
+   ],
+   [
+    "mag_sznur_od_szlafroka",
+    "LowerTorso",
+    0.107
+   ]
+  ]
+ },
+ "spoczynek": {
+  "czlowiek": [],
+  "polbog": [],
+  "goblin": [],
+  "mroczny_elf": [],
+  "elf": [],
+  "ork": [],
+  "demon": [
+   [
+    "zamierzone",
+    "Head/Rog L1",
+    "mag_szpiczasty_lejek/Helm",
+    0.169
+   ],
+   [
+    "zamierzone",
+    "Head/Rog pierscien L1",
+    "mag_szpiczasty_lejek/Helm",
+    0.11
+   ],
+   [
+    "zamierzone",
+    "Head/Rog L2",
+    "mag_szpiczasty_lejek/Helm",
+    0.093
+   ],
+   [
+    "zamierzone",
+    "Head/Rog P1",
+    "mag_szpiczasty_lejek/Helm",
+    0.169
+   ],
+   [
+    "zamierzone",
+    "Head/Rog pierscien P1",
+    "mag_szpiczasty_lejek/Helm",
+    0.11
+   ],
+   [
+    "zamierzone",
+    "Head/Rog P2",
+    "mag_szpiczasty_lejek/Helm",
+    0.093
+   ]
+  ]
+ },
+ "ruch": {
+  "czlowiek": [
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon pasek 1",
+    0.181,
+    "skok:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon srodek",
+    0.177,
+    "skok:0"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "LeftLowerLeg/Lydka",
+    0.175,
+    "bieg:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "RightLowerLeg/Lydka",
+    0.175,
+    "bieg:9"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Ogon koncowka",
+    0.164,
+    "idle:6"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon pasek 2",
+    0.161,
+    "skok:12"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "Tail/Ogon nasada",
+    0.156,
+    "skok:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "Tail/Ogon pasek",
+    0.149,
+    "skok:15"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.13,
+    "idle:30"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon koncowka",
+    0.126,
+    "skok:12"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Ogon srodek",
+    0.12,
+    "idle:45"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Ogon srodek",
+    0.117,
+    "atak:3"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Ogon pasek 2",
+    0.117,
+    "chod:12"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "TailTip/Ogon koncowka",
+    0.114,
+    "atak:21"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Ogon pasek 1",
+    0.108,
+    "chod:12"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Ogon srodek",
+    0.108,
+    "chod:15"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.106,
+    "chod:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "Head/Glowa",
+    0.103,
+    "skok:9"
+   ],
+   [
+    "mag_kapcie_z_pomponem/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica (P)",
+    "RightLowerArm/Prega reka 0",
+    0.101,
+    "atak:15"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica (P)",
+    "RightLowerArm/Prega reka 1",
+    0.095,
+    "atak:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw_Gora (P)",
+    "RightLowerArm/Prega reka 1",
+    0.093,
+    "atak:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "TailTip/Ogon srodek",
+    0.086,
+    "idle:51"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon pasek 0",
+    0.086,
+    "chod:12"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Ogon koncowka",
+    0.085,
+    "chod:12"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw_Gora",
+    "LeftLowerArm/Prega reka 1",
+    0.085,
+    "atak:3"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "LeftLowerLeg/Lydka",
+    0.085,
+    "bieg:3"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "RightLowerLeg/Lydka",
+    0.085,
+    "bieg:9"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Ogon pasek 0",
+    0.085,
+    "skok:12"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "LeftLowerArm/Prega reka 1",
+    0.084,
+    "atak:9"
+   ],
+   [
+    "mag_kapcie_z_pomponem/But_Stopa",
+    "Tail/Ogon nasada",
+    0.078,
+    "chod:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw_Gora",
+    "LeftLowerArm/Prega reka 0",
+    0.069,
+    "atak:12"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "TailTip/Ogon pasek 2",
+    0.068,
+    "idle:42"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw_Gora (P)",
+    "RightLowerArm/Prega reka 0",
+    0.066,
+    "atak:18"
+   ]
+  ],
+  "polbog": [
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon srodek",
+    0.177,
+    "skok:0"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "LeftLowerLeg/Lydka",
+    0.175,
+    "bieg:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "RightLowerLeg/Lydka",
+    0.175,
+    "bieg:9"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Ogon koncowka",
+    0.164,
+    "idle:6"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "Tail/Ogon nasada",
+    0.156,
+    "skok:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.13,
+    "idle:30"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon koncowka",
+    0.126,
+    "skok:12"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Ogon srodek",
+    0.12,
+    "idle:45"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Ogon srodek",
+    0.117,
+    "atak:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "TailTip/Ogon koncowka",
+    0.114,
+    "atak:21"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Ogon srodek",
+    0.108,
+    "chod:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "Head/Glowa",
+    0.103,
+    "skok:9"
+   ],
+   [
+    "mag_kapcie_z_pomponem/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "TailTip/Ogon srodek",
+    0.086,
+    "idle:51"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Ogon koncowka",
+    0.085,
+    "chod:12"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "LeftLowerLeg/Lydka",
+    0.085,
+    "bieg:3"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "RightLowerLeg/Lydka",
+    0.085,
+    "bieg:9"
+   ],
+   [
+    "mag_kapcie_z_pomponem/But_Stopa",
+    "Tail/Ogon nasada",
+    0.078,
+    "chod:3"
+   ]
+  ],
+  "goblin": [
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "LeftLowerLeg/Lata lydka",
+    0.248,
+    "skok:0"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw_Gora",
+    "TailTip/Ogon kepka 2",
+    0.191,
+    "atak:21"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "LeftLowerLeg/Lydka",
+    0.175,
+    "bieg:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "RightLowerLeg/Lydka",
+    0.175,
+    "bieg:9"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Ogon kepka 2",
+    0.157,
+    "chod:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "Tail/Ogon nasada",
+    0.157,
+    "skok:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Ogon c",
+    0.155,
+    "atak:0"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Ogon kepka 0",
+    0.149,
+    "bieg:9"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Ogon kepka 1",
+    0.146,
+    "idle:54"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "RightLowerLeg/Lata lydka",
+    0.144,
+    "bieg:9"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Ogon kepka 2",
+    0.142,
+    "chod:18"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Ogon kepka 0",
+    0.136,
+    "idle:48"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw_Gora",
+    "Head/Lata bok L1",
+    0.132,
+    "skok:12"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Ogon kepka 1",
+    0.126,
+    "atak:18"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw_Gora",
+    "TailTip/Ogon kepka 0",
+    0.122,
+    "atak:18"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "TailTip/Ogon kepka 2",
+    0.118,
+    "atak:21"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Ogon c",
+    0.109,
+    "chod:12"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "Head/Lata bok L1",
+    0.108,
+    "skok:9"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Ogon b",
+    0.103,
+    "chod:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "Head/Glowa",
+    0.103,
+    "skok:9"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Ogon b",
+    0.1,
+    "skok:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "Head/Lata bok L1",
+    0.1,
+    "skok:3"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon b",
+    0.097,
+    "skok:12"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "LeftLowerArm/Lata reka",
+    0.093,
+    "atak:12"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw_Gora (P)",
+    "Head/Lata bok P1",
+    0.091,
+    "idle:9"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon a",
+    0.087,
+    "chod:12"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "LeftLowerLeg/Lydka",
+    0.085,
+    "bieg:3"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "RightLowerLeg/Lydka",
+    0.085,
+    "bieg:9"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Ogon c",
+    0.081,
+    "skok:9"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon c",
+    0.08,
+    "skok:12"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica (P)",
+    "RightLowerArm/Lata reka",
+    0.074,
+    "atak:6"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "Head/Lata bok L2",
+    0.071,
+    "skok:6"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw_Gora (P)",
+    "RightLowerArm/Lata reka",
+    0.07,
+    "atak:3"
+   ],
+   [
+    "mag_kapcie_z_pomponem/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.065,
+    "chod:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw_Gora",
+    "LeftLowerArm/Lata reka",
+    0.064,
+    "atak:3"
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "LeftLowerLeg/Lydka",
+    0.175,
+    "bieg:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "RightLowerLeg/Lydka",
+    0.175,
+    "bieg:9"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Plomyk srodek",
+    0.155,
+    "idle:54"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Plomyk",
+    0.145,
+    "atak:21"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Plomyk jezyk 1",
+    0.142,
+    "chod:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Plomyk srodek",
+    0.14,
+    "skok:12"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "Tail/Ogon nasada",
+    0.139,
+    "skok:0"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Plomyk jezyk 1",
+    0.133,
+    "skok:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Plomyk",
+    0.126,
+    "skok:3"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Plomyk",
+    0.125,
+    "idle:36"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Plomyk srodek",
+    0.117,
+    "atak:21"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Plomyk srodek",
+    0.116,
+    "idle:36"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Plomyk jezyk 1",
+    0.113,
+    "skok:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw_Gora (P)",
+    "RightLowerArm/Runa 1",
+    0.109,
+    "atak:6"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Plomyk jezyk 0",
+    0.103,
+    "chod:18"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "Head/Glowa",
+    0.103,
+    "skok:9"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Plomyk",
+    0.101,
+    "atak:24"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Plomyk jezyk 1",
+    0.095,
+    "chod:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon srodek",
+    0.091,
+    "skok:12"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "TailTip/Plomyk jezyk 1",
+    0.09,
+    "idle:51"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw_Gora",
+    "LeftLowerArm/Runa 1",
+    0.087,
+    "atak:3"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica (P)",
+    "RightLowerArm/Runa 0",
+    0.086,
+    "atak:9"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "LeftLowerLeg/Lydka",
+    0.085,
+    "bieg:3"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "RightLowerLeg/Lydka",
+    0.085,
+    "bieg:9"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "LeftLowerArm/Runa 1",
+    0.08,
+    "atak:9"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Ogon srodek",
+    0.078,
+    "chod:15"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica (P)",
+    "RightLowerArm/Runa 1",
+    0.076,
+    "atak:9"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Plomyk jezyk 0",
+    0.066,
+    "atak:18"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Ogon srodek",
+    0.062,
+    "atak:21"
+   ]
+  ],
+  "elf": [
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw_Gora",
+    "TailTip/Kita czubek",
+    0.217,
+    "atak:18"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "LeftLowerLeg/Lydka",
+    0.175,
+    "bieg:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "RightLowerLeg/Lydka",
+    0.175,
+    "bieg:9"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Kita czubek",
+    0.171,
+    "skok:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Kita zabek",
+    0.151,
+    "atak:24"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Kita",
+    0.15,
+    "idle:24"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Kita zabek 2",
+    0.144,
+    "chod:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "Tail/Ogon nasada",
+    0.143,
+    "skok:0"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Kita czubek",
+    0.142,
+    "chod:15"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Kita zabek",
+    0.133,
+    "idle:48"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "TailTip/Kita czubek",
+    0.13,
+    "idle:42"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Kita czubek",
+    0.127,
+    "idle:36"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "TailTip/Kita zabek 2",
+    0.121,
+    "chod:12"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Kita",
+    0.11,
+    "chod:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "TailTip/Kita",
+    0.109,
+    "chod:12"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Kita zabek 2",
+    0.109,
+    "chod:12"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "Head/Glowa",
+    0.103,
+    "skok:9"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "mag_kapcie_z_pomponem/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.095,
+    "chod:6"
+   ],
+   [
+    "mag_kapcie_z_pomponem/But_Stopa",
+    "Tail/Ogon nasada",
+    0.091,
+    "chod:3"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Kita",
+    0.088,
+    "bieg:6"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Kita",
+    0.086,
+    "skok:15"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "LeftLowerLeg/Lydka",
+    0.085,
+    "bieg:3"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "RightLowerLeg/Lydka",
+    0.085,
+    "bieg:9"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Kita czubek",
+    0.078,
+    "skok:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Kita zabek 2",
+    0.07,
+    "skok:12"
+   ]
+  ],
+  "ork": [
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon pasek 1",
+    0.181,
+    "skok:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon srodek",
+    0.177,
+    "skok:0"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "LeftLowerLeg/Lydka",
+    0.175,
+    "bieg:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "RightLowerLeg/Lydka",
+    0.175,
+    "bieg:9"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Ogon koncowka",
+    0.164,
+    "idle:6"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon pasek 2",
+    0.161,
+    "skok:12"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "Tail/Ogon nasada",
+    0.156,
+    "skok:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "Tail/Ogon pasek",
+    0.149,
+    "skok:15"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.13,
+    "idle:30"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon koncowka",
+    0.126,
+    "skok:12"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Ogon srodek",
+    0.12,
+    "idle:45"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Ogon srodek",
+    0.117,
+    "atak:3"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Ogon pasek 2",
+    0.117,
+    "chod:12"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "TailTip/Ogon koncowka",
+    0.114,
+    "atak:21"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Ogon pasek 1",
+    0.108,
+    "chod:12"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Ogon srodek",
+    0.108,
+    "chod:15"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.106,
+    "chod:15"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "Head/Glowa",
+    0.103,
+    "skok:9"
+   ],
+   [
+    "mag_kapcie_z_pomponem/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "TailTip/Ogon srodek",
+    0.086,
+    "idle:51"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon pasek 0",
+    0.086,
+    "chod:12"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Ogon koncowka",
+    0.085,
+    "chod:12"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "LeftLowerLeg/Lydka",
+    0.085,
+    "bieg:3"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "RightLowerLeg/Lydka",
+    0.085,
+    "bieg:9"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Ogon pasek 0",
+    0.085,
+    "skok:12"
+   ],
+   [
+    "mag_kapcie_z_pomponem/But_Stopa",
+    "Tail/Ogon nasada",
+    0.078,
+    "chod:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "TailTip/Ogon pasek 2",
+    0.068,
+    "idle:42"
+   ]
+  ],
+  "demon": [
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "LeftLowerLeg/Lydka",
+    0.105,
+    "chod:3"
+   ],
+   [
+    "mag_rekawice_do_zmywania/Rekawica",
+    "TailTip/Grot ogona",
+    0.101,
+    "chod:12"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "RightLowerLeg/Lydka",
+    0.101,
+    "chod:12"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Ogon srodek",
+    0.086,
+    "chod:12"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "Tail/Ogon nasada",
+    0.082,
+    "atak:3"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Rekaw",
+    "TailTip/Grot ogona",
+    0.075,
+    "atak:21"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata",
+    "RightUpperLeg/Nogawka",
+    0.072,
+    "atak:12"
+   ],
+   [
+    "mag_sznur_od_szlafroka/Pas",
+    "TailTip/Ogon srodek",
+    0.068,
+    "atak:21"
+   ],
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "TailTip/Grot ogona",
+    0.067,
+    "idle:51"
+   ],
+   [
+    "mag_kapcie_z_pomponem/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.062,
+    "chod:3"
+   ]
+  ]
+ },
+ "ruchome": {}
+}

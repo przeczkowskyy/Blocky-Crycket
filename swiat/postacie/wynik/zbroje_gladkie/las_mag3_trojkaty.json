@@ -1,0 +1,20 @@
+{
+ "mag_szlafmyca_medrca": {
+  "Helm": 1664
+ },
+ "mag_szata_z_zaslony": {
+  "Szata": 2000,
+  "Szata_Dol": 768,
+  "Rekaw": 600,
+  "Rekaw_Gora": 504
+ },
+ "mag_rekawiczki_kuglarza": {
+  "Rekawica": 824
+ },
+ "mag_pas_z_fiolkami": {
+  "Pas": 1912
+ },
+ "mag_pantofle_z_zawijasem": {
+  "But_Stopa": 676
+ }
+}

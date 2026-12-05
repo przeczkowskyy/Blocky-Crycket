@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Pawła (zbroje gładkie Lasu: Mag i Zwiadowca, 8 zestawów)
+- **Skąd:** polecenie Pawła z 5.12, punkt 5 — gładkie modele do setów Maga i Zwiadowcy Lasu.
+- **Modele:** 8 zestawów po 5 części według ikon 2D z 29.11 (`assets/processed/ZestawyIkony/Zestaw_{Mag,Zwiadowca}*`): Kuchenny Czarodziej, Piknikowy Pielgrzym, Mędrzec z Zasłony, Leśny Alchemik, Zwiadowca z Worka, Grzybiarz, Łucznik Drwal, Mszysty Kłusownik. Metoda „gładkie z ikon” (skill `modele-z-ikon`), plansza każdego zestawu i zbiorcza `swiat/postacie/wynik/zbroje_gladkie/_zbiorcza_las.jpg`. Kontrola 7 ras: pokrycie z zapasem, spoczynek czysty, w ruchu tyle co przyjęte szaty Dżungli.
+- **W grze (Studio):** 40 modeli wgranych (Approved) i wstawionych do `ReplicatedStorage/ZbrojeKota` pod id przedmiotów Lasu — zastępują klockowe stroje (razem 195 wzorów)); miejsce zapisane w Roblox jako wersja 876. Prawo „Use” dla gry nie nadane (brak zakresu, jak przy tarczach).
+- **Pokaz (punkt 7):** filmy z Blendera `swiat/postacie/wynik/zbroje_gladkie/las_mag3_film_bohater.mp4` i `las_zwiad3_film_bohater.mp4` (spoczynek, chód, atak; poza gitem).
+- **Pliki:** `swiat/postacie/zbroje_gladkie_las.py` (nowy), `swiat/postacie/zbroje_gladkie.py` (dołączenie modułu), `swiat/postacie/zbroje_gladkie_zasoby.json`, wyniki `swiat/postacie/wynik/zbroje_gladkie/las_*`, tekstury; [[Zadania]].
+
 ## 2026-12-05 · Claude Code u Pawła (tarcze 5 zestawów Wojownika Lasu)
 - **Skąd:** polecenie Pawła z 5.12: „6 rób tarcze” — arkusz Pawła `assets/refs/przedmioty_rycerz/tarcze_zestawow.png` (26.11).
 - **Modele:** Wieko Beczki (podwórkowy, Lv 1), Szalka Wagi (targowy, Lv 3), Pokrywka od Garnka (kuchenny, Lv 5), Dno Bańki na Mleko (mleczarz, Lv 7), Tarcza Giermka (giermek, Lv 10) — metoda „gładkie z ikon” (skill `modele-z-ikon`), 1,8–4,8 tys. trójkątów; plansza `swiat/postacie/wynik/bronie_gladkie/tarcze_las_plansza.jpg`. Kontrola chwytu z przesunięciem z gry (`tarcze_chwyt.py`): żaden klip walki nie wchodzi w ciało, ziemia ≥ +0,15. Miecze Lasu to modele z klocków, więc kontrola bez miecza.

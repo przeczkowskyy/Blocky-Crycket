@@ -1,0 +1,20 @@
+{
+ "mag_szpiczasty_lejek": {
+  "Helm": 1714
+ },
+ "mag_szlafrok_w_gwiazdki": {
+  "Szata": 2348,
+  "Szata_Dol": 768,
+  "Rekaw": 600,
+  "Rekaw_Gora": 504
+ },
+ "mag_rekawice_do_zmywania": {
+  "Rekawica": 968
+ },
+ "mag_sznur_od_szlafroka": {
+  "Pas": 1200
+ },
+ "mag_kapcie_z_pomponem": {
+  "But_Stopa": 740
+ }
+}

@@ -1417,5 +1417,365 @@
     "operacja": "f49ddb9e-1e0f-447d-a4a1-2b7c8fd5b8ea",
     "asset": "96001340342889",
     "moderacja": "Approved"
+  },
+  "mag_szpiczasty_lejek": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_szpiczasty_lejek.glb",
+    "sha256": "925baa0298485bce8eaf6b6b8e2a28038166df5ad1b44667b8bcba2611c13933",
+    "czas": "2026-12-05 04:35",
+    "operacja": "cdd50bf3-95fe-44a5-a4fd-e66823583081",
+    "asset": "87127173689445",
+    "moderacja": "Approved"
+  },
+  "mag_szlafrok_w_gwiazdki": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_szlafrok_w_gwiazdki.glb",
+    "sha256": "a91f939439f722a6afb42bc465224f32747fd5af9bce2c2475f8b6c34b399c16",
+    "czas": "2026-12-05 04:35",
+    "operacja": "c5d2d4a3-c40e-4351-a86a-6ddc95efff55",
+    "asset": "108878266899399",
+    "moderacja": "Approved"
+  },
+  "mag_rekawice_do_zmywania": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_rekawice_do_zmywania.glb",
+    "sha256": "25e2f6981ddc3ec331a87f38217afb5fb72c2a29bfd3f276f3aacd21e965a19d",
+    "czas": "2026-12-05 04:35",
+    "operacja": "a7fb548d-827d-4871-b74e-2dad33701621",
+    "asset": "124789639631373",
+    "moderacja": "Approved"
+  },
+  "mag_sznur_od_szlafroka": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_sznur_od_szlafroka.glb",
+    "sha256": "302d7a24ce7fc4e9d2d58006ee8f18ffc63ca91d4038a594491793b4fb9d238b",
+    "czas": "2026-12-05 04:36",
+    "operacja": "c3fa37b6-19b6-4d2f-8f5e-33d5c94db5c7",
+    "asset": "105663928114158",
+    "moderacja": "Approved"
+  },
+  "mag_kapcie_z_pomponem": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_kapcie_z_pomponem.glb",
+    "sha256": "b0b7fc8261ccb9a494515602dd5361438e9ad92d492fdec6fb59867ecf15c14a",
+    "czas": "2026-12-05 04:36",
+    "operacja": "e7ff2528-76e8-4cc0-a90b-06fba1cbad7c",
+    "asset": "129142022630698",
+    "moderacja": "Approved"
+  },
+  "mag_kapelusz_z_gazety": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_kapelusz_z_gazety.glb",
+    "sha256": "9a533940f913dda164ff3b59cc76d86fb0b913e07682ef183aa931693c1a3488",
+    "czas": "2026-12-05 04:36",
+    "operacja": "cb1a32d0-3018-4d5b-9090-a422abb360a1",
+    "asset": "103993016749578",
+    "moderacja": "Approved"
+  },
+  "mag_peleryna_z_obrusa": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_peleryna_z_obrusa.glb",
+    "sha256": "d2836d285b92c3617ae8f15ca97626f4988f9bd4257b4d3e7012a4d073cdcc2d",
+    "czas": "2026-12-05 04:36",
+    "operacja": "903fcaab-d80e-4e38-b897-c9ad7503f713",
+    "asset": "90452333509774",
+    "moderacja": "Approved"
+  },
+  "mag_mitenki_w_gwiazdki": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_mitenki_w_gwiazdki.glb",
+    "sha256": "05a8c326aad2adf17b5ed47727f1843c7cf95342f7557d306ae7623f03d2018d",
+    "czas": "2026-12-05 04:36",
+    "operacja": "a686c7c1-4eea-4c39-9bf1-03ba7cc3c302",
+    "asset": "101713379831455",
+    "moderacja": "Approved"
+  },
+  "mag_szarfa_w_gwiazdki": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_szarfa_w_gwiazdki.glb",
+    "sha256": "ee55ba9ebf85a86fa898af59051374b7d468957f9651d9e3aa69930c13fdb9e9",
+    "czas": "2026-12-05 04:36",
+    "operacja": "5f523a9b-a65e-4282-bb1e-34e712992e8d",
+    "asset": "97572287940491",
+    "moderacja": "Approved"
+  },
+  "mag_sandaly_pielgrzyma": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_sandaly_pielgrzyma.glb",
+    "sha256": "adaee75ed41c14ac56accf86fab688b68d03a3c9126fd4826a77eff1c6064aed",
+    "czas": "2026-12-05 04:36",
+    "operacja": "9f1f1d07-7bfb-45ee-b954-978230a1e89b",
+    "asset": "102323104301510",
+    "moderacja": "Approved"
+  },
+  "mag_szlafmyca_medrca": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_szlafmyca_medrca.glb",
+    "sha256": "b5d5639d0afbbdb2ebede6393d3e5a5f23a11c266f02dfe1422093ed5366dfed",
+    "czas": "2026-12-05 04:37",
+    "operacja": "adf97c05-f3e2-4525-951f-aff3b56f019f",
+    "asset": "125136792509214",
+    "moderacja": "Approved"
+  },
+  "mag_szata_z_zaslony": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_szata_z_zaslony.glb",
+    "sha256": "47edecbe21c114fdc6264fb5f65ff62a436050678a61400b9cf1323391677ce2",
+    "czas": "2026-12-05 04:37",
+    "operacja": "dbc19160-cc21-4d71-8d61-c600e3c1faa2",
+    "asset": "112798731792368",
+    "moderacja": "Approved"
+  },
+  "mag_rekawiczki_kuglarza": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_rekawiczki_kuglarza.glb",
+    "sha256": "f47f3e03187708fd35dfa3885fb89dcf8ab5c1b15015e58ae50f7f13a5b4b735",
+    "czas": "2026-12-05 04:37",
+    "operacja": "90580241-dc1b-4edf-bfc8-193a50582f7d",
+    "asset": "98650028651238",
+    "moderacja": "Approved"
+  },
+  "mag_pas_z_fiolkami": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_pas_z_fiolkami.glb",
+    "sha256": "59e31b344860c710a98edda6fea004fef1372df5149f43b7beba7f1a6e6bcfa2",
+    "czas": "2026-12-05 04:37",
+    "operacja": "7e2e8015-5895-439c-8bd0-e7705037ae2e",
+    "asset": "72663518299607",
+    "moderacja": "Approved"
+  },
+  "mag_pantofle_z_zawijasem": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_pantofle_z_zawijasem.glb",
+    "sha256": "5bb2f5f7d8054cd1e31053a7af4253029507ffb1e2bed560d73bb0515bb3f0d9",
+    "czas": "2026-12-05 04:37",
+    "operacja": "9d2e58f2-6f07-4fc3-bf7f-152cc7ef5841",
+    "asset": "117549264173373",
+    "moderacja": "Approved"
+  },
+  "mag_turban_z_recznika": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_turban_z_recznika.glb",
+    "sha256": "8235a89e559e9e3485b14d240a96cf43b81622755bc701d40e3234bd0ea379a0",
+    "czas": "2026-12-05 04:38",
+    "operacja": "61d8939e-9957-45ec-9ca6-d6b49e0d72fd",
+    "asset": "122303495822533",
+    "moderacja": "Approved"
+  },
+  "mag_kamizelka_alchemika": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_kamizelka_alchemika.glb",
+    "sha256": "483fed4fc5091c1cd411bdabdd54fde86d30767d4a6fc9ba132990369c9e08bc",
+    "czas": "2026-12-05 04:38",
+    "operacja": "14ce0366-1953-4f1c-b596-c4fd6545a5b7",
+    "asset": "82725118584498",
+    "moderacja": "Approved"
+  },
+  "mag_rekawice_alchemika": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_rekawice_alchemika.glb",
+    "sha256": "fda1fe3ba6ca0254eaa11b83059917d25bff9aabcbdfb63709bfcd89d20fb56f",
+    "czas": "2026-12-05 04:38",
+    "operacja": "97681a3c-0cf3-4805-8589-37a23ad23aae",
+    "asset": "133745167532916",
+    "moderacja": "Approved"
+  },
+  "mag_pas_alchemika": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_pas_alchemika.glb",
+    "sha256": "49102b5848a5e2055ec3077a133e458af5ecb558fd82d846baabe314b4d410fd",
+    "czas": "2026-12-05 04:38",
+    "operacja": "c72576dc-e77b-4a25-a22e-d9c9d71cbdb9",
+    "asset": "118955367239206",
+    "moderacja": "Approved"
+  },
+  "mag_filcowe_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_filcowe_buty.glb",
+    "sha256": "151b1c43cf36c2b48ebff99308de9b7937e2832b3e76384f6dcc0da687a03aae",
+    "czas": "2026-12-05 04:38",
+    "operacja": "4de87112-b71f-43f1-b719-f48148b6a5c3",
+    "asset": "112986246831802",
+    "moderacja": "Approved"
+  },
+  "zwiad_kaptur_z_worka": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_kaptur_z_worka.glb",
+    "sha256": "dc2a9c000e4d989dc3d1fc782dde95ad1f66a1d5d200b2cb16111d8962c1bdcc",
+    "czas": "2026-12-05 04:39",
+    "operacja": "b3ab01c0-2468-47fb-b073-7685168f5b13",
+    "asset": "135472823500041",
+    "moderacja": "Approved"
+  },
+  "zwiad_kurtka_z_kory": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_kurtka_z_kory.glb",
+    "sha256": "20fe88cd34c7f2b9f1ffb5f5b30a2c60430ce1d77e295c1d100ee48a0f00965f",
+    "czas": "2026-12-05 04:39",
+    "operacja": "21b88c5c-1cd5-4a40-9534-9f9d45eff3a8",
+    "asset": "78674181948030",
+    "moderacja": "Approved"
+  },
+  "zwiad_rekawiczki_bez_palcow": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_rekawiczki_bez_palcow.glb",
+    "sha256": "54564101e8bff10c887c6ee85f0fa5edf0347ef26f09e90ad5755ed3b031b982",
+    "czas": "2026-12-05 04:39",
+    "operacja": "24cfe5e1-0b06-4766-a17f-5b3b78d5313c",
+    "asset": "88281214971029",
+    "moderacja": "Approved"
+  },
+  "zwiad_pasek_z_pnacza": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_pasek_z_pnacza.glb",
+    "sha256": "82783d2437b3dc335bd51709f171ec9fe3cd61aea58c3b3af71003a6841756f4",
+    "czas": "2026-12-05 04:39",
+    "operacja": "3b7e6b10-1fd1-4934-8cb2-16923c42e63c",
+    "asset": "105314403336492",
+    "moderacja": "Approved"
+  },
+  "zwiad_trampki_wiewiorki": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_trampki_wiewiorki.glb",
+    "sha256": "322a96ab112442e576165628867d25eab3991b0591bfaf6aa8ea30689260adfa",
+    "czas": "2026-12-05 04:39",
+    "operacja": "f18626a1-0048-4e7a-b566-7c2fe49cda03",
+    "asset": "87766816409051",
+    "moderacja": "Approved"
+  },
+  "zwiad_czapka_grzybiarza": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_czapka_grzybiarza.glb",
+    "sha256": "267afe29f94be5a0e5d708a8444ffb796d662c056a140543ddee8f5e80f4ecf4",
+    "czas": "2026-12-05 04:39",
+    "operacja": "f6dbeab8-65de-4b3a-8eb8-378fd032582b",
+    "asset": "103066783154629",
+    "moderacja": "Approved"
+  },
+  "zwiad_kamizelka_z_kieszeniami": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_kamizelka_z_kieszeniami.glb",
+    "sha256": "9df807104794cefffa5005da896c1442eb8bada5e324c8ac2c6ebcd59ba9ff51",
+    "czas": "2026-12-05 04:40",
+    "operacja": "5ca8719c-acdf-48d0-bcae-4644a4b0c57b",
+    "asset": "71412887199512",
+    "moderacja": "Approved"
+  },
+  "zwiad_rekawice_zbieracza_jagod": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_rekawice_zbieracza_jagod.glb",
+    "sha256": "8cdcad0c67af593df0da3765a138ccdec0492d0f6fb2bc96fb14d024acfed858",
+    "czas": "2026-12-05 04:40",
+    "operacja": "2759c9e1-a782-4eb1-849a-538f8cbd46ea",
+    "asset": "132166939282135",
+    "moderacja": "Approved"
+  },
+  "zwiad_pas_zbieracza": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_pas_zbieracza.glb",
+    "sha256": "6874b8798e601559b039fd4aa0f8a36793553af6f280ec310f2843dc6df2d7bc",
+    "czas": "2026-12-05 04:40",
+    "operacja": "6633ee06-3083-4548-b85c-afd0a5af2f38",
+    "asset": "102630801499616",
+    "moderacja": "Approved"
+  },
+  "zwiad_lapcie_z_lyka": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_lapcie_z_lyka.glb",
+    "sha256": "2ae045ffe2bccf144e83f5c52dcdd841b9c19476312f8e44ca96ba70efac0a7b",
+    "czas": "2026-12-05 04:40",
+    "operacja": "6719def5-9180-42c5-9036-ae1f4f6686cc",
+    "asset": "93958971233778",
+    "moderacja": "Approved"
+  },
+  "zwiad_opaska_z_lopianu": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_opaska_z_lopianu.glb",
+    "sha256": "0cbcf89e20d06b1f774e98bd91e12c7cea1fe1c6b32309ce3d4421e0b456fc88",
+    "czas": "2026-12-05 04:40",
+    "operacja": "7abe9725-be2c-48a6-b62d-225daab2543d",
+    "asset": "89759101541348",
+    "moderacja": "Approved"
+  },
+  "zwiad_kubrak_drwala": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_kubrak_drwala.glb",
+    "sha256": "51e5a3b964ec96d700edb87d2f1ed1589a7fa6aa91a2f1b50fba52ae5bb49895",
+    "czas": "2026-12-05 04:40",
+    "operacja": "ce7287d2-225a-45eb-b443-5da755e52754",
+    "asset": "129373632018413",
+    "moderacja": "Approved"
+  },
+  "zwiad_opaski_lucznika": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_opaski_lucznika.glb",
+    "sha256": "b109d7e24df0f8f90a5ac9f784ade9e9e655ea918a66141a5f3cd604ce681803",
+    "czas": "2026-12-05 04:41",
+    "operacja": "5f6322c9-78b3-4e40-818f-204f6b45b66d",
+    "asset": "137494169306371",
+    "moderacja": "Approved"
+  },
+  "zwiad_pas_z_szyszkami": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_pas_z_szyszkami.glb",
+    "sha256": "69b799b08ea419c746c9b3bbb13dd6f5fe30933a083ee5e80a5724924947c42a",
+    "czas": "2026-12-05 04:41",
+    "operacja": "c8265c97-d8db-4543-a2f6-200c81f97f0d",
+    "asset": "81098338777311",
+    "moderacja": "Approved"
+  },
+  "zwiad_mokasyny_z_lisci": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_mokasyny_z_lisci.glb",
+    "sha256": "322abc0018528431580b9fa10c5cd5be79e60244f8191d84cfb76b3cc3e428b9",
+    "czas": "2026-12-05 04:41",
+    "operacja": "f03e2e15-876f-4214-8ee7-9486f41b4b6f",
+    "asset": "75821080963860",
+    "moderacja": "Approved"
+  },
+  "zwiad_kaptur_klusownika": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_kaptur_klusownika.glb",
+    "sha256": "64783a7c4efd023b0de17f3d760231b0d4d8ed43658c74fef450d0e8d4d6911b",
+    "czas": "2026-12-05 04:41",
+    "operacja": "609adb60-d25e-4d7a-b44e-dd9ceaa76a64",
+    "asset": "97219974843643",
+    "moderacja": "Approved"
+  },
+  "zwiad_plaszcz_z_mchu": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_plaszcz_z_mchu.glb",
+    "sha256": "9cc2b7de45cfc6f7598a77d5f8c56754e78f93b5f2b59764df437a8335a55212",
+    "czas": "2026-12-05 04:41",
+    "operacja": "6376fa42-f52d-436a-ae50-043c7e2f5cc1",
+    "asset": "113572308543146",
+    "moderacja": "Approved"
+  },
+  "zwiad_rekawice_z_pajeczyny": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_rekawice_z_pajeczyny.glb",
+    "sha256": "f57522825abd2be6e938fb50fa239461db9c3363808cdd32f861ae71ff39860c",
+    "czas": "2026-12-05 04:41",
+    "operacja": "c6d545bc-cad7-4f80-94df-f04e4c06e907",
+    "asset": "88082816682791",
+    "moderacja": "Approved"
+  },
+  "zwiad_pas_klusownika": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_pas_klusownika.glb",
+    "sha256": "dde6dd871b21c326cd0e4354ca775e9ca78283e1bb159cef80332d0dc365b524",
+    "czas": "2026-12-05 04:41",
+    "operacja": "75214e7c-50f7-4bce-a3d4-1cee2a0bf183",
+    "asset": "88329164041396",
+    "moderacja": "Approved"
+  },
+  "zwiad_buty_klusownika": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_buty_klusownika.glb",
+    "sha256": "60e4db8212cd76c585a9fb01b7cbacd62ee5438a175db2943bb14f120cb04045",
+    "czas": "2026-12-05 04:42",
+    "operacja": "902fffb5-7f84-4430-929e-b06e3a132b93",
+    "asset": "100410781526828",
+    "moderacja": "Approved"
   }
 }
