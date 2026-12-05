@@ -1890,4 +1890,4 @@ Szczegóły: menu kołowe w `src/client/EquipmentPanelClient.client.luau`, okno 
 Gra: bc
 
 Szczegóły: raport w panelu `r-20261205-191310-4c91` (scenorys 4 kadrów); notatka [[Scenka maga przy zaklinaniu — projekt (propozycja)]]. Zdanie agenta: (c) — model przedmiotu i kamera już są w `KinoLosowania`, a klip maga to obszar `model:npc_mag` Karola; ok. 2–3 h pracy agenta plus próba w Play.
-**Odpowiedź:**
+**Odpowiedź:** Paweł 5.12 na czacie z agentem: „no to dawaj, popraw animację maga jak najlepiej się da według ustaleń, zachowując kreskówkowy styl”. Agent zrobił to po stronie Pawła bez ruszania plików Karola (kopia maga sterowana kodem zamiast nowego klipu w `npc_mag.py`), więc wybór (a)/(b)/(c) przestał być potrzebny; Karol może jeszcze zdecydować, czy chce własny klip `zaklinanie` w rigu NPC.

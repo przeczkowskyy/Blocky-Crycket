@@ -1163,7 +1163,7 @@ Gra: bc
 - Przy podejściu komiksowy napis **„Psst”** i dźwięk; po wejściu okno zakupów za Robuxy z zakładkami **Bundle, Gamepass, waluta**; UI wygląda, jakby sprzedawca **rozpościerał płaszcz**.
 - Rozwija D-036 i D-086 (co sprzedajemy za Robuxy); zgodne z D-015 — bez losowań za Robuxy. Wykonanie: Paweł z agentem („ja to wygeneruję i to zrobię”).
 - Uwaga agenta (D-114): zgoda — tajemniczy handlarz to postać, którą gracze zapamiętują i nagrywają; pilnować, żeby zakładki pokazywały ceny wprost i nie zawierały losowań (D-015), a pakiety startowe nie przeskakiwały Strażnika Lasu.
-
+- **Stan 5.12:** wóz stoi na placu handlarza (Paweł: „zbudujmy go na placu w wolnym miejscu wedle tego, co kiedyś ustalaliśmy”) — `Workspace/WozHandlarza` z `swiat/woz_handlarza/generuj.py` (162 klocki w stylu miasteczka: śliwkowy wóz z turkusowym dachem, markiza w pasy, lada z miksturami, kryształami i monetami, beczka z mieczami, tarcze o skrzynię, latarnia, dyszel); ślepia mrugają i wodzą za graczem, przy podejściu dymek „Pssst...”, E przy ladzie otwiera okno sklepu (`src/client/WozHandlarzaClient.client.luau`). Dźwięk szeptu jeszcze zastępczy.
 ### D-203 Pety: magazyn z limitem, usuwanie zamiast sprzedaży, dwa jajka naraz; zarobek Rybek/s pod nazwą peta
 💡 propozycja · game design / pety · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:37, 19:41–19:42) · zaproponował: Paweł (Karol: „ok, jak uważasz”) — na głos, bez podpisu; zapisał: Claude Code
 Gra: bc
@@ -1472,3 +1472,4 @@ Gra: bc
 - Potrzebny nowy klip maga `zaklinanie` i rozbudowa efektów w plikach Karola (`npc_mag.py`, `KlientScenekKuzni.client.luau`) albo efekty po stronie `KinoLosowania.luau` (Paweł) — pytanie 179 w [[Pytania otwarte]].
 - Projekt i scenorys: [[Scenka maga przy zaklinaniu — projekt (propozycja)]]; plansza 4 kadrów w raporcie na panelu.
 - Uwaga agenta (D-114): zgadzam się — zaklinanie to moment hazardu, który się nagrywa; ryzyko zmęczenia przy seryjnym zaklinaniu (ok. 4,8 s) → „pomiń” albo skrót ok. 2 s od drugiego zaklęcia w ciągu minuty.
+- **Stan 5.12 (wieczór):** Paweł zlecił wykonanie („no to dawaj, popraw animację maga jak najlepiej się da według ustaleń, zachowując kreskówkowy styl — ciemne cienkie kreski obwodu”). Zrobione u Pawła bez ruszania plików Karola: nowy moduł `src/client/ScenkaMaga.luau` (woła go `KinoLosowania`); mag w scenie to lokalna kopia NPC Karola sterowana kodem (oryginał ukryty na czas scenki), wizualia scenki Karola przy enchanterze ukryte, jej dźwięki zostają. Obrysy: Highlight z ciemną kreską na efektach, kopii maga i przedmiocie, promień z ciemną obwódką, krąg run z ciemnymi krawędziami. Okno enchantera podaje id przedmiotu i kolory kul. Wdrożone w Studio; próba w Play bez zaklinania na serwerze (zapis gracza nietknięty).

@@ -42,6 +42,13 @@ Kolory kul i aury biorą się z palety rzadkości, której już używa błysk sc
 ## Uwaga agenta (D-114)
 Zgadzam się, że to warto zrobić. Zaklinanie to moment hazardu, który gracze nagrywają, a mag, który „wkłada” czar w ich broń, daje wartość, której sama karta nie ma. Ryzyko jest to samo co w kuźni: przy seryjnym zaklinaniu 4,8 s za każdym razem może męczyć. Proponuję przycisk „pomiń” albo skróconą scenkę (sam kanał i błysk, ok. 2 s) od drugiego zaklęcia w ciągu minuty.
 
+## Stan implementacji
+- [x] 2026-12-05: zrobione po zleceniu Pawła — `src/client/ScenkaMaga.luau` (fazy, pozy maga, krąg run na SurfaceGui, promień z ciemną obwódką, kulki energii, unoszące się runy, kule rzadkości ze smugami, słupy światła, aura przedmiotu, podskok maga od Epic), `KinoLosowania.luau` (kadr z przodu i wyżej, najazd na krąg), `OknoEnchanteraClient` (id przedmiotu i kolory kul Rare / Epic / Legendary).
+- [x] Mag: lokalna kopia NPC Karola sterowana kodem — pliki Karola (`npc_mag.py`, `KlientScenekKuzni`, `KlientNpc`) nietknięte; jego krąg i iskry przy enchanterze są na ten czas ukryte.
+- [x] Karta wyniku wchodzi po odsłonięciu (1,1 s, od Epic 1,8 s), film z Play w raporcie na panelu.
+- [ ] Przycisk „pomiń” albo skrót od drugiego zaklęcia z rzędu (uwaga D-114) — do decyzji Pawła po obejrzeniu.
+- [ ] Dźwięki: dziś ładowanie i „dzyń” z okien losowania oraz dźwięki scenki Karola.
+
 ## Do ustalenia
 - Czy Paweł chce tę wersję (albo co zmienić w scenorysie)?
 - Kto buduje: Karol w swoich plikach, czy agent Pawła za zgodą Karola (pytanie w [[Pytania otwarte]]).

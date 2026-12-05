@@ -281,6 +281,7 @@ guzik.Activated:Connect(function()
 	if not wybrany then
 		return say("Put a weapon on the table first")
 	end
+	local naLadzie = przedmioty[wybrany] -- model tego przedmiotu leży w kręgu maga w scence (D-238)
 	local w = Dostawca.zaklnij(wybrany)
 	if not w.ok then
 		return say(w.tekst or "Cannot enchant")
@@ -295,7 +296,15 @@ guzik.Activated:Connect(function()
 	zajete = true
 	-- SCENKA: okno znika, w świecie gra animacja maga (Karol — sygnał ScenkaLosowania), mały bęben stoi u dołu ekranu
 	pokazOkno(false)
-	L.scenka("start", "enchanter", { czas = L.CZAS_BEBNA, gui = gui })
+	local koloryKul = {}
+	for _, rz in { "Rare", "Epic", "Legendary" } do
+		local r = Dane.RzadkoscPoId[rz]
+		if r and typeof(r.kolor) == "Color3" then
+			table.insert(koloryKul, r.kolor)
+		end
+	end
+	L.scenka("start", "enchanter", { czas = L.CZAS_BEBNA, gui = gui, przedmiot = naLadzie and naLadzie.id,
+		slot = naLadzie and naLadzie.slot, kolory = koloryKul })
 	L.sound("charge", 0.3, 1.2) -- dźwięk zastępczy, dopóki nie ma animacji maga
 	-- pola bębna: zaklęcia na kaflach swojej rzadkości; wagi taśmy = prawdziwe szanse
 	local pula = {}
@@ -309,7 +318,8 @@ guzik.Activated:Connect(function()
 		local stopien = Dane.StopienRzadkosci[r.id]
 		L.scenka("wynik", "enchanter", { kolor = r.kolor, mocna = stopien >= 3 })
 		L.rzadkieTrafienie(scena, r.kolor, r.nazwa .. " SPELL!", stopien, true)
-		task.delay(stopien >= 3 and 1.1 or 0.25, function()
+		-- karta po odsłonięciu przedmiotu w scenie maga (aura i obrót muszą być widoczne, D-238)
+		task.delay(stopien >= 3 and 1.8 or 1.1, function()
 			L.karta(scena, PLYTA, { ikona = Icons[w.zaklecie.ikona], nazwa = w.zaklecie.nazwa .. " " .. Dane.Tiery[w.tier].nazwa,
 				podtytul = r.nazwa .. "  ·  TIER " .. Dane.Tiery[w.tier].nazwa, kolor = r.kolor, rzadkosc = r.id, linie = { Dane.opisZaklecia(w.zaklecie, w.tier) } }, function()
 				L.scenka("koniec", "enchanter")

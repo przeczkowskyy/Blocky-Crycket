@@ -1,0 +1,25 @@
+{
+ "id": "r-20261205-195356-687f",
+ "tytul": "Scenka maga przy zaklinaniu i wóz handlarza na placu — film z gry",
+ "opis_md": "Film z Play w Studio (35 s): dwa zaklinania u maga (Rare, potem Legendary), a potem wóz handlarza na placu i okno sklepu za Robuxy.\n\n**Scenka maga (D-238, propozycja):**\n- 0–0,6 s: mag unosi kostur, przedmiot gracza opada w krąg run na ladzie.\n- 0,6–1,8 s: promień z kryształu w przedmiot (ciemna obwódka), kulki energii, unoszące się runy.\n- 1,8–3,3 s: trzy kule w kolorach Rare / Epic / Legendary, słupy światła, drżenie.\n- Odsłonięcie: przedmiot staje w aurze koloru rzadkości, mag się cieszy, a od Epic podskakuje. Karta wyniku wchodzi dopiero po tym (1,1 s, od Epic 1,8 s).\n- Mag w scenie to lokalna kopia NPC Karola sterowana kodem, więc pliki Karola nie są ruszane.\n\n**Wóz handlarza (D-202):** stoi na wolnym miejscu placu handlarza, okienkiem do uliczki. Ślepia w okienku mrugają i wodzą za graczem, przy podejściu pojawia się dymek „Pssst...”, a E przy ladzie otwiera okno sklepu za Robuxy. Dźwięk „Pssst” jest na razie zastępczy.\n\nDo decyzji Pawła: przycisk „pomiń” albo krótsza scenka od drugiego zaklęcia z rzędu (żeby seryjne zaklinanie nie męczyło).",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-05T19:53:56+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Gra/Scenka maga przy zaklinaniu — projekt (propozycja).md",
+   "etykieta": "Scenka maga"
+  },
+  {
+   "typ": "studio",
+   "cel": "Workspace/WozHandlarza",
+   "etykieta": "Wóz handlarza"
+  }
+ ],
+ "zrzuty": [],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}

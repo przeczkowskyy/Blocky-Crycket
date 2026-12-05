@@ -30,6 +30,14 @@ local function grafika(n: string): string?
 	return if type(v) == "string" and v ~= "" then v else nil
 end
 
+-- scenka maga przy zaklinaniu (D-238): osobny moduł obok
+local okMaga, SM = pcall(function()
+	return require(script.Parent:WaitForChild("ScenkaMaga", 5)) :: any
+end)
+if not okMaga or type(SM) ~= "table" then
+	SM = nil
+end
+
 local K = {}
 local gracz = Players.LocalPlayer
 local stan: any = nil -- trwająca scenka
@@ -87,20 +95,25 @@ local function miejsce(rodzaj: string): (Vector3?, Vector3?)
 	if mag and mag:IsA("Model") then
 		akt = mag:GetPivot().Position
 	end
+	if not akt and SM then
+		akt = SM.aktor()
+	end
 	return cel, akt
 end
 
 ------------------------------------------------------------ kadr: kamera z boku-przodu, bez ścian między nią a celem
-local function kadr(cel: Vector3, akt: Vector3?, pomin: { Instance }): (Vector3, Vector3)
+local function kadr(cel: Vector3, akt: Vector3?, pomin: { Instance }, mag: boolean?): (Vector3, Vector3)
 	local d = if akt then (akt - cel) * Vector3.new(1, 0, 1) else Vector3.new(0, 0, -1)
 	d = if d.Magnitude > 0.1 then d.Unit else Vector3.new(0, 0, -1)
-	local patrz = (if akt then cel:Lerp(akt, 0.3) else cel) + Vector3.new(0, 0.9, 0)
+	-- u maga kadr z przodu i wyżej, żeby zmieścił się uniesiony kostur i krąg na ladzie
+	local patrz = (if akt then cel:Lerp(akt, 0.3) else cel) + Vector3.new(0, if mag then 1.5 else 0.9, 0)
 	local rp = RaycastParams.new()
 	rp.FilterType = Enum.RaycastFilterType.Exclude
 	rp.FilterDescendantsInstances = pomin
-	local DYST, WYS = 7.5, 2.6
+	local DYST, WYS = if mag then 8.5 else 7.5, if mag then 3.4 else 2.6
 	local najlepsza, najdalej = nil, -1
-	for _, kat in { 35, -35, 55, -55, 15, -15, 80, -80 } do
+	local katy = if mag then { 18, -18, 8, -8, 30, -30, 45, -45 } else { 35, -35, 55, -55, 15, -15, 80, -80 }
+	for _, kat in katy do
 		local r = math.rad(kat)
 		local kier = -d
 		kier = Vector3.new(kier.X * math.cos(r) - kier.Z * math.sin(r), 0, kier.X * math.sin(r) + kier.Z * math.cos(r))
@@ -335,6 +348,9 @@ end
 local function sprzataj(s: any)
 	workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
 	pokaz(s)
+	if s.mag then
+		pcall(SM.sprzataj, s)
+	end
 	if s.polaczenie then
 		s.polaczenie:Disconnect()
 		s.polaczenie = nil
@@ -420,7 +436,7 @@ function K.start(rodzaj: string, dane: any)
 	if kow then
 		table.insert(pomin, kow)
 	end
-	local poz, patrz = kadr(cel, akt, pomin)
+	local poz, patrz = kadr(cel, akt, pomin, rodzaj == "enchanter")
 	s.poz, s.patrz = poz, patrz
 	s.najazd = 0 -- 0 → 1 przy wyniku
 	s.wstrzas = 0
@@ -441,6 +457,18 @@ function K.start(rodzaj: string, dane: any)
 		NumberRange.new(6, 13), NumberRange.new(0.35, 0.7), Vector3.new(0, -26, 0), 1)
 	iskry.Parent.Position = Vector3.new(0, -1.1, 0)
 	s.iskry = iskry
+
+	-- enchanter: scenka maga (krąg run, przedmiot na ladzie, promień, kule, reakcja maga)
+	if rodzaj == "enchanter" and SM then
+		local ok, w = pcall(SM.start, s, d, modelPrzedmiotu)
+		if ok and w then
+			s.mag = true
+			s.fokus = s.m.srodek
+			dym.Rate = 0
+		elseif not ok then
+			warn("[KinoLosowania] scenka maga: " .. tostring(w))
+		end
+	end
 
 	-- chmurka mgły z „?” nad kowadłem (do końca bębna)
 	if rodzaj == "kuznia" then
@@ -481,8 +509,15 @@ function K.start(rodzaj: string, dane: any)
 	local obuch = kow and kow:FindFirstChild("Obuch", true)
 	local poprzY, wDol = nil, false
 	local ostatnie = 0
-	s.polaczenie = RunService.Heartbeat:Connect(function()
+	s.polaczenie = RunService.Heartbeat:Connect(function(dt)
 		local t = os.clock() - s.t0
+		if s.mag then
+			local ok, blad = pcall(SM.krok, s, t, dt)
+			if not ok and not s.bladMaga then
+				s.bladMaga = true
+				warn("[KinoLosowania] scenka maga: " .. tostring(blad))
+			end
+		end
 		if obuch and obuch:IsA("BasePart") then
 			local y = obuch.Position.Y
 			if poprzY then
@@ -499,7 +534,7 @@ function K.start(rodzaj: string, dane: any)
 				end
 			end
 			poprzY = y
-		elseif rodzaj ~= "kuznia" and t - ostatnie > 0.6 and not s.wynik then
+		elseif rodzaj ~= "kuznia" and not s.mag and t - ostatnie > 0.6 and not s.wynik then
 			ostatnie = t
 			iskry:Emit(5)
 		end
@@ -529,7 +564,7 @@ function K.start(rodzaj: string, dane: any)
 		local orb = math.rad(math.sin(t * 0.35) * 6)
 		kier = Vector3.new(kier.X * math.cos(orb) - kier.Z * math.sin(orb), kier.Y, kier.X * math.sin(orb) + kier.Z * math.cos(orb))
 		local najazd = s.najazd :: number
-		local patrz = s.patrz:Lerp(cel + Vector3.new(0, 1.5, 0), najazd * 0.8)
+		local patrz = s.patrz:Lerp((s.fokus or cel) + Vector3.new(0, 1.5, 0), najazd * 0.8)
 		local poz = patrz + kier * (1 - 0.38 * najazd)
 		local cf = CFrame.lookAt(poz, patrz)
 		if s.wstrzas > 0 then
@@ -611,6 +646,9 @@ function K.wynik(rodzaj: string, dane: any)
 				task.wait()
 			end
 		end)
+	end
+	if s.mag then
+		pcall(SM.wynik, s, kol, mocna)
 	end
 	s.iskry.Color = ColorSequence.new(kol)
 	s.iskry:Emit(if mocna then 45 else 22)

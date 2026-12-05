@@ -30,14 +30,15 @@ Format [[Instrukcja promptów — Glossy Ink|Glossy Ink]]: stały początek + ś
 
 ## Do ustalenia
 - **Co naprawdę sprzedajemy** i za ile (D-036, D-086) — produkty na makiecie to atrapy; pakiet startowy nie może przeskakiwać Strażnika Lasu (uwaga przy D-202).
-- **Miejsce wagonu:** plac pod wózek jest w repozytorium od 30.11 (agent Karola: wolne 14 × 10 st, współrzędne `plac_handlarza` w `swiat/miasteczko_bazar/znaczniki.json`) — wagon jeszcze nie stoi.
+- **Miejsce wagonu:** plac pod wózek jest w repozytorium od 30.11 (agent Karola: wolne 14 × 10 st, współrzędne `plac_handlarza` w `swiat/miasteczko_bazar/znaczniki.json`) — wóz stoi od 5.12 (środek 958,5; −672,3, okienkiem do uliczki).
 - **Dźwięk „Pssst”:** z biblioteki Roblox albo wygenerowany (Paweł dopuścił oba).
 
 ## Stan implementacji
 - [x] 2026-11-30: grafiki wygenerowane i obrobione (okno-płaszcz, 9 ikon, 7 części okna z szyldem), makieta okna w drugiej wersji
 - [x] 2026-11-30: makieta przyjęta przez Pawła („wygląda naprawdę fajnie”), grafiki wgrane po jego „tak”
 - [x] 2026-11-30 (noc): **okno w grze pod przyciskiem Shop w HUD** (Paweł: „żeby na razie otwierał się z przycisku”) — `src/client/SklepRobuxClient.client.luau`, oferta-atrapy w `src/shared/SklepRobuxDane.luau`; przewijana lista, zakładki przewijają do sekcji i podświetlają się przy przewijaniu; przycisk kupna na razie tylko odpowiada napisem handlarza
-- [ ] Wagon handlarza w świecie: ślepia, „Pssst”, towary na parapecie, miecze i tarcze oparte o wagon
+- [x] 2026-12-05: wóz handlarza na placu (`Workspace/WozHandlarza`, `swiat/woz_handlarza/`): ślepia mrugają i wodzą za graczem, dymek „Pssst...”, towary na ladzie, miecze w beczce i tarcze o skrzynię, E przy ladzie otwiera to okno (`src/client/WozHandlarzaClient.client.luau`)
+- [ ] Prawdziwy dźwięk szeptu „Pssst” (dziś zastępcze magiczne „dzyń”)
 - [ ] Prawdziwe produkty (Developer Products / Game Passes) i obsługa zakupów na serwerze
 
 ## Powiązane
