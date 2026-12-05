@@ -17,15 +17,26 @@ liczba chmur nie wystarczyła”):
   • mniej chmur (34 zamiast 47), lżej rozstawione — ruch daje obrót nieba (swiat/niebo/zbuduj.py → Workspace/NieboRuch,
     Sky.SkyboxOrientation), więc nie trzeba zapychać horyzontu.
 
+Poprawka 5.12.2026 (Karol: „jak patrzę do góry, chmury są lekko przecięte w niektórych miejscach”): ściana górna
+(i dolna) była ułożona inaczej niż czyta ją Roblox — Roblox kładzie SkyboxUp obrócony o 90° w lewo, a SkyboxDn o 90°
+w prawo względem dawnego rzutu. Tło zależy tylko od wysokości, więc obrót było widać wyłącznie na chmurach, które
+wchodzą na ścianę górną (wysokie chmury, ok. 35–49° nad horyzontem): ucięte prosto na krawędzi ściany i kawałki
+chmur w złym miejscu nad głową. Układ ścian ustalony z domyślnego nieba Robloxa (sky512_*.tex z instalacji Studio:
+krawędzie sąsiednich ścian zgadzają się co do piksela tylko w tym układzie) i zapisany w STYKI_ROBLOX; test
+test_styki_jak_w_robloksie sprawdza wszystkie 12 krawędzi sześcianu, a --do-gory pokazuje niebo złożone tak jak w grze.
+
 Sześć ścian skyboxa liczonych z KIERUNKU patrzenia (dla każdego piksela ściany wektor ze środka sześcianu), więc
-ściany schodzą się bez szwów — o ile przypisanie ścian do kierunków zgadza się z Robloxem (MAPA i ROBLOX niżej;
-sprawdzone zrzutami w Studio 29.11). Kontur i cień liczone w płaszczyźnie każdej chmury, nie na płaskim obrazie
-ściany — dlatego nie ma przerw na krawędziach ścian. Wynik deterministyczny (ziarno).
+ściany schodzą się bez szwów — o ile przypisanie ścian do kierunków zgadza się z Robloxem (MAPA, ROBLOX i STYKI_ROBLOX
+niżej). Kontur i cień liczone w płaszczyźnie każdej chmury, nie na płaskim obrazie ściany — dlatego nie ma przerw na
+krawędziach ścian. Wynik deterministyczny (ziarno).
 
     python -B swiat/niebo/niebo_kreskowka.py                  # 6 × PNG 1024 do assets/processed/Niebo/
     python -B swiat/niebo/niebo_kreskowka.py --bok 256 --wyj <katalog>   # szybki podgląd
     python -B swiat/niebo/niebo_kreskowka.py --plansza <plik.png>         # rozłożony sześcian (krzyż) do obejrzenia
     python -B swiat/niebo/niebo_kreskowka.py --widok <plik.png>           # cztery widoki „oczami gracza” (pole 70°)
+    python -B swiat/niebo/niebo_kreskowka.py --do-gory <plik.png> [--z-plikow <katalog>]
+        # widok w górę (62° i 78°, cztery kierunki) i panorama górnej półkuli złożone z PLIKÓW ścian tak, jak składa
+        # je Roblox, z krawędziami ścian zaznaczonymi czerwoną kreską; --z-plikow: inny katalog ścian (np. stare)
 """
 import argparse
 import math
@@ -45,14 +56,29 @@ WYJ = os.path.join(REPO, "assets", "processed", "Niebo")
 # Lighting.NieboKreskowka (29.11.2026); stare niebo Robloxa leży w ServerStorage.KopieLighting_2911.
 ROBLOX = {"SkyboxFt": "Niebo_Ft", "SkyboxBk": "Niebo_Bk", "SkyboxLf": "Niebo_Rt", "SkyboxRt": "Niebo_Lf",
           "SkyboxUp": "Niebo_Up", "SkyboxDn": "Niebo_Dn"}
+# Up i Dn w układzie Robloxa (5.12.2026): prawa krawędź Niebo_Up styka się z górą Niebo_Ft (prawy górny róg Up = prawy
+# górny róg Ft), dolna — z górą Niebo_Lf; prawa krawędź Niebo_Dn z dołem Niebo_Ft. Do 5.12 było (u, 1, v) i (u, −1, −v)
+# — obraz górny obrócony o 90° względem tego, co pokazuje Roblox (przecięte chmury nad głową).
 MAPA = {
     "Ft": lambda u, v: (u, v, -np.ones_like(u)),
     "Rt": lambda u, v: (np.ones_like(u), v, u),
     "Bk": lambda u, v: (-u, v, np.ones_like(u)),
     "Lf": lambda u, v: (-np.ones_like(u), v, -u),
-    "Up": lambda u, v: (u, np.ones_like(u), v),
-    "Dn": lambda u, v: (u, -np.ones_like(u), -v),
+    "Up": lambda u, v: (v, np.ones_like(u), -u),
+    "Dn": lambda u, v: (-v, -np.ones_like(u), -u),
 }
+# Styki ścian tak, jak czyta je Roblox (właściwości Sky.Skybox*), zmierzone na domyślnym niebie Robloxa (sky512_*.tex,
+# 5.12.2026: na każdym z 12 styków średnia różnica 0,3–1,0 na 255, na złych dopasowaniach 5–18):
+# (ściana A, krawędź A, ściana B, krawędź B, A czytana od końca). Krawędzie: T/B — wiersz górny/dolny od lewej,
+# L/R — kolumna lewa/prawa od góry.
+STYKI_ROBLOX = [
+    ("Ft", "R", "Lf", "L", False), ("Lf", "R", "Bk", "L", False),
+    ("Bk", "R", "Rt", "L", False), ("Rt", "R", "Ft", "L", False),
+    ("Up", "T", "Lf", "T", True), ("Up", "B", "Rt", "T", False),
+    ("Up", "L", "Bk", "T", False), ("Up", "R", "Ft", "T", True),
+    ("Dn", "T", "Rt", "B", False), ("Dn", "B", "Lf", "B", True),
+    ("Dn", "L", "Bk", "B", True), ("Dn", "R", "Ft", "B", False),
+]
 
 ZENIT = np.array([46, 132, 232], np.float32) / 255
 SRODEK = np.array([92, 178, 246], np.float32) / 255
@@ -294,11 +320,13 @@ def widok(CH, az, pochylenie=12.0, pole=70.0, szer=960, wys=540):
 
 
 def plansza(obrazy, plik):
-    """Krzyż: Up nad Ft; w rzędzie Lf Ft Rt Bk; Dn pod Ft — do obejrzenia ciągłości."""
+    """Krzyż: Up nad Ft; w rzędzie Lf Ft Rt Bk; Dn pod Ft — do obejrzenia ciągłości. Up i Dn obrócone tylko na planszy
+    (w pliku leżą w układzie Robloxa), żeby ich krawędź stykała się z Ft."""
     b = obrazy["Ft"].size[0]
     p = Image.new("RGB", (4 * b, 3 * b), (40, 40, 40))
+    obrot = {"Up": Image.ROTATE_270, "Dn": Image.ROTATE_90}
     for n, (x, y) in {"Up": (1, 0), "Lf": (0, 1), "Ft": (1, 1), "Rt": (2, 1), "Bk": (3, 1), "Dn": (1, 2)}.items():
-        p.paste(obrazy[n], (x * b, y * b))
+        p.paste(obrazy[n].transpose(obrot[n]) if n in obrot else obrazy[n], (x * b, y * b))
     if p.size[0] > 2048:                                   # plansza do oglądania i do repo — połowa rozmiaru wystarcza
         p = p.resize((2048, 1536), Image.LANCZOS)
     p.save(plik, optimize=True)
@@ -311,6 +339,113 @@ def plansza_widokow(CH, plik, szer=960, wys=540):
     p.save(plik, optimize=True)
 
 
+# ------------------------------------------------------------------ niebo złożone z plików ścian tak jak w Robloxie
+
+def _krawedz(a, k, glebiej=0):
+    """Krawędź k obrazu a (glebiej=1: sąsiedni wiersz / kolumna do środka ściany)."""
+    return {"T": a[glebiej], "B": a[-1 - glebiej], "L": a[:, glebiej], "R": a[:, -1 - glebiej]}[k]
+
+
+def styki(obrazy):
+    """Różnice na 12 krawędziach sześcianu złożonego jak w Robloxie (STYKI_ROBLOX). obrazy: {nazwa ściany generatora
+    („Ft”, „Rt”…): tablica H×W×3 w skali 0–255}. Zwraca [(opis, skok na styku, skok wewnątrz ścian)]: średnia różnica
+    między krawędziami dwóch ścian i — do porównania — średnia różnica między krawędzią a sąsiednim wierszem tej samej
+    ściany (też jeden piksel). Na dobrym styku oba skoki są podobne w każdej rozdzielczości; na przeciętej chmurze
+    skok na styku jest wielokrotnie większy."""
+    plik = {wl[len("Skybox"):]: n[len("Niebo_"):] for wl, n in ROBLOX.items()}       # właściwość Sky → ściana
+    wynik = []
+    for a, ka, b, kb, odwr in STYKI_ROBLOX:
+        A, B = np.asarray(obrazy[plik[a]], np.float32), np.asarray(obrazy[plik[b]], np.float32)
+        x, y = _krawedz(A, ka), _krawedz(B, kb)
+        styk = np.abs((x[::-1] if odwr else x) - y).max(axis=-1)
+        wewn = 0.5 * (np.abs(x - _krawedz(A, ka, 1)).max(axis=-1) + np.abs(y - _krawedz(B, kb, 1)).max(axis=-1))
+        wynik.append(("Skybox%s.%s–Skybox%s.%s" % (a, ka, b, kb), float(styk.mean()), float(wewn.mean())))
+    return wynik
+
+
+def _odwrotne_mapy():
+    """Dla każdej ściany macierz M⁻¹: kierunek d → s·(u, v, 1) (MAPA jest liniowa w u, v)."""
+    wynik = {}
+    for n, f in MAPA.items():
+        z, o = np.zeros(1, np.float32), np.ones(1, np.float32)
+        p = [np.array([float(c[0]) for c in f(uu, vv)]) for uu, vv in ((o, z), (z, o), (z, z))]
+        wynik[n] = np.linalg.inv(np.stack([p[0] - p[2], p[1] - p[2], p[2]], 1))
+    return wynik
+
+
+def probkuj(obrazy, D):
+    """Kolor nieba w kierunkach D (N×3) z plików ścian (tablice H×W×3) i numer ściany każdego kierunku."""
+    K = np.zeros((len(D), 3), np.float32)
+    sc = np.full(len(D), -1)
+    for i, (n, minv) in enumerate(_odwrotne_mapy().items()):
+        q = D @ minv.T
+        dodatnie = q[:, 2] > 1e-6
+        mian = np.where(dodatnie, q[:, 2], 1.0)
+        u, v = q[:, 0] / mian, q[:, 1] / mian
+        idx = np.nonzero(dodatnie & (np.abs(u) <= 1.0001) & (np.abs(v) <= 1.0001) & (sc < 0))[0]
+        if idx.size == 0:
+            continue
+        im = obrazy[n]
+        bok = im.shape[0]
+        x = np.clip((u[idx] + 1) / 2 * bok - 0.5, 0, bok - 1)
+        y = np.clip((1 - v[idx]) / 2 * bok - 0.5, 0, bok - 1)
+        x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int)
+        x1, y1 = np.minimum(x0 + 1, bok - 1), np.minimum(y0 + 1, bok - 1)
+        fx, fy = (x - x0)[:, None], (y - y0)[:, None]
+        K[idx] = ((im[y0, x0] * (1 - fx) + im[y0, x1] * fx) * (1 - fy) + (im[y1, x0] * (1 - fx) + im[y1, x1] * fx) * fy)
+        sc[idx] = i
+    return K, sc
+
+
+def _obraz_z_plikow(obrazy, D, ksztalt, krawedzie=True):
+    K, sc = probkuj(obrazy, D)
+    K, sc = K.reshape(ksztalt + (3,)), sc.reshape(ksztalt)
+    if krawedzie:                                       # przerywana czerwona kreska na krawędzi ściany sześcianu
+        kr = np.zeros(ksztalt, bool)
+        kr[:-1] |= sc[:-1] != sc[1:]
+        kr[:, :-1] |= sc[:, :-1] != sc[:, 1:]
+        yy, xx = np.nonzero(kr)
+        m = ((xx + yy) // 6) % 2 == 0
+        K[yy[m], xx[m]] = K[yy[m], xx[m]] * 0.45 + np.array([255, 40, 40], np.float32) * 0.55
+    return Image.fromarray(np.clip(K + 0.5, 0, 255).astype(np.uint8), "RGB")
+
+
+def _kamera(az, el, pole, szer, wys):
+    f = _wektor(az, el)
+    a = math.radians(az)
+    prawo = np.array([math.cos(a), 0.0, math.sin(a)], np.float32)
+    gora = np.cross(prawo, f)
+    gora = gora / np.linalg.norm(gora)
+    th = math.tan(math.radians(pole) / 2)
+    xs = ((np.arange(szer) + 0.5) / szer * 2 - 1) * th * szer / wys
+    ys = (1 - (np.arange(wys) + 0.5) / wys * 2) * th
+    U, V = np.meshgrid(xs, ys)
+    D = f[None, :] + U.reshape(-1, 1) * prawo[None, :] + V.reshape(-1, 1) * gora[None, :]
+    return (D / np.linalg.norm(D, axis=1, keepdims=True)).astype(np.float32)
+
+
+def plansza_do_gory(obrazy, szer=480, wys=360, krawedzie=True):
+    """Widok w górę z plików ścian, złożony jak w Robloxie: rząd 62° i rząd 78° nad horyzontem w czterech kierunkach
+    (pole 70°), pod spodem panorama górnej półkuli (góra = zenit, dół = horyzont)."""
+    pw = 4 * szer * 2 // 8
+    p = Image.new("RGB", (4 * szer, 2 * wys + pw), (30, 30, 30))
+    for i, az in enumerate((0, 90, 180, 270)):
+        for j, el in enumerate((62, 78)):
+            p.paste(_obraz_z_plikow(obrazy, _kamera(az, el, 70.0, szer, wys), (wys, szer), krawedzie),
+                    (i * szer, j * wys))
+    az = np.radians((np.arange(4 * szer) + 0.5) / (4 * szer) * 360)
+    el = np.radians(90 - (np.arange(pw) + 0.5) / pw * 90)
+    A, E = np.meshgrid(az, el)
+    D = np.stack([np.cos(E) * np.sin(A), np.sin(E), -np.cos(E) * np.cos(A)], -1).reshape(-1, 3).astype(np.float32)
+    p.paste(_obraz_z_plikow(obrazy, D, (pw, 4 * szer), krawedzie), (0, 2 * wys))
+    return p
+
+
+def wczytaj_sciany(katalog):
+    return {n: np.asarray(Image.open(os.path.join(katalog, "Niebo_%s.png" % n)).convert("RGB"), np.float32)
+            for n in MAPA}
+
+
 def main():
     ap = argparse.ArgumentParser(description="Kreskówkowe niebo B&C (6 ścian skyboxa)")
     ap.add_argument("--bok", type=int, default=1024)
@@ -318,7 +453,9 @@ def main():
     ap.add_argument("--ziarno", type=int, default=29)
     ap.add_argument("--plansza")
     ap.add_argument("--widok", help="plik PNG: cztery widoki z kamery gracza (bez zapisu ścian, gdy podany sam)")
-    ap.add_argument("--bez-scian", action="store_true", help="tylko --widok, bez liczenia sześciu ścian")
+    ap.add_argument("--bez-scian", action="store_true", help="tylko --widok / --do-gory, bez liczenia sześciu ścian")
+    ap.add_argument("--do-gory", help="plik PNG: widok w górę i panorama z plików ścian (złożone jak w Robloxie)")
+    ap.add_argument("--z-plikow", help="katalog ścian do --do-gory (domyślnie --wyj)")
     a = ap.parse_args()
     CH = chmury(a.ziarno)
     print("chmur: %d (%s)" % (len(CH), ", ".join("%s %d" % (n, sum(1 for c in CH if c["nazwa"] == n))
@@ -327,17 +464,22 @@ def main():
     if a.widok:
         plansza_widokow(CH, a.widok)
         print("widoki:", a.widok)
-    if a.bez_scian:
-        return
-    os.makedirs(a.wyj, exist_ok=True)
-    obrazy = {}
-    for n in MAPA:
-        obrazy[n] = sciana(a.bok, n, CH)
-        obrazy[n].save(os.path.join(a.wyj, "Niebo_%s.png" % n))
-        print("zapisano Niebo_%s.png" % n)
-    if a.plansza:
-        plansza(obrazy, a.plansza)
-        print("plansza:", a.plansza)
+    if not a.bez_scian:
+        os.makedirs(a.wyj, exist_ok=True)
+        obrazy = {}
+        for n in MAPA:
+            obrazy[n] = sciana(a.bok, n, CH)
+            obrazy[n].save(os.path.join(a.wyj, "Niebo_%s.png" % n))
+            print("zapisano Niebo_%s.png" % n)
+        wynik = styki({n: np.asarray(o, np.float32) for n, o in obrazy.items()})
+        print("styki jak w Robloxie: największy skok na styku %.2f/255 (%s), wewnątrz ścian do %.2f"
+              % (max(r[1] for r in wynik), max((r[1], r[0]) for r in wynik)[1], max(r[2] for r in wynik)))
+        if a.plansza:
+            plansza(obrazy, a.plansza)
+            print("plansza:", a.plansza)
+    if a.do_gory:
+        plansza_do_gory(wczytaj_sciany(a.z_plikow or a.wyj)).save(a.do_gory, optimize=True)
+        print("do góry:", a.do_gory)
 
 
 if __name__ == "__main__":

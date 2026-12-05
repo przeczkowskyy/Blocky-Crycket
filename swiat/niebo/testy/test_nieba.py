@@ -5,7 +5,9 @@
     python -B swiat/niebo/testy/test_nieba.py
 
 1. Generator: 34 chmury, kontur 0,25–0,30° przy kryciu 70% (rozmowa z przewodnikiem 2.12: „obrys jest za gruby”),
-   wynik deterministyczny, ściany boczne schodzą się bez szwów (kolumny brzegowe sąsiednich ścian zgodne).
+   wynik deterministyczny, ściany boczne schodzą się bez szwów (kolumny brzegowe sąsiednich ścian zgodne);
+   od 5.12 wszystkie 12 krawędzi sześcianu złożonego TAK JAK W ROBLOXIE (STYKI_ROBLOX) — także ściana górna,
+   której obrót o 90° ciął chmury nad głową — na obrazie kierunków i na prawdziwych chmurach.
 2. Skrypt klienta: kontrola Luau przechodzi (strażnik Studio, przypisania tylko do SkyboxOrientation / OnInvoke),
    zepsute warianty wykryte; wersja do wydania bez strażnika i bez haczyka testowego, dalej obraca niebo.
 3. Kod wysyłany do Studio parsuje się (luau_mini); pakiet jest w tools/publikacja_bc.json z kontenerem NieboRuch.
@@ -71,6 +73,31 @@ class Generator(unittest.TestCase):
         for a, b in (("Ft", "Rt"), ("Rt", "Bk"), ("Bk", "Lf"), ("Lf", "Ft")):
             roznica = float(np.mean(np.abs(S[a][:, -1] - S[b][:, 0])))
             self.assertLess(roznica, 6.0, "%s→%s: średnia różnica %.1f" % (a, b, roznica))
+
+    def test_styki_jak_w_robloksie(self):
+        """5.12 (Karol: „jak patrzę do góry, chmury są lekko przecięte”): sześcian złożony tak jak w Robloxie
+        (STYKI_ROBLOX, zmierzone na domyślnym niebie Robloxa) — obraz kierunków (kolor = kierunek) zgadza się na
+        wszystkich 12 krawędziach; obrócona ściana górna, zamienione boki albo odbita ściana są wykrywane."""
+        kier = {n: N._kierunki(64, n) * 127.5 + 127.5 for n in N.MAPA}
+        for opis, styk, _w in N.styki(kier):
+            self.assertLess(styk, 3.0, opis)
+        for nazwa, zle in (("Up obrócona o 90° (stan sprzed 5.12)", dict(kier, Up=np.rot90(kier["Up"], -1))),
+                           ("Dn obrócona o 90°", dict(kier, Dn=np.rot90(kier["Dn"], 1))),
+                           ("Lf i Rt zamienione", dict(kier, Lf=kier["Rt"], Rt=kier["Lf"])),
+                           ("Ft odbita", dict(kier, Ft=kier["Ft"][:, ::-1]))):
+            self.assertGreater(max(s for _o, s, _w in N.styki(zle)), 40.0, nazwa)
+
+    def test_chmury_ciagle_na_krawedziach(self):
+        """Prawdziwe ściany z chmurami: skok koloru na każdym styku ścian nie większy niż skok między sąsiednimi
+        wierszami tej samej ściany (przecięta chmura daje skok 6–13 razy większy)."""
+        S = {n: np.asarray(N.sciana(128, n, self.CH), np.float32) for n in N.MAPA}
+
+        def przeciete(obrazy):
+            return [(o, s, w) for o, s, w in N.styki(obrazy) if s > 1.5 * w + 1.0]
+
+        self.assertEqual(przeciete(S), [])
+        zle = przeciete(dict(S, Up=np.rot90(S["Up"], -1)))           # ściana górna jak przed 5.12
+        self.assertGreaterEqual(len(zle), 3, "test musi wykrywać chmury przecięte na krawędzi ściany górnej")
 
     def test_chmury_nad_horyzontem(self):
         for c in self.CH:

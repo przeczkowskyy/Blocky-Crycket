@@ -1,0 +1,24 @@
+{
+ "id": "r-20261205-173856-bc12",
+ "tytul": "Niebo: chmury nad głową już nie są przecięte",
+ "opis_md": "**Skąd:** Karol 5.12 — „jak patrzę do góry, chmury są lekko przecięte w niektórych miejscach”.\n\n**Przyczyna:** górna ściana nieba była obrócona o 90° względem tego, jak układa ją Roblox. Kolor nieba zależy tylko od wysokości, więc obrotu nie było widać na samym błękicie — tylko chmury, które wchodzą wyżej niż ok. 35° nad horyzontem, urywały się prosto na krawędzi ściany, a ich kawałki wisiały w złym miejscu nad głową. Właściwy układ wziąłem z domyślnego nieba Robloxa (pliki z instalacji Studio): jego ściany stykają się co do piksela tylko w jednym układzie.\n\n**Co zmienione:**\n- generator nieba rysuje górną (i dolną) ścianę w układzie Robloxa; wygląd chmur bez zmian (34 chmury, kontur 0,25–0,30°, 70% krycia, miękki cień),\n- zmieniła się tylko ściana górna — wgrana i podmieniona w `Lighting.NieboKreskowka` z punktem historii; stary numer w rejestrze (cofnięcie),\n- nowy test sprawdza wszystkie 12 krawędzi sześcianu tak, jak składa je Roblox: przed poprawką skok koloru na krawędzi ściany górnej był 6–13 razy większy niż wewnątrz ściany, po poprawce jest taki sam.\n\n**Sprawdzenie:** testy 15/15, próba w Play 6/6 (niebo się obraca, to samo u wszystkich, konsola nieba czysta). Wersja miejsca 877.\n\n**Plansza:** u góry widok w górę (65° nad horyzontem) w czterech kierunkach przed i po, niżej panorama nieba nad głową; czerwona kreska to krawędź ściany. Zrzutów z gry nie ma, bo Studio było schowane za innymi oknami. Najlepiej sprawdzić samemu: w grze spojrzeć w górę.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-05T17:38:56+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Lighting.NieboKreskowka",
+   "etykieta": "Niebo"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/niebo/niebo_kreskowka.py",
+   "etykieta": "Generator nieba"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

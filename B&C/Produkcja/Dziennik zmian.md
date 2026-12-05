@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Karola (niebo: chmury nad głową bez przecięć)
+- **Skąd:** Karol 5.12: „napraw chmury jeszcze troszeczkę — jak patrzę do góry, chmury są lekko przecięte w niektórych miejscach”.
+- **Przyczyna:** ściana górna skyboxa (`SkyboxUp`) była obrócona o 90° względem układu, w jakim czyta ją Roblox. Tło zależy tylko od wysokości, więc było to widać wyłącznie na chmurach sięgających powyżej ok. 35° (wysokie chmury): ucięte prosto na krawędzi ściany, a ich kawałki w złym miejscu nad głową. 29.11 zapisano tylko zamianę boków (Lf/Rt). Układ Robloxa ustalony z jego domyślnego nieba (`sky512_*.tex` z instalacji Studio): ściany stykają się co do piksela tylko w jednym układzie.
+- **Zmiana (`swiat/niebo/niebo_kreskowka.py`):** ściany górna i dolna rysowane w układzie Robloxa, tabela styków `STYKI_ROBLOX`, podgląd `--do-gory` (widok w górę i panorama złożone z plików ścian tak jak w grze, krawędzie ścian zaznaczone). Styl wersji 3 bez zmian (34 chmury, kontur 0,25–0,30°, krycie 70%, miękki cień). Zmienił się tylko plik `Niebo_Up` (dolna ściana to jednolity kolor).
+- **Wdrożenie:** nowa ściana górna wgrana (zgoda Karola z 29.11 na obrazy do gry) i podmieniona przez `zbuduj.py --sciany` z punktem historii — tylko właściwość `SkyboxUp`; stary numer w `assets/processed/Niebo/obrazy.json` (pole historia). Wersja miejsca 877, nic nie publikowane.
+- **Sprawdzenie:** testy 15/15 — nowe sprawdzają 12 krawędzi sześcianu złożonego jak w Robloxie na obrazie kierunków i na prawdziwych chmurach (przed poprawką skok koloru na krawędzi ściany górnej 6–13 razy większy niż wewnątrz ściany, po poprawce taki sam); próba w Play 6/6. Plansza przed/po `swiat/niebo/szwy_0512.png`, raport w panelu r-20261205-173856-bc12 (bez zrzutów z gry — Studio schowane, Karol przy komputerze).
+- **Pliki:** `swiat/niebo/` (`niebo_kreskowka.py`, `testy/test_nieba.py`, `szwy_0512.png`), `assets/processed/Niebo/` (`Niebo_Up.png`, `obrazy.json`); [[Zadania]].
+
 ## 2026-12-05 · Claude Code u Karola (Karol przyjmuje decyzje Pawła, które są w grze)
 - **Skąd:** Karol 5.12 na czacie (pytanie agenta o 8 decyzji Pawła): „Przyjmuję wszystko”.
 - **Co:** D-229–D-232 — `potwierdził: Karol 2026-12-05` (były z podpisem Pawła); D-233 (bieg ninja), D-234 (dobicia broniami Unique), D-235 (składniki w łupie) — z propozycji Pawła na ✅ z podpisem Karola, czekają na potwierdzenie Pawła; D-236 (kamera kinowa w kuźni) — nieaktualna, bo Paweł 5.12 cofnął kuźnię do poprzedniej animacji. D-237 (zakładki Indexu) bez zmian.
