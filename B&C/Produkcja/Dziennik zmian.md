@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Pawła (grafiki scenki kuźni wgrane po „tak”)
+- **Co:** 4 grafiki D-236 (KuzniaChmuraPytajnik, KuzniaDym, KuzniaIskra, KuzniaRozblysk) wgrane przez Studio po „tak” Pawła, `assets/manifest.json` → `in_roblox`; `src/shared/SkillTreeIcons.luau` przebudowany (+4) i wdrożony; próba w Play: chmurka, cząsteczki i rozbłysk używają nowych obrazów. Zapis miejsca 901.
+- **Notatki:** [[Zadania]], [[Rejestr decyzji]].
+
 ## 2026-12-05 · Claude Code u Pawła (kuźnia: kamera kinowa, chmurka z pytajnikiem, przedmiot na kowadle)
 - **Skąd:** Paweł 5.12 — widział w kuźni tylko bęben; „ulepsz ją, wygeneruj potrzebne rzeczy… żeby znikała też podpowiedź”. Decyzja [[Rejestr decyzji|D-236]] (propozycja).
 - **Co:** nowy moduł `src/client/KinoLosowania.luau` (kamera kinowa, pasy, ukrycie HUD / dymka „E” / postaci, chmurka z „?”, dym, iskry w rytm młota kowala, rozbłysk rzadkości, prawdziwy model wykutego przedmiotu z `ZbrojeKota` / `BronieKlas`, najazd i powrót kamery, bezpiecznik 40 s); `OknaLosowania.scenka` woła go przed sygnałem `ScenkaLosowania`; okna kuźni i enchantera wysyłają nowy etap „wynik” (bęben stanął), karta wyniku kuźni wyskakuje później.

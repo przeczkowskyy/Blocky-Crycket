@@ -1451,6 +1451,6 @@ Gra: bc
 - Nad kowadłem chmurka mgły z „?”, dym, iskry w rytm młota kowala (z ruchu obucha), lekki wstrząs kamery przy uderzeniu.
 - Gdy bęben stanie: chmurka pęka, rozbłysk w kolorze rzadkości, na kowadle obraca się **prawdziwy model** wykutego przedmiotu (z `ZbrojeKota` / `BronieKlas`, obwódka rzadkości; bez modelu — ikona), najazd kamery; od Epic mocniej. Karta wyniku 1,5 s później (Epic+ 2,3 s). Po OK kamera wraca.
 - Enchanter: ta sama kamera i najazd na ladę maga, bez chmurki.
-- **Stan:** wdrożone w Studio 5.12 (`src/client/KinoLosowania.luau`, `OknaLosowania`, okna kuźni i enchantera), próba logiki w Play; grafiki (chmurka, dym, iskra, rozbłysk) wygenerowane, czekają na „tak” do wgrania — do tego czasu zastępcze.
+- **Stan:** wdrożone w Studio 5.12 (`src/client/KinoLosowania.luau`, `OknaLosowania`, okna kuźni i enchantera), próba logiki w Play; grafiki (chmurka, dym, iskra, rozbłysk) wgrane 5.12 po „tak” Pawła i podpięte (`SkillTreeIcons`), zapis miejsca 901.
 - Uwaga agenta (D-114): **zgadzam się** — moment odsłonięcia łupu to to, co gracze nagrywają i co trzyma przy kuźni; prawdziwy model na kowadle zamiast samej karty daje „wow” za darmo, bo modele już są. Ryzyko: scenka trwa ok. 5–6 s przy każdym wykuciu — przy seryjnym kuciu może męczyć; wtedy przycisk „pomiń” albo skrócona wersja od drugiego wykucia w sesji.
 
