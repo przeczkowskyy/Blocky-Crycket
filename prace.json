@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "przeczkowskyy",
  "nazwa": "przeczkowskyy",
- "aktualizacja": "2026-12-05T00:51:28+01:00",
+ "aktualizacja": "2026-12-05T02:54:09+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -16,6 +16,23 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "seria-0512",
+   "tytul": "Kuznia zbroje, premie setow, pasywki drzewka, zbroje Lasu, tarcze",
+   "stan": "w_toku",
+   "start": "2026-12-05T02:54:09+01:00",
+   "koniec_szacowany": "2026-12-05T06:54:09+01:00",
+   "aktualizacja": "2026-12-05T02:54:09+01:00",
+   "obszary": [
+    "swiat/kuznia/**",
+    "src/shared/SkillTreeData.luau",
+    "src/server/Walka/**",
+    "swiat/postacie/zbroje_gladkie*",
+    "studio:ZbrojeKota"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
