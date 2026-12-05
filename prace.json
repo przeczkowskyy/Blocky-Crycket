@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "przeczkowskyy",
  "nazwa": "przeczkowskyy",
- "aktualizacja": "2026-12-05T09:04:22+01:00",
+ "aktualizacja": "2026-12-05T09:35:51+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -42,9 +42,10 @@
    "id": "zbroje-poprawki-ikony-peleryny",
    "tytul": "Zbroje krain: poprawki modeli pod ikony i lepsze peleryny",
    "stan": "w_toku",
+   "etap": "Budowa 14 zestawów (peleryny, poprawki pod ikony); kuźnia: podział danych",
    "start": "2026-12-05T09:04:21+01:00",
-   "koniec_szacowany": "2026-12-05T12:04:21+01:00",
-   "aktualizacja": "2026-12-05T09:04:21+01:00",
+   "koniec_szacowany": "2026-12-05T12:30:00+01:00",
+   "aktualizacja": "2026-12-05T09:35:51+01:00",
    "obszary": [
     "swiat/postacie/zbroje_gladkie*.py",
     "studio:ZbrojeKota"
