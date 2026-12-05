@@ -1,0 +1,22 @@
+{
+ "id": "r-20261205-182214-b680",
+ "tytul": "Stare bronie i zbroje zdjęte z gry; rzadkość zbroi gotowa po stronie kowala",
+ "opis_md": "**Stare przedmioty zniknęły z gry po naszej stronie.** Kowal, sklep, łup i przymierzalnia znają już tylko pulę: 124 przedmioty (bronie i tarcze krain z legendami i Unique, zbroje Lasu, miecze Wojownika Lasu).\n\n**Co zdjęte (74 przedmioty):**\n- 20 dawnych przedmiotów startowych bohaterów (miecz, tarcza, zbroja, nogawice rycerza; łuk i strój zwiadowcy; kostur i szata maga …),\n- 54 przedmioty stopni Las / Bagno / Dżungla z dawnego sklepu (D-106) — także z puli wykuwania kuźni (dane wygenerowane, w Studio czeka przebudowa Pawła).\n\n**Nowy zestaw na start:** przedmioty puli Lv 1 — Wojownik: Miecz ze Sztachety, Wieko Beczki, zbroja Podwórkowa; Zwiadowca: Proca z Gałęzi i kurtka; Mag: Różdżka z Patyka i szlafrok.\n\n**Stare zapisy się nie wysypią:** dawny przedmiot w zapisie zamienia się na najbliższy obecny tej samej klasy i slotu (poziom zostaje); nogawice i spodnie (takiego slotu już nie ma) są pomijane. Każdą zamianę serwer pisze w konsoli.\n\n**Ramki rzadkości zbroi:** kowal podaje teraz rzadkość każdego przedmiotu (zbroje Lasu: Common). Okna EQ i sklepu jej jeszcze nie przepisują — to pliki Pawła, gotowe trzy linijki w Zadaniach.\n\n**Dla Pawła (Zadania):** ramki w EQ i sklepie, przebudowa kuźni z przenoszeniem dawnych egzemplarzy, usunięcie broni startowej (Stone Club w torbie) i 80 dawnych wpisów ikon / Indexu.\n\n**Sprawdzone:** testy kowala 39/39, sklepu 28/28, publikacja `--sprawdz` OK, próba w Play bez zapisu — start z nowym zestawem, łup, odmowy, przymierzalnia OK; w Studio żadnego dawnego id w broniach, zbrojach, strojach i ofercie.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-05T18:22:14+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/KowalProba",
+   "etykieta": "Kowal"
+  },
+  {
+   "typ": "notatka",
+   "cel": "Produkcja/Zadania",
+   "etykieta": "Zadania dla Pawła"
+  }
+ ],
+ "zrzuty": [],
+ "gra": "bc"
+}
