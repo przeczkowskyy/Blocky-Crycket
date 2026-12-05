@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-05T19:38:58+01:00",
+ "aktualizacja": "2026-12-05T19:54:31+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -16,21 +16,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "scenka-maga",
-   "tytul": "Scenka maga przy zaklinaniu",
-   "stan": "w_toku",
-   "start": "2026-12-05T19:26:23+01:00",
-   "koniec_szacowany": "2026-12-05T21:56:23+01:00",
-   "aktualizacja": "2026-12-05T19:26:23+01:00",
-   "obszary": [
-    "src/client/KinoLosowania.luau",
-    "src/client/ScenkaMaga.luau",
-    "src/client/OknoEnchanteraClient.client.luau"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
