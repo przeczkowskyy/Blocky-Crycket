@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Pawła (kuźnia: kamera kinowa, chmurka z pytajnikiem, przedmiot na kowadle)
+- **Skąd:** Paweł 5.12 — widział w kuźni tylko bęben; „ulepsz ją, wygeneruj potrzebne rzeczy… żeby znikała też podpowiedź”. Decyzja [[Rejestr decyzji|D-236]] (propozycja).
+- **Co:** nowy moduł `src/client/KinoLosowania.luau` (kamera kinowa, pasy, ukrycie HUD / dymka „E” / postaci, chmurka z „?”, dym, iskry w rytm młota kowala, rozbłysk rzadkości, prawdziwy model wykutego przedmiotu z `ZbrojeKota` / `BronieKlas`, najazd i powrót kamery, bezpiecznik 40 s); `OknaLosowania.scenka` woła go przed sygnałem `ScenkaLosowania`; okna kuźni i enchantera wysyłają nowy etap „wynik” (bęben stanął), karta wyniku kuźni wyskakuje później.
+- **Poprawka:** okno kuźni wysyła teraz `slot` przedmiotu — mglista sylwetka w scenie Karola (`KlientScenekKuzni`) miała przez to zawsze kształt pasa. Skrypt Karola bez zmian.
+- **Grafiki:** 1 arkusz Higgsfield (nano_banana_2_1, zadanie 1d8e0125) → `assets/processed/Kuznia{ChmuraPytajnik,Dym,Iskra,Rozblysk}.png`, manifest `processed`; **czekają na „tak”** do wgrania.
+- **Studio:** 4 skrypty wdrożone (punkty historii), kompilacja OK; próba w Play (bez wykuwania — zapis gracza nietknięty): kamera, chmurka, modele 4 przedmiotów, sprzątanie po scenie. Zrzuty ekranu w Play nie renderują świata, więc ocena wizualna u Pawła.
+- **Notatki:** [[Zadania]], [[Rejestr decyzji]].
+
 ## 2026-12-05 · Claude Code u Pawła (dobicie Mieczem Gromu jako scenka po pokonaniu: kino, spadający piorun, prześwietlenie)
 - **Skąd:** Paweł 5.12, trzy polecenia po kolei: „zrób tak, żebym zobaczył tę animację w walce”; „zróbmy tę animację bardziej epicką, niech ten piorun jest też taki bardziej kreskówkowy”; potem (dyktowane) nowy opis: piorun ma spadać **po** pokonaniu — życie spada do zera, slime jeszcze stoi, kamera wchodzi w kinowe ujęcie na niego, uderza niebieski kreskówkowy piorun i slime'a „prześwietla” jak w kreskówkach, w środku coś śmiesznego.
 - **Pokaz na żywo:** trzy walki Wojownika z Mieczem Gromu w sesji próbnej przy oknie Studio na wierzchu — Paweł widział pierwszą wersję; nagrania z tej sesji miały scenę 3D (wcześniejsze i późniejsze, z oknem w tle, mają sam interfejs).

@@ -295,7 +295,7 @@ guzik.Activated:Connect(function()
 	zajete = true
 	-- SCENKA: okno znika, w świecie gra animacja maga (Karol — sygnał ScenkaLosowania), mały bęben stoi u dołu ekranu
 	pokazOkno(false)
-	L.scenka("start", "enchanter", { czas = L.CZAS_BEBNA })
+	L.scenka("start", "enchanter", { czas = L.CZAS_BEBNA, gui = gui })
 	L.sound("charge", 0.3, 1.2) -- dźwięk zastępczy, dopóki nie ma animacji maga
 	-- pola bębna: zaklęcia na kaflach swojej rzadkości; wagi taśmy = prawdziwe szanse
 	local pula = {}
@@ -307,6 +307,7 @@ guzik.Activated:Connect(function()
 	L.beben(scena, BEBEN.image ~= "" and BEBEN or nil, pola, wynik, function()
 		local r = Dane.RzadkoscPoId[w.zaklecie.rzadkosc]
 		local stopien = Dane.StopienRzadkosci[r.id]
+		L.scenka("wynik", "enchanter", { kolor = r.kolor, mocna = stopien >= 3 })
 		L.rzadkieTrafienie(scena, r.kolor, r.nazwa .. " SPELL!", stopien, true)
 		task.delay(stopien >= 3 and 1.1 or 0.25, function()
 			L.karta(scena, PLYTA, { ikona = Icons[w.zaklecie.ikona], nazwa = w.zaklecie.nazwa .. " " .. Dane.Tiery[w.tier].nazwa,

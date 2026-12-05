@@ -436,7 +436,7 @@ forgeBtn.Activated:Connect(function()
 	rysujSrodek()
 	-- SCENKA: okno znika, w świecie gra animacja kowala (Karol — sygnał ScenkaLosowania), bęben kręci się z boku
 	pokazOkno(false)
-	L.scenka("start", "kuznia", { czas = L.CZAS_BEBNA, rodzaj = rodzaj })
+	L.scenka("start", "kuznia", { czas = L.CZAS_BEBNA, rodzaj = rodzaj, slot = w.przedmiot.slot, gui = gui })
 	task.spawn(function() -- uderzenia młota: dźwięk zastępczy, dopóki nie ma animacji kowala
 		for i = 1, 5 do
 			L.sound("hit", 0.45, 0.9 + i * 0.05)
@@ -451,8 +451,12 @@ forgeBtn.Activated:Connect(function()
 	L.beben(scena, BEBEN, pola, wynik, function()
 		local r = Dane.RzadkoscPoId[w.przedmiot.rzadkosc]
 		local stopien = Dane.StopienRzadkosci[r.id]
+		-- kamera kinowa: chmurka pęka, na kowadle pojawia się wykuty przedmiot (KinoLosowania)
+		L.scenka("wynik", "kuznia", { przedmiot = w.przedmiot.id, slot = w.przedmiot.slot, ikona = w.przedmiot.ikona,
+			kolor = r.kolor, mocna = stopien >= 3 })
 		L.rzadkieTrafienie(scena, r.kolor, r.nazwa .. "!", stopien, true)
-		task.delay(stopien >= 3 and 1.1 or 0.25, function()
+		-- karta wyniku chwilę później, żeby było widać przedmiot wyłaniający się z chmurki na kowadle (Paweł 5.12)
+		task.delay(stopien >= 3 and 2.3 or 1.5, function()
 			-- statystyki jak w podpowiedzi broni: nazwa i liczba w kolorze statystyki, odstęp, ikonka (Paweł 1.12)
 			local linie = {}
 			-- broń: najpierw obrażenia (jak wiersz „Damage” w podpowiedzi — kolor i mieczyk), potem statystyki

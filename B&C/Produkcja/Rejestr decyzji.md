@@ -1443,3 +1443,14 @@ Gra: bc
 - Składniki widać w **ekwipunku, zakładka OTHERS**, jako stosy z liczbą sztuk — **zrobione 5.12**.
 - **Tokeny krain znikają z łupu**, a krainę wykuwanego przedmiotu wyznaczają same składniki — **nie zrobione**: zmienia część zatwierdzonej D-214 (token w slocie bazy) i pliki Karola (łup w stanie gracza, panel wyniku walki, łup kowala). Pytanie 174 w [[Pytania otwarte]].
 - Uwaga agenta (D-114): **zgadzam się** — jedna waluta mniej do zrozumienia, a łup staje się namacalny. Zmienię zdanie, jeśli bez tokenu gracze kują od razu przedmioty najwyższej krainy ze składników niższej (wtedy potrzebny próg: co najmniej połowa wsadu z danej krainy).
+
+### D-236 Kuźnia i enchanter: kamera kinowa, chmurka z pytajnikiem nad kowadłem, prawdziwy przedmiot na koniec bębna
+💡 propozycja · UI / kuźnia, enchanter · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („chcieliśmy, żeby kamera przechodziła w tryb kinowy, w tle obracał się bęben i kowal faktycznie kuł na kowadle jakiś przedmiot, który do końca bębna byłby zakryty chmurką z pytajnikiem/mgłą”; „ulepsz ją, wygeneruj sobie potrzebne rzeczy… żeby znikała też podpowiedź w tej animacji”)
+Gra: bc
+- Po FORGE okno znika, kamera płynnie przejeżdża na kowadło i kowala (kadr z boku-przodu, sam omija ściany), pasy kinowe, HUD, dymek „E” i własna postać znikają; bęben kręci się na dole ekranu.
+- Nad kowadłem chmurka mgły z „?”, dym, iskry w rytm młota kowala (z ruchu obucha), lekki wstrząs kamery przy uderzeniu.
+- Gdy bęben stanie: chmurka pęka, rozbłysk w kolorze rzadkości, na kowadle obraca się **prawdziwy model** wykutego przedmiotu (z `ZbrojeKota` / `BronieKlas`, obwódka rzadkości; bez modelu — ikona), najazd kamery; od Epic mocniej. Karta wyniku 1,5 s później (Epic+ 2,3 s). Po OK kamera wraca.
+- Enchanter: ta sama kamera i najazd na ladę maga, bez chmurki.
+- **Stan:** wdrożone w Studio 5.12 (`src/client/KinoLosowania.luau`, `OknaLosowania`, okna kuźni i enchantera), próba logiki w Play; grafiki (chmurka, dym, iskra, rozbłysk) wygenerowane, czekają na „tak” do wgrania — do tego czasu zastępcze.
+- Uwaga agenta (D-114): **zgadzam się** — moment odsłonięcia łupu to to, co gracze nagrywają i co trzyma przy kuźni; prawdziwy model na kowadle zamiast samej karty daje „wow” za darmo, bo modele już są. Ryzyko: scenka trwa ok. 5–6 s przy każdym wykuciu — przy seryjnym kuciu może męczyć; wtedy przycisk „pomiń” albo skrócona wersja od drugiego wykucia w sesji.
+

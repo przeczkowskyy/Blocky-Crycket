@@ -103,8 +103,24 @@ if not sygnalScenki then
 end
 M.CZAS_BEBNA = 3.3
 
+-- Kamera kinowa (KinoLosowania, Paweł 5.12.2026): etapy "start" / "wynik" (bęben stanął) / "koniec"; pole dane.gui
+-- (okno, które ma zostać widoczne) nie idzie dalej w sygnale.
+local okKino, Kino = pcall(function()
+	return require(script.Parent:WaitForChild("KinoLosowania", 10)) :: any
+end)
 function M.scenka(etap: string, rodzaj: string, dane: any?)
-	(sygnalScenki :: BindableEvent):Fire(etap, rodzaj, dane)
+	if okKino and type(Kino) == "table" and type(Kino[etap]) == "function" then
+		local ok, blad = pcall(Kino[etap], rodzaj, dane)
+		if not ok then
+			warn("[KinoLosowania] " .. tostring(blad))
+		end
+	end
+	local dalej = dane
+	if type(dane) == "table" and dane.gui ~= nil then
+		dalej = table.clone(dane)
+		dalej.gui = nil
+	end
+	(sygnalScenki :: BindableEvent):Fire(etap, rodzaj, dalej)
 end
 
 ------------------------------------------------------------ bęben
