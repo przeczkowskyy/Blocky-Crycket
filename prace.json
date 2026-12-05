@@ -2,8 +2,23 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-05T18:50:51+01:00",
+ "aktualizacja": "2026-12-05T18:52:05+01:00",
  "prace": [
+  {
+   "id": "proce-gumka",
+   "tytul": "Proce: gumka i koszyczek",
+   "stan": "w_toku",
+   "start": "2026-12-05T18:50:52+01:00",
+   "koniec_szacowany": "2026-12-05T20:20:52+01:00",
+   "aktualizacja": "2026-12-05T18:50:52+01:00",
+   "obszary": [
+    "model:zwiad_proca_z_galezi",
+    "model:bagno_proca_z_drewna",
+    "swiat/postacie/bronie_gladkie*"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
   {
    "id": "uwagi-przejazd-0512",
    "tytul": "Poprawki po pierwszym przejezdzie: lup po walce, mistrz gier, ekwipunek",
