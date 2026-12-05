@@ -6,6 +6,17 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Pawła (kuźnia cofnięta; ekwipunek: ikony i „xN”; Index: zakładki krain)
+- **Skąd:** Paweł 5.12 — „wróćmy jednak do poprzedniej animacji” (kuźnia); w ekwipunku nie ma ikon przedmiotów, ramki rzadkości nie zasłaniają slotów, po ulepszeniu brak zmian i znacznika jak w ulepszaczu; Index: zakładki krain i ucięta lewa ramka.
+- **Kuźnia:** `src/client/KinoLosowania.luau` wrócił do wersji z b5af55a8 (poprawka „na kowadle” cofnięta, [[Rejestr decyzji|D-236]]).
+- **Ekwipunek (`src/client/EkwipunekStan.luau`):** ikona podana nazwą grafiki (składniki kuźni, np. `KuzniaSklKielWilka`) jest zamieniana na numer zasobu z `SkillTreeIcons` — wcześniej kafelki w OTHERS były puste; wykuty przedmiot bierze ikonę także z `Shared.Items`; ulepszony przedmiot ma złote „xN” w prawym górnym rogu slotu i przedrostek „xN” w nazwie (podpowiedź).
+- **Ikony:** `src/shared/IkonyPrzedmiotow.luau` +89 przedmiotów z puli kuźni, które w EQ nie miały ikony (numery już wgranych ikon: `bronie_klas_sklep.json` i `pula_wojownika_sklep.json` → `ikona_roblox`, zestawy Maga i Zwiadowcy z `Shared.StrojeKota`). Bez ikony w Roblox zostaje 5 mieczy Wojownika z Lasu (`kot_rycerz_*_miecz`) — kafelek z nazwą do czasu wgrania (czeka na „tak”).
+- **Index (`src/client/OknoIndeksuClient.client.luau`):** pasek zakładek krain FOREST / SWAMP / JUNGLE (+ UNIQUE w ITEMS), lista filtrowana, pusta kraina ma napis; lista z marginesem z lewej i z góry ([[Rejestr decyzji|D-237]], propozycja).
+- **Ramki rzadkości:** w plecaku ramka 1,13 slotu zamiast 1,06 (spod zaokrąglonych rogów wystawał niebieski brzeg slotu); sloty założone (1,3) sprawdzone próbnym rysunkiem — zakrywają cały slot.
+- **Studio:** 4 skrypty + `IkonyPrzedmiotow` wdrożone (punkty historii), kompilacja OK; próba w Play (Mag, bez zmian w zapisie): wszystkie przedmioty w plecaku z ikoną, „x2” / „x4” przy ulepszonych, Index — zakładki krain, SWAMP pokazuje tylko zestawy Bagna, UNIQUE tylko w ITEMS, lewa kolumna cała. Zapis miejsca.
+- **Mag:** odpowiedź Pawłowi — scenki „przedmiot na stole, mag rzuca czar” nie ma; propozycja w D-236.
+- **Notatki:** [[Okno ekwipunku]], [[Okno Index i podpowiedź przedmiotu (propozycja)]], [[Zadania]], [[Rejestr decyzji]].
+
 ## 2026-12-05 · Claude Code u Karola (odświeżenie zadań, pytań i harmonogramu po pracy Pawła)
 - **Skąd:** Karol 5.12 — panel czyta zadania, pytania i harmonogram z sejfu, a od 3.12 wieczorem agent Pawła zrobił ok. 30 zmian (zbroje, kuźnia, drzewko, łup, dobicie Unique); sejf miał pokazywać prawdziwy stan. Źródła: wpisy „Claude Code u Pawła” od 3.12 w nocy, historia gita i sprawdzenie w repo (Studio i Play nieużywane).
 - **[[Zadania]]:** zamknięte 4 (zbroje 3D kota z paczki 2.12, przebudowa kuźni w Studio i pozostałe zestawy jako stroje na kota — wykonał agent Pawła; maski blasku jajek w manifeście — Karol, commit 1f903443); dopiski „5.12” przy 11 zadaniach i jednym podpunkcie drzewka (premie setów, puste pule kuźni, składniki na ekranie łupu, wpisy mieczy Wojownika, scenka ulepszania, same koty, zapis wyboru umiejętności, okno kuźni, strażnik Studio, pierwsza wersja); 6 nowych zadań (ocena zbroi w grze, odpowiedzi Karola na pytania Pawła i jego decyzje, dobicie Unique w wydaniu, panel wyniku bez tokenów krain, balans po pracy Pawła, test kuźni K05).

@@ -25,6 +25,7 @@ Statystyki na grafice (Strength, Constitution, Intelligence, Dexterity, Luck, Ar
 - Napisy po angielsku czy po polsku ([[Pytania otwarte]] #5).
 
 ## Stan implementacji
+- [x] 2026-12-05 (Paweł): ikony w EQ — składniki (nazwa grafiki → numer z `SkillTreeIcons`) i 89 przedmiotów kuźni dopisanych do `IkonyPrzedmiotow`; ulepszony przedmiot: złote „xN” w slocie i „xN” przed nazwą w podpowiedzi. Ramki rzadkości w plecaku 1,13 slotu (wcześniej wystawał niebieski brzeg); sprawdzone w Play na zrzucie.
 - [x] 2026-12-05 (Paweł): składniki kuźni z łupu w zakładce OTHERS — jeden kafelek na rodzaj składnika, z ikoną i liczbą sztuk; odświeżane po wygranej walce i po wykuciu (`EkwipunekStan.zeSkladnikow`, `KuzniaSerwer`; propozycja D-235). Nie sprawdzone: sprzedaż w sklepie, podpowiedź, telefon.
 - [ ] 2026-11-26 (Paweł): zakładka DESCRIPTION → SKILLS (3 sloty umiejętności z kłódkami, lista do wyboru), podpowiedź przedmiotu i przycisk porównania — kod gotowy, opis: [[Okno Index i podpowiedź przedmiotu (propozycja)]].
 - [x] 2026-11-23: bez przycisków „+” przy statystykach (statystyki z treningu i przedmiotów); zakładki wymazane z tła i animowane (aktywna większa, najechanie, kliknięcie).

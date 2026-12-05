@@ -234,15 +234,23 @@ local function modelPrzedmiotu(id: string?, slot: string?): (Model?, boolean)
 		end
 	end
 	local cf, rozm = m:GetBoundingBox()
-	m.WorldPivot = CFrame.new(cf.Position) -- środek bryły, bez obrotu: osie modelu = osie jego części
-	m:PivotTo(CFrame.identity)
-	-- wielkość na kowadło (Paweł 5.12: przedmiot leży na kowadle): broń trochę wystaje jak miecz na kowadle
+	m.WorldPivot = cf
+	-- broń, tarcza: najdłuższa oś pionowo (obraca się jak trofeum); zbroja zostaje w swojej postawie
+	local orient = CFrame.identity
+	if bron and slot ~= "OffHand" then
+		if rozm.X >= rozm.Y and rozm.X >= rozm.Z then
+			orient = CFrame.Angles(0, 0, math.rad(90))
+		elseif rozm.Z >= rozm.Y and rozm.Z >= rozm.X then
+			orient = CFrame.Angles(math.rad(90), 0, 0)
+		end
+	end
+	m:PivotTo(orient)
 	local maks = math.max(rozm.X, rozm.Y, rozm.Z)
-	local cel = if not bron then 1.5 elseif slot == "OffHand" or id:sub(1, 7) == "tarcza_" then 1.6 else 2.4
+	local cel = if bron then 2.8 else 2.1
 	if maks > 0.01 then
 		m:ScaleTo(cel / maks)
 	end
-	return m, bron
+	return m, true
 end
 
 ------------------------------------------------------------ ukrywanie HUD, podpowiedzi „E” i własnej postaci
@@ -286,9 +294,6 @@ local function pokaz(s: any)
 		if d.Parent then
 			(d :: any).LocalTransparencyModifier = 0
 		end
-	end
-	if s.ukrytaSztaba and s.ukrytaSztaba.Parent then
-		s.ukrytaSztaba.LocalTransparencyModifier = 0
 	end
 end
 
@@ -421,7 +426,7 @@ function K.start(rodzaj: string, dane: any)
 	s.wstrzas = 0
 	kam.CameraType = Enum.CameraType.Scriptable
 
-	local kotw = kotwica(folder, cel + Vector3.new(0, 0.1, 0)) -- na kowadle (Paweł 5.12)
+	local kotw = kotwica(folder, cel + Vector3.new(0, 1.3, 0))
 	s.kotwica = kotw
 	-- dym z kowadła i iskry spod młota (kuźnia), iskry magii (enchanter)
 	local dym = emiter(kotw, grafika("KuzniaDym"), Color3.fromRGB(235, 232, 245),
@@ -434,11 +439,12 @@ function K.start(rodzaj: string, dane: any)
 		if rodzaj == "kuznia" then Color3.fromRGB(255, 196, 90) else Color3.fromRGB(180, 140, 255),
 		NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.32), NumberSequenceKeypoint.new(1, 0) }),
 		NumberRange.new(6, 13), NumberRange.new(0.35, 0.7), Vector3.new(0, -26, 0), 1)
+	iskry.Parent.Position = Vector3.new(0, -1.1, 0)
 	s.iskry = iskry
 
 	-- chmurka mgły z „?” nad kowadłem (do końca bębna)
 	if rodzaj == "kuznia" then
-		local b = billboard(kotw, "Chmurka", 2.7, Vector3.new(0, 0.95, 0)) -- dół chmurki na kowadle
+		local b = billboard(kotw, "Chmurka", 3.4, Vector3.zero)
 		local obraz = grafika("KuzniaChmuraPytajnik")
 		local img: GuiObject
 		if obraz then
@@ -506,6 +512,8 @@ function K.start(rodzaj: string, dane: any)
 		end
 		-- model przedmiotu kręci się nad kowadłem
 		if s.model and s.model.Parent then
+			local unos = math.sin(t * 2) * 0.08
+			s.model:PivotTo(CFrame.new(cel + Vector3.new(0, 1.55 + unos, 0)) * CFrame.Angles(0, t * 1.4, 0) * s.orient)
 		end
 	end)
 
@@ -521,8 +529,8 @@ function K.start(rodzaj: string, dane: any)
 		local orb = math.rad(math.sin(t * 0.35) * 6)
 		kier = Vector3.new(kier.X * math.cos(orb) - kier.Z * math.sin(orb), kier.Y, kier.X * math.sin(orb) + kier.Z * math.cos(orb))
 		local najazd = s.najazd :: number
-		local patrz = s.patrz:Lerp(cel + Vector3.new(0, 0.5, 0), najazd * 0.8)
-		local poz = patrz + kier * (1 - 0.45 * najazd)
+		local patrz = s.patrz:Lerp(cel + Vector3.new(0, 1.5, 0), najazd * 0.8)
+		local poz = patrz + kier * (1 - 0.38 * najazd)
 		local cf = CFrame.lookAt(poz, patrz)
 		if s.wstrzas > 0 then
 			local w = s.wstrzas
@@ -568,7 +576,7 @@ function K.wynik(rodzaj: string, dane: any)
 		end
 	end
 	-- rozbłysk w kolorze rzadkości
-	local b = billboard(s.kotwica, "Rozblysk", if mocna then 6 else 4.5, Vector3.new(0, 0.6, 0))
+	local b = billboard(s.kotwica, "Rozblysk", if mocna then 7 else 5, Vector3.new(0, 0.2, 0))
 	local roz = grafika("KuzniaRozblysk")
 	local fl: GuiObject
 	if roz then
@@ -609,51 +617,11 @@ function K.wynik(rodzaj: string, dane: any)
 	s.wstrzas = if mocna then 0.22 else 0.1
 	-- przedmiot: prawdziwy model albo ikona na tabliczce
 	if rodzaj == "kuznia" then
-		local m, bron = modelPrzedmiotu(d.przedmiot, d.slot)
-		if m then
-			-- przedmiot LEŻY na kowadle (Paweł 5.12): broń i tarcza płasko wzdłuż kowadła (najdłuższa oś wzdłuż sztaby,
-			-- najkrótsza pionowo), zbroja stoi w swojej postawie przodem do kamery; rozżarzona sztaba znika — „staje się” przedmiotem
-			local sz = wezel({ "MiasteczkoBazar", "Kuznia", "Kowadlo", "Sztaba" })
-			local podloga = s.cel
-			local prawo = Vector3.xAxis
-			if sz and sz:IsA("BasePart") then
-				podloga = sz.Position - Vector3.new(0, sz.Size.Y / 2, 0)
-				local p = sz.CFrame.RightVector * Vector3.new(1, 0, 1)
-				prawo = if p.Magnitude > 0.1 then p.Unit else prawo
-				s.ukrytaSztaba = sz
-				sz.LocalTransparencyModifier = 1
-			end
-			local e = m:GetExtentsSize()
-			local dl = { e.X, e.Y, e.Z }
-			local orient: CFrame
-			if bron then
-				local idx = { 1, 2, 3 }
-				table.sort(idx, function(a, b2)
-					return dl[a] > dl[b2]
-				end)
-				local przod = prawo:Cross(Vector3.yAxis)
-				local img = {}
-				img[idx[1]] = prawo
-				img[idx[3]] = Vector3.yAxis
-				img[idx[2]] = przod
-				if img[1]:Cross(img[2]):Dot(img[3]) < 0 then
-					img[idx[2]] = -przod
-				end
-				orient = CFrame.fromMatrix(Vector3.zero, img[1], img[2], img[3])
-			else
-				local doKam = (s.poz - s.cel) * Vector3.new(1, 0, 1)
-				orient = if doKam.Magnitude > 0.1 then CFrame.lookAt(Vector3.zero, doKam.Unit) else CFrame.identity
-			end
-			local wys = 0
-			for i, osL in { Vector3.xAxis, Vector3.yAxis, Vector3.zAxis } do
-				wys += math.abs(orient:VectorToWorldSpace(osL).Y) * dl[i]
-			end
+		local m, jest = modelPrzedmiotu(d.przedmiot, d.slot)
+		if m and jest then
+			s.orient = m:GetPivot().Rotation
 			local skala = m:GetScale()
-			local function postaw(k: number)
-				m:ScaleTo(skala * k)
-				m:PivotTo(CFrame.new(podloga + Vector3.new(0, wys * k / 2 + 0.02, 0)) * orient)
-			end
-			postaw(0.3)
+			m:ScaleTo(skala * 0.3)
 			local h = Instance.new("Highlight")
 			h.FillTransparency = 1
 			h.OutlineColor = kol
@@ -674,12 +642,12 @@ function K.wynik(rodzaj: string, dane: any)
 					end
 					local x = i / 12
 					local e = 1 + 2.7 * (x - 1) ^ 3 + 1.7 * (x - 1) ^ 2 -- Back out
-					postaw(math.max(0.3 + 0.7 * e, 0.05))
+					m:ScaleTo(skala * math.max(0.3 + 0.7 * e, 0.05))
 					task.wait(0.025)
 				end
 			end)
 		elseif type(d.ikona) == "string" and d.ikona ~= "" then
-			local tb = billboard(s.kotwica, "Ikona", 2.2, Vector3.new(0, 0.9, 0))
+			local tb = billboard(s.kotwica, "Ikona", 2.8, Vector3.new(0, 0.3, 0))
 			local il = Instance.new("ImageLabel")
 			il.BackgroundTransparency = 1
 			il.Image = d.ikona

@@ -7,6 +7,9 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] Paweł: zdecydować, czy robić scenkę maga (przedmiot w kręgu run na ladzie, mag rzuca w niego czar w trakcie bębna) — propozycja w D-236 · Paweł · #średni #gra/bc
+- [ ] Paweł: „tak” na wgranie ikon 5 mieczy Wojownika z Lasu (`kot_rycerz_{giermek,kuchenny,mleczarz,podworkowy,targowy}_miecz`) — dziś w EQ kafelek z nazwą · Paweł · #mały #gra/bc
+- [ ] Paweł: po wdrożeniu ulepszyć przedmiot i sprawdzić w EQ statystyki i „xN” (agent nie może ulepszyć bez zmiany zapisu) · Paweł · #mały #gra/bc
 - [ ] Paweł: obejrzeć w grze kamerę kinową kuźni (D-236) — wykuć coś przy kowalu (FORGE) i u enchantera (grafiki scenki wgrane 5.12 po „tak”) · Paweł · #średni #gra/bc
 - [ ] Paweł: obejrzeć w grze dobicie Mieczem Gromu (D-234) i bieg ninja (D-233) oraz sprawdzić widok u drugiego gracza — Studio → Test → Clients and Servers → 2 Players → Start: zbroja z kuźni, brak tęczowej obwódki na zbroi Unique, bieg ninja u drugiego gracza (wpis w [[Dziennik zmian]] z 5.12) · Paweł · #średni #gra/bc · 2026-12-05 Podgląd dobicia bez walki: w Play wkleić w pasek poleceń `local h = game.Players.LocalPlayer.Character.HumanoidRootPart workspace.DobiciaUnique.Pokaz:Fire("unique_smok", (h.CFrame * CFrame.new(0, -3, -14)).Position)` (film agenta z 5.12 wyszedł bez sceny 3D). Od 5.12 po południu dobicie to scenka po pokonaniu (wersja 3: kino, spadający piorun, prześwietlenie) — do obejrzenia w walce przy oknie Studio na wierzchu.
 - [ ] Tabliczki potworów: podpiąć 8 grafik wgranych 5.12 (`Enemy*` w `assets/manifest.json`) w kliencie potworów — czeka na pytanie 175 w [[Pytania otwarte]] #gra/bc

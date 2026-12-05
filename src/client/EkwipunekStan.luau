@@ -42,6 +42,7 @@ export type Definicja = {
 	staty: { [string]: number }?,
 	bazaId: string?,
 	egz: any?, -- ten sam egzemplarz co w kuźni i u enchantera (zaklęcie nałożone u maga widać od razu w EQ)
+	mnoznik: number?, -- łączny mnożnik z ulepszacza kuźni (×2, ×4 …): złote „xN” w slocie i przedrostek nazwy
 	-- składnik kuźni z łupu (Stan.zeSkladnikow): stos w zakładce OTHERS, liczba sztuk na kafelku
 	ile: number?,
 	skladnik: boolean?,
@@ -154,11 +155,14 @@ function Stan.zKuzni(egz: any, bezZmiany: boolean?): string?
 		uid = "kuznia_" .. egz.id .. "_" .. licznikWykutych
 	end
 	local juzByl = wykute[uid] ~= nil
+	-- Paweł 5.12: ulepszony przedmiot ma w EQ to samo oznaczenie co w ulepszaczu (×N) i statystyki po ulepszeniu
+	local mnoznik = tonumber(egz.mnoznik) or 1
 	wykute[uid] = {
-		name = tostring(egz.nazwa or egz.id),
+		name = (if mnoznik > 1 then "x" .. mnoznik .. " " else "") .. tostring(egz.nazwa or egz.id),
+		mnoznik = mnoznik,
 		slot = slot,
 		category = Stan.kategoriaSlotu(slot),
-		icon = egz.ikona or (Ikony :: any)[egz.id] or "",
+		icon = egz.ikona or (Ikony :: any)[egz.id] or (if (Items :: any)[egz.id] then (Items :: any)[egz.id].icon else nil) or "",
 		stopien = stopien,
 		kolor = KOLORY_STOPNI[stopien or ""] or KOLORY_STOPNI.start,
 		poziom = 0,
@@ -277,7 +281,8 @@ local function ramkaIZaklecie(icon: ImageLabel, d: Definicja?)
 		-- „ramka ma zasłaniać naszą normalną w całości”) — tam ramka 1,3 slotu; plecak 1,06; atrybut slotu nadpisuje
 		local KRAWEDZ = slot:GetAttribute("RamkaKrawedz")
 		if type(KRAWEDZ) ~= "number" then
-			KRAWEDZ = if string.match(slot.Name, "^Slot_") then 1.3 else 1.06
+			-- Paweł 5.12 (zrzut): w plecaku przy 1,06 spod zaokrąglonych rogów ramki wystawał niebieski brzeg slotu — 1,13
+			KRAWEDZ = if string.match(slot.Name, "^Slot_") then 1.3 else 1.13
 		end
 		if icon:GetAttribute("BazowaPozycja") == nil then
 			icon:SetAttribute("BazowaPozycja", icon.Position)
@@ -332,11 +337,25 @@ local function ramkaIZaklecie(icon: ImageLabel, d: Definicja?)
 end
 
 -- to samo z gotowej definicji (sklep rysuje tak towar, którego gracz jeszcze nie ma)
+-- Paweł 5.12 („nie ma ikonek przedmiotów w ekwipunku”): część danych (składniki kuźni) podaje nazwę grafiki z
+-- Shared.SkillTreeIcons („KuzniaSklKielWilka”), a nie numer zasobu — taki napis ImageLabel pokazywał jako pusty obraz
+local function obrazIkony(i: string?): string
+	if type(i) ~= "string" or i == "" then
+		return ""
+	end
+	if string.find(i, "://", 1, true) then
+		return i
+	end
+	local g = (Grafiki :: any)[i] or (Ikony :: any)[i]
+	return if type(g) == "string" then g else ""
+end
+
 function Stan.rysujDefinicje(icon: ImageLabel, d: Definicja?)
 	ramkaIZaklecie(icon, d)
-	icon.Image = d and d.icon or ""
+	local obraz = obrazIkony(d and d.icon)
+	icon.Image = obraz
 	local kafelek = icon:FindFirstChild("Kafelek") :: Frame?
-	local bezIkony = d ~= nil and d.icon == ""
+	local bezIkony = d ~= nil and obraz == ""
 	if bezIkony and d then
 		if not kafelek then
 			local k = Instance.new("Frame")
@@ -370,6 +389,16 @@ function Stan.rysujDefinicje(icon: ImageLabel, d: Definicja?)
 		l.Visible = true
 	elseif p then
 		p.Visible = false
+	end
+	-- ulepszony w kuźni: złote „xN” w prawym górnym rogu (jak w ulepszaczu; prawy dolny róg zajmuje ikonka zaklęcia)
+	local mn = icon:FindFirstChild("Mnoznik") :: TextLabel?
+	if d and d.mnoznik and d.mnoznik > 1 then
+		local l = napis(icon, "Mnoznik", "x" .. tostring(d.mnoznik), UDim2.fromScale(0.62, 0.36), UDim2.fromScale(0.4, -0.04), icon.ZIndex + 3)
+		l.TextColor3 = Color3.fromRGB(255, 214, 90)
+		l.TextXAlignment = Enum.TextXAlignment.Right
+		l.Visible = true
+	elseif mn then
+		mn.Visible = false
 	end
 	-- liczba sztuk składnika (stos) w prawym dolnym rogu kafelka
 	local ile = icon:FindFirstChild("Ile") :: TextLabel?

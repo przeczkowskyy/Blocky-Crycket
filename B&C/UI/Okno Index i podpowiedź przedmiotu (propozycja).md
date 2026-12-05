@@ -35,6 +35,7 @@ tags: [ui, index, przedmioty, pety, sklep, ekwipunek, umiejętności]
 - [x] 2026-11-26 (wieczór): przebudowa EQ (zakładki 2 + 3, strony plecaka, pas umiejętności pod lupą, przeciąganie umiejętności, podpowiedź umiejętności), strony w sklepie — 8 grafik z jednej generacji wgranych po „tak” Pawła, wdrożone, w Play sprawdzony układ, zakładka SKILLS i podpowiedź przedmiotu. Przeciągania umiejętności na pas nie udało się sprawdzić (Paweł grał w tej samej sesji). Telefon niesprawdzony.
 - [x] 2026-12-05: zakładka ITEMS pokazuje też zbroje gładkie krain (zestaw po zestawie: zwykłe, epickie, legendarne, Unique — `Shared.ZbrojeGladkieIndeks`, dziś 21 zestawów) z ikonami i podpowiedzią; klik w kafelek przymierza część na kocie gracza (atrybut `StrojKotaProba`, bez zapisu), drugi klik zdejmuje — wdrożone w Studio, sprawdzone w Play (prośba Pawła 4.12: „dodawaj też do indeksu”). Zdobywanie tych części czeka na pytanie 166.
 - [x] 2026-12-05: doszło 10 zestawów Dżungli — lista ma 31 zestawów i 155 części; próba Play: Wojownik widzi 10 zestawów i 50 kafelków, wszystkie z ikoną.
+- [x] 2026-12-05 (Paweł): zakładki krain FOREST / SWAMP / JUNGLE (+ UNIQUE w ITEMS) nad listą, filtr petów i przedmiotów według krainy; lewa kolumna ramek już nie ucięta (margines listy) — D-237.
 
 ## Powiązane
 - [[HUD]] · [[Okno ekwipunku]] · [[Sklepy i bronie startowe — prompty]] · [[Okno petów (propozycja)]] · [[Okno drzewka umiejętności]]

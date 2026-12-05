@@ -11,6 +11,9 @@
 	Pod nimi zbroje gładkie krain (Shared.ZbrojeGladkieIndeks, Paweł 4.12): zestaw po zestawie — zwykłe, epickie,
 	legendarne, na końcu Unique; klik w kafelek przymierza część na kocie gracza (atrybut StrojKotaProba).
 
+	Zakładki krain (Paweł 5.12): pasek FOREST / SWAMP / JUNGLE (+ UNIQUE w ITEMS) nad listą — każda pokazuje tylko
+	pety i przedmioty swojej krainy (przedmioty startowe są w Forest, zestawy Unique bez krainy w UNIQUE).
+
 	Otwieranie: przycisk „Index” (ReplicatedStorage.HUDButtonPressed). Zamykanie: X, tło, Esc, znów „Index”
 	albo inny przycisk HUD.
 ]]
@@ -53,6 +56,47 @@ local KOLEJNOSC_SLOTOW = { Weapon = 1, OffHand = 2, Helmet = 3, Chest = 4, Glove
 
 local otwarte = false
 local zakladka = "pets"
+local kraina = "las" -- wybrana zakładka krainy (las / bagno / dzungla / unique)
+local KRAINY_PASKA = {
+	{ id = "las", nazwa = "FOREST" },
+	{ id = "bagno", nazwa = "SWAMP" },
+	{ id = "dzungla", nazwa = "JUNGLE" },
+	{ id = "unique", nazwa = "UNIQUE", tylkoItems = true },
+}
+
+-- Paweł 5.12: lewa ramka pierwszej kolumny była ucięta (obrys kafelka wychodzi poza listę, a lista nie miała lewego
+-- marginesu) — margines z lewej i z góry, żeby obrysy kafelków i nagłówków mieściły się w polu przewijania
+do
+	local p = lista:FindFirstChildOfClass("UIPadding")
+	if not p then
+		p = Instance.new("UIPadding")
+		p.Parent = lista
+	end
+	local pad = p :: UIPadding
+	pad.PaddingLeft = UDim.new(0, 6)
+	pad.PaddingTop = UDim.new(0, 5)
+	pad.PaddingRight = UDim.new(0, 14)
+end
+
+-- pasek zakładek krain nad listą (lista zjeżdża niżej o wysokość paska)
+local pasekKrain = Instance.new("Frame")
+pasekKrain.Name = "RealmTabs"
+pasekKrain.BackgroundTransparency = 1
+pasekKrain.Position = UDim2.new(0.075, 0, 0.2193, 0)
+pasekKrain.Size = UDim2.new(0.8412, 0, 0.056, 0)
+pasekKrain.ZIndex = 6
+do
+	local l = Instance.new("UIListLayout")
+	l.FillDirection = Enum.FillDirection.Horizontal
+	l.Padding = UDim.new(0.015, 0)
+	l.SortOrder = Enum.SortOrder.LayoutOrder
+	l.VerticalAlignment = Enum.VerticalAlignment.Center
+	l.Parent = pasekKrain
+end
+pasekKrain.Parent = panel
+lista.Position = UDim2.new(0.075, 0, 0.2853, 0)
+lista.Size = UDim2.new(0.8412, 0, 0.5393, 0)
+local przyciskiKrain: { [string]: TextButton } = {}
 local danePetow: any = nil
 
 ------------------------------------------------------------------ drobne elementy
@@ -208,6 +252,13 @@ local function wyczysc()
 	lista.CanvasPosition = Vector2.zero
 end
 
+-- pusta zakładka krainy: jedno zdanie zamiast pustej listy
+local function pustaKraina(tekst: string)
+	local t = etykieta(lista, tekst, UDim2.new(1, 0, 0, 60), UDim2.new(), CIEMNY, 24, FONT_MALY)
+	t.Name = "Empty"
+	t.LayoutOrder = 1
+end
+
 local function rysujPety()
 	wyczysc()
 	podpis.Text = "Hatch eggs in each land to collect pets"
@@ -222,6 +273,9 @@ local function rysujPety()
 	postep.Text = string.format("PETS COLLECTED %d / %d", danePetow.mam or 0, danePetow.wszystkich or 0)
 	local n = 0
 	for _, k in ipairs(danePetow.krainy) do
+		if k.id ~= kraina then
+			continue
+		end
 		local mam = 0
 		for _, p in ipairs(k.pety) do
 			if p.mam then
@@ -247,6 +301,9 @@ local function rysujPety()
 				podpis.Text = (if p.mam then p.nazwa else "???") .. " — " .. p.rzadkoscNazwa .. ": " .. (p.skill or "")
 			end)
 		end
+	end
+	if n == 0 then
+		pustaKraina("No pets in this land yet")
 	end
 end
 
@@ -391,7 +448,8 @@ local function rysujZbrojeGladkie(klasa: string, n: number, nosi: { [string]: bo
 		return n, 0
 	end
 	for _, z in ipairs((Gladkie :: any).zestawy) do
-		if z.klasa == klasa then
+		local wKrainie = if kraina == "unique" then (z.kraina == "" or z.rzadkosc == "unique") else z.kraina == kraina
+		if z.klasa == klasa and wKrainie then
 			local rz = RZADKOSCI[z.rzadkosc] or RZADKOSCI.common
 			local kolorKrainy = KOLOR_STOPNIA[z.kraina] or "FF5FA8"
 			local kraina = NAZWY_KRAIN[z.kraina]
@@ -448,10 +506,28 @@ local function rysujPrzedmioty()
 	for _, x in ipairs(noszone()) do
 		nosi[x] = true
 	end
-	local n, razem = rysujNowePrzedmioty(klasa, nosi)
-	if razem > 0 then
+	local maNowe = false
+	if okStroje and type(StrojeKota) == "table" and type((StrojeKota :: any).kolejnoscZestawow) == "table" then
+		local S = StrojeKota :: any
+		for _, klucz in ipairs(S.kolejnoscZestawow) do
+			local ids = S.zestawy[klucz]
+			local pierwszy = ids and S.przedmioty[ids[1]]
+			if pierwszy and S.klasaGry[pierwszy.klasa] == klasa then
+				maNowe = true
+				break
+			end
+		end
+	end
+	local n, razem = 0, 0
+	if maNowe and kraina == "las" then
+		n, razem = rysujNowePrzedmioty(klasa, nosi)
+	end
+	if maNowe then
 		-- klasa z nowymi zestawami Lasu: pod nimi zbroje gładkie krain, starego katalogu nie ma
 		local _, gladkich = rysujZbrojeGladkie(klasa, n, nosi)
+		if razem + gladkich == 0 then
+			pustaKraina("No items for your class in this land yet")
+		end
 		podpis.Text = "New " .. string.upper(klasa) .. " sets — click an item to try it on your cat"
 		postep.Text = string.format("%s ITEMS: %d", string.upper(klasa), razem + gladkich)
 		lista.CanvasPosition = przewiniecie
@@ -460,7 +536,9 @@ local function rysujPrzedmioty()
 	podpis.Text = "Items for your class: " .. string.upper(klasa)
 	local wg: { [string]: { any } } = {}
 	for _, p in ipairs(Przedmioty.przedmioty) do
-		if table.find(p.klasy, klasa) and not p.gladka then
+		-- przedmioty startowe leżą w zakładce Forest (pierwsza kraina)
+		local krainaP = if p.stopien == "start" then "las" else p.stopien
+		if table.find(p.klasy, klasa) and not p.gladka and krainaP == kraina then
 			wg[p.stopien] = wg[p.stopien] or {}
 			table.insert(wg[p.stopien], p)
 			razem += 1
@@ -504,6 +582,9 @@ local function rysujPrzedmioty()
 		end
 	end
 	local _, gladkich = rysujZbrojeGladkie(klasa, n, nosi)
+	if razem + gladkich == 0 then
+		pustaKraina("No items for your class in this land yet")
+	end
 	if gladkich > 0 then
 		podpis.Text = "Items for your class: " .. string.upper(klasa) .. " — click an armor piece to try it on your cat"
 	end
@@ -513,7 +594,71 @@ end
 
 odswiezPrzedmioty = rysujPrzedmioty
 
-local function rysuj()
+-- czy klasa gracza ma zestawy Unique (bez krainy) — wtedy w ITEMS jest zakładka UNIQUE
+local function maUnique(): boolean
+	if not okGladkie then
+		return false
+	end
+	local klasa = klasaGracza()
+	for _, z in ipairs((Gladkie :: any).zestawy) do
+		if z.klasa == klasa and (z.kraina == "" or z.rzadkosc == "unique") then
+			return true
+		end
+	end
+	return false
+end
+
+local rysuj: () -> ()
+
+local function odswiezPasekKrain()
+	local unique = zakladka == "items" and maUnique()
+	if kraina == "unique" and not unique then
+		kraina = "las"
+	end
+	for i, k in ipairs(KRAINY_PASKA) do
+		local b = przyciskiKrain[k.id]
+		if not b then
+			local nb = Instance.new("TextButton")
+			nb.Name = "Realm_" .. k.id
+			nb.LayoutOrder = i
+			nb.Size = UDim2.new(0.18, 0, 1, 0)
+			nb.AutoButtonColor = false
+			nb.Text = ""
+			nb.ZIndex = 6
+			local c = Instance.new("UICorner")
+			c.CornerRadius = UDim.new(0.3, 0)
+			c.Parent = nb
+			local st = Instance.new("UIStroke")
+			st.Name = "Obrys"
+			st.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			st.Parent = nb
+			local t = etykieta(nb, k.nazwa, UDim2.new(0.86, 0, 0.72, 0), UDim2.new(0.07, 0, 0.14, 0), KREMOWY, 22, FONT, 2)
+			t.Name = "Label"
+			nb.Activated:Connect(function()
+				if kraina ~= k.id then
+					kraina = k.id
+					rysuj()
+				end
+			end)
+			nb.Parent = pasekKrain
+			przyciskiKrain[k.id] = nb
+			b = nb
+		end
+		local przycisk = b :: TextButton
+		local aktywna = kraina == k.id
+		local kolor = Color3.fromHex(KOLOR_STOPNIA[k.id] or "FF5FA8")
+		przycisk.Visible = not k.tylkoItems or unique
+		przycisk.BackgroundColor3 = if aktywna then kolor else Color3.fromHex("8A5A32")
+		local st = przycisk:FindFirstChild("Obrys") :: UIStroke
+		st.Color = if aktywna then Color3.fromHex("FFF4DD") else Color3.fromHex("3A2010")
+		st.Thickness = if aktywna then 3 else 2
+		local l = przycisk:FindFirstChild("Label") :: TextLabel
+		l.TextColor3 = if aktywna then Color3.new(1, 1, 1) else kolor
+	end
+end
+
+function rysuj()
+	odswiezPasekKrain()
 	tabPets.Image = if zakladka == "pets" then OBRAZ_AKTYWNA else OBRAZ_ZWYKLA
 	tabItems.Image = if zakladka == "items" then OBRAZ_AKTYWNA else OBRAZ_ZWYKLA
 	if zakladka == "pets" then

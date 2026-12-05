@@ -1452,6 +1452,15 @@ Gra: bc
 - Gdy bęben stanie: chmurka pęka, rozbłysk w kolorze rzadkości, na kowadle obraca się **prawdziwy model** wykutego przedmiotu (z `ZbrojeKota` / `BronieKlas`, obwódka rzadkości; bez modelu — ikona), najazd kamery; od Epic mocniej. Karta wyniku 1,5 s później (Epic+ 2,3 s). Po OK kamera wraca.
 - Enchanter: ta sama kamera i najazd na ladę maga, bez chmurki.
 - Poprawka 5.12 (Paweł: „żeby wszystko było bardziej na kowadle i broń nie lewitowała, tylko leżała na kowadle”): chmurka mniejsza, dołem na kowadle; dym i iskry z kowadła; broń i tarcza pojawiają się leżąc płasko wzdłuż kowadła (bez kręcenia), zbroja stoi na kowadle przodem do kamery; rozżarzona sztaba na ten czas znika; najazd kamery niżej. „Jeśli będzie gorsze, zmienimy.”
+- **Cofnięte 5.12** (Paweł: „wróćmy jednak do poprzedniej animacji, jest chyba jednak trochę lepsza”): poprawka „na kowadle” wycofana — wraca wersja z chmurką nad kowadłem i przedmiotem obracającym się nad nim (`KinoLosowania.luau` jak w commicie b5af55a8).
+- Propozycja agenta 5.12 (pytanie Pawła „czy u maga przedmiot pojawia się na stole i mag rzuca w niego czar?” — **nie ma tego**; jest tylko gest maga, krąg run na ladzie i błysk): w trakcie bębna model przedmiotu leży w kręgu run na ladzie, mag macha kosturem, promienie czaru z kryształu trafiają w przedmiot (błysk przy każdym), na koniec rozbłysk w kolorze zaklęcia. Czeka na odpowiedź Pawła.
 - **Stan:** wdrożone w Studio 5.12 (`src/client/KinoLosowania.luau`, `OknaLosowania`, okna kuźni i enchantera), próba logiki w Play; grafiki (chmurka, dym, iskra, rozbłysk) wgrane 5.12 po „tak” Pawła i podpięte (`SkillTreeIcons`), zapis miejsca 901.
 - Uwaga agenta (D-114): **zgadzam się** — moment odsłonięcia łupu to to, co gracze nagrywają i co trzyma przy kuźni; prawdziwy model na kowadle zamiast samej karty daje „wow” za darmo, bo modele już są. Ryzyko: scenka trwa ok. 5–6 s przy każdym wykuciu — przy seryjnym kuciu może męczyć; wtedy przycisk „pomiń” albo skrócona wersja od drugiego wykucia w sesji.
 
+### D-237 Index: zakładki krain (Forest, Swamp, Jungle, Unique) zamiast jednej długiej listy
+💡 propozycja · UI / Index · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („zakładki nadane krainy, że na przykład jest zakładka forest i po jej otwarciu wyświetla tylko przedmioty z forest, tak do każdej tej krainy”)
+Gra: bc
+- Nad listą okna Index pasek zakładek FOREST / SWAMP / JUNGLE (w ITEMS także UNIQUE, gdy klasa ma zestawy Unique); w PETS i ITEMS widać tylko wybraną krainę. Przedmioty startowe są w FOREST.
+- Przy okazji: lista ma margines z lewej i z góry — lewa kolumna ramek nie jest już ucinana.
+- **Stan:** kod w `src/client/OknoIndeksuClient.client.luau` (pasek budowany w kodzie, `.model.json` bez zmian).
+- Uwaga agenta (D-114): zgadzam się — przy 31 zestawach lista była za długa na telefon; zakładki krain są też naturalnym miejscem na licznik „zebrane / wszystkie” w krainie, który napędza kolekcjonowanie.
