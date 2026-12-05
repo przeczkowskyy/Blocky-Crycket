@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "przeczkowskyy",
  "nazwa": "przeczkowskyy",
- "aktualizacja": "2026-12-05T03:49:53+01:00",
+ "aktualizacja": "2026-12-05T04:23:08+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -42,9 +42,10 @@
    "id": "zbroje-las",
    "tytul": "Zbroje gładkie Lasu: Mag i Zwiadowca",
    "stan": "w_toku",
+   "etap": "poprawki mag2 i zwiad3, wdrożenie",
    "start": "2026-12-05T03:49:53+01:00",
-   "koniec_szacowany": "2026-12-05T06:49:53+01:00",
-   "aktualizacja": "2026-12-05T03:49:53+01:00",
+   "koniec_szacowany": "2026-12-05T05:23:08+01:00",
+   "aktualizacja": "2026-12-05T04:23:08+01:00",
    "obszary": [
     "swiat/postacie/zbroje_gladkie_las.py",
     "studio:ZbrojeKota"
