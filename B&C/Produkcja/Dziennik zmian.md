@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Pawła (kuźnia: przedmiot leży na kowadle)
+- **Skąd:** Paweł 5.12 — chmurka i wszystko bardziej na kowadle, broń ma leżeć na kowadle, nie lewitować; „jeśli będzie gorsze, zmienimy”. [[Rejestr decyzji|D-236]].
+- **Co:** `src/client/KinoLosowania.luau` — chmurka 2,7 studa dołem na kowadle, dym i iskry z powierzchni kowadła; broń leży płasko (najdłuższa oś wzdłuż sztaby, najkrótsza pionowo; tarcza 1,6 studa, broń 2,4), zbroja stoi przodem do kamery, bez kręcenia; sztaba ukryta na czas pokazu i przywracana; najazd kamery na kowadło. Próba w Play: dół modeli 0,02 nad kowadłem (tarcza, hełm, buty, łuk, miecz), sztaba wraca po scenie.
+
 ## 2026-12-05 · Claude Code u Pawła (grafiki scenki kuźni wgrane po „tak”)
 - **Co:** 4 grafiki D-236 (KuzniaChmuraPytajnik, KuzniaDym, KuzniaIskra, KuzniaRozblysk) wgrane przez Studio po „tak” Pawła, `assets/manifest.json` → `in_roblox`; `src/shared/SkillTreeIcons.luau` przebudowany (+4) i wdrożony; próba w Play: chmurka, cząsteczki i rozbłysk używają nowych obrazów. Zapis miejsca 901.
 - **Notatki:** [[Zadania]], [[Rejestr decyzji]].
