@@ -41,11 +41,6 @@ local KLIPY = { "idle", "chod", "bieg", "skok", "spadanie", "upadek", "czar", "w
 	"lodowy_pocisk", "bariera", "unik", "trafienie" }
 local RUCH = { idle = true, chod = true, bieg = true, skok = true, spadanie = true } -- klipy w pętli
 local AKCJE = { "czar", "wiwat", "atak", "kula_ognia", "lodowy_pocisk", "bariera", "unik", "trafienie", "upadek" }
-local IKONY_BRONI = { -- ikony broni startowych (assets/manifest.json: WeaponClub, WeaponStaff, WeaponSlingshot)
-	Warrior = "rbxassetid://73877053632813",
-	Mage = "rbxassetid://128671874530213",
-	Scout = "rbxassetid://90364220695668",
-}
 local STAWY_PRAWEJ = { "RightShoulder", "RightElbow", "RightWrist" }
 
 local lokalne = Instance.new("Folder")
@@ -353,6 +348,12 @@ local function dajBron(s: any, klasa: string, gracz: Player?)
 	s.bronId = if wlasna and zKowala then zKowala.Name else ""
 	if przymiarkaAdmina(gracz) and not wlasna then
 		return -- agent Karola, 5.12: przymiarka admina bez broni — kot bez broni (także bez startowej)
+	end
+	-- agent Karola, 5.12 wieczorem (Karol po pierwszym przejeździe: „stare dziwne modele w ręce — podstawowe”): bez
+	-- założonej broni kot ma pustą łapkę, a nie prosty model z klocków (WyborKlasyModele.Weapon_<Klasa>_Kot zostaje
+	-- tylko na ekranie wyboru klasy). Broń na start daje zestaw podstawowy kowala (gładki model z BronieKlas).
+	if not wlasna then
+		return
 	end
 	local zaczep = s.model:FindFirstChild("RightGripAttachment", true)
 	if not ((wlasna or (wzor and wzor:IsA("Model"))) and zaczep and zaczep:IsA("Attachment")) then
@@ -797,7 +798,8 @@ local function rysujSlot()
 	slot.Image = if wyjeta then SLOT_OBRAZ_AKTYWNY else SLOT_OBRAZ
 	ikona.ImageTransparency = if wyjeta then 0 else 0.35
 	local zKowala = bronZKowala(player, player:GetAttribute("Class") or "") -- agent Karola, 27.11
-	ikona.Image = (zKowala and zKowala:GetAttribute("Ikona")) or IKONY_BRONI[player:GetAttribute("Class") or ""] or ""
+	-- 5.12: bez starej ikony broni startowej (Karol: „stare itemy”) — ikona założonej broni z puli albo pusty slot
+	ikona.Image = (zKowala and zKowala:GetAttribute("Ikona")) or ""
 end
 
 local function przelacz()

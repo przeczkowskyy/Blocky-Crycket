@@ -293,6 +293,85 @@ do
 	end
 end
 
+--[[ Karol 5.12.2026 (pierwszy przejazd): „Tokeny lasu i inne tokeny już po Victory nie powinny się pokazywać — teraz
+	mamy elementy z moba. Pokazujmy, ile elementów dostaliśmy po wygranej walce” (D-235). Składnik wypada w serwerze
+	kuźni Pawła (swiat/kuznia, SerwerKuzni.lupZWalki): po wygranej podbija atrybut LicznikSkladnikow kontenera
+	Workspace/Kuznia i zapisuje OstatniLup = "<gracz>:<gatunek>:<id składnika>+<sztuk>" (ten sam napis czyta okno
+	ekwipunku Pawła, KuzniaSerwer). Tu tylko zapamiętujemy ostatni łup tego gracza; karta wyniku zabiera go raz.
+	Nazwa i ikona składnika: Shared.KuzniaDane.Skladniki (ikona = nazwa grafiki w Shared.SkillTreeIcons). ]]
+local LUP_SKLADNIKA_WAZNY_S = 240 -- łup starszy niż to (np. z walki bez karty wyniku) nie trafia na kartę
+local ostatniSkladnik: { id: string, ile: number, gatunek: string, czas: number }? = nil
+local sluchamSkladnikow = false
+local function modulShared(nazwa: string): any
+	local shared = game:GetService("ReplicatedStorage"):FindFirstChild("Shared")
+	local m = shared and shared:FindFirstChild(nazwa)
+	if m and m:IsA("ModuleScript") then
+		local ok, t = pcall(require, m)
+		if ok and type(t) == "table" then
+			return t
+		end
+	end
+	return nil
+end
+local function sluchajLupuSkladnikow()
+	if sluchamSkladnikow then
+		return
+	end
+	sluchamSkladnikow = true
+	task.spawn(function()
+		local gracz = game:GetService("Players").LocalPlayer
+		local kuznia = workspace:WaitForChild("Kuznia", 120)
+		if not (gracz and kuznia) then
+			return
+		end
+		local function czytaj()
+			local v = kuznia:GetAttribute("OstatniLup")
+			if type(v) ~= "string" then
+				return
+			end
+			local kto, gatunek, id, n = string.match(v, "^([^:]+):([^:]*):(.-)%+(%d+)$")
+			if kto == gracz.Name and id and id ~= "" then
+				ostatniSkladnik = { id = id, ile = tonumber(n) or 0, gatunek = gatunek, czas = os.clock() }
+			end
+		end
+		-- licznik rośnie przy każdym łupie (napis bywa taki sam dwa razy z rzędu); OstatniLup dochodzi tuż po nim
+		kuznia:GetAttributeChangedSignal("LicznikSkladnikow"):Connect(function()
+			task.wait(0.1)
+			czytaj()
+		end)
+		kuznia:GetAttributeChangedSignal("OstatniLup"):Connect(czytaj)
+	end)
+end
+-- { ile, obraz, nazwa } składnika z ostatniej wygranej albo nil; zabiera łup (pokazuje się raz)
+local function zabierzSkladnik(): { ile: number, obraz: string, nazwa: string }?
+	local l = ostatniSkladnik
+	ostatniSkladnik = nil
+	if not l or l.ile <= 0 or os.clock() - l.czas > LUP_SKLADNIKA_WAZNY_S then
+		return nil
+	end
+	local obraz, nazwa = "", l.id
+	local dane = modulShared("KuzniaDane")
+	for _, sk in (dane and dane.Skladniki) or {} do
+		if type(sk) == "table" and sk.id == l.id then
+			nazwa = tostring(sk.nazwa or l.id)
+			local i = sk.ikona
+			if type(i) == "string" and string.find(i, "://", 1, true) then
+				obraz = i
+			elseif type(i) == "string" then
+				local ikony = modulShared("SkillTreeIcons")
+				local g = ikony and ikony[i]
+				obraz = if type(g) == "string" then g else ""
+			end
+			break
+		end
+	end
+	return { ile = l.ile, obraz = obraz, nazwa = nazwa }
+end
+-- słuchamy od wczytania modułu: łup wypada, zanim powstanie interfejs walki (serwer przyznaje go przy przyjęciu walki)
+if game:GetService("RunService"):IsClient() then
+	sluchajLupuSkladnikow()
+end
+
 -- napisy po angielsku (pytanie 120): klucz aktora → nazwa na tabliczce (potwory jak w Bonk, DaneBonk.luau)
 local NAZWY_AKTOROW = {
 	mag = "MAGE", wojownik = "WARRIOR", zwiadowca = "SCOUT",
@@ -1196,13 +1275,14 @@ end
 	„DEFEAT”, podtytuł, „REWARDS”, kafle nagród (WalkaKafel; pusty — WalkaKafelSzary z kreską), przyciski NEXT (żółty,
 	= dawne JESZCZE RAZ: ta sama walka, nowe ziarno) i CLOSE (czerwony, = ZAMKNIJ). W walkach w lesie odtwarzacz chowa
 	NEXT (bezPowtorki) — CLOSE staje wtedy na środku. Kafle: Rybki (GoldFish), diamenty (Gem) i XP zawsze (zero =
-	szary kafel z kreską), żeton krainy i odłamek ewolucji tylko, gdy walka je daje (ikony z sesji głównej 28.11).
+	szary kafel z kreską), składnik z potwora (D-235, od 5.12 zamiast żetonu krainy — żeton dalej wpada do stanu
+	gracza dla kuźni, ale karta go nie pokazuje) i odłamek ewolucji tylko, gdy walka je daje.
 	Hierarchia Kadr.Wynik.Karta.JeszczeRaz.Przycisk jak dotąd (próby w Play). ]]
 local KAFLE_WYNIKU = {
 	{ id = "rybki", obraz = "Rybka", stale = true, pole = "zloto" },
 	{ id = "gemy", obraz = "Diament", stale = true, pole = "gemy" },
 	{ id = "xp", obraz = "IkonaXP", stale = true, pole = "doswiadczenie" },
-	{ id = "tokeny", obraz = "IkonaZeton", pole = "tokeny_krainy" },
+	{ id = "skladnik", obraz = "IkonaZeton", skladnik = true }, -- ikona składnika podmieniana przy pokazie
 	{ id = "shard", obraz = "IkonaOdlamek", pole = "shard_ewolucji" },
 }
 function Interfejs:_zbudujWynik()
@@ -1936,13 +2016,22 @@ function Interfejs:pokazWynik(walka, naJeszczeRaz: () -> (), naZamknij: () -> ()
 		then string.format("%s (LV %d) defeated %s", nazwaWroga, wrog.poziom, Interfejs.wTurach(walka.tury))
 		else string.format("%s (LV %d) was stronger — %s", nazwaWroga, wrog.poziom, tury(walka.tury))
 	local lup = walka.lup or {}
+	-- składnik z potwora (D-235): tylko po wygranej; zabieramy zawsze, żeby stary łup nie wypłynął przy następnej karcie
+	local skladnik = zabierzSkladnik()
+	if not wygrana then
+		skladnik = nil
+	end
 	w.liczniki = {}
 	local nr = 0
 	for _, opis in KAFLE_WYNIKU do
 		local kafel = w.kafle[opis.id]
-		local v = tonumber(lup[opis.pole]) or 0
+		local v = if opis.skladnik then (if skladnik then skladnik.ile else 0) else (tonumber(lup[opis.pole]) or 0)
 		local jest = v > 0
-		-- żeton krainy i odłamek tylko, gdy walka je daje; Rybki, diamenty i XP zawsze (zero = szary kafel)
+		if opis.skladnik and skladnik then
+			kafel.ikona.Image = if skladnik.obraz ~= "" then skladnik.obraz else GRAFIKI.IkonaZeton.id
+			kafel.ramka:SetAttribute("Skladnik", skladnik.nazwa)
+		end
+		-- składnik i odłamek tylko, gdy walka je daje; Rybki, diamenty i XP zawsze (zero = szary kafel)
 		local widoczny = jest or opis.stale == true
 		kafel.ramka.Visible = widoczny
 		kafel.ramka:SetAttribute("Wartosc", v)

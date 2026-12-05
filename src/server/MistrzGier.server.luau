@@ -35,7 +35,10 @@ local PETLA, BOK = 36, 9 -- pól w pętli; pól na bok razem z narożnikiem
 -- Paweł 24.11 wieczorem: „usuwamy cooldown na rzucanie” — każdy rzut darmowy (0 = bez odliczania). Uwaga agenta
 -- (D-114): bez odliczania i bez opłaty plansza daje nieskończenie dużo Rybek — przed wydaniem wrócić do D-053
 -- (darmowy rzut na czas + płatne rzuty).
-local DARMOWY_CO = 0
+-- Karol 5.12.2026 (pierwszy przejazd): „Mistrz gier — jego gry nie powinny być darmowe” → wracamy do D-053: jeden
+-- darmowy rzut co 4 h (liczone w sesji serwera; wartość robocza z komentarza Pawła 24.11), pozostałe rzuty za Rybki
+-- z rosnącą ceną. Zapłata idzie przez stan gracza (Sygnaly/WydajZloto, źródło „MistrzGier” dopisane 5.12).
+local DARMOWY_CO = 4 * 60 * 60
 local CENA_START, CENA_KROK, CENA_MAKS = 50, 1.6, 2000
 local LIMIT = 0.6 -- s między zapytaniami
 local ZASIEG = 18 -- studów od punktu E mistrza gier

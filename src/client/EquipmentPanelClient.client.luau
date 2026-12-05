@@ -689,6 +689,10 @@ local function render(slot)
 	Stan.rysujIkone(slot.Icon, id)
 	slot.Icon.ImageTransparency = 0
 	slot.Icon.Rotation = 0
+	local ramka = slot:FindFirstChild("RamkaRzadkosci")
+	if ramka and ramka:IsA("ImageLabel") then
+		ramka.ImageTransparency = 0 -- po przeciąganiu (przygaszona w slocie źródłowym)
+	end
 	-- zasłonka wypalonej sylwetki (hełm, sakiewka…): tylko gdy w slocie leży przedmiot
 	local cover = slot:FindFirstChild("Cover")
 	if cover then
@@ -773,7 +777,29 @@ local function slotAt(pos)
 	return nil
 end
 
-local drag -- { from = slot, start = Vector2, ghost = ImageLabel? }
+local drag -- { from = slot, start = Vector2, ghost = Frame?, skala = UIScale? }
+
+-- puszczony duch dolatuje do slotu (cel) albo — bez celu — maleje w miejscu; potem znika (5.12.2026)
+local ODLOT = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local function odlotDucha(d, cel, potem: (() -> ())?)
+	local g, skala = d.ghost, d.skala
+	if cel then
+		local inset = GuiService:GetGuiInset()
+		local p = cel.AbsolutePosition + cel.AbsoluteSize / 2
+		TS:Create(g, ODLOT, { Position = UDim2.fromOffset(p.X + inset.X, p.Y + inset.Y) }):Play()
+		if skala then
+			TS:Create(skala, ODLOT, { Scale = 1 }):Play()
+		end
+	elseif skala then
+		TS:Create(skala, ODLOT, { Scale = 0.5 }):Play()
+	end
+	task.delay(ODLOT.Time, function()
+		g:Destroy()
+		if potem then
+			potem()
+		end
+	end)
+end
 
 UIS.InputBegan:Connect(function(input)
 	local t = input.UserInputType
@@ -797,17 +823,34 @@ UIS.InputChanged:Connect(function(input)
 	end
 	local pos = screenPos(input)
 	if not drag.ghost and (pos - drag.start).Magnitude >= DRAG_START then
-		local g = Instance.new("ImageLabel")
+		-- Karol 5.12.2026 (pierwszy przejazd): „podczas przenoszenia itemu ramka się nie rusza, a powinna … przeciągnięcia
+		-- powinny działać płynnie”. Duch to cały kafelek wielkości slotu: kopia ramki rzadkości i ikony (ze znaczkami
+		-- zaklęcia i poziomu) w tym samym układzie co w slocie; w slocie zostaje przygaszony kafelek. Unosi się (×1,12),
+		-- a po puszczeniu dolatuje do celu albo wraca na miejsce (OdlotDucha niżej).
+		local from = drag.from
+		local g = Instance.new("Frame")
 		g.Name = "DragGhost"
 		g.BackgroundTransparency = 1
-		local d = Stan.definicja(get(drag.from))
-		g.Image = d and d.icon or ""
 		g.AnchorPoint = Vector2.new(0.5, 0.5)
-		g.Size = UDim2.fromOffset(drag.from.Icon.AbsoluteSize.X * 1.15, drag.from.Icon.AbsoluteSize.Y * 1.15)
+		g.Size = UDim2.fromOffset(from.AbsoluteSize.X, from.AbsoluteSize.Y)
 		g.ZIndex = 50
+		for _, nazwa in { "RamkaRzadkosci", "Icon" } do
+			local c = from:FindFirstChild(nazwa)
+			if c and c:IsA("GuiObject") and c.Visible then
+				c:Clone().Parent = g
+			end
+		end
+		local skala = Instance.new("UIScale")
+		skala.Parent = g
 		g.Parent = gui
+		TS:Create(skala, TweenInfo.new(0.12, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1.12 }):Play()
 		drag.ghost = g
-		drag.from.Icon.ImageTransparency = 0.6
+		drag.skala = skala
+		from.Icon.ImageTransparency = 0.6
+		local ramka = from:FindFirstChild("RamkaRzadkosci")
+		if ramka and ramka:IsA("ImageLabel") then
+			ramka.ImageTransparency = 0.6
+		end
 	end
 	if drag.ghost then
 		-- ScreenGui ignoruje pasek, więc do pozycji rysowania dodajemy jego wysokość
@@ -826,20 +869,33 @@ UIS.InputEnded:Connect(function(input)
 	if not d.ghost then
 		return -- zwykłe kliknięcie (obsługuje hotspot)
 	end
-	d.ghost:Destroy()
 	local target = slotAt(screenPos(input))
 	local item = get(d.from)
 	if target and target ~= d.from and move(d.from, target) then
 		Stan.zmieniono() -- przerysowuje to okno (renderAll) i lewą stronę sklepu
-		if get(target) == item then
-			pop(target.Icon, 1.25)
-		end
 		action:Fire("Move", { from = d.from.Name, to = target.Name, item = item })
-	else
-		render(d.from)
-		if target and target ~= d.from then
-			shake(d.from.Icon) -- ten przedmiot tu nie pasuje: wraca i się trzęsie
+		if get(target) == item then
+			-- kafelek w celu pokazuje się, gdy duch doleci (bez dwóch kopii naraz)
+			target.Icon.ImageTransparency = 1
+			local ramka = target:FindFirstChild("RamkaRzadkosci")
+			if ramka and ramka:IsA("ImageLabel") then
+				ramka.ImageTransparency = 1
+			end
+			odlotDucha(d, target, function()
+				render(target)
+				pop(target.Icon, 1.15)
+			end)
+		else
+			odlotDucha(d, nil) -- przedmiot poszedł na stronę innej zakładki plecaka
 		end
+	else
+		-- ten przedmiot tu nie pasuje (albo puszczony obok): wraca na miejsce, a przy złym slocie się trzęsie
+		odlotDucha(d, d.from, function()
+			render(d.from)
+			if target and target ~= d.from then
+				shake(d.from.Icon)
+			end
+		end)
 	end
 end)
 
@@ -852,34 +908,12 @@ action.Event:Connect(function(a, name)
 	end
 end)
 
--- przedmiot testowy
-equip.Slot_Trinket = "Scrap"
-
--- broń startowa klasy (Paweł 18.11): po wyborze klasy trafia do slotu broni (ClassData.Classes[].weapon).
--- Stan tylko po stronie klienta, jak reszta ekwipunku (TEST) — wkładamy ją raz, później gracz może ją przełożyć.
-local starterGiven = false
-local function giveStarterWeapon()
-	if starterGiven then
-		return
-	end
-	local ok, ClassData = pcall(function()
-		return require(RS:WaitForChild("Shared"):WaitForChild("ClassData"))
-	end)
-	local c = ok and ClassData.byId(player:GetAttribute("Class") or "")
-	if not (c and c.weapon and Stan.definicja(c.weapon)) then
-		return
-	end
-	starterGiven = true
-	if equip.Slot_Weapon == nil then
-		equip.Slot_Weapon = c.weapon
-	else
-		storeInBag(c.weapon)
-	end
-	Stan.zmieniono()
-end
+-- Karol 5.12.2026 (pierwszy przejazd: „dalej są stare itemy i stare dziwne modele w ręce”): bez przedmiotu
+-- testowego „Scrap” w slocie talizmanu i bez starej broni startowej klasy z Shared.Items (Stone Club, Curly Staff,
+-- Slingshot — ClassData.Classes[].weapon). Broń i strój na start daje zestaw podstawowy kowala (przedmioty z puli,
+-- „podstawowy” w swiat/kowal_proba): przychodzi do okna przez Stan.zKowala jak każdy przedmiot kowala, założony.
+-- Stara broń startowa nie miała odpowiednika u kowala, więc w świecie i w walce kot trzymał prosty model z klocków.
 Stan.Zmiana.Event:Connect(renderAll)
-player:GetAttributeChangedSignal("Class"):Connect(giveStarterWeapon)
-giveStarterWeapon()
 renderAll()
 
 local levelLbl = panel.Character.LevelBadge.LevelText

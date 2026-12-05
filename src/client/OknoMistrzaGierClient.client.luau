@@ -116,7 +116,11 @@ local function rysujCene()
 		timer.Text = "" -- bez odliczania (Paweł 24.11)
 	else
 		price.Text = tostring(stan.cena) .. " FISH"
-		timer.Text = string.format("%d:%02d", stan.darmowyZa // 60, stan.darmowyZa % 60)
+		-- darmowy rzut co 4 h (5.12.2026, D-053): powyżej godziny licznik pokazuje godziny
+		local z = stan.darmowyZa
+		timer.Text = if z >= 3600
+			then string.format("%d:%02d:%02d", z // 3600, (z // 60) % 60, z % 60)
+			else string.format("%d:%02d", z // 60, z % 60)
 	end
 end
 

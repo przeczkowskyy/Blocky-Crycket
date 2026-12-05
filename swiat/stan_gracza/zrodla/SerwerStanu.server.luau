@@ -1601,7 +1601,7 @@ end)
 -- W trakcie żadnego innego zapisu gracza (z.reset); po ok serwer już go nie zapisuje (StanGraczaZapis = "po_resecie"),
 -- rekord czeka na ponowne wejście, a panel przenosi gracza (teleport albo wyjście z komunikatem). Wynik najwyżej
 -- po D.zapis.kopie.czekaj_s (potem „czas”; operacja kończy się sama i ustawia stan gracza).
-local zapisAdminaF = sygnaly:FindFirstChild("ZapisAdmina")
+local zapisAdminaF = sygnaly:WaitForChild("ZapisAdmina") -- buduje go zbuduj.py, jak pozostałe sygnały
 
 local function czekajNaWynik(start)
 	local gotowe, a, b = false, nil, nil

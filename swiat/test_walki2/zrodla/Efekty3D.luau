@@ -1502,13 +1502,7 @@ function Efekty:lup(zrodlo: Vector3, cel: Vector3, lup, natychmiast: boolean, po
 			Material = Enum.Material.SmoothPlastic })
 		dodaj({ { m, CFrame.new(0, 0.12, 0) } }, rozsyp(1.0, 3.4), los:NextNumber(2.6, 4.6), (i - 1) * 0.035, los:NextNumber(0.5, 0.7), true, false)
 	end
-	for i = 1, (lup.tokeny_krainy or 0) do
-		local t = self:czesc({ Name = "Zeton", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.25, 1.0, 1.0), Color = hex("#52D273"),
-			Material = Enum.Material.SmoothPlastic })
-		local l = self:czesc({ Name = "ZetonLisc", Size = Vector3.new(0.3, 0.12, 0.55), Color = hex("#1F5A36"), Material = Enum.Material.SmoothPlastic })
-		dodaj({ { t, CFrame.new(0, 0.13, 0) * CFrame.Angles(0, 0, rad(90)) }, { l, CFrame.new(0, 0.27, 0) * CFrame.Angles(0, rad(30), 0) } },
-			rozsyp(1.5, 3.0), 4.0, 0.2 + i * 0.06, 0.65, true, false)
-	end
+	-- żetony krainy nie wysypują się już z potwora (Karol 5.12.2026, D-235: po walce widać składniki z moba, nie żetony)
 	if (lup.gemy or 0) > 0 then
 		local g = self:czesc({ Name = "Gem", Size = Vector3.new(0.9, 0.9, 0.9), Color = hex("#C04DFF"), Material = Enum.Material.Glass, Transparency = 0.1 })
 		local g2 = self:czesc({ Name = "GemSrodek", Size = Vector3.new(0.5, 0.5, 0.5), Color = hex("#F0C8FF") })

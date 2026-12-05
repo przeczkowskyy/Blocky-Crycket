@@ -335,6 +335,7 @@ local function definicjaTowaru(w: any)
 		icon = (if nowyPrzedmiot(w.id) then (ItemsNowe :: any)[w.id].icon else nil) or (okIk and Ikony[w.id]) or "", -- 2D przed renderem 3D
 		kolor = Stan.KOLORY_STOPNI[w.stopien or ""] or Stan.KOLORY_STOPNI.start,
 		poziom = tonumber(w.ulepszenie) or 0,
+		rzadkosc = if type(w.rzadkosc) == "string" and w.rzadkosc ~= "" then w.rzadkosc else nil, -- ramka rzadkości (5.12)
 	}
 end
 

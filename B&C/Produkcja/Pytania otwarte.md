@@ -1871,4 +1871,14 @@ Szczegóły: pytania źródłowe 155, 158, 163, 164 i 174 zostają w pliku z pe�
 - pytanie 163 — ulepszanie w kuźni (D-226): (a) zostaje ×N statystyk, rzadkość bez zmian, (b) ×2 = +1 stopień rzadkości … ×16 = +4, (c) jedno i drugie; rekomendacja: (b).
 - pytanie 164 — przedmiot chroniący przed utratą przy nieudanym ulepszeniu (gniazdo „PROTECTION” jest, dziś „SOON”): (a) łup ze Strażników, (b) za Diamenty w sklepie, (c) nagroda z Indexu albo questów, (d) bez ochrony; rekomendacja: (a) albo (c).
 - pytanie 174 — tokeny krain znikają z łupu (D-235), kto wyznacza krainę wykuwanego przedmiotu: (a) kraina z największą liczbą składników we wsadzie, (b) to samo, ale co najmniej połowa wsadu z wybranej krainy, (c) tokeny zostają; do potwierdzenia liczby łupu (zwykły 1–3, rzadki 2–4, strażnik 3–6); rekomendacja: (b).
+Dopisek z 2026-12-05 wieczorem (agent Karola): Karol po pierwszym przejeździe gry: „Tokeny lasu i inne tokeny już po Victory nie powinny się pokazywać — teraz mamy elementy z moba. Pokazujmy, ile elementów dostaliśmy po wygranej walce”. Zrobione u Karola: karta zwycięstwa pokazuje składnik z potwora z liczbą sztuk zamiast żetonu, a żetony nie wysypują się już z potwora. Żeton dalej po cichu wpada do stanu gracza, bo kuźnia wymaga 1 na wykucie — zostaje wybór (a)/(b) z pytania 174 i zdjęcie żetonu z kuźni (strona Pawła).
+**Odpowiedź:**
+
+## 178. Po co „Enchant” w kółku, skoro zaklina mag?
+- Karol 5.12 (pierwszy przejazd): kółko przedmiotu w ekwipunku ma pole ENCHANT, ale żeby zakląć, i tak trzeba podejść do maga — „to po co nam w kółku enchant?”. Na sesję z Pawłem.
+- Do wyboru: (a) ENCHANT z kółka otwiera okno enchantera wszędzie, bez chodzenia do maga; (b) ENCHANT znika z kółka — zaklina się tylko u maga; (c) pole zostaje i prowadzi do maga (wskazówka drogi).
+- Kółko i okno enchantera są Pawła.
+Gra: bc
+
+Szczegóły: menu kołowe w `src/client/EquipmentPanelClient.client.luau`, okno `src/client/OknoEnchanteraClient.client.luau` (D-214). Zdanie agenta Karola (D-114): (b) — jedno miejsce zaklinania daje magowi rolę w miasteczku i powód, żeby do niego wracać, a kółko zostaje proste (SELL, CANCEL). Zmienię zdanie, jeśli w testach gracze często zaklinają i chodzenie do maga ich zniechęca — wtedy (a).
 **Odpowiedź:**

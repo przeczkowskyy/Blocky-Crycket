@@ -102,6 +102,14 @@ function Stan.definicja(id: string?): Definicja?
 	end
 	local i = (Items :: any)[id]
 	if i then
+		-- 5.12.2026 (Karol: ramka rzadkości na każdym przedmiocie): wpis Shared.Items (ikona 2D) nie zna rzadkości, a
+		-- zasłania przedmiot kowala o tym samym id — rzadkość bierzemy od kowala
+		local k = zKowala[id]
+		if k and k.rzadkosc and i.rzadkosc == nil then
+			local c = table.clone(i)
+			c.rzadkosc = k.rzadkosc
+			return c
+		end
 		return i
 	end
 	return zKowala[id] or wykute[id] or skladniki[id]
@@ -510,6 +518,7 @@ function Stan.zKowala(oferta: { any })
 			kolor = KOLORY_STOPNI[w.stopien or ""] or KOLORY_STOPNI.start,
 			poziom = tonumber(w.ulepszenie) or 0,
 			kowal = true,
+			rzadkosc = if type(w.rzadkosc) == "string" and w.rzadkosc ~= "" then w.rzadkosc else nil, -- kowal od 5.12
 		}
 		zKowala[w.id] = def
 		if not stary or stary.poziom ~= def.poziom then
