@@ -212,6 +212,9 @@ buy.OnServerEvent:Connect(function(player: Player, id: unknown)
 	if not node or (node :: any).soon or Data.HiddenTabs[node.tab] then
 		return -- nieznany węzeł, węzeł „wkrótce” albo wyłączona zakładka
 	end
+	if not Data.forClass(node, player:GetAttribute("Class")) then
+		return -- węzeł innej klasy (Paweł 5.12: gałąź umiejętności według klasy)
+	end
 	local levels = levelsOf(player)
 	local lvl = levels[id] or 0
 	if lvl >= node.max or not Data.isAvailable(node, levels) then

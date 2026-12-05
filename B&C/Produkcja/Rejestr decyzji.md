@@ -1410,3 +1410,12 @@ Gra: bc
 - **Jak:** serwer kuźni co 2 s liczy założone części (egzemplarz kuźni zastępuje przedmiot kowala w slocie) i wysyła wpis Modyfikatory źródła „sety” z polem `procent` (jak pet). Nowe mechaniki z notatki (odbicie, unik w pierwszych turach, finały Unique) — osobna praca w silniku.
 - **Stan:** wdrożone w Studio 5.12; próba w Play: komplet Flisaka z kuźni → Strength +6%, Constitution +4% w złożeniu modyfikatorów walki.
 - Uwaga agenta (D-114): **zgadzam się** — jedna premia za całość jest czytelniejsza dla dziecka niż progi 2/4. Koszt: brak nagrody po drodze; jeśli gracze nie będą zbierać setów, warto wrócić do progu 3/5.
+
+### D-232 Drzewko: pasywki i umiejętności każdej klasy; wybór ze slotów działa w walce
+✅ zatwierdzona · gra / drzewko umiejętności · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („2. rozbuduj drzewko o potrzebne elementy, grafiki ikon do tych rzeczy możesz pogenerować w higgsfield”; wcześniej: „czy umiejętności pasywne też są do odblokowania w drzewku”) · zdecydował: Paweł 2026-12-05 · potwierdzenie Karola: czeka (D-043)
+Gra: bc
+- **Co ustalone:** w gałęzi Skills drzewka gracz odblokowuje umiejętności aktywne i pasywki swojej klasy (wszystkie 13 pasywek klas z silnika walki); umiejętność albo pasywkę wkłada do jednego z 3 slotów, a walka używa tego wyboru.
+- **Jak (propozycja agenta, do przejrzenia):** węzły klas dzielą heksy (każda klasa widzi swoją warstwę); pasywka kosztuje 1 poziom, umiejętności aktywne mają po 5 poziomów jak dotąd (poziomy umiejętności nadal bez działania w silniku — notatka [[Okno drzewka umiejętności]]). Wybór: atrybut `SkillLoadoutSilnik` → serwer stanu gracza; pusta lista = stare zachowanie (umiejętności według poziomu).
+- **Stan:** wdrożone w Studio 5.12, próba Play; 18 ikon wygenerowanych (1 arkusz Higgsfield), czekają na zgodę na wgranie.
+- Uwaga agenta (D-114): **zgadzam się** — pasywki to tani sposób, żeby drzewko dawało wybór, a nie tylko procenty. Ryzyko: z 3 slotami i 7 węzłami na klasę najlepsza kombinacja szybko stanie się oczywista; po pomiarach warto sprawdzić, czy gracze wybierają różnie.
+

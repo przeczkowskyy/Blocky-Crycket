@@ -1037,6 +1037,40 @@ danePakietuF.OnInvoke = function(polecenie: any, gracz: any, pakiet: any, tabela
 end
 
 ------------------------------------------------------------------ bohater walki
+-- Paweł 5.12: umiejętności wybrane w oknie ekwipunku (zakładka SKILLS, sloty z drzewka) — atrybut gracza
+-- "SkillLoadoutSilnik" (JSON id silnika, pisze src/server/SkillSloty.server.luau). Brane tylko umiejętności aktywne
+-- klasy (D.umiejetnosci) i pasywki klasy rodzaju „umiejetnosc” (D.pasywki_silnika), najwyżej 3, bez powtórzeń;
+-- pusta albo zła lista = domyślne umiejętności klasy według poziomu (jak dotąd).
+local function umiejetnosciZDrzewka(gracz: any, klasa: string): { string }?
+	local a = gracz:GetAttribute("SkillLoadoutSilnik")
+	if type(a) ~= "string" or #a < 3 or #a > 400 then
+		return nil
+	end
+	local ok, t = pcall(function()
+		return game:GetService("HttpService"):JSONDecode(a)
+	end)
+	if not ok or type(t) ~= "table" then
+		return nil
+	end
+	local dozwolone = {}
+	for _, u in D.umiejetnosci[klasa] or {} do
+		dozwolone[u] = true
+	end
+	for id, p in D.pasywki_silnika do
+		if p.klasa == klasa and p.rodzaj == "umiejetnosc" then
+			dozwolone[id] = true
+		end
+	end
+	local w, byl = {}, {}
+	for _, id in t do
+		if type(id) == "string" and dozwolone[id] and not byl[id] and #w < 3 then
+			table.insert(w, id)
+			byl[id] = true
+		end
+	end
+	return if #w > 0 then w else nil
+end
+
 local function bohater(gracz: any)
 	if typeof(gracz) ~= "Instance" or not gracz:IsA("Player") or gracz.Parent ~= Players
 		or gracz:GetAttribute("StanGraczaWczytany") == false then
@@ -1059,7 +1093,12 @@ local function bohater(gracz: any)
 	dolicz("LicznikBohaterow")
 	kontener:SetAttribute("OstatniBohater", string.format("%s:%s:%d", gracz.Name, klasa, poziom))
 	-- modyfikatory wszystkich źródeł (pety, Kowal…); bez nich opis jest dokładnie postacią wzorcową dla tych statystyk
-	return L.opisZModyfikatorami(D, L.opisBohatera(D, klasa, poziom, st), (zlozenie(gracz)))
+	local opis = L.opisBohatera(D, klasa, poziom, st)
+	local wybrane = umiejetnosciZDrzewka(gracz, klasa)
+	if wybrane then
+		opis.umiejetnosci = wybrane
+	end
+	return L.opisZModyfikatorami(D, opis, (zlozenie(gracz)))
 end
 
 bohaterF.OnInvoke = function(gracz: any)

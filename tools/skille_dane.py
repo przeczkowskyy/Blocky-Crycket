@@ -20,13 +20,22 @@ WALKA = ROOT / "tools/walka/dane_walki.json"
 OUT = ROOT / "src/shared/SkilleDane.luau"
 
 PRZYPISANIE = {"PowerSlash": "ciecie", "CrushingBlow": "miazdzacy_cios", "StoneSkin": "kamienna_skora",
-               "ShieldBlock": "mur_tarczy", "WarCry": "furia"}
+               "ShieldBlock": "mur_tarczy", "WarCry": "furia",
+               # Paweł 5.12: gałąź umiejętności według klasy (SkillTreeData, pole engine) — Zwiadowca, Mag, pasywki P_*
+               "DiveStrike": "uderzenie_z_gory", "PoisonArrow": "zatruta_strzala", "Focus": "skupienie",
+               "Fireball": "kula_ognia", "IceBolt": "lodowy_pocisk", "Barrier": "bariera",
+               "P_kolos": "kolos", "P_rozdzieracz": "rozdzieracz", "P_bitewny_rytm": "bitewny_rytm",
+               "P_zwinnosc": "zwinnosc", "P_oko_lowcy": "oko_lowcy", "P_przyplyw_adrenaliny": "przyplyw_adrenaliny",
+               "P_seria": "seria", "P_przeplyw_many": "przeplyw_many", "P_kumulowanie_trucizny": "kumulowanie_trucizny",
+               "P_skupiona_magia": "skupiona_magia", "P_magiczny_pocisk": "magiczny_pocisk"}
 EFEKTY_EN = {"zdarcie_pancerza": "Armor break", "ogluszenie": "Stun", "podpalenie": "Burn", "trucizna": "Poison",
              "spowolnienie": "Slow", "krwawienie": "Bleed", "kamienna_skora": "Stone Skin shield", "bariera": "Barrier",
              "skupienie": "Focus"}
 MOD_EN = {"blok": "Block chance", "pancerz": "Armor", "cios_zwykly": "Basic attack damage", "zycie": "Max HP",
           "cios": "Damage", "unik": "Dodge", "krytyk": "Crit chance", "mnoznik_krytyka": "Crit damage",
-          "pancerz_wroga": "Enemy armor"}
+          "pancerz_wroga": "Enemy armor", "zysk_many": "Mana gain", "moc": "Skill power",
+          "sila_trucizny": "Poison strength"}
+MOD_LICZBY = {"mana_startowa": "Starting mana +%g", "stosy_trucizny": "Poison stacks +%g"}  # sztuki, nie procenty
 
 
 def lua_str(s):
@@ -62,7 +71,8 @@ def main():
                          f"opis = {{ {', '.join(lua_str(w) for w in wiersze)} }} }},")
         elif wid in d["pasywne"]:
             p = d["pasywne"][wid]
-            wiersze = [f"{MOD_EN.get(k, k)} +{procent(v)}" if v > 0 else f"{MOD_EN.get(k, k)} {procent(v)}"
+            wiersze = [(MOD_LICZBY[k] % v) if k in MOD_LICZBY else
+                       (f"{MOD_EN.get(k, k)} +{procent(v)}" if v > 0 else f"{MOD_EN.get(k, k)} {procent(v)}")
                        for k, v in p["modyfikatory"].items()]
             linie.append(f"\t{stat} = {{ walka = {lua_str(wid)}, rodzaj = \"PASSIVE\", mana = 0, cel = \"self\", "
                          f"opis = {{ {', '.join(lua_str(w) for w in wiersze)} }} }},")

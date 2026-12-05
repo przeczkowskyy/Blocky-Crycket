@@ -145,8 +145,7 @@ function P.tekstSetu(id: string?): string?
 	local n = PremieSetow.ileZalozonych(sid, zalozone)
 	local pelny = n >= #z.czesci
 	local hex = KOLOR_SETU[z.rzadkosc] or "9ADD9A"
-	return '<font color="#' .. hex .. '"><b>Set (' .. z.nazwa .. ") " .. n .. "/" .. #z.czesci .. "</b></font>
-"
+	return '<font color="#' .. hex .. '"><b>Set (' .. z.nazwa .. ") " .. n .. "/" .. #z.czesci .. "</b></font>\n"
 		.. '<font color="#' .. (if pelny then "6BE36B" else "9AA3B5") .. '">Full set bonus: ' .. z.opis
 		.. (if pelny then " (ACTIVE)" else "") .. "</font>"
 end

@@ -199,7 +199,7 @@ return {
 			"straznicy",
 			"atrybuty",
 		},
-		atrybuty_prefiksy = { "WidzialPrzelot", "PokonalStraznika", "StrojProba_" },
+		atrybuty_prefiksy = { "WidzialPrzelot", "PokonalStraznika", "StrojProba_", "SkillLoadout" },
 		limity = { wartosci_maks = 70000, glebokosc_maks = 10, napis_maks = 200, bajty_maks = 3000000 },
 		proby = 4,
 		odstep_s = 1,
@@ -2536,5 +2536,5 @@ return {
 			{ znana = 9999, nowa = 10000, pula = 5, wynik = { 9999, 5, "ok" } },
 		},
 	},
-	skrot = "bec0204c742e",
+	skrot = "10d88cc59eb1",
 }

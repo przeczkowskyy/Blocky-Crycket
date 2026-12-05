@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Pawła (drzewko: pasywki i umiejętności każdej klasy, wybór ze slotów w walce)
+- **Skąd:** polecenie Pawła z 5.12: „2. rozbuduj drzewko o potrzebne elementy, grafiki ikon do tych rzeczy możesz pogenerować w higgsfield”. Decyzja D-232 (podpis Pawła, czeka na Karola).
+- **Drzewko:** gałąź Skills według klasy — po 3 umiejętności aktywne i 4 pasywki na klasę (22 węzły, sloty wspólne), węzły innej klasy niewidoczne i niekupowalne (klient i serwer). `SkillTreeData.forClass`, rodzic z warstwy klasy liczy się na wspólnym heksie (Slot II za Power Slash / Dive Strike / Fireball). Opisy działania z silnika: `tools/skille_dane.py` → `src/shared/SkilleDane.luau`.
+- **Walka:** `SkillSloty.server` pisze `SkillLoadoutSilnik`; `swiat/stan_gracza/zrodla/SerwerStanu.server.luau` (funkcja `bohater`) wstawia wybór do opisu walki (sprawdzenie klasy, najwyżej 3); `SkillLoadout*` zapisuje się z profilem (`swiat/stan_gracza/dane.py`, prefiks atrybutów). Testy stanu 61/61, zapisu 15/15; próba Play: Zwiadowca, Agility + Dive Strike → `zwinnosc, uderzenie_z_gory`, umiejętność Wojownika odrzucona, kontrola opisu w silniku OK.
+- **Ikony:** 1 arkusz Higgsfield (nano_banana_2_1, 2K, zadanie 3bdc784e) → 18 ikon (17 nowych węzłów + Wskrzeszenie na zapas) wyciętych po kształtach (`tools/drzewko_ikony_assets.py --klasy`), wpisy w `assets/manifest.json`. **Nie wgrane** — wgranie czeka na „tak” Pawła.
+- **Poprawka:** podpowiedź przedmiotu z 5.12 miała w napisie dosłowny znak nowej linii (moduł się nie kompilował) — poprawione i wdrożone; wszystkie zmienione pliki sprawdzone kompilacją w Studio.
+- **Pliki:** `src/shared/{SkillTreeData,SkilleDane}.luau`, `src/client/SkillTreeClient.client.luau`, `src/server/{SkillTree,SkillSloty}.server.luau`, `swiat/stan_gracza/{dane.py,zrodla/DaneStanu.luau,zrodla/SerwerStanu.server.luau}`, `tools/{skille_dane.py,drzewko_ikony_assets.py}`, `assets/processed/DrzewkoHeksy/Hex*.png`, `assets/manifest.json`; sejf: [[Okno drzewka umiejętności]], [[Rejestr decyzji]].
+
 ## 2026-12-05 · Claude Code u Pawła (ikony łuków: Łuk z Wieszaka i Łuk Tropiciela poprawione)
 - **Skąd:** polecenie Pawła z 5.12: „4 Popraw” (wcześniej: „łuk z wieszaka albo łuk tropiciela są krzywo wycięte”).
 - **Co:** w ikonie Łuku z Wieszaka trójkąt między ramieniem a cięciwą był wypełniony nieprzezroczystą bielą — teraz jest przezroczysty; z Łuku Tropiciela zniknęła jasnoniebieska poświata (razem z resztkami na krawędzi). Rysunek bez zmian. Kopie sprzed poprawki: `assets/raw/ikony_lukow_0512/` (poza gitem).

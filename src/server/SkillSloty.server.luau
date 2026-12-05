@@ -42,6 +42,22 @@ local function wybrane(gracz: Player): { string }
 	return w
 end
 
+-- Paweł 5.12: wybór trafia do walki — atrybut "SkillLoadoutSilnik" (JSON: [id silnika, …], tylko zajęte sloty) czyta
+-- serwer stanu gracza (swiat/stan_gracza, funkcja bohater): niepusta lista zastępuje domyślne umiejętności klasy.
+local function silnik(gracz: Player, w: { string })
+	local ids = {}
+	for _, id in ipairs(w) do
+		local node = Data.Nodes[id]
+		if node and node.engine then
+			table.insert(ids, node.engine)
+		end
+	end
+	local napis = HttpService:JSONEncode(ids)
+	if gracz:GetAttribute("SkillLoadoutSilnik") ~= napis then
+		gracz:SetAttribute("SkillLoadoutSilnik", napis)
+	end
+end
+
 local function stan(gracz: Player, tekst: string?): any
 	local lv = poziomy(gracz)
 	local slotow, lista, mam = 0, {}, {}
@@ -50,7 +66,7 @@ local function stan(gracz: Player, tekst: string?): any
 		if node and type(n) == "number" and n > 0 then
 			if node.stat == "SkillSlots" then
 				slotow += n * (node.per or 1)
-			elseif node.branch == "Skills" then
+			elseif node.branch == "Skills" and Data.forClass(node, gracz:GetAttribute("Class")) then
 				table.insert(lista, { id = id, nazwa = node.name, ikona = node.icon, poziom = n })
 				mam[id] = true
 			end
@@ -72,6 +88,7 @@ local function stan(gracz: Player, tekst: string?): any
 	if zmiana then
 		gracz:SetAttribute("SkillLoadout", HttpService:JSONEncode(w))
 	end
+	silnik(gracz, w)
 	return { ok = true, slotow = slotow, wszystkich = WSZYSTKICH, umiejetnosci = lista, wybrane = w, tekst = tekst }
 end
 
@@ -126,3 +143,17 @@ end
 Players.PlayerRemoving:Connect(function(g)
 	ostatnie[g] = nil
 end)
+
+-- zmiana klasy albo drzewka: porządek w wyborze i świeży atrybut dla walki (bez czekania na okno ekwipunku)
+local function podlacz(g: Player)
+	for _, a in { "Class", "SkillTree", "SkillLoadout" } do
+		g:GetAttributeChangedSignal(a):Connect(function()
+			task.defer(stan, g)
+		end)
+	end
+	task.defer(stan, g)
+end
+Players.PlayerAdded:Connect(podlacz)
+for _, g in Players:GetPlayers() do
+	podlacz(g)
+end

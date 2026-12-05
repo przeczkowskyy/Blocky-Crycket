@@ -30,6 +30,8 @@ export type Node = {
 	label: string?,
 	desc: string?,
 	soon: boolean?,
+	engine: string?, -- id umiejętności albo pasywki w silniku walki (gałąź Skills)
+	klasa: string?, -- "Warrior" | "Scout" | "Mage" (atrybut Class); nil = węzeł każdej klasy
 }
 
 -- węzeł: { id, q, r, rodzic ("" = węzeł startowy), ikona, NAZWA, statystyka (atrybut ST_<stat>), ile za poziom,
@@ -64,16 +66,40 @@ local TABS = {
 				},
 			},
 			{
+				-- Paweł 5.12: gałąź umiejętności zależy od klasy gracza (atrybut Class). Węzły bez klasy (sloty) są
+				-- wspólne; węzeł z klasą widzi i kupuje tylko ta klasa — klasy dzielą heksy (każda ma swoją warstwę).
+				-- Pole 11: id w silniku walki (src/server/Walka/Dane.luau: umiejetnosci / pasywne), pole 12: klasa.
+				-- Pasywki (max 1) wkłada się do slotu jak umiejętność; silnik przyjmuje w slotach dowolną mieszankę.
 				id = "Skills", -- nazwa gałęzi czytana przez SkillSloty.server (umiejętności gracza)
 				nodes = {
 					{ "Slot1", 0, 1, "", "HexSkillSlot", "SKILL SLOT I", "SkillSlots", 1, 1, "Unlocks a combat skill slot" },
-					{ "Slash", 0, 2, "Slot1", "HexPowerSlash", "POWER SLASH", "PowerSlash", 10, 5, "Power Slash damage" },
-					{ "Block", 1, 1, "Slot1", "HexShieldBlock", "SHIELD BLOCK", "ShieldBlock", 2, 5, "Shield block chance" },
-					{ "Crush", -1, 2, "Slot1", "HexCrushingBlow", "CRUSHING BLOW", "CrushingBlow", 10, 5, "Crushing Blow damage" },
 					{ "Slot2", 0, 3, "Slash", "HexSkillSlot", "SKILL SLOT II", "SkillSlots", 1, 1, "Unlocks a combat skill slot" },
-					{ "Stone", 1, 2, "Block", "HexStoneSkin", "STONE SKIN", "StoneSkin", 10, 5, "Stone Skin shield strength" },
-					{ "Cry", -1, 3, "Crush", "HexWarCry", "WAR CRY", "WarCry", 5, 5, "War Cry damage boost" },
 					{ "Slot3", 0, 4, "Slot2", "HexSkillSlot", "SKILL SLOT III", "SkillSlots", 1, 1, "Unlocks a combat skill slot" },
+					-- Wojownik
+					{ "Slash", 0, 2, "Slot1", "HexPowerSlash", "POWER SLASH", "PowerSlash", 10, 5, "Power Slash damage", false, "ciecie", "Warrior" },
+					{ "Block", 1, 1, "Slot1", "HexShieldBlock", "SHIELD BLOCK", "ShieldBlock", 2, 5, "Shield block chance", false, "mur_tarczy", "Warrior" },
+					{ "Crush", -1, 2, "Slot1", "HexCrushingBlow", "CRUSHING BLOW", "CrushingBlow", 10, 5, "Crushing Blow damage", false, "miazdzacy_cios", "Warrior" },
+					{ "Stone", 1, 2, "Block", "HexStoneSkin", "STONE SKIN", "StoneSkin", 10, 5, "Stone Skin shield strength", false, "kamienna_skora", "Warrior" },
+					{ "Cry", -1, 3, "Crush", "HexWarCry", "WAR CRY", "WarCry", 5, 5, "War Cry damage boost", false, "furia", "Warrior" },
+					{ "Colossus", 2, 1, "Block", "HexColossus", "COLOSSUS", "P_kolos", 1, 1, "Passive: more life and damage all fight", false, "kolos", "Warrior" },
+					{ "Render", -2, 3, "Cry", "HexRender", "ARMOR RENDER", "P_rozdzieracz", 1, 1, "Passive: strips 12% enemy Armor at start", false, "rozdzieracz", "Warrior" },
+					{ "Rhythm", 1, 3, "Stone", "HexBattleRhythm", "BATTLE RHYTHM", "P_bitewny_rytm", 1, 1, "Passive: faster mana", false, "bitewny_rytm", "Warrior" },
+					-- Zwiadowca
+					{ "Dive", 0, 2, "Slot1", "HexDiveStrike", "DIVE STRIKE", "DiveStrike", 10, 5, "Dive Strike damage", false, "uderzenie_z_gory", "Scout" },
+					{ "Agility", 1, 1, "Slot1", "HexAgility", "AGILITY", "P_zwinnosc", 1, 1, "Passive: more dodge", false, "zwinnosc", "Scout" },
+					{ "Poison", -1, 2, "Slot1", "HexPoisonArrow", "POISON ARROW", "PoisonArrow", 10, 5, "Poison Arrow damage", false, "zatruta_strzala", "Scout" },
+					{ "Focus", 1, 2, "Agility", "HexFocus", "FOCUS", "Focus", 10, 5, "Focus strength", false, "skupienie", "Scout" },
+					{ "Eye", -1, 3, "Poison", "HexHuntersEye", "HUNTER'S EYE", "P_oko_lowcy", 1, 1, "Passive: more and stronger crits", false, "oko_lowcy", "Scout" },
+					{ "Rush", 2, 1, "Agility", "HexAdrenaline", "ADRENALINE", "P_przyplyw_adrenaliny", 1, 1, "Passive: faster mana", false, "przyplyw_adrenaliny", "Scout" },
+					{ "Flurry", -2, 3, "Eye", "HexFlurry", "FLURRY", "P_seria", 1, 1, "Passive: stronger basic hits", false, "seria", "Scout" },
+					-- Mag
+					{ "Fireball", 0, 2, "Slot1", "HexFireball", "FIREBALL", "Fireball", 10, 5, "Fireball damage", false, "kula_ognia", "Mage" },
+					{ "Flow", 1, 1, "Slot1", "HexManaFlow", "MANA FLOW", "P_przeplyw_many", 1, 1, "Passive: faster mana", false, "przeplyw_many", "Mage" },
+					{ "Ice", -1, 2, "Slot1", "HexIceBolt", "ICE BOLT", "IceBolt", 10, 5, "Ice Bolt damage", false, "lodowy_pocisk", "Mage" },
+					{ "Barrier", 1, 2, "Flow", "HexBarrier", "BARRIER", "Barrier", 10, 5, "Barrier strength", false, "bariera", "Mage" },
+					{ "Venom", -1, 3, "Ice", "HexPoisonStacks", "TOXIC STACKS", "P_kumulowanie_trucizny", 1, 1, "Passive: more and stronger poison", false, "kumulowanie_trucizny", "Mage" },
+					{ "Focused", 2, 1, "Flow", "HexFocusedMagic", "FOCUSED MAGIC", "P_skupiona_magia", 1, 1, "Passive: stronger skills", false, "skupiona_magia", "Mage" },
+					{ "Missile", -2, 3, "Venom", "HexMagicMissile", "MAGIC MISSILE", "P_magiczny_pocisk", 1, 1, "Passive: stronger basic attacks", false, "magiczny_pocisk", "Mage" },
 				},
 			},
 		},
@@ -148,7 +174,7 @@ end
 
 for _, tab in ipairs(TABS) do
 	table.insert(SkillTreeData.Tabs, { id = tab.id, title = string.upper(tab.id) })
-	local order, cells = {}, {}
+	local order, cells, zajeteKlas = {}, {}, {}
 	local rootId = tab.id .. "_Root"
 	SkillTreeData.Nodes[rootId] = {
 		id = rootId, tab = tab.id, branch = nil, parent = nil, q = 0, r = 0, x = 0, y = 0, depth = 0,
@@ -162,7 +188,13 @@ for _, tab in ipairs(TABS) do
 			local id = tab.id .. "_" .. n[1]
 			local q, r = n[2], n[3]
 			local key = SkillTreeData.cellKey(q, r)
-			assert(cells[key] == nil, "dwa węzły w jednym heksie: " .. id)
+			-- węzeł klasy: własna warstwa heksów (klucz z klasą); wspólny heks nie może kolidować z żadną warstwą
+			local klucz = if n[13] then n[13] .. ":" .. key else key
+			assert(cells[klucz] == nil and (n[13] ~= nil or not zajeteKlas[key]), "dwa węzły w jednym heksie: " .. id)
+			if n[13] then
+				assert(cells[key] == nil, "węzeł klasy na heksie wspólnym: " .. id)
+				zajeteKlas[key] = true
+			end
 			assert(SkillTreeData.Nodes[id] == nil, "powtórzone id węzła: " .. id)
 			local stat = n[7]
 			SkillTreeData.Nodes[id] = {
@@ -170,9 +202,9 @@ for _, tab in ipairs(TABS) do
 				parent = if n[4] == "" then rootId else tab.id .. "_" .. n[4],
 				q = q, r = r, x = 1.5 * q, y = SQRT3 * (r + q / 2), depth = hexDistance(q, r),
 				icon = n[5], name = n[6], stat = stat, per = n[8], max = n[9],
-				label = LABELS[stat], desc = n[10], soon = n[11] == true,
+				label = LABELS[stat], desc = n[10], soon = n[11] == true, engine = n[12], klasa = n[13],
 			}
-			cells[key] = id
+			cells[klucz] = id
 			table.insert(order, id)
 		end
 	end
@@ -198,7 +230,7 @@ end
 
 -- opis efektu: „+2% Strength per level” / opis specjalny
 function SkillTreeData.describe(node: Node, level: number): string
-	if node.depth == 0 or (node.stat and COUNTS[node.stat]) then
+	if node.depth == 0 or (node.stat and (COUNTS[node.stat] or string.sub(node.stat, 1, 2) == "P_")) then
 		return node.desc or ""
 	end
 	local s = if node.desc
@@ -210,9 +242,30 @@ function SkillTreeData.describe(node: Node, level: number): string
 	return s
 end
 
+-- węzeł dla klasy gracza (atrybut Class: "Warrior" | "Scout" | "Mage"); bez klasy gracza widać tylko węzły wspólne
+function SkillTreeData.forClass(node: Node, klasa: any): boolean
+	return node.klasa == nil or node.klasa == klasa
+end
+
 -- dostępny = rodzic kupiony (węzeł startowy zawsze dostępny)
+-- Rodzic z warstwy klasy (np. POWER SLASH pod SKILL SLOT II) liczy się w każdej warstwie: wystarczy węzeł dowolnej
+-- klasy na tym samym heksie (Zwiadowca kupuje DIVE STRIKE, Mag FIREBALL).
+local KLASY = { "Warrior", "Scout", "Mage" }
 function SkillTreeData.isAvailable(node: Node, levels: { [string]: number }): boolean
-	return node.parent == nil or (levels[node.parent] or 0) >= 1
+	if node.parent == nil or (levels[node.parent] or 0) >= 1 then
+		return true
+	end
+	local p = SkillTreeData.Nodes[node.parent]
+	if p and p.klasa then
+		local key = SkillTreeData.cellKey(p.q, p.r)
+		for _, k in KLASY do
+			local id = SkillTreeData.Cells[p.tab] and SkillTreeData.Cells[p.tab][k .. ":" .. key]
+			if id and (levels[id] or 0) >= 1 then
+				return true
+			end
+		end
+	end
+	return false
 end
 
 -- suma premii z poziomów: { [stat] = wartość } (procenty albo sztuki — jak w danych węzła)

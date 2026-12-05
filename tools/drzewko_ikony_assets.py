@@ -5,7 +5,8 @@ Wejście (Higgsfield, Nano Banana 2.1, po 1 wariancie, assets/raw/): HexIkonyPla
 SklepRobuxCzesci (szyld z napisem, 2 zakładki, przycisk kupna, X, karta-kieszeń, wstęga nagłówka).
 Wynik: assets/processed/DrzewkoHeksy/Hex*.png (512×512) i assets/processed/SklepRobux/Sklep*.png + contact_ikony.png.
 
-Użycie: python tools/drzewko_ikony_assets.py
+Użycie: python tools/drzewko_ikony_assets.py            # wszystko
+       python tools/drzewko_ikony_assets.py --klasy    # tylko arkusz HexIkonyKlasy (5.12.2026)
 """
 import math
 import sys
@@ -28,6 +29,11 @@ PLAYER = ["HexHero", "HexStr", "HexCon", "HexInt", "HexDex", "HexArmor", "HexLuc
           "HexWarCry", "HexMana"]
 PETS = ["HexPets", "HexEggFast", "HexEggDouble", "HexEggTriple", "HexEggLucky", "HexEggAuto", "HexPetBag",
         "HexPetCrates", "HexPetSlot", "HexPetPen", "HexFish", "HexEggDeal"]
+# Paweł 5.12.2026: gałąź umiejętności według klasy — pasywki Wojownika, umiejętności i pasywki Zwiadowcy i Maga,
+# zapas na legendarne Wskrzeszenie (arkusz 6×3 HexIkonyKlasy, Higgsfield nano_banana_2_1, 1 wariant, zadanie 3bdc784e)
+KLASY = ["HexColossus", "HexRender", "HexBattleRhythm", "HexDiveStrike", "HexPoisonArrow", "HexFocus",
+         "HexAgility", "HexHuntersEye", "HexAdrenaline", "HexFlurry", "HexFireball", "HexIceBolt",
+         "HexBarrier", "HexPoisonStacks", "HexManaFlow", "HexFocusedMagic", "HexMagicMissile", "HexResurrect"]
 CZESCI = ["SklepSzyld", "SklepTabOn", "SklepTabOff", "SklepKup", "SklepX", "SklepKarta", "SklepNaglowek"]
 
 
@@ -49,6 +55,28 @@ def siatka(plik, kol, wier, nazwy):
             px[(px[..., :3].min(axis=2) > 236)] = (255, 255, 255, 0)
             kom = Image.fromarray(px, "RGBA")
         kwadrat(kom).save(OUT_H / f"{nazwa}.png")
+
+
+def siatka_ksztaltow(plik, kol, wier, nazwy):
+    """Arkusz o nierównych odstępach: plamy (po zalaniu tła) przypisane do pola siatki według środka; wycinek bierze
+    tylko piksele plam swojego pola, więc kawałki sąsiednich ikon do niego nie wpadają."""
+    ark = remove_bg_flood(Image.open(plik).convert("RGBA"), 28)
+    px = np.array(ark)
+    alfa = px[..., 3] > 24
+    etykiety, n = ndimage.label(ndimage.binary_dilation(alfa, iterations=5))
+    srodki = ndimage.center_of_mass(alfa, etykiety, range(1, n + 1))
+    cw, ch = ark.width / kol, ark.height / wier
+    pola = {}
+    for i, (cy, cx) in enumerate(srodki, start=1):
+        if cy != cy:  # pusta plama (sama otoczka)
+            continue
+        k = min(kol - 1, int(cx // cw)) + kol * min(wier - 1, int(cy // ch))
+        pola.setdefault(k, []).append(i)
+    for k, nazwa in enumerate(nazwy):
+        maska = np.isin(etykiety, pola.get(k, [])) & (px[..., 3] > 0)
+        kom = px.copy()
+        kom[~maska] = (0, 0, 0, 0)
+        kwadrat(trim(Image.fromarray(kom, "RGBA"))).save(OUT_H / f"{nazwa}.png")
 
 
 def czesci(plik):
@@ -83,6 +111,9 @@ def plansza():
 
 
 def main():
+    if "--klasy" in sys.argv:  # tylko nowy arkusz (5.12) — starych ikon nie przepisujemy
+        siatka_ksztaltow(RAW / "HexIkonyKlasy/v1.png", 6, 3, KLASY)
+        return
     siatka(RAW / "HexIkonyPlayer/v1.png", 6, 3, PLAYER)
     siatka(RAW / "HexIkonyPets/v1.png", 4, 3, PETS)
     print(czesci(RAW / "SklepRobuxCzesci/v1.png"))

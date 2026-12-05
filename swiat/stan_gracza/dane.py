@@ -287,7 +287,8 @@ def podstawa():
                   "przyrostek_studio": "_Studio", "klucz": "player_",
                   "pola": ["wersja", "klasa", "idKlasy", "idRasy", "poziom", "xp", "zloto", "gemy", "tokeny", "shardy",
                            "wytrenowane", "walki", "awanse", "pety", "wydatki", "pakiety", "punkty", "straznicy", "atrybuty"],
-                  "atrybuty_prefiksy": ["WidzialPrzelot", "PokonalStraznika", "StrojProba_"],
+                  # Paweł 5.12: wybór umiejętności ze slotów (SkillLoadout i SkillLoadoutSilnik) zostaje między sesjami
+                  "atrybuty_prefiksy": ["WidzialPrzelot", "PokonalStraznika", "StrojProba_", "SkillLoadout"],
                   "limity": {"wartosci_maks": 70000, "glebokosc_maks": 10, "napis_maks": 200, "bajty_maks": 3000000},
                   "proby": 4, "odstep_s": 1, "proby_blokady": 6, "czekaj_blokada_s": 5, "blokada_s": 600,
                   "co_s": 120, "rozrzut_s": 30, "zamkniecie_s": 25, "budzet_min": 2,

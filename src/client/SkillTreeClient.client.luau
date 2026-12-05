@@ -113,6 +113,10 @@ end
 
 -- "own" kupiony · "open" dostępny · "soon" widoczny, niekupowalny · "hid" zakryty „?” · nil niewidoczny
 local function stateOf(node): string?
+	-- Paweł 5.12: gałąź umiejętności według klasy — węzły innej klasy niewidoczne
+	if not Data.forClass(node, player:GetAttribute("Class")) then
+		return nil
+	end
 	if lvl(node.id) >= 1 then
 		return "own"
 	end
@@ -128,7 +132,8 @@ end
 
 local function canBuy(node): (boolean, number)
 	local l = lvl(node.id)
-	if node.soon or l >= node.max or not Data.isAvailable(node, levels) then
+	if node.soon or l >= node.max or not Data.isAvailable(node, levels)
+		or not Data.forClass(node, player:GetAttribute("Class")) then
 		return false, 0
 	end
 	local cost = Data.cost(node, l + 1)
@@ -928,6 +933,7 @@ local function refresh()
 	end
 end
 player:GetAttributeChangedSignal("SkillTree"):Connect(refresh)
+player:GetAttributeChangedSignal("Class"):Connect(refresh) -- inna klasa = inne węzły gałęzi umiejętności
 player:GetAttributeChangedSignal("Gems"):Connect(function()
 	updateAlert()
 	gemText.Text = tostring(gems())
