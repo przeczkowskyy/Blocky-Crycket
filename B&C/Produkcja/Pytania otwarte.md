@@ -1800,12 +1800,13 @@ Szczegóły: arkusze `assets/refs/przedmioty_rycerz/zestaw_<zestaw>.jpg`; obecne
 **Odpowiedź:**
 
 ## 173. Dobicia broniami Unique — robić dalej?
-- Pilot: wygrana Mieczem Gromu kończy się potrójnym piorunem w przeciwnika (ok. 1,6 s, walka nie trwa dłużej) — D-234.
+- Pilot (wersja 3, opis Pawła z 5.12): po wygranej Mieczem Gromu walka staje na ok. 2,3 s — kino, spadający piorun, prześwietlenie wroga z rybią ością w środku — D-234.
 - Do wyboru: (a) zostaje i robimy dwa kolejne (Łuk Nowiu, Kostur Czarnej Dziury); (b) zostaje tylko ten; (c) poprawić — napisz, co; (d) zdjąć.
-- Karol: czy dodasz w odtwarzaczu walki licznik dobicia na uchwycie broni (jak `EfektKrytyk`)? Pilot pyta dziś haczyk testowy.
+- Jak często: przy każdej wygranej bronią Unique, czy tylko na rzadkich i bossach? (dziś: zawsze, krócej przy ×2 i ×4).
+- Karol: pilot korzysta z haczyków prób odtwarzacza (`stan`, `wstrzymaj`), które wydanie wycina — dasz stałe wejście na dobicie (wstrzymanie + oddanie kamery) albo oznaczysz haczyk jako haczyk gry?
 Gra: bc
 
-Szczegóły: skrypt `src/client/DobiciaUniqueClient.client.luau`, próba `swiat/postacie/dobicia_unique_proba_play.py`. Podgląd bez walki w Play: `workspace.DobiciaUnique.Pokaz:Fire("unique_smok", <punkt>)`. Bez dźwięku. Wyglądu nie oceniał człowiek.
+Szczegóły: skrypt `src/client/DobiciaUniqueClient.client.luau`, próba `swiat/postacie/dobicia_unique_proba_play.py`. Podgląd bez walki w Play: `workspace.DobiciaUnique.Pokaz:Fire("unique_smok", <punkt>)` (sam efekt, bez kamery i pasów). Bez dźwięku. Wersji 3 nikt jeszcze nie widział — nagrania z oknem Studio w tle nie mają sceny 3D. Pomysł na później: inne śmieszne wnętrze dla każdego gatunku potwora.
 **Odpowiedź:**
 
 ## 174. Tokeny krain znikają z łupu — jak wybierać krainę w kuźni?

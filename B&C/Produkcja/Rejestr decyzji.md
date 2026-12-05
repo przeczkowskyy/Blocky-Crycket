@@ -1434,6 +1434,7 @@ Gra: bc
 - Pilot w grze w Studio od 5.12: Miecz Gromu — potrójny piorun z nieba, błysk, fala, iskry, łuki na pokonanym (`DobiciaUniqueClient`, próba Play 4 z 4). Pozostałe dwie bronie (Łuk Nowiu, Kostur Czarnej Dziury) nie zrobione.
 - Walka i efekty broni to pliki Karola; pilot ich nie zmienia (pyta haczyk stanu odtwarzacza). Pytanie 173 w [[Pytania otwarte]].
 - Uwaga agenta (D-114): **zgadzam się z poprawką** — najpierw jedna sztuka i ocena na filmie z gry; seria i dźwięk dopiero potem. Zmienię zdanie o serii, jeśli pilot na telefonie tnie klatki albo zasłania łup i baner zwycięstwa.
+- **Zmiana kierunku 5.12 (Paweł, dyktowane — bez podpisu):** dobicie ma być scenką **po** pokonaniu, nie efektem w chwili ciosu: życie na zerze, wróg jeszcze stoi, kinowe ujęcie na niego, spadający kreskówkowy niebieski piorun, prześwietlenie wroga z czymś śmiesznym w środku. Wersja 3 pilota tak działa (ok. 2,3 s, walka na ten czas staje; w środku rybia ość) — czyli pierwszy punkt („bez wydłużania walki”) przestaje obowiązywać. Wyglądu nikt jeszcze nie widział.
 
 ### D-235 Łup z potworów: składniki kuźni w losowej liczbie zamiast tokenów krain, widoczne w ekwipunku
 💡 propozycja · game design / łup, kuźnia · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 (dyktowane: „żeby zamiast tych tokenów krain dropiły te składniki w losowej ilości… i żeby trafiały do ekwipunku gracza… ważna rzecz bardzo”) · zaproponował: Paweł — bez podpisu; zapisał: Claude Code
