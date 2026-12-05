@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-05T17:41:36+01:00",
+ "aktualizacja": "2026-12-05T17:48:59+01:00",
  "prace": [
   {
    "id": "panel-admina",
    "tytul": "Panel admina: przymierzalnia i nowa gra",
    "stan": "w_toku",
+   "etap": "kod i testy offline gotowe, wdrożenie do Studio",
    "start": "2026-12-05T17:26:43+01:00",
-   "koniec_szacowany": "2026-12-05T20:26:43+01:00",
-   "aktualizacja": "2026-12-05T17:26:43+01:00",
+   "koniec_szacowany": "2026-12-05T19:48:59+01:00",
+   "aktualizacja": "2026-12-05T17:48:59+01:00",
    "obszary": [
     "swiat/panel_admina",
     "swiat/stan_gracza",
