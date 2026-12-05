@@ -262,7 +262,9 @@ def podstawa():
         "zaklecia_silnika": zaklecia_silnika(),
         "granice_modyfikatorow": granice_modyfikatorow(),
         # dane pakietów w profilu (Sygnaly/DanePakietu): tylko wartości dające się zapisać, z limitem rozmiaru
-        "pakiety": {"wartosci_maks": 2000, "glebokosc_maks": 8, "napis_maks": 600, "pakietow_maks": 32},  # 30.11: strój Zwiadowcy (8 id) miał już 200 B
+        # 30.11: strój Zwiadowcy (8 id) miał już 200 B; 5.12 (B3): 2000 → 8000 wartości — kuźnia Pawła (80 egzemplarzy
+        # po ok. 20 wartości + odkryte z katalogu ok. 340) dochodziła do 2000, a odmowa zapisu przychodzi już po zapłacie
+        "pakiety": {"wartosci_maks": 8000, "glebokosc_maks": 8, "napis_maks": 600, "pakietow_maks": 32},
         # punkty statystyk (18.11.2026, realizacja propozycji D-097 — czeka na zatwierdzenie): za poziom 5 do rozdania
         # przez gracza + 5 rozdawanych samo rozkładem klasy (suma jak dziś: pula.na_poziom = 10); „+” w oknie ekwipunku
         # (StatPoints Pawła — pliki nietknięte) zdejmuje punkt z puli, bez punktu zmiana jest cofana z komunikatem.
@@ -290,8 +292,32 @@ def podstawa():
                   # Paweł 5.12: wybór umiejętności ze slotów (SkillLoadout i SkillLoadoutSilnik) zostaje między sesjami
                   "atrybuty_prefiksy": ["WidzialPrzelot", "PokonalStraznika", "StrojProba_", "SkillLoadout"],
                   "limity": {"wartosci_maks": 70000, "glebokosc_maks": 10, "napis_maks": 200, "bajty_maks": 3000000},
-                  "proby": 4, "odstep_s": 1, "proby_blokady": 6, "czekaj_blokada_s": 5, "blokada_s": 600,
-                  "co_s": 120, "rozrzut_s": 30, "zamkniecie_s": 25, "budzet_min": 2,
+                  # 5.12 (B3): blokada cudzej sesji — krótsze kroki czekania (3 s × 15 ≈ 45 s; razem z ponowieniami
+                  # wczytanie kończy się przed 90 s, po których bramy i teleport przestają czekać na profil);
+                  # sesja bez odświeżenia przez blokada_s = martwa (żywy serwer odświeża ją co ≤ co_s + rozrzut_s)
+                  "proby": 4, "proby_wyjscie": 6, "odstep_s": 1, "proby_blokady": 15, "czekaj_blokada_s": 3,
+                  "blokada_s": 300, "co_s": 120, "rozrzut_s": 30, "zamkniecie_s": 25, "budzet_min": 2,
+                  # 5.12 (B3): zapis po ważnej zmianie (Gemy, poziom, Gemy strażnika, dane pakietów z zakupami) —
+                  # najwyżej jeden na gracza co pilny_s (DataStore: jeden zapis klucza na 6 s)
+                  # (odstep_klucza_s: dwa zapisy gracza nie bliżej niż tyle — zwykły zapis tuż po pilnym przepada)
+                  "pilny_s": 8, "odstep_klucza_s": 6.5, "pilne_atrybuty": ["Gems", "Level"],
+                  "pilne_pakiety": ["drzewko", "kuznia", "kowal"],
+                  # 5.12 (B3): atrybuty przywracane dopiero, gdy właściciel zmieni atrybut `czekaj_na` (albo po maks_s):
+                  # SkillSloty Pawła czyści wybór slotów, póki drzewko (atrybut SkillTree) się nie wczytało
+                  "atrybuty_po": [{"prefiks": "SkillLoadout", "czekaj_na": "SkillTree", "maks_s": 15}],
+                  # 5.12 (B3): gdy zapisu nie da się wczytać (cudza świeża sesja, błąd usługi, zapis z nowszej wersji)
+                  # albo inny serwer przejął sesję — gracz wychodzi z czytelnym komunikatem zamiast grać na pustym
+                  # profilu bez zapisu. W Studio domyślnie nie (próby), atrybut kontenera `atrybut` = true/false wymusza.
+                  "wyrzuc": {"zajety": True, "blad": True, "przyszly": True, "utracona_blokada": True, "w_studio": False,
+                             "atrybut": "ZapisWyrzucaj"},
+                  "teksty": {
+                      "zajety": "Your save is still open on another server or device. Please rejoin in a minute.",
+                      "blad": "We could not load your save (Roblox data service is busy). Please rejoin.",
+                      "przyszly": "Your save comes from a newer version of the game. Please rejoin.",
+                      "utracona_blokada": "You joined from another device or server, so this session was closed "
+                                          "to keep your save safe.",
+                      "czeka": "Loading your save...",
+                      "bez_zapisu": "Your progress is NOT being saved right now. Please rejoin."},
                   # nowy gracz z włączonym zapisem: wartości startowe zamiast testowych z PlayerStatsDefaults (Paweł)
                   "start": {"gemy": 0, "zloto": 0}},
         "rozklady_klas": {"tryb": ROZKLADY_KLAS, "atrybut": "RozkladyKlas", "tryby": ["wzorcowe", "classdata"]},

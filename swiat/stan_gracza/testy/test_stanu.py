@@ -394,13 +394,13 @@ class TestLuau(unittest.TestCase):
             self.assertEqual(norm(LM.z_luau(wl)), norm(wp))
             silnik.sprawdz_postac(wp, "gracz")  # silnik przyjmuje opis z modyfikatorami
         self.assertEqual(LS.opis_z_modyfikatorami(D, opis, LS.zloz_modyfikatory(D, [])), opis, "bez modyfikatorów bez zmian")
-        for v in ({"a": 1, "b": [1, 2, {"c": "x"}]}, {"x": "ż" * 101}, {"x": "y" * 200}, list(range(2001)), {}, [True],
+        for v in ({"a": 1, "b": [1, 2, {"c": "x"}]}, {"x": "ż" * 101}, {"x": "y" * 200}, list(range(D["pakiety"]["wartosci_maks"])), {}, [True],
                   {"a": [[[[[[[[1]]]]]]]]}):
             w, powod = LS.czyste_dane_pakietu(D, v)
             wl = self.wolaj("czysteDanePakietu", self.Dl, v)
             self.assertEqual((norm(wl[0]) if wl[0] is not None else None, wl[1]),
                              (norm(w) if w is not None else None, powod), str(v)[:60])
-        self.assertEqual(LS.czyste_dane_pakietu(D, list(range(2001)))[1], "za_duzo")
+        self.assertEqual(LS.czyste_dane_pakietu(D, list(range(D["pakiety"]["wartosci_maks"])))[1], "za_duzo")
         n = D["pakiety"]["napis_maks"] // 2 + 1  # „ż” = 2 bajty: o bajt ponad limit (30.11.2026: 600 B)
         self.assertEqual(LS.czyste_dane_pakietu(D, {"x": "ż" * n})[1], "za_dlugi_napis", "limit w bajtach (jak # w Luau)")
 
@@ -536,11 +536,13 @@ class TestStyku(unittest.TestCase):
         do_klienta = set(re.findall(r'zdarzenia:FireClient\(gracz, "(\w+)"', bez_komentarzy(SERWER)))
         do_serwera = set(re.findall(r'zdarzenia:FireServer\("(\w+)"\)', bez_komentarzy(KLIENT)))
         # "premia" (17.11.2026) czyta klient pakietu petów; KlientStanu obsługuje "awans" i "przegrana" (kara, D-098)
-        self.assertEqual(do_klienta, {"awans", "premia", "przegrana", "brak_punktow", "gemy_straznika"})
+        # "zapis" (5.12.2026, B3): komunikat zapisu postępu (czekanie na profil, gra bez zapisu) — tekst od serwera
+        self.assertEqual(do_klienta, {"awans", "premia", "przegrana", "brak_punktow", "gemy_straznika", "zapis"})
         self.assertEqual(do_serwera, {"pokaz"})
         self.assertIn('polecenie ~= "awans"', KLIENT)
         self.assertIn('polecenie ~= "przegrana"', KLIENT)
         self.assertIn('polecenie ~= "brak_punktow"', KLIENT)
+        self.assertIn('polecenie ~= "zapis"', KLIENT)
         self.assertIn('polecenie ~= "pokaz"', SERWER)
         # klient nie wysyła liczb: FireServer tylko z jednym napisem
         self.assertEqual(re.findall(r"zdarzenia:FireServer\(([^)]*)\)", bez_komentarzy(KLIENT)), ['"pokaz"', '"pokaz"'])
@@ -584,7 +586,7 @@ class TestStyku(unittest.TestCase):
         # jedyny zapis atrybutu Class: przywrócenie wybranej klasy z zapisu postępu (zastosujProfil, 18.11.2026)
         kod = bez_komentarzy(SERWER)
         self.assertEqual(kod.count("SetAttribute(A.klasa"), 1)
-        cialo = kod[kod.index("local function zastosujProfil"):kod.index("local function wykonajZapis")]
+        cialo = kod[kod.index("local function zastosujProfil"):kod.index("local function czekajNaOdlozone")]
         self.assertIn("gracz:SetAttribute(A.klasa, p.idKlasy)", cialo)
 
 
@@ -1160,7 +1162,7 @@ class TestSerweraOffline(unittest.TestCase):
         self.assertEqual((stan["wersja"], stan["pakiety"]["kowal"]), (D["wersja_profilu"], dane))
         self.assertEqual(D["wersja_profilu"], 4)
         for zla, powod in (({"x": "y" * (D["pakiety"]["napis_maks"] + 1)}, "za_dlugi_napis"), ("napis", "zly_typ"),
-                           (list(range(2001)), "za_duzo")):
+                           (list(range(D["pakiety"]["wartosci_maks"])), "za_duzo")):
             self.assertEqual(self.pakiet("zapisz", tabela=zla), {"ok": False, "powod": powod})
         self.assertEqual(self.pakiet("czytaj"), dane, "zły zapis niczego nie zmienia")
         self.assertEqual(self.pakiet("zapisz", pakiet="zly pakiet", tabela={}), {"ok": False, "powod": "zly_pakiet"})

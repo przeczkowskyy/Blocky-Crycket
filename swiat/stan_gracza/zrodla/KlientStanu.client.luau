@@ -253,6 +253,16 @@ zdarzenia.OnClientEvent:Connect(function(polecenie: any, n: any)
 	pokazCzekajacy()
 end)
 
+-- B3 (5.12.2026): komunikaty zapisu postępu od serwera (czekanie na profil z innego serwera, gra bez zapisu) — ten sam
+-- napis; tekst w całości od serwera (D.zapis.teksty)
+zdarzenia.OnClientEvent:Connect(function(polecenie: any, tekst: any)
+	if polecenie ~= "zapis" or type(tekst) ~= "string" or #tekst > 200 then
+		return
+	end
+	czekajacyKomunikat = tekst
+	pokazCzekajacy()
+end)
+
 ------------------------------------------------------------------ licznik punktów do rozdania (18.11.2026, D-097)
 -- TYMCZASOWY: mały napis na dole ekranu, gdy gracz ma punkty (atrybut gracza D.punkty.atrybut pisze serwer); własny
 -- ScreenGui (nie rusza HUD ani okna ekwipunku Pawła). ScreenGui zostaje włączony (odtwarzacz walki przywraca po walce

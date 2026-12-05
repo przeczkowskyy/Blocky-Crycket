@@ -139,6 +139,9 @@ end
 
 ------------------------------------------------------------------ zapis postępu: obiekt przy starcie (README „Zapis postępu”)
 local zapis = nil
+-- zapis po ważnej zmianie (B3, 5.12.2026): właściwa funkcja niżej, w części „zapis postępu”; tu tylko nazwa, bo wołają
+-- ją wcześniejsze części (łup ze strażnika, dane pakietów z zakupami)
+local zapiszWkrotce = function(_gracz: any) end
 do
 	local a = kontener:GetAttribute(D.zapis.atrybut)
 	local wlaczony = a == true or (a ~= false and D.zapis.wlaczony == true)
@@ -207,7 +210,8 @@ do
 	kontener:SetAttribute("ZapisStan", stan)
 	kontener:SetAttribute("ZapisMagazyn", if zapis ~= nil then nazwa else nil)
 end
-for _, n in { "LicznikWczytan", "LicznikZapisow", "LicznikBledowZapisu", "LicznikBezZapisu" } do
+for _, n in { "LicznikWczytan", "LicznikZapisow", "LicznikBledowZapisu", "LicznikBezZapisu", "LicznikWyrzucen",
+	"LicznikPilnychZapisow" } do
 	kontener:SetAttribute(n, 0)
 end
 
@@ -709,6 +713,7 @@ local function przyjmijLup(gracz: any, info: any)
 		gemyStraznika = D.gemy.za_straznika
 		lup.gemy += gemyStraznika
 		dolicz("LicznikGemowStraznika")
+		zapiszWkrotce(gracz) -- B3: znacznik strażnika i jego Gemy od razu w zapisie (Gemy czekające liczy zapiszGracza)
 	end
 	local zl = zlozenie(gracz)
 	local bezPremii = { zloto = 0, doswiadczenie = 0 }
@@ -1022,6 +1027,11 @@ local function danePakietu(polecenie: any, gracz: any, pakiet: any, tabela: any)
 		end
 		p.pakiety[pakiet] = w
 		dolicz("LicznikDanychPakietow")
+		for _, n in D.zapis.pilne_pakiety do
+			if n == pakiet then
+				zapiszWkrotce(gracz) -- B3: zakupy (drzewko za Gemy, kuźnia, Kowal) w zapisie po kilku sekundach
+			end
+		end
 		return { ok = true }
 	end
 	return { ok = false, powod = "nieznane_polecenie" }
@@ -1175,9 +1185,20 @@ end
 -- atrybutów. Włączony, gdy przy starcie serwera D.zapis.wlaczony (albo atrybut kontenera D.zapis.atrybut = true),
 -- atrybut nie jest false i nie trwa próba gry (znacznik D.zapis.proba — wtedy najwyżej magazyn próby).
 local zapisy: { [Player]: any } = {}
-local wTrakcie = 0 -- zapisy w toku i w kolejce (BindToClose czeka, aż spadnie do zera)
+local wTrakcie = 0 -- wczytania i zapisy w toku (BindToClose czeka, aż spadnie do zera)
+local zamykanie = false -- BindToClose trwa: wczytanie, które skończy się teraz, od razu oddaje sesję
 
-local function atrybutyDoZapisu(gracz: Player)
+-- B3 (5.12.2026): atrybuty przywracane z opóźnieniem (D.zapis.atrybuty_po) — reguła dla nazwy albo nil
+local function regulaPo(n: string)
+	for _, r in D.zapis.atrybuty_po do
+		if string.sub(n, 1, #r.prefiks) == r.prefiks then
+			return r
+		end
+	end
+	return nil
+end
+
+local function atrybutyDoZapisu(gracz: Player, z)
 	local w = {}
 	for n, v in gracz:GetAttributes() do
 		for _, pre in D.zapis.atrybuty_prefiksy do
@@ -1186,13 +1207,19 @@ local function atrybutyDoZapisu(gracz: Player)
 			end
 		end
 	end
+	-- jeszcze nieprzywrócone (czekają na właściciela, np. drzewko): do zapisu idzie wartość z zapisu, nie pustka
+	if z and z.odlozone then
+		for n, v in z.odlozone do
+			w[n] = v
+		end
+	end
 	return w
 end
 
 -- profil z zapisu → atrybuty gracza (przed podłączeniem słuchaczy; statystyki liczy potem zastosujBaze od nowa:
 -- rozkład klasy dla poziomu + wytrenowane z zapisu + rozdane punkty)
 -- 30.11.2026: bez atrybutów Wytrenowane… (limit treningu AFK) — trening wypadł z gry
-local function zastosujProfil(gracz: Player, p)
+local function zastosujProfil(gracz: Player, p, z)
 	gracz:SetAttribute(A.poziom, p.poziom)
 	gracz:SetAttribute(A.xp, p.xp)
 	gracz:SetAttribute(A.zloto, p.zloto)
@@ -1202,7 +1229,13 @@ local function zastosujProfil(gracz: Player, p)
 		gracz:SetAttribute(A.tokeny_prefiks .. kraina, n)
 	end
 	for n, v in p.atrybuty do
-		gracz:SetAttribute(n, v)
+		if z and regulaPo(n) then
+			-- B3: SkillLoadout… dopiero po wczytaniu drzewka (czekajNaOdlozone) — wcześniej SkillSloty Pawła je czyści
+			z.odlozone = z.odlozone or {}
+			z.odlozone[n] = v
+		else
+			gracz:SetAttribute(n, v)
+		end
 	end
 	if p.idKlasy ~= nil then
 		-- 27.11.2026: najpierw rasa, potem klasa — ekran wyboru Pawła i kot rasy widzą od razu obie (rasa tylko razem
@@ -1217,66 +1250,134 @@ local function zastosujProfil(gracz: Player, p)
 	znane[gracz] = nil
 end
 
-local function wykonajZapis(gracz: Player, z, dane, zwolnij: boolean, potem)
-	if z.stan ~= "aktywny" or not zapis then
-		wTrakcie -= 1
-		if potem then
-			potem(false)
-		end
+-- B3: odłożone atrybuty wracają, gdy właściciel zmieni atrybut `czekaj_na` (np. SkillTree po wczytaniu drzewka) albo
+-- po `maks_s` — co pierwsze
+local function czekajNaOdlozone(gracz: Player, z)
+	if not z.odlozone then
 		return
 	end
-	z.trwa = true
-	zapis.zapisz(gracz.UserId, dane, zwolnij, function(ok: boolean, powod: string?)
-		z.trwa = false
-		wTrakcie -= 1
-		if ok then
-			dolicz("LicznikZapisow")
-			kontener:SetAttribute("OstatniZapis", string.format("%d:%s", gracz.UserId, if zwolnij then "wyjscie" else "zapis"))
-		else
-			dolicz("LicznikBledowZapisu")
-			if powod == "utracona_blokada" or powod == "przyszla_wersja" or powod == "zly_rekord" then
-				z.stan = "bez_zapisu" -- inny serwer przejął profil albo rekord nie jest nasz: dalej tylko pamięć
-				if gracz.Parent then
-					gracz:SetAttribute("StanGraczaZapis", z.stan)
-				end
-			elseif gracz.Parent then
-				-- np. pole profilu poza granicą: zapis odrzucony — widać to w atrybucie (przegląd 30.11.2026), stan zostaje
-				-- „aktywny”, więc następny zapis po poprawce przejdzie
-				warn(P .. "zapis profilu odrzucony: " .. tostring(powod))
-				gracz:SetAttribute("StanGraczaZapisBlad", tostring(powod))
+	local polaczenia = {}
+	local function przywroc()
+		for _, c in polaczenia do
+			c:Disconnect()
+		end
+		local o = z.odlozone
+		z.odlozone = nil
+		if o and gracz.Parent and zapisy[gracz] == z then
+			for n, v in o do
+				gracz:SetAttribute(n, v)
 			end
 		end
-		if potem then
-			potem(ok)
+	end
+	local maks, widziane = 0, {}
+	for n in z.odlozone do
+		local r = regulaPo(n)
+		if r and not widziane[r.czekaj_na] then
+			widziane[r.czekaj_na] = true
+			maks = math.max(maks, r.maks_s)
+			table.insert(polaczenia, gracz:GetAttributeChangedSignal(r.czekaj_na):Connect(przywroc))
 		end
-		local nast = table.remove(z.kolejka, 1)
-		if nast then
-			wykonajZapis(gracz, z, nast.dane, nast.zwolnij, nast.potem)
-		end
-	end)
+	end
+	task.delay(maks, przywroc)
 end
 
--- dane bierzemy od razu (atrybuty i profil w tej chwili); zapis w toku → do kolejki (jeden zapis gracza naraz)
+-- B3: wyrzucić gracza z komunikatem zamiast grać bez zapisu? (D.zapis.wyrzuc; atrybut kontenera wymusza tak / nie;
+-- w Studio domyślnie nie — próby gry i testy)
+local function wyrzucac(rodzaj: string): boolean
+	local W = D.zapis.wyrzuc
+	if W[rodzaj] ~= true then
+		return false
+	end
+	local a = kontener:GetAttribute(W.atrybut)
+	if a ~= nil then
+		return a == true
+	end
+	if game:GetService("RunService"):IsStudio() then
+		return W.w_studio == true
+	end
+	return true
+end
+
+local function wyrzuc(gracz: Player, rodzaj: string, z)
+	z.stan = "wyrzucony"
+	dolicz("LicznikWyrzucen")
+	gracz:SetAttribute("StanGraczaZapis", z.stan)
+	warn(P .. string.format("zapis: gracz %d wyrzucony (%s) — zapis w magazynie nietknięty", gracz.UserId, rodzaj))
+	local ok, blad = pcall(function()
+		gracz:Kick(D.zapis.teksty[rodzaj])
+	end)
+	if not ok then
+		warn(P .. "zapis: Kick nie wyszedł: " .. tostring(blad))
+	end
+end
+
+-- odpowiedź zapisu: liczniki, a przy utracie sesji (inny serwer przejął gracza) — koniec zapisu na tym serwerze
+local function poZapisie(gracz: Player, z, zwolnij: boolean, ok: boolean, powod: string?)
+	if ok then
+		dolicz("LicznikZapisow")
+		kontener:SetAttribute("OstatniZapis", string.format("%d:%s", gracz.UserId, if zwolnij then "wyjscie" else "zapis"))
+		return
+	end
+	dolicz("LicznikBledowZapisu")
+	if powod == "utracona_blokada" or powod == "przyszla_wersja" or powod == "zly_rekord" then
+		local pierwszy = z.stan == "aktywny"
+		if pierwszy then
+			z.stan = "bez_zapisu" -- inny serwer przejął profil albo rekord nie jest nasz: dalej tylko pamięć
+		end
+		if pierwszy and gracz.Parent and not z.wyszedl then
+			gracz:SetAttribute("StanGraczaZapis", z.stan)
+			local rodzaj = if powod == "utracona_blokada" then "utracona_blokada"
+				elseif powod == "przyszla_wersja" then "przyszly" else nil
+			if rodzaj and wyrzucac(rodzaj) then
+				wyrzuc(gracz, rodzaj, z)
+			else
+				zdarzenia:FireClient(gracz, "zapis", D.zapis.teksty.bez_zapisu)
+			end
+		end
+	elseif gracz.Parent then
+		-- np. pole profilu poza granicą: zapis odrzucony — widać to w atrybucie (przegląd 30.11.2026), stan zostaje
+		-- „aktywny”, więc następny zapis po poprawce przejdzie
+		warn(P .. "zapis profilu odrzucony: " .. tostring(powod))
+		gracz:SetAttribute("StanGraczaZapisBlad", tostring(powod))
+	end
+end
+
+-- dane bierzemy od razu (atrybuty i profil w tej chwili) i oddajemy ZapisStanu — on pilnuje kolejności zapisów
+-- i wczytań gracza (kolejka na klucz, B3); zapis wyjścia idzie raz (BindToClose i PlayerRemoving wołają oba)
 local function zapiszGracza(gracz: Player, zwolnij: boolean, potem)
 	local z = zapisy[gracz]
-	if not z or z.stan ~= "aktywny" or not zapis then
+	if not z or z.stan ~= "aktywny" or not zapis or z.zwalnia then
 		if potem then
 			potem(false)
 		end
 		return
 	end
 	if zwolnij then
+		z.zwalnia = true
 		publikuj(gracz, true, 0) -- łup zakończonej walki do profilu przed ostatnim zapisem
 	end
 	local p = zbierz(gracz)
-	p.atrybuty = atrybutyDoZapisu(gracz)
+	p.atrybuty = atrybutyDoZapisu(gracz, z)
 	local dane = L.profilDoZapisu(D, p)
-	wTrakcie += 1
-	if z.trwa then
-		table.insert(z.kolejka, { dane = dane, zwolnij = zwolnij, potem = potem })
-		return
+	-- B3: Gemy z łupu, który czeka na pokaz (walka się jeszcze odtwarza), liczymy do zapisu — znacznik strażnika
+	-- (p.straznicy) jest ustawiony już przy przyjęciu łupu, więc bez tego padnięcie serwera między tym zapisem a pokazem
+	-- zabrałoby graczowi Gemy za strażnika na zawsze
+	local gemyCzekaja = 0
+	for _, o in p.oczekujace do
+		gemyCzekaja += o.lup.gemy or 0
 	end
-	wykonajZapis(gracz, z, dane, zwolnij, potem)
+	if gemyCzekaja > 0 then
+		dane.gemy = (dane.gemy or 0) + gemyCzekaja
+	end
+	wTrakcie += 1
+	z.ostatni = os.clock()
+	zapis.zapisz(gracz.UserId, dane, zwolnij, function(ok: boolean, powod: string?)
+		wTrakcie -= 1
+		poZapisie(gracz, z, zwolnij, ok, powod)
+		if potem then
+			potem(ok)
+		end
+	end)
 end
 
 local function zaplanujZapis(gracz: Player)
@@ -1284,19 +1385,60 @@ local function zaplanujZapis(gracz: Player)
 	task.delay(D.zapis.co_s + los * D.zapis.rozrzut_s, function()
 		local z = zapisy[gracz]
 		if z and z.stan == "aktywny" and not z.wyszedl then
-			zapiszGracza(gracz, false, nil)
+			-- zapis po ważnej zmianie przed chwilą odświeżył już sesję: ten pomijamy (limit zapisów klucza)
+			if os.clock() - (z.ostatni or 0) >= D.zapis.odstep_klucza_s then
+				zapiszGracza(gracz, false, nil)
+			end
 			zaplanujZapis(gracz)
 		end
 	end)
 end
 
-local function poWczytaniu(gracz: Player, stan: string, dane, powod: string?)
+-- B3: zapis po ważnej zmianie (Gemy, poziom, Gemy strażnika, dane pakietów z zakupami) — najwyżej jeden na gracza
+-- co D.zapis.pilny_s (DataStore przyjmuje jeden zapis klucza na 6 s); zwykły zapis co co_s idzie dalej
+zapiszWkrotce = function(gracz: any)
 	local z = zapisy[gracz]
-	if not z or z.wyszedl then
-		-- wyszedł w trakcie wczytywania: oddajemy sesję, profilu nie ruszamy
+	if not z or z.stan ~= "aktywny" or z.wyszedl or z.pilny then
+		return
+	end
+	z.pilny = true
+	local function strzal()
+		if zapisy[gracz] ~= z or z.stan ~= "aktywny" or z.wyszedl then
+			z.pilny = false
+			return
+		end
+		local czekaj = D.zapis.odstep_klucza_s - (os.clock() - (z.ostatni or 0))
+		if czekaj > 0 then
+			task.delay(czekaj, strzal)
+			return
+		end
+		z.pilny = false
+		dolicz("LicznikPilnychZapisow")
+		zapiszGracza(gracz, false, nil)
+	end
+	task.delay(D.zapis.pilny_s, strzal)
+end
+
+local function rodzajOdmowy(stan: string, powod: string?): string?
+	if stan == "zajety" or stan == "blad" then
+		return stan
+	elseif stan == "zepsuty" and powod == "przyszla_wersja" then
+		return "przyszly"
+	end
+	return nil
+end
+
+local function poWczytaniu(gracz: Player, stan: string, dane, powod: string?)
+	wTrakcie -= 1
+	local z = zapisy[gracz]
+	if not z or z.wyszedl or zamykanie then
+		-- wyszedł w trakcie wczytywania (albo serwer się zamyka): oddajemy sesję, profilu nie ruszamy
 		zapisy[gracz] = nil
 		if zapis and (stan == "ok" or stan == "nowy") then
-			zapis.zapisz(gracz.UserId, nil, true, function() end)
+			wTrakcie += 1
+			zapis.zapisz(gracz.UserId, nil, true, function()
+				wTrakcie -= 1
+			end)
 		end
 		return
 	end
@@ -1310,11 +1452,19 @@ local function poWczytaniu(gracz: Player, stan: string, dane, powod: string?)
 		end
 		p.oczekujace = {}
 		profile[gracz] = p
-		zastosujProfil(gracz, p)
+		zastosujProfil(gracz, p, z)
 		z.stan = "aktywny"
+		z.ostatni = os.clock() -- wczytanie też pisze rekord (sesja)
 		dolicz("LicznikWczytan")
 		zaplanujZapis(gracz)
 	else
+		local rodzaj = rodzajOdmowy(stan, powod)
+		if rodzaj and wyrzucac(rodzaj) then
+			-- B3: nie gramy na pustym profilu (PlayerStatsDefaults, 1000 Gemów testowych) — wyjście z komunikatem,
+			-- zapis w magazynie nietknięty; ponowne wejście zwykle już go wczyta
+			wyrzuc(gracz, rodzaj, z)
+			return
+		end
 		z.stan = "bez_zapisu"
 		dolicz("LicznikBezZapisu")
 		if zapis and zapis.wylaczony then
@@ -1322,20 +1472,38 @@ local function poWczytaniu(gracz: Player, stan: string, dane, powod: string?)
 			kontener:SetAttribute("ZapisStan", "wyłączony: " .. tostring(zapis.powod))
 		end
 		warn(P .. "zapis: gracz " .. tostring(gracz.UserId) .. " gra bez zapisu (" .. stan .. ", " .. tostring(powod) .. ")")
+		if stan ~= "brak_dostepu" and stan ~= "wylaczony" then
+			zdarzenia:FireClient(gracz, "zapis", D.zapis.teksty.bez_zapisu)
+		end
 	end
 	gracz:SetAttribute("StanGraczaZapis", z.stan)
 	-- czas od wejścia do końca wczytania (ms) — do prób zapisu (proba_zapisu.py)
 	gracz:SetAttribute("StanGraczaWczytanieMs", math.floor((os.clock() - (z.t0 or os.clock())) * 1000 + 0.5))
 	przygotujGracza(gracz)
 	gracz:SetAttribute("StanGraczaWczytany", true)
+	if z.stan == "aktywny" then
+		czekajNaOdlozone(gracz, z)
+		for _, n in D.zapis.pilne_atrybuty do
+			gracz:GetAttributeChangedSignal(n):Connect(function()
+				zapiszWkrotce(gracz)
+			end)
+		end
+	end
 end
 
 local function nowyGracz(gracz: Player)
 	if zapis and not zapis.wylaczony then
-		zapisy[gracz] = { stan = "wczytywanie", trwa = false, kolejka = {}, wyszedl = false, t0 = os.clock() }
+		local z = { stan = "wczytywanie", wyszedl = false, t0 = os.clock() }
+		zapisy[gracz] = z
 		gracz:SetAttribute("StanGraczaWczytany", false)
+		wTrakcie += 1
 		zapis.wczytaj(gracz.UserId, function(stan: string, dane, powod: string?)
 			poWczytaniu(gracz, stan, dane, powod)
+		end, function(n: number)
+			-- B3: profil trzyma jeszcze inny serwer (zwykle właśnie zapisuje wyjście) — gracz widzi, że czekamy
+			if n == 1 and gracz.Parent and not z.wyszedl then
+				zdarzenia:FireClient(gracz, "zapis", D.zapis.teksty.czeka)
+			end
 		end)
 		return
 	end
@@ -1349,9 +1517,11 @@ Players.PlayerRemoving:Connect(function(gracz: Player)
 	local z = zapisy[gracz]
 	if z then
 		z.wyszedl = true
-		if z.stan == "aktywny" then
+		if z.stan == "aktywny" and not z.zwalnia then
 			zapiszGracza(gracz, true, function()
-				zapisy[gracz] = nil
+				if zapisy[gracz] == z then
+					zapisy[gracz] = nil
+				end
 			end)
 		elseif z.stan ~= "wczytywanie" then
 			zapisy[gracz] = nil
@@ -1363,11 +1533,13 @@ Players.PlayerRemoving:Connect(function(gracz: Player)
 	ostatniePokaz[gracz] = nil
 end)
 
--- zamknięcie serwera: ostatni zapis i zwolnienie sesji wszystkich graczy, najwyżej D.zapis.zamkniecie_s
+-- zamknięcie serwera: ostatni zapis i zwolnienie sesji wszystkich graczy (ponowienia jak przy wyjściu), najwyżej
+-- D.zapis.zamkniecie_s (Roblox daje 30 s); wczytania w toku też liczą się do wTrakcie i oddają sesję (zamykanie)
 game:BindToClose(function()
 	if not zapis then
 		return
 	end
+	zamykanie = true
 	for g, z in zapisy do
 		if z.stan == "aktywny" and not z.wyszedl then
 			z.wyszedl = true

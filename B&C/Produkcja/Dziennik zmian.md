@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Karola (B3: przegląd i poprawki zapisu profilu przed wydaniem)
+- **Skąd:** zlecenie Karola 5.12 — blokada wydania B3, zapis postępu ma działać na prawdziwym serwerze przed prywatną publikacją.
+- **Pięć zgłoszeń z przeglądu 30.11:** wyścig przy wyjściu (powrót na ten sam serwer w trakcie zapisu wyjścia cofał ostatnią sesję) i flaga Strażnika przed Gemami — potwierdzone i naprawione; gra na pustym profilu przy zajętej blokadzie — bez nadpisania zapisu, ale gracz grał na wartościach testowych i tracił sesję — teraz wychodzi z gry z komunikatem; blokada przy wejściu — działała, martwa sesja skrócona z 10 do 5 min; Kowal — bez straty (Rybki i ulepszenie w jednym rekordzie), zakupy zapisują się teraz po ok. 8 s; `InvokeServer` walki bez limitu — potwierdzone, poza zapisem (zadanie).
+- **Nowe systemy Pawła:** kuźnia, drzewko, sloty, questy idą przez nasz zapis, żaden nie ma własnego magazynu. Naprawione u nas: wybór slotów umiejętności znikał przy każdym wejściu, kuźnia z 80 przedmiotami przekraczała limit pakietu (2000 → 8000). Zadania dla Pawła: `SkillSloty`, zapłata w kuźni przed zapisem, Mistrz Gier i drugi pet poza zapisem.
+- **Kod (`swiat/stan_gracza`):** `ZapisStanu.luau` (kolejka na klucz, dłuższe ponawianie wyjścia, komunikat czekania), `SerwerStanu.server.luau` (wyrzucenie z komunikatem, zapis po ważnej zmianie, Gemy czekającego łupu w zapisie, odłożone `SkillLoadout…`, zamknięcie serwera w trakcie wczytywania), `KlientStanu.client.luau` (komunikat „zapis”), `dane.py` → `DaneStanu.luau`, README (m.in. nieaktualne „drzewko się nie zapisuje”).
+- **Testy:** `test_zapisu.py` 25/25 (nowe b1–b10: blokada, powrót na ten sam serwer, wyjście, zamknięcie, przejęcie sesji, odmowy, zapis po zmianie, Gemy strażnika, sloty, rozmiar kuźni), `test_stanu.py` 61/61, `publikacja_bc.py --sprawdz` 22/22. Studio i Play nieużywane — wdrożenie i próba w Play czekają (zadanie).
+- **Notatki:** [[Pierwsza wersja — lista blokad wydania]] (B3: wyniki i próba dla ludzi ok. 30 min), [[Zadania]] (zadanie przeglądu zamknięte, 6 nowych).
+
 ## 2026-12-05 · Claude Code u Pawła (tabliczki potworów wysłane Karolowi)
 - **Skąd:** Paweł 5.12: „wyślij Karolowi te enemy banery… żeby je wgrał, jeśli to jego silnik”. Tabliczkę rysuje klient potworów Karola (`swiat/las_potwory/zrodla/KlientPotworow.client.luau`, wszystkie zmiany jego autorstwa) — plik nietknięty.
 - **Co:** raport w panelu `r-20261205-171748-19de` (pytanie do Karola: podpina sam czy agent Pawła za jego zgodą) z planszą 8 wgranych grafik i numerami; [[Pytania otwarte]] 175 — linia stanu.

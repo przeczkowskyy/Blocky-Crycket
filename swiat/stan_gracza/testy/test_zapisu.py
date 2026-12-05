@@ -537,6 +537,219 @@ class TestZapisu(unittest.TestCase):
                          "znacznik → Play → odczyt ZapisStan z serwera do dziennika → dalej bez opakowania")
 
 
+@unittest.skipIf(LM is None, "brak tools/walka/luau_mini.py")
+class TestZapisuB3(unittest.TestCase):
+    """Przegląd zapisu przed wydaniem (5.12.2026, blokada B3): zgłoszenia z przeglądu 30.11 i ich poprawki —
+    zajęta blokada (czekanie, potem wyjście z komunikatem, nie gra na pustym profilu), powrót na ten sam serwer w trakcie
+    zapisu wyjścia (kolejka na klucz), dłuższe ponawianie wyjścia, zamknięcie serwera w trakcie wczytywania, utrata
+    sesji, zapis po ważnej zmianie, Gemy strażnika przed pokazem, wybór umiejętności po drzewku, rozmiar pakietu kuźni."""
+    WYRZUCAJ = {G["wyrzuc"]["atrybut"]: True}
+
+    @staticmethod
+    def komunikaty(s, g):
+        return [a[1] for gr, a in s.sw.do_klienta if gr is g.t and a and a[0] == "zapis"]
+
+    def test_b1_zajeta_blokada_czeka_potem_wyrzuca(self):
+        import copy
+        m = AR.Magazyn()
+        a = Serwer(m)
+        ga = a.dolacz()
+        a.lup(ga, zloto=50)
+        a.sw.krok(G["co_s"] + G["rozrzut_s"] + 1)
+        przed = copy.deepcopy(m.rekordy)
+        # drugi serwer (gracz na drugim urządzeniu): czeka na sesję, widzi komunikat, potem wychodzi — nie gra na pustym
+        b = Serwer(m, atrybuty=self.WYRZUCAJ)
+        b.sw.czas = a.sw.czas
+        gb = b.dolacz()
+        self.assertEqual(self.komunikaty(b, gb), [G["teksty"]["czeka"]])
+        self.assertEqual(b.atr(gb, "StanGraczaWczytany"), False)
+        b.sw.krok(G["czekaj_blokada_s"] * (G["proby_blokady"] + 1))
+        self.assertEqual(gb.wyrzucony, G["teksty"]["zajety"])
+        self.assertEqual(b.atr(gb, "StanGraczaWczytany"), False, "ani chwili gry na pustym profilu")
+        self.assertNotIn(gb, b.sw.players.dzieci)
+        self.assertEqual(m.rekordy, przed, "drugi serwer niczego nie zapisał")
+        self.assertEqual(b.k.atrybuty["LicznikWyrzucen"], 1)
+        # czekanie (z ponowieniami błędów) kończy się przed 90 s — tyle bramy i teleport czekają na profil
+        ponowienia = sum(G["odstep_s"] * 2 ** n + 0.25 for n in range(G["proby"] - 1))
+        self.assertLess(G["czekaj_blokada_s"] * G["proby_blokady"] + ponowienia + G["proby"], 90)
+        # sesja zwolniona w trakcie czekania: trzeci serwer wczytuje prawdziwy zapis
+        c = Serwer(m, atrybuty=self.WYRZUCAJ)
+        c.sw.czas = a.sw.czas
+        gc = c.dolacz()
+        c.sw.krok(G["czekaj_blokada_s"] * 2)
+        a.wyjdz(ga)
+        c.sw.krok(G["czekaj_blokada_s"] + 1)
+        self.assertEqual((c.atr(gc, "StanGraczaZapis"), c.atr(gc, "Gold"), gc.wyrzucony), ("aktywny", 50, None))
+        # w Studio bez atrybutu: bez wyrzucania (próby gry), ale z komunikatem „nie zapisuje się”
+        d = Serwer(m)
+        d.sw.czas = c.sw.czas
+        gd = d.dolacz()
+        d.sw.krok(G["czekaj_blokada_s"] * (G["proby_blokady"] + 1))
+        self.assertEqual((d.atr(gd, "StanGraczaZapis"), gd.wyrzucony), ("bez_zapisu", None))
+        self.assertEqual(self.komunikaty(d, gd), [G["teksty"]["czeka"], G["teksty"]["bez_zapisu"]])
+
+    def test_b2_powrot_na_ten_sam_serwer_w_trakcie_zapisu_wyjscia(self):
+        # przed 5.12 wczytanie (ten sam żeton sesji) czytało rekord sprzed zapisu wyjścia, a spóźniony zapis wyjścia
+        # zwalniał sesję pod grającym — następny zapis cofał postęp
+        m = AR.Magazyn()
+        s = Serwer(m)
+        g = s.dolacz()
+        s.lup(g, zloto=30)
+        nowy = {}
+        m.podczas = lambda: nowy.setdefault("g", s.dolacz())
+        s.wyjdz(g)
+        g2 = nowy["g"]
+        self.assertEqual((s.atr(g2, "StanGraczaZapis"), s.atr(g2, "Gold")), ("aktywny", 30))
+        self.assertIsNotNone(m.rekordy[klucz(101)].get("sesja"), "sesję trzyma grający")
+        s.lup(g2, zloto=5)
+        s.sw.krok(G["co_s"] + G["rozrzut_s"] + 1)
+        self.assertEqual(m.rekordy[klucz(101)]["profil"]["zloto"], 35)
+        self.assertEqual(s.ostrzezenia(), [])
+
+    def test_b3_wyjscie_ponawia_dluzej(self):
+        self.assertGreater(G["proby_wyjscie"], G["proby"])
+        m = AR.Magazyn()
+        s = Serwer(m)
+        g = s.dolacz()
+        s.lup(g, zloto=40)
+        m.bledy = G["proby_wyjscie"] - 1
+        s.wyjdz(g)
+        s.sw.krok(sum(G["odstep_s"] * 2 ** n for n in range(G["proby_wyjscie"])) + 5)
+        r = m.rekordy[klucz(101)]
+        self.assertEqual((r["profil"]["zloto"], r.get("sesja")), (40, None), "zapisane i sesja zwolniona")
+
+    def test_b4_zamkniecie_w_trakcie_wczytywania_oddaje_sesje(self):
+        m = AR.Magazyn()
+        s = Serwer(m)
+        g = s.sw.gracz("Gracz101", dict(PAWEL))
+        g.t.set("UserId", 101.0)
+        m.podczas = s.zamknij
+        s.sw.dolaczyl.odpal(g.t)
+        self.assertIn(klucz(101), m.rekordy)
+        self.assertIsNone(m.rekordy[klucz(101)].get("sesja"), "bez tego blokada zostaje na blokada_s po aktualizacji")
+
+    def test_b5_utrata_sesji_wyrzuca(self):
+        m = AR.Magazyn()
+        a = Serwer(m, atrybuty=self.WYRZUCAJ)
+        ga = a.dolacz()
+        a.lup(ga, zloto=50)
+        m.rekordy[klucz(101)]["sesja"]["czas"] -= G["blokada_s"] + 1  # A „zamilkł”, C przejmuje przeterminowaną sesję
+        c = Serwer(m)
+        c.sw.czas = a.sw.czas
+        gc = c.dolacz()
+        self.assertEqual(c.atr(gc, "StanGraczaZapis"), "aktywny")
+        sesja_c = m.rekordy[klucz(101)]["sesja"]["serwer"]
+        a.sw.krok(G["co_s"] + G["rozrzut_s"] + 1)
+        self.assertEqual(ga.wyrzucony, G["teksty"]["utracona_blokada"])
+        self.assertEqual(m.rekordy[klucz(101)]["sesja"]["serwer"], sesja_c, "A nie nadpisał C")
+
+    def test_b6_odmowy_wczytania(self):
+        for profil, rodzaj in (({"wersja": 4, "poziom": "x"}, None), ({"wersja": 99, "poziom": 3}, "przyszly")):
+            m = AR.Magazyn()
+            m.rekordy[klucz(9)] = {"profil": profil, "zapisano": 1}
+            s = Serwer(m, atrybuty=self.WYRZUCAJ)
+            g = s.dolacz(9)
+            s.sw.krok(1)
+            if rodzaj:
+                self.assertEqual(g.wyrzucony, G["teksty"][rodzaj])
+            else:
+                # zepsuty rekord: wyrzucanie zamknęłoby grę na zawsze — gra bez zapisu, z komunikatem, rekord nietknięty
+                self.assertIsNone(g.wyrzucony)
+                self.assertEqual(s.atr(g, "StanGraczaZapis"), "bez_zapisu")
+                self.assertEqual(self.komunikaty(s, g), [G["teksty"]["bez_zapisu"]])
+                s.lup(g)
+                s.wyjdz(g)
+                s.zamknij()
+            self.assertEqual(m.rekordy[klucz(9)]["profil"], profil)
+        m = AR.Magazyn()
+        m.bledy = 100
+        s = Serwer(m, atrybuty=self.WYRZUCAJ)
+        g = s.dolacz(5)
+        s.sw.krok(60)
+        self.assertEqual(g.wyrzucony, G["teksty"]["blad"])
+        self.assertEqual(m.rekordy, {})
+
+    def test_b7_zapis_po_waznej_zmianie(self):
+        m = AR.Magazyn()
+        s = Serwer(m)
+        g = s.dolacz()
+        s.sw.krok(G["odstep_klucza_s"] + 1)
+        n0 = len(m.wywolania)
+        g.ustaw("Gems", 7)
+        g.ustaw("Gems", 9)
+        s.sw.krok(G["pilny_s"] + 0.5)
+        self.assertEqual(len(m.wywolania), n0 + 1, "jeden zapis na kilka zmian")
+        self.assertEqual(m.rekordy[klucz(101)]["profil"]["gemy"], 9)
+        self.assertEqual(s.k.atrybuty["LicznikPilnychZapisow"], 1)
+        # pakiet spoza listy pilnych czeka na zwykły zapis; zakup w drzewku idzie od razu
+        self.assertEqual(s.wywolaj("DanePakietu", "zapisz", g.t, "questy", {"a": 1}), {"ok": True})
+        s.sw.krok(G["pilny_s"] + G["odstep_klucza_s"] + 1)
+        self.assertNotIn("questy", m.rekordy[klucz(101)]["profil"].get("pakiety", {}))
+        self.assertEqual(s.wywolaj("DanePakietu", "zapisz", g.t, "drzewko", {"poziomy": {"x": 1}}), {"ok": True})
+        s.sw.krok(G["pilny_s"] + G["odstep_klucza_s"] + 1)
+        self.assertEqual(m.rekordy[klucz(101)]["profil"]["pakiety"]["drzewko"], {"poziomy": {"x": 1}})
+        # zmiana tuż przed zwykłym zapisem: dwa zapisy klucza nigdy bliżej niż odstep_klucza_s
+        for i in range(30):
+            g.ustaw("Gems", 10 + i)
+            s.sw.krok(13)
+        czasy = [c for c, k, _ in m.wywolania if k == klucz(101)]
+        self.assertGreaterEqual(min(b - a for a, b in zip(czasy, czasy[1:])), 6)
+
+    def test_b8_gemy_straznika_przed_pokazem(self):
+        m = AR.Magazyn()
+        s = Serwer(m)
+        g = s.dolacz()
+        gatunek = D["gemy"]["prefiks_straznika"] + "lasu"
+        w = s.wywolaj("PrzyznajLup", g.t, {"lup": dict(LUP, gemy=2), "wynik": "wygrana", "czas": 60,
+                                           "zrodlo": "LasPasGra", "gatunek": gatunek, "poziom": 1})
+        self.assertEqual(w, {"ok": True})
+        s.sw.krok(G["pilny_s"] + G["odstep_klucza_s"] + 1)  # walka jeszcze się odtwarza (60 s)
+        self.assertEqual(s.atr(g, "Gems"), 0, "Gemy jeszcze niepokazane")
+        r = m.rekordy[klucz(101)]["profil"]
+        self.assertTrue(r["straznicy"][gatunek])
+        self.assertEqual(r["gemy"], D["gemy"]["za_straznika"] + 2, "znacznik strażnika razem z jego Gemami")
+        s.sw.krok(60)
+        po = s.atr(g, "Gems")  # + Gemy za awans z tej walki (D.gemy.za_poziom)
+        self.assertGreaterEqual(po, D["gemy"]["za_straznika"] + 2)
+        s.sw.krok(G["pilny_s"] + G["odstep_klucza_s"] + 1)
+        self.assertEqual(m.rekordy[klucz(101)]["profil"]["gemy"], po, "bez podwójnego liczenia")
+
+    def test_b9_wybor_umiejetnosci_po_drzewku(self):
+        wybor = '["a","",""]'
+        m = AR.Magazyn()
+        s = Serwer(m)
+        g = s.dolacz()
+        g.ustaw("SkillLoadout", wybor)
+        s.wyjdz(g)
+        s2 = Serwer(m)
+        g2 = s2.dolacz()
+        self.assertEqual(s2.atr(g2, "StanGraczaZapis"), "aktywny")
+        self.assertIsNone(g2.atrybuty.get("SkillLoadout"), "czeka, aż drzewko (SkillTree) się wczyta")
+        g2.ustaw("Gems", 3)
+        s2.sw.krok(G["pilny_s"] + 0.5)
+        self.assertEqual(m.rekordy[klucz(101)]["profil"]["atrybuty"]["SkillLoadout"], wybor, "zapis w czasie czekania")
+        g2.ustaw("SkillTree", '{"a":1}')
+        self.assertEqual(g2.atrybuty.get("SkillLoadout"), wybor)
+        s2.wyjdz(g2)
+        # bez drzewka (np. skrypt Pawła wyłączony): wybór wraca po maks_s
+        s3 = Serwer(m)
+        g3 = s3.dolacz()
+        s3.sw.krok(G["atrybuty_po"][0]["maks_s"] + 1)
+        self.assertEqual(g3.atrybuty.get("SkillLoadout"), wybor)
+
+    def test_b10_kuznia_miesci_sie_w_pakiecie(self):
+        # najgorszy przypadek kuźni Pawła: 80 egzemplarzy z zaklęciem i ulepszeniem, odkryty cały katalog
+        egz = [{"uid": "K%d" % i, "id": "przedmiot_%d" % i, "rzadkosc": "legendarny", "kraina": "las",
+                "kiedy": 1733400000 + i, "statystyki": {"s%d" % j: 10 + j for j in range(8)},
+                "zaklecie": {"id": "ogien", "rzadkosc": "epicki"}, "ulepszen": 5, "mnoznik": 1.25} for i in range(80)]
+        kuznia = {"skladniki": {"s%d" % i: 99 for i in range(30)}, "egzemplarze": egz,
+                  "zalozone": {"slot%d" % i: "K%d" % i for i in range(8)}, "odkryte": {"p%d" % i: True for i in range(400)},
+                  "wykuc": 500, "bezEpika": 3, "nastepny": 81, "bilansTokenow": {"las": 5}}
+        self.assertEqual(LS.czyste_dane_pakietu(D, kuznia)[1], "ok")
+        stary = dict(D, pakiety=dict(D["pakiety"], wartosci_maks=2000))
+        self.assertEqual(LS.czyste_dane_pakietu(stary, kuznia)[1], "za_duzo", "przed 5.12 zapis kuźni by przepadał")
+
+
 if __name__ == "__main__":
     for strumien in (sys.stdout, sys.stderr):
         if hasattr(strumien, "reconfigure"):

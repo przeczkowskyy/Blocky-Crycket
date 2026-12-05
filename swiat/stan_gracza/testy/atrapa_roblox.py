@@ -213,6 +213,21 @@ class Swiat:
         g = Inst(self, nazwa, "Player", self.players)
         for k, v in atrybuty.items():
             g.ustaw(k, v)
+        g.wyrzucony = None
+
+        def usun():
+            if g.t.get("Parent") is None:
+                return
+            self.wyszedl.odpal(g.t)
+            g.t.set("Parent", None)
+            if g in self.players.dzieci:
+                self.players.dzieci.remove(g)
+
+        def kick(_s, tekst=None):
+            # jak w Roblox (5.12.2026, B3): gracz dostaje komunikat, PlayerRemoving chwilę później
+            g.wyrzucony = LM.tostring(tekst) if tekst is not None else ""
+            self.zadania.append((self.czas, usun, ()))
+        g.t.set("Kick", kick)
         return g
 
 

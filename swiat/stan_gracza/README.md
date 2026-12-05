@@ -302,9 +302,32 @@ liście (bez wpisu łup dostaje odmowę `zle_zrodlo`). Krainy tokenów (`TokenyK
 
 ## Zapis postępu (WŁĄCZONY 19.11.2026 decyzją D-110 — podpis Karola, czeka na potwierdzenie Pawła)
 Kod zapisu powstał 18.11.2026 i był sprawdzony na atrapie; 19.11.2026 jest włączony domyślnie (`ZAPIS_WLACZONY = True`
-w `dane.py`). Działa tylko w Studio (prototypy gry żyją w Studio) i pisze do magazynu Studio `BC_StanGracza_v1_Studio`,
-nie do magazynu opublikowanej gry. Zasady: skill projektu `roblox-data` (DataStore, blokada sesji, `UpdateAsync`,
-migracja, cykl życia zapisu).
+w `dane.py`). W Studio pisze do magazynu `BC_StanGracza_v1_Studio`; w wersji do wydania (`tools/publikacja_bc.py
+--wydanie` zdejmuje strażnika Studio) — do `BC_StanGracza_v1` opublikowanej gry. Zasady: skill projektu `roblox-data`
+(DataStore, blokada sesji, `UpdateAsync`, migracja, cykl życia zapisu).
+
+**Przegląd przed wydaniem (5.12.2026, blokada B3 — szczegóły w notatce sejfu „Pierwsza wersja — lista blokad wydania”):**
+- **Zajęta blokada sesji** (ten sam gracz na innym serwerze albo drugim urządzeniu): wczytanie czeka do ok. 45 s
+  (`czekaj_blokada_s` 3 s × `proby_blokady` 15; gracz widzi „Loading your save...”), a potem **wyrzuca gracza
+  z komunikatem** zamiast dawać mu grę na pustym profilu (wartości testowe `PlayerStatsDefaults`, 1000 Gemów). Tak samo
+  błąd usługi po ponowieniach, zapis z nowszej wersji gry i utrata sesji w trakcie gry (`D.zapis.wyrzuc`, teksty
+  `D.zapis.teksty`). Zepsuty rekord: gra bez zapisu z komunikatem (wyrzucenie zamknęłoby grę na zawsze), rekord
+  nietknięty. **W Studio domyślnie bez wyrzucania** (próby gry); atrybut kontenera `ZapisWyrzucaj` = true / false wymusza.
+- **Kolejka na klucz** (`ZapisStanu`): wczytania i zapisy jednego gracza na serwerze idą po kolei. Wcześniej gracz,
+  który wyszedł i od razu wrócił na ten sam serwer, wczytywał rekord sprzed zapisu wyjścia, a spóźniony zapis wyjścia
+  zwalniał sesję pod grającym (test b2 pokazał utratę Złota z ostatniej sesji).
+- **Wyjście i zamknięcie serwera:** zapis wyjścia ponawia dłużej (`proby_wyjscie` 6, przerwy 1–16 s), idzie raz
+  (BindToClose i PlayerRemoving), wczytanie, które skończy się w trakcie zamykania, od razu oddaje sesję; BindToClose czeka
+  na wczytania i zapisy najwyżej 25 s.
+- **Martwa sesja** (serwer padł bez zapisu wyjścia) wygasa po `blokada_s` = 300 s (było 600 s; żywy serwer odświeża ją
+  co ≤ 2,5 min).
+- **Zapis po ważnej zmianie** (`pilny_s` 8 s): zmiana Gemów albo poziomu, Gemy strażnika, dane pakietów `drzewko`,
+  `kuznia`, `kowal` (zakupy) — jeden zapis na gracza w oknie, dwa zapisy klucza nie bliżej niż 6,5 s.
+- **Gemy strażnika:** znacznik pokonania strażnika jest w profilu od razu, a Gemy dopiero po pokazie walki — zapis
+  w tym czasie liczy już Gemy z czekającego łupu (padnięcie serwera nie zabierze ich na zawsze).
+- **Wybór umiejętności (`SkillLoadout…`)** wraca dopiero po wczytaniu drzewka (atrybut `SkillTree`, najwyżej 15 s,
+  `D.zapis.atrybuty_po`) — wcześniej `SkillSloty` Pawła czyścił go przy każdym wejściu (sloty z pustego drzewka).
+- **Limit danych pakietu** 2000 → 8000 wartości: kuźnia z 80 egzemplarzami i odkrytym katalogiem miała ok. 2050.
 
 **Stan na 19.11.2026 — skrót dla człowieka:**
 - Wchodzisz do gry (Play) → wraca poziom, doświadczenie, Złoto, Gemy, punkty, klasa, przedmioty (także ze sklepu)
@@ -317,7 +340,10 @@ migracja, cykl życia zapisu).
 - **Wyłączyć:** atrybut kontenera `StanGracza.ZapisPostepu = false` w trybie Edit (działa od następnego Play, przechodzi
   na odbudowany kontener) albo `ZAPIS_WLACZONY = False` w `dane.py` + `dane.py` + `zbuduj.py --skrypty`.
 - **Próby gry (agenci) zaczynają od świeżego gracza i nie dotykają zapisu człowieka** (niżej: „Próby gry a zapis”).
-- Nie zapisuje się jeszcze: drzewko umiejętności i przedmioty z okna ekwipunku (pliki Pawła — lista niżej),
+- Zapisuje się też (sprawdzone w kodzie 5.12.2026): drzewko umiejętności (pakiet `drzewko`, Paweł od 30.11), kuźnia
+  (pakiet `kuznia`: egzemplarze z `uid`, składniki z łupu, założone, zaklęcia i ulepszenia), questy, teleport, brama
+  lasu, wybór slotów umiejętności (`SkillLoadout`). Nie zapisuje się: plansza Mistrza Gier (`MistrzPole`,
+  `MistrzPlansza`), drugi pet (`PetAktywny2`), układ torby i przedmioty testowe okna ekwipunku (tylko u klienta),
   `PoznaneGatunki` (POMIŃ przy znanym gatunku walki). Wybór klasy pokaże się powracającemu graczowi jeszcze raz (Paweł).
 
 **Jak sprawdzić, że zapis działa (Studio, tryb Edit — robi człowiek):**
@@ -435,16 +461,20 @@ z `tools/zapis_prob.py` przeniesiony z „Edit” do serwera; kolejność wywoł
 | mini-gry (`swiat/trening_proba`) | wytrenowane punkty (`wytrenowane`) oraz punkty mini-gier `Trening…` i pasek malejącego zysku — `pakiety.trening` | pasek i punkty sesji ginęły przy wyjściu (malejący zysk wracał do zera) — teraz przez `DanePakietu`, odczyt po wczytaniu, zapis przy nowym punkcie i po rundzie |
 | biomy (las-pas, Bagno, Dżungla) | `PokonalStraznika…` (brama, odblokowanie krainy w teleporcie), `WidzialPrzelot…`, pokonani strażnicy (`straznicy`, Gemy za pierwsze pokonanie) | — |
 | cutscenka biomu | `WidzialPrzelot…` (ten sam atrybut co biom) | — |
-| poza listą | `PoznaneGatunki` (pamięć walk TestWalki2: POMIŃ przy znanym gatunku) — nie zapisuje się; wybór klasy i drzewko — pliki Pawła (niżej) | — |
+| drzewko (`src/server/SkillTree`, Paweł) | poziomy węzłów — `pakiety.drzewko`; Gemy zakupu w tym samym zapisie | 5.12.2026: zapis po zakupie od razu (pilny), odczyt po `StanGraczaWczytany` |
+| sloty umiejętności (`src/server/SkillSloty`, Paweł) | atrybuty `SkillLoadout`, `SkillLoadoutSilnik` | 5.12.2026: przywracane dopiero po wczytaniu drzewka (wcześniej czyszczone przy wejściu) |
+| kuźnia (`swiat/kuznia`, Paweł) | składniki, egzemplarze (`uid`, statystyki, zaklęcie, ulepszenia), założone, odkryte — `pakiety.kuznia` | 5.12.2026: limit pakietu 8000 wartości, zapis po zmianie od razu (pilny) |
+| questy, teleport, brama lasu | `pakiety.questy`, `pakiety.TeleportChmury`, `pakiety.brama_lesna` | — |
+| poza listą | `PoznaneGatunki` (pamięć walk TestWalki2), plansza Mistrza Gier, drugi pet, torba okna ekwipunku — nie zapisują się; wybór klasy — plik Pawła (niżej) | — |
 
 **Czego NIE obejmuje i dlaczego:**
-- **Drzewko umiejętności Pawła** (atrybut `SkillTree` z zakupami w JSON oraz `ST_*`): to jego plik, a JSON może
-  przekroczyć limit napisu w profilu. **Bez tego przy włączonym zapisie Gemy wydane na drzewko przepadną razem
-  z drzewkiem.** Do czasu zmiany po stronie Pawła drzewko się nie zapisuje (D-110).
-- **Przedmioty z okna ekwipunku:** dziś istnieją tylko po stronie klienta.
+- ~~Drzewko umiejętności Pawła~~ — zapisuje się od 30.11.2026 (pakiet `drzewko`; nieaktualne zdanie poprawione 5.12).
+- **Okno ekwipunku:** układ torby, broń startowa i przedmioty testowe są tylko po stronie klienta; przedmioty z kuźni
+  i od Kowala wracają z ich pakietów.
+- **Plansza Mistrza Gier** (`MistrzPole`, `MistrzPlansza`) i **drugi pet** (`PetAktywny2`) — pliki Pawła, poza zapisem.
 - **`PoznaneGatunki`** (TestWalki2) i własne dane innych pakietów, dopóki nie użyją `DanePakietu`.
-- **Stan sprzed nagłego padu serwera bez `BindToClose`:** łup walki, który jeszcze nie trafił do profilu, i zmiany od
-  ostatniego zapisu (najwyżej ok. 2,5 min).
+- **Stan sprzed nagłego padu serwera bez `BindToClose`:** łup walki, który jeszcze nie trafił do profilu (poza Gemami),
+  i zmiany od ostatniego zapisu (najwyżej ok. 2,5 min; po zmianie Gemów, poziomu albo zakupie — ok. 8 s).
 - **Modyfikatory** z `Sygnaly/Modyfikatory`: z założenia żyją w pamięci serwera. Pakiety odtwarzają je ze swoich
   danych po wczytaniu profilu (kowal, pety — 19.11.2026).
 
@@ -461,16 +491,19 @@ z `tools/zapis_prob.py` przeniesiony z „Edit” do serwera; kolejność wywoł
    jeszcze raz (kowal, pety, trening — wzór dla nowych pakietów).
 
 **Jak sprawdzić:**
-- **Offline:** `python -B swiat/stan_gracza/testy/test_zapisu.py` — 14 scenariuszy na atrapie DataStore (z12–z14: próby
-  gry i magazyn próby).
+- **Offline:** `python -B swiat/stan_gracza/testy/test_zapisu.py` — 25 scenariuszy na atrapie DataStore (z12–z14: próby
+  gry i magazyn próby; b1–b10, 5.12.2026: przegląd B3 — zajęta blokada, powrót na ten sam serwer, wyjście, zamknięcie,
+  utrata sesji, odmowy wczytania, zapis po ważnej zmianie, Gemy strażnika, sloty umiejętności, rozmiar kuźni).
 - **W Studio, na magazynie próby:** `python -B swiat/stan_gracza/testy/proba_zapisu.py <folder poza repo>` — Z00–Z08
   (zwykła próba bez zapisu; nowy gracz; gra: klasa, łup i awans, „+”, sklep, ulepszenie, przymierzalnia, pet, mini-gra,
   Strażnik, przelot; Stop; Play: stan wrócił co do wartości, czas wczytania; błąd przy zapisie wyjścia; usługa padająca
   cały czas — gra w pamięci, rekord nietknięty; sprzątanie; konsola). Jest też w `regresja_calosci.py` („zapis”).
 - **Ręcznie w Studio:** Play → zagraj → Stop → Play: stan wraca, `ZapisStan` = „włączony”, `LicznikWczytan` = 1.
-  Blokada: dwa okna Studio (Team Create, ten sam gracz) — drugie gra bez zapisu (`StanGraczaZapis` = „bez_zapisu”).
-- **Na testowym serwerze dziś się nie da:** kontener `StanGracza` działa tylko w Studio. Strażnik `IsStudio` na początku
-  skryptów usuwa go poza Studio, jak w pozostałych prototypach. Przeniesienie do gry to osobna decyzja.
+  Blokada: dwa okna Studio (Team Create, ten sam gracz) — drugie gra bez zapisu (`StanGraczaZapis` = „bez_zapisu”;
+  z atrybutem kontenera `ZapisWyrzucaj` = true — wyjście z komunikatem, jak na serwerze).
+- **Na prawdziwym serwerze:** tylko w wersji do wydania (`tools/publikacja_bc.py --wydanie`); w wersji do prób strażnik
+  `IsStudio` usuwa kontener poza Studio. Próba dla ludzi (ok. 30 min) — notatka sejfu „Pierwsza wersja — lista blokad
+  wydania”, B3.
 
 *19.11.2026: zapis jest włączony bez tych zmian (D-110). Do czasu ich wdrożenia powracający gracz może zobaczyć ekran
 klasy i ją zmienić, a drzewko umiejętności się nie zapisuje. Lista bez zmian:*
@@ -481,9 +514,11 @@ klasy i ją zmienić, a drzewko umiejętności się nie zapisuje. Lista bez zmia
    z wczytaniem).
 2. **`src/server/ClassSelect.server.luau`:** przyjmować `ChooseClass` tylko wtedy, gdy `Class` jest pusty (D-081: klasę
    wybiera się raz). Dziś klasę można zmienić w każdej chwili, a po włączeniu zapisu zmiana byłaby trwała.
-3. **`src/server/SkillTree.server.luau`:** zakupy drzewka (`SkillTree`) zapisywać przez `Sygnaly/DanePakietu` (np. pakiet
-   `drzewko`) po `StanGraczaWczytany`, a `ST_*` przeliczać po wczytaniu i przy każdej zmianie (dziś tylko przy starcie
-   i przy zakupie). Bez tego zapis gubi drzewko, a wydane na nie Gemy są już odjęte.
+3. ~~**`src/server/SkillTree.server.luau`:** zakupy drzewka zapisywać przez `Sygnaly/DanePakietu`~~ — zrobione
+   (pakiet `drzewko`, 30.11.2026).
+3a. **(5.12.2026) `src/server/SkillSloty.server.luau`, funkcja `stan` (ok. w. 74–84):** nie czyścić wyboru slotów, póki
+   drzewko się nie wczytało (`StanGraczaWczytany ~= true` albo `SkillTree` jeszcze „{}”). Dziś obchodzimy to po naszej
+   stronie (`D.zapis.atrybuty_po`); po poprawce Pawła obejście można zdjąć.
 4. **`src/server/PlayerStatsDefaults.server.luau`:** wartości testowe (1000 Gemów, statystyki 20/16/18/12/7/57) usunąć
    albo zostawić tylko w Studio. Stan gracza i tak je nadpisze, ale jedno źródło wartości startowych jest czytelniejsze.
 5. **(później) `src/server/StatPoints.server.luau`:** „+” powinien sam zdejmować `PunktyDoRozdania`, zamiast dodawać
@@ -494,7 +529,7 @@ klasy i ją zmienić, a drzewko umiejętności się nie zapisuje. Lista bez zmia
 - ~~czy i kiedy włączyć zapis~~ — włączony 19.11.2026 (D-110, podpis Karola; czeka na Pawła);
 - ~~dostęp Studio do usług danych~~ — włączony (19.11.2026);
 - Gemy i Złoto na start;
-- czy zapis drzewka (punkt 3) jest warunkiem włączenia — D-110: nie; do zmiany Pawła drzewko się nie zapisuje;
+- ~~czy zapis drzewka (punkt 3) jest warunkiem włączenia~~ — drzewko zapisuje się od 30.11.2026;
 - przeniesienie pakietu ze Studio do gry (test na serwerze).
 
 ## Co zgłosić Pawłowi
