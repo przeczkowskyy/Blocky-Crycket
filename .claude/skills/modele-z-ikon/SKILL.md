@@ -23,7 +23,7 @@ Metoda wypracowana 3.12.2026 przy 24 broniach Bagna i Dżungli, 6 legendach, 3 U
 ## Metoda (Blender, kodem)
 Wzorzec: `swiat/postacie/bronie_gladkie.py`. Najpierw przeczytaj sekcję „JAK DODAĆ NOWĄ BROŃ” na górze, potem `bronie_gladkie_blender.py`.
 - **Szablony rodzin:** `miecz()` (miecz, szabla, maczeta, szpada), `luk()`, `kostur()` (kostur, wędka, berło), proca, tarcza (`bronie_gladkie_tarcze.py`). Przy nowej sztuce ustawiasz tylko parametry i ozdoby z ikony.
-- **Moduły serii:** `bronie_gladkie_bagno.py`, `_dzungla.py`, `_dzungla_mag.py`, `_legendy.py`, `_unique.py`, `_tarcze.py`. Wpisy trzymaj we własnym module i nie przerabiaj wspólnych funkcji. Jeśli musisz, rób to zgodnie wstecz.
+- **Moduły serii:** `bronie_gladkie_bagno.py`, `_dzungla.py`, `_dzungla_mag.py`, `_legendy.py`, `_unique.py`, `_tarcze.py`, `_proce.py` (obie proce Zwiadowcy: gumka i koszyczek). Wpisy trzymaj we własnym module i nie przerabiaj wspólnych funkcji. Jeśli musisz, rób to zgodnie wstecz.
 - **Kształt z ikony:**
   - sylwetkę płaskich części (ostrza, łęczyska, płyty) bierz z konturu maski ikony;
   - linię środkową i grubość odczytuj wiersz po wierszu;
@@ -45,6 +45,7 @@ Wzorzec: `swiat/postacie/bronie_gladkie.py`. Najpierw przeczytaj sekcję „JAK 
 - **Łuk:** cięciwa nie jest w siatce. Dwa Beamy idą za prawą łapą przy naciągu (`swiat/test_walki2/zrodla/CieciwaLuku.luau`, `swiat/test_walki2/cieciwa.py`).
   - Nowy łuk to szablon `luk()` albo osobna siatka `Cieciwa` z punktami `Cieciwa_Gora`, `Cieciwa_Dol` i `Cieciwa_Srodek`.
   - Proca ma to samo z przedrostkiem `Guma_`.
+    Koszyczek procy to osobna siatka `Guma_Kieszonka` w tym samym GLB (wdrożenie robi z niej MeshPart z `RuchEfektu`); plansza z gumką i koszyczkiem: `bronie_gladkie_proce.py`, plansza przed/po: komenda `przedpo`.
   - Postawa łucznika v3 jest w `kot_zwiadowca.py`.
 - **Tarcza:** stałe przesunięcie od głowy jest w `swiat/postacie/tarcze_chwyt.py`.
 - **Zbroje Wojownika na kocie:** `swiat/postacie/pula_wojownika_stroje.py`, `pula_wojownika.py` oraz moduł `swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau`.

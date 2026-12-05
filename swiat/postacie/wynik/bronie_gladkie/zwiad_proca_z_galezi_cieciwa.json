@@ -1,0 +1,35 @@
+{
+ "rodzaj": "proca",
+ "gora": [
+  -0.0855,
+  0.875,
+  0.1366
+ ],
+ "dol": [
+  0.4185,
+  0.6459,
+  0.064
+ ],
+ "srodek": [
+  0.1665,
+  0.7,
+  0.3
+ ],
+ "promien": 0.025,
+ "kolor": "D9362C",
+ "swieci": false,
+ "kieszonka": {
+  "rozmiar": [
+   0.24,
+   0.18,
+   0.309
+  ],
+  "kolor": "6B4423",
+  "siatka": "Guma_Kieszonka"
+ },
+ "kamyk": {
+  "rozmiar": 0.15,
+  "kolor": "8D949C"
+ },
+ "zrodlo": "swiat/postacie/bronie_gladkie.py (guma_osobno): gumki i koszyczek opisu, poza siatką GLB"
+}

@@ -1,30 +1,31 @@
 {
  "rodzaj": "proca",
  "gora": [
-  -0.3026,
+  -0.2616,
   0.8314,
-  0.0
+  0.082
  ],
  "dol": [
-  0.1067,
+  0.0657,
   0.8314,
-  0.0
+  -0.0656
  ],
  "srodek": [
-  -0.3724,
-  0.4477,
-  0.0
+  -0.3548,
+  0.7,
+  0.35
  ],
  "promien": 0.02,
  "kolor": "549A64",
  "swieci": false,
  "kieszonka": {
   "rozmiar": [
-   0.24,
-   0.16,
-   0.2
+   0.3,
+   0.26,
+   0.347
   ],
-  "kolor": "FAF8F2"
+  "kolor": "FAF8F2",
+  "siatka": "Guma_Kieszonka"
  },
  "kamyk": {
   "rozmiar": 0.15,

@@ -134,9 +134,9 @@
   },
   "zwiad_proca_z_galezi": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_proca_z_galezi.glb",
-    "sha256": "1bfa5dc3f40df5f905d2c291aa5faf5db220a0374d8e3b6cc83c7d4f2dc6b534",
-    "czas": "2026-12-03 15:59",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiad_proca_z_galezi.glb",
+    "sha256": "3cb2247e02b2a3fb43ad9d768244bbea6b25bbb66b782ec0aa88998d7b272cc1",
+    "czas": "2026-12-05 19:17",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -161,18 +161,42 @@
             0
           ]
         }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_proca_z_galezi.glb",
+        "sha256": "1bfa5dc3f40df5f905d2c291aa5faf5db220a0374d8e3b6cc83c7d4f2dc6b534",
+        "czas": "2026-12-03 15:59",
+        "operacja": "f0d4ff39-c771-451c-9e51-b077547831e8",
+        "asset": "134011539674672",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/zwiad_proca_z_galezi",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            -0.019,
+            -0.428,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
       }
     ],
-    "operacja": "f0d4ff39-c771-451c-9e51-b077547831e8",
-    "asset": "134011539674672",
+    "operacja": "6bcea9e9-46e0-4d48-a4f5-e14ca874d16d",
+    "asset": "98768189057525",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/zwiad_proca_z_galezi",
     "zaczep": {
       "nazwa": "RightGripAttachment",
       "pos": [
-        -0.019,
-        -0.428,
+        0.112,
+        -0.3755,
         0.0
       ],
       "rot": [
@@ -333,9 +357,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 5
+      "Y180": 2
     },
-    "sprawdzono": "2026-12-05 03:35"
+    "sprawdzono": "2026-12-05 19:17"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -660,8 +684,8 @@
   "bagno_proca_z_drewna": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_proca_z_drewna.glb",
-    "sha256": "31c7ab3695ef13447a065f4564127e5bb17eeea458690ca12c11dc382766bf74",
-    "czas": "2026-12-03 18:38",
+    "sha256": "eec63e8a872e4349bd7a2262c7ab604217abbc058326b0356042d3e1a4814b0c",
+    "czas": "2026-12-05 19:17",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -734,10 +758,34 @@
             0
           ]
         }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_bagna/przedmioty/bagno_proca_z_drewna.glb",
+        "sha256": "31c7ab3695ef13447a065f4564127e5bb17eeea458690ca12c11dc382766bf74",
+        "czas": "2026-12-03 18:38",
+        "operacja": "c9282d85-dd3f-4e80-8b6d-bd3ebe8bb907",
+        "asset": "76591944841492",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/bagno_proca_z_drewna",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            -0.104,
+            -0.3135,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
       }
     ],
-    "operacja": "c9282d85-dd3f-4e80-8b6d-bd3ebe8bb907",
-    "asset": "76591944841492",
+    "operacja": "7d8c22ce-15ef-4a6c-8d30-886d3f5dee2b",
+    "asset": "81663489923406",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/bagno_proca_z_drewna",

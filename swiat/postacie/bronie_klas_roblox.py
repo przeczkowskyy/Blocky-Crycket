@@ -279,16 +279,37 @@ if P.cieciwa then
 		-- proca: kieszonka i kamyk — części uchwytu ze spawem RuchEfektu w sobie (Aktorzy walki usuwa spawy będące
 		-- dziećmi uchwytu, świat nie dokłada drugiego spawu do łapy); w walce przesuwa je CieciwaLuku
 		local function ruchoma(nazwa, opis, ksztalt)
-			local c = Instance.new("Part")
-			c.Name = nazwa
-			c.Size = Vector3.new(opis.rozmiar[1], opis.rozmiar[2], opis.rozmiar[3])
-			c.Color = Color3.fromHex(opis.kolor)
-			c.Material = if ksztalt == "kamyk" then Enum.Material.Slate else Enum.Material.SmoothPlastic
-			c.Anchored = false
-			c.CanCollide, c.CanTouch, c.CanQuery, c.Massless, c.CastShadow = false, false, false, true, false
-			local sm = Instance.new("SpecialMesh")
-			sm.MeshType = Enum.MeshType.Sphere
-			sm.Parent = c
+			-- koszyczek jako osobna siatka w GLB (opis.siatka, 5.12.2026): MeshPart z importu zamiast kulki; jego środek =
+			-- Guma_Srodek (siatka zbudowana wokół tego punktu), więc spaw o tym samym C0 co kulka — CieciwaLuku bez zmian
+			local c = nil
+			if opis.siatka then
+				for _, x in imp:GetDescendants() do
+					if x:IsA("MeshPart") and x.Name == opis.siatka and x ~= mp then
+						c = x
+						break
+					end
+				end
+			end
+			if c then
+				for _, x in c:GetChildren() do
+					if x:IsA("Attachment") or x:IsA("JointInstance") or x:IsA("WeldConstraint") then x:Destroy() end
+				end
+				if skala ~= 1 then c.Size *= skala end
+				c.Name = nazwa
+				c.Anchored = false
+				c.CanCollide, c.CanTouch, c.CanQuery, c.Massless, c.CastShadow = false, false, false, true, false
+			else
+				c = Instance.new("Part")
+				c.Name = nazwa
+				c.Size = Vector3.new(opis.rozmiar[1], opis.rozmiar[2], opis.rozmiar[3])
+				c.Color = Color3.fromHex(opis.kolor)
+				c.Material = if ksztalt == "kamyk" then Enum.Material.Slate else Enum.Material.SmoothPlastic
+				c.Anchored = false
+				c.CanCollide, c.CanTouch, c.CanQuery, c.Massless, c.CastShadow = false, false, false, true, false
+				local sm = Instance.new("SpecialMesh")
+				sm.MeshType = Enum.MeshType.Sphere
+				sm.Parent = c
+			end
 			c.CFrame = CFrame.new(s.Position)
 			local w = Instance.new("Weld")
 			w.Name = "RuchEfektu"
@@ -400,11 +421,14 @@ def zapisz_stan(s):
 def bronie(tylko=None):
     from swiat.postacie import bronie_klas as BK
     wynik = []
+    from swiat.postacie import bronie_gladkie as BGL
     for id_, nazwa, klasa, chwyt, klucz, zestaw in BK.BRONIE:
         if tylko and id_ not in tylko:
             continue
+        glb_gl = os.path.join(BGL.WYNIK, id_ + ".glb")        # 5.12.2026: model gładki z ikony (bronie_gladkie_proce.py)
         wynik.append({"id": id_, "nazwa": nazwa, "klasa": klasa, "chwyt": chwyt, "klucz": klucz, "zestaw": zestaw,
-                      "glb": os.path.join(WYNIK, "przedmioty", id_ + ".glb"),
+                      "glb": glb_gl if (id_ in BGL.BRONIE and os.path.isfile(glb_gl)) else
+                      os.path.join(WYNIK, "przedmioty", id_ + ".glb"),
                       "lapa": "lewa" if chwyt == "luk" else "prawa",
                       "zaczep": "LeftGripAttachment" if chwyt == "luk" else "RightGripAttachment",
                       "zrodlo": "swiat/postacie/bronie_klas.py"})
@@ -467,6 +491,9 @@ def bronie(tylko=None):
         wynik.append(w)
     for b in wynik:                                       # cięciwa łuku poza siatką (3.12.2026)
         b["cieciwa"] = cieciwa_broni(b)
+        # koszyczek procy jako osobna siatka w GLB (5.12.2026): bryła główna po nazwie, koszyczek idzie do uchwytu
+        if ((b["cieciwa"] or {}).get("kieszonka") or {}).get("siatka") and not b.get("glowna"):
+            b["glowna"] = b["id"]
     return wynik
 
 
@@ -576,7 +603,9 @@ def cieciwa_broni(b):
                 "kolor": c.get("kolor") or "2A2420", "swieci": bool(c.get("swieci"))}
     from swiat.postacie import bronie_klas as BK
     from swiat.postacie import bronie_gladkie as BG
-    return BK.cieciwa(b["id"]) if b["id"] in BK.BUDOWNICZE else BG.cieciwa(b["id"])
+    if b["id"] in BK.BUDOWNICZE and not (b["id"] in BG.BRONIE and BG.cieciwa(b["id"])):
+        return BK.cieciwa(b["id"])
+    return BG.cieciwa(b["id"])                            # (proca z modelem gładkim: gumka i koszyczek z jego opisu)
 
 
 def cieciwa_uchwytu(cc, oczek_mn, oczek_mx, obrot):
@@ -594,7 +623,8 @@ def cieciwa_uchwytu(cc, oczek_mn, oczek_mx, obrot):
     if proca:                                         # kieszonka i kamyk (rozmiary w studach, osie uchwytu)
         k = cc.get("kieszonka") or {"rozmiar": [0.24, 0.16, 0.2], "kolor": "FAF8F2"}
         km = cc.get("kamyk") or {"rozmiar": 0.15, "kolor": "8D949C"}
-        wyn["kieszonka"] = {"rozmiar": list(k["rozmiar"]), "kolor": k["kolor"]}
+        wyn["kieszonka"] = {"rozmiar": list(k["rozmiar"]), "kolor": k["kolor"],
+                            **({"siatka": k["siatka"]} if k.get("siatka") else {})}
         wyn["kamyk"] = {"rozmiar": [km["rozmiar"]] * 3, "kolor": km["kolor"]}
         wyn["szerokosc"] = round(max(0.05, wyn["szerokosc"]), 4)
     return wyn
@@ -856,8 +886,9 @@ def wstaw(lista, st, s, sid, luau):
                           "Nazwa": b["nazwa"], "Klasa": b["klasa"], "Chwyt": b["chwyt"], "Lapa": b["lapa"],
                           "Zestaw": bool(b["zestaw"]), "Ikona": b.get("ikona") or ik.get("obraz", ""),
                           "ZasobModelu": str(st[b["id"]]["asset"]), "ObrotImportu": obrot, **(b.get("dodatki") or {})}}
-        if b.get("efekty"):
+        if b.get("glowna"):
             P["glowna"] = b["glowna"]
+        if b.get("efekty"):
             P["efekty"] = efekty_uchwytu(b["efekty"], w["oczek_mn"], w["oczek_mx"], obrot)
         if b.get("cieciwa"):
             P["cieciwa"] = cieciwa_uchwytu(b["cieciwa"], w["oczek_mn"], w["oczek_mx"], obrot)

@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 wieczorem · Claude Code u Karola (proce z gumką i koszyczkiem)
+- **Skąd:** Karol po pierwszym przejeździe gry: „Trzeba lekko poprawić proce” i „stare dziwne modele w ręce”.
+- **Co:** obie proce Zwiadowcy mają gładki model z ikony UI z gumką i koszyczkiem. **Proca z Gałęzi** (broń startowa) — nowy gładki model zamiast klockowego patyka (drewno z pierścieniami, czerwone owijki, skórzany koszyczek, 2848 trójkątów). **Proca z Wyrzuconego Drewna** — koszyczek jako zielona siateczka (osobna siatka `Guma_Kieszonka`, 3092 trójkąty drewna) zamiast białej kulki. W grze gumka to dwa Beamy od końców ramion do koszyczka, a w ataku koszyczek jedzie razem z lewą łapą kota (test `CieciwaLuku`); wcześniej koszyczek był kulką z klocka, a na planszach Blendera gumki i koszyczka w ogóle nie było.
+- **Chwyt:** rękojeść przez środek pięści, odstęp od ciała ≥ +0,12 studa (spoczynek, chód, atak), gumka i koszyczek ≥ +0,04–0,08 w klatkach kontroli `swiat/test_walki2/cieciwa.py`.
+- **W Studio** (tryb Edit, punkty historii przed i po, bez Play, bez zmian Lighting i bez publikacji): zamienione akcesoria `BronieKlas/zwiad_proca_z_galezi` (zasób Model 98768189057525) i `BronieKlas/bagno_proca_z_drewna` (zasób 81663489923406), moderacja Approved, prawo „Use” nadane; `Guma_Kieszonka` jest teraz MeshPart z `RuchEfektu`. Próba Play i regresja całości — w nocnym przebiegu (Karol grał w Studio).
+- **Pliki:** nowe `swiat/postacie/bronie_gladkie_proce.py` (moduł obu proc, komenda `przedpo` buduje planszę przed/po), `bronie_gladkie_proce_blender.py`; zmiany wstecznie zgodne w `bronie_gladkie.py` (`guma_osobno`: pole `siatka` koszyczka, wybór skryptu Blendera) i `bronie_klas_roblox.py` (gładki GLB dla broni klas, koszyczek jako MeshPart); `bronie_klas_zasoby.json`, `wynik/bronie_gladkie/*proce*` (plansze, cięciwy, kontrola). Raport w panelu: „Proce z gumką i koszyczkiem”. Skill `modele-z-ikon` bez zmian metody.
+
 ## 2026-12-05 · Claude Code u Pawła (projekt scenki maga przy zaklinaniu)
 - **Skąd:** Paweł 5.12: „zobaczmy, co można zrobić… korzystając z referencji w internecie, lepszą animację czarowania maga przy zaklinaniu”.
 - **Co:** przegląd dzisiejszej scenki (krąg z kresek, klip `gest` niezgrany z bębnem, brak przedmiotu na ladzie) i zasad z sieci (zapowiedź → kanał → trafienie, trafienie od dotarcia czaru, kolor = rodzaj, narastający dźwięk); scenorys 4 faz zgrany z bębnem 3,3 s i plansza 4 kadrów z Higgsfield (1 obraz, tylko projekt). Nic w grze nie zmienione.

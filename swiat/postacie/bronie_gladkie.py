@@ -871,10 +871,18 @@ def guma_z_opisu(opis):
     r = gl["a"][0] if isinstance(gl["a"], list) else gl["a"]
     pal = opis.get("paleta") or {}
     kosz = cz.get("koszyczek")
+    kieszonka = {"rozmiar": [0.24, 0.16, 0.2], "kolor": pal.get(kosz.get("ton") if kosz else None, "FAF8F2")}
+    # koszyczek jako osobna siatka Guma_Kieszonka w GLB (5.12.2026, bronie_gladkie_proce.py): rozmiar z jego promieni,
+    # znacznik „siatka” mówi bronie_klas_roblox.py, że część uchwytu ma pochodzić z importu, a nie z kulki Roblox
+    ks = next((c for c in opis.get("czesci", []) if c.get("siatka") == "Guma_Kieszonka"), None)
+    if ks:
+        zz = [float(p[2]) for p in ks["punkty"]]
+        kieszonka = {"rozmiar": [round(2 * max(ks["a"]), 3), round(2 * max(ks["b"]), 3), round(max(zz) - min(zz), 3)],
+                     "kolor": pal.get(ks.get("ton"), "FAF8F2"), "siatka": "Guma_Kieszonka"}
     return {"rodzaj": "proca", "gora": [round(v, 4) for v in lewa], "dol": [round(v, 4) for v in prawa],
             "srodek": [round(v, 4) for v in srodek], "promien": round(float(r), 4),
             "kolor": pal.get(gl.get("ton"), "549A64"), "swieci": False,
-            "kieszonka": {"rozmiar": [0.24, 0.16, 0.2], "kolor": pal.get(kosz.get("ton") if kosz else None, "FAF8F2")},
+            "kieszonka": kieszonka,
             "kamyk": {"rozmiar": 0.15, "kolor": "8D949C"}}
 
 
@@ -913,11 +921,15 @@ def blender(opis, tmp):
     sciezka = os.path.join(tmp, "opis.json")
     with open(sciezka, "w", encoding="utf-8") as f:
         json.dump(opis, f, ensure_ascii=False)
+    skrypt = SKRYPT_BLENDERA
+    if any(cz.get("siatka") for d in opis.get("bronie", []) for cz in d.get("czesci", [])):
+        # proca z koszyczkiem jako osobną siatką w GLB (5.12.2026, bronie_gladkie_proce.py): własny skrypt Blendera
+        skrypt = os.path.join(TU, "bronie_gladkie_proce_blender.py")
     blok = zajmij_blender()
     try:
         t0 = time.time()
         r = subprocess.run([blender_exe(), "-b", "--factory-startup", "--python-exit-code", "1", "--python",
-                            SKRYPT_BLENDERA, "--", "--opis", sciezka], capture_output=True, timeout=30 * 60,
+                            skrypt, "--", "--opis", sciezka], capture_output=True, timeout=30 * 60,
                            creationflags=0x08000000 if os.name == "nt" else 0)
     finally:
         zwolnij_blender(blok)
@@ -1152,7 +1164,7 @@ def _dolacz_krainy():
     i bronie Bagna): każdy dopisuje swoje wpisy do BRONIE, AKTORZY, NAZWY, POCHYLENIE i KLUCZE tego modułu funkcją
     zarejestruj(bg). Moduł bez tej funkcji jest pomijany."""
     import importlib
-    for nazwa in ("bronie_gladkie_bagno", "bronie_gladkie_dzungla", "bronie_gladkie_dzungla_mag"):
+    for nazwa in ("bronie_gladkie_bagno", "bronie_gladkie_dzungla", "bronie_gladkie_dzungla_mag", "bronie_gladkie_proce"):
         try:
             m = importlib.import_module("swiat.postacie." + nazwa)
         except ModuleNotFoundError as e:
