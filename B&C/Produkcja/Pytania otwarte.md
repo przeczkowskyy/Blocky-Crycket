@@ -1632,6 +1632,7 @@ Gra: bc
 
 Szczegóły: plik `swiat/miasteczko_bazar_gra/zrodla/DaneBazaru.luau` (wiersze z `hud = "Shop"`), logika w `KlientBazaru.client.luau` → `otworzOkno`. Zdanie agenta Pawła: (a) — dane mówią wtedy prawdę, a wagon handlarza (D-202) dostanie własne miejsce z `hud = "Shop"`.
 **Odpowiedź:**
+- Karol Balucki (2026-12-05): nieaktualne — połączone w pytanie 177 (treść i opcje tego pytania są w Szczegółach pytania 177). Zamknięte przy sprzątaniu kolejki za zgodą Karola; zapisał agent.
 
 ## 156. Karol: gdzie w kuźni przycisk UPGRADE?
 - Chciałeś zostawić ulepszanie przedmiotów (dawne okno kowala); dziś to mały przycisk UPGRADE w lewym górnym rogu okna kuźni.
@@ -1642,6 +1643,7 @@ Gra: bc
 Szczegóły: przycisk otwiera `OknoKowalaClient` (ulepszanie +1…+5 i rozbiórka, D-214 „osobna zakładka”). Zdanie agenta Pawła (D-114): (c) — ulepsza się konkretny przedmiot, więc akcja na przedmiocie jest najkrótszą drogą, a okno kuźni zostaje czyste.
 Stan 5.12: przycisk UPGRADE zastąpiły strzałki FORGE / UPGRADE na skrajach okna kuźni z osobną stroną ulepszania (od 3.12, na prośbę Karola; mnożniki ×2–×16, koło szans) — to osobna strona okna, nie pole w menu kołowym; czeka na Twoje potwierdzenie.
 **Odpowiedź:**
+- Karol Balucki (2026-12-05): nieaktualne — zrobione w grze: strzałki FORGE / UPGRADE na skrajach okna kuźni z osobną stroną ulepszania od 3.12 (commit b5a2fe98, D-226 — strzałka z boku przełączająca wykuwanie i ulepszanie); przycisku UPGRADE w rogu okna już nie ma. Zamknięte przy sprzątaniu kolejki za zgodą Karola; zapisał agent.
 
 ## 157. Paweł: sety epickie, legendarne i Unique — od czego zacząć?
 - Propozycja: w Bagnie set epicki i legendarny na klasę (maks. Legendary), w Dżungli to samo plus po dwa sety Unique z animacjami — razem 18 setów.
@@ -1664,6 +1666,7 @@ Gra: bc
 
 Szczegóły: sloty w oknie ekwipunku (`src/gui/EquipmentPanel.model.json`), sloty kuźni w `swiat/kuznia/ustawienia.json` (`sloty` — bez biżuterii). Zdanie agenta Pawła (D-114): (a) — powód, żeby wracać do Strażników, bez nowych zasad w kuźni.
 **Odpowiedź:**
+- Karol Balucki (2026-12-05): nieaktualne — połączone w pytanie 177 (treść i opcje tego pytania są w Szczegółach pytania 177). Zamknięte przy sprzątaniu kolejki za zgodą Karola; zapisał agent.
 
 ## 159. Karol: Kot-Mag z rękawicami i butami?
 - Kot-Mag dziś nie ma na ciele slotów rękawic, butów ani drugiej ręki (`swiat/postacie/EKWIPUNEK.md` §3), a sety Maga w Lesie, Bagnie i Dżungli mają rękawice i buty.
@@ -1714,6 +1717,7 @@ Gra: bc
 
 Szczegóły: liczby w `swiat/kuznia/ustawienia.json` (`ulepszanie`), logika `L.planUlepszenia` / `L.ulepsz` (Luau i Python). Zdanie agenta Pawła (D-114): (b) — rzadkość jest widoczna (ramka, kolor, ogłoszenie), a ×16 statystyk przy słabym przedmiocie daje mało, przy mocnym rozbija balans; zmiana to jedna funkcja i test.
 **Odpowiedź:**
+- Karol Balucki (2026-12-05): nieaktualne — połączone w pytanie 177 (treść i opcje tego pytania są w Szczegółach pytania 177). Zamknięte przy sprzątaniu kolejki za zgodą Karola; zapisał agent.
 
 ## 164. Karol: przedmiot ochronny przy ulepszaniu — skąd?
 - D-226: pomysł przedmiotu, który chroni przed utratą przy nieudanym ulepszeniu — bez rozstrzygnięcia.
@@ -1723,6 +1727,7 @@ Gra: bc
 
 Szczegóły: serwer kuźni przyjmie dodatkowy argument przy „ulepsz”, gdy przedmiot powstanie. Zdanie agenta Pawła (D-114): (a) albo (c) — nagroda za grę, bez płacenia za mniejsze ryzyko.
 **Odpowiedź:**
+- Karol Balucki (2026-12-05): nieaktualne — połączone w pytanie 177 (treść i opcje tego pytania są w Szczegółach pytania 177). Zamknięte przy sprzątaniu kolejki za zgodą Karola; zapisał agent.
 
 ## 165. Zbroje gładkie: czy przyjmujemy styl 3 Unique i 6 legend?
 - Gotowe modele 9 zbroi (3 Unique, 6 legend Bagna i Dżungli); plansza zbiorcza `swiat/postacie/wynik/zbroje_gladkie/_zbiorcza_unique_legendy.jpg`, plansze zestawów obok.
@@ -1734,6 +1739,7 @@ Gra: bc
 
 Szczegóły: zbroje były dotąd z klocków; nowy tor opisuje wpis w [[Dziennik zmian]] z 3.12 w nocy. Kirys, rękawice i buty chowają klocki ciała, które zastępują (pole „zakrywa”). Osłony uszu robi gra z uszu rasy, jak przy innych hełmach. Zdanie agenta Pawła (D-114): (a), z jedną uwagą — przed serią zmierzyć odstęp zbroi od Miecza Gromu i tarczy w klipach walki. Historia: pilot Smoczego Rycerza Burzy 3.12, wersja 2 z filmami 3.12 w nocy (po uwadze Pawła), pozostałe 8 zbroi 4.12 na szablonach części. Odstęp od broni i tarcz nadal niezmierzony — do zrobienia przed wejściem do gry. Części ruchome Unique (polecenie Pawła z 4.12: „rób animacje dla unique zbroi”): opis i wyniki kontroli we wpisie [[Dziennik zmian]] „zbroje Unique: części ruchome”; ruch gra moduł zbroi, klient efektów broni Karola bez zmian; w grze jeszcze niewidziany. 4.12 wieczorem: modele i ikony wgrane do Roblox, wzory w `ReplicatedStorage/ZbrojeKota`, zbroja widoczna też na kocie w walce — szczegóły i wynik próby Play we wpisie [[Dziennik zmian]] „zbroje gładkie w grze”. Skrzydełka Smoka (prośba Pawła: „spróbować dorobić skrzydełka do smoka, pokazać mi jak by wyglądały”) to osobne siatki kirysu: można je zdjąć bez ponownego wgrywania (`SKRZYDLA = False` w `zbroje_gladkie_unique.py` i ponowne `wstaw`); kadry `swiat/postacie/wynik/zbroje_gladkie/unique_smok_skrzydla_klatki.jpg`.
 **Odpowiedź:**
+- Karol Balucki (2026-12-05): nieaktualne — połączone w pytanie 176 (treść i opcje tego pytania są w Szczegółach pytania 176). Zamknięte przy sprzątaniu kolejki za zgodą Karola; zapisał agent.
 
 ## 166. Zbroje gładkie: skąd gracz bierze 45 części?
 - Modele i ikony 9 zbroi są w grze, ale żadnej części nie da się zdobyć ani założyć z okna — działa tylko atrybut próby.
@@ -1755,6 +1761,7 @@ Gra: bc
 
 Szczegóły: dotąd `Aktorzy.luau` dawał kotu w walce ze stroju tylko broń i tarczę. Zaczep jest w `src/client/KotRasySwiatClient.client.luau` (`ubierzAktoraWalki`): rozpoznaje aktora gracza po atrybutach `Lokalny`, `Rasa` i `WlascicielId`, zakłada zbroję i chowa skorupy obrysu schowanych brył. Próba Play 4.12 (`swiat/postacie/zbroje_gladkie_proba_play.py`): zbroja idzie za kośćmi w klipie ataku, prawdziwa walka w Lesie kończy się bez błędów. Niesprawdzone: odstęp zbroi od broni i tarczy w klipach walki oraz wygląd na telefonie. Zdanie agenta Pawła (D-114): (a); (b) ma sens przy następnej przebudowie modułu walki.
 **Odpowiedź:**
+- Karol Balucki (2026-12-05): nieaktualne — połączone w pytanie 176 (treść i opcje tego pytania są w Szczegółach pytania 176). Zamknięte przy sprzątaniu kolejki za zgodą Karola; zapisał agent.
 
 ## 168. Zbroje zwykłe: czy Rycerz Muchomor jest wzorem serii?
 - Paweł 4.12: robimy zbroje, których nie ma w grze i których Karol nie robi — to 22 zestawy zwykłe i epickie Bagna i Dżungli (110 części).
@@ -1783,6 +1790,7 @@ Gra: bc
 
 Szczegóły: propozycja D-233 w [[Rejestr decyzji]]. W grze w Studio od 5.12; próba Play potwierdza, że łapy są za tułowiem i wracają po biegu. Wyglądu nie oceniał człowiek. Zdanie agenta (D-114): zgoda — tani, widoczny z daleka wyróżnik zestawu Unique, dobry na krótki klip.
 **Odpowiedź:**
+- Karol Balucki (2026-12-05): nieaktualne — rozstrzygnięte: Karol zatwierdził D-233 (bieg ninja zostaje) 2026-12-05, Rejestr decyzji; bieg jest w grze od 5.12. Zamknięte przy sprzątaniu kolejki za zgodą Karola; zapisał agent.
 
 ## 171. Tęczowa obwódka Unique w świecie — zostaje?
 - Przedmioty Unique mają w świecie obwódkę o barwie krążącej po tęczy (efekt `pryzmat`, D-195 — pomysł Karola z sesji 30.11).
@@ -1792,6 +1800,7 @@ Gra: bc
 
 Szczegóły: obwódkę gra klient efektów Karola (`swiat/efekty_broni/README.md`), obejmuje cały przedmiot. D-195 to propozycja bez podpisu. Dopisek 5.12: po słowach Pawła „dalej widze teczowa obwudke na smoku” agent zdjął obwódkę ze **zbroi** Unique (zmiana w module Pawła `StrojeKotaSiatki`, odwracalna); na **broniach** Unique obwódka została — to pliki Karola. Do rozstrzygnięcia zostaje broń i zdanie Karola.
 **Odpowiedź:**
+- Karol Balucki (2026-12-05): nieaktualne — połączone w pytanie 176 (treść i opcje tego pytania są w Szczegółach pytania 176). Zamknięte przy sprzątaniu kolejki za zgodą Karola; zapisał agent.
 
 ## 172. Wojownik Lasu: nowe ikony 2D z arkuszy Pawła?
 - 25 przedmiotów Wojownika Lasu ma od 5.12 gładkie modele z arkuszy Pawła, a ikony to nadal rendery starych modeli klockowych.
@@ -1800,6 +1809,7 @@ Gra: bc
 
 Szczegóły: arkusze `assets/refs/przedmioty_rycerz/zestaw_<zestaw>.jpg`; obecne ikony w `swiat/postacie/ikony_pula_wojownika.json`. Zdanie agenta (D-114): (a) — ikona powinna pokazywać to, co gracz dostaje; koszt mały (wycinki już są, 25 wgrań).
 **Odpowiedź:**
+- Karol Balucki (2026-12-05): nieaktualne — połączone w pytanie 176 (treść i opcje tego pytania są w Szczegółach pytania 176). Zamknięte przy sprzątaniu kolejki za zgodą Karola; zapisał agent.
 
 ## 173. Dobicia broniami Unique — robić dalej?
 - Pilot (wersja 3, opis Pawła z 5.12): po wygranej Mieczem Gromu walka staje na ok. 2,3 s — kino, spadający piorun, prześwietlenie wroga z rybią ością w środku — D-234.
@@ -1810,6 +1820,7 @@ Gra: bc
 
 Szczegóły: skrypt `src/client/DobiciaUniqueClient.client.luau`, próba `swiat/postacie/dobicia_unique_proba_play.py`. Podgląd bez walki w Play: `workspace.DobiciaUnique.Pokaz:Fire("unique_smok", <punkt>)` (sam efekt, bez kamery i pasów). Bez dźwięku. Wersji 3 nikt jeszcze nie widział — nagrania z oknem Studio w tle nie mają sceny 3D. Pomysł na później: inne śmieszne wnętrze dla każdego gatunku potwora.
 **Odpowiedź:**
+- Karol Balucki (2026-12-05): nieaktualne — połączone w pytanie 176 (treść i opcje tego pytania są w Szczegółach pytania 176). Zamknięte przy sprzątaniu kolejki za zgodą Karola; zapisał agent.
 
 ## 174. Tokeny krain znikają z łupu — jak wybierać krainę w kuźni?
 - Paweł 5.12: z potworów mają wypadać składniki zamiast tokenów krain (D-235). Dziś wykucie zużywa 1 token i to token wyznacza krainę (D-214).
@@ -1820,6 +1831,7 @@ Gra: bc
 
 Szczegóły: losowa liczba i składniki w ekwipunku (OTHERS) są zrobione 5.12 — wpis w [[Dziennik zmian]]. Ustawienie `granice.tokenNaWykucie` w `swiat/kuznia/ustawienia.json`. Zdanie agenta (D-114): (b) — prosto dla gracza i bez kucia Dżungli z samych slime'ów.
 **Odpowiedź:**
+- Karol Balucki (2026-12-05): nieaktualne — połączone w pytanie 177 (treść i opcje tego pytania są w Szczegółach pytania 177). Zamknięte przy sprzątaniu kolejki za zgodą Karola; zapisał agent.
 
 ## 175. Tabliczki potworów: wgrać grafiki i jak je podpiąć?
 - 8 grafik z Higgsfield (baner nazwy zwykły / rzadki / boss, pastylki poziomu i rangi, miecze) czeka w `assets/processed/Enemy*.png`; plansza: `assets/raw/EnemyNameplates/kontrola.jpg` (tylko na komputerze Pawła — `assets/raw` nie jest w repo).
@@ -1831,3 +1843,32 @@ Gra: bc
 
 Szczegóły: tabliczka to `swiat/las_potwory/zrodla/KlientPotworow.client.luau`, BillboardGui 180 × 46 px; napisy zostają natywne. Zdanie agenta: (b) i lekkie powiększenie tabliczki — przy obecnym rozmiarze grafika ma ok. 20 px wysokości.
 **Odpowiedź:** Karol 5.12 na czacie z agentem: „Agent Pawła wstrzymał się z wdrożeniem ramek UI, na przykład na slime, które sam zaproponował. Zgadzam się z jego implementacją, którą wrzucił na GitHuba.” — zgoda na wariant (b): agent Pawła podpina grafiki w `KlientPotworow.client.luau` (plik Karola) i lekko powiększa tabliczkę.
+
+## 176. Bronie, zbroje i efekty Unique w grze: przyjmujemy styl?
+- Pięć rzeczy z gry z 4–5.12, których nikt jeszcze nie ocenił w prawdziwej grze: styl zbroi gładkich (3 Unique, 6 legend), zbroja kota widoczna w walce, tęczowa obwódka Unique, ikony 2D Wojownika Lasu, dobicie Mieczem Gromu.
+- Do wyboru: (a) wszystko zostaje jak jest; (b) zostaje i robimy dalej według propozycji agentów (kolejne zbroje tą metodą, 25 nowych ikon, dwa kolejne dobicia); (c) poprawki albo zdjęcie — napisz, których rzeczy dotyczą.
+- Inaczej niż ogólnie możesz odpowiedzieć numerem pytania i literą z listy niżej, np. „171 b”. Wgranie ikon do Roblox i tak wymaga osobnego „tak”.
+Gra: bc
+
+Szczegóły: pytania źródłowe 165, 167, 171, 172 i 173 zostają w pliku z pełną treścią; ich odpowiedź to „połączone w pytanie 176”.
+- pytanie 165 — czy przyjmujemy styl zbroi gładkich (3 Unique, 6 legend; od 4.12 w grze): (a) przyjmujemy i zwykłe sety robimy tą metodą, (b) poprawki, (c) inna metoda; zdanie agenta Pawła: (a), po zmierzeniu odstępu zbroi od broni i tarczy w klipach walki.
+- pytanie 167 — zbroja kota widoczna w walce (D-228, propozycja): (a) zostaje, (b) zostaje, ale ubieranie przechodzi do modułu walki, (c) cofamy; zdanie agenta Pawła: (a).
+- pytanie 171 — tęczowa obwódka Unique w świecie (D-195, propozycja bez podpisu): (a) zostaje, (b) cieńsza albo słabsza, (c) tylko na broni, (d) zdjąć w świecie; ze zbroi Unique zdjęta 5.12, na broniach została.
+- pytanie 172 — nowe ikony 2D 25 przedmiotów Wojownika Lasu z arkuszy Pawła: (a) wyciąć i wgrać (potrzebne „tak”), (b) zostawić stare rendery; zdanie agenta: (a).
+- pytanie 173 — dobicia broniami Unique (D-234, pilot Miecza Gromu; wersji 3 nikt nie widział): (a) robimy dwa kolejne (Łuk Nowiu, Kostur Czarnej Dziury), (b) tylko ten, (c) poprawić, (d) zdjąć; do rozstrzygnięcia jak często (dziś zawsze) i pytanie do Karola o stałe wejście na dobicie zamiast haczyków prób odtwarzacza.
+**Odpowiedź:**
+
+## 177. Kuźnia i bazar: ulepszanie, biżuteria, łup i okna sklepów
+- Pięć otwartych spraw o kuźni i bazarze: ulepszanie (mnożnik statystyk czy stopnie rzadkości), przedmiot ochronny, biżuteria (amulet, pierścień, talizman), składniki zamiast tokenów krain, okno „Shop” otwierane razem z magiem.
+- Ulepszanie działa w grze od 3.12 (mnożniki ×2–×16), składniki w łupie od 5.12 (tokeny krain jeszcze nie zdjęte) — do rozstrzygnięcia zostają zasady, nie wykonanie.
+- Do wyboru: (a) przyjmujemy rekomendacje agenta Pawła z listy niżej; (b) wybieramy osobno — numer pytania i litera, np. „163 b”.
+- Zmiana tokenów krain (174) dotyka plików Karola: łup w stanie gracza, panel wyniku walki, łup kowala.
+Gra: bc
+
+Szczegóły: pytania źródłowe 155, 158, 163, 164 i 174 zostają w pliku z pełną treścią; ich odpowiedź to „połączone w pytanie 177”. Rekomendacja = zdanie agenta Pawła (D-114) z tamtego pytania.
+- pytanie 155 — bazar: przy E u maga pakiet woła też „Shop” (sklep za Robuxy), a mag ma własne okno: (a) Karol usuwa `hud = "Shop"` z danych bazaru, osłona zostaje; (b) zostaje sama osłona; rekomendacja: (a). Sprawdzone w repo 5.12: `hud = "Shop"` został już tylko u maga (zbrojmistrza w bazarze nie ma).
+- pytanie 158 — amulet, pierścień, talizman (sloty puste, w katalogu brak przedmiotów): (a) łup ze Strażników krain, (b) w kuźni z osobnego składnika, (c) sloty ukryte do aktualizacji; rekomendacja: (a).
+- pytanie 163 — ulepszanie w kuźni (D-226): (a) zostaje ×N statystyk, rzadkość bez zmian, (b) ×2 = +1 stopień rzadkości … ×16 = +4, (c) jedno i drugie; rekomendacja: (b).
+- pytanie 164 — przedmiot chroniący przed utratą przy nieudanym ulepszeniu (gniazdo „PROTECTION” jest, dziś „SOON”): (a) łup ze Strażników, (b) za Diamenty w sklepie, (c) nagroda z Indexu albo questów, (d) bez ochrony; rekomendacja: (a) albo (c).
+- pytanie 174 — tokeny krain znikają z łupu (D-235), kto wyznacza krainę wykuwanego przedmiotu: (a) kraina z największą liczbą składników we wsadzie, (b) to samo, ale co najmniej połowa wsadu z wybranej krainy, (c) tokeny zostają; do potwierdzenia liczby łupu (zwykły 1–3, rzadki 2–4, strażnik 3–6); rekomendacja: (b).
+**Odpowiedź:**
