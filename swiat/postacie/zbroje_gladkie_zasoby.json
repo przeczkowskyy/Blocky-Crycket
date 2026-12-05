@@ -1711,7 +1711,8 @@
     "czas": "2026-12-05 04:35",
     "operacja": "cdd50bf3-95fe-44a5-a4fd-e66823583081",
     "asset": "87127173689445",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_szlafrok_w_gwiazdki": {
     "etap": "zasob",
@@ -1720,7 +1721,8 @@
     "czas": "2026-12-05 04:35",
     "operacja": "c5d2d4a3-c40e-4351-a86a-6ddc95efff55",
     "asset": "108878266899399",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_rekawice_do_zmywania": {
     "etap": "zasob",
@@ -1729,7 +1731,8 @@
     "czas": "2026-12-05 04:35",
     "operacja": "a7fb548d-827d-4871-b74e-2dad33701621",
     "asset": "124789639631373",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_sznur_od_szlafroka": {
     "etap": "zasob",
@@ -1738,7 +1741,8 @@
     "czas": "2026-12-05 04:36",
     "operacja": "c3fa37b6-19b6-4d2f-8f5e-33d5c94db5c7",
     "asset": "105663928114158",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_kapcie_z_pomponem": {
     "etap": "zasob",
@@ -1747,7 +1751,8 @@
     "czas": "2026-12-05 04:36",
     "operacja": "e7ff2528-76e8-4cc0-a90b-06fba1cbad7c",
     "asset": "129142022630698",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_kapelusz_z_gazety": {
     "etap": "zasob",
@@ -1756,7 +1761,8 @@
     "czas": "2026-12-05 04:36",
     "operacja": "cb1a32d0-3018-4d5b-9090-a422abb360a1",
     "asset": "103993016749578",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_peleryna_z_obrusa": {
     "etap": "zasob",
@@ -1776,7 +1782,8 @@
     ],
     "operacja": "6a1b6dcd-06ea-4e92-af37-5817f161a547",
     "asset": "71433666581444",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_mitenki_w_gwiazdki": {
     "etap": "zasob",
@@ -1785,7 +1792,8 @@
     "czas": "2026-12-05 04:36",
     "operacja": "a686c7c1-4eea-4c39-9bf1-03ba7cc3c302",
     "asset": "101713379831455",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_szarfa_w_gwiazdki": {
     "etap": "zasob",
@@ -1794,7 +1802,8 @@
     "czas": "2026-12-05 04:36",
     "operacja": "5f523a9b-a65e-4282-bb1e-34e712992e8d",
     "asset": "97572287940491",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_sandaly_pielgrzyma": {
     "etap": "zasob",
@@ -1803,7 +1812,8 @@
     "czas": "2026-12-05 04:36",
     "operacja": "9f1f1d07-7bfb-45ee-b954-978230a1e89b",
     "asset": "102323104301510",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_szlafmyca_medrca": {
     "etap": "zasob",
@@ -1812,7 +1822,8 @@
     "czas": "2026-12-05 04:37",
     "operacja": "adf97c05-f3e2-4525-951f-aff3b56f019f",
     "asset": "125136792509214",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_szata_z_zaslony": {
     "etap": "zasob",
@@ -1821,7 +1832,8 @@
     "czas": "2026-12-05 04:37",
     "operacja": "dbc19160-cc21-4d71-8d61-c600e3c1faa2",
     "asset": "112798731792368",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_rekawiczki_kuglarza": {
     "etap": "zasob",
@@ -1830,7 +1842,8 @@
     "czas": "2026-12-05 04:37",
     "operacja": "90580241-dc1b-4edf-bfc8-193a50582f7d",
     "asset": "98650028651238",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_pas_z_fiolkami": {
     "etap": "zasob",
@@ -1839,7 +1852,8 @@
     "czas": "2026-12-05 04:37",
     "operacja": "7e2e8015-5895-439c-8bd0-e7705037ae2e",
     "asset": "72663518299607",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_pantofle_z_zawijasem": {
     "etap": "zasob",
@@ -1848,7 +1862,8 @@
     "czas": "2026-12-05 04:37",
     "operacja": "9d2e58f2-6f07-4fc3-bf7f-152cc7ef5841",
     "asset": "117549264173373",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_turban_z_recznika": {
     "etap": "zasob",
@@ -1857,7 +1872,8 @@
     "czas": "2026-12-05 04:38",
     "operacja": "61d8939e-9957-45ec-9ca6-d6b49e0d72fd",
     "asset": "122303495822533",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_kamizelka_alchemika": {
     "etap": "zasob",
@@ -1866,7 +1882,8 @@
     "czas": "2026-12-05 04:38",
     "operacja": "14ce0366-1953-4f1c-b596-c4fd6545a5b7",
     "asset": "82725118584498",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_rekawice_alchemika": {
     "etap": "zasob",
@@ -1875,7 +1892,8 @@
     "czas": "2026-12-05 04:38",
     "operacja": "97681a3c-0cf3-4805-8589-37a23ad23aae",
     "asset": "133745167532916",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_pas_alchemika": {
     "etap": "zasob",
@@ -1884,7 +1902,8 @@
     "czas": "2026-12-05 04:38",
     "operacja": "c72576dc-e77b-4a25-a22e-d9c9d71cbdb9",
     "asset": "118955367239206",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "mag_filcowe_buty": {
     "etap": "zasob",
@@ -1893,7 +1912,8 @@
     "czas": "2026-12-05 04:38",
     "operacja": "4de87112-b71f-43f1-b719-f48148b6a5c3",
     "asset": "112986246831802",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_kaptur_z_worka": {
     "etap": "zasob",
@@ -1902,7 +1922,8 @@
     "czas": "2026-12-05 04:39",
     "operacja": "b3ab01c0-2468-47fb-b073-7685168f5b13",
     "asset": "135472823500041",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_kurtka_z_kory": {
     "etap": "zasob",
@@ -1911,7 +1932,8 @@
     "czas": "2026-12-05 04:39",
     "operacja": "21b88c5c-1cd5-4a40-9534-9f9d45eff3a8",
     "asset": "78674181948030",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_rekawiczki_bez_palcow": {
     "etap": "zasob",
@@ -1920,7 +1942,8 @@
     "czas": "2026-12-05 04:39",
     "operacja": "24cfe5e1-0b06-4766-a17f-5b3b78d5313c",
     "asset": "88281214971029",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_pasek_z_pnacza": {
     "etap": "zasob",
@@ -1929,7 +1952,8 @@
     "czas": "2026-12-05 04:39",
     "operacja": "3b7e6b10-1fd1-4934-8cb2-16923c42e63c",
     "asset": "105314403336492",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_trampki_wiewiorki": {
     "etap": "zasob",
@@ -1938,7 +1962,8 @@
     "czas": "2026-12-05 04:39",
     "operacja": "f18626a1-0048-4e7a-b566-7c2fe49cda03",
     "asset": "87766816409051",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_czapka_grzybiarza": {
     "etap": "zasob",
@@ -1947,7 +1972,8 @@
     "czas": "2026-12-05 04:39",
     "operacja": "f6dbeab8-65de-4b3a-8eb8-378fd032582b",
     "asset": "103066783154629",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_kamizelka_z_kieszeniami": {
     "etap": "zasob",
@@ -1967,7 +1993,8 @@
     ],
     "operacja": "07e75229-ba74-44f7-bf3a-19a6277d9a3b",
     "asset": "100526042063173",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_rekawice_zbieracza_jagod": {
     "etap": "zasob",
@@ -1976,7 +2003,8 @@
     "czas": "2026-12-05 04:40",
     "operacja": "2759c9e1-a782-4eb1-849a-538f8cbd46ea",
     "asset": "132166939282135",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_pas_zbieracza": {
     "etap": "zasob",
@@ -1985,7 +2013,8 @@
     "czas": "2026-12-05 04:40",
     "operacja": "6633ee06-3083-4548-b85c-afd0a5af2f38",
     "asset": "102630801499616",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_lapcie_z_lyka": {
     "etap": "zasob",
@@ -1994,7 +2023,8 @@
     "czas": "2026-12-05 04:40",
     "operacja": "6719def5-9180-42c5-9036-ae1f4f6686cc",
     "asset": "93958971233778",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_opaska_z_lopianu": {
     "etap": "zasob",
@@ -2003,7 +2033,8 @@
     "czas": "2026-12-05 04:40",
     "operacja": "7abe9725-be2c-48a6-b62d-225daab2543d",
     "asset": "89759101541348",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_kubrak_drwala": {
     "etap": "zasob",
@@ -2012,7 +2043,8 @@
     "czas": "2026-12-05 04:40",
     "operacja": "ce7287d2-225a-45eb-b443-5da755e52754",
     "asset": "129373632018413",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_opaski_lucznika": {
     "etap": "zasob",
@@ -2021,7 +2053,8 @@
     "czas": "2026-12-05 04:41",
     "operacja": "5f6322c9-78b3-4e40-818f-204f6b45b66d",
     "asset": "137494169306371",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_pas_z_szyszkami": {
     "etap": "zasob",
@@ -2030,7 +2063,8 @@
     "czas": "2026-12-05 04:41",
     "operacja": "c8265c97-d8db-4543-a2f6-200c81f97f0d",
     "asset": "81098338777311",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_mokasyny_z_lisci": {
     "etap": "zasob",
@@ -2039,7 +2073,8 @@
     "czas": "2026-12-05 04:41",
     "operacja": "f03e2e15-876f-4214-8ee7-9486f41b4b6f",
     "asset": "75821080963860",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_kaptur_klusownika": {
     "etap": "zasob",
@@ -2059,7 +2094,8 @@
     ],
     "operacja": "ef19e6c1-c427-461c-b07f-26a6d630bd53",
     "asset": "83318855737050",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_plaszcz_z_mchu": {
     "etap": "zasob",
@@ -2068,7 +2104,8 @@
     "czas": "2026-12-05 04:41",
     "operacja": "6376fa42-f52d-436a-ae50-043c7e2f5cc1",
     "asset": "113572308543146",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_rekawice_z_pajeczyny": {
     "etap": "zasob",
@@ -2077,7 +2114,8 @@
     "czas": "2026-12-05 04:41",
     "operacja": "c6d545bc-cad7-4f80-94df-f04e4c06e907",
     "asset": "88082816682791",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_pas_klusownika": {
     "etap": "zasob",
@@ -2086,7 +2124,8 @@
     "czas": "2026-12-05 04:41",
     "operacja": "75214e7c-50f7-4bce-a3d4-1cee2a0bf183",
     "asset": "88329164041396",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "zwiad_buty_klusownika": {
     "etap": "zasob",
@@ -2095,7 +2134,8 @@
     "czas": "2026-12-05 04:42",
     "operacja": "902fffb5-7f84-4430-929e-b06e3a132b93",
     "asset": "100410781526828",
-    "moderacja": "Approved"
+    "moderacja": "Approved",
+    "use": true
   },
   "kot_rycerz_podworkowy_helm": {
     "etap": "zasob",

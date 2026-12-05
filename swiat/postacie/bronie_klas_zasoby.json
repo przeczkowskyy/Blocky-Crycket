@@ -2522,7 +2522,8 @@
         0,
         0
       ]
-    }
+    },
+    "use": true
   },
   "tarcza_wieko_beczki": {
     "etap": "zasob",
@@ -2545,7 +2546,8 @@
         0,
         0
       ]
-    }
+    },
+    "use": true
   },
   "tarcza_dno_banki": {
     "etap": "zasob",
@@ -2568,7 +2570,8 @@
         0,
         0
       ]
-    }
+    },
+    "use": true
   },
   "tarcza_szalka_wagi": {
     "etap": "zasob",
@@ -2591,7 +2594,8 @@
         0,
         0
       ]
-    }
+    },
+    "use": true
   },
   "tarcza_giermka": {
     "etap": "zasob",
@@ -2614,6 +2618,7 @@
         0,
         0
       ]
-    }
+    },
+    "use": true
   }
 }

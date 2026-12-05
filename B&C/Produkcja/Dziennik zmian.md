@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Pawła (prawo „Use” dla tarcz i zbroi Lasu, podpis w gicie)
+- **Skąd:** Paweł 5.12: „ogarnij to z gitem, masz też permisje”.
+- **Co:** prawo „Use” dla gry nadane 5 tarczom Lasu (`bronie_klas_roblox.py wgraj --tylko …`) i 40 zbrojom gładkim Lasu (`zbroje_gladkie_roblox.py wgraj las_*`) — 45 z 45, bez ponownego wgrywania modeli; rejestry `swiat/postacie/{bronie_klas,zbroje_gladkie}_zasoby.json`. W tym klonie `git config bc.osoba "Paweł"` (panel i `praca.py` podpisują teraz „Paweł” zamiast loginu).
+- **Notatki:** [[Zadania]].
+
 ## 2026-12-05 · Claude Code u Pawła (ikony drzewka wgrane po „tak”)
 - **Skąd:** Paweł 5.12: „tak” na wgranie ikon czekających na zgodę.
 - **Co:** 18 ikon heksów drzewka (HexColossus … HexResurrect) wgranych przez Studio (`tools/asset_wgraj_serie.py`), `assets/manifest.json` → `in_roblox`; `src/shared/SkillTreeIcons.luau` przebudowany (`tools/drzewko_heksy_build.py`, +18 wpisów) i wdrożony do Studio (miejsce zapisane jako wersja 891). Ikony 5 tarcz Lasu były już wgrane wcześniej tego dnia (commit 59f0ff8f).
