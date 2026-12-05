@@ -17,7 +17,7 @@
       "wgrany_sha256": "ee44d6679a0799c98070d5b946e8a0a991e9d2b3688c19a398e7674e8607d205",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-11-27 20:35"
+      "moderacja_sprawdzona": "2026-12-05 03:10"
     },
     "ItemBroomStaff": {
       "nazwa": "Kostur z Miotły",
@@ -36,7 +36,7 @@
       "wgrany_sha256": "7bdeb74c7337e6c50cbbeccc166b77cb8859372a97a60d1e5011b7bda400617e",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-11-27 20:35"
+      "moderacja_sprawdzona": "2026-12-05 03:10"
     },
     "ItemMagicRollingPin": {
       "nazwa": "Wałek Czarodziejski",
@@ -55,7 +55,7 @@
       "wgrany_sha256": "acd5b4d5d938018236dbca95c5a286f89607d2235f0987789ebebdff317d8fcf",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-11-27 20:35"
+      "moderacja_sprawdzona": "2026-12-05 03:10"
     },
     "ItemCandleWand": {
       "nazwa": "Różdżka ze Świeczki",
@@ -74,7 +74,7 @@
       "wgrany_sha256": "f19c3b6ac867d7140aa7ca6077cca379b3d3fca36839ef9022b10218f51e37ae",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-11-27 20:35"
+      "moderacja_sprawdzona": "2026-12-05 03:10"
     },
     "ItemApprenticeStaff": {
       "nazwa": "Kostur Ucznia",
@@ -93,7 +93,7 @@
       "wgrany_sha256": "7496b5fcadd2155882f75a44822931875f79fd3a296fec498226994a9c9df330",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-11-27 20:35"
+      "moderacja_sprawdzona": "2026-12-05 03:10"
     },
     "ItemBranchSlingshot": {
       "nazwa": "Proca z Gałęzi",
@@ -112,26 +112,26 @@
       "wgrany_sha256": "f288db954fe2b18b3dd10fc3a2b56c32021cc44759f1a1c586dbf6e8662cb809",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-11-27 20:35"
+      "moderacja_sprawdzona": "2026-12-05 03:10"
     },
     "ItemHangerBow": {
       "nazwa": "Łuk z Wieszaka",
       "klasa": "zwiadowca",
       "zestaw": false,
       "plik": "assets/processed/ItemHangerBow.png",
-      "sha256": "10f0eb3d8895d03377af9465a34f6605a5bab5603b24ec7d0574355216bebabe",
+      "sha256": "d06a982fc6e6f1d0c89736418a4287bba8345f34cbe587899f82334216a06cb1",
       "wycinek_arkusza": "assets/raw/BronieKlas/ciete/zwiad_b_2.png",
       "model": "zwiad_luk_z_wieszaka",
-      "operacja": "5bcf674b-a884-4038-97a2-e50e1a7b3c80",
-      "operacja_sha256": "10f0eb3d8895d03377af9465a34f6605a5bab5603b24ec7d0574355216bebabe",
-      "wgrano": "2026-11-27 20:35",
-      "decal": "93928975474962",
+      "operacja": "928f421c-e2e0-4102-b7fb-64c70188f736",
+      "operacja_sha256": "d06a982fc6e6f1d0c89736418a4287bba8345f34cbe587899f82334216a06cb1",
+      "wgrano": "2026-12-05 03:09",
+      "decal": "87968695467306",
       "moderacja_decal": "Approved",
-      "obraz": "95890663840529",
-      "wgrany_sha256": "10f0eb3d8895d03377af9465a34f6605a5bab5603b24ec7d0574355216bebabe",
+      "wgrany_sha256": "d06a982fc6e6f1d0c89736418a4287bba8345f34cbe587899f82334216a06cb1",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-11-27 20:35"
+      "moderacja_sprawdzona": "2026-12-05 03:10",
+      "obraz": "107959478597112"
     },
     "ItemButterKnife": {
       "nazwa": "Nóż do Masła",
@@ -150,7 +150,7 @@
       "wgrany_sha256": "2b6493ecc1073690d66230e3cc2901e0479a63eba2110edcfa80d60853b2fa6c",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-11-27 20:35"
+      "moderacja_sprawdzona": "2026-12-05 03:10"
     },
     "ItemPineconeDagger": {
       "nazwa": "Sztylet z Szyszki",
@@ -169,28 +169,28 @@
       "wgrany_sha256": "569639d804b38d95b53462de5aed9f1a12c71f24988f0775065544246ce9458f",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-11-27 20:35"
+      "moderacja_sprawdzona": "2026-12-05 03:10"
     },
     "ItemTrackerBow": {
       "nazwa": "Łuk Tropiciela",
       "klasa": "zwiadowca",
       "zestaw": true,
       "plik": "assets/processed/ItemTrackerBow.png",
-      "sha256": "0ceed8daf5bfb13bb22500d20f2681b41e0c9f992a5c6f8c424d63bcf39a7d5c",
+      "sha256": "e8770d4f2d5c85559f5afebd01f2104f1ca1442fdb5cb1ae18812bd04b726777",
       "wycinek_arkusza": "assets/raw/BronieKlas/ciete/zwiad_b_5.png",
       "model": "zwiad_luk_tropiciela",
-      "operacja": "2c45bbe1-a577-49c1-afb4-78bf344e5a7f",
-      "operacja_sha256": "0ceed8daf5bfb13bb22500d20f2681b41e0c9f992a5c6f8c424d63bcf39a7d5c",
-      "wgrano": "2026-11-27 20:35",
-      "decal": "91622541414356",
+      "operacja": "7576c680-63fe-4460-9b77-693408b9a4a4",
+      "operacja_sha256": "e8770d4f2d5c85559f5afebd01f2104f1ca1442fdb5cb1ae18812bd04b726777",
+      "wgrano": "2026-12-05 03:09",
+      "decal": "122156527323722",
       "moderacja_decal": "Approved",
-      "obraz": "110256058556217",
-      "wgrany_sha256": "0ceed8daf5bfb13bb22500d20f2681b41e0c9f992a5c6f8c424d63bcf39a7d5c",
+      "wgrany_sha256": "e8770d4f2d5c85559f5afebd01f2104f1ca1442fdb5cb1ae18812bd04b726777",
       "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": "2026-11-27 20:35"
+      "moderacja_sprawdzona": "2026-12-05 03:10",
+      "obraz": "132450315994638"
     }
   },
   "opis": "Ikony broni Maga i Zwiadowcy (pula Lv 1–10): obrazy wgrane do Roblox. Rejestr pisze swiat/postacie/ikony_broni.py — nie edytować ręcznie. Nazwy to propozycja, nie kanon.",
-  "zgoda": "Karol 2026-11-27: „Tak, wgraj” (10 ikon broni Maga i Zwiadowcy z Higgsfield)"
+  "zgoda": "Karol 2026-11-27: „Tak, wgraj” (10 ikon broni Maga i Zwiadowcy z Higgsfield); Paweł 2026-12-05: „4 Popraw” (ikony łuków ItemHangerBow i ItemTrackerBow: przezroczyste wnętrze i bez poświaty — nowe wersje)"
 }

@@ -39,7 +39,8 @@ LUAU = os.path.join(TU, "roblox", "IkonyBroni.luau")
 IKONY_DIR = os.path.join(REPO, "assets", "processed")
 WYCINKI = "assets/raw/BronieKlas/ciete"
 POCZEKALNIA = os.path.join(TU, "wynik", "_ikony_broni")
-ZGODA = "Karol 2026-11-27: „Tak, wgraj” (10 ikon broni Maga i Zwiadowcy z Higgsfield)"
+ZGODA = ("Karol 2026-11-27: „Tak, wgraj” (10 ikon broni Maga i Zwiadowcy z Higgsfield); Paweł 2026-12-05: „4 Popraw” "
+         "(ikony łuków ItemHangerBow i ItemTrackerBow: przezroczyste wnętrze i bez poświaty — nowe wersje)")
 
 # klucz (nazwa pliku ikony w assets/processed) -> nazwa (propozycja z puli Lv 1–10), klasa, wycinek z arkusza,
 # id modelu 3D (swiat/postacie/bronie_klas.py), przedmiot zestawu (5. przedmiot slotu)
@@ -263,6 +264,8 @@ def cmd_wgraj(a):
                     print("  %s: operacja %s jeszcze bez numeru zasobu (%s) — powtórz wgraj później"
                           % (klucz, op, stan.get("blad")))
                     continue
+                if e.get("decal") != str(stan["asset"]):
+                    e.pop("obraz", None)  # nowy decal (zmieniony plik) → numer obrazu dopytujemy od nowa
                 e.update({"decal": str(stan["asset"]), "moderacja_decal": stan.get("moderacja") or "?"})
                 zapisz(d)
                 print("  %s: decal %s (%s)" % (klucz, stan["asset"], stan.get("moderacja")))

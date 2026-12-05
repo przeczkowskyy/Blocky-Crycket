@@ -12,8 +12,8 @@ return {
 	ItemCandleWand = "rbxassetid://120086401556569", -- Różdżka ze Świeczki (mag)
 	ItemApprenticeStaff = "rbxassetid://81130849751144", -- Kostur Ucznia (mag, zestaw)
 	ItemBranchSlingshot = "rbxassetid://88443827869989", -- Proca z Gałęzi (zwiadowca)
-	ItemHangerBow = "rbxassetid://95890663840529", -- Łuk z Wieszaka (zwiadowca)
+	ItemHangerBow = "rbxassetid://107959478597112", -- Łuk z Wieszaka (zwiadowca)
 	ItemButterKnife = "rbxassetid://78117130092048", -- Nóż do Masła (zwiadowca)
 	ItemPineconeDagger = "rbxassetid://82943053367365", -- Sztylet z Szyszki (zwiadowca)
-	ItemTrackerBow = "rbxassetid://110256058556217", -- Łuk Tropiciela (zwiadowca, zestaw)
+	ItemTrackerBow = "rbxassetid://132450315994638", -- Łuk Tropiciela (zwiadowca, zestaw)
 }

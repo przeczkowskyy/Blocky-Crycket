@@ -44,10 +44,10 @@ local Items = {
 	mag_rozdzka_ze_swieczki = { name = "Różdżka ze Świeczki", slot = "Weapon", category = "Weapons", icon = "rbxassetid://120086401556569" },
 	mag_kostur_ucznia = { name = "Kostur Ucznia", slot = "Weapon", category = "Weapons", icon = "rbxassetid://81130849751144" },
 	zwiad_proca_z_galezi = { name = "Proca z Gałęzi", slot = "Weapon", category = "Weapons", icon = "rbxassetid://88443827869989" },
-	zwiad_luk_z_wieszaka = { name = "Łuk z Wieszaka", slot = "Weapon", category = "Weapons", icon = "rbxassetid://95890663840529" },
+	zwiad_luk_z_wieszaka = { name = "Łuk z Wieszaka", slot = "Weapon", category = "Weapons", icon = "rbxassetid://107959478597112" },
 	zwiad_noz_do_masla = { name = "Nóż do Masła", slot = "Weapon", category = "Weapons", icon = "rbxassetid://78117130092048" },
 	zwiad_sztylet_z_szyszki = { name = "Sztylet z Szyszki", slot = "Weapon", category = "Weapons", icon = "rbxassetid://82943053367365" },
-	zwiad_luk_tropiciela = { name = "Łuk Tropiciela", slot = "Weapon", category = "Weapons", icon = "rbxassetid://110256058556217" },
+	zwiad_luk_tropiciela = { name = "Łuk Tropiciela", slot = "Weapon", category = "Weapons", icon = "rbxassetid://132450315994638" },
 }
 
 -- Paweł 29.11 („wrzucaj modele oraz ikonki, tylko niech ikonki są 2D, wycięte z referencji, a nie 3D”): nowe przedmioty

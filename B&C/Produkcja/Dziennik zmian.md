@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Pawła (ikony łuków: Łuk z Wieszaka i Łuk Tropiciela poprawione)
+- **Skąd:** polecenie Pawła z 5.12: „4 Popraw” (wcześniej: „łuk z wieszaka albo łuk tropiciela są krzywo wycięte”).
+- **Co:** w ikonie Łuku z Wieszaka trójkąt między ramieniem a cięciwą był wypełniony nieprzezroczystą bielą — teraz jest przezroczysty; z Łuku Tropiciela zniknęła jasnoniebieska poświata (razem z resztkami na krawędzi). Rysunek bez zmian. Kopie sprzed poprawki: `assets/raw/ikony_lukow_0512/` (poza gitem).
+- **Roblox:** nowe obrazy wgrane przez Studio (zgoda Pawła „4 Popraw” zapisana w `swiat/postacie/ikony_broni.json`), oba Approved: Łuk z Wieszaka 107959478597112, Łuk Tropiciela 132450315994638; numery podmienione w `src/shared/Items.luau` (wdrożone do Studio) i `swiat/postacie/bronie_klas_sklep.json`.
+- **Poprawka narzędzia:** `swiat/postacie/ikony_broni.py` przy nowym decalu kasuje stary numer obrazu (wcześniej zostawiał go i nie dopytywał o nowy).
+
 ## 2026-12-05 · Claude Code u Pawła (kuźnia: zbroje gładkie tylko z kuźni, premie setów działają w walce)
 - **Skąd:** polecenie Pawła z 5.12 (8 punktów): „1. b, legendarne wymagają dużo szczęścia a unique jeszcze więcej…”, „3. dorób te premie, żeby faktycznie działały za cały kompletny set… Set (nazwa setu) 1/5, premia za całość”. Decyzje [[Rejestr decyzji]] D-230 i D-231 (podpis Pawła, czekają na Karola); pytanie 166 rozstrzygnięte.
 - **Kuźnia (D-230):** 155 części zbroi gładkich (Bagno, Dżungla, legendy, Unique) w puli kuźni, nie u kowala; Unique w puli każdej krainy. Przedmiot setu wypada tylko przy rzadkości swojego stopnia (`szanse.stopnie_wg_rzadkosci`), Unique włączone: od szczęścia 96, 0,5% (liczby robocze). Lustro Python ↔ Luau (`pula_rzadkosci` / `L.pulaRzadkosci`), 232 przypadki wzorcowe, testy 14/14. Symulacja 20 000 wykuć (wojownik, hełm, Bagno): legenda tylko przy Legendary, Unique tylko przy Unique.
