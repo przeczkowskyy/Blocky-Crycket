@@ -1640,6 +1640,7 @@ Szczegóły: plik `swiat/miasteczko_bazar_gra/zrodla/DaneBazaru.luau` (wiersze z
 Gra: bc
 
 Szczegóły: przycisk otwiera `OknoKowalaClient` (ulepszanie +1…+5 i rozbiórka, D-214 „osobna zakładka”). Zdanie agenta Pawła (D-114): (c) — ulepsza się konkretny przedmiot, więc akcja na przedmiocie jest najkrótszą drogą, a okno kuźni zostaje czyste.
+Stan 5.12: przycisk UPGRADE zastąpiły strzałki FORGE / UPGRADE na skrajach okna kuźni z osobną stroną ulepszania (od 3.12, na prośbę Karola; mnożniki ×2–×16, koło szans) — to osobna strona okna, nie pole w menu kołowym; czeka na Twoje potwierdzenie.
 **Odpowiedź:**
 
 ## 157. Paweł: sety epickie, legendarne i Unique — od czego zacząć?
@@ -1670,6 +1671,7 @@ Szczegóły: sloty w oknie ekwipunku (`src/gui/EquipmentPanel.model.json`), slot
 Gra: bc
 
 Szczegóły: arkusze w `assets/refs/paczka_karol_sety_2026-12-02/`. Zdanie agenta Pawła (D-114): (a) — część setu, której nie widać na kocie, gracz odbiera jako „pustą”; buty i rękawice to dwie z pięciu części setu.
+Stan 5.12: rękawice i buty Maga mają gładkie modele na kocie w 15 zestawach (Las, Bagno, Dżungla, legendy, Unique Arcykot; agent Pawła 4–5.12) i są w puli kuźni — w praktyce wariant (a); wygląd w grze nieoceniony okiem człowieka.
 **Odpowiedź:**
 - Dopisek agenta Karola (2026-12-03): Karol kazał modelować całą paczkę Pawła, więc rękawice i buty Maga powstają jako modele zakładane na kota (roboczo wariant a); jeśli zostanie (b) albo (c), modele zostaną tylko ikonami.
 
