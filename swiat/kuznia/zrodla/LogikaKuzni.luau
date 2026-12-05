@@ -191,6 +191,10 @@ function L.lupSkladnikow(D, gatunek, wynik, los)
 		return nil, 0
 	end
 	local G = D.lup[D.skladnikPoId[sid].ranga]
+	-- Paweł 5.12.2026: losowa liczba sztuk z przedziału min–max (równe szanse); bez przedziału — dawny wzór
+	if type(G.min) == "number" and type(G.max) == "number" and G.max >= G.min then
+		return sid, math.min(G.max, G.min + math.floor(los * (G.max - G.min + 1)))
+	end
 	local ile = G.sztuk + (if los < G.szansaDrugiej then 1 else 0)
 	return sid, ile
 end

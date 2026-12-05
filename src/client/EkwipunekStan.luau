@@ -42,6 +42,9 @@ export type Definicja = {
 	staty: { [string]: number }?,
 	bazaId: string?,
 	egz: any?, -- ten sam egzemplarz co w kuźni i u enchantera (zaklęcie nałożone u maga widać od razu w EQ)
+	-- składnik kuźni z łupu (Stan.zeSkladnikow): stos w zakładce OTHERS, liczba sztuk na kafelku
+	ile: number?,
+	skladnik: boolean?,
 }
 
 local Stan = {}
@@ -91,6 +94,7 @@ local function katalogPoId(): { [string]: any }
 	return katalog :: { [string]: any }
 end
 
+local skladniki: { [string]: Definicja } = {}
 function Stan.definicja(id: string?): Definicja?
 	if id == nil then
 		return nil
@@ -99,7 +103,7 @@ function Stan.definicja(id: string?): Definicja?
 	if i then
 		return i
 	end
-	return zKowala[id] or wykute[id]
+	return zKowala[id] or wykute[id] or skladniki[id]
 end
 
 --[[
@@ -367,6 +371,15 @@ function Stan.rysujDefinicje(icon: ImageLabel, d: Definicja?)
 	elseif p then
 		p.Visible = false
 	end
+	-- liczba sztuk składnika (stos) w prawym dolnym rogu kafelka
+	local ile = icon:FindFirstChild("Ile") :: TextLabel?
+	if d and d.ile then
+		local l = napis(icon, "Ile", "x" .. tostring(d.ile), UDim2.fromScale(0.72, 0.36), UDim2.fromScale(0.26, 0.64), icon.ZIndex + 2)
+		l.TextXAlignment = Enum.TextXAlignment.Right
+		l.Visible = true
+	elseif ile then
+		ile.Visible = false
+	end
 end
 
 -- odkłada przedmiot na stronę plecaka jego kategorii (preferowany numer slotu albo pierwszy wolny)
@@ -493,6 +506,48 @@ function Stan.zKowala(oferta: { any })
 	if zmienione then
 		Stan.zmieniono()
 	end
+end
+
+--[[
+	Paweł 5.12.2026: składniki do wykuwania, które wypadają z potworów, mają być widać w ekwipunku, w zakładce
+	OTHERS. Lista z serwera kuźni (KuzniaSerwer.stan().skladniki: { id, nazwa, ikona, ile }) → jeden kafelek na
+	rodzaj składnika z liczbą sztuk. Składnika nie da się założyć (slot „Skladnik” nie pasuje do żadnego slotu).
+	Zwraca true, gdy coś się zmieniło (wołający robi wtedy Stan.zmieniono()).
+]]
+function Stan.zeSkladnikow(lista: { any }): boolean
+	local zmiana = false
+	local sa: { [string]: boolean } = {}
+	for _, s in ipairs(lista) do
+		if type(s) == "table" and type(s.id) == "string" and type(s.ile) == "number" and s.ile > 0 then
+			local id = "skladnik_" .. s.id
+			sa[id] = true
+			local d = skladniki[id]
+			if not d then
+				skladniki[id] = {
+					name = tostring(s.nazwa or s.id),
+					slot = "Skladnik",
+					category = "Others",
+					icon = if type(s.ikona) == "string" then s.ikona else "",
+					kolor = Color3.fromRGB(120, 170, 110),
+					ile = s.ile,
+					skladnik = true,
+				}
+				Stan.doPlecaka(id)
+				zmiana = true
+			elseif d.ile ~= s.ile then
+				d.ile = s.ile
+				zmiana = true
+			end
+		end
+	end
+	for id in pairs(skladniki) do
+		if not sa[id] then
+			wyjmij(id)
+			skladniki[id] = nil
+			zmiana = true
+		end
+	end
+	return zmiana
 end
 
 return Stan

@@ -163,6 +163,7 @@ end
 ------------------------------------------------------------ kuźnia
 K.ostatniStan = nil :: any
 
+local stanEq: any = nil -- EkwipunekStan, ustawia K.wczytajDoEkwipunku / K.synchronizujEkwipunek
 function K.stan(): any
 	local w = wolaj("Kuznia", "stan")
 	if not w.ok then
@@ -197,6 +198,10 @@ function K.stan(): any
 	local przedmioty = {}
 	for _, e in ipairs(w.egzemplarze or {}) do
 		table.insert(przedmioty, egzemplarzOkna(e))
+	end
+	-- Paweł 5.12.2026: składniki z łupu widać w EQ (zakładka OTHERS) — każdy odczyt stanu kuźni odświeża ich stosy
+	if stanEq and stanEq.zeSkladnikow and stanEq.zeSkladnikow(skladniki) then
+		stanEq.zmieniono()
 	end
 	return { ok = true, katalog = katalog, skladniki = skladniki, przedmioty = przedmioty, rybki = w.rybki, tokeny = w.tokeny,
 		koszty = w.koszty, zalozone = w.zalozone }
@@ -347,6 +352,7 @@ end
 
 -- wczytuje egzemplarze serwera do EQ: każdy w plecaku albo — gdy założony — w swoim slocie
 function K.wczytajDoEkwipunku(Stan: any): boolean
+	stanEq = Stan
 	local st = K.stan()
 	if not st.ok then
 		return false
@@ -482,6 +488,21 @@ function K.synchronizujEkwipunek(Stan: any, napis: ((string) -> ())?)
 		task.defer(sprawdz)
 	end)
 	task.defer(sprawdz) -- pierwsze uzgodnienie: to, co widać w EQ, staje się stanem walki
+	-- łup składników po wygranej walce: serwer kuźni podbija licznik na swoim kontenerze i zapisuje „gracz:gatunek:id+n”
+	stanEq = Stan
+	task.spawn(function()
+		local kuznia = workspace:WaitForChild("Kuznia", 60)
+		if not kuznia then
+			return
+		end
+		kuznia:GetAttributeChangedSignal("LicznikSkladnikow"):Connect(function()
+			task.wait(0.6) -- OstatniLup dochodzi tuż po liczniku
+			local lup = kuznia:GetAttribute("OstatniLup")
+			if type(lup) == "string" and string.sub(lup, 1, #gracz.Name + 1) == gracz.Name .. ":" then
+				K.stan() -- odczyt stanu sam odświeża stosy w EQ
+			end
+		end)
+	end)
 end
 
 return K

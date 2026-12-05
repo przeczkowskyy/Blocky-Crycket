@@ -124,6 +124,9 @@ def lup_skladnikow(D, gatunek, wynik, los):
     if sid is None:
         return None, 0
     G = D["lup"][D["skladnikPoId"][sid]["ranga"]]
+    # Paweł 5.12.2026: losowa liczba sztuk z przedziału min–max (równe szanse); bez przedziału — dawny wzór
+    if _liczba(G.get("min")) and _liczba(G.get("max")) and G["max"] >= G["min"]:
+        return sid, min(G["max"], G["min"] + math.floor(los * (G["max"] - G["min"] + 1)))
     ile = G["sztuk"] + (1 if los < G["szansaDrugiej"] else 0)
     return sid, ile
 

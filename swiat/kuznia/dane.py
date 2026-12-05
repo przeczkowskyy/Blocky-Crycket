@@ -333,6 +333,8 @@ def przypadki(D):
     for g in list(D["gatunki"])[:15]:
         dodaj("lupSkladnikow", g, "wygrana", 0.3)
         dodaj("lupSkladnikow", g, "wygrana", 0.7)
+    dodaj("lupSkladnikow", "lesny_slime", "wygrana", 0.0)      # przedział min–max: oba końce
+    dodaj("lupSkladnikow", "lesny_slime", "wygrana", 0.999)
     dodaj("lupSkladnikow", "lesny_slime", "przegrana", 0.1)
     dodaj("lupSkladnikow", "nieznany", "wygrana", 0.1)
     dodaj("dodajSkladniki", nowe, {las[0]: 2, bag[4]: 3, "zly": 5})

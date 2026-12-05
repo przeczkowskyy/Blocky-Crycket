@@ -9719,7 +9719,87 @@
       "approved_sha256": "54e165427f9e6677607f177c06ea2a5ffe96fcc851f1bad236bb10f823ad1121",
       "roblox_image": "121981956817737",
       "updated_at": "2026-12-05T13:18:27+00:00"
+    },
+    "EnemyNameBannerNormal": {
+      "created_at": "2026-12-05T13:24:30+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "processed",
+      "processed": "assets/processed/EnemyNameBannerNormal.png",
+      "raw": "assets/raw/EnemyNameplates",
+      "notes": "tabliczka potwora: baner nazwy, zwykły (niebieski); arkusz nano_banana_2_1, 1 wariant, ref KeyArt; prompt w assets/raw/EnemyNameplates/prompt.txt",
+      "updated_at": "2026-12-05T13:24:30+00:00"
+    },
+    "EnemyNameBannerRare": {
+      "created_at": "2026-12-05T13:24:56+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "processed",
+      "processed": "assets/processed/EnemyNameBannerRare.png",
+      "raw": "assets/raw/EnemyNameplates",
+      "notes": "tabliczka potwora: baner nazwy, rzadki (zielony z gwiazdką); arkusz nano_banana_2_1, 1 wariant, ref KeyArt; prompt w assets/raw/EnemyNameplates/prompt.txt",
+      "updated_at": "2026-12-05T13:24:56+00:00"
+    },
+    "EnemyNameBannerBoss": {
+      "created_at": "2026-12-05T13:25:24+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "processed",
+      "processed": "assets/processed/EnemyNameBannerBoss.png",
+      "raw": "assets/raw/EnemyNameplates",
+      "notes": "tabliczka potwora: baner nazwy, boss (fioletowy z koroną); arkusz nano_banana_2_1, 1 wariant, ref KeyArt; prompt w assets/raw/EnemyNameplates/prompt.txt",
+      "updated_at": "2026-12-05T13:25:24+00:00"
+    },
+    "EnemyLevelPillNormal": {
+      "created_at": "2026-12-05T13:25:57+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "processed",
+      "processed": "assets/processed/EnemyLevelPillNormal.png",
+      "raw": "assets/raw/EnemyNameplates",
+      "notes": "tabliczka potwora: pastylka poziomu (kremowa); arkusz nano_banana_2_1, 1 wariant, ref KeyArt; prompt w assets/raw/EnemyNameplates/prompt.txt",
+      "updated_at": "2026-12-05T13:25:57+00:00"
+    },
+    "EnemyLevelPillDanger": {
+      "created_at": "2026-12-05T13:26:32+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "processed",
+      "processed": "assets/processed/EnemyLevelPillDanger.png",
+      "raw": "assets/raw/EnemyNameplates",
+      "notes": "tabliczka potwora: pastylka poziomu, groźny (czerwona); arkusz nano_banana_2_1, 1 wariant, ref KeyArt; prompt w assets/raw/EnemyNameplates/prompt.txt",
+      "updated_at": "2026-12-05T13:26:32+00:00"
+    },
+    "EnemyRankPillRare": {
+      "created_at": "2026-12-05T13:27:07+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "processed",
+      "processed": "assets/processed/EnemyRankPillRare.png",
+      "raw": "assets/raw/EnemyNameplates",
+      "notes": "tabliczka potwora: znaczek RARE (żółty z gwiazdką); arkusz nano_banana_2_1, 1 wariant, ref KeyArt; prompt w assets/raw/EnemyNameplates/prompt.txt",
+      "updated_at": "2026-12-05T13:27:07+00:00"
+    },
+    "EnemyRankPillBoss": {
+      "created_at": "2026-12-05T13:27:41+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "processed",
+      "processed": "assets/processed/EnemyRankPillBoss.png",
+      "raw": "assets/raw/EnemyNameplates",
+      "notes": "tabliczka potwora: znaczek BOSS (fioletowy z koroną); arkusz nano_banana_2_1, 1 wariant, ref KeyArt; prompt w assets/raw/EnemyNameplates/prompt.txt",
+      "updated_at": "2026-12-05T13:27:41+00:00"
+    },
+    "EnemyFightSwords": {
+      "created_at": "2026-12-05T13:28:15+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "processed",
+      "processed": "assets/processed/EnemyFightSwords.png",
+      "raw": "assets/raw/EnemyNameplates",
+      "notes": "tabliczka potwora: skrzyżowane miecze (walka trwa); arkusz nano_banana_2_1, 1 wariant, ref KeyArt; prompt w assets/raw/EnemyNameplates/prompt.txt",
+      "updated_at": "2026-12-05T13:28:15+00:00"
     }
   },
-  "updated_at": "2026-12-05T13:18:27+00:00"
+  "updated_at": "2026-12-05T13:28:15+00:00"
 }

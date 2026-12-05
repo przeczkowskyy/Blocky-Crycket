@@ -1807,3 +1807,22 @@ Gra: bc
 
 Szczegóły: skrypt `src/client/DobiciaUniqueClient.client.luau`, próba `swiat/postacie/dobicia_unique_proba_play.py`. Podgląd bez walki w Play: `workspace.DobiciaUnique.Pokaz:Fire("unique_smok", <punkt>)`. Bez dźwięku. Wyglądu nie oceniał człowiek.
 **Odpowiedź:**
+
+## 174. Tokeny krain znikają z łupu — jak wybierać krainę w kuźni?
+- Paweł 5.12: z potworów mają wypadać składniki zamiast tokenów krain (D-235). Dziś wykucie zużywa 1 token i to token wyznacza krainę (D-214).
+- Do wyboru: (a) bez tokenów — kraina = ta, z której jest najwięcej składników we wsadzie; (b) bez tokenów, ale co najmniej połowa wsadu z wybranej krainy; (c) tokeny zostają.
+- Karol: zmiana jest w Twoich plikach — łup w stanie gracza, panel wyniku walki (pokazać składniki zamiast żetonu) i łup kowala, który poznaje wygraną po tokenach.
+- Liczby łupu do potwierdzenia: zwykły 1–3, rzadki 2–4, strażnik 3–6 sztuk.
+Gra: bc
+
+Szczegóły: losowa liczba i składniki w ekwipunku (OTHERS) są zrobione 5.12 — wpis w [[Dziennik zmian]]. Ustawienie `granice.tokenNaWykucie` w `swiat/kuznia/ustawienia.json`. Zdanie agenta (D-114): (b) — prosto dla gracza i bez kucia Dżungli z samych slime'ów.
+**Odpowiedź:**
+
+## 175. Tabliczki potworów: wgrać grafiki i jak je podpiąć?
+- 8 grafik z Higgsfield (baner nazwy zwykły / rzadki / boss, pastylki poziomu i rangi, miecze) czeka w `assets/processed/Enemy*.png`; plansza: `assets/raw/EnemyNameplates/kontrola.jpg` (tylko na komputerze Pawła — `assets/raw` nie jest w repo).
+- Paweł: „tak” na wgranie do Roblox? (albo: popraw — co).
+- Podpięcie: (a) Karol podmienia rysowane ramki w swoim kliencie potworów; (b) agent Pawła robi to w pliku Karola za jego zgodą; (c) osobna nakładka bez zmian w jego pliku (kruche).
+Gra: bc
+
+Szczegóły: tabliczka to `swiat/las_potwory/zrodla/KlientPotworow.client.luau`, BillboardGui 180 × 46 px; napisy zostają natywne. Zdanie agenta: (b) i lekkie powiększenie tabliczki — przy obecnym rozmiarze grafika ma ok. 20 px wysokości.
+**Odpowiedź:**
