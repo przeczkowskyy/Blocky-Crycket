@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Karola (panel z powrotem, przewodnik: plan Starter)
+- **Skąd:** Karol 5.12: „wznawiamy dashboard… naprawiamy naszego agenta w ElevenLabsie”.
+- **Panel:** uruchomiony ponownie z tunelem (nowy adres dla Pawła w pliku dla Karola); chmura wdrożona ze świeżymi danymi.
+- **Przewodnik:** przyczyną milczenia był wyczerpany darmowy plan ElevenLabs (34 min rozmów 2.12). Panel i chmura sprawdzają teraz plan konta (odczyt co 10 min) i przy pustym limicie wracają do trybu bez przewodnika z powodem na ekranie (`panel/bc/przewodnik.py`, `panel/chmura/src/worker.js`). Karol kupił plan Starter ok. 17:00 — 30 tys. kredytów na miesiąc (ok. 75–100 min rozmów, przy 2–3 sesjach w tygodniu starczy na ok. 2 tygodnie); adres rozmowy wydaje się poprawnie. Subkont darmowych nie zakładamy (regulamin usługi, ryzyko blokady).
+- **Pliki:** [[Zadania]] (plan ElevenLabs — zrobione).
+
 ## 2026-12-05 · Claude Code u Pawła (kuźnia cofnięta; ekwipunek: ikony i „xN”; Index: zakładki krain)
 - **Skąd:** Paweł 5.12 — „wróćmy jednak do poprzedniej animacji” (kuźnia); w ekwipunku nie ma ikon przedmiotów, ramki rzadkości nie zasłaniają slotów, po ulepszeniu brak zmian i znacznika jak w ulepszaczu; Index: zakładki krain i ucięta lewa ramka.
 - **Kuźnia:** `src/client/KinoLosowania.luau` wrócił do wersji z b5af55a8 (poprawka „na kowadle” cofnięta, [[Rejestr decyzji|D-236]]).
