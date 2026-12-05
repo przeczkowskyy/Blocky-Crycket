@@ -1821,6 +1821,7 @@ Szczegóły: losowa liczba i składniki w ekwipunku (OTHERS) są zrobione 5.12 �
 ## 175. Tabliczki potworów: wgrać grafiki i jak je podpiąć?
 - 8 grafik z Higgsfield (baner nazwy zwykły / rzadki / boss, pastylki poziomu i rangi, miecze) czeka w `assets/processed/Enemy*.png`; plansza: `assets/raw/EnemyNameplates/kontrola.jpg` (tylko na komputerze Pawła — `assets/raw` nie jest w repo).
 - Paweł: „tak” na wgranie do Roblox? (albo: popraw — co).
+- **Stan 5.12:** wgrane 8 z 8 po „tak” Pawła na czacie z agentem („masz tak na wgranie”); numery w `assets/manifest.json`. Otwarte zostaje tylko podpięcie.
 - Podpięcie: (a) Karol podmienia rysowane ramki w swoim kliencie potworów; (b) agent Pawła robi to w pliku Karola za jego zgodą; (c) osobna nakładka bez zmian w jego pliku (kruche).
 Gra: bc
 
