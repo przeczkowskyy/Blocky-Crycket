@@ -1,5 +1,5 @@
 {
- "czas": "2026-12-05 13:47:44",
+ "czas": "2026-12-05 14:18:57",
  "punkty": {
   "Z1": {
    "ok": true,
@@ -535,17 +535,17 @@
   },
   "Z3b": {
    "ok": true,
-   "opis": "ruch zależny od biegu (największy kąt części, stopnie): smok: części 4, stoi 6, biegnie 15.9, po biegu 6; ninja: części 6, stoi 20.4, biegnie 48, po biegu 20.4",
+   "opis": "ruch zależny od biegu (największy kąt części, stopnie): smok: części 4, stoi 6, biegnie 12.4, po biegu 6; ninja: części 6, stoi 20.4, biegnie 40, po biegu 20.4",
    "dane": {
     "unique_smok": {
      "czesci": 4,
-     "biegnie": 15.9,
+     "biegnie": 12.4,
      "stoi": 6,
      "poBiegu": 6
     },
     "unique_ninja": {
      "czesci": 6,
-     "biegnie": 48,
+     "biegnie": 40,
      "stoi": 20.4,
      "poBiegu": 20.4
     }
@@ -570,9 +570,85 @@
     "skorupyWystaja": 0
    }
   },
-  "Z7": {
+  "Z5": {
    "ok": true,
-   "opis": "okno Index (klasa Warrior): zestawów zbroi gładkich 10, kafelków 50, z ikoną 50, „WARRIOR ITEMS: 111”; klik bagno_muchomor_helm → strój „bagno_muchomor_helm”, na kocie True; klik bagno_flisak_helm → „bagno_flisak_helm”, na kocie True; drugi klik → „”; lista po kliknięciu przewinięta do 538 px",
+   "opis": "walka: aktor gracza w zbroi rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza,unique_smok_zbroja,#w (5 prz., 22 siatek, 6 ruchomych, tęczowych obwódek na zbroi 0, poza zbroją 0), broń None/mlot; fazy ['odtwarzanie', 'wynik'], wynik klienta wygrana, niezgodności 0/0, błędy obsługi 0",
+   "dane": {
+    "aktor": {
+     "zbrojaWalki": "rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza,unique_smok_zbroja,#w",
+     "ruchome": 6,
+     "obwodkiInne": 0,
+     "rodzaj": "mlot",
+     "przedmioty": 5,
+     "obwodkiZbroi": 0,
+     "siatki": 22
+    },
+    "probnik": {
+     "widoczne": 174,
+     "czas": 21.730090100085363,
+     "rasaBryly": 153,
+     "koniecFazy": true,
+     "szukanie": 0.014504800084978342,
+     "grupy": {
+      "BronStartowa_Weapon_Warrior_Kot": {
+       "spaw": [
+        "StaffPivot"
+       ],
+       "bryly": 29
+      }
+     },
+     "stan": {
+      "zwyciezca": "gracz",
+      "faza": "wynik",
+      "zdarzen": 24,
+      "pokonany": "wrog"
+     },
+     "umiejetnosciGracza": [
+      "ciecie"
+     ],
+     "klient": {
+      "many": 0,
+      "bledy": 0,
+      "wynik": "wygrana",
+      "paski": 0
+     },
+     "probek": 84,
+     "fazy": [
+      "odtwarzanie",
+      "wynik"
+     ],
+     "model": "Workspace.LasPasGra.ScenaLokalna.wojownik_lokalny",
+     "kosci": [
+      "HatPivot",
+      "RightUpperArm",
+      "LowerTorso",
+      "UpperTorso",
+      "RightLowerArm",
+      "LeftUpperArm",
+      "LeftLowerArm",
+      "LeftHand",
+      "RightHand",
+      "StaffPivot",
+      "Head",
+      "LeftEar",
+      "RightUpperLeg",
+      "RightLowerLeg",
+      "RightEar",
+      "RightFoot",
+      "LeftUpperLeg",
+      "TailTip",
+      "Tail",
+      "LeftLowerLeg",
+      "LeftFoot"
+     ],
+     "zagrane": "idle:2.00:1.00@19174.97,atak_mlot:0.80:1.00@19176.13,blok:0.80:1.00@19177.33,atak_mlot:0.80:1.00@19178.35,blok:0.80:1.00@19179.54,atak_mlot:0.80:1.00@19180.55,blok:0.80:1.00@19181.94,ciecie:1.00:1.00@19183.34,trafienie:0.67:1.15@19185.24,atak_mlot:0.80:1.00@19185.94,trafienie:0.67:1.15@19187.44,atak_mlot:0.80:1.00@19188.09,trafienie:0.67:1.15@19189.53,atak_mlot:0.80:1.00@19189.95,trafienie:0.67:1.15@19190.54,ciecie:1.00:1.00@19190.89,trafienie:0.67:1.15@19191.37,atak_mlot:0.80:1.00@19191.54,trafienie:0.67:1.15@19191.93,atak_mlot:0.80:1.00@19192.16,trafienie:0.67:0.90@19192.83,ciecie:1.00:1.00@19193.26,wiwat:1.00:1.00@19196.81",
+     "rasa": "Human"
+    }
+   }
+  },
+  "Z7": {
+   "ok": false,
+   "opis": "okno Index (klasa Warrior): zestawów zbroi gładkich 10, kafelków 50, z ikoną 50, „WARRIOR ITEMS: 111”; klik bagno_muchomor_helm → strój „”, na kocie False; klik bagno_flisak_helm → „bagno_flisak_helm”, na kocie True; drugi klik → „”; lista po kliknięciu przewinięta do 638 px",
    "dane": {
     "okno": {
      "klasa": "Warrior",
@@ -582,7 +658,7 @@
      {
       "klik": "bagno_muchomor_helm",
       "przed": {
-       "przewiniecie": 1590,
+       "przewiniecie": 1956,
        "zestawy": 10,
        "cel": true,
        "zIkona": 50,
@@ -592,9 +668,9 @@
        "postep": "WARRIOR ITEMS: 111"
       },
       "po": {
-       "stroj": "bagno_muchomor_helm",
-       "przewiniecie": 538,
-       "naKocie": true
+       "stroj": "",
+       "przewiniecie": 1200,
+       "naKocie": false
       }
      },
      {
@@ -605,13 +681,13 @@
        "cel": true,
        "zIkona": 50,
        "kafle": 50,
-       "stroj": "bagno_muchomor_helm",
-       "naKocie": 1,
+       "stroj": "",
+       "naKocie": 0,
        "postep": "WARRIOR ITEMS: 111"
       },
       "po": {
        "stroj": "bagno_flisak_helm",
-       "przewiniecie": 538,
+       "przewiniecie": 1031,
        "naKocie": true
       }
      },
@@ -629,13 +705,13 @@
       },
       "po": {
        "stroj": "",
-       "przewiniecie": 538,
+       "przewiniecie": 638,
        "naKocie": false
       }
      }
     ],
     "koniec": {
-     "przewiniecie": 538,
+     "przewiniecie": 638,
      "zestawy": 10,
      "cel": false,
      "zIkona": 50,

@@ -1426,3 +1426,11 @@ Gra: bc
 - Tylko na ziemi i ze schowaną bronią; z wyjętą bronią, w skoku i w akcji zostaje zwykły ruch.
 - **Stan:** w grze w Studio od 5.12 (`KotRasySwiatClient`, nadpisanie stawów po Animatorze, bez nowego klipu); próba Play Z8. Pytanie 170 w [[Pytania otwarte]].
 - Uwaga agenta (D-114): **zgadzam się** — wyróżnik widoczny z daleka kosztuje mało i daje powód, by zebrać cały zestaw. Jeśli się przyjmie, podobny znak ruchu warto dać pozostałym dwóm Unique (Smok, Arcykot), żeby Ninja nie był jedynym.
+
+### D-234 Dobicia broniami Unique: efekt przy ciosie kończącym (pilot: Miecz Gromu)
+💡 propozycja · gra / walka, efekty · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („moze tez zroibmy jakas epickie animacje pokonywania przeciwnikow unique broniami”) · zaproponował: Paweł — bez podpisu; zapisał: Claude Code
+Gra: bc
+- Gdy gracz wygrywa walkę bronią Unique, cios kończący dostaje własny, krótki efekt (ok. 1,5 s) na istniejącym ujęciu pokonanego — bez wydłużania walki.
+- Pilot w grze w Studio od 5.12: Miecz Gromu — potrójny piorun z nieba, błysk, fala, iskry, łuki na pokonanym (`DobiciaUniqueClient`, próba Play 4 z 4). Pozostałe dwie bronie (Łuk Nowiu, Kostur Czarnej Dziury) nie zrobione.
+- Walka i efekty broni to pliki Karola; pilot ich nie zmienia (pyta haczyk stanu odtwarzacza). Pytanie 173 w [[Pytania otwarte]].
+- Uwaga agenta (D-114): **zgadzam się z poprawką** — najpierw jedna sztuka i ocena na filmie z gry; seria i dźwięk dopiero potem. Zmienię zdanie o serii, jeśli pilot na telefonie tnie klatki albo zasłania łup i baner zwycięstwa.

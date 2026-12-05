@@ -360,6 +360,13 @@ while os.clock() - t0 < 25 do
 					end
 				end
 			end
+			-- Paweł 5.12: zbroja Unique bez tęczowej obwódki („EfektPryzmat”) także na aktorze walki; broń ją zachowuje
+			w.obwodkiZbroi, w.obwodkiInne = 0, 0
+			for _, p in d:GetDescendants() do
+				if p:IsA("Highlight") and p.Name == "EfektPryzmat" then
+					if sf and p:IsDescendantOf(sf) then w.obwodkiZbroi += 1 else w.obwodkiInne += 1 end
+				end
+			end
 			return H:JSONEncode(w)
 		end
 	end
@@ -507,17 +514,24 @@ def main():
                     z5 = js(Z5.replace("__KLUCZ__", "wojownik"), "Client", 60)
                     w = js(PK.PROBNIK.replace("__KLUCZ__", "wojownik").replace("__PCHAJ__", "true" if pchaj else "false"), "Client", 240)
                     kl = w.get("klient") or {}
-                    ok = (z5.get("przedmioty") == 5 and w.get("koniecFazy") and kl.get("wynik") not in (None, "")
+                    ok = (z5.get("przedmioty") == 5 and z5.get("obwodkiZbroi") == 0 and w.get("koniecFazy") and kl.get("wynik") not in (None, "")
                           and not kl.get("many") and not kl.get("paski") and not kl.get("bledy"))
-                    punkt("Z5", bool(ok), "walka: aktor gracza w zbroi %s (%s prz., %s siatek, %s ruchomych), broń %s/%s; fazy %s, "
+                    punkt("Z5", bool(ok), "walka: aktor gracza w zbroi %s (%s prz., %s siatek, %s ruchomych, tęczowych obwódek na zbroi %s, poza zbroją %s), broń %s/%s; fazy %s, "
                           "wynik klienta %s, niezgodności %s/%s, błędy obsługi %s" % (
-                              z5.get("zbrojaWalki"), z5.get("przedmioty"), z5.get("siatki"), z5.get("ruchome"), z5.get("bron"),
+                              z5.get("zbrojaWalki"), z5.get("przedmioty"), z5.get("siatki"), z5.get("ruchome"), z5.get("obwodkiZbroi"),
+                              z5.get("obwodkiInne"), z5.get("bron"),
                               z5.get("rodzaj"), w.get("fazy"), kl.get("wynik"), kl.get("many"), kl.get("paski"), kl.get("bledy")),
                           {"aktor": z5, "probnik": {k: v for k, v in w.items() if k not in ("katy", "odBroni")}})
             except Exception as e:  # noqa: BLE001
                 punkt("Z5", False, "wyjątek %s" % str(e)[:300])
         if nowe and not a.bez_indeksu:
             try:
+                # po walce panel wyniku zasłania ekran — zamykamy go jak gracz, inaczej kliknięcia w okno Index nie trafiają
+                try:
+                    sp.luau('workspace.TestWalki2.Sygnaly.Sterowanie:Invoke("zamknij") return "ok"')
+                    time.sleep(3)
+                except Exception:  # noqa: BLE001
+                    pass
                 zest_a, zest_b = nowe[1] if len(nowe) > 1 else nowe[0], nowe[0]
                 id_a, id_b = zest_a + "_helm", zest_b + "_helm"
                 okno = js(Z7A, "Client", 60)

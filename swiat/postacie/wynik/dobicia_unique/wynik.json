@@ -1,0 +1,66 @@
+{
+ "czas": "2026-12-05 14:17:11",
+ "punkty": {
+  "D1": {
+   "ok": true,
+   "opis": "podgląd bez walki: odegrane 0→1, najwięcej brył naraz 95, po 3,6 s zostało 0",
+   "dane": {
+    "po": 1,
+    "szczyt": 95,
+    "przed": 0,
+    "zostalo": 0
+   }
+  },
+  "D2": {
+   "ok": true,
+   "opis": "walka z Mieczem Gromu: zwycięzca gracz, dobić 1, broń unique_smok, chwila dobicia tau 9.066028453554168 przy ciosie kończącym 9.05, koniec fazy True, broń aktora ['Bron_unique_smok']",
+   "dane": {
+    "przed": {
+     "bryl": 0,
+     "bron": "unique_smok",
+     "odegrane": 1,
+     "szczyt": 98
+    },
+    "po": {
+     "bryl": 0,
+     "bron": "unique_smok",
+     "odegrane": 2,
+     "szczyt": 98,
+     "tau": 9.066028453554168
+    },
+    "stan": {
+     "faza": "wynik",
+     "tau": 13.082,
+     "tPokonany": 9.432,
+     "zwyciezca": "gracz",
+     "pokonany": "wrog"
+    }
+   }
+  },
+  "D3": {
+   "ok": true,
+   "opis": "walka zwykłą bronią: zwycięzca gracz, dobić 0, koniec fazy True",
+   "dane": {
+    "przed": {
+     "bryl": 0,
+     "bron": "unique_smok",
+     "odegrane": 2,
+     "szczyt": 98,
+     "tau": 9.066028453554168
+    },
+    "po": {
+     "bryl": 0,
+     "bron": "unique_smok",
+     "odegrane": 2,
+     "szczyt": 98,
+     "tau": 9.066028453554168
+    }
+   }
+  },
+  "D4": {
+   "ok": true,
+   "opis": "konsola: 0 linii o DobiciaUnique",
+   "dane": []
+  }
+ }
+}

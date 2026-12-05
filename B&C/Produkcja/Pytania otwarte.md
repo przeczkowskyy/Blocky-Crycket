@@ -1798,3 +1798,12 @@ Gra: bc
 
 Szczegóły: arkusze `assets/refs/przedmioty_rycerz/zestaw_<zestaw>.jpg`; obecne ikony w `swiat/postacie/ikony_pula_wojownika.json`. Zdanie agenta (D-114): (a) — ikona powinna pokazywać to, co gracz dostaje; koszt mały (wycinki już są, 25 wgrań).
 **Odpowiedź:**
+
+## 173. Dobicia broniami Unique — robić dalej?
+- Pilot: wygrana Mieczem Gromu kończy się potrójnym piorunem w przeciwnika (ok. 1,6 s, walka nie trwa dłużej) — D-234.
+- Do wyboru: (a) zostaje i robimy dwa kolejne (Łuk Nowiu, Kostur Czarnej Dziury); (b) zostaje tylko ten; (c) poprawić — napisz, co; (d) zdjąć.
+- Karol: czy dodasz w odtwarzaczu walki licznik dobicia na uchwycie broni (jak `EfektKrytyk`)? Pilot pyta dziś haczyk testowy.
+Gra: bc
+
+Szczegóły: skrypt `src/client/DobiciaUniqueClient.client.luau`, próba `swiat/postacie/dobicia_unique_proba_play.py`. Podgląd bez walki w Play: `workspace.DobiciaUnique.Pokaz:Fire("unique_smok", <punkt>)`. Bez dźwięku. Wyglądu nie oceniał człowiek.
+**Odpowiedź:**
