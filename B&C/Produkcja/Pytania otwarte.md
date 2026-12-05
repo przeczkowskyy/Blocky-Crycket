@@ -1830,4 +1830,4 @@ Szczegóły: losowa liczba i składniki w ekwipunku (OTHERS) są zrobione 5.12 �
 Gra: bc
 
 Szczegóły: tabliczka to `swiat/las_potwory/zrodla/KlientPotworow.client.luau`, BillboardGui 180 × 46 px; napisy zostają natywne. Zdanie agenta: (b) i lekkie powiększenie tabliczki — przy obecnym rozmiarze grafika ma ok. 20 px wysokości.
-**Odpowiedź:**
+**Odpowiedź:** Karol 5.12 na czacie z agentem: „Agent Pawła wstrzymał się z wdrożeniem ramek UI, na przykład na slime, które sam zaproponował. Zgadzam się z jego implementacją, którą wrzucił na GitHuba.” — zgoda na wariant (b): agent Pawła podpina grafiki w `KlientPotworow.client.luau` (plik Karola) i lekko powiększa tabliczkę.

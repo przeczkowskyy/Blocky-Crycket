@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-05 · Claude Code u Karola (tabliczki potworów: zgoda Karola dla agenta Pawła)
+- **Skąd:** Karol 5.12 na czacie: „Zgadzam się z jego implementacją, którą wrzucił na GitHuba” (ramki/tabliczki potworów, np. na slime).
+- **Co:** odpowiedź pod pytaniem 175 w [[Pytania otwarte]] — wariant (b): agent Pawła podpina 8 grafik w `swiat/las_potwory/zrodla/KlientPotworow.client.luau` (plik Karola) i lekko powiększa tabliczkę.
+
 ## 2026-12-05 · Claude Code u Karola (B3: przegląd i poprawki zapisu profilu przed wydaniem)
 - **Skąd:** zlecenie Karola 5.12 — blokada wydania B3, zapis postępu ma działać na prawdziwym serwerze przed prywatną publikacją.
 - **Pięć zgłoszeń z przeglądu 30.11:** wyścig przy wyjściu (powrót na ten sam serwer w trakcie zapisu wyjścia cofał ostatnią sesję) i flaga Strażnika przed Gemami — potwierdzone i naprawione; gra na pustym profilu przy zajętej blokadzie — bez nadpisania zapisu, ale gracz grał na wartościach testowych i tracił sesję — teraz wychodzi z gry z komunikatem; blokada przy wejściu — działała, martwa sesja skrócona z 10 do 5 min; Kowal — bez straty (Rybki i ulepszenie w jednym rekordzie), zakupy zapisują się teraz po ok. 8 s; `InvokeServer` walki bez limitu — potwierdzone, poza zapisem (zadanie).
