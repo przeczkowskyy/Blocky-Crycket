@@ -1892,3 +1892,13 @@ Gra: bc
 
 Szczegóły: raport w panelu `r-20261205-191310-4c91` (scenorys 4 kadrów); notatka [[Scenka maga przy zaklinaniu — projekt (propozycja)]]. Zdanie agenta: (c) — model przedmiotu i kamera już są w `KinoLosowania`, a klip maga to obszar `model:npc_mag` Karola; ok. 2–3 h pracy agenta plus próba w Play.
 **Odpowiedź:** Paweł 5.12 na czacie z agentem: „no to dawaj, popraw animację maga jak najlepiej się da według ustaleń, zachowując kreskówkowy styl”. Agent zrobił to po stronie Pawła bez ruszania plików Karola (kopia maga sterowana kodem zamiast nowego klipu w `npc_mag.py`), więc wybór (a)/(b)/(c) przestał być potrzebny; Karol może jeszcze zdecydować, czy chce własny klip `zaklinanie` w rigu NPC.
+
+## 180. Kamień na Kijku: jak wchodzi do gry?
+- Paweł chce, żeby Wojownik zaczynał tylko z Kamieniem na Kijku (D-240); ikona i model są gotowe, w grę jeszcze nie wpięte.
+- Start: (a) Kamień zastępuje Miecz ze Sztachety w zestawie podstawowym, miecz zostaje bronią Lv 1 do kupienia i wykucia; (b) miecz przesuwa się na Lv 2 i cała drabinka mieczy o szczebel; (c) Kamień tylko wyglądem — podmienia model miecza.
+- Kuźnia: Kamień tylko na start (nie wypada z kuźni) czy też do wykucia?
+- Paweł: „tak” na wgranie ikony `ItemStoneOnStick` do Roblox?
+Gra: bc
+
+Szczegóły: generator katalogu (`swiat/postacie/bronie_klas_sklep.py`) wymaga, żeby poziom, cena i moc broni klasy rosły — dwie bronie Lv 1 tego nie spełniają, więc przy (a) broń startowa musi stać poza drabinką (jak legendy). Zestaw podstawowy to `swiat/kowal_proba/ustawienia.json` → `podstawowe` (plik Karola). Gracze, którzy już mają Miecz ze Sztachety, zachowują go — zestaw podstawowy jest dawany raz. Zdanie agenta (D-114): (a) i Kamień tylko na start — najmniej zmian w balansie, a „zaczynasz z kamieniem, pierwszy miecz wykuwasz sam” daje graczowi pierwszy cel przy kowalu.
+**Odpowiedź:**

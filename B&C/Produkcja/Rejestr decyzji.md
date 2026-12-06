@@ -1484,3 +1484,10 @@ Gra: bc
 - Pliki Karola nietknięte (oryginał kowala, `KlientKowala`, `KlientScenekKuzni` — jego wizualia przy kuźni ukryte, jego stukot wyciszony na czas scenki).
 - Uwaga agenta (D-114): zgadzam się — FORGE to główna pętla gry, więc ta chwila daje więcej niż scenka maga; z tego samego powodu zmęczenie przy seryjnym kuciu jest tu groźniejsze → przycisk „pomiń” albo skrót od drugiego wykucia z rzędu (jedna decyzja dla kuźni i maga).
 - **Stan 5.12 (wieczór):** wdrożone w Studio (`ScenkaKowala`, `KinoLosowania`, `OknoKuzniClient`), próba w Play bez wykuwania na serwerze (Rare i Legendary, bez błędów skryptów), film w raporcie na panelu i wysłany Pawłowi.
+### D-240 Wojownik: broń startowa „Kamień na Kijku” zamiast Miecza ze Sztachety
+💡 propozycja · przedmioty / start gracza · 2026-12-06 · źródło: Paweł na czacie z agentem 6.12 („wojownik powinien na start mieć tylko ten kamień na kijku jako broń”, potem „zrób nową broń dla wojownika na lvl 1”)
+Gra: bc
+- Nowa broń Wojownika Lv 1: szary otoczak przywiązany sznurkiem na krzyż do sękatego kija. Ikona z Higgsfield (`assets/processed/ItemStoneOnStick.png`, czeka na „tak” przed wgraniem) i model gładki z tej ikony (`swiat/postacie/bronie_gladkie_startowe.py`, 3450 trójkątów, chwyt „miecz” z własnym pochyleniem — odstęp od ciała kota +0,11 studa w spoczynku, chodzie i ataku).
+- Do ustalenia przed wpięciem w grę (pytanie 180): czy Kamień zastępuje Miecz ze Sztachety w zestawie podstawowym, co z mieczem i czy Kamień da się wykuć.
+- **Stan 6.12:** zrobione ikona, model i plansza (`swiat/postacie/wynik/bronie_gladkie/kot_rycerz_kamien_na_kijku_plansza.jpg`). Nie wpięte w grę: katalog broni, kowal, kuźnia, przymierzalnia i Index to pliki Karola — czeka na odpowiedź.
+

@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-06 po południu · Claude Code u Pawła (Kamień na Kijku — nowa broń Wojownika Lv 1, propozycja)
+- **Skąd:** Paweł 6.12: „wykonajmy zadania, zrób nową broń dla wojownika na lvl 1” (zadanie z rana: Wojownik na start tylko z kamieniem na kijku).
+- **Co (D-240 💡):** ikona `ItemStoneOnStick` z Higgsfield (nano_banana_2_1, 1 wariant, ref KeyArt i Różdżka z Patyka; obrobiona, w manifeście czeka na „tak”) i model gładki z tej ikony — nowy moduł `swiat/postacie/bronie_gladkie_startowe.py` (kij z sękami, kamień jako bryła obrotowa z profilu superelipsy, sznurek na krzyż, dwie owijki; 3450 trójkątów). Chwyt rodzaju „miecz” wbijał kamień w głowę kota (chód −0,12, atak −0,16), więc broń ma własne pochylenie z przeszukania siatki: odstęp +0,11 studa w spoczynku, chodzie i ataku.
+- **Nie wpięte w grę:** katalog broni, kowal (zestaw podstawowy), kuźnia, przymierzalnia i Index to łańcuch plików Karola, a wpięcie wymaga wyboru (zastąpić Miecz ze Sztachety na starcie? czy Kamień da się wykuć?) — pytanie 180. Modułu nie dopisano jeszcze do `bronie_gladkie._dolacz_krainy`, więc nic w grze się nie zmienia.
+- Pliki: `swiat/postacie/bronie_gladkie_startowe.py`, `swiat/postacie/wynik/bronie_gladkie/kot_rycerz_kamien_na_kijku_*`, `assets/processed/ItemStoneOnStick*.png`, `assets/manifest.json`; notatki: [[Rejestr decyzji]] (D-240), [[Pytania otwarte]] (180), [[Zadania]].
+
 ## 2026-12-06 po południu · Claude Code u Pawła (okienko „E” i ramki rzadkości po uwagach ze zrzutów)
 - **Skąd:** Paweł 6.12, dwa zrzuty z gry: „ramki dalej nie zakrywają całych slotów plus zróbmy, żeby były cieńsze, na razie są strasznie grube” oraz okienko „E · FIGHT”: „żeby E mieściło się w ramce i nie była tak krzywo docięta”.
 - **Okienko podpowiedzi (`src/client/PodpowiedziEClient.client.luau`):** tabliczka i plakietka nazwy to teraz kapsułki z trzech kawałków grafiki (końce w proporcji, środek rozciągany tylko w poziomie) — 9-slice ściskał zaokrąglone końce w pionie i stąd „krzywe docięcie”. Klawisz mniejszy (38 zamiast 46 jednostek) i odsunięty od zaokrąglonego końca, mieści się w obwódce.

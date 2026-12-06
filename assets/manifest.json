@@ -9917,7 +9917,17 @@
       "approved_sha256": "9597f07075b2ca0bba09c41411ed7528124ae4eeb952fe1a7428d7af0959422b",
       "roblox_image": "119055456876620",
       "moderation": "Studio upload_image"
+    },
+    "ItemStoneOnStick": {
+      "created_at": "2026-12-06T12:14:12+00:00",
+      "history": [],
+      "category": "item",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/ItemStoneOnStick.png",
+      "raw": "assets/raw/ItemStoneOnStick",
+      "notes": "Kamień na Kijku — broń startowa Wojownika (Paweł 6.12.2026); nano_banana_2_1, 1 wariant, ref KeyArt + ItemStickWand; job 3f667217; czeka na tak Pawła przed wgraniem",
+      "updated_at": "2026-12-06T12:14:12+00:00"
     }
   },
-  "updated_at": "2026-12-05T14:34:37+00:00"
+  "updated_at": "2026-12-06T12:14:12+00:00"
 }

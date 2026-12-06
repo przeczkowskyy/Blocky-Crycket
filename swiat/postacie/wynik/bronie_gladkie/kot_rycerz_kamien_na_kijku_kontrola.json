@@ -1,0 +1,26 @@
+{
+ "chod": {
+  "odstep": 0.125,
+  "bryla": "Was P0 (Head)",
+  "klatka": 17,
+  "ziemia": 0.778,
+  "klatka_ziemi": 7,
+  "czysto": true
+ },
+ "idle_miecz": {
+  "odstep": 0.106,
+  "bryla": "Prega bok P1 (UpperTorso)",
+  "klatka": 0,
+  "ziemia": 0.11,
+  "klatka_ziemi": 0,
+  "czysto": true
+ },
+ "atak": {
+  "odstep": 0.108,
+  "bryla": "Was P0 (Head)",
+  "klatka": 1,
+  "ziemia": 0.603,
+  "klatka_ziemi": 14,
+  "czysto": true
+ }
+}
