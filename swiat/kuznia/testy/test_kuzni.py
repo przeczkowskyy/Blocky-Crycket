@@ -330,7 +330,7 @@ class TestRegul(unittest.TestCase):
         self.assertGreater(rz.count("common") / len(rz), 0.6)  # L = 4: 85% Common (minus ochrona)
 
     def test_4e_statystyki(self):
-        pid = "rycerz_dzungla_miecz"
+        pid = "dzungla_kij_do_selfie"      # 6.12.2026: dawny rycerz_dzungla_miecz wypadł z puli (propozycja Karola 5.12)
         self.assertNotIn("Strength", D["przedmioty"][pid]["baza"])
         sr = {}
         for r in ("common", "legendary"):

@@ -1934,3 +1934,13 @@ Gra: bc
 Szczegóły: stare modele buduje `swiat/postacie/bronie_klas.py` (Karol, 27.11): 5 broni Maga, 4 Zwiadowcy, 5 mieczy Wojownika. Długość różdżki jest tam celowo krótka („dłuższa wbija się w ziemię w klipie kula_ognia”), więc przy przebudowie trzeba policzyć odstęp w klipach kota (jak przy Kamieniu na Kijku, `bronie_gladkie_startowe.py`). Ikony 2D tych broni już są w grze. Metoda: skill `modele-z-ikon`.
 Rozstrzyga: D-243
 **Odpowiedź:** Paweł 2026-12-06 (na czacie z agentem): „no to przebuduj co trzeba, żeby było dobrze” — wariant (a). 5 broni Maga zrobione tego samego dnia; Zwiadowca i Wojownik po obejrzeniu serii.
+
+## 184. Kuźnia: wdrożyć nowe dane i zamienić dawne przedmioty?
+- Kuźnia w Studio wciąż losuje 54 dawne przedmioty (zdjęte z gry 5.12) — nie mają modelu, więc nie widać ich na kocie.
+- Poprawka jest gotowa w kodzie: nowe dane kuźni (279 przedmiotów) i zamiana dawnych egzemplarzy na odpowiedniki z puli (ta sama klasa i slot; rzadkość, statystyki, zaklęcie i ulepszenia zostają).
+- Po wdrożeniu zapis każdego gracza zmienia się przy następnym wejściu i nie da się tego cofnąć — np. epicki „Kostur z Korzenia” Pawła stanie się epicką „Różdżką ze Świeczki”, „Szata” Lasu — „Szatą z Zasłony”.
+- Do wyboru: (a) wdrożyć teraz; (b) wdrożyć, ale najpierw przejrzeć listę zamian; (c) zostawić stare dane.
+Gra: bc
+
+Szczegóły: zadanie zostawił Karol 5.12 („kuźnia po zdjęciu starych przedmiotów”). Tabela zamian: `swiat/kuznia/zrodla/DaneKuzni.luau`, pole `zamienniki` (liczy ją `DK.zamienniki` z katalogu sklepu). Dawny przedmiot bez odpowiednika wypada z zapisu jak dotąd. Wdrożenie: `python swiat/kuznia/zbuduj.py --skrypty` w trybie Edit. Zdanie agenta (D-114): (a) — dziś gracz wykuwa przedmiot, którego nie widać, a każdy dzień zwłoki dokłada takich egzemplarzy do zapisów; zmieniłbym zdanie, gdyby dawne przedmioty miały wrócić do gry z własnymi modelami.
+**Odpowiedź:**

@@ -446,9 +446,12 @@ def bronie(tylko=None):
     for id_, nazwa, klasa, chwyt, glb, _ekw, zestaw in PW.bronie_do_gry():
         if tylko and id_ not in tylko:
             continue
+        glb_gl = os.path.join(BGL.WYNIK, id_ + ".glb")        # 6.12.2026 (D-243): model gładki z ikony pod tym samym id
+        gladki = id_ in BGL.BRONIE and os.path.isfile(glb_gl)
         wynik.append({"id": id_, "nazwa": nazwa, "klasa": klasa, "chwyt": chwyt, "klucz": None, "zestaw": zestaw,
-                      "glb": glb, "lapa": "prawa", "zaczep": "RightGripAttachment",
-                      "zrodlo": "swiat/postacie/pula_wojownika.py"})
+                      "glb": glb_gl if gladki else glb, "lapa": "prawa", "zaczep": "RightGripAttachment",
+                      "zrodlo": "swiat/postacie/bronie_gladkie_las_reszta.py" if gladki else
+                      "swiat/postacie/pula_wojownika.py"})
     # bronie setów Bagna i Dżungli (3.12.2026): modele z bronie_<kraina>.py, ikona z UI, ten sam kontener
     from swiat.postacie import bronie_setow as BS
     ikony = BS.ikony_roblox()

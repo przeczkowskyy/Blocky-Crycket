@@ -194,6 +194,9 @@ def podstawa():
         "krainy": {k: {"nr": v["nr"], "nazwa": v["nazwa"]} for k, v in krainy.items()},
         "kolejnoscKrain": kolejnosc_krain,
         "skladniki": skladniki,
+        # 6.12.2026 (propozycja Karola z 5.12, zadanie Pawła): dawne id (stopnie D-106, zdjęte z gry 5.12) → przedmiot
+        # puli tej samej klasy i slotu; czystyEgzemplarz podmienia id wykutego egzemplarza zamiast go wyrzucać
+        "zamienniki": {k: v for k, v in sorted(DK.zamienniki(P, DK.katalog_sklepu()).items()) if v in przedmioty},
         "skladnikPoId": {s["id"]: s for s in skladniki},
         "gatunki": {s["gatunek"]: s["id"] for s in skladniki},
         "sloty": list(sloty),

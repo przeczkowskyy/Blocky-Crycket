@@ -307,12 +307,39 @@ guzik.Activated:Connect(function()
 		slot = naLadzie and naLadzie.slot, kolory = koloryKul })
 	L.sound("charge", 0.3, 1.2) -- dźwięk zastępczy, dopóki nie ma animacji maga
 	-- pola bębna: zaklęcia na kaflach swojej rzadkości; wagi taśmy = prawdziwe szanse
-	local pula = {}
+	-- Paweł 6.12 („wyskakuje na bębnie common, a daje animację epickiego spella”): serwer losuje RZADKOŚĆ zaklęcia osobno
+	-- od jego rodzaju (to samo zaklęcie bywa Common i Epic), a taśma rysowała każde zaklęcie na kaflu rzadkości z listy
+	-- okna. Pole taśmy to teraz para zaklęcie + rzadkość na kaflu TEJ rzadkości; wygrane pole ma rzadkość z wyniku.
+	local zakPoId = {}
 	for _, z in ipairs(Dane.Zaklecia) do
-		table.insert(pula, { id = z.id, tekst = z.nazwa, kolor = Dane.RzadkoscPoId[z.rzadkosc].kolor, ikona = Icons[z.ikona],
-			plyta = Icons["LosPlyta" .. z.rzadkosc] })
+		zakPoId[z.id] = z
 	end
-	local pola, wynik = L.polaBebna(pula, w.szanse, w.zaklecie.id, 26)
+	local function poleBebna(z: any, rz: string): any
+		local r = Dane.RzadkoscPoId[rz]
+		return { id = z.id .. "|" .. rz, tekst = z.nazwa, kolor = r.kolor, ikona = Icons[z.ikona], plyta = Icons["LosPlyta" .. rz] }
+	end
+	local pula, wagi = {}, {}
+	for id, szansa in pairs(w.szanse or {}) do
+		local z = zakPoId[id]
+		if z then
+			for rz, udzial in pairs(Dane.SzanseRzadkosciZaklec) do
+				if Dane.RzadkoscPoId[rz] then
+					local p = poleBebna(z, rz)
+					table.insert(pula, p)
+					wagi[p.id] = szansa * udzial
+				end
+			end
+		end
+	end
+	local wygrane = poleBebna(zakPoId[w.zaklecie.id] or w.zaklecie, w.zaklecie.rzadkosc)
+	if wagi[wygrane.id] == nil then
+		table.insert(pula, wygrane)
+		wagi[wygrane.id] = 0
+	end
+	table.sort(pula, function(a, b)
+		return a.id < b.id
+	end)
+	local pola, wynik = L.polaBebna(pula, wagi, wygrane.id, 26)
 	L.beben(scena, BEBEN.image ~= "" and BEBEN or nil, pola, wynik, function()
 		local r = Dane.RzadkoscPoId[w.zaklecie.rzadkosc]
 		local stopien = Dane.StopienRzadkosci[r.id]

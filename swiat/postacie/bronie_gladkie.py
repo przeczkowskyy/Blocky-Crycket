@@ -1166,7 +1166,8 @@ def _dolacz_krainy():
     import importlib
     for nazwa in ("bronie_gladkie_bagno", "bronie_gladkie_dzungla", "bronie_gladkie_dzungla_mag", "bronie_gladkie_proce",
                   "bronie_gladkie_startowe",                  # 6.12.2026: broń startowa Wojownika (D-240)
-                  "bronie_gladkie_las_mag"):                  # 6.12.2026: bronie Lasu Maga gładkie (pytanie 183)
+                  "bronie_gladkie_las_mag",                   # 6.12.2026: bronie Lasu Maga gładkie (pytanie 183)
+                  "bronie_gladkie_las_reszta"):               # 6.12.2026: bronie Lasu Zwiadowcy i Wojownika (D-243)
         try:
             m = importlib.import_module("swiat.postacie." + nazwa)
         except ModuleNotFoundError as e:

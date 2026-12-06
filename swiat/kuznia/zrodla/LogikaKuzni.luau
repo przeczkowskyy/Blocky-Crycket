@@ -84,6 +84,11 @@ local function czystyEgzemplarz(D, e)
 	if type(uid) ~= "string" or #uid < 1 or #uid > 16 then
 		return nil
 	end
+	-- 6.12.2026: egzemplarz dawnego przedmiotu (zdjętego z gry 5.12) zostaje — dostaje id zamiennika z puli (ta sama
+	-- klasa i slot), a rzadkość, wylosowane statystyki, zaklęcie i ulepszenia są jego; bez zamiennika wypada jak dotąd
+	if type(pid) == "string" and D.przedmioty[pid] == nil and type(D.zamienniki) == "table" then
+		pid = D.zamienniki[pid]
+	end
 	if type(pid) ~= "string" or D.przedmioty[pid] == nil then
 		return nil
 	end

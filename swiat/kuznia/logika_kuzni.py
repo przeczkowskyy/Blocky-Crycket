@@ -45,6 +45,8 @@ def _czysty_egzemplarz(D, e):
     uid, pid, r, k = e.get("uid"), e.get("id"), e.get("rzadkosc"), e.get("kraina")
     if not isinstance(uid, str) or len(uid) < 1 or len(uid) > 16:
         return None
+    if isinstance(pid, str) and pid not in D["przedmioty"] and isinstance(D.get("zamienniki"), dict):
+        pid = D["zamienniki"].get(pid)          # 6.12.2026: dawne id → zamiennik z puli (lustro LogikaKuzni.luau)
     if not isinstance(pid, str) or pid not in D["przedmioty"]:
         return None
     if not isinstance(r, str) or r not in D["rzadkosci"]["kolejnosc"]:

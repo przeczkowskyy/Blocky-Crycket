@@ -23,7 +23,7 @@ Metoda wypracowana 3.12.2026 przy 24 broniach Bagna i Dżungli, 6 legendach, 3 U
 ## Metoda (Blender, kodem)
 Wzorzec: `swiat/postacie/bronie_gladkie.py`. Najpierw przeczytaj sekcję „JAK DODAĆ NOWĄ BROŃ” na górze, potem `bronie_gladkie_blender.py`.
 - **Szablony rodzin:** `miecz()` (miecz, szabla, maczeta, szpada), `luk()`, `kostur()` (kostur, wędka, berło), proca, tarcza (`bronie_gladkie_tarcze.py`). Przy nowej sztuce ustawiasz tylko parametry i ozdoby z ikony.
-- **Moduły serii:** `bronie_gladkie_bagno.py`, `_dzungla.py`, `_dzungla_mag.py`, `_legendy.py`, `_unique.py`, `_tarcze.py`, `_proce.py` (obie proce Zwiadowcy: gumka i koszyczek), `_startowe.py` (Kamień na Kijku), `_las_mag.py` (5 broni Lasu Maga, części wpisane ręcznie z ikony — wzór na szybką sztukę bez analizy ikony). Wpisy trzymaj we własnym module i nie przerabiaj wspólnych funkcji. Jeśli musisz, rób to zgodnie wstecz.
+- **Moduły serii:** `bronie_gladkie_bagno.py`, `_dzungla.py`, `_dzungla_mag.py`, `_legendy.py`, `_unique.py`, `_tarcze.py`, `_proce.py` (obie proce Zwiadowcy: gumka i koszyczek), `_startowe.py` (Kamień na Kijku), `_las_reszta.py` (9 broni Lasu Zwiadowcy i Wojownika; uwaga: ciało kota jest po stronie +X broni, więc szerokie części — klinga tasaka, hak, wygięcie szabli — dawaj po −X), `_las_mag.py` (5 broni Lasu Maga, części wpisane ręcznie z ikony — wzór na szybką sztukę bez analizy ikony). Wpisy trzymaj we własnym module i nie przerabiaj wspólnych funkcji. Jeśli musisz, rób to zgodnie wstecz.
 - **Kształt z ikony:**
   - sylwetkę płaskich części (ostrza, łęczyska, płyty) bierz z konturu maski ikony;
   - linię środkową i grubość odczytuj wiersz po wierszu;

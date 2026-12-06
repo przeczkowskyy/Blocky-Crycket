@@ -153,6 +153,15 @@ local function zaladuj(gracz)
 	if not ok then
 		return nil
 	end
+	-- 6.12.2026: dawne id w zapisie → zamienniki z puli (L.czyste); wpis w konsoli serwera, jak u kowala
+	if type(v) == "table" and type(v.egzemplarze) == "table" and type(D.zamienniki) == "table" then
+		for _, e in v.egzemplarze do
+			local stare = type(e) == "table" and e.id
+			if type(stare) == "string" and D.przedmioty[stare] == nil and D.zamienniki[stare] ~= nil then
+				print(P .. gracz.Name .. ": dawny przedmiot " .. stare .. " -> " .. tostring(D.zamienniki[stare]))
+			end
+		end
+	end
 	st = { dane = L.czyste(D, v), zajety = false, kolejka = {}, modNapis = nil }
 	stany[gracz] = st
 	return st
