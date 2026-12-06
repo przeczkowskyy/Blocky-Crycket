@@ -1,0 +1,21 @@
+{
+ "id": "r-20261206-190540-702e",
+ "tytul": "Nocna regresja 6.12: 5 z 26 czystych, 17 prób przestarzałych, 3 prawdziwe usterki",
+ "opis_md": "**Nocna regresja całej gry w Play (6.12, 0:22–1:36, 26 prób).** Zapis graczy nietknięty, wszystkie próby przez znacznik próby.\n\n**Czyste: 5 z 26.** NPC, przelot chmurami, poprawki walki, niebo, jajka biomów. Dźwięk czysty poza punktem „nie dotyczy” (trening).\n\n**17 prób jest przestarzałych.** Gra w tych miejscach działa, tylko próba nie zna zmian z ostatniego tygodnia: blokady Teleportu dla nowego gracza, scenki klucza przy bramach krain, angielskich napisów, przelotu przy pierwszym wejściu do Lasu, braku treningu, przedmiotów zdjętych 5.12, okien Pawła (kuźnia przy kowalu, sklep z wozu) i nowego ekranu walki. Odświeżenie prób jest zadaniem agenta Karola. Bez tego regresja nie może być bramką przed wydaniem.\n\n**Prawdziwe usterki:**\n- bronie z wadliwą maską świecenia: błędy w konsoli i ryzyko szarych broni; **naprawił już agent Pawła 6.12 po południu**;\n- kupiony pas nie zostaje na kocie, po ponownym wejściu strój jest bez miecza i pasa; zadanie dla agenta Karola;\n- baner „FIGHT!” na telefonie za mały.\n\n**Do sprawdzenia:** druga walka z poznanym gatunkiem raz bez pominięcia; blok Wojownika bronią zamiast tarczą; podpis „HUMAN WARRIOR” nad kotem w walce; pusty slot broni na pasku u Wojownika (miecze puli bez ikony; sprawdzić po wstawieniu gładkich mieczy Pawła).\n\n**Potwierdzone w Play:** karta zwycięstwa ze składnikiem z potwora zamiast żetonu (zrzut 1), zapis wraca po ponownym wejściu, panel admina, brama z kłódką, kupno i wyklucie jajek trzech krain.\n\nZrzuty: karta zwycięstwa, walka w Lesie, miasteczko z nowym niebem.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-06T19:05:40+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Pierwsza wersja — lista blokad wydania.md",
+   "etykieta": "Lista blokad wydania"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}
