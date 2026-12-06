@@ -1,0 +1,50 @@
+{
+ "idle": {
+  "odstep": 0.39,
+  "bryla": "Futro biodra (LowerTorso)",
+  "klatka": 0,
+  "ziemia": 0.754,
+  "klatka_ziemi": 30,
+  "czysto": true
+ },
+ "chod": {
+  "odstep": 0.337,
+  "bryla": "Futro biodra (LowerTorso)",
+  "klatka": 5,
+  "ziemia": 0.746,
+  "klatka_ziemi": 18,
+  "czysto": true
+ },
+ "atak": {
+  "odstep": 0.088,
+  "bryla": "Kepka mala (Head)",
+  "klatka": 9,
+  "ziemia": 0.559,
+  "klatka_ziemi": 13,
+  "czysto": true
+ },
+ "kula_ognia": {
+  "odstep": 0.059,
+  "bryla": "Kepka mala (Head)",
+  "klatka": 26,
+  "ziemia": 0.04,
+  "klatka_ziemi": 34,
+  "czysto": true
+ },
+ "lodowy_pocisk": {
+  "odstep": 0.19,
+  "bryla": "Kepka mala (Head)",
+  "klatka": 24,
+  "ziemia": 0.135,
+  "klatka_ziemi": 28,
+  "czysto": true
+ },
+ "bariera": {
+  "odstep": 0.285,
+  "bryla": "Was P1 (Head)",
+  "klatka": 4,
+  "ziemia": 0.756,
+  "klatka_ziemi": 0,
+  "czysto": true
+ }
+}

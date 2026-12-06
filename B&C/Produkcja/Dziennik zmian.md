@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-06 wieczór · Claude Code u Pawła (5 broni Lasu Maga gładkich z ikon — D-243)
+- **Decyzja Pawła** po pytaniu 183: „no to przebuduj co trzeba, żeby było dobrze” → D-243 (✅ Paweł, czeka na Karola): stare modele broni Lasu z klocków zastępują gładkie z ikon, pod tymi samymi id.
+- **Zrobione:** nowy moduł `swiat/postacie/bronie_gladkie_las_mag.py` (dołączony w `bronie_gladkie._dolacz_krainy`) — Różdżka z Patyka, Różdżka ze Świeczki, Wałek Czarodziejski, Kostur z Miotły, Kostur Ucznia; 1,3–3,9 tys. trójkątów, jedna siatka z teksturą-paletą. Plansze: `swiat/postacie/wynik/bronie_gladkie/mag_*_plansza.jpg`.
+- **Kontrola w klipach Kota-Maga** (spoczynek, chód, atak, kula ognia, lodowy pocisk, bariera): odstęp od ciała od +0,05, ziemia od +0,02. Pierwsza próba różdżki z czubkiem 1,99 nad chwytem wbijała się w ziemię (−0,47 w kuli ognia), stąd granica ok. 1,47 — różdżki mają 1,9 studa (stare 1,5–1,7), kostury 2,9, wałek 2,5.
+- **W grze:** `bronie_klas_roblox.py wgraj --nowa-wersja` i `wstaw` dla 5 id (nowe zasoby w `bronie_klas_zasoby.json`, stare w historii „poprzednie”). Chwyt rodzajowy bez zmian, więc dane kowala, kuźni i przymierzalni nietknięte. W Play kot Pawła trzyma nową różdżkę (siatka 1,91 studa z teksturą) — zrzutu nie ma, okno Studio było zasłonięte.
+- **Dla Karola:** to Twoje modele z `bronie_klas.py` (plik bez zmian; `bronie_klas_roblox.bronie()` bierze GLB gładki, gdy jest — jak przy Procy z Gałęzi). Zostają 4 bronie Zwiadowcy i 5 mieczy Wojownika.
+- Notatki: [[Rejestr decyzji]] (D-243), [[Pytania otwarte]] (183), [[Zadania]].
+
 ## 2026-12-06 wieczór · Claude Code u Pawła (wykuta broń i tarcza widoczne na kocie; naprawa szarych tekstur starych broni)
 - **Zgłoszenie Pawła:** „nie widzę tarczy, którą wykułem, na kocie”. Przyczyna: serwer kuźni wpisywał do atrybutu wyglądu `StrojKuzni_<klasa>` tylko części zbroi, a kot w świecie i w walce brał broń i tarczę wyłącznie z wyglądu od kowala (`StrojProba_<klasa>`). Wykutej broni też nie było widać.
 - **Poprawka:** `swiat/kuznia/zrodla/SerwerKuzni.server.luau` (`publikujSety`) dopisuje do `StrojKuzni_<klasa>` założoną wykutą broń i tarczę klasy gracza; `src/client/KotRasySwiatClient.client.luau` szuka broni i tarczy najpierw w `StrojKuzni_`, potem w `StrojProba_` (przymiarka admina dalej zastępuje wszystko), ikona w slocie „1” też; walka: nowa funkcja `Ubieranie.strojWidoczny` (`swiat/stroje_proba/zrodla/Ubieranie.luau`), której używa `U.dlaAktora` i `swiat/test_walki2/zrodla/Aktorzy.luau` (okno przymierzalni dalej czyta `strojGracza`). Zasada jak w statystykach: egzemplarz z kuźni zastępuje przedmiot kowala w swoim slocie.

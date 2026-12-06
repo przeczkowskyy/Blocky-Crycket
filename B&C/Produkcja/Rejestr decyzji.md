@@ -1505,3 +1505,10 @@ Gra: bc
 - **Jak jest dziś:** kuźnia losuje wartość (baza × mnożnik rzadkości 1 / 1,25 / 1,5 / 2 × rzut 0,85–1,15), ale bazy są małymi liczbami (broń Lv 1: 1, Lv 10: 3, Lv 18: 6, Lv 28: 9), więc po zaokrągleniu w Lesie rzut prawie nigdy nie zmienia wyniku, a broń z Lv 28 jest tylko 9 razy mocniejsza od startowej. Rodzaj statystyk jest stały dla przedmiotu; losowa jest tylko jedna dodatkowa od Epic.
 - **Propozycja agenta (do rozmowy, pytanie 182):** większa skala liczb (np. ×10), szerszy rzut, stromsza krzywa po poziomie i ewentualnie losowany rodzaj drugiej statystyki. To zmiana balansu walki — po stronie Karola (kuźnia, wzór postaci, potwory).
 
+### D-243 Stare bronie Lasu przebudowane na gładkie z ikon
+✅ zatwierdzona · modele / bronie · 2026-12-06 · źródło: Paweł na czacie z agentem 6.12 (o wykutej Różdżce z Patyka: „broń jest malutka i szara, bez tekstury”, po pytaniu 183: „no to przebuduj co trzeba, żeby było dobrze”) · zdecydował: Paweł 2026-12-06
+Gra: bc
+- **Ustalone przez Pawła (6.12, czeka na potwierdzenie Karola):** stare modele broni Lasu z klocków (`swiat/postacie/bronie_klas.py`, miecze z `pula_wojownika.py`) zastępują modele gładkie z ikon UI, pod tymi samymi id — katalog, kuźnia i zapisy graczy bez zmian.
+- **Zrobione 6.12:** 5 broni Maga (`swiat/postacie/bronie_gladkie_las_mag.py`), w grze. Kostury ok. 2,9 studa, wałek 2,5, różdżki 1,9 (stare 1,5–1,7).
+- **Granica długości różdżek:** czubek najwyżej ok. 1,47 studa nad chwytem — dłuższa wbija się w ziemię w kuli ognia i lodowym pocisku (policzone z siatki w klipach Kota-Maga). Większa różdżka wymagałaby zmiany chwytu albo klipów — osobna decyzja.
+- **Zostaje:** 4 bronie Zwiadowcy (dwa łuki, nóż, sztylet) i 5 mieczy Wojownika — po obejrzeniu serii Maga przez Pawła.

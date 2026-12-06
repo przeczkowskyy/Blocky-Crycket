@@ -1,20 +1,46 @@
 {
   "mag_rozdzka_z_patyka": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/mag_rozdzka_z_patyka.glb",
-    "sha256": "869ff0fedc376085b59029aa2864adfb7c281e5f4f57cdce8fca76304a21370d",
-    "czas": "2026-11-27 21:00",
-    "operacja": "e793914b-bcb0-485b-90a6-457722c33a1e",
-    "asset": "89589227420285",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/mag_rozdzka_z_patyka.glb",
+    "sha256": "01508407f498a3e4926981858820c9b44284a0b1e7f6ee288ffb0ec0e18753ce",
+    "czas": "2026-12-06 14:47",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/mag_rozdzka_z_patyka.glb",
+        "sha256": "869ff0fedc376085b59029aa2864adfb7c281e5f4f57cdce8fca76304a21370d",
+        "czas": "2026-11-27 21:00",
+        "operacja": "e793914b-bcb0-485b-90a6-457722c33a1e",
+        "asset": "89589227420285",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/mag_rozdzka_z_patyka",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.04,
+            -0.5085,
+            0.0085
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "2aa430ed-27c0-456f-8c93-2dc21272a9b0",
+    "asset": "80333417626059",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/mag_rozdzka_z_patyka",
     "zaczep": {
       "nazwa": "RightGripAttachment",
       "pos": [
-        0.04,
-        -0.5085,
-        0.0085
+        0.0175,
+        -0.4685,
+        0.0
       ],
       "rot": [
         0,
@@ -25,31 +51,57 @@
   },
   "mag_kostur_z_miotly": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/mag_kostur_z_miotly.glb",
-    "sha256": "bde0c702fba9ddee34e175d8c2c707d036fd160a444f3b3e1e439b4aa1471e8c",
-    "czas": "2026-11-27 21:10",
-    "nieudane": [
+    "plik": "swiat/postacie/wynik/bronie_gladkie/mag_kostur_z_miotly.glb",
+    "sha256": "786882113b2d209d37820bcba22e5cad3a96906424299c7fea2e454a6c6ba7a0",
+    "czas": "2026-12-06 14:47",
+    "poprzednie": [
       {
-        "operacja": "cf9be5ce-90c2-47ef-8706-7d28279b55a2",
-        "blad": {
-          "code": "Unknown",
-          "message": "Unknown Error",
-          "details": []
-        },
-        "czas": "2026-11-27 21:08"
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/mag_kostur_z_miotly.glb",
+        "sha256": "bde0c702fba9ddee34e175d8c2c707d036fd160a444f3b3e1e439b4aa1471e8c",
+        "czas": "2026-11-27 21:10",
+        "nieudane": [
+          {
+            "operacja": "cf9be5ce-90c2-47ef-8706-7d28279b55a2",
+            "blad": {
+              "code": "Unknown",
+              "message": "Unknown Error",
+              "details": []
+            },
+            "czas": "2026-11-27 21:08"
+          }
+        ],
+        "operacja": "3d416b62-eb32-43a2-ae1b-35a802209943",
+        "asset": "103461172403422",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/mag_kostur_z_miotly",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.0185,
+            -0.8855,
+            -0.031
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
       }
     ],
-    "operacja": "3d416b62-eb32-43a2-ae1b-35a802209943",
-    "asset": "103461172403422",
+    "operacja": "953e890e-e3fa-4b80-9030-ed8f4f3df798",
+    "asset": "80414235743097",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/mag_kostur_z_miotly",
     "zaczep": {
       "nazwa": "RightGripAttachment",
       "pos": [
-        0.0185,
-        -0.8855,
-        -0.031
+        0.006,
+        -0.463,
+        0.0
       ],
       "rot": [
         0,
@@ -62,19 +114,45 @@
   "zgoda": "Karol 2026-11-14: modele i materiały do gry B&C bez pytania, póki gra jest w testach",
   "mag_walek_czarodziejski": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/mag_walek_czarodziejski.glb",
-    "sha256": "d1fc81eec4abcabb2638654a6dbd2ea86b77c71175188b29e74714e742f204b8",
-    "czas": "2026-11-27 21:08",
-    "operacja": "09be47bb-f4f7-469d-93dc-bf4ab9f846a9",
-    "asset": "131901584276334",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/mag_walek_czarodziejski.glb",
+    "sha256": "6989ea41c7f626ba54ea4ffdc855a8df5b1649dccbeb49412697484d0a248fa9",
+    "czas": "2026-12-06 14:48",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/mag_walek_czarodziejski.glb",
+        "sha256": "d1fc81eec4abcabb2638654a6dbd2ea86b77c71175188b29e74714e742f204b8",
+        "czas": "2026-11-27 21:08",
+        "operacja": "09be47bb-f4f7-469d-93dc-bf4ab9f846a9",
+        "asset": "131901584276334",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/mag_walek_czarodziejski",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.004,
+            -0.7825,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "6e574983-e11a-408c-9aaf-f0236ade2988",
+    "asset": "86949402023836",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/mag_walek_czarodziejski",
     "zaczep": {
       "nazwa": "RightGripAttachment",
       "pos": [
-        0.004,
-        -0.7825,
+        0.0,
+        -0.8375,
         0.0
       ],
       "rot": [
@@ -86,20 +164,46 @@
   },
   "mag_rozdzka_ze_swieczki": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/mag_rozdzka_ze_swieczki.glb",
-    "sha256": "f570a1e9a67d05fb6fe03a5d4f25fd7425039b735f1ddbf9158af9c72d3f2e96",
-    "czas": "2026-11-27 21:08",
-    "operacja": "64390471-6118-409d-a7cf-14c246287123",
-    "asset": "92862588806991",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/mag_rozdzka_ze_swieczki.glb",
+    "sha256": "bf812fa7e3468d15cf78a76e6f3836f04ee7f87356e94978775168b64fd6da7b",
+    "czas": "2026-12-06 14:48",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/mag_rozdzka_ze_swieczki.glb",
+        "sha256": "f570a1e9a67d05fb6fe03a5d4f25fd7425039b735f1ddbf9158af9c72d3f2e96",
+        "czas": "2026-11-27 21:08",
+        "operacja": "64390471-6118-409d-a7cf-14c246287123",
+        "asset": "92862588806991",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/mag_rozdzka_ze_swieczki",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.0095,
+            -0.517,
+            -0.003
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "4e6493d0-571d-485d-8153-8897cb5c55e6",
+    "asset": "78975129726644",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/mag_rozdzka_ze_swieczki",
     "zaczep": {
       "nazwa": "RightGripAttachment",
       "pos": [
-        0.0095,
-        -0.517,
-        -0.003
+        0.0,
+        -0.45,
+        0.0215
       ],
       "rot": [
         0,
@@ -110,19 +214,45 @@
   },
   "mag_kostur_ucznia": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/mag_kostur_ucznia.glb",
-    "sha256": "d01631becce43f0e17f933c790491f8d39f99cf95a9cd3373f754b7c714157c9",
-    "czas": "2026-11-27 21:08",
-    "operacja": "85377ab6-b003-4116-a09c-d66ad7b2e7a4",
-    "asset": "107189194128307",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/mag_kostur_ucznia.glb",
+    "sha256": "33d7a4ae1806a9d132bc39eff29203b88257b8a4e1609b6241f720f9f9555523",
+    "czas": "2026-12-06 14:48",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/mag_kostur_ucznia.glb",
+        "sha256": "d01631becce43f0e17f933c790491f8d39f99cf95a9cd3373f754b7c714157c9",
+        "czas": "2026-11-27 21:08",
+        "operacja": "85377ab6-b003-4116-a09c-d66ad7b2e7a4",
+        "asset": "107189194128307",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/mag_kostur_ucznia",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.006,
+            -0.826,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "cacd27a3-783e-4be6-a348-b3238f5b98bb",
+    "asset": "72886905741254",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/mag_kostur_ucznia",
     "zaczep": {
       "nazwa": "RightGripAttachment",
       "pos": [
-        0.006,
-        -0.826,
+        -0.076,
+        -0.4025,
         0.0
       ],
       "rot": [
@@ -359,7 +489,7 @@
     "glosy": {
       "Y180": 1
     },
-    "sprawdzono": "2026-12-06 13:58"
+    "sprawdzono": "2026-12-06 14:48"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",

@@ -1932,4 +1932,5 @@ Szczegóły: wzór w `swiat/kuznia/zrodla/LogikaKuzni.luau` (`rzutStatystyk`): b
 Gra: bc
 
 Szczegóły: stare modele buduje `swiat/postacie/bronie_klas.py` (Karol, 27.11): 5 broni Maga, 4 Zwiadowcy, 5 mieczy Wojownika. Długość różdżki jest tam celowo krótka („dłuższa wbija się w ziemię w klipie kula_ognia”), więc przy przebudowie trzeba policzyć odstęp w klipach kota (jak przy Kamieniu na Kijku, `bronie_gladkie_startowe.py`). Ikony 2D tych broni już są w grze. Metoda: skill `modele-z-ikon`.
-**Odpowiedź:**
+Rozstrzyga: D-243
+**Odpowiedź:** Paweł 2026-12-06 (na czacie z agentem): „no to przebuduj co trzeba, żeby było dobrze” — wariant (a). 5 broni Maga zrobione tego samego dnia; Zwiadowca i Wojownik po obejrzeniu serii.
