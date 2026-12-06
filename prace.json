@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-06T16:27:18+01:00",
+ "aktualizacja": "2026-12-06T19:21:30+01:00",
  "prace": [
   {
    "id": "bronie-lasu-gladkie-2",
@@ -10,8 +10,8 @@
    "stan": "w_toku",
    "etap": "modele gotowe, wgranie czeka na tryb Edit",
    "start": "2026-12-06T15:17:30+01:00",
-   "koniec_szacowany": "2026-12-06T19:27:18+01:00",
-   "aktualizacja": "2026-12-06T16:27:18+01:00",
+   "koniec_szacowany": "2026-12-06T22:21:30+01:00",
+   "aktualizacja": "2026-12-06T19:21:30+01:00",
    "obszary": [
     "model:zwiad_luk_z_wieszaka",
     "model:zwiad_luk_tropiciela",
