@@ -6,12 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2026-12-06 · Claude Code u Pawła (tabliczki potworów z grafik, dwa nowe zadania)
+## 2026-12-06 · Claude Code u Pawła (tabliczki potworów i okienka podpowiedzi z grafik, dwa nowe zadania)
 - **Skąd:** Paweł 6.12: „plakietki przy przeciwnikach nie są wgrane”; zgoda Karola z 5.12 na wariant (b) pytania 175 (agent Pawła podpina grafiki w jego pliku).
 - **Co:** `swiat/las_potwory/zrodla/KlientPotworow.client.luau` (plik Karola, za jego zgodą) — tabliczka nad potworem ma tło z 8 grafik wgranych 5.12: baner nazwy zwykły / rzadki (gwiazdka) / boss (korona), pastylka LV kremowa albo czerwona (groźny), znaczek RARE / BOSS, miecze w walce. Napisy natywne jak dotąd; tabliczka 190 px (baner 150 × 44, u bossa 150 × 61). Logika (zasięgi, nazwa zwykłych tylko z bliska, czerwienienie LV) bez zmian.
 - **Wdrożenie:** sam skrypt klienta w `Workspace/LasPasGra`, `BagnoPasGra` i `DzunglaPasGra` (kopie były identyczne z repo — sprawdzone sumą), punkty historii przed i po. Próba w Play: Shroomling, Thorn Wolf, Grove Guardian (BOSS) — grafiki widać, bez błędów skryptu.
+- **Okienka podpowiedzi E (Paweł: „podpowiedzi wgraj i je trochę zmniejsz, kiedyś robiliśmy już arkusz z podpowiedziami”):** `src/client/PodpowiedziEClient.client.luau` — wracają grafiki z arkusza `PodpowiedzE` (tabliczka, plakietka nazwy, klawisz, przycisk dotyku; wgrane do Roblox już 28.11, więc bez nowego wgrywania), zamiast rysowanych ramek, które Paweł wybrał 28.11. Okienko ok. 15% mniejsze: mnożnik 0,53 (było 0,62), na dotyk 0,74 (było 0,82; tabliczka nadal ok. 44 px). Wdrożone w Studio; w Play okienko buduje się z trzema grafikami (159 × 51 px przy klawiaturze), ale zrzut ekranu Studio nie łapie okienek „zawsze na wierzchu”, więc wygląd oceniony na makiecie.
 - **Zadania od Pawła:** tarcza wykuta w kuźni niewidoczna na kocie; Wojownik na start tylko z kamieniem na kijku jako bronią.
-- Pliki: `swiat/las_potwory/zrodla/KlientPotworow.client.luau`; notatki: [[Pytania otwarte]] (175), [[Zadania]].
+- Pliki: `swiat/las_potwory/zrodla/KlientPotworow.client.luau`, `src/client/PodpowiedziEClient.client.luau`; notatki: [[Pytania otwarte]] (175), [[Zadania]].
 
 ## 2026-12-05 wieczorem · Claude Code u Pawła (scenka kowala przy wykuwaniu)
 - **Skąd:** Paweł 5.12: „tak jak ulepszaliśmy animację maga, ulepszmy animację kowala”.

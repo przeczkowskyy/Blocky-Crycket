@@ -23,9 +23,12 @@ local ZLOTO = Color3.fromRGB(255, 204, 64)
 local DREWNO = Color3.fromRGB(96, 62, 44)
 
 -- po wgraniu grafik: rbxassetid tabliczki, plakietki nazwy, klawisza i przycisku dotyku (puste = rysowane ramki)
--- Paweł 28.11 (po próbie z grafikami): zostają RYSOWANE ramki. Grafiki są wgrane — żeby wrócić do nich, wpisać ID:
---   tabliczka 119604360960100, plakietka 124580803192008, klawisz 134291625316207, dotyk 93237524470876
-local OBRAZY = { tabliczka = "", plakietka = "", klawisz = "", dotyk = "" }
+-- Paweł 28.11 (po próbie z grafikami): zostały rysowane ramki. Paweł 6.12: „podpowiedzi wgraj i je trochę zmniejsz” —
+-- wracają grafiki z arkusza PodpowiedzE (wgrane 28.11).
+local OBRAZY = {
+	tabliczka = "rbxassetid://119604360960100", plakietka = "rbxassetid://124580803192008",
+	klawisz = "rbxassetid://134291625316207", dotyk = "rbxassetid://93237524470876",
+}
 -- wycinek nieprzezroczystej części obrazu 512 × 512 (offset, rozmiar) i środek 9-slice względem wycinka
 type Ciecie = { off: Vector2, roz: Vector2, srodek: Rect?, skala: number? }
 local CIECIE: { [string]: Ciecie } = {
@@ -42,7 +45,8 @@ local NAZWY_KLAWISZY: { [Enum.KeyCode]: string } = {
 
 -- Paweł 29.11: okienka były za duże („połowę modelu NPC zasłania”) — wszystkie wymiary w pikselach mnoży K.
 -- Na dotyk większe (przegląd 30.11.2026: tabliczka miała ok. 37 px wysokości, zalecane minimum to ok. 44 px).
-local K_ZWYKLE, K_DOTYK = 0.62, 0.82
+-- Paweł 6.12: „trochę zmniejsz” — ok. 15% mniej (było 0,62 / 0,82); na dotyk tabliczka dalej ok. 44 px.
+local K_ZWYKLE, K_DOTYK = 0.53, 0.74
 local K = K_ZWYKLE
 local function px(n: number): number
 	return math.floor(n * K + 0.5)
