@@ -254,8 +254,62 @@ end)
 if not okGrafiki then
 	Grafiki = {}
 end
--- okno ikony w grafice ramki (tools/kuznia_assets.py → layout.json; to samo co OknaLosowania.RAMKA_WNETRZE)
-local RAMKA_WNETRZE = { 0.1602, 0.2051, 0.8398, 0.8555 }
+-- Geometria grafiki ramki 512 × 512 (pomiar 6.12.2026, wszystkie pięć rzadkości): korpus ramki x 14–497, y 33–511
+-- (nad korpus wystaje tylko klejnot), wnętrze (okno ikony) x 75–438, y 98–446, klejnot w pasie y 0–140.
+local RAMKA = { lewo = 14, prawo = 497, gora = 33, dol = 511, wx0 = 75, wx1 = 438, wy0 = 98, wy1 = 446, pas = 140 }
+-- Paweł 6.12 (zrzut): „ramki dalej nie zakrywają całych slotów… zróbmy, żeby były cieńsze, na razie są strasznie
+-- grube”. Ramka jest teraz 9-slice: narożniki z ozdobami w skali CIENKOSC, boki rozciągane — KORPUS ramki (bez
+-- klejnotu) leży dokładnie na slocie z małym zapasem, więc brzeg slotu nie wystaje z żadnej strony, a obwódka ma
+-- ok. 65% dawnej grubości. Klejnot z górnego pasa byłby rozciągnięty, więc górny pas przykrywa gładki pasek ramki,
+-- a klejnot jest osobnym obrazkiem w tej samej skali.
+local CIENKOSC = 0.65
+-- narożnik (px grafiki) i zakres x klejnotu: Epic ma dłuższe zawijasy w rogach, Legendary skrzydła przy klejnocie
+local RAMKA_CIECIE: { [string]: { rog: number, kx0: number, kx1: number } } = {
+	Common = { rog = 140, kx0 = 206, kx1 = 306 }, Rare = { rog = 140, kx0 = 206, kx1 = 306 },
+	Epic = { rog = 156, kx0 = 206, kx1 = 306 }, Legendary = { rog = 140, kx0 = 145, kx1 = 367 },
+	Unique = { rog = 140, kx0 = 206, kx1 = 306 },
+}
+
+-- układa ramkę i ikonę w slocie według jego bieżącego rozmiaru w pikselach (woła też zmiana rozmiaru slotu)
+local function ulozRamke(slot: GuiObject, rm: ImageLabel, icon: ImageLabel)
+	local sw, sh = slot.AbsoluteSize.X, slot.AbsoluteSize.Y
+	if sw < 4 or sh < 4 then
+		return
+	end
+	local c = RAMKA_CIECIE[rm:GetAttribute("Rzadkosc") :: string] or RAMKA_CIECIE.Common
+	-- zapas wokół slotu: plecak 2% (sam przycisk), sloty założonego ekwipunku 11% (tło okna ma tam szerszą drewnianą
+	-- obwódkę niż przycisk — Paweł 2.12: „ramka ma zasłaniać naszą normalną w całości”); atrybut slotu nadpisuje
+	local K = slot:GetAttribute("RamkaKrawedz")
+	if type(K) ~= "number" then
+		K = if string.match(slot.Name, "^Slot_") then 1.22 else 1.04
+	end
+	local zx, zy = (K - 1) / 2 * sw, (K - 1) / 2 * sh
+	local R = RAMKA
+	local u = CIENKOSC * math.min(sw + 2 * zx, sh + 2 * zy) / (R.prawo - R.lewo) -- px ekranu na px grafiki w narożniku
+	local x0, x1 = -zx - R.lewo * u, sw + zx + (512 - R.prawo) * u
+	local y0, y1 = -zy - R.gora * u, sh + zy + (512 - R.dol) * u
+	rm.AnchorPoint = Vector2.zero
+	rm.Position = UDim2.fromScale(x0 / sw, y0 / sh)
+	rm.Size = UDim2.fromScale((x1 - x0) / sw, (y1 - y0) / sh)
+	rm.SliceCenter = Rect.new(c.rog, R.pas, 512 - c.rog, 512 - R.pas)
+	rm.SliceScale = u
+	local W, H = x1 - x0, y1 - y0
+	local pasek = rm:FindFirstChild("Pasek") :: ImageLabel
+	pasek.ImageRectOffset, pasek.ImageRectSize = Vector2.new(c.rog, 0), Vector2.new(4, R.pas)
+	pasek.Position = UDim2.fromScale((c.rog * u - 0.5) / W, 0)
+	pasek.Size = UDim2.fromScale(1 - (2 * c.rog * u - 1) / W, R.pas * u / H)
+	local klejnot = rm:FindFirstChild("Klejnot") :: ImageLabel
+	klejnot.ImageRectOffset, klejnot.ImageRectSize = Vector2.new(c.kx0, 0), Vector2.new(c.kx1 - c.kx0, R.pas)
+	klejnot.Position = UDim2.fromScale(0.5 + ((c.kx0 + c.kx1) / 2 - 256) * u / W, 0)
+	klejnot.Size = UDim2.fromScale((c.kx1 - c.kx0) * u / W, R.pas * u / H)
+	-- ikona w oknie ramki (z marginesem), w ułamkach slotu
+	local m = 0.03 * math.min(sw, sh)
+	local ix0, ix1 = x0 + R.wx0 * u + m, x1 - (512 - R.wx1) * u - m
+	local iy0, iy1 = y0 + R.wy0 * u + m, y1 - (512 - R.wy1) * u - m
+	icon.AnchorPoint = Vector2.zero
+	icon.Position = UDim2.fromScale(ix0 / sw, iy0 / sh)
+	icon.Size = UDim2.fromScale((ix1 - ix0) / sw, (iy1 - iy0) / sh)
+end
 
 local function ramkaIZaklecie(icon: ImageLabel, d: Definicja?)
 	local slot = icon.Parent
@@ -275,40 +329,53 @@ local function ramkaIZaklecie(icon: ImageLabel, d: Definicja?)
 			local r = Instance.new("ImageLabel")
 			r.Name = "RamkaRzadkosci"
 			r.BackgroundTransparency = 1
-			r.ScaleType = Enum.ScaleType.Stretch
-			r.AnchorPoint = Vector2.new(0.5, 0.5)
+			r.ScaleType = Enum.ScaleType.Slice
 			r.Active = false
+			for _, nazwa in { "Pasek", "Klejnot" } do
+				local k = Instance.new("ImageLabel")
+				k.Name = nazwa
+				k.BackgroundTransparency, k.BorderSizePixel = 1, 0
+				k.ScaleType = Enum.ScaleType.Stretch
+				k.AnchorPoint = if nazwa == "Klejnot" then Vector2.new(0.5, 0) else Vector2.zero
+				k.Active = false
+				k.Parent = r
+			end
+			-- okno ekwipunku przygasza ramkę przy przeciąganiu (ImageTransparency) — pasek i klejnot idą za nią
+			r:GetPropertyChangedSignal("ImageTransparency"):Connect(function()
+				for _, k in r:GetChildren() do
+					if k:IsA("ImageLabel") then
+						k.ImageTransparency = r.ImageTransparency
+					end
+				end
+			end)
 			r.Parent = slot
 			ramka = r
+			-- rozmiar slotu zmienia się z oknem (telefon, obrót) — narożniki ramki są w pikselach, więc układamy od nowa
+			slot:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+				local ik = slot:FindFirstChild(icon.Name)
+				if r.Visible and ik and ik:IsA("ImageLabel") then
+					ulozRamke(slot, r, ik)
+				end
+			end)
 		end
 		local rm = ramka :: ImageLabel
-		-- Paweł 2.12 (zrzut): ramka ma zakryć CAŁY slot razem z jego obwódką — wcześniej obejmowała tylko ikonę i spod
-		-- spodu wystawał brzeg slotu. Ramka = slot × KRAWEDZ, a ikona przenosi się w okno ramki (zapamiętane położenie
-		-- bazowe wraca, gdy w slocie leży przedmiot bez rzadkości).
-		-- sloty założonego ekwipunku mają w tle okna szerszą drewnianą obwódkę niż sam przycisk (Paweł 2.12, zrzut:
-		-- „ramka ma zasłaniać naszą normalną w całości”) — tam ramka 1,3 slotu; plecak 1,06; atrybut slotu nadpisuje
-		local KRAWEDZ = slot:GetAttribute("RamkaKrawedz")
-		if type(KRAWEDZ) ~= "number" then
-			-- Paweł 5.12 (zrzut): w plecaku przy 1,06 spod zaokrąglonych rogów ramki wystawał niebieski brzeg slotu — 1,13
-			KRAWEDZ = if string.match(slot.Name, "^Slot_") then 1.3 else 1.13
-		end
 		if icon:GetAttribute("BazowaPozycja") == nil then
 			icon:SetAttribute("BazowaPozycja", icon.Position)
 			icon:SetAttribute("BazowyRozmiar", icon.Size)
 			icon:SetAttribute("BazowaKotwica", icon.AnchorPoint)
 		end
-		local lewo = 0.5 - KRAWEDZ / 2
-		local W = RAMKA_WNETRZE
-		local MARGINES = 0.03
-		rm.Size = UDim2.fromScale(KRAWEDZ, KRAWEDZ)
-		rm.Position = UDim2.fromScale(0.5, 0.5)
+		rm:SetAttribute("Rzadkosc", (d :: Definicja).rzadkosc)
 		rm.Image = obraz
 		rm.ZIndex = z0
 		rm.Visible = true
-		icon.AnchorPoint = Vector2.zero
-		icon.Position = UDim2.fromScale(lewo + KRAWEDZ * W[1] + MARGINES, lewo + KRAWEDZ * W[2] + MARGINES)
-		icon.Size = UDim2.fromScale(KRAWEDZ * (W[3] - W[1]) - 2 * MARGINES, KRAWEDZ * (W[4] - W[2]) - 2 * MARGINES)
+		for _, k in rm:GetChildren() do
+			if k:IsA("ImageLabel") then
+				k.Image = obraz
+				k.ZIndex = z0
+			end
+		end
 		icon.ZIndex = z0 + 1
+		ulozRamke(slot, rm, icon)
 	else
 		if ramka then
 			ramka.Visible = false

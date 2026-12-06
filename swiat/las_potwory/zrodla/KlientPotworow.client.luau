@@ -686,6 +686,7 @@ local function dodajTabliczke(w)
 	bb.Parent = w.model
 	w.etykieta, w.nazwaEt, w.miecze, w.czerwona, w.rangaTabliczki = etykieta, nazwaEt, miecze, nil, r
 	w.baner, w.pastylkaLv, w.obrysLv = baner, pastylka, obrysLv
+	w.tabliczka = bb
 	odswiezTabliczke(w)
 	odlegloscTabliczki(w)
 end
@@ -986,8 +987,27 @@ local function punktPodpowiedzi(id: string): Vector3?
 	return nadGlowa
 end
 
+-- Paweł 6.12: okienko „E · Fight” stoi nad głową potwora, w miejscu jego tabliczki, i ma już nazwę i poziom — na czas
+-- podpowiedzi tabliczka tego jednego potwora jest schowana (napisy nie nakładają się na siebie)
+local schowanaTabliczka: BillboardGui? = nil
+local function schowajTabliczke(id: string?)
+	local w = id and widoki[id]
+	local bb = w and w.tabliczka
+	if bb == schowanaTabliczka then
+		return
+	end
+	if schowanaTabliczka and schowanaTabliczka.Parent then
+		schowanaTabliczka.Enabled = true
+	end
+	schowanaTabliczka = bb
+	if bb then
+		bb.Enabled = false
+	end
+end
+
 local function odswiezPodpowiedz()
 	kandydat = if walkaTrwa() then nil else wybierzKandydata()
+	schowajTabliczke(if kandydat and folderStanu:FindFirstChild(kandydat) then kandydat else nil)
 	local cfg = kandydat and folderStanu:FindFirstChild(kandydat)
 	if not cfg then
 		kandydat = nil

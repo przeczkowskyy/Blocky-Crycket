@@ -8,7 +8,7 @@
 -- silnikowe; dotyk i mysz obsługuje przycisk na tabliczce (InputHoldBegin / InputHoldEnd).
 -- Wygląd: kremowa tabliczka z ciemną obwódką, żółty klawisz z literą, nazwa obiektu na ciemnej plakietce nad akcją.
 -- Grafiki z Higgsfield (zestaw PodpowiedzE, wgrane 28.11 za zgodą Pawła) — tabela OBRAZY; gdy pole jest puste,
--- element rysuje się ramką. Tabliczka i plakietka są 9-slice (zaokrąglone końce się nie rozciągają).
+-- element rysuje się ramką. Tabliczka i plakietka to kapsułki z trzech kawałków (końce się nie rozciągają).
 -- Wyłączenie: atrybut gracza PodpowiedziWlasne = false przywraca bazowe okienka Robloxa.
 local Players = game:GetService("Players")
 local PPS = game:GetService("ProximityPromptService")
@@ -29,11 +29,14 @@ local OBRAZY = {
 	tabliczka = "rbxassetid://119604360960100", plakietka = "rbxassetid://124580803192008",
 	klawisz = "rbxassetid://134291625316207", dotyk = "rbxassetid://93237524470876",
 }
--- wycinek nieprzezroczystej części obrazu 512 × 512 (offset, rozmiar) i środek 9-slice względem wycinka
-type Ciecie = { off: Vector2, roz: Vector2, srodek: Rect?, skala: number? }
+-- wycinek nieprzezroczystej części obrazu 512 × 512 (offset, rozmiar). Tabliczka i plakietka to kapsułki: `koniec`
+-- = szerokość zaokrąglonego końca w pikselach wycinka. Paweł 6.12: tabliczka była „krzywo docięta” — 9-slice ściskał
+-- końce w pionie (łuk końca zajmuje całą wysokość grafiki), więc kapsułka jest teraz składana z trzech kawałków:
+-- lewy i prawy koniec w proporcji grafiki, środek rozciągany tylko w poziomie.
+type Ciecie = { off: Vector2, roz: Vector2, koniec: number? }
 local CIECIE: { [string]: Ciecie } = {
-	tabliczka = { off = Vector2.new(8, 162), roz = Vector2.new(497, 188), srodek = Rect.new(100, 30, 397, 158), skala = 0.32 },
-	plakietka = { off = Vector2.new(7, 167), roz = Vector2.new(498, 178), srodek = Rect.new(90, 30, 408, 148), skala = 0.17 },
+	tabliczka = { off = Vector2.new(10, 164), roz = Vector2.new(492, 184), koniec = 112 },
+	plakietka = { off = Vector2.new(10, 170), roz = Vector2.new(492, 172), koniec = 104 },
 	klawisz = { off = Vector2.new(8, 11), roz = Vector2.new(495, 490) },
 	dotyk = { off = Vector2.new(8, 18), roz = Vector2.new(495, 476) },
 }
@@ -79,18 +82,37 @@ local function napis(rodzic: Instance, tekst: string, kolor: Color3, obrysTekstu
 	l.Parent = rodzic
 	return l
 end
-local function tlo(rodzic: Instance, klucz: string, kolor: Color3, promien: number): GuiObject
+local function kawalek(rodzic: Instance, obraz: string, off: Vector2, roz: Vector2): ImageLabel
+	local i = Instance.new("ImageLabel")
+	i.BackgroundTransparency, i.BorderSizePixel, i.Image, i.ScaleType = 1, 0, obraz, Enum.ScaleType.Stretch
+	i.ImageRectOffset, i.ImageRectSize = off, roz
+	i.Parent = rodzic
+	return i
+end
+-- wys = wysokość elementu w pikselach (kapsułka liczy z niej szerokość końców)
+local function tlo(rodzic: Instance, klucz: string, kolor: Color3, promien: number, wys: number?): GuiObject
 	local obraz = OBRAZY[klucz] or ""
 	if obraz ~= "" then
+		local c = CIECIE[klucz]
+		if c and c.koniec and wys then
+			local pole = Instance.new("Frame")
+			pole.BackgroundTransparency, pole.Size = 1, UDim2.fromScale(1, 1)
+			local k = math.floor(c.koniec * wys / c.roz.Y + 0.5) -- szerokość końca na ekranie (proporcja grafiki)
+			local lewy = kawalek(pole, obraz, c.off, Vector2.new(c.koniec, c.roz.Y))
+			lewy.Size = UDim2.new(0, k, 1, 0)
+			local prawy = kawalek(pole, obraz, c.off + Vector2.new(c.roz.X - c.koniec, 0), Vector2.new(c.koniec, c.roz.Y))
+			prawy.AnchorPoint, prawy.Position, prawy.Size = Vector2.new(1, 0), UDim2.fromScale(1, 0), UDim2.new(0, k, 1, 0)
+			-- środek zachodzi o 1 px na końce (bez szczeliny przy ułamkowych pikselach)
+			local srodek = kawalek(pole, obraz, c.off + Vector2.new(c.koniec, 0), Vector2.new(c.roz.X - 2 * c.koniec, c.roz.Y))
+			srodek.Position, srodek.Size = UDim2.fromOffset(k - 1, 0), UDim2.new(1, -2 * k + 2, 1, 0)
+			pole.Parent = rodzic
+			return pole
+		end
 		local i = Instance.new("ImageLabel")
 		i.BackgroundTransparency, i.Image, i.ScaleType = 1, obraz, Enum.ScaleType.Stretch
 		i.Size = UDim2.fromScale(1, 1)
-		local c = CIECIE[klucz]
 		if c then
 			i.ImageRectOffset, i.ImageRectSize = c.off, c.roz
-			if c.srodek then
-				i.ScaleType, i.SliceCenter, i.SliceScale = Enum.ScaleType.Slice, c.srodek, c.skala or 1
-			end
 		end
 		i.Parent = rodzic
 		return i
@@ -127,9 +149,9 @@ local function zbuduj(prompt: ProximityPrompt, wejscie: Enum.ProximityPromptInpu
 		plak.BackgroundTransparency = 1
 		plak.AnchorPoint, plak.Position, plak.Size = Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0), UDim2.new(0.74, 0, 0, px(30))
 		plak.Parent = gui
-		tlo(plak, "plakietka", DREWNO, 0.5)
+		tlo(plak, "plakietka", DREWNO, 0.5, px(30))
 		local l = napis(plak, prompt.ObjectText, KREM, 0)
-		l.AnchorPoint, l.Position, l.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.88, 0.62)
+		l.AnchorPoint, l.Position, l.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.8, 0.56)
 	end
 
 	-- tabliczka akcji: klawisz po lewej, napis po prawej; cała jest przyciskiem (dotyk i mysz)
@@ -138,10 +160,11 @@ local function zbuduj(prompt: ProximityPrompt, wejscie: Enum.ProximityPromptInpu
 	tab.Text, tab.BackgroundTransparency, tab.AutoButtonColor = "", 1, false
 	tab.AnchorPoint, tab.Position, tab.Size = Vector2.new(0.5, 1), UDim2.fromScale(0.5, 1), UDim2.new(1, -px(8), 0, px(60))
 	tab.Parent = gui
-	tlo(tab, "tabliczka", KREM, 0.32)
+	tlo(tab, "tabliczka", KREM, 0.32, px(60))
 	local klawisz = Instance.new("Frame")
 	klawisz.BackgroundTransparency = 1
-	klawisz.AnchorPoint, klawisz.Position, klawisz.Size = Vector2.new(0, 0.5), UDim2.new(0, px(8), 0.5, 0), UDim2.fromOffset(px(46), px(46))
+	-- Paweł 6.12: klawisz ma się mieścić w ramce — mniejszy i odsunięty od zaokrąglonego końca tabliczki
+	klawisz.AnchorPoint, klawisz.Position, klawisz.Size = Vector2.new(0, 0.5), UDim2.new(0, px(17), 0.5, 0), UDim2.fromOffset(px(38), px(38))
 	klawisz.Parent = tab
 	if wejscie == Enum.ProximityPromptInputType.Touch then
 		tlo(klawisz, "dotyk", Color3.fromRGB(64, 196, 204), 0.5)
@@ -160,7 +183,7 @@ local function zbuduj(prompt: ProximityPrompt, wejscie: Enum.ProximityPromptInpu
 		l.AnchorPoint, l.Position, l.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.66, 0.66)
 	end
 	local akcja = napis(tab, if prompt.ActionText ~= "" then prompt.ActionText else "Interact", TUSZ, 0)
-	akcja.AnchorPoint, akcja.Position, akcja.Size = Vector2.new(0, 0.5), UDim2.new(0, px(64), 0.5, 0), UDim2.new(1, -px(78), 0.56, 0)
+	akcja.AnchorPoint, akcja.Position, akcja.Size = Vector2.new(0, 0.5), UDim2.new(0, px(64), 0.5, 0), UDim2.new(1, -px(88), 0.5, 0)
 	akcja.TextXAlignment = Enum.TextXAlignment.Left
 	local limit = Instance.new("UITextSizeConstraint")
 	limit.MaxTextSize, limit.MinTextSize = px(28), 8
@@ -171,7 +194,7 @@ local function zbuduj(prompt: ProximityPrompt, wejscie: Enum.ProximityPromptInpu
 	if prompt.HoldDuration > 0 then
 		local tor = Instance.new("Frame")
 		tor.BackgroundColor3, tor.BorderSizePixel = Color3.fromRGB(214, 190, 150), 0
-		tor.AnchorPoint, tor.Position, tor.Size = Vector2.new(0, 1), UDim2.new(0, px(64), 1, -px(7)), UDim2.new(1, -px(80), 0, math.max(3, px(6)))
+		tor.AnchorPoint, tor.Position, tor.Size = Vector2.new(0, 1), UDim2.new(0, px(64), 1, -px(10)), UDim2.new(1, -px(90), 0, math.max(3, px(5)))
 		rog(tor, 0.5)
 		tor.Parent = tab
 		local p = Instance.new("Frame")
