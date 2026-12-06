@@ -1,0 +1,24 @@
+{
+ "id": "r-20261206-145112-4ac5",
+ "tytul": "Bronie Lasu Maga: 5 gladkich modeli z ikon zamiast starych (D-243)",
+ "opis_md": "Paweł 6.12 o wykutej Różdżce z Patyka: „malutka i szara, bez tekstury”, potem „przebuduj co trzeba, żeby było dobrze” (D-243, czeka na Karola).\n\n- Pięć broni Lasu Maga ma nowe gładkie modele z ikon, pod tymi samymi id: Różdżka z Patyka, Różdżka ze Świeczki, Wałek Czarodziejski, Kostur z Miotły, Kostur Ucznia.\n- Różdżki mają 1,9 studa (stare 1,5–1,7). Dłuższe wbijają się w ziemię w kuli ognia — policzone w klipach Kota-Maga.\n- Szarość starych modeli (14 broni) to był błąd materiału; naprawiony osobno.\n- Zostają 4 bronie Zwiadowcy i 5 mieczy Wojownika — po ocenie tej serii.\n\nDo obejrzenia w grze: wyjąć broń klawiszem 1 i stoczyć walkę.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-06T14:51:12+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/BronieKlas",
+   "etykieta": "BronieKlas"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/bronie_gladkie_las_mag.py",
+   "etykieta": "bronie_gladkie_las_mag.py"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
