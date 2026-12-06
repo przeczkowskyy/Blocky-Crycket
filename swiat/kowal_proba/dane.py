@@ -132,7 +132,9 @@ def _wpis(G, staty, pid, nazwa, slot, klasa, u, sklep):
             "koszt": {"zloto": zl, "materialy": mat},
             "cena": sklep["cena"], "poziom": sklep["poziom"], "stopien": sklep["stopien"],
             "nrStopnia": sklep["nr_stopnia"], "rzadkosc": rzadkosc_okna(pid, sklep.get("rzadkosc")),
-            **({"pula": sklep["pula"]} if sklep.get("pula") else {})}
+            **({"pula": sklep["pula"]} if sklep.get("pula") else {}),
+            # D-240 (6.12.2026): broń tylko na start — poza łupem z walk, zamiennikami dawnych zapisów i pulą kuźni
+            **({"tylkoStart": True} if sklep.get("tylko_start") else {})}
 
 
 def rzadkosc_okna(pid, r):
@@ -210,7 +212,7 @@ def przedmioty(U, KS, KS_nowy=None):
         # lista startowa: przedmioty stopnia leśnego do poziomu start.poziom_maks — z niej losuje łup i ona ustawia
         # okno kowala (dawniej stopień startowy ludzkich bohaterów)
         ids = [i for i in wszystkie if wynik[i]["stopien"] == start["stopien"] and wynik[i]["poziom"] <= start["poziom_maks"]
-               and wynik[i]["rzadkosc"] == "Common"]
+               and wynik[i]["rzadkosc"] == "Common" and not wynik[i].get("tylkoStart")]
         if not ids:
             raise BladDanych("klasa %s: pusta lista startowa (łup)" % k)
         lista_podst = list(podst.get(k) or [])
@@ -241,7 +243,7 @@ def zamienniki(P, KS):
         if not s.get("sprzedawany"):
             continue
         kand = [i for i, X in P.items() if X["klasa"] == s["klasa"] and X["slot"] == s["slot"]
-                and X["rzadkosc"] == "Common"]
+                and X["rzadkosc"] == "Common" and not X.get("tylkoStart")]
         if not kand:
             w[s["id"]] = False
             continue

@@ -53,6 +53,7 @@ STARTOWE = {"wojownik": "mlot", "zwiadowca": "proca", "mag": "kostur"}
 BRONIE = {
     # startowe
     "kij_z_kamieniem": "mlot", "StarterClub": "mlot",
+    "kot_rycerz_kamien_na_kijku": "mlot",        # Kamień na Kijku (D-240, broń startowa w zestawie podstawowym kowala)
     "proca": "proca", "StarterSlingshot": "proca",
     "kostur_spiralny": "kostur", "StarterStaff": "kostur",
     # Wojownik — pula Lv 1–10 (pula_wojownika.py, chwyt „miecz” u wszystkich pięciu)

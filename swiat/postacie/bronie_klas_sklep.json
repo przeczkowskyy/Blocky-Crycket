@@ -3045,6 +3045,57 @@
    "set": "Pancernik Ruin",
    "kraina": "dzungla",
    "efekty": "puls,krytyk"
+  },
+  {
+   "id": "kot_rycerz_kamien_na_kijku",
+   "nazwa": "Kamień na Kijku",
+   "opis": "broń startowa klasy (D-240): model z ikony UI, tylko w zestawie podstawowym — nie wypada z walk ani z kuźni",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 20,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 1
+   },
+   "krok": {
+    "bron": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/ItemStoneOnStick.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "kot_rycerz_kamien_na_kijku",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://78527048860185",
+   "rodzaj": "mlot",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -80.0,
+     -90.0,
+     105.0
+    ]
+   },
+   "tylko_start": true
   }
  ]
 }

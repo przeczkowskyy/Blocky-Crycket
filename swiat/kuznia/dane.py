@@ -142,6 +142,8 @@ def podstawa():
                                                     if kv[1]["slot"] in sloty else 99, kv[1]["poziom"], kv[0])):
         if p["stopien"] not in krainy:
             continue  # stopień startowy (pulaBezStartowych)
+        if p.get("tylkoStart"):
+            continue  # D-240 (Paweł 6.12.2026): broń tylko z zestawu podstawowego klasy — nie da się jej wykuć
         if p["slot"] not in sloty:
             raise BladDanych("przedmiot %s: slot %s spoza ustawień" % (pid, p["slot"]))
         przedmioty[pid] = {"id": pid, "nazwa": p["nazwa"], "slot": p["slot"], "klasa": p["klasa"],

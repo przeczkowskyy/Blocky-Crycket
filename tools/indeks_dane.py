@@ -79,14 +79,33 @@ def main():
         sciezka = ROOT / "swiat/postacie" / plik
         if sciezka.exists():
             pula += json.loads(sciezka.read_text(encoding="utf-8"))["przedmioty"]
+    # 6.12.2026 (Paweł: „dołożyć też ikony broni do danego setu”): broń i tarcza setu dostają pole zestaw = id zestawu
+    # zbroi (nazwa setu z katalogu broni → id zestawu z katalogów zbroi gładkich) — okno Index rysuje je w kafelkach
+    # tego zestawu. Bronie i tarcze Unique (bronie_unique_sklep.json) dochodzą z zestawem swojego stroju.
+    zestaw_setu = {}
+    for plik in ("zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_sklep.json", "zbroje_gladkie_unique_sklep.json"):
+        sciezka = ROOT / "swiat/postacie" / plik
+        if sciezka.exists():
+            for z in json.loads(sciezka.read_text(encoding="utf-8"))["przedmioty"]:
+                if z.get("set") and z.get("zestaw"):
+                    zestaw_setu[(z["klasa"], z["set"])] = z["zestaw"]
+    sciezka = ROOT / "swiat/postacie/bronie_unique_sklep.json"
+    if sciezka.exists():
+        znane = {x["id"] for x in pula}
+        pula += [dict(x, stopien=x.get("stopien") or "") for x in
+                 json.loads(sciezka.read_text(encoding="utf-8"))["przedmioty"] if x["id"] not in znane]
     for x in pula:
         klasy = x.get("klasy") or [x["klasa"]]
+        zestaw = zestaw_setu.get((x["klasa"], x.get("set"))) if x["slot"] in ("Weapon", "OffHand") else None
         linie.append(
             f"\t\t{{ id = {lua_str(x['id'])}, nazwa = {lua_str(en.get(x['id'], x['nazwa']))}, "
             f"klasy = {{ {', '.join(lua_str(KLASA_GRY.get(k, k)) for k in klasy)} }}, slot = {lua_str(x['slot'])}, "
             f"stopien = {lua_str(x['stopien'])}, poziom = {x.get('poziom', 1)}, cena = {x.get('cena', 0)}, "
             f"sprzedawany = true, pula = true, "
-            f"baza = {lua_tab(x.get('baza') or {})}, krok = {lua_tab(x.get('krok') or {})} }},")
+            + (f"zestaw = {lua_str(zestaw)}, " if zestaw else "")
+            + (f"ikona = {lua_str(x['ikona_roblox'])}, " if x.get("ikona_roblox") else "")
+            + ("tylkoStart = true, " if x.get("tylko_start") else "")   # D-240: broń tylko z zestawu podstawowego
+            + f"baza = {lua_tab(x.get('baza') or {})}, krok = {lua_tab(x.get('krok') or {})} }},")
     # 4.12.2026 (Paweł: „każda kraina po kolei dodawaj też do indeksu”): zbroje gładkie — zwykłe i epickie krain,
     # legendy i Unique (katalogi swiat/postacie/zbroje_gladkie_sklep.py). Znacznik gladka = true: okno Index rysuje
     # je zestawami z Shared.ZbrojeGladkieIndeks, a w starej liście według stopni je pomija; tu są dla podpowiedzi.

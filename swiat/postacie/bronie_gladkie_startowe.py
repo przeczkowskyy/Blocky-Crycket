@@ -119,7 +119,10 @@ def kamien_na_kijku():
 
 # =========================================================================== katalog (dopisywany do bronie_gladkie)
 BRONIE = {ID: kamien_na_kijku}
-AKTORZY = {ID: {"aktor": "kot_wojownik", "chwyt": "miecz", "klipy": ("idle_miecz", "chod", "atak"), "atak": ("atak", 10),
+# rodzaj broni w walce = „mlot” (kot_bronie.py: uderzenie z góry — młot, maczuga, kij z kamieniem), więc kontrola
+# liczy też klip atak_mlot; „atak” zostaje, bo grają go umiejętności wspólne klasy
+AKTORZY = {ID: {"aktor": "kot_wojownik", "chwyt": "miecz", "klipy": ("idle_miecz", "chod", "atak", "atak_mlot"),
+                "atak": ("atak_mlot", 12),
                 "spoczynek": ("idle_miecz", 0), "kamera": (-0.85, 0.24, 0.62)}}
 NAZWY = {ID: "Kamień na Kijku"}
 KLUCZE = {ID: IKONA}
@@ -127,6 +130,47 @@ KLUCZE = {ID: IKONA}
 # atak −0,16); przeszukanie siatki pochyleń 6.12.2026 (każda klatka spoczynku, chodu i ataku Kota-Wojownika):
 # chód +0,13, spoczynek +0,11, atak +0,11, ziemia +0,11 studa.
 POCHYLENIE = {ID: (0.0, 15.0, -10.0, 0.0)}
+
+
+# =========================================================================== gra (D-240, Paweł 6.12.2026)
+# Broń TYLKO NA START: jest w zestawie podstawowym Wojownika (swiat/kowal_proba/ustawienia.json → podstawowe) zamiast
+# Miecza ze Sztachety, nie wypada z walk ani z kuźni i stoi poza drabinką „poziom, cena i moc rosną” (znacznik
+# tylko_start w katalogu). Liczby jak dotychczasowa broń startowa (Miecz ze Sztachety: Lv 1, Broń +1) — wzór postaci
+# i pierwsze walki bez zmian; cena symboliczna (przedmiotu nie da się kupić w oknach, pole musi być ≥ 1).
+GRA = {"klasa": "wojownik", "chwyt": "miecz", "rodzaj": "mlot", "poziom": 1, "cena": 20,
+       "baza": {"bron": 1}, "krok": {"bron": 1}, "stopien": "las", "pula": "Lv 1-10",
+       "ikona": "assets/processed/ItemStoneOnStick.png", "ikona_manifest": "ItemStoneOnStick"}
+
+
+def _ikona_roblox():
+    """rbxassetid ikony z assets/manifest.json (None, póki ikona nie jest wgrana — okna rysują kafelek z nazwą)."""
+    import json
+    try:
+        with open(os.path.join(REPO, "assets", "manifest.json"), encoding="utf-8") as f:
+            m = json.load(f)
+    except (OSError, ValueError):
+        return None
+    wpisy = m.get("assets", m) if isinstance(m, dict) else m
+    if isinstance(wpisy, dict):
+        w = wpisy.get(GRA["ikona_manifest"])
+    else:
+        w = next((x for x in wpisy if x.get("name") == GRA["ikona_manifest"]), None)
+    obraz = (w or {}).get("roblox_image")
+    return ("rbxassetid://%s" % obraz) if obraz else None
+
+
+def bronie_do_gry():
+    """Broń startowa w grze: lista słowników jak bronie_setow.bronie_do_gry (id, nazwa, klasa, chwyt, rodzaj, glb…)
+    plus liczby i korekta chwytu kota. Czytają: bronie_klas_sklep.py (katalog kowala, znacznik tylko_start),
+    bronie_klas_roblox.py (wgranie modelu, akcesorium w BronieKlas). Wpis NIE zależy od tego, czy GLB leży na dysku
+    (wynik/**/*.glb nie jest w repozytorium) — katalog ma wyjść taki sam na obu komputerach."""
+    from swiat.postacie import bronie_gladkie as bg
+    if ID not in bg.BRONIE:
+        zarejestruj(bg)
+    zaczep, pos, rot = bg.korekta(ID)
+    return [dict(GRA, id=ID, nazwa=NAZWY[ID], glb=os.path.join(bg.WYNIK, ID + ".glb"), ikona_roblox=_ikona_roblox(),
+                 kot={"zaczep": zaczep, "pos": [round(float(v), 4) for v in pos],
+                      "rot": [round(float(v), 4) for v in rot]})]
 
 
 def zarejestruj(bg):

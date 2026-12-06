@@ -1901,4 +1901,25 @@ Szczegóły: raport w panelu `r-20261205-191310-4c91` (scenorys 4 kadrów); nota
 Gra: bc
 
 Szczegóły: generator katalogu (`swiat/postacie/bronie_klas_sklep.py`) wymaga, żeby poziom, cena i moc broni klasy rosły — dwie bronie Lv 1 tego nie spełniają, więc przy (a) broń startowa musi stać poza drabinką (jak legendy). Zestaw podstawowy to `swiat/kowal_proba/ustawienia.json` → `podstawowe` (plik Karola). Gracze, którzy już mają Miecz ze Sztachety, zachowują go — zestaw podstawowy jest dawany raz. Zdanie agenta (D-114): (a) i Kamień tylko na start — najmniej zmian w balansie, a „zaczynasz z kamieniem, pierwszy miecz wykuwasz sam” daje graczowi pierwszy cel przy kowalu.
+Rozstrzyga: D-240
+**Odpowiedź:** Paweł 6.12.2026 na czacie z agentem: wygląd w porządku; (a) Kamień zastępuje Miecz ze Sztachety w zestawie podstawowym; tylko na start (nie z kuźni); tylko nowi gracze. Wpięte tego samego dnia. Otwarte zostaje samo „tak” na wgranie ikony `ItemStoneOnStick` i potwierdzenie Karola.
+
+## 181. Sety w krainach: ile zwykłych, rzadkich, epickich, legendarnych?
+- Paweł chce: Bagno i Dżungla po 2 zwykłe, 1 rzadki, 1 epicki, 1 legendarny set na klasę; Las 2 zwykłe, 1 rzadki, 1 epicki (D-241).
+- Dziś: Bagno 3 zwykłe + epicki + legendarny; Dżungla 3 zwykłe + legendarny (epicki strój ma tylko Mag); Las bez rzadkiego (Mag i Zwiadowca 4 zestawy + wyjątkowy, Wojownik 5).
+- Do wyboru: który trzeci zwykły set krainy staje się rzadkim; co z piątym zestawem Lasu; czy dorabiamy epickie stroje Dżungli Wojownika i Zwiadowcy.
+- Karol: zmiana rzadkości setu przesuwa go w losowaniu kuźni — zgoda na przeliczenie danych?
+Gra: bc
+
+Szczegóły: rzadkość setu jest w katalogach Karola (`swiat/postacie/zbroje_gladkie_*_sklep.json`, `bronie_setow.py`) i steruje pulą kuźni (`stopnieRzadkosci`). Okno Index pokaże nowy skład samo, gdy dane się zmienią. Zdanie agenta (D-114): za — rzadki set między zwykłym a epickim daje graczowi cel pośredni; najtaniej przemianować trzeci set krainy (najwyższy poziom: Komarnik, Łowca Ważek, Świetlikarz; Papuzi Pirat, Tęczowa Papuga, Papuzi Wróżbita), a w Lesie zestaw z Lv 7 na rzadki i z Lv 10 na epicki.
+**Odpowiedź:**
+
+## 182. Statystyki przedmiotów: jak mocno losować i skalować z poziomem?
+- Paweł: przedmioty mają „przypisane” statystyki i nie czuć losowania; broń z Lv 20 ma dawać o wiele więcej niż z Lv 1 (D-242).
+- Dziś kuźnia losuje ±15% od małych liczb (1–9), więc w Lesie wynik prawie zawsze jest ten sam; Lv 28 to 9× Lv 1.
+- Do wyboru: (a) większa skala (np. ×10) i rzut ±25% — losowanie widać od razu; (b) do tego stromsza krzywa po poziomie; (c) losowany rodzaj drugiej statystyki.
+- Karol: to przelicza walkę (wzór postaci, potwory) — kto i kiedy?
+Gra: bc
+
+Szczegóły: wzór w `swiat/kuznia/zrodla/LogikaKuzni.luau` (`rzutStatystyk`): baza × mnożnik rzadkości (1 / 1,25 / 1,5 / 2) × rzut 0,85–1,15, najmniej 1; od Epic jedna dodatkowa statystyka (+2 / +4 / +6 według krainy). Bazy w `swiat/postacie/bronie_klas_sklep.py` (LICZBY) są robocze. Zdanie agenta (D-114): Paweł ma rację co do odczucia — przy bazie 1–3 rzut ginie w zaokrągleniu; (a) + (b) razem, (c) dopiero po próbie z graczami, bo losowy rodzaj statystyk utrudnia czytelność setów.
 **Odpowiedź:**

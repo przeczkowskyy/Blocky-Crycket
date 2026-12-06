@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót eadd1350e9d6.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 54acaa734d7a.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "eadd1350e9d6"
+D.skrot = "54acaa734d7a"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -235,6 +235,7 @@ D.klasy["wojownik"] = {
 			id = "pula",
 			nazwa = "broń Lv 1–10",
 			przedmioty = {
+				"kot_rycerz_kamien_na_kijku",
 				"kot_rycerz_podworkowy_miecz",
 				"tarcza_wieko_beczki",
 				"kot_rycerz_targowy_miecz",
@@ -1674,6 +1675,22 @@ D.przedmioty["kot_mag_kostur"].segmenty = {
 		{0,"Odlamek",0.44,2.14,0,0,-2.35619,-0.34907,0.1,0.16,0.1,"9B4DFF",5,""},
 	} },
 }
+D.przedmioty["kot_rycerz_kamien_na_kijku"] = {
+	nazwa = "Kamień na Kijku",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "kot_rycerz_kamien_na_kijku",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -80, -90, 105 } },
+	},
+}
+D.przedmioty["kot_rycerz_kamien_na_kijku"].segmenty = {}
 D.przedmioty["kot_rycerz_podworkowy_miecz"] = {
 	nazwa = "Miecz ze Sztachety",
 	slot = "Weapon",

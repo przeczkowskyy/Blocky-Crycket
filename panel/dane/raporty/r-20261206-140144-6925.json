@@ -1,0 +1,15 @@
+{
+ "id": "r-20261206-140144-6925",
+ "tytul": "Kamień na Kijku na start Wojownika i Index z pytajnikami",
+ "opis_md": "Dwie zmiany z polecenia Pawła (6.12), obie już w Studio.\n\n**Kamień na Kijku (D-240, decyzja Pawła, czeka na potwierdzenie Karola):** broń startowa Wojownika zamiast Miecza ze Sztachety. Tylko w zestawie podstawowym — nie wypada z walk ani z kuźni; dostają ją nowi gracze, obecni zachowują swoje przedmioty. Liczby jak dotychczasowa broń startowa (Lv 1, Broń +1).\n\n**Index (D-241, propozycja):** przedmiot nieznaleziony jest zakryty pytajnikiem (znaleziony = gracz ma go u kowala albo choć raz go wykuł), broń i tarcza stoją na początku rzędu swojego setu, licznik pokazuje znalezione w wybranej krainie.\n\nDo odpowiedzi w panelu: pytanie 181 (sety według rzadkości: 2 zwykłe, rzadki, epicki, w Bagnie i Dżungli legendarny) i 182 (skala i losowanie statystyk przedmiotów).\n\nKarol: wpis Kamienia w `bronie_klas_sklep.json` dopisany bez przeliczania całego pliku (u Pawła brak GLB legend) — szczegóły w Dzienniku zmian.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-06T14:01:44+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}

@@ -219,13 +219,15 @@ def zbierz():
         przedmioty.append(wpis)
     przedmioty += legendy(nr, staty, {p["id"] for p in przedmioty} | zajete, KB)
     przedmioty += tarcze(nr, staty, {p["id"] for p in przedmioty} | zajete)
+    przedmioty += startowe(nr, staty, {p["id"] for p in przedmioty} | zajete, KB)
     for klasa in WAGA:
         # legendy (3.12.2026) leżą na szczycie puli swojej krainy — mocniejsze od pierwszych broni następnej
         # krainy, więc poza łańcuchem; porównane osobno z epicką bronią swojej krainy (legendy()). Tarcze (OffHand)
         # mają własny łańcuch obok broni — poziom, cena i statystyki rosną w obrębie slotu
         for slot in ("Weapon", "OffHand"):
             wl = sorted((p for p in przedmioty if p["klasa"] == klasa and p["slot"] == slot
-                         and p.get("rzadkosc") != "legendary"), key=lambda p: p["poziom"])
+                         and p.get("rzadkosc") != "legendary" and not p.get("tylko_start")),
+                        key=lambda p: p["poziom"])
             for a, b in zip(wl, wl[1:]):
                 moc_a, moc_b = sum(a["baza"].values()), sum(b["baza"].values())
                 if not (b["poziom"] > a["poziom"] and b["cena"] > a["cena"] and moc_b > moc_a):
@@ -281,6 +283,40 @@ def legendy(nr, staty, zajete, KB):
             "akcesorium": pid, "chwyt": g["chwyt"], "lapa": lapa, "zaczep": ZACZEP[lapa],
             "ikona_roblox": g.get("ikona_roblox"), "rodzaj": g["rodzaj"], "kot": dict(g["kot"]),
             "rzadkosc": "legendary", "set": d.get("set"), "kraina": g["kraina"], "efekty": d["efekty"]})
+    return wynik
+
+
+def startowe(nr, staty, zajete, KB):
+    """Broń tylko na start (D-240, Paweł 6.12.2026: Kamień na Kijku — bronie_gladkie_startowe.bronie_do_gry()) →
+    wpis zwykłego katalogu ze znacznikiem tylko_start = true: jest w zestawie podstawowym klasy
+    (swiat/kowal_proba/ustawienia.json), nie wypada z walk ani z kuźni (kowal_proba/dane.py, kuznia/dane.py pomijają
+    znacznik) i stoi poza łańcuchem „poziom, cena i moc rosną” (obok pierwszej broni puli tego samego poziomu)."""
+    from swiat.postacie import bronie_gladkie_startowe as BGS
+    wynik = []
+    for g in BGS.bronie_do_gry():
+        pid = g["id"]
+        if pid in zajete:
+            raise BladDanych("broń startowa %s już jest w katalogu" % pid)
+        for k in list(g["baza"]) + list(g["krok"]):
+            if k not in staty:
+                raise BladDanych("broń startowa %s: nieznana statystyka %s" % (pid, k))
+        if g["stopien"] not in nr:
+            raise BladDanych("broń startowa %s: stopień %s spoza katalogu sklepu" % (pid, g["stopien"]))
+        if KB.rodzaj(pid, g["nazwa"], g["chwyt"], g["klasa"]) != g["rodzaj"]:
+            raise BladDanych("broń startowa %s: rodzaj %s w modelu, inny w kot_bronie.py" % (pid, g["rodzaj"]))
+        if not os.path.isfile(os.path.join(REPO, g["ikona"])):
+            raise BladDanych("broń startowa %s: brak ikony %s" % (pid, g["ikona"]))
+        lapa = LAPA.get(g["chwyt"], "prawa")
+        wynik.append({
+            "id": pid, "nazwa": g["nazwa"],
+            "opis": "broń startowa klasy (D-240): model z ikony UI, tylko w zestawie podstawowym — nie wypada z walk "
+                    "ani z kuźni",
+            "klasa": g["klasa"], "stopien": g["stopien"], "nr_stopnia": nr[g["stopien"]], "slot": "Weapon",
+            "sprzedawany": True, "cena": g["cena"], "poziom": g["poziom"], "podstawowy": False,
+            "waga": WAGA[g["klasa"]], "baza": g["baza"], "krok": g["krok"], "kategoria": "Weapons", "cialo": "dowolne",
+            "klasy": [g["klasa"]], "czesc_od": None, "ukrywa": [], "zestaw": None, "czesci": [], "ikona": g["ikona"],
+            "pula": g["pula"], "akcesorium": pid, "chwyt": g["chwyt"], "lapa": lapa, "zaczep": ZACZEP[lapa],
+            "ikona_roblox": g["ikona_roblox"], "rodzaj": g["rodzaj"], "kot": dict(g["kot"]), "tylko_start": True})
     return wynik
 
 

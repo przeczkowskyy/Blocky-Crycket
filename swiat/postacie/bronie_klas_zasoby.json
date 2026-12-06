@@ -357,9 +357,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 2
+      "Y180": 1
     },
-    "sprawdzono": "2026-12-05 19:17"
+    "sprawdzono": "2026-12-06 13:58"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -2668,5 +2668,29 @@
       ]
     },
     "use": true
+  },
+  "kot_rycerz_kamien_na_kijku": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/kot_rycerz_kamien_na_kijku.glb",
+    "sha256": "6bbfca72305922afad18feb5b9adf49220023ed4a85a3e1e31628c97c9059c2d",
+    "czas": "2026-12-06 13:57",
+    "operacja": "1395668b-acad-4342-b6b4-81b9f18362e8",
+    "asset": "124188720161909",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/kot_rycerz_kamien_na_kijku",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0,
+        -0.697,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
   }
 }

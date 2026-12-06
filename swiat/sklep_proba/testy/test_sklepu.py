@@ -104,7 +104,8 @@ class TestDanych(unittest.TestCase):
         self.assertEqual(len(sprzedawane), 72)
         self.assertFalse({p["id"] for p in KATALOG["przedmioty"]} & set(DK["przedmioty"]), "dawne poza sklepem")
         self.assertEqual(set(DK["zamienniki"]), {p["id"] for p in sprzedawane})
-        self.assertEqual(len(BRONIE_PULI), 124)   # 59 broni i tarcz, 40 zbroi Maga i Zwiadowcy, 25 zbroi Wojownika
+        # 59 broni i tarcz, 40 zbroi Maga i Zwiadowcy, 25 zbroi Wojownika, + Kamień na Kijku (D-240, 6.12.2026)
+        self.assertEqual(len(BRONIE_PULI), 125)
         self.assertEqual(set(DK["przedmioty"]), {p["id"] for p in BRONIE_PULI if p["sprzedawany"]})
         for p in BRONIE_PULI:
             P = DK["przedmioty"][p["id"]]
@@ -416,8 +417,9 @@ class TestKupnaNaAtrapie(unittest.TestCase):
             self.assertTrue(all(DK["przedmioty"][i]["startowy"] for i in ids))
             # okno kowala gracza, który nic nie kupił: tylko dzisiejsze przedmioty
             w = LK.widok(DK, dane, k, LK.zalozone(DK, k, dane, None), 0, "")
+            # (D-240: broń startowa Wojownika jest poza listą łupu, ale posiadana — stoi w oknie z resztą zestawu)
             self.assertEqual([x["id"] for x in w["wiersze"]],
-                             [i for i in DK["klasy"][k]["przedmioty"] if i in dane["przedmioty"]]
+                             [i for i in DK["klasy"][k]["wszystkie"] if i in dane["przedmioty"]]
                              + [i for i in DK["klasy"][k]["przedmioty"] if i not in dane["przedmioty"]])
 
 

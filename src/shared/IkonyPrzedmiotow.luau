@@ -264,6 +264,7 @@ return {
 	tarcza_pokrywka_garnka = "rbxassetid://96862498464041", -- Pokrywka od Garnka
 	tarcza_dno_banki = "rbxassetid://71784035259347", -- Dno Bańki na Mleko
 	tarcza_giermka = "rbxassetid://133253108933962", -- Tarcza Giermka
+	kot_rycerz_kamien_na_kijku = "rbxassetid://78527048860185", -- Kamień na Kijku (D-240, broń startowa Wojownika; ikona ItemStoneOnStick)
 
 	-- Paweł 5.12: przedmioty z puli kuźni bez ikony w EQ — numery ikon już wgranych (bronie_klas_sklep.json,
 	-- pula_wojownika_sklep.json: pole ikona_roblox; Shared.StrojeKota: zestawy Maga i Zwiadowcy).

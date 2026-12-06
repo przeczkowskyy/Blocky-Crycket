@@ -470,6 +470,15 @@ def bronie(tylko=None):
                       "ikona": g.get("ikona_roblox") or "", "glowna": g.get("glowna") or e["id"], "efekty": d,
                       "dodatki": {"Rodzaj": g["rodzaj"], "Rzadkosc": d["rzadkosc"], "Kraina": g.get("kraina") or "",
                                   "Set": d.get("set") or ""}})
+    # broń startowa Wojownika (6.12.2026, D-240): Kamień na Kijku — model gładki z ikony, jedna siatka, prawa łapa
+    from swiat.postacie import bronie_gladkie_startowe as BGS
+    for g in BGS.bronie_do_gry():
+        if tylko and g["id"] not in tylko:
+            continue
+        wynik.append({"id": g["id"], "nazwa": g["nazwa"], "klasa": g["klasa"], "chwyt": g["chwyt"], "klucz": None,
+                      "zestaw": False, "glb": g["glb"], "lapa": "prawa", "zaczep": "RightGripAttachment",
+                      "zrodlo": "swiat/postacie/bronie_gladkie_startowe.py", "ikona": g["ikona_roblox"] or "",
+                      "dodatki": {"Rodzaj": g["rodzaj"], "Rzadkosc": "zwykly", "Kraina": "", "Set": ""}})
     # tarcze Wojownika (3.12.2026, tarcze_gra.py): lewa łapa kota (LeftGripAttachment), jedna siatka albo siatka główna +
     # Swiec_* z efektami (legendy i Unique); korekta chwytu kota w atrybutach (świat: KotRasySwiatClient kładzie tarczę
     # bez danych strojów — te same liczby co w katalogu: zaczep, pos, rot w układzie biblioteki postaci)

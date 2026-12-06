@@ -36,6 +36,9 @@ tags: [ui, index, przedmioty, pety, sklep, ekwipunek, umiejętności]
 - [x] 2026-12-05: zakładka ITEMS pokazuje też zbroje gładkie krain (zestaw po zestawie: zwykłe, epickie, legendarne, Unique — `Shared.ZbrojeGladkieIndeks`, dziś 21 zestawów) z ikonami i podpowiedzią; klik w kafelek przymierza część na kocie gracza (atrybut `StrojKotaProba`, bez zapisu), drugi klik zdejmuje — wdrożone w Studio, sprawdzone w Play (prośba Pawła 4.12: „dodawaj też do indeksu”). Zdobywanie tych części czeka na pytanie 166.
 - [x] 2026-12-05: doszło 10 zestawów Dżungli — lista ma 31 zestawów i 155 części; próba Play: Wojownik widzi 10 zestawów i 50 kafelków, wszystkie z ikoną.
 - [x] 2026-12-05 (Paweł): zakładki krain FOREST / SWAMP / JUNGLE (+ UNIQUE w ITEMS) nad listą, filtr petów i przedmiotów według krainy; lewa kolumna ramek już nie ucięta (margines listy) — D-237.
+- [x] 2026-12-06 (Paweł, D-241): przedmiot nieznaleziony zakryty — ciemna sylwetka, pytajnik, „???”, bez podpowiedzi i przymiarki (znaleziony = gracz ma go u kowala albo choć raz go wykuł: lista „odkryte” serwera kuźni); broń i tarcza setu na początku rzędu swojego zestawu (pole `zestaw` w `Shared.IndeksPrzedmioty`, w Lesie Maga i Zwiadowcy n-ta broń puli przy n-tym zestawie); licznik „ITEMS FOUND x / y” dla wybranej krainy. Próba Play (Mag): Las 14 / 30, Bagno 0 / 30, bez błędów skryptu.
+- [ ] Nie oglądane: zestawy Wojownika z tarczą (7 kafelków w rzędzie, węższe), zakładka UNIQUE, telefon.
+- [ ] Skład setów według rzadkości (2× Common, Rare, Epic, w Bagnie i Dżungli Legendary) — pytanie 181, dane Karola.
 
 ## Powiązane
 - [[HUD]] · [[Okno ekwipunku]] · [[Sklepy i bronie startowe — prompty]] · [[Okno petów (propozycja)]] · [[Okno drzewka umiejętności]]

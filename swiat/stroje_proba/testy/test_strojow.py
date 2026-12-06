@@ -75,7 +75,9 @@ LEGENDY = [p for p in BRONIE_PULI if p.get("rzadkosc") == "legendary"]
 TARCZE = [p for p in BRONIE_PULI if p["slot"] == "OffHand"]
 ILE_UNIQUE = {k: sum(1 for p in UNIQUE + LEGENDY if p["klasa"] == k and p["slot"] == "Weapon")
               for k in ("wojownik", "zwiadowca", "mag")}
-NOWE_BRONIE = (len(UNIQUE) + len(LEGENDY)
+# 6.12.2026 (D-240): + broń tylko na start (Kamień na Kijku Wojownika, znacznik tylko_start w katalogu)
+STARTOWE = [p for p in BRONIE_PULI if p.get("tylko_start")]
+NOWE_BRONIE = (len(UNIQUE) + len(LEGENDY) + len(STARTOWE)
                + len([p for p in TARCZE if p.get("rzadkosc") not in ("legendary", "unique")]))
 
 
@@ -411,7 +413,7 @@ class TestLogika(unittest.TestCase):
                 ile = (13 if o["slot"] == "Weapon" else (5 if zbroja else 0)) if k == "wojownik" else \
                     (13 if o["slot"] == "Weapon" else (4 if zbroja else 0))
                 if o["slot"] == "Weapon":
-                    ile += ILE_UNIQUE[k]
+                    ile += ILE_UNIQUE[k] + len([p for p in STARTOWE if p["klasa"] == k])
                 if o["slot"] == "OffHand" and k == "wojownik":
                     ile = len(TARCZE)                  # 9 tarcz krain i Skrzydło Smoka Burzy (Unique)
                 self.assertEqual(len(pula), ile, (k, o["slot"]))

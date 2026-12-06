@@ -62,7 +62,8 @@
  "_przedmioty": "5.12.2026 (Karol: „finalnie wyczyścić z gry stare bronie”): dawny stopień startowy ludzkich bohaterów (18 przedmiotów z liczbami w tym pliku) i przedmioty stopni D-106 nie trafiają już do gry; zapisane w profilach zamienia dane.py (tabela zamienników) na najbliższy aktualny przedmiot tej samej klasy i slotu.",
  "podstawowe": {
   "_opis": "Podstawowy zestaw klasy (raz na klasę, za darmo, przy pierwszym wyborze klasy): przedmioty puli Lv 1 na kota — broń i zbroja, u Wojownika także tarcza (blok tarczy ze wzoru należy do tarczy). Liczby i ceny z katalogów puli.",
-  "wojownik": ["kot_rycerz_podworkowy_miecz", "tarcza_wieko_beczki", "kot_rycerz_podworkowy_zbroja"],
+  "_wojownik": "D-240 (Paweł 6.12.2026): bronią startową jest Kamień na Kijku (tylko w tym zestawie — nie wypada z walk ani z kuźni); Miecz ze Sztachety zostaje bronią Lv 1 do wykucia. Zestaw dostają nowi gracze — kto wybrał klasę wcześniej, zachowuje swoje przedmioty.",
+  "wojownik": ["kot_rycerz_kamien_na_kijku", "tarcza_wieko_beczki", "kot_rycerz_podworkowy_zbroja"],
   "zwiadowca": ["zwiad_proca_z_galezi", "zwiad_kurtka_z_kory"],
   "mag": ["mag_rozdzka_z_patyka", "mag_szlafrok_w_gwiazdki"]
  },

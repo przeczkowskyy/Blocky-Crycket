@@ -86,16 +86,18 @@ class TestDanych(unittest.TestCase):
         # 29.11.2026 (D-182): pula to 10 broni i 40 zbroi zestawów Lasu (po 4 na slot i klasę); 2.12.2026 (D-207 etap 3):
         # + 5 mieczy Wojownika
         # 3.12.2026: + 24 bronie setów Bagna i Dżungli (bronie_setow.py; stopnie bagno i dzungla, pule krain)
-        self.assertEqual(len([i for i in pula if D["przedmioty"][i]["slot"] == "Weapon"]), 45)   # + 6 legend (3.12.2026)
+        self.assertEqual(len([i for i in pula if D["przedmioty"][i]["slot"] == "Weapon"]), 46)   # + 6 legend (3.12.2026), + Kamień na Kijku (D-240, 6.12.2026)
         # 2.12.2026 (D-207 etap 3, część 2): + 25 zbroi Wojownika (pula_wojownika_sklep.json, po 5 na slot)
-        self.assertEqual(len(pula), 124)   # + 6 legend krain i 9 tarcz Wojownika (3.12.2026), + 5 tarcz Lasu (5.12.2026)
+        # + 6 legend krain i 9 tarcz Wojownika (3.12.2026), + 5 tarcz Lasu (5.12.2026), + Kamień na Kijku (6.12.2026)
+        self.assertEqual(len(pula), 125)
         self.assertEqual(sorted({D["przedmioty"][i]["klasa"] for i in pula}), ["mag", "wojownik", "zwiadowca"])
         for k in ("mag", "zwiadowca", "wojownik"):
             bronie = [i for i in D["klasy"][k]["wszystkie"] if D["przedmioty"][i]["slot"] == "Weapon"
                       and D["przedmioty"][i]["nrStopnia"] == 1]
             poz = [D["przedmioty"][i]["poziom"] for i in bronie]
             self.assertEqual(poz, sorted(poz), k)
-            self.assertEqual(len(bronie), 5, k)   # 5 z puli (5.12.2026: bez dawnej broni stopnia leśnego)
+            # 5 z puli (5.12.2026: bez dawnej broni stopnia leśnego); Wojownik + Kamień na Kijku na start (D-240)
+            self.assertEqual(len(bronie), 6 if k == "wojownik" else 5, k)
             # 3.12.2026: stopień bagienny — 4 bronie setów (Lv 11/13/15/18), według poziomu (5.12: bez dawnej broni stopnia)
             bagno = [i for i in D["klasy"][k]["wszystkie"] if D["przedmioty"][i]["slot"] == "Weapon"
                      and D["przedmioty"][i]["nrStopnia"] == 2]
@@ -184,7 +186,14 @@ class TestDanych(unittest.TestCase):
         self.assertEqual(D["zamienniki"]["kot_mag_kostur"], "mag_rozdzka_z_patyka")
         self.assertIs(D["zamienniki"]["zwiadowca_luk"], False)
         # bronie i tarcze puli (59), zbroje Lasu Maga i Zwiadowcy (40), zbroje Wojownika (25); części zbroi już nie ma
-        self.assertEqual((len(D["przedmioty"]), len(D["czesci"])), (124, 0))
+        # 6.12.2026 (D-240): + Kamień na Kijku — broń tylko na start: w zestawie podstawowym Wojownika, poza łupem
+        self.assertEqual((len(D["przedmioty"]), len(D["czesci"])), (125, 0))
+        kamien = "kot_rycerz_kamien_na_kijku"
+        self.assertTrue(D["przedmioty"][kamien].get("tylkoStart"))
+        self.assertIn(kamien, D["klasy"]["wojownik"]["podstawowe"])
+        self.assertNotIn(kamien, D["klasy"]["wojownik"]["przedmioty"], "nie wypada z walk")
+        self.assertNotIn("kot_rycerz_podworkowy_miecz", D["klasy"]["wojownik"]["podstawowe"])
+        self.assertNotIn(kamien, D["zamienniki"].values(), "dawne zapisy nie dostają broni startowej")
         self.assertEqual(sorted({P["nrStopnia"] for P in D["przedmioty"].values()}), [1, 2, 3])
         self.assertTrue(all(P["rzadkosc"] in ("Common", "Rare", "Epic", "Legendary", "Unique")
                             for P in D["przedmioty"].values()))
@@ -852,9 +861,11 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
                                 "zwiadowca_luk": {"poziom": 5, "zapas": 0}}}
         w = self.sw.wolaj(f.t.get("OnInvoke"), "zapisz", self.gracz.t, D["stan"]["pakiet"], LM.do_luau(stare))
         self.assertEqual(LM.z_luau(w[0]), {"ok": True})
-        self.gracz.ustaw("StrojProba_wojownik", "rycerz_miecz,rycerz_tarcza,rycerz_zbroja,rycerz_nogawice")
         self.gracz.ustaw("StanGraczaWczytany", False)
         self.gracz.ustaw("StanGraczaWczytany", True)
+        # 6.12.2026 (D-240): dawny strój ustawiany PO wczytaniu dawnego zapisu — świeży gracz z uruchom() ma w zestawie
+        # podstawowym Kamień na Kijku, a nie miecz, więc ustawiony wcześniej strój straciłby broń, zanim zapis się wczyta
+        self.gracz.ustaw("StrojProba_wojownik", "rycerz_miecz,rycerz_tarcza,rycerz_zbroja,rycerz_nogawice")
         dane = self.hak("stan", self.gracz.t)["dane"]
         self.assertEqual(dane["przedmioty"], {
             "kot_rycerz_podworkowy_miecz": {"poziom": 3, "zapas": 1}, "tarcza_wieko_beczki": {"poziom": 1, "zapas": 0},
@@ -900,8 +911,11 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
 
     def test_5c_rozbiorka_i_zasieg(self):
         self.uruchom()
-        miecz = D["klasy"]["wojownik"]["przedmioty"][0]
-        self.losy = [0.0, 0.0]                       # pierwszy przedmiot listy = miecz (już posiadany) → zapas
+        # przedmiot z listy łupu, który gracz już ma (tarcza z zestawu podstawowego; od D-240 bronią startową jest
+        # Kamień na Kijku spoza łupu, więc pierwszy na liście Miecz ze Sztachety nie jest posiadany) → zapas
+        lista = D["klasy"]["wojownik"]["przedmioty"]
+        miecz = next(i for i in lista if i in D["klasy"]["wojownik"]["podstawowe"])
+        self.losy = [0.0, (lista.index(miecz) + 0.5) / len(lista)]
         self.wygrana(1)
         self.assertEqual(self.od_serwera("lup")[-1][2], False)
         self.assertEqual(self.atr("KowalZapasy"), 1)
@@ -921,7 +935,7 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
 
     def test_5d_ulepszenie_zloto_i_materialy(self):
         self.uruchom(zloto=0)
-        miecz = D["klasy"]["wojownik"]["przedmioty"][0]
+        miecz = next(i for i in D["klasy"]["wojownik"]["podstawowe"] if D["przedmioty"][i]["slot"] == "Weapon")
         self.postaw()
         k = LK.koszt(D, miecz, 0)
         r = self.kuznia_("ulepsz", miecz)

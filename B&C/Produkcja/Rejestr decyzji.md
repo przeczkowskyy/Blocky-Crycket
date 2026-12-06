@@ -1485,9 +1485,23 @@ Gra: bc
 - Uwaga agenta (D-114): zgadzam się — FORGE to główna pętla gry, więc ta chwila daje więcej niż scenka maga; z tego samego powodu zmęczenie przy seryjnym kuciu jest tu groźniejsze → przycisk „pomiń” albo skrót od drugiego wykucia z rzędu (jedna decyzja dla kuźni i maga).
 - **Stan 5.12 (wieczór):** wdrożone w Studio (`ScenkaKowala`, `KinoLosowania`, `OknoKuzniClient`), próba w Play bez wykuwania na serwerze (Rare i Legendary, bez błędów skryptów), film w raporcie na panelu i wysłany Pawłowi.
 ### D-240 Wojownik: broń startowa „Kamień na Kijku” zamiast Miecza ze Sztachety
-💡 propozycja · przedmioty / start gracza · 2026-12-06 · źródło: Paweł na czacie z agentem 6.12 („wojownik powinien na start mieć tylko ten kamień na kijku jako broń”, potem „zrób nową broń dla wojownika na lvl 1”)
+✅ zatwierdzona · przedmioty / start gracza · 2026-12-06 · źródło: Paweł na czacie z agentem 6.12 („wojownik powinien na start mieć tylko ten kamień na kijku jako broń”, potem „zrób nową broń dla wojownika na lvl 1”; po obejrzeniu planszy: „1 git, 2 kamień zastępuje miecz, 3 tak tylko start, 4 tak tylko nowi gracze”) · zdecydował: Paweł 2026-12-06
 Gra: bc
+- **Ustalone przez Pawła (6.12, czeka na potwierdzenie Karola):** wygląd przyjęty; Kamień zastępuje Miecz ze Sztachety w zestawie podstawowym Wojownika; jest bronią tylko na start (nie wypada z walk ani z kuźni); dostają go nowi gracze — kto wybrał klasę wcześniej, zachowuje swoje przedmioty. Miecz ze Sztachety zostaje bronią Lv 1 w puli kuźni i łupu.
+- **Liczby robocze:** jak dotychczasowa broń startowa (Lv 1, Broń +1, krok +1), rodzaj w walce „młot” (uderzenie z góry); odstęp od ciała kota także w klipie `atak_mlot` (+0,11 studa).
 - Nowa broń Wojownika Lv 1: szary otoczak przywiązany sznurkiem na krzyż do sękatego kija. Ikona z Higgsfield (`assets/processed/ItemStoneOnStick.png`, czeka na „tak” przed wgraniem) i model gładki z tej ikony (`swiat/postacie/bronie_gladkie_startowe.py`, 3450 trójkątów, chwyt „miecz” z własnym pochyleniem — odstęp od ciała kota +0,11 studa w spoczynku, chodzie i ataku).
 - Do ustalenia przed wpięciem w grę (pytanie 180): czy Kamień zastępuje Miecz ze Sztachety w zestawie podstawowym, co z mieczem i czy Kamień da się wykuć.
-- **Stan 6.12:** zrobione ikona, model i plansza (`swiat/postacie/wynik/bronie_gladkie/kot_rycerz_kamien_na_kijku_plansza.jpg`). Nie wpięte w grę: katalog broni, kowal, kuźnia, przymierzalnia i Index to pliki Karola — czeka na odpowiedź.
+- **Stan 6.12 (po decyzji):** wpięte w dane — katalog broni (znacznik `tylko_start`, poza drabinką „poziom, cena i moc rosną”), zestaw podstawowy kowala, przymierzalnia, Index; pula kuźni bez zmian (ten sam skrót danych). Testy kowala, sklepu i przymierzalni przechodzą. Ikona czeka na „tak” Pawła przed wgraniem (do tego czasu okna rysują kafelek z nazwą).
+
+### D-241 Index: nieznalezione zakryte pytajnikiem, bronie przy setach, skład setów według rzadkości
+💡 propozycja · UI / Index, przedmioty · 2026-12-06 · źródło: Paweł na czacie z agentem 6.12 („poprawki indexu, żeby nieznalezione były zakryte pytajnikiem, dołożyć też ikony broni do danego setu; swamp, jungle powinno mieć 2× common, 1× rare, 1× epic, 1× legendary, a forest 2× common, 1× rare, 1× epic”)
+Gra: bc
+- **Zrobione w oknie (6.12):** przedmiot nieznaleziony to ciemna sylwetka z pytajnikiem i „???”, bez podpowiedzi i przymiarki; znaleziony = gracz ma go u kowala albo choć raz go wykuł (lista „odkryte” w zapisie kuźni). Broń i tarcza setu stoją na początku rzędu swojego zestawu; licznik „FOUND x / y”.
+- **Do ustalenia (pytanie 181):** skład setów według rzadkości. Dziś Bagno ma na klasę 3 zwykłe + epicki + legendarny, Dżungla 3 zwykłe + legendarny (epicki strój ma tylko Mag), Las 4 zestawy + wyjątkowy (Mag, Zwiadowca) albo 5 (Wojownik) — bez rzadkiego. Zmiana rzadkości setu zmienia też to, przy jakim losie wypada z kuźni.
+
+### D-242 Przedmioty: widoczne losowanie statystyk i mocniejszy wzrost z poziomem
+💡 propozycja · balans / przedmioty, kuźnia · 2026-12-06 · źródło: Paweł na czacie z agentem 6.12 („dalej każdy item ma przypisaną statystykę i nie są losowane; fajnie też, jakby wraz z levelem dawały coraz więcej statystyk, np. na 20 lv broń daje o wiele więcej niż na 1”)
+Gra: bc
+- **Jak jest dziś:** kuźnia losuje wartość (baza × mnożnik rzadkości 1 / 1,25 / 1,5 / 2 × rzut 0,85–1,15), ale bazy są małymi liczbami (broń Lv 1: 1, Lv 10: 3, Lv 18: 6, Lv 28: 9), więc po zaokrągleniu w Lesie rzut prawie nigdy nie zmienia wyniku, a broń z Lv 28 jest tylko 9 razy mocniejsza od startowej. Rodzaj statystyk jest stały dla przedmiotu; losowa jest tylko jedna dodatkowa od Epic.
+- **Propozycja agenta (do rozmowy, pytanie 182):** większa skala liczb (np. ×10), szerszy rzut, stromsza krzywa po poziomie i ewentualnie losowany rodzaj drugiej statystyki. To zmiana balansu walki — po stronie Karola (kuźnia, wzór postaci, potwory).
 
