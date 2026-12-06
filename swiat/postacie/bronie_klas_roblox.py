@@ -347,6 +347,15 @@ mp.Parent = acc
 acc.Parent = k
 imp:Destroy()
 local sa = mp:FindFirstChildWhichIsA("SurfaceAppearance")
+-- 6.12.2026 (Paweł: „broń szara, bez tekstury”): materiał modeli z teksturą przychodzi z zasobu z maską świecenia
+-- rbxassetid://5 (taki zasób nie istnieje) — Roblox odrzuca wtedy cały materiał i broń jest szara; maskę czyścimy
+if sa then
+	pcall(function()
+		if sa.EmissiveMaskContent.Uri == "rbxassetid://5" then
+			sa.EmissiveMaskContent = Content.none
+		end
+	end)
+end
 return string.format("OK %s: Handle %.2f×%.2f×%.2f, %s, %s %s%s%s", acc.Name, mp.Size.X, mp.Size.Y, mp.Size.Z,
 	sa and "SurfaceAppearance" or (mp.TextureID ~= "" and "TextureID" or "BEZ TEKSTURY"), att.Name,
 	tostring(att.Position), if P.efekty then string.format("; efekty: %d części, tag %s", #dzieci, P.efekty.tag) else "",

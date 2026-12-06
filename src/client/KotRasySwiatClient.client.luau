@@ -180,38 +180,49 @@ local function przymiarkaAdmina(gracz: Player?): string?
 	local v = gracz and gracz:GetAttribute("PrzymiarkaAdmina")
 	return if type(v) == "string" then v else nil
 end
-local function bronZKowala(gracz: Player?, klasa: string): Accessory?
-	local bronie = RS:FindFirstChild("BronieKlas")
+-- Paweł 6.12 („nie widzę tarczy, którą wykułem, na kocie”): broń i tarcza założone z kuźni (atrybut gracza
+-- StrojKuzni_<klasa>, pisze go serwer kuźni) mają pierwszeństwo przed przedmiotem od kowala (StrojProba_<klasa>) —
+-- tak samo jak w statystykach: egzemplarz kuźni zastępuje przedmiot kowala w swoim slocie.
+local function napisyEkwipunku(gracz: Player?, klasa: string): { string }
+	local przymiarka = przymiarkaAdmina(gracz)
+	if przymiarka then
+		return { przymiarka }
+	end
 	local k = KLASA_KOWALA[klasa]
-	local napis = przymiarkaAdmina(gracz) or (gracz and k and gracz:GetAttribute("StrojProba_" .. k))
-	if not (bronie and type(napis) == "string") then
+	local t = {}
+	if gracz and k then
+		for _, n in ipairs({ "StrojKuzni_", "StrojProba_" }) do
+			local v = gracz:GetAttribute(n .. k)
+			if type(v) == "string" and v ~= "" then
+				table.insert(t, v)
+			end
+		end
+	end
+	return t
+end
+local function akcesoriumEkwipunku(gracz: Player?, klasa: string, tarcza: boolean): Accessory?
+	local bronie = RS:FindFirstChild("BronieKlas")
+	if not bronie then
 		return nil
 	end
-	for id in string.gmatch(napis, "[^,]+") do
-		local a = bronie:FindFirstChild(id)
-		if a and a:IsA("Accessory") and a:GetAttribute("Chwyt") ~= "tarcza" then -- tarcza: tarczaZKowala niżej
-			return a
+	for _, napis in ipairs(napisyEkwipunku(gracz, klasa)) do
+		for id in string.gmatch(napis, "[^,]+") do
+			local a = bronie:FindFirstChild(id)
+			if a and a:IsA("Accessory") and (a:GetAttribute("Chwyt") == "tarcza") == tarcza then
+				return a
+			end
 		end
 	end
 	return nil
+end
+local function bronZKowala(gracz: Player?, klasa: string): Accessory?
+	return akcesoriumEkwipunku(gracz, klasa, false) -- tarcza: tarczaZKowala niżej
 end
 -- agent Karola, 3.12 (tarcze Wojownika, swiat/postacie/tarcze_gra.py): tarcza od kowala (slot OffHand) to Accessory z
 -- BronieKlas z atrybutem Chwyt = "tarcza" i korektą chwytu kota (KotZaczep, KotPos, KotRot — układ biblioteki postaci, jak
 -- akcesorium.kot w danych przymierzalni); leży na lewej łapie kota, więc idzie za klipami (wiwat, unik, ciosy)
 local function tarczaZKowala(gracz: Player?, klasa: string): Accessory?
-	local bronie = RS:FindFirstChild("BronieKlas")
-	local k = KLASA_KOWALA[klasa]
-	local napis = przymiarkaAdmina(gracz) or (gracz and k and gracz:GetAttribute("StrojProba_" .. k))
-	if not (bronie and type(napis) == "string") then
-		return nil
-	end
-	for id in string.gmatch(napis, "[^,]+") do
-		local a = bronie:FindFirstChild(id)
-		if a and a:IsA("Accessory") and a:GetAttribute("Chwyt") == "tarcza" then
-			return a
-		end
-	end
-	return nil
+	return akcesoriumEkwipunku(gracz, klasa, true)
 end
 local function trzyLiczby(v: any): { number }?
 	if type(v) ~= "string" then
@@ -820,7 +831,7 @@ end)
 player:GetAttributeChangedSignal("BronWyjeta"):Connect(rysujSlot)
 player:GetAttributeChangedSignal("Class"):Connect(rysujSlot)
 player.AttributeChanged:Connect(function(n) -- agent Karola, 27.11: broń założona u kowala
-	if string.sub(n, 1, 11) == "StrojProba_" then
+	if string.sub(n, 1, 11) == "StrojProba_" or string.sub(n, 1, 11) == "StrojKuzni_" then -- 6.12: także broń z kuźni
 		rysujSlot()
 	end
 end)

@@ -1923,3 +1923,13 @@ Gra: bc
 
 Szczegóły: wzór w `swiat/kuznia/zrodla/LogikaKuzni.luau` (`rzutStatystyk`): baza × mnożnik rzadkości (1 / 1,25 / 1,5 / 2) × rzut 0,85–1,15, najmniej 1; od Epic jedna dodatkowa statystyka (+2 / +4 / +6 według krainy). Bazy w `swiat/postacie/bronie_klas_sklep.py` (LICZBY) są robocze. Zdanie agenta (D-114): Paweł ma rację co do odczucia — przy bazie 1–3 rzut ginie w zaokrągleniu; (a) + (b) razem, (c) dopiero po próbie z graczami, bo losowy rodzaj statystyk utrudnia czytelność setów.
 **Odpowiedź:**
+
+## 183. Stare bronie Lasu są małe — przebudować na gładkie?
+- Paweł 6.12 o wykutej Różdżce z Patyka na kocie: „broń jest malutka i szara, bez tekstury”. Szarość naprawiona (błąd materiału); mały rozmiar został.
+- 14 broni Lasu to stare modele z klocków (różdżki 1,5–1,7 studa przy kocie 4,2); kostury Bagna i Dżungli są gładkie i mają ok. 2,5 studa.
+- Do wyboru: (a) przebudować 14 broni Lasu metodą gładką z ikon, w rozmiarze jak Bagno i Dżungla — najpierw jedna sztuka do oceny; (b) tylko powiększyć stare modele; (c) zostawić.
+- Agent poleca (a): (b) grozi wbijaniem różdżki w ziemię w klipie kuli ognia (uwaga Karola w `bronie_klas.py`), a styl zostaje inny niż reszta broni.
+Gra: bc
+
+Szczegóły: stare modele buduje `swiat/postacie/bronie_klas.py` (Karol, 27.11): 5 broni Maga, 4 Zwiadowcy, 5 mieczy Wojownika. Długość różdżki jest tam celowo krótka („dłuższa wbija się w ziemię w klipie kula_ognia”), więc przy przebudowie trzeba policzyć odstęp w klipach kota (jak przy Kamieniu na Kijku, `bronie_gladkie_startowe.py`). Ikony 2D tych broni już są w grze. Metoda: skill `modele-z-ikon`.
+**Odpowiedź:**

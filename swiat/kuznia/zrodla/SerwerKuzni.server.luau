@@ -257,7 +257,8 @@ end
 -- Komplet 5 części zbroi jednego setu (Shared.PremieSetow, propozycja) = procent statystyk: osobne źródło Modyfikatorów
 -- „sety” (pole procent, jak pet). Części liczymy ze slotów: egzemplarz kuźni zastępuje przedmiot kowala w swoim slocie.
 -- Atrybut gracza StrojKuzni_<klasa> = „id,id,…” przedmiotów bazowych założonych egzemplarzy, które mają model na kocie
--- (zbroje gładkie — Q166 b: tylko z kuźni); ubiera je KotRasySwiatClient razem ze strojem z przymierzalni.
+-- (zbroje gładkie — Q166 b: tylko z kuźni; od 6.12 także broń i tarcza); ubiera je KotRasySwiatClient razem ze strojem
+-- z przymierzalni, a w walce Ubieranie.strojWidoczny.
 local PremieSetow = nil
 local function premieSetow()
 	if PremieSetow == nil then
@@ -283,7 +284,10 @@ local function publikujSety(gracz, st, klasa, idsKowala)
 		local e = L.egzemplarz(st.dane, uid)
 		if e then
 			wSlotach[slot] = e.id
-			if PS.czesc[e.id] then
+			-- Paweł 6.12 („nie widzę tarczy, którą wykułem, na kocie”): założona wykuta broń i tarcza też idą do
+			-- atrybutu wyglądu — kot w świecie i w walce bierze je przed przedmiotem od kowala z tego samego slotu
+			local Pe = D.przedmioty[e.id]
+			if PS.czesc[e.id] or (Pe and Pe.klasa == klasa and (slot == "Weapon" or slot == "OffHand")) then
 				table.insert(stroj, e.id)
 			end
 		end

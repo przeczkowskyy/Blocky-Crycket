@@ -358,7 +358,10 @@ local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: a
 	if not U or not kotBezDanychKota(U, klucz, wzor) then
 		return false
 	end
-	local ids = if type(stroj) == "table" then stroj else U.strojGracza(game:GetService("Players").LocalPlayer, klucz)
+	-- 6.12 (Paweł): strój widoczny = przymierzalnia + broń i tarcza założone z kuźni (U.strojWidoczny; starszy moduł
+	-- Ubierania bez tej funkcji = jak dotąd)
+	local ids = if type(stroj) == "table" then stroj
+		else (U.strojWidoczny or U.strojGracza)(game:GetService("Players").LocalPlayer, klucz)
 	local bronie = game:GetService("ReplicatedStorage"):FindFirstChild("BronieKlas")
 	if type(ids) ~= "table" or not bronie then
 		return false

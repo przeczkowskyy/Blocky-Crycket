@@ -49,6 +49,41 @@ function U.strojGracza(gracz, klasa)
 	return L.zNapisu(gracz:GetAttribute(U.atrybut(klasa)))
 end
 
+-- Paweł 6.12.2026 („nie widzę tarczy, którą wykułem, na kocie”): strój do POKAZANIA w walce — strój z przymierzalni,
+-- a w slotach broni i tarczy przedmiot założony z kuźni (atrybut gracza StrojKuzni_<klasa>, pisze go serwer kuźni;
+-- egzemplarz kuźni zastępuje przedmiot kowala w swoim slocie, jak w statystykach). Bez wykutej broni i tarczy
+-- wynik = U.strojGracza. Okno przymierzalni dalej czyta U.strojGracza (tam liczy się to, co założone u kowala).
+function U.strojWidoczny(gracz, klasa)
+	local ids = U.strojGracza(gracz, klasa)
+	if gracz == nil or type(klasa) ~= "string" or D.klasy[klasa] == nil then
+		return ids
+	end
+	local zKuzni, jest = {}, false
+	for _, id in L.zNapisu(gracz:GetAttribute("StrojKuzni_" .. klasa)) or {} do
+		local p = D.przedmioty[id]
+		if p and (p.slot == "Weapon" or p.slot == "OffHand") and zKuzni[p.slot] == nil then
+			zKuzni[p.slot] = id
+			jest = true
+		end
+	end
+	if not jest then
+		return ids
+	end
+	local wynik = {}
+	for _, id in ids or {} do
+		local p = D.przedmioty[id]
+		if not (p and zKuzni[p.slot]) then
+			table.insert(wynik, id)
+		end
+	end
+	for _, slot in { "Weapon", "OffHand" } do
+		if zKuzni[slot] then
+			table.insert(wynik, zKuzni[slot])
+		end
+	end
+	return wynik
+end
+
 local function bezFizyki(p)
 	p.CanCollide = false
 	p.CanTouch = false
@@ -270,9 +305,13 @@ function U.dlaAktora(klasa, wzor, stroj)
 	end
 	local ids = stroj
 	if ids == nil then
-		ids = U.strojGracza(Players.LocalPlayer, klasa)
+		ids = U.strojWidoczny(Players.LocalPlayer, klasa)
 		if ids == nil then
 			return nil
+		end
+		-- gdyby plan odrzucił strój z bronią z kuźni, zostaje sam strój z przymierzalni (jak przed 6.12)
+		if not L.plan(D, klasa, ids) then
+			ids = U.strojGracza(Players.LocalPlayer, klasa)
 		end
 	end
 	local ok, plan = L.plan(D, klasa, ids)
