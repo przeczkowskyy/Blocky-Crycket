@@ -1,20 +1,20 @@
 {
- "czas": "2026-11-26 19:50",
+ "czas": "2026-12-06 00:51",
  "punkty": [
   {
    "punkt": "K00",
    "wynik": "OK",
-   "opis": "kontenery {'stroje': True, 'kowal': True, 'stan': True, 'las': True, 'mod': True, 'dane': True, 'czesci': 332, 'skrot': '9d2b5b3d8c3d', 'bazar': True, 'wydaj': True}; skrót 9d2b5b3d8c3d (lokalnie 9d2b5b3d8c3d)"
+   "opis": "kontenery {'stroje': True, 'kowal': True, 'stan': True, 'las': True, 'mod': True, 'dane': True, 'czesci': 225, 'skrot': 'd890750b0d2a', 'bazar': True, 'wydaj': True}; skrót d890750b0d2a (lokalnie d890750b0d2a)"
   },
   {
    "punkt": "K01",
    "wynik": "OK",
-   "opis": "klient {'animowany': True, 'gotowy': True}; serwer {'StanGraczaPodlaczony': True, 'SerwerKowalaGotowy': True, 'SkrotSerwera': '9d2b5b3d8c3d', 'ZgodnoscLogikiKowala': 'OK 430/430', 'PodpowiedziWlaczone': 1} (przypadków w danych 358)"
+   "opis": "klient {'animowany': True, 'gotowy': True}; serwer {'StanGraczaPodlaczony': True, 'SerwerKowalaGotowy': True, 'SkrotSerwera': 'd890750b0d2a', 'ZgodnoscLogikiKowala': 'OK 406/406', 'PodpowiedziWlaczone': 1} (przypadków w danych 346)"
   },
   {
    "punkt": "K02",
    "wynik": "OK",
-   "opis": "klasa wojownik, dostępne rycerz_miecz,rycerz_tarcza,rycerz_zbroja, strój rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza, źródła ['kowal', 'szczescie_poczatkujacego'], broń 12 / pancerz 4.5 (wzór L1: 12 / 4.5)"
+   "opis": "klasa wojownik, dostępne kot_rycerz_podworkowy_miecz,tarcza_wieko_beczki,kot_rycerz_podworkowy_zbroja, strój kot_rycerz_podworkowy_miecz,tarcza_wieko_beczki,kot_rycerz_podworkowy_zbroja, źródła ['kowal', 'szczescie_poczatkujacego'], broń 13 / pancerz 6.5 (wzór L1: 12 + 1 z zestawu / 4.5)"
   },
   {
    "punkt": "K03",
@@ -23,33 +23,33 @@
   },
   {
    "punkt": "K04",
-   "wynik": "OK",
-   "opis": "okno Pawła po E True, okno próbne False (OknoZastapione OknoKowala), wierszy w widoku serwera 7 (klasa ma 7), zamknięte jego X: True"
+   "wynik": "BŁĄD",
+   "opis": "okno Pawła po E None, okno próbne False (OknoZastapione OknoKowala), wierszy w widoku serwera 7 (klasa ma 7), zamknięte jego X: None"
   },
   {
    "punkt": "K05",
    "wynik": "OK",
-   "opis": "haczyk: {'ok': True, 'lup': {'id': 'rycerz_helm', 'nowy': True}}, napis „Nowy przedmiot: Hełm Rycerza! Założony.”; prawdziwa droga: przedmiot po 1 wygranych (przyrost tokenów)"
+   "opis": "haczyk: {'ok': True, 'lup': {'id': 'kot_rycerz_podworkowy_helm', 'nowy': True}}, napis „New item: Garnek po Zupie! Equipped.”; prawdziwa droga: przedmiot po 10 wygranych (przyrost tokenów)"
   },
   {
    "punkt": "K06",
-   "wynik": "OK",
-   "opis": "wpis kowala {'ok': True, 'statystyki': {'Constitution': 1}, 'pasywki': [], 'procent': {'Dexterity': 1.75, 'Luck': 1.75, 'Constitution': 1.75, 'Armor': 1.75, 'Strength': 1.75, 'Intelligence': 1.75}, 'lup': {'doswiadczenie': 0, 'zloto': 0}, 'tarcza': 0, 'bron': 0, 'pancerz': 2, 'zrodla': ['kowal', 'szczescie_poczatkujacego']} (oczekiwany {'pancerz': 2, 'statystyki': {'Constitution': 1}}); przedmioty z łupu na sobie ['rycerz_helm']; las {'poz': [1114, 3.3580234050750732, -700], 'po_przelocie': True}; w walce broń 12 / pancerz 6.5 (wzór L1 + przedmioty: 12 / 6.5), modele w stroju [{'kontener': 'LasPasGra', 'stroj': 'rycerz_helm,rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza', 'model': 'wojownik_lokalny'}], karta wyniku True"
+   "wynik": "BŁĄD",
+   "opis": "wpis kowala {'ok': True, 'statystyki': {'Constitution': 2}, 'pasywki': [], 'procent': {'Dexterity': 1.75, 'Luck': 1.75, 'Constitution': 1.75, 'Armor': 1.75, 'Strength': 1.75, 'Intelligence': 1.75}, 'lup': {'doswiadczenie': 0, 'zloto': 0}, 'tarcza': 0.02, 'bron': 1, 'pancerz': 3, 'zrodla': ['kowal', 'szczescie_poczatkujacego']} (oczekiwany {'bron': 1, 'pancerz': 3, 'tarcza': 0.02, 'statystyki': {'Constitution': 2}}); przedmioty z łupu na sobie ['kot_rycerz_podworkowy_helm']; las {'blad': 'chmury się nie otworzyły'}; w walce broń None / pancerz None (wzór L1 + przedmioty: 13 / 7.5), modele w stroju None, karta wyniku None"
   },
   {
    "punkt": "K07",
-   "wynik": "OK",
-   "opis": "materiały 0 → 3 (zapas rycerz_miecz); wskazówka g_kowal_zapas „Masz zapasowy przedmiot — rozbierz go u kowala w bazarze”, znacznik True"
+   "wynik": "BŁĄD",
+   "opis": "materiały 0 → 0 (zapas kot_rycerz_podworkowy_miecz); wskazówka a_brama_lesna „Walk to the Forest Gate and press E”, znacznik True"
   },
   {
    "punkt": "K08",
-   "wynik": "OK",
-   "opis": "rycerz_miecz +0 → +1; Złoto 50 (oczekiwane 50), materiały 2 (oczekiwane 2), klip radości True"
+   "wynik": "BŁĄD",
+   "opis": "kot_rycerz_podworkowy_miecz +0 → +?; Złoto 200 (oczekiwane 50), materiały 3 (oczekiwane 2), klip radości False"
   },
   {
    "punkt": "K09",
    "wynik": "OK",
-   "opis": "za mało Złota: Brakuje ci 300 Rybek.; za mało materiałów: Brakuje ci 2 materiałów — rozbierz zapasowe przedmioty z walk.; obcy przedmiot: nieznany_przedmiot; daleko: daleko; Złoto 5000"
+   "opis": "za mało Złota: You need 150 fish more.; za mało materiałów: You need 1 material more — break down spare items from fights.; obcy przedmiot: nieznany_przedmiot; daleko: daleko; Złoto 5000"
   },
   {
    "punkt": "K10",
@@ -59,12 +59,12 @@
   {
    "punkt": "K11",
    "wynik": "OK",
-   "opis": "nieposiadany rycerz_rekawice: nie_masz; dawny wygląd: dawny_niedostepny"
+   "opis": "nieposiadany kot_rycerz_podworkowy_rekawice: nie_masz; dawny wygląd: dawny_niedostepny"
   },
   {
    "punkt": "K12",
    "wynik": "?",
-   "opis": "okno zastąpione przez okno Pawła — okno próbne na małym ekranie: tekst 12 pt, okno {'lewo': 0.24769818812010044, 'gora': 0.41722196046018645, 'dol': 0.9318886043140723, 'prawo': 0.7508476141444145}; okna Pawła na telefonie ta próba nie mierzy"
+   "opis": "okno zastąpione przez okno Pawła — okno próbne na małym ekranie: tekst 12 pt, okno {'lewo': 0.29837588173575763, 'gora': 0.41722196046018645, 'dol': 0.9318886043140723, 'prawo': 0.7004620127129013}; okna Pawła na telefonie ta próba nie mierzy"
   },
   {
    "punkt": "K13",
@@ -75,8 +75,8 @@
  "dane": {
   "K02": {
    "gracz": {
-    "dostepne": "rycerz_miecz,rycerz_tarcza,rycerz_zbroja",
-    "stroj": "rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza",
+    "dostepne": "kot_rycerz_podworkowy_miecz,tarcza_wieko_beczki,kot_rycerz_podworkowy_zbroja",
+    "stroj": "kot_rycerz_podworkowy_miecz,tarcza_wieko_beczki,kot_rycerz_podworkowy_zbroja",
     "poziom": 1,
     "klasa": "wojownik",
     "materialy": 0,
@@ -88,11 +88,11 @@
       "inteligencja": 4,
       "zrecznosc": 2,
       "szczescie": 3,
-      "kondycja": 9,
+      "kondycja": 10,
       "pancerz": 4,
       "sila": 8
      },
-     "pancerz_przedmiotow": 4.5,
+     "pancerz_przedmiotow": 6.5,
      "klasa": "wojownik",
      "pet": {
       "inteligencja": 1.75,
@@ -107,16 +107,18 @@
       "ciecie"
      ],
      "tarcza": {
-      "blok": 0.2828
+      "blok": 0.3028
      },
      "bron": {
-      "obrazenia": 12
+      "obrazenia": 13
      },
      "nazwa": "Wojownik"
     },
     "mod": {
      "ok": true,
-     "statystyki": [],
+     "statystyki": {
+      "Constitution": 1
+     },
      "pasywki": [],
      "procent": {
       "Dexterity": 1.75,
@@ -130,9 +132,9 @@
       "doswiadczenie": 0,
       "zloto": 0
      },
-     "tarcza": 0,
-     "bron": 0,
-     "pancerz": 0,
+     "tarcza": 0.02,
+     "bron": 1,
+     "pancerz": 2,
      "zrodla": [
       "kowal",
       "szczescie_poczatkujacego"
@@ -143,76 +145,20 @@
   "K06": {
    "wpis": true,
    "z_lupu": [
-    "rycerz_helm"
+    "kot_rycerz_podworkowy_helm"
    ],
    "las": {
-    "poz": [
-     1114,
-     3.3580234050750732,
-     -700
-    ],
-    "po_przelocie": true
-   },
-   "walka": {
-    "bohater": {
-     "umiejetnosci": [
-      "ciecie"
-     ],
-     "pancerz_przedmiotow": 6.5,
-     "statystyki": {
-      "inteligencja": 4,
-      "zrecznosc": 2,
-      "szczescie": 3,
-      "kondycja": 10,
-      "pancerz": 4,
-      "sila": 8
-     },
-     "tarcza": {
-      "blok": 0.2828
-     },
-     "bron": {
-      "obrazenia": 12
-     },
-     "klasa": "wojownik",
-     "nazwa": "Wojownik",
-     "poziom": 1
-    },
-    "mod": {
-     "ok": true,
-     "statystyki": {
-      "Constitution": 1
-     },
-     "pasywki": [],
-     "procent": [],
-     "lup": {
-      "doswiadczenie": 0,
-      "zloto": 0
-     },
-     "tarcza": 0,
-     "bron": 0,
-     "pancerz": 2,
-     "zrodla": [
-      "kowal"
-     ]
-    },
-    "stroje": [
-     {
-      "kontener": "LasPasGra",
-      "stroj": "rycerz_helm,rycerz_zbroja,rycerz_nogawice,rycerz_miecz,rycerz_tarcza",
-      "model": "wojownik_lokalny"
-     }
-    ],
-    "karta": true
+    "blad": "chmury się nie otworzyły"
    }
   },
   "K07_wskazowka": {
-   "krok": "g_kowal_zapas",
+   "krok": "a_brama_lesna",
    "ulepszen": 0,
    "zapas": true,
    "kowal": true,
    "znacznik": true,
    "widoczne": true,
-   "tekst": "Masz zapasowy przedmiot — rozbierz go u kowala w bazarze"
+   "tekst": "Walk to the Forest Gate and press E"
   }
  }
 }

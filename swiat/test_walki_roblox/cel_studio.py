@@ -32,6 +32,11 @@ def wybierz_studio(sesja, studio_id=None, miejsce=MIEJSCE):
         if not pasujace:
             sys.exit("Nie ma okna Studio o id %s. Otwarte okna:\n%s" % (studio_id, "\n".join(_opis(o) for o in okna)))
     else:
+        # 6.12.2026: okna bez otwartego miejsca („Place is not open”, mode Unavailable) nie są kandydatami — tak samo
+        # jak w tools/studio_mcp.py first_studio_id; inaczej puste drugie okno Studio blokowało całą nocną regresję
+        z_miejscem = [o for o in okna if o.get("placeId") or o.get("mode") not in (None, "Unavailable")]
+        if z_miejscem:
+            okna = z_miejscem
         if len(okna) > 1:
             sys.exit("Otwartych okien Studio: %d — wskaż właściwe przez --studio <id>:\n%s"
                      % (len(okna), "\n".join(_opis(o) for o in okna)))

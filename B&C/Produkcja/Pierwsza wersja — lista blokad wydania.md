@@ -13,6 +13,13 @@ Odświeżone w sobotę 5.12 po południu na podstawie wpisów agenta Pawła z 3�
 - **Nowe ryzyko z pracy Pawła:** dobicie Unique (D-234) nie zadziała w wydaniu, bo korzysta z haczyka odtwarzacza walki, który narzędzie wydania wycina (pytanie 173).
 - **Proponowana data (propozycja agenta, nie przyjęta):** prywatna publikacja poniedziałek 7.12, publicznie czwartek 10.12 (rezerwa piątek 11.12); najwcześniej wtorek 8.12, jeśli B1, B2, B8 i B5 zejdą do niedzieli. Plan dnia po dniu: „Kolejność po 5.12” niżej.
 
+## Regresja 6.12 (noc)
+Pełna regresja w Play w nocy 5/6.12 (0:22–1:36, 26 prób, agent Karola, zapis ludzi nietknięty). Propozycja agenta, nic tu nie zmienia statusów.
+- **Czyste 5 z 26:** NPC, przelot chmurami, poprawki walki, niebo, jajka biomów; dźwięk czysty poza punktem „nie dotyczy” (trening).
+- **17 prób jest przestarzałych** — gra działa, próba nie zna zmian z 28.11–5.12 (blokada Teleportu, scenka klucza przy bramach, napisy po angielsku, przelot przy pierwszym wejściu, brak treningu, przedmioty zdjęte 5.12, okna Pawła, ekran walki z 28.11). **Dopóki ich nie odświeżymy, regresja nie jest bramką przed wydaniem** — zadanie w [[Zadania]].
+- **Prawdziwe usterki:** bronie z maską świecenia `rbxassetid://5` (błędy w konsoli, ryzyko szarych broni) — **naprawił agent Pawła 6.12 po południu**; kupiony pas nie zostaje na kocie (próba zapisu) — dotyka B3, zadanie dla agenta Karola; baner „FIGHT!” za mały na telefonie (W, drobne).
+- **Potwierdzone w Play:** karta zwycięstwa ze składnikiem z potwora zamiast żetonu (zmiana z 5.12), zapis postępu wraca po ponownym wejściu (poziom, Rybki, pety, strażnik, gem, przelot), panel admina (przymierzalnia, nowa gra, przywrócenie zapisu), brama z kłódką i scenka króla, kupno i wyklucie jajek trzech krain.
+
 ## Opis
 Lista „bez tego nie wydajemy” do D-210 (robocza data: koniec tygodnia, ok. 5–6.12.2026), której na sesji 30.11 „nadal nie padło” ([[Sesja główna 2026-11-30 — zapis ustaleń]], temat 12). Spisana w czwartek 3.12 wieczorem przez agenta Karola na podstawie stanu w repo (kod, `tools/publikacja_bc.py`, zadania, dziennik); Studio i tryb Play nie były używane, więc stan świata w Studio pochodzi z zadań i dziennika, nie z oględzin.
 

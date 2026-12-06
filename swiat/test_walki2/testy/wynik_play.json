@@ -30,7 +30,7 @@
   ],
   [
    "1d. walka z panelu (wojownik/lesny_slime/1): licznik tur = silnik, łup na panelu = dziennik",
-   true
+   false
   ],
   [
    "1e. po pełnej walce JESZCZE RAZ od razu dostępne",
@@ -78,7 +78,7 @@
   ],
   [
    "2.2 wojownik/muchomornik/5 ×4: licznik tur = silnik, łup na panelu = dziennik",
-   true
+   false
   ],
   [
    "2.3 wojownik/straznik_lasu/10 ×4: panel wyniku",
@@ -98,7 +98,7 @@
   ],
   [
    "2.3 wojownik/straznik_lasu/10 ×4: licznik tur = silnik, łup na panelu = dziennik",
-   true
+   false
   ],
   [
    "2.4 zwiadowca/cierniowy_wilk/5 ×4: panel wyniku",
@@ -118,7 +118,7 @@
   ],
   [
    "2.4 zwiadowca/cierniowy_wilk/5 ×4: licznik tur = silnik, łup na panelu = dziennik",
-   true
+   false
   ],
   [
    "2.5 zwiadowca/lesny_troll/10 ×4: panel wyniku",
@@ -138,7 +138,7 @@
   ],
   [
    "2.5 zwiadowca/lesny_troll/10 ×4: licznik tur = silnik, łup na panelu = dziennik",
-   true
+   false
   ],
   [
    "2.6 zwiadowca/lesny_slime/1 ×4: panel wyniku",
@@ -158,7 +158,7 @@
   ],
   [
    "2.6 zwiadowca/lesny_slime/1 ×4: licznik tur = silnik, łup na panelu = dziennik",
-   true
+   false
   ],
   [
    "2.7 mag/muchomornik/10 ×4: panel wyniku",
@@ -178,7 +178,7 @@
   ],
   [
    "2.7 mag/muchomornik/10 ×4: licznik tur = silnik, łup na panelu = dziennik",
-   true
+   false
   ],
   [
    "2.8 mag/straznik_lasu/1 ×4: panel wyniku",
@@ -198,7 +198,7 @@
   ],
   [
    "2.8 mag/straznik_lasu/1 ×4: licznik tur = silnik, łup na panelu = dziennik",
-   true
+   false
   ],
   [
    "2.9 mag/cierniowy_wilk/5 ×4: panel wyniku",
@@ -218,7 +218,7 @@
   ],
   [
    "2.9 mag/cierniowy_wilk/5 ×4: licznik tur = silnik, łup na panelu = dziennik",
-   true
+   false
   ],
   [
    "2. każda klasa walczyła z ≥ 3 różnymi przeciwnikami",
@@ -242,7 +242,7 @@
   ],
   [
    "3a. długa walka 24 tur (wojownik/lesny_slime/1): licznik tur = silnik, łup na panelu = dziennik",
-   true
+   false
   ],
   [
    "3a'. długa walka: odtworzenie trwa ≥ czas dziennika (nic nie skrócone)",
@@ -266,31 +266,31 @@
   ],
   [
    "3b. krótka walka 4 tury (mag/cierniowy_wilk/1): licznik tur = silnik, łup na panelu = dziennik",
-   true
+   false
   ],
   [
    "3c. klik ×4 w trakcie walki zmienia tempo",
-   true
+   false
   ],
   [
    "3d. najdłuższa walka 54 tur przy ×4: panel wyniku",
-   true
+   false
   ],
   [
    "3d. najdłuższa walka 54 tur przy ×4: dziennik z serwera = port Pythona",
-   true
+   false
   ],
   [
    "3d. najdłuższa walka 54 tur przy ×4: każde zdarzenie obsłużone, bez braków i błędów",
-   true
+   false
   ],
   [
    "3d. najdłuższa walka 54 tur przy ×4: paski = dziennik (po każdym zdarzeniu i na końcu)",
-   true
+   false
   ],
   [
    "3d. najdłuższa walka 54 tur przy ×4: licznik tur = silnik, łup na panelu = dziennik",
-   true
+   false
   ],
   [
    "3e. ×4 skraca odtwarzanie (czas z planu odtwarzacza, finał w ×1)",
@@ -298,11 +298,11 @@
   ],
   [
    "3f. POMIŃ → panel wyniku od razu",
-   true
+   false
   ],
   [
    "3g. po POMIŃ: panel wyniku",
-   true
+   false
   ],
   [
    "3g. po POMIŃ: dziennik z serwera = port Pythona",
@@ -310,23 +310,23 @@
   ],
   [
    "3g. po POMIŃ: każde zdarzenie obsłużone, bez braków i błędów",
-   true
+   false
   ],
   [
    "3g. po POMIŃ: paski = dziennik (po każdym zdarzeniu i na końcu)",
-   true
+   false
   ],
   [
    "3g. po POMIŃ: licznik tur = silnik, łup na panelu = dziennik",
-   true
+   false
   ],
   [
    "3h. po POMIŃ za zgodą serwera JESZCZE RAZ od razu dostępne (D-078: gracz wolny od razu)",
-   true
+   false
   ],
   [
    "3j. serwer zwolnił sesję (NastepnaWalkaOd ≤ teraz)",
-   true
+   false
   ],
   [
    "3k. JESZCZE RAZ → nowa walka (ten sam wybór)",
@@ -447,56 +447,56 @@
  ],
  "pomiary": [
   {
-   "OstatniCzasTrwania": 24.93,
-   "OstatniaSredniaKlatki": 16.73,
-   "OstatniP95Klatki": 18.22,
-   "OstatniaMaksKlatki": 75.05,
-   "OstatniKosztSkryptuSredni": 0.6,
-   "OstatniKosztSkryptuP95": 1.64,
-   "OstatniKosztSkryptuMaks": 3.87,
-   "OstatniaLiczbaInstancji": 1571,
+   "OstatniCzasTrwania": 24.92,
+   "OstatniaSredniaKlatki": 16.76,
+   "OstatniP95Klatki": 29.22,
+   "OstatniaMaksKlatki": 98.61,
+   "OstatniKosztSkryptuSredni": 0.56,
+   "OstatniKosztSkryptuP95": 1.6,
+   "OstatniKosztSkryptuMaks": 3.04,
+   "OstatniaLiczbaInstancji": 1484,
    "OstatniaLiczbaUjec": 13,
-   "OstatniCzasPrzygotowania": 164,
-   "OstatniCzasSerwera": 69.1,
+   "OstatniCzasPrzygotowania": 154,
+   "OstatniCzasSerwera": 85.9,
    "OstatnieTempo": 1,
    "nazwa": "wojownik/lesny_slime/1 ×1",
    "czas_dziennika": 17.6,
    "tury": 11
   },
   {
-   "OstatniCzasTrwania": 39.78,
+   "OstatniCzasTrwania": 39.76,
    "OstatniaSredniaKlatki": 16.68,
-   "OstatniP95Klatki": 18.23,
-   "OstatniaMaksKlatki": 47.75,
-   "OstatniKosztSkryptuSredni": 0.6,
-   "OstatniKosztSkryptuP95": 1.7,
-   "OstatniKosztSkryptuMaks": 3.16,
-   "OstatniaLiczbaInstancji": 1646,
+   "OstatniP95Klatki": 29.2,
+   "OstatniaMaksKlatki": 61.56,
+   "OstatniKosztSkryptuSredni": 0.54,
+   "OstatniKosztSkryptuP95": 1.55,
+   "OstatniKosztSkryptuMaks": 2.66,
+   "OstatniaLiczbaInstancji": 1614,
    "OstatniaLiczbaUjec": 22,
-   "OstatniCzasPrzygotowania": 181,
-   "OstatniCzasSerwera": 63.4,
+   "OstatniCzasPrzygotowania": 178,
+   "OstatniCzasSerwera": 60.9,
    "OstatnieTempo": 1,
    "nazwa": "długa 24 tur ×1",
    "czas_dziennika": 33.1,
    "tury": 24
   },
   {
-   "OstatniCzasTrwania": 17.33,
+   "OstatniCzasTrwania": 17.34,
    "OstatniaSredniaKlatki": 16.7,
-   "OstatniP95Klatki": 18.28,
-   "OstatniaMaksKlatki": 60.29,
-   "OstatniKosztSkryptuSredni": 0.68,
-   "OstatniKosztSkryptuP95": 1.87,
-   "OstatniKosztSkryptuMaks": 3.24,
-   "OstatniaLiczbaInstancji": 2334,
+   "OstatniP95Klatki": 29.2,
+   "OstatniaMaksKlatki": 61.39,
+   "OstatniKosztSkryptuSredni": 0.57,
+   "OstatniKosztSkryptuP95": 1.62,
+   "OstatniKosztSkryptuMaks": 3.04,
+   "OstatniaLiczbaInstancji": 2247,
    "OstatniaLiczbaUjec": 7,
-   "OstatniCzasPrzygotowania": 178,
-   "OstatniCzasSerwera": 47.2,
+   "OstatniCzasPrzygotowania": 166,
+   "OstatniCzasSerwera": 56.4,
    "OstatnieTempo": 1,
    "nazwa": "krótka 4 tury ×1",
    "czas_dziennika": 10.2,
    "tury": 4
   }
  ],
- "data": "2026-11-26 21:07"
+ "data": "2026-12-06 01:21"
 }

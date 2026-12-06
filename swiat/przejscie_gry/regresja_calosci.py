@@ -38,7 +38,9 @@ PROBY = [
     ("pety dzungla", ["swiat/pety_proba/testy/proba_play.py", "{w}/pety_dzungla", "--dzungla", "--bez-zrzutow"], 1500),
     ("kowal", ["swiat/kowal_proba/testy/proba_play.py", "--bez-zrzutow"], 1200),
     ("stroje", ["swiat/stroje_proba/testy/proba_play.py", "--bez-zrzutow"], 1500),
-    ("bohater", ["swiat/bohater_swiat/testy/proba_play.py", "{w}/bohater", "--bez-zrzutow"], 1200),
+    # 6.12.2026: bez próby „bohater” — bohatera z klocków (Workspace/BohaterSwiat) wyłącza w grze KotRasySwiat od 26.11
+    # (po świecie chodzi kot, sesja 30.11); próba włącza go na siłę i oblewa 18 punktów, w zwykłej grze błędu nie ma
+    # ("bohater", ["swiat/bohater_swiat/testy/proba_play.py", "{w}/bohater", "--bez-zrzutow"], 1200),
     ("cutscenka", ["swiat/cutscenka_biomu/testy/proba_play.py", "{w}/cutscenka", "--bez-zrzutow"], 900),
     ("npc", ["swiat/npc_gra/testy/proba_play.py", "{w}/npc", "--bez-zrzutow"], 600),
     ("sklep", ["swiat/sklep_proba/testy/proba_play.py", "--bez-zrzutow", "--wynik", "{w}/sklep/wynik_play.json"], 1200),
@@ -50,6 +52,13 @@ PROBY = [
     ("walka poprawki", ["swiat/test_walki2/testy/test_poprawek_play.py"], 1500),
     # 19.11.2026 (D-110): zapis postępu — na magazynie próby (…_Studio_Proba), nie na zapisie człowieka
     ("zapis", ["swiat/stan_gracza/testy/proba_zapisu.py", "{w}/zapis"], 1200),
+    # 6.12.2026: pakiety od 1.12 (panel admina, niebo, brama z kłódką, jajka biomów, kuźnia Pawła); kuźnia pisze wynik
+    # do śledzonego swiat/kuznia/testy/wynik_play.json — po regresji nie commitować go razem z naszymi plikami
+    ("panel admina", ["swiat/panel_admina/testy/proba_play.py", "{w}/panel_admina"], 1200),
+    ("niebo", ["swiat/niebo/testy/proba_play.py", "{w}/niebo"], 900),
+    ("brama klodka", ["swiat/brama_klodka/testy/proba_play.py", "{w}/brama_klodka", "--bez-zrzutow"], 1500),
+    ("jajka", ["swiat/jajka_biomow/testy/proba_play.py", "{w}/jajka", "--bez-zrzutow"], 1500),
+    ("kuznia", ["swiat/kuznia/testy/proba_play.py"], 1200),
 ]
 
 

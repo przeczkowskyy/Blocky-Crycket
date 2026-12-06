@@ -1,5 +1,5 @@
 {
- "data": "2026-11-26 21:13",
+ "data": "2026-12-06 01:27",
  "wynik": "27/27",
  "testy": [
   {
@@ -40,7 +40,7 @@
   {
    "test": "kadr rozszarpanie (wojownik/cierniowy_wilk/1, zd. 5, wrecz)",
    "ok": true,
-   "opis": "zaBroniacym: atak w kadrze 1.00 odsł. 0.72 | cel w kadrze 0.68 odsł. 0.68"
+   "opis": "zaBroniacym: atak w kadrze 1.00 odsł. 1.00 | cel w kadrze 0.91 odsł. 0.91"
   },
   {
    "test": "kadr chmura_zarodnikow (wojownik/muchomornik/1, zd. 5, chmura)",
@@ -50,7 +50,7 @@
   {
    "test": "kadr ogluszajace_uderzenie (wojownik/lesny_troll/1, zd. 6, wrecz)",
    "ok": true,
-   "opis": "zaBroniacym: atak w kadrze 1.00 odsł. 0.82 | cel w kadrze 0.82 odsł. 0.82"
+   "opis": "zaBroniacym: atak w kadrze 1.00 odsł. 0.76 | cel w kadrze 1.00 odsł. 1.00"
   },
   {
    "test": "kadr uscisk_korzeni (mag/straznik_lasu/1, zd. 8, w_klipie)",
@@ -70,27 +70,27 @@
   {
    "test": "ogluszenie od ogluszajace_uderzenie (wojownik/lesny_troll/5 ziarno 209465, zd. 8)",
    "ok": true,
-   "opis": "napisy ['−102', 'OGŁUSZENIE!']; ozdoba Gwiazdka: 6 szt."
+   "opis": "napisy ['-102', 'STUN!']; ozdoba Gwiazdka: 6 szt."
   },
   {
    "test": "ogluszenie od uscisk_korzeni (wojownik/straznik_lasu/5 ziarno 104736, zd. 12)",
    "ok": true,
-   "opis": "napisy ['OGŁUSZENIE!']; ozdoba Pnacze: 3 szt."
+   "opis": "napisy ['-100', 'STUN!']; ozdoba Pnacze: 3 szt."
   },
   {
    "test": "spowolnienie od lodowy_pocisk (mag/lesny_slime/5 ziarno 418923, zd. 15)",
    "ok": true,
-   "opis": "napisy ['−122', 'SPOWOLNIENIE!']; ozdoba Krysztal: 5 szt."
+   "opis": "napisy ['POW!', '-122', 'SLOW!']; ozdoba Krysztal: 5 szt."
   },
   {
    "test": "odmiana w panelu wyniku (tury: 4, zdarzenia: 6, wygrana)",
    "ok": true,
-   "opis": "Cierniowy Wilk (poz. 1) pokonany w 4 turach | dziennik policzył serwer  •  ziarno 879054  •  4 tury  •  6 zdarzeń  •  10.2 s"
+   "opis": "THORN WOLF (LV 1) defeated in 4 turns | battle log computed by server  •  seed 879054  •  4 turns  •  6 events  •  10.2 s"
   },
   {
    "test": "odmiana w panelu wyniku (tury: 24, zdarzenia: 26, wygrana)",
    "ok": true,
-   "opis": "Leśny Slime (poz. 1) pokonany w 24 turach | dziennik policzył serwer  •  ziarno 910727  •  24 tury  •  26 zdarzeń  •  33.1 s"
+   "opis": "FOREST SLIME (LV 1) defeated in 24 turns | battle log computed by server  •  seed 910727  •  24 turns  •  26 events  •  33.1 s"
   },
   {
    "test": "paski, tura i efekty = silnik (wojownik/cierniowy_wilk/1 ziarno 53484, 14 zdarzeń)",
@@ -120,12 +120,12 @@
   {
    "test": "odmowa za_daleko → dymek z powodem",
    "ok": true,
-   "opis": "{'dymek': 'Za daleko od tablicy — podejdź bliżej i spróbuj jeszcze raz.', 'stan': 'odmowa', 'komunikat': 'Za daleko od tablicy — podejdź bliżej i spróbuj jeszcze raz.', 'odmowa': 'za_daleko'}"
+   "opis": "{'dymek': 'Too far from the board — come closer and try again.', 'stan': 'odmowa', 'komunikat': 'Too far from the board — come closer and try again.', 'odmowa': 'za_daleko'}"
   },
   {
    "test": "odmowa zly_wybor przy tablicy → panel z komunikatem",
    "ok": true,
-   "opis": "{'panel': True, 'odmowa': 'zly_wybor', 'status': 'Serwer nie przyjął tego wyboru — wybierz jeszcze raz.'}"
+   "opis": "{'panel': True, 'odmowa': 'zly_wybor', 'status': \"The server didn't accept this choice — pick again.\"}"
   },
   {
    "test": "konsola bez komunikatów z TestWalki2",
