@@ -2,8 +2,26 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-06T14:26:54+01:00",
+ "aktualizacja": "2026-12-06T14:40:42+01:00",
  "prace": [
+  {
+   "id": "bronie-lasu-gladkie",
+   "tytul": "Bronie Lasu Maga gladkie z ikon (zamiast starych modeli)",
+   "stan": "w_toku",
+   "start": "2026-12-06T14:40:42+01:00",
+   "koniec_szacowany": "2026-12-06T16:40:42+01:00",
+   "aktualizacja": "2026-12-06T14:40:42+01:00",
+   "obszary": [
+    "model:mag_rozdzka_z_patyka",
+    "model:mag_rozdzka_ze_swieczki",
+    "model:mag_kostur_ucznia",
+    "model:mag_kostur_z_miotly",
+    "model:mag_walek_czarodziejski",
+    "swiat/postacie/bronie_gladkie_las_mag.py"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
