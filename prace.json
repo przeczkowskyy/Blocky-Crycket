@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-06T01:37:46+01:00",
+ "aktualizacja": "2026-12-06T01:42:05+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -34,20 +34,6 @@
     "src/server/Walka/**",
     "swiat/postacie/zbroje_gladkie*",
     "studio:ZbrojeKota"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "tabliczki-potworow",
-   "tytul": "Tabliczki potworow: grafiki w kliencie potworow",
-   "stan": "w_toku",
-   "start": "2026-12-06T01:37:46+01:00",
-   "koniec_szacowany": "2026-12-06T02:37:46+01:00",
-   "aktualizacja": "2026-12-06T01:37:46+01:00",
-   "obszary": [
-    "swiat/las_potwory/zrodla/KlientPotworow.client.luau",
-    "studio:LasPotwory"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
