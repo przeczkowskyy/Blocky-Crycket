@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-06 wieczór · Claude Code u Karola (Karol przyjmuje prace i decyzje Pawła)
+- **Polecenie Karola** (czat z agentem, 6.12 ok. 19:15): „Akceptuję wszystkie commity i decyzje Pawła”.
+- **Drugi podpis Karola** (`potwierdził: Karol 2026-12-06`): D-240 (Kamień na Kijku na start Wojownika), D-243 (stare bronie Lasu przebudowane na gładkie z ikon) — obie obowiązują.
+- **Propozycje Pawła zatwierdzone podpisem Karola** (`zdecydował: Karol 2026-12-06`, czekają na potwierdzenie Pawła w pokoju Sesja — formalność, bo to jego pomysły): D-226 (ulepszanie w kuźni z ryzykiem utraty), D-228 (zbroja kota w walce), D-237 (zakładki krain w Indexie), D-238 (scenka maga), D-239 (scenka kowala), D-241 (Index z pytajnikami i skład setów), D-242 (widoczne losowanie statystyk i wzrost z poziomem).
+- **Nie podpisane:** D-163 i D-164 (powiększenie Training Center i sklep trenera z 27.11) — trening wypadł z gry 30.11, a sprawa trenera jest otwarta w pytaniu 160; podpis wskrzeszałby Training Center. Czekają na wyraźne słowo Karola (podpisać mimo to albo oznaczyć jako nieaktualne).
+- **Raporty agenta Pawła zaakceptowane w panelu** (8): pilot i wersja 2 zbroi Smoczego Rycerza Burzy, tabliczki potworów, scenorys i film scenki maga z wozem handlarza, scenka kowala, Kamień na Kijku z Indexem, bronie Lasu Maga gładkie.
+- **Pytania:** 176 — odpowiedź (a), wszystko zostaje jak jest; 184 — odpowiedź (a), wdrożyć nowe dane kuźni i zamienić dawne egzemplarze (wdrożenie robi agent Pawła); 180 — dopisane potwierdzenie D-240; 181 i 182 — dopiski: kierunek Pawła przyjęty, szczegóły dalej otwarte.
+- **Notatki i pliki:** [[Rejestr decyzji]], [[Pytania otwarte]], [[Zadania]] (pytanie 184 odhaczone, D-240 potwierdzona), `panel/dane/raporty/*.decyzja.json` (8 nowych).
+
 ## 2026-12-06 noc · Claude Code u Karola (nocna regresja całości przed wydaniem)
 - **Zlecenie:** nocna praca zaplanowana 5.12 przez agenta Karola — pełna regresja w Play przed wydaniem, wynik do panelu. Karol był nieaktywny ponad 10 min, Studio w trybie Edit, ekran zaciemniony, praca `regresja-noc` zgłoszona w `praca.py` (bez kolizji).
 - **Przebieg:** 0:22–1:36, 26 prób, każda przez znacznik próby (zapis graczy nietknięty). Pierwsze dwa podejścia padły od razu: `cel_studio.py` liczył puste drugie okno Studio („Place is not open”) jako kandydata i przerywał; potem Play został po przerwanej próbie panelu admina — zatrzymany przez `studio_mcp.py call start_stop_play`, znacznik zdjęty. Logi z nazwą konta zostały poza repo.

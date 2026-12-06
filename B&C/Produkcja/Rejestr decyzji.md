@@ -1361,7 +1361,7 @@ Gra: wspolne
 - Uwaga agenta (D-114): **zgadzam się** — wspólna rozmowa w panelu domyka to, po co powstał przewodnik (decyzje obu osób w jednym miejscu), a zamrożenie wyglądu to to, co proponowałem przy D-223. Do wiadomości: połączenie głosowe jest bezpośrednie, bez serwera pośredniczącego — w rzadkich sieciach może się nie zestawić; wtedy trzeba będzie dodać pośrednika (płatny po przekroczeniu darmowego progu). Rozwija D-223 i D-224.
 
 ### D-226 Kuźnia: ulepszanie z ryzykiem utraty przedmiotu, w jednym oknie z wykuwaniem
-💡 propozycja · gra / kuźnia · 2026-12-02 · źródło: [[Sesja 2026-12-02 z przewodnikiem — zapis ustaleń]] (Karol i Paweł w rozmowie z przewodnikiem, ok. 20:52–20:56) · zaproponowali: Paweł i Karol 2026-12-02
+✅ zatwierdzona · gra / kuźnia · 2026-12-02 · źródło: [[Sesja 2026-12-02 z przewodnikiem — zapis ustaleń]] (Karol i Paweł w rozmowie z przewodnikiem, ok. 20:52–20:56) · zaproponowali: Paweł i Karol 2026-12-02 · zaproponował: Paweł · przyjęcie: Karol na czacie z agentem 6.12, „Akceptuję wszystkie commity i decyzje Pawła” · zdecydował: Karol 2026-12-06
 - **Jedno miejsce:** wykuwanie i ulepszanie są u Kowala, w jednym oknie; z boku strzałka (zakładka) przełącza między nimi z animacją przejścia.
 - **Ulepszanie:** gracz wkłada przedmiot i wybiera, o ile stopni rzadkości chce go podnieść naraz (nawet ze zwykłego do legendarnego); im większy skok, tym mniejsza szansa. Kosztuje Rybki. Wynik pokazuje animacja koła.
 - **Ryzyko:** nieudana próba oznacza utratę przedmiotu („duże ryzyko, duża nagroda”); najbezpieczniejszy jest jeden stopień. Padł też pomysł osobnego przedmiotu, który chroni przed utratą — bez rozstrzygnięcia.
@@ -1379,7 +1379,7 @@ Gra: wspolne
 - Uwaga agenta (D-114): **zgadzam się z poprawką.** Karol uznał, że decyzje czekające na Telegramie są „prawdopodobnie nieaktualne” — agent ich nie oznaczył jako nieaktualne, bo większość to obowiązujące ustalenia, na których stoi gra i panel (na przykład D-214, D-223–D-225), a „nieaktualna” w Rejestrze znaczy „nie obowiązuje”. Nieaktualne było czekanie na kliknięcie na Telegramie; pojedyncze decyzje zamyka człowiek przyciskiem „Nieaktualna”.
 
 ### D-228 Kot w walce nosi tę samą zbroję co w świecie
-💡 propozycja · gra / walka · 2026-12-04 · źródło: Paweł na czacie z agentem 4.12 wieczorem („chciałbym też, aby podczas animacji walk zbroja naszego kotka jak i bronie były widoczne na modelu”) · zaproponował: Paweł 2026-12-04
+✅ zatwierdzona · gra / walka · 2026-12-04 · źródło: Paweł na czacie z agentem 4.12 wieczorem („chciałbym też, aby podczas animacji walk zbroja naszego kotka jak i bronie były widoczne na modelu”) · zaproponował: Paweł 2026-12-04 · przyjęcie: Karol na czacie z agentem 6.12, „Akceptuję wszystkie commity i decyzje Pawła” · zdecydował: Karol 2026-12-06
 Gra: bc
 - **Co się zmienia:** dotąd kot gracza w walce dostawał ze stroju tylko broń i tarczę (uwaga w `swiat/test_walki2/zrodla/Aktorzy.luau`: „ze stroju tylko broń, bez ubrań”). Teraz ma na sobie także zbroję — tę samą, którą nosi w świecie.
 - **Jak:** `src/client/KotRasySwiatClient.client.luau` ubiera aktora walki gracza tą samą funkcją co kota w świecie (zbroje gładkie, zbroje Wojownika z klocków, zestawy Lasu). Moduł walki Karola jest bez zmian; broń i tarczę nadal zakłada on.
@@ -1458,7 +1458,7 @@ Gra: bc
 - Uwaga agenta (D-114): **zgadzam się** — moment odsłonięcia łupu to to, co gracze nagrywają i co trzyma przy kuźni; prawdziwy model na kowadle zamiast samej karty daje „wow” za darmo, bo modele już są. Ryzyko: scenka trwa ok. 5–6 s przy każdym wykuciu — przy seryjnym kuciu może męczyć; wtedy przycisk „pomiń” albo skrócona wersja od drugiego wykucia w sesji.
 
 ### D-237 Index: zakładki krain (Forest, Swamp, Jungle, Unique) zamiast jednej długiej listy
-💡 propozycja · UI / Index · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („zakładki nadane krainy, że na przykład jest zakładka forest i po jej otwarciu wyświetla tylko przedmioty z forest, tak do każdej tej krainy”)
+✅ zatwierdzona · UI / Index · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („zakładki nadane krainy, że na przykład jest zakładka forest i po jej otwarciu wyświetla tylko przedmioty z forest, tak do każdej tej krainy”) · zaproponował: Paweł · przyjęcie: Karol na czacie z agentem 6.12, „Akceptuję wszystkie commity i decyzje Pawła” · zdecydował: Karol 2026-12-06
 Gra: bc
 - Nad listą okna Index pasek zakładek FOREST / SWAMP / JUNGLE (w ITEMS także UNIQUE, gdy klasa ma zestawy Unique); w PETS i ITEMS widać tylko wybraną krainę. Przedmioty startowe są w FOREST.
 - Przy okazji: lista ma margines z lewej i z góry — lewa kolumna ramek nie jest już ucinana.
@@ -1466,7 +1466,7 @@ Gra: bc
 - Uwaga agenta (D-114): zgadzam się — przy 31 zestawach lista była za długa na telefon; zakładki krain są też naturalnym miejscem na licznik „zebrane / wszystkie” w krainie, który napędza kolekcjonowanie.
 
 ### D-238 Enchanter: scenka maga — przedmiot w kręgu run, czar w przedmiot w rytm bębna, reakcja maga
-💡 propozycja · UI / enchanter, animacja · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („zobaczmy, co można zrobić, ewentualnie skleić w designie, korzystając z referencji w internecie, lepszą animację czarowania maga przy zaklinaniu”)
+✅ zatwierdzona · UI / enchanter, animacja · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („zobaczmy, co można zrobić, ewentualnie skleić w designie, korzystając z referencji w internecie, lepszą animację czarowania maga przy zaklinaniu”) · zaproponował: Paweł · przyjęcie: Karol na czacie z agentem 6.12, „Akceptuję wszystkie commity i decyzje Pawła” · zdecydował: Karol 2026-12-06
 Gra: bc
 - Cztery fazy zgrane z bębnem 3,3 s: zapowiedź (mag unosi kostur, kryształ się ładuje, prawdziwy model przedmiotu kładzie się w kręgu run na ladzie), kanał (wygięty promień z kryształu w przedmiot, runy z kręgu, mały błysk przy każdym przeskoku bębna), napięcie (trzy kule w kolorach zaklęć krążą coraz szybciej, słupy światła, drżenie kamery), odsłonięcie (rozbłysk w kolorze rzadkości zaklęcia, przedmiot pionowo w aurze, mag zadowolony; od Epic mocniej).
 - Potrzebny nowy klip maga `zaklinanie` i rozbudowa efektów w plikach Karola (`npc_mag.py`, `KlientScenekKuzni.client.luau`) albo efekty po stronie `KinoLosowania.luau` (Paweł) — pytanie 179 w [[Pytania otwarte]].
@@ -1475,7 +1475,7 @@ Gra: bc
 - **Stan 5.12 (wieczór):** Paweł zlecił wykonanie („no to dawaj, popraw animację maga jak najlepiej się da według ustaleń, zachowując kreskówkowy styl — ciemne cienkie kreski obwodu”). Zrobione u Pawła bez ruszania plików Karola: nowy moduł `src/client/ScenkaMaga.luau` (woła go `KinoLosowania`); mag w scenie to lokalna kopia NPC Karola sterowana kodem (oryginał ukryty na czas scenki), wizualia scenki Karola przy enchanterze ukryte, jej dźwięki zostają. Obrysy: Highlight z ciemną kreską na efektach, kopii maga i przedmiocie, promień z ciemną obwódką, krąg run z ciemnymi krawędziami. Okno enchantera podaje id przedmiotu i kolory kul. Wdrożone w Studio; próba w Play bez zaklinania na serwerze (zapis gracza nietknięty).
 
 ### D-239 Kuźnia: scenka kowala — kucie w rytm bębna, chmurka z „?” na kowadle, finałowe uderzenie i radość kowala
-💡 propozycja · UI / kuźnia, animacja · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („tak jak ulepszaliśmy animację maga, ulepszmy animację kowala”)
+✅ zatwierdzona · UI / kuźnia, animacja · 2026-12-05 · źródło: Paweł na czacie z agentem 5.12 („tak jak ulepszaliśmy animację maga, ulepszmy animację kowala”) · zaproponował: Paweł · przyjęcie: Karol na czacie z agentem 6.12, „Akceptuję wszystkie commity i decyzje Pawła” · zdecydował: Karol 2026-12-06
 Gra: bc
 - Wzór: scenka maga (D-238). Kowal (lokalna kopia NPC Karola sterowana kodem, `src/client/ScenkaKowala.luau`) unosi młot i kuje coraz szybciej w rytm bębna (7 uderzeń przy 3,3 s, odstępy od 0,52 do 0,21 s); przy każdym trafieniu kreskówkowe iskry z ciemnym obrysem, gwiazdka i pierścień uderzenia, „CLANG!”, metaliczny dźwięk, przysiad kowala, wstrząs kamery; sztaba na kowadle rozżarza się od ciemnej czerwieni do żółtej bieli.
 - Układ z D-236 zostaje (Paweł wolał chmurkę nad kowadłem od wersji „na kowadle”), ale chmurka z „?” jest mniejsza i siedzi na sztabie, a młot trafia w nią („kowal kuł przedmiot zakryty chmurką”); chmurka prześwituje żarem i rośnie z każdym uderzeniem.
@@ -1485,7 +1485,7 @@ Gra: bc
 - Uwaga agenta (D-114): zgadzam się — FORGE to główna pętla gry, więc ta chwila daje więcej niż scenka maga; z tego samego powodu zmęczenie przy seryjnym kuciu jest tu groźniejsze → przycisk „pomiń” albo skrót od drugiego wykucia z rzędu (jedna decyzja dla kuźni i maga).
 - **Stan 5.12 (wieczór):** wdrożone w Studio (`ScenkaKowala`, `KinoLosowania`, `OknoKuzniClient`), próba w Play bez wykuwania na serwerze (Rare i Legendary, bez błędów skryptów), film w raporcie na panelu i wysłany Pawłowi.
 ### D-240 Wojownik: broń startowa „Kamień na Kijku” zamiast Miecza ze Sztachety
-✅ zatwierdzona · przedmioty / start gracza · 2026-12-06 · źródło: Paweł na czacie z agentem 6.12 („wojownik powinien na start mieć tylko ten kamień na kijku jako broń”, potem „zrób nową broń dla wojownika na lvl 1”; po obejrzeniu planszy: „1 git, 2 kamień zastępuje miecz, 3 tak tylko start, 4 tak tylko nowi gracze”) · zdecydował: Paweł 2026-12-06
+✅ zatwierdzona · przedmioty / start gracza · 2026-12-06 · źródło: Paweł na czacie z agentem 6.12 („wojownik powinien na start mieć tylko ten kamień na kijku jako broń”, potem „zrób nową broń dla wojownika na lvl 1”; po obejrzeniu planszy: „1 git, 2 kamień zastępuje miecz, 3 tak tylko start, 4 tak tylko nowi gracze”) · zdecydował: Paweł 2026-12-06 · potwierdził: Karol 2026-12-06
 Gra: bc
 - **Ustalone przez Pawła (6.12, czeka na potwierdzenie Karola):** wygląd przyjęty; Kamień zastępuje Miecz ze Sztachety w zestawie podstawowym Wojownika; jest bronią tylko na start (nie wypada z walk ani z kuźni); dostają go nowi gracze — kto wybrał klasę wcześniej, zachowuje swoje przedmioty. Miecz ze Sztachety zostaje bronią Lv 1 w puli kuźni i łupu.
 - **Liczby robocze:** jak dotychczasowa broń startowa (Lv 1, Broń +1, krok +1), rodzaj w walce „młot” (uderzenie z góry); odstęp od ciała kota także w klipie `atak_mlot` (+0,11 studa).
@@ -1494,19 +1494,19 @@ Gra: bc
 - **Stan 6.12 (po decyzji):** wpięte w dane — katalog broni (znacznik `tylko_start`, poza drabinką „poziom, cena i moc rosną”), zestaw podstawowy kowala, przymierzalnia, Index; pula kuźni bez zmian (ten sam skrót danych). Testy kowala, sklepu i przymierzalni przechodzą. Ikona czeka na „tak” Pawła przed wgraniem (do tego czasu okna rysują kafelek z nazwą).
 
 ### D-241 Index: nieznalezione zakryte pytajnikiem, bronie przy setach, skład setów według rzadkości
-💡 propozycja · UI / Index, przedmioty · 2026-12-06 · źródło: Paweł na czacie z agentem 6.12 („poprawki indexu, żeby nieznalezione były zakryte pytajnikiem, dołożyć też ikony broni do danego setu; swamp, jungle powinno mieć 2× common, 1× rare, 1× epic, 1× legendary, a forest 2× common, 1× rare, 1× epic”)
+✅ zatwierdzona · UI / Index, przedmioty · 2026-12-06 · źródło: Paweł na czacie z agentem 6.12 („poprawki indexu, żeby nieznalezione były zakryte pytajnikiem, dołożyć też ikony broni do danego setu; swamp, jungle powinno mieć 2× common, 1× rare, 1× epic, 1× legendary, a forest 2× common, 1× rare, 1× epic”) · zaproponował: Paweł · przyjęcie: Karol na czacie z agentem 6.12, „Akceptuję wszystkie commity i decyzje Pawła” · zdecydował: Karol 2026-12-06
 Gra: bc
 - **Zrobione w oknie (6.12):** przedmiot nieznaleziony to ciemna sylwetka z pytajnikiem i „???”, bez podpowiedzi i przymiarki; znaleziony = gracz ma go u kowala albo choć raz go wykuł (lista „odkryte” w zapisie kuźni). Broń i tarcza setu stoją na początku rzędu swojego zestawu; licznik „FOUND x / y”.
 - **Do ustalenia (pytanie 181):** skład setów według rzadkości. Dziś Bagno ma na klasę 3 zwykłe + epicki + legendarny, Dżungla 3 zwykłe + legendarny (epicki strój ma tylko Mag), Las 4 zestawy + wyjątkowy (Mag, Zwiadowca) albo 5 (Wojownik) — bez rzadkiego. Zmiana rzadkości setu zmienia też to, przy jakim losie wypada z kuźni.
 
 ### D-242 Przedmioty: widoczne losowanie statystyk i mocniejszy wzrost z poziomem
-💡 propozycja · balans / przedmioty, kuźnia · 2026-12-06 · źródło: Paweł na czacie z agentem 6.12 („dalej każdy item ma przypisaną statystykę i nie są losowane; fajnie też, jakby wraz z levelem dawały coraz więcej statystyk, np. na 20 lv broń daje o wiele więcej niż na 1”)
+✅ zatwierdzona · balans / przedmioty, kuźnia · 2026-12-06 · źródło: Paweł na czacie z agentem 6.12 („dalej każdy item ma przypisaną statystykę i nie są losowane; fajnie też, jakby wraz z levelem dawały coraz więcej statystyk, np. na 20 lv broń daje o wiele więcej niż na 1”) · zaproponował: Paweł · przyjęcie: Karol na czacie z agentem 6.12, „Akceptuję wszystkie commity i decyzje Pawła” · zdecydował: Karol 2026-12-06
 Gra: bc
 - **Jak jest dziś:** kuźnia losuje wartość (baza × mnożnik rzadkości 1 / 1,25 / 1,5 / 2 × rzut 0,85–1,15), ale bazy są małymi liczbami (broń Lv 1: 1, Lv 10: 3, Lv 18: 6, Lv 28: 9), więc po zaokrągleniu w Lesie rzut prawie nigdy nie zmienia wyniku, a broń z Lv 28 jest tylko 9 razy mocniejsza od startowej. Rodzaj statystyk jest stały dla przedmiotu; losowa jest tylko jedna dodatkowa od Epic.
 - **Propozycja agenta (do rozmowy, pytanie 182):** większa skala liczb (np. ×10), szerszy rzut, stromsza krzywa po poziomie i ewentualnie losowany rodzaj drugiej statystyki. To zmiana balansu walki — po stronie Karola (kuźnia, wzór postaci, potwory).
 
 ### D-243 Stare bronie Lasu przebudowane na gładkie z ikon
-✅ zatwierdzona · modele / bronie · 2026-12-06 · źródło: Paweł na czacie z agentem 6.12 (o wykutej Różdżce z Patyka: „broń jest malutka i szara, bez tekstury”, po pytaniu 183: „no to przebuduj co trzeba, żeby było dobrze”) · zdecydował: Paweł 2026-12-06
+✅ zatwierdzona · modele / bronie · 2026-12-06 · źródło: Paweł na czacie z agentem 6.12 (o wykutej Różdżce z Patyka: „broń jest malutka i szara, bez tekstury”, po pytaniu 183: „no to przebuduj co trzeba, żeby było dobrze”) · zdecydował: Paweł 2026-12-06 · potwierdził: Karol 2026-12-06
 Gra: bc
 - **Ustalone przez Pawła (6.12, czeka na potwierdzenie Karola):** stare modele broni Lasu z klocków (`swiat/postacie/bronie_klas.py`, miecze z `pula_wojownika.py`) zastępują modele gładkie z ikon UI, pod tymi samymi id — katalog, kuźnia i zapisy graczy bez zmian.
 - **Zrobione 6.12:** 5 broni Maga (`swiat/postacie/bronie_gladkie_las_mag.py`), w grze. Kostury ok. 2,9 studa, wałek 2,5, różdżki 1,9 (stare 1,5–1,7).

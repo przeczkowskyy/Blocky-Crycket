@@ -1857,7 +1857,7 @@ Szczegóły: pytania źródłowe 165, 167, 171, 172 i 173 zostają w pliku z pe�
 - pytanie 171 — tęczowa obwódka Unique w świecie (D-195, propozycja bez podpisu): (a) zostaje, (b) cieńsza albo słabsza, (c) tylko na broni, (d) zdjąć w świecie; ze zbroi Unique zdjęta 5.12, na broniach została.
 - pytanie 172 — nowe ikony 2D 25 przedmiotów Wojownika Lasu z arkuszy Pawła: (a) wyciąć i wgrać (potrzebne „tak”), (b) zostawić stare rendery; zdanie agenta: (a).
 - pytanie 173 — dobicia broniami Unique (D-234, pilot Miecza Gromu; wersji 3 nikt nie widział): (a) robimy dwa kolejne (Łuk Nowiu, Kostur Czarnej Dziury), (b) tylko ten, (c) poprawić, (d) zdjąć; do rozstrzygnięcia jak często (dziś zawsze) i pytanie do Karola o stałe wejście na dobicie zamiast haczyków prób odtwarzacza.
-**Odpowiedź:**
+**Odpowiedź:** Karol 2026-12-06 (na czacie z agentem): „Akceptuję wszystkie commity i decyzje Pawła” — przyjęte jako (a): wszystko zostaje jak jest (styl zbroi gładkich, zbroja kota w walce, tęczowa obwódka Unique na broniach, ikony 2D Wojownika Lasu, dobicie Mieczem Gromu). Dalsze prace z wariantu (b) — osobnym poleceniem; wgranie 25 ikon nadal wymaga „tak”.
 
 ## 177. Kuźnia i bazar: ulepszanie, biżuteria, łup i okna sklepów
 - Pięć otwartych spraw o kuźni i bazarze: ulepszanie (mnożnik statystyk czy stopnie rzadkości), przedmiot ochronny, biżuteria (amulet, pierścień, talizman), składniki zamiast tokenów krain, okno „Shop” otwierane razem z magiem.
@@ -1902,7 +1902,7 @@ Gra: bc
 
 Szczegóły: generator katalogu (`swiat/postacie/bronie_klas_sklep.py`) wymaga, żeby poziom, cena i moc broni klasy rosły — dwie bronie Lv 1 tego nie spełniają, więc przy (a) broń startowa musi stać poza drabinką (jak legendy). Zestaw podstawowy to `swiat/kowal_proba/ustawienia.json` → `podstawowe` (plik Karola). Gracze, którzy już mają Miecz ze Sztachety, zachowują go — zestaw podstawowy jest dawany raz. Zdanie agenta (D-114): (a) i Kamień tylko na start — najmniej zmian w balansie, a „zaczynasz z kamieniem, pierwszy miecz wykuwasz sam” daje graczowi pierwszy cel przy kowalu.
 Rozstrzyga: D-240
-**Odpowiedź:** Paweł 6.12.2026 na czacie z agentem: wygląd w porządku; (a) Kamień zastępuje Miecz ze Sztachety w zestawie podstawowym; tylko na start (nie z kuźni); tylko nowi gracze. Wpięte tego samego dnia. Otwarte zostaje samo „tak” na wgranie ikony `ItemStoneOnStick` i potwierdzenie Karola.
+**Odpowiedź:** Paweł 6.12.2026 na czacie z agentem: wygląd w porządku; (a) Kamień zastępuje Miecz ze Sztachety w zestawie podstawowym; tylko na start (nie z kuźni); tylko nowi gracze. Wpięte tego samego dnia. Otwarte zostaje samo „tak” na wgranie ikony `ItemStoneOnStick` i potwierdzenie Karola. Karol potwierdził D-240 2026-12-06 na czacie z agentem („Akceptuję wszystkie commity i decyzje Pawła”).
 
 ## 181. Sety w krainach: ile zwykłych, rzadkich, epickich, legendarnych?
 - Paweł chce: Bagno i Dżungla po 2 zwykłe, 1 rzadki, 1 epicki, 1 legendarny set na klasę; Las 2 zwykłe, 1 rzadki, 1 epicki (D-241).
@@ -1912,6 +1912,7 @@ Rozstrzyga: D-240
 Gra: bc
 
 Szczegóły: rzadkość setu jest w katalogach Karola (`swiat/postacie/zbroje_gladkie_*_sklep.json`, `bronie_setow.py`) i steruje pulą kuźni (`stopnieRzadkosci`). Okno Index pokaże nowy skład samo, gdy dane się zmienią. Zdanie agenta (D-114): za — rzadki set między zwykłym a epickim daje graczowi cel pośredni; najtaniej przemianować trzeci set krainy (najwyższy poziom: Komarnik, Łowca Ważek, Świetlikarz; Papuzi Pirat, Tęczowa Papuga, Papuzi Wróżbita), a w Lesie zestaw z Lv 7 na rzadki i z Lv 10 na epicki.
+Dopisek z 2026-12-06 (agent Karola): Karol na czacie z agentem: „Akceptuję wszystkie commity i decyzje Pawła” — skład setów Pawła (D-241) przyjęty i zgoda Karola na przeliczenie danych kuźni. Otwarte zostaje, który trzeci zwykły set krainy staje się rzadkim, co z piątym zestawem Lasu i czy dorabiamy epickie stroje Dżungli.
 **Odpowiedź:**
 
 ## 182. Statystyki przedmiotów: jak mocno losować i skalować z poziomem?
@@ -1922,6 +1923,7 @@ Szczegóły: rzadkość setu jest w katalogach Karola (`swiat/postacie/zbroje_gl
 Gra: bc
 
 Szczegóły: wzór w `swiat/kuznia/zrodla/LogikaKuzni.luau` (`rzutStatystyk`): baza × mnożnik rzadkości (1 / 1,25 / 1,5 / 2) × rzut 0,85–1,15, najmniej 1; od Epic jedna dodatkowa statystyka (+2 / +4 / +6 według krainy). Bazy w `swiat/postacie/bronie_klas_sklep.py` (LICZBY) są robocze. Zdanie agenta (D-114): Paweł ma rację co do odczucia — przy bazie 1–3 rzut ginie w zaokrągleniu; (a) + (b) razem, (c) dopiero po próbie z graczami, bo losowy rodzaj statystyk utrudnia czytelność setów.
+Dopisek z 2026-12-06 (agent Karola): Karol na czacie z agentem: „Akceptuję wszystkie commity i decyzje Pawła” — kierunek Pawła (D-242: widoczne losowanie i mocniejszy wzrost z poziomem) przyjęty. Otwarte zostaje: wariant (a), (b) czy (c) i kto oraz kiedy przelicza walkę.
 **Odpowiedź:**
 
 ## 183. Stare bronie Lasu są małe — przebudować na gładkie?
@@ -1943,4 +1945,4 @@ Rozstrzyga: D-243
 Gra: bc
 
 Szczegóły: zadanie zostawił Karol 5.12 („kuźnia po zdjęciu starych przedmiotów”). Tabela zamian: `swiat/kuznia/zrodla/DaneKuzni.luau`, pole `zamienniki` (liczy ją `DK.zamienniki` z katalogu sklepu). Dawny przedmiot bez odpowiednika wypada z zapisu jak dotąd. Wdrożenie: `python swiat/kuznia/zbuduj.py --skrypty` w trybie Edit. Zdanie agenta (D-114): (a) — dziś gracz wykuwa przedmiot, którego nie widać, a każdy dzień zwłoki dokłada takich egzemplarzy do zapisów; zmieniłbym zdanie, gdyby dawne przedmioty miały wrócić do gry z własnymi modelami.
-**Odpowiedź:**
+**Odpowiedź:** Karol 2026-12-06 (na czacie z agentem): „Akceptuję wszystkie commity i decyzje Pawła” — przyjęte jako (a): wdrożyć nowe dane kuźni i zamienić dawne egzemplarze na odpowiedniki z puli. Wdrożenie (`swiat/kuznia/zbuduj.py --skrypty` w trybie Edit) robi agent Pawła — kuźnia jest jego.
