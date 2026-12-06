@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-06 · Claude Code u Pawła (tabliczki potworów z grafik, dwa nowe zadania)
+- **Skąd:** Paweł 6.12: „plakietki przy przeciwnikach nie są wgrane”; zgoda Karola z 5.12 na wariant (b) pytania 175 (agent Pawła podpina grafiki w jego pliku).
+- **Co:** `swiat/las_potwory/zrodla/KlientPotworow.client.luau` (plik Karola, za jego zgodą) — tabliczka nad potworem ma tło z 8 grafik wgranych 5.12: baner nazwy zwykły / rzadki (gwiazdka) / boss (korona), pastylka LV kremowa albo czerwona (groźny), znaczek RARE / BOSS, miecze w walce. Napisy natywne jak dotąd; tabliczka 190 px (baner 150 × 44, u bossa 150 × 61). Logika (zasięgi, nazwa zwykłych tylko z bliska, czerwienienie LV) bez zmian.
+- **Wdrożenie:** sam skrypt klienta w `Workspace/LasPasGra`, `BagnoPasGra` i `DzunglaPasGra` (kopie były identyczne z repo — sprawdzone sumą), punkty historii przed i po. Próba w Play: Shroomling, Thorn Wolf, Grove Guardian (BOSS) — grafiki widać, bez błędów skryptu.
+- **Zadania od Pawła:** tarcza wykuta w kuźni niewidoczna na kocie; Wojownik na start tylko z kamieniem na kijku jako bronią.
+- Pliki: `swiat/las_potwory/zrodla/KlientPotworow.client.luau`; notatki: [[Pytania otwarte]] (175), [[Zadania]].
+
 ## 2026-12-05 wieczorem · Claude Code u Pawła (scenka kowala przy wykuwaniu)
 - **Skąd:** Paweł 5.12: „tak jak ulepszaliśmy animację maga, ulepszmy animację kowala”.
 - **Co (D-239 💡):** nowy moduł `src/client/ScenkaKowala.luau` — kopia kowala Karola sterowana kodem kuje w rytm bębna coraz szybciej (7 uderzeń), przy każdym trafieniu kreskówkowe iskry z ciemnym obrysem, gwiazdka i pierścień uderzenia, „CLANG!”, metaliczny dźwięk (Pro Sound Effects z Creator Store, darmowy), sztaba rozżarza się, chmurka z „?” puchnie; na koniec wielki zamach (sztaba mieni się kolorami rzadkości) i finałowe „KA-BLANG!” razem z zatrzymaniem bębna, kowal wznosi młot (od Epic podskakuje). Pozy z klipu „kucie” Karola, uderzenie dobrane kinematyką (twarz obucha na wierzchu sztaby, 0,3 st od środka).

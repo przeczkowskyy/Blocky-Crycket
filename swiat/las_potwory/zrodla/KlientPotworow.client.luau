@@ -16,8 +16,8 @@
 		• co klatkę (RunService.PreSimulation, jak moduł Klipy): wygładzanie punktu bazowego z atrybutu Pozycja (4 Hz),
 		  jeden promień w dół do gruntu BiomLas na każdy nowy cel, obrót do Kierunek 8 rad/s, klip „ruch” albo
 		  „spoczynek” (rozdz. 4.2), ikona mieczy przy Stan = "zajety";
-		• tabliczka: nazwa, „LV N” (czerwone, gdy poziom ≥ poziom bohatera + 3), znaczek RARE / BOSS i miecze z ramek,
-		  bez obrazków (rozdz. 4.4; nazwa i ranga od 27.11.2026);
+		• tabliczka: nazwa, „LV N” (czerwone, gdy poziom ≥ poziom bohatera + 3), znaczek RARE / BOSS i miecze — tło z grafik
+		  (rozdz. 4.4; nazwa i ranga od 27.11.2026, grafiki od 6.12.2026, pytanie 175);
 		• co 0,1 s podpowiedź E (na telefonie stuknięcie) przy najbliższym dozwolonym potworze (rozdz. 4.5);
 		• panel bohatera (klasa i poziom — reguła testowa T1, rozdz. 5.2), start walki w odtwarzaczu, odczyt
 		  OstatniWynik po walce, ukrycie pokonanego, baner po Strażniku (rozdz. 4.6);
@@ -34,7 +34,7 @@
 		• w czasie walki (Odtwarzacz.czyTrwa()) wybór widoków i budowa stoją, a klipy nie są liczone — kamera stoi
 		  wtedy przy arenie prototypu, ponad 2000 studów od lasu, więc „najbliższe kamerze” wyrzuciłoby wszystkie
 		  widoki, a po walce las budowałby się od nowa; położenia widoków dalej idą za serwerem (tanie);
-		• tabliczka to jeden BillboardGui 180 × 46 px: nazwa nad rzędem [ranga][LV][miecze] — wszystko w środku
+		• tabliczka to jeden BillboardGui 190 px szer.: baner z nazwą nad rzędem [ranga][LV][miecze] (grafiki od 6.12) — wszystko w środku
 		  (nie poza jego brzegiem — nie zakładamy, że BillboardGui nie przycina potomków);
 		• tryb wybrany po czekaniu na serwer już się nie zmienia (gdy szablony przyjdą później — trzeba zatrzymać i uruchomić Play);
 		• po walce, gdy kamera mimo sprzątania odtwarzacza została skryptowa, klient wraca do zwykłej kamery postaci
@@ -561,13 +561,25 @@ end
 --           przy Stan = "zajety"]; UIListLayout pomija niewidoczne, więc rząd zawsze stoi na środku.
 -- Ranga ze strefy w danych (rzadki / straznik; zapas: atrybut Straznik). Bez pracy co klatkę: tekst i kolory zmieniają
 -- się tylko przy zmianie, a odległość (co Stale.WYBOR_CO w wyborze widoków) chowa nazwę zwykłych potworów dalej niż
--- Stale.TABLICZKA_NAZWA_DO — z daleka strefa pełna slime’ów to same małe „LV”, a nie las napisów. Bez obrazków.
-local SZER_BILLBOARDU = 180
-local WYS_NAZWY, WYS_RZEDU = 20, 24
-local WYS_BILLBOARDU = WYS_NAZWY + 2 + WYS_RZEDU
+-- Stale.TABLICZKA_NAZWA_DO — z daleka strefa pełna slime’ów to same małe „LV”, a nie las napisów.
+-- 6.12.2026 (pytanie 175, wariant b — zgoda Karola 5.12, prośba Pawła): tło z 8 grafik z Higgsfield (baner nazwy
+-- zwykły / rzadki / boss, pastylki LV i rangi, miecze; numery w assets/manifest.json) zamiast rysowanych ramek; napisy
+-- dalej natywne; tabliczka nieco większa (przy 180 × 46 grafika miałaby ok. 20 px wysokości).
+local SZER_BILLBOARDU = 190
+local SZER_BANERU, WYS_BANERU = 150, 44
+local WYS_KORONY = 17 -- baner bossa ma koronę nad pastylką (grafika 857 × 369 zamiast 856 × 267)
+local WYS_RZEDU = 24
 local NAPISY = Enum.Font.LuckiestGuy
 local KOLOR_NAZWY = { zwykly = K.bialy, rare = Color3.fromHex("#FFE27A"), boss = Color3.fromHex("#FFB13D") }
 local ZASIEG_RANGI = { rare = "TABLICZKA_ZASIEG_RZADKIEGO", boss = "TABLICZKA_ZASIEG_STRAZNIKA" }
+local OBRAZ = {
+	baner = { zwykly = "rbxassetid://122973663680159", rare = "rbxassetid://108056086536012", boss = "rbxassetid://90976586922017" },
+	poziom = "rbxassetid://134850109566182", poziomGrozny = "rbxassetid://74723973590601",
+	ranga = { rare = "rbxassetid://71378600642281", boss = "rbxassetid://123143265738240" },
+	miecze = "rbxassetid://79673949567640",
+}
+-- pole na napis w grafice (ułamki): pastylka banera bez wstążek; w rzadkim gwiazdka po lewej, w bossie korona u góry
+local POLE_NAZWY = { zwykly = { 0.17, 0.83, 0.15, 0.85 }, rare = { 0.23, 0.85, 0.15, 0.85 }, boss = { 0.17, 0.83, 0.42, 0.88 } }
 
 local function rangaWidoku(cfg: Instance): string?
 	local strefa = cfg:GetAttribute("Strefa")
@@ -599,100 +611,81 @@ local function odswiezTabliczke(w)
 	local czerwona = pb ~= nil and type(poziom) == "number" and poziom >= pb + Stale.CZERWONA_OD
 	if w.czerwona ~= czerwona then
 		w.czerwona = czerwona
-		w.etykieta.BackgroundColor3 = if czerwona then K.czerwony else K.krem
+		w.pastylkaLv.Image = if czerwona then OBRAZ.poziomGrozny else OBRAZ.poziom
 		w.etykieta.TextColor3 = if czerwona then K.bialy else K.tusz
+		w.obrysLv.Enabled = czerwona
 	end
 end
 
 -- nazwa zwykłego potwora tylko z bliska; rzadki i Strażnik zawsze (wołane z wyboru widoków, nie co klatkę)
 local function odlegloscTabliczki(w)
-	if not w.nazwaEt then
+	if not w.baner then
 		return
 	end
 	local widac = w.rangaTabliczki ~= nil or (w.odl or 0) <= Stale.TABLICZKA_NAZWA_DO
-	if w.nazwaEt.Visible ~= widac then
-		w.nazwaEt.Visible = widac
+	if w.baner.Visible ~= widac then
+		w.baner.Visible = widac
 	end
 end
 
--- znaczek rangi z ramek (bez obrazków): gwiazdka = dwa kwadraty (0° i 45°), korona = podstawa i trzy zęby
-local function znaczekRangi(r: string, rodzic: Instance)
-	local pole = nowy("Frame", { Name = "Znak", Size = UDim2.fromOffset(14, 14), BackgroundTransparency = 1, LayoutOrder = 1 }, rodzic)
-	if r == "rare" then
-		for i, kat in { 0, 45 } do
-			local k = nowy("Frame", { Name = "Ramie" .. i, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-				Size = UDim2.fromOffset(9, 9), Rotation = kat, BackgroundColor3 = K.bialy, BorderSizePixel = 0 }, pole)
-			obrys(k, 1)
-		end
-	else
-		local podstawa = nowy("Frame", { Name = "Podstawa", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -1),
-			Size = UDim2.fromOffset(13, 5), BackgroundColor3 = K.zolty, BorderSizePixel = 0, ZIndex = 2 }, pole)
-		obrys(podstawa, 1)
-		for i, x in { 2, 6.5, 11 } do
-			local zab = nowy("Frame", { Name = "Zab" .. i, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, 6),
-				Size = UDim2.fromOffset(4, 4), Rotation = 45, BackgroundColor3 = K.zolty, BorderSizePixel = 0 }, pole)
-			obrys(zab, 1)
-		end
-	end
+-- obrazek z napisem w polu { x0, x1, y0, y1 } (ułamki grafiki); napis z obrysem tuszu albo bez
+local function obrazZNapisem(nazwa: string, obraz: string, rozmiar: UDim2, pole: { number }, rodzic: Instance): (ImageLabel, TextLabel)
+	local im = nowy("ImageLabel", { Name = nazwa, Size = rozmiar, BackgroundTransparency = 1, Image = obraz,
+		ScaleType = Enum.ScaleType.Stretch }, rodzic)
+	local napis = nowy("TextLabel", { Name = "Napis", Position = UDim2.fromScale(pole[1], pole[3]),
+		Size = UDim2.fromScale(pole[2] - pole[1], pole[4] - pole[3]), BackgroundTransparency = 1, Font = NAPISY,
+		TextScaled = true, Text = "", ZIndex = 2 }, im)
+	return im, napis
 end
 
 local function dodajTabliczke(w)
 	local r = rangaWidoku(w.cfg)
+	local rr = r or "zwykly"
+	local wysBaneru = WYS_BANERU + (if r == "boss" then WYS_KORONY else 0)
+	local wysBillboardu = wysBaneru + 2 + WYS_RZEDU
 	local bb = Instance.new("BillboardGui")
 	bb.Name = "Tabliczka"
 	bb.Adornee = w.glowa
-	bb.Size = UDim2.fromOffset(SZER_BILLBOARDU, WYS_BILLBOARDU)
-	-- dolny rząd (LV) stoi tam, gdzie dawna tabliczka (punkt nad głową), nazwa rośnie nad nim
-	bb.SizeOffset = Vector2.new(0, (WYS_BILLBOARDU / 2 - WYS_RZEDU / 2) / WYS_BILLBOARDU)
+	bb.Size = UDim2.fromOffset(SZER_BILLBOARDU, wysBillboardu)
+	-- dolny rząd (LV) stoi tam, gdzie dawna tabliczka (punkt nad głową), baner z nazwą rośnie nad nim
+	bb.SizeOffset = Vector2.new(0, (wysBillboardu / 2 - WYS_RZEDU / 2) / wysBillboardu)
 	bb.MaxDistance = if r then (Stale :: any)[ZASIEG_RANGI[r]] or Stale.TABLICZKA_ZASIEG else Stale.TABLICZKA_ZASIEG
 	bb.AlwaysOnTop = false
 	bb.LightInfluence = 0
-	bb:SetAttribute("Ranga", r or "zwykly")
-	local nazwaEt = nowy("TextLabel", { Name = "Nazwa", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0),
-		Size = UDim2.new(1, -8, 0, WYS_NAZWY), BackgroundTransparency = 1, Font = NAPISY, TextScaled = true,
-		TextColor3 = KOLOR_NAZWY[r or "zwykly"], Text = "" }, bb)
-	nowy("UITextSizeConstraint", { MaxTextSize = 19, MinTextSize = 10 }, nazwaEt)
+	bb:SetAttribute("Ranga", rr)
+	local baner, nazwaEt = obrazZNapisem("Baner", OBRAZ.baner[rr], UDim2.fromOffset(SZER_BANERU, wysBaneru), POLE_NAZWY[rr], bb)
+	baner.AnchorPoint = Vector2.new(0.5, 0)
+	baner.Position = UDim2.fromScale(0.5, 0)
+	nazwaEt.Name = "Nazwa"
+	nazwaEt.TextColor3 = KOLOR_NAZWY[rr]
+	nowy("UITextSizeConstraint", { MaxTextSize = 19, MinTextSize = 9 }, nazwaEt)
 	obrys(nazwaEt, 2, true)
 	local rzad = nowy("Frame", { Name = "Rzad", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1),
 		Size = UDim2.new(1, 0, 0, WYS_RZEDU), BackgroundTransparency = 1 }, bb)
 	nowy("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
-		VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 4) }, rzad)
+		VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 3) }, rzad)
 	if r then
-		local chip = nowy("Frame", { Name = "Ranga", Size = UDim2.fromOffset(if r == "boss" then 64 else 62, 20), LayoutOrder = 1,
-			BackgroundColor3 = if r == "boss" then K.fiolet else K.zolty, BorderSizePixel = 0 }, rzad)
-		rog(chip, 0.3)
-		obrys(chip, 2)
-		nowy("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
-			VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 3) }, chip)
-		znaczekRangi(r, chip)
-		local napis = nowy("TextLabel", { Name = "Napis", Size = UDim2.fromOffset(38, 16), BackgroundTransparency = 1, LayoutOrder = 2,
-			Font = NAPISY, TextScaled = true, Text = if r == "boss" then "BOSS" else "RARE",
-			TextColor3 = if r == "boss" then K.bialy else K.tusz }, chip)
+		-- znaczek rangi z grafiki: koło z gwiazdką / koroną po lewej, napis w pastylce
+		local chip, napis = obrazZNapisem("Ranga", OBRAZ.ranga[r], UDim2.fromOffset(64, 23), { 0.36, 0.9, 0.2, 0.78 }, rzad)
+		chip.LayoutOrder = 1
+		napis.Text = if r == "boss" then "BOSS" else "RARE"
+		napis.TextColor3 = if r == "boss" then K.bialy else K.tusz
 		if r == "boss" then
 			obrys(napis, 1.5, true)
 		end
 	end
-	local etykieta = nowy("TextLabel", { Name = "Poziom", Size = UDim2.fromOffset(54, 22), LayoutOrder = 2, BackgroundColor3 = K.krem,
-		BorderSizePixel = 0, Font = NAPISY, TextScaled = true, TextColor3 = K.tusz, Text = "LV ?" }, rzad)
-	rog(etykieta, 0.3)
-	obrys(etykieta, 2)
-	nowy("UIPadding", { PaddingTop = UDim.new(0, 3), PaddingBottom = UDim.new(0, 2), PaddingLeft = UDim.new(0, 5),
-		PaddingRight = UDim.new(0, 5) }, etykieta)
-	-- miecze (walka trwa): dwa paski obrócone o ±45° z poprzeczkami — bez obrazków
-	local miecze = nowy("Frame", { Name = "Miecze", Size = UDim2.fromOffset(22, 22), LayoutOrder = 3,
-		BackgroundTransparency = 1, Visible = false }, rzad)
-	for i, kat in { 45, -45 } do
-		local miecz = nowy("Frame", { Name = "Miecz" .. i, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-			Size = UDim2.fromOffset(22, 22), BackgroundTransparency = 1, Rotation = kat }, miecze)
-		local ostrze = nowy("Frame", { Name = "Ostrze", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-			Size = UDim2.fromOffset(4, 20), BackgroundColor3 = K.bialy, BorderSizePixel = 0 }, miecz)
-		obrys(ostrze, 1)
-		local jelec = nowy("Frame", { Name = "Jelec", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 6),
-			Size = UDim2.fromOffset(10, 3), BackgroundColor3 = K.zolty, BorderSizePixel = 0 }, miecz)
-		obrys(jelec, 1)
-	end
+	local pastylka, etykieta = obrazZNapisem("Poziom", OBRAZ.poziom, UDim2.fromOffset(64, 23), { 0.13, 0.87, 0.2, 0.78 }, rzad)
+	pastylka.LayoutOrder = 2
+	etykieta.TextColor3 = K.tusz
+	etykieta.Text = "LV ?"
+	local obrysLv = obrys(etykieta, 1.5, true)
+	obrysLv.Enabled = false -- tylko na czerwonej pastylce (biały napis)
+	-- miecze (walka trwa)
+	local miecze = nowy("ImageLabel", { Name = "Miecze", Size = UDim2.fromOffset(24, 24), LayoutOrder = 3,
+		BackgroundTransparency = 1, Image = OBRAZ.miecze, ScaleType = Enum.ScaleType.Fit, Visible = false }, rzad)
 	bb.Parent = w.model
 	w.etykieta, w.nazwaEt, w.miecze, w.czerwona, w.rangaTabliczki = etykieta, nazwaEt, miecze, nil, r
+	w.baner, w.pastylkaLv, w.obrysLv = baner, pastylka, obrysLv
 	odswiezTabliczke(w)
 	odlegloscTabliczki(w)
 end

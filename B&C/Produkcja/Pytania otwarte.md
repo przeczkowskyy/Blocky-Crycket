@@ -1843,6 +1843,7 @@ Gra: bc
 
 Szczegóły: tabliczka to `swiat/las_potwory/zrodla/KlientPotworow.client.luau`, BillboardGui 180 × 46 px; napisy zostają natywne. Zdanie agenta: (b) i lekkie powiększenie tabliczki — przy obecnym rozmiarze grafika ma ok. 20 px wysokości.
 **Odpowiedź:** Karol 5.12 na czacie z agentem: „Agent Pawła wstrzymał się z wdrożeniem ramek UI, na przykład na slime, które sam zaproponował. Zgadzam się z jego implementacją, którą wrzucił na GitHuba.” — zgoda na wariant (b): agent Pawła podpina grafiki w `KlientPotworow.client.luau` (plik Karola) i lekko powiększa tabliczkę.
+- **Stan 6.12:** zrobione po uwadze Pawła („plakietki przy przeciwnikach nie są wgrane”) — 8 grafik podpiętych w `KlientPotworow.client.luau`, tabliczka 190 px szerokości (baner 150 × 44, u bossa z koroną 150 × 61), napisy dalej natywne. Wdrożone w Studio (sam skrypt klienta).
 
 ## 176. Bronie, zbroje i efekty Unique w grze: przyjmujemy styl?
 - Pięć rzeczy z gry z 4–5.12, których nikt jeszcze nie ocenił w prawdziwej grze: styl zbroi gładkich (3 Unique, 6 legend), zbroja kota widoczna w walce, tęczowa obwódka Unique, ikony 2D Wojownika Lasu, dobicie Mieczem Gromu.
