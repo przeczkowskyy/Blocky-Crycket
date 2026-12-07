@@ -22,7 +22,7 @@
 		"ulepsz", id       Złoto przez WydajZloto + materiały → poziom +1 (gracz przy kowalu)
 	Klient wysyła tylko nazwę akcji i id z katalogu; serwer sprawdza typy, długość, klasę, posiadanie, odległość od
 	punktu E kowala (D.kuznia.zasieg + zapasSerwera), limit jednego zapytania na D.limit s i blokadę na czas ulepszania.
-	Zdalne/ZdarzeniaKowala (RemoteEvent, serwer → klient): "lup", nazwa, nowy · "ulepszono", id, poziom.
+	Zdalne/ZdarzeniaKowala (RemoteEvent, serwer → klient): "lup", nazwa, nowy, zalozony · "ulepszono", id, poziom.
 	Sygnaly/SterowanieSerwera (BindableFunction, haczyk testowy): "stan" | "widok" | "przelicz", gracz ·
 		"lup", gracz, ranga, los2 (pewny łup) · "daj", gracz, id · "materialy", gracz, n · "zgodnosc".
 
@@ -259,7 +259,10 @@ local function losuj(gracz, ranga, los1, los2)
 		publikuj(gracz)
 		kontener:SetAttribute("OstatniLup", string.format("%s:%s:%s:%s", gracz.Name, ranga, lup.id,
 			if lup.nowy then "nowy" else "zapas"))
-		zdarzenia:FireClient(gracz, "lup", D.przedmioty[lup.id].nazwa, lup.nowy)
+		-- 7.12.2026: nowy przedmiot zakłada się tylko w pusty slot albo w miejsce słabszego (zalozNowy) — klient pisze
+		-- „Equipped.” tylko wtedy (Kamień na Kijku Lv 1 zostaje w slocie przy pierwszym mieczu Lv 1 z łupu, D-240)
+		zdarzenia:FireClient(gracz, "lup", D.przedmioty[lup.id].nazwa, lup.nowy,
+			if lup.nowy then czyZalozony(gracz, st, lup.id) else false)
 	end
 	return lup
 end

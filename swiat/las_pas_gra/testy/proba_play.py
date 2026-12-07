@@ -732,6 +732,9 @@ def main():
             # ---------------------------------------------------------------- P11 Strażnik i brama dla zwycięzcy
             luau(KP + 'return tostring(k.Sygnaly.SterowanieKlienta:Invoke("bohater", "zwiadowca", "10"))', "Client")
             luau(KP + 'k:SetAttribute("TestBezSesji", true) return "ok"', "Server")
+            # 7.12.2026: przelot Bagna oznaczony jako widziany już przed walką ze Strażnikiem — od 1.12 (Dziennik zmian
+            # „bramy krain bez klucza z przelotem”, D-205) przelot krainy gra w scenie bramy zaraz po wygranej
+            PP.oznacz(luau, ["bagno"])
             proby, wygrana, banery = [], False, {}
             for ziarno in (11, 23, 37, 41, 59, 73):
                 if wygrana:
@@ -780,6 +783,21 @@ def main():
                 pasa("otworzBrame")
                 jak_otwarta = "haczyk otworzBrame (brak wygranej w %d próbach)" % len(proby)
             time.sleep(2)
+            # 7.12.2026: od 1.12/3.12 (Dziennik zmian: „bramy krain bez klucza z przelotem”, „bramy krain: scenka
+            # z kluczem jak u króla”; swiat/bramy_krain) po wygranej ze Strażnikiem przy spokoju rusza scenka bramy —
+            # kot z kluczem otwiera bramę Bagna, postacią prowadzi scenka. Przejście za bramę dopiero po jej końcu
+            # (stan bramy „otwarta”); bez kontenera BramyKrain — jak dawniej, od razu
+            def brama_krain():
+                return js('local b = workspace:FindFirstChild("BramyKrain") if not b then return H:JSONEncode({ brak = true }) end '
+                          'local s = b.Sygnaly.SterowanieKlienta:Invoke("stan") local x = s and s.bagno '
+                          'return H:JSONEncode({ stan = x and x.stan, etap = x and x.etap, '
+                          'kamera = workspace.CurrentCamera.CameraType.Name })', "Client")
+            bk = brama_krain()
+            if not bk.get("brak") and wygrana:
+                bk = czekaj_na(lambda: (lambda x: x if (x.get("stan") == "otwarta" and x.get("kamera") == "Custom")
+                                        else None)(brama_krain()), 60, 1.0) or brama_krain()
+                time.sleep(1.0)
+            zapisz("P11_brama_krain", bk)
             wrota_k2 = js('local m = workspace:FindFirstChild("LasPas") local w = m and m:FindFirstChild("BramaBagna") w = w and w:FindFirstChild("Wrota") '
                           'local n, kol, prz = 0, 0, 0 if w then for _, d in w:GetDescendants() do if d:IsA("BasePart") then n += 1 '
                           'if d.CanCollide then kol += 1 end if d.LocalTransparencyModifier > 0.99 then prz += 1 end end end end '
@@ -824,8 +842,8 @@ def main():
                            "za_brama": p11, "cofniecia": [cof, cof2], "ratunek": {"pozycja": p11b, "licznik": [ratunki, ratunki2]}})
             punkt("P11", wygrana and wrota_k2["kolizja"] == 0 and wrota_k2["zapora"] is False and wrota_s["kolizja"] > 0
                   and wrota_s["zapora"] is True and p11[0] > G["brama"] + 2 and cof2 == cof and ratunki2 > ratunki and p11b[1] > -5,
-                  "%s; wrota klient %s / serwer %s; za bramą X %.1f (cofnięć %s→%s); ratunek → (%.0f; %.1f; %.0f)"
-                  % (jak_otwarta, wrota_k2, wrota_s, p11[0], cof, cof2, p11b[0], p11b[1], p11b[2]))
+                  "%s; scenka bramy %s; wrota klient %s / serwer %s; za bramą X %.1f (cofnięć %s→%s); ratunek → (%.0f; %.1f; %.0f)"
+                  % (jak_otwarta, bk, wrota_k2, wrota_s, p11[0], cof, cof2, p11b[0], p11b[1], p11b[2]))
 
             # ---------------------------------------------------------------- P12 Kamień Powrotu
             kamera_slad("P12 start")

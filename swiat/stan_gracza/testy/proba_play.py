@@ -42,7 +42,8 @@ LISTA KONTROLNA (OK / BŁĄD / ?):
       a wynik to „?” (punkty bez sposobu wydania w grze, decyzja o wdrożeniu D-140), BŁĄD tylko przy złym strażniku.
       Od 27.11.2026 (dźwignia A, swiat/przejscie_gry/BALANS_2711.md: 0 do rozdania, 10 samo): Level + 1 z serwera →
       suma sześciu statystyk rośnie dokładnie o auto_na_poziom, PunktyDoRozdania 0 (albo brak), licznik na dole ekranu
-      schowany, atrybuty Wytrenowane<Atrybut> są liczbami; zrzut 15_awans_10_punktow
+      schowany, atrybutów Wytrenowane<Atrybut> nie ma (od 30.11.2026 — trening wypadł z gry, Dziennik zmian 30.11
+      „Trening zdjęty z gry”; wcześniej miały być liczbami); zrzut 15_awans_10_punktow
   S15 (18.11.2026) „szczęście początkującego”: przed pierwszą walką S03 źródło modyfikatorów „szczescie_poczatkujacego”
       jest w stanie gracza, po pierwszej wygranej go nie ma (pierwsza walka Wojownika ze slime'em — wygrana)
   S12 (h) konsola: bez błędów naszych skryptów ([StanGracza], [LasPasGra], [LasPotwory], „Script …StanGracza”);
@@ -849,7 +850,10 @@ def main():
                     przyrost = sum((b1.get(s_) or 0) for s_ in STATY) - sum((b0.get(s_) or 0) for s_ in STATY)
                     ok14 = (bool(b1) and przyrost == D["punkty"]["auto_na_poziom"]
                             and (b1.get("PunktyDoRozdania") or 0) == 0 and not licz.get("widac")
-                            and all(isinstance(b1.get(w_), (int, float)) for w_ in wytr))
+                            # 7.12.2026: atrybutów Wytrenowane… ma już nie być — trening wypadł z gry 30.11 (Dziennik zmian
+                            # „Trening zdjęty z gry”: polecenie treningu i limit zniknęły ze stanu gracza; SerwerStanu
+                            # zastosujProfil); pole profilu „wytrenowane” dalej dolicza się do statystyk
+                            and all(b1.get(w_) is None for w_ in wytr))
                     przebieg14.update(awans={"przed": b0, "po": b1, "przyrost": przyrost, "licznik": licz, "zrzut": ok_z15})
                 zapisz("S14", przebieg14)
                 opis14 = "punkty %s, Luck %s → %s (pula %s) → wszystkie %s → ponad pulę %s, komunikat %r" % (
@@ -860,12 +864,12 @@ def main():
                 if D["punkty"]["na_poziom"] == 0:
                     aw = przebieg14.get("awans") or {}
                     punkt("S14", ok14, "awans %s → %s: suma statystyk +%s (ma być +%d samo), PunktyDoRozdania %s, licznik "
-                          "na dole %s, Wytrenowane* %s; zrzut 15 %s" % (
+                          "na dole %s, Wytrenowane* %s (od 30.11 mają nie istnieć); zrzut 15 %s" % (
                               (aw.get("przed") or {}).get("Level"), (aw.get("po") or {}).get("Level"), aw.get("przyrost"),
                               D["punkty"]["auto_na_poziom"], (aw.get("po") or {}).get("PunktyDoRozdania"),
                               "widać" if (aw.get("licznik") or {}).get("widac") else "schowany",
-                              "są" if all(isinstance((aw.get("po") or {}).get("Wytrenowane" + s_), (int, float))
-                                          for s_ in ("Strength", "Luck")) else "brak", aw.get("zrzut")))
+                              "brak" if all((aw.get("po") or {}).get("Wytrenowane" + s_) is None
+                                            for s_ in ("Strength", "Luck")) else "są", aw.get("zrzut")))
                 elif not (isinstance(pula0, (int, float)) and pula0 > 0):
                     punkt("S14", None, opis14)
                 elif plus_dziala:

@@ -15,7 +15,8 @@ do plików), wynik bez nazw kont.
   K02 start: podstawowy zestaw klasy, strój w przymierzalni, wpis „kowal” w Modyfikatory, bohater = wzór poziomu
   K03 kuźnia z kilku stron (zrzuty: przód, ¾ z lewej i prawej, od drzwi zbrojowni, kowal przy kowadle)
   K04 prawdziwe E przy kowalu otwiera okno (zrzut); lista przedmiotów klasy. Od 26.11.2026, gdy stoi okno kowala Pawła
-      (OknoKowala): po E tylko jego okno (okno próbne się nie otwiera), widok serwera z przedmiotami klasy, zamknięcie X
+      (OknoKowala): po E tylko jego okno (okno próbne się nie otwiera), widok serwera z przedmiotami klasy, zamknięcie X.
+      Od 7.12.2026 (gra od 2.12, D-214): gdy stoi okno kuźni Pawła (OknoKuzni) — po E ono, zamknięcie jego X
   K05 łup: haczyk (nowy przedmiot → założony, napis) i prawdziwa droga przez przyrost tokenów krainy (ochrona ≤ 10)
   K06 walka z nowymi liczbami: wpis kowala = oczekiwany; wejście do lasu jak gracz (TELEPORT → chmury → Las, jak
       swiat/przejscie_gry/proba_dymna.py), prawdziwe E przy slime'ie: bohater walki ma broń i pancerz z przedmiotami,
@@ -77,6 +78,17 @@ KOD = {
                    'local g = pg:FindFirstChild("OknoKowala") local o = pg:FindFirstChild("KowalProbaOkno") '
                    'return H:JSONEncode({ jest = g ~= nil and g:IsA("ScreenGui"), wlaczone = g ~= nil and g:IsA("ScreenGui") and g.Enabled, '
                    'proba = o ~= nil and o:IsA("ScreenGui") and o.Enabled })'),
+    # 7.12.2026: okno kuźni Pawła (ScreenGui „OknoKuzni”, src/client/OknoKuzniClient) — od 2.12 (D-214) E przy kowalu
+    # otwiera je zamiast okna kowala (OknoKowalaClient: „E przy kowalu otwiera teraz NOWE okno kuźni”) — tylko odczyt
+    "okno_kuzni": ('local H = game:GetService("HttpService") local pg = game:GetService("Players").LocalPlayer.PlayerGui '
+                   'local g = pg:FindFirstChild("OknoKuzni") local o = pg:FindFirstChild("KowalProbaOkno") '
+                   'return H:JSONEncode({ jest = g ~= nil and g:IsA("ScreenGui"), wlaczone = g ~= nil and g:IsA("ScreenGui") and g.Enabled, '
+                   'proba = o ~= nil and o:IsA("ScreenGui") and o.Enabled })'),
+    # 7.12.2026: Teleport nowego gracza zablokowany do gemu od Strażnika Gaju (D-205, Dziennik zmian 1.12: „próby, które
+    # otwierają Teleport, potrzebują haczyka odblokowania na starcie”) — haczyk serwera teleportu, jak próba chmur
+    "odblokuj_teleport": (GR + 'local H = game:GetService("HttpService") local k = workspace:FindFirstChild("TeleportChmury") '
+                          'local w = k and k.Sygnaly.SterowanieSerwera:Invoke("portal", "ustaw", "odblokowany", g) '
+                          'return H:JSONEncode(w or {})'),
     "gracz": KK + GR + ('local klasa = ({ Warrior = "wojownik", Scout = "zwiadowca", Mage = "mag" })[g:GetAttribute("Class") or ""] '
                         'or "wojownik" return H:JSONEncode({ klasa = klasa, dostepne = g:GetAttribute("KowalDostepne"), '
                         'materialy = g:GetAttribute("KowalMaterialy"), zloto = g:GetAttribute("Gold"), '
@@ -137,9 +149,12 @@ KOD = {
                   'end return "ok"'),
     # scena walki jest lokalna i leży w kontenerze, który zgłosił walkę (w lesie: Workspace/LasPasGra, przy tablicy
     # prototypu: Workspace/TestWalki2) — szukamy folderu ScenaLokalna w każdym kontenerze Workspace
+    # 7.12.2026: kota w walce ubiera klient Pawła (D-228, src/client/KotRasySwiatClient, ubierzAktoraWalki) — atrybut
+    # ZbrojaWalki z id założonych przedmiotów; dawny atrybut Stroj (moduł Ubieranie) ma tylko Mag
     "stroj_w_walce": H + ('local w = {} for _, k in workspace:GetChildren() do local s = k:FindFirstChild("ScenaLokalna") '
                           'if s then for _, m in s:GetDescendants() do if m:IsA("Model") and '
-                          'm:GetAttribute("Stroj") ~= nil then table.insert(w, { model = m.Name, stroj = m:GetAttribute("Stroj"), '
+                          '(m:GetAttribute("Stroj") ~= nil or m:GetAttribute("ZbrojaWalki") ~= nil) then table.insert(w, { model = m.Name, '
+                          'stroj = m:GetAttribute("Stroj") or m:GetAttribute("ZbrojaWalki"), '
                           'kontener = k.Name }) end end end end return H:JSONEncode(w)'),
     "widoczny": ('local o = game:GetService("Players").LocalPlayer.PlayerGui for _, n in string.split("%s", ".") do '
                  'o = o and o:FindFirstChild(n) end if not o then return "false" end local a = o while a and a:IsA("GuiObject") '
@@ -280,18 +295,30 @@ def main(argv):
         def okno_pawla():
             return js(KOD["okno_pawla"])
 
+        def okno_kuzni():
+            return js(KOD["okno_kuzni"])
+
         def zamknij_okno_pawla():
             """Okno kowala Pawła zamykamy jego X (jak gracz): otwarte zostaje po E i jego tło łapie kliknięcia —
-            26.11.2026 kliknięcie TELEPORT w K06 trafiało w tło jego okna i chmury się nie otwierały."""
+            26.11.2026 kliknięcie TELEPORT w K06 trafiało w tło jego okna i chmury się nie otwierały.
+            7.12.2026: to samo z oknem kuźni Pawła (OknoKuzni, od 2.12 otwiera je E przy kowalu; zamyka je tylko X)."""
+            wynik = None
+            if okno_kuzni().get("wlaczone"):
+                sp.klik("OknoKuzni.Okno.CloseButton")
+                wynik = bool(czekaj(lambda: not okno_kuzni().get("wlaczone"), 3, 0.3))
             if okno_pawla().get("wlaczone"):
                 sp.klik("OknoKowala.Panel.CloseButton")
-                return bool(czekaj(lambda: not okno_pawla().get("wlaczone"), 3, 0.3))
-            return None
+                wynik = bool(czekaj(lambda: not okno_pawla().get("wlaczone"), 3, 0.3)) and wynik is not False
+            return wynik
 
         def do_lasu():
             """TELEPORT → chmury → strzałka w prawo + Enter = Las, potem koniec przelotu (jak proba_dymna D02)."""
             zamknij_okno_pawla()
             sp.luau(KOD["kamera_zwykla"])
+            # 7.12.2026: nowy gracz ma Teleport zablokowany (D-205, 1.12) — odblokowanie haczykiem, potem chwila na
+            # odświeżenie stanu u klienta (w próbie dymnej przycisk działał po ok. 1–6 s)
+            sp.luau(KOD["odblokuj_teleport"], "Server")
+            time.sleep(4.0)
             sp.klik("HUD.LeftColumn.TeleportSlot.Teleport")
             if not czekaj(lambda: sp.luau(KOD["chmury_trwa"]).strip() == "true", 8, 0.5):
                 return {"blad": "chmury się nie otworzyły"}
@@ -376,8 +403,28 @@ def main(argv):
         if chce("K04"):
             przy_kowalu()
             kamera_za()
-            n_klasy = len(D["klasy"][g0["klasa"]]["przedmioty"])
-            if okno_pawla().get("jest"):
+            # 7.12.2026: widok kowala = lista startowa klasy + posiadane spoza niej (LogikaKowala L.widok). Od 6.12 (D-240,
+            # Paweł; Dziennik zmian „Kamień na Kijku w grze”) Kamień na Kijku jest tylko w zestawie podstawowym Wojownika,
+            # poza listą startową — nowy Wojownik ma więc o jeden wiersz więcej niż lista klasy
+            n_klasy = len(set(D["klasy"][g0["klasa"]]["przedmioty"]) | set(D["klasy"][g0["klasa"]]["podstawowe"]))
+            if okno_kuzni().get("jest"):
+                # 7.12.2026: od 2.12 (D-214; Dziennik zmian 3.12 „kuźnia w miejscu zbrojowni”: „E … otwiera okno kuźni
+                # Pawła”) E przy kowalu otwiera okno kuźni Pawła (OknoKuzni), nie okno kowala; okno próbne się nie
+                # otwiera. Przedmioty klasy dalej sprawdzamy w widoku serwera kowala; okno zamykamy jego X.
+                sp.klawisz("E")
+                ok = czekaj(lambda: okno_kuzni().get("wlaczone"), 6)
+                time.sleep(0.8)
+                op = okno_kuzni()
+                kl = js(KOD["atr_klienta"])
+                w = js(KOD["zdalnie"] % ("widok", "nil"))
+                n_widok = len(((w.get("widok") or {}).get("wiersze")) or [])
+                zrzut("k04_okno_kuzni")
+                zamkniete = zamknij_okno_pawla()
+                punkt("K04", bool(ok) and not op.get("proba") and not kl.get("okno") and n_widok == n_klasy
+                      and zamkniete is True,
+                      "okno kuźni Pawła po E %s, okno próbne %s (OknoZastapione %s), wierszy w widoku serwera %s (klasa ma %d), "
+                      "zamknięte jego X: %s" % (ok, op.get("proba") or kl.get("okno"), kl.get("zastapione"), n_widok, n_klasy, zamkniete))
+            elif okno_pawla().get("jest"):
                 # 26.11.2026: okno kowala Pawła (24.11, ab56560; zakładki 641e578) zastąpiło okno próbne — E otwiera jego
                 # okno i tylko ono; jego treść to widok z naszego serwera (Zdalne/Kuznia "widok"), więc liczbę
                 # przedmiotów klasy sprawdzamy w widoku serwera. Okno zamykamy jego X (inaczej łapie kliknięcia dalej).
@@ -404,7 +451,12 @@ def main(argv):
         # ------------------------------------------------------------------ K05 łup
         k = g0["klasa"]
         lista = D["klasy"][k]["przedmioty"]
-        nowy = next(p for p in lista if not D["przedmioty"][p]["podstawowy"])
+        # 7.12.2026: nowy przedmiot z łupu zakłada się sam tylko w pusty slot albo w miejsce słabszego (L.czyZalozyc;
+        # SerwerKowala zalozNowy). Od 6.12 (D-240) slot broni Wojownika zajmuje Kamień na Kijku z zestawu podstawowego
+        # (Lv 1 jak Miecz ze Sztachety), więc pierwszy przedmiot spoza zestawu — miecz — zostaje w zapasie; bierzemy
+        # pierwszy, który gra założy na zestaw podstawowy (6.12 rano był to hełm)
+        nowy = next(p for p in lista if not D["przedmioty"][p]["podstawowy"]
+                    and LK.czy_zalozyc(D, D["klasy"][k]["podstawowe"], p))
         if chce("K05"):
             i = lista.index(nowy)
             w = hak("lup", '"zwykly"', "%.4f" % ((i + 0.5) / len(lista)))
@@ -423,8 +475,12 @@ def main(argv):
                 if (js(KOD["atr_kowala"], "Server").get("LicznikLupow") or 0) > sv0:
                     break
             ok2 = (js(KOD["atr_kowala"], "Server").get("LicznikLupow") or 0) > sv0
+            # 7.12.2026: w opisie też części warunku (diagnoza bez zmiany warunku): nowy przedmiot w dostępnych i w stroju,
+            # licznik łupów serwera
             punkt("K05", bool(ok1 and ok2 and napis), "haczyk: %s, napis „%s”; prawdziwa droga: przedmiot po %d wygranych"
-                  " (przyrost tokenów)" % (w, napis, ile))
+                  " (przyrost tokenów); %s w dostępnych %s, w stroju %s; licznik łupów rośnie %s"
+                  % (w, napis, ile, nowy, nowy in (g1.get("dostepne") or "").split(","),
+                     nowy in (g1.get("stroj") or "").split(","), ok2))
         # ------------------------------------------------------------------ K06 walka z nowymi liczbami
         if chce("K06"):
             st = js(KOD["stan_kowala"], "Server")
@@ -453,7 +509,10 @@ def main(argv):
                      wk.get("stroje"), wk.get("karta")))
         # ------------------------------------------------------------------ K07 rozbiórka prawdziwym kliknięciem
         if chce("K07"):
-            podst = D["klasy"][k]["podstawowe"][0]
+            # 7.12.2026: zapas = duplikat przedmiotu z zestawu podstawowego, który może wypaść z łupu — od 6.12 (D-240)
+            # Kamień na Kijku (pierwszy w zestawie Wojownika) „nie wypada z walk” (Dziennik zmian „Kamień na Kijku w grze”),
+            # więc bierzemy pierwszy przedmiot zestawu z listy łupu
+            podst = next(p for p in D["klasy"][k]["podstawowe"] if p in lista)
             hak("lup", '"zwykly"', "%.4f" % ((lista.index(podst) + 0.5) / len(lista)))
             przy_kowalu()
             # wskazówka celu „kowal” (swiat/wskazowki_gry, krok g): po wygranej (K06), z zapasem, przed 1. ulepszeniem

@@ -296,13 +296,19 @@ def main():
             o2 = pytaj("przymierz", '"zły id"')
             o3 = pytaj("kasuj_wszystko")
             o4 = pytaj("nowa_gra", '"nie"')
-            szybko = js(H + ZD + 'local a = z:InvokeServer("stan") local b = z:InvokeServer("stan") '
-                        'return H:JSONEncode({ a = a.ok, b = b.powod })', "Client")
+            # 7.12.2026: dwa zapytania wysłane w tej samej klatce (task.spawn) — kolejne wywołania czekały na odpowiedź
+            # pierwszego, a obieg zapytania w Studio bywa dłuższy niż limit 0,15 s (6.12: oba przeszły; Dziennik zmian 6.12
+            # „progi czasu … (panel admina …)”); reguła serwera ta sama: jedno przechodzi, drugie „za_szybko”
+            szybko = js(H + ZD + 'local a local b task.spawn(function() a = z:InvokeServer("stan") end) '
+                        'b = z:InvokeServer("stan") local t0 = os.clock() while a == nil and os.clock() - t0 < 5 do task.wait() end '
+                        'local function w(r) if type(r) ~= "table" then return tostring(r) end return r.ok and "ok" or tostring(r.powod) end '
+                        'return H:JSONEncode({ a = w(a), b = w(b) })', "Client")
+            dwa = sorted([str(szybko.get("a")), str(szybko.get("b"))])
             zapisz("P07", {"nieznany": o1, "zly": o2, "akcja": o3, "bez_tak": o4, "szybko": szybko})
             punkt("P07", o1.get("powod") == "nieznany_przedmiot" and o2.get("powod") == "zly_przedmiot"
-                  and o3.get("powod") == "zle_zapytanie" and o4.get("powod") == "potwierdzenie" and szybko.get("b") == "za_szybko",
+                  and o3.get("powod") == "zle_zapytanie" and o4.get("powod") == "potwierdzenie" and dwa == ["ok", "za_szybko"],
                   "nieznany %r, zły %r, akcja %r, bez TAK %r, dwa naraz %r" % (o1.get("powod"), o2.get("powod"), o3.get("powod"),
-                                                                              o4.get("powod"), szybko.get("b")))
+                                                                              o4.get("powod"), dwa))
             # zapis: gra (Złoto), nowa gra z TAK
             js(KOD["przyznaj"] % (777, 60))
             time.sleep(1.0)

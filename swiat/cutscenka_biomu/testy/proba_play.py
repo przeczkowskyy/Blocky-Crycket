@@ -340,7 +340,9 @@ def main():
             dane["las_koniec"] = kl
             czas = biomy["las"]["trasa"]["czas"]
             ok = (o.get("ok") is True and not o.get("pominieta") and abs(o.get("czas", 0) - czas) < 1.5
-                  and o.get("napisStraznika") == biomy["las"]["straznik"]["nazwa"].upper() and o.get("ryk") is True)
+                  # 7.12.2026: napis strażnika po angielsku (ustawienia.json nazwy_angielskie, pytanie 120, 29.11 — Dziennik
+                  # zmian „napisy po angielsku”); dane planu mapy mają nazwę polską, gra pokazuje DN.angielska
+                  and o.get("napisStraznika") == DN.angielska(U, biomy["las"]["straznik"]["nazwa"]).upper() and o.get("ryk") is True)
             punkt("C04", ok, "koniec: ok %s, czas %.1f s (dane %.1f), napis „%s”, klip ryku %s, dźwięk ryku %s, podpisów przegród %s"
                   % (o.get("ok"), o.get("czas", 0), czas, o.get("napisStraznika"), o.get("ryk"), o.get("dzwiek"), o.get("podpisy")))
 
@@ -428,7 +430,8 @@ def main():
             dane["dzungla_koniec"] = kl
             # zrzuty wstrzymują klatki, więc pomiar bez zrzutów jest uczciwszy — przy zrzutach wynik tylko informacyjny
             miarodajny = na_wierzchu and a.bez_zrzutow
-            ok = o.get("ok") is True and o.get("napisStraznika") == biomy["dzungla"]["straznik"]["nazwa"].upper()
+            # 7.12.2026: napis po angielsku jak w C04 (nazwy_angielskie, pytanie 120, 29.11)
+            ok = o.get("ok") is True and o.get("napisStraznika") == DN.angielska(U, biomy["dzungla"]["straznik"]["nazwa"]).upper()
             punkt("C08", (ok and kla.get("sr", 99) <= PR["klatka_ms"]) if miarodajny else (None if ok else False),
                   "Dżungla: ok %s, czas %.1f s, napis „%s”, ryk %s; klatki: %s, średnio %.1f ms, 95%% %.1f ms, najdłuższa %.1f ms; "
                   "próg %.0f ms%s" % (o.get("ok"), o.get("czas", 0), o.get("napisStraznika"), o.get("ryk"), kla.get("n"),

@@ -335,6 +335,14 @@ def main():
         zapisz("wybor_postaci", wk)
         time.sleep(2.5)
         log("wybór postaci: ", wk)
+        # 7.12.2026: od 29.11 w Studio działa tryb próby bramy (Dziennik zmian 29.11 „bramy: król daje klucz”, życzenie
+        # Pawła „raz na sesję”): stan bramy tylko w pamięci serwera, bez zapisu w profilu; wyłącznik to atrybut
+        # kontenera ScenkaZawsze = false (dane.py tryb_proby). Ustawiony TYLKO w tym Play na serwerze (nic w Edit, miejsce
+        # bez zmian), przed kluczem — zapis klucza i otwarcia idzie wtedy do profilu jak poza Studio (P08, P10)
+        tryb_proby1 = js('local K = workspace:FindFirstChild("BramaKlodka") local H = game:GetService("HttpService") '
+                         'local p = K:GetAttribute("TrybProby") K:SetAttribute("ScenkaZawsze", false) '
+                         'return H:JSONEncode({ tryb_proby = p })', "Server")
+        zapisz("p1_tryb_proby", tryb_proby1)
         # od 29.11 klucz daje król (scenka — testy/proba_krola.py); tu klucz haczykiem serwera
         luau('local K = workspace:FindFirstChild("BramaKlodka") local g = game:GetService("Players"):GetPlayers()[1] '
              'K.Sygnaly.SterowanieSerwera:Invoke("dajKlucz", g) return "ok"', "Server")
@@ -450,16 +458,32 @@ def main():
         # ============================================================ Play 2: ponowne wejście, ten sam magazyn
         w = play()
         sv, kl = js(KOD["serwer"]), js(KOD["klient"], "Client")
-        czekaj_na(lambda: js(KOD["klient"], "Client").get("leweX", 0) > 1060, 15, 0.5)
+        tryb_proby2 = js('local K = workspace:FindFirstChild("BramaKlodka") local H = game:GetService("HttpService") '
+                         'return H:JSONEncode({ tryb_proby = K:GetAttribute("TrybProby"), scenka_zawsze = K:GetAttribute("ScenkaZawsze") })', "Server")
+        zapisz("p2_tryb_proby", tryb_proby2)
+        w_trybie_proby = tryb_proby2.get("tryb_proby") is True and tryb_proby2.get("scenka_zawsze") is not False
+        if not w_trybie_proby:
+            czekaj_na(lambda: js(KOD["klient"], "Client").get("leweX", 0) > 1060, 15, 0.5)
         time.sleep(8)
         kl = js(KOD["klient"], "Client")
         st = kl.get("st", {})
         zapisz("p2_serwer", sv)
         zapisz("p2_klient", kl)
-        punkt("P11", sv.get("otwarta") is True and sv.get("klucz") is True and not sv.get("klucze") and st.get("zamek") is False
-              and st.get("prompt") is False and kl.get("leweX", 0) > 1060 and kl.get("praweX", 0) > 1060 and st.get("teleportWlaczony") is True,
-              "ponowne wejście: otwarta %s, klucz dany ponownie %s razy, łańcuchy %s, podpowiedź kłódki %s, skrzydła x=%.1f i %.1f, teleport włączony %s" % (
-                  sv.get("otwarta"), sv.get("klucze") or 0, st.get("zamek"), st.get("prompt"), kl.get("leweX", 0), kl.get("praweX", 0), st.get("teleportWlaczony")))
+        opis11 = ("ponowne wejście: otwarta %s, klucz dany ponownie %s razy, łańcuchy %s, podpowiedź kłódki %s, skrzydła x=%.1f i %.1f, teleport włączony %s" % (
+            sv.get("otwarta"), sv.get("klucze") or 0, st.get("zamek"), st.get("prompt"), kl.get("leweX", 0), kl.get("praweX", 0), st.get("teleportWlaczony")))
+        if w_trybie_proby:
+            # 7.12.2026: Play 2 w trybie próby Studio (Dziennik zmian 29.11 „bramy: król daje klucz”: „scenka przy każdym
+            # wejściu, stan bramy w pamięci serwera, bez zapisu w profilu”) — każde wejście zaczyna od zamkniętej bramy
+            # bez klucza (scenka króla od nowa), a profil z Play 1 zostaje nietknięty (wpis bramy dalej jest).
+            # Odczyt profilu przy wejściu poza Studio (L.zProfilu) sprawdza testy/test_brama.py.
+            pr2 = (sv.get("st") or {}).get("profil") or {}
+            punkt("P11", sv.get("otwarta") is not True and not sv.get("klucz") and not sv.get("klucze") and st.get("zamek") is True
+                  and kl.get("leweX", 9999) < 1060 and pr2.get("klucz") is True and pr2.get("otwarta") is True,
+                  "tryb próby Studio — " + opis11 + "; profil z Play 1 w Play 2: %s" % pr2)
+        else:
+            punkt("P11", sv.get("otwarta") is True and sv.get("klucz") is True and not sv.get("klucze") and st.get("zamek") is False
+                  and st.get("prompt") is False and kl.get("leweX", 0) > 1060 and kl.get("praweX", 0) > 1060 and st.get("teleportWlaczony") is True,
+                  opis11)
         r = call("get_console_output", {}, timeout=60)
         txt = r.get("text", "") if isinstance(r, dict) else str(r)
         bledy = [l for l in txt.split("\n") if ("BramaKlodka" in l or "ScenkaBramy" in l or "KlientBramy" in l or "SerwerBramy" in l

@@ -31,7 +31,7 @@ LISTA KONTROLNA (OK / BŁĄD / ?):
       jajo, klient petów przestaje czekać na scenkę; zrzut scenki
   P05 drugi zakup w czasie blokady serwera (haczyk; drugi E w scence sprawdza próba jajek, D4) → „trwa_wyklucie”
   P06 pet za graczem: marsz postacią ~40 st (character_navigation) — odległość peta ≤ 12 st w marszu, ≤ 6 po
-      zatrzymaniu; klip chód / spoczynek; zrzut
+      zatrzymaniu (7.12.2026: oba progi × mnożnik rozmiaru petów w świecie, D-201 — dziś 1,3); klip chód / spoczynek; zrzut
   P07 każdy pet w świecie: pięć petów obok siebie przy leśnym jajku (haczyk "pokaz"), zrzut całości i każdego z bliska
   P07b każdy z pięciu petów IDZIE ZA GRACZEM (pety kupione haczykiem "kup" z wymuszonym losem, aktywny wybrany
       haczykiem "wybierz" bez zasięgu — zaznaczone w opisie), marsz postacią, zrzut z kamery za plecami
@@ -139,6 +139,13 @@ KOD = {
     "przestaw": HRP + 'local p = Vector3.new(%f, %f, %f) hrp.Parent:PivotTo(CFrame.lookAt(p, Vector3.new(%f, p.Y, %f))) '
                       'hrp.AssemblyLinearVelocity = Vector3.zero return "ok"',
     "pozycja": HRP + 'return H:JSONEncode(J(hrp.Position))',
+    # 7.12.2026: diagnoza B09 (tylko odczyt u klienta): kamera, odległość kamery od postaci, włączone ekrany, atrybuty gracza
+    "diag_b09": ('local p = game:GetService("Players").LocalPlayer local c = workspace.CurrentCamera local e = {} '
+                 'for _, g in p.PlayerGui:GetChildren() do if g:IsA("ScreenGui") and g.Enabled then table.insert(e, g.Name) end end '
+                 'local hrp = p.Character and p.Character:FindFirstChild("HumanoidRootPart") '
+                 'return H:JSONEncode(J({ kamera = c and c.CameraType.Name or "brak", '
+                 'odl_kamery = if c and hrp then math.floor((c.CFrame.Position - hrp.Position).Magnitude) else -1, '
+                 'ekrany = e, atrybuty = p:GetAttributes() }))'),
     "klient": 'return H:JSONEncode(J(workspace.PetyProba.Sygnaly.SterowanieKlienta:Invoke(%s)))',
     "serwer": 'return H:JSONEncode(J(workspace.PetyProba.Sygnaly.SterowanieSerwera:Invoke(%s)))',
     "kamera": ('local cam = workspace.CurrentCamera cam.CameraType = Enum.CameraType.Scriptable '
@@ -407,10 +414,22 @@ def main():
         gniazdo, kier = mj0
         stoi = (gniazdo[0] + kier[0] * 5.0, gniazdo[1] + 3.0, gniazdo[2] + kier[1] * 5.0)
 
+        przelot_jajka = [False]
+
         def do_inkubatora():   # nazwa z czasów inkubatora: dziś stanowisko przy leśnym jajku ze scenką (miasto)
             luau(KOD["strumien"] % stoi, "Server")
             przestaw(stoi, gniazdo)
             time.sleep(1.2)
+            # 7.12.2026: leśne jajko ze scenką stoi w prostokącie wejścia lasu (X ok. 1127, las od 1066), więc pierwsze
+            # przestawienie to pierwsze wejście do lasu — gra przelot krainy (swiat/cutscenka_biomu, D-077; README:
+            # „podpowiedzi E znikają na czas cutscenki”) i E przy jajku nic nie robi. Czekamy na koniec przelotu jak
+            # w próbie Bagna (KOD „przelot” = przelot pasa, kotwica albo kamera nie Custom), potem stanowisko od nowa
+            if not przelot_jajka[0]:
+                przelot_jajka[0] = True
+                czekaj_na(lambda: luau(KOD["przelot"] % "LasPasGra", "Client") == "true", 6, 0.4)
+                czekaj_na(lambda: luau(KOD["przelot"] % "LasPasGra", "Client") == "false", 40, 1.0)
+                przestaw(stoi, gniazdo)
+                time.sleep(1.2)
 
         # Polana Przybycia lasu-pasa (dawne stanowisko jajka z mapy) — otwarta przestrzeń do marszu z petem
         _zl = DP._znaczniki("swiat/las_pas/krotki/znaczniki.json")
@@ -490,7 +509,8 @@ def main():
             po = atr("Gold", KB)
             zrzut(PX + "03_brak_zlota_bagno")
             zapisz("B02", {"klient": kl, "odmowa": odm, "po": po})
-            punkt("B02", odm.get("OstatniaOdmowa") == "za_malo" and ("kosztuje %d" % LP.cena(D, JB, 0)) in str(kl.get("komunikat"))
+            # 7.12.2026: napisy petów po angielsku od 29.11 („…the egg costs N)”; Dziennik zmian „napisy po angielsku”)
+            punkt("B02", odm.get("OstatniaOdmowa") == "za_malo" and ("costs %d" % LP.cena(D, JB, 0)) in str(kl.get("komunikat"))
                   and po.get("Gold") == 0, "komunikat %r, Gold %s" % (kl.get("komunikat"), po.get("Gold")))
             # ============================================================ B03 wskazówka „stać cię na jajko Bagna”
             luau(KOD["ustaw_atr"] % ("Gold", str(LP.cena(D, JB, 0))), "Server")
@@ -625,8 +645,15 @@ def main():
             klient('"zamknij"')
             time.sleep(1.5)
             k9 = klient('"stan"')
+            # 7.12.2026: diagnoza bez zmiany warunku — przy BŁĘDZIE widać, czemu klient nie pokazuje peta (ukryte, okno, kamera)
+            k9d = {} if k9.get("mojPet") else js(KOD["diag_b09"], "Client")
+            zapisz("B09", {"atrybut": a9, "klient": k9, "diagnoza": k9d})
             punkt("B09", a9.get("PetAktywny") == JB["pula"][-1] and k9.get("mojPet") == JB["pula"][-1],
-                  "aktywny %s, za graczem %s" % (a9.get("PetAktywny"), k9.get("mojPet")))
+                  "aktywny %s, za graczem %s%s" % (a9.get("PetAktywny"), k9.get("mojPet"), "" if k9.get("mojPet") else
+                                                  "; klient: towarzysze %s, ukryte %s, okno %s, wylega %s, czeka %s; %s" % (
+                                                      k9.get("towarzysze"), k9.get("ukryte"), k9.get("okno"),
+                                                      k9.get("wylegaSie"), k9.get("czekaNaScenke"),
+                                                      {x: k9d.get(x) for x in ("kamera", "odl_kamery", "ekrany")})))
 
         # ---------------------------------------------------------------- zagroda daje Rybki (--zagroda, 25.11.2026)
         def proba_zagrody():
@@ -1031,11 +1058,14 @@ def main():
                 kamera_zwykla()
                 odl = [p[1] for p in probki if isinstance(p[1], (int, float))]
                 zapisz("P06", {"probki": probki, "koniec": koniec})
-                punkt("P06", bool(odl) and max(odl) <= 12 and isinstance(koniec.get("odleglosc"), (int, float))
-                      and koniec["odleglosc"] <= 6 and "chod" in [p[2] for p in probki],
-                      "odległość w marszu maks. %s, po zatrzymaniu %s, klipy %s" % (max(odl) if odl else None,
-                                                                                  koniec.get("odleglosc"),
-                                                                                  sorted({p[2] for p in probki if p[2]})))
+                # 7.12.2026: od 1.12 (D-201, Dziennik zmian „pety większe”) pety w świecie są większe o mnożnik
+                # rozmiar_w_swiecie (1,3) i o tyle samo rośnie odstęp za graczem — progi 12 / 6 st skalujemy tym mnożnikiem
+                mn6 = float(((D.get("rozmiar_w_swiecie") or {}).get("mnoznik")) or 1.0)
+                punkt("P06", bool(odl) and max(odl) <= 12 * mn6 and isinstance(koniec.get("odleglosc"), (int, float))
+                      and koniec["odleglosc"] <= 6 * mn6 and "chod" in [p[2] for p in probki],
+                      "odległość w marszu maks. %s (próg %.1f), po zatrzymaniu %s (próg %.1f), klipy %s" % (
+                          max(odl) if odl else None, 12 * mn6, koniec.get("odleglosc"), 6 * mn6,
+                          sorted({p[2] for p in probki if p[2]})))
                 # ================================================================ zakupy: komplet pięciu petów (haczyk)
                 pety = list(JL["pula"])
                 luau(KOD["ustaw_atr"] % ("Gold", "20000"), "Server")
@@ -1215,8 +1245,9 @@ def main():
                 po = atr("Gold")
                 luau(KOD["przemianuj"] % ("PetyWylaczone", "Pety"), "Server")
                 zrzut("17_bez_stanu_gracza")
+                # 7.12.2026: napisy petów po angielsku od 29.11 (Dziennik zmian „napisy po angielsku”, swiat/pety_proba)
                 punkt("P14", odm.get("OstatniaOdmowa") == "brak_stanu" and po.get("Gold") == przed.get("Gold")
-                      and "nieczynne" in str(k14.get("komunikat")), "odmowa %s, napis %r" % (odm, k14.get("komunikat")))
+                      and "not available" in str(k14.get("komunikat")), "odmowa %s, napis %r" % (odm, k14.get("komunikat")))
             # ================================================================ P15 konsola
             out = call("get_console_output")["text"]
             zle = [l for l in out.splitlines() if ("PetyProba" in l and ("Error" in l or "error" in l or "Script '" in l))

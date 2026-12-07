@@ -14,8 +14,8 @@ TestWalki2, MiasteczkoBazar + MiasteczkoBazarGra (sprawdza D00). Skrypt niczego 
 i niczego nie publikuje. W trybie Play zmienia tylko położenie WŁASNEJ postaci (przestawienie przy potworze, Kamieniu
 Powrotu — tak jak próby pakietów; dojście piechotą zajęłoby minuty) i przed każdym E ustawia kamerę za
 plecami postaci (podpowiedź E Roblox pokazuje się tylko na ekranie). Wszystkie przyciski i klawisze są
-prawdziwym wejściem (user_mouse_input / user_keyboard_input). Haczyki pakietów są używane WYŁĄCZNIE do odczytu
-stanu („stan”), nigdy do sterowania grą.
+prawdziwym wejściem (user_mouse_input / user_keyboard_input). Haczyki pakietów są używane do odczytu stanu („stan”);
+jedyny wyjątek (7.12.2026): odblokowanie Teleportu nowego gracza haczykiem serwera teleportu po D11 (D-205, 1.12).
 
 Wyniki: <wyj>/wyniki.json, <wyj>/lista.txt, zrzuty <wyj>/<nazwa>.jpg (bez filmów). Nazwa konta w zapisach zamieniana
 na <gracz> (repo jest publiczne) — mimo to folder wyjściowy ma być poza repozytorium.
@@ -35,8 +35,11 @@ LISTA KONTROLNA:
   D09 czas klatki: 3 s RenderStepped w lesie i w bazarze (śr. / p95) — „?” gdy okno Studio w tle (> 50 ms)
   D10 konsola: brak śladów błędów (wiersze „Workspace.…:<linia>” / „error” / „błąd”) ze skryptów gry; ślady
       narzędzia Studio (AssistantCommand) pomijane; ostrzeżenia policzone osobno
-  D11 wskazówka celu po starcie (pakiet swiat/wskazowki_gry): linijka widoczna, krok „a_teleport”, strzałka przy
-      TELEPORT; bez kontenera WskazowkiGry — „?” (pakiet niewdrożony)
+  D11 wskazówka celu po starcie (pakiet swiat/wskazowki_gry): linijka widoczna, krok „a_brama_lesna”, znacznik nad
+      Bramą Leśną, atrybut TeleportOdblokowany = false (7.12.2026: blokada Teleportu nowego gracza, D-205 z 1.12);
+      bez kontenera WskazowkiGry — „?” (pakiet niewdrożony)
+  D11b po odblokowaniu Teleportu haczykiem serwera teleportu („portal ustaw odblokowany”): krok „a_teleport”,
+      strzałka przy TELEPORT
   D12 wskazówka w lesie po przelocie: krok „b_potwor” i znacznik nad potworem; bez kontenera — „?”
   D13 dźwięk w walce: grało coś (OstatnieDzwiekiZagrane > 0 na kontenerze lasu); wypisany zestaw (arkusz /
       wbudowany) i czy arkusz się wczytał (OstatniArkuszNiewczytany)
@@ -297,11 +300,38 @@ def main():
             w11 = czekaj_na(lambda: (lambda w: w if (w is None or w.get("widoczne")) else None)(stan_wskazowek()), 6, 0.5)
             w11 = stan_wskazowek() if w11 is None else w11
             zapisz("D11", w11)
+            # 7.12.2026: od 1.12 (D-205, Dziennik zmian 1.12 „Teleport odblokowany gemem”) nowy gracz ma Teleport
+            # zablokowany do włożenia gemu od Strażnika Gaju, a wskazówka prowadzi go pieszo do Bramy Leśnej
+            # (krok a_brama_lesna, znacznik nad bramą); krok a_teleport ze strzałką przy TELEPORT — dopiero po
+            # odblokowaniu (sprawdza D11b niżej)
+            odbl0 = luau(LP + 'return tostring(lp:GetAttribute("TeleportOdblokowany"))', "Client")
+            zapisz("D11_teleport_odblokowany", odbl0)
             if w11 is None:
                 punkt("D11", None, "brak Workspace/WskazowkiGry — pakiet niewdrożony")
             else:
-                punkt("D11", bool(w11.get("widoczne")) and w11.get("krok") == "a_teleport" and bool(w11.get("strzalka")),
-                      "krok %s „%s”, strzałka przy TELEPORT %s" % (w11.get("krok"), w11.get("tekst"), w11.get("strzalka")))
+                punkt("D11", bool(w11.get("widoczne")) and w11.get("krok") == "a_brama_lesna" and bool(w11.get("znacznik"))
+                      and odbl0 == "false",
+                      "nowy gracz: krok %s „%s”, znacznik %s, TeleportOdblokowany %s" % (
+                          w11.get("krok"), w11.get("tekst"), w11.get("znacznik"), odbl0))
+
+            # 7.12.2026: Teleport odblokowany haczykiem serwera teleportu (jak próba chmur; Dziennik zmian 1.12: „próby,
+            # które otwierają Teleport, potrzebują haczyka odblokowania na starcie”) — droga pieszo przez Bramę Leśną
+            # ze scenką króla to osobna próba („brama klodka”)
+            odbl = js(GR + 'local k = workspace:FindFirstChild("TeleportChmury") local w = k and '
+                      'k.Sygnaly.SterowanieSerwera:Invoke("portal", "ustaw", "odblokowany", gracz) '
+                      'return H:JSONEncode(w or {})', "Server")
+            zapisz("D11_odblokowanie", odbl)
+            w11b = czekaj_na(lambda: (lambda w: w if (w is None or (w.get("krok") == "a_teleport" and w.get("strzalka")))
+                                      else None)(stan_wskazowek()), 6, 0.5)
+            w11b = stan_wskazowek() if w11b is None else w11b
+            zapisz("D11b", w11b)
+            if w11b is None:
+                punkt("D11b", None, "brak Workspace/WskazowkiGry — pakiet niewdrożony")
+            else:
+                punkt("D11b", bool(odbl.get("ok")) and bool(w11b.get("widoczne")) and w11b.get("krok") == "a_teleport"
+                      and bool(w11b.get("strzalka")),
+                      "po odblokowaniu (%s): krok %s „%s”, strzałka przy TELEPORT %s" % (
+                          odbl.get("portal"), w11b.get("krok"), w11b.get("tekst"), w11b.get("strzalka")))
 
             # -------------------------------------------------------------- D02 teleport do lasu
             klik("HUD.LeftColumn.TeleportSlot.Teleport")
@@ -324,6 +354,18 @@ def main():
                                                                   and not l.get("przelot")) else None)(klient(), stan_lasu()),
                                      30, 1.0)
             zapisz("D02_przelot", bool(przelot_byl))
+            if w_lesie and not po_przelocie:
+                # 7.12.2026: tylko zapis do wyników (bez progu) — kto trzyma kamerę, gdy po przybyciu nie wraca Custom
+                zapisz("D02_kamera", js(LP + 'local cam = workspace.CurrentCamera local cb = workspace:FindFirstChild('
+                                        '"CutscenkaBiomu") local u = cb and cb.Sygnaly:FindFirstChild("SterowanieCutscenkiKlienta") '
+                                        'local st = u and u:Invoke("stan") local e = {} for _, g in lp.PlayerGui:GetChildren() do '
+                                        'if g:IsA("ScreenGui") and g.Enabled then table.insert(e, g.Name) end end local ak = {} '
+                                        'for a, v in cam:GetAttributes() do ak[a] = tostring(v) end local ag = {} '
+                                        'for a, v in lp:GetAttributes() do if typeof(v) ~= "Vector3" then ag[a] = tostring(v) end end '
+                                        'return H:JSONEncode({ typ = cam.CameraType.Name, obiekt = cam.CameraSubject and '
+                                        'cam.CameraSubject:GetFullName() or "nil", cutscenka = st and { trwa = st.trwa, '
+                                        'zajety = st.zajety, ostatnia = st.ostatnia, pasy = st.pasy } or "brak", ekrany = e, '
+                                        'atrybutyKamery = ak, atrybutyGracza = ag })', "Client"))
             zapisz("D02", {"chmury": bool(chmury), "w_lesie": w_lesie, "po_przelocie": po_przelocie})
             punkt("D02", bool(chmury) and bool(w_lesie) and bool(po_przelocie),
                   "chmury %s, w lesie %s, po przelocie kamera %s" % (bool(chmury), (w_lesie or {}).get("poz"),

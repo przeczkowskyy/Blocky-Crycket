@@ -185,8 +185,10 @@ KOD = {
     "gotowy_klient": 'local p = game:GetService("Players").LocalPlayer return tostring(p ~= nil and p.Character ~= nil)',
     "imie": 'return game:GetService("Players"):GetPlayers()[1].Name',
     # banery po walce ze Strażnikiem: lokalny słuchacz liczy napisy z „POKONANY!” i „OTWARTA!” (oba kontenery GUI)
+    # 7.12.2026: bez dymka „OPEN!” nad kotem w scence klucza bramy krainy (BillboardGui „BramaDymek”, Dziennik zmian 3.12
+    # „bramy krain: scenka z kluczem jak u króla”) — to dymek postaci w scence, nie drugi baner
     "sledz_banery": (KB + 'local pg = game:GetService("Players").LocalPlayer.PlayerGui k:SetAttribute("ProbaBanery", "") '
-                     'pg.DescendantAdded:Connect(function(d) if d:IsA("TextLabel") then task.wait(0.1) '
+                     'pg.DescendantAdded:Connect(function(d) if d:IsA("TextLabel") and not d:FindFirstAncestor("BramaDymek") then task.wait(0.1) '
                      'local t = d.Text if string.find(t, "DEFEATED!", 1, true) or string.find(t, "OPEN!", 1, true) then '
                      'local p = d.Parent and d.Parent:FindFirstChild("Podpis") '
                      'k:SetAttribute("ProbaBanery", (k:GetAttribute("ProbaBanery") or "") .. t .. " / " .. (p and p.Text or "") .. "|") '
@@ -670,7 +672,8 @@ def main():
             wr09 = js(KOD["wrota"], "Client")
             cof1 = kont("BagnoPasGra", ["LicznikCofniec"]).get("LicznikCofniec") or 0
             zapisz("B09", {"pozycja": p09, "komunikat": kom09, "wrota": wr09, "cofniecia": [cof0, cof1]})
-            punkt("B09", p09[0] < G["brama"] and cof1 > cof0 and "Dżungli" in str(kom09.get("tekst")) and wr09.get("kolizja", 0) > 0,
+            # 7.12.2026: napisy gry po angielsku od 29.11 (Dziennik zmian „napisy po angielsku”, pytanie 120) — „Jungle”
+            punkt("B09", p09[0] < G["brama"] and cof1 > cof0 and "Jungle" in str(kom09.get("tekst")) and wr09.get("kolizja", 0) > 0,
                   "cofnięty do X %.1f (brama %.0f), cofnięć %s→%s, komunikat %r, wrota %s" % (
                       p09[0], G["brama"], cof0, cof1, kom09.get("tekst"), wr09))
 
@@ -680,6 +683,9 @@ def main():
             w_prz = walka("straznik", "10_straznik_przegrana")
             otw_po_prz = gracz(["PokonalStraznikaBagna"]).get("PokonalStraznikaBagna")
             luau(KOD["bohater_t1"] % ("zwiadowca", "20"), "Client")
+            # 7.12.2026: przelot Dżungli oznaczony jako widziany przed wygraną — od 1.12/3.12 (Dziennik zmian „bramy krain
+            # bez klucza z przelotem”, „scenka z kluczem jak u króla”) przelot krainy gra w scenie bramy po wygranej
+            PP.oznacz(luau, ["dzungla"])
             proby, wygrana = [], False
             for ziarno in (11, 23, 37, 41):
                 ustaw("BagnoPasGra", "ZiarnoTestowe", str(ziarno))
@@ -690,6 +696,20 @@ def main():
                     break
             ustaw("BagnoPasGra", "ZiarnoTestowe", "nil")
             time.sleep(2.0)
+            # 7.12.2026: po wygranej przy spokoju rusza scenka bramy krainy (swiat/bramy_krain: kot z kluczem otwiera bramę
+            # Dżungli, postacią prowadzi scenka, bez podpowiedzi E) — przejście za bramę i Kamień Powrotu (B11) dopiero
+            # po jej końcu (stan bramy „otwarta”, kamera Custom); bez kontenera BramyKrain — jak dawniej
+            def brama_krain():
+                return js('local b = workspace:FindFirstChild("BramyKrain") if not b then return H:JSONEncode({ brak = true }) end '
+                          'local s = b.Sygnaly.SterowanieKlienta:Invoke("stan") local x = s and s.dzungla '
+                          'return H:JSONEncode({ stan = x and x.stan, etap = x and x.etap, '
+                          'kamera = workspace.CurrentCamera.CameraType.Name })', "Client")
+            bk = brama_krain()
+            if not bk.get("brak") and wygrana:
+                bk = czekaj_na(lambda: (lambda x: x if (x.get("stan") == "otwarta" and x.get("kamera") == "Custom")
+                                        else None)(brama_krain()), 60, 1.0) or brama_krain()
+                time.sleep(1.0)
+            zapisz("B10_brama_krain", bk)
             banery = kont("BagnoPasGra", ["ProbaBanery"], "Client").get("ProbaBanery") or ""
             wr_k = js(KOD["wrota"], "Client")
             wr_s = js(KOD["wrota"], "Server")
@@ -708,9 +728,9 @@ def main():
             punkt("B10", otw_po_prz is not True and wygrana and wr_k.get("kolizja") == 0 and wr_k.get("zapora") is False
                   and wr_s.get("kolizja", 0) > 0 and wr_s.get("zapora") is True and p10[0] > G["brama"] + 2 and cof1 == cof0
                   and len(lista_banerow) == 1 and "MIRE GUARDIAN DEFEATED!" in lista_banerow[0]
-                  and "Dżungli" in lista_banerow[0],
-                  "przegrana: brama %s; próby %s; banery %s; wrota klient %s / serwer %s; za bramą X %.1f (cofnięć %s→%s)" % (
-                      "zamknięta" if otw_po_prz is not True else "OTWARTA", proby, lista_banerow, wr_k, wr_s, p10[0], cof0, cof1))
+                  and "Jungle" in lista_banerow[0],   # 7.12.2026: napisy po angielsku od 29.11 (pytanie 120)
+                  "przegrana: brama %s; próby %s; banery %s; scenka bramy %s; wrota klient %s / serwer %s; za bramą X %.1f (cofnięć %s→%s)" % (
+                      "zamknięta" if otw_po_prz is not True else "OTWARTA", proby, lista_banerow, bk, wr_k, wr_s, p10[0], cof0, cof1))
 
             # ================================================================ B11 Kamień Powrotu
             kam = js(KOD["kamien"], "Server")

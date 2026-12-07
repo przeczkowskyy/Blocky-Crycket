@@ -30,6 +30,11 @@ wynik bez nazw kont. Próba ustawia graczowi poziom i Złoto atrybutami (tylko w
       E przy slime'ie; bohater walki ma broń i pancerz = wzór poziomu + wpis kowala, model w walce w kupionym stroju
       (zrzut walki); bez LasPasGra — „?”
   S10 konsola bez błędów [SklepProba] i [KowalProba] (na końcu)
+Od 7.12.2026: gdy w bazarze nie ma miejsca zbrojowni (zbrojmistrz i jego E zniknęli 3.12 — Dziennik zmian 3.12
+„kuźnia w miejscu zbrojowni”), a w ofercie serwera nie ma już przedmiotów stopni D-106 z katalogu tej próby (zdjęte
+5.12 — Dziennik zmian 5.12 „stare przedmioty zdjęte z gry”), S02–S06, S09 i S11 są „?” (nie dotyczy: sklepu nie da się
+w grze otworzyć, a jego katalogu już nie ma). S07 sprawdza wtedy te same odmowy zdalnego wejścia sklepu na
+przedmiotach z obecnej oferty serwera (pula kowala) — wejście RemoteFunction dalej stoi i musi odmawiać.
 """
 import argparse
 import importlib.util
@@ -371,8 +376,27 @@ def main(argv):
         atr("Gold", "20000")
         g0 = gracz()
         k = g0["klasa"]
+        # 7.12.2026: sklep zbrojmistrza bez wejścia w grze — zbrojmistrz i jego E zniknęli 3.12 (Dziennik zmian 3.12
+        # „kuźnia w miejscu zbrojowni”), przedmioty stopni D-106 z katalogu tej próby zdjęte 5.12 (Dziennik zmian 5.12
+        # „stare przedmioty zdjęte z gry”); wtedy punkty okna, kupna kompletów i walki w nich nie dotyczą gry
+        with open(os.path.join(REPO, "swiat", "miasteczko_bazar_gra", "miejsca.json"), encoding="utf-8") as f:
+            miejsca_bazaru = json.load(f).get("miejsca", [])
+        przy_zbrojmistrzu()
+        oferta0 = zdalnie("oferta").get("widok", {}).get("oferta", [])
+        bez_wejscia = not any(m.get("id") == D["miejsce"]["id"] for m in miejsca_bazaru)
+        stare_zdjete = bool(oferta0) and not any(o.get("id") in P for o in oferta0)
+        nie_dotyczy = bez_wejscia and stare_zdjete
+        ND = ("nie dotyczy: zbrojmistrza i jego E nie ma od 3.12.2026 (w miejscu zbrojowni kuźnia), przedmioty stopni "
+              "D-106 z katalogu próby zdjęte 5.12.2026; oferta serwera: %d pozycji z puli kowala" % len(oferta0))
+        dane["nie_dotyczy"] = {"bez_wejscia": bez_wejscia, "stare_zdjete": stare_zdjete, "oferta": len(oferta0)}
+        if nie_dotyczy:
+            for kod_nd in ("S02", "S03", "S04", "S05", "S06", "S09", "S11"):
+                if chce(kod_nd):
+                    punkt(kod_nd, None, ND)
         # ------------------------------------------------------------------ S02 prawdziwe E
-        if chce("S02") and jest_okno_pawla():
+        if nie_dotyczy:
+            pass
+        elif chce("S02") and jest_okno_pawla():
             # 26.11.2026: okno sklepu Pawła (44f6579, 23.11) zastąpiło okno próbne — prawdziwe E otwiera jego okno
             # i tylko ono; towar na jego ladzie pochodzi z oferty tego serwera (Zdalne/Sklep "oferta")
             ok = otworz_okno_pawla()
@@ -412,7 +436,9 @@ def main(argv):
             dane["S02"] = {"okna": ekr}
         # ------------------------------------------------------------------ S03 kupno kliknięciem
         pas = przedmioty(k, "las", "Belt")[0]
-        if chce("S03") and jest_okno_pawla():
+        if nie_dotyczy:
+            pass
+        elif chce("S03") and jest_okno_pawla():
             # kupno prawdziwym kliknięciem w oknie Pawła: slot z przedmiotem → karta → BUY (jego okno woła ten serwer)
             przed = gracz()
             klik = klik_w_oknie_pawla(pas)
@@ -440,7 +466,7 @@ def main(argv):
                   % (klik, pas, P[pas]["cena"], przed.get("zloto"), po.get("zloto"), st.get("komunikat")))
             dane["S03"] = {"przed": przed, "po": po}
         # ------------------------------------------------------------------ S04 strój na postaci
-        if chce("S04"):
+        if chce("S04") and not nie_dotyczy:
             g1 = gracz()
             klient("zamknij")
             zamknij_okno_pawla()
@@ -448,7 +474,7 @@ def main(argv):
             punkt("S04", pas in (g1.get("stroj") or "").split(","), "strój: %s" % g1.get("stroj"))
         # ------------------------------------------------------------------ S05 reguła zakładania
         helm_b, helm_l = przedmioty(k, "bagno", "Helmet")[0], przedmioty(k, "las", "Helmet")[0]
-        if chce("S05"):
+        if chce("S05") and not nie_dotyczy:
             przy_zbrojmistrzu()
             r1 = zdalnie("kup", helm_b)
             r2 = zdalnie("kup", helm_l)
@@ -469,7 +495,7 @@ def main(argv):
             punkt("S05", bool(ok), "wyższy %s założony: %s; niższy %s założony sam: %s; po „Załóż”: %s"
                   % (helm_b, r1.get("zalozony"), helm_l, r2.get("zalozony"), g3.get("stroj")))
         # ------------------------------------------------------------------ S06 walka w kupionym przedmiocie
-        if chce("S06"):
+        if chce("S06") and not nie_dotyczy:
             przy_zbrojmistrzu()
             bron = przedmioty(k, "las", "Weapon")[0]
             m0 = mody()
@@ -485,20 +511,38 @@ def main(argv):
         # ------------------------------------------------------------------ S07 odmowy
         if chce("S07"):
             przy_zbrojmistrzu()
-            cel = przedmioty(k, "dzungla", "Belt")[0]
+            if nie_dotyczy:
+                # 7.12.2026: katalog D-106 zdjęty 5.12 — te same odmowy na przedmiotach obecnej oferty serwera (pula
+                # kowala): najdroższy nieposiadany z progiem poziomu > 1, posiadany z zestawu podstawowego, przedmiot innej
+                # klasy z danych kowala (swiat/kowal_proba/dane.py); części zbroi pula nie ma
+                of7 = zdalnie("oferta").get("widok", {}).get("oferta", [])
+                do_kupna = [o for o in of7 if o.get("stan") not in ("masz", "zalozone") and (o.get("poziom") or 0) > 1
+                            and (o.get("cena") or 0) > 150]
+                cel = max(do_kupna, key=lambda o: o["cena"])["id"] if do_kupna else "nie_ma"
+                ceny7 = {o["id"]: o for o in of7}
+                posiadany = next((o["id"] for o in of7 if o.get("stan") in ("masz", "zalozone")), "nie_ma")
+                DK7 = _modul("dane_kowala", os.path.join(KOWAL, "dane.py")).dane_z_przypadkami()[0]
+                inna = next((pid for kl7, v7 in DK7["klasy"].items() if kl7 != k for pid in v7["wszystkie"]), "nie_ma")
+                czesc = next(iter(DK7.get("czesci") or {}), None)
+                cena7 = (ceny7.get(cel) or {}).get("cena", 0)
+                poziom7 = (ceny7.get(cel) or {}).get("poziom", 1)
+            else:
+                cel = przedmioty(k, "dzungla", "Belt")[0]
+                posiadany = pas
+                inna = next(p["id"] for p in K["przedmioty"] if p["klasa"] != k and p["sprzedawany"] and p["stopien"] == "las")
+                czesc = next((p["id"] for p in K["przedmioty"] if p["klasa"] == k and not p["sprzedawany"]), None)
+                cena7, poziom7 = P[cel]["cena"], P[cel]["poziom"]
             przed = js(KOD["stan_kowala"], "Server").get("dane")
             w = {}
-            atr("Gold", str(P[cel]["cena"] - 150))
+            atr("Gold", str(cena7 - 150))
             w["za_malo_zlota"] = zdalnie("kup", cel)
             atr("Gold", "20000")
-            atr("Level", str(P[cel]["poziom"] - 1))
+            atr("Level", str(poziom7 - 1))
             w["za_niski_poziom"] = zdalnie("kup", cel)
             atr("Level", "30")
-            w["masz"] = zdalnie("kup", pas)
-            inna = next(p["id"] for p in K["przedmioty"] if p["klasa"] != k and p["sprzedawany"] and p["stopien"] == "las")
+            w["masz"] = zdalnie("kup", posiadany)
             w["inna_klasa"] = zdalnie("kup", inna)
             w["nieznany_przedmiot"] = zdalnie("kup", "nie_ma")
-            czesc = next((p["id"] for p in K["przedmioty"] if p["klasa"] == k and not p["sprzedawany"]), None)
             if czesc:
                 w["czesc_zbroi"] = zdalnie("kup", czesc)
             przy_zbrojmistrzu(60.0)
@@ -507,8 +551,9 @@ def main(argv):
             po = js(KOD["stan_kowala"], "Server").get("dane")
             zle = [n for n, r in w.items() if r.get("ok") is not False or r.get("powod") != n]
             punkt("S07", not zle and przed == po and gracz().get("zloto") == 20000,
-                  "odmowy: %s; teksty: %s; dane bez zmian: %s" % ({n: r.get("powod") for n, r in w.items()},
-                                                                  [r.get("tekst") for r in w.values()], przed == po))
+                  "odmowy (cel %s, posiadany %s, inna klasa %s): %s; teksty: %s; dane bez zmian: %s" % (
+                      cel, posiadany, inna, {n: r.get("powod") for n, r in w.items()},
+                      [r.get("tekst") for r in w.values()], przed == po))
         # ------------------------------------------------------------------ S08 mały ekran
         if chce("S08"):
             zamknij_okno_pawla()
@@ -531,7 +576,7 @@ def main(argv):
             else:
                 punkt("S08", ok8, opis8)
         # ------------------------------------------------------------------ S09 trzy klasy w trzech stopniach
-        if chce("S09"):
+        if chce("S09") and not nie_dotyczy:
             zrobione = []
             for klasa_gry, klasa in (("Warrior", "wojownik"), ("Scout", "zwiadowca"), ("Mage", "mag")):
                 atr("Class", json.dumps(klasa_gry))
@@ -596,7 +641,7 @@ def main(argv):
             czekaj(lambda: js(KOD["postac"]).get("kamera") == "Custom", 10, 0.5)
             return {"bohater": m["bohater"], "mod": m["mod"], "stroje": stroje, "karta": bool(karta)}
 
-        if chce("S11"):
+        if chce("S11") and not nie_dotyczy:
             g = gracz()
             kl = g["klasa"]
             stroj = (g.get("stroj") or "").split(",")

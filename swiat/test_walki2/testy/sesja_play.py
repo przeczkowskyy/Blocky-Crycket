@@ -70,6 +70,14 @@ if wynik then
 		lup[i] = kafel and kafel:GetAttribute("Wartosc")
 	end
 	t._lupPanelu = lup
+	-- 7.12.2026: karta wyniku nowego ekranu walki (D-169, Dziennik zmian 28.11 „ekran walki”) ma kafle Kafel_<id>
+	-- (rybki, gemy, xp, skladnik, shard) z atrybutem Wartosc zamiast Kafel1…5; żetonu krainy karta od 5.12 nie pokazuje (D-235)
+	local karta = {}
+	for _, id in { "rybki", "gemy", "xp", "skladnik", "shard" } do
+		local kafel = wynik:FindFirstChild("Kafel_" .. id, true)
+		karta[id] = kafel and kafel:GetAttribute("Wartosc")
+	end
+	t._lupKart = karta
 end
 local s = k and k.Sygnaly:FindFirstChild("Sterowanie")
 if s then

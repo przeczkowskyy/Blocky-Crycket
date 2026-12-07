@@ -146,6 +146,7 @@
   "nieczynna": "The blacksmith is closed right now.",
   "blad": "Something went wrong — try again.",
   "lup_nowy": "New item: %s! Equipped.",
+  "lup_nowy_eq": "New item: %s! It's in your Equipment.",
   "lup_zapas": "Spare item: %s — break it down at the blacksmith in town.",
   "wskazowka": "Items drop from fights. Break down spares into materials, then spend materials and fish to upgrade your gear."
  }

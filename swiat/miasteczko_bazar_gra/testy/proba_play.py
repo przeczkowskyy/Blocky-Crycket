@@ -321,9 +321,26 @@ def main():
                       'g.CharacterAdded:Connect(function(c) k:SetAttribute("ProbaOdrodzen", (k:GetAttribute("ProbaOdrodzen") or 0) + 1) task.spawn(smierc, c) end) '
                       'return "ok"', "Server")
             # słuchacz próby: każde OknoMiejsca zapisuje id w atrybucie WŁASNEGO kontenera (tylko u klienta)
+            # 7.12.2026: pierwsze id od wyzerowania — przy magu ShopClient Pawła przekazuje zaraz „sklep_magiczny” dalej
+            # jako „enchanter” (D-214: enchanter zamiast sklepu maga), a próba sprawdza, co wysłał bazar
             luau(KP + 'local e = game:GetService("ReplicatedStorage"):WaitForChild("OknoMiejsca", 10) if e then '
-                      'e.Event:Connect(function(id) k:SetAttribute("ProbaOkno", id) k:SetAttribute("ProbaOkien", (k:GetAttribute("ProbaOkien") or 0) + 1) end) end '
+                      'e.Event:Connect(function(id) if k:GetAttribute("ProbaOkno") == nil then k:SetAttribute("ProbaOkno", id) end '
+                      'k:SetAttribute("ProbaOkien", (k:GetAttribute("ProbaOkien") or 0) + 1) end) end '
                       'return tostring(e ~= nil)', "Client")
+            # 7.12.2026: scenka króla przy bramie (Dziennik zmian 29.11 „bramy: król daje klucz”; w Studio tryb próby
+            # BramaKlodka gra ją od nowa przy każdym wejściu) rusza, gdy kot podejdzie pod króla, i trzyma kamerę
+            # (BramaKino) — w regresji 6.12 i 7.12 psuła B04/B07/B08. Król zostaje, scenka nie rusza: atrybut
+            # KrolBezScenki tylko u klienta, haczyk BramaKlodka „do prób innych pakietów” (jak brama_klodka/testy/proba_przejscia.py)
+            luau('local K = workspace:FindFirstChild("BramaKlodka") if K then K:SetAttribute("KrolBezScenki", true) end '
+                 'return "ok"', "Client")
+            # 7.12.2026: od 1.12 (D-205, Dziennik zmian „Teleport odblokowany gemem od Strażnika Lasu”) nowy gracz ma
+            # Teleport zablokowany do pokonania Strażnika Lasu, a „inne próby w Play, które otwierają Teleport, […]
+            # potrzebują haczyka odblokowania na starcie” — B07 jedzie chmurami, więc odblokowujemy haczykiem pakietu
+            # teleportu (bez zapisu w profilu); blokadę samą sprawdza próba teleport_chmury
+            WYNIKI["teleport_odblokowany"] = js(
+                'local g = game:GetService("Players"):GetPlayers()[1] local t = workspace:FindFirstChild("TeleportChmury") '
+                'local w = (t and g) and t.Sygnaly.SterowanieSerwera:Invoke("portal", "ustaw", "odblokowany", g) or nil '
+                'return H:JSONEncode({ ok = w and w.ok or false, powod = w and w.powod or nil })', "Server")
 
             # ---------------------------------------------------------------- B01 gotowość
             gotowe = czekaj_na(lambda: (lambda a: a if a.get("SerwerBazaruGotowy") else None)(
@@ -393,19 +410,37 @@ def main():
                 ost, wpis, kl = e_w(mid)
                 okno = atrybuty(["ProbaOkno"], "Client").get("ProbaOkno")
                 okna[mid] = {"serwer": ost, "zdarzenie": okno, "klient": wpis, "dymki": kl.get("dymki")}
+                if not ost:
+                    # 7.12.2026 (diagnoza, tylko odczyt): 6.12 E przy karczmie nie doszło do serwera — stan podpowiedzi,
+                    # odległość postaci, kamera i włączone ekrany w chwili błędu
+                    okna[mid]["diagnoza"] = js(
+                        KP + 'local lp = game:GetService("Players").LocalPlayer local c = lp.Character '
+                        'local hrp = c and c:FindFirstChild("HumanoidRootPart") local e = k.Punkty:FindFirstChild("E %s") '
+                        'local q = e and e:FindFirstChild("Podpowiedz") local ek = {} '
+                        'for _, g in lp.PlayerGui:GetChildren() do if g:IsA("ScreenGui") and g.Enabled then table.insert(ek, g.Name) end end '
+                        'return H:JSONEncode({ jest = q ~= nil, wlaczona = q and q.Enabled, zasieg = q and q.MaxActivationDistance, '
+                        'odl = (hrp and e and e:IsA("BasePart")) and (hrp.Position - e.Position).Magnitude or false, '
+                        'kotwica = hrp and hrp.Anchored, kamera = workspace.CurrentCamera.CameraType.Name, ekrany = ek })' % mid,
+                        "Client")
                 if mid == "zbrojownia":
                     okna[mid]["ekran"] = ekran_zbrojowni()
                     zrzut("03_dymek_zbrojmistrz")
             zapisz("B04", okna)
             zle = [mid for mid, w in okna.items()
-                   if not (str(w["serwer"]).endswith(":%s:okno" % mid) and w["zdarzenie"] == mid
+                   # 7.12.2026: miejsce może otwierać okno o innym id — karczmarz woła „tablica” (okno questów Pawła;
+                   # KlientBazaru: „29.11.2026 (pytanie 105)”, pole okno w miejsca.json); sprawdzamy id, które bazar wysyła
+                   if not (str(w["serwer"]).endswith(":%s:okno" % mid) and w["zdarzenie"] == (M[mid].get("okno") or mid)
                            and (w["klient"].get("hud") == M[mid].get("hud"))
                            and (w["klient"].get("otwarto") or (w["dymki"] or {}).get(mid) == M[mid]["dymek"]))
                    and mid != "zbrojownia"]
             zb = okna.get("zbrojownia") or {}
             ze = zb.get("ekran") or {}
             dymek_zb = bool(zb.get("klient", {}).get("dymek"))
-            if ze.get("shop_jest") and ze.get("zgloszone"):
+            if "zbrojownia" not in M:
+                # 7.12.2026: zbrojowni w bazarze nie ma — w jej miejscu kuźnia, zbrojmistrz i jego E zniknęli
+                # (Dziennik zmian 3.12 „kuźnia w miejscu zbrojowni”); E kowala sprawdza próba kowala (K04)
+                ok_zb, opis_zb = True, "nic — zbrojowni nie ma od 3.12 (kuźnia)"
+            elif ze.get("shop_jest") and ze.get("zgloszone"):
                 # 26.11.2026: okno sklepu Pawła z towarem z serwera sklepu (ShopClient, 44f6579) zastąpiło okno próbne —
                 # po E ma stać jego okno i tylko ono (okno próbne SklepProbaOkno nie otwiera się), bez dymku
                 ok_zb, opis_zb = ze.get("shop") is True and ze.get("sklep") is not True and not dymek_zb, "okno Pawła (Shop), bez okna próbnego"
@@ -415,7 +450,8 @@ def main():
                 ok_zb, opis_zb = ze.get("shop") is True and not dymek_zb, "okno zgłoszone (Shop)"
             else:
                 ok_zb, opis_zb = (zb.get("dymki") or {}).get("zbrojownia") == M["zbrojownia"]["dymek"], "dymek"
-            if not (ok_zb and str(zb.get("serwer")).endswith(":zbrojownia:okno") and zb.get("zdarzenie") == "zbrojownia"):
+            if "zbrojownia" in M and not (ok_zb and str(zb.get("serwer")).endswith(":zbrojownia:okno")
+                                          and zb.get("zdarzenie") == "zbrojownia"):
                 zle.append("zbrojownia")
             punkt("B04", not zle, "E → okno (serwer, OknoMiejsca, HUD, dymek) — niezgodne: %s; zbrojownia: oczekiwane %s, "
                   "ekran %s, dymek %s" % (zle, opis_zb, ze, dymek_zb))
@@ -436,6 +472,8 @@ def main():
             # ---------------------------------------------------------------- B06 kamera we wnętrzach
             kamera = {}
             for mid in ("karczma", "mistrz_gier", "sklep_magiczny", "zbrojownia"):
+                if mid not in M:   # 7.12.2026: zbrojowni nie ma od 3.12 (kuźnia w jej miejscu)
+                    continue
                 m = M[mid]
                 przestaw(m["stoisko"], m["punkt"])
                 time.sleep(0.8)
@@ -598,9 +636,9 @@ def main():
                   "tablica: %s" % (wiersze[:2] if isinstance(wiersze, list) else wiersze))
 
             # ---------------------------------------------------------------- B11 działka i lochy
-            _, _, kd = e_w("dzialka")
+            e_dz, _, kd = e_w("dzialka")
             dzialka = (kd.get("dymki") or {}).get("dzialka")
-            _, _, kl1 = e_w("lochy")
+            e_lo, _, kl1 = e_w("lochy")
             zamk = (kl1.get("dymki") or {}).get("lochy")
             hak("lochy", True)
             time.sleep(1.0)
@@ -618,7 +656,7 @@ def main():
             po = js('local b = workspace.MiasteczkoBazar.BramaLochow:FindFirstChild("Blokada") local u = 0 '
                     'if b then for _, d in b:GetDescendants() do if d:IsA("BasePart") and d.LocalTransparencyModifier > 0.99 then u += 1 end end end '
                     'return H:JSONEncode({ ukryte = u })', "Client")
-            zapisz("B11", {"dzialka": dzialka, "lochy_zamkniete": zamk, "klodka_klient": klodka_k, "klodka_serwer": klodka_s,
+            zapisz("B11", {"dzialka": dzialka, "e_dzialka": e_dz, "e_lochy": e_lo, "lochy_zamkniete": zamk, "klodka_klient": klodka_k, "klodka_serwer": klodka_s,
                            "otwarte": {"e": ost_l, "zdarzenie": okno_l, "dymki": kl2.get("dymki")}, "po_zamknieciu": po})
             punkt("B11", dzialka == D["miejsca"]["dzialka"]["dymek"] and zamk == D["miejsca"]["lochy"]["dymek"]
                   and klodka_k["atrybut"] is True
@@ -705,8 +743,8 @@ def main():
             # (26.11.2026: karczma; wcześniej na sztywno mistrz_gier, który dziś ma okno → B13 nie mógł przejść)
             mid13 = next((m13 for m13 in ("zbrojownia", "mistrz_gier", "karczma", "dzialka")
                           if (okna.get(m13) or {}).get("klient", {}).get("dymek") is True), None)
-            if mid13 is None:
-                mid13 = "mistrz_gier" if ekran_zbrojowni().get("zgloszone") else "zbrojownia"
+            if mid13 is None:   # 7.12.2026: bez zbrojowni (od 3.12) — jak przy zgłoszonym oknie
+                mid13 = "mistrz_gier" if (ekran_zbrojowni().get("zgloszone") or "zbrojownia" not in M) else "zbrojownia"
             for opis, kod in (("DymkiWylaczone", 'k:SetAttribute("DymkiWylaczone", true)'),
                               ("BezDymku", 'k:SetAttribute("DymkiWylaczone", nil) k:SetAttribute("BezDymku", "tablica, %s")' % mid13),
                               ("bez atrybutów", 'k:SetAttribute("DymkiWylaczone", nil) k:SetAttribute("BezDymku", nil)')):

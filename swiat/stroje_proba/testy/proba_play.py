@@ -58,9 +58,12 @@ KLATKI = os.path.join(PAKIET, "klatki")
 WYNIK = os.path.join(TU, "wynik_play.json")
 KS = 'local k = workspace:FindFirstChild("StrojeProba") local H = game:GetService("HttpService") '
 # stroje „mieszane” do prób (część przedmiotów: widać gołe ciało obok przedmiotów)
-MIESZANE = {"wojownik": ["rycerz_helm", "rycerz_buty", "rycerz_miecz", "rycerz_tarcza"],
-            "zwiadowca": ["zwiadowca_kaptur", "zwiadowca_rekawice", "zwiadowca_luk"],
-            "mag": ["kot_mag_kapelusz", "kot_mag_kostur"]}
+# 7.12.2026: z obecnej puli kowala (zestawy podstawowe Lv 1) — dawne przedmioty startowe (rycerz_helm, zwiadowca_kaptur,
+# kot_mag_kapelusz …) zdjęte z gry 5.12 (Dziennik zmian 5.12 „stare przedmioty zdjęte z gry”: znikają z przymierzalni)
+MIESZANE = {"wojownik": ["kot_rycerz_podworkowy_helm", "kot_rycerz_podworkowy_buty", "kot_rycerz_podworkowy_miecz",
+                         "tarcza_wieko_beczki"],
+            "zwiadowca": ["zwiad_kaptur_z_worka", "zwiad_rekawiczki_bez_palcow", "zwiad_proca_z_galezi"],
+            "mag": ["mag_szpiczasty_lejek", "mag_rozdzka_z_patyka"]}
 PRZECIWNIK = {"wojownik": "cierniowy_wilk", "zwiadowca": "lesny_slime", "mag": "muchomornik"}
 # komplety stopni ze sklepu zbrojmistrza (D-106, dane: D["klasy"][k]["stopnie"]) — w S05 i S06 obok dzisiejszych strojów
 STOPNIE = ("las", "bagno", "dzungla")
@@ -379,7 +382,14 @@ def main():
                 m = walka(klasa, "04_walka_%s" % klasa)
                 cel = napis(klasa, MIESZANE[klasa])
                 dane.setdefault("S07", {})[klasa] = m
-                if not (m.get("jest") and m.get("stroj") == cel and m.get("bryly") == bryly(klasa, MIESZANE[klasa])):
+                oczek = bryly(klasa, MIESZANE[klasa])
+                # 7.12.2026: przedmioty puli to siatki (StrojeKota*, BronieKlas) — dane przymierzalni nie mają ich segmentów,
+                # więc liczą samo ciało; wtedy model w walce ma mieć więcej widocznych brył niż samo ciało (przedmioty
+                # widać), a dokładna liczba zostaje dla przedmiotów z segmentami
+                siatki = not any((D["przedmioty"].get(i) or {}).get("segmenty") for i in MIESZANE[klasa])
+                ok_bryly = (m.get("bryly") or 0) > oczek if siatki else m.get("bryly") == oczek
+                m["oczekiwane_bryly"] = ("> %d (ciało)" % oczek) if siatki else oczek
+                if not (m.get("jest") and m.get("stroj") == cel and ok_bryly):
                     zle.append((klasa, m, cel))
             punkt("S07", not zle, "bohater w walce w stroju z przymierzalni (3 klasy)%s" % ("; ZŁE: %s" % zle if zle else ""))
 

@@ -109,9 +109,18 @@ def ocen_walke(nazwa, s, p, ocz, pelna=True):
     sprawdz(nazwa + ": paski = dziennik (po każdym zdarzeniu i na końcu)",
             (not pelna or s.get("OstatniaNiezgodnoscPaskow") == 0) and s.get("OstatniePaskiKoniec") == ocz["paski"],
             "(niezgodności %s, koniec %s, dziennik %s)" % (s.get("OstatniaNiezgodnoscPaskow"), s.get("OstatniePaskiKoniec"), ocz["paski"]))
+    lup_panelu = s.get("_lupPanelu")
+    lup_ocz = ocz["lup"]
+    karta = s.get("_lupKart") or {}
+    if any(v is not None for v in karta.values()):
+        # 7.12.2026: nowy ekran wyniku (D-169, Dziennik zmian 28.11 „ekran walki”) — kafle Rybki, XP, diamenty, odłamek
+        # (InterfejsWalki2.KAFLE_WYNIKU); żetonu krainy karta od 5.12 nie pokazuje (D-235: składnik z potwora zamiast
+        # żetonu), więc porównanie bez niego: [zloto, doświadczenie, gemy, shard]
+        lup_panelu = [karta.get("rybki"), karta.get("xp"), karta.get("gemy"), karta.get("shard") or 0]
+        lup_ocz = [ocz["lup"][0], ocz["lup"][1], ocz["lup"][3], ocz["lup"][4]]
     sprawdz(nazwa + ": licznik tur = silnik, łup na panelu = dziennik",
-            s.get("OstatniaLiczbaTurOdtworzona") == ocz["tury"] and s.get("_lupPanelu") == ocz["lup"],
-            "(tury %s, łup %s vs %s)" % (s.get("OstatniaLiczbaTurOdtworzona"), s.get("_lupPanelu"), ocz["lup"]))
+            s.get("OstatniaLiczbaTurOdtworzona") == ocz["tury"] and lup_panelu == lup_ocz,
+            "(tury %s, łup %s vs %s)" % (s.get("OstatniaLiczbaTurOdtworzona"), lup_panelu, lup_ocz))
 
 
 def pomiar(nazwa, s, ocz):
@@ -328,7 +337,9 @@ def main():
         t.start(p4["klasa"], p4["przeciwnik"], str(p4["poziom"]), "{ tempo = 1 }")
         t.czekaj(("odtwarzanie",), 10)
         time.sleep(2.0)
-        t.klik(GUI_WALKA + "Tempo.Tempo4.Przycisk")
+        # 7.12.2026: tempo w rzędzie przycisków nowego ekranu walki (Kadr.Przyciski.Tempo, InterfejsWalki2._zbudujTempo;
+        # D-169, Dziennik zmian 28.11 „ekran walki”) — klik w dawną ścieżkę Kadr.Tempo nic nie robił
+        t.klik(GUI_WALKA + "Przyciski.Tempo.Tempo4.Przycisk")
         time.sleep(0.5)
         s = t.stan()
         plan4 = s.get("_odtw") or {}
@@ -360,7 +371,8 @@ def main():
         t.start(pp["klasa"], pp["przeciwnik"], str(pp["poziom"]), "{ tempo = 1 }")
         t.czekaj(("odtwarzanie",), 10)
         time.sleep(2.5)
-        t.klik(GUI_WALKA + "Pomin.Przycisk")
+        # 7.12.2026: POMIŃ (napis SKIP) w rzędzie przycisków nowego ekranu walki (Kadr.Przyciski.Pomin, jak test_v3_play)
+        t.klik(GUI_WALKA + "Przyciski.Pomin.Przycisk")
         s, dt = t.czekaj(("wynik",), 6)
         time.sleep(1.0)
         s = t.stan()
@@ -369,7 +381,8 @@ def main():
         ocen_walke("3g. po POMIŃ", s, pp, ocz, pelna=False)
         sprawdz("3h. po POMIŃ za zgodą serwera JESZCZE RAZ od razu dostępne (D-078: gracz wolny od razu)",
                 s.get("OstatniaOdpowiedzPominiecia") == "ok" and s.get("_jeszczeZablokowany") is False
-                and s.get("_jeszczeTekst") == "JESZCZE RAZ", "(%s, %s)" % (s.get("OstatniaOdpowiedzPominiecia"), s.get("_jeszczeTekst")))
+                # 7.12.2026: przycisk JESZCZE RAZ ma na nowym ekranie wyniku napis „NEXT” (D-169, napisy po angielsku 28.11)
+                and s.get("_jeszczeTekst") == "NEXT", "(%s, %s)" % (s.get("OstatniaOdpowiedzPominiecia"), s.get("_jeszczeTekst")))
         zostalo = t.czekaj_wolna(5)
         sprawdz("3j. serwer zwolnił sesję (NastepnaWalkaOd ≤ teraz)", zostalo <= 0.2, "(%.1f s)" % zostalo)
         t.klik(GUI_WALKA + "Wynik.Karta.JeszczeRaz.Przycisk")

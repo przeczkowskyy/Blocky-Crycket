@@ -68,7 +68,9 @@ WYNIKI = {}
 
 
 def punkt(kod, ok, opis):
-    LISTA.append((kod, "OK" if ok else "BŁĄD", opis))
+    # 7.12.2026: None = „?” (nie dotyczy) — D10 od 30.11 zwraca None (trening wypadł z gry, Dziennik zmian 30.11
+    # „Trening zdjęty z gry”), a liczył się jako BŁĄD
+    LISTA.append((kod, "?" if ok is None else ("OK" if ok else "BŁĄD"), opis))
     log("%s %s — %s" % (kod, LISTA[-1][1], opis))
 
 
