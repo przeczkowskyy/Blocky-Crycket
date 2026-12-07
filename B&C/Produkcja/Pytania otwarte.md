@@ -1975,6 +1975,8 @@ Szczegóły: liczby są w `swiat/kuznia/ustawienia.json`, sekcja `oceny` (zmiana
 Gra: bc
 
 Szczegóły: prompty i uzasadnienie w [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]]. Zdanie agenta (D-114): (a) i kroje (1); nie przebudowywać okien od zera, tylko jeden zestaw części i przemalowanie okien po kolei. Kroje (2) i (3) to wymiana Luckiest Guy w 372 miejscach i przerysowanie przycisków HUD.
+**Odpowiedź:**
+
 ## 187. Rudy kot w walce podpisany „HUMAN WARRIOR” — zmienić?
 - Nad kotem w walce jest rasa i klasa po angielsku (pytanie 120), np. „HUMAN WARRIOR”, „ELF MAGE”.
 - Rasa „Człowiek” to u nas rudy kot (D-145), więc „HUMAN” nad kotem wygląda na błąd; ten sam napis jest w wyborze rasy.
