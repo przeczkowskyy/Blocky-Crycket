@@ -311,3 +311,27 @@ class TestTrasaPotwierdzenia(Baza):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestNieaktualnaCzekajaca(Baza):
+    """7.12.2026: odpowiedź „nieaktualna” na decyzję czekającą na potwierdzenie (D-227) — wcześniej zawsze odmowa."""
+
+    def test_druga_osoba_zdejmuje_jako_nieaktualna(self):
+        zapis.zmien_status_decyzji("D-002", "nieaktualna", None, self.wersja("decyzje"), "Paweł")
+        nowy = "🗃️ nieaktualna · game design · 2026-11-13 · oznaczył: Paweł %s (wobec: zatwierdzona przez Karol " \
+               "Balucki 2026-11-13)" % DZIS
+        self.assertPlik("decyzje", tz.zamien_linie(REJESTR, L2, nowy))
+        self.assertEqual(self.decyzja("D-002")["status"], "nieaktualna")
+        self.assertIsNone(self.decyzja("D-002")["czeka_na"])
+
+    def test_decydujacy_nie_zdejmuje_wlasnej(self):
+        with self.assertRaises(zapis.BladHTTP):
+            zapis.zmien_status_decyzji("D-002", "nieaktualna", None, self.wersja("decyzje"), "Karol")
+
+    def test_potwierdzonej_nie_zdejmuje(self):
+        with self.assertRaises(zapis.BladHTTP):
+            zapis.zmien_status_decyzji("D-005", "nieaktualna", None, self.wersja("decyzje"), "Karol")
+
+    def test_czekajacej_nie_przepisuje_na_inny_status(self):
+        with self.assertRaises(zapis.BladHTTP):
+            zapis.zmien_status_decyzji("D-002", "odrzucona", None, self.wersja("decyzje"), "Paweł")

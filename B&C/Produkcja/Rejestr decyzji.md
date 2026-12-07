@@ -816,13 +816,14 @@ Karol: „Potrzebujemy też dużo logiczniejszego przejścia do tych ćwiczeń�
 - **Stan:** w Studio od 26.11, ok. 22:30. Próba okna trenera 17 z 17 punktów; krótka droga gracza i próba treningu bez błędów. Do wyjaśnienia: w próbie zasięgu E przy Pancerzu i Zręczności E z przejścia (3 study) nie włączyło treningu (od frontu rzędu działa). Skrypty stanowisk to pliki Pawła (`src/server/TreningAFK.server.luau`, `src/client/TreningAFKClient.client.luau`, `src/shared/TreningAFKDane.luau`), zmienione przez agenta Karola na polecenie Karola („Rób od razu”) — do obejrzenia przez Pawła.
 
 ### D-163 Training Center zajmuje większy obszar: sala na miejscu domu na zachód od niej
-✅ zatwierdzona · świat 3D · 2026-11-27 · źródło: wiadomości Pawła na grupie zespołu na Telegramie 27.11.2026, 01:10–01:15 (zrzut przekazał Karol na czacie z poleceniem „zastosuj się do polecenia”) · zaproponował: Paweł · zdecydował: Paweł 2026-11-27 (jeden podpis — Karol zlecił wykonanie, formalnie nie potwierdził; D-043)
+🗃️ nieaktualna · świat 3D · 2026-11-27 · źródło: wiadomości Pawła na grupie zespołu na Telegramie 27.11.2026, 01:10–01:15 (zrzut przekazał Karol na czacie z poleceniem „zastosuj się do polecenia”) · zaproponował: Paweł · oznaczył: Karol 2026-12-07 (wobec: zatwierdzona przez Paweł 2026-11-27)
 Gra: bc
 Paweł (z zrzutem miasteczka z góry, czerwone kółko wokół sali i brązowego domu na zachód od niej): „Ja myślę, że ta hala ze sprzętami powinna zajmować mniej więcej taki obszar, żeby było tam dużo przestrzeni. W sensie to Training Center”.
 - Sala 40 × 22 study (było 24 × 20) na miejscu domu `dom_zachod_pn`; pole gry przesunięte na zachód; mapa miasteczka 4202 części (było 4256).
 - Dwa rzędy po trzy stanowiska i przejście środkiem 9,3 studa (D-158 bez zmian, zasięg E 4,5). Podpowiedź E wisi 1,5 studa nad matą, więc pojawia się z podłogi ok. 2 study przed matą; żaden sprzęt nie wystaje w przejście.
 - Trener zostaje w głównym budynku, widoczny z wejścia do sali (przeniesienie do środka wydłużyłoby drogę od startu ponad 5 s).
 - **Stan:** w Studio od 27.11 (miejsce zapisane, nieopublikowane). Próba zasięgu E 27 z 27, próba okna trenera i sklepu 26 z 26, krótka droga gracza 15 z 15, ściany pola gry bez błędów. Skrypty stanowisk to pliki Pawła — zmienione przez agenta Karola (polecenie Pawła i Karola).
+Uzasadnienie — Karol, 2026-12-07: Trening i trener wypadli z gry (sesja z przewodnikiem 7.12; wpis ze skrzynki chmury nie zapisał się przez błąd panelu, poprawiony tego dnia)
 
 ### D-164 U trenera sklep treningu: ulepszenia stanowisk i wzmacniacze za Rybki
 ✅ zatwierdzona · game design / ekonomia / UI · 2026-11-27 · źródło: wiadomości Pawła na grupie zespołu na Telegramie 27.11.2026, 01:10–01:15 (zrzut przekazał Karol na czacie z poleceniem „zastosuj się do polecenia”) · zaproponował: Paweł (pomysł), Claude Code (liczby) · zdecydował: Paweł 2026-11-27 (jeden podpis — Karol zlecił wykonanie, formalnie nie potwierdził; D-043) · potwierdził: Karol 2026-12-07
@@ -1512,3 +1513,29 @@ Gra: bc
 - **Zrobione 6.12:** 5 broni Maga (`swiat/postacie/bronie_gladkie_las_mag.py`), w grze. Kostury ok. 2,9 studa, wałek 2,5, różdżki 1,9 (stare 1,5–1,7).
 - **Granica długości różdżek:** czubek najwyżej ok. 1,47 studa nad chwytem — dłuższa wbija się w ziemię w kuli ognia i lodowym pocisku (policzone z siatki w klipach Kota-Maga). Większa różdżka wymagałaby zmiany chwytu albo klipów — osobna decyzja.
 - **Zostaje:** 4 bronie Zwiadowcy (dwa łuki, nóż, sztylet) i 5 mieczy Wojownika — po obejrzeniu serii Maga przez Pawła.
+
+### D-244 Broń w łapie niewidoczna przy chodzeniu po świecie; w walce bez zmian
+✅ zatwierdzona · gra / ekwipunek, świat · 2026-12-07 · źródło: [[Sesja 2026-12-07 z przewodnikiem — zapis ustaleń]] (Karol: „usuwamy modele broni z ręki… jak sobie bohater chodzi, to nie widać modelu w ręce, bo to było upierdliwe… podczas walk widać normalnie broń… to jest akceptowane”; Paweł obecny) · zaproponowali: Karol i Paweł · zdecydował: Karol 2026-12-07
+Gra: bc
+- **Co:** w świecie (chodzenie i bieg po mapie, miasteczko) kot nie trzyma broni w łapie; w walce broń jest jak dotąd. Zbroja zostaje widoczna.
+- **Zmienia D-071 w części:** broń w świecie.
+- **Do ustalenia przy wdrożeniu:** czy tarcza też znika; zdanie agenta (D-114): broń na plecach albo u pasa zamiast całkiem ukrytej — zostaje „pochwalenie się” bronią w miasteczku, a łapa jest wolna.
+- **Kto:** agent Karola — `src/client/KotRasySwiatClient.client.luau` (plik wspólny; Paweł zmieniał go 6.12).
+
+### D-245 Ulepszanie u kowala: rzadkość bez zmian, ulepsza się oceny statystyk
+✅ zatwierdzona · gra / kuźnia · 2026-12-07 · źródło: [[Sesja 2026-12-07 z przewodnikiem — zapis ustaleń]] (Paweł: „bronie miały grady… różdżkę, co ma inteligencję, ocenią ją na F… może mieć ocenioną na S… klikasz upgrade i zaczyna się rolowanie od F… jak to koło od upgradera”; Karol: „to jest akceptowane, tylko przechodzimy teraz w koncepcję… nie ma upgrade'u z klasy na klasę… upgrade’ujesz statystyki tej broni. Paweł się tym zajmie”) · zaproponował: Paweł · zdecydował: Karol 2026-12-07
+Gra: bc
+- **Co:** przy ulepszaniu przedmiot nie zmienia rzadkości (Common nie staje się Epic). Gracz wybiera statystykę i losuje jej ocenę (od F w górę, wyższa rzadsza) na kole w stylu bębna.
+- **Na próbę:** Paweł robi wersję roboczą i okno; decyzję potwierdzą testerzy („zobaczymy, czy się przyjmie”).
+- **Do ustalenia przez Pawła przy budowie:** jak to się ma do dzisiejszych mnożników ×2–×16 i ryzyka utraty (D-226, pytanie 177).
+- **Uwaga agenta:** losowanie nie może kosztować Robuxów ani waluty kupowanej za Robuxy — D-015.
+- **Kto:** Paweł (kuźnia).
+
+### D-246 Sesja pyta o przyszłość: wdrożone i wypchnięte na GitHub liczy się jako przyjęte
+✅ zatwierdzona · panel / sposób pracy · 2026-12-07 · źródło: [[Sesja 2026-12-07 z przewodnikiem — zapis ustaleń]] (Karol: „Jeżeli coś już zostało wprowadzone do gry, zostało spuszowane na gita, to już trzeba uznawać, że już padła decyzja na zgodę… nie pytaj już o nie w sesji”; „żeby pytania były do przyszłości… żeby agent był w stanie wychwycić jakąś nieścisłość… i zadać nam do niej mądre pytanie”; „żebyśmy mieli te same pytania”) · zdecydował: Karol 2026-12-07
+Gra: wspolne
+- **Co:** raport z wdrożenia (rzecz już w grze albo na GitHubie) nie wchodzi do kolejki Sesji jako sprawa do akceptacji — liczy się jako przyjęty. Zostaje w panelu do obejrzenia; poprawkę można zgłosić zawsze.
+- **Przewodnik pyta o przyszłość:** otwarte pytania, wybory przed pracą i nieścisłości wychwycone przez agenta (np. sprzeczne decyzje), nie o rzeczy już omówione.
+- **Ta sama kolejka:** Karol i Paweł widzą te same sprawy (7.12: Karol 14, Paweł ok. 100).
+- **Zmienia D-220 w części:** akceptacja raportów z wdrożeń. Nie zmienia D-043: decyzja z jednym podpisem dalej czeka na drugą osobę.
+- **Kto:** agent Karola (panel).

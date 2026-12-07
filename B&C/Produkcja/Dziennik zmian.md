@@ -6,12 +6,23 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-07 wieczór · Claude Code u Karola (przechwycenie ustaleń z sesji z przewodnikiem; poprawka panelu)
+- **Polecenie Karola:** „Zobacz, czy udało ci się przechwycić decyzje i transkrypcje z sesji” (rozmowa Karola i Pawła z przewodnikiem w chmurze, 18:44–19:07).
+- **Zapis rozmowy:** panel go nie przechowuje — pobrany z ElevenLabs i zapisany lokalnie u gospodarza (dane panelu, poza repo). Spisane: [[Sesja 2026-12-07 z przewodnikiem — zapis ustaleń]].
+- **Doszło przez skrzynkę chmury:** 9 akceptacji raportów, odpowiedzi na pytania 177, 178, 181, 182, zgoda na D-164.
+- **Nie doszło albo poszło źle — dopisane:** D-163 jako nieaktualna (błąd panelu, niżej); odpowiedź na pytanie 160 (przewodnik dał ją jako komentarz do raportu o broniach Lasu — sprostowanie w komentarzu raportu); trzy ustalenia na głos jako decyzje z podpisem Karola, czekające na potwierdzenie Pawła: D-244 (broń niewidoczna w łapie przy chodzeniu po świecie), D-245 (ulepszanie bez zmiany rzadkości, oceny statystyk na kole — Paweł), D-246 (Sesja pyta o przyszłość, wdrożone = przyjęte, ta sama kolejka dla obu).
+- **Poprawka panelu:** odpowiedź „nieaktualna” na decyzję czekającą na potwierdzenie (D-227) zawsze kończyła się odmową „takiej decyzji się nie przepisuje”, bo czekające decyzje mają status zatwierdzona albo odrzucona. Teraz druga osoba może taką decyzję zdjąć; podpis „oznaczył: … (wobec: zatwierdzona przez …)” zostawia ślad pierwszego podpisu. `panel/bc/zapis.py` (`zmien_status_decyzji`), test `panel/testy/test_potwierdzenia.py` (4 nowe; cały zestaw 789 testów przechodzi); panel uruchomiony ponownie.
+- **Sprzeczność do wyjaśnienia:** D-164 (sklep trenera) dostała zgodę Karola kilka minut po tym, jak padło „nie ma trenera” — dopisane pod pytaniem 160.
+- **Zadania:** 5 nowych w [[Zadania]] („Teraz”): Sesja i kolejka (D-246), broń w świecie (D-244), podział setów (pytanie 181) — agent Karola; ulepszanie (D-245) i ENCHANT z kółka — Paweł. Zadanie o ENCHANT na sesję odhaczone.
+- **Notatki:** [[Rejestr decyzji]], [[Pytania otwarte]], [[Zadania]], [[Sesja 2026-12-07 z przewodnikiem — zapis ustaleń]].
+
 ## 2026-12-07 · Panel (ludzie)
 - Karol (kod osobisty w chmurze): odpowiedź na pytanie 181 ([[Pytania otwarte]])
 - Karol (kod osobisty w chmurze): odpowiedź na pytanie 182 ([[Pytania otwarte]])
 - Karol (kod osobisty w chmurze): odpowiedź na pytanie 177 ([[Pytania otwarte]])
 - Karol (kod osobisty w chmurze): odpowiedź na pytanie 178 ([[Pytania otwarte]])
 - Karol (kod osobisty w chmurze): decyzja D-164 potwierdzona: zgoda (zatwierdzona przez Paweł 2026-11-27), przez panel ([[Rejestr decyzji]])
+- Karol (kod osobisty w chmurze): decyzja D-163 oznaczona jako nieaktualna ([[Rejestr decyzji]])
 
 ## 2026-12-07 wieczór · Claude Code u Pawła (9 broni Lasu i bęben enchantera wdrożone do Studio)
 - **Polecenie Pawła** (7.12): „teraz studio nie jest w play” — wdrożenie czekało od 6.12 na tryb Edit.

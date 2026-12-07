@@ -1160,16 +1160,29 @@ def zmien_status_decyzji(id_decyzji, status, uzasadnienie, wersja, kto, znacznik
         if st:
             _bez_sprzecznosci(dok, j, koniec, ident)
         obecny = st[0] if st else "propozycja"
+        wobec = None
         if obecny in POWROTY:
             if status != obecny and status not in POWROTY[obecny]:
                 raise BladHTTP(409, "%s jest oznaczona jako nieaktualna — najpierw przywróć ją na „do decyzji” "
                                     "(przycisk „Przywróć” w historii)." % ident, kod="status_zamkniety")
         elif obecny not in STATUSY_ZMIENIALNE:
-            raise BladHTTP(409, "%s ma już status „%s” — takiej decyzji się nie przepisuje. Dodaj nową decyzję, "
-                                "która ją zastąpi." % (ident, NAZWY_STATUSOW.get(obecny, obecny)), kod="status_zamkniety")
+            # 7.12.2026: decyzję z jednym podpisem, która czeka na TĘ osobę, druga osoba może zdjąć jako nieaktualną
+            # (D-227: odpowiedzi w pokoju Sesja i w chmurze to zgoda / sprzeciw / do rozmowy / nieaktualna). Wcześniej
+            # ta odpowiedź zawsze kończyła się odmową, bo czekające decyzje mają status „zatwierdzona” albo „odrzucona”.
+            pola = sejf.pola_podpisu(dok.tresc(j)) if st else {}
+            czeka = sejf.czeka_na(obecny, pola) if st else None
+            if status == "nieaktualna" and czeka and sejf.kanoniczne(czeka) == sejf.kanoniczne(kto):
+                zd = pola.get("zdecydowal") or {}
+                wobec = "%s przez %s %s" % (NAZWY_STATUSOW.get(obecny, obecny), zd.get("kto"), zd.get("data"))
+            else:
+                raise BladHTTP(409, "%s ma już status „%s” — takiej decyzji się nie przepisuje. Dodaj nową decyzję, "
+                                    "która ją zastąpi." % (ident, NAZWY_STATUSOW.get(obecny, obecny)),
+                               kod="status_zamkniety")
         if obecny == status:
             raise BladHTTP(409, "%s ma już status „%s”." % (ident, NAZWY_STATUSOW[status]))
         podpis_txt = "%s: %s %s" % (czasownik, kto, data)
+        if wobec:                                              # ślad pierwszego podpisu, jak przy sprzeciwie
+            podpis_txt += " (wobec: %s)" % wobec
         if st:
             dok.zamien(j, _wiersz_statusu(dok.tresc(j), emoji, slowo, podpis_txt))
         else:                                                  # decyzja bez wiersza statusu: dopisz go pod nagłówkiem

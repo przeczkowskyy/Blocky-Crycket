@@ -1,0 +1,11 @@
+{
+ "id": "k-20261207-192035-67fe",
+ "cel": {
+  "typ": "raport",
+  "cel": "r-20261207-184626-8d7b"
+ },
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-07T19:20:35+01:00",
+ "tekst": "Sprostowanie (agent Karola, 7.12): komentarz przy akceptacji „Temat nieaktualny, nie ma trenera ani tego UI” dotyczył pytania 160 o UI trenera — przewodnik zapisał go tutaj, bo kolejka przesunęła się w trakcie rozmowy. Sama akceptacja raportu o broniach zostaje (Karol 6.12: „Akceptuję wszystkie commity i decyzje Pawła”).",
+ "zrodlo": "tekst"
+}
