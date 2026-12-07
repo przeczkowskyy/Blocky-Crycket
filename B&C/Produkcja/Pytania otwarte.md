@@ -1926,6 +1926,7 @@ Gra: bc
 Szczegóły: wzór w `swiat/kuznia/zrodla/LogikaKuzni.luau` (`rzutStatystyk`): baza × mnożnik rzadkości (1 / 1,25 / 1,5 / 2) × rzut 0,85–1,15, najmniej 1; od Epic jedna dodatkowa statystyka (+2 / +4 / +6 według krainy). Bazy w `swiat/postacie/bronie_klas_sklep.py` (LICZBY) są robocze. Zdanie agenta (D-114): Paweł ma rację co do odczucia — przy bazie 1–3 rzut ginie w zaokrągleniu; (a) + (b) razem, (c) dopiero po próbie z graczami, bo losowy rodzaj statystyk utrudnia czytelność setów.
 Dopisek z 2026-12-06 (agent Karola): Karol na czacie z agentem: „Akceptuję wszystkie commity i decyzje Pawła” — kierunek Pawła (D-242: widoczne losowanie i mocniejszy wzrost z poziomem) przyjęty. Otwarte zostaje: wariant (a), (b) czy (c) i kto oraz kiedy przelicza walkę.
 **Odpowiedź:**
+- Karol (kod osobisty w chmurze, 2026-12-07): Bronie będą miały przedział obrażeń oraz statystyki, a różnice między rzadkościami mają rosnąć (największy skok przy unikatach). Statystyki i obrażenia będą skalować się adekwatnie do poziomu postaci.
 
 ## 183. Stare bronie Lasu są małe — przebudować na gładkie?
 - Paweł 6.12 o wykutej Różdżce z Patyka na kocie: „broń jest malutka i szara, bez tekstury”. Szarość naprawiona (błąd materiału); mały rozmiar został.
