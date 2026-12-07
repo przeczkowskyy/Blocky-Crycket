@@ -1914,6 +1914,7 @@ Gra: bc
 Szczegóły: rzadkość setu jest w katalogach Karola (`swiat/postacie/zbroje_gladkie_*_sklep.json`, `bronie_setow.py`) i steruje pulą kuźni (`stopnieRzadkosci`). Okno Index pokaże nowy skład samo, gdy dane się zmienią. Zdanie agenta (D-114): za — rzadki set między zwykłym a epickim daje graczowi cel pośredni; najtaniej przemianować trzeci set krainy (najwyższy poziom: Komarnik, Łowca Ważek, Świetlikarz; Papuzi Pirat, Tęczowa Papuga, Papuzi Wróżbita), a w Lesie zestaw z Lv 7 na rzadki i z Lv 10 na epicki.
 Dopisek z 2026-12-06 (agent Karola): Karol na czacie z agentem: „Akceptuję wszystkie commity i decyzje Pawła” — skład setów Pawła (D-241) przyjęty i zgoda Karola na przeliczenie danych kuźni. Otwarte zostaje, który trzeci zwykły set krainy staje się rzadkim, co z piątym zestawem Lasu i czy dorabiamy epickie stroje Dżungli.
 **Odpowiedź:**
+- Karol (kod osobisty w chmurze, 2026-12-07): Zlecenie dla Claude, aby sprawdził liczbę setów w każdym biomie i zaproponował ich rozdysponowanie na rzadkości (common, rare, epic, legendary, unique).
 
 ## 182. Statystyki przedmiotów: jak mocno losować i skalować z poziomem?
 - Paweł: przedmioty mają „przypisane” statystyki i nie czuć losowania; broń z Lv 20 ma dawać o wiele więcej niż z Lv 1 (D-242).

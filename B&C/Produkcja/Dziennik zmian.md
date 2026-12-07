@@ -6,6 +6,9 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-07 · Panel (ludzie)
+- Karol (kod osobisty w chmurze): odpowiedź na pytanie 181 ([[Pytania otwarte]])
+
 ## 2026-12-07 wieczór · Claude Code u Pawła (9 broni Lasu i bęben enchantera wdrożone do Studio)
 - **Polecenie Pawła** (7.12): „teraz studio nie jest w play” — wdrożenie czekało od 6.12 na tryb Edit.
 - **9 broni Lasu gładkich z ikon (D-243)** wgrane jako nowe wersje i wstawione do `ReplicatedStorage/BronieKlas` pod tymi samymi id: Łuk z Wieszaka, Łuk Tropiciela, Nóż do Masła, Sztylet z Szyszki (Zwiadowca) oraz miecze podwórkowy, targowy, kuchenny, mleczarza i giermka (Wojownik). Moderacja: 9 z 9 Approved, prawo Use dla gry 9 z 9, wstawienie 9 z 9 OK (rozmiary zgodne z GLB, tekstury, zaczepy chwytu, cięciwy obu łuków z Beamami). Poprzednie numery zasobów zostały w historii w `swiat/postacie/bronie_klas_zasoby.json`.
