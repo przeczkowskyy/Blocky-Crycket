@@ -11,6 +11,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Makieta:** jedna generacja Higgsfield (części bez napisów, 1,5 kredytu), reszta nałożona programem na makietę ekwipunku. Raport `r-20261207-230349-f49a`; pytanie 189 rozszerzone o kartę i menu. Do gry nic nie trafiło.
 - **Dopisek — zaklęcie na karcie:** na pytanie Pawła, czy karta ma miejsce na enchant: w pierwszej wersji nie miała; dorobiony blok zaklęcia pod statystykami (karta rośnie w dół), dwa obrazy dodane do raportu.
 - **Dopisek — druga runda:** na uwagi Pawła mniejsze menu kołowe, ikonka statystyki po liczbie i dwie wersje karty do porównania (A z rubrykami i zaklęciem w dolnej pigułce, B bez rubryk z zaklęciem pod statystykami); trzy obrazy dodane do raportu, bez nowej generacji.
+- **Dopisek — wybór Pawła:** karta w wersji B („opcja B mega lepsza”); ikonki statystyk zmniejszone i wyrównane do wielkości cyfr, obraz 10 w raporcie.
 - **Notatki i pliki:** [[Okno ekwipunku]] (sekcja „Karta podpowiedzi i menu kołowe”, z promptem), [[Pytania otwarte]] (189), [[Zadania]], `panel/dane/raporty/r-20261207-230349-f49a*`.
 
 ## 2026-12-07 noc · Claude Code u Karola (próby Play odświeżone; napis łupu u kowala)
