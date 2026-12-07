@@ -2,6 +2,22 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-08T00:20:06+01:00",
- "prace": []
+ "aktualizacja": "2026-12-08T00:21:23+01:00",
+ "prace": [
+  {
+   "id": "klaty-pilot-gra",
+   "tytul": "Dwie nowe klaty zbroi do gry (pilot)",
+   "stan": "w_toku",
+   "start": "2026-12-08T00:21:23+01:00",
+   "koniec_szacowany": "2026-12-08T01:01:23+01:00",
+   "aktualizacja": "2026-12-08T00:21:23+01:00",
+   "obszary": [
+    "studio:ZbrojeKota",
+    "swiat/postacie/zbroje_gladkie_zasoby.json",
+    "swiat/postacie/klaty_nowe*"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
