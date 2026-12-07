@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-07 noc · Claude Code u Pawła (decyzja D-252: duże liczby ze skrótem K, M)
+- **Decyzja Pawła (na czacie):** „wszystkie duże liczby dodajemy do nich literki właśnie jak K, M itp.” — zapisana jako D-252 (✅, zdecydował: Paweł 2026-12-07). Polecił dopisać ją do sejfu i do wiedzy agenta Karola, więc reguła trafiła też do `CLAUDE.md`.
+- **Co zostaje otwarte:** progi, dokładność i ceny — nowe pytanie 190. W grze nic się nie zmieniło; wspólna funkcja powstanie przy przebudowie okien.
+- **Poprawka agenta:** w notatce okna ekwipunku pisałem, że skrót gubi mniej niż 1% wartości — to prawda dla trzech cyfr znaczących (12.4K, 1.25K), a nie dla „1.2K” z makiety; zdanie poprawione.
+- **Notatki i pliki:** [[Rejestr decyzji]] (D-252), [[Pytania otwarte]] (190), [[HUD]], [[Okno ekwipunku]], [[Zadania]], `CLAUDE.md`, `DOKUMENTACJA.md`.
+
 ## 2026-12-07 noc · Claude Code u Pawła (karta podpowiedzi przedmiotu i menu kołowe w stylu Candy Sky — makieta)
 - **Polecenie Pawła:** karta podpowiedzi po najechaniu na przedmiot w nowym stylu, mniejsze litery i symbole, karta nie za duża; menu kołowe tylko ze sprzedażą, bez ENCHANT, z nową rybką.
 - **Makieta:** jedna generacja Higgsfield (części bez napisów, 1,5 kredytu), reszta nałożona programem na makietę ekwipunku. Raport `r-20261207-230349-f49a`; pytanie 189 rozszerzone o kartę i menu. Do gry nic nie trafiło.

@@ -2007,3 +2007,13 @@ Gra: bc
 
 Szczegóły: opis, poprawki Pawła i prompty w [[Okno ekwipunku]] (sekcja „Makieta 7.12.2026”). Do ustalenia przy budowie: siatka 6 × 3 czy 5 × 5 na stronę; dokąd trafia zakładka SKILLS, skoro nad statystykami nie ma już zakładek. Zdanie agenta (D-114): wersja A z przeciąganiem palcem — cienki pasek trudno złapać na telefonie.
 **Odpowiedź:**
+
+## 190. Skróty liczb (D-252): od jakiej wartości i z jaką dokładnością?
+- Zasada przyjęta: duże liczby dostają literę K, M i dalej (D-252, Paweł 7.12). Zostały szczegóły.
+- Próg: A — skrót od 1 000 wszędzie (1.25K, 12.4K, 125K, 1.25M); B — statystyki od 1 000, a liczniki walut pełne do 999 999 i dopiero potem M.
+- Dokładność: trzy cyfry znaczące, obcinane w dół — tak / inaczej: …
+- Ceny w sklepie i przy sprzedaży: też skrótem czy pełną liczbą?
+Gra: bc
+
+Szczegóły: zdanie agenta (D-114) — A, trzy cyfry znaczące, ceny pełną liczbą do 999 999. Trzy cyfry gubią poniżej 1% wartości; dwie (1.2K) gubią do ok. 8% tuż nad tysiącem (1 299 → 1.2K), więc nadają się najwyżej na małe kafelki statystyk w ekwipunku. Obcinanie w dół, żeby gracz nigdy nie widział więcej, niż ma. Makiety: raport `r-20261207-230349-f49a` (obrazy 11–14), opisy w [[Okno ekwipunku]] i [[HUD]].
+**Odpowiedź:**
