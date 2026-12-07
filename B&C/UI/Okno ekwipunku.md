@@ -52,5 +52,13 @@ Statystyki na grafice (Strength, Constitution, Intelligence, Dexterity, Luck, Ar
 - [ ] Prawdziwe dane: statystyki z serwera, portret postaci; przełożenie przedmiotu w EQ nie zakłada go jeszcze u kowala (zakładanie: przycisk EQUIP w sklepie albo przymierzalnia)
 - [x] 2026-11-17 (Paweł): przyczyna „czegoś pod przyciskiem”: zakładki i X miały miękki, półprzezroczysty brzeg, przez który przy przyciemnieniu prześwitywała jasna kopia wypalona w tle. Wymazywanie kopii z tła (pierwsza próba) zostawiało rozmazane plamy, np. na karcie STR — cofnięte, tło wróciło do oryginału. Twardy brzeg (druga próba) dawał grube czarne krawędzie — też cofnięty. Ostatecznie: oryginalne grafiki zakładek i X leżą co do piksela na swoich kopiach w tle i nigdy się nie skalują ani nie przyciemniają same; reakcję robi klient — cień-nakładka w kształcie przycisku (nieaktywna zakładka, najechanie, wciśnięcie) i podskok napisu (`flatButton` w `EquipmentPanelClient`). Znaczek klasy (emblemat z ekranu wyboru) przy „LV”.
 
+## Do przebudowy pod Candy Sky (polecenie Pawła 7.12.2026, propozycja)
+Paweł podyktował agentowi, czego chce od ekwipunku w nowym stylu (D-249). Kolejność: najpierw [[HUD]], potem to okno; na razie sam szkic, bez wdrażania.
+- **Styl i krój:** Candy Sky i ten sam krój pisma co w podglądzie HUD; zakładki w nowym stylu („wyglądają mega fajnie”).
+- **Strony ekwipunku:** przełączanie strzałkami albo — zamiast strzałek — paskiem do przewijania „jak na stronach www”, którym się jeździ, a okienka się przewijają.
+- **Karta statystyk:** przerobić na Candy Sky i **zmniejszyć**, żeby zmieścił się portret gracza i sloty na przedmioty z placeholderami w tym samym stylu.
+- **Ramki przedmiotów:** poprawić, żeby pasowały do stylu.
+- Zdanie agenta (D-114): na telefonie cienki pasek przewijania jest trudny do złapania palcem — proponuję strzałki, kropki stron i przeciąganie palcem, a pasek tylko jako wskaźnik. Do pokazania na szkicu w obu wersjach.
+
 ## Powiązane
 - [[HUD]] · [[System RPG]] · [[Pipeline assetów]] · [[Pipeline Figma → Roblox]] · [[00 Start]]

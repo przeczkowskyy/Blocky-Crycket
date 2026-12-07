@@ -1,0 +1,17 @@
+{
+ "id": "r-20261207-215605-f20e",
+ "tytul": "HUD w stylu Candy Sky: podgląd przed wdrożeniem",
+ "opis_md": "Paweł poprosił o podgląd głównego ekranu (HUD) w stylu Candy Sky przed wdrożeniem. **To tylko obraz — w grze nic się nie zmieniło.**\n\n**Co jest na podglądzie:**\n\n- **Ramka gracza** — błękitna, z portretem kota w środku (portret wstawia kod, jak dziś).\n- **Liczniki Rybek i Diamentów** — ta sama pigułka z arkusza Candy Sky; Diamenty dostały identyczną ramkę.\n- **Pasek doświadczenia** — pod ramką, z poziomem na żółtym znaczku.\n- **Sześć podłużnych guzików** — Teleport, Equipment, Skills, Pets, Index, Shop; jedna błękitna pigułka, ikona w białym kółku.\n- **Zakładka szuflady questów** po prawej.\n- **Napisy** — krój Luckiest Guy, nakładane tak, jak zrobi to gra (tekst, nie obrazek).\n\n**Jak powstał:** jedna generacja w Higgsfield (arkusz części bez napisów, 1,5 kredytu), części wycięte i ułożone programem w miejscach z dzisiejszego HUD, na zrzucie z gry.\n\n**Czego podgląd nie obejmuje:** slot przedmiotu na dole ekranu, powiadomienie u góry i wnętrze szuflady questów zostały w starym stylu. Układ na telefonie nie był sprawdzany.\n\n**Uwagi agenta:**\n\n- Dziś każdy guzik ma własny kolor, na podglądzie wszystkie są błękitne. Wygląda to spójniej, ale guziki trudniej odróżnić jednym spojrzeniem. Mogę pokazać wariant z kolorowym kółkiem ikony.\n- Pomysł: mały zielony „+” na liczniku Diamentów, który otwiera sklep Robux.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-07T21:56:05+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg"
+ ],
+ "pytanie": "Przyjąć ten kierunek HUD? (tak / popraw: … / wariant z kolorowymi kółkami ikon)",
+ "gra": "bc"
+}

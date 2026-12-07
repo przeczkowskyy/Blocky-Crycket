@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-07 noc · Claude Code u Pawła (podgląd HUD w stylu Candy Sky; wymagania Pawła do ekwipunku)
+- **Polecenie Pawła (dyktowane):** przebudować HUD pod Candy Sky i pokazać podgląd przed wdrożeniem; potem ekwipunek (strony przewijane strzałkami albo paskiem, mniejsza karta statystyk, sloty z placeholderami, ramki przedmiotów).
+- **Podgląd HUD:** jedna generacja Higgsfield (arkusz 11 części bez napisów, 1,5 kredytu), części wycięte i ułożone programem na zrzucie z gry, napisy krojem Luckiest Guy. Raport `r-20261207-215605-f20e`, pytanie 188. Do gry nic nie trafiło, niczego nie wgrano.
+- **Krój pisma:** słowa Pawła „stronka Lucky Sky” odczytane jako Luckiest Guy (opcja 1 z pytania 186) — dopisek pod pytaniem 186, bez podpisanej decyzji.
+- **Notatki i pliki:** [[HUD]] (sekcja „Propozycja 2026-12-07” z promptem), [[Okno ekwipunku]] (sekcja „Do przebudowy pod Candy Sky”), [[Pytania otwarte]] (186, 188), [[Zadania]], [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]], `panel/dane/raporty/r-20261207-215605-f20e*`.
+
 ## 2026-12-07 noc · Claude Code u Pawła (styl UI: Candy Sky — D-249; kroje pisma na arkuszu; tester koła w Play)
 - **Decyzja D-249** (`zdecydował: Paweł 2026-12-07`): „najlepszym UI jest zrzut 3, Candy Sky, będziemy po kroku przebudowywać wszystkie UI pod to”. Na razie nic nie dodawać do gry i nie budować ekranów („zrobimy to potem”).
 - **Kroje pisma:** pięć opcji naniesionych na arkusz Candy Sky (napisy z generatora zdjęte lokalnie, nowe nałożone programem, bez kredytów): raport `r-20261207-204932-99b5`. Pytanie 186 zawężone do wyboru krojów.

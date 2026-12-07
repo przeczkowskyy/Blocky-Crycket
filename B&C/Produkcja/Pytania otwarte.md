@@ -1975,6 +1975,7 @@ Rozstrzyga w części: D-249 (kierunek)
 Gra: bc
 
 Szczegóły: prompty i uzasadnienie w [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]]. Zdanie agenta (D-114): opcja 1 albo 3 — grube, czytelne w małym rozmiarze litery ocen i liczby; opcja 1 nie wymaga zmiany tytułów w istniejących oknach (Luckiest Guy jest dziś w 372 miejscach kodu i w napisach wtopionych w przyciski HUD). Bangers i Denk One są wąskie i przy małych liczbach na telefonie wypadają najsłabiej. Wcześniejsza wersja pytania pytała też o kierunek (a / b / c) — Paweł wybrał (c).
+Dopisek 7.12 noc: Paweł podyktował agentowi „naszą kierunką będzie to Kent i Sky i stronka Lucky Sky” — agent odczytał to jako Candy Sky i krój Luckiest Guy (opcja 1) i w tej opcji zrobił podgląd HUD (pytanie 188). To odczyt z dyktowania, nie podpisana decyzja — wystarczy potwierdzić jednym słowem tu albo na czacie.
 **Odpowiedź:**
 
 ## 187. Rudy kot w walce podpisany „HUMAN WARRIOR” — zmienić?
@@ -1984,4 +1985,13 @@ Szczegóły: prompty i uzasadnienie w [[Jeden styl UI — kierunki, ramka statys
 Gra: bc
 
 Szczegóły: zauważone w nocnej regresji 6.12. Napis składa `InterfejsWalki2` (tabela `RASY`), nazwa w wyborze rasy jest w `src/shared/RaceData.luau` i `src/gui/ClassSelect.model.json`. Zdanie agenta (D-114): (b) — jedna linijka w dwóch miejscach, a gracz nie zobaczy człowieka tam, gdzie jest kot; identyfikator `Human` w zapisach graczy zostaje bez zmian.
+**Odpowiedź:**
+
+## 188. HUD w stylu Candy Sky: przyjąć podgląd?
+- Podgląd głównego ekranu w nowym stylu, obok dzisiejszego: raport `r-20261207-215605-f20e`. W grze nic się nie zmieniło.
+- Wszystkie guziki są błękitne (dziś każdy ma własny kolor): zostawić tak czy dać kolorowe kółka ikon?
+- Do wyboru: tak / popraw: … / wariant z kolorowymi kółkami.
+Gra: bc
+
+Szczegóły: opis i prompt w [[HUD]] (sekcja „Propozycja 2026-12-07”). Po „tak” części przechodzą drogę skilla `asset`, a wgranie do Roblox wymaga osobnego „tak”. Poza podglądem: slot przedmiotu na dole, powiadomienie u góry, wnętrze szuflady questów, układ na telefonie. Pomysł do rozważenia: „+” na liczniku Diamentów otwierający sklep Robux.
 **Odpowiedź:**
