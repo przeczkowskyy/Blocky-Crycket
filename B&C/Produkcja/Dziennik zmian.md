@@ -9,6 +9,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 ## 2026-12-07 noc · Claude Code u Pawła (karta podpowiedzi przedmiotu i menu kołowe w stylu Candy Sky — makieta)
 - **Polecenie Pawła:** karta podpowiedzi po najechaniu na przedmiot w nowym stylu, mniejsze litery i symbole, karta nie za duża; menu kołowe tylko ze sprzedażą, bez ENCHANT, z nową rybką.
 - **Makieta:** jedna generacja Higgsfield (części bez napisów, 1,5 kredytu), reszta nałożona programem na makietę ekwipunku. Raport `r-20261207-230349-f49a`; pytanie 189 rozszerzone o kartę i menu. Do gry nic nie trafiło.
+- **Dopisek — zaklęcie na karcie:** na pytanie Pawła, czy karta ma miejsce na enchant: w pierwszej wersji nie miała; dorobiony blok zaklęcia pod statystykami (karta rośnie w dół), dwa obrazy dodane do raportu.
 - **Notatki i pliki:** [[Okno ekwipunku]] (sekcja „Karta podpowiedzi i menu kołowe”, z promptem), [[Pytania otwarte]] (189), [[Zadania]], `panel/dane/raporty/r-20261207-230349-f49a*`.
 
 ## 2026-12-07 noc · Claude Code u Karola (próby Play odświeżone; napis łupu u kowala)
