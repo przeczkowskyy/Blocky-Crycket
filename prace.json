@@ -2,30 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-07T18:43:29+01:00",
+ "aktualizacja": "2026-12-07T18:46:56+01:00",
  "prace": [
-  {
-   "id": "bronie-lasu-gladkie-2",
-   "tytul": "Bronie Lasu Zwiadowcy i Wojownika gladkie z ikon",
-   "stan": "w_toku",
-   "etap": "wgranie i wstawienie 9 broni, okno enchantera",
-   "start": "2026-12-06T15:17:30+01:00",
-   "koniec_szacowany": "2026-12-07T19:28:29+01:00",
-   "aktualizacja": "2026-12-07T18:43:29+01:00",
-   "obszary": [
-    "model:zwiad_luk_z_wieszaka",
-    "model:zwiad_luk_tropiciela",
-    "model:zwiad_noz_do_masla",
-    "model:zwiad_sztylet_z_szyszki",
-    "model:kot_rycerz_podworkowy_miecz",
-    "model:kot_rycerz_mleczarz_miecz",
-    "model:kot_rycerz_giermek_miecz",
-    "model:kot_rycerz_kuchenny_miecz",
-    "model:kot_rycerz_targowy_miecz"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
