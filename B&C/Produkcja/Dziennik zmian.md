@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-07 noc · Claude Code u Pawła (makieta ekwipunku w stylu Candy Sky)
+- **Polecenie Pawła:** makieta ekwipunku w nowym stylu, z jego wcześniejszymi uwagami i arkuszem Candy Sky jako wzorem.
+- **Poprawki Pawła do pierwszej planszy (dyktowane):** zakładki boczne broń / pancerz / naszyjnik / torba; mikstury znikają z ekwipunku (aktywne mają być widoczne na głównym ekranie); wraca brakujący slot; bez zakładek nad statystykami; cieńsze ramki przedmiotów.
+- **Makieta:** dwie generacje Higgsfield (3 kredyty), napisy, portret, ikony i dwie wersje przełączania stron (strzałki / pasek) nałożone programem. Raport `r-20261207-223134-1f1b`, pytanie 189. Do gry nic nie trafiło, niczego nie wgrano.
+- **Notatki i pliki:** [[Okno ekwipunku]] (sekcja „Makieta 7.12.2026” z promptami), [[Pytania otwarte]] (189), [[Zadania]], `panel/dane/raporty/r-20261207-223134-1f1b*`.
+
 ## 2026-12-07 noc · Claude Code u Pawła (duże liczby w licznikach HUD — propozycja)
 - Paweł zapytał, czy duże liczby przy Rybkach i Diamentach nie będą problemem i czy używamy skrótów typu M. Odpowiedź agenta zapisana jako propozycja 💡 w [[HUD]] (pełna liczba do 999 999, od miliona skróty M / B / T, jedna wspólna funkcja). Nic nie wdrożone.
 

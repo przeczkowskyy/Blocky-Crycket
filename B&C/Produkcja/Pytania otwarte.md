@@ -1996,3 +1996,13 @@ Gra: bc
 
 Szczegóły: opis i prompt w [[HUD]] (sekcja „Propozycja 2026-12-07”). Po „tak” części przechodzą drogę skilla `asset`, a wgranie do Roblox wymaga osobnego „tak”. Poza podglądem: slot przedmiotu na dole, powiadomienie u góry, wnętrze szuflady questów, układ na telefonie. Pomysł do rozważenia: „+” na liczniku Diamentów otwierający sklep Robux.
 **Odpowiedź:**
+
+## 189. Ekwipunek w stylu Candy Sky: przyjąć makietę?
+- Makieta okna po poprawkach Pawła: raport `r-20261207-223134-1f1b`. W grze nic się nie zmieniło.
+- Strony plecaka: A — strzałki i kropki stron, czy B — pasek przewijania?
+- Mikstury znikają z ekwipunku (słowa Pawła) — aktywne mają być widoczne na głównym ekranie; potwierdzić i wskazać miejsce.
+- Do wyboru: tak z A / tak z B / popraw: ….
+Gra: bc
+
+Szczegóły: opis, poprawki Pawła i prompty w [[Okno ekwipunku]] (sekcja „Makieta 7.12.2026”). Do ustalenia przy budowie: siatka 6 × 3 czy 5 × 5 na stronę; dokąd trafia zakładka SKILLS, skoro nad statystykami nie ma już zakładek. Zdanie agenta (D-114): wersja A z przeciąganiem palcem — cienki pasek trudno złapać na telefonie.
+**Odpowiedź:**
