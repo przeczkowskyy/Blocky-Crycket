@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-07 noc · Claude Code u Pawła (D-252: skrócone nazwy statystyk, próba 10.95K)
+- **Decyzja Pawła (na czacie):** nazwy statystyk na kartach broni skrótami (DMG, ARM, STR, CON, INT, DEX, LUCK) — dopisek do D-252 z podpisem Pawła; reguła dopisana też w `CLAUDE.md` dla agenta Karola.
+- **Próba 10.95K (bez nowej generacji):** na karcie broni ze skrótami mieści się w pełnym rozmiarze, także przedział „10.95-11.2K”; w kafelkach statystyk ekwipunku tylko bez nazwy (sama ikona) — nowy punkt w pytaniu 190. Obrazy 16–18 w raporcie `r-20261207-230349-f49a`.
+- **Notatki i pliki:** [[Rejestr decyzji]] (D-252), [[Pytania otwarte]] (190), [[Okno ekwipunku]], `CLAUDE.md`, `panel/dane/raporty/r-20261207-230349-f49a*`. W grze nic się nie zmieniło.
+
 ## 2026-12-07 noc · Claude Code u Pawła (decyzja D-252: duże liczby ze skrótem K, M)
 - **Decyzja Pawła (na czacie):** „wszystkie duże liczby dodajemy do nich literki właśnie jak K, M itp.” — zapisana jako D-252 (✅, zdecydował: Paweł 2026-12-07). Polecił dopisać ją do sejfu i do wiedzy agenta Karola, więc reguła trafiła też do `CLAUDE.md`.
 - **Co zostaje otwarte:** progi, dokładność i ceny — nowe pytanie 190. W grze nic się nie zmieniło; wspólna funkcja powstanie przy przebudowie okien.

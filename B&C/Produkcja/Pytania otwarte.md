@@ -2013,7 +2013,8 @@ Szczegóły: opis, poprawki Pawła i prompty w [[Okno ekwipunku]] (sekcja „Mak
 - Próg: A — skrót od 1 000 wszędzie (1.25K, 12.4K, 125K, 1.25M); B — statystyki od 1 000, a liczniki walut pełne do 999 999 i dopiero potem M.
 - Dokładność: trzy cyfry znaczące, obcinane w dół — tak / inaczej: …
 - Ceny w sklepie i przy sprzedaży: też skrótem czy pełną liczbą?
+- Kafelki statystyk w ekwipunku: przy „10.95K” nazwa i liczba się nie mieszczą (obraz 17) — A: sama ikona i liczba, nazwa po dotknięciu; B: zostaje nazwa, a liczba ma trzy cyfry („10.9K”) i i tak maleje.
 Gra: bc
 
-Szczegóły: zdanie agenta (D-114) — A, trzy cyfry znaczące, ceny pełną liczbą do 999 999. Trzy cyfry gubią poniżej 1% wartości; dwie (1.2K) gubią do ok. 8% tuż nad tysiącem (1 299 → 1.2K), więc nadają się najwyżej na małe kafelki statystyk w ekwipunku. Obcinanie w dół, żeby gracz nigdy nie widział więcej, niż ma. Makiety: raport `r-20261207-230349-f49a` (obrazy 11–14), opisy w [[Okno ekwipunku]] i [[HUD]].
+Szczegóły: zdanie agenta (D-114) — A, trzy cyfry znaczące, ceny pełną liczbą do 999 999; w kafelkach ekwipunku sama ikona i liczba. Paweł sprawdzał „10.95K”, czyli cztery cyfry: na karcie broni ze skrótami nazw mieści się bez zmniejszania (obraz 16), w kafelkach ekwipunku tylko bez nazwy. Trzy cyfry gubią poniżej 1% wartości; dwie (1.2K) gubią do ok. 8% tuż nad tysiącem (1 299 → 1.2K), więc nadają się najwyżej na małe kafelki statystyk w ekwipunku. Obcinanie w dół, żeby gracz nigdy nie widział więcej, niż ma. Makiety: raport `r-20261207-230349-f49a` (obrazy 11–14), opisy w [[Okno ekwipunku]] i [[HUD]].
 **Odpowiedź:**
