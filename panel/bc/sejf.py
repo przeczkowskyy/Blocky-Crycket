@@ -753,7 +753,7 @@ def drugi_status(linie):
 # Osoba kanoniczna = pierwsze słowo imienia bez wielkości liter i polskich znaków („Karol Balucki” = „Karol”).
 ZESPOL = ("Karol", "Paweł")                                    # zespół zawsze; telegram.json może dopisać osoby
 POTWIERDZANIE_OD = "2026-11-13"
-# 7.12.2026 (D-247, Karol): potwierdzanie przez drugą osobę WYŁĄCZONE — jeden podpis wystarcza (jak D-030), żadna
+# 7.12.2026 (D-248, Karol): potwierdzanie przez drugą osobę WYŁĄCZONE — jeden podpis wystarcza (jak D-030), żadna
 # decyzja nie czeka i nie trafia do kolejki drugiej osoby. Mechanizm zostaje (testy go włączają) na wypadek powrotu.
 POTWIERDZANIE_WLACZONE = os.environ.get("BC_POTWIERDZANIE") == "1"   # testy serwera włączają zmienną środowiska
 POLA_PODPISU = {"zdecydował": "zdecydowal", "zdecydowała": "zdecydowal", "oznaczył": "oznaczyl",

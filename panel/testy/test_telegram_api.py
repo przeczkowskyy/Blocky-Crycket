@@ -63,7 +63,7 @@ class TestTelegramAPI(test_api.SerwerTestowy):
 
     @classmethod
     def srodowisko(cls):
-        # BC_POTWIERDZANIE: od 7.12.2026 (D-247) potwierdzanie wyłączone — ten test sprawdza sam mechanizm
+        # BC_POTWIERDZANIE: od 7.12.2026 (D-248) potwierdzanie wyłączone — ten test sprawdza sam mechanizm
         return {"BC_TELEGRAM_TRYB_TESTOWY": "1", "BC_TELEGRAM_API_TESTOWE": cls.atrapa.adres, "BC_POTWIERDZANIE": "1"}
 
     # ------------------------------------------------------------------ pomocnicze

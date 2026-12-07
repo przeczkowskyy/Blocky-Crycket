@@ -201,7 +201,7 @@ Pomysł Pawła: w miasteczku stoją wrota z kłódką; po osiągnięciu wymagane
 Uzasadnienie — Karol Balucki, 2026-11-14: Tak, ale w momencie odblokowania daneonu przez gracza to odpala mu się dokładniej mówią Cut scenka, a nie koniecznie animacja
 
 ### D-043 Decyzja jednej osoby plus potwierdzenie drugiej po alercie
-♻️ zastąpiona · zasady pracy · 2026-11-14 · źródło: [[Sesja główna 2026-11-14 — zapis ustaleń]] (temat 9) · zdecydował: Karol Balucki 2026-11-14 · zastąpiona przez D-247 (Karol 2026-12-07)
+♻️ zastąpiona · zasady pracy · 2026-11-14 · źródło: [[Sesja główna 2026-11-14 — zapis ustaleń]] (temat 9) · zdecydował: Karol Balucki 2026-11-14 · zastąpiona przez D-248 (Karol 2026-12-07)
 Jedna osoba nie zatwierdza decyzji bez wiedzy drugiej (Paweł: „moim zdaniem nie”). Model: osoba podejmuje decyzję w panelu, druga dostaje automatyczny alert na telefon z wyborem „zgódź się / nie zgódź się / przedyskutuj”; Paweł woli bota Telegram niż osobną aplikację. Zastępowałaby D-030 (wystarczy decyzja jednego). Do czasu zatwierdzenia obowiązuje D-030, a decyzje zatwierdzone tylko przez Karola Paweł może cofnąć. Jak to zrobić technicznie i czy komputer musi być włączony: [[Pytania otwarte]] #29. Zob. [[Jak prowadzimy sejf]], [[Panel zespołu]].
 
 ### D-044 Własność: jedna gra w grupie Roblox i prywatne repozytorium
@@ -1541,15 +1541,6 @@ Gra: wspolne
 - **Zmienia D-220 w części:** akceptacja raportów z wdrożeń. Nie zmienia D-043: decyzja z jednym podpisem dalej czeka na drugą osobę.
 - **Kto:** agent Karola (panel).
 
-### D-247 Jeden podpis wystarcza: bez potwierdzania przez drugą osobę
-✅ zatwierdzona · zasady pracy · 2026-12-07 · źródło: Karol na czacie z agentem 7.12 („wyłączamy regułę potrzeby potwierdzania drugiej osoby — tylko dublujemy ten proces i niepotrzebnie wydłużamy”) · zdecydował: Karol 2026-12-07
-Gra: wspolne
-- **Co:** decyzja z podpisem jednej osoby (Karol albo Paweł) obowiązuje od razu — jak w D-030. Druga osoba nie potwierdza; panel nie dokłada decyzji do jej kolejki w pokoju Sesja ani w chmurze.
-- **Zastępuje D-043** (jedna osoba decyduje, druga potwierdza) i w tej części D-227 (potwierdzanie w pokoju Sesja). Decyzje, które czekały na drugi podpis (7.12: 79 na Pawła, kilka na Karola), obowiązują.
-- **Zostaje:** każda decyzja ma podpis „zdecydował: Imię data” i wpis w [[Dziennik zmian]]; druga osoba może się nie zgodzić w każdej chwili — wtedy spór idzie do [[Pytania otwarte]] albo nowa decyzja zastępuje starą.
-- **Zdanie agenta (D-114): zgadzam się.** 79 decyzji czekało na Pawła po 2–3 tygodnie, a obaj i tak ustalają rzeczy razem na sesjach — drugi podpis tylko wydłużał kolejkę (7.12: Paweł miał ok. 100 spraw, Karol 14). Ryzyko: decyzja jednej osoby bez wiedzy drugiej; osłoną są Dziennik zmian i panel.
-- **Panel:** `panel/bc/sejf.py` — `POTWIERDZANIE_WLACZONE` wyłączone (mechanizm zostaje na wypadek powrotu).
-
 ### D-247 Ulepszanie ocen: skala F–SSS, losowanie od F do wybranej oceny, Rybki za rolkę, bez utraty przedmiotu
 ✅ zatwierdzona · gra / kuźnia · 2026-12-07 · źródło: Paweł na czacie z agentem 7.12 („doszliśmy do wniosku, żeby przerobić sposób ulepszania… w każdym itemie, przed jego statystyką, będzie duża litera w skali od F do S… SS, SSS… wybieramy, którą statystykę chcemy ulepszać… każde rolowanie zaczyna się od F… dopóki nie miśnie albo dopóki się nie ulepszy do tego, co gracz wybierze… każda rolka będzie kosztowała określoną liczbę rybek… nie będzie tracenia przedmiotów”) · zdecydował: Paweł 2026-12-07
 Gra: bc
@@ -1561,3 +1552,13 @@ Gra: bc
 - **Propozycja agenta, nie decyzja (pytanie 185):** mnożniki ocen ×1–×4, szanse stopni 92% → 18%, koszt rolki 15 / 40 / 75 Rybek, pudło zostawia ocenę sprzed próby.
 - **Stan 7.12:** logika (`swiat/kuznia`: `LogikaKuzni.luau`, `logika_kuzni.py`, `ustawienia.json` → `oceny`) i serwer napisane, 16 testów kuźni przechodzi; nie wypchnięte i nie wdrożone — czekają na akceptację wzoru i na okno z kołem.
 - Uwaga agenta (D-114): **zgadzam się z poprawką.** Brak utraty przedmiotu jest lepszy dla dzieci niż D-226, a opłata za rolkę daje Rybkom stały cel. Zastrzeżenia: (1) przy dzisiejszych małych liczbach (broń Lasu ma bazę 1–3) sąsiednie oceny często dają tę samą wartość — litera rośnie, liczba nie; naprawia to dopiero większa skala z pytania 182; (2) SSS na każdej statystyce to ×4 mocy — balans walk jest po stronie Karola; (3) losowanie zawsze od F oznacza, że gracz z oceną B większość prób kończy z niczym — warto sprawdzić na testerach, czy start od obecnej oceny nie bawi bardziej (przełącznik `oceny.start` w ustawieniach). Rozwija D-245.
+
+### D-248 Jeden podpis wystarcza: bez potwierdzania przez drugą osobę
+✅ zatwierdzona · zasady pracy · 2026-12-07 · źródło: Karol na czacie z agentem 7.12 („wyłączamy regułę potrzeby potwierdzania drugiej osoby — tylko dublujemy ten proces i niepotrzebnie wydłużamy”) · zdecydował: Karol 2026-12-07
+Gra: wspolne
+- **Co:** decyzja z podpisem jednej osoby (Karol albo Paweł) obowiązuje od razu — jak w D-030. Druga osoba nie potwierdza; panel nie dokłada decyzji do jej kolejki w pokoju Sesja ani w chmurze.
+- **Zastępuje D-043** (jedna osoba decyduje, druga potwierdza) i w tej części D-227 (potwierdzanie w pokoju Sesja). Decyzje, które czekały na drugi podpis (7.12: 79 na Pawła, kilka na Karola), obowiązują.
+- **Zostaje:** każda decyzja ma podpis „zdecydował: Imię data” i wpis w [[Dziennik zmian]]; druga osoba może się nie zgodzić w każdej chwili — wtedy spór idzie do [[Pytania otwarte]] albo nowa decyzja zastępuje starą.
+- **Zdanie agenta (D-114): zgadzam się.** 79 decyzji czekało na Pawła po 2–3 tygodnie, a obaj i tak ustalają rzeczy razem na sesjach — drugi podpis tylko wydłużał kolejkę (7.12: Paweł miał ok. 100 spraw, Karol 14). Ryzyko: decyzja jednej osoby bez wiedzy drugiej; osłoną są Dziennik zmian i panel.
+- **Numer:** 7.12 wpisana najpierw jako drugie D-247 (agent Pawła nadał ten numer wcześniej ocenom F–SSS); poprawione na D-248 tego samego wieczoru.
+- **Panel:** `panel/bc/sejf.py` — `POTWIERDZANIE_WLACZONE` wyłączone (mechanizm zostaje na wypadek powrotu).

@@ -63,7 +63,7 @@ L3 = "❌ odrzucona · technika · zdecydował: Paweł 2026-11-13"
 class Baza(tz.Baza):
     def setUp(self):
         super().setUp()
-        # od 7.12.2026 (D-247) potwierdzanie jest w panelu wyłączone — te testy sprawdzają sam mechanizm, więc go włączają
+        # od 7.12.2026 (D-248) potwierdzanie jest w panelu wyłączone — te testy sprawdzają sam mechanizm, więc go włączają
         self._potwierdzanie = sejf.POTWIERDZANIE_WLACZONE
         sejf.POTWIERDZANIE_WLACZONE = True
         self.zapisz_pliki(decyzje=REJESTR)
@@ -342,7 +342,7 @@ class TestNieaktualnaCzekajaca(Baza):
 
 
 class TestPotwierdzanieWylaczone(Baza):
-    """7.12.2026 (D-247, Karol): jeden podpis wystarcza — przy wyłączonym potwierdzaniu nic nie czeka."""
+    """7.12.2026 (D-248, Karol): jeden podpis wystarcza — przy wyłączonym potwierdzaniu nic nie czeka."""
 
     def test_nic_nie_czeka(self):
         sejf.POTWIERDZANIE_WLACZONE = False

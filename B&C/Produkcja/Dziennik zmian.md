@@ -15,7 +15,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 
 ## 2026-12-07 wieczór · Claude Code u Karola (jeden podpis wystarcza; trener poza grą)
 - **Polecenie Karola** (czat z agentem): „wyłączamy regułę potrzeby potwierdzania drugiej osoby — tylko dublujemy ten proces i niepotrzebnie wydłużamy”; „Nie ma trenera — wyrzuciliśmy go”; „Broń całkiem schowana — było to kłopotliwe”; „Zaczynaj wszystkie rzeczy według swojego harmonogramu”.
-- **D-247 ✅ (Karol):** jeden podpis wystarcza; zastępuje D-043 (♻️ zastąpiona) i potwierdzanie z D-227. Decyzje, które czekały na drugi podpis (79 na Pawła, kilka na Karola), obowiązują. Zdanie agenta (D-114): zgoda — kolejka potwierdzeń tylko rosła.
+- **D-248 ✅ (Karol):** (najpierw wpisana omyłkowo jako drugie D-247 — ten numer wziął wcześniej agent Pawła dla ocen F–SSS; poprawione na D-248) jeden podpis wystarcza; zastępuje D-043 (♻️ zastąpiona) i potwierdzanie z D-227. Decyzje, które czekały na drugi podpis (79 na Pawła, kilka na Karola), obowiązują. Zdanie agenta (D-114): zgoda — kolejka potwierdzeń tylko rosła.
 - **Panel:** `panel/bc/sejf.py` — `POTWIERDZANIE_WLACZONE` (domyślnie wyłączone, zmienna `BC_POTWIERDZANIE=1` włącza); `czeka_na` zwraca pusto, więc nic nie trafia do kolejki potwierdzeń w Sesji ani w chmurze. Testy mechanizmu włączają go same (`panel/testy/test_potwierdzenia.py`, `test_telegram_api.py`), nowy test trybu wyłączonego.
 - **Trener:** D-192 ✅ (Karol: Training Center i trener poza grą); D-164 (sklep trenera) ♻️ zastąpiona przez D-192 — zgoda z sesji 7.12 była pomyłką; dopisek pod pytaniem 160.
 - **D-244:** broń całkiem schowana w świecie (bez wariantu „na plecach”).
