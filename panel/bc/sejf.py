@@ -753,6 +753,9 @@ def drugi_status(linie):
 # Osoba kanoniczna = pierwsze słowo imienia bez wielkości liter i polskich znaków („Karol Balucki” = „Karol”).
 ZESPOL = ("Karol", "Paweł")                                    # zespół zawsze; telegram.json może dopisać osoby
 POTWIERDZANIE_OD = "2026-11-13"
+# 7.12.2026 (D-247, Karol): potwierdzanie przez drugą osobę WYŁĄCZONE — jeden podpis wystarcza (jak D-030), żadna
+# decyzja nie czeka i nie trafia do kolejki drugiej osoby. Mechanizm zostaje (testy go włączają) na wypadek powrotu.
+POTWIERDZANIE_WLACZONE = os.environ.get("BC_POTWIERDZANIE") == "1"   # testy serwera włączają zmienną środowiska
 POLA_PODPISU = {"zdecydował": "zdecydowal", "zdecydowała": "zdecydowal", "oznaczył": "oznaczyl",
                 "oznaczyła": "oznaczyl", "potwierdził": "potwierdzil", "potwierdziła": "potwierdzil",
                 "sprzeciw": "sprzeciw", "do rozmowy": "do_rozmowy"}
@@ -823,6 +826,8 @@ def pola_podpisu(linia_statusu):
 
 def czeka_na(status, pola, osoby=None):
     """Imię osoby, która ma potwierdzić decyzję, albo None (nic nie czeka)."""
+    if not POTWIERDZANIE_WLACZONE:
+        return None
     zd = (pola or {}).get("zdecydowal")
     if status not in ("zatwierdzona", "odrzucona") or not zd or not zd.get("data") or (pola or {}).get("potwierdzil"):
         return None

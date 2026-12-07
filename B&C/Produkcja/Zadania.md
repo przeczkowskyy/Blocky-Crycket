@@ -8,7 +8,7 @@ tags: [produkcja, zadania]
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [ ] Agent Karola: Sesja bez spraw o rzeczy już wdrożone i ta sama kolejka dla Karola i Pawła (D-246); kolejka nie może się przesuwać w trakcie rozmowy (7.12 odpowiedź o trenerze trafiła do raportu o broniach); przewodnik ma móc zapisać ustalenie spoza kolejki i oznaczyć pytanie jako nieaktualne; zapis rozmowy z przewodnikiem ma się zapisywać sam po rozmowie · agent: Karol · #wysoki #gra/wspolne
-- [ ] Agent Karola: broń niewidoczna w łapie przy chodzeniu po świecie, w walce bez zmian (D-244; tarcza i „broń na plecach” — do potwierdzenia u Karola) · agent: Karol · #wysoki #gra/bc
+- [x] 2026-12-07: Agent Karola: broń niewidoczna w łapie przy chodzeniu po świecie, w walce bez zmian (D-244; Karol 7.12: broń całkiem schowana, tarcza zostaje) · agent: Karol · #wysoki #gra/bc — zrobione: `src/client/KotRasySwiatClient.client.luau` (broń w świecie zawsze schowana, slot „1” wyłączony), wdrożone w Studio, próba w Play OK
 - [ ] Agent Karola: policzyć sety w każdej krainie i zaproponować podział na rzadkości (na sesji 7.12: 2–3 zwykłe, 1–2 rzadkie, epicki, legendarny; Unique nie należą do krain) — pytanie 181 · agent: Karol · #średni #gra/bc
 - [ ] Paweł: ulepszanie u kowala bez zmiany rzadkości — oceny statystyk (od F) losowane na kole, wersja na próbę dla testerów (D-245) · Paweł · #wysoki #gra/bc
 - [ ] Paweł: usunąć ENCHANT z kółka przedmiotu, zaklinanie tylko u maga (odpowiedź na pytanie 178 z 7.12; kółko jest Pawła) · Paweł · #średni #gra/bc

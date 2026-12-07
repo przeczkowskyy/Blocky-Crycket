@@ -6,6 +6,22 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-07 wieczór · Claude Code u Karola (broń schowana w świecie — D-244)
+- **Co:** kot w świecie nie trzyma broni w łapie — nigdy, także po klawiszu 1; slot „1” na dole ekranu wyłączony (nie ma czego wyjmować). Widać ją tylko w przymiarce panelu admina i w walce (moduł walki bez zmian). Tarcza Wojownika zostaje na lewej łapie. Efekty broni Unique w świecie gasną razem z bronią (tak działało już przy schowanej broni).
+- **Plik:** `src/client/KotRasySwiatClient.client.luau` (plik wspólny — Paweł zmieniał go 6.12; Studio = wersja z GitHuba przed podmianą, punkt historii „D-244: broń schowana w świecie”).
+- **Próba w Play** (znacznik próby, zapis gracza nietknięty): Wojownik, broń z zestawu podstawowego; po `BronWyjeta = true` — 0 widocznych części broni, slotu brak, tarcza jest.
+- Przy okazji znika usterka z regresji 6.12 „pusty slot broni na pasku Wojownika” — slotu już nie ma.
+- **Notatki:** [[Rejestr decyzji]] (D-244), [[Zadania]].
+
+## 2026-12-07 wieczór · Claude Code u Karola (jeden podpis wystarcza; trener poza grą)
+- **Polecenie Karola** (czat z agentem): „wyłączamy regułę potrzeby potwierdzania drugiej osoby — tylko dublujemy ten proces i niepotrzebnie wydłużamy”; „Nie ma trenera — wyrzuciliśmy go”; „Broń całkiem schowana — było to kłopotliwe”; „Zaczynaj wszystkie rzeczy według swojego harmonogramu”.
+- **D-247 ✅ (Karol):** jeden podpis wystarcza; zastępuje D-043 (♻️ zastąpiona) i potwierdzanie z D-227. Decyzje, które czekały na drugi podpis (79 na Pawła, kilka na Karola), obowiązują. Zdanie agenta (D-114): zgoda — kolejka potwierdzeń tylko rosła.
+- **Panel:** `panel/bc/sejf.py` — `POTWIERDZANIE_WLACZONE` (domyślnie wyłączone, zmienna `BC_POTWIERDZANIE=1` włącza); `czeka_na` zwraca pusto, więc nic nie trafia do kolejki potwierdzeń w Sesji ani w chmurze. Testy mechanizmu włączają go same (`panel/testy/test_potwierdzenia.py`, `test_telegram_api.py`), nowy test trybu wyłączonego.
+- **Trener:** D-192 ✅ (Karol: Training Center i trener poza grą); D-164 (sklep trenera) ♻️ zastąpiona przez D-192 — zgoda z sesji 7.12 była pomyłką; dopisek pod pytaniem 160.
+- **D-244:** broń całkiem schowana w świecie (bez wariantu „na plecach”).
+- **Zasady w plikach:** `CLAUDE.md` (status `kanon`, akapit „People”, D-070 bez dopisku o czekaniu na Pawła), [[Jak prowadzimy sejf]], [[Panel zespołu]], `DOKUMENTACJA.md`.
+- **Notatki:** [[Rejestr decyzji]], [[Pytania otwarte]].
+
 ## 2026-12-07 wieczór · Claude Code u Pawła (oceny statystyk F–SSS: decyzja D-247, wzór liter do akceptacji)
 - **Polecenie Pawła** (7.12): przerobić ulepszanie — każda statystyka ma ocenę F–SSS literą przed nazwą, koło losuje od F do wybranej oceny, Rybki za rolkę, przedmiot nie przepada; potem: „pokaż, jak by to poglądowo wyglądało, i nie implementuj, dopóki nie zaakceptuję wzoru”.
 - **Decyzja D-247** (`zdecydował: Paweł 2026-12-07`, czeka na Karola) — rozwija D-245, zmienia D-226 w części (koniec utraty przedmiotu i mnożników ×2–×16). Liczby agenta jako propozycja: pytanie 185.

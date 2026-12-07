@@ -16,7 +16,7 @@ tags: [hub, zasady]
 - Każda decyzja zostaje w logach: w [[Rejestr decyzji]] z podpisem `zdecydował: <imię> <data>` i w [[Dziennik zmian]].
 - W [[Panel zespołu|panelu]] status decyzji zmienia osoba przy komputerze z panelem albo osoba z kluczem zatwierdzania. Wpis oznaczony „gość panelu” decyzją nie jest.
 - Gdy się różnimy, spór trafia do [[Pytania otwarte]] i nic nie jest nadpisywane.
-- Od 14.11.2026 (D-043, ustalone na pierwszej sesji głównej): jedna osoba podejmuje decyzję, a druga ją potwierdza — zgoda, brak zgody albo „przedyskutuj”. Decyzja z jednym podpisem to robocze ustalenie, które druga osoba może jeszcze cofnąć; w pełni obowiązuje po dwóch podpisach. Alert na Telegramie, którym panel będzie prosił o potwierdzenie, jest w budowie.
+- Od 7.12.2026 (D-247, Karol): jeden podpis wystarcza — decyzja Karola albo Pawła obowiązuje od razu, bez potwierdzania przez drugą osobę (jak D-030). Druga osoba może się nie zgodzić w każdej chwili: spór idzie do [[Pytania otwarte]] albo nowa decyzja zastępuje starą. Wcześniej (D-043, 14.11–7.12) druga osoba potwierdzała.
 
 ## Struktura
 - **Gra/** mechaniki i koncepcja

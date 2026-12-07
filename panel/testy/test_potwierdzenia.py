@@ -63,6 +63,9 @@ L3 = "❌ odrzucona · technika · zdecydował: Paweł 2026-11-13"
 class Baza(tz.Baza):
     def setUp(self):
         super().setUp()
+        # od 7.12.2026 (D-247) potwierdzanie jest w panelu wyłączone — te testy sprawdzają sam mechanizm, więc go włączają
+        self._potwierdzanie = sejf.POTWIERDZANIE_WLACZONE
+        sejf.POTWIERDZANIE_WLACZONE = True
         self.zapisz_pliki(decyzje=REJESTR)
         sejf.uniewaznij()
         self.zdarzenia = []
@@ -70,6 +73,7 @@ class Baza(tz.Baza):
 
     def tearDown(self):
         zapis.usun_sluchacza(self.zdarzenia.append)
+        sejf.POTWIERDZANIE_WLACZONE = self._potwierdzanie
         super().tearDown()
 
     def decyzja(self, ident):
@@ -335,3 +339,15 @@ class TestNieaktualnaCzekajaca(Baza):
     def test_czekajacej_nie_przepisuje_na_inny_status(self):
         with self.assertRaises(zapis.BladHTTP):
             zapis.zmien_status_decyzji("D-002", "odrzucona", None, self.wersja("decyzje"), "Paweł")
+
+
+class TestPotwierdzanieWylaczone(Baza):
+    """7.12.2026 (D-247, Karol): jeden podpis wystarcza — przy wyłączonym potwierdzaniu nic nie czeka."""
+
+    def test_nic_nie_czeka(self):
+        sejf.POTWIERDZANIE_WLACZONE = False
+        sejf.uniewaznij()
+        self.assertEqual({d["id"]: d["czeka_na"] for d in sejf.plan()["decyzje"]},
+                         {"D-001": None, "D-002": None, "D-003": None, "D-004": None, "D-005": None, "D-006": None})
+        with self.assertRaises(zapis.BladHTTP):
+            self.potwierdz("D-002", "zgoda")

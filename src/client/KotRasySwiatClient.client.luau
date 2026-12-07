@@ -16,9 +16,9 @@
 	Gdy inny skrypt przejmie awatara (wyłączony skrypt Animate — dziś scenka kłódki swiat/brama_klodka; dawniej trening
 	AFK, który wypadł z gry 30.11.2026), kot przejmuje pozy jego stawów co klatkę (te same nazwy stawów).
 
-	Broń startowa klasy (WyborKlasyModele.Weapon_<Klasa>_Kot) siedzi w prawej łapce na zaczepie kostura. Slot „1”
-	na dole ekranu (klawisz 1 albo dotknięcie) wyjmuje ją i chowa; stan (atrybut gracza BronWyjeta) widzą wszyscy.
-	Gdy broń jest schowana, prawa łapa nie trzyma pozy „niosę broń”, tylko pracuje jak lewa.
+	Broń (założona u kowala albo w kuźni) w świecie jest zawsze schowana — od 7.12.2026 (D-244) nie ma slotu „1” ani
+	wyjmowania; widać ją tylko w przymiarce admina i w walce (moduł walki). Prawa łapa pracuje jak lewa. Tarcza
+	Wojownika zostaje na lewej łapie.
 
 	Wyłącznik: atrybut Wlaczone folderu KotyRasSwiat; skala kota: atrybut Skala.
 ]]
@@ -562,7 +562,10 @@ local function klatka(gracz: Player, s: any, dt: number)
 	end
 	-- broń wyjęta albo schowana
 	-- agent Karola, 5.12: w przymiarce admina broń zawsze w łapie (widać, co się przymierza)
-	local wyjeta = gracz:GetAttribute("BronWyjeta") == true or przymiarkaAdmina(gracz) ~= nil
+	-- agent Karola, 7.12 (D-244, Karol i Paweł na sesji: „jak sobie bohater chodzi, to nie widać modelu w ręce… podczas
+	-- walk widać normalnie broń”; Karol: „broń całkiem schowana”): w świecie broń nigdy nie jest w łapie — atrybutu
+	-- BronWyjeta już nie słuchamy (slot „1” schowany niżej). Broń w walce zakłada moduł walki, tu bez zmian.
+	local wyjeta = przymiarkaAdmina(gracz) ~= nil
 	if s.bronCzesci and wyjeta ~= s.bronWidac then
 		s.bronWidac = wyjeta
 		for _, p in ipairs(s.bronCzesci) do
@@ -887,10 +890,13 @@ if RunService:IsStudio() then
 end
 
 -- slot widać wtedy, gdy gracz ma kota i widać zwykły HUD (nie przy wyborze klasy, w walce ani przy stole mistrza gier)
+-- agent Karola, 7.12 (D-244): broni w świecie się nie wyjmuje, więc slotu „1” nie pokazujemy wcale (klawisz 1 też nic
+-- nie robi — przelacz() sprawdza gui.Enabled). Kod slotu zostaje na wypadek powrotu wyjmowania broni.
+local SLOT_BRONI_W_SWIECIE = false
 task.spawn(function()
 	while true do
 		local hud = player.PlayerGui:FindFirstChild("HUD")
-		gui.Enabled = koty[player] ~= nil and hud ~= nil and hud:IsA("ScreenGui") and hud.Enabled
+		gui.Enabled = SLOT_BRONI_W_SWIECIE and koty[player] ~= nil and hud ~= nil and hud:IsA("ScreenGui") and hud.Enabled
 		task.wait(0.25)
 	end
 end)

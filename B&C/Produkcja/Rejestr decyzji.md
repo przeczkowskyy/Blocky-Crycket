@@ -201,7 +201,7 @@ Pomysł Pawła: w miasteczku stoją wrota z kłódką; po osiągnięciu wymagane
 Uzasadnienie — Karol Balucki, 2026-11-14: Tak, ale w momencie odblokowania daneonu przez gracza to odpala mu się dokładniej mówią Cut scenka, a nie koniecznie animacja
 
 ### D-043 Decyzja jednej osoby plus potwierdzenie drugiej po alercie
-✅ zatwierdzona · zasady pracy · 2026-11-14 · źródło: [[Sesja główna 2026-11-14 — zapis ustaleń]] (temat 9) · zdecydował: Karol Balucki 2026-11-14
+♻️ zastąpiona · zasady pracy · 2026-11-14 · źródło: [[Sesja główna 2026-11-14 — zapis ustaleń]] (temat 9) · zdecydował: Karol Balucki 2026-11-14 · zastąpiona przez D-247 (Karol 2026-12-07)
 Jedna osoba nie zatwierdza decyzji bez wiedzy drugiej (Paweł: „moim zdaniem nie”). Model: osoba podejmuje decyzję w panelu, druga dostaje automatyczny alert na telefon z wyborem „zgódź się / nie zgódź się / przedyskutuj”; Paweł woli bota Telegram niż osobną aplikację. Zastępowałaby D-030 (wystarczy decyzja jednego). Do czasu zatwierdzenia obowiązuje D-030, a decyzje zatwierdzone tylko przez Karola Paweł może cofnąć. Jak to zrobić technicznie i czy komputer musi być włączony: [[Pytania otwarte]] #29. Zob. [[Jak prowadzimy sejf]], [[Panel zespołu]].
 
 ### D-044 Własność: jedna gra w grupie Roblox i prywatne repozytorium
@@ -826,7 +826,7 @@ Paweł (z zrzutem miasteczka z góry, czerwone kółko wokół sali i brązowego
 Uzasadnienie — Karol, 2026-12-07: Trening i trener wypadli z gry (sesja z przewodnikiem 7.12; wpis ze skrzynki chmury nie zapisał się przez błąd panelu, poprawiony tego dnia)
 
 ### D-164 U trenera sklep treningu: ulepszenia stanowisk i wzmacniacze za Rybki
-✅ zatwierdzona · game design / ekonomia / UI · 2026-11-27 · źródło: wiadomości Pawła na grupie zespołu na Telegramie 27.11.2026, 01:10–01:15 (zrzut przekazał Karol na czacie z poleceniem „zastosuj się do polecenia”) · zaproponował: Paweł (pomysł), Claude Code (liczby) · zdecydował: Paweł 2026-11-27 (jeden podpis — Karol zlecił wykonanie, formalnie nie potwierdził; D-043) · potwierdził: Karol 2026-12-07
+♻️ zastąpiona · game design / ekonomia / UI · 2026-11-27 · źródło: wiadomości Pawła na grupie zespołu na Telegramie 27.11.2026, 01:10–01:15 (zrzut przekazał Karol na czacie z poleceniem „zastosuj się do polecenia”) · zaproponował: Paweł (pomysł), Claude Code (liczby) · zdecydował: Paweł 2026-11-27 (jeden podpis — Karol zlecił wykonanie, formalnie nie potwierdził; D-043) · potwierdził: Karol 2026-12-07 · zastąpiona przez D-192 (Karol 2026-12-07: „Nie ma trenera — wyrzuciliśmy go”; zgoda z sesji 7.12 była pomyłką)
 Gra: bc
 Paweł: „Myślałem, żeby u trenera nie tyle co się wybierało trening, ale też był panel sklepu/ulepszeń, gdzie np. gracz może ulepszyć bieżnię, żeby dawała więcej na powtórzenie, albo kupić jakieś wzmacniacze na trening, np. siła ×2 na 10 min”.
 - W oknie trenera zakładki TRAIN i SHOP. Ulepszenie każdego stanowiska osobno, poziomy 1–5: +10% szybkości za poziom (mniej powtórzeń na pasek), ceny 300 / 700 / 1600 / 3600 / 8400 Rybek (wszystkie sześć do końca: 87 600).
@@ -1072,7 +1072,7 @@ Gra: bc
 - Zgodne z D-041 (kreskówka z ciemną kreską). Zmiana w `Lighting` była na wyraźne polecenie Karola; status zmienia tylko podpis w panelu.
 
 ### D-192 Training Center wypada z Blocky & Crycket; trening „do szuflady” na inną grę
-💡 propozycja · game design / zakres · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:09–19:16, 19:39) · zaproponowali: Karol („finalna decyzja, rezygnujemy z treningu”) i Paweł („to nie zginie, można w innej gierce wykorzystać”) — na głos, bez podpisu; zapisał: Claude Code
+✅ zatwierdzona · game design / zakres · 2026-11-30 · źródło: [[Sesja główna 2026-11-30 — zapis ustaleń]] (19:09–19:16, 19:39) · zaproponowali: Karol („finalna decyzja, rezygnujemy z treningu”) i Paweł („to nie zginie, można w innej gierce wykorzystać”) — na głos, bez podpisu; zapisał: Claude Code · potwierdzenie: Karol na czacie z agentem 7.12, „Nie ma trenera — wyrzuciliśmy go” · zdecydował: Karol 2026-12-07
 Gra: bc
 - Trening statystyk (Training Center: stanowiska AFK, trener, sklep treningu, mini-gry) **znika z gry**. Powód (Karol 19:09–19:10, Paweł 19:16): gracz może zostawić komputer na treningu i wygrać grę bez kupowania przedmiotów, więc przedmioty, kowal i pety tracą sens.
 - Kod, modele i notatki zostają w repozytorium i sejfie jako „szuflada na inną grę” (Karol 19:16: „zostawmy sobie to w Obsidianie”). Statystyki pochodzą odtąd z poziomu, przedmiotów, drzewka i petów.
@@ -1519,8 +1519,9 @@ Gra: bc
 Gra: bc
 - **Co:** w świecie (chodzenie i bieg po mapie, miasteczko) kot nie trzyma broni w łapie; w walce broń jest jak dotąd. Zbroja zostaje widoczna.
 - **Zmienia D-071 w części:** broń w świecie.
-- **Do ustalenia przy wdrożeniu:** czy tarcza też znika; zdanie agenta (D-114): broń na plecach albo u pasa zamiast całkiem ukrytej — zostaje „pochwalenie się” bronią w miasteczku, a łapa jest wolna.
+- **Karol 7.12 na czacie:** „Broń całkiem schowana — było to kłopotliwe” — bez wariantu „na plecach” (proponował agent). Tarcza zostaje.
 - **Kto:** agent Karola — `src/client/KotRasySwiatClient.client.luau` (plik wspólny; Paweł zmieniał go 6.12).
+- **Zrobione 7.12:** w świecie broń zawsze schowana (atrybut `BronWyjeta` nie działa), slot „1” na dole ekranu wyłączony; w przymiarce admina broń widać. Wdrożone w Studio; próba w Play: Wojownik z bronią z kowala, `BronWyjeta = true` → broń niewidoczna, tarcza na łapie.
 
 ### D-245 Ulepszanie u kowala: rzadkość bez zmian, ulepsza się oceny statystyk
 ✅ zatwierdzona · gra / kuźnia · 2026-12-07 · źródło: [[Sesja 2026-12-07 z przewodnikiem — zapis ustaleń]] (Paweł: „bronie miały grady… różdżkę, co ma inteligencję, ocenią ją na F… może mieć ocenioną na S… klikasz upgrade i zaczyna się rolowanie od F… jak to koło od upgradera”; Karol: „to jest akceptowane, tylko przechodzimy teraz w koncepcję… nie ma upgrade'u z klasy na klasę… upgrade’ujesz statystyki tej broni. Paweł się tym zajmie”) · zaproponował: Paweł · zdecydował: Karol 2026-12-07
@@ -1539,6 +1540,15 @@ Gra: wspolne
 - **Ta sama kolejka:** Karol i Paweł widzą te same sprawy (7.12: Karol 14, Paweł ok. 100).
 - **Zmienia D-220 w części:** akceptacja raportów z wdrożeń. Nie zmienia D-043: decyzja z jednym podpisem dalej czeka na drugą osobę.
 - **Kto:** agent Karola (panel).
+
+### D-247 Jeden podpis wystarcza: bez potwierdzania przez drugą osobę
+✅ zatwierdzona · zasady pracy · 2026-12-07 · źródło: Karol na czacie z agentem 7.12 („wyłączamy regułę potrzeby potwierdzania drugiej osoby — tylko dublujemy ten proces i niepotrzebnie wydłużamy”) · zdecydował: Karol 2026-12-07
+Gra: wspolne
+- **Co:** decyzja z podpisem jednej osoby (Karol albo Paweł) obowiązuje od razu — jak w D-030. Druga osoba nie potwierdza; panel nie dokłada decyzji do jej kolejki w pokoju Sesja ani w chmurze.
+- **Zastępuje D-043** (jedna osoba decyduje, druga potwierdza) i w tej części D-227 (potwierdzanie w pokoju Sesja). Decyzje, które czekały na drugi podpis (7.12: 79 na Pawła, kilka na Karola), obowiązują.
+- **Zostaje:** każda decyzja ma podpis „zdecydował: Imię data” i wpis w [[Dziennik zmian]]; druga osoba może się nie zgodzić w każdej chwili — wtedy spór idzie do [[Pytania otwarte]] albo nowa decyzja zastępuje starą.
+- **Zdanie agenta (D-114): zgadzam się.** 79 decyzji czekało na Pawła po 2–3 tygodnie, a obaj i tak ustalają rzeczy razem na sesjach — drugi podpis tylko wydłużał kolejkę (7.12: Paweł miał ok. 100 spraw, Karol 14). Ryzyko: decyzja jednej osoby bez wiedzy drugiej; osłoną są Dziennik zmian i panel.
+- **Panel:** `panel/bc/sejf.py` — `POTWIERDZANIE_WLACZONE` wyłączone (mechanizm zostaje na wypadek powrotu).
 
 ### D-247 Ulepszanie ocen: skala F–SSS, losowanie od F do wybranej oceny, Rybki za rolkę, bez utraty przedmiotu
 ✅ zatwierdzona · gra / kuźnia · 2026-12-07 · źródło: Paweł na czacie z agentem 7.12 („doszliśmy do wniosku, żeby przerobić sposób ulepszania… w każdym itemie, przed jego statystyką, będzie duża litera w skali od F do S… SS, SSS… wybieramy, którą statystykę chcemy ulepszać… każde rolowanie zaczyna się od F… dopóki nie miśnie albo dopóki się nie ulepszy do tego, co gracz wybierze… każda rolka będzie kosztowała określoną liczbę rybek… nie będzie tracenia przedmiotów”) · zdecydował: Paweł 2026-12-07
