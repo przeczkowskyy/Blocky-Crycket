@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-07 noc · Claude Code u Pawła (ikony przedmiotów a Candy Sky — ocena i przykładowy prompt)
+- **Pytanie Pawła:** czy ikony przedmiotów pasują do nowego UI, a jeśli nie — przykładowy prompt dla Gemini na ikonę w tym stylu (miecz z setu smoka).
+- **Ocena agenta:** ok. 80 ikon zbroi i broni krain (rendery 3D) nie pasuje, ikony legend i Unique są blisko. Prompt i uwagi w [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]], nowe pytanie 191. Nic nie wygenerowano i nic nie trafiło do gry.
+
 ## 2026-12-07 noc · Claude Code u Pawła (D-252: skrócone nazwy statystyk, próba 10.95K)
 - **Decyzja Pawła (na czacie):** nazwy statystyk na kartach broni skrótami (DMG, ARM, STR, CON, INT, DEX, LUCK) — dopisek do D-252 z podpisem Pawła; reguła dopisana też w `CLAUDE.md` dla agenta Karola.
 - **Próba 10.95K (bez nowej generacji):** na karcie broni ze skrótami mieści się w pełnym rozmiarze, także przedział „10.95-11.2K”; w kafelkach statystyk ekwipunku tylko bez nazwy (sama ikona) — nowy punkt w pytaniu 190. Obrazy 16–18 w raporcie `r-20261207-230349-f49a`.

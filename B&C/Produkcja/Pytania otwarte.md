@@ -2018,3 +2018,12 @@ Gra: bc
 
 Szczegóły: zdanie agenta (D-114) — A, trzy cyfry znaczące, ceny pełną liczbą do 999 999; w kafelkach ekwipunku sama ikona i liczba. Paweł sprawdzał „10.95K”, czyli cztery cyfry: na karcie broni ze skrótami nazw mieści się bez zmniejszania (obraz 16), w kafelkach ekwipunku tylko bez nazwy. Trzy cyfry gubią poniżej 1% wartości; dwie (1.2K) gubią do ok. 8% tuż nad tysiącem (1 299 → 1.2K), więc nadają się najwyżej na małe kafelki statystyk w ekwipunku. Obcinanie w dół, żeby gracz nigdy nie widział więcej, niż ma. Makiety: raport `r-20261207-230349-f49a` (obrazy 11–14), opisy w [[Okno ekwipunku]] i [[HUD]].
 **Odpowiedź:**
+
+## 191. Przerysować ikony przedmiotów pod Candy Sky?
+- Ok. 80 ikon zbroi i broni krain to matowe rendery 3D — nie pasują do Candy Sky; ikony legend i Unique są blisko.
+- A: przerysować wszystkie (najpierw jedna próbna, potem seria); B: tylko rendery 3D; C: zostawić.
+- Przykładowy prompt (miecz smoka): [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]], sekcja „Ikony przedmiotów a Candy Sky”.
+Gra: bc
+
+Szczegóły: zdanie agenta (D-114) — B na start, bo rendery odstają najbardziej, a ikony 2D wystarczy lekko poprawić przy okazji. Przerysowana ikona musi zachować sylwetkę i barwy, bo modele 3D powstają z ikon. Nowe ikony wgrywamy do Roblox dopiero po „tak”.
+**Odpowiedź:**
