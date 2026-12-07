@@ -1874,6 +1874,7 @@ Szczegóły: pytania źródłowe 155, 158, 163, 164 i 174 zostają w pliku z pe�
 - pytanie 174 — tokeny krain znikają z łupu (D-235), kto wyznacza krainę wykuwanego przedmiotu: (a) kraina z największą liczbą składników we wsadzie, (b) to samo, ale co najmniej połowa wsadu z wybranej krainy, (c) tokeny zostają; do potwierdzenia liczby łupu (zwykły 1–3, rzadki 2–4, strażnik 3–6); rekomendacja: (b).
 Dopisek z 2026-12-05 wieczorem (agent Karola): Karol po pierwszym przejeździe gry: „Tokeny lasu i inne tokeny już po Victory nie powinny się pokazywać — teraz mamy elementy z moba. Pokazujmy, ile elementów dostaliśmy po wygranej walce”. Zrobione u Karola: karta zwycięstwa pokazuje składnik z potwora z liczbą sztuk zamiast żetonu, a żetony nie wysypują się już z potwora. Żeton dalej po cichu wpada do stanu gracza, bo kuźnia wymaga 1 na wykucie — zostaje wybór (a)/(b) z pytania 174 i zdjęcie żetonu z kuźni (strona Pawła).
 **Odpowiedź:**
+- Karol (kod osobisty w chmurze, 2026-12-07): Przyjmujemy rekomendacje: ulepszanie przez mnożniki, biżuteria tylko z ikonami (bez modeli 3D), a wykuwanie oparte na komponentach z potworów zamiast tokenów krain.
 
 ## 178. Po co „Enchant” w kółku, skoro zaklina mag?
 - Karol 5.12 (pierwszy przejazd): kółko przedmiotu w ekwipunku ma pole ENCHANT, ale żeby zakląć, i tak trzeba podejść do maga — „to po co nam w kółku enchant?”. Na sesję z Pawłem.
@@ -1883,6 +1884,7 @@ Gra: bc
 
 Szczegóły: menu kołowe w `src/client/EquipmentPanelClient.client.luau`, okno `src/client/OknoEnchanteraClient.client.luau` (D-214). Zdanie agenta Karola (D-114): (b) — jedno miejsce zaklinania daje magowi rolę w miasteczku i powód, żeby do niego wracać, a kółko zostaje proste (SELL, CANCEL). Zmienię zdanie, jeśli w testach gracze często zaklinają i chodzenie do maga ich zniechęca — wtedy (a).
 **Odpowiedź:**
+- Karol (kod osobisty w chmurze, 2026-12-07): Usuwamy Enchant z menu kołowego, zaklinanie będzie odbywać się wyłącznie u maga.
 
 ## 179. Scenka maga przy zaklinaniu: robimy i kto?
 - Projekt: 4 fazy w rytm bębna, przedmiot w kręgu run, promień z kostura, reakcja maga (D-238, scenorys w panelu).

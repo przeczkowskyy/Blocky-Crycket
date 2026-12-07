@@ -9,6 +9,9 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 ## 2026-12-07 · Panel (ludzie)
 - Karol (kod osobisty w chmurze): odpowiedź na pytanie 181 ([[Pytania otwarte]])
 - Karol (kod osobisty w chmurze): odpowiedź na pytanie 182 ([[Pytania otwarte]])
+- Karol (kod osobisty w chmurze): odpowiedź na pytanie 177 ([[Pytania otwarte]])
+- Karol (kod osobisty w chmurze): odpowiedź na pytanie 178 ([[Pytania otwarte]])
+- Karol (kod osobisty w chmurze): decyzja D-164 potwierdzona: zgoda (zatwierdzona przez Paweł 2026-11-27), przez panel ([[Rejestr decyzji]])
 
 ## 2026-12-07 wieczór · Claude Code u Pawła (9 broni Lasu i bęben enchantera wdrożone do Studio)
 - **Polecenie Pawła** (7.12): „teraz studio nie jest w play” — wdrożenie czekało od 6.12 na tryb Edit.

@@ -825,7 +825,7 @@ Paweł (z zrzutem miasteczka z góry, czerwone kółko wokół sali i brązowego
 - **Stan:** w Studio od 27.11 (miejsce zapisane, nieopublikowane). Próba zasięgu E 27 z 27, próba okna trenera i sklepu 26 z 26, krótka droga gracza 15 z 15, ściany pola gry bez błędów. Skrypty stanowisk to pliki Pawła — zmienione przez agenta Karola (polecenie Pawła i Karola).
 
 ### D-164 U trenera sklep treningu: ulepszenia stanowisk i wzmacniacze za Rybki
-✅ zatwierdzona · game design / ekonomia / UI · 2026-11-27 · źródło: wiadomości Pawła na grupie zespołu na Telegramie 27.11.2026, 01:10–01:15 (zrzut przekazał Karol na czacie z poleceniem „zastosuj się do polecenia”) · zaproponował: Paweł (pomysł), Claude Code (liczby) · zdecydował: Paweł 2026-11-27 (jeden podpis — Karol zlecił wykonanie, formalnie nie potwierdził; D-043)
+✅ zatwierdzona · game design / ekonomia / UI · 2026-11-27 · źródło: wiadomości Pawła na grupie zespołu na Telegramie 27.11.2026, 01:10–01:15 (zrzut przekazał Karol na czacie z poleceniem „zastosuj się do polecenia”) · zaproponował: Paweł (pomysł), Claude Code (liczby) · zdecydował: Paweł 2026-11-27 (jeden podpis — Karol zlecił wykonanie, formalnie nie potwierdził; D-043) · potwierdził: Karol 2026-12-07
 Gra: bc
 Paweł: „Myślałem, żeby u trenera nie tyle co się wybierało trening, ale też był panel sklepu/ulepszeń, gdzie np. gracz może ulepszyć bieżnię, żeby dawała więcej na powtórzenie, albo kupić jakieś wzmacniacze na trening, np. siła ×2 na 10 min”.
 - W oknie trenera zakładki TRAIN i SHOP. Ulepszenie każdego stanowiska osobno, poziomy 1–5: +10% szybkości za poziom (mniej powtórzeń na pasek), ceny 300 / 700 / 1600 / 3600 / 8400 Rybek (wszystkie sześć do końca: 87 600).
