@@ -1966,3 +1966,13 @@ Gra: bc
 
 Szczegóły: liczby są w `swiat/kuznia/ustawienia.json`, sekcja `oceny` (zmiana bez ruszania kodu; `start`: „F” albo „obecna”). Średni koszt dojścia w Lesie: A ok. 165 Rybek, S ok. 450, SS ok. 1650, SSS ok. 9300 (wykucie kosztuje 100). Przedmioty sprzed ocen dostają literę z dzisiejszej wartości i niczego nie tracą. Przy bazie 1–3 sąsiednie oceny często dają tę samą liczbę — zależy od pytania 182 (skala liczb, strona Karola). Zdanie agenta (D-114): (a), a (c) sprawdzić na testerach.
 **Odpowiedź:**
+
+## 186. Jeden styl UI: który kierunek i które kroje?
+- Paweł (7.12): wszystkie okna mają iść w jedną stronę; dziś ekwipunek jest niebieski, kuźnia czarno-pomarańczowa, okno maga inne. Chce też nowej ramki statystyk i krojów pisma dla całej gry.
+- Trzy kierunki na arkuszach w panelu (raport `r-20261207-202419-e599`): (a) Royal Jelly — granat i złoto; (b) Warm Wood — drewno i pergamin; (c) Candy Sky — błękit i białe karty.
+- Kroje: (1) Luckiest Guy + Fredoka One; (2) Bangers + Nunito; (3) Denk One + Nunito.
+- Do wyboru: kierunek a / b / c albo własny arkusz z Gemini, oraz para krojów 1 / 2 / 3.
+Gra: bc
+
+Szczegóły: prompty i uzasadnienie w [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]]. Zdanie agenta (D-114): (a) i kroje (1); nie przebudowywać okien od zera, tylko jeden zestaw części i przemalowanie okien po kolei. Kroje (2) i (3) to wymiana Luckiest Guy w 372 miejscach i przerysowanie przycisków HUD.
+**Odpowiedź:**

@@ -1,0 +1,22 @@
+{
+ "id": "r-20261207-202418-def0",
+ "tytul": "Koło ocen v2: wzór z upgraderów CS — film z pokazu",
+ "opis_md": "Paweł obejrzał pierwsze koło (lawa, grube pierścienie) i ocenił je jako słabe; kazał wzorować się na upgraderach skinów z CS. Koło jest przepisane od zera — **tylko pokaz w Studio, nic nie jest wdrożone do gry**.\n\n**Co jest na filmie (13 s):** finał udanej próby do oceny A, potem początek próby zakończonej pudłem.\n\n- **Pierścień** jest rysowany w Robloksie, bez grafik: cienki tor, pasek szansy w kolorze bieżącej oceny, strzałka krążąca po obwodzie ze smugą.\n- **Trafienie** (słowa Pawła): pasek „przewraca się” na kolor następnej litery, a litera na środku obraca się razem z nim i podskakuje. Następna rolka kręci się w przeciwną stronę.\n- **Pod kołem** stoi ulepszana statystyka — litera, nazwa, liczba. Gdy koło minie ocenę przedmiotu, liczba przewija się w górę i pojawia się zielona strzałka.\n- **U góry** oś ocen od startu do celu, z boku numer rolki i wydane Rybki.\n- **Pudło:** litera wypada z koła, napis MISS i informacja, że przedmiot zostaje z dawną oceną.\n\nWzór: nagrania z Upgrader.pro obejrzane klatka po klatce. Plik: `src/client/KoloOcen.luau`. Okno ulepszania w grze dalej jest stare — podpięcie koła to następny krok (D-247, pytania 184 i 185).",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-07T20:24:18+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/KoloOcen.luau",
+   "etykieta": "Koło ocen"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}

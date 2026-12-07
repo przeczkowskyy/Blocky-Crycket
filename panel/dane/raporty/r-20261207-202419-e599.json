@@ -1,0 +1,17 @@
+{
+ "id": "r-20261207-202419-e599",
+ "tytul": "Jeden styl UI: 3 kierunki, ramka statystyk i kroje pisma",
+ "opis_md": "Paweł (7.12): okna gry mają iść w jedną stronę — dziś ekwipunek jest niebieski, kuźnia czarno-pomarańczowa, okno maga jeszcze inne. Do tego chce przerobić ramkę, w której widać statystyki przedmiotu, i wybrać kroje pisma dla całej gry.\n\n**Trzy kierunki — po jednym arkuszu poglądowym** (Higgsfield, 6 kredytów razem; to makiety, nie grafiki do gry). Na każdym: ramka statystyk z literami ocen, okno ekwipunku w tym samym stylu i wspólny zestaw przycisków.\n\n1. **A — Royal Jelly:** granatowo-fioletowe panele, cienka złota obwódka.\n2. **B — Warm Wood:** jasne drewno, pergamin w środku, skórzane paski w nagłówkach.\n3. **C — Candy Sky:** jasny błękit, białe karty, żółte nagłówki.\n\n**Kroje pisma (czwarty obraz), wszystkie są w Robloksie:** (1) Luckiest Guy + Fredoka One, (2) Bangers + Nunito, (3) Denk One + Nunito.\n\n**Zdanie agenta:** kierunek A i kroje 1. Na ciemnym tle barwy ocen i rzadkości czyta się najlepiej, nowe koło ulepszania już tak wygląda, a większość da się zbudować w Robloksie bez grafik. Kroje 2 i 3 oznaczają wymianę Luckiest Guy w 372 miejscach i przerysowanie przycisków HUD.\n\nPełne prompty do własnych prób w Gemini: notatka `B&C/UI/Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja).md`. Pytanie 186.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-07T20:24:19+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg"
+ ],
+ "pytanie": "Który kierunek (A, B, C) i która para krojów (1, 2, 3)?",
+ "gra": "bc"
+}

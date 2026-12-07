@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-07 późny wieczór · Claude Code u Pawła (koło ocen v2 na wzór upgraderów CS; jeden styl UI — 3 kierunki i kroje pisma)
+- **Paweł o literach ocen:** „statystyki są mega git” — wzór przyjęty; ramkę, w której się wyświetlają, chce przerobić (dopisek w D-247).
+- **Paweł o pierwszym kole:** wygląda słabo; wzorować się na upgraderach z CS, niekoniecznie lawa. Obejrzane nagrania (Upgrader.pro, klatka po klatce) i koło przepisane od zera: `src/client/KoloOcen.luau` — pierścień rysowany w Robloksie bez grafik, pasek szansy w barwie bieżącej oceny, strzałka ze smugą; po trafieniu pasek przewraca się na barwę następnej oceny, żeton z literą obraca się i podskakuje; pod kołem ulepszana statystyka z liczbą przewijaną w górę i zieloną strzałką; oś ocen u góry. Tylko pokaz w Play, nic nie wdrożone. Film: raport `r-20261207-202418-def0`.
+- **Jeden styl UI (polecenie Pawła):** propozycja [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]] — trzy kierunki z pełnymi promptami do Gemini, trzy pary krojów, zdanie agenta. Arkusze poglądowe z Higgsfield (4 generacje, 6 kredytów) i arkusz krojów: raport `r-20261207-202419-e599`. Pytanie 186.
+- **Bez zmian:** kod kuźni z ocenami dalej tylko lokalnie u Pawła (okno w grze woła dawne ulepszanie); wdrożenie kuźni czeka na pytanie 184.
+- **Notatki i pliki:** [[Rejestr decyzji]] (dopisek w D-247), [[Pytania otwarte]] (186), [[Zadania]], `src/client/KoloOcen.luau`, `panel/dane/raporty/r-20261207-202418-def0*`, `panel/dane/raporty/r-20261207-202419-e599*`.
+
 ## 2026-12-07 wieczór · Claude Code u Karola (Sesja pyta o przyszłość — D-246)
 - **Kolejka Sesji:** tylko otwarte pytania i raporty z pytaniem (`rodzaj: pytanie`); raporty z wdrożeń liczą się jako przyjęte i zostają w historii. Po wyłączeniu potwierdzeń (D-248) obaj widzą tę samą kolejkę — 7.12 wieczorem: 2 sprawy.
 - **Stała kolejność w rozmowie:** od startu rozmowy z przewodnikiem numery spraw się nie zmieniają, nowe dochodzą na koniec; odświeżenie trzyma tę samą sprawę na ekranie (naprawia pomyłkę z 7.12, gdy odpowiedź o trenerze trafiła do raportu o broniach).
