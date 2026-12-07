@@ -207,7 +207,8 @@ def test_pomijanie(s, Z, mostek):
     st = s.stan()
     od = st.get("_odtw") or {}
     zrzut(s, "pomijanie_druga")
-    s.klik(GUI + "Kadr.Pomin.Przycisk")
+    # 7.12.2026: przycisk POMIŃ jest w rzędzie przycisków (Kadr.Przyciski, InterfejsWalki2._zbudujRzadPrzyciskow) — klik w dawną ścieżkę Kadr.Pomin nic nie robił, a odpowiedź „pierwsza_walka” zostawała z P4
+    s.klik(GUI + "Kadr.Przyciski.Pomin.Przycisk")
     s.czekaj(("wynik",), 6)
     time.sleep(0.8)
     st2 = s.stan()
@@ -502,6 +503,9 @@ def test_telefon(s, Z):
         o = Z["pasywki"]["mag"]
         start(s, o)
         przewin(s, 1.0)                       # karteczka pasywki, mana, informacja o pomijaniu
+        # 7.12.2026: baner „FIGHT!” wyskakuje 0,28 s (UIScale 0,3 → 1, czas rzeczywisty, także po przewinięciu) —
+        # pomiar zaraz po przewinięciu łapał go w 30–90% rozmiaru (9–11 pkt zamiast pełnego); mierzymy po animacji
+        time.sleep(0.5)
         w = dziennik(o)
         t_ef = next((z["t"] for z in w["dziennik"] if z["typ"] == "efekt_nalozony"), 3.0)
         p = TEL.zmierz(s, "TestWalki2Cutscenka")

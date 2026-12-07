@@ -87,9 +87,13 @@ KOD = {
                                'return H:JSONEncode({ ok = type(w) == "table" and w.ok == true, powod = type(w) == "table" and w.powod or false })'),
     "plus": 'game:GetService("ReplicatedStorage"):WaitForChild("AddStatPoint"):FireServer("%s") return "ok"',
     "sklep": H + GR + (
-        'local sk = workspace.KowalProba.Sygnaly.Sklep local of = sk:Invoke("oferta", gracz) '
+        # 7.12.2026: najpierw przedmiot do PUSTEGO slotu (zakłada się sam po kupnie), potem cena i id — przy równej
+        # cenie kolejność była przypadkowa, a miecz obok broni tego samego poziomu słusznie się nie zakłada (L.czyZalozyc)
+        'local sk = workspace.KowalProba.Sygnaly.Sklep local of = sk:Invoke("oferta", gracz) local zajete = {} '
+        'for _, o in (of and of.oferta) or {} do if o.stan == "zalozone" then zajete[o.slot] = true end end '
         'local lista = {} for _, o in (of and of.oferta) or {} do if o.stan == "kup" and o.stopien ~= "start" then table.insert(lista, o) end end '
-        'table.sort(lista, function(a, b) return a.cena < b.cena end) '
+        'table.sort(lista, function(a, b) local za, zb = zajete[a.slot] and 1 or 0, zajete[b.slot] and 1 or 0 '
+        'if za ~= zb then return za < zb end if a.cena ~= b.cena then return a.cena < b.cena end return a.id < b.id end) '
         'for _, o in lista do local w = sk:Invoke("kup", gracz, o.id) if type(w) == "table" and w.ok then '
         'return H:JSONEncode({ ok = true, id = o.id, slot = o.slot, cena = o.cena, stopien = o.stopien, nazwa = o.nazwa, zalozony = w.zalozony == true }) end end '
         'return H:JSONEncode({ ok = false, ofert = #lista })'),
@@ -119,6 +123,16 @@ KOD = {
                         'elseif o.stan == "zalozone" and o.slot ~= "%s" and not w.inny then w.inny = o.slot end end '
                         'return H:JSONEncode(w)'),
     "bledy": KS + 's:SetAttribute("%s", %d) return "ok"',
+    # 7.12.2026: historia stroju i listy posiadanych w Z02 (kupiony pas znikał ze stroju — gdzie dokładnie)
+    "sledz": GR + ('_G.__probaStroju = {} local t0 = os.clock() _G.__probaT0 = t0 '
+                   'for _, n in { "StrojProba_%s", "KowalDostepne", "StanGraczaWczytany" } do gracz:GetAttributeChangedSignal(n):Connect(function() '
+                   'table.insert(_G.__probaStroju, string.format("%%.2f %%s=%%s", os.clock() - t0, n, tostring(gracz:GetAttribute(n)))) '
+                   'end) end local k = workspace:FindFirstChild("KowalProba") if k then k.AttributeChanged:Connect(function(n) '
+                   'table.insert(_G.__probaStroju, string.format("%%.2f kowal.%%s=%%s", os.clock() - t0, n, tostring(k:GetAttribute(n)))) '
+                   'end) end return "ok"'),
+    "znacznik": ('if _G.__probaStroju then table.insert(_G.__probaStroju, string.format("%%.2f KROK %%s", '
+                 'os.clock() - (_G.__probaT0 or 0), "%s")) end return "ok"'),
+    "historia": H + 'return H:JSONEncode(_G.__probaStroju or {})',
     # strój, w który klient ubiera bohatera walki (Ubieranie przymierzalni — ten sam kod co aktor walki)
     "stroj_klienta": H + ('local U = require(workspace.StrojeProba.Moduly.Ubieranie) '
                           'return H:JSONEncode(U.strojGracza(game:GetService("Players").LocalPlayer, "%s") or {})'),
@@ -316,15 +330,25 @@ def main():
                 return kroki[nazwa]
             luau(KOD["klasa"] % KLASA, "Client")
             krok("klasa", lambda: bool(czekaj_na(lambda: migawka()["a"].get("Class") == KLASA, 15, 0.5)))
+            krok("sledz", lambda: luau(KOD["sledz"] % KLASA_STROJU, "Server"))
+            # 7.12.2026: okno EQ (ShopClient → EkwipunekStan.zKowala, KuzniaSerwer.synchronizujEkwipunek) pobiera ofertę
+            # kowala 2 s po wyborze klasy i od razu ustawia strój według swoich slotów. Zakup w tym oknie czasu (tylko
+            # próba — gracz nie dojdzie tak szybko do sklepu) przegrywał wyścig: EQ bez pasa wysyłało „zdejmij Belt”
+            # ok. 0,25 s po kupnie (regresje 6.12 i 7.12: Z02 „kupiony założony”, Z04b). Czekamy na pierwsze uzgodnienie EQ.
+            time.sleep(4.0)
             krok("lup", lambda: js(KOD["przyznaj"] % (4000, 400)))
             time.sleep(1.0)
             for _ in range(2):
                 luau(KOD["plus"] % "Luck", "Client")
                 time.sleep(0.6)
+            luau(KOD["znacznik"] % "sklep", "Server")
             krok("sklep", lambda: js(KOD["sklep"]))
+            luau(KOD["znacznik"] % "po_sklepie", "Server")
             item = kroki["sklep"].get("id")
             if item:
+                luau(KOD["znacznik"] % "do_kowala", "Server")
                 luau(KOD["do_kowala"], "Server")
+                luau(KOD["znacznik"] % "po_do_kowala", "Server")
                 time.sleep(1.5)
                 krok("ulepsz", lambda: js(KOD["ulepsz"] % item, "Client"))
                 time.sleep(1.2)
@@ -336,6 +360,10 @@ def main():
             krok("pet", lambda: js(KOD["pet"] % JAJKO))
             krok("straznik", lambda: js(KOD["straznik"] % D["gemy"]["prefiks_straznika"]))
             krok("przelot", lambda: luau(KOD["przelot"], "Server"))
+            # 7.12.2026: Questy piszą postęp do profilu co ZAPIS_CO s w pętli co WYSYLKA_CO s (razem do ~2 s) — migawka
+            # zaraz po Strażniku nie miała jeszcze jego łupu w pakiecie „questy”, a zapis przy Stop już tak (fałszywe Z04)
+            time.sleep(2.5)
+            krok("historia_stroju", lambda: js(KOD["historia"]))
             przed = migawka()
             a = przed.get("a", {})
             kroki["po_grze"] = {n: a.get(n) for n in ("Class", "Level", "Gold", "Gems", "PunktyDoRozdania", "Luck", "PetAktywny",

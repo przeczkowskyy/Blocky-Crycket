@@ -424,6 +424,13 @@ local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: a
 		if tarcza then
 			maTarcze = true
 			model:SetAttribute("TarczaKowala", id)
+			-- 7.12.2026 (regresja 6.12: „blok Wojownika bronią zamiast tarczą”): szablon kota-wojownika nie ma
+			-- Punkt_Tarcza, a odtwarzacz bez niego robi paradę bronią — punkt na środku tarczy w łapie, iskry bloku tam
+			if not model:FindFirstChild("Punkt_Tarcza", true) then
+				local pt = Instance.new("Attachment")
+				pt.Name = "Punkt_Tarcza"
+				pt.Parent = h
+			end
 		else
 			maBron = true
 			model:SetAttribute("StrojBronie", 1)

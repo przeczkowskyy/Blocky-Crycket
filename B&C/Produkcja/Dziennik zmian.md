@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-07 wieczór · Claude Code u Karola (usterki z nocnej regresji 6.12)
+- **Kupiony pas nie zostawał na kocie:** to nie usterka gry, tylko wyścig w próbie. Okno ekwipunku 2 s po wyborze klasy pobiera ofertę kowala i ustawia strój według swoich slotów, a próba kupowała pas w tej samej chwili — okno bez pasa wysyłało „zdejmij Belt” ok. 0,25 s po kupnie (wykryte śledzeniem stroju krok po kroku). Próba zapisu czeka teraz na okno i śledzi strój; jej Z04 był też fałszywy (zadania zapisują postęp do profilu z opóźnieniem do 2 s). Próba zapisu 10/10.
+- **Uwaga dla Pawła (zadanie w [[Zadania]]):** okno ekwipunku nie odświeża się, gdy serwer sam założy przedmiot kowala (łup, zakup poza oknem sklepu) — do otwarcia sklepu pokazuje stary przedmiot.
+- **Blok Wojownika tarczą:** szablon kota-wojownika w walce nie miał punktu tarczy, więc blok szedł bronią. Walka dodaje `Punkt_Tarcza` na środku tarczy przy jej zakładaniu (`swiat/test_walki2/zrodla/Aktorzy.luau`, wdrożone `zbuduj.py --skrypty`).
+- **Baner „FIGHT!” i pominięcie drugiej walki:** błędy prób, nie gry — baner mierzony w trakcie animacji wyskoku, a przycisk POMIŃ kliknięty pod dawną ścieżką. Próba walki v3: pominięcia 9/9, blok 9/9, napisy na telefonie ≥ 12 pt; zostaje 11 pt w panelu wyboru prób (narzędzie prób, nie gra).
+- **„HUMAN WARRIOR” nad rudym kotem:** nowe pytanie 187 w [[Pytania otwarte]]. (numer 186 wziął w tym samym czasie agent Pawła dla jednego stylu UI).
+- **Pytanie 181 (sety w krainach):** propozycja podziału rzadkości jako raport z pytaniem w panelu.
+- **Pliki:** `swiat/stan_gracza/testy/proba_zapisu.py`, `swiat/test_walki2/testy/test_v3_play.py`, `swiat/test_walki2/zrodla/Aktorzy.luau`; notatki [[Zadania]], [[Pytania otwarte]].
+
 ## 2026-12-07 późny wieczór · Claude Code u Pawła (koło ocen v2 na wzór upgraderów CS; jeden styl UI — 3 kierunki i kroje pisma)
 - **Paweł o literach ocen:** „statystyki są mega git” — wzór przyjęty; ramkę, w której się wyświetlają, chce przerobić (dopisek w D-247).
 - **Paweł o pierwszym kole:** wygląda słabo; wzorować się na upgraderach z CS, niekoniecznie lawa. Obejrzane nagrania (Upgrader.pro, klatka po klatce) i koło przepisane od zera: `src/client/KoloOcen.luau` — pierścień rysowany w Robloksie bez grafik, pasek szansy w barwie bieżącej oceny, strzałka ze smugą; po trafieniu pasek przewraca się na barwę następnej oceny, żeton z literą obraca się i podskakuje; pod kołem ulepszana statystyka z liczbą przewijaną w górę i zieloną strzałką; oś ocen u góry. Tylko pokaz w Play, nic nie wdrożone. Film: raport `r-20261207-202418-def0`.
