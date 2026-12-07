@@ -19,6 +19,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Polecenie Pawła:** makieta ekwipunku w nowym stylu, z jego wcześniejszymi uwagami i arkuszem Candy Sky jako wzorem.
 - **Poprawki Pawła do pierwszej planszy (dyktowane):** zakładki boczne broń / pancerz / naszyjnik / torba; mikstury znikają z ekwipunku (aktywne mają być widoczne na głównym ekranie); wraca brakujący slot; bez zakładek nad statystykami; cieńsze ramki przedmiotów.
 - **Makieta:** dwie generacje Higgsfield (3 kredyty), napisy, portret, ikony i dwie wersje przełączania stron (strzałki / pasek) nałożone programem. Raport `r-20261207-223134-1f1b`, pytanie 189. Do gry nic nie trafiło, niczego nie wgrano.
+- **Poprawka po kolejnej uwadze Pawła:** broń i tarcza na środku dolnego rzędu (bez nowej generacji), obrazy raportu podmienione. Na pytanie o liczby na kartach statystyk: propozycja — do 999 pełna liczba, od tysiąca skrót K (zapis w [[Okno ekwipunku]]).
 - **Notatki i pliki:** [[Okno ekwipunku]] (sekcja „Makieta 7.12.2026” z promptami), [[Pytania otwarte]] (189), [[Zadania]], `panel/dane/raporty/r-20261207-223134-1f1b*`.
 
 ## 2026-12-07 noc · Claude Code u Pawła (duże liczby w licznikach HUD — propozycja)

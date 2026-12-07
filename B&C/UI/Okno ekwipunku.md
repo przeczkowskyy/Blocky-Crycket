@@ -68,6 +68,8 @@ Wzór stylu: arkusz Candy Sky (Paweł: „sugeruj się tym jako referencją, co 
 - **Bez zakładek nad statystykami** — zostaje sam panel z wypisanymi statystykami.
 - **Cieńsze ramki przedmiotów** (rzadkości).
 - **Strony plecaka** pokazane w dwóch wersjach: A — strzałki i kropki, B — pasek przewijania.
+- **Broń i tarcza na środku** dolnego rzędu, między butami a talizmanem (kolejna uwaga Pawła; przesunięte programem, bez nowej generacji).
+- **Liczby na kartach statystyk (pytanie Pawła, propozycja agenta 💡):** karta mieści trzy cyfry w pełnym rozmiarze; od tysiąca skrót K z dwiema cyframi znaczącymi przy małych wartościach (1.2K, 12K, 125K), dalej M — ta sama wspólna funkcja co przy walutach w [[HUD]], tylko z niższym progiem. Pełna wartość w podpowiedzi po dotknięciu karty. Limit w kodzie walki to dziś 1 000 000 (`statystyka_maks`). Na makiecie próba: 999, 1.2K, 12K.
 - Uwagi agenta (D-114): na makiecie siatka ma 6 × 3 sloty na stronę (dziś 5 × 5) — do ustalenia; zniknięcie zakładek nad statystykami usuwa też zakładkę SKILLS z listą umiejętności ([[Okno Index i podpowiedź przedmiotu (propozycja)]]) — trzeba wskazać, gdzie trafi (np. przycisk Skills w HUD); skróty statystyk i liczby na makiecie są przykładowe.
 - Jak powstała: dwie generacje Higgsfield (okno bez napisów, potem poprawka z pierwszą planszą jako wzorem; 3 kredyty), napisy Luckiest Guy i Fredoka, portret, ikony z `assets/processed` i pasek przewijania nałożone programem. Pliki w `scratchpad` sesji, nic w `assets/`.
 
