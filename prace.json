@@ -2,24 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-07T23:27:37+01:00",
- "prace": [
-  {
-   "id": "klaty-pilot",
-   "tytul": "Klaty zbroi od nowa: pilot 2 sztuk",
-   "stan": "w_toku",
-   "etap": "pelna kontrola 7 ras i plansze",
-   "start": "2026-12-07T22:34:52+01:00",
-   "koniec_szacowany": "2026-12-08T00:40:00+01:00",
-   "aktualizacja": "2026-12-07T23:27:37+01:00",
-   "obszary": [
-    "model:bagno_flisak",
-    "model:legenda_kaplan_zacmienia",
-    "swiat/postacie/klaty_nowe*",
-    "swiat/postacie/wynik/klaty_nowe/**"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-08T00:20:06+01:00",
+ "prace": []
 }
