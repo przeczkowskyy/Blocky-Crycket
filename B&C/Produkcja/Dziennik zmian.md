@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-07 wieczór · Claude Code u Pawła (oceny statystyk F–SSS: decyzja D-247, wzór liter do akceptacji)
+- **Polecenie Pawła** (7.12): przerobić ulepszanie — każda statystyka ma ocenę F–SSS literą przed nazwą, koło losuje od F do wybranej oceny, Rybki za rolkę, przedmiot nie przepada; potem: „pokaż, jak by to poglądowo wyglądało, i nie implementuj, dopóki nie zaakceptuję wzoru”.
+- **Decyzja D-247** (`zdecydował: Paweł 2026-12-07`, czeka na Karola) — rozwija D-245, zmienia D-226 w części (koniec utraty przedmiotu i mnożników ×2–×16). Liczby agenta jako propozycja: pytanie 185.
+- **Wzór liter:** arkusz poglądowy w panelu (raport `r-20261207-193609-7ce2`): skala, podpowiedź przedmiotu dziś i po zmianie, wiersz okna ulepszania. Czeka na akceptację Pawła.
+- **Kod, tylko lokalnie u Pawła (nie wypchnięty, nie wdrożony):** `swiat/kuznia/ustawienia.json` (sekcja `oceny` zamiast `ulepszanie`), `dane.py`, `zrodla/LogikaKuzni.luau` i `logika_kuzni.py` (oceny, wartość z oceny, plan i przebieg losowania), `zrodla/SerwerKuzni.server.luau` (akcje `ulepszenie` i `ulepsz`), `testy/test_kuzni.py` (16 testów, 433 przypadki zgodne w Luau i Pythonie). Okno w grze dalej woła dawne ulepszanie, dlatego kod czeka na okno z kołem.
+- **Wstrzymane do akceptacji wzoru:** litery w podpowiedzi, EQ i kuźni oraz nowe okno z kołem.
+- **Uwaga:** wdrożenie nowego ulepszania to wdrożenie całej kuźni, czyli także nowych danych i zamiany dawnych egzemplarzy z pytania 184.
+- **Notatki i pliki:** [[Rejestr decyzji]], [[Pytania otwarte]], [[Zadania]], `panel/dane/raporty/r-20261207-193609-7ce2*`.
+
 ## 2026-12-07 wieczór · Claude Code u Karola (przechwycenie ustaleń z sesji z przewodnikiem; poprawka panelu)
 - **Polecenie Karola:** „Zobacz, czy udało ci się przechwycić decyzje i transkrypcje z sesji” (rozmowa Karola i Pawła z przewodnikiem w chmurze, 18:44–19:07).
 - **Zapis rozmowy:** panel go nie przechowuje — pobrany z ElevenLabs i zapisany lokalnie u gospodarza (dane panelu, poza repo). Spisane: [[Sesja 2026-12-07 z przewodnikiem — zapis ustaleń]].

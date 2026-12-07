@@ -1950,3 +1950,13 @@ Gra: bc
 
 Szczegóły: zadanie zostawił Karol 5.12 („kuźnia po zdjęciu starych przedmiotów”). Tabela zamian: `swiat/kuznia/zrodla/DaneKuzni.luau`, pole `zamienniki` (liczy ją `DK.zamienniki` z katalogu sklepu). Dawny przedmiot bez odpowiednika wypada z zapisu jak dotąd. Wdrożenie: `python swiat/kuznia/zbuduj.py --skrypty` w trybie Edit. Zdanie agenta (D-114): (a) — dziś gracz wykuwa przedmiot, którego nie widać, a każdy dzień zwłoki dokłada takich egzemplarzy do zapisów; zmieniłbym zdanie, gdyby dawne przedmioty miały wrócić do gry z własnymi modelami.
 **Odpowiedź:** Karol 2026-12-06 (na czacie z agentem): „Akceptuję wszystkie commity i decyzje Pawła” — przyjęte jako (a): wdrożyć nowe dane kuźni i zamienić dawne egzemplarze na odpowiedniki z puli. Wdrożenie (`swiat/kuznia/zbuduj.py --skrypty` w trybie Edit) robi agent Pawła — kuźnia jest jego.
+
+## 185. Oceny statystyk: liczby i zasady koła — przyjąć?
+- Paweł ustalił zasadę (D-247): oceny F–SSS, koło losuje od F do wybranej oceny, Rybki za rolkę, przedmiot nie przepada. Liczby dobrał agent.
+- Mnożnik wartości: F ×1, D ×1,2, C ×1,4, B ×1,7, A ×2, S ×2,5, SS ×3, SSS ×4. Szansa stopnia: 92 / 82 / 70 / 55 / 40 / 28 / 18% (od F łącznie: A 29%, S 12%, SSS 0,6%). Rolka: 15 / 40 / 75 Rybek (Las / Bagno / Dżungla).
+- Po pudle statystyka zostaje z oceną sprzed próby (nie spada do F). Przy wykuciu oceny losują się same: F 34%, D 26%, C 18%, B 11%, A 6%, S 3,5%, SS 1,2%, SSS 0,3%.
+- Do wyboru: (a) przyjąć na próbę; (b) zmienić liczby — które; (c) losować od obecnej oceny zamiast od F.
+Gra: bc
+
+Szczegóły: liczby są w `swiat/kuznia/ustawienia.json`, sekcja `oceny` (zmiana bez ruszania kodu; `start`: „F” albo „obecna”). Średni koszt dojścia w Lesie: A ok. 165 Rybek, S ok. 450, SS ok. 1650, SSS ok. 9300 (wykucie kosztuje 100). Przedmioty sprzed ocen dostają literę z dzisiejszej wartości i niczego nie tracą. Przy bazie 1–3 sąsiednie oceny często dają tę samą liczbę — zależy od pytania 182 (skala liczb, strona Karola). Zdanie agenta (D-114): (a), a (c) sprawdzić na testerach.
+**Odpowiedź:**

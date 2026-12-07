@@ -1,0 +1,14 @@
+{
+ "id": "r-20261207-193609-7ce2",
+ "tytul": "Oceny statystyk F-SSS: wzor liter do akceptacji (D-245)",
+ "opis_md": "**Wzór liter ocen statystyk (D-245) — do akceptacji Pawła, zanim cokolwiek trafi do gry.**\n\n- Litera oceny stoi przed nazwą statystyki: F, D, C, B, A, S, SS, SSS (osiem stopni).\n- Każda ocena ma swój kolor; SSS jest tęczowa.\n- Na arkuszu: skala, podpowiedź przedmiotu dziś i po zmianie (ta sama różdżka w słabej i dobrej sztuce), wyższe oceny obok siebie, wiersz z okna ulepszania.\n- Liczby (mnożniki ×1–×4, szanse, koszt rolki) to propozycja agenta — pytanie 185.\n\n**Stan pracy:** logika ocen i losowania na kole jest napisana i przetestowana lokalnie (16 testów kuźni). Nie jest wypchnięta ani wdrożona. Okno z kołem i litery w grze czekają na akceptację wzoru.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-07T19:36:09+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Akceptujesz ten wzor liter ocen przed nazwa statystyki?",
+ "gra": "bc"
+}

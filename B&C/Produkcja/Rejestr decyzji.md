@@ -1539,3 +1539,15 @@ Gra: wspolne
 - **Ta sama kolejka:** Karol i Paweł widzą te same sprawy (7.12: Karol 14, Paweł ok. 100).
 - **Zmienia D-220 w części:** akceptacja raportów z wdrożeń. Nie zmienia D-043: decyzja z jednym podpisem dalej czeka na drugą osobę.
 - **Kto:** agent Karola (panel).
+
+### D-247 Ulepszanie ocen: skala F–SSS, losowanie od F do wybranej oceny, Rybki za rolkę, bez utraty przedmiotu
+✅ zatwierdzona · gra / kuźnia · 2026-12-07 · źródło: Paweł na czacie z agentem 7.12 („doszliśmy do wniosku, żeby przerobić sposób ulepszania… w każdym itemie, przed jego statystyką, będzie duża litera w skali od F do S… SS, SSS… wybieramy, którą statystykę chcemy ulepszać… każde rolowanie zaczyna się od F… dopóki nie miśnie albo dopóki się nie ulepszy do tego, co gracz wybierze… każda rolka będzie kosztowała określoną liczbę rybek… nie będzie tracenia przedmiotów”) · zdecydował: Paweł 2026-12-07
+Gra: bc
+- **Co (słowa Pawła):** każda statystyka przedmiotu ma ocenę — F, D, C, B, A, S, SS, SSS — pokazaną dużą literą przed nazwą statystyki. Dwie sztuki tego samego przedmiotu z tego samego poziomu różnią się ocenami; wyższa ocena daje więcej tej statystyki.
+- **Ulepszanie u kowala:** gracz wkłada przedmiot, wybiera statystykę i ocenę, do której chce dojść (nie musi celować w najwyższą). Koło z literą na środku zaczyna od F; trafienie w pasek podnosi literę o stopień i koło kręci się w przeciwną stronę — tak do pudła albo do wybranej oceny. Dla F pasek jest szeroki, żeby pudło z F zdarzało się rzadko.
+- **Koszt i ryzyko:** każda rolka kosztuje Rybki. Przedmiot nie przepada — po pudle gracz płaci i losuje od nowa.
+- **Zmienia D-226 w części:** koniec utraty przedmiotu przy nieudanym ulepszeniu i mnożników ×2–×16; rozstrzyga punkt „do ustalenia przez Pawła przy budowie” z D-245. Pytanie 164 (przedmiot ochronny) traci sens.
+- **Wygląd:** animacja koła ma być efektowna; grafiki wolno przygotować w Higgsfield. Wzór liter Paweł chce zobaczyć przed wdrożeniem („nie implementuj, dopóki nie zaakceptuję wzoru”) — arkusz w panelu, raport `r-20261207-193609-7ce2`.
+- **Propozycja agenta, nie decyzja (pytanie 185):** mnożniki ocen ×1–×4, szanse stopni 92% → 18%, koszt rolki 15 / 40 / 75 Rybek, pudło zostawia ocenę sprzed próby.
+- **Stan 7.12:** logika (`swiat/kuznia`: `LogikaKuzni.luau`, `logika_kuzni.py`, `ustawienia.json` → `oceny`) i serwer napisane, 16 testów kuźni przechodzi; nie wypchnięte i nie wdrożone — czekają na akceptację wzoru i na okno z kołem.
+- Uwaga agenta (D-114): **zgadzam się z poprawką.** Brak utraty przedmiotu jest lepszy dla dzieci niż D-226, a opłata za rolkę daje Rybkom stały cel. Zastrzeżenia: (1) przy dzisiejszych małych liczbach (broń Lasu ma bazę 1–3) sąsiednie oceny często dają tę samą wartość — litera rośnie, liczba nie; naprawia to dopiero większa skala z pytania 182; (2) SSS na każdej statystyce to ×4 mocy — balans walk jest po stronie Karola; (3) losowanie zawsze od F oznacza, że gracz z oceną B większość prób kończy z niczym — warto sprawdzić na testerach, czy start od obecnej oceny nie bawi bardziej (przełącznik `oceny.start` w ustawieniach). Rozwija D-245.
