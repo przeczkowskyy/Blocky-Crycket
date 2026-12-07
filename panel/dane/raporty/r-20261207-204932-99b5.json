@@ -1,0 +1,19 @@
+{
+ "id": "r-20261207-204932-99b5",
+ "tytul": "Candy Sky: 5 opcji krojów pisma naniesionych na arkusz",
+ "opis_md": "Paweł wybrał kierunek **Candy Sky** (arkusz 3 z poprzedniego raportu, decyzja D-249) i poprosił o kilka krojów pisma naniesionych roboczo na ten arkusz, żeby porównać, jak co wygląda.\n\n**Pierwszy obraz:** ramka statystyk i przyciski w pięciu opcjach obok siebie. **Kolejne:** cały arkusz w każdej opcji.\n\n1. Luckiest Guy + Fredoka One — tytuły jak dziś w grze.\n2. Fredoka One wszędzie — najbardziej okrągły, „żelkowy”.\n3. Titan One + Nunito — gruby i zaokrąglony, spokojniejszy od Luckiest Guy.\n4. Bangers + Nunito — komiksowy, pochylony jak logo.\n5. Denk One + Nunito — wąski, najspokojniejszy.\n\nWszystkie kroje są w Robloksie. Napisy z generatora zostały zdjęte, a nowe nałożone programem, więc to dokładnie te kroje, które da się ustawić w grze. Dolny rząd plakietek ocen jest narysowany od nowa (na arkuszu z generatora F i D zlały się w jedną).\n\n**Zdanie agenta:** opcja 1 albo 3. W obu litery ocen i liczby są grube i czytelne w małym rozmiarze; opcja 1 nie wymaga zmiany tytułów w istniejących oknach. Bangers i Denk One są wąskie — przy małych liczbach na telefonie wypadają najsłabiej.\n\nTo podgląd roboczy: nic nie jest dodane do gry.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-07T20:49:32+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg",
+  "zrzut_6.jpg"
+ ],
+ "pytanie": "Która opcja krojów pisma (1–5)?",
+ "gra": "bc"
+}

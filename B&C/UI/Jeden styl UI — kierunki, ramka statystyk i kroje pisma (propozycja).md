@@ -7,7 +7,7 @@ implementacja: brak — arkusze poglądowe i prompty, 2026-12-07 (polecenie Paw�
 
 Paweł 7.12.2026: „musimy ukierunkować nasze UI wszystkie w jedną stronę… żeby każde mniej więcej wyglądało podobnie kolorystycznie, podobnie stylistycznie, a nie tak, że mamy ekwipunek, który jest kolorowy, niebieski, potem maga, który jest taki i taki, potem kuźnię, która jest cała czarno-pomarańczowa”. Wcześniej tego dnia: litery ocen przy statystykach „są mega git”, ale ramkę, w której się wyświetlają, chce przerobić, i prosi o trzy kroje pisma dla całej gry.
 
-Nic z tej notatki nie jest decyzją. Wybór: pytanie 186 w [[Pytania otwarte]]. Arkusze poglądowe: raport `r-20261207-202419-e599` w panelu.
+**Wybór Pawła 7.12.2026: kierunek C — Candy Sky (decyzja D-249 w [[Rejestr decyzji]]).** Okna będą przebudowywane po kolei; na razie nic nie jest dodawane do gry. Kierunki A i B zostają tu tylko jako zapis porównania. Kroje pisma są jeszcze do wyboru: pytanie 186 w [[Pytania otwarte]]. Arkusze poglądowe: raport `r-20261207-202419-e599` w panelu.
 
 ## Trzy kierunki
 Każdy prompt daje jeden arkusz: po lewej ramka statystyk przedmiotu z literami ocen, po prawej okno ekwipunku w tym samym stylu, na dole wspólny zestaw (przyciski, plakietki ocen, licznik Rybek). Prompty są złożone według [[Instrukcja promptów — Glossy Ink]]: stały początek, zmienny środek, stały koniec i osobny akapit negative. Napisy w cudzysłowach są tu celowo — to makiety do oglądania, nie grafiki do gry.
@@ -42,7 +42,7 @@ Negative Prompt: realistic 3D, photorealism, plastic texture, blurry, external d
 ```
 
 ## Kroje pisma
-Wszystkie są w Robloksie, bez wgrywania. Arkusz porównawczy: czwarty obraz w raporcie `r-20261207-202419-e599`.
+Wszystkie są w Robloksie, bez wgrywania. Po wyborze Candy Sky pięć opcji zostało naniesionych na ten arkusz (napisy z generatora zdjęte, nowe nałożone programem): raport `r-20261207-204932-99b5` — (1) Luckiest Guy + Fredoka One, (2) Fredoka One wszędzie, (3) Titan One + Nunito, (4) Bangers + Nunito, (5) Denk One + Nunito. Tabela niżej to pierwsze trzy pary sprzed wyboru kierunku (arkusz: czwarty obraz w raporcie `r-20261207-202419-e599`).
 
 | Nr | Tytuły i liczby | Treść | Koszt zmiany |
 |---|---|---|---|

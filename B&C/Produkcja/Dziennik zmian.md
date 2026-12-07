@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-07 noc · Claude Code u Pawła (styl UI: Candy Sky — D-249; kroje pisma na arkuszu; tester koła w Play)
+- **Decyzja D-249** (`zdecydował: Paweł 2026-12-07`): „najlepszym UI jest zrzut 3, Candy Sky, będziemy po kroku przebudowywać wszystkie UI pod to”. Na razie nic nie dodawać do gry i nie budować ekranów („zrobimy to potem”).
+- **Kroje pisma:** pięć opcji naniesionych na arkusz Candy Sky (napisy z generatora zdjęte lokalnie, nowe nałożone programem, bez kredytów): raport `r-20261207-204932-99b5`. Pytanie 186 zawężone do wyboru krojów.
+- **Tester koła ocen:** na prośbę Pawła uruchomiony w Play tymczasowy, klikalny tester nowego koła (okno tylko w sesji Play, losuje po stronie klienta z szansami z pytania 185, nic nie zapisuje i nie jest częścią gry).
+- **Notatki i pliki:** [[Rejestr decyzji]] (D-249), [[Pytania otwarte]] (186), [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]], [[Zadania]], `panel/dane/raporty/r-20261207-204932-99b5*`.
+
 ## 2026-12-07 wieczór · Claude Code u Karola (usterki z nocnej regresji 6.12)
 - **Kupiony pas nie zostawał na kocie:** to nie usterka gry, tylko wyścig w próbie. Okno ekwipunku 2 s po wyborze klasy pobiera ofertę kowala i ustawia strój według swoich slotów, a próba kupowała pas w tej samej chwili — okno bez pasa wysyłało „zdejmij Belt” ok. 0,25 s po kupnie (wykryte śledzeniem stroju krok po kroku). Próba zapisu czeka teraz na okno i śledzi strój; jej Z04 był też fałszywy (zadania zapisują postęp do profilu z opóźnieniem do 2 s). Próba zapisu 10/10.
 - **Uwaga dla Pawła (zadanie w [[Zadania]]):** okno ekwipunku nie odświeża się, gdy serwer sam założy przedmiot kowala (łup, zakup poza oknem sklepu) — do otwarcia sklepu pokazuje stary przedmiot.

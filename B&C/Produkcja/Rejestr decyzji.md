@@ -1556,6 +1556,14 @@ Gra: bc
 
 - **Dopisek 7.12 wieczór (Paweł na czacie z agentem):** wzór liter przyjęty — „statystyki są mega git”; do zmiany zostaje ramka, w której się wyświetlają (pytanie 186). Pierwsze koło (lawa) Paweł ocenił jako słabe i kazał wzorować się na upgraderach skinów z CS: po trafieniu pasek „obraca się”, zmieniając kolor na kolor kolejnej litery, litera „się odwraca, podskakuje śmiesznie”, a ulepszana statystyka stoi pod kołem i przy wzroście dostaje strzałkę w górę z płynną zmianą liczby. Koło przepisane (`src/client/KoloOcen.luau`), film: raport `r-20261207-202418-def0`. Okno w grze jeszcze nie podpięte.
 
+### D-249 Jeden styl UI: kierunek Candy Sky, okna przebudowywane po kolei
+✅ zatwierdzona · gra / UI · 2026-12-07 · źródło: Paweł na czacie z agentem 7.12 („najlepszym UI jest zrzut 3, Candy Sky, będziemy po kroku przebudowywać wszystkie UI pod to”) · zdecydował: Paweł 2026-12-07
+Gra: bc
+- **Co:** wszystkie okna gry dostają jeden styl — jasnobłękitne „żelkowe” panele, białe i bladoniebieskie karty, żółte nagłówki. Wzór: trzeci arkusz z raportu `r-20261207-202419-e599`; opis i prompt w [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]].
+- **Jak:** przebudowa krok po kroku, okno po oknie. **Na razie nic nie dodawać do gry i nie budować nowych ekranów** — Paweł: „zrobimy to potem”.
+- **Kroje pisma:** jeszcze nie wybrane. Pięć opcji naniesionych na arkusz: raport `r-20261207-204932-99b5`, pytanie 186.
+- Uwaga agenta (D-114): polecałem kierunek A (granat i złoto), bo barwy ocen i rzadkości czyta się na nim najlepiej. Wybór C jest w porządku i do chwili budowy zestawu części niczego nie kosztuje. Do pilnowania przy budowie: (1) nazwy statystyk mają dziś pastelowe barwy dobrane pod ciemne tło — na jasnych kartach trzeba je przyciemnić albo dać obrys; (2) nowe koło ulepszania jest ciemne i trzeba je przemalować pod Candy Sky; (3) zamiast przebudowy od zera — jeden zestaw części i przemalowanie okien.
+
 ### D-248 Jeden podpis wystarcza: bez potwierdzania przez drugą osobę
 ✅ zatwierdzona · zasady pracy · 2026-12-07 · źródło: Karol na czacie z agentem 7.12 („wyłączamy regułę potrzeby potwierdzania drugiej osoby — tylko dublujemy ten proces i niepotrzebnie wydłużamy”) · zdecydował: Karol 2026-12-07
 Gra: wspolne
