@@ -1,0 +1,18 @@
+{
+ "id": "r-20261207-201729-1c94",
+ "tytul": "Sety w krainach: propozycja rzadkości (common, rare, epic, legendary)",
+ "opis_md": "**Policzyłem sety w każdej krainie** (zestaw = 5 części, tylko te, które są w grze) i proponuję rzadkości. Zmienia się tylko etykieta rzadkości, bez nowych modeli.\n\n**Las** (cel Pawła: 2 zwykłe, 1 rzadki, 1 epicki)\n- Mag i Zwiadowca: zestawy 1–2 zwykłe, 3 rzadki, 4 epicki.\n- Wojownik ma 5 zestawów: Podwórkowy i Targowy zwykłe, Kuchenny i Mleczarz rzadkie, Giermek epicki.\n\n**Bagno** (dziś 3 zwykłe + epicki + legendarny)\n- Trzeci zwykły staje się rzadkim: Komarnik (Wojownik), Świetlikarz (Mag), Łowca Ważek (Zwiadowca), poziom 13.\n\n**Dżungla** (dziś 3 zwykłe + legendarny; epicki ma tylko Mag)\n- Trzeci zwykły rzadkim: Pirat, Wróżbita, Papuga.\n- Brakuje epickich setów Wojownika i Zwiadowcy. Polecam na razie bez nich (kuźnia losuje wtedy sąsiednią rzadkość), a dorobić po premierze, jeśli testerzy będą gonić epiki (ok. pół dnia agenta, 10 modeli).\n\n**Unique:** bez zmian — po jednym secie na klasę (Arcykot, Smok, Ninja).\n\n**Moje zdanie:** za — rzadki set daje graczowi tani cel między zwykłym a epickim. Drobna nierówność: Wojownik w Lesie ma dwa rzadkie, inne klasy jeden — lepsze niż wyrzucanie gotowego zestawu.\n\nPo zgodzie przeliczę dane kuźni i Index. Szczegóły: pytanie 181 w sejfie.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-07T20:17:29+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Pytania otwarte",
+   "etykieta": "Pytanie 181"
+  }
+ ],
+ "zrzuty": [],
+ "pytanie": "Przyjmujesz ten podział rzadkości setów? A epickie sety Dżungli dla Wojownika i Zwiadowcy: teraz czy po premierze?",
+ "gra": "bc"
+}
