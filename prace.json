@@ -2,8 +2,23 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-07T20:11:40+01:00",
+ "aktualizacja": "2026-12-07T20:28:45+01:00",
  "prace": [
+  {
+   "id": "blok-tarcza-kota",
+   "tytul": "Blok Wojownika tarcza w walce",
+   "stan": "w_toku",
+   "start": "2026-12-07T20:28:45+01:00",
+   "koniec_szacowany": "2026-12-07T21:08:45+01:00",
+   "aktualizacja": "2026-12-07T20:28:45+01:00",
+   "obszary": [
+    "studio:TestWalki2",
+    "swiat/test_walki2/zrodla/Aktorzy.luau",
+    "swiat/stan_gracza/testy"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
   {
    "id": "pas-wojownika",
    "tytul": "Pas kupiony nie zostaje na kocie: diagnoza w Play",
