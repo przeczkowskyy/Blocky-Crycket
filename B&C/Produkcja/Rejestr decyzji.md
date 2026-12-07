@@ -1540,6 +1540,7 @@ Gra: wspolne
 - **Ta sama kolejka:** Karol i Paweł widzą te same sprawy (7.12: Karol 14, Paweł ok. 100).
 - **Zmienia D-220 w części:** akceptacja raportów z wdrożeń. Nie zmienia D-043: decyzja z jednym podpisem dalej czeka na drugą osobę.
 - **Kto:** agent Karola (panel).
+- **Zrobione 7.12 (agent Karola):** kolejka Sesji bez raportów z wdrożeń, stała kolejność w trakcie rozmowy, ustalenia głosem jako nowe decyzje (`zapisz_ustalenie`), pytanie nieaktualne głosem, zapis rozmów pobierany sam co 15 minut — opis w [[Panel zespołu]].
 
 ### D-247 Ulepszanie ocen: skala F–SSS, losowanie od F do wybranej oceny, Rybki za rolkę, bez utraty przedmiotu
 ✅ zatwierdzona · gra / kuźnia · 2026-12-07 · źródło: Paweł na czacie z agentem 7.12 („doszliśmy do wniosku, żeby przerobić sposób ulepszania… w każdym itemie, przed jego statystyką, będzie duża litera w skali od F do S… SS, SSS… wybieramy, którą statystykę chcemy ulepszać… każde rolowanie zaczyna się od F… dopóki nie miśnie albo dopóki się nie ulepszy do tego, co gracz wybierze… każda rolka będzie kosztowała określoną liczbę rybek… nie będzie tracenia przedmiotów”) · zdecydował: Paweł 2026-12-07

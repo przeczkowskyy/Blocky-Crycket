@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-07 wieczór · Claude Code u Karola (Sesja pyta o przyszłość — D-246)
+- **Kolejka Sesji:** tylko otwarte pytania i raporty z pytaniem (`rodzaj: pytanie`); raporty z wdrożeń liczą się jako przyjęte i zostają w historii. Po wyłączeniu potwierdzeń (D-248) obaj widzą tę samą kolejkę — 7.12 wieczorem: 2 sprawy.
+- **Stała kolejność w rozmowie:** od startu rozmowy z przewodnikiem numery spraw się nie zmieniają, nowe dochodzą na koniec; odświeżenie trzyma tę samą sprawę na ekranie (naprawia pomyłkę z 7.12, gdy odpowiedź o trenerze trafiła do raportu o broniach).
+- **Przewodnik:** nowe narzędzie `zapisz_ustalenie` (ustalenie spoza kolejki → nowa decyzja ✅ w [[Rejestr decyzji]] z podpisem osoby przy ekranie, z odliczaniem i cofnięciem; w chmurze przez skrzynkę); `zapisz_odpowiedz` z `nieaktualne: true` zamyka pytanie głosem; polecenie agenta mówi, że nie ma już decyzji do potwierdzania. Definicja agenta wysłana do ElevenLabs.
+- **Zapis rozmów:** panel sam co 15 minut pobiera zakończone rozmowy z przewodnikiem do danych lokalnych (poza repozytorium, z wywołaniami narzędzi). Pierwsze pobranie: 5 brakujących rozmów.
+- **Numer decyzji:** „jeden podpis wystarcza” to D-248 — najpierw wpisałem ją jako drugie D-247, a ten numer wziął wcześniej agent Pawła dla ocen F–SSS; poprawione w całym repo.
+- **Pliki:** `panel/static/v2/v2.js`, `panel/bc/zapis.py` (`dodaj_decyzje`, trasa `/api/sejf/decyzje/nowa`), `panel/bc/chmura.py`, `panel/chmura/src/worker.js`, `panel/bc/przewodnik.py`, `panel/narzedzia/przewodnik.py`, `panel/przewodnik/agent.json`, `panel/testy/test_ustalenia.py`, skill `panel` (raport z wdrożenia → `--rodzaj informacja`).
+- **Notatki:** [[Panel zespołu]] (Pokój Sesja i przewodnik od 7.12), [[Rejestr decyzji]] (D-246 zrobione), [[Zadania]].
+
 ## 2026-12-07 wieczór · Claude Code u Karola (broń schowana w świecie — D-244)
 - **Co:** kot w świecie nie trzyma broni w łapie — nigdy, także po klawiszu 1; slot „1” na dole ekranu wyłączony (nie ma czego wyjmować). Widać ją tylko w przymiarce panelu admina i w walce (moduł walki bez zmian). Tarcza Wojownika zostaje na lewej łapie. Efekty broni Unique w świecie gasną razem z bronią (tak działało już przy schowanej broni).
 - **Plik:** `src/client/KotRasySwiatClient.client.luau` (plik wspólny — Paweł zmieniał go 6.12; Studio = wersja z GitHuba przed podmianą, punkt historii „D-244: broń schowana w świecie”).

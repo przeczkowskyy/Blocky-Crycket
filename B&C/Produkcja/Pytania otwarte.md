@@ -1917,6 +1917,12 @@ Szczegóły: rzadkość setu jest w katalogach Karola (`swiat/postacie/zbroje_gl
 Dopisek z 2026-12-06 (agent Karola): Karol na czacie z agentem: „Akceptuję wszystkie commity i decyzje Pawła” — skład setów Pawła (D-241) przyjęty i zgoda Karola na przeliczenie danych kuźni. Otwarte zostaje, który trzeci zwykły set krainy staje się rzadkim, co z piątym zestawem Lasu i czy dorabiamy epickie stroje Dżungli.
 **Odpowiedź:**
 - Karol (kod osobisty w chmurze, 2026-12-07): Zlecenie dla Claude, aby sprawdził liczbę setów w każdym biomie i zaproponował ich rozdysponowanie na rzadkości (common, rare, epic, legendary, unique).
+- Agent Karola (2026-12-07): policzone (zestaw = 5 części; w grze, bez samych ikon). Propozycja — zmiana tylko etykiety rzadkości, bez nowych modeli:
+  - **Las** (cel: 2 zwykłe, 1 rzadki, 1 epicki): Mag — zestawy 1–2 zwykłe, 3 rzadki, 4 epicki; Zwiadowca tak samo; Wojownik ma 5 — Podwórkowy i Targowy zwykłe, Kuchenny i Mleczarz rzadkie, Giermek epicki. Zestawy Ucznia i Tropiciela są tylko ikonami — zostają na później.
+  - **Bagno** (dziś 3 zwykłe + epicki + legendarny): trzeci zwykły zostaje rzadkim — Komarnik (Wojownik), Świetlikarz (Mag), Łowca Ważek (Zwiadowca); poziom rzadkiego 13 (między 11 a 16).
+  - **Dżungla** (dziś 3 zwykłe + legendarny, epicki tylko u Maga): trzeci zwykły rzadkim — Pirat, Wróżbita, Papuga. Brakuje epickich setów Wojownika i Zwiadowcy: (a) dorobić dwa (ikony z arkusza, 10 modeli gładkich — ok. pół dnia agenta); (b) na razie bez nich — kuźnia losuje wtedy sąsiednią rzadkość; (c) podnieść drugi zwykły na epicki (zostaje 1 zwykły). Agent poleca (b) teraz i (a) po premierze, jeśli testerzy będą gonić epiki.
+  - **Unique:** po jednym secie na klasę (Arcykot, Smok, Ninja), poza krainami — bez zmian.
+  Zdanie agenta (D-114): zgadzam się z kierunkiem — rzadki daje cel między zwykłym a epickim tanio, bo to tylko dane. Ryzyko: Wojownik w Lesie ma dwa rzadkie, a inne klasy jeden — to drobna nierówność, lepsza niż usuwanie gotowego zestawu. Przeliczenie danych kuźni po zgodzie.
 
 ## 182. Statystyki przedmiotów: jak mocno losować i skalować z poziomem?
 - Paweł: przedmioty mają „przypisane” statystyki i nie czuć losowania; broń z Lv 20 ma dawać o wiele więcej niż z Lv 1 (D-242).

@@ -1196,6 +1196,61 @@ def zmien_status_decyzji(id_decyzji, status, uzasadnienie, wersja, kto, znacznik
                             rozstrzygaj=status in ("zatwierdzona", "odrzucona", "nieaktualna"))
 
 
+LIMIT_TYTULU_DECYZJI = 120
+LIMIT_TRESCI_DECYZJI = 1500
+_RX_TYTUL_DECYZJI = re.compile(r"^D-\d+\s+(.*?)\s*$")
+
+
+def dodaj_decyzje(tytul, tresc, gra, wersja, kto, znacznik=None):
+    """Nowa decyzja ✅ na końcu Rejestru — ustalenie powiedziane na głos w rozmowie z przewodnikiem (D-246, D-248).
+
+    Od 7.12.2026 jeden podpis wystarcza (D-248), więc ustalenie od razu obowiązuje i ma podpis osoby, która prowadzi
+    rozmowę w tej przeglądarce (ta sama zasada co przy odpowiedziach z panelu). Numer: największy w Rejestrze + 1.
+    Źródło mówi, że zapisał przewodnik — agent porównuje to potem z zapisem rozmowy z ElevenLabs."""
+    tytul = czysty_tekst(tytul, LIMIT_TYTULU_DECYZJI, "tytul")
+    tresc = czysty_tekst(tresc, LIMIT_TRESCI_DECYZJI, "tresc")
+    if re.match(r"^D-\d", tytul, re.IGNORECASE):
+        raise BladHTTP(400, "Tytuł bez numeru — numer nada panel")
+    if bez_imienia(kto):
+        raise BladHTTP(400, KOMUNIKAT_BRAK_IMIENIA, kod="brak_imienia")
+    gra = gry.sprawdz_gre(gra)
+    data = dzis()
+    wynik = {}
+
+    def zmiana(dok):
+        decyzje = []
+        for i, poziom, naglowek in dok.naglowki():
+            mm = _RX_NR_DECYZJI.match(naglowek)
+            if poziom == 3 and mm:
+                decyzje.append((i, int(mm.group(1)), naglowek))
+        if not decyzje:
+            raise BladHTTP(409, "W Rejestrze decyzji nie ma żadnej decyzji — dopisz ją w Obsidianie.")
+        for _, _, naglowek in decyzje:                         # bez dubli: to samo ustalenie zapisane drugi raz
+            mt = _RX_TYTUL_DECYZJI.match(naglowek)
+            if mt and mt.group(1).casefold() == tytul.casefold():
+                raise BladHTTP(409, "Taka decyzja już jest w Rejestrze: %s" % naglowek[:80], kod="juz_zapisane")
+        numer = max(n for _, n, _ in decyzje) + 1
+        ostatnia = max(decyzje, key=lambda x: x[0])[0]
+        koniec = dok.koniec_sekcji(ostatnia, 3, na_linii_poziomej=True)
+        gdzie = dok.za_trescia(ostatnia, koniec)
+        ident = "D-%03d" % numer
+        wiersze = ["", "### %s %s" % (ident, tytul),
+                   "✅ zatwierdzona · z rozmowy · %s · źródło: ustalone na głos w rozmowie z przewodnikiem panelu, "
+                   "zapisane przez przewodnika · zdecydował: %s %s" % (data, kto, data)]
+        if gra:
+            wiersze.append("Gra: %s" % gra)
+        wiersze += ["- **Co:** %s" % tresc,
+                    "- **Do sprawdzenia:** agent porówna ten wpis z zapisem rozmowy i dopisze szczegóły."]
+        dok.wstaw(gdzie, wiersze)
+        wynik["id"] = ident
+        return "nowa decyzja %s ✅ z rozmowy z przewodnikiem: %s" % (ident, skrot(tytul))
+
+    w = _wykonaj_decyzje(wersja, zmiana, kto, znacznik, 0, rozstrzygaj=False)
+    if isinstance(w, dict):
+        w.setdefault("id", wynik.get("id"))
+    return w
+
+
 # =========================================================================== 4. samo-rozstrzyganie pytań decyzjami
 # Pytanie z wierszem „Rozstrzyga: D-019, D-020” (bc/sejf.py: pole `rozstrzyga`) rozstrzyga się samo, gdy zmiana
 # statusu na „zatwierdzona”, „odrzucona” albo „nieaktualna” zamyka OSTATNIĄ otwartą decyzję z tej listy: w tej samej operacji
@@ -1667,6 +1722,20 @@ def _t_potwierdzenie(z):
                              znacznik, skad="panel")
 
 
+def _t_nowa_decyzja(z):
+    """Ustalenie z rozmowy z przewodnikiem jako nowa decyzja ✅ (D-246, D-248) — tylko Karol albo Paweł z imieniem."""
+    if not decydent(z):
+        if not dostepny():
+            raise BladHTTP(403, "Zapis do sejfu z panelu jest wyłączony (ustawienie „zapis_sejfu” w konfiguracji).")
+        raise BladHTTP(403, "Nową decyzję zapisuje Karol albo Paweł: przy komputerze z panelem albo w przeglądarce "
+                            "z kluczem zatwierdzania.", kod="brak_klucza_zatwierdzania")
+    d = _dane(z, ("tytul", "tresc", "gra", "wersja"))
+    if not getattr(z, "kto_z_naglowka", False):
+        raise BladHTTP(400, KOMUNIKAT_BRAK_IMIENIA, kod="brak_imienia")
+    kto, znacznik = podpis(z)
+    return dodaj_decyzje(d.get("tytul"), d.get("tresc"), d.get("gra"), d.get("wersja"), kto, znacznik)
+
+
 def zarejestruj(app):
     app.dodaj("POST", "/api/sejf/pytania/<nr>/odpowiedz", _t_odpowiedz)
     app.dodaj("POST", "/api/sejf/zadania/odhacz", _t_odhacz)
@@ -1674,6 +1743,7 @@ def zarejestruj(app):
     app.dodaj("POST", "/api/sejf/zadania/agent", _t_agent)
     app.dodaj("POST", "/api/sejf/decyzje/<id>/status", _t_status)
     app.dodaj("POST", "/api/sejf/decyzje/<id>/potwierdzenie", _t_potwierdzenie)
+    app.dodaj("POST", "/api/sejf/decyzje/nowa", _t_nowa_decyzja)
 
 
 def zdrowie():

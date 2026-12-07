@@ -17,12 +17,13 @@ Narzędzia działają bez uruchomionego serwera (piszą pliki do `panel/dane/`).
    Wypisuje id migawki. `--korzen` zawęża do jednego kontenera; `--bez-zrzutow` pomija zrzuty ekranu. Zrzuty wychodzą czarne, gdy okno Studio jest zminimalizowane — wtedy użyj `--bez-zrzutow` i napisz o tym w raporcie.
 2. **Raport**:
    ```
-   python panel/narzedzia/raport.py dodaj --tytul "Karczma: dach i szyld" --opis-plik opis.md --rodzaj wdrozenie \
+   python panel/narzedzia/raport.py dodaj --tytul "Karczma: dach i szyld" --opis-plik opis.md --rodzaj pytanie \
        --migawka <id migawki> --komponent "studio:Workspace/DemoLesnaBaza/Karczma:Karczma" \
        --komponent "notatka:B&C/Gra/Karczma (Questy).md:Notatka o karczmie" --zrzut obraz.png \
        --pytanie "Czy wysokość dachu pasuje?" --kto "Claude (Karol)"
    ```
    - `--rodzaj`: `wdrozenie` (czeka na Akceptuję / Do poprawy), `pytanie` (czeka na odpowiedź), `informacja` (bez decyzji).
+   - **Od 7.12.2026 (D-246): wdrożone = przyjęte.** Raport z rzeczy, która jest już w grze albo na GitHubie, wysyłaj jako `--rodzaj informacja`. Do pokoju Sesja (i do przewodnika głosowego) trafiają tylko raporty `--rodzaj pytanie` — z pytaniem o przyszłość („który wariant robimy?”, „wdrożyć ten wzór?”) albo o nieścisłość, którą zauważyłeś. Raport `wdrozenie` bez decyzji zostaje w historii, ale Sesja o niego nie pyta.
    - `--komponent typ:cel:Etykieta` — do czego odnosi się raport: `studio:<ścieżka grupy>` (człowiek kliknie i zobaczy ten element w podglądzie 3D), `notatka:<ścieżka w repo>`, `plik:<ścieżka>`, `migawka:<id>`. Do 12 sztuk.
    - Opis po polsku, w Markdownie, **dla osoby nietechnicznej na telefonie**: co zrobiłeś, co widać, czego nie ma, co ma ocenić. Jedno konkretne pytanie w `--pytanie`. Długi opis podaj plikiem (`--opis-plik`), nie w wierszu poleceń.
    - Obrazy do 3 MB; obejrzyj każdy przed załączeniem.

@@ -203,6 +203,11 @@ def zastosuj(wpis):
     if wpis.get("typ") == "odpowiedz":
         zapis.odpowiedz(int(cel), dane.get("tekst"), (sejf.plan().get("wersje") or {}).get("pytania"), kto, ZNACZNIK)
         return "odpowiedź na pytanie %s (%s)" % (cel, kto)
+    if wpis.get("typ") == "ustalenie":
+        # ustalenie powiedziane na głos w rozmowie z przewodnikiem (D-246): nowa decyzja ✅ z podpisem osoby (D-248)
+        w = zapis.dodaj_decyzje(dane.get("tytul"), dane.get("tresc"), dane.get("gra") or None,
+                                (sejf.plan().get("wersje") or {}).get("decyzje"), kto, ZNACZNIK)
+        return "ustalenie z rozmowy jako %s (%s)" % (w.get("id") or "nowa decyzja", kto)
     if wpis.get("typ") in ("potwierdzenie", "status"):
         # decyzja z jednym podpisem (D-043): odpowiedź drugiej osoby albo oznaczenie jako nieaktualnej. `wobec` to stan,
         # który osoba widziała w chmurze — inny niż w Rejestrze oznacza, że decyzja zmieniła się po drodze (nie zapisuję).

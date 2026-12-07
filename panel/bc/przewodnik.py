@@ -150,6 +150,90 @@ def adres_rozmowy(kto):
     return {"signed_url": adres, "nr": nr}
 
 
+# --------------------------------------------------------------------------- zapis rozmów (D-246, 7.12.2026)
+# Po rozmowie z przewodnikiem panel sam pobiera jej zapis z ElevenLabs do danych lokalnych (RUNTIME, poza
+# repozytorium), żeby agent mógł porównać to, co padło na głos, z tym, co przewodnik zapisał. 7.12 przewodnik zgubił
+# trzy ustalenia, a zapis trzeba było pobierać ręcznie.
+CO_ILE_ZAPISY_S = 900                                          # co 15 minut
+_watek = None
+
+
+def katalog_rozmow():
+    return os.path.join(rdzen.RUNTIME, "przewodnik", "rozmowy")
+
+
+def _krotko(v, n=300):
+    v = re.sub(r"\s+", " ", str(v or "")).strip()
+    return v if len(v) <= n else v[:n - 1] + "…"
+
+
+def tekst_rozmowy(c, d):
+    """Markdown z jednej rozmowy: streszczenie usługi, wypowiedzi i wywołania narzędzi z parametrami."""
+    start = c.get("start_time_unix_secs") or 0
+    wiersze = ["# Rozmowa z przewodnikiem — %s" % datetime.datetime.fromtimestamp(start).strftime("%Y-%m-%d %H:%M"),
+               "", "Czas trwania: %d min %02d s. Zapis z ElevenLabs; prywatny — nie kopiować do repozytorium."
+               % divmod(int(c.get("call_duration_secs") or 0), 60), ""]
+    streszczenie = ((d.get("analysis") or {}).get("transcript_summary") or "").strip()
+    if streszczenie:
+        wiersze += ["**Streszczenie usługi:** " + streszczenie, ""]
+    for w in d.get("transcript") or []:
+        sek = int(w.get("time_in_call_secs") or 0)
+        kto = "Przewodnik" if w.get("role") == "agent" else "Człowiek"
+        tekst = (w.get("message") or "").strip()
+        if tekst:
+            wiersze.append("- `%02d:%02d` **%s:** %s" % (sek // 60, sek % 60, kto, tekst))
+        for n in w.get("tool_calls") or []:
+            wiersze.append("- `%02d:%02d` _narzędzie %s %s_" % (sek // 60, sek % 60, n.get("tool_name") or "?",
+                                                              _krotko(n.get("params_as_json"))))
+        for n in w.get("tool_results") or []:
+            wiersze.append("- `%02d:%02d` _wynik %s: %s_" % (sek // 60, sek % 60, n.get("tool_name") or "?",
+                                                           _krotko(n.get("result_value"), 200)))
+    return "\n".join(wiersze) + "\n"
+
+
+def zapisz_rozmowy(ile=30):
+    """Pobiera zakończone rozmowy, których jeszcze nie ma w folderze. Zwraca {"w_usludze", "nowe", "pliki", "folder"}."""
+    kat = katalog_rozmow()
+    os.makedirs(kat, exist_ok=True)
+    lista = wolaj("GET", "/v1/convai/conversations?agent_id=%s&page_size=%d"
+                  % (urllib.parse.quote(agent_id()), int(ile))).get("conversations") or []
+    nowe = []
+    for c in lista:
+        cid, start = str(c.get("conversation_id") or ""), c.get("start_time_unix_secs") or 0
+        if not re.fullmatch(r"[A-Za-z0-9_\-]{6,80}", cid) or c.get("status") != "done" or not c.get("message_count"):
+            continue
+        plik = os.path.join(kat, "%s-%s.md" % (datetime.datetime.fromtimestamp(start).strftime("%Y-%m-%d_%H%M"), cid))
+        if os.path.exists(plik):
+            continue
+        d = wolaj("GET", "/v1/convai/conversations/" + cid)
+        with io.open(plik, "w", encoding="utf-8", newline="\n") as f:
+            f.write(tekst_rozmowy(c, d if isinstance(d, dict) else {}))
+        nowe.append(os.path.basename(plik))
+    return {"w_usludze": len(lista), "nowe": nowe, "folder": kat,
+            "pliki": len([n for n in os.listdir(kat) if n.endswith(".md")])}
+
+
+def _petla_zapisow():
+    time.sleep(60)
+    while True:
+        try:
+            if klucz() and agent_id():
+                w = zapisz_rozmowy()
+                if w["nowe"]:
+                    rdzen.log("przewodnik: zapis %d nowych rozmów pobrany do danych lokalnych (do porównania z sejfem)"
+                              % len(w["nowe"]))
+        except Exception as e:                                  # noqa: BLE001 — sieć, limit usługi: pętla żyje dalej
+            rdzen.log("przewodnik: pobieranie zapisów rozmów się nie udało (%s)" % e.__class__.__name__)
+        time.sleep(CO_ILE_ZAPISY_S)
+
+
+def uruchom_w_tle():
+    global _watek
+    if _watek is None and os.environ.get("BC_PRZEWODNIK_ATRAPA") != "1" and os.environ.get("BC_PRZEWODNIK_ZAPISY") != "0":
+        _watek = threading.Thread(target=_petla_zapisow, name="przewodnik-zapisy", daemon=True)
+        _watek.start()
+
+
 def _t_stan(z):
     return stan()
 

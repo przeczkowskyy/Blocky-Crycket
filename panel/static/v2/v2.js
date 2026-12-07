@@ -35,6 +35,7 @@ const stan = { d: null, m: null, gra: "wszystkie", otwarty: null, sprawa: 0, lic
   rozmowa: null, pokoj: null, glos: "", glosy: null,
   przew: { dostepny: false, powod: "", agent: "", ty: "", wyciszony: false },
   medium: 0, mediumDla: null,                                    // który obraz albo film bieżącej sprawy jest na karcie
+  kolejnosc: null,                                               // w rozmowie z przewodnikiem: identyfikatory spraw w kolejności z jej początku
   nakladka: { raporty: {}, pytania: {}, decyzje: {} } };                       // w chmurze: sprawy już tam rozstrzygnięte, których panel jeszcze nie odebrał
 const $ = (id) => document.getElementById(id);
 const plansza = $("plansza"), widok = $("widok"), przewijak = $("przewijak"), szczegol = $("szczegol"), mapka = $("mapka");
@@ -100,7 +101,7 @@ async function wczytaj() {
     const n = await chmura("/api/chmura/nakladka").catch(() => null);
     if (n) {
       const nk = { raporty: {}, pytania: {}, decyzje: {} };
-      (n.wpisy || []).forEach((w) => { (w.typ === "decyzja" ? nk.raporty : w.typ === "odpowiedz" ? nk.pytania : nk.decyzje)[w.cel] = true; });
+      (n.wpisy || []).forEach((w) => { if (w.typ !== "ustalenie") (w.typ === "decyzja" ? nk.raporty : w.typ === "odpowiedz" ? nk.pytania : nk.decyzje)[w.cel] = true; });
       stan.nakladka = nk;
     }
   }
@@ -143,14 +144,17 @@ function zbuduj(d) {
   const pytania = (plan.pytania || []).filter((q) => q.otwarte && !q.nieaktualne && w(q) && !stan.nakladka.pytania[q.nr]);
   const wszystkieRaporty = ((d.raporty || {}).raporty || []).filter(w);
   const obrazRaportu = (r) => (r.zrzuty && r.zrzuty.length ? plik("/api/raporty/" + enc(r.id) + "/plik/" + enc(r.zrzuty[0])) : null);
-  let sprawy = wszystkieRaporty.filter((r) => r.status === "czeka" && !stan.nakladka.raporty[r.id]).map((r) => ({
+  // D-246 (7.12.2026): wdrożone = przyjęte. W Sesji są tylko raporty z pytaniem o przyszłość (rodzaj „pytanie”);
+  // raporty z wdrożeń i informacje zostają w historii raportów, ale nie czekają na akceptację.
+  let sprawy = wszystkieRaporty.filter((r) => r.status === "czeka" && r.rodzaj === "pytanie" && !stan.nakladka.raporty[r.id]).map((r) => ({
     typ: "raport", id: r.id, dzial: Date.now() - Date.parse(r.czas) > STARE_RAPORTY_MS ? "Starsze raporty" : "Raporty", tytul: r.tytul, pytanie: r.pytanie || "", opis: czysty(r.opis_md), czas: r.czas, autor: r.kto, obraz: obrazRaportu(r), osoba: "raporty",
     media: (r.filmy || []).map((n) => ({ film: true, adres: plik("/api/raporty/" + enc(r.id) + "/plik/" + enc(n)) }))
       .concat((r.zrzuty || []).map((n) => ({ film: false, adres: plik("/api/raporty/" + enc(r.id) + "/plik/" + enc(n)) }))),
   })).concat(pytania.map((q) => ({
     typ: "pytanie", id: "p" + q.nr, nr: q.nr, dzial: dzialPytania(q), tytul: bezImienia(q.tytul), opis: czysty(q.tresc_md), osoba: ktoOdpowiada(q.tytul), obraz: null,
   })));
-  // decyzje z jednym podpisem (D-043): w kolejce są te, które czekają na osobę patrzącą — od najnowszych, na samym końcu
+  // decyzje z jednym podpisem (D-043): w kolejce są te, które czekają na osobę patrzącą — od najnowszych, na samym końcu.
+  // Od 7.12.2026 (D-248) jeden podpis wystarcza: serwer nie zwraca `czeka_na`, więc ta część kolejki jest pusta.
   const jaKto = kanon((window.BC_CHMURA === true && ktoWChmurze()) || (d.ja || {}).kto);
   const czekajace = (plan.decyzje || []).filter((x) => x.czeka_na && x.zdecydowal && w(x) && !stan.nakladka.decyzje[x.id]);
   const numerD = (x) => parseInt(String(x.id).slice(2), 10) || 0;
@@ -167,6 +171,10 @@ function zbuduj(d) {
   const zaDec = nazwy.indexOf(DZIAL_DECYZJI);
   if (zaDec >= 0) nazwy.push(nazwy.splice(zaDec, 1)[0]);       // decyzje do potwierdzenia po wszystkim innym
   sprawy = nazwy.reduce((lista, n) => lista.concat(sprawy.filter((s) => s.dzial === n)), []);
+  if (stan.kolejnosc) {                                         // w trakcie rozmowy kolejka się nie przestawia (D-246): nowe sprawy na koniec
+    sprawy.forEach((s) => { if (stan.kolejnosc.indexOf(s.id) < 0) stan.kolejnosc.push(s.id); });
+    sprawy = sprawy.slice().sort((a, b) => stan.kolejnosc.indexOf(a.id) - stan.kolejnosc.indexOf(b.id));
+  }
   const dzialy = nazwy.map((n) => ({ n: n, k: KOLOR_DZIALU[n] || "var(--fiolet)", sprawy: sprawy.filter((s) => s.dzial === n) }));
   const licz = { karol: 0, pawel: 0, razem: 0, raporty: 0, decyzje: 0 };
   sprawy.forEach((s) => { licz[s.osoba] += 1; if (s.typ === "decyzja") licz.decyzje += 1; });
@@ -480,6 +488,20 @@ async function potwierdzDecyzje(akcja, powod, cel) {          // odpowiedź drug
     zapowiedz();
   } catch (err) {
     grzanka(err.status === 409 ? "Rejestr decyzji zmienił się w międzyczasie — odświeżam, spróbuj jeszcze raz." : err.message || "Nie udało się zapisać.", true);
+    if (err.status === 409) odswiez(true);
+  }
+}
+async function zapiszUstalenie(tytul, tresc) {                // ustalenie z rozmowy jako nowa decyzja ✅ z podpisem tej osoby (D-246, D-248)
+  if (BEZ_ZAPISU) return;
+  const gra = stan.gra !== "wszystkie" ? stan.gra : "";
+  try {
+    if (window.BC_CHMURA === true) await chmura("/api/sejf/decyzje/nowa", { tytul: tytul, tresc: tresc, gra: gra });
+    else await api("/api/sejf/decyzje/nowa", { metoda: "POST", cialo: { tytul: tytul, tresc: tresc, gra: gra || null, wersja: ((stan.d.plan || {}).wersje || {}).decyzje } });
+    grzanka("Ustalenie zapisane: " + skroc(tytul, 70));
+    await odswiez(true);
+    if (przewodnik.aktywny()) przewodnik.kontekst("Zapis wykonany: ustalenie „" + skroc(tytul, 80) + "” jest w Rejestrze decyzji. Wracamy do sprawy na ekranie.");
+  } catch (err) {
+    grzanka(err.status === 409 && (err.dane || {}).kod !== "juz_zapisane" ? "Rejestr decyzji zmienił się w międzyczasie — odświeżam, powiedz ustalenie jeszcze raz." : err.message || "Nie udało się zapisać ustalenia.", true);
     if (err.status === 409) odswiez(true);
   }
 }
@@ -801,7 +823,7 @@ function pokazMedium(i) {                                       // i: numer od 0
 function trescSprawy(i) {
   const m = stan.m, s = m.sprawy[i];
   if (!s) return "Kolejka spraw jest pusta.";
-  return JSON.stringify({ numer: i + 1, wszystkich: m.sprawy.length, rodzaj: s.typ === "raport" ? "raport do akceptacji" : s.typ === "decyzja" ? "decyzja z jednym podpisem, czeka na potwierdzenie osoby: " + ja() : "pytanie otwarte", dzial: s.dzial,
+  return JSON.stringify({ numer: i + 1, wszystkich: m.sprawy.length, rodzaj: s.typ === "raport" ? "raport z pytaniem o dalszą pracę" : s.typ === "decyzja" ? "decyzja z jednym podpisem, czeka na potwierdzenie osoby: " + ja() : "pytanie otwarte", dzial: s.dzial,
     tytul: s.tytul, pytanie: s.pytanie || "", opis: skroc(s.opis, 700), dla_kogo: NAZWA_OSOBY[s.osoba] || "", obrazow: (s.media || []).filter((x) => !x.film).length, filmow: (s.media || []).filter((x) => x.film).length, autor: s.autor || "" });
 }
 function trescPokoju(id) {
@@ -844,6 +866,7 @@ const NARZEDZIA = {
     const s = stan.m.sprawy[stan.sprawa], popraw = a.decyzja === "do_poprawy";
     if (BEZ_ZAPISU) return "To jest podgląd tylko do czytania. Decyzje zapisuje się w panelu na komputerze.";
     if (!s) return "Nie ma sprawy na ekranie.";
+    if (s.typ === "pytanie" && a.decyzja === "nieaktualna") return NARZEDZIA.zapisz_odpowiedz({ tekst: a.komentarz || "", nieaktualne: true });
     if (s.typ === "decyzja") {                                  // decyzja z jednym podpisem: odpowiada tylko osoba, na którą czeka
       const akcja = { zgoda: "zgoda", brak_zgody: "sprzeciw", do_rozmowy: "rozmowa", nieaktualna: "nieaktualna" }[a.decyzja];
       if (!akcja) return "Na ekranie jest decyzja do potwierdzenia. Dozwolone: zgoda, brak_zgody, do_rozmowy, nieaktualna.";
@@ -860,14 +883,25 @@ const NARZEDZIA = {
     return "Zaplanowane: " + (popraw ? "do poprawy" : "akceptacja") + ", raport „" + skroc(s.tytul, 80) + "”. Zapis za 6 sekund z podpisem: " + ja() + ". Powiedz to jednym zdaniem i przejdź dalej narzędziem nastepna_sprawa.";
   },
   zapisz_odpowiedz: (a) => {
-    const s = stan.m.sprawy[stan.sprawa], tekst = String(a.tekst || "").trim();
+    const s = stan.m.sprawy[stan.sprawa], nieakt = a.nieaktualne === true || a.nieaktualne === "true";
+    let tekst = String(a.tekst || "").trim();
     if (BEZ_ZAPISU) return "To jest podgląd tylko do czytania. Odpowiedzi zapisuje się w panelu na komputerze.";
     if (!s) return "Nie ma sprawy na ekranie.";
     if (s.typ !== "pytanie") return "Na ekranie jest raport, nie pytanie. Użyj zapisz_decyzje.";
+    if (nieakt && !/^nieaktualne/i.test(tekst)) tekst = "nieaktualne" + (tekst ? " — " + tekst : "");   // panel zamyka pytanie, którego odpowiedź zaczyna się tym słowem
     if (tekst.length < 2) return "Brakuje treści odpowiedzi.";
     if (stan.scena.obce) return "Druga osoba właśnie zapisuje tę sprawę.";
     zaplanuj("Odpowiedź: „" + skroc(tekst, 160) + "”", () => zapiszOdpowiedz(tekst, s));
     return "Zaplanowane: odpowiedź na pytanie „" + skroc(s.tytul, 80) + "”. Zapis za 6 sekund z podpisem: " + ja() + ". Powiedz to jednym zdaniem i przejdź dalej narzędziem nastepna_sprawa.";
+  },
+  zapisz_ustalenie: (a) => {
+    const tytul = String(a.tytul || "").trim(), tresc = String(a.tresc || "").trim();
+    if (BEZ_ZAPISU) return "To jest podgląd tylko do czytania. Ustalenia zapisuje się w panelu na komputerze.";
+    if (tytul.length < 3 || tytul.length > 120) return "Tytuł ustalenia: krótko, od 3 do 120 znaków.";
+    if (tresc.length < 3) return "Brakuje treści ustalenia.";
+    if (stan.scena.obce) return "Druga osoba właśnie coś zapisuje. Spróbuj za chwilę.";
+    zaplanuj("Ustalenie: „" + skroc(tytul, 90) + "”", () => zapiszUstalenie(tytul, skroc(tresc, 1500)));
+    return "Zaplanowane: nowa decyzja „" + skroc(tytul, 80) + "” w Rejestrze decyzji, obowiązuje od razu. Zapis za 6 sekund z podpisem: " + ja() + ". Powiedz to jednym zdaniem i wróć do sprawy na ekranie.";
   },
   pokaz_obraz: (a) => {
     const s = stan.m.sprawy[stan.sprawa], lista = (s && s.media) || [], n = parseInt(a.numer, 10) || 0;
@@ -923,6 +957,7 @@ async function przewodnikStart() {
   if (!stan.przew.dostepny) { otworz("sesja"); return; }
   if (stan.prowadzi) prowadz(false);                            // dawny tryb głosowy ustępuje przewodnikowi
   const m = stan.m, n = m.sprawy.length, imie = String(ja()).split(" ")[0];
+  stan.kolejnosc = m.sprawy.map((s) => s.id);                   // do końca rozmowy numery spraw się nie zmieniają
   if (n) {
     stan.sprawa = 0;
     if (stan.otwarty === "sesja") pokaz("sesja", true); else otworz("sesja");
@@ -944,6 +979,7 @@ async function przewodnikStart() {
       },
       naBlad: (k) => grzanka("Przewodnik: " + skroc(k, 160), true),
       naKoniec: (powod) => {
+        stan.kolejnosc = null;
         ustawGlos(stan.glos, true);
         wspolny.ustawProwadzenie(false);
         zepnijPokojZPrzewodnikiem();
@@ -954,6 +990,7 @@ async function przewodnikStart() {
     rysujDok();
     if (stan.otwarty === "sesja") pokaz("sesja", true);
   } catch (err) {
+    stan.kolejnosc = null;
     ustawGlos(stan.glos, true);
     grzanka(err.message || "Nie udało się zacząć rozmowy z przewodnikiem.", true);
     rysujDok();
@@ -1063,8 +1100,11 @@ async function odswiez(wymus) {
   if (!wymus && odcisk === stan.odcisk) return;
   stan.odcisk = odcisk;
   stan.d = d;
+  const naEkranie = stan.m && (stan.m.sprawy[stan.sprawa] || {}).id;
   stan.m = zbuduj(d);
-  if (stan.sprawa >= stan.m.sprawy.length) stan.sprawa = 0;
+  const tam = naEkranie ? stan.m.sprawy.findIndex((x) => x.id === naEkranie) : -1;   // ta sama sprawa, nie ten sam numer
+  if (tam >= 0) stan.sprawa = tam;
+  else if (stan.sprawa >= stan.m.sprawy.length) stan.sprawa = 0;
   rysujPasek(d);
   rysujPlansze();
   rysujTasme(stan.m);

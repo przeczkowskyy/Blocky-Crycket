@@ -167,6 +167,14 @@ async function zapisNieaktualnej(request, env, kto, ident) {
   if (!wobec) return json({ blad: "Brakuje stanu decyzji — odśwież stronę i spróbuj jeszcze raz." }, 400);
   return doSkrzynki(env, kto, "status", ident, { status: "nieaktualna", wobec: wobec });
 }
+/** Ustalenie powiedziane na głos w rozmowie z przewodnikiem (D-246): panel na komputerze zapisze je jako nową decyzję. */
+async function zapisUstalenia(request, env, kto) {
+  const d = await cialo(request), tytul = String((d && d.tytul) || "").trim(), tresc = String((d && d.tresc) || "").trim(), gra = String((d && d.gra) || "").trim();
+  if (!d || tytul.length < 3 || tytul.length > 120) return json({ blad: "Tytuł ustalenia musi mieć od 3 do 120 znaków." }, 400);
+  if (tresc.length < 3 || tresc.length > 1500) return json({ blad: "Treść ustalenia musi mieć od 3 do 1500 znaków." }, 400);
+  if (gra && !/^[a-z][a-z0-9-]{0,30}$/.test(gra)) return json({ blad: "Niepoprawna gra." }, 400);
+  return doSkrzynki(env, kto, "ustalenie", "", { tytul: tytul, tresc: tresc, gra: gra });
+}
 /** Wpisy, których panel na komputerze jeszcze nie odebrał — ekran pokazuje te sprawy jako załatwione. */
 async function nakladka(env) {
   const w = await env.DB.prepare("SELECT typ, cel, kto, czas FROM skrzynka WHERE odebrano = 0 ORDER BY czas LIMIT 500").all();
@@ -267,6 +275,7 @@ export default {
       if (m && metoda === "POST") return zapisDecyzji(request, env, kto, m[1]);
       m = /^\/api\/sejf\/pytania\/(\d{1,4})\/odpowiedz$/.exec(sciezka);
       if (m && metoda === "POST") return zapisOdpowiedzi(request, env, kto, m[1]);
+      if (sciezka === "/api/sejf/decyzje/nowa" && metoda === "POST") return zapisUstalenia(request, env, kto);
       m = /^\/api\/sejf\/decyzje\/(D-\d{1,4})\/(potwierdzenie|status)$/.exec(sciezka);
       if (m && metoda === "POST") return m[2] === "status" ? zapisNieaktualnej(request, env, kto, m[1]) : zapisPotwierdzenia(request, env, kto, m[1]);
       if (metoda !== "GET" && metoda !== "HEAD") return json({ blad: "Tej zmiany nie da się zrobić w chmurze — zrób ją w panelu na komputerze." }, 405);

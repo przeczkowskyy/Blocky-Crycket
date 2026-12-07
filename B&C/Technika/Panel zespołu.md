@@ -142,6 +142,13 @@ Zakładka **Sesja** (dodana 13.11.2026 na prośbę Karola, czeka na zgodę jak c
 - **Prywatność**: pełny zapis bieżącej rozmowy i notatki zostają tylko na komputerze z panelem (nie w repozytorium); widzą je osoby w pokoju. Dawne sesje widzi i pobiera tylko osoba przy komputerze. Gdy głos nie połączy się bezpośrednio, można rozmawiać przez Discord — nagrywanie i transkrypcja działają dalej.
 - Kroki dla dwóch osób: `panel/INSTALACJA.md` (część „Sesja”), szczegóły techniczne: `panel/README.md`.
 
+### Pokój Sesja i przewodnik od 7.12.2026 (D-246)
+- **Kolejka pyta o przyszłość:** w Sesji są otwarte pytania i raporty `rodzaj: pytanie`. Raporty z wdrożeń (`wdrozenie`, `informacja`) liczą się jako przyjęte i nie wchodzą do kolejki — zostają w historii raportów. Decyzji do potwierdzenia nie ma (D-248), więc Karol i Paweł widzą tę samą kolejkę.
+- **Kolejka nie przestawia się w rozmowie:** od startu rozmowy z przewodnikiem numery spraw są stałe, nowe sprawy dochodzą na koniec, a odświeżenie trzyma na ekranie tę samą sprawę (7.12 nowy raport przesunął kolejkę i odpowiedź trafiła do złej sprawy).
+- **Ustalenia spoza kolejki:** narzędzie przewodnika `zapisz_ustalenie` (tytuł, treść) dopisuje na końcu [[Rejestr decyzji]] nową decyzję ✅ z podpisem osoby przy tym ekranie i źródłem „ustalone na głos w rozmowie z przewodnikiem” (trasa `POST /api/sejf/decyzje/nowa`; w chmurze przez skrzynkę, wpis `ustalenie`). Po rozmowie agent porównuje wpis z zapisem rozmowy i dopisuje szczegóły.
+- **Pytanie nieaktualne głosem:** `zapisz_odpowiedz` z `nieaktualne: true` zapisuje odpowiedź zaczynającą się od „nieaktualne” — pytanie znika z kolejki.
+- **Zapis rozmowy sam:** panel co 15 minut pobiera z ElevenLabs zakończone rozmowy z przewodnikiem do danych lokalnych (`przewodnik/rozmowy` w folderze danych panelu, poza repozytorium; z wywołaniami narzędzi). Od razu: `python panel/narzedzia/przewodnik.py rozmowy`.
+
 ## Wytwórnia: gry i pomysły (od 20.11.2026, D-115)
 Zakładka **Wytwórnia** (na telefonie w „Więcej”) czyta folder [[00 Wytwórnia pomysłów]]:
 - **Portfel gier** — gry na etapie prototyp / test / publiczna z liczbami D1, D7, sesja, gracze naraz (pola `d1`, `d7`, `sesja_min`, `ccu` w notatce gry; puste = „brak danych”) i przyciskiem **Pulpit gry**: notatka, liczby, link do gry na Roblox (pole `miejsce`) oraz raporty, zadania i decyzje tej gry. Dopasowanie: raport, którego tytuł zaczyna się od nazwy gry; zadanie albo decyzja, która wspomina nazwę gry (pole `gra`, nazwa notatki albo `aliases`). Na Pulpicie jest też karta „Gry”.
