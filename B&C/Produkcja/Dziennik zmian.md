@@ -13,6 +13,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Dopisek — druga runda:** na uwagi Pawła mniejsze menu kołowe, ikonka statystyki po liczbie i dwie wersje karty do porównania (A z rubrykami i zaklęciem w dolnej pigułce, B bez rubryk z zaklęciem pod statystykami); trzy obrazy dodane do raportu, bez nowej generacji.
 - **Dopisek — wybór Pawła:** karta w wersji B („opcja B mega lepsza”); ikonki statystyk zmniejszone i wyrównane do wielkości cyfr, obraz 10 w raporcie.
 - **Dopisek — duże liczby na karcie:** na pytanie Pawła porównanie pełnego zapisu (12,450) i skrótu z K (12.4K); pełny zapis nachodzi na długą nazwę, w skrócie kropka ginie w obrysie, więc dorobiony wariant z wyraźną kropką (propozycja 💡 w [[Okno ekwipunku]]); obrazy 11–13 w raporcie, dopisek w pytaniu 189.
+- **Dopisek — bez rubryki poziomu, przedział obrażeń:** na uwagi Pawła z karty B zdjęta dolna rubryka wymaganego poziomu (karta niższa), a obrażenia broni pokazane jako przedział „38-46” (D-196); obrazy 14–15 w raporcie, dopiski w [[Okno ekwipunku]] i w pytaniu 189. Do gry nic nie trafiło.
 - **Notatki i pliki:** [[Okno ekwipunku]] (sekcja „Karta podpowiedzi i menu kołowe”, z promptem), [[Pytania otwarte]] (189), [[Zadania]], `panel/dane/raporty/r-20261207-230349-f49a*`.
 
 ## 2026-12-07 noc · Claude Code u Karola (próby Play odświeżone; napis łupu u kowala)
