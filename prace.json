@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-07T19:37:03+01:00",
+ "aktualizacja": "2026-12-07T20:24:20+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -42,10 +42,10 @@
    "id": "ulepszanie-oceny",
    "tytul": "Ulepszanie: oceny statystyk F-SSS na kole (D-245)",
    "stan": "w_toku",
-   "etap": "logika gotowa lokalnie; okno czeka na akceptacje wzoru liter",
+   "etap": "kolo v2 gotowe (pokaz); okno ulepszania do przepisania",
    "start": "2026-12-07T19:25:52+01:00",
-   "koniec_szacowany": "2026-12-07T22:37:03+01:00",
-   "aktualizacja": "2026-12-07T19:37:03+01:00",
+   "koniec_szacowany": "2026-12-07T21:54:20+01:00",
+   "aktualizacja": "2026-12-07T20:24:20+01:00",
    "obszary": [
     "swiat/kuznia/**",
     "src/client/OknoUlepszania.luau",
