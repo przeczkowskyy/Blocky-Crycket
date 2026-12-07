@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-07T20:53:04+01:00",
+ "aktualizacja": "2026-12-07T21:03:44+01:00",
  "prace": [
   {
    "id": "odswiezenie-prob",
    "tytul": "Odswiezenie prob Play",
    "stan": "w_toku",
-   "etap": "proba dymna",
+   "etap": "proba bagna",
    "start": "2026-12-07T20:42:49+01:00",
    "koniec_szacowany": "2026-12-08T04:00:00+01:00",
-   "aktualizacja": "2026-12-07T20:44:26+01:00",
+   "aktualizacja": "2026-12-07T21:03:44+01:00",
    "obszary": [
     "swiat/przejscie_gry",
     "swiat/*_pas_gra/testy",
