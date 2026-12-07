@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-07 wieczór · Claude Code u Pawła (9 broni Lasu i bęben enchantera wdrożone do Studio)
+- **Polecenie Pawła** (7.12): „teraz studio nie jest w play” — wdrożenie czekało od 6.12 na tryb Edit.
+- **9 broni Lasu gładkich z ikon (D-243)** wgrane jako nowe wersje i wstawione do `ReplicatedStorage/BronieKlas` pod tymi samymi id: Łuk z Wieszaka, Łuk Tropiciela, Nóż do Masła, Sztylet z Szyszki (Zwiadowca) oraz miecze podwórkowy, targowy, kuchenny, mleczarza i giermka (Wojownik). Moderacja: 9 z 9 Approved, prawo Use dla gry 9 z 9, wstawienie 9 z 9 OK (rozmiary zgodne z GLB, tekstury, zaczepy chwytu, cięciwy obu łuków z Beamami). Poprzednie numery zasobów zostały w historii w `swiat/postacie/bronie_klas_zasoby.json`.
+- **Bęben enchantera:** poprawka z 6.12 (kafel na bębnie w tej samej rzadkości co wynik i animacja) wdrożona do Studio (`OknoEnchanteraClient`).
+- **Nie sprawdzone:** nic z tego nie było oglądane w Play — sprawdzenie zostaje Pawłowi (zadanie w [[Zadania]]: przycisk ADM → przymierzalnia, losowanie u enchantera).
+- **Kuźnia nie ruszona:** nowe dane i zamiana dawnych egzemplarzy (pytanie 184) nadal nie są wdrożone. Pod pytaniem jest odpowiedź (a) wpisana przez agenta Karola na podstawie zdania „Akceptuję wszystkie commity i decyzje Pawła”; zamiana zmienia zapisy graczy bez możliwości cofnięcia, więc agent czeka na wyraźne „tak” Pawła.
+- **Notatki i pliki:** [[Zadania]], `swiat/postacie/bronie_klas_zasoby.json`, raport w panelu.
+
 ## 2026-12-06 wieczór · Claude Code u Karola (Karol przyjmuje prace i decyzje Pawła)
 - **Polecenie Karola** (czat z agentem, 6.12 ok. 19:15): „Akceptuję wszystkie commity i decyzje Pawła”.
 - **Drugi podpis Karola** (`potwierdził: Karol 2026-12-06`): D-240 (Kamień na Kijku na start Wojownika), D-243 (stare bronie Lasu przebudowane na gładkie z ikon) — obie obowiązują.

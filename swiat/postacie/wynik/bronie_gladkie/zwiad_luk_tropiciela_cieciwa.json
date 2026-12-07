@@ -1,0 +1,21 @@
+{
+ "gora": [
+  0.0,
+  0.9,
+  -0.28
+ ],
+ "dol": [
+  0.0,
+  -0.9,
+  -0.28
+ ],
+ "srodek": [
+  0.0,
+  0.0,
+  -0.28
+ ],
+ "promien": 0.014,
+ "kolor": "EFE6D2",
+ "swieci": false,
+ "zrodlo": "swiat/postacie/bronie_gladkie.py (cieciwa_osobno): część „cieciwa” opisu, poza siatką GLB"
+}

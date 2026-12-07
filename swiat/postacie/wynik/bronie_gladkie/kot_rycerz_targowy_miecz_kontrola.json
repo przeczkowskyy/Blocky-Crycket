@@ -1,0 +1,34 @@
+{
+ "chod": {
+  "odstep": 0.022,
+  "bryla": "Was P0 (Head)",
+  "klatka": 16,
+  "ziemia": 0.739,
+  "klatka_ziemi": 7,
+  "czysto": true
+ },
+ "idle_miecz": {
+  "odstep": 0.214,
+  "bryla": "Futro tulow (UpperTorso)",
+  "klatka": 0,
+  "ziemia": 0.358,
+  "klatka_ziemi": 0,
+  "czysto": true
+ },
+ "atak_topor": {
+  "odstep": -0.008,
+  "bryla": "Was P0 (Head)",
+  "klatka": 2,
+  "ziemia": 0.26,
+  "klatka_ziemi": 18,
+  "czysto": true
+ },
+ "ciecie": {
+  "odstep": 0.007,
+  "bryla": "Was P0 (Head)",
+  "klatka": 2,
+  "ziemia": 0.778,
+  "klatka_ziemi": 0,
+  "czysto": true
+ }
+}

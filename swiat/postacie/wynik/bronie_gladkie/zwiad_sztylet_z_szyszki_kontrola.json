@@ -1,0 +1,26 @@
+{
+ "idle": {
+  "odstep": 0.192,
+  "bryla": "Futro biodra (LowerTorso)",
+  "klatka": 0,
+  "ziemia": 0.446,
+  "klatka_ziemi": 0,
+  "czysto": true
+ },
+ "chod": {
+  "odstep": 0.139,
+  "bryla": "Futro biodra (LowerTorso)",
+  "klatka": 15,
+  "ziemia": 0.418,
+  "klatka_ziemi": 7,
+  "czysto": true
+ },
+ "atak": {
+  "odstep": 0.08,
+  "bryla": "Was P0 (Head)",
+  "klatka": 7,
+  "ziemia": 0.446,
+  "klatka_ziemi": 20,
+  "czysto": true
+ }
+}

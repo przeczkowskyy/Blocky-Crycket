@@ -1,0 +1,19 @@
+{
+ "id": "r-20261207-184626-8d7b",
+ "tytul": "Bronie Lasu Zwiadowcy i Wojownika gladkie (D-243) + beben enchantera",
+ "opis_md": "**9 broni Lasu Zwiadowcy i Wojownika — nowe, gładkie modele z ikon (D-243) są w Studio.**\n\n- Zwiadowca: Łuk z Wieszaka, Łuk Tropiciela, Nóż do Masła, Sztylet z Szyszki.\n- Wojownik: miecze podwórkowy (sztacheta), targowy (tasak), kuchenny (pogrzebacz), mleczarza (kordelas) i giermka.\n- Te same id co dotąd, więc przedmioty w zapisach graczy dostają nowy wygląd bez żadnej zamiany.\n- Chwyt sprawdzony klatka po klatce w klipach klasy (spoczynek, chód, atak); przy trzech mieczach wąs kota muska ostrze w granicy przyjętej tolerancji, jak w dotychczasowych broniach.\n- Wgranie: 9 z 9 Approved; wstawienie do `BronieKlas`: 9 z 9 OK, oba łuki mają cięciwę.\n\n**Razem z tym:** bęben enchantera pokazuje teraz kafel w tej samej rzadkości co wynik i animacja (wcześniej potrafił stanąć na Common i zagrać animację Epic).\n\n**Nie sprawdzone:** nic z tego nie było oglądane w Play. Do obejrzenia: przycisk ADM → przymierzalnia (bronie) i losowanie u enchantera.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-07T18:46:26+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/BronieKlas",
+   "etykieta": "Bronie Lasu"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

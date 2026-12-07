@@ -1,0 +1,26 @@
+{
+ "idle_luk": {
+  "odstep": 0.078,
+  "bryla": "Futro biodra (LowerTorso)",
+  "klatka": 0,
+  "ziemia": 0.54,
+  "klatka_ziemi": 30,
+  "czysto": true
+ },
+ "chod_luk": {
+  "odstep": 0.07,
+  "bryla": "Futro biodra (LowerTorso)",
+  "klatka": 19,
+  "ziemia": 0.55,
+  "klatka_ziemi": 7,
+  "czysto": true
+ },
+ "atak_luk": {
+  "odstep": 0.042,
+  "bryla": "Futro biodra (LowerTorso)",
+  "klatka": 29,
+  "ziemia": 0.552,
+  "klatka_ziemi": 28,
+  "czysto": true
+ }
+}

@@ -338,9 +338,9 @@
   },
   "zwiad_luk_z_wieszaka": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_luk_z_wieszaka.glb",
-    "sha256": "e91ba96f602768055929ffa715fe51b01ec306c8c95870333c183ab07839557b",
-    "czas": "2026-12-03 15:00",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiad_luk_z_wieszaka.glb",
+    "sha256": "1b444e66abc59d00a40398aee1659362a3e4ddb74253332ff506e0c0c079ec2c",
+    "czas": "2026-12-07 18:43",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -365,10 +365,34 @@
             0
           ]
         }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_luk_z_wieszaka.glb",
+        "sha256": "e91ba96f602768055929ffa715fe51b01ec306c8c95870333c183ab07839557b",
+        "czas": "2026-12-03 15:00",
+        "operacja": "0b30bb8c-6410-49fd-9a71-aa038dc94811",
+        "asset": "106974450608232",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/zwiad_luk_z_wieszaka",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            0.0,
+            0.071
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
       }
     ],
-    "operacja": "0b30bb8c-6410-49fd-9a71-aa038dc94811",
-    "asset": "106974450608232",
+    "operacja": "45592bf9-6de7-4a2e-b7aa-e49e85a17b3e",
+    "asset": "79978179577916",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/zwiad_luk_z_wieszaka",
@@ -377,7 +401,7 @@
       "pos": [
         0.0,
         0.0,
-        0.071
+        0.0
       ],
       "rot": [
         0,
@@ -388,19 +412,45 @@
   },
   "zwiad_noz_do_masla": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_noz_do_masla.glb",
-    "sha256": "b1a3aaca49d2e04bbac330bcca8cd52d2417c53912fef159e3bff785d16a3ace",
-    "czas": "2026-11-27 21:09",
-    "operacja": "3954b6fc-6489-447b-b9e5-a5f1b3988851",
-    "asset": "74528201886264",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiad_noz_do_masla.glb",
+    "sha256": "58acbb105029aba5b3a2a979c3872d447495beb20395941f58f92b1ce51f5b7b",
+    "czas": "2026-12-07 18:43",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_noz_do_masla.glb",
+        "sha256": "b1a3aaca49d2e04bbac330bcca8cd52d2417c53912fef159e3bff785d16a3ace",
+        "czas": "2026-11-27 21:09",
+        "operacja": "3954b6fc-6489-447b-b9e5-a5f1b3988851",
+        "asset": "74528201886264",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/zwiad_noz_do_masla",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.0115,
+            -0.48,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "2c024efd-3434-45d9-b6c2-84dbb6033975",
+    "asset": "82404331680209",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/zwiad_noz_do_masla",
     "zaczep": {
       "nazwa": "RightGripAttachment",
       "pos": [
-        0.0115,
-        -0.48,
+        -0.015,
+        -0.5,
         0.0
       ],
       "rot": [
@@ -412,20 +462,46 @@
   },
   "zwiad_sztylet_z_szyszki": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_sztylet_z_szyszki.glb",
-    "sha256": "4a05369a1d0f5496a355f5b7874c25d10d9241ab573060a598c34a881dc34570",
-    "czas": "2026-11-27 21:09",
-    "operacja": "b572bafa-8d03-4fed-b2a4-dd50fb6e7216",
-    "asset": "135459604354016",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiad_sztylet_z_szyszki.glb",
+    "sha256": "e45aa5d08aa62ea83d1f5a7f640b0584a3d0a6526137c76e7af54874c945091d",
+    "czas": "2026-12-07 18:44",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_sztylet_z_szyszki.glb",
+        "sha256": "4a05369a1d0f5496a355f5b7874c25d10d9241ab573060a598c34a881dc34570",
+        "czas": "2026-11-27 21:09",
+        "operacja": "b572bafa-8d03-4fed-b2a4-dd50fb6e7216",
+        "asset": "135459604354016",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/zwiad_sztylet_z_szyszki",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.0005,
+            -0.165,
+            0.0015
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "964af193-fa0f-4fd2-baf9-10766e0c265a",
+    "asset": "126941745862668",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/zwiad_sztylet_z_szyszki",
     "zaczep": {
       "nazwa": "RightGripAttachment",
       "pos": [
-        0.0005,
-        -0.165,
-        0.0015
+        0.0,
+        -0.155,
+        0.0
       ],
       "rot": [
         0,
@@ -436,9 +512,9 @@
   },
   "zwiad_luk_tropiciela": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_luk_tropiciela.glb",
-    "sha256": "281ad412632e00b4e855ea097de55c5e287ee14ec3d9e437dc4985074381492b",
-    "czas": "2026-12-03 15:00",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiad_luk_tropiciela.glb",
+    "sha256": "605c84f5b4e47ef420f6bea93e4b61231a14a2b8a6de38f956814db084d4a982",
+    "czas": "2026-12-07 18:44",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -463,19 +539,43 @@
             0
           ]
         }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_klas/przedmioty/zwiad_luk_tropiciela.glb",
+        "sha256": "281ad412632e00b4e855ea097de55c5e287ee14ec3d9e437dc4985074381492b",
+        "czas": "2026-12-03 15:00",
+        "operacja": "01a135f7-09b9-4d09-b7fa-1cac2c60d4eb",
+        "asset": "107886180301008",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/zwiad_luk_tropiciela",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.048,
+            0.0,
+            -0.098
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
       }
     ],
-    "operacja": "01a135f7-09b9-4d09-b7fa-1cac2c60d4eb",
-    "asset": "107886180301008",
+    "operacja": "99871983-a4ce-4e0a-9716-3c6dad4962f2",
+    "asset": "91097650014070",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/zwiad_luk_tropiciela",
     "zaczep": {
       "nazwa": "LeftGripAttachment",
       "pos": [
-        0.048,
         0.0,
-        -0.098
+        -0.0005,
+        -0.1115
       ],
       "rot": [
         0,
@@ -487,17 +587,43 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 1
+      "Y180": 6
     },
-    "sprawdzono": "2026-12-06 14:48"
+    "sprawdzono": "2026-12-07 18:45"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/pula_wojownika_podworkowy/przedmioty/kot_rycerz_podworkowy_miecz.glb",
-    "sha256": "467b56f7e9772569d80ecb263bd356dfedf45d72f51583d8a591c7d1054bcd14",
-    "czas": "2026-12-02 20:33",
-    "operacja": "93d053c8-2833-4840-8104-91382aa0a0e7",
-    "asset": "105000644826742",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/kot_rycerz_podworkowy_miecz.glb",
+    "sha256": "b29c336eb6d9707d0ae1f2bc5e1227655caaeda6b7c80f12cc300f7853601465",
+    "czas": "2026-12-07 18:44",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/pula_wojownika_podworkowy/przedmioty/kot_rycerz_podworkowy_miecz.glb",
+        "sha256": "467b56f7e9772569d80ecb263bd356dfedf45d72f51583d8a591c7d1054bcd14",
+        "czas": "2026-12-02 20:33",
+        "operacja": "93d053c8-2833-4840-8104-91382aa0a0e7",
+        "asset": "105000644826742",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/kot_rycerz_podworkowy_miecz",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.0,
+            -0.745,
+            0.097
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "50cd80c3-a058-4ef9-8e88-33aac71d7429",
+    "asset": "121160926312442",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/kot_rycerz_podworkowy_miecz",
@@ -505,8 +631,8 @@
       "nazwa": "RightGripAttachment",
       "pos": [
         0.0,
-        -0.745,
-        0.097
+        -0.6945,
+        0.0
       ],
       "rot": [
         0,
@@ -517,20 +643,46 @@
   },
   "kot_rycerz_targowy_miecz": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/pula_wojownika_targowy/przedmioty/kot_rycerz_targowy_miecz.glb",
-    "sha256": "e3b0d9ade441c32591353e9e3f70f41254a44514e5c41743a22b639065ee51ef",
-    "czas": "2026-12-02 20:33",
-    "operacja": "4bfa468a-705f-4f9f-aea7-8878804a4806",
-    "asset": "139019408459119",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/kot_rycerz_targowy_miecz.glb",
+    "sha256": "43a97f4421a06be2f0b9bdf3a5116af2c96170b33be38f3929743aedfbc6b5cf",
+    "czas": "2026-12-07 18:44",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/pula_wojownika_targowy/przedmioty/kot_rycerz_targowy_miecz.glb",
+        "sha256": "e3b0d9ade441c32591353e9e3f70f41254a44514e5c41743a22b639065ee51ef",
+        "czas": "2026-12-02 20:33",
+        "operacja": "4bfa468a-705f-4f9f-aea7-8878804a4806",
+        "asset": "139019408459119",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/kot_rycerz_targowy_miecz",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            -0.259,
+            -0.5,
+            0.005
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "53c3a47b-6f1e-4c1d-960d-66fb3f35ee0c",
+    "asset": "79511748636591",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/kot_rycerz_targowy_miecz",
     "zaczep": {
       "nazwa": "RightGripAttachment",
       "pos": [
-        -0.259,
-        -0.5,
-        0.005
+        -0.241,
+        -0.39,
+        0.0
       ],
       "rot": [
         0,
@@ -541,19 +693,45 @@
   },
   "kot_rycerz_kuchenny_miecz": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/pula_wojownika_kuchenny/przedmioty/kot_rycerz_kuchenny_miecz.glb",
-    "sha256": "aea3aaf9ca6c4222d3d12d6cdfaeecbf702151ad5700c117b86027fdaa112169",
-    "czas": "2026-12-02 20:34",
-    "operacja": "ec4bc31d-50cf-4e91-8452-8ed38beac91b",
-    "asset": "105552758197029",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/kot_rycerz_kuchenny_miecz.glb",
+    "sha256": "2390db25985b4f94234f07ffeef64ea07a70a3e97db828ee3d4fcc159d68b665",
+    "czas": "2026-12-07 18:44",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/pula_wojownika_kuchenny/przedmioty/kot_rycerz_kuchenny_miecz.glb",
+        "sha256": "aea3aaf9ca6c4222d3d12d6cdfaeecbf702151ad5700c117b86027fdaa112169",
+        "czas": "2026-12-02 20:34",
+        "operacja": "ec4bc31d-50cf-4e91-8452-8ed38beac91b",
+        "asset": "105552758197029",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/kot_rycerz_kuchenny_miecz",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            -0.016,
+            -0.84,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "8eeefeba-f358-43fc-99e6-ac7cc5c96cef",
+    "asset": "82747988521564",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/kot_rycerz_kuchenny_miecz",
     "zaczep": {
       "nazwa": "RightGripAttachment",
       "pos": [
-        -0.016,
-        -0.84,
+        0.0,
+        -0.7675,
         0.0
       ],
       "rot": [
@@ -565,19 +743,45 @@
   },
   "kot_rycerz_mleczarz_miecz": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/pula_wojownika_mleczarz/przedmioty/kot_rycerz_mleczarz_miecz.glb",
-    "sha256": "4361f562b18cd709841a3cabba1dce5434e67ca2362ec2ba6eb92e96c2d32ecd",
-    "czas": "2026-12-02 20:34",
-    "operacja": "60bad561-28d7-42ef-8102-7d398f3cc479",
-    "asset": "139706681911770",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/kot_rycerz_mleczarz_miecz.glb",
+    "sha256": "2ff32d1884ecaf0a15d8affa98804b915f174934f4b24bd8fb473a6aa5faac3a",
+    "czas": "2026-12-07 18:44",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/pula_wojownika_mleczarz/przedmioty/kot_rycerz_mleczarz_miecz.glb",
+        "sha256": "4361f562b18cd709841a3cabba1dce5434e67ca2362ec2ba6eb92e96c2d32ecd",
+        "czas": "2026-12-02 20:34",
+        "operacja": "60bad561-28d7-42ef-8102-7d398f3cc479",
+        "asset": "139706681911770",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/kot_rycerz_mleczarz_miecz",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            -0.2335,
+            -0.72,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "19b5572a-2c2a-4ad9-92b1-984a8a4a5468",
+    "asset": "78979045353071",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/kot_rycerz_mleczarz_miecz",
     "zaczep": {
       "nazwa": "RightGripAttachment",
       "pos": [
-        -0.2335,
-        -0.72,
+        -0.0515,
+        -0.639,
         0.0
       ],
       "rot": [
@@ -589,11 +793,37 @@
   },
   "kot_rycerz_giermek_miecz": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/pula_wojownika_giermek/przedmioty/kot_rycerz_giermek_miecz.glb",
-    "sha256": "a8a362d5274c20dd17f3bdee4c0e0a9fcefe1d595b4dabb4b4014ced6807217a",
-    "czas": "2026-12-02 20:34",
-    "operacja": "054ad7fb-78a4-497c-aaa0-c9db1e46c23c",
-    "asset": "129882737484695",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/kot_rycerz_giermek_miecz.glb",
+    "sha256": "7d31472d937172193fc5e6bcf926e2b7a9e0ebc7bf2996da8b9f630ee92e5e0d",
+    "czas": "2026-12-07 18:44",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/pula_wojownika_giermek/przedmioty/kot_rycerz_giermek_miecz.glb",
+        "sha256": "a8a362d5274c20dd17f3bdee4c0e0a9fcefe1d595b4dabb4b4014ced6807217a",
+        "czas": "2026-12-02 20:34",
+        "operacja": "054ad7fb-78a4-497c-aaa0-c9db1e46c23c",
+        "asset": "129882737484695",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/kot_rycerz_giermek_miecz",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            0.0,
+            -0.71,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "b02f1fba-5a8c-46ec-abf8-1493f4d20025",
+    "asset": "98486451448204",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/kot_rycerz_giermek_miecz",
@@ -601,7 +831,7 @@
       "nazwa": "RightGripAttachment",
       "pos": [
         0.0,
-        -0.71,
+        -0.6775,
         0.0
       ],
       "rot": [

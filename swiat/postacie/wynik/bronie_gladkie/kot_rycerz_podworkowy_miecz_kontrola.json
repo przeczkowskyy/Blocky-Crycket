@@ -1,0 +1,50 @@
+{
+ "chod": {
+  "odstep": 0.003,
+  "bryla": "Was P1 (Head)",
+  "klatka": 15,
+  "ziemia": 0.67,
+  "klatka_ziemi": 7,
+  "czysto": true
+ },
+ "trafienie": {
+  "odstep": 0.045,
+  "bryla": "Was P1 (Head)",
+  "klatka": 1,
+  "ziemia": 0.705,
+  "klatka_ziemi": 11,
+  "czysto": true
+ },
+ "idle_miecz": {
+  "odstep": 0.064,
+  "bryla": "Futro tulow (UpperTorso)",
+  "klatka": 0,
+  "ziemia": 0.532,
+  "klatka_ziemi": 0,
+  "czysto": true
+ },
+ "atak": {
+  "odstep": 0.021,
+  "bryla": "Kepka mala (Head)",
+  "klatka": 2,
+  "ziemia": 0.215,
+  "klatka_ziemi": 14,
+  "czysto": true
+ },
+ "ciecie": {
+  "odstep": 0.004,
+  "bryla": "Was P0 (Head)",
+  "klatka": 2,
+  "ziemia": 0.706,
+  "klatka_ziemi": 0,
+  "czysto": true
+ },
+ "blok": {
+  "odstep": 0.007,
+  "bryla": "Glowa (Head)",
+  "klatka": 2,
+  "ziemia": 0.706,
+  "klatka_ziemi": 0,
+  "czysto": true
+ }
+}
