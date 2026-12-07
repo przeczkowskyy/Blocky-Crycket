@@ -63,8 +63,8 @@ także **OffHand**.
 | Belt | LowerTorso | LowerTorso | nakładka |
 | Weapon | `RightGripAttachment` | `KosturAttachment` (kość `StaffPivot`), korekta chwytu `obrot=(−90,0,0)`, `pos=(−0,08,0,0)` | zaczep |
 | OffHand | `LeftGripAttachment`: tarcza (tylko Wojownik, D-062), łuk Zwiadowcy z kołczanem na plecach (druga siatka na UpperTorso) | — | zaczep (+ nakładka) |
-| Amulet | widoczny: medalion na piersi, środek `z = d/2 + 0,16` (przed najdalej wysuniętą bryłą kanonu: węzeł chusty +0,14), `y = góra tułowia − 0,35` | jak u człowieka, na wierzchu szaty | wierzchnia |
-| Trinket | widoczny: wisior przy lewym biodrze (LowerTorso, `x = +w/2 − 0,25`, `z = d/2 + 0,12`) | to samo | wierzchnia |
+| Amulet | **bez modelu (D-250, Karol 7.12.2026)** — tylko ikona i statystyki; dawniej: medalion na piersi, środek `z = d/2 + 0,16` (przed najdalej wysuniętą bryłą kanonu: węzeł chusty +0,14), `y = góra tułowia − 0,35` | jak u człowieka, na wierzchu szaty | wierzchnia |
+| Trinket | **bez modelu (D-250)** — tylko ikona; dawniej: wisior przy lewym biodrze (LowerTorso, `x = +w/2 − 0,25`, `z = d/2 + 0,12`) | to samo | wierzchnia |
 | Ring | **niewidoczny na modelu** (pierścień < 0,15 studa na klocku dłoni nie czyta się); tylko ikona | — | — |
 
 **Peleryna i kołczan:** gra nie ma slotu „plecy”. Peleryna należy do przedmiotu, z którym się ją nosi (u Zwiadowcy
@@ -81,7 +81,7 @@ modeli), ale wymaga nowego slotu w oknie ekwipunku i w grafice. **Wybór do decy
 | 0 ciało | klocek + bielizna/futro | klocek, detale do +0,03 | znika, gdy na tej kości jest powłoka |
 | 1 powłoka (`zakrywa=True`) | zbroja, rękaw, nogawica, rękawica, but | od −0,06 (dzisiejsze cieńsze bryły Zwiadowcy) do +0,02 | **na jednej kości najwyżej jedna powłoka**; właściciel kości jest stały (tabela niżej) |
 | 2 nakładka | hełm, pas, naramiennik, nałokcica, tabard, poły | ≥ +0,03, cel 0,03–0,05 dla nowych rzeczy | żadna zewnętrzna ściana nie może leżeć w odległości < 0,02 od ściany klocka (migotanie) |
-| 3 wierzchnia | peleryna, kołczan, amulet, talizman | ≥ +0,10 | na wierzchu każdego kanonicznego stroju tej kości |
+| 3 wierzchnia | peleryna, kołczan (amulet i talizman bez modeli — D-250) | ≥ +0,10 | na wierzchu każdego kanonicznego stroju tej kości |
 
 **Właściciel powłoki na kości:** człowiek: UpperTorso, UpperArm, LowerArm → Chest; LowerTorso, UpperLeg → Chest
 (spodnie); Hand → Gloves; LowerLeg, Foot → Boots; Head → nikt. Kot: UpperTorso, UpperArm, LowerArm, LowerTorso →
@@ -324,8 +324,8 @@ części).
    `Legs` (nowy slot w oknie ekwipunku i w grafice)?
 2. **Druga ręka i plecy Zwiadowcy:** łuk z kołczanem w slocie drugiej ręki obok sztyletu w Weapon (D-062 daje slot
    tarczy tylko Wojownikowi), a peleryna razem z kapturem jako jeden przedmiot Helmet — czy inaczej?
-3. **Drobne przedmioty:** amulet widoczny na piersi, talizman jako wisior przy pasie, pierścień niewidoczny na modelu
-   (za mały) — czy tak?
+3. **Drobne przedmioty:** rozstrzygnięte 7.12.2026 (D-250, Karol): amulet, naszyjnik, talizman i pierścień bez modeli —
+   tylko ikona i statystyki.
 
 ## 9. Doprecyzowania z budowy Rycerza (etap 2, 15.11)
 Co praktyka pokazała i dlaczego kontrakt trzeba było dopowiedzieć:

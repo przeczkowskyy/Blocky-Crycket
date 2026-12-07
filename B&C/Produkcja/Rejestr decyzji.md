@@ -1573,3 +1573,20 @@ Gra: wspolne
 - **Zdanie agenta (D-114): zgadzam się.** 79 decyzji czekało na Pawła po 2–3 tygodnie, a obaj i tak ustalają rzeczy razem na sesjach — drugi podpis tylko wydłużał kolejkę (7.12: Paweł miał ok. 100 spraw, Karol 14). Ryzyko: decyzja jednej osoby bez wiedzy drugiej; osłoną są Dziennik zmian i panel.
 - **Numer:** 7.12 wpisana najpierw jako drugie D-247 (agent Pawła nadał ten numer wcześniej ocenom F–SSS); poprawione na D-248 tego samego wieczoru.
 - **Panel:** `panel/bc/sejf.py` — `POTWIERDZANIE_WLACZONE` wyłączone (mechanizm zostaje na wypadek powrotu).
+
+### D-250 Biżuteria bez modeli: amulet, naszyjnik, talizman i pierścień niewidoczne na kocie
+✅ zatwierdzona · gra / przedmioty / art · 2026-12-07 · źródło: Karol na czacie z agentem 7.12 („wszystkie akcesoria typu naszyjnik, talizmany, czyli elementy biżuterii, są elementami niewidocznymi — one bez modeli”) · zdecydował: Karol 2026-12-07
+Gra: bc
+- **Co:** przedmioty ze slotów Amulet, Ring i Trinket (naszyjnik, amulet, talizman, pierścień) mają tylko ikonę i statystyki — na kocie nic się nie pojawia, w świecie ani w walce. Nie budujemy dla nich modeli 3D.
+- **Zmienia:** zasady w `swiat/postacie/EKWIPUNEK.md` (amulet jako medalion na piersi, talizman jako wisior przy pasie — dotąd tylko propozycja, w grze nie było takich modeli).
+- **Zdanie agenta (D-114): zgadzam się.** Na kocie w kamerze telefonu medalion i wisior to kilka pikseli, a każdy model to praca 3D i kontrola przenikania z 44 zestawami zbroi; ikona i statystyka wystarczą.
+
+### D-251 Klatki piersiowe zbroi od nowa, wierniej ikonom; redesign UI w rękach Pawła
+✅ zatwierdzona · gra / przedmioty / art · 2026-12-07 · źródło: Karol na czacie z agentem 7.12 („redesign wszystkich klatek piersiowych, które zrobił Paweł — źle zostały zrobione, zła metoda; musimy to zrobić u nas na wyższym i dokładniejszym modelu, aby lepiej je odzwierciedlać”; „Paweł teraz zajmuje się redesignem UI — pozwólmy mu na wszystkie zmiany implementacyjne, nie ruszamy mu tego workflowu”) · zdecydował: Karol 2026-12-07
+Gra: bc
+- **Co:** wszystkie 44 klatki piersiowe (slot Chest) zbroi gładkich — 3 Unique, 6 legend, 12 zestawów Bagna, 10 Dżungli, 13 Lasu — budujemy od nowa po stronie Karola, wierniej ikonom, mocniejszym modelem AI (Opus, Unique Fable — skill `modele-z-ikon`). Hełmy, rękawice, pasy i buty zostają, jak są.
+- **Dlaczego:** metoda z `swiat/postacie/zbroje_gladkie.py` robi klatę jako „bryłę pełną obejmującą klocek tułowia”, więc każda wychodzi jak zaokrąglone pudło z kilkoma ozdobami — np. kamizelka Flisaka na ikonie ma dekolt, rozpięty przód, paski, szwy i rząd korków, a model to pomarańczowa beczka (plansza `swiat/postacie/wynik/zbroje_gladkie/bagno_flisak_plansza.jpg`).
+- **Łatwiej niż przy broniach:** kot nie trzyma broni w świecie (D-244), a biżuteria nie ma modeli (D-250), więc z klatą nie koliduje nic poza ciałem, peleryną i pasem.
+- **Kolejność:** najpierw kończymy bieżące prace (odświeżenie prób Play), potem pilot 2–3 klat do akceptacji Karola, dopiero potem cała seria. Kod: własny moduł agenta Karola, który podmienia samą klatę w zestawach Pawła, bez przerabiania jego wspólnych funkcji.
+- **Podział pracy:** redesign UI (jeden styl, D-249) prowadzi Paweł razem ze wszystkimi zmianami w kodzie okien — agent Karola nie rusza okien, ich plików ani tego procesu.
+- **Zdanie agenta (D-114): zgadzam się z poprawką.** Klata to największa widoczna powierzchnia kota, a po schowaniu broni strój jest głównym wyglądem postaci w świecie i na miniaturach — warto. Poprawki: (1) pilot przed serią (2–3 sztuki: zwykła, legenda, Unique), żeby nie zrobić 44 sztuk metodą, która też nie przejdzie; (2) ta sama metoda dała rękawice jak czapeczki i pasy jak płaskie listwy — mówię, nie ruszam bez decyzji. Koszt (szacunek): pilot z budową metody ok. 1 mln tokenów i 3 h, seria 41 sztuk na Opusie ok. 2–3 mln i 5–7 h — limit tygodniowy odnawia się w środę ok. 20:00, więc serię lepiej zacząć po pilocie i rozłożyć. Zmienię zdanie, jeśli pilot na kocie w kamerze telefonu nie będzie wyraźnie lepszy od dzisiejszych klat.
