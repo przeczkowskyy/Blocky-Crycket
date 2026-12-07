@@ -1,0 +1,21 @@
+{
+ "id": "r-20261208-002749-33b9",
+ "tytul": "Klaty zbroi od nowa: Flisak i Kapłan Zaćmienia w grze (pilot)",
+ "opis_md": "**Dwie pierwsze klaty zrobione nową metodą są w grze:** kamizelka Flisaka i szata Kapłana Zaćmienia.\n\n**Co się zmieniło:** stara metoda robiła każdą klatę jako tę samą zaokrągloną „beczkę” z paskami. Nowa robi ubranie z warstw: kształt bierze z ikony (dekolt, rozpięty przód, pachy, dół), a paski, kołnierz, klamry, emblematy i korki są bryłami.\n\n- **Flisak:** dekolt w V, gruby wałek kołnierza na barkach, przeszycia, pas z klamrą, dwa rzędy korków. Czysto na 7 rasach, także w ruchu.\n- **Kapłan Zaćmienia:** wysoki kołnierz, klapy ze złotym brzegiem, napierśnik ze słońcem i zaćmieniem, mantolet z półksiężycami, rozcięte poły. Płomienie z ikony to efekt, nie bryła.\n\nHełmy, rękawice, pasy i buty zostają bez zmian. Próba w Play: oba zestawy na kocie w świecie, konsola bez błędów. Miejsca nie publikowano.\n\n**Dalej:** od 8.12 seria pozostałych 42 klat tą samą metodą (Karol: „jutro puścimy tę pracę”).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-08T00:27:49+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Rejestr decyzji",
+   "etykieta": "Rejestr decyzji"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}
