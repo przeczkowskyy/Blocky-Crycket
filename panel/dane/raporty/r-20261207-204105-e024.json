@@ -1,0 +1,17 @@
+{
+ "id": "r-20261207-204105-e024",
+ "tytul": "Wieczór 7.12: jeden podpis, Sesja pyta o przyszłość, blok tarczą naprawiony, 3 fałszywe usterki z regresji",
+ "opis_md": "**Co zrobione 7.12 wieczorem (agent Karola).**\n\n**Zasady**\n- Jeden podpis wystarcza (D-248): decyzja jednej osoby obowiązuje od razu, panel nie kolejkuje już potwierdzeń.\n- Trenera nie ma; broń w świecie całkiem schowana (D-244) — kot trzyma ją tylko w walce.\n\n**Pokój Sesja (D-246)**\n- W kolejce są tylko otwarte pytania i raporty z pytaniem; wdrożenia liczą się jako przyjęte.\n- Numery spraw nie zmieniają się w trakcie rozmowy z przewodnikiem.\n- Przewodnik zapisuje ustalenia spoza kolejki jako decyzję i zamyka pytanie słowem „nieaktualne”; zapisy rozmów panel pobiera sam.\n\n**Usterki z nocnej regresji 6.12**\n- **Blok Wojownika tarczą — naprawione w grze.** Kot-wojownik w walce nie miał punktu tarczy, więc odbijał ciosy bronią. Teraz iskry są przy tarczy.\n- **Kupiony pas, baner „FIGHT!”, pominięcie drugiej walki — to nie były błędy gry**, tylko nieaktualne próby (wyścig z oknem ekwipunku, pomiar w trakcie animacji, przycisk POMIŃ przeniesiony do rzędu przycisków). Próby poprawione: zapis 10/10, pominięcia 9/9, blok 9/9, napisy na telefonie ≥ 12 pt.\n- Dla Pawła: okno ekwipunku nie odświeża się, gdy serwer sam założy przedmiot (łup, zakup poza oknem) — zadanie w sejfie.\n\n**Czekają na Was**\n- Podział rzadkości setów w krainach — raport z pytaniem (pytanie 181).\n- „HUMAN WARRIOR” nad rudym kotem — zmienić nazwę rasy? (pytanie 187).\n\n**W nocy:** odświeżam resztę przestarzałych prób z regresji 6.12, potem cała regresja jeszcze raz; wynik rano, ok. 4:00.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-07T20:41:05+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Dziennik zmian",
+   "etykieta": "Dziennik zmian"
+  }
+ ],
+ "zrzuty": [],
+ "gra": "bc"
+}
