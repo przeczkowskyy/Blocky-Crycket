@@ -2,6 +2,23 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-07T19:49:18+01:00",
- "prace": []
+ "aktualizacja": "2026-12-07T19:51:05+01:00",
+ "prace": [
+  {
+   "id": "sesja-kolejka-d246",
+   "tytul": "Sesja: jedna kolejka, bez wdrożonych, zapis rozmowy",
+   "stan": "w_toku",
+   "start": "2026-12-07T19:51:05+01:00",
+   "koniec_szacowany": "2026-12-07T23:00:00+01:00",
+   "aktualizacja": "2026-12-07T19:51:05+01:00",
+   "obszary": [
+    "panel/static/v2",
+    "panel/chmura/publiczne/v2",
+    "panel/bc/przewodnik.py",
+    "panel/bc/chmura.py"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
