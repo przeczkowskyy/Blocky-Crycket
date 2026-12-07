@@ -8,7 +8,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 
 ## 2026-12-07 noc · Claude Code u Pawła (podgląd HUD Candy Sky, wersja 2)
 - **Uwagi Pawła do wersji 1:** „żeby każdy przycisk miał dedykowany dla niego kolor” oraz pasek doświadczenia dłuższy, na dole ekranu.
-- **Wersja 2:** guziki w kolorach dobranych do ikon (fiolet, pomarańcz, żółty, zielony, czerwony, błękit), długi pasek doświadczenia na dole pośrodku, slot przedmiotu nad paskiem. Zrobione programem z arkusza z wersji 1, bez nowej generacji. Raport `r-20261207-221455-e99f`; pytanie 188 pyta teraz o wybór wersji. Do gry nic nie trafiło.
+- **Wersja 2:** guziki w kolorach dobranych do ikon (fiolet, pomarańcz, żółty, zielony, czerwony, błękit), długi pasek doświadczenia na dole pośrodku. Po kolejnej uwadze Pawła („zrezygnowaliśmy ze slota z bronią, więc usuń go”) slot zniknął z podglądu — obrazy w raporcie podmienione; w grze slot jeszcze jest. Zrobione programem z arkusza z wersji 1, bez nowej generacji. Raport `r-20261207-221455-e99f`; pytanie 188 pyta teraz o wybór wersji. Do gry nic nie trafiło.
 - **Notatki i pliki:** [[HUD]] (dopisek w sekcji „Propozycja 2026-12-07”), [[Pytania otwarte]] (188), [[Zadania]], `panel/dane/raporty/r-20261207-221455-e99f*`.
 
 ## 2026-12-07 noc · Claude Code u Pawła (podgląd HUD w stylu Candy Sky; wymagania Pawła do ekwipunku)
