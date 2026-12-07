@@ -1,0 +1,17 @@
+{
+ "id": "r-20261207-223457-4862",
+ "tytul": "Próby Play odświeżone; kowal nie kłamie już przy łupie",
+ "opis_md": "**Próby Play znów odróżniają błędy gry od przestarzałych prób.** Nocna regresja z 6.12 oblewała 17 z 26 prób, choć gra działała: próby pamiętały grę sprzed 28.11 (Teleport dla nowego gracza, trening, sklep zbrojmistrza, stary ekran walki, stare przedmioty). Teraz 16 prób sprawdza obecną grę i każda przeszła w Play bez błędów z tego powodu. Punkty, których gra już nie ma, są oznaczone „?” z powodem.\n\n**Jeden prawdziwy błąd, już naprawiony:** po walce kowal pisał „New item: Miecz ze Sztachety! Equipped.”, choć miecz się nie założył (Kamień na Kijku zostaje w slocie). Teraz w takiej sytuacji gra pisze „It's in your Equipment.”. Poprawka jest wdrożona w Studio.\n\n**Nie błąd:** kot w walce nosi zbroję (zakłada ją kod Pawła od 4.12). Stara próba szukała jej w dawnym miejscu.\n\n**Do zrobienia (w zadaniach):** angielskie nazwy przedmiotów. 100 ze 125 przedmiotów nie ma nazwy po angielsku, więc w grze widać „Garnek po Zupie”.\n\nTrzy punkty są niestabilne, raz na kilka przebiegów: pet na Bagnie nie idzie od razu za graczem, kamera po przylocie, dymek działki w bazarze. Obserwujemy je.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-07T22:34:57+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Dziennik zmian",
+   "etykieta": "Dziennik zmian"
+  }
+ ],
+ "zrzuty": [],
+ "gra": "bc"
+}
