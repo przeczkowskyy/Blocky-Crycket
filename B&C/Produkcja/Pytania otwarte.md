@@ -1988,9 +1988,10 @@ Szczegóły: zauważone w nocnej regresji 6.12. Napis składa `InterfejsWalki2` 
 **Odpowiedź:**
 
 ## 188. HUD w stylu Candy Sky: przyjąć podgląd?
-- Podgląd głównego ekranu w nowym stylu, obok dzisiejszego: raport `r-20261207-215605-f20e`. W grze nic się nie zmieniło.
-- Wszystkie guziki są błękitne (dziś każdy ma własny kolor): zostawić tak czy dać kolorowe kółka ikon?
-- Do wyboru: tak / popraw: … / wariant z kolorowymi kółkami.
+- Dwie wersje podglądu głównego ekranu; w grze nic się nie zmieniło.
+- Wersja 2 (raport `r-20261207-221455-e99f`, po uwagach Pawła): każdy guzik w swoim kolorze, długi pasek doświadczenia na dole ekranu.
+- Wersja 1 (raport `r-20261207-215605-f20e`): wszystkie guziki błękitne, pasek pod ramką gracza.
+- Do wyboru: wersja 2 / wersja 1 / popraw: ….
 Gra: bc
 
 Szczegóły: opis i prompt w [[HUD]] (sekcja „Propozycja 2026-12-07”). Po „tak” części przechodzą drogę skilla `asset`, a wgranie do Roblox wymaga osobnego „tak”. Poza podglądem: slot przedmiotu na dole, powiadomienie u góry, wnętrze szuflady questów, układ na telefonie. Pomysł do rozważenia: „+” na liczniku Diamentów otwierający sklep Robux.
