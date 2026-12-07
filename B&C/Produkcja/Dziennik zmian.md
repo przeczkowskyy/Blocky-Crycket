@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-07 noc · Claude Code u Pawła (karta podpowiedzi przedmiotu i menu kołowe w stylu Candy Sky — makieta)
+- **Polecenie Pawła:** karta podpowiedzi po najechaniu na przedmiot w nowym stylu, mniejsze litery i symbole, karta nie za duża; menu kołowe tylko ze sprzedażą, bez ENCHANT, z nową rybką.
+- **Makieta:** jedna generacja Higgsfield (części bez napisów, 1,5 kredytu), reszta nałożona programem na makietę ekwipunku. Raport `r-20261207-230349-f49a`; pytanie 189 rozszerzone o kartę i menu. Do gry nic nie trafiło.
+- **Notatki i pliki:** [[Okno ekwipunku]] (sekcja „Karta podpowiedzi i menu kołowe”, z promptem), [[Pytania otwarte]] (189), [[Zadania]], `panel/dane/raporty/r-20261207-230349-f49a*`.
+
 ## 2026-12-07 noc · Claude Code u Karola (próby Play odświeżone; napis łupu u kowala)
 - **Próby Play pod obecną grę** (zadanie z nocnej regresji 6.12, gdzie 17 z 26 prób oblewało działającą grę): przepisane oczekiwania w 16 próbach — nowy gracz idzie do Bramy Leśnej pieszo (blokada Teleportu, D-205), scenki bram krain i dymek „OPEN!”, napisy po angielsku, przelot nad Lasem przy jajku, progi petów razy mnożnik 1,3 (D-201), brak treningu (D-192), okna Pawła (kuźnia przy kowalu, D-214; tablica u karczmarza), nowy ekran walki (łup z kafli karty, przyciski Tempo i POMIŃ w rzędzie), stan bramy w trybie próby tylko w pamięci, przymierzalnia i kowal na przedmiotach obecnej puli. Punkty, których gra już nie ma (sklep zbrojmistrza zniknął 3.12, jego katalog 5.12; trening), są „?” z powodem, a nie BŁĄD. Każda próba przepuszczona w Play bez wysuwania okna Studio; śledzone pliki wyników przywrócone.
 - **Wyniki po odświeżeniu:** dymna 13/13, walka szybka 111/111, brama kłódka 14/14, bazar 14 OK + 1 do oceny człowieka, cutscenka 14 OK + 2 ?, panel admina, stan gracza, las, bagno, dżungla, pety (trzy krainy) czyste, dźwięk 10 OK + 1 ?, sklep 4 OK + 8 ? (nie dotyczy), kowal K00–K11 i K13 OK.

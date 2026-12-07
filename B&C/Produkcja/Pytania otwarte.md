@@ -2001,6 +2001,7 @@ Szczegóły: opis i prompt w [[HUD]] (sekcja „Propozycja 2026-12-07”). Po �
 - Makieta okna po poprawkach Pawła: raport `r-20261207-223134-1f1b`. W grze nic się nie zmieniło.
 - Strony plecaka: A — strzałki i kropki stron, czy B — pasek przewijania?
 - Mikstury znikają z ekwipunku (słowa Pawła) — aktywne mają być widoczne na głównym ekranie; potwierdzić i wskazać miejsce.
+- Karta podpowiedzi przedmiotu i menu kołowe z samą sprzedażą (bez ENCHANT): raport `r-20261207-230349-f49a` — przyjąć rozmiar liter i układ?
 - Do wyboru: tak z A / tak z B / popraw: ….
 Gra: bc
 
