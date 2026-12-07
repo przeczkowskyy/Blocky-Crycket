@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 noc · Claude Code u Karola (klaty zbroi od nowa: pilot w grze)
+- **Karol (czat 7.12):** po planszach pilota „Jest super, kontynuuj”, potem „Wypuść to co mamy i jutro puścimy tą pracę”.
+- **Nowa metoda klat (D-251):** `swiat/postacie/klaty_nowe.py` (+ `klaty_nowe_blender.py`). Klata to ubranie z warstw: płaty materiału z grubością na powierzchni tułowia, z konturem z ikony (dekolt, rozcięcie, pachy, dół), paski, lamówki, klamry, emblematy w niskim reliefie i detale 3D. Moduł podmienia samą klatę w zestawach Pawła na czas polecenia, bez zmian w jego plikach. Opis metody dla serii w docstringu („JAK DODAĆ NOWĄ KLATĘ”, „Liczby z pilota”).
+- **Pilot:** kamizelka Flisaka (4930 trójkątów; dekolt V, wałek kołnierza, przeszycia, pas z klamrą, dwa rzędy korków 3D) i szata Kapłana Zaćmienia (5114; wysoki kołnierz, klapy ze złotem, napierśnik ze słońcem-zaćmieniem, mantolet z półksiężycami, rozcięte poły). Przenikanie na 7 rasach: Flisak czysto w spoczynku i ruchu; Kapłan czysto w spoczynku, w ruchu do 0,22 jak stara klata (rękawy z szablonów Pawła). Plansze `swiat/postacie/wynik/klaty_nowe/` (`_pilot_zbiorcza.jpg`).
+- **W grze:** nowe zasoby Model (Flisak 101623472394260, Kapłan 106105008151495; stare w historii `zbroje_gladkie_zasoby.json`), w `ReplicatedStorage/ZbrojeKota` podmienione tylko modele dwóch klat (`klaty_nowe.py wdroz wstaw`). Próba Play `zbroje_gladkie_proba_play.py`: Z1–Z3, Z6, Z8 OK (oba zestawy na kocie w świecie, konsola czysta); Z4, Z5 i Z7 to nieaktualne oczekiwania próby po D-240 i D-241 (zadanie Pawła), zbroja w walce działa. Miejsca nie publikowano.
+- **Do zrobienia:** seria 42 klat od 8.12; dwie uwagi dla Pawła (próba zbroi, miara ruchu) w [[Zadania]].
+- **Pliki i notatki:** `swiat/postacie/klaty_nowe.py`, `klaty_nowe_blender.py`, `swiat/postacie/wynik/klaty_nowe/*`, `swiat/postacie/zbroje_gladkie_zasoby.json`, `.gitignore`, `.claude/skills/modele-z-ikon/SKILL.md`; [[Zadania]], [[Rejestr decyzji]] (dopisek pod D-251).
+
 ## 2026-12-07 noc · Claude Code u Pawła (ikony przedmiotów a Candy Sky — ocena i przykładowy prompt)
 - **Pytanie Pawła:** czy ikony przedmiotów pasują do nowego UI, a jeśli nie — przykładowy prompt dla Gemini na ikonę w tym stylu (miecz z setu smoka).
 - **Ocena agenta:** ok. 80 ikon zbroi i broni krain (rendery 3D) nie pasuje, ikony legend i Unique są blisko. Prompt i uwagi w [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]], nowe pytanie 191. Nic nie wygenerowano i nic nie trafiło do gry.

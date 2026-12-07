@@ -77,6 +77,11 @@ Wzór jest w `swiat/efekty_broni/README.md`. Klient to `KlientEfektowBroni.clien
    - **Studio ma włączony dostęp do zapisów graczy (DataStore).** Rób jedną sesję i nigdy nie zmieniaj zapisu gracza.
    - Gdy człowiek siedzi przy komputerze, nie wysuwaj okna Studio. Zrzuty wychodzą wtedy czarne, więc rób plansze z Blendera.
 
+## Klaty zbroi (D-251, pilot 8.12.2026)
+- Klata to **ubranie z warstw**, nie zamknięta bryła na tułowiu (stary `Kirys` dawał każdą klatę jako tę samą „beczkę” — Karol: „zła metoda”). Moduł `swiat/postacie/klaty_nowe.py`: płaty materiału z grubością na powierzchni tułowia (s wzdłuż obwodu, y, h), kontur z ikony (dekolt, rozcięcie, pachy, dół), paski, lamówki, klamry, płaskorzeźba, detale 3D; podmienia samą klatę w zestawach Pawła bez zmian w jego plikach. Przed nową klatą przeczytaj docstring („JAK DODAĆ NOWĄ KLATĘ”, „Liczby z pilota”: granice głowy i pasa, pułapki Decimate, miara ruchu).
+- Komendy: `klaty_nowe.py buduj|klata|kontrola|plansza|zbiorcza <zestaw>`, wdrożenie `klaty_nowe.py wdroz plan|wgraj|wstaw <zestaw>` (podmienia tylko model klaty w `ReplicatedStorage/ZbrojeKota`). Pilot przyjęty przez Karola: plansza `swiat/postacie/wynik/klaty_nowe/_pilot_zbiorcza.jpg`.
+- Koszt z pilota: jedna klata ok. 25–40 min i 150–250 tys. tokenów (jedna runda, jedna kontrola, jedna plansza).
+
 ## Podział pracy między modele i oszczędzanie tokenów
 - **Najpierw jedna sztuka do akceptacji człowieka.** Dopiero potem seria. Karol chce zobaczyć pierwszą sztukę, zanim ruszy cała seria.
 - **Sonnet buduje** na gotowych szablonach i przepisach, z najwyżej 2 rundami poprawek na sztukę. **Opus sprawdza** planszę zbiorczą klasy i wskazuje poprawki. Robi też nowe systemy (efekty, cięciwa) i pilota nowej metody.

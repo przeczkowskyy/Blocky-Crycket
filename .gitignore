@@ -54,3 +54,10 @@ assets/audio/przeglad/
 panel/chmura/publiczne/
 panel/chmura/.wrangler/
 panel/chmura/.dev.vars
+
+# klaty zbroi od nowa (D-251): siatki_json odtwarza `klaty_nowe.py klata`, kopie hełmów, pasów, butów i rękawic służą tylko kontroli
+swiat/postacie/wynik/klaty_nowe/*_siatki.json
+swiat/postacie/wynik/klaty_nowe/*_helm_*
+swiat/postacie/wynik/klaty_nowe/*_pas_*
+swiat/postacie/wynik/klaty_nowe/*_buty_*
+swiat/postacie/wynik/klaty_nowe/*_rekawice_*

@@ -360,12 +360,24 @@
   },
   "legenda_kaplan_zacmienia_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_kaplan_zacmienia_klata.glb",
-    "sha256": "0181142c1df6e9603b4a4dc8a7dc572b8e6e05e795cb2c50af743a88274dc14b",
-    "czas": "2026-12-04 19:56",
-    "operacja": "cb6a8661-4f8b-4169-b723-935be9a45e4f",
-    "asset": "117129495919939",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/legenda_kaplan_zacmienia_klata.glb",
+    "sha256": "49c8beee4bc5920fe2d1ad94f07ee14f3891f907903517801e7915c57624ae2e",
+    "czas": "2026-12-08 00:21",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_kaplan_zacmienia_klata.glb",
+        "sha256": "0181142c1df6e9603b4a4dc8a7dc572b8e6e05e795cb2c50af743a88274dc14b",
+        "czas": "2026-12-04 19:56",
+        "operacja": "cb6a8661-4f8b-4169-b723-935be9a45e4f",
+        "asset": "117129495919939",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "cfa1103e-f79f-4c44-afa6-5ce8bb20d04a",
+    "asset": "106105008151495",
+    "moderacja": "Approved",
+    "use": true
   },
   "legenda_kaplan_zacmienia_rekawice": {
     "etap": "zasob",
@@ -461,12 +473,24 @@
   },
   "bagno_flisak_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_flisak_klata.glb",
-    "sha256": "79f99ac428a1818284de8e4033efe0c7b98dcf7db4db718f6d8deca564c25a2a",
-    "czas": "2026-12-04 23:34",
-    "operacja": "bd47ff7e-9a2e-4c96-899f-b20be482bb68",
-    "asset": "74723245533261",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/bagno_flisak_klata.glb",
+    "sha256": "877f2495bad5d7c32b74197f4203be84c4b60005f55d3c038ad8c8f4f9bdecf8",
+    "czas": "2026-12-08 00:21",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_flisak_klata.glb",
+        "sha256": "79f99ac428a1818284de8e4033efe0c7b98dcf7db4db718f6d8deca564c25a2a",
+        "czas": "2026-12-04 23:34",
+        "operacja": "bd47ff7e-9a2e-4c96-899f-b20be482bb68",
+        "asset": "74723245533261",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "fde92d66-537b-4fb0-9b89-a310af1de47a",
+    "asset": "101623472394260",
+    "moderacja": "Approved",
+    "use": true
   },
   "bagno_flisak_rekawice": {
     "etap": "zasob",
