@@ -7,6 +7,7 @@
   {
    "id": "mag_rozdzka_z_patyka",
    "nazwa": "Różdżka z Patyka",
+   "nazwa_en": "Stick Wand",
    "opis": "broń puli Lv 1-10 (D-142, D-167): model z ikony, pojedyncza",
    "klasa": "mag",
    "stopien": "las",
@@ -45,6 +46,7 @@
   {
    "id": "mag_kostur_z_miotly",
    "nazwa": "Kostur z Miotły",
+   "nazwa_en": "Broomstick Staff",
    "opis": "broń puli Lv 1-10 (D-142, D-167): model z ikony, pojedyncza",
    "klasa": "mag",
    "stopien": "las",
@@ -84,6 +86,7 @@
   {
    "id": "mag_walek_czarodziejski",
    "nazwa": "Wałek Czarodziejski",
+   "nazwa_en": "Magic Rolling Pin",
    "opis": "broń puli Lv 1-10 (D-142, D-167): model z ikony, pojedyncza",
    "klasa": "mag",
    "stopien": "las",
@@ -123,6 +126,7 @@
   {
    "id": "mag_rozdzka_ze_swieczki",
    "nazwa": "Różdżka ze Świeczki",
+   "nazwa_en": "Candle Wand",
    "opis": "broń puli Lv 1-10 (D-142, D-167): model z ikony, pojedyncza",
    "klasa": "mag",
    "stopien": "las",
@@ -162,6 +166,7 @@
   {
    "id": "mag_kostur_ucznia",
    "nazwa": "Kostur Ucznia",
+   "nazwa_en": "Apprentice's Staff",
    "opis": "broń puli Lv 1-10 (D-142, D-167): model z ikony, przedmiot zestawu",
    "klasa": "mag",
    "stopien": "las",
@@ -201,6 +206,7 @@
   {
    "id": "zwiad_proca_z_galezi",
    "nazwa": "Proca z Gałęzi",
+   "nazwa_en": "Branch Slingshot",
    "opis": "broń puli Lv 1-10 (D-142, D-167): model z ikony, pojedyncza",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -238,6 +244,7 @@
   {
    "id": "zwiad_luk_z_wieszaka",
    "nazwa": "Łuk z Wieszaka",
+   "nazwa_en": "Coat Hanger Bow",
    "opis": "broń puli Lv 1-10 (D-142, D-167): model z ikony, pojedyncza",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -276,6 +283,7 @@
   {
    "id": "zwiad_noz_do_masla",
    "nazwa": "Nóż do Masła",
+   "nazwa_en": "Butter Knife",
    "opis": "broń puli Lv 1-10 (D-142, D-167): model z ikony, pojedyncza",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -314,6 +322,7 @@
   {
    "id": "zwiad_sztylet_z_szyszki",
    "nazwa": "Sztylet z Szyszki",
+   "nazwa_en": "Pinecone Dagger",
    "opis": "broń puli Lv 1-10 (D-142, D-167): model z ikony, pojedyncza",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -352,6 +361,7 @@
   {
    "id": "zwiad_luk_tropiciela",
    "nazwa": "Łuk Tropiciela",
+   "nazwa_en": "Tracker's Bow",
    "opis": "broń puli Lv 1-10 (D-142, D-167): model z ikony, przedmiot zestawu",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -390,6 +400,7 @@
   {
    "id": "kot_rycerz_podworkowy_miecz",
    "nazwa": "Miecz ze Sztachety",
+   "nazwa_en": "Picket Fence Sword",
    "opis": "miecz puli Lv 1-10 (D-207 etap 3): model z arkusza Pawła, pojedynczy",
    "klasa": "wojownik",
    "stopien": "las",
@@ -440,6 +451,7 @@
   {
    "id": "kot_rycerz_targowy_miecz",
    "nazwa": "Tasak Rzeźnika Bolka",
+   "nazwa_en": "Butcher Bob's Cleaver",
    "opis": "miecz puli Lv 1-10 (D-207 etap 3): model z arkusza Pawła, pojedynczy",
    "klasa": "wojownik",
    "stopien": "las",
@@ -491,6 +503,7 @@
   {
    "id": "kot_rycerz_kuchenny_miecz",
    "nazwa": "Pogrzebacz z Kominka",
+   "nazwa_en": "Fireplace Poker",
    "opis": "miecz puli Lv 1-10 (D-207 etap 3): model z arkusza Pawła, pojedynczy",
    "klasa": "wojownik",
    "stopien": "las",
@@ -542,6 +555,7 @@
   {
    "id": "kot_rycerz_mleczarz_miecz",
    "nazwa": "Zardzewiały Kordelas",
+   "nazwa_en": "Rusty Cutlass",
    "opis": "miecz puli Lv 1-10 (D-207 etap 3): model z arkusza Pawła, pojedynczy",
    "klasa": "wojownik",
    "stopien": "las",
@@ -593,6 +607,7 @@
   {
    "id": "kot_rycerz_giermek_miecz",
    "nazwa": "Miecz Giermka",
+   "nazwa_en": "Squire's Sword",
    "opis": "miecz puli Lv 1-10 (D-207 etap 3): model z arkusza Pawła, pojedynczy",
    "klasa": "wojownik",
    "stopien": "las",
@@ -644,6 +659,7 @@
   {
    "id": "bagno_miecz_z_wiosla",
    "nazwa": "Miecz z Wiosła",
+   "nazwa_en": "Oar Sword",
    "opis": "broń setu Flisak (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "wojownik",
    "stopien": "bagno",
@@ -698,6 +714,7 @@
   {
    "id": "bagno_miecz_z_huby",
    "nazwa": "Miecz z Huby",
+   "nazwa_en": "Fungus Sword",
    "opis": "broń setu Rycerz Muchomor (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "wojownik",
    "stopien": "bagno",
@@ -752,6 +769,7 @@
   {
    "id": "bagno_komarza_szpada",
    "nazwa": "Komarza Szpada",
+   "nazwa_en": "Mosquito Rapier",
    "opis": "broń setu Komarnik (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "wojownik",
    "stopien": "bagno",
@@ -806,6 +824,7 @@
   {
    "id": "bagno_zebata_szabla",
    "nazwa": "Zębata Szabla Kłodokłapa",
+   "nazwa_en": "Logjaw's Toothy Saber",
    "opis": "broń setu Pancerz Kłodokłapa (Bagno, epicka): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "wojownik",
    "stopien": "bagno",
@@ -861,6 +880,7 @@
   {
    "id": "bagno_proca_z_drewna",
    "nazwa": "Proca z Wyrzuconego Drewna",
+   "nazwa_en": "Driftwood Slingshot",
    "opis": "broń setu Szperacz (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "zwiadowca",
    "stopien": "bagno",
@@ -915,6 +935,7 @@
   {
    "id": "bagno_trzcinowy_luk",
    "nazwa": "Trzcinowy Łuk",
+   "nazwa_en": "Reed Bow",
    "opis": "broń setu Trzcinowy Włóczęga (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "zwiadowca",
    "stopien": "bagno",
@@ -969,6 +990,7 @@
   {
    "id": "bagno_luk_wazki",
    "nazwa": "Łuk Ważki",
+   "nazwa_en": "Dragonfly Bow",
    "opis": "broń setu Łowca Ważek (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "zwiadowca",
    "stopien": "bagno",
@@ -1023,6 +1045,7 @@
   {
    "id": "bagno_luk_rechotka",
    "nazwa": "Łuk Rechotka",
+   "nazwa_en": "Croaker Bow",
    "opis": "broń setu Strój Rechotka (Bagno, epicka): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "zwiadowca",
    "stopien": "bagno",
@@ -1078,6 +1101,7 @@
   {
    "id": "bagno_wedka_czarodzieja",
    "nazwa": "Wędka Czarodzieja",
+   "nazwa_en": "Wizard's Fishing Rod",
    "opis": "broń setu Czarodziej Wędkarz (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "mag",
    "stopien": "bagno",
@@ -1133,6 +1157,7 @@
   {
    "id": "bagno_kostur_zarodnikow",
    "nazwa": "Kostur Zarodników",
+   "nazwa_en": "Spore Staff",
    "opis": "broń setu Zarodnikarz (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "mag",
    "stopien": "bagno",
@@ -1188,6 +1213,7 @@
   {
    "id": "bagno_kostur_swietlikow",
    "nazwa": "Kostur z Siatką na Świetliki",
+   "nazwa_en": "Firefly Net Staff",
    "opis": "broń setu Świetlikarz (Bagno, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "mag",
    "stopien": "bagno",
@@ -1243,6 +1269,7 @@
   {
    "id": "bagno_kostur_bulgotnika",
    "nazwa": "Kostur Bulgotnika",
+   "nazwa_en": "Bubbler's Staff",
    "opis": "broń setu Szaty Bulgotnika (Bagno, epicka): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "mag",
    "stopien": "bagno",
@@ -1298,6 +1325,7 @@
   {
    "id": "dzungla_maczeta_turysty",
    "nazwa": "Maczeta Turysty",
+   "nazwa_en": "Tourist's Machete",
    "opis": "broń setu Turysta z Maczetą (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "wojownik",
    "stopien": "dzungla",
@@ -1352,6 +1380,7 @@
   {
    "id": "dzungla_ananasowy_miecz",
    "nazwa": "Ananasowy Miecz",
+   "nazwa_en": "Pineapple Sword",
    "opis": "broń setu Ananasowy Rycerz (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "wojownik",
    "stopien": "dzungla",
@@ -1406,6 +1435,7 @@
   {
    "id": "dzungla_pierzasta_szabla",
    "nazwa": "Pierzasta Szabla",
+   "nazwa_en": "Feathered Saber",
    "opis": "broń setu Papuzi Pirat (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "wojownik",
    "stopien": "dzungla",
@@ -1460,6 +1490,7 @@
   {
    "id": "dzungla_ostrze_slonca",
    "nazwa": "Ostrze Słonecznego Kamienia",
+   "nazwa_en": "Sunstone Blade",
    "opis": "broń setu Słońce (Dżungla, epicka): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "wojownik",
    "stopien": "dzungla",
@@ -1515,6 +1546,7 @@
   {
    "id": "dzungla_luk_z_mapa",
    "nazwa": "Łuk z Mapą Skarbów",
+   "nazwa_en": "Treasure Map Bow",
    "opis": "broń setu Poszukiwacz Skarbów (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "zwiadowca",
    "stopien": "dzungla",
@@ -1569,6 +1601,7 @@
   {
    "id": "dzungla_bananowy_luk",
    "nazwa": "Bananowy Łuk",
+   "nazwa_en": "Banana Bow",
    "opis": "broń setu Bananowy Łucznik (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "zwiadowca",
    "stopien": "dzungla",
@@ -1623,6 +1656,7 @@
   {
    "id": "dzungla_teczowy_luk",
    "nazwa": "Tęczowy Łuk",
+   "nazwa_en": "Rainbow Bow",
    "opis": "broń setu Tęczowa Papuga (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "zwiadowca",
    "stopien": "dzungla",
@@ -1677,6 +1711,7 @@
   {
    "id": "dzungla_luk_jaguara",
    "nazwa": "Łuk Jaguara",
+   "nazwa_en": "Jaguar Bow",
    "opis": "broń setu Jaguar (Dżungla, epicka): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "zwiadowca",
    "stopien": "dzungla",
@@ -1732,6 +1767,7 @@
   {
    "id": "dzungla_kij_do_selfie",
    "nazwa": "Kij do Selfie",
+   "nazwa_en": "Selfie Stick",
    "opis": "broń setu Influencer Dżungli (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "mag",
    "stopien": "dzungla",
@@ -1787,6 +1823,7 @@
   {
    "id": "dzungla_kokosowa_laska",
    "nazwa": "Kokosowa Laska",
+   "nazwa_en": "Coconut Cane",
    "opis": "broń setu Kokosowy Szaman (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "mag",
    "stopien": "dzungla",
@@ -1842,6 +1879,7 @@
   {
    "id": "dzungla_papuzi_kostur",
    "nazwa": "Papuzi Kostur",
+   "nazwa_en": "Parrot Staff",
    "opis": "broń setu Papuzi Wróżbita (Dżungla, zwykła): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "mag",
    "stopien": "dzungla",
@@ -1897,6 +1935,7 @@
   {
    "id": "dzungla_kostur_slonca",
    "nazwa": "Kostur Złotego Słońca",
+   "nazwa_en": "Golden Sun Staff",
    "opis": "broń setu Kapłan Słońca (Dżungla, epicka): model z ikony UI, pojedyncza (premia setu jeszcze nie w grze)",
    "klasa": "mag",
    "stopien": "dzungla",
@@ -1952,6 +1991,7 @@
   {
    "id": "legenda_arcydruid",
    "nazwa": "Kostur Pradawnej Ropuchy",
+   "nazwa_en": "Ancient Toad Staff",
    "opis": "broń legendarnego setu Arcydruid Pradawnej Ropuchy (Bagno): model z ikony arkusza, efekty według swiat/efekty_broni (pojedyncza, premia setu jeszcze nie w grze)",
    "klasa": "mag",
    "stopien": "bagno",
@@ -2008,6 +2048,7 @@
   {
    "id": "legenda_jaguar",
    "nazwa": "Łuk Jaguara Cienia",
+   "nazwa_en": "Shadow Jaguar Bow",
    "opis": "broń legendarnego setu Pióra Jaguara Cienia (Dżungla): model z ikony arkusza, efekty według swiat/efekty_broni (pojedyncza, premia setu jeszcze nie w grze)",
    "klasa": "zwiadowca",
    "stopien": "dzungla",
@@ -2064,6 +2105,7 @@
   {
    "id": "legenda_kaplan_zacmienia",
    "nazwa": "Berło Zaćmienia",
+   "nazwa_en": "Eclipse Scepter",
    "opis": "broń legendarnego setu Kapłan Zaćmienia (Dżungla): model z ikony arkusza, efekty według swiat/efekty_broni (pojedyncza, premia setu jeszcze nie w grze)",
    "klasa": "mag",
    "stopien": "dzungla",
@@ -2120,6 +2162,7 @@
   {
    "id": "legenda_krol_topieli",
    "nazwa": "Szabla Króla Topieli",
+   "nazwa_en": "Drowned King's Saber",
    "opis": "broń legendarnego setu Król Topieli (Bagno): model z ikony arkusza, efekty według swiat/efekty_broni (pojedyncza, premia setu jeszcze nie w grze)",
    "klasa": "wojownik",
    "stopien": "bagno",
@@ -2176,6 +2219,7 @@
   {
    "id": "legenda_lowca_ognikow",
    "nazwa": "Łuk Łowcy Błędnych Ogników",
+   "nazwa_en": "Wisp Hunter's Bow",
    "opis": "broń legendarnego setu Łowca Błędnych Ogników (Bagno): model z ikony arkusza, efekty według swiat/efekty_broni (pojedyncza, premia setu jeszcze nie w grze)",
    "klasa": "zwiadowca",
    "stopien": "bagno",
@@ -2232,6 +2276,7 @@
   {
    "id": "legenda_pancernik",
    "nazwa": "Kamienny Młot Pancernika Ruin",
+   "nazwa_en": "Ruin Armadillo Hammer",
    "opis": "broń legendarnego setu Pancernik Ruin (Dżungla): model z ikony arkusza, efekty według swiat/efekty_broni (pojedyncza, premia setu jeszcze nie w grze)",
    "klasa": "wojownik",
    "stopien": "dzungla",
@@ -2288,6 +2333,7 @@
   {
    "id": "tarcza_pokrywka_garnka",
    "nazwa": "Pokrywka od Garnka",
+   "nazwa_en": "Pot Lid",
    "opis": "tarcza setu kuchenny (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
    "klasa": "wojownik",
    "stopien": "las",
@@ -2342,6 +2388,7 @@
   {
    "id": "tarcza_wieko_beczki",
    "nazwa": "Wieko Beczki",
+   "nazwa_en": "Barrel Lid",
    "opis": "tarcza setu podworkowy (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
    "klasa": "wojownik",
    "stopien": "las",
@@ -2396,6 +2443,7 @@
   {
    "id": "tarcza_dno_banki",
    "nazwa": "Dno Bańki na Mleko",
+   "nazwa_en": "Milk Churn Shield",
    "opis": "tarcza setu mleczarz (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
    "klasa": "wojownik",
    "stopien": "las",
@@ -2450,6 +2498,7 @@
   {
    "id": "tarcza_szalka_wagi",
    "nazwa": "Szalka Wagi",
+   "nazwa_en": "Scale Pan",
    "opis": "tarcza setu targowy (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
    "klasa": "wojownik",
    "stopien": "las",
@@ -2504,6 +2553,7 @@
   {
    "id": "tarcza_giermka",
    "nazwa": "Tarcza Giermka",
+   "nazwa_en": "Squire's Shield",
    "opis": "tarcza setu giermek (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
    "klasa": "wojownik",
    "stopien": "las",
@@ -2558,6 +2608,7 @@
   {
    "id": "tarcza_kolo_ratunkowe",
    "nazwa": "Koło Ratunkowe",
+   "nazwa_en": "Life Ring",
    "opis": "tarcza setu Flisak (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
    "klasa": "wojownik",
    "stopien": "bagno",
@@ -2612,6 +2663,7 @@
   {
    "id": "tarcza_kapelusz_muchomora",
    "nazwa": "Kapelusz Muchomora",
+   "nazwa_en": "Toadstool Cap",
    "opis": "tarcza setu Rycerz Muchomor (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
    "klasa": "wojownik",
    "stopien": "bagno",
@@ -2666,6 +2718,7 @@
   {
    "id": "tarcza_packa_na_muchy",
    "nazwa": "Wielka Packa na Muchy",
+   "nazwa_en": "Giant Fly Swatter",
    "opis": "tarcza setu Komarnik (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
    "klasa": "wojownik",
    "stopien": "bagno",
@@ -2720,6 +2773,7 @@
   {
    "id": "tarcza_pancerz_klodoklapa",
    "nazwa": "Tarcza z Pancerza Kłodokłapa",
+   "nazwa_en": "Logjaw Shell Shield",
    "opis": "tarcza setu Pancerz Kłodokłapa (epicka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
    "klasa": "wojownik",
    "stopien": "bagno",
@@ -2775,6 +2829,7 @@
   {
    "id": "tarcza_muszla_przyplywu",
    "nazwa": "Muszla Przypływu",
+   "nazwa_en": "Tide Shell",
    "opis": "tarcza setu Król Topieli (legendarna): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
    "klasa": "wojownik",
    "stopien": "bagno",
@@ -2831,6 +2886,7 @@
   {
    "id": "tarcza_parasol_plazowy",
    "nazwa": "Parasol Plażowy",
+   "nazwa_en": "Beach Umbrella",
    "opis": "tarcza setu Turysta z Maczetą (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
    "klasa": "wojownik",
    "stopien": "dzungla",
@@ -2885,6 +2941,7 @@
   {
    "id": "tarcza_plaster_ananasa",
    "nazwa": "Plaster Ananasa",
+   "nazwa_en": "Pineapple Slice",
    "opis": "tarcza setu Ananasowy Rycerz (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
    "klasa": "wojownik",
    "stopien": "dzungla",
@@ -2939,6 +2996,7 @@
   {
    "id": "tarcza_kolo_sterowe",
    "nazwa": "Koło Sterowe",
+   "nazwa_en": "Ship's Wheel",
    "opis": "tarcza setu Papuzi Pirat (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
    "klasa": "wojownik",
    "stopien": "dzungla",
@@ -2993,6 +3051,7 @@
   {
    "id": "tarcza_zwiniety_pancernik",
    "nazwa": "Zwinięty Pancernik",
+   "nazwa_en": "Curled Armadillo",
    "opis": "tarcza setu Pancernik Ruin (legendarna): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
    "klasa": "wojownik",
    "stopien": "dzungla",
@@ -3049,6 +3108,7 @@
   {
    "id": "kot_rycerz_kamien_na_kijku",
    "nazwa": "Kamień na Kijku",
+   "nazwa_en": "Rock on a Stick",
    "opis": "broń startowa klasy (D-240): model z ikony UI, tylko w zestawie podstawowym — nie wypada z walk ani z kuźni",
    "klasa": "wojownik",
    "stopien": "las",

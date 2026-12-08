@@ -246,7 +246,7 @@ def _klasa(klucz, U, katalog, mat, uwagi):
                 segmenty.append({"id": s["akc"].id, "kosc": a["kosc"], "zakrywa": False, "grupa": a["id"],
                                  "zaczep": a["zaczep"], "czesci": gr[a["kosc"]]})
         return collections.OrderedDict([
-            ("nazwa", kat["nazwa"]), ("slot", kat["slot"]), ("kategoria", kat["kategoria"]), ("cialo", kat["cialo"]),
+            ("nazwa", kat.get("nazwa_en") or kat["nazwa"]), ("slot", kat["slot"]), ("kategoria", kat["kategoria"]), ("cialo", kat["cialo"]),
             ("klasy", list(kat["klasy"])), ("czescOd", kat["czesc_od"]), ("ukrywa", list(kat["ukrywa"])),
             ("zestaw", kat["zestaw"]), ("segmenty", segmenty)])
 
@@ -343,7 +343,7 @@ def _bronie_puli(klucz, K):
                 or p.get("czesci") or not p.get("akcesorium")):
             raise BladDanych("broń puli %s: slot Weapon (albo tarcza w OffHand), bez brył, z akcesorium" % p["id"])
         wynik[p["id"]] = collections.OrderedDict([
-            ("nazwa", p["nazwa"]), ("slot", p["slot"]), ("kategoria", p["kategoria"]), ("cialo", p["cialo"]),
+            ("nazwa", p.get("nazwa_en") or p["nazwa"]), ("slot", p["slot"]), ("kategoria", p["kategoria"]), ("cialo", p["cialo"]),
             ("klasy", list(p["klasy"])), ("czescOd", None), ("ukrywa", []), ("zestaw", p["zestaw"]),
             ("segmenty", []),
             ("akcesorium", collections.OrderedDict([("nazwa", p["akcesorium"]), ("zaczep", p["zaczep"]),
@@ -372,7 +372,7 @@ def _zbroje_puli(klucz, K):
         if p.get("czesci") or not p.get("stroj_kota") or p["slot"] == "Weapon":
             raise BladDanych("zbroja puli %s: bez brył przymierzalni, ze strojem kota, nie broń" % p["id"])
         wynik[p["id"]] = collections.OrderedDict([
-            ("nazwa", p["nazwa"]), ("slot", p["slot"]), ("kategoria", p["kategoria"]), ("cialo", "dowolne"),
+            ("nazwa", p.get("nazwa_en") or p["nazwa"]), ("slot", p["slot"]), ("kategoria", p["kategoria"]), ("cialo", "dowolne"),
             ("klasy", list(p["klasy"])), ("czescOd", None), ("ukrywa", []), ("zestaw", None),
             ("segmenty", []), ("strojKota", p["stroj_kota"])])
     if wynik:

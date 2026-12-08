@@ -149,8 +149,10 @@ def katalog():
     return {"przedmioty": []}
 
 
-def przedmioty(U, KS, KS_nowy=None):
+def przedmioty(U, KS, KS_nowy=None, angielskie=False):
     """Wołane też w dawnej postaci przedmioty(U, katalog, KS) — wtedy liczy się trzeci argument.
+    angielskie=True (8.12.2026, Karol: gra po angielsku): nazwa = nazwa_en z katalogu (swiat/postacie/nazwy_en.py).
+    Kuźnia Pawła woła bez tego znacznika i dostaje polskie nazwy, dopóki sama go nie poda (jej dane się nie zmieniają).
     Przedmioty puli z katalogów KS (bronie i tarcze krain, zbroje Lasu) → (przedmioty, części zbroi, klasy).
     Ceny, wymagane poziomy, stopnie, statystyki i rzadkość pochodzą z katalogów; podstawowy zestaw klasy
     z ustawienia.podstawowe, lista startowa (łup, okno kowala) — przedmioty stopnia leśnego do ustawienia.start."""
@@ -198,7 +200,8 @@ def przedmioty(U, KS, KS_nowy=None):
                 raise BladDanych("przedmiot %s: %s w katalogu = %r" % (pid, pole, v))
         _sprawdz_liczby(pid, s, klasa, s["slot"], staty, tarcze)
         u = dict(s, podstawowy=pid in wszystkie_podst)
-        wynik[pid] = _wpis(G, staty, pid, s["nazwa"], s["slot"], klasa, u, s)
+        nazwa = (s.get("nazwa_en") or s["nazwa"]) if angielskie else s["nazwa"]
+        wynik[pid] = _wpis(G, staty, pid, nazwa, s["slot"], klasa, u, s)
     for cz, cal in czesci.items():
         if cal not in wynik or wynik[cal]["slot"] != "Chest":
             raise BladDanych("część %s: całość %s nie jest zbroją z danych" % (cz, cal))
@@ -420,7 +423,7 @@ def rig_kowala(U):
 def podstawa():
     U = ustawienia()
     KS = katalog_sklepu()
-    P, czesci, klasy = przedmioty(U, KS)
+    P, czesci, klasy = przedmioty(U, KS, angielskie=True)
     s, kz, e, kowal, x0z0 = scena_kuzni(U)
     miejsce = sprawdz_miejsce(U, kz, e, x0z0, s)
     from kuznia import PODLOGA

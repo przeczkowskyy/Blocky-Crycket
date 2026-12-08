@@ -7,6 +7,7 @@
   {
    "id": "mag_szpiczasty_lejek",
    "nazwa": "Szpiczasty Lejek",
+   "nazwa_en": "Pointy Funnel",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag1, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -42,6 +43,7 @@
   {
    "id": "mag_szlafrok_w_gwiazdki",
    "nazwa": "Szlafrok w Gwiazdki",
+   "nazwa_en": "Starry Bathrobe",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag1, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -77,6 +79,7 @@
   {
    "id": "mag_rekawice_do_zmywania",
    "nazwa": "Rękawice do Zmywania",
+   "nazwa_en": "Dish Gloves",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag1, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -110,6 +113,7 @@
   {
    "id": "mag_sznur_od_szlafroka",
    "nazwa": "Sznur od Szlafroka",
+   "nazwa_en": "Bathrobe Cord",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag1, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -143,6 +147,7 @@
   {
    "id": "mag_kapcie_z_pomponem",
    "nazwa": "Kapcie z Pomponem",
+   "nazwa_en": "Pom-Pom Slippers",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag1, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -176,6 +181,7 @@
   {
    "id": "mag_kapelusz_z_gazety",
    "nazwa": "Kapelusz z Gazety",
+   "nazwa_en": "Newspaper Hat",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag2, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -211,6 +217,7 @@
   {
    "id": "mag_peleryna_z_obrusa",
    "nazwa": "Peleryna z Obrusa",
+   "nazwa_en": "Tablecloth Cape",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag2, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -246,6 +253,7 @@
   {
    "id": "mag_mitenki_w_gwiazdki",
    "nazwa": "Mitenki w Gwiazdki",
+   "nazwa_en": "Starry Mittens",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag2, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -279,6 +287,7 @@
   {
    "id": "mag_szarfa_w_gwiazdki",
    "nazwa": "Szarfa w Gwiazdki",
+   "nazwa_en": "Starry Scarf",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag2, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -312,6 +321,7 @@
   {
    "id": "mag_sandaly_pielgrzyma",
    "nazwa": "Sandały Pielgrzyma",
+   "nazwa_en": "Pilgrim Sandals",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag2, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -345,6 +355,7 @@
   {
    "id": "mag_szlafmyca_medrca",
    "nazwa": "Szlafmyca Mędrca",
+   "nazwa_en": "Sage's Nightcap",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag3, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -380,6 +391,7 @@
   {
    "id": "mag_szata_z_zaslony",
    "nazwa": "Szata z Zasłony",
+   "nazwa_en": "Curtain Robe",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag3, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -415,6 +427,7 @@
   {
    "id": "mag_rekawiczki_kuglarza",
    "nazwa": "Rękawiczki Kuglarza",
+   "nazwa_en": "Juggler Gloves",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag3, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -448,6 +461,7 @@
   {
    "id": "mag_pas_z_fiolkami",
    "nazwa": "Pas z Fiolkami",
+   "nazwa_en": "Vial Belt",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag3, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -481,6 +495,7 @@
   {
    "id": "mag_pantofle_z_zawijasem",
    "nazwa": "Pantofle z Zawijasem",
+   "nazwa_en": "Curly Slippers",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag3, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -514,6 +529,7 @@
   {
    "id": "mag_turban_z_recznika",
    "nazwa": "Turban z Ręcznika",
+   "nazwa_en": "Towel Turban",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag4, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -549,6 +565,7 @@
   {
    "id": "mag_kamizelka_alchemika",
    "nazwa": "Kamizelka Alchemika",
+   "nazwa_en": "Alchemist Vest",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag4, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -584,6 +601,7 @@
   {
    "id": "mag_rekawice_alchemika",
    "nazwa": "Rękawice Alchemika",
+   "nazwa_en": "Alchemist Gloves",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag4, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -617,6 +635,7 @@
   {
    "id": "mag_pas_alchemika",
    "nazwa": "Pas Alchemika",
+   "nazwa_en": "Alchemist Belt",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag4, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -650,6 +669,7 @@
   {
    "id": "mag_filcowe_buty",
    "nazwa": "Filcowe Buty",
+   "nazwa_en": "Felt Boots",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw mag4, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "mag",
    "stopien": "las",
@@ -683,6 +703,7 @@
   {
    "id": "zwiad_kaptur_z_worka",
    "nazwa": "Kaptur z Worka po Ziemniakach",
+   "nazwa_en": "Potato Sack Hood",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad1, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -717,6 +738,7 @@
   {
    "id": "zwiad_kurtka_z_kory",
    "nazwa": "Kurtka z Kory",
+   "nazwa_en": "Bark Jacket",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad1, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -750,6 +772,7 @@
   {
    "id": "zwiad_rekawiczki_bez_palcow",
    "nazwa": "Rękawiczki bez Palców",
+   "nazwa_en": "Fingerless Gloves",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad1, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -783,6 +806,7 @@
   {
    "id": "zwiad_pasek_z_pnacza",
    "nazwa": "Pasek z Pnącza",
+   "nazwa_en": "Vine Belt",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad1, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -816,6 +840,7 @@
   {
    "id": "zwiad_trampki_wiewiorki",
    "nazwa": "Trampki Wiewiórki",
+   "nazwa_en": "Squirrel Sneakers",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad1, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -849,6 +874,7 @@
   {
    "id": "zwiad_czapka_grzybiarza",
    "nazwa": "Czapka Grzybiarza",
+   "nazwa_en": "Mushroom Picker Hat",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad2, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -883,6 +909,7 @@
   {
    "id": "zwiad_kamizelka_z_kieszeniami",
    "nazwa": "Kamizelka z Kieszeniami",
+   "nazwa_en": "Pocket Vest",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad2, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -916,6 +943,7 @@
   {
    "id": "zwiad_rekawice_zbieracza_jagod",
    "nazwa": "Rękawice Zbieracza Jagód",
+   "nazwa_en": "Berry Picker Gloves",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad2, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -949,6 +977,7 @@
   {
    "id": "zwiad_pas_zbieracza",
    "nazwa": "Pas Zbieracza z Woreczkami",
+   "nazwa_en": "Pouch Belt",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad2, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -982,6 +1011,7 @@
   {
    "id": "zwiad_lapcie_z_lyka",
    "nazwa": "Łapcie z Łyka",
+   "nazwa_en": "Bast Shoes",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad2, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -1015,6 +1045,7 @@
   {
    "id": "zwiad_opaska_z_lopianu",
    "nazwa": "Opaska z Łopianu",
+   "nazwa_en": "Burdock Headband",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad3, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -1049,6 +1080,7 @@
   {
    "id": "zwiad_kubrak_drwala",
    "nazwa": "Kubrak Drwala",
+   "nazwa_en": "Lumberjack Vest",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad3, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -1082,6 +1114,7 @@
   {
    "id": "zwiad_opaski_lucznika",
    "nazwa": "Opaski Łucznika",
+   "nazwa_en": "Archer Bracers",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad3, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -1115,6 +1148,7 @@
   {
    "id": "zwiad_pas_z_szyszkami",
    "nazwa": "Pas z Szyszkami",
+   "nazwa_en": "Pinecone Belt",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad3, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -1148,6 +1182,7 @@
   {
    "id": "zwiad_mokasyny_z_lisci",
    "nazwa": "Mokasyny z Liści",
+   "nazwa_en": "Leaf Moccasins",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad3, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -1181,6 +1216,7 @@
   {
    "id": "zwiad_kaptur_klusownika",
    "nazwa": "Kaptur Kłusownika",
+   "nazwa_en": "Poacher Hood",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad4, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -1215,6 +1251,7 @@
   {
    "id": "zwiad_plaszcz_z_mchu",
    "nazwa": "Płaszcz z Mchu",
+   "nazwa_en": "Moss Cloak",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad4, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -1248,6 +1285,7 @@
   {
    "id": "zwiad_rekawice_z_pajeczyny",
    "nazwa": "Rękawice z Pajęczyny",
+   "nazwa_en": "Cobweb Gloves",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad4, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -1281,6 +1319,7 @@
   {
    "id": "zwiad_pas_klusownika",
    "nazwa": "Pas Kłusownika",
+   "nazwa_en": "Poacher Belt",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad4, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",
@@ -1314,6 +1353,7 @@
   {
    "id": "zwiad_buty_klusownika",
    "nazwa": "Buty Kłusownika",
+   "nazwa_en": "Poacher Boots",
    "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw zwiad4, bryły na kota z src/shared/StrojeKota.luau",
    "klasa": "zwiadowca",
    "stopien": "las",

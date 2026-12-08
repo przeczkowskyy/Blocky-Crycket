@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 54acaa734d7a.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót cde6e9ebc12d.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "54acaa734d7a"
+D.skrot = "cde6e9ebc12d"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -1676,7 +1676,7 @@ D.przedmioty["kot_mag_kostur"].segmenty = {
 	} },
 }
 D.przedmioty["kot_rycerz_kamien_na_kijku"] = {
-	nazwa = "Kamień na Kijku",
+	nazwa = "Rock on a Stick",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1692,7 +1692,7 @@ D.przedmioty["kot_rycerz_kamien_na_kijku"] = {
 }
 D.przedmioty["kot_rycerz_kamien_na_kijku"].segmenty = {}
 D.przedmioty["kot_rycerz_podworkowy_miecz"] = {
-	nazwa = "Miecz ze Sztachety",
+	nazwa = "Picket Fence Sword",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1708,7 +1708,7 @@ D.przedmioty["kot_rycerz_podworkowy_miecz"] = {
 }
 D.przedmioty["kot_rycerz_podworkowy_miecz"].segmenty = {}
 D.przedmioty["tarcza_wieko_beczki"] = {
-	nazwa = "Wieko Beczki",
+	nazwa = "Barrel Lid",
 	slot = "OffHand",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1724,7 +1724,7 @@ D.przedmioty["tarcza_wieko_beczki"] = {
 }
 D.przedmioty["tarcza_wieko_beczki"].segmenty = {}
 D.przedmioty["kot_rycerz_targowy_miecz"] = {
-	nazwa = "Tasak Rzeźnika Bolka",
+	nazwa = "Butcher Bob's Cleaver",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1740,7 +1740,7 @@ D.przedmioty["kot_rycerz_targowy_miecz"] = {
 }
 D.przedmioty["kot_rycerz_targowy_miecz"].segmenty = {}
 D.przedmioty["tarcza_szalka_wagi"] = {
-	nazwa = "Szalka Wagi",
+	nazwa = "Scale Pan",
 	slot = "OffHand",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1756,7 +1756,7 @@ D.przedmioty["tarcza_szalka_wagi"] = {
 }
 D.przedmioty["tarcza_szalka_wagi"].segmenty = {}
 D.przedmioty["kot_rycerz_kuchenny_miecz"] = {
-	nazwa = "Pogrzebacz z Kominka",
+	nazwa = "Fireplace Poker",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1772,7 +1772,7 @@ D.przedmioty["kot_rycerz_kuchenny_miecz"] = {
 }
 D.przedmioty["kot_rycerz_kuchenny_miecz"].segmenty = {}
 D.przedmioty["tarcza_pokrywka_garnka"] = {
-	nazwa = "Pokrywka od Garnka",
+	nazwa = "Pot Lid",
 	slot = "OffHand",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1788,7 +1788,7 @@ D.przedmioty["tarcza_pokrywka_garnka"] = {
 }
 D.przedmioty["tarcza_pokrywka_garnka"].segmenty = {}
 D.przedmioty["kot_rycerz_mleczarz_miecz"] = {
-	nazwa = "Zardzewiały Kordelas",
+	nazwa = "Rusty Cutlass",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1804,7 +1804,7 @@ D.przedmioty["kot_rycerz_mleczarz_miecz"] = {
 }
 D.przedmioty["kot_rycerz_mleczarz_miecz"].segmenty = {}
 D.przedmioty["tarcza_dno_banki"] = {
-	nazwa = "Dno Bańki na Mleko",
+	nazwa = "Milk Churn Shield",
 	slot = "OffHand",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1820,7 +1820,7 @@ D.przedmioty["tarcza_dno_banki"] = {
 }
 D.przedmioty["tarcza_dno_banki"].segmenty = {}
 D.przedmioty["kot_rycerz_giermek_miecz"] = {
-	nazwa = "Miecz Giermka",
+	nazwa = "Squire's Sword",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1836,7 +1836,7 @@ D.przedmioty["kot_rycerz_giermek_miecz"] = {
 }
 D.przedmioty["kot_rycerz_giermek_miecz"].segmenty = {}
 D.przedmioty["tarcza_giermka"] = {
-	nazwa = "Tarcza Giermka",
+	nazwa = "Squire's Shield",
 	slot = "OffHand",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1852,7 +1852,7 @@ D.przedmioty["tarcza_giermka"] = {
 }
 D.przedmioty["tarcza_giermka"].segmenty = {}
 D.przedmioty["bagno_miecz_z_wiosla"] = {
-	nazwa = "Miecz z Wiosła",
+	nazwa = "Oar Sword",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1868,7 +1868,7 @@ D.przedmioty["bagno_miecz_z_wiosla"] = {
 }
 D.przedmioty["bagno_miecz_z_wiosla"].segmenty = {}
 D.przedmioty["tarcza_kolo_ratunkowe"] = {
-	nazwa = "Koło Ratunkowe",
+	nazwa = "Life Ring",
 	slot = "OffHand",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1884,7 +1884,7 @@ D.przedmioty["tarcza_kolo_ratunkowe"] = {
 }
 D.przedmioty["tarcza_kolo_ratunkowe"].segmenty = {}
 D.przedmioty["bagno_miecz_z_huby"] = {
-	nazwa = "Miecz z Huby",
+	nazwa = "Fungus Sword",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1900,7 +1900,7 @@ D.przedmioty["bagno_miecz_z_huby"] = {
 }
 D.przedmioty["bagno_miecz_z_huby"].segmenty = {}
 D.przedmioty["tarcza_kapelusz_muchomora"] = {
-	nazwa = "Kapelusz Muchomora",
+	nazwa = "Toadstool Cap",
 	slot = "OffHand",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1916,7 +1916,7 @@ D.przedmioty["tarcza_kapelusz_muchomora"] = {
 }
 D.przedmioty["tarcza_kapelusz_muchomora"].segmenty = {}
 D.przedmioty["bagno_komarza_szpada"] = {
-	nazwa = "Komarza Szpada",
+	nazwa = "Mosquito Rapier",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1932,7 +1932,7 @@ D.przedmioty["bagno_komarza_szpada"] = {
 }
 D.przedmioty["bagno_komarza_szpada"].segmenty = {}
 D.przedmioty["tarcza_packa_na_muchy"] = {
-	nazwa = "Wielka Packa na Muchy",
+	nazwa = "Giant Fly Swatter",
 	slot = "OffHand",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1948,7 +1948,7 @@ D.przedmioty["tarcza_packa_na_muchy"] = {
 }
 D.przedmioty["tarcza_packa_na_muchy"].segmenty = {}
 D.przedmioty["bagno_zebata_szabla"] = {
-	nazwa = "Zębata Szabla Kłodokłapa",
+	nazwa = "Logjaw's Toothy Saber",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1964,7 +1964,7 @@ D.przedmioty["bagno_zebata_szabla"] = {
 }
 D.przedmioty["bagno_zebata_szabla"].segmenty = {}
 D.przedmioty["tarcza_pancerz_klodoklapa"] = {
-	nazwa = "Tarcza z Pancerza Kłodokłapa",
+	nazwa = "Logjaw Shell Shield",
 	slot = "OffHand",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1980,7 +1980,7 @@ D.przedmioty["tarcza_pancerz_klodoklapa"] = {
 }
 D.przedmioty["tarcza_pancerz_klodoklapa"].segmenty = {}
 D.przedmioty["legenda_krol_topieli"] = {
-	nazwa = "Szabla Króla Topieli",
+	nazwa = "Drowned King's Saber",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -1996,7 +1996,7 @@ D.przedmioty["legenda_krol_topieli"] = {
 }
 D.przedmioty["legenda_krol_topieli"].segmenty = {}
 D.przedmioty["tarcza_muszla_przyplywu"] = {
-	nazwa = "Muszla Przypływu",
+	nazwa = "Tide Shell",
 	slot = "OffHand",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2012,7 +2012,7 @@ D.przedmioty["tarcza_muszla_przyplywu"] = {
 }
 D.przedmioty["tarcza_muszla_przyplywu"].segmenty = {}
 D.przedmioty["dzungla_maczeta_turysty"] = {
-	nazwa = "Maczeta Turysty",
+	nazwa = "Tourist's Machete",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2028,7 +2028,7 @@ D.przedmioty["dzungla_maczeta_turysty"] = {
 }
 D.przedmioty["dzungla_maczeta_turysty"].segmenty = {}
 D.przedmioty["tarcza_parasol_plazowy"] = {
-	nazwa = "Parasol Plażowy",
+	nazwa = "Beach Umbrella",
 	slot = "OffHand",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2044,7 +2044,7 @@ D.przedmioty["tarcza_parasol_plazowy"] = {
 }
 D.przedmioty["tarcza_parasol_plazowy"].segmenty = {}
 D.przedmioty["dzungla_ananasowy_miecz"] = {
-	nazwa = "Ananasowy Miecz",
+	nazwa = "Pineapple Sword",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2060,7 +2060,7 @@ D.przedmioty["dzungla_ananasowy_miecz"] = {
 }
 D.przedmioty["dzungla_ananasowy_miecz"].segmenty = {}
 D.przedmioty["tarcza_plaster_ananasa"] = {
-	nazwa = "Plaster Ananasa",
+	nazwa = "Pineapple Slice",
 	slot = "OffHand",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2076,7 +2076,7 @@ D.przedmioty["tarcza_plaster_ananasa"] = {
 }
 D.przedmioty["tarcza_plaster_ananasa"].segmenty = {}
 D.przedmioty["dzungla_pierzasta_szabla"] = {
-	nazwa = "Pierzasta Szabla",
+	nazwa = "Feathered Saber",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2092,7 +2092,7 @@ D.przedmioty["dzungla_pierzasta_szabla"] = {
 }
 D.przedmioty["dzungla_pierzasta_szabla"].segmenty = {}
 D.przedmioty["tarcza_kolo_sterowe"] = {
-	nazwa = "Koło Sterowe",
+	nazwa = "Ship's Wheel",
 	slot = "OffHand",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2108,7 +2108,7 @@ D.przedmioty["tarcza_kolo_sterowe"] = {
 }
 D.przedmioty["tarcza_kolo_sterowe"].segmenty = {}
 D.przedmioty["dzungla_ostrze_slonca"] = {
-	nazwa = "Ostrze Słonecznego Kamienia",
+	nazwa = "Sunstone Blade",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2124,7 +2124,7 @@ D.przedmioty["dzungla_ostrze_slonca"] = {
 }
 D.przedmioty["dzungla_ostrze_slonca"].segmenty = {}
 D.przedmioty["legenda_pancernik"] = {
-	nazwa = "Kamienny Młot Pancernika Ruin",
+	nazwa = "Ruin Armadillo Hammer",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2140,7 +2140,7 @@ D.przedmioty["legenda_pancernik"] = {
 }
 D.przedmioty["legenda_pancernik"].segmenty = {}
 D.przedmioty["tarcza_skrzydlo_smoka"] = {
-	nazwa = "Skrzydło Smoka Burzy",
+	nazwa = "Storm Dragon Wing",
 	slot = "OffHand",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2156,7 +2156,7 @@ D.przedmioty["tarcza_skrzydlo_smoka"] = {
 }
 D.przedmioty["tarcza_skrzydlo_smoka"].segmenty = {}
 D.przedmioty["tarcza_zwiniety_pancernik"] = {
-	nazwa = "Zwinięty Pancernik",
+	nazwa = "Curled Armadillo",
 	slot = "OffHand",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2172,7 +2172,7 @@ D.przedmioty["tarcza_zwiniety_pancernik"] = {
 }
 D.przedmioty["tarcza_zwiniety_pancernik"].segmenty = {}
 D.przedmioty["unique_smok"] = {
-	nazwa = "Miecz Gromu",
+	nazwa = "Thunder Sword",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2188,7 +2188,7 @@ D.przedmioty["unique_smok"] = {
 }
 D.przedmioty["unique_smok"].segmenty = {}
 D.przedmioty["zwiad_proca_z_galezi"] = {
-	nazwa = "Proca z Gałęzi",
+	nazwa = "Branch Slingshot",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2204,7 +2204,7 @@ D.przedmioty["zwiad_proca_z_galezi"] = {
 }
 D.przedmioty["zwiad_proca_z_galezi"].segmenty = {}
 D.przedmioty["zwiad_luk_z_wieszaka"] = {
-	nazwa = "Łuk z Wieszaka",
+	nazwa = "Coat Hanger Bow",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2220,7 +2220,7 @@ D.przedmioty["zwiad_luk_z_wieszaka"] = {
 }
 D.przedmioty["zwiad_luk_z_wieszaka"].segmenty = {}
 D.przedmioty["zwiad_noz_do_masla"] = {
-	nazwa = "Nóż do Masła",
+	nazwa = "Butter Knife",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2236,7 +2236,7 @@ D.przedmioty["zwiad_noz_do_masla"] = {
 }
 D.przedmioty["zwiad_noz_do_masla"].segmenty = {}
 D.przedmioty["zwiad_sztylet_z_szyszki"] = {
-	nazwa = "Sztylet z Szyszki",
+	nazwa = "Pinecone Dagger",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2252,7 +2252,7 @@ D.przedmioty["zwiad_sztylet_z_szyszki"] = {
 }
 D.przedmioty["zwiad_sztylet_z_szyszki"].segmenty = {}
 D.przedmioty["zwiad_luk_tropiciela"] = {
-	nazwa = "Łuk Tropiciela",
+	nazwa = "Tracker's Bow",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2269,7 +2269,7 @@ D.przedmioty["zwiad_luk_tropiciela"] = {
 }
 D.przedmioty["zwiad_luk_tropiciela"].segmenty = {}
 D.przedmioty["bagno_proca_z_drewna"] = {
-	nazwa = "Proca z Wyrzuconego Drewna",
+	nazwa = "Driftwood Slingshot",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2285,7 +2285,7 @@ D.przedmioty["bagno_proca_z_drewna"] = {
 }
 D.przedmioty["bagno_proca_z_drewna"].segmenty = {}
 D.przedmioty["bagno_trzcinowy_luk"] = {
-	nazwa = "Trzcinowy Łuk",
+	nazwa = "Reed Bow",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2301,7 +2301,7 @@ D.przedmioty["bagno_trzcinowy_luk"] = {
 }
 D.przedmioty["bagno_trzcinowy_luk"].segmenty = {}
 D.przedmioty["bagno_luk_wazki"] = {
-	nazwa = "Łuk Ważki",
+	nazwa = "Dragonfly Bow",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2317,7 +2317,7 @@ D.przedmioty["bagno_luk_wazki"] = {
 }
 D.przedmioty["bagno_luk_wazki"].segmenty = {}
 D.przedmioty["bagno_luk_rechotka"] = {
-	nazwa = "Łuk Rechotka",
+	nazwa = "Croaker Bow",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2333,7 +2333,7 @@ D.przedmioty["bagno_luk_rechotka"] = {
 }
 D.przedmioty["bagno_luk_rechotka"].segmenty = {}
 D.przedmioty["legenda_lowca_ognikow"] = {
-	nazwa = "Łuk Łowcy Błędnych Ogników",
+	nazwa = "Wisp Hunter's Bow",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2349,7 +2349,7 @@ D.przedmioty["legenda_lowca_ognikow"] = {
 }
 D.przedmioty["legenda_lowca_ognikow"].segmenty = {}
 D.przedmioty["dzungla_luk_z_mapa"] = {
-	nazwa = "Łuk z Mapą Skarbów",
+	nazwa = "Treasure Map Bow",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2365,7 +2365,7 @@ D.przedmioty["dzungla_luk_z_mapa"] = {
 }
 D.przedmioty["dzungla_luk_z_mapa"].segmenty = {}
 D.przedmioty["dzungla_bananowy_luk"] = {
-	nazwa = "Bananowy Łuk",
+	nazwa = "Banana Bow",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2381,7 +2381,7 @@ D.przedmioty["dzungla_bananowy_luk"] = {
 }
 D.przedmioty["dzungla_bananowy_luk"].segmenty = {}
 D.przedmioty["dzungla_teczowy_luk"] = {
-	nazwa = "Tęczowy Łuk",
+	nazwa = "Rainbow Bow",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2397,7 +2397,7 @@ D.przedmioty["dzungla_teczowy_luk"] = {
 }
 D.przedmioty["dzungla_teczowy_luk"].segmenty = {}
 D.przedmioty["dzungla_luk_jaguara"] = {
-	nazwa = "Łuk Jaguara",
+	nazwa = "Jaguar Bow",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2413,7 +2413,7 @@ D.przedmioty["dzungla_luk_jaguara"] = {
 }
 D.przedmioty["dzungla_luk_jaguara"].segmenty = {}
 D.przedmioty["legenda_jaguar"] = {
-	nazwa = "Łuk Jaguara Cienia",
+	nazwa = "Shadow Jaguar Bow",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2429,7 +2429,7 @@ D.przedmioty["legenda_jaguar"] = {
 }
 D.przedmioty["legenda_jaguar"].segmenty = {}
 D.przedmioty["unique_ninja"] = {
-	nazwa = "Łuk Nowiu",
+	nazwa = "New Moon Bow",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2445,7 +2445,7 @@ D.przedmioty["unique_ninja"] = {
 }
 D.przedmioty["unique_ninja"].segmenty = {}
 D.przedmioty["mag_rozdzka_z_patyka"] = {
-	nazwa = "Różdżka z Patyka",
+	nazwa = "Stick Wand",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2461,7 +2461,7 @@ D.przedmioty["mag_rozdzka_z_patyka"] = {
 }
 D.przedmioty["mag_rozdzka_z_patyka"].segmenty = {}
 D.przedmioty["mag_kostur_z_miotly"] = {
-	nazwa = "Kostur z Miotły",
+	nazwa = "Broomstick Staff",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2477,7 +2477,7 @@ D.przedmioty["mag_kostur_z_miotly"] = {
 }
 D.przedmioty["mag_kostur_z_miotly"].segmenty = {}
 D.przedmioty["mag_walek_czarodziejski"] = {
-	nazwa = "Wałek Czarodziejski",
+	nazwa = "Magic Rolling Pin",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2493,7 +2493,7 @@ D.przedmioty["mag_walek_czarodziejski"] = {
 }
 D.przedmioty["mag_walek_czarodziejski"].segmenty = {}
 D.przedmioty["mag_rozdzka_ze_swieczki"] = {
-	nazwa = "Różdżka ze Świeczki",
+	nazwa = "Candle Wand",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2509,7 +2509,7 @@ D.przedmioty["mag_rozdzka_ze_swieczki"] = {
 }
 D.przedmioty["mag_rozdzka_ze_swieczki"].segmenty = {}
 D.przedmioty["mag_kostur_ucznia"] = {
-	nazwa = "Kostur Ucznia",
+	nazwa = "Apprentice's Staff",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2526,7 +2526,7 @@ D.przedmioty["mag_kostur_ucznia"] = {
 }
 D.przedmioty["mag_kostur_ucznia"].segmenty = {}
 D.przedmioty["bagno_wedka_czarodzieja"] = {
-	nazwa = "Wędka Czarodzieja",
+	nazwa = "Wizard's Fishing Rod",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2542,7 +2542,7 @@ D.przedmioty["bagno_wedka_czarodzieja"] = {
 }
 D.przedmioty["bagno_wedka_czarodzieja"].segmenty = {}
 D.przedmioty["bagno_kostur_zarodnikow"] = {
-	nazwa = "Kostur Zarodników",
+	nazwa = "Spore Staff",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2558,7 +2558,7 @@ D.przedmioty["bagno_kostur_zarodnikow"] = {
 }
 D.przedmioty["bagno_kostur_zarodnikow"].segmenty = {}
 D.przedmioty["bagno_kostur_swietlikow"] = {
-	nazwa = "Kostur z Siatką na Świetliki",
+	nazwa = "Firefly Net Staff",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2574,7 +2574,7 @@ D.przedmioty["bagno_kostur_swietlikow"] = {
 }
 D.przedmioty["bagno_kostur_swietlikow"].segmenty = {}
 D.przedmioty["bagno_kostur_bulgotnika"] = {
-	nazwa = "Kostur Bulgotnika",
+	nazwa = "Bubbler's Staff",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2590,7 +2590,7 @@ D.przedmioty["bagno_kostur_bulgotnika"] = {
 }
 D.przedmioty["bagno_kostur_bulgotnika"].segmenty = {}
 D.przedmioty["legenda_arcydruid"] = {
-	nazwa = "Kostur Pradawnej Ropuchy",
+	nazwa = "Ancient Toad Staff",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2606,7 +2606,7 @@ D.przedmioty["legenda_arcydruid"] = {
 }
 D.przedmioty["legenda_arcydruid"].segmenty = {}
 D.przedmioty["dzungla_kij_do_selfie"] = {
-	nazwa = "Kij do Selfie",
+	nazwa = "Selfie Stick",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2622,7 +2622,7 @@ D.przedmioty["dzungla_kij_do_selfie"] = {
 }
 D.przedmioty["dzungla_kij_do_selfie"].segmenty = {}
 D.przedmioty["dzungla_kokosowa_laska"] = {
-	nazwa = "Kokosowa Laska",
+	nazwa = "Coconut Cane",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2638,7 +2638,7 @@ D.przedmioty["dzungla_kokosowa_laska"] = {
 }
 D.przedmioty["dzungla_kokosowa_laska"].segmenty = {}
 D.przedmioty["dzungla_papuzi_kostur"] = {
-	nazwa = "Papuzi Kostur",
+	nazwa = "Parrot Staff",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2654,7 +2654,7 @@ D.przedmioty["dzungla_papuzi_kostur"] = {
 }
 D.przedmioty["dzungla_papuzi_kostur"].segmenty = {}
 D.przedmioty["dzungla_kostur_slonca"] = {
-	nazwa = "Kostur Złotego Słońca",
+	nazwa = "Golden Sun Staff",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2670,7 +2670,7 @@ D.przedmioty["dzungla_kostur_slonca"] = {
 }
 D.przedmioty["dzungla_kostur_slonca"].segmenty = {}
 D.przedmioty["legenda_kaplan_zacmienia"] = {
-	nazwa = "Berło Zaćmienia",
+	nazwa = "Eclipse Scepter",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2686,7 +2686,7 @@ D.przedmioty["legenda_kaplan_zacmienia"] = {
 }
 D.przedmioty["legenda_kaplan_zacmienia"].segmenty = {}
 D.przedmioty["unique_arcykot"] = {
-	nazwa = "Kostur Czarnej Dziury",
+	nazwa = "Black Hole Staff",
 	slot = "Weapon",
 	kategoria = "Weapons",
 	cialo = "dowolne",
@@ -2702,7 +2702,7 @@ D.przedmioty["unique_arcykot"] = {
 }
 D.przedmioty["unique_arcykot"].segmenty = {}
 D.przedmioty["kot_rycerz_podworkowy_buty"] = {
-	nazwa = "Kalosze Dziadka",
+	nazwa = "Grandpa's Wellies",
 	slot = "Boots",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2712,7 +2712,7 @@ D.przedmioty["kot_rycerz_podworkowy_buty"] = {
 }
 D.przedmioty["kot_rycerz_podworkowy_buty"].segmenty = {}
 D.przedmioty["kot_rycerz_podworkowy_helm"] = {
-	nazwa = "Garnek po Zupie",
+	nazwa = "Soup Pot Helmet",
 	slot = "Helmet",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2722,7 +2722,7 @@ D.przedmioty["kot_rycerz_podworkowy_helm"] = {
 }
 D.przedmioty["kot_rycerz_podworkowy_helm"].segmenty = {}
 D.przedmioty["kot_rycerz_podworkowy_pas"] = {
-	nazwa = "Sznurek do Snopków",
+	nazwa = "Twine Belt",
 	slot = "Belt",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2732,7 +2732,7 @@ D.przedmioty["kot_rycerz_podworkowy_pas"] = {
 }
 D.przedmioty["kot_rycerz_podworkowy_pas"].segmenty = {}
 D.przedmioty["kot_rycerz_podworkowy_rekawice"] = {
-	nazwa = "Rękawice z Dziurawych Skarpet",
+	nazwa = "Holey Sock Gloves",
 	slot = "Gloves",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2742,7 +2742,7 @@ D.przedmioty["kot_rycerz_podworkowy_rekawice"] = {
 }
 D.przedmioty["kot_rycerz_podworkowy_rekawice"].segmenty = {}
 D.przedmioty["kot_rycerz_podworkowy_zbroja"] = {
-	nazwa = "Napierśnik z Tary",
+	nazwa = "Washboard Breastplate",
 	slot = "Chest",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2752,7 +2752,7 @@ D.przedmioty["kot_rycerz_podworkowy_zbroja"] = {
 }
 D.przedmioty["kot_rycerz_podworkowy_zbroja"].segmenty = {}
 D.przedmioty["kot_rycerz_targowy_buty"] = {
-	nazwa = "Trepy z Podkową",
+	nazwa = "Horseshoe Clogs",
 	slot = "Boots",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2762,7 +2762,7 @@ D.przedmioty["kot_rycerz_targowy_buty"] = {
 }
 D.przedmioty["kot_rycerz_targowy_buty"].segmenty = {}
 D.przedmioty["kot_rycerz_targowy_helm"] = {
-	nazwa = "Durszlak Bojowy",
+	nazwa = "Battle Colander",
 	slot = "Helmet",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2772,7 +2772,7 @@ D.przedmioty["kot_rycerz_targowy_helm"] = {
 }
 D.przedmioty["kot_rycerz_targowy_helm"].segmenty = {}
 D.przedmioty["kot_rycerz_targowy_pas"] = {
-	nazwa = "Pas z Uprzęży",
+	nazwa = "Harness Belt",
 	slot = "Belt",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2782,7 +2782,7 @@ D.przedmioty["kot_rycerz_targowy_pas"] = {
 }
 D.przedmioty["kot_rycerz_targowy_pas"].segmenty = {}
 D.przedmioty["kot_rycerz_targowy_rekawice"] = {
-	nazwa = "Rękawice Ogrodnika",
+	nazwa = "Gardening Gloves",
 	slot = "Gloves",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2792,7 +2792,7 @@ D.przedmioty["kot_rycerz_targowy_rekawice"] = {
 }
 D.przedmioty["kot_rycerz_targowy_rekawice"].segmenty = {}
 D.przedmioty["kot_rycerz_targowy_zbroja"] = {
-	nazwa = "Kolczuga z Kapsli",
+	nazwa = "Bottle Cap Mail",
 	slot = "Chest",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2802,7 +2802,7 @@ D.przedmioty["kot_rycerz_targowy_zbroja"] = {
 }
 D.przedmioty["kot_rycerz_targowy_zbroja"].segmenty = {}
 D.przedmioty["kot_rycerz_kuchenny_buty"] = {
-	nazwa = "Kapcie Pancerne",
+	nazwa = "Armored Slippers",
 	slot = "Boots",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2812,7 +2812,7 @@ D.przedmioty["kot_rycerz_kuchenny_buty"] = {
 }
 D.przedmioty["kot_rycerz_kuchenny_buty"].segmenty = {}
 D.przedmioty["kot_rycerz_kuchenny_helm"] = {
-	nazwa = "Kask z Kubła",
+	nazwa = "Bucket Helmet",
 	slot = "Helmet",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2822,7 +2822,7 @@ D.przedmioty["kot_rycerz_kuchenny_helm"] = {
 }
 D.przedmioty["kot_rycerz_kuchenny_helm"].segmenty = {}
 D.przedmioty["kot_rycerz_kuchenny_pas"] = {
-	nazwa = "Pas z Łańcucha Studni",
+	nazwa = "Well Chain Belt",
 	slot = "Belt",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2832,7 +2832,7 @@ D.przedmioty["kot_rycerz_kuchenny_pas"] = {
 }
 D.przedmioty["kot_rycerz_kuchenny_pas"].segmenty = {}
 D.przedmioty["kot_rycerz_kuchenny_rekawice"] = {
-	nazwa = "Mitenki z Łańcucha",
+	nazwa = "Chain Mittens",
 	slot = "Gloves",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2842,7 +2842,7 @@ D.przedmioty["kot_rycerz_kuchenny_rekawice"] = {
 }
 D.przedmioty["kot_rycerz_kuchenny_rekawice"].segmenty = {}
 D.przedmioty["kot_rycerz_kuchenny_zbroja"] = {
-	nazwa = "Napierśnik z Patelni",
+	nazwa = "Frying Pan Breastplate",
 	slot = "Chest",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2852,7 +2852,7 @@ D.przedmioty["kot_rycerz_kuchenny_zbroja"] = {
 }
 D.przedmioty["kot_rycerz_kuchenny_zbroja"].segmenty = {}
 D.przedmioty["kot_rycerz_mleczarz_buty"] = {
-	nazwa = "Buty Mleczarza",
+	nazwa = "Milkman Boots",
 	slot = "Boots",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2862,7 +2862,7 @@ D.przedmioty["kot_rycerz_mleczarz_buty"] = {
 }
 D.przedmioty["kot_rycerz_mleczarz_buty"].segmenty = {}
 D.przedmioty["kot_rycerz_mleczarz_helm"] = {
-	nazwa = "Hełm z Bańki na Mleko",
+	nazwa = "Milk Churn Helmet",
 	slot = "Helmet",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2872,7 +2872,7 @@ D.przedmioty["kot_rycerz_mleczarz_helm"] = {
 }
 D.przedmioty["kot_rycerz_mleczarz_helm"].segmenty = {}
 D.przedmioty["kot_rycerz_mleczarz_pas"] = {
-	nazwa = "Pas z Klamrą Patelni",
+	nazwa = "Pan Buckle Belt",
 	slot = "Belt",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2882,7 +2882,7 @@ D.przedmioty["kot_rycerz_mleczarz_pas"] = {
 }
 D.przedmioty["kot_rycerz_mleczarz_pas"].segmenty = {}
 D.przedmioty["kot_rycerz_mleczarz_rekawice"] = {
-	nazwa = "Rękawice Szermiercze",
+	nazwa = "Fencing Gloves",
 	slot = "Gloves",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2892,7 +2892,7 @@ D.przedmioty["kot_rycerz_mleczarz_rekawice"] = {
 }
 D.przedmioty["kot_rycerz_mleczarz_rekawice"].segmenty = {}
 D.przedmioty["kot_rycerz_mleczarz_zbroja"] = {
-	nazwa = "Przeszywanica Babci",
+	nazwa = "Granny's Gambeson",
 	slot = "Chest",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2902,7 +2902,7 @@ D.przedmioty["kot_rycerz_mleczarz_zbroja"] = {
 }
 D.przedmioty["kot_rycerz_mleczarz_zbroja"].segmenty = {}
 D.przedmioty["kot_rycerz_giermek_buty"] = {
-	nazwa = "Trzewiki Giermka",
+	nazwa = "Squire Boots",
 	slot = "Boots",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2912,7 +2912,7 @@ D.przedmioty["kot_rycerz_giermek_buty"] = {
 }
 D.przedmioty["kot_rycerz_giermek_buty"].segmenty = {}
 D.przedmioty["kot_rycerz_giermek_helm"] = {
-	nazwa = "Hełm Giermka",
+	nazwa = "Squire Helmet",
 	slot = "Helmet",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2922,7 +2922,7 @@ D.przedmioty["kot_rycerz_giermek_helm"] = {
 }
 D.przedmioty["kot_rycerz_giermek_helm"].segmenty = {}
 D.przedmioty["kot_rycerz_giermek_pas"] = {
-	nazwa = "Pas Giermka",
+	nazwa = "Squire Belt",
 	slot = "Belt",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2932,7 +2932,7 @@ D.przedmioty["kot_rycerz_giermek_pas"] = {
 }
 D.przedmioty["kot_rycerz_giermek_pas"].segmenty = {}
 D.przedmioty["kot_rycerz_giermek_rekawice"] = {
-	nazwa = "Rękawice Giermka",
+	nazwa = "Squire Gloves",
 	slot = "Gloves",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2942,7 +2942,7 @@ D.przedmioty["kot_rycerz_giermek_rekawice"] = {
 }
 D.przedmioty["kot_rycerz_giermek_rekawice"].segmenty = {}
 D.przedmioty["kot_rycerz_giermek_zbroja"] = {
-	nazwa = "Kirys Giermka",
+	nazwa = "Squire Cuirass",
 	slot = "Chest",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2952,7 +2952,7 @@ D.przedmioty["kot_rycerz_giermek_zbroja"] = {
 }
 D.przedmioty["kot_rycerz_giermek_zbroja"].segmenty = {}
 D.przedmioty["zwiad_kaptur_z_worka"] = {
-	nazwa = "Kaptur z Worka po Ziemniakach",
+	nazwa = "Potato Sack Hood",
 	slot = "Helmet",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2962,7 +2962,7 @@ D.przedmioty["zwiad_kaptur_z_worka"] = {
 }
 D.przedmioty["zwiad_kaptur_z_worka"].segmenty = {}
 D.przedmioty["zwiad_kurtka_z_kory"] = {
-	nazwa = "Kurtka z Kory",
+	nazwa = "Bark Jacket",
 	slot = "Chest",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2972,7 +2972,7 @@ D.przedmioty["zwiad_kurtka_z_kory"] = {
 }
 D.przedmioty["zwiad_kurtka_z_kory"].segmenty = {}
 D.przedmioty["zwiad_pasek_z_pnacza"] = {
-	nazwa = "Pasek z Pnącza",
+	nazwa = "Vine Belt",
 	slot = "Belt",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2982,7 +2982,7 @@ D.przedmioty["zwiad_pasek_z_pnacza"] = {
 }
 D.przedmioty["zwiad_pasek_z_pnacza"].segmenty = {}
 D.przedmioty["zwiad_rekawiczki_bez_palcow"] = {
-	nazwa = "Rękawiczki bez Palców",
+	nazwa = "Fingerless Gloves",
 	slot = "Gloves",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -2992,7 +2992,7 @@ D.przedmioty["zwiad_rekawiczki_bez_palcow"] = {
 }
 D.przedmioty["zwiad_rekawiczki_bez_palcow"].segmenty = {}
 D.przedmioty["zwiad_trampki_wiewiorki"] = {
-	nazwa = "Trampki Wiewiórki",
+	nazwa = "Squirrel Sneakers",
 	slot = "Boots",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3002,7 +3002,7 @@ D.przedmioty["zwiad_trampki_wiewiorki"] = {
 }
 D.przedmioty["zwiad_trampki_wiewiorki"].segmenty = {}
 D.przedmioty["zwiad_czapka_grzybiarza"] = {
-	nazwa = "Czapka Grzybiarza",
+	nazwa = "Mushroom Picker Hat",
 	slot = "Helmet",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3012,7 +3012,7 @@ D.przedmioty["zwiad_czapka_grzybiarza"] = {
 }
 D.przedmioty["zwiad_czapka_grzybiarza"].segmenty = {}
 D.przedmioty["zwiad_kamizelka_z_kieszeniami"] = {
-	nazwa = "Kamizelka z Kieszeniami",
+	nazwa = "Pocket Vest",
 	slot = "Chest",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3022,7 +3022,7 @@ D.przedmioty["zwiad_kamizelka_z_kieszeniami"] = {
 }
 D.przedmioty["zwiad_kamizelka_z_kieszeniami"].segmenty = {}
 D.przedmioty["zwiad_lapcie_z_lyka"] = {
-	nazwa = "Łapcie z Łyka",
+	nazwa = "Bast Shoes",
 	slot = "Boots",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3032,7 +3032,7 @@ D.przedmioty["zwiad_lapcie_z_lyka"] = {
 }
 D.przedmioty["zwiad_lapcie_z_lyka"].segmenty = {}
 D.przedmioty["zwiad_pas_zbieracza"] = {
-	nazwa = "Pas Zbieracza z Woreczkami",
+	nazwa = "Pouch Belt",
 	slot = "Belt",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3042,7 +3042,7 @@ D.przedmioty["zwiad_pas_zbieracza"] = {
 }
 D.przedmioty["zwiad_pas_zbieracza"].segmenty = {}
 D.przedmioty["zwiad_rekawice_zbieracza_jagod"] = {
-	nazwa = "Rękawice Zbieracza Jagód",
+	nazwa = "Berry Picker Gloves",
 	slot = "Gloves",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3052,7 +3052,7 @@ D.przedmioty["zwiad_rekawice_zbieracza_jagod"] = {
 }
 D.przedmioty["zwiad_rekawice_zbieracza_jagod"].segmenty = {}
 D.przedmioty["zwiad_kubrak_drwala"] = {
-	nazwa = "Kubrak Drwala",
+	nazwa = "Lumberjack Vest",
 	slot = "Chest",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3062,7 +3062,7 @@ D.przedmioty["zwiad_kubrak_drwala"] = {
 }
 D.przedmioty["zwiad_kubrak_drwala"].segmenty = {}
 D.przedmioty["zwiad_mokasyny_z_lisci"] = {
-	nazwa = "Mokasyny z Liści",
+	nazwa = "Leaf Moccasins",
 	slot = "Boots",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3072,7 +3072,7 @@ D.przedmioty["zwiad_mokasyny_z_lisci"] = {
 }
 D.przedmioty["zwiad_mokasyny_z_lisci"].segmenty = {}
 D.przedmioty["zwiad_opaska_z_lopianu"] = {
-	nazwa = "Opaska z Łopianu",
+	nazwa = "Burdock Headband",
 	slot = "Helmet",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3082,7 +3082,7 @@ D.przedmioty["zwiad_opaska_z_lopianu"] = {
 }
 D.przedmioty["zwiad_opaska_z_lopianu"].segmenty = {}
 D.przedmioty["zwiad_opaski_lucznika"] = {
-	nazwa = "Opaski Łucznika",
+	nazwa = "Archer Bracers",
 	slot = "Gloves",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3092,7 +3092,7 @@ D.przedmioty["zwiad_opaski_lucznika"] = {
 }
 D.przedmioty["zwiad_opaski_lucznika"].segmenty = {}
 D.przedmioty["zwiad_pas_z_szyszkami"] = {
-	nazwa = "Pas z Szyszkami",
+	nazwa = "Pinecone Belt",
 	slot = "Belt",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3102,7 +3102,7 @@ D.przedmioty["zwiad_pas_z_szyszkami"] = {
 }
 D.przedmioty["zwiad_pas_z_szyszkami"].segmenty = {}
 D.przedmioty["zwiad_buty_klusownika"] = {
-	nazwa = "Buty Kłusownika",
+	nazwa = "Poacher Boots",
 	slot = "Boots",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3112,7 +3112,7 @@ D.przedmioty["zwiad_buty_klusownika"] = {
 }
 D.przedmioty["zwiad_buty_klusownika"].segmenty = {}
 D.przedmioty["zwiad_kaptur_klusownika"] = {
-	nazwa = "Kaptur Kłusownika",
+	nazwa = "Poacher Hood",
 	slot = "Helmet",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3122,7 +3122,7 @@ D.przedmioty["zwiad_kaptur_klusownika"] = {
 }
 D.przedmioty["zwiad_kaptur_klusownika"].segmenty = {}
 D.przedmioty["zwiad_pas_klusownika"] = {
-	nazwa = "Pas Kłusownika",
+	nazwa = "Poacher Belt",
 	slot = "Belt",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3132,7 +3132,7 @@ D.przedmioty["zwiad_pas_klusownika"] = {
 }
 D.przedmioty["zwiad_pas_klusownika"].segmenty = {}
 D.przedmioty["zwiad_plaszcz_z_mchu"] = {
-	nazwa = "Płaszcz z Mchu",
+	nazwa = "Moss Cloak",
 	slot = "Chest",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3142,7 +3142,7 @@ D.przedmioty["zwiad_plaszcz_z_mchu"] = {
 }
 D.przedmioty["zwiad_plaszcz_z_mchu"].segmenty = {}
 D.przedmioty["zwiad_rekawice_z_pajeczyny"] = {
-	nazwa = "Rękawice z Pajęczyny",
+	nazwa = "Cobweb Gloves",
 	slot = "Gloves",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3152,7 +3152,7 @@ D.przedmioty["zwiad_rekawice_z_pajeczyny"] = {
 }
 D.przedmioty["zwiad_rekawice_z_pajeczyny"].segmenty = {}
 D.przedmioty["mag_kapcie_z_pomponem"] = {
-	nazwa = "Kapcie z Pomponem",
+	nazwa = "Pom-Pom Slippers",
 	slot = "Boots",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3162,7 +3162,7 @@ D.przedmioty["mag_kapcie_z_pomponem"] = {
 }
 D.przedmioty["mag_kapcie_z_pomponem"].segmenty = {}
 D.przedmioty["mag_rekawice_do_zmywania"] = {
-	nazwa = "Rękawice do Zmywania",
+	nazwa = "Dish Gloves",
 	slot = "Gloves",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3172,7 +3172,7 @@ D.przedmioty["mag_rekawice_do_zmywania"] = {
 }
 D.przedmioty["mag_rekawice_do_zmywania"].segmenty = {}
 D.przedmioty["mag_szlafrok_w_gwiazdki"] = {
-	nazwa = "Szlafrok w Gwiazdki",
+	nazwa = "Starry Bathrobe",
 	slot = "Chest",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3182,7 +3182,7 @@ D.przedmioty["mag_szlafrok_w_gwiazdki"] = {
 }
 D.przedmioty["mag_szlafrok_w_gwiazdki"].segmenty = {}
 D.przedmioty["mag_sznur_od_szlafroka"] = {
-	nazwa = "Sznur od Szlafroka",
+	nazwa = "Bathrobe Cord",
 	slot = "Belt",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3192,7 +3192,7 @@ D.przedmioty["mag_sznur_od_szlafroka"] = {
 }
 D.przedmioty["mag_sznur_od_szlafroka"].segmenty = {}
 D.przedmioty["mag_szpiczasty_lejek"] = {
-	nazwa = "Szpiczasty Lejek",
+	nazwa = "Pointy Funnel",
 	slot = "Helmet",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3202,7 +3202,7 @@ D.przedmioty["mag_szpiczasty_lejek"] = {
 }
 D.przedmioty["mag_szpiczasty_lejek"].segmenty = {}
 D.przedmioty["mag_kapelusz_z_gazety"] = {
-	nazwa = "Kapelusz z Gazety",
+	nazwa = "Newspaper Hat",
 	slot = "Helmet",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3212,7 +3212,7 @@ D.przedmioty["mag_kapelusz_z_gazety"] = {
 }
 D.przedmioty["mag_kapelusz_z_gazety"].segmenty = {}
 D.przedmioty["mag_mitenki_w_gwiazdki"] = {
-	nazwa = "Mitenki w Gwiazdki",
+	nazwa = "Starry Mittens",
 	slot = "Gloves",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3222,7 +3222,7 @@ D.przedmioty["mag_mitenki_w_gwiazdki"] = {
 }
 D.przedmioty["mag_mitenki_w_gwiazdki"].segmenty = {}
 D.przedmioty["mag_peleryna_z_obrusa"] = {
-	nazwa = "Peleryna z Obrusa",
+	nazwa = "Tablecloth Cape",
 	slot = "Chest",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3232,7 +3232,7 @@ D.przedmioty["mag_peleryna_z_obrusa"] = {
 }
 D.przedmioty["mag_peleryna_z_obrusa"].segmenty = {}
 D.przedmioty["mag_sandaly_pielgrzyma"] = {
-	nazwa = "Sandały Pielgrzyma",
+	nazwa = "Pilgrim Sandals",
 	slot = "Boots",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3241,18 +3241,10 @@ D.przedmioty["mag_sandaly_pielgrzyma"] = {
 	strojKota = "mag_sandaly_pielgrzyma",
 }
 D.przedmioty["mag_sandaly_pielgrzyma"].segmenty = {}
-D.przedmioty["mag_szarfa_w_gwiazdki"] = {
-	nazwa = "Szarfa w Gwiazdki",
-	slot = "Belt",
-	kategoria = "Armor",
-	cialo = "dowolne",
-	klasy = { "mag" },
-	ukrywa = {},
-	strojKota = "mag_szarfa_w_gwiazdki",
-}
+D.przedmioty["mag_szarfa_w_gwiazdki"] = { nazwa = "Starry Scarf", slot = "Belt", kategoria = "Armor", cialo = "dowolne", klasy = { "mag" }, ukrywa = {}, strojKota = "mag_szarfa_w_gwiazdki" }
 D.przedmioty["mag_szarfa_w_gwiazdki"].segmenty = {}
 D.przedmioty["mag_pantofle_z_zawijasem"] = {
-	nazwa = "Pantofle z Zawijasem",
+	nazwa = "Curly Slippers",
 	slot = "Boots",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3261,10 +3253,10 @@ D.przedmioty["mag_pantofle_z_zawijasem"] = {
 	strojKota = "mag_pantofle_z_zawijasem",
 }
 D.przedmioty["mag_pantofle_z_zawijasem"].segmenty = {}
-D.przedmioty["mag_pas_z_fiolkami"] = { nazwa = "Pas z Fiolkami", slot = "Belt", kategoria = "Armor", cialo = "dowolne", klasy = { "mag" }, ukrywa = {}, strojKota = "mag_pas_z_fiolkami" }
+D.przedmioty["mag_pas_z_fiolkami"] = { nazwa = "Vial Belt", slot = "Belt", kategoria = "Armor", cialo = "dowolne", klasy = { "mag" }, ukrywa = {}, strojKota = "mag_pas_z_fiolkami" }
 D.przedmioty["mag_pas_z_fiolkami"].segmenty = {}
 D.przedmioty["mag_rekawiczki_kuglarza"] = {
-	nazwa = "Rękawiczki Kuglarza",
+	nazwa = "Juggler Gloves",
 	slot = "Gloves",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3273,18 +3265,10 @@ D.przedmioty["mag_rekawiczki_kuglarza"] = {
 	strojKota = "mag_rekawiczki_kuglarza",
 }
 D.przedmioty["mag_rekawiczki_kuglarza"].segmenty = {}
-D.przedmioty["mag_szata_z_zaslony"] = {
-	nazwa = "Szata z Zasłony",
-	slot = "Chest",
-	kategoria = "Armor",
-	cialo = "dowolne",
-	klasy = { "mag" },
-	ukrywa = {},
-	strojKota = "mag_szata_z_zaslony",
-}
+D.przedmioty["mag_szata_z_zaslony"] = { nazwa = "Curtain Robe", slot = "Chest", kategoria = "Armor", cialo = "dowolne", klasy = { "mag" }, ukrywa = {}, strojKota = "mag_szata_z_zaslony" }
 D.przedmioty["mag_szata_z_zaslony"].segmenty = {}
 D.przedmioty["mag_szlafmyca_medrca"] = {
-	nazwa = "Szlafmyca Mędrca",
+	nazwa = "Sage's Nightcap",
 	slot = "Helmet",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3293,10 +3277,10 @@ D.przedmioty["mag_szlafmyca_medrca"] = {
 	strojKota = "mag_szlafmyca_medrca",
 }
 D.przedmioty["mag_szlafmyca_medrca"].segmenty = {}
-D.przedmioty["mag_filcowe_buty"] = { nazwa = "Filcowe Buty", slot = "Boots", kategoria = "Armor", cialo = "dowolne", klasy = { "mag" }, ukrywa = {}, strojKota = "mag_filcowe_buty" }
+D.przedmioty["mag_filcowe_buty"] = { nazwa = "Felt Boots", slot = "Boots", kategoria = "Armor", cialo = "dowolne", klasy = { "mag" }, ukrywa = {}, strojKota = "mag_filcowe_buty" }
 D.przedmioty["mag_filcowe_buty"].segmenty = {}
 D.przedmioty["mag_kamizelka_alchemika"] = {
-	nazwa = "Kamizelka Alchemika",
+	nazwa = "Alchemist Vest",
 	slot = "Chest",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3305,10 +3289,10 @@ D.przedmioty["mag_kamizelka_alchemika"] = {
 	strojKota = "mag_kamizelka_alchemika",
 }
 D.przedmioty["mag_kamizelka_alchemika"].segmenty = {}
-D.przedmioty["mag_pas_alchemika"] = { nazwa = "Pas Alchemika", slot = "Belt", kategoria = "Armor", cialo = "dowolne", klasy = { "mag" }, ukrywa = {}, strojKota = "mag_pas_alchemika" }
+D.przedmioty["mag_pas_alchemika"] = { nazwa = "Alchemist Belt", slot = "Belt", kategoria = "Armor", cialo = "dowolne", klasy = { "mag" }, ukrywa = {}, strojKota = "mag_pas_alchemika" }
 D.przedmioty["mag_pas_alchemika"].segmenty = {}
 D.przedmioty["mag_rekawice_alchemika"] = {
-	nazwa = "Rękawice Alchemika",
+	nazwa = "Alchemist Gloves",
 	slot = "Gloves",
 	kategoria = "Armor",
 	cialo = "dowolne",
@@ -3318,7 +3302,7 @@ D.przedmioty["mag_rekawice_alchemika"] = {
 }
 D.przedmioty["mag_rekawice_alchemika"].segmenty = {}
 D.przedmioty["mag_turban_z_recznika"] = {
-	nazwa = "Turban z Ręcznika",
+	nazwa = "Towel Turban",
 	slot = "Helmet",
 	kategoria = "Armor",
 	cialo = "dowolne",

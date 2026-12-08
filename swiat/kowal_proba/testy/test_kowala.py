@@ -263,6 +263,8 @@ class TestDanych(unittest.TestCase):
         pl = re.compile(r"[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]|Rybk|Rybek|\bpróba|\bKuźn|\bKowal\b")
         widoczne = [x for t in D["teksty"].values() for x in (t if isinstance(t, list) else [t])]
         widoczne += list(D["nazwyKlas"].values()) + [s["nazwa"] for s in D["statystyki"]] + list(D["sloty"].values())
+        # 8.12.2026 (Karol): nazwy przedmiotów też po angielsku (pole nazwa_en katalogów)
+        widoczne += [p["nazwa"] for p in D["przedmioty"].values()]
         for x in widoczne:
             self.assertIsNone(pl.search(x), "polski napis dla gracza: %r" % x)
 
@@ -896,7 +898,8 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         self.assertIn(pid, self.atr("StrojProba_wojownik").split(","), "nowy przedmiot od razu założony")
         self.assertIn(pid, self.atr("KowalDostepne").split(","))
         lup = self.od_serwera("lup")
-        self.assertEqual(lup[-1], ["lup", D["przedmioty"][pid]["nazwa"], True])
+        # zdarzenie "lup", nazwa, nowy, zalozony (SerwerKowala, nagłówek) — nowy przedmiot od razu założony
+        self.assertEqual(lup[-1], ["lup", D["przedmioty"][pid]["nazwa"], True, True])
         po = self.bohater_stanu()
         self.assertNotEqual(przed, po, "przedmiot z łupu zmienia bohatera walki")
         # wygrana bez trafienia: licznik ochrony rośnie, nic nie wypada

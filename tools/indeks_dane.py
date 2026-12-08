@@ -72,6 +72,7 @@ def main():
     # 29.11.2026 (Paweł, D-182): przedmioty puli Lv 1–10 — bronie Maga i Zwiadowcy (bronie_klas_sklep.json) i zbroje
     # zestawów Lasu (zestawy_sklep.json) — żeby podpowiedź w sklepie i ekwipunku znała ich statystyki. Zbroje mają
     # w grze nazwy angielskie z src/shared/StrojeKota.luau (tabela OPISY). Ikon tu nie ma: są 2D w Shared.Items.
+    # 8.12.2026 (Karol): bronie też po angielsku — pole nazwa_en katalogów (swiat/postacie/nazwy_en.py).
     en = dict(re.findall(r'^\t(\w+) = \{ "([^"]+)", "[^"]+", "rbxassetid://\d+", "\w+" \},$',
                          (ROOT / "src/shared/StrojeKota.luau").read_text(encoding="utf-8"), re.M))
     pula = []
@@ -98,7 +99,7 @@ def main():
         klasy = x.get("klasy") or [x["klasa"]]
         zestaw = zestaw_setu.get((x["klasa"], x.get("set"))) if x["slot"] in ("Weapon", "OffHand") else None
         linie.append(
-            f"\t\t{{ id = {lua_str(x['id'])}, nazwa = {lua_str(en.get(x['id'], x['nazwa']))}, "
+            f"\t\t{{ id = {lua_str(x['id'])}, nazwa = {lua_str(en.get(x['id']) or x.get('nazwa_en') or x['nazwa'])}, "
             f"klasy = {{ {', '.join(lua_str(KLASA_GRY.get(k, k)) for k in klasy)} }}, slot = {lua_str(x['slot'])}, "
             f"stopien = {lua_str(x['stopien'])}, poziom = {x.get('poziom', 1)}, cena = {x.get('cena', 0)}, "
             f"sprzedawany = true, pula = true, "

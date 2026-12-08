@@ -7,6 +7,7 @@
   {
    "id": "unique_arcykot",
    "nazwa": "Kostur Czarnej Dziury",
+   "nazwa_en": "Black Hole Staff",
    "opis": "broń Kosmiczny Arcykot (unique): model z ikony arkusza, efekty według swiat/efekty_broni (pojedyncza, premia setu jeszcze nie w grze)",
    "klasa": "mag",
    "stopien": null,
@@ -63,6 +64,7 @@
   {
    "id": "unique_ninja",
    "nazwa": "Łuk Nowiu",
+   "nazwa_en": "New Moon Bow",
    "opis": "broń Ninja Księżycowego Cienia (unique): model z ikony arkusza, efekty według swiat/efekty_broni (pojedyncza, premia setu jeszcze nie w grze)",
    "klasa": "zwiadowca",
    "stopien": null,
@@ -119,6 +121,7 @@
   {
    "id": "unique_smok",
    "nazwa": "Miecz Gromu",
+   "nazwa_en": "Thunder Sword",
    "opis": "broń Smoczy Rycerz Burzy (unique): model z ikony arkusza, efekty według swiat/efekty_broni (pojedyncza, premia setu jeszcze nie w grze)",
    "klasa": "wojownik",
    "stopien": null,
@@ -175,6 +178,7 @@
   {
    "id": "tarcza_skrzydlo_smoka",
    "nazwa": "Skrzydło Smoka Burzy",
+   "nazwa_en": "Storm Dragon Wing",
    "opis": "tarcza setu Smoczy Rycerz Burzy (unique): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
    "klasa": "wojownik",
    "stopien": null,

@@ -422,6 +422,10 @@ def zbierz_unique():
 
 
 def tekst(dane):
+    if TU not in sys.path:
+        sys.path.insert(0, TU)
+    import nazwy_en                                         # angielskie nazwy przedmiotów (Karol 8.12.2026)
+    nazwy_en.dolacz(dane["przedmioty"])
     return json.dumps(dane, ensure_ascii=False, indent=1) + "\n"
 
 

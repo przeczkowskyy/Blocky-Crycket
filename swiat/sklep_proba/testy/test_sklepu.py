@@ -112,7 +112,9 @@ class TestDanych(unittest.TestCase):
             for pole_k, pole_d in (("cena", "cena"), ("poziom", "poziom"), ("stopien", "stopien"),
                                    ("nr_stopnia", "nrStopnia"), ("slot", "slot"), ("klasa", "klasa"),
                                    ("nazwa", "nazwa"), ("baza", "baza"), ("krok", "krok"), ("waga", "waga")):
-                self.assertEqual(P[pole_d], p[pole_k], "%s.%s" % (p["id"], pole_k))
+                # 8.12.2026 (Karol): gracz widzi nazwę angielską (nazwa_en katalogu), polska tylko awaryjnie
+                ocz = (p.get("nazwa_en") or p["nazwa"]) if pole_k == "nazwa" else p[pole_k]
+                self.assertEqual(P[pole_d], ocz, "%s.%s" % (p["id"], pole_k))
         self.assertEqual(DK["czesci"], {})
         self.assertEqual([(s["id"], s["nr"], s["nazwa"]) for s in D["stopnie"]],
                          [(s["id"], s["nr"], s["nazwa"]) for s in KATALOG["stopnie"]])
