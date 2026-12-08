@@ -5,6 +5,10 @@ wstępny model nowej sali wyboru postaci zgodnie z referencją”). Referencja: 
     python -B swiat/wybor_klasy_jasna/generuj.py            # → czesci.json + ujecia.json
     python tools/studio_buduj.py swiat/wybor_klasy_jasna/czesci.json
 
+Wersja 2 (8.12, Paweł: „Udoskonal ten model poglądowy sali”): podest z płytkami i łapą, chorągwie w żywych kolorach,
+ukośne belki, girlanda proporczyków, kamienie kominka z konturem, rekwizyty na ladzie, rośliny; światła, snop i pyłki
+stawia tools/studio/sala_jasna_swiatla.luau (po każdej przebudowie kontenera uruchom go ponownie).
+
 To OSOBNA makieta: kontener Workspace/WyborKlasyJasnaPodglad stoi 200 studów za prawdziwą salą (Workspace/WyborKlasy),
 której ani jej generatora (swiat/wybor_klasy) ten plik nie zmienia. Gra tej makiety nie używa.
 
@@ -40,17 +44,19 @@ PALETA.update({
     # kamień: jasny błękit zamiast fioletowej szarości
     "fuga": "7F9CC0", "kamien": "B5D2EE", "kamien2": "A5C4E4", "kamien3": "C8DFF4", "kamien_cien": "8FAFD2",
     "plyta": "BCCDE2", "plyta2": "AABFD9", "plyta3": "CDDAEA", "fuga_podlogi": "7890B4",
-    "komin": "EDE4D2", "komin2": "D3C7B0", "komin3": "FAF3E4", "sadza": "3C3442",
+    "komin": "F1ECE2", "komin2": "DAD1C0", "komin3": "FBF7EE", "komin_kontur": "A2957E", "sadza": "3C3442",
     # tynk i drewno: krem i miód
     "tynk": "FFD88E", "tynk2": "F6C878", "drewno": "E88A1E", "drewno2": "F2A43A", "drewno_ciemne": "B4600F",
     "drewno_jasne": "F8C272", "deski": "E08A28", "deski_dachu": "EE9A34", "beczka": "CF7E22", "skrzynia": "EFA246",
     # tkaniny i dywan
-    "czerwien": "EC5B4C", "zolty": "F8C53A", "pomarancz": "F08A2E", "turkus": "3FC4B4", "granat": "4F86E0",
+    "czerwien": "F0503E", "zolty": "FFC21A", "pomarancz": "F27A1A", "turkus": "3FC4B4", "granat": "4F86E0",
     "dywan_n": "5B8DE6", "dywan_c": "F2735C", "dywan_z": "6FCF62", "dywan_k": "FBEFD2",
     # dzień za oknem
     "niebo": "58B8F5", "niebo2": "8FD2FA", "chmura": "FFFFFF", "rama_okna": "E4E9F1", "rama_okna2": "AEB9CB",
     # podest: błękitny blat, szary kamień
-    "podest": "B4BFD0", "podest_cien": "97A5BB", "podest_gora": "AEE0F7", "podest_srodek": "CBEBFB",
+    "podest": "C3CCDA", "podest2": "DCE3EC", "podest_cien": "9EABC0", "podest_gora": "9FD8F6", "podest_srodek": "C6E9FB",
+    "podest_fuga": "6FB4DC", "zloto": "FFB01C", "zloto2": "F09A12", "zloto_lam": "FFC53A", "plyta_blask": "DCE7F3",
+    "doniczka": "D9703A", "lisc": "4FB648", "lisc2": "7AD05A", "sznur": "8A5A2A",
     "zelazo": "5A5562", "stal": "D2DAE6",
 })
 
@@ -95,6 +101,8 @@ def podloga(s, rnd):
                     cx, cz = (a + b) / 2.0, z + gl / 2.0
                     if b - a > 1.2 and math.hypot(cx, cz) > 6.0:
                         s.blok("Płyta", (cx, 0.09, cz), (b - a - 0.3, 0.18, gl - 0.3), rnd.choice(("plyta", "plyta", "plyta2", "plyta3")))
+                        if cz < 14 and rnd.random() < 0.55:
+                            s.blok("Płyta blask", (cx - 0.15, 0.2, cz - 0.15), (b - a - 1.3, 0.05, gl - 1.3), "plyta_blask")
                     x += sz
                 z += gl
 
@@ -146,6 +154,85 @@ def lapa(s, x, y, z, kolor, k=1.0):
             s.walec("Łapa palec", (x + dx * k, y + dy * k, z), 0.27 * k, 0.08, kolor, os="z")
 
 
+def choragiew(s, nazwa, kolor, znak, szer=3.2, dl=6.0):
+    """Chorągiew z łapką: (0, 0, 0) = środek drążka, płat wisi w dół, lico ku +z."""
+    with s.grupa("Choragwie"), s.cechy(kolizja=False):
+        zab, m = 1.4, 0.28
+        s.walec(nazwa + " drążek", (0, 0, 0), 0.2, szer + 1.2, "drewno_ciemne", os="x")
+        for d in (-1, 1):
+            s.kula(nazwa + " gałka", (d * (szer / 2.0 + 0.6), 0, 0), 0.6, "zloto")
+        s.blok(nazwa + " kontur", (0, -0.1 - dl / 2.0, -0.08), (szer + 0.3, dl + 0.2, 0.16), "tusz")
+        s.blok(nazwa + " lamówka", (0, -0.15 - dl / 2.0, 0), (szer, dl, 0.18), "zloto_lam")
+        s.blok(nazwa, (0, -0.15 - dl / 2.0, 0.08), (szer - 2 * m, dl, 0.18), kolor)
+        lx = szer / 2.0 - m - 0.25
+        for d in (-1, 1):
+            stara.trojkat(s, nazwa + " ząb kontur", (d * (szer / 2.0 + 0.15), -0.2 - dl), -d * (szer / 2.0 + 0.15), -zab - 0.2, -0.08, 0.16, "tusz")
+            stara.trojkat(s, nazwa + " ząb lamówka", (d * szer / 2.0, -0.15 - dl), -d * szer / 2.0, -zab, 0, 0.18, "zloto_lam")
+            stara.trojkat(s, nazwa + " ząb", (d * (szer / 2.0 - m), -0.15 - dl), -d * lx, -zab * lx / (szer / 2.0), 0.08, 0.18, kolor)
+        s.blok(nazwa + " pas", (0, -0.75, 0.2), (szer - 2 * m, 0.34, 0.08), znak)
+        lapa(s, 0, -0.15 - dl * 0.5, 0.2, znak, 0.9)
+
+
+def podest(s):
+    """Podest jak w grze (te same wymiary i wysokość blatu 2,15), w jasnych, gładkich kolorach, z płytkami na blacie."""
+    with s.grupa("Podest"):
+        s.walec("Stopień kontur", (0, 0.3, 0), 8.08, 0.6, "tusz", os="y")
+        s.walec("Stopień", (0, 0.36, 0), 7.95, 0.72, "podest_cien", os="y")
+        s.walec("Bęben podkład", (0, 1.25, 0), 7.0, 1.1, "fuga", os="y")
+        n = 16
+        for i in range(n):
+            a = 2 * math.pi * (i + 0.5) / n
+            s.blok("Kamień podestu", (7.0 * math.sin(a), 1.25, 7.0 * math.cos(a)), (2.45, 0.92, 0.6),
+                   "podest" if i % 3 else "podest2", rot=(0, math.degrees(a), 0))
+        s.walec("Rant tusz", (0, 1.8, 0), 7.4, 0.16, "tusz", os="y")
+        s.walec("Złota obwódka", (0, 1.98, 0), 7.12, 0.26, "zloto", os="y")
+        s.walec("Blat tusz", (0, 2.02, 0), 6.5, 0.2, "tusz", os="y")
+        s.walec("Blat podestu", (0, 2.05, 0), 6.32, 0.2, "podest_gora", os="y")
+        with s.cechy(cien=False, kolizja=False):
+            for i in range(6):                                        # spoiny płytek blatu
+                s.blok("Spoina blatu", (0, 2.13, 0), (12.5, 0.05, 0.14), "podest_fuga", rot=(0, i * 30, 0))
+            s.walec("Pierścień spoina", (0, 2.135, 0), 5.2, 0.05, "podest_fuga", os="y")
+            s.walec("Pierścień płytek", (0, 2.14, 0), 5.06, 0.05, "podest_gora", os="y")
+            for i in range(6):
+                s.blok("Spoina blatu", (0, 2.145, 0), (10.0, 0.05, 0.14), "podest_fuga", rot=(0, i * 30 + 15, 0))
+            s.walec("Pierścień złoty", (0, 2.15, 0), 4.05, 0.06, "zloto2", os="y")
+            s.walec("Środek podestu", (0, 2.155, 0), 3.82, 0.06, "podest_srodek", os="y")
+            s.walec("Łapa", (0, 2.165, 0.55), 1.15, 0.05, "zloto_lam", os="y")           # znak łapy na środku blatu
+            for dx, dz in ((-1.35, -0.75), (-0.5, -1.5), (0.5, -1.5), (1.35, -0.75)):
+                s.walec("Łapa palec", (dx, 2.165, dz), 0.5, 0.05, "zloto_lam", os="y")
+
+
+def zastrzal(s, nazwa, p1, p2, z=0.5):
+    """Ukośna belka szkieletu na licu ściany, z konturem."""
+    s.belka(nazwa + " kontur", (p1[0], p1[1], z - 0.1), (p2[0], p2[1], z - 0.1), 1.0, "tusz", "SmoothPlastic", szer=0.4)
+    s.belka(nazwa, (p1[0], p1[1], z), (p2[0], p2[1], z), 0.7, "drewno2", "SmoothPlastic", szer=0.45)
+
+
+def girlanda(s, x0, x1, y, z, zwis=1.1, n=13):
+    """Sznur kolorowych proporczyków zwisający łukiem między dwoma punktami (płaszczyzna XY, lico ku +z)."""
+    kol = ("czerwien", "zolty", "turkus", "granat", "fiolet", "dywan_z")
+    with s.grupa("Girlanda"), s.cechy(kolizja=False, cien=False):
+        pop = None
+        for i in range(n + 1):
+            t = i / float(n)
+            px, py = x0 + (x1 - x0) * t, y - zwis * 4 * t * (1 - t)
+            if pop:
+                s.belka("Sznur", (pop[0], pop[1], z), (px, py, z), 0.1, "sznur", "SmoothPlastic", szer=0.1)
+                mx, my = (pop[0] + px) / 2.0, (pop[1] + py) / 2.0
+                for d in (-1, 1):
+                    stara.trojkat(s, "Proporczyk", (mx, my - 0.05), d * 0.5, -1.15, z + 0.02, 0.1, kol[(i - 1) % len(kol)])
+            pop = (px, py)
+
+
+def roslina(s, pos, k=1.0):
+    x, y, z = pos
+    with s.grupa("Rosliny"), s.cechy(kolizja=False):
+        s.walec("Doniczka", (x, y + 0.45 * k, z), 0.55 * k, 0.9 * k, "doniczka", os="y")
+        s.walec("Doniczka rant", (x, y + 0.9 * k, z), 0.65 * k, 0.2 * k, "doniczka", os="y")
+        for dx, dy, dz, r, kolor in ((0, 1.5, 0, 1.3, "lisc"), (-0.5, 1.9, 0.1, 0.9, "lisc2"), (0.5, 2.0, -0.1, 0.85, "lisc2"), (0.05, 2.4, 0.1, 0.8, "lisc")):
+            s.kula("Liście", (x + dx * k, y + dy * k, z + dz * k), r * k, kolor)
+
+
 def latarnia(s, nazwa, x, z, y_hak, dl):
     with s.grupa("Latarnie"), s.cechy(kolizja=False):
         s.blok(nazwa + " łańcuch", (x, y_hak - dl / 2.0, z), (0.14, dl, 0.14), "zelazo")
@@ -169,13 +256,18 @@ def sciana_tylna(s, rnd):
         for x in (-W + 0.6, -8.6, 8.6, W - 0.6):
             belka_sc(s, "Słup", (x, WYS / 2.0, 0.55), (1.1, WYS, 0.7))
         belka_sc(s, "Nadproże", (0, 13.75, 0.5), (16.0, 0.6, 0.5), "drewno2")
+        for d in (-1, 1):                                             # zastrzały w skrajnych polach
+            zastrzal(s, "Zastrzał", (d * (W - 1.2), COKOL + 0.8), (d * 15.2, 13.6))
+            zastrzal(s, "Zastrzał", (d * 9.2, COKOL + 0.8), (d * 13.6, 9.2))
     with s.uklad(pos=(0, 0, 0.05)):
         okno(s)
     # chorągwie z łapką po obu stronach okna
     for x, kolor, znak in ((-11.0, "czerwien", "zolty"), (11.0, "zolty", "pomarancz")):
-        with s.uklad(pos=(x, 12.6, 1.0)):
-            stara.choragiew(s, "Chorągiew", kolor, szer=3.0, dl=5.6, znak=kolor)
-            lapa(s, 0, -2.6, 0.36, znak, 0.85)
+        with s.uklad(pos=(x, 13.0, 1.0)):
+            choragiew(s, "Chorągiew", kolor, znak)
+    girlanda(s, -8.0, 8.0, 14.6, 1.5)
+    for x in (-7.0, 7.0):                                             # rośliny na końcach parapetu
+        roslina(s, (x, 3.4, 0.9), 0.8)
     for x in (-8.6, 8.6):                                             # małe pochodnie na słupach przy oknie
         with s.uklad(pos=(x, 6.2, 1.3), skala=0.55):
             stara.pochodnia(s, "Pochodnia")
@@ -194,6 +286,9 @@ def sciana_boczna(s, rnd, kamien_do=COKOL):
             belka_sc(s, "Rygiel", (sx, kamien_do + 0.35, 0.45), (dl, 0.7, 0.5))
         for x in (-7.5, 0.5, 8.5, 17.0):
             belka_sc(s, "Słup", (x, WYS / 2.0, 0.55), (1.0, WYS, 0.7))
+        if kamien_do < WYS - 2:
+            zastrzal(s, "Zastrzał", (-14.2, kamien_do + 0.8), (-8.2, 13.6))
+            zastrzal(s, "Zastrzał", (-0.2, kamien_do + 0.8), (-6.8, 13.6))
 
 
 def kominek(s, rnd):
@@ -202,12 +297,15 @@ def kominek(s, rnd):
     with s.grupa("Kominek"):
         s.walec("Wieża kominka", (0, WYS / 2.0, 0), R, WYS, "komin", os="y")
         s.walec("Cokół kominka", (0, 0.5, 0), R + 0.5, 1.0, "komin2", os="y")
-        for _ in range(30):                                           # pojedyncze kamienie na obwodzie (strona widoczna)
+        for _ in range(38):                                           # pojedyncze kamienie na obwodzie (strona widoczna)
             a = math.radians(rnd.uniform(-95, 95))
             y = rnd.uniform(1.6, WYS - 1.0)
             if abs(a) < 0.62 and y < 9.4:
                 continue
-            s.blok("Kamień wieży", ((R + 0.02) * math.sin(a), y, (R + 0.02) * math.cos(a)), (rnd.uniform(1.0, 1.7), rnd.uniform(0.6, 0.95), 0.22),
+            sw, sh = rnd.uniform(1.1, 1.8), rnd.uniform(0.7, 1.0)
+            s.blok("Kamień wieży kontur", ((R - 0.03) * math.sin(a), y, (R - 0.03) * math.cos(a)), (sw + 0.2, sh + 0.2, 0.22),
+                   "komin_kontur", rot=(0, math.degrees(a), 0))
+            s.blok("Kamień wieży", ((R + 0.05) * math.sin(a), y, (R + 0.05) * math.cos(a)), (sw, sh, 0.22),
                    rnd.choice(("komin2", "komin3", "komin2")), rot=(0, math.degrees(a), 0))
         # palenisko: ciemny otwór z łukiem, kamienie łuku, ogień, polana
         z = R - 0.25
@@ -218,6 +316,8 @@ def kominek(s, rnd):
         n = 8
         for j in range(n + 1):
             a = math.pi * j / n
+            s.blok("Kamień łuku kontur", (2.25 * math.cos(a), 3.3 + 2.25 * math.sin(a), z + 0.38), (1.25, 1.15, 0.7),
+                   "komin_kontur", rot=(0, 0, math.degrees(a) - 90))
             s.blok("Kamień łuku", (2.25 * math.cos(a), 3.3 + 2.25 * math.sin(a), z + 0.45), (1.05, 0.95, 0.7),
                    "komin3" if j % 2 else "komin2", rot=(0, 0, math.degrees(a) - 90))
         for d in (-1, 1):
@@ -270,6 +370,13 @@ def lada(s):
         s.blok("Blat", (x - 0.15, 3.8, (z0 + z1) / 2.0), (3.7, 0.4, z1 - z0 + 0.4), "drewno_jasne")
         stara.kufel(s, (x - 0.4, 4.0, 3.2), ry=200)
         stara.eliksir(s, (x + 0.2, 4.0, 8.4), "eliksir_t")
+        with s.cechy(kolizja=False):
+            s.walec("Talerz", (x - 0.3, 4.06, 5.6), 0.95, 0.12, "biel", os="y")
+            s.blok("Ser", (x - 0.3, 4.42, 5.6), (1.0, 0.6, 0.8), "ser", rot=(0, 25, 0))
+            s.walec("Chleb", (x - 0.2, 4.35, 10.6), 0.5, 1.7, "chleb", os="z", rot=(0, 20, 0))
+            for dx, dz in ((0.0, 0.0), (0.55, 0.2), (0.25, 0.55)):
+                s.kula("Jabłko", (x + 0.1 + dx, 4.32, 1.7 + dz), 0.62, "jablko")
+    roslina(s, (15.9, 4.0, 11.9), 0.75)
     with s.grupa("Stolki"):
         for i, z in enumerate((2.6, 6.4, 10.2)):
             stara.stolek(s, (12.6 + (i % 2) * 0.4, 0.18, z), h=2.5, faza=i * 0.7)
@@ -321,7 +428,7 @@ def buduj(s):
     latarnia(s, "Latarnia prawa", 6.6, -11.0, WYS - 1.0, 2.6)
     lada(s)
     rekwizyty(s)
-    stara.podest(s)                                                    # ten sam podest co w grze (figury stają tak samo)
+    podest(s)                                                          # wymiary podestu jak w grze (figury stają tak samo)
 
 
 def main():

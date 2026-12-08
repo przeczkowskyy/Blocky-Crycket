@@ -1,0 +1,16 @@
+{
+ "id": "r-20261208-231818-45cb",
+ "tytul": "Jasna sala wyboru klasy: dopracowany model podglądowy",
+ "opis_md": "Dopracowana wersja wstępnego modelu jasnej sali wyboru klasy. Gra go nie używa — to dalej osobny kontener-podgląd.\n\n**Co doszło**\n- Cieplejsze światło: osiem lamp, reflektor na podest z cieniami, snop światła z pyłkami nad podestem.\n- Podest w jasnych kolorach z płytkami na blacie i złotą łapą na środku.\n- Nowe chorągwie w żywych kolorach, ukośne belki w ścianach, girlanda kolorowych proporczyków nad oknem.\n- Kominek z wyraźnymi kamieniami, na ladzie ser, chleb i jabłka, rośliny w doniczkach.\n- Razem 927 części (było 755).\n\n**Czego dalej nie ma**\n- Na zrzutach zostaje chłodny, niebieskawy odcień: to światło otoczenia miejsca w trybie Edit, którego nie zmieniałem. W grze ekran wyboru klasy ustawia własne światło tylko u gracza, więc tam kolory wyjdą cieplej.\n- Bez komiksowych obrysów sylwetek (limit silnika zostaje dla prawdziwej sali) i bez tekstur.\n\nStudio: `Workspace/WyborKlasyJasnaPodglad`. Odpowiedź: pytanie 198.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-08T23:18:18+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "pytanie": "198",
+ "gra": "bc"
+}

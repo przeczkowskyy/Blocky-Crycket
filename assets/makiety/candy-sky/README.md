@@ -22,8 +22,9 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `15_ekran_ladowania.jpg` | Ekran ładowania: nowe tło (koty, kuźnia, stoisko enchantera, farmienie, pety, krainy; wersja 2), miejsce na logo, pasek i wskazówka | pytanie 197 | czeka na ocenę |
 | `16_sala_koncept_z_ui.jpg` | Koncept jaśniejszej sali wyboru klasy z nałożonym UI z `13` (rysunek poglądowy, nie model) | pytanie 198 | czeka na decyzję |
 | `17_sala_koncept.jpg` | Ten sam koncept sali bez UI | pytanie 198 | czeka na decyzję |
-| `18_sala_model_z_ui.jpg` | Wstępny model jasnej sali zbudowany w Studio (zrzut z kamery wyboru klasy, tryb Edit) z nałożonym UI z `13` | pytanie 198 | czeka na decyzję |
+| `18_sala_model_z_ui.jpg` | Model podglądowy jasnej sali zbudowany w Studio, wersja dopracowana (zrzut z kamery wyboru klasy, tryb Edit) z nałożonym UI z `13` | pytanie 198 | czeka na decyzję |
 | `19_sala_model.jpg` | Ten sam zrzut modelu bez UI | pytanie 198 | czeka na decyzję |
+| `20_sala_model_szeroko.jpg` | Ten sam model z boku i z góry (parapet z roślinami, łapa na podeście, lada) | pytanie 198 | czeka na decyzję |
 
 Uwagi:
 - Ikony statystyk w `02_ekwipunek.jpg` dorysował generator (księga z krzyżem, miecz przy STR). W grze wchodzi wspólny zestaw `assets/processed/StatIkony` (D-256).
