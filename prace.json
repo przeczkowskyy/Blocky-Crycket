@@ -2,6 +2,25 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-08T00:27:26+01:00",
- "prace": []
+ "aktualizacja": "2026-12-08T17:58:24+01:00",
+ "prace": [
+  {
+   "id": "klaty-las-wojownik",
+   "tytul": "Klaty zbroi: Wojownik Lasu (5)",
+   "stan": "w_toku",
+   "start": "2026-12-08T17:58:24+01:00",
+   "koniec_szacowany": "2026-12-08T20:58:24+01:00",
+   "aktualizacja": "2026-12-08T17:58:24+01:00",
+   "obszary": [
+    "model:las_woj1",
+    "model:las_woj2",
+    "model:las_woj3",
+    "model:las_woj4",
+    "model:las_woj5",
+    "swiat/postacie/klaty_nowe_las_wojownik.py"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
