@@ -1,0 +1,15 @@
+{
+ "id": "r-20261208-193136-8105",
+ "tytul": "Panel: przewodnik głosowy wyłączony — Sesja na kliknięciach",
+ "opis_md": "Przewodnik głosowy ElevenLabs jest wyłączony — na komputerze Karola i pod adresem w chmurze (decyzja Karola z 8.12).\n\n**Dlaczego:** minuta rozmowy kosztowała ok. 600 kredytów, a sesja 7.12 (23 minuty) zjadła prawie połowę miesięcznego planu.\n\n**Jak teraz:**\n- Na kaflu Sesji jest przycisk „Otwórz sprawy”. Sprawy załatwiacie kliknięciem: „Akceptuję”, „Do poprawy” albo odpowiedź.\n- Pasek przewodnika na dole zniknął.\n- W pokoju Sesja zostaje „Rozmowa głosowa” — zwykła rozmowa Karola z Pawłem, głos wprost między przeglądarkami, bez żadnej usługi mowy.\n\n**Uśpiony, nie usunięty:** kod i agent zostają. Można je włączyć jednym przełącznikiem, jeśli kiedyś zechcecie.\n\nOdśwież stronę panelu (Ctrl+F5).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-08T19:31:36+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "wspolne"
+}
