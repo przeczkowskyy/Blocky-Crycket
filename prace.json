@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-08T19:35:15+01:00",
+ "aktualizacja": "2026-12-08T19:35:30+01:00",
  "prace": [
   {
    "id": "kaptury-bez-maski",
@@ -31,10 +31,10 @@
    "id": "klaty-las",
    "tytul": "Klaty zbroi: Zwiadowca i Mag Lasu (8)",
    "stan": "w_toku",
-   "etap": "8 klat zbudowanych, kontrola ruchu trwa",
+   "etap": "kontrole 8 klat: zwiad1-3, mag1 gotowe; zwiad4, mag2-4 w toku",
    "start": "2026-12-08T17:58:42+01:00",
-   "koniec_szacowany": "2026-12-08T20:00:00+01:00",
-   "aktualizacja": "2026-12-08T18:23:39+01:00",
+   "koniec_szacowany": "2026-12-08T21:30:00+01:00",
+   "aktualizacja": "2026-12-08T19:35:30+01:00",
    "obszary": [
     "model:las_zwiad1",
     "model:las_zwiad2",
