@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-08T19:11:59+01:00",
+ "aktualizacja": "2026-12-08T19:31:46+01:00",
  "prace": [
   {
    "id": "kaptury-bez-maski",
@@ -63,21 +63,6 @@
     "model:las_woj4",
     "model:las_woj5",
     "swiat/postacie/klaty_nowe_las_wojownik.py"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "przewodnik-wylaczony",
-   "tytul": "Panel: przewodnik głosowy wyłączony",
-   "stan": "w_toku",
-   "start": "2026-12-08T19:11:59+01:00",
-   "koniec_szacowany": "2026-12-08T20:11:59+01:00",
-   "aktualizacja": "2026-12-08T19:11:59+01:00",
-   "obszary": [
-    "panel/bc/przewodnik.py",
-    "panel/chmura",
-    "panel/static/v2"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
