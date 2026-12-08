@@ -2,31 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-08T19:35:30+01:00",
+ "aktualizacja": "2026-12-08T19:36:15+01:00",
  "prace": [
-  {
-   "id": "kaptury-bez-maski",
-   "tytul": "Kaptury bez maski: 7 hełmów",
-   "stan": "w_toku",
-   "etap": "wgrywanie 7 kapturow do gry",
-   "start": "2026-12-08T18:47:31+01:00",
-   "koniec_szacowany": "2026-12-08T20:30:00+01:00",
-   "aktualizacja": "2026-12-08T19:32:49+01:00",
-   "obszary": [
-    "model:las_zwiad1",
-    "model:las_zwiad4",
-    "model:bagno_szperacz",
-    "model:bagno_rechotek",
-    "model:dzungla_papuga",
-    "model:legenda_lowca_ognikow",
-    "model:unique_ninja",
-    "swiat/postacie/helmy_nowe*",
-    "swiat/postacie/wynik/helmy_nowe/**",
-    "studio:ZbrojeKota"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "klaty-las",
    "tytul": "Klaty zbroi: Zwiadowca i Mag Lasu (8)",
