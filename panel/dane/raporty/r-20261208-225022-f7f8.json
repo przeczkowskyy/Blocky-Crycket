@@ -1,0 +1,14 @@
+{
+ "id": "r-20261208-225022-f7f8",
+ "tytul": "Teleport: LOCKED zamiast poziomu przy zamkniętych krainach",
+ "opis_md": "Poprawka po uwadze Pawła z 8.12. Tylko obraz — w grze nic się nie zmieniło.\n\n- Przy kłódce zamkniętej krainy jest teraz zwykły napis LOCKED zamiast poziomu. Paweł: krainy nie otwiera poziom, tylko pokonanie bossa poprzedniej krainy.\n- Dymek odmowy mówi o bossie: „BEAT THE JUNGLE BOSS FIRST” (tekst przykładowy).\n- Reszta bez zmian: plakietki z nazwami, znaczek YOU ARE HERE, tytuł TELEPORT, podpowiedź, guzik BACK.\n\nMakietę sklepu z handlarzem Paweł przyjął (D-260). Teleport to pliki Karola (`swiat/teleport_chmury`) — wdrożenie etykiet do uzgodnienia z nim.\n\nOdpowiedź: pytanie 196.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-08T22:50:22+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "196",
+ "gra": "bc"
+}

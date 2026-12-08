@@ -1675,3 +1675,9 @@ Gra: bc
 Gra: bc
 - **Makieta przyjęta** jak na `assets/makiety/candy-sky/10_okno_petow.jpg`: pojemność plecaka petów z „+”, cztery sloty założonych z premiami, siatka 6 × 3 z licznikami kopii, karta wybranego peta po prawej (SELL, EQUIP), przyciski EQUIP BEST, UNEQUIP ALL, SELL PETS. Budowa dopiero na hasło Pawła.
 - **Zostaje otwarte (pytanie 195):** ile wynosi limit petów (na makiecie 30) i za co dokupuje się miejsca przyciskiem „+”. Warunek odblokowania slotów 3 i 4 oraz drugi slot z premią — pytanie 103.
+
+### D-260 Sklep za Robuxy w Candy Sky: makieta przyjęta
+✅ zatwierdzona · gra / UI · 2026-12-08 · źródło: Paweł na czacie z agentem 8.12 („Makieta sklepu akceptuje”), odpowiedź na pytanie 196 i raport `r-20261208-224528-02e6` · zdecydował: Paweł 2026-12-08
+Gra: bc
+- **Makieta przyjęta** jak na `assets/makiety/candy-sky/11_okno_sklepu.jpg`: sekcje BUNDLES, GAME PASSES i DIAMONDS na jednym ekranie, karty z ceną i naklejkami, licznik Diamentów z „+”, zakapturzony handlarz zagląda zza górnej krawędzi okna nad tekstem „PSSST... WANNA BUY?”. Budowa dopiero na hasło Pawła.
+- **Poza decyzją:** produkty i ceny zostają atrapami (D-036, D-086). Etykiety teleportu z tego samego pytania czekają na ocenę (pytanie 196).
