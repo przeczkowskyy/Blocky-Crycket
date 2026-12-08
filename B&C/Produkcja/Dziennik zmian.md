@@ -49,6 +49,12 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Zrobione:** 11 plansz (opcje obok siebie, rekomendacja agenta), w raporcie `r-20261208-205251-3f5e` jako 6 obrazów; dorobione bez nowej generacji makiety mikstur na HUD, karty przy za niskim poziomie, karty bez zaklęcia, menu z samym SELL i kart z trzema i czterema cyframi. Pytanie 189 przebudowane na listę 14 dylematów (obejmuje też 186, 190 i 191).
 - **Notatki i pliki:** [[Pytania otwarte]] (189), [[Okno ekwipunku]], [[Zadania]], `panel/dane/raporty/r-20261208-205251-3f5e*`. W grze nic się nie zmieniło.
 
+## 2026-12-08 wieczór · Claude Code u Karola (pierwsza prywatna publikacja, właściciel gry)
+- **Karol (czat):** „Publikuj”. Agent: `tools/publikacja_bc.py --wydanie` — 23 pakiety w wersji do wydania (bez strażnika Studio i haczyków prób), znacznik `Wydanie` 21:48, kontrola w Studio zgodna. Karol opublikował miejsce z Studio (czas aktualizacji miejsca przeskoczył na 21:50). Gra zostaje prywatna — test na telefonie, w tym zapisu postępu na prawdziwym serwerze (blokady B3 i B9 w [[Pierwsza wersja — lista blokad wydania]]), w toku.
+- **Powrót do prób:** pierwsze `--proby` przerwało wejście Studio w Play (część pakietów wróciła, reszta nie); po powrocie do Edit dokończone — wszystkie pakiety `Publikacja = nil`, znacznik zdjęty, kontrola zgodna.
+- **Karol (czat):** „Pietruszek to Paweł” — gra jest na prywatnym koncie Pawła. Dopiski w [[Pytania otwarte]] (pytanie o grupę Roblox) i przy B5: animacje kota wgrywa Paweł, najlepiej po decyzji, czy gra przechodzi do grupy przed startem publicznym (inaczej wgranie dwa razy).
+- Pliki: `B&C/Produkcja/Pytania otwarte.md`, `B&C/Produkcja/Pierwsza wersja — lista blokad wydania.md`, `B&C/Produkcja/Zadania.md`.
+
 ## 2026-12-08 wieczór · Claude Code u Karola (nazwy przedmiotów po angielsku)
 - **Polecenie Karola (czat, 8.12):** „Po klatkach wykonuj 2, 3, 4” — punkt 2: nazwy przedmiotów po angielsku (gra pisała „Miecz ze Sztachety”, „Garnek po Zupie”).
 - **Jedno źródło nazw:** nowy słownik `swiat/postacie/nazwy_en.py` — 104 nazwy (60 broni i tarcz krain, 4 Unique, 40 zbroi zestawów Lasu) w polu `nazwa_en` katalogów; generatory `bronie_klas_sklep.py` i `zestawy_sklep.py` dopisują je same, więc przeżyją ponowne generowanie. Styl jak w zbrojach gładkich (rzecz z domu albo podwórka jako ekwipunek; bossowie pod tymi samymi nazwami co ich zestawy: Logjaw, Drowned King, Wisp Hunter). 18 nazw zbroi Lasu wyrównanych do tych, które gra już pokazywała w `Shared.StrojeKota`.
