@@ -37,8 +37,10 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `29_jajko_karta.jpg` | Karta nad jajkiem: pety z szansą i umiejętnością, klawisz E, cena | pytanie 199 | czeka na decyzję |
 | `30_enchanter_szanse.jpg` | Enchanter: okienko REAL ODDS (szanse zaklęć i poziomów) | pytanie 199 | czeka na decyzję |
 | `31_enchanter_ksiega.jpg` | Enchanter: księga SPELLS (11 zaklęć z działaniem na poziomach I / II / III) | pytanie 199 | czeka na decyzję |
-| `32_enchanter_beben.jpg` | Enchanter: bęben losowania i napis trafienia „EPIC SPELL!” | pytanie 199 | czeka na decyzję |
+| `32_enchanter_beben.jpg` | Enchanter: mały bęben zaklęcia na kadrze sceny maga (miejsce i rozmiar jak dzisiejszy bęben) | pytanie 199 | czeka na decyzję |
 | `33_karty_wyniku.jpg` | Karty wyniku: zaklęcie z enchantera i wykuty przedmiot z kuźni (NEW!, statystyki z ocenami) | pytanie 199 | czeka na decyzję |
+| `34_kuznia_beben.jpg` | Kuźnia: mały bęben rzadkości z ikonami rzadkości na kadrze sceny kowala | pytanie 199 | czeka na decyzję |
+| `35_bebny_zblizenie.jpg` | Zbliżenie obu bębnów: wynik, ruch, wzory kafli | pytanie 199 | czeka na decyzję |
 
 Uwagi:
 - Ikony statystyk w `02_ekwipunek.jpg` dorysował generator (księga z krzyżem, miecz przy STR). W grze wchodzi wspólny zestaw `assets/processed/StatIkony` (D-256).

@@ -95,8 +95,10 @@ Aktualne makiety wszystkich okien leżą w `assets/makiety/candy-sky/` (spis i s
 - `29_jajko_karta.jpg` — karta nad jajkiem: pięć petów w ramkach rzadkości z umiejętnością i szansą, klawisz E, zielony HATCH z ceną.
 - `30_enchanter_szanse.jpg` — okienko REAL ODDS („?”): 11 zaklęć z ikoną, rzadkością i szansą (dane `KuzniaDane.luau`), obok szanse poziomów I / II / III i uwaga o szczęściu.
 - `31_enchanter_ksiega.jpg` — księga SPELLS: 11 wierszy — ikona w ramce rzadkości, nazwa, rzadkość, szansa i działanie na poziomach I / II / III.
-- `32_enchanter_beben.jpg` — bęben losowania (taśma kafli zaklęć w barwach rzadkości, żółta ramka wygranej, wskaźniki) i napis trafienia „EPIC SPELL!” z promieniami. W grze gra to na scenie maga w 3D; tu tłem jest rozmyte miasteczko.
+- `32_enchanter_beben.jpg` — mały bęben losowania zaklęcia na prawdziwym kadrze sceny maga (film z gry z 5.12), wersja 2 (uwaga Pawła 9.12: dawny duży bęben zasłaniał animację): to samo miejsce co dzisiejszy bęben w grze (dół ekranu pośrodku), ok. 21% szerokości ekranu, jeden kafel w barwie rzadkości z ikoną zaklęcia, wskaźniki z boków; mag i krąg zostają odsłonięte.
 - `33_karty_wyniku.jpg` — karty wyniku: zaklęcie (kafel w ramce rzadkości, „THUNDER II”, rzadkość i poziom, działanie, OK) i wykuty przedmiot (plakietka NEW!, statystyki z żetonami ocen według D-247, OK).
+- `34_kuznia_beben.jpg` — taki sam mały bęben rzadkości na kadrze sceny kowala (chmurka z „?” odsłonięta); kafle z ikonami rzadkości z arkusza Higgsfield (COMMON szary kamień, RARE niebieski diament, EPIC fioletowy kryształ na gwieździe, LEGENDARY złota gwiazda z koroną; UNIQUE tęczowe serce na zapas). Kuźnia już dziś losuje rzadkość na bębnie — to nowa skórka, nie nowa mechanika.
+- `35_bebny_zblizenie.jpg` — zbliżenie obu bębnów: zatrzymane na wyniku z żółtą ramką i napisem trafienia („EPIC SPELL!”, „LEGENDARY!”), w ruchu w prawdziwym rozmiarze i wzory kafli.
 
 Uwagi agenta: zakładki FORGE / UPGRADE na górze okna zamiast bocznej strzałki to propozycja agenta (tak przełączają się pozostałe okna Candy Sky). Jagoda nie ma własnego okna — zagroda jest w oknie petów. Liczby na makietach 22 i 23 (szanse, 15 Rybek za rolkę, wartości) to propozycja z pytania 185. Okienko REAL ODDS enchantera nie ma makiety. Skrypt makiet powstał lokalnie (PIL), bez generatora obrazów.
 

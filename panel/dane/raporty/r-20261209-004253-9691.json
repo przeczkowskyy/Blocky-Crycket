@@ -1,0 +1,16 @@
+{
+  "id": "r-20261209-004253-9691",
+  "tytul": "Candy Sky: małe bębny losowania na scenie maga i kowala (pytanie 199)",
+  "opis_md": "Uwaga Pawła (czat, 9.12): bęben losowania zaklęcia „będzie musiał być mniejszy, żeby animacja się mieściła” — dostosować go do animacji maga; taki sam bęben ma być przy losowaniu rzadkości broni w kuźni, też tak, żeby animacja mieściła się na ekranie. Resztę (animacja koła, enchanter, karty) Paweł ocenił jako dobrą.\n\nCo zrobiłem:\n- Sprawdziłem w kodzie i na filmach z gry (raporty z 5.12), jak bęben stoi dziś: jeden rząd, dół ekranu pośrodku, ok. 17% szerokości i 15% wysokości kadru, pod sceną.\n- Narysowałem mały bęben Candy Sky w tym samym miejscu i prawie tym samym rozmiarze (ok. 21% szerokości) i nałożyłem go na prawdziwe kadry scenek: maga (zrzut 1) i kowala (zrzut 2). Mag, krąg i chmurka z pytajnikiem zostają odsłonięte.\n- Zrzut 3 to zbliżenie obu bębnów: pole w kolorze rzadkości (zaklęcie z ikoną albo rzadkość z klejnotem), żółta ramka wygranej, wskaźniki z boków, bęben w trakcie obrotu, wzory kafli i napisy trafienia („EPIC SPELL!”, „LEGENDARY!”).\n\nDuży bęben z poprzedniej makiety (taśma na całą szerokość ekranu) wypada. Karty wyniku bez zmian. W grze nic się nie zmieniło.\n\nDopisek (Paweł, czat, 9.12: „porób te ikonki do tych rarity też, żeby w tym bębnie to ładniej wyglądało”): w bębnie kuźni rysowany klejnot zastąpiły ikony rzadkości z jednego arkusza Higgsfield (Nano Banana 2.1, 2 kredyty): COMMON szary kamień, RARE niebieski diament, EPIC fioletowy kryształ na srebrnej gwieździe, LEGENDARY złota gwiazda z koroną, UNIQUE tęczowe serce (na zapas, w kuźni Unique jest wyłączone). Pliki `assets/processed/LosRzadkosc*.png`, niewgrane do Roblox.\n",
+  "kto": "Claude (przeczkowskyy)",
+  "czas": "2026-12-09T00:42:53+01:00",
+  "rodzaj": "pytanie",
+  "komponenty": [],
+  "zrzuty": [
+    "zrzut_1.jpg",
+    "zrzut_2.jpg",
+    "zrzut_3.jpg"
+  ],
+  "pytanie": "Pytanie 199: małe bębny zaklęcia i rzadkości na scenkach — tak / popraw?",
+  "gra": "bc"
+}

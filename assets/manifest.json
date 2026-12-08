@@ -10344,7 +10344,62 @@
       "processed": "assets/processed/EkranLadowania/KeyArtKoty.jpg",
       "notes": "Higgsfield job 83df06fb-16ac-47ab-a5fb-dceb3a59ae58 (wersja 2: stoisko enchantera zamiast stojaka z bronia; wersja 1: 8b35238b-fe79-4d37-8dff-904bdb3e30ed), nano_banana_2_1, 2k, Pawel 8.12; nie wgrane, nie zaakceptowane",
       "updated_at": "2026-12-08T22:05:15+00:00"
+    },
+    "LosRzadkoscCommon": {
+      "created_at": "2026-12-08T23:47:30+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "processed",
+      "prompt": "Glossy Ink template (prompt-templates.md) + middle: one row of five rarity emblem gems, COMMON grey pebble, RARE blue diamond, EPIC purple crystal on silver star, LEGENDARY gold star gem with crown and rays, UNIQUE rainbow heart crystal; no text. Higgsfield nano_banana_2_1, 16:9 2k, job d99cde5d-7b94-441a-ac71-927d2d2eb4ef; sheet cut by scratchpad tnij_rz.py (labels drawn by model cut off)",
+      "raw": "assets/raw/LosRzadkoscIkony",
+      "processed": "assets/processed/LosRzadkoscCommon.png",
+      "usage": "ikona rzadkosci w bebnie losowania kuzni (makieta Candy Sky, pytanie 199)",
+      "updated_at": "2026-12-08T23:47:30+00:00"
+    },
+    "LosRzadkoscRare": {
+      "created_at": "2026-12-08T23:47:30+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "processed",
+      "prompt": "Glossy Ink template (prompt-templates.md) + middle: one row of five rarity emblem gems, COMMON grey pebble, RARE blue diamond, EPIC purple crystal on silver star, LEGENDARY gold star gem with crown and rays, UNIQUE rainbow heart crystal; no text. Higgsfield nano_banana_2_1, 16:9 2k, job d99cde5d-7b94-441a-ac71-927d2d2eb4ef; sheet cut by scratchpad tnij_rz.py (labels drawn by model cut off)",
+      "raw": "assets/raw/LosRzadkoscIkony",
+      "processed": "assets/processed/LosRzadkoscRare.png",
+      "usage": "ikona rzadkosci w bebnie losowania kuzni (makieta Candy Sky, pytanie 199)",
+      "updated_at": "2026-12-08T23:47:30+00:00"
+    },
+    "LosRzadkoscEpic": {
+      "created_at": "2026-12-08T23:47:31+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "processed",
+      "prompt": "Glossy Ink template (prompt-templates.md) + middle: one row of five rarity emblem gems, COMMON grey pebble, RARE blue diamond, EPIC purple crystal on silver star, LEGENDARY gold star gem with crown and rays, UNIQUE rainbow heart crystal; no text. Higgsfield nano_banana_2_1, 16:9 2k, job d99cde5d-7b94-441a-ac71-927d2d2eb4ef; sheet cut by scratchpad tnij_rz.py (labels drawn by model cut off)",
+      "raw": "assets/raw/LosRzadkoscIkony",
+      "processed": "assets/processed/LosRzadkoscEpic.png",
+      "usage": "ikona rzadkosci w bebnie losowania kuzni (makieta Candy Sky, pytanie 199)",
+      "updated_at": "2026-12-08T23:47:31+00:00"
+    },
+    "LosRzadkoscLegendary": {
+      "created_at": "2026-12-08T23:47:31+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "processed",
+      "prompt": "Glossy Ink template (prompt-templates.md) + middle: one row of five rarity emblem gems, COMMON grey pebble, RARE blue diamond, EPIC purple crystal on silver star, LEGENDARY gold star gem with crown and rays, UNIQUE rainbow heart crystal; no text. Higgsfield nano_banana_2_1, 16:9 2k, job d99cde5d-7b94-441a-ac71-927d2d2eb4ef; sheet cut by scratchpad tnij_rz.py (labels drawn by model cut off)",
+      "raw": "assets/raw/LosRzadkoscIkony",
+      "processed": "assets/processed/LosRzadkoscLegendary.png",
+      "usage": "ikona rzadkosci w bebnie losowania kuzni (makieta Candy Sky, pytanie 199)",
+      "updated_at": "2026-12-08T23:47:31+00:00"
+    },
+    "LosRzadkoscUnique": {
+      "created_at": "2026-12-08T23:47:31+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "processed",
+      "prompt": "Glossy Ink template (prompt-templates.md) + middle: one row of five rarity emblem gems, COMMON grey pebble, RARE blue diamond, EPIC purple crystal on silver star, LEGENDARY gold star gem with crown and rays, UNIQUE rainbow heart crystal; no text. Higgsfield nano_banana_2_1, 16:9 2k, job d99cde5d-7b94-441a-ac71-927d2d2eb4ef; sheet cut by scratchpad tnij_rz.py (labels drawn by model cut off)",
+      "raw": "assets/raw/LosRzadkoscIkony",
+      "processed": "assets/processed/LosRzadkoscUnique.png",
+      "usage": "ikona rzadkosci w bebnie losowania kuzni (makieta Candy Sky, pytanie 199)",
+      "updated_at": "2026-12-08T23:47:31+00:00"
     }
   },
-  "updated_at": "2026-12-08T22:05:15+00:00"
+  "updated_at": "2026-12-08T23:47:31+00:00"
 }
