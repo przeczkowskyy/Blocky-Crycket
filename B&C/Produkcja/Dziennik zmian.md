@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 noc · Claude Code u Pawła (drzewko Candy Sky: poprawki makiety, jeden zestaw ikon statystyk, propozycja animacji napełniania)
+- **Uwagi Pawła (czat):** Diamenty z cenami wychodzą poza heksy, ikony stoją krzywo; ikony statystyk na heksach mają odpowiadać tym z ekwipunku („reszta tam kij”); animacja napełniania ładniejsza — Diamenty z licznika, liczba spada po trochu.
+- **Makieta poprawiona programem (bez nowej generacji):** ceny w licu heksa, ikony w stałej siatce, statystyki z zestawu `StatIkony` (tego z kart przedmiotów). Plansza wszystkich 46 ikon na jasnym kaflu: styl pasuje, nowej serii nie trzeba; pięć jasnych ikon umiejętności słabiej widać.
+- **Propozycja animacji:** podgląd ruchu i plansza czterech chwil; opis dzisiejszego działania i ustaleń technicznych w notatce. Do gry nic nie trafiło.
+- **Notatki i pliki:** [[Okno drzewka umiejętności]] (sekcja „Wersja Candy Sky”), [[Pytania otwarte]] (192), [[Zadania]], raport `r-20261208-212146-b1f2`, `assets/makiety/2026-12-08/` (makieta i animacja).
+
 ## 2026-12-08 wieczór · Claude Code u Pawła (drzewko skilli w Candy Sky — makieta; domknięcie ekwipunku; sprostowanie o ikonach)
 - **Decyzje Pawła (na czacie), dopisek do D-255:** mikstura aktywuje się od razu po kupieniu; menu kołowe tylko SELL i CANCEL, bez ENCHANT; karta z zaklęciem pod kreską w kolorze zaklęcia zostaje. Pytanie 189 zamknięte.
 - **Sprostowanie agenta:** napisałem Pawłowi, że przedmioty z renderami 3D są w grze — to był błąd. Zdjęto je 5.12 (D-182); zostały tylko w plikach generowanych i starych zapisach. Poleconej na tej podstawie serii ok. 80 ikon nie wygenerowałem (pytanie 191).

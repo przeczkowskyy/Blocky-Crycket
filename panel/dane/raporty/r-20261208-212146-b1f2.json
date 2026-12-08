@@ -1,0 +1,17 @@
+{
+ "id": "r-20261208-212146-b1f2",
+ "tytul": "Drzewko Candy Sky: poprawione heksy i nowa animacja napełniania",
+ "opis_md": "Poprawki po uwagach Pawła z 8.12 (wieczór). Dalej tylko makieta — w grze nic się nie zmieniło. Obrazy zastępują te z raportu `r-20261208-211139-94e4`.\n\n**Obraz 1 i 2 — poprawione heksy**\n- Cena z diamentem siedzi teraz w środku heksa (wcześniej stała na dolnym rancie).\n- Ikony stoją w jednej siatce: ta sama wysokość i wielkość w każdym heksie, wyrównane optycznie.\n- Licznik poziomu (3/5) w całości na własnym heksie, nie wchodzi na sąsiada.\n- Statystyki mają te same ikony co karty przedmiotów i ekwipunek (jeden zestaw `StatIkony`): ramię — STR, serce — CON, księga — INT, but ze skrzydłem — DEX, koniczyna — LUCK, tarcza — ARMOR.\n\n**Obraz 3 — propozycja nowej animacji napełniania (cztery chwile)**\n- Diamenty wylatują z licznika w oknie i lecą łukiem do heksa.\n- Licznik spada po trochu: o porcję w chwili, gdy diament z niego wylatuje (860 → 840 w dziesięciu krokach), obok rośnie czerwone „-20”.\n- Cena na heksie odlicza w dół, ciecz podnosi się z każdym trafieniem i chlapie.\n- Na końcu błysk, pierścień, iskry, licznik poziomu podskakuje, pojawia się nowa cena.\n\n**Obraz 4 — wszystkie 46 ikon węzłów na jasnym kaflu**\n- Styl pasuje (ten sam gruby obrys i połysk), nowej serii nie trzeba.\n- Słabiej widać pięć jasnych ikon: Power Slash, Dive Strike, Agility, Ice Bolt, Mana Flow. Tania poprawka: heksy umiejętności na ciemniejszym (fioletowym) kaflu albo przerysowanie tych pięciu.\n- HERO to wciąż rycerz-człowiek, a gracz jest kotem.\n\nOdpowiedź: pytanie 192 w Pytaniach otwartych.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-08T21:21:46+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg"
+ ],
+ "pytanie": "192",
+ "gra": "bc"
+}

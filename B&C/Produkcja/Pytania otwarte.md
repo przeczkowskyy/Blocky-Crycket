@@ -2051,10 +2051,11 @@ Dopisek 8.12: Paweł na razie nie decyduje — „to są te stare itemy, któryc
 **Odpowiedź:**
 
 ## 192. Drzewko skilli w stylu Candy Sky: przyjąć makietę?
-- Makieta okna drzewka (zakładka Player) w stylu ekwipunku: raport `r-20261208-211139-94e4`. W grze nic się nie zmieniło.
+- Makieta okna drzewka (zakładka Player) w stylu ekwipunku: raporty `r-20261208-211139-94e4` i `r-20261208-212146-b1f2` (po poprawkach: ceny w heksach, ikony równo, ikony statystyk jak w ekwipunku). W grze nic się nie zmieniło.
 - Do wyboru: tak / popraw: …
 - Nazwy statystyk na heksach skrótami (STR I, CON I, INT I, DEX I): tak / pełne.
+- Nowa animacja napełniania (Diamenty lecą z licznika, liczba spada po trochu): tak / popraw: …
 Gra: bc
 
-Szczegóły: opis, uwagi agenta i prompt w [[Okno drzewka umiejętności]] (sekcja „Wersja Candy Sky”). Do rozważenia: kilka kryształów w rogach zamiast dawnej jaskini; użycie zapasowych heksów (zielony, fioletowy).
+Szczegóły: opis, uwagi agenta i prompt w [[Okno drzewka umiejętności]] (sekcja „Wersja Candy Sky”). Do rozważenia: kilka kryształów w rogach zamiast dawnej jaskini; użycie zapasowych heksów (zielony, fioletowy). Animacja: opis w tej samej sekcji, podgląd `assets/makiety/2026-12-08/drzewko_animacja_napelniania.gif`. Do rozważenia też: heksy umiejętności na fioletowym kaflu (pięć jasnych ikon słabo widać na jasnym) i ikona HERO z kotem zamiast rycerza.
 **Odpowiedź:**
