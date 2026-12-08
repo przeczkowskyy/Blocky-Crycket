@@ -1,0 +1,21 @@
+{
+ "id": "r-20261209-002059-4faf",
+ "tytul": "Candy Sky: makiety kuźni, ulepszania ocen, koła, enchantera, questów, mistrza gier, podpowiedzi, tabliczek wrogów i karty jajka",
+ "opis_md": "Polecenie Pawła (czat, 8.12): przerobić pod nasz styl okno questów, podpowiedzi „wciśnij E”, UI mistrza gier, sklep magiczny, kuźnię z ulepszaniem i kołem, plakietki nad przeciwnikami, podpowiedź szans przy jajkach i okno Jagody, jeśli je ma. Potem: „wejdź sobie ogarnij w studio te rzeczy, jak teraz te nowe wszystkie okna wyglądają, dopiero potem coś generuj”.\n\nCo zrobiłem: obejrzałem dzisiejsze okna w Play (bez zmiany zapisu) i narysowałem dziewięć makiet w Candy Sky z tym samym układem i tymi samymi napisami co w grze. Wyjątek po uwadze Pawła z 9.12: ulepszanie i koło są narysowane według przyjętych ocen statystyk (w grze działają jeszcze stare mnożniki ×2–×16). Liczby, nazwy i przedmioty to przykłady. W grze nic się nie zmieniło.\n\n1. Kuźnia, strona FORGE: katalog WEAPONS / ARMOR, cztery gniazda składników, pasek LUCK, cztery szanse rzadkości, FORGE, składniki LOOT.\n2. Kuźnia, strona UPGRADE według ocen statystyk (D-245, D-247), nie według mnożników z dzisiejszej gry: gracz wybiera statystykę (DMG / INT / STR, przed każdą żeton oceny), potem ocenę docelową na torze F–SSS (pod każdą łączna szansa od F), widzi „INT D 6 > A 10”, przycisk UPGRADE z ceną rolki; stopka: każda rolka zaczyna od F, pudło kończy próbę, przedmiot nie przepada.\n3. Koło ocen: tor ocen tej próby (F–A z zaznaczonym celem), pierścień z paskiem trafienia o szerokości szansy stopnia, strzałka na obwodzie, żeton oceny i procent w środku, licznik rolek, „INT D 6 > 7”, cena rolki.\n4. Enchanter (okno maga): lista broni ze znaczkiem zaklęcia, stół z kręgiem, opis zaklęcia, ENCHANT, „?” i księga.\n5. Tablica questów: DAILY / GOALS, wiersze z paskiem postępu, nagrodą i przyciskiem TRACK / UNTRACK / CLAIM / DONE.\n6. Mistrz gier: tylko nakładka na planszę 3D — tabliczka z numerem planszy, LEAVE, FREE ROLL, ROLL.\n7. Podpowiedzi interakcji: klawisz, przytrzymanie z pierścieniem, dotyk, pad.\n8. Tabliczki nad wrogami: zwykły, rzadki, boss, poziom groźny na czerwono.\n9. Karta jajka: pięć petów z szansą i umiejętnością, klawisz E, cena.\n\nUwagi agenta:\n- Zakładki FORGE / UPGRADE na górze okna zamiast bocznej strzałki to moja propozycja — tak samo przełączają się pozostałe okna Candy Sky.\n- Jagoda nie ma dziś własnego okna; zagrodą zarządza się w oknie petów (makieta 10, pytanie 195).\n- Tabliczki wrogów, zagroda i teleport to pakiety Karola — wygląd do uzgodnienia z nim, zanim cokolwiek trafi do gry.\n- Liczby na makietach 2 i 3 (szanse stopni, łączne szanse, 15 Rybek za rolkę, wartości statystyki) to propozycja z pytania 185, jeszcze bez odpowiedzi.\n- Okienko REAL ODDS enchantera nie jest narysowane.\n- Ikony przedmiotów na makietach to dzisiejsze ikony; ich przerysowanie to osobne pytanie 191.\n- Tło makiety mistrza gier to starszy zrzut planszy z zakrytymi dawnymi tabliczkami; oceniamy samą nakładkę.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-09T00:20:59+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg",
+  "zrzut_6.jpg",
+  "zrzut_7.jpg",
+  "zrzut_8.jpg"
+ ],
+ "pytanie": "Pytanie 199: przyjąć makiety okien miasteczka w Candy Sky (każda osobno: tak / popraw)?",
+ "gra": "bc"
+}

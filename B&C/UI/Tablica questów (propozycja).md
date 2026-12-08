@@ -46,5 +46,8 @@ Paweł 25.11.2026: tablica ogłoszeń w miasteczku ma być **tablicą questów**
 - [ ] Arkusz w Figmie: ramka makiety założona na stronie „HUD Buttons” (węzeł 58:130), obrazki wgrane; wiersze 2–5 i zrzut kontrolny czekają — Figma zablokowała dalsze operacje (limit planu Starter).
 - [ ] Telefon.
 
+## Wersja Candy Sky (makieta 9.12.2026, propozycja — pytanie 199)
+Makieta `assets/makiety/candy-sky/25_questy.jpg` (raport `r-20261209-002059-4faf`): układ i napisy jak w dzisiejszym oknie, nowa skórka — okno Candy Sky z żółtym banerem QUEST BOARD, duże kafle DAILY / GOALS po lewej, białe wiersze z paskiem postępu, nagrodą (Rybki, Diamenty) i przyciskiem w kolorze stanu (TRACK zielony, UNTRACK niebieski, CLAIM żółty, DONE szary). W grze nic się nie zmieniło.
+
 ## Powiązane
 - [[HUD]] · [[Karczma (Questy)]] · [[Pytania otwarte]] · [[Dziennik zmian]]

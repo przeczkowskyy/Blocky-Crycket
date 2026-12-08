@@ -25,6 +25,15 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `18_sala_model_z_ui.jpg` | Model podglądowy jasnej sali zbudowany w Studio, wersja przebudowana pod referencję `17` (zrzut z kamery wyboru klasy, tryb Edit) z nałożonym UI z `13` | pytanie 198 | czeka na decyzję |
 | `19_sala_model.jpg` | Ten sam zrzut modelu bez UI | pytanie 198 | czeka na decyzję |
 | `20_sala_model_szeroko.jpg` | Ten sam model z boku i z góry (łapa na podeście, lada ze stołkami, półki) | pytanie 198 | czeka na decyzję |
+| `21_kuznia.jpg` | Kuźnia, strona FORGE: katalog, gniazda składników, pasek LUCK, szanse rzadkości, składniki LOOT | pytanie 199 | czeka na decyzję |
+| `22_ulepszanie.jpg` | Kuźnia, strona UPGRADE według ocen statystyk (D-245, D-247): wybór statystyki, tor ocen F–SSS z celem i łączną szansą, UPGRADE z ceną rolki | pytanie 199 | czeka na decyzję |
+| `23_kolo_ulepszania.jpg` | Koło ocen: tor ocen próby, pierścień z paskiem trafienia, żeton oceny i procent, licznik rolek, cena rolki | pytanie 199 | czeka na decyzję |
+| `24_enchanter.jpg` | Enchanter (okno maga): lista broni, stół z kręgiem, opis zaklęcia, ENCHANT | pytanie 199 | czeka na decyzję |
+| `25_questy.jpg` | Tablica questów: DAILY / GOALS, wiersze z postępem, nagrodą i przyciskiem stanu | pytanie 199 | czeka na decyzję |
+| `26_hazardzista.jpg` | Mistrz gier: nakładka na planszę 3D (tabliczka, LEAVE, FREE ROLL, ROLL); tło to starszy zrzut | pytanie 199 | czeka na decyzję |
+| `27_podpowiedzi.jpg` | Podpowiedzi interakcji: klawisz, przytrzymanie, dotyk, pad | pytanie 199 | czeka na decyzję |
+| `28_plakietki_wrogow.jpg` | Tabliczki nad wrogami: zwykły, rzadki, boss, poziom groźny (pakiet Karola — do uzgodnienia) | pytanie 199 | czeka na decyzję |
+| `29_jajko_karta.jpg` | Karta nad jajkiem: pety z szansą i umiejętnością, klawisz E, cena | pytanie 199 | czeka na decyzję |
 
 Uwagi:
 - Ikony statystyk w `02_ekwipunek.jpg` dorysował generator (księga z krzyżem, miecz przy STR). W grze wchodzi wspólny zestaw `assets/processed/StatIkony` (D-256).
