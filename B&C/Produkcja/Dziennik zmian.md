@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 noc · Claude Code u Pawła (ekran ładowania z enchanterem; koncept jaśniejszej sali wyboru)
+- **Uwagi Pawła (czat):** ekran ładowania się podoba, zamiast stojaka z bronią przy kowalu ma być stoisko enchantera; pytanie, czy salę wyboru klasy przebudować pod jaśniejszy, rysunkowy styl — i prośba o koncept.
+- **Zrobione:** ekran ładowania w wersji 2 (jedna generacja-poprawka, 1,5 kredytu), koncept sali w dzień (jedna generacja, 1,5 kredytu) także z nałożonym UI. Do gry nic nie trafiło, nic nie wgrane.
+- **Zdanie agenta (D-114):** salę warto rozjaśnić, ale najpierw światłem i kolorami w obecnej sali; przebudowa kształtów później; wygląd uzgodnić z miasteczkiem (D-147, D-168). Pytanie 198.
+- **Notatki i pliki:** [[Pytania otwarte]] (197, 198), [[Ekran ładowania]], [[Selektor bohatera]], [[Zadania]], raport `r-20261208-230515-3b85`, `assets/makiety/candy-sky/15_ekran_ladowania.jpg`, `16_sala_koncept_z_ui.jpg`, `17_sala_koncept.jpg`, `README.md`, `assets/processed/EkranLadowania/KeyArtKoty.jpg`, `assets/manifest.json`.
+
 ## 2026-12-08 noc · Claude Code u Pawła (D-261: etykiety teleportu przyjęte; makiety wyboru klasy, rasy i ekranu ładowania)
 - **Decyzja Pawła (czat):** „Dobra, też jest w porządku” o etykietach teleportu z napisem LOCKED → **D-261** ✅ (zdecydował: Paweł 2026-12-08); pytanie 196 zamknięte (D-260, D-261).
 - **Nowe makiety (polecenie Pawła):** wybór klasy i wybór rasy w ramkach Candy Sky (bez generacji) oraz ekran ładowania z nowym tłem o kotach, kuźni i farmieniu, bez nazwy gry (jedna generacja, 1,5 kredytu). Pytanie 197, raport `r-20261208-230117-f9ef`. Do gry nic nie trafiło.

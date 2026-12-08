@@ -19,7 +19,9 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `12_teleport_etykiety.jpg` | Etykiety krain i guziki w stylu Candy Sky na istniejącym teleporcie przez chmury (zrzut z gry); zamknięta kraina z napisem LOCKED | D-261 | przyjęta 8.12 |
 | `13_wybor_klasy.jpg` | Wybór klasy: żółty tytuł, karta klasy z ikoną i paskami statystyk, strzałki, PLAY (tło: zrzut sali z Edit) | pytanie 197 | czeka na ocenę |
 | `14_wybor_rasy.jpg` | Wybór rasy: karta klasy po lewej, panel ras po prawej (premia rasy, siedem kafelków, Półbóg PREMIUM) | pytanie 197 | czeka na ocenę |
-| `15_ekran_ladowania.jpg` | Ekran ładowania: nowe tło (koty, kuźnia, farmienie, pety, krainy), miejsce na logo, pasek i wskazówka | pytanie 197 | czeka na ocenę |
+| `15_ekran_ladowania.jpg` | Ekran ładowania: nowe tło (koty, kuźnia, stoisko enchantera, farmienie, pety, krainy; wersja 2), miejsce na logo, pasek i wskazówka | pytanie 197 | czeka na ocenę |
+| `16_sala_koncept_z_ui.jpg` | Koncept jaśniejszej sali wyboru klasy z nałożonym UI z `13` (rysunek poglądowy, nie model) | pytanie 198 | czeka na decyzję |
+| `17_sala_koncept.jpg` | Ten sam koncept sali bez UI | pytanie 198 | czeka na decyzję |
 
 Uwagi:
 - Ikony statystyk w `02_ekwipunek.jpg` dorysował generator (księga z krzyżem, miecz przy STR). W grze wchodzi wspólny zestaw `assets/processed/StatIkony` (D-256).

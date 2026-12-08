@@ -10340,11 +10340,11 @@
       "category": "keyart",
       "status": "awaiting_approval",
       "usage": "Tlo nowego ekranu ladowania (koty, kuznia, farmienie, pety, krainy; bez nazwy gry) - makieta, pytanie 197",
-      "raw": "assets/raw/EkranLadowania/tlo_koty_v1.png",
+      "raw": "assets/raw/EkranLadowania/tlo_koty_v2_enchanter.png",
       "processed": "assets/processed/EkranLadowania/KeyArtKoty.jpg",
-      "notes": "Higgsfield job 8b35238b-fe79-4d37-8dff-904bdb3e30ed (nano_banana_2_1, 2k, 1 wariant), Pawel 8.12; nie wgrane, nie zaakceptowane",
-      "updated_at": "2026-12-08T22:01:16+00:00"
+      "notes": "Higgsfield job 83df06fb-16ac-47ab-a5fb-dceb3a59ae58 (wersja 2: stoisko enchantera zamiast stojaka z bronia; wersja 1: 8b35238b-fe79-4d37-8dff-904bdb3e30ed), nano_banana_2_1, 2k, Pawel 8.12; nie wgrane, nie zaakceptowane",
+      "updated_at": "2026-12-08T22:05:15+00:00"
     }
   },
-  "updated_at": "2026-12-08T22:01:16+00:00"
+  "updated_at": "2026-12-08T22:05:15+00:00"
 }

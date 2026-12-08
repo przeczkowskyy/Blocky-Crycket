@@ -1,0 +1,16 @@
+{
+ "id": "r-20261208-230515-3b85",
+ "tytul": "Ekran ładowania z enchanterem; koncept jaśniejszej sali wyboru",
+ "opis_md": "Dwie rzeczy po uwagach Pawła z 8.12. Tylko obrazy — w grze nic się nie zmieniło.\n\n**Obraz 1 — ekran ładowania, wersja 2**\n- Zamiast stojaka z mieczami i tarczami przy kowalu stoi stoisko enchantera: kot w gwiaździstej szacie z kosturem, miecz w kręgu run, księga i mikstury. Reszta obrazu bez zmian.\n\n**Obrazy 2 i 3 — koncept jaśniejszej sali wyboru klasy**\n- Ta sama sala (podest, potrójne okno, chorągwie, kominek, półki, lada), ale w dzień: kremowe ściany, miodowe drewno, błękitny kamień, niebo za oknem. Obraz 2 ma nałożone nowe UI, obraz 3 to sam koncept.\n- To rysunek poglądowy, nie model — sala w Roblox będzie bardziej klockowa.\n\nZdanie agenta: salę warto rozjaśnić, ale najpierw tanio — światło i kolory w obecnej sali — a przebudowę kształtów zostawić na później, jeśli to nie wystarczy. Tekstury sali są też na budynkach miasteczka (D-147, D-168).\n\nOdpowiedź: pytania 197 (ekran ładowania) i 198 (sala).",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-08T23:05:15+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "pytanie": "198",
+ "gra": "bc"
+}

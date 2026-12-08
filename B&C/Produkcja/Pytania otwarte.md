@@ -2106,10 +2106,20 @@ Rozstrzyga: D-260, D-261
 **Odpowiedź:** Paweł 8.12.2026 na czacie z agentem: sklep — „Makieta sklepu akceptuje”; teleport po zamianie poziomu na LOCKED — „Dobra, też jest w porządku”.
 
 ## 197. Wybór klasy, rasy i ekran ładowania w Candy Sky: przyjąć makiety?
-- Makiety: raport `r-20261208-230117-f9ef`, obrazy `assets/makiety/candy-sky/13_wybor_klasy.jpg`, `14_wybor_rasy.jpg`, `15_ekran_ladowania.jpg`. W grze nic się nie zmieniło.
+- Makiety: raport `r-20261208-230117-f9ef`, obrazy `assets/makiety/candy-sky/13_wybor_klasy.jpg`, `14_wybor_rasy.jpg`, `15_ekran_ladowania.jpg`. Ekran ładowania w wersji 2 (z enchanterem): raport `r-20261208-230515-3b85`. W grze nic się nie zmieniło.
 - Wybór klasy i rasy — nowe ramki (karta klasy, panel ras, tytuł, strzałki, PLAY), układ jak dziś: tak / popraw: …
-- Ekran ładowania — nowe tło o kotach, kuźni i farmieniu, bez nazwy gry, pasek i wskazówka w nowym stylu: tak / popraw: …
+- Ekran ładowania — nowe tło o kotach, kuźni, enchancie i farmieniu, bez nazwy gry, pasek i wskazówka w nowym stylu: tak / popraw: …
 Gra: bc
 
-Szczegóły: opisy i uwagi agenta w [[Selektor bohatera]] i [[Ekran ładowania]] (sekcje „Wersja Candy Sky”). Polecenie Pawła z 8.12 (czat): ramki wyboru bohatera i ras „pod nasz styl”, a ekran ładowania „pod koty, farmienie, forżowanie itemu… na razie bez nazwy”. [[Ekran ładowania]] ma status kanon ze starą sceną (Rycerz, Kot-Mag, logo „BLOCKY & CRYCKET”) — makieta ją zmienia, więc do czasu decyzji jest propozycją; nazwa gry: D-148 i pytanie 97. Tło ekranu ładowania to jedna generacja (1,5 kredytu), nie wgrane do Roblox.
+Szczegóły: opisy i uwagi agenta w [[Selektor bohatera]] i [[Ekran ładowania]] (sekcje „Wersja Candy Sky”). Polecenie Pawła z 8.12 (czat): ramki wyboru bohatera i ras „pod nasz styl”, a ekran ładowania „pod koty, farmienie, forżowanie itemu… na razie bez nazwy”. [[Ekran ładowania]] ma status kanon ze starą sceną (Rycerz, Kot-Mag, logo „BLOCKY & CRYCKET”) — makieta ją zmienia, więc do czasu decyzji jest propozycją; nazwa gry: D-148 i pytanie 97. Tło ekranu ładowania to jedna generacja (1,5 kredytu), nie wgrane do Roblox. Dopisek 8.12 (Paweł na czacie): „ten loading screen mi się podoba, tylko… za tego standa z mieczami i tarczami koło kowala dać stoisko kota enchantera” — zrobione (wersja 2, druga generacja 1,5 kredytu); to jeszcze nie jest przyjęcie makiety.
+**Odpowiedź:**
+
+## 198. Sala wyboru klasy: rozjaśnić i ubarwić pod Candy Sky?
+- Koncept (rysunek, nie model): raport `r-20261208-230515-3b85`, obrazy `assets/makiety/candy-sky/16_sala_koncept_z_ui.jpg` i `17_sala_koncept.jpg`. W grze nic się nie zmieniło.
+- (a) najpierw tanio: dzienne światło i jaśniejsze kolory w obecnej sali, bez nowych brył — potem ocena z nowym UI (rekomendacja agenta).
+- (b) od razu przebudowa sali według konceptu (nowe kształty i materiały).
+- (c) sala zostaje, zmienia się tylko UI.
+Gra: bc
+
+Szczegóły: Paweł 8.12 na czacie: „UI trochę nie pasuje do backgroundu tej sali… żeby bardziej oddawał ten nasz rysunkowy, bardziej kolorowy styl… co uważasz, możesz zrobić koncept”. Zdanie agenta (D-114): zgoda z poprawką — to pierwszy ekran nowego gracza, a nocna sala w kamieniu i ciemnym drewnie gryzie się z jasnym UI; większość różnicy robią jednak światło i paleta, które są tanie i odwracalne (`ClassData.Scene.mood`, `PALETA` w `swiat/wybor_klasy/generuj.py`, niebo za oknem), a przebudowa ok. 1160 części to dużo pracy. Druga sprawa: tekstury sali leżą też na budynkach miasteczka (D-147, D-168) — nowy wygląd sali trzeba uzgodnić z wyglądem miasta, inaczej się rozjadą. Zmienię zdanie, jeśli po kroku (a) zrzut z nowym UI dalej się gryzie. Opis: [[Selektor bohatera]] (sekcja „Wersja Candy Sky”).
 **Odpowiedź:**
