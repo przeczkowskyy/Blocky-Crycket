@@ -34,6 +34,7 @@ KONTENER = "Workspace/MiasteczkoJasnePodglad"
 PRZESUNIECIE = (0.0, 400.0, 4800.0)
 K = 0.18                                     # kontur: grubszy niż w sali (0,12), bo miasto ogląda się z daleka
 COKOL = 2.2
+SLOJE = True                                 # jaśniejsza kreska słoja na długich belkach (wyłączana dla domów tła)
 
 with open(os.path.join(REPO, "swiat", "miasteczko_bazar", "uklad.json"), encoding="utf-8") as _f:
     U = json.load(_f)
@@ -45,7 +46,7 @@ PALETA.update({
     "lisc_j": "6FCB4E", "lisc_c": "4FB046", "lisc_s": "8ADB5A", "pien": "A8672E",
     "roz": "F27FAE", "fiolet": "8E6BD8", "blekit": "4F9BE8", "granat_dach": "5677B8", "mieta": "BFE8C8",
     "tynk_roz": "F6D2C2", "tynk_mieta": "D8ECC8", "tynk_blekit": "D2E4F2", "siano": "F2CC4A",
-    "portal": "8DE6F6", "portal2": "C8F6FF", "loch": "6A4A9A", "woda": "74C6F6",
+    "jodla": "3F9A4E", "jodla2": "56AE58", "portal": "8DE6F6", "portal2": "C8F6FF", "loch": "6A4A9A", "woda": "74C6F6",
 })
 
 
@@ -66,6 +67,9 @@ def belka_f(s, nazwa, x, y, sx, sy, kolor="drewno", wyst=0.3):
     pos, size = (x, y, wyst / 2.0), (sx, sy, wyst)
     s.podkladka(nazwa + " kontur", pos, size, "tusz", zapas=K, cofnij=0.08)
     s.blok(nazwa, pos, size, kolor)
+    if SLOJE and kolor == "drewno" and sx > 4.0 and sy >= 0.5:
+        with s.cechy(kolizja=False, cien=False):
+            s.blok(nazwa + " słój", (x, y + sy * 0.2, wyst + 0.01), (sx - 0.7, 0.07, 0.06), "drewno_jasne")
 
 
 def ukos_f(s, nazwa, p1, p2, g=0.5, wyst=0.26, kolor="drewno"):
@@ -172,23 +176,40 @@ def szyld(s, x, y, ikona, kolor="drewno_jasne"):
                     s.walec("Ikona", (xx, c[1] + dy, c[2] + dz), 0.26, 0.1, "zloto", os="x")
 
 
-def dach(s, nazwa, dl, pol, y, wznios, kolor, okap=1.6, grub=0.8, tynk="tynk", dl_scian=None):
-    """Dach dwuspadowy z kalenicą wzdłuż X: połacie z konturem, kreski gontu w odcieniu dachu, szczyty z belkami."""
+def dach(s, nazwa, dl, pol, y, wznios, kolor, okap=1.6, grub=0.8, tynk="tynk", dl_scian=None, gont=False, prosty=False):
+    """Dach dwuspadowy z kalenicą wzdłuż X: połacie z konturem, kreski gontu w odcieniu dachu, drewniane wiatrownice
+    na szczytach, szczyty z belkami. gont = dodatkowo krótkie kreski dachówek na mijankę; prosty = wersja dla domów tła."""
     s.dach_dwuspadowy(nazwa, (0, y, 0), dl, pol, wznios, grub, kolor, "SmoothPlastic", okap=okap, kalenica=ciem(kolor, 0.86),
                       obrys="tusz")
     kat, dlug = math.degrees(math.atan2(wznios, pol)), math.hypot(pol, wznios) + okap
+    n = max(2, int(dlug // (3.2 if prosty else 2.3)))
+    krok = dlug / (n + 1.0)
     with s.cechy(kolizja=False, cien=False):
         for znak in (1, -1):
             with s.uklad(pos=(0, y + wznios / 2.0 + grub * 0.35, znak * (pol / 2.0 + okap * 0.32)), obrot=(znak * kat, 0, 0)):
-                n = max(2, int(dlug // 2.3))
                 for i in range(1, n + 1):
-                    s.blok(nazwa + " kreska", (0, grub / 2.0 + 0.02, -dlug / 2.0 + i * dlug / (n + 1.0)), (dl - 0.4, 0.06, 0.13), ciem(kolor, 0.8))
+                    s.blok(nazwa + " kreska", (0, grub / 2.0 + 0.02, -dlug / 2.0 + i * krok), (dl - 0.4, 0.06, 0.13), ciem(kolor, 0.8))
+                if gont:
+                    for j in range(n + 1):
+                        x = -dl / 2.0 + 1.4 + (1.5 if j % 2 else 0.0)
+                        while x < dl / 2.0 - 0.8:
+                            s.blok(nazwa + " gont", (x, grub / 2.0 + 0.02, -dlug / 2.0 + (j + 0.5) * krok), (0.11, 0.06, krok - 0.13),
+                                   ciem(kolor, 0.8))
+                            x += 3.0
+                for d in (-1, 1):
+                    if not prosty:
+                        s.blok(nazwa + " wiatrownica kontur", (d * (dl / 2.0 + 0.04), 0, 0), (0.24, grub + 0.3 + 2 * K, dlug + 2 * K), "tusz")
+                    s.blok(nazwa + " wiatrownica", (d * (dl / 2.0 + 0.14), 0, 0), (0.3, grub + 0.3, dlug), "drewno2")
+        if not prosty:
+            for d in (-1, 1):
+                s.kula(nazwa + " gałka", (d * (dl / 2.0 + 0.2), y + wznios + grub + 0.45, 0), 0.9, "zloto")
     ds = (dl_scian or dl - 1.4) / 2.0
     for d in (-1, 1):
         s.szczyt(nazwa + " szczyt", (d * (ds - 0.3), y, 0), pol - 0.1, wznios * (pol - 0.1) / pol, 0.6, tynk)
         with s.uklad(pos=(d * ds, y, 0), obrot=(0, d * 90, 0)), s.cechy(kolizja=False):
-            belka_f(s, "Szczyt słup", 0, wznios * 0.42, 0.6, wznios * 0.84)
-            belka_f(s, "Szczyt jętka", 0, wznios * 0.36, pol * 1.16, 0.5)
+            if not prosty:
+                belka_f(s, "Szczyt słup", 0, wznios * 0.42, 0.6, wznios * 0.84)
+                belka_f(s, "Szczyt jętka", 0, wznios * 0.36, pol * 1.16, 0.5)
             belka_f(s, "Szczyt podwalina", 0, 0.28, 2 * pol - 0.2, 0.56)
 
 
@@ -203,7 +224,8 @@ def komin(s, x, z, y0, h, a=2.2):
 
 
 def dom(s, rnd, nazwa, szer, gl, parter=8.0, pietro=7.0, wznios=8.0, dach_k="czerwien", tynk="tynk", wykusz=0.9,
-        okiennice="turkus", drzwi_x=0.0, okna_p=(), okna_g=(), slupy=(), kalenica_x=True, z_kominem=True, skrzynki=True):
+        okiennice="turkus", drzwi_x=0.0, okna_p=(), okna_g=(), slupy=(), kalenica_x=True, z_kominem=True, skrzynki=True,
+        gont=False, lukarny=(), laty=()):
     """Dom z muru pruskiego: kamienny cokół, kremowy parter, wysunięte piętro, kolorowy dach. Środek obrysu (0, 0, 0),
     front +Z. okna_p / okna_g = położenia x okien na froncie parteru / piętra."""
     with s.grupa(nazwa):
@@ -222,11 +244,20 @@ def dom(s, rnd, nazwa, szer, gl, parter=8.0, pietro=7.0, wznios=8.0, dach_k="cze
                         drzwi(s, drzwi_x, dol=0.0, y_sp=min(4.4, parter - 3.0))
                     for x in okna_p:
                         okienko(s, x, COKOL + (parter - COKOL) * 0.52, w=3.4, h=min(3.4, parter - COKOL - 2.2), skrzynka=skrzynki)
+                    laty_kamienia(s, rnd, laty)
                 elif lico != "tyl":
                     okienko(s, 0, COKOL + (parter - COKOL) * 0.52, w=2.6, h=min(3.0, parter - COKOL - 2.4))
+                    if L >= 11.0:
+                        laty_kamienia(s, rnd, ((-L / 2.0 + 1.4, COKOL + 0.9), (L / 2.0 - 3.6, parter - 2.1)))
         if pietro > 0:
             sz2, gl2 = szer + 2 * wykusz, gl + 2 * wykusz
             s.blok("Podcień kontur", (0, parter - 0.05, 0), (sz2 + 2 * K, 0.14, gl2 + 2 * K), "tusz")
+            if wykusz > 0.3:
+                with s.cechy(kolizja=False):
+                    npeg = max(3, int(sz2 // 2.4))
+                    for i in range(npeg):
+                        s.blok("Głowica belki", (-sz2 / 2.0 + 1.0 + i * (sz2 - 2.0) / (npeg - 1), parter - 0.36, gl / 2.0 + wykusz / 2.0 + 0.14),
+                               (0.46, 0.46, wykusz + 0.3), "drewno_ciemne")
             s.blok("Piętro", (0, parter + pietro / 2.0, 0), (sz2, pietro, gl2), tynk)
             for lico, pos, ry, L in lica(sz2, gl2):
                 with s.uklad(pos=(pos[0], parter, pos[2]), obrot=(0, ry, 0)):
@@ -240,7 +271,9 @@ def dom(s, rnd, nazwa, szer, gl, parter=8.0, pietro=7.0, wznios=8.0, dach_k="cze
             sz2, gl2 = szer, gl
         yd = parter + max(pietro, 0.0)
         if kalenica_x:
-            dach(s, "Dach", sz2 + 1.6, gl2 / 2.0, yd, wznios, dach_k, tynk=tynk, dl_scian=sz2)
+            dach(s, "Dach", sz2 + 1.6, gl2 / 2.0, yd, wznios, dach_k, tynk=tynk, dl_scian=sz2, gont=gont)
+            for x in lukarny:
+                lukarna(s, x, yd, gl2 / 2.0, wznios, dach_k, tynk)
         else:
             with s.uklad(obrot=(0, 90, 0)):
                 dach(s, "Dach", gl2 + 1.6, sz2 / 2.0, yd, wznios, dach_k, tynk=tynk, dl_scian=gl2)
@@ -283,6 +316,13 @@ def latarnia_uliczna(s, x, z, ku_pd=True):
         s.walec("Latarnia słup", (0, 5.0, 0), 0.3, 8.0, "drewno_ciemne", os="y")
         s.kula("Latarnia gałka", (0, 9.2, 0), 0.8, "zloto")
         sala.latarnia(s, "Latarnia", 0, 8.4, 0.2, wysieg=1.7)
+        with s.cechy(kolizja=False):
+            s.blok("Latarnia ramię kosza", (0, 6.9, -0.75), (0.14, 0.14, 1.5), "zelazo")
+            s.blok("Latarnia łańcuch kosza", (0, 6.55, -1.4), (0.08, 0.7, 0.08), "zelazo")
+            s.walec("Kosz kwiatów", (0, 5.95, -1.4), 0.62, 0.5, "drewno_ciemne", os="y")
+            s.kula("Krzak", (0, 6.4, -1.4), 1.3, "lisc_c")
+            s.kula("Kwiat", (0.35, 6.9, -1.55), 0.5, "roz")
+            s.kula("Kwiat", (-0.35, 6.8, -1.2), 0.5, "zolty")
 
 
 def stragan(s, kolor, towar):
@@ -314,7 +354,7 @@ def stragan(s, kolor, towar):
                 s.blok("Towar", (x, 3.2, 0.2), (0.85, 0.85, 0.85), ("czerwien", "zolty", "turkus", "roz", "blekit")[i], rot=(0, 20 * i, 0))
 
 
-def mur(s, a, b, wys):
+def mur(s, rnd, a, b, wys):
     """Mur z jasnego kamienia między punktami (x, z) a i b: czapa z konturem, blanki, kreski spoin."""
     dx, dz = b[0] - a[0], b[1] - a[1]
     L = math.hypot(dx, dz)
@@ -335,6 +375,10 @@ def mur(s, a, b, wys):
                     for i in range(m):
                         s.blok("Mur spoina", (-L / 2.0 + (i + 0.5 + 0.25 * (1 if j else -1)) * L / m, yy + wys * 0.16, d * 1.11), (0.1, wys * 0.3, 0.06),
                                "komin_kontur")
+        if L > 12.0:
+            for d in (-1, 1):
+                with s.uklad(pos=(d * L * 0.27, 0, d * 1.1), obrot=(0, 0 if d > 0 else 180, 0)):
+                    bluszcz(s, rnd, 0, 0.6, wys * 0.85)
 
 
 def girlanda(s, a, b, n=9):
@@ -362,7 +406,8 @@ def choragiew_na_licu(s, x, y, kolor, lamowka="zloto_lam", szer=2.6, dl=4.6):
 # ---------------------------------------------------------------------------------------------------- budynki główne
 def karczma(s, rnd):
     y = dom(s, rnd, "Dom", 26.0, 17.0, parter=8.6, pietro=7.6, wznios=9.0, dach_k="czerwien", okna_p=(-8.2, 8.2),
-            okna_g=(-8.6, 0.0, 8.6), slupy=(-4.4, 4.4), okiennice="turkus")
+            okna_g=(-8.6, 0.0, 8.6), slupy=(-4.4, 4.4), okiennice="turkus", gont=True, lukarny=(-8.6, 0.0, 8.6),
+            laty=((-6.0, 2.9), (2.9, 3.0)))
     with s.uklad(pos=(0, 0, 8.5)):
         szyld(s, 5.2, 7.6, "kufel")
         with s.uklad(pos=(0, 8.6, 0.9)):
@@ -378,12 +423,26 @@ def karczma(s, rnd):
         s.blok("Ławka kreska", (5.6, 1.28, 10.6), (6.06, 0.08, 1.66), "kreska_drewno")
         for dx in (-2.4, 2.4):
             s.blok("Ławka noga", (5.6 + dx, 0.65, 10.6), (0.4, 1.3, 1.3), "drewno")
+    with s.grupa("Stol"):
+        s.walec("Stół stopa", (5.6, 0.15, 13.0), 1.0, 0.3, "drewno", os="y")
+        s.walec("Stół noga", (5.6, 1.2, 13.0), 0.36, 2.0, "drewno", os="y")
+        s.walec("Stół kontur", (5.6, 2.16, 13.0), 1.6 + K, 0.1, "tusz", os="y")
+        s.walec("Stół blat", (5.6, 2.36, 13.0), 1.6, 0.3, "drewno2", os="y")
+        sala.kufel(s, (5.1, 2.5, 12.7), 30)
+        sala.kufel(s, (6.3, 2.5, 13.3), 200)
+    with s.grupa("Kolo"):
+        kolo(s, -5.4, 1.6, 9.15, r=1.5, strona=1)
+    with s.grupa("Dym"), s.cechy(kolizja=False, cien=False):
+        for dx, dy, dz, d in ((7.3, 29.8, -3.0, 2.2), (8.1, 31.8, -2.7, 1.6), (8.7, 33.3, -2.5, 1.1)):
+            s.kula("Dym", (dx, dy, dz), d, "chmura")
+    donica(s, -3.7, 10.3, "czerwien")
+    donica(s, 3.7, 10.3, "czerwien")
     return y
 
 
 def sklep_magiczny(s, rnd):
     dom(s, rnd, "Dom", 18.0, 15.0, parter=8.0, pietro=7.0, wznios=9.5, dach_k="fiolet", okna_p=(4.6,), okna_g=(-1.0, 5.2),
-        slupy=(2.2,), okiennice="roz", drzwi_x=-1.6, tynk="tynk")
+        slupy=(2.2,), okiennice="roz", drzwi_x=-1.6, tynk="tynk", gont=True, lukarny=(3.4,))
     with s.grupa("Wieza"), s.uklad(pos=(-9.6, 0, 6.2)):                # okrągła wieża w narożniku
         r = 3.9
         s.walec("Wieża cokół spoina", (0, COKOL / 2.0, 0), r + 0.2, COKOL, "fuga", os="y")
@@ -418,6 +477,12 @@ def sklep_magiczny(s, rnd):
                 s.walec("Eliksir szyjka", (3.1 + i * 1.0, 3.6, 1.3), 0.16, 0.4, "biel", os="y")
         with s.uklad(pos=(0, 8.0, 0.9)):
             choragiew_na_licu(s, 5.2, 6.3, "turkus", szer=2.2, dl=3.6)
+    kociol(s, 8.4, 10.4)
+    with s.grupa("Ksiazki"):
+        for i, (kol, ry) in enumerate((("czerwien", 8), ("turkus", -14), ("fiolet", 4), ("zolty", 20))):
+            s.blok("Księga", (6.0, 0.25 + i * 0.5, 10.8), (1.7, 0.5, 1.2), kol, rot=(0, ry, 0))
+            s.blok("Księga kartki", (6.0, 0.25 + i * 0.5, 10.8), (1.74, 0.3, 1.1), "biel", rot=(0, ry, 0))
+    donica(s, 1.6, 9.4, "fiolet")
 
 
 def kuznia(s, rnd):
@@ -449,11 +514,17 @@ def kuznia(s, rnd):
                         s.walec("Tarcza środek", (0, 10.25, 0.56), 0.86, 0.2, "drewno_jasne", os="z")
                         s.blok("Tarcza krzyż", (0, 10.25, 0.6), (0.24, 1.7, 0.2), "zloto")
                         s.blok("Tarcza krzyż", (0, 10.25, 0.6), (1.7, 0.24, 0.2), "zloto")
+                        for a in (45, -45):                             # skrzyżowane miecze za tarczą (jak nad kominkiem sali)
+                            sa, ca = math.sin(math.radians(a)), math.cos(math.radians(a))
+                            for tt, size, kk in ((0.4, (0.34, 4.0, 0.12), "stal"), (-1.6, (1.1, 0.24, 0.14), "zloto"),
+                                                  (-2.1, (0.26, 0.8, 0.14), "drewno_ciemne")):
+                                s.blok("Miecz godła", (-tt * sa, 10.25 + tt * ca, 0.38), size, kk, rot=(0, 0, a))
+                            s.kula("Miecz godła głowica", (2.6 * sa, 10.25 - 2.6 * ca, 0.38), 0.4, "zloto")
                 else:
                     s.blok("Spoina", (0, h / 2.0, 0.15), (L + 0.3, h, 0.3), "komin_kontur")
                     sala.kamienie(s, rnd, -L / 2.0, L / 2.0, 0.0, h, rzad=1.35, z=0.12, kolory=kol)
                     okienko(s, 0, 5.4, w=2.6, h=2.6)
-        dach(s, "Dach", szer + 2.4, gl / 2.0 + 0.4, h, 7.5, "granat_dach", tynk="komin2", dl_scian=szer)
+        dach(s, "Dach", szer + 2.4, gl / 2.0 + 0.4, h, 7.5, "granat_dach", tynk="komin2", dl_scian=szer, gont=True)
         komin(s, 3.8, -3.6, h + 1.0, 11.0, a=3.2)
         with s.cechy(kolizja=False, cien=False):
             s.kula("Dym", (3.8, h + 13.4, -3.6), 2.2, "chmura")
@@ -475,6 +546,12 @@ def kuznia(s, rnd):
             s.blok("Miecz jelec", (dx, 3.0, 0.25), (0.9, 0.2, 0.14), "zloto")
             s.blok("Miecz rękojeść", (dx, 3.4, 0.25), (0.22, 0.7, 0.14), ("czerwien", "turkus", "fiolet")[i])
     sala.beczka(s, "Beczka z wodą", (5.2, 0, gl / 2.0 + 5.4), r=1.3, h=2.6)
+    with s.grupa("Wegiel"), s.cechy(kolizja=False):
+        for dx, dy, dz, d in ((-6.4, 0.5, 1.4, 1.3), (-5.5, 0.4, 1.9, 1.0), (-6.0, 1.2, 1.5, 0.9), (-6.9, 0.4, 2.2, 0.9), (-5.9, 0.35, 2.6, 0.8)):
+            s.kula("Węgiel", (dx, dy, gl / 2.0 + dz), d, "sadza")
+        s.kula("Żar", (-6.1, 1.0, gl / 2.0 + 2.0), 0.5, "ogien", "Neon")
+        s.blok("Młot głowica", (-4.2, 3.1, gl / 2.0 + 3.6), (0.9, 0.5, 0.5), "stal")
+        s.blok("Młot trzonek", (-5.0, 3.0, gl / 2.0 + 3.6), (1.6, 0.18, 0.18), "drewno_ciemne")
 
 
 def portal(s):
@@ -501,6 +578,15 @@ def portal(s):
                 s.walec("Łapa palec", (dx, 1.625, dz), 0.5, 0.05, "zloto_lam", os="y")
     with s.grupa("Luk"), s.uklad(pos=(0, 1.6, -4.0)):
         sala.luk_kamienny(s, "Łuk portalu", 0, 8.4, 4.6, 1.8, 0.0, 0.0, n=11, kolor="komin3", spoina="komin_kontur", gleb=2.2)
+        s.blok("Łuk portalu plecy", (0, 4.2, -1.25), (12.8, 8.4, 0.2), "komin3")
+        s.walec("Łuk portalu plecy łuk", (0, 8.4, -1.25), 6.4, 0.2, "komin3", os="z")
+        with s.cechy(kolizja=False, cien=False):
+            for j in range(1, 11):
+                a = math.pi * j / 11.0
+                s.blok("Łuk portalu plecy spoina", (5.5 * math.cos(a), 8.4 + 5.5 * math.sin(a), -1.36), (0.1, 1.68, 0.06), "komin_kontur",
+                       rot=(0, 0, math.degrees(a) - 90))
+            s.blok("Tafla tył", (0, 4.2, -1.36), (9.2, 8.4, 0.06), "portal", "Neon")
+            s.walec("Tafla tył łuk", (0, 8.4, -1.36), 4.6, 0.06, "portal", "Neon", os="z")
         with s.cechy(kolizja=False, cien=False):
             s.blok("Tafla", (0, 4.2, 0.42), (9.2, 8.4, 1.5), "portal", "Neon")
             s.walec("Tafla łuk", (0, 8.4, 0.42), 4.6, 1.5, "portal", "Neon", os="z")
@@ -586,6 +672,15 @@ def zagroda(s, rnd):
             s.kula("Piłka", (px, r / 2.0 + 0.2, pz), r, k)
         s.walec("Miska", (-2.0, 0.4, -3.0), 0.9, 0.5, "turkus", os="y")
         s.walec("Miska woda", (-2.0, 0.66, -3.0), 0.7, 0.06, "woda", os="y")
+    gniazdo(s, 16.5, 6.0, "tynk", "turkus")
+    gniazdo(s, 11.5, 9.0, "mieta", "roz")
+    gniazdo(s, 17.0, 0.5, "tynk_roz", "fiolet")
+    buda(s, -2.5, -9.5, 10, "czerwien")
+    buda(s, 3.0, -10.0, -8, "blekit")
+    with s.grupa("Koryto"):
+        s.blok("Koryto kontur", (-15.0, 0.25, 6.0), (5.2 + 2 * K, 0.1, 1.8 + 2 * K), "tusz")
+        s.blok("Koryto", (-15.0, 0.65, 6.0), (5.2, 0.9, 1.8), "drewno2")
+        s.blok("Koryto woda", (-15.0, 1.12, 6.0), (4.6, 0.06, 1.2), "woda")
 
 
 def brama(s, rnd, nazwa, pr=5.0, y_sp=7.0, wieze=True, dach_k="lisc_c", baner="lisc_c", wrota="otwarte", wnetrze=None):
@@ -673,29 +768,476 @@ def studnia(s):
                               obrys="tusz")
 
 
-def dom_tla(s, rnd, szer, gl, wys, dach_k, tynk):
-    """Tani dom tła: bryła, pas cokołu, malowane okna, kilka belek, dach z konturem (ok. 45 części)."""
+# ----------------------------------------------------------------------------------- detale i tło (wersja 2, 9.12.2026)
+def laty_kamienia(s, rnd, miejsca):
+    """Odsłonięte kamienie w tynku (jak na referencji sali): miejsca = [(x, y), …] na licu ściany."""
+    uklady = (((0, 0, 1.5), (1.05, 0.62, 1.2), (-0.2, 0.62, 1.1)), ((0, 0, 1.3), (1.5, 0, 1.2)),
+              ((0, 0, 1.4), (0.6, 0.62, 1.3), (1.55, 0.0, 1.0)))
+    with s.cechy(kolizja=False, cien=False):
+        for x, y in miejsca:
+            for dx, dy, w in rnd.choice(uklady):
+                pos, size = (x + dx, y + dy, 0.09), (w, 0.5, 0.18)
+                s.podkladka("Kamień w tynku kontur", pos, size, "fuga", zapas=0.07, cofnij=0.05)
+                s.blok("Kamień w tynku", pos, size, rnd.choice(("kamien", "kamien3", "kamien2")))
+
+
+def bluszcz(s, rnd, x, y0, h):
+    """Pnącze na licu ściany: łańcuszek zielonych kulek od y0 w górę."""
+    with s.grupa("Zielen"), s.cechy(kolizja=False, cien=False):
+        y = y0
+        while y < y0 + h:
+            s.kula("Krzak", (x + rnd.uniform(-0.6, 0.6), y, 0.15), rnd.uniform(1.0, 1.6), rnd.choice(("lisc_c", "lisc_j", "lisc_s")))
+            y += rnd.uniform(0.8, 1.2)
+
+
+def lukarna(s, x, y, pol, wznios, kolor, tynk="tynk", t=0.42, w=3.0, hh=2.5):
+    """Lukarna na przedniej połaci (+Z) dachu z okapem na wysokości y: skrzynka z okienkiem i własnym daszkiem."""
+    yb = y + wznios * t
+    zf = pol * (1.0 - t) + 0.9
+    gl = 0.9 + pol * hh / wznios
+    with s.grupa("Lukarna"):
+        s.blok("Lukarna", (x, yb + hh / 2.0 - 0.15, zf - gl / 2.0), (w, hh + 0.3, gl), tynk)
+        s.blok("Lukarna kontur", (x, yb + hh / 2.0, zf - 0.14), (w + 2 * K, hh + 2 * K, 0.2), "tusz")
+        with s.uklad(pos=(x, yb, zf)):
+            okienko(s, 0, hh * 0.5, w=1.5, h=1.4)
+        with s.uklad(pos=(x, yb + hh, zf - gl / 2.0 + 0.3), obrot=(0, 90, 0)):
+            s.dach_dwuspadowy("Lukarna dach", (0, 0, 0), gl + 0.8, w / 2.0 + 0.1, 1.5, 0.35, kolor, "SmoothPlastic", okap=0.5,
+                              kalenica=ciem(kolor, 0.86), obrys="tusz")
+            s.szczyt("Lukarna szczyt", (-(gl / 2.0 + 0.05), 0, 0), w / 2.0, 1.4, 0.3, tynk)
+
+
+def okno_tanie(s, x, y, w=2.4, h=2.8):
+    with s.cechy(kolizja=False, cien=False):
+        pos, size = (x, y, 0.12), (w + 0.6, h + 0.6, 0.24)
+        s.podkladka("Okno kontur", pos, size, "tusz", zapas=K, cofnij=0.06)
+        s.blok("Okno rama", pos, size, "rama_okna")
+        s.blok("Okno szyba", (x, y, 0.17), (w, h, 0.24), "niebo")
+        s.blok("Okno szczeblina", (x, y, 0.2), (0.18, h, 0.24), "biel")
+        s.blok("Okno szczeblina", (x, y + h * 0.12, 0.2), (w, 0.18, 0.24), "biel")
+
+
+def drzwi_tanie(s, x, kolor="deski"):
+    pos, size = (x, 2.1, 0.22), (2.4, 4.2, 0.44)
+    s.podkladka("Drzwi kontur", pos, size, "tusz", zapas=K, cofnij=0.06)
+    s.blok("Drzwi", pos, size, kolor)
+    with s.cechy(kolizja=False, cien=False):
+        s.blok("Drzwi deska", (x, 2.1, 0.46), (0.09, 4.0, 0.06), ciem(kolor, 0.78))
+        s.kula("Klamka", (x + 0.7, 2.1, 0.5), 0.36, "zloto")
+
+
+def dom_tla(s, rnd, szer, gl, pietra, hp, dach_k, tynk, szczytem=False):
+    """Dom w zwartym rzędzie tła: pełny front (belki, drzwi, okna), z tyłu okna, boki gładkie (zasłaniają je sąsiedzi)."""
+    wys = COKOL + pietra * hp
     s.blok("Dom", (0, wys / 2.0, 0), (szer, wys, gl), tynk)
-    with s.uklad(pos=(0, 0, gl / 2.0)):
-        s.blok("Cokół", (0, COKOL / 2.0, 0.15), (szer + 0.3, COKOL, 0.3), "kamien")
-        s.blok("Cokół kreska", (0, COKOL + 0.05, 0.2), (szer + 0.4, 0.12, 0.42), "fuga")
-        szkielet(s, szer, wys * 0.52, wys * 0.48, slupy=(0.0,), zastrzaly=False)
-        for d in (-1, 1):
-            belka_f(s, "Słup parteru", d * (szer / 2.0 - 0.36), (COKOL + wys * 0.52) / 2.0, 0.7, wys * 0.52 - COKOL)
-        for x in (-szer * 0.25, szer * 0.25):
-            okienko(s, x, wys * 0.76, w=2.4, h=min(3.0, wys * 0.2), okiennice=None)
-            okienko(s, x, COKOL + (wys * 0.52 - COKOL) * 0.55, w=2.6, h=min(3.0, wys * 0.22))
-    dach(s, "Dach", szer + 1.6, gl / 2.0, wys, min(9.0, gl * 0.55), dach_k, tynk=tynk, dl_scian=szer)
+    for lico, pos, ry, L in lica(szer, gl):
+        with s.uklad(pos=pos, obrot=(0, ry, 0)):
+            s.blok("Cokół", (0, COKOL / 2.0, 0.15), (L + 0.3, COKOL, 0.3), "kamien")
+            s.blok("Cokół kreska", (0, COKOL + 0.05, 0.2), (L + 0.4, 0.12, 0.42), "fuga")
+            if lico in ("prawa", "lewa"):
+                continue
+            belka_f(s, "Belka górna", 0, wys - 0.3, L + 0.3, 0.6)
+            if lico == "front":
+                for p in range(1, pietra):
+                    belka_f(s, "Belka piętra", 0, COKOL + p * hp, L + 0.3, 0.5)
+                for d in (-1, 1):
+                    belka_f(s, "Słup", d * (L / 2.0 - 0.36), (COKOL + wys) / 2.0, 0.7, wys - COKOL - 0.6)
+            xs = (-L * 0.25, L * 0.25) if lico == "front" else (0.0,)
+            for p in range(pietra):
+                for j, x in enumerate(xs):
+                    if lico == "front" and p == 0 and j == 0:
+                        drzwi_tanie(s, x, rnd.choice(("deski", "drewno_ciemne", "turkus", "czerwien")))
+                    else:
+                        okno_tanie(s, x, COKOL + (p + 0.55) * hp, w=2.3, h=min(2.8, hp - 2.4))
+    wz = rnd.uniform(6.5, 8.5)
+    if szczytem:
+        with s.uklad(obrot=(0, 90, 0)):
+            dach(s, "Dach", gl + 1.6, szer / 2.0, wys, wz + 1.5, dach_k, tynk=tynk, dl_scian=gl, prosty=True)
+    else:
+        dach(s, "Dach", szer + 1.6, gl / 2.0, wys, wz, dach_k, tynk=tynk, dl_scian=szer, prosty=True)
+    komin(s, szer * 0.26, -gl * 0.15, wys + 2.0, wz * 0.6 + 2.4, a=1.9)
+
+
+DACHY = ("czerwien", "turkus", "zolty", "fiolet", "pomarancz", "blekit", "roz", "granat_dach", "lisc_c")
+TYNKI = ("tynk", "tynk", "tynk_mieta", "tynk_roz", "tynk_blekit")
+
+
+def rzad_domow(s, rnd, os_, stala, od, do, ry, nr):
+    """Zwarty rząd domów tła wzdłuż osi `os_` („x” albo „z”) na współrzędnej `stala`, od `od` do `do`."""
+    t, poprz = od, None
+    while t < do - 9.0:
+        w = min(rnd.choice((14.0, 15.0, 17.0, 19.0)), do - t)
+        gl = rnd.choice((11.0, 12.0, 13.0))
+        pietra = rnd.choice((2, 2, 3))
+        dk = rnd.choice([d for d in DACHY if d != poprz])
+        poprz = dk
+        c = t + w / 2.0
+        pos = (c, 0.0, stala) if os_ == "x" else (stala, 0.0, c)
+        with s.uklad(pos=pos, obrot=(0, ry, 0), grupa="Domy/Dom%02d" % nr[0]):
+            dom_tla(s, rnd, w, gl, pietra, rnd.uniform(5.6, 6.6), dk, rnd.choice(TYNKI), szczytem=rnd.random() < 0.35)
+        nr[0] += 1
+        t += w + rnd.uniform(1.9, 3.0)
+
+
+def medalion(s):
+    """Okrągły medalion z łapą na środku placu (wzór z podestu sali): płaskie krążki tuż nad brukiem."""
+    with s.cechy(kolizja=False, cien=False):
+        for r, yy, k in ((7.4, 0.02, "tusz"), (7.2, 0.04, "zloto"), (6.7, 0.06, "tusz"), (6.55, 0.08, "podest_gora"), (3.3, 0.10, "zloto"),
+                         (3.0, 0.12, "podest_srodek")):
+            s.walec("Medalion", (0, yy, 0), r, 0.06, k, os="y")
+        for i in range(8):
+            a = math.radians(i * 45 + 22.5)
+            s.blok("Medalion spoina", (4.9 * math.sin(a), 0.115, 4.9 * math.cos(a)), (0.12, 0.05, 3.0), "podest_fuga", rot=(0, i * 45 + 22.5, 0))
+        s.walec("Łapa", (0, 0.16, 0.5), 1.15, 0.05, "zloto_lam", os="y")
+        for dx, dz in ((-1.35, -0.7), (-0.5, -1.45), (0.5, -1.45), (1.35, -0.7)):
+            s.walec("Łapa palec", (dx, 0.16, dz), 0.5, 0.05, "zloto_lam", os="y")
+
+
+def lawka(s, x, z, ry=0.0, y=0.0):
+    with s.grupa("Lawka"), s.uklad(pos=(x, y, z), obrot=(0, ry, 0)):
+        s.blok("Ławka kontur", (0, 1.36, 0), (5.2 + 2 * K, 0.12, 1.5 + 2 * K), "tusz")
+        s.blok("Ławka", (0, 1.57, 0), (5.2, 0.34, 1.5), "drewno2")
+        s.blok("Ławka oparcie kontur", (0, 2.9, -0.76), (5.2 + 2 * K, 1.0 + 2 * K, 0.2), "tusz")
+        s.blok("Ławka oparcie", (0, 2.9, -0.66), (5.2, 1.0, 0.24), "drewno2")
+        s.blok("Ławka oparcie kreska", (0, 2.9, -0.52), (5.0, 0.08, 0.06), "kreska_drewno")
+        for dx in (-2.1, 2.1):
+            s.blok("Ławka noga", (dx, 0.7, 0), (0.4, 1.4, 1.3), "drewno")
+            s.blok("Ławka słupek", (dx, 2.2, -0.7), (0.36, 1.6, 0.2), "drewno")
+
+
+def donica(s, x, z, kwiat="czerwien", y=0.0, k=1.0):
+    with s.grupa("Donice"), s.uklad(pos=(x, y, z), skala=k):
+        s.walec("Donica kontur", (0, 0.06, 0), 1.0, 0.1, "tusz", os="y")
+        s.walec("Donica", (0, 0.6, 0), 0.8, 1.2, "pomarancz", os="y")
+        s.walec("Donica rant", (0, 1.25, 0), 0.95, 0.3, ciem("pomarancz", 0.85), os="y")
+        with s.cechy(kolizja=False):
+            s.kula("Krzak", (0, 1.8, 0), 1.6, "lisc_c")
+            for dx, dy, dz in ((0.4, 2.5, 0.3), (-0.5, 2.3, 0.2), (0.0, 2.6, -0.4)):
+                s.kula("Kwiat", (dx, dy, dz), 0.5, kwiat)
+
+
+def rabata(s, x, z, dl, ry=0.0, kwiaty=("czerwien", "zolty", "roz")):
+    with s.grupa("Rabaty"), s.uklad(pos=(x, 0, z), obrot=(0, ry, 0)):
+        s.blok("Rabata kontur", (0, 0.05, 0), (dl + 0.64, 0.1, 2.44), "tusz")
+        s.blok("Rabata murek", (0, 0.3, 0), (dl + 0.4, 0.6, 2.2), "kamien3")
+        s.blok("Rabata ziemia", (0, 0.62, 0), (dl, 0.06, 1.8), "drewno_ciemne")
+        with s.cechy(kolizja=False, cien=False):
+            for i in range(1, int(dl // 2.4) + 1):
+                s.blok("Rabata spoina", (-dl / 2.0 + i * 2.4 - 0.2, 0.3, 0), (0.1, 0.5, 2.24), "fuga")
+            m = max(3, int(dl / 1.2))
+            for i in range(m):
+                xx = -dl / 2.0 + 0.6 + i * (dl - 1.2) / (m - 1)
+                zz = 0.25 if i % 2 else -0.25
+                s.kula("Krzak", (xx, 0.95, zz), 1.0, "lisc_j" if i % 2 else "lisc_c")
+                s.kula("Kwiat", (xx + 0.1, 1.5, zz + 0.1), 0.5, kwiaty[i % len(kwiaty)])
+
+
+def drogowskaz(s, x, z, y=0.0):
+    with s.grupa("Drogowskaz"), s.uklad(pos=(x, y, z)):
+        s.walec("Drogowskaz cokół", (0, 0.4, 0), 0.8, 0.8, "komin", os="y")
+        s.walec("Drogowskaz słup", (0, 4.2, 0), 0.28, 7.6, "drewno_ciemne", os="y")
+        s.kula("Drogowskaz gałka", (0, 8.2, 0), 0.8, "zloto")
+        with s.cechy(kolizja=False):
+            for yy, ry, kol in ((7.2, 0, "lisc_c"), (6.2, -90, "czerwien"), (5.2, -40, "fiolet"), (4.2, 100, "turkus")):
+                with s.uklad(pos=(0, yy, 0), obrot=(0, ry, 0)):
+                    s.blok("Strzałka kontur", (1.7, 0, 0), (2.8 + 2 * K, 0.8 + 2 * K, 0.12), "tusz")
+                    s.blok("Strzałka", (1.7, 0, 0), (2.8, 0.8, 0.22), kol)
+                    for dy in (0.4, -0.4):
+                        sala.stara.trojkat(s, "Strzałka grot", (3.1, 0), 0.8, dy, 0, 0.22, kol)
+                    for d in (-1, 1):
+                        s.walec("Strzałka znak", (1.2, 0, d * 0.1), 0.24, 0.08, "zloto_lam", os="z")
+
+
+def kolo(s, x, y, z, r=1.5, strona=1, szprychy=(0, 45, 90, 135)):
+    """Koło wozu w płaszczyźnie XY (oś wzdłuż Z); strona = +1 albo −1: po której stronie jest lico."""
+    s.walec("Koło kontur", (x, y, z - strona * 0.06), r + K, 0.3, "tusz", os="z")
+    s.walec("Koło", (x, y, z), r, 0.36, "drewno_ciemne", os="z")
+    with s.cechy(kolizja=False, cien=False):
+        s.walec("Koło środek", (x, y, z + strona * 0.03), r - 0.36, 0.36, "drewno_jasne", os="z")
+        for a in szprychy:
+            s.blok("Koło szprycha", (x, y, z + strona * 0.06), (2 * r - 0.5, 0.2, 0.36), "drewno", rot=(0, 0, a))
+        s.walec("Koło piasta", (x, y, z + strona * 0.1), 0.36, 0.4, "obrecz", os="z")
+
+
+def worek(s, x, z, k=1.0, y=0.0):
+    with s.grupa("Worki"):
+        s.kula("Worek", (x, y + 0.9 * k, z), 2.0 * k, "piasek2")
+        s.walec("Worek sznur", (x, y + 1.72 * k, z), 0.42 * k, 0.14, "drewno_ciemne", os="y")
+        s.kula("Worek czubek", (x, y + 2.0 * k, z), 0.7 * k, "piasek")
+
+
+def woz_handlarza(s):
+    """Wóz handlarza z pasiastą budą: środek (0, 0, 0), dłuższy bok wzdłuż X."""
+    with s.grupa("Woz"):
+        s.blok("Wóz kontur", (0, 1.72, 0), (7.4 + 2 * K, 0.14, 3.8 + 2 * K), "tusz")
+        s.blok("Wóz skrzynia", (0, 2.5, 0), (7.4, 1.5, 3.8), "lada")
+        s.blok("Wóz rant kontur", (0, 3.14, 0), (7.7 + 2 * K, 0.1, 4.1 + 2 * K), "tusz")
+        s.blok("Wóz rant", (0, 3.32, 0), (7.7, 0.26, 4.1), "drewno2")
+        with s.cechy(kolizja=False, cien=False):
+            for d in (-1, 1):
+                for i in range(1, 7):
+                    s.blok("Wóz deska", (-3.7 + i * 7.4 / 7.0, 2.5, d * 1.91), (0.09, 1.3, 0.06), "kreska_lada")
+        for dx in (-2.3, 2.3):
+            for d in (-1, 1):
+                kolo(s, dx, 1.3, d * 2.2, r=1.3, strona=d, szprychy=(0, 90))
+        s.belka("Wóz dyszel", (-3.7, 2.0, 0), (-7.4, 0.8, 0), 0.3, "drewno", "SmoothPlastic")
+        for dx in (-3.4, 3.4):
+            for dz in (-1.7, 1.7):
+                s.blok("Wóz słupek", (dx, 5.5, dz), (0.3, 4.2, 0.3), "drewno")
+        with s.cechy(kolizja=False), s.uklad(pos=(0, 7.7, 0)):
+            s.blok("markiza kontur", (0, -0.12, 0), (8.7, 0.14, 5.2), "tusz")
+            for i in range(8):
+                kol = "turkus" if i % 2 == 0 else "biel"
+                s.blok("markiza", (-3.675 + i * 1.05, 0, 0), (1.05, 0.22, 4.9), kol)
+                for d in (-1, 1):
+                    s.walec("markiza falbana", (-3.675 + i * 1.05, -0.1, d * 2.45), 0.52, 0.18, kol, os="y")
+        with s.cechy(kolizja=False):
+            s.blok("Skrzynka", (-2.3, 3.85, 0), (1.9, 0.8, 1.6), "skrzynia")
+            for dx, dz in ((-2.7, 0.3), (-1.9, -0.3), (-2.3, 0.4), (-2.6, -0.4)):
+                s.kula("Jabłko", (dx, 4.4, dz), 0.7, "jablko")
+            for i, kol in enumerate(("czerwien", "zolty", "fiolet")):
+                s.walec("Bela sukna", (-0.3 + i * 0.75, 3.8 + (0.0 if i != 1 else 0.6), 0), 0.36, 2.8, kol, os="z")
+            for i, kol in enumerate(("eliksir_r", "eliksir_t", "eliksir_z")):
+                s.kula("Eliksir", (2.0 + i * 0.8, 3.85, 0.6), 0.7, kol)
+                s.walec("Eliksir szyjka", (2.0 + i * 0.8, 4.3, 0.6), 0.14, 0.36, "biel", os="y")
+        sala.latarnia(s, "Latarnia wozu", 3.4, 7.2, 1.85, wysieg=1.2)
+
+
+def gniazdo(s, x, z, kolor, kropki):
+    """Gniazdo z siana z dużym jajkiem w kropki (pety wykluwają się z jajek)."""
+    with s.grupa("Gniazda"), s.uklad(pos=(x, 0.2, z)):
+        s.walec("Gniazdo kontur", (0, 0.05, 0), 2.02, 0.1, "tusz", os="y")
+        s.walec("Gniazdo", (0, 0.35, 0), 1.9, 0.7, "siano", os="y")
+        s.walec("Gniazdo kreska", (0, 0.45, 0), 1.93, 0.08, ciem("siano", 0.82), os="y")
+        with s.cechy(kolizja=False):
+            s.kula("Jajko", (0, 1.5, 0), 2.0, kolor)
+            s.kula("Jajko", (0, 2.1, 0), 1.6, kolor)
+            for dx, dy, dz, r in ((0.75, 1.6, 0.55, 0.5), (-0.6, 2.2, 0.5, 0.42), (0.1, 1.1, 0.95, 0.4), (-0.85, 1.4, -0.3, 0.45)):
+                s.kula("Jajko kropka", (dx, dy, dz), r, kropki)
+
+
+def buda(s, x, z, ry, kolor):
+    with s.grupa("Budy"), s.uklad(pos=(x, 0.2, z), obrot=(0, ry, 0)):
+        s.blok("Buda kontur", (0, 0.05, 0), (3.3, 0.1, 3.5), "tusz")
+        s.blok("Buda", (0, 1.1, 0), (3.0, 2.2, 3.2), "drewno_jasne")
+        with s.cechy(kolizja=False, cien=False):
+            s.blok("Buda wejście", (0, 0.75, 1.56), (1.4, 1.5, 0.14), "sadza")
+            s.walec("Buda wejście łuk", (0, 1.5, 1.56), 0.7, 0.14, "sadza", os="z")
+            for yy in (0.8, 1.6):
+                for dx in (-1.1, 1.1):
+                    s.blok("Buda deska", (dx, yy, 1.62), (0.7, 0.08, 0.06), "kreska_drewno")
+        with s.uklad(pos=(0, 2.2, 0), obrot=(0, 90, 0)):
+            s.dach_dwuspadowy("Buda dach", (0, 0, 0), 3.9, 1.5, 1.3, 0.3, kolor, "SmoothPlastic", okap=0.5, kalenica=ciem(kolor, 0.86),
+                              obrys="tusz")
+            for d in (-1, 1):
+                s.szczyt("Buda szczyt", (d * 1.5, 0, 0), 1.5, 1.3, 0.2, "drewno_jasne")
+        sala.lapa(s, 0, 2.75, 1.72, kolor, 0.35)
+
+
+def kociol(s, x, z):
+    with s.grupa("Kociol"), s.uklad(pos=(x, 0, z)):
+        for a in (0, 120, 240):
+            s.blok("Kocioł noga", (0.9 * math.sin(math.radians(a)), 0.3, 0.9 * math.cos(math.radians(a))), (0.3, 0.6, 0.3), "zelazo")
+        s.kula("Kocioł", (0, 1.6, 0), 2.8, "obrecz")
+        s.walec("Kocioł rant", (0, 2.6, 0), 1.25, 0.3, "stal", os="y")
+        with s.cechy(kolizja=False, cien=False):
+            s.walec("Kocioł wywar", (0, 2.78, 0), 1.05, 0.08, "eliksir_z", "Neon", os="y")
+            for dx, dy, dz, r in ((0.3, 3.3, 0.1, 0.5), (-0.4, 3.9, -0.2, 0.36), (0.1, 4.5, 0.3, 0.26)):
+                s.kula("Bąbel", (dx, dy, dz), r, "eliksir_z", "Neon")
+
+
+def krysztal(s, x, z, k=1.0, kolor="portal", y=0.0):
+    with s.grupa("Krysztaly"), s.cechy(kolizja=False):
+        s.walec("Kryształ cokół", (x, y + 0.2, z), 0.9 * k, 0.4, "komin3", os="y")
+        s.ostroslup("Kryształ", (x, y + 0.4, z), 0.55 * k, 0.55 * k, 2.8 * k, kolor, "Neon")
+        s.ostroslup("Kryształ", (x + 0.6 * k, y + 0.4, z + 0.2 * k), 0.3 * k, 0.3 * k, 1.5 * k, kolor, "Neon")
+
+
+def baszta(s, x, z, wys, kolor):
+    """Okrągła baszta na końcu muru: kamienny walec, gzyms z konturem, spiczasty daszek ze stopni."""
+    with s.grupa("Baszty"), s.uklad(pos=(x, 0, z)):
+        r, top = 3.0, wys + 3.4
+        s.walec("Baszta cokół", (0, 0.7, 0), r + 0.35, 1.4, "komin", os="y")
+        s.walec("Baszta", (0, top / 2.0, 0), r, top, "komin2", os="y")
+        with s.cechy(kolizja=False, cien=False):
+            for yy in (wys * 0.42, wys * 0.78):
+                s.walec("Baszta spoina", (0, yy, 0), r + 0.03, 0.1, "komin_kontur", os="y")
+        s.walec("Baszta gzyms kontur", (0, top - 0.02, 0), r + 0.6 + K, 0.12, "tusz", os="y")
+        s.walec("Baszta gzyms", (0, top + 0.3, 0), r + 0.6, 0.6, "komin3", os="y")
+        yy = top + 0.6
+        for i, (rr, hh) in enumerate(((r + 0.3, 1.5), (r - 0.6, 1.6), (r - 1.5, 1.7), (0.6, 1.8))):
+            s.walec("Baszta dach", (0, yy + hh / 2.0, 0), rr, hh, kolor if i % 2 == 0 else ciem(kolor, 0.9), os="y")
+            yy += hh
+        s.kula("Baszta gałka", (0, yy + 0.4, 0), 0.9, "zloto")
+
+
+def swierk(s, x, z, k=1.0, wariant=0):
+    with s.grupa("Las"):
+        s.walec("Pień", (x, 1.2 * k, z), 0.6 * k, 2.4 * k, "pien", os="y")
+        with s.cechy(kolizja=False):
+            kol = ("jodla", "jodla2")[wariant % 2]
+            for i, (a, h, y0) in enumerate(((3.6, 5.0, 2.0), (2.8, 4.6, 5.0), (1.9, 4.2, 7.8))):
+                s.ostroslup("korona", (x, y0 * k, z), a * k, a * k, h * k, kol if i != 1 else ciem(kol, 0.92))
+
+
+def twierdza(s):
+    """Sylwetka twierdzy w tle za Bramą Twierdzy: mur z bramą, wieże ze spiczastymi dachami, donżon. Front +Z."""
+    with s.grupa("Twierdza"):
+        s.blok("Twierdza mur", (0, 9.0, 0), (60.0, 18.0, 8.0), "komin2")
+        with s.uklad(pos=(0, 0, 4.0)):
+            with s.cechy(kolizja=False, cien=False):
+                for yy in (4.5, 9.0, 13.5):
+                    s.blok("Twierdza spoina", (0, yy, 0.03), (59.6, 0.14, 0.08), "komin_kontur")
+                for i in range(9):
+                    for j, yy in enumerate((2.25, 6.75, 11.25, 15.75)):
+                        s.blok("Twierdza spoina", (-27.0 + i * 6.6 + (3.3 if j % 2 else 0.0), yy, 0.03), (0.14, 4.4, 0.08), "komin_kontur")
+            sala.luk_kamienny(s, "Twierdza brama", 0, 7.0, 4.5, 1.4, 0.3, 0.0, n=9, kolor="komin3", spoina="komin_kontur", gleb=1.0)
+            with s.cechy(kolizja=False, cien=False):
+                s.blok("Twierdza prześwit", (0, 3.5, 0.6), (9.0, 7.0, 0.5), "sadza")
+                s.walec("Twierdza prześwit łuk", (0, 7.0, 0.6), 4.5, 0.5, "sadza", os="z")
+            for d in (-1, 1):
+                with s.uklad(pos=(d * 13.0, 15.0, 0.3)):
+                    choragiew_na_licu(s, 0, 0, "czerwien", szer=4.2, dl=8.0)
+        s.blok("Twierdza blanki kontur", (0, 17.98, 0), (60.6, 0.14, 8.6), "tusz")
+        s.blok("Twierdza czapa", (0, 18.3, 0), (60.4, 0.6, 8.4), "komin3")
+        for i in range(12):
+            if i % 2 == 0:
+                s.blok("Twierdza blank", (-27.5 + i * 5.0, 19.5, 0), (5.0, 1.8, 8.0), "komin2")
+        s.blok("Donżon", (0, 18.0, -16.0), (26.0, 36.0, 20.0), "komin")
+        s.blok("Donżon kontur", (0, 35.98, -16.0), (27.4, 0.14, 21.4), "tusz")
+        s.blok("Donżon czapa", (0, 36.3, -16.0), (27.0, 0.6, 21.0), "komin3")
+        with s.uklad(pos=(0, 0, -6.0)):
+            for x in (-7.0, 0.0, 7.0):
+                okno_tanie(s, x, 27.0, w=2.4, h=4.4)
+            with s.cechy(kolizja=False, cien=False):
+                for yy in (22.0, 31.5):
+                    s.blok("Donżon spoina", (0, yy, 0.03), (25.6, 0.14, 0.08), "komin_kontur")
+        s.ostroslup("Donżon dach", (0, 36.6, -16.0), 14.0, 11.0, 13.0, "czerwien")
+        s.kula("Donżon gałka", (0, 50.2, -16.0), 1.8, "zloto")
+        for x, z, r, h in ((-30.0, 1.0, 6.5, 30.0), (30.0, 1.0, 6.5, 30.0), (-14.0, -27.0, 5.0, 46.0), (14.0, -27.0, 5.0, 46.0)):
+            s.walec("Wieża twierdzy", (x, h / 2.0, z), r, h, "komin2", os="y")
+            with s.cechy(kolizja=False, cien=False):
+                for t in (0.3, 0.6, 0.85):
+                    s.walec("Wieża spoina", (x, h * t, z), r + 0.04, 0.14, "komin_kontur", os="y")
+            s.walec("Wieża gzyms kontur", (x, h - 0.02, z), r + 1.0 + K, 0.14, "tusz", os="y")
+            s.walec("Wieża gzyms", (x, h + 0.4, z), r + 1.0, 0.8, "komin3", os="y")
+            yy = h + 0.8
+            for i, (rr, hh) in enumerate(((r + 0.6, 2.6), (r - 0.9, 2.8), (r - 2.4, 3.0), (r - 3.9, 3.2), (0.7, 3.2))):
+                s.walec("Wieża dach", (x, yy + hh / 2.0, z), max(rr, 0.7), hh, "czerwien" if i % 2 == 0 else ciem("czerwien", 0.9), os="y")
+                yy += hh
+            s.kula("Wieża gałka", (x, yy + 0.6, z), 1.5, "zloto")
+
+
+def skaly_lochow(s):
+    """Skalny kopiec za Wrotami Lochów (układ bramy, front +Z) i fioletowe kryształy przy wejściu."""
+    with s.grupa("Skaly"):
+        for x, y, z, d, k in ((0, 3, -9, 20, "komin2"), (-8, 1, -7, 13, "komin"), (8.5, 2, -8, 15, "komin"), (-3, 10, -10, 13, "komin3"),
+                              (5, 11, -11, 11, "komin2"), (0, 0, -16, 22, "komin")):
+            s.kula("Skała", (x, y, z), d, k)
+    for x, z, k in ((-9.2, 1.2, 1.2), (9.6, 1.6, 1.0), (-7.4, 3.0, 0.7)):
+        krysztal(s, x, z, k, "fiolet")
+
+
+def drobiazgi(s, rnd):
+    """Kwiatki, kępki trawy i kamyki w pasach trawy przy uliczce i w zaułkach."""
+    pasy = ((-68, -21, -24.4, -21.7), (21, 60, -24.4, -21.7), (-69, -55, 21.7, 24.4), (20, 60, 21.7, 24.4), (-46, 62, -50.0, -45.0),
+            (-112, -16, 44.0, 50.5), (16, 36, 44.0, 50.5), (54, 62, 44.0, 50.5), (-121, -112, -44, 44), (-97, -94, -44, -29))
+    with s.grupa("Drobiazgi"), s.cechy(kolizja=False, cien=False):
+        for x0, x1, z0, z1 in pasy:
+            for _ in range(max(3, int((x1 - x0) * (z1 - z0) / 26.0))):
+                x, z, co = rnd.uniform(x0, x1), rnd.uniform(z0, z1), rnd.random()
+                if co < 0.45:
+                    s.kula("Krzak", (x, 0.15, z), 0.6, "lisc_c")
+                    s.kula("Kwiat", (x, 0.5, z), 0.5, rnd.choice(("czerwien", "zolty", "roz", "biel", "blekit")))
+                elif co < 0.8:
+                    s.kula("Krzak", (x, 0.2, z), rnd.uniform(0.7, 1.1), rnd.choice(("lisc_s", "trawa3", "lisc_j")))
+                else:
+                    s.kula("Kamyk", (x, 0.1, z), rnd.uniform(0.6, 1.0), rnd.choice(("komin", "komin3", "kamien3")))
+
+
+def otoczenie(s, rnd):
+    """Wszystko poza murami: zwarte rzędy domów, las za Bramą Leśną, twierdza na południu, wzgórza na horyzoncie."""
+    global SLOJE
+    SLOJE = False
+    nr = [1]
+    rzad_domow(s, rnd, "x", -57.5, -118.0, 96.0, 0, nr)
+    rzad_domow(s, rnd, "x", 58.0, -118.0, -17.0, 180, nr)
+    rzad_domow(s, rnd, "x", 58.0, 17.0, 35.0, 180, nr)
+    rzad_domow(s, rnd, "x", 58.0, 56.0, 96.0, 180, nr)
+    rzad_domow(s, rnd, "z", -128.0, -44.0, 44.0, 90, nr)
+    SLOJE = True
+    with s.grupa("Teren"), s.cechy(cien=False):
+        for nazwa, c, size in (("Droga do twierdzy", (0, 0.1, 66.0), (10.0, 0.12, 48.0)), ("Droga do lasu", (86.0, 0.1, 0.0), (41.0, 0.12, 9.0))):
+            s.blok(nazwa + " kontur", (c[0], 0.07, c[2]), (size[0] + 0.5, 0.1, size[2] + 0.5), "tusz")
+            s.blok(nazwa, c, size, "piasek")
+    with s.uklad(pos=(0.0, 0.0, 112.0), obrot=(0, 180, 0)):
+        twierdza(s)
+    # las za Bramą Leśną: świerki i drzewa liściaste, przerwa na drogę
+    stoja = []
+    for _ in range(400):
+        if len(stoja) >= 26:
+            break
+        x, z = rnd.uniform(72, 124), rnd.uniform(-52, 52)
+        if abs(z) < 7.5 or any(math.hypot(x - a, z - b) < 8.0 for a, b in stoja):
+            continue
+        stoja.append((x, z))
+        if rnd.random() < 0.65:
+            swierk(s, x, z, rnd.uniform(1.0, 1.6), len(stoja))
+        else:
+            drzewo(s, x, z, rnd.uniform(1.0, 1.4), len(stoja))
+    # drzewa za rzędami domów
+    for i in range(26):
+        strona = i % 3
+        if strona == 0:
+            x, z = rnd.uniform(-125, 100), rnd.uniform(-90, -74)
+        elif strona == 1:
+            x, z = rnd.uniform(-125, 100), rnd.uniform(74, 90)
+            if abs(x) < 40:
+                continue
+        else:
+            x, z = rnd.uniform(-152, -142), rnd.uniform(-70, 70)
+        drzewo(s, x, z, rnd.uniform(1.1, 1.6), i)
+    with s.grupa("Wzgorza"), s.cechy(kolizja=False, cien=False):
+        for i, (x, z, r, h) in enumerate(((-175, -95, 75, 22), (-60, -175, 95, 26), (65, -168, 85, 22), (160, -85, 80, 24), (172, 45, 90, 26),
+                                          (95, 168, 85, 20), (-75, 172, 95, 24), (-192, 60, 85, 22))):
+            s.kula("Wzgórze", (x, h - r, z), 2.0 * r, ("trawa2", "lisc_j", "trawa3")[i % 3])
+
+
+def detale_miasta(s, rnd):
+    """Drobnostki wewnątrz murów: medalion placu, ławki, donice, rabaty, drogowskaz, wóz handlarza, worki, kryształy."""
+    with s.uklad(pos=(0.0, 0.33, 4.0), grupa="Plac"):
+        medalion(s)
+    drogowskaz(s, -20.6, 22.9, y=0.15)
+    for x, z, ry in ((-26.0, -19.4, 0), (13.5, 23.4, 180), (-88.5, 14.5, 140), (-73.0, 15.0, -140), (-80.0, -8.0, 0), (48.0, 19.4, 180)):
+        lawka(s, x, z, ry, y=0.33)
+    for x, z, kw in ((-90.0, 4.0, "roz"), (-76.5, -2.0, "zolty"), (-15.5, -20.6, "czerwien"), (15.5, -20.6, "czerwien"), (58.6, -5.6, "zolty"),
+                     (58.6, 5.6, "zolty"), (-7.6, 23.6, "roz"), (7.6, 23.6, "roz"), (37.2, 22.0, "blekit"), (51.8, 22.0, "blekit")):
+        donica(s, x, z, kw, y=0.3)
+    rabata(s, 31.5, 23.2, 9.0)
+    rabata(s, 56.0, 23.4, 6.0, kwiaty=("roz", "biel", "blekit"))
+    rabata(s, 22.8, 39.6, 10.0, kwiaty=("zolty", "czerwien", "biel"))
+    rabata(s, 62.3, 30.0, 12.0, ry=90, kwiaty=("roz", "zolty", "czerwien"))
+    rabata(s, 62.3, -30.0, 12.0, ry=90)
+    rabata(s, -60.0, 39.6, 14.0, kwiaty=("blekit", "biel", "roz"))
+    with s.uklad(pos=(-35.5, 0.15, 27.6), obrot=(0, 184, 0), grupa="PlacHandlarza"):
+        woz_handlarza(s)
+    for x, z, k in ((-41.5, 30.4, 1.0), (-43.2, 28.6, 0.8), (-41.8, 28.2, 0.7), (-28.6, 31.2, 0.9)):
+        worek(s, x, z, k, y=0.15)
+    sala.skrzynia(s, "Skrzynia handlarza", (-29.0, 0.15, 25.2), a=2.6, ry=18)
+    sala.skrzynia(s, "Skrzynia handlarza mała", (-29.2, 2.75, 25.0), a=1.9, ry=-12)
+    sala.beczka(s, "Beczka handlarza", (-26.2, 0.15, 27.6), r=1.3, h=2.8, jablka=True)
+    for x, z, k in ((-12.6, -24.6, 1.0), (12.6, -24.6, 1.0), (-9.0, -41.0, 0.8), (9.0, -41.0, 0.8)):
+        krysztal(s, x, z, k, "portal", y=0.2)
+    drobiazgi(s, rnd)
 
 
 # ------------------------------------------------------------------------------------------------------------- teren
 def teren(s, rnd):
     g = U["granice"]
     with s.grupa("Teren"), s.cechy(cien=False):
-        s.blok("Trawa", (-22.0, -0.5, 0.0), (200.0, 1.0, 190.0), "trawa")
+        s.blok("Trawa", (-15.0, -0.5, 10.0), (330.0, 1.0, 320.0), "trawa")
         with s.cechy(kolizja=False):
-            for _ in range(46):
-                x, z = rnd.uniform(-118, 74), rnd.uniform(-90, 90)
+            for _ in range(80):
+                x, z = rnd.uniform(-150, 125), rnd.uniform(-105, 105)
                 s.walec("Łata trawy", (x, 0.03, z), rnd.uniform(3.0, 7.5), 0.06, rnd.choice(("trawa2", "trawa3")), os="y")
         # piasek placu handlarza
         ph = U["plac_handlarza"]
@@ -704,7 +1246,8 @@ def teren(s, rnd):
         s.blok("Plac handlarza", ((ph["x"][0] + ph["x"][1]) / 2.0, 0.14, (ph["z"][0] + ph["z"][1]) / 2.0),
                (ph["x"][1] - ph["x"][0], 0.12, ph["z"][1] - ph["z"][0]), "piasek")
     # bruk: jasne płyty różnej wielkości z cienką spoiną (jak podłoga sali), trzy prostokąty z układu
-    pola = ((U["uliczka"]["x"], U["uliczka"]["z"]), (U["plac"]["x"], U["plac"]["z"]), (U["placyk_studni"]["x"], U["placyk_studni"]["z"]))
+    pola = ((U["uliczka"]["x"], U["uliczka"]["z"]), (U["plac"]["x"], U["plac"]["z"]), (U["placyk_studni"]["x"], U["placyk_studni"]["z"]),
+            ((-6.5, 6.5), (25.0, 36.2)), ((38.5, 50.5), (21.0, 34.4)), ((61.0, 63.6), (-6.0, 6.0)))   # dojścia do trzech bram
     with s.grupa("Bruk"), s.cechy(cien=False):
         for (xa, xb), (za, zb) in pola:
             s.blok("Bruk kontur", ((xa + xb) / 2.0, 0.08, (za + zb) / 2.0), (xb - xa + 0.5, 0.16, zb - za + 0.5), "tusz")
@@ -725,7 +1268,7 @@ def teren(s, rnd):
                     a, b = max(x, xa + 0.2), min(x + sz, xb - 0.2)
                     cx, cz = (a + b) / 2.0, z + gl / 2.0
                     if b - a > 1.2 and not any(w_polu(cx, cz, j) for j in range(i)):
-                        s.blok("Bruk płyta", (cx, 0.27 - 0.02 * i, cz), (b - a - 0.2, 0.12, gl - 0.2), rnd.choice(("plyta", "plyta", "plyta2", "plyta3")))
+                        s.blok("Bruk płyta", (cx, 0.27 - 0.012 * i, cz), (b - a - 0.2, 0.12, gl - 0.2), rnd.choice(("plyta", "plyta", "plyta2", "plyta3")))
                     x += sz
                 z += gl
         del zajete
@@ -762,18 +1305,21 @@ def miasto(s):
     b = B["studnia_pomnik"]
     with s.uklad(pos=(b["x"], 0.3, b["z"]), grupa="Studnia"):
         studnia(s)
-    # domy przy placyku i tło za rzędami budynków
-    domy = [(-81.0, 37.0, 180, 16, 13, 17, "zolty", "tynk_mieta"), (-104.0, -15.0, 90, 16, 13, 18, "turkus", "tynk"),
-            (-104.0, 15.0, 90, 16, 13, 16, "pomarancz", "tynk_roz"),
-            (-96.0, -62.0, 0, 18, 13, 19, "fiolet", "tynk"), (-56.0, -66.0, 0, 17, 13, 17, "zolty", "tynk_blekit"),
-            (4.0, -62.0, 0, 20, 13, 20, "czerwien", "tynk_mieta"), (68.0, -60.0, 0, 16, 13, 18, "pomarancz", "tynk"),
-            (-38.0, 58.0, 180, 18, 13, 18, "turkus", "tynk_roz"), (22.0, 56.0, 180, 16, 13, 17, "roz", "tynk"),
-            (70.0, 54.0, 180, 16, 13, 19, "blekit", "tynk_mieta")]
-    for i, (x, z, ry, szer, gl, wys, dk, tk) in enumerate(domy):
-        with s.uklad(pos=(x, 0.0, z), obrot=(0, ry, 0), grupa="Domy/Dom%02d" % (i + 1)):
-            dom_tla(s, rnd, szer, gl, wys, dk, tk)
-    for i, m in enumerate(U["mury"]):
-        mur(s, m["a"], m["b"], m["wys"] - 1.0)
+    # domy przy placyku: pełny detal (gracz przechodzi obok)
+    bliskie = ((-81.0, 37.0, 180, "zolty", "tynk_mieta", "blekit"), (-104.0, -15.0, 90, "turkus", "tynk", "czerwien"),
+               (-104.0, 15.0, 90, "pomarancz", "tynk_roz", "turkus"))
+    for i, (x, z, ry, dk, tk, ok) in enumerate(bliskie):
+        with s.uklad(pos=(x, 0.0, z), obrot=(0, ry, 0), grupa="Domy/Bliski%d" % (i + 1)):
+            dom(s, rnd, "Dom", 15.0, 12.0, parter=7.6, pietro=6.4, wznios=7.5, dach_k=dk, tynk=tk, okna_p=(3.9,), okna_g=(-3.7, 3.7),
+                slupy=(0.0,), okiennice=ok, drzwi_x=-2.9, lukarny=(0.0,) if i == 0 else (), gont=True)
+    otoczenie(s, rnd)
+    for m in U["mury"]:
+        mur(s, rnd, m["a"], m["b"], m["wys"] - 1.0)
+    for (x, z, wys), kol in zip(((-19.0, -41.6, 10.0), (19.4, -41.6, 10.0), (-69.5, 41.6, 9.0), (29.4, 41.6, 9.0), (64.5, -43.0, 11.0),
+                                 (64.5, 43.0, 11.0), (-95.5, 42.0, 9.0)), ("turkus", "fiolet", "czerwien", "fiolet", "lisc_c", "lisc_c", "zolty")):
+        baszta(s, x, z, wys, kol)
+    with s.uklad(pos=(B["brama_lochow"]["x"], 0.2, B["brama_lochow"]["z"] + 4.0), obrot=(0, B["brama_lochow"]["ry"], 0), grupa="WrotaLochow"):
+        skaly_lochow(s)
     for i, st in enumerate(U["stragany"]):
         with s.uklad(pos=(st["x"], 0.2, st["z"]), obrot=(0, st["ry"], 0), grupa="Stragany/Stragan%d" % (i + 1)):
             stragan(s, ("czerwien", "turkus", "zolty", "roz")[i % 4], {"chleby": "chleby", "jablka": "jablka"}.get(st.get("towar"), "klocki"))
@@ -782,25 +1328,34 @@ def miasto(s):
     for gi in U["girlandy"]:
         a, b2 = gi["a"], gi["b"]
         girlanda(s, (a[0], max(a[1], 9.5), a[2]), (b2[0], max(b2[1], 9.5), b2[2]))
-    for i, (x, z, k) in enumerate(((-64, 34, 1.0), (-97, 44, 1.2), (-110, 0, 1.3), (-112, -40, 1.1), (-76, -64, 1.3), (-30, -68, 1.4),
-                                   (38, -66, 1.3), (16, -60, 1.0), (86, -40, 1.4), (88, 30, 1.3), (48, 58, 1.2), (-8, 62, 1.4),
-                                   (-62, 62, 1.2), (-112, 44, 1.4), (90, -8, 1.0), (-18.5, -36.0, 0.7), (18.5, -36.0, 0.7))):
+    girlanda(s, (-46.25, 9.7, -23.4), (-52.6, 9.7, 23.2), n=15)       # w poprzek uliczki, między latarniami
+    girlanda(s, (39.0, 9.7, -23.4), (61.6, 9.7, 22.6), n=15)
+    detale_miasta(s, rnd)
+    for i, (x, z, k) in enumerate(((-64, 34, 1.0), (-18.5, -36.0, 0.7), (18.5, -36.0, 0.7), (-10, -47.5, 0.8), (12, -47.5, 0.8),
+                                   (40.5, -46.5, 0.8), (60, -47, 0.9), (-30, 47.5, 0.9), (-60, 47.5, 0.9), (22, 47.5, 0.9), (59, 47.5, 1.0),
+                                   (58, 34, 0.9), (-112, 0, 0.9), (-47, -46.5, 0.8))):
         drzewo(s, x, z, k, i)
     for i, (x, z, kw) in enumerate(((-17.0, 27.0, "roz"), (17.5, 27.5, "zolty"), (-67.0, 24.0, None), (60.0, -24.0, "czerwien"), (60.0, 24.0, None),
-                                   (-93.0, -24.0, "zolty"), (-93.0, 25.0, "roz"), (-46.0, -24.5, None), (13.0, -40.0, "roz"), (-13.0, -40.0, "zolty"))):
+                                   (-93.0, -24.0, "zolty"), (-93.0, 25.0, "roz"), (-46.0, -24.5, None), (13.0, -40.0, "roz"), (-13.0, -40.0, "zolty"),
+                                   (-98.0, 46.0, "biel"), (34.0, 46.0, "roz"), (66.5, -47.0, None), (66.5, 47.0, "zolty"), (-114.0, -24.0, None),
+                                   (-114.0, 26.0, "roz"))):
         krzak(s, x, z, 1.0 + 0.15 * (i % 3), kw)
-    for x, y, z, k in ((-70, 78, -110, 1.0), (20, 88, -130, 1.3), (90, 72, -80, 0.9), (-130, 84, 20, 1.1), (60, 92, 110, 1.2), (-40, 80, 120, 1.0)):
+    for x, y, z, k in ((-90, 128, -150, 1.0), (30, 138, -190, 1.3), (150, 122, -110, 0.9), (-190, 134, 20, 1.1), (110, 142, 170, 1.2),
+                       (-60, 130, 190, 1.0), (200, 136, 40, 1.2), (-210, 140, -90, 1.3), (-20, 150, 240, 1.4), (150, 146, -210, 1.2)):
         chmura3d(s, x, y, z, k)
 
 
-UJECIA = (("a_calosc", (86.0, 92.0, 124.0), (-14.0, 2.0, -8.0), 26),
+UJECIA = (("a_calosc", (96.0, 96.0, -118.0), (-18.0, 0.0, 8.0), 24),
           ("b_uliczka", (-40.0, 9.0, 6.0), (30.0, 12.0, -14.0), 22),
           ("c_plac_portal", (6.0, 12.0, 30.0), (-6.0, 12.0, -34.0), 22),
           ("d_sklep_kuznia", (22.0, 10.0, 16.0), (42.0, 15.0, -32.0), 22),
           ("e_zagroda_studnia", (-52.0, 20.0, 34.0), (-74.0, 6.0, -26.0), 22),
           ("f_brama_lesna", (26.0, 10.0, 14.0), (66.0, 10.0, 2.0), 22),
-          ("g_bramy_pd", (22.0, 14.0, -12.0), (22.0, 9.0, 38.0), 22),
-          ("h_karczma", (-22.0, 9.0, 8.0), (-34.0, 12.0, -34.0), 22))
+          ("g_bramy_pd", (22.0, 14.0, -12.0), (22.0, 12.0, 38.0), 22),
+          ("h_karczma", (-22.0, 9.0, 8.0), (-34.0, 12.0, -34.0), 22),
+          ("i_plac_handlarza", (-22.0, 11.0, 6.0), (-40.0, 5.0, 32.0), 22),
+          ("j_z_poludnia", (-70.0, 110.0, 150.0), (-10.0, 0.0, 0.0), 24),
+          ("k_plan", (-15.0, 330.0, 12.0), (-15.0, 0.0, 10.0), 35))
 
 
 def main():

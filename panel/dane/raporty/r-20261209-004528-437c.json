@@ -1,0 +1,22 @@
+{
+ "id": "r-20261209-004528-437c",
+ "tytul": "Karol: makieta miasteczka w stylu jasnej sali (wersja 2) — przebudowujemy?",
+ "opis_md": "**Karol — Paweł prosi o Twoją decyzję: czy przebudowujemy miasteczko w tym stylu.** To makieta, w grze nic się nie zmieniło (`Workspace/MiasteczkoBazar` i Twój generator bez zmian).\n\n- **Co to jest:** miasteczko w stylu jasnej sali wyboru klasy — gładkie kolory bez tekstur, cienki brązowy kontur, kreski detalu w odcieniu materiału. Paweł o sali: „mega zajebiste”, i chce tak samo zbudować miasto.\n- **Wersja 2 (9.12):** zwarta zabudowa dookoła (24 domy w rzędach i 3 przy placyku), twierdza i las w tle, wzgórza na horyzoncie, baszty na murach. Detale: lukarny, gont na mijankę, wiatrownice, kamienie w tynku, medalion z łapą na placu, wóz handlarza, gniazda z jajkami i budy w zagrodzie, kocioł i księgi przy sklepie, skrzyżowane miecze nad paleniskiem, ławki, donice, rabaty, drogowskaz.\n- **Układ jak w grze:** budynki, bramy, stragany, mury i latarnie stoją tam, gdzie dziś (czytane z `swiat/miasteczko_bazar/uklad.json`).\n- **Gdzie obejrzeć:** Studio, `Workspace/MiasteczkoJasnePodglad` (ok. 0, 400, 4800). Obrazy poniżej to zrzuty ze Studio.\n\n**Koszt, o którym trzeba wiedzieć:** makieta ma 8943 części i nie ma wnętrz, sprzedawców ani punktów „E”. Dzisiejsze miasteczko ma ok. 7,2–7,4 tys. części razem z wnętrzami. Kontur z podkładek i drobne detale kosztują części — na telefonie nikt tego nie mierzył.\n\n**Kolizja z kanonem:** D-147 (tekstury na budynkach, Twoja decyzja z 25.11) i D-168. Dlatego to propozycja D-262 i pytanie 200.\n\n**Opcje:** (a) przebudować miasteczko w tym stylu, budynek po budynku, w Twoim generatorze; (b) zostawić tekstury, wziąć tylko jaśniejszą paletę i cieńszy kontur; (c) zostawić, jak jest.\n\n**Zdanie agenta (D-114): zgoda z poprawką.** Jeden styl sali i miasta to mocniejsze pierwsze wrażenie i koniec zależności od generowanych tekstur. Zanim ruszy cała przebudowa: jeden budynek (np. karczma) w prawdziwym miasteczku, pomiar na telefonie i budżet części — tło pewnie trzeba będzie uprościć.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-09T00:45:28+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/MiasteczkoJasnePodglad",
+   "etykieta": "Makieta miasteczka"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "pytanie": "Karol: czy przebudowujemy miasteczko w tym stylu (pytanie 200)?",
+ "gra": "bc"
+}
