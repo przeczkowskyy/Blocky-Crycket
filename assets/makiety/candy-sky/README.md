@@ -16,7 +16,10 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `09_indeks_pets.jpg` | Index, zakładka PETS: 15 petów w trzech jajkach na jednym ekranie, pety jako ikony 2D, ikona jajka z licznikiem, nieznaleziony pet zakryty („???”) | D-257 | przyjęte |
 | `10_okno_petow.jpg` | Okno petów: pojemność plecaka z „+”, założone pety i premie, siatka 6 × 3, karta wybranego peta, przyciski | D-259 (limit i „+”: pytanie 195) | przyjęte |
 | `11_okno_sklepu.jpg` | Sklep za Robuxy: BUNDLES, GAME PASSES, DIAMONDS na jednym ekranie, karty z ceną, handlarz zagląda zza okna | D-260 | przyjęta 8.12 |
-| `12_teleport_etykiety.jpg` | Etykiety krain i guziki w stylu Candy Sky na istniejącym teleporcie przez chmury (zrzut z gry); zamknięta kraina z napisem LOCKED | pytanie 196 | czeka na ocenę |
+| `12_teleport_etykiety.jpg` | Etykiety krain i guziki w stylu Candy Sky na istniejącym teleporcie przez chmury (zrzut z gry); zamknięta kraina z napisem LOCKED | D-261 | przyjęta 8.12 |
+| `13_wybor_klasy.jpg` | Wybór klasy: żółty tytuł, karta klasy z ikoną i paskami statystyk, strzałki, PLAY (tło: zrzut sali z Edit) | pytanie 197 | czeka na ocenę |
+| `14_wybor_rasy.jpg` | Wybór rasy: karta klasy po lewej, panel ras po prawej (premia rasy, siedem kafelków, Półbóg PREMIUM) | pytanie 197 | czeka na ocenę |
+| `15_ekran_ladowania.jpg` | Ekran ładowania: nowe tło (koty, kuźnia, farmienie, pety, krainy), miejsce na logo, pasek i wskazówka | pytanie 197 | czeka na ocenę |
 
 Uwagi:
 - Ikony statystyk w `02_ekwipunek.jpg` dorysował generator (księga z krzyżem, miecz przy STR). W grze wchodzi wspólny zestaw `assets/processed/StatIkony` (D-256).
@@ -24,4 +27,5 @@ Uwagi:
 - Ramki rzadkości: w Indexie (`08`, `09`) obwódka ma ok. 5 px, na `02_ekwipunek.jpg` jeszcze ok. 9 px — przy budowie oba okna dostają cienką ramkę z Indexu.
 - Ikony 2D petów z `09_indeks_pets.jpg` leżą osobno w `assets/processed/PetyIkony2D/` (15 plików PNG i `podglad.jpg`), ikony jajek w `assets/processed/JajkaIkony2D/` (3 pliki PNG i `podglad.jpg`, od 8.12 wersja według modeli z gry). Ikony petów i jajek są wgrane do Roblox (8.12). Ikony okna petów (kłódka, plecak, znaczki) leżą w `assets/processed/PetyOknoIkony/`, obrazki krain w `assets/processed/TeleportKrainy/` (z wycofanego okna teleportu, niewykorzystane) — nie wgrane. Ikony sklepu to `assets/processed/SklepRobux/ShopIcon*.png` (wgrane 30.11).
 - Przycisk X: osobna, czysto wycięta część `czesci/przycisk_x.png` (bez cienia i białej resztki w rogu) — na makietach `02`, `05`, `06`, `08`, `09`; przyjęte (D-258). Narzędzie: `tools/ui_x_czysty.py`.
+- Tło ekranu ładowania z `15_ekran_ladowania.jpg` bez napisów leży w `assets/processed/EkranLadowania/KeyArtKoty.jpg` — nie wgrane.
 - Starsze makiety (ciemne drzewko i sklep z 30.11.2026, wcześniejsze wersje kolorów drzewka) usunięte 8.12.2026 na prośbę Pawła — są w historii gita i w raportach panelu.

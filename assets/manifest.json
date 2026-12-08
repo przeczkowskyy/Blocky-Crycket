@@ -10333,7 +10333,18 @@
       "processed": "assets/processed/TeleportKrainy/dzungla.png",
       "notes": "Higgsfield job 718d7fb0, jeden arkusz 4 obrazkow; gora obrazka z napisem generatora odcieta",
       "updated_at": "2026-12-08T21:39:31+00:00"
+    },
+    "KeyArtKoty": {
+      "created_at": "2026-12-08T22:01:16+00:00",
+      "history": [],
+      "category": "keyart",
+      "status": "awaiting_approval",
+      "usage": "Tlo nowego ekranu ladowania (koty, kuznia, farmienie, pety, krainy; bez nazwy gry) - makieta, pytanie 197",
+      "raw": "assets/raw/EkranLadowania/tlo_koty_v1.png",
+      "processed": "assets/processed/EkranLadowania/KeyArtKoty.jpg",
+      "notes": "Higgsfield job 8b35238b-fe79-4d37-8dff-904bdb3e30ed (nano_banana_2_1, 2k, 1 wariant), Pawel 8.12; nie wgrane, nie zaakceptowane",
+      "updated_at": "2026-12-08T22:01:16+00:00"
     }
   },
-  "updated_at": "2026-12-08T21:39:31+00:00"
+  "updated_at": "2026-12-08T22:01:16+00:00"
 }

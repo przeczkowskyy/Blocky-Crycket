@@ -1681,3 +1681,9 @@ Gra: bc
 Gra: bc
 - **Makieta przyjęta** jak na `assets/makiety/candy-sky/11_okno_sklepu.jpg`: sekcje BUNDLES, GAME PASSES i DIAMONDS na jednym ekranie, karty z ceną i naklejkami, licznik Diamentów z „+”, zakapturzony handlarz zagląda zza górnej krawędzi okna nad tekstem „PSSST... WANNA BUY?”. Budowa dopiero na hasło Pawła.
 - **Poza decyzją:** produkty i ceny zostają atrapami (D-036, D-086). Etykiety teleportu z tego samego pytania czekają na ocenę (pytanie 196).
+
+### D-261 Etykiety teleportu w Candy Sky: makieta przyjęta
+✅ zatwierdzona · gra / UI · 2026-12-08 · źródło: Paweł na czacie z agentem 8.12 („Dobra, też jest w porządku. Teraz teleport.” po poprawce LOCKED), odpowiedź na pytanie 196 i raport `r-20261208-225022-f7f8` · zdecydował: Paweł 2026-12-08
+Gra: bc
+- **Makieta przyjęta** jak na `assets/makiety/candy-sky/12_teleport_etykiety.jpg`: teleport przez chmury zostaje, dochodzą plakietki z nazwami krain, przy zamkniętej krainie kłódka z napisem LOCKED (bez poziomu — krainę otwiera pokonanie bossa poprzedniej), znaczek YOU ARE HERE, tytuł TELEPORT z podpowiedzią, guzik BACK i dymek odmowy.
+- **Wdrożenie:** teleport to pakiet Karola (`swiat/teleport_chmury`) — zmiany w jego plikach do uzgodnienia z nim; budowa dopiero na hasło Pawła. Tekst dymka („BEAT THE JUNGLE BOSS FIRST”) jest przykładowy.

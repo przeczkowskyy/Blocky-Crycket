@@ -30,6 +30,16 @@ tags: [ui, klasy, wybór]
 
 - **Wybór rasy (Paweł 17.11, D-079):** po PLAY na wyborze klasy ta sama sala przechodzi w wybór rasy: znikają strzałki i pozostali bohaterowie, na podeście zostaje jeden goły model (kopia gołego modelu Karola z `Workspace/TestPostaci` jako `WyborKlasyModele.Base`; dopóki nie ma modeli ras, rasa zmienia kolor skóry), tytuł „CHOOSE YOUR RACE”, karta po lewej pokazuje wybraną klasę, a po prawej panel w tej samej ramce z nazwą rasy, cechą i siedmioma okrągłymi przyciskami: człowiek, demon, mroczny elf, elf, ork, goblin oraz Półbóg (premium, D-080 — zablokowany, serwer go nie przyjmie). Od 18.11 na podeście stoi figura wybranej rasy z wystawy Karola (`Workspace/RasyProba` → `WyborKlasyModele.Race_<Id>`, bazowy strój). PLAY → RemoteEvent `ChooseRace` → atrybut `Race`; HUD pokazuje się dopiero po rasie. Strzałki ←/→ przełączają rasy. Makieta: Figma, ramka „RaceSelect” (42:107). Kod: `src/shared/RaceData.luau`, `src/shared/RaceIcons.luau`, `ClassSelectClient`, `ClassSelect.server`, `tools/classselect_build_gui.py`, `tools/raceselect_assets.py`. Ikony ras: 1 generacja Higgsfield (arkusz 6) + emblemat Półboga. Cechy ras na przyciskach to propozycja opisu, bez liczb.
 
+## Wersja Candy Sky — makieta 8.12.2026 (propozycja, nic nie wdrożone)
+Polecenie Pawła z 8.12 (czat z agentem): ramki wyboru bohatera i ras oraz karta z klasą, statystykami i ikoną klasy „pod nasz styl”. Raport `r-20261208-230117-f9ef`, pytanie 197, obrazy `assets/makiety/candy-sky/13_wybor_klasy.jpg` i `14_wybor_rasy.jpg`.
+- **Zakres:** zmieniają się tylko ramki i przyciski; sala 3D, miejsca elementów i zachowanie zostają jak dziś.
+- **Tytuł:** żółta pigułka z napisem (zamiast drewnianej tabliczki).
+- **Karta klasy (lewa):** błękitny panel z białą kartą; nagłówek w kolorze klasy z okrągłą ikoną klasy, nazwą i podtytułem; sześć wierszy statystyk, każdy z paskiem w kolorze klasy.
+- **Panel ras (prawy):** ta sama rama; nagłówek w kolorze rasy, wiersz RACE BONUS, siedem okrągłych kafelków ras z podpisami; wybrana ma żółtą obwódkę; Półbóg szary, z kłódką i plakietką PREMIUM.
+- **Dół:** okrągłe żółte strzałki, kropki trzech klas pod podestem (dodatek agenta — widać, ile jest klas i która jest wybrana), zielony PLAY.
+- **Uwagi agenta (D-114):** (1) ikony klas i ras to dzisiejsze grafiki z gry wycięte ze złotych obwódek — przy budowie wycinamy je tak samo albo rysujemy nowe jednym arkuszem; (2) nazwy statystyk zostają pełne, bo nowy gracz nie zna skrótów (D-252 mówi o kartach przedmiotów) — do potwierdzenia; (3) tło na makiecie to zrzut sali z trybu Edit, przyciemniony programem; w grze sala ma nocne światło; (4) brak przycisku powrotu z rasy do klasy, jak dziś — do rozważenia.
+- **Jak powstała:** bez nowej generacji — części z arkusza drzewka, strzałka i kłódka z zestawu okna petów; skrypt w `scratchpad` sesji (`wybor_candy_makieta.py`).
+
 ## Do ustalenia
 - Czy wybór klasy jest raz na zawsze, czy można go zmienić (i za ile).
 - Rasa z wcześniejszej wersji tej notatki (lewy panel z rasą) — na razie pominięta.

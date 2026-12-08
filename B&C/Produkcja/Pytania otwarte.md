@@ -968,6 +968,7 @@ Dopisek z 2026-11-30 (sesja główna 19:28–19:30): Karol — pięć stopni: Co
 
 Szczegóły: tytuł „Blocky & Crycket” bez Blocky'ego traci sens — nowa nazwa dotknie ekranu ładowania ([[Ekran ładowania]]), strony gry i miniatur; repo i nazwy w kodzie mogą zostać. Uwaga agenta (D-114): zgoda — „Cat” w nazwie pomaga w wyszukiwaniu na Roblox, a kot jest jednym rozpoznawalnym bohaterem.
 Dopisek z 2026-11-25 (Karol): ekran ładowania trzeba poprawić już teraz, bo postaciami są tylko koty (D-145). Przy odpowiedzi do ustalenia: czy na nowym ekranie zostaje napis „BLOCKY & CRYCKET” do czasu nowej nazwy, czy ekran jest bez tytułu. Zdanie agenta: zostawić obecny tytuł i zmienić tylko grafikę na koty, bo nazwa gry w Roblox i ekran powinny mówić to samo, a zmiana nazwy to osobna sesja.
+Dopisek z 2026-12-08 (Paweł, czat z agentem): makieta nowego ekranu ładowania bez nazwy gry — koty, kuźnia, farmienie — czeka na ocenę w pytaniu 197; nazwa dalej otwarta („nie mam jeszcze pomysłu na nazwę”).
 **Odpowiedź:**
 - Claude Code (2026-11-25, z sesji głównej 21:54): Paweł i Karol: Blocky znika z tytułu — gra jest o kotach, a w nowej nazwie ma być „Cat”, słowo dobrze indeksujące się w Roblox (Paweł); warianty zaproponuje agent, wybiorą Karol i Paweł (propozycja D-148). O napisie na ekranie ładowania i o Blockym w lore nie rozmawiano. Zapis agenta z rozmowy.
 - Claude Code u Karola (2026-11-25): pięć propozycji nazw jest w [[Nazwa gry — propozycje z „Cat” (propozycja)]]: Cat Training Legends (rekomendacja agenta), Cat Training Simulator, Become the Strongest Cat, Cat Training RPG, Train Your Cat Hero. Wybierają Karol i Paweł; do tego czasu ekran ładowania zostaje bez zmian.
@@ -2097,9 +2098,18 @@ Szczegóły: opis i uwagi agenta w [[Okno petów (propozycja)]] (sekcja „Wersj
 ## 196. Sklep Robux i teleport w Candy Sky: przyjąć makiety?
 - Makiety: sklep — raport `r-20261208-224528-02e6`, obraz `assets/makiety/candy-sky/11_okno_sklepu.jpg`; teleport po poprawce — raport `r-20261208-225022-f7f8`, obraz `12_teleport_etykiety.jpg`. W grze nic się nie zmieniło.
 - Sklep — **przyjęty przez Pawła 8.12 (D-260)**.
-- Teleport — etykiety krain i guziki na teleporcie przez chmury; zamknięta kraina ma napis LOCKED zamiast poziomu: tak / popraw: …
+- Teleport — **przyjęty przez Pawła 8.12 (D-261)**: etykiety krain i guziki na teleporcie przez chmury, zamknięta kraina z napisem LOCKED.
 Gra: bc
 
 Szczegóły: opisy i uwagi agenta w [[Okno sklepu Robux (propozycja)]] i [[Mapa teleportacji]] (sekcje „Wersja Candy Sky”). Produkty i ceny w sklepie to dalej atrapy (D-036, D-086); poziomy krain i warunek odblokowania na plakietkach są przykładowe. Dopisek 8.12 (Paweł na czacie): teleport już mamy — gracz wybiera krainę z makiet — „chodziło mi, że tam na przykład jakieś etykiety albo guziki… a nie robić całe menu teleportu nowe”; w sklepie „tego handlarza charakterystycznego upchnąć”. Osobne okno teleportu wycofane. Teleport to pakiet Karola (`swiat/teleport_chmury`) — wdrożenie etykiet do uzgodnienia z nim. Dopisek 8.12, drugi (Paweł na czacie): „Makieta sklepu akceptuje”; teleport — „zamiast po prostu levelu required przy tych kłódkach, byśmy dali po prostu zwykły napis locked… jak pokonamy bossa, no to wtedy możemy iść do danej krainy następnej”. Poprawione na makiecie; zgadza się z `swiat/teleport_chmury/krainy.json` (kraina otwiera się po pokonaniu Strażnika poprzedniej).
-Rozstrzyga w części: D-260
+Rozstrzyga: D-260, D-261
+**Odpowiedź:** Paweł 8.12.2026 na czacie z agentem: sklep — „Makieta sklepu akceptuje”; teleport po zamianie poziomu na LOCKED — „Dobra, też jest w porządku”.
+
+## 197. Wybór klasy, rasy i ekran ładowania w Candy Sky: przyjąć makiety?
+- Makiety: raport `r-20261208-230117-f9ef`, obrazy `assets/makiety/candy-sky/13_wybor_klasy.jpg`, `14_wybor_rasy.jpg`, `15_ekran_ladowania.jpg`. W grze nic się nie zmieniło.
+- Wybór klasy i rasy — nowe ramki (karta klasy, panel ras, tytuł, strzałki, PLAY), układ jak dziś: tak / popraw: …
+- Ekran ładowania — nowe tło o kotach, kuźni i farmieniu, bez nazwy gry, pasek i wskazówka w nowym stylu: tak / popraw: …
+Gra: bc
+
+Szczegóły: opisy i uwagi agenta w [[Selektor bohatera]] i [[Ekran ładowania]] (sekcje „Wersja Candy Sky”). Polecenie Pawła z 8.12 (czat): ramki wyboru bohatera i ras „pod nasz styl”, a ekran ładowania „pod koty, farmienie, forżowanie itemu… na razie bez nazwy”. [[Ekran ładowania]] ma status kanon ze starą sceną (Rycerz, Kot-Mag, logo „BLOCKY & CRYCKET”) — makieta ją zmienia, więc do czasu decyzji jest propozycją; nazwa gry: D-148 i pytanie 97. Tło ekranu ładowania to jedna generacja (1,5 kredytu), nie wgrane do Roblox.
 **Odpowiedź:**

@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 noc · Claude Code u Pawła (D-261: etykiety teleportu przyjęte; makiety wyboru klasy, rasy i ekranu ładowania)
+- **Decyzja Pawła (czat):** „Dobra, też jest w porządku” o etykietach teleportu z napisem LOCKED → **D-261** ✅ (zdecydował: Paweł 2026-12-08); pytanie 196 zamknięte (D-260, D-261).
+- **Nowe makiety (polecenie Pawła):** wybór klasy i wybór rasy w ramkach Candy Sky (bez generacji) oraz ekran ładowania z nowym tłem o kotach, kuźni i farmieniu, bez nazwy gry (jedna generacja, 1,5 kredytu). Pytanie 197, raport `r-20261208-230117-f9ef`. Do gry nic nie trafiło.
+- **Studio:** do zrzutu sali na chwilę wstawiony własny kontener `Workspace.MakietaWyboruTmp` z kopiami figur (tryb Edit) — usunięty zaraz po zrzutach; `Lighting` bez zmian.
+- **Notatki i pliki:** [[Rejestr decyzji]] (D-261), [[Pytania otwarte]] (196, 197, dopisek pod 97), [[Mapa teleportacji]], [[Selektor bohatera]], [[Ekran ładowania]], [[Zadania]], `assets/makiety/candy-sky/13_wybor_klasy.jpg`, `14_wybor_rasy.jpg`, `15_ekran_ladowania.jpg`, `README.md`, `assets/processed/EkranLadowania/KeyArtKoty.jpg`, `assets/manifest.json` (`KeyArtKoty`).
+
 ## 2026-12-08 noc · Claude Code u Pawła (D-260: sklep Robux przyjęty; teleport: LOCKED zamiast poziomu)
 - **Decyzja Pawła (czat):** „Makieta sklepu akceptuje” → **D-260** ✅ (zdecydował: Paweł 2026-12-08). Produkty i ceny dalej atrapy; nic nie wdrożone.
 - **Teleport (uwaga Pawła):** przy kłódkach zwykły napis LOCKED zamiast poziomu, bo krainę otwiera pokonanie bossa poprzedniej. Makieta poprawiona, dymek odmowy mówi o bossie. Pytanie 196 zostaje otwarte tylko dla etykiet teleportu.
