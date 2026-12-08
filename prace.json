@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-08T18:08:02+01:00",
+ "aktualizacja": "2026-12-08T18:18:02+01:00",
  "prace": [
   {
    "id": "klaty-las",
@@ -30,10 +30,10 @@
    "id": "klaty-las-wojownik",
    "tytul": "Klaty zbroi: Wojownik Lasu (5)",
    "stan": "w_toku",
-   "etap": "klata 1 z 5: model gotowy, kontrola",
+   "etap": "5 klat zbudowanych, kontrola ruchu po kolei",
    "start": "2026-12-08T17:58:24+01:00",
-   "koniec_szacowany": "2026-12-08T20:30:00+01:00",
-   "aktualizacja": "2026-12-08T18:08:02+01:00",
+   "koniec_szacowany": "2026-12-08T20:45:00+01:00",
+   "aktualizacja": "2026-12-08T18:18:02+01:00",
    "obszary": [
     "model:las_woj1",
     "model:las_woj2",
