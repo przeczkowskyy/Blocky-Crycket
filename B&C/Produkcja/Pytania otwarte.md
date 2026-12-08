@@ -2126,7 +2126,7 @@ Szczegóły: Paweł 8.12 na czacie: „UI trochę nie pasuje do backgroundu tej 
 **Odpowiedź:**
 
 ## 199. Okna miasteczka w Candy Sky: przyjąć makiety?
-- Dziewięć makiet według dzisiejszych okien z gry: raport `r-20261209-002059-4faf`, obrazy `assets/makiety/candy-sky/21_kuznia.jpg` … `29_jajko_karta.jpg`. W grze nic się nie zmieniło.
+- Dziewięć makiet według dzisiejszych okien z gry: raport `r-20261209-002059-4faf`, obrazy `assets/makiety/candy-sky/21_kuznia.jpg` … `29_jajko_karta.jpg`. W grze nic się nie zmieniło. Animacja koła ocen (film-makieta): raport `r-20261209-002417-9417`, `assets/makiety/candy-sky/23b_kolo_ocen_animacja.gif`.
 - Kuźnia (FORGE), ulepszanie ocen statystyk (UPGRADE), koło ocen, enchanter, tablica questów, nakładka mistrza gier, karta jajka — każda osobno: tak / popraw: …
 - Podpowiedzi interakcji i tabliczki nad wrogami: tak / popraw: … (tabliczki to pakiet Karola — do uzgodnienia z nim).
 - Zakładki FORGE / UPGRADE na górze okna zamiast bocznej strzałki (propozycja agenta): tak / zostaje strzałka.

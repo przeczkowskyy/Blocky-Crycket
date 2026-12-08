@@ -28,6 +28,7 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `21_kuznia.jpg` | Kuźnia, strona FORGE: katalog, gniazda składników, pasek LUCK, szanse rzadkości, składniki LOOT | pytanie 199 | czeka na decyzję |
 | `22_ulepszanie.jpg` | Kuźnia, strona UPGRADE według ocen statystyk (D-245, D-247): wybór statystyki, tor ocen F–SSS z celem i łączną szansą, UPGRADE z ceną rolki | pytanie 199 | czeka na decyzję |
 | `23_kolo_ulepszania.jpg` | Koło ocen: tor ocen próby, pierścień z paskiem trafienia, żeton oceny i procent, licznik rolek, cena rolki | pytanie 199 | czeka na decyzję |
+| `23b_kolo_ocen_animacja.gif` (`.mp4`) | Animacja koła ocen: jedna udana próba F → A, cztery rolki w przeciwne strony, „GRADE A!” (film-makieta, nie nagranie z gry) | pytanie 199 | czeka na decyzję |
 | `24_enchanter.jpg` | Enchanter (okno maga): lista broni, stół z kręgiem, opis zaklęcia, ENCHANT | pytanie 199 | czeka na decyzję |
 | `25_questy.jpg` | Tablica questów: DAILY / GOALS, wiersze z postępem, nagrodą i przyciskiem stanu | pytanie 199 | czeka na decyzję |
 | `26_hazardzista.jpg` | Mistrz gier: nakładka na planszę 3D (tabliczka, LEAVE, FREE ROLL, ROLL); tło to starszy zrzut | pytanie 199 | czeka na decyzję |

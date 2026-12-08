@@ -1,0 +1,16 @@
+{
+ "id": "r-20261209-002417-9417",
+ "tytul": "Candy Sky: animacja koła ocen (makieta do pytania 199)",
+ "opis_md": "Polecenie Pawła (czat, 9.12): „pokaż mi też animację nowego koła, jak wygląda”.\n\nFilm (ok. 10 s) pokazuje jedną udaną próbę ulepszenia INT do oceny A na kole z makiety 23:\n- rolka zaczyna od F; strzałka biegnie po obwodzie i zwalnia;\n- trafienie w pasek: pasek błyska, żeton oceny podskakuje i zmienia literę, tor ocen u góry przesuwa się o stopień;\n- każda następna rolka kręci w przeciwną stronę, a pasek trafienia jest węższy (92% → 82% → 70% → 55%) i ma barwę następnej oceny;\n- po dojściu do celu: pierścień w barwie oceny, napis „GRADE A!”, gwiazdki, na dole „DONE” i nowa wartość statystyki.\n\nTo makieta narysowana klatka po klatce, nie nagranie z gry. Pudła na filmie nie ma (po pudle rolka się kończy, przedmiot zostaje). Liczby to propozycja z pytania 185. W grze nic się nie zmieniło.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-09T00:24:17+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}
