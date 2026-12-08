@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-09T00:17:55+01:00",
+ "aktualizacja": "2026-12-09T00:32:35+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -16,6 +16,20 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "makieta-miasteczka-jasna-v2",
+   "tytul": "Makieta miasteczka w stylu jasnej sali: detale i gestsza zabudowa",
+   "stan": "w_toku",
+   "start": "2026-12-09T00:32:35+01:00",
+   "koniec_szacowany": "2026-12-09T02:02:35+01:00",
+   "aktualizacja": "2026-12-09T00:32:35+01:00",
+   "obszary": [
+    "studio:MiasteczkoJasnePodglad",
+    "swiat/miasteczko_jasne/**"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
