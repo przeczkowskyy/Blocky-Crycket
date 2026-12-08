@@ -1687,3 +1687,11 @@ Gra: bc
 Gra: bc
 - **Makieta przyjęta** jak na `assets/makiety/candy-sky/12_teleport_etykiety.jpg`: teleport przez chmury zostaje, dochodzą plakietki z nazwami krain, przy zamkniętej krainie kłódka z napisem LOCKED (bez poziomu — krainę otwiera pokonanie bossa poprzedniej), znaczek YOU ARE HERE, tytuł TELEPORT z podpowiedzią, guzik BACK i dymek odmowy.
 - **Wdrożenie:** teleport to pakiet Karola (`swiat/teleport_chmury`) — zmiany w jego plikach do uzgodnienia z nim; budowa dopiero na hasło Pawła. Tekst dymka („BEAT THE JUNGLE BOSS FIRST”) jest przykładowy.
+
+### D-262 Miasteczko w stylu jasnej sali: gładkie kolory i kontur zamiast tekstur
+💡 propozycja · świat / styl · 2026-12-09 · źródło: Paweł na czacie z agentem 8.12 („makietę takiego naszego miasteczka w tym stylu… na wzór tej sali… rezygnować z takich tekstur wygenerowanych… równe modele, tymi kreskami podziałać, kolorami, konturami”) — prośba o makietę, nie zatwierdzenie · zapisał: Claude Code
+Gra: bc
+- **Propozycja:** budynki miasteczka bez tekstur z Higgsfielda — gładkie kolory, cienki brązowy kontur, kreski detalu w odcieniu materiału i paleta jasnej sali wyboru klasy (pytanie 198).
+- **Makieta (podgląd, nie gra):** `Workspace/MiasteczkoJasnePodglad`, generator `swiat/miasteczko_jasne/generuj.py` (4159 części, same bryły zewnętrzne, układ z `swiat/miasteczko_bazar/uklad.json`), raport `r-20261209-001650-1330`, obrazy `assets/makiety/miasteczko-jasne/01_calosc.jpg`, `02_kadry_uliczka_portal_sklepy.jpg`, `03_kadry_zagroda_bramy_karczma.jpg`.
+- **Koliduje z kanonem:** D-147 (tekstury na budynkach miasteczka i widoczny obrys) i D-168 — obie zostają w mocy do decyzji; rozstrzyga pytanie 199.
+

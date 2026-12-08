@@ -1,0 +1,22 @@
+{
+ "id": "r-20261209-001650-1330",
+ "tytul": "Makieta miasteczka w stylu jasnej sali (bez tekstur, z konturem)",
+ "opis_md": "**Makieta, nie gra.** Miasteczko w grze (`Workspace/MiasteczkoBazar`) i jego generator są bez zmian.\n\n- **Co to jest:** całe miasteczko zbudowane od nowa w stylu jasnej sali wyboru klasy — gładkie kolory bez tekstur, cienki brązowy kontur, kreski detalu w odcieniu materiału, kremowy tynk, miodowe belki, niebieski kamień cokołów, kolorowe dachy, chorągwie z łapką.\n- **Układ jak w grze:** karczma, sklep magiczny z wieżą, kuźnia, portal krain, tablica, zagroda petów, studnia, trzy bramy, stragany, mury, latarnie i girlandy stoją w tych samych miejscach co dziś.\n- **Gdzie obejrzeć:** w Studio kontener `Workspace/MiasteczkoJasnePodglad` (wysoko nad mapą, ok. 0, 400, 4800). Obrazy poniżej to rendery z Blendera z tego samego pliku części, bo okno Studio było w tle.\n- **Liczby:** 4159 części, same bryły zewnętrzne. Dzisiejsze miasteczko ma ok. 7,2–7,4 tys. części razem z wnętrzami.\n\n**Czego makieta nie ma:** wnętrz, sprzedawców, punktów „E”, niewidzialnych ścian. Nie była oglądana w świetle gry ani na telefonie. Brama Twierdzy i Wrota Lochów stoją na trawie, nie na bruku.\n\n**Kolizja z kanonem:** D-147 (tekstury na budynkach miasteczka, Karol 25.11) i D-168. Dlatego to propozycja D-262 i pytanie 199, nie zmiana w grze.\n\n**Zdanie agenta (D-114): zgoda z poprawką.** Jeden styl sali i miasta to mocniejsze pierwsze wrażenie i koniec zależności od generowanych tekstur. Ale podmiana miasta w grze to duża praca w plikach Karola, więc najpierw decyzja obu stron i próba jednego budynku w prawdziwym miasteczku, z pomiarem na telefonie.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-09T00:16:50+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/MiasteczkoJasnePodglad",
+   "etykieta": "Makieta miasteczka"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "pytanie": "Czy iść w ten styl dla miasteczka (pytanie 199)?",
+ "gra": "bc"
+}
