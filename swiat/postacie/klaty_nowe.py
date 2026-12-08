@@ -416,10 +416,8 @@ class _Przelacz:
 
     def __exit__(self, *a):
         ZG.WYNIK, ZG.CACHE, ZG.SKRYPT, ZG.KADRY = self.stare
-        # arkusze ikon lasu skleja przy wczytaniu zbroje_gladkie_las* (do ZG.WYNIK) — u nas zbędne
-        for n in os.listdir(WYNIK):
-            if n.startswith("las_") and n.endswith("_ikony.png"):
-                os.remove(os.path.join(WYNIK, n))
+        # arkusze ikon lasu (las_*_ikony.png) skleja przy wczytaniu zbroje_gladkie_las* do ZG.WYNIK — zostają (w .gitignore):
+        # 8.12.2026 dwa procesy serii naraz — kasowanie w jednym psuło odczyt ikony w drugim
 
 
 def _ujecia_klaty(prz):
