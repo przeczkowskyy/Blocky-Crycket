@@ -1,0 +1,19 @@
+{
+ "id": "r-20261208-210537-9cd1",
+ "tytul": "Klaty od nowa: 8 klat Zwiadowcy i Maga Lasu — w grze (Las kompletny)",
+ "opis_md": "Seria klat nową metodą (D-251), Zwiadowca i Mag Lasu: Kurtka z Kory, Kamizelka z Kieszeniami, Kubrak Drwala, Płaszcz z Mchu, Szlafrok w Gwiazdki, Peleryna z Obrusa, Szata z Zasłony, Kamizelka Alchemika.\n\n- **Ocena:** siedem wiernych ikonom; najsłabszy Płaszcz z Mchu (mech płaski, bliżej kamizelki niż płaszcza) — lepszy od starego, do poprawki na koniec serii.\n- **Kontrola:** 7 ras — przenikanie ciała 0 w spoczynku i ruchu; nachodzenie na resztę zestawu mniejsze albo jak przy starych klatach.\n- **W grze:** cały Las (13 klat) w ReplicatedStorage/ZbrojeKota; razem 15 z 44 klat nową metodą.\n\nPlansza: ikona | stary kot | nowy kot przód | nowy kot w ataku | nowa klata.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-08T21:05:37+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/ZbrojeKota",
+   "etykieta": "Zbroje kota"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
