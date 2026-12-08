@@ -1,0 +1,15 @@
+{
+ "id": "r-20261208-231301-f05d",
+ "tytul": "Wstępny model jasnej sali wyboru klasy (podgląd w Studio)",
+ "opis_md": "Wstępny model jasnej sali wyboru klasy, zbudowany w Studio według konceptu. Gra go nie używa — to osobny kontener-podgląd.\n\n**Co jest w modelu**\n- Ten sam podest i ta sama kamera co dziś, sala na wprost: okno z trzema łukami i niebem z chmurami, chorągwie z łapką, okrągły kominek z tarczą i mieczami, półki z miksturami, lada ze stołkami, skrzynie, beczki z jabłkami, żyrandole, latarnie, kolorowy dywan.\n- Kolory z konceptu: kremowy tynk, miodowe drewno, błękitny kamień, jasna podłoga. Gładkie kolory, bez tekstur; 755 części.\n\n**Gdzie to jest**\n- Studio: `Workspace/WyborKlasyJasnaPodglad`, 200 studów za prawdziwą salą. Prawdziwa sala `Workspace/WyborKlasy` i jej generator bez zmian.\n- Generator: `swiat/wybor_klasy_jasna/generuj.py`; światła podglądu: `tools/studio/sala_jasna_swiatla.luau`.\n\n**Czego jeszcze nie ma**\n- Model jest bardziej kanciasty i uboższy niż rysunek; światło na zrzucie to tryb Edit z sześcioma własnymi lampami, bez nastroju ekranu wyboru i bez snopu światła nad podestem.\n- Koty na zrzucie stały tylko do zdjęcia (tymczasowe kopie, usunięte).\n\nOdpowiedź: pytanie 198.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-08T23:13:01+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "198",
+ "gra": "bc"
+}

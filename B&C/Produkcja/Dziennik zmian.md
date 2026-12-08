@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 noc · Claude Code u Pawła (wstępny model jasnej sali wyboru klasy — podgląd w Studio)
+- **Polecenie Pawła (czat):** „spróbuj mi zrobić wstępny model nowej sali wyboru postaci zgodnie z referencją”.
+- **Zrobione:** nowy generator `swiat/wybor_klasy_jasna/generuj.py` (755 części) i kontener-podgląd `Workspace/WyborKlasyJasnaPodglad` w Studio, 200 studów za prawdziwą salą; światła podglądu `tools/studio/sala_jasna_swiatla.luau`. Prawdziwa sala, jej generator, `Lighting` i skrypty gry bez zmian; tymczasowe kopie kotów do zrzutu usunięte.
+- **Zastrzeżenie agenta (D-114) i jego korekta:** radziłem zacząć od światła i kolorów; model okazał się tańszy, niż zakładałem. Zostaje zgodność z miasteczkiem (D-147, D-168) i światło ekranu wyboru. Pytanie 198 otwarte.
+- **Notatki i pliki:** [[Pytania otwarte]] (198), [[Selektor bohatera]], [[Zadania]], raport `r-20261208-231301-f05d`, `assets/makiety/candy-sky/18_sala_model_z_ui.jpg`, `19_sala_model.jpg`, `README.md`, `swiat/wybor_klasy_jasna/`, `tools/studio/sala_jasna_swiatla.luau`.
+
 ## 2026-12-08 noc · Claude Code u Pawła (ekran ładowania z enchanterem; koncept jaśniejszej sali wyboru)
 - **Uwagi Pawła (czat):** ekran ładowania się podoba, zamiast stojaka z bronią przy kowalu ma być stoisko enchantera; pytanie, czy salę wyboru klasy przebudować pod jaśniejszy, rysunkowy styl — i prośba o koncept.
 - **Zrobione:** ekran ładowania w wersji 2 (jedna generacja-poprawka, 1,5 kredytu), koncept sali w dzień (jedna generacja, 1,5 kredytu) także z nałożonym UI. Do gry nic nie trafiło, nic nie wgrane.
