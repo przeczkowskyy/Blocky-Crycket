@@ -1,0 +1,19 @@
+{
+ "id": "r-20261208-205251-3f5e",
+ "tytul": "Ekwipunek Candy Sky: 14 dylematów do wyboru (plansze)",
+ "opis_md": "Wszystkie otwarte sprawy okna ekwipunku w stylu Candy Sky, po jednej planszy na sprawę, dwie plansze na obraz: opcje obok siebie, na dole rekomendacja agenta. Paweł wybiera, agent zapisuje wybory jako decyzje z jego podpisem. **To tylko obrazy — w grze nic się nie zmieniło.**\n\n1. **Krój pisma** (pytanie 186): Luckiest Guy w tytułach i liczbach + Fredoka w tekście, jak na makietach? — *agent: tak (opcja 1)* · obraz 1\n2. **Strony plecaka:** A — strzałki i kropki, B — pasek przewijania — *agent: A + przesuwanie palcem* · obraz 1\n3. **Siatka na stronę:** A — 5 × 5 jak dziś, B — 6 × 3 jak na makiecie (większe sloty) — *agent: B* · obraz 2\n4. **Lista umiejętności (dawna zakładka SKILLS):** A — okno z przycisku SKILLS w HUD, B — osobna zakładka boczna w ekwipunku — *agent: A* · obraz 2\n5. **Kafelki statystyk przy dużych liczbach:** A — sama ikona i liczba (nazwa po dotknięciu), B — nazwa i mniejsza liczba — *agent: A* · obraz 3\n6. **Mikstura po kupieniu:** A — działa od razu, bez przechowywania, B — trafia do torby i gracz sam ją wypija — *agent: A* · obraz 3\n7. **Gdzie widać aktywne mikstury z czasem:** A — obok liczników Rybek i Diamentów, B — nad paskiem XP — *agent: A* · obraz 3\n8. **Wymagany poziom:** A — zostaje, czerwona plakietka „NEED LEVEL” tylko gdy za niski, B — wymogu nie ma — *agent: A* · obraz 4\n9. **Karta bez zaklęcia jest krótsza** — *agent: tak* · obraz 4\n10. **Opis zaklęcia najwyżej w dwóch liniach (ok. 60 znaków)** — *agent: tak* · obraz 4\n11. **Menu kołowe:** A — SELL i CANCEL, B — sam SELL, dotknięcie obok zamyka — *agent: A* · obraz 5\n12. **Ulepszanie zaklęć tylko u maga w świecie** (bez ENCHANT w menu) — *agent: tak*\n13. **Skróty liczb** (pytanie 190): próg A — od 1 000 wszędzie / B — waluty w pełni do 999 999; trzy cyfry (10.9K) czy cztery (10.95K); ceny skrótem czy w pełni — *agent: A, trzy cyfry, ceny w pełni do 999 999* · obraz 5\n14. **Ikony przedmiotów** (pytanie 191): A — przerysować wszystkie, B — tylko rendery 3D, C — zostawić — *agent: B, od jednej próbnej ikony* · obraz 6\n\nOdpowiedź numerami, np. „1 tak, 2A, 3B…” albo „wszystko według rekomendacji agenta, poza …”.\n\nNowe makiety w tym raporcie (bez nowej generacji): mikstury na HUD w dwóch miejscach (obraz 3), karta przy za niskim poziomie i karta bez zaklęcia (obraz 4), menu kołowe z samym SELL i karty z trzema i czterema cyframi (obraz 5). Wcześniejsze makiety: raporty `r-20261207-223134-1f1b` (okno) i `r-20261207-230349-f49a` (karta i menu).",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-08T20:52:51+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg",
+  "zrzut_6.jpg"
+ ],
+ "pytanie": "Wybierz opcję w każdym z 14 dylematów (np. 1 tak, 2A, 3B…) albo: wszystko według rekomendacji agenta, poza …",
+ "gra": "bc"
+}

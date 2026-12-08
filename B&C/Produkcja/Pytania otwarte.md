@@ -1997,15 +1997,30 @@ Gra: bc
 Szczegóły: opis i prompt w [[HUD]] (sekcja „Propozycja 2026-12-07”). Po „tak” części przechodzą drogę skilla `asset`, a wgranie do Roblox wymaga osobnego „tak”. Poza podglądem: slot przedmiotu na dole, powiadomienie u góry, wnętrze szuflady questów, układ na telefonie. Pomysł do rozważenia: „+” na liczniku Diamentów otwierający sklep Robux.
 **Odpowiedź:**
 
-## 189. Ekwipunek w stylu Candy Sky: przyjąć makietę?
-- Makieta okna po poprawkach Pawła: raport `r-20261207-223134-1f1b`. W grze nic się nie zmieniło.
-- Strony plecaka: A — strzałki i kropki stron, czy B — pasek przewijania?
-- Mikstury znikają z ekwipunku (słowa Pawła) — aktywne mają być widoczne na głównym ekranie; potwierdzić i wskazać miejsce.
-- Karta podpowiedzi przedmiotu i menu kołowe z samą sprzedażą (bez ENCHANT): raport `r-20261207-230349-f49a` — przyjąć rozmiar liter i układ? Paweł na czacie 7.12 wybrał kartę w wersji B (bez rubryk, zaklęcie z opisem pod statystykami). Duże liczby na karcie: skrót K z wyraźną kropką (obrazy 11–13) — przyjąć? Paweł 7.12: bez rubryki wymaganego poziomu, obrażenia broni jako przedział (obrazy 14–15); do potwierdzenia, czy wymóg poziomu zostaje i gdzie go pokazać, gdy poziom jest za niski.
-- Do wyboru: tak z A / tak z B / popraw: ….
+## 189. Ekwipunek w stylu Candy Sky: rozstrzygnąć 14 dylematów
+- Wszystkie otwarte sprawy okna na planszach w raporcie `r-20261208-205251-3f5e` (opcje obok siebie, rekomendacja agenta na dole każdej planszy).
+- Odpowiedź numerami, np. „1 tak, 2A, 3B…” albo „wszystko według rekomendacji agenta, poza …”.
+- Punkty 1, 13 i 14 to pytania 186, 190 i 191 — zamykane razem z tym.
 Gra: bc
 
-Szczegóły: opis, poprawki Pawła i prompty w [[Okno ekwipunku]] (sekcja „Makieta 7.12.2026”). Do ustalenia przy budowie: siatka 6 × 3 czy 5 × 5 na stronę; dokąd trafia zakładka SKILLS, skoro nad statystykami nie ma już zakładek. Zdanie agenta (D-114): wersja A z przeciąganiem palcem — cienki pasek trudno złapać na telefonie.
+Szczegóły: lista dylematów (polecenie Pawła 8.12: „bierz mi te dylematy i ja sobie powybieram, które ostatecznie, żeby to było gdzieś zapisane”; potem robimy kolejne okna):
+
+1. **Krój pisma** (pytanie 186): Luckiest Guy w tytułach i liczbach + Fredoka w tekście, jak na makietach? — *agent: tak (opcja 1)* · obraz 1
+2. **Strony plecaka:** A — strzałki i kropki, B — pasek przewijania — *agent: A + przesuwanie palcem* · obraz 1
+3. **Siatka na stronę:** A — 5 × 5 jak dziś, B — 6 × 3 jak na makiecie (większe sloty) — *agent: B* · obraz 2
+4. **Lista umiejętności (dawna zakładka SKILLS):** A — okno z przycisku SKILLS w HUD, B — osobna zakładka boczna w ekwipunku — *agent: A* · obraz 2
+5. **Kafelki statystyk przy dużych liczbach:** A — sama ikona i liczba (nazwa po dotknięciu), B — nazwa i mniejsza liczba — *agent: A* · obraz 3
+6. **Mikstura po kupieniu:** A — działa od razu, bez przechowywania, B — trafia do torby i gracz sam ją wypija — *agent: A* · obraz 3
+7. **Gdzie widać aktywne mikstury z czasem:** A — obok liczników Rybek i Diamentów, B — nad paskiem XP — *agent: A* · obraz 3
+8. **Wymagany poziom:** A — zostaje, czerwona plakietka „NEED LEVEL” tylko gdy za niski, B — wymogu nie ma — *agent: A* · obraz 4
+9. **Karta bez zaklęcia jest krótsza** — *agent: tak* · obraz 4
+10. **Opis zaklęcia najwyżej w dwóch liniach (ok. 60 znaków)** — *agent: tak* · obraz 4
+11. **Menu kołowe:** A — SELL i CANCEL, B — sam SELL, dotknięcie obok zamyka — *agent: A* · obraz 5
+12. **Ulepszanie zaklęć tylko u maga w świecie** (bez ENCHANT w menu) — *agent: tak*
+13. **Skróty liczb** (pytanie 190): próg A — od 1 000 wszędzie / B — waluty w pełni do 999 999; trzy cyfry (10.9K) czy cztery (10.95K); ceny skrótem czy w pełni — *agent: A, trzy cyfry, ceny w pełni do 999 999* · obraz 5
+14. **Ikony przedmiotów** (pytanie 191): A — przerysować wszystkie, B — tylko rendery 3D, C — zostawić — *agent: B, od jednej próbnej ikony* · obraz 6
+
+Wcześniejsze punkty tego pytania (7.12): Makieta okna po poprawkach Pawła: raport `r-20261207-223134-1f1b`. W grze nic się nie zmieniło. Strony plecaka: A — strzałki i kropki stron, czy B — pasek przewijania? Mikstury znikają z ekwipunku (słowa Pawła) — aktywne mają być widoczne na głównym ekranie; potwierdzić i wskazać miejsce. Karta podpowiedzi przedmiotu i menu kołowe z samą sprzedażą (bez ENCHANT): raport `r-20261207-230349-f49a` — przyjąć rozmiar liter i układ? Paweł na czacie 7.12 wybrał kartę w wersji B (bez rubryk, zaklęcie z opisem pod statystykami). Duże liczby na karcie: skrót K z wyraźną kropką (obrazy 11–13) — przyjąć? Paweł 7.12: bez rubryki wymaganego poziomu, obrażenia broni jako przedział (obrazy 14–15); do potwierdzenia, czy wymóg poziomu zostaje i gdzie go pokazać, gdy poziom jest za niski. Do wyboru: tak z A / tak z B / popraw: ….
 **Odpowiedź:**
 
 ## 190. Skróty liczb (D-252): od jakiej wartości i z jaką dokładnością?
