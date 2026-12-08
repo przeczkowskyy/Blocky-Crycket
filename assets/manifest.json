@@ -10161,35 +10161,135 @@
       "created_at": "2026-12-08T20:59:56+00:00",
       "history": [],
       "category": "icon",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "usage": "Index: ikona 2D jajka jajko_lesne w pasie petów (D-257)",
       "raw": "assets/raw/JajkaIkony2D",
       "processed": "assets/processed/JajkaIkony2D/jajko_lesne.png",
       "notes": "Higgsfield job 00af2673 (wersja 2, według modeli z gry; wersja 1: fba9c6cc); prompt w notatce Okno Index",
-      "updated_at": "2026-12-08T21:19:26+00:00"
+      "updated_at": "2026-12-08T21:25:46+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-08T21:25:46+00:00",
+      "approved_sha256": "ff3015bcc9b16dc0afa44eff14bec207098ca4a0448507054632f4bdbafef9b3",
+      "roblox_image": "125872585313119"
     },
     "JajkoIkonaBagienne": {
       "created_at": "2026-12-08T20:59:56+00:00",
       "history": [],
       "category": "icon",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "usage": "Index: ikona 2D jajka jajko_bagienne w pasie petów (D-257)",
       "raw": "assets/raw/JajkaIkony2D",
       "processed": "assets/processed/JajkaIkony2D/jajko_bagienne.png",
       "notes": "Higgsfield job 00af2673 (wersja 2, według modeli z gry; wersja 1: fba9c6cc); prompt w notatce Okno Index",
-      "updated_at": "2026-12-08T21:19:26+00:00"
+      "updated_at": "2026-12-08T21:25:47+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-08T21:25:47+00:00",
+      "approved_sha256": "4e3bbd3c7e320905366ebabcaed7a435c97fc283feb26c222b0efd3321fcbff5",
+      "roblox_image": "76189557445011"
     },
     "JajkoIkonaDzungli": {
       "created_at": "2026-12-08T20:59:57+00:00",
       "history": [],
       "category": "icon",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "usage": "Index: ikona 2D jajka jajko_dzungli w pasie petów (D-257)",
       "raw": "assets/raw/JajkaIkony2D",
       "processed": "assets/processed/JajkaIkony2D/jajko_dzungli.png",
       "notes": "Higgsfield job 00af2673 (wersja 2, według modeli z gry; wersja 1: fba9c6cc); prompt w notatce Okno Index",
-      "updated_at": "2026-12-08T21:19:26+00:00"
+      "updated_at": "2026-12-08T21:25:47+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-08T21:25:47+00:00",
+      "approved_sha256": "0e554f009c6f1b7a73d5cdba2ad7cf4f4bebe36763035fc588dbb1e772c8ec3f",
+      "roblox_image": "126237921878104"
+    },
+    "PetyOknoKlodka": {
+      "created_at": "2026-12-08T21:28:59+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "usage": "Okno petów Candy Sky: ikona klodka (makieta, pytanie 195)",
+      "raw": "assets/raw/PetyOknoIkony",
+      "processed": "assets/processed/PetyOknoIkony/klodka.png",
+      "notes": "Higgsfield job ef6aa0d0, jeden arkusz 8 ikon; prompt w notatce Okno petów",
+      "updated_at": "2026-12-08T21:28:59+00:00"
+    },
+    "PetyOknoPlecak": {
+      "created_at": "2026-12-08T21:28:59+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "usage": "Okno petów Candy Sky: ikona plecak (makieta, pytanie 195)",
+      "raw": "assets/raw/PetyOknoIkony",
+      "processed": "assets/processed/PetyOknoIkony/plecak.png",
+      "notes": "Higgsfield job ef6aa0d0, jeden arkusz 8 ikon; prompt w notatce Okno petów",
+      "updated_at": "2026-12-08T21:28:59+00:00"
+    },
+    "PetyOknoPtaszek": {
+      "created_at": "2026-12-08T21:28:59+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "usage": "Okno petów Candy Sky: ikona ptaszek (makieta, pytanie 195)",
+      "raw": "assets/raw/PetyOknoIkony",
+      "processed": "assets/processed/PetyOknoIkony/ptaszek.png",
+      "notes": "Higgsfield job ef6aa0d0, jeden arkusz 8 ikon; prompt w notatce Okno petów",
+      "updated_at": "2026-12-08T21:28:59+00:00"
+    },
+    "PetyOknoPlus": {
+      "created_at": "2026-12-08T21:28:59+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "usage": "Okno petów Candy Sky: ikona plus (makieta, pytanie 195)",
+      "raw": "assets/raw/PetyOknoIkony",
+      "processed": "assets/processed/PetyOknoIkony/plus.png",
+      "notes": "Higgsfield job ef6aa0d0, jeden arkusz 8 ikon; prompt w notatce Okno petów",
+      "updated_at": "2026-12-08T21:28:59+00:00"
+    },
+    "PetyOknoStrzalka": {
+      "created_at": "2026-12-08T21:28:59+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "usage": "Okno petów Candy Sky: ikona strzalka (makieta, pytanie 195)",
+      "raw": "assets/raw/PetyOknoIkony",
+      "processed": "assets/processed/PetyOknoIkony/strzalka.png",
+      "notes": "Higgsfield job ef6aa0d0, jeden arkusz 8 ikon; prompt w notatce Okno petów",
+      "updated_at": "2026-12-08T21:28:59+00:00"
+    },
+    "PetyOknoLapa": {
+      "created_at": "2026-12-08T21:28:59+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "usage": "Okno petów Candy Sky: ikona lapa (makieta, pytanie 195)",
+      "raw": "assets/raw/PetyOknoIkony",
+      "processed": "assets/processed/PetyOknoIkony/lapa.png",
+      "notes": "Higgsfield job ef6aa0d0, jeden arkusz 8 ikon; prompt w notatce Okno petów",
+      "updated_at": "2026-12-08T21:28:59+00:00"
+    },
+    "PetyOknoGwiazda": {
+      "created_at": "2026-12-08T21:28:59+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "usage": "Okno petów Candy Sky: ikona gwiazda (makieta, pytanie 195)",
+      "raw": "assets/raw/PetyOknoIkony",
+      "processed": "assets/processed/PetyOknoIkony/gwiazda.png",
+      "notes": "Higgsfield job ef6aa0d0, jeden arkusz 8 ikon; prompt w notatce Okno petów",
+      "updated_at": "2026-12-08T21:28:59+00:00"
+    },
+    "PetyOknoMetka": {
+      "created_at": "2026-12-08T21:28:59+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "usage": "Okno petów Candy Sky: ikona metka (makieta, pytanie 195)",
+      "raw": "assets/raw/PetyOknoIkony",
+      "processed": "assets/processed/PetyOknoIkony/metka.png",
+      "notes": "Higgsfield job ef6aa0d0, jeden arkusz 8 ikon; prompt w notatce Okno petów",
+      "updated_at": "2026-12-08T21:28:59+00:00"
     }
   },
-  "updated_at": "2026-12-08T21:19:26+00:00"
+  "updated_at": "2026-12-08T21:28:59+00:00"
 }

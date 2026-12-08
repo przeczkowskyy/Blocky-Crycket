@@ -1,0 +1,15 @@
+{
+ "id": "r-20261208-222900-7658",
+ "tytul": "Okno petów w Candy Sky: makieta",
+ "opis_md": "Makieta okna petów w stylu Candy Sky (polecenie Pawła z 8.12). Tylko obraz — w grze nic się nie zmieniło.\n\n**Obraz 1 — okno petów**\n- **Góra po lewej:** plecak petów z pojemnością (23 / 30) i zielony „+” na dokupienie miejsc. Po prawej: ile petów założonych.\n- **EQUIPPED:** cztery sloty — dwa otwarte, dwa z kłódką; obok premie, które dają założone pety.\n- **Plecak:** siatka 6 × 3, jeden kafelek na gatunek, licznik kopii w rogu, zielony znaczek przy założonych, pod spodem Rybki na sekundę w zagrodzie.\n- **Karta po prawej:** dotknięty pet w dużym kafelku, rzadkość, premia, dochód w zagrodzie, liczba kopii, przyciski SELL i EQUIP. Zastępuje podpowiedź po najechaniu, której na telefonie nie ma.\n- **Dół:** EQUIP BEST, UNEQUIP ALL, SELL PETS (tryb sprzedaży wielu naraz — jak dziś).\n\n**Obraz 2 — arkusz ikon** (kłódka, plecak, znaczki, gwiazdka, metka): jeden arkusz Higgsfield, Nano Banana 2.1, 1,5 kredytu; pliki w `assets/processed/PetyOknoIkony/`, nie wgrane.\n\nUwagi agenta:\n- Limit 30 i przycisk „+” to moja propozycja: limit daje powód do sprzedawania, a „+” jest miejscem na płatne miejsca. Liczba i cena do ustalenia.\n- Warunek odblokowania slotów 3 i 4 dalej nieustalony (pytanie 103).\n- Liczby na makiecie są przykładowe.\n\nOdpowiedź: pytanie 195.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-08T22:29:00+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "195",
+ "gra": "bc"
+}

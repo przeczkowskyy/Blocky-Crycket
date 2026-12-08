@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 noc · Claude Code u Pawła (D-258: przycisk X przyjęty; ikony jajek wgrane; makieta okna petów)
+- **Paweł (czat):** „Wgraj jajka rób okno petów x jest okej” → D-258 (X jako osobna, czysto wycięta część), pytanie 194 zamknięte.
+- **3 ikony jajek wgrane do Roblox** przez Studio (zgoda Pawła z czatu); numery w `assets/manifest.json`. W grze nic ich jeszcze nie używa.
+- **Makieta okna petów w Candy Sky** (polecenie Pawła): pojemność plecaka z „+”, założone pety z premiami, siatka 6 × 3, karta wybranego peta, przyciski; jeden arkusz 8 ikon z Higgsfield (1,5 kredytu), pliki w `assets/processed/PetyOknoIkony/`, nie wgrane. Raport `r-20261208-222900-7658`, pytanie 195. Do gry nic nie trafiło.
+- **Notatki i pliki:** [[Rejestr decyzji]] (D-257 — jajka wgrane, D-258), [[Pytania otwarte]] (194, 195), [[Okno petów (propozycja)]] (sekcja „Wersja Candy Sky”), [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]], [[Zadania]], `assets/makiety/candy-sky/10_okno_petow.jpg`, `README.md`, `assets/manifest.json`.
+
 ## 2026-12-08 noc · Claude Code u Pawła (przycisk X czysto wycięty; ikony jajek według modeli z gry; ikony petów wgrane)
 - **Uwagi Pawła (czat):** pod przyciskiem X cień i biały piksel w rogu — „żeby on był idealnie wycięty”; ikony jajek „na podstawie tych nowych modeli, które teraz mamy aktualnie w grze”; ikony petów „możesz je wgrywać”.
 - **Przycisk X:** osobna część z własną maską, ramka okna pod nim bez cienia (`tools/ui_x_czysty.py`, `assets/makiety/candy-sky/czesci/przycisk_x.png`); poprawione makiety ekwipunku, drzewka (Player, Pets) i Indexu (ITEMS, PETS). Czeka na ocenę — pytanie 194.

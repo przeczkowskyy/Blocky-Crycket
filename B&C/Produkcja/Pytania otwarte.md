@@ -2078,6 +2078,17 @@ Szczegóły: opis i uwagi agenta w [[Okno Index i podpowiedź przedmiotu (propoz
 - Do wyboru: tak / popraw: …
 - Po „tak” następna makieta: okno petów (pojemność, plecak, przyciski).
 Gra: bc
+Rozstrzyga: D-258
 
 Szczegóły: poprawione na makietach ekwipunku, drzewka i Indexu. Sposób wycinania jest w `tools/ui_x_czysty.py` (maska zaokrąglonego kwadratu dopasowana do obrysu guzika; cień i resztka tła zastąpione czystą ramką). W grze X będzie osobnym przyciskiem nałożonym na róg okna.
+**Odpowiedź:** Paweł 8.12.2026 na czacie z agentem: „Wgraj jajka rób okno petów x jest okej” — X przyjęty.
+
+## 195. Okno petów w Candy Sky: przyjąć makietę?
+- Makieta: raport `r-20261208-222900-7658`, obraz `assets/makiety/candy-sky/10_okno_petow.jpg`. W grze nic się nie zmieniło.
+- Do wyboru: tak / popraw: …
+- Limit petów w plecaku (na makiecie 30) i przycisk „+” na dokupienie miejsc: tak / bez limitu / inna liczba; za co „+” (Diamenty, Robuxy).
+- Karta wybranego peta po prawej zamiast podpowiedzi po najechaniu: tak / zostaje podpowiedź.
+Gra: bc
+
+Szczegóły: opis i uwagi agenta w [[Okno petów (propozycja)]] (sekcja „Wersja Candy Sky”). Przyciski zostają jak dziś (EQUIP BEST, UNEQUIP ALL, sprzedaż), dochodzą SELL i EQUIP na karcie. Warunek odblokowania slotów 3 i 4 i drugi slot z premią czekają dalej w pytaniu 103.
 **Odpowiedź:**
