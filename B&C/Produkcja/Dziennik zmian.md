@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 wieczór · Claude Code u Karola (stan prac, kolejność do czwartku, telefon)
+- **Karol (czat):** obawa o reputację — „nie mamy jeszcze przeprowadzonej optymalizacji w ogóle, więc gra będzie niezbalansowana — głównie też drzewko… nawet ja i Paweł nie byliśmy w stanie zrobić ani jednego playthrough”. Potem: „Po klatkach wykonuj 2, 3, 4”, „Daj mi linka do gry na telefonie”, „W czwartek odpalimy optymalizację na Fablu. Będą wtedy podane ostateczne werdykty”.
+- **Zdanie agenta (D-114): zgoda z poprawką.** Publicznie nie wydawać przed przejściem i balansem (algorytm ocenia pierwsze 28 dni graczy z poleceń i karze szybkie wyjścia — [[Algorytm Roblox 2026 — nowe zasady]]), ale prywatna publikacja reputacji nie kosztuje, a zasada „nie dopracowuj, zanim ktoś zagra” ([[Mózg — zasady hitu Roblox]]) mówi, że teraz ważniejsze jest granie niż klaty i UI.
+- **Stan Studio 8.12 (odczyt `publikacja_bc.py --stan`):** wszystkie 22 pakiety w wersji do prób, ze strażnikiem „tylko Studio” — opublikowana z tego stanu gra na telefonie nie zadziała. Do próby na telefonie: `--wydanie`, publikacja przez człowieka, `--proby`. Gra jest prywatna, na koncie użytkownika (nie grupy).
+- **Notatki:** [[Zadania]] (czwartek z Fable, kolejność 2–4), [[Harmonogram]] (dopisek 8.12).
+
 ## 2026-12-08 wieczór · Claude Code u Karola (przewodnik głosowy wyłączony — D-253)
 - **Karol (czat):** „Agent głosowy zżera zbyt duzo tokenów Eleven Labs - musimy chyba z niego zrezygnować”; po liczbach z konta wybrał „Wyłącz, zostaw uśpiony”. Zapisane jako D-253 (✅, zdecydował: Karol Balucki 2026-12-08).
 - **Liczby z konta ElevenLabs:** 14 rozmów od 2.12, razem 70 min i ok. 51 tys. kredytów (część jeszcze w darmowym planie); minuta ok. 600 kredytów, z tego ok. 1/3 model językowy; sesja 7.12 (23 min) 13,7 tys.; 5.12 o 17:07 dwie rozmowy naraz. Plan Starter: zużyte 22,8 tys. z 30 tys., odnowienie 5.01.

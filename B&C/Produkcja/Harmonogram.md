@@ -25,6 +25,11 @@ Premiera robocza: 2026-12-10 – 2026-12-11
 | Prywatna publikacja i próba na telefonie | Karol i Paweł | 2026-12-07 | 2026-12-07 |
 | Próba całej gry i poprawki | agent Karola | 2026-12-07 | 2026-12-09 |
 
+## Dopisek 8.12 (agent Karola)
+- Prywatna publikacja z 7.12 nie padła, nowego UI Pawła (Candy Sky) ani kuźni z ocenami nie ma jeszcze w grze, więc premiera 10–11.12 z tabeli jest nieaktualna.
+- Karol 8.12: w czwartek 10.12 balans i optymalizacja gry na modelu Fable — „będą wtedy podane ostateczne werdykty”. Nowe daty ustalić po tym dniu.
+- Karol 8.12 o reputacji: gry, której nikt z zespołu nie przeszedł, nie wydajemy publicznie. Najpierw prywatna publikacja i przejście na telefonie (zdanie agenta: prywatna wersja nie liczy się do oceny algorytmu, bo nie ma graczy z poleceń).
+
 ## Stan 5.12 (propozycja agenta)
 - **Kuźnia i enchanter:** okno, strona UPGRADE, kinowa scenka i składniki w ekwipunku są w grze; zostają ikony 24 broni, druga ręka Maga i ocena Pawła w grze — koniec z 2.12 przesunięty na 6.12.
 - **Zbroje 3D kota:** 44 zestawy w grze 5.12 — wątek zamknięty po stronie wykonania; zostaje ocena ludzi ([[Pytania otwarte]] 165, 167, 169).
