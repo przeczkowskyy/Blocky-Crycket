@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 noc · Claude Code u Pawła (D-259: okno petów przyjęte; makiety sklepu Robux i teleportu)
+- **Paweł (czat):** „ten pety są mega git zrobione” → D-259 (makieta okna petów przyjęta; limit petów i waluta „+” zostają w pytaniu 195). Polecenie: sklep za Robuxy pod nowy styl i nieduże UI teleportu z plakietkami krain.
+- **Makieta sklepu Robux w Candy Sky:** trzy sekcje na jednym ekranie, karty z ceną, naklejki; bez nowej generacji (ikony z 30.11).
+- **Makieta teleportu:** lista plakietek krain (obrazek, nazwa, poziomy, GO; kłódka na zablokowanej); jeden arkusz obrazków krain z Higgsfield (1,5 kredytu), pliki w `assets/processed/TeleportKrainy/`, nie wgrane. Do gry nic nie trafiło.
+- **Notatki i pliki:** [[Rejestr decyzji]] (D-259), [[Pytania otwarte]] (195, 196), [[Okno petów (propozycja)]], [[Okno sklepu Robux (propozycja)]], [[Mapa teleportacji]], [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]], [[Zadania]], raport `r-20261208-223932-fcfe`, `assets/makiety/candy-sky/11_okno_sklepu.jpg`, `12_okno_teleportu.jpg`, `README.md`, `assets/manifest.json`.
+
 ## 2026-12-08 noc · Claude Code u Pawła (D-258: przycisk X przyjęty; ikony jajek wgrane; makieta okna petów)
 - **Paweł (czat):** „Wgraj jajka rób okno petów x jest okej” → D-258 (X jako osobna, czysto wycięta część), pytanie 194 zamknięte.
 - **3 ikony jajek wgrane do Roblox** przez Studio (zgoda Pawła z czatu); numery w `assets/manifest.json`. W grze nic ich jeszcze nie używa.

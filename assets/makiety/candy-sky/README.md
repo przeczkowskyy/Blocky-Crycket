@@ -14,12 +14,14 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `07_drzewko_animacja_napelniania.gif` | Animacja napełniania: Diamenty lecą z licznika (nagrana na starszych kolorach kafli) | D-256 | przyjęte |
 | `08_indeks_items.jpg` | Index, zakładka ITEMS: zestawy w dwóch kolumnach, zakładki krain, cienkie ramki rzadkości | D-257 | przyjęte |
 | `09_indeks_pets.jpg` | Index, zakładka PETS: 15 petów w trzech jajkach na jednym ekranie, pety jako ikony 2D, ikona jajka z licznikiem, nieznaleziony pet zakryty („???”) | D-257 | przyjęte |
-| `10_okno_petow.jpg` | Okno petów: pojemność plecaka z „+”, założone pety i premie, siatka 6 × 3, karta wybranego peta, przyciski | pytanie 195 | czeka na ocenę |
+| `10_okno_petow.jpg` | Okno petów: pojemność plecaka z „+”, założone pety i premie, siatka 6 × 3, karta wybranego peta, przyciski | D-259 (limit i „+”: pytanie 195) | przyjęte |
+| `11_okno_sklepu.jpg` | Sklep za Robuxy: BUNDLES, GAME PASSES, DIAMONDS na jednym ekranie, karty z ceną | pytanie 196 | czeka na ocenę |
+| `12_okno_teleportu.jpg` | Teleport: plakietki krain z obrazkiem, poziomami i przyciskiem GO, kłódka na zablokowanej | pytanie 196 | czeka na ocenę |
 
 Uwagi:
 - Ikony statystyk w `02_ekwipunek.jpg` dorysował generator (księga z krzyżem, miecz przy STR). W grze wchodzi wspólny zestaw `assets/processed/StatIkony` (D-256).
 - Przedmioty w plecaku na `02_ekwipunek.jpg` to dawne rendery użyte jako przykład; w grze są ikony 2D.
 - Ramki rzadkości: w Indexie (`08`, `09`) obwódka ma ok. 5 px, na `02_ekwipunek.jpg` jeszcze ok. 9 px — przy budowie oba okna dostają cienką ramkę z Indexu.
-- Ikony 2D petów z `09_indeks_pets.jpg` leżą osobno w `assets/processed/PetyIkony2D/` (15 plików PNG i `podglad.jpg`), ikony jajek w `assets/processed/JajkaIkony2D/` (3 pliki PNG i `podglad.jpg`, od 8.12 wersja według modeli z gry). Ikony petów i jajek są wgrane do Roblox (8.12). Ikony okna petów (kłódka, plecak, znaczki) leżą w `assets/processed/PetyOknoIkony/`, nie wgrane.
+- Ikony 2D petów z `09_indeks_pets.jpg` leżą osobno w `assets/processed/PetyIkony2D/` (15 plików PNG i `podglad.jpg`), ikony jajek w `assets/processed/JajkaIkony2D/` (3 pliki PNG i `podglad.jpg`, od 8.12 wersja według modeli z gry). Ikony petów i jajek są wgrane do Roblox (8.12). Ikony okna petów (kłódka, plecak, znaczki) leżą w `assets/processed/PetyOknoIkony/`, obrazki krain do teleportu w `assets/processed/TeleportKrainy/` — nie wgrane. Ikony sklepu to `assets/processed/SklepRobux/ShopIcon*.png` (wgrane 30.11).
 - Przycisk X: osobna, czysto wycięta część `czesci/przycisk_x.png` (bez cienia i białej resztki w rogu) — na makietach `02`, `05`, `06`, `08`, `09`; przyjęte (D-258). Narzędzie: `tools/ui_x_czysty.py`.
 - Starsze makiety (ciemne drzewko i sklep z 30.11.2026, wcześniejsze wersje kolorów drzewka) usunięte 8.12.2026 na prośbę Pawła — są w historii gita i w raportach panelu.

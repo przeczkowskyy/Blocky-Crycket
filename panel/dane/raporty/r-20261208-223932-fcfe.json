@@ -1,0 +1,15 @@
+{
+ "id": "r-20261208-223932-fcfe",
+ "tytul": "Sklep Robux i teleport w Candy Sky: makiety",
+ "opis_md": "Dwie makiety w stylu Candy Sky (polecenie Pawła z 8.12). Tylko obrazy — w grze nic się nie zmieniło.\n\n**Obraz 1 — sklep za Robuxy**\n- Trzy sekcje na jednym ekranie, bez przewijania i bez zakładek: BUNDLES (2 duże karty), GAME PASSES (4), DIAMONDS (3).\n- Karta: ikona, nazwa, krótki opis, zielony przycisk z ceną. Naklejki ONE TIME, POPULAR, BEST VALUE.\n- U góry tekst handlarza „PSSST... WANNA BUY?” i licznik Diamentów gracza z „+”.\n- Ikony produktów te same co w sklepie z 30.11 — bez nowej generacji. Nazwy i ceny to dalej atrapy.\n\n**Obraz 2 — teleport**\n- Zamiast mapy z pinami lista plakietek krain: obrazek, nazwa, poziomy potworów, przycisk GO.\n- Kraina, w której gracz stoi, ma znaczek YOU ARE HERE; zablokowana jest szara, z kłódką i warunkiem (REACH LV 21).\n- Obrazki krain: jeden arkusz Higgsfield (Nano Banana 2.1, 1,5 kredytu); pliki w `assets/processed/TeleportKrainy/`, nie wgrane.\n\nUwagi agenta:\n- Sklep stracił wygląd płaszcza handlarza (okno z 30.11) — został po nim tylko tekst u góry. Za to wygląda jak reszta okien i mieści całą ofertę na jednym ekranie.\n- Plakietki teleportu zastępują pomysł mapy miasteczka z pinami z 12.11 — prostsze na telefonie i łatwo dopisać kolejną krainę.\n- Poziomy krain i warunek odblokowania są przykładowe.\n\nOdpowiedź: pytanie 196.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-08T22:39:32+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "196",
+ "gra": "bc"
+}

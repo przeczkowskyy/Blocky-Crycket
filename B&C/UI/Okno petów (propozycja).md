@@ -29,6 +29,8 @@ Okno otwierane przyciskiem **Pets** w [[HUD]]. Zamówił je Paweł 25.11.2026; u
 - [x] 2026-11-25: elementy w Figmie — strona „HUD Buttons”, grupa „HUD + Pets (2026-11-25)” (okno petów [57:116](https://www.figma.com/design/BbLd4jDnvxAmOWZN1hAZQJ?node-id=57-116), panel questów 57:118, zakładki 57:120 i 57:122, Index 57:124, podpowiedź 57:126). Plan Figmy ma limit 3 stron, więc bez osobnej strony.
 
 ## Wersja Candy Sky — makieta 8.12.2026 (propozycja, nic nie wdrożone)
+**Makieta przyjęta: D-259 (Paweł 2026-12-08).** Otwarte zostają limit petów i waluta przycisku „+” (pytanie 195).
+
 Polecenie Pawła z 8.12 (czat z agentem): okno pod przyciskiem Pets ma pokazywać, ile petów można mieć (plecak), i dostać przyciski typu sprzedaj — dobór po stronie agenta, generacja w Higgsfield. Raport `r-20261208-222900-7658`, pytanie 195, obraz `assets/makiety/candy-sky/10_okno_petow.jpg`.
 - **Okno:** ta sama ramka, żółty baner i przycisk X co ekwipunek, drzewko i Index (D-258).
 - **Pojemność:** u góry po lewej plecak z licznikiem „23 / 30” (wszystkie kopie petów) i zielony „+” na dokupienie miejsc; po prawej „EQUIPPED 2/2”.

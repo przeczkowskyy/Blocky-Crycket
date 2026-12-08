@@ -28,6 +28,14 @@ Format [[Instrukcja promptów — Glossy Ink|Glossy Ink]]: stały początek + ś
 - **`SklepRobuxCzesci`** (16:9, 2k; Paweł 30.11: przyciski i środek wygenerowane, nie rysowane) — arkusz części w stylu płaszcza: szyld z napisem „PSSST... WANNA BUY?” (napis w grafice na wyraźną prośbę Pawła), pigułka zakładki złota i fioletowa, zielony przycisk kupna, czerwony X, karta-kieszeń z klapką i szwem, wstęga nagłówka sekcji. Cięcie: `tools/drzewko_ikony_assets.py` → `Sklep*.png`. Napisy na zakładkach, kartach i cenach zostają natywne.
 - **`SklepRobuxIkony`** (1:1, 2k) — arkusz 3×3: skrzynka startowa z mieczem i miksturą, złota skrzynia z klejnotami i jajkiem, korona na poduszce, monety z zieloną podwójną strzałką, koniczyna z podwójną strzałką, plecak petów, garść diamentów, worek diamentów, skrzynia diamentów.
 
+## Wersja Candy Sky — makieta 8.12.2026 (propozycja, nic nie wdrożone)
+Polecenie Pawła z 8.12 (czat z agentem): ostatnie okno z lewych przycisków HUD pod nowy styl. Raport `r-20261208-223932-fcfe`, pytanie 196, obraz `assets/makiety/candy-sky/11_okno_sklepu.jpg`.
+- **Okno:** ta sama ramka, żółty baner „SHOP” i przycisk X co pozostałe okna (D-258); u góry po lewej tekst handlarza „PSSST... WANNA BUY?”, po prawej licznik Diamentów gracza z „+”.
+- **Układ:** trzy sekcje na jednym ekranie, bez przewijania i bez zakładek — BUNDLES (2 duże karty), GAME PASSES (4), DIAMONDS (3). Gdy produktów przybędzie, lista przewija się w pionie, a nagłówki sekcji zostają.
+- **Karta produktu:** ikona w polu, nazwa, krótki opis, zielony przycisk z ceną; naklejki ONE TIME, POPULAR, BEST VALUE. Znak waluty na makiecie jest zastępczy — w grze natywny znak Robuxa.
+- **Uwagi agenta (D-114):** (1) znika okno-płaszcz handlarza z 30.11 — z postaci zostaje tekst u góry i wóz na placu; zysk: jeden styl okien i cała oferta widoczna naraz; (2) naklejki są zwyczajem sklepów w grach Roblox, ale „ONE TIME” wymaga pilnowania zakupu po stronie serwera; (3) produkty i ceny to dalej atrapy (D-036, D-086).
+- **Jak powstała:** bez nowej generacji — ikony `assets/processed/SklepRobux/ShopIcon*.png` z 30.11, części okna z arkusza drzewka; skrypt w `scratchpad` sesji (`sklep_candy_makieta.py`).
+
 ## Do ustalenia
 - **Co naprawdę sprzedajemy** i za ile (D-036, D-086) — produkty na makiecie to atrapy; pakiet startowy nie może przeskakiwać Strażnika Lasu (uwaga przy D-202).
 - **Miejsce wagonu:** plac pod wózek jest w repozytorium od 30.11 (agent Karola: wolne 14 × 10 st, współrzędne `plac_handlarza` w `swiat/miasteczko_bazar/znaczniki.json`) — wóz stoi od 5.12 (środek 958,5; −672,3, okienkiem do uliczki).

@@ -1669,3 +1669,9 @@ Gra: bc
 Gra: bc
 - **X bez cienia pod guzikiem i bez białej resztki w rogu** — osobna część o równym, zaokrąglonym obrysie (`assets/makiety/candy-sky/czesci/przycisk_x.png`), okno pod nią ma czystą ramkę. Narzędzie: `tools/ui_x_czysty.py`.
 - **W grze:** X to osobny `ImageButton` nałożony na prawy górny róg okna; ta sama część w każdym oknie. Budowa dopiero na hasło Pawła.
+
+### D-259 Okno petów w Candy Sky: makieta przyjęta
+✅ zatwierdzona · gra / UI · 2026-12-08 · źródło: Paweł na czacie z agentem 8.12 („ten pety są mega git zrobione”), odpowiedź na pytanie 195 i raport `r-20261208-222900-7658` · zdecydował: Paweł 2026-12-08
+Gra: bc
+- **Makieta przyjęta** jak na `assets/makiety/candy-sky/10_okno_petow.jpg`: pojemność plecaka petów z „+”, cztery sloty założonych z premiami, siatka 6 × 3 z licznikami kopii, karta wybranego peta po prawej (SELL, EQUIP), przyciski EQUIP BEST, UNEQUIP ALL, SELL PETS. Budowa dopiero na hasło Pawła.
+- **Zostaje otwarte (pytanie 195):** ile wynosi limit petów (na makiecie 30) i za co dokupuje się miejsca przyciskiem „+”. Warunek odblokowania slotów 3 i 4 oraz drugi slot z premią — pytanie 103.

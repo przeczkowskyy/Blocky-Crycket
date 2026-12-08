@@ -2089,6 +2089,16 @@ Szczegóły: poprawione na makietach ekwipunku, drzewka i Indexu. Sposób wycina
 - Limit petów w plecaku (na makiecie 30) i przycisk „+” na dokupienie miejsc: tak / bez limitu / inna liczba; za co „+” (Diamenty, Robuxy).
 - Karta wybranego peta po prawej zamiast podpowiedzi po najechaniu: tak / zostaje podpowiedź.
 Gra: bc
+Rozstrzyga w części: D-259 (makieta przyjęta; zostaje limit petów i waluta przycisku „+”)
 
 Szczegóły: opis i uwagi agenta w [[Okno petów (propozycja)]] (sekcja „Wersja Candy Sky”). Przyciski zostają jak dziś (EQUIP BEST, UNEQUIP ALL, sprzedaż), dochodzą SELL i EQUIP na karcie. Warunek odblokowania slotów 3 i 4 i drugi slot z premią czekają dalej w pytaniu 103.
+**Odpowiedź:** Paweł 8.12.2026 na czacie z agentem: „ten pety są mega git zrobione” — makieta przyjęta. O liczbie limitu i o tym, za co dokupuje się miejsca, nie mówił — to zostaje do odpowiedzi.
+
+## 196. Sklep Robux i teleport w Candy Sky: przyjąć makiety?
+- Makiety: raport `r-20261208-223932-fcfe`, obrazy `assets/makiety/candy-sky/11_okno_sklepu.jpg` i `12_okno_teleportu.jpg`. W grze nic się nie zmieniło.
+- Sklep — trzy sekcje na jednym ekranie zamiast okna-płaszcza handlarza z przewijaną listą: tak / popraw: …
+- Teleport — lista plakietek krain zamiast mapy miasteczka z pinami: tak / popraw: …
+Gra: bc
+
+Szczegóły: opisy i uwagi agenta w [[Okno sklepu Robux (propozycja)]] i [[Mapa teleportacji]] (sekcje „Wersja Candy Sky”). Produkty i ceny w sklepie to dalej atrapy (D-036, D-086); poziomy krain i warunek odblokowania na plakietkach są przykładowe.
 **Odpowiedź:**

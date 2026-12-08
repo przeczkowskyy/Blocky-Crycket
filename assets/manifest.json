@@ -10289,7 +10289,51 @@
       "processed": "assets/processed/PetyOknoIkony/metka.png",
       "notes": "Higgsfield job ef6aa0d0, jeden arkusz 8 ikon; prompt w notatce Okno petów",
       "updated_at": "2026-12-08T21:28:59+00:00"
+    },
+    "TeleportKrainaMiasto": {
+      "created_at": "2026-12-08T21:39:31+00:00",
+      "history": [],
+      "category": "background",
+      "status": "awaiting_approval",
+      "usage": "Teleport Candy Sky: obrazek krainy miasto na plakietce (makieta, pytanie 196)",
+      "raw": "assets/raw/TeleportKrainy",
+      "processed": "assets/processed/TeleportKrainy/miasto.png",
+      "notes": "Higgsfield job 718d7fb0, jeden arkusz 4 obrazkow; gora obrazka z napisem generatora odcieta",
+      "updated_at": "2026-12-08T21:39:31+00:00"
+    },
+    "TeleportKrainaLas": {
+      "created_at": "2026-12-08T21:39:31+00:00",
+      "history": [],
+      "category": "background",
+      "status": "awaiting_approval",
+      "usage": "Teleport Candy Sky: obrazek krainy las na plakietce (makieta, pytanie 196)",
+      "raw": "assets/raw/TeleportKrainy",
+      "processed": "assets/processed/TeleportKrainy/las.png",
+      "notes": "Higgsfield job 718d7fb0, jeden arkusz 4 obrazkow; gora obrazka z napisem generatora odcieta",
+      "updated_at": "2026-12-08T21:39:31+00:00"
+    },
+    "TeleportKrainaBagno": {
+      "created_at": "2026-12-08T21:39:31+00:00",
+      "history": [],
+      "category": "background",
+      "status": "awaiting_approval",
+      "usage": "Teleport Candy Sky: obrazek krainy bagno na plakietce (makieta, pytanie 196)",
+      "raw": "assets/raw/TeleportKrainy",
+      "processed": "assets/processed/TeleportKrainy/bagno.png",
+      "notes": "Higgsfield job 718d7fb0, jeden arkusz 4 obrazkow; gora obrazka z napisem generatora odcieta",
+      "updated_at": "2026-12-08T21:39:31+00:00"
+    },
+    "TeleportKrainaDzungla": {
+      "created_at": "2026-12-08T21:39:31+00:00",
+      "history": [],
+      "category": "background",
+      "status": "awaiting_approval",
+      "usage": "Teleport Candy Sky: obrazek krainy dzungla na plakietce (makieta, pytanie 196)",
+      "raw": "assets/raw/TeleportKrainy",
+      "processed": "assets/processed/TeleportKrainy/dzungla.png",
+      "notes": "Higgsfield job 718d7fb0, jeden arkusz 4 obrazkow; gora obrazka z napisem generatora odcieta",
+      "updated_at": "2026-12-08T21:39:31+00:00"
     }
   },
-  "updated_at": "2026-12-08T21:28:59+00:00"
+  "updated_at": "2026-12-08T21:39:31+00:00"
 }

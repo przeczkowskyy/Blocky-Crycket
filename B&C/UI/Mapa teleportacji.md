@@ -64,6 +64,18 @@ Negative Prompt: realistic 3D, photorealism, plastic texture, blurry, external d
 - Jeśli X lub ramka wyjdą słabo, generujemy je osobno: ramkę jako panel do 9-slice, a X jako osobny przycisk.
 - Wcześniejsze próby z GPT Image (`assets/raw/TeleportMap`, `assets/raw/PinTavern`) są nieaktualne.
 
+## Wersja Candy Sky — plakietki krain, makieta 8.12.2026 (propozycja, nic nie wdrożone)
+Polecenie Pawła z 8.12 (czat z agentem): „jakieś plakietki z napisami krain do teleportu”. Raport `r-20261208-223932-fcfe`, pytanie 196, obraz `assets/makiety/candy-sky/12_okno_teleportu.jpg`.
+- **Okno:** ramka, baner „TELEPORT” i X jak w pozostałych oknach Candy Sky.
+- **Lista plakietek zamiast mapy z pinami:** jedna plakietka na krainę (TOWN, FOREST, SWAMP, JUNGLE) — obrazek krainy, nazwa, co tam jest albo poziomy potworów, przycisk GO. Kraina, w której gracz stoi: znaczek YOU ARE HERE i niebieski przycisk HERE. Zablokowana: obrazek szary z kłódką, szary przycisk z warunkiem (np. REACH LV 21).
+- **Uwagi agenta (D-114):** (1) to zmiana względem mapy miasteczka z pinami opisanej wyżej (12.11) — lista jest prostsza na telefonie i kolejną krainę dopisuje się jednym wierszem; mapa miasteczka może wrócić jako osobny widok dla plakietki TOWN; (2) poziomy i warunek odblokowania są przykładowe; (3) serwer i tak musi sprawdzać odblokowanie krainy.
+- **Jak powstała:** części okna z arkusza drzewka; obrazki krain z jednego arkusza (Higgsfield `nano_banana_2_1`, 16:9, 2k, jedna wersja, 1,5 kredytu, zadanie `718d7fb0-1f9b-4ab7-be6a-a600633d73a8`). Generator mimo zakazu wpisał nazwy w górę obrazków, więc górne 28% każdego jest odcięte. Pliki: `assets/processed/TeleportKrainy/miasto.png`, `las.png`, `bagno.png`, `dzungla.png` — **nie wgrane do Roblox**.
+- Zmienny środek promptu (stały początek, koniec i negative jak w pozostałych arkuszach Candy Sky):
+
+```
+Layout (illustration sheet: four separate small landscape pictures for teleport destination cards, in the same cheerful candy-bright look as the reference images, arranged in a neat grid of exactly 2 columns and 2 rows with very wide pure white #FFFFFF gaps between them). Every picture is a rounded rectangle of exactly the same size and the same 4:3 proportion, with a thick dark ink outline closed all the way around and big rounded corners, filled edge to edge with a simple readable cartoon landscape in flat vibrant cel-shading. No text, no letters, no numbers, no labels, no characters, no animals, no UI buttons - only the four pictures on white. TOP LEFT, the town: a cozy cartoon town square with timber houses with red roofs, a small market cart, a round stone fountain and a bright blue sky with puffy clouds. TOP RIGHT, the forest: a sunny bright green forest with chunky round trees, a winding dirt path, red mushrooms and yellow sun rays. BOTTOM LEFT, the swamp: a misty teal-green swamp with dark twisted trees, brown cattails, lily pads on green water, a small wooden pier and glowing yellow fireflies. BOTTOM RIGHT, the jungle: a lush jungle with giant tropical leaves and hanging vines, an ancient stone ruin totem with glowing pink runes and a small waterfall, warm orange light.
+```
+
 ## Do ustalenia
 - Lista lokacji (tabela wyżej) i ich polskie lub angielskie nazwy (zob. [[Pytania otwarte]] #5 i #28).
 - Które lokacje są zablokowane na start i od jakiego poziomu.

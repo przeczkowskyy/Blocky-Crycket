@@ -80,6 +80,6 @@ Negative Prompt: realistic 3D, photorealism, plastic texture, blurry, external d
 ```
 
 ## Makiety Candy Sky w jednym miejscu (Paweł 8.12.2026)
-Aktualne makiety wszystkich okien leżą w `assets/makiety/candy-sky/` (spis i stan każdej w `README.md` tego folderu): HUD, ekwipunek, karta przedmiotu, menu kołowe, drzewko (Player, Pets, animacja), Index (ITEMS, PETS), okno petów. Nowa makieta okna trafia tam od razu; wersje odrzucone nie. Starsze makiety (30.11) usunięte na prośbę Pawła.
+Aktualne makiety wszystkich okien leżą w `assets/makiety/candy-sky/` (spis i stan każdej w `README.md` tego folderu): HUD, ekwipunek, karta przedmiotu, menu kołowe, drzewko (Player, Pets, animacja), Index (ITEMS, PETS), okno petów, sklep Robux, teleport. Nowa makieta okna trafia tam od razu; wersje odrzucone nie. Starsze makiety (30.11) usunięte na prośbę Pawła.
 
 **Przycisk X jako osobna część (uwaga Pawła 8.12.2026, przyjęte: D-258).** Na arkuszach generator rysuje X razem z oknem, z cieniem pod guzikiem i resztką białego tła w rogu. Przy wycinaniu X dostaje własną maskę (zaokrąglony kwadrat dopasowany do jego obrysu), a ramka okna pod nim jest odtwarzana bez cienia — narzędzie `tools/ui_x_czysty.py`, gotowa część `assets/makiety/candy-sky/czesci/przycisk_x.png`. W grze X to osobny `ImageButton` nałożony na prawy górny róg okna; ta sama część we wszystkich oknach.
