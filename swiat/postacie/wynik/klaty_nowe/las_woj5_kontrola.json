@@ -1,0 +1,988 @@
+{
+ "pokrycie": {
+  "czlowiek": [
+   [
+    "kot_rycerz_giermek_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "kot_rycerz_giermek_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "kot_rycerz_giermek_zbroja",
+    "LeftUpperArm",
+    -0.234
+   ],
+   [
+    "kot_rycerz_giermek_zbroja",
+    "RightUpperArm",
+    -0.234
+   ],
+   [
+    "kot_rycerz_giermek_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "polbog": [
+   [
+    "kot_rycerz_giermek_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "kot_rycerz_giermek_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "kot_rycerz_giermek_zbroja",
+    "LeftUpperArm",
+    -0.234
+   ],
+   [
+    "kot_rycerz_giermek_zbroja",
+    "RightUpperArm",
+    -0.234
+   ],
+   [
+    "kot_rycerz_giermek_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "goblin": [
+   [
+    "kot_rycerz_giermek_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "kot_rycerz_giermek_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "kot_rycerz_giermek_zbroja",
+    "LeftUpperArm",
+    -0.234
+   ],
+   [
+    "kot_rycerz_giermek_zbroja",
+    "RightUpperArm",
+    -0.234
+   ],
+   [
+    "kot_rycerz_giermek_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "kot_rycerz_giermek_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "kot_rycerz_giermek_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "kot_rycerz_giermek_zbroja",
+    "LeftUpperArm",
+    -0.234
+   ],
+   [
+    "kot_rycerz_giermek_zbroja",
+    "RightUpperArm",
+    -0.234
+   ],
+   [
+    "kot_rycerz_giermek_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "elf": [
+   [
+    "kot_rycerz_giermek_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "kot_rycerz_giermek_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "kot_rycerz_giermek_zbroja",
+    "LeftUpperArm",
+    -0.234
+   ],
+   [
+    "kot_rycerz_giermek_zbroja",
+    "RightUpperArm",
+    -0.234
+   ],
+   [
+    "kot_rycerz_giermek_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "ork": [
+   [
+    "kot_rycerz_giermek_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "kot_rycerz_giermek_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "kot_rycerz_giermek_zbroja",
+    "LeftUpperArm",
+    -0.234
+   ],
+   [
+    "kot_rycerz_giermek_zbroja",
+    "RightUpperArm",
+    -0.234
+   ],
+   [
+    "kot_rycerz_giermek_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "demon": [
+   [
+    "kot_rycerz_giermek_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "kot_rycerz_giermek_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "kot_rycerz_giermek_zbroja",
+    "LeftUpperArm",
+    -0.234
+   ],
+   [
+    "kot_rycerz_giermek_zbroja",
+    "RightUpperArm",
+    -0.234
+   ],
+   [
+    "kot_rycerz_giermek_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ]
+ },
+ "spoczynek": {
+  "czlowiek": [],
+  "polbog": [],
+  "goblin": [],
+  "mroczny_elf": [],
+  "elf": [],
+  "ork": [],
+  "demon": [
+   [
+    "zamierzone",
+    "Head/Rog L3",
+    "kot_rycerz_giermek_helm/Helm",
+    0.106
+   ],
+   [
+    "zamierzone",
+    "Head/Rog P3",
+    "kot_rycerz_giermek_helm/Helm",
+    0.106
+   ]
+  ]
+ },
+ "ruch": {
+  "czlowiek": [
+   [
+    "kot_rycerz_giermek_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "kot_rycerz_giermek_helm/Helm",
+    "LeftLowerArm/Prega reka 1",
+    0.217,
+    "skok:9"
+   ],
+   [
+    "kot_rycerz_giermek_helm/Helm",
+    "LeftLowerArm/Prega reka 0",
+    0.167,
+    "skok:9"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.13,
+    "idle:30"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.117,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.117,
+    "chod:12"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.111,
+    "atak:6"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.108,
+    "chod:12"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.108,
+    "chod:15"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.106,
+    "chod:15"
+   ],
+   [
+    "kot_rycerz_giermek_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 0",
+    0.101,
+    "atak:15"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.098,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 1",
+    0.095,
+    "atak:15"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.088,
+    "skok:15"
+   ],
+   [
+    "kot_rycerz_giermek_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.085,
+    "chod:12"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Klata",
+    "RightUpperLeg/Nogawka",
+    0.085,
+    "bieg:3"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.085,
+    "skok:12"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "LeftLowerArm/Prega reka 1",
+    0.084,
+    "atak:9"
+   ],
+   [
+    "kot_rycerz_giermek_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.078,
+    "chod:3"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Naramiennik (P)",
+    "Head/Glowa",
+    0.074,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ]
+  ],
+  "polbog": [
+   [
+    "kot_rycerz_giermek_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.13,
+    "idle:30"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.117,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.111,
+    "atak:6"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.108,
+    "chod:15"
+   ],
+   [
+    "kot_rycerz_giermek_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.098,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.088,
+    "skok:15"
+   ],
+   [
+    "kot_rycerz_giermek_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.085,
+    "chod:12"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Klata",
+    "RightUpperLeg/Nogawka",
+    0.085,
+    "bieg:3"
+   ],
+   [
+    "kot_rycerz_giermek_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.078,
+    "chod:3"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Naramiennik (P)",
+    "Head/Glowa",
+    0.074,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ]
+  ],
+  "goblin": [
+   [
+    "kot_rycerz_giermek_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Ogon kepka 2",
+    0.142,
+    "chod:18"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Ogon kepka 0",
+    0.136,
+    "idle:48"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Ogon kepka 1",
+    0.126,
+    "atak:18"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.111,
+    "atak:6"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Ogon c",
+    0.109,
+    "chod:12"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "Head/Lata bok L1",
+    0.108,
+    "skok:9"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Ogon b",
+    0.103,
+    "chod:15"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Ogon b",
+    0.1,
+    "skok:15"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.098,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "LeftLowerArm/Lata reka",
+    0.093,
+    "atak:12"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Naramiennik (P)",
+    "Head/Lata bok P1",
+    0.09,
+    "atak:9"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.088,
+    "skok:15"
+   ],
+   [
+    "kot_rycerz_giermek_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Klata",
+    "RightUpperLeg/Nogawka",
+    0.085,
+    "bieg:3"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Ogon c",
+    0.081,
+    "skok:9"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Naramiennik",
+    "Head/Lata bok L1",
+    0.081,
+    "spadanie:0"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Naramiennik (P)",
+    "Head/Glowa",
+    0.074,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightLowerArm/Lata reka",
+    0.074,
+    "atak:6"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "Head/Lata bok L2",
+    0.071,
+    "skok:6"
+   ],
+   [
+    "kot_rycerz_giermek_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.065,
+    "chod:3"
+   ],
+   [
+    "kot_rycerz_giermek_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "kot_rycerz_giermek_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Plomyk",
+    0.125,
+    "idle:36"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Plomyk srodek",
+    0.117,
+    "atak:21"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Plomyk srodek",
+    0.116,
+    "idle:36"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Plomyk jezyk 1",
+    0.113,
+    "skok:15"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.111,
+    "atak:6"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 0",
+    0.103,
+    "chod:18"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Plomyk",
+    0.101,
+    "atak:24"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.098,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 1",
+    0.095,
+    "chod:15"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.088,
+    "skok:15"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 0",
+    0.086,
+    "atak:9"
+   ],
+   [
+    "kot_rycerz_giermek_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Klata",
+    "RightUpperLeg/Nogawka",
+    0.085,
+    "bieg:3"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "LeftLowerArm/Runa 1",
+    0.08,
+    "atak:9"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.078,
+    "chod:15"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 1",
+    0.076,
+    "atak:9"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Naramiennik (P)",
+    "Head/Glowa",
+    0.074,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.062,
+    "atak:21"
+   ],
+   [
+    "kot_rycerz_giermek_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ]
+  ],
+  "elf": [
+   [
+    "kot_rycerz_giermek_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Kita zabek",
+    0.133,
+    "idle:48"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Kita czubek",
+    0.127,
+    "idle:36"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.111,
+    "atak:6"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Kita",
+    0.11,
+    "chod:15"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Kita zabek 2",
+    0.109,
+    "chod:12"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.098,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "kot_rycerz_giermek_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.095,
+    "chod:6"
+   ],
+   [
+    "kot_rycerz_giermek_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.091,
+    "chod:3"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Kita",
+    0.088,
+    "bieg:6"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.088,
+    "skok:15"
+   ],
+   [
+    "kot_rycerz_giermek_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Klata",
+    "RightUpperLeg/Nogawka",
+    0.085,
+    "bieg:3"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Kita czubek",
+    0.078,
+    "skok:3"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Naramiennik (P)",
+    "Head/Glowa",
+    0.074,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ]
+  ],
+  "ork": [
+   [
+    "kot_rycerz_giermek_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.13,
+    "idle:30"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.117,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.117,
+    "chod:12"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.111,
+    "atak:6"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.108,
+    "chod:12"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.108,
+    "chod:15"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.106,
+    "chod:15"
+   ],
+   [
+    "kot_rycerz_giermek_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.098,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.088,
+    "skok:15"
+   ],
+   [
+    "kot_rycerz_giermek_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.085,
+    "chod:12"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Klata",
+    "RightUpperLeg/Nogawka",
+    0.085,
+    "bieg:3"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.085,
+    "skok:12"
+   ],
+   [
+    "kot_rycerz_giermek_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.078,
+    "chod:3"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Naramiennik (P)",
+    "Head/Glowa",
+    0.074,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ]
+  ],
+  "demon": [
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.111,
+    "atak:6"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica",
+    "TailTip/Grot ogona",
+    0.101,
+    "chod:12"
+   ],
+   [
+    "kot_rycerz_giermek_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.098,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Naramiennik (P)",
+    "Head/Glowa",
+    0.074,
+    "atak:3"
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.068,
+    "atak:21"
+   ],
+   [
+    "kot_rycerz_giermek_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.062,
+    "chod:3"
+   ]
+  ]
+ },
+ "ruchome": {}
+}

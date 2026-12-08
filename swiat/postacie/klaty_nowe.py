@@ -1170,7 +1170,10 @@ def wdroz(etap, zestaw_id, reszta=()):
     stary_argv = sys.argv
     try:
         with _Przelacz():
-            sys.argv = ["zbroje_gladkie_roblox.py", etap, zestaw_id, "--tylko", "klata"] + reszta
+            # dokładne id klaty: w Lesie id przedmiotów nie kończą się na „_klata” (np. zwiad_kurtka_z_kory), a filtr
+            # Pawła dopasowuje id albo jego ostatni człon
+            kid = next(p["id"] for p in ZG.opis_zestawu(zestaw_id)["przedmioty"] if p["rzecz"] == "klata")
+            sys.argv = ["zbroje_gladkie_roblox.py", etap, zestaw_id, "--tylko", kid] + reszta
             ZR.main()
     finally:
         sys.argv = stary_argv

@@ -2250,12 +2250,24 @@
   },
   "kot_rycerz_podworkowy_zbroja": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/kot_rycerz_podworkowy_zbroja.glb",
-    "sha256": "76b129c0d64ca3efc6f088304f7a318db286e630307462ded29d2fc6ff924af4",
-    "czas": "2026-12-05 13:16",
-    "operacja": "cdb7928a-d7e0-42c5-9cac-5029b7d685bd",
-    "asset": "105942197864103",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/kot_rycerz_podworkowy_zbroja.glb",
+    "sha256": "c19866fa62be5d3f2a63878a9d28171926299a0a4c3c497713c84ead1d9c0bfa",
+    "czas": "2026-12-08 19:50",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/kot_rycerz_podworkowy_zbroja.glb",
+        "sha256": "76b129c0d64ca3efc6f088304f7a318db286e630307462ded29d2fc6ff924af4",
+        "czas": "2026-12-05 13:16",
+        "operacja": "cdb7928a-d7e0-42c5-9cac-5029b7d685bd",
+        "asset": "105942197864103",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "8f8964c3-cee7-4538-b103-361ae0f3c967",
+    "asset": "123392540830841",
+    "moderacja": "Approved",
+    "use": true
   },
   "kot_rycerz_podworkowy_rekawice": {
     "etap": "zasob",
@@ -2295,12 +2307,24 @@
   },
   "kot_rycerz_targowy_zbroja": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/kot_rycerz_targowy_zbroja.glb",
-    "sha256": "65cfbc445187a26b9ede6289bff6521d3418c2ce7982a7c4f9b4227b4be3748f",
-    "czas": "2026-12-05 13:17",
-    "operacja": "6055dad9-01f7-44a8-ab9f-6c2713e6d93a",
-    "asset": "111174537268017",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/kot_rycerz_targowy_zbroja.glb",
+    "sha256": "a927e54d2a8e89c3a6c621d6f2443e5414465b8fced67521e7d0070bea3edcda",
+    "czas": "2026-12-08 19:50",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/kot_rycerz_targowy_zbroja.glb",
+        "sha256": "65cfbc445187a26b9ede6289bff6521d3418c2ce7982a7c4f9b4227b4be3748f",
+        "czas": "2026-12-05 13:17",
+        "operacja": "6055dad9-01f7-44a8-ab9f-6c2713e6d93a",
+        "asset": "111174537268017",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "560ed8f2-fe5e-4619-963f-edc42c2e857e",
+    "asset": "78249884544905",
+    "moderacja": "Approved",
+    "use": true
   },
   "kot_rycerz_targowy_rekawice": {
     "etap": "zasob",
@@ -2340,12 +2364,24 @@
   },
   "kot_rycerz_kuchenny_zbroja": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/kot_rycerz_kuchenny_zbroja.glb",
-    "sha256": "5abcd068eefdf7644d536c18e0777f63622031b6ace332034be9a53a9ad84d04",
-    "czas": "2026-12-05 13:18",
-    "operacja": "1d0f363e-a2ea-4514-a7ef-fe33ebd8e028",
-    "asset": "124055451438053",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/kot_rycerz_kuchenny_zbroja.glb",
+    "sha256": "5d9ddd27ca923661cd5a80273e8c6a3e3c842ac8d72fce8ca242450d5f5aaf4f",
+    "czas": "2026-12-08 19:51",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/kot_rycerz_kuchenny_zbroja.glb",
+        "sha256": "5abcd068eefdf7644d536c18e0777f63622031b6ace332034be9a53a9ad84d04",
+        "czas": "2026-12-05 13:18",
+        "operacja": "1d0f363e-a2ea-4514-a7ef-fe33ebd8e028",
+        "asset": "124055451438053",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "fa29c46f-b303-4b97-ba21-495f73aea31b",
+    "asset": "102047860571363",
+    "moderacja": "Approved",
+    "use": true
   },
   "kot_rycerz_kuchenny_rekawice": {
     "etap": "zasob",
@@ -2385,12 +2421,24 @@
   },
   "kot_rycerz_mleczarz_zbroja": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/kot_rycerz_mleczarz_zbroja.glb",
-    "sha256": "38dbaa7c613e7ed559e3144630c96daf71815179db31a24c1be1d577dcdd1ea0",
-    "czas": "2026-12-05 13:19",
-    "operacja": "0726a03f-3a2d-481b-bd4b-5c2e466f2bc2",
-    "asset": "74255674057472",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/kot_rycerz_mleczarz_zbroja.glb",
+    "sha256": "96311f6da77c0ff053e4a9ead7fedda3746bca113c00ac0e27e9d803e89a1601",
+    "czas": "2026-12-08 19:51",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/kot_rycerz_mleczarz_zbroja.glb",
+        "sha256": "38dbaa7c613e7ed559e3144630c96daf71815179db31a24c1be1d577dcdd1ea0",
+        "czas": "2026-12-05 13:19",
+        "operacja": "0726a03f-3a2d-481b-bd4b-5c2e466f2bc2",
+        "asset": "74255674057472",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "36082d2b-532d-4489-9e26-2528e6789ad3",
+    "asset": "81394729502296",
+    "moderacja": "Approved",
+    "use": true
   },
   "kot_rycerz_mleczarz_rekawice": {
     "etap": "zasob",
@@ -2430,12 +2478,24 @@
   },
   "kot_rycerz_giermek_zbroja": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/kot_rycerz_giermek_zbroja.glb",
-    "sha256": "2f32c0f7d0368698ca6268ba0a4f59bbe74ea0d844b34c168ba4c06fd74dd610",
-    "czas": "2026-12-05 13:20",
-    "operacja": "86e66519-b2fc-4d29-942a-bc9193523315",
-    "asset": "96702501797009",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/kot_rycerz_giermek_zbroja.glb",
+    "sha256": "291bfea24317eac1db0b7ca8ace91b73b8d2adaa16f7236beb94d28efbfe36b0",
+    "czas": "2026-12-08 19:51",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/kot_rycerz_giermek_zbroja.glb",
+        "sha256": "2f32c0f7d0368698ca6268ba0a4f59bbe74ea0d844b34c168ba4c06fd74dd610",
+        "czas": "2026-12-05 13:20",
+        "operacja": "86e66519-b2fc-4d29-942a-bc9193523315",
+        "asset": "96702501797009",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "124d6710-38f4-429c-b8d6-353928d2c058",
+    "asset": "130760324021738",
+    "moderacja": "Approved",
+    "use": true
   },
   "kot_rycerz_giermek_rekawice": {
     "etap": "zasob",

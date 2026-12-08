@@ -14,6 +14,13 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Plan ElevenLabs zostaje:** Karol 8.12 po wyłączeniu: „Używam te kredyty do czego innego” — agent wcześniej błędnie zaproponował wyłączenie odnowienia; zadanie usunięte.
 - **Pliki:** `panel/bc/przewodnik.py`, `panel/bc/rdzen.py`, `panel/static/v2/v2.js`, `panel/chmura/src/worker.js`, `panel/chmura/wrangler.jsonc`, `panel/testy/test_przewodnik.py`, `panel/README.md`, `DOKUMENTACJA.md`; notatki [[Rejestr decyzji]] (D-253, dopisek w D-223), [[Panel zespołu]], [[Zadania]].
 
+## 2026-12-08 wieczór · Claude Code u Karola (klaty od nowa: 5 klat Wojownika Lasu w grze)
+- **Seria D-251, Las Wojownik (5):** Napierśnik z Tary, Kolczuga z Kapsli, Napierśnik z Patelni, Przeszywanica Babci, Kirys Giermka — nową metodą (klata jako ubranie z warstw), zbudował agent Karola na Sonnecie we własnym module `swiat/postacie/klaty_nowe_las_wojownik.py`. Trójkąty 4148–4838 (limit 5000). Przenikanie na 7 rasach: spoczynek czysto, chód i atak bez nowych przenikań ciała. Kirys Giermka ma zamiast długiego rękawa plisowany naramiennik, bo rękaw wchodził w rękawicę w ataku.
+- **Przegląd (Opus):** cztery klaty wierne ikonom. Patelnie z przodu wyglądały jak puste obręcze („okulary”), bo wnętrze zlewało się kolorem z koszulą — przyciemnione do żeliwa, geometria bez zmian.
+- **W grze:** nowe zasoby Model pięciu klat (`kot_rycerz_*_zbroja`, stare w historii `zbroje_gladkie_zasoby.json`), w `ReplicatedStorage/ZbrojeKota` podmienione tylko klaty; rozmiary i środki zgodne ze wzorem. Próba Play razem z klatami Zwiadowcy i Maga.
+- **Poprawka narzędzia:** `klaty_nowe.py wdroz` podaje dokładne id klaty (w Lesie id nie kończą się na „_klata”, więc filtr `--tylko klata` nic nie znajdował).
+- **Pliki i notatki:** `swiat/postacie/klaty_nowe_las_wojownik.py`, `swiat/postacie/klaty_nowe.py`, `swiat/postacie/wynik/klaty_nowe/las_woj*`, `_zbiorcza_las_wojownik.jpg`, `kot_rycerz_*_zbroja_tekstury/`, `swiat/postacie/zbroje_gladkie_zasoby.json`; [[Zadania]].
+
 ## 2026-12-08 wieczór · Claude Code u Karola (7 kapturów bez maski, w grze)
 - **Karol (czat 8.12):** na liście 44 hełmów na kocie zakreślił 7 kapturów: „ta maska mi się nie podoba, w ogóle bym ją wyrzucił. Popraw proszę te kapelusze”, a o pozostałych hełmach: „reszta jest ok”.
 - **Co było maską:** szablon `SZ.kaptur` Pawła dokładał dwie listwy przy policzkach i kołnierz z pasem przed brodą, przez co twarz kota była w ramce, a broda zasłonięta. Z tego szablonu korzystało dokładnie tych 7 hełmów.
