@@ -1,0 +1,795 @@
+{
+ "cialo": {
+  "pokrycie": {
+   "czlowiek": [
+    [
+     "zwiad_pas_z_szyszkami",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "polbog": [
+    [
+     "zwiad_pas_z_szyszkami",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "goblin": [
+    [
+     "zwiad_pas_z_szyszkami",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "zwiad_pas_z_szyszkami",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "elf": [
+    [
+     "zwiad_pas_z_szyszkami",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "ork": [
+    [
+     "zwiad_pas_z_szyszkami",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "demon": [
+    [
+     "zwiad_pas_z_szyszkami",
+     "LowerTorso",
+     0.071
+    ]
+   ]
+  },
+  "spoczynek": {
+   "czlowiek": [],
+   "polbog": [],
+   "goblin": [],
+   "mroczny_elf": [],
+   "elf": [],
+   "ork": [],
+   "demon": []
+  },
+  "ruch": {
+   "czlowiek": [
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Ogon pasek 2",
+     0.117,
+     "chod:12"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Ogon pasek 1",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Ogon pasek 2",
+     0.106,
+     "chod:15"
+    ],
+    [
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightLowerArm/Prega reka 0",
+     0.101,
+     "atak:15"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightLowerArm/Prega reka 1",
+     0.095,
+     "atak:15"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Ogon pasek 0",
+     0.085,
+     "skok:12"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "LeftLowerArm/Prega reka 1",
+     0.084,
+     "atak:9"
+    ],
+    [
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ]
+   ],
+   "polbog": [
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ]
+   ],
+   "goblin": [
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Ogon kepka 2",
+     0.142,
+     "chod:18"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Ogon kepka 0",
+     0.136,
+     "idle:48"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Ogon kepka 1",
+     0.126,
+     "atak:18"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Ogon c",
+     0.109,
+     "chod:12"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "Head/Lata bok L1",
+     0.108,
+     "skok:9"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Ogon b",
+     0.103,
+     "chod:15"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Ogon b",
+     0.1,
+     "skok:15"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "LeftLowerArm/Lata reka",
+     0.093,
+     "atak:12"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Ogon c",
+     0.081,
+     "skok:9"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightLowerArm/Lata reka",
+     0.074,
+     "atak:6"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "Head/Lata bok L2",
+     0.071,
+     "skok:6"
+    ],
+    [
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.065,
+     "chod:3"
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Plomyk",
+     0.125,
+     "idle:36"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Plomyk srodek",
+     0.117,
+     "atak:21"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Plomyk srodek",
+     0.116,
+     "idle:36"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Plomyk jezyk 1",
+     0.113,
+     "skok:15"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Plomyk jezyk 0",
+     0.103,
+     "chod:18"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Plomyk",
+     0.101,
+     "atak:24"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Plomyk jezyk 1",
+     0.095,
+     "chod:15"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightLowerArm/Runa 0",
+     0.086,
+     "atak:9"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "LeftLowerArm/Runa 1",
+     0.08,
+     "atak:9"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Ogon srodek",
+     0.078,
+     "chod:15"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightLowerArm/Runa 1",
+     0.076,
+     "atak:9"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Ogon srodek",
+     0.062,
+     "atak:21"
+    ]
+   ],
+   "elf": [
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Kita zabek",
+     0.133,
+     "idle:48"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Kita czubek",
+     0.127,
+     "idle:36"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Kita",
+     0.11,
+     "chod:15"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Kita zabek 2",
+     0.109,
+     "chod:12"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.095,
+     "chod:6"
+    ],
+    [
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     "Tail/Ogon nasada",
+     0.091,
+     "chod:3"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Kita",
+     0.088,
+     "bieg:6"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Kita czubek",
+     0.078,
+     "skok:3"
+    ]
+   ],
+   "ork": [
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Ogon pasek 2",
+     0.117,
+     "chod:12"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Ogon pasek 1",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Ogon pasek 2",
+     0.106,
+     "chod:15"
+    ],
+    [
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Ogon pasek 0",
+     0.085,
+     "skok:12"
+    ],
+    [
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ]
+   ],
+   "demon": [
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica",
+     "TailTip/Grot ogona",
+     0.101,
+     "chod:12"
+    ],
+    [
+     "zwiad_opaski_lucznika/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "zwiad_pas_z_szyszkami/Pas",
+     "TailTip/Ogon srodek",
+     0.068,
+     "atak:21"
+    ],
+    [
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.062,
+     "chod:3"
+    ]
+   ]
+  },
+  "ruchome": {},
+  "ruch_potwierdzone": {
+   "czlowiek": [],
+   "polbog": [],
+   "goblin": [],
+   "mroczny_elf": [],
+   "elf": [],
+   "ork": [],
+   "demon": []
+  }
+ },
+ "warstwy": {
+  "czlowiek": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "zwiad_kubrak_drwala/Klata",
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     0.066,
+     "skok:0"
+    ],
+    [
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     "zwiad_kubrak_drwala/Klata",
+     0.065,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.216
+   }
+  },
+  "polbog": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "zwiad_kubrak_drwala/Klata",
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     0.066,
+     "skok:0"
+    ],
+    [
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     "zwiad_kubrak_drwala/Klata",
+     0.065,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.216
+   }
+  },
+  "goblin": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "zwiad_kubrak_drwala/Klata",
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     0.066,
+     "skok:0"
+    ],
+    [
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     "zwiad_kubrak_drwala/Klata",
+     0.065,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.216
+   }
+  },
+  "mroczny_elf": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "zwiad_kubrak_drwala/Klata",
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     0.066,
+     "skok:0"
+    ],
+    [
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     "zwiad_kubrak_drwala/Klata",
+     0.065,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.216
+   }
+  },
+  "elf": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "zwiad_kubrak_drwala/Klata",
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     0.066,
+     "skok:0"
+    ],
+    [
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     "zwiad_kubrak_drwala/Klata",
+     0.065,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.216
+   }
+  },
+  "ork": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "zwiad_kubrak_drwala/Klata",
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     0.066,
+     "skok:0"
+    ],
+    [
+     "zwiad_mokasyny_z_lisci/But_Stopa",
+     "zwiad_kubrak_drwala/Klata",
+     0.065,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.216
+   }
+  },
+  "demon": {
+   "spoczynek": [],
+   "ruch": [],
+   "zamierzone": {
+    "ręka przy boku": 0.216
+   }
+  }
+ }
+}

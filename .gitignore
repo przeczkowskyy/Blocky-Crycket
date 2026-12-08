@@ -65,3 +65,14 @@ swiat/postacie/wynik/klaty_nowe/las_*_ikony.png
 # kaptury bez maski (helmy_nowe.py, Karol 8.12.2026): GLB, siatki i tekstury odtwarza `helmy_nowe.py buduj`, w repo tylko plansza
 swiat/postacie/wynik/helmy_nowe/*
 !swiat/postacie/wynik/helmy_nowe/kaptury_bez_maski_plansza.jpg
+# Las: id przedmiotów bez „_helm”/„_pas”… — tekstury hełmów, pasów, butów i rękawic Lasu też tylko do kontroli; w repo tekstury samych klat
+swiat/postacie/wynik/klaty_nowe/zwiad_*_tekstury/
+swiat/postacie/wynik/klaty_nowe/mag_*_tekstury/
+!swiat/postacie/wynik/klaty_nowe/zwiad_kurtka_z_kory_tekstury/
+!swiat/postacie/wynik/klaty_nowe/zwiad_kamizelka_z_kieszeniami_tekstury/
+!swiat/postacie/wynik/klaty_nowe/zwiad_kubrak_drwala_tekstury/
+!swiat/postacie/wynik/klaty_nowe/zwiad_plaszcz_z_mchu_tekstury/
+!swiat/postacie/wynik/klaty_nowe/mag_szlafrok_w_gwiazdki_tekstury/
+!swiat/postacie/wynik/klaty_nowe/mag_peleryna_z_obrusa_tekstury/
+!swiat/postacie/wynik/klaty_nowe/mag_szata_z_zaslony_tekstury/
+!swiat/postacie/wynik/klaty_nowe/mag_kamizelka_alchemika_tekstury/

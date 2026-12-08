@@ -1,0 +1,20 @@
+{
+ "mag_kapelusz_z_gazety": {
+  "Helm": 1176
+ },
+ "mag_peleryna_z_obrusa": {
+  "Klata": 3304,
+  "Rekaw_Gora": 772,
+  "Peleryna": 994,
+  "Peleryna_Dol": 1092
+ },
+ "mag_mitenki_w_gwiazdki": {
+  "Rekawica": 770
+ },
+ "mag_szarfa_w_gwiazdki": {
+  "Pas": 1240
+ },
+ "mag_sandaly_pielgrzyma": {
+  "But_Stopa": 820
+ }
+}

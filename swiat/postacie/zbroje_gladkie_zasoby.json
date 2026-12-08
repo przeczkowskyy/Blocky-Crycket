@@ -1796,11 +1796,23 @@
   },
   "mag_szlafrok_w_gwiazdki": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_szlafrok_w_gwiazdki.glb",
-    "sha256": "a91f939439f722a6afb42bc465224f32747fd5af9bce2c2475f8b6c34b399c16",
-    "czas": "2026-12-05 04:35",
-    "operacja": "c5d2d4a3-c40e-4351-a86a-6ddc95efff55",
-    "asset": "108878266899399",
+    "plik": "swiat/postacie/wynik/klaty_nowe/mag_szlafrok_w_gwiazdki.glb",
+    "sha256": "ecdc5aec423499c1bf0ebd6d7b4f4750127fe12d8ad8689b159873cab8b0c9e0",
+    "czas": "2026-12-08 21:02",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_szlafrok_w_gwiazdki.glb",
+        "sha256": "a91f939439f722a6afb42bc465224f32747fd5af9bce2c2475f8b6c34b399c16",
+        "czas": "2026-12-05 04:35",
+        "operacja": "c5d2d4a3-c40e-4351-a86a-6ddc95efff55",
+        "asset": "108878266899399",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "8b8e5319-fbc2-4bdb-b33e-0e3dec721863",
+    "asset": "128193316601159",
     "moderacja": "Approved",
     "use": true
   },
@@ -1846,9 +1858,9 @@
   },
   "mag_peleryna_z_obrusa": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_peleryna_z_obrusa.glb",
-    "sha256": "322f18630aea812e422256e3b87949d339f6179a72ba265de62a1ee35084029a",
-    "czas": "2026-12-05 13:29",
+    "plik": "swiat/postacie/wynik/klaty_nowe/mag_peleryna_z_obrusa.glb",
+    "sha256": "3781ed21c9eb488352455bae77d4c70b6559c68bebb9774643393321c405128d",
+    "czas": "2026-12-08 21:02",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1858,10 +1870,20 @@
         "operacja": "903fcaab-d80e-4e38-b897-c9ad7503f713",
         "asset": "90452333509774",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_peleryna_z_obrusa.glb",
+        "sha256": "322f18630aea812e422256e3b87949d339f6179a72ba265de62a1ee35084029a",
+        "czas": "2026-12-05 13:29",
+        "operacja": "6a1b6dcd-06ea-4e92-af37-5817f161a547",
+        "asset": "71433666581444",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "6a1b6dcd-06ea-4e92-af37-5817f161a547",
-    "asset": "71433666581444",
+    "operacja": "0b0764a7-e49a-4cb7-bdfd-08555e94bc77",
+    "asset": "113083780367613",
     "moderacja": "Approved",
     "use": true
   },
@@ -1907,11 +1929,23 @@
   },
   "mag_szata_z_zaslony": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_szata_z_zaslony.glb",
-    "sha256": "47edecbe21c114fdc6264fb5f65ff62a436050678a61400b9cf1323391677ce2",
-    "czas": "2026-12-05 04:37",
-    "operacja": "dbc19160-cc21-4d71-8d61-c600e3c1faa2",
-    "asset": "112798731792368",
+    "plik": "swiat/postacie/wynik/klaty_nowe/mag_szata_z_zaslony.glb",
+    "sha256": "b31881b8eb3c0fa411bb2fcbd0a4e6489b65f33488bf8bfedcf89d749db37e5d",
+    "czas": "2026-12-08 21:02",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_szata_z_zaslony.glb",
+        "sha256": "47edecbe21c114fdc6264fb5f65ff62a436050678a61400b9cf1323391677ce2",
+        "czas": "2026-12-05 04:37",
+        "operacja": "dbc19160-cc21-4d71-8d61-c600e3c1faa2",
+        "asset": "112798731792368",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "14ff1920-0621-4716-902a-79d705112f4c",
+    "asset": "99221242489238",
     "moderacja": "Approved",
     "use": true
   },
@@ -1957,11 +1991,23 @@
   },
   "mag_kamizelka_alchemika": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_kamizelka_alchemika.glb",
-    "sha256": "483fed4fc5091c1cd411bdabdd54fde86d30767d4a6fc9ba132990369c9e08bc",
-    "czas": "2026-12-05 04:38",
-    "operacja": "14ce0366-1953-4f1c-b596-c4fd6545a5b7",
-    "asset": "82725118584498",
+    "plik": "swiat/postacie/wynik/klaty_nowe/mag_kamizelka_alchemika.glb",
+    "sha256": "92a62e8298f052e6be5137c0a4605d8e677097fe89017cc4ae2b07c96b2bcefc",
+    "czas": "2026-12-08 21:03",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/mag_kamizelka_alchemika.glb",
+        "sha256": "483fed4fc5091c1cd411bdabdd54fde86d30767d4a6fc9ba132990369c9e08bc",
+        "czas": "2026-12-05 04:38",
+        "operacja": "14ce0366-1953-4f1c-b596-c4fd6545a5b7",
+        "asset": "82725118584498",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "abfa7ff2-43e7-450d-81a3-7963edd7b2c5",
+    "asset": "129470034157962",
     "moderacja": "Approved",
     "use": true
   },
@@ -2019,11 +2065,23 @@
   },
   "zwiad_kurtka_z_kory": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_kurtka_z_kory.glb",
-    "sha256": "20fe88cd34c7f2b9f1ffb5f5b30a2c60430ce1d77e295c1d100ee48a0f00965f",
-    "czas": "2026-12-05 04:39",
-    "operacja": "21b88c5c-1cd5-4a40-9534-9f9d45eff3a8",
-    "asset": "78674181948030",
+    "plik": "swiat/postacie/wynik/klaty_nowe/zwiad_kurtka_z_kory.glb",
+    "sha256": "9b469ab69ab18ab6353ec53d7f8f590b418d8a759a4db16f8f3039b8d1e48356",
+    "czas": "2026-12-08 21:01",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_kurtka_z_kory.glb",
+        "sha256": "20fe88cd34c7f2b9f1ffb5f5b30a2c60430ce1d77e295c1d100ee48a0f00965f",
+        "czas": "2026-12-05 04:39",
+        "operacja": "21b88c5c-1cd5-4a40-9534-9f9d45eff3a8",
+        "asset": "78674181948030",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "0b030c9e-eeb4-4f36-b295-ffbbfc43da21",
+    "asset": "117395572599779",
     "moderacja": "Approved",
     "use": true
   },
@@ -2069,9 +2127,9 @@
   },
   "zwiad_kamizelka_z_kieszeniami": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_kamizelka_z_kieszeniami.glb",
-    "sha256": "c9dc5bcfbe149aa7c1ffbf5b83da529e2bb3e9adcc6d85eeac256570fad86cab",
-    "czas": "2026-12-05 13:32",
+    "plik": "swiat/postacie/wynik/klaty_nowe/zwiad_kamizelka_z_kieszeniami.glb",
+    "sha256": "d100d4efa67f565d1022b830585f5b0fcefaae44634b0e9b1655fe33555fb980",
+    "czas": "2026-12-08 21:01",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -2081,10 +2139,20 @@
         "operacja": "5ca8719c-acdf-48d0-bcae-4644a4b0c57b",
         "asset": "71412887199512",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_kamizelka_z_kieszeniami.glb",
+        "sha256": "c9dc5bcfbe149aa7c1ffbf5b83da529e2bb3e9adcc6d85eeac256570fad86cab",
+        "czas": "2026-12-05 13:32",
+        "operacja": "07e75229-ba74-44f7-bf3a-19a6277d9a3b",
+        "asset": "100526042063173",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "07e75229-ba74-44f7-bf3a-19a6277d9a3b",
-    "asset": "100526042063173",
+    "operacja": "2af47d07-543a-4c91-9f22-d322e5083cd6",
+    "asset": "138371267277193",
     "moderacja": "Approved",
     "use": true
   },
@@ -2130,11 +2198,23 @@
   },
   "zwiad_kubrak_drwala": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_kubrak_drwala.glb",
-    "sha256": "51e5a3b964ec96d700edb87d2f1ed1589a7fa6aa91a2f1b50fba52ae5bb49895",
-    "czas": "2026-12-05 04:40",
-    "operacja": "ce7287d2-225a-45eb-b443-5da755e52754",
-    "asset": "129373632018413",
+    "plik": "swiat/postacie/wynik/klaty_nowe/zwiad_kubrak_drwala.glb",
+    "sha256": "f071495fa5314363e6fc888234e28a163e9effc5b3434345c139255f10aba6e2",
+    "czas": "2026-12-08 21:01",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_kubrak_drwala.glb",
+        "sha256": "51e5a3b964ec96d700edb87d2f1ed1589a7fa6aa91a2f1b50fba52ae5bb49895",
+        "czas": "2026-12-05 04:40",
+        "operacja": "ce7287d2-225a-45eb-b443-5da755e52754",
+        "asset": "129373632018413",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "2330e58e-324f-470d-be1d-49b1a60a62a0",
+    "asset": "104596515427051",
     "moderacja": "Approved",
     "use": true
   },
@@ -2201,11 +2281,23 @@
   },
   "zwiad_plaszcz_z_mchu": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_plaszcz_z_mchu.glb",
-    "sha256": "9cc2b7de45cfc6f7598a77d5f8c56754e78f93b5f2b59764df437a8335a55212",
-    "czas": "2026-12-05 04:41",
-    "operacja": "6376fa42-f52d-436a-ae50-043c7e2f5cc1",
-    "asset": "113572308543146",
+    "plik": "swiat/postacie/wynik/klaty_nowe/zwiad_plaszcz_z_mchu.glb",
+    "sha256": "2e84b128f3edb17df227c9e192ad4b857242b9ef6a6d6eacbcdfef4220609890",
+    "czas": "2026-12-08 21:02",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_plaszcz_z_mchu.glb",
+        "sha256": "9cc2b7de45cfc6f7598a77d5f8c56754e78f93b5f2b59764df437a8335a55212",
+        "czas": "2026-12-05 04:41",
+        "operacja": "6376fa42-f52d-436a-ae50-043c7e2f5cc1",
+        "asset": "113572308543146",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "943ca254-5e66-4fe7-bd47-779c2b883f6b",
+    "asset": "113397457909233",
     "moderacja": "Approved",
     "use": true
   },

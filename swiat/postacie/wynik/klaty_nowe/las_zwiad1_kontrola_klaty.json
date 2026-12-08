@@ -1,0 +1,1081 @@
+{
+ "cialo": {
+  "pokrycie": {
+   "czlowiek": [
+    [
+     "zwiad_kaptur_z_worka",
+     "Head",
+     0.071
+    ],
+    [
+     "zwiad_kaptur_z_worka",
+     "Head",
+     0.082
+    ],
+    [
+     "zwiad_pasek_z_pnacza",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "polbog": [
+    [
+     "zwiad_kaptur_z_worka",
+     "Head",
+     0.071
+    ],
+    [
+     "zwiad_kaptur_z_worka",
+     "Head",
+     0.082
+    ],
+    [
+     "zwiad_pasek_z_pnacza",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "goblin": [
+    [
+     "zwiad_kaptur_z_worka",
+     "Head",
+     0.071
+    ],
+    [
+     "zwiad_kaptur_z_worka",
+     "Head",
+     0.082
+    ],
+    [
+     "zwiad_pasek_z_pnacza",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "zwiad_kaptur_z_worka",
+     "Head",
+     0.071
+    ],
+    [
+     "zwiad_kaptur_z_worka",
+     "Head",
+     0.082
+    ],
+    [
+     "zwiad_pasek_z_pnacza",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "elf": [
+    [
+     "zwiad_kaptur_z_worka",
+     "Head",
+     0.071
+    ],
+    [
+     "zwiad_kaptur_z_worka",
+     "Head",
+     0.082
+    ],
+    [
+     "zwiad_pasek_z_pnacza",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "ork": [
+    [
+     "zwiad_kaptur_z_worka",
+     "Head",
+     0.071
+    ],
+    [
+     "zwiad_kaptur_z_worka",
+     "Head",
+     0.082
+    ],
+    [
+     "zwiad_pasek_z_pnacza",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "demon": [
+    [
+     "zwiad_kaptur_z_worka",
+     "Head",
+     0.071
+    ],
+    [
+     "zwiad_kaptur_z_worka",
+     "Head",
+     0.082
+    ],
+    [
+     "zwiad_pasek_z_pnacza",
+     "LowerTorso",
+     0.071
+    ]
+   ]
+  },
+  "spoczynek": {
+   "czlowiek": [],
+   "polbog": [],
+   "goblin": [],
+   "mroczny_elf": [],
+   "elf": [],
+   "ork": [],
+   "demon": [
+    [
+     "zamierzone",
+     "Head/Rog L2",
+     "zwiad_kaptur_z_worka/Helm",
+     0.101
+    ],
+    [
+     "zamierzone",
+     "Head/Rog L3",
+     "zwiad_kaptur_z_worka/Helm",
+     0.061
+    ],
+    [
+     "zamierzone",
+     "Head/Rog P2",
+     "zwiad_kaptur_z_worka/Helm",
+     0.101
+    ],
+    [
+     "zamierzone",
+     "Head/Rog P3",
+     "zwiad_kaptur_z_worka/Helm",
+     0.061
+    ]
+   ]
+  },
+  "ruch": {
+   "czlowiek": [
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.234,
+     "skok:9"
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "LeftLowerArm/Prega reka 1",
+     0.217,
+     "skok:9"
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "LeftLowerArm/Prega reka 0",
+     0.203,
+     "skok:9"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Ogon pasek 2",
+     0.117,
+     "chod:12"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Ogon pasek 1",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Ogon pasek 2",
+     0.106,
+     "chod:15"
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "RightLowerArm/Futro przedramie",
+     0.102,
+     "atak:9"
+    ],
+    [
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightLowerArm/Prega reka 0",
+     0.101,
+     "atak:15"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightLowerArm/Prega reka 1",
+     0.095,
+     "atak:15"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Ogon pasek 0",
+     0.085,
+     "skok:12"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "LeftLowerArm/Prega reka 1",
+     0.084,
+     "atak:9"
+    ],
+    [
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "RightLowerArm/Prega reka 0",
+     0.074,
+     "atak:9"
+    ]
+   ],
+   "polbog": [
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.234,
+     "skok:9"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "RightLowerArm/Futro przedramie",
+     0.102,
+     "atak:9"
+    ],
+    [
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ]
+   ],
+   "goblin": [
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.234,
+     "skok:9"
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "TailTip/Ogon kepka 0",
+     0.199,
+     "bieg:3"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Ogon kepka 2",
+     0.142,
+     "chod:18"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Ogon kepka 0",
+     0.136,
+     "idle:48"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Ogon kepka 1",
+     0.126,
+     "atak:18"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Ogon c",
+     0.109,
+     "chod:12"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "Head/Lata bok L1",
+     0.108,
+     "skok:9"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Ogon b",
+     0.103,
+     "chod:15"
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "RightLowerArm/Futro przedramie",
+     0.102,
+     "atak:9"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Ogon b",
+     0.1,
+     "skok:15"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "LeftLowerArm/Lata reka",
+     0.093,
+     "atak:12"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Ogon c",
+     0.081,
+     "skok:9"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightLowerArm/Lata reka",
+     0.074,
+     "atak:6"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "Head/Lata bok L2",
+     0.071,
+     "skok:6"
+    ],
+    [
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.065,
+     "chod:3"
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "LeftLowerArm/Lata reka",
+     0.064,
+     "skok:9"
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.234,
+     "skok:9"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Plomyk",
+     0.125,
+     "idle:36"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Plomyk srodek",
+     0.117,
+     "atak:21"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Plomyk srodek",
+     0.116,
+     "idle:36"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Plomyk jezyk 1",
+     0.113,
+     "skok:15"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Plomyk jezyk 0",
+     0.103,
+     "chod:18"
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "RightLowerArm/Futro przedramie",
+     0.102,
+     "atak:9"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Plomyk",
+     0.101,
+     "atak:24"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Plomyk jezyk 1",
+     0.095,
+     "chod:15"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightLowerArm/Runa 0",
+     0.086,
+     "atak:9"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "LeftLowerArm/Runa 1",
+     0.08,
+     "atak:9"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Ogon srodek",
+     0.078,
+     "chod:15"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightLowerArm/Runa 1",
+     0.076,
+     "atak:9"
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "LeftLowerArm/Runa 0",
+     0.073,
+     "skok:9"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Ogon srodek",
+     0.062,
+     "atak:21"
+    ]
+   ],
+   "elf": [
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.234,
+     "skok:9"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Kita zabek",
+     0.133,
+     "idle:48"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Kita czubek",
+     0.127,
+     "idle:36"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Kita",
+     0.11,
+     "chod:15"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Kita zabek 2",
+     0.109,
+     "chod:12"
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "RightLowerArm/Futro przedramie",
+     0.102,
+     "atak:9"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.095,
+     "chod:6"
+    ],
+    [
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     "Tail/Ogon nasada",
+     0.091,
+     "chod:3"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Kita",
+     0.088,
+     "bieg:6"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Kita czubek",
+     0.078,
+     "skok:3"
+    ]
+   ],
+   "ork": [
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.234,
+     "skok:9"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Ogon pasek 2",
+     0.117,
+     "chod:12"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Ogon pasek 1",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Ogon pasek 2",
+     0.106,
+     "chod:15"
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "RightLowerArm/Futro przedramie",
+     0.102,
+     "atak:9"
+    ],
+    [
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Ogon pasek 0",
+     0.085,
+     "skok:12"
+    ],
+    [
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ]
+   ],
+   "demon": [
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "RightLowerArm/Futro przedramie",
+     0.102,
+     "atak:9"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica",
+     "TailTip/Grot ogona",
+     0.101,
+     "chod:12"
+    ],
+    [
+     "zwiad_rekawiczki_bez_palcow/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "zwiad_pasek_z_pnacza/Pas",
+     "TailTip/Ogon srodek",
+     0.068,
+     "atak:21"
+    ],
+    [
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.062,
+     "chod:3"
+    ]
+   ]
+  },
+  "ruchome": {},
+  "ruch_potwierdzone": {
+   "czlowiek": [],
+   "polbog": [],
+   "goblin": [],
+   "mroczny_elf": [],
+   "elf": [],
+   "ork": [],
+   "demon": []
+  }
+ },
+ "warstwy": {
+  "czlowiek": {
+   "spoczynek": [
+    [
+     "zwiad_kurtka_z_kory/Klata",
+     "zwiad_kaptur_z_worka/Helm",
+     0.288
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "zwiad_kurtka_z_kory/Klata",
+     0.274
+    ]
+   ],
+   "ruch": [
+    [
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     "zwiad_kurtka_z_kory/Klata",
+     0.078,
+     "skok:0"
+    ],
+    [
+     "zwiad_kurtka_z_kory/Klata",
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     0.063,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.212
+   }
+  },
+  "polbog": {
+   "spoczynek": [
+    [
+     "zwiad_kurtka_z_kory/Klata",
+     "zwiad_kaptur_z_worka/Helm",
+     0.288
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "zwiad_kurtka_z_kory/Klata",
+     0.274
+    ]
+   ],
+   "ruch": [
+    [
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     "zwiad_kurtka_z_kory/Klata",
+     0.078,
+     "skok:0"
+    ],
+    [
+     "zwiad_kurtka_z_kory/Klata",
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     0.063,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.212
+   }
+  },
+  "goblin": {
+   "spoczynek": [
+    [
+     "zwiad_kurtka_z_kory/Klata",
+     "zwiad_kaptur_z_worka/Helm",
+     0.288
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "zwiad_kurtka_z_kory/Klata",
+     0.274
+    ]
+   ],
+   "ruch": [
+    [
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     "zwiad_kurtka_z_kory/Klata",
+     0.078,
+     "skok:0"
+    ],
+    [
+     "zwiad_kurtka_z_kory/Klata",
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     0.063,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.212
+   }
+  },
+  "mroczny_elf": {
+   "spoczynek": [
+    [
+     "zwiad_kurtka_z_kory/Klata",
+     "zwiad_kaptur_z_worka/Helm",
+     0.288
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "zwiad_kurtka_z_kory/Klata",
+     0.274
+    ]
+   ],
+   "ruch": [
+    [
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     "zwiad_kurtka_z_kory/Klata",
+     0.078,
+     "skok:0"
+    ],
+    [
+     "zwiad_kurtka_z_kory/Klata",
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     0.063,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.212
+   }
+  },
+  "elf": {
+   "spoczynek": [
+    [
+     "zwiad_kurtka_z_kory/Klata",
+     "zwiad_kaptur_z_worka/Helm",
+     0.288
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "zwiad_kurtka_z_kory/Klata",
+     0.274
+    ]
+   ],
+   "ruch": [
+    [
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     "zwiad_kurtka_z_kory/Klata",
+     0.078,
+     "skok:0"
+    ],
+    [
+     "zwiad_kurtka_z_kory/Klata",
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     0.063,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.212
+   }
+  },
+  "ork": {
+   "spoczynek": [
+    [
+     "zwiad_kurtka_z_kory/Klata",
+     "zwiad_kaptur_z_worka/Helm",
+     0.288
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "zwiad_kurtka_z_kory/Klata",
+     0.274
+    ]
+   ],
+   "ruch": [
+    [
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     "zwiad_kurtka_z_kory/Klata",
+     0.078,
+     "skok:0"
+    ],
+    [
+     "zwiad_kurtka_z_kory/Klata",
+     "zwiad_trampki_wiewiorki/But_Stopa",
+     0.063,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.212
+   }
+  },
+  "demon": {
+   "spoczynek": [
+    [
+     "zwiad_kurtka_z_kory/Klata",
+     "zwiad_kaptur_z_worka/Helm",
+     0.288
+    ],
+    [
+     "zwiad_kaptur_z_worka/Helm",
+     "zwiad_kurtka_z_kory/Klata",
+     0.274
+    ]
+   ],
+   "ruch": [],
+   "zamierzone": {
+    "ręka przy boku": 0.212
+   }
+  }
+ }
+}
