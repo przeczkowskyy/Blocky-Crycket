@@ -1,0 +1,22 @@
+{
+ "id": "r-20261209-003749-e317",
+ "tytul": "Candy Sky: koło ocen wersja 2 z animacją, enchanter wersja 2 i jego okienka (pytanie 199)",
+ "opis_md": "Uwagi Pawła (czat, 9.12): koło — „ulepszyć o wiele animację tego koła i jego grafikę” (strzałka uderza w pasek i zmienia kierunek, pasek się przewraca i zmienia kolor, litera też się przewraca), pasek ma mieć kolor litery na środku, nie następnej; enchanter — makieta „blada i pusta”, a jego okienka (szanse, karty wyniku) też mają dostać nowy styl.\n\n**Koło ocen, wersja 2** (film ok. 14 s i kadr):\n- grafika: złota obręcz z biegnącymi lampkami, ciemny tor, pasek trafienia z połyskiem w kolorze aktualnej oceny, strzałka-szpilka, poświata w kolorze oceny;\n- animacja rolki: zamach w przeciwną stronę, bieg ze smugą i hamowaniem, uderzenie w pasek (wbicie, błysk, fala, iskry, „HIT!”, wstrząs), pasek przewraca się jak moneta i pokazuje nowy kolor i nową szerokość, litera obraca się na nową, tor ocen u góry dochodzi o stopień, następna rolka leci w drugą stronę;\n- finał: pełny pierścień w kolorze celu, promienie, „GRADE A!”, konfetti, wartość statystyki dolicza do nowej.\n\n**Enchanter, wersja 2:** scena maga na fioletowym panelu (stół z kręgiem z dzisiejszej grafiki, broń w poświacie, gwiazdki), karta CURRENT SPELL z ikoną zaklęcia, pigułki SPELL CHANCES, duży ENCHANT, podpisane przyciski ODDS i SPELLS, znaczki zaklęć na kaflach broni, puste gniazda w siatce.\n\n**Okienka enchantera i karty wyniku:**\n- REAL ODDS: 11 zaklęć z ikoną, rzadkością i szansą, obok szanse poziomów I / II / III;\n- SPELLS (księga): 11 wierszy — ikona, nazwa, rzadkość, szansa, działanie na poziomach I / II / III;\n- bęben: taśma kafli zaklęć w kolorach rzadkości z żółtą ramką wygranej i napis „EPIC SPELL!”;\n- karty wyniku: zaklęcie (THUNDER II) i wykuty przedmiot (NEW!, statystyki z żetonami ocen).\n\nUwagi agenta:\n- Karta CURRENT SPELL, pigułki SPELL CHANCES i podpisy ODDS / SPELLS w oknie głównym to mój dodatek — dziś okno ma tylko jedną linijkę o zaklęciu.\n- Bęben i napis trafienia w grze grają na scenie maga w 3D; tu tłem jest rozmyte miasteczko.\n- Film koła to makieta narysowana klatka po klatce, bez pudła. Liczby z pytania 185.\n- W grze nic się nie zmieniło.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-09T00:37:49+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg",
+  "zrzut_6.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "pytanie": "Pytanie 199: koło ocen w wersji 2, enchanter w wersji 2 i jego okienka — tak / popraw?",
+ "gra": "bc"
+}
