@@ -2062,11 +2062,11 @@ Dopisek 8.12 (Paweł na czacie): „ogólnie drzewko gralibyśmy wariant 4 chyba
 **Odpowiedź:** Paweł 8.12.2026 na czacie z agentem: „Zostanę przy 4. wersji, bo mi się po prostu najbardziej podoba” — wersja 4 (białe kafle, kolor po zakupie); zakładka Pets na razie w większym przybliżeniu.
 
 ## 193. Index w stylu Candy Sky: przyjąć makietę?
-- Makieta obu zakładek (ITEMS i PETS): raport `r-20261208-214808-4223`, obrazy `assets/makiety/candy-sky/08_indeks_items.jpg` i `09_indeks_pets.jpg`. W grze nic się nie zmieniło.
+- Makieta obu zakładek (ITEMS i PETS) po poprawkach z 8.12 — cieńsze ramki, pety jako ikony 2D: raport `r-20261208-215243-42c8` (pierwsza wersja: `r-20261208-214808-4223`), obrazy `assets/makiety/candy-sky/08_indeks_items.jpg` i `09_indeks_pets.jpg`. W grze nic się nie zmieniło.
 - Do wyboru: tak / popraw: …
 - Zestawy w dwóch kolumnach (cała kraina na jednym ekranie, kafelek 97 px na 1920): tak / jedna kolumna z przewijaniem.
 - Nieznaleziony pet pokazuje rzadkość i jajko, z którego się wykluwa: tak / samo „???” jak dziś.
 Gra: bc
 
-Szczegóły: opis i uwagi agenta w [[Okno Index i podpowiedź przedmiotu (propozycja)]] (sekcja „Wersja Candy Sky”). Zrobione bez nowej generacji, z części drzewka i ekwipunku. Nieznalezione przedmioty zostają zakryte jak dziś (D-241). Wojownik ma 7 części w zestawie — rozmiar kafelka na telefonie do sprawdzenia przy budowie.
+Szczegóły: opis i uwagi agenta w [[Okno Index i podpowiedź przedmiotu (propozycja)]] (sekcja „Wersja Candy Sky”). Zrobione bez nowej generacji, z części drzewka i ekwipunku. Nieznalezione przedmioty zostają zakryte jak dziś (D-241). Wojownik ma 7 części w zestawie — rozmiar kafelka na telefonie do sprawdzenia przy budowie. Poprawki po uwadze Pawła z 8.12 („Tylko napewno ramki cieńsze jak w ekwipunku i możemy zrobić sobie ikonki 2D do petów bo te 3D słabo wyglądają”): obwódka ramek ok. 5 px, taka sama w obu zakładkach; 15 ikon 2D petów w `assets/processed/PetyIkony2D/` (jeden arkusz, 1,5 kredytu) — do Roblox trafią dopiero po „tak” Pawła.
 **Odpowiedź:**

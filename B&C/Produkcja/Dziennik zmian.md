@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 noc · Claude Code u Pawła (Index Candy Sky: cieńsze ramki, ikony 2D petów)
+- **Uwaga Pawła (czat):** „Tylko napewno ramki cieńsze jak w ekwipunku i możemy zrobić sobie ikonki 2D do petów bo te 3D słabo wyglądają”.
+- **Makieta poprawiona:** obwódka ramek rzadkości ok. 5 px, stała w obu zakładkach; pety jako ikony 2D — 15 sztuk na jednym arkuszu Higgsfield (Nano Banana 2.1, jedna wersja, 1,5 kredytu), wycięte do `assets/processed/PetyIkony2D/`. Do gry i do Roblox nic nie trafiło (wgranie po „tak” Pawła).
+- **Notatki i pliki:** [[Okno Index i podpowiedź przedmiotu (propozycja)]] (poprawki, prompt arkusza), [[Pytania otwarte]] (193), [[Zadania]], raport `r-20261208-215243-42c8`, `assets/makiety/candy-sky/08_indeks_items.jpg`, `09_indeks_pets.jpg`, `README.md`, `assets/manifest.json` (15 wpisów `PetIkona…`, czekają na akceptację).
+
 ## 2026-12-08 noc · Claude Code u Pawła (drzewko: wersja 4; makiety w jednym folderze; makieta okna Index)
 - **Decyzja Pawła (czat), dopisek do D-256:** drzewko w wersji kolorów 4 (białe kafle, kolor po zakupie); zakładka Pets na razie w większym przybliżeniu. Pytanie 192 zamknięte.
 - **Folder makiet (prośba Pawła):** usunięte `assets/makiety/2026-11-30/` (ciemne drzewko, sklep) i robocze wersje z 8.12; aktualne makiety zebrane w `assets/makiety/candy-sky/` ze spisem `README.md` — HUD, ekwipunek, karta, menu kołowe, drzewko, Index.

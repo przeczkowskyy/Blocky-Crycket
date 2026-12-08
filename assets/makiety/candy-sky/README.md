@@ -12,10 +12,12 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `05_drzewko_player.jpg` | Drzewko skilli, zakładka Player: białe kafle, kolor gałęzi po zakupie | D-256 | przyjęte |
 | `06_drzewko_pets.jpg` | Drzewko skilli, zakładka Pets w większym przybliżeniu, stan SOON | D-256 | przyjęte |
 | `07_drzewko_animacja_napelniania.gif` | Animacja napełniania: Diamenty lecą z licznika (nagrana na starszych kolorach kafli) | D-256 | przyjęte |
-| `08_indeks_items.jpg` | Index, zakładka ITEMS: zestawy w dwóch kolumnach, zakładki krain | pytanie 193 | czeka na ocenę |
-| `09_indeks_pets.jpg` | Index, zakładka PETS: 15 petów w trzech jajkach na jednym ekranie | pytanie 193 | czeka na ocenę |
+| `08_indeks_items.jpg` | Index, zakładka ITEMS: zestawy w dwóch kolumnach, zakładki krain, cienkie ramki rzadkości | pytanie 193 | czeka na ocenę |
+| `09_indeks_pets.jpg` | Index, zakładka PETS: 15 petów w trzech jajkach na jednym ekranie, pety jako ikony 2D | pytanie 193 | czeka na ocenę |
 
 Uwagi:
 - Ikony statystyk w `02_ekwipunek.jpg` dorysował generator (księga z krzyżem, miecz przy STR). W grze wchodzi wspólny zestaw `assets/processed/StatIkony` (D-256).
 - Przedmioty w plecaku na `02_ekwipunek.jpg` to dawne rendery użyte jako przykład; w grze są ikony 2D.
+- Ramki rzadkości: w Indexie (`08`, `09`) obwódka ma ok. 5 px, na `02_ekwipunek.jpg` jeszcze ok. 9 px — przy budowie oba okna dostają cienką ramkę z Indexu.
+- Ikony 2D petów z `09_indeks_pets.jpg` leżą osobno w `assets/processed/PetyIkony2D/` (15 plików PNG i `podglad.jpg`); nie są wgrane do Roblox.
 - Starsze makiety (ciemne drzewko i sklep z 30.11.2026, wcześniejsze wersje kolorów drzewka) usunięte 8.12.2026 na prośbę Pawła — są w historii gita i w raportach panelu.

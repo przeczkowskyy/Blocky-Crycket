@@ -9931,7 +9931,172 @@
       "approved_at": "2026-12-06T12:57:30+00:00",
       "approved_sha256": "be13f2a8beeb0a899b6a89870f3e99b88a86c2e8cfe1b629fadda5052d982570",
       "roblox_image": "78527048860185"
+    },
+    "PetIkonaZoledziak": {
+      "created_at": "2026-12-08T20:56:02+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D peta zoledziak (makieta Candy Sky, pytanie 193)",
+      "raw": "assets/raw/PetyIkony2D",
+      "processed": "assets/processed/PetyIkony2D/zoledziak.png",
+      "notes": "Higgsfield job 89b108ee, jeden arkusz 15 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:56:02+00:00"
+    },
+    "PetIkonaMchowySlimak": {
+      "created_at": "2026-12-08T20:56:02+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D peta mchowy_slimak (makieta Candy Sky, pytanie 193)",
+      "raw": "assets/raw/PetyIkony2D",
+      "processed": "assets/processed/PetyIkony2D/mchowy_slimak.png",
+      "notes": "Higgsfield job 89b108ee, jeden arkusz 15 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:56:02+00:00"
+    },
+    "PetIkonaLisciolis": {
+      "created_at": "2026-12-08T20:56:02+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D peta lisciolis (makieta Candy Sky, pytanie 193)",
+      "raw": "assets/raw/PetyIkony2D",
+      "processed": "assets/processed/PetyIkony2D/lisciolis.png",
+      "notes": "Higgsfield job 89b108ee, jeden arkusz 15 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:56:02+00:00"
+    },
+    "PetIkonaSwietlikowka": {
+      "created_at": "2026-12-08T20:56:03+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D peta swietlikowka (makieta Candy Sky, pytanie 193)",
+      "raw": "assets/raw/PetyIkony2D",
+      "processed": "assets/processed/PetyIkony2D/swietlikowka.png",
+      "notes": "Higgsfield job 89b108ee, jeden arkusz 15 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:56:03+00:00"
+    },
+    "PetIkonaJelonekGaju": {
+      "created_at": "2026-12-08T20:56:03+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D peta jelonek_gaju (makieta Candy Sky, pytanie 193)",
+      "raw": "assets/raw/PetyIkony2D",
+      "processed": "assets/processed/PetyIkony2D/jelonek_gaju.png",
+      "notes": "Higgsfield job 89b108ee, jeden arkusz 15 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:56:03+00:00"
+    },
+    "PetIkonaPalkus": {
+      "created_at": "2026-12-08T20:56:03+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D peta palkus (makieta Candy Sky, pytanie 193)",
+      "raw": "assets/raw/PetyIkony2D",
+      "processed": "assets/processed/PetyIkony2D/palkus.png",
+      "notes": "Higgsfield job 89b108ee, jeden arkusz 15 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:56:03+00:00"
+    },
+    "PetIkonaNenufarek": {
+      "created_at": "2026-12-08T20:56:03+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D peta nenufarek (makieta Candy Sky, pytanie 193)",
+      "raw": "assets/raw/PetyIkony2D",
+      "processed": "assets/processed/PetyIkony2D/nenufarek.png",
+      "notes": "Higgsfield job 89b108ee, jeden arkusz 15 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:56:03+00:00"
+    },
+    "PetIkonaWazeczka": {
+      "created_at": "2026-12-08T20:56:03+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D peta wazeczka (makieta Candy Sky, pytanie 193)",
+      "raw": "assets/raw/PetyIkony2D",
+      "processed": "assets/processed/PetyIkony2D/wazeczka.png",
+      "notes": "Higgsfield job 89b108ee, jeden arkusz 15 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:56:03+00:00"
+    },
+    "PetIkonaOgnik": {
+      "created_at": "2026-12-08T20:56:04+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D peta ognik (makieta Candy Sky, pytanie 193)",
+      "raw": "assets/raw/PetyIkony2D",
+      "processed": "assets/processed/PetyIkony2D/ognik.png",
+      "notes": "Higgsfield job 89b108ee, jeden arkusz 15 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:56:04+00:00"
+    },
+    "PetIkonaPerlowaWydra": {
+      "created_at": "2026-12-08T20:56:04+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D peta perlowa_wydra (makieta Candy Sky, pytanie 193)",
+      "raw": "assets/raw/PetyIkony2D",
+      "processed": "assets/processed/PetyIkony2D/perlowa_wydra.png",
+      "notes": "Higgsfield job 89b108ee, jeden arkusz 15 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:56:04+00:00"
+    },
+    "PetIkonaAnanasik": {
+      "created_at": "2026-12-08T20:56:04+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D peta ananasik (makieta Candy Sky, pytanie 193)",
+      "raw": "assets/raw/PetyIkony2D",
+      "processed": "assets/processed/PetyIkony2D/ananasik.png",
+      "notes": "Higgsfield job 89b108ee, jeden arkusz 15 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:56:04+00:00"
+    },
+    "PetIkonaLeniwczyk": {
+      "created_at": "2026-12-08T20:56:04+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D peta leniwczyk (makieta Candy Sky, pytanie 193)",
+      "raw": "assets/raw/PetyIkony2D",
+      "processed": "assets/processed/PetyIkony2D/leniwczyk.png",
+      "notes": "Higgsfield job 89b108ee, jeden arkusz 15 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:56:04+00:00"
+    },
+    "PetIkonaTukanik": {
+      "created_at": "2026-12-08T20:56:04+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D peta tukanik (makieta Candy Sky, pytanie 193)",
+      "raw": "assets/raw/PetyIkony2D",
+      "processed": "assets/processed/PetyIkony2D/tukanik.png",
+      "notes": "Higgsfield job 89b108ee, jeden arkusz 15 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:56:04+00:00"
+    },
+    "PetIkonaPosazek": {
+      "created_at": "2026-12-08T20:56:04+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D peta posazek (makieta Candy Sky, pytanie 193)",
+      "raw": "assets/raw/PetyIkony2D",
+      "processed": "assets/processed/PetyIkony2D/posazek.png",
+      "notes": "Higgsfield job 89b108ee, jeden arkusz 15 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:56:04+00:00"
+    },
+    "PetIkonaJaguarek": {
+      "created_at": "2026-12-08T20:56:05+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D peta jaguarek (makieta Candy Sky, pytanie 193)",
+      "raw": "assets/raw/PetyIkony2D",
+      "processed": "assets/processed/PetyIkony2D/jaguarek.png",
+      "notes": "Higgsfield job 89b108ee, jeden arkusz 15 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:56:05+00:00"
     }
   },
-  "updated_at": "2026-12-06T12:57:30+00:00"
+  "updated_at": "2026-12-08T20:56:05+00:00"
 }

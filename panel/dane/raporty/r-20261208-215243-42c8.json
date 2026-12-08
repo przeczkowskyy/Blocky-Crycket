@@ -1,0 +1,16 @@
+{
+ "id": "r-20261208-215243-42c8",
+ "tytul": "Index Candy Sky: cieńsze ramki i ikony 2D petów",
+ "opis_md": "Poprawki indeksu po uwagach Pawła z 8.12: cieńsze ramki i ikony 2D petów. Dalej tylko makieta — w grze nic się nie zmieniło.\n\n**Obraz 1 — zakładka PETS z ikonami 2D**\n- 15 petów narysowanych w naszym stylu zamiast renderów 3D (jeden arkusz Higgsfield, Nano Banana 2.1, jedna wersja, 1,5 kredytu).\n- Pety narysowane z opisu modeli Karola: te same postacie i dodatki (żołądź z mieczykiem, ślimak z goglami i flagą, lis z liśćmi zamiast uszu, sowa w kapeluszu z latarenką…), ale drobne szczegóły różnią się od modeli 3D.\n\n**Obraz 2 — zakładka ITEMS, zbliżenie**\n- Ramki rzadkości cieńsze: kolorowa obwódka ma ok. 5 px zamiast 8–11 i jest taka sama w obu zakładkach, bez względu na wielkość kafelka.\n\n**Obraz 3 — arkusz 15 ikon petów** (pliki: `assets/processed/PetyIkony2D/`, nie wgrane do Roblox).\n\nUwagi agenta:\n- Na makiecie ekwipunku ramki są jeszcze grubsze (ok. 9 px). Przy budowie oba okna dostaną tę samą cienką ramkę — jeden zestaw części.\n- Ikony 2D petów zastąpiłyby podobizny 3D w Indexie; pety w świecie zostają modelami 3D. Wgranie do Roblox dopiero po „tak” Pawła.\n\nOdpowiedź: pytanie 193.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-08T21:52:43+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "pytanie": "193",
+ "gra": "bc"
+}
