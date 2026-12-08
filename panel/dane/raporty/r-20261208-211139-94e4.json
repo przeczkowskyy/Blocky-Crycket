@@ -1,0 +1,17 @@
+{
+ "id": "r-20261208-211139-94e4",
+ "tytul": "Drzewko skilli w stylu Candy Sky: makieta",
+ "opis_md": "Makieta okna drzewka umiejętności (zakładka Player, Wojownik) w stylu Candy Sky — tym samym co makieta ekwipunku. **To tylko obraz — w grze nic się nie zmieniło.**\n\n- **Obraz 1:** całe okno. Ta sama ramka co ekwipunek, żółty baner SKILL TREE, zakładki PLAYER / PETS, licznik Diamentów, jasny plaster w tle.\n- **Obraz 2:** to samo z dymkiem węzła (nazwa, poziom, działanie, cena, HOLD TO UPGRADE).\n- **Obraz 3:** zbliżenie heksów.\n- **Obraz 4:** dzisiejsze okno (góra) i Candy Sky (dół).\n\n**Stany heksa:** złoty — środek (HERO); niebieski z MAX — kupiony w całości; blady z niebieską „cieczą” i licznikiem 3/5 — kupiony częściowo; blady z ceną — do kupienia; szary z „?” — zakryty.\n\n**Uwagi agenta:**\n\n- Ikony węzłów zostały dzisiejsze — pasują do stylu, nowych nie trzeba.\n- Nazwy statystyk na heksach skróciłem (STR I, CON I, INT I, DEX I), bo pełne nie mieszczą się czytelnie w heksie. To propozycja.\n- Zniknęła jaskinia z kryształami — okno jest spójne z resztą UI, ale mniej „magiczne”. Można dodać kilka kryształów w rogach.\n- Na arkuszu są jeszcze dwa zapasowe heksy: zielony i fioletowy (np. „stać cię” albo umiejętności klasy).\n- Jasne heksy na jasnym tle trzeba sprawdzić na telefonie.\n\n**Jak powstała:** jedna generacja w Higgsfield (okno, sześć heksów i dwie pigułki zakładek bez napisów; 1,5 kredytu), reszta nałożona programem: układ węzłów z danych gry, ikony z gry, napisy, ciecz poziomu, dymek z części karty podpowiedzi.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-08T21:11:39+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg"
+ ],
+ "pytanie": "Przyjąć makietę drzewka skilli w Candy Sky? (tak / popraw: …) I czy skracać nazwy statystyk na heksach (STR I)?",
+ "gra": "bc"
+}

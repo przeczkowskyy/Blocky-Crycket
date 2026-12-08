@@ -2003,7 +2003,7 @@ Szczegóły: opis i prompt w [[HUD]] (sekcja „Propozycja 2026-12-07”). Po �
 - Mikstura po kupieniu: A — działa od razu, bez przechowywania; B — trafia do torby i gracz sam ją wypija.
 - Przedmiot bez zaklęcia: karta krótsza czy pusty blok zaklęcia?
 - Ulepszanie zaklęć tylko u maga w świecie (bez ENCHANT w menu kołowym): tak / nie.
-Rozstrzyga w części: D-254, D-255
+Rozstrzyga: D-254, D-255
 Gra: bc
 
 Wybory Pawła 8.12 (na czacie): 1 — opcja 1 kroje; 2 — strzałki i kropki; 3 — 6 × 3; 4 — bez zakładek, lista umiejętności z przycisku SKILLS; 5 — nazwa i mniejsza liczba; 7 — mikstury obok liczników Rybek i Diamentów (na razie); 8 — bez wymogu poziomu; 9–10 — dłuższa karta z zaklęciem, opis w dwóch liniach; 11 — SELL i CANCEL, pierścień mniejszy; 13 — na razie cztery cyfry; 12 bez odpowiedzi („nie widzę” — nie miał planszy); 14 — na razie bez decyzji. Agent zdanie (D-114): mikstura działa od razu (prościej dla dziecka); przedmiot bez zaklęcia — karta krótsza; zaklęcia tylko u maga — tak.
@@ -2026,7 +2026,7 @@ Szczegóły: lista dylematów (polecenie Pawła 8.12: „bierz mi te dylematy i 
 14. **Ikony przedmiotów** (pytanie 191): A — przerysować wszystkie, B — tylko rendery 3D, C — zostawić — *agent: B, od jednej próbnej ikony* · obraz 6
 
 Wcześniejsze punkty tego pytania (7.12): Makieta okna po poprawkach Pawła: raport `r-20261207-223134-1f1b`. W grze nic się nie zmieniło. Strony plecaka: A — strzałki i kropki stron, czy B — pasek przewijania? Mikstury znikają z ekwipunku (słowa Pawła) — aktywne mają być widoczne na głównym ekranie; potwierdzić i wskazać miejsce. Karta podpowiedzi przedmiotu i menu kołowe z samą sprzedażą (bez ENCHANT): raport `r-20261207-230349-f49a` — przyjąć rozmiar liter i układ? Paweł na czacie 7.12 wybrał kartę w wersji B (bez rubryk, zaklęcie z opisem pod statystykami). Duże liczby na karcie: skrót K z wyraźną kropką (obrazy 11–13) — przyjąć? Paweł 7.12: bez rubryki wymaganego poziomu, obrażenia broni jako przedział (obrazy 14–15); do potwierdzenia, czy wymóg poziomu zostaje i gdzie go pokazać, gdy poziom jest za niski. Do wyboru: tak z A / tak z B / popraw: ….
-**Odpowiedź:**
+**Odpowiedź:** Paweł 8.12.2026 na czacie z agentem: mikstura aktywuje się od razu po kupieniu; menu kołowe tylko SELL i CANCEL, bez ENCHANT (zaklęcia u maga); karta z zaklęciem pod kreską, w kolorze zaklęcia, jest w porządku. O karcie przedmiotu bez zaklęcia nie mówił — agent przyjmie przy budowie krótszą kartę.
 
 ## 190. Skróty liczb (D-252): od jakiej wartości i z jaką dokładnością?
 - Zasada przyjęta: duże liczby dostają literę K, M i dalej (D-252, Paweł 7.12). Zostały szczegóły.
@@ -2047,4 +2047,14 @@ Gra: bc
 
 Szczegóły: zdanie agenta (D-114) — B na start, bo rendery odstają najbardziej, a ikony 2D wystarczy lekko poprawić przy okazji. Przerysowana ikona musi zachować sylwetkę i barwy, bo modele 3D powstają z ikon. Nowe ikony wgrywamy do Roblox dopiero po „tak”.
 Dopisek 8.12: Paweł na razie nie decyduje — „to są te stare itemy, których chyba już w ogóle w grze nie ma; jeśli są, to najwyżej się zrobi kiedyś do nich ikonki”. Sprawdzone przez agenta: te przedmioty są w grze — siedzą w `src/shared/IndeksPrzedmioty.luau` (Index, sklep, ekwipunek; część ma `sprzedawany = true`), a ikony z `IkonyPrzedmiotow` biorą sklep, ekwipunek i karta podpowiedzi.
+**Sprostowanie agenta (8.12, wieczór): powyższe „są w grze” było błędne — rację miał Paweł.** Te ok. 80 przedmiotów z renderami 3D to dawny katalog, zdjęty z gry 5.12 (D-182, wpis Karola w [[Dziennik zmian]] z 5.12: „stare przedmioty zdjęte z gry”). Zostały tylko w plikach generowanych (`IndeksPrzedmioty.luau`, tabela zamienników kuźni) i w starych zapisach graczy, dopóki nie wejdzie zamiana dawnych egzemplarzy (pytanie 184). Obecne przedmioty mają już ikony 2D z arkuszy Pawła. Paweł po moim błędnym dopisku polecił zrobić do nich ikony 2D w Higgsfield („skoro te itemy rzeczywiście są”) — **nie wygenerowałem ich**, bo przesłanka była fałszywa, a kosztowałoby to ok. 6 kredytów na przedmioty, których gracz już nie dostanie. Zdanie agenta (D-114): C — zostawić; rendery znikną z ekwipunku razem z wdrożeniem zamiany z pytania 184. Na makietach ekwipunku użyłem starych renderów jako przykładów — w kolejnych makietach biorę obecne ikony 2D.
+**Odpowiedź:**
+
+## 192. Drzewko skilli w stylu Candy Sky: przyjąć makietę?
+- Makieta okna drzewka (zakładka Player) w stylu ekwipunku: raport `r-20261208-211139-94e4`. W grze nic się nie zmieniło.
+- Do wyboru: tak / popraw: …
+- Nazwy statystyk na heksach skrótami (STR I, CON I, INT I, DEX I): tak / pełne.
+Gra: bc
+
+Szczegóły: opis, uwagi agenta i prompt w [[Okno drzewka umiejętności]] (sekcja „Wersja Candy Sky”). Do rozważenia: kilka kryształów w rogach zamiast dawnej jaskini; użycie zapasowych heksów (zielony, fioletowy).
 **Odpowiedź:**

@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 wieczór · Claude Code u Pawła (drzewko skilli w Candy Sky — makieta; domknięcie ekwipunku; sprostowanie o ikonach)
+- **Decyzje Pawła (na czacie), dopisek do D-255:** mikstura aktywuje się od razu po kupieniu; menu kołowe tylko SELL i CANCEL, bez ENCHANT; karta z zaklęciem pod kreską w kolorze zaklęcia zostaje. Pytanie 189 zamknięte.
+- **Sprostowanie agenta:** napisałem Pawłowi, że przedmioty z renderami 3D są w grze — to był błąd. Zdjęto je 5.12 (D-182); zostały tylko w plikach generowanych i starych zapisach. Poleconej na tej podstawie serii ok. 80 ikon nie wygenerowałem (pytanie 191).
+- **Makieta drzewka skilli w Candy Sky** (polecenie Pawła): jedna generacja Higgsfield (1,5 kredytu), reszta programem; raport `r-20261208-211139-94e4`, pytanie 192. Do gry nic nie trafiło.
+- **Notatki i pliki:** [[Rejestr decyzji]] (D-255), [[Pytania otwarte]] (189, 191, 192), [[Okno drzewka umiejętności]] (sekcja „Wersja Candy Sky” z promptem), [[Zadania]], `panel/dane/raporty/r-20261208-211139-94e4*`.
+
 ## 2026-12-08 · Claude Code u Pawła (decyzje Pawła: kroje pisma i okno ekwipunku)
 - **Decyzje Pawła (na czacie, odpowiedź na planszę dylematów):** D-254 — Luckiest Guy + Fredoka; D-255 — strzałki i kropki, siatka 6 × 3, bez zakładek nad statystykami (umiejętności z przycisku SKILLS), kafelki z nazwą i mniejszą liczbą, mikstury obok liczników (na razie), bez wymaganego poziomu, dłuższa karta z zaklęciem (opis w dwóch liniach), menu SELL i CANCEL mniejsze, skróty do czterech cyfr (na razie). Oba ✅, zdecydował: Paweł 2026-12-08. Na razie nic nie budujemy („nie składaj jeszcze niczego”).
 - **Pytania:** 186 zamknięte (D-254); 189 zawężone do trzech spraw (mikstura po kupieniu, karta bez zaklęcia, ulepszanie zaklęć tylko u maga); 190 — dokładność rozstrzygnięta na razie, zostają próg i ceny; 191 — Paweł na razie nie decyduje, dopisek agenta, że stare przedmioty są w grze.
