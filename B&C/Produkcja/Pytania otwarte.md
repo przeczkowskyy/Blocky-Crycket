@@ -2058,4 +2058,5 @@ Gra: bc
 Rozstrzyga w części: D-256 (animacja napełniania, skróty statystyk, ikony)
 
 Szczegóły: wcześniejsze raporty `r-20261208-211139-94e4` i `r-20261208-212146-b1f2`; opis i prompt w [[Okno drzewka umiejętności]] (sekcja „Wersja Candy Sky”). Wersja 3 ma najmocniejszy kontrast, ale odstaje od jasnego ekwipunku. Wersja 4 wymaga przerysowania dwóch ikon (Dive Strike, Agility — jedna generacja, 1,5 kredytu). Do rozważenia przy każdej: kilka kryształów w rogach zamiast dawnej jaskini.
+Dopisek 8.12 (Paweł na czacie): „ogólnie drzewko gralibyśmy wariant 4 chyba. Tak myślę” — wstępny wybór wersji 4, bez potwierdzenia; poprosił o podgląd zakładki Pets. Podgląd Pets w wersji 4: raport `r-20261208-213815-aa4f`. Pytanie zostaje otwarte do potwierdzenia po obejrzeniu obu zakładek. Zdanie agenta (D-114): polecałem 2, ale 4 też się broni (najczystsza, kolor nagradza zakup); koszt różnicy to przerysowanie dwóch ikon — Dive Strike i Agility — jedną generacją (1,5 kredytu).
 **Odpowiedź:**

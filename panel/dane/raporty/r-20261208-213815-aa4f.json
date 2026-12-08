@@ -1,0 +1,16 @@
+{
+ "id": "r-20261208-213815-aa4f",
+ "tytul": "Drzewko Candy Sky: zakładka Pets w wersji 4",
+ "opis_md": "Podgląd zakładki Pets, o który prosił Paweł 8.12, w wersji kolorów 4 (białe kafle, kolor dopiero po zakupie) — tę wersję Paweł wstępnie wybrał („chyba, tak myślę”). Dalej tylko makieta, w grze nic się nie zmieniło. Zero kredytów.\n\n**Obraz 1 i 2 — zakładka Pets (całe okno i zbliżenie)**\n- Węzły i układ jak w grze: jajka po prawej (fiolet), pojemność po lewej (niebieski), dochód na dole (zielony), w środku złoty heks PETS.\n- Nowy stan SOON: szary kafel, przygaszona ikona, napis SOON zamiast ceny.\n- Aktywna zakładka PETS jest żółta, PLAYER niebieska.\n\n**Obraz 3 — zakładka Player w tej samej wersji, dla porównania.**\n\nUwagi agenta:\n- Sześć z jedenastu węzłów Pets ma dziś znacznik SOON, więc zakładka wygląda na w połowie zamkniętą. To stan danych gry, nie makiety.\n- Drzewko Pets jest małe (12 heksów) i zostawia dużo pustego pola — przy budowie można otwierać tę zakładkę w większym przybliżeniu.\n- Przy wersji 4 dwie ikony zakładki Player (Dive Strike, Agility) trzeba przerysować — jedna generacja, 1,5 kredytu.\n\nOdpowiedź: pytanie 192.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-08T21:38:15+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "pytanie": "192",
+ "gra": "bc"
+}

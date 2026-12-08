@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 noc · Claude Code u Pawła (drzewko Candy Sky: podgląd zakładki Pets, wstępny wybór wersji 4)
+- **Paweł (czat):** „drzewko gralibyśmy wariant 4 chyba” — wstępny wybór, zapisany pod pytaniem 192 (zostaje otwarte); prośba o podgląd zakładki Pets.
+- **Makieta zakładki Pets w wersji 4** (programem, zero kredytów): układ z danych gry, nowy stan SOON. Do gry nic nie trafiło.
+- **Notatki i pliki:** [[Pytania otwarte]] (192), [[Okno drzewka umiejętności]], [[Zadania]], raport `r-20261208-213815-aa4f`, `assets/makiety/2026-12-08/drzewko_wersja4_pets.jpg`.
+
 ## 2026-12-08 noc · Claude Code u Pawła (D-256: animacja drzewka przyjęta; cztery wersje kolorów)
 - **Decyzja Pawła (czat) → D-256:** animacja napełniania z Diamentami z licznika przyjęta razem z ustaleniami (stała liczba Diamentów, lot pół sekundy, cofnięcie po puszczeniu palca); nazwy statystyk na heksach skrótami; ikony statystyk jak w ekwipunku; pozostałe ikony przerobić tylko niezbędne.
 - **Cztery wersje kolorów drzewka** (prośba Pawła) i ikony przerobione programem: kot w heksie HERO, obrys na trzech jasnych ikonach. Zero kredytów. Do gry nic nie trafiło.
