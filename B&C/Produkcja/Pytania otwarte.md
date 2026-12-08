@@ -2095,10 +2095,10 @@ Szczegóły: opis i uwagi agenta w [[Okno petów (propozycja)]] (sekcja „Wersj
 **Odpowiedź:** Paweł 8.12.2026 na czacie z agentem: „ten pety są mega git zrobione” — makieta przyjęta. O liczbie limitu i o tym, za co dokupuje się miejsca, nie mówił — to zostaje do odpowiedzi.
 
 ## 196. Sklep Robux i teleport w Candy Sky: przyjąć makiety?
-- Makiety: raport `r-20261208-223932-fcfe`, obrazy `assets/makiety/candy-sky/11_okno_sklepu.jpg` i `12_okno_teleportu.jpg`. W grze nic się nie zmieniło.
-- Sklep — trzy sekcje na jednym ekranie zamiast okna-płaszcza handlarza z przewijaną listą: tak / popraw: …
-- Teleport — lista plakietek krain zamiast mapy miasteczka z pinami: tak / popraw: …
+- Makiety po poprawkach z 8.12: raport `r-20261208-224528-02e6` (pierwsza wersja: `r-20261208-223932-fcfe`), obrazy `assets/makiety/candy-sky/11_okno_sklepu.jpg` i `12_teleport_etykiety.jpg`. W grze nic się nie zmieniło.
+- Sklep — trzy sekcje na jednym ekranie, handlarz zagląda zza górnej krawędzi okna: tak / popraw: …
+- Teleport — zostaje teleport przez chmury; nowe tylko etykiety krain i guziki w stylu Candy Sky: tak / popraw: …
 Gra: bc
 
-Szczegóły: opisy i uwagi agenta w [[Okno sklepu Robux (propozycja)]] i [[Mapa teleportacji]] (sekcje „Wersja Candy Sky”). Produkty i ceny w sklepie to dalej atrapy (D-036, D-086); poziomy krain i warunek odblokowania na plakietkach są przykładowe.
+Szczegóły: opisy i uwagi agenta w [[Okno sklepu Robux (propozycja)]] i [[Mapa teleportacji]] (sekcje „Wersja Candy Sky”). Produkty i ceny w sklepie to dalej atrapy (D-036, D-086); poziomy krain i warunek odblokowania na plakietkach są przykładowe. Dopisek 8.12 (Paweł na czacie): teleport już mamy — gracz wybiera krainę z makiet — „chodziło mi, że tam na przykład jakieś etykiety albo guziki… a nie robić całe menu teleportu nowe”; w sklepie „tego handlarza charakterystycznego upchnąć”. Osobne okno teleportu wycofane. Teleport to pakiet Karola (`swiat/teleport_chmury`) — wdrożenie etykiet do uzgodnienia z nim.
 **Odpowiedź:**

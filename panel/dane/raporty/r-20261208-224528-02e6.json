@@ -1,0 +1,15 @@
+{
+ "id": "r-20261208-224528-02e6",
+ "tytul": "Sklep z handlarzem; etykiety do teleportu przez chmury",
+ "opis_md": "Poprawki po uwagach Pawła z 8.12. Tylko obrazy — w grze nic się nie zmieniło.\n\n**Obraz 1 — sklep z handlarzem**\n- Zakapturzony handlarz ze świecącymi oczami zagląda zza górnej krawędzi okna, nad swoim tekstem „PSSST... WANNA BUY?”. Postać wycięta z grafiki okna z 30.11 — bez nowej generacji.\n\n**Obraz 2 — etykiety do istniejącego teleportu**\n- Zostaje teleport przez chmury z makietami krain. Nowe są tylko napisy i guziki w stylu Candy Sky, nałożone na zrzut z gry.\n- Pod każdą krainą kolorowa plakietka z nazwą; zamknięta jest szara i ma pod spodem kłódkę z poziomem (LV 11); kraina gracza ma znaczek YOU ARE HERE.\n- U góry tytuł TELEPORT i podpowiedź, na dole czerwony guzik BACK, przy zamkniętej krainie dymek „REACH LEVEL 31 FIRST”.\n\nWcześniejsza makieta osobnego okna teleportu jest wycofana. Poziomy na plakietkach są przykładowe. Teleport to pliki Karola (`swiat/teleport_chmury`) — wdrożenie etykiet do uzgodnienia z nim.\n\nOdpowiedź: pytanie 196.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-08T22:45:28+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "196",
+ "gra": "bc"
+}

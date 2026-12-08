@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 noc · Claude Code u Pawła (sklep: handlarz zagląda zza okna; teleport: tylko etykiety na istniejącym)
+- **Uwagi Pawła (czat):** teleport już mamy (wybór krainy z makiet) — chodziło o etykiety i guziki, nie o nowe menu; w sklepie zmieścić charakterystycznego handlarza.
+- **Sklep:** głowa handlarza z grafiki z 30.11 zagląda zza górnej krawędzi okna (bez generacji). **Teleport:** osobne okno wycofane; makieta etykiet krain, znaczków i guzika BACK na zrzucie teleportu przez chmury. Do gry nic nie trafiło; pakiet teleportu jest Karola.
+- **Notatki i pliki:** [[Pytania otwarte]] (196), [[Okno sklepu Robux (propozycja)]], [[Mapa teleportacji]], [[Zadania]], raport `r-20261208-224528-02e6`, `assets/makiety/candy-sky/11_okno_sklepu.jpg`, `12_teleport_etykiety.jpg` (usunięty `12_okno_teleportu.jpg`), `README.md`.
+
 ## 2026-12-08 noc · Claude Code u Pawła (D-259: okno petów przyjęte; makiety sklepu Robux i teleportu)
 - **Paweł (czat):** „ten pety są mega git zrobione” → D-259 (makieta okna petów przyjęta; limit petów i waluta „+” zostają w pytaniu 195). Polecenie: sklep za Robuxy pod nowy styl i nieduże UI teleportu z plakietkami krain.
 - **Makieta sklepu Robux w Candy Sky:** trzy sekcje na jednym ekranie, karty z ceną, naklejki; bez nowej generacji (ikony z 30.11).
