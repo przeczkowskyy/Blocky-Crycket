@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-08T19:48:21+01:00",
+ "aktualizacja": "2026-12-08T19:50:09+01:00",
  "prace": [
   {
    "id": "klaty-las",
@@ -22,6 +22,20 @@
     "model:las_mag3",
     "model:las_mag4",
     "swiat/postacie/klaty_nowe_las.py"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "klaty-las-gra",
+   "tytul": "Klaty Lasu do gry (13)",
+   "stan": "w_toku",
+   "start": "2026-12-08T19:50:09+01:00",
+   "koniec_szacowany": "2026-12-08T21:05:09+01:00",
+   "aktualizacja": "2026-12-08T19:50:09+01:00",
+   "obszary": [
+    "studio:ZbrojeKota",
+    "swiat/postacie/zbroje_gladkie_zasoby.json"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
