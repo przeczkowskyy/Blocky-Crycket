@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-08T19:32:49+01:00",
+ "aktualizacja": "2026-12-08T19:35:15+01:00",
  "prace": [
   {
    "id": "kaptury-bez-maski",
@@ -53,10 +53,10 @@
    "id": "klaty-las-wojownik",
    "tytul": "Klaty zbroi: Wojownik Lasu (5)",
    "stan": "w_toku",
-   "etap": "klaty 1-4 gotowe, kontrola klaty 5 w toku, zbiorcza zrobiona",
+   "etap": "klata 5 z 5: ostatnia kontrola, potem plansze",
    "start": "2026-12-08T17:58:24+01:00",
-   "koniec_szacowany": "2026-12-08T19:30:00+01:00",
-   "aktualizacja": "2026-12-08T19:07:26+01:00",
+   "koniec_szacowany": "2026-12-08T19:55:00+01:00",
+   "aktualizacja": "2026-12-08T19:35:15+01:00",
    "obszary": [
     "model:las_woj1",
     "model:las_woj2",
