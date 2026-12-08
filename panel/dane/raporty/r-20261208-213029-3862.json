@@ -1,0 +1,19 @@
+{
+ "id": "r-20261208-213029-3862",
+ "tytul": "Drzewko Candy Sky: cztery wersje kolorów i przerobione ikony",
+ "opis_md": "Cztery wersje kolorów drzewka, o które prosił Paweł 8.12. Dalej tylko makieta — w grze nic się nie zmieniło. Wszystko złożone programem z tego samego arkusza (zero kredytów).\n\n**Obraz 1 — plansza czterech wersji (zbliżenia)**\n1. Umiejętności na fioletowych heksach, reszta jak było.\n2. Trzy kolory gałęzi: statystyki niebieskie, dochód zielony, umiejętności fioletowe.\n3. Jak 2, ale ciemne wnętrze okna.\n4. Białe kafle, kolor gałęzi pojawia się dopiero z zakupem (ciecz i MAX).\n\n**Obrazy 2–5 — każda wersja w całym oknie.**\n\n**Obraz 6 — ikony przerobione „tylko niezbędne” (przed i po)**\n- HERO: kot gracza zamiast rycerza-człowieka (portret rasy, który już mamy).\n- Power Slash, Mana Flow, Ice Bolt: domknięty czarny obrys, mocniejszy kolor.\n- Dive Strike i Agility: bez zmian — na fioletowym kaflu widać je dobrze.\n- STR i ARMOR: ikony ze wspólnego zestawu statystyk (ramię, tarcza) — były już w poprzednim raporcie.\n\nZdanie agenta: wersja 2. Gracz od razu widzi trzy gałęzie, jasne ikony umiejętności czytają się na fiolecie bez nowej generacji, a okno zostaje jasne jak ekwipunek. Wersja 3 ma najmocniejszy kontrast, ale odstaje od jasnego ekwipunku. Wersja 4 jest najczystsza, ale wymaga przerysowania dwóch ikon (Dive Strike, Agility).\n\nOdpowiedź: pytanie 192 — numer wersji.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-08T21:30:29+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg",
+  "zrzut_6.jpg"
+ ],
+ "pytanie": "192",
+ "gra": "bc"
+}

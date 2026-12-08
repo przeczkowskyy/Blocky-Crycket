@@ -2050,12 +2050,12 @@ Dopisek 8.12: Paweł na razie nie decyduje — „to są te stare itemy, któryc
 **Sprostowanie agenta (8.12, wieczór): powyższe „są w grze” było błędne — rację miał Paweł.** Te ok. 80 przedmiotów z renderami 3D to dawny katalog, zdjęty z gry 5.12 (D-182, wpis Karola w [[Dziennik zmian]] z 5.12: „stare przedmioty zdjęte z gry”). Zostały tylko w plikach generowanych (`IndeksPrzedmioty.luau`, tabela zamienników kuźni) i w starych zapisach graczy, dopóki nie wejdzie zamiana dawnych egzemplarzy (pytanie 184). Obecne przedmioty mają już ikony 2D z arkuszy Pawła. Paweł po moim błędnym dopisku polecił zrobić do nich ikony 2D w Higgsfield („skoro te itemy rzeczywiście są”) — **nie wygenerowałem ich**, bo przesłanka była fałszywa, a kosztowałoby to ok. 6 kredytów na przedmioty, których gracz już nie dostanie. Zdanie agenta (D-114): C — zostawić; rendery znikną z ekwipunku razem z wdrożeniem zamiany z pytania 184. Na makietach ekwipunku użyłem starych renderów jako przykładów — w kolejnych makietach biorę obecne ikony 2D.
 **Odpowiedź:**
 
-## 192. Drzewko skilli w stylu Candy Sky: przyjąć makietę?
-- Makieta okna drzewka (zakładka Player) w stylu ekwipunku: raporty `r-20261208-211139-94e4` i `r-20261208-212146-b1f2` (po poprawkach: ceny w heksach, ikony równo, ikony statystyk jak w ekwipunku). W grze nic się nie zmieniło.
-- Do wyboru: tak / popraw: …
-- Nazwy statystyk na heksach skrótami (STR I, CON I, INT I, DEX I): tak / pełne.
-- Nowa animacja napełniania (Diamenty lecą z licznika, liczba spada po trochu): tak / popraw: …
+## 192. Drzewko skilli Candy Sky: która wersja kolorów?
+- Cztery wersje na planszy (raport `r-20261208-213029-3862`): 1 — umiejętności fioletowe, reszta niebieska; 2 — trzy kolory gałęzi (statystyki niebieskie, dochód zielony, umiejętności fioletowe); 3 — jak 2, ale ciemne wnętrze; 4 — białe kafle, kolor dopiero po zakupie.
+- Do wyboru: 1 / 2 / 3 / 4 / inna: …
+- Zdanie agenta: 2 — od razu widać trzy gałęzie, jasne ikony umiejętności czytają się bez nowej generacji, okno zostaje jasne jak ekwipunek.
 Gra: bc
+Rozstrzyga w części: D-256 (animacja napełniania, skróty statystyk, ikony)
 
-Szczegóły: opis, uwagi agenta i prompt w [[Okno drzewka umiejętności]] (sekcja „Wersja Candy Sky”). Do rozważenia: kilka kryształów w rogach zamiast dawnej jaskini; użycie zapasowych heksów (zielony, fioletowy). Animacja: opis w tej samej sekcji, podgląd `assets/makiety/2026-12-08/drzewko_animacja_napelniania.gif`. Do rozważenia też: heksy umiejętności na fioletowym kaflu (pięć jasnych ikon słabo widać na jasnym) i ikona HERO z kotem zamiast rycerza.
+Szczegóły: wcześniejsze raporty `r-20261208-211139-94e4` i `r-20261208-212146-b1f2`; opis i prompt w [[Okno drzewka umiejętności]] (sekcja „Wersja Candy Sky”). Wersja 3 ma najmocniejszy kontrast, ale odstaje od jasnego ekwipunku. Wersja 4 wymaga przerysowania dwóch ikon (Dive Strike, Agility — jedna generacja, 1,5 kredytu). Do rozważenia przy każdej: kilka kryształów w rogach zamiast dawnej jaskini.
 **Odpowiedź:**
