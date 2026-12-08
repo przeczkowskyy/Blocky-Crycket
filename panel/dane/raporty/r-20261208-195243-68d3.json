@@ -1,0 +1,19 @@
+{
+ "id": "r-20261208-195243-68d3",
+ "tytul": "Klaty od nowa: 5 klat Wojownika Lasu — w grze",
+ "opis_md": "Seria klat nową metodą (D-251), Wojownik Lasu: Napierśnik z Tary, Kolczuga z Kapsli, Napierśnik z Patelni, Przeszywanica Babci, Kirys Giermka.\n\n- **Ocena:** cztery wierne ikonom; patelnie po przeglądzie przyciemnione do żeliwa (wcześniej z przodu wyglądały jak puste obręcze). Kirys Giermka ma plisowany naramiennik zamiast pełnego rękawa (rękaw wchodził w rękawicę w ataku).\n- **Kontrola:** 7 ras — spoczynek czysto, chód i atak bez nowych przenikań ciała; 4100–4800 trójkątów.\n- **W grze:** nowe modele klat w ReplicatedStorage/ZbrojeKota. Próba Play razem z klatami Zwiadowcy i Maga Lasu.\n\nPlansza: ikona | stary kot | nowy kot przód | nowy kot w ataku | nowa klata.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-08T19:52:43+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/ZbrojeKota",
+   "etykieta": "Zbroje kota"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
