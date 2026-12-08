@@ -39,7 +39,9 @@ JAK DODAĆ NOWĄ KLATĘ (seria; jedna klata ≈ 25–40 min, Blender ok. 10 s, p
  1. Ikona: `ikona` (pole w arkuszu) z zestawu Pawła; rozpisz krój — co jest dekoltem, rozcięciem, kołnierzem, pachą,
     dołem; jakie warstwy (koszula pod spodem, kamizelka/szata, mantolet, paski); jaki detal 3D (guziki, klamry, korki,
     emblemat) i gdzie (plamy koloru); 2–3 tony na materiał z palety zestawu (+ słownik dopisanych tonów, PF_KLATA).
- 2. Funkcja `<zestaw>_klata()` na wzór flisak_klata() (kamizelka blisko ciała) albo kaplan_klata() (szata z poły pod
+ 2. Seria: kod w osobnym module `swiat/postacie/klaty_nowe_<seria>.py` (wczytuje go `_dolacz_serie`;
+    `from swiat.postacie import klaty_nowe as KN`, wpis `KN.KLATY[...]`), nie w tym pliku.
+    Funkcja `<zestaw>_klata()` na wzór flisak_klata() (kamizelka blisko ciała) albo kaplan_klata() (szata z poły pod
     pasem, rękawami i naramiennikiem) i wpis `KLATY["<zestaw>"] = …`. Kolejność części: (a) bryła pod spodem
     (loft z T.przekroj − 0,012, płaskie dno ≥ 0,96, kopula ≤ 0,02) — zasłania schowany tułów w dekolcie i pachach;
     (b) płaty `plat` (lewa połowa przodu + `lustro_siatki`, plecy osobno, pacha wycięta `elipsa_sy`);
@@ -372,7 +374,19 @@ def plaskorzezba(siatka, T, s, y, h, r, ton, grub=0.025, segm=16, **kw):
 KLATY = {}            # id zestawu -> funkcja() -> przedmiot „klata” (ten sam interfejs co u Pawła)
 
 
+def _dolacz_serie():
+    """Moduły serii `klaty_nowe_<seria>.py` (8.12.2026: osobny plik na agenta/krainę, bez edycji tego modułu) robią
+    `from swiat.postacie import klaty_nowe as KN` i wpisują `KN.KLATY["<zestaw>"] = <zestaw>_klata`."""
+    import importlib
+    if __name__ == "__main__":           # uruchomiony jako skrypt: moduły serii mają dostać TEN SAM słownik KLATY
+        sys.modules.setdefault("swiat.postacie.klaty_nowe", sys.modules[__name__])
+    for n in sorted(os.listdir(TU)):
+        if n.startswith("klaty_nowe_") and n.endswith(".py") and n != "klaty_nowe_blender.py":
+            importlib.import_module("swiat.postacie." + n[:-3])
+
+
 def _zarejestruj():
+    _dolacz_serie()
     ZG._dolacz()
     for zid, fn in KLATY.items():
         if zid in ZG.ZESTAWY and not getattr(ZG.ZESTAWY[zid], "_klata_nowa", False):
