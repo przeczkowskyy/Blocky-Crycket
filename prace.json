@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-08T23:47:16+01:00",
+ "aktualizacja": "2026-12-09T00:14:29+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -24,9 +24,10 @@
    "id": "makieta-miasteczka-jasna",
    "tytul": "Makieta miasteczka w stylu jasnej sali (podglad)",
    "stan": "w_toku",
+   "etap": "kadry podgladu",
    "start": "2026-12-08T23:47:16+01:00",
-   "koniec_szacowany": "2026-12-09T01:17:16+01:00",
-   "aktualizacja": "2026-12-08T23:47:16+01:00",
+   "koniec_szacowany": "2026-12-09T01:14:29+01:00",
+   "aktualizacja": "2026-12-09T00:14:29+01:00",
    "obszary": [
     "studio:MiasteczkoJasnePodglad",
     "swiat/miasteczko_jasne/**"
