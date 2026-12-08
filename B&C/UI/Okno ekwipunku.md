@@ -112,5 +112,8 @@ Prompt arkusza części:
 Negative Prompt: realistic 3D, photorealism, plastic texture, blurry, external drop shadow, elements sticking out of frame, broken borders, cropped text, dark gloomy teal palette, square text brackets "[+]", stat progress bars, character inside portrait frame, floating map pins.
 ```
 
+### Decyzje 8.12.2026 (D-254, D-255) — budowa dopiero na hasło Pawła
+Paweł wybrał z planszy dylematów (raport `r-20261208-205251-3f5e`): kroje Luckiest Guy + Fredoka; strony plecaka strzałkami i kropkami; siatka 6 × 3; bez zakładek nad statystykami, lista umiejętności w oknie z przycisku SKILLS w HUD; kafelki statystyk z nazwą i mniejszą liczbą; aktywne mikstury obok liczników Rybek i Diamentów (na razie); bez wymaganego poziomu; dłuższa karta z blokiem zaklęcia, opis w dwóch liniach; menu kołowe SELL i CANCEL, mniejsze; skróty do czterech cyfr (na razie). Otwarte w pytaniu 189: mikstura po kupieniu, karta przedmiotu bez zaklęcia, ulepszanie zaklęć tylko u maga; w 190: próg skrótu i ceny; w 191: ikony przedmiotów.
+
 ## Powiązane
 - [[HUD]] · [[System RPG]] · [[Pipeline assetów]] · [[Pipeline Figma → Roblox]] · [[00 Start]]

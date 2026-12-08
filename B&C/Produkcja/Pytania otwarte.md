@@ -1976,7 +1976,8 @@ Gra: bc
 
 Szczegóły: prompty i uzasadnienie w [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]]. Zdanie agenta (D-114): opcja 1 albo 3 — grube, czytelne w małym rozmiarze litery ocen i liczby; opcja 1 nie wymaga zmiany tytułów w istniejących oknach (Luckiest Guy jest dziś w 372 miejscach kodu i w napisach wtopionych w przyciski HUD). Bangers i Denk One są wąskie i przy małych liczbach na telefonie wypadają najsłabiej. Wcześniejsza wersja pytania pytała też o kierunek (a / b / c) — Paweł wybrał (c).
 Dopisek 7.12 noc: Paweł podyktował agentowi „naszą kierunką będzie to Kent i Sky i stronka Lucky Sky” — agent odczytał to jako Candy Sky i krój Luckiest Guy (opcja 1) i w tej opcji zrobił podgląd HUD (pytanie 188). To odczyt z dyktowania, nie podpisana decyzja — wystarczy potwierdzić jednym słowem tu albo na czacie.
-**Odpowiedź:**
+Rozstrzyga: D-254
+**Odpowiedź:** Paweł 8.12.2026 na czacie z agentem: opcja 1 — Luckiest Guy w tytułach i liczbach, Fredoka w tekście.
 
 ## 187. Rudy kot w walce podpisany „HUMAN WARRIOR” — zmienić?
 - Nad kotem w walce jest rasa i klasa po angielsku (pytanie 120), np. „HUMAN WARRIOR”, „ELF MAGE”.
@@ -1997,11 +1998,15 @@ Gra: bc
 Szczegóły: opis i prompt w [[HUD]] (sekcja „Propozycja 2026-12-07”). Po „tak” części przechodzą drogę skilla `asset`, a wgranie do Roblox wymaga osobnego „tak”. Poza podglądem: slot przedmiotu na dole, powiadomienie u góry, wnętrze szuflady questów, układ na telefonie. Pomysł do rozważenia: „+” na liczniku Diamentów otwierający sklep Robux.
 **Odpowiedź:**
 
-## 189. Ekwipunek w stylu Candy Sky: rozstrzygnąć 14 dylematów
-- Wszystkie otwarte sprawy okna na planszach w raporcie `r-20261208-205251-3f5e` (opcje obok siebie, rekomendacja agenta na dole każdej planszy).
-- Odpowiedź numerami, np. „1 tak, 2A, 3B…” albo „wszystko według rekomendacji agenta, poza …”.
-- Punkty 1, 13 i 14 to pytania 186, 190 i 191 — zamykane razem z tym.
+## 189. Ekwipunek Candy Sky: zostały trzy dylematy
+- Paweł 8.12 rozstrzygnął większość planszy (D-254, D-255). Zostały:
+- Mikstura po kupieniu: A — działa od razu, bez przechowywania; B — trafia do torby i gracz sam ją wypija.
+- Przedmiot bez zaklęcia: karta krótsza czy pusty blok zaklęcia?
+- Ulepszanie zaklęć tylko u maga w świecie (bez ENCHANT w menu kołowym): tak / nie.
+Rozstrzyga w części: D-254, D-255
 Gra: bc
+
+Wybory Pawła 8.12 (na czacie): 1 — opcja 1 kroje; 2 — strzałki i kropki; 3 — 6 × 3; 4 — bez zakładek, lista umiejętności z przycisku SKILLS; 5 — nazwa i mniejsza liczba; 7 — mikstury obok liczników Rybek i Diamentów (na razie); 8 — bez wymogu poziomu; 9–10 — dłuższa karta z zaklęciem, opis w dwóch liniach; 11 — SELL i CANCEL, pierścień mniejszy; 13 — na razie cztery cyfry; 12 bez odpowiedzi („nie widzę” — nie miał planszy); 14 — na razie bez decyzji. Agent zdanie (D-114): mikstura działa od razu (prościej dla dziecka); przedmiot bez zaklęcia — karta krótsza; zaklęcia tylko u maga — tak.
 
 Szczegóły: lista dylematów (polecenie Pawła 8.12: „bierz mi te dylematy i ja sobie powybieram, które ostatecznie, żeby to było gdzieś zapisane”; potem robimy kolejne okna):
 
@@ -2026,9 +2031,9 @@ Wcześniejsze punkty tego pytania (7.12): Makieta okna po poprawkach Pawła: rap
 ## 190. Skróty liczb (D-252): od jakiej wartości i z jaką dokładnością?
 - Zasada przyjęta: duże liczby dostają literę K, M i dalej (D-252, Paweł 7.12). Zostały szczegóły.
 - Próg: A — skrót od 1 000 wszędzie (1.25K, 12.4K, 125K, 1.25M); B — statystyki od 1 000, a liczniki walut pełne do 999 999 i dopiero potem M.
-- Dokładność: trzy cyfry znaczące, obcinane w dół — tak / inaczej: …
+- Dokładność: Paweł 8.12 — na razie do czterech cyfr (10.95K), „zobaczymy, jak to wygląda w grze” (D-255). Zostają próg i ceny.
 - Ceny w sklepie i przy sprzedaży: też skrótem czy pełną liczbą?
-- Kafelki statystyk w ekwipunku: przy „10.95K” nazwa i liczba się nie mieszczą (obraz 17) — A: sama ikona i liczba, nazwa po dotknięciu; B: zostaje nazwa, a liczba ma trzy cyfry („10.9K”) i i tak maleje.
+Rozstrzyga w części: D-255 (dokładność; kafelki z nazwą i mniejszą liczbą)
 Gra: bc
 
 Szczegóły: zdanie agenta (D-114) — A, trzy cyfry znaczące, ceny pełną liczbą do 999 999; w kafelkach ekwipunku sama ikona i liczba. Paweł sprawdzał „10.95K”, czyli cztery cyfry: na karcie broni ze skrótami nazw mieści się bez zmniejszania (obraz 16), w kafelkach ekwipunku tylko bez nazwy. Trzy cyfry gubią poniżej 1% wartości; dwie (1.2K) gubią do ok. 8% tuż nad tysiącem (1 299 → 1.2K), więc nadają się najwyżej na małe kafelki statystyk w ekwipunku. Obcinanie w dół, żeby gracz nigdy nie widział więcej, niż ma. Makiety: raport `r-20261207-230349-f49a` (obrazy 11–14), opisy w [[Okno ekwipunku]] i [[HUD]].
@@ -2041,4 +2046,5 @@ Szczegóły: zdanie agenta (D-114) — A, trzy cyfry znaczące, ceny pełną lic
 Gra: bc
 
 Szczegóły: zdanie agenta (D-114) — B na start, bo rendery odstają najbardziej, a ikony 2D wystarczy lekko poprawić przy okazji. Przerysowana ikona musi zachować sylwetkę i barwy, bo modele 3D powstają z ikon. Nowe ikony wgrywamy do Roblox dopiero po „tak”.
+Dopisek 8.12: Paweł na razie nie decyduje — „to są te stare itemy, których chyba już w ogóle w grze nie ma; jeśli są, to najwyżej się zrobi kiedyś do nich ikonki”. Sprawdzone przez agenta: te przedmioty są w grze — siedzą w `src/shared/IndeksPrzedmioty.luau` (Index, sklep, ekwipunek; część ma `sprzedawany = true`), a ikony z `IkonyPrzedmiotow` biorą sklep, ekwipunek i karta podpowiedzi.
 **Odpowiedź:**

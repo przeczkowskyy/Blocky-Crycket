@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 · Claude Code u Pawła (decyzje Pawła: kroje pisma i okno ekwipunku)
+- **Decyzje Pawła (na czacie, odpowiedź na planszę dylematów):** D-254 — Luckiest Guy + Fredoka; D-255 — strzałki i kropki, siatka 6 × 3, bez zakładek nad statystykami (umiejętności z przycisku SKILLS), kafelki z nazwą i mniejszą liczbą, mikstury obok liczników (na razie), bez wymaganego poziomu, dłuższa karta z zaklęciem (opis w dwóch liniach), menu SELL i CANCEL mniejsze, skróty do czterech cyfr (na razie). Oba ✅, zdecydował: Paweł 2026-12-08. Na razie nic nie budujemy („nie składaj jeszcze niczego”).
+- **Pytania:** 186 zamknięte (D-254); 189 zawężone do trzech spraw (mikstura po kupieniu, karta bez zaklęcia, ulepszanie zaklęć tylko u maga); 190 — dokładność rozstrzygnięta na razie, zostają próg i ceny; 191 — Paweł na razie nie decyduje, dopisek agenta, że stare przedmioty są w grze.
+- **Notatki i pliki:** [[Rejestr decyzji]] (D-254, D-255), [[Pytania otwarte]], [[Okno ekwipunku]], [[HUD]], [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]], [[Zadania]], `CLAUDE.md`, `DOKUMENTACJA.md`.
+
 ## 2026-12-08 · Claude Code u Pawła (ekwipunek: 14 dylematów do wyboru)
 - **Polecenie Pawła:** zebrać wszystkie dylematy okna ekwipunku z obrazkami, żeby je wybrał, a wybory były zapisane; potem kolejne okna UI.
 - **Zrobione:** 11 plansz (opcje obok siebie, rekomendacja agenta), w raporcie `r-20261208-205251-3f5e` jako 6 obrazów; dorobione bez nowej generacji makiety mikstur na HUD, karty przy za niskim poziomie, karty bez zaklęcia, menu z samym SELL i kart z trzema i czterema cyframi. Pytanie 189 przebudowane na listę 14 dylematów (obejmuje też 186, 190 i 191).

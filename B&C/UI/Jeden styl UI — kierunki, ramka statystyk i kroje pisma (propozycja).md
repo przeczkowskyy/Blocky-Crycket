@@ -60,7 +60,7 @@ Wszystkie są w Robloksie, bez wgrywania. Po wyborze Candy Sky pięć opcji zost
 - **Koszt:** zestaw części i jedno okno na próbę to jedna sesja; wszystkie okna — kilka sesji. Kroje 2 i 3 dokładają wymianę kroju w 372 miejscach i przerysowanie przycisków HUD.
 
 ## Co dalej
-1. Paweł wybiera kierunek i kroje (pytanie 186) albo generuje własne arkusze w Gemini.
+1. Paweł wybiera kierunek i kroje (pytanie 186) albo generuje własne arkusze w Gemini. — **Wybrane:** Candy Sky (D-249) i Luckiest Guy + Fredoka (D-254, Paweł 8.12).
 2. Zestaw części w wybranym stylu i jedno okno na próbę (proponuję okno ulepszania — i tak jest przepisywane pod oceny, D-247).
 3. Pozostałe okna po kolei: podpowiedź przedmiotu, ekwipunek, kuźnia, okno maga, sklep.
 

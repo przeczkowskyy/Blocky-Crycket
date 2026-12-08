@@ -1612,3 +1612,27 @@ Gra: wspolne
 - **Uśpiony, nie usunięty:** kod, definicja agenta i agent w ElevenLabs zostają. Włączenie: na komputerze właściciela klucza `{"przewodnik": {"wlaczony": true}}` w konfiguracji lokalnej panelu (wspólny plik z repozytorium go nie włączy, bo rozmowa wydaje kredyty tej osoby), w chmurze zmienna `PRZEWODNIK` = `wlaczony` w `panel/chmura/wrangler.jsonc` i `python panel/narzedzia/chmura.py wdroz`.
 - **Plan ElevenLabs zostaje:** Karol 8.12: „Używam te kredyty do czego innego” — kredyty idą na inne rzeczy, plan Starter się nie zmienia.
 - **Zdanie agenta (D-114): zgadzam się.** Koszt nie był proporcjonalny do pożytku: 7.12 przewodnik zgubił trzy ustalenia i jedną odpowiedź zapisał przy złej sprawie, a od D-246 i D-248 kolejka Sesji jest krótka i da się ją przejść kliknięciami. Zmienię zdanie, jeśli bez głosu sprawy w Sesji zaczną leżeć tygodniami — wtedy warto rozważyć głos tylko na jedną krótką sesję w miesiącu.
+
+### D-254 Kroje pisma UI: Luckiest Guy w tytułach i liczbach, Fredoka w tekście
+✅ zatwierdzona · gra / UI · 2026-12-08 · źródło: Paweł na czacie z agentem 8.12, odpowiedź na planszę dylematów (raport `r-20261208-205251-3f5e`) (punkt 1: „wybieramy Lucky… 1”) · zdecydował: Paweł 2026-12-08
+Gra: bc
+- **Co:** w całym UI w stylu Candy Sky (D-249) tytuły, liczby i litery ocen piszemy krojem Luckiest Guy, a zwykły tekst (opisy, nazwy statystyk, podpisy) krojem Fredoka — opcja 1 z raportu `r-20261207-204932-99b5`. Tak są zrobione wszystkie dotychczasowe makiety.
+- Rozstrzyga pytanie 186.
+- **Zdanie agenta (D-114): zgadzam się.** Luckiest Guy jest już w całej grze (372 miejsca w kodzie i napisy wtopione w przyciski HUD), więc nic nie trzeba przepisywać, a grube cyfry dobrze czytają się w małym rozmiarze.
+
+### D-255 Okno ekwipunku Candy Sky: wybory z planszy dylematów
+✅ zatwierdzona · gra / UI · 2026-12-08 · źródło: Paweł na czacie z agentem 8.12, odpowiedź na planszę dylematów (raport `r-20261208-205251-3f5e`) · zdecydował: Paweł 2026-12-08
+Gra: bc
+- **Na razie nic nie budujemy** — Paweł: „nie składaj jeszcze niczego”. To ustalenia na czas przebudowy okna.
+- **Strony plecaka:** strzałki i kropki stron (punkt 2). Przesuwanie palcem to dodatek proponowany przez agenta, nie część decyzji.
+- **Siatka plecaka:** 6 × 3 sloty na stronę, jak na makiecie (punkt 3).
+- **Bez zakładek nad statystykami;** lista umiejętności w oknie otwieranym przyciskiem SKILLS w HUD — „przyciski są git na tym obrazku poglądowym” (punkt 4).
+- **Kafelki statystyk:** nazwa i liczba, przy dużej liczbie liczba mniejsza (punkt 5).
+- **Aktywne mikstury:** na głównym ekranie obok liczników Rybek i Diamentów, na razie — „zobaczymy, jak to wyjdzie, najwyżej z Karolem jeszcze dogadamy” (punkt 7). Co się dzieje z miksturą po kupieniu (punkt 6), nie rozstrzygnięte.
+- **Bez wymaganego poziomu** na przedmiotach — „nie mamy wymaganego levela” (punkt 8). Rubryka poziomu znika z karty podpowiedzi.
+- **Karta podpowiedzi:** dłuższa, z blokiem zaklęcia i opisem zaklęcia w najwyżej dwóch liniach (punkty 9–10).
+- **Menu kołowe przedmiotu:** SELL i CANCEL, pierścień jeszcze mniejszy niż na makiecie (punkt 11).
+- **Skróty liczb:** na razie do czterech cyfr (10.95K) — „zobaczymy, jak to wygląda w grze” (punkt 13, część pytania 190). Próg skrótu i ceny zostają otwarte.
+- **Nie rozstrzygnięte:** punkt 6 (mikstura po kupieniu), przedmiot bez zaklęcia (pusty blok czy krótsza karta), punkt 12 (ulepszanie zaklęć tylko u maga), punkt 14 (ikony przedmiotów, pytanie 191) — pytania 189, 190, 191.
+- **Do sprawdzenia przy budowie (agent):** dziś sklep blokuje zakup zbyt wysokiego przedmiotu (stan `za_niski_poziom` w `src/client/EkwipunekStan.luau`) — bez wymogu poziomu ta blokada też znika, a krainy mają widełki poziomów (las 2–7, bagno 10–15); potwierdzić przy budowie.
+- **Zdanie agenta (D-114): zgadzam się z dwiema uwagami.** (1) Kafelki z nazwą i cztery cyfry razem: przy „10.95K” liczba maleje do 45–73% (najbardziej przy LUCK) — na telefonie to ok. 9–14 px, więc przy budowie sprawdzę w symulatorze; jeśli nieczytelne, wrócę z wariantem „sama ikona”. (2) Bez wymogu poziomu gracz z zapasem Rybek kupi od razu sprzęt z dalszej krainy — postęp trzyma wtedy tylko cena; zmienię zdanie, jeśli testy pokażą, że nowi gracze i tak idą krainami po kolei.
