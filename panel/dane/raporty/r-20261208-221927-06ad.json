@@ -1,0 +1,16 @@
+{
+ "id": "r-20261208-221927-06ad",
+ "tytul": "Przycisk X czysto wycięty; ikony jajek według modeli z gry",
+ "opis_md": "Dwie poprawki po uwagach Pawła z 8.12. Dalej tylko makiety — w grze nic się nie zmieniło.\n\n**Obraz 1 — przycisk X: przed (z lewej), po w Indexie (środek), po w ekwipunku (z prawej)**\n- Zniknął cień pod guzikiem i biała resztka tła w prawym dolnym rogu.\n- X jest teraz osobną częścią o równym, zaokrąglonym obrysie (`assets/makiety/candy-sky/czesci/przycisk_x.png`); okno pod spodem ma czystą ramkę. W grze będzie to osobny przycisk nałożony na róg okna.\n- Poprawione na wszystkich makietach z tym przyciskiem: ekwipunek, drzewko (Player, Pets), Index (ITEMS, PETS).\n\n**Obraz 2 — Index, zakładka PETS z nowymi ikonami jajek**\n- Jajka narysowane od nowa według modeli, które stoją dziś w grze (obejrzane w Studio): leśne ciemnozielone z turkusowymi żyłami i niebieskimi grzybkami, bagienne zielone z granatowymi łatami i limonkowymi żyłami, dżungli z zielonych płytek ze złotymi fugami na kamiennej podstawce.\n\n**Obraz 3 — arkusz trzech ikon jajek** (drugi arkusz, 1,5 kredytu; pliki w `assets/processed/JajkaIkony2D/`, nie wgrane).\n\n15 ikon petów jest już wgranych do Roblox (zgoda Pawła z 8.12).\n\nOdpowiedź: pytanie 194.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-08T22:19:27+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "pytanie": "194",
+ "gra": "bc"
+}

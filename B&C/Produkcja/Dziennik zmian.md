@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 noc · Claude Code u Pawła (przycisk X czysto wycięty; ikony jajek według modeli z gry; ikony petów wgrane)
+- **Uwagi Pawła (czat):** pod przyciskiem X cień i biały piksel w rogu — „żeby on był idealnie wycięty”; ikony jajek „na podstawie tych nowych modeli, które teraz mamy aktualnie w grze”; ikony petów „możesz je wgrywać”.
+- **Przycisk X:** osobna część z własną maską, ramka okna pod nim bez cienia (`tools/ui_x_czysty.py`, `assets/makiety/candy-sky/czesci/przycisk_x.png`); poprawione makiety ekwipunku, drzewka (Player, Pets) i Indexu (ITEMS, PETS). Czeka na ocenę — pytanie 194.
+- **Ikony jajek, wersja 2:** modele obejrzane w Studio, drugi arkusz Higgsfield (1,5 kredytu), pliki w `assets/processed/JajkaIkony2D/` zastąpione; nie wgrane.
+- **15 ikon petów wgranych do Roblox** przez Studio (`tools/asset_wgraj_serie.py`, zgoda Pawła z czatu); numery w `assets/manifest.json`. W grze nic ich jeszcze nie używa.
+- **Następne (polecenie Pawła):** po akceptacji X — makieta okna petów w Candy Sky (pojemność, plecak, przyciski).
+- **Notatki i pliki:** [[Rejestr decyzji]] (D-257, grafiki), [[Pytania otwarte]] (194), [[Okno Index i podpowiedź przedmiotu (propozycja)]], [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]], [[Zadania]], raport `r-20261208-221927-06ad`, `assets/makiety/candy-sky/` (02, 05, 06, 08, 09, `README.md`).
+
 ## 2026-12-08 noc · Claude Code u Pawła (D-257: Index Candy Sky przyjęty; ikony jajek)
 - **Decyzja Pawła (czat) → D-257:** makieta Indexu przyjęta; zestawy w dwóch kolumnach bez przewijania; cienkie ramki; pety jako ikony 2D; nieznaleziony pet z pytajnikami jak dotychczas; w pasie jajka ikona jajka zamiast kolorowego kafla, licznik zostaje. Pytanie 193 zamknięte.
 - **Makieta PETS poprawiona:** trzy ikony jajek z jednego arkusza Higgsfield (Nano Banana 2.1, jedna wersja, 1,5 kredytu), wycięte do `assets/processed/JajkaIkony2D/`; nieznalezione pety bez rzadkości i jajka. Do gry i do Roblox nic nie trafiło (wgranie po „tak” Pawła).

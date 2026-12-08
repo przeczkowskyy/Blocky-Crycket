@@ -2072,3 +2072,12 @@ Rozstrzyga: D-257
 
 Szczegóły: opis i uwagi agenta w [[Okno Index i podpowiedź przedmiotu (propozycja)]] (sekcja „Wersja Candy Sky”). Zrobione bez nowej generacji, z części drzewka i ekwipunku. Nieznalezione przedmioty zostają zakryte jak dziś (D-241). Wojownik ma 7 części w zestawie — rozmiar kafelka na telefonie do sprawdzenia przy budowie. Poprawki po uwadze Pawła z 8.12 („Tylko napewno ramki cieńsze jak w ekwipunku i możemy zrobić sobie ikonki 2D do petów bo te 3D słabo wyglądają”): obwódka ramek ok. 5 px, taka sama w obu zakładkach; 15 ikon 2D petów w `assets/processed/PetyIkony2D/` (jeden arkusz, 1,5 kredytu) — do Roblox trafią dopiero po „tak” Pawła.
 **Odpowiedź:** Paweł 8.12.2026 na czacie z agentem: makieta jest dobra („ta makieta jest git”); zestawy w dwóch kolumnach, bez przewijania; nieznaleziony pet ma pytajniki jak dotychczas; do tego poprawka — w pasie jajka ikona jajka zamiast kolorowego kafla, licznik zostaje (zrobione, raport `r-20261208-215957-8e8d`).
+
+## 194. Przycisk X: przyjąć czyste wycięcie?
+- Paweł 8.12: pod X był cień i biały piksel w rogu. Teraz X jest osobną, równo wyciętą częścią, a okno pod nim ma czystą ramkę: raport `r-20261208-221927-06ad`, część `assets/makiety/candy-sky/czesci/przycisk_x.png`.
+- Do wyboru: tak / popraw: …
+- Po „tak” następna makieta: okno petów (pojemność, plecak, przyciski).
+Gra: bc
+
+Szczegóły: poprawione na makietach ekwipunku, drzewka i Indexu. Sposób wycinania jest w `tools/ui_x_czysty.py` (maska zaokrąglonego kwadratu dopasowana do obrysu guzika; cień i resztka tła zastąpione czystą ramką). W grze X będzie osobnym przyciskiem nałożonym na róg okna.
+**Odpowiedź:**
