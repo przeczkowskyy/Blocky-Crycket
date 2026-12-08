@@ -267,7 +267,7 @@ const KAFLE = {
   sesja(m) {
     const s = m.sprawy[stan.sprawa] || m.sprawy[0];
     return glowaKafla("sesja") + '<div class="sesja-uklad prosty"><div class="sesja-prawa">' + kula() + '<div class="skrot"><div class="licz h">' + m.sprawy.length + '</div><p><b>' +
-      odmiana(m.sprawy.length, "sprawa czeka", "sprawy czekają", "spraw czeka") + '</b></p></div><span class="guzik" data-przewodnik>' + ik("mik") + (stan.przew.dostepny ? "Rozmawiaj" : "Dołącz") +
+      odmiana(m.sprawy.length, "sprawa czeka", "sprawy czekają", "spraw czeka") + '</b></p></div><span class="guzik" data-przewodnik>' + (stan.przew.wylaczony ? "Otwórz sprawy" : ik("mik") + (stan.przew.dostepny ? "Rozmawiaj" : "Dołącz")) +
       '</span></div><div class="scena tylko-duzy">' + (s ? scenaKadr(s, m, false) : "") + "</div></div>";
   },
   wytwornia(m) {
@@ -351,9 +351,10 @@ const POKOJ = {
     }
     return '<div class="scena-przewodnika"><div class="sp-rozmowa" id="rozmowa">' + (wspolny.dostepny() ? trescWspolnej() : STATYCZNY ? "" : trescRozmowy()) + "</div>" +
       '<div class="sp-srodek">' + kula("wielka") + '<span class="sp-stan" id="sp-stan"></span><p class="sp-napis" id="sp-napis" aria-live="polite"></p><small class="sp-ty" id="sp-ty"></small>' +
-      '<button class="guzik" type="button" data-prowadz>' + ik("mik") + napisPrzyciskuAgenta() + "</button></div>" +
+      '<button class="guzik" type="button" data-prowadz' + (napisPrzyciskuAgenta() ? "" : " hidden") + ">" + ik("mik") + napisPrzyciskuAgenta() + "</button></div>" +
       '<div class="sp-dol"><div id="czeka"></div><div id="zdanie"></div>' + karta + '<details class="prywatnosc"><summary>Prywatność głosu</summary><p>' +
-      (stan.przew.dostepny ? "Rozmowa z przewodnikiem idzie przez usługę ElevenLabs: trafia tam dźwięk z mikrofonu i treść rozmowy. Nie włączaj jej przy rozmowach o pieniądzach, umowach albo ludziach."
+      (stan.przew.wylaczony ? "Przewodnik głosowy jest wyłączony. Rozmowa głosowa między Wami idzie bezpośrednio między przeglądarkami — panel jej nie nagrywa i nie wysyła do żadnej usługi mowy."
+        : stan.przew.dostepny ? "Rozmowa z przewodnikiem idzie przez usługę ElevenLabs: trafia tam dźwięk z mikrofonu i treść rozmowy. Nie włączaj jej przy rozmowach o pieniądzach, umowach albo ludziach."
         : "Słuchanie na żywo to rozpoznawanie mowy przeglądarki: dźwięk trafia do jej producenta (Google albo Microsoft).") + "</p></details></div></div>";
   },
   wytwornia(m) {
@@ -920,10 +921,12 @@ function rysujDok() {
   if (!dok) return;
   const p = stan.przew, t = przewodnik.trybRozmowy(), akt = przewodnik.aktywny();
   const gosc = !akt && wspolny.wPokoju(), prowadzacy = wspolny.inni().find((o) => o.prowadzi);   // gość: jest w rozmowie, a przewodnik działa u drugiej osoby
-  dok.hidden = !p.dostepny && !akt && !wspolny.dostepny();
+  const wyl = !!p.wylaczony, drugi = wspolny.rozmowca();         // przewodnik wyłączony (D-253): pasek tylko przy rozmowie między ludźmi
+  dok.hidden = wyl ? !(akt || wspolny.wPokoju() || drugi) : !p.dostepny && !akt && !wspolny.dostepny();
   dok.dataset.tryb = t;
-  $("dok-tytul").textContent = gosc ? (prowadzacy ? "Przewodnik u: " + prowadzacy.kto : "W rozmowie") : t === "laczy" ? "Łączę…" : t === "mowi" ? "Przewodnik mówi" : t === "slucha" ? (p.wyciszony ? "Mikrofon wyciszony" : "Słucham") : "Przewodnik";
-  $("dok-napis").textContent = akt ? p.agent || "…" : gosc ? (wspolny.polaczony() ? "Słyszycie się nawzajem." : "Czekam na drugą osobę…") : "Poprowadzę Cię głosem po całym panelu.";
+  $("dok-tytul").textContent = gosc ? (prowadzacy ? "Przewodnik u: " + prowadzacy.kto : "W rozmowie") : wyl && !akt ? "Rozmowa" : t === "laczy" ? "Łączę…" : t === "mowi" ? "Przewodnik mówi" : t === "slucha" ? (p.wyciszony ? "Mikrofon wyciszony" : "Słucham") : "Przewodnik";
+  $("dok-napis").textContent = akt ? p.agent || "…" : gosc ? (wspolny.polaczony() ? "Słyszycie się nawzajem." : "Czekam na drugą osobę…")
+    : wyl ? (drugi ? String(drugi.kto || "Druga osoba").split(" ")[0] + " jest w rozmowie." : "") : "Poprowadzę Cię głosem po całym panelu.";
   $("dok-ty").textContent = akt && p.ty ? "Ty: " + p.ty : "";
   $("dok-start").querySelector("span").textContent = akt || gosc ? "Zakończ" : wspolny.rozmowca() ? "Dołącz" : "Rozmawiaj";
   $("dok-start").classList.toggle("drugi", akt || gosc);
@@ -1008,6 +1011,10 @@ function zepnijPokojZPrzewodnikiem() {                          // tam, gdzie dz
   if (agent) odlaczWysylke = wspolny.dolozDoWysylki(agent);
 }
 function napisPrzyciskuAgenta() {
+  if (stan.przew.wylaczony) {                                   // D-253: bez przewodnika i bez dawnego głosu przeglądarki; tylko rozmowa między Wami
+    if (!wspolny.dostepny() || wspolny.wPokoju()) return "";    // w rozmowie „Wycisz” i „Wyjdź” są przy osobach
+    return wspolny.rozmowca() ? "Dołącz do rozmowy" : "Rozmowa głosowa";
+  }
   if (!stan.przew.dostepny && !wspolny.dostepny()) return stan.prowadzi ? "Zatrzymaj agenta" : "Agent prowadzi: włącz";
   if (wspolny.wPokoju()) return agentGdzies() ? "Zakończ rozmowę" : "Włącz przewodnika";
   if (przewodnik.aktywny()) return "Zakończ rozmowę";
@@ -1023,7 +1030,7 @@ function trescWspolnej() {                                      // kto jest w pa
 function odswiezPokoj() {
   const k = $("rozmowa"), g = szczegol.querySelector("[data-prowadz]");
   if (k && wspolny.dostepny()) k.innerHTML = trescWspolnej();
-  if (g && g.lastChild) g.lastChild.textContent = napisPrzyciskuAgenta();
+  if (g && g.lastChild) { const n = napisPrzyciskuAgenta(); g.lastChild.textContent = n; g.hidden = !n; }
   if (stan.d) rysujPasek(stan.d);
   rysujDok();
 }
@@ -1070,7 +1077,7 @@ async function wczytajPokoj() {
 }
 async function wczytajPrzewodnika() {
   const s = CHMURA ? await chmura("/api/przewodnik").catch(() => null) : STATYCZNY ? null : await pobierz("/api/przewodnik");
-  Object.assign(stan.przew, { dostepny: !!(s && s.dostepny), powod: (s && s.powod) || "" });
+  Object.assign(stan.przew, { dostepny: !!(s && s.dostepny), powod: (s && s.powod) || "", wylaczony: !!(s && s.wylaczony) });
   rysujDok();
   if (stan.m) rysujPlansze();
   if (stan.otwarty) pokaz(stan.otwarty, true);
@@ -1116,7 +1123,7 @@ async function odswiez(wymus) {
 
 // ---------------------------------------------------------------- zdarzenia
 plansza.addEventListener("click", (ev) => {
-  if (ev.target.closest("[data-przewodnik]")) { przelaczPrzewodnika(); return; }
+  if (ev.target.closest("[data-przewodnik]")) { if (stan.przew.wylaczony) otworz("sesja"); else przelaczPrzewodnika(); return; }
   const k = ev.target.closest(".pokoj");
   if (k) { otworz(k.dataset.id); powiedzPrzewodnikowi("Człowiek sam otworzył pokój " + POKOJE[k.dataset.id].t + ". " + trescPokoju(k.dataset.id)); }
 });
@@ -1137,7 +1144,10 @@ szczegol.addEventListener("click", (ev) => {
   if (idz) otworz(idz.dataset.idz);
   else if (ev.target.closest("[data-wyjdz]")) wyjdzZPokoju();
   else if (ev.target.closest("[data-pokoj-wycisz]")) { wspolny.wycisz(!wspolny.czyWyciszony()); przewodnik.wycisz(wspolny.czyWyciszony()); stan.przew.wyciszony = wspolny.czyWyciszony(); odswiezPokoj(); }
-  else if (ev.target.closest("[data-prowadz]")) { if (stan.przew.dostepny || wspolny.dostepny()) przelaczPrzewodnika(); else prowadz(!stan.prowadzi); }
+  else if (ev.target.closest("[data-prowadz]")) {
+    if (stan.przew.wylaczony) { if (wspolny.dostepny() && !wspolny.wPokoju()) przelaczPrzewodnika(); }   // D-253: tylko dołączenie do rozmowy między Wami
+    else if (stan.przew.dostepny || wspolny.dostepny()) przelaczPrzewodnika(); else prowadz(!stan.prowadzi);
+  }
   else if (ev.target.closest("[data-cofnij]")) cofnij(false);
   else if (ev.target.closest("[data-zdanie]")) poprosOZdanie();
   else if (ev.target.closest("[data-proba-glosu]")) mow("Cześć, tu agent panelu. Tak brzmi ten głos.");

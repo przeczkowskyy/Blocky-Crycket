@@ -26,6 +26,8 @@
   },
   "vars": {
     // identyfikator agenta-przewodnika; nie jest sekretem, bo agent wymaga adresu z podpisem
-    "AGENT_ID": "agent_2001m8vyewt1en0v0dxm251z34af"
+    "AGENT_ID": "agent_2001m8vyewt1en0v0dxm251z34af",
+    // przewodnik głosowy wyłączony od 8.12.2026 (D-253, za drogi); "wlaczony" i ponowne wdrożenie go przywraca
+    "PRZEWODNIK": "wylaczony"
   }
 }

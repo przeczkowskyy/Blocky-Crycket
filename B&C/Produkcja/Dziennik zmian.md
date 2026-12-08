@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 wieczór · Claude Code u Karola (przewodnik głosowy wyłączony — D-253)
+- **Karol (czat):** „Agent głosowy zżera zbyt duzo tokenów Eleven Labs - musimy chyba z niego zrezygnować”; po liczbach z konta wybrał „Wyłącz, zostaw uśpiony”. Zapisane jako D-253 (✅, zdecydował: Karol Balucki 2026-12-08).
+- **Liczby z konta ElevenLabs:** 14 rozmów od 2.12, razem 70 min i ok. 51 tys. kredytów (część jeszcze w darmowym planie); minuta ok. 600 kredytów, z tego ok. 1/3 model językowy; sesja 7.12 (23 min) 13,7 tys.; 5.12 o 17:07 dwie rozmowy naraz. Plan Starter: zużyte 22,8 tys. z 30 tys., odnowienie 5.01.
+- **Panel:** wyłącznik przewodnika, domyślnie wyłączony. Włącza go tylko konfiguracja lokalna właściciela klucza (`przewodnik.wlaczony`, klucz zastrzeżony jak inne rzeczy, które wydają pieniądze tej osoby), w chmurze zmienna `PRZEWODNIK` w `wrangler.jsonc`. Wyłączony nie woła ElevenLabs (nawet o stan planu) i nie pobiera zapisów rozmów. Ekran: kafel Sesji „Otwórz sprawy” (sam otwiera pokój), pasek przewodnika tylko przy rozmowie między ludźmi, w pokoju Sesja przycisk „Rozmowa głosowa” (zwykła rozmowa przeglądarka–przeglądarka), bez dawnego głosu przeglądarki; opis prywatności poprawiony.
+- **Wdrożone:** panel Karola zrestartowany (nikt nie był w rozmowie), chmura wdrożona i odświeżona. **Sprawdzone:** 799 testów panelu (2 nowe dla wyłącznika); zrzuty w przeglądarce bez okna lokalnie i w chmurze (komputer i telefon) — bez błędów strony, bez śladu przewodnika na ekranie.
+- **Do zrobienia (Karol):** wyłączyć odnowienie planu Starter w ElevenLabs przed 5.01.
+- **Pliki:** `panel/bc/przewodnik.py`, `panel/bc/rdzen.py`, `panel/static/v2/v2.js`, `panel/chmura/src/worker.js`, `panel/chmura/wrangler.jsonc`, `panel/testy/test_przewodnik.py`, `panel/README.md`, `DOKUMENTACJA.md`; notatki [[Rejestr decyzji]] (D-253, dopisek w D-223), [[Panel zespołu]], [[Zadania]].
+
 ## 2026-12-08 noc · Claude Code u Karola (klaty zbroi od nowa: pilot w grze)
 - **Karol (czat 7.12):** po planszach pilota „Jest super, kontynuuj”, potem „Wypuść to co mamy i jutro puścimy tą pracę”.
 - **Nowa metoda klat (D-251):** `swiat/postacie/klaty_nowe.py` (+ `klaty_nowe_blender.py`). Klata to ubranie z warstw: płaty materiału z grubością na powierzchni tułowia, z konturem z ikony (dekolt, rozcięcie, pachy, dół), paski, lamówki, klamry, emblematy w niskim reliefie i detale 3D. Moduł podmienia samą klatę w zestawach Pawła na czas polecenia, bez zmian w jego plikach. Opis metody dla serii w docstringu („JAK DODAĆ NOWĄ KLATĘ”, „Liczby z pilota”).

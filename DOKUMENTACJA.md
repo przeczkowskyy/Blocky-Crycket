@@ -245,7 +245,7 @@ Blocky&Crycket/
 ├── panel/                     💡 Panel zespołu: okno na sejf, raporty, podgląd 3D, agent (Python, port 8787)
 │   ├── serwer.py  bc/  static/   serwer bez zależności, moduły, interfejs
 │   ├── narzedzia/             CLI dla agentów: raport.py, migawka.py
-│   ├── static/v2.html, v2/    💡 Panel v2: nowy jeden ekran — pięć pokojów z lotem kamery (D-217, D-220), neon z animacjami 3D i przewodnik głosowy ElevenLabs (D-223), opis w panel/README.md
+│   ├── static/v2.html, v2/    💡 Panel v2: nowy jeden ekran — pięć pokojów z lotem kamery (D-217, D-220), neon z animacjami 3D i przewodnik głosowy ElevenLabs (D-223; od 8.12 wyłączony — za drogi, D-253), opis w panel/README.md
 │   └── dane/                  wspólne dane panelu: raporty, komentarze, migawki (plik na wpis)
 ├── swiat/                     💡 mapy z klocków: generator → czesci.json → Blender / Studio / panel
 │   ├── demo_lesna_baza/       demo „Leśna baza startowa” (generuj.py, czesci.json, .blend, podglad/)
@@ -651,3 +651,4 @@ Pełna historia: [Dziennik zmian](B%26C/Produkcja/Dziennik%20zmian.md).
 - **18.11.2026 (noc, Claude Code u Karola):** 💡 Dżungla jako trzeci biom z własną areną walki; Kowal na próbę (D-102) ze wskazówką celu; komplet sześciu mini-gier Training Center; pety z żywiołami (D-101); premia do pierwszej wygranej nowego gracza; zapis postępu napisany, wyłączony; rozkład statystyk klas według odpowiedzi Karola na pytanie 56 (czeka na Pawła); pytania 58–62.
 - **7.12.2026 (wieczór, Karol z Claude Code):** ✅ D-248 — jeden podpis wystarcza, druga osoba nie potwierdza decyzji (zastępuje D-043; panel nie kolejkuje już decyzji do potwierdzenia); ✅ D-192 — Training Center i trener poza grą; sesja z przewodnikiem 7.12 spisana z zapisu rozmowy (D-244 broń schowana w świecie, D-245 ulepszanie ocen statystyk, D-246 Sesja pyta o przyszłość).
 - **7.12.2026 (wieczór, Karol z Claude Code):** D-246 w panelu — Sesja pyta tylko o przyszłość (bez raportów z wdrożeń), kolejka stała w trakcie rozmowy, przewodnik zapisuje ustalenia spoza kolejki jako decyzje (`zapisz_ustalenie`) i zamyka pytania jako nieaktualne; panel sam pobiera zapisy rozmów z przewodnikiem (lokalnie, poza repo).
+- **8.12.2026 (wieczór, Karol z Claude Code):** ✅ D-253 — przewodnik głosowy ElevenLabs wyłączony, bo był za drogi (minuta rozmowy ok. 600 kredytów); Sesja na kliknięciach lokalnie i w chmurze, kod uśpiony (włącza konfiguracja lokalna właściciela klucza i zmienna `PRZEWODNIK` w chmurze).

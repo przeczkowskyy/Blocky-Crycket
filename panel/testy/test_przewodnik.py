@@ -34,7 +34,7 @@ class TestPrzewodnik(unittest.TestCase):
         self.env = os.path.join(self.kat, "env")
         self.id = os.path.join(self.kat, "id.json")
         srodowisko = {k: v for k, v in os.environ.items() if k not in ("ELEVENLABS_API_KEY", "BC_PRZEWODNIK_ATRAPA")}
-        srodowisko.update({"BC_PRZEWODNIK_ENV": self.env, "BC_PRZEWODNIK_ID": self.id})
+        srodowisko.update({"BC_PRZEWODNIK_ENV": self.env, "BC_PRZEWODNIK_ID": self.id, "BC_PRZEWODNIK_WLACZONY": "1"})
         for latka in (mock.patch.dict(os.environ, srodowisko, clear=True),
                       mock.patch.object(P, "_plik_licznika", lambda: os.path.join(self.kat, "licznik.json"))):
             latka.start()
@@ -70,6 +70,29 @@ class TestPrzewodnik(unittest.TestCase):
         self._agent()
         self.assertEqual(P.stan(), {"dostepny": True, "powod": ""})
         self.assertNotIn(KLUCZ, json.dumps(P.stan()))
+
+    def test_domyslnie_wylaczony_i_nie_wola_uslugi(self):
+        """D-253: bez włącznika w konfiguracji lokalnej przewodnik jest wyłączony, choć klucz i agent są."""
+        self._klucz("ELEVENLABS_API_KEY=%s\n" % KLUCZ)
+        self._agent()
+        del os.environ["BC_PRZEWODNIK_WLACZONY"]
+        with mock.patch.object(P.rdzen, "konfiguracja", return_value={"przewodnik": {"wlaczony": True}}):
+            self.assertTrue(P.wlaczony())                       # konfiguracja lokalna właściciela klucza włącza
+        with mock.patch.object(P.rdzen, "konfiguracja", return_value={"przewodnik": {"wlaczony": False}}), \
+                mock.patch.object(P, "wolaj", side_effect=AssertionError("wyłączony przewodnik nie woła ElevenLabs")):
+            s = P.stan()
+            self.assertEqual((s["dostepny"], s.get("wylaczony")), (False, True))
+            self.assertIn("D-253", s["powod"])
+            with mock.patch.dict(os.environ, {"BC_PRZEWODNIK_ATRAPA": "1"}), self.assertRaises(BladHTTP) as k:
+                P.adres_rozmowy("Karol")
+            self.assertEqual(k.exception.status, 503)
+
+    def test_wspolny_plik_nie_wlacza_przewodnika(self):
+        """Włącznik jest zastrzeżony dla konfiguracji lokalnej: wspólny plik z repo nie wyda cudzych kredytów."""
+        from bc import rdzen
+        wspolna = rdzen._bezpieczna_wspolna({"przewodnik": {"wlaczony": True}})
+        self.assertNotIn("wlaczony", wspolna.get("przewodnik", {}))
+        self.assertIs(rdzen.DOMYSLNA["przewodnik"]["wlaczony"], False)
 
     def test_adres_rozmowy_wymaga_klucza_i_agenta(self):
         with self.assertRaises(BladHTTP) as k:

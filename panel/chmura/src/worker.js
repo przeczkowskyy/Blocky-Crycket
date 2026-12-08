@@ -106,7 +106,13 @@ async function powodLimitu(env) {
   return powod;
 }
 
+// Przewodnik głosowy wyłączony od 8.12.2026 (D-253): minuta rozmowy kosztowała ok. 600 kredytów ElevenLabs.
+// Kod zostaje uśpiony; włącza go zmienna PRZEWODNIK = "wlaczony" w wrangler.jsonc (i ponowne wdrożenie).
+const POWOD_WYLACZONY = "przewodnik głosowy jest wyłączony (za drogi w ElevenLabs, D-253) — sprawy w Sesji załatwiacie kliknięciem";
+const przewodnikWlaczony = (env) => env.PRZEWODNIK === "wlaczony";
+
 async function adresRozmowy(env) {
+  if (!przewodnikWlaczony(env)) return json({ blad: "Przewodnik głosowy jest wyłączony (D-253)." }, 503);
   if (!env.ELEVENLABS_API_KEY || !env.AGENT_ID) return json({ blad: "Przewodnik głosowy nie jest tu ustawiony." }, 503);
   const r = await fetch("https://api.elevenlabs.io/v1/convai/conversation/get-signed-url?agent_id=" + encodeURIComponent(env.AGENT_ID),
     { headers: { "xi-api-key": env.ELEVENLABS_API_KEY, Accept: "application/json" } });
@@ -264,6 +270,7 @@ export default {
         return strona ? stronaWejscia("", 401) : json({ blad: "Brak dostępu.", kod: "brak_dostepu" }, 401);
       }
       if (sciezka === "/api/przewodnik") {
+        if (!przewodnikWlaczony(env)) return json({ dostepny: false, powod: POWOD_WYLACZONY, wylaczony: true });
         const jest = !!(env.ELEVENLABS_API_KEY && env.AGENT_ID);
         const limit = jest ? await powodLimitu(env) : "";
         if (limit) return json({ dostepny: false, powod: limit, limit: true });

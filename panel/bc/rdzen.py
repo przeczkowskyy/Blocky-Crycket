@@ -178,6 +178,7 @@ DOMYSLNA = {
     "sejfy": [{"id": "B&C", "nazwa": "Sejf gry", "sciezka": "B&C"}],
     "agent": {"tryb_domyslny": "praca", "model": "", "zdalnie": False, "limit_czasu_min": 30},
     "glos": {"model": "large-v3-turbo", "jezyk": "pl"},
+    "przewodnik": {"wlaczony": False},                         # przewodnik głosowy ElevenLabs wyłączony (D-253)
     "git": {"sciezki_panelu": ["panel/dane"]},
     "dozwolone_hosty": [],
 }
@@ -197,6 +198,9 @@ TYLKO_LOKALNE_SEKCJE = {"agent": ("zdalnie", "sciezka", "dozwolone_narzedzia"), 
                         "zadania_agenta": ("auto",),
                         # polecenia z Telegrama dla agenta tej osoby (/promot, bc/promoty.py) — też jej tokeny
                         "telegram_agent": ("wlaczony", "od_innych"),
+                        # przewodnik głosowy (bc/przewodnik.py, D-253): rozmowa wydaje kredyty ElevenLabs właściciela
+                        # klucza — włącza go tylko on na swoim komputerze
+                        "przewodnik": ("wlaczony",),
                         # zakładka Marketing (bc/marketing.py, bc/postiz.py): klucz API Postiz publikuje na kontach
                         # gry, więc ani klucz, ani adres serwera, ani wybór kont nie mogą przyjść z publicznego repo
                         "postiz": ("klucz", "adres", "konta")}

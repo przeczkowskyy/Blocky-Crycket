@@ -147,7 +147,13 @@ Zakładka **Sesja** (dodana 13.11.2026 na prośbę Karola, czeka na zgodę jak c
 - **Kolejka nie przestawia się w rozmowie:** od startu rozmowy z przewodnikiem numery spraw są stałe, nowe sprawy dochodzą na koniec, a odświeżenie trzyma na ekranie tę samą sprawę (7.12 nowy raport przesunął kolejkę i odpowiedź trafiła do złej sprawy).
 - **Ustalenia spoza kolejki:** narzędzie przewodnika `zapisz_ustalenie` (tytuł, treść) dopisuje na końcu [[Rejestr decyzji]] nową decyzję ✅ z podpisem osoby przy tym ekranie i źródłem „ustalone na głos w rozmowie z przewodnikiem” (trasa `POST /api/sejf/decyzje/nowa`; w chmurze przez skrzynkę, wpis `ustalenie`). Po rozmowie agent porównuje wpis z zapisem rozmowy i dopisuje szczegóły.
 - **Pytanie nieaktualne głosem:** `zapisz_odpowiedz` z `nieaktualne: true` zapisuje odpowiedź zaczynającą się od „nieaktualne” — pytanie znika z kolejki.
-- **Zapis rozmowy sam:** panel co 15 minut pobiera z ElevenLabs zakończone rozmowy z przewodnikiem do danych lokalnych (`przewodnik/rozmowy` w folderze danych panelu, poza repozytorium; z wywołaniami narzędzi). Od razu: `python panel/narzedzia/przewodnik.py rozmowy`.
+- **Zapis rozmowy sam:** panel co 15 minut pobiera z ElevenLabs zakończone rozmowy z przewodnikiem do danych lokalnych (`przewodnik/rozmowy` w folderze danych panelu, poza repozytorium; z wywołaniami narzędzi). Od razu: `python panel/narzedzia/przewodnik.py rozmowy`. Od 8.12 (D-253) pętla stoi razem z przewodnikiem.
+
+### Przewodnik głosowy wyłączony od 8.12.2026 (D-253)
+- **Dlaczego:** przewodnik ElevenLabs okazał się za drogi — minuta rozmowy ok. 600 kredytów, sesja 7.12 (23 min) zjadła prawie połowę miesięcznego planu Starter. Karol zdecydował: wyłączyć i zostawić uśpiony.
+- **Jak teraz:** sprawy w Sesji załatwiacie kliknięciem — przycisk „Otwórz sprawy” na kaflu Sesji, potem karty z „Akceptuję”, „Do poprawy” albo odpowiedzią. Pasek przewodnika na dole znika.
+- **Rozmowa między Wami zostaje:** w pokoju Sesja przycisk „Rozmowa głosowa” łączy Karola i Pawła głosem wprost między przeglądarkami, bez usługi mowy i bez nagrywania.
+- **Powrót:** kod i agent zostają uśpione. Włącza je konfiguracja lokalna właściciela klucza (`"przewodnik": {"wlaczony": true}`) i zmienna `PRZEWODNIK` w `panel/chmura/wrangler.jsonc` — szczegóły w `panel/README.md`. Wspólny plik konfiguracji z repozytorium przewodnika nie włączy.
 
 ## Wytwórnia: gry i pomysły (od 20.11.2026, D-115)
 Zakładka **Wytwórnia** (na telefonie w „Więcej”) czyta folder [[00 Wytwórnia pomysłów]]:

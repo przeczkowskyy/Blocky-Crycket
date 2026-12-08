@@ -8,6 +8,12 @@ Klucz: zmienna ELEVENLABS_API_KEY w środowisku albo w pliku `.env` w głównym 
 poza gitem). Definicja agenta (polecenie, narzędzia, głos) leży w `panel/przewodnik/agent.json`, a identyfikator
 utworzonego agenta w `panel/przewodnik/id.json` — identyfikator nie jest sekretem, bo agent wymaga adresu z podpisem.
 Agenta tworzy i aktualizuje `panel/narzedzia/przewodnik.py`.
+
+Od 8.12.2026 przewodnik jest wyłączony (D-253): minuta rozmowy kosztowała ok. 600 kredytów ElevenLabs, a jedna
+sesja 7.12 (23 min) zjadła prawie połowę miesięcznego planu Starter. Kod zostaje uśpiony. Włącza go tylko
+konfiguracja lokalna właściciela klucza (`{"przewodnik": {"wlaczony": true}}` w konfiguracja.lokalna.json), bo
+rozmowa wydaje jego kredyty — wspólny plik z repozytorium go nie włączy. Bez przewodnika ekran wraca do trybu
+bez niego: sprawy w Sesji załatwia się kliknięciem.
 """
 import datetime
 import io
@@ -51,6 +57,18 @@ def klucz():
     return ""
 
 
+POWOD_WYLACZONY = "przewodnik głosowy jest wyłączony (za drogi w ElevenLabs, D-253) — sprawy w Sesji załatwiacie kliknięciem"
+
+
+def wlaczony():
+    """Czy przewodnik jest włączony na tym komputerze — domyślnie nie (D-253). Zmienna BC_PRZEWODNIK_WLACZONY=1
+    służy testom; na co dzień tylko konfiguracja lokalna (klucz zastrzeżony w rdzen.TYLKO_LOKALNE_SEKCJE)."""
+    if os.environ.get("BC_PRZEWODNIK_WLACZONY") == "1":
+        return True
+    p = rdzen.konfiguracja().get("przewodnik")
+    return isinstance(p, dict) and p.get("wlaczony") is True
+
+
 def agent_id():
     d = rdzen.czytaj_json(os.environ.get("BC_PRZEWODNIK_ID") or PLIK_ID, {}) or {}
     v = d.get("agent_id") if isinstance(d, dict) else None
@@ -89,6 +107,8 @@ def limit_planu():
 
 
 def stan():
+    if not wlaczony():                                         # przed odczytem planu: wyłączony nie woła ElevenLabs
+        return {"dostepny": False, "powod": POWOD_WYLACZONY, "wylaczony": True}
     k, a = klucz(), agent_id()
     powod = "" if (k and a) else ("brak klucza ElevenLabs w pliku .env" if not k else "agent nie jest jeszcze utworzony")
     if k and a:
@@ -217,7 +237,7 @@ def _petla_zapisow():
     time.sleep(60)
     while True:
         try:
-            if klucz() and agent_id():
+            if wlaczony() and klucz() and agent_id():         # wyłączony: nowych rozmów nie ma, nie pytamy usługi
                 w = zapisz_rozmowy()
                 if w["nowe"]:
                     rdzen.log("przewodnik: zapis %d nowych rozmów pobrany do danych lokalnych (do porównania z sejfem)"
