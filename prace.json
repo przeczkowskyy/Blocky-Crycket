@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-08T23:15:21+01:00",
+ "aktualizacja": "2026-12-08T23:18:50+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -16,21 +16,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "sala-jasna-podglad",
-   "tytul": "Jasna sala wyboru klasy: dopracowanie podgladu",
-   "stan": "w_toku",
-   "start": "2026-12-08T23:15:21+01:00",
-   "koniec_szacowany": "2026-12-09T00:15:21+01:00",
-   "aktualizacja": "2026-12-08T23:15:21+01:00",
-   "obszary": [
-    "mapa:wybor_klasy_jasna",
-    "studio:WyborKlasyJasnaPodglad",
-    "swiat/wybor_klasy_jasna/**"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
