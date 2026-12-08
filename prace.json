@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-08T23:21:15+01:00",
+ "aktualizacja": "2026-12-08T23:26:44+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -24,9 +24,10 @@
    "id": "sala-jasna-podglad",
    "tytul": "Jasna sala wyboru klasy: szare pierscienie przy podescie",
    "stan": "w_toku",
+   "etap": "zblizanie do referencji: kolory, cienkie kontury",
    "start": "2026-12-08T23:21:15+01:00",
-   "koniec_szacowany": "2026-12-08T23:51:15+01:00",
-   "aktualizacja": "2026-12-08T23:21:15+01:00",
+   "koniec_szacowany": "2026-12-09T00:56:43+01:00",
+   "aktualizacja": "2026-12-08T23:26:43+01:00",
    "obszary": [
     "studio:WyborKlasyJasnaPodglad",
     "swiat/wybor_klasy_jasna/*"
