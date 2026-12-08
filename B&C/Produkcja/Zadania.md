@@ -187,7 +187,6 @@ tags: [produkcja, zadania]
 - [x] 2026-12-03: Panel: decyzje z jednym podpisem w kolejce pokoju Sesja — zgoda, brak zgody, do rozmowy albo nieaktualna; także pod adresem w chmurze (D-227) #gra/wspolne
 - [x] 2026-12-03: Panel: przyciski neonowe — świecąca obwódka, kolor według znaczenia (prośba Karola) #gra/wspolne
 - [x] 2026-12-08: Panel: przewodnik głosowy ElevenLabs wyłączony (za drogi) — Sesja na kliknięciach, lokalnie i w chmurze; kod uśpiony (D-253) · agent: Karol #gra/wspolne
-- [ ] Karol: na koncie ElevenLabs wyłączyć odnowienie planu Starter przed 5.01.2027 — przewodnik jest wyłączony (D-253); klucz w `.env` może zostać · Karol · #średni #gra/wspolne
 - [ ] Panel: w niskim oknie (do ok. 800 px) kafle Dziś i Sesja ucinają zawartość — poprawić układ kafli #gra/wspolne
 - [ ] Paweł: przejść w nowym panelu decyzje czekające na jego podpis (są na końcu kolejki, od najnowszych; nieaktualne zamknąć przyciskiem) #gra/wspolne
 - [ ] Panel: we wspólnej rozmowie pokazać obu osobom decyzję, którą potwierdza jedna z nich (dziś każdy widzi tylko decyzje czekające na niego) #gra/wspolne
