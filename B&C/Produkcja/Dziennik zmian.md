@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-09 noc · Claude Code u Pawła (warunki Pawła do przebudowy miasteczka)
+- **Polecenie Pawła (czat):** „ważne do decyzji dla Karola dopisz, że wóz handlarza ma być postawiony według starego opisu/pomysłu, jak już stał w tym miasteczku, wiadomo, żeby budynki miały interiory oraz żeby były tam NPC”.
+- **Zrobione:** warunki dopisane do pytania 200 (dla Karola), propozycji D-262, zadania i opisu raportu `r-20261209-004528-437c`: wóz handlarza według D-202 i tak, jak stoi dziś na placu handlarza (`swiat/woz_handlarza/`), budynki z wnętrzami, NPC. Statusy bez zmian (D-262 dalej propozycja).
+- **Notatki:** [[Pytania otwarte]] (200), [[Rejestr decyzji]] (D-262), [[Zadania]].
+
 ## 2026-12-09 noc · Claude Code u Pawła (makieta miasteczka, wersja 2 — do decyzji Karola)
 - **Polecenia Pawła (czat, 9.12):** „pokaż mi na kamerze, żebym mógł tam polatać”, „postaw tam moją postać, żebym mógł się tam przejść”, potem „rzuć to Karolowi jako decyzja o ewentualnej przebudowie, ulepszając to jeszcze bardziej, dbając o najmniejsze szczegóły i szerszą zabudowę miasteczka, żeby nie było pustych przestrzeni” i „żeby wyglądało jak najbardziej… oryginalnemu stylowi z tamtej referencji… odnośnie tej sali”.
 - **Zrobione:** `swiat/miasteczko_jasne/generuj.py` rozbudowany (8943 części, było 4159): 24 domy w zwartych rzędach dookoła i 3 pełne domy przy placyku, twierdza za Bramą Twierdzy, las za Bramą Leśną, wzgórza, skały za Wrotami Lochów, baszty na murach, pnącza; na budynkach lukarny, gont na mijankę, wiatrownice z gałkami, kamienie w tynku, słoje i głowice belek, skrzyżowane miecze nad paleniskiem kuźni; na ziemi medalion z łapą, dojścia z bruku do trzech bram, wóz handlarza, worki, ławki, donice, rabaty, drogowskaz, kryształy przy portalu, gniazda z jajkami, budy i koryto w zagrodzie, kocioł i księgi przy sklepie, kosze kwiatów na latarniach. Kontener `Workspace/MiasteczkoJasnePodglad` odbudowany; miasteczko w grze, generator Karola i `Lighting` bez zmian.
