@@ -1,0 +1,19 @@
+{
+ "id": "r-20261208-193547-03ff",
+ "tytul": "7 kapturów bez maski — w grze",
+ "opis_md": "Karol zakreślił 7 kapturów (Zwiadowca z Worka, Kłusownik, Szperacz, Rechotek, Papuga, Łowca Błędnych Ogników, Ninja): „ta maska mi się nie podoba, w ogóle bym ją wyrzucił”.\n\n- **Zmiana:** bez listew przy policzkach i bez pasa na brodzie — twarz kota odsłonięta cała; kołnierz tylko na barkach i karku.\n- **Ozdoby z brody:** sznurek i szyszka zwisają z rogów kaptura, klejnot Łowcy (świeci, iskry) jest na czole.\n- **W grze:** nowe modele 7 hełmów w ReplicatedStorage/ZbrojeKota (te same przedmioty, nowa wersja). Pozostałe 37 hełmów bez zmian — Karol: „reszta jest ok”.\n- **Kontrola:** głowa przykryta, w spoczynku nic nie przenika, ruch jak przed zmianą. Próba Play razem z klatami Lasu dziś wieczorem.\n\nPlansza: ikona | było (przód, bok, tył) | jest (przód, bok, tył, 3/4).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-08T19:35:47+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/ZbrojeKota",
+   "etykieta": "Zbroje kota"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

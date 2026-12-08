@@ -62,3 +62,6 @@ swiat/postacie/wynik/klaty_nowe/*_pas_*
 swiat/postacie/wynik/klaty_nowe/*_buty_*
 swiat/postacie/wynik/klaty_nowe/*_rekawice_*
 swiat/postacie/wynik/klaty_nowe/las_*_ikony.png
+# kaptury bez maski (helmy_nowe.py, Karol 8.12.2026): GLB, siatki i tekstury odtwarza `helmy_nowe.py buduj`, w repo tylko plansza
+swiat/postacie/wynik/helmy_nowe/*
+!swiat/postacie/wynik/helmy_nowe/kaptury_bez_maski_plansza.jpg

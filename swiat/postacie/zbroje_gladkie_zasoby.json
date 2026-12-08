@@ -3,9 +3,9 @@
   "zgoda": "Karol 2026-11-14: modele i materiały do gry B&C bez pytania, póki gra jest w testach",
   "unique_ninja_helm": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_ninja_helm.glb",
-    "sha256": "960da78b42ea8df18a8d33dd173d3220c3660aec28bee3d8127f45d22ef01b84",
-    "czas": "2026-12-04 21:46",
+    "plik": "swiat/postacie/wynik/helmy_nowe/unique_ninja_helm.glb",
+    "sha256": "c4b982074390cc0fffb764de9dee0e0da1dc521e93491cc5ee499d493e69cf2b",
+    "czas": "2026-12-08 19:34",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -15,11 +15,21 @@
         "operacja": "d8b2d609-17f9-41a6-bd9b-cf8cea6743e0",
         "asset": "122296274281636",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_ninja_helm.glb",
+        "sha256": "960da78b42ea8df18a8d33dd173d3220c3660aec28bee3d8127f45d22ef01b84",
+        "czas": "2026-12-04 21:46",
+        "operacja": "a3204e07-ee6b-432e-9d5e-7b872589c8cc",
+        "asset": "114121300664440",
+        "moderacja": "Approved"
       }
     ],
-    "operacja": "a3204e07-ee6b-432e-9d5e-7b872589c8cc",
-    "asset": "114121300664440",
-    "moderacja": "Approved"
+    "operacja": "54db7641-c0de-4114-bfc0-4428c088145e",
+    "asset": "81644749459412",
+    "moderacja": "Approved",
+    "use": true
   },
   "unique_ninja_klata": {
     "etap": "zasob",
@@ -149,12 +159,24 @@
   },
   "legenda_lowca_ognikow_helm": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_lowca_ognikow_helm.glb",
-    "sha256": "cc5a3349d637d2bb26cba903b8610035dce499e774862ef0b8851fb4d380763f",
-    "czas": "2026-12-04 19:51",
-    "operacja": "ab2c6035-4db3-49f6-a173-800fbfa21825",
-    "asset": "74438851593867",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/helmy_nowe/legenda_lowca_ognikow_helm.glb",
+    "sha256": "3343a717742942292164ec354e5a4e702724491b62b04d3656e38bba7b5e9b6e",
+    "czas": "2026-12-08 19:33",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_lowca_ognikow_helm.glb",
+        "sha256": "cc5a3349d637d2bb26cba903b8610035dce499e774862ef0b8851fb4d380763f",
+        "czas": "2026-12-04 19:51",
+        "operacja": "ab2c6035-4db3-49f6-a173-800fbfa21825",
+        "asset": "74438851593867",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "4f8bee2d-363d-489b-b8ec-30c0fa0c95eb",
+    "asset": "80280945352885",
+    "moderacja": "Approved",
+    "use": true
   },
   "legenda_lowca_ognikow_klata": {
     "etap": "zasob",
@@ -667,12 +689,24 @@
   },
   "bagno_szperacz_helm": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_szperacz_helm.glb",
-    "sha256": "de0219765b15228fc61b1b019b6878047d0a7ebad931b2741dd6714bbfbce243",
-    "czas": "2026-12-04 23:38",
-    "operacja": "c4c75146-48d1-4722-8f20-552662eb26a9",
-    "asset": "83837374778525",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/helmy_nowe/bagno_szperacz_helm.glb",
+    "sha256": "22ca4563cf7226a14e3c7a58cf795a89b85bee870bce02508bf94594ac258c1b",
+    "czas": "2026-12-08 19:33",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_szperacz_helm.glb",
+        "sha256": "de0219765b15228fc61b1b019b6878047d0a7ebad931b2741dd6714bbfbce243",
+        "czas": "2026-12-04 23:38",
+        "operacja": "c4c75146-48d1-4722-8f20-552662eb26a9",
+        "asset": "83837374778525",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "efdf3676-69e2-41f5-b459-b50575610b9d",
+    "asset": "112350690033881",
+    "moderacja": "Approved",
+    "use": true
   },
   "bagno_szperacz_klata": {
     "etap": "zasob",
@@ -824,12 +858,24 @@
   },
   "bagno_rechotek_helm": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_rechotek_helm.glb",
-    "sha256": "db486197a5ee917aa6d1b6e25b6198dbbe92d48146dc48d37d729ca6765020c0",
-    "czas": "2026-12-04 23:42",
-    "operacja": "e9ce9a6e-a0a4-4345-beaf-ae91c834231c",
-    "asset": "82358875645308",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/helmy_nowe/bagno_rechotek_helm.glb",
+    "sha256": "c184f8f29ef8f826f6f6c54232e63d81027d8146472eb70f20542c49aaba9d5e",
+    "czas": "2026-12-08 19:33",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_rechotek_helm.glb",
+        "sha256": "db486197a5ee917aa6d1b6e25b6198dbbe92d48146dc48d37d729ca6765020c0",
+        "czas": "2026-12-04 23:42",
+        "operacja": "e9ce9a6e-a0a4-4345-beaf-ae91c834231c",
+        "asset": "82358875645308",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "185b1bff-eafd-47fa-8b13-ec7e21977cf1",
+    "asset": "126248098273822",
+    "moderacja": "Approved",
+    "use": true
   },
   "bagno_rechotek_klata": {
     "etap": "zasob",
@@ -1630,9 +1676,9 @@
   },
   "dzungla_papuga_helm": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_papuga_helm.glb",
-    "sha256": "0881782628f4a97f799e89bdfb2a31f6cdf9e494f88a062f28a485dda091dbcd",
-    "czas": "2026-12-05 13:31",
+    "plik": "swiat/postacie/wynik/helmy_nowe/dzungla_papuga_helm.glb",
+    "sha256": "6bf486556692b999714016ded4177ec972fb8cfef7c771d125b19660dd446ea8",
+    "czas": "2026-12-08 19:33",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1642,11 +1688,21 @@
         "operacja": "092ec79c-0b48-4f58-b2d2-8cd421d2057f",
         "asset": "93603546956848",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_papuga_helm.glb",
+        "sha256": "0881782628f4a97f799e89bdfb2a31f6cdf9e494f88a062f28a485dda091dbcd",
+        "czas": "2026-12-05 13:31",
+        "operacja": "0e09159e-805b-4710-ac62-43a576b56f05",
+        "asset": "126867527862299",
+        "moderacja": "Approved"
       }
     ],
-    "operacja": "0e09159e-805b-4710-ac62-43a576b56f05",
-    "asset": "126867527862299",
-    "moderacja": "Approved"
+    "operacja": "97e797e9-1708-4ba1-88f6-934a3e3d2d03",
+    "asset": "72511516381037",
+    "moderacja": "Approved",
+    "use": true
   },
   "dzungla_papuga_klata": {
     "etap": "zasob",
@@ -1941,11 +1997,23 @@
   },
   "zwiad_kaptur_z_worka": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_kaptur_z_worka.glb",
-    "sha256": "dc2a9c000e4d989dc3d1fc782dde95ad1f66a1d5d200b2cb16111d8962c1bdcc",
-    "czas": "2026-12-05 04:39",
-    "operacja": "b3ab01c0-2468-47fb-b073-7685168f5b13",
-    "asset": "135472823500041",
+    "plik": "swiat/postacie/wynik/helmy_nowe/zwiad_kaptur_z_worka.glb",
+    "sha256": "2028f98b9a17039e6fa3df488bfb32ebbc869a9b31ee0dff6860ea6e90f9399d",
+    "czas": "2026-12-08 19:32",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_kaptur_z_worka.glb",
+        "sha256": "dc2a9c000e4d989dc3d1fc782dde95ad1f66a1d5d200b2cb16111d8962c1bdcc",
+        "czas": "2026-12-05 04:39",
+        "operacja": "b3ab01c0-2468-47fb-b073-7685168f5b13",
+        "asset": "135472823500041",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "61e6607d-a526-44f0-92c8-f1ccc38c60f5",
+    "asset": "74321489532203",
     "moderacja": "Approved",
     "use": true
   },
@@ -2102,9 +2170,9 @@
   },
   "zwiad_kaptur_klusownika": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_kaptur_klusownika.glb",
-    "sha256": "3bd2e45bc7b7b1957b029f101845ff9847cbf008c853818b61ed45dfc6b984f9",
-    "czas": "2026-12-05 13:29",
+    "plik": "swiat/postacie/wynik/helmy_nowe/zwiad_kaptur_klusownika.glb",
+    "sha256": "ea481365d4b3591d2d92c5cbd559b0fb781c45e54188207722df3328ef629784",
+    "czas": "2026-12-08 19:33",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -2114,10 +2182,20 @@
         "operacja": "609adb60-d25e-4d7a-b44e-dd9ceaa76a64",
         "asset": "97219974843643",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/zwiad_kaptur_klusownika.glb",
+        "sha256": "3bd2e45bc7b7b1957b029f101845ff9847cbf008c853818b61ed45dfc6b984f9",
+        "czas": "2026-12-05 13:29",
+        "operacja": "ef19e6c1-c427-461c-b07f-26a6d630bd53",
+        "asset": "83318855737050",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "ef19e6c1-c427-461c-b07f-26a6d630bd53",
-    "asset": "83318855737050",
+    "operacja": "31c8dd1d-9a90-40c8-ba92-63341c33c530",
+    "asset": "87790814791104",
     "moderacja": "Approved",
     "use": true
   },
