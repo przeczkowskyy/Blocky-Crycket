@@ -1,0 +1,21 @@
+# Makiety UI w stylu Candy Sky — jedno miejsce
+
+Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budowy — w grze nic z tego jeszcze nie ma (budowa dopiero na hasło Pawła). Opisy i decyzje są w sejfie `B&C/` — ten folder to tylko obrazy.
+
+| Plik | Co pokazuje | Decyzja | Stan |
+|---|---|---|---|
+| `01_hud.jpg` | HUD: kolorowe guziki, pasek XP na dole, aktywne mikstury obok liczników | D-255 (mikstury); pytanie 188 (HUD) | HUD czeka na akceptację |
+| `02_ekwipunek.jpg` | Ekwipunek: strzałki i kropki stron, siatka 6 × 3, kafelki statystyk z nazwą i liczbą | D-254, D-255 | przyjęte |
+| `03_karta_przedmiotu.png` | Karta podpowiedzi: bez wymogu poziomu, zaklęcie pod kreską, liczby do czterech cyfr | D-252, D-255 | przyjęte |
+| `03b_karta_bez_zaklecia.png` | Karta przedmiotu bez zaklęcia (krótsza) | — (założenie agenta) | do potwierdzenia przy budowie |
+| `04_menu_kolowe.jpg` | Menu kołowe przedmiotu: SELL i CANCEL (przy budowie jeszcze mniejsze koło) | D-255 | przyjęte |
+| `05_drzewko_player.jpg` | Drzewko skilli, zakładka Player: białe kafle, kolor gałęzi po zakupie | D-256 | przyjęte |
+| `06_drzewko_pets.jpg` | Drzewko skilli, zakładka Pets w większym przybliżeniu, stan SOON | D-256 | przyjęte |
+| `07_drzewko_animacja_napelniania.gif` | Animacja napełniania: Diamenty lecą z licznika (nagrana na starszych kolorach kafli) | D-256 | przyjęte |
+| `08_indeks_items.jpg` | Index, zakładka ITEMS: zestawy w dwóch kolumnach, zakładki krain | pytanie 193 | czeka na ocenę |
+| `09_indeks_pets.jpg` | Index, zakładka PETS: 15 petów w trzech jajkach na jednym ekranie | pytanie 193 | czeka na ocenę |
+
+Uwagi:
+- Ikony statystyk w `02_ekwipunek.jpg` dorysował generator (księga z krzyżem, miecz przy STR). W grze wchodzi wspólny zestaw `assets/processed/StatIkony` (D-256).
+- Przedmioty w plecaku na `02_ekwipunek.jpg` to dawne rendery użyte jako przykład; w grze są ikony 2D.
+- Starsze makiety (ciemne drzewko i sklep z 30.11.2026, wcześniejsze wersje kolorów drzewka) usunięte 8.12.2026 na prośbę Pawła — są w historii gita i w raportach panelu.

@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 noc · Claude Code u Pawła (drzewko: wersja 4; makiety w jednym folderze; makieta okna Index)
+- **Decyzja Pawła (czat), dopisek do D-256:** drzewko w wersji kolorów 4 (białe kafle, kolor po zakupie); zakładka Pets na razie w większym przybliżeniu. Pytanie 192 zamknięte.
+- **Folder makiet (prośba Pawła):** usunięte `assets/makiety/2026-11-30/` (ciemne drzewko, sklep) i robocze wersje z 8.12; aktualne makiety zebrane w `assets/makiety/candy-sky/` ze spisem `README.md` — HUD, ekwipunek, karta, menu kołowe, drzewko, Index.
+- **Makieta okna Index w Candy Sky** (polecenie Pawła): zakładki ITEMS i PETS, bez nowej generacji; raport `r-20261208-214808-4223`, pytanie 193. Do gry nic nie trafiło.
+- **Notatki i pliki:** [[Rejestr decyzji]] (D-256), [[Pytania otwarte]] (192, 193), [[Okno drzewka umiejętności]], [[Okno Index i podpowiedź przedmiotu (propozycja)]], [[Okno sklepu Robux (propozycja)]], [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]], [[Zadania]].
+
 ## 2026-12-08 noc · Claude Code u Pawła (drzewko Candy Sky: podgląd zakładki Pets, wstępny wybór wersji 4)
 - **Paweł (czat):** „drzewko gralibyśmy wariant 4 chyba” — wstępny wybór, zapisany pod pytaniem 192 (zostaje otwarte); prośba o podgląd zakładki Pets.
 - **Makieta zakładki Pets w wersji 4** (programem, zero kredytów): układ z danych gry, nowy stan SOON. Do gry nic nie trafiło.

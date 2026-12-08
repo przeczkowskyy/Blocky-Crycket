@@ -21,6 +21,14 @@ tags: [ui, index, przedmioty, pety, sklep, ekwipunek, umiejętności]
 ## Pliki
 `src/gui/OknoIndeksu.model.json`, `src/gui/Awans.model.json` (`tools/okno_indeksu_build_gui.py`, grafika `tools/okno_indeksu_ui.py`), `src/client/OknoIndeksuClient.client.luau`, `src/client/AwansClient.client.luau`, `src/client/PodpowiedzPrzedmiotu.luau`, `src/client/ShopClient.client.luau`, `src/client/EquipmentPanelClient.client.luau`, `tools/shop_build_gui.py`, `tools/eq_skille_build.py` (wołany z `tools/eq_build_gui.py`), grafiki slotów: `tools/skille_ui.py`.
 
+## Wersja Candy Sky — makieta 8.12.2026 (propozycja, nic nie wdrożone)
+Polecenie Pawła z 8.12 (czat z agentem): przerobić Index pod styl Candy Sky, obie zakładki. Raport `r-20261208-214808-4223`, pytanie 193, obrazy `assets/makiety/candy-sky/08_indeks_items.jpg` i `09_indeks_pets.jpg`.
+- **Okno:** ta sama ramka i żółty baner co drzewko i ekwipunek; zakładki PETS / ITEMS u góry po lewej (jak PLAYER / PETS w drzewku), po prawej pasek postępu całej kolekcji („FOUND 27 / 105”); białe wnętrze jak plecak.
+- **ITEMS:** zakładki krain FOREST / SWAMP / JUNGLE / UNIQUE w kolorach, każda z licznikiem; zestawy jako karty w **dwóch kolumnach** — cała kraina klasy na jednym ekranie bez przewijania. Karta: nazwa, poziom, rzadkość, licznik części, komplet ze złotą obwódką. Część znaleziona: ramka rzadkości z arkusza ekwipunku (te same ramki co w plecaku); nieznaleziona: pusty slot, sylwetka, pytajnik, „???” (D-241 bez zmian).
+- **PETS:** wszystkie 15 petów na jednym ekranie w trzech pasach według jajka, bez zakładek krain; znaleziony — ramka rzadkości, nazwa, rzadkość, premia; nieznaleziony — sylwetka i „???”, ale z rzadkością i jajkiem, z którego się wykluwa (**zmiana względem dziś**, do decyzji w pytaniu 193). Gdy petów przybędzie, pasy przewijają się w pionie.
+- **Uwagi agenta (D-114):** (1) Wojownik ma 7 części w zestawie — kafelek 97 px na ekranie 1920 (ok. 5% szerokości), na telefonie do sprawdzenia; wyjście awaryjne: jedna kolumna z przewijaniem; (2) liczniki na zakładkach, kartach i pasek u góry dają graczowi cel kolekcji — dziś jest tylko jeden licznik; (3) pokazanie rzadkości nieznalezionego peta mówi, na co polować, ale odbiera część niespodzianki — dlatego pytanie; (4) liczby i stany na makiecie są przykładowe, obrazki petów wycięte z renderów Karola (w grze zostaje podobizna 3D).
+- **Jak powstała:** bez nowej generacji — okno, baner, X i pigułki z arkusza drzewka, ramki rzadkości i puste sloty z arkusza ekwipunku, ikony z `assets/processed/ZbrojeIkony`, `ZestawyIkony`, `BronieEfektyIkony`; skrypty w `scratchpad` sesji (`indeks_candy_makieta.py`, `indeks_pety_wytnij.py`).
+
 ## Do ustalenia
 - Nazwy przedmiotów w katalogu Karola są po polsku, a reszta interfejsu po angielsku.
 - Rzadkość przedmiotów: dziś każdy przedmiot to „COMMON” — system epików i legend czeka na decyzję ([[Rzadkość przedmiotów — zwykłe, epickie, legendarne, sekretne (propozycja)]], pytanie 96).

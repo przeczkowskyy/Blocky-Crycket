@@ -2055,8 +2055,18 @@ Dopisek 8.12: Paweł na razie nie decyduje — „to są te stare itemy, któryc
 - Do wyboru: 1 / 2 / 3 / 4 / inna: …
 - Zdanie agenta: 2 — od razu widać trzy gałęzie, jasne ikony umiejętności czytają się bez nowej generacji, okno zostaje jasne jak ekwipunek.
 Gra: bc
-Rozstrzyga w części: D-256 (animacja napełniania, skróty statystyk, ikony)
+Rozstrzyga: D-256
 
 Szczegóły: wcześniejsze raporty `r-20261208-211139-94e4` i `r-20261208-212146-b1f2`; opis i prompt w [[Okno drzewka umiejętności]] (sekcja „Wersja Candy Sky”). Wersja 3 ma najmocniejszy kontrast, ale odstaje od jasnego ekwipunku. Wersja 4 wymaga przerysowania dwóch ikon (Dive Strike, Agility — jedna generacja, 1,5 kredytu). Do rozważenia przy każdej: kilka kryształów w rogach zamiast dawnej jaskini.
 Dopisek 8.12 (Paweł na czacie): „ogólnie drzewko gralibyśmy wariant 4 chyba. Tak myślę” — wstępny wybór wersji 4, bez potwierdzenia; poprosił o podgląd zakładki Pets. Podgląd Pets w wersji 4: raport `r-20261208-213815-aa4f`. Pytanie zostaje otwarte do potwierdzenia po obejrzeniu obu zakładek. Zdanie agenta (D-114): polecałem 2, ale 4 też się broni (najczystsza, kolor nagradza zakup); koszt różnicy to przerysowanie dwóch ikon — Dive Strike i Agility — jedną generacją (1,5 kredytu).
+**Odpowiedź:** Paweł 8.12.2026 na czacie z agentem: „Zostanę przy 4. wersji, bo mi się po prostu najbardziej podoba” — wersja 4 (białe kafle, kolor po zakupie); zakładka Pets na razie w większym przybliżeniu.
+
+## 193. Index w stylu Candy Sky: przyjąć makietę?
+- Makieta obu zakładek (ITEMS i PETS): raport `r-20261208-214808-4223`, obrazy `assets/makiety/candy-sky/08_indeks_items.jpg` i `09_indeks_pets.jpg`. W grze nic się nie zmieniło.
+- Do wyboru: tak / popraw: …
+- Zestawy w dwóch kolumnach (cała kraina na jednym ekranie, kafelek 97 px na 1920): tak / jedna kolumna z przewijaniem.
+- Nieznaleziony pet pokazuje rzadkość i jajko, z którego się wykluwa: tak / samo „???” jak dziś.
+Gra: bc
+
+Szczegóły: opis i uwagi agenta w [[Okno Index i podpowiedź przedmiotu (propozycja)]] (sekcja „Wersja Candy Sky”). Zrobione bez nowej generacji, z części drzewka i ekwipunku. Nieznalezione przedmioty zostają zakryte jak dziś (D-241). Wojownik ma 7 części w zestawie — rozmiar kafelka na telefonie do sprawdzenia przy budowie.
 **Odpowiedź:**

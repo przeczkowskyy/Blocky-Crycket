@@ -78,3 +78,6 @@ Przykładowy prompt (Glossy Ink: stały początek, środek, stały koniec, negat
 
 Negative Prompt: realistic 3D, photorealism, plastic texture, blurry, external drop shadow, elements sticking out of frame, broken borders, cropped text, dark gloomy teal palette, square text brackets "[+]", stat progress bars, character inside portrait frame, floating map pins.
 ```
+
+## Makiety Candy Sky w jednym miejscu (Paweł 8.12.2026)
+Aktualne makiety wszystkich okien leżą w `assets/makiety/candy-sky/` (spis i stan każdej w `README.md` tego folderu): HUD, ekwipunek, karta przedmiotu, menu kołowe, drzewko (Player, Pets, animacja), Index (ITEMS, PETS). Nowa makieta okna trafia tam od razu; wersje odrzucone nie. Starsze makiety (30.11) usunięte na prośbę Pawła.

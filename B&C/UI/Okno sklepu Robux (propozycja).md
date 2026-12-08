@@ -12,7 +12,7 @@ Okno zakupów za Robuxy z D-202 według polecenia Pawła z 30.11. To **makieta d
 - **Okno:** zakapturzona postać po prawej rozpościera płaszcz — podszewka płaszcza jest polem okna (grafika `SklepHandlarzOkno`). Napisy natywnie w Roblox.
 - **Jedna przewijana lista** z sekcjami **BUNDLES / GAME PASSES / GEMS**. Trzy zakładki u góry nie przełączają widoku, tylko **przewijają listę do sekcji** (Paweł: „żeby to UI było rozwijaną listą”).
 - **Karta produktu:** ikona, nazwa, krótki opis, zielony przycisk z ceną w Robuxach wprost. Bez losowań (D-015).
-- **Makieta:** `assets/makiety/2026-11-30/makieta_sklep.jpg`.
+- **Makieta:** była w `assets/makiety/2026-11-30/makieta_sklep.jpg` — folder usunięty 8.12.2026 na prośbę Pawła (cały UI idzie pod Candy Sky); plik został w historii gita.
 
 ### Produkty na makiecie (atrapy — nazwy i ceny robocze)
 | Sekcja | Produkt | Ikona |
