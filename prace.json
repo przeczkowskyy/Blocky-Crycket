@@ -2,20 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-08T21:44:41+01:00",
- "prace": [
-  {
-   "id": "wydanie-prywatne",
-   "tytul": "Prywatna publikacja do testu na telefonie",
-   "stan": "w_toku",
-   "start": "2026-12-08T21:44:40+01:00",
-   "koniec_szacowany": "2026-12-08T22:24:40+01:00",
-   "aktualizacja": "2026-12-08T21:44:40+01:00",
-   "obszary": [
-    "studio:wydanie"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-08T21:58:42+01:00",
+ "prace": []
 }
