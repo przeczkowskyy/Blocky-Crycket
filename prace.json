@@ -2,30 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-08T20:47:31+01:00",
+ "aktualizacja": "2026-12-08T21:00:14+01:00",
  "prace": [
-  {
-   "id": "klaty-las",
-   "tytul": "Klaty zbroi: Zwiadowca i Mag Lasu (8)",
-   "stan": "w_toku",
-   "etap": "kontrole 8 klat: zwiad1-3, mag1 gotowe; zwiad4, mag2-4 w toku",
-   "start": "2026-12-08T17:58:42+01:00",
-   "koniec_szacowany": "2026-12-08T21:30:00+01:00",
-   "aktualizacja": "2026-12-08T19:35:30+01:00",
-   "obszary": [
-    "model:las_zwiad1",
-    "model:las_zwiad2",
-    "model:las_zwiad3",
-    "model:las_zwiad4",
-    "model:las_mag1",
-    "model:las_mag2",
-    "model:las_mag3",
-    "model:las_mag4",
-    "swiat/postacie/klaty_nowe_las.py"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "klaty-las-gra",
    "tytul": "Klaty Lasu do gry (13)",
