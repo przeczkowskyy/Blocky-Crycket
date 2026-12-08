@@ -10096,7 +10096,40 @@
       "processed": "assets/processed/PetyIkony2D/jaguarek.png",
       "notes": "Higgsfield job 89b108ee, jeden arkusz 15 ikon; prompt w notatce Okno Index",
       "updated_at": "2026-12-08T20:56:05+00:00"
+    },
+    "JajkoIkonaLesne": {
+      "created_at": "2026-12-08T20:59:56+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D jajka jajko_lesne w pasie petów (D-257)",
+      "raw": "assets/raw/JajkaIkony2D",
+      "processed": "assets/processed/JajkaIkony2D/jajko_lesne.png",
+      "notes": "Higgsfield job fba9c6cc, jeden arkusz 3 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:59:56+00:00"
+    },
+    "JajkoIkonaBagienne": {
+      "created_at": "2026-12-08T20:59:56+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D jajka jajko_bagienne w pasie petów (D-257)",
+      "raw": "assets/raw/JajkaIkony2D",
+      "processed": "assets/processed/JajkaIkony2D/jajko_bagienne.png",
+      "notes": "Higgsfield job fba9c6cc, jeden arkusz 3 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:59:56+00:00"
+    },
+    "JajkoIkonaDzungli": {
+      "created_at": "2026-12-08T20:59:57+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "usage": "Index: ikona 2D jajka jajko_dzungli w pasie petów (D-257)",
+      "raw": "assets/raw/JajkaIkony2D",
+      "processed": "assets/processed/JajkaIkony2D/jajko_dzungli.png",
+      "notes": "Higgsfield job fba9c6cc, jeden arkusz 3 ikon; prompt w notatce Okno Index",
+      "updated_at": "2026-12-08T20:59:57+00:00"
     }
   },
-  "updated_at": "2026-12-08T20:56:05+00:00"
+  "updated_at": "2026-12-08T20:59:57+00:00"
 }

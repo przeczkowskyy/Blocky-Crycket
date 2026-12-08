@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 noc · Claude Code u Pawła (D-257: Index Candy Sky przyjęty; ikony jajek)
+- **Decyzja Pawła (czat) → D-257:** makieta Indexu przyjęta; zestawy w dwóch kolumnach bez przewijania; cienkie ramki; pety jako ikony 2D; nieznaleziony pet z pytajnikami jak dotychczas; w pasie jajka ikona jajka zamiast kolorowego kafla, licznik zostaje. Pytanie 193 zamknięte.
+- **Makieta PETS poprawiona:** trzy ikony jajek z jednego arkusza Higgsfield (Nano Banana 2.1, jedna wersja, 1,5 kredytu), wycięte do `assets/processed/JajkaIkony2D/`; nieznalezione pety bez rzadkości i jajka. Do gry i do Roblox nic nie trafiło (wgranie po „tak” Pawła).
+- **Notatki i pliki:** [[Rejestr decyzji]] (D-257), [[Pytania otwarte]] (193), [[Okno Index i podpowiedź przedmiotu (propozycja)]] (prompt arkusza jajek), [[Zadania]], raport `r-20261208-215957-8e8d`, `assets/makiety/candy-sky/09_indeks_pets.jpg`, `README.md`, `assets/manifest.json` (3 wpisy `JajkoIkona…`, czekają na akceptację).
+
 ## 2026-12-08 noc · Claude Code u Pawła (Index Candy Sky: cieńsze ramki, ikony 2D petów)
 - **Uwaga Pawła (czat):** „Tylko napewno ramki cieńsze jak w ekwipunku i możemy zrobić sobie ikonki 2D do petów bo te 3D słabo wyglądają”.
 - **Makieta poprawiona:** obwódka ramek rzadkości ok. 5 px, stała w obu zakładkach; pety jako ikony 2D — 15 sztuk na jednym arkuszu Higgsfield (Nano Banana 2.1, jedna wersja, 1,5 kredytu), wycięte do `assets/processed/PetyIkony2D/`. Do gry i do Roblox nic nie trafiło (wgranie po „tak” Pawła).

@@ -2068,6 +2068,7 @@ Dopisek 8.12 (Paweł na czacie): „ogólnie drzewko gralibyśmy wariant 4 chyba
 - Zestawy w dwóch kolumnach (cała kraina na jednym ekranie, kafelek 97 px na 1920): tak / jedna kolumna z przewijaniem.
 - Nieznaleziony pet pokazuje rzadkość i jajko, z którego się wykluwa: tak / samo „???” jak dziś.
 Gra: bc
+Rozstrzyga: D-257
 
 Szczegóły: opis i uwagi agenta w [[Okno Index i podpowiedź przedmiotu (propozycja)]] (sekcja „Wersja Candy Sky”). Zrobione bez nowej generacji, z części drzewka i ekwipunku. Nieznalezione przedmioty zostają zakryte jak dziś (D-241). Wojownik ma 7 części w zestawie — rozmiar kafelka na telefonie do sprawdzenia przy budowie. Poprawki po uwadze Pawła z 8.12 („Tylko napewno ramki cieńsze jak w ekwipunku i możemy zrobić sobie ikonki 2D do petów bo te 3D słabo wyglądają”): obwódka ramek ok. 5 px, taka sama w obu zakładkach; 15 ikon 2D petów w `assets/processed/PetyIkony2D/` (jeden arkusz, 1,5 kredytu) — do Roblox trafią dopiero po „tak” Pawła.
-**Odpowiedź:**
+**Odpowiedź:** Paweł 8.12.2026 na czacie z agentem: makieta jest dobra („ta makieta jest git”); zestawy w dwóch kolumnach, bez przewijania; nieznaleziony pet ma pytajniki jak dotychczas; do tego poprawka — w pasie jajka ikona jajka zamiast kolorowego kafla, licznik zostaje (zrobione, raport `r-20261208-215957-8e8d`).

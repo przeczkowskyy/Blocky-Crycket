@@ -1,0 +1,16 @@
+{
+ "id": "r-20261208-215957-8e8d",
+ "tytul": "Index Candy Sky: ikony jajek, nieznaleziony pet zakryty (D-257)",
+ "opis_md": "Index po odpowiedziach Pawła z 8.12 (pytanie 193, decyzja D-257). Dalej tylko makieta — w grze nic się nie zmieniło.\n\n**Obraz 1 — zakładka PETS, wersja przyjęta**\n- Zamiast kolorowego kafla z nazwą jajka stoi ikona jajka, pod nią licznik znalezionych petów (4/5).\n- Nieznaleziony pet jak dotychczas: sylwetka, pytajnik i samo „???” — bez rzadkości i bez podpowiedzi, z którego jajka się wykluwa.\n\n**Obraz 2 — zbliżenie pasów jajek.**\n\n**Obraz 3 — arkusz trzech ikon jajek** (jeden arkusz Higgsfield, Nano Banana 2.1, jedna wersja, 1,5 kredytu). Narysowane według jajek 3D z gry: leśne z kory i mchu z turkusowymi pęknięciami, bagienne zielone z fioletowym czubkiem, dżungli z zielonych płytek ze złotymi fugami. Pliki: `assets/processed/JajkaIkony2D/`, nie wgrane do Roblox.\n\nZakładka ITEMS bez zmian (dwie kolumny, bez przewijania — przyjęte).\n\nUwaga agenta: nazwy jajka w pasie już nie ma, pas rozpoznaje się po rysunku. Trzy jajka różnią się kolorem i dodatkami, więc to wystarcza; gdyby jajek przybyło, nazwa może wrócić małym napisem.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-08T21:59:57+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "pytanie": "193",
+ "gra": "bc"
+}

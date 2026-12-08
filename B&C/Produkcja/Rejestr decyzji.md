@@ -1650,3 +1650,16 @@ Gra: bc
 - **Dopisek (Paweł 2026-12-08, na czacie): wersja kolorów 4** — białe kafle, kolor gałęzi dopiero po zakupie (ciecz i MAX): „Zostanę przy 4. wersji, bo mi się po prostu najbardziej podoba”. Zakładka Pets będzie kiedyś rozbudowana, na razie otwiera się w większym przybliżeniu. Makiety: `assets/makiety/candy-sky/05_drzewko_player.jpg`, `06_drzewko_pets.jpg`. · zdecydował: Paweł 2026-12-08
 - **Do zrobienia przy wersji 4 (agent):** ikony Dive Strike i Agility słabo widać na białym kaflu — trzeba je przerysować (jedna generacja, 1,5 kredytu); czeka na „tak” Pawła.
 - **Zdanie agenta (D-114): zgadzam się.** Animacja pokazuje, skąd idą Diamenty i ile gracz zapłacił, a kosztuje tylko zmianę w kliencie (`SkillTreeClient.client.luau`); licznik podczas trzymania jest obrazem, zakup dalej potwierdza serwer.
+
+### D-257 Index w stylu Candy Sky: makieta przyjęta, ikony jajek, nieznaleziony pet zakryty
+✅ zatwierdzona · gra / UI · 2026-12-08 · źródło: Paweł na czacie z agentem 8.12, odpowiedź na pytanie 193 i raport `r-20261208-215243-42c8` · zdecydował: Paweł 2026-12-08
+Gra: bc
+- **Na razie nic nie budujemy** — dalej obowiązuje „nie składaj jeszcze niczego”. To ustalenia na czas przebudowy okna Index.
+- **Makieta przyjęta** (Paweł: „ta makieta jest git”): okno, baner i zakładki PETS / ITEMS jak na `assets/makiety/candy-sky/08_indeks_items.jpg` i `09_indeks_pets.jpg`.
+- **ITEMS: zestawy w dwóch kolumnach, bez przewijania** (Paweł: „Ten zestaw jest kolumnowy, jest w porządku… raczej ja bym nie robił przewijanej”).
+- **Ramki rzadkości cienkie** (ok. 5 px na ekranie 1920, stałe) — „ramki cieńsze na pewno”; ta sama ramka w ekwipunku.
+- **Pety w Indexie jako ikony 2D** zamiast podobizny 3D (Paweł: „te 3D wyglądają słabo w naszym UI”). Pety w świecie zostają modelami 3D.
+- **Nieznaleziony pet jak dotychczas** (Paweł: „niech nieznaleziony pet ma pytajniki dane jak dotychczas”): sylwetka, pytajnik i „???” — bez rzadkości i bez jajka na kafelku. Propozycja agenta z pierwszej makiety (rzadkość i jajko widoczne od razu) odpada.
+- **Pas jajka: ikona jajka zamiast kolorowego kafla**, licznik znalezionych zostaje (Paweł: „żeby zamiast tego kolorowego kafelku była po prostu ikonka tego jajka… ta cyferka zostaje, ile na ile petów mamy”). Obraz z ikonami jajek powstał po tych słowach — raport `r-20261208-215957-8e8d`; Paweł jeszcze go nie oceniał.
+- **Grafiki do wgrania przy budowie (czekają na „tak” Pawła):** 15 ikon petów `assets/processed/PetyIkony2D/`, 3 ikony jajek `assets/processed/JajkaIkony2D/`.
+- **Zdanie agenta (D-114): zgadzam się.** Dwie kolumny pokazują całą krainę naraz, a zakryte pety zostawiają niespodziankę. Dwie rzeczy do sprawdzenia przy budowie: kafelek 97 px przy siedmiu częściach Wojownika na telefonie; te same ikony 2D petów w oknie petów i przy jajkach, żeby pet wszędzie wyglądał tak samo.
