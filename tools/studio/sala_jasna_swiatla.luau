@@ -27,21 +27,25 @@ local function punkt(nazwa, x, y, z, zasieg, jasnosc, kolor)
 	l.Range, l.Brightness, l.Color, l.Shadows = zasieg, jasnosc, kolor, false
 	l.Parent = kotwica(nazwa, x, y, z)
 end
-local cieple, slonce = Color3.fromRGB(255, 206, 140), Color3.fromRGB(255, 232, 190)
-punkt("Srodek", 0, 12.5, 3, 50, 2.2, slonce)
-punkt("Okno", 0, 9, -10, 36, 1.6, Color3.fromRGB(255, 240, 214))
-punkt("Lewa tyl", -13, 10, -7, 38, 2.0, cieple)
-punkt("Prawa tyl", 13, 10, -5, 38, 2.0, cieple)
-punkt("Lewa przod", -13, 9, 8, 38, 1.8, cieple)
-punkt("Prawa przod", 13, 9, 8, 38, 1.8, cieple)
-punkt("Przod", 0, 9, 16, 42, 1.6, slonce)
-punkt("Kominek", 12.2, 3.5, -8.2, 18, 1.6, Color3.fromRGB(255, 160, 70))
+-- Lampy wypełniające: słabe i prawie białe (odrobinę chłodne) — światło otoczenia miejsca jest tu ciepłe i mocne,
+-- więc kolory części wychodzą takie jak w palecie generatora. Silnik przelicza światła z opóźnieniem: zrzut rób
+-- najwcześniej sekundę po uruchomieniu tego skryptu (wcześniejsze zrzuty wychodziły niebieskie i ciemne).
+local JASNOSC = 0.09
+local cieple, slonce = Color3.fromRGB(222, 230, 250), Color3.fromRGB(232, 236, 250)
+punkt("Srodek", 0, 12.5, 3, 50, 2.2 * JASNOSC, slonce)
+punkt("Okno", 0, 9, -10, 36, 1.6 * JASNOSC, slonce)
+punkt("Lewa tyl", -13, 10, -7, 38, 2.0 * JASNOSC, cieple)
+punkt("Prawa tyl", 13, 10, -5, 38, 2.0 * JASNOSC, cieple)
+punkt("Lewa przod", -13, 9, 8, 38, 1.8 * JASNOSC, cieple)
+punkt("Prawa przod", 13, 9, 8, 38, 1.8 * JASNOSC, cieple)
+punkt("Przod", 0, 9, 16, 42, 1.6 * JASNOSC, slonce)
+punkt("Kominek", 12.6, 3.5, -8.4, 16, 0.5, Color3.fromRGB(255, 160, 70))
 -- reflektor z góry na podest (bohaterowie)
 do
 	local p = kotwica("Reflektor podestu", 0, 14.2, 3)
 	p.CFrame = CFrame.lookAt(p.Position, Vector3.new(X0, Y0 + 4.5, Z0))
 	local s = Instance.new("SpotLight")
-	s.Face, s.Angle, s.Range, s.Brightness, s.Color, s.Shadows = Enum.NormalId.Front, 62, 34, 2.4, Color3.fromRGB(255, 236, 196), true
+	s.Face, s.Angle, s.Range, s.Brightness, s.Color, s.Shadows = Enum.NormalId.Front, 62, 34, 0.14, Color3.fromRGB(255, 244, 225), true
 	s.Parent = p
 end
 -- snop światła nad podestem: wstęgi zwrócone do kamery, jaśniejsze u góry (jak w dzisiejszej sali)

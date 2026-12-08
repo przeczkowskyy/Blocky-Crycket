@@ -2116,7 +2116,7 @@ Szczegóły: opisy i uwagi agenta w [[Selektor bohatera]] i [[Ekran ładowania]]
 
 ## 198. Sala wyboru klasy: rozjaśnić i ubarwić pod Candy Sky?
 - Koncept (rysunek, nie model): raport `r-20261208-230515-3b85`, obrazy `assets/makiety/candy-sky/16_sala_koncept_z_ui.jpg` i `17_sala_koncept.jpg`. W grze nic się nie zmieniło.
-- Wstępny model według konceptu stoi w Studio jako podgląd (`Workspace/WyborKlasyJasnaPodglad`): wersja dopracowana 8.12 — raport `r-20261208-231818-45cb` (pierwsza: `r-20261208-231301-f05d`), obrazy `assets/makiety/candy-sky/18_sala_model_z_ui.jpg`, `19_sala_model.jpg`, `20_sala_model_szeroko.jpg`. Gra dalej używa starej sali.
+- Wstępny model według konceptu stoi w Studio jako podgląd (`Workspace/WyborKlasyJasnaPodglad`): wersja przebudowana pod referencję 8.12 — raport `r-20261208-234007-5046` (wcześniejsze: `r-20261208-231818-45cb` , `r-20261208-231301-f05d`), obrazy `assets/makiety/candy-sky/18_sala_model_z_ui.jpg`, `19_sala_model.jpg`, `20_sala_model_szeroko.jpg`. Gra dalej używa starej sali.
 - (a) rozwijać wstępny model (detale, światło ekranu wyboru) i potem podmienić nim salę w grze.
 - (b) zostawić obecną salę i tylko ją rozjaśnić światłem i kolorami.
 - (c) sala zostaje, zmienia się tylko UI.

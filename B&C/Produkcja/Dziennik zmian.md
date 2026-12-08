@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-08 noc · Claude Code u Pawła (jasna sala wyboru klasy — model przebudowany pod referencję)
+- **Polecenia Pawła (czat):** „te paski na tym podeście kolorowe […] tylko ten złoty, a tamte […] w kolorze tym takim szarym podestu”; „staraj się maksymalnie oddać […] tą kolorystykę […] jak na referencji […] nie takie ciężkie, ciemne kreski”; „przy kominku jest jakaś dziwna, brązowa tekstura, żeby ją usunąć”; „cienkie obrysy […] żeby było widać, że w tym podeście są kamienie”; „popraw jeszcze te kreski, bo wyglądają […] rozpikselowane”.
+- **Zrobione:** `swiat/wybor_klasy_jasna/generuj.py` napisany od nowa (wersja 3, 1215 części): paleta z referencji, cienki kontur, własne rekwizyty, łuk przejścia, chorągwie, kreski detalu w odcieniu materiału, szare pierścienie z jednym złotym paskiem, bez brązowej płyty przy kominku; `tools/studio/sala_jasna_swiatla.luau` — słabe, prawie białe lampy. Kontener `Workspace/WyborKlasyJasnaPodglad` przebudowany. Prawdziwa sala, `Lighting` i skrypty gry bez zmian.
+- **Sprostowanie agenta:** niebieski odcień wcześniejszych zrzutów to nie światło otoczenia miejsca, tylko lampy podglądu jeszcze nieprzeliczone przez silnik w chwili zrzutu.
+- **Notatki i pliki:** [[Pytania otwarte]] (198), [[Selektor bohatera]], [[Zadania]], raport `r-20261208-234007-5046`, `assets/makiety/candy-sky/18_sala_model_z_ui.jpg`, `19_sala_model.jpg`, `20_sala_model_szeroko.jpg`, `README.md`.
+
 ## 2026-12-08 noc · Claude Code u Pawła (jasna sala wyboru klasy — model podglądowy dopracowany)
 - **Polecenie Pawła (czat):** „Udoskonal ten model poglądowy sali”.
 - **Zrobione:** generator `swiat/wybor_klasy_jasna/generuj.py` — 927 części (było 755): podest z płytkami i łapą, nowe chorągwie, ukośne belki, girlanda proporczyków, kamienie kominka z konturem, rekwizyty na ladzie, rośliny; `tools/studio/sala_jasna_swiatla.luau` — cieplejsze lampy, reflektor z cieniami, snop światła i pyłki. Kontener `Workspace/WyborKlasyJasnaPodglad` przebudowany. Prawdziwa sala, `Lighting` i skrypty gry bez zmian.

@@ -1,0 +1,16 @@
+{
+ "id": "r-20261208-234007-5046",
+ "tytul": "Jasna sala wyboru klasy: model przebudowany pod referencję",
+ "opis_md": "Polecenia Pawła (czat, 8.12): „te paski na tym podeście kolorowe […] tylko ten złoty, a tamte […] w kolorze tym takim szarym podestu”, „staraj się maksymalnie oddać […] tą kolorystykę […] jak na referencji […] nie takie ciężkie, ciemne kreski”, „przy kominku jest jakaś dziwna, brązowa tekstura, żeby ją usunąć”, „cienkie obrysy […] żeby było widać, że w tym podeście są kamienie”, „popraw jeszcze te kreski, bo wyglądają […] rozpikselowane”.\n\nCo się zmieniło w podglądzie (`Workspace/WyborKlasyJasnaPodglad`, 1215 części):\n- pierścienie przy podeście: jeden złoty pasek, reszta w szarościach kamienia podestu;\n- paleta pobrana z referencji: kremowy tynk, miodowe drewno, jasna szaroniebieska podłoga ze spoinami, szary kamień podestu i kominka, niski niebieski cokół;\n- cienki brązowy kontur zamiast grubych ciemnych podkładek; własne beczki, skrzynie, stołki, żyrandole i pochodnie bez ciemnych okuć;\n- kamienny łuk przejścia w lewej ścianie, dwie chorągwie nad nim, chorągwie z ostrym końcem i turkusową lamówką przy oknie, grube kamienne łuki okna;\n- brązowa płyta przy kominku usunięta (była to podkładka konturu pod kamienną podstawą);\n- kreski detalu: spoiny między kamieniami podestu, klepki beczek, deski skrzyń i lady — w ciemniejszym odcieniu materiału, ok. 0,1 studa (cieńsza czarna kreska rwała się na pikselach);\n- girlanda, rośliny i ukośne belki z poprzedniej wersji wypadły, bo nie ma ich na referencji.\n\nŚwiatło: niebieski, ciemny odcień wcześniejszych zrzutów nie był winą światła otoczenia, jak pisałem — lampy podglądu nie były jeszcze wtedy przeliczone przez silnik. Teraz lampy są słabe i prawie białe, a kolory wychodzą jak w palecie.\n\nCzego nadal nie ma: konturu sylwetek (w miejscu jest już 31 obrysów, czyli limit silnika), tekstur, nastroju ekranu wyboru po stronie gry. Prawdziwa sala `Workspace/WyborKlasy`, `Lighting` i skrypty gry bez zmian. Decyzja nadal w pytaniu 198.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-08T23:40:07+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "pytanie": "198",
+ "gra": "bc"
+}
