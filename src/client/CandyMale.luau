@@ -1,0 +1,172 @@
+--!strict
+--[[
+	CandyMale — pigułki i guziki Candy Sky do małych elementów (podpowiedzi E, mistrz gier, etykiety teleportu;
+	makiety 27, 26, 12). Części: Shared.CandyKit.Male (tools/male_candy_czesci.py + pigułki zestawu wspólnego).
+
+	Pigułka i dymek są składane z kawałków ImageRect (nie ScaleType.Slice — ten ucinał dół), a skala końców idzie
+	za wysokością na ekranie (AbsoluteSize), więc zaokrąglone końce zostają okrągłe przy każdym rozmiarze.
+	Kolor pigułki zmieniaj przez M.ustawKolor(o, "Zielona"), nie przez o.Image.
+
+	local M = require(CandyMale)
+	M.pigulka(parent, "Zolta", { Size = ..., Position = ... }, "ImageButton")   -- kolory: Kit.Male.Pigulka
+	M.obraz(parent, "Kostka", { Size = ... })                                     -- pojedyncza część w proporcji
+	M.napis(parent, "ROLL", { Size = ... }, px, obrys)                            -- = CandyRama.napis
+]]
+local RS = game:GetService("ReplicatedStorage")
+
+local Kit = require(RS:WaitForChild("Shared"):WaitForChild("CandyKit")) :: any
+local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
+
+local M = {}
+M.Kit = Kit.Male
+M.INK = Rama.INK
+M.LG = Rama.LG
+M.napis = Rama.napis
+M.tresc = Rama.tresc
+M.sprezyna = Rama.sprezyna
+
+--[[ Kawałki zamiast ScaleType.Slice: Roblox przy małej wysokości (SliceScale < ok. 0,5) ucinał dół pigułek
+	(10.12.2026, mistrz gier i podpowiedzi E wyglądały na ścięte). Obraz jest dzielony na 3 × 3 prostokąty
+	ImageRect (puste pomijane), końce idą za wysokością elementu na ekranie — tak samo jak w podglądzie
+	tools/male_candy_podglad.py. Układ w ułamkach rodzica, więc UIScale go nie psuje. Element-gospodarz ma
+	Image = "", a ImageColor3 i ImageTransparency gospodarza przechodzą na kawałki. ]]
+type Plastry = { o: GuiObject, tlo: Frame, cz: any, l: number, t: number, p: number, b: number, kawalki: { ImageLabel } }
+local plastry: { [Instance]: Plastry } = setmetatable({}, { __mode = "k" }) :: any
+
+local function uloz(s: Plastry)
+	local W, H = s.o.AbsoluteSize.X, s.o.AbsoluteSize.Y
+	if W <= 0 or H <= 0 then
+		return
+	end
+	local w, h = s.cz[2], s.cz[3]
+	local k = H / h
+	local fl, fp = math.min(s.l * k / W, 0.5), math.min(s.p * k / W, 0.5)
+	local ft, fb = s.t / h, s.b / h
+	local kol = { { 0, s.l, 0, fl }, { s.l, w - s.p, fl, 1 - fp }, { w - s.p, w, 1 - fp, 1 } }
+	local wie = { { 0, s.t, 0, ft }, { s.t, h - s.b, ft, 1 - fb }, { h - s.b, h, 1 - fb, 1 } }
+	local i = 0
+	for rz, r in ipairs(wie) do
+		for kz, c in ipairs(kol) do
+			if r[2] > r[1] and c[2] > c[1] then
+				i += 1
+				local im = s.kawalki[i]
+				if not im then
+					im = Instance.new("ImageLabel")
+					im.Name = "Kawalek"
+					im.BackgroundTransparency, im.BorderSizePixel, im.ScaleType = 1, 0, Enum.ScaleType.Stretch
+					im.Active = false
+					im.Parent = s.tlo
+					s.kawalki[i] = im
+				end
+				im.Image = s.cz[1]
+				im.ImageRectOffset = Vector2.new(c[1], r[1])
+				im.ImageRectSize = Vector2.new(c[2] - c[1], r[2] - r[1])
+				im.ImageColor3, im.ImageTransparency, im.ZIndex = (s.o :: any).ImageColor3, (s.o :: any).ImageTransparency, s.o.ZIndex
+				-- 1 px zakładki na styku z następnym kawałkiem, żeby nie było szczelin
+				local zx = if kz < 3 and c[4] < 1 then 1 else 0
+				local zy = if rz < 3 and r[4] < 1 then 1 else 0
+				im.Position = UDim2.fromScale(c[3], r[3])
+				im.Size = UDim2.new(c[4] - c[3], zx, r[4] - r[3], zy)
+				im.Visible = true
+			end
+		end
+	end
+	for j = i + 1, #s.kawalki do
+		s.kawalki[j].Visible = false
+	end
+end
+
+local function pokroj(o: any, cz: any, l: number, t: number, p: number, b: number)
+	o.Image = ""
+	local tlo = Instance.new("Frame")
+	tlo.Name = "Tlo"
+	tlo.BackgroundTransparency, tlo.BorderSizePixel, tlo.Size, tlo.ZIndex = 1, 0, UDim2.fromScale(1, 1), o.ZIndex
+	tlo.Active = false
+	tlo.Parent = o
+	local s: Plastry = { o = o, tlo = tlo, cz = cz, l = l, t = t, p = p, b = b, kawalki = {} }
+	plastry[o] = s
+	local function odswiez()
+		uloz(s)
+	end
+	o:GetPropertyChangedSignal("AbsoluteSize"):Connect(odswiez)
+	for _, wl in ipairs({ "ImageColor3", "ImageTransparency", "ZIndex" }) do
+		o:GetPropertyChangedSignal(wl):Connect(function()
+			tlo.ZIndex = o.ZIndex
+			for _, im in ipairs(s.kawalki) do
+				im.ImageColor3, im.ImageTransparency, im.ZIndex = o.ImageColor3, o.ImageTransparency, o.ZIndex
+			end
+		end)
+	end
+	uloz(s)
+end
+
+local function kawalkiPigulki(cz: any): (number, number, number, number)
+	local r = math.floor(cz[3] / 2) - 1
+	return r, 0, r, 0
+end
+
+function M.pigulka(parent: Instance?, kolor: string, props: { [string]: any }, klasa: string?): any
+	local cz = Kit.Male.Pigulka[kolor] or Kit.Male.Pigulka.Biala
+	local p: { [string]: any } = { BackgroundTransparency = 1 }
+	if klasa == "ImageButton" then
+		p.AutoButtonColor = false
+	end
+	for k, v in pairs(props) do
+		p[k] = v
+	end
+	local o = Rama.new(klasa or "ImageLabel", p, nil)
+	o:SetAttribute("Kolor", kolor)
+	local l, t, pr, b = kawalkiPigulki(cz)
+	pokroj(o, cz, l, t, pr, b)
+	if parent then
+		o.Parent = parent
+	end
+	return o
+end
+
+-- zmiana koloru pigułki (części mają różne wymiary, więc kawałki liczone od nowa)
+function M.ustawKolor(o: GuiObject, kolor: string)
+	local s = plastry[o]
+	if not s or o:GetAttribute("Kolor") == kolor then
+		return
+	end
+	o:SetAttribute("Kolor", kolor)
+	s.cz = Kit.Male.Pigulka[kolor] or Kit.Male.Pigulka.Biala
+	s.l, s.t, s.p, s.b = kawalkiPigulki(s.cz)
+	uloz(s)
+end
+
+-- prostokąt dymka (rogi 34 px obrazu w skali wysokości)
+function M.dymek(parent: Instance?, props: { [string]: any }): ImageLabel
+	local cz = Kit.Male.Dymek
+	local p: { [string]: any } = { BackgroundTransparency = 1 }
+	for k, v in pairs(props) do
+		p[k] = v
+	end
+	local o = Rama.new("ImageLabel", p, nil)
+	pokroj(o, cz, 34, 34, 34, 34)
+	if parent then
+		o.Parent = parent
+	end
+	return o
+end
+
+-- pojedyncza część w swojej proporcji (Fit + UIAspectRatioConstraint)
+function M.obraz(parent: Instance?, nazwa: string, props: { [string]: any }, klasa: string?): any
+	local cz = Kit.Male[nazwa]
+	local p: { [string]: any } = { BackgroundTransparency = 1, Image = cz[1], ScaleType = Enum.ScaleType.Fit }
+	if klasa == "ImageButton" then
+		p.AutoButtonColor = false
+	end
+	for k, v in pairs(props) do
+		p[k] = v
+	end
+	local o = Rama.new(klasa or "ImageLabel", p, nil)
+	Rama.new("UIAspectRatioConstraint", { AspectRatio = cz[2] / cz[3] }, o)
+	if parent then
+		o.Parent = parent
+	end
+	return o
+end
+
+return M

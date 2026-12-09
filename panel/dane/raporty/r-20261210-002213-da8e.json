@@ -1,0 +1,26 @@
+{
+ "id": "r-20261210-002213-da8e",
+ "tytul": "Podpowiedzi E, mistrz gier i etykiety teleportu Candy Sky w grze (makiety 27, 26, 12)",
+ "opis_md": "Na polecenie Pawła: małe elementy w stylu Candy Sky są w grze.\n\n- **Podpowiedzi E** (makieta 27): niebieska pigułka z nazwą, biała tabliczka z klawiszem i akcją, na padzie niebieski guzik, na dotyku łapka, przy przytrzymaniu zielony pierścień.\n- **Mistrz gier** (makieta 26): GAME MASTER, BOARD n, LEAVE, cena z rybką, ROLL, czas do darmowego rzutu.\n- **Teleport** (makieta 12): TELEPORT, PICK A LAND TO TRAVEL, BACK i pigułki krain z YOU ARE HERE / LOCKED. To osobna nakładka; teleport Karola jest bez zmian.\n\n**Poprawka po uwadze Pawła (ścięte guziki):** `ScaleType.Slice` w Roblox ucinał dół niskich pigułek. Teraz pigułki są składane z kawałków obrazu, tak jak w podglądzie. Próba w Play bez zmian zapisu; wszystkie pigułki są całe.\n\nZrzut podpowiedzi to kopia powiększona 3×, bo narzędzie zrzutu nie rysuje BillboardGui. Tekst w kopii wychodzi przez to mniejszy niż w grze.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-10T00:22:13+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/CandyMale.luau",
+   "etykieta": "Moduł CandyMale"
+  },
+  {
+   "typ": "plik",
+   "cel": "src/client/TeleportEtykietyClient.client.luau",
+   "etykieta": "Etykiety teleportu"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}

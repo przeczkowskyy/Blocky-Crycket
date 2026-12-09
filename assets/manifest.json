@@ -12272,7 +12272,151 @@
       "approved_at": "2026-12-09T22:41:00+00:00",
       "approved_sha256": "4e6757478ca15c12a49b1cb382db01425747d19d3c0809cbcacb0b47ffbd502d",
       "roblox_image": "102331853428448"
+    },
+    "MalePigulkaPomaranczowa": {
+      "created_at": "2026-12-09T22:58:51+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyMale/MalePigulkaPomaranczowa.png",
+      "updated_at": "2026-12-09T23:09:31+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T23:09:31+00:00",
+      "approved_sha256": "ba4a6d5d0220d80913b23ad84fd0778ff73abe3f0f950e0d506fee129cc0685f",
+      "roblox_image": "92835515579576"
+    },
+    "MalePigulkaSzara": {
+      "created_at": "2026-12-09T22:58:51+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyMale/MalePigulkaSzara.png",
+      "updated_at": "2026-12-09T23:09:32+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T23:09:31+00:00",
+      "approved_sha256": "b005d347dcd5f29a98aeeb0a48fc506dabc72b0f30062bf771975fea305b6528",
+      "roblox_image": "131991653459313"
+    },
+    "MalePigulkaGranatowa": {
+      "created_at": "2026-12-09T22:58:51+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyMale/MalePigulkaGranatowa.png",
+      "updated_at": "2026-12-09T23:09:32+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T23:09:32+00:00",
+      "approved_sha256": "9014d22a34a4afdbaeea9d5cdd6c8f309b1c3244bd8dfacf735dd2bee718c5be",
+      "roblox_image": "119304880339404"
+    },
+    "MalePigulkaBiala": {
+      "created_at": "2026-12-09T22:58:51+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyMale/MalePigulkaBiala.png",
+      "updated_at": "2026-12-09T23:09:32+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T23:09:32+00:00",
+      "approved_sha256": "bcebfe823af1eba71b9887a4d21e5c3a52e851a08a33c7ace0256f708cc61b6e",
+      "roblox_image": "138284375160372"
+    },
+    "MaleDymek": {
+      "created_at": "2026-12-09T22:58:51+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyMale/MaleDymek.png",
+      "updated_at": "2026-12-09T23:09:32+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T23:09:32+00:00",
+      "approved_sha256": "40a83acc6ad441af7e38025a22118de8fe692433cb7bc7e0863876f299b6cee3",
+      "roblox_image": "111355258247432"
+    },
+    "MaleStrzalkaDol": {
+      "created_at": "2026-12-09T22:58:51+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyMale/MaleStrzalkaDol.png",
+      "updated_at": "2026-12-09T23:09:33+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T23:09:32+00:00",
+      "approved_sha256": "e12dab34488818dbf70c2ba155fa845bc048cd21e066d4b85d0ee70551983075",
+      "roblox_image": "78744195570317"
+    },
+    "MaleKlawisz": {
+      "created_at": "2026-12-09T22:58:51+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyMale/MaleKlawisz.png",
+      "updated_at": "2026-12-09T23:09:33+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T23:09:33+00:00",
+      "approved_sha256": "8a06a53b4d70f7f34132ad1e4dfcdf5113a90240fab62a0f443e88009353e9f4",
+      "roblox_image": "93032544353142"
+    },
+    "MaleGuzikNiebieski": {
+      "created_at": "2026-12-09T22:58:52+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyMale/MaleGuzikNiebieski.png",
+      "updated_at": "2026-12-09T23:09:33+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T23:09:33+00:00",
+      "approved_sha256": "01920900c0fb75a04d81034ab79fd1bd0a99792664a8e40830eb685f30a5f403",
+      "roblox_image": "116675874142021"
+    },
+    "MaleGuzikZolty": {
+      "created_at": "2026-12-09T22:58:52+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyMale/MaleGuzikZolty.png",
+      "updated_at": "2026-12-09T23:09:33+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T23:09:33+00:00",
+      "approved_sha256": "339f4d4124da2959a72ae7ef51ae92064f5b7067637d66700c4517202e9eff9f",
+      "roblox_image": "131374430643092"
+    },
+    "MalePierscien": {
+      "created_at": "2026-12-09T22:58:52+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyMale/MalePierscien.png",
+      "updated_at": "2026-12-09T23:09:43+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T23:09:42+00:00",
+      "approved_sha256": "589b9f481f5903e3d75929236fdc28d53c50f16ca1e9a9a8af1d7bfaf49f03f0",
+      "roblox_image": "121286035152976"
+    },
+    "MaleKostka": {
+      "created_at": "2026-12-09T22:58:52+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyMale/MaleKostka.png",
+      "updated_at": "2026-12-09T23:09:43+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T23:09:43+00:00",
+      "approved_sha256": "0ec6e881b8f3a19e5ff0217c6fb31a068ac998fe2f7662a0b4144b3e940e6799",
+      "roblox_image": "129730616847113"
+    },
+    "MalePowrot": {
+      "created_at": "2026-12-09T22:58:52+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyMale/MalePowrot.png",
+      "updated_at": "2026-12-09T23:09:43+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T23:09:43+00:00",
+      "approved_sha256": "1be8cc7095024ed1f696b53b07c93bbe668da104f0daf6c880d237a689aab44e",
+      "roblox_image": "112012127020783"
     }
   },
-  "updated_at": "2026-12-09T22:41:15+00:00"
+  "updated_at": "2026-12-09T23:09:43+00:00"
 }

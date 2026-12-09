@@ -16,7 +16,7 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `09_indeks_pets.jpg` | Index, zakładka PETS: 15 petów w trzech jajkach na jednym ekranie, pety jako ikony 2D, ikona jajka z licznikiem, nieznaleziony pet zakryty („???”) | D-257 | w grze od 9.12 |
 | `10_okno_petow.jpg` | Okno petów: pojemność plecaka z „+”, założone pety i premie, siatka 6 × 3, karta wybranego peta, przyciski | D-259 (limit i „+”: pytanie 195) | przyjęte; **w grze od 9.12.2026** |
 | `11_okno_sklepu.jpg` | Sklep za Robuxy: BUNDLES, GAME PASSES, DIAMONDS na jednym ekranie, karty z ceną, handlarz zagląda zza okna | D-260 | w grze od 9.12 |
-| `12_teleport_etykiety.jpg` | Etykiety krain i guziki w stylu Candy Sky na istniejącym teleporcie przez chmury (zrzut z gry); zamknięta kraina z napisem LOCKED | D-261 | przyjęta 8.12 |
+| `12_teleport_etykiety.jpg` | Etykiety krain i guziki w stylu Candy Sky na istniejącym teleporcie przez chmury (zrzut z gry); zamknięta kraina z napisem LOCKED | D-261 | przyjęta 8.12; **w grze od 10.12.2026** jako nakładka `TeleportEtykietyClient` (teleport Karola bez zmian) |
 | `13_wybor_klasy.jpg` | Wybór klasy: żółty tytuł, karta klasy z ikoną i paskami statystyk, strzałki, PLAY (tło: zrzut sali z Edit) | pytanie 197 | czeka na ocenę |
 | `14_wybor_rasy.jpg` | Wybór rasy: karta klasy po lewej, panel ras po prawej (premia rasy, siedem kafelków, Półbóg PREMIUM) | pytanie 197 | czeka na ocenę |
 | `15_ekran_ladowania.jpg` | Ekran ładowania: nowe tło (koty, kuźnia, stoisko enchantera, farmienie, pety, krainy; wersja 2), miejsce na logo, pasek i wskazówka | pytanie 197 | czeka na ocenę |
@@ -31,8 +31,8 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `23b_kolo_ocen_animacja.mp4` (`.gif`) | Animacja koła ocen, wersja 2: uderzenie strzałki, przewrót paska i litery, zmiana kierunku, finał „GRADE A!” (film-makieta, nie nagranie z gry) | pytanie 199 | **w grze od 9.12.2026** (budowa na polecenie Pawła); pytanie 199 otwarte |
 | `24_enchanter.jpg` | Enchanter (okno maga), wersja 2: lista broni ze znaczkami zaklęć, scena maga, karta CURRENT SPELL, pigułki szans, ENCHANT, ODDS i SPELLS | pytanie 199 | **w grze od 9.12.2026** (budowa na polecenie Pawła); pytanie 199 otwarte |
 | `25_questy.jpg` | Tablica questów: DAILY / GOALS, wiersze z postępem, nagrodą i przyciskiem stanu | pytanie 199 | czeka na decyzję |
-| `26_hazardzista.jpg` | Mistrz gier: nakładka na planszę 3D (tabliczka, LEAVE, FREE ROLL, ROLL); tło to starszy zrzut | pytanie 199 | czeka na decyzję |
-| `27_podpowiedzi.jpg` | Podpowiedzi interakcji: klawisz, przytrzymanie, dotyk, pad | pytanie 199 | czeka na decyzję |
+| `26_hazardzista.jpg` | Mistrz gier: nakładka na planszę 3D (tabliczka, LEAVE, FREE ROLL, ROLL); tło to starszy zrzut | pytanie 199 | **w grze od 10.12.2026** (budowa na polecenie Pawła); pytanie 199 otwarte |
+| `27_podpowiedzi.jpg` | Podpowiedzi interakcji: klawisz, przytrzymanie, dotyk, pad | pytanie 199 | **w grze od 10.12.2026** (budowa na polecenie Pawła); pytanie 199 otwarte |
 | `28_plakietki_wrogow.jpg` | Tabliczki nad wrogami: zwykły, rzadki, boss, poziom groźny (pakiet Karola — do uzgodnienia) | pytanie 199 | czeka na decyzję |
 | `29_jajko_karta.jpg` | Karta nad jajkiem: pety z szansą i umiejętnością, klawisz E, cena | pytanie 199 | czeka na decyzję |
 | `30_enchanter_szanse.jpg` | Enchanter: okienko REAL ODDS (szanse zaklęć i poziomów) | pytanie 199 | **w grze od 9.12.2026** (budowa na polecenie Pawła); pytanie 199 otwarte |
@@ -55,4 +55,5 @@ Uwagi:
 - Ikony 2D petów z `09_indeks_pets.jpg` leżą osobno w `assets/processed/PetyIkony2D/` (15 plików PNG i `podglad.jpg`), ikony jajek w `assets/processed/JajkaIkony2D/` (3 pliki PNG i `podglad.jpg`, od 8.12 wersja według modeli z gry). Ikony petów i jajek są wgrane do Roblox (8.12). Ikony okna petów (kłódka, plecak, znaczki) leżą w `assets/processed/PetyOknoIkony/`, obrazki krain w `assets/processed/TeleportKrainy/` (z wycofanego okna teleportu, niewykorzystane) — nie wgrane. Ikony sklepu to `assets/processed/SklepRobux/ShopIcon*.png` (wgrane 30.11).
 - Przycisk X: osobna, czysto wycięta część `czesci/przycisk_x.png` (bez cienia i białej resztki w rogu) — na makietach `02`, `05`, `06`, `08`, `09`; przyjęte (D-258). Narzędzie: `tools/ui_x_czysty.py`.
 - Tło ekranu ładowania z `15_ekran_ladowania.jpg` bez napisów leży w `assets/processed/EkranLadowania/KeyArtKoty.jpg` — wgrane 9.12.2026 po „tak” Pawła, ekran ładowania jeszcze nieprzebudowany.
+- Małe elementy (`12`, `26`, `27`): 12 części z jednego arkusza Higgsfield w `assets/processed/CandyMale/` (narzędzie `tools/male_candy_czesci.py`, podgląd `tools/male_candy_podglad.py`), wgrane 10.12 po „tak” Pawła; składa je moduł `src/client/CandyMale.luau` — pigułki z kawałków ImageRect, nie ScaleType.Slice (Slice ucinał dół niskich pigułek).
 - Starsze makiety (ciemne drzewko i sklep z 30.11.2026, wcześniejsze wersje kolorów drzewka) usunięte 8.12.2026 na prośbę Pawła — są w historii gita i w raportach panelu.

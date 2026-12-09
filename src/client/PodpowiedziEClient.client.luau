@@ -6,40 +6,21 @@
 -- skrypty i części Karola, które tworzą podpowiedzi, nie są zmieniane), a ProximityPromptService.PromptShown /
 -- PromptHidden rysuje naszą tabliczkę. Działanie podpowiedzi (klawisz, zasięg, przytrzymanie, Triggered) zostaje
 -- silnikowe; dotyk i mysz obsługuje przycisk na tabliczce (InputHoldBegin / InputHoldEnd).
--- Wygląd: kremowa tabliczka z ciemną obwódką, żółty klawisz z literą, nazwa obiektu na ciemnej plakietce nad akcją.
--- Grafiki z Higgsfield (zestaw PodpowiedzE, wgrane 28.11 za zgodą Pawła) — tabela OBRAZY; gdy pole jest puste,
--- element rysuje się ramką. Tabliczka i plakietka to kapsułki z trzech kawałków (końce się nie rozciągają).
+-- Wygląd (Candy Sky, makieta 27, Paweł 9.12): biała tabliczka, nazwa obiektu na niebieskiej pigułce, żółty klawisz,
+-- kółka pada i dotyku, zielony pierścień przytrzymania — części z Higgsfield (Shared.CandyKit.Male, src/client/CandyMale).
 -- Wyłączenie: atrybut gracza PodpowiedziWlasne = false przywraca bazowe okienka Robloxa.
 local Players = game:GetService("Players")
 local PPS = game:GetService("ProximityPromptService")
 local UIS = game:GetService("UserInputService")
 local TS = game:GetService("TweenService")
+local RS = game:GetService("ReplicatedStorage")
 
 local player = Players.LocalPlayer
-local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+local C = require(script.Parent:WaitForChild("CandyMale")) :: any
+local Kit = require(RS:WaitForChild("Shared"):WaitForChild("CandyKit")) :: any
 local TUSZ = Color3.fromRGB(46, 32, 34)
-local KREM = Color3.fromRGB(252, 236, 200)
-local ZLOTO = Color3.fromRGB(255, 204, 64)
-local DREWNO = Color3.fromRGB(96, 62, 44)
-
--- po wgraniu grafik: rbxassetid tabliczki, plakietki nazwy, klawisza i przycisku dotyku (puste = rysowane ramki)
--- Paweł 28.11 (po próbie z grafikami): zostały rysowane ramki. Paweł 6.12: „podpowiedzi wgraj i je trochę zmniejsz” —
--- wracają grafiki z arkusza PodpowiedzE (wgrane 28.11).
-local OBRAZY = {
-	tabliczka = "rbxassetid://119604360960100", plakietka = "rbxassetid://124580803192008",
-	klawisz = "rbxassetid://134291625316207", dotyk = "rbxassetid://93237524470876",
-}
--- wycinek nieprzezroczystej części obrazu 512 × 512 (offset, rozmiar). Tabliczka i plakietka to kapsułki: `koniec`
--- = szerokość zaokrąglonego końca w pikselach wycinka. Paweł 6.12: tabliczka była „krzywo docięta” — 9-slice ściskał
--- końce w pionie (łuk końca zajmuje całą wysokość grafiki), więc kapsułka jest teraz składana z trzech kawałków:
--- lewy i prawy koniec w proporcji grafiki, środek rozciągany tylko w poziomie.
-type Ciecie = { off: Vector2, roz: Vector2, koniec: number? }
-local CIECIE: { [string]: Ciecie } = {
-	tabliczka = { off = Vector2.new(10, 164), roz = Vector2.new(492, 184), koniec = 112 },
-	plakietka = { off = Vector2.new(10, 170), roz = Vector2.new(492, 172), koniec = 104 },
-	klawisz = { off = Vector2.new(8, 11), roz = Vector2.new(495, 490) },
-	dotyk = { off = Vector2.new(8, 18), roz = Vector2.new(495, 476) },
-}
+local GRANAT = Color3.fromHex("1A2C58")
+local ZIELEN = Color3.fromRGB(88, 204, 72)
 
 local NAZWY_KLAWISZY: { [Enum.KeyCode]: string } = {
 	[Enum.KeyCode.ButtonX] = "X", [Enum.KeyCode.ButtonY] = "Y", [Enum.KeyCode.ButtonA] = "A", [Enum.KeyCode.ButtonB] = "B",
@@ -59,153 +40,111 @@ local function wlaczone(): boolean
 	return player:GetAttribute("PodpowiedziWlasne") ~= false
 end
 
-local function obrys(rodzic: Instance, grubosc: number, kolor: Color3?)
-	local s = Instance.new("UIStroke")
-	s.Thickness, s.Color = grubosc, kolor or TUSZ
-	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	s.Parent = rodzic
-end
-local function rog(rodzic: Instance, promien: number)
-	local c = Instance.new("UICorner")
-	c.CornerRadius = UDim.new(promien, 0)
-	c.Parent = rodzic
-end
-local function napis(rodzic: Instance, tekst: string, kolor: Color3, obrysTekstu: number): TextLabel
-	local l = Instance.new("TextLabel")
-	l.BackgroundTransparency = 1
-	l.FontFace, l.TextScaled, l.TextColor3, l.Text = FONT, true, kolor, tekst
-	if obrysTekstu > 0 then
-		local s = Instance.new("UIStroke")
-		s.Thickness, s.Color = obrysTekstu, TUSZ
-		s.Parent = l
+-- Pierścień przytrzymania (makieta 27, „HOLD (progress ring)”): biały pierścień z arkusza barwiony na zielono,
+-- odsłaniany zgodnie z ruchem wskazówek zegara — dwie połówki przycinane ramką, w każdej gradient z ostrą granicą.
+local function pierscienPostepu(rodzic: Instance): (number) -> ()
+	local pole = C.obraz(rodzic, "Pierscien", { Name = "Postep", AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.3, 1.3), ImageTransparency = 1, ZIndex = 3 })
+	local polowki = {}
+	for i, x in ipairs({ 0.5, 0 }) do
+		local klip = Instance.new("Frame")
+		klip.BackgroundTransparency, klip.ClipsDescendants = 1, true
+		klip.Position, klip.Size = UDim2.fromScale(x, 0), UDim2.fromScale(0.5, 1)
+		klip.ZIndex = 3
+		klip.Parent = pole
+		local r = Instance.new("ImageLabel")
+		r.BackgroundTransparency, r.Image, r.ImageColor3 = 1, Kit.Male.Pierscien[1], ZIELEN
+		r.Position, r.Size = UDim2.fromScale(if i == 1 then -1 else 0, 0), UDim2.fromScale(2, 1)
+		r.ZIndex = 3
+		local g = Instance.new("UIGradient")
+		g.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.5, 0),
+			NumberSequenceKeypoint.new(0.501, 1), NumberSequenceKeypoint.new(1, 1) })
+		g.Parent = r
+		r.Parent = klip
+		polowki[i] = { r = r, g = g }
 	end
-	l.Parent = rodzic
-	return l
-end
-local function kawalek(rodzic: Instance, obraz: string, off: Vector2, roz: Vector2): ImageLabel
-	local i = Instance.new("ImageLabel")
-	i.BackgroundTransparency, i.BorderSizePixel, i.Image, i.ScaleType = 1, 0, obraz, Enum.ScaleType.Stretch
-	i.ImageRectOffset, i.ImageRectSize = off, roz
-	i.Parent = rodzic
-	return i
-end
--- wys = wysokość elementu w pikselach (kapsułka liczy z niej szerokość końców)
-local function tlo(rodzic: Instance, klucz: string, kolor: Color3, promien: number, wys: number?): GuiObject
-	local obraz = OBRAZY[klucz] or ""
-	if obraz ~= "" then
-		local c = CIECIE[klucz]
-		if c and c.koniec and wys then
-			local pole = Instance.new("Frame")
-			pole.BackgroundTransparency, pole.Size = 1, UDim2.fromScale(1, 1)
-			local k = math.floor(c.koniec * wys / c.roz.Y + 0.5) -- szerokość końca na ekranie (proporcja grafiki)
-			local lewy = kawalek(pole, obraz, c.off, Vector2.new(c.koniec, c.roz.Y))
-			lewy.Size = UDim2.new(0, k, 1, 0)
-			local prawy = kawalek(pole, obraz, c.off + Vector2.new(c.roz.X - c.koniec, 0), Vector2.new(c.koniec, c.roz.Y))
-			prawy.AnchorPoint, prawy.Position, prawy.Size = Vector2.new(1, 0), UDim2.fromScale(1, 0), UDim2.new(0, k, 1, 0)
-			-- środek zachodzi o 1 px na końce (bez szczeliny przy ułamkowych pikselach)
-			local srodek = kawalek(pole, obraz, c.off + Vector2.new(c.koniec, 0), Vector2.new(c.roz.X - 2 * c.koniec, c.roz.Y))
-			srodek.Position, srodek.Size = UDim2.fromOffset(k - 1, 0), UDim2.new(1, -2 * k + 2, 1, 0)
-			pole.Parent = rodzic
-			return pole
-		end
-		local i = Instance.new("ImageLabel")
-		i.BackgroundTransparency, i.Image, i.ScaleType = 1, obraz, Enum.ScaleType.Stretch
-		i.Size = UDim2.fromScale(1, 1)
-		if c then
-			i.ImageRectOffset, i.ImageRectSize = c.off, c.roz
-		end
-		i.Parent = rodzic
-		return i
+	return function(p: number)
+		p = math.clamp(p, 0, 1)
+		polowki[1].g.Rotation = math.min(p, 0.5) * 360
+		polowki[1].r.Visible = p > 0
+		polowki[2].g.Rotation = 180 + math.max(p - 0.5, 0) * 360
+		polowki[2].r.Visible = p > 0.5
 	end
-	local f = Instance.new("Frame")
-	f.BackgroundColor3, f.BorderSizePixel = kolor, 0
-	f.Size = UDim2.fromScale(1, 1)
-	rog(f, promien)
-	obrys(f, 2)
-	f.Parent = rodzic
-	return f
 end
 
-type Okno = { gui: BillboardGui, skala: UIScale, pasek: Frame?, polaczenia: { RBXScriptConnection } }
+type Okno = { gui: BillboardGui, skala: UIScale, polaczenia: { RBXScriptConnection } }
 local okna: { [ProximityPrompt]: Okno } = {}
 
+-- Wygląd według makiety 27 (Candy Sky): niebieska pigułka z nazwą obiektu nad białą tabliczką akcji; klawiatura —
+-- żółty klawisz z literą, pad — niebieskie kółko z literą, dotyk — żółte kółko z łapką; przytrzymanie — zielony
+-- pierścień wokół klawisza. Działanie (klawisz, zasięg, przytrzymanie, Triggered) zostaje silnikowe.
 local function zbuduj(prompt: ProximityPrompt, wejscie: Enum.ProximityPromptInputType): Okno
 	K = if wejscie == Enum.ProximityPromptInputType.Touch then K_DOTYK else K_ZWYKLE
 	local maObiekt = prompt.ObjectText ~= ""
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "PodpowiedzE"
 	gui.AlwaysOnTop, gui.LightInfluence, gui.ResetOnSpawn = true, 0, false
-	gui.Size = UDim2.fromOffset(px(300), px(if maObiekt then 96 else 66))
-	gui.SizeOffset = Vector2.new(prompt.UIOffset.X / 300, 0.5 + prompt.UIOffset.Y / 96)
+	gui.Size = UDim2.fromOffset(px(300), px(if maObiekt then 116 else 84))
+	gui.SizeOffset = Vector2.new(prompt.UIOffset.X / 300, 0.5 + prompt.UIOffset.Y / 116)
 	gui.Adornee = prompt.Parent
 	gui.Active = true
 	local skala = Instance.new("UIScale")
 	skala.Scale = 0.6
 	skala.Parent = gui
 
-	-- plakietka z nazwą obiektu (nad akcją)
+	-- tabliczka akcji: biała pigułka, cała jest przyciskiem (dotyk i mysz)
+	local tab = C.pigulka(gui, "Biala", { Name = "Tabliczka", AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.fromScale(0.5, 1), Size = UDim2.new(1, -px(36), 0, px(82)) }, "ImageButton")
+	-- pigułka z nazwą obiektu (nad akcją, lekko na nią nachodzi)
 	if maObiekt then
-		local plak = Instance.new("Frame")
-		plak.BackgroundTransparency = 1
-		plak.AnchorPoint, plak.Position, plak.Size = Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0), UDim2.new(0.74, 0, 0, px(30))
-		plak.Parent = gui
-		tlo(plak, "plakietka", DREWNO, 0.5, px(30))
-		local l = napis(plak, prompt.ObjectText, KREM, 0)
-		l.AnchorPoint, l.Position, l.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.8, 0.56)
+		local plak = C.pigulka(gui, "Niebieska", { Name = "Nazwa", AnchorPoint = Vector2.new(0.5, 0),
+			Position = UDim2.fromScale(0.5, 0), Size = UDim2.new(0.64, 0, 0, px(42)), ZIndex = 2 })
+		local l = C.napis(plak, string.upper(prompt.ObjectText), { AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.fromScale(0.84, 0.6), ZIndex = 2 }, px(24), math.max(1, px(2.5)))
+		l.TextColor3 = Color3.new(1, 1, 1)
 	end
-
-	-- tabliczka akcji: klawisz po lewej, napis po prawej; cała jest przyciskiem (dotyk i mysz)
-	local tab = Instance.new("TextButton")
-	tab.Name = "Tabliczka"
-	tab.Text, tab.BackgroundTransparency, tab.AutoButtonColor = "", 1, false
-	tab.AnchorPoint, tab.Position, tab.Size = Vector2.new(0.5, 1), UDim2.fromScale(0.5, 1), UDim2.new(1, -px(8), 0, px(60))
-	tab.Parent = gui
-	tlo(tab, "tabliczka", KREM, 0.32, px(60))
-	local klawisz = Instance.new("Frame")
-	klawisz.BackgroundTransparency = 1
-	-- Paweł 6.12: klawisz ma się mieścić w ramce — mniejszy i odsunięty od zaokrąglonego końca tabliczki
-	klawisz.AnchorPoint, klawisz.Position, klawisz.Size = Vector2.new(0, 0.5), UDim2.new(0, px(17), 0.5, 0), UDim2.fromOffset(px(38), px(38))
-	klawisz.Parent = tab
+	local klawisz: GuiObject
+	local kod = if wejscie == Enum.ProximityPromptInputType.Gamepad then prompt.GamepadKeyCode else prompt.KeyboardKeyCode
+	local tekst = NAZWY_KLAWISZY[kod] or UIS:GetStringForKeyCode(kod)
+	if tekst == "" then
+		tekst = kod.Name
+	end
+	local rozmiarKl = UDim2.fromOffset(px(62), px(62))
 	if wejscie == Enum.ProximityPromptInputType.Touch then
-		tlo(klawisz, "dotyk", Color3.fromRGB(64, 196, 204), 0.5)
-		if OBRAZY.dotyk == "" then -- grafika ma już dłoń; bez grafiki rysujemy ją znakiem
-			local l = napis(klawisz, "👆", Color3.new(1, 1, 1), 0)
-			l.AnchorPoint, l.Position, l.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.62, 0.62)
-		end
+		klawisz = C.obraz(tab, "GuzikZolty", { Size = rozmiarKl })
+		local lapa = Instance.new("ImageLabel")
+		lapa.BackgroundTransparency, lapa.Image, lapa.ScaleType = 1, Kit.Ikona.Lapa, Enum.ScaleType.Fit
+		lapa.AnchorPoint, lapa.Position, lapa.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.46), UDim2.fromScale(0.6, 0.6)
+		lapa.Parent = klawisz
+	elseif wejscie == Enum.ProximityPromptInputType.Gamepad then
+		klawisz = C.obraz(tab, "GuzikNiebieski", { Size = rozmiarKl })
+		local l = C.napis(klawisz, tekst, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.45),
+			Size = UDim2.fromScale(0.62, 0.62) }, px(42), math.max(1, px(3)))
+		l.TextColor3 = Color3.new(1, 1, 1)
 	else
-		tlo(klawisz, "klawisz", ZLOTO, 0.24)
-		local kod = if wejscie == Enum.ProximityPromptInputType.Gamepad then prompt.GamepadKeyCode else prompt.KeyboardKeyCode
-		local tekst = NAZWY_KLAWISZY[kod] or UIS:GetStringForKeyCode(kod)
-		if tekst == "" then
-			tekst = kod.Name
-		end
-		local l = napis(klawisz, tekst, Color3.new(1, 1, 1), 2.5)
-		l.AnchorPoint, l.Position, l.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.66, 0.66)
+		klawisz = C.obraz(tab, "Klawisz", { Size = rozmiarKl })
+		local l = C.napis(klawisz, tekst, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.45),
+			Size = UDim2.fromScale(0.6, 0.6) }, px(42), 0)
+		l.TextColor3 = GRANAT
 	end
-	local akcja = napis(tab, if prompt.ActionText ~= "" then prompt.ActionText else "Interact", TUSZ, 0)
-	akcja.AnchorPoint, akcja.Position, akcja.Size = Vector2.new(0, 0.5), UDim2.new(0, px(64), 0.5, 0), UDim2.new(1, -px(88), 0.5, 0)
-	akcja.TextXAlignment = Enum.TextXAlignment.Left
-	local limit = Instance.new("UITextSizeConstraint")
-	limit.MaxTextSize, limit.MinTextSize = px(28), 8
-	limit.Parent = akcja
+	klawisz.AnchorPoint, klawisz.Position = Vector2.new(0, 0.5), UDim2.new(0, px(11), 0.5, 0)
+	local akcja = C.napis(tab, string.upper(if prompt.ActionText ~= "" then prompt.ActionText else "Interact"),
+		{ AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, px(84), 0.5, 0), Size = UDim2.new(1, -px(100), 0.6, 0),
+			TextXAlignment = Enum.TextXAlignment.Left }, px(42), 0)
+	akcja.TextColor3 = GRANAT
 
-	-- pasek przytrzymania (tylko gdy podpowiedź wymaga przytrzymania)
-	local pasek: Frame? = nil
+	-- pierścień przytrzymania (tylko gdy podpowiedź wymaga przytrzymania)
+	local postep: ((number) -> ())? = nil
+	local postepWartosc = Instance.new("NumberValue")
 	if prompt.HoldDuration > 0 then
-		local tor = Instance.new("Frame")
-		tor.BackgroundColor3, tor.BorderSizePixel = Color3.fromRGB(214, 190, 150), 0
-		tor.AnchorPoint, tor.Position, tor.Size = Vector2.new(0, 1), UDim2.new(0, px(64), 1, -px(10)), UDim2.new(1, -px(90), 0, math.max(3, px(5)))
-		rog(tor, 0.5)
-		tor.Parent = tab
-		local p = Instance.new("Frame")
-		p.BackgroundColor3, p.BorderSizePixel = Color3.fromRGB(96, 196, 84), 0
-		p.Size = UDim2.fromScale(0, 1)
-		rog(p, 0.5)
-		p.Parent = tor
-		pasek = p
+		postep = pierscienPostepu(klawisz)
+		postep(0)
+		postepWartosc.Changed:Connect(function(v)
+			(postep :: any)(v)
+		end)
 	end
 
-	local okno: Okno = { gui = gui, skala = skala, pasek = pasek, polaczenia = {} }
+	local okno: Okno = { gui = gui, skala = skala, polaczenia = {} }
 	local function dodaj(c: RBXScriptConnection)
 		table.insert(okno.polaczenia, c)
 	end
@@ -221,15 +160,15 @@ local function zbuduj(prompt: ProximityPrompt, wejscie: Enum.ProximityPromptInpu
 	end))
 	dodaj(prompt.PromptButtonHoldBegan:Connect(function()
 		TS:Create(skala, TweenInfo.new(0.08), { Scale = 0.94 }):Play()
-		if pasek then
-			pasek.Size = UDim2.fromScale(0, 1)
-			TS:Create(pasek, TweenInfo.new(prompt.HoldDuration, Enum.EasingStyle.Linear), { Size = UDim2.fromScale(1, 1) }):Play()
+		if postep then
+			postepWartosc.Value = 0
+			TS:Create(postepWartosc, TweenInfo.new(prompt.HoldDuration, Enum.EasingStyle.Linear), { Value = 1 }):Play()
 		end
 	end))
 	dodaj(prompt.PromptButtonHoldEnded:Connect(function()
 		TS:Create(skala, TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
-		if pasek then
-			TS:Create(pasek, TweenInfo.new(0.12), { Size = UDim2.fromScale(0, 1) }):Play()
+		if postep then
+			TS:Create(postepWartosc, TweenInfo.new(0.12), { Value = 0 }):Play()
 		end
 	end))
 	gui.Parent = player:WaitForChild("PlayerGui")

@@ -235,6 +235,26 @@ def luau():
             linie += ["\t" + cz(o, "Ocena" + o) for o in ("F", "D", "C", "B", "A", "S", "SS", "SSS")]
             linie += ["\t\t},"]
         linie += ["\t},"]
+    # małe elementy (makiety 12, 26, 27): pigułki we wszystkich kolorach (cztery z zestawu wspólnego, cztery z
+    # tools/male_candy_czesci.py), dymek, strzałka, klawisz, okrągłe guziki, pierścień przytrzymania, kostka, powrót
+    mj = ROOT / "assets/processed/CandyMale/male.json"
+    if mj.exists():
+        md = json.loads(mj.read_text(encoding="utf-8"))
+        for n, ang in (("Zolta", "Yellow"), ("Niebieska", "Blue"), ("Zielona", "Green"), ("Czerwona", "Red")):
+            md["CandyPill" + ang] = kit["pigulki"][ang]
+
+        def cm(klucz, nazwa):
+            w, h = md[nazwa]
+            return f"\t\t{klucz} = {{ {rid(nazwa)}, {w}, {h} }},"
+        linie += ["\t-- małe elementy: podpowiedzi E, mistrz gier, etykiety teleportu (makiety 27, 26, 12): { obraz, szer, wys }",
+                  "\tMale = {", "\t\tPigulka = {"]
+        linie += ["\t" + cm(n, "CandyPill" + ang) for n, ang in
+                  (("Zolta", "Yellow"), ("Niebieska", "Blue"), ("Zielona", "Green"), ("Czerwona", "Red"))]
+        linie += ["\t" + cm(n, "MalePigulka" + n) for n in ("Pomaranczowa", "Szara", "Granatowa", "Biala")]
+        linie += ["\t\t},"]
+        linie += [cm(k, "Male" + k) for k in ("Dymek", "StrzalkaDol", "Klawisz", "GuzikNiebieski", "GuzikZolty",
+                                              "Pierscien", "Kostka", "Powrot")]
+        linie += ["\t},"]
     linie += ["}"]
     (ROOT / "src/shared/CandyKit.luau").write_text("\n".join(linie) + "\n", encoding="utf-8")
     print("ok src/shared/CandyKit.luau")

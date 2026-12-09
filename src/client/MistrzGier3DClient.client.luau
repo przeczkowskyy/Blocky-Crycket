@@ -1131,30 +1131,12 @@ model.Parent = workspace
 odswiezPionek()
 
 ------------------------------------------------------------ nakładka 2D
--- Grafika z jednej generacji (Higgsfield 25.11, tools/mistrz_gier_ui.py; ID w assets/manifest.json: MistrzTytul,
--- MistrzRoll, MistrzLeave, MistrzCena, MistrzWstega, MistrzGwiazda). Układ jak na makiecie zaakceptowanej przez Pawła:
--- położenie i szerokość w ułamkach ekranu, wysokość z proporcji obrazka.
-local KREM, BIALY, ZLOTY, CIEMNY = Color3.fromRGB(252, 227, 176), Color3.new(1, 1, 1), Color3.fromRGB(255, 214, 90), Color3.fromRGB(74, 46, 26)
+-- Od 9.12 pigułki Candy Sky (niżej); z generacji 25.11 (tools/mistrz_gier_ui.py) zostaje gwiazda nagrody (GRAFIKA).
+local BIALY, CIEMNY = Color3.new(1, 1, 1), Color3.fromHex("1A2C58")
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "MistrzGier3D"
 gui.ResetOnSpawn, gui.IgnoreGuiInset, gui.Enabled, gui.DisplayOrder = false, true, false, 26
-
-local function obraz(klasa: string, nazwa: string, obrazek: string, x: number, y: number, szer: number, proporcje: number): any
-	local o = Instance.new(klasa) :: any
-	o.Name = nazwa
-	o.BackgroundTransparency = 1
-	o.Image, o.ScaleType = obrazek, Enum.ScaleType.Stretch
-	o.Position, o.Size = UDim2.fromScale(x, y), UDim2.fromScale(szer, 1)
-	if klasa == "ImageButton" then
-		o.AutoButtonColor = false
-	end
-	local ar = Instance.new("UIAspectRatioConstraint")
-	ar.AspectRatio, ar.AspectType, ar.DominantAxis = proporcje, Enum.AspectType.ScaleWithParentSize, Enum.DominantAxis.Width
-	ar.Parent = o
-	o.Parent = gui
-	return o
-end
 
 local function napis(rodzic: Instance, tekst: string, x: number, y: number, w: number, h: number, kolor: Color3, maks: number, obrys: number): TextLabel
 	local l = Instance.new("TextLabel")
@@ -1187,23 +1169,54 @@ local function sprezyna(b: GuiButton)
 	b.MouseLeave:Connect(pusc)
 end
 
-local tytulRama = obraz("ImageLabel", "Title", GRAFIKA.tytul, 0.018, 0.03, 0.30, 3.2)
-local tytul = napis(tytulRama, "GAME MASTER", 0.08, 0.24, 0.84, 0.52, KREM, 40, 3)
-local leaveBtn = obraz("ImageButton", "LeaveButton", GRAFIKA.leave, 0.845, 0.125, 0.135, 2.2756) :: ImageButton
-napis(leaveBtn, "LEAVE", 0.36, 0.2, 0.56, 0.6, BIALY, 30, 3)
-local cenaRama = obraz("ImageLabel", "Price", GRAFIKA.cena, 0.765, 0.545, 0.215, 3.1347)
+-- Paweł 9.12 (Candy Sky, makieta 26): żółta pigułka GAME MASTER, pod nią niebieska BOARD n, czerwony LEAVE ze
+-- strzałką, biała pigułka ceny z rybką, zielony ROLL z kostką, pod nim czas do darmowego rzutu; części z Higgsfield
+-- (Shared.CandyKit.Male, src/client/CandyMale). Położenie i szerokość w ułamkach ekranu, wysokość z proporcji.
+local C = require(script.Parent:WaitForChild("CandyMale")) :: any
+local Liczby = require(RS:WaitForChild("Shared"):WaitForChild("Liczby")) :: any
+local ZIELONY_TXT = Color3.fromRGB(96, 214, 72)
+
+local function pig(kolor: string, nazwa: string, x: number, y: number, szer: number, proporcje: number, klasa: string?): any
+	local o = C.pigulka(gui, kolor, { Name = nazwa, Position = UDim2.fromScale(x, y), Size = UDim2.fromScale(szer, 1) }, klasa)
+	local ar = Instance.new("UIAspectRatioConstraint")
+	ar.AspectRatio, ar.AspectType, ar.DominantAxis = proporcje, Enum.AspectType.ScaleWithParentSize, Enum.DominantAxis.Width
+	ar.Parent = o
+	return o
+end
+local function ikona(rodzic: Instance, nazwa: string, x: number, wys: number)
+	return C.obraz(rodzic, nazwa, { Name = "Icon", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(x, 0.47),
+		Size = UDim2.fromScale(1, wys), SizeConstraint = Enum.SizeConstraint.RelativeYY })
+end
+
+local tytulRama = pig("Zolta", "Title", 0.022, 0.05, 0.215, 4.6)
+napis(tytulRama, "GAME MASTER", 0.08, 0.17, 0.84, 0.56, BIALY, 40, 3)
+local planszaRama = pig("Niebieska", "Board", 0.037, 0.137, 0.113, 3.9)
+local planszaL = napis(planszaRama, "BOARD 1", 0.1, 0.2, 0.8, 0.52, BIALY, 26, 2)
+local leaveBtn = pig("Czerwona", "LeaveButton", 0.838, 0.05, 0.145, 3.6, "ImageButton") :: ImageButton
+ikona(leaveBtn, "Powrot", 0.08, 0.66)
+napis(leaveBtn, "LEAVE", 0.32, 0.17, 0.56, 0.6, BIALY, 40, 3)
+local cenaRama = pig("Biala", "Price", 0.762, 0.665, 0.218, 5.6)
 local cenaIkona = Instance.new("ImageLabel")
 cenaIkona.Name = "Icon"
 cenaIkona.BackgroundTransparency = 1
-cenaIkona.Position, cenaIkona.Size = UDim2.fromScale(0.07, 0.2), UDim2.fromScale(0.19, 0.6)
+cenaIkona.AnchorPoint = Vector2.new(0, 0.5)
+cenaIkona.Position, cenaIkona.Size = UDim2.fromScale(0.05, 0.46), UDim2.fromScale(0.2, 0.7)
 cenaIkona.ScaleType, cenaIkona.Image = Enum.ScaleType.Fit, IKONY.rybki
 cenaIkona.Parent = cenaRama
-local cenaL = napis(cenaRama, "FREE ROLL", 0.3, 0.2, 0.64, 0.6, ZLOTY, 30, 3)
-local rollBtn = obraz("ImageButton", "RollButton", GRAFIKA.roll, 0.755, 0.675, 0.225, 2.2522) :: ImageButton
-local rollNapis = napis(rollBtn, "ROLL", 0.38, 0.14, 0.56, 0.72, BIALY, 64, 4)
-local wstega = obraz("ImageLabel", "Message", GRAFIKA.wstega, 0.02, 0.80, 0.33, 5.0443)
+local cenaL = napis(cenaRama, "FREE ROLL", 0.26, 0.17, 0.68, 0.62, ZIELONY_TXT, 40, 3)
+local rollBtn = pig("Zielona", "RollButton", 0.755, 0.765, 0.228, 3.05, "ImageButton") :: ImageButton
+ikona(rollBtn, "Kostka", 0.07, 0.74)
+local rollNapis = napis(rollBtn, "ROLL", 0.36, 0.14, 0.56, 0.66, BIALY, 64, 4)
+local zegarL = napis(gui, "", 0.755, 0.915, 0.228, 0.03, BIALY, 22, 2)
+zegarL.Name = "NextFree"
+local wstega = C.dymek(gui, { Name = "Message", Position = UDim2.fromScale(0.02, 0.83), Size = UDim2.fromScale(0.33, 1) })
+do
+	local ar = Instance.new("UIAspectRatioConstraint")
+	ar.AspectRatio, ar.AspectType, ar.DominantAxis = 5.2, Enum.AspectType.ScaleWithParentSize, Enum.DominantAxis.Width
+	ar.Parent = wstega
+end
 wstega.Visible = false
-local msg = napis(wstega, "", 0.14, 0.1, 0.72, 0.58, CIEMNY, 24, 0)
+local msg = napis(wstega, "", 0.06, 0.16, 0.88, 0.62, CIEMNY, 24, 0)
 msg.TextWrapped = true
 sprezyna(rollBtn)
 sprezyna(leaveBtn)
@@ -1285,7 +1298,7 @@ local function rysuj()
 		pionek.obrot = obrotKierunku(if idx == 1 then 3 else (idx - 2) // (NS + 1))
 		odswiezPionek()
 	end
-	tytul.Text = "GAME MASTER  ·  BOARD " .. tostring(stan.plansza)
+	planszaL.Text = "BOARD " .. tostring(stan.plansza)
 end
 
 local function rysujCene()
@@ -1294,8 +1307,13 @@ local function rysujCene()
 	end
 	if stan.darmowyZa <= 0 then
 		cenaL.Text = "FREE ROLL"
+		zegarL.Text = ""
 	else
-		cenaL.Text = string.format("%d  ·  %d:%02d", stan.cena, stan.darmowyZa // 60, stan.darmowyZa % 60)
+		cenaL.Text = Liczby.skrot(stan.cena)
+		local z = stan.darmowyZa
+		zegarL.Text = if z >= 3600
+			then string.format("NEXT FREE ROLL IN %d:%02d:%02d", z // 3600, z % 3600 // 60, z % 60)
+			else string.format("NEXT FREE ROLL IN %d:%02d", z // 60, z % 60)
 	end
 end
 

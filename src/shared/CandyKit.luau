@@ -163,4 +163,25 @@ return {
 			SSS = { "rbxassetid://76329674486356", 233, 160 },
 		},
 	},
+	-- małe elementy: podpowiedzi E, mistrz gier, etykiety teleportu (makiety 27, 26, 12): { obraz, szer, wys }
+	Male = {
+		Pigulka = {
+			Zolta = { "rbxassetid://100674458955632", 537, 139 },
+			Niebieska = { "rbxassetid://84488757288803", 538, 139 },
+			Zielona = { "rbxassetid://120773031774948", 537, 139 },
+			Czerwona = { "rbxassetid://136814073474231", 537, 139 },
+			Pomaranczowa = { "rbxassetid://92835515579576", 319, 120 },
+			Szara = { "rbxassetid://131991653459313", 319, 120 },
+			Granatowa = { "rbxassetid://119304880339404", 319, 120 },
+			Biala = { "rbxassetid://138284375160372", 319, 120 },
+		},
+		Dymek = { "rbxassetid://111355258247432", 288, 160 },
+		StrzalkaDol = { "rbxassetid://78744195570317", 128, 107 },
+		Klawisz = { "rbxassetid://93032544353142", 256, 258 },
+		GuzikNiebieski = { "rbxassetid://116675874142021", 256, 263 },
+		GuzikZolty = { "rbxassetid://131374430643092", 256, 264 },
+		Pierscien = { "rbxassetid://121286035152976", 256, 257 },
+		Kostka = { "rbxassetid://129730616847113", 256, 269 },
+		Powrot = { "rbxassetid://112012127020783", 256, 257 },
+	},
 }
