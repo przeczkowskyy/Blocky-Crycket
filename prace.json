@@ -2,8 +2,24 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-09T01:04:59+01:00",
+ "aktualizacja": "2026-12-09T18:21:27+01:00",
  "prace": [
+  {
+   "id": "hud-candy-sky",
+   "tytul": "HUD w stylu Candy Sky do gry (etap 1)",
+   "stan": "w_toku",
+   "start": "2026-12-09T18:21:27+01:00",
+   "koniec_szacowany": "2026-12-09T19:51:27+01:00",
+   "aktualizacja": "2026-12-09T18:21:27+01:00",
+   "obszary": [
+    "studio:StarterGui.HUD",
+    "src/gui/HUD.model.json",
+    "src/client/HUDClient.client.luau",
+    "src/client/QuestyClient.client.luau"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
