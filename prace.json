@@ -2,8 +2,23 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-09T20:27:29+01:00",
+ "aktualizacja": "2026-12-09T20:29:24+01:00",
  "prace": [
+  {
+   "id": "drzewko-candy-sky",
+   "tytul": "Okno drzewka umiejetnosci Candy Sky (makiety 05-07)",
+   "stan": "w_toku",
+   "start": "2026-12-09T20:29:24+01:00",
+   "koniec_szacowany": "2026-12-09T22:29:24+01:00",
+   "aktualizacja": "2026-12-09T20:29:24+01:00",
+   "obszary": [
+    "src/client/SkillTreeClient.client.luau",
+    "src/gui/SkillTree*",
+    "studio:StarterGui.SkillTree"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
