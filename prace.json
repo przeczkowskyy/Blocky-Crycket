@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-10T00:00:38+01:00",
+ "aktualizacja": "2026-12-10T00:09:33+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -21,27 +21,13 @@
    "komputer": "0c03c4ec"
   },
   {
-   "id": "kucie-candy-podglad",
-   "tytul": "Podglad scenki kucia w stylu Candy Sky",
-   "stan": "w_toku",
-   "start": "2026-12-10T00:00:38+01:00",
-   "koniec_szacowany": "2026-12-10T01:30:38+01:00",
-   "aktualizacja": "2026-12-10T00:00:38+01:00",
-   "obszary": [
-    "studio:KucieCandyPodglad",
-    "swiat/kucie_candy/**"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
    "id": "male-candy",
    "tytul": "Podpowiedzi E, mistrz gier i etykiety teleportu Candy Sky",
    "stan": "w_toku",
-   "etap": "Rozpoznanie",
+   "etap": "Kod gotowy, czekam na zgode na wgranie 12 grafik",
    "start": "2026-12-09T23:55:07+01:00",
-   "koniec_szacowany": "2026-12-10T01:55:07+01:00",
-   "aktualizacja": "2026-12-09T23:55:07+01:00",
+   "koniec_szacowany": "2026-12-10T01:03:17+01:00",
+   "aktualizacja": "2026-12-10T00:03:17+01:00",
    "obszary": [
     "src/client/PodpowiedziEClient.client.luau",
     "src/client/MistrzGier3DClient.client.luau",
