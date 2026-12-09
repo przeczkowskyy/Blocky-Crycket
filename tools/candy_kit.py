@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Wspólne części okien Candy Sky (D-249) do gry — te same, z których złożone są makiety w assets/makiety/candy-sky/.
+
+Źródło: kod makiet (assets/makiety/candy-sky/kod/indeks_candy_makieta.py — okno z banerem, X, pigułki, ramki rzadkości),
+uruchamiany tutaj tylko do miejsca, w którym kończą się funkcje pomocnicze. Wynik: assets/processed/CandyKit/
+  CandyOkno1..4.png     rama okna 1740 × 1000 z banerem tytułu i białym wnętrzem, bez przycisku X, w czterech kaflach
+                        (Roblox zmniejsza obrazy powyżej 1024 px)
+  CandyX.png            czerwony przycisk X (D-258)
+  CandyPill<Kolor>.png  pigułki guzików: Yellow, Blue, Green, Red (końce bez zmian, środek rozciągany)
+  CandyFrame<Rz>.png    ramki kafelków w kolorach rzadkości + CandySlotEmpty.png (pusty slot)
+  kit.json              wymiary i punkty okna (wnętrze, baner, pas nagłówka, miejsce X) dla builderów okien
+
+Użycie:
+  python tools/candy_kit.py            wycina części i zapisuje kit.json (+ _podglad.jpg)
+  python tools/candy_kit.py luau       src/shared/IkonyPetow.luau (ikony 2D petów, PetIkona<Id>) i src/shared/CandyKit.luau (ramki, pusty slot, kolory, ikony) z assets/manifest.json
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+KOD = ROOT / "assets/makiety/candy-sky/kod"
+OUT = ROOT / "assets/processed/CandyKit"
+RZADKOSCI = ["common", "uncommon", "rare", "epic", "legendary", "unique"]
+
+
+def wytnij():
+    from PIL import Image
+    OUT.mkdir(parents=True, exist_ok=True)
+    tmp = ROOT / "build/candy_kit_tmp"
+    tmp.mkdir(parents=True, exist_ok=True)
+    zrodlo = (KOD / "indeks_candy_makieta.py").read_text(encoding="utf-8")
+    zrodlo = zrodlo[:zrodlo.index("# =====")]
+    sys.path.insert(0, str(KOD))
+    argv, cwd = sys.argv, os.getcwd()
+    sys.argv = ["indeks_candy_makieta.py", str(KOD / "wejscie/arkusz_czesci.png"), str(KOD / "wejscie/okno_eq.png"),
+                str(KOD / "wejscie/tlo_miasteczko.jpg"), str(ROOT), str(tmp)]
+    g = {"__file__": str(KOD / "indeks_candy_makieta.py"), "__name__": "candy_kit"}
+    try:
+        exec(compile(zrodlo, "indeks_candy_makieta.py", "exec"), g)
+    finally:
+        sys.argv = argv
+        os.chdir(cwd)
+    # okno bez przycisku X (X jest osobnym guzikiem w grze)
+    okno, guzik_x, xy = g["wyczysc_x"](g["OKNO_PUSTE"].copy())
+    w, h = okno.size
+    assert (w, h) == (1740, 1000), (w, h)
+    for i, (cx, cy) in enumerate([(0, 0), (1, 0), (0, 1), (1, 1)], 1):
+        okno.crop((cx * w // 2, cy * h // 2, (cx + 1) * w // 2, (cy + 1) * h // 2)).save(OUT / f"CandyOkno{i}.png")
+    guzik_x.save(OUT / "CandyX.png")
+    przebarw = g["przebarw"]
+    pigulki = {"Yellow": g["P_ZOLTA"], "Blue": g["P_NIEB"],
+               "Green": przebarw(g["P_ZOLTA"], dh=44, ms=0.80, mv=0.84), "Red": przebarw(g["P_ZOLTA"], dh=-33, ms=1.0, mv=0.98)}
+    for n, im in pigulki.items():
+        im.save(OUT / f"CandyPill{n}.png")
+    for rz in RZADKOSCI:
+        g["RAMKA"][rz].save(OUT / f"CandyFrame{rz.capitalize()}.png")
+    g["PUSTY"].save(OUT / "CandySlotEmpty.png")
+    wo = g["wo"]
+    kit = {
+        "okno": [w, h], "wnetrze": list(g["WN"]), "pas_y": round(float(g["pas_y"]), 1),
+        "tytul": [round(float(v), 1) for v in wo(800, 92)], "x": [int(xy[0]), int(xy[1]), guzik_x.width, guzik_x.height],
+        "naglowek_lewy_x": round(float(wo(70, 0)[0]), 1), "naglowek_prawy_x": round(float(wo(1392, 0)[0]), 1),
+        "pigulki": {n: [im.width, im.height] for n, im in pigulki.items()},
+        "ramki": {rz: list(g["RAMKA"][rz].size) for rz in RZADKOSCI}, "pusty": list(g["PUSTY"].size),
+        "kolory_rzadkosci": {rz: "%02X%02X%02X" % tuple(g["KOLOR_RZ"][rz]) for rz in RZADKOSCI},
+    }
+    (OUT / "kit.json").write_text(json.dumps(kit, indent=1) + "\n", encoding="utf-8")
+    # arkusz kontrolny
+    ark = Image.new("RGB", (1740, 1000 + 330), (40, 50, 90))
+    ark.paste(okno, (0, 0), okno)
+    ark.paste(guzik_x, (20, 1010), guzik_x)
+    x = 160
+    for im in pigulki.values():
+        m = im.copy()
+        m.thumbnail((300, 90))
+        ark.paste(m, (x, 1020), m)
+        x += 320
+    x = 20
+    for rz in RZADKOSCI + ["pusty"]:
+        m = (g["PUSTY"] if rz == "pusty" else g["RAMKA"][rz]).resize((150, 150))
+        ark.paste(m, (x, 1150), m)
+        x += 170
+    ark.save(OUT / "_podglad.jpg", quality=88)
+    print(json.dumps(kit))
+
+
+def luau():
+    man = json.loads((ROOT / "assets/manifest.json").read_text(encoding="utf-8"))["assets"]
+    pliki = sorted(p.stem for p in (ROOT / "assets/processed/PetyIkony2D").glob("*.png"))
+    linie = ["-- WYGENEROWANE przez tools/candy_kit.py luau z assets/manifest.json — nie edytuj ręcznie.",
+             "-- Ikony 2D petów (PetIkona<Id>, D-257) dla okien Candy Sky: okno petów, Index. Klucz = id peta z danych Karola.",
+             "return {"]
+    for pid in pliki:
+        nazwa = "PetIkona" + "".join(c.capitalize() for c in pid.split("_"))
+        rid = man.get(nazwa, {}).get("roblox_image")
+        if rid:
+            linie.append(f'\t{pid} = "rbxassetid://{rid}",')
+        else:
+            print("brak w Roblox:", nazwa)
+    linie.append("}")
+    (ROOT / "src/shared/IkonyPetow.luau").write_text("\n".join(linie) + "\n", encoding="utf-8")
+    print("ok src/shared/IkonyPetow.luau", len(linie) - 4)
+    # części wspólne okien: ramki rzadkości, pusty slot, kolory, ikony okna petów
+    kit = json.loads((OUT / "kit.json").read_text(encoding="utf-8"))
+
+    def rid(nazwa):
+        i = man.get(nazwa, {}).get("roblox_image")
+        if not i:
+            print("brak w Roblox:", nazwa)
+        return f'"rbxassetid://{i or 0}"'
+
+    linie = ["-- WYGENEROWANE przez tools/candy_kit.py luau z assets/manifest.json — nie edytuj ręcznie.",
+             "-- Części wspólne okien Candy Sky (D-249): ramki kafelków według rzadkości, pusty slot, kolory rzadkości, ikony.",
+             "return {", "\tRamka = {"]
+    linie += [f"\t\t{rz} = {rid('CandyFrame' + rz.capitalize())}," for rz in RZADKOSCI]
+    linie += ["\t},", f"\tPusty = {rid('CandySlotEmpty')},", "\tKolor = {"]
+    linie += [f'\t\t{rz} = "{kit["kolory_rzadkosci"][rz]}",' for rz in RZADKOSCI]
+    linie += ["\t},", "\tIkona = {"]
+    linie += [f"\t\t{n} = {rid('PetyOkno' + n)}," for n in ("Klodka", "Plecak", "Ptaszek", "Plus", "Strzalka", "Lapa", "Gwiazda", "Metka")]
+    linie += ["\t},", "}"]
+    (ROOT / "src/shared/CandyKit.luau").write_text("\n".join(linie) + "\n", encoding="utf-8")
+    print("ok src/shared/CandyKit.luau")
+
+
+if __name__ == "__main__":
+    luau() if sys.argv[1:2] == ["luau"] else wytnij()

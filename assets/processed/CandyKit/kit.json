@@ -1,0 +1,81 @@
+{
+ "okno": [
+  1740,
+  1000
+ ],
+ "wnetrze": [
+  67,
+  162,
+  1659,
+  928
+ ],
+ "pas_y": 104.9,
+ "tytul": [
+  864.4,
+  64.1
+ ],
+ "x": [
+  1642,
+  26,
+  98,
+  100
+ ],
+ "naglowek_lewy_x": 36.5,
+ "naglowek_prawy_x": 1535.8,
+ "pigulki": {
+  "Yellow": [
+   537,
+   139
+  ],
+  "Blue": [
+   538,
+   139
+  ],
+  "Green": [
+   537,
+   139
+  ],
+  "Red": [
+   537,
+   139
+  ]
+ },
+ "ramki": {
+  "common": [
+   181,
+   185
+  ],
+  "uncommon": [
+   182,
+   185
+  ],
+  "rare": [
+   182,
+   185
+  ],
+  "epic": [
+   181,
+   185
+  ],
+  "legendary": [
+   181,
+   185
+  ],
+  "unique": [
+   181,
+   185
+  ]
+ },
+ "pusty": [
+  182,
+  185
+ ],
+ "kolory_rzadkosci": {
+  "common": "808A98",
+  "uncommon": "3AA848",
+  "rare": "2C84E2",
+  "epic": "9E5CE2",
+  "legendary": "E89616",
+  "unique": "E24896"
+ }
+}

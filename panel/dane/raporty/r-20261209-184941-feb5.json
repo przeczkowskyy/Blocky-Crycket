@@ -1,0 +1,14 @@
+{
+ "id": "r-20261209-184941-feb5",
+ "tytul": "Okno petów Candy Sky w grze",
+ "opis_md": "Okno pod przyciskiem Pets jest w grze w stylu Candy Sky (makieta 10, D-259). Polecenie Pawła z 9.12: „dawaj resztę ekranów UI z naszych makiet… pety, eq itp.”.\n\n**Co widać w grze**\n- rama okna z żółtym banerem i przyciskiem X — te same części posłużą następnym oknom (ekwipunek, drzewko, Index, sklep);\n- u góry plecak z licznikiem kopii i limitem z serwera (np. 26 / 60), zielony „+”, po prawej „EQUIPPED 1/2”;\n- pas EQUIPPED: cztery sloty (dwa otwarte, dwa z kłódką) i TEAM BONUS;\n- plecak 6 × 3: ikony 2D petów w ramkach rzadkości, licznik kopii, zielony znaczek przy założonym, Rybki na sekundę;\n- karta wybranego peta po prawej: rzadkość, premia, dochód w zagrodzie, liczba kopii, SELL i EQUIP / UNEQUIP — zastępuje podpowiedź po najechaniu, więc działa też na telefonie;\n- dół: EQUIP BEST, UNEQUIP ALL, SELL PETS.\n\n**Co zmieniłem względem starego okna**\n- stuknięcie w kafelek wybiera peta (karta), zakłada się przyciskiem EQUIP na karcie;\n- sprzedaż hurtowa (SELL PETS) rusza tylko nadwyżkę: ostatnia kopia każdego peta zawsze zostaje; ostatnią kopię sprzedaje się z karty, po drugim stuknięciu („SURE?”);\n- „+” na razie tylko mówi „Upgrade Pet Bag in SKILLS to carry more pets” (limit i waluta: pytanie 195);\n- drugi założony pet dalej nie daje premii (serwer) — w TEAM BONUS stoi „bonus coming soon”.\n\n**Sprawdzone:** Play w Studio, okno 749 × 391 px (wielkość telefonu): otwieranie, lista 9 gatunków z serwera, wybór peta, tryb sprzedaży i wyjście z niego, komunikaty. Żadna akcja zmieniająca zapis nie została wykonana. Bez błędów okna w Output.\n\n**Nie sprawdzone:** zakładanie, zdejmowanie i sama sprzedaż w nowym oknie (zmieniają zapis gracza — do kliknięcia przez człowieka), prawdziwy telefon.\n\nSzczegóły: wgrane po „tak” Pawła 24 obrazy (16 wspólnych części `Candy…`, 8 ikon `PetyOkno…`). Pliki: `tools/candy_kit.py`, `tools/candy_ui.py`, `tools/okno_petow_candy_build_gui.py`, `src/gui/OknoPetow.model.json`, `src/client/OknoPetowClient.client.luau`, `src/shared/CandyKit.luau`, `src/shared/IkonyPetow.luau`. Serwer okna (`OknoPetow.server.luau`) bez zmian.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-09T18:49:41+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

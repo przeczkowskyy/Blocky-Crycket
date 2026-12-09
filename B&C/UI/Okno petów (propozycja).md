@@ -22,13 +22,15 @@ Okno otwierane przyciskiem **Pets** w [[HUD]]. Zamówił je Paweł 25.11.2026; u
 - Opisy premii są po polsku (z danych Karola), reszta okna po angielsku.
 
 ## Stan implementacji
+- [x] 2026-12-09 (Paweł): **okno w stylu Candy Sky jest w grze** (makieta `10`, D-259) — po „tak” Pawła wgrane 24 obrazy (16 wspólnych części okien `Candy…`: rama w 4 kaflach, X, 4 guziki, 6 ramek rzadkości, pusty slot; 8 ikon `PetyOkno…`), model z `tools/okno_petow_candy_build_gui.py` (biblioteka `tools/candy_ui.py`, części `tools/candy_kit.py`), `OknoPetowClient` napisany od nowa: stuknięcie wybiera peta, karta po prawej z EQUIP / UNEQUIP i SELL (jedna kopia, potwierdzenie „SURE?”), dół EQUIP BEST / UNEQUIP ALL / SELL PETS. Sprzedaż hurtowa rusza tylko nadwyżkę — ostatnia kopia zawsze zostaje. „+” tylko mówi „Upgrade Pet Bag in SKILLS to carry more pets” (pytanie 195). Serwer bez zmian. Próba Play w oknie wielkości telefonu (749 × 391): otwieranie, lista, wybór, tryb sprzedaży, komunikaty; bez akcji zmieniających zapis. Raport `r-20261209-184941-feb5`.
+- [ ] Zakładanie, zdejmowanie i sprzedaż w nowym oknie kliknięte przez człowieka (zmieniają zapis, agent ich nie wykonuje).
 - [x] 2026-11-25: grafika okna i podpowiedzi z jednej generacji (`assets/raw/HudPety/arkusz_v1.png`, `tools/hud_pety_ui.py`), wgrana po „tak” Pawła (OknoPetow1–4, PodpowiedzPeta).
 - [x] 2026-11-25: `src/gui/OknoPetow.model.json` (`tools/hud_pety_build_gui.py`), `src/client/OknoPetowClient.client.luau`, `src/server/OknoPetow.server.luau`; w Play sprawdzone: otwieranie, lista petów, zakładanie, zamiana, EQUIP BEST, odmowy, podpowiedź.
 - [ ] Podobizny 3D w kafelkach obejrzane na ekranie (zrzuty z 25.11 nie łapały widoku 3D).
 - [ ] Telefon (dotyk zamiast najechania).
 - [x] 2026-11-25: elementy w Figmie — strona „HUD Buttons”, grupa „HUD + Pets (2026-11-25)” (okno petów [57:116](https://www.figma.com/design/BbLd4jDnvxAmOWZN1hAZQJ?node-id=57-116), panel questów 57:118, zakładki 57:120 i 57:122, Index 57:124, podpowiedź 57:126). Plan Figmy ma limit 3 stron, więc bez osobnej strony.
 
-## Wersja Candy Sky — makieta 8.12.2026 (propozycja, nic nie wdrożone)
+## Wersja Candy Sky — makieta 8.12.2026 (w grze od 2026-12-09, polecenie Pawła)
 **Makieta przyjęta: D-259 (Paweł 2026-12-08).** Otwarte zostają limit petów i waluta przycisku „+” (pytanie 195).
 
 Polecenie Pawła z 8.12 (czat z agentem): okno pod przyciskiem Pets ma pokazywać, ile petów można mieć (plecak), i dostać przyciski typu sprzedaj — dobór po stronie agenta, generacja w Higgsfield. Raport `r-20261208-222900-7658`, pytanie 195, obraz `assets/makiety/candy-sky/10_okno_petow.jpg`.
@@ -39,7 +41,7 @@ Polecenie Pawła z 8.12 (czat z agentem): okno pod przyciskiem Pets ma pokazywa�
 - **Karta wybranego peta** (prawa strona): duży kafelek, rzadkość, premia, dochód w zagrodzie, liczba kopii, cena sprzedaży jednej kopii, przyciski SELL i EQUIP. Zastępuje podpowiedź po najechaniu — na telefonie nie ma najechania (punkt „Telefon” ze stanu implementacji).
 - **Dół:** EQUIP BEST, UNEQUIP ALL, SELL PETS (tryb sprzedaży wielu kopii naraz, jak dziś).
 - **Uwagi agenta (D-114):** (1) limit 30 i „+” to propozycja — limit daje powód do sprzedawania nadmiaru, a „+” jest naturalnym miejscem na płatne miejsca; liczba i waluta do decyzji (pytanie 195); (2) karta po prawej kosztuje szerokość siatki (6 kolumn zamiast 8), ale rozwiązuje telefon; (3) warunek odblokowania slotów 3 i 4 oraz drugi slot z premią dalej czekają na Karola (pytanie 103); (4) liczby, ceny i dochody na makiecie są przykładowe.
-- **Jak powstała:** okno, baner, X i pigułki z arkusza drzewka (zielona i czerwona pigułka przebarwione programem z żółtej), ramki z arkusza ekwipunku, ikony petów `assets/processed/PetyIkony2D`, Rybka `assets/processed/Fish.png`. Jedna generacja: arkusz 8 ikon (Higgsfield `nano_banana_2_1`, 16:9, 2k, jedna wersja, 1,5 kredytu, zadanie `ef6aa0d0-8272-41bc-9bb1-fb7d45f2d886`, referencje: arkusz Candy Sky i okno ekwipunku) — kłódka, plecak, zielony znaczek, zielony plus, żółta strzałka (na razie nieużyta), łapa, gwiazdka, metka z monetą; pliki `assets/processed/PetyOknoIkony/`, **nie wgrane do Roblox**. Skrypty w `scratchpad` sesji (`pety_candy_makieta.py`, `arkusz_wytnij.py`).
+- **Jak powstała:** okno, baner, X i pigułki z arkusza drzewka (zielona i czerwona pigułka przebarwione programem z żółtej), ramki z arkusza ekwipunku, ikony petów `assets/processed/PetyIkony2D`, Rybka `assets/processed/Fish.png`. Jedna generacja: arkusz 8 ikon (Higgsfield `nano_banana_2_1`, 16:9, 2k, jedna wersja, 1,5 kredytu, zadanie `ef6aa0d0-8272-41bc-9bb1-fb7d45f2d886`, referencje: arkusz Candy Sky i okno ekwipunku) — kłódka, plecak, zielony znaczek, zielony plus, żółta strzałka (na razie nieużyta), łapa, gwiazdka, metka z monetą; pliki `assets/processed/PetyOknoIkony/`, wgrane do Roblox 9.12.2026 po „tak” Pawła. Skrypty w `scratchpad` sesji (`pety_candy_makieta.py`, `arkusz_wytnij.py`).
 - Zmienny środek promptu arkusza (stały początek, koniec i negative jak w pozostałych arkuszach Candy Sky):
 
 ```

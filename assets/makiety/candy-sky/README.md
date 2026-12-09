@@ -14,7 +14,7 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `07_drzewko_animacja_napelniania.gif` | Animacja napełniania: Diamenty lecą z licznika (nagrana na starszych kolorach kafli) | D-256 | przyjęte |
 | `08_indeks_items.jpg` | Index, zakładka ITEMS: zestawy w dwóch kolumnach, zakładki krain, cienkie ramki rzadkości | D-257 | przyjęte |
 | `09_indeks_pets.jpg` | Index, zakładka PETS: 15 petów w trzech jajkach na jednym ekranie, pety jako ikony 2D, ikona jajka z licznikiem, nieznaleziony pet zakryty („???”) | D-257 | przyjęte |
-| `10_okno_petow.jpg` | Okno petów: pojemność plecaka z „+”, założone pety i premie, siatka 6 × 3, karta wybranego peta, przyciski | D-259 (limit i „+”: pytanie 195) | przyjęte |
+| `10_okno_petow.jpg` | Okno petów: pojemność plecaka z „+”, założone pety i premie, siatka 6 × 3, karta wybranego peta, przyciski | D-259 (limit i „+”: pytanie 195) | przyjęte; **w grze od 9.12.2026** |
 | `11_okno_sklepu.jpg` | Sklep za Robuxy: BUNDLES, GAME PASSES, DIAMONDS na jednym ekranie, karty z ceną, handlarz zagląda zza okna | D-260 | przyjęta 8.12 |
 | `12_teleport_etykiety.jpg` | Etykiety krain i guziki w stylu Candy Sky na istniejącym teleporcie przez chmury (zrzut z gry); zamknięta kraina z napisem LOCKED | D-261 | przyjęta 8.12 |
 | `13_wybor_klasy.jpg` | Wybór klasy: żółty tytuł, karta klasy z ikoną i paskami statystyk, strzałki, PLAY (tło: zrzut sali z Edit) | pytanie 197 | czeka na ocenę |
