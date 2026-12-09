@@ -2176,10 +2176,10 @@ Gra: bc
 Szczegóły: dotyczy też okna petów, które stoi na częściach wspólnych (`assets/processed/CandyKit/`). Koszt jednego okna: dwie generacje i ok. 10 obrazów do wgrania.
 **Odpowiedź:**
 
-## 204. Scenka maga w stylu Candy Sky: do gry?
-- Paweł 9.12 zlecił tylko podgląd: `Workspace/EnchantCandyPodglad`, plansza `assets/makiety/enchant-candy/01_plansza_4_kadry.jpg`, propozycja D-265.
-- (a) przenieść do gry: przerobić `ScenkaMaga.luau` (kolory, promień, rozbłysk w barwie rzadkości). (b) (a) plus wystrój lady maga jak w podglądzie (scena Karola). (c) zostaje dzisiejsza scenka.
+## 204. Karol: scenki maga i kowala w stylu Candy Sky?
+- Paweł 10.12: „zapiszmy tę animację w sejfie do decyzji z Karolem, czy zmieniamy starą”. Podglądy w Studio: `Workspace/EnchantCandyPodglad` i `Workspace/KucieCandyPodglad`, propozycja D-265.
+- (a) zamienić obie dzisiejsze scenki (D-238, D-239) na styl Candy Sky: kolory, efekty, wynik w barwie rzadkości. (b) (a) plus wystrój lady maga i kuźni jak w podglądach (sceny Karola). (c) zostają dzisiejsze.
 Gra: bc
 
-Szczegóły: dzisiejsza scenka (D-238, kanon) ma te same 4 fazy; podgląd zmienia wygląd, nie przebieg. Raport `r-20261209-235320-de08`. Obejrzenie na żywo: `python -B swiat/enchant_candy/pokaz.py graj` w Edit.
+Szczegóły: przebieg obu scenek się nie zmienia, zmienia się wygląd. Plansze `assets/makiety/enchant-candy/01_plansza_4_kadry.jpg` i `assets/makiety/kucie-candy/01_plansza_4_kadry.jpg`, raporty `r-20261209-235320-de08` i `r-20261210-000901-b417`. Obejrzenie na żywo w Edit: `python -B swiat/enchant_candy/pokaz.py graj` i `python -B swiat/kucie_candy/pokaz.py graj`.
 **Odpowiedź:**

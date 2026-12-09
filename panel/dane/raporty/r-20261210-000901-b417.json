@@ -1,0 +1,26 @@
+{
+ "id": "r-20261210-000901-b417",
+ "tytul": "Kucie w stylu Candy Sky — podgląd animacji kowala (nie w grze)",
+ "opis_md": "**Podgląd, nie gra.** Paweł 10.12: „zapiszmy tę animację [maga] w sejfie do decyzji z Karolem, czy zmieniamy starą”, a do kucia: „przygotuj mi poglądową animację wykuwania w tym stylu w oparciu o referencję” (arkusz 4 klatek z Higgsfield, uwaga Pawła: kowal ma **jeden** młot).\n\n**Co jest w Studio** (`Workspace/KucieCandyPodglad`, z dala od mapy, nic w grze się nie zmienia):\n- kącik kuźni: miodowe belki, kamienny piec z łukiem i ogniem, stojak z narzędziami, warsztat, beczka z wodą, wiadro z węglem, kowadło na pniu;\n- kowal Karola (kopia `KowalProba/Kuznia/Kowal`, oryginał nietknięty) w pozach z dzisiejszej scenki (`ScenkaKowala`, D-239) — stoi tak, że młot trafia w sztabę;\n- przebieg jak w D-239: **zamach** (chmurka z „?” na sztabie), **kucie** (7 uderzeń coraz szybciej, iskry-gwiazdki z obrysem, pierścień, „CLANG!”, sztaba żarzy się od czerwieni do żółtej bieli), **napięcie** (młot nad głową, chmurka mieni się kolorami rzadkości, słup światła), **wynik** („KA-BLANG!”, złoty rozbłysk, broń unosi się nad kowadłem, kowal skacze z radości).\n\n**Jak obejrzeć:** w Edit `python -B swiat/kucie_candy/pokaz.py graj` (ok. 6 s, z wstrząsem kamery); inna broń: `--bron legenda_jaguar`.\n\n**Zdanie agenta (D-114):** ten sam przebieg co dziś, inny wygląd — jaśniejszy i czytelniejszy na telefonie. W grze wynik powinien mieć barwę rzadkości, nie zawsze złoto. Decyzja razem ze scenką maga (pytanie 204).",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-10T00:09:01+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/KucieCandyPodglad",
+   "etykieta": "Podgląd w Studio"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/kucie_candy/scenka.luau",
+   "etykieta": "Animacja"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "Karol: zamieniamy dzisiejsze scenki maga i kowala na wersje w stylu Candy Sky?",
+ "gra": "bc"
+}
