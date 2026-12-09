@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-09T23:41:52+01:00",
+ "aktualizacja": "2026-12-09T23:49:37+01:00",
  "prace": [
   {
    "id": "enchant-candy-podglad",
@@ -30,28 +30,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "kuznia-enchanter-candy",
-   "tytul": "Kuznia, ulepszanie, kolo i enchanter w stylu Candy Sky",
-   "stan": "w_toku",
-   "etap": "Kod okien gotowy, czekam na zgode na wgranie",
-   "start": "2026-12-09T22:44:00+01:00",
-   "koniec_szacowany": "2026-12-10T02:44:00+01:00",
-   "aktualizacja": "2026-12-09T23:09:07+01:00",
-   "obszary": [
-    "src/client/OknoKuzniClient.client.luau",
-    "src/client/OknoUlepszania.luau",
-    "src/client/KoloOcen.luau",
-    "src/client/OknoEnchanteraClient.client.luau",
-    "src/client/KinoLosowania.luau",
-    "src/client/ScenkaMaga.luau",
-    "src/client/OknaLosowania.luau",
-    "studio:StarterGui.OknoKuzni",
-    "studio:StarterGui.OknoEnchantera"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
