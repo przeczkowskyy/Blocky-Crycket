@@ -1,0 +1,100 @@
+{
+ "kolo": {
+  "torZew": 0.4316,
+  "torWew": 0.3125
+ },
+ "KuzWskazowka": [
+  256,
+  305
+ ],
+ "KuzPanel": [
+  320,
+  692
+ ],
+ "KuzWiersz": [
+  686,
+  120
+ ],
+ "KuzWierszZloty": [
+  686,
+  120
+ ],
+ "KuzTor": [
+  835,
+  120
+ ],
+ "KuzKoniczyna": [
+  256,
+  310
+ ],
+ "KuzGniazdo": [
+  256,
+  255
+ ],
+ "KuzOkienko": [
+  512,
+  795
+ ],
+ "KuzSylwetka": [
+  512,
+  574
+ ],
+ "KuzGuzikNiebieski": [
+  256,
+  260
+ ],
+ "KuzKafel": [
+  256,
+  257
+ ],
+ "KuzGuzikFioletowy": [
+  256,
+  259
+ ],
+ "KuzPodest": [
+  512,
+  267
+ ],
+ "EncScena": [
+  1024,
+  594
+ ],
+ "scenaKolor": {
+  "dol": "9868E0",
+  "gora": "613EB7"
+ },
+ "EncPigulka": [
+  552,
+  120
+ ],
+ "EncKarta": [
+  512,
+  532
+ ],
+ "EncGuzik": [
+  1000,
+  180
+ ],
+ "EncBeben": [
+  1024,
+  427
+ ],
+ "EncMoneta": [
+  256,
+  281
+ ],
+ "EncNaklejka": [
+  256,
+  168
+ ],
+ "bebenOkno": [
+  0.0391,
+  0.1452,
+  0.96,
+  0.9321
+ ],
+ "EncPromienie": [
+  512,
+  512
+ ]
+}

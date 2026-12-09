@@ -8,6 +8,7 @@
 	(Shared.CandyOkno). Zawartość okna kładzie się funkcją P(x, y) — punkt makiety -> przesunięcie w panelu.
 
 	local r = CandyRama.zbuduj(gui, { tytul = "INDEX", przyZamknieciu = function() ... end })
+	opcje.czyMozna (opcjonalnie) — funkcja; gdy zwraca false, X, Esc i kliknięcie tła nie zamykają okna (np. w trakcie kucia)
 	r.panel, r.P, r.wnetrze (Frame w białym polu okna), r.otworz(), r.zamknij(), r.otwarte()
 ]]
 local RS = game:GetService("ReplicatedStorage")
@@ -110,7 +111,7 @@ export type Rama = {
 	zamknijPrzycisk: ImageButton,
 }
 
-function CandyRama.zbuduj(gui: ScreenGui, opcje: { tytul: string, przyZamknieciu: (() -> ())? }): Rama
+function CandyRama.zbuduj(gui: ScreenGui, opcje: { tytul: string, przyZamknieciu: (() -> ())?, czyMozna: (() -> boolean)? }): Rama
 	local O = Kit.Okna
 	gui.Enabled = false
 	gui.IgnoreGuiInset = true
@@ -164,6 +165,9 @@ function CandyRama.zbuduj(gui: ScreenGui, opcje: { tytul: string, przyZamknieciu
 	end
 	local function zamknij()
 		if zamykanie or not otwarteF then
+			return
+		end
+		if opcje.czyMozna and not opcje.czyMozna() then
 			return
 		end
 		zamykanie = true

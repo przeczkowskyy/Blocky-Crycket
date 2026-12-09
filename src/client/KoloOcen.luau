@@ -3,7 +3,11 @@
 
 	Przebieg losuje SERWER kuźni (swiat/kuznia: akcja „ulepsz” → przebieg = { { z, na, szansa, los, trafiona } });
 	moduł tylko go odgrywa. Wzór: upgradery skinów z CS (cienki pierścień, pasek szansy, strzałka krążąca po obwodzie),
-	polecenie Pawła 7.12.2026. Koło jest rysowane wektorowo (UIStroke), w barwie bieżącej oceny, bez grafik.
+	polecenie Pawła 7.12.2026. Od 9.12.2026 w stylu Candy Sky (makieta 23, D-249): okienko na jasnej płycie, żółta
+	pigułka „UPGRADING <STAT>”, złota obręcz z lampkami i granatowy tor z grafiki (Shared.CandyKit.Kuznia.Kolo; promienie
+	toru w KoloTor), złota wskazówka, biały środek, biała pigułka rolki i pigułki HIT / MISS. Od 9.12.2026 (Paweł: „zamiast
+	rysowanych wygeneruj arkusz”) także pasek szansy (biały pierścień Kit.Kuznia.Pierscien barwiony gradientem), fale,
+	paski osi (PasekPusty / PasekZloty) i plakietki ocen F–SSS (Kit.Kuznia.Ocena, referencja Pawła) są grafikami z arkusza.
 	Jedna rolka: pasek szansy to łuk symetryczny względem dołu koła, o długości szansa × 360°; strzałka kręci się i staje
 	na kącie 180° + kierunek × (los − szansa/2) × 360° — trafienie w pasek to los < szansa. Po trafieniu pasek
 	„przewraca się” na barwę następnej oceny, żeton z literą obraca się i podskakuje, a następna rolka kręci się
@@ -11,8 +15,10 @@
 	liczba przewija się w górę ze strzałką. Pudło kończy próbę: przedmiot zostaje taki, jaki był.
 
 	M.KOLEJNOSC, M.KOLORY                                   skala ocen i ich barwy (SSS = tęcza)
-	M.plakietka(parent, ocena, props, obrys?) → Frame        litera oceny na kolorowej plakietce (podpowiedź, EQ, okna)
-	M.ustaw(plakietka, ocena)                               zmiana litery i barwy istniejącej plakietki
+	M.plakietka(parent, ocena, props) → ImageLabel          plakietka oceny z arkusza (proporcje z obrazka)
+	M.ustaw(plakietka, ocena)                               zmiana oceny istniejącej plakietki
+	M.przygas(plakietka, bool)                              przygaszenie (ocena nieosiągnięta)
+	M.pasek(parent, zloty, props) → ImageLabel              pasek osi ocen z arkusza (9-slice; Size w pikselach)
 	M.pokaz(warstwa, dane, poKoncu?)                        odgrywa losowanie; WSTRZYMUJE wątek do końca animacji
 		dane = { przebieg, cel, obecna, sukces, nazwa = "Intelligence", kolor = Color3 (barwa statystyki),
 		         teraz = 2, potem = 5, wartosci = { [ocena] = liczba }? (wartość statystyki przy danej ocenie),
@@ -21,6 +27,10 @@
 local TS = game:GetService("TweenService")
 local Debris = game:GetService("Debris")
 local SoundService = game:GetService("SoundService")
+
+local RS = game:GetService("ReplicatedStorage")
+local Kit = require(RS:WaitForChild("Shared"):WaitForChild("CandyKit")) :: any
+local CandyOkno = require(RS:WaitForChild("Shared"):WaitForChild("CandyOkno")) :: any
 
 local M = {}
 
@@ -38,11 +48,6 @@ M.KOLORY = {
 local INK = Color3.fromRGB(20, 14, 18)
 local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
 local BIALY = Color3.new(1, 1, 1)
-local TECZA = ColorSequence.new({
-	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 110, 110)), ColorSequenceKeypoint.new(0.2, Color3.fromRGB(255, 200, 90)),
-	ColorSequenceKeypoint.new(0.4, Color3.fromRGB(150, 235, 110)), ColorSequenceKeypoint.new(0.6, Color3.fromRGB(100, 215, 255)),
-	ColorSequenceKeypoint.new(0.8, Color3.fromRGB(150, 140, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(240, 130, 255)),
-})
 local SND = { tick = 106984966606682, charge = 94077390731779, boom = 94978851787238, shine = 130378474223829,
 	fanfare = 9045751375, hit = 9113959343 }
 
@@ -76,31 +81,47 @@ local function indeks(o: string): number
 end
 
 ------------------------------------------------------------------ plakietka z literą
+-- Plakietki F–SSS to grafiki z arkusza (referencja Pawła 9.12.2026, Kit.Kuznia.Ocena = { obraz, szer, wys }):
+-- litera jest częścią obrazka, proporcje biorą się z jego wymiarów (SS i SSS są szersze).
+local function obrazOceny(ocena: string): { any }
+	local O = Kit.Kuznia.Ocena or {}
+	return O[ocena] or O.F or { "", 1, 1 }
+end
+
 function M.ustaw(p: any, ocena: string)
-	local kolor = M.KOLORY[ocena] or M.KOLORY.F
-	local g: UIGradient = p:FindFirstChild("Barwa")
-	if ocena == "SSS" then
-		g.Color, g.Rotation = TECZA, 0
-	else
-		g.Color = ColorSequence.new(kolor:Lerp(BIALY, 0.34), kolor)
-		g.Rotation = 90
-	end
-	p.Litera.Text = ocena
-	p.Proporcje.AspectRatio = if #ocena >= 3 then 1.75 elseif #ocena == 2 then 1.38 else 1
+	local o = obrazOceny(ocena)
+	p.Image = o[1]
+	p.Proporcje.AspectRatio = o[2] / o[3]
 	p:SetAttribute("Ocena", ocena)
 end
 
-function M.plakietka(parent: Instance?, ocena: string, props: { [string]: any }?, obrys: number?): Frame
-	local p = new("Frame", { Name = "Ocena", BackgroundColor3 = BIALY, BorderSizePixel = 0 }, nil)
+-- pasek osi ocen z arkusza (pusty niebieskawy albo złoty), pigułka rozciągana 9-slice'em; props: Size w pikselach
+function M.pasek(parent: Instance, zloty: boolean, props: { [string]: any }): ImageLabel
+	local P = (if zloty then Kit.Kuznia.PasekZloty else Kit.Kuznia.PasekPusty) or { "", 60, 60 }
+	local w, h = P[2], P[3]
+	local wys = if props.Size then (props.Size :: UDim2).Y.Offset else 18
+	local p = new("ImageLabel", { BackgroundTransparency = 1, Image = P[1], ScaleType = Enum.ScaleType.Slice,
+		SliceCenter = Rect.new(h // 2, h // 2 - 1, w - h // 2, h // 2 + 1), SliceScale = math.max(0.01, wys / h) }, nil)
+	for k, v in pairs(props) do
+		(p :: any)[k] = v
+	end
+	p.Parent = parent
+	return p
+end
+
+-- przygaszenie plakietki (ocena jeszcze nieosiągnięta albo stracona przy pudle)
+function M.przygas(p: any, gas: boolean)
+	-- bez przezroczystości: przez półprzezroczystą plakietkę prześwitywał pasek osi
+	p.ImageColor3 = if gas then Color3.fromRGB(150, 148, 166) else BIALY
+	p.ImageTransparency = 0
+end
+
+function M.plakietka(parent: Instance?, ocena: string, props: { [string]: any }?, _obrys: number?): ImageLabel
+	local p = new("ImageLabel", { Name = "Ocena", BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit }, nil)
 	for k, v in pairs(props or {}) do
 		(p :: any)[k] = v
 	end
 	new("UIAspectRatioConstraint", { Name = "Proporcje", AspectRatio = 1, DominantAxis = Enum.DominantAxis.Height }, p)
-	new("UICorner", { CornerRadius = UDim.new(0.3, 0) }, p)
-	new("UIStroke", { Color = INK, Thickness = obrys or 2.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, p)
-	new("UIGradient", { Name = "Barwa" }, p)
-	napis(p, ocena, { Name = "Litera", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.54), Size = UDim2.fromScale(0.86, 0.8),
-		ZIndex = (p.ZIndex or 1) + 1 }, math.max(1.5, (obrys or 2.5) * 0.9))
 	M.ustaw(p, ocena)
 	p.Parent = parent
 	return p
@@ -109,7 +130,7 @@ end
 ------------------------------------------------------------------ koło
 local RunService = game:GetService("RunService")
 
--- Koło rysowane wektorowo (UIStroke na okrągłych ramkach), bez grafik: ostre w każdym rozmiarze i w barwie oceny.
+-- Obręcz, wskazówka, pasek szansy, fale i żeton z grafik Candy; drobne iskry to proste ramki w barwie oceny.
 -- Wymiary w „jednostkach koła” (1000 = bok sceny); K przelicza je na piksele ramki, którą UIScale dopasowuje do okna
 -- (litery nie mogą być wyższe niż 100 px przed skalowaniem, stąd mała ramka i skala w górę).
 local K = 0.5
@@ -118,15 +139,15 @@ local function px(n: number): number
 end
 local MASKA = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.499, 0),
 	NumberSequenceKeypoint.new(0.501, 1), NumberSequenceKeypoint.new(1, 1) })
-local TOR = Color3.fromRGB(44, 41, 64)
-local PLYTA = Color3.fromRGB(24, 21, 38)
-local KARTA = Color3.fromRGB(32, 29, 48)
-local SZARY = Color3.fromRGB(200, 205, 220)
 local ZIELONY = Color3.fromRGB(130, 240, 140)
 local CZERWONY = Color3.fromRGB(255, 96, 84)
 local ZLOTY = Color3.fromRGB(255, 214, 90)
 local OKRZYKI = { "NICE!", "GREAT!", "SUPER!", "EPIC!", "INSANE!", "GODLIKE!", "IMPOSSIBLE!" }
-local R_WEW, GRUBOSC = 300, 64 -- tor koła: promień wewnętrzny i grubość
+-- tor koła: promień wewnętrzny i grubość — z grafiki obręczy (KoloTor = promienie toru w ułamkach boku obrazu)
+local R_WEW = 300
+local BOK_KOLA = R_WEW / (Kit.Kuznia.KoloTor[1] or 0.3125)
+local GRUBOSC = math.floor(BOK_KOLA * (Kit.Kuznia.KoloTor[2] or 0.4316) - R_WEW)
+local NIEB_TXT = Color3.fromHex("4E7AAC")
 local R_SRODEK = R_WEW + GRUBOSC / 2
 -- tęcza ściśnięta do widocznej połowy gradientu paska (druga połowa jest przezroczysta)
 local TECZA_PASKA = ColorSequence.new({
@@ -135,27 +156,17 @@ local TECZA_PASKA = ColorSequence.new({
 	ColorSequenceKeypoint.new(0.5, Color3.fromRGB(240, 130, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(240, 130, 255)),
 })
 
-local function pierscien(parent: Instance, srednica: number, grubosc: number, kolor: Color3, przezr: number, z: number): (Frame, UIStroke)
-	local f = new("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+-- biały pierścień z arkusza (Kit.Kuznia.Pierscien): wewnętrzny promień to 0,724 zewnętrznego, czyli przy średnicy
+-- 2 × (R_WEW + GRUBOSC) leży dokładnie na torze obręczy; barwiony przez ImageColor3 albo gradient
+local D_TORU = 2 * (R_WEW + GRUBOSC)
+local function pierscien(parent: Instance, srednica: number, kolor: Color3, przezr: number, z: number): ImageLabel
+	return new("ImageLabel", { BackgroundTransparency = 1, Image = (Kit.Kuznia.Pierscien or {})[1] or "", ImageColor3 = kolor,
+		ImageTransparency = przezr, ScaleType = Enum.ScaleType.Stretch, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
 		Size = UDim2.fromOffset(px(srednica), px(srednica)), ZIndex = z }, parent)
-	new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, f)
-	local s = new("UIStroke", { Color = kolor, Thickness = px(grubosc), Transparency = przezr, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, f)
-	return f, s
-end
-
-local function gradientOceny(g: UIGradient, ocena: string)
-	local kolor = M.KOLORY[ocena] or M.KOLORY.F
-	if ocena == "SSS" then
-		g.Color, g.Rotation = TECZA, 0
-	else
-		g.Color, g.Rotation = ColorSequence.new(kolor:Lerp(BIALY, 0.34), kolor), 90
-	end
 end
 
 local function zgas(p: any)
-	local g = p:FindFirstChild("Barwa") :: UIGradient
-	g.Color, g.Rotation = ColorSequence.new(Color3.fromRGB(74, 72, 92), Color3.fromRGB(52, 50, 68)), 90
-	p.Litera.TextTransparency = 0.55
+	M.przygas(p, true)
 end
 
 function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
@@ -176,20 +187,49 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 	end
 
 	local dim = new("TextButton", { Name = "KoloOcen", Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1),
-		BackgroundColor3 = Color3.fromRGB(12, 10, 22), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = Z, ClipsDescendants = true }, warstwa)
-	new("UICorner", { CornerRadius = UDim.new(0.03, 0) }, dim)
-	TS:Create(dim, TweenInfo.new(0.25), { BackgroundTransparency = 0.04 }):Play()
+		BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = Z }, warstwa)
+	dim:SetAttribute("BezDzwieku", true)
+	TS:Create(dim, TweenInfo.new(0.25), { BackgroundTransparency = 0.45 }):Play()
+	-- okienko 832 × 890 px projektu (makieta 23) na płycie z grafiki; skala ekranu liczona raz (okienko żyje krótko)
+	local OK_W, OK_H = 832, 890
+	local O = Kit.Kuznia.Okienko
+	local okno = new("ImageLabel", { Name = "Okienko", BackgroundTransparency = 1, Image = O[1], ScaleType = Enum.ScaleType.Slice,
+		SliceCenter = Rect.new(90, 90, O[2] - 90, O[3] - 90), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(OK_W, OK_H), ZIndex = Z, Active = true }, dim)
+	local okSkala = new("UIScale", { Scale = CandyOkno.skala() * 0.7 }, okno)
+	TS:Create(okSkala, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = CandyOkno.skala() }):Play()
+	-- pigułka tytułu: ikona statystyki i „UPGRADING INT”
+	local tytul = new("ImageLabel", { BackgroundTransparency = 1, Image = Kit.Drzewko.ZakladkaZolta, ScaleType = Enum.ScaleType.Fit,
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(OK_W / 2, 58), Size = UDim2.fromOffset(500, 84), ZIndex = Z + 8 }, okno)
+	if d.ikonaStat then
+		new("ImageLabel", { BackgroundTransparency = 1, Image = d.ikonaStat.obraz or "", ImageRectOffset = d.ikonaStat.wycinek or Vector2.zero,
+			ImageRectSize = d.ikonaStat.rozmiar or Vector2.zero, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0, 0.5),
+			Position = UDim2.fromScale(0.1, 0.48), Size = UDim2.fromScale(0.12, 0.66), ZIndex = Z + 9 }, tytul)
+	end
+	napis(tytul, "UPGRADING " .. string.upper(tostring(d.skrot or d.nazwa or "STAT")), { AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(if d.ikonaStat then 0.56 else 0.5, 0.46), Size = UDim2.fromScale(0.7, 0.54), ZIndex = Z + 9 }, 3.5)
+	-- pigułki zasad na dole: trafienie podnosi ocenę, pudło kończy próbę, przedmiot zostaje
+	for i, z in ipairs({ { "HIT = GRADE UP", Kit.Okna.Sklep.Kup }, { "MISS = ROLL ENDS, ITEM SAFE", Kit.Kuznia.Pigulka } }) do
+		local cz = z[2]
+		local pg = new("ImageLabel", { BackgroundTransparency = 1, Image = cz[1], ScaleType = Enum.ScaleType.Slice,
+			SliceCenter = Rect.new(cz[3] // 2 - 2, cz[3] // 2 - 2, cz[2] - cz[3] // 2 + 2, cz[3] // 2 + 2), SliceScale = 52 / cz[3],
+			-- nad dolną krawędzią okienka, nie na niej (glitch z podglądu 9.12)
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(if i == 1 then 230 else 602, OK_H - 66), Size = UDim2.fromOffset(350, 52),
+			ZIndex = Z + 8 }, okno)
+		napis(pg, z[1], { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.86, 0.5), ZIndex = Z + 9 }, 2.5)
+	end
 
 	------------------------------------------------------------ scena koła
-	local scena = new("Frame", { Name = "Scena", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.475),
-		Size = UDim2.fromScale(0.72, 0.72), ZIndex = Z }, dim)
+	local scena = new("Frame", { Name = "Scena", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(OK_W / 2, 455),
+		Size = UDim2.fromOffset(500, 500), ZIndex = Z }, okno)
 	new("UIAspectRatioConstraint", { AspectRatio = 1 }, scena)
 	local kolo = new("Frame", { Name = "Kolo", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
 		Size = UDim2.fromOffset(px(1000), px(1000)), ZIndex = Z }, scena)
 	local dopas = new("UIScale", { Scale = 0.3 }, kolo)
 	local pop = new("NumberValue", { Value = 0.55 }, dim)
 	local function skaluj()
-		dopas.Scale = math.max(0.05, scena.AbsoluteSize.Y / px(1000)) * pop.Value
+		-- scena leży w okienku z własnym UIScale: dzielimy przez nie, żeby nie skalować dwa razy
+		dopas.Scale = math.max(0.05, scena.AbsoluteSize.Y / math.max(0.01, okSkala.Scale) / px(1000)) * pop.Value
 	end
 	table.insert(polaczenia, scena:GetPropertyChangedSignal("AbsoluteSize"):Connect(skaluj))
 	table.insert(polaczenia, pop.Changed:Connect(skaluj))
@@ -204,29 +244,17 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 	local blask = new("ImageLabel", { Name = "Blask", BackgroundTransparency = 1, Image = I.KuzniaPoswiata or "", ImageColor3 = kolor,
 		ImageTransparency = 0.62, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(px(1350), px(1350)), ZIndex = Z }, kolo)
 
-	local plyta = new("Frame", { Name = "Plyta", BackgroundColor3 = PLYTA, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(px(R_WEW * 2), px(R_WEW * 2)), ZIndex = Z + 1 }, kolo)
-	new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, plyta)
-	new("UIGradient", { Color = ColorSequence.new(BIALY, Color3.fromRGB(150, 145, 185)), Rotation = 90 }, plyta)
-	pierscien(kolo, R_WEW * 2 - 12, GRUBOSC + 12, INK, 0, Z + 1) -- czarny obrys toru
-	local _, torObrys = pierscien(kolo, R_WEW * 2, GRUBOSC, TOR, 0, Z + 1)
-	local _, wlos = pierscien(kolo, 2 * (R_WEW + GRUBOSC + 22), 3, kolor, 0.3, Z + 1)
-	for i = 0, 59 do -- podziałka na obwodzie
-		local a = math.rad(i * 6)
-		local duza = i % 5 == 0
-		local r = R_WEW + GRUBOSC + 34 + (if duza then 9 else 5)
-		new("Frame", { BackgroundColor3 = BIALY, BackgroundTransparency = if duza then 0.45 else 0.75, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromOffset(C + math.sin(a) * px(r), C - math.cos(a) * px(r)), Size = UDim2.fromOffset(px(if duza then 5 else 3), px(if duza then 18 else 9)),
-			Rotation = i * 6, ZIndex = Z + 1 }, kolo)
-	end
+	new("ImageLabel", { Name = "Obrecz", BackgroundTransparency = 1, Image = Kit.Kuznia.Kolo, ScaleType = Enum.ScaleType.Stretch,
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(px(BOK_KOLA), px(BOK_KOLA)), ZIndex = Z + 1 }, kolo)
+	-- pierścień z grafiki dokładnie na torze: przy pudle miga na czerwono
+	local torObrys = pierscien(kolo, D_TORU, CZERWONY, 1, Z + 3)
 
 	-- pasek szansy: łuk symetryczny względem dołu koła, o połowie szerokości h = szansa × 180°. Dwie połówki pierścienia
-	-- w nieobróconych ramkach przycinających; gradient przezroczystości na obrysie odsłania kąty (obrót − 180°, obrót).
+	-- z grafiki w nieobróconych ramkach przycinających; gradient przezroczystości na obrazku odsłania kąty (obrót − 180°,
+	-- obrót), kolor gradientu barwi biały pierścień na barwę oceny (tęcza dla SSS).
 	local WARSTWY = {
-		{ D = R_WEW * 2 - 24, T = GRUBOSC + 24, przezr = 0.8 }, -- poświata
-		{ D = R_WEW * 2, T = GRUBOSC, przezr = 0 }, -- pasek
-		{ D = (R_WEW + GRUBOSC - 20) * 2, T = 8, przezr = 0.5, stala = BIALY }, -- połysk
-		{ D = R_WEW * 2, T = 7, przezr = 0.72, stala = INK }, -- cień przy wewnętrznej krawędzi
+		{ D = D_TORU + 36, przezr = 0.72 }, -- poświata: ta sama grafika, większa i półprzezroczysta
+		{ D = D_TORU, przezr = 0 }, -- pasek
 	}
 	local luk: { any } = {}
 	local polowki: { Frame } = {}
@@ -236,10 +264,10 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 			Size = UDim2.fromScale(0.5, 1), ZIndex = Z + 2, Visible = false }, kolo)
 		polowki[polowa] = clip
 		for _, w in ipairs(WARSTWY) do
-			local f, s = pierscien(clip, w.D, w.T, BIALY, w.przezr, Z + 2)
+			local f = pierscien(clip, w.D, BIALY, w.przezr, Z + 2)
 			f.Position = UDim2.new(if prawa then 0 else 1, 0, 0.5, 0)
-			local g = new("UIGradient", { Transparency = MASKA, Color = ColorSequence.new(w.stala or kolor) }, s)
-			table.insert(luk, { f = f, s = s, g = g, prawa = prawa, D = w.D, T = w.T, stala = w.stala })
+			local g = new("UIGradient", { Transparency = MASKA, Color = ColorSequence.new(kolor) }, f)
+			table.insert(luk, { f = f, g = g, prawa = prawa, D = w.D, przezr = w.przezr })
 		end
 	end
 	local function ustawLuk(h: number)
@@ -251,46 +279,38 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 	end
 	local function barwaLuku(ocena: string?, c: Color3?)
 		for _, x in ipairs(luk) do
-			if not x.stala then
-				x.g.Color = if ocena == "SSS" then TECZA_PASKA else ColorSequence.new(c or M.KOLORY[ocena or "F"] or BIALY)
-			end
+			x.g.Color = if ocena == "SSS" then TECZA_PASKA else ColorSequence.new(c or M.KOLORY[ocena or "F"] or BIALY)
 		end
 	end
 	local lukH = new("NumberValue", { Value = 0 }, dim)
 	table.insert(polaczenia, lukH.Changed:Connect(ustawLuk))
 	ustawLuk(0)
-	-- pasek „przewraca się” na drugą stronę: zwęża się do linii pośrodku toru i rozwija w nowej barwie
+	-- pasek „przewraca się”: rozbłyska na zewnątrz i gaśnie, po czym wraca z wnętrza w barwie nowej oceny
 	local function obrocLuk(ocena: string)
 		for _, x in ipairs(luk) do
-			TS:Create(x.f, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Size = UDim2.fromOffset(px(x.D + x.T), px(x.D + x.T)) }):Play()
-			TS:Create(x.s, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Thickness = 0 }):Play()
+			TS:Create(x.f, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+				{ Size = UDim2.fromOffset(px(x.D * 1.08), px(x.D * 1.08)), ImageTransparency = 1 }):Play()
 		end
 		task.wait(0.1)
 		barwaLuku(ocena)
 		for _, x in ipairs(luk) do
-			TS:Create(x.f, TweenInfo.new(0.26, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Size = UDim2.fromOffset(px(x.D), px(x.D)) }):Play()
-			TS:Create(x.s, TweenInfo.new(0.26, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Thickness = px(x.T) }):Play()
+			x.f.Size = UDim2.fromOffset(px(x.D * 0.9), px(x.D * 0.9))
+			TS:Create(x.f, TweenInfo.new(0.26, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+				{ Size = UDim2.fromOffset(px(x.D), px(x.D)), ImageTransparency = x.przezr }):Play()
 		end
 	end
 
 	-- żeton z literą na środku: obraca się jak moneta (szerokość do zera i z powrotem) i podskakuje
-	local ZY, ZWYS = px(486), px(196)
+	-- żeton to plakietka oceny z arkusza (litera w obrazku), szerokość z proporcji obrazka
+	local ZY, ZWYS = px(486), px(210)
 	local function szerZetonu(o: string): number
-		return px(if #o >= 3 then 350 elseif #o == 2 then 276 else 196)
+		local ob = obrazOceny(o)
+		return ZWYS * ob[2] / ob[3]
 	end
-	local zeton = new("Frame", { Name = "Litera", BackgroundColor3 = BIALY, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromOffset(C, ZY), Size = UDim2.fromOffset(szerZetonu(start), ZWYS), ClipsDescendants = true, ZIndex = Z + 4 }, kolo)
-	new("UICorner", { CornerRadius = UDim.new(0.28, 0) }, zeton)
-	local zetonObrys = new("UIStroke", { Color = INK, Thickness = px(10), ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, zeton)
-	local zetonBarwa = new("UIGradient", { Name = "Barwa" }, zeton)
-	new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, new("Frame", { BackgroundColor3 = BIALY, BackgroundTransparency = 0.5, BorderSizePixel = 0,
-		AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, px(14)), Size = UDim2.new(0.66, 0, 0, px(14)), ZIndex = Z + 4 }, zeton))
-	local zl = napis(zeton, start, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.55), Size = UDim2.fromOffset(szerZetonu(start) - px(40), px(150)),
-		ZIndex = Z + 5 }, px(9))
+	local zeton = new("ImageLabel", { Name = "Litera", BackgroundTransparency = 1, Image = obrazOceny(start)[1], ScaleType = Enum.ScaleType.Stretch,
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, ZY), Size = UDim2.fromOffset(szerZetonu(start), ZWYS), ZIndex = Z + 4 }, kolo)
 	local function ustawZeton(o: string)
-		gradientOceny(zetonBarwa, o)
-		zl.Text = o
-		zl.Size = UDim2.fromOffset(szerZetonu(o) - px(40), px(150))
+		zeton.Image = obrazOceny(o)[1]
 	end
 	ustawZeton(start)
 	zeton.Size = UDim2.fromOffset(0, ZWYS)
@@ -308,17 +328,25 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		end)
 	end
 
-	local napisGrade = napis(kolo, "GRADE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(322)), Size = UDim2.fromOffset(px(240), px(44)),
-		TextColor3 = SZARY, ZIndex = Z + 4 }, px(5))
+	local PG = Kit.Kuznia.Pigulka
+	local pigGrade = new("ImageLabel", { BackgroundTransparency = 1, Image = PG[1], ScaleType = Enum.ScaleType.Slice,
+		SliceCenter = Rect.new(PG[3] // 2 - 2, PG[3] // 2 - 2, PG[2] - PG[3] // 2 + 2, PG[3] // 2 + 2), SliceScale = px(62) / PG[3],
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(322)), Size = UDim2.fromOffset(px(250), px(62)), ZIndex = Z + 3 }, kolo)
+	local napisGrade = napis(kolo, "GRADE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(320)), Size = UDim2.fromOffset(px(200), px(38)),
+		TextColor3 = BIALY, ZIndex = Z + 4 }, px(5))
+	napisGrade:GetPropertyChangedSignal("Visible"):Connect(function()
+		pigGrade.Visible = napisGrade.Visible
+	end)
 	local szansaNapis = napis(kolo, "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(648)), Size = UDim2.fromOffset(px(330), px(74)),
 		ZIndex = Z + 4 }, px(6))
 	local szansaSkala = new("UIScale", {}, szansaNapis)
 	local szansaPodpis = napis(kolo, "CHANCE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(708)), Size = UDim2.fromOffset(px(200), px(36)),
-		TextColor3 = SZARY, ZIndex = Z + 4 }, px(4))
+		TextColor3 = NIEB_TXT, FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"), ZIndex = Z + 4 }, px(4))
+	szansaPodpis:FindFirstChildOfClass("UIStroke").Enabled = false
 
 	-- wskazówka: strzałka na zewnątrz toru i kreska przez tor; za nią ciągnie się smuga
 	local function strzalkaNa(uchwyt: Frame, przezr: number, zObrysem: boolean): TextLabel
-		local t = new("TextLabel", { BackgroundTransparency = 1, Text = "▼", FontFace = Font.fromEnum(Enum.Font.GothamBold), TextScaled = true, TextColor3 = BIALY,
+		local t = new("TextLabel", { BackgroundTransparency = 1, Text = "▼", FontFace = Font.fromEnum(Enum.Font.GothamBold), TextScaled = true, TextColor3 = ZLOTY,
 			TextTransparency = przezr, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(C, C - px(R_WEW + GRUBOSC) + px(27)),
 			Size = UDim2.fromOffset(px(140), px(140)), ZIndex = Z + 6 }, uchwyt)
 		if zObrysem then
@@ -341,7 +369,11 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		Size = UDim2.fromOffset(px(8), px(GRUBOSC + 12)), ZIndex = Z + 6 }, uchwyt)
 	new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, kreska)
 	new("UIStroke", { Color = INK, Thickness = px(3) }, kreska)
-	local grot = strzalkaNa(uchwyt, 0, true)
+	-- grafika wskazówki ma czubek u góry po lewej (−38,8° od pionu): obrót o 218,8° kieruje go w dół, do środka koła;
+	-- po obrocie czubek leży 113 jednostek koła pod środkiem obrazka
+	local grot = new("ImageLabel", { Name = "Grot", BackgroundTransparency = 1, Image = Kit.Kuznia.Wskazowka[1], ScaleType = Enum.ScaleType.Stretch,
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, C - px(R_WEW + GRUBOSC) + px(16) - px(113)),
+		Size = UDim2.fromOffset(px(150), px(150 * 305 / 256)), Rotation = 218.8, ZIndex = Z + 6 }, uchwyt)
 	local grotSkala = new("UIScale", {}, grot)
 	table.insert(polaczenia, RunService.Heartbeat:Connect(function(dt: number)
 		local poprz = uchwyt.Rotation
@@ -356,24 +388,30 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 	------------------------------------------------------------ oś ocen u góry: od startu do celu
 	local i0, i1 = indeks(start), indeks(cel)
 	local szczeble: { [string]: any } = {}
-	local odstep = math.min(0.085, 0.56 / math.max(1, i1 - i0))
+	-- Oś mieści się w okienku także przy F → SSS (Paweł 9.12: „SSS nie może wychodzić za ekran”): najwyżej 600 px
+	-- szerokości, wyśrodkowana, przy długiej osi mniejsze plakietki; GOAL stoi pod plakietką celu, nie obok.
+	local n = math.max(1, i1 - i0)
+	local odstep = math.min(0.14, 600 / OK_W / n)
 	local x0 = 0.5 - (i1 - i0) * odstep / 2
-	local OS_Y = 0.068
-	new("Frame", { BackgroundColor3 = TOR, BorderSizePixel = 0, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(x0, OS_Y),
-		Size = UDim2.new((i1 - i0) * odstep, 0, 0, 6), ZIndex = Z + 7 }, dim)
-	local postep = new("Frame", { BackgroundColor3 = kolor, BorderSizePixel = 0, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(x0, OS_Y),
-		Size = UDim2.new(0, 0, 0, 6), ZIndex = Z + 7 }, dim)
+	local OS_Y = 0.165
+	local WYS_PL = if n >= 6 then 50 elseif n >= 4 then 56 else 60
+	-- pasek osi z grafik: pusty pod spodem, złoty odsłaniany ramką przycinającą (bez ściskania końców pigułki)
+	local dlOsi = (i1 - i0) * odstep * OK_W
+	M.pasek(okno, false, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(x0, OS_Y), Size = UDim2.fromOffset(dlOsi, 22), ZIndex = Z + 7 })
+	local postep = new("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(x0, OS_Y),
+		Size = UDim2.fromOffset(0, 22), ZIndex = Z + 7 }, okno)
+	M.pasek(postep, true, { Size = UDim2.fromOffset(dlOsi, 22), ZIndex = Z + 7 })
 	for i = i0, i1 do
 		local o = M.KOLEJNOSC[i]
-		local p = M.plakietka(dim, o, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(x0 + (i - i0) * odstep, OS_Y), Size = UDim2.fromScale(0.075, 0.07),
-			ZIndex = Z + 8 }, 2.5)
+		local p = M.plakietka(okno, o, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(x0 + (i - i0) * odstep, OS_Y),
+			Size = UDim2.fromOffset(WYS_PL, WYS_PL), ZIndex = Z + 8 })
 		szczeble[o] = { plakietka = p, skala = new("UIScale", { Scale = if i == i0 then 1.25 else 1 }, p), nr = i - i0 }
 		if i ~= i0 then
 			zgas(p)
 		end
 	end
-	napis(dim, "GOAL", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(x0 + (i1 - i0) * odstep + 0.05, OS_Y), Size = UDim2.fromScale(0.08, 0.045),
-		TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = ZLOTY, ZIndex = Z + 8 }, 2.5)
+	napis(okno, "GOAL", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(x0 + (i1 - i0) * odstep, 0, OS_Y, WYS_PL * 0.5 + 10),
+		Size = UDim2.fromOffset(70, 22), TextColor3 = ZLOTY, ZIndex = Z + 8 }, 2.5)
 
 	------------------------------------------------------------ statystyka pod kołem: [litera] NAZWA liczba ▲
 	-- Pokazuje stan przedmiotu, jaki dałaby ocena, do której koło już doszło (nigdy mniej, niż przedmiot ma dziś);
@@ -389,20 +427,20 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		end
 		return d.teraz + (d.potem - d.teraz) * (indeks(o) - iOb) / (i1 - iOb)
 	end
-	local PIG_Y = 0.905
-	local pigula = new("Frame", { Name = "Statystyka", BackgroundColor3 = KARTA, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0.5, 1.12), Size = UDim2.fromScale(0.5, 0.115), ZIndex = Z + 7 }, dim)
-	new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, pigula)
-	local pigObrys = new("UIStroke", { Color = INK, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, pigula)
-	new("UIGradient", { Color = ColorSequence.new(BIALY, Color3.fromRGB(170, 165, 200)), Rotation = 90 }, pigula)
+	local PIG_Y = 0.838
+	-- biała pigułka statystyki z grafiki wiersza (po dojściu do celu: złoty wiersz)
+	local WR, WZ = Kit.Kuznia.Wiersz, Kit.Kuznia.WierszZloty
+	local pigula = new("ImageLabel", { Name = "Statystyka", BackgroundTransparency = 1, Image = WR[1], ScaleType = Enum.ScaleType.Slice,
+		SliceCenter = Rect.new(WR[3] // 2, WR[3] // 2 - 1, WR[2] - WR[3] // 2, WR[3] // 2 + 1), SliceScale = 64 / WR[3],
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.97), Size = UDim2.fromOffset(700, 64), ZIndex = Z + 7 }, okno)
 	local pigSkala = new("UIScale", {}, pigula)
 	new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
 		VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0.03, 0) }, pigula)
-	local pigOcena = M.plakietka(pigula, obecna, { Size = UDim2.fromScale(0.24, 0.7), LayoutOrder = 1, ZIndex = Z + 8 }, 2.5)
+	local pigOcena = M.plakietka(pigula, obecna, { Size = UDim2.fromScale(0.11, 0.7), LayoutOrder = 1, ZIndex = Z + 8 }, 2.5)
 	local pigOcenaSkala = new("UIScale", {}, pigOcena)
 	local pigNazwa = napis(pigula, nazwa, { TextScaled = false, TextSize = 20, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 0.6),
 		TextColor3 = barwaStat, LayoutOrder = 2, ZIndex = Z + 8 }, 2.5)
-	local pole = new("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(0.2, 1), LayoutOrder = 3, ZIndex = Z + 8 }, pigula)
+	local pole = new("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(0.16, 1), LayoutOrder = 3, ZIndex = Z + 8 }, pigula)
 	local okienko = new("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, Size = UDim2.fromScale(0.62, 1), ZIndex = Z + 8 }, pole)
 	local function nowaLiczba(tekst: string, y: number): TextLabel
 		return napis(okienko, tekst, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0.04, y), Size = UDim2.fromScale(0.92, 0.66),
@@ -444,12 +482,13 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 
 	-- po bokach statystyki: która rolka i ile Rybek poszło
 	local ileRolek = math.max(1, i1 - i0)
-	local licznik = napis(dim, "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.12, PIG_Y), Size = UDim2.fromScale(0.18, 0.055),
-		TextColor3 = SZARY, ZIndex = Z + 8 }, 2.5)
-	new("ImageLabel", { BackgroundTransparency = 1, Image = I.Rybka or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(1, 0.5),
-		Position = UDim2.fromScale(0.86, PIG_Y), Size = UDim2.fromScale(0.055, 0.08), ZIndex = Z + 8 }, dim)
-	local wydane = napis(dim, "0", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0.868, PIG_Y), Size = UDim2.fromScale(0.1, 0.065),
-		TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = ZLOTY, ZIndex = Z + 8 }, 3)
+	local licznik = napis(okno, "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.175, PIG_Y), Size = UDim2.fromOffset(130, 30),
+		TextColor3 = NIEB_TXT, FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"), ZIndex = Z + 8 }, 2.5)
+	licznik:FindFirstChildOfClass("UIStroke").Enabled = false
+	new("ImageLabel", { BackgroundTransparency = 1, Image = I.Rybka or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0, 0.5),
+		Position = UDim2.fromScale(0.83, PIG_Y), Size = UDim2.fromOffset(48, 48), ZIndex = Z + 8 }, okno)
+	local wydane = napis(okno, "0", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(0.82, PIG_Y), Size = UDim2.fromOffset(90, 36),
+		TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = ZLOTY, ZIndex = Z + 8 }, 3)
 	local razem = 0
 
 	------------------------------------------------------------ efekty
@@ -474,10 +513,11 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 			Debris:AddItem(kr, czas + 0.1)
 		end
 	end
+	-- fala: pierścień z grafiki rozchodzi się od toru i gaśnie
 	local function fala(barwa: Color3, doSrednicy: number, czas: number)
-		local f, s = pierscien(kolo, R_WEW * 2, 34, barwa, 0.05, Z + 3)
-		TS:Create(f, TweenInfo.new(czas, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), { Size = UDim2.fromOffset(px(doSrednicy), px(doSrednicy)) }):Play()
-		TS:Create(s, TweenInfo.new(czas, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Transparency = 1, Thickness = px(3) }):Play()
+		local f = pierscien(kolo, D_TORU * 0.8, barwa, 0.05, Z + 3)
+		TS:Create(f, TweenInfo.new(czas, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+			{ Size = UDim2.fromOffset(px(doSrednicy), px(doSrednicy)), ImageTransparency = 1 }):Play()
 		Debris:AddItem(f, czas + 0.1)
 	end
 	local function trzes(sila: number, razy: number)
@@ -490,7 +530,6 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 	end
 	local function barwaSceny(c: Color3, moc: number)
 		TS:Create(blask, TweenInfo.new(0.3), { ImageColor3 = c, ImageTransparency = math.max(0.25, 0.62 - moc * 0.06) }):Play()
-		TS:Create(wlos, TweenInfo.new(0.3), { Color = c }):Play()
 		promienie.ImageColor3 = c
 	end
 	local function podskok(skala: UIScale, z: number, czas: number?)
@@ -526,16 +565,16 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		-- pasek rozsuwa się (albo zwęża) do szansy tej rolki
 		TS:Create(lukH, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Value = szansa * 180 }):Play()
 		szansaNapis.Text = string.format(if szansa >= 0.1 then "%.0f%%" else "%.1f%%", szansa * 100)
-		szansaNapis.TextColor3 = (M.KOLORY[p.z] or BIALY):Lerp(BIALY, 0.35)
+		szansaNapis.TextColor3 = M.KOLORY[p.z] or BIALY
 		podskok(szansaSkala, 1.5, 0.25)
 		licznik.Text = string.format("ROLL %d / %d", nr, ileRolek)
 		local koszt = tonumber(d.kosztRolki) or 0
 		if koszt > 0 then
 			razem += koszt
 			wydane.Text = tostring(razem)
-			local minus = napis(dim, "-" .. koszt, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.895, 0.85), Size = UDim2.fromScale(0.12, 0.055),
+			local minus = napis(okno, "-" .. koszt, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.8, 0.8), Size = UDim2.fromOffset(100, 40),
 				TextColor3 = Color3.fromRGB(255, 120, 100), ZIndex = Z + 9 }, 2.5)
-			TS:Create(minus, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Position = UDim2.fromScale(0.895, 0.93), TextTransparency = 1 }):Play()
+			TS:Create(minus, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Position = UDim2.fromScale(0.8, 0.74), TextTransparency = 1 }):Play()
 			TS:Create(minus:FindFirstChildOfClass("UIStroke") :: UIStroke, TweenInfo.new(0.8), { Transparency = 1 }):Play()
 			Debris:AddItem(minus, 0.9)
 		end
@@ -589,11 +628,10 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 			end
 			if sz then
 				M.ustaw(sz.plakietka, p.na)
-				sz.plakietka.Litera.TextTransparency = 0
+				M.przygas(sz.plakietka, false)
 				sz.skala.Scale = 1.9
 				TS:Create(sz.skala, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1.25 }):Play()
-				postep.BackgroundColor3 = kNa
-				TS:Create(postep, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = UDim2.new(sz.nr * odstep, 0, 0, 6) }):Play()
+				TS:Create(postep, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = UDim2.fromOffset(sz.nr * odstep * OK_W + 8, 22) }):Play()
 			end
 			-- statystyka pod kołem: gdy koło minie ocenę przedmiotu, litera i liczba idą w górę
 			if indeks(p.na) > iPiguly then
@@ -625,10 +663,9 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 				TS:Create(uchwyt, TweenInfo.new(0.5, Enum.EasingStyle.Elastic, Enum.EasingDirection.Out), { Rotation = rk }):Play()
 			end)
 			barwaLuku(nil, Color3.fromRGB(92, 88, 104))
-			torObrys.Color = CZERWONY
-			TS:Create(torObrys, TweenInfo.new(0.6), { Color = TOR }):Play()
+			torObrys.ImageTransparency = 0.15
+			TS:Create(torObrys, TweenInfo.new(0.6), { ImageTransparency = 1 }):Play()
 			TS:Create(blask, TweenInfo.new(0.4), { ImageColor3 = Color3.fromRGB(255, 60, 40), ImageTransparency = 0.55 }):Play()
-			TS:Create(wlos, TweenInfo.new(0.4), { Color = CZERWONY }):Play()
 			fala(CZERWONY, 1000, 0.5)
 			trzes(11, 9)
 			break
@@ -648,8 +685,7 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		TS:Create(lukH, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Value = 180 }):Play()
 		TS:Create(promienie, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { ImageTransparency = 0.35, Size = UDim2.fromOffset(px(2100), px(2100)) }):Play()
 		TS:Create(blask, TweenInfo.new(0.4), { ImageTransparency = 0.1 }):Play()
-		TS:Create(grot, TweenInfo.new(0.3), { TextTransparency = 1 }):Play()
-		TS:Create(grot:FindFirstChildOfClass("UIStroke") :: UIStroke, TweenInfo.new(0.3), { Transparency = 1 }):Play()
+		TS:Create(grot, TweenInfo.new(0.3), { ImageTransparency = 1 }):Play()
 		kreska.Visible = false
 		szansaNapis.Visible, szansaPodpis.Visible = false, false
 		for i = 0, 2 do
@@ -664,13 +700,11 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		task.delay(0.45, function()
 			TS:Create(zs, TweenInfo.new(0.55, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, 3, true), { Scale = 1.6 }):Play()
 		end)
-		if cel == "SSS" then
-			zetonBarwa.Offset = Vector2.new(-0.4, 0)
-			TS:Create(zetonBarwa, TweenInfo.new(0.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, 4, true), { Offset = Vector2.new(0.4, 0) }):Play()
-		end
 		task.spawn(trzes, 7 + st, 10)
 		wynikNapis("GRADE " .. cel .. "!", if cel == "SSS" then ZLOTY else kC)
-		pigObrys.Color = kC:Lerp(INK, 0.3)
+		pigula.Image = WZ[1]
+		pigula.SliceCenter = Rect.new(WZ[3] // 2, WZ[3] // 2 - 1, WZ[2] - WZ[3] // 2, WZ[3] // 2 + 1)
+		pigula.SliceScale = 64 / WZ[3]
 		podskok(pigSkala, 1.18, 0.45)
 		if fmt(d.potem) ~= fmt(biezaca) and type(d.potem) == "number" then
 			zmienLiczbe(d.potem, true)
@@ -679,15 +713,11 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 	elseif pudlo then
 		-- żeton szarzeje i wypada z koła; przedmiot zostaje z oceną sprzed próby
 		dzwiek("boom", 0.3, 1.3)
-		zetonBarwa.Color, zetonBarwa.Rotation = ColorSequence.new(Color3.fromRGB(120, 116, 130), Color3.fromRGB(78, 74, 90)), 90
-		zeton.ClipsDescendants = false
+		zeton.ImageColor3 = Color3.fromRGB(120, 116, 130)
 		napisGrade.Visible = false
 		task.wait(0.2)
 		TS:Create(zeton, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
-			{ Position = UDim2.fromOffset(C + px(70), ZY + px(760)), Rotation = 55, BackgroundTransparency = 1 }):Play()
-		TS:Create(zetonObrys, TweenInfo.new(0.6), { Transparency = 1 }):Play()
-		TS:Create(zl, TweenInfo.new(0.6), { TextTransparency = 1 }):Play()
-		TS:Create(zl:FindFirstChildOfClass("UIStroke") :: UIStroke, TweenInfo.new(0.6), { Transparency = 1 }):Play()
+			{ Position = UDim2.fromOffset(C + px(70), ZY + px(760)), Rotation = 55, ImageTransparency = 1 }):Play()
 		szansaNapis.Visible, szansaPodpis.Visible = false, false
 		for _, sz in pairs(szczeble) do
 			zgas(sz.plakietka)
@@ -709,7 +739,7 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		end
 		-- uspokojenie: nic nie przepadło
 		local info = napis(kolo, "ITEM KEEPS", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(420)), Size = UDim2.fromOffset(px(360), px(58)),
-			TextColor3 = SZARY, ZIndex = Z + 6 }, px(5))
+			TextColor3 = NIEB_TXT, ZIndex = Z + 6 }, px(5))
 		local stara = M.plakietka(kolo, tostring(d.obecna or start), { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(540)),
 			Size = UDim2.fromOffset(px(240), px(130)), ZIndex = Z + 6 }, px(8))
 		podskok(new("UIScale", {}, stara), 0.1, 0.35)

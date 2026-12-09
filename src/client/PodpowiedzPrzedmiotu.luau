@@ -260,7 +260,8 @@ local function wiersz(i: number): Wiersz
 	ocena.Image = K.Ocena
 	ocena.AnchorPoint = Vector2.new(0, 0.5)
 	ocena.Position = UDim2.new(0, X0, 0.5, 0)
-	ocena.Size = UDim2.fromOffset(28, 28)
+	ocena.Size = UDim2.fromOffset(32, 28) -- szersza ramka: plakietki SS i SSS z arkusza są poziome
+	ocena.ScaleType = Enum.ScaleType.Fit
 	ocena.ZIndex = 3
 	ocena.Visible = false
 	ocena.Parent = r
@@ -373,8 +374,18 @@ local function ustawWiersz(i: number, skrot: string, wartosc: string, wycinek: {
 	ikonaWiersza(w, wycinek)
 	w.maOcene = ocena ~= nil
 	if ocena then
-		w.litera.Text = ocena
-		w.ocena.ImageColor3 = KOLOR_OCENY[ocena] or KOLOR_OCENY.F
+		-- plakietki F–SSS z arkusza kuźni (litera w obrazku); póki nie są wgrane — barwiona plakietka karty z literą
+		local gotowa = Kit.Kuznia and Kit.Kuznia.Ocena and Kit.Kuznia.Ocena[ocena]
+		if gotowa and gotowa[1] ~= "rbxassetid://0" then
+			w.ocena.Image = gotowa[1]
+			w.ocena.ImageColor3 = Color3.new(1, 1, 1)
+			w.litera.Visible = false
+		else
+			w.ocena.Image = K.Ocena
+			w.ocena.ImageColor3 = KOLOR_OCENY[ocena] or KOLOR_OCENY.F
+			w.litera.Visible = true
+			w.litera.Text = ocena
+		end
 	end
 	w.roznica.Visible = roznica ~= nil
 	if roznica then

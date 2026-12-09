@@ -1,13 +1,16 @@
 --[[
-	OknoEnchanteraClient — okno enchantera (propozycja Pawła 1.12.2026, pytanie 145): zaklinanie przedmiotów.
-	Projekt: B&C/Produkcja/Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01).md.
+	OknoEnchanteraClient — okno enchantera: zaklinanie broni. Wygląd Candy Sky według makiet 30–35 (9.12.2026):
+	rama CandyRama, części Shared.CandyKit.Kuznia (tools/kuznia_enchanter_candy_czesci.py).
 
-	- Lewa strona: przedmioty gracza w ramkach rzadkości (w atrapie: egzemplarze wykute w oknie kuźni w tej sesji).
-	- Środek: stół arkaniczny z kręgiem runicznym — jedyny slot. Kliknięcie przedmiotu kładzie go na stół.
-	- ENCHANT: krąg pulsuje, bęben losuje zaklęcie, mocniejsza animacja przy rzadkim zaklęciu, karta wyniku.
-	- „?”: prawdziwe szanse każdego zaklęcia przy szczęściu gracza (statystyka Luck z premią drzewka).
-	- DANE TO ATRAPA (src/client/KuzniaAtrapa.luau). Okno zamyka tylko X. Otwieranie: HUDButtonPressed „Enchanter”
-	  (w Studio także klawisz L).
+	- Lewy panel YOUR WEAPONS: bronie gracza w ramkach rzadkości (ikonka zaklęcia w rogu), puste kafle do 12,
+	  pod spodem „WEAPONS ONLY · N owned”. Kliknięcie kładzie broń na stół; prawy przycisk / przytrzymanie — menu kołowe.
+	- Środek: fioletowa scena ze stołem i kręgiem runicznym (EncScena), broń unosi się nad kręgiem, nazwa i ENCHANT.
+	- Prawa strona: CURRENT SPELL (ikona, nazwa z tierem, rzadkość, opis, „a new spell replaces it”) i SPELL CHANCES
+	  (szanse rzadkości zaklęcia), pod nimi ODDS (prawdziwe szanse, makieta 30: karty WHICH SPELL i WHICH TIER, monety
+	  tierów, karta o szczęściu) i SPELLS (księga zaklęć, makieta 31: dwie kolumny kart z paskiem rzadkości i monetami).
+	- ENCHANT: okno znika, gra scenka maga, bęben z zaklęciami na pigułkach ich rzadkości, rzadkie trafienie, karta.
+	Dane z serwera (KuzniaSerwer.enchanter), a gdy go nie ma — z atrapy. Otwieranie: HUD „Enchanter”, E przy magu
+	(OknoMiejsca „enchanter”), w Studio klawisz L. Zamykanie: X, Esc, kliknięcie tła (nie w trakcie zaklinania).
 ]]
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -16,7 +19,10 @@ local TS = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
 
 local L = require(script.Parent:WaitForChild("OknaLosowania"))
-local Dane = require(RS:WaitForChild("Shared"):WaitForChild("KuzniaDane"))
+local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
+local Shared = RS:WaitForChild("Shared")
+local Kit = require(Shared:WaitForChild("CandyKit")) :: any
+local Dane = require(Shared:WaitForChild("KuzniaDane"))
 -- dostawca: PRAWDZIWY serwer enchantera (ReplicatedStorage/Enchanter, swiat/kuznia), a gdy go nie ma — atrapa (Paweł 2.12)
 local Atrapa = require(script.Parent:WaitForChild("KuzniaAtrapa"))
 local Serwer = require(script.Parent:WaitForChild("KuzniaSerwer")) :: any
@@ -27,76 +33,40 @@ task.spawn(function()
 	end
 end)
 local Menu = require(script.Parent:WaitForChild("MenuKolowe"))
-local Icons, new, label = L.Icons, L.new, L.label
+local Icons, new = L.Icons, L.new
+local KZ = Kit.Kuznia
+local SRODEK = Vector2.new(0.5, 0.5)
+local NIEB = Rama.NIEB_TXT
+local GRANAT = Rama.GRANAT
+local function rozm(w: number, h: number): UDim2
+	return UDim2.fromOffset(w, h)
+end
+local SKROT_RZ = { Common = "COMMON", Rare = "RARE", Epic = "EPIC", Legendary = "LEGEND", Unique = "UNIQUE" }
 
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui"):WaitForChild("OknoEnchantera")
-local PLYTA_SLICE = Rect.new(110, 110, 914, 178)
-local PLYTA = { image = Icons.EnchanterPlyta, slice = PLYTA_SLICE }
-local BEBEN = { image = Icons.EnchanterBeben1 or "", okno = { 0.0938, 0.3251, 0.9053, 0.7937 }, proporcje = 1024 / 446 }
 
-gui.Enabled = false
-gui:ClearAllChildren()
-new("Frame", { Name = "Backdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.45,
-	BorderSizePixel = 0, Active = true }, gui)
-local win = new("ImageLabel", { Name = "Okno", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.94, 0.92),
-	BackgroundTransparency = 1, Image = Icons.EnchanterOkno or "", ScaleType = Enum.ScaleType.Fit, Active = true }, gui)
-new("UIAspectRatioConstraint", { AspectRatio = 1024 / 581 }, win)
-local winScale = new("UIScale", {}, win)
--- warstwa scenki: na czas animacji maga okno znika, a bęben i karta wyniku rysują się tutaj
+local wybrany: number? = nil
+local zajete = false
+local przedmioty: { any } = {}
+
+------------------------------------------------------------ rama
+local r = Rama.zbuduj(gui, { tytul = "ENCHANTER", czyMozna = function()
+	return not zajete
+end })
+local panel, P = r.panel, r.P
+local holder = panel.Parent :: Frame
 local scena = new("Frame", { Name = "Scena", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 10 }, gui)
 local function pokazOkno(widac: boolean)
-	win.Visible = widac
-	gui.Backdrop.Visible = widac
+	holder.Visible = widac
+	local b = gui:FindFirstChild("Backdrop")
+	if b then
+		(b :: GuiObject).Visible = widac
+	end
 end
-label(win, "ENCHANTER", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.135), Size = UDim2.fromScale(0.16, 0.06), TextColor3 = L.GOLD, ZIndex = 3 }, 3)
-local closeButton = new("ImageButton", { Name = "CloseButton", BackgroundTransparency = 1, Image = Icons.EnchanterX or "", ScaleType = Enum.ScaleType.Fit,
-	AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.925, 0.17), Size = UDim2.fromScale(0.05, 0.085), ZIndex = 5 }, win)
-L.pressable(closeButton)
-local inner = new("Frame", { Name = "Wnetrze", BackgroundTransparency = 1, Position = UDim2.fromScale(0.09, 0.215), Size = UDim2.fromScale(0.82, 0.635) }, win)
 
-local left = L.plyta(inner, PLYTA, { Name = "Lewy", Position = UDim2.fromScale(0, 0), Size = UDim2.fromScale(0.36, 1) })
-if left:IsA("ImageLabel") then
-	left.SliceCenter = PLYTA_SLICE
-end
-label(left, "YOUR WEAPONS", { Position = UDim2.fromScale(0.15, 0.04), Size = UDim2.fromScale(0.7, 0.075), TextColor3 = L.GOLD, ZIndex = 2 }, 3)
-local lista = new("ScrollingFrame", { Name = "Przedmioty", BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromScale(0.06, 0.14),
-	Size = UDim2.fromScale(0.88, 0.8), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
-	ScrollBarImageColor3 = Color3.fromRGB(120, 230, 255) }, left)
-local siatka = new("UIGridLayout", { CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder }, lista)
-new("UIPadding", { PaddingLeft = UDim.new(0, 5), PaddingRight = UDim.new(0, 5), PaddingTop = UDim.new(0, 5), PaddingBottom = UDim.new(0, 5) }, lista)
-local pusto = label(left, "FORGE A WEAPON FIRST", { Position = UDim2.fromScale(0.1, 0.42), Size = UDim2.fromScale(0.8, 0.1), TextColor3 = Color3.fromRGB(170, 170, 200),
-	TextWrapped = true, ZIndex = 2 }, 2)
-
--- środek: stół arkaniczny z kręgiem runicznym
-local area = new("Frame", { Name = "Stol", BackgroundTransparency = 1, Position = UDim2.fromScale(0.38, 0), Size = UDim2.fromScale(0.62, 1) }, inner)
-local stol = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.EnchanterStol or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.fromScale(0.5, 0.38), Size = UDim2.fromScale(0.9, 0.56), ZIndex = 2 }, area)
-new("UIAspectRatioConstraint", { AspectRatio = 1024 / 365 }, stol)
-local slot = new("ImageButton", { Name = "Slot", BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.fromScale(0.5, 0.36), Size = UDim2.fromScale(0.2, 0.6), ZIndex = 3 }, stol)
-new("UIAspectRatioConstraint", { AspectRatio = 1 }, slot)
-local slotScale = new("UIScale", {}, slot)
-local slotHint = label(stol, "PUT A WEAPON HERE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.36), Size = UDim2.fromScale(0.3, 0.12),
-	TextColor3 = Color3.fromRGB(150, 235, 255), ZIndex = 3 }, 2)
-local nazwaLbl = label(area, "", { Position = UDim2.fromScale(0.1, 0.63), Size = UDim2.fromScale(0.8, 0.06), ZIndex = 2 }, 3)
-local zaklecieLbl = label(area, "", { Position = UDim2.fromScale(0.1, 0.695), Size = UDim2.fromScale(0.8, 0.05), TextColor3 = Color3.fromRGB(190, 240, 255), ZIndex = 2 }, 2)
-local szczescieLbl = label(area, "", { Position = UDim2.fromScale(0.03, 0.03), Size = UDim2.fromScale(0.3, 0.05), TextXAlignment = Enum.TextXAlignment.Left,
-	TextColor3 = Color3.fromRGB(140, 240, 110), ZIndex = 2 }, 2)
-local guzik = new("ImageButton", { Name = "Enchant", BackgroundTransparency = 1, Image = Icons.EnchanterGuzikOff or "", ScaleType = Enum.ScaleType.Fit,
-	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.46, 0.97), Size = UDim2.fromScale(0.44, 0.19), ZIndex = 2 }, area)
-local guzikLbl = label(guzik, "ENCHANT", { Position = UDim2.fromScale(0.36, 0.33), Size = UDim2.fromScale(0.5, 0.34), ZIndex = 3 }, 3)
-L.pressable(guzik)
-local pytajnik = new("ImageButton", { Name = "Pytajnik", BackgroundTransparency = 1, Image = Icons.EnchanterPytajnik or "", ScaleType = Enum.ScaleType.Fit,
-	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.78, 0.95), Size = UDim2.fromScale(0.1, 0.15), ZIndex = 2 }, area)
-L.pressable(pytajnik)
--- księga: lista wszystkich zaklęć z rzadkością, tierami i szansą
-local ksiega = new("ImageButton", { Name = "Lista", BackgroundTransparency = 1, Image = Icons.EnchanterKsiega or "", ScaleType = Enum.ScaleType.Fit,
-	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.9, 0.95), Size = UDim2.fromScale(0.1, 0.15), ZIndex = 2 }, area)
-L.pressable(ksiega)
-
-local toast = label(win, "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.905), Size = UDim2.fromScale(0.5, 0.05),
-	TextColor3 = Color3.fromRGB(255, 150, 130), TextTransparency = 1, ZIndex = 30 }, 3)
+local toast = Rama.napis(panel, "", { AnchorPoint = SRODEK, Position = P(960, 988), Size = rozm(900, 40), TextColor3 = Color3.fromRGB(255, 150, 130),
+	TextTransparency = 1, ZIndex = 30 }, 32, 3)
 local toastStroke = toast:FindFirstChildOfClass("UIStroke") :: UIStroke
 toastStroke.Transparency = 1
 local toastId = 0
@@ -112,44 +82,110 @@ local function say(s: string)
 	end)
 end
 
------------------------------------------------------------- stan i rysowanie
-local wybrany: number? = nil
-local zajete = false
-local przedmioty: { any } = {}
+------------------------------------------------------------ lewy panel: bronie gracza
+Rama.plytka(panel, KZ.Panel, { Position = P(196, 236), Size = rozm(454, 696), ZIndex = 3 }, 40, 0.7)
+Rama.napis(panel, "YOUR WEAPONS", { AnchorPoint = SRODEK, Position = P(423, 272), Size = rozm(400, 46), ZIndex = 4 }, 40, 3.5)
+local lista = new("ScrollingFrame", { Name = "Przedmioty", BackgroundTransparency = 1, BorderSizePixel = 0, Position = P(208, 312),
+	Size = rozm(436, 548), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
+	ScrollBarImageColor3 = NIEB, ZIndex = 4 }, panel)
+new("UIGridLayout", { CellSize = rozm(96, 96), CellPadding = rozm(11, 11), SortOrder = Enum.SortOrder.LayoutOrder }, lista)
+new("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) }, lista)
+-- miętowa pigułka podpowiedzi z arkusza (KuzInfo)
+local stopka = Rama.plytka(panel, KZ.Info, { Position = P(226, 874), Size = rozm(394, 46), ZIndex = 4 }, nil, 46 / KZ.Info[3])
+local stopkaLbl = Rama.tresc(stopka, "", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -40, 0, 26),
+	TextColor3 = Color3.fromRGB(40, 120, 50), ZIndex = 5 }, 22)
 
+------------------------------------------------------------ środek: fioletowa scena ze stołem i kręgiem
+-- fioletowa płyta z arkusza (EncFiolet, 9-slice), w niej obraz sceny z zaokrąglonymi rogami
+local fiolet = Rama.plytka(panel, KZ.Fiolet, { Name = "Stol", Position = P(668, 236), Size = rozm(672, 696), ZIndex = 3 }, 56, 0.6)
+local SC = KZ.Scena
+local scenaImg = new("ImageLabel", { Name = "Scena", BackgroundTransparency = 1, Image = SC[1], ScaleType = Enum.ScaleType.Stretch, Position = UDim2.fromOffset(14, 14),
+	Size = rozm(644, 644 * SC[3] / SC[2]), ZIndex = 3 }, fiolet)
+new("UICorner", { CornerRadius = UDim.new(0, 24) }, scenaImg)
+-- krąg runiczny „oddycha” pod bronią: miękka poświata pulsuje
+local krag = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.KuzniaPoswiata or "", ImageColor3 = Color3.fromRGB(120, 240, 255),
+	ImageTransparency = 0.55, AnchorPoint = SRODEK, Position = P(1004, 400), Size = rozm(300, 300), ZIndex = 4 }, panel)
+TS:Create(krag, TweenInfo.new(1.4, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { ImageTransparency = 0.2, Size = rozm(340, 340) }):Play()
+-- broń unosi się nad stołem (lekkie kołysanie w górę i w dół)
+local uniesienie = new("Frame", { BackgroundTransparency = 1, AnchorPoint = SRODEK, Position = P(1004, 400), Size = rozm(170, 170), ZIndex = 5 }, panel)
+TS:Create(uniesienie, TweenInfo.new(1.6, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Position = P(1004, 388) }):Play()
+local slot = new("TextButton", { Name = "Slot", Text = "", AutoButtonColor = false, BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 5 }, uniesienie)
+local slotHint = Rama.napis(panel, "PUT A WEAPON HERE", { AnchorPoint = SRODEK, Position = P(1004, 400), Size = rozm(420, 40), TextColor3 = Color3.fromRGB(190, 245, 255),
+	ZIndex = 6 }, 34, 3)
+local nazwaLbl = Rama.napis(panel, "", { AnchorPoint = SRODEK, Position = P(1004, 688), Size = rozm(620, 58), TextColor3 = Color3.fromRGB(120, 190, 255), ZIndex = 5 }, 50, 4)
+local EG = KZ.Guzik
+local guzik = new("ImageButton", { Name = "Enchant", BackgroundTransparency = 1, Image = EG[1], ScaleType = Enum.ScaleType.Fit, AutoButtonColor = false,
+	AnchorPoint = SRODEK, Position = P(1004, 812), Size = rozm(460, 460 * EG[3] / EG[2]), ZIndex = 5 }, panel)
+local guzikLbl = Rama.napis(guzik, "ENCHANT", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.fromScale(0.62, 0.6), ZIndex = 6 }, 56, 4.5)
+Rama.sprezyna(guzik)
+
+------------------------------------------------------------ prawa strona: obecne zaklęcie, szanse, ODDS, SPELLS
+local function karta(y0: number, y1: number, naglowek: string): GuiObject
+	local k = L.bialaKarta(panel, { Position = P(1364, y0), Size = rozm(350, y1 - y0), ZIndex = 4 })
+	L.pigulkaNaglowka(panel, naglowek, { AnchorPoint = SRODEK, Position = P(1539, y0 - 6), Size = rozm(250, 46), ZIndex = 6 }, 24)
+	return k
+end
+-- treść kart ciaśniej niż na makiecie: ostatnia linia nie może wchodzić na ramkę karty (glitch z podglądu 9.12)
+karta(262, 588, "CURRENT SPELL")
+karta(630, 800, "SPELL CHANCES")
+local zakIkona = new("Frame", { BackgroundTransparency = 1, AnchorPoint = SRODEK, Position = P(1539, 350), Size = rozm(108, 108), ZIndex = 5 }, panel)
+local zakNazwa = Rama.napis(panel, "", { AnchorPoint = SRODEK, Position = P(1539, 436), Size = rozm(300, 44), ZIndex = 5 }, 40, 3.5)
+local zakRzadkosc = L.pigulkaKolor(panel, "", Color3.new(1, 1, 1), { AnchorPoint = SRODEK, Position = P(1539, 476), Size = rozm(220, 30), ZIndex = 5 }, 18)
+local zakOpis = Rama.tresc(panel, "", { AnchorPoint = SRODEK, Position = P(1539, 510), Size = rozm(296, 26), TextColor3 = GRANAT, ZIndex = 5 }, 22)
+local zakPodpis = Rama.tresc(panel, "A new spell replaces it", { AnchorPoint = SRODEK, Position = P(1539, 540), Size = rozm(280, 20), TextColor3 = NIEB,
+	ZIndex = 5 }, 18)
+local i = 0
+for _, rz in ipairs(Dane.Rzadkosci) do
+	local udzial = Dane.SzanseRzadkosciZaklec[rz.id]
+	if udzial then
+		local x, y = 1458 + (i % 2) * 162, 684 + (i // 2) * 58
+		L.pigulkaKolor(panel, string.format("%s %d%%", SKROT_RZ[rz.id] or string.upper(rz.id), math.floor(udzial * 100 + 0.5)), rz.kolor,
+			{ AnchorPoint = SRODEK, Position = P(x, y), Size = rozm(148, 42), ZIndex = 5 }, 20)
+		i += 1
+	end
+end
+local function okraglyGuzik(x: number, czesc: any, podpis: string): ImageButton
+	local b = new("ImageButton", { BackgroundTransparency = 1, Image = czesc[1], ScaleType = Enum.ScaleType.Fit, AutoButtonColor = false, AnchorPoint = SRODEK,
+		Position = P(x, 852), Size = rozm(88, 88), ZIndex = 5 }, panel)
+	Rama.napis(panel, podpis, { AnchorPoint = SRODEK, Position = P(x, 914), Size = rozm(140, 28), ZIndex = 5 }, 24, 2.5)
+	Rama.sprezyna(b)
+	return b
+end
+local pytajnik = okraglyGuzik(1462, KZ.GuzikNiebieski, "ODDS")
+Rama.napis(pytajnik, "?", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.6, 0.6), ZIndex = 6 }, 50, 3.5)
+local ksiega = okraglyGuzik(1616, KZ.GuzikFioletowy, "SPELLS")
+new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.EnchanterKsiega or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
+	Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.64, 0.64), ZIndex = 6 }, ksiega)
+
+------------------------------------------------------------ rysowanie
 local function rysuj()
-	przedmioty = Dostawca.stan().przedmioty
+	przedmioty = Dostawca.stan().przedmioty or {}
 	for _, c in ipairs(lista:GetChildren()) do
 		if c:IsA("GuiObject") then
 			c:Destroy()
 		end
 	end
 	local bronie = 0
-	for _, p in ipairs(przedmioty) do
-		bronie += p.rodzaj == "Weapon" and 1 or 0
-	end
-	pusto.Visible = bronie == 0
-	local a = (lista.AbsoluteWindowSize.X - 6 * 3 - 20) / 4
-	if a > 0 then
-		siatka.CellSize = UDim2.fromOffset(a, a)
-	end
-	for i, p in ipairs(przedmioty) do
-		local r = Dane.RzadkoscPoId[p.rzadkosc]
-		local b = new("TextButton", { Text = "", AutoButtonColor = false, BackgroundTransparency = 1, BorderSizePixel = 0, LayoutOrder = i,
-			Visible = p.rodzaj == "Weapon" }, lista) -- zaklina się tylko broń (dane Karola: enchanter.tylkoBron)
-		L.ramkaPrzedmiotu(b, p.rzadkosc, r.kolor, p.ikona, { Size = UDim2.fromScale(1, 1), ZIndex = 1 })
-		if i == wybrany then
-			local s = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 4 }, b)
-			new("UICorner", { CornerRadius = UDim.new(0.16, 0) }, s)
-			new("UIStroke", { Color = Color3.fromRGB(120, 235, 255), Thickness = 4 }, s)
+	for idx, p in ipairs(przedmioty) do
+		if p.rodzaj ~= "Weapon" then
+			continue -- zaklina się tylko broń (dane Karola: enchanter.tylkoBron)
+		end
+		bronie += 1
+		local b = new("TextButton", { Text = "", AutoButtonColor = false, BackgroundTransparency = 1, LayoutOrder = idx, ZIndex = 5 }, lista)
+		L.ramkaPrzedmiotu(b, p.rzadkosc, Color3.new(), p.ikona, { Size = UDim2.fromScale(1, 1), ZIndex = 5 })
+		if idx == wybrany then
+			-- złota ramka wyboru z arkusza (KuzZaznaczenie)
+			new("ImageLabel", { BackgroundTransparency = 1, Image = KZ.Zaznaczenie[1], ScaleType = Enum.ScaleType.Stretch, AnchorPoint = SRODEK,
+				Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, 12, 1, 12), ZIndex = 8 }, b)
 		end
 		if p.zaklecie then
-			new("ImageLabel", { BackgroundTransparency = 1, Image = Icons[p.zaklecie.ikona] or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.56, 0.56),
-				Size = UDim2.fromScale(0.42, 0.42), ZIndex = 3 }, b)
+			new("ImageLabel", { BackgroundTransparency = 1, Image = Icons[p.zaklecie.ikona] or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.6, 0.6),
+				Size = UDim2.fromScale(0.42, 0.42), ZIndex = 9 }, b)
 		end
+		Rama.sprezyna(b)
 		b.Activated:Connect(function()
 			if not zajete then
-				wybrany = i
+				wybrany = idx
 				L.sound("tick", 0.3, 1.2)
 				rysuj()
 			end
@@ -160,22 +196,22 @@ local function rysuj()
 				return
 			end
 			Menu.otworz({ przy = b, pierscien = Icons.MenuPierscienPrzedmiot, srodek = p.ikona, skala = 0.8, pola = {
-				{ ikona = Icons.MenuIkonaSprzedaj, napis = "SELL", podpis = (function()
+				{ ikona = Menu.Candy and Menu.Candy.Rybka or Icons.MenuIkonaSprzedaj, napis = "SELL", podpis = (function()
 					local cena = Dostawca.cenaSprzedazy(p)
 					return if cena then "+" .. cena .. " FISH" else "SOON"
 				end)(), kat = 150, onClick = function(gdzie)
-					local w = Dostawca.sprzedaj(i)
+					local w = Dostawca.sprzedaj(idx)
 					if w.ok then
-						Menu.napis(gdzie, "+" .. w.rybki .. " FISH (PREVIEW)")
+						Menu.napis(gdzie, "+" .. w.rybki .. " FISH")
 						wybrany = nil
 						rysuj()
 					end
 				end },
 				{ ikona = Icons.MenuIkonaEnchant, napis = "ENCHANT", kat = 30, skalaIkony = 1.25, onClick = function()
-					wybrany = i
+					wybrany = idx
 					rysuj()
 				end },
-				{ ikona = Icons.KuzniaX, napis = "CANCEL", kat = 270 },
+				{ ikona = Menu.Candy and Menu.Candy.Anuluj or Icons.KuzniaX, napis = "CANCEL", kat = 270 },
 			} })
 		end
 		b.MouseButton2Click:Connect(menu)
@@ -197,80 +233,221 @@ local function rysuj()
 			wcisniety = nil
 		end)
 	end
+	-- puste kafle do pełnych trzech rzędów
+	for k = bronie + 1, math.max(12, bronie) do
+		new("ImageLabel", { BackgroundTransparency = 1, Image = KZ.Kafel[1], ScaleType = Enum.ScaleType.Fit, LayoutOrder = 100000 + k, ZIndex = 5 }, lista)
+	end
+	stopkaLbl.Text = if bronie == 0 then "Forge a weapon first" else string.format("WEAPONS ONLY  -  %d owned", bronie)
+
 	local p = wybrany and przedmioty[wybrany]
-	slot.Image = p and (p.ikona or "") or ""
+	for _, c in ipairs(slot:GetChildren()) do
+		c:Destroy()
+	end
+	if p then
+		local f = L.ramkaPrzedmiotu(slot, p.rzadkosc, Color3.new(), p.ikona, { Size = UDim2.fromScale(1, 1), ZIndex = 6 })
+		local sc = new("UIScale", { Scale = 0.6 }, f)
+		TS:Create(sc, L.POP, { Scale = 1 }):Play()
+	end
 	slotHint.Visible = p == nil
 	nazwaLbl.Text = p and string.upper(p.nazwa) or ""
-	nazwaLbl.TextColor3 = p and Dane.RzadkoscPoId[p.rzadkosc].kolor or Color3.new(1, 1, 1)
-	zaklecieLbl.Text = if not p then "" elseif p.zaklecie
-		then (p.zaklecie.nazwa .. " " .. Dane.Tiery[p.tierZaklecia].nazwa .. ": " .. Dane.opisZaklecia(p.zaklecie, p.tierZaklecia) .. "  ·  A NEW ONE REPLACES IT")
-		else "NO SPELL YET"
-	szczescieLbl.Text = "WEAPONS ONLY"
-	guzik.Image = (p and Icons.EnchanterGuzik or Icons.EnchanterGuzikOff) or ""
-	guzikLbl.TextColor3 = p and Color3.new(1, 1, 1) or Color3.fromRGB(190, 190, 190)
-end
-lista:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(function()
-	if gui.Enabled then
-		rysuj()
+	local rzp = p and Dane.RzadkoscPoId[p.rzadkosc]
+	nazwaLbl.TextColor3 = if rzp then rzp.kolor:Lerp(Color3.new(1, 1, 1), 0.2) else Color3.new(1, 1, 1)
+	guzik.ImageColor3 = if p then Color3.new(1, 1, 1) else Color3.fromRGB(175, 185, 195)
+	guzikLbl.TextColor3 = if p then Color3.new(1, 1, 1) else Color3.fromRGB(225, 228, 232)
+
+	-- CURRENT SPELL
+	for _, c in ipairs(zakIkona:GetChildren()) do
+		c:Destroy()
 	end
-end)
+	local z = p and p.zaklecie
+	zakRzadkosc.Visible = z ~= nil
+	zakPodpis.Visible = z ~= nil
+	if z then
+		local rz = Dane.RzadkoscPoId[z.rzadkosc] or Dane.RzadkoscPoId.Common
+		local tier = Dane.Tiery[p.tierZaklecia or 1] or Dane.Tiery[1]
+		L.ramkaPrzedmiotu(zakIkona, rz.id, Color3.new(), Icons[z.ikona], { Size = UDim2.fromScale(1, 1), ZIndex = 5 })
+		zakNazwa.Text = z.nazwa .. " " .. tier.nazwa
+		zakRzadkosc.ImageColor3 = rz.kolor;
+		(zakRzadkosc:FindFirstChild("Napis") :: TextLabel).Text = rz.nazwa .. "  -  TIER " .. tier.nazwa
+		zakOpis.Text = Dane.opisZaklecia(z, p.tierZaklecia or 1)
+	else
+		new("ImageLabel", { BackgroundTransparency = 1, Image = KZ.Kafel[1], ScaleType = Enum.ScaleType.Fit, Size = UDim2.fromScale(1, 1), ZIndex = 5 }, zakIkona)
+		Rama.napis(zakIkona, "?", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.55, 0.55), ZIndex = 6 }, 60, 4)
+		zakNazwa.Text = if p then "NO SPELL YET" else "PICK A WEAPON"
+		zakOpis.Text = if p then "Enchant to get one" else "Weapons only"
+	end
+end
 
 slot.Activated:Connect(function()
-	if not zajete then
+	if not zajete and wybrany then
 		wybrany = nil
 		rysuj()
 	end
 end)
 
------------------------------------------------------------- „?”: prawdziwe szanse zaklęć przy szczęściu gracza
-pytajnik.Activated:Connect(function()
-	local szanse = Dane.szanseZaklec()
-	local wiersze = { { tekst = "WHICH SPELL", kolor = L.GOLD } }
-	for _, z in ipairs(Dane.Zaklecia) do
-		local r = Dane.RzadkoscPoId[z.rzadkosc]
-		table.insert(wiersze, { tekst = z.nazwa .. "  (" .. r.nazwa .. ")", procent = szanse[z.id], kolor = r.kolor })
-	end
-	table.insert(wiersze, { tekst = "WHICH TIER OF THAT SPELL", kolor = L.GOLD })
-	for _, t in ipairs(Dane.Tiery) do
-		table.insert(wiersze, { tekst = "TIER " .. t.nazwa, procent = t.szansa })
-	end
-	table.insert(wiersze, { tekst = "LUCK DOES NOT CHANGE THESE ODDS (YET).", kolor = Color3.fromRGB(190, 190, 205) })
-	L.tabelaSzans(win, PLYTA, "REAL ODDS", wiersze)
-end)
-
------------------------------------------------------------- księga: lista zaklęć (panel i wiersze z grafiki)
-ksiega.Activated:Connect(function()
-	local dim = new("TextButton", { Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
-		BackgroundTransparency = 0.45, BorderSizePixel = 0, ZIndex = 50 }, gui)
-	local panel = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.EnchanterListaPanel or "", ScaleType = Enum.ScaleType.Fit,
-		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.7, 0.96), ZIndex = 51 }, dim)
-	new("UIAspectRatioConstraint", { AspectRatio = 846 / 1024 }, panel)
-	local sc = new("UIScale", { Scale = 0.6 }, panel)
-	TS:Create(sc, L.POP, { Scale = 1 }):Play()
-	label(panel, "SPELLS", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.058), Size = UDim2.fromScale(0.3, 0.045), TextColor3 = L.GOLD, ZIndex = 52 }, 3)
-	local list = new("ScrollingFrame", { Position = UDim2.fromScale(0.185, 0.165), Size = UDim2.fromScale(0.63, 0.635), BackgroundTransparency = 1, BorderSizePixel = 0,
-		CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 5, ScrollBarImageColor3 = Color3.fromRGB(120, 230, 255), ZIndex = 52 }, panel)
-	new("UIListLayout", { Padding = UDim.new(0, 5), SortOrder = Enum.SortOrder.LayoutOrder }, list)
-	local szanse = Dane.szanseZaklec()
+------------------------------------------------------------ wspólne dla ODDS i SPELLS (makiety 30 i 31)
+-- zaklęcia w kolejności rzadkości (Common → Legendary), jak na makietach
+local function zakleciaWgRzadkosci(): { any }
+	local lista = table.clone(Dane.Zaklecia)
+	local poz: { [any]: number } = {}
 	for i, z in ipairs(Dane.Zaklecia) do
-		local r = Dane.RzadkoscPoId[z.rzadkosc]
-		local row = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.EnchanterListaWiersz or "", ScaleType = Enum.ScaleType.Stretch,
-			Size = UDim2.new(1, -8, 0, 0), LayoutOrder = Dane.StopienRzadkosci[z.rzadkosc] * 100 + i, ZIndex = 52 }, list)
-		new("UIAspectRatioConstraint", { AspectRatio = 1024 / 231, AspectType = Enum.AspectType.ScaleWithParentSize, DominantAxis = Enum.DominantAxis.Width }, row)
-		new("ImageLabel", { BackgroundTransparency = 1, Image = Icons[z.ikona] or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.03, 0.22),
-			Size = UDim2.fromScale(0.105, 0.56), ZIndex = 53 }, row)
-		label(row, z.nazwa, { Position = UDim2.fromScale(0.17, 0.2), Size = UDim2.fromScale(0.36, 0.25), TextXAlignment = Enum.TextXAlignment.Left,
-			TextColor3 = r.kolor, ZIndex = 53 }, 2.5)
-		label(row, string.format("%s  %.1f%%", r.nazwa, szanse[z.id] * 100), { Position = UDim2.fromScale(0.55, 0.22), Size = UDim2.fromScale(0.38, 0.2),
-			TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = r.kolor, ZIndex = 53 }, 2)
-		label(row, "I / II / III:  " .. Dane.opisTierow(z), { Position = UDim2.fromScale(0.17, 0.54), Size = UDim2.fromScale(0.76, 0.2),
-			TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.fromRGB(215, 235, 255), ZIndex = 53 }, 2)
+		poz[z] = i
 	end
-	label(panel, "TAP ANYWHERE TO CLOSE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.845), Size = UDim2.fromScale(0.5, 0.025),
-		TextColor3 = Color3.fromRGB(170, 170, 200), ZIndex = 52 }, 2)
+	table.sort(lista, function(a, b)
+		local ra, rb = Dane.StopienRzadkosci[a.rzadkosc] or 0, Dane.StopienRzadkosci[b.rzadkosc] or 0
+		if ra ~= rb then
+			return ra < rb
+		end
+		return poz[a] < poz[b]
+	end)
+	return lista
+end
+local function procentTekst(u: number): string
+	local p = u * 100
+	return string.format(if p >= 10 then "%.1f%%" elseif p >= 0.1 then "%.2f%%" else "%.3f%%", p)
+end
+-- nazwa zaklęcia w barwie rzadkości (zwykłe — białe z obrysem, jak na makietach)
+local function kolorNazwy(rz: any): Color3
+	if not rz or rz.id == "Common" then
+		return Color3.new(1, 1, 1)
+	end
+	return rz.kolor
+end
+local function moneta(parent: Instance, i: number, props: { [string]: any }): ImageLabel
+	local T = KZ.Tier and KZ.Tier[i] or { "", 1, 1 }
+	local p: { [string]: any } = { BackgroundTransparency = 1, Image = T[1], ScaleType = Enum.ScaleType.Fit }
+	for k, v in pairs(props) do
+		p[k] = v
+	end
+	return new("ImageLabel", p, parent)
+end
+local function zamknijKlikiem(dim: TextButton, plyta: GuiObject, W: number, H: number)
+	Rama.tresc(plyta, "TAP ANYWHERE TO CLOSE", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(W / 2, H - 58), Size = rozm(420, 26),
+		TextColor3 = NIEB, ZIndex = 52 }, 22)
 	dim.Activated:Connect(function()
 		dim:Destroy()
 	end)
+end
+
+------------------------------------------------------------ ODDS: prawdziwe szanse zaklęć (makieta 30)
+-- Lewa karta WHICH SPELL: zaklęcia z ikoną, nazwą w barwie rzadkości, pigułką rzadkości i szansą, grupy rzadkości
+-- przedzielone linią. Prawa karta WHICH TIER: złote monety I/II/III z szansą; pod nią karta „Luck does not change
+-- these odds (yet).” z gwiazdką i ikona celownika (Precision).
+pytajnik.Activated:Connect(function()
+	local W, H = 1230, 900
+	local dim, plyta = L.okienko(scena, W, H, { tytul = "REAL ODDS", przezroczysta = true })
+	local szanse = Dane.szanseZaklec()
+	-- lewa karta
+	L.bialaKarta(plyta, { Position = UDim2.fromOffset(34, 80), Size = rozm(694, 744), ZIndex = 52 })
+	L.pigulkaNaglowka(plyta, "WHICH SPELL", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(381, 78), Size = rozm(280, 46), ZIndex = 54 }, 24)
+	local lista = zakleciaWgRzadkosci()
+	local krok = math.min(63, 660 / math.max(1, #lista))
+	local y0 = 120 + krok / 2
+	local LN = KZ.Linia or { "", 1, 1 }
+	local poprz: string? = nil
+	for i, z in ipairs(lista) do
+		local rz = Dane.RzadkoscPoId[z.rzadkosc]
+		local y = y0 + (i - 1) * krok
+		if poprz and poprz ~= z.rzadkosc then
+			-- linia między grupami rzadkości (grafika EncLinia)
+			Rama.plytka(plyta, LN, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(60, y - krok / 2), Size = rozm(644, 6), ZIndex = 53 },
+				nil, 6 / LN[3])
+		end
+		poprz = z.rzadkosc
+		L.ramkaPrzedmiotu(plyta, z.rzadkosc, Color3.new(), Icons[z.ikona], { AnchorPoint = SRODEK, Position = UDim2.fromOffset(92, y),
+			Size = rozm(krok - 8, krok - 8), ZIndex = 54 })
+		Rama.napis(plyta, z.nazwa, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(134, y), Size = rozm(250, krok * 0.62),
+			TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = kolorNazwy(rz), ZIndex = 54 }, 34, 3)
+		L.pigulkaKolor(plyta, string.upper(rz and rz.nazwa or z.rzadkosc), rz and rz.kolor or Color3.new(1, 1, 1),
+			{ AnchorPoint = SRODEK, Position = UDim2.fromOffset(480, y), Size = rozm(150, 32), ZIndex = 54 }, 16)
+		Rama.napis(plyta, procentTekst(szanse[z.id] or 0), { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromOffset(700, y), Size = rozm(130, krok * 0.6),
+			TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 54 }, 34, 3)
+	end
+	-- prawa karta: tier
+	L.bialaKarta(plyta, { Position = UDim2.fromOffset(758, 80), Size = rozm(440, 326), ZIndex = 52 })
+	L.pigulkaNaglowka(plyta, "WHICH TIER", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(978, 78), Size = rozm(310, 46), ZIndex = 54 }, 24)
+	for i, t in ipairs(Dane.Tiery) do
+		local y = 160 + (i - 1) * 84
+		moneta(plyta, i, { AnchorPoint = SRODEK, Position = UDim2.fromOffset(822, y), Size = rozm(64, 64), ZIndex = 54 })
+		Rama.napis(plyta, "TIER " .. t.nazwa, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(868, y), Size = rozm(160, 38),
+			TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 54 }, 34, 3)
+		Rama.napis(plyta, procentTekst(t.szansa), { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromOffset(1170, y), Size = rozm(130, 38),
+			TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 54 }, 34, 3)
+	end
+	-- karta informacji z gwiazdką
+	local IK = KZ.InfoKarta or { "", 1, 1 }
+	Rama.plytka(plyta, IK, { Position = UDim2.fromOffset(758, 432), Size = rozm(440, 186), ZIndex = 52 }, 40, 0.7)
+	local G = KZ.Gwiazdka or { "", 1, 1 }
+	new("ImageLabel", { BackgroundTransparency = 1, Image = G[1], ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK, Position = UDim2.fromOffset(978, 484),
+		Size = rozm(62, 62), ZIndex = 53 }, plyta)
+	Rama.tresc(plyta, "Luck does not change\nthese odds (yet).", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(978, 562), Size = rozm(380, 66),
+		TextColor3 = GRANAT, ZIndex = 53 }, 26)
+	-- ikona celownika (Precision) — ozdoba jak na makiecie, lekko się kołysze
+	local cel = nil
+	for _, z in ipairs(Dane.Zaklecia) do
+		if z.id == "szansa_kryt" then
+			cel = Icons[z.ikona]
+		end
+	end
+	if cel then
+		local oko = new("ImageLabel", { BackgroundTransparency = 1, Image = cel, ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
+			Position = UDim2.fromOffset(978, 740), Size = rozm(140, 140), ZIndex = 53 }, plyta)
+		TS:Create(oko, TweenInfo.new(1.4, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Rotation = 6 }):Play()
+	end
+	zamknijKlikiem(dim, plyta, W, H)
+end)
+
+------------------------------------------------------------ SPELLS: księga zaklęć (makieta 31)
+-- Dwie kolumny białych kart (grafika wiersza): kolorowy pasek rzadkości z lewej, ikona w ramce rzadkości, nazwa,
+-- pigułka rzadkości, szansa, monety I/II/III i wartości dla tierów; w wolnym miejscu karta „One spell per weapon.”
+ksiega.Activated:Connect(function()
+	local W, H = 1620, 930
+	local dim, plyta = L.okienko(scena, W, H, { tytul = "SPELLS", przezroczysta = true })
+	new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.EnchanterKsiega or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
+		Position = UDim2.fromOffset(W / 2 - 118, 0), Size = rozm(62, 62), ZIndex = 55 }, plyta)
+	local szanse = Dane.szanseZaklec()
+	local lista = zakleciaWgRzadkosci()
+	local wierszy = math.ceil((#lista + 1) / 2)
+	local krok = math.min(136, 790 / math.max(1, wierszy))
+	local h = krok - 14
+	local WR = KZ.Wiersz
+	local PS = KZ.Pasek or { "", 1, 1 }
+	local function polozenie(n: number): (number, number)
+		local kol = if n <= wierszy then 0 else 1
+		local wiersz = if kol == 0 then n - 1 else n - 1 - wierszy
+		return 32 + kol * 796, 68 + wiersz * krok
+	end
+	for n, z in ipairs(lista) do
+		local rz = Dane.RzadkoscPoId[z.rzadkosc]
+		local kolor = rz and rz.kolor or Color3.new(1, 1, 1)
+		local x, y = polozenie(n)
+		local k = Rama.plytka(plyta, WR, { Position = UDim2.fromOffset(x, y), Size = rozm(764, h), ZIndex = 52 }, 44, 0.55)
+		Rama.plytka(k, PS, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 14, 0.5, 0), Size = rozm(10, h - 30), ImageColor3 = kolor, ZIndex = 53 },
+			PS[2] // 2 - 1, 10 / PS[2])
+		L.ramkaPrzedmiotu(k, z.rzadkosc, Color3.new(), Icons[z.ikona], { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 34, 0.5, 0),
+			Size = rozm(h - 24, h - 24), ZIndex = 53 })
+		local tx = 34 + h - 24 + 16
+		Rama.napis(k, z.nazwa, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(tx, h * 0.3), Size = rozm(300, h * 0.34),
+			TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = kolorNazwy(rz), ZIndex = 53 }, 36, 3)
+		L.pigulkaKolor(k, string.upper(rz and rz.nazwa or z.rzadkosc), kolor, { AnchorPoint = SRODEK, Position = UDim2.fromOffset(536, h * 0.3),
+			Size = rozm(150, 32), ZIndex = 53 }, 16)
+		Rama.napis(k, procentTekst(szanse[z.id] or 0), { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromOffset(746, h * 0.3), Size = rozm(130, h * 0.3),
+			TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 53 }, 34, 3)
+		for t = 1, 3 do
+			moneta(k, t, { AnchorPoint = SRODEK, Position = UDim2.fromOffset(tx + 18 + (t - 1) * 44, h * 0.72), Size = rozm(38, 38), ZIndex = 53 })
+		end
+		Rama.tresc(k, Dane.opisTierow(z), { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(tx + 142, h * 0.72), Size = rozm(764 - tx - 160, 28),
+			TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = GRANAT, ZIndex = 53 }, 24)
+	end
+	-- karta informacji w wolnym miejscu (po ostatnim zaklęciu)
+	local x, y = polozenie(#lista + 1)
+	local IK = KZ.InfoKarta or { "", 1, 1 }
+	local info = Rama.plytka(plyta, IK, { Position = UDim2.fromOffset(x, y), Size = rozm(764, h), ZIndex = 52 }, 40, 0.7)
+	Rama.tresc(info, "One spell per weapon.", { AnchorPoint = SRODEK, Position = UDim2.new(0.5, 0, 0.36, 0), Size = rozm(600, 32), TextColor3 = GRANAT,
+		ZIndex = 53 }, 28)
+	Rama.tresc(info, "A new spell replaces the old one.", { AnchorPoint = SRODEK, Position = UDim2.new(0.5, 0, 0.68, 0), Size = rozm(600, 30),
+		TextColor3 = Color3.fromHex("2C84E2"), ZIndex = 53 }, 24)
+	zamknijKlikiem(dim, plyta, W, H)
 end)
 
 ------------------------------------------------------------ ENCHANT
@@ -294,29 +471,27 @@ guzik.Activated:Connect(function()
 		Ekw.zmieniono()
 	end
 	zajete = true
-	-- SCENKA: okno znika, w świecie gra animacja maga (Karol — sygnał ScenkaLosowania), mały bęben stoi u dołu ekranu
+	-- SCENKA: okno znika, w świecie gra animacja maga (sygnał ScenkaLosowania, KinoLosowania), bęben u dołu ekranu
 	pokazOkno(false)
 	local koloryKul = {}
 	for _, rz in { "Rare", "Epic", "Legendary" } do
-		local r = Dane.RzadkoscPoId[rz]
-		if r and typeof(r.kolor) == "Color3" then
-			table.insert(koloryKul, r.kolor)
+		local rr = Dane.RzadkoscPoId[rz]
+		if rr and typeof(rr.kolor) == "Color3" then
+			table.insert(koloryKul, rr.kolor)
 		end
 	end
 	L.scenka("start", "enchanter", { czas = L.CZAS_BEBNA, gui = gui, przedmiot = naLadzie and naLadzie.id,
 		slot = naLadzie and naLadzie.slot, kolory = koloryKul })
-	L.sound("charge", 0.3, 1.2) -- dźwięk zastępczy, dopóki nie ma animacji maga
-	-- pola bębna: zaklęcia na kaflach swojej rzadkości; wagi taśmy = prawdziwe szanse
-	-- Paweł 6.12 („wyskakuje na bębnie common, a daje animację epickiego spella”): serwer losuje RZADKOŚĆ zaklęcia osobno
-	-- od jego rodzaju (to samo zaklęcie bywa Common i Epic), a taśma rysowała każde zaklęcie na kaflu rzadkości z listy
-	-- okna. Pole taśmy to teraz para zaklęcie + rzadkość na kaflu TEJ rzadkości; wygrane pole ma rzadkość z wyniku.
+	L.sound("charge", 0.3, 1.2)
+	-- pola bębna: para zaklęcie + rzadkość na pigułce TEJ rzadkości (serwer losuje rzadkość osobno od rodzaju, Paweł 6.12);
+	-- wagi taśmy = prawdziwe szanse, wygrane pole ma rzadkość z wyniku
 	local zakPoId = {}
 	for _, z in ipairs(Dane.Zaklecia) do
 		zakPoId[z.id] = z
 	end
 	local function poleBebna(z: any, rz: string): any
-		local r = Dane.RzadkoscPoId[rz]
-		return { id = z.id .. "|" .. rz, tekst = z.nazwa, kolor = r.kolor, ikona = Icons[z.ikona], plyta = Icons["LosPlyta" .. rz] }
+		local rr = Dane.RzadkoscPoId[rz]
+		return { id = z.id .. "|" .. rz, tekst = z.nazwa, kolor = rr.kolor, ikona = Icons[z.ikona] }
 	end
 	local pula, wagi = {}, {}
 	for id, szansa in pairs(w.szanse or {}) do
@@ -324,9 +499,9 @@ guzik.Activated:Connect(function()
 		if z then
 			for rz, udzial in pairs(Dane.SzanseRzadkosciZaklec) do
 				if Dane.RzadkoscPoId[rz] then
-					local p = poleBebna(z, rz)
-					table.insert(pula, p)
-					wagi[p.id] = szansa * udzial
+					local pb = poleBebna(z, rz)
+					table.insert(pula, pb)
+					wagi[pb.id] = szansa * udzial
 				end
 			end
 		end
@@ -340,15 +515,16 @@ guzik.Activated:Connect(function()
 		return a.id < b.id
 	end)
 	local pola, wynik = L.polaBebna(pula, wagi, wygrane.id, 26)
-	L.beben(scena, BEBEN.image ~= "" and BEBEN or nil, pola, wynik, function()
-		local r = Dane.RzadkoscPoId[w.zaklecie.rzadkosc]
-		local stopien = Dane.StopienRzadkosci[r.id]
-		L.scenka("wynik", "enchanter", { kolor = r.kolor, mocna = stopien >= 3 })
-		L.rzadkieTrafienie(scena, r.kolor, r.nazwa .. " SPELL!", stopien, true)
+	L.beben(scena, nil, pola, wynik, function()
+		local rr = Dane.RzadkoscPoId[w.zaklecie.rzadkosc]
+		local stopien = Dane.StopienRzadkosci[rr.id]
+		L.scenka("wynik", "enchanter", { kolor = rr.kolor, mocna = stopien >= 3 })
+		L.rzadkieTrafienie(scena, rr.kolor, rr.nazwa .. " SPELL!", stopien, true)
 		-- karta po odsłonięciu przedmiotu w scenie maga (aura i obrót muszą być widoczne, D-238)
 		task.delay(stopien >= 3 and 1.8 or 1.1, function()
-			L.karta(scena, PLYTA, { ikona = Icons[w.zaklecie.ikona], nazwa = w.zaklecie.nazwa .. " " .. Dane.Tiery[w.tier].nazwa,
-				podtytul = r.nazwa .. "  ·  TIER " .. Dane.Tiery[w.tier].nazwa, kolor = r.kolor, rzadkosc = r.id, linie = { Dane.opisZaklecia(w.zaklecie, w.tier) } }, function()
+			L.karta(scena, nil, { ikona = Icons[w.zaklecie.ikona], nazwa = w.zaklecie.nazwa .. " " .. Dane.Tiery[w.tier].nazwa,
+				podtytul = rr.nazwa .. "  -  TIER " .. Dane.Tiery[w.tier].nazwa, kolor = rr.kolor, rzadkosc = rr.id,
+				linie = { Dane.opisZaklecia(w.zaklecie, w.tier) }, nowy = true }, function()
 				L.scenka("koniec", "enchanter")
 				zajete = false
 				pokazOkno(true)
@@ -358,29 +534,28 @@ guzik.Activated:Connect(function()
 	end, { scenka = true })
 end)
 
------------------------------------------------------------- otwieranie i zamykanie (tylko X)
+------------------------------------------------------------ otwieranie i zamykanie
 local function open()
-	gui.Enabled = true
-	winScale.Scale = 0.8
-	TS:Create(winScale, L.POP, { Scale = 1 }):Play()
+	if r.otwarte() then
+		return
+	end
+	pokazOkno(true)
+	r.otworz()
 	rysuj()
 end
-local function close()
-	if not zajete then
-		gui.Enabled = false
+local function przelaczOkno()
+	if r.otwarte() then
+		r.zamknij()
+	else
+		open()
 	end
 end
-closeButton.Activated:Connect(close)
 task.spawn(function()
 	local e = RS:WaitForChild("HUDButtonPressed", 120)
 	if e and e:IsA("BindableEvent") then
 		e.Event:Connect(function(name)
 			if name == "Enchanter" then
-				if gui.Enabled then
-					close()
-				else
-					open()
-				end
+				przelaczOkno()
 			end
 		end)
 	end
@@ -388,11 +563,7 @@ end)
 if RunService:IsStudio() then
 	UIS.InputBegan:Connect(function(input, processed)
 		if not processed and input.KeyCode == Enum.KeyCode.L then
-			if gui.Enabled then
-				close()
-			else
-				open()
-			end
+			przelaczOkno()
 		end
 	end)
 end
@@ -403,7 +574,7 @@ task.spawn(function()
 	local okna = RS:WaitForChild("OknoMiejsca", 120)
 	if okna and okna:IsA("BindableEvent") then
 		okna.Event:Connect(function(id)
-			if id == "enchanter" and not gui.Enabled then
+			if id == "enchanter" then
 				open()
 			end
 		end)

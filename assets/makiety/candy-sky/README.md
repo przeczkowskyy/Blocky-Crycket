@@ -25,18 +25,18 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `18_sala_model_z_ui.jpg` | Model podglądowy jasnej sali zbudowany w Studio, wersja przebudowana pod referencję `17` (zrzut z kamery wyboru klasy, tryb Edit) z nałożonym UI z `13` | pytanie 198 | czeka na decyzję |
 | `19_sala_model.jpg` | Ten sam zrzut modelu bez UI | pytanie 198 | czeka na decyzję |
 | `20_sala_model_szeroko.jpg` | Ten sam model z boku i z góry (łapa na podeście, lada ze stołkami, półki) | pytanie 198 | czeka na decyzję |
-| `21_kuznia.jpg` | Kuźnia, strona FORGE: katalog, gniazda składników, pasek LUCK, szanse rzadkości, składniki LOOT | pytanie 199 | czeka na decyzję |
-| `22_ulepszanie.jpg` | Kuźnia, strona UPGRADE według ocen statystyk (D-245, D-247): wybór statystyki, tor ocen F–SSS z celem i łączną szansą, UPGRADE z ceną rolki | pytanie 199 | czeka na decyzję |
-| `23_kolo_ulepszania.jpg` | Koło ocen, wersja 2: złota obręcz z lampkami, ciemny tor, pasek w barwie oceny na środku, tor ocen próby, licznik rolek, cena rolki | pytanie 199 | czeka na decyzję |
-| `23b_kolo_ocen_animacja.mp4` (`.gif`) | Animacja koła ocen, wersja 2: uderzenie strzałki, przewrót paska i litery, zmiana kierunku, finał „GRADE A!” (film-makieta, nie nagranie z gry) | pytanie 199 | czeka na decyzję |
-| `24_enchanter.jpg` | Enchanter (okno maga), wersja 2: lista broni ze znaczkami zaklęć, scena maga, karta CURRENT SPELL, pigułki szans, ENCHANT, ODDS i SPELLS | pytanie 199 | czeka na decyzję |
+| `21_kuznia.jpg` | Kuźnia, strona FORGE: katalog, gniazda składników, pasek LUCK, szanse rzadkości, składniki LOOT | pytanie 199 | **w grze od 9.12.2026** (budowa na polecenie Pawła); pytanie 199 otwarte |
+| `22_ulepszanie.jpg` | Kuźnia, strona UPGRADE według ocen statystyk (D-245, D-247): wybór statystyki, tor ocen F–SSS z celem i łączną szansą, UPGRADE z ceną rolki | pytanie 199 | **w grze od 9.12.2026** (budowa na polecenie Pawła); pytanie 199 otwarte |
+| `23_kolo_ulepszania.jpg` | Koło ocen, wersja 2: złota obręcz z lampkami, ciemny tor, pasek w barwie oceny na środku, tor ocen próby, licznik rolek, cena rolki | pytanie 199 | **w grze od 9.12.2026** (budowa na polecenie Pawła); pytanie 199 otwarte |
+| `23b_kolo_ocen_animacja.mp4` (`.gif`) | Animacja koła ocen, wersja 2: uderzenie strzałki, przewrót paska i litery, zmiana kierunku, finał „GRADE A!” (film-makieta, nie nagranie z gry) | pytanie 199 | **w grze od 9.12.2026** (budowa na polecenie Pawła); pytanie 199 otwarte |
+| `24_enchanter.jpg` | Enchanter (okno maga), wersja 2: lista broni ze znaczkami zaklęć, scena maga, karta CURRENT SPELL, pigułki szans, ENCHANT, ODDS i SPELLS | pytanie 199 | **w grze od 9.12.2026** (budowa na polecenie Pawła); pytanie 199 otwarte |
 | `25_questy.jpg` | Tablica questów: DAILY / GOALS, wiersze z postępem, nagrodą i przyciskiem stanu | pytanie 199 | czeka na decyzję |
 | `26_hazardzista.jpg` | Mistrz gier: nakładka na planszę 3D (tabliczka, LEAVE, FREE ROLL, ROLL); tło to starszy zrzut | pytanie 199 | czeka na decyzję |
 | `27_podpowiedzi.jpg` | Podpowiedzi interakcji: klawisz, przytrzymanie, dotyk, pad | pytanie 199 | czeka na decyzję |
 | `28_plakietki_wrogow.jpg` | Tabliczki nad wrogami: zwykły, rzadki, boss, poziom groźny (pakiet Karola — do uzgodnienia) | pytanie 199 | czeka na decyzję |
 | `29_jajko_karta.jpg` | Karta nad jajkiem: pety z szansą i umiejętnością, klawisz E, cena | pytanie 199 | czeka na decyzję |
-| `30_enchanter_szanse.jpg` | Enchanter: okienko REAL ODDS (szanse zaklęć i poziomów) | pytanie 199 | czeka na decyzję |
-| `31_enchanter_ksiega.jpg` | Enchanter: księga SPELLS (11 zaklęć z działaniem na poziomach I / II / III) | pytanie 199 | czeka na decyzję |
+| `30_enchanter_szanse.jpg` | Enchanter: okienko REAL ODDS (szanse zaklęć i poziomów) | pytanie 199 | **w grze od 9.12.2026** (budowa na polecenie Pawła); pytanie 199 otwarte |
+| `31_enchanter_ksiega.jpg` | Enchanter: księga SPELLS (11 zaklęć z działaniem na poziomach I / II / III) | pytanie 199 | **w grze od 9.12.2026** (budowa na polecenie Pawła); pytanie 199 otwarte |
 | `32_enchanter_beben.jpg` | Enchanter: mały bęben zaklęcia na kadrze sceny maga (miejsce i rozmiar jak dzisiejszy bęben) | pytanie 199 | czeka na decyzję |
 | `33_karty_wyniku.jpg` | Karty wyniku: zaklęcie z enchantera i wykuty przedmiot z kuźni (NEW!, statystyki z ocenami) | pytanie 199 | czeka na decyzję |
 | `34_kuznia_beben.jpg` | Kuźnia: mały bęben rzadkości z ikonami rzadkości na kadrze sceny kowala | pytanie 199 | czeka na decyzję |

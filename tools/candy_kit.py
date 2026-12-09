@@ -195,6 +195,46 @@ def luau():
             ("RamkaIkony", "SklRamkaIkony"), ("Kup", "SklKup"), ("Naklejka", "SklNaklejka"), ("Robux", "SklRobux"),
             ("Licznik", "SklLicznik"), ("Diament", "SklDiament"), ("Handlarz", "SklHandlarz"))]
         linie += ["\t\t},", "\t},"]
+    # kuźnia, ulepszanie ocen, koło ocen i enchanter (makiety 21–24, 30–35): części z
+    # tools/kuznia_enchanter_candy_czesci.py; Kolo = promienie toru w ułamkach boku obrazu koła, BebenOkno = okno taśmy
+    # w ułamkach ramy bębna, ScenaDol = kolor dołu sceny maga (przedłużenie tła pod przyciskiem ENCHANT)
+    kj = ROOT / "assets/processed/CandyKuznia/kuznia.json"
+    if kj.exists():
+        kd = json.loads(kj.read_text(encoding="utf-8"))
+
+        def cz(klucz, nazwa):
+            w, h = kd[nazwa]
+            return f"\t\t{klucz} = {{ {rid(nazwa)}, {w}, {h} }},"
+        linie += ["\t-- kuźnia, ulepszanie, koło ocen i enchanter (makiety 21–24, 30–35): części { obraz, szer, wys }",
+                  "\tKuznia = {"]
+        linie += [cz(k, "Kuz" + k) for k in ("Wskazowka", "Panel", "Wiersz", "WierszZloty", "Tor", "Koniczyna", "Gniazdo",
+                                            "Okienko", "Sylwetka", "GuzikNiebieski", "Kafel", "GuzikFioletowy", "Podest")]
+        linie += [cz(k, "Enc" + k) for k in ("Scena", "Pigulka", "Karta", "Guzik", "Beben", "Moneta", "Naklejka",
+                                            "Promienie")]
+        linie += [f"\t\tKolo = {rid('KuzKolo')},",
+                  f"\t\tKoloTor = {{ {kd['kolo']['torWew']}, {kd['kolo']['torZew']} }},",
+                  "\t\tBebenOkno = { " + ", ".join(str(v) for v in kd["bebenOkno"]) + " },",
+                  f"\t\tScenaDol = \"{kd['scenaKolor']['dol']}\",",
+                  "\t\tRzadkosc = { " + ", ".join(f"{r.lower()} = {rid('LosRzadkosc' + r)}" for r in
+                                                 ("Common", "Rare", "Epic", "Legendary", "Unique")) + " },"]
+        # drugi arkusz (tools/kuznia_candy_czesci2.py): pierścienie, paski osi, pigułka podpowiedzi, fioletowa płyta
+        # sceny maga, złota ramka wyboru i plakietki ocen F–SSS (referencja Pawła 9.12) zamiast rysowanych kodem
+        kj2 = ROOT / "assets/processed/CandyKuznia/kuznia2.json"
+        if kj2.exists():
+            kd2 = json.loads(kj2.read_text(encoding="utf-8"))
+            kd.update(kd2)
+            linie += [cz(k, "Kuz" + k) for k in ("Pierscien", "ZlotyPierscien", "PasekZloty", "PasekPusty", "Info",
+                                                "Zaznaczenie")]
+            linie += [cz("Fiolet", "EncFiolet")]
+            # okienka ODDS i SPELLS enchantera (makiety 30 i 31): monety tierów, gwiazdka, pasek wiersza księgi,
+            # linia podziału grup, jasna karta informacji
+            if "EncTier1" in kd2:
+                linie += [cz(k, "Enc" + k) for k in ("Pasek", "Linia", "InfoKarta", "Gwiazdka")]
+                linie += ["\t\tTier = {"] + ["\t" + cz(f"[{i}]", f"EncTier{i}") for i in (1, 2, 3)] + ["\t\t},"]
+            linie += ["\t\tOcena = {"]
+            linie += ["\t" + cz(o, "Ocena" + o) for o in ("F", "D", "C", "B", "A", "S", "SS", "SSS")]
+            linie += ["\t\t},"]
+        linie += ["\t},"]
     linie += ["}"]
     (ROOT / "src/shared/CandyKit.luau").write_text("\n".join(linie) + "\n", encoding="utf-8")
     print("ok src/shared/CandyKit.luau")

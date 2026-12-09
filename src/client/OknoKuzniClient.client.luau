@@ -1,15 +1,16 @@
 --[[
-	OknoKuzniClient — okno kuźni (propozycja Pawła 1.12.2026, pytanie 145): wykuwanie przedmiotów ze składników.
-	Projekt: B&C/Produkcja/Prompt dla agenta Karola — kuźnia i enchanter (2026-12-01).md.
+	OknoKuzniClient — okno kuźni: strona FORGE (wykuwanie ze składników) i UPGRADE (oceny statystyk na kole, D-245).
+	Wygląd Candy Sky według makiet 21–22 (9.12.2026): rama CandyRama, części Shared.CandyKit.Kuznia
+	(tools/kuznia_enchanter_candy_czesci.py), zakładki FORGE / UPGRADE na płycie okna, trzy panele.
 
-	- Lewa strona: katalog WEAPONS / ARMOR — wszystkie przedmioty danego rodzaju; niezdobyte pod „?”, zdobyte w ramce
-	  rzadkości, ułożone od Common do Unique.
-	- Środek: sylwetka tego, co gracz kuje, cztery gniazda na składniki (stos do 16 sztuk jednego składnika, razem 4–16), wskaźnik
-	  szczęścia, szanse rzadkości, przycisk FORGE i „?” z prawdziwymi szansami przy obecnym szczęściu.
-	- Prawa strona: składniki gracza z wartością szczęścia; kliknięcie wrzuca sztukę, kliknięcie gniazda ją oddaje.
-	- FORGE: uderzenia młota, bęben z rzadkościami, mocniejsza animacja przy Epic / Legendary / Unique, karta wyniku.
-	- DANE TO ATRAPA (src/client/KuzniaAtrapa.luau): nic nie jest zapisywane ani dawane naprawdę — okno czeka na
-	  serwer Karola. Okno zamyka tylko X. Otwieranie: HUDButtonPressed „Forge” (w Studio także klawisz K).
+	- Lewy panel: WEAPONS / ARMOR (ARMOR otwiera menu kołowe z rodzajami zbroi) i katalog rodzaju — zdobyte w ramce
+	  najlepszej wykutej rzadkości, niezdobyte jako kontur pod „?”; pod spodem „Found x / y”.
+	- Środek: sylwetka tego, co się kuje, cztery gniazda na składniki (stos do 16 sztuk, razem 4–16), pasek szczęścia
+	  z koniczyną, szanse rzadkości, licznik, zielony FORGE i niebieski „?” z prawdziwymi szansami.
+	- Prawy panel LOOT: składniki gracza (+szczęście, xN); kliknięcie wrzuca sztukę, kliknięcie gniazda ją oddaje.
+	- FORGE: okno znika, gra scenka kowala, bęben z rzadkościami, mocniejsza animacja przy Epic i wyżej, karta wyniku.
+	Dane z serwera kuźni (swiat/kuznia, KuzniaSerwer), a gdy go nie ma — z atrapy. Otwieranie: HUD „Forge”, E przy
+	kowalu, w Studio klawisz K. Zamykanie: X, Esc, kliknięcie tła (nie w trakcie kucia).
 ]]
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -18,9 +19,12 @@ local TS = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
 
 local L = require(script.Parent:WaitForChild("OknaLosowania"))
-local Dane = require(RS:WaitForChild("Shared"):WaitForChild("KuzniaDane"))
+local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
+local Shared = RS:WaitForChild("Shared")
+local Kit = require(Shared:WaitForChild("CandyKit")) :: any
+local Liczby = require(Shared:WaitForChild("Liczby")) :: any
+local Dane = require(Shared:WaitForChild("KuzniaDane"))
 -- dostawca danych: PRAWDZIWY serwer kuźni (swiat/kuznia, ReplicatedStorage/Kuznia), a gdy go nie ma — atrapa
--- (Paweł 2.12: wykute przedmioty mają naprawdę dodawać statystyki; serwer zapisuje je w profilu i daje je walce)
 local Atrapa = require(script.Parent:WaitForChild("KuzniaAtrapa"))
 local Serwer = require(script.Parent:WaitForChild("KuzniaSerwer")) :: any
 local Dostawca: any = if Serwer.dostepny() then Serwer else Atrapa
@@ -39,63 +43,13 @@ end)
 if not okPodp or type(Podpowiedz) ~= "table" or not Podpowiedz.wygladStatystyki then
 	Podpowiedz = nil
 end
-local Icons, new, label = L.Icons, L.new, L.label
+local Icons, new = L.Icons, L.new
+local KZ = Kit.Kuznia
+local NIEB = Rama.NIEB_TXT
+local ZIELONY_TXT = Color3.fromRGB(140, 240, 110)
 
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui"):WaitForChild("OknoKuzni")
--- cięcie 9-polowe ZA wcięciem narożnika (sięga ok. 105 px) — przy 70 px kawałek narożnika rozciągał się wzdłuż krawędzi
--- i ciemne tło wchodziło na ramkę (Paweł 1.12: „background nachodzi na ramkę”)
-local PLYTA_SLICE = Rect.new(112, 112, 827, 349)
-local PLYTA = { image = Icons.KuzniaPlyta, slice = PLYTA_SLICE }
--- bęben kuźni z grafiki (tools/kuznia_assets.py → layout.json: okno w ułamkach, proporcje ramy)
-local BEBEN = Icons.KuzniaBeben1 and { image = Icons.KuzniaBeben1, okno = { 0.0898, 0.309, 0.9092, 0.7901 }, proporcje = 1024 / 424 } or nil
-
-gui.Enabled = false
-gui:ClearAllChildren()
-new("Frame", { Name = "Backdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.45,
-	BorderSizePixel = 0, Active = true }, gui)
-local win = new("ImageLabel", { Name = "Okno", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.94, 0.92),
-	BackgroundTransparency = 1, Image = Icons.KuzniaOkno or "", ScaleType = Enum.ScaleType.Fit, Active = true }, gui)
-new("UIAspectRatioConstraint", { AspectRatio = 1024 / 600 }, win)
-local winScale = new("UIScale", {}, win)
--- warstwa scenki: na czas animacji kowala okno znika, a bęben i karta wyniku rysują się tutaj
-local scena = new("Frame", { Name = "Scena", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 10 }, gui)
-local function pokazOkno(widac: boolean)
-	win.Visible = widac
-	gui.Backdrop.Visible = widac
-end
-local tytul = label(win, "FORGE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.168), Size = UDim2.fromScale(0.13, 0.07), TextColor3 = L.GOLD, ZIndex = 3 }, 3)
-local closeButton = new("ImageButton", { Name = "CloseButton", BackgroundTransparency = 1, Image = Icons.KuzniaX or "", ScaleType = Enum.ScaleType.Fit,
-	AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.935, 0.19), Size = UDim2.fromScale(0.05, 0.085), ZIndex = 5 }, win)
-L.pressable(closeButton)
--- strzałki stron (Paweł i Karol 3.12.2026): FORGE ↔ UPGRADE w tym samym oknie, z płynnym przesunięciem stron
-local function strzalka(nazwa: string, obraz: string?, tekst: string, x: number): ImageButton
-	local b = new("ImageButton", { Name = nazwa, BackgroundTransparency = 1, Image = obraz or Icons.KuzniaTabOff or "", ScaleType = Enum.ScaleType.Fit,
-		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(x, 0.545), Size = UDim2.fromScale(0.15, 0.115), ZIndex = 20 }, win)
-	label(b, tekst, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.58, 0.42), ZIndex = 21 }, 2.5)
-	L.pressable(b)
-	return b
-end
--- strzałki na skrajach okna, w połowie wysokości wnętrza (Paweł 3.12.2026): prawa prowadzi do ulepszania, lewa wraca do kuźni
-local doUlepszania = strzalka("DoUlepszania", Icons.KuzniaStrzalkaP, "UPGRADE", 0.972)
-local doKuzni = strzalka("DoKuzni", Icons.KuzniaStrzalkaL, "FORGE", 0.028)
-doKuzni.Visible = false
--- wnętrze ramy (tools/kuznia_assets.py → layout.json), z marginesem
-local inner = new("Frame", { Name = "Wnetrze", BackgroundTransparency = 1, Position = UDim2.fromScale(0.082, 0.235), Size = UDim2.fromScale(0.836, 0.625),
-	ClipsDescendants = true }, win)
--- dwie strony obok siebie; przejście przesuwa obie o szerokość wnętrza
-local stronaKuzni = new("Frame", { Name = "StronaKuzni", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, inner)
-local stronaUlepszania = new("Frame", { Name = "StronaUlepszania", BackgroundTransparency = 1, Position = UDim2.fromScale(1.05, 0), Size = UDim2.fromScale(1, 1) }, inner)
-
-local function panel(x: number, w: number): GuiObject
-	local p = L.plyta(stronaKuzni, PLYTA, { Position = UDim2.fromScale(x, 0), Size = UDim2.fromScale(w, 1) })
-	if p:IsA("ImageLabel") then
-		p.SliceCenter = PLYTA_SLICE
-	end
-	return p
-end
-local left, mid, right = panel(0, 0.335), panel(0.345, 0.31), panel(0.665, 0.335)
-left.Name, mid.Name, right.Name = "Lewy", "Srodek", "Prawy"
 
 ------------------------------------------------------------ stan okna
 local rodzaj = "Weapon"
@@ -104,19 +58,52 @@ local gniazda: { { id: string, ile: number }? } = {}
 local stan: any = nil
 local zajete = false
 
-local function wsad(): { [string]: number }
-	local w = {}
-	for i = 1, Dane.SLOTY do
-		local g = gniazda[i]
-		if g then
-			w[g.id] = (w[g.id] or 0) + g.ile
-		end
+------------------------------------------------------------ rama i strony
+local r = Rama.zbuduj(gui, { tytul = "FORGE", czyMozna = function()
+	return not zajete
+end })
+local panel, P = r.panel, r.P
+local holder = panel.Parent :: Frame
+local tytul = panel:FindFirstChild("Title") :: TextLabel
+-- warstwa scenki: na czas animacji kowala okno znika, a bęben, karta wyniku, koło ocen i tabele rysują się tutaj
+local scena = new("Frame", { Name = "Scena", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 10 }, gui)
+local function pokazOkno(widac: boolean)
+	holder.Visible = widac
+	local b = gui:FindFirstChild("Backdrop")
+	if b then
+		(b :: GuiObject).Visible = widac
 	end
-	return w
 end
 
-local toast = label(win, "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.915), Size = UDim2.fromScale(0.5, 0.05),
-	TextColor3 = Color3.fromRGB(255, 150, 130), TextTransparency = 1, ZIndex = 30 }, 3)
+-- dwie strony obok siebie w polu okna (przycinane); przejście przesuwa obie o szerokość pola
+local X0, Y0, SW, SH = 188, 226, 1544, 716
+local strony = new("Frame", { Name = "Strony", BackgroundTransparency = 1, ClipsDescendants = true, Position = P(X0, Y0),
+	Size = UDim2.fromOffset(SW, SH), ZIndex = 3 }, panel)
+local stronaKuzni = new("Frame", { Name = "StronaKuzni", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 3 }, strony)
+local stronaUlepszania = new("Frame", { Name = "StronaUlepszania", BackgroundTransparency = 1, Position = UDim2.fromScale(1.05, 0),
+	Size = UDim2.fromScale(1, 1), ZIndex = 3 }, strony)
+-- punkt makiety (1920 × 1080) → położenie na stronie
+local function Q(x: number, y: number): UDim2
+	return UDim2.fromOffset(x - X0, y - Y0)
+end
+local SRODEK = Vector2.new(0.5, 0.5)
+local function rozm(w: number, h: number): UDim2
+	return UDim2.fromOffset(w, h)
+end
+local function panelKuzni(strona: GuiObject, x0: number, y0: number, x1: number, y1: number): GuiObject
+	return Rama.plytka(strona, KZ.Panel, { Position = Q(x0, y0), Size = rozm(x1 - x0, y1 - y0), ZIndex = 3 }, 40, 0.7)
+end
+local function wyczysc(f: Instance)
+	for _, c in ipairs(f:GetChildren()) do
+		if c:IsA("GuiObject") then
+			c:Destroy()
+		end
+	end
+end
+
+-- komunikat na dolnej krawędzi płyty okna
+local toast = Rama.napis(panel, "", { AnchorPoint = SRODEK, Position = P(960, 988), Size = rozm(900, 40), TextColor3 = Color3.fromRGB(255, 150, 130),
+	TextTransparency = 1, ZIndex = 30 }, 32, 3)
 local toastStroke = toast:FindFirstChildOfClass("UIStroke") :: UIStroke
 toastStroke.Transparency = 1
 local toastId = 0
@@ -132,94 +119,117 @@ local function say(s: string)
 	end)
 end
 
------------------------------------------------------------- lewa strona: zakładki, filtry, katalog
+-- zakładka (żółta = wybrana, niebieska = pozostałe) z napisem
+local function zakladkaGuzik(parent: GuiObject, tekst: string, pos: UDim2, w: number, h: number, px: number): (ImageButton, TextLabel)
+	local b = new("ImageButton", { BackgroundTransparency = 1, Image = Kit.Drzewko.ZakladkaNiebieska, ScaleType = Enum.ScaleType.Fit, AutoButtonColor = false,
+		AnchorPoint = SRODEK, Position = pos, Size = rozm(w, h), ZIndex = 6 }, parent)
+	local t = Rama.napis(b, tekst, { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.8, 0.6), ZIndex = 7 }, px, 3)
+	Rama.sprezyna(b)
+	return b, t
+end
+local function ustawZakladke(b: ImageButton, wybrana: boolean)
+	b.Image = if wybrana then Kit.Drzewko.ZakladkaZolta else Kit.Drzewko.ZakladkaNiebieska
+end
+
+-- FORGE / UPGRADE na płycie okna, nad polem (makieta 21)
+local tabForge = zakladkaGuzik(panel, "FORGE", P(242, 143), 214, 60, 32)
+local tabUpgrade = zakladkaGuzik(panel, "UPGRADE", P(474, 143), 214, 60, 32)
+ustawZakladke(tabForge, true)
+
+------------------------------------------------------------ FORGE: lewy panel — zakładki i katalog
+panelKuzni(stronaKuzni, 196, 236, 646, 932)
+panelKuzni(stronaKuzni, 664, 236, 1226, 932)
+panelKuzni(stronaKuzni, 1244, 236, 1722, 932)
 local tabs: { [string]: any } = {}
 for i, t in ipairs({ { "Weapons", "WEAPONS" }, { "Armor", "ARMOR" } }) do
-	local b = new("ImageButton", { Name = "Tab" .. t[1], BackgroundTransparency = 1, Image = Icons.KuzniaTabOff or "", ScaleType = Enum.ScaleType.Fit,
-		Position = UDim2.fromScale(0.05 + (i - 1) * 0.46, 0.035), Size = UDim2.fromScale(0.44, 0.115), ZIndex = 2 }, left)
-	local tl = label(b, t[2], { Position = UDim2.fromScale(0.2, 0.32), Size = UDim2.fromScale(0.6, 0.34), ZIndex = 3 }, 2.5)
-	L.pressable(b)
+	local b, tl = zakladkaGuzik(stronaKuzni, t[2], Q(312 + (i - 1) * 218, 272), 196, 54, 28)
 	tabs[t[1]] = { b = b, t = tl }
 end
-local filtry = new("Frame", { Name = "Filtry", BackgroundTransparency = 1, Position = UDim2.fromScale(0.03, 0.16), Size = UDim2.fromScale(0.94, 0.085) }, left)
-new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0.006, 0), SortOrder = Enum.SortOrder.LayoutOrder,
-	VerticalAlignment = Enum.VerticalAlignment.Center }, filtry)
-local filtrBtn: { [string]: any } = {}
-local katalog = new("ScrollingFrame", { Name = "Katalog", BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromScale(0.05, 0.175),
-	Size = UDim2.fromScale(0.9, 0.775), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
-	ScrollBarImageColor3 = Color3.fromRGB(255, 150, 60) }, left)
-local katalogSiatka = new("UIGridLayout", { CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder }, katalog)
--- odstęp od krawędzi przewijanej listy: obwódki skrajnych kafli nie są ucinane
-new("UIPadding", { PaddingLeft = UDim.new(0, 5), PaddingRight = UDim.new(0, 5), PaddingTop = UDim.new(0, 5), PaddingBottom = UDim.new(0, 5) }, katalog)
+local katalog = new("ScrollingFrame", { Name = "Katalog", BackgroundTransparency = 1, BorderSizePixel = 0, Position = Q(206, 306),
+	Size = rozm(432, 576), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
+	ScrollBarImageColor3 = NIEB, ZIndex = 4 }, stronaKuzni)
+new("UIGridLayout", { CellSize = rozm(92, 92), CellPadding = rozm(14, 14), SortOrder = Enum.SortOrder.LayoutOrder }, katalog)
+new("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 8) }, katalog)
+local znalezione = Rama.tresc(stronaKuzni, "", { AnchorPoint = SRODEK, Position = Q(421, 874), Size = rozm(380, 28), TextColor3 = NIEB, ZIndex = 4 }, 24)
 
------------------------------------------------------------- środek: sylwetka, gniazda, szczęście, FORGE
-local sylwetka = new("ImageLabel", { Name = "Sylwetka", BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0),
-	Position = UDim2.fromScale(0.5, 0.045), Size = UDim2.fromScale(0.5, 0.3), ZIndex = 2 }, mid)
-local sylScale = new("UIScale", {}, sylwetka)
-local rodzajLbl = label(mid, "", { Position = UDim2.fromScale(0.1, 0.35), Size = UDim2.fromScale(0.8, 0.05), TextColor3 = Color3.fromRGB(255, 200, 150), ZIndex = 2 }, 2.5)
+------------------------------------------------------------ FORGE: środek — sylwetka, gniazda, szczęście, FORGE
+local sylwetka = new("ImageLabel", { Name = "Sylwetka", BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
+	Position = Q(945, 340), Size = rozm(190, 190), ZIndex = 4 }, stronaKuzni)
+local sylSkala = new("UIScale", {}, sylwetka)
+TS:Create(sylSkala, TweenInfo.new(1.4, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Scale = 1.05 }):Play()
+Rama.napis(stronaKuzni, "?", { AnchorPoint = SRODEK, Position = Q(952, 330), Size = rozm(120, 120), ZIndex = 5 }, 110, 6)
+local rodzajLbl = Rama.napis(stronaKuzni, "", { AnchorPoint = SRODEK, Position = Q(945, 458), Size = rozm(520, 38), ZIndex = 4 }, 30, 3)
 local gniazdaUI = {}
 for i = 1, Dane.SLOTY do
-	local b = new("ImageButton", { Name = "Gniazdo" .. i, BackgroundTransparency = 1, Image = Icons.KuzniaGniazdo or "", ScaleType = Enum.ScaleType.Fit,
-		Position = UDim2.fromScale(0.06 + (i - 1) * 0.225, 0.415), Size = UDim2.fromScale(0.205, 0.17), ZIndex = 2 }, mid)
-	new("UIAspectRatioConstraint", { AspectRatio = 1 }, b)
-	local ik = new("ImageLabel", { BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.2, 0.2), Size = UDim2.fromScale(0.6, 0.6), ZIndex = 3 }, b)
-	local n = label(b, "", { Position = UDim2.fromScale(0.5, 0.58), Size = UDim2.fromScale(0.46, 0.36), ZIndex = 4 }, 2.5)
-	gniazdaUI[i] = { b = b, ik = ik, n = n }
+	local x = 945 + (i - (Dane.SLOTY + 1) / 2) * 110
+	local b = new("ImageButton", { Name = "Gniazdo" .. i, BackgroundTransparency = 1, Image = KZ.Gniazdo[1], ScaleType = Enum.ScaleType.Fit,
+		AutoButtonColor = false, AnchorPoint = SRODEK, Position = Q(x, 543), Size = rozm(92, 92), ZIndex = 4 }, stronaKuzni)
+	local kafel = new("ImageLabel", { BackgroundTransparency = 1, Image = KZ.Kafel[1], ScaleType = Enum.ScaleType.Fit, Size = UDim2.fromScale(1, 1),
+		Visible = false, ZIndex = 5 }, b)
+	local ik = new("ImageLabel", { BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47),
+		Size = UDim2.fromScale(0.7, 0.7), ZIndex = 6 }, b)
+	local n = Rama.napis(b, "", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(0.9, 0.8), Size = UDim2.fromScale(0.6, 0.3),
+		TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 7 }, 22, 2.5)
+	Rama.sprezyna(b)
+	gniazdaUI[i] = { b = b, kafel = kafel, ik = ik, n = n }
 end
-local pasek = new("ImageLabel", { Name = "Pasek", BackgroundTransparency = 1, Image = Icons.KuzniaPasek or "", ScaleType = Enum.ScaleType.Fit,
-	AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.585), Size = UDim2.fromScale(0.96, 0.15), ZIndex = 2 }, mid)
-new("UIAspectRatioConstraint", { AspectRatio = 940 / 241 }, pasek)
-local pasekTlo = new("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, Position = UDim2.fromScale(0.235, 0.3), Size = UDim2.fromScale(0.699, 0.36), ZIndex = 3 }, pasek)
--- koniczyna jeszcze raz NAD wypełnieniem (wycinek tej samej grafiki, co do piksela w tym samym miejscu): pasek postępu
--- rośnie pod ikoną i pod napisem, nigdy ich nie zakrywa (Paweł 1.12)
-new("ImageLabel", { Name = "Koniczyna", BackgroundTransparency = 1, Image = Icons.KuzniaPasek or "", ImageRectOffset = Vector2.new(0, 0),
-	ImageRectSize = Vector2.new(226, 241), ScaleType = Enum.ScaleType.Stretch, Size = UDim2.fromScale(226 / 940, 1), ZIndex = 5 }, pasek)
-local pasekFill = new("Frame", { BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(120, 230, 90), Size = UDim2.fromScale(0, 1), ZIndex = 3 }, pasekTlo)
-new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, pasekFill)
-new("UIGradient", { Color = ColorSequence.new(Color3.fromRGB(90, 230, 70), Color3.fromRGB(255, 232, 80)) }, pasekFill)
+-- pasek szczęścia: tor z grafiki, zielone wypełnienie (pigułka krainy Las), kreski progów tabeli szans, koniczyna
+local TOR_W, TOR_H = 400, 50
+local tor = Rama.plytka(stronaKuzni, KZ.Tor, { AnchorPoint = SRODEK, Position = Q(966, 650), Size = rozm(TOR_W, TOR_H), ZIndex = 4 }, nil, TOR_H / KZ.Tor[3])
+local LAS = Kit.Okna.Indeks.KrainaLas
+local pasekFill = Rama.plytka(tor, LAS, { Position = UDim2.fromOffset(3, 3), Size = rozm(0, TOR_H - 6), Visible = false, ZIndex = 5 }, nil, (TOR_H - 6) / LAS[3])
 for _, prog in ipairs(Dane.ProgiSzczescia) do -- progi tabeli szans (16, 48, 96, 192)
-	new("Frame", { BorderSizePixel = 0, BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.55, AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.fromScale(prog / Dane.SZCZESCIE_MAKS, 0), Size = UDim2.new(0, 2, 1, 0), ZIndex = 4 }, pasekTlo)
+	if prog < Dane.SZCZESCIE_MAKS then
+		new("Frame", { BorderSizePixel = 0, BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.5, AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0, 3 + (TOR_W - 6) * prog / Dane.SZCZESCIE_MAKS, 0.5, 0), Size = rozm(3, TOR_H - 18), ZIndex = 6 }, tor)
+	end
 end
-local pasekLbl = label(pasek, "LUCK 0", { Position = UDim2.fromScale(0.3, 0.27), Size = UDim2.fromScale(0.56, 0.42), ZIndex = 6 }, 3)
-local szanseRow = new("Frame", { Name = "Szanse", BackgroundTransparency = 1, Position = UDim2.fromScale(0.05, 0.737), Size = UDim2.fromScale(0.9, 0.052) }, mid)
+local pasekLbl = Rama.napis(stronaKuzni, "LUCK 0", { AnchorPoint = SRODEK, Position = Q(980, 650), Size = rozm(300, 32), ZIndex = 7 }, 28, 3)
+local koniczyna = new("ImageLabel", { BackgroundTransparency = 1, Image = KZ.Koniczyna[1], ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
+	Position = Q(768, 648), Size = rozm(86, 86), ZIndex = 8 }, stronaKuzni)
+local koniczynaSkala = new("UIScale", {}, koniczyna)
+-- szanse rzadkości
 local szanseLbl: { [string]: TextLabel } = {}
-for i, r in ipairs(Dane.Rzadkosci) do
-	local f = new("Frame", { BackgroundColor3 = r.kolor, BorderSizePixel = 0, Position = UDim2.fromScale((i - 1) * 0.25 + 0.005, 0), Size = UDim2.fromScale(0.24, 1), ZIndex = 2 }, szanseRow)
-	new("UICorner", { CornerRadius = UDim.new(0.3, 0) }, f)
-	new("UIStroke", { Color = L.INK, Thickness = 2 }, f)
-	szanseLbl[r.id] = label(f, "", { Position = UDim2.fromScale(0.06, 0.14), Size = UDim2.fromScale(0.88, 0.72), ZIndex = 3 }, 2)
+for i, rz in ipairs(Dane.Rzadkosci) do
+	local x = 945 + (i - (#Dane.Rzadkosci + 1) / 2) * 124
+	local p = L.pigulkaKolor(stronaKuzni, "", rz.kolor, { AnchorPoint = SRODEK, Position = Q(x, 716), Size = rozm(112, 38), ZIndex = 4 }, 22)
+	szanseLbl[rz.id] = p:FindFirstChild("Napis") :: TextLabel
 end
-local forgeBtn = new("ImageButton", { Name = "Forge", BackgroundTransparency = 1, Image = Icons.KuzniaForgeOff or "", ScaleType = Enum.ScaleType.Fit,
-	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.42, 0.955), Size = UDim2.fromScale(0.56, 0.122), ZIndex = 2 }, mid)
-local forgeLbl = label(forgeBtn, "FORGE", { Position = UDim2.fromScale(0.38, 0.3), Size = UDim2.fromScale(0.46, 0.38), ZIndex = 3 }, 3)
-L.pressable(forgeBtn)
-local pytajnik = new("ImageButton", { Name = "Pytajnik", BackgroundTransparency = 1, Image = Icons.KuzniaPytajnik or "", ScaleType = Enum.ScaleType.Fit,
-	AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.85, 0.948), Size = UDim2.fromScale(0.14, 0.112), ZIndex = 2 }, mid)
-L.pressable(pytajnik)
-local licznik = label(mid, "0/16", { Position = UDim2.fromScale(0.25, 0.795), Size = UDim2.fromScale(0.5, 0.034), TextColor3 = Color3.fromRGB(200, 200, 210), ZIndex = 2 }, 2)
+local licznik = Rama.tresc(stronaKuzni, "", { AnchorPoint = SRODEK, Position = Q(945, 766), Size = rozm(400, 30), TextColor3 = NIEB, ZIndex = 4 }, 24)
+local forgeBtn = L.zielonyGuzik(stronaKuzni, "FORGE", { Name = "Forge", AnchorPoint = SRODEK, Position = Q(905, 848), Size = rozm(330, 88), ZIndex = 4 }, 52)
+local forgeLbl = forgeBtn:FindFirstChild("Napis") :: TextLabel
+local pytajnik = new("ImageButton", { Name = "Pytajnik", BackgroundTransparency = 1, Image = KZ.GuzikNiebieski[1], ScaleType = Enum.ScaleType.Fit,
+	AutoButtonColor = false, AnchorPoint = SRODEK, Position = Q(1138, 848), Size = rozm(78, 78), ZIndex = 4 }, stronaKuzni)
+Rama.napis(pytajnik, "?", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.6, 0.6), ZIndex = 5 }, 46, 3)
+Rama.sprezyna(pytajnik)
 
------------------------------------------------------------- prawa strona: składniki
-label(right, "LOOT", { Position = UDim2.fromScale(0.2, 0.04), Size = UDim2.fromScale(0.6, 0.075), TextColor3 = L.GOLD, ZIndex = 2 }, 3)
-local lup = new("ScrollingFrame", { Name = "Lup", BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromScale(0.05, 0.14),
-	Size = UDim2.fromScale(0.9, 0.81), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
-	ScrollBarImageColor3 = Color3.fromRGB(255, 150, 60) }, right)
-local lupSiatka = new("UIGridLayout", { CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder }, lup)
-new("UIPadding", { PaddingLeft = UDim.new(0, 5), PaddingRight = UDim.new(0, 5), PaddingTop = UDim.new(0, 5), PaddingBottom = UDim.new(0, 5) }, lup)
-
-local function ulozSiatki()
-	local a = (katalog.AbsoluteWindowSize.X - 6 * 3 - 20) / 4
-	if a > 0 then
-		katalogSiatka.CellSize = UDim2.fromOffset(a, a)
-	end
-	local b = (lup.AbsoluteWindowSize.X - 6 * 2 - 20) / 3
-	if b > 0 then
-		lupSiatka.CellSize = UDim2.fromOffset(b, b)
-	end
-end
-katalog:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(ulozSiatki)
+------------------------------------------------------------ FORGE: prawy panel — LOOT
+Rama.napis(stronaKuzni, "LOOT", { AnchorPoint = SRODEK, Position = Q(1483, 272), Size = rozm(300, 46), ZIndex = 4 }, 40, 3.5)
+local lup = new("ScrollingFrame", { Name = "Lup", BackgroundTransparency = 1, BorderSizePixel = 0, Position = Q(1268, 306),
+	Size = rozm(440, 610), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
+	ScrollBarImageColor3 = NIEB, ZIndex = 4 }, stronaKuzni)
+new("UIGridLayout", { CellSize = rozm(112, 112), CellPadding = rozm(18, 24), SortOrder = Enum.SortOrder.LayoutOrder }, lup)
+new("UIPadding", { PaddingLeft = UDim.new(0, 23), PaddingTop = UDim.new(0, 10), PaddingBottom = UDim.new(0, 10) }, lup)
+-- ramka składnika według rangi potwora, z którego wypada
+local RAMKA_RANGI = { zwykly = "common", rzadki = "rare", straznik = "legendary" }
 
 ------------------------------------------------------------ rysowanie
+local function wsad(): { [string]: number }
+	local w = {}
+	for i = 1, Dane.SLOTY do
+		local g = gniazda[i]
+		if g then
+			w[g.id] = (w[g.id] or 0) + g.ile
+		end
+	end
+	return w
+end
+
+local function procent(p: number): string
+	return string.format(p >= 10 and "%.0f%%" or (p >= 1 and "%.1f%%" or "%.2f%%"), p)
+end
+
+local ostatnieSzczescie = 0
 local function rysujSrodek()
 	local w = wsad()
 	local szczescie, sztuk = Dane.szczescieWsadu(w)
@@ -228,66 +238,74 @@ local function rysujSrodek()
 		local g, ui = gniazda[i], gniazdaUI[i]
 		local s = g and Dane.SkladnikPoId[g.id]
 		ui.ik.Image = s and (Icons[s.ikona] or "") or ""
+		ui.kafel.Visible = g ~= nil
 		ui.n.Text = g and ("x" .. g.ile) or ""
 	end
-	TS:Create(pasekFill, L.QUICK, { Size = UDim2.fromScale(math.clamp(szczescie / Dane.SZCZESCIE_MAKS, 0, 1), 1) }):Play()
+	local frac = math.clamp(szczescie / Dane.SZCZESCIE_MAKS, 0, 1)
+	pasekFill.Visible = frac > 0
+	TS:Create(pasekFill, L.QUICK, { Size = rozm(math.max(TOR_H - 6, (TOR_W - 6) * frac), TOR_H - 6) }):Play()
 	pasekLbl.Text = "LUCK " .. szczescie .. " / " .. Dane.SZCZESCIE_MAKS
-	for _, r in ipairs(Dane.Rzadkosci) do
-		local p = szanse[r.id] * 100
-		szanseLbl[r.id].Text = string.format(p >= 10 and "%.0f%%" or (p >= 1 and "%.1f%%" or "%.2f%%"), p)
+	if szczescie > ostatnieSzczescie then
+		koniczynaSkala.Scale = 1.25
+		TS:Create(koniczynaSkala, L.POP, { Scale = 1 }):Play()
 	end
-	licznik.Text = string.format("%d/%d  (MIN %d)", sztuk, Dane.MAX, Dane.MIN)
-	forgeBtn.Image = (sztuk >= Dane.MIN and Icons.KuzniaForge or Icons.KuzniaForgeOff) or ""
-	forgeLbl.TextColor3 = sztuk >= Dane.MIN and Color3.new(1, 1, 1) or Color3.fromRGB(190, 190, 190)
-	local r = Dane.RodzajPoId[rodzaj]
-	sylwetka.Image = Icons[r.sylwetka] or ""
-	rodzajLbl.Text = "FORGING: RANDOM " .. r.nazwa
+	ostatnieSzczescie = szczescie
+	for _, rz in ipairs(Dane.Rzadkosci) do
+		szanseLbl[rz.id].Text = procent((szanse[rz.id] or 0) * 100)
+	end
+	licznik.Text = string.format("%d / %d  (min %d)", sztuk, Dane.MAX, Dane.MIN)
+	local gotowe = sztuk >= Dane.MIN
+	forgeBtn.ImageColor3 = if gotowe then Color3.new(1, 1, 1) else Color3.fromRGB(175, 185, 195)
+	forgeLbl.TextColor3 = if gotowe then Color3.new(1, 1, 1) else Color3.fromRGB(225, 228, 232)
+	local rd = Dane.RodzajPoId[rodzaj]
+	-- miecz-sylwetka z grafiki Candy dla broni; dla zbroi — sylwetka rodzaju, rozjaśniona do błękitu
+	if rodzaj == "Weapon" then
+		sylwetka.Image, sylwetka.ImageColor3, sylwetka.ImageTransparency = KZ.Sylwetka[1], Color3.new(1, 1, 1), 0
+	else
+		sylwetka.Image, sylwetka.ImageColor3, sylwetka.ImageTransparency = Icons[rd.sylwetka] or "", Color3.fromRGB(150, 190, 235), 0.25
+	end
+	rodzajLbl.Text = "FORGING: RANDOM " .. rd.nazwa
 end
 
 local function rysujListy()
 	stan = Dostawca.stan()
-	for _, c in ipairs(katalog:GetChildren()) do
-		if c:IsA("GuiObject") then
-			c:Destroy()
-		end
-	end
-	for _, c in ipairs(lup:GetChildren()) do
-		if c:IsA("GuiObject") then
-			c:Destroy()
-		end
-	end
+	wyczysc(katalog)
+	wyczysc(lup)
 	-- katalog rodzaju, krainami (Las → Bagno → Dżungla). Rzadkość losuje się dla egzemplarza (D-194), więc niezdobyty
-	-- przedmiot nie ma własnej rzadkości: kafel pokazuje jego kontur pod pytajnikiem w obwódce krainy; zdobyty —
-	-- ikonę na tle najlepszej wykutej rzadkości (w krainie ułożone od Common do Legendary, niezdobyte na końcu).
+	-- przedmiot nie ma własnej rzadkości: kafel pokazuje jego kontur pod pytajnikiem; zdobyty — ikonę w ramce najlepszej
+	-- wykutej rzadkości (w krainie od Common do Legendary, niezdobyte na końcu).
+	local ile, zdobyte = 0, 0
 	for i, p in ipairs(stan.katalog) do
 		if p.rodzaj == rodzaj then
-			local kr = Dane.KrainaPoId[p.kraina]
+			ile += 1
 			local st = p.odkryty and Dane.StopienRzadkosci[p.rzadkosc] or 9
 			local kolej = (Dane.NrKrainy[p.kraina] or 9) * 100000 + st * 1000 + i
 			if p.odkryty then
-				-- zdobyty: ikona w ozdobnej ramce najlepszej wykutej rzadkości
-				L.ramkaPrzedmiotu(katalog, p.rzadkosc, Dane.RzadkoscPoId[p.rzadkosc].kolor, p.ikona, { Name = p.id, LayoutOrder = kolej })
+				zdobyte += 1
+				L.ramkaPrzedmiotu(katalog, p.rzadkosc, Color3.new(), p.ikona, { Name = p.id, LayoutOrder = kolej, ZIndex = 5 })
 			else
-				local t = new("Frame", { Name = p.id, BorderSizePixel = 0, LayoutOrder = kolej, BackgroundColor3 = Color3.fromRGB(58, 54, 66) }, katalog)
-				new("UICorner", { CornerRadius = UDim.new(0.14, 0) }, t)
-				new("UIStroke", { Color = kr and kr.kolor or L.INK, Thickness = 3 }, t)
-				new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.08, 0.08),
-					Size = UDim2.fromScale(0.84, 0.84), ImageColor3 = Color3.fromRGB(8, 8, 14), ImageTransparency = 0.3, ZIndex = 2 }, t)
-				label(t, "?", { Position = UDim2.fromScale(0.25, 0.2), Size = UDim2.fromScale(0.5, 0.6), TextColor3 = Color3.fromRGB(225, 228, 240), ZIndex = 3 }, 3)
+				local t = new("ImageLabel", { Name = p.id, BackgroundTransparency = 1, Image = KZ.Kafel[1], ScaleType = Enum.ScaleType.Fit,
+					LayoutOrder = kolej, ZIndex = 5 }, katalog)
+				new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
+					Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.68, 0.68), ImageColor3 = Color3.fromHex("27436E"),
+					ImageTransparency = 0.35, ZIndex = 6 }, t)
+				Rama.napis(t, "?", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.55, 0.55), ZIndex = 7 }, 50, 4)
 			end
 		end
 	end
+	znalezione.Text = string.format("Found %d / %d", zdobyte, ile)
 	for i, s in ipairs(stan.skladniki) do
-		local b = new("TextButton", { Name = s.id, Text = "", AutoButtonColor = false, BackgroundColor3 = Color3.fromRGB(44, 38, 40), BorderSizePixel = 0,
-			LayoutOrder = i, BackgroundTransparency = s.ile > 0 and 0 or 0.5 }, lup)
-		new("UICorner", { CornerRadius = UDim.new(0.14, 0) }, b)
-		new("UIStroke", { Color = Dane.KolorRangi[s.ranga] or L.INK, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
-		new("ImageLabel", { BackgroundTransparency = 1, Image = Icons[s.ikona] or "", ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(0.14, 0.12),
-			Size = UDim2.fromScale(0.72, 0.72), ImageTransparency = s.ile > 0 and 0 or 0.6, ZIndex = 2 }, b)
-		label(b, "x" .. s.ile, { Position = UDim2.fromScale(0.45, 0.68), Size = UDim2.fromScale(0.52, 0.28), TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 3 }, 2.5)
-		label(b, "+" .. s.szczescie, { Position = UDim2.fromScale(0.05, 0.04), Size = UDim2.fromScale(0.5, 0.26), TextXAlignment = Enum.TextXAlignment.Left,
-			TextColor3 = Color3.fromRGB(140, 240, 110), ZIndex = 3 }, 2.5)
-		L.pressable(b)
+		local jest = s.ile > 0
+		local b = new("TextButton", { Name = s.id, Text = "", AutoButtonColor = false, BackgroundTransparency = 1, LayoutOrder = i, ZIndex = 5 }, lup)
+		local ramka = new("ImageLabel", { BackgroundTransparency = 1, Image = Kit.Ramka[RAMKA_RANGI[s.ranga] or "common"] or Kit.Ramka.common,
+			ScaleType = Enum.ScaleType.Fit, Size = UDim2.fromScale(1, 1), ImageTransparency = if jest then 0 else 0.45, ZIndex = 5 }, b)
+		new("ImageLabel", { BackgroundTransparency = 1, Image = Icons[s.ikona] or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
+			Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.66, 0.66), ImageTransparency = if jest then 0 else 0.55, ZIndex = 6 }, ramka)
+		Rama.napis(b, "+" .. s.szczescie, { Position = UDim2.fromScale(-0.08, -0.08), Size = UDim2.fromScale(0.5, 0.26), TextXAlignment = Enum.TextXAlignment.Left,
+			TextColor3 = ZIELONY_TXT, ZIndex = 8 }, 22, 2.5)
+		Rama.napis(b, "x" .. Liczby.skrot(s.ile), { AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(1.06, 1.04), Size = UDim2.fromScale(0.6, 0.26),
+			TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 8 }, 22, 2.5)
+		Rama.sprezyna(b)
 		b.Activated:Connect(function()
 			if zajete then
 				return
@@ -327,35 +345,21 @@ local function rysujListy()
 				gniazda[cel] = { id = s.id, ile = 1 }
 			end
 			L.sound("tick", 0.3, 1.1 + sztuk * 0.03)
+			local sc = gniazdaUI[cel].b:FindFirstChildOfClass("UIScale")
+			if sc then
+				sc.Scale = 1.2
+				TS:Create(sc, L.POP, { Scale = 1 }):Play()
+			end
 			rysujSrodek()
 		end)
 	end
-	for id, f in pairs(filtrBtn) do
-		f.b.Image = (id == rodzaj and Icons.KuzniaTabOn or Icons.KuzniaTabOff) or ""
-		f.t.TextColor3 = id == rodzaj and Color3.new(1, 1, 1) or Color3.fromRGB(200, 196, 196)
-	end
-	filtry.Visible = false -- 1.12 noc: rodzaj zbroi wybiera się z menu kołowego przy zakładce ARMOR
 	tabs.Armor.t.Text = zakladka == "Armor" and Dane.RodzajPoId[rodzaj].skrot or "ARMOR"
 	for id, t in pairs(tabs) do
-		t.b.Image = (id == zakladka and Icons.KuzniaTabOn or Icons.KuzniaTabOff) or ""
+		ustawZakladke(t.b, id == zakladka)
 	end
-	ulozSiatki()
 	rysujSrodek()
 end
 
-for i, r in ipairs(Dane.Rodzaje) do
-	if r.zakladka == "Armor" then
-		local f = new("ImageButton", { Name = "Tab" .. r.id, BackgroundTransparency = 1, Image = Icons.KuzniaTabOff or "", ScaleType = Enum.ScaleType.Stretch,
-			Size = UDim2.fromScale(0.19, 1), LayoutOrder = i }, filtry)
-		local ft = label(f, r.skrot, { Position = UDim2.fromScale(0.16, 0.32), Size = UDim2.fromScale(0.68, 0.36), ZIndex = 2 }, 2)
-		L.pressable(f)
-		filtrBtn[r.id] = { b = f, t = ft }
-		f.Activated:Connect(function()
-			rodzaj = r.id
-			rysujListy()
-		end)
-	end
-end
 for id, t in pairs(tabs) do
 	t.b.Activated:Connect(function()
 		if zajete then
@@ -367,12 +371,11 @@ for id, t in pairs(tabs) do
 			return
 		end
 		-- ARMOR: menu kołowe wokół zakładki — pole na każdy rodzaj zbroi z zamgloną sylwetką przedmiotu i pytajnikiem
-		-- (Paweł 1.12: „w menu kołowym wykuwania ikonki przedmiotów z pytajnikami”)
 		local pola = {}
-		for _, r in ipairs(Dane.Rodzaje) do
-			if r.zakladka == "Armor" then
-				table.insert(pola, { ikona = Icons[r.sylwetka], napis = r.skrot, onClick = function()
-					zakladka, rodzaj = "Armor", r.id
+		for _, rd in ipairs(Dane.Rodzaje) do
+			if rd.zakladka == "Armor" then
+				table.insert(pola, { ikona = Icons[rd.sylwetka], napis = rd.skrot, onClick = function()
+					zakladka, rodzaj = "Armor", rd.id
 					rysujListy()
 				end })
 			end
@@ -381,7 +384,6 @@ for id, t in pairs(tabs) do
 	end)
 end
 for i, ui in ipairs(gniazdaUI) do
-	L.pressable(ui.b)
 	ui.b.Activated:Connect(function()
 		local g = gniazda[i]
 		if g and not zajete then
@@ -389,6 +391,7 @@ for i, ui in ipairs(gniazdaUI) do
 			if g.ile <= 0 then
 				gniazda[i] = nil
 			end
+			L.sound("tick", 0.25, 0.9)
 			rysujSrodek()
 		end
 	end)
@@ -396,6 +399,9 @@ end
 
 ------------------------------------------------------------ „?”: prawdziwe szanse przy obecnym szczęściu
 pytajnik.Activated:Connect(function()
+	if not stan then
+		return
+	end
 	local szczescie = Dane.szczescieWsadu(wsad())
 	local szanse = Dane.szanse(szczescie)
 	local ile = 0
@@ -404,18 +410,19 @@ pytajnik.Activated:Connect(function()
 			ile += 1
 		end
 	end
-	local wiersze = { { tekst = "RARITY OF THE FORGED ITEM", kolor = L.GOLD } }
-	for _, r in ipairs(Dane.Rzadkosci) do
-		table.insert(wiersze, { tekst = r.nazwa, procent = szanse[r.id], kolor = r.kolor })
+	local wiersze: { any } = { { tekst = "Your luck now: " .. szczescie .. " / " .. Dane.SZCZESCIE_MAKS, opis = true },
+		{ tekst = "RARITY OF THE ITEM" } }
+	for _, rz in ipairs(Dane.Rzadkosci) do
+		table.insert(wiersze, { tekst = rz.nazwa, procent = szanse[rz.id], kolor = rz.kolor })
 	end
 	if ile > 0 then
-		table.insert(wiersze, { tekst = string.format("WHICH %s (%d IN THE POOL)", Dane.RodzajPoId[rodzaj].nazwa, ile), kolor = L.GOLD })
-		table.insert(wiersze, { tekst = "ONE CHOSEN ITEM", procent = 1 / ile })
-		table.insert(wiersze, { tekst = "CHOSEN ITEM AS EPIC OR BETTER", procent = (szanse.Epic + szanse.Legendary) / ile, kolor = Dane.RzadkoscPoId.Epic.kolor })
-		table.insert(wiersze, { tekst = "CHOSEN ITEM AS LEGENDARY", procent = szanse.Legendary / ile, kolor = Dane.RzadkoscPoId.Legendary.kolor })
+		table.insert(wiersze, { tekst = string.format("WHICH %s (%d)", Dane.RodzajPoId[rodzaj].nazwa, ile) })
+		table.insert(wiersze, { tekst = "One chosen item", procent = 1 / ile })
+		table.insert(wiersze, { tekst = "Chosen as Epic+", procent = ((szanse.Epic or 0) + (szanse.Legendary or 0)) / ile, kolor = Dane.RzadkoscPoId.Epic.kolor })
+		table.insert(wiersze, { tekst = "Chosen as Legendary", procent = (szanse.Legendary or 0) / ile, kolor = Dane.RzadkoscPoId.Legendary.kolor })
 	end
-	table.insert(wiersze, { tekst = "LOOT LUCK: MONSTER +1, RARE MONSTER +4, GUARDIAN +12", kolor = Color3.fromRGB(190, 190, 205) })
-	L.tabelaSzans(win, PLYTA, "REAL ODDS  ·  LUCK " .. szczescie, wiersze)
+	table.insert(wiersze, { tekst = "Loot luck: monster +1, rare monster +4, guardian +12", opis = true })
+	L.tabelaSzans(scena, nil, "REAL ODDS", wiersze)
 end)
 
 ------------------------------------------------------------ FORGE
@@ -434,54 +441,54 @@ forgeBtn.Activated:Connect(function()
 	zajete = true
 	gniazda = {}
 	rysujSrodek()
-	-- SCENKA: okno znika, w świecie gra animacja kowala (Karol — sygnał ScenkaLosowania), bęben kręci się z boku
+	-- SCENKA: okno znika, w świecie gra animacja kowala (sygnał ScenkaLosowania, KinoLosowania), bęben kręci się z boku
 	pokazOkno(false)
-	-- uderzenia młota z dźwiękiem gra scenka kowala (ScenkaKowala); sztaba mieni się kolorami rzadkości powyżej Common
 	local kolory = {}
-	for i, r in ipairs(Dane.Rzadkosci) do
+	for i, rz in ipairs(Dane.Rzadkosci) do
 		if i > 1 then
-			table.insert(kolory, r.kolor)
+			table.insert(kolory, rz.kolor)
 		end
 	end
 	L.scenka("start", "kuznia", { czas = L.CZAS_BEBNA, rodzaj = rodzaj, slot = w.przedmiot.slot, gui = gui, kolory = kolory })
 	local pula = {}
-	for _, r in ipairs(Dane.Rzadkosci) do
-		table.insert(pula, { id = r.id, tekst = r.nazwa, kolor = r.kolor, plyta = Icons["LosPlyta" .. r.id] })
+	for _, rz in ipairs(Dane.Rzadkosci) do
+		table.insert(pula, { id = rz.id, tekst = rz.nazwa, kolor = rz.kolor, ikona = KZ.Rzadkosc and KZ.Rzadkosc[string.lower(rz.id)] or nil })
 	end
 	local pola, wynik = L.polaBebna(pula, w.szanse, w.przedmiot.rzadkosc, 26)
-	L.beben(scena, BEBEN, pola, wynik, function()
-		local r = Dane.RzadkoscPoId[w.przedmiot.rzadkosc]
-		local stopien = Dane.StopienRzadkosci[r.id]
+	L.beben(scena, nil, pola, wynik, function()
+		local rz = Dane.RzadkoscPoId[w.przedmiot.rzadkosc]
+		local stopien = Dane.StopienRzadkosci[rz.id]
 		-- kamera kinowa: chmurka pęka, na kowadle pojawia się wykuty przedmiot (KinoLosowania)
 		L.scenka("wynik", "kuznia", { przedmiot = w.przedmiot.id, slot = w.przedmiot.slot, ikona = w.przedmiot.ikona,
-			kolor = r.kolor, mocna = stopien >= 3 })
-		L.rzadkieTrafienie(scena, r.kolor, r.nazwa .. "!", stopien, true)
+			kolor = rz.kolor, mocna = stopien >= 3 })
+		L.rzadkieTrafienie(scena, rz.kolor, rz.nazwa .. "!", stopien, true)
 		-- karta wyniku chwilę później, żeby było widać przedmiot wyłaniający się z chmurki na kowadle (Paweł 5.12)
 		task.delay(stopien >= 3 and 2.3 or 1.5, function()
-			-- statystyki jak w podpowiedzi broni: nazwa i liczba w kolorze statystyki, odstęp, ikonka (Paweł 1.12)
+			-- statystyki jak na karcie przedmiotu: skrót, liczba, ikonka (D-252)
 			local linie = {}
-			-- broń: najpierw obrażenia (jak wiersz „Damage” w podpowiedzi — kolor i mieczyk), potem statystyki
 			local od, doo = nil, nil
 			if Podpowiedz and w.przedmiot.staty and w.przedmiot.slot == "Weapon" then
-				-- egzemplarz z serwera: obrażenia z JEGO premii „bron”, nie z bazy katalogu
 				od, doo = Podpowiedz.obrazeniaBroni(w.przedmiot.staty.bron)
 			elseif Podpowiedz and Podpowiedz.obrazeniaPrzedmiotu then
 				od, doo = Podpowiedz.obrazeniaPrzedmiotu(w.przedmiot.id)
 			end
 			if od then
 				local wy = Podpowiedz.wygladStatystyki("bron")
-				table.insert(linie, { tekst = "Damage  " .. od .. "-" .. doo, kolor = wy and Color3.fromHex(wy.hex) or nil,
+				table.insert(linie, { tekst = "DMG  " .. Liczby.skrot(od) .. "-" .. Liczby.skrot(doo), kolor = wy and Color3.fromHex(wy.hex) or nil,
 					obraz = wy and wy.obraz, wycinek = wy and wy.wycinek, rozmiar = wy and wy.rozmiar })
 			end
+			local SKROT = { bron = "DMG", pancerz = "ARM", tarcza = "BLOCK", Strength = "STR", Constitution = "CON", Intelligence = "INT",
+				Dexterity = "DEX", Luck = "LUCK" }
 			for _, s in ipairs(w.przedmiot.statystyki) do
 				if od and s.id == "bron" then
-					continue -- premia do obrażeń jest już w wierszu „Damage”
+					continue -- premia do obrażeń jest już w wierszu DMG
 				end
 				local wy = Podpowiedz and Podpowiedz.wygladStatystyki(s.id or s.nazwa)
-				table.insert(linie, { tekst = s.nazwa .. "  " .. s.wartosc, kolor = wy and Color3.fromHex(wy.hex) or nil,
+				local v = if type(s.wartosc) == "number" then Liczby.skrot(s.wartosc) else tostring(s.wartosc)
+				table.insert(linie, { tekst = (SKROT[s.id] or string.upper(s.nazwa)) .. "  " .. v, kolor = wy and Color3.fromHex(wy.hex) or nil,
 					obraz = wy and wy.obraz, wycinek = wy and wy.wycinek, rozmiar = wy and wy.rozmiar })
 			end
-			L.karta(scena, PLYTA, { ikona = w.przedmiot.ikona, nazwa = string.upper(w.przedmiot.nazwa), podtytul = r.nazwa, kolor = r.kolor, rzadkosc = r.id,
+			L.karta(scena, nil, { ikona = w.przedmiot.ikona, nazwa = string.upper(w.przedmiot.nazwa), podtytul = rz.nazwa, kolor = rz.kolor, rzadkosc = rz.id,
 				linie = linie, nowy = w.nowy }, function()
 				-- OK na karcie: przedmiot ląduje w plecaku (zakładka ITEMS); pełny plecak — napis zamiast cichej straty
 				if Ekwipunek and not Ekwipunek.zKuzni(w.przedmiot) then
@@ -497,48 +504,9 @@ forgeBtn.Activated:Connect(function()
 	end, { scenka = true })
 end)
 
------------------------------------------------------------- otwieranie i zamykanie (tylko X)
-local function open()
-	gui.Enabled = true
-	winScale.Scale = 0.8
-	TS:Create(winScale, L.POP, { Scale = 1 }):Play()
-	rysujListy()
-end
-local function close()
-	if not zajete then
-		gui.Enabled = false
-	end
-end
-closeButton.Activated:Connect(close)
-task.spawn(function()
-	local e = RS:WaitForChild("HUDButtonPressed", 120)
-	if e and e:IsA("BindableEvent") then
-		e.Event:Connect(function(name)
-			if name == "Forge" then
-				if gui.Enabled then
-					close()
-				else
-					open()
-				end
-			end
-		end)
-	end
-end)
-if RunService:IsStudio() then
-	UIS.InputBegan:Connect(function(input, processed)
-		if not processed and input.KeyCode == Enum.KeyCode.K then
-			if gui.Enabled then
-				close()
-			else
-				open()
-			end
-		end
-	end)
-end
-
--- strona UPGRADE (OknoUlepszania): przejście płynnym przesunięciem stron, tytuł i strzałki się zamieniają
+------------------------------------------------------------ strona UPGRADE (OknoUlepszania) i przełączanie stron
 local Ulepszanie = require(script.Parent:WaitForChild("OknoUlepszania")).zbuduj({
-	strona = stronaUlepszania, scena = scena, L = L, Dane = Dane, Icons = Icons, plyta = PLYTA,
+	strona = stronaUlepszania, Q = Q, scena = scena, L = L, Dane = Dane,
 	dostawca = function()
 		return Dostawca
 	end,
@@ -567,26 +535,58 @@ local function przelacz(ulepszanie: boolean, natychmiast: boolean?)
 		L.sound("tick", 0.35, 0.8)
 	end
 	tytul.Text = if ulepszanie then "UPGRADE" else "FORGE"
-	doUlepszania.Visible = not ulepszanie
-	doKuzni.Visible = ulepszanie
+	ustawZakladke(tabForge, not ulepszanie)
+	ustawZakladke(tabUpgrade, ulepszanie)
 	if ulepszanie then
 		task.spawn(Ulepszanie.odswiez)
 	else
 		rysujListy()
 	end
 end
-doUlepszania.Activated:Connect(function()
+tabUpgrade.Activated:Connect(function()
 	przelacz(true)
 end)
-doKuzni.Activated:Connect(function()
+tabForge.Activated:Connect(function()
 	przelacz(false)
 end)
-gui:GetPropertyChangedSignal("Enabled"):Connect(function()
-	if gui.Enabled and naUlepszaniu then
+
+------------------------------------------------------------ otwieranie i zamykanie
+local function open()
+	if r.otwarte() then
+		return
+	end
+	pokazOkno(true)
+	r.otworz()
+	if naUlepszaniu then
 		task.spawn(Ulepszanie.odswiez)
+	else
+		rysujListy()
+	end
+end
+local function przelaczOkno()
+	if r.otwarte() then
+		r.zamknij()
+	else
+		open()
+	end
+end
+task.spawn(function()
+	local e = RS:WaitForChild("HUDButtonPressed", 120)
+	if e and e:IsA("BindableEvent") then
+		e.Event:Connect(function(name)
+			if name == "Forge" then
+				przelaczOkno()
+			end
+		end)
 	end
 end)
-
+if RunService:IsStudio() then
+	UIS.InputBegan:Connect(function(input, processed)
+		if not processed and input.KeyCode == Enum.KeyCode.K then
+			przelaczOkno()
+		end
+	end)
+end
 
 -- E przy kowalu (Workspace/KowalProba/Kuznia/E/Podpowiedz — podpowiedź włącza serwer Karola w Play) otwiera to okno.
 -- Tymczasowe okno Karola „KUŹNIA · PRÓBA” otwiera się na to samo E — zamykamy je jego haczykiem, bez zmian w jego plikach.
@@ -597,9 +597,7 @@ task.spawn(function()
 	local pp = e and e:WaitForChild("Podpowiedz", 30)
 	if pp and pp:IsA("ProximityPrompt") then
 		pp.Triggered:Connect(function()
-			if not gui.Enabled then
-				open()
-			end
+			open()
 			task.spawn(function()
 				for _ = 1, 3 do
 					task.wait(0.05)
@@ -643,8 +641,7 @@ task.spawn(function()
 			Ekwipunek.zmieniono()
 		end
 	end
-	if gui.Enabled then
+	if r.otwarte() and not naUlepszaniu then
 		rysujListy()
 	end
 end)
-

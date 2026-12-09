@@ -10,6 +10,10 @@ local Debris = game:GetService("Debris")
 local RS = game:GetService("ReplicatedStorage")
 
 local Icons = require(RS:WaitForChild("Shared"):WaitForChild("SkillTreeIcons"))
+-- wygląd Candy Sky (makiety 30–35): części z Shared.CandyKit.Kuznia, napisy i płytki z CandyRama
+local Kit = require(RS:WaitForChild("Shared"):WaitForChild("CandyKit")) :: any
+local CandyOkno = require(RS:WaitForChild("Shared"):WaitForChild("CandyOkno")) :: any
+local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
 
 local M = {}
 M.INK = Color3.fromRGB(20, 14, 18)
@@ -123,22 +127,24 @@ function M.scenka(etap: string, rodzaj: string, dane: any?)
 	(sygnalScenki :: BindableEvent):Fire(etap, rodzaj, dalej)
 end
 
------------------------------------------------------------- bęben
--- pola = { { tekst, kolor, ikona?, plyta? } }; wynik = indeks pola, na którym bęben staje (podaje go dostawca danych).
---   plyta = grafika kafla rzadkości (LosPlyta<Rzadkość>); bez niej pole jest kolorowym prostokątem.
--- ramka = { image, okno = { x0, y0, x1, y1 } w ułamkach grafiki, proporcje } albo nil (rama rysowana kodem)
--- opcje.rzedy = ile pól widać naraz (domyślnie 1 — mały bęben, który nie zasłania animacji w świecie);
+------------------------------------------------------------ bęben (Candy Sky, makieta 35)
+-- Rama z grafiki (Shared.CandyKit.Kuznia.Beben: jasnoniebieska obwódka, granatowe okno ze złotą ramką i trójkątami
+-- po bokach); w oknie przewija się taśma błyszczących pigułek w barwie rzadkości, z ikoną po lewej (ikona rzadkości
+-- w kuźni, ikona zaklęcia w enchanterze) i napisem. Wynikowa pigułka staje na środku, sąsiednie wystają z góry i z dołu.
+-- pola = { { tekst, kolor, ikona? } }; wynik = indeks pola, na którym bęben staje (podaje go dostawca danych).
+-- ramka: ignorowana (zgodność ze starym wywołaniem) — rama jest zawsze z CandyKit.
 -- opcje.scenka = true: bez przyciemnienia, bęben przy krawędzi ekranu (atrybuty BebenStrona, BebenWysokosc).
-function M.beben(warstwa: GuiObject, ramka: any, pola: { any }, wynik: number, onDone: () -> (), opcje: any?)
+local KROK, KAFEL = 0.74, 0.62 -- odstęp kolejnych pigułek i ich wysokość w ułamkach wysokości okna taśmy
+function M.beben(warstwa: GuiObject, _ramka: any, pola: { any }, wynik: number, onDone: () -> (), opcje: any?)
 	local scenka = opcje ~= nil and opcje.scenka == true
-	local R: number = opcje and opcje.rzedy or 1
+	local B = Kit.Kuznia.Beben
 	local dim = new("TextButton", { Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
 		BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 40 }, warstwa)
 	local holder = new("Frame", { BackgroundTransparency = 1, ZIndex = 41 }, dim)
 	if scenka then
 		local strona = sygnalScenki:GetAttribute("BebenStrona")
 		local wys = sygnalScenki:GetAttribute("BebenWysokosc")
-		local h = typeof(wys) == "number" and wys or (R == 1 and 0.16 or 0.56)
+		local h = typeof(wys) == "number" and wys or 0.17
 		if strona == "lewa" or strona == "prawa" then
 			local lewa = strona == "lewa"
 			holder.AnchorPoint, holder.Position = Vector2.new(lewa and 0 or 1, 0.5), UDim2.fromScale(lewa and 0.015 or 0.985, 0.5)
@@ -147,91 +153,54 @@ function M.beben(warstwa: GuiObject, ramka: any, pola: { any }, wynik: number, o
 		else -- domyślnie dół ekranu, nad paskiem umiejętności
 			holder.AnchorPoint, holder.Position = Vector2.new(0.5, 1), UDim2.fromScale(0.5, 0.86)
 		end
-		holder.Size = UDim2.fromScale(0.7, h)
+		holder.Size = UDim2.fromScale(0.8, h)
 	else
 		TS:Create(dim, TweenInfo.new(0.2), { BackgroundTransparency = 0.4 }):Play()
-		holder.AnchorPoint, holder.Position, holder.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.7, R == 1 and 0.3 or 0.8)
+		holder.AnchorPoint, holder.Position, holder.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.7, 0.3)
 	end
-	local prop = ramka and ramka.proporcje or (R == 1 and 2.5 or 0.78)
-	new("UIAspectRatioConstraint", { AspectRatio = prop }, holder)
+	new("UIAspectRatioConstraint", { AspectRatio = B[2] / B[3] }, holder)
 	local hsc = new("UIScale", { Scale = 0.6 }, holder)
 	TS:Create(hsc, POP, { Scale = 1 }):Play()
-	local ox0, oy0, ox1, oy1 = 0.06, 0.1, 0.94, 0.9
-	if ramka then
-		new("ImageLabel", { BackgroundTransparency = 1, Image = ramka.image, ScaleType = Enum.ScaleType.Stretch, Size = UDim2.fromScale(1, 1), ZIndex = 41 }, holder)
-		ox0, oy0, ox1, oy1 = table.unpack(ramka.okno)
-	else
-		local bg = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(34, 28, 30), BorderSizePixel = 0, ZIndex = 41 }, holder)
-		new("UICorner", { CornerRadius = UDim.new(0.12, 0) }, bg)
-		new("UIStroke", { Color = Color3.fromRGB(232, 178, 62), Thickness = 5 }, bg)
-	end
-	local clip = new("Frame", { ClipsDescendants = true, Position = UDim2.fromScale(ox0, oy0), Size = UDim2.fromScale(ox1 - ox0, oy1 - oy0),
-		BackgroundColor3 = Color3.fromRGB(12, 10, 16), BorderSizePixel = 0, ZIndex = 42 }, holder)
+	local o = Kit.Kuznia.BebenOkno
+	local clip = new("Frame", { ClipsDescendants = true, Position = UDim2.fromScale(o[1], o[2]), Size = UDim2.fromScale(o[3] - o[1], o[4] - o[2]),
+		BackgroundColor3 = Color3.fromRGB(34, 40, 88), BorderSizePixel = 0, ZIndex = 41 }, holder)
+	new("UICorner", { CornerRadius = UDim.new(0.3, 0) }, clip)
+	new("ImageLabel", { Name = "Rama", BackgroundTransparency = 1, Image = B[1], ScaleType = Enum.ScaleType.Stretch, Size = UDim2.fromScale(1, 1),
+		ZIndex = 44 }, holder)
 	local strip = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 42 }, clip)
+	local P = Kit.Okna.Indeks.Plakietka
 	local cells = {}
-	local plyty = {}
 	for i, p in ipairs(pola) do
-		local c
-		if p.plyta then
-			-- kafel rzadkości na całą szerokość okna, z trzech wycinków tej samej grafiki (824 × 329 px): lewy koniec
-			-- z klejnotem i prawy koniec trzymają proporcje, rozciąga się tylko środek. Środek zaczyna się dokładnie pod
-			-- końcem (pętla bębna liczy to z rzeczywistych wymiarów pola) — inaczej między nimi widać ciemną szczelinę.
-			c = new("Frame", { BackgroundTransparency = 1, ZIndex = 42 }, nil)
-			local srodekPlyty = new("ImageLabel", { BackgroundTransparency = 1, Image = p.plyta, ImageRectOffset = Vector2.new(150, 0),
-				ImageRectSize = Vector2.new(524, 329), ScaleType = Enum.ScaleType.Stretch, Position = UDim2.fromScale(0.1, 0), Size = UDim2.fromScale(0.8, 1),
-				ZIndex = 42 }, c)
-			local lewy = new("ImageLabel", { BackgroundTransparency = 1, Image = p.plyta, ImageRectOffset = Vector2.new(0, 0), ImageRectSize = Vector2.new(170, 329),
-				ScaleType = Enum.ScaleType.Stretch, Size = UDim2.fromScale(1, 1), ZIndex = 42 }, c)
-			new("UIAspectRatioConstraint", { AspectRatio = 170 / 329, DominantAxis = Enum.DominantAxis.Height, AspectType = Enum.AspectType.ScaleWithParentSize }, lewy)
-			local prawy = new("ImageLabel", { BackgroundTransparency = 1, Image = p.plyta, ImageRectOffset = Vector2.new(654, 0), ImageRectSize = Vector2.new(170, 329),
-				ScaleType = Enum.ScaleType.Stretch, AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromScale(1, 0), Size = UDim2.fromScale(1, 1), ZIndex = 42 }, c)
-			new("UIAspectRatioConstraint", { AspectRatio = 170 / 329, DominantAxis = Enum.DominantAxis.Height, AspectType = Enum.AspectType.ScaleWithParentSize }, prawy)
-			table.insert(plyty, { pole = c, srodek = srodekPlyty })
-		else
-			c = new("Frame", { BackgroundColor3 = p.kolor, BorderSizePixel = 0, ZIndex = 42 }, nil)
-			new("UICorner", { CornerRadius = UDim.new(0.16, 0) }, c)
-			new("UIStroke", { Color = M.INK, Thickness = 3 }, c)
-			new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(170, 170, 170)) }, c)
+		local c = Rama.plytka(strip, P, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5 + (i - 1) * KROK),
+			Size = UDim2.fromScale(0.94, KAFEL), ImageColor3 = p.kolor or Color3.new(1, 1, 1), ZIndex = 42 }, nil, nil)
+		local function dopasujRog()
+			local h = c.AbsoluteSize.Y
+			if h > 0 then
+				c.SliceScale = h / P[3]
+			end
 		end
-		c.AnchorPoint, c.Position, c.Size = Vector2.new(0.5, 0), UDim2.new(0.5, 0, (i - 1) / R, 3), UDim2.new(0.98, 0, 1 / R, -6)
-		c.Parent = strip
-		-- kafel z grafiki ma klejnot po lewej: ikona i napis stoją za nim
-		local x0 = p.plyta and 0.15 or 0.06
-		-- napis stoi na środku kafla: pole napisu ma równe marginesy z obu stron (z ikoną — szersze, żeby na nią nie wchodził)
-		local margines = p.plyta and 0.14 or 0.08
+		c:GetPropertyChangedSignal("AbsoluteSize"):Connect(dopasujRog)
+		dopasujRog()
 		if p.ikona then
-			new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona, ScaleType = Enum.ScaleType.Fit, Position = UDim2.fromScale(x0, 0.15),
-				Size = UDim2.fromScale(0.16, 0.7), ZIndex = 43 }, c)
-			margines = x0 + 0.17
+			new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0, 0.5),
+				Position = UDim2.fromScale(0.05, 0.5), Size = UDim2.fromScale(0.2, 1.05), ZIndex = 43 }, c)
 		end
-		label(c, p.tekst, { Position = UDim2.fromScale(margines, 0.28), Size = UDim2.fromScale(1 - 2 * margines, 0.44), ZIndex = 43 }, 3)
+		label(c, string.upper(p.tekst or ""), { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(if p.ikona then 0.6 else 0.5, 0.5),
+			Size = UDim2.fromScale(if p.ikona then 0.66 else 0.86, 0.62), ZIndex = 43 }, 3)
 		cells[i] = c
-	end
-	if R > 1 then -- jasna ramka środkowego rzędu
-		local mid = new("Frame", { Position = UDim2.fromScale(0, (R - 1) / 2 / R), Size = UDim2.fromScale(1, 1 / R), BackgroundTransparency = 1, ZIndex = 44 }, clip)
-		new("UIStroke", { Color = M.GOLD, Thickness = 4 }, mid)
 	end
 
 	local T = M.CZAS_BEBNA
-	local c0 = (R + 1) / 2 -- numer rzędu, w którym stoi wynik
-	local yStart, yEnd = (c0 - 1) / R, (c0 - wynik) / R
+	local yEnd = -(wynik - 1) * KROK
 	local t0 = os.clock()
 	local last = 1
 	local conn
 	conn = RunService.RenderStepped:Connect(function()
 		local u = math.clamp((os.clock() - t0) / T, 0, 1)
 		local e = 1 - (1 - u) ^ 4
-		for _, pl in ipairs(plyty) do
-			local rozmiar = pl.pole.AbsoluteSize
-			if rozmiar.X > 0 then
-				-- koniec kafla ma 170/329 wysokości pola; środek wchodzi pod oba końce o 12% ich szerokości
-				local koniec = math.min(0.45, rozmiar.Y * 170 / 329 / rozmiar.X) * 0.88
-				pl.srodek.Position, pl.srodek.Size = UDim2.fromScale(koniec, 0), UDim2.fromScale(1 - 2 * koniec, 1)
-			end
-		end
-		local y = yStart + (yEnd - yStart) * e
+		local y = yEnd * e
 		strip.Position = UDim2.fromScale(0, y)
-		local idx = math.clamp(math.floor(c0 - y * R + 0.5), 1, #pola)
+		local idx = math.clamp(math.floor(-y / KROK + 1.5), 1, #pola)
 		if idx ~= last then
 			last = idx
 			M.sound("tick", 0.3, 0.8 + 0.5 * u)
@@ -281,9 +250,11 @@ function M.polaBebna(pula: { any }, szanse: { [string]: number }, wynikId: strin
 	return pola, wynik
 end
 
+
 ------------------------------------------------------------ rzadkie trafienie
 -- stopien: 3 = Epic, 4 = Legendary, 5 = Unique (niższe: tylko krótki błysk)
 -- lekko = true (scenka): słabszy błysk, żeby nie zasłonić animacji w świecie
+-- Napis („EPIC SPELL!”, „LEGENDARY!”) stoi na obracających się promieniach w barwie rzadkości (makieta 35).
 function M.rzadkieTrafienie(warstwa: GuiObject, kolor: Color3, napis: string, stopien: number, lekko: boolean?)
 	local fl = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = kolor, BackgroundTransparency = (lekko and 0.72) or (stopien >= 3 and 0.25 or 0.7),
 		BorderSizePixel = 0, ZIndex = 60 }, warstwa)
@@ -316,8 +287,14 @@ function M.rzadkieTrafienie(warstwa: GuiObject, kolor: Color3, napis: string, st
 		end)
 		t:Play()
 	end
-	local big = label(warstwa, napis, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.16), Size = UDim2.fromScale(0.6, 0.14),
-		TextColor3 = kolor, ZIndex = 62 }, 5)
+	local promienie = new("ImageLabel", { BackgroundTransparency = 1, Image = Kit.Kuznia.Promienie[1], ImageColor3 = kolor, ImageTransparency = 0.25,
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.17), Size = UDim2.fromScale(0.34, 0.34),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY, ZIndex = 61 }, warstwa)
+	local psc = new("UIScale", { Scale = 0.2 }, promienie)
+	TS:Create(psc, POP, { Scale = 1 }):Play()
+	TS:Create(promienie, TweenInfo.new(6, Enum.EasingStyle.Linear), { Rotation = 120 }):Play()
+	local big = label(warstwa, napis, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.17), Size = UDim2.fromScale(0.6, 0.13),
+		TextColor3 = kolor:Lerp(Color3.new(1, 1, 1), 0.25), ZIndex = 62 }, 5)
 	local bsc = new("UIScale", { Scale = 0.2 }, big)
 	TS:Create(bsc, POP, { Scale = 1 }):Play()
 	if stopien >= 4 then
@@ -326,118 +303,171 @@ function M.rzadkieTrafienie(warstwa: GuiObject, kolor: Color3, napis: string, st
 	task.delay(1.9, function()
 		local st = big:FindFirstChildOfClass("UIStroke")
 		TS:Create(big, TweenInfo.new(0.4), { TextTransparency = 1 }):Play()
+		TS:Create(promienie, TweenInfo.new(0.4), { ImageTransparency = 1 }):Play()
 		if st then
 			TS:Create(st, TweenInfo.new(0.4), { Transparency = 1 }):Play()
 		end
 		Debris:AddItem(big, 0.5)
+		Debris:AddItem(promienie, 0.5)
 	end)
 end
 
 ------------------------------------------------------------ ramka przedmiotu w kolorze rzadkości
--- Ozdobna ramka z grafiki (LosRamka<Rzadkość>) z ikoną przedmiotu w środku; bez grafiki — kolorowy kafel.
--- Wnętrze ramki w ułamkach grafiki: tools/kuznia_assets.py → layout.json (LosRamka).
-M.RAMKA_WNETRZE = { 0.1602, 0.2051, 0.8398, 0.8555 }
-function M.ramkaPrzedmiotu(parent: Instance?, rzadkosc: string?, kolor: Color3, ikona: string?, props: { [string]: any }): GuiObject
-	local img = rzadkosc and Icons["LosRamka" .. rzadkosc]
-	local f
-	local wn = { 0.08, 0.08, 0.92, 0.92 }
-	if img then
-		f = new("ImageLabel", { BackgroundTransparency = 1, Image = img, ScaleType = Enum.ScaleType.Fit }, nil)
-		wn = M.RAMKA_WNETRZE
-	else
-		f = new("Frame", { BackgroundColor3 = kolor, BorderSizePixel = 0 }, nil)
-		new("UICorner", { CornerRadius = UDim.new(0.14, 0) }, f)
-		new("UIStroke", { Color = M.INK, Thickness = 3 }, f)
-		new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(120, 120, 130)) }, f)
-	end
+-- Ramka kafelka z CandyKit (ta sama co w Indexie i plecaku) z ikoną przedmiotu w środku.
+M.RAMKA_WNETRZE = { 0.16, 0.16, 0.84, 0.84 }
+function M.ramkaPrzedmiotu(parent: Instance?, rzadkosc: string?, _kolor: Color3, ikona: string?, props: { [string]: any }): GuiObject
+	local f = new("ImageLabel", { BackgroundTransparency = 1, Image = Kit.Ramka[string.lower(rzadkosc or "common")] or Kit.Ramka.common,
+		ScaleType = Enum.ScaleType.Fit }, nil)
 	for k, v in pairs(props) do
 		(f :: any)[k] = v
 	end
 	f.Parent = parent
+	local wn = M.RAMKA_WNETRZE
 	new("ImageLabel", { Name = "Ikona", BackgroundTransparency = 1, Image = ikona or "", ScaleType = Enum.ScaleType.Fit,
-		Position = UDim2.fromScale(wn[1] + 0.02, wn[2] + 0.02), Size = UDim2.fromScale(wn[3] - wn[1] - 0.04, wn[4] - wn[2] - 0.04),
-		ZIndex = (props.ZIndex or 1) + 1 }, f)
+		Position = UDim2.fromScale(wn[1], wn[2]), Size = UDim2.fromScale(wn[3] - wn[1], wn[4] - wn[2]), ZIndex = (props.ZIndex or 1) + 1 }, f)
 	return f
 end
 
------------------------------------------------------------- karta wyniku
--- Wiersz statystyki: napis w kolorze statystyki, odstęp i ikonka ZA napisem; cała grupa wyśrodkowana. Pozycje liczone
--- z TextBounds jako ułamek szerokości wiersza — UIScale karty skaluje oba tak samo, więc animacja niczego nie psuje.
-local function wierszKarty(parent: GuiObject, l: any, y: number, h: number, z: number)
-	if type(l) == "string" then
-		local t = label(parent, l, { Position = UDim2.fromScale(0.13, y), Size = UDim2.fromScale(0.74, h), TextWrapped = true,
-			TextColor3 = Color3.fromRGB(190, 240, 255), ZIndex = z }, 2)
-		new("UITextSizeConstraint", { MaxTextSize = 30 }, t)
-		return
-	end
-	local row = new("Frame", { BackgroundTransparency = 1, Position = UDim2.fromScale(0.13, y), Size = UDim2.fromScale(0.74, h), ZIndex = z }, parent)
-	local SZER_NAPISU = l.obraz and 0.86 or 1
-	local t = label(row, l.tekst, { Size = UDim2.fromScale(SZER_NAPISU, 1), TextColor3 = l.kolor or Color3.fromRGB(190, 240, 255), ZIndex = z }, 2)
-	if not l.obraz then
-		return
-	end
-	local ik = new("ImageLabel", { BackgroundTransparency = 1, Image = l.obraz, ImageRectOffset = l.wycinek or Vector2.zero,
-		ImageRectSize = l.rozmiar or Vector2.zero, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0, 0.5),
-		Size = UDim2.fromScale(1.25, 1.25), SizeConstraint = Enum.SizeConstraint.RelativeYY, ZIndex = z + 1 }, row)
-	local ODSTEP = 0.03
-	local function ustaw()
-		local W = row.AbsoluteSize.X
-		if W <= 0 then
-			return
-		end
-		local tw = t.TextBounds.X / W
-		local iw = ik.AbsoluteSize.X / W
-		local start = 0.5 - (tw + ODSTEP + iw) / 2
-		t.Position = UDim2.fromScale(start - SZER_NAPISU / 2 + tw / 2, 0)
-		ik.Position = UDim2.fromScale(start + tw + ODSTEP, 0.5)
-	end
-	t:GetPropertyChangedSignal("TextBounds"):Connect(ustaw)
-	row:GetPropertyChangedSignal("AbsoluteSize"):Connect(ustaw)
-	ustaw()
-end
-
--- dane = { ikona, nazwa, podtytul, kolor, rzadkosc, nowy?, linie = { string | { tekst, kolor?, obraz?, wycinek?, rozmiar? } } }
--- Układ w ułamkach karty, wszystko wewnątrz ramy płyty (Paweł 1.12: „żeby wszystko mieściło się w ramkach”):
--- ramka przedmiotu 0,04–0,45 · nazwa 0,46–0,53 · rzadkość 0,54–0,59 · statystyki 0,61–0,82 · OK 0,84–0,925.
-function M.karta(warstwa: GuiObject, plytaImg: any, dane: any, onClose: (() -> ())?)
+------------------------------------------------------------ okienko Candy (karta wyniku, szanse, księga zaklęć)
+-- Przyciemnione tło i jasnoniebieska płyta okienka (CandyKit.Kuznia.Okienko) w ekranie projektu 1920 × 1080
+-- (UIScale jak okna). Zwraca dim, płytę i funkcję P(x, y) w pikselach płyty.
+function M.okienko(warstwa: GuiObject, szer: number, wys: number, opcje: any?): (TextButton, Frame)
 	local dim = new("TextButton", { Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
 		BackgroundTransparency = 0.45, BorderSizePixel = 0, ZIndex = 50 }, warstwa)
-	local card = M.plyta(dim, plytaImg, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.36, 0.74), ZIndex = 51 })
-	new("UIAspectRatioConstraint", { AspectRatio = 0.82 }, card)
-	local sc = new("UIScale", { Scale = 0.5 }, card)
-	TS:Create(sc, POP, { Scale = 1 }):Play()
-	-- przedmiot „wypada” w ozdobnej ramce swojej rzadkości: ramka wjeżdża z obrotem i rośnie
-	local tile = M.ramkaPrzedmiotu(card, dane.rzadkosc, dane.kolor, dane.ikona, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.04),
-		Size = UDim2.fromScale(0.52, 0.41), ZIndex = 52 })
-	new("UIAspectRatioConstraint", { AspectRatio = 1 }, tile)
+	dim:SetAttribute("BezDzwieku", true)
+	local plyta = Rama.plytka(dim, Kit.Kuznia.Okienko, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(szer, wys), ZIndex = 51, Active = not (opcje and opcje.przezroczysta) }, 90, 1)
+	-- okienko żyje krótko: skala ekranu liczona raz (bez stałego podpięcia pod zmianę ekranu), z animacją pojawienia
+	local cel = CandyOkno.skala()
+	local pop = new("UIScale", { Scale = cel * 0.6 }, plyta)
+	TS:Create(pop, POP, { Scale = cel }):Play()
+	if opcje and opcje.tytul then
+		local zolta = Kit.Drzewko.ZakladkaZolta
+		local naglowek = new("ImageLabel", { BackgroundTransparency = 1, Image = zolta, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, 0, 0, 2), Size = UDim2.fromOffset(math.min(szer * 0.62, 420), 84), ZIndex = 53 }, plyta)
+		Rama.napis(naglowek, opcje.tytul, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.78, 0.56),
+			ZIndex = 54 }, 44, 3.5)
+	end
+	return dim, plyta
+end
+
+-- biała karta z cienką obwódką (wnętrze okienek) i niebieska pigułka nagłówka nad nią
+function M.bialaKarta(parent: Instance, props: { [string]: any }): any
+	return Rama.plytka(parent, Kit.Kuznia.Karta, props, 60, 0.5)
+end
+function M.pigulkaNaglowka(parent: Instance, tekst: string, props: { [string]: any }, px: number?): any
+	local P = Kit.Kuznia.Pigulka
+	local p = Rama.plytka(parent, P, props, nil, nil)
+	local function rog()
+		if p.AbsoluteSize.Y > 0 then
+			p.SliceScale = p.AbsoluteSize.Y / P[3]
+		end
+	end
+	p:GetPropertyChangedSignal("AbsoluteSize"):Connect(rog)
+	rog()
+	Rama.napis(p, tekst, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.48), Size = UDim2.fromScale(0.86, 0.6),
+		ZIndex = (props.ZIndex or 1) + 1 }, px or 26, 2.5)
+	return p
+end
+-- pigułka barwiona kolorem (rzadkość, plakietki szans)
+function M.pigulkaKolor(parent: Instance, tekst: string, kolor: Color3, props: { [string]: any }, px: number?): any
+	local P = Kit.Okna.Indeks.Plakietka
+	local p = Rama.plytka(parent, P, props, nil, nil)
+	p.ImageColor3 = kolor
+	local function rog()
+		if p.AbsoluteSize.Y > 0 then
+			p.SliceScale = p.AbsoluteSize.Y / P[3]
+		end
+	end
+	p:GetPropertyChangedSignal("AbsoluteSize"):Connect(rog)
+	rog()
+	Rama.napis(p, tekst, { Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.48), Size = UDim2.fromScale(0.86, 0.62),
+		ZIndex = (props.ZIndex or 1) + 1 }, px or 22, 2)
+	return p
+end
+-- zielony przycisk (pigułka sklepu) z napisem
+function M.zielonyGuzik(parent: Instance, tekst: string, props: { [string]: any }, px: number?): any
+	local K = Kit.Okna.Sklep.Kup
+	local b = Rama.plytka(parent, K, props, nil, nil, "ImageButton")
+	local function rog()
+		if b.AbsoluteSize.Y > 0 then
+			b.SliceScale = b.AbsoluteSize.Y / K[3]
+		end
+	end
+	b:GetPropertyChangedSignal("AbsoluteSize"):Connect(rog)
+	rog()
+	Rama.napis(b, tekst, { Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.fromScale(0.8, 0.6),
+		ZIndex = (props.ZIndex or 1) + 1 }, px or 44, 4)
+	Rama.sprezyna(b)
+	return b
+end
+
+------------------------------------------------------------ karta wyniku (makieta 33)
+-- dane = { ikona, nazwa, podtytul, kolor, rzadkosc, nowy?, linie = { string | { tekst, kolor?, obraz?, wycinek?, rozmiar? } } }
+-- Płyta okienka, promienie w barwie rzadkości za ramką przedmiotu, ramka rzadkości z ikoną, naklejka NEW!, nazwa,
+-- pigułka rzadkości, biała karta z opisem albo statystykami i zielony OK.
+local function wierszKarty(parent: GuiObject, l: any, y: number, h: number, z: number)
+	if type(l) == "string" then
+		Rama.tresc(parent, l, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0, y + h / 2), Size = UDim2.new(0.9, 0, 0, h),
+			TextWrapped = true, ZIndex = z }, 30)
+		return
+	end
+	local row = new("Frame", { BackgroundTransparency = 1, Position = UDim2.new(0.06, 0, 0, y), Size = UDim2.new(0.88, 0, 0, h), ZIndex = z }, parent)
+	if l.obraz then
+		new("ImageLabel", { BackgroundTransparency = 1, Image = l.obraz, ImageRectOffset = l.wycinek or Vector2.zero, ImageRectSize = l.rozmiar or Vector2.zero,
+			ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0, 0.5), Size = UDim2.fromScale(1, 1),
+			SizeConstraint = Enum.SizeConstraint.RelativeYY, ZIndex = z + 1 }, row)
+	end
+	-- „Strength  3” -> nazwa po lewej, liczba po prawej (jak na makiecie)
+	local nazwa, liczba = string.match(l.tekst or "", "^(.-)%s%s+(%S+)$")
+	Rama.napis(row, nazwa or l.tekst or "", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(if l.obraz then 0.13 else 0, 0.5),
+		Size = UDim2.fromScale(0.62, 0.8), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = l.kolor or Rama.GRANAT, ZIndex = z + 1 }, 34, 3)
+	if liczba then
+		Rama.napis(row, liczba, { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(1, 0.5), Size = UDim2.fromScale(0.34, 0.8),
+			TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = Color3.fromRGB(98, 208, 110), ZIndex = z + 1 }, 34, 3)
+	end
+end
+
+function M.karta(warstwa: GuiObject, _plytaImg: any, dane: any, onClose: (() -> ())?)
+	local W, H = 600, 820
+	local dim, card = M.okienko(warstwa, W, H)
+	local kolor: Color3 = dane.kolor or Color3.new(1, 1, 1)
+	local promienie = new("ImageLabel", { BackgroundTransparency = 1, Image = Kit.Kuznia.Promienie[1], ImageColor3 = kolor:Lerp(Color3.new(1, 1, 1), 0.3),
+		ImageTransparency = 0.35, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, 200), Size = UDim2.fromOffset(560, 560), ZIndex = 51 }, card)
+	TS:Create(promienie, TweenInfo.new(14, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1), { Rotation = 360 }):Play()
+	-- przedmiot „wypada” w ramce swojej rzadkości: ramka wjeżdża z obrotem i rośnie
+	local tile = M.ramkaPrzedmiotu(card, dane.rzadkosc, kolor, dane.ikona, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, 205),
+		Size = UDim2.fromOffset(300, 300), ZIndex = 52 })
 	local tsc = new("UIScale", { Scale = 0.3 }, tile)
 	tile.Rotation = -25
 	TS:Create(tsc, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 	TS:Create(tile, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Rotation = 0 }):Play()
-	if dane.nowy then -- nowy przedmiot w katalogu: czerwona plakietka na rogu ramki zamiast linijki nad przyciskiem
-		local znak = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.75, 0.075), Size = UDim2.fromScale(0.2, 0.055),
-			BackgroundColor3 = Color3.fromRGB(232, 62, 62), BorderSizePixel = 0, Rotation = 12, ZIndex = 55 }, card)
-		new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, znak)
-		new("UIStroke", { Color = M.INK, Thickness = 2.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, znak)
-		label(znak, "NEW!", { Position = UDim2.fromScale(0.12, 0.14), Size = UDim2.fromScale(0.76, 0.72), ZIndex = 56 }, 2)
+	if dane.nowy then
+		local N = Kit.Kuznia.Naklejka
+		local znak = new("ImageLabel", { BackgroundTransparency = 1, Image = N[1], ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromOffset(W / 2 + 150, 70), Size = UDim2.fromOffset(170, 112), Rotation = 4, ZIndex = 55 }, card)
+		Rama.napis(znak, "NEW!", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.72, 0.5),
+			Rotation = 8, ZIndex = 56 }, 40, 3)
 		local zs = new("UIScale", { Scale = 0 }, znak)
 		TS:Create(zs, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, 0.45), { Scale = 1 }):Play()
 	end
-	label(card, dane.nazwa, { Position = UDim2.fromScale(0.13, 0.46), Size = UDim2.fromScale(0.74, 0.07), ZIndex = 52 }, 3)
-	label(card, dane.podtytul, { Position = UDim2.fromScale(0.22, 0.54), Size = UDim2.fromScale(0.56, 0.05), TextColor3 = dane.kolor, ZIndex = 52 }, 3)
+	Rama.napis(card, dane.nazwa or "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, 405), Size = UDim2.fromOffset(W - 80, 64),
+		TextColor3 = kolor:Lerp(Color3.new(1, 1, 1), 0.2), ZIndex = 52 }, 58, 4.5)
+	M.pigulkaKolor(card, string.upper(dane.podtytul or ""), kolor, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, 466),
+		Size = UDim2.fromOffset(340, 42), ZIndex = 52 }, 24)
+	local pole = M.bialaKarta(card, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(W / 2, 500), Size = UDim2.fromOffset(W - 80, 188), ZIndex = 52 })
 	local n = #dane.linie
-	local OBSZAR = 0.21
-	local h = if n == 1 and type(dane.linie[1]) == "string" then 0.1 else math.min(0.042, OBSZAR / math.max(n, 1))
-	local gora = 0.61 + (n == 1 and 0 or (OBSZAR - n * h) / 4) -- przy kilku wierszach lekko w dół, ale zawsze nad OK
-	for i, l in ipairs(dane.linie) do
-		wierszKarty(card, l, gora + (i - 1) * h + h * 0.07, h * 0.86, 52)
+	if n == 1 and type(dane.linie[1]) == "string" then
+		wierszKarty(pole, dane.linie[1], 30, 128, 53)
+	else
+		local h = math.min(50, 160 / math.max(n, 1))
+		local gora = (188 - n * h) / 2
+		for i, l in ipairs(dane.linie) do
+			wierszKarty(pole, l, gora + (i - 1) * h + h * 0.06, h * 0.88, 53)
+		end
 	end
-	local ok = new("TextButton", { Name = "Ok", Text = "", AutoButtonColor = false, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 0.925),
-		Size = UDim2.fromScale(0.38, 0.085), BackgroundColor3 = Color3.fromRGB(72, 196, 92), BorderSizePixel = 0, ZIndex = 52 }, card)
-	new("UICorner", { CornerRadius = UDim.new(0.3, 0) }, ok)
-	new("UIStroke", { Color = M.INK, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, ok)
-	label(ok, "OK", { Position = UDim2.fromScale(0.2, 0.15), Size = UDim2.fromScale(0.6, 0.7), ZIndex = 53 }, 3)
-	M.pressable(ok)
+	local ok = M.zielonyGuzik(card, "OK", { Name = "Ok", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, 750), Size = UDim2.fromOffset(250, 82),
+		ZIndex = 53 }, 48)
 	local function zamknij()
 		dim:Destroy()
 		if onClose then
@@ -447,36 +477,48 @@ function M.karta(warstwa: GuiObject, plytaImg: any, dane: any, onClose: (() -> (
 	ok.Activated:Connect(zamknij)
 end
 
------------------------------------------------------------- tabela szans („?”)
--- wiersze = { { tekst, procent (ułamek) albo nil dla nagłówka / opisu, kolor } }
-function M.tabelaSzans(warstwa: GuiObject, plytaImg: any, tytul: string, wiersze: { any })
-	local dim = new("TextButton", { Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
-		BackgroundTransparency = 0.45, BorderSizePixel = 0, ZIndex = 50 }, warstwa)
-	local card = M.plyta(dim, plytaImg, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.42, 0.8), ZIndex = 51 })
-	card.Active = false -- kliknięcie w dowolne miejsce (także w tabelę) zamyka
-	local sc = new("UIScale", { Scale = 0.6 }, card)
-	TS:Create(sc, POP, { Scale = 1 }):Play()
-	label(card, tytul, { Position = UDim2.fromScale(0.08, 0.05), Size = UDim2.fromScale(0.84, 0.08), TextColor3 = M.GOLD, ZIndex = 52 }, 3)
-	local list = new("ScrollingFrame", { Position = UDim2.fromScale(0.08, 0.15), Size = UDim2.fromScale(0.84, 0.72), BackgroundTransparency = 1, BorderSizePixel = 0,
-		CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6, ZIndex = 52 }, card)
-	new("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, list)
+------------------------------------------------------------ tabela szans („?”, makieta 30)
+-- wiersze = { { tekst, procent (ułamek) albo nil dla nagłówka / opisu, kolor, ikona?, chip? = { tekst, kolor } } }
+function M.tabelaSzans(warstwa: GuiObject, _plytaImg: any, tytul: string, wiersze: { any })
+	local W, H = 760, 900
+	local dim, card = M.okienko(warstwa, W, H, { tytul = tytul, przezroczysta = true })
+	local pole = M.bialaKarta(card, { Position = UDim2.fromOffset(40, 70), Size = UDim2.fromOffset(W - 80, H - 150), ZIndex = 52 })
+	local list = new("ScrollingFrame", { Position = UDim2.fromOffset(22, 18), Size = UDim2.new(1, -44, 1, -36), BackgroundTransparency = 1, BorderSizePixel = 0,
+		CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6, ScrollBarImageColor3 = Rama.NIEB_TXT, ZIndex = 53 }, pole)
+	new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, list)
 	for i, w in ipairs(wiersze) do
-		local row = new("Frame", { Size = UDim2.new(1, -8, 0, 0), BackgroundTransparency = w.procent and 0.55 or 1, BackgroundColor3 = Color3.new(0, 0, 0),
-			BorderSizePixel = 0, LayoutOrder = i, ZIndex = 52 }, list)
-		new("UIAspectRatioConstraint", { AspectRatio = 11, AspectType = Enum.AspectType.ScaleWithParentSize, DominantAxis = Enum.DominantAxis.Width }, row)
-		new("UICorner", { CornerRadius = UDim.new(0.3, 0) }, row)
-		label(row, w.tekst, { Position = UDim2.fromScale(0.03, 0.14), Size = UDim2.fromScale(w.procent and 0.62 or 0.94, 0.72),
-			TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = w.kolor or Color3.new(1, 1, 1), ZIndex = 53 }, 2)
-		if w.procent then
-			local p = w.procent * 100
-			label(row, string.format(p >= 10 and "%.1f%%" or (p >= 0.1 and "%.2f%%" or "%.3f%%"), p), { Position = UDim2.fromScale(0.66, 0.14),
-				Size = UDim2.fromScale(0.31, 0.72), TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = w.kolor or Color3.new(1, 1, 1), ZIndex = 53 }, 2)
+		if not w.procent then
+			-- nagłówek grupy: niebieska pigułka; opis: zwykły tekst
+			if w.opis then
+				Rama.tresc(list, w.tekst, { LayoutOrder = i, Size = UDim2.new(1, -10, 0, 52), TextWrapped = true, ZIndex = 54 }, 24)
+			else
+				M.pigulkaNaglowka(list, w.tekst, { LayoutOrder = i, Size = UDim2.fromOffset(math.min(560, 120 + #w.tekst * 16), 46), ZIndex = 54 }, 24)
+			end
+			continue
 		end
+		local row = new("Frame", { Size = UDim2.new(1, -10, 0, 50), BackgroundTransparency = 1, LayoutOrder = i, ZIndex = 54 }, list)
+		local x = 0
+		if w.ikona then
+			M.ramkaPrzedmiotu(row, w.rzadkosc, Color3.new(), w.ikona, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0, 0.5),
+				Size = UDim2.fromOffset(48, 48), ZIndex = 54 })
+			x = 60
+		end
+		Rama.napis(row, w.tekst, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, x, 0.5, 0), Size = UDim2.new(0.62, -x, 0.74, 0),
+			TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = w.kolor or Rama.GRANAT, ZIndex = 55 }, 32, 3)
+		if w.chip then
+			M.pigulkaKolor(row, w.chip.tekst, w.chip.kolor, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.68, 0.5),
+				Size = UDim2.fromOffset(140, 34), ZIndex = 54 }, 18)
+		end
+		local p = w.procent * 100
+		Rama.napis(row, string.format(p >= 10 and "%.1f%%" or (p >= 0.1 and "%.2f%%" or "%.3f%%"), p), { AnchorPoint = Vector2.new(1, 0.5),
+			Position = UDim2.fromScale(1, 0.5), Size = UDim2.fromScale(0.2, 0.74), TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 55 }, 32, 3)
 	end
-	label(card, "TAP ANYWHERE TO CLOSE", { Position = UDim2.fromScale(0.2, 0.9), Size = UDim2.fromScale(0.6, 0.045), TextColor3 = Color3.fromRGB(170, 170, 190), ZIndex = 52 }, 2)
+	Rama.tresc(card, "TAP ANYWHERE TO CLOSE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, H - 40), Size = UDim2.fromOffset(400, 30),
+		TextColor3 = Rama.NIEB_TXT, ZIndex = 52 }, 24)
 	dim.Activated:Connect(function()
 		dim:Destroy()
 	end)
+	return dim, card
 end
 
 return M

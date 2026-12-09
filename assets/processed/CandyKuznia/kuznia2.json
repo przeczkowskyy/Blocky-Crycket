@@ -1,0 +1,90 @@
+{
+ "KuzZlotyPierscien": [
+  256,
+  255
+ ],
+ "KuzPierscien": [
+  1024,
+  1024
+ ],
+ "KuzPasekZloty": [
+  458,
+  60
+ ],
+ "KuzPasekPusty": [
+  443,
+  60
+ ],
+ "EncFiolet": [
+  512,
+  353
+ ],
+ "KuzZaznaczenie": [
+  256,
+  268
+ ],
+ "KuzInfo": [
+  427,
+  120
+ ],
+ "OcenaF": [
+  163,
+  160
+ ],
+ "OcenaD": [
+  163,
+  160
+ ],
+ "OcenaC": [
+  163,
+  160
+ ],
+ "OcenaB": [
+  162,
+  160
+ ],
+ "OcenaA": [
+  163,
+  160
+ ],
+ "OcenaS": [
+  162,
+  160
+ ],
+ "OcenaSS": [
+  175,
+  160
+ ],
+ "OcenaSSS": [
+  233,
+  160
+ ],
+ "EncPasek": [
+  48,
+  271
+ ],
+ "EncLinia": [
+  728,
+  24
+ ],
+ "EncInfoKarta": [
+  512,
+  226
+ ],
+ "EncGwiazdka": [
+  128,
+  124
+ ],
+ "EncTier1": [
+  128,
+  133
+ ],
+ "EncTier2": [
+  128,
+  133
+ ],
+ "EncTier3": [
+  128,
+  132
+ ]
+}

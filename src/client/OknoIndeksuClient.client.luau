@@ -204,7 +204,7 @@ local function rysujPety()
 			local t = new("ImageLabel", { Name = "Pet_" .. p.id, BackgroundTransparency = 1, Image = ramka, ScaleType = Enum.ScaleType.Stretch,
 				AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, 10), Size = UDim2.fromOffset(kaf, kaf), ZIndex = 4 }, rz)
 			local ik = new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = IkonyPetow[p.id] or "", ScaleType = Enum.ScaleType.Fit,
-				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.8, 0.8), ZIndex = 5 }, t)
+				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.68, 0.68), ZIndex = 5 }, t)
 			local ny = 10 + kaf + 2
 			if p.mam then
 				napis(rz, string.upper(p.nazwa), { Name = "Name", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, ny),

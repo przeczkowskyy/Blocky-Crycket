@@ -17,6 +17,7 @@
 
 	K.dostepny(czekaj?) -> boolean
 	K.stan() / K.wykuj(rodzaj, wsad) / K.zaloz(uid) / K.zdejmij(uid)       — kuźnia
+	K.ulepszenie(uid) / K.ulepsz(uid, statystyka, ocena)                  — oceny statystyk na kole (D-245)
 	K.enchanter.stan() / .zaklnij(indeks) / .cenaSprzedazy(p) / .sprzedaj(i) — enchanter
 	K.synchronizujEkwipunek(Stan) — wczytuje egzemplarze z serwera do EQ i pilnuje zakładania/zdejmowania
 ]]
@@ -157,6 +158,7 @@ local function egzemplarzOkna(e: any): any
 	egz.poziom = e.poziom
 	egz.ulepszen = tonumber(e.ulepszen) or 0
 	egz.mnoznik = tonumber(e.mnoznik) or 1
+	egz.oceny = if type(e.oceny) == "table" then table.clone(e.oceny) else {}
 	return egz
 end
 
@@ -247,8 +249,9 @@ function K.wykuj(rodzaj: string, wsad: { [string]: number }): any
 		koszt = w.koszt, rybki = w.rybki }
 end
 
--- ulepszanie (okno UPGRADE, 3.12.2026): plany wszystkich mnożników dla egzemplarza i samo ulepszenie (wynik losuje
--- serwer; „los” 0..1 to kąt, na którym okno zatrzymuje wskazówkę koła — trafienie w wycinek = los < szansa)
+-- ulepszanie ocen na kole (D-245, okno UPGRADE od 9.12.2026): plany każdej statystyki egzemplarza (obecna ocena i cele
+-- z szansą, liczbą rolek i kosztem) i samo ulepszenie — przebieg rolek losuje serwer, koło (KoloOcen) go odgrywa;
+-- pudło kończy próbę bez zmian w przedmiocie (płaci się tylko za rolki, które się odbyły)
 function K.ulepszenie(uid: string): any
 	local w = wolaj("Kuznia", "ulepszenie", uid)
 	if w.ok and w.przedmiot then
@@ -257,14 +260,10 @@ function K.ulepszenie(uid: string): any
 	return w
 end
 
-function K.ulepsz(uid: string, mnoznik: number): any
-	local w = wolaj("Kuznia", "ulepsz", uid, mnoznik)
-	if w.ok then
-		if w.przedmiot then
-			w.przedmiot = egzemplarzOkna(w.przedmiot)
-		elseif w.zniszczony then
-			K.zapomnij(uid)
-		end
+function K.ulepsz(uid: string, statystyka: string, ocena: string): any
+	local w = wolaj("Kuznia", "ulepsz", uid, statystyka, ocena)
+	if w.ok and w.przedmiot then
+		w.przedmiot = egzemplarzOkna(w.przedmiot)
 	end
 	return w
 end
