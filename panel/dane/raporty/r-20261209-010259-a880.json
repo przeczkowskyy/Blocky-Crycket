@@ -1,0 +1,23 @@
+{
+ "id": "r-20261209-010259-a880",
+ "tytul": "Candy Sky: UI walki, szuflada questów, LEVEL UP, dymki i wyklucie jajka (pytanie 199)",
+ "opis_md": "Polecenie Pawła (czat, 9.12): komponenty do UI walki Karola, szuflada questów, animacja LEVEL UP wzbogacona o nasze UI, wszystkie dymki i robocza animacja otwarcia jajka — „jako robocze, nie zmieniaj nic w grze”. Sklep z bronią i okno kowala pominięte: Paweł powiedział, że już ich nie ma.\n\n- **36 Ekran walki:** prawdziwy kadr z gry (las, Mag kontra Leśny Troll), stare UI wymazane. Karty walczących z portretem, LV, RARE i paskiem życia z „duchem”, ikony efektów z licznikiem tur, romb VS z turą, wstęga umiejętności, karteczka pasywki (opis z danych walki), dymek CRIT!, liczba obrażeń, x1/x2/x4, dźwięk, SKIP.\n- **37 Części walki:** karta VICTORY! z łupem jak dziś (Rybki, Diamenty, EXP, część potwora — D-235), WAIT 3, FIGHT!, DEFEAT, wstęga umiejętności, 6 dymków zdarzeń, liczby, 9 ikon efektów, przyciski z wariantem FIRST ENCOUNTER / NO SKIP.\n- **38 Szuflada questów:** wysunięta z prawej krawędzi na makiecie HUD, 3 questy z postępem i nagrodą, gotowy quest z ptaszkiem, wstawki: zamknięta i pusta.\n- **39 LEVEL UP (film):** pasek XP się zapełnia, gwiazda poziomu przewraca liczbę 10 → 11, wstęga, konfetti, karty nagród +10 Gems i +10 punktów statystyk (liczby z danych stanu gracza), klejnoty lecą do licznika w HUD. Gwiazda, karty i lot klejnotów to propozycja — dziś jest wstęga, „LEVEL N”, światło i konfetti.\n- **40 Dymki:** 15 dymków z gry w jednym stylu, każdy z podpisem pliku: tabliczki NPC z powitaniem, OPEN!, BOOM!, NEW PET!, ROAR!, „mew”, „Pssst...” handlarza, scenka króla z kluczem, dymek bazaru.\n- **41 Wyklucie jajka (film, roboczo):** jajko spada i się trzęsie, pęknięcia, błysk, skorupa odlatuje, promienie w barwie rzadkości, pet wyskakuje, karta peta z NEW! (dane z pakietu petów). Dziś to scena 3D z dymkami — nakładka 2D i przycisk HATCH AGAIN to propozycja.\n\nWalka, dymki NPC i bram oraz pety to pakiety Karola — przebudowa tylko po uzgodnieniu z nim. Filmy narysowane klatka po klatce, nie nagrania z gry. W grze nic się nie zmieniło.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-09T01:02:59+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg",
+  "zrzut_6.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "pytanie": "Pytanie 199: walka, szuflada, LEVEL UP, dymki i jajko w Candy Sky — tak / popraw?",
+ "gra": "bc"
+}

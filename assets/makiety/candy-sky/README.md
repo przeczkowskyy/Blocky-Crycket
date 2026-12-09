@@ -41,6 +41,12 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `33_karty_wyniku.jpg` | Karty wyniku: zaklęcie z enchantera i wykuty przedmiot z kuźni (NEW!, statystyki z ocenami) | pytanie 199 | czeka na decyzję |
 | `34_kuznia_beben.jpg` | Kuźnia: mały bęben rzadkości z ikonami rzadkości na kadrze sceny kowala | pytanie 199 | czeka na decyzję |
 | `35_bebny_zblizenie.jpg` | Zbliżenie obu bębnów: wynik, ruch, wzory kafli | pytanie 199 | czeka na decyzję |
+| `36_walka.jpg` | Ekran walki (pakiet Karola) na prawdziwym kadrze: karty walczących, efekty, VS, wstęga umiejętności, dymek, przyciski | pytanie 199 | czeka na decyzję |
+| `37_walka_komponenty.jpg` | Części UI walki dla Karola: VICTORY! z łupem, FIGHT!, DEFEAT, dymki, liczby, ikony efektów, przyciski | pytanie 199 | czeka na decyzję |
+| `38_szuflada_questow.jpg` | Szuflada questów w HUD: otwarta, zamknięta, pusta | pytanie 199 | czeka na decyzję |
+| `39_levelup.jpg`, `39b_levelup_animacja.mp4` (`.gif`) | LEVEL UP: pasek XP, gwiazda poziomu, nagrody za poziom (film-makieta) | pytanie 199 | czeka na decyzję |
+| `40_dymki.jpg` | Wszystkie dymki z gry w stylu Candy Sky, z podpisem źródła | pytanie 199 | czeka na decyzję |
+| `41_jajko.jpg`, `41b_jajko_animacja.mp4` (`.gif`) | Wyklucie jajka, wersja robocza (nakładka 2D, karta peta) | pytanie 199 | czeka na decyzję |
 
 Uwagi:
 - Ikony statystyk w `02_ekwipunek.jpg` dorysował generator (księga z krzyżem, miecz przy STR). W grze wchodzi wspólny zestaw `assets/processed/StatIkony` (D-256).
