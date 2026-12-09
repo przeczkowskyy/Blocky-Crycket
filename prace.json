@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-09T18:03:37+01:00",
+ "aktualizacja": "2026-12-09T18:09:23+01:00",
  "prace": [
   {
    "id": "miasteczko-jasne-probka",
    "tytul": "Miasteczko: próbka stylu jasnej sali",
    "stan": "w_toku",
+   "etap": "łatka karczmy w Studio",
    "start": "2026-12-09T18:03:37+01:00",
-   "koniec_szacowany": "2026-12-09T19:33:37+01:00",
-   "aktualizacja": "2026-12-09T18:03:37+01:00",
+   "koniec_szacowany": "2026-12-09T19:35:00+01:00",
+   "aktualizacja": "2026-12-09T18:09:23+01:00",
    "obszary": [
     "mapa:miasteczko_bazar",
     "studio:MiasteczkoBazar",
