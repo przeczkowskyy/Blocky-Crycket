@@ -2,6 +2,21 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-09T18:57:50+01:00",
- "prace": []
+ "aktualizacja": "2026-12-09T19:04:17+01:00",
+ "prace": [
+  {
+   "id": "publikacja-bc",
+   "tytul": "Publikacja gry B&C (wersja do wydania)",
+   "stan": "w_toku",
+   "start": "2026-12-09T19:04:17+01:00",
+   "koniec_szacowany": "2026-12-09T19:44:17+01:00",
+   "aktualizacja": "2026-12-09T19:04:17+01:00",
+   "obszary": [
+    "studio:Workspace",
+    "studio:ReplicatedStorage"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
