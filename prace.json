@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-09T19:06:44+01:00",
+ "aktualizacja": "2026-12-09T19:12:00+01:00",
  "prace": [
   {
    "id": "publikacja-bc",
    "tytul": "Publikacja gry B&C (wersja do wydania)",
    "stan": "w_toku",
-   "etap": "wersja do wydania w Studio",
+   "etap": "opublikowane 19:11, powrót do wersji do prób",
    "start": "2026-12-09T19:04:17+01:00",
-   "koniec_szacowany": "2026-12-09T19:41:44+01:00",
-   "aktualizacja": "2026-12-09T19:06:44+01:00",
+   "koniec_szacowany": "2026-12-09T19:31:59+01:00",
+   "aktualizacja": "2026-12-09T19:11:59+01:00",
    "obszary": [
     "studio:Workspace",
     "studio:ReplicatedStorage"
