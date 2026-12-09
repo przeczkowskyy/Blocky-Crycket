@@ -9,9 +9,9 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `03_karta_przedmiotu.png` | Karta podpowiedzi: bez wymogu poziomu, zaklęcie pod kreską, liczby do czterech cyfr | D-252, D-255 | przyjęte · w grze od 9.12 |
 | `03b_karta_bez_zaklecia.png` | Karta przedmiotu bez zaklęcia (krótsza) | — (założenie agenta) | użyte przy budowie 9.12 (karta bez zaklęcia jest krótsza) |
 | `04_menu_kolowe.jpg` | Menu kołowe przedmiotu: SELL i CANCEL (przy budowie jeszcze mniejsze koło) | D-255 | przyjęte · w grze od 9.12 |
-| `05_drzewko_player.jpg` | Drzewko skilli, zakładka Player: białe kafle, kolor gałęzi po zakupie | D-256 | przyjęte |
-| `06_drzewko_pets.jpg` | Drzewko skilli, zakładka Pets w większym przybliżeniu, stan SOON | D-256 | przyjęte |
-| `07_drzewko_animacja_napelniania.gif` | Animacja napełniania: Diamenty lecą z licznika (nagrana na starszych kolorach kafli) | D-256 | przyjęte |
+| `05_drzewko_player.jpg` | Drzewko skilli, zakładka Player: białe kafle, kolor gałęzi po zakupie | D-256 | przyjęte · w grze od 9.12 |
+| `06_drzewko_pets.jpg` | Drzewko skilli, zakładka Pets w większym przybliżeniu, stan SOON | D-256 | przyjęte · w grze od 9.12 |
+| `07_drzewko_animacja_napelniania.gif` | Animacja napełniania: Diamenty lecą z licznika (nagrana na starszych kolorach kafli) | D-256 | przyjęte · w grze od 9.12 |
 | `08_indeks_items.jpg` | Index, zakładka ITEMS: zestawy w dwóch kolumnach, zakładki krain, cienkie ramki rzadkości | D-257 | przyjęte |
 | `09_indeks_pets.jpg` | Index, zakładka PETS: 15 petów w trzech jajkach na jednym ekranie, pety jako ikony 2D, ikona jajka z licznikiem, nieznaleziony pet zakryty („???”) | D-257 | przyjęte |
 | `10_okno_petow.jpg` | Okno petów: pojemność plecaka z „+”, założone pety i premie, siatka 6 × 3, karta wybranego peta, przyciski | D-259 (limit i „+”: pytanie 195) | przyjęte; **w grze od 9.12.2026** |

@@ -142,6 +142,26 @@ def luau():
                   f"\t\tPierscien = {rid('CandyMenuPierscien')},", f"\t\tRybka = {rid('CandyMenuRybka')},",
                   f"\t\tAnuluj = {rid('CandyMenuAnuluj')},", f"\t\tROtworu = {pr['r_pasa_wewn']},",
                   "\t},"]
+    # okno drzewka umiejętności (makieta 05): tło w 4 kaflach, heksy w kolorach gałęzi, zakładki, licznik
+    dj = ROOT / "assets/processed/CandyDrzewko/drzewko.json"
+    if dj.exists():
+        dd = json.loads(dj.read_text(encoding="utf-8"))
+        hx = dd["heks"]
+
+        def prost(r):
+            return "{ " + ", ".join(str(v) for v in r) + " }"
+        linie += ["\t-- okno drzewka umiejętności (makieta 05): prostokąty w pikselach ekranu projektu 1920 × 1080",
+                  "\t-- (tools/drzewko_candy_czesci.py); Heks.Lico* = lico kafla w ułamkach wysokości obrazu",
+                  "\tDrzewko = {",
+                  "\t\tOkno = { " + ", ".join(rid(f"DrzOkno{i}") for i in range(1, 5)) + " },",
+                  f"\t\tPanel = {prost(dd['panel'])},", f"\t\tBaner = {prost(dd['baner'])},", f"\t\tMapa = {prost(dd['mapa'])},",
+                  "\t\tHeks = {"]
+        linie += [f"\t\t\t{k} = {rid('DrzHeks' + k)}," for k in ("Bialy", "Niebieski", "Zielony", "Fioletowy", "Zloty", "Szary")]
+        linie += [f"\t\t\tObraz = {{ {hx['obraz'][0]}, {hx['obraz'][1]} }},", f"\t\t\tLicoGora = {hx['lico_gora']},",
+                  f"\t\t\tLicoDol = {hx['lico_dol']},", "\t\t},",
+                  f"\t\tZakladkaZolta = {rid('DrzZakladkaZolta')},", f"\t\tZakladkaNiebieska = {rid('DrzZakladkaNiebieska')},",
+                  f"\t\tLicznik = {rid('DrzLicznik')},", "\t},",
+                  f"\tX = {rid('CandyX')},"]
     linie += ["}"]
     (ROOT / "src/shared/CandyKit.luau").write_text("\n".join(linie) + "\n", encoding="utf-8")
     print("ok src/shared/CandyKit.luau")

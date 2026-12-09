@@ -1,21 +1,26 @@
 --[[
-	SkillTreeClient — okno drzewka umiejętności w wersji heksagonalnej (D-204, Paweł 30.11.2026).
+	SkillTreeClient — okno drzewka umiejętności w wersji heksagonalnej (D-204, Paweł 30.11.2026), od 9.12.2026 w stylu
+	Candy Sky według makiet 05 i 06 (D-256: białe kafle, kolor gałęzi dopiero po zakupie — wersja 4 kolorów).
 	Projekt: B&C/UI/Okno drzewka umiejętności.md; dane: ReplicatedStorage.Shared.SkillTreeData (heksy q, r).
 
-	- Okno buduje ten skrypt (ScreenGui „SkillTree” z src/gui/SkillTree.model.json jest pustą powłoką): tło-jaskinia,
-	  dwie zakładki PLAYER | PETS w jednej pigułce, licznik Diamentów, X.
+	- Okno buduje ten skrypt (ScreenGui „SkillTree” z src/gui/SkillTree.model.json jest pustą powłoką) z części
+	  Shared.CandyKit.Drzewko (tools/drzewko_candy_czesci.py): tło okna w czterech kaflach (rama, żółty baner, panel mapy
+	  z siatką heksów), zakładki PLAYER | PETS (żółta = wybrana), licznik Diamentów, X. Panel w pikselach ekranu projektu
+	  1920 × 1080, do ekranu gracza skaluje go Shared.CandyOkno.
 	- Otwieranie: przycisk „Skills” w HUD (ReplicatedStorage.HUDButtonPressed) i ikonka drzewa w oknie ekwipunku
 	  (na niej wykrzyknik „Alert” = gracza stać na jakieś ulepszenie).
 	- Mapa: plaster heksów, przeciąganie myszką / palcem, kółko myszy albo szczypanie = zoom.
-	  Stany heksa: kupiony w całości (niebieski, MAX), kupiony częściowo (ciecz do poziomu), dostępny (cena),
-	  zakryty „?”, „SOON” (widać, nie da się kupić).
+	  Stany heksa: dostępny (biały kafel z ceną), kupiony częściowo (biały kafel, od dołu ciecz w kolorze gałęzi),
+	  kupiony w całości (kafel w kolorze gałęzi, MAX), węzeł startowy (złoty, OPEN), zakryty „?” (szary),
+	  „SOON” (blady, widać, nie da się kupić). Kolory gałęzi: statystyki i pojemność niebieskie, dochód zielony,
+	  umiejętności i jajka fioletowe.
 	- Zamykanie: tylko X (albo ponowne „Skills” w HUD) — kliknięcie tła ani mapy okna nie zamyka.
-	- Podpowiedź: dymek przy heksie po najechaniu (na telefonie po dotknięciu) — bez paska na dole.
-	- Ulepszenie: PRZYTRZYMANIE heksa. Diamenty lecą strumieniem do heksa, ciecz rośnie falującą powierzchnią
-	  i chlapie przy każdym diamencie; po napełnieniu rozbłysk, fala i iskry, a przy pełnym heksie fajerwerki.
-	  Puszczenie przed końcem spuszcza ciecz. Zakup: RemoteEvent SkillTreeBuy (serwer sprawdza wszystko).
-	- Odblokowana umiejętność trafia do ekwipunku (zakładka SKILLS, skąd przeciąga się ją na pas) — okno mówi o tym
-	  napisem po zakupie.
+	- Podpowiedź: karta Candy (ta sama rama co karta przedmiotu) przy heksie po najechaniu (na telefonie po dotknięciu).
+	- Ulepszenie: PRZYTRZYMANIE heksa (D-256). Stała liczba Diamentów wylatuje z licznika w oknie i leci łukiem do heksa
+	  (każdy pół sekundy); licznik spada po porcji przy każdym wylocie, cena na heksie odlicza w dół, ciecz rośnie
+	  i chlapie; na końcu błysk, iskry i nowa cena. Puszczenie przed końcem cofa licznik i spuszcza ciecz.
+	  Jedno przytrzymanie = jeden poziom. Zakup: RemoteEvent SkillTreeBuy (serwer sprawdza wszystko).
+	- Odblokowana umiejętność trafia do listy umiejętności — okno mówi o tym napisem po zakupie.
 ]]
 
 local Players = game:GetService("Players")
@@ -36,27 +41,51 @@ local player = Players.LocalPlayer
 local pg = player:WaitForChild("PlayerGui")
 local gui = pg:WaitForChild("SkillTree")
 
+local Kit = require(Shared:WaitForChild("CandyKit")) :: any
+local Liczby = require(Shared:WaitForChild("Liczby")) :: any
+local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any
+local okPortrety, Portrety = pcall(function()
+	return require(Shared:WaitForChild("RacePortraits", 10)) :: any
+end)
+local D = Kit.Drzewko
+local HEKS = D.Heks
+
 ------------------------------------------------------------ stałe
-local DESIGN_W = 1500 -- szerokość pola mapy w jednostkach projektu; kafel = 10% szerokości okna
-local HW = 150 -- szerokość kafla (px projektu)
-local HH = HW * 472 / 512
-local R = 0.4922 * HW -- promień heksa: środki sąsiadów co 1,5·R w poziomie i √3·R w pionie
-local FACE_TOP, FACE_BOT, FACE_CY = 0.0381, 0.9036, 0.4708 -- górna ścianka kafla w ułamkach jego wysokości
+local HW = 150 -- szerokość kafla (px projektu mapy)
+local HH = HW * HEKS.Obraz[2] / HEKS.Obraz[1]
+local R = 0.535 * HW -- promień siatki: środki sąsiadów co 1,5·R w poziomie i √3·R w pionie (makieta 05: wąskie szpary)
+local FACE_TOP, FACE_BOT = HEKS.LicoGora, HEKS.LicoDol -- lico kafla (bez dolnej wargi) w ułamkach wysokości
+local FACE_CY = (FACE_TOP + FACE_BOT) / 2
 local FACE_H = (FACE_BOT - FACE_TOP) * HH
+local MAP_W = D.Mapa[3] - D.Mapa[1]
+-- szerokość pola mapy w jednostkach projektu: przy zoomie 1,2 kafel ma na ekranie 146 px makiety (jak na makiecie 05)
+local DESIGN_W = HW * MAP_W * 1.2 / 146
 local COLS = 15 -- słupki cieczy przy napełnianiu (fala)
 local COL_W = HW / COLS
-local HOLD_TIME = 0.95
+-- D-256: stała liczba Diamentów przy każdym zakupie (parametr do zmiany: Paweł mówił „od 10 do 20”, agent 10–12),
+-- lot każdego pół sekundy, wyloty co GEM_GAP — ostatni doleci po HOLD_TIME
+local GEM_COUNT, GEM_FLIGHT, GEM_GAP = 11, 0.5, 0.05
+local HOLD_TIME = (GEM_COUNT - 1) * GEM_GAP + GEM_FLIGHT
 local ZOOM_MIN, ZOOM_MAX = 0.55, 1.9
 
 local INK = Color3.fromRGB(20, 14, 18)
 local GOLD = Color3.fromRGB(255, 210, 63)
 local GEM_BLUE = Color3.fromRGB(150, 240, 255)
 local NO_MONEY = Color3.fromRGB(255, 120, 110)
-local TILE = {
-	own = Color3.fromRGB(72, 168, 255), root = Color3.fromRGB(255, 200, 60), open = Color3.fromRGB(86, 96, 138),
-	hid = Color3.fromRGB(52, 56, 80), soon = Color3.fromRGB(96, 78, 128),
-}
+-- kafel po zakupie w kolorze gałęzi (wersja 4 kolorów, D-256); kolor nagłówka karty podpowiedzi
+local GALAZ_KAFEL = { Stats = "Niebieski", Capacity = "Niebieski", Income = "Zielony", Skills = "Fioletowy", Eggs = "Fioletowy" }
+local GALAZ_KOLOR = { Niebieski = Color3.fromRGB(44, 132, 226), Zielony = Color3.fromRGB(58, 168, 72),
+	Fioletowy = Color3.fromRGB(158, 92, 226), Zloty = Color3.fromRGB(232, 150, 22), Szary = Color3.fromRGB(128, 138, 152) }
+local SOON_TINT = Color3.fromRGB(226, 232, 242)
+-- statystyki: te same ikony co w ekwipunku i na kartach przedmiotów (D-256, arkusz StatIkonyArkusz, komórki 128 px)
+local STAT_ARKUSZ = "rbxassetid://129908412953196"
+local STAT_KOMORKA = { HexStr = { 0, 0 }, HexCon = { 128, 0 }, HexInt = { 256, 0 }, HexDex = { 384, 0 }, HexLuck = { 0, 128 },
+	HexArmor = { 128, 128 } }
+-- skróty nazw statystyk na heksach (D-252, D-256)
+local SKROTY = { STRENGTH = "STR", CONSTITUTION = "CON", INTELLIGENCE = "INT", DEXTERITY = "DEX" }
 local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+local FONT_MALY = Font.new("rbxasset://fonts/families/FredokaOne.json")
+local GRANAT = Color3.fromRGB(38, 58, 100)
 local QUICK = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 local POP = TweenInfo.new(0.36, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 local SND = { tick = 106984966606682, charge = 94077390731779, boom = 94978851787238, shine = 130378474223829,
@@ -142,76 +171,94 @@ end
 
 ------------------------------------------------------------ okno
 gui.Enabled = false
+gui.IgnoreGuiInset = true
 for _, c in ipairs(gui:GetChildren()) do
-	c:Destroy() -- stara zawartość (okno z gałęziami) — okno buduje się poniżej
+	c:Destroy() -- stara zawartość — okno buduje się poniżej
+end
+
+local PX0, PY0 = D.Panel[1], D.Panel[2]
+local PW, PH = D.Panel[3] - D.Panel[1], D.Panel[4] - D.Panel[2]
+-- punkt ekranu makiety 1920 × 1080 -> przesunięcie w panelu
+local function P(x: number, y: number): UDim2
+	return UDim2.fromOffset(x - PX0, y - PY0)
 end
 
 local backdrop = new("TextButton", { Name = "Backdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
 	BackgroundTransparency = 0.45, Text = "", AutoButtonColor = false, BorderSizePixel = 0 }, gui)
 backdrop:SetAttribute("BezDzwieku", true)
-
-local outer = new("Frame", { Name = "Panel", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.535),
-	Size = UDim2.fromScale(0.86, 0.84), BackgroundColor3 = INK, BorderSizePixel = 0, Active = true }, gui)
-new("UIAspectRatioConstraint", { AspectRatio = 1.7 }, outer)
-new("UICorner", { CornerRadius = UDim.new(0.055, 0) }, outer)
-local panelScale = new("UIScale", {}, outer)
-local rim = new("Frame", { Name = "Rim", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-	Size = UDim2.new(1, -10, 1, -10), BackgroundColor3 = Color3.fromRGB(232, 178, 62), BorderSizePixel = 0 }, outer)
-new("UICorner", { CornerRadius = UDim.new(0.05, 0) }, rim)
-local content = new("CanvasGroup", { Name = "Content", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-	Size = UDim2.new(1, -10, 1, -10), BackgroundColor3 = Color3.fromRGB(16, 20, 58), BorderSizePixel = 0 }, rim)
-new("UICorner", { CornerRadius = UDim.new(0.045, 0) }, content)
-local bgImage = new("ImageLabel", { Name = "Bg", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1,
-	Image = Icons.SkillTreeBgHex or "", ScaleType = Enum.ScaleType.Crop }, content)
+-- uchwyt animacji otwierania (własny UIScale), w nim panel w pikselach projektu z UIScale dopasowania do ekranu
+local holder = new("Frame", { Name = "Holder", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+	Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, gui)
+local animScale = new("UIScale", {}, holder)
+local outer = new("Frame", { Name = "Panel", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+	Size = UDim2.fromOffset(PW, PH), BackgroundTransparency = 1, Active = true }, holder)
+new("UIScale", {}, outer)
+CandyOkno.dopasuj(outer)
+local art = {}
+for i = 1, 4 do
+	local cx, cy = (i - 1) % 2, (i - 1) // 2
+	art[i] = new("ImageLabel", { Name = "Art" .. i, BackgroundTransparency = 1, Image = D.Okno[i], Position = UDim2.fromScale(cx * 0.5, cy * 0.5),
+		Size = UDim2.new(0.5, 1, 0.5, 1), ZIndex = 1 }, outer)
+end
+-- mapa: przycięta do panelu z siatką heksów (CanvasGroup przycina też zaokrąglone rogi)
+local content = new("CanvasGroup", { Name = "Content", Position = P(D.Mapa[1], D.Mapa[2]),
+	Size = UDim2.fromOffset(D.Mapa[3] - D.Mapa[1], D.Mapa[4] - D.Mapa[2]), BackgroundTransparency = 1, ZIndex = 2 }, outer)
+new("UICorner", { CornerRadius = UDim.new(0, 20) }, content)
 local map = new("Frame", { Name = "Map", Size = UDim2.fromOffset(0, 0), BackgroundTransparency = 1, ZIndex = 2 }, content)
 map:SetAttribute("BezDzwieku", true) -- heksy mają własne dźwięki (DzwiekiUIClient ich nie dubluje)
 local mapScale = new("UIScale", {}, map)
 local nodesLayer = new("Frame", { Name = "Nodes", BackgroundTransparency = 1, Size = UDim2.fromOffset(0, 0), ZIndex = 1 }, map)
 local fxLayer = new("Frame", { Name = "Fx", BackgroundTransparency = 1, Size = UDim2.fromOffset(0, 0), ZIndex = 2 }, map)
+-- Diamenty lecące z licznika do heksa: warstwa nad całym panelem (lot zaczyna się poza mapą)
+local flyLayer = new("Frame", { Name = "Fly", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 30 }, outer)
 
-local hint = label(content, UIS.TouchEnabled and not UIS.MouseEnabled and "DRAG TO MOVE  ·  PINCH TO ZOOM" or "DRAG TO MOVE  ·  SCROLL TO ZOOM",
-	{ Name = "Hint", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 0.975), Size = UDim2.fromScale(0.5, 0.03),
-		TextScaled = true, TextColor3 = Color3.fromRGB(170, 180, 220), ZIndex = 5 }, 2)
+local hint = label(outer, UIS.TouchEnabled and not UIS.MouseEnabled and "DRAG TO MOVE  ·  PINCH TO ZOOM" or "DRAG TO MOVE  ·  SCROLL TO ZOOM",
+	{ Name = "Hint", AnchorPoint = Vector2.new(1, 0.5), Position = P(D.Mapa[3] - 40, D.Mapa[4] - 40), Size = UDim2.fromOffset(700, 26),
+		TextSize = 24, TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = Color3.fromRGB(120, 160, 212), ZIndex = 5 }, 0)
+hint:FindFirstChildOfClass("UIStroke"):Destroy()
 
--- zakładki: jedna podwójna pigułka, bez szpary
-local tabsHolder = new("Frame", { Name = "Tabs", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0),
-	Size = UDim2.fromScale(0.38, 0.088), BackgroundColor3 = INK, BorderSizePixel = 0, ZIndex = 6 }, outer)
-new("UICorner", { CornerRadius = UDim.new(0.34, 0) }, tabsHolder)
+-- tytuł na banerze
+local bx, by = (D.Baner[1] + D.Baner[3]) / 2, (D.Baner[2] + D.Baner[4]) / 2
+local tytul = label(outer, "SKILL TREE", { Name = "Title", AnchorPoint = Vector2.new(0.5, 0.5), Position = P(bx, by - 2),
+	Size = UDim2.fromOffset((D.Baner[3] - D.Baner[1]) * 0.78, (D.Baner[4] - D.Baner[2]) * 0.62), TextScaled = true, ZIndex = 6 }, 4)
+new("UITextSizeConstraint", { MaxTextSize = 66 }, tytul)
+
+-- zakładki: dwie pigułki, wybrana żółta (makieta 05)
 local tabButtons: { [string]: any } = {}
+local TAB_X = { 227, 431 }
 for i, tab in ipairs(Data.Tabs) do
-	local left = i == 1
-	local b = new("TextButton", { Name = "Tab" .. tab.id, Text = "", AutoButtonColor = false, BorderSizePixel = 0,
-		Position = left and UDim2.new(0, 6, 0, 6) or UDim2.new(0.5, 2, 0, 6), Size = UDim2.new(0.5, -8, 1, -12), ZIndex = 6 }, tabsHolder)
-	new("UICorner", { CornerRadius = UDim.new(0.32, 0) }, b)
-	-- kwadratowa połówka od środka pigułki: zakładki stykają się prostą krawędzią
-	local sq = new("Frame", { Name = "Sq", BorderSizePixel = 0, Position = UDim2.fromScale(left and 0.5 or 0, 0),
-		Size = UDim2.fromScale(0.5, 1), ZIndex = 6 }, b)
-	local shine = new("Frame", { Name = "Shine", BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(255, 226, 160),
-		Position = UDim2.fromScale(0.08, 0.1), Size = UDim2.fromScale(0.84, 0.14), ZIndex = 7 }, b)
-	new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, shine)
-	local t = label(b, tab.title, { Name = "Label", Position = UDim2.fromScale(0.1, 0.2), Size = UDim2.fromScale(0.8, 0.68),
-		TextScaled = true, ZIndex = 8 }, 3)
-	tabButtons[tab.id] = { b = b, sq = sq, shine = shine, t = t }
+	local b = new("ImageButton", { Name = "Tab" .. tab.id, BackgroundTransparency = 1, AutoButtonColor = false, AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = P(TAB_X[i] or (227 + (i - 1) * 204), 143), Size = UDim2.fromOffset(194, 58), Image = D.ZakladkaNiebieska,
+		ScaleType = Enum.ScaleType.Fit, ZIndex = 6 }, outer)
+	local sc = new("UIScale", {}, b)
+	local t = label(b, tab.title, { Name = "Label", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47),
+		Size = UDim2.fromScale(0.8, 0.62), TextScaled = true, ZIndex = 7 }, 3)
+	tabButtons[tab.id] = { b = b, t = t, sc = sc }
+	b.MouseEnter:Connect(function()
+		TS:Create(sc, QUICK, { Scale = 1.05 }):Play()
+	end)
+	b.MouseLeave:Connect(function()
+		TS:Create(sc, QUICK, { Scale = 1 }):Play()
+	end)
 end
 
--- licznik Diamentów
-local gemBox = new("Frame", { Name = "Gems", Position = UDim2.fromScale(0.022, 0.035), Size = UDim2.fromScale(0.135, 0.068),
-	BackgroundColor3 = Color3.fromRGB(14, 16, 40), BorderSizePixel = 0, ZIndex = 6 }, outer)
-new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, gemBox)
-new("UIStroke", { Color = INK, Thickness = 3 }, gemBox)
-new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.Gem, ScaleType = Enum.ScaleType.Fit,
-	Position = UDim2.fromScale(0.06, 0.12), Size = UDim2.fromScale(0.24, 0.76), ZIndex = 7 }, gemBox)
-local gemText = label(gemBox, "0", { Position = UDim2.fromScale(0.32, 0.16), Size = UDim2.fromScale(0.62, 0.72), TextScaled = true,
-	TextColor3 = GEM_BLUE, ZIndex = 7 }, 2.5)
+-- licznik Diamentów: pigułka, diament na lewym końcu
+local gemBox = new("ImageLabel", { Name = "Gems", BackgroundTransparency = 1, Image = D.Licznik, AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = P(1546, 143), Size = UDim2.fromOffset(178, 57), ScaleType = Enum.ScaleType.Fit, ZIndex = 6 }, outer)
+local gemIcon = new("ImageLabel", { Name = "Gem", BackgroundTransparency = 1, Image = Icons.Gem, ScaleType = Enum.ScaleType.Fit,
+	AnchorPoint = Vector2.new(0.5, 0.5), Position = P(1474, 143), Size = UDim2.fromOffset(52, 52), ZIndex = 7 }, outer)
+local gemText = label(gemBox, "0", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.56, 0.5), Size = UDim2.fromScale(0.66, 0.66),
+	TextScaled = true, ZIndex = 7 }, 3)
+local gemPop = new("UIScale", {}, gemBox)
 
-local closeButton = new("ImageButton", { Name = "CloseButton", AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromScale(0.983, 0.03),
-	Size = UDim2.fromScale(0.052, 0.088), BackgroundTransparency = 1, Image = Icons.EqClose or "", ScaleType = Enum.ScaleType.Fit,
-	AutoButtonColor = false, ZIndex = 6 }, outer)
+local closeButton = new("ImageButton", { Name = "CloseButton", AnchorPoint = Vector2.new(0.5, 0.5), Position = P(1787, 113),
+	Size = UDim2.fromOffset(96, 96), BackgroundTransparency = 1, Image = Kit.X or Icons.EqClose or "", ScaleType = Enum.ScaleType.Fit,
+	AutoButtonColor = false, ZIndex = 8 }, outer)
 local closeScale = new("UIScale", {}, closeButton)
 
 -- napis po odblokowaniu umiejętności / slotu
-local toast = label(outer, "", { Name = "Toast", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.075),
-	Size = UDim2.fromScale(0.6, 0.05), TextScaled = true, TextColor3 = GOLD, TextTransparency = 1, ZIndex = 9 }, 3)
+local toast = label(outer, "", { Name = "Toast", AnchorPoint = Vector2.new(0.5, 0), Position = P(960, 204),
+	Size = UDim2.fromOffset(1100, 44), TextScaled = true, TextColor3 = GOLD, TextTransparency = 1, ZIndex = 9 }, 3)
 local toastStroke = toast:FindFirstChildOfClass("UIStroke") :: UIStroke
 toastStroke.Transparency = 1
 local toastId = 0
@@ -231,28 +278,64 @@ local function showToast(s: string)
 	end)
 end
 
------------------------------------------------------------- dymek podpowiedzi
-local tip = new("ImageLabel", { Name = "Tooltip", BackgroundTransparency = 1, Image = Icons.HexDymek or "", Visible = false,
-	Size = UDim2.fromScale(0.285, 0.27), ZIndex = 20, Active = false }, outer)
-new("UIAspectRatioConstraint", { AspectRatio = 1024 / 575 }, tip)
-local tipName = label(tip, "", { Position = UDim2.fromScale(0.12, 0.17), Size = UDim2.fromScale(0.58, 0.15), TextScaled = true,
-	TextColor3 = GOLD, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21 }, 2.5)
-local tipLevel = label(tip, "", { Position = UDim2.fromScale(0.7, 0.18), Size = UDim2.fromScale(0.18, 0.13), TextScaled = true,
-	TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 21 }, 2.5)
-local tipDesc = label(tip, "", { Position = UDim2.fromScale(0.12, 0.35), Size = UDim2.fromScale(0.76, 0.12), TextScaled = true,
-	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21 }, 2)
-local tipNow = label(tip, "", { Position = UDim2.fromScale(0.12, 0.48), Size = UDim2.fromScale(0.76, 0.12), TextScaled = true,
-	TextColor3 = GEM_BLUE, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21 }, 2)
-new("Frame", { BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(70, 86, 150), Position = UDim2.fromScale(0.12, 0.645),
-	Size = UDim2.fromScale(0.76, 0.012), ZIndex = 21 }, tip)
+-- skala panelu na ekranie (dopasowanie do ekranu × animacja otwierania)
+local function skalaPanelu(): number
+	local s = outer.AbsoluteSize.X / PW
+	return if s > 0 then s else 1
+end
+-- punkt ekranu -> przesunięcie w panelu
+local function wPanelu(abs: Vector2): Vector2
+	return (abs - outer.AbsolutePosition) / skalaPanelu()
+end
+
+------------------------------------------------------------ karta podpowiedzi (rama karty przedmiotu Candy)
+local KK = Kit.Karta
+local TIP_W = 330
+local TF = TIP_W / KK.Obraz[1]
+local TIP_GORA = KK.SliceGora * TF
+local TIP_DOL = KK.DolWnetrza * TF
+local tip = new("ImageLabel", { Name = "Tooltip", BackgroundTransparency = 1, Image = KK.Rama, ScaleType = Enum.ScaleType.Slice,
+	SliceCenter = Rect.new(64, KK.SliceGora, KK.Obraz[1] - 64, KK.Obraz[2] - KK.SliceDol), SliceScale = TF, Visible = false,
+	Size = UDim2.fromOffset(TIP_W, 300), ZIndex = 20, Active = false }, outer)
+local tipHead = new("ImageLabel", { Name = "Header", BackgroundTransparency = 1, Image = KK.Naglowek, ZIndex = 21,
+	Position = UDim2.fromOffset(KK.NaglowekRect[1] * TF, KK.NaglowekRect[2] * TF),
+	Size = UDim2.fromOffset(KK.NaglowekRect[3] * TF, KK.NaglowekRect[4] * TF) }, tip)
+local NY, NH = KK.Fiolet[1] * TF, (KK.Fiolet[2] - KK.Fiolet[1]) * TF
+local tipName = label(tip, "", { Position = UDim2.fromOffset(26, NY + NH * 0.08), Size = UDim2.fromOffset(TIP_W - 52, NH * 0.56),
+	TextScaled = true, ZIndex = 22 }, 2.5)
+new("UITextSizeConstraint", { MaxTextSize = 30, MinTextSize = 12 }, tipName)
+local tipLevel = label(tip, "", { FontFace = FONT_MALY, Position = UDim2.fromOffset(26, NY + NH * 0.64), Size = UDim2.fromOffset(TIP_W - 52, NH * 0.28),
+	TextScaled = true, ZIndex = 22 }, 0)
+tipLevel:FindFirstChildOfClass("UIStroke"):Destroy()
+new("UITextSizeConstraint", { MaxTextSize = 15, MinTextSize = 9 }, tipLevel)
+local function tekstKarty(nazwa: string, rozmiar: number, kolor: Color3): TextLabel
+	local t = label(tip, "", { Name = nazwa, FontFace = FONT_MALY, TextSize = rozmiar, TextColor3 = kolor, TextWrapped = true,
+		TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 22 }, 0)
+	t:FindFirstChildOfClass("UIStroke"):Destroy()
+	return t
+end
+local tipDesc = tekstKarty("Desc", 17, GRANAT)
+local tipNow = tekstKarty("Now", 16, Color3.fromRGB(44, 132, 226))
+local tipLine = new("Frame", { Name = "Divider", BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(190, 218, 242), ZIndex = 22 }, tip)
 local tipGem = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.Gem, ScaleType = Enum.ScaleType.Fit,
-	Position = UDim2.fromScale(0.12, 0.7), Size = UDim2.fromScale(0.08, 0.13), ZIndex = 21 }, tip)
-local tipCost = label(tip, "", { Position = UDim2.fromScale(0.21, 0.7), Size = UDim2.fromScale(0.2, 0.13), TextScaled = true,
-	TextColor3 = GEM_BLUE, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21 }, 2.5)
-local tipHint = label(tip, "", { Position = UDim2.fromScale(0.42, 0.71), Size = UDim2.fromScale(0.46, 0.11), TextScaled = true,
-	TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 21 }, 2)
+	Size = UDim2.fromOffset(26, 24), ZIndex = 22 }, tip)
+local tipCost = label(tip, "", { Size = UDim2.fromOffset(100, 26), TextSize = 22, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22 }, 2.5)
+local tipHint = label(tip, "", { FontFace = FONT_MALY, Size = UDim2.fromOffset(TIP_W - 140, 22), TextSize = 15,
+	TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 22 }, 0)
+tipHint:FindFirstChildOfClass("UIStroke"):Destroy()
+
+local function wysTekstu(t: string, rozmiar: number, szer: number): number
+	return game:GetService("TextService"):GetTextSize(t, rozmiar, Enum.Font.FredokaOne, Vector2.new(szer, 1000)).Y
+end
 
 local dragMoved = false
+local function kafelGalezi(node): string
+	if node.depth == 0 then
+		return "Zloty"
+	end
+	return GALAZ_KAFEL[node.branch or ""] or "Niebieski"
+end
+
 local function placeTooltip()
 	local rec = hoverId and recs[hoverId]
 	if not rec or rec.st == "hid" or dragMoved or not gui.Enabled then
@@ -263,33 +346,55 @@ local function placeTooltip()
 	local l = lvl(node.id)
 	local ok, cost = canBuy(node)
 	tipName.Text = node.name
-	tipLevel.Text = node.max > 1 and (l .. "/" .. node.max) or ""
+	tipHead.ImageColor3 = if rec.st == "soon" then GALAZ_KOLOR.Szary else GALAZ_KOLOR[kafelGalezi(node)]
+	tipLevel.Text = if node.max > 1 then ("LEVEL " .. l .. "/" .. node.max) elseif l >= 1 then "UNLOCKED" else "LOCKED"
 	local parts = string.split(Data.describe(node, l), "  ·  ")
+	local szer = TIP_W - 64
+	local y = TIP_GORA + 10
 	tipDesc.Text = parts[1] or ""
+	local h1 = wysTekstu(tipDesc.Text, 17, szer)
+	tipDesc.Position, tipDesc.Size = UDim2.fromOffset(32, y), UDim2.fromOffset(szer, h1 + 2)
+	y += h1 + 6
 	tipNow.Text = parts[2] and string.upper(parts[2]) or ""
+	tipNow.Visible = tipNow.Text ~= ""
+	if tipNow.Visible then
+		local h2 = wysTekstu(tipNow.Text, 16, szer)
+		tipNow.Position, tipNow.Size = UDim2.fromOffset(32, y), UDim2.fromOffset(szer, h2 + 2)
+		y += h2 + 6
+	end
+	y += 2
+	tipLine.Position, tipLine.Size = UDim2.fromOffset(30, y), UDim2.fromOffset(TIP_W - 60, 2)
+	y += 10
 	local maxed = l >= node.max
 	tipGem.Visible = not maxed and not node.soon
-	tipCost.Text = (maxed or node.soon) and "" or tostring(cost)
-	tipCost.TextColor3 = ok and GEM_BLUE or NO_MONEY
+	tipGem.Position = UDim2.fromOffset(32, y + 1)
+	tipCost.Text = (maxed or node.soon) and "" or Liczby.skrot(cost)
+	tipCost.TextColor3 = ok and Color3.new(1, 1, 1) or NO_MONEY
+	tipCost.Position = UDim2.fromOffset(62, y)
+	tipHint.Position = UDim2.fromOffset(TIP_W - 32 - (TIP_W - 140), y + 2)
 	if node.soon then
-		tipHint.Text, tipHint.TextColor3 = "COMING SOON", Color3.fromRGB(214, 170, 255)
+		tipHint.Text, tipHint.TextColor3 = "COMING SOON", GALAZ_KOLOR.Fioletowy
 	elseif maxed then
-		tipHint.Text, tipHint.TextColor3 = node.depth == 0 and "UNLOCKED" or "MAX LEVEL", GOLD
+		tipHint.Text, tipHint.TextColor3 = node.depth == 0 and "UNLOCKED" or "MAX LEVEL", Color3.fromRGB(208, 140, 20)
 	elseif ok then
-		tipHint.Text, tipHint.TextColor3 = "HOLD TO UPGRADE", Color3.new(1, 1, 1)
+		tipHint.Text, tipHint.TextColor3 = "HOLD TO UPGRADE", GRANAT
 	else
-		tipHint.Text, tipHint.TextColor3 = "NOT ENOUGH GEMS", NO_MONEY
+		tipHint.Text, tipHint.TextColor3 = "NOT ENOUGH GEMS", Color3.fromRGB(214, 60, 50)
 	end
+	y += 30
+	tip.Size = UDim2.fromOffset(TIP_W, math.max((KK.SliceGora + KK.SliceDol) * TF + 4, y + 8 + TIP_DOL))
 	tip.Visible = true
-	local a, s = rec.g.AbsolutePosition, rec.g.AbsoluteSize
-	local o, os_ = outer.AbsolutePosition, outer.AbsoluteSize
-	local tw = tip.AbsoluteSize
-	local x = a.X + s.X * 0.9
-	if x + tw.X > o.X + os_.X - 6 then
-		x = a.X + s.X * 0.1 - tw.X -- brak miejsca po prawej: dymek po lewej stronie heksa
+	-- pozycja: obok heksa, w pikselach panelu (panel ma UIScale)
+	local s = skalaPanelu()
+	local a = wPanelu(rec.g.AbsolutePosition)
+	local gs = rec.g.AbsoluteSize / s
+	local tw, th = TIP_W, tip.Size.Y.Offset
+	local x = a.X + gs.X * 0.92
+	if x + tw > PW - 30 then
+		x = a.X + gs.X * 0.08 - tw -- brak miejsca po prawej: karta po lewej stronie heksa
 	end
-	local y = math.clamp(a.Y + s.Y * 0.5 - tw.Y * 0.45, o.Y + 6, o.Y + os_.Y - tw.Y - 6)
-	tip.Position = UDim2.fromOffset(x - o.X, y - o.Y)
+	local yk = math.clamp(a.Y + gs.Y * 0.5 - th * 0.45, 20, PH - th - 20)
+	tip.Position = UDim2.fromOffset(x, yk)
 end
 
 ------------------------------------------------------------ przeciąganie i zoom
@@ -298,13 +403,19 @@ local lastDragEnd = 0
 local bounds = { minX = 0, maxX = 0, minY = 0, maxY = 0 }
 local cancelHold: (string?) -> ()
 
+-- mapa i jej przesunięcie są w jednostkach panelu (panel ma własny UIScale dopasowania do ekranu), więc wielkość
+-- pola mapy bierzemy z Size, a przesunięcia myszy/palca dzielimy przez skalę panelu
+local function widok(): Vector2
+	return Vector2.new(content.Size.X.Offset, content.Size.Y.Offset)
+end
+
 local function scaleNow(): number
-	return content.AbsoluteSize.X / DESIGN_W * zoom
+	return widok().X / DESIGN_W * zoom
 end
 
 local function clampMap()
 	local sc = scaleNow()
-	local view = content.AbsoluteSize
+	local view = widok()
 	local m = 90 * sc
 	local p = map.Position
 	local x = math.clamp(p.X.Offset, m - bounds.maxX * sc, view.X - m - bounds.minX * sc)
@@ -313,7 +424,7 @@ local function clampMap()
 end
 
 local function centerMap()
-	local view = content.AbsoluteSize
+	local view = widok()
 	local sc = scaleNow()
 	-- środek widocznej części plastra na środku okna (lekko nad środkiem)
 	map.Position = UDim2.fromOffset(view.X / 2 - (bounds.minX + bounds.maxX) / 2 * sc, view.Y * 0.5 - (bounds.minY + bounds.maxY) / 2 * sc)
@@ -327,7 +438,7 @@ local function setZoom(z: number, around: Vector2)
 	local old = scaleNow()
 	zoom = math.clamp(z, ZOOM_MIN, ZOOM_MAX)
 	local now = scaleNow()
-	local c = around - content.AbsolutePosition
+	local c = (around - content.AbsolutePosition) / skalaPanelu()
 	local p = Vector2.new(map.Position.X.Offset, map.Position.Y.Offset)
 	local q = c + (p - c) * (now / old)
 	map.Position = UDim2.fromOffset(q.X, q.Y)
@@ -371,6 +482,7 @@ UIS.InputChanged:Connect(function(input)
 			placeTooltip()
 		end
 		if dragMoved then
+			d /= skalaPanelu()
 			map.Position = UDim2.fromOffset(mapStart.X + d.X, mapStart.Y + d.Y)
 			clampMap()
 		end
@@ -454,7 +566,7 @@ local function ring(x: number, y: number, color: Color3, grow: number, time: num
 end
 
 local function flash(x: number, y: number)
-	local o = fxImage(Icons.HexFill, x, y + HH * (0.5 - FACE_CY), HW, HH)
+	local o = fxImage(HEKS.Bialy, x, y + HH * (0.5 - FACE_CY), HW, HH)
 	o.ImageTransparency = 0.05
 	fade(o, 0.32, { Size = UDim2.fromOffset(HW * 1.22, HH * 1.22), ImageTransparency = 1 })
 end
@@ -508,6 +620,20 @@ local function removeLiquid(h)
 	end
 end
 
+-- licznik w oknie i cena na heksie w trakcie napełniania (D-256): licznik spada przy wylocie, cena przy dolocie
+local function pokazLicznik(ile: number)
+	gemText.Text = Liczby.skrot(math.max(0, ile))
+end
+
+local function zgasLot(h)
+	for _, g in ipairs(h.lot) do
+		if g.o.Parent then
+			fade(g.o, 0.15, { ImageTransparency = 1 })
+		end
+	end
+	h.lot = {}
+end
+
 cancelHold = function(id: string?)
 	local h = hold
 	if not h or h.done or (id and h.id ~= id) then
@@ -515,6 +641,11 @@ cancelHold = function(id: string?)
 	end
 	hold = nil
 	removeLiquid(h)
+	zgasLot(h)
+	pokazLicznik(gems()) -- puszczenie przed końcem cofa licznik
+	if h.rec.price then
+		h.rec.price.Text = Liczby.skrot(h.cost)
+	end
 	TS:Create(h.rec.sc, QUICK, { Scale = 1 }):Play()
 	if h.rec.glow then
 		TS:Create(h.rec.glow, QUICK, { ImageTransparency = h.glow0 }):Play()
@@ -539,41 +670,69 @@ cancelHold = function(id: string?)
 	end)
 end
 
-local function flyGem(h)
-	-- diament leci łukiem z okolicy heksa do powierzchni cieczy
+-- punkt powierzchni cieczy heksa na ekranie (cel lotu Diamentu)
+local function celLotu(h, dx: number): Vector2
+	local g = h.rec.g
+	local sc = g.AbsoluteSize.X / HW
+	return g.AbsolutePosition + Vector2.new((HW / 2 + dx) * sc, (FACE_BOT * HH - h.level) * sc)
+end
+
+-- Diament wylatuje z licznika w oknie (D-256)
+local function wylotDiamentu(h)
+	local start = wPanelu(gemIcon.AbsolutePosition + gemIcon.AbsoluteSize / 2)
+	local size = math.random(30, 40)
+	local o = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.Gem, AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromOffset(start.X, start.Y), Size = UDim2.fromOffset(size, size * 0.9), Rotation = math.random(-30, 30),
+		ZIndex = 31 }, flyLayer)
+	table.insert(h.lot, { o = o, t0 = os.clock(), a = start, dx = math.random(-22, 22), size = size, luk = 120 + math.random() * 120 })
+	h.wylot += 1
+	pokazLicznik(h.gems0 - math.floor(h.cost * h.wylot / GEM_COUNT + 0.5))
+	gemPop.Scale = 0.9
+	TS:Create(gemPop, QUICK, { Scale = 1 }):Play()
+end
+
+-- Diament doleciał: chlapnięcie, kropelki, cena na heksie odlicza w dół
+local function dolotDiamentu(h, dx: number)
 	local node = h.rec.node
 	local cx, cy = node.x * R, node.y * R
-	local a = math.random() * math.pi * 2
-	local r = 170 + math.random() * 90
-	local sx, sy = cx + math.cos(a) * r, cy + math.sin(a) * r * 0.8 - 30
 	local ty = cy + (FACE_BOT - FACE_CY) * HH - h.level
-	local size = math.random(18, 28)
-	local o = fxImage(Icons.Gem, sx, sy, size, size * 0.9)
-	o.Rotation = math.random(-60, 60)
-	o.ImageTransparency = 1
-	TS:Create(o, TweenInfo.new(0.1), { ImageTransparency = 0 }):Play()
-	local time = 0.3 + math.random() * 0.12
-	local tw = TS:Create(o, TweenInfo.new(time, Enum.EasingStyle.Back, Enum.EasingDirection.In),
-		{ Position = UDim2.fromOffset(cx + math.random(-22, 22), ty), Size = UDim2.fromOffset(size * 0.5, size * 0.45),
-			Rotation = o.Rotation + 200 })
-	tw.Completed:Connect(function()
-		o:Destroy()
-		if hold ~= h then
-			return
+	h.splash = math.min(h.splash + 0.6, 2.2)
+	h.hits += 1
+	if h.rec.price then
+		h.rec.price.Text = Liczby.skrot(math.max(0, h.cost - math.floor(h.cost * h.hits / GEM_COUNT + 0.5)))
+	end
+	sound("tick", 0.28, 0.9 + math.min(h.hits, 16) * 0.07)
+	for _ = 1, 2 do -- kropelki wyskakujące z powierzchni
+		local ddx = dx + math.random(-14, 14)
+		local d = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(cx + ddx, ty), BorderSizePixel = 0,
+			Size = UDim2.fromOffset(7, 7), BackgroundColor3 = h.kroplaKolor, ZIndex = 3 }, fxLayer)
+		new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, d)
+		fade(d, 0.38, { Position = UDim2.fromOffset(cx + ddx * 1.5, ty - 26 - math.random() * 22), BackgroundTransparency = 1,
+			Size = UDim2.fromOffset(3, 3) })
+	end
+end
+
+-- przesuwa lecące Diamenty po łuku (cel liczony co klatkę: heks rośnie, ciecz się podnosi)
+local function prowadzLot(h, now: number)
+	local zostaja = {}
+	for _, g in ipairs(h.lot) do
+		local u = math.clamp((now - g.t0) / GEM_FLIGHT, 0, 1)
+		local b = wPanelu(celLotu(h, g.dx))
+		local srodek = (g.a + b) / 2 - Vector2.new(0, g.luk)
+		local e = u * u * (3 - 2 * u)
+		local p = g.a:Lerp(srodek, e):Lerp(srodek:Lerp(b, e), e)
+		g.o.Position = UDim2.fromOffset(p.X, p.Y)
+		g.o.Rotation += 9
+		local k = 1 - 0.45 * e
+		g.o.Size = UDim2.fromOffset(g.size * k, g.size * 0.9 * k)
+		if u >= 1 then
+			g.o:Destroy()
+			dolotDiamentu(h, g.dx)
+		else
+			table.insert(zostaja, g)
 		end
-		h.splash = math.min(h.splash + 0.6, 2.2)
-		h.hits += 1
-		sound("tick", 0.28, 0.9 + math.min(h.hits, 16) * 0.07)
-		for _ = 1, 2 do -- kropelki wyskakujące z powierzchni
-			local dx = math.random(-30, 30)
-			local d = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(cx + dx, ty), BorderSizePixel = 0,
-				Size = UDim2.fromOffset(7, 7), BackgroundColor3 = Color3.fromRGB(190, 245, 255), ZIndex = 3 }, fxLayer)
-			new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, d)
-			fade(d, 0.38, { Position = UDim2.fromOffset(cx + dx * 1.5, ty - 26 - math.random() * 22), BackgroundTransparency = 1,
-				Size = UDim2.fromOffset(3, 3) })
-		end
-	end)
-	tw:Play()
+	end
+	h.lot = zostaja
 end
 
 local function completeHold()
@@ -583,6 +742,7 @@ local function completeHold()
 	end
 	h.done = true
 	removeLiquid(h)
+	zgasLot(h)
 	holdDoneFor = h.id
 	pendingPulse = h.id
 	local node = h.rec.node
@@ -596,9 +756,32 @@ local function completeHold()
 			if h.rec.fill then
 				h.rec.fill.Visible = true
 			end
+			pokazLicznik(gems())
+			if h.rec.price then
+				h.rec.price.Text = Liczby.skrot(h.cost)
+			end
 			TS:Create(h.rec.sc, QUICK, { Scale = 1 }):Play()
 		end
 	end)
+end
+
+-- ciecz z kafla w kolorze gałęzi, przycięta od dołu do wysokości `wys` (słupki: fala przy napełnianiu)
+local function slupkiCieczy(g: Frame, obraz: string, wys: number, ile: number): ({ any }, Frame)
+	local liquid = new("Frame", { Name = "Liquid", BackgroundTransparency = 1, Size = UDim2.fromOffset(HW, HH), ZIndex = 3 }, g)
+	local cols = {}
+	local w = HW / ile
+	for i = 0, ile - 1 do
+		local clip = new("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, AnchorPoint = Vector2.new(0, 1),
+			Position = UDim2.fromOffset(i * w, FACE_BOT * HH), Size = UDim2.fromOffset(w + 1, wys), ZIndex = 3 }, liquid)
+		new("ImageLabel", { BackgroundTransparency = 1, Image = obraz, AnchorPoint = Vector2.new(0, 1),
+			Position = UDim2.new(0, -i * w, 1, (1 - FACE_BOT) * HH), Size = UDim2.fromOffset(HW, HH), ZIndex = 3 }, clip)
+		-- jasna krawędź powierzchni: pasek białego kafla, 4 px od góry słupka
+		local topClip = new("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, Size = UDim2.new(1, 0, 0, 4), ZIndex = 4 }, clip)
+		local topImg = new("ImageLabel", { BackgroundTransparency = 1, Image = HEKS.Bialy, ImageColor3 = Color3.new(1, 1, 1),
+			Position = UDim2.fromOffset(-i * w, -(FACE_BOT * HH - wys)), Size = UDim2.fromOffset(HW, HH), ZIndex = 4 }, topClip)
+		cols[i + 1] = { clip = clip, topImg = topImg, x = -i * w }
+	end
+	return cols, liquid
 end
 
 local function startHold(id: string)
@@ -611,7 +794,7 @@ local function startHold(id: string)
 	if not rec or rec.st == "hid" or lvl(id) >= node.max then
 		return
 	end
-	local ok = canBuy(node)
+	local ok, cost = canBuy(node)
 	if not ok then
 		shake(rec.g)
 		return
@@ -621,24 +804,12 @@ local function startHold(id: string)
 	if rec.fill then
 		rec.fill.Visible = false
 	end
-	-- ciecz ze słupków: każdy przycina swój pasek obrazu heksa, wysokość faluje
-	local liquid = new("Frame", { Name = "Liquid", BackgroundTransparency = 1, Size = UDim2.fromOffset(HW, HH), ZIndex = 3 }, rec.g)
-	local cols = {}
-	for i = 0, COLS - 1 do
-		local clip = new("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, AnchorPoint = Vector2.new(0, 1),
-			Position = UDim2.fromOffset(i * COL_W, FACE_BOT * HH), Size = UDim2.fromOffset(COL_W + 1, base), ZIndex = 3 }, liquid)
-		local img = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.HexFill, AnchorPoint = Vector2.new(0, 1),
-			Position = UDim2.new(0, -i * COL_W, 1, (1 - FACE_BOT) * HH), Size = UDim2.fromOffset(HW, HH), ZIndex = 3 }, clip)
-		new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(175, 242, 255), Color3.fromRGB(52, 150, 245)) }, img)
-		-- jasna krawędź powierzchni: drugi pasek tego samego obrazu, 4 px od góry słupka
-		local topClip = new("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, Size = UDim2.new(1, 0, 0, 4), ZIndex = 4 }, clip)
-		local topImg = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.HexFill, ImageColor3 = Color3.fromRGB(235, 253, 255),
-			Size = UDim2.fromOffset(HW, HH), ZIndex = 4 }, topClip)
-		cols[i + 1] = { clip = clip, topImg = topImg, x = -i * COL_W }
-	end
+	local kolor = kafelGalezi(node)
+	local cols, liquid = slupkiCieczy(rec.g, HEKS[kolor], base, COLS)
 	local h
 	h = { id = id, rec = rec, cols = cols, liquid = liquid, base = base, level = base, splash = 0, hits = 0, t0 = os.clock(),
-		nextGem = 0, glow0 = rec.glow and rec.glow.ImageTransparency or 1, charge = sound("charge", 0.22, 1.1) }
+		wylot = 0, lot = {}, cost = cost, gems0 = gems(), kroplaKolor = GALAZ_KOLOR[kolor]:Lerp(Color3.new(1, 1, 1), 0.45),
+		glow0 = rec.glow and rec.glow.ImageTransparency or 1, charge = sound("charge", 0.22, 1.1) }
 	h.conn = RunService.RenderStepped:Connect(function(dt)
 		local now = os.clock()
 		local p = math.clamp((now - h.t0) / HOLD_TIME, 0, 1)
@@ -655,11 +826,11 @@ local function startHold(id: string)
 		if rec.glow then
 			rec.glow.ImageTransparency = 0.45 - 0.4 * p + math.sin(now * 12) * 0.05
 		end
-		if now >= h.nextGem then
-			h.nextGem = now + 0.085 - 0.04 * p
-			flyGem(h)
+		while h.wylot < GEM_COUNT and now - h.t0 >= h.wylot * GEM_GAP do
+			wylotDiamentu(h)
 		end
-		if p >= 1 then
+		prowadzLot(h, now)
+		if p >= 1 and #h.lot == 0 then
 			completeHold()
 		end
 	end)
@@ -708,44 +879,67 @@ local function render(animate: string?, pulseId: string?)
 			local glow: ImageLabel? = nil
 			if st ~= "hid" then
 				glow = new("ImageLabel", { Name = "Glow", BackgroundTransparency = 1, Image = Icons.HexGlow, AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.fromOffset(HW / 2, HH / 2), Size = UDim2.fromOffset(HW * 704 / 512, HH * 640 / 472),
-					ImageColor3 = Color3.fromRGB(120, 220, 255), ImageTransparency = ok and 0.55 or 1, ZIndex = 1 }, g)
+					Position = UDim2.fromOffset(HW / 2, HH / 2), Size = UDim2.fromOffset(HW * 1.4, HH * 1.4),
+					ImageColor3 = Color3.fromRGB(255, 255, 255), ImageTransparency = ok and 0.5 or 1, ZIndex = 1 }, g)
 				if ok then -- dostępny i stać gracza: poświata oddycha
 					TS:Create(glow, TweenInfo.new(0.9, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { ImageTransparency = 0.8 }):Play()
 				end
 			end
-			local color = if st == "hid" then TILE.hid elseif st == "soon" then TILE.soon elseif isRoot and st == "own" then TILE.root
-				elseif full then TILE.own else TILE.open
-			new("ImageLabel", { Name = "Tile", BackgroundTransparency = 1, Image = Icons.HexTile, Size = UDim2.fromScale(1, 1),
-				ImageColor3 = color, ImageTransparency = st == "hid" and 0.2 or 0, ZIndex = 2 }, g)
+			-- wersja 4 kolorów (D-256): biały kafel, kolor gałęzi dopiero po zakupie (ciecz, potem cały kafel)
+			local kolor = kafelGalezi(node)
+			local obraz = if st == "hid" then HEKS.Szary elseif isRoot and st == "own" then HEKS.Zloty
+				elseif full then HEKS[kolor] else HEKS.Bialy
+			new("ImageLabel", { Name = "Tile", BackgroundTransparency = 1, Image = obraz, Size = UDim2.fromScale(1, 1),
+				ImageColor3 = if st == "soon" then SOON_TINT else Color3.new(1, 1, 1), ZIndex = 2 }, g)
 			local fill: Frame? = nil
+			local price: TextLabel? = nil
 			local sh = st == "own" and staticHeight(node) or 0
 			if sh > 0 then
-				fill = new("Frame", { Name = "Fill", BackgroundTransparency = 1, ClipsDescendants = true, AnchorPoint = Vector2.new(0, 1),
-					Position = UDim2.fromOffset(0, FACE_BOT * HH), Size = UDim2.fromOffset(HW, sh), ZIndex = 3 }, g)
-				local img = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.HexFill, AnchorPoint = Vector2.new(0, 1),
-					Position = UDim2.new(0, 0, 1, (1 - FACE_BOT) * HH), Size = UDim2.fromOffset(HW, HH), ZIndex = 3 }, fill)
-				new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(175, 242, 255), Color3.fromRGB(52, 150, 245)) }, img)
-				local topClip = new("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, Size = UDim2.new(1, 0, 0, 4), ZIndex = 4 }, fill)
-				new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.HexFill, ImageColor3 = Color3.fromRGB(235, 253, 255),
-					Position = UDim2.fromOffset(0, -(FACE_BOT * HH - sh)), Size = UDim2.fromOffset(HW, HH), ZIndex = 4 }, topClip)
+				local _, ciecz = slupkiCieczy(g, HEKS[kolor], sh, 1)
+				ciecz.Name = "Fill"
+				fill = ciecz
 			end
 			if st == "hid" then
-				label(g, "?", { Position = UDim2.fromOffset(0, HH * (FACE_CY - 0.24)), Size = UDim2.fromOffset(HW, HH * 0.48), TextScaled = true,
-					TextColor3 = Color3.fromRGB(176, 184, 214), ZIndex = 5 }, 3)
-				sc.Scale = 0.86
+				label(g, "?", { Position = UDim2.fromOffset(0, HH * (FACE_CY - 0.27)), Size = UDim2.fromOffset(HW, HH * 0.54), TextScaled = true,
+					TextColor3 = Color3.new(1, 1, 1), ZIndex = 5 }, 4)
 			else
-				new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = Icons[node.icon] or "", ScaleType = Enum.ScaleType.Fit,
+				local ikona = new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = Icons[node.icon] or "", ScaleType = Enum.ScaleType.Fit,
 					AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, HH * FACE_CY - HW * 0.13),
-					Size = UDim2.fromOffset(HW * 0.46, HW * 0.46), ImageTransparency = st == "soon" and 0.5 or 0, ZIndex = 5 }, g)
-				local name = label(g, node.name, { Name = "NodeName", AnchorPoint = Vector2.new(0.5, 0.5),
+					Size = UDim2.fromOffset(HW * 0.46, HW * 0.46), ImageTransparency = st == "soon" and 0.45 or 0, ZIndex = 5 }, g)
+				local komorka = STAT_KOMORKA[node.icon]
+				if komorka then -- statystyka: ikona ze wspólnego zestawu (D-256)
+					ikona.Image = STAT_ARKUSZ
+					ikona.ImageRectOffset = Vector2.new(komorka[1], komorka[2])
+					ikona.ImageRectSize = Vector2.new(128, 128)
+					ikona.Size = UDim2.fromOffset(HW * 0.4, HW * 0.4)
+				elseif node.icon == "HexHero" then -- HERO: głowa kota rasy gracza w medalionie (D-256)
+					local glowy = if okPortrety and type(Portrety) == "table" then Portrety.Glowa else nil
+					local rasa = player:GetAttribute("Race")
+					local glowa = if type(glowy) == "table" then (glowy[rasa] or glowy.Human) else nil
+					if glowa then
+						ikona.Image = glowa
+						ikona.ScaleType = Enum.ScaleType.Crop
+						ikona.BackgroundTransparency = 0
+						ikona.BackgroundColor3 = Color3.new(1, 1, 1)
+						ikona.Size = UDim2.fromOffset(HW * 0.38, HW * 0.38)
+						new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, ikona)
+						new("UIStroke", { Color = INK, Thickness = 3 }, ikona)
+					end
+				end
+				local nazwa = node.name
+				for pelna, skrot in pairs(SKROTY) do
+					if string.sub(nazwa, 1, #pelna) == pelna then
+						nazwa = skrot .. string.sub(nazwa, #pelna + 1)
+					end
+				end
+				local name = label(g, nazwa, { Name = "NodeName", AnchorPoint = Vector2.new(0.5, 0.5),
 					Position = UDim2.fromOffset(HW / 2, HH * FACE_CY + HW * 0.155), Size = UDim2.fromOffset(HW * 0.74, HW * 0.2),
 					TextScaled = true, TextWrapped = true, ZIndex = 6 }, 2.5)
 				new("UITextSizeConstraint", { MaxTextSize = 15, MinTextSize = 8 }, name)
 				local y2 = HH * FACE_CY + HW * 0.32
 				if st == "soon" then
 					label(g, "SOON", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2), Size = UDim2.fromOffset(HW * 0.5, 16),
-						TextSize = 14, TextColor3 = Color3.fromRGB(214, 170, 255), ZIndex = 6 })
+						TextSize = 15, TextColor3 = Color3.new(1, 1, 1), ZIndex = 6 })
 				elseif full then
 					label(g, isRoot and "OPEN" or "MAX", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2),
 						Size = UDim2.fromOffset(HW * 0.5, 16), TextSize = 15, TextColor3 = Color3.fromRGB(255, 226, 96), ZIndex = 6 })
@@ -756,8 +950,8 @@ local function render(animate: string?, pulseId: string?)
 						VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, row)
 					new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.Gem, ScaleType = Enum.ScaleType.Fit,
 						Size = UDim2.fromOffset(18, 16), LayoutOrder = 1, ZIndex = 6 }, row)
-					label(row, tostring(cost), { Size = UDim2.fromOffset(0, 17), AutomaticSize = Enum.AutomaticSize.X, TextSize = 15,
-						TextColor3 = ok and GEM_BLUE or NO_MONEY, LayoutOrder = 2, ZIndex = 6 })
+					price = label(row, Liczby.skrot(cost), { Name = "Price", Size = UDim2.fromOffset(0, 17), AutomaticSize = Enum.AutomaticSize.X,
+						TextSize = 16, TextColor3 = ok and Color3.new(1, 1, 1) or NO_MONEY, LayoutOrder = 2, ZIndex = 6 })
 					if st == "own" then
 						label(g, l .. "/" .. node.max, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW * 0.8, HH * 0.14),
 							Size = UDim2.fromOffset(44, 16), TextSize = 14, TextColor3 = Color3.fromRGB(255, 226, 96), ZIndex = 7 })
@@ -768,13 +962,13 @@ local function render(animate: string?, pulseId: string?)
 			local hit = new("TextButton", { Name = "Hit", Text = "", BackgroundTransparency = 1, AutoButtonColor = false,
 				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, HH * FACE_CY), Size = UDim2.fromOffset(HW * 0.72, HH * 0.78),
 				ZIndex = 8 }, g)
-			local rec = { g = g, sc = sc, glow = glow, node = node, st = st, fill = fill }
+			local rec = { g = g, sc = sc, glow = glow, node = node, st = st, fill = fill, price = price }
 			recs[id] = rec
 			hit.MouseEnter:Connect(function()
 				hoverId = id
 				g.ZIndex = 3
 				if not (hold and hold.id == id) then
-					TS:Create(sc, QUICK, { Scale = st == "hid" and 0.9 or 1.06 }):Play()
+					TS:Create(sc, QUICK, { Scale = st == "hid" and 1.03 or 1.06 }):Play()
 				end
 				placeTooltip()
 			end)
@@ -785,7 +979,7 @@ local function render(animate: string?, pulseId: string?)
 				g.ZIndex = st == "hid" and 1 or 2
 				cancelHold(id)
 				if not (hold and hold.id == id) then
-					TS:Create(sc, QUICK, { Scale = st == "hid" and 0.86 or 1 }):Play()
+					TS:Create(sc, QUICK, { Scale = 1 }):Play()
 				end
 				placeTooltip()
 			end)
@@ -807,7 +1001,7 @@ local function render(animate: string?, pulseId: string?)
 				sc.Scale = 1.3
 				TS:Create(sc, POP, { Scale = 1 }):Play()
 			elseif animate == "all" or (animate == "new" and not shown[id]) then
-				local target = st == "hid" and 0.86 or 1
+				local target = 1
 				sc.Scale = 0
 				local delay = animate == "all" and node.depth * 0.07 or 0.12
 				TS:Create(sc, TweenInfo.new(0.34, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, delay), { Scale = target }):Play()
@@ -815,7 +1009,7 @@ local function render(animate: string?, pulseId: string?)
 		end
 	end
 	shown = nowShown
-	gemText.Text = tostring(gems())
+	pokazLicznik(gems())
 	clampMap()
 	placeTooltip()
 end
@@ -854,16 +1048,18 @@ local function selectTab(tab: string)
 	hoverId = nil
 	fxLayer:ClearAllChildren()
 	for id, tb in pairs(tabButtons) do
-		local active = id == tab
-		local c = active and Color3.fromRGB(255, 176, 64) or Color3.fromRGB(58, 52, 92)
-		tb.b.BackgroundColor3, tb.sq.BackgroundColor3 = c, c
-		tb.shine.Visible = active
-		tb.t.TextColor3 = active and Color3.new(1, 1, 1) or Color3.fromRGB(176, 172, 206)
+		tb.b.Image = if id == tab then D.ZakladkaZolta else D.ZakladkaNiebieska
 	end
-	zoom = (UIS.TouchEnabled and not UIS.MouseEnabled) and 1.5 or 1.2
-	applyScale()
 	shown = {}
 	render("all")
+	-- na start całe widoczne drzewo mieści się w oknie (makieta 05); na dotyku nie mniej niż 1.0, żeby heks dało się trafić palcem
+	local dotyk = UIS.TouchEnabled and not UIS.MouseEnabled
+	local view = widok()
+	local bw = (bounds.maxX - bounds.minX) + HW * 1.2
+	local bh = (bounds.maxY - bounds.minY) + HH * 1.15
+	local pasuje = math.min(view.X / bw, view.Y / bh) / (view.X / DESIGN_W)
+	zoom = math.clamp(math.min(if dotyk then 1.5 else 1.2, if dotyk then math.max(pasuje, 1) else pasuje), ZOOM_MIN, ZOOM_MAX)
+	applyScale()
 	centerMap()
 	clampMap()
 end
@@ -882,7 +1078,7 @@ local function open()
 	closing = false
 	gui.Enabled = true
 	backdrop.BackgroundTransparency = 0.45
-	panelScale.Scale = 1
+	animScale.Scale = 1
 	task.defer(selectTab, "Player")
 end
 
@@ -895,7 +1091,7 @@ local function close()
 	cancelHold(nil)
 	tip.Visible = false
 	TS:Create(backdrop, TweenInfo.new(0.15), { BackgroundTransparency = 1 }):Play()
-	local t = TS:Create(panelScale, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Scale = 0.85 })
+	local t = TS:Create(animScale, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Scale = 0.85 })
 	t.Completed:Connect(function()
 		if closing then
 			gui.Enabled = false
@@ -923,8 +1119,8 @@ local function refresh()
 	for id, l in pairs(levels) do
 		local node = Data.Nodes[id]
 		if node and node.branch == "Skills" and l >= 1 and (before[id] or 0) == 0 and gui.Enabled then
-			showToast(node.stat == "SkillSlots" and "SKILL SLOT UNLOCKED!  OPEN EQUIPMENT > SKILLS"
-				or ("NEW SKILL: " .. node.name .. "!  EQUIP IT IN EQUIPMENT > SKILLS"))
+			showToast(node.stat == "SkillSlots" and "SKILL SLOT UNLOCKED!"
+				or ("NEW SKILL: " .. node.name .. "!"))
 		end
 	end
 	if gui.Enabled then
@@ -936,7 +1132,9 @@ player:GetAttributeChangedSignal("SkillTree"):Connect(refresh)
 player:GetAttributeChangedSignal("Class"):Connect(refresh) -- inna klasa = inne węzły gałęzi umiejętności
 player:GetAttributeChangedSignal("Gems"):Connect(function()
 	updateAlert()
-	gemText.Text = tostring(gems())
+	if not hold then
+		pokazLicznik(gems())
+	end
 	if gui.Enabled and not hold then
 		render(nil) -- ceny zmieniają kolor (stać / nie stać)
 	end
@@ -984,9 +1182,14 @@ end)
 ------------------------------------------------------------ wczytanie grafik z góry
 task.spawn(function()
 	local holder = new("Folder", { Name = "Preload" }, nil)
-	local list = { bgImage }
+	local list = table.clone(art)
 	for name, id in pairs(Icons) do
 		if string.sub(name, 1, 3) == "Hex" or name == "Gem" then
+			table.insert(list, new("ImageLabel", { Image = id }, holder))
+		end
+	end
+	for _, id in pairs(HEKS) do
+		if type(id) == "string" then
 			table.insert(list, new("ImageLabel", { Image = id }, holder))
 		end
 	end

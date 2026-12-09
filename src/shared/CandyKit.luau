@@ -49,4 +49,27 @@ return {
 		Anuluj = "rbxassetid://136135573858171",
 		ROtworu = 0.2459,
 	},
+	-- okno drzewka umiejętności (makieta 05): prostokąty w pikselach ekranu projektu 1920 × 1080
+	-- (tools/drzewko_candy_czesci.py); Heks.Lico* = lico kafla w ułamkach wysokości obrazu
+	Drzewko = {
+		Okno = { "rbxassetid://121459153696156", "rbxassetid://95197648054573", "rbxassetid://101968212351912", "rbxassetid://134588356941499" },
+		Panel = { 97, 36, 1823, 1036 },
+		Baner = { 623, 42, 1299, 149 },
+		Mapa = { 156, 191, 1767, 982 },
+		Heks = {
+			Bialy = "rbxassetid://72762599209388",
+			Niebieski = "rbxassetid://89873917238801",
+			Zielony = "rbxassetid://124156064914179",
+			Fioletowy = "rbxassetid://100927361671762",
+			Zloty = "rbxassetid://118615498131167",
+			Szary = "rbxassetid://71495529698096",
+			Obraz = { 256, 242 },
+			LicoGora = 0.0256,
+			LicoDol = 0.8436,
+		},
+		ZakladkaZolta = "rbxassetid://107188908986624",
+		ZakladkaNiebieska = "rbxassetid://116012281434180",
+		Licznik = "rbxassetid://132979057329114",
+	},
+	X = "rbxassetid://82090292590443",
 }

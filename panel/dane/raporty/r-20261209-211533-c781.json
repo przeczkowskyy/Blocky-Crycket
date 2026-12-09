@@ -1,0 +1,21 @@
+{
+ "id": "r-20261209-211533-c781",
+ "tytul": "Drzewko skilli Candy Sky w grze (makiety 05–07)",
+ "opis_md": "Drzewko skilli w stylu Candy Sky jest w grze, według makiet 05–07 i D-256.\n\n- Okno złożone z części wygenerowanych w Higgsfield (rama, baner, pole mapy, 6 kafli heksów, zakładki, licznik), z żywymi tekstami.\n- Kafle są białe. Kolor gałęzi pojawia się dopiero po pełnym zakupie, a poziom częściowy to ciecz od dołu.\n- Skróty STR I, CON I, INT I, DEX I. W środku głowa rasy gracza.\n- Podpowiedź to karta Candy z nagłówkiem w kolorze gałęzi.\n- Przytrzymanie heksa: 11 Diamentów leci łukiem z licznika w oknie (0,5 s), licznik i cena odliczają się, puszczenie oddaje.\n- Sprawdzone w Play bez kupowania. Do obejrzenia przez Pawła: animacja napełniania (agent nie trzymał heksa, żeby nie zmienić zapisu) i telefon.\n\nZrzuty: zakładka PLAYER, karta po najechaniu (przed poprawką zoomu startowego), zakładka PETS.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-09T21:15:33+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterPlayerScripts.Client.SkillTreeClient",
+   "etykieta": "StarterPlayerScripts.Client.SkillTreeClient"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}
