@@ -10498,7 +10498,79 @@
       "processed": "assets/processed/CandyHud/CandyHudQuestTab.png",
       "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
       "updated_at": "2026-12-09T17:00:27+00:00"
+    },
+    "CandyHudQuestTabOpen": {
+      "created_at": "2026-12-09T17:13:11+00:00",
+      "history": [],
+      "category": "button",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/CandyHud/CandyHudQuestTabOpen.png",
+      "usage": "HUD Candy Sky: zakladka szuflady questow, strzalka w prawo (schowaj); z CandyHudQuestTab, tools/hud_candy_build_gui.py czesci",
+      "updated_at": "2026-12-09T17:13:11+00:00"
+    },
+    "CandyPortraitHuman": {
+      "created_at": "2026-12-09T17:13:11+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/RacePortraits/PortraitHuman_v2.png",
+      "usage": "HUD Candy Sky: glowa rasy w ramce portretu (bez zlotej ramki); ten sam obraz co w RaceFrameHuman_v2",
+      "updated_at": "2026-12-09T17:13:11+00:00"
+    },
+    "CandyPortraitDemon": {
+      "created_at": "2026-12-09T17:13:11+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/RacePortraits/PortraitDemon_v2.png",
+      "usage": "HUD Candy Sky: glowa rasy w ramce portretu (bez zlotej ramki); ten sam obraz co w RaceFrameDemon_v2",
+      "updated_at": "2026-12-09T17:13:11+00:00"
+    },
+    "CandyPortraitDarkElf": {
+      "created_at": "2026-12-09T17:13:11+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/RacePortraits/PortraitDarkElf_v2.png",
+      "usage": "HUD Candy Sky: glowa rasy w ramce portretu (bez zlotej ramki); ten sam obraz co w RaceFrameDarkElf_v2",
+      "updated_at": "2026-12-09T17:13:11+00:00"
+    },
+    "CandyPortraitElf": {
+      "created_at": "2026-12-09T17:13:11+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/RacePortraits/PortraitElf_v2.png",
+      "usage": "HUD Candy Sky: glowa rasy w ramce portretu (bez zlotej ramki); ten sam obraz co w RaceFrameElf_v2",
+      "updated_at": "2026-12-09T17:13:11+00:00"
+    },
+    "CandyPortraitOrc": {
+      "created_at": "2026-12-09T17:13:12+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/RacePortraits/PortraitOrc_v2.png",
+      "usage": "HUD Candy Sky: glowa rasy w ramce portretu (bez zlotej ramki); ten sam obraz co w RaceFrameOrc_v2",
+      "updated_at": "2026-12-09T17:13:12+00:00"
+    },
+    "CandyPortraitGoblin": {
+      "created_at": "2026-12-09T17:13:12+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/RacePortraits/PortraitGoblin_v2.png",
+      "usage": "HUD Candy Sky: glowa rasy w ramce portretu (bez zlotej ramki); ten sam obraz co w RaceFrameGoblin_v2",
+      "updated_at": "2026-12-09T17:13:12+00:00"
+    },
+    "CandyPortraitDemigod": {
+      "created_at": "2026-12-09T17:13:12+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/RacePortraits/PortraitDemigod_v2.png",
+      "usage": "HUD Candy Sky: glowa rasy w ramce portretu (bez zlotej ramki); ten sam obraz co w RaceFrameDemigod_v2",
+      "updated_at": "2026-12-09T17:13:12+00:00"
     }
   },
-  "updated_at": "2026-12-09T17:00:27+00:00"
+  "updated_at": "2026-12-09T17:13:12+00:00"
 }

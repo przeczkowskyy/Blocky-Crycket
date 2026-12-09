@@ -2039,6 +2039,7 @@ Rozstrzyga w części: D-255 (dokładność; kafelki z nazwą i mniejszą liczb�
 Gra: bc
 
 Szczegóły: zdanie agenta (D-114) — A, trzy cyfry znaczące, ceny pełną liczbą do 999 999; w kafelkach ekwipunku sama ikona i liczba. Paweł sprawdzał „10.95K”, czyli cztery cyfry: na karcie broni ze skrótami nazw mieści się bez zmniejszania (obraz 16), w kafelkach ekwipunku tylko bez nazwy. Trzy cyfry gubią poniżej 1% wartości; dwie (1.2K) gubią do ok. 8% tuż nad tysiącem (1 299 → 1.2K), więc nadają się najwyżej na małe kafelki statystyk w ekwipunku. Obcinanie w dół, żeby gracz nigdy nie widział więcej, niż ma. Makiety: raport `r-20261207-230349-f49a` (obrazy 11–14), opisy w [[Okno ekwipunku]] i [[HUD]].
+- **Stan 9.12:** funkcja już jest — `src/shared/Liczby.luau`, tymczasowo: pełna liczba poniżej 10 000, od 10 000 skrót z najwyżej czterema cyframi (10.95K, 109.5K, 1.095M), ucinany w dół. Odpowiedź na to pytanie zmienia tylko jedną stałą (`PROG`) i ewentualny wyjątek dla cen.
 **Odpowiedź:**
 
 ## 191. Przerysować ikony przedmiotów pod Candy Sky?

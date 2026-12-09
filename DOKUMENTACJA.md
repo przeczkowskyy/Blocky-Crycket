@@ -187,7 +187,7 @@ LoadingScreen (ScreenGui)
   - `PortraitSlot`: puste miejsce na awatar.
   - `XPBar` + `XPFill`: zielony pasek XP, ukryty przy 0.
   - `Level`: złota cyfra poziomu.
-  - Pigułki **Złota** i **Diamentów** z ikonami. Liczby mają separator tysięcy („125 430”). Decyzja D-252 (Paweł, 7.12.2026): duże liczby w całej grze mają dostać skrót literowy (K, M i dalej) — jeszcze nie wdrożone, progi w pytaniu 190. Kroje pisma UI: Luckiest Guy + Fredoka (D-254); ustalenia nowego okna ekwipunku: D-255.
+  - Pigułki **Złota** i **Diamentów** z ikonami. Liczby mają separator tysięcy („125 430”). Decyzja D-252 (Paweł, 7.12.2026): duże liczby w całej grze mają dostać skrót literowy (K, M i dalej) — wspólna funkcja `src/shared/Liczby.luau` jest od 9.12.2026 (próg tymczasowy 10 000, pytanie 190), okna przejdą na nią przy przebudowie pod Candy Sky; nowy HUD: builder `tools/hud_candy_build_gui.py`, czeka na wgranie grafik. Kroje pisma UI: Luckiest Guy + Fredoka (D-254); ustalenia nowego okna ekwipunku: D-255.
 - **Przyciski:**
   - Rozmiar 150 px przy 1080p. Figma ma 128 px; przyciski zostały powiększone na prośbę Game Directora.
   - Odstęp 21 px, 40 px od boku, dół kolumny 160 px od dolnej krawędzi.
