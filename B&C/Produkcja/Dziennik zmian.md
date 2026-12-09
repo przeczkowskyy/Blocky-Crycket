@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-09 wieczór · Claude Code u Karola (publikacja gry, Rojo u Karola)
+- **Polecenie Karola (czat):** „Zrób publikację i połącz się sam w Robloxie z Rojo”, potem „restartuj Studio” i „na przyszłość nie pytaj mnie o takie rzeczy […] pozwalam na takie zabiegi” (restart Studio, wtyczki, Rojo).
+- **Publikacja:** `tools/publikacja_bc.py --sprawdz` (23 pakiety OK) → `--wydanie` (znacznik `Wydanie` 19:10, kontrola zgodna) → Plik → Opublikuj (Alt+P; czas aktualizacji miejsca przeskoczył z 19:08 na **19:11:55**) → `--proby` (znacznik zdjęty, kontrola zgodna). W wersji: karczma w stylu jasnej sali, szybki ekran ładowania, dwuklik w ekwipunku i to, co Paweł wdrożył do tej chwili (HUD i okno petów Candy Sky). Gra dalej prywatna. Na telefonie jeszcze nikt nie sprawdził.
+- **Rojo u Karola:** na komputerze nie było ani Rojo, ani wtyczki w Studio. Pobrane oficjalne Rojo 7.6.1 (GitHub `rojo-rbx/rojo`, do `%LOCALAPPDATA%ojo-7.6.1`, poza repo), wtyczka `rojo plugin install`, restart Studio, `rojo serve` w zminimalizowanym oknie, w Studio Connect — połączone, pliki z repo w Studio (m.in. `CandyOkno`, `Liczby`).
+- **Błąd w pliku Pawła:** `rojo serve` nie startował — `src/gui/OknoPetow.model.json` ma ułamkowe przesunięcie w `Panel.Size` (1740.0 × 1000.0), czego Rojo 7.6.1 nie przyjmuje. Pliku Pawła nie ruszałem: u Karola działa lokalny projekt `karol.lokalny.project.json` (kopia `default.project.json` z `globIgnorePaths` na ten jeden plik, wyłączony z gita przez `.git/info/exclude`), więc okno petów w Studio zostaje takie, jak wgrał je Paweł. Zadanie dla Pawła w [[Zadania]].
+- **Notatki:** [[Zadania]].
+
 ## 2026-12-09 wieczór · Claude Code u Karola (ekwipunek: dwuklik zakłada przedmiot)
 - **Polecenie Karola (czat):** „Dodaj funkcję, że po szybkim dwukrotnym kliknięciu itemu w EQ — automatycznie się zakłada, bez konieczności przeciągania”.
 - **Zrobione:** `src/client/EquipmentPanelClient.client.luau` — dwuklik / dwa dotknięcia (do 0,4 s) w plecaku zakłada przedmiot do jego slotu (zamiana z założonym), na założonym — zdejmuje do plecaka; ten sam ruch co przeciągnięcie. Do Studio wgrane wprost (serwer Rojo nie działał), z punktami ChangeHistory. Próba w Play ze znacznikiem: broń → plecak (slot 1) → z powrotem w ręce, pojedyncze kliknięcie bez zmian, bez błędów.
