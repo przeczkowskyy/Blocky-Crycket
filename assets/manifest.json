@@ -10338,12 +10338,16 @@
       "created_at": "2026-12-08T22:01:16+00:00",
       "history": [],
       "category": "keyart",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "usage": "Tlo nowego ekranu ladowania (koty, kuznia, farmienie, pety, krainy; bez nazwy gry) - makieta, pytanie 197",
       "raw": "assets/raw/EkranLadowania/tlo_koty_v2_enchanter.png",
       "processed": "assets/processed/EkranLadowania/KeyArtKoty.jpg",
       "notes": "Higgsfield job 83df06fb-16ac-47ab-a5fb-dceb3a59ae58 (wersja 2: stoisko enchantera zamiast stojaka z bronia; wersja 1: 8b35238b-fe79-4d37-8dff-904bdb3e30ed), nano_banana_2_1, 2k, Pawel 8.12; nie wgrane, nie zaakceptowane",
-      "updated_at": "2026-12-08T22:05:15+00:00"
+      "updated_at": "2026-12-09T17:21:11+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:21:11+00:00",
+      "approved_sha256": "ba682b8c3981d51f17ee48eb8b735230c511123593522d3684e2f07be17aedca",
+      "roblox_image": "114606283590758"
     },
     "LosRzadkoscCommon": {
       "created_at": "2026-12-08T23:47:30+00:00",
@@ -10404,173 +10408,249 @@
       "created_at": "2026-12-09T17:00:25+00:00",
       "history": [],
       "category": "button",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/CandyHud/CandyHudBtnTeleport.png",
       "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
-      "updated_at": "2026-12-09T17:00:25+00:00"
+      "updated_at": "2026-12-09T17:20:11+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:11+00:00",
+      "approved_sha256": "e430f777e18510b51a4de52a417b9e0533d7f4ae2f4da43e75bc349940d3c3a8",
+      "roblox_image": "118451754553194"
     },
     "CandyHudBtnEquipment": {
       "created_at": "2026-12-09T17:00:25+00:00",
       "history": [],
       "category": "button",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/CandyHud/CandyHudBtnEquipment.png",
       "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
-      "updated_at": "2026-12-09T17:00:25+00:00"
+      "updated_at": "2026-12-09T17:20:12+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:12+00:00",
+      "approved_sha256": "bd412a09e8cbd367a92ce83b77fb6b13ecebb0b1af684af181a0c2bacab38e74",
+      "roblox_image": "98525978022713"
     },
     "CandyHudBtnSkills": {
       "created_at": "2026-12-09T17:00:25+00:00",
       "history": [],
       "category": "button",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/CandyHud/CandyHudBtnSkills.png",
       "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
-      "updated_at": "2026-12-09T17:00:25+00:00"
+      "updated_at": "2026-12-09T17:20:12+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:12+00:00",
+      "approved_sha256": "cf82a2b76805f5184e1c7be12256be5b6be822a39a8d0204eee6b867a4f7f0b2",
+      "roblox_image": "134559121819618"
     },
     "CandyHudBtnPets": {
       "created_at": "2026-12-09T17:00:26+00:00",
       "history": [],
       "category": "button",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/CandyHud/CandyHudBtnPets.png",
       "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
-      "updated_at": "2026-12-09T17:00:26+00:00"
+      "updated_at": "2026-12-09T17:20:53+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:53+00:00",
+      "approved_sha256": "b97abe979afc88413f31cdc2a4186e38da27cc5ab541db8feaab23346cb82855",
+      "roblox_image": "136772494675768"
     },
     "CandyHudBtnIndex": {
       "created_at": "2026-12-09T17:00:26+00:00",
       "history": [],
       "category": "button",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/CandyHud/CandyHudBtnIndex.png",
       "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
-      "updated_at": "2026-12-09T17:00:26+00:00"
+      "updated_at": "2026-12-09T17:20:53+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:53+00:00",
+      "approved_sha256": "fb9fb26441a765e09cf41246b3f40a00deff559cefca2eb02338509efbb3e76d",
+      "roblox_image": "110914631857512"
     },
     "CandyHudBtnShop": {
       "created_at": "2026-12-09T17:00:26+00:00",
       "history": [],
       "category": "button",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/CandyHud/CandyHudBtnShop.png",
       "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
-      "updated_at": "2026-12-09T17:00:26+00:00"
+      "updated_at": "2026-12-09T17:20:54+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:53+00:00",
+      "approved_sha256": "dae3d219f3f36405e682cd629d2cb53f0ce4b5f32231db1b455973dd0e4a7fdd",
+      "roblox_image": "116721023002589"
     },
     "CandyHudCounterFish": {
       "created_at": "2026-12-09T17:00:26+00:00",
       "history": [],
       "category": "button",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/CandyHud/CandyHudCounterFish.png",
       "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
-      "updated_at": "2026-12-09T17:00:26+00:00"
+      "updated_at": "2026-12-09T17:20:10+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:10+00:00",
+      "approved_sha256": "7fe69afddb118473b6033201670f40a14052b8233c85a2e5cf8a5d2a24fb60c0",
+      "roblox_image": "122400051403000"
     },
     "CandyHudCounterGems": {
       "created_at": "2026-12-09T17:00:26+00:00",
       "history": [],
       "category": "button",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/CandyHud/CandyHudCounterGems.png",
       "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
-      "updated_at": "2026-12-09T17:00:26+00:00"
+      "updated_at": "2026-12-09T17:20:10+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:10+00:00",
+      "approved_sha256": "3729a1915c24b3f90cbe8d1eedacb5598f3ba1f943da027dba91710d92e05af8",
+      "roblox_image": "77943415486212"
     },
     "CandyHudPortraitFrame": {
       "created_at": "2026-12-09T17:00:27+00:00",
       "history": [],
       "category": "button",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/CandyHud/CandyHudPortraitFrame.png",
       "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
-      "updated_at": "2026-12-09T17:00:27+00:00"
+      "updated_at": "2026-12-09T17:20:10+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:10+00:00",
+      "approved_sha256": "ea98332a3f6d4493a4c14130bdfeef10aab81d2f6fb6f7eecfbd34c925a68590",
+      "roblox_image": "75423763963612"
     },
     "CandyHudXpBar": {
       "created_at": "2026-12-09T17:00:27+00:00",
       "history": [],
       "category": "button",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/CandyHud/CandyHudXpBar.png",
       "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
-      "updated_at": "2026-12-09T17:00:27+00:00"
+      "updated_at": "2026-12-09T17:20:11+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:11+00:00",
+      "approved_sha256": "78683aaf91366a8004480f27f5b908552d3018598e938a7c6b7a59ba739e6f3f",
+      "roblox_image": "79050593999211"
     },
     "CandyHudQuestTab": {
       "created_at": "2026-12-09T17:00:27+00:00",
       "history": [],
       "category": "button",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/CandyHud/CandyHudQuestTab.png",
       "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
-      "updated_at": "2026-12-09T17:00:27+00:00"
+      "updated_at": "2026-12-09T17:20:11+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:11+00:00",
+      "approved_sha256": "08e74091b5400bb7e8682ad4bd3280df28e0f546b02c6daf609fe0483f031995",
+      "roblox_image": "74504227569773"
     },
     "CandyHudQuestTabOpen": {
       "created_at": "2026-12-09T17:13:11+00:00",
       "history": [],
       "category": "button",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/CandyHud/CandyHudQuestTabOpen.png",
       "usage": "HUD Candy Sky: zakladka szuflady questow, strzalka w prawo (schowaj); z CandyHudQuestTab, tools/hud_candy_build_gui.py czesci",
-      "updated_at": "2026-12-09T17:13:11+00:00"
+      "updated_at": "2026-12-09T17:20:11+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:11+00:00",
+      "approved_sha256": "758d857bf5eb220e35df48ddf939312d54fdfc2e3f3c5664f304e93df4df4927",
+      "roblox_image": "114694761850156"
     },
     "CandyPortraitHuman": {
       "created_at": "2026-12-09T17:13:11+00:00",
       "history": [],
       "category": "icon",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/RacePortraits/PortraitHuman_v2.png",
       "usage": "HUD Candy Sky: glowa rasy w ramce portretu (bez zlotej ramki); ten sam obraz co w RaceFrameHuman_v2",
-      "updated_at": "2026-12-09T17:13:11+00:00"
+      "updated_at": "2026-12-09T17:20:54+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:54+00:00",
+      "approved_sha256": "cce9fa731499ea3fab1ada3846000d81dc2557490a26ab46ec423731cd03c1b1",
+      "roblox_image": "101327575907847"
     },
     "CandyPortraitDemon": {
       "created_at": "2026-12-09T17:13:11+00:00",
       "history": [],
       "category": "icon",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/RacePortraits/PortraitDemon_v2.png",
       "usage": "HUD Candy Sky: glowa rasy w ramce portretu (bez zlotej ramki); ten sam obraz co w RaceFrameDemon_v2",
-      "updated_at": "2026-12-09T17:13:11+00:00"
+      "updated_at": "2026-12-09T17:20:54+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:54+00:00",
+      "approved_sha256": "0beb6589400d02457f511f502f617e1f17d1169c42dd935da66b123868464daa",
+      "roblox_image": "121002843896513"
     },
     "CandyPortraitDarkElf": {
       "created_at": "2026-12-09T17:13:11+00:00",
       "history": [],
       "category": "icon",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/RacePortraits/PortraitDarkElf_v2.png",
       "usage": "HUD Candy Sky: glowa rasy w ramce portretu (bez zlotej ramki); ten sam obraz co w RaceFrameDarkElf_v2",
-      "updated_at": "2026-12-09T17:13:11+00:00"
+      "updated_at": "2026-12-09T17:20:54+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:54+00:00",
+      "approved_sha256": "8467af215ec211155e523549e7faf76b367c1198bba6083b07dcaae15892e6dc",
+      "roblox_image": "87332995971474"
     },
     "CandyPortraitElf": {
       "created_at": "2026-12-09T17:13:11+00:00",
       "history": [],
       "category": "icon",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/RacePortraits/PortraitElf_v2.png",
       "usage": "HUD Candy Sky: glowa rasy w ramce portretu (bez zlotej ramki); ten sam obraz co w RaceFrameElf_v2",
-      "updated_at": "2026-12-09T17:13:11+00:00"
+      "updated_at": "2026-12-09T17:20:55+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:54+00:00",
+      "approved_sha256": "07555b17efd61f4b29228275778d6e99cbe984ca4a2cfa26d30e119e0be3d630",
+      "roblox_image": "77159917680136"
     },
     "CandyPortraitOrc": {
       "created_at": "2026-12-09T17:13:12+00:00",
       "history": [],
       "category": "icon",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/RacePortraits/PortraitOrc_v2.png",
       "usage": "HUD Candy Sky: glowa rasy w ramce portretu (bez zlotej ramki); ten sam obraz co w RaceFrameOrc_v2",
-      "updated_at": "2026-12-09T17:13:12+00:00"
+      "updated_at": "2026-12-09T17:20:55+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:55+00:00",
+      "approved_sha256": "b6f0be6d9169d82f1a97a2d5c6d7f831884180e719e5ac12a0b275dcd059b31f",
+      "roblox_image": "86804292143920"
     },
     "CandyPortraitGoblin": {
       "created_at": "2026-12-09T17:13:12+00:00",
       "history": [],
       "category": "icon",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/RacePortraits/PortraitGoblin_v2.png",
       "usage": "HUD Candy Sky: glowa rasy w ramce portretu (bez zlotej ramki); ten sam obraz co w RaceFrameGoblin_v2",
-      "updated_at": "2026-12-09T17:13:12+00:00"
+      "updated_at": "2026-12-09T17:20:55+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:20:55+00:00",
+      "approved_sha256": "774b3093ec0b96a0016fd9d5ca9e5a1e05b2133e1a0d4efc6cf998a7e22737ba",
+      "roblox_image": "82439621724887"
     },
     "CandyPortraitDemigod": {
       "created_at": "2026-12-09T17:13:12+00:00",
       "history": [],
       "category": "icon",
-      "status": "awaiting_approval",
+      "status": "in_roblox",
       "processed": "assets/processed/RacePortraits/PortraitDemigod_v2.png",
       "usage": "HUD Candy Sky: glowa rasy w ramce portretu (bez zlotej ramki); ten sam obraz co w RaceFrameDemigod_v2",
-      "updated_at": "2026-12-09T17:13:12+00:00"
+      "updated_at": "2026-12-09T17:21:11+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T17:21:11+00:00",
+      "approved_sha256": "17da26eba8f2ce43a0e7bebc340d1040ec54e3d2d49333446f88683d403c94f4",
+      "roblox_image": "81205307610877"
     }
   },
-  "updated_at": "2026-12-09T17:13:12+00:00"
+  "updated_at": "2026-12-09T17:21:11+00:00"
 }

@@ -19,4 +19,14 @@ return {
 		Goblin = { 0.15625, 0.82914, 0.68945, 0.14209 },
 		Demigod = { 0.15234, 0.82914, 0.69727, 0.14209 },
 	},
+	-- głowa rasy bez ramki (CandyPortrait<Id>) — HUD Candy Sky: PlayerPanel.Portrait
+	Glowa = {
+		Human = "rbxassetid://101327575907847",
+		Demon = "rbxassetid://121002843896513",
+		DarkElf = "rbxassetid://87332995971474",
+		Elf = "rbxassetid://77159917680136",
+		Orc = "rbxassetid://86804292143920",
+		Goblin = "rbxassetid://82439621724887",
+		Demigod = "rbxassetid://81205307610877",
+	},
 }

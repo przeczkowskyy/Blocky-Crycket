@@ -28,7 +28,80 @@ local RUCH = TweenInfo.new(0.28, Enum.EasingStyle.Quart, Enum.EasingDirection.Ou
 type Quest = { nazwa: string, opis: string, postep: number, cel: number, nagroda: number, waluta: string, gotowe: boolean? }
 local questy: { Quest } = {}
 
+-- Candy Sky (D-249, makieta 38, tools/hud_candy_build_gui.py): wiersz z paskiem postępu, plakietka READY, czerwona
+-- kropka na zakładce, panel tak wysoki, ile jest questów. Rozpoznawany po plakietce Ready; bez niej dawna szuflada.
+local candy = drawer:FindFirstChild("Ready") ~= nil
+local Liczby = if candy then require(RS:WaitForChild("Shared"):WaitForChild("Liczby")) else nil
+local SZUFLADA_W, SZUFLADA_H = 512, 542 -- wymiary z buildera (px na ekranie 1080)
+local gotowych = 0
+local otwarta = false
+
+local function kropka()
+	if not candy then
+		return
+	end
+	local dot = tab:FindFirstChild("Dot") :: Frame?
+	if dot then
+		dot.Visible = gotowych > 0 and not otwarta
+		local licznik = dot:FindFirstChild("Count") :: TextLabel?
+		if licznik then
+			licznik.Text = tostring(gotowych)
+		end
+	end
+end
+
+local function rysujCandy()
+	local n = math.min(#questy, 3)
+	gotowych = 0
+	for i = 1, 3 do
+		local w = drawer:WaitForChild("Quest" .. i) :: Frame
+		local q = questy[i]
+		w.Visible = q ~= nil
+		if q then
+			local gotowe = q.gotowe or q.postep >= q.cel
+			if gotowe then
+				gotowych += 1
+			end
+			local pasek = w:WaitForChild("Bar") :: Frame
+			local wyp = pasek:WaitForChild("Fill") :: Frame
+			local u = math.clamp(q.postep / math.max(q.cel, 1), 0, 1);
+			(w:WaitForChild("Name") :: TextLabel).Text = q.nazwa;
+			(w:WaitForChild("Desc") :: TextLabel).Text = q.opis;
+			(pasek:WaitForChild("Text") :: TextLabel).Text = (Liczby :: any).ulamek(math.min(q.postep, q.cel), q.cel)
+			wyp.Visible = u > 0
+			wyp.Size = UDim2.fromScale(u, 1)
+			wyp.BackgroundColor3 = if gotowe then Color3.fromRGB(255, 200, 46) else Color3.fromRGB(98, 208, 86);
+			(w:WaitForChild("Reward") :: TextLabel).Text = "+" .. (Liczby :: any).skrot(q.nagroda);
+			(w:WaitForChild("RewardIcon") :: ImageLabel).Image = IKONY[q.waluta] or "";
+			(w:WaitForChild("Check") :: Frame).Visible = gotowe
+			w.BackgroundColor3 = if gotowe then Color3.fromRGB(236, 252, 226) else Color3.fromRGB(250, 253, 255)
+			local obrys = w:FindFirstChildOfClass("UIStroke")
+			if obrys then
+				obrys.Color = if gotowe then Color3.fromRGB(120, 200, 96) else Color3.fromRGB(132, 178, 214)
+			end
+		end
+	end
+	(drawer:WaitForChild("Empty") :: Frame).Visible = n == 0
+	local ready = drawer:WaitForChild("Ready") :: Frame
+	ready.Visible = gotowych > 0;
+	(ready:WaitForChild("Text") :: TextLabel).Text = gotowych .. " READY"
+	-- panel kończy się pod ostatnim wierszem; zakładka trzyma się środka widocznej części
+	local wys = if n == 0 then 96 + 150 + 14 else 96 + n * 144 + 14
+	local panel = drawer:WaitForChild("Panel") :: Frame
+	panel.Size = UDim2.fromScale(1, wys / SZUFLADA_H)
+	tab.Position = UDim2.fromScale(tab.Position.X.Scale, wys / SZUFLADA_H / 2)
+	local rog = panel:FindFirstChildOfClass("UICorner")
+	if rog then
+		rog.CornerRadius = UDim.new(36 / math.min(SZUFLADA_W, wys), 0)
+	end
+	kropka()
+end
+
 local function rysuj()
+	if candy then
+		rysujCandy()
+		return
+	end
 	for i = 1, 3 do
 		local w = drawer:WaitForChild("Quest" .. i) :: Frame
 		local q = questy[i]
@@ -51,8 +124,8 @@ local function rysuj()
 	end
 end
 
-local otwarta = false
 local function ustaw(animuj: boolean)
+	kropka()
 	local y = drawer.Position.Y
 	local cel = if otwarta then UDim2.new(1, -MARGINES, y.Scale, y.Offset) else UDim2.new(1, drawer.AbsoluteSize.X, y.Scale, y.Offset)
 	tab.Image = if otwarta then SCHOWAJ else WYSUN

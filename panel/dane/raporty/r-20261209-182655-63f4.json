@@ -1,0 +1,15 @@
+{
+ "id": "r-20261209-182655-63f4",
+ "tytul": "Nowy HUD Candy Sky jest w grze (etap 1 wdrażania UI)",
+ "opis_md": "**Nowy HUD w stylu Candy Sky jest w grze (etap 1 wdrażania makiet, polecenie Pawła z 9.12).**\n\n- Panel gracza: błękitna ramka z głową wybranej rasy, liczniki Rybek i Diamentów ze skrótem liczb (49.58K — decyzja D-252).\n- Pasek doświadczenia na dole ekranu: poziom na żółtym znaczku i napis „168 / 1090 XP”.\n- Sześć kolorowych guzików (Teleport, Equipment, Skills, Pets, Index, Shop) — napisy to tekst, nie obrazek.\n- Szuflada questów z makiety 38: paski postępu, plakietka READY, czerwona kropka na zakładce, gdy quest czeka na odbiór. Na drugim zrzucie wiersze są przykładowe (wstawione tylko na czas zrzutu).\n\nSzczegóły:\n- Wgrane po „tak” Pawła: 12 części HUD, 7 głów ras do ramki portretu, tło ekranu ładowania (sam ekran ładowania jeszcze nieprzebudowany).\n- Zniknął znaczek klasy przy portrecie — nie ma go na makiecie. Jeśli ma wrócić, trzeba wskazać miejsce.\n- Próg skrótu liczb jest tymczasowy: pełna liczba poniżej 10 000, wyżej skrót (pytanie 190).\n- Jeszcze nie ma: plakietek aktywnych mikstur, sprawdzenia na telefonie, nowego ekranu ładowania i animacji LEVEL UP.\n- Strzałka i powiadomienie „Jungle unlocked” na zrzutach to wskazówki Karola, nie część HUD.\n- Stary układ wróci jednym poleceniem z gita, gdyby coś było nie tak (skrypty obsługują oba układy).",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-09T18:26:55+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "HUD zostaje tak, czy coś poprawić? (to także odpowiedź na pytanie 188)",
+ "gra": "bc"
+}

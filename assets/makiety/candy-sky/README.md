@@ -4,7 +4,7 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 
 | Plik | Co pokazuje | Decyzja | Stan |
 |---|---|---|---|
-| `01_hud.jpg` | HUD: kolorowe guziki, pasek XP na dole, aktywne mikstury obok liczników | D-255 (mikstury); pytanie 188 (HUD) | HUD czeka na akceptację |
+| `01_hud.jpg` | HUD: kolorowe guziki, pasek XP na dole, aktywne mikstury obok liczników | D-255 (mikstury); pytanie 188 (HUD) | **w grze od 9.12.2026** (bez plakietek mikstur); pytanie 188 otwarte |
 | `02_ekwipunek.jpg` | Ekwipunek: strzałki i kropki stron, siatka 6 × 3, kafelki statystyk z nazwą i liczbą | D-254, D-255 | przyjęte |
 | `03_karta_przedmiotu.png` | Karta podpowiedzi: bez wymogu poziomu, zaklęcie pod kreską, liczby do czterech cyfr | D-252, D-255 | przyjęte |
 | `03b_karta_bez_zaklecia.png` | Karta przedmiotu bez zaklęcia (krótsza) | — (założenie agenta) | do potwierdzenia przy budowie |
@@ -43,7 +43,7 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `35_bebny_zblizenie.jpg` | Zbliżenie obu bębnów: wynik, ruch, wzory kafli | pytanie 199 | czeka na decyzję |
 | `36_walka.jpg` | Ekran walki (pakiet Karola) na prawdziwym kadrze: karty walczących, efekty, VS, wstęga umiejętności, dymek, przyciski | pytanie 199 | czeka na decyzję |
 | `37_walka_komponenty.jpg` | Części UI walki dla Karola: VICTORY! z łupem, FIGHT!, DEFEAT, dymki, liczby, ikony efektów, przyciski | pytanie 199 | czeka na decyzję |
-| `38_szuflada_questow.jpg` | Szuflada questów w HUD: otwarta, zamknięta, pusta | pytanie 199 | czeka na decyzję |
+| `38_szuflada_questow.jpg` | Szuflada questów w HUD: otwarta, zamknięta, pusta | pytanie 199 | **w grze od 9.12.2026** (razem z HUD) |
 | `39_levelup.jpg`, `39b_levelup_animacja.mp4` (`.gif`) | LEVEL UP: pasek XP, gwiazda poziomu, nagrody za poziom (film-makieta) | pytanie 199 | czeka na decyzję |
 | `40_dymki.jpg` | Wszystkie dymki z gry w stylu Candy Sky, z podpisem źródła | pytanie 199 | czeka na decyzję |
 | `41_jajko.jpg`, `41b_jajko_animacja.mp4` (`.gif`) | Wyklucie jajka, wersja robocza (nakładka 2D, karta peta) | pytanie 199 | czeka na decyzję |
@@ -54,5 +54,5 @@ Uwagi:
 - Ramki rzadkości: w Indexie (`08`, `09`) obwódka ma ok. 5 px, na `02_ekwipunek.jpg` jeszcze ok. 9 px — przy budowie oba okna dostają cienką ramkę z Indexu.
 - Ikony 2D petów z `09_indeks_pets.jpg` leżą osobno w `assets/processed/PetyIkony2D/` (15 plików PNG i `podglad.jpg`), ikony jajek w `assets/processed/JajkaIkony2D/` (3 pliki PNG i `podglad.jpg`, od 8.12 wersja według modeli z gry). Ikony petów i jajek są wgrane do Roblox (8.12). Ikony okna petów (kłódka, plecak, znaczki) leżą w `assets/processed/PetyOknoIkony/`, obrazki krain w `assets/processed/TeleportKrainy/` (z wycofanego okna teleportu, niewykorzystane) — nie wgrane. Ikony sklepu to `assets/processed/SklepRobux/ShopIcon*.png` (wgrane 30.11).
 - Przycisk X: osobna, czysto wycięta część `czesci/przycisk_x.png` (bez cienia i białej resztki w rogu) — na makietach `02`, `05`, `06`, `08`, `09`; przyjęte (D-258). Narzędzie: `tools/ui_x_czysty.py`.
-- Tło ekranu ładowania z `15_ekran_ladowania.jpg` bez napisów leży w `assets/processed/EkranLadowania/KeyArtKoty.jpg` — nie wgrane.
+- Tło ekranu ładowania z `15_ekran_ladowania.jpg` bez napisów leży w `assets/processed/EkranLadowania/KeyArtKoty.jpg` — wgrane 9.12.2026 po „tak” Pawła, ekran ładowania jeszcze nieprzebudowany.
 - Starsze makiety (ciemne drzewko i sklep z 30.11.2026, wcześniejsze wersje kolorów drzewka) usunięte 8.12.2026 na prośbę Pawła — są w historii gita i w raportach panelu.

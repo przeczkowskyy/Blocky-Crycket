@@ -1998,6 +1998,7 @@ Szczegóły: zauważone w nocnej regresji 6.12. Napis składa `InterfejsWalki2` 
 Gra: bc
 
 Szczegóły: opis i prompt w [[HUD]] (sekcja „Propozycja 2026-12-07”). Po „tak” części przechodzą drogę skilla `asset`, a wgranie do Roblox wymaga osobnego „tak”. Poza podglądem: slot przedmiotu na dole, powiadomienie u góry, wnętrze szuflady questów, układ na telefonie. Pomysł do rozważenia: „+” na liczniku Diamentów otwierający sklep Robux.
+- **Stan 9.12:** Paweł polecił wdrażać makiety do gry („żeby rzeczywiście były w naszej grze dodane”) i dał „tak” na wgranie grafik — wersja 2 jest w grze (raport `r-20261209-182655-63f4`). To polecenie pracy, nie zapisana decyzja: pytanie zostaje otwarte, dopóki Paweł albo Karol nie odpowie wprost (zostaje tak / popraw: …).
 **Odpowiedź:**
 
 ## 189. Ekwipunek Candy Sky: zostały trzy dylematy

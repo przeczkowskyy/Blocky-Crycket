@@ -122,6 +122,12 @@ def zapisz_luau():
         x, y, w, h = TOR_FIGMA[n]
         lines.append(f"\t\t{n} = {{ {x / 512:.5f}, {y / 556:.5f}, {w / 512:.5f}, {h / 556:.5f} }},")
     lines.append("\t},")
+    # głowy ras bez złotej ramki — HUD Candy Sky (D-249): ramka portretu to osobna grafika, głowę wstawia HUDClient
+    lines.append("\t-- głowa rasy bez ramki (CandyPortrait<Id>) — HUD Candy Sky: PlayerPanel.Portrait")
+    lines.append("\tGlowa = {")
+    for n in KOLEJNOSC:
+        lines.append(f'\t\t{n} = "rbxassetid://{man.get(f"CandyPortrait{n}", {}).get("roblox_image") or 0}",')
+    lines.append("\t},")
     lines.append("}")
     (ROOT / "src/shared/RacePortraits.luau").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("ok src/shared/RacePortraits.luau")

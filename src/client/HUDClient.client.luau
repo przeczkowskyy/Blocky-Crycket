@@ -28,9 +28,15 @@ local HOVER_SCALE, PRESS_SCALE = 1.08, 0.92
 local player = Players.LocalPlayer
 local hud = player:WaitForChild("PlayerGui"):WaitForChild("HUD")
 local panel = hud:WaitForChild("PlayerPanel")
-local xpFill = panel.XPBar.XPFill
+-- Candy Sky (D-249, tools/hud_candy_build_gui.py): pasek doświadczenia z poziomem leży w osobnym XPPanel na dole
+-- ekranu, a w ramce portretu siedzi sama głowa rasy. Bez XPPanel działa dawny układ (pasek w ramce portretu).
+local xpPanel = hud:FindFirstChild("XPPanel")
+local candy = xpPanel ~= nil
+local xpRoot = xpPanel or panel
+local xpFill = xpRoot.XPBar.XPFill
+local xpText = xpPanel and xpPanel:FindFirstChild("XPText") :: TextLabel?
 -- Paweł 24.11 (z Karolem): Rybki zamiast złotej monety — licznik Rybek (Fish) z HUD usunięty, ikona Złota to rybka
-local levelLbl, goldLbl, gemsLbl = panel.Level, panel.Gold, panel.Gems
+local levelLbl, goldLbl, gemsLbl = xpRoot.Level, panel.Gold, panel.Gems
 local fishLbl = panel:FindFirstChild("Fish")
 
 local pressed = RS:FindFirstChild("HUDButtonPressed")
@@ -80,8 +86,23 @@ do
 	end
 end
 
------------------------------------------------- portret rasy w ramce (Paweł 23.11)
-pcall(function()
+------------------------------------------------ portret rasy w ramce
+if candy then
+	-- Candy Sky: błękitna ramka jest stała, w jej oknie głowa wybranej rasy (Shared.RacePortraits.Glowa)
+	pcall(function()
+		local portret = panel:WaitForChild("Portrait") :: ImageLabel
+		local glowy = (require(RS:WaitForChild("Shared"):WaitForChild("RacePortraits")) :: any).Glowa or {}
+		local function odswiez()
+			local rasa = player:GetAttribute("Race")
+			local id = if typeof(rasa) == "string" then glowy[rasa] else nil
+			portret.Image = if typeof(id) == "string" and id ~= "rbxassetid://0" then id else ""
+		end
+		odswiez()
+		player:GetAttributeChangedSignal("Race"):Connect(odswiez)
+	end)
+end
+-- dawny układ (Paweł 23.11): ramka z portretem rasy i torem paska
+if not candy then pcall(function()
 	-- ramka z portretem rasy przykrywa górną część grafiki ramki (FrameArt); pasek i poziom zostają na wierzchu
 	-- Tor paska w ramce rasy (RaceFrame 512 × 556): x 0,158–0,843, y 0,832–0,966 obrazka. FrameArt (0,38298 × 0,9717
 	-- panelu, proporcje 0,874) skaluje obrazek przez Fit, a ramka rasy ma proporcje 0,921 — obrazek jest niższy
@@ -116,10 +137,15 @@ pcall(function()
 	if znak then
 		znak.ZIndex = math.max(xp.ZIndex, levelLbl.ZIndex) + 2
 	end
-end)
+end) end
 
 ------------------------------------------------ staty
+-- Candy Sky: duże liczby ze skrótem literowym (D-252, Shared.Liczby); dawny układ: pełna liczba z odstępem tysięcy
+local Liczby = if candy then require(RS:WaitForChild("Shared"):WaitForChild("Liczby")) else nil
 local function fmt(n)
+	if Liczby then
+		return Liczby.skrot(n)
+	end
 	local s = tostring(math.floor(n + 0.5))
 	local out = s:reverse():gsub("(%d%d%d)", "%1 "):reverse()
 	return (out:gsub("^ ", ""))
@@ -139,6 +165,9 @@ local function updateXP(instant)
 	local max = math.max(player:GetAttribute("XPMax") or 100, 1)
 	local p = math.clamp(xp / max, 0, 1)
 	local goal = UDim2.fromScale(p, 1)
+	if xpText and Liczby then
+		xpText.Text = Liczby.ulamek(xp, max) .. " XP"
+	end
 	if xpTween then
 		xpTween:Cancel()
 	end
