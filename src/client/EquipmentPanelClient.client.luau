@@ -801,6 +801,82 @@ local function odlotDucha(d, cel, potem: (() -> ())?)
 	end)
 end
 
+-- Karol 9.12.2026: „po szybkim dwukrotnym kliknięciu itemu w EQ — automatycznie się zakłada, bez konieczności
+-- przeciągania”. Dwuklik (albo dwa szybkie dotknięcia) na przedmiocie w plecaku zakłada go do jego slotu — to, co tam
+-- leżało, wraca na jego miejsce w plecaku; dwuklik na założonym przedmiocie zdejmuje go do plecaka. Ten sam ruch co
+-- przeciągnięcie (move, Stan.zmieniono, akcja „Move”), więc serwer i postać widzą to samo.
+local DWUKLIK = 0.4 -- s: najdłuższa przerwa między kliknięciami
+local ostatnieKlikniecie -- { slot = GuiButton, id = string, czas = number }
+
+local function slotDoZalozenia(id)
+	local d = Stan.definicja(id)
+	if not d then
+		return nil
+	end
+	if d.slot ~= "Any" then
+		local s = equipFolder:FindFirstChild("Slot_" .. d.slot)
+		return if s and s:IsA("GuiButton") and s.Visible then s else nil
+	end
+	local wolny, pierwszy
+	for _, s in ipairs(equipFolder:GetChildren()) do
+		if s:IsA("GuiButton") and s.Visible and fitsEquip(s, id) then
+			pierwszy = pierwszy or s
+			if equip[s.Name] == nil then
+				wolny = wolny or s
+			end
+		end
+	end
+	return wolny or pierwszy
+end
+
+local function wolnySlotPlecaka()
+	local najlepszy, nr
+	for _, s in ipairs(bagFolder:GetChildren()) do
+		if s:IsA("GuiButton") and get(s) == nil then
+			local n = tonumber(s.Name:match("%d+"))
+			if n and (nr == nil or n < nr) then
+				najlepszy, nr = s, n
+			end
+		end
+	end
+	return najlepszy
+end
+
+local function dwuklik(slot)
+	local id = get(slot)
+	if not id then
+		return
+	end
+	if isBag(slot) then
+		local cel = slotDoZalozenia(id)
+		if cel and move(slot, cel) then
+			Stan.zmieniono() -- przerysowuje okno (renderAll) i lewą stronę sklepu
+			action:Fire("Move", { from = slot.Name, to = cel.Name, item = id })
+			pop(cel.Icon, 1.15)
+		else
+			shake(slot.Icon) -- ta klasa nie ma takiego slotu (np. tarcza u maga) albo przedmiot się nie zakłada
+		end
+		return
+	end
+	local cel = wolnySlotPlecaka()
+	local ok = false
+	if cel then
+		ok = move(slot, cel)
+	elseif storeInBag(id) then -- strona plecaka pełna: pierwszy wolny slot na dalszych stronach
+		set(slot, nil)
+		ok = true
+	end
+	if ok then
+		Stan.zmieniono()
+		action:Fire("Move", { from = slot.Name, to = if cel then cel.Name else "Backpack", item = id })
+		if cel and get(cel) == id then
+			pop(cel.Icon, 1.15)
+		end
+	else
+		shake(slot.Icon) -- plecak pełny
+	end
+end
+
 UIS.InputBegan:Connect(function(input)
 	local t = input.UserInputType
 	if not gui.Enabled or drag or (t ~= Enum.UserInputType.MouseButton1 and t ~= Enum.UserInputType.Touch) then
@@ -867,8 +943,18 @@ UIS.InputEnded:Connect(function(input)
 	local d = drag
 	drag = nil
 	if not d.ghost then
-		return -- zwykłe kliknięcie (obsługuje hotspot)
+		-- zwykłe kliknięcie (obsługuje hotspot); drugie szybkie kliknięcie w ten sam przedmiot = dwuklik
+		local teraz, id = os.clock(), get(d.from)
+		local o = ostatnieKlikniecie
+		if o and o.slot == d.from and o.id == id and teraz - o.czas <= DWUKLIK then
+			ostatnieKlikniecie = nil
+			dwuklik(d.from)
+		else
+			ostatnieKlikniecie = { slot = d.from, id = id, czas = teraz }
+		end
+		return
 	end
+	ostatnieKlikniecie = nil
 	local target = slotAt(screenPos(input))
 	local item = get(d.from)
 	if target and target ~= d.from and move(d.from, target) then

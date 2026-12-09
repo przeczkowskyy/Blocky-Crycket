@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-09 wieczór · Claude Code u Karola (ekwipunek: dwuklik zakłada przedmiot)
+- **Polecenie Karola (czat):** „Dodaj funkcję, że po szybkim dwukrotnym kliknięciu itemu w EQ — automatycznie się zakłada, bez konieczności przeciągania”.
+- **Zrobione:** `src/client/EquipmentPanelClient.client.luau` — dwuklik / dwa dotknięcia (do 0,4 s) w plecaku zakłada przedmiot do jego slotu (zamiana z założonym), na założonym — zdejmuje do plecaka; ten sam ruch co przeciągnięcie. Do Studio wgrane wprost (serwer Rojo nie działał), z punktami ChangeHistory. Próba w Play ze znacznikiem: broń → plecak (slot 1) → z powrotem w ręce, pojedyncze kliknięcie bez zmian, bez błędów.
+- **Uwaga do prób:** świeży gracz próby stoi na ekranie wyboru klasy, który trzyma inne okna wyłączone do PLAY (`ClassSelectClient`, polecenie Pawła 16.11) — w próbie trzeba ten ekran zamknąć, inaczej EQ otwiera się i od razu gaśnie.
+- **Dla Pawła:** okno ekwipunku jest w jego etapie 2 UI — przy przebudowie zachować dwuklik.
+- **Notatki:** [[Okno ekwipunku]].
+
 ## 2026-12-09 wieczór · Claude Code u Karola (ekran ładowania: sekundy zamiast minut)
 - **Polecenie Karola (czat):** „Tak popraw to teraz — to ważne” (gra w Play nie chciała się załadować).
 - **Przyczyna:** `ReplicatedFirst.LoadingClient` wczytywał paczkami po 25 wszystkie obiekty z ReplicatedStorage — ok. 103 tys. (`KotyRasSwiat` 72,7 tys., `WyborKlasyModele` 29,7 tys.), więc ponad 4 tys. kolejnych `PreloadAsync`; HUD po 30 s pokazywał się bez sygnału `LoadingDone`.
