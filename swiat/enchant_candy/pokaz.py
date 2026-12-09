@@ -4,7 +4,7 @@
 
     python -B swiat/enchant_candy/pokaz.py kadry [--wyj <folder>] [--czasy 0.6,1.6,3.0,4.6]
         # dla każdego czasu: scenka.luau ustawia kadr, zrzut ekranu z kamery podglądu → JPG, na koniec plansza 2×2
-    python -B swiat/enchant_candy/pokaz.py graj    # kamera na scenkę i odegranie całej scenki (ok. 5,6 s)
+    python -B swiat/enchant_candy/pokaz.py graj [--bron dzungla_ostrze_slonca]    # kamera na scenkę i odegranie całej scenki (ok. 5,6 s)
     python -B swiat/enchant_candy/pokaz.py sprzataj
 
 Wymaga zbudowanej scenografii: python tools/studio_buduj.py swiat/enchant_candy/czesci.json
@@ -29,10 +29,13 @@ def swiat(p):
     return [SRODEK[0] + p[0], SRODEK[1] + p[1], SRODEK[2] + p[2]]
 
 
+BRON = ""  # id broni z ReplicatedStorage/BronieKlas (puste = kryształowy miecz z części)
+
+
 def kod(tryb, t=0.0):
     with open(os.path.join(TU, "scenka.luau"), encoding="utf-8") as f:
         src = f.read()
-    return src.replace("__TRYB__", tryb).replace("__T__", "%.3f" % t)
+    return src.replace("__TRYB__", tryb).replace("__T__", "%.3f" % t).replace("__BRON__", BRON)
 
 
 def main():
@@ -41,8 +44,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("tryb", choices=["kadry", "graj", "sprzataj"])
     ap.add_argument("--wyj", default=os.path.join(TU, "podglad"))
-    ap.add_argument("--czasy", default="0.62,1.7,3.15,4.7")
+    ap.add_argument("--czasy", default="0.62,1.7,3.25,4.7")
+    ap.add_argument("--bron", default="", help="id broni z gry, np. dzungla_ostrze_slonca (puste = kryształowy miecz)")
     a = ap.parse_args()
+    global BRON
+    BRON = a.bron
     with StudioMCP() as s:
         sid = first_studio_id(s)
         if not sid:

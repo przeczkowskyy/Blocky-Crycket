@@ -15,6 +15,7 @@
 ]]
 local TRYB = "__TRYB__" -- "kadr" (jeden kadr w chwili T) albo "graj" (cała scenka w pętli w tle)
 local T_KADR = __T__
+local BRON = "__BRON__" -- id broni z ReplicatedStorage/BronieKlas; puste = kryształowy miecz z części
 
 local SRODEK = CFrame.new(0, 400, 5600) -- to samo co PRZESUNIECIE w generuj.py
 local KAMERA = SRODEK * Vector3.new(0.6, 6.6, 9.6)
@@ -209,7 +210,26 @@ end
 ------------------------------------------------------------ miecz (kryształowe ostrze jak na referencji, z części)
 local miecz = Instance.new("Model")
 miecz.Name = "Miecz"
-do
+local akc = BRON ~= "" and game:GetService("ReplicatedStorage"):FindFirstChild("BronieKlas")
+akc = akc and akc:FindFirstChild(BRON)
+if akc and akc:FindFirstChild("Handle") then
+	-- prawdziwy model broni z gry: sama siatka, bez zaczepów i spawów akcesorium
+	local h = akc.Handle:Clone()
+	for _, d in h:GetDescendants() do
+		if not d:IsA("SpecialMesh") and not d:IsA("SurfaceAppearance") then d:Destroy() end
+	end
+	h.Name = "Bron"
+	h.Anchored, h.CanCollide, h.CanQuery, h.CanTouch, h.CastShadow = true, false, false, false, false
+	local dl = math.max(h.Size.X, h.Size.Y, h.Size.Z)
+	local skala = 3.3 / dl -- długość jak kryształowy miecz
+	if math.abs(skala - 1) > 0.05 then h.Size = h.Size * skala end
+	-- ostrze wzdłuż +Y jak w szablonach broni; ObrotImportu Y180 → przód siatki obrócony do kamery
+	local obrot = if akc:GetAttribute("ObrotImportu") == "Y180" then CFrame.Angles(0, math.pi, 0) else CFrame.new()
+	h.CFrame = CFrame.new(0, -0.15, 0) * obrot
+	h.Parent = miecz
+	miecz.WorldPivot = CFrame.new()
+	miecz.Parent = folder
+else
 	local function p(nazwa, ksz, cf, rozm, kol, neon)
 		local x = czesc(miecz, ksz, cf, rozm, kol, 0)
 		x.Name = nazwa
@@ -404,7 +424,7 @@ local function rysuj(t)
 			hlMiecz.FillTransparency = 0.72 + 0.18 * math.sin(t * (10 + 16 * odc(t, T1, T3)))
 		elseif t >= T3 then
 			hlMiecz.FillColor = ZLOTO
-			hlMiecz.FillTransparency = 0.6 + 0.1 * math.sin(t * 4)
+			hlMiecz.FillTransparency = (if akc then 0.78 else 0.6) + 0.1 * math.sin(t * 4) -- prawdziwa broń: kolory modelu mają być widać
 		else
 			hlMiecz.FillTransparency = 1
 		end
