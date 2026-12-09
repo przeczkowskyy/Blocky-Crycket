@@ -2175,3 +2175,11 @@ Gra: bc
 
 Szczegóły: dotyczy też okna petów, które stoi na częściach wspólnych (`assets/processed/CandyKit/`). Koszt jednego okna: dwie generacje i ok. 10 obrazów do wgrania.
 **Odpowiedź:**
+
+## 204. Scenka maga w stylu Candy Sky: do gry?
+- Paweł 9.12 zlecił tylko podgląd: `Workspace/EnchantCandyPodglad`, plansza `assets/makiety/enchant-candy/01_plansza_4_kadry.jpg`, propozycja D-265.
+- (a) przenieść do gry: przerobić `ScenkaMaga.luau` (kolory, promień, rozbłysk w barwie rzadkości). (b) (a) plus wystrój lady maga jak w podglądzie (scena Karola). (c) zostaje dzisiejsza scenka.
+Gra: bc
+
+Szczegóły: dzisiejsza scenka (D-238, kanon) ma te same 4 fazy; podgląd zmienia wygląd, nie przebieg. Raport `r-20261209-235320-de08`. Obejrzenie na żywo: `python -B swiat/enchant_candy/pokaz.py graj` w Edit.
+**Odpowiedź:**

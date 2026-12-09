@@ -59,3 +59,6 @@ Zgadzam się, że to warto zrobić. Zaklinanie to moment hazardu, który gracze 
 - [[00 Start]]
 
 Źródła z sieci: przewodnik efektów League of Legends (VFX Styleguide, Riot), wpis 80.lv o dopracowaniu efektów, kamery i UI („game feel”), poradniki systemu zaklęć w Roblox (pacing odsłonięcia), wątek realtimevfx o fazie ładowania, Animation Mentor o tempie ruchu różdżką, Hive Workshop o trafieniu od dotarcia pocisku.
+
+## Wersja w stylu Candy Sky (podgląd 9.12)
+Paweł 9.12 zlecił podgląd scenki w nowym stylu Candy Sky, bez wstawiania do gry. Stoi w Studio w `Workspace/EnchantCandyPodglad` (generator `swiat/enchant_candy/`), plansza `assets/makiety/enchant-candy/01_plansza_4_kadry.jpg`. Przebieg bez zmian, zmienia się wygląd: jasny sklep z konturem, różowo-fioletowy promień, krąg run z pentagramem, złoty rozbłysk. Decyzja: D-265, pytanie 204 w [[Pytania otwarte]].

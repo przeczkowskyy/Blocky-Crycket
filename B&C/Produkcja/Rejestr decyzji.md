@@ -1715,3 +1715,9 @@ Gra: bc
 - **Koszt:** dwie generacje na okno (tło 4K i arkusz komponentów) i wgranie ok. 10 obrazów po „tak” Pawła.
 - **Dalej:** czy tak robić pozostałe okna — pytanie 203.
 
+### D-265 Scenka maga przy zaklinaniu w stylu Candy Sky
+💡 propozycja · UI / enchanter, animacja · 2026-12-09 · źródło: Paweł na czacie z agentem 9.12 („mamy teraz nowy styl candy sky chciałbym żebyś przerobił naszą animację maga pod ten styl […] nie dodawaj do gry tylko zrób poglądową”) — zlecenie podglądu, nie zatwierdzenie · zapisał: Claude Code
+Gra: bc
+- **Co:** podgląd w Studio (`Workspace/EnchantCandyPodglad`, generator `swiat/enchant_candy/`): kącik sklepu maga w jasnych kolorach z konturem, te same 4 fazy co w D-238 w barwach z referencji Pawła (różowo-fioletowy promień, krąg run, trzy kule, słup światła, złoty rozbłysk, kciuk maga). Plansza `assets/makiety/enchant-candy/01_plansza_4_kadry.jpg`, raport `r-20261209-235320-de08`.
+- **Zdanie agenta:** pasuje do Candy Sky lepiej niż dzisiejsza ciemna scenka; w grze rozbłysk powinien brać barwę rzadkości zaklęcia (jak w D-238), nie stałe złoto.
+- **Dalej:** przeniesienie do gry to zmiana w `src/client/ScenkaMaga.luau` (Paweł) i ewentualnie wystroju lady maga (Karol) — pytanie 204.

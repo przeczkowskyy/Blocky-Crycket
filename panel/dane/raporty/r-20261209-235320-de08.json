@@ -1,0 +1,31 @@
+{
+ "id": "r-20261209-235320-de08",
+ "tytul": "Enchant maga w stylu Candy Sky — podgląd animacji (nie w grze)",
+ "opis_md": "**Podgląd, nie gra.** Paweł 9.12: „przerób naszą animację maga pod styl Candy Sky […] nie dodawaj do gry, tylko zrób poglądowo”. Wzór: plansza referencyjna (mag z kosturem, różowy promień w kryształowy miecz, krąg run, trzy kule i słup światła, złoty rozbłysk z kciukiem w górę, drewniany sklep z eliksirami).\n\n**Co jest w Studio** (`Workspace/EnchantCandyPodglad`, z dala od mapy, nic w grze się nie zmienia):\n- kącik sklepu maga: miodowa lada z łapką, półki z eliksirami i księgami, fioletowa chorągiew, okno z chmurką, świece, zwoje, beczka; jasne kolory i ciemny kontur jak w Candy Sky;\n- mag Karola (rig `Rig_mag`) w pozach z dzisiejszej scenki (`ScenkaMaga`, D-238), kryształowy miecz z części;\n- 4 fazy jak w D-238, w kolorach z referencji: **zapowiedź** (wir i ładowanie kryształu, miecz opada w krąg run), **kanał** (wygięty różowy promień z ciemną obwódką, kulki energii, runy), **napięcie** (miecz staje pionowo i wiruje, trzy kule zaklęć, słup światła), **rozbłysk** (złote promienie, gwiazdki, fala, mag z kciukiem w górę).\n\n**Jak obejrzeć na żywo:** w Edit uruchom `python -B swiat/enchant_candy/pokaz.py graj` — kamera ustawia się na scenkę i animacja gra raz (ok. 6 s). Kadry: `pokaz.py kadry`, sprzątanie: `pokaz.py sprzataj`.\n\n**Zdanie agenta (D-114):** styl pasuje do Candy Sky lepiej niż dzisiejsza ciemna scenka, a promień, krąg i rozbłysk są czytelne na telefonie. Do gry trzeba by przerobić `src/client/ScenkaMaga.luau` (efekty, kolory, rozbłysk w barwie rzadkości zamiast stałego złota) i ewentualnie wystrój lady maga — to zmiana w kanonicznej scenie D-238, więc tylko po decyzji.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-09T23:53:20+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/EnchantCandyPodglad",
+   "etykieta": "Podgląd w Studio"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/enchant_candy/scenka.luau",
+   "etykieta": "Animacja"
+  },
+  {
+   "typ": "notatka",
+   "cel": "Scenka maga przy zaklinaniu — projekt (propozycja)",
+   "etykieta": "Scenka maga przy zaklinaniu — projekt (propozycja)"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "Przenieść tę wersję scenki maga do gry (zamiast dzisiejszej z D-238)?",
+ "gra": "bc"
+}
