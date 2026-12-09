@@ -1,279 +1,178 @@
+--!strict
 --[[
-	SklepRobuxClient — okno sklepu Robux (D-202, Paweł 30.11.2026): handlarz rozpościera płaszcz, podszewka płaszcza
-	jest oknem. Projekt: B&C/UI/Okno sklepu Robux (propozycja).md; oferta: ReplicatedStorage.Shared.SklepRobuxDane.
+	SklepRobuxClient — okno sklepu za Robuxy w stylu Candy Sky według przyjętej makiety 11 (D-260, Paweł 8.12):
+	BUNDLES, GAME PASSES i DIAMONDS na jednym ekranie, karty z ikoną, opisem i zielonym guzikiem ceny, naklejki,
+	licznik Diamentów z „+”, zakapturzony handlarz zagląda zza górnej krawędzi okna nad „PSSST... WANNA BUY?”.
 
-	- Okno buduje ten skrypt (ScreenGui „SklepRobux” z src/gui/SklepRobux.model.json jest pustą powłoką).
-	- Otwieranie: przycisk „Shop” w HUD (ReplicatedStorage.HUDButtonPressed); docelowo także E przy wagonie handlarza.
-	- JEDNA przewijana lista z sekcjami; zakładki BUNDLES / PASSES / GEMS nie przełączają widoku, tylko przewijają
-	  listę do swojej sekcji, a przy przewijaniu podświetla się zakładka sekcji, która jest na górze.
-	- Zakup: oferta to na razie atrapy (produkt = 0) — przycisk pokazuje napis handlarza. Prawdziwy zakup dojdzie
-	  razem z serwerem (ProcessReceipt); ten skrypt sam niczego nie sprzedaje.
+	- Okno buduje ten skrypt z części wygenerowanych według makiety (Shared.CandyKit.Okna, rama: CandyRama);
+	  ScreenGui „SklepRobux” z src/gui/SklepRobux.model.json jest pustą powłoką.
+	- Oferta: Shared.SklepRobuxDane — ATRAPY (produkt = 0): guzik ceny tylko zmienia napis handlarza. Prawdziwy
+	  zakup dojdzie razem z serwerem (ProcessReceipt); ten skrypt sam niczego nie sprzedaje.
+	- Otwieranie: przycisk „Shop” w HUD (ReplicatedStorage.HUDButtonPressed). Zamykanie: X, tło, Esc, znów „Shop”.
 ]]
-
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
-local UIS = game:GetService("UserInputService")
 local TS = game:GetService("TweenService")
 
 local Shared = RS:WaitForChild("Shared")
-local Dane = require(Shared:WaitForChild("SklepRobuxDane"))
-local Icons = require(Shared:WaitForChild("SkillTreeIcons"))
+local Dane = require(Shared:WaitForChild("SklepRobuxDane")) :: any
+local Icons = require(Shared:WaitForChild("SkillTreeIcons")) :: any
+local Kit = require(Shared:WaitForChild("CandyKit")) :: any
+local Liczby = require(Shared:WaitForChild("Liczby")) :: any
+local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
 
 local player = Players.LocalPlayer
-local gui = player:WaitForChild("PlayerGui"):WaitForChild("SklepRobux")
+local gui = player:WaitForChild("PlayerGui"):WaitForChild("SklepRobux") :: ScreenGui
+local S = Kit.Okna.Sklep
+local new, napis, tresc, plytka = Rama.new, Rama.napis, Rama.tresc, Rama.plytka
+local ZOLTY = Color3.fromHex("FFD24A")
+local POP = TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 
-local INK = Color3.fromRGB(20, 14, 18)
-local GOLD = Color3.fromRGB(255, 226, 96)
-local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
-local QUICK = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-local POP = TweenInfo.new(0.34, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
--- podszewka płaszcza w ułamkach grafiki okna (tools/drzewko_sklep_assets.py → layout.json), z małym marginesem
-local LX0, LY0, LX1, LY1 = 0.088, 0.14, 0.648, 0.868
-local KOLUMNY = 3
+local r = Rama.zbuduj(gui, { tytul = "SHOP" })
+local panel, P = r.panel, r.P
 
-local function new(class: string, props: { [string]: any }, parent: Instance?): any
-	local o = Instance.new(class)
-	for k, v in pairs(props) do
-		(o :: any)[k] = v
-	end
-	o.Parent = parent
-	return o
+------------------------------------------------------------ nagłówek: handlarz, „PSSST...”, licznik Diamentów
+-- handlarz stoi ZA płytą okna (ZIndex 0): spod górnej krawędzi wystaje tylko kaptur ze ślepiami
+local hw = 176
+local handlarz = new("ImageLabel", { Name = "Handlarz", BackgroundTransparency = 1, Image = S.Handlarz[1], AnchorPoint = Vector2.new(0.5, 1),
+	Position = P(292, 112), Size = UDim2.fromOffset(hw, hw * S.Handlarz[3] / S.Handlarz[2]), ZIndex = 0 }, panel)
+local pssst = plytka(panel, S.Pssst, { Name = "Pssst", AnchorPoint = Vector2.new(0.5, 0.5), Position = P(297, 143),
+	Size = UDim2.fromOffset(326, 52), ZIndex = 6 }, nil, 52 / S.Pssst[3])
+local pssstTekst = napis(pssst, "PSSST... WANNA BUY?", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+	Size = UDim2.fromScale(0.88, 0.62), TextColor3 = ZOLTY, ZIndex = 7 }, 28, 3)
+
+local licznik = new("ImageLabel", { Name = "Gems", BackgroundTransparency = 1, Image = S.Licznik[1], AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = P(1530, 143), Size = UDim2.fromOffset(250, 250 * S.Licznik[3] / S.Licznik[2]), ScaleType = Enum.ScaleType.Fit, ZIndex = 6 }, panel)
+new("ImageLabel", { Name = "Gem", BackgroundTransparency = 1, Image = S.Diament[1], AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = P(1404, 140), Size = UDim2.fromOffset(70, 70 * S.Diament[3] / S.Diament[2]), ScaleType = Enum.ScaleType.Fit, ZIndex = 7 }, panel)
+local liczbaGemow = napis(licznik, "0", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.47, 0.5),
+	Size = UDim2.fromScale(0.5, 0.6), ZIndex = 7 }, 32, 3)
+-- „+” na prawym końcu licznika: pokazuje sekcję DIAMONDS (wszystko jest na jednym ekranie)
+local plus = new("ImageButton", { Name = "Plus", BackgroundTransparency = 1, AutoButtonColor = false, AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.865, 0.5), Size = UDim2.fromScale(0.25, 1.15), Image = "", ZIndex = 8 }, licznik)
+
+local function odswiezGemy()
+	local g = player:GetAttribute("Gems")
+	liczbaGemow.Text = Liczby.skrot(if type(g) == "number" then g else 0)
 end
+player:GetAttributeChangedSignal("Gems"):Connect(odswiezGemy)
+odswiezGemy()
 
-local function label(parent: Instance, s: string, props: { [string]: any }, stroke: number?): TextLabel
-	local t = new("TextLabel", { BackgroundTransparency = 1, FontFace = FONT, Text = s, TextColor3 = Color3.new(1, 1, 1),
-		TextScaled = true, Active = false }, nil)
-	for k, v in pairs(props) do
-		(t :: any)[k] = v
-	end
-	new("UIStroke", { Color = INK, Thickness = stroke or 2.5, LineJoinMode = Enum.LineJoinMode.Round }, t)
-	t.Parent = parent
-	return t
-end
-
-local function pressable(b: GuiButton)
-	local sc = new("UIScale", {}, b)
-	b.MouseEnter:Connect(function()
-		TS:Create(sc, QUICK, { Scale = 1.05 }):Play()
-	end)
-	b.MouseLeave:Connect(function()
-		TS:Create(sc, QUICK, { Scale = 1 }):Play()
-	end)
-	b.MouseButton1Down:Connect(function()
-		TS:Create(sc, QUICK, { Scale = 0.95 }):Play()
-	end)
-	b.MouseButton1Up:Connect(function()
-		TS:Create(sc, QUICK, { Scale = 1.05 }):Play()
-	end)
-end
-
------------------------------------------------------------- okno
-gui.Enabled = false
-gui:ClearAllChildren()
-
-local backdrop = new("TextButton", { Name = "Backdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
-	BackgroundTransparency = 0.45, Text = "", AutoButtonColor = false, BorderSizePixel = 0 }, gui)
-backdrop:SetAttribute("BezDzwieku", true)
-
-local win = new("ImageLabel", { Name = "Okno", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.53),
-	Size = UDim2.fromScale(0.9, 0.88), BackgroundTransparency = 1, Image = Icons.SklepHandlarzOkno or "", ScaleType = Enum.ScaleType.Fit,
-	Active = true }, gui)
-new("UIAspectRatioConstraint", { AspectRatio = 1024 / 551 }, win)
-local winScale = new("UIScale", {}, win)
-
-local LW, LH = LX1 - LX0, LY1 - LY0
-local lining = new("Frame", { Name = "Podszewka", BackgroundTransparency = 1, Position = UDim2.fromScale(LX0, LY0), Size = UDim2.fromScale(LW, LH) }, win)
-
--- szyld z napisem (napis jest w grafice — wyraźna prośba Pawła): wisi na górnej krawędzi płaszcza
-local szyld = new("ImageLabel", { Name = "Szyld", BackgroundTransparency = 1, Image = Icons.SklepSzyld or "", ScaleType = Enum.ScaleType.Fit,
-	AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, -0.04), Size = UDim2.fromScale(0.78, 0.3), ZIndex = 6 }, lining)
-new("UIAspectRatioConstraint", { AspectRatio = 1024 / 207 }, szyld)
-
-local closeButton = new("ImageButton", { Name = "CloseButton", BackgroundTransparency = 1, Image = Icons.SklepX or "", ScaleType = Enum.ScaleType.Fit,
-	AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromScale(1, 0.115), Size = UDim2.fromScale(0.075, 0.12), ZIndex = 6 }, lining)
-pressable(closeButton)
-
--- zakładki kategorii
-local tabsRow = new("Frame", { Name = "Tabs", BackgroundTransparency = 1, Position = UDim2.fromScale(0, 0.11), Size = UDim2.fromScale(0.86, 0.13) }, lining)
-new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0.012, 0), SortOrder = Enum.SortOrder.LayoutOrder,
-	VerticalAlignment = Enum.VerticalAlignment.Center }, tabsRow)
-local tabs: { [string]: any } = {}
-
-local list = new("ScrollingFrame", { Name = "Lista", BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromScale(0, 0.265),
-	Size = UDim2.fromScale(1, 0.735), CanvasSize = UDim2.new(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y,
-	ScrollingDirection = Enum.ScrollingDirection.Y, ScrollBarThickness = 8, ScrollBarImageColor3 = Color3.fromRGB(255, 176, 64),
-	VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar }, lining)
-new("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, list)
-
--- napis handlarza po kliknięciu atrapy
-local toast = label(win, "", { Name = "Toast", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.84, 0.1), Size = UDim2.fromScale(0.3, 0.09),
-	TextColor3 = GOLD, TextTransparency = 1, TextWrapped = true, ZIndex = 9 }, 3)
-local toastStroke = toast:FindFirstChildOfClass("UIStroke") :: UIStroke
-toastStroke.Transparency = 1
-local toastId = 0
-local function say(s: string)
-	toastId += 1
-	local my = toastId
-	toast.Text = s
-	toast.TextTransparency, toastStroke.Transparency = 0, 0
-	toast.Rotation = -6
-	TS:Create(toast, POP, { Rotation = 4 }):Play()
-	task.delay(2.2, function()
-		if my == toastId then
-			TS:Create(toast, TweenInfo.new(0.4), { TextTransparency = 1 }):Play()
-			TS:Create(toastStroke, TweenInfo.new(0.4), { Transparency = 1 }):Play()
+local napisId = 0
+local function powiedz(s: string)
+	napisId += 1
+	local moj = napisId
+	pssstTekst.Text = s
+	local sc = pssst:FindFirstChildOfClass("UIScale") or new("UIScale", {}, pssst)
+	sc.Scale = 0.85
+	TS:Create(sc, POP, { Scale = 1 }):Play()
+	local hs = handlarz:FindFirstChildOfClass("UIScale") or new("UIScale", {}, handlarz)
+	hs.Scale = 1.12
+	TS:Create(hs, POP, { Scale = 1 }):Play()
+	task.delay(2.4, function()
+		if moj == napisId then
+			pssstTekst.Text = "PSSST... WANNA BUY?"
 		end
 	end)
 end
 
-local function kup(pozycja)
+local function kup(pozycja: any)
 	if pozycja.produkt == 0 then
-		say("PSSST... NOT YET. COME BACK SOON!")
+		powiedz("NOT YET... COME BACK SOON!")
 		return
 	end
 	-- prawdziwy zakup: dopiero z serwerem (ProcessReceipt) — do tego czasu nic nie wywołujemy
-	say("COMING SOON!")
+	powiedz("COMING SOON!")
 end
 
------------------------------------------------------------- lista: wstęgi sekcji i karty-kieszenie
-local headers: { { id: string, obj: GuiObject } } = {}
-for si, sekcja in ipairs(Dane.Sekcje) do
-	local head = new("Frame", { Name = "Naglowek" .. sekcja.id, BackgroundTransparency = 1, Size = UDim2.new(1, -14, 0, 0), LayoutOrder = si * 2 - 1 }, list)
-	local ribbon = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.SklepNaglowek or "", ScaleType = Enum.ScaleType.Fit,
-		Size = UDim2.fromScale(0.46, 1.25), Position = UDim2.fromScale(0, -0.12) }, head)
-	new("UIAspectRatioConstraint", { AspectRatio = 1024 / 220 }, ribbon)
-	label(ribbon, sekcja.tytul, { Position = UDim2.fromScale(0.16, 0.14), Size = UDim2.fromScale(0.68, 0.56), TextColor3 = GOLD, ZIndex = 2 }, 3)
-	table.insert(headers, { id = sekcja.id, obj = head })
+------------------------------------------------------------ sekcje i karty (piksele makiety, pole okna Kit.Okna.Wnetrze)
+local W = r.W
+local X0, X1 = W[1] + 14, W[3] - 14
+local SZER_ETYKIETY = { Bundles = 178, Passes = 226, Gems = 196 }
+local KARTA_H, ODST = 172, 16
+local KARTA = S.Karta
+local kartyDiamentow: { GuiObject } = {}
 
-	local rows = math.ceil(#sekcja.pozycje / KOLUMNY)
-	local grid = new("Frame", { Name = "Karty" .. sekcja.id, BackgroundTransparency = 1, Size = UDim2.new(1, -14, 0, 0), LayoutOrder = si * 2 }, list)
-	grid:SetAttribute("Rzedy", rows)
-	new("UIGridLayout", { CellSize = UDim2.new(1 / KOLUMNY, -8, 1 / rows, -8), CellPadding = UDim2.fromOffset(8, 8),
-		SortOrder = Enum.SortOrder.LayoutOrder }, grid)
-	for pi, p in ipairs(sekcja.pozycje) do
-		local card = new("ImageLabel", { Name = p.id, BackgroundTransparency = 1, Image = Icons.SklepKarta or "", LayoutOrder = pi,
-			ScaleType = Enum.ScaleType.Slice, SliceCenter = Rect.new(130, 200, 700, 400), SliceScale = 0.3 }, grid)
-		new("ImageLabel", { BackgroundTransparency = 1, Image = Icons[p.ikona] or "", ScaleType = Enum.ScaleType.Fit,
-			AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.06), Size = UDim2.fromScale(0.56, 0.46), ZIndex = 2 }, card)
-		label(card, p.nazwa, { Position = UDim2.fromScale(0.08, 0.53), Size = UDim2.fromScale(0.84, 0.1), ZIndex = 2 }, 3)
-		label(card, p.opis, { Position = UDim2.fromScale(0.1, 0.635), Size = UDim2.fromScale(0.8, 0.075), TextColor3 = Color3.fromRGB(232, 222, 255),
-			ZIndex = 2 }, 1.5)
-		local buy = new("ImageButton", { Name = "Kup", BackgroundTransparency = 1, Image = Icons.SklepKup or "", ScaleType = Enum.ScaleType.Fit,
-			AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 0.955), Size = UDim2.fromScale(0.66, 0.225), ZIndex = 2 }, card)
-		label(buy, "R$ " .. p.cena, { Position = UDim2.fromScale(0.12, 0.2), Size = UDim2.fromScale(0.76, 0.56), ZIndex = 3 }, 3)
-		pressable(buy)
-		buy.Activated:Connect(function()
-			kup(p)
-		end)
+local function karta(p: any, x: number, y: number, w: number, waska: boolean, sekcjaId: string)
+	local k = plytka(panel, KARTA, { Name = "Karta_" .. p.id, Position = P(x, y), Size = UDim2.fromOffset(w, KARTA_H), ZIndex = 3 }, 34, 0.8)
+	if sekcjaId == "Gems" then
+		table.insert(kartyDiamentow, k)
 	end
-end
-
--- wysokości wstęg i siatek liczone z szerokości listy: karta ma proporcje 0,92 (szer. / wys.)
-local function ulozListe()
-	local w = list.AbsoluteWindowSize.X - 6
-	if w <= 0 then
-		return
+	local bok = KARTA_H - 16
+	local ramka = new("ImageLabel", { Name = "IconBox", BackgroundTransparency = 1, Image = S.RamkaIkony[1], ScaleType = Enum.ScaleType.Stretch,
+		Position = UDim2.fromOffset(8, 8), Size = UDim2.fromOffset(bok, bok), ZIndex = 4 }, k)
+	new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = Icons[p.ikona] or "", ScaleType = Enum.ScaleType.Fit,
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.84, 0.84), ZIndex = 5 }, ramka)
+	if p.naklejka then
+		local n = new("ImageLabel", { Name = "Sticker", BackgroundTransparency = 1, Image = S.Naklejka[1], ScaleType = Enum.ScaleType.Fit,
+			Position = UDim2.fromOffset(-8, -12), Size = UDim2.fromOffset(122, 122 * S.Naklejka[3] / S.Naklejka[2]), ZIndex = 6 }, k)
+		napis(n, p.naklejka, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.8, 0.46),
+			Rotation = -9, ZIndex = 7 }, 20, 2)
 	end
-	for _, c in ipairs(list:GetChildren()) do
-		if c:IsA("Frame") then
-			local rows = c:GetAttribute("Rzedy")
-			c.Size = UDim2.fromOffset(w, if rows then w / (KOLUMNY * 0.92) * rows else w / 13.5)
-		end
-	end
-end
-list:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(ulozListe)
-ulozListe()
-
------------------------------------------------------------- zakładki: przewijanie do sekcji i podświetlenie przy przewijaniu
-local function setActive(id: string)
-	for sid, t in pairs(tabs) do
-		local on = sid == id
-		t.b.Image = (on and Icons.SklepTabOn or Icons.SklepTabOff) or ""
-		t.t.TextColor3 = on and Color3.new(1, 1, 1) or Color3.fromRGB(206, 196, 240)
-	end
-end
-
-local scrollTween: Tween? = nil
-for si, sekcja in ipairs(Dane.Sekcje) do
-	local b = new("ImageButton", { Name = "Tab" .. sekcja.id, BackgroundTransparency = 1, Image = Icons.SklepTabOff or "", ScaleType = Enum.ScaleType.Fit,
-		Size = UDim2.fromScale(0.3, 1), LayoutOrder = si }, tabsRow)
-	new("UIAspectRatioConstraint", { AspectRatio = 733 / 280 }, b)
-	local t = label(b, sekcja.zakladka, { Position = UDim2.fromScale(0.14, 0.24), Size = UDim2.fromScale(0.72, 0.5), ZIndex = 2 }, 3)
-	pressable(b)
-	tabs[sekcja.id] = { b = b, t = t }
-	b.Activated:Connect(function()
-		local head = headers[si].obj
-		local y = head.AbsolutePosition.Y - list.AbsolutePosition.Y + list.CanvasPosition.Y
-		local maxY = math.max(0, list.AbsoluteCanvasSize.Y - list.AbsoluteWindowSize.Y)
-		if scrollTween then
-			scrollTween:Cancel()
-		end
-		scrollTween = TS:Create(list, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-			{ CanvasPosition = Vector2.new(0, math.clamp(y - 4, 0, maxY)) })
-		scrollTween:Play()
-		setActive(sekcja.id)
+	local tx = bok + 26
+	napis(k, p.nazwa, { Name = "Name", Position = UDim2.fromOffset(tx, 12), Size = UDim2.new(1, -tx - 12, 0, if waska then 36 else 44),
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, if waska then 34 else 42, 3)
+	local opis = tresc(k, p.opis, { Name = "Desc", Position = UDim2.fromOffset(tx, if waska then 50 else 60),
+		Size = UDim2.new(1, -tx - 14, 0, if waska then 54 else 40), TextXAlignment = Enum.TextXAlignment.Left,
+		TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, ZIndex = 5 }, if waska then 21 else 25)
+	opis.TextScaled = true
+	local gw, gh = if waska then 148 else 210, if waska then 52 else 60
+	local guzik = plytka(k, S.Kup, { Name = "Buy", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -12, 1, -12),
+		Size = UDim2.fromOffset(gw, gh), ZIndex = 6 }, nil, gh / S.Kup[3], "ImageButton")
+	local cena = Instance.new("Frame")
+	cena.BackgroundTransparency = 1
+	cena.AnchorPoint = Vector2.new(0.5, 0.5)
+	cena.Position = UDim2.fromScale(0.5, 0.47)
+	cena.Size = UDim2.fromScale(0.9, 0.66)
+	cena.ZIndex = 7
+	new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, cena)
+	new("ImageLabel", { Name = "Robux", BackgroundTransparency = 1, Image = S.Robux[1], ScaleType = Enum.ScaleType.Fit, LayoutOrder = 1,
+		Size = UDim2.fromOffset(gh * 0.5, gh * 0.5), ZIndex = 7 }, cena)
+	local t = napis(cena, tostring(p.cena), { Name = "Price", LayoutOrder = 2, Size = UDim2.fromOffset(gw * 0.5, gh * 0.62),
+		TextXAlignment = Enum.TextXAlignment.Left, AutomaticSize = Enum.AutomaticSize.X, ZIndex = 7 }, gh * 0.6, 3)
+	t.TextScaled = false
+	t.TextSize = math.floor(gh * 0.56)
+	t.Size = UDim2.fromOffset(0, gh * 0.62)
+	cena.Parent = guzik
+	Rama.sprezyna(guzik)
+	guzik.Activated:Connect(function()
+		kup(p)
 	end)
 end
 
-list:GetPropertyChangedSignal("CanvasPosition"):Connect(function()
-	if scrollTween and scrollTween.PlaybackState == Enum.PlaybackState.Playing then
-		return -- przewijanie po kliknięciu zakładki: zakładka już podświetlona
-	end
-	local top = list.AbsolutePosition.Y + list.AbsoluteWindowSize.Y * 0.3
-	local current = headers[1].id
-	for _, h in ipairs(headers) do
-		if h.obj.AbsolutePosition.Y <= top then
-			current = h.id
+do
+	local y = W[2] + 10
+	for _, sekcja in ipairs(Dane.Sekcje) do
+		local sw = SZER_ETYKIETY[sekcja.id] or 200
+		local pig = S["Sekcja" .. sekcja.kolor] or S.SekcjaNiebieska
+		local e = plytka(panel, pig, { Name = "Sekcja_" .. sekcja.id, Position = P(X0, y), Size = UDim2.fromOffset(sw, 40), ZIndex = 4 },
+			nil, 40 / pig[3])
+		napis(e, sekcja.tytul, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.84, 0.66),
+			ZIndex = 5 }, 26, 2.5)
+		y += 46
+		local n = #sekcja.pozycje
+		local w = (X1 - X0 - (n - 1) * ODST) / n
+		for i, p in ipairs(sekcja.pozycje) do
+			karta(p, X0 + (i - 1) * (w + ODST), y, w, n >= 4, sekcja.id)
 		end
+		y += KARTA_H + 12
 	end
-	setActive(current)
-end)
-
------------------------------------------------------------- otwieranie i zamykanie
-local closing = false
-local function open()
-	closing = false
-	gui.Enabled = true
-	ulozListe()
-	list.CanvasPosition = Vector2.zero
-	setActive(Dane.Sekcje[1].id)
-	backdrop.BackgroundTransparency = 1
-	TS:Create(backdrop, TweenInfo.new(0.2), { BackgroundTransparency = 0.45 }):Play()
-	-- płaszcz „rozpościera się”: okno wyskakuje od strony handlarza
-	winScale.Scale = 0.7
-	win.Position = UDim2.fromScale(0.56, 0.53)
-	TS:Create(winScale, POP, { Scale = 1 }):Play()
-	TS:Create(win, POP, { Position = UDim2.fromScale(0.5, 0.53) }):Play()
 end
 
-local function close()
-	if closing or not gui.Enabled then
-		return
+plus.Activated:Connect(function()
+	for _, k in ipairs(kartyDiamentow) do
+		local sc = k:FindFirstChildOfClass("UIScale") or new("UIScale", {}, k)
+		sc.Scale = 1.06
+		TS:Create(sc, POP, { Scale = 1 }):Play()
 	end
-	closing = true
-	TS:Create(backdrop, TweenInfo.new(0.15), { BackgroundTransparency = 1 }):Play()
-	local t = TS:Create(winScale, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Scale = 0.8 })
-	t.Completed:Connect(function()
-		if closing then
-			gui.Enabled = false
-		end
-	end)
-	t:Play()
-end
-
-closeButton.Activated:Connect(close)
-backdrop.Activated:Connect(close)
-UIS.InputBegan:Connect(function(input, processed)
-	if not processed and gui.Enabled and input.KeyCode == Enum.KeyCode.Escape then
-		close()
-	end
+	powiedz("DIAMONDS? RIGHT HERE!")
 end)
 
+------------------------------------------------------------ otwieranie (przycisk Shop w HUD)
 -- Paweł 1.12: „przy wchodzeniu do enchantera nie ma się otwierać sklep za Robuxy”. Pakiet bazaru Karola przy E
 -- w budynku woła najpierw ReplicatedStorage.OknoMiejsca(id), a zaraz potem HUDButtonPressed(„Shop”), bo w jego danych
--- mag i zbrojmistrz mają hud = "Shop" (z czasów, gdy „Shop” otwierał sklep za Rybki). Te miejsca mają już własne
--- okna (enchanter, sklep zbrojmistrza), więc „Shop” tuż po nich ignorujemy. Docelowo: usunąć hud = "Shop" w danych
--- bazaru (plik Karola) — wtedy ta osłona przestaje być potrzebna.
+-- mag i zbrojmistrz mają hud = "Shop". Te miejsca mają własne okna, więc „Shop” tuż po nich ignorujemy.
 local MIEJSCA_Z_WLASNYM_OKNEM = { sklep_magiczny = true, enchanter = true, zbrojownia = true }
 local ostatnieMiejsce = -math.huge
 task.spawn(function()
@@ -295,28 +194,28 @@ task.spawn(function()
 				return
 			end
 			if name == "Shop" then
-				if gui.Enabled and not closing then
-					close()
+				if r.otwarte() then
+					r.zamknij()
 				else
-					open()
+					odswiezGemy()
+					r.otworz()
 				end
+			elseif r.otwarte() then
+				r.zamknij() -- inny przycisk HUD otwiera swoje okno
 			end
 		end)
 	end
 end)
 
--- wczytanie grafik okna z góry, żeby płaszcz nie pojawiał się kawałkami
+-- wczytanie grafik okna z góry, żeby nie pojawiało się kawałkami
 task.spawn(function()
-	local holder = new("Folder", { Name = "Preload" }, nil)
 	local lista = {}
-	for name, id in pairs(Icons) do
-		if string.sub(name, 1, 5) == "Sklep" or string.sub(name, 1, 8) == "ShopIcon" then
-			table.insert(lista, new("ImageLabel", { Image = id }, holder))
+	for _, d in ipairs(panel:GetDescendants()) do
+		if d:IsA("ImageLabel") or d:IsA("ImageButton") then
+			table.insert(lista, d)
 		end
 	end
-	holder.Parent = gui
 	pcall(function()
 		game:GetService("ContentProvider"):PreloadAsync(lista)
 	end)
-	holder:Destroy()
 end)

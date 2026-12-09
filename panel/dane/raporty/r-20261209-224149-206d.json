@@ -1,0 +1,27 @@
+{
+ "id": "r-20261209-224149-206d",
+ "tytul": "Index i sklep za Robuxy w stylu Candy Sky w grze",
+ "opis_md": "Okno Index (makiety 08–09, D-257) i sklep za Robuxy (makieta 11, D-260) są w grze w stylu Candy Sky. Do tego reszta poprawek drzewka z D-256: ikony umiejętności.\n\n**Jak powstało:** dwie generacje w Higgsfield z makietami jako wzorem: wspólne puste tło okna i arkusze komponentów Indexu i sklepu. Z nich wycięte 27 części, a z trzeciej generacji nowe ikony Dive Strike i Agility. Power Slash, Mana Flow i Ice Bolt dostały czarny obrys programem. Wszystkie 32 grafiki wgrane po „tak” Pawła.\n\n**Index:**\n- zakładka PETS: trzy pasy według jajka, ikona jajka z licznikiem, pet nieznaleziony zakryty („???”);\n- zakładka ITEMS: zakładki krain z licznikami, zestawy w dwóch kolumnach, komplet ze złotą ramką, przymiarka po kliknięciu jak dotąd;\n- pasek FOUND u góry.\n\n**Sklep:** sekcje BUNDLES, GAME PASSES i DIAMONDS na jednym ekranie, naklejki ONE TIME / POPULAR / BEST VALUE, licznik Diamentów z „+”, handlarz zza okna i „PSSST... WANNA BUY?”. Produkty i ceny to dalej atrapy (D-036, D-086): przycisk kupna odpowiada tylko napisem handlarza.\n\n**Sprawdzone w Play (Mag, komputer):** obie zakładki Indexu, sklep, drzewko z nowymi ikonami, bez błędów skryptów. Nie sprawdzone: telefon, Wojownik z 7 częściami w zestawie, zakładka UNIQUE.\n\n**Uwagi agenta:** handlarz przy niskim oknie Studio wystaje tylko kapturem, bo okno sięga prawie do góry ekranu — na telefonie do obejrzenia; jeśli ginie, można go zsunąć niżej, na ramkę.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-09T22:41:49+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterGui.OknoIndeksu",
+   "etykieta": "StarterGui.OknoIndeksu"
+  },
+  {
+   "typ": "studio",
+   "cel": "StarterGui.SklepRobux",
+   "etykieta": "StarterGui.SklepRobux"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg"
+ ],
+ "gra": "bc"
+}

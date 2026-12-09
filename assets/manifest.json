@@ -7657,17 +7657,23 @@
     },
     "HexPowerSlash": {
       "created_at": "2026-11-30T21:25:12+00:00",
-      "history": [],
+      "history": [
+        {
+          "roblox_image": "83152240664731",
+          "zastapione": "2026-12-09T21:34:20+00:00",
+          "powod": "D-256: obrys / nowa generacja"
+        }
+      ],
       "category": "icon",
       "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexPowerSlash.png",
       "usage": "ikona heksa drzewka D-204",
       "notes": "30.11.2026 Pawel: Higgsfield nano_banana_2_1, 1 wariant, tools/drzewko_ikony_assets.py",
-      "updated_at": "2026-11-30T22:05:00+00:00",
+      "updated_at": "2026-12-09T21:37:29+00:00",
+      "roblox_image": "125419885477260",
       "approved_by_user": true,
-      "approved_at": "2026-11-30T22:05:00+00:00",
-      "approved_sha256": "b5a49ebb563a26e616fff09e85b500183c436442a9bc250505a8dc3179c4fb5e",
-      "roblox_image": "83152240664731"
+      "approved_at": "2026-12-09T21:37:29+00:00",
+      "approved_sha256": "7d189ea7630de50ea6c493c8cb2cc4066d0b33c91dcdf92ddbb8af54552090c9"
     },
     "HexShieldBlock": {
       "created_at": "2026-11-30T21:25:12+00:00",
@@ -9512,17 +9518,23 @@
     },
     "HexDiveStrike": {
       "created_at": "2026-12-05T02:19:18+00:00",
-      "history": [],
+      "history": [
+        {
+          "roblox_image": "74632870566859",
+          "zastapione": "2026-12-09T21:34:20+00:00",
+          "powod": "D-256: obrys / nowa generacja"
+        }
+      ],
       "category": "icon",
       "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexDiveStrike.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
       "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "roblox_image": "134733480376143",
+      "updated_at": "2026-12-09T21:37:29+00:00",
       "approved_by_user": true,
-      "approved_at": "2026-12-05T13:17:58+00:00",
-      "approved_sha256": "1cd70be6933610fc45ba305a3a3aeb620fb99117d87c82cc785c427597fa552e",
-      "roblox_image": "74632870566859",
-      "updated_at": "2026-12-05T13:17:58+00:00"
+      "approved_at": "2026-12-09T21:37:28+00:00",
+      "approved_sha256": "817efbe84d3ab7d3fbc29268c9ea56f50d7cf4e828c98fc6f7942a595f1380db"
     },
     "HexPoisonArrow": {
       "created_at": "2026-12-05T02:19:18+00:00",
@@ -9554,17 +9566,23 @@
     },
     "HexAgility": {
       "created_at": "2026-12-05T02:19:18+00:00",
-      "history": [],
+      "history": [
+        {
+          "roblox_image": "72452150635382",
+          "zastapione": "2026-12-09T21:34:20+00:00",
+          "powod": "D-256: obrys / nowa generacja"
+        }
+      ],
       "category": "icon",
       "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexAgility.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
       "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "roblox_image": "88047739727158",
+      "updated_at": "2026-12-09T21:37:29+00:00",
       "approved_by_user": true,
-      "approved_at": "2026-12-05T13:17:59+00:00",
-      "approved_sha256": "628d545a5ff4907c02619156c7b1b20c8ea6aa156a7e4f85a628a62dbcfc712e",
-      "roblox_image": "72452150635382",
-      "updated_at": "2026-12-05T13:17:59+00:00"
+      "approved_at": "2026-12-09T21:37:29+00:00",
+      "approved_sha256": "a17bd4b2fbd8e58ce67a6fbd5e637de7783b3d4497814c5f3731d132e87b22ee"
     },
     "HexHuntersEye": {
       "created_at": "2026-12-05T02:19:18+00:00",
@@ -9624,17 +9642,23 @@
     },
     "HexIceBolt": {
       "created_at": "2026-12-05T02:19:18+00:00",
-      "history": [],
+      "history": [
+        {
+          "roblox_image": "115893334632969",
+          "zastapione": "2026-12-09T21:34:20+00:00",
+          "powod": "D-256: obrys / nowa generacja"
+        }
+      ],
       "category": "icon",
       "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexIceBolt.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
       "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "roblox_image": "96895151178256",
+      "updated_at": "2026-12-09T21:37:30+00:00",
       "approved_by_user": true,
-      "approved_at": "2026-12-05T13:18:26+00:00",
-      "approved_sha256": "f3595d23cbb80cdecca1fd9817d04ab9f7e3dfe514307b4553544cc2a9a025ee",
-      "roblox_image": "115893334632969",
-      "updated_at": "2026-12-05T13:18:26+00:00"
+      "approved_at": "2026-12-09T21:37:30+00:00",
+      "approved_sha256": "0f2920c20f4416a64366c475514c9a9edacc9367121138c560bbf64d3c056a87"
     },
     "HexBarrier": {
       "created_at": "2026-12-05T02:19:18+00:00",
@@ -9666,17 +9690,23 @@
     },
     "HexManaFlow": {
       "created_at": "2026-12-05T02:19:18+00:00",
-      "history": [],
+      "history": [
+        {
+          "roblox_image": "133205396807189",
+          "zastapione": "2026-12-09T21:34:20+00:00",
+          "powod": "D-256: obrys / nowa generacja"
+        }
+      ],
       "category": "icon",
       "status": "in_roblox",
       "processed": "assets/processed/DrzewkoHeksy/HexManaFlow.png",
       "usage": "ikona heksa drzewka — gałąź umiejętności według klasy (Paweł 5.12.2026)",
       "notes": "5.12.2026 Paweł: Higgsfield nano_banana_2_1, 1 wariant, arkusz assets/raw/HexIkonyKlasy/v1.png (zadanie 3bdc784e), tools/drzewko_ikony_assets.py --klasy; zgoda na wgranie: polecenie Pawła 5.12 „rozbuduj drzewko… grafiki ikon możesz pogenerować w higgsfield”",
+      "roblox_image": "103258038093110",
+      "updated_at": "2026-12-09T21:37:29+00:00",
       "approved_by_user": true,
-      "approved_at": "2026-12-05T13:18:26+00:00",
-      "approved_sha256": "613531ff0065c974b47ec4f8462f93124e87a0edbaae129a9b2f6b7eac4b84c4",
-      "roblox_image": "133205396807189",
-      "updated_at": "2026-12-05T13:18:26+00:00"
+      "approved_at": "2026-12-09T21:37:29+00:00",
+      "approved_sha256": "847a280f88816383d97b4a2538ca2d26c43a79445d94b40af3dae2ea28196e91"
     },
     "HexFocusedMagic": {
       "created_at": "2026-12-05T02:19:18+00:00",
@@ -11370,7 +11400,331 @@
       "approved_at": "2026-12-09T20:09:46+00:00",
       "approved_sha256": "0f636ea76465316deecd5529ca2be7b581fc05c7ab76d308e2059ae6f54ec721",
       "roblox_image": "132979057329114"
+    },
+    "OknoPlyta1": {
+      "created_at": "2026-12-09T21:24:32+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/OknoPlyta1.png",
+      "updated_at": "2026-12-09T21:36:12+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:12+00:00",
+      "approved_sha256": "5b52b60f6a790a88445f5d253e12f6335019de13c08cd89d2452dbab967bc85e",
+      "roblox_image": "94782618573775"
+    },
+    "OknoPlyta2": {
+      "created_at": "2026-12-09T21:24:32+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/OknoPlyta2.png",
+      "updated_at": "2026-12-09T21:36:13+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:12+00:00",
+      "approved_sha256": "3050e1c1a399f3f3997e9070a62e1fd62968ac00aaf7857011647c4fa6cea07f",
+      "roblox_image": "117291968813105"
+    },
+    "OknoPlyta3": {
+      "created_at": "2026-12-09T21:24:32+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/OknoPlyta3.png",
+      "updated_at": "2026-12-09T21:36:13+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:13+00:00",
+      "approved_sha256": "f1d41b62b5fbdc1ab6c5b901b4f48cd18cfbb720444a7148947fb11407eeb336",
+      "roblox_image": "122317524406561"
+    },
+    "OknoPlyta4": {
+      "created_at": "2026-12-09T21:24:32+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/OknoPlyta4.png",
+      "updated_at": "2026-12-09T21:36:13+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:13+00:00",
+      "approved_sha256": "5b219c9f3a771292b86fef24f4ce7bb8f3548e151f9e7a81a9321dca49b18718",
+      "roblox_image": "128813229583933"
+    },
+    "IdxKrainaZielona": {
+      "created_at": "2026-12-09T21:24:33+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/IdxKrainaZielona.png",
+      "updated_at": "2026-12-09T21:36:13+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:13+00:00",
+      "approved_sha256": "14501aa7455274665ff518895717b32fdb7be9d25f20c094e66a73961774d04f",
+      "roblox_image": "124485700335547"
+    },
+    "IdxKrainaTurkusowa": {
+      "created_at": "2026-12-09T21:24:33+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/IdxKrainaTurkusowa.png",
+      "updated_at": "2026-12-09T21:36:14+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:14+00:00",
+      "approved_sha256": "6bf23a54ca0cc2076f20b1339aa20432ea7597bae98bba73adb2862142fc2eb8",
+      "roblox_image": "85556989509872"
+    },
+    "IdxKrainaPomaranczowa": {
+      "created_at": "2026-12-09T21:24:33+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/IdxKrainaPomaranczowa.png",
+      "updated_at": "2026-12-09T21:36:14+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:14+00:00",
+      "approved_sha256": "d9e3c8fbf00f251969a62ad9d2674b21fa1591ffa40cb3c532f672a5a363665d",
+      "roblox_image": "115380485389122"
+    },
+    "IdxKrainaFioletowa": {
+      "created_at": "2026-12-09T21:24:33+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/IdxKrainaFioletowa.png",
+      "updated_at": "2026-12-09T21:36:15+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:14+00:00",
+      "approved_sha256": "8704b28ede759e0fd5dea7ba54d1c025ce5c78ee28a8f3171b9186c62abd9bd4",
+      "roblox_image": "128784849529121"
+    },
+    "IdxPasek": {
+      "created_at": "2026-12-09T21:24:33+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/IdxPasek.png",
+      "updated_at": "2026-12-09T21:36:15+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:15+00:00",
+      "approved_sha256": "e96656711c2b203cddcd34775f68818a9d19f248e693dae7723a428f4d13e720",
+      "roblox_image": "107424755269440"
+    },
+    "IdxPlakietka": {
+      "created_at": "2026-12-09T21:24:34+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/IdxPlakietka.png",
+      "updated_at": "2026-12-09T21:36:41+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:41+00:00",
+      "approved_sha256": "86d6af35e59adcd4b0d9454010c1f3211e703be82d24cde0901c5833f41b9b79",
+      "roblox_image": "123283427229221"
+    },
+    "IdxPanel": {
+      "created_at": "2026-12-09T21:24:34+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/IdxPanel.png",
+      "updated_at": "2026-12-09T21:36:41+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:41+00:00",
+      "approved_sha256": "4bad2eb481f0d616f931d5d3a23f0b2c7e0362098e385584970af980b0e93b8c",
+      "roblox_image": "75055299153127"
+    },
+    "IdxPanelZloty": {
+      "created_at": "2026-12-09T21:24:34+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/IdxPanelZloty.png",
+      "updated_at": "2026-12-09T21:36:41+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:41+00:00",
+      "approved_sha256": "e95483b1781f133ebfe23616302a34904770c9d9d2e80919be869b606461d076",
+      "roblox_image": "71001416299166"
+    },
+    "IdxSlot": {
+      "created_at": "2026-12-09T21:24:34+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/IdxSlot.png",
+      "updated_at": "2026-12-09T21:36:42+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:42+00:00",
+      "approved_sha256": "bfac65edc3a01b9d8d2b81eab9ed81300dee452c60424ddc1cb0dc72085e6022",
+      "roblox_image": "138923716486368"
+    },
+    "IdxSlotPusty": {
+      "created_at": "2026-12-09T21:24:34+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/IdxSlotPusty.png",
+      "updated_at": "2026-12-09T21:36:42+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:42+00:00",
+      "approved_sha256": "658eb203e9e0614df57113a8736075d279d0649e70a6f24265c8e319890ad547",
+      "roblox_image": "127828159450302"
+    },
+    "IdxKafel": {
+      "created_at": "2026-12-09T21:24:34+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/IdxKafel.png",
+      "updated_at": "2026-12-09T21:36:42+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:42+00:00",
+      "approved_sha256": "dd437c0fec62c15797e475b3ae4bf9a103aeb87ddbbe5d386c50e355b0a645a1",
+      "roblox_image": "118365509667869"
+    },
+    "SklSekcjaPomaranczowa": {
+      "created_at": "2026-12-09T21:24:35+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/SklSekcjaPomaranczowa.png",
+      "updated_at": "2026-12-09T21:36:42+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:42+00:00",
+      "approved_sha256": "9133a5135c2d7d23bdb40727399f1365158b40575fc8a7e86d439582c309af49",
+      "roblox_image": "105308345552911"
+    },
+    "SklSekcjaFioletowa": {
+      "created_at": "2026-12-09T21:24:35+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/SklSekcjaFioletowa.png",
+      "updated_at": "2026-12-09T21:36:43+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:43+00:00",
+      "approved_sha256": "19d200ac4b8cce092152348b7eb2b4e75c7b88c834774201ed1f6a625c66fa9a",
+      "roblox_image": "93754401226111"
+    },
+    "SklSekcjaNiebieska": {
+      "created_at": "2026-12-09T21:24:35+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/SklSekcjaNiebieska.png",
+      "updated_at": "2026-12-09T21:36:43+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:36:43+00:00",
+      "approved_sha256": "8e515c6a236e4abc172816eadc48c2c68cdf68031fbd6643e97ec577160952a0",
+      "roblox_image": "101273312563869"
+    },
+    "SklPssst": {
+      "created_at": "2026-12-09T21:24:35+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/SklPssst.png",
+      "updated_at": "2026-12-09T21:37:08+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:37:07+00:00",
+      "approved_sha256": "7758690c275e2f3b5f10a111069e0d877f08df6be9991cfc9fd787d021f74f33",
+      "roblox_image": "87000992061426"
+    },
+    "SklKarta": {
+      "created_at": "2026-12-09T21:24:35+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/SklKarta.png",
+      "updated_at": "2026-12-09T21:37:08+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:37:08+00:00",
+      "approved_sha256": "027109b75514405ae0d2d93a6d453be8d414b2c2fc46c1d5a891919fdb48c1ca",
+      "roblox_image": "117667431527032"
+    },
+    "SklRamkaIkony": {
+      "created_at": "2026-12-09T21:24:35+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/SklRamkaIkony.png",
+      "updated_at": "2026-12-09T21:37:08+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:37:08+00:00",
+      "approved_sha256": "a67b6865c6d91564f4edc63027ff8ce954d9ae81c1aa344ff6c027108a5cdd79",
+      "roblox_image": "128639849575076"
+    },
+    "SklKup": {
+      "created_at": "2026-12-09T21:24:36+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/SklKup.png",
+      "updated_at": "2026-12-09T21:37:08+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:37:08+00:00",
+      "approved_sha256": "8e02ca2a544a3f3460cd4fc15ad446ee644a947a5a2468a8c63fcf60ff1effbe",
+      "roblox_image": "133942918676221"
+    },
+    "SklNaklejka": {
+      "created_at": "2026-12-09T21:24:36+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/SklNaklejka.png",
+      "updated_at": "2026-12-09T21:37:09+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:37:08+00:00",
+      "approved_sha256": "7479dd3158aa1630a41a6022eeafff184f3134786691f8e8027b3d36d7e9630f",
+      "roblox_image": "108703707192643"
+    },
+    "SklRobux": {
+      "created_at": "2026-12-09T21:24:36+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/SklRobux.png",
+      "updated_at": "2026-12-09T21:37:09+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:37:09+00:00",
+      "approved_sha256": "c21c6f33f5f68238a9ab89193489c6e0ee0d1f301aa07af4ebfea8e184b40bff",
+      "roblox_image": "134679802134695"
+    },
+    "SklLicznik": {
+      "created_at": "2026-12-09T21:24:36+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/SklLicznik.png",
+      "updated_at": "2026-12-09T21:37:09+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:37:09+00:00",
+      "approved_sha256": "f72fbbc731f19c3e8d3e94de90f9f4ee3b3cf4c2a42ea9cb38bd671f74868854",
+      "roblox_image": "88050843622870"
+    },
+    "SklDiament": {
+      "created_at": "2026-12-09T21:24:36+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/SklDiament.png",
+      "updated_at": "2026-12-09T21:37:09+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:37:09+00:00",
+      "approved_sha256": "fae6c231d8624215226b0c4a0c78f6b87463e62c1a114d3eadb8cd198fb6b7f6",
+      "roblox_image": "140078364679388"
+    },
+    "SklHandlarz": {
+      "created_at": "2026-12-09T21:24:36+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/SklHandlarz.png",
+      "updated_at": "2026-12-09T21:37:10+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-09T21:37:09+00:00",
+      "approved_sha256": "dba382e66990087e9257a78830f8bc9f8d8bbf02eac99c73c35c31e7e4e1c930",
+      "roblox_image": "113755926992069"
     }
   },
-  "updated_at": "2026-12-09T20:09:46+00:00"
+  "updated_at": "2026-12-09T21:37:30+00:00"
 }

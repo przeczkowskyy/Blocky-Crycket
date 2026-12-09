@@ -21,7 +21,7 @@ tags: [ui, index, przedmioty, pety, sklep, ekwipunek, umiejętności]
 ## Pliki
 `src/gui/OknoIndeksu.model.json`, `src/gui/Awans.model.json` (`tools/okno_indeksu_build_gui.py`, grafika `tools/okno_indeksu_ui.py`), `src/client/OknoIndeksuClient.client.luau`, `src/client/AwansClient.client.luau`, `src/client/PodpowiedzPrzedmiotu.luau`, `src/client/ShopClient.client.luau`, `src/client/EquipmentPanelClient.client.luau`, `tools/shop_build_gui.py`, `tools/eq_skille_build.py` (wołany z `tools/eq_build_gui.py`), grafiki slotów: `tools/skille_ui.py`.
 
-## Wersja Candy Sky — makieta 8.12.2026 (propozycja, nic nie wdrożone)
+## Wersja Candy Sky — makieta 8.12.2026 (przyjęta: D-257, w grze od 9.12.2026)
 Polecenie Pawła z 8.12 (czat z agentem): przerobić Index pod styl Candy Sky, obie zakładki. Raporty `r-20261208-214808-4223` (pierwsza wersja) i `r-20261208-215243-42c8` (po poprawkach), pytanie 193, obrazy `assets/makiety/candy-sky/08_indeks_items.jpg` i `09_indeks_pets.jpg` (aktualne, po poprawkach).
 - **Okno:** ta sama ramka i żółty baner co drzewko i ekwipunek; zakładki PETS / ITEMS u góry po lewej (jak PLAYER / PETS w drzewku), po prawej pasek postępu całej kolekcji („FOUND 27 / 105”); białe wnętrze jak plecak.
 - **ITEMS:** zakładki krain FOREST / SWAMP / JUNGLE / UNIQUE w kolorach, każda z licznikiem; zestawy jako karty w **dwóch kolumnach** — cała kraina klasy na jednym ekranie bez przewijania. Karta: nazwa, poziom, rzadkość, licznik części, komplet ze złotą obwódką. Część znaleziona: ramka rzadkości z arkusza ekwipunku (te same ramki co w plecaku); nieznaleziona: pusty slot, sylwetka, pytajnik, „???” (D-241 bez zmian).
@@ -71,6 +71,7 @@ Negative Prompt: realistic 3D, photorealism, plastic texture, blurry, external d
 - [x] 2026-12-05: doszło 10 zestawów Dżungli — lista ma 31 zestawów i 155 części; próba Play: Wojownik widzi 10 zestawów i 50 kafelków, wszystkie z ikoną.
 - [x] 2026-12-05 (Paweł): zakładki krain FOREST / SWAMP / JUNGLE (+ UNIQUE w ITEMS) nad listą, filtr petów i przedmiotów według krainy; lewa kolumna ramek już nie ucięta (margines listy) — D-237.
 - [x] 2026-12-06 (Paweł, D-241): przedmiot nieznaleziony zakryty — ciemna sylwetka, pytajnik, „???”, bez podpowiedzi i przymiarki (znaleziony = gracz ma go u kowala albo choć raz go wykuł: lista „odkryte” serwera kuźni); broń i tarcza setu na początku rzędu swojego zestawu (pole `zestaw` w `Shared.IndeksPrzedmioty`, w Lesie Maga i Zwiadowcy n-ta broń puli przy n-tym zestawie); licznik „ITEMS FOUND x / y” dla wybranej krainy. Próba Play (Mag): Las 14 / 30, Bagno 0 / 30, bez błędów skryptu.
+- [x] 2026-12-09 (Paweł: „dajemy okno indexu wygeneruj i złóż wedle makiety”): **okno w stylu Candy Sky** według makiet `08`–`09` — tło i części wygenerowane w Higgsfield z makietą jako wzorem (`tools/indeks_sklep_candy_czesci.py`, `assets/processed/CandyOkna/`), wspólna rama `src/client/CandyRama.luau`, klient `OknoIndeksuClient` przepisany (pasy jajek, zakładki krain z licznikami, zestawy w dwóch kolumnach, złoty komplet, pasek FOUND). Próba Play (Mag): PETS 9 / 15, ITEMS Las 14 / 30, bez błędów. Raport `r-20261209-224149-206d`.
 - [ ] Nie oglądane: zestawy Wojownika z tarczą (7 kafelków w rzędzie, węższe), zakładka UNIQUE, telefon.
 - [ ] Skład setów według rzadkości (2× Common, Rare, Epic, w Bagnie i Dżungli Legendary) — pytanie 181, dane Karola.
 

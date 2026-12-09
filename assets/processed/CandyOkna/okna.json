@@ -1,0 +1,133 @@
+{
+ "okno": {
+  "panel": [
+   97,
+   36,
+   1823,
+   1036
+  ],
+  "baner": [
+   623,
+   42,
+   1299,
+   148
+  ],
+  "wnetrze": [
+   188,
+   226,
+   1732,
+   942
+  ],
+  "k": 1.15
+ },
+ "obrazy": {
+  "IdxPanel": [
+   640,
+   208
+  ],
+  "IdxPanelZloty": [
+   640,
+   209
+  ],
+  "SklKarta": [
+   640,
+   218
+  ],
+  "OknoPlyta1": [
+   992,
+   575
+  ],
+  "OknoPlyta2": [
+   993,
+   575
+  ],
+  "OknoPlyta3": [
+   992,
+   575
+  ],
+  "OknoPlyta4": [
+   993,
+   575
+  ],
+  "IdxKrainaZielona": [
+   360,
+   120
+  ],
+  "IdxKrainaTurkusowa": [
+   360,
+   120
+  ],
+  "IdxKrainaPomaranczowa": [
+   360,
+   120
+  ],
+  "IdxKrainaFioletowa": [
+   360,
+   120
+  ],
+  "IdxPasek": [
+   683,
+   120
+  ],
+  "IdxPlakietka": [
+   321,
+   120
+  ],
+  "IdxSlot": [
+   256,
+   256
+  ],
+  "IdxSlotPusty": [
+   256,
+   258
+  ],
+  "IdxKafel": [
+   256,
+   257
+  ],
+  "SklSekcjaPomaranczowa": [
+   405,
+   120
+  ],
+  "SklSekcjaFioletowa": [
+   405,
+   120
+  ],
+  "SklSekcjaNiebieska": [
+   404,
+   120
+  ],
+  "SklPssst": [
+   816,
+   120
+  ],
+  "SklRamkaIkony": [
+   256,
+   243
+  ],
+  "SklKup": [
+   372,
+   120
+  ],
+  "SklNaklejka": [
+   219,
+   120
+  ],
+  "SklRobux": [
+   128,
+   139
+  ],
+  "SklLicznik": [
+   409,
+   120
+  ],
+  "SklDiament": [
+   128,
+   115
+  ],
+  "SklHandlarz": [
+   400,
+   307
+  ]
+ }
+}

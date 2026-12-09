@@ -1,0 +1,206 @@
+--!strict
+--[[
+	CandyRama — wspólna rama okien Candy Sky złożona z części wygenerowanych według makiet (Index 08–09, sklep
+	za Robuxy 11; Shared.CandyKit.Okna, tools/indeks_sklep_candy_czesci.py): płyta okna w 4 kaflach, tytuł na
+	żółtym banerze, X (D-258), przyciemnione tło, animacja otwierania i zamykania, Esc.
+
+	Panel jest w pikselach ekranu projektu 1920 × 1080 (jak makiety) i ma UIScale dopasowania do ekranu
+	(Shared.CandyOkno). Zawartość okna kładzie się funkcją P(x, y) — punkt makiety -> przesunięcie w panelu.
+
+	local r = CandyRama.zbuduj(gui, { tytul = "INDEX", przyZamknieciu = function() ... end })
+	r.panel, r.P, r.wnetrze (Frame w białym polu okna), r.otworz(), r.zamknij(), r.otwarte()
+]]
+local RS = game:GetService("ReplicatedStorage")
+local TS = game:GetService("TweenService")
+local UIS = game:GetService("UserInputService")
+
+local Shared = RS:WaitForChild("Shared")
+local Kit = require(Shared:WaitForChild("CandyKit")) :: any
+local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any
+
+local CandyRama = {}
+
+CandyRama.INK = Color3.fromRGB(20, 14, 18)
+CandyRama.GRANAT = Color3.fromHex("1A2C58")
+CandyRama.NIEB_TXT = Color3.fromHex("4E7AAC")
+CandyRama.LG = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+CandyRama.FREDOKA = Font.new("rbxasset://fonts/families/FredokaOne.json")
+local QUICK = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local POP = TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+
+function CandyRama.new(class: string, props: { [string]: any }, parent: Instance?): any
+	local o = Instance.new(class)
+	for k, v in pairs(props) do
+		(o :: any)[k] = v
+	end
+	if parent then
+		o.Parent = parent
+	end
+	return o
+end
+local new = CandyRama.new
+
+-- napis Luckiest Guy z ciemnym obrysem (obrys = 0: bez obrysu); px = najwyższa wysokość liter
+function CandyRama.napis(parent: Instance, tekst: string, props: { [string]: any }, px: number, obrys: number?): TextLabel
+	local t = new("TextLabel", { BackgroundTransparency = 1, FontFace = CandyRama.LG, Text = tekst, TextColor3 = Color3.new(1, 1, 1),
+		TextScaled = true, Active = false }, nil)
+	for k, v in pairs(props) do
+		(t :: any)[k] = v
+	end
+	new("UITextSizeConstraint", { MaxTextSize = math.max(8, math.round(px)), MinTextSize = 6 }, t)
+	local g = if obrys ~= nil then obrys else math.max(2, px * 0.09)
+	if g > 0 then
+		new("UIStroke", { Color = CandyRama.INK, Thickness = g, LineJoinMode = Enum.LineJoinMode.Round }, t)
+	end
+	t.Parent = parent
+	return t
+end
+
+-- zwykły tekst Fredoka bez obrysu
+function CandyRama.tresc(parent: Instance, tekst: string, props: { [string]: any }, px: number): TextLabel
+	local p = { FontFace = CandyRama.FREDOKA, TextColor3 = CandyRama.GRANAT }
+	for k, v in pairs(props) do
+		p[k] = v
+	end
+	return CandyRama.napis(parent, tekst, p, px, 0)
+end
+
+-- część { obraz, szer, wys } jako obraz rozciągany 9-polowo (rogi o promieniu `rog` w pikselach obrazu zostają)
+-- klasa: "ImageLabel" (domyślnie) albo "ImageButton"
+function CandyRama.plytka(parent: Instance, czesc: { any }, props: { [string]: any }, rog: number?, skalaRogu: number?,
+	klasa: string?): any
+	local w, h = czesc[2], czesc[3]
+	local r = rog or math.floor(math.min(w, h) / 2) - 2
+	local p: { [string]: any } = { BackgroundTransparency = 1, Image = czesc[1], ScaleType = Enum.ScaleType.Slice,
+		SliceCenter = Rect.new(r, r, math.max(r + 1, w - r), math.max(r + 1, h - r)), SliceScale = skalaRogu or 1 }
+	if klasa == "ImageButton" then
+		p.AutoButtonColor = false
+	end
+	for k, v in pairs(props) do
+		p[k] = v
+	end
+	return new(klasa or "ImageLabel", p, parent)
+end
+
+-- przycisk z podskokiem przy najechaniu i wciśnięciu
+function CandyRama.sprezyna(b: GuiButton)
+	local sc = b:FindFirstChildOfClass("UIScale") or new("UIScale", {}, b)
+	b.MouseEnter:Connect(function()
+		TS:Create(sc, QUICK, { Scale = 1.05 }):Play()
+	end)
+	b.MouseLeave:Connect(function()
+		TS:Create(sc, QUICK, { Scale = 1 }):Play()
+	end)
+	b.MouseButton1Down:Connect(function()
+		TS:Create(sc, QUICK, { Scale = 0.94 }):Play()
+	end)
+	b.MouseButton1Up:Connect(function()
+		TS:Create(sc, QUICK, { Scale = 1.05 }):Play()
+	end)
+end
+
+export type Rama = {
+	panel: Frame,
+	wnetrze: Frame,
+	P: (x: number, y: number) -> UDim2,
+	W: { number },
+	otworz: () -> (),
+	zamknij: () -> (),
+	otwarte: () -> boolean,
+	zamknijPrzycisk: ImageButton,
+}
+
+function CandyRama.zbuduj(gui: ScreenGui, opcje: { tytul: string, przyZamknieciu: (() -> ())? }): Rama
+	local O = Kit.Okna
+	gui.Enabled = false
+	gui.IgnoreGuiInset = true
+	gui.ResetOnSpawn = false
+	for _, c in ipairs(gui:GetChildren()) do
+		c:Destroy() -- stara zawartość z pliku GUI — okno buduje się tutaj
+	end
+	local PX0, PY0 = O.Panel[1], O.Panel[2]
+	local PW, PH = O.Panel[3] - O.Panel[1], O.Panel[4] - O.Panel[2]
+	local function P(x: number, y: number): UDim2
+		return UDim2.fromOffset(x - PX0, y - PY0)
+	end
+
+	local backdrop = new("TextButton", { Name = "Backdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
+		BackgroundTransparency = 0.45, Text = "", AutoButtonColor = false, BorderSizePixel = 0 }, gui)
+	backdrop:SetAttribute("BezDzwieku", true)
+	local holder = new("Frame", { Name = "Holder", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, gui)
+	local animScale = new("UIScale", {}, holder)
+	local panel = new("Frame", { Name = "Panel", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(PW, PH), BackgroundTransparency = 1, Active = true }, holder)
+	new("UIScale", {}, panel)
+	CandyOkno.dopasuj(panel)
+	for i = 1, 4 do
+		local cx, cy = (i - 1) % 2, (i - 1) // 2
+		new("ImageLabel", { Name = "Art" .. i, BackgroundTransparency = 1, Image = O.Plyta[i], Position = UDim2.fromScale(cx * 0.5, cy * 0.5),
+			Size = UDim2.new(0.5, 1, 0.5, 1), ZIndex = 1 }, panel)
+	end
+	local W = O.Wnetrze
+	local wnetrze = new("Frame", { Name = "Wnetrze", Position = P(W[1], W[2]), Size = UDim2.fromOffset(W[3] - W[1], W[4] - W[2]),
+		BackgroundTransparency = 1, ZIndex = 2 }, panel)
+
+	local bx, by = (O.Baner[1] + O.Baner[3]) / 2, (O.Baner[2] + O.Baner[4]) / 2
+	CandyRama.napis(panel, opcje.tytul, { Name = "Title", AnchorPoint = Vector2.new(0.5, 0.5), Position = P(bx, by - 2),
+		Size = UDim2.fromOffset((O.Baner[3] - O.Baner[1]) * 0.78, (O.Baner[4] - O.Baner[2]) * 0.66), ZIndex = 6 }, 70, 4)
+
+	local zamknijPrzycisk = new("ImageButton", { Name = "CloseButton", AnchorPoint = Vector2.new(0.5, 0.5), Position = P(1787, 113),
+		Size = UDim2.fromOffset(96, 96), BackgroundTransparency = 1, Image = Kit.X, ScaleType = Enum.ScaleType.Fit,
+		AutoButtonColor = false, ZIndex = 8 }, panel)
+	CandyRama.sprezyna(zamknijPrzycisk)
+
+	local otwarteF, zamykanie = false, false
+	local function otworz()
+		zamykanie = false
+		otwarteF = true
+		gui.Enabled = true
+		backdrop.BackgroundTransparency = 1
+		TS:Create(backdrop, TweenInfo.new(0.2), { BackgroundTransparency = 0.45 }):Play()
+		animScale.Scale = 0.8
+		TS:Create(animScale, POP, { Scale = 1 }):Play()
+	end
+	local function zamknij()
+		if zamykanie or not otwarteF then
+			return
+		end
+		zamykanie = true
+		otwarteF = false
+		TS:Create(backdrop, TweenInfo.new(0.15), { BackgroundTransparency = 1 }):Play()
+		local t = TS:Create(animScale, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Scale = 0.85 })
+		t.Completed:Connect(function()
+			if zamykanie then
+				gui.Enabled = false
+				zamykanie = false
+			end
+		end)
+		t:Play()
+		if opcje.przyZamknieciu then
+			opcje.przyZamknieciu()
+		end
+	end
+	zamknijPrzycisk.Activated:Connect(zamknij)
+	backdrop.Activated:Connect(zamknij)
+	UIS.InputBegan:Connect(function(input, przetworzone)
+		if otwarteF and not przetworzone and input.KeyCode == Enum.KeyCode.Escape then
+			zamknij()
+		end
+	end)
+
+	return {
+		panel = panel,
+		wnetrze = wnetrze,
+		P = P,
+		W = W,
+		otworz = otworz,
+		zamknij = zamknij,
+		otwarte = function()
+			return otwarteF
+		end,
+		zamknijPrzycisk = zamknijPrzycisk,
+	}
+end
+
+return CandyRama

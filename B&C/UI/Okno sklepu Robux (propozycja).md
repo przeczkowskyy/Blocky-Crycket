@@ -28,7 +28,7 @@ Format [[Instrukcja promptów — Glossy Ink|Glossy Ink]]: stały początek + ś
 - **`SklepRobuxCzesci`** (16:9, 2k; Paweł 30.11: przyciski i środek wygenerowane, nie rysowane) — arkusz części w stylu płaszcza: szyld z napisem „PSSST... WANNA BUY?” (napis w grafice na wyraźną prośbę Pawła), pigułka zakładki złota i fioletowa, zielony przycisk kupna, czerwony X, karta-kieszeń z klapką i szwem, wstęga nagłówka sekcji. Cięcie: `tools/drzewko_ikony_assets.py` → `Sklep*.png`. Napisy na zakładkach, kartach i cenach zostają natywne.
 - **`SklepRobuxIkony`** (1:1, 2k) — arkusz 3×3: skrzynka startowa z mieczem i miksturą, złota skrzynia z klejnotami i jajkiem, korona na poduszce, monety z zieloną podwójną strzałką, koniczyna z podwójną strzałką, plecak petów, garść diamentów, worek diamentów, skrzynia diamentów.
 
-## Wersja Candy Sky — makieta 8.12.2026 (przyjęta: D-260, nic nie wdrożone)
+## Wersja Candy Sky — makieta 8.12.2026 (przyjęta: D-260, w grze od 9.12.2026)
 Polecenie Pawła z 8.12 (czat z agentem): ostatnie okno z lewych przycisków HUD pod nowy styl. Raport `r-20261208-223932-fcfe`, pytanie 196, obraz `assets/makiety/candy-sky/11_okno_sklepu.jpg`.
 - **Okno:** ta sama ramka, żółty baner „SHOP” i przycisk X co pozostałe okna (D-258); u góry po lewej tekst handlarza „PSSST... WANNA BUY?”, po prawej licznik Diamentów gracza z „+”.
 - **Układ:** trzy sekcje na jednym ekranie, bez przewijania i bez zakładek — BUNDLES (2 duże karty), GAME PASSES (4), DIAMONDS (3). Gdy produktów przybędzie, lista przewija się w pionie, a nagłówki sekcji zostają.
@@ -48,6 +48,7 @@ Polecenie Pawła z 8.12 (czat z agentem): ostatnie okno z lewych przycisków HUD
 - [x] 2026-11-30: makieta przyjęta przez Pawła („wygląda naprawdę fajnie”), grafiki wgrane po jego „tak”
 - [x] 2026-11-30 (noc): **okno w grze pod przyciskiem Shop w HUD** (Paweł: „żeby na razie otwierał się z przycisku”) — `src/client/SklepRobuxClient.client.luau`, oferta-atrapy w `src/shared/SklepRobuxDane.luau`; przewijana lista, zakładki przewijają do sekcji i podświetlają się przy przewijaniu; przycisk kupna na razie tylko odpowiada napisem handlarza
 - [x] 2026-12-05: wóz handlarza na placu (`Workspace/WozHandlarza`, `swiat/woz_handlarza/`): ślepia mrugają i wodzą za graczem, dymek „Pssst...”, towary na ladzie, miecze w beczce i tarcze o skrzynię, E przy ladzie otwiera to okno (`src/client/WozHandlarzaClient.client.luau`)
+- [x] 2026-12-09 (Paweł: „dajemy okno […] sklepu za robux”): **okno w stylu Candy Sky** według makiety `11` — części wygenerowane w Higgsfield z makietą jako wzorem (`assets/processed/CandyOkna/Skl*`), rama `CandyRama`, `SklepRobuxClient` i `SklepRobuxDane` przepisane: trzy sekcje na jednym ekranie, naklejki, licznik Diamentów z „+” (miga kartami Diamentów), handlarz zza okna, przycisk kupna dalej odpowiada tylko napisem. Próba Play na komputerze bez błędów; przy niskim oknie widać tylko kaptur handlarza — telefon do obejrzenia. Raport `r-20261209-224149-206d`.
 - [ ] Prawdziwy dźwięk szeptu „Pssst” (dziś zastępcze magiczne „dzyń”)
 - [ ] Prawdziwe produkty (Developer Products / Game Passes) i obsługa zakupów na serwerze
 

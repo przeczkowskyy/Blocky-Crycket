@@ -162,6 +162,39 @@ def luau():
                   f"\t\tZakladkaZolta = {rid('DrzZakladkaZolta')},", f"\t\tZakladkaNiebieska = {rid('DrzZakladkaNiebieska')},",
                   f"\t\tLicznik = {rid('DrzLicznik')},", "\t},",
                   f"\tX = {rid('CandyX')},"]
+    # okna Index (makiety 08–09) i sklepu za Robuxy (11): wspólna płyta okna i części (tools/indeks_sklep_candy_czesci.py)
+    oj = ROOT / "assets/processed/CandyOkna/okna.json"
+    if oj.exists():
+        od = json.loads(oj.read_text(encoding="utf-8"))
+        ok_, ob = od["okno"], od["obrazy"]
+
+        def prost(r):
+            return "{ " + ", ".join(str(v) for v in r) + " }"
+
+        def czesc(klucz, nazwa):
+            w, h = ob[nazwa]
+            return f"\t\t\t{klucz} = {{ {rid(nazwa)}, {w}, {h} }},"
+        linie += ["\t-- okna Index i sklepu Robux: płyta okna w 4 kaflach i prostokąty w pikselach ekranu projektu 1920 × 1080;",
+                  "\t-- części jako { obraz, szerokość, wysokość } w pikselach obrazu (do SliceCenter i proporcji)",
+                  "\tOkna = {",
+                  "\t\tPlyta = { " + ", ".join(rid(f"OknoPlyta{i}") for i in range(1, 5)) + " },",
+                  f"\t\tPanel = {prost(ok_['panel'])},", f"\t\tBaner = {prost(ok_['baner'])},",
+                  f"\t\tWnetrze = {prost(ok_['wnetrze'])},",
+                  "\t\tIndeks = {"]
+        linie += [czesc(k, n) for k, n in (
+            ("KrainaLas", "IdxKrainaZielona"), ("KrainaBagno", "IdxKrainaTurkusowa"),
+            ("KrainaDzungla", "IdxKrainaPomaranczowa"), ("KrainaUnique", "IdxKrainaFioletowa"), ("Pasek", "IdxPasek"),
+            ("Plakietka", "IdxPlakietka"), ("Panel", "IdxPanel"), ("PanelZloty", "IdxPanelZloty"), ("Slot", "IdxSlot"),
+            ("SlotPusty", "IdxSlotPusty"), ("Kafel", "IdxKafel"))]
+        linie += ["\t\t\tJajko = { " + ", ".join(f"{k} = {rid('JajkoIkona' + n)}" for k, n in
+                                                  (("las", "Lesne"), ("bagno", "Bagienne"), ("dzungla", "Dzungli"))) + " },",
+                  "\t\t},", "\t\tSklep = {"]
+        linie += [czesc(k, n) for k, n in (
+            ("SekcjaPomaranczowa", "SklSekcjaPomaranczowa"), ("SekcjaFioletowa", "SklSekcjaFioletowa"),
+            ("SekcjaNiebieska", "SklSekcjaNiebieska"), ("Pssst", "SklPssst"), ("Karta", "SklKarta"),
+            ("RamkaIkony", "SklRamkaIkony"), ("Kup", "SklKup"), ("Naklejka", "SklNaklejka"), ("Robux", "SklRobux"),
+            ("Licznik", "SklLicznik"), ("Diament", "SklDiament"), ("Handlarz", "SklHandlarz"))]
+        linie += ["\t\t},", "\t},"]
     linie += ["}"]
     (ROOT / "src/shared/CandyKit.luau").write_text("\n".join(linie) + "\n", encoding="utf-8")
     print("ok src/shared/CandyKit.luau")

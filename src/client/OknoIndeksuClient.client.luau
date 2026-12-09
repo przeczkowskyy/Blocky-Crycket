@@ -1,334 +1,253 @@
 --!strict
 --[[
-	OknoIndeksuClient — okno Index (kolekcja) pod przyciskiem „Index” w HUD (Paweł 26.11).
-	GUI: src/gui/OknoIndeksu.model.json (tools/okno_indeksu_build_gui.py, grafika tools/okno_indeksu_ui.py).
+	OknoIndeksuClient — okno Index (kolekcja) pod przyciskiem „Index” w HUD, w stylu Candy Sky według przyjętych
+	makiet 08 (ITEMS) i 09 (PETS), D-257 (Paweł 8.12). Okno buduje ten skrypt z części wygenerowanych według makiet
+	(Shared.CandyKit.Okna, rama: CandyRama); ScreenGui „OknoIndeksu” z src/gui jest powłoką (stara zawartość ginie).
 
-	Zakładka PETS: wszystkie pety do zdobycia, pogrupowane według krain (las, Bagno, Dżungla — kraina jajka, dane Karola
-	przez src/server/Indeks.server.luau). Zdobyte: podobizna 3D w kolorach i ramka w kolorze rzadkości; niezdobyte:
-	czarna sylwetka i „???”. Najechanie pokazuje rzadkość i umiejętność.
-	Zakładka ITEMS: przedmioty z katalogu Karola (Shared.IndeksPrzedmioty) TYLKO dla klasy gracza (atrybut Class),
-	pogrupowane według krain/stopni (Starter, Forest, Swamp, Jungle), z ikoną (Shared.IkonyPrzedmiotow) i poziomem.
-	Pod nimi zbroje gładkie krain (Shared.ZbrojeGladkieIndeks, Paweł 4.12): zestaw po zestawie — zwykłe, epickie,
-	legendarne, na końcu Unique; klik w kafelek przymierza część na kocie gracza (atrybut StrojKotaProba).
-	Paweł 6.12: przedmiot nieznaleziony (gracz nie ma go u kowala i nigdy go nie wykuł) jest zakryty — ciemna sylwetka,
-	pytajnik i „???”, bez podpowiedzi i przymiarki; broń i tarcza setu stoją na początku rzędu swojego zestawu
-	(pole zestaw w Shared.IndeksPrzedmioty), a licznik pokazuje „FOUND x / y”.
-
-	Zakładki krain (Paweł 5.12): pasek FOREST / SWAMP / JUNGLE (+ UNIQUE w ITEMS) nad listą — każda pokazuje tylko
-	pety i przedmioty swojej krainy (przedmioty startowe są w Forest, zestawy Unique bez krainy w UNIQUE).
+	Zakładka PETS (makieta 09): trzy rzędy — jajko krainy z licznikiem „4/5” i pety tej krainy jako ikony 2D
+	(Shared.IkonyPetow) w ramce rzadkości, z nazwą, rzadkością i premią. Nieznaleziony pet jak dotychczas: sylwetka,
+	pytajnik i „???”, bez rzadkości (D-257). Dane petów: src/server/Indeks.server.luau („pety”).
+	Zakładka ITEMS (makieta 08): zakładki krain FOREST / SWAMP / JUNGLE / UNIQUE z licznikami, zestawy w dwóch
+	kolumnach (nazwa, „Lv 11+”, plakietka rzadkości, „4/7”; pełny zestaw w złotej ramce), części w slotach z nazwą
+	slotu. Przedmioty TYLKO dla klasy gracza (atrybut Class): zestawy Lasu z Shared.StrojeKota, zbroje gładkie
+	z Shared.ZbrojeGladkieIndeks (broń i tarcza setu na początku rzędu), dla klasy bez nowych zestawów stary katalog
+	(Shared.IndeksPrzedmioty) według stopni; reszta broni krainy w „MORE WEAPONS”.
+	Paweł 6.12: przedmiot nieznaleziony (nie ma go u kowala i nigdy go nie wykuł) jest zakryty — slot z pytajnikiem
+	i „???”, bez podpowiedzi i przymiarki. Klik w znalezioną część zbroi przymierza ją na kocie gracza (atrybut
+	StrojKotaProba); drugi klik zdejmuje. Licznik u góry: „FOUND x / y”.
 
 	Otwieranie: przycisk „Index” (ReplicatedStorage.HUDButtonPressed). Zamykanie: X, tło, Esc, znów „Index”
 	albo inny przycisk HUD.
 ]]
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
-local UIS = game:GetService("UserInputService")
+local TS = game:GetService("TweenService")
 
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui"):WaitForChild("OknoIndeksu") :: ScreenGui
-local panel = gui:WaitForChild("Panel") :: Frame
-local lista = panel:WaitForChild("List") :: ScrollingFrame
-local postep = panel:WaitForChild("Progress") :: TextLabel
-local podpis = panel:WaitForChild("Hint") :: TextLabel
-local tabPets = panel:WaitForChild("TabPets") :: ImageButton
-local tabItems = panel:WaitForChild("TabItems") :: ImageButton
-local art = gui:WaitForChild("Art")
-local OBRAZ_AKTYWNA = (art:WaitForChild("TabActive") :: StringValue).Value
-local OBRAZ_ZWYKLA = (art:WaitForChild("TabIdle") :: StringValue).Value
 
 local Shared = RS:WaitForChild("Shared")
 local Przedmioty = require(Shared:WaitForChild("IndeksPrzedmioty")) :: any
+local Kit = require(Shared:WaitForChild("CandyKit")) :: any
+local IkonyPetow = require(Shared:WaitForChild("IkonyPetow")) :: any
+local Liczby = require(Shared:WaitForChild("Liczby")) :: any
 local okIk, Ikony = pcall(function()
 	return require(Shared:WaitForChild("IkonyPrzedmiotow"))
 end)
 if not okIk or type(Ikony) ~= "table" then
 	Ikony = {}
 end
+local Podpowiedz = require(script.Parent:WaitForChild("PodpowiedzPrzedmiotu")) :: any
+local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
 
-local Podpowiedz = require(script.Parent:WaitForChild("PodpowiedzPrzedmiotu"))
+local I = Kit.Okna.Indeks
+local new, napis, tresc, plytka = Rama.new, Rama.napis, Rama.tresc, Rama.plytka
+local ZLOTY = Color3.fromHex("FFC23D")
+local NIEZNANY_TXT = Color3.fromHex("8FA9C8")
+local NOSZONY_TXT = Color3.fromHex("B5722E")
+local QUICK = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
-local CIEMNY = Color3.fromHex("4A2E1A")
-local KREMOWY = Color3.fromHex("FCE3B0")
-local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
-local FONT_MALY = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold)
 local NAZWY_STOPNI = { start = "STARTER", las = "FOREST", bagno = "SWAMP", dzungla = "JUNGLE" }
-local KOLOR_STOPNIA = { start = "B8C2CC", las = "6BD66B", bagno = "4FB3FF", dzungla = "FFC23D" }
-local SLOTY = { Weapon = "Weapon", OffHand = "Off-hand", Helmet = "Helmet", Chest = "Chest", Gloves = "Gloves",
+local SLOT_NAZWA = { Weapon = "Weapon", OffHand = "Shield", Helmet = "Helmet", Chest = "Chest", Gloves = "Gloves",
 	Belt = "Belt", Boots = "Boots" }
 local KOLEJNOSC_SLOTOW = { Weapon = 1, OffHand = 2, Helmet = 3, Chest = 4, Gloves = 5, Belt = 6, Boots = 7 }
-
-local otwarte = false
-local zakladka = "pets"
-local kraina = "las" -- wybrana zakładka krainy (las / bagno / dzungla / unique)
 local KRAINY_PASKA = {
-	{ id = "las", nazwa = "FOREST" },
-	{ id = "bagno", nazwa = "SWAMP" },
-	{ id = "dzungla", nazwa = "JUNGLE" },
-	{ id = "unique", nazwa = "UNIQUE", tylkoItems = true },
+	{ id = "las", nazwa = "FOREST", czesc = "KrainaLas" },
+	{ id = "bagno", nazwa = "SWAMP", czesc = "KrainaBagno" },
+	{ id = "dzungla", nazwa = "JUNGLE", czesc = "KrainaDzungla" },
+	{ id = "unique", nazwa = "UNIQUE", czesc = "KrainaUnique" },
 }
 
--- Paweł 5.12: lewa ramka pierwszej kolumny była ucięta (obrys kafelka wychodzi poza listę, a lista nie miała lewego
--- marginesu) — margines z lewej i z góry, żeby obrysy kafelków i nagłówków mieściły się w polu przewijania
-do
-	local p = lista:FindFirstChildOfClass("UIPadding")
-	if not p then
-		p = Instance.new("UIPadding")
-		p.Parent = lista
-	end
-	local pad = p :: UIPadding
-	pad.PaddingLeft = UDim.new(0, 6)
-	pad.PaddingTop = UDim.new(0, 5)
-	pad.PaddingRight = UDim.new(0, 14)
-end
-
--- pasek zakładek krain nad listą (lista zjeżdża niżej o wysokość paska)
-local pasekKrain = Instance.new("Frame")
-pasekKrain.Name = "RealmTabs"
-pasekKrain.BackgroundTransparency = 1
-pasekKrain.Position = UDim2.new(0.075, 0, 0.2193, 0)
-pasekKrain.Size = UDim2.new(0.8412, 0, 0.056, 0)
-pasekKrain.ZIndex = 6
-do
-	local l = Instance.new("UIListLayout")
-	l.FillDirection = Enum.FillDirection.Horizontal
-	l.Padding = UDim.new(0.015, 0)
-	l.SortOrder = Enum.SortOrder.LayoutOrder
-	l.VerticalAlignment = Enum.VerticalAlignment.Center
-	l.Parent = pasekKrain
-end
-pasekKrain.Parent = panel
-lista.Position = UDim2.new(0.075, 0, 0.2853, 0)
-lista.Size = UDim2.new(0.8412, 0, 0.5393, 0)
-local przyciskiKrain: { [string]: TextButton } = {}
+local zakladka = "pets"
+local kraina = "las" -- wybrana zakładka krainy w ITEMS (las / bagno / dzungla / unique)
 local danePetow: any = nil
 
------------------------------------------------------------------- drobne elementy
-local function etykieta(rodzic: Instance, tekst: string, rozmiar: UDim2, poz: UDim2, kolor: Color3, maks: number,
-	font: Font?, obrys: number?): TextLabel
-	local t = Instance.new("TextLabel")
-	t.BackgroundTransparency = 1
-	t.Size, t.Position = rozmiar, poz
-	t.Text = tekst
-	t.TextColor3 = kolor
-	t.FontFace = font or FONT
-	t.TextScaled = true
-	t.ZIndex = 8
-	local c = Instance.new("UITextSizeConstraint")
-	c.MaxTextSize = maks
-	c.Parent = t
-	if obrys then
-		local s = Instance.new("UIStroke")
-		s.Thickness = obrys
-		s.Color = Color3.fromHex("1A1008")
-		s.Parent = t
-	end
-	t.Parent = rodzic
-	return t
-end
+------------------------------------------------------------------ rama okna i nagłówek
+local rysuj: () -> ()
+local r = Rama.zbuduj(gui, { tytul = "INDEX" })
+local panel, P, W = r.panel, r.P, r.W
+local WW, WH = W[3] - W[1], W[4] - W[2]
 
-local function naglowek(tekst: string, kolor: string, kolejnosc: number, dopisek: string?)
-	local f = Instance.new("Frame")
-	f.Name = "Section_" .. tekst
-	f.Size = UDim2.new(1, 0, 0, 38)
-	f.BackgroundColor3 = Color3.fromHex("8A5A32")
-	f.LayoutOrder = kolejnosc
-	f.ZIndex = 6
-	local c = Instance.new("UICorner")
-	c.CornerRadius = UDim.new(0, 10)
-	c.Parent = f
-	local s = Instance.new("UIStroke")
-	s.Thickness = 2
-	s.Color = Color3.fromHex("3A2010")
-	s.Parent = f
-	local pasek = Instance.new("Frame")
-	pasek.Size = UDim2.new(0, 10, 1, -10)
-	pasek.Position = UDim2.new(0, 6, 0, 5)
-	pasek.BackgroundColor3 = Color3.fromHex(kolor)
-	pasek.ZIndex = 7
-	local pc = Instance.new("UICorner")
-	pc.CornerRadius = UDim.new(0, 4)
-	pc.Parent = pasek
-	pasek.Parent = f
-	local t = etykieta(f, tekst, UDim2.new(0.6, 0, 0.78, 0), UDim2.new(0, 24, 0.11, 0), KREMOWY, 26, FONT, 2)
-	t.TextXAlignment = Enum.TextXAlignment.Left
-	if dopisek then
-		local d = etykieta(f, dopisek, UDim2.new(0.38, -12, 0.6, 0), UDim2.new(0.62, 0, 0.2, 0), KREMOWY, 18, FONT_MALY)
-		d.TextXAlignment = Enum.TextXAlignment.Right
-	end
-	f.Parent = lista
-end
-
-local function siatka(kolejnosc: number, szerKafelka: number?): Frame
-	local szerK = szerKafelka or 0.155
-	local f = Instance.new("Frame")
-	f.Name = "Grid"
-	f.BackgroundTransparency = 1
-	f.Size = UDim2.new(1, 0, 0, 0)
-	f.AutomaticSize = Enum.AutomaticSize.Y
-	f.LayoutOrder = kolejnosc
-	local g = Instance.new("UIGridLayout")
-	g.CellSize = UDim2.new(szerK, 0, 0, 0)
-	g.CellPadding = UDim2.new(0.014, 0, 0, 10)
-	g.SortOrder = Enum.SortOrder.LayoutOrder
-	g.HorizontalAlignment = Enum.HorizontalAlignment.Left
-	g.Parent = f
-	local function wysokosc()
-		local szer = f.AbsoluteSize.X * szerK
-		g.CellSize = UDim2.new(szerK, 0, 0, math.floor(szer * 1.18))
-	end
-	f:GetPropertyChangedSignal("AbsoluteSize"):Connect(wysokosc)
-	task.defer(wysokosc)
-	f.Parent = lista
-	return f
-end
-
-local function kafelek(rodzic: Frame, kolejnosc: number, ramka: Color3, tlo: Color3): (ImageButton, Frame)
-	local b = Instance.new("ImageButton")
-	b.BackgroundColor3 = tlo
-	b.AutoButtonColor = false
-	b.LayoutOrder = kolejnosc
-	b.ZIndex = 6
-	local c = Instance.new("UICorner")
-	c.CornerRadius = UDim.new(0.12, 0)
-	c.Parent = b
-	local s = Instance.new("UIStroke")
-	s.Thickness = 3
-	s.Color = ramka
-	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	s.Parent = b
-	local okno = Instance.new("Frame")
-	okno.Name = "Picture"
-	okno.BackgroundTransparency = 1
-	okno.Size = UDim2.new(0.86, 0, 0.66, 0)
-	okno.Position = UDim2.new(0.07, 0, 0.05, 0)
-	okno.ZIndex = 7
-	okno.Parent = b
-	b.Parent = rodzic
-	return b, okno
-end
-
------------------------------------------------------------------- podobizna peta
-local function podobizna(rodzic: Frame, petId: string, mam: boolean)
-	local v = Instance.new("ViewportFrame")
-	v.BackgroundTransparency = 1
-	v.Size = UDim2.fromScale(1, 1)
-	v.Ambient = Color3.fromHex("C8C8C8")
-	v.LightColor = Color3.new(1, 1, 1)
-	v.ZIndex = 7
-	if not mam then
-		v.ImageColor3 = Color3.new(0, 0, 0) -- sylwetka niezdobytego peta
-		v.ImageTransparency = 0.25
-	end
-	v.Parent = rodzic
-	local k = workspace:FindFirstChild("PetyProba")
-	local mod = k and k:FindFirstChild("Moduly")
-	local rig = mod and mod:FindFirstChild("RigPetow")
-	local dane = mod and mod:FindFirstChild("Rig_" .. petId, true)
-	if not (rig and rig:IsA("ModuleScript") and dane and dane:IsA("ModuleScript")) then
-		return
-	end
-	local ok, model = pcall(function()
-		local R = require(rig) :: any
-		return (R.zbuduj(require(dane), 1, "Indeks " .. petId))
+-- zakładki PETS / ITEMS: pigułki jak w drzewku (wybrana żółta)
+local zakladki: { [string]: ImageButton } = {}
+for i, z in ipairs({ { id = "pets", t = "PETS" }, { id = "items", t = "ITEMS" } }) do
+	local b = new("ImageButton", { Name = if z.id == "pets" then "TabPets" else "TabItems", BackgroundTransparency = 1, AutoButtonColor = false,
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = P(if i == 1 then 227 else 431, 143), Size = UDim2.fromOffset(194, 58),
+		Image = Kit.Drzewko.ZakladkaNiebieska, ScaleType = Enum.ScaleType.Fit, ZIndex = 6 }, panel)
+	napis(b, z.t, { Name = "Label", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.8, 0.62),
+		ZIndex = 7 }, 34, 3)
+	Rama.sprezyna(b)
+	zakladki[z.id] = b
+	b.Activated:Connect(function()
+		if zakladka ~= z.id then
+			zakladka = z.id
+			rysuj()
+		end
 	end)
-	if not ok or typeof(model) ~= "Instance" then
-		return
-	end
-	local m = model :: Model
-	m.Parent = v
-	local cf, rozmiar = m:GetBoundingBox()
-	local przod, bok = m:GetPivot().LookVector, m:GetPivot().RightVector
-	local cam = Instance.new("Camera")
-	cam.FieldOfView = 30
-	local odl = math.max(rozmiar.X, rozmiar.Y, rozmiar.Z) * 2.3
-	cam.CFrame = CFrame.lookAt(cf.Position + (przod * 0.9 + bok * 0.45).Unit * odl + Vector3.new(0, rozmiar.Y * 0.2, 0), cf.Position)
-	cam.Parent = v
-	v.CurrentCamera = cam
 end
 
------------------------------------------------------------------- rysowanie
+-- pasek FOUND x / y: granatowy tor, zielone wypełnienie (pigułka), napis na wierzchu
+local PASEK_W, PASEK_H = 306, 46
+local pasek = plytka(panel, I.Pasek, { Name = "Found", AnchorPoint = Vector2.new(0.5, 0.5), Position = P(1477, 143),
+	Size = UDim2.fromOffset(PASEK_W, PASEK_H), ZIndex = 6 }, nil, PASEK_H / I.Pasek[3])
+local wypelnienie = plytka(pasek, I.KrainaLas, { Name = "Fill", Position = UDim2.fromOffset(3, 3), Size = UDim2.fromOffset(PASEK_H - 6, PASEK_H - 6),
+	ZIndex = 7 }, nil, (PASEK_H - 6) / I.KrainaLas[3])
+local postep = napis(pasek, "", { Name = "Text", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+	Size = UDim2.fromScale(0.86, 0.64), ZIndex = 8 }, 30, 3)
+
+local function ustawPostep(mam: number?, razem: number?, tekst: string?)
+	if tekst then
+		postep.Text = tekst
+		wypelnienie.Visible = false
+		return
+	end
+	local a, b = mam or 0, razem or 0
+	postep.Text = "FOUND " .. Liczby.ulamek(a, b)
+	local f = if b > 0 then math.clamp(a / b, 0, 1) else 0
+	wypelnienie.Visible = f > 0
+	local h = PASEK_H - 6
+	wypelnienie.Size = UDim2.fromOffset(math.max(h, (PASEK_W - 6) * f), h)
+end
+
+-- pasek zakładek krain (tylko ITEMS) i podpowiedź po prawej
+local M = 12
+local pasekKrain = new("Frame", { Name = "RealmTabs", BackgroundTransparency = 1, Position = UDim2.fromOffset(M, 10),
+	Size = UDim2.fromOffset(WW - 2 * M, 54), ZIndex = 3 }, r.wnetrze)
+local podpis = tresc(pasekKrain, "Tap a found piece to try it on your cat", { Name = "Hint", AnchorPoint = Vector2.new(1, 0.5),
+	Position = UDim2.fromScale(1, 0.5), Size = UDim2.fromOffset(480, 30), TextXAlignment = Enum.TextXAlignment.Right,
+	TextColor3 = Rama.NIEB_TXT, ZIndex = 4 }, 26)
+local przyciskiKrain: { [string]: any } = {}
+for i, k in ipairs(KRAINY_PASKA) do
+	local cz = I[k.czesc]
+	local b = plytka(pasekKrain, cz, { Name = "Realm_" .. k.id, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, (i - 1) * 226, 0.5, 0),
+		Size = UDim2.fromOffset(212, 50), ZIndex = 4 }, nil, 50 / cz[3], "ImageButton")
+	local t = napis(b, k.nazwa, { Name = "Label", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0.09, 0.5), Size = UDim2.fromScale(0.46, 0.56),
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, 28, 2.5)
+	local l = napis(b, "", { Name = "Count", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(0.91, 0.52), Size = UDim2.fromScale(0.3, 0.46),
+		TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 5 }, 22, 2)
+	local sc = new("UIScale", {}, b)
+	przyciskiKrain[k.id] = { b = b, t = t, l = l, sc = sc }
+	b.Activated:Connect(function()
+		if kraina ~= k.id then
+			kraina = k.id
+			rysuj()
+		end
+	end)
+end
+
+-- lista: przewija się tylko wtedy, gdy zestawy nie mieszczą się w polu (makieta: bez przewijania)
+local lista = new("ScrollingFrame", { Name = "List", BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 8,
+	ScrollBarImageColor3 = Color3.fromHex("84B2D6"), ScrollingDirection = Enum.ScrollingDirection.Y, CanvasSize = UDim2.new(),
+	ZIndex = 3 }, r.wnetrze)
+local function ustawListe(zPaskiem: boolean)
+	local gora = if zPaskiem then 74 else 10
+	lista.Position = UDim2.fromOffset(M, gora)
+	lista.Size = UDim2.fromOffset(WW - 2 * M + 10, WH - gora - 10)
+	pasekKrain.Visible = zPaskiem
+end
+
 local function wyczysc()
 	for _, x in ipairs(lista:GetChildren()) do
 		if x:IsA("GuiObject") then
 			x:Destroy()
 		end
 	end
-	lista.CanvasPosition = Vector2.zero
 end
 
--- pusta zakładka krainy: jedno zdanie zamiast pustej listy
-local function pustaKraina(tekst: string)
-	local t = etykieta(lista, tekst, UDim2.new(1, 0, 0, 60), UDim2.new(), CIEMNY, 24, FONT_MALY)
-	t.Name = "Empty"
-	t.LayoutOrder = 1
+local function komunikat(tekst: string)
+	tresc(lista, tekst, { Name = "Empty", Size = UDim2.new(1, -10, 0, 60), Position = UDim2.fromOffset(0, 40), TextColor3 = Rama.NIEB_TXT,
+		ZIndex = 4 }, 30)
 end
 
+------------------------------------------------------------------ PETS (makieta 09)
 local function rysujPety()
+	ustawListe(false)
 	wyczysc()
-	podpis.Text = "Hatch eggs in each land to collect pets"
+	lista.CanvasSize = UDim2.new()
 	if not danePetow then
-		postep.Text = "Loading..."
+		ustawPostep(nil, nil, "LOADING...")
 		return
 	end
 	if not danePetow.ok then
-		postep.Text = danePetow.tekst or "Pets are not available yet"
+		ustawPostep(nil, nil, "PETS SOON")
+		komunikat(danePetow.tekst or "Pets are not available yet")
 		return
 	end
-	postep.Text = string.format("PETS COLLECTED %d / %d", danePetow.mam or 0, danePetow.wszystkich or 0)
-	local n = 0
-	for _, k in ipairs(danePetow.krainy) do
-		if k.id ~= kraina then
-			continue
-		end
+	ustawPostep(danePetow.mam or 0, danePetow.wszystkich or 0)
+	local krainy = danePetow.krainy or {}
+	local n = math.max(#krainy, 1)
+	local szer = WW - 2 * M
+	local odst = 14
+	local wys = math.floor((WH - 20 - (n - 1) * odst) / n)
+	for ri, k in ipairs(krainy) do
+		local y = (ri - 1) * (wys + odst)
+		local rz = plytka(lista, I.Panel, { Name = "Egg_" .. tostring(k.id), Position = UDim2.fromOffset(0, y), Size = UDim2.fromOffset(szer, wys),
+			ZIndex = 3 }, 30, 0.8)
 		local mam = 0
 		for _, p in ipairs(k.pety) do
 			if p.mam then
 				mam += 1
 			end
 		end
-		n += 1
-		naglowek(k.nazwa, KOLOR_STOPNIA[k.id] or "6BD66B", n, string.format("%d / %d", mam, #k.pety))
-		n += 1
-		local g = siatka(n)
+		local jw = math.min(150, wys * 0.62)
+		new("ImageLabel", { Name = "Egg", BackgroundTransparency = 1, Image = I.Jajko[k.id] or "", ScaleType = Enum.ScaleType.Fit,
+			AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(110, 8), Size = UDim2.fromOffset(jw * 0.9, jw), ZIndex = 4 }, rz)
+		napis(rz, string.format("%d/%d", mam, #k.pety), { Name = "Count", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0, 110, 1, -6),
+			Size = UDim2.fromOffset(150, math.min(50, wys * 0.24)), ZIndex = 4 }, 50, 3.5)
+		local x0 = 230
+		local ile = math.max(#k.pety, 5)
+		local kol = (szer - x0 - 10) / ile
+		local kaf = math.min(124, wys * 0.52, kol * 0.62)
 		for i, p in ipairs(k.pety) do
-			local kolor = Color3.fromHex(p.kolor)
-			local b, obraz = kafelek(g, i, if p.mam then kolor else Color3.fromHex("6A5040"),
-				if p.mam then Color3.fromHex("FFF4DD") else Color3.fromHex("D9C3A0"))
-			podobizna(obraz, p.id, p.mam)
-			local nazwa = etykieta(b, if p.mam then p.nazwa else "???", UDim2.new(0.92, 0, 0.16, 0),
-				UDim2.new(0.04, 0, 0.71, 0), CIEMNY, 16, FONT_MALY)
-			nazwa.TextWrapped = true
-			local r = etykieta(b, string.upper(p.rzadkoscNazwa), UDim2.new(0.92, 0, 0.11, 0), UDim2.new(0.04, 0, 0.86, 0),
-				kolor, 13, FONT, 1)
-			r.Name = "Rarity"
-			b.MouseEnter:Connect(function()
-				podpis.Text = (if p.mam then p.nazwa else "???") .. " — " .. p.rzadkoscNazwa .. ": " .. (p.skill or "")
-			end)
+			local cx = x0 + (i - 0.5) * kol
+			local ramka = if p.mam then (Kit.Ramka[p.rzadkosc] or Kit.Ramka.common) else I.Kafel[1]
+			local t = new("ImageLabel", { Name = "Pet_" .. p.id, BackgroundTransparency = 1, Image = ramka, ScaleType = Enum.ScaleType.Stretch,
+				AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, 10), Size = UDim2.fromOffset(kaf, kaf), ZIndex = 4 }, rz)
+			local ik = new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = IkonyPetow[p.id] or "", ScaleType = Enum.ScaleType.Fit,
+				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.8, 0.8), ZIndex = 5 }, t)
+			local ny = 10 + kaf + 2
+			if p.mam then
+				napis(rz, string.upper(p.nazwa), { Name = "Name", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, ny),
+					Size = UDim2.fromOffset(kol - 8, 30), ZIndex = 4 }, 28, 2.5)
+				local kolor = Kit.Kolor[p.rzadkosc]
+				tresc(rz, string.upper(p.rzadkoscNazwa or p.rzadkosc or ""), { Name = "Rarity", AnchorPoint = Vector2.new(0.5, 0),
+					Position = UDim2.fromOffset(cx, ny + 30), Size = UDim2.fromOffset(kol - 8, 22),
+					TextColor3 = if kolor then Color3.fromHex(kolor) else Color3.fromHex(p.kolor or "808A98"), ZIndex = 4 }, 22)
+				if p.skill and p.skill ~= "" then
+					local s = tresc(rz, p.skill, { Name = "Bonus", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, ny + 53),
+						Size = UDim2.fromOffset(kol - 6, math.max(18, wys - ny - 58)), TextWrapped = true,
+						TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 4 }, 19)
+					s.TextScaled = true
+				end
+			else
+				-- sylwetka peta pod pytajnikiem (D-257: jak dotychczas, bez rzadkości)
+				ik.ImageColor3 = Color3.fromHex("27436E")
+				ik.ImageTransparency = 0.15
+				napis(t, "?", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.6, 0.62),
+					ZIndex = 6 }, 80, 4)
+				napis(rz, "???", { Name = "Name", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, ny),
+					Size = UDim2.fromOffset(kol - 8, 30), ZIndex = 4 }, 28, 2.5)
+			end
 		end
 	end
-	if n == 0 then
-		pustaKraina("No pets in this land yet")
+	if #krainy == 0 then
+		komunikat("No pets yet")
 	end
 end
 
+------------------------------------------------------------------ ITEMS: dane (logika bez zmian względem okna z 6.12)
 local function klasaGracza(): string
 	local k = player:GetAttribute("Class")
 	return if type(k) == "string" and k ~= "" then k else "Warrior"
 end
 
--- Paweł 29.11 („żeby tych starych itemów w ogóle nie było, tylko same te nowe”, „ikonki 2D, wycięte z referencji”):
--- gdy klasa gracza ma nowe zestawy w Shared.StrojeKota, zakładka ITEMS pokazuje TYLKO je — ikona 2D z arkusza, zestaw
--- po zestawie. Klik w kafelek = przymiarka na kocie gracza (atrybut gracza StrojKotaProba, tylko u tego gracza);
--- drugi klik zdejmuje. Klasa bez nowych zestawów (dziś Wojownik) widzi jeszcze stary katalog.
+-- Paweł 29.11: klasa z nowymi zestawami w Shared.StrojeKota widzi TYLKO je (las) — ikona 2D z arkusza, zestaw po zestawie
 local okStroje, StrojeKota = pcall(function()
 	return require(Shared:WaitForChild("StrojeKota", 5))
 end)
-local odswiezPrzedmioty: (() -> ())? = nil
 local zachowajPrzewiniecie = false -- po przymiarce lista zostaje w tym samym miejscu
 
--- Paweł 4.12 („każda kraina po kolei dodawaj też do indeksu”): zbroje gładkie (wzory w ReplicatedStorage.ZbrojeKota,
--- ubiera je Shared.StrojeKotaSiatki) — zestawy klasy gracza według krain i rzadkości, pod zestawami Lasu. Przymiarka
--- tym samym atrybutem StrojKotaProba: część z nowej listy zastępuje część tego samego slotu z dowolnego modułu.
+-- Paweł 4.12: zbroje gładkie krain (ZbrojeGladkieIndeks) — zestawy klasy gracza według krain i rzadkości
 local okGladkie, Gladkie = pcall(function()
 	return require(Shared:WaitForChild("ZbrojeGladkieIndeks", 5))
 end)
@@ -349,7 +268,6 @@ local function slotPrzedmiotu(id: string): string?
 	return if d then d.slot else slotGladkiej[id]
 end
 
--- id przedmiotów przymierzonych na kocie: znane modułowi StrojeKota (nazwa zestawu rozwinięta na części) i zbroje gładkie
 local function noszone(): { string }
 	local a = player:GetAttribute("StrojKotaProba")
 	local w: { string } = {}
@@ -373,25 +291,21 @@ local function przymierz(id: string)
 	if not slot then
 		return
 	end
-	local lista, bylo = {}, false
+	local l, bylo = {}, false
 	for _, x in ipairs(noszone()) do
 		if x == id then
 			bylo = true
 		elseif slotPrzedmiotu(x) ~= slot then
-			table.insert(lista, x)
+			table.insert(l, x)
 		end
 	end
 	if not bylo then
-		table.insert(lista, id)
+		table.insert(l, id)
 	end
-	player:SetAttribute("StrojKotaProba", table.concat(lista, ","))
+	player:SetAttribute("StrojKotaProba", table.concat(l, ","))
 end
 
------------------------------------------------------------------- znalezione przedmioty i bronie setów (Paweł 6.12)
--- „Nie znalezione zakryte pytajnikiem”: przedmiot jest znaleziony, gdy gracz ma go u kowala (atrybut KowalDostepne —
--- zestaw podstawowy, łup, zakupy) albo choć raz go wykuł (lista „odkryte” w zapisie kuźni, ReplicatedStorage.Kuznia
--- „stan” → katalog[].odkryty). Póki odpowiedź nie przyjdzie (albo poza Studio, gdzie serwerów Karola nie ma),
--- znalezione == nil i okno niczego nie zakrywa — brak danych to nie „nic nie znalazłeś”.
+-- znalezione: u kowala (KowalDostepne) albo choć raz wykute (stan kuźni); brak danych = niczego nie zakrywamy
 local znalezione: { [string]: boolean }? = nil
 local function pobierzZnalezione()
 	local w: { [string]: boolean } = {}
@@ -423,7 +337,7 @@ local function pobierzZnalezione()
 				end
 				break
 			elseif ok and type(o) == "table" and o.powod == "za_szybko" then
-				task.wait(0.5) -- serwer kuźni przyjmuje jedną prośbę na 0,25 s (wspólny licznik z oknem kuźni)
+				task.wait(0.5) -- serwer kuźni przyjmuje jedną prośbę na 0,25 s
 			else
 				break
 			end
@@ -438,7 +352,6 @@ local function czyZnaleziony(id: string): boolean
 	return znalezione == nil or (znalezione :: { [string]: boolean })[id] == true
 end
 
--- katalog po id oraz bronie i tarcze setów: id zestawu zbroi -> wpisy katalogu (pole zestaw z tools/indeks_dane.py)
 local katalogId: { [string]: any } = {}
 local bronieZestawu: { [string]: { any } } = {}
 for _, p in ipairs(Przedmioty.przedmioty) do
@@ -476,75 +389,9 @@ local function ikonaPrzedmiotu(id: string, wlasna: string?): string?
 	return nil
 end
 
--- liczniki zakładki ITEMS (zeruje rysujPrzedmioty) i przedmioty już narysowane (broń setu nie wraca w drugiej liście)
-local ileRazem, ileMam = 0, 0
-local narysowane: { [string]: boolean } = {}
+type Kafel = { id: string, nazwa: string, slot: string, ikona: string?, przymiarka: boolean?, cena: number?, rzadkosc: string? }
+type Grupa = { nazwa: string, lv: string?, rzadkosc: string?, kafle: { Kafel } }
 
-type Kafel = { id: string, nazwa: string, slot: string, ramka: Color3, ikona: string?, nosi: boolean?,
-	przymiarka: boolean?, dopisek: string?, cena: number? }
-
--- jeden kafelek przedmiotu: znaleziony — ikona, nazwa, podpowiedź (i przymiarka zbroi); nieznaleziony — ciemna
--- sylwetka ikony pod pytajnikiem, nazwa „???”, bez podpowiedzi i bez przymiarki (jak niezdobyty pet)
-local function kafelekPrzedmiotu(g: Frame, i: number, o: Kafel)
-	local mam = czyZnaleziony(o.id)
-	ileRazem += 1
-	if mam then
-		ileMam += 1
-	end
-	narysowane[o.id] = true
-	local b, obraz = kafelek(g, i, if mam then o.ramka else Color3.fromHex("6A5040"),
-		Color3.fromHex(if mam then "FFF4DD" else "D9C3A0"))
-	b.Name = "Item_" .. o.id
-	b:SetAttribute("Znaleziony", mam)
-	local ikona = ikonaPrzedmiotu(o.id, o.ikona)
-	if ikona then
-		local im = Instance.new("ImageLabel")
-		im.Name = "Icon"
-		im.BackgroundTransparency = 1
-		im.Size = UDim2.fromScale(1, 1)
-		im.ScaleType = Enum.ScaleType.Fit
-		im.Image = ikona
-		im.ZIndex = 7
-		if not mam then
-			im.ImageColor3 = Color3.new(0, 0, 0)
-			im.ImageTransparency = 0.45
-		end
-		im.Parent = obraz
-	elseif mam then
-		local t = etykieta(obraz, o.nazwa, UDim2.fromScale(1, 1), UDim2.fromScale(0, 0), CIEMNY, 18, FONT_MALY)
-		t.TextWrapped = true
-	end
-	if not mam then
-		local p = etykieta(obraz, "?", UDim2.fromScale(1, 0.9), UDim2.fromScale(0, 0.05), Color3.fromHex("FFF4DD"), 64, FONT, 3)
-		p.Name = "Unknown"
-		p.ZIndex = 9
-	end
-	local nazwa = etykieta(b, if mam then o.nazwa else "???", UDim2.new(0.92, 0, 0.16, 0), UDim2.new(0.04, 0, 0.71, 0),
-		CIEMNY, 14, FONT_MALY)
-	nazwa.Name = "ItemName"
-	nazwa.TextWrapped = true
-	local nosi = mam and o.nosi == true
-	etykieta(b, (SLOTY[o.slot] or o.slot) .. (if nosi then " · ON CAT" else (o.dopisek or "")), UDim2.new(0.92, 0, 0.11, 0),
-		UDim2.new(0.04, 0, 0.86, 0), Color3.fromHex(if nosi then "B5722E" else "8A5A32"), 12, FONT_MALY)
-	if not mam then
-		return
-	end
-	local id, cena = o.id, o.cena
-	Podpowiedz.podepnij(b, function()
-		return id, if cena then { cena = cena } else nil
-	end)
-	if o.przymiarka then
-		b.Activated:Connect(function()
-			przymierz(id)
-			zachowajPrzewiniecie = true
-			if odswiezPrzedmioty then
-				odswiezPrzedmioty()
-			end
-		end)
-	end
-end
-
--- bronie puli klasy w krainie według poziomu (zestawy Lasu Maga i Zwiadowcy: n-ty zestaw ↔ n-ta broń puli)
 local function broniePuli(klasa: string, krainaP: string): { any }
 	local w = {}
 	for _, p in ipairs(Przedmioty.przedmioty) do
@@ -558,211 +405,25 @@ local function broniePuli(klasa: string, krainaP: string): { any }
 	return w
 end
 
-local function rysujNowePrzedmioty(klasa: string, nosi: { [string]: boolean }): number
-	if not okStroje or type(StrojeKota) ~= "table" or type((StrojeKota :: any).kolejnoscZestawow) ~= "table" then
-		return 0
+local function maNoweZestawy(klasa: string): boolean
+	if not (okStroje and type(StrojeKota) == "table" and type((StrojeKota :: any).kolejnoscZestawow) == "table") then
+		return false
 	end
 	local S = StrojeKota :: any
-	local bronie = broniePuli(klasa, "las")
-	local n, ktory = 0, 0
 	for _, klucz in ipairs(S.kolejnoscZestawow) do
 		local ids = S.zestawy[klucz]
 		local pierwszy = ids and S.przedmioty[ids[1]]
 		if pierwszy and S.klasaGry[pierwszy.klasa] == klasa then
-			n += 1
-			ktory += 1
-			naglowek(string.upper(S.nazwyZestawow[klucz] or klucz) .. " SET", KOLOR_STOPNIA.las, n,
-				if S.wyjatkowe[klucz] then "Special set" else "Forest · Lv 1–10")
-			n += 1
-			local g = siatka(n)
-			g.Name = "Grid_" .. klucz
-			local kolorKrainy = Color3.fromHex(KOLOR_STOPNIA.las)
-			local bron = bronie[ktory]
-			if bron then
-				kafelekPrzedmiotu(g, 0, { id = bron.id, nazwa = bron.nazwa, slot = bron.slot, ramka = kolorKrainy,
-					dopisek = " · Lv " .. tostring(bron.poziom) })
-			end
-			for i, id in ipairs(ids) do
-				local d = S.przedmioty[id]
-				kafelekPrzedmiotu(g, i, { id = id, nazwa = d.nazwa or id, slot = d.slot, nosi = nosi[id],
-					ramka = if nosi[id] then Color3.fromHex("FFC23D") else kolorKrainy,
-					ikona = if type(d.ikona) == "string" then d.ikona else nil, przymiarka = true })
-			end
+			return true
 		end
 	end
-	return n
+	return false
 end
 
-local NAZWY_KRAIN = { bagno = "Swamp · Lv 11–20", dzungla = "Jungle · Lv 21–30" }
--- rzadkość zestawu: nazwa i kolor ramki kafelka (zwykła bierze kolor krainy)
-local RZADKOSCI: { [string]: { nazwa: string, kolor: string? } } = {
-	common = { nazwa = "Common" },
-	rare = { nazwa = "Rare", kolor = "4FB3FF" },
-	epic = { nazwa = "Epic", kolor = "B46BFF" },
-	legendary = { nazwa = "Legendary", kolor = "FF8A3D" },
-	unique = { nazwa = "Unique", kolor = "FF5FA8" },
-}
-
--- zestawy zbroi gładkich klasy gracza, od kolejności `n` w dół listy (broń i tarcza setu na początku rzędu)
-local function rysujZbrojeGladkie(klasa: string, n: number, nosi: { [string]: boolean }): number
-	if not okGladkie then
-		return n
-	end
-	for _, z in ipairs((Gladkie :: any).zestawy) do
-		local wKrainie = if kraina == "unique" then (z.kraina == "" or z.rzadkosc == "unique") else z.kraina == kraina
-		if z.klasa == klasa and wKrainie then
-			local rz = RZADKOSCI[z.rzadkosc] or RZADKOSCI.common
-			local kolorKrainy = KOLOR_STOPNIA[z.kraina] or "FF5FA8"
-			local nazwaKrainy = NAZWY_KRAIN[z.kraina]
-			local bronie = bronieZestawu[z.id] or {}
-			n += 1
-			naglowek(string.upper(z.nazwa) .. " SET", kolorKrainy, n,
-				if nazwaKrainy then nazwaKrainy .. " · " .. rz.nazwa else rz.nazwa)
-			n += 1
-			-- 5 części zbroi + broń mieści się w rzędzie; z tarczą (Wojownik) kafelki są węższe, żeby set został w jednym rzędzie
-			local g = siatka(n, if #z.przedmioty + #bronie > 6 then 0.1308 else nil)
-			g.Name = "Grid_" .. z.id
-			local ramka = Color3.fromHex(rz.kolor or kolorKrainy)
-			for j, p in ipairs(bronie) do
-				kafelekPrzedmiotu(g, j - #bronie, { id = p.id, nazwa = p.nazwa, slot = p.slot, ramka = ramka,
-					dopisek = " · Lv " .. tostring(p.poziom) })
-			end
-			for i, p in ipairs(z.przedmioty) do
-				local id: string = p.id
-				kafelekPrzedmiotu(g, i, { id = id, nazwa = p.nazwa, slot = p.slot, nosi = nosi[id],
-					ramka = if nosi[id] then Color3.fromHex("FFC23D") else ramka, przymiarka = true })
-			end
-		end
-	end
-	return n
-end
-
--- bronie i tarcze krainy, które nie należą do żadnego narysowanego zestawu (np. epicka broń bez zestawu zbroi)
-local function rysujPozostaleBronie(klasa: string, n: number): number
-	local l = {}
-	for _, p in ipairs(Przedmioty.przedmioty) do
-		local krainaP = if p.stopien == "start" then "las" else p.stopien
-		if p.pula and not p.gladka and (p.slot == "Weapon" or p.slot == "OffHand") and krainaP == kraina
-			and table.find(p.klasy, klasa) and not narysowane[p.id] and not p.tylkoStart then
-			table.insert(l, p)
-		end
-	end
-	if #l == 0 then
-		return n
-	end
-	table.sort(l, function(a, b)
-		if a.slot ~= b.slot then
-			return (KOLEJNOSC_SLOTOW[a.slot] or 9) < (KOLEJNOSC_SLOTOW[b.slot] or 9)
-		end
-		return (a.poziom or 0) < (b.poziom or 0)
-	end)
-	n += 1
-	naglowek("MORE WEAPONS", KOLOR_STOPNIA[kraina] or "B8C2CC", n, nil)
-	n += 1
-	local g = siatka(n)
-	g.Name = "Grid_weapons"
-	for i, p in ipairs(l) do
-		kafelekPrzedmiotu(g, i, { id = p.id, nazwa = p.nazwa, slot = p.slot, ramka = Color3.fromHex(KOLOR_STOPNIA[kraina] or "B8C2CC"),
-			dopisek = " · Lv " .. tostring(p.poziom) })
-	end
-	return n
-end
-
-local function podsumowanie(klasa: string)
-	if ileRazem == 0 then
-		pustaKraina("No items for your class in this land yet")
-	end
-	if znalezione ~= nil then
-		postep.Text = string.format("ITEMS FOUND %d / %d", ileMam, ileRazem) -- krótko: dłuższy napis najeżdżał na podpowiedź
-	else
-		postep.Text = string.format("%s ITEMS: %d", string.upper(klasa), ileRazem)
-	end
-end
-
-local function rysujPrzedmioty()
-	local przewiniecie = if zachowajPrzewiniecie then lista.CanvasPosition else Vector2.zero
-	zachowajPrzewiniecie = false
-	wyczysc()
-	ileRazem, ileMam = 0, 0
-	table.clear(narysowane)
-	local klasa = klasaGracza()
-	local nosi: { [string]: boolean } = {}
-	for _, x in ipairs(noszone()) do
-		nosi[x] = true
-	end
-	local maNowe = false
-	if okStroje and type(StrojeKota) == "table" and type((StrojeKota :: any).kolejnoscZestawow) == "table" then
-		local S = StrojeKota :: any
-		for _, klucz in ipairs(S.kolejnoscZestawow) do
-			local ids = S.zestawy[klucz]
-			local pierwszy = ids and S.przedmioty[ids[1]]
-			if pierwszy and S.klasaGry[pierwszy.klasa] == klasa then
-				maNowe = true
-				break
-			end
-		end
-	end
-	local n = 0
-	if maNowe then
-		-- klasa z nowymi zestawami Lasu: pod nimi zbroje gładkie krain, starego katalogu nie ma
-		if kraina == "las" then
-			n = rysujNowePrzedmioty(klasa, nosi)
-		end
-		n = rysujZbrojeGladkie(klasa, n, nosi)
-		rysujPozostaleBronie(klasa, n)
-		podpis.Text = "Click a found armor piece to try it on your cat"
-		podsumowanie(klasa)
-		lista.CanvasPosition = przewiniecie
-		return
-	end
-	podpis.Text = "Items for your class: " .. string.upper(klasa) .. " — find them to reveal them"
-	local wg: { [string]: { any } } = {}
-	for _, p in ipairs(Przedmioty.przedmioty) do
-		-- przedmioty startowe leżą w zakładce Forest (pierwsza kraina); broń i tarcza setu zbroi stoi w swoim zestawie niżej
-		local krainaP = if p.stopien == "start" then "las" else p.stopien
-		local wZestawie = okGladkie and type(p.zestaw) == "string" and bronieZestawu[p.zestaw] ~= nil
-		-- broń tylko na start (D-240: Kamień na Kijku) widzi w Index tylko gracz, który ją ma — inni nie mogą jej zdobyć
-		local nieDoZdobycia = p.tylkoStart and not (znalezione ~= nil and (znalezione :: any)[p.id])
-		if table.find(p.klasy, klasa) and not p.gladka and krainaP == kraina and not wZestawie and not nieDoZdobycia then
-			wg[p.stopien] = wg[p.stopien] or {}
-			table.insert(wg[p.stopien], p)
-		end
-	end
-	for _, s in ipairs(Przedmioty.stopnie) do
-		local l = wg[s.id]
-		if l and #l > 0 then
-			table.sort(l, function(a, b)
-				if a.slot ~= b.slot then
-					return (KOLEJNOSC_SLOTOW[a.slot] or 9) < (KOLEJNOSC_SLOTOW[b.slot] or 9)
-				end
-				return (a.poziom or 0) < (b.poziom or 0)
-			end)
-			n += 1
-			local poziomy = if s.poziom == s.poziomDo then "Lv " .. s.poziom else ("Lv " .. s.poziom .. "–" .. s.poziomDo)
-			naglowek(NAZWY_STOPNI[s.id] or string.upper(s.nazwa), KOLOR_STOPNIA[s.id] or "B8C2CC", n, poziomy)
-			n += 1
-			local g = siatka(n)
-			for i, p in ipairs(l) do
-				kafelekPrzedmiotu(g, i, { id = p.id, nazwa = p.nazwa, slot = p.slot,
-					ramka = Color3.fromHex(KOLOR_STOPNIA[p.stopien] or "B8C2CC"), dopisek = " · Lv " .. tostring(p.poziom),
-					cena = if p.cena and p.cena > 0 then p.cena else nil })
-			end
-		end
-	end
-	n = rysujZbrojeGladkie(klasa, n, nosi)
-	rysujPozostaleBronie(klasa, n)
-	podsumowanie(klasa)
-	lista.CanvasPosition = przewiniecie
-end
-
-odswiezPrzedmioty = rysujPrzedmioty
-
--- czy klasa gracza ma zestawy Unique (bez krainy) — wtedy w ITEMS jest zakładka UNIQUE
-local function maUnique(): boolean
+local function maUnique(klasa: string): boolean
 	if not okGladkie then
 		return false
 	end
-	local klasa = klasaGracza()
 	for _, z in ipairs((Gladkie :: any).zestawy) do
 		if z.klasa == klasa and (z.kraina == "" or z.rzadkosc == "unique") then
 			return true
@@ -771,59 +432,282 @@ local function maUnique(): boolean
 	return false
 end
 
-local rysuj: () -> ()
-
-local function odswiezPasekKrain()
-	local unique = zakladka == "items" and maUnique()
-	if kraina == "unique" and not unique then
-		kraina = "las"
-	end
-	for i, k in ipairs(KRAINY_PASKA) do
-		local b = przyciskiKrain[k.id]
-		if not b then
-			local nb = Instance.new("TextButton")
-			nb.Name = "Realm_" .. k.id
-			nb.LayoutOrder = i
-			nb.Size = UDim2.new(0.18, 0, 1, 0)
-			nb.AutoButtonColor = false
-			nb.Text = ""
-			nb.ZIndex = 6
-			local c = Instance.new("UICorner")
-			c.CornerRadius = UDim.new(0.3, 0)
-			c.Parent = nb
-			local st = Instance.new("UIStroke")
-			st.Name = "Obrys"
-			st.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-			st.Parent = nb
-			local t = etykieta(nb, k.nazwa, UDim2.new(0.86, 0, 0.72, 0), UDim2.new(0.07, 0, 0.14, 0), KREMOWY, 22, FONT, 2)
-			t.Name = "Label"
-			nb.Activated:Connect(function()
-				if kraina ~= k.id then
-					kraina = k.id
-					rysuj()
-				end
-			end)
-			nb.Parent = pasekKrain
-			przyciskiKrain[k.id] = nb
-			b = nb
+-- grupy (zestawy i listy) jednej krainy dla klasy — bez rysowania; `uzyte` zbiera id, żeby broń setu nie wróciła niżej
+local function grupyKrainy(klasa: string, k: string): { Grupa }
+	local grupy: { Grupa } = {}
+	local uzyte: { [string]: boolean } = {}
+	local function dodaj(g: Grupa)
+		for _, x in ipairs(g.kafle) do
+			uzyte[x.id] = true
 		end
-		local przycisk = b :: TextButton
-		local aktywna = kraina == k.id
-		local kolor = Color3.fromHex(KOLOR_STOPNIA[k.id] or "FF5FA8")
-		przycisk.Visible = not k.tylkoItems or unique
-		przycisk.BackgroundColor3 = if aktywna then kolor else Color3.fromHex("8A5A32")
-		local st = przycisk:FindFirstChild("Obrys") :: UIStroke
-		st.Color = if aktywna then Color3.fromHex("FFF4DD") else Color3.fromHex("3A2010")
-		st.Thickness = if aktywna then 3 else 2
-		local l = przycisk:FindFirstChild("Label") :: TextLabel
-		l.TextColor3 = if aktywna then Color3.new(1, 1, 1) else kolor
+		if #g.kafle > 0 then
+			table.insert(grupy, g)
+		end
+	end
+	local nowe = maNoweZestawy(klasa)
+	if nowe and k == "las" then
+		local S = StrojeKota :: any
+		local bronie = broniePuli(klasa, "las")
+		local ktory = 0
+		for _, klucz in ipairs(S.kolejnoscZestawow) do
+			local ids = S.zestawy[klucz]
+			local pierwszy = ids and S.przedmioty[ids[1]]
+			if pierwszy and S.klasaGry[pierwszy.klasa] == klasa then
+				ktory += 1
+				local g: Grupa = { nazwa = string.upper(S.nazwyZestawow[klucz] or klucz), lv = "Lv 1+",
+					rzadkosc = if S.wyjatkowe[klucz] then "rare" else "common", kafle = {} }
+				local bron = bronie[ktory]
+				if bron then
+					table.insert(g.kafle, { id = bron.id, nazwa = bron.nazwa, slot = bron.slot })
+				end
+				for _, id in ipairs(ids) do
+					local d = S.przedmioty[id]
+					table.insert(g.kafle, { id = id, nazwa = d.nazwa or id, slot = d.slot,
+						ikona = if type(d.ikona) == "string" then d.ikona else nil, przymiarka = true })
+				end
+				dodaj(g)
+			end
+		end
+	elseif not nowe then
+		-- klasa bez nowych zestawów: stary katalog według stopni (przedmioty startowe w Forest)
+		for _, s in ipairs(Przedmioty.stopnie) do
+			local krainaS = if s.id == "start" then "las" else s.id
+			if krainaS == k then
+				local l = {}
+				for _, p in ipairs(Przedmioty.przedmioty) do
+					local wZestawie = okGladkie and type(p.zestaw) == "string" and bronieZestawu[p.zestaw] ~= nil
+					local nieDoZdobycia = p.tylkoStart and not (znalezione ~= nil and (znalezione :: any)[p.id])
+					if p.stopien == s.id and table.find(p.klasy, klasa) and not p.gladka and not wZestawie and not nieDoZdobycia then
+						table.insert(l, p)
+					end
+				end
+				table.sort(l, function(a, b)
+					if a.slot ~= b.slot then
+						return (KOLEJNOSC_SLOTOW[a.slot] or 9) < (KOLEJNOSC_SLOTOW[b.slot] or 9)
+					end
+					return (a.poziom or 0) < (b.poziom or 0)
+				end)
+				local g: Grupa = { nazwa = NAZWY_STOPNI[s.id] or string.upper(s.nazwa), lv = "Lv " .. tostring(s.poziom) .. "+", kafle = {} }
+				for _, p in ipairs(l) do
+					table.insert(g.kafle, { id = p.id, nazwa = p.nazwa, slot = p.slot, cena = if p.cena and p.cena > 0 then p.cena else nil })
+				end
+				dodaj(g)
+			end
+		end
+	end
+	-- zbroje gładkie: broń i tarcza setu na początku rzędu
+	if okGladkie then
+		for _, z in ipairs((Gladkie :: any).zestawy) do
+			local wKrainie = if k == "unique" then (z.kraina == "" or z.rzadkosc == "unique") else (z.kraina == k and z.rzadkosc ~= "unique")
+			if z.klasa == klasa and wKrainie then
+				local g: Grupa = { nazwa = string.upper(z.nazwa), lv = if z.poziom then "Lv " .. tostring(z.poziom) .. "+" else nil,
+					rzadkosc = z.rzadkosc, kafle = {} }
+				for _, p in ipairs(bronieZestawu[z.id] or {}) do
+					table.insert(g.kafle, { id = p.id, nazwa = p.nazwa, slot = p.slot, rzadkosc = z.rzadkosc })
+				end
+				for _, p in ipairs(z.przedmioty) do
+					table.insert(g.kafle, { id = p.id, nazwa = p.nazwa, slot = p.slot, przymiarka = true, rzadkosc = z.rzadkosc })
+				end
+				dodaj(g)
+			end
+		end
+	end
+	-- reszta broni i tarcz krainy, które nie należą do żadnego zestawu
+	if k ~= "unique" then
+		local l = {}
+		for _, p in ipairs(Przedmioty.przedmioty) do
+			local krainaP = if p.stopien == "start" then "las" else p.stopien
+			if p.pula and not p.gladka and (p.slot == "Weapon" or p.slot == "OffHand") and krainaP == k
+				and table.find(p.klasy, klasa) and not uzyte[p.id] and not p.tylkoStart then
+				table.insert(l, p)
+			end
+		end
+		table.sort(l, function(a, b)
+			if a.slot ~= b.slot then
+				return (KOLEJNOSC_SLOTOW[a.slot] or 9) < (KOLEJNOSC_SLOTOW[b.slot] or 9)
+			end
+			return (a.poziom or 0) < (b.poziom or 0)
+		end)
+		local g: Grupa = { nazwa = "MORE WEAPONS", kafle = {} }
+		for _, p in ipairs(l) do
+			table.insert(g.kafle, { id = p.id, nazwa = p.nazwa, slot = p.slot })
+		end
+		dodaj(g)
+	end
+	return grupy
+end
+
+local function policz(grupy: { Grupa }): (number, number)
+	local mam, razem = 0, 0
+	for _, g in ipairs(grupy) do
+		for _, x in ipairs(g.kafle) do
+			razem += 1
+			if czyZnaleziony(x.id) then
+				mam += 1
+			end
+		end
+	end
+	return mam, razem
+end
+
+------------------------------------------------------------------ ITEMS: rysowanie (makieta 08)
+local KOL = 7          -- slotów w rzędzie zestawu
+local NAGL_H = 60      -- nagłówek panelu zestawu
+local SLOT = 90
+local SLOT_H = SLOT + 30
+local ODST = 16
+
+local function kafelekPrzedmiotu(rodzic: Instance, x: number, y: number, cw: number, o: Kafel, nosi: boolean)
+	local mam = czyZnaleziony(o.id)
+	local obraz = if not mam then I.SlotPusty[1]
+		elseif o.rzadkosc and o.rzadkosc ~= "common" and Kit.Ramka[o.rzadkosc] then Kit.Ramka[o.rzadkosc]
+		else I.Slot[1]
+	local b = new("ImageButton", { Name = "Item_" .. o.id, BackgroundTransparency = 1, AutoButtonColor = false, Image = obraz,
+		ScaleType = Enum.ScaleType.Stretch, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(x + cw / 2, y),
+		Size = UDim2.fromOffset(SLOT, SLOT), ZIndex = 5 }, rodzic)
+	b:SetAttribute("Znaleziony", mam)
+	local sc = new("UIScale", {}, b)
+	local nazwaSlotu = SLOT_NAZWA[o.slot] or o.slot
+	if mam then
+		local ikona = ikonaPrzedmiotu(o.id, o.ikona)
+		if ikona then
+			new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = ikona, ScaleType = Enum.ScaleType.Fit,
+				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.76, 0.76), ZIndex = 6 }, b)
+		else
+			local t = tresc(b, o.nazwa, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.84, 0.8),
+				TextWrapped = true, ZIndex = 6 }, 18)
+			t.TextScaled = true
+		end
+		if nosi then
+			new("ImageLabel", { Name = "OnCat", BackgroundTransparency = 1, Image = Kit.Ikona.Ptaszek, ScaleType = Enum.ScaleType.Fit,
+				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(1, -6, 0, 6), Size = UDim2.fromOffset(32, 32), ZIndex = 7 }, b)
+		end
+	end
+	tresc(rodzic, if mam then nazwaSlotu else "???", { Name = "Slot_" .. o.id, AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromOffset(x + cw / 2, y + SLOT + 4), Size = UDim2.fromOffset(cw - 2, 24),
+		TextColor3 = if not mam then NIEZNANY_TXT elseif nosi then NOSZONY_TXT else Rama.GRANAT, ZIndex = 5 }, 22)
+	if not mam then
+		return
+	end
+	b.MouseEnter:Connect(function()
+		TS:Create(sc, QUICK, { Scale = 1.06 }):Play()
+	end)
+	b.MouseLeave:Connect(function()
+		TS:Create(sc, QUICK, { Scale = 1 }):Play()
+	end)
+	local id, cena = o.id, o.cena
+	Podpowiedz.podepnij(b, function()
+		return id, if cena then { cena = cena } else nil
+	end)
+	if o.przymiarka then
+		b.Activated:Connect(function()
+			przymierz(id)
+			zachowajPrzewiniecie = true
+			rysuj()
+		end)
 	end
 end
 
+-- panel zestawu: nazwa, „Lv 11+”, plakietka rzadkości, „4/7”; pełny zestaw w złotej ramce
+local function panelGrupy(g: Grupa, x: number, y: number, w: number, nosi: { [string]: boolean }): number
+	local rzedy = math.max(1, math.ceil(#g.kafle / KOL))
+	local h = NAGL_H + rzedy * SLOT_H + (rzedy - 1) * 8 + 14
+	local mam, razem = policz({ g })
+	local pelny = razem > 0 and mam == razem
+	local p = plytka(lista, if pelny then I.PanelZloty else I.Panel, { Name = "Set_" .. g.nazwa, Position = UDim2.fromOffset(x, y),
+		Size = UDim2.fromOffset(w, h), ZIndex = 3 }, 30, 0.8)
+	napis(p, g.nazwa, { Name = "Title", Position = UDim2.fromOffset(20, 12), Size = UDim2.fromOffset(w * 0.5, 40),
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 4 }, 36, 3)
+	local prawo = new("Frame", { Name = "Info", BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -18, 0, 12),
+		Size = UDim2.fromOffset(w * 0.48, 40), ZIndex = 4 }, p)
+	new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Right,
+		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 12), SortOrder = Enum.SortOrder.LayoutOrder }, prawo)
+	if g.lv then
+		local l = tresc(prawo, g.lv, { Name = "Level", LayoutOrder = 1, Size = UDim2.fromOffset(0, 30), AutomaticSize = Enum.AutomaticSize.X,
+			TextColor3 = Rama.NIEB_TXT, ZIndex = 5 }, 26)
+		l.TextScaled = false
+		l.TextSize = 26
+	end
+	if g.rzadkosc then
+		local pl = plytka(prawo, I.Plakietka, { Name = "Rarity", LayoutOrder = 2, Size = UDim2.fromOffset(130, 34),
+			ImageColor3 = Color3.fromHex(Kit.Kolor[g.rzadkosc] or "808A98"), ZIndex = 5 }, nil, 34 / I.Plakietka[3])
+		napis(pl, string.upper(g.rzadkosc), { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromScale(0.84, 0.64), ZIndex = 6 }, 22, 2)
+	end
+	local c = napis(prawo, string.format("%d/%d", mam, razem), { Name = "Count", LayoutOrder = 3, Size = UDim2.fromOffset(0, 38),
+		AutomaticSize = Enum.AutomaticSize.X, TextColor3 = if pelny then ZLOTY else Color3.new(1, 1, 1), ZIndex = 5 }, 36, 3)
+	c.TextScaled = false
+	c.TextSize = 36
+	local cw = (w - 28) / KOL
+	for i, o in ipairs(g.kafle) do
+		local rz, k = (i - 1) // KOL, (i - 1) % KOL
+		kafelekPrzedmiotu(p, 14 + k * cw, NAGL_H + rz * (SLOT_H + 8), cw, o, nosi[o.id] == true)
+	end
+	return h
+end
+
+local function rysujPrzedmioty()
+	ustawListe(true)
+	local przewiniecie = if zachowajPrzewiniecie then lista.CanvasPosition else Vector2.zero
+	zachowajPrzewiniecie = false
+	wyczysc()
+	local klasa = klasaGracza()
+	local unique = maUnique(klasa)
+	if kraina == "unique" and not unique then
+		kraina = "las"
+	end
+	-- liczniki wszystkich krain (zakładki krain i FOUND)
+	local mamR, razemR = 0, 0
+	local grupyTu: { Grupa } = {}
+	for i, k in ipairs(KRAINY_PASKA) do
+		local pk = przyciskiKrain[k.id]
+		local widoczna = k.id ~= "unique" or unique
+		pk.b.Visible = widoczna
+		pk.b.Position = UDim2.new(0, (i - 1) * 226, 0.5, 0)
+		if widoczna then
+			local g = grupyKrainy(klasa, k.id)
+			local a, b = policz(g)
+			mamR += a
+			razemR += b
+			pk.l.Text = string.format("%d/%d", a, b)
+			if k.id == kraina then
+				grupyTu = g
+			end
+		end
+		local aktywna = k.id == kraina
+		pk.sc.Scale = if aktywna then 1.08 else 1
+		pk.b.ImageColor3 = if aktywna then Color3.new(1, 1, 1) else Color3.fromRGB(215, 215, 215)
+	end
+	if znalezione ~= nil then
+		ustawPostep(mamR, razemR)
+	else
+		ustawPostep(nil, nil, string.upper(klasa) .. " ITEMS")
+	end
+	-- dwie kolumny: każdy panel trafia do niższej kolumny (jak na makiecie: lewa, prawa, lewa…)
+	local nosi: { [string]: boolean } = {}
+	for _, x in ipairs(noszone()) do
+		nosi[x] = true
+	end
+	local szer = WW - 2 * M
+	local kw = (szer - ODST) / 2
+	local wysK = { 0, 0 }
+	for _, g in ipairs(grupyTu) do
+		local k = if wysK[1] <= wysK[2] then 1 else 2
+		local h = panelGrupy(g, (k - 1) * (kw + ODST), wysK[k], kw, nosi)
+		wysK[k] += h + 14
+	end
+	if #grupyTu == 0 then
+		komunikat("No items for your class in this land yet")
+	end
+	lista.CanvasSize = UDim2.fromOffset(0, math.max(wysK[1], wysK[2]))
+	lista.CanvasPosition = przewiniecie
+end
+
+------------------------------------------------------------------ zakładki, otwieranie i zamykanie
 function rysuj()
-	odswiezPasekKrain()
-	tabPets.Image = if zakladka == "pets" then OBRAZ_AKTYWNA else OBRAZ_ZWYKLA
-	tabItems.Image = if zakladka == "items" then OBRAZ_AKTYWNA else OBRAZ_ZWYKLA
+	for id, b in pairs(zakladki) do
+		b.Image = if id == zakladka then Kit.Drzewko.ZakladkaZolta else Kit.Drzewko.ZakladkaNiebieska
+	end
 	if zakladka == "pets" then
 		rysujPety()
 	else
@@ -845,46 +729,22 @@ local function pobierzPety()
 	end
 end
 
------------------------------------------------------------------- zakładki, otwieranie i zamykanie
-local function wybierz(z: string)
-	if zakladka == z then
-		return
-	end
-	zakladka = z
-	rysuj()
-end
-tabPets.Activated:Connect(function()
-	wybierz("pets")
-end)
-tabItems.Activated:Connect(function()
-	wybierz("items")
-end)
-
-local function zamknij()
-	if not otwarte then
-		return
-	end
-	otwarte = false
-	gui.Enabled = false
-end
-
 local function otworz()
-	if otwarte then
+	if r.otwarte() then
 		return
 	end
-	otwarte = true
-	gui.Enabled = true
+	r.otworz()
 	rysuj()
 	task.spawn(function()
 		pobierzPety()
-		if otwarte and zakladka == "pets" then
+		if r.otwarte() and zakladka == "pets" then
 			rysuj()
 		end
 	end)
 	-- znalezione przedmioty: przy każdym otwarciu (po wykuciu albo łupie lista się zmienia)
 	task.spawn(function()
 		pobierzZnalezione()
-		if otwarte and zakladka == "items" then
+		if r.otwarte() and zakladka == "items" then
 			zachowajPrzewiniecie = true
 			rysuj()
 		end
@@ -892,16 +752,8 @@ local function otworz()
 end
 
 player:GetAttributeChangedSignal("Class"):Connect(function()
-	if otwarte and zakladka == "items" then
+	if r.otwarte() and zakladka == "items" then
 		rysuj()
-	end
-end);
-
-(panel:WaitForChild("CloseButton") :: ImageButton).Activated:Connect(zamknij);
-(gui:WaitForChild("Backdrop") :: TextButton).Activated:Connect(zamknij)
-UIS.InputBegan:Connect(function(wejscie, przetworzone)
-	if otwarte and not przetworzone and wejscie.KeyCode == Enum.KeyCode.Escape then
-		zamknij()
 	end
 end)
 
@@ -909,13 +761,13 @@ local hud = RS:WaitForChild("HUDButtonPressed", 120)
 if hud and hud:IsA("BindableEvent") then
 	hud.Event:Connect(function(nazwa)
 		if nazwa == "Index" then
-			if otwarte then
-				zamknij()
+			if r.otwarte() then
+				r.zamknij()
 			else
 				otworz()
 			end
-		elseif otwarte then
-			zamknij() -- inny przycisk HUD otwiera swoje okno
+		elseif r.otwarte() then
+			r.zamknij() -- inny przycisk HUD otwiera swoje okno
 		end
 	end)
 end
