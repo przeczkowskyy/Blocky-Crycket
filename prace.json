@@ -2,26 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-09T19:41:00+01:00",
+ "aktualizacja": "2026-12-09T20:27:29+01:00",
  "prace": [
-  {
-   "id": "eq-candy-sky",
-   "tytul": "Okno ekwipunku Candy Sky (makiety 02-04)",
-   "stan": "w_toku",
-   "etap": "karta przedmiotu i menu kolowe wg makiet 03 i 04",
-   "start": "2026-12-09T19:03:28+01:00",
-   "koniec_szacowany": "2026-12-09T21:11:00+01:00",
-   "aktualizacja": "2026-12-09T19:41:00+01:00",
-   "obszary": [
-    "studio:StarterGui.EquipmentPanel",
-    "src/gui/EquipmentPanel.model.json",
-    "src/client/EquipmentPanelClient.client.luau",
-    "src/client/EkwipunekStan.luau",
-    "src/client/PodpowiedzPrzedmiotu.luau"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
