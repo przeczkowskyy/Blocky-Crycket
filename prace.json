@@ -2,6 +2,20 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-09T18:37:49+01:00",
- "prace": []
+ "aktualizacja": "2026-12-09T18:48:36+01:00",
+ "prace": [
+  {
+   "id": "eq-dwuklik",
+   "tytul": "Ekwipunek: dwuklik zakłada przedmiot",
+   "stan": "w_toku",
+   "start": "2026-12-09T18:48:36+01:00",
+   "koniec_szacowany": "2026-12-09T19:28:36+01:00",
+   "aktualizacja": "2026-12-09T18:48:36+01:00",
+   "obszary": [
+    "src/client/EquipmentPanelClient.client.luau"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
