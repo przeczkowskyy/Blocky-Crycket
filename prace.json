@@ -2,28 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-09T22:37:51+01:00",
+ "aktualizacja": "2026-12-09T22:42:48+01:00",
  "prace": [
-  {
-   "id": "index-sklep-candy",
-   "tytul": "Index i sklep Robux Candy Sky + ikony drzewka",
-   "stan": "w_toku",
-   "etap": "wdrozenie i proba Play",
-   "start": "2026-12-09T22:19:00+01:00",
-   "koniec_szacowany": "2026-12-09T23:37:51+01:00",
-   "aktualizacja": "2026-12-09T22:37:51+01:00",
-   "obszary": [
-    "src/client/OknoIndeksuClient.client.luau",
-    "src/client/SklepRobuxClient.client.luau",
-    "src/gui/OknoIndeksu*",
-    "src/gui/SklepRobux*",
-    "studio:StarterGui.OknoIndeksu",
-    "studio:StarterGui.SklepRobux",
-    "src/shared/SkillTreeIcons.luau"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
