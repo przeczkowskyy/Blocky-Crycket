@@ -37,6 +37,8 @@ from swiat.miasteczko_bazar import styl  # noqa: E402
 from swiat.miasteczko_bazar import styl_jasny  # noqa: E402
 from swiat.miasteczko_bazar import dalekie_miasto  # noqa: E402
 from swiat.miasteczko_bazar import kepki_trawy  # noqa: E402
+from swiat.miasteczko_bazar import zapory  # noqa: E402
+from swiat.miasteczko_bazar import kontur_jasny  # noqa: E402
 
 PLIK_UKLADU = os.path.join(TU, "uklad.json")
 LIMIT, CEL = 12000, 8000
@@ -581,6 +583,9 @@ def generuj(U=None):
         # 29.11.2026: dalekie miasto za murami (przedmieścia, dzielnice, zamek, katedra, góry) — własne ziarno, na końcu,
         # więc reszta sceny i jej losowania się nie zmieniają
         raport.update(dalekie_miasto.buduj(s, U["ziarno"] + 2911))
+        # 9.12.2026 (zlecenie Pawła, „mapa zamknięta”): żywopłot na cokole wszędzie tam, gdzie gracz dochodzi do niewidzialnej
+        # ściany bez widocznej zapory — bez losowania, na końcu, więc reszta sceny się nie zmienia
+        raport.update(zapory.buduj(s, X0, Z0, U["poziomy"]["budynki_y0"]))
         g = U["granice"]
         wspolne.znacznik(s, "polaczenie_las", "polaczenie_las", (g["czesci_x"][1], U["poziomy"]["bruk"], 0.0),
                          kier=(1, 0, 0), las_od_X=U["swiat"]["las_od_X"],
@@ -621,10 +626,21 @@ def main():
     s, raport = generuj(U)
     # styl jasnej sali (D-262, pytanie 200; próbka Karol 9.12): wybrane grupy → gładkie kolory palety sali, bez tekstur
     bez_tekstur = styl_jasny.zastosuj(s.czesci, s.grupy, s.materialy)
+    if bez_tekstur and styl_jasny.wczytaj().get("kontur", True):
+        # kontur sali (brąz 6B4220, 0,18 / 0,12 st): podkładki pod płytami i listwy na narożnikach brył — dopisane na końcu
+        n_przed = len(s.czesci)
+        g, sw = U["granice"], U["swiat"]
+        n_pl, n_li = kontur_jasny.dodaj(s.czesci, s.grupy, s.materialy, granice=(
+            sw["X0"] + g["czesci_x"][0], min(sw["X0"] + g["czesci_x"][1], sw.get("las_od_X", 1e9)),
+            sw["Z0"] + g["czesci_z"][0], sw["Z0"] + g["czesci_z"][1]))
+        n_go = kontur_jasny.gont(s.czesci, s.grupy, s.materialy)
+        bez_tekstur |= set(range(n_przed, len(s.czesci)))
+        print("KONTUR SALI: podkładki %d, listwy narożne %d, kreski gontu %d" % (n_pl, n_li, n_go))
     # tekstury (D-147): materiały własne z tekstury.json → blok „tekstury” w czesci.json; nakłada je tools/studio_buduj.py
     R = tekstury.wczytaj()
     przyp = tekstury.przypisz(s.czesci, s.grupy, s.materialy, R)
-    przyp = [None if i in bez_tekstur else w for i, w in enumerate(przyp)]
+    wj = styl_jasny.warianty(s.czesci, bez_tekstur)                 # rysowane kafle sali (bruk placu)
+    przyp = [wj.get(i) if i in bez_tekstur else w for i, w in enumerate(przyp)]
     blok, brak = tekstury.blok_tekstur(R, przyp)
     tekstury.rozjasnij(s.czesci, [w if w not in brak else None for w in przyp], R)   # tekstury Lp (28.11.2026)
     d = s.json()

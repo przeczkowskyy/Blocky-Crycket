@@ -752,9 +752,23 @@
       "wgrany_sha256": "04cc7d078c7c176f548a9fe850000bae99a7b890a970a5e15bfb2ebab5b8e269",
       "uzycie_gry": true,
       "moderacja": "Approved"
+    },
+    "LpM03_BrukJasny": {
+      "plik": "assets/processed/LowPolyTextures/LpM03_BrukJasny.png",
+      "sha256": "56970bfe5be3acc07efacd6603de4e6bb7f107b464b17006653e969a7dd136d6",
+      "operacja": "a7a7d1fb-dfa3-46e8-ae84-368ac1f95ff7",
+      "operacja_sha256": "56970bfe5be3acc07efacd6603de4e6bb7f107b464b17006653e969a7dd136d6",
+      "wgrano": "2026-12-09 19:45",
+      "zgoda": "Karol 9.12.2026 na czacie: tak na wgrywanie (bruk placu w stylu jasnej sali)",
+      "decal": "106145203412317",
+      "moderacja_decal": "Approved",
+      "obraz": "109164926171878",
+      "wgrany_sha256": "56970bfe5be3acc07efacd6603de4e6bb7f107b464b17006653e969a7dd136d6",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
     }
   },
-  "opis_zestawu": "B&C: tekstury krain bez szwów",
-  "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i ikony do gry bez pytania; sesja główna 29.11 (Paweł: tekstury map „posklejane”, naprawić; Karol: „pogliczowane jest mocno”); 29.11 ok. 20:00: „Tak - zrób wszystko co konieczne”",
+  "opis_zestawu": "Bruk placu w stylu jasnej sali (B&C)",
+  "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i ikony do gry bez pytania; sesja główna 29.11 (Paweł: tekstury map „posklejane”, naprawić; Karol: „pogliczowane jest mocno”); 29.11 ok. 20:00: „Tak - zrób wszystko co konieczne” | Karol 9.12.2026 na czacie: tak na wgrywanie (bruk placu w stylu jasnej sali)",
   "opis": "Obrazy wgrane do Roblox. Rejestr pisze tools/wgraj_obrazy.py — nie edytować ręcznie."
 }
