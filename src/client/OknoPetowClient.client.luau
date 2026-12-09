@@ -32,6 +32,9 @@ local Shared = RS:WaitForChild("Shared")
 local Kit = require(Shared:WaitForChild("CandyKit")) :: any
 local IkonyPetow = require(Shared:WaitForChild("IkonyPetow")) :: any
 local Liczby = require(Shared:WaitForChild("Liczby")) :: any
+local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any
+
+CandyOkno.dopasuj(panel) -- okno w pikselach projektu, zmniejszane do ekranu razem z obrysami i ramkami
 
 local RZADKOSC = { pospolity = "common", zwykly = "uncommon", rzadki = "rare", epicki = "epic", legendarny = "legendary" }
 local SLOTOW_PLECAKA = 18

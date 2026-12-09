@@ -113,9 +113,16 @@ def guzik(nazwa, r, wh, kolor, tekst, px, ikona=None, z=5):
                                        "BackgroundTransparency": 1, "Image": "", "AutoButtonColor": False, "ZIndex": z}, dz)
 
 
+# Ramka rzadkości jak w makietach (ramka9, wzorzec 68 px): obwódka ok. 5 px na ekranie 1920 bez względu na wielkość kafelka.
+_RW, _RH = (KIT.get("ramki", {}).get("rare") or [182, 185])
+RAMKA9 = {"SliceCenter": {"Rect": [[round(_RW * 0.34), round(_RH * 0.34)], [round(_RW * 0.66), round(_RH * 0.66)]]},
+          "SliceScale": round(68 / _RW, 4)}
+
+
 def kafel(nazwa, r, z=5, klasa="ImageButton", dzieci=None, **inne):
     """Kafelek: ramka rzadkości (obraz ustawia klient; domyślnie pusty slot) i ikona w środku (80 % boku)."""
-    dz = [obraz("Frame", (0, 0, 1, 1), "CandySlotEmpty", z), obraz("Icon", (0.1, 0.1, 0.8, 0.8), None, z + 1, "Fit")] + (dzieci or [])
+    dz = [obraz("Frame", (0, 0, 1, 1), "CandySlotEmpty", z, "Slice", **RAMKA9),
+          obraz("Icon", (0.1, 0.1, 0.8, 0.8), None, z + 1, "Fit")] + (dzieci or [])
     p = {**ud(*r), "BackgroundTransparency": 1, "ZIndex": z, **inne}
     if klasa == "ImageButton":
         p.update({"Image": "", "AutoButtonColor": False})
@@ -132,8 +139,10 @@ def okno(tytul, dzieci, kolejnosc=25):
     przycisk X. Dzieci w ułamkach panelu (w_oknie). Nazwy stałe: Backdrop, Panel, Panel/CloseButton, Panel/Title."""
     xx, xy, xw, xh = KIT["x"]
     tx, ty = KIT["tytul"]
-    panel = node("Panel", "Frame", {"AnchorPoint": [0.5, 0.5], **ud(0.5, 0.5, OW / 1920, OH / 1080), "BackgroundTransparency": 1}, [
-        node("UIAspectRatioConstraint", "UIAspectRatioConstraint", {"AspectRatio": round(OW / OH, 5)}),
+    # Panel ma stały rozmiar w pikselach projektu (ekran 1920 × 1080), a do ekranu zmniejsza go UIScale ustawiany przez
+    # Shared.CandyOkno.dopasuj — dzięki temu obrysy, rogi i ramki 9-polowe chudną razem z oknem (D-257: cienkie ramki).
+    panel = node("Panel", "Frame", {"AnchorPoint": [0.5, 0.5], "Position": {"UDim2": [[0.5, 0], [0.5, 0]]},
+                                    "Size": {"UDim2": [[0, OW], [0, OH]]}, "BackgroundTransparency": 1}, [
         node("UIScale", "UIScale", {"Scale": 1}),
         node("InputBlocker", "TextButton", {**ud(0, 0, 1, 1), "BackgroundTransparency": 1, "Text": "", "AutoButtonColor": False}),
         node("Art", "Frame", {**ud(0, 0, 1, 1), "BackgroundTransparency": 1, "ZIndex": 1}, [
@@ -202,7 +211,8 @@ def rysuj_podglad(dzieci, wyjscie, rozmiary=((1920, 1080), (812, 375)), lokalne=
             x, y, w, h = narzucony
         else:
             poz, roz = u(p, "Position") or [[0, 0], [0, 0]], u(p, "Size") or [[0, 0], [0, 0]]
-            w, h = roz[0][0] * rw + roz[0][1], roz[1][0] * rh + roz[1][1]
+            sk = min(ob.width / 1920, ob.height / 1080)  # offsety = piksele projektu (UIScale panelu)
+            w, h = roz[0][0] * rw + roz[0][1] * sk, roz[1][0] * rh + roz[1][1] * sk
             asp = dziecko(n, "UIAspectRatioConstraint")
             if asp and w > 0 and h > 0:
                 a, ap = asp["Properties"]["AspectRatio"], asp["Properties"]
@@ -216,8 +226,8 @@ def rysuj_podglad(dzieci, wyjscie, rozmiary=((1920, 1080), (812, 375)), lokalne=
                 else:
                     h = w / a
             ax, ay = p.get("AnchorPoint", [0, 0])
-            x, y = rx + poz[0][0] * rw + poz[0][1] - ax * w, ry + poz[1][0] * rh + poz[1][1] - ay * h
-        skala = ob.height / 1080
+            x, y = rx + poz[0][0] * rw + poz[0][1] * sk - ax * w, ry + poz[1][0] * rh + poz[1][1] * sk - ay * h
+        skala = min(ob.width / 1920, ob.height / 1080)
         xi, yi, wi, hi = round(x), round(y), max(1, round(w)), max(1, round(h))
         r = rog(n, w, h)
         kl = n["ClassName"]
@@ -249,7 +259,22 @@ def rysuj_podglad(dzieci, wyjscie, rozmiary=((1920, 1080), (812, 375)), lokalne=
                 ox, oy = p.get("ImageRectOffset", [0, 0])
                 im = im.crop((ox, oy, ox + p["ImageRectSize"][0], oy + p["ImageRectSize"][1]))
             tryb = p.get("ScaleType", "Stretch")
-            if tryb == "Stretch":
+            if tryb == "Slice":
+                (sx0, sy0), (sx1, sy1) = p["SliceCenter"]["Rect"]
+                k = p.get("SliceScale", 1) * skala
+                zr_x, zr_y = [0, sx0, sx1, im.width], [0, sy0, sy1, im.height]
+                lw, pw = min(round(sx0 * k), wi // 2), min(round((im.width - sx1) * k), wi // 2)
+                gh, dh = min(round(sy0 * k), hi // 2), min(round((im.height - sy1) * k), hi // 2)
+                do_x, do_y = [0, lw, wi - pw, wi], [0, gh, hi - dh, hi]
+                zl = Image.new("RGBA", (wi, hi), (0, 0, 0, 0))
+                for j in range(3):
+                    for i in range(3):
+                        dw, dh_ = do_x[i + 1] - do_x[i], do_y[j + 1] - do_y[j]
+                        if dw > 0 and dh_ > 0:
+                            zl.paste(im.crop((zr_x[i], zr_y[j], zr_x[i + 1], zr_y[j + 1])).resize((dw, dh_), Image.LANCZOS),
+                                     (do_x[i], do_y[j]))
+                im, px_, py_ = zl, xi, yi
+            elif tryb == "Stretch":
                 im, px_, py_ = im.resize((wi, hi), Image.LANCZOS), xi, yi
             else:
                 k = (min if tryb == "Fit" else max)(w / im.width, h / im.height)
@@ -271,7 +296,7 @@ def rysuj_podglad(dzieci, wyjscie, rozmiary=((1920, 1080), (812, 375)), lokalne=
         if kl == "TextLabel" and p.get("Text"):
             ogr, st = dziecko(n, "UITextSizeConstraint"), dziecko(n, "UIStroke")
             fredoka = "Fredoka" in p["FontFace"]["Font"]["family"]
-            px = min(ogr["Properties"]["MaxTextSize"] if ogr else 100, h * 0.92)  # MaxTextSize to piksele ekranu, nie skala
+            px = min((ogr["Properties"]["MaxTextSize"] if ogr else 100) * skala, h * 0.92)  # piksele projektu × skala okna
             d = ImageDraw.Draw(ob)
             tekst = p["Text"].replace("✓", "v")
 

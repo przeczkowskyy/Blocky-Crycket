@@ -71,25 +71,18 @@
     "Size": {
      "UDim2": [
       [
-       0.90625,
-       0
+       0,
+       1740.0
       ],
       [
-       0.9259259259259259,
-       0
+       0,
+       1000.0
       ]
      ]
     },
     "BackgroundTransparency": 1
    },
    "Children": [
-    {
-     "Name": "UIAspectRatioConstraint",
-     "ClassName": "UIAspectRatioConstraint",
-     "Properties": {
-      "AspectRatio": 1.74
-     }
-    },
     {
      "Name": "UIScale",
      "ClassName": "UIScale",
@@ -1032,9 +1025,22 @@
           },
           "BackgroundTransparency": 1,
           "Image": "rbxassetid://140658192828051",
-          "ScaleType": "Stretch",
+          "ScaleType": "Slice",
           "Active": false,
-          "ZIndex": 4
+          "ZIndex": 4,
+          "SliceCenter": {
+           "Rect": [
+            [
+             62,
+             63
+            ],
+            [
+             120,
+             122
+            ]
+           ]
+          },
+          "SliceScale": 0.3736
          }
         },
         {
@@ -1238,9 +1244,22 @@
           },
           "BackgroundTransparency": 1,
           "Image": "rbxassetid://140658192828051",
-          "ScaleType": "Stretch",
+          "ScaleType": "Slice",
           "Active": false,
-          "ZIndex": 4
+          "ZIndex": 4,
+          "SliceCenter": {
+           "Rect": [
+            [
+             62,
+             63
+            ],
+            [
+             120,
+             122
+            ]
+           ]
+          },
+          "SliceScale": 0.3736
          }
         },
         {
@@ -1444,9 +1463,22 @@
           },
           "BackgroundTransparency": 1,
           "Image": "rbxassetid://140658192828051",
-          "ScaleType": "Stretch",
+          "ScaleType": "Slice",
           "Active": false,
-          "ZIndex": 4
+          "ZIndex": 4,
+          "SliceCenter": {
+           "Rect": [
+            [
+             62,
+             63
+            ],
+            [
+             120,
+             122
+            ]
+           ]
+          },
+          "SliceScale": 0.3736
          }
         },
         {
@@ -1650,9 +1682,22 @@
           },
           "BackgroundTransparency": 1,
           "Image": "rbxassetid://140658192828051",
-          "ScaleType": "Stretch",
+          "ScaleType": "Slice",
           "Active": false,
-          "ZIndex": 4
+          "ZIndex": 4,
+          "SliceCenter": {
+           "Rect": [
+            [
+             62,
+             63
+            ],
+            [
+             120,
+             122
+            ]
+           ]
+          },
+          "SliceScale": 0.3736
          }
         },
         {
@@ -2342,9 +2387,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -2898,9 +2956,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -3454,9 +3525,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -4010,9 +4094,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -4566,9 +4663,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -5122,9 +5232,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -5678,9 +5801,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -6234,9 +6370,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -6790,9 +6939,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -7346,9 +7508,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -7902,9 +8077,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -8458,9 +8646,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -9014,9 +9215,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -9570,9 +9784,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -10126,9 +10353,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -10682,9 +10922,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -11238,9 +11491,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -11794,9 +12060,22 @@
             },
             "BackgroundTransparency": 1,
             "Image": "rbxassetid://140658192828051",
-            "ScaleType": "Stretch",
+            "ScaleType": "Slice",
             "Active": false,
-            "ZIndex": 4
+            "ZIndex": 4,
+            "SliceCenter": {
+             "Rect": [
+              [
+               62,
+               63
+              ],
+              [
+               120,
+               122
+              ]
+             ]
+            },
+            "SliceScale": 0.3736
            }
           },
           {
@@ -13398,9 +13677,22 @@
           },
           "BackgroundTransparency": 1,
           "Image": "rbxassetid://140658192828051",
-          "ScaleType": "Stretch",
+          "ScaleType": "Slice",
           "Active": false,
-          "ZIndex": 4
+          "ZIndex": 4,
+          "SliceCenter": {
+           "Rect": [
+            [
+             62,
+             63
+            ],
+            [
+             120,
+             122
+            ]
+           ]
+          },
+          "SliceScale": 0.3736
          }
         },
         {
