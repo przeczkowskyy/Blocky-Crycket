@@ -31,6 +31,7 @@ Według dokumentacji kompozycja ekranu jest już wypracowana.
 - Kategorie: **WSKAZÓWKA** (tylko mechaniki z kanonu: [[Twierdza (Tycoon)]], [[Pety]], [[Karczma (Questy)]]), **PLOTKA Z KARCZMY** i **CIEKAWOSTKA** (humor: gobliny, grzyby, bohaterowie).
 - Przed fade-outem `LoadingClient` ustawia atrybut gracza `LoadingDone = true`: to sygnał dla [[HUD]], że może się pojawić.
 - Wszystkie teksty i ustawienia są na górze `LoadingClient` (źródło: `tools/studio/build_loading_screen.luau`).
+- **Co wczytuje (9.12.2026, Karol: „to ważne”):** tylko obiekty z ReplicatedStorage, które mają coś do pobrania (siatki, obrazy, dźwięki, animacje, warianty materiałów, ubrania), paczkami po 50, i czeka na nie najwyżej 12 s (`MAX_REAL`); reszta dociąga się w tle. Wcześniej wczytywał wszystkie ok. 103 tys. obiektów paczkami po 25 i gra ładowała się minutami (koty ras `KotyRasSwiat` 72,7 tys., modele sali `WyborKlasyModele` 29,7 tys.). Próba w Play: 696 obiektów w 6,9 s, ekran zamknięty po 7,7 s. W konsoli wiersze `[Ladowanie]`. Przy przebudowie pod Candy Sky ten filtr zostaje.
 - Usunięto wcześniejsze wskazówki o Arenie i „Sklepie z magią”, bo tych mechanik nie ma w kanonie.
 
 ## Wersja Candy Sky — nowe tło bez nazwy gry, makieta 8.12.2026 (propozycja, nic nie wdrożone)
@@ -49,7 +50,8 @@ Polecenie Pawła z 8.12 (czat z agentem): ekran ładowania pod nowy styl, tło �
 - [x] `ReplicatedFirst.LoadingScreen` (ScreenGui) + `ReplicatedFirst.LoadingClient` (LocalScript), zbudowane przez Roblox Studio MCP skryptem `tools/studio/build_loading_screen.luau` (2026-11-11)
 - [x] Podgląd w Studio zgodny z Figmą (node 2:75); Play Solo bez błędów skryptu (2026-11-11)
 - [x] Plik `.rbxl` zapisany w Studio: po ponownym otwarciu Studio obiekty w ReplicatedFirst były na miejscu (2026-11-11)
-- [ ] Test na prawdziwym serwerze / telefonie (w Studio ładowanie trwa ~1 s)
+- [x] Krótkie wczytywanie: tylko obiekty z treścią, limit 12 s (2026-12-09, Karol; Play: 7,7 s zamiast minut)
+- [ ] Test na prawdziwym serwerze / telefonie
 
 > [!note] Uwaga techniczna
 > ReplicatedFirst nie jest mapowany przez Rojo, więc te obiekty będą istnieć tylko w pliku `.rbxl`. Skrypt budujący warto trzymać też jako plik, żeby dało się go odtworzyć.

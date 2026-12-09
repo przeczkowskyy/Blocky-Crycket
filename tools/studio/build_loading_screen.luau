@@ -170,6 +170,14 @@ local RunService = game:GetService("RunService")
 local MIN_DURATION = 4.5  -- s: pasek napełnia się co najmniej tyle (nawet gdy wszystko jest już załadowane)
 local TIP_INTERVAL = 2.6  -- s: co ile zmienia się tekst pod paskiem
 local HOLD_AT_100 = 0.6   -- s: pauza na 100% przed wygaszeniem
+local MAX_REAL = 12       -- s: najdłużej czekamy na prawdziwe wczytywanie; co nie zdążyło, dociąga się w tle w grze
+-- 9.12.2026 (Karol: „to ważne”): wczytujemy tylko obiekty z treścią do pobrania. Zwykłe klocki modeli (ok. 100 tys.
+-- w ReplicatedStorage: koty ras, modele sali wyboru) nie mają czego pobierać, a paczki po 25 z nich robiły minuty.
+local Z_TRESCIA = {
+	MeshPart = true, SpecialMesh = true, Decal = true, Texture = true, SurfaceAppearance = true,
+	ImageLabel = true, ImageButton = true, Sound = true, Animation = true, MaterialVariant = true,
+	Shirt = true, Pants = true, ShirtGraphic = true,
+}
 
 -- Treści pod paskiem: losowa kategoria + losowy wpis (bez powtórek, dopóki pula się nie wyczerpie)
 local TIPS = {
@@ -272,15 +280,20 @@ CP:PreloadAsync({ gui }) -- najpierw tło ekranu
 
 -- === Prawdziwe ładowanie (w tle) ===
 local real = 0
+local tStart = os.clock()
 task.spawn(function()
 	if not game:IsLoaded() then game.Loaded:Wait() end
-	local assets = RS:GetDescendants()
-	local total, BATCH = math.max(#assets, 1), 25
+	local assets = {}
+	for _, d in RS:GetDescendants() do
+		if Z_TRESCIA[d.ClassName] then table.insert(assets, d) end
+	end
+	local total, BATCH = math.max(#assets, 1), 50
 	for s = 1, #assets, BATCH do
 		CP:PreloadAsync(table.move(assets, s, math.min(s + BATCH - 1, #assets), 1, {}))
 		real = math.min(s + BATCH - 1, #assets) / total
 	end
 	real = 1
+	print(("[Ladowanie] treści wczytane: %d obiektów w %.1f s"):format(#assets, os.clock() - tStart))
 end)
 
 -- === Krzywa "udawanego" postępu: kilka losowych przystanków, płynne zwalnianie między nimi ===
@@ -308,13 +321,15 @@ end
 local t0, shown = os.clock(), 0
 while shown < 1 do
 	local dt = RunService.RenderStepped:Wait()
-	local target = math.min(real, fake((os.clock() - t0) / MIN_DURATION))
+	local gotowe = if os.clock() - t0 > MAX_REAL then 1 else real
+	local target = math.min(gotowe, fake((os.clock() - t0) / MIN_DURATION))
 	shown += (target - shown) * math.min(1, dt * 10)
 	if target >= 1 and shown > 0.995 then shown = 1 end
 	setProgress(shown)
 end
 task.wait(HOLD_AT_100)
 Players.LocalPlayer:SetAttribute("LoadingDone", true) -- sygnał dla HUDClient
+print(("[Ladowanie] ekran zamknięty po %.1f s (wczytane %d%%)"):format(os.clock() - tStart, math.floor(real * 100)))
 
 local cg = Instance.new("CanvasGroup")
 cg.Size, cg.BackgroundTransparency = UDim2.fromScale(1, 1), 1

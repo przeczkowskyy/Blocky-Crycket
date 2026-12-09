@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-09 wieczór · Claude Code u Karola (ekran ładowania: sekundy zamiast minut)
+- **Polecenie Karola (czat):** „Tak popraw to teraz — to ważne” (gra w Play nie chciała się załadować).
+- **Przyczyna:** `ReplicatedFirst.LoadingClient` wczytywał paczkami po 25 wszystkie obiekty z ReplicatedStorage — ok. 103 tys. (`KotyRasSwiat` 72,7 tys., `WyborKlasyModele` 29,7 tys.), więc ponad 4 tys. kolejnych `PreloadAsync`; HUD po 30 s pokazywał się bez sygnału `LoadingDone`.
+- **Zrobione:** wczytuje tylko obiekty z treścią do pobrania (siatki, obrazy, dźwięki, animacje, warianty materiałów, ubrania), paczkami po 50, i czeka najwyżej 12 s (`MAX_REAL`); wiersze `[Ladowanie]` w konsoli. Źródło `tools/studio/build_loading_screen.luau`; w Studio podmieniony tylko skrypt (wygląd ekranu nietknięty, punkty ChangeHistory). Próba w Play ze znacznikiem: 696 obiektów w 6,9 s, ekran zamknięty po 7,7 s, HUD bez ostrzeżenia; znacznik zdjęty.
+- **Dla Pawła:** ekran ładowania jest w jego etapie 1 UI (tło Candy Sky) — przy przebudowie zostawić ten filtr. **Na czwartkową optymalizację:** 103 tys. obiektów w ReplicatedStorage i tak płynie do każdego gracza przy wejściu (telefon); koty ras i modele sali do sprawdzenia (ServerStorage albo siatki zamiast tysięcy klocków).
+- **Notatki:** [[Ekran ładowania]], [[Zadania]].
+
 ## 2026-12-09 wieczór · Claude Code u Karola (miasteczko: próbka stylu jasnej sali na karczmie)
 - **Polecenie Karola (czat):** „Leć z próbnym kawałkiem, ale powinien dużo krócej zająć — czy to nie jest jedynie problem podmiany tekstur?”, potem „ekstra lecimy” i „działaj” (polecenia pracy, nie odpowiedź na pytanie 200). To krok 1 ze zlecenia Pawła [[Jasny świat — przebudowa miasteczka (zlecenie dla agenta Karola)]].
 - **Zrobione:** przełącznik stylu `swiat/miasteczko_bazar/styl_jasny.json` + `styl_jasny.py`, wpięty w `generuj.py` (po budowie sceny, przed teksturami): grupy `Karczma` i `Rekwizyty/Plac` (bez postaci i punktów „E”) dostają kolory z palety sali — belki muru pruskiego `DB9336`, tynk `F2D9AE`/`EBD0A4`, dach `DC4A44`, cokół `A5C5E1`/`7BA4CB`, posadzka `F2C470`, okiennice `2FA896`, tusz `6B4220` zamiast `2E2022` — materiały z fakturą → SmoothPlastic, bez materiałów własnych (236 części mniej z teksturą). `czesci.json` przegenerowany: 7198 części jak dotąd, zmienionych 414. W Studio łatką `lataka_studio.py` (414 usuniętych i 414 nowych, 0,8 s; cofnięcie `--cofnij --baza <ten commit>`). Raport `r-20261209-183150-b85b` (podgląd z klocków przed/po).
