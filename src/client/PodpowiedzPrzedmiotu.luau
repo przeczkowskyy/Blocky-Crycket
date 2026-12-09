@@ -1,22 +1,26 @@
 --!strict
 --[[
-	PodpowiedzPrzedmiotu — wspólna podpowiedź przy najechaniu na przedmiot (Paweł 26.11) w oknie Index, ekwipunku
-	i sklepie. Tło: ta sama tabliczka co podpowiedź peta (PodpowiedzPeta), rozciągana w pionie (Slice).
-	Pokazuje: nazwę, rzadkość i krainę (stopień), statystyki przedmiotu, wymagany poziom, a w sklepie cenę z rybką.
+	PodpowiedzPrzedmiotu — wspólna karta przy najechaniu na przedmiot (Paweł 26.11) w oknie Index, ekwipunku i sklepie.
+	Wygląd: karta Candy Sky z makiety 03, wersja B (wybór Pawła 7.12, D-255): błękitna rama z białym wnętrzem,
+	nagłówek w kolorze rzadkości z nazwą i linią „rzadkość · kraina”, statystyki jedna pod drugą — plakietka oceny
+	(gdy przedmiot ma oceny, D-247), skrót nazwy (DMG, ARM, STR…, D-252), liczba ze skrótem K/M (Shared.Liczby) i ikonka
+	statystyki w stałej kolumnie; pod kreską zaklęcie w swoim kolorze z opisem. Karta bez zaklęcia jest krótsza.
+	Wymaganego poziomu na karcie nie ma (D-255). Części graficzne: Shared.CandyKit.Karta (tools/karta_candy_czesci.py —
+	rama rozciągana w pionie, nagłówek i plakietka barwione kolorem).
 
 	Statystyki: katalog Karola (Shared.IndeksPrzedmioty: baza + poziom ulepszenia × krok — ten sam wzór co kowal).
 	Przedmioty spoza katalogu (testowe, startowe z Shared.Items) pokazują samą nazwę.
 
-	Porównanie (przycisk COMPARE w sklepie i ekwipunku): gdy włączone, przy każdej statystyce widać różnicę względem
-	przedmiotu założonego w tym samym slocie — zielone +N, czerwone −N, szare 0.
+	Porównanie (P.porownanie): pod skrótem każdej statystyki widać różnicę względem przedmiotu założonego w tym samym
+	slocie — zielone +N, czerwone −N, szare 0.
 
 	API:
-		P.podepnij(gui, () -> (id?, opcje?))   -- najechanie na gui pokazuje podpowiedź przedmiotu zwróconego przez funkcję
+		P.podepnij(gui, () -> (id?, opcje?))   -- najechanie na gui pokazuje kartę przedmiotu zwróconego przez funkcję
 			opcje = { cena: number?, ulepszenie: number?, zalozony: boolean? }
 		P.pokaz(id, opcje?), P.schowaj()
 		P.porownanie: boolean, P.ustawPorownanie(bool), P.Zmiana (BindableEvent: przełączono porównanie)
 		P.staty(id, ulepszenie?) -> { [stat]: number }
-		P.podepnijUmiejetnosc(gui, () -> info?), P.pokazUmiejetnosc(info) -- umiejętności (zakładka SKILLS, pas slotów)
+		P.podepnijUmiejetnosc(gui, () -> info?), P.pokazUmiejetnosc(info) -- umiejętności (lista umiejętności, pas slotów)
 ]]
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -32,13 +36,33 @@ P.porownanie = false
 local zmiana = Instance.new("BindableEvent")
 P.Zmiana = zmiana
 
+local Kit = require(RS:WaitForChild("Shared"):WaitForChild("CandyKit")) :: any
+local Liczby = require(RS:WaitForChild("Shared"):WaitForChild("Liczby")) :: any
+local K = Kit.Karta
+
 local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
-local FONT_MALY = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold)
-local KREMOWY = Color3.fromHex("FCE3B0")
+local FONT_MALY = Font.new("rbxasset://fonts/families/FredokaOne.json")
+local INK = Color3.fromRGB(16, 14, 20)
+local GRANAT = Color3.fromRGB(38, 58, 100)
+local SZARY = Color3.fromRGB(120, 132, 156)
 local NAZWY_STOPNI = { start = "STARTER", las = "FOREST", bagno = "SWAMP", dzungla = "JUNGLE" }
 local SLOT_EQ = { Weapon = "Slot_Weapon", OffHand = "Slot_OffHand", Helmet = "Slot_Helmet", Chest = "Slot_Chest",
 	Gloves = "Slot_Gloves", Belt = "Slot_Belt", Boots = "Slot_Boots" }
-local SZER, LINIA = 300, 22
+-- skróty nazw statystyk na kartach (D-252)
+local SKROTY: { [string]: string } = { bron = "DMG", pancerz = "ARM", tarcza = "BLOCK", Strength = "STR", Constitution = "CON",
+	Intelligence = "INT", Dexterity = "DEX", Luck = "LUCK" }
+-- kolory plakietek ocen (makieta 03): F szara, D brązowa, C zielona, B niebieska, A fioletowa, S złota
+local KOLOR_OCENY: { [string]: Color3 } = { F = Color3.fromRGB(150, 158, 172), D = Color3.fromRGB(196, 138, 92),
+	C = Color3.fromRGB(98, 208, 110), B = Color3.fromRGB(79, 170, 255), A = Color3.fromRGB(190, 120, 255),
+	S = Color3.fromRGB(255, 198, 60), SS = Color3.fromRGB(255, 150, 60), SSS = Color3.fromRGB(255, 96, 130) }
+-- karta w pikselach projektu: szerokość 300, reszta z wymiarów obrazu ramy (Kit.Karta)
+local SZER = 300
+local F = SZER / K.Obraz[1]
+local GORA = K.SliceGora * F           -- rama, nagłówek i linia pod nim
+local DOL_RAMY = K.DolWnetrza * F      -- od końca białego wnętrza do dolnej krawędzi karty
+local MIN_WYS = (K.SliceGora + K.SliceDol) * F + 4
+local X0, X1 = 40, SZER - 36           -- lewa krawędź treści i prawa krawędź kolumny ikon
+local X_LICZBY = X1 - 28               -- do tego miejsca dosunięta jest liczba
 
 local wgId: { [string]: any } = {}
 for _, p in ipairs(Dane.przedmioty) do
@@ -66,57 +90,106 @@ gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 local ramka = Instance.new("ImageLabel")
 ramka.Name = "Tooltip"
 ramka.BackgroundTransparency = 1
-ramka.Image = Dane.obrazy.podpowiedz
+ramka.Image = K.Rama
 ramka.ScaleType = Enum.ScaleType.Slice
-ramka.SliceCenter = Rect.new(70, 70, 442, 234)
-ramka.SliceScale = 0.55
+-- boczne pasy 64 px (rama z rogami wnętrza): przy bardzo wąskich pasach Roblox rysował środek za szeroko
+ramka.SliceCenter = Rect.new(64, K.SliceGora, K.Obraz[1] - 64, K.Obraz[2] - K.SliceDol)
+ramka.SliceScale = F
 ramka.Visible = false
 ramka.Parent = gui
 local skala = Instance.new("UIScale")
 skala.Parent = ramka
 
-local function etykieta(nazwa: string, font: Font, rozmiar: number, kolor: Color3, obrys: number?): TextLabel
+-- nagłówek: biały kształt barwiony kolorem rzadkości
+local naglowek = Instance.new("ImageLabel")
+naglowek.Name = "Header"
+naglowek.BackgroundTransparency = 1
+naglowek.Image = K.Naglowek
+naglowek.Position = UDim2.fromOffset(K.NaglowekRect[1] * F, K.NaglowekRect[2] * F)
+naglowek.Size = UDim2.fromOffset(K.NaglowekRect[3] * F, K.NaglowekRect[4] * F)
+naglowek.ZIndex = 2
+naglowek.Parent = ramka
+local NAGL_Y, NAGL_H = K.Fiolet[1] * F, (K.Fiolet[2] - K.Fiolet[1]) * F
+
+local function etykieta(nazwa: string, font: Font, rozmiar: number, kolor: Color3, obrys: number?, rodzic: Instance?): TextLabel
 	local t = Instance.new("TextLabel")
 	t.Name = nazwa
 	t.BackgroundTransparency = 1
 	t.FontFace = font
 	t.TextSize = rozmiar
 	t.TextColor3 = kolor
-	t.TextXAlignment = Enum.TextXAlignment.Left
-	t.ZIndex = 2
+	t.TextXAlignment = Enum.TextXAlignment.Center
+	t.ZIndex = 3
 	if obrys then
 		local s = Instance.new("UIStroke")
 		s.Thickness = obrys
-		s.Color = Color3.fromHex("1A1008")
+		s.Color = INK
+		s.LineJoinMode = Enum.LineJoinMode.Round
 		s.Parent = t
 	end
-	t.Parent = ramka
+	t.Parent = rodzic or ramka
 	return t
 end
 
-local tNazwa = etykieta("ItemName", FONT, 24, Color3.new(1, 1, 1), 2)
+-- napis, który sam maleje, gdy nie mieści się w polu (długa nazwa, długi przedział obrażeń)
+local function malejacy(t: TextLabel, maks: number, min: number)
+	t.TextScaled = true
+	local o = Instance.new("UITextSizeConstraint")
+	o.MaxTextSize = maks
+	o.MinTextSize = min
+	o.Parent = t
+end
+
+local tNazwa = etykieta("ItemName", FONT, 30, Color3.new(1, 1, 1), 2.5)
 tNazwa.TextWrapped = true
-local tRzadkosc = etykieta("Rarity", FONT, 16, Color3.new(1, 1, 1), 1.5)
-local wiersze: { TextLabel } = {}
-local tWymog = etykieta("Req", FONT_MALY, 14, KREMOWY)
+malejacy(tNazwa, 30, 13)
+tNazwa.Position = UDim2.fromOffset(26, NAGL_Y + NAGL_H * 0.08)
+tNazwa.Size = UDim2.fromOffset(SZER - 52, NAGL_H * 0.56)
+local tRzadkosc = etykieta("Rarity", FONT_MALY, 14, Color3.new(1, 1, 1))
+tRzadkosc.Position = UDim2.fromOffset(26, NAGL_Y + NAGL_H * 0.66)
+tRzadkosc.Size = UDim2.fromOffset(SZER - 52, NAGL_H * 0.26)
+malejacy(tRzadkosc, 14, 9)
+
+-- wiersz statystyki: plakietka oceny, skrót nazwy, różnica (porównanie), liczba, ikonka
+type Wiersz = { ramka: Frame, ocena: ImageLabel, litera: TextLabel, nazwa: TextLabel, roznica: TextLabel, liczba: TextLabel,
+	ikona: ImageLabel, maOcene: boolean }
+local wiersze: { Wiersz } = {}
+-- linie zwykłego tekstu (opis umiejętności, „No bonus stats”)
+local linie: { TextLabel } = {}
+local kreska = Instance.new("Frame")
+kreska.Name = "Divider"
+kreska.BorderSizePixel = 0
+kreska.BackgroundColor3 = Color3.fromRGB(190, 218, 242)
+kreska.ZIndex = 3
+kreska.Visible = false
+kreska.Parent = ramka
+local rogKreski = Instance.new("UICorner")
+rogKreski.CornerRadius = UDim.new(0.5, 0)
+rogKreski.Parent = kreska
 -- Paweł 2.12: zaklęty przedmiot ma pod statystykami nazwę zaklęcia z tierem (w kolorze rzadkości zaklęcia) i opis,
 -- co robi — te same teksty co w oknie enchantera (KuzniaDane.opisZaklecia)
-local tZaklecie = etykieta("Enchant", FONT_MALY, 15, Color3.fromHex("BFF4FF"))
-tZaklecie.RichText = true
-tZaklecie.TextWrapped = true
-tZaklecie.TextYAlignment = Enum.TextYAlignment.Top
+local tZaklecie = etykieta("Enchant", FONT, 18, Color3.fromRGB(126, 240, 150), 2)
+malejacy(tZaklecie, 18, 10)
 tZaklecie.Visible = false
+local tOpisZaklecia = etykieta("EnchantText", FONT_MALY, 13, Color3.fromRGB(28, 86, 58))
+tOpisZaklecia.TextWrapped = true
+tOpisZaklecia.TextYAlignment = Enum.TextYAlignment.Top
+tOpisZaklecia.Visible = false
 -- Paweł 5.12: przedmiot z setu pokazuje „Set (nazwa) 1/5” i premię za cały komplet (Shared.PremieSetow, propozycja)
-local tZestaw = etykieta("Set", FONT_MALY, 15, Color3.fromHex("9ADD9A"))
+local tZestaw = etykieta("Set", FONT_MALY, 13, GRANAT)
 tZestaw.RichText = true
 tZestaw.TextWrapped = true
 tZestaw.TextYAlignment = Enum.TextYAlignment.Top
 tZestaw.Visible = false
+local tWymog = etykieta("Req", FONT_MALY, 12, SZARY)
+tWymog.TextWrapped = true
 local PremieSetow: any = nil
 pcall(function()
 	PremieSetow = require(RS:WaitForChild("Shared"):WaitForChild("PremieSetow", 10))
 end)
 local KOLOR_SETU = { common = "9ADD9A", epic = "C77DFF", legendary = "FFB13B", unique = "FF5A4E" }
+-- te same sety na białej karcie: ciemniejsze barwy, żeby napis był czytelny
+local KOLOR_SETU_KARTA = { common = "2E9E46", epic = "8A46D6", legendary = "D07E0A", unique = "D83A62" }
 
 -- id przedmiotu bazowego (egzemplarz kuźni → przedmiot z katalogu)
 local function bazowy(id: string?): string?
@@ -128,7 +201,8 @@ local function bazowy(id: string?): string?
 end
 
 -- tekst setu przedmiotu albo nil: nagłówek z licznikiem założonych części i premia za komplet
-function P.tekstSetu(id: string?): string?
+-- (naKarte = barwy na białe tło karty; bez niego jasne barwy na ciemne tabliczki innych okien)
+function P.tekstSetu(id: string?, naKarte: boolean?): string?
 	local b = bazowy(id)
 	local sid = PremieSetow and b and PremieSetow.czesc[b]
 	if not sid then
@@ -144,36 +218,97 @@ function P.tekstSetu(id: string?): string?
 	end
 	local n = PremieSetow.ileZalozonych(sid, zalozone)
 	local pelny = n >= #z.czesci
-	local hex = KOLOR_SETU[z.rzadkosc] or "9ADD9A"
+	local paleta = if naKarte then KOLOR_SETU_KARTA else KOLOR_SETU
+	local hex = paleta[z.rzadkosc] or paleta.common
+	local hexPremii = if naKarte then (if pelny then "1F9A3A" else "78849C") else (if pelny then "6BE36B" else "9AA3B5")
 	return '<font color="#' .. hex .. '"><b>Set (' .. z.nazwa .. ") " .. n .. "/" .. #z.czesci .. "</b></font>\n"
-		.. '<font color="#' .. (if pelny then "6BE36B" else "9AA3B5") .. '">Full set bonus: ' .. z.opis
+		.. '<font color="#' .. hexPremii .. '">Full set bonus: ' .. z.opis
 		.. (if pelny then " (ACTIVE)" else "") .. "</font>"
 end
 local cena = Instance.new("Frame")
 cena.Name = "Price"
 cena.BackgroundTransparency = 1
-cena.ZIndex = 2
+cena.ZIndex = 3
 cena.Parent = ramka
 local rybka = Instance.new("ImageLabel")
 rybka.BackgroundTransparency = 1
 rybka.Image = Dane.obrazy.rybka
 rybka.ScaleType = Enum.ScaleType.Fit
-rybka.Size = UDim2.fromOffset(28, 28)
-rybka.ZIndex = 3
+rybka.AnchorPoint = Vector2.new(1, 0.5)
+rybka.Position = UDim2.new(0.5, -4, 0.5, 0)
+rybka.Size = UDim2.fromOffset(24, 24)
+rybka.ZIndex = 4
 rybka.Parent = cena
-local tCena = etykieta("Amount", FONT, 22, Color3.fromHex("FFD65A"), 2)
-tCena.Parent = cena
-tCena.Position = UDim2.fromOffset(34, 0)
-tCena.Size = UDim2.fromOffset(200, 28)
+local tCena = etykieta("Amount", FONT, 20, Color3.fromRGB(255, 214, 80), 2, cena)
+tCena.TextXAlignment = Enum.TextXAlignment.Left
+tCena.Position = UDim2.new(0.5, 2, 0, 0)
+tCena.Size = UDim2.new(0.5, -2, 1, 0)
 
-local function wiersz(i: number): TextLabel
+local function wiersz(i: number): Wiersz
 	local w = wiersze[i]
-	if not w then
-		w = etykieta("Stat" .. i, FONT_MALY, 16, KREMOWY)
-		w.RichText = true
-		wiersze[i] = w
+	if w then
+		return w
 	end
-	return w
+	local r = Instance.new("Frame")
+	r.Name = "Stat" .. i
+	r.BackgroundTransparency = 1
+	r.ZIndex = 3
+	r.Parent = ramka
+	local ocena = Instance.new("ImageLabel")
+	ocena.Name = "Grade"
+	ocena.BackgroundTransparency = 1
+	ocena.Image = K.Ocena
+	ocena.AnchorPoint = Vector2.new(0, 0.5)
+	ocena.Position = UDim2.new(0, X0, 0.5, 0)
+	ocena.Size = UDim2.fromOffset(28, 28)
+	ocena.ZIndex = 3
+	ocena.Visible = false
+	ocena.Parent = r
+	local litera = etykieta("Letter", FONT, 17, Color3.new(1, 1, 1), 1.5, ocena)
+	litera.Position = UDim2.fromScale(0, 0.02)
+	litera.Size = UDim2.fromScale(1, 0.82)
+	litera.ZIndex = 4
+	malejacy(litera, 17, 8)
+	local nazwa = etykieta("Name", FONT_MALY, 16, GRANAT, nil, r)
+	nazwa.TextXAlignment = Enum.TextXAlignment.Left
+	nazwa.AnchorPoint = Vector2.new(0, 0.5)
+	local roznica = etykieta("Delta", FONT_MALY, 12, SZARY, nil, r)
+	roznica.TextXAlignment = Enum.TextXAlignment.Left
+	roznica.AnchorPoint = Vector2.new(0, 0.5)
+	roznica.Visible = false
+	local liczbaT = etykieta("Value", FONT, 20, Color3.new(1, 1, 1), 2, r)
+	liczbaT.TextXAlignment = Enum.TextXAlignment.Right
+	liczbaT.AnchorPoint = Vector2.new(1, 0.5)
+	malejacy(liczbaT, 20, 10)
+	local ikona = Instance.new("ImageLabel")
+	ikona.Name = "Icon"
+	ikona.BackgroundTransparency = 1
+	ikona.ScaleType = Enum.ScaleType.Fit
+	ikona.AnchorPoint = Vector2.new(1, 0.5)
+	ikona.Position = UDim2.new(0, X1, 0.5, 0)
+	ikona.Size = UDim2.fromOffset(24, 24)
+	ikona.ZIndex = 3
+	ikona.Parent = r
+	local nowy: Wiersz = { ramka = r, ocena = ocena, litera = litera, nazwa = nazwa, roznica = roznica, liczba = liczbaT,
+		ikona = ikona, maOcene = false }
+	wiersze[i] = nowy
+	return nowy
+end
+
+local function linia(i: number): TextLabel
+	local t = linie[i]
+	if not t then
+		t = etykieta("Line" .. i, FONT_MALY, 14, GRANAT)
+		t.TextWrapped = true
+		t.TextXAlignment = Enum.TextXAlignment.Left
+		t.TextYAlignment = Enum.TextYAlignment.Top
+		linie[i] = t
+	end
+	return t
+end
+
+local function wysokoscTekstu(tekst: string, rozmiar: number, szer: number): number
+	return TextService:GetTextSize(tekst, rozmiar, Enum.Font.FredokaOne, Vector2.new(szer, 1000)).Y
 end
 
 ------------------------------------------------------------------ kolory i ikony statystyk
@@ -219,52 +354,81 @@ function P.wygladStatystyki(id: string?): any
 		rozmiar = Vector2.new(WYCINEK, WYCINEK) }
 end
 
--- ikonka ZA tekstem wiersza (nil = wiersz bez ikony). Roblox nie umie wstawić obrazka w środek tekstu, więc ikonka
--- jest osobnym obrazkiem przyklejonym do końca napisu (Paweł 30.11: „wyliczyć długość tekstu i wrzucić kilka pikseli
--- dalej od końca, na tej samej wysokości”). UWAGA: okienko jest skalowane (UIScale), a TextBounds to piksele ekranu
--- JUŻ po skalowaniu — pozycję dziecka podaje się przed skalowaniem, więc szerokość trzeba podzielić przez skalę
--- (bez tego ikonka wchodziła na napis).
-local ODSTEP_IKONY = 8
-local function zaTekstem(t: TextLabel): number
-	local skala = if t.Size.X.Offset > 0 and t.AbsoluteSize.X > 0 then t.AbsoluteSize.X / t.Size.X.Offset else 1
-	local szer = t.TextBounds.X / skala
-	if szer <= 0 then
-		szer = TextService:GetTextSize(t.ContentText, t.TextSize, Enum.Font.GothamBold, Vector2.new(1000, 100)).X
+-- Ikonka statystyki stoi w stałej kolumnie po prawej stronie liczby (makieta 03: „ikonki dopasowane objętościowo do
+-- pisma i w kolumnie o stałej szerokości”), więc nie trzeba już liczyć długości tekstu.
+local function ikonaWiersza(w: Wiersz, wycinek: { number }?)
+	if wycinek then
+		w.ikona.Image = OBRAZ_PANELU
+		w.ikona.ImageRectSize = Vector2.new(WYCINEK, WYCINEK)
+		w.ikona.ImageRectOffset = Vector2.new(wycinek[1], wycinek[2])
 	end
-	return math.ceil(szer) + ODSTEP_IKONY
+	w.ikona.Visible = wycinek ~= nil
 end
 
-local function ikonaWiersza(t: TextLabel, wycinek: { number }?)
-	local ik = t:FindFirstChild("Ikona") :: ImageLabel?
-	if not ik then
-		if not wycinek then
-			return
-		end
-		local nowa = Instance.new("ImageLabel")
-		nowa.Name = "Ikona"
-		nowa.BackgroundTransparency = 1
-		nowa.ScaleType = Enum.ScaleType.Fit
-		nowa.Image = OBRAZ_PANELU
-		nowa.ImageRectSize = Vector2.new(WYCINEK, WYCINEK)
-		nowa.Size = UDim2.fromOffset(LINIA, LINIA)
-		nowa.AnchorPoint = Vector2.new(0, 0.5)
-		nowa.ZIndex = t.ZIndex + 1
-		nowa.Visible = false
-		nowa.Parent = t
-		ik = nowa
-		local obrazek = nowa
-		local function ustaw()
-			obrazek.Position = UDim2.new(0, zaTekstem(t), 0.5, 0)
-		end
-		t:GetPropertyChangedSignal("TextBounds"):Connect(ustaw)
-		t:GetPropertyChangedSignal("AbsoluteSize"):Connect(ustaw)
+-- wypełnia wiersz: skrót nazwy, liczba, ikonka, plakietka oceny (nil = bez plakietki), różnica przy porównaniu
+local function ustawWiersz(i: number, skrot: string, wartosc: string, wycinek: { number }?, ocena: string?, roznica: string?, kolorRoznicy: Color3?)
+	local w = wiersz(i)
+	w.nazwa.Text = skrot
+	w.liczba.Text = wartosc
+	ikonaWiersza(w, wycinek)
+	w.maOcene = ocena ~= nil
+	if ocena then
+		w.litera.Text = ocena
+		w.ocena.ImageColor3 = KOLOR_OCENY[ocena] or KOLOR_OCENY.F
 	end
-	local obraz = ik :: ImageLabel
-	if wycinek then
-		obraz.ImageRectOffset = Vector2.new(wycinek[1], wycinek[2])
-		obraz.Position = UDim2.new(0, zaTekstem(t), 0.5, 0)
+	w.roznica.Visible = roznica ~= nil
+	if roznica then
+		w.roznica.Text = roznica
+		w.roznica.TextColor3 = kolorRoznicy or SZARY
 	end
-	obraz.Visible = wycinek ~= nil
+	w.ramka.Visible = true
+end
+
+-- rozkłada n wierszy od wysokości y; zwraca wysokość pod ostatnim wierszem. Przy wielu wierszach odstęp maleje.
+local function ulozWiersze(n: number, y: number): number
+	local skok = if n <= 4 then 44 elseif n == 5 then 40 elseif n == 6 then 36 else 32
+	local zOcenami = false
+	for i = 1, n do
+		zOcenami = zOcenami or wiersze[i].maOcene
+	end
+	local xNazwy = if zOcenami then X0 + 38 else X0
+	for i = 1, n do
+		local w = wiersze[i]
+		w.ramka.Position = UDim2.fromOffset(0, y)
+		w.ramka.Size = UDim2.fromOffset(SZER, skok)
+		w.ocena.Visible = w.maOcene
+		local zRoznica = w.roznica.Visible
+		w.nazwa.Position = UDim2.new(0, xNazwy, 0.5, if zRoznica then -7 else 0)
+		w.nazwa.Size = UDim2.fromOffset(64, 20)
+		w.roznica.Position = UDim2.new(0, xNazwy, 0.5, 9)
+		w.roznica.Size = UDim2.fromOffset(90, 14)
+		local szerNazwy = TextService:GetTextSize(w.nazwa.Text, 16, Enum.Font.FredokaOne, Vector2.new(200, 40)).X
+		local lewa = xNazwy + szerNazwy + 8
+		w.liczba.Position = UDim2.new(0, X_LICZBY, 0.5, 1)
+		w.liczba.Size = UDim2.fromOffset(X_LICZBY - lewa, 26)
+		y += skok
+	end
+	for i = n + 1, #wiersze do
+		wiersze[i].ramka.Visible = false
+	end
+	return y
+end
+
+-- kolor nagłówka i napisu pod nazwą (rozjaśniony kolor nagłówka, jak „EPIC · JUNGLE” na makiecie)
+local function kolorNaglowka(kolor: Color3)
+	naglowek.ImageColor3 = kolor
+	tRzadkosc.TextColor3 = kolor:Lerp(Color3.new(1, 1, 1), 0.84)
+end
+
+-- wielkość karty na ekranie: jak na makiecie (ok. 13% szerokości ekranu 1080p), na małych ekranach nie mniejsza
+-- niż czytelna, a gdy karta jest wyższa od ekranu — pomniejszona tak, żeby mieściła się cała
+local function dopasujSkale(wys: number)
+	local ekranY = gui.AbsoluteSize.Y
+	local sk = math.clamp(ekranY / 1296, 0.72, 1.15)
+	if wys * sk > ekranY - 16 then
+		sk = math.max(0.4, (ekranY - 16) / wys)
+	end
+	skala.Scale = sk
 end
 
 ------------------------------------------------------------------ statystyki
@@ -298,7 +462,20 @@ local function liczba(v: number, stat: string): string
 	if stat == "tarcza" then
 		return string.format("%d%%", math.floor(v * 100 + 0.5))
 	end
-	return if v == math.floor(v) then tostring(v) else string.format("%.1f", v)
+	if math.abs(v) >= 1000 or v == math.floor(v) then
+		return Liczby.skrot(v) -- D-252: duże liczby ze skrótem K, M, B, T
+	end
+	return string.format("%.1f", v)
+end
+
+-- przedział obrażeń „10.95-11.2K”: gdy obie liczby mają tę samą literę, zostaje jedna na końcu (makieta 03)
+local function przedzial(od: number, do_: number): string
+	local a, b = Liczby.skrot(od), Liczby.skrot(do_)
+	local la, lb = string.match(a, "%a$"), string.match(b, "%a$")
+	if la and la == lb then
+		a = string.sub(a, 1, -2)
+	end
+	return a .. "-" .. b
 end
 
 ------------------------------------------------------------------ obrażenia broni
@@ -363,6 +540,23 @@ local function ustawPozycje()
 	ramka.Position = UDim2.fromOffset(x, y)
 end
 
+local ZIELONY, CZERWONY = Color3.fromRGB(31, 154, 58), Color3.fromRGB(214, 60, 50)
+
+local function tekstRoznicy(r: number, stat: string): (string, Color3)
+	if r > 0 then
+		return "+" .. liczba(r, stat), ZIELONY
+	elseif r < 0 then
+		return "−" .. liczba(-r, stat), CZERWONY
+	end
+	return "0", SZARY
+end
+
+local function schowajLinie(od: number)
+	for i = od, #linie do
+		linie[i].Visible = false
+	end
+end
+
 function P.pokaz(id: string?, opcje: any?)
 	if not id then
 		P.schowaj()
@@ -374,11 +568,12 @@ function P.pokaz(id: string?, opcje: any?)
 	local ulep = opcje.ulepszenie or ulepszenieZeStanu(id)
 	tNazwa.Text = (if p then p.nazwa elseif d then d.name else id) .. (if ulep > 0 then "  +" .. ulep else "")
 	local stopien = p and p.stopien or (d and d.stopien) or nil
-	-- rzadkość egzemplarza z kuźni (D-194) w jej kolorze; przedmioty bez rzadkości — jak dotąd COMMON w kolorze krainy
+	-- rzadkość egzemplarza z kuźni (D-194): nagłówek w jej kolorze; przedmioty bez rzadkości — COMMON
 	local rz = d and d.rzadkosc and RZADKOSCI[d.rzadkosc]
 	tRzadkosc.Text = (if rz then string.upper(rz.nazwa) else "COMMON")
 		.. (if stopien and NAZWY_STOPNI[stopien] then " · " .. NAZWY_STOPNI[stopien] else "")
-	tRzadkosc.TextColor3 = (if rz then rz.kolor else nil) or (stopien and Stan.KOLORY_STOPNI[stopien]) or Color3.fromHex("B8C2CC")
+	local klucz = if d and d.rzadkosc then string.lower(d.rzadkosc) else "common"
+	kolorNaglowka(Color3.fromHex(Kit.Kolor[klucz] or Kit.Kolor.common))
 
 	-- porównanie z założonym w tym samym slocie
 	local porownaj: { [string]: number }? = nil
@@ -390,84 +585,49 @@ function P.pokaz(id: string?, opcje: any?)
 		end
 	end
 	local moje = P.staty(id, ulep)
+	-- oceny statystyk egzemplarza (D-247: F…SSS) — plakietka stoi tylko przy statystyce, która ma ocenę
+	local oceny: { [string]: string } = if d and type((d :: any).oceny) == "table" then (d :: any).oceny else {}
 	local n = 0
 	if ((p and p.slot) or (d and d.slot)) == "Weapon" then
 		n = 1
 		local od, do_ = P.obrazeniaBroni(moje.bron)
 		local sb = statWiersza("bron")
-		-- Paweł 30.11: przy broni JEDEN wiersz — „Damage” z rozstrzałem i mieczykiem; osobnego „Damage +N” już nie ma
-		local tekst = "Damage  <b>" .. od .. "–" .. do_ .. "</b>"
-		if sb then
-			tekst = '<font color="#' .. sb.hex .. '">' .. tekst .. "</font>"
-		end
+		-- Paweł 30.11: przy broni JEDEN wiersz obrażeń z przedziałem i mieczykiem; osobnego „Damage +N” nie ma
+		local rt: string?, rk: Color3? = nil, nil
 		if porownaj then
 			local od2, do2 = P.obrazeniaBroni(porownaj.bron)
-			local r = math.floor(((od + do_) - (od2 + do2)) / 2 + 0.5)
-			if r > 0 then
-				tekst ..= '  <font color="#6BE36B">(+' .. r .. ")</font>"
-			elseif r < 0 then
-				tekst ..= '  <font color="#FF6B5A">(−' .. -r .. ")</font>"
-			else
-				tekst ..= '  <font color="#9AA3B5">(0)</font>'
-			end
+			rt, rk = tekstRoznicy(math.floor(((od + do_) - (od2 + do2)) / 2 + 0.5), "bron")
 		end
-		local t = wiersz(1)
-		t.Text = tekst
-		t.Visible = true
-		ikonaWiersza(t, sb and sb.wycinek)
+		ustawWiersz(1, SKROTY.bron, przedzial(od, do_), sb and sb.wycinek, oceny.bron or oceny.Damage, rt, rk)
 	end
-	local bron = n == 1 -- wiersz „Damage” broni już stoi: premii „bron” nie powtarzamy
-	for _, s in ipairs(Dane.statystyki) do
-		local v = moje[s.id] or 0
-		local inny = if porownaj then (porownaj[s.id] or 0) else nil
-		if (v ~= 0 or (inny and inny ~= 0)) and not (bron and s.id == "bron") then
+	local bron = n == 1 -- wiersz obrażeń broni już stoi: premii „bron” nie powtarzamy
+	for _, st in ipairs(Dane.statystyki) do
+		local v = moje[st.id] or 0
+		local inny = if porownaj then (porownaj[st.id] or 0) else nil
+		if (v ~= 0 or (inny and inny ~= 0)) and not (bron and st.id == "bron") then
 			n += 1
-			local t = wiersz(n)
-			local sw = statWiersza(s.id)
-			local tekst = s.nazwa .. "  <b>" .. liczba(v, s.id) .. "</b>"
-			if sw then
-				tekst = '<font color="#' .. sw.hex .. '">' .. tekst .. "</font>"
-			end
+			local sw = statWiersza(st.id)
+			local rt: string?, rk: Color3? = nil, nil
 			if inny then
-				local r = v - inny
-				if r > 0 then
-					tekst ..= '  <font color="#6BE36B">(+' .. liczba(r, s.id) .. ")</font>"
-				elseif r < 0 then
-					tekst ..= '  <font color="#FF6B5A">(−' .. liczba(-r, s.id) .. ")</font>"
-				else
-					tekst ..= '  <font color="#9AA3B5">(0)</font>'
-				end
+				rt, rk = tekstRoznicy(v - inny, st.id)
 			end
-			t.Text = tekst
-			t.Visible = true
-			ikonaWiersza(t, sw and sw.wycinek)
+			ustawWiersz(n, SKROTY[st.id] or string.upper(st.nazwa), liczba(v, st.id), sw and sw.wycinek, oceny[st.id], rt, rk)
 		end
-	end
-	if n == 0 and p then
-		n = 1
-		local t = wiersz(1)
-		t.Text = "No bonus stats"
-		t.Visible = true
-		ikonaWiersza(t, nil)
-	end
-	for i = n + 1, #wiersze do
-		wiersze[i].Visible = false
 	end
 	-- układ
-	local y = 26
-	-- długa nazwa łamie się na dwie (albo więcej) linie zamiast ucinać się
-	local wys = TextService:GetTextSize(tNazwa.Text, tNazwa.TextSize, Enum.Font.LuckiestGuy, Vector2.new(SZER - 52, 1000)).Y
-	wys = math.max(28, wys + 2)
-	tNazwa.Position = UDim2.fromOffset(26, y)
-	tNazwa.Size = UDim2.fromOffset(SZER - 52, wys)
-	y += wys + 2
-	tRzadkosc.Position = UDim2.fromOffset(26, y)
-	tRzadkosc.Size = UDim2.fromOffset(SZER - 52, 18)
-	y += 26
-	for i = 1, n do
-		wiersze[i].Position = UDim2.fromOffset(30, y)
-		wiersze[i].Size = UDim2.fromOffset(SZER - 56, LINIA)
-		y += LINIA
+	local y = ulozWiersze(n, GORA + 6)
+	if n == 0 and p then
+		local t = linia(1)
+		t.Text = "No bonus stats"
+		t.TextColor3 = SZARY
+		t.TextXAlignment = Enum.TextXAlignment.Center
+		t.Position = UDim2.fromOffset(30, y + 8)
+		t.Size = UDim2.fromOffset(SZER - 60, 20)
+		t.Visible = true
+		y += 36
+		schowajLinie(2)
+	else
+		schowajLinie(1)
 	end
 	local zakl = if d and d.egz then d.egz.zaklecie else nil
 	if type(zakl) == "table" then
@@ -477,60 +637,77 @@ function P.pokaz(id: string?, opcje: any?)
 		pcall(function()
 			opis = if KDane and KDane.opisZaklecia then KDane.opisZaklecia(zakl, tier) else (zakl.opis or "")
 		end)
-		local rz = RZADKOSCI[zakl.rzadkosc or ""]
-		local hex = if rz and typeof(rz.kolor) == "Color3" then rz.kolor:ToHex() else "BFF4FF"
-		local naglowek = "ENCHANT: " .. string.upper(tostring(zakl.nazwa or zakl.id or "?")) .. nazwaTieru
-		tZaklecie.Text = '<font color="#' .. hex .. '"><b>' .. naglowek .. "</b></font>\n" .. opis
-		local wysZ = TextService:GetTextSize(naglowek .. "\n" .. opis, 15, Enum.Font.GothamBold, Vector2.new(SZER - 56, 1000)).Y
-		y += 6
-		tZaklecie.Position = UDim2.fromOffset(30, y)
-		tZaklecie.Size = UDim2.fromOffset(SZER - 56, wysZ + 4)
+		local rzZ = RZADKOSCI[zakl.rzadkosc or ""]
+		local kolor: Color3 = if rzZ and typeof(rzZ.kolor) == "Color3" then rzZ.kolor else Color3.fromRGB(126, 240, 150)
+		y += 2
+		kreska.Position = UDim2.fromOffset(X0 - 2, y)
+		kreska.Size = UDim2.fromOffset(SZER - 2 * (X0 - 2), 2)
+		kreska.Visible = true
+		y += 10
+		tZaklecie.Text = "ENCHANT: " .. string.upper(tostring(zakl.nazwa or zakl.id or "?")) .. nazwaTieru
+		tZaklecie.TextColor3 = kolor
+		tZaklecie.Position = UDim2.fromOffset(28, y)
+		tZaklecie.Size = UDim2.fromOffset(SZER - 56, 24)
 		tZaklecie.Visible = true
-		y += wysZ + 4
+		y += 27
+		if opis ~= "" then
+			local wysZ = wysokoscTekstu(opis, 13, SZER - 64)
+			tOpisZaklecia.Text = opis
+			tOpisZaklecia.TextColor3 = kolor:Lerp(Color3.fromRGB(10, 30, 30), 0.68)
+			tOpisZaklecia.Position = UDim2.fromOffset(32, y)
+			tOpisZaklecia.Size = UDim2.fromOffset(SZER - 64, wysZ + 2)
+			tOpisZaklecia.Visible = true
+			y += wysZ + 6
+		else
+			tOpisZaklecia.Visible = false
+		end
 	else
+		kreska.Visible = false
 		tZaklecie.Visible = false
+		tOpisZaklecia.Visible = false
 	end
-	local tekstSetu = P.tekstSetu(id)
+	local tekstSetu = P.tekstSetu(id, true)
 	if tekstSetu then
 		tZestaw.Text = tekstSetu
 		local czysty = string.gsub(tekstSetu, "<[^>]+>", "")
-		local wysS = TextService:GetTextSize(czysty, 15, Enum.Font.GothamBold, Vector2.new(SZER - 56, 1000)).Y
-		y += 6
-		tZestaw.Position = UDim2.fromOffset(30, y)
-		tZestaw.Size = UDim2.fromOffset(SZER - 56, wysS + 4)
+		local wysS = wysokoscTekstu(czysty, 13, SZER - 64)
+		y += 4
+		tZestaw.Position = UDim2.fromOffset(32, y)
+		tZestaw.Size = UDim2.fromOffset(SZER - 64, wysS + 2)
 		tZestaw.Visible = true
-		y += wysS + 4
+		y += wysS + 6
 	else
 		tZestaw.Visible = false
 	end
+	-- wymaganego poziomu na karcie nie ma (D-255); zostaje tylko podpis porównania
 	if porownaj and zalozonyId then
 		local zd = wgId[zalozonyId]
 		tWymog.Text = "vs equipped: " .. (if zd then zd.nazwa else zalozonyId)
-	elseif p then
-		tWymog.Text = "Requires level " .. tostring(p.poziom)
+		local wysW = wysokoscTekstu(tWymog.Text, 12, SZER - 64)
+		tWymog.Position = UDim2.fromOffset(32, y + 2)
+		tWymog.Size = UDim2.fromOffset(SZER - 64, wysW + 2)
+		tWymog.Visible = true
+		y += wysW + 6
 	else
-		tWymog.Text = ""
+		tWymog.Visible = false
 	end
-	y += 6
-	tWymog.Position = UDim2.fromOffset(26, y)
-	tWymog.Size = UDim2.fromOffset(SZER - 52, 18)
-	y += 20
 	if opcje.cena and opcje.cena > 0 then
 		cena.Visible = true
-		tCena.Text = tostring(opcje.cena)
-		cena.Position = UDim2.fromOffset(26, y + 2)
-		cena.Size = UDim2.fromOffset(SZER - 52, 28)
-		y += 34
+		tCena.Text = Liczby.skrot(opcje.cena)
+		cena.Position = UDim2.fromOffset(30, y + 2)
+		cena.Size = UDim2.fromOffset(SZER - 60, 26)
+		y += 30
 	else
 		cena.Visible = false
 	end
-	ramka.Size = UDim2.fromOffset(SZER, y + 22)
-	skala.Scale = math.clamp(gui.AbsoluteSize.Y / 900, 0.7, 1.25)
+	local wys = math.max(MIN_WYS, y + 8 + DOL_RAMY)
+	ramka.Size = UDim2.fromOffset(SZER, wys)
+	dopasujSkale(wys)
 	ramka.Visible = true
 	ustawPozycje()
 end
 
--- Paweł 26.11: podpowiedź umiejętności z zakładki SKILLS i pasa slotów — co robi, ile many kosztuje, obrażenia
+-- Paweł 26.11: podpowiedź umiejętności z listy umiejętności i pasa slotów — co robi, ile many kosztuje, obrażenia
 -- info = { nazwa, rodzaj = "ACTIVE"|"PASSIVE", mana, opis = { linie }, drzewko = "…", stopka = "…" }
 function P.pokazUmiejetnosc(info: any)
 	if not info then
@@ -538,48 +715,46 @@ function P.pokazUmiejetnosc(info: any)
 		return
 	end
 	tNazwa.Text = info.nazwa or "?"
+	kreska.Visible = false
 	tZaklecie.Visible = false
+	tOpisZaklecia.Visible = false
+	tZestaw.Visible = false
+	cena.Visible = false
 	local mana = tonumber(info.mana) or 0
 	tRzadkosc.Text = (info.rodzaj or "SKILL") .. (if mana > 0 then " · " .. mana .. " MANA" else "")
-	tRzadkosc.TextColor3 = if info.rodzaj == "PASSIVE" then Color3.fromHex("9FD7FF") else Color3.fromHex("FFB347")
-	local linie = table.clone(info.opis or {})
+	kolorNaglowka(if info.rodzaj == "PASSIVE" then Color3.fromRGB(44, 132, 226) else Color3.fromRGB(232, 150, 22))
+	local teksty = table.clone(info.opis or {})
 	if info.drzewko and info.drzewko ~= "" then
-		table.insert(linie, info.drzewko)
+		table.insert(teksty, info.drzewko)
 	end
-	for i, l in ipairs(linie) do
-		local t = wiersz(i)
+	ulozWiersze(0, GORA)
+	local y = GORA + 10
+	for i, l in ipairs(teksty) do
+		local t = linia(i)
 		t.Text = l
-		t.Visible = true
-		ikonaWiersza(t, nil)
-	end
-	for i = #linie + 1, #wiersze do
-		wiersze[i].Visible = false
-	end
-	local y = 26
-	local wys = TextService:GetTextSize(tNazwa.Text, tNazwa.TextSize, Enum.Font.LuckiestGuy, Vector2.new(SZER - 52, 1000)).Y
-	wys = math.max(28, wys + 2)
-	tNazwa.Position = UDim2.fromOffset(26, y)
-	tNazwa.Size = UDim2.fromOffset(SZER - 52, wys)
-	y += wys + 2
-	tRzadkosc.Position = UDim2.fromOffset(26, y)
-	tRzadkosc.Size = UDim2.fromOffset(SZER - 52, 18)
-	y += 26
-	for i = 1, #linie do
-		local t = wiersze[i]
-		local h = TextService:GetTextSize(t.Text, t.TextSize, Enum.Font.GothamBold, Vector2.new(SZER - 56, 1000)).Y
-		t.TextWrapped = true
+		t.TextColor3 = GRANAT
+		t.TextXAlignment = Enum.TextXAlignment.Left
+		local h = wysokoscTekstu(l, 14, SZER - 60)
 		t.Position = UDim2.fromOffset(30, y)
-		t.Size = UDim2.fromOffset(SZER - 56, math.max(LINIA, h + 4))
-		y += math.max(LINIA, h + 4)
+		t.Size = UDim2.fromOffset(SZER - 60, h + 2)
+		t.Visible = true
+		y += h + 6
 	end
-	tWymog.Text = info.stopka or ""
-	y += 6
-	tWymog.Position = UDim2.fromOffset(26, y)
-	tWymog.Size = UDim2.fromOffset(SZER - 52, 18)
-	y += 20
-	cena.Visible = false
-	ramka.Size = UDim2.fromOffset(SZER, y + 22)
-	skala.Scale = math.clamp(gui.AbsoluteSize.Y / 900, 0.7, 1.25)
+	schowajLinie(#teksty + 1)
+	local stopka = info.stopka or ""
+	if stopka ~= "" then
+		tWymog.Text = stopka
+		local wysW = wysokoscTekstu(stopka, 12, SZER - 64)
+		tWymog.Position = UDim2.fromOffset(32, y + 2)
+		tWymog.Size = UDim2.fromOffset(SZER - 64, wysW + 2)
+		tWymog.Visible = true
+		y += wysW + 6
+	else
+		tWymog.Visible = false
+	end
+	local wys = math.max(MIN_WYS, y + 8 + DOL_RAMY)
+	ramka.Size = UDim2.fromOffset(SZER, wys)
+	dopasujSkale(wys)
 	ramka.Visible = true
 	ustawPozycje()
 end

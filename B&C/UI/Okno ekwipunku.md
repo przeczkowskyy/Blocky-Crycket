@@ -121,7 +121,13 @@ Paweł wybrał z planszy dylematów (raport `r-20261208-205251-3f5e`): kroje Luc
 - **Zakładki boczne:** cztery obrazy w stałych kolorach — broń żółta, pancerz niebieska, biżuteria różowa, reszta szara. Aktywna leży na ramie okna i dochodzi do karty plecaka, pozostałe chowają się pod ramę (założenie agenta: kolor nie zmienia się po wybraniu).
 - **Pliki:** `tools/eq_candy_okno.py` (wycinanie części, `assets/processed/CandyEq/eq_okno.json`), `tools/eq_candy_czesci.py` (sylwetki), `tools/eq_candy_build_gui.py` (model; `podglad` rysuje obraz kontrolny), `src/gui/EquipmentPanel.model.json`, `src/client/EquipmentPanelClient.client.luau`, `src/client/EkwipunekStan.luau`.
 - **Różnice względem makiety:** ikony statystyk ze wspólnego zestawu (D-256); ramki rzadkości cienkie (D-257).
-- **Nie zrobione:** karta przedmiotu (makieta 03) i menu kołowe (04) mają stary wygląd; lista umiejętności czeka na okno SKILLS (D-255); przycisk porównania (lupa) zniknął z okna — porównanie zostaje na karcie przedmiotu, do potwierdzenia przy karcie; blok „za niski poziom” do potwierdzenia.
+- **Nie zrobione:** lista umiejętności czeka na okno SKILLS (D-255); przycisk porównania (lupa) zniknął z okna — karta umie pokazać różnicę (`P.porownanie`), ale nic jej dziś nie włącza; blok „za niski poziom” do potwierdzenia.
+
+### W grze od 9.12.2026 — karta przedmiotu (makieta 03) i menu kołowe (04) (raport `r-20261209-202631-b2db`)
+- **Części:** jedna generacja Higgsfield z makietami 03b i 04 jako wzorem; `tools/karta_candy_czesci.py` → `CandyKartaRama` (rama Slice, rozciągana w pionie), `CandyKartaNaglowek` i `CandyKartaOcena` (białe, barwione `ImageColor3`), `CandyMenuPierscien`, `CandyMenuRybka`, `CandyMenuAnuluj`; wymiary w `assets/processed/CandyKarta/karta.json`, numery w `Shared.CandyKit` (`Karta`, `Menu`).
+- **Karta (`PodpowiedzPrzedmiotu`, API bez zmian):** wersja B — nagłówek w kolorze rzadkości (`CandyKit.Kolor`), nazwa Luckiest Guy, „RZADKOŚĆ · KRAINA” Fredoka; wiersze: plakietka oceny (tylko gdy egzemplarz ma `oceny`), skrót, liczba (`Liczby.skrot`, obrażenia jako przedział), ikona w stałej kolumnie; przy więcej niż 4 statystykach wiersze się zagęszczają; zaklęcie pod kreską w kolorze zaklęcia z opisem; zestaw, porównanie i cena pod spodem tylko gdy są; bez wymaganego poziomu. Karta ma 300 px projektu szerokości i skaluje się z wysokością ekranu (UIScale, najmniej 0,72), dłuższą niż ekran pomniejsza.
+- **Menu (`MenuKolowe`, styl `candy`):** okno ekwipunku otwiera je prawym przyciskiem na przedmiocie; SELL z rybką (podpis „SOON” do czasu serwera sprzedaży, D-197) i CANCEL ze znakiem X. Kuźnia i enchanter dalej mają stary pierścień.
+- **Stan implementacji:** [x] karta przedmiotu · [x] menu kołowe ekwipunku · [ ] plakietki ocen (czekają na dane ocen) · [ ] menu kuźni i enchantera w stylu Candy (razem z ich oknami, pytanie 199)
 
 ## Powiązane
 - [[HUD]] · [[System RPG]] · [[Pipeline assetów]] · [[Pipeline Figma → Roblox]] · [[00 Start]]

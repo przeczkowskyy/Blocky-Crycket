@@ -1,0 +1,21 @@
+{
+ "id": "r-20261209-202631-b2db",
+ "tytul": "Karta przedmiotu i menu kołowe Candy Sky w grze (makiety 03 i 04)",
+ "opis_md": "Karta przedmiotu (makieta 03, wersja B) i menu kołowe (makieta 04) są w grze. Zrobione tą samą metodą co okno ekwipunku: jedna generacja w Higgsfield (Nano Banana 2.1, makiety 03b i 04 jako wzór, 2 kredyty) dała pustą kartę, pusty pierścień, rybkę, znak anulowania i pustą plakietkę oceny. Sześć grafik wgranych do Roblox po „tak” Pawła.\n\n**Karta przedmiotu** (`src/client/PodpowiedzPrzedmiotu.luau`, API bez zmian):\n- błękitna rama rozciąga się w pionie, więc karta bez zaklęcia jest krótsza;\n- nagłówek w kolorze rzadkości (common szary, rare niebieski, epic fioletowy, legendary pomarańczowy…) z nazwą i linią „rzadkość · kraina”;\n- statystyki jedna pod drugą: skrót (DMG, ARM, STR, CON, INT, DEX, LUCK), liczba ze skrótem K/M, przedział obrażeń broni („10.95-11.2K”), ikona w stałej kolumnie;\n- zaklęcie pod kreską w swoim kolorze, opis pod nim;\n- bez wymaganego poziomu (D-255); plakietka oceny pojawi się sama, gdy przedmiot będzie miał oceny (D-247 — dziś jeszcze ich nie ma).\n\n**Menu kołowe** (prawy przycisk na przedmiocie w ekwipunku): pierścień Candy Sky, w środku ikona przedmiotu, u góry rybka + SELL, na dole X + CANCEL. Sprzedaż dalej tylko informuje („SOON”), bo czeka na serwer (D-197). Menu kuźni i enchantera zostały w starym wyglądzie.\n\n**Test w Play** (profil Pawła, bez zmian w zapisie): karta po najechaniu, menu otwiera się i zamyka kliknięciem obok, brak błędów w Output.\n\n**Do decyzji / uwagi:**\n- przy porównaniu (lupa) różnica stoi małym napisem pod skrótem statystyki;\n- karta umiejętności używa tej samej ramy (nagłówek pomarańczowy = aktywna, niebieski = pasywna);\n- poprawka po teście: rama za szeroka przy wąskich pasach cięcia — naprawione.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-09T20:26:31+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "PodpowiedzPrzedmiotu",
+   "etykieta": "PodpowiedzPrzedmiotu"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}

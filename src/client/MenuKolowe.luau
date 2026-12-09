@@ -8,6 +8,8 @@
 		pierscien = asset id,        -- grafika pierścienia
 		srodek = asset id?,          -- obrazek w otworze pierścienia (np. ikona przedmiotu)
 		skala = number?,             -- mnożnik wielkości pierścienia (menu przedmiotu jest mniejsze: 0.8)
+		styl = "candy"?,             -- makieta 04 (Candy Sky): błękitny pierścień z kitu z gotowymi podziałkami na dwa pola
+		                             --   (góra i dół), w polu ikona z lewej, napis i podpis z prawej
 		pola = { { ikona, napis, podpis?, kolorPodpisu?, kat?, skalaIkony?, onClick } },
 	})
 	kat = środek pola w stopniach (0 = prawo, 90 = góra); bez kątów pola idą równo od góry zgodnie z zegarem.
@@ -21,10 +23,12 @@ local GuiService = game:GetService("GuiService")
 local RunService = game:GetService("RunService")
 
 local L = require(script.Parent:WaitForChild("OknaLosowania"))
+local Kit = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("CandyKit")) :: any
 local Icons, new, label = L.Icons, L.new, L.label
 
 local M = {}
 M.Icons = Icons
+M.Candy = Kit.Menu -- części menu w stylu Candy Sky: Pierscien, Rybka, Anuluj (tools/karta_candy_czesci.py)
 local player = Players.LocalPlayer
 local gui: ScreenGui? = nil
 local otwarte: any = nil
@@ -83,6 +87,12 @@ function M.otworz(opts: any): Vector2
 	M.zamknij()
 	local g = warstwa()
 	local ekran = g.AbsoluteSize
+	local candy = opts.styl == "candy" and Kit.Menu ~= nil
+	-- promienie w ułamkach średnicy: pierścień Candy ma szerszy otwór i pas do samej krawędzi
+	local rOtwor = if candy then Kit.Menu.ROtworu else R_OTWOR
+	local rPas = if candy then 0.488 else R_PAS
+	local rSrodek = (rOtwor + rPas) / 2
+	local pierscien = if candy then Kit.Menu.Pierscien else (opts.pierscien or "")
 	local R = math.clamp(ekran.Y * 0.21, 105, 190) * (opts.skala or 1)
 	local pos: Vector2 = opts.pozycja or srodekObiektu(opts.przy)
 	local cx = math.clamp(pos.X, R + 6, math.max(R + 6, ekran.X - R - 6))
@@ -93,9 +103,9 @@ function M.otworz(opts: any): Vector2
 		BackgroundTransparency = 1, BorderSizePixel = 0 }, g)
 	root:SetAttribute("BezDzwieku", true)
 	TS:Create(root, TweenInfo.new(0.15), { BackgroundTransparency = 0.55 }):Play()
-	local ring = new("ImageLabel", { Name = "Pierscien", BackgroundTransparency = 1, Image = opts.pierscien or "", ScaleType = Enum.ScaleType.Fit,
+	local ring = new("ImageLabel", { Name = "Pierscien", BackgroundTransparency = 1, Image = pierscien, ScaleType = Enum.ScaleType.Fit,
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(cx, cy), Size = UDim2.fromOffset(R * 2, R * 2), Rotation = -45, ZIndex = 2 }, root)
-	if (opts.pierscien or "") == "" then -- bez grafiki: ciemne koło
+	if pierscien == "" then -- bez grafiki: ciemne koło
 		ring.BackgroundTransparency, ring.BackgroundColor3 = 0, Color3.fromRGB(28, 26, 40)
 		new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, ring)
 		new("UIStroke", { Color = L.GOLD, Thickness = 4 }, ring)
@@ -105,7 +115,7 @@ function M.otworz(opts: any): Vector2
 	TS:Create(ring, TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Rotation = 0 }):Play()
 	if opts.srodek and opts.srodek ~= "" then
 		new("ImageLabel", { BackgroundTransparency = 1, Image = opts.srodek, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(R_OTWOR * 1.5, R_OTWOR * 1.5), ZIndex = 3 }, ring)
+			Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(rOtwor * (if candy then 1.3 else 1.5), rOtwor * (if candy then 1.3 else 1.5)), ZIndex = 3 }, ring)
 	end
 
 	local pola = opts.pola
@@ -120,7 +130,7 @@ function M.otworz(opts: any): Vector2
 	for i = 1, n do
 		local a, b = sort[i], sort[i % n + 1]
 		local roznica = (b - a) % 360
-		if n == 1 then
+		if n == 1 or candy then -- pierścień Candy ma podziałki w grafice
 			break
 		end
 		local kat = math.rad(a + (roznica == 0 and 360 or roznica) / 2)
@@ -136,9 +146,35 @@ function M.otworz(opts: any): Vector2
 	for i, p in ipairs(pola) do
 		local kat = math.rad(katy[i])
 		local h = new("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromScale(0.5 + math.cos(kat) * R_SRODEK_POLA, 0.5 - math.sin(kat) * R_SRODEK_POLA), Size = UDim2.fromScale(bok, bok), ZIndex = 5 }, ring)
+			Position = UDim2.fromScale(0.5 + math.cos(kat) * rSrodek, 0.5 - math.sin(kat) * rSrodek),
+			Size = if candy then UDim2.fromScale(0.5, 0.2) else UDim2.fromScale(bok, bok), ZIndex = 5 }, ring)
 		local hs = new("UIScale", { Scale = 0 }, h)
 		TS:Create(hs, TweenInfo.new(0.26, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, 0.08 + i * 0.045), { Scale = 1 }):Play()
+		if candy then
+			-- makieta 04: ikona z lewej, napis (i żółty podpis pod nim) z prawej, całość wyśrodkowana w polu
+			local D = R * 2
+			local glow = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.HexGlow or "", ImageColor3 = Color3.fromRGB(255, 255, 255), ImageTransparency = 1,
+				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.1, 2.2), ZIndex = 5 }, h)
+			local rzad = new("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 6 }, h)
+			new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
+				VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, math.round(D * 0.022)), SortOrder = Enum.SortOrder.LayoutOrder }, rzad)
+			local bokIkony = math.round(D * 0.17 * (p.skalaIkony or 1))
+			new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona or "", ScaleType = Enum.ScaleType.Fit, LayoutOrder = 1,
+				Size = UDim2.fromOffset(bokIkony, bokIkony), ZIndex = 6 }, rzad)
+			local wysNapisu, wysPodpisu = math.round(D * 0.082), math.round(D * 0.07)
+			local kolumna = new("Frame", { BackgroundTransparency = 1, AutomaticSize = Enum.AutomaticSize.X, LayoutOrder = 2,
+				Size = UDim2.fromOffset(0, wysNapisu + (if p.podpis then wysPodpisu else 0)), ZIndex = 6 }, rzad)
+			new("UIListLayout", { FillDirection = Enum.FillDirection.Vertical, HorizontalAlignment = Enum.HorizontalAlignment.Left,
+				SortOrder = Enum.SortOrder.LayoutOrder }, kolumna)
+			label(kolumna, p.napis, { TextScaled = false, TextSize = wysNapisu, AutomaticSize = Enum.AutomaticSize.X, LayoutOrder = 1,
+				Size = UDim2.fromOffset(0, wysNapisu), ZIndex = 7 }, math.max(1.5, D * 0.009))
+			if p.podpis then
+				label(kolumna, p.podpis, { TextScaled = false, TextSize = wysPodpisu, AutomaticSize = Enum.AutomaticSize.X, LayoutOrder = 2,
+					Size = UDim2.fromOffset(0, wysPodpisu), TextColor3 = p.kolorPodpisu or Color3.fromRGB(255, 221, 90), ZIndex = 7 }, math.max(1.5, D * 0.008))
+			end
+			ui[i] = { hs = hs, glow = glow }
+			continue
+		end
 		local glow = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.HexGlow or "", ImageColor3 = Color3.fromRGB(255, 226, 120), ImageTransparency = 1,
 			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.7, 1.7), ZIndex = 5 }, h)
 		-- skalaIkony: wysokie ikony (np. różdżka) rysujemy mniejsze, żeby nie wchodziły na napis ani na otwór pierścienia
@@ -157,7 +193,7 @@ function M.otworz(opts: any): Vector2
 	local function poleW(punkt: Vector2): number?
 		local v = punkt - srodek
 		local d = v.Magnitude / (R * 2)
-		if d < R_OTWOR * 0.9 or d > 0.52 then
+		if d < rOtwor * 0.9 or d > 0.52 then
 			return nil
 		end
 		local kat = math.deg(math.atan2(-v.Y, v.X))
@@ -192,7 +228,7 @@ function M.otworz(opts: any): Vector2
 			podswietlone = i
 			if i then
 				TS:Create(ui[i].hs, L.QUICK, { Scale = 1.16 }):Play()
-				TS:Create(ui[i].glow, L.QUICK, { ImageTransparency = 0.45 }):Play()
+				TS:Create(ui[i].glow, L.QUICK, { ImageTransparency = if candy then 0.6 else 0.45 }):Play()
 				L.sound("tick", 0.2, 1.3)
 			end
 		end

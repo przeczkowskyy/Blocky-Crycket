@@ -6,9 +6,9 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 |---|---|---|---|
 | `01_hud.jpg` | HUD: kolorowe guziki, pasek XP na dole, aktywne mikstury obok liczników | D-255 (mikstury); pytanie 188 (HUD) | **w grze od 9.12.2026** (bez plakietek mikstur); pytanie 188 otwarte |
 | `02_ekwipunek.jpg` | Ekwipunek: strzałki i kropki stron, siatka 6 × 3, kafelki statystyk z nazwą i liczbą | D-254, D-255 | przyjęte · w grze od 9.12 |
-| `03_karta_przedmiotu.png` | Karta podpowiedzi: bez wymogu poziomu, zaklęcie pod kreską, liczby do czterech cyfr | D-252, D-255 | przyjęte |
-| `03b_karta_bez_zaklecia.png` | Karta przedmiotu bez zaklęcia (krótsza) | — (założenie agenta) | do potwierdzenia przy budowie |
-| `04_menu_kolowe.jpg` | Menu kołowe przedmiotu: SELL i CANCEL (przy budowie jeszcze mniejsze koło) | D-255 | przyjęte |
+| `03_karta_przedmiotu.png` | Karta podpowiedzi: bez wymogu poziomu, zaklęcie pod kreską, liczby do czterech cyfr | D-252, D-255 | przyjęte · w grze od 9.12 |
+| `03b_karta_bez_zaklecia.png` | Karta przedmiotu bez zaklęcia (krótsza) | — (założenie agenta) | użyte przy budowie 9.12 (karta bez zaklęcia jest krótsza) |
+| `04_menu_kolowe.jpg` | Menu kołowe przedmiotu: SELL i CANCEL (przy budowie jeszcze mniejsze koło) | D-255 | przyjęte · w grze od 9.12 |
 | `05_drzewko_player.jpg` | Drzewko skilli, zakładka Player: białe kafle, kolor gałęzi po zakupie | D-256 | przyjęte |
 | `06_drzewko_pets.jpg` | Drzewko skilli, zakładka Pets w większym przybliżeniu, stan SOON | D-256 | przyjęte |
 | `07_drzewko_animacja_napelniania.gif` | Animacja napełniania: Diamenty lecą z licznika (nagrana na starszych kolorach kafli) | D-256 | przyjęte |

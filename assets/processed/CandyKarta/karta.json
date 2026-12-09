@@ -1,0 +1,34 @@
+{
+ "karta": {
+  "obraz": [
+   512,
+   568
+  ],
+  "slice_gora": 191,
+  "slice_dol": 122,
+  "naglowek": [
+   37,
+   40,
+   438,
+   143
+  ],
+  "fiolet": [
+   44.0,
+   178.8
+  ],
+  "wnetrze_x": [
+   28.5,
+   483.5
+  ],
+  "dol_wnetrza_od_dolu": 63.7,
+  "kolor_naglowka_makiety": [
+   169,
+   96,
+   227
+  ]
+ },
+ "pierscien": {
+  "r_otworu": 0.2149,
+  "r_pasa_wewn": 0.2459
+ }
+}

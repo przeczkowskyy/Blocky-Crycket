@@ -1192,13 +1192,13 @@ task.spawn(function()
 				return
 			end
 			local pola = {
-				{ ikona = Menu.Icons.MenuIkonaSprzedaj, napis = "SELL", podpis = "SOON", kat = 90, onClick = function(gdzie)
+				{ ikona = Menu.Candy.Rybka, napis = "SELL", podpis = "SOON", kat = 90, onClick = function(gdzie)
 					Menu.napis(gdzie, "SELLING ARRIVES WITH THE FORGE", Color3.fromRGB(255, 200, 110))
 				end },
 			}
-			table.insert(pola, { ikona = Menu.Icons.KuzniaX, napis = "CANCEL", kat = 270 })
-			-- skala 0.65 (było 0.8 — Paweł 1.12: „zmniejsz trochę menu kołowe sprzedaży”)
-			Menu.otworz({ przy = s, pierscien = Menu.Icons.MenuPierscienPrzedmiot, srodek = d.icon, skala = 0.55, pola = pola })
+			table.insert(pola, { ikona = Menu.Candy.Anuluj, napis = "CANCEL", kat = 270, skalaIkony = 0.62 })
+			-- makieta 04 (D-255): błękitny pierścień Candy Sky, na ekranie 1080p ok. 21% wysokości (skala 0.6)
+			Menu.otworz({ przy = s, styl = "candy", srodek = d.icon, skala = 0.6, pola = pola })
 		end)
 	end
 end)

@@ -119,7 +119,30 @@ def luau():
     linie += [f'\t\t{rz} = "{kit["kolory_rzadkosci"][rz]}",' for rz in RZADKOSCI]
     linie += ["\t},", "\tIkona = {"]
     linie += [f"\t\t{n} = {rid('PetyOkno' + n)}," for n in ("Klodka", "Plecak", "Ptaszek", "Plus", "Strzalka", "Lapa", "Gwiazda", "Metka")]
-    linie += ["\t},", "}"]
+    linie += ["\t},"]
+    # karta przedmiotu i menu kołowe (makiety 03 i 04): obrazy i wymiary z tools/karta_candy_czesci.py
+    kj = ROOT / "assets/processed/CandyKarta/karta.json"
+    if kj.exists():
+        kd = json.loads(kj.read_text(encoding="utf-8"))
+        k, pr = kd["karta"], kd["pierscien"]
+        linie += ["\t-- karta przedmiotu (makieta 03): rama rozciągana w pionie (Slice), nagłówek i plakietka oceny barwione kolorem;",
+                  "\t-- wymiary w pikselach obrazu ramy (tools/karta_candy_czesci.py)",
+                  "\tKarta = {",
+                  f"\t\tRama = {rid('CandyKartaRama')},", f"\t\tNaglowek = {rid('CandyKartaNaglowek')},",
+                  f"\t\tOcena = {rid('CandyKartaOcena')},",
+                  f"\t\tObraz = {{ {k['obraz'][0]}, {k['obraz'][1]} }},",
+                  f"\t\tSliceGora = {k['slice_gora']},", f"\t\tSliceDol = {k['slice_dol']},",
+                  "\t\tNaglowekRect = { " + ", ".join(str(v) for v in k["naglowek"]) + " },",
+                  f"\t\tFiolet = {{ {k['fiolet'][0]}, {k['fiolet'][1]} }},",
+                  f"\t\tDolWnetrza = {k['dol_wnetrza_od_dolu']},",
+                  "\t},",
+                  "\t-- menu kołowe przedmiotu (makieta 04): pierścień z dwiema podziałkami, rybka, znak anulowania;",
+                  "\t-- ROtworu = promień otworu z obwódką w ułamku średnicy obrazu",
+                  "\tMenu = {",
+                  f"\t\tPierscien = {rid('CandyMenuPierscien')},", f"\t\tRybka = {rid('CandyMenuRybka')},",
+                  f"\t\tAnuluj = {rid('CandyMenuAnuluj')},", f"\t\tROtworu = {pr['r_pasa_wewn']},",
+                  "\t},"]
+    linie += ["}"]
     (ROOT / "src/shared/CandyKit.luau").write_text("\n".join(linie) + "\n", encoding="utf-8")
     print("ok src/shared/CandyKit.luau")
 

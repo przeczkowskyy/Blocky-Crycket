@@ -28,4 +28,25 @@ return {
 		Gwiazda = "rbxassetid://117512348114029",
 		Metka = "rbxassetid://72238831655363",
 	},
+	-- karta przedmiotu (makieta 03): rama rozciągana w pionie (Slice), nagłówek i plakietka oceny barwione kolorem;
+	-- wymiary w pikselach obrazu ramy (tools/karta_candy_czesci.py)
+	Karta = {
+		Rama = "rbxassetid://140490342502125",
+		Naglowek = "rbxassetid://76324825114410",
+		Ocena = "rbxassetid://112751394779545",
+		Obraz = { 512, 568 },
+		SliceGora = 191,
+		SliceDol = 122,
+		NaglowekRect = { 37, 40, 438, 143 },
+		Fiolet = { 44.0, 178.8 },
+		DolWnetrza = 63.7,
+	},
+	-- menu kołowe przedmiotu (makieta 04): pierścień z dwiema podziałkami, rybka, znak anulowania;
+	-- ROtworu = promień otworu z obwódką w ułamku średnicy obrazu
+	Menu = {
+		Pierscien = "rbxassetid://101232934120133",
+		Rybka = "rbxassetid://140692028894580",
+		Anuluj = "rbxassetid://136135573858171",
+		ROtworu = 0.2459,
+	},
 }
