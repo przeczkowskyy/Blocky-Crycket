@@ -1,0 +1,42 @@
+# ---------- dymek węzła (część karty podpowiedzi z arkusza karty, bez nowej generacji) ----------
+kark = Image.open(os.path.join(TU, 'karta_candy', 'czesci.png')).convert('RGB')
+ka = np.asarray(kark).astype(np.int16)
+kb, _ = ndimage.label(ka.min(axis=2) > 232)
+kt = ndimage.binary_dilation(np.isin(kb, list(set(int(kb[y, x]) for y, x in ((0, 0), (0, -1), (-1, 0), (-1, -1)) if kb[y, x]))), iterations=2)
+kc, _ = ndimage.label(~kt)
+sl = min((s for s in ndimage.find_objects(kc) if (s[0].stop - s[0].start) * (s[1].stop - s[1].start) > 20000), key=lambda s: s[1].start)
+ki = int(kc[(sl[0].start + sl[0].stop) // 2, sl[1].start + 6]) or int(np.bincount(kc[sl].ravel())[1:].argmax() + 1)
+karta0 = Image.fromarray(np.dstack([np.asarray(kark)[sl], (kc[sl] == ki).astype(np.uint8) * 255]), 'RGBA')
+w0, h0 = karta0.size
+gora, dol = karta0.crop((0, 0, w0, int(h0 * 0.42))), karta0.crop((0, int(h0 * 0.806), w0, h0))
+dym = Image.new('RGBA', (w0, gora.height + dol.height), (0, 0, 0, 0))
+dym.paste(gora, (0, 0))
+dym.paste(dol, (0, gora.height))
+dd = ImageDraw.Draw(dym)
+dd.rectangle((w0 * 0.085, h0 * 0.215, w0 * 0.915, gora.height + h0 * 0.012), fill=(255, 255, 255))
+# nagłówek: zielony z arkusza -> żółty jak banery
+hsv = np.asarray(dym.convert('RGB').convert('HSV')).astype(np.int16)
+m = (hsv[..., 0] > 45) & (hsv[..., 0] < 82) & (hsv[..., 1] > 40)
+hsv[..., 0][m] = 32
+hsv[..., 1][m] = np.clip(hsv[..., 1][m] * 1.25, 0, 255)
+hsv[..., 2][m] = np.clip(hsv[..., 2][m] * 1.06, 0, 255)
+alfa = dym.getchannel('A')
+dym = Image.fromarray(hsv.astype(np.uint8), 'HSV').convert('RGBA')
+dym.putalpha(alfa)
+dd = ImageDraw.Draw(dym)
+tyt(dd, 'POWER SLASH', w0 * 0.13, h0 * 0.105, w0 * 0.098, kotw='lm', maks=w0 * 0.52)
+tyt(dd, '0/5', w0 * 0.875, h0 * 0.105, w0 * 0.080, kotw='rm', barwa=(255, 246, 170))
+tresc(dd, 'ACTIVE SKILL', w0 * 0.5, h0 * 0.158, w0 * 0.048, kotw='mm', barwa=(120, 84, 10))
+tresc(dd, 'Damage: 206% of a hit', w0 * 0.5, h0 * 0.268, w0 * 0.060, kotw='mm')
+tresc(dd, '+10% per level', w0 * 0.5, h0 * 0.345, w0 * 0.060, kotw='mm', barwa=(36, 140, 84))
+py = gora.height + h0 * (0.895 - 0.806)
+g = gem(int(w0 * 0.085))
+dym.alpha_composite(g, (int(w0 * 0.16), int(py - g.height / 2)))
+tresc(dd, '20', w0 * 0.16 + g.width + w0 * 0.02, py, w0 * 0.066, barwa=(30, 110, 170), war='Bold')
+tresc(dd, 'HOLD TO UPGRADE', w0 * 0.86, py, w0 * 0.050, kotw='rm', barwa=(60, 96, 140))
+DS = 300
+dym_m = dym.resize((DS, round(DS * dym.height / dym.width)), Image.LANCZOS)
+cx, cy = srodek(*WYBRANY)
+if not BEZ:
+    okno.alpha_composite(dym_m, (int(cx + R * 0.86), int(cy - dym_m.height * 0.62)))
+

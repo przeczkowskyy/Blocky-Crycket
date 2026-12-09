@@ -1698,3 +1698,11 @@ Gra: bc
 - **Warunki Pawła do przebudowy (9.12):** (1) wóz handlarza według starego pomysłu (D-202) i tak, jak stoi dziś na placu handlarza (`swiat/woz_handlarza/`, `Workspace/WozHandlarza`: ślepia sprzedawcy w okienku, dymek „Pssst...”, towary na ladzie, miecze w beczce, tarcze o skrzynię, E otwiera sklep za Robuxy) — wóz w makiecie to tylko zapchajdziura; (2) budynki z wnętrzami; (3) NPC na miejscach. Źródło: Paweł na czacie 9.12: „ważne do decyzji dla Karola dopisz, że wóz handlarza ma być postawiony według starego opisu/pomysłu, jak już stał w tym miasteczku, wiadomo, żeby budynki miały interiory oraz żeby były tam NPC”.
 - **Zastrzeżenie agenta (D-114):** prawie 9 tys. części bez wnętrz przy ok. 7,2–7,4 tys. w dzisiejszym miasteczku z wnętrzami — przed przebudową jeden budynek w prawdziwym miasteczku, pomiar na telefonie i budżet części.
 
+### D-263 Wyklucie jajka w Candy Sky: animacja z makiety 41b
+💡 propozycja · gra / UI · 2026-12-09 · źródło: Paweł na czacie z agentem 9.12 („Ta animacja wygląda clean, możesz zapisać to, zostawić jakby jej kod i zapisać w decyzjach. I przed dyskutowaniem z Karolem, co sądzimy o takiej animacji też”, zaraz potem: „nad tymi jajkami i tak dalej […] wszystko się jeszcze zastanowimy co jak”) — ocena i prośba o zapis, nie zatwierdzenie · zapisał: Claude Code
+Gra: bc
+- **Co:** robocza animacja wyklucia z `assets/makiety/candy-sky/41b_jajko_animacja.mp4` (klatka `41_jajko.jpg`): jajko spada i się trzęsie, świecące pęknięcia, błysk, skorupa odlatuje, promienie w barwie rzadkości, pet wyskakuje z napisem rzadkości („LEGENDARY!”), karta peta z NEW! (nazwa, rzadkość, szansa, umiejętność, zarobek w zagrodzie). Kod: `assets/makiety/candy-sky/kod/okna3_candy_makieta.py` (`zbuduj.py` odtwarza film).
+- **Zdanie Pawła (9.12):** animacja „wygląda clean”.
+- **Zdanie agenta:** zostawić dzisiejszą scenę 3D (model jajka, 5 kliknięć, BOOM!, słup światła, model peta z popisem) i dołożyć z makiety tylko napis rzadkości z promieniami oraz kartę peta zamiast małego napisu na dole — scena 3D już działa i robi więcej wrażenia niż obrazek 2D. HATCH AGAIN to propozycja (gra nie ma ponownego wyklucia jednym kliknięciem).
+- **Dalej:** scena jajka i pety to pakiet Karola — omówić z nim (pytanie 201); budowa dopiero na hasło Pawła.
+
