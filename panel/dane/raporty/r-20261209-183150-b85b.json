@@ -1,0 +1,20 @@
+{
+ "id": "r-20261209-183150-b85b",
+ "tytul": "Miasteczko: karczma w stylu jasnej sali (próbka, 414 części, bez tekstur)",
+ "opis_md": "Próbka ze zlecenia Pawła ([[Jasny świat — przebudowa miasteczka (zlecenie dla agenta Karola)]], krok 1): **karczma z wnętrzem i rekwizyty placu w prawdziwym miasteczku** w stylu jasnej sali. Karol 9.12: „czy to nie jest jedynie problem podmiany tekstur?” — tak, tu wystarczyła podmiana.\n\n- **Co się zmieniło:** 414 części dostało gładkie kolory z palety sali — miodowe belki muru pruskiego `DB9336`, kremowy tynk `F2D9AE`, czerwony dach `DC4A44`, niebieski kamień cokołu `A5C5E1`, jasna posadzka `F2C470`, brązowy tusz `6B4220` zamiast czarnego. Bez tekstur (236 części straciło materiał własny), faktury Roblox → SmoothPlastic.\n- **Bez zmian:** układ, wnętrze, barman i mistrz gier, punkty „E”, liczba części (7198 — telefon nie dostaje nic więcej).\n- **Jak:** przełącznik `swiat/miasteczko_bazar/styl_jasny.json` (lista grup + mapa kolorów), nakłada go `generuj.py`; do Studio łatką `lataka_studio.py` (cofnięcie: `--cofnij`). Kolejny budynek = dopisanie grupy.\n- **Czego jeszcze nie ma ze stylu Pawła:** kontur z podkładek 0,12–0,18 st i kreski detalu (słoje, gont, spoiny) — to następny krok, jeśli wygląd się podoba; bruk placu został.\n\nObrazki to podgląd z klocków (bez faktur i światła Roblox), więc „teraz” wygląda bladziej niż w grze. W Studio: `Workspace/MiasteczkoBazar/Karczma`.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-09T18:31:50+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/MiasteczkoBazar/Karczma",
+   "etykieta": "Karczma (styl jasny)"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

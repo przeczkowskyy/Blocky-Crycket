@@ -34,6 +34,7 @@ from swiat.krzywe_miasteczko.paleta import PALETA, cien  # noqa: E402
 from swiat.miasteczko_bazar import wspolne  # noqa: E402
 from swiat.miasteczko_bazar import tekstury  # noqa: E402
 from swiat.miasteczko_bazar import styl  # noqa: E402
+from swiat.miasteczko_bazar import styl_jasny  # noqa: E402
 from swiat.miasteczko_bazar import dalekie_miasto  # noqa: E402
 from swiat.miasteczko_bazar import kepki_trawy  # noqa: E402
 
@@ -618,9 +619,12 @@ def main():
     a = ap.parse_args()
     U = wczytaj_uklad()
     s, raport = generuj(U)
+    # styl jasnej sali (D-262, pytanie 200; próbka Karol 9.12): wybrane grupy → gładkie kolory palety sali, bez tekstur
+    bez_tekstur = styl_jasny.zastosuj(s.czesci, s.grupy, s.materialy)
     # tekstury (D-147): materiały własne z tekstury.json → blok „tekstury” w czesci.json; nakłada je tools/studio_buduj.py
     R = tekstury.wczytaj()
     przyp = tekstury.przypisz(s.czesci, s.grupy, s.materialy, R)
+    przyp = [None if i in bez_tekstur else w for i, w in enumerate(przyp)]
     blok, brak = tekstury.blok_tekstur(R, przyp)
     tekstury.rozjasnij(s.czesci, [w if w not in brak else None for w in przyp], R)   # tekstury Lp (28.11.2026)
     d = s.json()

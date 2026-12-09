@@ -1,0 +1,63 @@
+{
+ "_opis": "Styl jasnej sali (D-262, pytanie 200) na wybranych grupach miasteczka: gładkie kolory z palety sali (swiat/wybor_klasy_jasna), brązowy tusz, bez materiałów własnych z teksturą. Karol 9.12: „Leć z próbnym kawałkiem… czy to nie jest jedynie problem podmiany tekstur?” — próbka na karczmie i rekwizytach placu. Pusta lista grup = styl wyłączony (miasteczko jak dotąd). Czyta swiat/miasteczko_bazar/styl_jasny.py, nakłada generuj.py.",
+ "grupy": [
+  "Karczma",
+  "Rekwizyty/Plac"
+ ],
+ "_opis_grupy": "Człon ścieżki grupy pod Workspace/MiasteczkoBazar (grupa i jej podgrupy). Postacie (NPC) zostają bez zmian — bez_zmian.",
+ "bez_zmian": [
+  "Barman",
+  "MistrzGier",
+  "Trener",
+  "Mag",
+  "Zbrojmistrz",
+  "Opiekunka",
+  "Pety",
+  "_Interakcja"
+ ],
+ "_opis_kolory": "stary kolor części (RRGGBB) → nowy; kolor spoza mapy zostaje, ale część i tak traci teksturę. Paleta: tusz 6B4220, drewno DB9336, drewno_ciemne B26B22, drewno2 E8AB4C, drewno_jasne F2C470, tynk F2D9AE, tynk2 EBD0A4, czerwien DC4A44, kamien3 A5C5E1, kamien2 7BA4CB, turkus 2FA896, deski C27F2C.",
+ "kolory": {
+  "2E2022": "6B4220",
+  "1D1916": "6B4220",
+  "3E2A22": "6B4220",
+  "CFCAC8": "DB9336",
+  "FFE6A8": "F2D9AE",
+  "FFF1CF": "EBD0A4",
+  "EDABA1": "DC4A44",
+  "81291B": "B26B22",
+  "5C3A22": "B26B22",
+  "A8744A": "E8AB4C",
+  "DCCEC0": "F2C470",
+  "6B4630": "C27F2C",
+  "B4AEBE": "A5C5E1",
+  "8E889C": "7BA4CB",
+  "56806A": "2FA896",
+  "8B5A2E": "C27F2C",
+  "D49A5A": "E8AB4C",
+  "A97B48": "DB9336",
+  "C08A55": "E8AB4C",
+  "D8452E": "DC4A44",
+  "E5392B": "DC4A44",
+  "973020": "B26B22",
+  "B84A18": "B26B22",
+  "933B13": "B26B22",
+  "4F8F4A": "8FD65C",
+  "3F8F35": "8FD65C",
+  "4A5368": "5677B8"
+ },
+ "_opis_nazwy": "początek nazwy części → kolor; ma pierwszeństwo przed mapą kolorów (miodowe belki muru pruskiego jak w sali, jasna posadzka, kamienny komin).",
+ "nazwy": {
+  "Szachulec": "DB9336",
+  "Posadzka": "F2C470",
+  "Komin": "C2BCB4"
+ },
+ "_opis_materialy": "Materiały z fakturą Roblox (drewno, cegła, bruk, łupek, tkanina) → SmoothPlastic; Neon i szkło zostają.",
+ "materialy_gladkie": [
+  "Wood",
+  "WoodPlanks",
+  "Brick",
+  "Cobblestone",
+  "Slate",
+  "Fabric"
+ ]
+}
