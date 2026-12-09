@@ -349,9 +349,9 @@ local function lampa(pos, kolor, jas, zasieg)
 	l.Parent = p
 	return l
 end
-local swiatloPieca = lampa(SRODEK * Vector3.new(8.6, 2.6, -2.6), Color3.fromHex("FF9A3C"), 1.6, 18)
+local swiatloPieca = lampa(SRODEK * Vector3.new(8.6, 2.6, -2.6), Color3.fromHex("FF9A3C"), 0.8, 18)
 for _, p in { Vector3.new(-5, 9, 3), Vector3.new(4, 9, 4), Vector3.new(0.5, 6, 7), Vector3.new(-9, 6, -2) } do
-	lampa(SRODEK * p, Color3.fromHex("FFC98A"), 1.6, 22) -- ciepłe światło kuźni (Lighting gry bez zmian)
+	lampa(SRODEK * p, Color3.fromHex("FFC98A"), 0.35, 22) -- ciepłe światło kuźni (Lighting gry bez zmian)
 end
 local swiatloKowadla = lampa(SZTABA_GORA + Vector3.new(0, 1.2, 0.6), ZAR[3], 0, 14)
 
@@ -371,7 +371,7 @@ local function rysuj(t)
 		local p = SRODEK * Vector3.new(8.6 + (hasz(i + 9) - 0.5) * 3 + math.sin(t * 3 + i) * 0.3, 2.6 + f * 6, -1.1)
 		kula(p, 0.16 * (1 - f) + 0.05, ISKRY[(i % 3) + 1], 0.1 + 0.6 * f, poswiaty)
 	end
-	swiatloPieca.Brightness = 1.5 + math.sin(t * 13) * 0.2 + math.sin(t * 29) * 0.12
+	swiatloPieca.Brightness = 0.8 + math.sin(t * 13) * 0.15 + math.sin(t * 29) * 0.12
 
 	-- sztaba na kowadle: żarzy się z każdym uderzeniem i lekko spłaszcza
 	if not final or tw < 0.12 then

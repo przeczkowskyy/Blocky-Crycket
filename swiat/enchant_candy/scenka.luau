@@ -268,7 +268,7 @@ pl.Shadows = false
 pl.Parent = swiatlo
 
 -- ciepłe światło sklepu (tylko w folderze scenki; Lighting gry bez zmian)
-for _, d in { { Vector3.new(-6, 9, 2), 1.3 }, { Vector3.new(6, 9, 2), 1.3 }, { Vector3.new(0, 7, 6), 0.9 } } do
+for _, d in { { Vector3.new(-6, 9, 2), 0.35 }, { Vector3.new(6, 9, 2), 0.35 }, { Vector3.new(0, 7, 6), 0.25 } } do
 	local lampa = blok(SRODEK * CFrame.new(d[1]), Vector3.new(0.1, 0.1, 0.1), BIEL, 1, folder)
 	lampa.Name = "LampaSklepu"
 	local l = Instance.new("PointLight")

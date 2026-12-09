@@ -1,0 +1,35 @@
+{
+ "id": "r-20261210-001602-850b",
+ "tytul": "Karol: scenki maga i kowala w stylu Candy Sky — filmy do decyzji",
+ "opis_md": "**Decyzja dla Karola** (Paweł 10.12: „daj mi krótkie filmiki z obu animacji i pushnij jako decyzję do podjęcia z Karolem”).\n\nDwa podglądy w stylu Candy Sky — **nie są w grze**, stoją w Studio z dala od mapy:\n- **Mag przy zaklinaniu** (`Workspace/EnchantCandyPodglad`): zapowiedź, różowy promień w broń nad kręgiem run, napięcie z trzema kulami i słupem światła, złoty rozbłysk i kciuk maga. W filmie zaklinana jest prawdziwa broń z gry (Ostrze Słonecznego Kamienia).\n- **Kowal przy kuciu** (`Workspace/KucieCandyPodglad`): Twój kowal z jednym młotem, chmurka z „?” na sztabie, 7 uderzeń coraz szybciej z iskrami i „CLANG!”, napięcie w kolorach rzadkości, „KA-BLANG!” i broń nad kowadłem.\n\nPrzebieg obu jest ten sam co dziś (D-238, D-239), zmienia się wygląd. Filmy są nagrane klatka po klatce w Edit, bez wstrząsu kamery (w `pokaz.py graj` wstrząs jest).\n\n**Do wyboru (pytanie 204, propozycja D-265):** (a) zamienić obie dzisiejsze scenki na ten styl, (b) to samo plus wystrój lady maga i kuźni jak w podglądach (Twoje sceny), (c) zostają dzisiejsze.\n\n**Zdanie agenta (D-114):** za (a) — ten sam przebieg, a jaśniejszy wygląd lepiej pasuje do okien Candy Sky i jest czytelniejszy na telefonie; wynik powinien mieć barwę rzadkości zamiast zawsze złota. (b) dopiero po przebudowie miasteczka (pytanie 200), żeby nie robić wystroju dwa razy.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-10T00:16:02+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/EnchantCandyPodglad",
+   "etykieta": "Podgląd maga"
+  },
+  {
+   "typ": "studio",
+   "cel": "Workspace/KucieCandyPodglad",
+   "etykieta": "Podgląd kowala"
+  },
+  {
+   "typ": "notatka",
+   "cel": "Pytania otwarte",
+   "etykieta": "Pytania otwarte"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "pytanie": "Karol: zamieniamy dzisiejsze scenki maga i kowala na wersje w stylu Candy Sky? (a) tak, (b) tak plus wystrój, (c) zostają dzisiejsze",
+ "gra": "bc"
+}

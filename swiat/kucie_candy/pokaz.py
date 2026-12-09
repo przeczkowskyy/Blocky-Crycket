@@ -5,6 +5,7 @@
     python -B swiat/kucie_candy/pokaz.py kadry [--wyj <folder>] [--czasy 0.6,1.6,3.0,4.6]
         # dla każdego czasu: scenka.luau ustawia kadr, zrzut ekranu z kamery podglądu → JPG, na koniec plansza 2×2
     python -B swiat/kucie_candy/pokaz.py graj [--bron dzungla_ostrze_slonca]    # kamera na scenkę i odegranie całej scenki (ok. 5,8 s)
+    python -B swiat/kucie_candy/pokaz.py film [--wyj <folder>] [--fps 12]    # klatki z Edit → film.mp4
     python -B swiat/kucie_candy/pokaz.py sprzataj
 
 Wymaga zbudowanej scenografii: python tools/studio_buduj.py swiat/kucie_candy/czesci.json
@@ -42,7 +43,8 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("tryb", choices=["kadry", "graj", "sprzataj"])
+    ap.add_argument("tryb", choices=["kadry", "graj", "sprzataj", "film"])
+    ap.add_argument("--fps", type=int, default=12)
     ap.add_argument("--wyj", default=os.path.join(TU, "podglad"))
     ap.add_argument("--czasy", default="0.45,1.13,3.05,4.4")
     ap.add_argument("--bron", default="", help="id broni z gry, np. dzungla_ostrze_slonca (puste = Ostrze Słonecznego Kamienia)")
@@ -72,6 +74,35 @@ def main():
             return
         os.makedirs(a.wyj, exist_ok=True)
         from PIL import Image, ImageDraw, ImageFont
+        if a.tryb == "film":  # klatka po klatce w Edit (scenka liczona z czasu), potem MP4 przez ffmpeg
+            import shutil
+            import subprocess
+            kl = os.path.join(a.wyj, "klatki")
+            shutil.rmtree(kl, ignore_errors=True)
+            os.makedirs(kl)
+            n = int(round(5.8 * a.fps)) + a.fps // 2
+            for i in range(n):
+                luau(kod("kadr", min(i / float(a.fps), 5.8)))
+                r = s.call("screen_capture", {"studio_id": sid, "capture_id": "film_%d" % i,
+                                              "camera_position": swiat(KAMERA), "look_at_position": swiat(CEL)}, timeout=120)
+                if r["is_error"] or not r["images"]:
+                    sys.exit("BŁĄD zrzutu: " + (r["text"] or "brak obrazu")[:300])
+                with open(os.path.join(kl, "k%04d.png" % i), "wb") as f:
+                    f.write(r["images"][0])
+                # zrzut Studio nie zawsze jest zwykłym PNG, którego ffmpeg czyta — przepis przez PIL na JPG
+                Image.open(os.path.join(kl, "k%04d.png" % i)).convert("RGB").save(os.path.join(kl, "k%04d.jpg" % i), quality=92)
+                if i == 0:  # okno Studio zasłonięte → czarna klatka; nie ma sensu nagrywać dalej
+                    from PIL import ImageStat
+                    if ImageStat.Stat(Image.open(os.path.join(kl, "k0000.png")).convert("L")).mean[0] < 40:
+                        sys.exit("Czarna klatka: okno Studio musi być na wierzchu i niezasłonięte.")
+                if i % 10 == 0:
+                    print("  klatka %d/%d" % (i + 1, n), flush=True)
+            ff = shutil.which("ffmpeg") or "ffmpeg"
+            out = os.path.join(a.wyj, "film.mp4")
+            subprocess.run([ff, "-y", "-loglevel", "error", "-framerate", str(a.fps), "-i", os.path.join(kl, "k%04d.jpg"),
+                            "-vf", "scale=1280:-2", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "26", "-r", "30", out], check=True)
+            print("film:", out)
+            return
         pliki = []
         for i, t in enumerate(float(x) for x in a.czasy.split(",")):
             print(luau(kod("kadr", t)))

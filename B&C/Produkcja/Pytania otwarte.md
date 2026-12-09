@@ -2181,5 +2181,5 @@ Szczegóły: dotyczy też okna petów, które stoi na częściach wspólnych (`a
 - (a) zamienić obie dzisiejsze scenki (D-238, D-239) na styl Candy Sky: kolory, efekty, wynik w barwie rzadkości. (b) (a) plus wystrój lady maga i kuźni jak w podglądach (sceny Karola). (c) zostają dzisiejsze.
 Gra: bc
 
-Szczegóły: przebieg obu scenek się nie zmienia, zmienia się wygląd. Plansze `assets/makiety/enchant-candy/01_plansza_4_kadry.jpg` i `assets/makiety/kucie-candy/01_plansza_4_kadry.jpg`, raporty `r-20261209-235320-de08` i `r-20261210-000901-b417`. Obejrzenie na żywo w Edit: `python -B swiat/enchant_candy/pokaz.py graj` i `python -B swiat/kucie_candy/pokaz.py graj`.
+Szczegóły: filmy obu scenek w raporcie `r-20261210-001602-850b` (`assets/makiety/enchant-candy/06_film.mp4`, `assets/makiety/kucie-candy/06_film.mp4`). Przebieg obu scenek się nie zmienia, zmienia się wygląd. Plansze `assets/makiety/enchant-candy/01_plansza_4_kadry.jpg` i `assets/makiety/kucie-candy/01_plansza_4_kadry.jpg`, raporty `r-20261209-235320-de08` i `r-20261210-000901-b417`. Obejrzenie na żywo w Edit: `python -B swiat/enchant_candy/pokaz.py graj` i `python -B swiat/kucie_candy/pokaz.py graj`.
 **Odpowiedź:**
