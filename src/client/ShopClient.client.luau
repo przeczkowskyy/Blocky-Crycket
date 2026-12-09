@@ -48,7 +48,7 @@ local QUICK = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Ou
 local ZASIEG_KLIKU = 22 -- studów: sprzedawcę klika się z bliska (jak E)
 local ZASIEG_OKNA = 26 -- studów od miejsca otwarcia: dalej okno się zamyka (u Karola 20 od stoiska)
 local SLOTY_PLECAKA = 15
-local ZAKLADKI = { "Items", "Others" } -- Paweł 26.11: jak w oknie ekwipunku (pierwsza strona plecaka)
+local ZAKLADKI = { "Weapons", "Others" } -- Paweł 26.11: jak w oknie ekwipunku (pierwsza strona plecaka)
 local KOLOR_ZAKLADKI = Color3.fromRGB(255, 255, 255)
 local KOLOR_ZAKLADKI_NIE = Color3.fromRGB(150, 150, 150)
 local NAZWY_STOPNI = { start = "STARTER", las = "FOREST", bagno = "SWAMP", dzungla = "JUNGLE" }
@@ -109,7 +109,7 @@ end
 local otwarte: string? = nil
 local zamykanie = false
 local miejsceOtwarcia: Vector3? = nil
-local zakladka = "Items"
+local zakladka = "Weapons"
 local stronaPlecaka = 0 -- Paweł 26.11: strony plecaka po lewej (po SLOTY_PLECAKA slotów)
 local oferta: { any } = {}
 local lada: { string } = {} -- id przedmiotów wylosowanych na ladę (do następnego odświeżenia)

@@ -220,7 +220,7 @@ Nie ma go w kanonie (propozycja Pawła z 16.11.2026). Po ekranie ładowania grac
 Przycisk Teleport w HUD otwiera okno z mapą miasteczka 2D (16:9) w drewniano-złotej ramce z X w prawym górnym rogu. Nad budynkami są piny lokacji (`ImageButton` pozycjonowane w Scale względem mapy), a kliknięcie pinu teleportuje gracza przez RemoteEvent. Napisy i stany pinów (hover, blokada) są natywne. Prompty Higgsfield na mapę i piny są w notatce.
 
 ### 5.6 Okno ekwipunku 💡
-Przycisk Equipment w HUD otwiera okno CHARACTER + BACKPACK. Tło to grafika Game Directora oczyszczona z tekstu i pocięta na 4 kafelki; zakładki, „+” i X to osobne grafiki, a napisy, sloty i plecak są natywne. Źródło układu: `assets/processed/EquipmentPanel/layout.json`, GUI generuje `tools/eq_build_gui.py`, logika: `EquipmentPanelClient`. Figma: strona „Equipment Panel” (node 23:74).
+Przycisk Equipment w HUD otwiera okno ekwipunku. Od 9.12.2026 okno jest w stylu Candy Sky według makiety `assets/makiety/candy-sky/02_ekwipunek.jpg`: tło (rama, baner, karty, panel statystyk) to obraz w 4 kaflach wygenerowany według makiety, a na nim żywe sloty z sylwetkami, portret, poziom, sześć statystyk, plecak 6 × 3 ze stronami i cztery kolorowe zakładki boczne. Części wycina `tools/eq_candy_okno.py` (wymiary w `assets/processed/CandyEq/eq_okno.json`), GUI generuje `tools/eq_candy_build_gui.py`, logika: `EquipmentPanelClient` i `EkwipunekStan`. Karta przedmiotu i menu kołowe czekają na przebudowę według makiet 03 i 04.
 
 ## 6. Architektura techniczna
 

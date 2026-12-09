@@ -116,5 +116,12 @@ Negative Prompt: realistic 3D, photorealism, plastic texture, blurry, external d
 ### Decyzje 8.12.2026 (D-254, D-255) — budowa dopiero na hasło Pawła
 Paweł wybrał z planszy dylematów (raport `r-20261208-205251-3f5e`): kroje Luckiest Guy + Fredoka; strony plecaka strzałkami i kropkami; siatka 6 × 3; bez zakładek nad statystykami, lista umiejętności w oknie z przycisku SKILLS w HUD; kafelki statystyk z nazwą i mniejszą liczbą; aktywne mikstury obok liczników Rybek i Diamentów (na razie); bez wymaganego poziomu; dłuższa karta z blokiem zaklęcia, opis w dwóch liniach; menu kołowe SELL i CANCEL, mniejsze; skróty do czterech cyfr (na razie). Otwarte w pytaniu 189: mikstura po kupieniu, karta przedmiotu bez zaklęcia, ulepszanie zaklęć tylko u maga; w 190: próg skrótu i ceny; w 191: ikony przedmiotów.
 
+### W grze od 9.12.2026 — okno według makiety 02 (raport `r-20261209-193404-2026`)
+- **Metoda (polecenie Pawła 9.12):** komponenty wygenerowane w Higgsfield z makietą `02_ekwipunek.jpg` jako wzorem i złożone w całość (propozycja D-264). Tło okna to jeden obraz w czterech kaflach (`EqOkno1..4`): rama, baner, obie karty, panel statystyk z kaflami, pigułka nagłówka. Żywe są: napisy EQUIPMENT i BACKPACK, 10 slotów z sylwetkami, portret rasy, pasek i plakietka poziomu, ikony, nazwy i liczby statystyk, siatka 6 × 3, strzałki, kropki, X i zakładki.
+- **Zakładki boczne:** cztery obrazy w stałych kolorach — broń żółta, pancerz niebieska, biżuteria różowa, reszta szara. Aktywna leży na ramie okna i dochodzi do karty plecaka, pozostałe chowają się pod ramę (założenie agenta: kolor nie zmienia się po wybraniu).
+- **Pliki:** `tools/eq_candy_okno.py` (wycinanie części, `assets/processed/CandyEq/eq_okno.json`), `tools/eq_candy_czesci.py` (sylwetki), `tools/eq_candy_build_gui.py` (model; `podglad` rysuje obraz kontrolny), `src/gui/EquipmentPanel.model.json`, `src/client/EquipmentPanelClient.client.luau`, `src/client/EkwipunekStan.luau`.
+- **Różnice względem makiety:** ikony statystyk ze wspólnego zestawu (D-256); ramki rzadkości cienkie (D-257).
+- **Nie zrobione:** karta przedmiotu (makieta 03) i menu kołowe (04) mają stary wygląd; lista umiejętności czeka na okno SKILLS (D-255); przycisk porównania (lupa) zniknął z okna — porównanie zostaje na karcie przedmiotu, do potwierdzenia przy karcie; blok „za niski poziom” do potwierdzenia.
+
 ## Powiązane
 - [[HUD]] · [[System RPG]] · [[Pipeline assetów]] · [[Pipeline Figma → Roblox]] · [[00 Start]]

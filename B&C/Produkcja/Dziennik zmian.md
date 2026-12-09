@@ -6,6 +6,17 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-09 wieczór · Claude Code u Pawła (okno ekwipunku Candy Sky w grze)
+- **Polecenia Pawła (czat):** „ekwipunek dalej odbiega od tego, co mieliśmy zrobić […] żeby jak najbardziej tą makietę oddało”, potem: „weź tą makietę […] i wygeneruj sobie jej komponenty [w Higgsfield] i to po prostu posklejaj potem w całość”; na pytanie o wgranie 11 wygenerowanych grafik do Roblox i wdrożenie okna: „Tak”.
+- **Co zrobione:** okno ekwipunku w grze według makiety `02_ekwipunek.jpg` (raport `r-20261209-193404-2026`). Dwie generacje w Higgsfield (Nano Banana 2.1, makieta 02 jako wzór): puste tło okna 4K i arkusz komponentów. Z nich `tools/eq_candy_okno.py` wycina `EqOkno1..4` (rama, baner, karty, panel statystyk z kaflami, pigułka nagłówka), `EqZakladka<Weapons|Armor|Jewelry|Others>` (żółta, niebieska, różowa, szara), `EqStrzalkaL/P`, `EqPoziom` i zapisuje wymiary w `assets/processed/CandyEq/eq_okno.json`. Builder `tools/eq_candy_build_gui.py` kładzie żywe elementy w miejscach zmierzonych na makiecie (panel 1620 × 872 px projektu + UIScale).
+- **Klient:** `EquipmentPanelClient` — zakładki jako obrazy (aktywna ma ZIndex 2 i leży na ramie, pozostałe 0 i chowają się pod ramę), kropki stron, bez zakładki SKILLS (makieta ma cztery; lista umiejętności czeka na okno z przycisku SKILLS, D-255), liczby przez `Liczby.skrot`; `EkwipunekStan` — cztery kategorie plecaka (broń, pancerz, biżuteria, reszta), 18 slotów na stronę, 3 strony, cienkie ramki rzadkości.
+- **Po drodze odrzucone przez Pawła:** pierwsza wersja z części wspólnych okien (zakładki rysowane kodem) i próba wycinania tła wprost z JPG makiety.
+- **Sylwetki slotów:** 10 obrazów `EqSylwetka<Slot>` wyciętych z makiety i wgranych wcześniej tego wieczoru (zgoda stała Pawła na części z przyjętych makiet).
+- **Zadanie od Karola zamknięte:** `tools/candy_ui.py` zapisuje rozmiar panelu liczbami całkowitymi, `src/gui/OknoPetow.model.json` przebudowany — Rojo 7.6.1 go wczytuje.
+- **Test w Play (Studio, profil Pawła, bez zmian zapisu):** okno otwiera się z HUD, zakładki, strony i karta przedmiotu działają, brak błędów w Output.
+- **Zostaje:** karta przedmiotu (makieta 03) i menu kołowe (04) w starym wyglądzie; lista umiejętności; ikony statystyk ze wspólnego zestawu (D-256), nie z makiety.
+- **Notatki:** [[Okno ekwipunku]], [[Zadania]], [[Rejestr decyzji]] (D-264), [[Pytania otwarte]] (203).
+
 ## 2026-12-09 wieczór · Claude Code u Karola (publikacja gry, Rojo u Karola)
 - **Polecenie Karola (czat):** „Zrób publikację i połącz się sam w Robloxie z Rojo”, potem „restartuj Studio” i „na przyszłość nie pytaj mnie o takie rzeczy […] pozwalam na takie zabiegi” (restart Studio, wtyczki, Rojo).
 - **Publikacja:** `tools/publikacja_bc.py --sprawdz` (23 pakiety OK) → `--wydanie` (znacznik `Wydanie` 19:10, kontrola zgodna) → Plik → Opublikuj (Alt+P; czas aktualizacji miejsca przeskoczył z 19:08 na **19:11:55**) → `--proby` (znacznik zdjęty, kontrola zgodna). W wersji: karczma w stylu jasnej sali, szybki ekran ładowania, dwuklik w ekwipunku i to, co Paweł wdrożył do tej chwili (HUD i okno petów Candy Sky). Gra dalej prywatna. Na telefonie jeszcze nikt nie sprawdził.

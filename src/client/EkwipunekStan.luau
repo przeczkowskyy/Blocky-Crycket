@@ -50,15 +50,17 @@ export type Definicja = {
 
 local Stan = {}
 
--- Paweł 26.11: plecak ma dwie zakładki przedmiotów — ITEMS (broń, zbroja, amulety) i OTHERS (reszta) — oraz
--- trzecią SKILLS (umiejętności z drzewka, nie leżą w tym stanie). Każda zakładka ma STRONY stron po 25 slotów.
-Stan.KATEGORIE = { "Items", "Others" }
-Stan.NA_STRONE = 25
+-- Okno Candy Sky (D-255, Paweł 8.12.2026): plecak ma cztery zakładki boczne — broń, pancerz, naszyjnik (biżuteria)
+-- i torbę na resztę — każda ze STRONY stron po 18 slotów (siatka 6 × 3). Wcześniej (26.11): ITEMS i OTHERS po 25.
+-- Układ plecaka żyje tylko u klienta (przedmioty wracają z serwerów kuźni i kowala przy każdym wejściu), więc zmiana
+-- kategorii nie dotyka zapisu gracza.
+Stan.KATEGORIE = { "Weapons", "Armor", "Jewelry", "Others" }
+Stan.NA_STRONE = 18
 Stan.STRONY = 3
 Stan.ROZMIAR_PLECAKA = Stan.NA_STRONE * Stan.STRONY
 
 Stan.equip = {} :: { [string]: string }
-Stan.bag = { Items = {}, Others = {} } :: { [string]: { [number]: string } }
+Stan.bag = { Weapons = {}, Armor = {}, Jewelry = {}, Others = {} } :: { [string]: { [number]: string } }
 
 local zmiana = Instance.new("BindableEvent")
 Stan.Zmiana = zmiana
@@ -193,14 +195,22 @@ function Stan.zKuzni(egz: any, bezZmiany: boolean?): string?
 	return uid
 end
 
+local KATEGORIA_SLOTU: { [string]: string } = {
+	Weapon = "Weapons", OffHand = "Weapons",
+	Helmet = "Armor", Chest = "Armor", Gloves = "Armor", Boots = "Armor", Belt = "Armor",
+	Amulet = "Jewelry", Ring = "Jewelry", Trinket = "Jewelry",
+}
 function Stan.kategoriaSlotu(slot: string): string
-	-- wszystko, co się zakłada (broń, zbroja, amulety), leży w zakładce ITEMS
-	return "Items"
+	-- broń i tarcza / hełm, zbroja, rękawice, buty, pas / naszyjnik, pierścień, talizman; reszta do torby
+	return KATEGORIA_SLOTU[slot] or "Others"
 end
 
--- zakładka plecaka przedmiotu: stare kategorie z Shared.Items (Weapons / Armor / Amulets) -> Items
+-- zakładka plecaka przedmiotu: według slotu, w który się go zakłada; składniki i rzeczy bez slotu — torba (OTHERS)
 function Stan.zakladka(d: Definicja?): string
-	return if d and d.category == "Others" then "Others" else "Items"
+	if not d or d.category == "Others" then
+		return "Others"
+	end
+	return KATEGORIA_SLOTU[d.slot] or "Others"
 end
 
 function Stan.zmieniono()
@@ -311,20 +321,46 @@ local function ulozRamke(slot: GuiObject, rm: ImageLabel, icon: ImageLabel)
 	icon.Size = UDim2.fromScale((ix1 - ix0) / sw, (iy1 - iy0) / sh)
 end
 
+local okKit, Kit = pcall(function()
+	return require(RS:WaitForChild("Shared"):WaitForChild("CandyKit", 5))
+end)
+
+-- slot okna Candy Sky (tools/eq_candy_build_gui.py): „Tlo” = pusty kafelek, „Sylwetka” = podpowiedź, co tu się zakłada,
+-- „RamkaRzadkosci” = cienka ramka 9-polowa (D-257). Przedmiot bez rzadkości dostaje ramkę zwykłą (szarą).
+local function ramkaCandy(slot: GuiObject, d: Definicja?): boolean
+	if not (okKit and type(Kit) == "table" and slot:FindFirstChild("Tlo")) then
+		return false
+	end
+	local rm = slot:FindFirstChild("RamkaRzadkosci")
+	if rm and rm:IsA("ImageLabel") then
+		local klucz = if d and d.rzadkosc then string.lower(d.rzadkosc) else "common"
+		rm.Image = if d then ((Kit :: any).Ramka[klucz] or (Kit :: any).Ramka.common) else ""
+		rm.Visible = d ~= nil
+	end
+	local syl = slot:FindFirstChild("Sylwetka")
+	if syl and syl:IsA("GuiObject") then
+		syl.Visible = d == nil
+	end
+	return true
+end
+
 local function ramkaIZaklecie(icon: ImageLabel, d: Definicja?)
 	local slot = icon.Parent
 	if not slot or not slot:IsA("GuiObject") then
 		return
 	end
+	local candy = ramkaCandy(slot, d)
 	local bazaZ = icon:GetAttribute("BazowyZIndex")
 	if type(bazaZ) ~= "number" then
 		bazaZ = icon.ZIndex
 		icon:SetAttribute("BazowyZIndex", bazaZ)
 	end
 	local z0 = bazaZ :: number
-	local obraz = if d and d.rzadkosc then (Grafiki :: any)["LosRamka" .. d.rzadkosc] else nil
+	local obraz = if d and d.rzadkosc and not candy then (Grafiki :: any)["LosRamka" .. d.rzadkosc] else nil
 	local ramka = slot:FindFirstChild("RamkaRzadkosci") :: ImageLabel?
-	if obraz then
+	if candy then
+		icon.ZIndex = z0
+	elseif obraz then
 		if not ramka then
 			local r = Instance.new("ImageLabel")
 			r.Name = "RamkaRzadkosci"

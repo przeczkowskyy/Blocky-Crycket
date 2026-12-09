@@ -5,7 +5,7 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | Plik | Co pokazuje | Decyzja | Stan |
 |---|---|---|---|
 | `01_hud.jpg` | HUD: kolorowe guziki, pasek XP na dole, aktywne mikstury obok liczników | D-255 (mikstury); pytanie 188 (HUD) | **w grze od 9.12.2026** (bez plakietek mikstur); pytanie 188 otwarte |
-| `02_ekwipunek.jpg` | Ekwipunek: strzałki i kropki stron, siatka 6 × 3, kafelki statystyk z nazwą i liczbą | D-254, D-255 | przyjęte |
+| `02_ekwipunek.jpg` | Ekwipunek: strzałki i kropki stron, siatka 6 × 3, kafelki statystyk z nazwą i liczbą | D-254, D-255 | przyjęte · w grze od 9.12 |
 | `03_karta_przedmiotu.png` | Karta podpowiedzi: bez wymogu poziomu, zaklęcie pod kreską, liczby do czterech cyfr | D-252, D-255 | przyjęte |
 | `03b_karta_bez_zaklecia.png` | Karta przedmiotu bez zaklęcia (krótsza) | — (założenie agenta) | do potwierdzenia przy budowie |
 | `04_menu_kolowe.jpg` | Menu kołowe przedmiotu: SELL i CANCEL (przy budowie jeszcze mniejsze koło) | D-255 | przyjęte |

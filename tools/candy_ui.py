@@ -142,7 +142,7 @@ def okno(tytul, dzieci, kolejnosc=25):
     # Panel ma stały rozmiar w pikselach projektu (ekran 1920 × 1080), a do ekranu zmniejsza go UIScale ustawiany przez
     # Shared.CandyOkno.dopasuj — dzięki temu obrysy, rogi i ramki 9-polowe chudną razem z oknem (D-257: cienkie ramki).
     panel = node("Panel", "Frame", {"AnchorPoint": [0.5, 0.5], "Position": {"UDim2": [[0.5, 0], [0.5, 0]]},
-                                    "Size": {"UDim2": [[0, OW], [0, OH]]}, "BackgroundTransparency": 1}, [
+                                    "Size": {"UDim2": [[0, int(OW)], [0, int(OH)]]}, "BackgroundTransparency": 1}, [
         node("UIScale", "UIScale", {"Scale": 1}),
         node("InputBlocker", "TextButton", {**ud(0, 0, 1, 1), "BackgroundTransparency": 1, "Text": "", "AutoButtonColor": False}),
         node("Art", "Frame", {**ud(0, 0, 1, 1), "BackgroundTransparency": 1, "ZIndex": 1}, [
@@ -231,7 +231,7 @@ def rysuj_podglad(dzieci, wyjscie, rozmiary=((1920, 1080), (812, 375)), lokalne=
         xi, yi, wi, hi = round(x), round(y), max(1, round(w)), max(1, round(h))
         r = rog(n, w, h)
         kl = n["ClassName"]
-        if kl in ("Frame", "TextButton", "TextLabel") and p.get("BackgroundTransparency", 0) < 1 and w >= 1 and h >= 1:
+        if kl in ("Frame", "TextButton", "TextLabel", "ImageButton") and p.get("BackgroundTransparency", 0) < 1 and w >= 1 and h >= 1:
             war = Image.new("RGBA", (wi, hi), kolor(p.get("BackgroundColor3", [1, 1, 1]), 1 - p.get("BackgroundTransparency", 0)))
             gr = dziecko(n, "UIGradient")
             if gr:
@@ -245,7 +245,7 @@ def rysuj_podglad(dzieci, wyjscie, rozmiary=((1920, 1080), (812, 375)), lokalne=
             warstwa = Image.new("RGBA", ob.size, (0, 0, 0, 0))
             warstwa.paste(war, (xi, yi))
             ob.alpha_composite(warstwa)
-        if kl == "Frame":
+        if kl in ("Frame", "ImageButton"):
             st = dziecko(n, "UIStroke")
             if st and w >= 1:
                 g = max(1, round(st["Properties"]["Thickness"] * skala))
@@ -288,6 +288,11 @@ def rysuj_podglad(dzieci, wyjscie, rozmiary=((1920, 1080), (812, 375)), lokalne=
                 maska = Image.new("L", im.size, 0)
                 ImageDraw.Draw(maska).rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=r, fill=255)
                 im.putalpha(Image.composite(im.getchannel("A"), Image.new("L", im.size, 0), maska))
+            if p.get("ImageColor3"):
+                kr, kg, kb = p["ImageColor3"]
+                pasma = im.split()
+                im = Image.merge("RGBA", (pasma[0].point(lambda v: round(v * kr)), pasma[1].point(lambda v: round(v * kg)),
+                                          pasma[2].point(lambda v: round(v * kb)), pasma[3]))
             if p.get("ImageTransparency"):
                 im.putalpha(im.getchannel("A").point(lambda v: round(v * (1 - p["ImageTransparency"]))))
             warstwa = Image.new("RGBA", ob.size, (0, 0, 0, 0))

@@ -2167,3 +2167,11 @@ Gra: bc
 
 Szczegóły: makieta LEVEL UP (`assets/makiety/candy-sky/39_levelup.jpg`, film `39b`) pokazywała kartę +10 STAT POINTS na podstawie tych danych; po uwadze Pawła została tylko karta +10 DIAMONDS. Nie sprawdzono, czy wyłącznik `PunktyStatystyk` jest w grze włączony. Pliki stanu gracza są Karola — zmiana tylko po uzgodnieniu.
 **Odpowiedź:**
+
+## 203. Pozostałe okna też z komponentów z Higgsfield?
+- Ekwipunek powstał tak na polecenie Pawła 9.12: dwie generacje według makiety (tło okna, arkusz przycisków), potem złożenie (propozycja D-264).
+- (a) tak samo każde kolejne okno, wgrywanie grafik bez pytania za każdym razem. (b) tak samo, ale przed wgraniem zawsze podgląd i „tak”. (c) tylko tam, gdzie części wspólne nie wystarczą.
+Gra: bc
+
+Szczegóły: dotyczy też okna petów, które stoi na częściach wspólnych (`assets/processed/CandyKit/`). Koszt jednego okna: dwie generacje i ok. 10 obrazów do wgrania.
+**Odpowiedź:**

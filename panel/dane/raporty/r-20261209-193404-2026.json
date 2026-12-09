@@ -1,0 +1,20 @@
+{
+ "id": "r-20261209-193404-2026",
+ "tytul": "Ekwipunek Candy Sky w grze: okno z makiety 02",
+ "opis_md": "Okno ekwipunku w grze wygląda teraz jak makieta `02_ekwipunek.jpg`. Pierwszy zrzut to gra (Studio, Play), drugi to podgląd złożony z plików.\n\n**Jak powstało (polecenie Pawła 9.12):** komponenty wygenerowane w Higgsfield (Nano Banana 2.1) z makietą 02 jako wzorem, potem złożone w całość:\n- puste tło okna: rama, żółty baner, dwie białe karty, panel statystyk z sześcioma kaflami, pigułka nagłówka plecaka;\n- cztery zakładki boczne: żółta z mieczem, niebieska ze zbroją, różowa z naszyjnikiem, szara z sakwą;\n- strzałki stron i plakietka poziomu.\n\n11 obrazów wgranych do Roblox po „tak” Pawła.\n\n**Co działa:** 10 slotów z sylwetkami, portret rasy, poziom, sześć statystyk ze skrótami liczb, siatka 6 × 3, trzy strony ze strzałkami i kropkami, zakładki (aktywna leży na ramie i dochodzi do karty, pozostałe chowają się pod ramę), przeciąganie, dwuklik, karta przedmiotu.\n\n**Jeszcze nie zrobione:**\n- karta przedmiotu ma stary wygląd (makieta 03) — następna w kolejce;\n- menu kołowe (makieta 04);\n- lista umiejętności zniknęła z ekwipunku (makieta ma cztery zakładki) i czeka na okno z przycisku SKILLS (D-255);\n- ikony statystyk są ze wspólnego zestawu (D-256), nie z makiety.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-09T19:34:04+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterGui.EquipmentPanel",
+   "etykieta": "StarterGui.EquipmentPanel"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

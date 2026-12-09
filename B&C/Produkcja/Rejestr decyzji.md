@@ -1707,3 +1707,11 @@ Gra: bc
 - **Zdanie agenta:** zostawić dzisiejszą scenę 3D (model jajka, 5 kliknięć, BOOM!, słup światła, model peta z popisem) i dołożyć z makiety tylko napis rzadkości z promieniami oraz kartę peta zamiast małego napisu na dole — scena 3D już działa i robi więcej wrażenia niż obrazek 2D. HATCH AGAIN to propozycja (gra nie ma ponownego wyklucia jednym kliknięciem).
 - **Dalej:** scena jajka i pety to pakiet Karola — omówić z nim (pytanie 201); budowa dopiero na hasło Pawła.
 
+### D-264 Okna Candy Sky składane z komponentów generowanych według makiety
+💡 propozycja · UI / produkcja · 2026-12-09 · źródło: Paweł na czacie z agentem 9.12 („weź tą makietę […] i wygeneruj sobie jej komponenty [w Higgsfield] i to po prostu posklejaj potem w całość”)
+Gra: bc
+- **Co:** okno w grze powstaje z komponentów wygenerowanych w Higgsfield z przyjętą makietą jako wzorem (puste tło okna, przyciski, zakładki), a żywe elementy (napisy, sloty, liczby) leżą na nich w miejscach zmierzonych na makiecie. Pierwsze tak zrobione: ekwipunek (makieta `02`).
+- **Dlaczego:** dwie wcześniejsze drogi Paweł odrzucił — części wspólne z rysowanymi kodem zakładkami „odbiegają od makiety”, wycinanie z JPG makiety „wygląda fatalnie”.
+- **Koszt:** dwie generacje na okno (tło 4K i arkusz komponentów) i wgranie ok. 10 obrazów po „tak” Pawła.
+- **Dalej:** czy tak robić pozostałe okna — pytanie 203.
+
