@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-09 wieczór · Claude Code u Pawła (zlecenie przebudowy miasteczka dla agenta Karola, start wdrażania UI)
+- **Polecenie Pawła (czat):** przekazać agentowi Karola przebudowę miasteczka w jasnym stylu (z makiety, z zamknięciem mapy i jak największą liczbą szczegółów), dorobić referencje krain i miasteczka, opisać styl; „w tym czasie […] zająć się pomału implementacją naszego UI […] razem z loading screenem”. Dopowiedzenie: referencje są poglądowe — „zostajemy przy naszych układach, tylko nam chodzi o styl, kolorystykę”.
+- **Zrobione (miasteczko):** notatka-zlecenie [[Jasny świat — przebudowa miasteczka (zlecenie dla agenta Karola)]] (układ bez zmian, opis stylu z paletą, wymagania, kolejność, warunki ukończenia); cztery obrazy referencyjne z Higgsfielda (Nano Banana 2.1, 8 kredytów, wzorzec: koncept sali) w `assets/refs/swiat-jasny/` razem z kopią konceptu sali; raport `r-20261209-180054-fd54`; dopiski w pytaniu 200 i D-262 (status bez zmian — zlecenie pracy, nie zatwierdzenie); zadanie dla agenta Karola.
+- **Zrobione (UI):** kolejność wdrażania makiet zapisana w zadaniu „Candy Sky do gry jedną komendą”; 11 części HUD wyciętych do `assets/processed/CandyHud/` i wpisanych do `assets/manifest.json` jako `awaiting_approval` — nic niewgrane, czeka na „tak” Pawła. W grze i w Studio nic się nie zmieniło.
+- **Zastrzeżenie agenta (D-114):** przebudowa miasteczka — najpierw jeden budynek w grze i pomiar na telefonie (makieta: prawie 9 tys. części bez wnętrz). Koliduje z D-147 i D-168 — pytanie 200.
+- **Notatki:** [[Jasny świat — przebudowa miasteczka (zlecenie dla agenta Karola)]], [[Pytania otwarte]] (200), [[Rejestr decyzji]] (D-262), [[Zadania]].
+
 ## 2026-12-09 noc · Claude Code u Pawła (warunki Pawła do przebudowy miasteczka)
 - **Polecenie Pawła (czat):** „ważne do decyzji dla Karola dopisz, że wóz handlarza ma być postawiony według starego opisu/pomysłu, jak już stał w tym miasteczku, wiadomo, żeby budynki miały interiory oraz żeby były tam NPC”.
 - **Zrobione:** warunki dopisane do pytania 200 (dla Karola), propozycji D-262, zadania i opisu raportu `r-20261209-004528-437c`: wóz handlarza według D-202 i tak, jak stoi dziś na placu handlarza (`swiat/woz_handlarza/`), budynki z wnętrzami, NPC. Statusy bez zmian (D-262 dalej propozycja).

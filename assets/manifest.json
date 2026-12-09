@@ -10399,7 +10399,106 @@
       "processed": "assets/processed/LosRzadkoscUnique.png",
       "usage": "ikona rzadkosci w bebnie losowania kuzni (makieta Candy Sky, pytanie 199)",
       "updated_at": "2026-12-08T23:47:31+00:00"
+    },
+    "CandyHudBtnTeleport": {
+      "created_at": "2026-12-09T17:00:25+00:00",
+      "history": [],
+      "category": "button",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/CandyHud/CandyHudBtnTeleport.png",
+      "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
+      "updated_at": "2026-12-09T17:00:25+00:00"
+    },
+    "CandyHudBtnEquipment": {
+      "created_at": "2026-12-09T17:00:25+00:00",
+      "history": [],
+      "category": "button",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/CandyHud/CandyHudBtnEquipment.png",
+      "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
+      "updated_at": "2026-12-09T17:00:25+00:00"
+    },
+    "CandyHudBtnSkills": {
+      "created_at": "2026-12-09T17:00:25+00:00",
+      "history": [],
+      "category": "button",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/CandyHud/CandyHudBtnSkills.png",
+      "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
+      "updated_at": "2026-12-09T17:00:25+00:00"
+    },
+    "CandyHudBtnPets": {
+      "created_at": "2026-12-09T17:00:26+00:00",
+      "history": [],
+      "category": "button",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/CandyHud/CandyHudBtnPets.png",
+      "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
+      "updated_at": "2026-12-09T17:00:26+00:00"
+    },
+    "CandyHudBtnIndex": {
+      "created_at": "2026-12-09T17:00:26+00:00",
+      "history": [],
+      "category": "button",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/CandyHud/CandyHudBtnIndex.png",
+      "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
+      "updated_at": "2026-12-09T17:00:26+00:00"
+    },
+    "CandyHudBtnShop": {
+      "created_at": "2026-12-09T17:00:26+00:00",
+      "history": [],
+      "category": "button",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/CandyHud/CandyHudBtnShop.png",
+      "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
+      "updated_at": "2026-12-09T17:00:26+00:00"
+    },
+    "CandyHudCounterFish": {
+      "created_at": "2026-12-09T17:00:26+00:00",
+      "history": [],
+      "category": "button",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/CandyHud/CandyHudCounterFish.png",
+      "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
+      "updated_at": "2026-12-09T17:00:26+00:00"
+    },
+    "CandyHudCounterGems": {
+      "created_at": "2026-12-09T17:00:26+00:00",
+      "history": [],
+      "category": "button",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/CandyHud/CandyHudCounterGems.png",
+      "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
+      "updated_at": "2026-12-09T17:00:26+00:00"
+    },
+    "CandyHudPortraitFrame": {
+      "created_at": "2026-12-09T17:00:27+00:00",
+      "history": [],
+      "category": "button",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/CandyHud/CandyHudPortraitFrame.png",
+      "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
+      "updated_at": "2026-12-09T17:00:27+00:00"
+    },
+    "CandyHudXpBar": {
+      "created_at": "2026-12-09T17:00:27+00:00",
+      "history": [],
+      "category": "button",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/CandyHud/CandyHudXpBar.png",
+      "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
+      "updated_at": "2026-12-09T17:00:27+00:00"
+    },
+    "CandyHudQuestTab": {
+      "created_at": "2026-12-09T17:00:27+00:00",
+      "history": [],
+      "category": "button",
+      "status": "awaiting_approval",
+      "processed": "assets/processed/CandyHud/CandyHudQuestTab.png",
+      "usage": "HUD Candy Sky (makieta 01_hud.jpg, D-249); czesc wycieta z arkusza Candy Sky, generacja d224d095",
+      "updated_at": "2026-12-09T17:00:27+00:00"
     }
   },
-  "updated_at": "2026-12-08T23:47:31+00:00"
+  "updated_at": "2026-12-09T17:00:27+00:00"
 }
