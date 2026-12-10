@@ -635,13 +635,14 @@ def main():
             sw["X0"] + g["czesci_x"][0], min(sw["X0"] + g["czesci_x"][1], sw.get("las_od_X", 1e9)),
             sw["Z0"] + g["czesci_z"][0], sw["Z0"] + g["czesci_z"][1]))
         n_go = kontur_jasny.gont(s.czesci, s.grupy, s.materialy)
+        n_de = kontur_jasny.deski(s.czesci, s.grupy, s.materialy)
         gp = U["granice"]
         n_ch = choragwie.dodaj(s.czesci, s.grupy, s.materialy, (990.0, -700.0), (
             sw["X0"] + gp["pole_gry_x"][0], sw["X0"] + gp["pole_gry_x"][1], sw["Z0"] + gp["pole_gry_z"][0],
             sw["Z0"] + gp["pole_gry_z"][1]))
         print("CHORĄGWIE z łapką na murach: %d" % n_ch)
         bez_tekstur |= set(range(n_przed, len(s.czesci)))
-        print("KONTUR SALI: podkładki %d, listwy narożne %d, kreski gontu %d" % (n_pl, n_li, n_go))
+        print("KONTUR SALI: podkładki %d, listwy narożne %d, kreski gontu %d, kreski desek %d" % (n_pl, n_li, n_go, n_de))
     # tekstury (D-147): materiały własne z tekstury.json → blok „tekstury” w czesci.json; nakłada je tools/studio_buduj.py
     R = tekstury.wczytaj()
     przyp = tekstury.przypisz(s.czesci, s.grupy, s.materialy, R)

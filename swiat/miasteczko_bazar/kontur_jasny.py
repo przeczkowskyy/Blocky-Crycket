@@ -111,3 +111,48 @@ def gont(czesci, grupy, materialy, odstep=1.25, grubosc=0.1, ciemniej=0.8):
                          smooth, 0.0, c[14] + " gont", 3])
     czesci.extend(nowe)
     return len(nowe)
+
+
+# 10.12.2026: kreski desek i słoje (spec Pawła: „łączenia desek, słoje na długich belkach”, ok. 0,1 st, kolor × 0,8).
+# nazwa → (ile kresek, kierunek: „pion” = kreski pionowe na płycie, „dlugo” = wzdłuż najdłuższej osi)
+DESKI = {"Drzwi skrzydło": (2, "pion"), "Okiennica": (1, "pion"), "Stragan lada": (3, "pion"), "Lada": (3, "pion"),
+         "Ławka siedzisko": (2, "dlugo"), "Ławka oparcie": (1, "dlugo"), "Tablica deska": (2, "dlugo")}
+
+
+def deski(czesci, grupy, materialy, szer=0.1, ciemniej=0.8):
+    """Kreski łączeń desek (drzwi, okiennice, lady) i słoje (ławki, belki szachulca): cienkie listwy przechodzące przez
+    część na wylot w jej najcieńszej osi (wystają 0,02 st z obu lic), równo rozłożone w poprzek, kolor części × 0,8.
+    Bez kolizji i cienia, ta sama grupa. W miejscu; zwraca liczbę dopisanych części."""
+    smooth = materialy.index("SmoothPlastic")
+    nowe = []
+    for c in list(czesci):
+        reg = DESKI.get(c[14])
+        if c[0] != 0 or not reg or any(x in grupy[c[1]] for x in POMIN_GRUPY):
+            continue
+        ile, kier = reg
+        dims = c[8:11]
+        M = _R(c[5], c[6], c[7])
+        osie = [(M[0][i], M[1][i], M[2][i]) for i in range(3)]
+        t = min(range(3), key=lambda i: dims[i])
+        reszta = [i for i in range(3) if i != t]
+        if kier == "pion":
+            wzdl = max(reszta, key=lambda i: abs(osie[i][1]))         # oś najbardziej pionowa
+        else:
+            wzdl = max(reszta, key=lambda i: dims[i])                  # najdłuższa
+        w_poprz = [i for i in reszta if i != wzdl][0]
+        if dims[w_poprz] < 0.5 or dims[wzdl] < 0.8:
+            continue
+        kol = "%02X%02X%02X" % tuple(int(round(int(c[11][i:i + 2], 16) * ciemniej)) for i in (0, 2, 4))
+        for k in range(1, ile + 1):
+            u = -dims[w_poprz] / 2.0 + k * dims[w_poprz] / (ile + 1)
+            if kier == "dlugo" and ile == 1:
+                u = dims[w_poprz] * 0.18                               # słój lekko poza środkiem
+            lok = [0.0, 0.0, 0.0]
+            lok[w_poprz] = u
+            w = [sum(M[r][i] * lok[i] for i in range(3)) for r in range(3)]
+            sz = [0.0, 0.0, 0.0]
+            sz[t], sz[w_poprz], sz[wzdl] = dims[t] + 0.04, szer, dims[wzdl] - 0.12
+            nowe.append([0, c[1], c[2] + w[0], c[3] + w[1], c[4] + w[2], c[5], c[6], c[7], sz[0], sz[1], sz[2], kol,
+                         smooth, 0.0, c[14] + " deska", 3])
+    czesci.extend(nowe)
+    return len(nowe)

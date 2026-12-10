@@ -95,7 +95,7 @@ def warianty(czesci, bez, K=None):
     wyn = {}
     for i in bez:
         nazwa = czesci[i][14]
-        if nazwa.endswith((" kontur", " gont", " fuga")):           # kontur, kreski i fugi zostają gładkie
+        if nazwa.endswith((" kontur", " gont", " fuga", " deska")):           # kontur, kreski i fugi zostają gładkie
             continue
         w = next((v for k, v in T if nazwa.startswith(k)), None)
         if w:
