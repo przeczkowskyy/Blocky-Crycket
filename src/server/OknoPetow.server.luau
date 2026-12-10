@@ -10,8 +10,11 @@
 	  - ma JEDNEGO aktywnego peta: slot 1 okna = jego aktywny pet (premia działa); slot 2 trzymamy tylko tutaj,
 	    w pamięci serwera (pokazuje się w oknie, premii nie daje i znika po wyjściu z gry); od 29.11 idzie też
 	    za graczem (atrybut gracza PetAktywny2 → klient petów);
-	  - nie ma „odstaw” poza zagrodą ani usuwania petów: zdjęcie peta ze slotu 1 działa tylko wtedy, gdy w slocie 2
-	    jest inny (zamiana), a DELETE odpowiada „jeszcze nie”.
+	  - nie ma usuwania petów: DELETE odpowiada „jeszcze nie”.
+
+	10.12.2026 (agent Karola, błąd zgłoszony przez Karola: „nie da się odłożyć peta do zagrody”): zdjęcie peta ze
+	slotu 1 bez peta w slocie 2 oraz UNEQUIP ALL odstawiają go haczykiem "odstaw" serwera petów (bez zasięgu
+	zagrody) — pet wraca do zagrody. Zdjęty strażnik „tylko Studio” (pakiet petów jest w wydaniu od 3.12).
 
 	26.11 (agent Karola, za zgodą Karola): każdy pet ma w wierszu swoje Rybki na sekundę w zagrodzie (rybki_s, napis
 	rybki „+0.04/s”, wZagrodzie — czy stoi tam teraz) i cenę kopii (sprzedaz); "sprzedaj" przekazuje listę do serwera
@@ -28,10 +31,6 @@
 	  "zdejmij_wszystkie"   → jak "stan"
 	  "usun", pet           → odmowa z tekstem
 ]]
-if not game:GetService("RunService"):IsStudio() then
-	return
-end
-
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 
@@ -131,6 +130,21 @@ local function wybierz(gracz: Player, pet: string): (boolean, string?)
 	return false, "You don't have this pet"
 end
 
+-- odstawienie peta ze slotu 1 do zagrody (haczyk serwera petów, bez zasięgu zagrody)
+local function odstaw(gracz: Player): (boolean, string?)
+	local _, _, h = karol()
+	if not h then
+		return false, "Pets are not available"
+	end
+	local ok, w = pcall(function()
+		return h:Invoke("odstaw", gracz, true)
+	end)
+	if ok and type(w) == "table" and w.ok then
+		return true, nil
+	end
+	return false, "Could not put the pet away - try again"
+end
+
 local function zaloz(gracz: Player, pet: any): any
 	if type(pet) ~= "string" or #pet > 40 then
 		return stan(gracz, "Unknown pet")
@@ -174,7 +188,8 @@ local function zdejmij(gracz: Player, slot: any): any
 			local ok, t = wybierz(gracz, d2)
 			return stan(gracz, if ok then nil else t)
 		end
-		return stan(gracz, "Put the pet away at the Pet Pen")
+		local ok, t = odstaw(gracz)
+		return stan(gracz, if ok then nil else t)
 	end
 	return s
 end
@@ -247,7 +262,8 @@ end
 		drugi[gracz] = nil
 		local s = stan(gracz)
 		if s.ok and s.pierwszy then
-			s.tekst = "Slot 1 pet stays until you visit the Pet Pen"
+			local ok, t = odstaw(gracz)
+			return stan(gracz, if ok then nil else t)
 		end
 		return s
 	elseif polecenie == "sprzedaj" then

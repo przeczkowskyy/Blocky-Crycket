@@ -49,10 +49,6 @@ local UIS = game:GetService("UserInputService")
 local SoundService = game:GetService("SoundService")
 local ContentProvider = game:GetService("ContentProvider")
 
-if not RunService:IsStudio() then
-	return
-end
-
 local player = Players.LocalPlayer
 
 local KOLOR_ZYL = Color3.fromRGB(83, 232, 154) -- leśne (jajka biomów: atrybut KolorZyl modelu)

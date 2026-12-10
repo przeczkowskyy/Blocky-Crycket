@@ -45,7 +45,7 @@ To jest **propozycja agenta, nie ustalenie.** D-210, D-207, D-209, D-200 i D-192
 ### B1. Strażnik „tylko Studio” w czterech skryptach Pawła
 - **Dlaczego blokuje:** pierwsza linia skryptów kończy je poza Studio, więc w opublikowanej grze nie ruszy jajko Lasu (pierwszy pet) ani okno petów: `src/server/JajkoKorowe.server.luau:29`, `src/server/OknoPetow.server.luau:31`, `src/client/JajkoKoroweClient.client.luau:52`, `src/client/OknoPetowClient.client.luau:23`. Skróty K i L w oknach kuźni i enchantera działają tylko w Studio i mogą zostać.
 - **Kto i ile:** Paweł (jego pliki), ok. 30 min z próbą w Play.
-- **Stan dziś:** nie zrobione — strażnik jest w czterech miejscach (sprawdzone w repo). Zadanie w [[Zadania]] otwarte. **5.12:** bez zmian — strażnik nadal w czterech miejscach (sprawdzone w repo).
+- **Stan dziś:** nie zrobione — strażnik jest w czterech miejscach (sprawdzone w repo). Zadanie w [[Zadania]] otwarte. **5.12:** bez zmian — strażnik nadal w czterech miejscach (sprawdzone w repo). **10.12: zdjęte** — agent Karola na polecenie Karola (zgłoszenie: pet nie daje się odłożyć do zagrody); strażnik usunięty w czterech plikach, próba w Play OK, opublikowane 10.12 wieczorem; do sprawdzenia na telefonie (jajko Lasu, okno petów).
 
 ### B2. Podglądy poza `Workspace`
 - **Dlaczego blokuje:** kontenery podglądów trafiają do graczy razem ze światem. `KotyZestawyPodglad` to 5460 części i ok. 70 błędów tekstur w konsoli, a trzy podglądy mają skrypty bez strażnika (ruch petów, slime), więc w wydaniu ruszą. Na telefonie to pamięć i klatki, na każdym urządzeniu — spam w konsoli.

@@ -20,10 +20,6 @@ local RunService = game:GetService("RunService")
 local TS = game:GetService("TweenService")
 local UIS = game:GetService("UserInputService")
 
-if not RunService:IsStudio() then
-	return -- pety są na razie pakietem próbnym Karola (Workspace/PetyProba), działają tylko w Studio
-end
-
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui"):WaitForChild("OknoPetow") :: ScreenGui
 local panel = gui:WaitForChild("Panel") :: Frame

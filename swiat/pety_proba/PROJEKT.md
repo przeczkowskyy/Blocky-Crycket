@@ -415,6 +415,8 @@ traci sprzedane pety. Najwyżej jedna sprzedaż na gracza na `odstep_s` = 1 s, j
 Liczniki kontenera: `LicznikSprzedazy`, `LicznikOdmowSprzedazy`, `OstatniaSprzedaz`, `OstatniaOdmowaSprzedazy`.
 
 **Umowa dla okna:** `Workspace/PetyProba/Zdalne/SprzedajPety` (RemoteFunction, klient → serwer) albo haczyk
+**Odstawienie z okna Pets (10.12.2026, błąd zgłoszony przez Karola: „nie da się odłożyć peta do zagrody”):** haczyk `SterowanieSerwera("odstaw", gracz, true)` odstawia aktywnego peta bez sprawdzania zasięgu zagrody — woła go serwer okna Pawła (`src/server/OknoPetow.server.luau`: „zdejmij” slotu 1 i „zdejmij wszystkie”); wcześniej okno odpowiadało tylko „Put the pet away at the Pet Pen”. E przy zagrodzie działa jak dotąd (z zasięgiem). Próba w Play: `testy/proba_odstaw.py` (O01–O06).
+
 `SterowanieSerwera("sprzedaj", gracz, lista)` (serwer okna Pawła) → `{ ok, powod, tekst (EN), tekst_pl, suma, sztuk,
 zloto, wyniki = { { pet, ile, ok, powod, cena, tekst, tekst_pl } } }`; teksty w `ustawienia.json` → `sprzedaz.teksty`
 (np. „Sold 2 pets for 36 fish” / „Sprzedano: 2 pety za 36 Rybek”). Okno Pets (pliki Pawła, za zgodą Karola z 26.11):

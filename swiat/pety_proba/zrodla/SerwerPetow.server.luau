@@ -43,7 +43,7 @@
 	jajek gracz kupił — wskazówka „stać cię na pierwsze jajko biomu”), oraz D.atrybuty_gracza.czeka.
 	Haczyk (scenka jajka, okno Pets i testy): Sygnaly/SterowanieSerwera ("kup", gracz?, jajko, r? | { r?, bezPokazu? })
 	| ("zwolnij", gracz?) | ("stan", gracz?) | ("sprzedaj", gracz?, lista, bezLimitu?)
-	| ("wybierz", gracz?, pet, bezZasiegu?) | ("zgodnosc") | ("zagroda", gracz?) | ("nalicz", gracz?)
+	| ("wybierz", gracz?, pet, bezZasiegu?) | ("odstaw", gracz?, bezZasiegu?) | ("zgodnosc") | ("zagroda", gracz?) | ("nalicz", gracz?)
 	| ("ulepsz", gracz?) | ("zagroda_zmien", gracz?, pet, tak) | ("zagroda_auto", gracz?) — bez sprawdzania zasięgu.
 	Działa tylko w Roblox Studio: poza Studio usuwa cały kontener, jak pozostałe prototypy.
 ]]
@@ -401,8 +401,9 @@ local function wybierz(gracz: Player, pet: any, bezZasiegu: boolean?)
 	return { ok = true, aktywny = pet }
 end
 
-local function odstaw(gracz: Player)
-	if not przyZagrodzie(gracz) then
+-- bezZasiegu (10.12.2026): okno Pets w HUD odstawia peta z dowolnego miejsca (haczyk "odstaw"); E przy zagrodzie jak dotąd
+local function odstaw(gracz: Player, bezZasiegu: boolean?)
+	if not bezZasiegu and not przyZagrodzie(gracz) then
 		return odmowa(gracz, "za_daleko", D.teksty.za_daleko)
 	end
 	local przed = wolajPety("stan", gracz)
@@ -770,6 +771,8 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 		return true
 	elseif polecenie == "wybierz" then
 		return wybierz(g, b, c == true)
+	elseif polecenie == "odstaw" then -- b = true: bez zasięgu zagrody (okno Pets w HUD)
+		return odstaw(g, b == true)
 	elseif polecenie == "zagroda" then
 		local st = wolajPety("stan", g)
 		return { stan = if st and st.ok then stanZagrody(g, st) else nil, wybor = wyborZagrody[g],

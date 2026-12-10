@@ -25,11 +25,10 @@
 	        ReplicatedStorage.JajkoKoroweZdarzenia (RemoteEvent, serwer → klienci) — "wyklucie", userId kupującego, wynik
 	        { pet, nazwa, rzadkosc, rzadkoscNazwa, kolor, nowy, kopie, jajko } (do wszystkich: jajko w świecie pęka
 	        u każdego; jajko = id jajka, które pęka); "odmowa", tekst, idJajka (tylko do kupującego).
-]]
-if not game:GetService("RunService"):IsStudio() then
-	return
-end
 
+	10.12.2026 (agent Karola, na polecenie Karola): zdjęty strażnik „tylko Studio” — pakiet petów jest w wydaniu od 3.12,
+	a bez tego skryptu w opublikowanej grze nie da się kupić jajka.
+]]
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 

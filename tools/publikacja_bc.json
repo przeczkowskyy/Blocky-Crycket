@@ -26,7 +26,7 @@
      "haczyki_testowe": ["Sygnaly/SterowanieSerwera", "Sygnaly/SterowanieKlienta"], "haczyki_gry": {}},
     {"pakiet": "pety_proba", "kontenery": ["PetyProba"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
      "haczyki_testowe": ["Sygnaly/SterowanieKlienta"],
-     "haczyki_gry": {"Sygnaly/SterowanieSerwera": "src/server/JajkoKorowe (kup), src/server/OknoPetow (stan, wybierz), src/server/Indeks (stan)"}},
+     "haczyki_gry": {"Sygnaly/SterowanieSerwera": "src/server/JajkoKorowe (kup), src/server/OknoPetow (stan, wybierz, odstaw, sprzedaj), src/server/Indeks (stan)"}},
     {"pakiet": "kowal_proba", "kontenery": ["KowalProba"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
      "haczyki_testowe": [],
      "haczyki_gry": {"Sygnaly/SterowanieSerwera": "src/server/MistrzGier (lup)", "Sygnaly/SterowanieKlienta": "src/client/OknoKowalaClient (zamknij)"}},
