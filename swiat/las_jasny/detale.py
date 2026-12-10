@@ -79,9 +79,12 @@ def most(P):
     for s in (-1, 1):
         z = z0 + s * szer
         for x in (x_a, (x_a + x_b) / 2, x_b):
-            y0 = 1.4 if abs(x - (x_a + x_b) / 2) < 1 else 0.6
-            P.dodaj(gr, 0, (x, y0 + 1.1, z), (0.5, 2.2, 0.5), "B26B22", "Most słupek poręczy", cechy=2)
-            P.dodaj(gr, 1, (x, y0 + 2.3, z), (0.62, 0.62, 0.62), "DB9336", "Most gałka")
+            srodek = abs(x - (x_a + x_b) / 2) < 1
+            gora = 3.2 if srodek else 2.4              # wysokość poręczy przy słupku
+            dol = 1.4 if srodek else -0.4              # skrajne słupki wbite w ziemię / dno (nie wiszą nad brzegiem)
+            P.dodaj(gr, 0, (x, (gora + 0.15 + dol) / 2, z), (0.5, gora + 0.15 - dol, 0.5), "B26B22", "Most słupek poręczy",
+                    cechy=2)
+            P.dodaj(gr, 1, (x, gora + 0.3, z), (0.62, 0.62, 0.62), "DB9336", "Most gałka")
         for (xa, xb, ya, yb) in ((x_a, (x_a + x_b) / 2, 2.4, 3.2), ((x_a + x_b) / 2, x_b, 3.2, 2.4)):
             dl = math.hypot(xb - xa, yb - ya)
             kat = math.atan2(yb - ya, xb - xa)
@@ -149,13 +152,16 @@ def kamyki(P):
         if c[14].startswith("Skała muru"):          # skały zamykające pas: jasny kamień jak mury miasteczka
             c[11] = "B5C8DC" if "wierzch" in c[14] else rnd.choice(("8DB3D6", "A5C5E1"))
             continue
+        if c[14] == "Kamyk" and c[0] in (0, 3):
+            c[14] = "Kamyk usuń" if rnd.random() < 0.5 else c[14]   # Paweł: „strasznie dużo tych kamyczków”
         if c[14] in ("Kamyk", "Kamień brodu", "Kamień") and c[0] in (0, 3):
             sr = round((c[8] + c[10]) / 2 * 0.9, 3)
             c[0] = 1
             c[5] = c[6] = c[7] = 0.0
             c[8] = c[9] = c[10] = sr
             c[3] = round(c[3] - sr * 0.15, 3)            # trochę w ziemi, żeby kula nie wisiała
-            c[11] = rnd.choice(KAMIENIE)
+            c[11] = rnd.choice(KAMIENIE) if c[14] == "Kamień brodu" else rnd.choice(("D6D1C9", "C2BCB4", "B5C8DC"))
+    P.czesci[:] = [c for c in P.czesci if c[14] != "Kamyk usuń"]
 
 
 def obrzeze_sciezki(P, x0, x1, z_sr, pole):
@@ -167,12 +173,14 @@ def obrzeze_sciezki(P, x0, x1, z_sr, pole):
         najb = min(P.sciezka, key=lambda s: abs(s[0] - x))
         zc, pol = najb[1], 4.0               # ścieżka ma 8 studów szerokości
         for s in (-1, 1):
+            if rnd.random() < 0.45:
+                continue
             z = zc + s * (pol + 0.55 + rnd.uniform(-0.15, 0.25))
             if abs(z - z_sr) > pole or not P.wolne_detal(x, z, 0.35):
                 continue
             r = rnd.uniform(0.45, 0.75)
             P.dodaj(gr, 1, (x + rnd.uniform(-0.4, 0.4), r * 0.25, z), (r, r, r), rnd.choice(KAMIENIE), "Kamyk obrzeża")
-        x += rnd.uniform(1.8, 2.6)
+        x += rnd.uniform(5.0, 7.5)                      # rzadziej (było co ok. 2,2 studa)
 
 
 def wszystko(P, x0, x1, z_sr, pole):

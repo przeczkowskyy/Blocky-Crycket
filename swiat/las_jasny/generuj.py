@@ -171,6 +171,9 @@ class Plan:
                             round(roz[0], 3), round(roz[1], 3), round(roz[2], 3), kol, mat, 0.0, nazwa, cechy])
 
 
+# Paweł 10.12 po Play: „strasznie tłoczno… ograniczyć na jakąś liczbę” (było 18 / 46 / 16)
+LIMITY = {"grzyb": 7, "kwiaty": 18, "krzak": 6}
+
 KWIATY = ("FF8FC0", "FFD34D", "B48CFF", "FFFFFF", "FF7A5C", "7FD3FF")
 
 
@@ -199,12 +202,12 @@ def choragiewki(P):
         n = int(dl / 1.6)
         for i in range(n):
             z = z0 + (i + 0.5) * dl / n
-            ugiecie = 0.9 * math.sin(math.pi * (i + 0.5) / n)
-            P.dodaj(gr, 3, (x, y - 0.55 - ugiecie, z), (0.08, 0.9, 0.8), KWIATY[i % len(KWIATY)], "Chorągiewka",
+            # górna krawędź chorągiewki przy sznurze (po Play Pawła: zwisały po łuku pod prostym sznurem i „lewitowały”)
+            P.dodaj(gr, 3, (x, y - 0.5, z), (0.08, 0.9, 0.8), KWIATY[i % len(KWIATY)], "Chorągiewka",
                     obr=(math.pi, 0.0, 0.0))
-        if x < 1200:
-            for zp in (z0, z1):
-                P.dodaj(gr, 0, (x, y / 2, zp), (0.5, y, 0.5), "B26B22", "Słupek chorągiewek", cechy=2)
+        for zp in (z0, z1):                              # słupki od ziemi do sznura (bez nich sznur wisiał w powietrzu)
+            P.dodaj(gr, 0, (x, (y + 0.4 - 0.3) / 2, zp), (0.5, y + 0.7, 0.5), "B26B22", "Słupek chorągiewek", cechy=2)
+            P.dodaj(gr, 1, (x, y + 0.45, zp), (0.65, 0.65, 0.65), "DB9336", "Słupek gałka")
 
 
 def grzyb(P, gr, x, z, s):
@@ -276,18 +279,18 @@ def rozsyp(P, rnd):
     gr_g, gr_k, gr_o = P.grupa("Grzyby"), P.grupa("Kwiaty"), P.grupa("Krzaki")
     ile = {"grzyb": 0, "kwiaty": 0, "krzak": 0}
     proby = 0
-    while proby < 6000 and (ile["grzyb"] < 18 or ile["kwiaty"] < 46 or ile["krzak"] < 16):
+    while proby < 6000 and (ile["grzyb"] < LIMITY["grzyb"] or ile["kwiaty"] < LIMITY["kwiaty"] or ile["krzak"] < LIMITY["krzak"]):
         proby += 1
         x = rnd.uniform(X0 + 5, X1 - 4)
         z = rnd.uniform(Z_SR + DZ - POLE, Z_SR + DZ + POLE)
         rodzaj = rnd.choice(("grzyb", "kwiaty", "kwiaty", "krzak"))
         r = {"grzyb": 1.1, "kwiaty": 0.9, "krzak": 1.8}[rodzaj]
-        limit = {"grzyb": 18, "kwiaty": 46, "krzak": 16}[rodzaj]
+        limit = LIMITY[rodzaj]
         if ile[rodzaj] >= limit or not P.wolne(x, z, r, od_sciezki=2.0 if rodzaj == "kwiaty" else 3.0):
             continue
         if rodzaj == "grzyb":
             grzyb(P, gr_g, x, z, rnd.uniform(0.8, 1.3))
-            if rnd.random() < 0.6:
+            if rnd.random() < 0.3:
                 grzyb(P, gr_g, x + 1.1, z + 0.6, 0.6)
         elif rodzaj == "kwiaty":
             kepa_kwiatow(P, gr_k, x, z, rnd)
