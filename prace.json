@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-10T14:45:20+01:00",
+ "aktualizacja": "2026-12-10T14:45:23+01:00",
  "prace": [
   {
    "id": "klaty-dzungla",
    "tytul": "Klaty Dzungli od nowa (D-251): Wojownik i Zwiadowca",
    "stan": "w_toku",
+   "etap": "Wojownik i Zwiadowca 6, Mag 4 - dwoch agentow",
    "start": "2026-12-10T14:11:23+01:00",
-   "koniec_szacowany": "2026-12-10T17:30:00+01:00",
-   "aktualizacja": "2026-12-10T14:11:23+01:00",
+   "koniec_szacowany": "2026-12-10T18:00:00+01:00",
+   "aktualizacja": "2026-12-10T14:45:23+01:00",
    "obszary": [
     "swiat/postacie/klaty_nowe_dzungla*.py",
     "swiat/postacie/wynik/klaty_nowe/dzungla_*"
