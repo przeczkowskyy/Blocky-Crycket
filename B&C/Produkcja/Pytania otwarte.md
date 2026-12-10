@@ -2235,3 +2235,12 @@ Gra: bc
 
 Szczegóły: [[Balans v5 — gra na ok. 8 godzin (propozycja)]], rozdział 8. Zdanie agenta (D-114): (a). Gra na 8 godzin to ok. 800 walk — na telefonie bez auto-walki to za dużo klikania. Zmienię zdanie, jeśli testerzy z auto-walką przestaną zaglądać do miasta. Kod: pakiety krain i walki są Karola, węzeł drzewka i sklep Pawła.
 **Odpowiedź:**
+
+## 210. Paweł: klipy kota z danych w Twoim skrypcie?
+- Agent Karola dopisał ok. 33 wiersze w `src/client/KotRasySwiatClient.client.luau`: kot gracza w opublikowanej grze wreszcie się rusza (klipy z danych zamiast Animatora, który działa tylko w Studio).
+- Twój kod biegu ninja, części zbroi i łapy z bronią nie jest zmieniony; dawną drogę włącza atrybut `KlipyZAnimatora = true` na folderze `KotyRasSwiat`.
+- (a) zostaje. (b) zostaje, ale dopisek ma trafić do osobnego modułu. (c) cofnąć — animacje wgrywamy jako zasoby.
+Gra: bc
+
+Szczegóły: [[Pierwsza wersja — lista blokad wydania]], B4. Przy okazji serwer poza Studio usuwa foldery klatek animacji z `KotyRasSwiat` i `WyborKlasyModele` — 91 tys. obiektów mniej do pobrania na telefonie. Próba 6 z 6 (`tools/studio/klipy_kota_proba_play.py`). Zdanie agenta (D-114): (a) — wgrywanie zasobów czeka na nierozstrzygniętego właściciela (pytanie 31), a dane działają od razu. Zmienię zdanie, jeśli na telefonie ruch będzie szarpał.
+**Odpowiedź:**

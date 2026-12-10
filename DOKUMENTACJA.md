@@ -303,6 +303,8 @@ Blocky&Crycket/
 | `src/server/PlayerStatsDefaults.server.luau` | domyślne staty gracza jako atrybuty (tymczasowo, do czasu DataStore) |
 | `src/shared/Config.luau` | wspólna konfiguracja serwera i klienta (na razie nazwa gry) |
 | `src/shared/StrojeKota.luau` | 💡 stroje na kocie gracza: bryły przedmiotów przypinane do kości kota, osłony uszu z uszu rasy (D-183); podgląd `tools/studio/koty_zestawy_podglad.py` |
+| `src/shared/KlipyKota/` | 💡 14 klipów ruchu kota jako dane i odtwarzacz (tory jak `AnimationTrack`) — ruch kota w świecie działa także w opublikowanej grze; konwerter `tools/studio/klipy_kota_z_animsaves.py`, próba `tools/studio/klipy_kota_proba_play.py` |
+| `src/server/KotyKlatkiPorzadki.server.luau` | 💡 poza Studio usuwa na starcie foldery `AnimSaves` z `KotyRasSwiat` i `WyborKlasyModele` (91 tys. obiektów mniej dla gracza) |
 | `src/server/Walka/*.luau` | 💡 silnik walki v2 (czyste moduły: `Silnik`, `Statystyki`, `Umiejetnosci`, `Przeciwnicy`, `Los`, wygenerowany `Dane`) — nic nie uruchamia się samo |
 | `src/shared/Walka/Dziennik.luau` | 💡 format dziennika walki i jego niezmienniki dla klienta (`sprawdz`) |
 | `tools/studio/build_loading_screen.luau` | buduje `ReplicatedFirst.LoadingScreen` i `LoadingClient` |

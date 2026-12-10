@@ -14,10 +14,16 @@ Dwie krótkie sesje Play ze znacznikiem próby (zapis gracza nietknięty):
     K05 kot dalej stoi i rusza się (spoczynek, bieg)
     K06 konsola bez błędów KlipyKota / KotRasySwiat
 Kod wyjścia 0 = wszystko OK.
+
+    --film <katalog>   w sesji 2 nagrywa kota (spoczynek, chód po okręgu, bieg, skok) narzędziem video_capture i zapisuje
+                       <katalog>/kot_ruch_surowy.mp4; okno Studio idzie na wierzch, więc tylko gdy człowieka nie ma przy
+                       komputerze. Przed dołączeniem do raportu obejrzeć klatki (bez nazwy konta).
 """
 import argparse
 import json
 import os
+import shutil
+import subprocess
 import sys
 import time
 
@@ -176,6 +182,73 @@ return game:GetService("HttpService"):JSONEncode({ razem = #RS:GetDescendants(),
 '''
 
 
+# film: kot chodzi po okręgu wokół kamery (kamera w środku, obraca się za kotem — zawsze widok z boku, 8 studów)
+FILM = r'''
+local RunService = game:GetService("RunService")
+local p = game:GetService("Players").LocalPlayer
+local char = p.Character
+local hum = char:FindFirstChildOfClass("Humanoid")
+local hrp = char.HumanoidRootPart
+local cam = workspace.CurrentCamera
+local typ0, v0, fov0 = cam.CameraType, hum.WalkSpeed, cam.FieldOfView
+local R = 8
+local srodek = hrp.Position + hrp.CFrame.RightVector * R
+local idzie = false
+cam.CameraType = Enum.CameraType.Scriptable
+cam.FieldOfView = 55
+local pol = RunService.RenderStepped:Connect(function()
+	local poz = hrp.Position
+	local promien = Vector3.new(poz.X - srodek.X, 0, poz.Z - srodek.Z)
+	local d = promien.Magnitude
+	if d < 0.1 then return end
+	local n = promien / d
+	cam.CFrame = CFrame.lookAt(Vector3.new(srodek.X, poz.Y + 1.2, srodek.Z), poz + Vector3.new(0, 0.3, 0))
+	if idzie then
+		local styczna = Vector3.new(-n.Z, 0, n.X)
+		hum:Move(styczna + n * math.clamp((R - d) * 0.4, -0.6, 0.6), false)
+	else
+		hum:Move(Vector3.zero, false)
+	end
+end)
+task.wait(2.2)
+hum.WalkSpeed = 6
+idzie = true
+task.wait(4)
+hum.WalkSpeed = 16
+task.wait(2)
+hum.Jump = true
+task.wait(2.4)
+idzie = false
+task.wait(1.8)
+pol:Disconnect()
+hum:Move(Vector3.zero, false)
+cam.CameraType = typ0
+cam.FieldOfView = fov0
+hum.WalkSpeed = v0
+return "ok"
+'''
+
+
+def nagraj(s, katalog):
+    os.makedirs(katalog, exist_ok=True)
+    subprocess.run([sys.executable, "-B", os.path.join(REPO, "tools", "studio_okno.py"), "--na-wierzch"], capture_output=True)
+    time.sleep(1.5)
+    r = s.call("video_capture", {"is_start": True, "datamodel_type": "Client"})
+    if r.get("is_error"):
+        log("film: start nie wyszedł:", (r.get("text") or "")[:160])
+        return
+    try:
+        log("film: ruch", s.luau(FILM, "Client", timeout=120))
+    finally:
+        r = s.call("video_capture", {"is_start": False, "datamodel_type": "Client"}, timeout=300)
+    try:
+        surowy = os.path.join(katalog, "kot_ruch_surowy.mp4")
+        shutil.copyfile(json.loads(r["text"])["artifacts"]["video"], surowy)
+        log("film: surowy", surowy)
+    except (ValueError, KeyError, OSError) as ex:
+        log("film: nie wyszedł:", ex, (r.get("text") or "")[:160])
+
+
 def atrybut(sid, wartosc):
     with StudioMCP() as s:
         r = s.call("execute_luau", {"studio_id": sid or first_studio_id(s), "datamodel_type": "Edit",
@@ -187,6 +260,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--studio", default=None)
     ap.add_argument("--sesja", default="obie", choices=["obie", "1", "2"])
+    ap.add_argument("--film", default=None, help="katalog na surowy film z sesji 2 (okno Studio idzie na wierzch)")
     a = ap.parse_args()
     lista = []
 
@@ -241,6 +315,8 @@ def main():
                    and ("error" in w.lower() or "warn" in w.lower() or "nie wczyta" in w or "nie dał" in w)]
             log("     konsola:", [w[:140] for w in kons.splitlines() if "KotyKlatkiPorzadki" in w][:2])
             punkt("K06", not zle, "konsola: %d wierszy z błędem albo ostrzeżeniem klipów %s" % (len(zle), [w[:160] for w in zle[:3]]))
+            if a.film:
+                nagraj(s, a.film)
     finally:
         log("atrybut BezAnimSaves:", atrybut(a.studio, "nil"))
     ok = all(o for _, o in lista)

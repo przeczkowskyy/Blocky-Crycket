@@ -1,0 +1,27 @@
+{
+ "id": "r-20261210-202129-6266",
+ "tytul": "Telefon: kot rusza się w opublikowanej grze, 91 tys. obiektów mniej przy wejściu",
+ "opis_md": "**Kot gracza rusza się w opublikowanej grze, a każdy gracz pobiera przy wejściu o 91 tysięcy obiektów mniej (dziewiąta publikacja, 20:17).**\n\n- **Co było nie tak:** animacje kota w świecie (spoczynek, chód, bieg, skok) działały tylko w Studio. W opublikowanej grze kot ślizgał się sztywno, a telefon i tak pobierał wszystkie klatki animacji — 91 195 z 103 487 obiektów wysyłanych przy wejściu.\n- **Co jest teraz:** 14 klipów kota gra z danych, bez wgrywania animacji na konto. Serwer opublikowanej gry usuwa niepotrzebne klatki na starcie: zostaje ok. 20,5 tys. obiektów (pięć razy mniej).\n- **Próba w Play: 6 z 6.** Każdy z 14 klipów zgadza się z prawdziwym animatorem Roblox (różnica najwyżej 0,0001 studa i 0,13°); kot rusza ogonem w spoczynku, nogami w chodzie i biegu; konsola bez błędów.\n\n**Film:** chód, bieg i skok kota nagrane w Studio w ustawieniu jak w opublikowanej grze (bez klatek animacji w pamięci).\n\n**Prośba do Karola:** wejdź z telefonu i sprawdź dwie rzeczy — czy kot chodzi i biega płynnie, i czy wejście do gry jest szybsze niż wcześniej.\n\n**Dla Pawła:** dopisałem ok. 33 wiersze w Twoim `KotRasySwiatClient` (nic nie usunięte; bieg ninja, części zbroi i łapa z bronią bez zmian). Dawną drogę włącza atrybut `KlipyZAnimatora = true` na folderze `KotyRasSwiat`. Czy tak zostaje — pytanie w panelu „Paweł: klipy kota z danych w Twoim skrypcie?”.\n\n**Zostaje:** kot w scence bramy z kluczem nadal stoi w opublikowanej grze (ta sama przyczyna, następna w kolejce); pozostałe 20 tys. obiektów do przejrzenia.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-10T20:21:29+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/shared/KlipyKota/init.luau",
+   "etykieta": "Odtwarzacz klipów"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Pierwsza wersja — lista blokad wydania.md",
+   "etykieta": "Lista blokad (B4)"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}
