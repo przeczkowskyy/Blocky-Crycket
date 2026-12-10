@@ -40,6 +40,12 @@ SCIANY = ("FFE6A8", "F2E2D0", "E8D2F0", "CFE8C8", "F6C9A8", "F4F0E6", "D8E4F0", 
 DACHY = ("C8503A", "C8503A", "4A6FB0", "3F8F5A", "8A5AB0", "D9802E", "D9608E", "3FA0A0", "B0463A")
 TRAWA = "6DB33F"
 SKALA = "8E889C"
+# 10.12.2026: korony drzew tła i barwy pagórków (jasny świat — makieta Pawła 04_v2: zielone pagórki i okrągłe drzewa)
+KORONY = ("5FBF4A", "72CC52", "4FAF46", "86D65E")
+PAGORKI = ("7CC95A", "6FC254", "8AD164")
+GORY = ("6FB86A", "7FBF78", "68AE80")
+# pagórki to kule zakopane w ziemi — tło może sięgać pod grunt do tej głębokości (pod tłem nic nie stoi; sprawdz.py)
+TLO_Y = -400.0
 
 
 def mgla(kolor, f):
@@ -137,22 +143,39 @@ def wieza(s, rnd, x, z, y, d_od, wys, a=None, kolor_dachu=None, kula=False):
             s.kula("Daleka gałka", (0, wys + 0.8 + a * 1.6 + 0.5, 0), 1.2, mgla("F2B030", f * 0.6))
 
 
-def wzgorze(s, x, z, szer, wys, kolor, f, rnd):
-    """Wzgórze ze schodkowych brył (jak pagórki miasteczka) — trzy bloki coraz węższe. Części: 3."""
-    with s.uklad(pos=(x, 0.0, z), obrot=(0, rnd.uniform(-20, 20), 0)):
-        y = 0.0
-        for j, (k, hh) in enumerate(((1.0, 0.45), (0.66, 0.33), (0.36, 0.22))):
-            s.blok("Dalekie wzgórze", (rnd.uniform(-1, 1) * j * 2, y + wys * hh / 2.0, 0), (szer * k, wys * hh, szer * k * 0.8),
-                   mgla(kolor, f - 0.03 * j), rot=(0, 12 * j, 0))
-            y += wys * hh
+def promien_pagorka(szer, wys):
+    """Promień kuli, której czasza nad ziemią ma szerokość szer i wysokość wys."""
+    a = szer / 2.0
+    return (a * a + wys * wys) / (2.0 * wys)
+
+
+def pagorek(s, x, z, szer, wys, kolor, f, nazwa="Daleki pagórek"):
+    """10.12.2026 (jasny świat, makieta Pawła 04_v2): gładki zielony pagórek — kula zakopana tak, że nad ziemią zostaje
+    czasza szer × wys. Zastępuje schodkowe wzgórza i ostrosłupy gór. Pod ziemią sięga do y = wys − 2R (sprawdz.py
+    dopuszcza to dla tła do `TLO_Y`), w poziomie zajmuje 2R. Część: 1."""
+    R = promien_pagorka(szer, wys)
+    s.kula(nazwa, (x, wys - R, z), 2.0 * R, mgla(kolor, f))
+
+
+def drzewo(s, rnd, x, z, f, skala=1.0):
+    """Okrągłe drzewo jak na makiecie Pawła: pień i dwie kule korony. Części: 3."""
+    h = rnd.uniform(4.5, 7.0) * skala
+    r = rnd.uniform(4.0, 5.6) * skala
+    s.walec("Daleki pień", (x, h / 2.0, z), 0.55 * skala, h, mgla("A0673A", f))
+    s.kula("Daleka korona", (x, h + r * 0.55, z), 2.0 * r, mgla(rnd.choice(KORONY), f))
+    dx, dz = rnd.uniform(-1, 1) * r * 0.5, rnd.uniform(-1, 1) * r * 0.5
+    s.kula("Daleka korona", (x + dx, h + r * 1.25, z + dz), 1.3 * r, mgla(rnd.choice(KORONY), f * 0.8))
 
 
 def zamek(s, rnd, x, z, d_od):
     """Zamek na wzgórzu: wzgórze, mur z czterema okrągłymi basztami i stożkowymi hełmami, donżon z dachem."""
     f = f_mgly(d_od)
     ry = kat_ku_miastu(x, z)
-    wzgorze(s, x, z, 70.0, 30.0, "5E9E48", f, rnd)
-    y = 30.0
+    # 10.12.2026: gładki pagórek zamiast schodkowego wzgórza; 4 losowania jak dawniej — reszta tła się nie zmienia
+    for _ in range(4):
+        rnd.random()
+    pagorek(s, x, z, 80.0, 30.0, PAGORKI[0], f)
+    y = 28.0                                              # czasza opada ku brzegom — zamek lekko w nią wpuszczony
     with s.uklad(pos=(x, y, z), obrot=(0, ry, 0)):
         kam = mgla("D8CFC4", f)
         for zx, zz in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
@@ -180,10 +203,6 @@ def katedra(s, rnd, x, z, d_od):
             s.blok("Daleka wieża", (zx * 6.5, 22.0, 5.0), (7.0, 44.0, 7.0), sc)
             ostroslup(s, "Daleki hełm", (zx * 6.5, 44.0, 5.0), 8.0, 16.0, mgla("3F8F5A", f))
         s.walec("Daleka rozeta", (0, 22.0, 3.2), 3.2, 0.4, mgla("D9608E", f * 0.8), os="z")
-
-
-def gora(s, x, z, a, h, kolor, f):
-    ostroslup(s, "Daleka góra", (x, 0.0, z), a, h, mgla(kolor, f))
 
 
 def ziemia(s, prostokaty, y0=0.0, y1=0.1):
@@ -267,7 +286,8 @@ def buduj(s, ziarno):
             katedra(s, rnd, 40.0, 290.0, odl(40.0, 290.0))
         raport["Tlo/Miasto/Dzielnice"] = len(s.czesci) - n
 
-        # --- 3. horyzont: wzgórza i góry dookoła (poza wschodem, gdzie jest Las)
+        # --- 3. horyzont: gładkie zielone pagórki dookoła (poza wschodem, gdzie jest Las). 10.12.2026: kule zakopane
+        #     w ziemi zamiast ostrosłupów gór i schodkowych wzgórz — jak na makiecie jasnego świata Pawła (04_v2)
         n = len(s.czesci)
         with s.grupa("Tlo/Miasto/Horyzont"):
             tx0, tx1, tz0, tz1 = TLO
@@ -278,26 +298,55 @@ def buduj(s, ziarno):
                 return not (gx + pol > LAS[0] and abs(gz) - pol < 95.0) and all(
                     gx + pol < o[0] or gx - pol > o[1] or gz + pol < o[2] or gz - pol > o[3] for o in OMIJAJ)
 
-            for i in range(18):                                   # góry dookoła, co ok. 20°
+            def postaw(gx, gz, szer, wys, kolory, f):
+                while szer > 60.0 and not miesci(gx, gz, promien_pagorka(szer, wys)):
+                    szer, wys = szer * 0.85, wys * 0.88
+                if miesci(gx, gz, promien_pagorka(szer, wys)):
+                    n1 = len(s.czesci)
+                    pagorek(s, gx, gz, szer, wys, rnd.choice(kolory), f)
+                    odetnij_bok_lasu(s, n1, gx)
+
+            for i in range(18):                                   # dalekie, wysokie pagórki co ok. 20°
                 kat = math.radians(i * 20.0 + rnd.uniform(-6, 6))
                 r = rnd.uniform(470.0, 560.0)
-                gx, gz = -20.0 + r * math.sin(kat), -r * math.cos(kat)
-                a, h = rnd.uniform(140.0, 220.0), rnd.uniform(55.0, 110.0)
-                while a > 60.0 and not miesci(gx, gz, a / 2.0):
-                    a *= 0.8
-                if miesci(gx, gz, a / 2.0):
-                    n1 = len(s.czesci)
-                    gora(s, gx, gz, a, min(h, a * 0.7), rnd.choice(("5E8F6A", "6E8FA0", "5A7F70")),
-                         0.66 + rnd.uniform(-0.04, 0.04))
-                    odetnij_bok_lasu(s, n1, gx)
-            for i in range(12):                                   # bliżej: niższe zielone wzgórza
-                kat = math.radians(i * 30.0 + rnd.uniform(-8, 8))
-                r = rnd.uniform(330.0, 400.0)
-                gx, gz = -20.0 + r * math.sin(kat), -r * math.cos(kat)
-                szer = rnd.uniform(70.0, 110.0)
-                if miesci(gx, gz, szer / 2.0):
-                    n1 = len(s.czesci)
-                    wzgorze(s, gx, gz, szer, rnd.uniform(20.0, 34.0), "5E9E48", 0.5, rnd)
-                    odetnij_bok_lasu(s, n1, gx)
+                postaw(-20.0 + r * math.sin(kat), -r * math.cos(kat), rnd.uniform(170.0, 260.0),
+                       rnd.uniform(70.0, 115.0), GORY, 0.5 + rnd.uniform(-0.04, 0.04))
+            for i in range(14):                                   # bliżej: niższe, jaśniejsze pagórki
+                kat = math.radians(i * 360.0 / 14 + rnd.uniform(-8, 8))
+                r = rnd.uniform(320.0, 400.0)
+                postaw(-20.0 + r * math.sin(kat), -r * math.cos(kat), rnd.uniform(110.0, 170.0),
+                       rnd.uniform(34.0, 55.0), PAGORKI, 0.32 + rnd.uniform(-0.04, 0.04))
         raport["Tlo/Miasto/Horyzont"] = len(s.czesci) - n
+
+        # --- 4. drzewa: kępy okrągłych drzew między domami przedmieść i na łąkach do dzielnic (10.12.2026, makieta
+        #     Pawła 04_v2). Własne ziarno — reszta tła się nie zmienia. Drzewo nie wchodzi w dom, wieżę ani pagórek.
+        n = len(s.czesci)
+        with s.grupa("Tlo/Miasto/Drzewa"):
+            rd = random.Random(ziarno * 31 + 7)
+            zajete = [(c[2], c[4], 15.0) for c in s.czesci[:n]
+                      if c[14] in ("Daleki dom", "Daleka wieża", "Daleka wieża gzyms")]
+            drzewa = []
+            proby = 0
+            while len(drzewa) < 80 and proby < 4000:
+                proby += 1
+                if not drzewa or rd.random() < 0.18:              # nowa kępa
+                    kat = rd.uniform(0, 2 * math.pi)
+                    d0 = rd.uniform(16.0, 115.0)
+                    cx = min(max(-20.0 + 300.0 * math.sin(kat), x0 - d0), x1 + d0)
+                    cz = min(max(-300.0 * math.cos(kat), z0 - d0), z1 + d0)
+                else:                                             # drzewo obok poprzedniego w kępie
+                    px, pz = drzewa[-1]
+                    cx, cz = px + rd.uniform(-13, 13), pz + rd.uniform(-13, 13)
+                d = odl(cx, cz)
+                if not 14.0 <= d <= 125.0 or cx > BOK_LASU - 8.0 or not wolne(cx, cz, 8.0):
+                    continue
+                if not w_prostokacie(cx, cz, TLO, -8.0):
+                    continue
+                if any(math.hypot(cx - hx, cz - hz) < r for hx, hz, r in zajete):
+                    continue
+                if any(math.hypot(cx - tx, cz - tz) < 9.0 for tx, tz in drzewa):
+                    continue
+                drzewa.append((cx, cz))
+                drzewo(s, rd, cx, cz, f_mgly(d), skala=rd.uniform(0.9, 1.25))
+        raport["Tlo/Miasto/Drzewa"] = len(s.czesci) - n
     return raport

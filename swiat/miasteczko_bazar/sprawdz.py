@@ -150,11 +150,12 @@ def sprawdz_granice(D, U):
     from swiat.miasteczko_bazar import dalekie_miasto as DM
     tlo_g = {i for i, g in enumerate(D["grupy"]) if "/Tlo/Miasto" in g}
     tb = (X0 + DM.TLO[0], X0 + DM.TLO[1], Z0 + DM.TLO[2], Z0 + DM.TLO[3])
+    # 10.12.2026: pagórki tła to kule zakopane w ziemi — tło może sięgać pod grunt do dalekie_miasto.TLO_Y
     n_tlo = 0
     for c, mn, mx in obwiednie(D):
         if c[1] in tlo_g:
             n_tlo += 1
-            if mn[0] < tb[0] - 0.01 or mx[0] > tb[1] + 0.01 or mn[2] < tb[2] - 0.01 or mx[2] > tb[3] + 0.01                     or mn[1] < by0 or mx[1] > by1:
+            if mn[0] < tb[0] - 0.01 or mx[0] > tb[1] + 0.01 or mn[2] < tb[2] - 0.01 or mx[2] > tb[3] + 0.01                     or mn[1] < min(by0, getattr(DM, "TLO_Y", by0)) or mx[1] > by1:
                 blad("część tła poza skrzynką dalekiego miasta: %s (X %s…%s, Z %s…%s)" % (
                     c[14], l1(mn[0]), l1(mx[0]), l1(mn[2]), l1(mx[2])))
             if not (len(c) > 15 and c[15] & 1 and c[15] & 2):
