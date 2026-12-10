@@ -2,26 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-10T19:15:40+01:00",
+ "aktualizacja": "2026-12-10T19:17:49+01:00",
  "prace": [
-  {
-   "id": "pety-odstaw",
-   "tytul": "Pety: odstawianie do zagrody z okna, okno petow i jajka w wydaniu",
-   "stan": "w_toku",
-   "start": "2026-12-10T18:41:35+01:00",
-   "koniec_szacowany": "2026-12-10T19:31:35+01:00",
-   "aktualizacja": "2026-12-10T18:41:35+01:00",
-   "obszary": [
-    "swiat/pety_proba/zrodla/*",
-    "src/server/OknoPetow.server.luau",
-    "src/client/OknoPetowClient.client.luau",
-    "src/server/JajkoKorowe.server.luau",
-    "src/client/JajkoKoroweClient.client.luau",
-    "studio:PetyProba"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "walka-candy",
    "tytul": "Ekran walki i tabliczki wrogow w stylu Candy Sky",
