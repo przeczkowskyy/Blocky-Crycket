@@ -1,0 +1,24 @@
+{
+ "id": "r-20261210-195156-f004",
+ "tytul": "Balans v5: gra na ok. 8 godzin, pakiety, auto-walka (propozycja)",
+ "opis_md": "**Propozycja liczb dla całej gry — nic tu nie jest decyzją.** Policzone modelem na silniku walki z gry.\n\n**Czas gry**\n- Dziś trzy krainy kończą się po 72–93 minutach.\n- Po zmianie główna ścieżka trwa 6,4–6,8 h: Las ok. 1 h 15 min, Bagno ok. 2 h 10 min, Dżungla ok. 3 h 15 min. Prawdziwy gracz gra wolniej niż model, więc wyjdzie ok. 8 godzin.\n- Jak: 45 poziomów zamiast 30, trzy razy więcej doświadczenia na poziom, połowa siły z poziomu i połowa z przedmiotów (dziś przedmioty prawie nic nie znaczą).\n\n**Auto-walka (pytanie Karola)**\n- Sama nie jest za mocna: skraca grę o 2–21%.\n- Razem z pomijaniem walk skraca o 55% — tego połączenia nie dawać.\n- Zasady: bez pomijania, seria staje po przegranej, nigdy na Strażnika, pierwsze 5 wygranych z gatunkiem ręcznie.\n\n**Płatne pakiety**\n- Dzisiejsze razem skracają grę o 27%. 2X GOLD nie skraca wcale, bo grę hamuje doświadczenie, nie Rybki.\n- Paczki Diamentów są nie w skali: 12 000 to cztery razy więcej niż całe drzewko.\n- Propozycja: 2X EXP i AUTO PASS, mniejsze paczki Diamentów, mocniejszy VIP.\n\n**Drzewko za Diamenty:** cztery gałęzie (POWER, FORTUNE, TEMPO, PETS), ok. 900 Diamentów na przejście, darmowy gracz kupuje ćwierć do jednej trzeciej.\n\n**Pety:** stawki zagrody 2,5 raza wyższe, jajka 300 / 1 500 / 4 000, jajko zwraca się po 1 h 15 min – 2 h. Do decyzji: łączenie trzech petów w peta z gwiazdką i dochód poza grą.\n\n**Największe ryzyko:** 15 gatunków potworów na ok. 800 walk — sama dłuższa gra bez nowych rzeczy do robienia będzie nudna.\n\n**Co dalej:** agent Karola wdraża etapami w plikach Karola (pety, potem poziomy i doświadczenie, na końcu siła bohatera i przedmiotów). Ceny kuźni, drzewko i sklep Robux są w plikach Pawła — czekają na niego.\n\nPytania w panelu: długość gry i 45 poziomów (206), nowe mechaniki petów (207), liczby w plikach Pawła (208), auto-walka (209).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-10T19:51:56+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Balans v5 — gra na ok. 8 godzin (propozycja).md",
+   "etykieta": "Pełna propozycja"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/przejscie_gry/balans_v5.py",
+   "etykieta": "Model"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

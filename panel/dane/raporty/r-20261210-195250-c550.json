@@ -1,0 +1,26 @@
+{
+ "id": "r-20261210-195250-c550",
+ "tytul": "Ekran walki i tabliczki nad potworami w Candy Sky — w grze",
+ "opis_md": "**Ekran walki i tabliczki nad potworami mają wygląd Candy Sky i są w opublikowanej grze (ósma publikacja, 19:50).**\n\n- **Ekran walki:** karty walczących z portretem, zakładkami LV i rangi, paskiem HP z liczbą; kafelki efektów z licznikiem tur; VS i TURN; wstęgi FIGHT / VICTORY / DEFEAT; wstęga umiejętności; przyciski tempa ×1 / ×2 / ×4 i SKIP jako pigułki; okno wyniku z kaflami nagród.\n- **Tabliczki nad potworami (Las, Bagno, Dżungla):** zwykły potwór niebieska pigułka, rzadki żółta z gwiazdką, Strażnik fioletowa z koroną; poziom robi się czerwony, gdy potwór jest 3 poziomy nad bohaterem.\n- **Na telefonie** najmniejszy napis na ekranie walki ma 15–16 punktów (było 12–13).\n- **Próby w Play:** walka 111/111, pasywki i statusy 19/19, tabliczki w trzech krainach 17/17, konsola bez błędów.\n\n**Czego jeszcze brakuje do makiet Pawła:** wcięcia na końcach wstęg, rysowane wybuchy POW / CRIT (dziś prostsze), okrągły przycisk dźwięku, własne ikony umiejętności (ma ją tylko Kula ognia). LV i ranga są zakładkami nad kartą, a nie w rzędzie z nazwą — inaczej nazwa musiałaby być mniejsza.\n\nZrobione z gotowego zestawu Pawła (pigułki, płyty, promienie, gwiazdka); jego plików nie zmieniano.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-10T19:52:50+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/test_walki2/zrodla/InterfejsWalki2.luau",
+   "etykieta": "Ekran walki"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/las_potwory/zrodla/KlientPotworow.client.luau",
+   "etykieta": "Tabliczki"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}
