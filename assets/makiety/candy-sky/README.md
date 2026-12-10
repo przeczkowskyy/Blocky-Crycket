@@ -17,14 +17,14 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `10_okno_petow.jpg` | Okno petów: pojemność plecaka z „+”, założone pety i premie, siatka 6 × 3, karta wybranego peta, przyciski | D-259 (limit i „+”: pytanie 195) | przyjęte; **w grze od 9.12.2026** |
 | `11_okno_sklepu.jpg` | Sklep za Robuxy: BUNDLES, GAME PASSES, DIAMONDS na jednym ekranie, karty z ceną, handlarz zagląda zza okna | D-260 | w grze od 9.12 |
 | `12_teleport_etykiety.jpg` | Etykiety krain i guziki w stylu Candy Sky na istniejącym teleporcie przez chmury (zrzut z gry); zamknięta kraina z napisem LOCKED | D-261 | przyjęta 8.12; **w grze od 10.12.2026** jako nakładka `TeleportEtykietyClient` (teleport Karola bez zmian) |
-| `13_wybor_klasy.jpg` | Wybór klasy: żółty tytuł, karta klasy z ikoną i paskami statystyk, strzałki, PLAY (tło: zrzut sali z Edit) | pytanie 197 | czeka na ocenę |
-| `14_wybor_rasy.jpg` | Wybór rasy: karta klasy po lewej, panel ras po prawej (premia rasy, siedem kafelków, Półbóg PREMIUM) | pytanie 197 | czeka na ocenę |
-| `15_ekran_ladowania.jpg` | Ekran ładowania: nowe tło (koty, kuźnia, stoisko enchantera, farmienie, pety, krainy; wersja 2), miejsce na logo, pasek i wskazówka | pytanie 197 | czeka na ocenę |
-| `16_sala_koncept_z_ui.jpg` | Koncept jaśniejszej sali wyboru klasy z nałożonym UI z `13` (rysunek poglądowy, nie model) | pytanie 198 | czeka na decyzję |
-| `17_sala_koncept.jpg` | Ten sam koncept sali bez UI | pytanie 198 | czeka na decyzję |
-| `18_sala_model_z_ui.jpg` | Model podglądowy jasnej sali zbudowany w Studio, wersja przebudowana pod referencję `17` (zrzut z kamery wyboru klasy, tryb Edit) z nałożonym UI z `13` | pytanie 198 | czeka na decyzję |
-| `19_sala_model.jpg` | Ten sam zrzut modelu bez UI | pytanie 198 | czeka na decyzję |
-| `20_sala_model_szeroko.jpg` | Ten sam model z boku i z góry (łapa na podeście, lada ze stołkami, półki) | pytanie 198 | czeka na decyzję |
+| `13_wybor_klasy.jpg` | Wybór klasy: żółty tytuł, karta klasy z ikoną i paskami statystyk, strzałki, PLAY (tło: zrzut sali z Edit) | D-266 (pytanie 197) | **w grze od 10.12.2026** |
+| `14_wybor_rasy.jpg` | Wybór rasy: karta klasy po lewej, panel ras po prawej (premia rasy, siedem kafelków, Półbóg PREMIUM) | D-266 (pytanie 197) | **w grze od 10.12.2026** |
+| `15_ekran_ladowania.jpg` | Ekran ładowania: nowe tło (koty, kuźnia, stoisko enchantera, farmienie, pety, krainy; wersja 2), miejsce na logo, pasek i wskazówka | D-266 (pytanie 197) | **w grze od 10.12.2026** |
+| `16_sala_koncept_z_ui.jpg` | Koncept jaśniejszej sali wyboru klasy z nałożonym UI z `13` (rysunek poglądowy, nie model) | D-266 (pytanie 198) | przyjęta; **jasna sala w grze od 10.12.2026** |
+| `17_sala_koncept.jpg` | Ten sam koncept sali bez UI | D-266 (pytanie 198) | przyjęta; **jasna sala w grze od 10.12.2026** |
+| `18_sala_model_z_ui.jpg` | Model podglądowy jasnej sali zbudowany w Studio, wersja przebudowana pod referencję `17` (zrzut z kamery wyboru klasy, tryb Edit) z nałożonym UI z `13` | D-266 (pytanie 198) | przyjęta; **jasna sala w grze od 10.12.2026** |
+| `19_sala_model.jpg` | Ten sam zrzut modelu bez UI | D-266 (pytanie 198) | przyjęta; **jasna sala w grze od 10.12.2026** |
+| `20_sala_model_szeroko.jpg` | Ten sam model z boku i z góry (łapa na podeście, lada ze stołkami, półki) | D-266 (pytanie 198) | przyjęta; **jasna sala w grze od 10.12.2026** |
 | `21_kuznia.jpg` | Kuźnia, strona FORGE: katalog, gniazda składników, pasek LUCK, szanse rzadkości, składniki LOOT | pytanie 199 | **w grze od 9.12.2026** (budowa na polecenie Pawła); pytanie 199 otwarte |
 | `22_ulepszanie.jpg` | Kuźnia, strona UPGRADE według ocen statystyk (D-245, D-247): wybór statystyki, tor ocen F–SSS z celem i łączną szansą, UPGRADE z ceną rolki | pytanie 199 | **w grze od 9.12.2026** (budowa na polecenie Pawła); pytanie 199 otwarte |
 | `23_kolo_ulepszania.jpg` | Koło ocen, wersja 2: złota obręcz z lampkami, ciemny tor, pasek w barwie oceny na środku, tor ocen próby, licznik rolek, cena rolki | pytanie 199 | **w grze od 9.12.2026** (budowa na polecenie Pawła); pytanie 199 otwarte |
@@ -54,6 +54,7 @@ Uwagi:
 - Ramki rzadkości: w Indexie (`08`, `09`) obwódka ma ok. 5 px, na `02_ekwipunek.jpg` jeszcze ok. 9 px — przy budowie oba okna dostają cienką ramkę z Indexu.
 - Ikony 2D petów z `09_indeks_pets.jpg` leżą osobno w `assets/processed/PetyIkony2D/` (15 plików PNG i `podglad.jpg`), ikony jajek w `assets/processed/JajkaIkony2D/` (3 pliki PNG i `podglad.jpg`, od 8.12 wersja według modeli z gry). Ikony petów i jajek są wgrane do Roblox (8.12). Ikony okna petów (kłódka, plecak, znaczki) leżą w `assets/processed/PetyOknoIkony/`, obrazki krain w `assets/processed/TeleportKrainy/` (z wycofanego okna teleportu, niewykorzystane) — nie wgrane. Ikony sklepu to `assets/processed/SklepRobux/ShopIcon*.png` (wgrane 30.11).
 - Przycisk X: osobna, czysto wycięta część `czesci/przycisk_x.png` (bez cienia i białej resztki w rogu) — na makietach `02`, `05`, `06`, `08`, `09`; przyjęte (D-258). Narzędzie: `tools/ui_x_czysty.py`.
-- Tło ekranu ładowania z `15_ekran_ladowania.jpg` bez napisów leży w `assets/processed/EkranLadowania/KeyArtKoty.jpg` — wgrane 9.12.2026 po „tak” Pawła, ekran ładowania jeszcze nieprzebudowany.
+- Tło ekranu ładowania z `15_ekran_ladowania.jpg` bez napisów leży w `assets/processed/EkranLadowania/KeyArtKoty.jpg` — wgrane 9.12.2026 po „tak” Pawła; ekran ładowania przebudowany 10.12 (D-266).
 - Małe elementy (`12`, `26`, `27`): 12 części z jednego arkusza Higgsfield w `assets/processed/CandyMale/` (narzędzie `tools/male_candy_czesci.py`, podgląd `tools/male_candy_podglad.py`), wgrane 10.12 po „tak” Pawła; składa je moduł `src/client/CandyMale.luau` — pigułki z kawałków ImageRect, nie ScaleType.Slice (Slice ucinał dół niskich pigułek).
 - Starsze makiety (ciemne drzewko i sklep z 30.11.2026, wcześniejsze wersje kolorów drzewka) usunięte 8.12.2026 na prośbę Pawła — są w historii gita i w raportach panelu.
+- Wybór klasy i rasy oraz ekran ładowania (`13`–`15`): 25 części z jednego arkusza Higgsfield w `assets/processed/CandyWybor/` (narzędzia `tools/wybor_candy_czesci.py` i `tools/wybor_candy_gui.py`, podglądy `_podglad_klasa.jpg`, `_podglad_rasa.jpg`, `_podglad_ladowanie.jpg`), wgrane 10.12 po „tak” Pawła.

@@ -44,6 +44,9 @@ local stary = kontener:FindFirstChild("Scenka")
 if stary then
 	stary:Destroy()
 end
+-- Roblox liczy światła tylko wokół Camera.Focus; zrzut ekranu przestawia kamerę, ale nie punkt skupienia — bez tego
+-- lampy scenki raz świeciły, raz nie, i film „mrugał” (Paweł 10.12)
+workspace.CurrentCamera.Focus = SRODEK
 local folder = Instance.new("Folder")
 folder.Name = "Scenka"
 folder.Parent = kontener

@@ -4,7 +4,7 @@
 -- Wojownik STR/CON/ARMOR, Zwiadowca DEX + LUCK, Mag INT + LUCK (pasek pełny przy BAR_FULL). To opis klasy na
 -- ekranie. UWAGA: pakiet Karola swiat/stan_gracza rozdaje z tych liczb startowe punkty (procent puli) — każda
 -- klasa musi sumować się do 100 (inaczej StanGracza odrzuca rozkład: „suma_nie_100”).
--- Scena 3D: swiat/wybor_klasy/generuj.py (kontener Workspace/WyborKlasy). Projekt: B&C/UI/Selektor bohatera.md.
+-- Scena 3D: swiat/wybor_klasy_jasna/generuj.py (kontener Workspace/WyborKlasy; od 10.12.2026 jasna sala). Projekt: B&C/UI/Selektor bohatera.md.
 
 local ClassData = {}
 
@@ -40,7 +40,7 @@ function ClassData.byId(id: string): Class?
 	return nil
 end
 
--- scena (układ świata Studio; musi zgadzać się z swiat/wybor_klasy/generuj.py: PRZESUNIECIE, GORA_PODESTU, ujęcie a_gracz)
+-- scena (układ świata Studio; musi zgadzać się z swiat/wybor_klasy_jasna/generuj.py: PRZESUNIECIE, podest i kamera ze starej sali)
 ClassData.Scene = {
 	center = Vector3.new(0, 400 + 2.15, 4000), -- środek blatu podestu
 	ringRadius = 5.3, -- koło postaci
@@ -49,15 +49,18 @@ ClassData.Scene = {
 	camLook = Vector3.new(0, 405.5, 3997),
 	fov = 50,
 	parallax = 0.55, -- o ile studów kamera odsuwa się za myszką (głębia sali); 0 = wyłączone
-	-- nastrój sali: noc rozświetlona ogniem. Ustawiany tylko u gracza i tylko na czas ekranu (po PLAY wraca światło miejsca)
+	-- nastrój sali. Od 10.12.2026 jasna sala w dzień (Paweł: „zamieniamy starą salkę”, makieta 18): oświetlenie miejsca
+	-- zostaje (ambient i światło otoczenia nil = bez zmian), wyłączone są tylko mgła i Bloom miejsca, delikatny kolor.
+	-- Ustawiany tylko u gracza i tylko na czas ekranu (po PLAY wraca światło miejsca). Nocny nastrój starej sali (do
+	-- 10.12): ambient 62,54,88, envDiffuse/envSpecular 0, kontrast 0.1, nasycenie 0.12, ekspozycja −0.3.
 	mood = {
-		ambient = Color3.fromRGB(62, 54, 88),
-		envDiffuse = 0,
-		envSpecular = 0,
-		tint = Color3.fromRGB(255, 244, 232),
-		contrast = 0.1,
-		saturation = 0.12,
-		exposure = -0.3, -- korekta ekspozycji na czas ekranu (ujemna = ciemniej); Paweł 16.11: „zmniejszmy naświetlenie”
+		ambient = nil :: Color3?,
+		envDiffuse = nil :: number?,
+		envSpecular = nil :: number?,
+		tint = Color3.fromRGB(255, 251, 246),
+		contrast = 0.04,
+		saturation = 0.1,
+		exposure = 0,
 		-- poświata (Paweł 24.11: „żeby światła tak strasznie się nie glowowały”): własny Bloom słaby i tylko na
 		-- najjaśniejszych punktach, a Bloom miejsca (Lighting.Bloom, Intensity 1) wyłączony na czas ekranu
 		bloomIntensity = 0.1,

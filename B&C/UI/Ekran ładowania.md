@@ -6,6 +6,7 @@ implementacja: zbudowany w Roblox (ReplicatedFirst), 2026-11-11
 ---
 # Ekran ładowania
 
+- **Od 10.12.2026 (D-266, Paweł):** tło z kotami, kuźnią, stoiskiem enchantera, farmieniem, petami i krainami (makieta `assets/makiety/candy-sky/15_ekran_ladowania.jpg`), bez logo do czasu nazwy gry — opis niżej w sekcji „Wersja Candy Sky”. Poniższe trzy punkty to wersja z 11.11.
 - **Scena:** przerysowani bohaterowie ([[Rycerz]] i [[Kot-Mag]]) biegnący na rozwidleniu dróg między **krzywą Karczmą**, **świecącym Lochem** i **Zamkiem na wzgórzu**.
 - **Dół:** gruby, malarski pasek postępu stylizowany na pociągnięcie pędzla.
 - **Logo:** z koroną i napisem „BLOCKY & CRYCKET”.
@@ -34,7 +35,7 @@ Według dokumentacji kompozycja ekranu jest już wypracowana.
 - **Co wczytuje (9.12.2026, Karol: „to ważne”):** tylko obiekty z ReplicatedStorage, które mają coś do pobrania (siatki, obrazy, dźwięki, animacje, warianty materiałów, ubrania), paczkami po 50, i czeka na nie najwyżej 12 s (`MAX_REAL`); reszta dociąga się w tle. Wcześniej wczytywał wszystkie ok. 103 tys. obiektów paczkami po 25 i gra ładowała się minutami (koty ras `KotyRasSwiat` 72,7 tys., modele sali `WyborKlasyModele` 29,7 tys.). Próba w Play: 696 obiektów w 6,9 s, ekran zamknięty po 7,7 s. W konsoli wiersze `[Ladowanie]`. Przy przebudowie pod Candy Sky ten filtr zostaje.
 - Usunięto wcześniejsze wskazówki o Arenie i „Sklepie z magią”, bo tych mechanik nie ma w kanonie.
 
-## Wersja Candy Sky — nowe tło bez nazwy gry, makieta 8.12.2026 (propozycja, nic nie wdrożone)
+## Wersja Candy Sky — nowe tło bez nazwy gry, makieta 8.12.2026, w grze od 10.12.2026 (D-266)
 Polecenie Pawła z 8.12 (czat z agentem): ekran ładowania pod nowy styl, tło „pod koty, farmienie, forżowanie itemu” zamiast bloków i krykieta, na razie bez nazwy, tak żeby pokazywał mniej więcej wszystko, o czym jest gra. Raport `r-20261208-230117-f9ef`, pytanie 197, obraz `assets/makiety/candy-sky/15_ekran_ladowania.jpg`. Opis kanoniczny wyżej zostaje w mocy do decyzji.
 - **Tło:** trzy koty klas (Wojownik, Zwiadowca, Mag) biegną ścieżką; po lewej kuźnia z kotem-kowalem, a za nią stoisko enchantera (od wersji 2); po prawej kot walczy ze slimami i grzybami, wypadają złote rybki; pety przy bohaterach, gniazdo z jajkami; w tle krainy na wyspach w chmurach i miasteczko. Plik: `assets/processed/EkranLadowania/KeyArtKoty.jpg` (wpis `KeyArtKoty` w rejestrze grafik, nie wgrane).
 - **Wersja 2 (Paweł 8.12: „za tego standa z mieczami i tarczami koło kowala dać stoisko kota enchantera”), raport `r-20261208-230515-3b85`:** w miejscu stojaka stoi stoisko z gwiaździstym daszkiem — kot-enchanter z kosturem, miecz w kręgu run, księga i mikstury; mały stojak z trzema mieczami przed kuźnią został. Reszta obrazu bez zmian. Zdanie agenta: zgoda — stojak powtarzał kuźnię, a zaklinanie to osobny krok gry (D-214).
@@ -44,6 +45,7 @@ Polecenie Pawła z 8.12 (czat z agentem): ekran ładowania pod nowy styl, tło �
 - **Jak powstała:** dwie generacje w Higgsfield, po jednym wariancie (Nano Banana 2.1, 2K, 1,5 kredytu, zadania `8b35238b-fe79-4d37-8dff-904bdb3e30ed` i poprawka `83df06fb-16ac-47ab-a5fb-dceb3a59ae58`, razem 3 kredyty), pasek i napisy dołożone programem (`ladowanie_candy_makieta.py` w `scratchpad` sesji).
 
 ## Stan implementacji
+- [x] 2026-12-10 (Paweł, D-266): ekran ładowania jak na makiecie 15 — tło `KeyArtKoty`, „LOADING...”, pasek z łapką i procentem, pasek wskazówki z plakietką TIP, miejsce na logo puste (nazwy gry jeszcze nie ma). Źródło: `tools/studio/build_loading_screen.luau` (generuje `python tools/wybor_candy_gui.py ladowanie`; klient: `tools/studio/ekran_ladowania_klient.luau`, ta sama logika postępu co wcześniej). Domyślny ekran Robloxa znika dopiero po wczytaniu grafik (w pierwszym teście przez chwilę było widać miasto z samymi napisami). Wskazówki po angielsku — propozycja agenta. Test Play 10.12: ok. 10 s do końca ładowania
 - [x] Ilustracja tła (key-art gotowy w Figmie)
 - [x] Logo (w key-arcie)
 - [x] Tło wgrane do Roblox: `rbxassetid://129202798952612` (2026-11-11)

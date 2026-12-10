@@ -1,8 +1,9 @@
 --[[
 	ClassSelectClient — ekran wyboru klasy po ekranie ładowania (ScreenGui „ClassSelect”, src/gui/ClassSelect.model.json).
 	Projekt: B&C/UI/Selektor bohatera.md (propozycja). Dane: ReplicatedStorage.Shared.ClassData.
+	Od 10.12.2026 wygląd Candy Sky (makiety 13 i 14, części Shared.CandyWybor) i jasna sala (swiat/wybor_klasy_jasna).
 
-	- Kamera stoi w sali Workspace/WyborKlasy (swiat/wybor_klasy) i patrzy na podest.
+	- Kamera stoi w sali Workspace/WyborKlasy (swiat/wybor_klasy_jasna) i patrzy na podest.
 	- Trzy modele (kopie z ReplicatedStorage.WyborKlasyModele, tylko u tego gracza) stoją na kole na podeście;
 	  strzałki / klawisze ←→ (A/D) obracają koło o jedną klasę, wybrana stoi z przodu.
 	- Karta statystyk po lewej pokazuje wybraną klasę. PLAY (albo Enter) → serwer ustawia atrybut "Class",
@@ -25,6 +26,7 @@ local ClassData = require(RS:WaitForChild("Shared"):WaitForChild("ClassData"))
 local Icons = require(RS:WaitForChild("Shared"):WaitForChild("ClassSelectIcons"))
 local chooseEvent = RS:WaitForChild("ChooseClass")
 local RaceData = require(RS:WaitForChild("Shared"):WaitForChild("RaceData"))
+local Czesci = require(RS:WaitForChild("Shared"):WaitForChild("CandyWybor")) :: { [string]: string }
 local okIcons, RaceIcons = pcall(function()
 	return require(RS:WaitForChild("Shared"):WaitForChild("RaceIcons"))
 end)
@@ -39,6 +41,63 @@ local N = #CLASSES
 local QUICK = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 local POP = TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 local LOADING_TIMEOUT = 25
+
+------------------------------------------------------------ części Candy Sky (10.12.2026, makiety 13 i 14; GUI: tools/wybor_candy_gui.py)
+-- Paski, nagłówki i kafle są złożone z kawałków ImageRect L / M / R (src/gui/ClassSelect.model.json).
+local NAGLOWEK_KLASY = { Warrior = "WybNaglowekNiebieski", Scout = "WybNaglowekZielony", Mage = "WybNaglowekFioletowy" }
+local NAGLOWEK_RASY = { Human = "WybNaglowekNiebieski", Demon = "WybNaglowekCzerwony", DarkElf = "WybNaglowekFioletowy",
+	Elf = "WybNaglowekZielony", Demigod = "WybNaglowekSzary" } -- pozostałe: biały nagłówek w kolorze rasy
+local ZOLTY = Color3.fromRGB(255, 216, 74)
+-- części wczytane od razu: pierwszy obrót koła albo zmiana rasy nie pokazują pustego nagłówka
+task.spawn(function()
+	local lista = {}
+	for _, id in pairs(Czesci) do
+		table.insert(lista, id)
+	end
+	pcall(function()
+		game:GetService("ContentProvider"):PreloadAsync(lista)
+	end)
+end)
+local function kawalki(f: Instance, img: string?, kolor: Color3?)
+	for _, k in ipairs(f:GetChildren()) do
+		if k:IsA("ImageLabel") and (k.Name == "L" or k.Name == "M" or k.Name == "R") then
+			if img then
+				k.Image = img
+			end
+			k.ImageColor3 = kolor or Color3.new(1, 1, 1)
+		end
+	end
+end
+-- wypełnienie paska (p = 0..1 pełnej długości): końce zostają w skali wysokości, środek się rozciąga
+local function ustawPasek(fill: Frame, p: number)
+	local pelna, kl, kp = fill:GetAttribute("Pelna") or 1, fill:GetAttribute("KapL") or 0, fill:GetAttribute("KapP") or 0
+	local q = math.max(p, (kl + kp) * 1.05)
+	fill.Size = UDim2.new(pelna * q, 0, fill.Size.Y.Scale, 0)
+	local l, r = kl / q, kp / q
+	local L, M, Rr = fill:FindFirstChild("L") :: GuiObject?, fill:FindFirstChild("M") :: GuiObject?, fill:FindFirstChild("R") :: GuiObject?
+	if L then
+		L.Size = UDim2.new(l, 1, 1, 0)
+	end
+	if M then
+		M.Position = UDim2.fromScale(l, 0)
+		M.Size = UDim2.new(1 - l - r, Rr and 1 or 0, 1, 0)
+	end
+	if Rr then
+		Rr.Position = UDim2.fromScale(1 - r, 0)
+		Rr.Size = UDim2.fromScale(r, 1)
+	end
+end
+-- obrysy napisów rosną z ekranem (projekt 1920 px)
+local function obrysy()
+	local k = gui.AbsoluteSize.X / 1920
+	for _, d in ipairs(gui:GetDescendants()) do
+		if d:IsA("UIStroke") then
+			d.Thickness = (d:GetAttribute("BaseThickness") or 1) * k
+		end
+	end
+end
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(obrysy)
+obrysy()
 
 ------------------------------------------------------------ klasa już wybrana?
 -- Scenę (kamera, modele, nocne światło) skrypt ustawia od razu, jeszcze POD ekranem ładowania — światła sali zdążą się
@@ -69,7 +128,7 @@ if workspace.StreamingEnabled then
 	end
 end
 
------------------------------------------------------------- nastrój sali: noc i ogień (tylko u gracza, do PLAY)
+------------------------------------------------------------ nastrój sali (tylko u gracza, do PLAY)
 local MOOD = SC.mood
 local savedLighting: { [any]: any } = {}
 local moodEffects: { Instance } = {}
@@ -80,10 +139,17 @@ local function applyMood()
 	for _, k in ipairs({ "Ambient", "OutdoorAmbient", "EnvironmentDiffuseScale", "EnvironmentSpecularScale", "ExposureCompensation" }) do
 		savedLighting[k] = (Lighting :: any)[k]
 	end
-	Lighting.Ambient = MOOD.ambient
-	Lighting.OutdoorAmbient = MOOD.ambient
-	Lighting.EnvironmentDiffuseScale = MOOD.envDiffuse
-	Lighting.EnvironmentSpecularScale = MOOD.envSpecular
+	-- pola nil = bez zmian (jasna sala od 10.12 zostawia oświetlenie miejsca)
+	if MOOD.ambient then
+		Lighting.Ambient = MOOD.ambient
+		Lighting.OutdoorAmbient = MOOD.ambient
+	end
+	if MOOD.envDiffuse then
+		Lighting.EnvironmentDiffuseScale = MOOD.envDiffuse
+	end
+	if MOOD.envSpecular then
+		Lighting.EnvironmentSpecularScale = MOOD.envSpecular
+	end
 	Lighting.ExposureCompensation = savedLighting.ExposureCompensation + (MOOD.exposure or 0)
 	for _, a in ipairs(Lighting:GetChildren()) do
 		if a:IsA("Atmosphere") then -- mgła miejsca zszarzałaby głąb sali
@@ -280,23 +346,43 @@ end
 local function showClass(animate: boolean)
 	local c = CLASSES[index]
 	card.ClassTitle.Text = c.name
-	-- kolor klasy: nazwa i paski (Wojownik niebieski, Zwiadowca zielony, Mag fioletowy)
-	local top, bottom = c.color[1], c.color[2]
-	card.ClassTitle.TextColor3 = top
-	local grad = ColorSequence.new(top, bottom)
 	card.Subtitle.Text = c.subtitle
-	card.Emblem.Image = Icons[c.emblem] or ""
+	-- kolor klasy: nagłówek karty i paski (Wojownik niebieski, Zwiadowca zielony, Mag fioletowy — Paweł 17.11)
+	kawalki(card.Header, Czesci[NAGLOWEK_KLASY[c.id] or "WybNaglowekNiebieski"])
+	local emb = card:FindFirstChild("EmblemClip")
+	local portret = emb and emb:FindFirstChild("Portrait", true)
+	if portret then
+		(portret :: ImageLabel).Image = Icons[c.emblem] or ""
+	end
+	local kolorPaska = c.color[2]:Lerp(c.color[1], 0.35)
 	for s = 1, 6 do
-		local fill = card["Bar" .. s].Fill
-		local g = fill:FindFirstChildOfClass("UIGradient")
-		if g then
-			g.Color = grad
-		end
-		local goal = UDim2.fromScale(math.clamp(c.stats[s] / ClassData.BAR_FULL, 0.04, 1), 1)
+		local fill = card["Bar" .. s].Fill :: Frame
+		kawalki(fill, nil, kolorPaska)
+		local cel = math.clamp(c.stats[s] / ClassData.BAR_FULL, 0, 1)
+		local stary = fill:GetAttribute("Postep") or cel
+		fill:SetAttribute("Postep", cel)
 		if animate then
-			TS:Create(fill, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = goal }):Play()
+			local v = Instance.new("NumberValue")
+			v.Value = stary
+			v.Changed:Connect(function(x)
+				ustawPasek(fill, x)
+			end)
+			local tw = TS:Create(v, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Value = cel })
+			tw.Completed:Connect(function()
+				v:Destroy()
+			end)
+			tw:Play()
 		else
-			fill.Size = goal
+			ustawPasek(fill, cel)
+		end
+	end
+	local kropki = gui:FindFirstChild("Dots")
+	if kropki then
+		for i = 1, N do
+			local d = kropki:FindFirstChild("Dot" .. i) :: ImageLabel?
+			if d then
+				d.Image = Czesci[i == index and "WybKropka" or "WybKropkaPusta"]
+			end
 		end
 	end
 	if animate then
@@ -566,8 +652,16 @@ local function showRace(animate: boolean)
 		return
 	end
 	racePanel.RaceName.Text = r.name
-	racePanel.RaceName.TextColor3 = r.color
 	racePanel.RaceTrait.Text = r.trait
+	local nag = NAGLOWEK_RASY[r.id]
+	kawalki(racePanel.Header, Czesci[nag or "WybNaglowekBialy"], (not nag) and r.color or nil)
+	for _, rr in ipairs(RaceData.Races) do
+		local b = racePanel:FindFirstChild("Race" .. rr.id)
+		local podpis = b and b:FindFirstChild("NameLabel") :: TextLabel?
+		if podpis then
+			podpis.TextColor3 = if rr.id == r.id then ZOLTY else Color3.new(1, 1, 1)
+		end
+	end
 	local btn = racePanel:FindFirstChild("Race" .. r.id)
 	if btn then
 		local ring = racePanel.SelectedRing
@@ -627,6 +721,10 @@ local function enterRace()
 	end
 	mode = "race"
 	-- znikają strzałki i bohaterowie klas; na podeście jeden goły model (z kopii WyborKlasyModele.Base)
+	local kropki = gui:FindFirstChild("Dots")
+	if kropki then
+		kropki.Visible = false
+	end
 	for _, name in ipairs({ "ArrowLeft", "ArrowRight" }) do
 		local b = gui:FindFirstChild(name)
 		local sc = b and b:FindFirstChildWhichIsA("UIScale")
@@ -663,8 +761,9 @@ local function enterRace()
 	for i, r in ipairs(RaceData.Races) do
 		local b = racePanel:FindFirstChild("Race" .. r.id)
 		if b then
-			if okIcons and RaceIcons[r.icon] then
-				b.Image = RaceIcons[r.icon]
+			local portret = b:FindFirstChild("Portrait", true)
+			if portret and okIcons and RaceIcons[r.icon] then
+				(portret :: ImageLabel).Image = RaceIcons[r.icon]
 			end
 			local sc = b:FindFirstChildWhichIsA("UIScale")
 			if sc then

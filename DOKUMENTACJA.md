@@ -214,7 +214,7 @@ TavernQuestGui (ScreenGui)
 ```
 
 ### 5.4 Selektor bohatera 💡
-Nie ma go w kanonie (propozycja Pawła z 16.11.2026). Po ekranie ładowania gracz wybiera klasę (Wojownik, Zwiadowca, Mag): trzy modele 3D stoją na kole na podeście w sali karczmy-zamku z klocków (`swiat/wybor_klasy/generuj.py` → `Workspace/WyborKlasy`), strzałki obracają koło, po lewej karta statystyk, na dole PLAY. Na czas ekranu gracz ma u siebie nocne światło sali, a inne okna są schowane; po PLAY serwer ustawia atrybut `Class` i pokazuje się HUD. Kod: `ClassSelectClient`, `ClassSelect.server`, `ClassData`; wdrożenie: `tools/studio/deploy_classselect.py`. Wybór nie jest jeszcze zapisywany.
+Nie ma go w kanonie (propozycja Pawła z 16.11.2026). Po ekranie ładowania gracz wybiera klasę (Wojownik, Zwiadowca, Mag): trzy modele 3D stoją na kole na podeście w jasnej sali z klocków (od 10.12.2026, D-266: `swiat/wybor_klasy_jasna/generuj.py` → `Workspace/WyborKlasy`; stara nocna sala: `swiat/wybor_klasy`), strzałki obracają koło, po lewej karta statystyk, na dole PLAY. Okna w stylu Candy Sky z makiet 13 i 14 (`tools/wybor_candy_gui.py`). Na czas ekranu gracz ma u siebie dzienny nastrój sali, a inne okna są schowane; po PLAY serwer ustawia atrybut `Class` i pokazuje się HUD. Kod: `ClassSelectClient`, `ClassSelect.server`, `ClassData`; wdrożenie: `tools/studio/deploy_classselect.py`. Wybór nie jest jeszcze zapisywany.
 
 ### 5.5 Mapa teleportacji 💡
 Przycisk Teleport w HUD otwiera okno z mapą miasteczka 2D (16:9) w drewniano-złotej ramce z X w prawym górnym rogu. Nad budynkami są piny lokacji (`ImageButton` pozycjonowane w Scale względem mapy), a kliknięcie pinu teleportuje gracza przez RemoteEvent. Napisy i stany pinów (hover, blokada) są natywne. Prompty Higgsfield na mapę i piny są w notatce.

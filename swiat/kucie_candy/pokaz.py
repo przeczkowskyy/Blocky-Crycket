@@ -14,6 +14,7 @@ Okno Studio musi być widoczne (w tle zrzut wychodzi czarny).
 import argparse
 import os
 import sys
+import time
 
 TU = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(TU))
@@ -83,6 +84,9 @@ def main():
             n = int(round(5.8 * a.fps)) + a.fps // 2
             for i in range(n):
                 luau(kod("kadr", min(i / float(a.fps), 5.8)))
+                # scenka stawia światła od nowa w każdej klatce — silnik przelicza je z opóźnieniem; bez pauzy
+                # część klatek wychodziła ciemnoniebieska i film „mrugał” (Paweł 10.12)
+                time.sleep(0.7)
                 r = s.call("screen_capture", {"studio_id": sid, "capture_id": "film_%d" % i,
                                               "camera_position": swiat(KAMERA), "look_at_position": swiat(CEL)}, timeout=120)
                 if r["is_error"] or not r["images"]:
@@ -106,6 +110,7 @@ def main():
         pliki = []
         for i, t in enumerate(float(x) for x in a.czasy.split(",")):
             print(luau(kod("kadr", t)))
+            time.sleep(0.7)  # światła muszą się przeliczyć przed zrzutem
             r = s.call("screen_capture", {"studio_id": sid, "capture_id": "kucie_%d" % i,
                                           "camera_position": swiat(KAMERA), "look_at_position": swiat(CEL)}, timeout=120)
             if r["is_error"] or not r["images"]:

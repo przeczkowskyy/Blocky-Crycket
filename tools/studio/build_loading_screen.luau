@@ -1,163 +1,273 @@
 --[[
-	BLOCKY & CRYCKET — Loading Screen + Progress Bar (build script)
-	Run in Roblox Studio (Edit) via MCP execute_luau or the Command Bar.
-	Creates ONLY: ReplicatedFirst.LoadingScreen (ScreenGui template) + ReplicatedFirst.LoadingClient (LocalScript).
-	ReplicatedFirst is NOT mapped by Rojo — this file is the reproducible source of those two objects.
-	Design: Figma BbLd4jDnvxAmOWZN1hAZQJ node 2:2 (bar) / 2:75 (screen). Vault: B&C/UI/Ekran ładowania.md
+	BLOCKY & CRYCKET — ekran ładowania w stylu Candy Sky (makieta assets/makiety/candy-sky/15_ekran_ladowania.jpg,
+	Paweł 10.12.2026: „założyć nowego loading screena […] z makiety”; nazwy gry jeszcze nie ma — miejsce na logo puste).
+	WYGENEROWANE przez: python tools/wybor_candy_gui.py ladowanie  (GUI z drzewa w tym narzędziu, klient z
+	tools/studio/ekran_ladowania_klient.luau) — nie edytuj ręcznie. Uruchom w Studio (Edit):
+		python tools/studio_mcp.py luau tools/studio/build_loading_screen.luau
+	Tworzy TYLKO ReplicatedFirst.LoadingScreen (szablon ScreenGui) i ReplicatedFirst.LoadingClient (LocalScript).
+	ReplicatedFirst nie jest mapowany przez Rojo. Notatka: B&C/UI/Ekran ładowania.md
 ]]
-
+local CHS = game:GetService("ChangeHistoryService")
 local RF = game:GetService("ReplicatedFirst")
+CHS:SetWaypoint("Ekran ladowania: przed")
 for _, n in ipairs({ "LoadingScreen", "LoadingClient" }) do
 	local o = RF:FindFirstChild(n)
 	if o then o:Destroy() end
 end
-
-local BG_IMAGE = "rbxassetid://129202798952612" -- key-art (Figma 2:76), wgrany 2026-11-11
-local DW, DH = 1600, 300
-local INK = Color3.fromRGB(43, 26, 16)
-local function rgb(h) return Color3.fromHex(h) end
-
-local function new(class, props, parent)
-	local o = Instance.new(class)
-	for k, v in pairs(props) do o[k] = v end
-	o.Parent = parent
-	return o
-end
-local function place(o, pw, ph, x, y, w, h)
-	o.Position = UDim2.fromScale(x / pw, y / ph)
-	o.Size = UDim2.fromScale(w / pw, h / ph)
-	return o
-end
-local function corner(o, r, shortSide) new("UICorner", { CornerRadius = UDim.new(r / shortSide, 0) }, o) end
-local function stroke(o, px, contextual)
-	local s = new("UIStroke", { Color = INK, Thickness = px, LineJoinMode = Enum.LineJoinMode.Round,
-		ApplyStrokeMode = contextual and Enum.ApplyStrokeMode.Contextual or Enum.ApplyStrokeMode.Border }, o)
-	s:SetAttribute("BaseThickness", px)
-	return s
-end
-local function grad(o, stops, rot)
-	local kp = {}
-	for _, s in ipairs(stops) do table.insert(kp, ColorSequenceKeypoint.new(s[1], rgb(s[2]))) end
-	return new("UIGradient", { Color = ColorSequence.new(kp), Rotation = rot or 90 }, o)
-end
-local function frame(parent, pw, ph, x, y, w, h, color, name)
-	local f = new("Frame", { Name = name or "Frame", BackgroundColor3 = color or Color3.new(1, 1, 1), BorderSizePixel = 0 }, parent)
-	return place(f, pw, ph, x, y, w, h)
-end
-local function label(parent, name, text, font, color, strokePx, x, y, w, h)
-	local shadow = new("TextLabel", { Name = name .. "Shadow", Text = text, FontFace = font, TextScaled = true,
-		TextColor3 = INK, BackgroundTransparency = 1, TextTransparency = 0.4, ZIndex = 9 }, parent)
-	place(shadow, DW, DH, x, y + 6, w, h)
-	local t = new("TextLabel", { Name = name, Text = text, FontFace = font, TextScaled = true,
-		TextColor3 = color, BackgroundTransparency = 1, ZIndex = 10 }, parent)
-	place(t, DW, DH, x, y, w, h)
-	stroke(t, strokePx, true)
-	return t, shadow
-end
-
--- ScreenGui
-local gui = new("ScreenGui", { Name = "LoadingScreen", IgnoreGuiInset = true, ResetOnSpawn = false,
-	DisplayOrder = 100, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, RF)
-new("ImageLabel", { Name = "Background", Image = BG_IMAGE, ScaleType = Enum.ScaleType.Crop,
-	Size = UDim2.fromScale(1, 1), BackgroundColor3 = rgb("#2A1E4A"), BorderSizePixel = 0 }, gui)
-local vig = new("Frame", { Name = "Vignette", BackgroundColor3 = rgb("#0E0820"), BorderSizePixel = 0,
-	AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.fromScale(1, 0.3) }, gui)
-new("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({
-	NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(1, 0.25) }) }, vig)
-
--- Bar root
-local bar = new("Frame", { Name = "ProgressBar", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1),
-	Position = UDim2.fromScale(0.5, 0.974), Size = UDim2.fromScale(0.58, 0.2) }, gui)
-new("UIAspectRatioConstraint", { AspectRatio = DW / DH }, bar)
-
-local LUCKY = Font.fromEnum(Enum.Font.LuckiestGuy)
-local PIXEL = Font.fromEnum(Enum.Font.Arcade)
-
-label(bar, "Label", "ŁADOWANIE PRZYGODY...", LUCKY, rgb("#FFF1BF"), 4, 300, 0, 1000, 70)
-
--- Stone frame
-local stone = frame(bar, DW, DH, 0, 86, 1600, 144, Color3.new(1, 1, 1), "StoneFrame")
-stone.ZIndex = 1
-corner(stone, 30, 144); stroke(stone, 4)
-grad(stone, { { 0, "#B9BEC8" }, { 0.5, "#8D929E" }, { 1, "#5F6470" } })
-local stoneShadow = frame(bar, DW, DH, 0, 96, 1600, 144, INK, "StoneShadow")
-stoneShadow.BackgroundTransparency = 0.45; stoneShadow.ZIndex = 0; corner(stoneShadow, 30, 144)
--- Figma: small dark slots notched into the stone's top and bottom edges
-for i, p in ipairs({ { 180, 92 }, { 830, 92 }, { 1020, 92 }, { 340, 218 }, { 580, 218 }, { 1270, 218 } }) do
-	local s = frame(bar, DW, DH, p[1], p[2], 30, 8, rgb("#5A5F6B"), "Slot" .. i)
-	s.ZIndex = 2; corner(s, 2, 8)
-end
-for i, p in ipairs({ { 26, 104 }, { 1554, 104 }, { 26, 192 }, { 1554, 192 } }) do
-	local r = frame(bar, DW, DH, p[1], p[2], 20, 20, Color3.new(1, 1, 1), "Rivet" .. i)
-	r.ZIndex = 2; corner(r, 10, 20); stroke(r, 2)
-	grad(r, { { 0, "#E3E6EC" }, { 1, "#7C8190" } })
-end
-
--- Track (wood)
-local TW, TH = 1460, 80
-local track = frame(bar, DW, DH, 70, 118, TW, TH, Color3.new(1, 1, 1), "Track")
-track.ZIndex = 3; track.ClipsDescendants = true; corner(track, 18, TH); stroke(track, 3)
-grad(track, { { 0, "#6E4627" }, { 1, "#4A2D17" } })
-for i = 1, 9 do
-	local p = frame(track, TW, TH, i * 146 - 2, 0, 4, TH, rgb("#2E1A0C"), "Plank" .. i)
-	p.BackgroundTransparency = 0.45; p.ZIndex = 3
-end
-
--- Fill
-local fill = new("CanvasGroup", { Name = "Fill", BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0,
-	Size = UDim2.fromScale(0.68, 1), ZIndex = 4 }, track)
-corner(fill, 18, TH)
-grad(fill, { { 0, "#1BA9DA" }, { 1, "#41F5D6" } }, 0)
-local inner = new("Frame", { Name = "Inner", BackgroundTransparency = 1, Size = UDim2.new(0, 1000, 1, 0) }, fill)
-for i = 0, 28 do
-	local s = new("Frame", { Name = "Stripe", BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.84,
-		BorderSizePixel = 0, Rotation = -30, ZIndex = 5 }, inner)
-	s.Position = UDim2.fromScale((i * 56 - 40) / TW, -0.25); s.Size = UDim2.fromScale(22 / TW, 1.6)
-end
-local hl = new("Frame", { Name = "Highlight", BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.5,
-	BorderSizePixel = 0, ZIndex = 6 }, fill)
-corner(hl, 8, 16)
-hl.Position = UDim2.new(0.01, 0, 9 / TH, 0); hl.Size = UDim2.new(0.98, 0, 16 / TH, 0)
-new("Frame", { Name = "Shade", BackgroundColor3 = rgb("#0B5E86"), BackgroundTransparency = 0.65,
-	BorderSizePixel = 0, ZIndex = 6, Position = UDim2.fromScale(0, 62 / TH), Size = UDim2.fromScale(1, 18 / TH) }, fill)
-stroke(fill, 2.5)
-
--- Spark (pixel cross)
-local spark = new("Frame", { Name = "Spark", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.fromScale((70 + TW * 0.68) / DW, 158 / DH), Size = UDim2.fromScale(56 / DW, 56 / DH), ZIndex = 8 }, bar)
-new("UIAspectRatioConstraint", { AspectRatio = 1 }, spark)
-for _, c in ipairs({ { 3, 0 }, { 3, 1 }, { 3, 2 }, { 0, 3 }, { 1, 3 }, { 2, 3 }, { 3, 3 }, { 4, 3 }, { 5, 3 }, { 6, 3 }, { 3, 4 }, { 3, 5 }, { 3, 6 } }) do
-	local d = math.abs(c[1] - 3) + math.abs(c[2] - 3)
-	local px = new("Frame", { BorderSizePixel = 0, ZIndex = 8, BackgroundColor3 = d > 2 and rgb("#FFE46B") or Color3.new(1, 1, 1) }, spark)
-	px.Position = UDim2.fromScale(c[1] / 7, c[2] / 7); px.Size = UDim2.fromScale(1 / 7, 1 / 7)
-end
-
--- Gems
-local function gem(cx, name)
-	local g = new("Frame", { Name = name, BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(cx / DW, 158 / DH), Size = UDim2.fromScale(110 / DW, 110 / DH), ZIndex = 9 }, bar)
-	new("UIAspectRatioConstraint", { AspectRatio = 1 }, g)
-	local function rhomb(sz, stops, sw, z)
-		local r = new("Frame", { BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, Rotation = 45, ZIndex = z,
-			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(sz / 110, sz / 110) }, g)
-		corner(r, sz * 0.16, sz); stroke(r, sw); grad(r, stops)
-		return r
-	end
-	rhomb(74, { { 0, "#FFE07A" }, { 1, "#D18A12" } }, 3.5, 9).Name = "GoldRim"
-	rhomb(46, { { 0, "#F2A6FF" }, { 0.5, "#B54BF0" }, { 1, "#6A1FB8" } }, 2, 10).Name = "Amethyst"
-	local sh = new("Frame", { Name = "Shine", BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.1,
-		BorderSizePixel = 0, Rotation = 45, ZIndex = 11, AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0.44, 0.4), Size = UDim2.fromScale(12 / 110, 12 / 110) }, g)
-	corner(sh, 3, 12)
-end
-gem(4, "GemL"); gem(1596, "GemR")
-
-local pct = label(bar, "Percent", "68%", LUCKY, rgb("#FFD23F"), 4, 650, 124, 300, 66)
-pct.ZIndex = 12; bar:FindFirstChild("PercentShadow").ZIndex = 11
-label(bar, "Tip", "WSKAZÓWKA: Twierdza produkuje złoto, nawet gdy jesteś w dungeonie!", PIXEL, Color3.new(1, 1, 1), 2.5, 150, 250, 1300, 42)
-
--- Runtime LocalScript
-local client = new("LocalScript", { Name = "LoadingClient" }, RF)
+local o1 = Instance.new("ScreenGui")
+o1.Name = "LoadingScreen"
+o1.Enabled = true
+o1.ResetOnSpawn = false
+o1.IgnoreGuiInset = true
+o1.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+o1.DisplayOrder = 100
+local o2 = Instance.new("ImageLabel")
+o2.Name = "Background"
+o2.Position = UDim2.new(0.0, 0, 0.0, 0)
+o2.Size = UDim2.new(1.0, 0, 1.0, 0)
+o2.BorderSizePixel = 0
+o2.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o2.BackgroundTransparency = 1
+o2.ZIndex = 1
+o2.Image = "rbxassetid://114606283590758"
+o2.ScaleType = Enum.ScaleType.Crop
+o2.Parent = o1
+local o3 = Instance.new("Frame")
+o3.Name = "BottomShade"
+o3.Position = UDim2.new(0.0, 0, 0.7963, 0)
+o3.Size = UDim2.new(1.0, 0, 0.2037, 0)
+o3.BorderSizePixel = 0
+o3.BackgroundColor3 = Color3.new(0.0431, 0.0627, 0.1882)
+o3.BackgroundTransparency = 0.35
+o3.ZIndex = 2
+local o4 = Instance.new("UIGradient")
+o4.Name = "UIGradient"
+o4.Rotation = 90
+o4.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(1, 0)})
+o4.Parent = o3
+o3.Parent = o1
+local o5 = Instance.new("Frame")
+o5.Name = "ProgressBar"
+o5.Position = UDim2.new(0.5, 0, 1.01111, 0)
+o5.Size = UDim2.new(0.6125, 0, 0.16667, 0)
+o5.BorderSizePixel = 0
+o5.AnchorPoint = Vector2.new(0.5, 1)
+o5.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o5.BackgroundTransparency = 1
+o5.ZIndex = 3
+local o6 = Instance.new("UIAspectRatioConstraint")
+o6.Name = "UIAspectRatioConstraint"
+o6.AspectRatio = 6.5333
+o6.AspectType = Enum.AspectType.FitWithinMaxSize
+o6.Parent = o5
+local o7 = Instance.new("TextLabel")
+o7.Name = "Loading"
+o7.Position = UDim2.new(0.0085, 0, 0.02222, 0)
+o7.Size = UDim2.new(0.22109, 0, 0.18889, 0)
+o7.BorderSizePixel = 0
+o7.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o7.BackgroundTransparency = 1
+o7.Text = "LOADING..."
+o7.TextScaled = true
+o7.TextColor3 = Color3.new(1.0, 1.0, 1.0)
+o7.TextXAlignment = Enum.TextXAlignment.Center
+o7.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+local o8 = Instance.new("UIStroke")
+o8.Name = "UIStroke"
+o8.Color = Color3.new(0.102, 0.1059, 0.2275)
+o8.Thickness = 3
+o8.LineJoinMode = Enum.LineJoinMode.Round
+o8:SetAttribute("BaseThickness", 3)
+o8.Parent = o7
+o7.Parent = o5
+local o9 = Instance.new("Frame")
+o9.Name = "Track"
+o9.Position = UDim2.new(0.0, 0, 0.24444, 0)
+o9.Size = UDim2.new(1.0, 0, 0.34444, 0)
+o9.BorderSizePixel = 0
+o9.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o9.BackgroundTransparency = 1
+o9:SetAttribute("KapL", 0.02596)
+o9:SetAttribute("KapP", 0.02596)
+local o10 = Instance.new("ImageLabel")
+o10.Name = "L"
+o10.Position = UDim2.new(0.0, 0, 0.0, 0)
+o10.Size = UDim2.new(0.02596, 1, 1.0, 0)
+o10.BorderSizePixel = 0
+o10.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o10.BackgroundTransparency = 1
+o10.Image = "rbxassetid://111339441852480"
+o10.ScaleType = Enum.ScaleType.Stretch
+o10.ImageRectOffset = Vector2.new(0, 0)
+o10.ImageRectSize = Vector2.new(97, 197)
+o10.Parent = o9
+local o11 = Instance.new("ImageLabel")
+o11.Name = "M"
+o11.Position = UDim2.new(0.02596, 0, 0.0, 0)
+o11.Size = UDim2.new(0.94808, 1, 1.0, 0)
+o11.BorderSizePixel = 0
+o11.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o11.BackgroundTransparency = 1
+o11.Image = "rbxassetid://111339441852480"
+o11.ScaleType = Enum.ScaleType.Stretch
+o11.ImageRectOffset = Vector2.new(97, 0)
+o11.ImageRectSize = Vector2.new(830, 197)
+o11.Parent = o9
+local o12 = Instance.new("ImageLabel")
+o12.Name = "R"
+o12.Position = UDim2.new(0.97404, 0, 0.0, 0)
+o12.Size = UDim2.new(0.02596, 0, 1.0, 0)
+o12.BorderSizePixel = 0
+o12.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o12.BackgroundTransparency = 1
+o12.Image = "rbxassetid://111339441852480"
+o12.ScaleType = Enum.ScaleType.Stretch
+o12.ImageRectOffset = Vector2.new(927, 0)
+o12.ImageRectSize = Vector2.new(97, 197)
+o12.Parent = o9
+local o13 = Instance.new("Frame")
+o13.Name = "Fill"
+o13.Position = UDim2.new(0.00685, 0, 0.13, 0)
+o13.Size = UDim2.new(0.63123, 0, 0.74, 0)
+o13.BorderSizePixel = 0
+o13.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o13.BackgroundTransparency = 1
+o13:SetAttribute("KapL", 0.01958)
+o13:SetAttribute("KapP", 0.0)
+o13:SetAttribute("Pelna", 0.98629)
+local o14 = Instance.new("ImageLabel")
+o14.Name = "L"
+o14.Position = UDim2.new(0.0, 0, 0.0, 0)
+o14.Size = UDim2.new(0.0306, 1, 1.0, 0)
+o14.BorderSizePixel = 0
+o14.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o14.BackgroundTransparency = 1
+o14.Image = "rbxassetid://125038876276051"
+o14.ScaleType = Enum.ScaleType.Stretch
+o14.ImageRectOffset = Vector2.new(0, 0)
+o14.ImageRectSize = Vector2.new(101, 204)
+o14.Parent = o13
+local o15 = Instance.new("ImageLabel")
+o15.Name = "M"
+o15.Position = UDim2.new(0.0306, 0, 0.0, 0)
+o15.Size = UDim2.new(0.9694, 0, 1.0, 0)
+o15.BorderSizePixel = 0
+o15.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o15.BackgroundTransparency = 1
+o15.Image = "rbxassetid://125038876276051"
+o15.ScaleType = Enum.ScaleType.Stretch
+o15.ImageRectOffset = Vector2.new(101, 0)
+o15.ImageRectSize = Vector2.new(923, 204)
+o15.Parent = o13
+o13.Parent = o9
+o9.Parent = o5
+local o16 = Instance.new("ImageLabel")
+o16.Name = "Knob"
+o16.Position = UDim2.new(0.63808, 0, 0.41667, 0)
+o16.Size = UDim2.new(0.06959, 0, 0.45467, 0)
+o16.BorderSizePixel = 0
+o16.AnchorPoint = Vector2.new(0.5, 0.5)
+o16.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o16.BackgroundTransparency = 1
+o16.Image = "rbxassetid://78060377191019"
+o16.ScaleType = Enum.ScaleType.Stretch
+o16.Parent = o5
+local o17 = Instance.new("TextLabel")
+o17.Name = "Percent"
+o17.Position = UDim2.new(0.43197, 0, 0.30644, 0)
+o17.Size = UDim2.new(0.13605, 0, 0.22044, 0)
+o17.BorderSizePixel = 0
+o17.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o17.BackgroundTransparency = 1
+o17.Text = "64%"
+o17.TextScaled = true
+o17.TextColor3 = Color3.new(1.0, 1.0, 1.0)
+o17.TextXAlignment = Enum.TextXAlignment.Center
+o17.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+local o18 = Instance.new("UIStroke")
+o18.Name = "UIStroke"
+o18.Color = Color3.new(0.102, 0.1059, 0.2275)
+o18.Thickness = 3
+o18.LineJoinMode = Enum.LineJoinMode.Round
+o18:SetAttribute("BaseThickness", 3)
+o18.Parent = o17
+o17.Parent = o5
+local o19 = Instance.new("Frame")
+o19.Name = "TipBar"
+o19.Position = UDim2.new(0.11735, 0, 0.66667, 0)
+o19.Size = UDim2.new(0.76531, 0, 0.25556, 0)
+o19.BorderSizePixel = 0
+o19.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o19.BackgroundTransparency = 1
+o19:SetAttribute("KapL", 0.07705)
+o19:SetAttribute("KapP", 0.02517)
+local o20 = Instance.new("ImageLabel")
+o20.Name = "L"
+o20.Position = UDim2.new(0.0, 0, 0.0, 0)
+o20.Size = UDim2.new(0.07705, 1, 1.0, 0)
+o20.BorderSizePixel = 0
+o20.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o20.BackgroundTransparency = 1
+o20.Image = "rbxassetid://106698880426546"
+o20.ScaleType = Enum.ScaleType.Stretch
+o20.ImageRectOffset = Vector2.new(0, 0)
+o20.ImageRectSize = Vector2.new(300, 199)
+o20.Parent = o19
+local o21 = Instance.new("ImageLabel")
+o21.Name = "M"
+o21.Position = UDim2.new(0.07705, 0, 0.0, 0)
+o21.Size = UDim2.new(0.89778, 1, 1.0, 0)
+o21.BorderSizePixel = 0
+o21.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o21.BackgroundTransparency = 1
+o21.Image = "rbxassetid://106698880426546"
+o21.ScaleType = Enum.ScaleType.Stretch
+o21.ImageRectOffset = Vector2.new(300, 0)
+o21.ImageRectSize = Vector2.new(626, 199)
+o21.Parent = o19
+local o22 = Instance.new("ImageLabel")
+o22.Name = "R"
+o22.Position = UDim2.new(0.97483, 0, 0.0, 0)
+o22.Size = UDim2.new(0.02517, 0, 1.0, 0)
+o22.BorderSizePixel = 0
+o22.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o22.BackgroundTransparency = 1
+o22.Image = "rbxassetid://106698880426546"
+o22.ScaleType = Enum.ScaleType.Stretch
+o22.ImageRectOffset = Vector2.new(926, 0)
+o22.ImageRectSize = Vector2.new(98, 199)
+o22.Parent = o19
+local o23 = Instance.new("TextLabel")
+o23.Name = "TipTag"
+o23.Position = UDim2.new(0.01333, 0, 0.17391, 0)
+o23.Size = UDim2.new(0.05333, 0, 0.65217, 0)
+o23.BorderSizePixel = 0
+o23.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o23.BackgroundTransparency = 1
+o23.Text = "TIP"
+o23.TextScaled = true
+o23.TextColor3 = Color3.new(0.1176, 0.1451, 0.3451)
+o23.TextXAlignment = Enum.TextXAlignment.Center
+o23.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+o23.Parent = o19
+local o24 = Instance.new("TextLabel")
+o24.Name = "Tip"
+o24.Position = UDim2.new(0.1, 0, 0.19565, 0)
+o24.Size = UDim2.new(0.86667, 0, 0.6087, 0)
+o24.BorderSizePixel = 0
+o24.BackgroundColor3 = Color3.new(1.0, 1.0, 1.0)
+o24.BackgroundTransparency = 1
+o24.Text = "Pets in your team give bonuses in every fight"
+o24.TextScaled = true
+o24.TextColor3 = Color3.new(1.0, 1.0, 1.0)
+o24.TextXAlignment = Enum.TextXAlignment.Center
+o24.FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json")
+o24.Parent = o19
+o19.Parent = o5
+o5.Parent = o1
+o1.Parent = RF
+local client = Instance.new("LocalScript")
+client.Name = "LoadingClient"
 client.Source = [==[
 local RF = game:GetService("ReplicatedFirst")
 local Players = game:GetService("Players")
@@ -168,7 +278,7 @@ local RunService = game:GetService("RunService")
 
 -- === USTAWIENIA ===
 local MIN_DURATION = 4.5  -- s: pasek napełnia się co najmniej tyle (nawet gdy wszystko jest już załadowane)
-local TIP_INTERVAL = 2.6  -- s: co ile zmienia się tekst pod paskiem
+local TIP_INTERVAL = 3.2  -- s: co ile zmienia się tekst pod paskiem
 local HOLD_AT_100 = 0.6   -- s: pauza na 100% przed wygaszeniem
 local MAX_REAL = 12       -- s: najdłużej czekamy na prawdziwe wczytywanie; co nie zdążyło, dociąga się w tle w grze
 -- 9.12.2026 (Karol: „to ważne”): wczytujemy tylko obiekty z treścią do pobrania. Zwykłe klocki modeli (ok. 100 tys.
@@ -179,74 +289,63 @@ local Z_TRESCIA = {
 	Shirt = true, Pants = true, ShirtGraphic = true,
 }
 
--- Treści pod paskiem: losowa kategoria + losowy wpis (bez powtórek, dopóki pula się nie wyczerpie)
+-- Wskazówki pod paskiem (makieta 15: „TIP” + jedno zdanie po angielsku, jak reszta UI). Propozycja treści agenta
+-- (10.12.2026) według dzisiejszych systemów gry — do zmiany bez przebudowy GUI. Losowo, bez powtórek do wyczerpania puli.
 local TIPS = {
-	["WSKAZÓWKA"] = {
-		"Twierdza produkuje złoto, nawet gdy jesteś w dungeonie!",
-		"Droppery w Twierdzy dają Złoto i Magiczne Kryształy.",
-		"Za surowce z misji zbudujesz w Twierdzy nowe droppery.",
-		"Karczmarz zawsze ma dla Ciebie trzy misje do wyboru.",
-		"W dungeonie okładaj beczkę, a quest skończy się szybciej!",
-		"Pety wykluwają się z jaj. Każde jajo to niespodzianka!",
-		"Pety podbijają statystyki. Dobieraj je z głową!",
-	},
-	["PLOTKA Z KARCZMY"] = {
-		"Goblin z piwnicy twierdzi, że to on wymyślił złoto.",
-		"Nie jedz grzybów z Lochu. Kot-Mag zjadł i gada po goblińsku.",
-		"Karczmarz podobno nigdy nie umył tego jednego kufla.",
-		"Rycerz śpi w zbroi. Nikt nie wie, jak ją zdejmuje.",
-		"Slime nie gryzie. Najwyżej trochę się klei.",
-		"Pies znalazł w lesie miecz i nie chce go oddać.",
-		"Gobliny liczą złoto na palcach. Mają ich siedem.",
-	},
-	["CIEKAWOSTKA"] = {
-		"Szata Kota-Maga jest o trzy rozmiary za duża. Celowo.",
-		"Księżyc nad Zamkiem patrzy na Ciebie. Zawsze.",
-		"Smok jest mały, ale jego ego jest ogromne.",
-		"Portal do Lochu świeci, bo ktoś zapomniał zgasić światło.",
-		"Najrzadszy grzyb w lesie smakuje jak stare skarpety.",
-	},
+	"Pets in your team give bonuses in every fight",
+	"Forge new weapons at the blacksmith",
+	"The enchanter can add a spell to your weapon",
+	"Every class has its own starting weapon",
+	"Hatch eggs to find rare pets",
+	"Upgrade your stats grade by grade",
+	"Explore new islands as you level up",
+	"Unique items glow with a rainbow outline",
 }
 
-RF:RemoveDefaultLoadingScreen()
 local gui = RF:WaitForChild("LoadingScreen"):Clone()
 gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 local bar = gui.ProgressBar
-local track, fill, spark = bar.Track, bar.Track.Fill, bar.Spark
-local pct, pctShadow, tip, tipShadow = bar.Percent, bar.PercentShadow, bar.Tip, bar.TipShadow
-local tipStroke = tip:FindFirstChildOfClass("UIStroke")
-local DW, TW = 1600, 1460
-local sparkY = spark.Position.Y.Scale
+local track = bar.Track
+local fill = track.Fill
+local knob, pct, tip = bar.Knob, bar.Percent, bar.TipBar.Tip
+local PELNA = fill:GetAttribute("Pelna") or 1
+local KAP = fill:GetAttribute("KapL") or 0.03
+local X0 = fill.Position.X.Scale -- lewy brzeg wypełnienia w ułamku toru
+local knobY = knob.Position.Y
 
+-- obrysy napisów rosną z ekranem (projekt: 1920 px szerokości)
 local function rescale()
-	local k = bar.AbsoluteSize.X / DW * 2
+	local k = gui.AbsoluteSize.X / 1920
 	for _, d in ipairs(gui:GetDescendants()) do
 		if d:IsA("UIStroke") then d.Thickness = (d:GetAttribute("BaseThickness") or 1) * k end
 	end
-	fill.Inner.Size = UDim2.new(0, track.AbsoluteSize.X, 1, 0)
 end
-bar:GetPropertyChangedSignal("AbsoluteSize"):Connect(rescale)
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(rescale)
 rescale()
 
+-- wypełnienie z dwóch kawałków (lewy koniec + środek; prawy koniec chowa łapka)
 local function setProgress(p)
 	p = math.clamp(p, 0, 1)
-	fill.Size = UDim2.fromScale(math.max(p, 0.02), 1)
-	spark.Position = UDim2.fromScale((70 + TW * p) / DW, sparkY)
-	local txt = math.floor(p * 100 + 0.5) .. "%"
-	pct.Text, pctShadow.Text = txt, txt
+	local q = math.max(p, KAP * 1.6)
+	fill.Size = UDim2.fromScale(PELNA * q, fill.Size.Y.Scale)
+	local l = KAP / q
+	fill.L.Size = UDim2.new(l, 1, 1, 0)
+	fill.M.Position = UDim2.fromScale(l, 0)
+	fill.M.Size = UDim2.fromScale(1 - l, 1)
+	-- łapka na końcu wypełnienia (ułamki toru → ułamki paska)
+	local tx = track.Position.X.Scale + (X0 + PELNA * q) * track.Size.X.Scale
+	knob.Position = UDim2.new(tx, 0, knobY.Scale, knobY.Offset)
+	pct.Text = math.floor(p * 100 + 0.5) .. "%"
 end
 
--- === Generator treści ===
+-- === Wskazówki ===
 local pool = {}
-local function refill()
-	for cat, list in pairs(TIPS) do
-		for _, t in ipairs(list) do table.insert(pool, cat .. ": " .. t) end
-	end
-end
 local last
 local function nextTip()
-	if #pool == 0 then refill() end
+	if #pool == 0 then
+		for _, t in ipairs(TIPS) do table.insert(pool, t) end
+	end
 	local i = math.random(#pool)
 	if pool[i] == last and #pool > 1 then i = i % #pool + 1 end
 	last = table.remove(pool, i)
@@ -257,14 +356,10 @@ local fadeInfo = TweenInfo.new(0.25)
 local function showTip(text, instant)
 	if not instant then
 		TS:Create(tip, fadeInfo, { TextTransparency = 1 }):Play()
-		TS:Create(tipShadow, fadeInfo, { TextTransparency = 1 }):Play()
-		if tipStroke then TS:Create(tipStroke, fadeInfo, { Transparency = 1 }):Play() end
 		task.wait(0.25)
 	end
-	tip.Text, tipShadow.Text = text, text
+	tip.Text = text
 	TS:Create(tip, fadeInfo, { TextTransparency = 0 }):Play()
-	TS:Create(tipShadow, fadeInfo, { TextTransparency = 0.4 }):Play()
-	if tipStroke then TS:Create(tipStroke, fadeInfo, { Transparency = 0 }):Play() end
 end
 
 showTip(nextTip(), true)
@@ -276,7 +371,10 @@ task.spawn(function()
 end)
 
 setProgress(0)
-CP:PreloadAsync({ gui }) -- najpierw tło ekranu
+-- najpierw tło i części ekranu; domyślny ekran Robloxa znika dopiero potem (inaczej przez chwilę widać miasto z
+-- samymi napisami — test Play 10.12)
+pcall(function() CP:PreloadAsync({ gui }) end)
+RF:RemoveDefaultLoadingScreen()
 
 -- === Prawdziwe ładowanie (w tle) ===
 local real = 0
@@ -339,5 +437,6 @@ TS:Create(cg, TweenInfo.new(0.6), { GroupTransparency = 1 }):Play()
 task.wait(0.65)
 gui:Destroy()
 ]==]
-
-return "OK: ReplicatedFirst.LoadingScreen + LoadingClient"
+client.Parent = RF
+CHS:SetWaypoint("Ekran ladowania: po")
+return "OK: ReplicatedFirst.LoadingScreen + LoadingClient (Candy Sky)"

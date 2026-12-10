@@ -1,18 +1,26 @@
--- Światła podglądu jasnej sali wyboru klasy (Workspace/WyborKlasyJasnaPodglad, generator swiat/wybor_klasy_jasna).
+-- Światła jasnej sali wyboru klasy — od 10.12.2026 sali w grze (Workspace/WyborKlasy, generator swiat/wybor_klasy_jasna;
+-- Paweł: „zamieniamy starą salkę”). Model „Efekty” (trwały przy streamingu): ClassSelectClient szuka w nim świateł
+-- z atrybutem Migot. Grupy sali też dostają ModelStreamingMode = Persistent (sala stoi daleko od gracza).
 -- Sala jest zamknięta stropem, więc bez własnych świateł oświetla ją tylko chłodne światło otoczenia miejsca
 -- (Lighting.EnvironmentDiffuseScale = 1 przy niebieskim niebie daje niebieski odcień — w grze ekran wyboru klasy
 -- i tak ustawia własny nastrój u gracza, ClassData.Scene.mood). Dokłada folder „Swiatla”: ciepłe lampy, snop
 -- światła nad podestem i pyłki — wyłącznie w kontenerze podglądu; Lighting bez zmian.
 --   Uruchomienie: python tools/studio_mcp.py luau tools/studio/sala_jasna_swiatla.luau   (ponowne = odbudowa)
 local CHS = game:GetService("ChangeHistoryService")
-local k = workspace:FindFirstChild("WyborKlasyJasnaPodglad")
-if not k then return "brak kontenera WyborKlasyJasnaPodglad" end
-local X0, Y0, Z0 = 0, 400, 4200
-local stary = k:FindFirstChild("Swiatla")
+local k = workspace:FindFirstChild("WyborKlasy")
+if not (k and k:GetAttribute("Wygenerowane")) then return "brak kontenera WyborKlasy (Wygenerowane)" end
+local X0, Y0, Z0 = 0, 400, 4000
 CHS:SetWaypoint("Sala jasna: swiatla przed")
-if stary then stary:Destroy() end
-local f = Instance.new("Folder")
-f.Name = "Swiatla"
+for _, n in ipairs({ "Swiatla", "Efekty" }) do
+	local stary = k:FindFirstChild(n)
+	if stary then stary:Destroy() end
+end
+for _, m in ipairs(k:GetChildren()) do
+	if m:IsA("Model") then m.ModelStreamingMode = Enum.ModelStreamingMode.Persistent end
+end
+local f = Instance.new("Model")
+f.Name = "Efekty"
+f.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
 local function kotwica(nazwa, x, y, z)
 	local p = Instance.new("Part")
 	p.Name = nazwa
@@ -40,6 +48,7 @@ punkt("Lewa przod", -13, 9, 8, 38, 1.8 * JASNOSC, cieple)
 punkt("Prawa przod", 13, 9, 8, 38, 1.8 * JASNOSC, cieple)
 punkt("Przod", 0, 9, 16, 42, 1.6 * JASNOSC, slonce)
 punkt("Kominek", 12.6, 3.5, -8.4, 16, 0.5, Color3.fromRGB(255, 160, 70))
+f:FindFirstChild("Kominek"):FindFirstChildOfClass("PointLight"):SetAttribute("Migot", 0.18) -- ogień migocze (ClassSelectClient)
 -- reflektor z góry na podest (bohaterowie)
 do
 	local p = kotwica("Reflektor podestu", 0, 14.2, 3)
