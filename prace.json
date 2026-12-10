@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-11T00:04:20+01:00",
+ "aktualizacja": "2026-12-11T00:04:23+01:00",
  "prace": [
   {
    "id": "arena-candy-podglad",
@@ -31,22 +31,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "oceny-kuznia",
-   "tytul": "Oceny statystyk przy wykuwaniu i ciensza karta podpowiedzi",
-   "stan": "w_toku",
-   "etap": "Oceny mnoza obrazenia broni, losowy rozrzut, F x1, karta i drzewko",
-   "start": "2026-12-10T23:26:07+01:00",
-   "koniec_szacowany": "2026-12-11T01:14:45+01:00",
-   "aktualizacja": "2026-12-10T23:44:45+01:00",
-   "obszary": [
-    "swiat/kuznia/**",
-    "studio:Kuznia",
-    "src/client/PodpowiedzPrzedmiotu.luau"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
