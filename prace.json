@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-10T00:22:33+01:00",
+ "aktualizacja": "2026-12-10T17:48:30+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -34,6 +34,20 @@
     "src/server/Walka/**",
     "swiat/postacie/zbroje_gladkie*",
     "studio:ZbrojeKota"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "upgrader-naprawa",
+   "tytul": "Naprawa okna ulepszania (statystyki przedmiotu)",
+   "stan": "w_toku",
+   "start": "2026-12-10T17:48:30+01:00",
+   "koniec_szacowany": "2026-12-10T18:33:30+01:00",
+   "aktualizacja": "2026-12-10T17:48:30+01:00",
+   "obszary": [
+    "src/client/OknoUlepszania.luau",
+    "src/client/OknoKuzniClient.client.luau"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
