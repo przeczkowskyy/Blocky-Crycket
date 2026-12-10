@@ -1,13 +1,16 @@
 --[[
 	KotScenki — kot gracza w scenkach bram (ModuleScript; używają go KrolBramy i scenki bram krain).
-	Kot to model kota ras Pawła (Workspace/KotyRasSwiatLokalne/<gracz>, KotRasySwiatClient) albo — bez niego — awatar.
-	Ruch łap: klipy jako KeyframeSequence na stawach awatara R15 (rejestrowane w KeyframeSequenceProvider — działa
-	w Studio, jak klipy kotów ras). Kot ras przepisuje pozę stawów awatara, gdy skrypt Animate postaci jest wyłączony
-	(gałąź „skrypt przejął awatara” w KotRasySwiatClient; dawniej używał jej też trening AFK, który wypadł z gry
-	30.11.2026) — bez kota widać zwykły awatar.
+	Kot to model kota ras Pawła (Workspace/KotyRasSwiatLokalne/<gracz>, KotRasySwiatClient).
+	Ruch łap (od 10.12.2026, blokada B4): klipy to klatki kluczowe w tym module; pozę liczy moduł i wpisuje ją prosto
+	w stawy KOTA (Motor6D.Transform) po symulacji — po klipach ruchu kota i po poprawkach KotRasySwiatClient, więc
+	gest przenika się z tym, co kot akurat robi (spoczynek, chód, lot). Działa tak samo w Studio i w opublikowanej
+	grze. Dawna droga (sekwencje klatek rejestrowane w Studio na awatarze, kot powtarzał pozę awatara) działała
+	tylko w Studio, a przy nowych stawach awatara (AnimationConstraint) Animator kasuje pozy wpisane z zewnątrz.
+	Gracz bez kota (bez rasy albo klasy) gestów nie ma — widać zwykły awatar.
 
 		Kot.kotGracza() → model kota (albo nil), prawa łapa (BasePart), głowa
-		Kot.ruch(kontener) → r; r:graj(nazwa, przejscie), r:oddaj() (Animate wraca); klipy: lapie, skok, wisi, machanie
+		Kot.ruch(kontener) → r; r:graj(nazwa, przejscie), r:oddaj() (gest wygasa, kot wraca do swojego ruchu);
+		klipy: lapie, skok, wisi, machanie; Kot.pozaKlipu(nazwa, t) → { część = CFrame } (poza klipu w chwili t)
 		Kot.W_PIESCI — klucz w pięści względem części łapy (główka wzdłuż −Z, lico wzdłuż −Y)
 		Kot.kino() → k; Kot.kinoKoniec(k) — tryb kinowy: dwa czarne pasy u góry i u dołu ekranu (jak przy otwieraniu
 		jajka, Paweł 29.11: „taki tryb kinowy… dwa paski czarne”); nazwa GUI zaczyna się od „Brama”, więc schowajGui go nie chowa
@@ -15,7 +18,7 @@
 		bramy (1.12.2026, Karol 30.11: otwarcie i przelot to jedna sekwencja; przelot gra pakiet swiat/cutscenka_biomu)
 ]]
 local Players = game:GetService("Players")
-local KSP = game:GetService("KeyframeSequenceProvider")
+local RunService = game:GetService("RunService")
 local CAS = game:GetService("ContextActionService")
 local TweenService = game:GetService("TweenService")
 
@@ -124,44 +127,14 @@ function Kot.kotGracza()
 	return kot, lapa, glowa
 end
 
--- klipy łap: KeyframeSequence na stawach awatara R15 (nazwy części), kąty w stopniach; y — przesunięcie bioder
+-- klipy łap: klatki kluczowe na stawach kota (nazwy części R15), kąty w stopniach; y — przesunięcie bioder
 local KOSCI = {
-	{ "LowerTorso", "HumanoidRootPart" }, { "UpperTorso", "LowerTorso" }, { "Head", "UpperTorso" },
-	{ "RightUpperArm", "UpperTorso" }, { "RightLowerArm", "RightUpperArm" }, { "RightHand", "RightLowerArm" },
-	{ "LeftUpperArm", "UpperTorso" }, { "LeftLowerArm", "LeftUpperArm" }, { "LeftHand", "LeftLowerArm" },
-	{ "RightUpperLeg", "LowerTorso" }, { "RightLowerLeg", "RightUpperLeg" }, { "RightFoot", "RightLowerLeg" },
-	{ "LeftUpperLeg", "LowerTorso" }, { "LeftLowerLeg", "LeftUpperLeg" }, { "LeftFoot", "LeftLowerLeg" },
+	"LowerTorso", "UpperTorso", "Head",
+	"RightUpperArm", "RightLowerArm", "RightHand",
+	"LeftUpperArm", "LeftLowerArm", "LeftHand",
+	"RightUpperLeg", "RightLowerLeg", "RightFoot",
+	"LeftUpperLeg", "LeftLowerLeg", "LeftFoot",
 }
-
-local function sekwencja(nazwa, klatki, petla)
-	local ks = Instance.new("KeyframeSequence")
-	ks.Name = nazwa
-	ks.Loop = petla == true
-	ks.Priority = Enum.AnimationPriority.Action4
-	for _, kl in klatki do
-		local kf = Instance.new("Keyframe")
-		kf.Time = kl[1]
-		local pozy = { HumanoidRootPart = Instance.new("Pose") }
-		pozy.HumanoidRootPart.Name = "HumanoidRootPart"
-		pozy.HumanoidRootPart.Weight = 0
-		pozy.HumanoidRootPart.Parent = kf
-		for _, para in KOSCI do
-			local p = Instance.new("Pose")
-			p.Name = para[1]
-			local w = kl[2][para[1]]
-			if w then
-				p.CFrame = CFrame.new(0, w[4] or 0, 0) * CFrame.Angles(math.rad(w[1]), math.rad(w[2]), math.rad(w[3]))
-			end
-			p.Weight = 1
-			p.EasingStyle = Enum.PoseEasingStyle.Cubic
-			p.EasingDirection = Enum.PoseEasingDirection.InOut
-			p.Parent = pozy[para[2]]
-			pozy[para[1]] = p
-		end
-		kf.Parent = ks
-	end
-	return ks
-end
 
 -- R15 (przód −Z): rx > 0 unosi rękę albo nogę do przodu, rz > 0 odchyla prawą rękę na zewnątrz (lewą: rz < 0);
 -- tułów: rx > 0 odchyla w tył; głowa: rx > 0 w górę
@@ -208,108 +181,186 @@ local KLIPY_KOTA = {
 	},
 }
 
+-- przejście między klatkami kluczowymi: sześcienne, łagodne na obu końcach (Cubic InOut — jak w dawnych klipach)
+local function plynnie(u: number): number
+	return if u < 0.5 then 4 * u * u * u else 1 - (-2 * u + 2) ^ 3 / 2
+end
+
+-- klip policzony raz: { dl, petla, czasy = { t… }, pozy = { [nr klatki] = { [część] = CFrame } } }
+local policzone = {}
+local function klip(nazwa: string)
+	local k = policzone[nazwa]
+	if k == nil then
+		local klatki = KLIPY_KOTA[nazwa]
+		if not klatki then
+			return nil
+		end
+		k = { dl = klatki[#klatki][1], petla = nazwa == "wisi", czasy = {}, pozy = {} }
+		for i, kl in klatki do
+			k.czasy[i] = kl[1]
+			local poza = {}
+			for _, czesc in KOSCI do
+				local w = kl[2][czesc]
+				poza[czesc] = if w
+					then CFrame.new(0, w[4] or 0, 0) * CFrame.Angles(math.rad(w[1]), math.rad(w[2]), math.rad(w[3]))
+					else CFrame.identity
+			end
+			k.pozy[i] = poza
+		end
+		policzone[nazwa] = k
+	end
+	return k
+end
+
+-- poza klipu w chwili t (klip w pętli zawija czas, zwykły zatrzymuje się na ostatniej klatce)
+function Kot.pozaKlipu(nazwa: string, t: number): { [string]: CFrame }?
+	local k = klip(nazwa)
+	if not k then
+		return nil
+	end
+	if k.petla and k.dl > 0 then
+		t = t % k.dl
+	end
+	t = math.clamp(t, 0, k.dl)
+	local i = 1
+	while i < #k.czasy - 1 and t >= k.czasy[i + 1] do
+		i += 1
+	end
+	local t0, t1 = k.czasy[i], k.czasy[i + 1]
+	local e = if t1 > t0 then plynnie(math.clamp((t - t0) / (t1 - t0), 0, 1)) else 1
+	local a, b = k.pozy[i], k.pozy[i + 1]
+	local w = {}
+	for czesc, cf in a do
+		w[czesc] = cf:Lerp(b[czesc], e)
+	end
+	return w
+end
+
+-- czasy klatek kluczowych klipu i to, czy gra w pętli (próby porównują pozy z prawdziwym Animatorem w Studio)
+function Kot.czasyKlipu(nazwa: string): ({ number }?, boolean?)
+	local k = klip(nazwa)
+	if not k then
+		return nil, nil
+	end
+	return table.clone(k.czasy), k.petla
+end
+
 local Ruch = {}
 Ruch.__index = Ruch
 
--- rejestracja klipów trwa (próba 29.11: ok. 3,5 s za cztery klipy) — raz na sesję i zawczasu, przy wczytaniu modułu
-local idKlipow = {}
-local rejestracja = false
-function Kot.przygotuj()
-	if rejestracja then
-		while rejestracja == "trwa" do
-			task.wait()
+function Kot.ruch(kontener)
+	return setmetatable({ kontener = kontener, grane = {} }, Ruch)
+end
+
+-- stawy kota: Motor6D w części o nazwie z KOSCI. Kot bywa budowany od nowa (zmiana stroju albo broni) — wtedy
+-- szukamy jeszcze raz.
+function Ruch:stawyKota()
+	local kot = self.kot
+	if not (kot and kot.Parent) then
+		kot = Kot.kotGracza()
+		self.kot, self.stawy = kot, nil
+		if kot then
+			local stawy = {}
+			for _, czesc in KOSCI do
+				local cz = kot:FindFirstChild(czesc)
+				local staw = cz and cz:FindFirstChildOfClass("Motor6D")
+				if staw then
+					stawy[czesc] = staw
+				end
+			end
+			self.stawy = stawy
+		end
+	end
+	return self.stawy
+end
+
+local function wygas(g, czas: number)
+	if g.cel ~= 0 then
+		g.cel, g.tempo = 0, if czas > 0 then 1 / czas else math.huge
+	end
+end
+
+-- co klatkę po symulacji: czas i wagi granych klipów, potem poza w stawy kota. Waga 1 zastępuje pozę kota w 15
+-- częściach R15 (ogon i uszy zostają przy klipie ruchu); waga pośrednia miesza gest z bieżącą pozą kota.
+function Ruch:krok(dt: number)
+	local grane = self.grane
+	for i = #grane, 1, -1 do
+		local g = grane[i]
+		g.t += dt
+		if g.waga ~= g.cel then
+			local d = g.tempo * dt
+			g.waga = if g.cel > g.waga then math.min(g.cel, g.waga + d) else math.max(g.cel, g.waga - d)
+		end
+		if not g.klip.petla and g.t >= g.klip.dl then
+			wygas(g, 0.1) -- klip bez pętli doszedł do końca: wygasa sam, jak ślad animacji
+		end
+		if g.cel == 0 and g.waga <= 0 then
+			table.remove(grane, i)
+		end
+	end
+	if #grane == 0 then
+		if self.pol then
+			self.pol:Disconnect()
+			self.pol = nil
 		end
 		return
 	end
-	rejestracja = "trwa"
-	for nazwa, klatki in KLIPY_KOTA do
-		local ok, id = pcall(function()
-			return KSP:RegisterKeyframeSequence(sekwencja("BramaKot_" .. nazwa, klatki, nazwa == "wisi"))
-		end)
-		if ok then
-			idKlipow[nazwa] = id
-		end
+	local stawy = self:stawyKota()
+	if not stawy then
+		return
 	end
-	rejestracja = "gotowe"
-end
-task.spawn(Kot.przygotuj)
-
-function Kot.ruch(kontener)
-	local char = gracz.Character
-	local hum = char and char:FindFirstChildOfClass("Humanoid")
-	local animator = hum and hum:FindFirstChildOfClass("Animator")
-	local self = setmetatable({ char = char, hum = hum, animator = animator, tory = {}, kontener = kontener }, Ruch)
-	if not animator then
-		return self
-	end
-	-- wczytanie śladów w tle (próba 29.11: wczytanie przed scenką opóźniało jej start o ok. 3 s); pierwszy klip kota
-	-- jest potrzebny dopiero przy łapaniu klucza
-	task.spawn(function()
-		Kot.przygotuj()
-		for nazwa in KLIPY_KOTA do
-			local id = idKlipow[nazwa]
-			if id then
-				local a = Instance.new("Animation")
-				a.AnimationId = id
-				local ok2, t = pcall(function()
-					return animator:LoadAnimation(a)
-				end)
-				if ok2 then
-					self.tory[nazwa] = t
+	local suma, srednia = 0, nil
+	for _, g in grane do
+		if g.waga > 0 then
+			local poza = Kot.pozaKlipu(g.nazwa, g.t)
+			if poza then
+				suma += g.waga
+				if not srednia then
+					srednia = poza
+				else
+					local a = g.waga / suma
+					for czesc, cf in poza do
+						srednia[czesc] = srednia[czesc]:Lerp(cf, a)
+					end
 				end
 			end
 		end
-	end)
-	return self
-end
-
--- przejęcie pozy: skrypt Animate wyłączony (kot ras przepisuje wtedy stawy awatara), inne ślady zatrzymane
-function Ruch:przejmij()
-	local animate = self.char and self.char:FindFirstChild("Animate")
-	if animate and animate:IsA("LocalScript") and not animate.Disabled then
-		animate.Disabled = true
-		self.wylaczyl = animate
 	end
-	if self.animator then
-		for _, t in self.animator:GetPlayingAnimationTracks() do
-			local nasz = false
-			for _, m in self.tory do
-				nasz = nasz or m == t
-			end
-			if not nasz then
-				t:Stop(0.1)
-			end
-		end
+	if not srednia then
+		return
+	end
+	local w = math.min(1, suma)
+	for czesc, staw in stawy do
+		staw.Transform = if w >= 1 then srednia[czesc] else staw.Transform:Lerp(srednia[czesc], w)
 	end
 end
 
 function Ruch:graj(nazwa, przejscie)
-	local t = self.tory[nazwa]
-	for n, inny in self.tory do
-		if n ~= nazwa and inny.IsPlaying then
-			inny:Stop(przejscie or 0.12)
-		end
+	local k = klip(nazwa)
+	local p = przejscie or 0.12
+	for _, g in self.grane do
+		wygas(g, p)
 	end
-	if t then
-		self:przejmij()
-		t:Play(przejscie or 0.12)
-		if self.kontener then
-			self.kontener:SetAttribute("KrolKotKlip", nazwa)
-		end
+	if not k then
+		return nil
 	end
-	return t
+	local g = { nazwa = nazwa, klip = k, t = 0, waga = if p > 0 then 0 else 1, cel = 1, tempo = if p > 0 then 1 / p else math.huge }
+	table.insert(self.grane, g)
+	if not self.pol then
+		self.pol = RunService.PostSimulation:Connect(function(dt)
+			self:krok(dt)
+		end)
+	end
+	if self.kontener then
+		self.kontener:SetAttribute("KrolKotKlip", nazwa)
+	end
+	return g
 end
 
 function Ruch:oddaj()
-	for _, t in self.tory do
-		if t.IsPlaying then
-			t:Stop(0.2)
-		end
+	for _, g in self.grane do
+		wygas(g, 0.2)
 	end
-	if self.wylaczyl and self.wylaczyl.Parent then
-		self.wylaczyl.Disabled = false
-	end
-	self.wylaczyl = nil
 end
 
 -- sterowanie postacią na czas scenki: PlayerModule (gdy jest — w tej grze w PlayerScripts go nie ma: próba 29.11,
