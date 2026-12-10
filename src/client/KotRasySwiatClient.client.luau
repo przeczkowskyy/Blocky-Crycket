@@ -48,6 +48,23 @@ lokalne.Name = "KotyRasSwiatLokalne"
 lokalne.Parent = workspace
 
 local idKlipu: { [string]: string } = {} -- klipy są wspólne dla wszystkich ras (ten sam szkielet): rejestrujemy raz
+-- agent Karola, 10.12.2026 (blokada B4 i telefon): klipy z danych (ReplicatedStorage.Shared.KlipyKota — próbki pozy
+-- przepisane z AnimSaves, tools/studio/klipy_kota_z_animsaves.py) grają także w opublikowanej grze, bez wgrywania
+-- animacji. Tory mają te same pola i metody co AnimationTrack, więc reszta skryptu się nie zmienia. Dawna droga
+-- (KeyframeSequenceProvider, tylko Studio) wraca atrybutem folderu KotyRasSwiat: KlipyZAnimatora = true.
+local KlipyKota: any = nil
+do
+	local wspolne = RS:WaitForChild("Shared", 10)
+	local modul = wspolne and wspolne:WaitForChild("KlipyKota", 10)
+	if modul and modul:IsA("ModuleScript") and folder:GetAttribute("KlipyZAnimatora") ~= true then
+		local ok, wynik = pcall(require, modul)
+		if ok and type(wynik) == "table" and wynik.gotowe() then
+			KlipyKota = wynik
+		else
+			warn("[KotRasySwiat] KlipyKota nie wczytały się — zostaje Animator (tylko Studio): " .. tostring(wynik))
+		end
+	end
+end
 local koty: { [Player]: any } = {}
 
 ------------------------------------------------------------ kurz spod łap
@@ -472,8 +489,22 @@ local function zbuduj(gracz: Player, rasa: string, klasa: string, char: Model)
 	dajTarcze(s, klasa, gracz) -- agent Karola, 3.12: tarcza Wojownika na lewej łapie
 	ubierz(s, gracz, klasa, skala) -- strój na kocie (też w pozie spoczynkowej)
 	m.Parent = lokalne
+	if KlipyKota then
+		-- agent Karola, 10.12.2026: klipy z danych (opis przy KlipyKota wyżej); Animatora wtedy nie tworzymy
+		local odtwarzacz = KlipyKota.nowy(m)
+		for _, nazwa in ipairs(KLIPY) do
+			local t = odtwarzacz:tor(nazwa)
+			if t then
+				t.Looped = RUCH[nazwa] == true
+				t.Priority = if nazwa == "idle" then Enum.AnimationPriority.Idle
+					elseif RUCH[nazwa] then Enum.AnimationPriority.Movement
+					else Enum.AnimationPriority.Action
+				s.tory[nazwa] = t
+			end
+		end
+	end
 	local ac = m:FindFirstChildOfClass("AnimationController")
-	local animator = ac and (ac:FindFirstChildOfClass("Animator") or Instance.new("Animator", ac))
+	local animator = not KlipyKota and ac and (ac:FindFirstChildOfClass("Animator") or Instance.new("Animator", ac))
 	local saves = m:FindFirstChild("AnimSaves")
 	if animator and saves then
 		for _, nazwa in ipairs(KLIPY) do
