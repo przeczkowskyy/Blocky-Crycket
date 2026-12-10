@@ -64,8 +64,25 @@ local r = bb:FindFirstChild("Rzad")
 local lv = r and r:FindFirstChild("Poziom")
 local chip = r and r:FindFirstChild("Ranga")
 local napis = chip and chip:FindFirstChild("Napis")
+-- 10.12.2026: nazwa w pigułce „Baner” (Candy) albo na banerze z 6.12; napis LV w „Poziom.Napis”; kolor LV: atrybut
+-- Kolor pigułki Candy („Czerwona” = groźny) albo grafika groźnej pastylki z 6.12 — oba jako CZERWONY
+local et = bb:FindFirstChild("Nazwa", true)
+local baner = bb:FindFirstChild("Baner")
+local lvt = lv and (if lv:IsA("TextLabel") then lv else lv:FindFirstChild("Napis"))
+local kolor = nil
+if lv then
+	local k = lv:GetAttribute("Kolor")
+	if k ~= nil then
+		kolor = if k == "Czerwona" then "e8364f" else k
+	elseif lv:IsA("ImageLabel") then
+		kolor = if lv.Image == "rbxassetid://74723973590601" then "e8364f" else "zwykly"
+	else
+		kolor = lv.BackgroundColor3:ToHex()
+	end
+end
 local cam = workspace.CurrentCamera
-return H:JSONEncode(J({ nazwa = bb.Nazwa.Text, nazwaWidac = bb.Nazwa.Visible, lv = lv and lv.Text, kolor = lv and lv.BackgroundColor3,
+return H:JSONEncode(J({ nazwa = et and et.Text, nazwaWidac = if baner then baner.Visible else (et ~= nil and et.Visible),
+	lv = lvt and lvt.Text, kolor = kolor, candy = bb:GetAttribute("Candy"),
 	ranga = bb:GetAttribute("Ranga"), chip = napis and napis.Text, chipWidac = chip ~= nil and chip.Visible, max = bb.MaxDistance,
 	cfgNazwa = cfg and cfg:GetAttribute("Nazwa"), cfgPoziom = cfg and cfg:GetAttribute("Poziom"),
 	odl = math.floor((cam.CFrame.Position - bb.Adornee.WorldPosition).Magnitude),

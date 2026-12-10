@@ -11,6 +11,13 @@
 		• przyciski tempa ×1 / ×2 / ×4 (wybór gracza, D-068) obok „POMIŃ” — duże, czytelne na telefonie;
 		• panel wyniku z łupem z dziennika: Rybki (atrybut Gold, D-146), doświadczenie, tokeny krainy, Gem, Shard Ewolucji.
 
+	10.12.2026 (Karol: „komponenty w tym stylu co Paweł zrobił do ekranu walk”) — skórka Candy Sky według makiet Pawła
+	assets/makiety/candy-sky/36_walka.jpg i 37_walka_komponenty.jpg: karty walczących na płycie Okienko, portret w
+	ramce, pigułki poziomu i rangi, tor paska życia z zestawu, kafelki efektów z ikonami zaklęć, pigułka TURN, wstęgi
+	(FIGHT!, VICTORY!, DEFEAT, umiejętność) z pigułek zestawu, dymki-wybuchy z natywnych ramek, guziki-pigułki, karta
+	wyniku z promieniami i kafelkami nagród. Części: moduł CandyWalki obok (CandyKit Pawła; bez niego wygląd zapasowy).
+	Zachowanie, napisy, kolejność, nazwy elementów i haczyki prób bez zmian.
+
 	Użycie: local ui = InterfejsWalki2.nowy(playerGui, Ustawienia) … ui:zniszcz()
 ]]
 if not game:GetService("RunService"):IsStudio() then
@@ -277,8 +284,10 @@ local GRAFIKI = {
 	PustaRamka = { id = "rbxassetid://128244393062229", proporcje = 416 / 476 }, -- PlayerFrame z HUD (bez rasy)
 }
 Interfejs.GRAFIKI = GRAFIKI
--- tor pustej ramki PlayerFrame (pasek doświadczenia w HUD) — ułamki obrazka; ramki ras mają swój w RacePortraits.Tor
-local TOR_PUSTEJ_RAMKI = { 0.13, 0.84, 0.74, 0.11 }
+
+-- części Candy Sky (10.12.2026): pigułki, płyty, ikony — moduł pakietu obok (sam ma zapas bez CandyKit Pawła)
+local C = require(script.Parent:WaitForChild("CandyWalki"))
+Interfejs.Candy = C
 
 -- ramka z portretem rasy gracza (RaceFrame<Id>_v2, ta sama co w HUD): moduł Pawła z ReplicatedStorage.Shared
 local RAMKI_RAS: any = nil
@@ -499,7 +508,7 @@ end
 
 -- portret na tabliczce: piksele zawsze (zapas), nad nimi obraz z IkonyPotworow, gdy jest dla tego klucza; piksele
 -- chowają się, gdy obraz się wczyta. Atrybut portretu "Portret" = "piksele" | "laduje" | "obraz" (do prób).
-function Interfejs:_portret(portret: GuiObject, klucz: string)
+function Interfejs:_portret(portret: GuiObject, klucz: string, obrazGracza: string?)
 	for _, nazwa in { "Ikona", "Obraz" } do
 		local stara = portret:FindFirstChild(nazwa)
 		if stara then
@@ -507,7 +516,8 @@ function Interfejs:_portret(portret: GuiObject, klucz: string)
 		end
 	end
 	local piksele = self:_ikona(portret, klucz, 0.13)
-	local obraz = OBRAZY_PORTRETOW[klucz]
+	-- 10.12: gracz — głowa rasy z HUD Candy (RacePortraits.Glowa), gdy jest
+	local obraz = obrazGracza or OBRAZY_PORTRETOW[klucz]
 	if type(obraz) ~= "string" or obraz == "" then
 		portret:SetAttribute("Portret", "piksele")
 		return
@@ -515,8 +525,9 @@ function Interfejs:_portret(portret: GuiObject, klucz: string)
 	portret:SetAttribute("Portret", "laduje")
 	local img = self:_nowy("ImageLabel", {
 		Name = "Obraz", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-		Size = UDim2.fromScale(0.94, 0.94), Image = obraz, ScaleType = Enum.ScaleType.Fit, ZIndex = portret.ZIndex + 1,
+		Size = UDim2.fromScale(1, 1), Image = obraz, ScaleType = Enum.ScaleType.Crop, ZIndex = portret.ZIndex + 1,
 	}, portret)
+	self:_rog(img, 0.16) -- obraz w zaokrąglonym oknie ramki (Candy)
 	local function wczytany(): boolean
 		if not img.Parent or not piksele.Parent then
 			return true -- portret już podmieniony (następna walka) — koniec czekania
@@ -601,6 +612,64 @@ function Interfejs:_obraz(rodzic: Instance, klucz: string, wlasciwosci: { [strin
 		o.ScaleType = Enum.ScaleType.Stretch
 	end
 	return o
+end
+
+-- płyta Candy (Okienko, Karta, Kafel) z rogiem w skali kadru: rogPx = ile pikseli ekranu ma róg przy kadrze 1080 px
+function Interfejs:_plyta(rodzic: Instance, nazwa: string, wlasciwosci: { [string]: any }, rogPx: number, klasa: string?, barwa: Color3?): any
+	local cz = { Okienko = 64, Karta = 46, Kafel = 36 }
+	local rogObrazu = cz[nazwa] or 40
+	local o = C.plyta(nil, nazwa, wlasciwosci, klasa, function()
+		local wys = if self.kadrPx then self.kadrPx.wys else 720
+		return rogPx / rogObrazu * wys / 1080
+	end, barwa)
+	o.Parent = rodzic
+	self.utworzono += 1
+	return o
+end
+
+-- pigułka Candy (C.pigulka) liczona do instancji interfejsu
+function Interfejs:_pigulka(rodzic: Instance, kolor: string, wlasciwosci: { [string]: any }, klasa: string?): any
+	local o = C.pigulka(rodzic, kolor, wlasciwosci, klasa)
+	self.utworzono += 1
+	return o
+end
+
+-- wstęga Candy: pigułka z dwoma ciemniejszymi końcami za nią (jak wstęgi z makiety 37; wcięcia końców natywnie
+-- się nie da — końce są prostokątne). rodzic = ramka wstęgi; ciało pigułki „Wstega” na całą ramkę.
+function Interfejs:_wstega(rodzic: Instance, kolor: string, zindex: number, nazwa: string?): any
+	local konce = {}
+	for i, s in { -1, 1 } do
+		-- koniec w jednostkach wysokości wstęgi (RelativeYY): wystaje ok. 0,9 wysokości poza zaokrąglony brzeg ciała
+		local k = self:_nowy("Frame", {
+			Name = "Koniec" .. i, AnchorPoint = Vector2.new(if s < 0 then 0.72 else 0.28, 0.5),
+			Position = UDim2.fromScale(if s < 0 then 0 else 1, 0.6), Size = UDim2.fromScale(1.25, 0.74),
+			SizeConstraint = Enum.SizeConstraint.RelativeYY, BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0,
+			ZIndex = zindex - 1,
+		}, rodzic)
+		self:_rog(k, 0.22)
+		self:_obrys(k, 3)
+		table.insert(konce, k)
+	end
+	local cialo = self:_pigulka(rodzic, kolor, {
+		Name = nazwa or "Wstega", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1),
+		ZIndex = zindex,
+	})
+	cialo:SetAttribute("Konce", true)
+	self:_barwaWstegi(cialo, konce, kolor)
+	return cialo, konce
+end
+
+-- barwa wstęgi: ciało = pigułka koloru, końce ciemniejsze (jak na makiecie)
+local BARWY_KONCOW = {
+	Zolta = Color3.fromRGB(200, 132, 24), Pomaranczowa = Color3.fromRGB(196, 92, 20), Fioletowa = Color3.fromRGB(92, 52, 168),
+	Czerwona = Color3.fromRGB(160, 30, 44), Lupkowa = Color3.fromRGB(52, 66, 112), Niebieska = Color3.fromRGB(32, 92, 176),
+	Zielona = Color3.fromRGB(40, 120, 52),
+}
+function Interfejs:_barwaWstegi(cialo: GuiObject, konce: { Frame }, kolor: string)
+	C.ustawKolor(cialo, kolor)
+	for _, k in konce do
+		k.BackgroundColor3 = BARWY_KONCOW[kolor] or Color3.fromRGB(60, 60, 80)
+	end
 end
 
 ------------------------------------------------------------------ budowa
@@ -702,17 +771,20 @@ function Interfejs:_przelicz()
 			zajete = wstawka.Height * f
 		end
 	end
-	self.gornyMargines = math.max(0.045, (zajete + 4) / kadrWys)
+	-- 10.12: pigułki LV / rangi stoją na górnej krawędzi karty (wystają ok. 0,026 kadru nad nią) — pod paskiem
+	-- Roblox karty schodzą o tyle niżej, żeby zakładki nie wchodziły na pasek (0,032 = 34 z 216 jednostek karty × 0,2)
+	self.gornyMargines = math.max(0.045, (zajete + 4) / kadrWys + (if zajete > 0 then 0.032 else 0))
 	for strona, p in self.paski do
 		p.tabliczka.Position = UDim2.fromScale(if strona == "gracz" then 0.025 else 0.975, self.gornyMargines)
 	end
-	-- zapowiedzi pasywek: pod ikonami efektów (tabliczka 0,2 kadru + efekty do 1,44 tabliczki)
+	-- zapowiedzi pasywek: pod ikonami efektów (tabliczka 0,2 kadru + kafelki efektów z licznikami do ok. 1,52 tabliczki)
 	for strona, z in self.pasywki or {} do
-		z.ramka.Position = UDim2.fromScale(if strona == "gracz" then 0.025 else 0.975, self.gornyMargines + 0.3)
+		z.ramka.Position = UDim2.fromScale(if strona == "gracz" then 0.025 else 0.975, self.gornyMargines + 0.31)
 	end
 	if self.vs then
 		self.vs.Position = UDim2.fromScale(0.5, self.gornyMargines + 0.07)
-		self.tura.Position = UDim2.fromScale(0.5, self.gornyMargines + 0.148)
+		self.turaTlo.Position = UDim2.fromScale(0.5, self.gornyMargines + 0.143)
+		self.tura.Position = UDim2.fromScale(0.5, self.gornyMargines + 0.143 + 0.03)
 	end
 	-- wstęga z nazwą umiejętności: pod licznikiem tury; gdy pasek Roblox u góry (telefon, okno bez pasów) spycha
 	-- tabliczki w dół, wstęga idzie na dół ekranu między przyciski tempa a POMIŃ — inaczej zasłaniała paski życia
@@ -720,12 +792,17 @@ function Interfejs:_przelicz()
 		-- v3: tabliczki są wyższe (pasek many) — wstęga niżej (0,30), żeby nie wchodziła na rangę i ikony efektów
 		-- (28.11) przyciski są teraz w prawym dolnym rogu — wstęga na dole idzie w lewy dolny róg
 		self.wstegaNaDole = self.gornyMargines > 0.08
-		self.umiejetnosc.Position = UDim2.fromScale(if self.wstegaNaDole then 0.25 else 0.5, if self.wstegaNaDole then 0.905 else 0.3)
-		self.umiejetnosc.Size = UDim2.fromScale(if self.wstegaNaDole then 0.42 else 0.4, if self.wstegaNaDole then 0.08 else 0.07)
+		-- 10.12: końce wstęgi Candy wystają ok. 0,9 jej wysokości — na dole wstęga węższa, żeby nie sięgała przycisków
+		self.umiejetnosc.Position = UDim2.fromScale(if self.wstegaNaDole then 0.235 else 0.5, if self.wstegaNaDole then 0.905 else 0.3)
+		self.umiejetnosc.Size = UDim2.fromScale(if self.wstegaNaDole then 0.36 else 0.4, if self.wstegaNaDole then 0.08 else 0.07)
 	end
 	-- napisy nad postaciami nie wchodzą na tabliczki ani na wstęgę
-	self.gornaGranicaNapisow = math.max(0.35, self.gornyMargines + 0.29)
+	self.gornaGranicaNapisow = math.max(0.35, self.gornyMargines + 0.31)
 	self.skalaObrysu = kadrWys / WYS_ODNIESIENIA
+	-- nazwa i pigułki w karcie walczącego zależą od szerokości tekstu przy danej wysokości kadru
+	for strona in self.paski do
+		self:_ulozNaglowek(strona)
+	end
 	-- okno wyniku w 9 częściach: grubość brzegu rośnie z kadrem; przyciemnienie na cały ekran (także pasy kadru)
 	for o in self.plastry do
 		if o.Parent then
@@ -751,7 +828,7 @@ function Interfejs:_przelicz()
 	end
 end
 
--- ranga przeciwnika: dopisek przy poziomie („LV 2 · RARE”), po angielsku jak tabliczki potworów w lesie (27.11)
+-- ranga przeciwnika (RARE / BOSS / DUEL, po angielsku jak tabliczki potworów w lesie): od 10.12 napis w pigułce rangi
 local RANGI = {
 	zwykly = { "", "#FFFFFF" },
 	rzadki = { "RARE", "#96D6FF" },
@@ -759,115 +836,135 @@ local RANGI = {
 	gracz = { "", "#FFFFFF" },
 	pojedynek = { "DUEL", "#8BF0A2" },
 }
-local KOLOR_POZIOMU = "#FFD65C"
-local PROPORCJE_TABLICZKI = 3.6 -- szerokość ÷ wysokość tabliczki (stała na 16:9 i 19,5:9 — UIAspectRatioConstraint)
-local KOLUMNA = 0.28 -- nazwa, poziom i paski zaczynają się za portretem (ułamek szerokości tabliczki)
+-- 10.12.2026 (Candy Sky, makieta 36): ranga ma własną pigułkę obok pigułki poziomu
+local KOLOR_RANGI = { rzadki = "Niebieska", straznik = "Fioletowa", pojedynek = "Zielona" }
+--[[ Karta walczącego w pikselach projektu (kadr 1080 px wysokości): jak dotąd 0,2 kadru wysokości i proporcje 3,6
+	(ten sam prostokąt, te same wielkości napisów co przed 10.12), w środku układ z makiety 36: portret w ramce przy
+	zewnętrznej krawędzi, płyta karty, w górnym rzędzie nazwa + pigułka LV (+ pigułka rangi u przeciwnika), pod nią
+	tor paska życia z liczbą; pasek many na dole ramki portretu; pod kartą kafelki efektów. Przeciwnik — odbicie. ]]
+local TAB_W, TAB_H = 778, 216
+local PROPORCJE_TABLICZKI = TAB_W / TAB_H
+local WYS_TABLICZKI = 0.2 -- ułamek wysokości kadru
+local NAGLOWEK = { x = 222, xMaks = 764, y = 24, h = 64, yPig = -34, pigH = 66, odstep = 10, szerLv = 150, szerRangi = 150 }
 
---[[ Tabliczka strony (makieta Pawła): portret w ramce przy zewnętrznej krawędzi, obok nazwa, „LV n” (u przeciwnika
-	z rangą), natywny pasek życia (Frame) z liczbą; pod portretem cienki pasek many (u gracza w torze ramki rasy — tam,
-	gdzie HUD ma pasek doświadczenia), pod tabliczką ikony efektów. Gracz: ramka z portretem rasy jak w HUD
-	(RaceFrame<Id>, atrybut gracza Race); bez rasy pusta ramka HUD z portretem z pikseli. Przeciwnik: kafel WalkaKafel
-	z portretem z Blendera (IkonyPotworow). Nazwy elementów (Portret, Nazwa, Pasek.Liczba, Efekty) jak dotąd — próby
-	w Play ich szukają. ]]
+-- prostokąt w pikselach karty (od zewnętrznej krawędzi) → Position, Size w ułamkach tabliczki
+local function prostokat(lewa: boolean, x: number, y: number, w: number, h: number): (UDim2, UDim2)
+	local px = if lewa then x else TAB_W - x - w
+	return UDim2.fromScale(px / TAB_W, y / TAB_H), UDim2.fromScale(w / TAB_W, h / TAB_H)
+end
+
+-- szerokość ÷ wysokość napisu w czcionce nagłówków (TextScaled wypełnia pudełko o tych proporcjach)
+local TextServiceN = game:GetService("TextService")
+local proporcjeNapisow: { [string]: number } = {}
+local function proporcjeNapisu(tekst: string): number
+	local r = proporcjeNapisow[tekst]
+	if r then
+		return r
+	end
+	local ok, v = pcall(function()
+		return TextServiceN:GetTextSize(tekst, 100, NAGLOWKI, Vector2.new(100000, 100000))
+	end)
+	r = if ok and v and v.Y > 0 then v.X / v.Y else 0.62 * (utf8.len(tekst) or #tekst)
+	proporcjeNapisow[tekst] = r
+	return r
+end
+
+--[[ Tabliczka strony (makieta 36): Karta (płyta Okienko), Ramka (płyta z portretem), Nazwa, pigułki PoziomTlo
+	(napis Poziom) i Ranga (napis Napis), tor Pasek (Wnetrze: Duch, Wypelnienie, BlaskZycia; Liczba), Mana na dole
+	ramki, Efekty pod kartą, Legenda w rogu ramki. Nazwy elementów jak dotąd — próby w Play ich szukają. ]]
 function Interfejs:_zbudujTabliczke(strona: string)
 	local K = self.K
 	local lewa = strona == "gracz"
 	local ax = if lewa then 0 else 1
-	local function x(u: number): number -- odległość od zewnętrznej krawędzi → pozycja w tabliczce
-		return if lewa then u else 1 - u
+	local function R(x: number, y: number, w: number, h: number): (UDim2, UDim2)
+		return prostokat(lewa, x, y, w, h)
 	end
 	local t = self:_nowy("Frame", {
 		Name = if lewa then "TabliczkaGracza" else "TabliczkaWroga", BackgroundTransparency = 1,
 		AnchorPoint = Vector2.new(ax, 0), Position = UDim2.fromScale(if lewa then 0.025 else 0.975, 0.045),
-		Size = UDim2.fromScale(0.42, 0.2), ZIndex = 10,
+		Size = UDim2.fromScale(0.5, WYS_TABLICZKI), ZIndex = 10,
 	}, self.kadr)
 	self:_nowy("UIAspectRatioConstraint", { AspectRatio = PROPORCJE_TABLICZKI }, t)
 
-	-- ramka portretu: gracz — RaceFrame (512 × 556) albo PlayerFrame; przeciwnik — kafel (kwadrat 0,82 wysokości)
-	local ramka = self:_nowy("ImageLabel", {
-		Name = "Ramka", BackgroundTransparency = 1, AnchorPoint = Vector2.new(ax, 0), Position = UDim2.fromScale(ax, 0),
-		Size = UDim2.fromScale(if lewa then 1 else 0.82, if lewa then 1 else 0.82), SizeConstraint = Enum.SizeConstraint.RelativeYY,
-		ScaleType = Enum.ScaleType.Stretch, ZIndex = 13,
-	}, t)
-	local proporcjeRamki = self:_nowy("UIAspectRatioConstraint", { AspectRatio = if lewa then 512 / 556 else 1 }, ramka)
-	if not lewa then
-		local g = GRAFIKI.Kafel
-		ramka.Image = g.id
-		ramka.ImageRectOffset = Vector2.new(g.rect[1], g.rect[2])
-		ramka.ImageRectSize = Vector2.new(g.rect[3], g.rect[4])
-	end
-	-- pole portretu (piksele / obraz z IkonyPotworow) — dziecko tabliczki, nad wnętrzem ramki (ustawia _ulozPortret)
+	-- płyta karty (pod portretem zaczyna się za jego środkiem)
+	local pk, rk = R(96, 16, 682, 168)
+	self:_plyta(t, "Okienko", { Name = "Karta", Position = pk, Size = rk, ZIndex = 10 }, 24)
+	-- ramka portretu: kafel z obrysem tuszu; portret (piksele / obraz) w jej środku
+	local pr, rr = R(0, 0, 200, 200)
+	local ramka = self:_plyta(t, "Okienko", { Name = "Ramka", Position = pr, Size = rr, ZIndex = 13 }, 26)
+	local pp, rp = R(22, 20, 156, 156)
 	local portret = self:_nowy("Frame", {
-		Name = "Portret", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromScale(0.2, 0.7),
-		ZIndex = 14,
+		Name = "Portret", BackgroundTransparency = 1, Position = pp, Size = rp, ZIndex = 14,
 	}, t)
+	-- nazwa (szerokość z tekstu — _ulozNaglowek), pigułka poziomu i rangi
 	local nazwa = self:_tekst(t, {
-		Name = "Nazwa", AnchorPoint = Vector2.new(ax, 0), Position = UDim2.fromScale(x(KOLUMNA), 0),
-		Size = UDim2.fromScale(1 - KOLUMNA, 0.3), Font = NAGLOWKI, TextColor3 = K.bialy,
+		Name = "Nazwa", Size = UDim2.fromScale(0.4, NAGLOWEK.h / TAB_H), Font = NAGLOWKI, TextColor3 = K.bialy,
 		TextXAlignment = if lewa then Enum.TextXAlignment.Left else Enum.TextXAlignment.Right, Text = "", ZIndex = 13,
 	}, 3.5)
-	local poziom = self:_tekst(t, {
-		Name = "Poziom", AnchorPoint = Vector2.new(ax, 0), Position = UDim2.fromScale(x(KOLUMNA), 0.3),
-		Size = UDim2.fromScale(1 - KOLUMNA, 0.2), Font = NAGLOWKI, TextColor3 = Color3.fromHex(KOLOR_POZIOMU), RichText = true,
-		TextXAlignment = if lewa then Enum.TextXAlignment.Left else Enum.TextXAlignment.Right, Text = "", ZIndex = 13,
+	local poziomTlo = self:_pigulka(t, "Zolta", { Name = "PoziomTlo", Size = UDim2.fromScale(NAGLOWEK.szerLv / TAB_W, NAGLOWEK.pigH / TAB_H),
+		ZIndex = 13 })
+	local poziom = self:_tekst(poziomTlo, {
+		Name = "Poziom", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.74, 0.7),
+		Font = NAGLOWKI, TextColor3 = K.bialy, Text = "", ZIndex = 15,
 	}, 2.5)
-	-- ranga zostaje jako ukryty obiekt (zgodność z próbami); na ekranie jest w napisie poziomu
-	local ranga = self:_nowy("Frame", { Name = "Ranga", BackgroundTransparency = 1, Visible = false, Size = UDim2.fromScale(0, 0) }, t)
-	local rangaNapis = self:_nowy("TextLabel", { Name = "Napis", BackgroundTransparency = 1, Text = "" }, ranga)
-	-- natywny pasek życia: ciemny tor z obrysem tuszu, „duch” (biały, gaśnie z opóźnieniem), wypełnienie, połysk
-	local pasek = self:_nowy("Frame", {
-		Name = "Pasek", AnchorPoint = Vector2.new(ax, 0), Position = UDim2.fromScale(x(KOLUMNA), 0.52),
-		Size = UDim2.fromScale(1 - KOLUMNA, 0.31), BackgroundColor3 = Color3.fromHex("#3B3049"), BorderSizePixel = 0, ZIndex = 11,
-	}, t)
-	self:_rog(pasek, 0.5)
-	self:_obrys(pasek, 3.5)
+	local ranga = self:_pigulka(t, "Niebieska", { Name = "Ranga", Size = UDim2.fromScale(NAGLOWEK.szerRangi / TAB_W, NAGLOWEK.pigH / TAB_H),
+		ZIndex = 13, Visible = false })
+	local rangaNapis = self:_tekst(ranga, {
+		Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.74, 0.66),
+		Font = NAGLOWKI, TextColor3 = K.bialy, Text = "", ZIndex = 15,
+	}, 2.5)
+	-- tor paska życia z zestawu (granatowa pigułka z obrysem); wypełnienie natywne: duch (jasnożółty, gaśnie z
+	-- opóźnieniem), wypełnienie z gradientem, połysk; liczba „781 / 781” na środku
+	local ppas, rpas = R(222, 100, 542, 72)
+	local pasek = C.plyta(t, "Tor", { Name = "Pasek", Position = ppas, Size = rpas, ZIndex = 11 })
+	self.utworzono += 1
 	local wnetrze = self:_nowy("Frame", {
-		Name = "Wnetrze", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-		Size = UDim2.new(1, -6, 0.78, 0), ZIndex = 11,
+		Name = "Wnetrze", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47),
+		Size = UDim2.new(1 - 0.24 * 72 / 542, 0, 0.62, 0), ZIndex = 12,
 	}, pasek)
 	local duch = self:_nowy("Frame", {
-		Name = "Duch", BackgroundColor3 = K.bialy, BorderSizePixel = 0, AnchorPoint = Vector2.new(ax, 0),
-		Position = UDim2.fromScale(ax, 0), Size = UDim2.fromScale(1, 1), ZIndex = 11,
+		Name = "Duch", BackgroundColor3 = Color3.fromHex("#FFE9A6"), BorderSizePixel = 0, AnchorPoint = Vector2.new(ax, 0),
+		Position = UDim2.fromScale(ax, 0), Size = UDim2.fromScale(1, 1), ZIndex = 12,
 	}, wnetrze)
 	self:_rog(duch, 0.5)
 	local wypelnienie = self:_nowy("Frame", {
 		Name = "Wypelnienie", BackgroundColor3 = K.bialy, BorderSizePixel = 0, AnchorPoint = Vector2.new(ax, 0),
-		Position = UDim2.fromScale(ax, 0), Size = UDim2.fromScale(1, 1), ZIndex = 12,
+		Position = UDim2.fromScale(ax, 0), Size = UDim2.fromScale(1, 1), ZIndex = 13,
 	}, wnetrze)
 	self:_rog(wypelnienie, 0.5)
 	self:_nowy("UIGradient", {
 		Rotation = 90,
-		Color = if lewa then ColorSequence.new(Color3.fromHex("#8BEA6E"), Color3.fromHex("#3FAE4F"))
-			else ColorSequence.new(Color3.fromHex("#FF8A80"), Color3.fromHex("#D93A3A")),
+		Color = if lewa then ColorSequence.new(Color3.fromHex("#9AF07C"), Color3.fromHex("#3FAE4F"))
+			else ColorSequence.new(Color3.fromHex("#FF8E8E"), Color3.fromHex("#D9354A")),
 	}, wypelnienie)
 	local polysk = self:_nowy("Frame", {
-		Name = "Polysk", BackgroundColor3 = K.bialy, BackgroundTransparency = 0.6, BorderSizePixel = 0,
-		Position = UDim2.fromScale(0.03, 0.12), Size = UDim2.fromScale(0.94, 0.24), ZIndex = 12,
+		Name = "Polysk", BackgroundColor3 = K.bialy, BackgroundTransparency = 0.55, BorderSizePixel = 0,
+		Position = UDim2.fromScale(0.03, 0.12), Size = UDim2.fromScale(0.94, 0.22), ZIndex = 13,
 	}, wypelnienie)
 	self:_rog(polysk, 0.5)
 	-- blask paska życia przy wskrzeszeniu (v3): złota nakładka, gaśnie sama
 	local blaskZycia = self:_nowy("Frame", {
 		Name = "BlaskZycia", BackgroundColor3 = Color3.fromHex("#FFE58A"), BackgroundTransparency = 1, BorderSizePixel = 0,
-		Size = UDim2.fromScale(1, 1), ZIndex = 13,
+		Size = UDim2.fromScale(1, 1), ZIndex = 14,
 	}, wnetrze)
 	self:_rog(blaskZycia, 0.5)
 	local liczba = self:_tekst(pasek, {
-		Name = "Liczba", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.8, 0.74),
-		Font = NAGLOWKI, TextColor3 = K.bialy, Text = "", ZIndex = 14,
+		Name = "Liczba", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.48), Size = UDim2.fromScale(0.8, 0.68),
+		Font = NAGLOWKI, TextColor3 = K.bialy, Text = "", ZIndex = 16,
 	}, 2.5)
 	--[[ Pasek many (v3, D-089): wartości WYŁĄCZNIE z dziennika (mana_gracz / mana_wrog po zdarzeniu). Kreska progu =
 		koszt następnej umiejętności tej strony z dziennika (gdy mniejszy niż pełny pasek). Gotowa (mana ≥ próg): pasek
-		świeci i pulsuje kryształ na jego końcu; przy użyciu umiejętności błysk i spadek o koszt. Bez napisu. Miejsce:
-		u gracza tor ramki rasy (_ulozPortret), u przeciwnika pod kafelkiem. ]]
+		świeci i pulsuje kryształ na jego końcu; przy użyciu umiejętności błysk i spadek o koszt. Bez napisu. Miejsce
+		(10.12): dolny brzeg ramki portretu u obu stron. ]]
+	local pm, rm = R(22, 184, 156, 24)
 	local mana = self:_nowy("Frame", {
-		Name = "Mana", AnchorPoint = Vector2.new(ax, 0), Position = UDim2.fromScale(ax, 0.86),
-		Size = UDim2.fromScale(0.2, 0.12), BackgroundColor3 = K.ciemny, BorderSizePixel = 0, ZIndex = 15,
+		Name = "Mana", Position = pm, Size = rm, BackgroundColor3 = C.NAVY, BorderSizePixel = 0, ZIndex = 15,
 	}, t)
 	self:_rog(mana, 0.5)
 	local obrysMany = self:_obrys(mana, 2)
 	local manaWnetrze = self:_nowy("Frame", {
 		Name = "Wnetrze", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-		Size = UDim2.new(1, -4, 0.7, 0), ZIndex = 15,
+		Size = UDim2.new(1, -4, 0.66, 0), ZIndex = 15,
 	}, mana)
 	local manaWyp = self:_nowy("Frame", {
 		Name = "Wypelnienie", BackgroundColor3 = K.bialy, BorderSizePixel = 0, AnchorPoint = Vector2.new(ax, 0),
@@ -890,29 +987,32 @@ function Interfejs:_zbudujTabliczke(strona: string)
 		Position = UDim2.fromScale(if lewa then 1.04 else -0.04, 0.5), Size = UDim2.fromScale(2.2, 2.2),
 		SizeConstraint = Enum.SizeConstraint.RelativeYY, ZIndex = 19, Visible = false,
 	}, mana)
-	self:_ikona(manaKrysztal, "mana", 0)
+	if not C.ikona(manaKrysztal, "mana", { Size = UDim2.fromScale(1, 1), ZIndex = 19 }) then
+		self:_ikona(manaKrysztal, "mana", 0)
+	end
 	local krysztalSkala = self:_nowy("UIScale", { Scale = 1 }, manaKrysztal)
-	-- rząd ikon efektów pod tabliczką
+	-- rząd kafelków efektów pod kartą (od kolumny nazwy)
+	local pe, re = R(222, 232, 556, 84)
 	local efekty = self:_nowy("Frame", {
-		Name = "Efekty", BackgroundTransparency = 1, AnchorPoint = Vector2.new(ax, 0),
-		Position = UDim2.fromScale(ax, 1.06), Size = UDim2.fromScale(1, 0.38), ZIndex = 12,
+		Name = "Efekty", BackgroundTransparency = 1, Position = pe, Size = re, ZIndex = 12,
 	}, t)
 	self:_nowy("UIListLayout", {
 		FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = if lewa then Enum.HorizontalAlignment.Left else Enum.HorizontalAlignment.Right,
-		Padding = UDim.new(0.012, 0), SortOrder = Enum.SortOrder.LayoutOrder,
+		Padding = UDim.new(0.045, 0), SortOrder = Enum.SortOrder.LayoutOrder,
 	}, efekty)
 
-	-- legenda gotowa (wskrzeszenie w slocie): złote pióro w rogu portretu; po wskrzeszeniu szare
+	-- legenda gotowa (wskrzeszenie w slocie): złota ikona w rogu ramki; po wskrzeszeniu szara
 	local legenda = self:_nowy("Frame", {
 		Name = "Legenda", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(if lewa then 0.92 else 0.08, 0.12), Size = UDim2.fromScale(0.4, 0.4),
-		SizeConstraint = Enum.SizeConstraint.RelativeXX, ZIndex = 20, Visible = false,
+		Position = UDim2.fromScale(if lewa then 0.9 else 0.1, 0.1), Size = UDim2.fromScale(0.38, 0.38), ZIndex = 20, Visible = false,
 	}, ramka)
-	self:_ikona(legenda, "feniks", 0)
+	if not C.ikona(legenda, "swiatlo", { Size = UDim2.fromScale(1, 1), ZIndex = 20 }) then
+		self:_ikona(legenda, "feniks", 0)
+	end
 
 	self.paski[strona] = {
-		tabliczka = t, nazwa = nazwa, poziom = poziom, wypelnienie = wypelnienie, duch = duch, liczba = liczba, portret = portret,
-		ramka = ramka, proporcjeRamki = proporcjeRamki, obrysMany = obrysMany,
+		tabliczka = t, nazwa = nazwa, poziom = poziom, poziomTlo = poziomTlo, wypelnienie = wypelnienie, duch = duch, liczba = liczba,
+		portret = portret, ramka = ramka, obrysMany = obrysMany,
 		ranga = ranga, rangaNapis = rangaNapis, efekty = efekty, podpisEfektow = "", blaskZycia = blaskZycia,
 		maks = 1, cel = 1, pokazane = 1, duchPokazany = 1, duchCzeka = 0, wstrzas = 0, obrotBazowy = t.Rotation,
 		blaskZyciaCzas = 0, legenda = legenda,
@@ -922,68 +1022,67 @@ function Interfejs:_zbudujTabliczke(strona: string)
 			blyskCzas = 0, wiek = 0, spowolniona = false,
 		},
 	}
-	self:_ulozPortret(strona, nil)
+	self:_ulozNaglowek(strona)
 end
 
---[[ Portret strony w ramce. Gracz: rasa (atrybut Race) → RaceFrame z RacePortraits (portret jest w grafice; pole
-	pikseli schowane), pasek many w torze ramki (RacePortraits.Tor[rasa]); bez rasy pusta ramka HUD i piksele klasy w jej
-	oknie. Przeciwnik: kafel, portret w jego wnętrzu, pasek many pod kafelkiem. Ułamki liczone na wysokości tabliczki
-	(szerokość = PROPORCJE_TABLICZKI × wysokość). ]]
-function Interfejs:_ulozPortret(strona: string, rasa: string?)
+-- górny rząd karty: nazwa na całą szerokość kolumny (jak przed 10.12 — napis nie maleje), pigułki LV i (u
+-- przeciwnika) rangi jako „zakładki” na górnej krawędzi karty przy jej wewnętrznym końcu (przy VS). Szerokość pigułki
+-- z tekstu, napis 0,72 jej wysokości (ok. 0,04 kadru — tyle co dawny wiersz „LV n”).
+function Interfejs:_ulozNaglowek(strona: string)
 	local p = self.paski[strona]
 	if not p then
 		return
 	end
 	local lewa = strona == "gracz"
-	local A = PROPORCJE_TABLICZKI
-	local wysRamki = if lewa then 1 else 0.82
-	local proporcje, okno, tor
-	if lewa then
-		local id = rasa and RAMKI_RAS and RAMKI_RAS[rasa]
-		local tory = RAMKI_RAS and RAMKI_RAS.Tor
-		if typeof(id) == "string" and id ~= "rbxassetid://0" then
-			p.ramka.Image = id
-			proporcje = 512 / 556
-			okno = nil -- portret rasy jest w grafice ramki
-			tor = (tory and tory[rasa]) or { 0.148, 0.83, 0.70, 0.14 }
-		else
-			p.ramka.Image = GRAFIKI.PustaRamka.id
-			proporcje = GRAFIKI.PustaRamka.proporcje
-			okno = { 0.12, 0.08, 0.76, 0.68 } -- szkło ramki HUD (ułamki obrazka)
-			tor = TOR_PUSTEJ_RAMKI
+	local N = NAGLOWEK
+	local pos, roz = prostokat(lewa, N.x, N.y, N.xMaks - N.x, N.h)
+	p.nazwa.Position, p.nazwa.Size = pos, roz
+	local pigulki = { { o = p.poziomTlo, napis = p.poziom } }
+	if p.ranga.Visible then
+		table.insert(pigulki, { o = p.ranga, napis = p.rangaNapis })
+	end
+	local wysNapisu = 0.72 * N.pigH
+	local margines = 0.36 * N.pigH -- od brzegu pigułki do napisu (zaokrąglony koniec)
+	local razem = 0
+	for _, g in pigulki do
+		local tekst = if g.napis.Text ~= "" then g.napis.Text else "LV 0"
+		g.w = math.max(1.7 * N.pigH, proporcjeNapisu(tekst) * wysNapisu * 1.06 + 2 * margines)
+		razem += g.w
+	end
+	razem += N.odstep * (#pigulki - 1)
+	local x = N.xMaks - razem
+	for _, g in pigulki do
+		local pg, rg = prostokat(lewa, x, N.yPig, g.w, N.pigH)
+		g.o.Position, g.o.Size = pg, rg
+		g.napis.Size = UDim2.fromScale((g.w - 2 * margines) / g.w, 0.72)
+		x += g.w + N.odstep
+	end
+end
+
+--[[ Portret strony w ramce (10.12): gracz — głowa rasy bez ramki z HUD Candy (RacePortraits.Glowa[Race], D-079), bez
+	rasy piksele klasy; przeciwnik — awatar z PortretyPotworow / render z IkonyPotworow (piksele jako zapas). Pasek
+	many stoi na dole ramki u obu stron (ustawiony w _zbudujTabliczke). ]]
+function Interfejs:_ulozPortret(strona: string, rasa: string?)
+	local p = self.paski[strona]
+	if not p then
+		return
+	end
+	p.rasa = nil
+	p.obrazGracza = nil
+	if strona == "gracz" and rasa and RAMKI_RAS and type(RAMKI_RAS.Glowa) == "table" then
+		local g = RAMKI_RAS.Glowa[rasa]
+		if typeof(g) == "string" and g ~= "" and g ~= "rbxassetid://0" then
+			p.rasa = rasa
+			p.obrazGracza = g
 		end
-		p.rasa = if okno == nil then rasa else nil
-	else
-		proporcje = 1
-		okno = { 0.1, 0.1, 0.8, 0.8 }
-		tor = nil
 	end
-	p.proporcjeRamki.AspectRatio = proporcje
-	local szerRamki = wysRamki * proporcje / A -- ułamek szerokości tabliczki
-	local x0 = if lewa then 0 else 1 - szerRamki
-	p.portret.Visible = okno ~= nil
-	if okno then
-		p.portret.Position = UDim2.fromScale(x0 + szerRamki * (okno[1] + okno[3] / 2), wysRamki * (okno[2] + okno[4] / 2))
-		p.portret.Size = UDim2.fromScale(szerRamki * okno[3], wysRamki * okno[4])
-	end
-	local m = p.mana.ramka
-	if tor then
-		-- pasek many w torze ramki rasy: lekko wewnątrz brzegu toru; obrys zbędny (tor ma własny)
-		m.AnchorPoint = Vector2.new(0, 0)
-		m.Position = UDim2.fromScale(x0 + szerRamki * (tor[1] + 0.02), wysRamki * (tor[2] + tor[4] * 0.18))
-		m.Size = UDim2.fromScale(szerRamki * (tor[3] - 0.04), wysRamki * tor[4] * 0.64)
-		p.obrysMany.Enabled = false
-	else
-		m.AnchorPoint = Vector2.new(0, 0)
-		m.Position = UDim2.fromScale(x0 + szerRamki * 0.06, 0.87)
-		m.Size = UDim2.fromScale(szerRamki * 0.88, 0.11)
-		p.obrysMany.Enabled = true
-	end
+	p.portret.Visible = true
 end
 
 -- plakietka VS (WalkaVs) z natywnym napisem i licznik tury pod nią („TURN 3”)
 function Interfejs:_zbudujVS()
 	local K = self.K
+	-- romb VS (WalkaVs — już pomarańczowy romb z obrysem, jak na makiecie 36) z natywnym napisem
 	local vs = self:_obraz(self.kadr, "Vs", {
 		Name = "VS", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.11),
 		Size = UDim2.fromScale(0.15, 0.15), SizeConstraint = Enum.SizeConstraint.RelativeYY, ZIndex = 15,
@@ -993,36 +1092,51 @@ function Interfejs:_zbudujVS()
 		Font = NAGLOWKI, Text = "VS", TextColor3 = K.bialy, ZIndex = 16,
 	}, 3)
 	self.vs = vs
+	-- licznik tury w granatowej pigułce pod rombem („TURN 3”); napis Kadr.Tura jak dotąd (czytają go próby), pigułka
+	-- „TuraTlo” to osobne dziecko kadru pod nim (pozycje obu w _przelicz)
+	local tlo = self:_pigulka(self.kadr, "Granatowa", {
+		Name = "TuraTlo", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.188), Size = UDim2.fromScale(0.13, 0.06),
+		ZIndex = 15, Visible = false,
+	})
+	self.turaTlo = tlo
 	self.tura = self:_tekst(self.kadr, {
-		Name = "Tura", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.18), Size = UDim2.fromScale(0.14, 0.045),
-		Font = NAGLOWKI, Text = "", TextColor3 = Color3.fromHex("#FFF4C8"), ZIndex = 15,
-	}, 3)
+		Name = "Tura", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.218), Size = UDim2.fromScale(0.115, 0.045),
+		Font = NAGLOWKI, Text = "", TextColor3 = K.bialy, ZIndex = 17,
+	}, 2.5)
 end
 
--- baner na środku (FIGHT! / VICTORY! / DEFEAT!): deska WalkaBaner z natywnym napisem
+-- baner na środku (FIGHT! / VICTORY! / DEFEAT!): wstęga Candy (pigułka z końcami) z promieniami za nią
 function Interfejs:_zbudujBaner()
 	local K = self.K
 	local baner = self:_nowy("Frame", {
 		Name = "Baner", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.31),
-		Size = UDim2.fromScale(0.62, 0.2), Rotation = -3, Visible = false, ZIndex = 30,
+		Size = UDim2.fromScale(0.62, 0.2), Visible = false, ZIndex = 30,
 	}, self.kadr)
 	self.banerSkala = self:_nowy("UIScale", { Scale = 1 }, baner)
-	self.banerWstega = self:_obraz(baner, "Baner", {
-		Name = "Wstega", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1),
-		ZIndex = 30,
+	-- promienie (CandyKit.Kuznia.Promienie) za wstęgą FIGHT! i VICTORY!, obracają się powoli (aktualizuj)
+	self.banerPromienie = C.ikona(baner, "promienie", {
+		Name = "Promienie", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(2.6, 2.6),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY, ImageTransparency = 0.15, ZIndex = 29,
 	})
-	self:_nowy("UIAspectRatioConstraint", { AspectRatio = 492 / 130 }, self.banerWstega)
+	-- ramka ciała wstęgi (0,15 kadru wysokości — napis tej samej wielkości co na dawnej desce)
+	local cialo = self:_nowy("Frame", {
+		Name = "Cialo", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromScale(0.72, 0.76), ZIndex = 30,
+	}, baner)
+	local wstega, konce = self:_wstega(cialo, "Pomaranczowa", 31)
+	self.banerWstega = wstega
+	self.banerKonce = konce
 	self.banerCien = self:_tekst(baner, {
-		Name = "Cien", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.504, 0.53), Size = UDim2.fromScale(0.7, 0.62),
-		Font = NAGLOWKI, Text = "", TextColor3 = K.tusz, ZIndex = 31,
+		Name = "Cien", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.504, 0.54), Size = UDim2.fromScale(0.62, 0.6),
+		Font = NAGLOWKI, Text = "", TextColor3 = K.tusz, ZIndex = 33,
 	}, 5)
 	self.banerNapis = self:_tekst(baner, {
-		Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.7, 0.62),
-		Font = NAGLOWKI, Text = "", TextColor3 = K.bialy, ZIndex = 32,
+		Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.62, 0.6),
+		Font = NAGLOWKI, Text = "", TextColor3 = K.bialy, ZIndex = 34,
 	}, 5)
 	self.baner = baner
 end
--- wstęga z nazwą użytej umiejętności (pod licznikiem tury)
+-- wstęga z nazwą użytej umiejętności (pod licznikiem tury): pigułka z końcami, ikona w kafelku z lewej, napis
 function Interfejs:_zbudujUmiejetnosc()
 	local K = self.K
 	local u = self:_nowy("Frame", {
@@ -1030,12 +1144,20 @@ function Interfejs:_zbudujUmiejetnosc()
 		Size = UDim2.fromScale(0.44, 0.07), Rotation = -2, Visible = false, ZIndex = 28,
 	}, self.kadr)
 	self.umSkala = self:_nowy("UIScale", { Scale = 1 }, u)
-	self.umWstega = self:_ramka(u, {
-		Name = "Wstega", Size = UDim2.fromScale(1, 1), BackgroundColor3 = K.niebieski, ZIndex = 28,
-	}, 4, 0.18, true)
+	local wstega, konce = self:_wstega(u, "Fioletowa", 28)
+	self.umWstega = wstega
+	self.umKonce = konce
+	-- kafelek ikony na lewym końcu ciała (wystaje nad i pod wstęgę, jak na makiecie)
+	local kafel = self:_nowy("Frame", {
+		Name = "IkonaTlo", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0.012, 0.5), Size = UDim2.fromScale(1.18, 1.18),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY, BackgroundColor3 = Color3.fromRGB(70, 36, 120), BorderSizePixel = 0, ZIndex = 30,
+	}, u)
+	self:_rog(kafel, 0.24)
+	self:_obrys(kafel, 3)
+	self.umKafel = kafel
 	self.umNapis = self:_tekst(u, {
-		Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.92, 0.78),
-		Font = NAGLOWKI, Text = "", TextColor3 = K.bialy, ZIndex = 29,
+		Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.57, 0.52), Size = UDim2.fromScale(0.8, 0.78),
+		Font = NAGLOWKI, Text = "", TextColor3 = K.bialy, ZIndex = 32,
 	}, 4)
 	self.umiejetnosc = u
 end
@@ -1051,11 +1173,18 @@ function Interfejs:_przycisk(rodzic: Instance, nazwa: string, tekst: string, gra
 		ZIndex = wlasciwosci.ZIndex,
 	}, rodzic)
 	local skala = self:_nowy("UIScale", { Scale = 1 }, uchwyt)
-	local p = self:_obraz(uchwyt, grafika, { Name = "Przycisk", Size = UDim2.fromScale(1, 1), ZIndex = wlasciwosci.ZIndex + 1 }, true)
+	-- grafika "@Kolor" = pigułka Candy (10.12.2026), inaczej obraz z GRAFIKI
+	local p
+	if string.sub(grafika, 1, 1) == "@" then
+		p = self:_pigulka(uchwyt, string.sub(grafika, 2), { Name = "Przycisk", Size = UDim2.fromScale(1, 1), ZIndex = wlasciwosci.ZIndex + 1 },
+			"ImageButton")
+	else
+		p = self:_obraz(uchwyt, grafika, { Name = "Przycisk", Size = UDim2.fromScale(1, 1), ZIndex = wlasciwosci.ZIndex + 1 }, true)
+	end
 	self:_tekst(p, {
 		Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47),
 		Size = wlasciwosci.RozmiarNapisu or UDim2.fromScale(0.74, 0.5), Font = NAGLOWKI, Text = tekst, TextColor3 = K.bialy,
-		ZIndex = wlasciwosci.ZIndex + 2,
+		ZIndex = wlasciwosci.ZIndex + 3,
 	}, 3)
 	local szybko = TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	local nad = false
@@ -1096,7 +1225,8 @@ function Interfejs:_zbudujRzadPrzyciskow()
 end
 
 function Interfejs:_zbudujPomin()
-	local uchwyt, p = self:_przycisk(self.rzad, "Pomin", "SKIP", "BtnSzerokiZolty", {
+	-- 10.12: żółta pigułka Candy (dawniej BtnSzerokiZolty); rozmiar i napis jak dotąd
+	local uchwyt, p = self:_przycisk(self.rzad, "Pomin", "SKIP", "@Zolta", {
 		Size = UDim2.fromScale(492 / 187, 1), SizeConstraint = Enum.SizeConstraint.RelativeYY, LayoutOrder = 3, ZIndex = 40,
 		RozmiarNapisu = UDim2.fromScale(0.6, 0.5),
 	})
@@ -1113,17 +1243,19 @@ function Interfejs:_zbudujPomin()
 	self.pominInfoCzas = 0
 end
 
--- przyciski tempa: ×1 / ×2 / ×4 (aktywny żółty, reszta szare)
+-- przyciski tempa: ×1 / ×2 / ×4 — pigułki Candy (aktywna żółta, reszta niebieskie), każda 1,1 wysokości rzędu
+local SZER_TEMPA, ODSTEP_TEMPA = 1.1, 0.08
 function Interfejs:_zbudujTempo()
+	local szerPasa = 3 * SZER_TEMPA + 2 * ODSTEP_TEMPA
 	local pas = self:_nowy("Frame", {
-		Name = "Tempo", BackgroundTransparency = 1, Size = UDim2.fromScale(3.24, 1), SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		Name = "Tempo", BackgroundTransparency = 1, Size = UDim2.fromScale(szerPasa, 1), SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		LayoutOrder = 1, Visible = false, ZIndex = 40,
 	}, self.rzad)
 	self.tempoPrzyciski = {}
 	for i, t in { 1, 2, 4 } do
-		local uchwyt, p = self:_przycisk(pas, "Tempo" .. t, "×" .. t, "BtnSzary", {
-			Position = UDim2.fromScale((i - 1) * 1.12 / 3.24, 0), Size = UDim2.fromScale(1 / 3.24, 1), ZIndex = 40,
-			RozmiarNapisu = UDim2.fromScale(0.66, 0.5),
+		local uchwyt, p = self:_przycisk(pas, "Tempo" .. t, "×" .. t, "@Niebieska", {
+			Position = UDim2.fromScale((i - 1) * (SZER_TEMPA + ODSTEP_TEMPA) / szerPasa, 0), Size = UDim2.fromScale(SZER_TEMPA / szerPasa, 1),
+			ZIndex = 40, RozmiarNapisu = UDim2.fromScale(0.64, 0.5),
 		})
 		self.tempoPrzyciski[t] = { uchwyt = uchwyt, przycisk = p }
 	end
@@ -1171,9 +1303,10 @@ end
 	z danych silnika („+4% życia · +2% obrażeń”), po kolei, każda ok. 1,2 s. Pasywki działają w liczbach (bez
 	zdarzeń w dzienniku), więc to jedyny ślad, skąd premia. Na telefonie: tytuł ok. 15 pkt, premie ok. 13 pkt. ]]
 local ZRODLA_PASYWEK = {
-	slot = { "PASSIVE", "gwiazda", "#7B4DFF" },
-	bron = { "WEAPON", "bron", "#8A5A0A" },
-	legenda = { "LEGEND", "feniks", "#E79A12" },
+	-- { tytuł, ikona pikselowa (zapas), kolor kółka, ikona Candy (CandyWalki.OBRAZY) }
+	slot = { "PASSIVE", "gwiazda", "#8E5CF0", "gwiazda" },
+	bron = { "WEAPON", "bron", "#F2902E", "miecz" },
+	legenda = { "LEGEND", "feniks", "#FFB82E", "swiatlo" },
 }
 function Interfejs:_zbudujPasywki()
 	local K = self.K
@@ -1181,23 +1314,30 @@ function Interfejs:_zbudujPasywki()
 	for _, strona in { "gracz", "wrog" } do
 		local lewa = strona == "gracz"
 		local ax = if lewa then 0 else 1
-		local ramka = self:_ramka(self.kadr, {
+		-- 10.12: karteczka = płyta Okienko Candy, kolorowe kółko z ikoną, biały tytuł z obrysem, linia granatowa
+		local ramka = self:_plyta(self.kadr, "Okienko", {
 			Name = if lewa then "PasywkaGracza" else "PasywkaWroga", AnchorPoint = Vector2.new(ax, 0),
 			Position = UDim2.fromScale(if lewa then 0.025 else 0.975, 0.315), Size = UDim2.fromScale(0.44, 0.088),
-			BackgroundColor3 = K.krem, Rotation = if lewa then -1 else 1, ZIndex = 26, Visible = false,
-		}, 3, 0.18, true)
+			Rotation = if lewa then -1 else 1, ZIndex = 26, Visible = false,
+		}, 22)
 		local skala = self:_nowy("UIScale", { Scale = 1 }, ramka)
 		local poleIkony = self:_nowy("Frame", {
-			Name = "PoleIkony", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0.015, 0.5),
-			Size = UDim2.fromScale(0.78, 0.78), SizeConstraint = Enum.SizeConstraint.RelativeYY, ZIndex = 27,
+			Name = "PoleIkony", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0.02, 0.5),
+			Size = UDim2.fromScale(0.74, 0.74), SizeConstraint = Enum.SizeConstraint.RelativeYY, BackgroundColor3 = K.fiolet,
+			BorderSizePixel = 0, ZIndex = 27,
 		}, ramka)
+		self:_rog(poleIkony, 0.5)
+		self:_obrys(poleIkony, 2.5)
+		self:_nowy("UIGradient", {
+			Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(200, 200, 210)),
+		}, poleIkony)
 		local tytul = self:_tekst(ramka, {
-			Name = "Tytul", Position = UDim2.fromScale(0.15, 0.06), Size = UDim2.fromScale(0.83, 0.46), Font = NAGLOWKI,
-			Text = "", TextColor3 = K.tusz, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 27,
-		}, 0)
+			Name = "Tytul", Position = UDim2.fromScale(0.15, 0.08), Size = UDim2.fromScale(0.82, 0.46), Font = NAGLOWKI,
+			Text = "", TextColor3 = K.bialy, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 27,
+		}, 2.5)
 		local linia = self:_tekst(ramka, {
-			Name = "Linia", Position = UDim2.fromScale(0.15, 0.54), Size = UDim2.fromScale(0.83, 0.4), Font = KOMIKS,
-			Text = "", TextColor3 = K.ciemny, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 27,
+			Name = "Linia", Position = UDim2.fromScale(0.15, 0.54), Size = UDim2.fromScale(0.82, 0.38), Font = C.FREDOKA,
+			Text = "", TextColor3 = C.GRANAT, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 27,
 		}, 0)
 		self.pasywki[strona] = { ramka = ramka, skala = skala, poleIkony = poleIkony, tytul = tytul, linia = linia,
 			kolejka = {}, czas = 0, pokazane = {} }
@@ -1227,13 +1367,21 @@ end
 
 function Interfejs:_pokazPasywke(z, opis)
 	local zr = ZRODLA_PASYWEK[if opis.legendarna then "legenda" else opis.zrodlo] or ZRODLA_PASYWEK.slot
-	local stara = z.poleIkony:FindFirstChild("Ikona")
-	if stara then
-		stara:Destroy()
+	for _, nazwa in { "Ikona", "Obraz" } do
+		local stara = z.poleIkony:FindFirstChild(nazwa)
+		if stara then
+			stara:Destroy()
+		end
 	end
-	self:_ikona(z.poleIkony, zr[2], 0)
+	z.poleIkony.BackgroundColor3 = Color3.fromHex(zr[3])
+	local obraz = C.ikona(z.poleIkony, zr[4], {
+		Name = "Obraz", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.74, 0.74),
+		ZIndex = 28,
+	})
+	if not obraz then
+		self:_ikona(z.poleIkony, zr[2], 0.14)
+	end
 	z.tytul.Text = zr[1] .. ": " .. wielkie(Interfejs.poAngielsku(opis.nazwa))
-	z.tytul.TextColor3 = Color3.fromHex(zr[3])
 	z.linia.Text = opis.linia
 	z.ramka.Visible = true
 	z.ramka:SetAttribute("Pasywka", opis.nazwa)
@@ -1271,20 +1419,22 @@ function Interfejs:ukryjInfoPominiecia()
 	self.pominInfoCzas = 0
 end
 
---[[ Ekran wyniku (makieta Pawła): przyciemnione tło, okno WalkaOkno (9 części), deska WalkaBaner z „VICTORY!” /
-	„DEFEAT”, podtytuł, „REWARDS”, kafle nagród (WalkaKafel; pusty — WalkaKafelSzary z kreską), przyciski NEXT (żółty,
-	= dawne JESZCZE RAZ: ta sama walka, nowe ziarno) i CLOSE (czerwony, = ZAMKNIJ). W walkach w lesie odtwarzacz chowa
-	NEXT (bezPowtorki) — CLOSE staje wtedy na środku. Kafle: Rybki (GoldFish), diamenty (Gem) i XP zawsze (zero =
-	szary kafel z kreską), składnik z potwora (D-235, od 5.12 zamiast żetonu krainy — żeton dalej wpada do stanu
-	gracza dla kuźni, ale karta go nie pokazuje) i odłamek ewolucji tylko, gdy walka je daje.
+--[[ Ekran wyniku (10.12: skórka Candy Sky, makieta 36): przyciemnione tło, karta = płyta Okienko Candy, wstęga
+	tytułu (pigułka z końcami: VICTORY! żółta z obracanymi promieniami za nią, DEFEAT łupkowa), podtytuł granatowy,
+	„REWARDS”, kafle nagród (płyta Kafel Candy; pusty — szary, ikona przygaszona, „—”) z podpisami pod spodem,
+	pigułki NEXT (żółta, = dawne JESZCZE RAZ: ta sama walka, nowe ziarno) i CLOSE (czerwona, = ZAMKNIJ). W walkach
+	w lesie odtwarzacz chowa NEXT (bezPowtorki) — CLOSE staje wtedy na środku. Kafle: Rybki (GoldFish), diamenty (Gem)
+	i XP zawsze, składnik z potwora (D-235, od 5.12 zamiast żetonu krainy — żeton dalej wpada do stanu gracza dla
+	kuźni, ale karta go nie pokazuje) i odłamek ewolucji tylko, gdy walka je daje.
 	Hierarchia Kadr.Wynik.Karta.JeszczeRaz.Przycisk jak dotąd (próby w Play). ]]
 local KAFLE_WYNIKU = {
-	{ id = "rybki", obraz = "Rybka", stale = true, pole = "zloto" },
-	{ id = "gemy", obraz = "Diament", stale = true, pole = "gemy" },
-	{ id = "xp", obraz = "IkonaXP", stale = true, pole = "doswiadczenie" },
-	{ id = "skladnik", obraz = "IkonaZeton", skladnik = true }, -- ikona składnika podmieniana przy pokazie
-	{ id = "shard", obraz = "IkonaOdlamek", pole = "shard_ewolucji" },
+	{ id = "rybki", obraz = "Rybka", stale = true, pole = "zloto", podpis = "FISH" },
+	{ id = "gemy", obraz = "Diament", stale = true, pole = "gemy", podpis = "DIAMONDS" },
+	{ id = "xp", obraz = "IkonaXP", stale = true, pole = "doswiadczenie", podpis = "EXP" },
+	{ id = "skladnik", obraz = "IkonaZeton", skladnik = true, podpis = "LOOT" }, -- ikona składnika podmieniana przy pokazie
+	{ id = "shard", obraz = "IkonaOdlamek", pole = "shard_ewolucji", podpis = "SHARD" },
 }
+local SZARY_KAFEL = Color3.fromRGB(196, 202, 214)
 function Interfejs:_zbudujWynik()
 	local K = self.K
 	-- przyciemnienie całego ekranu (także pasów kadru) — rozmiar i położenie w _przelicz
@@ -1298,46 +1448,52 @@ function Interfejs:_zbudujWynik()
 	}, self.kadr)
 	self:_nowy("UIAspectRatioConstraint", { AspectRatio = 1.62 }, uchwyt)
 	self.wynikSkala = self:_nowy("UIScale", { Scale = 1 }, uchwyt)
-	local karta = self:_obraz(uchwyt, "Okno", {
+	-- promienie za wstęgą (tylko wygrana; obracane w aktualizuj) — pod kartą, więc widać je nad jej górną krawędzią
+	local promienie = C.ikona(uchwyt, "promienie", {
+		Name = "Promienie", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.15), Size = UDim2.fromScale(0.78, 0.78),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY, ImageTransparency = 0.15, ZIndex = 60, Visible = false,
+	})
+	local karta = self:_plyta(uchwyt, "Okienko", {
 		Name = "Karta", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), Size = UDim2.fromScale(0.94, 0.86),
 		ZIndex = 61,
-	})
-	local wstega = self:_obraz(uchwyt, "Baner", {
-		Name = "Wstega", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.15), Size = UDim2.fromScale(0.8, 0.3),
-		ZIndex = 63,
-	})
-	self:_nowy("UIAspectRatioConstraint", { AspectRatio = 492 / 130 }, wstega)
+	}, 44)
+	-- wstęga tytułu: ramka „Wstega” (końce + ciało pigułki), napis z cieniem
+	local wstega = self:_nowy("Frame", {
+		Name = "Wstega", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.15),
+		Size = UDim2.fromScale(0.62, 0.22), ZIndex = 63,
+	}, uchwyt)
+	local cialo, konce = self:_wstega(wstega, "Zolta", 64, "Cialo")
 	local tytulCien = self:_tekst(wstega, {
-		Name = "TytulCien", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.505, 0.53), Size = UDim2.fromScale(0.68, 0.6),
-		Font = NAGLOWKI, Text = "", TextColor3 = K.tusz, ZIndex = 64,
+		Name = "TytulCien", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.505, 0.53), Size = UDim2.fromScale(0.82, 0.8),
+		Font = NAGLOWKI, Text = "", TextColor3 = K.tusz, ZIndex = 65,
 	}, 6)
 	local tytul = self:_tekst(wstega, {
-		Name = "Tytul", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.68, 0.6),
-		Font = NAGLOWKI, Text = "", TextColor3 = K.bialy, ZIndex = 65,
+		Name = "Tytul", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.82, 0.8),
+		Font = NAGLOWKI, Text = "", TextColor3 = K.bialy, ZIndex = 66,
 	}, 5)
-	-- napisy na kremowym oknie: ułamki karty (karta = 0,86 wysokości uchwytu, deska zachodzi na jej górę)
+	-- napisy na karcie: ułamki karty (karta = 0,86 wysokości uchwytu, wstęga zachodzi na jej górę)
 	local podtytul = self:_tekst(karta, {
 		Name = "Podtytul", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.2), Size = UDim2.fromScale(0.84, 0.075),
-		Font = NAGLOWKI, Text = "", TextColor3 = Color3.fromHex("#5A3A22"), ZIndex = 62,
+		Font = C.FREDOKA, Text = "", TextColor3 = C.GRANAT, ZIndex = 62,
 	}, 0)
 	self:_tekst(karta, {
 		Name = "Nagrody", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.3), Size = UDim2.fromScale(0.5, 0.085),
-		Font = NAGLOWKI, Text = "REWARDS", TextColor3 = Color3.fromHex("#FFE896"), ZIndex = 62,
+		Font = NAGLOWKI, Text = "REWARDS", TextColor3 = Color3.fromRGB(255, 214, 80), ZIndex = 62,
 	}, 3)
 	local rzadKafli = self:_nowy("Frame", {
-		Name = "Kafle", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.415),
-		Size = UDim2.fromScale(0.92, 0.28), ZIndex = 62,
+		Name = "Kafle", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.405),
+		Size = UDim2.fromScale(0.92, 0.25), ZIndex = 62,
 	}, karta)
 	self:_nowy("UIListLayout", {
 		FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
-		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0.025, 0), SortOrder = Enum.SortOrder.LayoutOrder,
+		VerticalAlignment = Enum.VerticalAlignment.Top, Padding = UDim.new(0.025, 0), SortOrder = Enum.SortOrder.LayoutOrder,
 	}, rzadKafli)
 	local kafle = {}
 	for i, opis in KAFLE_WYNIKU do
-		local kafel = self:_obraz(rzadKafli, "Kafel", {
+		local kafel = self:_plyta(rzadKafli, "Kafel", {
 			Name = "Kafel_" .. opis.id, Size = UDim2.fromScale(1, 1), SizeConstraint = Enum.SizeConstraint.RelativeYY, LayoutOrder = i,
 			ZIndex = 62,
-		})
+		}, 22)
 		local skala = self:_nowy("UIScale", { Scale = 1 }, kafel)
 		local ikona = self:_obraz(kafel, opis.obraz, {
 			Name = "Ikona", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.4), Size = UDim2.fromScale(0.6, 0.52),
@@ -1347,24 +1503,30 @@ function Interfejs:_zbudujWynik()
 			Name = "Wartosc", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.79), Size = UDim2.fromScale(0.84, 0.28),
 			Font = NAGLOWKI, Text = "", TextColor3 = K.bialy, ZIndex = 64,
 		}, 3)
+		-- podpis pod kaflem (makieta 36): nazwa nagrody, Fredoka niebieska
+		self:_tekst(kafel, {
+			Name = "Podpis", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 1.04), Size = UDim2.fromScale(1.4, 0.24),
+			Font = C.FREDOKA, Text = opis.podpis, TextColor3 = C.NIEB_TXT, ZIndex = 63,
+		}, 0)
 		kafle[opis.id] = { ramka = kafel, skala = skala, wartosc = wartosc, ikona = ikona, opis = opis }
 	end
 	local wl = { AnchorPoint = Vector2.new(0.5, 1), Size = UDim2.fromScale(0.17 * 492 / 187, 0.17), SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		ZIndex = 66, RozmiarNapisu = UDim2.fromScale(0.6, 0.48) }
 	wl.Position = UDim2.fromScale(0.33, 0.92)
-	local jeszczeUchwyt, jeszczePrzycisk = self:_przycisk(karta, "JeszczeRaz", "NEXT", "BtnSzerokiZolty", wl)
+	local jeszczeUchwyt, jeszczePrzycisk = self:_przycisk(karta, "JeszczeRaz", "NEXT", "@Zolta", wl)
 	wl.Position = UDim2.fromScale(0.67, 0.92)
-	local zamknijUchwyt, zamknijPrzycisk = self:_przycisk(karta, "Zamknij", "CLOSE", "BtnSzerokiCzerwony", wl)
+	local zamknijUchwyt, zamknijPrzycisk = self:_przycisk(karta, "Zamknij", "CLOSE", "@Czerwona", wl)
 	local stopka = self:_tekst(uchwyt, {
 		Name = "Stopka", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 1.015), Size = UDim2.fromScale(0.98, 0.04),
 		Font = Enum.Font.GothamBold, Text = "", TextColor3 = K.bialy, ZIndex = 62, Visible = false,
 	}, 2)
 	self.wynik = {
-		uchwyt = uchwyt, tlo = tlo, wstega = wstega, tytul = tytul, tytulCien = tytulCien, podtytul = podtytul, kafle = kafle,
-		jeszcze = jeszczePrzycisk, zamknij = zamknijPrzycisk, jeszczeUchwyt = jeszczeUchwyt, zamknijUchwyt = zamknijUchwyt,
-		stopka = stopka, liczniki = {},
+		uchwyt = uchwyt, tlo = tlo, wstega = wstega, cialo = cialo, konce = konce, promienie = promienie, tytul = tytul,
+		tytulCien = tytulCien, podtytul = podtytul, kafle = kafle, jeszcze = jeszczePrzycisk, zamknij = zamknijPrzycisk,
+		jeszczeUchwyt = jeszczeUchwyt, zamknijUchwyt = zamknijUchwyt, stopka = stopka, liczniki = {},
 	}
 end
+
 ------------------------------------------------------------------ sterowanie z odtwarzacza
 -- strony: walka.strony; aktorzy: { gracz = klucz aktora, wrog = klucz aktora }
 function Interfejs:ustawStrony(strony, aktorzy)
@@ -1387,7 +1549,7 @@ function Interfejs:ustawStrony(strony, aktorzy)
 			p.maks = math.max(1, dane.zycie)
 			p.hp = dane.zycie
 			p.cel, p.pokazane, p.duchPokazany, p.duchCzeka, p.wstrzas = 1, 1, 1, 0, 0
-			p.liczba.Text = tostring(dane.zycie) .. " / " .. tostring(dane.zycie)
+			p.liczba.Text = C.ulamek(dane.zycie, dane.zycie)
 			p.wypelnienie.Size = UDim2.fromScale(1, 1)
 			p.wypelnienie.Visible = true
 			p.duch.Size = UDim2.fromScale(1, 1)
@@ -1400,15 +1562,17 @@ function Interfejs:ustawStrony(strony, aktorzy)
 			m.blyskCzas, m.wiek, m.spowolniona, m.gotowa = 0, 0, false, false
 			self:ustawMane(strona, tonumber(dane.mana) or 0, { natychmiast = true })
 			self:_ulozPortret(strona, rasa)
-			self:_portret(p.portret, aktorzy[strona] or "oko")
+			self:_portret(p.portret, aktorzy[strona] or "oko", p.obrazGracza)
 			-- przeciwnik-postać (pojedynek z lustrem, v3) ma w dzienniku rangę „gracz” — na tabliczce „DUEL”
-			local r = if strona == "wrog" and dane.rodzaj == "postac" then RANGI.pojedynek else (RANGI[dane.ranga] or RANGI.zwykly)
-			local poziom = "LV " .. tostring(dane.poziom)
-			if strona == "wrog" and r[1] ~= "" then
-				poziom ..= string.format(' · <font color="%s">%s</font>', r[2], r[1])
-			end
-			p.poziom.Text = poziom
+			local kluczRangi = if strona == "wrog" and dane.rodzaj == "postac" then "pojedynek"
+				elseif RANGI[dane.ranga] then dane.ranga else "zwykly"
+			local r = RANGI[kluczRangi]
+			-- 10.12: ranga w osobnej pigułce za pigułką LV (makieta 36), nie w napisie poziomu
+			p.poziom.Text = "LV " .. tostring(dane.poziom)
 			p.rangaNapis.Text = r[1]
+			p.ranga.Visible = strona == "wrog" and r[1] ~= ""
+			C.ustawKolor(p.ranga, KOLOR_RANGI[kluczRangi] or "Niebieska")
+			self:_ulozNaglowek(strona)
 			self:ustawEfekty(strona, {})
 		end
 	end
@@ -1425,7 +1589,7 @@ function Interfejs:ustawZycie(strona: string, hp: number, natychmiast: boolean?)
 	end
 	p.hp = hp
 	p.cel = math.clamp(hp / p.maks, 0, 1)
-	p.liczba.Text = tostring(hp) .. " / " .. tostring(p.maks)
+	p.liczba.Text = C.ulamek(hp, p.maks)
 	if natychmiast then
 		p.pokazane, p.duchPokazany, p.duchCzeka, p.wstrzas = p.cel, p.cel, 0, 0
 		p.wypelnienie.Size = UDim2.fromScale(math.max(p.cel, 0.001), 1)
@@ -1453,7 +1617,10 @@ function Interfejs:ustawLegende(strona: string, widoczna: boolean, zuzyta: boole
 	end
 	p.legenda.Visible = widoczna
 	for _, d in p.legenda:GetDescendants() do
-		if d:IsA("Frame") and d.Name ~= "Ikona" then
+		if d:IsA("ImageLabel") then
+			d.ImageColor3 = if zuzyta then Color3.fromRGB(110, 110, 122) else Color3.new(1, 1, 1)
+			d.ImageTransparency = if zuzyta then 0.3 else 0
+		elseif d:IsA("Frame") and d.Name ~= "Ikona" then
 			d.BackgroundTransparency = if zuzyta then 0.7 else 0
 		end
 	end
@@ -1511,8 +1678,10 @@ function Interfejs:mana(strona: string): number?
 	return p and p.mana.wartosc
 end
 
--- lista: { { id, ikona, kolor, tury, znaczek? } } — znaczek = tekst w lewym górnym rogu („×3”, „−42%”);
--- przebudowa tylko przy zmianie
+-- lista: { { id, ikona, kolor, tury, znaczek? } } — znaczek = tekst nad kafelkiem („×3”, „−42%”); przebudowa tylko
+-- przy zmianie. 10.12 (makieta 37): kolorowy zaokrąglony kafelek z obrysem tuszu i połyskiem, ikona zaklęcia Candy,
+-- licznik tur w granatowym kółku w prawym dolnym rogu, znaczek w białej pigułce nad kafelkiem
+local KOLOR_ZNACZKA = Color3.fromRGB(30, 44, 90)
 function Interfejs:ustawEfekty(strona: string, lista)
 	local p = self.paski[strona]
 	if not p then
@@ -1533,31 +1702,51 @@ function Interfejs:ustawEfekty(strona: string, lista)
 		end
 	end
 	for i, e in lista do
-		local f = self:_ramka(p.efekty, {
+		local barwa = C.BARWY_EFEKTOW[e.id] or Color3.fromHex(e.kolor)
+		local f = self:_nowy("Frame", {
 			Name = "Efekt_" .. e.id, Size = UDim2.fromScale(1, 1), SizeConstraint = Enum.SizeConstraint.RelativeYY,
-			BackgroundColor3 = self.K.ciemny, LayoutOrder = i, ZIndex = 12,
-		}, 3, 0.2, false)
-		self:_ikona(f, e.ikona, 0.14)
-		local licznik = self:_ramka(f, {
+			BackgroundColor3 = barwa, BorderSizePixel = 0, LayoutOrder = i, ZIndex = 12,
+		}, p.efekty)
+		self:_rog(f, 0.28)
+		self:_obrys(f, 3)
+		self:_nowy("UIGradient", {
+			Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(190, 190, 202)),
+		}, f)
+		local polysk = self:_nowy("Frame", {
+			Name = "Polysk", BackgroundColor3 = self.K.bialy, BackgroundTransparency = 0.62, BorderSizePixel = 0,
+			Position = UDim2.fromScale(0.14, 0.07), Size = UDim2.fromScale(0.72, 0.18), ZIndex = 13,
+		}, f)
+		self:_rog(polysk, 0.5)
+		local kluczObrazu = C.IKONY_EFEKTOW[e.ikona]
+		local obraz = kluczObrazu and C.ikona(f, kluczObrazu, {
+			Name = "Obraz", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.76, 0.76),
+			ZIndex = 14,
+		})
+		if not obraz then
+			self:_ikona(f, e.ikona, 0.14)
+		end
+		local licznik = self:_nowy("Frame", {
 			-- licznik tur: na telefonie (390 punktów wysokości) cyfra ma ok. 14 punktów (testy/telefon.py)
 			Name = "Licznik", AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(1.16, 1.16), Size = UDim2.fromScale(0.62, 0.62),
-			BackgroundColor3 = Color3.fromHex(e.kolor), ZIndex = 15,
-		}, 2, 0.5, false)
+			BackgroundColor3 = C.NAVY, BorderSizePixel = 0, ZIndex = 15,
+		}, f)
+		self:_rog(licznik, 0.5)
+		self:_obrys(licznik, 2)
 		self:_tekst(licznik, {
 			Name = "Tury", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.88, 0.88),
-			Font = NAGLOWKI, Text = tostring(e.tury), TextColor3 = self.K.tusz, ZIndex = 16,
+			Font = NAGLOWKI, Text = tostring(e.tury), TextColor3 = self.K.bialy, ZIndex = 16,
 		}, 0)
 		f:SetAttribute("Tury", e.tury)
 		f:SetAttribute("Znaczek", e.znaczek or "")
 		if e.znaczek and e.znaczek ~= "" then
-			-- stosy trucizny („×3”) albo procent tarczy („−42%”): pigułka w lewym górnym rogu (ok. 14 pkt na telefonie)
-			local z = self:_ramka(f, {
-				Name = "Znaczek", AnchorPoint = Vector2.new(0, 0), Position = UDim2.fromScale(-0.22, -0.08), Size = UDim2.fromScale(1.3, 0.52),
-				BackgroundColor3 = self.K.tusz, ZIndex = 15,
-			}, 2, 0.5, false)
+			-- stosy trucizny („×3”) albo procent tarczy („−42%”): biała pigułka nad kafelkiem (ok. 14 pkt na telefonie)
+			local z = self:_pigulka(f, "Biala", {
+				Name = "Znaczek", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 0.3), Size = UDim2.fromScale(1.3, 0.52),
+				ZIndex = 15,
+			})
 			self:_tekst(z, {
 				Name = "Tekst", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.9, 0.86),
-				Font = NAGLOWKI, Text = e.znaczek, TextColor3 = Color3.fromHex(e.kolor), ZIndex = 16,
+				Font = NAGLOWKI, Text = e.znaczek, TextColor3 = KOLOR_ZNACZKA, ZIndex = 16,
 			}, 0)
 		end
 	end
@@ -1565,13 +1754,28 @@ end
 
 function Interfejs:ustawTure(n: number)
 	self.tura.Text = if n > 0 then ("TURN " .. tostring(n)) else ""
+	self.turaTlo.Visible = n > 0 and self.tura.Visible
 end
 
+-- wstęga umiejętności: gracz fioletowa, przeciwnik czerwona; w kafelku ikona umiejętności (C.IKONY_UMIEJETNOSCI)
 function Interfejs:pokazUmiejetnosc(tekst: string, strona: string)
-	local K = self.K
+	local gracz = strona == "gracz"
 	self.umNapis.Text = wielkie(Interfejs.poAngielsku(tekst))
-	self.umWstega.BackgroundColor3 = if strona == "gracz" then K.niebieski else K.czerwony
-	self.umiejetnosc.Rotation = if strona == "gracz" then -2 else 2
+	self:_barwaWstegi(self.umWstega, self.umKonce, if gracz then "Fioletowa" else "Czerwona")
+	self.umKafel.BackgroundColor3 = if gracz then Color3.fromRGB(70, 36, 120) else Color3.fromRGB(110, 22, 34)
+	for _, nazwa in { "Ikona", "Obraz" } do
+		local stara = self.umKafel:FindFirstChild(nazwa)
+		if stara then
+			stara:Destroy()
+		end
+	end
+	if not C.ikona(self.umKafel, C.IKONY_UMIEJETNOSCI[tekst] or "miecz", {
+		Name = "Obraz", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.84, 0.84),
+		ZIndex = self.umKafel.ZIndex + 1,
+	}) then
+		self:_ikona(self.umKafel, "bron", 0.14)
+	end
+	self.umiejetnosc.Rotation = if gracz then -2 else 2
 	self.umiejetnosc.Visible = true
 	self.umSkala.Scale = 0.4
 	TweenService:Create(self.umSkala, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
@@ -1716,6 +1920,39 @@ function Interfejs:_wpuscNapisy()
 	end
 end
 
+-- wybuch komiksowy (10.12, makieta 37: POW!/CRIT!/MISS!/BLOCK!/REVIVE!) — natywnie: 12 ramion z trzech kwadratów
+-- obróconych o 0/30/60° (tusz pod spodem, barwa stylu, jaśniejszy środek) i ogonek-romb do postaci. Ramki z atrybutem
+-- „Zanik” gasną razem z napisem; ramka „Dymek” jest przezroczystym pojemnikiem.
+function Interfejs:_wybuch(pole: Frame, barwa: Color3): Frame
+	local dymek = self:_nowy("Frame", {
+		Name = "Dymek", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 20,
+	}, pole)
+	local jasna = barwa:Lerp(Color3.new(1, 1, 1), 0.38)
+	local function kwadrat(nazwa: string, rozmiar: number, obrot: number, kolor: Color3, poz: UDim2?)
+		local f = self:_nowy("Frame", {
+			Name = nazwa, AnchorPoint = Vector2.new(0.5, 0.5), Position = poz or UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromScale(rozmiar, rozmiar), SizeConstraint = Enum.SizeConstraint.RelativeYY, Rotation = obrot,
+			BackgroundColor3 = kolor, BorderSizePixel = 0, ZIndex = 20,
+		}, dymek)
+		f:SetAttribute("Zanik", true)
+		return f
+	end
+	local ogon = UDim2.fromScale(0.26, 0.84)
+	kwadrat("OgonekTusz", 0.3, 45, self.K.tusz, ogon)
+	kwadrat("OgonekBarwa", 0.22, 45, barwa, ogon)
+	for _, o in { 0, 30, 60 } do
+		kwadrat("Tusz", 0.82, o, self.K.tusz)
+	end
+	for _, o in { 0, 30, 60 } do
+		kwadrat("Barwa", 0.74, o, barwa)
+	end
+	for _, o in { 15, 45, 75 } do
+		kwadrat("Srodek", 0.5, o, jasna)
+	end
+	self.utworzono += 13
+	return dymek
+end
+
 function Interfejs:_pokazNapis(n)
 	local def = n.def
 	local styl = n.styl
@@ -1735,15 +1972,13 @@ function Interfejs:_pokazNapis(n)
 				BackgroundColor3 = if i == 1 then K.pomarancz else K.czerwony, BorderSizePixel = 0, Rotation = (i - 1) * 45 + 12, ZIndex = 20,
 			}, pole)
 			self:_obrys(g, 4)
+			g:SetAttribute("Zanik", true)
 			gwiazda[i] = g
 		end
 	end
 	local dymek = nil
 	if def.dymek then
-		dymek = self:_nowy("ImageLabel", {
-			Name = "Dymek", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Image = GRAFIKI.Dymek.id,
-			ScaleType = Enum.ScaleType.Stretch, ZIndex = 20,
-		}, pole)
+		dymek = self:_wybuch(pole, n.kolor or Color3.fromHex(def.kolor))
 	end
 	local cien = self:_tekst(pole, {
 		Name = "Cien", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 3, 0.5, 4), Size = UDim2.fromScale(1, 1),
@@ -1751,11 +1986,11 @@ function Interfejs:_pokazNapis(n)
 	}, if styl == "info" then 3 else 5)
 	local napis = self:_tekst(pole, {
 		Name = "Tekst", AnchorPoint = Vector2.new(0.5, 0.5),
-		-- w dymku: „brzuch” grafiki (ogonek w lewym dolnym rogu), jak dymek() w JajkoKoroweClient
-		Position = if dymek then UDim2.fromScale(0.52, 0.43) else UDim2.fromScale(0.5, 0.5),
-		Size = if dymek then UDim2.fromScale(0.68, 0.42) else UDim2.fromScale(1, 1),
-		Font = NAPISY, Text = tekst, TextColor3 = n.kolor or Color3.fromHex(def.kolor), ZIndex = 22,
-	}, if styl == "info" then 3 elseif dymek then 3.5 else 4.5)
+		-- w wybuchu (10.12): biały napis z obrysem na środku gwiazdy; poza wybuchem kolor stylu jak dotąd
+		Position = if dymek then UDim2.fromScale(0.5, 0.47) else UDim2.fromScale(0.5, 0.5),
+		Size = if dymek then UDim2.fromScale(0.62, 0.4) else UDim2.fromScale(1, 1),
+		Font = NAPISY, Text = tekst, TextColor3 = if dymek then K.bialy else (n.kolor or Color3.fromHex(def.kolor)), ZIndex = 22,
+	}, if styl == "info" then 3 elseif dymek then 4 else 4.5)
 	n.pole, n.skala, n.cien, n.napis, n.gwiazda, n.wiek, n.dymek = pole, skala, cien, napis, gwiazda, 0, dymek
 	self.licznikWejsc = (self.licznikWejsc or 0) + 1
 	n.wejscie = self.licznikWejsc
@@ -1793,15 +2028,16 @@ function Interfejs:_zakazane()
 		-- v3: tabliczka 0,15 z paskiem many, ikony efektów do ok. 0,30 kadru
 		-- 28.11: tabliczka 0,2 kadru (szerokość 3,6 × wysokość) + rząd ikon efektów do 1,44 jej wysokości
 		local szerT = 0.025 + 0.2 * PROPORCJE_TABLICZKI * kadr.wys / kadr.sz
-		dodaj(0, 0, szerT + 0.01, 0.31 + g) -- tabliczka gracza z maną i ikonami efektów
-		dodaj(1 - szerT - 0.01, 0, 1, 0.31 + g) -- tabliczka przeciwnika
+		-- 10.12: karta Candy, kafelki efektów z licznikami do ok. 1,52 wysokości tabliczki; pigułka TURN szersza
+		dodaj(0, 0, szerT + 0.01, 0.35 + g) -- tabliczka gracza z maną i ikonami efektów
+		dodaj(1 - szerT - 0.01, 0, 1, 0.35 + g) -- tabliczka przeciwnika
 		dodaj(0.43, 0, 0.57, 0.215 + g) -- VS i licznik tury
 	end
 	if self.umiejetnosc and self.umiejetnosc.Visible then
 		if self.wstegaNaDole then
 			dodaj(0.03, 0.85, 0.47, 1)
 		else
-			dodaj(0.28, 0.255 + g, 0.72, 0.345 + g)
+			dodaj(0.26, 0.255 + g, 0.74, 0.345 + g) -- z końcami wstęgi Candy
 		end
 	end
 	for strona, z in self.pasywki or {} do
@@ -1913,8 +2149,14 @@ function Interfejs:pokazBaner(tekst: string, kolorNapisu: Color3, kolorWstegi: C
 	self.banerNapis.Text = tekst
 	self.banerCien.Text = tekst
 	self.banerNapis.TextColor3 = if kolorNapisu == self.K.zolty then self.K.bialy else kolorNapisu
-	-- deska z grafiki: zwykle bez barwienia; porażka (fiolet) — przygaszona, chłodna
-	self.banerWstega.ImageColor3 = if kolorWstegi == self.K.fiolet then Color3.fromRGB(170, 150, 215) else Color3.new(1, 1, 1)
+	-- 10.12 (makieta 37): wstęga Candy — FIGHT! pomarańczowa, VICTORY! żółta (obie z promieniami), porażka (fiolet)
+	-- łupkowa bez promieni
+	local porazka = kolorWstegi == self.K.fiolet
+	local kolor = if porazka then "Lupkowa" elseif kolorNapisu == self.K.zolty then "Zolta" else "Pomaranczowa"
+	self:_barwaWstegi(self.banerWstega, self.banerKonce, kolor)
+	if self.banerPromienie then
+		self.banerPromienie.Visible = not porazka
+	end
 	self.baner.Visible = true
 	self.banerSkala.Scale = 0.3
 	TweenService:Create(self.banerSkala, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
@@ -1968,10 +2210,7 @@ end
 function Interfejs:ustawTempo(aktywne: number)
 	for t, pr in self.tempoPrzyciski do
 		local wl = t == aktywne
-		local g = GRAFIKI[if wl then "BtnZolty" else "BtnSzary"]
-		pr.przycisk.Image = g.id
-		pr.przycisk.ImageRectOffset = Vector2.new(g.rect[1], g.rect[2])
-		pr.przycisk.ImageRectSize = Vector2.new(g.rect[3], g.rect[4])
+		C.ustawKolor(pr.przycisk, if wl then "Zolta" else "Niebieska")
 		pr.przycisk:SetAttribute("Aktywny", wl)
 	end
 end
@@ -2009,7 +2248,10 @@ function Interfejs:pokazWynik(walka, naJeszczeRaz: () -> (), naZamknij: () -> ()
 	w.tytul.Text = tytul
 	w.tytulCien.Text = tytul
 	w.tytul.TextColor3 = K.bialy
-	w.wstega.ImageColor3 = if wygrana then Color3.new(1, 1, 1) else Color3.fromRGB(170, 150, 215)
+	self:_barwaWstegi(w.cialo, w.konce, if wygrana then "Zolta" else "Lupkowa")
+	if w.promienie then
+		w.promienie.Visible = wygrana
+	end
 	local wrog = walka.strony.wrog
 	local nazwaWroga = self.paski.wrog and self.paski.wrog.nazwa.Text or wielkie(tostring(wrog.nazwa))
 	w.podtytul.Text = if wygrana
@@ -2037,8 +2279,8 @@ function Interfejs:pokazWynik(walka, naJeszczeRaz: () -> (), naZamknij: () -> ()
 		kafel.ramka:SetAttribute("Wartosc", v)
 		if widoczny then
 			nr += 1
-			local g = GRAFIKI[if jest then "Kafel" else "KafelSzary"]
-			kafel.ramka.Image = g.id
+			-- pusty kafel: płyta Kafel przyciemniona na szaro, ikona przygaszona
+			C.ustawBarwe(kafel.ramka, if jest then nil else SZARY_KAFEL)
 			kafel.ikona.ImageTransparency = if jest then 0 else 0.55
 			kafel.wartosc.Text = if jest then "+0" else "—"
 			kafel.wartosc.TextColor3 = if jest then K.bialy else Color3.fromHex("#E4E2EA")
@@ -2095,7 +2337,7 @@ function Interfejs:ustawBlokadeJeszczeRaz(zostalo: number)
 	end
 	w.blokadaPokazana = sekundy
 	local napis = w.jeszcze:FindFirstChild("Napis")
-	w.jeszcze.ImageColor3 = if sekundy > 0 then Color3.fromRGB(150, 150, 160) else Color3.new(1, 1, 1)
+	C.ustawKolor(w.jeszcze, if sekundy > 0 then "Szara" else "Zolta")
 	if napis then
 		napis.Text = if sekundy > 0 then string.format("WAIT %d", sekundy) else "NEXT"
 	end
@@ -2127,6 +2369,7 @@ function Interfejs:pokazPaski(widoczne: boolean)
 	end
 	self.vs.Visible = widoczne
 	self.tura.Visible = widoczne
+	self.turaTlo.Visible = widoczne and self.tura.Text ~= ""
 end
 
 function Interfejs:usunNapisy()
@@ -2307,22 +2550,23 @@ function Interfejs:_aktualizujNapisy(dtNapisow: number, kamera: Camera)
 				for _, d in n.pole:GetDescendants() do
 					if d:IsA("UIStroke") then
 						d.Transparency = zanik
-					elseif d:IsA("Frame") then
+					elseif d:IsA("Frame") and d:GetAttribute("Zanik") then
 						d.BackgroundTransparency = zanik
 					elseif d:IsA("ImageLabel") then
 						d.ImageTransparency = zanik
 					end
 				end
 			end
-			-- dymek po lewej stronie postaci: grafika odbita, ogonek zawsze w stronę postaci
+			-- wybuch po lewej stronie postaci: ogonek na prawym dole, zawsze w stronę postaci
 			if n.dymek then
 				local odbij = cx < (s.R.x0 + s.R.x1) / 2 - 2
 				if n.odbity ~= odbij then
 					n.odbity = odbij
-					local r = GRAFIKI.Dymek.rozmiar
-					n.dymek.ImageRectOffset = if odbij then Vector2.new(r[1], 0) else Vector2.zero
-					n.dymek.ImageRectSize = if odbij then Vector2.new(-r[1], r[2]) else Vector2.new(r[1], r[2])
-					n.napis.Position = UDim2.fromScale(if odbij then 0.48 else 0.52, 0.43)
+					for _, d in n.dymek:GetChildren() do
+						if string.sub(d.Name, 1, 7) == "Ogonek" then
+							d.Position = UDim2.fromScale(if odbij then 0.74 else 0.26, 0.84)
+						end
+					end
 				end
 			end
 			local obrotGwiazdy = nil
@@ -2461,7 +2705,14 @@ function Interfejs:aktualizuj(dt: number, kamera: Camera, dtNapisow: number?)
 	if #self.napisy > 0 or #self.kolejkaNapisow > 0 then
 		self:_aktualizujNapisy(if dtNapisow ~= nil then dtNapisow else dt, kamera)
 	end
+	-- promienie Candy za wstęgami FIGHT!/VICTORY! i nad kartą wygranej kręcą się powoli
+	if self.banerPromienie and self.baner.Visible and self.banerPromienie.Visible then
+		self.banerPromienie.Rotation = (self.banerPromienie.Rotation + dt * 18) % 360
+	end
 	local w = self.wynik
+	if w.promienie and w.uchwyt.Visible and w.promienie.Visible then
+		w.promienie.Rotation = (w.promienie.Rotation + dt * 14) % 360
+	end
 	if w.uchwyt.Visible then
 		local proba = w.jeszczeUchwyt.Visible
 		if w.stopka.Visible ~= proba then
@@ -2478,10 +2729,10 @@ function Interfejs:aktualizuj(dt: number, kamera: Camera, dtNapisow: number?)
 			local l = w.liczniki[i]
 			local u = (w.czasPokazania - l.start) / l.trwa
 			if u >= 1 then
-				l.etykieta.Text = "+" .. tostring(l.cel)
+				l.etykieta.Text = "+" .. C.skrot(l.cel)
 				table.remove(w.liczniki, i)
 			elseif u > 0 then
-				l.etykieta.Text = "+" .. tostring(math.floor(l.cel * gladko(u) + 0.5))
+				l.etykieta.Text = "+" .. C.skrot(math.floor(l.cel * gladko(u) + 0.5))
 			end
 		end
 	end

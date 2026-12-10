@@ -64,7 +64,8 @@ class TestSciezek(unittest.TestCase):
         for _, sciezka in zbuduj.SILNIK:
             plan.update(sciezka.split("/"))
         # prototyp (Workspace/TestWalki2), części szablonów i własne GUI klienta
-        prototyp = {"Moduly", "Klipy", "TabelaAktorow", "DaneAktorow", "OdtwarzaczWalki2", "Aktorzy"}
+        prototyp = {"Moduly", "Klipy", "TabelaAktorow", "DaneAktorow", "OdtwarzaczWalki2", "Aktorzy",
+                    "CandyWalki"}  # 10.12.2026: skórka Candy tabliczek (moduł prototypu walki)
         inne = {"HumanoidRootPart", "PlayerGui", "LasPotworyBaner", "LasPotworyBohater"}
         for nazwa, tekst in (("serwer", SERWER), ("klient", KLIENT)):
             uzyte = napisy(tekst, r":WaitForChild") | napisy(tekst, r":FindFirstChild")
@@ -74,7 +75,7 @@ class TestSciezek(unittest.TestCase):
     def test_prototyp_tworzy_to_co_czytamy(self):
         zb = czytaj(PROTO, "zbuduj.py")
         for sciezka in ("Moduly/Klipy", "Moduly/OdtwarzaczWalki2", "Moduly/TabelaAktorow", "Moduly/DaneAktorow/",
-                        "Moduly/Dziennik", "Zdalne/RozpocznijWalke2"):
+                        "Moduly/Dziennik", "Zdalne/RozpocznijWalke2", "Moduly/CandyWalki"):
             self.assertIn('"%s' % sciezka, zb, sciezka)
         self.assertIn('"Aktorzy"', zb.split("FOLDERY = ", 1)[1].split("\n", 1)[0])
         self.assertIn('KONTENER = "TestWalki2"', zb)

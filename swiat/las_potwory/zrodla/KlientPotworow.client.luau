@@ -271,6 +271,21 @@ end
 local prototyp = workspace:WaitForChild(Stale.NAZWA_PROTOTYPU, 5)
 local modulyProtot = prototyp and prototyp:WaitForChild("Moduly", 5)
 
+-- 10.12.2026: skórka Candy Sky tabliczek nad potworami (moduł CandyWalki z prototypu walki — pigułki z zestawu Pawła,
+-- makieta assets/makiety/candy-sky/28_plakietki_wrogow.jpg); brak modułu = tabliczki z grafik z 6.12 jak dotąd
+local Candy: any = nil
+do
+	local m = modulyProtot and (modulyProtot:FindFirstChild("CandyWalki") or modulyProtot:WaitForChild("CandyWalki", 3))
+	if m and m:IsA("ModuleScript") then
+		local ok, c = pcall(require, m)
+		if ok and type(c) == "table" and type(c.pigulka) == "function" and type(c.ustawKolor) == "function" then
+			Candy = c
+		else
+			warn(P .. "CandyWalki się nie wczytał — tabliczki w starym wyglądzie: " .. tostring(c))
+		end
+	end
+end
+
 local Klipy: any, Tabela: any = nil, nil
 local daneAktorow: { [string]: any } = {}
 local szablonyRS: Instance? = nil
@@ -606,13 +621,22 @@ local function odswiezTabliczke(w)
 	end
 	if w.nazwaEt.Text ~= nazwa then
 		w.nazwaEt.Text = nazwa
+		if w.ulozNazwe then
+			w.ulozNazwe() -- Candy: szerokość pigułki nazwy z tekstu
+		end
 	end
 	local pb = poziomBohatera()
 	local czerwona = pb ~= nil and type(poziom) == "number" and poziom >= pb + Stale.CZERWONA_OD
 	if w.czerwona ~= czerwona then
 		w.czerwona = czerwona
-		w.pastylkaLv.Image = if czerwona then OBRAZ.poziomGrozny else OBRAZ.poziom
-		w.etykieta.TextColor3 = if czerwona then K.bialy else K.tusz
+		if w.candy then
+			-- Candy: biała pigułka z granatowym napisem; groźny poziom = czerwona pigułka, biały napis z obrysem
+			Candy.ustawKolor(w.pastylkaLv, if czerwona then "Czerwona" else "Biala")
+			w.etykieta.TextColor3 = if czerwona then K.bialy else Candy.GRANAT
+		else
+			w.pastylkaLv.Image = if czerwona then OBRAZ.poziomGrozny else OBRAZ.poziom
+			w.etykieta.TextColor3 = if czerwona then K.bialy else K.tusz
+		end
 		w.obrysLv.Enabled = czerwona
 	end
 end
@@ -638,8 +662,83 @@ local function obrazZNapisem(nazwa: string, obraz: string, rozmiar: UDim2, pole:
 	return im, napis
 end
 
+--[[ Tabliczka Candy Sky (10.12.2026, makieta 28): pigułka nazwy (zwykły niebieska, rzadki żółta, Strażnik
+	fioletowa; szerokość z tekstu), pod nią rząd [ranga: RARE żółta z gwiazdką | BOSS fioletowa z koroną] [LV: biała,
+	czerwona przy groźnym poziomie] [miecze]. Nazwy instancji jak w tabliczce z 6.12 (Tabliczka, Baner/Nazwa, Rzad,
+	Ranga/Napis, Poziom/Napis, Miecze) — czytają je próby; pola w są te same. ]]
+local KOLOR_PIGULKI_NAZWY = { zwykly = "Niebieska", rare = "Zolta", boss = "Fioletowa" }
+local WYS_NAZWY_CANDY, WYS_RZEDU_CANDY = 30, 24
+local TextService = game:GetService("TextService")
+local function dodajTabliczkeCandy(w, r: string?)
+	local rr = r or "zwykly"
+	local wysBillboardu = WYS_NAZWY_CANDY + 3 + WYS_RZEDU_CANDY
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "Tabliczka"
+	bb.Adornee = w.glowa
+	bb.Size = UDim2.fromOffset(SZER_BILLBOARDU, wysBillboardu)
+	bb.SizeOffset = Vector2.new(0, (wysBillboardu / 2 - WYS_RZEDU_CANDY / 2) / wysBillboardu)
+	bb.MaxDistance = if r then (Stale :: any)[ZASIEG_RANGI[r]] or Stale.TABLICZKA_ZASIEG else Stale.TABLICZKA_ZASIEG
+	bb.AlwaysOnTop = false
+	bb.LightInfluence = 0
+	bb:SetAttribute("Ranga", rr)
+	bb:SetAttribute("Candy", true)
+	-- pigułka nazwy (ImageLabel „Baner” jak dotąd, napis „Nazwa”)
+	local baner = Candy.pigulka(bb, KOLOR_PIGULKI_NAZWY[rr], { Name = "Baner", AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0), Size = UDim2.fromOffset(120, WYS_NAZWY_CANDY) })
+	local nazwaEt = nowy("TextLabel", { Name = "Nazwa", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.new(1, -20, 0.72, 0), BackgroundTransparency = 1, Font = NAPISY, TextScaled = true, Text = "",
+		TextColor3 = K.bialy, ZIndex = 3 }, baner)
+	nowy("UITextSizeConstraint", { MaxTextSize = 19, MinTextSize = 9 }, nazwaEt)
+	obrys(nazwaEt, 2, true)
+	w.ulozNazwe = function()
+		local ok, v = pcall(function()
+			return TextService:GetTextSize(nazwaEt.Text, 19, NAPISY, Vector2.new(1000, 100))
+		end)
+		local szer = if ok and v then v.X else 8 * #nazwaEt.Text
+		baner.Size = UDim2.fromOffset(math.clamp(math.ceil(szer) + 30, 64, SZER_BILLBOARDU), WYS_NAZWY_CANDY)
+	end
+	local rzad = nowy("Frame", { Name = "Rzad", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1),
+		Size = UDim2.new(1, 0, 0, WYS_RZEDU_CANDY), BackgroundTransparency = 1 }, bb)
+	nowy("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 4) }, rzad)
+	if r then
+		-- ranga: pigułka z napisem i znaczkiem na lewym końcu (gwiazdka zestawu / korona z dawnej pastylki BOSS)
+		local chip = Candy.pigulka(rzad, if r == "boss" then "Fioletowa" else "Zolta", { Name = "Ranga",
+			Size = UDim2.fromOffset(74, WYS_RZEDU_CANDY), LayoutOrder = 1 })
+		local znak = Candy.ikona(chip, if r == "boss" then "korona" else "gwiazda", { Name = "Znak", AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0, 12, 0.5, 0), Size = UDim2.fromOffset(26, 26), ZIndex = 3 })
+		if znak and r == "boss" then
+			obrys(znak, 1.5) -- korona w kółku z obrysem tuszu, jak pigułki
+		end
+		local napis = nowy("TextLabel", { Name = "Napis", Position = UDim2.fromScale(0.36, 0.16), Size = UDim2.fromScale(0.56, 0.68),
+			BackgroundTransparency = 1, Font = NAPISY, TextScaled = true, Text = if r == "boss" then "BOSS" else "RARE",
+			TextColor3 = K.bialy, ZIndex = 3 }, chip)
+		obrys(napis, 1.5, true)
+	end
+	local pastylka = Candy.pigulka(rzad, "Biala", { Name = "Poziom", Size = UDim2.fromOffset(64, WYS_RZEDU_CANDY), LayoutOrder = 2 })
+	local etykieta = nowy("TextLabel", { Name = "Napis", Position = UDim2.fromScale(0.13, 0.17), Size = UDim2.fromScale(0.74, 0.66),
+		BackgroundTransparency = 1, Font = NAPISY, TextScaled = true, Text = "LV ?", TextColor3 = Candy.GRANAT, ZIndex = 3 }, pastylka)
+	local obrysLv = obrys(etykieta, 1.5, true)
+	obrysLv.Enabled = false -- tylko na czerwonej pigułce (biały napis)
+	-- miecze (walka trwa)
+	local miecze = nowy("ImageLabel", { Name = "Miecze", Size = UDim2.fromOffset(24, 24), LayoutOrder = 3,
+		BackgroundTransparency = 1, Image = OBRAZ.miecze, ScaleType = Enum.ScaleType.Fit, Visible = false }, rzad)
+	bb.Parent = w.model
+	w.candy = true
+	w.etykieta, w.nazwaEt, w.miecze, w.czerwona, w.rangaTabliczki = etykieta, nazwaEt, miecze, nil, r
+	w.baner, w.pastylkaLv, w.obrysLv = baner, pastylka, obrysLv
+	w.tabliczka = bb
+	odswiezTabliczke(w)
+	w.ulozNazwe()
+	odlegloscTabliczki(w)
+end
+
 local function dodajTabliczke(w)
 	local r = rangaWidoku(w.cfg)
+	if Candy then
+		dodajTabliczkeCandy(w, r)
+		return
+	end
 	local rr = r or "zwykly"
 	local wysBaneru = WYS_BANERU + (if r == "boss" then WYS_KORONY else 0)
 	local wysBillboardu = wysBaneru + 2 + WYS_RZEDU

@@ -511,14 +511,14 @@ def test_dzwiek(s, Z):
     if start(s, p, "{ reczny = true, tempo = 1 }"):
         s.steruj('"przewinDo", 0.5')
         time.sleep(0.3)
-        s.klik("TestWalki2Cutscenka.Kadr.Dzwiek.Przycisk")
-        time.sleep(0.4)
+        s.klik("TestWalki2Cutscenka.Kadr.Przyciski.Dzwiek.Przycisk")
+        time.sleep(1.0)  # 10.12.2026: drugi klik po 0,4 s narzędzie myszy gubiło (ręcznie przy 1 s przełącza w obie strony)
         a = s.stan()
         wyc1 = a.get("OstatnieWyciszenie")
-        ik1 = s.luau('local p = game:GetService("Players").LocalPlayer.PlayerGui.TestWalki2Cutscenka.Kadr.Dzwiek.Przycisk '
+        ik1 = s.luau('local p = game:GetService("Players").LocalPlayer.PlayerGui.TestWalki2Cutscenka.Kadr.Przyciski.Dzwiek.Przycisk '
                      'return tostring(p:GetAttribute("Wyciszone"))').strip()
-        s.klik("TestWalki2Cutscenka.Kadr.Dzwiek.Przycisk")
-        time.sleep(0.4)
+        s.klik("TestWalki2Cutscenka.Kadr.Przyciski.Dzwiek.Przycisk")
+        time.sleep(1.0)
         b = s.stan()
         wynik("D4 przycisk wyciszenia w interfejsie walki", wyc1 is True and ik1 == "true" and b.get("OstatnieWyciszenie") is False,
               "po 1. kliknięciu: wyciszone=%s (ikona %s), po 2.: %s" % (wyc1, ik1, b.get("OstatnieWyciszenie")))
