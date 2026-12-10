@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-09T19:52:03+01:00",
+ "aktualizacja": "2026-12-10T09:00:35+01:00",
  "prace": [
   {
    "id": "miasteczko-jasne-calosc",
    "tytul": "Miasteczko w stylu jasnej hali: cala mapa",
    "stan": "w_toku",
-   "etap": "Wgrane do Studio i wypchniete; dalej detal, zageszczenie, woz",
+   "etap": "Kamienie na murach, zielone tlo, choragwie",
    "start": "2026-12-09T19:25:03+01:00",
-   "koniec_szacowany": "2026-12-09T21:52:03+01:00",
-   "aktualizacja": "2026-12-09T19:52:03+01:00",
+   "koniec_szacowany": "2026-12-10T12:00:35+01:00",
+   "aktualizacja": "2026-12-10T09:00:35+01:00",
    "obszary": [
     "mapa:miasteczko_bazar",
     "studio:MiasteczkoBazar",
