@@ -20,7 +20,8 @@ Co powstaje (tylko w Workspace/TestWalki2 z atrybutem Wygenerowane = true):
   Galeria/     cokoły z tabliczkami
   Arena/       leśna polana z podestem, las w tle, tablica z (wyłączoną) podpowiedzią, świecący słup
   Zdalne/RozpocznijWalke2 i Zdalne/PominiecieWalki2 (RemoteFunction; v3: pomijanie walk, D-078),
-  Sygnaly/PokazAktora i Sygnaly/Sterowanie (haczyki testowe),
+  Sygnaly/PokazAktora i Sygnaly/Sterowanie (haczyki testowe), Sygnaly/Dobicie (wejście gry dla dobić Unique: "stan",
+  "wstrzymaj" — zostaje w wydaniu),
   SerwerWalki2 (Server), KlientWalki2 (Client)
 Dane aktorów przygotowuje wcześniej aktorzy.py (Blender tylko tam); ta budowa Blendera nie woła.
 
@@ -88,7 +89,10 @@ FOLDERY = ["Moduly", "Moduly/Walka", "Moduly/DaneAktorow", "Zdalne", "Sygnaly", 
 SYGNALY = ["PokazAktora"]
 # (klasa, ścieżka) — zdalna funkcja walki i haczyk testowy klienta (etap 2)
 INNE = [("RemoteFunction", "Zdalne/RozpocznijWalke2"), ("BindableFunction", "Sygnaly/Sterowanie"),
-        ("RemoteFunction", "Zdalne/PominiecieWalki2")]  # v3: pomijanie walk (D-078) — zgoda i zgłoszenie
+        ("RemoteFunction", "Zdalne/PominiecieWalki2"),  # v3: pomijanie walk (D-078) — zgoda i zgłoszenie
+        # 10.12.2026: stałe wejście gry dla dobić bronią Unique (D-234, src/client/DobiciaUniqueClient) — tylko "stan"
+        # i "wstrzymaj"; zostaje w wydaniu (haczyk Sterowanie jest wycinany przez tools/publikacja_bc.py)
+        ("BindableFunction", "Sygnaly/Dobicie")]
 
 START = r'''
 local CH = game:GetService("ChangeHistoryService")

@@ -69,7 +69,16 @@ KOD = {
                  'czesci = k and #k.Kuznia:GetDescendants() or 0 })'),
     "atr_kowala": KK + ('local w = {} for _, n in { "SerwerKowalaGotowy", "ZgodnoscLogikiKowala", "PodpowiedziWlaczone", '
                         '"StanGraczaPodlaczony", "SkrotSerwera", "LicznikLupow", "LicznikUlepszen", "LicznikRozbiorek", '
-                        '"LicznikOdmow" } do w[n] = k:GetAttribute(n) end return H:JSONEncode(w)'),
+                        '"LicznikOdmow", "LicznikWygranych", "PodlaczoneWalki" } do w[n] = k:GetAttribute(n) end '
+                        'return H:JSONEncode(w)'),
+    # 10.12.2026 (D-235): wygrana z lesnym slime'em przez sygnał wyniku walki krainy (jak SerwerPotworow; koniec = teraz,
+    # więc kowal losuje od razu, bez czekania na pokazanie łupu)
+    "wygrana_sygnalem": GR + ('local t = workspace:GetServerTimeNow() for _, n in { "LasPasGra", "BagnoPasGra", '
+                              '"DzunglaPasGra", "LasPotwory" } do local k = workspace:FindFirstChild(n) '
+                              'local e = k and k:FindFirstChild("Sygnaly") and k.Sygnaly:FindFirstChild("WynikWalki") '
+                              'if e then e:Fire(g, { id = "proba-kowala", strefa = "proba", gatunek = "lesny_slime", '
+                              'straznik = false, rzadki = false, wynik = "wygrana", poziom = 1, koniec = t }) '
+                              'return n end end return "brak"'),
     "atr_klienta": KK + ('return H:JSONEncode({ gotowy = k:GetAttribute("KlientKowalaGotowy"), '
                          'animowany = k:GetAttribute("KowalAnimowany"), okno = k:GetAttribute("OknoOtwarte"), '
                          'napis = k:GetAttribute("OstatniNapis"), zastapione = k:GetAttribute("OknoZastapione") })'),
@@ -465,21 +474,31 @@ def main(argv):
             kamera_za()
             zrzut("k05_lup_nowy_przedmiot")
             ok1 = w.get("ok") and nowy in (g1.get("dostepne") or "").split(",") and nowy in (g1.get("stroj") or "").split(",")
-            sv0 = js(KOD["atr_kowala"], "Server").get("LicznikLupow") or 0
+            ak0 = js(KOD["atr_kowala"], "Server")
+            sv0 = ak0.get("LicznikLupow") or 0
+            wyg0 = ak0.get("LicznikWygranych") or 0
+            # 10.12.2026 (D-235): prawdziwa droga to sygnał wyniku walki krainy (Sygnaly/WynikWalki), nie przyrost tokenów;
+            # bez podłączonego sygnału (miejsce bez krain) — dawna droga z tokenów
+            sygnal = (ak0.get("PodlaczoneWalki") or 0) > 0
+            droga = "sygnał wyniku walki" if sygnal else "przyrost tokenów"
             tok = "TokenyKrainy_las"
             ile = 0
             for ile in range(1, D["lup"]["ochrona"] + 2):
-                t = js(KOD["tokeny"] % tok, "Server")["t"]
-                sp.luau(KOD["ustaw_atr"] % (tok, str(t + 1)), "Server")
-                time.sleep(0.4)
+                if sygnal:
+                    sp.luau(KOD["wygrana_sygnalem"], "Server")
+                else:
+                    t = js(KOD["tokeny"] % tok, "Server")["t"]
+                    sp.luau(KOD["ustaw_atr"] % (tok, str(t + 1)), "Server")
+                time.sleep(0.5)
                 if (js(KOD["atr_kowala"], "Server").get("LicznikLupow") or 0) > sv0:
                     break
-            ok2 = (js(KOD["atr_kowala"], "Server").get("LicznikLupow") or 0) > sv0
+            ak1 = js(KOD["atr_kowala"], "Server")
+            ok2 = (ak1.get("LicznikLupow") or 0) > sv0 and (not sygnal or (ak1.get("LicznikWygranych") or 0) > wyg0)
             # 7.12.2026: w opisie też części warunku (diagnoza bez zmiany warunku): nowy przedmiot w dostępnych i w stroju,
             # licznik łupów serwera
             punkt("K05", bool(ok1 and ok2 and napis), "haczyk: %s, napis „%s”; prawdziwa droga: przedmiot po %d wygranych"
-                  " (przyrost tokenów); %s w dostępnych %s, w stroju %s; licznik łupów rośnie %s"
-                  % (w, napis, ile, nowy, nowy in (g1.get("dostepne") or "").split(","),
+                  " (%s); %s w dostępnych %s, w stroju %s; licznik łupów rośnie %s"
+                  % (w, napis, ile, droga, nowy, nowy in (g1.get("dostepne") or "").split(","),
                      nowy in (g1.get("stroj") or "").split(","), ok2))
         # ------------------------------------------------------------------ K06 walka z nowymi liczbami
         if chce("K06"):

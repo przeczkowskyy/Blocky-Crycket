@@ -148,7 +148,10 @@ KOD = {
             'local hud = pg:FindFirstChild("HUD") local p = hud and hud:FindFirstChild("PlayerPanel") '
             'local b = pg:FindFirstChild("StanGraczaBaner") local function t(n) local l = p and p:FindFirstChild(n) return l and l.Text or false end '
             'local tytul = b and b:FindFirstChild("Tytul", true) '
-            'return H:JSONEncode({ wlaczony = hud ~= nil and hud.Enabled, gold = t("Gold"), level = t("Level"), gems = t("Gems"), '
+            # 10.12.2026: HUD Candy Sky (D-249, 9.12) trzyma poziom w XPPanel/Level na dole ekranu — dawny PlayerPanel/Level jako zapas
+            'local xp = hud and hud:FindFirstChild("XPPanel") local lv = xp and xp:FindFirstChild("Level") '
+            'return H:JSONEncode({ wlaczony = hud ~= nil and hud.Enabled, gold = t("Gold"), '
+            'level = (lv and lv:IsA("TextLabel") and lv.Text) or t("Level"), gems = t("Gems"), '
             'baner = b ~= nil, banerTekst = tytul and tytul.Text or false })'),
     "panel": ('local H = game:GetService("HttpService") local pg = game:GetService("Players").LocalPlayer.PlayerGui '
               'local g = pg:FindFirstChild("LasPasGraBohater") local b = g and g:FindFirstChild("Przycisk") '

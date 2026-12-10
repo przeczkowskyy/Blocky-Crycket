@@ -45,7 +45,11 @@
   "atrybut_tokenow": "TokenyKrainy_",
   "progi": {"rzadki": 3, "straznik": 5, "maks": 6},
   "szansa": {"zwykly": 0.10, "rzadki": 0.30, "straznik": 0.50},
-  "ochrona": 10
+  "ochrona": 10,
+  "kontenery_walk": ["LasPasGra", "BagnoPasGra", "DzunglaPasGra", "LasPotwory"],
+  "sygnal": "WynikWalki",
+  "atrybut_pokazu": "XP",
+  "_kontenery_walk": "D-235 (10.12.2026): wygraną poznajemy po Sygnaly/WynikWalki serwerów potworów krain (wynik, straznik, rzadki), nie po przyroście tokenów — tokeny mogą zniknąć z łupu. Losowanie czeka do pokazania łupu (zmiana atrybutu gracza XP od StanGracza) albo najpóźniej do końca pokazu walki (info.koniec). Bez podłączonego sygnału (testy offline, stary układ) zostaje dawna droga z przyrostu tokenów."
  },
  "statystyki": [
   ["bron", "Weapon"],

@@ -16,9 +16,8 @@
 	Jak to działa bez zmian w plikach Karola (swiat/test_walki2): pilot pyta haczyk Sygnaly/Sterowanie:Invoke("stan")
 	o tau, tPokonany, zwyciezca, tempo; na czas scenki woła "wstrzymaj" (haczyk prób własnych efektów) i nadpisuje
 	kamerę krokiem renderu tuż po kroku odtwarzacza, mieszając jego kadr ze swoim (płynne wejście i wyjście).
-	UWAGA: haczyk Sterowanie jest oznaczony w źródle jako @proby i w wydaniu jest wycinany (tools/publikacja_bc.py) —
-	w opublikowanej grze ten pilot NIE zadziała, dopóki odtwarzacz nie dostanie stałego wejścia na dobicie
-	(pytanie 173 w sejfie).
+	Od 10.12.2026 pilot pyta stałe wejście odtwarzacza Sygnaly/Dobicie (tylko "stan" i "wstrzymaj"), które zostaje
+	w wydaniu — haczyk prób Sterowanie (@proby, wycinany przez tools/publikacja_bc.py) jest już tylko zapasem w Studio.
 	Wszystko lokalnie u gracza, bez sieci i bez wgranych zasobów. Aktorów walki nie zmienia: sylwetka to własna
 	kopia modelu wroga pomalowana na czarno. Przyciemnienie to ColorCorrectionEffect pod kamerą gracza — Lighting
 	zostaje nietknięty. Niska jakość grafiki (1–3): bez chmury, iskier i kresek.
@@ -656,7 +655,9 @@ end
 -- ── walka: czekamy, aż cios kończący gracza bronią Unique sprowadzi życie wroga do zera ──────────────────────────────
 local kontener = workspace:WaitForChild("TestWalki2", 120)
 local sygnaly = kontener and kontener:WaitForChild("Sygnaly", 30)
-local sterowanie = sygnaly and sygnaly:WaitForChild("Sterowanie", 30)
+-- 10.12.2026 (agent Karola, pytanie 173): stałe wejście odtwarzacza Sygnaly/Dobicie ("stan", "wstrzymaj") zostaje
+-- w wydaniu; Sterowanie (haczyk prób) tylko jako zapas dla starszego kontenera w Studio
+local sterowanie = sygnaly and (sygnaly:WaitForChild("Dobicie", 30) or sygnaly:FindFirstChild("Sterowanie"))
 if not (sterowanie and sterowanie:IsA("BindableFunction")) then
 	return
 end

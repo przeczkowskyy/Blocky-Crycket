@@ -443,7 +443,10 @@ def podstawa():
         "rozbiorka": dict(U["rozbiorka"]),
         "lup": {"atrybut": U["lup"]["atrybut_tokenow"], "progi": dict(U["lup"]["progi"]),
                 "szansa": dict(U["lup"]["szansa"]), "ochrona": U["lup"]["ochrona"],
-                "wlaczony": U["lup"].get("wlaczony", True) is not False},
+                "wlaczony": U["lup"].get("wlaczony", True) is not False,
+                # D-235 (10.12.2026): wygrana z sygnału wyniku walki zamiast z przyrostu tokenów krain
+                "kontenery": list(U["lup"].get("kontenery_walk") or []), "sygnal": U["lup"].get("sygnal") or "WynikWalki",
+                "atrybutPokazu": U["lup"].get("atrybut_pokazu") or "XP"},
         "statystyki": [{"id": a, "nazwa": b} for a, b in U["statystyki"]],
         "nazwyStatystyk": {a: b for a, b in U["statystyki"]},
         "sloty": dict(U["sloty"]),

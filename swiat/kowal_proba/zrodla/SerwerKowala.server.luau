@@ -11,9 +11,12 @@
 	Bez StanGracza kuźnia odmawia napisem „Kuźnia nieczynna…”, a przymierzalnia działa jak dawniej (atrybutu
 	KowalDostepne nie ma). Kontener StanGracza sprawdzamy co D.stan.coIleS s — po jego przebudowie wpisy wracają.
 
-	Łup przedmiotów: wygraną poznajemy po przyroście atrybutu gracza TokenyKrainy_<kraina> (pisze go StanGracza przy
-	pokazaniu łupu); przyrost 1..D.lup.progi.maks → ranga (zwykły / rzadki / strażnik) → L.lup (Random serwera).
-	D.lup.wlaczony = false (ustawienia.json → lup.wlaczony, D-214) wyłącza ten łup; tokeny dalej są śledzone.
+	Łup przedmiotów (od 10.12.2026, D-235): wygraną poznajemy po Sygnaly/WynikWalki serwerów potworów krain (D.lup.kontenery;
+	info.wynik == "wygrana", ranga z info.straznik / info.rzadki) — tokeny krain mogą zniknąć z łupu. Ranga czeka w kolejce
+	gracza do pokazania łupu (zmiana atrybutu D.lup.atrybutPokazu = XP, pisze go StanGracza) albo najpóźniej do info.koniec;
+	potem L.lup (Random serwera). Dawna droga — przyrost atrybutu TokenyKrainy_<kraina> 1..D.lup.progi.maks → ranga — działa
+	tylko, gdy żaden sygnał wyniku nie jest podłączony (testy offline, miejsce bez krain); inaczej tokeny są tylko śledzone.
+	D.lup.wlaczony = false (ustawienia.json → lup.wlaczony, D-214) wyłącza ten łup.
 	Nowy przedmiot od razu zakładamy w przymierzalni (gdy jest), zapas czeka na rozbiórkę.
 
 	Zdalne/Kuznia (RemoteFunction): InvokeServer(akcja, id?) → { ok, powod?, tekst?, widok? }
@@ -58,7 +61,8 @@ local los = Random.new()
 local stany = {}       -- [gracz] = { dane, klasa, tokeny = { [atrybut] = n }, zajety }
 local polaczenia = {}  -- [gracz] = { połączenia zdarzeń }
 local ostatnie = {}
-local liczniki = { LicznikLupow = 0, LicznikUlepszen = 0, LicznikRozbiorek = 0, LicznikOdmow = 0, LicznikKupna = 0 }
+local liczniki = { LicznikLupow = 0, LicznikUlepszen = 0, LicznikRozbiorek = 0, LicznikOdmow = 0, LicznikKupna = 0,
+	LicznikWygranych = 0 }
 local AKCJE = { widok = true, rozbierz = true, ulepsz = true }
 
 local function dolicz(nazwa)
@@ -267,6 +271,82 @@ local function losuj(gracz, ranga, los1, los2)
 	return lup
 end
 
+-- sygnały wyniku walki krain (D-235): [BindableEvent] = true; kolejka rang do losowania: [gracz] = { { ranga, do } }
+local podlaczoneWalki = {}
+local kolejkaLupu = {}
+
+local function sygnalWynikuCzynny()
+	return next(podlaczoneWalki) ~= nil
+end
+
+-- losuje kolejkę gracza (wszystko, albo — doCzasu — tylko rangi, których termin minął)
+local function oproznijKolejke(gracz, doCzasu)
+	local k = kolejkaLupu[gracz]
+	if not k or #k == 0 or not stany[gracz] then
+		return
+	end
+	local reszta, gotowe = {}, {}
+	for _, w in k do
+		if doCzasu == nil or w.termin <= doCzasu then
+			table.insert(gotowe, w.ranga)
+		else
+			table.insert(reszta, w)
+		end
+	end
+	kolejkaLupu[gracz] = reszta
+	if D.lup.wlaczony == false then
+		return -- D-214: łup przedmiotów wyłączony w ustawieniach (z potworów składniki kuźni, swiat/kuznia)
+	end
+	for _, ranga in gotowe do
+		losuj(gracz, ranga, los:NextNumber(), los:NextNumber())
+	end
+end
+
+local function wynikWalki(gracz, info)
+	if typeof(gracz) ~= "Instance" or not gracz:IsA("Player") or gracz.Parent ~= Players or type(info) ~= "table" then
+		return
+	end
+	if info.wynik ~= "wygrana" then
+		return
+	end
+	local ranga = if info.straznik == true then "straznik" elseif info.rzadki == true then "rzadki" else "zwykly"
+	local terazS = workspace:GetServerTimeNow()
+	local termin = if type(info.koniec) == "number" and info.koniec > terazS and info.koniec < terazS + 120
+		then info.koniec else terazS
+	kolejkaLupu[gracz] = kolejkaLupu[gracz] or {}
+	table.insert(kolejkaLupu[gracz], { ranga = ranga, termin = termin })
+	dolicz("LicznikWygranych")
+	kontener:SetAttribute("OstatniaWygrana", string.format("%s:%s:%s", gracz.Name, tostring(info.gatunek), ranga))
+	task.delay(math.max(0, termin - terazS) + 0.2, function()
+		oproznijKolejke(gracz, workspace:GetServerTimeNow())
+	end)
+end
+
+local function podlaczWalki()
+	for _, nazwa in D.lup.kontenery or {} do
+		local k = workspace:FindFirstChild(nazwa)
+		local sy = k and k:FindFirstChild("Sygnaly")
+		local e = sy and sy:FindFirstChild(D.lup.sygnal)
+		if e and e:IsA("BindableEvent") and not podlaczoneWalki[e] then
+			podlaczoneWalki[e] = true
+			e.Destroying:Connect(function()
+				podlaczoneWalki[e] = nil
+			end)
+			e.Event:Connect(function(gracz, info)
+				local ok, blad = pcall(wynikWalki, gracz, info)
+				if not ok then
+					warn(D.prefiks .. "wynik walki: " .. tostring(blad))
+				end
+			end)
+		end
+	end
+	local n = 0
+	for _ in podlaczoneWalki do
+		n += 1
+	end
+	kontener:SetAttribute("PodlaczoneWalki", n)
+end
+
 local function zmianaTokenow(gracz, nazwa)
 	local st = stany[gracz]
 	if not st then
@@ -283,8 +363,8 @@ local function zmianaTokenow(gracz, nazwa)
 	if stare == nil and roznica > D.lup.progi.maks then
 		return -- wczytanie albo zbiór wielu walk: punkt wyjścia bez losowania
 	end
-	if D.lup.wlaczony == false then
-		return -- D-214: łup przedmiotów wyłączony w ustawieniach (z potworów składniki kuźni, swiat/kuznia)
+	if D.lup.wlaczony == false or sygnalWynikuCzynny() then
+		return -- D-214: łup wyłączony; D-235: wygrane liczy sygnał wyniku walki (tokeny tylko śledzone)
 	end
 	local ranga = L.ranga(D, roznica)
 	if ranga then
@@ -446,7 +526,9 @@ local function dolaczyl(gracz)
 		if not st or type(nazwa) ~= "string" then
 			return
 		end
-		if string.sub(nazwa, 1, #D.lup.atrybut) == D.lup.atrybut then
+		if nazwa == D.lup.atrybutPokazu then
+			oproznijKolejke(gracz) -- StanGracza pokazał łup (koniec ekranu walki albo pominięcie)
+		elseif string.sub(nazwa, 1, #D.lup.atrybut) == D.lup.atrybut then
 			zmianaTokenow(gracz, nazwa)
 		elseif nazwa == S.atrybutKlasy then
 			zmianaKlasy(gracz)
@@ -471,6 +553,7 @@ Players.PlayerRemoving:Connect(function(gracz)
 	polaczenia[gracz] = nil
 	stany[gracz] = nil
 	ostatnie[gracz] = nil
+	kolejkaLupu[gracz] = nil
 end)
 for _, gracz in Players:GetPlayers() do
 	dolaczyl(gracz)
@@ -500,9 +583,11 @@ local function pilnuj()
 		end
 	end
 	kontener:SetAttribute("StanGraczaPodlaczony", czynny)
+	podlaczWalki() -- kontenery krain przebudowane albo dodane po starcie
 	task.delay(S.coIleS, pilnuj)
 end
 kontener:SetAttribute("StanGraczaPodlaczony", stanCzynny())
+podlaczWalki()
 task.delay(S.coIleS, pilnuj)
 
 sterowanie.OnInvoke = function(polecenie, gracz, a, b)

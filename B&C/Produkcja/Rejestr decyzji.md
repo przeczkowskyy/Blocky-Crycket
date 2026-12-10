@@ -1435,6 +1435,7 @@ Gra: bc
 - Gdy gracz wygrywa walkę bronią Unique, cios kończący dostaje własny, krótki efekt (ok. 1,5 s) na istniejącym ujęciu pokonanego — bez wydłużania walki.
 - Pilot w grze w Studio od 5.12: Miecz Gromu — potrójny piorun z nieba, błysk, fala, iskry, łuki na pokonanym (`DobiciaUniqueClient`, próba Play 4 z 4). Pozostałe dwie bronie (Łuk Nowiu, Kostur Czarnej Dziury) nie zrobione.
 - Walka i efekty broni to pliki Karola; pilot ich nie zmienia (pyta haczyk stanu odtwarzacza). Pytanie 173 w [[Pytania otwarte]].
+  - Stan 10.12 (agent Karola): odtwarzacz walki ma stałe wejście `Sygnaly/Dobicie` (tylko stan i wstrzymanie), które zostaje w opublikowanej grze — dobicie działa także po publikacji (wcześniej pytało haczyk prób, wycinany przy wydaniu).
 - Uwaga agenta (D-114): **zgadzam się z poprawką** — najpierw jedna sztuka i ocena na filmie z gry; seria i dźwięk dopiero potem. Zmienię zdanie o serii, jeśli pilot na telefonie tnie klatki albo zasłania łup i baner zwycięstwa.
 - **Zmiana kierunku 5.12 (Paweł, dyktowane — bez podpisu):** dobicie ma być scenką **po** pokonaniu, nie efektem w chwili ciosu: życie na zerze, wróg jeszcze stoi, kinowe ujęcie na niego, spadający kreskówkowy niebieski piorun, prześwietlenie wroga z czymś śmiesznym w środku. Wersja 3 pilota tak działa (ok. 2,3 s, walka na ten czas staje; w środku rybia ość) — czyli pierwszy punkt („bez wydłużania walki”) przestaje obowiązywać. Wyglądu nikt jeszcze nie widział.
 
@@ -1444,6 +1445,7 @@ Gra: bc
 - Potwór po wygranej daje składnik swojego gatunku w **losowej liczbie** (roboczo: zwykły 1–3, rzadki 2–4, strażnik 3–6) — **zrobione 5.12**.
 - Składniki widać w **ekwipunku, zakładka OTHERS**, jako stosy z liczbą sztuk — **zrobione 5.12**.
 - **Tokeny krain znikają z łupu**, a krainę wykuwanego przedmiotu wyznaczają same składniki — **nie zrobione**: zmienia część zatwierdzonej D-214 (token w slocie bazy) i pliki Karola (łup w stanie gracza, panel wyniku walki, łup kowala). Pytanie 174 w [[Pytania otwarte]].
+  - Stan 10.12 (agent Karola): panel wyniku walki pokazuje składnik od 5.12; łup kowala nie liczy już wygranych z tokenów (sygnał wyniku walki krainy). Zostają: kuźnia bez wymogu tokenu (Paweł) i potem zdjęcie tokenów z łupu (agent Karola).
 - Uwaga agenta (D-114): **zgadzam się** — jedna waluta mniej do zrozumienia, a łup staje się namacalny. Zmienię zdanie, jeśli bez tokenu gracze kują od razu przedmioty najwyższej krainy ze składników niższej (wtedy potrzebny próg: co najmniej połowa wsadu z danej krainy).
 
 ### D-236 Kuźnia i enchanter: kamera kinowa, chmurka z pytajnikiem nad kowadłem, prawdziwy przedmiot na koniec bębna

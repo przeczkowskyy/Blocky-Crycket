@@ -48,6 +48,9 @@ return {
 		szansa = { zwykly = 0.1, rzadki = 0.3, straznik = 0.5 },
 		ochrona = 10,
 		wlaczony = true,
+		kontenery = { "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "LasPotwory" },
+		sygnal = "WynikWalki",
+		atrybutPokazu = "XP",
 	},
 	statystyki = {
 		{ id = "bron", nazwa = "Weapon" },
@@ -7389,5 +7392,5 @@ rzadkosc = "Legendary",
 },
 },
 	},
-	skrot = "8db7cac0844f",
+	skrot = "bc20dfdc6ff3",
 }

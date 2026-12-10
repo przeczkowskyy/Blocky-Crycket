@@ -44,9 +44,13 @@ Działa tylko w Studio (strażnik `RunService:IsStudio()`; poza Studio serwer us
 - **Wpływ na walkę:** `Modyfikatory("ustaw", gracz, "kowal", mod)` z sumy założonych przedmiotów: `bron`, `pancerz`
   (dodatki do wzoru poziomu), `tarcza` (ułamek bloku) i `statystyki` (Siła, Kondycja…). Wpis odnawia się po każdej
   zmianie przedmiotów, stroju, klasy i po przebudowie `StanGracza` (kontrola co 2 s).
-- **Łup:** serwer kowala słucha atrybutów gracza `TokenyKrainy_<kraina>` (pisze je StanGracza przy pokazaniu łupu).
-  Przyrost 1–2 = wygrana ze zwykłym potworem, 3–4 = z rzadkim, 5–6 = ze strażnikiem (`tools/walka/silnik.py`);
-  inny przyrost (wczytanie, kilka walk naraz) — bez losowania. Nowy przedmiot od razu zakładamy w przymierzalni, gracz
+- **Łup (od 10.12.2026, D-235):** serwer kowala słucha `Sygnaly/WynikWalki` serwerów potworów krain (`LasPasGra`,
+  `BagnoPasGra`, `DzunglaPasGra`, `LasPotwory` — `ustawienia.json` → `lup.kontenery_walk`). Wygrana (`info.wynik`)
+  z rangą z `info.straznik` / `info.rzadki` czeka w kolejce gracza do pokazania łupu (zmiana atrybutu `XP` od
+  StanGracza, czyli koniec ekranu walki albo pominięcie) albo najpóźniej do `info.koniec`; dopiero wtedy losowanie.
+  Tokeny krain nie są już potrzebne, więc mogą zniknąć z łupu. Dawna droga z przyrostu `TokenyKrainy_<kraina>`
+  (1–2 zwykły, 3–4 rzadki, 5–6 strażnik) działa tylko bez podłączonego sygnału (testy offline, miejsce bez krain).
+  Licznik `LicznikWygranych` i `OstatniaWygrana` na kontenerze. Nowy przedmiot od razu zakładamy w przymierzalni, gracz
   widzi napis „Nowy przedmiot: …! Założony.” albo „Zapasowy przedmiot: … — rozbierz go u kowala w bazarze.”.
 - **Przymierzalnia:** przy działającym kowalu (kontener `KowalProba` i atrybut gracza `KowalDostepne`) pokazuje
   i zakłada tylko posiadane przedmioty, a „Dawny wygląd” znika. Bez kowala — wszystko jak dawniej.

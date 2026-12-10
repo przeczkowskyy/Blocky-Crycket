@@ -1010,8 +1010,9 @@ zdalna.OnServerInvoke = function(gracz: Player, wybor: any)
 	print(string.format("%swalka %s %s/%s→%d %s %d → %s, %s s", P, p.id, klasa, poziomNapis, poziomBohatera, p.gatunek,
 		p.poziom, walka.wynik, sekundy))
 	if sygnalWyniku and sygnalWyniku:IsA("BindableEvent") then
+		-- rzadki (10.12.2026, D-235): ranga strefy dla łupu kowala, który nie liczy już wygranych z tokenów krain
 		local info = { id = p.id, strefa = p.strefa.d.id, gatunek = p.gatunek, straznik = p.strefa.d.straznik == true,
-			wynik = walka.wynik, poziom = p.poziom, koniec = czas + walka.czas + Stale.ZAPAS_ZAJETOSCI } -- koniec pokazu ×1 (pamięć pomijania)
+			rzadki = p.strefa.d.rzadki == true, wynik = walka.wynik, poziom = p.poziom, koniec = czas + walka.czas + Stale.ZAPAS_ZAJETOSCI } -- koniec pokazu ×1 (pamięć pomijania)
 		local udaloSie, bladSygnalu = pcall(function()
 			sygnalWyniku:Fire(gracz, info)
 		end)

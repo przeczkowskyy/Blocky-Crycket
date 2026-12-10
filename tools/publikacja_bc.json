@@ -8,7 +8,7 @@
      "haczyki_gry": {"Sygnaly/SterowanieSerwera": "src/server/Questy (nagroda), src/server/MistrzGier (przyznaj), swiat/kuznia (stan)"},
      "uwagi": "zapis profilu BC_StanGracza_v1 włączony (D.zapis.wlaczony = true); w Studio magazyn …_Studio, a znacznik próby ZapisProbaDo działa tylko w Studio"},
     {"pakiet": "test_walki2", "kontenery": ["TestWalki2"], "wydanie": ["--skrypty", "--z-danymi"], "proby": ["--skrypty", "--z-danymi"],
-     "haczyki_testowe": ["Sygnaly/Sterowanie"], "haczyki_gry": {},
+     "haczyki_testowe": ["Sygnaly/Sterowanie"], "haczyki_gry": {"Sygnaly/Dobicie": "src/client/DobiciaUniqueClient (stan, wstrzymaj; od 10.12.2026)"},
      "uwagi": "silnik walki i dane aktorów; atrybut TestBezSesji czyta tylko serwer (klient go nie ustawi)"},
     {"pakiet": "areny_walki", "kontenery": ["ArenyWalki"], "wydanie": ["--moduly"], "proby": ["--moduly"],
      "haczyki_testowe": [], "haczyki_gry": {}},

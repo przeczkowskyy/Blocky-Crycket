@@ -204,6 +204,23 @@ sygnaly:WaitForChild("PokazAktora").Event:Connect(function(klucz: string?, akcja
 	end
 end)
 
+------------------------------------------------------------------ wejście gry: dobicia bronią Unique (D-234)
+-- 10.12.2026: scenka po ciosie kończącym (src/client/DobiciaUniqueClient) pyta o stan pokazu i wstrzymuje czas sceny na
+-- czas kina. Haczyk Sterowanie niżej jest testowy i wydanie go wycina, więc dobicie ma własne, wąskie wejście, które
+-- zostaje w opublikowanej grze: tylko "stan" i "wstrzymaj", tak (wszystko lokalnie u gracza — wynik walki ustala serwer).
+local dobicie = sygnaly:FindFirstChild("Dobicie")
+if dobicie and dobicie:IsA("BindableFunction") then
+	dobicie.OnInvoke = function(polecenie: string, a: any)
+		if polecenie == "wstrzymaj" then
+			Odtwarzacz.wstrzymaj(a == true)
+			return Odtwarzacz.stan()
+		elseif polecenie == "stan" then
+			return Odtwarzacz.stan()
+		end
+		return nil
+	end
+end
+
 ------------------------------------------------------------------ haczyk testowy: sterowanie odtwarzaczem
 -- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie = sygnaly:WaitForChild("Sterowanie") :: BindableFunction
