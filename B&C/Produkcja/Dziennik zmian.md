@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-10 wieczór (3) · Claude Code u Pawła (przedmioty bez ikon w oknach)
+- **Polecenie Pawła (czat):** „sprawdź […], czy są jeszcze jakieś przedmioty w mojej grze […], które jeszcze nie mają ikon zrobionych, tylko jest sam jakby podgląd 3D na nie. I jeśli są takie, to […] na podstawie modelu zrób ich ikonki i wgraj”.
+- **Sprawdzenie:** wszystkie modele przedmiotów w Studio (`ReplicatedStorage/BronieKlas` 64, `ReplicatedStorage/ZbrojeKota` 220) porównane z rejestrem ikon `Shared.IkonyPrzedmiotow` i `Shared.Items` oraz katalogi Index, kowala i kuźni. Bez ikony było 9 przedmiotów: miecze Wojownika z puli Lv 1–10 (Picket Fence Sword, Butcher Bob's Cleaver, Fireplace Poker, Rusty Cutlass, Squire's Sword), tarcza Storm Dragon Wing oraz bronie Unique Black Hole Staff, New Moon Bow, Thunder Sword.
+- **Przyczyna i poprawka:** ich ikony już były — wgrane 2–3.12 (moderacja przyjęta, rejestry `swiat/postacie/ikony_pula_wojownika.json` i `swiat/postacie/bronie_efekty_ikony.json`) — ale nie trafiły do `src/shared/IkonyPrzedmiotow.luau`, z którego czytają okna EQ, Index, sklepu i kuźni. Dopisane 9 linii, moduł wdrożony do Studio; po zmianie 284 z 284 modeli ma ikonę. Nic nie generowano ani nie wgrywano od nowa.
+- Poza zakresem: klucze, kłódki i ogniwa bram (`ReplicatedStorage/KluczeBram`) to rekwizyty scenki bramy, nie przedmioty w oknach; składniki kuźni (np. `kiel_wilka`) mają ikony w danych kuźni.
+- Pliki: `src/shared/IkonyPrzedmiotow.luau`.
+
 ## 2026-12-10 wieczór (5) · Claude Code u Karola (scenki bram: gesty kota z danych — reszta blokady B4)
 - **Co było nie tak:** gesty kota w scenkach bram (łapie klucz, skacze, wisi na kluczu, macha królowi) były sekwencjami klatek rejestrowanymi w Studio na awatarze gracza, a kot powtarzał pozę awatara. W opublikowanej grze rejestracja nie działa, więc kot w scence stał. Próba w Play pokazała też drugą przeszkodę: awatar ma nowe stawy Roblox (`AnimationConstraint`) i jego Animator co klatkę kasuje pozy wpisane z zewnątrz — awatarem nie da się już pośredniczyć.
 - **Co zrobione:** `swiat/brama_klodka/zrodla/KotScenki.luau` liczy pozy sam (te same klatki kluczowe, przejście Cubic InOut) i wpisuje je prosto w stawy kota po symulacji, czyli po klipach ruchu kota i po poprawkach `KotRasySwiatClient`. Gest przenika się z tym, co kot akurat robi; ogon i uszy zostają przy klipie ruchu. Skrypt `Animate` awatara nie jest już wyłączany. Dawna droga usunięta w całości (jedna droga w Studio i w opublikowanej grze). Ten sam moduł idzie do obu pakietów: `BramaKlodka` (król daje klucz) i `BramyKrain` (bramy do Bagna, Dżungli, Pustyni). Plik Pawła `KotRasySwiatClient` bez zmian.

@@ -357,4 +357,15 @@ return {
 	zwiad_rekawice_zbieracza_jagod = "rbxassetid://126948012934357",
 	zwiad_rekawiczki_bez_palcow = "rbxassetid://120742399007443",
 	zwiad_trampki_wiewiorki = "rbxassetid://93811294216306",
+	-- 10.12.2026 (Paweł: przedmioty bez ikon w oknach): ikony były wgrane 2–3.12, brakowało ich tylko w tym rejestrze;
+	-- obrazy z swiat/postacie/ikony_pula_wojownika.json (miecze Wojownika) i bronie_efekty_ikony.json (Unique, tarcza)
+	kot_rycerz_podworkowy_miecz = "rbxassetid://73418482930933", -- Picket Fence Sword
+	kot_rycerz_targowy_miecz = "rbxassetid://125177147648754", -- Butcher Bob's Cleaver
+	kot_rycerz_kuchenny_miecz = "rbxassetid://119746184616394", -- Fireplace Poker
+	kot_rycerz_mleczarz_miecz = "rbxassetid://93998583205871", -- Rusty Cutlass
+	kot_rycerz_giermek_miecz = "rbxassetid://117306248842230", -- Squire's Sword
+	tarcza_skrzydlo_smoka = "rbxassetid://75676347314669", -- Storm Dragon Wing
+	unique_arcykot = "rbxassetid://121232220554907", -- Black Hole Staff
+	unique_ninja = "rbxassetid://102873605806687", -- New Moon Bow
+	unique_smok = "rbxassetid://79951565305596", -- Thunder Sword
 }
