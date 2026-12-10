@@ -62,7 +62,9 @@ STALE.update({
     # panel bohatera tylko w swoim biomie: płyta Bagna sięga za jego bramę (+ 40 zapasu) — ujemny zapas zwęża prostokąt
     # Dżungli o 40 st, więc przy bramie Bagna nigdy nie widać dwóch paneli naraz (jak między lasem a Bagnem)
     "PANEL_ZAPAS": -40,
-    "POZIOMY_BOHATERA": "auto,17,20,23,30",   # 30: próba wygranej z Wężem (J10)
+    # 10.12.2026 (balans v5): Dżungla 26–45 — 17 pewna przegrana (J10), 40 walki z własnymi efektami (J15: góra strefy
+    # o1 − 3), 58 próba wygranej z Wężem (J10: strażnik + 13)
+    "POZIOMY_BOHATERA": "auto,17,30,40,58",
     "TYTUL_BANERA_STRAZNIKA": "VINE SERPENT DEFEATED!",
 })
 

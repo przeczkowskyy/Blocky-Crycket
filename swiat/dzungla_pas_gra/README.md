@@ -25,11 +25,15 @@ całość da się cofnąć (`--usun`).*
 ## Strefy i potwory (krótki pas)
 | Strefa | Gatunek | Klasa | Poziomy | Naraz / max | Cecha (inna niż w lesie i Bagnie) |
 |---|---|---|---|---|---|
-| z1 Polana Zwijogonów | Zwijogon | Zwiadowca | 17–19 | 3 / 4 | Skupienie + rozszarpanie, najczęstszy unik (+6 pp) |
-| g1 Kwietnik Gębokwiatów | Gębokwiat | Mag | 19–21 | 3 / 4 | usypiający pyłek (w silniku lodowy pocisk: spowolnienie) |
-| o1 Gaj Kokosów | Kokosowy Siłacz | Wojownik | 21–23 | 3 / 4 | Potężne cięcie (oba kokosy z góry) |
-| t1 Ruiny Pancernika | Pancernik Ruin (rzadki) | Wojownik | 23 | 1 / 1 | Kamienna skóra i gruby Pancerz |
-| strażnik, Krąg Stu Lian | Wąż Stu Lian | strażnik | 23 | 1 | jad (trucizna) i ukąszenie (krwawienie), częsty unik |
+| z1 Polana Zwijogonów | Zwijogon | Zwiadowca | 26–32 | 3 / 4 | Skupienie + rozszarpanie, najczęstszy unik (+6 pp) |
+| g1 Kwietnik Gębokwiatów | Gębokwiat | Mag | 32–38 | 3 / 4 | usypiający pyłek (w silniku lodowy pocisk: spowolnienie) |
+| o1 Gaj Kokosów | Kokosowy Siłacz | Wojownik | 38–43 | 3 / 4 | Potężne cięcie (oba kokosy z góry) |
+| t1 Ruiny Pancernika | Pancernik Ruin (rzadki) | Wojownik | 43–44 | 1 / 1 | Kamienna skóra i gruby Pancerz |
+| strażnik, Krąg Stu Lian | Wąż Stu Lian | strażnik | 45 | 1 | jad (trucizna) i ukąszenie (krwawienie), częsty unik |
+
+Poziomy od 10.12.2026 (balans v5, gra na ok. 8 godzin — zlecenie Karola): Dżungla to poziomy 26–45, doświadczenie
+z jej potworów × 6 (`przeciwnicy.MNOZNIK_DOSWIADCZENIA`) — trwa ok. 3 godzin. Do 10.12: 17–19 · 19–21 · 21–23 ·
+Pancernik 23 · strażnik 23, doświadczenie × 1,25.
 
 Razem ze strażnikiem: 8 / 11 / 14 potworów przy 1 / 8 / 20 graczach. W scalonych strefach poziomy są rozdawane po
 miejscach (`poziomyPoMiejscach`, jak w lesie i Bagnie). Wygrane klas wzorcowych: `python -B swiat/dzungla_pas_gra/przeciwnicy.py`.

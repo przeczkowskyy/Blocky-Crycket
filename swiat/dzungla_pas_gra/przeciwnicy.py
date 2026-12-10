@@ -37,7 +37,9 @@ PLIK_WALKI = os.path.join(WALKA, "dane_walki.json")
 K_BIOMU = 1.19   # BALANS_1711.md, część 1: Dżungla (plan rosnący)
 # 27.11.2026 (Karol: „Tak, +25%”, pytanie 70; swiat/przejscie_gry/BALANS_2711.md — czeka na Pawła): doświadczenie z każdego
 # potwora Dżungli × tyle (baza i przyrost na poziom łupu lasu). Powrót: 1.0
-MNOZNIK_DOSWIADCZENIA = 1.25
+# 10.12.2026 (balans v5, gra na ok. 8 godzin — Karol): 6,0 — przy poziomach 26–45 i krzywej 14 × L^2,2
+# (tools/walka/tempo.py) Dżungla trwa ok. 3 godzin 15 minut. Poprzednio 1,25 przy poziomach 17–23
+MNOZNIK_DOSWIADCZENIA = 6.0
 KRAINA = "dzungla"
 
 # przepis: potwór lasu (baza) × k, potem zmiany (nadpisania pól i modyfikatorów)

@@ -237,7 +237,7 @@ def main():
     ap.add_argument("--graczy", type=int, default=200, help="symulowanych graczy na klase")
     ap.add_argument("--ziarno", type=int, default=1)
     ap.add_argument("--xp-a", type=float, default=None, help="krzywa: doswiadczenie na poziom = A * L^B")
-    ap.add_argument("--xp-b", type=float, default=1.6)
+    ap.add_argument("--xp-b", type=float, default=None)
     ap.add_argument("--cel-lasu", type=float, default=30.0, help="cel mediany czasu lasu w minutach (do --dopasuj)")
     ap.add_argument("--dopasuj", action="store_true", help="dobierz A pod --cel-lasu (bisekcja, mniejsza proba)")
     ap.add_argument("--tempo-odtwarzania", type=float, default=1.0, help="1 = walka w tempie x1 (najdluzej)")
@@ -254,6 +254,8 @@ def main():
     a = ap.parse_args()
     if a.xp_a is None:
         a.xp_a = DOMYSLNE_A
+    if a.xp_b is None:
+        a.xp_b = DOMYSLNE_B
     if a.dopasuj:
         lo, hi = 1.0, 200.0
         for _ in range(12):
@@ -335,7 +337,14 @@ def f0(x):
     return "%.0f" % x
 
 
-DOMYSLNE_A = 11.71  # dopasowane --dopasuj pod 30 min lasu (silnik v3, 16.11.2026)
+# 10.12.2026 (Karol: gra na ok. 8 godzin, ok. 2 godziny na krainę; balans v5, swiat/przejscie_gry/balans_v5.py):
+# 14 × L^2,2 — początek prawie jak dotąd (2. poziom po 2 walkach, 3. po ok. 4 minutach), a dalej coraz dłużej: las
+# ok. godziny, Bagno ok. dwóch, Dżungla ok. trzech z kwadransem (z mnożnikami doświadczenia Bagna i Dżungli w ich
+# przeciwnicy.py). Sama krzywa 35 × L^1,6 dawała tę samą długość, ale 3. poziom dopiero po 7,5 minuty.
+# Poprzednio 11,71 × L^1,6 (--dopasuj pod 30 min lasu, silnik v3, 16.11.2026); powrót = te dwie liczby, poziomy
+# zagród i mnożniki doświadczenia w swiat/bagno_pas_gra i swiat/dzungla_pas_gra
+DOMYSLNE_A = 14.0
+DOMYSLNE_B = 2.2
 
 if __name__ == "__main__":
     main()

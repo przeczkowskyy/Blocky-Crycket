@@ -35,6 +35,10 @@ if WALKA not in sys.path:
 
 PLIK_WALKI = os.path.join(WALKA, "dane_walki.json")
 K_BIOMU = 1.14   # BALANS_1711.md, część 1: Bagno (plan rosnący)
+# 10.12.2026 (balans v5, gra na ok. 8 godzin — Karol): doświadczenie z każdego potwora Bagna × tyle (baza i przyrost
+# na poziom łupu lasu), jak MNOZNIK_DOSWIADCZENIA Dżungli — przy poziomach 10–25 i krzywej 14 × L^2,2
+# (tools/walka/tempo.py) Bagno trwa ok. 2 godzin. Powrót: 1.0
+MNOZNIK_DOSWIADCZENIA = 3.0
 KRAINA = "bagno"
 
 # przepis: potwór lasu (baza) × k, potem zmiany (nadpisania pól i modyfikatorów)
@@ -123,6 +127,7 @@ def przeciwnicy(dane=None):
             "umiejetnosci": list(p["umiejetnosci"]),
             "lup": copy.deepcopy(po_id[LUP_PO_RANDZE[p["ranga"]]]["lup"]),
         }
+        d["lup"]["doswiadczenie"] = [round(x * MNOZNIK_DOSWIADCZENIA, 4) for x in d["lup"]["doswiadczenie"]]
         d["statystyki"]["sila"] = [round(x * k, 4) for x in d["statystyki"]["sila"]]
         for nazwa, para in (p.get("statystyki_zmiana") or {}).items():
             d["statystyki"][nazwa] = list(para)

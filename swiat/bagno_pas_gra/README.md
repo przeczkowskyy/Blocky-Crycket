@@ -73,7 +73,7 @@ Jak `LasPasGra` (README lasu-pasa), z różnicami: `Moduly/DanePotworow` ← `Da
 punkty `przybycie`/`las`, `przed_brama`, `za_brama`; odmowa `zamkniete` bez bramy lasu); części: zapora i napis
 „ZAMKNIĘTE / Pokonaj Strażnika Topieli” na bramie do Dżungli (x 2974), `ZaBrama` z tabliczką „DŻUNGLA — WKRÓTCE”,
 punkt E Kamienia Powrotu (2048,5; −718,5). Stale_*: `BagnoPasGraSzablony`, GUI `BagnoPasGraBohater`/`BagnoPasGraBaner`,
-prefiks `[BagnoPasGra] `, panel „Bagno · ”, poziomy panelu `auto,10,15,20`, `PANEL_ZAPAS = -40` (przy bramie nie widać
+prefiks `[BagnoPasGra] `, panel „Bagno · ”, poziomy panelu `auto,10,20,25,36` (od 10.12.2026; 36 to próba wygranej ze strażnikiem na 25. poziomie), `PANEL_ZAPAS = -40` (przy bramie nie widać
 dwóch paneli), tytuł banera „STRAŻNIK TOPIELI POKONANY!”. Pamięć gracza: `widzialPrzelotBagna`,
 `pokonalStraznikaBagna` (atrybuty `WidzialPrzelotBagna`, `PokonalStraznikaBagna`).
 
@@ -188,8 +188,10 @@ Cofnięcie: `python -B swiat/bagno_pas_gra/zbuduj.py --usun`, `python -B tools/s
 
 ## Ustawienia przyjęte, do zmiany
 
-- Poziomy stref 10–10 / 10–11 / 11–12 · 12–13 / 13 / 13–14 · 14–15 / 15 / 15–16 · Ropucha 16 · Strażnik 16
-  (`generuj_dane.POZIOMY_STREF`); mnożnik biomu 1,14; cechy gatunków i ich liczby (`przeciwnicy.PRZEPISY`).
+- Poziomy stref od 10.12.2026 (balans v5, gra na ok. 8 godzin): Rechotek 10–15 · Bulgotnik 15–19 · Kłodokłap 19–23 ·
+  Ropucha 23–24 · Strażnik 25 (`generuj_dane.POZIOMY_STREF`, `POZIOM_STRAZNIKA`); doświadczenie z potworów Bagna × 3
+  (`przeciwnicy.MNOZNIK_DOSWIADCZENIA`) — Bagno trwa ok. 2 godzin. Do 10.12: 10–12 · 12–14 · 14–16 · Ropucha 16 ·
+  Strażnik 16, bez mnożnika doświadczenia. Mnożnik biomu 1,14; cechy gatunków i ich liczby (`przeciwnicy.PRZEPISY`).
 - „Gracz jest w Bagnie” (przelot, prawo wejścia) od x 2036 (2 st za bramą lasu); ratunek Bagna od bramy lasu (x 2034).
 - Mgła Bagna (Atmosphere u gracza): gęstość 0,42, offset 0,08, haze 2,2, kolor 9AA58E, decay 5E6B4E; prostokąt
   u 934–1880, przejście 120 st; na granicy z lasem przejmuje mgłę lasu bez przebłysku.

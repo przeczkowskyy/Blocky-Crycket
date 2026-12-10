@@ -190,7 +190,7 @@ def podstawa():
         # 27.11.2026: pole idRasy (atrybut Race) bez zmiany wersji — pole nieobowiązkowe: profil bez niego = gracz bez rasy
         # (ekran wyboru jak dotąd), a starszy kod przy zapisie je pomija (nie odrzuca profilu)
         "wersja_profilu": 4,
-        "krzywa": {"a": tempo.DOMYSLNE_A, "b": 1.6},
+        "krzywa": {"a": tempo.DOMYSLNE_A, "b": tempo.DOMYSLNE_B},
         "pula": {"baza": wzorcowe.PUNKTY_START, "na_poziom": wzorcowe.PUNKTY_NA_POZIOM},
         "sloty": progi_slotow(),
         "wzor": {"bron_baza": bron0, "bron_na_poziom": bron1 - bron0, "pancerz_baza": panc0,

@@ -747,7 +747,7 @@ return {
 			klasa = "zwiadowca",
 			kraina = "bagno",
 			lup = {
-				doswiadczenie = { 14, 6 },
+				doswiadczenie = { 42, 18 },
 				szansa_gemow = 0.01,
 				szansa_sharda = 0,
 				szansa_tokenu = 0.3,
@@ -783,7 +783,7 @@ return {
 			klasa = "mag",
 			kraina = "bagno",
 			lup = {
-				doswiadczenie = { 14, 6 },
+				doswiadczenie = { 42, 18 },
 				szansa_gemow = 0.01,
 				szansa_sharda = 0,
 				szansa_tokenu = 0.3,
@@ -818,7 +818,7 @@ return {
 			klasa = "wojownik",
 			kraina = "bagno",
 			lup = {
-				doswiadczenie = { 14, 6 },
+				doswiadczenie = { 42, 18 },
 				szansa_gemow = 0.01,
 				szansa_sharda = 0,
 				szansa_tokenu = 0.3,
@@ -854,7 +854,7 @@ return {
 			klasa = "mag",
 			kraina = "bagno",
 			lup = {
-				doswiadczenie = { 45, 18 },
+				doswiadczenie = { 135, 54 },
 				szansa_gemow = 0.05,
 				szansa_sharda = 0,
 				szansa_tokenu = 0.5,
@@ -889,7 +889,7 @@ return {
 			klasa = "straznik",
 			kraina = "bagno",
 			lup = {
-				doswiadczenie = { 100, 40 },
+				doswiadczenie = { 300, 120 },
 				szansa_gemow = 0.15,
 				szansa_sharda = 0.1,
 				szansa_tokenu = 0.5,

@@ -503,8 +503,13 @@ class TestLogiki(unittest.TestCase):
                          ["+0.015/s", "+0.04/s", "+0.1/s", "+0.16/s", "+0.25/s", "+0.45/s", "+1.3/s", "+0/s", "+0/s"])
         w = LP.wiersze_zagrody(D, {"zoledziak": 2, "ognik": 1}, "zoledziak", ["ognik"])
         self.assertEqual([(x["pet"], x["rybki_s"], x["rybki"], x["w_zagrodzie"], x["sprzedaz"]) for x in w],
-                         [("zoledziak", LP.stawka(D, "zoledziak"), "+0.015/s", False, 18),
-                          ("ognik", LP.stawka(D, "ognik"), "+0.16/s", True, 337)])
+                         [("zoledziak", LP.stawka(D, "zoledziak"), LP.rybki_tekst(LP.stawka(D, "zoledziak")), False, 18),
+                          ("ognik", LP.stawka(D, "ognik"), LP.rybki_tekst(LP.stawka(D, "ognik")), True, 337)])
+        # stawki z ustawień (10.12.2026, balans v5: × 2,5; mnożniki jajek bez zmian) — żołędziak pospolity z lasu, ognik
+        # epicki z Bagna; generator danych zaokrągla stawkę do 4 miejsc (0,40625 → 0,4062)
+        Z = U["zagroda"]
+        self.assertAlmostEqual(LP.stawka(D, "zoledziak"), Z["stawki_s"]["pospolity"] * Z["mnozniki_jajek"]["jajko_lesne"], places=3)
+        self.assertAlmostEqual(LP.stawka(D, "ognik"), Z["stawki_s"]["epicki"] * Z["mnozniki_jajek"]["jajko_bagienne"], places=3)
         self.assertFalse(LP.wiersze_zagrody(D, {"ognik": 1}, None)[0]["w_zagrodzie"], "bez listy stojących — False")
         # decyzja: pozycje po kolei, z kopiami, które zostały
         kop = {"zoledziak": 3, "ognik": 1, "jelonek_gaju": 1, "palkus": 2}
@@ -677,7 +682,9 @@ class TestEkonomii(unittest.TestCase):
         self.assertGreater(T["k"][0][0], 10.0, "cena kalkulatora daje pierwsze jajko później niż 10 min")
         # do wygranej ze Strażnikiem Gaju gracz kupi kilka jajek po stałej cenie (premie petów poza symulacją)
         ile = sorted(EJ.jajek_do(o, stala, t) for o, t in pary if t is not None)
-        self.assertTrue(4 <= ile[len(ile) // 2] <= 20, ile)
+        # 10.12.2026 (balans v5): las trwa ok. godziny zamiast pół, więc gracz wydający całe Złoto na jajka kupiłby
+        # ich ok. 30 (było: do 20); w grze większość Złota lasu idzie na kuźnię
+        self.assertTrue(4 <= ile[len(ile) // 2] <= 45, ile)
 
     def test_4c_skille_w_walce(self):
         # D-101: liczby z silnika (skille_petow.py) — pospolite i zwykłe prawie nic nie zmieniają, legendarne wyraźnie

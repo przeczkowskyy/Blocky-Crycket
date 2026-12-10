@@ -757,38 +757,44 @@ def main():
                   "okno %s, wiersz zagrody %s" % (
                 bool(okno), k5.get("wierszZagrodyWOknie")))
             # ================================================================ Z06 ulepszenie bez Rybek
-            luau(KOD["ustaw_atr"] % ("Gold", "0"), "Server")
-            t6 = time.time()
-            time.sleep(0.4)
-            klient('"ulepsz"')
-            time.sleep(1.0)
-            odm = kont("PetyProba", ["OstatniaOdmowa"])
-            k6 = klient('"stan"')
-            g6 = atr("Gold").get("Gold")
-            c6 = Z["poziomy"][1]["cena"]  # 26.11 (Rybki, D-146): pełny napis z odmianą, nie samo „Brakuje”
-            # odmowa nic nie zabiera (napis „masz 0”); zagroda nalicza dalej w trakcie punktu (26.11: raz Gold 1) —
-            # dopuszczalne Rybki z tików od ustawienia Gold, jak w Z07
-            g6_hi = int(((zagroda().get("stan") or {}).get("stawka_s") or 0) * (time.time() - t6 + Z["tik_s"])) + 1
-            punkt("Z06", odm.get("OstatniaOdmowa") == "za_malo" and isinstance(g6, (int, float)) and 0 <= g6 <= g6_hi
-                  and str(k6.get("komunikat")) == LP.tekst_braku_ulepszenia(D, c6, 0, c6),
-                  "odmowa %s, napis %r, Gold %s (oczekiwane 0…%d)" % (odm.get("OstatniaOdmowa"), k6.get("komunikat"),
-                                                                     g6, g6_hi))
-            # ================================================================ Z07 ulepszenie za Rybki
-            cena = Z["poziomy"][1]["cena"]
-            luau(KOD["ustaw_atr"] % ("Gold", str(cena + 50)), "Server")
-            t7 = time.time()
-            time.sleep(0.6)
-            klient('"ulepsz"')
-            time.sleep(1.2)
-            z7 = (zagroda().get("stan") or {})
-            g7 = atr("Gold").get("Gold")
-            # zagroda nalicza dalej w trakcie punktu (26.11: raz było 51) — dopuszczalne Rybki z tików od ustawienia Gold
-            g7_hi = 50 + int((z7.get("stawka_s") or 0) * (time.time() - t7 + Z["tik_s"])) + 1
-            k7 = klient('"stan"')
-            zrzut("z07_okno_po_ulepszeniu")
-            zapisz("Z07", {"stan": z7, "gold": g7, "komunikat": k7.get("komunikat")})
-            punkt("Z07", z7.get("miejsc") == Z["poziomy"][1]["miejsc"] and isinstance(g7, (int, float)) and 50 <= g7 <= g7_hi,
-                  "miejsc %s, Gold %s (oczekiwane 50…%d), napis %r" % (z7.get("miejsc"), g7, g7_hi, k7.get("komunikat")))
+            # 10.12.2026: zagroda ma jeden poziom (5 miejsc, bez ulepszeń — ustawienia „zagroda.poziomy”); punkty o
+            # ulepszeniu nie dotyczą, a odwołanie do drugiego poziomu przerywało całą próbę
+            if len(Z["poziomy"]) < 2:
+                punkt("Z06", None, "nie dotyczy: zagroda ma jeden poziom (%d miejsc), ulepszeń nie ma" % Z["poziomy"][0]["miejsc"])
+                punkt("Z07", None, "nie dotyczy: zagroda ma jeden poziom (%d miejsc), ulepszeń nie ma" % Z["poziomy"][0]["miejsc"])
+            else:
+                luau(KOD["ustaw_atr"] % ("Gold", "0"), "Server")
+                t6 = time.time()
+                time.sleep(0.4)
+                klient('"ulepsz"')
+                time.sleep(1.0)
+                odm = kont("PetyProba", ["OstatniaOdmowa"])
+                k6 = klient('"stan"')
+                g6 = atr("Gold").get("Gold")
+                c6 = Z["poziomy"][1]["cena"]  # 26.11 (Rybki, D-146): pełny napis z odmianą, nie samo „Brakuje”
+                # odmowa nic nie zabiera (napis „masz 0”); zagroda nalicza dalej w trakcie punktu (26.11: raz Gold 1) —
+                # dopuszczalne Rybki z tików od ustawienia Gold, jak w Z07
+                g6_hi = int(((zagroda().get("stan") or {}).get("stawka_s") or 0) * (time.time() - t6 + Z["tik_s"])) + 1
+                punkt("Z06", odm.get("OstatniaOdmowa") == "za_malo" and isinstance(g6, (int, float)) and 0 <= g6 <= g6_hi
+                      and str(k6.get("komunikat")) == LP.tekst_braku_ulepszenia(D, c6, 0, c6),
+                      "odmowa %s, napis %r, Gold %s (oczekiwane 0…%d)" % (odm.get("OstatniaOdmowa"), k6.get("komunikat"),
+                                                                         g6, g6_hi))
+                # ================================================================ Z07 ulepszenie za Rybki
+                cena = Z["poziomy"][1]["cena"]
+                luau(KOD["ustaw_atr"] % ("Gold", str(cena + 50)), "Server")
+                t7 = time.time()
+                time.sleep(0.6)
+                klient('"ulepsz"')
+                time.sleep(1.2)
+                z7 = (zagroda().get("stan") or {})
+                g7 = atr("Gold").get("Gold")
+                # zagroda nalicza dalej w trakcie punktu (26.11: raz było 51) — dopuszczalne Rybki z tików od ustawienia Gold
+                g7_hi = 50 + int((z7.get("stawka_s") or 0) * (time.time() - t7 + Z["tik_s"])) + 1
+                k7 = klient('"stan"')
+                zrzut("z07_okno_po_ulepszeniu")
+                zapisz("Z07", {"stan": z7, "gold": g7, "komunikat": k7.get("komunikat")})
+                punkt("Z07", z7.get("miejsc") == Z["poziomy"][1]["miejsc"] and isinstance(g7, (int, float)) and 50 <= g7 <= g7_hi,
+                      "miejsc %s, Gold %s (oczekiwane 50…%d), napis %r" % (z7.get("miejsc"), g7, g7_hi, k7.get("komunikat")))
             # ================================================================ Z08 „Z zagrody” i „Najrzadsze”
             time.sleep(0.4)
             klient('"z_zagrody", "swietlikowka"')

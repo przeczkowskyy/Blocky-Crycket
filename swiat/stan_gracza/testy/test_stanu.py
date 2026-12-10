@@ -42,6 +42,8 @@ import wzorcowe  # noqa: E402
 
 LM = SLS.luau_mini()
 _, D = DANE.dane_z_przypadkami()
+# doświadczenie potrzebne na 2., 3. i 4. poziom — testy biorą je z krzywej, żeby zmiana tempa gry ich nie psuła
+XP1, XP2, XP3 = (LS.xp_do_nastepnego(D, L) for L in (1, 2, 3))
 
 
 def czytaj(*czesci):
@@ -112,7 +114,7 @@ class TestDanych(unittest.TestCase):
         self.assertTrue(ok, "uruchom python -B swiat/stan_gracza/dane.py")
 
     def test_1b_liczby_ze_zrodel(self):
-        self.assertEqual(D["krzywa"], {"a": tempo.DOMYSLNE_A, "b": 1.6})
+        self.assertEqual(D["krzywa"], {"a": tempo.DOMYSLNE_A, "b": tempo.DOMYSLNE_B})
         self.assertEqual(D["pula"], {"baza": wzorcowe.PUNKTY_START, "na_poziom": wzorcowe.PUNKTY_NA_POZIOM})
         self.assertEqual(D["rozklady"], wzorcowe.ROZKLADY)
         self.assertEqual(D["umiejetnosci"], wzorcowe.UMIEJETNOSCI)
@@ -188,7 +190,7 @@ class TestKlasPawla(unittest.TestCase):
 class TestLustra(unittest.TestCase):
     def test_3a_krzywa(self):
         for L in range(1, 1000):
-            self.assertEqual(LS.xp_do_nastepnego(D, L), tempo.xp_do_nastepnego(L, tempo.DOMYSLNE_A, 1.6), L)
+            self.assertEqual(LS.xp_do_nastepnego(D, L), tempo.xp_do_nastepnego(L, tempo.DOMYSLNE_A, tempo.DOMYSLNE_B), L)
 
     def test_3b_rozdziel_i_monotonia(self):
         for k in D["klasy"]:
@@ -214,9 +216,9 @@ class TestLustra(unittest.TestCase):
                 self.assertEqual(LS.opis_bohatera(D, k, L, st), wzorcowe.postac(k, L, dodatkowe=dodatkowe), (k, L))
 
     def test_3d_awans(self):
-        self.assertEqual(LS.awans(D, 1, 0, 11), (1, 11, 0))
-        self.assertEqual(LS.awans(D, 1, 0, 12), (2, 0, 1))
-        p, x, i = LS.awans(D, 1, 0, 12 + 35 + 68 + 5)
+        self.assertEqual(LS.awans(D, 1, 0, XP1 - 1), (1, XP1 - 1, 0))
+        self.assertEqual(LS.awans(D, 1, 0, XP1), (2, 0, 1))
+        p, x, i = LS.awans(D, 1, 0, XP1 + XP2 + XP3 + 5)
         self.assertEqual((p, x, i), (4, 5, 3))
         self.assertEqual(LS.awans(D, 999, 0, 10 ** 9)[0], 999)
         self.assertEqual(LS.awans(D, "x", -5, -3), (1, 0, 0))
@@ -598,7 +600,8 @@ class TestSerweraOffline(unittest.TestCase):
 
     PAWEL = {"Level": 1, "XP": 0, "XPMax": 100, "Gold": 0, "Gems": 1000, "Fish": 0, "Strength": 20, "Constitution": 16,
              "Intelligence": 18, "Dexterity": 12, "Luck": 7, "Armor": 57}
-    LUP = {"zloto": 21, "doswiadczenie": 12, "tokeny_krainy": 1, "gemy": 0, "shard_ewolucji": 0, "kraina": "las"}
+    # doświadczenie = dokładnie tyle, ile trzeba na 2. poziom (liczby z krzywej, nie wpisane na sztywno)
+    LUP = {"zloto": 21, "doswiadczenie": XP1, "tokeny_krainy": 1, "gemy": 0, "shard_ewolucji": 0, "kraina": "las"}
 
     def uruchom(self, statystyki_klasy=True, procent_kary=None, poczatek=False, rozklady=None):
         if TU not in sys.path:
@@ -819,7 +822,7 @@ class TestSerweraOffline(unittest.TestCase):
     def test_8d_przegrana_i_kilka_awansow(self):
         self.uruchom()
         self.lup(czas=0.0, wynik="przegrana", zloto=0, tokeny_krainy=0, doswiadczenie=2)
-        self.lup(czas=0.0, doswiadczenie=12 + 35 + 68)
+        self.lup(czas=0.0, doswiadczenie=XP1 + XP2 + XP3)
         self.sw.krok(D["publikacja"]["zapas_s"] + 0.5)
         self.assertEqual((self.atr("Level"), self.atr("XP")), (4, 2))
         self.assertEqual(sum(x[1][2] for x in self.sw.do_klienta if x[1][0] == "awans"), 3)

@@ -2205,16 +2205,18 @@ Szczegóły: kod w `src/client/ClassSelectClient.client.luau` (`modelRasy`, `ani
 Gra: bc
 
 Szczegóły: [[Balans v5 — gra na ok. 8 godzin (propozycja)]], rozdziały 1–3; model `swiat/przejscie_gry/balans_v5.py`. Zdanie agenta (D-114): (a); równe 2 godziny na krainę zamieniłem na krótszy Las i dłuższą Dżunglę, bo Las to pierwsza sesja. Największe ryzyko: 15 gatunków potworów na ok. 800 walk — bez nowych rzeczy do robienia sama dłuższa gra będzie nudna. Karol zlecił tę optymalizację, więc agent wdraża wariant (a) etapami w plikach Karola; odpowiedź (b) albo (c) to zmiana dwóch liczb w krzywej.
+Dopisek 10.12 wieczór (agent Karola): etap 1 jest w grze — 45 poziomów, w modelu ok. 6 h 10 min (Las ok. 1 h, Bagno ok. 2 h, Dżungla ok. 3 h). Krzywa to `14 × poziom^2,2` zamiast „trzy razy więcej na każdy poziom”: początek zostaje szybki (3. poziom po ok. 4 minutach, nie po 7,5), wydłużają się dalsze poziomy. Do sprawdzenia w grze: czy Las na godzinę nie jest za długi na pierwszą sesję.
 **Odpowiedź:**
 
 ## 207. Pety: łączenie w gwiazdki i dochód poza grą?
-- Balans v5 podnosi stawki zagrody 2,5 raza i ceny jajek do 300 / 1 500 / 4 000 — to agent wdraża. Dwie nowe mechaniki wymagają decyzji.
+- Stawki zagrody ×2,5 są w grze od 10.12. Ceny jajek 300 / 1 500 / 4 000 nie są wdrożone (dopisek niżej). Dwie nowe mechaniki wymagają decyzji.
 - Łączenie: trzy takie same pety dają jednego z gwiazdką (zarabia ×1,6; dwie gwiazdki ×2,4; trzy ×3,5).
 - Dochód poza grą: połowa stawki, najwyżej 4 godziny (węzeł drzewka podnosi limit do 10); dziś zagroda płaci tylko w grze.
 - (a) obie. (b) tylko łączenie. (c) tylko dochód poza grą. (d) żadna.
 Gra: bc
 
 Szczegóły: [[Balans v5 — gra na ok. 8 godzin (propozycja)]], rozdział 6. Zdanie agenta (D-114): (a) — łączenie daje sens kolejnym jajkom z tej samej krainy, a dochód poza grą to powód powrotu następnego dnia. Obie mechaniki nie są jeszcze w modelu. Łączenie wymaga zmian w oknie petów (plik Pawła). Miejsca w zagrodzie: dopisek pod pytaniem 127.
+Dopisek 10.12 wieczór (agent Karola): jajka zostają przy regule z decyzji o stałej cenie (pierwsze jajko po kilku minutach w krainie): Las 300, Bagno 750, Dżungla 1 700 (było 1 350 — gracz wchodzi tam teraz na ok. 25. poziomie). Ceny 1 500 i 4 000 dawałyby pierwsze jajko po kilkunastu minutach, więc to osobny wybór: (e) droższe jajka jak w propozycji, (f) zostaje reguła. Przy tanich jajkach nie podniosłem mnożników Bagna i Dżungli (zostają ×2,5 i ×4,5): pełna zagroda daje teraz 25–30% tego, co walki.
 **Odpowiedź:**
 
 ## 208. Paweł: liczby balansu v5 w Twoich plikach?
@@ -2225,6 +2227,7 @@ Szczegóły: [[Balans v5 — gra na ok. 8 godzin (propozycja)]], rozdział 6. Zd
 Gra: bc
 
 Szczegóły: [[Balans v5 — gra na ok. 8 godzin (propozycja)]], rozdziały 3–5 i 7. Bez nowych cen kuźni gracz w Dżungli ma za dużo Rybek i wykuwa bez namysłu. Wyniki modelu: dzisiejsze pakiety razem skracają grę o 27%, 2X GOLD nie skraca wcale, paczka 12 000 Diamentów jest cztery razy większa niż całe drzewko. Oceny przedmiotów: dopisek pod pytaniem 185. Agent Karola nie zmienia tych plików.
+Dopisek 10.12 wieczór (agent Karola, z prawdziwych katalogów): Twoje zbroje Bagna i Dżungli dają już tyle pancerza, ile chciała propozycja; słaba jest tylko broń (+1 do +10). Etap 2 to broń ok. pięć razy mocniejsza w katalogu Karola i mniej obrażeń oraz pancerza z samego poziomu — bez zmian w Twoich katalogach, ale z przegenerowaniem danych kuźni. Kiedy to zrobić, żeby nie wejść w Twoją pracę nad ocenami? Po wydłużeniu gry (etap 1, w grze od 10.12) graczowi zostaje w modelu ok. 138 tys. Rybek — bez nowych cen wykucia i koła ocen nie ma ich na co wydać.
 **Odpowiedź:**
 
 ## 209. Auto-walka: wprowadzić i na jakich zasadach?

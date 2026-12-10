@@ -125,7 +125,7 @@ class TestZapisu(unittest.TestCase):
                          "nowy gracz: wartości startowe zamiast testowych 1000 Gemów")
         self.assertEqual(m.rekordy[klucz(101)]["sesja"]["czas"] > 0, True, "sesja wzięta przy wczytaniu")
         g.ustaw("Class", "Mage")
-        a.lup(g, zloto=500, doswiadczenie=12 + 35)  # → 3. poziom, 10 punktów
+        a.lup(g, zloto=500, doswiadczenie=T.XP1 + T.XP2)  # → 3. poziom, 10 punktów
         self.assertEqual(a.atr(g, "Level"), 3)
         for _ in range(4):
             g.ustaw("Luck", a.atr(g, "Luck") + 1)
@@ -392,7 +392,7 @@ class TestZapisu(unittest.TestCase):
         m = AR.Magazyn()
         s = Serwer(m, wlaczony=None)
         g = s.dolacz()
-        s.lup(g, zloto=500, doswiadczenie=47)
+        s.lup(g, zloto=500, doswiadczenie=T.XP1 + T.XP2)
         g.ustaw("PokonalStraznikaLasu", True)
         s.wyjdz(g)
         s.zamknij()
@@ -762,7 +762,7 @@ class TestZapisuAdmina(unittest.TestCase):
 
     def zagraj(self, s, g, zloto=500):
         g.ustaw("Class", "Mage")
-        s.lup(g, zloto=zloto, doswiadczenie=12 + 35)  # → 3. poziom
+        s.lup(g, zloto=zloto, doswiadczenie=T.XP1 + T.XP2)  # → 3. poziom
         self.assertEqual(s.atr(g, "Level"), 3)
 
     def test_n1_nowa_gra_i_przywrocenie(self):

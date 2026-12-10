@@ -34,6 +34,11 @@ Ewolucji i tokeny krainy), D-060 (inkubator w biomie, wyklucie od razu z animacj
 > **Od 18.11 (noc) trzecie jajko — Jajko Dżungli** (propozycja, bez Studio): turkusowe jajko z hibiskusem na mchu
 > stanowiska na Tarasie Przybycia Dżungli, obok **kamienny totem ruin** ze świecącym kwiatem i tablica szans; pięć
 > petów Dżungli (sekcja niżej), cena **1350 Złota** z tej samej reguły co Bagno.
+>
+> **Od 10.12.2026 (balans v5, gra na ok. 8 godzin — zlecenie Karola; liczby robocze):** stawki zagrody × 2,5
+> (pospolity 0,0375/s … legendarny 0,25/s), mnożniki jajek bez zmian (1 / 2,5 / 4,5), jajko Dżungli **1700**
+> z tej samej reguły 6 minut (gracz wchodzi do Dżungli na ok. 25. poziomie); jajka lasu i Bagna bez zmian (300 i 750).
+> Tabele niżej pokazują liczby sprzed tej zmiany — nowy rachunek: `python -B swiat/pety_proba/ekonomia_zagrody.py`.
 
 ## Pięć petów leśnego jajka
 

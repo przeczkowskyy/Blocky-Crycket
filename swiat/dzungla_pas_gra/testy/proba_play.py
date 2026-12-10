@@ -71,22 +71,46 @@ GATUNKI = {"z1": "zwijogon", "g1": "gebokwiat", "o1": "kokosowy_silacz", "t1": "
 AKTORZY = ["zwijogon", "gebokwiat", "kokosowy_silacz", "pancernik_ruin", "waz_stu_lian"]
 NASZE = ("DzunglaPasGra",)
 
+def _poziomy_krainy():
+    """Poziomy stref i strażnika z generatora danych krainy (jedno źródło) — bohater próby idzie za nimi.
+    10.12.2026 (balans v5): po podniesieniu poziomów krainy bohater o poziomie wpisanym na sztywno przegrywał ze
+    strażnikiem (J10, J15) i brama zostawała zamknięta."""
+    import ast
+    with open(os.path.join(PAKIET, "generuj_dane.py"), encoding="utf-8") as f:
+        t = f.read()
+    return (ast.literal_eval(re.search(r"^POZIOMY_STREF = (\{.*\})$", t, re.M).group(1)),
+            int(re.search(r"^POZIOM_STRAZNIKA = (\d+)$", t, re.M).group(1)))
+
+
+POZ_STREF, POZ_STRAZNIKA = _poziomy_krainy()
+
+
+def _boh(strefa, plus):
+    """Poziom bohatera próby: górny poziom strefy (albo poziom strażnika) + plus — jako napis dla haczyka „bohater”."""
+    return str((POZ_STRAZNIKA if strefa == "straznik" else POZ_STREF[strefa][1]) + plus)
+
+
 # J15: gatunek → strefa, bohater próby (klasa, poziom) i umiejętności: id silnika → (oczekiwany wygląd z wpisu
 # własnego, ozdoba statusu "strona:efekt" → Wyglad albo None, czy pocisk leci). Wąż: bohater, który przegrywa
 # (brama ma zostać zamknięta przed J10).
+# 10.12.2026 (balans v5): poziom bohatera liczony od poziomów krainy (góra strefy o1 − 3 = 40 przy Dżungli 26–45;
+# dawniej 23 / 20 przy strefach 17–23): w porcie silnika przy każdym gatunku są wtedy ziarna z umiejętnościami
+# potwora, a z Wężem bohater przegrywa. Haczyk „bohater” przyjmuje tylko poziomy z listy POZIOMY_BOHATERA
+# w zbuduj.py — ta sama liczba musi tam być.
+POZ_EFEKTOW = _boh("o1", -3)
 EFEKTY = {
-    "zwijogon": ("z1", ("wojownik", "23"), {
+    "zwijogon": ("z1", ("wojownik", POZ_EFEKTOW), {
         "skupienie": ({"aura": "kamuflaz", "nazwa": "Kamuflaż"}, ("wrog:skupienie", "kamuflaz")),
         "rozszarpanie": ({"wybuch": "liscie", "pazuryKrzyz": True}, ("gracz:krwawienie", "krople"))}),
-    "gebokwiat": ("g1", ("wojownik", "23"), {
+    "gebokwiat": ("g1", ("wojownik", POZ_EFEKTOW), {
         "lodowy_pocisk": ({"pocisk": "pylek", "wybuch": "pylek", "nazwa": "Usypiający pyłek"}, ("gracz:spowolnienie", "sen"))}),
-    "kokosowy_silacz": ("o1", ("wojownik", "23"), {
+    "kokosowy_silacz": ("o1", ("wojownik", POZ_EFEKTOW), {
         "ciecie": ({"wybuch": "kokos", "nazwa": "Kokosy z góry"}, None)}),
-    "waz_stu_lian": ("straznik", ("wojownik", "20"), {
+    "waz_stu_lian": ("straznik", ("wojownik", POZ_EFEKTOW), {
         "zatruta_strzala": ({"pocisk": "jad", "wybuch": "jad", "nazwa": "Plunięcie jadem"}, ("gracz:trucizna", "babelki")),
         "rozszarpanie": ({"wybuch": "ukaszenie", "kly": True, "nazwa": "Ukąszenie"}, ("gracz:krwawienie", "krople"))}),
     # Pancernik na końcu: rzadki potwór wraca dopiero 150 s po walce z J06
-    "pancernik_ruin": ("t1", ("wojownik", "23"), {
+    "pancernik_ruin": ("t1", ("wojownik", POZ_EFEKTOW), {
         "kamienna_skora": ({"aura": "ruiny"}, ("wrog:kamienna_skora", "ruiny"))}),
 }
 # nazwy instancji własnych efektów Dżungli (Efekty3D) — po walce nie może przybyć żadna
@@ -780,14 +804,15 @@ def main():
             def walka_efektow(gatunek, przegrana=False):
                 """Walka z gatunkiem z ziarnem, w którym potwór trafia umiejętnościami. → (cel, ziarno) albo (None, None)."""
                 strefa, (klasa, poziom), um = EFEKTY[gatunek]
-                luau(KOD["bohater_t1"] % (klasa, poziom), "Client")
+                if luau(KOD["bohater_t1"] % (klasa, poziom), "Client") != "true":
+                    bledy15.append("%s: panel nie przyjął poziomu %s (lista POZIOMY_BOHATERA w zbuduj.py)" % (gatunek, poziom))
                 # rzadki potwór i Strażnik wracają po stałym czasie (150 / 120 s) — po wcześniejszych walkach próby czekamy
                 kandydat = czekaj_na(lambda: js(KOD["potwor_w_strefie"] % strefa, "Server").get("id") and
                                      js(KOD["potwor_w_strefie"] % strefa, "Server"), 200, 3.0) or {}
-                ziarno = ziarno_z_umiejetnosciami(gatunek, int(kandydat.get("poziom") or 23), klasa, int(poziom), list(um),
+                ziarno = ziarno_z_umiejetnosciami(gatunek, int(kandydat.get("poziom") or POZ_STRAZNIKA), klasa, int(poziom), list(um),
                                                   przegrana=przegrana) if kandydat.get("id") else None
                 if ziarno is None and przegrana:
-                    ziarno = ziarno_z_umiejetnosciami(gatunek, int(kandydat.get("poziom") or 23), klasa, int(poziom), [], True)
+                    ziarno = ziarno_z_umiejetnosciami(gatunek, int(kandydat.get("poziom") or POZ_STRAZNIKA), klasa, int(poziom), [], True)
                 ustaw("DzunglaPasGra", "ZiarnoTestowe", str(ziarno) if ziarno else "nil")
                 return zacznij_walke(strefa), ziarno
 
@@ -920,7 +945,11 @@ def main():
             luau(KOD["bohater_t1"] % ("wojownik", "17"), "Client")
             w_prz = walka("straznik", "10_straznik_przegrana")
             otw_po_prz = gracz(["PokonalStraznikaDzungli"]).get("PokonalStraznikaDzungli")
-            luau(KOD["bohater_t1"] % ("zwiadowca", "30"), "Client")
+            # 10.12.2026: zwiadowca 13 poziomów nad strażnikiem (w porcie silnika wygrywa wtedy przy każdym z czterech ziaren;
+            # dawniej 30 przy strażniku na 23.)
+            # (poziom musi być na liście POZIOMY_BOHATERA w zbuduj.py — haczyk „bohater” innych nie przyjmuje)
+            if luau(KOD["bohater_t1"] % ("zwiadowca", _boh("straznik", 13)), "Client") != "true":
+                log("UWAGA J10: panel nie przyjął poziomu %s — dopisz go do POZIOMY_BOHATERA w zbuduj.py" % _boh("straznik", 13))
             proby, wygrana = [], False
             for ziarno in (11, 23, 37, 41):
                 ustaw("DzunglaPasGra", "ZiarnoTestowe", str(ziarno))

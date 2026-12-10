@@ -62,7 +62,8 @@ STALE.update({
     # panel bohatera tylko w swoim biomie: płyta lasu sięga x 2066 (+ 40 zapasu), płyta Bagna zaczyna się na x 2066 —
     # ujemny zapas zwęża prostokąt Bagna o 40 st, więc przy bramie nigdy nie widać dwóch paneli naraz
     "PANEL_ZAPAS": -40,
-    "POZIOMY_BOHATERA": "auto,10,15,20",
+    # 10.12.2026 (balans v5): strażnik na 25. poziomie — 36 to próba wygranej (B10: strażnik + 11), 10 pewna przegrana
+    "POZIOMY_BOHATERA": "auto,10,20,25,36",
     "TYTUL_BANERA_STRAZNIKA": "MIRE GUARDIAN DEFEATED!",
 })
 

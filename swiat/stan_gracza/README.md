@@ -147,7 +147,9 @@ nazwa z liter, cyfr i „_”. Test `6b` sam znajduje pakiety `swiat/*_pas_gra` 
 liście (bez wpisu łup dostaje odmowę `zle_zrodlo`). Krainy tokenów (`TokenyKrainy_<kraina>`) też listy nie mają.
 
 ## Przyjęte, do zmiany (robocze — do decyzji ludzi)
-1. **Krzywa doświadczenia** 11,71 × L^1,6 (z `tools/walka/tempo.py`; las ok. 30 min) zamiast stałego `XPMax = 100`.
+1. **Krzywa doświadczenia** 14 × L^2,2 (z `tools/walka/tempo.py`: `DOMYSLNE_A`, `DOMYSLNE_B`) zamiast stałego `XPMax = 100`.
+   Od 10.12.2026 (balans v5, gra na ok. 8 godzin — zlecenie Karola): las ok. godziny, początek szybki (2. poziom po
+   2 walkach, 3. po ok. 4 minutach). Do 10.12 było 11,71 × L^1,6 (las ok. 30 min).
 2. **Przyrost co poziom (D-097 ✅ zatwierdzona 17.11: „5 punktów do rozdania za poziom”; wdrożenie 18.11.2026):** za każdy poziom
    **5 punktów do rozdania** przez gracza (atrybut `PunktyDoRozdania`, „+” w oknie ekwipunku) **+ 5 rozdzielanych samo**
    rozkładem klasy (stały przyrost z D-057; suma 10 jak dotąd, więc balans potworów zostaje). Złoto nie kupuje

@@ -67,8 +67,11 @@ GATUNKI = {
 # kalkulator balansu (tools/walka/BALANS_1711.md, część 1, plan rosnący, gracz trenujący 20% czasu): wejście do
 # Bagna na 10. poziomie, wyjście na 17.; rzadki potwór i strażnik o poziom niżej niż gracz na wyjściu.
 # D-096: z każdej przegrody została jedna strefa (pierwszy kojec) z poziomami całej przegrody
-POZIOMY_STREF = {"r1": [10, 12], "b1": [12, 14], "k1": [14, 16], "t1": [16, 16]}
-POZIOM_STRAZNIKA = 16
+# 10.12.2026 (balans v5, gra na ok. 8 godzin — Karol): Bagno to poziomy 10–25 (gracz wchodzi z lasu na 10. poziomie
+# i wychodzi na 25.; przedmioty Bagna mają poziomy 11–20); strażnik na 25. Poprzednio 10–16: {"r1": [10, 12],
+# "b1": [12, 14], "k1": [14, 16], "t1": [16, 16]}, strażnik 16
+POZIOMY_STREF = {"r1": [10, 15], "b1": [15, 19], "k1": [19, 23], "t1": [23, 24]}
+POZIOM_STRAZNIKA = 25
 # serwer przelotu prosi o wczytanie mapy wokół tych u — od D-096 z planu krótkiego (przelot_kamery.streaming_u)
 with open(os.path.join(MAPA_BAGNA, "plan_bagna.json"), encoding="utf-8") as _f:
     _PLAN_KROTKI = json.load(_f)

@@ -747,7 +747,7 @@ return {
 			klasa = "zwiadowca",
 			kraina = "dzungla",
 			lup = {
-				doswiadczenie = { 17.5, 7.5 },
+				doswiadczenie = { 84, 36 },
 				szansa_gemow = 0.01,
 				szansa_sharda = 0,
 				szansa_tokenu = 0.3,
@@ -783,7 +783,7 @@ return {
 			klasa = "mag",
 			kraina = "dzungla",
 			lup = {
-				doswiadczenie = { 17.5, 7.5 },
+				doswiadczenie = { 84, 36 },
 				szansa_gemow = 0.01,
 				szansa_sharda = 0,
 				szansa_tokenu = 0.3,
@@ -819,7 +819,7 @@ return {
 			klasa = "wojownik",
 			kraina = "dzungla",
 			lup = {
-				doswiadczenie = { 17.5, 7.5 },
+				doswiadczenie = { 84, 36 },
 				szansa_gemow = 0.01,
 				szansa_sharda = 0,
 				szansa_tokenu = 0.3,
@@ -854,7 +854,7 @@ return {
 			klasa = "wojownik",
 			kraina = "dzungla",
 			lup = {
-				doswiadczenie = { 56.25, 22.5 },
+				doswiadczenie = { 270, 108 },
 				szansa_gemow = 0.05,
 				szansa_sharda = 0,
 				szansa_tokenu = 0.5,
@@ -889,7 +889,7 @@ return {
 			klasa = "straznik",
 			kraina = "dzungla",
 			lup = {
-				doswiadczenie = { 125, 50 },
+				doswiadczenie = { 600, 240 },
 				szansa_gemow = 0.15,
 				szansa_sharda = 0.1,
 				szansa_tokenu = 0.5,

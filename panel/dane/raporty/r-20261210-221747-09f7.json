@@ -1,0 +1,29 @@
+{
+ "id": "r-20261210-221747-09f7",
+ "tytul": "Balans, etap 1: gra z 1 h 20 min na ok. 6 h (tempo i poziomy krain)",
+ "opis_md": "**Gra jest ok. pięć razy dłuższa: w modelu 6 h 10 min zamiast 1 h 20 min (Las ok. 1 h, Bagno ok. 2 h, Dżungla ok. 3 h).** To pierwszy etap balansu „gra na 8 godzin” — tylko tempo i poziomy, bez zmian w sile przedmiotów.\n\n- **Awans:** początek prawie jak dotąd (2. poziom po dwóch walkach, 3. po ok. 4 minutach), wydłużają się dalsze poziomy. Pierwsza wersja krzywej z propozycji spowalniała też pierwsze minuty, więc ją odrzuciłem (plansza, dolna tabela).\n- **Potwory:** Bagno na poziomach 10–25 (było 10–16), Dżungla 26–45 (było 17–23). Na danym poziomie są tak samo silne jak dotąd.\n- **Pety:** zagroda płaci 2,5 raza więcej. Pełna zagroda z petów bieżącej krainy to ok. 10% Rybek z walk w Lesie i ok. 30% w Bagnie i Dżungli (było 4% i 10–12%). Jajko Dżungli 1 700 Rybek (było 1 350); Las 300 i Bagno 750 bez zmian.\n- **Czego nie zmieniałem:** siły bohatera i przedmiotów, kuźni, ocen, drzewka, sklepu.\n\n**Do sprawdzenia przez Was w grze (nowe konto):** czy Las na godzinę nie jest za długi na pierwszą sesję i czy Bagno nie nudzi się przed końcem (cztery gatunki potworów na dwie godziny). Druga umiejętność przychodzi teraz po ok. 14 minutach (było 7), trzecia pod koniec Lasu — jeśli początek będzie nudny, przesunę drugą na 3. poziom.\n\n**Co z tego wynika dla Pawła:** po wydłużeniu gry graczowi zostaje w modelu ok. 124 tys. Rybek z ok. 198 tys. zdobytych — wykucie kosztuje dalej 100 / 250 / 450, a koło ocen nie działa jeszcze na serwerze. Bez nowych cen kuźni Rybki w Bagnie i Dżungli nie mają na co iść (pytanie o liczby balansu w plikach Pawła).\n\n**Nowy rachunek przedmiotów:** policzyłem prawdziwe katalogi. Zbroje Bagna i Dżungli dają już tyle pancerza, ile chciała propozycja; słaba jest tylko broń (+1 do +10, gdy sam poziom daje 12 do 128). Następny etap to broń ok. pięć razy mocniejsza i mniej siły z samego poziomu — czeka na uzgodnienie z Pawłem.\n\n**W grze od publikacji 22:15.** Próby w Studio: stan gracza, Bagno i Dżungla bez błędów (strażnicy na 25. i 45. poziomie pokonani, bramy otwarte), jajko Dżungli za 1 700 działa, zagroda wypłaca nowe stawki.\n\nLiczby pochodzą z symulacji na silniku walki gry, nie z pomiaru na graczach. Powrót do poprzedniego tempa to kilka liczb w plikach (lista w notatce „Balans v5”, rozdział „Stan wdrożenia”).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-10T22:17:47+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Balans v5 — gra na ok. 8 godzin (propozycja)",
+   "etykieta": "Notatka balansu"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/przejscie_gry/dlugosc_z_plikow.py",
+   "etykieta": "Rachunek długości gry"
+  },
+  {
+   "typ": "plik",
+   "cel": "tools/walka/tempo.py",
+   "etykieta": "Krzywa doświadczenia"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

@@ -39,7 +39,8 @@ import logika_stanu as LS  # noqa: E402
 import silnik  # noqa: E402
 import symulacja_lasu as SL  # noqa: E402
 
-LIMIT_MIN = 60.0
+# horyzont tabeli lasu; 10.12.2026 (balans v5): las trwa ok. godziny zamiast pół — było 60
+LIMIT_MIN = 120.0
 JAJEK = 5
 
 
@@ -155,7 +156,8 @@ PLIK_BAGNA = os.path.join(BAGNO, "zrodla", "DaneBagna.luau")
 TROLL_BAGNA = "ropucha_z_chatka"     # rzadki potwór Bagna z odrodzeniem (jak Leśny Troll)
 # s między walkami: jak u odpowiednika w lesie (przeciwnicy.py — baza gatunku; Strażnik stoi)
 DOJSCIE_BAGNA = {"rechotek": 10, "bulgotnik": 10, "klodoklap": 10, "ropucha_z_chatka": 15, "straznik_topieli": 6}
-LIMIT_BAGNA_MIN = 120.0   # przejście Bagna trwa dłużej niż lasu (mediana ok. 46 min, część graczy > 60 min)
+# 10.12.2026 (balans v5): Bagno to poziomy 11–25 i ok. 2 godzin, część graczy dłużej — było 120
+LIMIT_BAGNA_MIN = 480.0
 
 
 def przegrody_bagna():
@@ -203,7 +205,7 @@ PLIK_PRZEGROD_DZUNGLI = os.path.join(DZUNGLA, "zrodla", "DanePotworowDzungli.lua
 PLIK_DZUNGLI = os.path.join(DZUNGLA, "zrodla", "DaneDzungli.luau")
 TROLL_DZUNGLI = "pancernik_ruin"     # rzadki potwór Dżungli z odrodzeniem (jak Leśny Troll i Ropucha z Chatką)
 DOJSCIE_DZUNGLI = {"zwijogon": 10, "gebokwiat": 10, "kokosowy_silacz": 10, "pancernik_ruin": 15, "waz_stu_lian": 6}
-LIMIT_DZUNGLI_MIN = 150.0
+LIMIT_DZUNGLI_MIN = 600.0   # 10.12.2026 (balans v5): Dżungla to poziomy 26–45 i ponad 3 godziny — było 150
 # reguła ceny jajka biomu (las 300, Bagno 750 — D-105): Złoto z MINUT_CENY minut walk od wejścia do biomu (mediana
 # graczy), zaokrąglone do 50 — pierwsze jajko biomu po kilku minutach gry w nim, łup biomu sam wyznacza cenę
 MINUT_CENY = 6.0

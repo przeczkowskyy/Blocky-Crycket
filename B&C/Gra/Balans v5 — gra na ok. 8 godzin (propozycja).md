@@ -8,6 +8,37 @@ tags: [gra, balans, tempo, przedmioty, kuznia, pety, drzewko, monetyzacja, ekono
 > [!info] Co to jest
 > Propozycja liczb dla całej gry: tempo, poziomy, siła przedmiotów, rzadkości i oceny, kuźnia, drzewko za Diamenty, pety, płatne pakiety i auto-walka. **Nic tu nie jest decyzją.** Wszystko policzył model `swiat/przejscie_gry/balans_v5.py` (ten sam silnik walki co w grze, do tego kuźnia, oceny, pety, drzewko i pakiety); wyniki w `swiat/przejscie_gry/balans_v5.json`. Spis dzisiejszych liczb gry: `swiat/przejscie_gry/STAN_GRY_1012.md`. Pytania do ludzi: 206–209 w [[Pytania otwarte]] oraz dopiski pod pytaniami 127, 185 i 202.
 
+## Stan wdrożenia — etap 1 w grze (10.12.2026 wieczór)
+> [!info] Wdrożone na zlecenie Karola („gra na dobre 8 godzin”)
+> Liczby dalej są propozycją. Powrót do poprzednich to kilka liczb w plikach (lista na końcu tego rozdziału).
+
+- **Co weszło do gry:** wolniejszy awans, potwory Bagna na poziomach 10–25 i Dżungli 26–45, więcej doświadczenia z ich potworów, mocniejsza zagroda petów.
+- **Długość w modelu liczonym na plikach gry** (`swiat/przejscie_gry/dlugosc_z_plikow.py`): ok. 6 h 10 min — Las ok. 1 h, Bagno ok. 2 h 05 min, Dżungla ok. 3 h 05 min; ok. 720 walk, z tego ok. 2 h 10 min w mieście. Przed zmianą ten sam model dawał 1 h 20 min. Gracz, który ogląda każdą walkę w zwykłym tempie i nic nie pomija, potrzebuje ok. dwa razy więcej.
+- **Krzywa inna niż w rozdziale 2:** `14 × poziom^2,2` zamiast `35 × poziom^1,6`. Przy `35 × poziom^1,6` nowy gracz dostawał 3. poziom dopiero po 7,5 minuty, a 5. po 19 minutach (do tej pory: 3 i 7 minut). Przy `14 × poziom^2,2` 2. poziom jest po dwóch walkach, 3. po ok. 4 minutach, a wydłużają się dopiero dalsze poziomy. Żeby krainy trwały tyle, ile w propozycji, doświadczenie z potworów Bagna jest ×3, a Dżungli ×6 (było ×1 i ×1,25).
+- **Bagno zaczyna się od poziomu 10, nie 11:** gracz wchodzi z Lasu na 10. poziomie i pierwsze potwory nie mogą być od razu silniejsze od niego.
+- **Pety:** stawki zagrody ×2,5 (pospolity pet z Lasu 135 Rybek na godzinę, legendarny z Dżungli 4 050). Pełna zagroda z petów bieżącej krainy daje ok. 10% tego, co walki w Lesie, i ok. 30% w Bagnie i Dżungli (było 4% i 10–12%). Mnożniki jajek zostają (Bagno ×2,5, Dżungla ×4,5); wersja ×4 i ×8,5 z rozdziału 6 dawała przy tanich jajkach prawie połowę dochodu z walk, więc jej nie wdrożyłem.
+- **Jajka:** Las 300 i Bagno 750 zostają — decyzja o stałej cenie jajka mówi, że pierwsze jajko ma wypadać po kilku minutach w krainie. Dżungla 1 700 z tej samej reguły (było 1 350, bo gracz wchodził tam na 18. poziomie, a teraz na ok. 25.). Ceny 1 500 i 4 000 z rozdziału 6 łamałyby tę regułę, więc czekają na decyzję (dopisek pod pytaniem 207).
+- **Umiejętności przychodzą później:** drugie miejsce na umiejętność (5. poziom) po ok. 14 minutach zamiast po 7, trzecie (10. poziom) pod koniec Lasu, po ok. godzinie zamiast po 21 minutach. Progów nie ruszałem, bo potwory Lasu są strojone pod bohatera z tyloma umiejętnościami. Jeśli początek okaże się nudny, pierwszy ruch to drugie miejsce już na 3. poziomie.
+- **Czego etap 1 nie zmienia:** siły bohatera i przedmiotów, kuźni, ocen, drzewka i sklepu (rozdziały 3–5 i 7).
+- **Skutek uboczny:** w modelu graczowi zostaje ok. 124 tys. Rybek (z ok. 198 tys. zdobytych, w tym ok. 16 tys. z zagrody), bo wykucie kosztuje dalej 100 / 250 / 450. Dopóki nie wejdą nowe ceny kuźni i koło ocen (pliki Pawła, pytanie 208), Rybki w Bagnie i Dżungli nie mają na co iść.
+- **Powrót:** `tools/walka/tempo.py` (`DOMYSLNE_A`, `DOMYSLNE_B`), `POZIOMY_STREF` i `POZIOM_STRAZNIKA` w `swiat/bagno_pas_gra/generuj_dane.py` i `swiat/dzungla_pas_gra/generuj_dane.py`, `MNOZNIK_DOSWIADCZENIA` w obu `przeciwnicy.py`, `stawki_s` i cena jajka Dżungli w `swiat/pety_proba/ustawienia.json`. Poprzednie wartości stoją w komentarzach obok.
+- **Próby:** stan gracza 13 punktów bez błędów; Bagno 20 i Dżungla 24 bez błędów (strażnicy na 25. i 45. poziomie pokonani, bramy otwarte; po jednym pomiarze klatki bez oceny); jajko Dżungli 12 bez błędów (cena 1 700 w grze); zagroda 15 bez błędów, w tym Rybki +10 w 22 s przy oczekiwanych 4–12, a jeden stary krok (Z11) nie przechodzi. Pierwszy przebieg Bagna i Dżungli zatrzymał się na strażnikach przez poziom bohatera próby (punkt niżej).
+
+### Poprawka do rozdziału 3 — ile naprawdę dają dzisiejsze przedmioty
+Policzone z prawdziwych katalogów (pula kuźni, 279 przedmiotów, rzadkość Common, bez losowania). W nawiasach: ile to jest względem tego, co bohater dostaje z samego poziomu.
+
+| Komplet | Broń | Pancerz | Statystyki |
+|---|---|---|---|
+| Las, poziom 10 | 3 (6%) | 5–9 (28–50%) | 18–24 (15–20%) |
+| Bagno, poziom 11 | 4 (8%) | 10–12 (51–62%) | 24–37 (18–28%) |
+| Dżungla, poziom 21 | 7 (8%) | 15–18 (43–52%) | 37–56 (16–24%) |
+
+- **Zbroje Bagna i Dżungli (katalog Pawła) są dużo mocniejsze, niż zakładał model:** pancerz ok. 0,9 × poziom i statystyki ok. 2,2 × poziom, a model przyjmował 0,25 i 1,0. Pancerz z przedmiotów już dziś jest tam, gdzie chciała go propozycja.
+- **Słaba jest tylko broń:** +1 do +10, gdy sam poziom daje 12 do 128.
+- **Etap 2 (nie wdrożony):** broń ok. pięć razy mocniejsza (katalog broni jest Karola), obrażenia z poziomu `8 + 2 × poziom`, pancerz z poziomu `3 + 0,75 × poziom`. Katalogów zbroi Pawła nie trzeba ruszać. Punkty statystyk (5 do rozdania i 5 samo za poziom) zostają, bo to osobna decyzja.
+- **Dlaczego etap 2 czeka:** wykute już bronie graczy zostałyby przy małych liczbach, a dane kuźni generuje się z ustawień Pawła, który właśnie przerabia ulepszanie na oceny (dopisek pod pytaniem 208).
+- **Uwaga o ulepszaniu (z czytania kodu, bez próby w grze):** serwer kuźni na `main` przyjmuje dalej mnożniki ×2–×16 z utratą przedmiotu, a okno wysyła już statystykę i ocenę F–SSS. To praca Pawła w toku; zapisuję tylko, że wydawanie Rybek na ulepszenia od niej zależy.
+
 ## Wynik w skrócie
 - **Dziś gra kończy się po 72–93 minutach** (trzy krainy, gracz, który gra sprawnie). Karol chce „z dobre 8 godzin”.
 - **Po zmianie główna ścieżka trwa 6 h 25 min – 6 h 50 min**: Las ok. 1 h 15 min, Bagno ok. 2 h 10 min, Dżungla ok. 3 h 15 min. Gracz w modelu nie błądzi i nie czyta opisów, więc prawdziwy gracz dojdzie do ok. 8 godzin (założenie: 15–30% wolniej; do sprawdzenia na testerach).
@@ -33,11 +64,11 @@ Czas głównej ścieżki (od wejścia do pokonania Strażnika Dżungli), średni
 | Kraina | Poziomy gracza | Zagrody (poziomy potworów) | Strażnik |
 |---|---|---|---:|
 | Las | 1–10 | Slime 1–3, Muchomornik 3–5, Wilk 6–8, Troll 8–9 (bez zmian) | 10 |
-| Bagno | 11–25 | pierwsza 11–15, druga 15–19, trzecia 19–23, rzadki 23–24 | 25 |
+| Bagno | 11–25 | pierwsza 11–15 (wdrożone: 10–15), druga 15–19, trzecia 19–23, rzadki 23–24 | 25 |
 | Dżungla | 26–45 | pierwsza 26–32, druga 32–38, trzecia 38–43, rzadki 43–44 | 45 |
 
-- **Doświadczenie na następny poziom:** `35 × poziom^1,6` (dziś `11,71 × poziom^1,6`).
-- **Doświadczenie z walk:** Bagno ×1,3, Dżungla ×1,35 względem dzisiejszych wzorów potworów.
+- **Doświadczenie na następny poziom:** `35 × poziom^1,6` (dziś `11,71 × poziom^1,6`). Wdrożone inaczej: `14 × poziom^2,2` — powód w rozdziale „Stan wdrożenia”.
+- **Doświadczenie z walk:** Bagno ×1,3, Dżungla ×1,35 względem dzisiejszych wzorów potworów. Wdrożone przy nowej krzywej: Bagno ×3, Dżungla ×6.
 - Siła potworów na danym poziomie zostaje jak dziś (wzory `[baza, na poziom]`). Rosną tylko poziomy w Bagnie i Dżungli.
 
 ## 3. Siła: poziom kontra przedmioty

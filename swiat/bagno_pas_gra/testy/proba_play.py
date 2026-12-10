@@ -87,6 +87,20 @@ def _geometria():
             "przelot": k["czas_s"], "zatrzymanie": k["zatrzymanie_od_s"]}
 
 
+def _poziomy_krainy():
+    """Poziomy stref i strażnika z generatora danych krainy (jedno źródło) — bohater próby idzie za nimi.
+    10.12.2026 (balans v5): po podniesieniu poziomów krainy bohater o poziomie wpisanym na sztywno przegrywał ze
+    strażnikiem (B10) i brama zostawała zamknięta."""
+    import ast
+    with open(os.path.join(PAKIET, "generuj_dane.py"), encoding="utf-8") as f:
+        t = f.read()
+    return (ast.literal_eval(re.search(r"^POZIOMY_STREF = (\{.*\})$", t, re.M).group(1)),
+            int(re.search(r"^POZIOM_STRAZNIKA = (\d+)$", t, re.M).group(1)))
+
+
+POZ_STREF, POZ_STRAZNIKA = _poziomy_krainy()
+
+
 G = _geometria()
 
 # 18.11.2026 (swiat/cutscenka_biomu): gdy Workspace/CutscenkaBiomu przejął biom, punkty o przelocie sprawdzają nową
@@ -682,7 +696,11 @@ def main():
             luau(KOD["bohater_t1"] % ("wojownik", "10"), "Client")
             w_prz = walka("straznik", "10_straznik_przegrana")
             otw_po_prz = gracz(["PokonalStraznikaBagna"]).get("PokonalStraznikaBagna")
-            luau(KOD["bohater_t1"] % ("zwiadowca", "20"), "Client")
+            # 10.12.2026: zwiadowca 11 poziomów nad strażnikiem (w porcie silnika wygrywa wtedy przy każdym z czterech ziaren;
+            # dawniej 20 przy strażniku na 16.)
+            # (poziom musi być na liście POZIOMY_BOHATERA w zbuduj.py — haczyk „bohater” innych nie przyjmuje)
+            if luau(KOD["bohater_t1"] % ("zwiadowca", str(POZ_STRAZNIKA + 11)), "Client") != "true":
+                log("UWAGA B10: panel nie przyjął poziomu %d — dopisz go do POZIOMY_BOHATERA w zbuduj.py" % (POZ_STRAZNIKA + 11))
             # 7.12.2026: przelot Dżungli oznaczony jako widziany przed wygraną — od 1.12/3.12 (Dziennik zmian „bramy krain
             # bez klucza z przelotem”, „scenka z kluczem jak u króla”) przelot krainy gra w scenie bramy po wygranej
             PP.oznacz(luau, ["dzungla"])

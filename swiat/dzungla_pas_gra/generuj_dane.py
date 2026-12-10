@@ -84,8 +84,11 @@ GATUNKI = {
 # Dżungla 17 → 23: wejście z Bagna na ok. 17. poziomie; w scalonych strefach (D-096) poziomy całej przegrody,
 # rozdawane po miejscach (SerwerPotworow, poziomyPoMiejscach); rzadki potwór i strażnik na 23 (strażnik „trudny”,
 # jak Strażnik Topieli: ok. 22% wygranych klas wzorcowych na wejściu — przeciwnicy.py)
-POZIOMY_STREF = {"z1": [17, 19], "g1": [19, 21], "o1": [21, 23], "t1": [23, 23]}
-POZIOM_STRAZNIKA = 23
+# 10.12.2026 (balans v5, gra na ok. 8 godzin — Karol): Dżungla to poziomy 26–45 (przedmioty Dżungli mają 21–30,
+# więc gracz zakłada je od wejścia); strażnik na 45. Poprzednio 17–23: {"z1": [17, 19], "g1": [19, 21],
+# "o1": [21, 23], "t1": [23, 23]}, strażnik 23
+POZIOMY_STREF = {"z1": [26, 32], "g1": [32, 38], "o1": [38, 43], "t1": [43, 44]}
+POZIOM_STRAZNIKA = 45
 with open(os.path.join(MAPA_DZUNGLI, "plan_dzungli.json"), encoding="utf-8") as _f:
     _PLAN_KROTKI = json.load(_f)
 with open(os.path.join(MAPA_DZUNGLI, "znaczniki.json"), encoding="utf-8") as _f:
@@ -195,7 +198,7 @@ def konfiguracja():
         "mapa": MAPA,
         "gatunki": GATUNKI,
         "straznik_gatunek": "waz_stu_lian",
-        "poziomy": (1, 30),
+        "poziomy": (1, 45),      # 10.12.2026: Dżungla sięga 45. poziomu (balans v5)
         "poziomy_stref": POZIOMY_STREF,
         "poziom_straznika": POZIOM_STRAZNIKA,
         "punkty_strumienia_u": PUNKTY_STRUMIENIA_U,

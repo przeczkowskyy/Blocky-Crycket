@@ -204,6 +204,12 @@ def cykl(L, ziaren=20):
     return out
 
 
+# Krzywa, na której ta analiza była strojona (17.11.2026: 11,71 × L^1,6, las 30 min). Gra ma od 10.12.2026 krzywą
+# tempo.DOMYSLNE_A × L^tempo.DOMYSLNE_B (gra na ok. 8 godzin); trening, którego dotyczy analiza, jest odłożony,
+# więc jej liczby zostają przy dawnej krzywej zamiast zmieniać sens tabel z BALANS_1711.md
+KRZYWA_ANALIZY = (11.71, 1.6)
+
+
 class Tempo:
     """Krzywa: minuty WALKI potrzebne, by z 1. poziomu dojsc do poziomu L (ta sama co w tempo.model_biomow)."""
 
@@ -211,7 +217,7 @@ class Tempo:
         self.minuty = [0.0, 0.0]
         for L in range(1, maks):
             c = cykl(L, ziaren)
-            n = tempo.xp_do_nastepnego(L, tempo.DOMYSLNE_A, 1.6) / c["xp"]
+            n = tempo.xp_do_nastepnego(L, KRZYWA_ANALIZY[0], KRZYWA_ANALIZY[1]) / c["xp"]
             self.minuty.append(self.minuty[-1] + n * c["t"] / 60.0)
 
     def poziom(self, m):

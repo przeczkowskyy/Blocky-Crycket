@@ -110,10 +110,10 @@
      "opis_miejsca": "przy Pomoście Przybycia Bagna"},
     {"id": "jajko_dzungli", "nazwa": "Jungle Egg", "kraina": "dzungla", "tytul": "JUNGLE EGG",
      "pula": ["ananasik", "leniwczyk", "tukanik", "posazek", "jaguarek"],
-     "cena": {"tryb": "stala", "stala": 1350, "start": 1350, "krok": 550, "maks": 4500, "kalkulator": null,
+     "cena": {"tryb": "stala", "stala": 1700, "start": 1700, "krok": 550, "maks": 4500, "kalkulator": null,
               "tryby": ["stala", "rosnaca"],
-              "decyzja": "Karol, 17.11.2026 (czat): cena jajka jest stała w biomie — rośnie tylko między biomami (D-105: las 300, Bagno 750); liczba 1350 to propozycja (18.11), do zatwierdzenia",
-              "uzasadnienie": "ta sama reguła co Bagno (ekonomia_jajek.py, MINUT_CENY): Złoto z pierwszych 6 min walk w biomie, mediana graczy, zaokrąglone do 50 — Bagno 752 → 750 (jak w D-105), Dżungla 1362 → 1350 (gracz wchodzi na ok. 18. poziomie, ok. 160–230 Złota za walkę); pierwsze jajko Dżungli po ok. 6 min Dżungli; rosnąca 1350 +550 do 4500 zostaje przełącznikiem"},
+              "decyzja": "Karol, 17.11.2026 (czat): cena jajka jest stała w biomie — rośnie tylko między biomami (D-105: las 300, Bagno 750); liczba 1700 to propozycja z reguły (10.12.2026, balans v5: gracz wchodzi do Dżungli na ok. 25. poziomie; było 1350 z 18.11), do zatwierdzenia",
+              "uzasadnienie": "ta sama reguła co Bagno (ekonomia_jajek.py, MINUT_CENY): Złoto z pierwszych 6 min walk w biomie, mediana graczy, zaokrąglone do 50 — Bagno 752 → 750 (jak w D-105), Dżungla 1362 → 1350 (gracz wchodził na ok. 18. poziomie, ok. 160–230 Złota za walkę); od 10.12.2026 (balans v5, wejście na ok. 25. poziomie) reguła daje 1720 → 1700; pierwsze jajko Dżungli po ok. 6 min Dżungli; rosnąca 1350 +550 do 4500 zostaje przełącznikiem"},
      "atrybuty": {"cena": "PetyCenaJajkaDzungli", "kupione": "PetyKupioneJajkaDzungli"},
      "kolor": "FF6FB0",
      "opis_miejsca": "na Tarasie Przybycia Dżungli"}
@@ -139,7 +139,8 @@
       {"miejsc": 5, "cena": 0}
     ],
     "cel_ulepszenia": "zagroda_miejsca",
-    "stawki_s": {"pospolity": 0.015, "zwykly": 0.025, "rzadki": 0.04, "epicki": 0.065, "legendarny": 0.1},
+    "_balans_v5": "10.12.2026 (Karol: „ile pety będą pieniędzy overtime dawać”; balans v5, propozycja wdrożona — pytanie 207): stawki_s × 2,5 (było 0.015 / 0.025 / 0.04 / 0.065 / 0.1); mnozniki_jajek zostają 1 / 2,5 / 4,5 — pełna zagroda z petów bieżącej krainy daje ok. 10% Rybek z walk w lesie i 25–30% w Bagnie i Dżungli (było 4% i 10–12%; rachunek ekonomia_zagrody.py). Wersja 1 / 4 / 8,5 z notatki balansu dawała przy jajkach po 750 / 1700 prawie połowę dochodu z walk — nie wdrożona. Powrót: liczby z nawiasu.",
+    "stawki_s": {"pospolity": 0.0375, "zwykly": 0.0625, "rzadki": 0.1, "epicki": 0.1625, "legendarny": 0.25},
     "mnozniki_jajek": {"jajko_lesne": 1, "jajko_bagienne": 2.5, "jajko_dzungli": 4.5},
     "tik_s": 5,
     "tik_maks_s": 15,

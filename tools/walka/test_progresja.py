@@ -69,7 +69,7 @@ class TestTempo(unittest.TestCase):
     def test_zgodne_z_modelem_biomow(self):
         # ta sama krzywa co tempo.model_biomow: na koncu planu rosnacego 600 min ten sam poziom
         import argparse
-        a = argparse.Namespace(xp_a=tempo.DOMYSLNE_A, xp_b=1.6, tempo_odtwarzania=1.0, odrodzenie_s=15.0)
+        a = argparse.Namespace(xp_a=P.KRZYWA_ANALIZY[0], xp_b=P.KRZYWA_ANALIZY[1], tempo_odtwarzania=1.0, odrodzenie_s=15.0)
         _, L8 = tempo.model_biomow(a, tempo.PLAN_ROSNACY)
         self.assertEqual(int(T().poziom(600)), L8)
         gr = P.granice(T(), "rosnący")
