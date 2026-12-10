@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-10 południe (2) · Claude Code u Karola (trzecia publikacja, klaty Bagna w toku, próba S07)
+- **Polecenie Karola (czat):** „Publikuj wszystko i nigdy nie czekaj na decyzje- praca musi trwać teraz caly czas” — publikuję sam po sprawdzeniu, nie kończę pracy pytaniem; podpisów pod decyzjami nadal nie stawiam za ludzi.
+- **Publikacja:** `tools/publikacja_bc.py --sprawdz` (najpierw błąd: nieaktualne dane kowala po zmianie konturu kuźni → `swiat/kowal_proba/dane.py`, skrót 8db7cac0844f) → `--wydanie` (znacznik 12:01, kontrola zgodna) → Alt+P → czas aktualizacji miejsca **12:01:54** → `--proby` (znacznik zdjęty, kontrola zgodna). W grze: rekwizyty na placu, poprawione listwy narożne i gont, kreski desek, żywopłoty. Uwaga: tuż przed publikacją czas aktualizacji pokazywał 11:58:46, czyli miejsce zmieniło się po 10:47 bez mojej publikacji (zapis Team Create albo publikacja z drugiego komputera).
+- **Klaty zbroi od nowa (D-251), Bagno:** dwóch agentów na Sonnecie — Wojownik i Zwiadowca (7 klat, `swiat/postacie/klaty_nowe_bagno.py`) oraz Mag (4 klaty, `klaty_nowe_bagno_mag.py`); przegląd i wdrożenie robi agent główny. Praca `klaty-bagno` w panelu.
+- **Próba przymierzalni S07** (`swiat/stroje_proba/testy/proba_play.py`): oczekiwanie przepisane jak K06 kowala — kota Wojownika i Zwiadowcę w walce ubiera klient Pawła (D-228, atrybut `ZbrojaWalki` z id części zbroi), dawny atrybut `Stroj` ma tylko Mag. Na czas walki próba ustawia graczowi klasę walki (klient ubiera aktora według klasy gracza, a tablica prototypu startuje walkę innej klasy — u Zwiadowcy kot dostawał zbroję Wojownika), potem przywraca poprzednią. Wynik: **S07 OK** dla 3 klas (12:08).
+- **Notatki:** [[Zadania]].
+
 ## 2026-12-10 południe · Claude Code u Karola (miasteczko jasne: rekwizyty, poprawka kątów konturu, druga publikacja, NPC bez zmian)
 - **Polecenia Karola (czat):** „Pokaż mi pare zbrój i pare dokładnych zdjęć z miasta. Pokaż mi też otwarte okna ui” (zdjęcia wysłane), „Tak i leć dalej.” (ponowna publikacja i dalsza praca nad miasteczkiem), „Dlaczego Karczasz i mistrz gier zminiły modele - modele powinny zostac takie same”.
 - **Druga publikacja:** gra opublikowana ponownie, czas aktualizacji miejsca **10:47:21**; w wersji: tło z pagórkami i okrągłe korony. Kreski desek i wszystko poniżej weszło do Studio później — w grze będzie po następnej publikacji (po zgodzie).

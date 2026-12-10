@@ -357,7 +357,7 @@ def main():
                    'local n = 0 if m then for _, d in m:GetDescendants() do if d:IsA("BasePart") and d.Transparency < 1 and '
                    'd.Name ~= "HumanoidRootPart" and d:GetAttribute("Obrys") == nil and d:GetAttribute("Punkt") == nil then n += 1 '
                    'end end end return game:GetService("HttpService"):JSONEncode({ jest = m ~= nil, stroj = m and '
-                   'm:GetAttribute("Stroj"), bryly = n })' % klasa)
+                   'm:GetAttribute("Stroj"), zbroja = m and m:GetAttribute("ZbrojaWalki"), bryly = n })' % klasa)
             if nazwa_zrzutu:
                 obraz, st = None, sp.stan().get("_odtw") or {}
                 zrzut(nazwa_zrzutu + "_1_start", st)
@@ -377,7 +377,13 @@ def main():
 
         if chce("S07"):
             zle = []
+            # 10.12.2026: klient Pawła ubiera kota w walce według klasy GRACZA (atrybut Class), nie klasy walki z tablicy —
+            # na czas walki klasa gracza = klasa walki (jak w grze), potem wraca poprzednia; zapis gracza w próbie wyłączony
+            KLASA_ANG = {"wojownik": "Warrior", "zwiadowca": "Scout", "mag": "Mage"}
+            G1 = 'local g = game:GetService("Players"):GetPlayers()[1] '
+            klasa_przed = js(G1 + 'return game:GetService("HttpService"):JSONEncode({ v = g:GetAttribute("Class") })', "Server").get("v")
             for klasa in D["klasy"]:
+                js(G1 + 'g:SetAttribute("Class", "%s") return "[]"' % KLASA_ANG[klasa], "Server")
                 ustaw(klasa, MIESZANE[klasa])
                 m = walka(klasa, "04_walka_%s" % klasa)
                 cel = napis(klasa, MIESZANE[klasa])
@@ -389,8 +395,20 @@ def main():
                 siatki = not any((D["przedmioty"].get(i) or {}).get("segmenty") for i in MIESZANE[klasa])
                 ok_bryly = (m.get("bryly") or 0) > oczek if siatki else m.get("bryly") == oczek
                 m["oczekiwane_bryly"] = ("> %d (ciało)" % oczek) if siatki else oczek
-                if not (m.get("jest") and m.get("stroj") == cel and ok_bryly):
+                # 10.12.2026 (jak K06 kowala): kota Wojownika i Zwiadowcę w walce ubiera klient Pawła (D-228,
+                # KotRasySwiatClient.ubierzAktoraWalki) — atrybut ZbrojaWalki z id założonych części zbroi (broń i tarczę
+                # zakłada moduł walki); dawny atrybut Stroj (moduł Ubieranie) ma tylko Mag
+                zbroje = [i for i in MIESZANE[klasa] if (D["przedmioty"].get(i) or {}).get("kategoria") == "Armor"]
+                if m.get("stroj") is not None:
+                    ok_stroj = m.get("stroj") == cel
+                else:
+                    jest = set((m.get("zbroja") or "").split(","))
+                    ok_stroj = m.get("zbroja") is not None and all(
+                        i in jest or (D["przedmioty"][i].get("strojKota") in jest) for i in zbroje)
+                    m["oczekiwana_zbroja"] = zbroje
+                if not (m.get("jest") and ok_stroj and ok_bryly):
                     zle.append((klasa, m, cel))
+            js(G1 + 'g:SetAttribute("Class", %s) return "[]"' % (json.dumps(klasa_przed) if klasa_przed else "nil"), "Server")
             punkt("S07", not zle, "bohater w walce w stroju z przymierzalni (3 klasy)%s" % ("; ZŁE: %s" % zle if zle else ""))
 
         if chce("S08") and kowal:
