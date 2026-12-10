@@ -256,6 +256,8 @@ def podstawa():
         "modyfikatory": {"zrodel_maks": 16, "statystyka_maks": 1000, "procent_maks": 1, "procent_suma_maks": 3,
                          "lup_maks_zrodla": 0.5, "lup_suma_maks": 1, "bron_maks": 1000, "pancerz_maks": 1000,
                          "tarcza_maks": 0.5, "pasywek_maks": 6, "blok_maks": silnik_stala("blok_maks"),
+                         # D-269 (Paweł 10.12.2026): kuźnia — ocena obrażeń broni mnoży cios, broń ma własny rozrzut
+                         "mnoznik_broni_maks": 3, "rozrzut_broni_maks": 0.5,
                          "zrodlo_pety": "pety"},
         "pasywki_silnika": pasywki_silnika(),
         # zaklęcia broni, które zna silnik (silnik.ZAKLECIA; pole bron.zaklecie opisu postaci) — pole `zaklecie` wpisu

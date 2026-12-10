@@ -11,11 +11,11 @@ Warunki (tryb Edit): zbudowane Workspace/Kuznia, StanGracza, KowalProba, LasPasG
       przegrana → nic
   K03 haczyki: składniki, token Lasu; Rybki zbite poniżej kosztu (WydajZloto próby)
   K04 klient "stan": katalog, składniki, tabela szans (5 wierszy), gwarancja „rare”, tokeny
-  K05 złe wejścia od klienta: 3 składniki, 17, stos 5, brak tokenu, za mało Rybek, „rzadkosc” we wsadzie,
+  K05 złe wejścia od klienta: 3 składniki, 17, brak tokenu, za mało Rybek, „rzadkosc” we wsadzie,
       daleko od kowala — wszystkie odrzucone, składniki nietknięte
   K06 klient "wykuj" (Las, broń; piąty argument „legendary” ignorowany): składniki, token i Rybki zabrane,
       egzemplarz z rzadkością ≥ Rare (ochrona pierwszego) i statystykami, odkrycie w katalogu, egzemplarz w "stan"
-  K07 zakładanie: za niski poziom → odmowa; po awansie "zaloz" → wpis Modyfikatory źródła „kuznia” = egzemplarz minus
+  K07 zakładanie: bez wymogu poziomu (D-255); K07c walka z bronią z kuźni (D-269: mnożnik i rozrzut); po awansie "zaloz" → wpis Modyfikatory źródła „kuznia” = egzemplarz minus
       przedmiot kowala w slocie, złożenie modyfikatorów walki zmienione o ten wpis; "zdejmij" → wpis znika
   K08 haczyk „wykuj z ziarnem” (Bagno, hełm) → egzemplarz
   K09 konsola bez błędów skryptów kuźni, stanu i kowala
@@ -102,7 +102,6 @@ return js({ ok = s.ok, katalog = #(s.katalog or {}), odkryte = (function() local
 local r = {}
 r.trzy = w("wykuj", "las", "Weapon", { kula_slime = 3 })
 r.siedemnascie = w("wykuj", "las", "Weapon", { kula_slime = 4, mech_trolla = 4, serce_gaju = 4, kiel_wilka = 4, grzybek_muchomornika = 1 })
-r.stos5 = w("wykuj", "las", "Weapon", { kula_slime = 5 })
 r.brakTokenu = w("wykuj", "dzungla", "Weapon", { kula_slime = 4 })
 r.rybki = w("wykuj", "las", "Weapon", { kula_slime = 4, mech_trolla = 4 })
 r.rzadkosc = w("wykuj", "las", "Weapon", { kula_slime = 4, rzadkosc = "legendary" })
@@ -158,6 +157,13 @@ task.wait(0.5)
 local m = SK:Invoke("mod", g)
 local z = SG.Modyfikatory:Invoke("czytaj", g)
 return js({ kuznia = m, zlozenie = z, ostatnie = workspace.Kuznia:GetAttribute("OstatnieModyfikatory") })''',
+    # D-269: walka z założoną bronią z kuźni — opis bohatera ze stanu gracza (mnożnik oceny obrażeń, rozrzut broni)
+    # przechodzi przez prawdziwy silnik walki krainy (kopia w LasPasGra) bez błędu „nieznane pole”
+    "walka": SRV + '''
+local opis = SG.Bohater:Invoke(g)
+local Silnik = require(workspace.LasPasGra.Moduly.Walka.Silnik)
+local ok, wyn = pcall(Silnik.symuluj, opis, { potwor = "lesny_slime", poziom = 1 }, 7)
+return js({ bron = opis and opis.bron, ok = ok, blad = if ok then nil else tostring(wyn) })''',
     "zdejmij": KL + '''
 local s = w("stan")
 return js(w("zdejmij", s.egzemplarze[1].uid))''',
@@ -217,7 +223,11 @@ def main():
             if not c.get("ok"):
                 raise RuntimeError("serwer kuźni nie wstał")
             lp = luau("lup", "Server")
-            ocen("K02 łup", lp.get("po", 0) - lp.get("przed", 0) in (1, 2) and lp.get("poPrzegranej") == lp.get("po")
+            # łup w losowej liczbie z przedziału ustawień (Paweł 5.12.2026, ustawienia „lup.zwykly” min–max)
+            with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ustawienia.json"),
+                      encoding="utf-8") as f:
+                LZ = json.load(f)["lup"]["zwykly"]
+            ocen("K02 łup", LZ["min"] <= lp.get("po", 0) - lp.get("przed", 0) <= LZ["max"] and lp.get("poPrzegranej") == lp.get("po")
                  and lp.get("profil") == lp.get("po"), json.dumps(lp, ensure_ascii=False))
             hk = luau("haczyki", "Server")
             ocen("K03 haczyki", (hk.get("rybki") or 0) < 100 and (hk.get("tokeny") or {}).get("las", 0) >= 2,
@@ -227,7 +237,7 @@ def main():
                  and sn.get("gwarancja") == "rare" and len(sn.get("skladniki") or []) >= 7,
                  json.dumps({k: sn.get(k) for k in ("katalog", "gwarancja", "tokeny", "rybki", "klasaKatalogu")}, ensure_ascii=False))
             zl = luau("zle", "Client")
-            oczek = {"trzy": "za_malo", "siedemnascie": "za_duzo", "stos5": "za_duzy_stos", "brakTokenu": "brak_tokenu",
+            oczek = {"trzy": "za_malo", "siedemnascie": "za_duzo", "brakTokenu": "brak_tokenu",
                      "rybki": "za_malo_rybek", "rzadkosc": "nieznany_skladnik", "zlaAkcja": "zla_akcja"}
             powody = {k: (zl.get(k) or {}).get("powod") for k in oczek}
             ocen("K05 złe wejścia", all(powody[k] == v and (zl.get(k) or {}).get("ok") is False for k, v in oczek.items())
@@ -249,11 +259,15 @@ def main():
                  and ile(pr.get("skladniki"), "mech_trolla") - ile(po.get("skladniki"), "mech_trolla") == 4
                  and pr.get("tokeny", {}).get("las", 0) - po.get("tokeny", {}).get("las", 0) == 1
                  and pr.get("rybki", 0) - po.get("rybki", 0) == 100 and wk.get("jestWStanie") and wk.get("odkryty")
-                 and po.get("gwarancja") is None, json.dumps({"przedmiot": prz, "nowy": wy.get("nowy"), "rybki": [pr.get("rybki"), po.get("rybki")],
+                 and po.get("gwarancja") is None
+                 and prz.get("oceny") and (prz.get("slot") != "Weapon" or prz.get("rozrzut") is not None),  # D-269
+                 json.dumps({"przedmiot": prz, "nowy": wy.get("nowy"), "rybki": [pr.get("rybki"), po.get("rybki")],
                                                               "blisko": bl}, ensure_ascii=False))
             zn = luau("zalozNisko", "Client")
             wynik_n = zn.get("wynik") or {}
-            ocen("K07a za niski poziom", (zn.get("poziom") or 1) <= 1 or wynik_n.get("powod") == "za_niski_poziom",
+            # D-255 (Paweł 8.12): bez wymogu poziomu — przedmiot swojej klasy zakłada się przy każdym poziomie
+            # (limit stosu = 16 = limit wsadu od 5.12, więc dawny przypadek „stos 5” sprawdzają tylko testy logiki)
+            ocen("K07a bez wymogu poziomu", wynik_n.get("ok") is True,
                  json.dumps(zn, ensure_ascii=False))
             aw = luau("awans", "Server")
             za = luau("zaloz", "Client")
@@ -265,6 +279,11 @@ def main():
                  and abs((zz.get("bron") or 0) - (zp.get("bron") or 0) - (mk.get("bron") or 0)) < 1e-9 and mk != {},
                  json.dumps({"poziom": aw.get("poziom"), "modKuzni": mk, "kowal": (md.get("kuznia") or {}).get("kowal"),
                              "bronPrzed": zp.get("bron"), "bronPo": zz.get("bron"), "zrodla": zz.get("zrodla")}, ensure_ascii=False))
+            wl = luau("walka", "Server")
+            mkz = (md.get("kuznia") or {}).get("mod") or {}
+            br = wl.get("bron") or {}
+            ocen("K07c walka z bronią z kuźni", wl.get("ok") is True and br.get("rozrzut") == mkz.get("rozrzut_broni")
+                 and (mkz.get("rozrzut_broni") is not None), json.dumps(wl, ensure_ascii=False))
             zj = luau("zdejmij", "Client")
             pz = luau("poZdjeciu", "Server")
             zz2 = pz.get("zlozenie") or {}

@@ -74,7 +74,8 @@ Statystyki.POLA_POSTACI = {
 	"pet",
 	"premie",
 }
-local POLA_BRONI = { "obrazenia", "zaklecie", "pasywka" }
+-- rozrzut (D-269, Paweł 10.12.2026): własny rozrzut ciosu wykutej broni, cios × (1 ± rozrzut); brak = stały rozrzut
+local POLA_BRONI = { "obrazenia", "zaklecie", "pasywka", "rozrzut" }
 local POLA_TARCZY = { "blok" }
 Statystyki.POLA_PRZECIWNIKA = { "potwor", "poziom", "postac" }
 
@@ -162,6 +163,10 @@ function Statystyki.sprawdzPostac(p: any, strona: string)
 	local zaklecie = bron.zaklecie
 	if zaklecie ~= nil and (type(zaklecie) ~= "string" or Dane.zaklecia[zaklecie] == nil) then
 		Los.blad("nieznane zaklęcie broni strony " .. strona)
+	end
+	local rb = bron.rozrzut
+	if rb ~= nil and (not Los.liczba(rb) or rb < 0 or rb > 0.5) then
+		Los.blad("zły rozrzut broni strony " .. strona)
 	end
 	local pb = bron.pasywka
 	if pb ~= nil then
@@ -377,6 +382,10 @@ function Statystyki.wartosciPostaci(p: any)
 	w.id = p.klasa
 	w.ranga = "gracz"
 	w.poziom = poziom
+	if bron.rozrzut ~= nil then -- D-269: cios broni × (1 − rozrzut … 1 + rozrzut) zamiast stałego rozrzutu
+		w.rozrzut_min = 1 - bron.rozrzut
+		w.rozrzut_zakres = 2 * bron.rozrzut
+	end
 	return w
 end
 

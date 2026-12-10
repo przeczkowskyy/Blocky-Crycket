@@ -223,7 +223,7 @@ def podstawa():
         if not grupy or any(st not in STOPNIE.values() for g in grupy for st in g):
             raise BladDanych("szanse.stopnie_wg_rzadkosci.%s: lista grup stopni %s" % (r, sorted(set(STOPNIE.values()))))
     D["enchanter"] = enchanter(U, R, krainy, sloty)
-    D["ulepszanie"] = ulepszanie(U, krainy)
+    D["oceny"] = oceny(U, krainy)
     S = U["scenka"]
     D["scenka"] = {k: (dict(v) if isinstance(v, dict) else v) for k, v in S.items() if not k.startswith("_")}
     for r in R["kolejnosc"]:
@@ -270,26 +270,46 @@ def enchanter(U, R, krainy, sloty):
                     "lada": M["lada"]}}
 
 
-def ulepszanie(U, krainy):
-    """Okno UPGRADE (Paweł i Karol 3.12.2026, propozycja): mnożniki, szanse, spadek szans z każdym ulepszeniem, koszt."""
-    G = U["ulepszanie"]
-    m = G["mnozniki"]
-    if not m or any(not isinstance(x, int) or x < 2 for x in m):
-        raise BladDanych("ulepszanie.mnozniki: liczby całkowite ≥ 2")
-    for x in m:
-        k = str(x)
-        if not (0 < G["szanse"].get(k, 0) < 1):
-            raise BladDanych("ulepszanie.szanse.%s: 0 < p < 1" % k)
-        if G["kosztMnoznika"].get(k, 0) <= 0:
-            raise BladDanych("ulepszanie.kosztMnoznika.%s > 0" % k)
+def oceny(U, krainy):
+    """Oceny statystyk i ulepszanie na kole (D-245, Paweł 7.12.2026; liczby — propozycja, pytanie 185)."""
+    G = U["oceny"]
+    K = G["kolejnosc"]
+    if len(K) < 2 or len(set(K)) != len(K) or any(not isinstance(o, str) or not o for o in K):
+        raise BladDanych("oceny.kolejnosc: co najmniej dwie różne oceny")
+    poprzedni = 0
+    for o in K:
+        m = G["mnoznik"].get(o, 0)
+        if m <= 0 or m < poprzedni:
+            raise BladDanych("oceny.mnoznik.%s: > 0 i nie mniejszy niż przy niższej ocenie" % o)
+        poprzedni = m
+        if G["wagiWykucia"].get(o, -1) < 0:
+            raise BladDanych("oceny.wagiWykucia.%s ≥ 0" % o)
+    if sum(G["wagiWykucia"][o] for o in K) <= 0:
+        raise BladDanych("oceny.wagiWykucia: suma > 0")
+    for o in K[:-1]:
+        if not (0 < G["szansaAwansu"].get(o, 0) <= 1):
+            raise BladDanych("oceny.szansaAwansu.%s: 0 < p ≤ 1" % o)
     for k in krainy:
-        if G["koszt"].get(k, 0) < 1:
-            raise BladDanych("ulepszanie.koszt.%s ≥ 1" % k)
-    if not (0 < G["spadekNaPoziom"] <= 1 and G["limitLaczny"] >= max(m) and G["kosztNaPoziom"] >= 0):
-        raise BladDanych("ulepszanie: 0 < spadekNaPoziom ≤ 1, limitLaczny ≥ największy mnożnik, kosztNaPoziom ≥ 0")
-    return {"mnozniki": list(m), "szanse": dict(G["szanse"]), "spadekNaPoziom": G["spadekNaPoziom"],
-            "limitLaczny": G["limitLaczny"], "koszt": dict(G["koszt"]), "kosztMnoznika": dict(G["kosztMnoznika"]),
-            "kosztNaPoziom": G["kosztNaPoziom"], "celWydatku": G["celWydatku"]}
+        if G["kosztRolki"].get(k, 0) < 1 or int(G["kosztRolki"][k]) != G["kosztRolki"][k]:
+            raise BladDanych("oceny.kosztRolki.%s: liczba całkowita ≥ 1" % k)
+    if G["start"] != "obecna" and G["start"] not in K:
+        raise BladDanych("oceny.start: ocena z kolejnosc albo „obecna”")
+    MC = G.get("mnoznikCiosu") or {o: 1 for o in K}
+    poprzedni = 1
+    for o in K:
+        m = MC.get(o, 0)
+        if m < poprzedni:
+            raise BladDanych("oceny.mnoznikCiosu.%s: ≥ 1 i nie mniejszy niż przy niższej ocenie" % o)
+        poprzedni = m
+    RB = G.get("rozrzutBroni") or {"min": 0.1, "max": 0.1}
+    if not (0 <= RB["min"] <= RB["max"] <= 0.5):
+        raise BladDanych("oceny.rozrzutBroni: 0 ≤ min ≤ max ≤ 0,5")
+    return {"kolejnosc": list(K), "mnoznik": {o: G["mnoznik"][o] for o in K},
+            "wagiWykucia": {o: G["wagiWykucia"][o] for o in K},
+            "szansaAwansu": {o: G["szansaAwansu"][o] for o in K[:-1]},
+            "kosztRolki": {k: G["kosztRolki"][k] for k in krainy}, "start": G["start"], "celWydatku": G["celWydatku"],
+            "losoweStatystyki": bool(G.get("losoweStatystyki", False)),
+            "mnoznikCiosu": {o: MC[o] for o in K}, "rozrzutBroni": {"min": RB["min"], "max": RB["max"]}}
 
 
 # ------------------------------------------------------------------------------------------------ przypadki wzorcowe
@@ -314,6 +334,8 @@ FUNKCJE = {
     "planZaklecia": LK.plan_zaklecia, "losujZaklecie": LK.losuj_zaklecie, "zaklnij": LK.zaklnij,
     "szansaZaklecia": LK.szansa_zaklecia,
     "planUlepszenia": LK.plan_ulepszenia, "ulepsz": LK.ulepsz,
+    "indeksOceny": LK.indeks_oceny, "wartoscOceny": LK.wartosc_oceny, "ocenaZLosu": LK.ocena_z_losu,
+    "ocenaStatystyki": LK.ocena_statystyki, "ocenyEgzemplarza": LK.oceny_egzemplarza,
 }
 
 
@@ -383,7 +405,7 @@ def przypadki(D):
     for i in range(24):
         pid = pids[(i * 7) % len(pids)]
         r = D["rzadkosci"]["kolejnosc"][i % 5]
-        losy = [los.random() for _ in range(4 + len(D["statystyki"]))]
+        losy = [los.random() for _ in range(5 + 2 * len(D["statystyki"]))]
         dodaj("rzutStatystyk", pid, r, D["kolejnoscKrain"][i % 3], losy)
     # ocena, plan, wykonaj
     dodaj("ocena", nowe, "las", {las[0]: 4})
@@ -409,7 +431,7 @@ def przypadki(D):
             ok, pl = LK.plan(D, dane, kl, kr, slot, w, tok)
             if not ok:
                 raise BladDanych("przypadek wykonaj: plan odrzucony (%s)" % pl)
-            losy = [los.random() for _ in range(4 + len(D["statystyki"]))]
+            losy = [los.random() for _ in range(5 + 2 * len(D["statystyki"]))]
             dodaj("wykonaj", dane, pl, w, losy, 1764600000 + i)
     # zakładanie i walka
     ok, pl = LK.plan(D, pelne, kl, "las", "Weapon", {las[0]: 4, las[3]: 4}, tok)
@@ -447,21 +469,56 @@ def przypadki(D):
         dodaj("mod", z1, kl_, {"Weapon": {"bron": 2}}, False, 0.2828)
     dodaj("mod", dict(z1, zalozone={}), kl, {}, False, 0.2828)
     dodaj("czyste", z1)
-    # ulepszanie: plan (każdy mnożnik, zły mnożnik, brak egzemplarza, limit), sukces i porażka (także założonego)
-    for m in (2, 4, 8, 16, 3, "2", None):
-        dodaj("planUlepszenia", z1, e1["uid"], m)
-    dodaj("planUlepszenia", z1, "K999", 2)
-    _ok, pu = LK.plan_ulepszenia(D, z1, e1["uid"], 4)
-    dodaj("ulepsz", z1, pu, 0.1)
-    dodaj("ulepsz", z1, pu, 0.9)
-    u1, _s = LK.ulepsz(D, z1, pu, 0.0)
-    for m in (2, 16):
-        dodaj("planUlepszenia", u1, e1["uid"], m)
-    _ok, pu2 = LK.plan_ulepszenia(D, u1, e1["uid"], 16)
-    u2, _s = LK.ulepsz(D, u1, pu2, 0.0)
-    dodaj("planUlepszenia", u2, e1["uid"], 2)
-    dodaj("czyste", u2)
-    dodaj("czyste", dict(u2, egzemplarze=[dict(e, ulepszen=-1, mnoznik="x") for e in u2["egzemplarze"]]))
+    # oceny statystyk (D-245): wartość z oceny, ocena z losu, oceny egzemplarzy nowych i sprzed ocen
+    for i in range(16):
+        pid = pids[(i * 11) % len(pids)]
+        r = D["rzadkosci"]["kolejnosc"][i % 5]
+        for s in D["statystyki"]:
+            dodaj("wartoscOceny", pid, r, D["kolejnoscKrain"][i % 3], s, D["oceny"]["kolejnosc"][i % len(D["oceny"]["kolejnosc"])],
+                  i % 4 == 0 and s in D["dodatkowa"]["statystyki"])
+    for x in (0, 0.2, 0.3399, 0.34, 0.6, 0.78, 0.9, 0.95, 0.985, 0.9969, 0.997, 0.999999):
+        dodaj("ocenaZLosu", x)
+    for o in D["oceny"]["kolejnosc"] + ["E", "", None, 3]:
+        dodaj("indeksOceny", o)
+    for e in z1["egzemplarze"]:
+        dodaj("ocenyEgzemplarza", e)
+        stare = {k: v for k, v in e.items() if k not in ("oceny", "dod")}      # egzemplarz sprzed ocen
+        dodaj("ocenyEgzemplarza", stare)
+        dodaj("ocenyEgzemplarza", dict(stare, statystyki={s: v * 16 for s, v in e["statystyki"].items()}))
+    # ulepszanie na kole: plan (każda statystyka i cel, złe argumenty, brak egzemplarza), komplet trafień, pudło
+    # na pierwszej i na ostatniej rolce, egzemplarz założony i sprzed ocen, ocena najwyższa
+    s1 = sorted(e1["statystyki"])[0]
+    for s in list(D["statystyki"]) + ["Nic", None, 5]:
+        for cel in ("D", "A", "SSS"):
+            dodaj("planUlepszenia", z1, e1["uid"], s, cel)
+    for cel in D["oceny"]["kolejnosc"] + ["E", None, 7]:
+        dodaj("planUlepszenia", z1, e1["uid"], s1, cel)
+    dodaj("planUlepszenia", z1, "K999", s1, "A")
+    dodaj("planUlepszenia", z1, None, s1, "A")
+    ostatnia = D["oceny"]["kolejnosc"][-1]
+    _ok, pu = LK.plan_ulepszenia(D, z1, e1["uid"], s1, ostatnia)
+    if not _ok:
+        pu = None
+    else:
+        n = len(pu["kroki"])
+        dodaj("ulepsz", z1, pu, [0.0] * n)
+        dodaj("ulepsz", z1, pu, [0.999999] + [0.0] * (n - 1))
+        dodaj("ulepsz", z1, pu, [0.0] * (n - 1) + [0.999999])
+        dodaj("ulepsz", z1, pu, [0.5] * n)
+        u1, _s, _p = LK.ulepsz(D, z1, pu, [0.0] * n)
+        dodaj("planUlepszenia", u1, e1["uid"], s1, ostatnia)
+        dodaj("planUlepszenia", u1, e1["uid"], s1, "A")
+        dodaj("czyste", u1)
+        dodaj("mod", u1, kl, {}, False, 0.2828)
+    stary = dict(z1, egzemplarze=[{k: v for k, v in e.items() if k not in ("oceny", "dod")} for e in z1["egzemplarze"]])
+    for cel in ("D", "B", "S"):
+        okS, ps = LK.plan_ulepszenia(D, stary, e1["uid"], s1, cel)
+        dodaj("planUlepszenia", stary, e1["uid"], s1, cel)
+        if okS:
+            dodaj("ulepsz", stary, ps, [0.0] * len(ps["kroki"]))
+    dodaj("czyste", dict(z1, egzemplarze=[dict(e, oceny={"bron": "E", "Luck": 5, "nic": "A"}, dod="tarcza",
+                                              ulepszen=-1, mnoznik="x") for e in z1["egzemplarze"]]))
+    dodaj("czyste", dict(z1, egzemplarze=[dict(e, oceny="A", dod=7, ulepszen=3, mnoznik=4) for e in z1["egzemplarze"]]))
     # czyste: dobre, zepsute, nadmiar
     dodaj("czyste", zal)
     dodaj("czyste", None)

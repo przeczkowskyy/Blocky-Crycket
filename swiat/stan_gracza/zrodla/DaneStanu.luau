@@ -98,6 +98,8 @@ return {
 		tarcza_maks = 0.5,
 		pasywek_maks = 6,
 		blok_maks = 0.5,
+		mnoznik_broni_maks = 3,
+		rozrzut_broni_maks = 0.5,
 		zrodlo_pety = "pety",
 	},
 	pasywki_silnika = {
@@ -787,6 +789,7 @@ return {
 					pancerz = 0,
 					tarcza = 0,
 					pasywki = {},
+					mnoznik_broni = 1,
 				},
 			},
 			{
@@ -807,6 +810,7 @@ return {
 					pancerz = 0,
 					tarcza = 0,
 					pasywki = { "furia", "seria" },
+					mnoznik_broni = 1,
 				},
 			},
 			{
@@ -835,6 +839,7 @@ return {
 					pancerz = 6,
 					tarcza = 0.3,
 					pasywki = { "furia", "seria", "mur_tarczy", "kolos" },
+					mnoznik_broni = 1,
 				},
 			},
 			{
@@ -865,6 +870,7 @@ return {
 					tarcza = 0.7,
 					pasywki = { "seria", "mur_tarczy", "kolos", "furia" },
 					zaklecie = "trucizna",
+					mnoznik_broni = 1,
 				},
 			},
 			{
@@ -881,6 +887,7 @@ return {
 					tarcza = 0.4,
 					pasywki = {},
 					zaklecie = "podpalenie",
+					mnoznik_broni = 1,
 				},
 			},
 			{
@@ -897,6 +904,7 @@ return {
 					tarcza = 0.4,
 					pasywki = {},
 					zaklecie = "trucizna",
+					mnoznik_broni = 1,
 				},
 			},
 		},
@@ -920,6 +928,7 @@ return {
 					pancerz = 0,
 					tarcza = 0,
 					pasywki = {},
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Wojownik",
@@ -950,6 +959,7 @@ return {
 					pancerz = 0,
 					tarcza = 0,
 					pasywki = {},
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Zwiadowca",
@@ -979,6 +989,7 @@ return {
 					pancerz = 0,
 					tarcza = 0,
 					pasywki = {},
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Mag",
@@ -1009,6 +1020,7 @@ return {
 					pancerz = 0,
 					tarcza = 0,
 					pasywki = { "furia", "seria" },
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Wojownik",
@@ -1041,6 +1053,7 @@ return {
 					pancerz = 0,
 					tarcza = 0,
 					pasywki = { "furia", "seria" },
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Zwiadowca",
@@ -1072,6 +1085,7 @@ return {
 					pancerz = 0,
 					tarcza = 0,
 					pasywki = { "furia", "seria" },
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Mag",
@@ -1103,6 +1117,7 @@ return {
 					pancerz = 6,
 					tarcza = 0.3,
 					pasywki = { "furia", "seria", "mur_tarczy", "kolos" },
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Wojownik",
@@ -1135,6 +1150,7 @@ return {
 					pancerz = 6,
 					tarcza = 0.3,
 					pasywki = { "furia", "seria", "mur_tarczy", "kolos" },
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Zwiadowca",
@@ -1166,6 +1182,7 @@ return {
 					pancerz = 6,
 					tarcza = 0.3,
 					pasywki = { "furia", "seria", "mur_tarczy", "kolos" },
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Mag",
@@ -1198,6 +1215,7 @@ return {
 					tarcza = 0.7,
 					pasywki = { "seria", "mur_tarczy", "kolos", "furia" },
 					zaklecie = "trucizna",
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Wojownik",
@@ -1231,6 +1249,7 @@ return {
 					tarcza = 0.7,
 					pasywki = { "seria", "mur_tarczy", "kolos", "furia" },
 					zaklecie = "trucizna",
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Zwiadowca",
@@ -1263,6 +1282,7 @@ return {
 					tarcza = 0.7,
 					pasywki = { "seria", "mur_tarczy", "kolos", "furia" },
 					zaklecie = "trucizna",
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Mag",
@@ -1295,6 +1315,7 @@ return {
 					tarcza = 0.4,
 					pasywki = {},
 					zaklecie = "podpalenie",
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Wojownik",
@@ -1327,6 +1348,7 @@ return {
 					tarcza = 0.4,
 					pasywki = {},
 					zaklecie = "podpalenie",
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Zwiadowca",
@@ -1358,6 +1380,7 @@ return {
 					tarcza = 0.4,
 					pasywki = {},
 					zaklecie = "podpalenie",
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Mag",
@@ -1390,6 +1413,7 @@ return {
 					tarcza = 0.4,
 					pasywki = {},
 					zaklecie = "trucizna",
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Wojownik",
@@ -1422,6 +1446,7 @@ return {
 					tarcza = 0.4,
 					pasywki = {},
 					zaklecie = "trucizna",
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Zwiadowca",
@@ -1453,6 +1478,7 @@ return {
 					tarcza = 0.4,
 					pasywki = {},
 					zaklecie = "trucizna",
+					mnoznik_broni = 1,
 				},
 				wynik = {
 					nazwa = "Mag",
@@ -2564,5 +2590,5 @@ return {
 			{ znana = 9999, nowa = 10000, pula = 5, wynik = { 9999, 5, "ok" } },
 		},
 	},
-	skrot = "ca96acd6457d",
+	skrot = "5e53c418dc0d",
 }

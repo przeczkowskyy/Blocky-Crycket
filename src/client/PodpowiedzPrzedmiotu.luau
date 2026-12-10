@@ -58,9 +58,14 @@ local KOLOR_OCENY: { [string]: Color3 } = { F = Color3.fromRGB(150, 158, 172), D
 -- karta w pikselach projektu: szerokość 300, reszta z wymiarów obrazu ramy (Kit.Karta)
 local SZER = 300
 local F = SZER / K.Obraz[1]
-local GORA = K.SliceGora * F           -- rama, nagłówek i linia pod nim
-local DOL_RAMY = K.DolWnetrza * F      -- od końca białego wnętrza do dolnej krawędzi karty
-local MIN_WYS = (K.SliceGora + K.SliceDol) * F + 4
+-- Paweł 10.12.2026: „u dołu strasznie te karty się takie masywne” — niebieska rama ma własną, mniejszą skalę (FR),
+-- a nagłówek i treść zostają w skali karty (F); kreska pod nagłówkiem jest osobna, bo nagłówek zakrywa kreskę z obrazu
+local FR = F * 0.58
+local NAGL_X0, NAGL_Y0 = K.NaglowekRect[1] * FR, K.NaglowekRect[2] * FR
+local NAGL_DOL = NAGL_Y0 + K.NaglowekRect[4] * F  -- dolna krawędź nagłówka = środek kreski pod nim
+local GORA = NAGL_DOL + (K.SliceGora - K.NaglowekRect[2] - K.NaglowekRect[4]) * F -- rama, nagłówek i linia pod nim
+local DOL_RAMY = K.DolWnetrza * FR     -- od końca białego wnętrza do dolnej krawędzi karty
+local MIN_WYS = GORA + K.SliceDol * FR + 4
 local X0, X1 = 40, SZER - 36           -- lewa krawędź treści i prawa krawędź kolumny ikon
 local X_LICZBY = X1 - 28               -- do tego miejsca dosunięta jest liczba
 
@@ -94,7 +99,7 @@ ramka.Image = K.Rama
 ramka.ScaleType = Enum.ScaleType.Slice
 -- boczne pasy 64 px (rama z rogami wnętrza): przy bardzo wąskich pasach Roblox rysował środek za szeroko
 ramka.SliceCenter = Rect.new(64, K.SliceGora, K.Obraz[1] - 64, K.Obraz[2] - K.SliceDol)
-ramka.SliceScale = F
+ramka.SliceScale = FR
 ramka.Visible = false
 ramka.Parent = gui
 local skala = Instance.new("UIScale")
@@ -105,11 +110,23 @@ local naglowek = Instance.new("ImageLabel")
 naglowek.Name = "Header"
 naglowek.BackgroundTransparency = 1
 naglowek.Image = K.Naglowek
-naglowek.Position = UDim2.fromOffset(K.NaglowekRect[1] * F, K.NaglowekRect[2] * F)
-naglowek.Size = UDim2.fromOffset(K.NaglowekRect[3] * F, K.NaglowekRect[4] * F)
+naglowek.Position = UDim2.fromOffset(NAGL_X0, NAGL_Y0)
+naglowek.Size = UDim2.fromOffset(SZER - 2 * NAGL_X0, K.NaglowekRect[4] * F)
+-- nagłówek w 9-slice: wysokość w skali karty, szerszy o pocienioną ramę, rogi jak rogi wnętrza ramy
+naglowek.ScaleType = Enum.ScaleType.Slice
+naglowek.SliceCenter = Rect.new(28, 28, K.NaglowekRect[3] - 28, K.NaglowekRect[4] - 12)
+naglowek.SliceScale = FR -- promień rogów jak w cieńszej ramie
 naglowek.ZIndex = 2
 naglowek.Parent = ramka
-local NAGL_Y, NAGL_H = K.Fiolet[1] * F, (K.Fiolet[2] - K.Fiolet[1]) * F
+local kreskaNaglowka = Instance.new("Frame")
+kreskaNaglowka.Name = "HeaderLine"
+kreskaNaglowka.BorderSizePixel = 0
+kreskaNaglowka.BackgroundColor3 = Color3.fromRGB(84, 136, 156)
+kreskaNaglowka.Position = UDim2.fromOffset(NAGL_X0 + 3 * FR, NAGL_DOL - 3 * F)
+kreskaNaglowka.Size = UDim2.new(1, -2 * (NAGL_X0 + 3 * FR), 0, math.max(2, 6 * F))
+kreskaNaglowka.ZIndex = 1
+kreskaNaglowka.Parent = ramka
+local NAGL_Y, NAGL_H = NAGL_Y0 + (K.Fiolet[1] - K.NaglowekRect[2]) * F, (K.Fiolet[2] - K.Fiolet[1]) * F
 
 local function etykieta(nazwa: string, font: Font, rozmiar: number, kolor: Color3, obrys: number?, rodzic: Instance?): TextLabel
 	local t = Instance.new("TextLabel")
@@ -183,6 +200,10 @@ tZestaw.TextYAlignment = Enum.TextYAlignment.Top
 tZestaw.Visible = false
 local tWymog = etykieta("Req", FONT_MALY, 12, SZARY)
 tWymog.TextWrapped = true
+-- D-269 (Paweł 10.12.2026): przedmiot z kuźni — statystyki i oceny losują się przy każdym wykuciu
+local tLosowe = etykieta("Rolled", FONT_MALY, 12, SZARY)
+tLosowe.Text = "Stats roll on every forge"
+tLosowe.Visible = false
 local PremieSetow: any = nil
 pcall(function()
 	PremieSetow = require(RS:WaitForChild("Shared"):WaitForChild("PremieSetow", 10))
@@ -514,11 +535,30 @@ local function wzorBroni()
 	return WZOR_BRONI
 end
 
-function P.obrazeniaBroni(premia: number?): (number, number)
+-- D-269: broń z kuźni — ocena obrażeń mnoży cały cios (mnoznik), a rozrzut broni zastępuje stały 0,9–1,1
+-- (te same wzory co stan gracza i silnik walki: obrażenia × mnożnik, cios × (1 − rozrzut … 1 + rozrzut))
+function P.obrazeniaBroni(premia: number?, mnoznik: number?, rozrzut: number?): (number, number)
 	local W = wzorBroni()
 	local poziom = tonumber(Players.LocalPlayer:GetAttribute("Level")) or 1
 	local srodek = math.max(1, W.baza + W.na_poziom * poziom + (premia or 0))
-	return math.floor(srodek * W.rozrzut_min + 0.5), math.floor(srodek * W.rozrzut_maks + 0.5)
+	if mnoznik and mnoznik ~= 1 then
+		srodek = math.max(1, srodek * mnoznik)
+	end
+	local lo, hi = W.rozrzut_min, W.rozrzut_maks
+	if rozrzut then
+		lo, hi = 1 - rozrzut, 1 + rozrzut
+	end
+	return math.floor(srodek * lo + 0.5), math.floor(srodek * hi + 0.5)
+end
+
+-- mnożnik ciosu i rozrzut broni egzemplarza z kuźni (nil = zwykła broń)
+local function parametryBroni(id: string?): (number?, number?)
+	local d: any = id and Stan.definicja(id)
+	local e = d and d.egz
+	if type(e) ~= "table" then
+		return nil, nil
+	end
+	return tonumber(e.mnoznikCiosu), tonumber(e.rozrzut)
 end
 
 -- obrażenia przedmiotu dla karty wyniku kuźni (Paweł 1.12: „jeśli wypada broń, pokazywać też jej obrażenia przed
@@ -529,7 +569,8 @@ function P.obrazeniaPrzedmiotu(id: string?): (number?, number?)
 	if ((p and p.slot) or (d and d.slot)) ~= "Weapon" then
 		return nil, nil
 	end
-	return P.obrazeniaBroni(P.staty(id).bron)
+	local m, r = parametryBroni(id)
+	return P.obrazeniaBroni(P.staty(id).bron, m, r)
 end
 
 ------------------------------------------------------------------ pokazywanie
@@ -597,16 +638,20 @@ function P.pokaz(id: string?, opcje: any?)
 	end
 	local moje = P.staty(id, ulep)
 	-- oceny statystyk egzemplarza (D-247: F…SSS) — plakietka stoi tylko przy statystyce, która ma ocenę
-	local oceny: { [string]: string } = if d and type((d :: any).oceny) == "table" then (d :: any).oceny else {}
+	-- egzemplarz z kuźni ma oceny w d.egz.oceny (KuzniaSerwer → Stan.zKuzni), inne źródła mogą je dać wprost w d.oceny
+	local dd: any = d
+	local oceny: { [string]: string } = if dd and type(dd.oceny) == "table" then dd.oceny
+		elseif dd and type(dd.egz) == "table" and type(dd.egz.oceny) == "table" then dd.egz.oceny
+		else {}
 	local n = 0
 	if ((p and p.slot) or (d and d.slot)) == "Weapon" then
 		n = 1
-		local od, do_ = P.obrazeniaBroni(moje.bron)
+		local od, do_ = P.obrazeniaBroni(moje.bron, parametryBroni(id))
 		local sb = statWiersza("bron")
 		-- Paweł 30.11: przy broni JEDEN wiersz obrażeń z przedziałem i mieczykiem; osobnego „Damage +N” nie ma
 		local rt: string?, rk: Color3? = nil, nil
 		if porownaj then
-			local od2, do2 = P.obrazeniaBroni(porownaj.bron)
+			local od2, do2 = P.obrazeniaBroni(porownaj.bron, parametryBroni(zalozonyId))
 			rt, rk = tekstRoznicy(math.floor(((od + do_) - (od2 + do2)) / 2 + 0.5), "bron")
 		end
 		ustawWiersz(1, SKROTY.bron, przedzial(od, do_), sb and sb.wycinek, oceny.bron or oceny.Damage, rt, rk)
@@ -690,6 +735,15 @@ function P.pokaz(id: string?, opcje: any?)
 	else
 		tZestaw.Visible = false
 	end
+	-- D-269: przedmiot z kuźni — podpis, że statystyki losują się przy każdym wykuciu
+	if d and type((d :: any).egz) == "table" then
+		tLosowe.Position = UDim2.fromOffset(32, y + 2)
+		tLosowe.Size = UDim2.fromOffset(SZER - 64, 16)
+		tLosowe.Visible = true
+		y += 20
+	else
+		tLosowe.Visible = false
+	end
 	-- wymaganego poziomu na karcie nie ma (D-255); zostaje tylko podpis porównania
 	if porownaj and zalozonyId then
 		local zd = wgId[zalozonyId]
@@ -726,6 +780,7 @@ function P.pokazUmiejetnosc(info: any)
 		return
 	end
 	tNazwa.Text = info.nazwa or "?"
+	tLosowe.Visible = false
 	kreska.Visible = false
 	tZaklecie.Visible = false
 	tOpisZaklecia.Visible = false

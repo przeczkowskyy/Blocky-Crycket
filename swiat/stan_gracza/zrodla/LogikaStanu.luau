@@ -503,7 +503,7 @@ end
 
 ------------------------------------------------------------------ modyfikatory bohatera (18.11.2026, pety D-101, Kowal D-102)
 local POLA_MODU = { statystyki = true, procent = true, lup = true, bron = true, pancerz = true, tarcza = true, pasywki = true,
-	zaklecie = true }
+	zaklecie = true, mnoznik_broni = true, rozrzut_broni = true }
 
 local function jestAtrybutem(D, a): boolean
 	for _, n in D.atrybuty_statystyk do
@@ -623,13 +623,28 @@ function L.czystyModyfikator(D, mod)
 		end
 		w.zaklecie = z
 	end
+	-- D-269 (kuźnia, Paweł 10.12.2026): mnożnik całego ciosu broni z oceny obrażeń i własny rozrzut ciosu broni
+	local mb = mod.mnoznik_broni
+	if mb ~= nil then
+		if not liczba(mb) or mb <= 0 or mb > G.mnoznik_broni_maks then
+			return nil, "zle_mnoznik_broni"
+		end
+		w.mnoznik_broni = mb
+	end
+	local rb = mod.rozrzut_broni
+	if rb ~= nil then
+		if not liczba(rb) or rb < 0 or rb > G.rozrzut_broni_maks then
+			return nil, "zle_rozrzut_broni"
+		end
+		w.rozrzut_broni = rb
+	end
 	return w, "ok"
 end
 
 function L.zlozModyfikatory(D, mody)
 	local G = D.modyfikatory
 	local w = { statystyki = {}, procent = {}, lup = { zloto = 0, doswiadczenie = 0 }, bron = 0, pancerz = 0, tarcza = 0,
-		pasywki = {} }
+		pasywki = {}, mnoznik_broni = 1 }
 	for _, m in mody do
 		for _, pole in { "statystyki", "procent" } do
 			for a, v in m[pole] or {} do
@@ -651,7 +666,13 @@ function L.zlozModyfikatory(D, mody)
 		if w.zaklecie == nil and m.zaklecie ~= nil then
 			w.zaklecie = m.zaklecie
 		end
+		-- D-269: mnożniki ciosu się mnożą, rozrzut broni — pierwszy z listy (jak zaklęcie)
+		w.mnoznik_broni *= m.mnoznik_broni or 1
+		if w.rozrzut_broni == nil and m.rozrzut_broni ~= nil then
+			w.rozrzut_broni = m.rozrzut_broni
+		end
 	end
+	w.mnoznik_broni = math.min(w.mnoznik_broni, G.mnoznik_broni_maks)
 	for a, v in w.procent do
 		w.procent[a] = math.min(v, G.procent_suma_maks)
 	end
@@ -697,6 +718,14 @@ function L.opisZModyfikatorami(D, opis, z)
 	end
 	if z.bron ~= 0 then
 		w.bron.obrazenia = math.max(1, w.bron.obrazenia + z.bron)
+	end
+	-- D-269: ocena obrażeń wykutej broni mnoży cały cios broni; rozrzut broni zastępuje stały rozrzut silnika
+	local mb = z.mnoznik_broni or 1
+	if mb ~= 1 then
+		w.bron.obrazenia = math.max(1, math.floor(w.bron.obrazenia * mb * 100 + 0.5) / 100)
+	end
+	if z.rozrzut_broni ~= nil then
+		w.bron.rozrzut = z.rozrzut_broni
 	end
 	if z.pancerz ~= 0 then
 		w.pancerz_przedmiotow = math.max(0, w.pancerz_przedmiotow + z.pancerz)

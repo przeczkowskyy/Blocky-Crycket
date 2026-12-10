@@ -48,7 +48,7 @@ NIESKONCZONOSC = float("inf")
 # zamkniete listy pol wejscia (te same w Statystyki.luau i Przeciwnicy.luau)
 POLA_POSTACI = ["nazwa", "klasa", "poziom", "statystyki", "bron", "pancerz_przedmiotow", "tarcza", "umiejetnosci",
                 "pasywki", "pet", "premie"]
-POLA_BRONI = ["obrazenia", "zaklecie", "pasywka"]
+POLA_BRONI = ["obrazenia", "zaklecie", "pasywka", "rozrzut"]  # rozrzut: D-269, wlasny rozrzut wykutej broni
 POLA_TARCZY = ["blok"]
 POLA_PRZECIWNIKA = ["potwor", "poziom", "postac"]
 
@@ -162,6 +162,9 @@ def sprawdz_postac(p, strona):
     zaklecie = bron.get("zaklecie")
     if zaklecie is not None and (not isinstance(zaklecie, str) or zaklecie not in ZAKLECIA):
         blad("nieznane zaklecie broni strony %s" % strona)
+    rb = bron.get("rozrzut")
+    if rb is not None and (not liczba(rb) or rb < 0 or rb > 0.5):
+        blad("zly rozrzut broni strony %s" % strona)
     pb = bron.get("pasywka")
     if pb is not None:
         d = PASYWKI_BRONI.get(pb) if isinstance(pb, str) else None
@@ -309,6 +312,9 @@ def wartosci_postaci(p):
     w["id"] = p["klasa"]
     w["ranga"] = "gracz"
     w["poziom"] = poziom
+    if bron.get("rozrzut") is not None:  # D-269: cios broni x (1 - rozrzut ... 1 + rozrzut)
+        w["rozrzut_min"] = 1 - bron["rozrzut"]
+        w["rozrzut_zakres"] = 2 * bron["rozrzut"]
     return w
 
 
@@ -557,7 +563,7 @@ def zwykly_cios(w, kto, cel):
     D = w["strony"][cel]
     # zawsze piec rzutow w tej samej kolejnosci
     r_rozrzut, r_unik, r_blok, r_kryt, r_zakl = w["los"](), w["los"](), w["los"](), w["los"](), w["los"]()
-    rozrzut = STALE["rozrzut_min"] + STALE["rozrzut_zakres"] * r_rozrzut
+    rozrzut = A.get("rozrzut_min", STALE["rozrzut_min"]) + A.get("rozrzut_zakres", STALE["rozrzut_zakres"]) * r_rozrzut
     if r_unik < unik_efektywny(D, w["stan"][cel]):
         typ = "unik"
     elif r_blok < D["blok"]:
@@ -609,7 +615,7 @@ def uzyj_umiejetnosci(w, kto, cel, id_um, koszt):
     zablokowana = r_blok < D["blok"]
     obrazenia, pochloniete, krytyk = 0, 0, False
     if U["mnoznik"] > 0:
-        rozrzut = STALE["rozrzut_min"] + STALE["rozrzut_zakres"] * r_rozrzut
+        rozrzut = A.get("rozrzut_min", STALE["rozrzut_min"]) + A.get("rozrzut_zakres", STALE["rozrzut_zakres"]) * r_rozrzut
         surowe = A["cios"] * U["mnoznik"] * A["moc"] * rozrzut * wzmocnienie(w["stan"][kto])
         krytyk = not zablokowana and r_kryt < A["krytyk"] + U["premia_krytyka"]
         if krytyk:

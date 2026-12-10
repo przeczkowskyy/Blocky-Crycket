@@ -65,7 +65,27 @@ def _czysty_egzemplarz(D, e):
     z = e.get("zaklecie")
     if isinstance(z, dict) and isinstance(z.get("id"), str) and isinstance(z.get("rzadkosc"), str):
         w["zaklecie"] = {"id": z["id"], "rzadkosc": z["rzadkosc"]}
-    # ulepszanie (3.12.2026): liczba udanych ulepszeń i łączny mnożnik — tylko poprawne wartości przechodzą
+    # oceny statystyk (D-245, 7.12.2026): tylko znane oceny statystyk, które egzemplarz ma; dod = statystyka dodatkowa
+    o0 = e.get("oceny")
+    if isinstance(o0, dict):
+        oc = {s: o0[s] for s in D["statystyki"]
+              if s in st and isinstance(o0.get(s), str) and indeks_oceny(D, o0[s]) is not None}
+        if oc:
+            w["oceny"] = oc
+    d0 = e.get("dod")
+    if isinstance(d0, str) and d0 in st and d0 in D["dodatkowa"]["statystyki"]:
+        w["dod"] = d0
+    # bazy statystyk egzemplarza (Paweł 10.12.2026: statystyki dodatkowe losowane przy wykuciu)
+    b0 = e.get("bazy")
+    if isinstance(b0, dict):
+        bz = {s: b0[s] for s in D["statystyki"]
+              if s in st and _liczba(b0.get(s)) and b0[s] != 0 and abs(b0[s]) <= 100000}
+        if bz:
+            w["bazy"] = bz
+    rr = e.get("rozrzut")  # rozrzut ciosu wykutej broni (D-269)
+    if _liczba(rr) and 0 <= rr <= 0.5:
+        w["rozrzut"] = rr
+    # dawne ulepszanie mnożnikami (3.12.2026): liczba udanych ulepszeń i łączny mnożnik — tylko poprawne wartości
     u, m = e.get("ulepszen"), e.get("mnoznik")
     if _liczba(u) and u == math.floor(u) and 0 < u <= 1000:
         w["ulepszen"] = u
@@ -291,28 +311,135 @@ def pula_rzadkosci(D, p, r):
     return list(p)
 
 
+# ------------------------------------------------------------------------------------------------ oceny statystyk
+# D-245 (Paweł 7.12.2026): każda statystyka egzemplarza ma ocenę z D["oceny"]["kolejnosc"] (F … SSS); wartość
+# = baza przedmiotu × mnożnik rzadkości × mnożnik oceny. Lustro LogikaKuzni.luau — ta sama kolejność działań.
+def indeks_oceny(D, o):
+    K = D["oceny"]["kolejnosc"]
+    for i in range(len(K)):
+        if K[i] == o:
+            return i + 1
+    return None
+
+
+def baza_stat(D, pid, s, bazy=None):
+    if bazy is not None:
+        return bazy.get(s)
+    return D["przedmioty"][pid]["baza"].get(s)
+
+
+def wartosc_oceny(D, pid, r, kraina, s, o, dod, bazy=None):
+    R = D["rzadkosci"][r]
+    G = D["oceny"]["mnoznik"][o]
+    naj = D["rzut"]["najmniej"]
+    v = 0
+    b = baza_stat(D, pid, s, bazy)
+    if b is not None and b != 0:
+        if s == "tarcza":
+            pp = b * 100
+            v = max(naj, math.floor(pp * R["mnoznik"] * G + 0.5)) / 100
+        else:
+            v = max(naj, math.floor(b * R["mnoznik"] * G + 0.5))
+    if dod:
+        v = v + max(naj, math.floor(D["dodatkowa"]["wartosc"][kraina] * R["mnoznikDodatkowej"] * G + 0.5))
+    return v
+
+
+def ocena_z_losu(D, los):
+    K = D["oceny"]["kolejnosc"]
+    W = D["oceny"]["wagiWykucia"]
+    suma = 0
+    for o in K:
+        suma = suma + W[o]
+    x = los * suma
+    dotad = 0
+    for o in K:
+        dotad = dotad + W[o]
+        if x < dotad:
+            return o
+    return K[-1]
+
+
+def _jest_dodatkowa(D, e, s):
+    if e.get("dod") is not None:
+        return e["dod"] == s
+    b = baza_stat(D, e["id"], s, e.get("bazy"))
+    return b is None or b == 0
+
+
+def ocena_statystyki(D, e, s):
+    """Ocena zapisana albo — u egzemplarzy sprzed ocen — najwyższa, której wartość nie przekracza wartości egzemplarza."""
+    o = (e.get("oceny") or {}).get(s)
+    if o is not None:
+        return o
+    K = D["oceny"]["kolejnosc"]
+    v = e["statystyki"][s]
+    dod = _jest_dodatkowa(D, e, s)
+    w = K[0]
+    for o in K[1:]:
+        if wartosc_oceny(D, e["id"], e["rzadkosc"], e["kraina"], s, o, dod, e.get("bazy")) <= v:
+            w = o
+    return w
+
+
+def oceny_egzemplarza(D, e):
+    return {s: ocena_statystyki(D, e, s) for s in D["statystyki"] if e["statystyki"].get(s) is not None}
+
+
 def rzut_statystyk(D, pid, r, kraina, losy):
+    """Statystyki nowego egzemplarza → {statystyki, oceny, dod?}: ocena każdej statystyki z losu, wartość z oceny."""
     P = D["przedmioty"][pid]
     R = D["rzadkosci"][r]
-    Z = D["rzut"]
-    w = {}
+    w, oc = {}, {}
     n = len(D["statystyki"])
+    lista = D["dodatkowa"]["statystyki"]
+    dod = None
+    if R["dodatkowe"] > 0:
+        dod = lista[min(len(lista), math.floor(losy[3 + n - 1] * len(lista)) + 1) - 1]
+    # Paweł 10.12.2026: KTÓRE statystyki dodatkowe da przedmiot, losuje się przy wykuciu (bazy ze wzoru, bez powtórzeń)
+    bazy = None
+    if D["oceny"].get("losoweStatystyki"):
+        bazy, wartosci = {}, []
+        for s in D["statystyki"]:
+            b = P["baza"].get(s)
+            if b is not None and b != 0:
+                if s in lista:
+                    wartosci.append(b)
+                else:
+                    bazy[s] = b
+        wolne = [s for s in lista if s != dod]  # bez powtórzeń, także ze statystyką dodatkową (Paweł 10.12.2026)
+        for j in range(1, len(wartosci) + 1):
+            if not wolne:
+                bazy[dod] = bazy.get(dod, 0) + wartosci[j - 1]  # wzór z kompletem statystyk: nadmiar do dodatkowej
+                continue
+            x = losy[4 + n + j - 1] if 4 + n + j - 1 < len(losy) else 0  # brak losu = 0 (jak w Luau)
+            k = min(len(wolne), math.floor(x * len(wolne)) + 1)
+            bazy[wolne[k - 1]] = wartosci[j - 1]
+            del wolne[k - 1]
+    # D-269: własny rozrzut ciosu wykutej broni (losy[5 + 2n])
+    rozrzut = None
+    RB = D["oceny"].get("rozrzutBroni")
+    if RB is not None and P["slot"] == "Weapon":
+        ix = 5 + 2 * n - 1
+        x = losy[ix] if ix < len(losy) else 0
+        rozrzut = math.floor((RB["min"] + (RB["max"] - RB["min"]) * x) * 100 + 0.5) / 100
     for i in range(1, n + 1):
         s = D["statystyki"][i - 1]
-        b = P["baza"].get(s)
-        if b is not None and b != 0:
-            rz = Z["min"] + losy[2 + i - 1] * (Z["max"] - Z["min"])
-            if s == "tarcza":
-                pp = b * 100
-                w[s] = max(Z["najmniej"], math.floor(pp * R["mnoznik"] * rz + 0.5)) / 100
-            else:
-                w[s] = max(Z["najmniej"], math.floor(b * R["mnoznik"] * rz + 0.5))
-    if R["dodatkowe"] > 0:
-        lista = D["dodatkowa"]["statystyki"]
-        j = min(len(lista), math.floor(losy[3 + n - 1] * len(lista)) + 1)
-        s = lista[j - 1]
-        w[s] = w.get(s, 0) + D["dodatkowa"]["wartosc"][kraina] * R["mnoznikDodatkowej"]
-    return w
+        b = baza_stat(D, pid, s, bazy)
+        ma = b is not None and b != 0
+        if ma or s == dod:
+            ix = 2 + i - 1 if ma else 4 + n - 1
+            o = ocena_z_losu(D, losy[ix] if ix < len(losy) else 0)
+            oc[s] = o
+            w[s] = wartosc_oceny(D, pid, r, kraina, s, o, s == dod, bazy)
+    wynik = {"statystyki": w, "oceny": oc}
+    if dod is not None:
+        wynik["dod"] = dod
+    if bazy is not None:
+        wynik["bazy"] = bazy
+    if rozrzut is not None:
+        wynik["rozrzut"] = rozrzut
+    return wynik
 
 
 # ------------------------------------------------------------------------------------------------ wykucie
@@ -376,8 +503,15 @@ def wykonaj(D, dane, pl, wsad, losy, kiedy):
     r = losuj_rzadkosc(D, pl["szanse"], losy[0])
     p = pula_rzadkosci(D, pl["pula"], r)
     pid = p[min(len(p), math.floor(losy[1] * len(p)) + 1) - 1]
-    e = {"uid": "K%d" % w["nastepny"], "id": pid, "rzadkosc": r, "statystyki": rzut_statystyk(D, pid, r, k, losy),
-         "kraina": k, "kiedy": kiedy}
+    rz = rzut_statystyk(D, pid, r, k, losy)
+    e = {"uid": "K%d" % w["nastepny"], "id": pid, "rzadkosc": r, "statystyki": rz["statystyki"],
+         "oceny": rz["oceny"], "kraina": k, "kiedy": kiedy}
+    if rz.get("dod") is not None:
+        e["dod"] = rz["dod"]
+    if rz.get("bazy") is not None:
+        e["bazy"] = rz["bazy"]
+    if rz.get("rozrzut") is not None:
+        e["rozrzut"] = rz["rozrzut"]
     w["nastepny"] += 1
     w["egzemplarze"].append(e)
     nowy = not w["odkryte"].get(pid, False)
@@ -407,8 +541,7 @@ def zaloz(D, dane, klasa, poziom, uid):
     P = D["przedmioty"][e["id"]]
     if P["klasa"] != klasa:
         return False, "zla_klasa"
-    if poziom < P["poziom"]:
-        return False, "za_niski_poziom"
+    # Paweł 8.12 (pytanie 189, pkt 8; D-255): bez wymogu poziomu — każdy przedmiot swojej klasy da się założyć
     w = kopia(dane)
     w["zalozone"][P["slot"]] = uid
     return True, w
@@ -472,6 +605,18 @@ def mod(D, dane, klasa, kowal_sloty, kowal_bez_tarczy, blok):
         if "zaklecie" not in w and P is not None and P["klasa"] == klasa and P["slot"] == slot and z is not None \
                 and z["id"] in E["pula"]:
             w["zaklecie"] = z["id"]
+    # D-269: ocena obrażeń założonej broni mnoży cały cios, broń ma własny rozrzut (lustro LogikaKuzni.luau)
+    uid = dane["zalozone"].get("Weapon")
+    e = egzemplarz(dane, uid) if uid is not None else None
+    P = D["przedmioty"].get(e["id"]) if e is not None else None
+    if P is not None and P["klasa"] == klasa and P["slot"] == "Weapon":
+        MC = D["oceny"].get("mnoznikCiosu")
+        if MC is not None and e["statystyki"].get("bron") is not None:
+            m = MC.get(ocena_statystyki(D, e, "bron"))
+            if m is not None and m != 1:
+                w["mnoznik_broni"] = m
+        if e.get("rozrzut") is not None:
+            w["rozrzut_broni"] = e["rozrzut"]
     return w
 
 
@@ -518,43 +663,70 @@ def szansa_zaklecia(D, r):
     return D["enchanter"]["szansaZadzialania"].get(r, 0) if isinstance(r, str) else 0
 
 
-def plan_ulepszenia(D, dane, uid, mnoznik):
-    """Czy egzemplarz `uid` można ulepszyć mnożnikiem z D.ulepszanie.mnozniki → (True, plan) | (False, powód).
-    plan = {uid, mnoznik, szansa, koszt, ulepszen, laczny}: szansa = szanse[m] × spadekNaPoziom^ulepszeń,
-    koszt = koszt[kraina] × kosztMnoznika[m] × (1 + kosztNaPoziom × ulepszeń), zaokrąglony."""
-    G = D["ulepszanie"]
+def plan_ulepszenia(D, dane, uid, stat, cel):
+    """Czy statystykę `stat` egzemplarza `uid` można podnieść do oceny `cel` → (True, plan) | (False, powód).
+    Losowanie idzie od oceny startowej (D.oceny.start: „F” albo „obecna”) po jednym stopniu; każda rolka kosztuje
+    kosztRolki[kraina] Rybek, pierwsze pudło kończy próbę bez zmian. plan = {uid, stat, cel, obecna, kroki, szanse,
+    szansa (łączna), kosztRolki, kosztMaks, teraz, potem}."""
+    G = D["oceny"]
     if not isinstance(uid, str):
         return False, "nie_masz"
     e = egzemplarz(dane, uid)
     if e is None:
         return False, "nie_masz"
-    if isinstance(mnoznik, bool) or not isinstance(mnoznik, int) or mnoznik not in G["mnozniki"]:
-        return False, "zly_mnoznik"
-    poziom = e.get("ulepszen", 0)
-    laczny = e.get("mnoznik", 1)
-    if laczny * mnoznik > G["limitLaczny"]:
-        return False, "limit_ulepszen"
-    k = str(mnoznik)
-    szansa = zaokr4(G["szanse"][k] * G["spadekNaPoziom"] ** poziom)
-    koszt = math.floor(G["koszt"][e["kraina"]] * G["kosztMnoznika"][k] * (1 + G["kosztNaPoziom"] * poziom) + 0.5)
-    return True, {"uid": uid, "mnoznik": mnoznik, "szansa": szansa, "koszt": koszt, "ulepszen": poziom, "laczny": laczny}
+    if not isinstance(stat, str) or e["statystyki"].get(stat) is None:
+        return False, "zla_statystyka"
+    ic = indeks_oceny(D, cel) if isinstance(cel, str) else None
+    if ic is None:
+        return False, "zla_ocena"
+    obecna = ocena_statystyki(D, e, stat)
+    io = indeks_oceny(D, obecna)
+    if io >= len(G["kolejnosc"]):
+        return False, "ocena_maks"
+    if ic <= io:
+        return False, "ocena_nie_wyzsza"
+    i0 = io if G["start"] == "obecna" else indeks_oceny(D, G["start"])
+    kroki, szanse = [], []
+    laczna = 1
+    for i in range(i0, ic):
+        o = G["kolejnosc"][i - 1]
+        kroki.append(o)
+        szanse.append(G["szansaAwansu"][o])
+        laczna = laczna * G["szansaAwansu"][o]
+    rolka = G["kosztRolki"][e["kraina"]]
+    teraz = e["statystyki"][stat]
+    potem = wartosc_oceny(D, e["id"], e["rzadkosc"], e["kraina"], stat, cel, _jest_dodatkowa(D, e, stat), e.get("bazy"))
+    if potem < teraz:
+        potem = teraz
+    return True, {"uid": uid, "stat": stat, "cel": cel, "obecna": obecna, "kroki": kroki, "szanse": szanse,
+                  "szansa": zaokr4(laczna), "kosztRolki": rolka, "kosztMaks": rolka * len(kroki), "teraz": teraz,
+                  "potem": potem}
 
 
-def ulepsz(D, dane, pl, los):
-    """Wynik ulepszenia według planu: los < szansa → sukces (statystyki × mnożnik, ulepszeń + 1, łączny × mnożnik),
-    inaczej egzemplarz znika (także ze slotu założonych). → nowe dane, sukces."""
+def ulepsz(D, dane, pl, losy):
+    """Rolka i trafiona, gdy losy[i] < szanse[i]; pierwsze pudło kończy próbę bez zmian w egzemplarzu. Komplet
+    trafień: ocena = cel, wartość z oceny (nigdy niższa niż dotąd), ulepszeń + 1. → nowe dane, sukces, przebieg."""
     w = kopia(dane)
-    sukces = los < pl["szansa"]
-    for i, e in enumerate(w["egzemplarze"]):
+    K = D["oceny"]["kolejnosc"]
+    przebieg = []
+    sukces = True
+    i = 0
+    while sukces and i < len(pl["kroki"]):
+        traf = losy[i] < pl["szanse"][i]
+        przebieg.append({"z": pl["kroki"][i], "na": K[indeks_oceny(D, pl["kroki"][i])], "szansa": pl["szanse"][i],
+                         "los": losy[i], "trafiona": traf})
+        if not traf:
+            sukces = False
+        i += 1
+    if not sukces:
+        return w, False, przebieg
+    for e in w["egzemplarze"]:
         if e["uid"] == pl["uid"]:
-            if sukces:
-                e["statystyki"] = {s: v * pl["mnoznik"] for s, v in e["statystyki"].items()}
-                e["ulepszen"] = pl["ulepszen"] + 1
-                e["mnoznik"] = pl["laczny"] * pl["mnoznik"]
-            else:
-                del w["egzemplarze"][i]
-                for slot in list(w["zalozone"].keys()):
-                    if w["zalozone"][slot] == pl["uid"]:
-                        del w["zalozone"][slot]
-            return w, sukces
-    return w, False
+            oc = oceny_egzemplarza(D, e)
+            oc[pl["stat"]] = pl["cel"]
+            e["oceny"] = oc
+            e["statystyki"] = dict(e["statystyki"])
+            e["statystyki"][pl["stat"]] = pl["potem"]
+            e["ulepszen"] = e.get("ulepszen", 0) + 1
+            return w, True, przebieg
+    return w, False, przebieg

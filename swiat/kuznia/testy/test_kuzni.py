@@ -153,6 +153,14 @@ class TestLuau(unittest.TestCase):
         self.assertLess(p.index('odmowa("zle_argumenty")'), p.index("pcall(zaklnij"))
         self.assertLess(p.index("punktMaga()"), p.index("pcall(zaklnij"))
         self.assertIn("scenkaEv:FireClient(", s)
+        # ulepszanie ocen (D-245): przebieg losuje serwer, Rybki pobrane przed zapisem, klient podaje tylko uid,
+        # statystykę i ocenę docelową; pudło niczego nie zapisuje
+        f = s[s.index("local function ulepsz("):s.index("local function przyKowalu(")]
+        self.assertLess(f.index("pl.kosztMaks"), f.index("L.ulepsz("))
+        self.assertLess(f.index("L.ulepsz("), f.index("wydaj"))
+        self.assertLess(f.index("wydaj"), f.index("zapisz("))
+        self.assertIn("if sukces and not zapisz(", f)
+        self.assertNotIn("przebieg", f[f.index("wydaj"):f.index("zapisz(")].replace("#przebieg", ""))
         self.assertIn("KlientScenekKuzni.client.luau", PLIKI)
 
 
@@ -334,15 +342,162 @@ class TestRegul(unittest.TestCase):
         self.assertNotIn("Strength", D["przedmioty"][pid]["baza"])
         sr = {}
         for r in ("common", "legendary"):
-            v = [LK.rzut_statystyk(D, pid, r, "dzungla", [0, 0] + [x / 100.0] * 10)["bron"] for x in range(100)]
+            v = [LK.rzut_statystyk(D, pid, r, "dzungla", [0, 0] + [x / 100.0] * 10)["statystyki"]["bron"] for x in range(100)]
             sr[r] = sum(v) / len(v)
         self.assertGreaterEqual(sr["legendary"], 1.5 * sr["common"])
-        e = LK.rzut_statystyk(D, pid, "epic", "dzungla", [0, 0] + [0.5] * 8 + [0.0])  # dodatkowa: pierwsza z listy
-        self.assertEqual(e["Strength"], 6)
-        e = LK.rzut_statystyk(D, pid, "legendary", "las", [0, 0] + [0.5] * 8 + [0.0])
-        self.assertEqual(e["Strength"], 4)
+        # dodatkowa: pierwsza z listy (los 0.0), jej ocena z losu 4 + n (0.0 = najniższa ocena); statystyki dodatkowe
+        # z bazy przedmiotu (losowane od 10.12.2026) idą tu na koniec listy (los 0.99), więc nie łączą się z dodatkową
+        K0 = D["oceny"]["kolejnosc"][0]
+        for r, kr in (("epic", "dzungla"), ("legendary", "las")):
+            e = LK.rzut_statystyk(D, pid, r, kr, [0, 0] + [0.5] * 8 + [0.0, 0.0] + [0.99] * 5)
+            R = D["rzadkosci"][r]
+            ocz = max(D["rzut"]["najmniej"], math.floor(
+                D["dodatkowa"]["wartosc"][kr] * R["mnoznikDodatkowej"] * D["oceny"]["mnoznik"][K0] + 0.5))
+            self.assertEqual(e["statystyki"]["Strength"], ocz, r)
+            self.assertEqual(e["dod"], "Strength")
+            self.assertEqual(e["oceny"]["Strength"], K0)
         lo = LK.rzut_statystyk(D, pid, "common", "las", [0] * 12)
-        self.assertTrue(all(v >= 1 or k == "tarcza" for k, v in lo.items()))
+        self.assertNotIn("dod", lo)
+        self.assertTrue(all(v >= 1 or k == "tarcza" for k, v in lo["statystyki"].items()))
+        self.assertEqual(set(lo["statystyki"]), set(lo["oceny"]))
+
+    def test_4i_losowe_statystyki_dodatkowe(self):
+        """Paweł 10.12.2026: ten sam przedmiot z kuźni daje za każdym razem inne statystyki dodatkowe (tyle samo co wzór,
+        o tych samych bazach, bez powtórzeń); główna statystyka slotu zostaje, egzemplarz pamięta swoje bazy."""
+        self.assertTrue(D["oceny"]["losoweStatystyki"])
+        lista = D["dodatkowa"]["statystyki"]
+        pid = "dzungla_kij_do_selfie"
+        P = D["przedmioty"][pid]
+        bazy_wzoru = sorted(b for s, b in P["baza"].items() if b and s in lista)
+        self.assertTrue(bazy_wzoru)
+        los = random.Random(1012)
+        widziane, rozrzuty = set(), []
+        RB = D["oceny"]["rozrzutBroni"]
+        for r in ("rare", "epic") * 150:
+            e = LK.rzut_statystyk(D, pid, r, "las", [los.random() for _ in range(5 + 2 * len(D["statystyki"]))])
+            self.assertIn("bron", e["statystyki"])
+            dodatkowe = [s for s in e["statystyki"] if s in lista]
+            # D-269: bez powtórzeń także ze statystyką dodatkową (Epic) — zawsze osobne statystyki
+            self.assertEqual(len(dodatkowe), len(bazy_wzoru) + (1 if e.get("dod") else 0), e)
+            self.assertEqual(sorted(b for s, b in e["bazy"].items() if s in lista), bazy_wzoru)
+            widziane.update(dodatkowe)
+            # wartość każdej statystyki wynika z jej oceny i z baz egzemplarza (nie wzoru)
+            for s in e["statystyki"]:
+                self.assertEqual(LK.wartosc_oceny(D, pid, r, "las", s, e["oceny"][s], s == e.get("dod"), e["bazy"]),
+                                 e["statystyki"][s], s)
+            # D-269: broń losuje własny rozrzut ciosu
+            self.assertTrue(RB["min"] <= e["rozrzut"] <= RB["max"])
+            rozrzuty.append(e["rozrzut"])
+        self.assertEqual(widziane, set(lista))
+        self.assertGreater(max(rozrzuty) - min(rozrzuty), (RB["max"] - RB["min"]) * 0.8)
+        # ocena F nigdy nie osłabia (Paweł 10.12.2026), wyższe oceny wzmacniają
+        self.assertEqual(D["oceny"]["mnoznik"]["F"], 1)
+        self.assertEqual(D["oceny"]["mnoznikCiosu"]["F"], 1)
+        # wpis do walki: ocena obrażeń mnoży cios, rozrzut broni idzie do stanu gracza
+        P = D["przedmioty"][pid]
+        dane = LK.nowe(D)
+        dane["egzemplarze"] = [{"uid": "K1", "id": pid, "rzadkosc": "rare", "kraina": "las", "kiedy": 1,
+                                "statystyki": {"bron": 3}, "oceny": {"bron": "A"}, "rozrzut": 0.27}]
+        dane["zalozone"] = {"Weapon": "K1"}
+        dane = LK.czyste(D, dane)
+        m = LK.mod(D, dane, P["klasa"], {}, False, 0)
+        self.assertEqual((m["mnoznik_broni"], m["rozrzut_broni"]), (D["oceny"]["mnoznikCiosu"]["A"], 0.27))
+        dane["egzemplarze"][0]["oceny"] = {"bron": "F"}
+        m = LK.mod(D, dane, P["klasa"], {}, False, 0)
+        self.assertNotIn("mnoznik_broni", m)
+        # nie-broń: bez rozrzutu
+        zbroja = next(i for i, q in D["przedmioty"].items() if q["slot"] != "Weapon")
+        self.assertNotIn("rozrzut", LK.rzut_statystyk(D, zbroja, "rare", "las", [0.5] * 30))
+
+    def test_4g_oceny(self):
+        """D-245: wartość rośnie z oceną, wykucie losuje oceny według wag, egzemplarz sprzed ocen dostaje ocenę z wartości."""
+        K = D["oceny"]["kolejnosc"]
+        self.assertEqual(K, ["F", "D", "C", "B", "A", "S", "SS", "SSS"])
+        for pid, P in D["przedmioty"].items():
+            for s, b in P["baza"].items():
+                if not b:
+                    continue
+                for r in D["rzadkosci"]["kolejnosc"]:
+                    v = [LK.wartosc_oceny(D, pid, r, "las", s, o, False) for o in K]
+                    self.assertEqual(v, sorted(v), (pid, s, r))
+                    self.assertGreater(v[-1], v[0], (pid, s, r))       # najwyższa ocena zawsze daje więcej niż najniższa
+        # rozkład ocen przy wykuciu ≈ wagi
+        los = random.Random(245)
+        ile = {o: 0 for o in K}
+        for _ in range(20000):
+            ile[LK.ocena_z_losu(D, los.random())] += 1
+        suma = sum(D["oceny"]["wagiWykucia"].values())
+        for o in K:
+            self.assertAlmostEqual(ile[o] / 20000, D["oceny"]["wagiWykucia"][o] / suma, delta=0.012)
+        # egzemplarz sprzed ocen: ocena z wartości, a każdy stopień wyżej daje mu więcej
+        pid = "dzungla_kij_do_selfie"
+        for r in D["rzadkosci"]["kolejnosc"]:
+            for mn in (1, 1.15, 2, 16):
+                baza = LK.wartosc_oceny(D, pid, r, "dzungla", "bron", K[0], False)
+                e = {"uid": "K1", "id": pid, "rzadkosc": r, "kraina": "dzungla", "statystyki": {"bron": math.floor(baza * mn)}}
+                o = LK.ocena_statystyki(D, e, "bron")
+                i = LK.indeks_oceny(D, o)
+                self.assertLessEqual(LK.wartosc_oceny(D, pid, r, "dzungla", "bron", o, False), e["statystyki"]["bron"])
+                if i < len(K):
+                    self.assertGreater(LK.wartosc_oceny(D, pid, r, "dzungla", "bron", K[i], False), e["statystyki"]["bron"])
+
+    def test_4h_ulepszanie_na_kole(self):
+        """D-245: losowanie od F po jednym stopniu, pudło niczego nie zabiera, komplet trafień daje ocenę docelową."""
+        G = D["oceny"]
+        K = G["kolejnosc"]
+        self.assertEqual(G["start"], "F")
+        pid = "dzungla_kij_do_selfie"
+        dane = LK.nowe(D)
+        dane["egzemplarze"] = [
+            {"uid": "K1", "id": pid, "rzadkosc": "epic", "kraina": "dzungla", "kiedy": 1,
+             "statystyki": {"bron": LK.wartosc_oceny(D, pid, "epic", "dzungla", "bron", "C", False), "Luck": 6},
+             "oceny": {"bron": "C", "Luck": "F"}, "dod": "Luck"}]
+        dane["zalozone"] = {"Weapon": "K1"}
+        dane = LK.czyste(D, dane)
+        self.assertEqual(dane["egzemplarze"][0]["oceny"], {"bron": "C", "Luck": "F"})
+        self.assertEqual(dane["egzemplarze"][0]["dod"], "Luck")
+        for cel in ("F", "D", "C"):
+            self.assertEqual(LK.plan_ulepszenia(D, dane, "K1", "bron", cel), (False, "ocena_nie_wyzsza"))
+        self.assertEqual(LK.plan_ulepszenia(D, dane, "K1", "Strength", "A"), (False, "zla_statystyka"))
+        self.assertEqual(LK.plan_ulepszenia(D, dane, "K1", "bron", "E"), (False, "zla_ocena"))
+        self.assertEqual(LK.plan_ulepszenia(D, dane, "K9", "bron", "A"), (False, "nie_masz"))
+        ok, pl = LK.plan_ulepszenia(D, dane, "K1", "bron", "A")
+        self.assertTrue(ok)
+        self.assertEqual(pl["kroki"], ["F", "D", "C", "B"])          # zawsze od F, choć statystyka ma już C
+        self.assertEqual(pl["szanse"], [G["szansaAwansu"][o] for o in pl["kroki"]])
+        self.assertAlmostEqual(pl["szansa"], math.prod(G["szansaAwansu"][o] for o in ["F", "D", "C", "B"]), places=4)
+        self.assertEqual(pl["kosztMaks"], 4 * G["kosztRolki"]["dzungla"])
+        self.assertGreater(pl["potem"], pl["teraz"])
+        # komplet trafień
+        w, sukces, prz = LK.ulepsz(D, dane, pl, [0.0, 0.5, 0.69, 0.5499])
+        self.assertTrue(sukces)
+        self.assertEqual([(p["z"], p["na"], p["trafiona"]) for p in prz],
+                         [("F", "D", True), ("D", "C", True), ("C", "B", True), ("B", "A", True)])
+        e = w["egzemplarze"][0]
+        self.assertEqual((e["oceny"]["bron"], e["statystyki"]["bron"], e["ulepszen"]), ("A", pl["potem"], 1))
+        self.assertEqual((e["oceny"]["Luck"], e["statystyki"]["Luck"]), ("F", 6))    # inne statystyki bez zmian
+        self.assertEqual(w["zalozone"], {"Weapon": "K1"})
+        self.assertEqual(dane["egzemplarze"][0]["oceny"]["bron"], "C")                # wejście nietknięte
+        # pudło na każdej rolce: nic się nie zmienia, przebieg kończy się na pudle
+        for k in range(4):
+            losy = [0.0] * k + [0.9999] + [0.0] * (3 - k)
+            w, sukces, prz = LK.ulepsz(D, dane, pl, losy)
+            self.assertFalse(sukces)
+            self.assertEqual(len(prz), k + 1)
+            self.assertFalse(prz[-1]["trafiona"])
+            self.assertEqual(w, dane)
+        # statystyka dodatkowa: wartość z krainy × mnożnik oceny
+        ok, pl2 = LK.plan_ulepszenia(D, w, "K1", "Luck", "SSS")
+        self.assertTrue(ok)
+        self.assertEqual(len(pl2["kroki"]), len(K) - 1)
+        self.assertEqual(pl2["potem"], math.floor(6 * 1 * G["mnoznik"]["SSS"] + 0.5))
+        # najwyższa ocena: dalej się nie da
+        w3, _s, _p = LK.ulepsz(D, dane, pl2, [0.0] * 7)
+        self.assertEqual(LK.plan_ulepszenia(D, w3, "K1", "Luck", "SSS"), (False, "ocena_maks"))
+        # częstość kompletu trafień ≈ łączna szansa
+        los = random.Random(77)
+        traf = sum(1 for _ in range(20000) if LK.ulepsz(D, dane, pl, [los.random() for _ in range(4)])[1])
+        self.assertAlmostEqual(traf / 20000, pl["szansa"], delta=0.012)
 
     def test_4f_enchanter(self):
         E = D["enchanter"]

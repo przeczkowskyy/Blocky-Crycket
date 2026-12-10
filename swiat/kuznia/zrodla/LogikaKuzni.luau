@@ -5,11 +5,12 @@
 	rozumie luau_mini: bez ipairs, table.remove, table.sort, string.match i `::`.
 
 	D = require(DaneKuzni). „dane” = tabela pakietu „kuznia” w profilu StanGracza (Sygnaly/DanePakietu):
-		{ wersja, skladniki = { [id] = n }, egzemplarze = { { uid, id, rzadkosc, statystyki, kraina, kiedy, zaklecie? } },
+		{ wersja, skladniki = { [id] = n }, egzemplarze = { { uid, id, rzadkosc, statystyki, kraina, kiedy, zaklecie?,
+		  oceny? = { [statystyka] = "F"…"SSS" }, dod? = statystyka dodatkowa } },
 		  zalozone = { [slot] = uid }, odkryte = { [id] = true }, wykuc, bezEpika, nastepny, bilansTokenow = { [kraina] = n } }
 	Funkcje zmieniające zwracają NOWĄ tabelę — serwer podmienia swoją po udanym zapisie. Losy podaje serwer:
-	losy[1] rzadkość, losy[2] przedmiot z puli, losy[2 + i] rzut i-tej statystyki z D.statystyki, losy[3 + #D.statystyki]
-	dodatkowa statystyka (Epic i wyżej).
+	losy[1] rzadkość, losy[2] przedmiot z puli, losy[2 + i] ocena i-tej statystyki z D.statystyki, losy[3 + #D.statystyki]
+	dodatkowa statystyka (Epic i wyżej), losy[4 + #D.statystyki] jej ocena, gdy przedmiot nie ma jej w bazie.
 
 	L.nowe(D) · L.czyste(D, v) · L.lupSkladnikow(D, gatunek, wynik, los) → id, ile | nil, 0
 	L.dodajSkladniki(D, dane, wsad) → dane · L.tokenyDostepne(D, atrybuty, dane) → { las, bagno, dzungla }
@@ -26,6 +27,11 @@
 	Enchanter (etap 2): L.planZaklecia(D, dane, uid) → true, { uid, kraina, koszt, poprzednie? } | false, powod
 	L.losujZaklecie(D, losy) → { id, rzadkosc } (losy[1] rzadkość ze stałej tabeli, losy[2] zaklęcie z puli)
 	L.zaklnij(D, dane, uid, losy) → dane, zaklecie, poprzednie | nil · L.szansaZaklecia(D, rzadkosc) → 0..1
+	Oceny statystyk (D-245, 7.12.2026): L.indeksOceny(D, ocena) · L.wartoscOceny(D, id, rzadkosc, kraina, statystyka,
+	  ocena, dodatkowa) · L.ocenaZLosu(D, los) · L.ocenaStatystyki(D, e, statystyka) · L.ocenyEgzemplarza(D, e)
+	L.rzutStatystyk(…) → { statystyki, oceny, dod? }
+	L.planUlepszenia(D, dane, uid, statystyka, cel) → true, { uid, stat, cel, obecna, kroki, szanse, szansa, kosztRolki,
+	  kosztMaks, teraz, potem } | false, powod · L.ulepsz(D, dane, plan, losy) → dane, sukces, przebieg
 	L.sprawdzPrzypadki(D, przypadki) → ok, n, zle   (przypadki = moduł DaneKuzniPrzypadki)
 ]]
 if not game:GetService("RunService"):IsStudio() then
@@ -114,7 +120,44 @@ local function czystyEgzemplarz(D, e)
 	if type(z) == "table" and type(z.id) == "string" and type(z.rzadkosc) == "string" then
 		w.zaklecie = { id = z.id, rzadkosc = z.rzadkosc }
 	end
-	-- ulepszanie (3.12.2026): liczba udanych ulepszeń i łączny mnożnik — tylko poprawne wartości przechodzą
+	-- oceny statystyk (D-245, 7.12.2026): tylko znane oceny statystyk, które egzemplarz ma; dod = statystyka dodatkowa
+	if type(e.oceny) == "table" then
+		local oc, jest = {}, false
+		for i = 1, #D.statystyki do
+			local s = D.statystyki[i]
+			local o = e.oceny[s]
+			if st[s] ~= nil and type(o) == "string" and L.indeksOceny(D, o) ~= nil then
+				oc[s] = o
+				jest = true
+			end
+		end
+		if jest then
+			w.oceny = oc
+		end
+	end
+	if type(e.dod) == "string" and st[e.dod] ~= nil and naLiscie(D.dodatkowa.statystyki, e.dod) then
+		w.dod = e.dod
+	end
+	-- bazy statystyk egzemplarza (Paweł 10.12.2026: statystyki dodatkowe losowane przy wykuciu, nie z przedmiotu)
+	if type(e.bazy) == "table" then
+		local bz, jest = {}, false
+		for i = 1, #D.statystyki do
+			local s = D.statystyki[i]
+			local v = e.bazy[s]
+			if st[s] ~= nil and liczba(v) and v ~= 0 and math.abs(v) <= 100000 then
+				bz[s] = v
+				jest = true
+			end
+		end
+		if jest then
+			w.bazy = bz
+		end
+	end
+	-- rozrzut ciosu wykutej broni (D-269)
+	if liczba(e.rozrzut) and e.rozrzut >= 0 and e.rozrzut <= 0.5 then
+		w.rozrzut = e.rozrzut
+	end
+	-- dawne ulepszanie mnożnikami (3.12.2026): liczba udanych ulepszeń i łączny mnożnik — tylko poprawne wartości
 	local u, m = e.ulepszen, e.mnoznik
 	if liczba(u) and u == math.floor(u) and u > 0 and u <= 1000 then
 		w.ulepszen = u
@@ -426,35 +469,184 @@ function L.pulaRzadkosci(D, p, r)
 	return kopia(p)
 end
 
-function L.rzutStatystyk(D, pid, r, kraina, losy)
-	local P = D.przedmioty[pid]
-	local R = D.rzadkosci[r]
-	local Z = D.rzut
-	local w = {}
-	local n = #D.statystyki
-	for i = 1, n do
-		local s = D.statystyki[i]
-		local b = P.baza[s]
-		if b ~= nil and b ~= 0 then
-			local rz = Z.min + losy[2 + i] * (Z.max - Z.min)
-			if s == "tarcza" then
-				local pp = b * 100
-				w[s] = math.max(Z.najmniej, math.floor(pp * R.mnoznik * rz + 0.5)) / 100
-			else
-				w[s] = math.max(Z.najmniej, math.floor(b * R.mnoznik * rz + 0.5))
-			end
+------------------------------------------------------------------ oceny statystyk (D-245, Paweł 7.12.2026)
+-- Każda statystyka egzemplarza ma ocenę z D.oceny.kolejnosc (F, D, C, B, A, S, SS, SSS). Wartość statystyki wynika
+-- z oceny: baza przedmiotu × mnożnik rzadkości × mnożnik oceny. Przy wykuciu ocenę losuje serwer (wagi wagiWykucia),
+-- u kowala gracz podnosi ją na kole (L.planUlepszenia, L.ulepsz).
+function L.indeksOceny(D, o)
+	local K = D.oceny.kolejnosc
+	for i = 1, #K do
+		if K[i] == o then
+			return i
 		end
 	end
-	if R.dodatkowe > 0 then
-		local lista = D.dodatkowa.statystyki
-		local j = math.min(#lista, math.floor(losy[3 + n] * #lista) + 1)
-		local s = lista[j]
-		w[s] = (w[s] or 0) + D.dodatkowa.wartosc[kraina] * R.mnoznikDodatkowej
+	return nil
+end
+
+-- wartość statystyki `s` przy ocenie `o` (tarcza w setnych, reszta całkowita); `dod` = to statystyka dodatkowa
+-- egzemplarza (Epic i wyżej) — dochodzi jej wartość z krainy × mnożnik oceny
+-- baza statystyki: egzemplarz z losowymi statystykami ma własne bazy (e.bazy), dawne — bazę przedmiotu
+local function bazaStat(D, pid, s, bazy)
+	if bazy ~= nil then
+		return bazy[s]
+	end
+	return D.przedmioty[pid].baza[s]
+end
+L.bazaStat = bazaStat
+
+function L.wartoscOceny(D, pid, r, kraina, s, o, dod, bazy)
+	local R = D.rzadkosci[r]
+	local G = D.oceny.mnoznik[o]
+	local naj = D.rzut.najmniej
+	local v = 0
+	local b = bazaStat(D, pid, s, bazy)
+	if b ~= nil and b ~= 0 then
+		if s == "tarcza" then
+			local pp = b * 100
+			v = math.max(naj, math.floor(pp * R.mnoznik * G + 0.5)) / 100
+		else
+			v = math.max(naj, math.floor(b * R.mnoznik * G + 0.5))
+		end
+	end
+	if dod then
+		v = v + math.max(naj, math.floor(D.dodatkowa.wartosc[kraina] * R.mnoznikDodatkowej * G + 0.5))
+	end
+	return v
+end
+
+-- los 0..1 → ocena przy wykuciu (wagi D.oceny.wagiWykucia, od najniższej)
+function L.ocenaZLosu(D, los)
+	local K = D.oceny.kolejnosc
+	local W = D.oceny.wagiWykucia
+	local suma = 0
+	for i = 1, #K do
+		suma = suma + W[K[i]]
+	end
+	local x = los * suma
+	local dotad = 0
+	for i = 1, #K do
+		dotad = dotad + W[K[i]]
+		if x < dotad then
+			return K[i]
+		end
+	end
+	return K[#K]
+end
+
+-- czy `s` jest statystyką dodatkową egzemplarza: zapisana przy wykuciu (e.dod); u egzemplarzy sprzed ocen — ta,
+-- której przedmiot nie ma w bazie
+local function jestDodatkowa(D, e, s)
+	if e.dod ~= nil then
+		return e.dod == s
+	end
+	local b = bazaStat(D, e.id, s, e.bazy)
+	return b == nil or b == 0
+end
+
+-- ocena statystyki: zapisana (e.oceny) albo — u egzemplarzy sprzed ocen — najwyższa, której wartość nie przekracza
+-- wartości egzemplarza (co najmniej najniższa); dzięki temu każdy stopień wyżej daje takiemu egzemplarzowi więcej
+function L.ocenaStatystyki(D, e, s)
+	local o = if e.oceny ~= nil then e.oceny[s] else nil
+	if o ~= nil then
+		return o
+	end
+	local K = D.oceny.kolejnosc
+	local v = e.statystyki[s]
+	local dod = jestDodatkowa(D, e, s)
+	local w = K[1]
+	for i = 2, #K do
+		if L.wartoscOceny(D, e.id, e.rzadkosc, e.kraina, s, K[i], dod, e.bazy) <= v then
+			w = K[i]
+		end
 	end
 	return w
 end
 
------------------------------------------------------------------- wykucie
+function L.ocenyEgzemplarza(D, e)
+	local w = {}
+	for i = 1, #D.statystyki do
+		local s = D.statystyki[i]
+		if e.statystyki[s] ~= nil then
+			w[s] = L.ocenaStatystyki(D, e, s)
+		end
+	end
+	return w
+end
+
+-- statystyki nowego egzemplarza: każda statystyka z bazy przedmiotu dostaje ocenę z losu (losy[2 + i]) i wartość
+-- z oceny; od Epic dochodzi statystyka dodatkowa (losy[3 + n]) — gdy przedmiot nie ma jej w bazie, jej ocenę daje
+-- losy[4 + n], inaczej dzieli ocenę ze statystyką z bazy. → { statystyki, oceny, dod? }
+function L.rzutStatystyk(D, pid, r, kraina, losy)
+	local P = D.przedmioty[pid]
+	local R = D.rzadkosci[r]
+	local w, oc = {}, {}
+	local n = #D.statystyki
+	local lista = D.dodatkowa.statystyki
+	local dod = nil
+	if R.dodatkowe > 0 then
+		dod = lista[math.min(#lista, math.floor(losy[3 + n] * #lista) + 1)]
+	end
+	-- Paweł 10.12.2026: statystyki dodatkowe (STR, CON, INT, DEX, LUCK) nie są przypisane do przedmiotu — przedmiot
+	-- daje tyle samo statystyk dodatkowych co jego wzór i o tych samych bazach, ale KTÓRE to są, losuje się przy wykuciu
+	-- (losy[4 + n + j], bez powtórzeń). Główna statystyka slotu (obrażenia, pancerz, tarcza) zostaje.
+	local bazy = nil
+	if D.oceny.losoweStatystyki then
+		bazy = {}
+		local wartosci = {}
+		for i = 1, n do
+			local s = D.statystyki[i]
+			local b = P.baza[s]
+			if b ~= nil and b ~= 0 then
+				if naLiscie(lista, s) then
+					table.insert(wartosci, b)
+				else
+					bazy[s] = b
+				end
+			end
+		end
+		-- bez powtórzeń, także ze statystyką dodatkową (Paweł 10.12.2026: „żeby […] nie mógł się powtarzać”)
+		local wolne = {}
+		for i = 1, #lista do
+			if lista[i] ~= dod then
+				wolne[#wolne + 1] = lista[i]
+			end
+		end
+		for j = 1, #wartosci do
+			if #wolne == 0 then
+				bazy[dod] = (bazy[dod] or 0) + wartosci[j] -- wzór z kompletem statystyk: nadmiar idzie do dodatkowej
+			else
+				local k = math.min(#wolne, math.floor((losy[4 + n + j] or 0) * #wolne) + 1) -- brak losu = 0
+				bazy[wolne[k]] = wartosci[j]
+				local reszta = {}
+				for i = 1, #wolne do
+					if i ~= k then
+						reszta[#reszta + 1] = wolne[i]
+					end
+				end
+				wolne = reszta
+			end
+		end
+	end
+	-- D-269: każda wykuta broń losuje własny rozrzut ciosu (losy[5 + 2n]; średni cios ten sam, przedział węższy albo
+	-- szerszy) — silnik walki dostaje go jako bron.rozrzut
+	local rozrzut = nil
+	local RB = D.oceny.rozrzutBroni
+	if RB ~= nil and P.slot == "Weapon" then
+		rozrzut = math.floor((RB.min + (RB.max - RB.min) * (losy[5 + 2 * n] or 0)) * 100 + 0.5) / 100
+	end
+	for i = 1, n do
+		local s = D.statystyki[i]
+		local b = bazaStat(D, pid, s, bazy)
+		local ma = b ~= nil and b ~= 0
+		if ma or s == dod then
+			local o = L.ocenaZLosu(D, (if ma then losy[2 + i] else losy[4 + n]) or 0)
+			oc[s] = o
+			w[s] = L.wartoscOceny(D, pid, r, kraina, s, o, s == dod, bazy)
+		end
+	end
+	return { statystyki = w, oceny = oc, dod = dod, bazy = bazy, rozrzut = rozrzut }
+end
+
 function L.ocena(D, dane, kraina, wsad)
 	local ok, powod = L.sprawdzWsad(D, wsad)
 	if not ok then
@@ -524,8 +716,10 @@ function L.wykonaj(D, dane, pl, wsad, losy, kiedy)
 	local r = L.losujRzadkosc(D, pl.szanse, losy[1])
 	local p = L.pulaRzadkosci(D, pl.pula, r)
 	local pid = p[math.min(#p, math.floor(losy[2] * #p) + 1)]
+	local rz = L.rzutStatystyk(D, pid, r, k, losy)
 	local e = { uid = string.format("K%d", w.nastepny), id = pid, rzadkosc = r,
-		statystyki = L.rzutStatystyk(D, pid, r, k, losy), kraina = k, kiedy = kiedy }
+		statystyki = rz.statystyki, oceny = rz.oceny, dod = rz.dod, bazy = rz.bazy, rozrzut = rz.rozrzut, kraina = k,
+		kiedy = kiedy }
 	w.nastepny += 1
 	table.insert(w.egzemplarze, e)
 	local nowy = w.odkryte[pid] ~= true
@@ -562,9 +756,7 @@ function L.zaloz(D, dane, klasa, poziom, uid)
 	if P.klasa ~= klasa then
 		return false, "zla_klasa"
 	end
-	if poziom < P.poziom then
-		return false, "za_niski_poziom"
-	end
+	-- Paweł 8.12 (pytanie 189, pkt 8; D-255): bez wymogu poziomu — każdy przedmiot swojej klasy da się założyć
 	local w = kopia(dane)
 	w.zalozone[P.slot] = uid
 	return true, w
@@ -648,6 +840,23 @@ function L.mod(D, dane, klasa, kowalSloty, kowalBezTarczy, blok)
 			w.zaklecie = z.id
 		end
 	end
+	-- D-269 (Paweł 10.12.2026): ocena obrażeń założonej broni mnoży cały cios (mnoznik_broni), a broń ma własny
+	-- rozrzut ciosu (rozrzut_broni) — stan gracza przekłada je na bron.obrazenia i bron.rozrzut silnika walki
+	local uidB = dane.zalozone.Weapon
+	local eB = if uidB ~= nil then L.egzemplarz(dane, uidB) else nil
+	local PB = if eB ~= nil then D.przedmioty[eB.id] else nil
+	if PB ~= nil and PB.klasa == klasa and PB.slot == "Weapon" then
+		local MC = D.oceny.mnoznikCiosu
+		if MC ~= nil and eB.statystyki.bron ~= nil then
+			local m = MC[L.ocenaStatystyki(D, eB, "bron")]
+			if m ~= nil and m ~= 1 then
+				w.mnoznik_broni = m
+			end
+		end
+		if eB.rozrzut ~= nil then
+			w.rozrzut_broni = eB.rozrzut
+		end
+	end
 	return w
 end
 
@@ -695,11 +904,14 @@ function L.szansaZaklecia(D, r)
 	return if type(r) == "string" then (D.enchanter.szansaZadzialania[r] or 0) else 0
 end
 
------------------------------------------------------------------- ulepszanie (okno UPGRADE, Paweł i Karol 3.12.2026)
--- plan: egzemplarz gracza, mnożnik z D.ulepszanie.mnozniki, łączny mnożnik ≤ limitLaczny; szansa spada z każdym
--- udanym ulepszeniem (spadekNaPoziom^ulepszeń), koszt rośnie (1 + kosztNaPoziom × ulepszeń)
-function L.planUlepszenia(D, dane, uid, mnoznik)
-	local G = D.ulepszanie
+------------------------------------------------------------------ ulepszanie ocen na kole (D-245, Paweł 7.12.2026)
+-- Gracz wybiera egzemplarz, statystykę i ocenę docelową (wyższą od obecnej). Losowanie idzie od oceny startowej
+-- (D.oceny.start: „F” albo „obecna”) po jednym stopniu: każda rolka ma szansę D.oceny.szansaAwansu[ocena] i kosztuje
+-- kosztRolki[kraina] Rybek. Pierwsze pudło kończy próbę — przedmiot zostaje taki, jaki był (nic nie przepada poza
+-- Rybkami). Komplet trafień daje ocenę docelową. Gracz musi mieć Rybki na wszystkie rolki (kosztMaks); płaci za te,
+-- które się odbyły.
+function L.planUlepszenia(D, dane, uid, stat, cel)
+	local G = D.oceny
 	if type(uid) ~= "string" then
 		return false, "nie_masz"
 	end
@@ -707,57 +919,79 @@ function L.planUlepszenia(D, dane, uid, mnoznik)
 	if e == nil then
 		return false, "nie_masz"
 	end
-	if type(mnoznik) ~= "number" or not naLiscie(G.mnozniki, mnoznik) then
-		return false, "zly_mnoznik"
+	if type(stat) ~= "string" or e.statystyki[stat] == nil then
+		return false, "zla_statystyka"
 	end
-	local poziom = e.ulepszen or 0
-	local laczny = e.mnoznik or 1
-	if laczny * mnoznik > G.limitLaczny then
-		return false, "limit_ulepszen"
+	local ic = if type(cel) == "string" then L.indeksOceny(D, cel) else nil
+	if ic == nil then
+		return false, "zla_ocena"
 	end
-	local k = tostring(mnoznik)
-	local szansa = L.zaokr4(G.szanse[k] * G.spadekNaPoziom ^ poziom)
-	local koszt = math.floor(G.koszt[e.kraina] * G.kosztMnoznika[k] * (1 + G.kosztNaPoziom * poziom) + 0.5)
-	return true, { uid = uid, mnoznik = mnoznik, szansa = szansa, koszt = koszt, ulepszen = poziom, laczny = laczny }
+	local obecna = L.ocenaStatystyki(D, e, stat)
+	local io = L.indeksOceny(D, obecna)
+	if io >= #G.kolejnosc then
+		return false, "ocena_maks"
+	end
+	if ic <= io then
+		return false, "ocena_nie_wyzsza"
+	end
+	local i0 = if G.start == "obecna" then io else L.indeksOceny(D, G.start)
+	local kroki, szanse = {}, {}
+	local laczna = 1
+	for i = i0, ic - 1 do
+		local o = G.kolejnosc[i]
+		kroki[#kroki + 1] = o
+		szanse[#szanse + 1] = G.szansaAwansu[o]
+		laczna = laczna * G.szansaAwansu[o]
+	end
+	local rolka = G.kosztRolki[e.kraina]
+	local teraz = e.statystyki[stat]
+	local potem = L.wartoscOceny(D, e.id, e.rzadkosc, e.kraina, stat, cel, jestDodatkowa(D, e, stat), e.bazy)
+	if potem < teraz then
+		potem = teraz
+	end
+	return true, { uid = uid, stat = stat, cel = cel, obecna = obecna, kroki = kroki, szanse = szanse,
+		szansa = L.zaokr4(laczna), kosztRolki = rolka, kosztMaks = rolka * #kroki, teraz = teraz, potem = potem }
 end
 
--- wynik: los < szansa → statystyki × mnożnik, ulepszeń + 1, łączny × mnożnik; inaczej egzemplarz znika (i ze slotu)
-function L.ulepsz(D, dane, pl, los)
+-- wynik: rolka i trafiona, gdy losy[i] < szanse[i]; pierwsze pudło kończy próbę bez zmian w egzemplarzu.
+-- Komplet trafień: ocena statystyki = cel, wartość z oceny (nigdy niższa niż dotąd), ulepszeń + 1; przy okazji
+-- utrwalają się oceny pozostałych statystyk (egzemplarze sprzed ocen).
+-- → nowe dane, sukces, przebieg = { { z, na, szansa, los, trafiona } } (tyle wpisów, ile rolek się odbyło)
+function L.ulepsz(D, dane, pl, losy)
 	local w = kopia(dane)
-	local sukces = los < pl.szansa
-	for i = 1, #w.egzemplarze do
-		local e = w.egzemplarze[i]
+	local K = D.oceny.kolejnosc
+	local przebieg = {}
+	local sukces = true
+	local i = 1
+	while sukces and i <= #pl.kroki do
+		local traf = losy[i] < pl.szanse[i]
+		przebieg[i] = { z = pl.kroki[i], na = K[L.indeksOceny(D, pl.kroki[i]) + 1], szansa = pl.szanse[i],
+			los = losy[i], trafiona = traf }
+		if not traf then
+			sukces = false
+		end
+		i += 1
+	end
+	if not sukces then
+		return w, false, przebieg
+	end
+	for j = 1, #w.egzemplarze do
+		local e = w.egzemplarze[j]
 		if e.uid == pl.uid then
-			if sukces then
-				local st = {}
-				for s, v in e.statystyki do
-					st[s] = v * pl.mnoznik
-				end
-				e.statystyki = st
-				e.ulepszen = pl.ulepszen + 1
-				e.mnoznik = pl.laczny * pl.mnoznik
-			else
-				local zostaja = {}
-				for j = 1, #w.egzemplarze do
-					if j ~= i then
-						zostaja[#zostaja + 1] = w.egzemplarze[j]
-					end
-				end
-				w.egzemplarze = zostaja
-				local sloty = {}
-				for slot, u in w.zalozone do
-					if u == pl.uid then
-						sloty[#sloty + 1] = slot
-					end
-				end
-				for j = 1, #sloty do
-					w.zalozone[sloty[j]] = nil
-				end
+			local oc = L.ocenyEgzemplarza(D, e)
+			oc[pl.stat] = pl.cel
+			e.oceny = oc
+			local st = {}
+			for s, v in e.statystyki do
+				st[s] = v
 			end
-			return w, sukces
+			st[pl.stat] = pl.potem
+			e.statystyki = st
+			e.ulepszen = (e.ulepszen or 0) + 1
+			return w, true, przebieg
 		end
 	end
-	return w, false
+	return w, false, przebieg
 end
 
 ------------------------------------------------------------------ przypadki wzorcowe (z dane.py, liczone lustrem)

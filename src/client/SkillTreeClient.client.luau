@@ -292,15 +292,24 @@ end
 local KK = Kit.Karta
 local TIP_W = 330
 local TF = TIP_W / KK.Obraz[1]
-local TIP_GORA = KK.SliceGora * TF
-local TIP_DOL = KK.DolWnetrza * TF
+-- cieńsza rama jak na karcie przedmiotu (Paweł 10.12.2026): rama w skali TFR, nagłówek i treść w skali TF
+local TFR = TF * 0.58
+local TIP_NX, TIP_NY = KK.NaglowekRect[1] * TFR, KK.NaglowekRect[2] * TFR
+local TIP_NDOL = TIP_NY + KK.NaglowekRect[4] * TF
+local TIP_GORA = TIP_NDOL + (KK.SliceGora - KK.NaglowekRect[2] - KK.NaglowekRect[4]) * TF
+local TIP_DOL = KK.DolWnetrza * TFR
+local TIP_MIN = TIP_GORA + KK.SliceDol * TFR + 4
 local tip = new("ImageLabel", { Name = "Tooltip", BackgroundTransparency = 1, Image = KK.Rama, ScaleType = Enum.ScaleType.Slice,
-	SliceCenter = Rect.new(64, KK.SliceGora, KK.Obraz[1] - 64, KK.Obraz[2] - KK.SliceDol), SliceScale = TF, Visible = false,
+	SliceCenter = Rect.new(64, KK.SliceGora, KK.Obraz[1] - 64, KK.Obraz[2] - KK.SliceDol), SliceScale = TFR, Visible = false,
 	Size = UDim2.fromOffset(TIP_W, 300), ZIndex = 20, Active = false }, outer)
 local tipHead = new("ImageLabel", { Name = "Header", BackgroundTransparency = 1, Image = KK.Naglowek, ZIndex = 21,
-	Position = UDim2.fromOffset(KK.NaglowekRect[1] * TF, KK.NaglowekRect[2] * TF),
-	Size = UDim2.fromOffset(KK.NaglowekRect[3] * TF, KK.NaglowekRect[4] * TF) }, tip)
-local NY, NH = KK.Fiolet[1] * TF, (KK.Fiolet[2] - KK.Fiolet[1]) * TF
+	Position = UDim2.fromOffset(TIP_NX, TIP_NY), Size = UDim2.fromOffset(TIP_W - 2 * TIP_NX, KK.NaglowekRect[4] * TF),
+	ScaleType = Enum.ScaleType.Slice, SliceCenter = Rect.new(28, 28, KK.NaglowekRect[3] - 28, KK.NaglowekRect[4] - 12),
+	SliceScale = TFR }, tip)
+new("Frame", { Name = "HeaderLine", BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(84, 136, 156), ZIndex = 20,
+	Position = UDim2.fromOffset(TIP_NX + 3 * TFR, TIP_NDOL - 3 * TF),
+	Size = UDim2.new(1, -2 * (TIP_NX + 3 * TFR), 0, math.max(2, 6 * TF)) }, tip)
+local NY, NH = TIP_NY + (KK.Fiolet[1] - KK.NaglowekRect[2]) * TF, (KK.Fiolet[2] - KK.Fiolet[1]) * TF
 local tipName = label(tip, "", { Position = UDim2.fromOffset(26, NY + NH * 0.08), Size = UDim2.fromOffset(TIP_W - 52, NH * 0.56),
 	TextScaled = true, ZIndex = 22 }, 2.5)
 new("UITextSizeConstraint", { MaxTextSize = 30, MinTextSize = 12 }, tipName)
@@ -382,7 +391,7 @@ local function placeTooltip()
 		tipHint.Text, tipHint.TextColor3 = "NOT ENOUGH GEMS", Color3.fromRGB(214, 60, 50)
 	end
 	y += 30
-	tip.Size = UDim2.fromOffset(TIP_W, math.max((KK.SliceGora + KK.SliceDol) * TF + 4, y + 8 + TIP_DOL))
+	tip.Size = UDim2.fromOffset(TIP_W, math.max(TIP_MIN, y + 8 + TIP_DOL))
 	tip.Visible = true
 	-- pozycja: obok heksa, w pikselach panelu (panel ma UIScale)
 	local s = skalaPanelu()

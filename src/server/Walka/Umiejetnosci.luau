@@ -269,7 +269,7 @@ local function zwyklyCios(w, kto: string, cel: string)
 	local rBlok = w.los()
 	local rKryt = w.los()
 	local rZakl = w.los()
-	local rozrzut = STALE.rozrzut_min + STALE.rozrzut_zakres * rRozrzut
+	local rozrzut = (A.rozrzut_min or STALE.rozrzut_min) + (A.rozrzut_zakres or STALE.rozrzut_zakres) * rRozrzut
 	local typ
 	if rUnik < unikEfektywny(D, w.stan[cel]) then
 		typ = "unik"
@@ -339,7 +339,7 @@ local function uzyjUmiejetnosci(w, kto: string, cel: string, idUm: string, koszt
 	local zablokowana = rBlok < D.blok
 	local obrazenia, pochloniete, krytyk = 0, 0, false
 	if U.mnoznik > 0 then
-		local rozrzut = STALE.rozrzut_min + STALE.rozrzut_zakres * rRozrzut
+		local rozrzut = (A.rozrzut_min or STALE.rozrzut_min) + (A.rozrzut_zakres or STALE.rozrzut_zakres) * rRozrzut
 		local surowe = A.cios * U.mnoznik * A.moc * rozrzut * wzmocnienie(w.stan[kto])
 		krytyk = not zablokowana and rKryt < A.krytyk + U.premia_krytyka
 		if krytyk then

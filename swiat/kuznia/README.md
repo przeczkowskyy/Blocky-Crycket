@@ -10,7 +10,7 @@ uzasadnienie: `B&C/Gra/Kuźnia i enchanter — dane i balans (propozycja).md`. J
 ## Pliki
 | Plik | Co to |
 |---|---|
-| `ustawienia.json` | liczby i teksty (składniki, szanse, koszty, ochrona, rzut statystyk, `mnoznik_nizszej_krainy` = 0,5) |
+| `ustawienia.json` | liczby i teksty (składniki, szanse, koszty, ochrona, rzut statystyk, `mnoznik_nizszej_krainy` = 0,5; `oceny` — D-269: mnożniki F–SSS, `mnoznikCiosu` (ocena obrażeń mnoży cios broni w walce), `rozrzutBroni` (własny rozrzut ciosu wykutej broni), wagi przy wykuciu, szanse na kole, `losoweStatystyki` (które statystyki dodatkowe dostaje egzemplarz, losuje się przy wykuciu, bez powtórzeń; egzemplarz pamięta je w `bazy`)) |
 | `dane.py` | generator `zrodla/DaneKuzni.luau` i `zrodla/DaneKuzniPrzypadki.luau` (przypadki wzorcowe osobno — Source jednego skryptu ma limit 200 000 znaków) z ustawień i katalogu kowala (pula = przedmioty stopni las/bagno/dzungla), `--sprawdz`; sprawdza gatunki z danymi potworów krain |
 | `logika_kuzni.py` + `zrodla/LogikaKuzni.luau` | czysta logika z lustrem: szczęście wsadu, kraina z tokenu, szanse (interpolacja), losowanie rzadkości i przedmiotu, rzut statystyk, ochrona, wejście, zakładanie, wpis Modyfikatory |
 | `zrodla/SerwerKuzni.server.luau` | zdalne funkcje `Kuznia` i `Enchanter`, łup składników, płatność, egzemplarze, zaklęcia, Modyfikatory, zdarzenie `Scenka`, haczyki testowe |

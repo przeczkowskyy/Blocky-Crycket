@@ -373,7 +373,8 @@ def czysty_modyfikator(D, mod):
     if not isinstance(mod, dict):
         return None, "zly_mod"
     for k in mod:
-        if k not in ("statystyki", "procent", "lup", "bron", "pancerz", "tarcza", "pasywki", "zaklecie"):
+        if k not in ("statystyki", "procent", "lup", "bron", "pancerz", "tarcza", "pasywki", "zaklecie",
+                     "mnoznik_broni", "rozrzut_broni"):
             return None, "nieznane_pole"
     atrybuty = list(D["atrybuty_statystyk"].values())
     w = {}
@@ -429,6 +430,17 @@ def czysty_modyfikator(D, mod):
         if not isinstance(z, str) or z not in D["zaklecia_silnika"]:
             return None, "nieznane_zaklecie"
         w["zaklecie"] = z
+    # D-269 (kuźnia, Paweł 10.12.2026): mnożnik całego ciosu broni z oceny obrażeń i własny rozrzut ciosu broni
+    mb = mod.get("mnoznik_broni")
+    if mb is not None:
+        if not _liczba(mb) or mb <= 0 or mb > G["mnoznik_broni_maks"]:
+            return None, "zle_mnoznik_broni"
+        w["mnoznik_broni"] = mb
+    rb = mod.get("rozrzut_broni")
+    if rb is not None:
+        if not _liczba(rb) or rb < 0 or rb > G["rozrzut_broni_maks"]:
+            return None, "zle_rozrzut_broni"
+        w["rozrzut_broni"] = rb
     return w, "ok"
 
 
@@ -437,7 +449,7 @@ def zloz_modyfikatory(D, mody):
     pasywki bez powtórzeń w kolejności pierwszego wystąpienia."""
     G = D["modyfikatory"]
     w = {"statystyki": {}, "procent": {}, "lup": {"zloto": 0, "doswiadczenie": 0}, "bron": 0, "pancerz": 0, "tarcza": 0,
-         "pasywki": [], "zaklecie": None}
+         "pasywki": [], "zaklecie": None, "mnoznik_broni": 1, "rozrzut_broni": None}
     for m in mody:
         for pole in ("statystyki", "procent"):
             for a, v in (m.get(pole) or {}).items():
@@ -452,6 +464,11 @@ def zloz_modyfikatory(D, mody):
         # zaklęcie broni: pierwsze z listy (serwer podaje wpisy posortowane według nazwy źródła)
         if w["zaklecie"] is None and m.get("zaklecie") is not None:
             w["zaklecie"] = m["zaklecie"]
+        # D-269: mnożniki ciosu się mnożą, rozrzut broni — pierwszy z listy (jak zaklęcie)
+        w["mnoznik_broni"] *= m.get("mnoznik_broni") or 1
+        if w["rozrzut_broni"] is None and m.get("rozrzut_broni") is not None:
+            w["rozrzut_broni"] = m["rozrzut_broni"]
+    w["mnoznik_broni"] = min(w["mnoznik_broni"], G["mnoznik_broni_maks"])
     for a in list(w["procent"]):
         w["procent"][a] = min(w["procent"][a], G["procent_suma_maks"])
     for k in ("zloto", "doswiadczenie"):
@@ -482,6 +499,12 @@ def opis_z_modyfikatorami(D, opis, z):
         w["pet"] = pet
     if z["bron"] != 0:
         w["bron"]["obrazenia"] = max(1, w["bron"]["obrazenia"] + z["bron"])
+    # D-269: ocena obrażeń wykutej broni mnoży cały cios broni; rozrzut broni zastępuje stały rozrzut silnika
+    mb = z.get("mnoznik_broni", 1)
+    if mb != 1:
+        w["bron"]["obrazenia"] = max(1, math.floor(w["bron"]["obrazenia"] * mb * 100 + 0.5) / 100)
+    if z.get("rozrzut_broni") is not None:
+        w["bron"]["rozrzut"] = z["rozrzut_broni"]
     if z["pancerz"] != 0:
         w["pancerz_przedmiotow"] = max(0, w["pancerz_przedmiotow"] + z["pancerz"])
     if z.get("zaklecie") is not None and w["bron"].get("zaklecie") is None:

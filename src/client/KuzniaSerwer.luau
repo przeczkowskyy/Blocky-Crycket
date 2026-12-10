@@ -159,6 +159,9 @@ local function egzemplarzOkna(e: any): any
 	egz.ulepszen = tonumber(e.ulepszen) or 0
 	egz.mnoznik = tonumber(e.mnoznik) or 1
 	egz.oceny = if type(e.oceny) == "table" then table.clone(e.oceny) else {}
+	-- D-269: broń z kuźni — ocena obrażeń mnoży cały cios, a przedział ciosu ma własny rozrzut
+	egz.rozrzut = tonumber(e.rozrzut)
+	egz.mnoznikCiosu = tonumber(e.mnoznikCiosu)
 	return egz
 end
 
