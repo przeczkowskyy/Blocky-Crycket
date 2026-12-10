@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-10T22:26:05+01:00",
+ "aktualizacja": "2026-12-10T22:52:33+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -33,21 +33,6 @@
     "src/shared/SkillTreeData.luau",
     "src/server/Walka/**",
     "swiat/postacie/zbroje_gladkie*",
-    "studio:ZbrojeKota"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "stroje-pokazowe-sali",
-   "tytul": "Stroje pokazowe sali wyboru klas: modele 3D",
-   "stan": "w_toku",
-   "start": "2026-12-10T22:08:02+01:00",
-   "koniec_szacowany": "2026-12-11T01:08:02+01:00",
-   "aktualizacja": "2026-12-10T22:08:02+01:00",
-   "obszary": [
-    "swiat/postacie/zbroje_gladkie_sala*.py",
-    "src/client/ClassSelectClient.client.luau",
     "studio:ZbrojeKota"
    ],
    "kto": "Claude (przeczkowskyy)",
