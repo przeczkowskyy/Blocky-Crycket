@@ -1,0 +1,2083 @@
+{
+ "cialo": {
+  "pokrycie": {
+   "czlowiek": [
+    [
+     "bagno_zarodnikarz_helm",
+     "Head",
+     0.056
+    ],
+    [
+     "bagno_zarodnikarz_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "polbog": [
+    [
+     "bagno_zarodnikarz_helm",
+     "Head",
+     0.056
+    ],
+    [
+     "bagno_zarodnikarz_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "goblin": [
+    [
+     "bagno_zarodnikarz_helm",
+     "Head",
+     0.056
+    ],
+    [
+     "bagno_zarodnikarz_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "bagno_zarodnikarz_helm",
+     "Head",
+     0.056
+    ],
+    [
+     "bagno_zarodnikarz_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "elf": [
+    [
+     "bagno_zarodnikarz_helm",
+     "Head",
+     0.056
+    ],
+    [
+     "bagno_zarodnikarz_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "ork": [
+    [
+     "bagno_zarodnikarz_helm",
+     "Head",
+     0.056
+    ],
+    [
+     "bagno_zarodnikarz_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "demon": [
+    [
+     "bagno_zarodnikarz_helm",
+     "Head",
+     0.056
+    ],
+    [
+     "bagno_zarodnikarz_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ]
+  },
+  "spoczynek": {
+   "czlowiek": [],
+   "polbog": [],
+   "goblin": [],
+   "mroczny_elf": [],
+   "elf": [],
+   "ork": [],
+   "demon": [
+    [
+     "zamierzone",
+     "Head/Rog L1",
+     "bagno_zarodnikarz_helm/Helm",
+     0.084
+    ],
+    [
+     "zamierzone",
+     "Head/Rog L2",
+     "bagno_zarodnikarz_helm/Helm",
+     0.061
+    ],
+    [
+     "zamierzone",
+     "Head/Rog P1",
+     "bagno_zarodnikarz_helm/Helm",
+     0.084
+    ],
+    [
+     "zamierzone",
+     "Head/Rog P2",
+     "bagno_zarodnikarz_helm/Helm",
+     0.061
+    ]
+   ]
+  },
+  "ruch": {
+   "czlowiek": [
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.163,
+     "idle:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.135,
+     "idle:45"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Ogon pasek 2",
+     0.117,
+     "chod:12"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Ogon pasek 1",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Ogon pasek 2",
+     0.106,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     "RightLowerArm/Prega reka 0",
+     0.101,
+     "atak:15"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "Head/Glowa",
+     0.101,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     "RightLowerArm/Prega reka 1",
+     0.095,
+     "atak:15"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Prega reka 1",
+     0.092,
+     "atak:3"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "LeftLowerArm/Prega reka 1",
+     0.085,
+     "atak:3"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Ogon pasek 0",
+     0.085,
+     "skok:12"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "LeftLowerArm/Prega reka 1",
+     0.084,
+     "atak:9"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon pasek 0",
+     0.078,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon pasek 2",
+     0.073,
+     "idle:42"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.072,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon pasek 1",
+     0.07,
+     "bieg:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "LeftLowerArm/Prega reka 0",
+     0.068,
+     "atak:9"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Prega reka 0",
+     0.065,
+     "atak:18"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon koncowka",
+     0.065,
+     "skok:15"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon pasek",
+     0.064,
+     "idle:36"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.062,
+     "skok:0"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon srodek",
+     0.061,
+     "chod:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "RightUpperLeg/Nogawka",
+     0.06,
+     "bieg:3"
+    ]
+   ],
+   "polbog": [
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.163,
+     "idle:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.135,
+     "idle:45"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "Head/Glowa",
+     0.101,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "bagno_zarodnikarz_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.072,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon koncowka",
+     0.065,
+     "skok:15"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.062,
+     "skok:0"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon srodek",
+     0.061,
+     "chod:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "RightUpperLeg/Nogawka",
+     0.06,
+     "bieg:3"
+    ]
+   ],
+   "goblin": [
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "TailTip/Ogon kepka 2",
+     0.19,
+     "atak:21"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon c",
+     0.156,
+     "idle:0"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon kepka 2",
+     0.153,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon kepka 0",
+     0.146,
+     "bieg:9"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon kepka 1",
+     0.142,
+     "idle:54"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Ogon kepka 2",
+     0.142,
+     "chod:18"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Ogon kepka 0",
+     0.136,
+     "idle:48"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "Head/Lata bok L1",
+     0.132,
+     "skok:12"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Ogon kepka 1",
+     0.126,
+     "atak:18"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "TailTip/Ogon kepka 0",
+     0.122,
+     "atak:18"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Ogon c",
+     0.109,
+     "chod:12"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "Head/Lata bok L1",
+     0.108,
+     "skok:9"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Ogon b",
+     0.103,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Ogon b",
+     0.101,
+     "skok:9"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "Head/Glowa",
+     0.101,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "Head/Lata bok L1",
+     0.096,
+     "skok:3"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "LeftLowerArm/Lata reka",
+     0.093,
+     "atak:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "Head/Lata bok P1",
+     0.091,
+     "idle:9"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon b",
+     0.083,
+     "idle:45"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Ogon c",
+     0.081,
+     "skok:9"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.08,
+     "chod:0"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon kepka 1",
+     0.08,
+     "skok:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon a",
+     0.079,
+     "idle:48"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon kepka 0",
+     0.077,
+     "skok:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon c",
+     0.076,
+     "skok:12"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     "RightLowerArm/Lata reka",
+     0.074,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "Head/Lata bok L2",
+     0.071,
+     "skok:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Lata reka",
+     0.07,
+     "atak:3"
+    ],
+    [
+     "bagno_zarodnikarz_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.065,
+     "chod:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "LeftLowerArm/Lata reka",
+     0.063,
+     "atak:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon kepka 2",
+     0.063,
+     "skok:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.062,
+     "skok:0"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon b",
+     0.06,
+     "atak:21"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "RightUpperLeg/Nogawka",
+     0.06,
+     "bieg:3"
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Plomyk srodek",
+     0.154,
+     "idle:54"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Plomyk",
+     0.139,
+     "idle:24"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Plomyk",
+     0.125,
+     "idle:36"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Plomyk jezyk 1",
+     0.125,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Plomyk srodek",
+     0.117,
+     "atak:21"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Plomyk srodek",
+     0.116,
+     "idle:36"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Plomyk jezyk 1",
+     0.113,
+     "skok:15"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Runa 1",
+     0.11,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Plomyk jezyk 0",
+     0.103,
+     "chod:18"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Plomyk",
+     0.101,
+     "atak:24"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "Head/Glowa",
+     0.101,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Plomyk jezyk 1",
+     0.095,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "LeftLowerArm/Runa 1",
+     0.087,
+     "atak:3"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     "RightLowerArm/Runa 0",
+     0.086,
+     "atak:9"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Plomyk jezyk 0",
+     0.086,
+     "atak:18"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon srodek",
+     0.081,
+     "bieg:6"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "LeftLowerArm/Runa 1",
+     0.08,
+     "atak:9"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.078,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     "RightLowerArm/Runa 1",
+     0.076,
+     "atak:9"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.072,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Plomyk jezyk 0",
+     0.063,
+     "skok:12"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.062,
+     "atak:21"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.062,
+     "skok:0"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "RightUpperLeg/Nogawka",
+     0.06,
+     "bieg:3"
+    ]
+   ],
+   "elf": [
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "TailTip/Kita czubek",
+     0.217,
+     "atak:18"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Kita",
+     0.149,
+     "idle:24"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Kita zabek 2",
+     0.139,
+     "bieg:9"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Kita zabek",
+     0.133,
+     "idle:48"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Kita czubek",
+     0.127,
+     "idle:36"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Kita czubek",
+     0.114,
+     "bieg:9"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Kita",
+     0.11,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Kita zabek 2",
+     0.109,
+     "chod:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Kita zabek",
+     0.105,
+     "atak:24"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "Head/Glowa",
+     0.101,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "bagno_zarodnikarz_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.095,
+     "chod:6"
+    ],
+    [
+     "bagno_zarodnikarz_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.091,
+     "chod:3"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Kita",
+     0.088,
+     "bieg:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Kita zabek",
+     0.086,
+     "skok:9"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Kita czubek",
+     0.078,
+     "skok:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.064,
+     "bieg:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.062,
+     "skok:0"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "RightUpperLeg/Nogawka",
+     0.06,
+     "bieg:3"
+    ]
+   ],
+   "ork": [
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.163,
+     "idle:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.135,
+     "idle:45"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Ogon pasek 2",
+     0.117,
+     "chod:12"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Ogon pasek 1",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Ogon pasek 2",
+     0.106,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "Head/Glowa",
+     0.101,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "LeftLowerLeg/Lydka",
+     0.085,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "RightLowerLeg/Lydka",
+     0.085,
+     "bieg:9"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Ogon pasek 0",
+     0.085,
+     "skok:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon pasek 0",
+     0.078,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon pasek 2",
+     0.073,
+     "idle:42"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.072,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon pasek 1",
+     0.07,
+     "bieg:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon koncowka",
+     0.065,
+     "skok:15"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon pasek",
+     0.064,
+     "idle:36"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.062,
+     "skok:0"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon srodek",
+     0.061,
+     "chod:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "RightUpperLeg/Nogawka",
+     0.06,
+     "bieg:3"
+    ]
+   ],
+   "demon": [
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Grot ogona",
+     0.102,
+     "atak:18"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "TailTip/Grot ogona",
+     0.101,
+     "chod:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.076,
+     "chod:0"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon srodek",
+     0.076,
+     "idle:36"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.068,
+     "atak:21"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Grot ogona",
+     0.067,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.062,
+     "chod:3"
+    ]
+   ]
+  },
+  "ruchome": {},
+  "ruch_potwierdzone": {
+   "czlowiek": [
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.163,
+     "idle:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.135,
+     "idle:45"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "Head/Glowa",
+     0.101,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Prega reka 1",
+     0.092,
+     "atak:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "LeftLowerArm/Prega reka 1",
+     0.085,
+     "atak:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon pasek 0",
+     0.078,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon pasek 2",
+     0.073,
+     "idle:42"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.072,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon pasek 1",
+     0.07,
+     "bieg:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "LeftLowerArm/Prega reka 0",
+     0.068,
+     "atak:9"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Prega reka 0",
+     0.065,
+     "atak:18"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon koncowka",
+     0.065,
+     "skok:15"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon pasek",
+     0.064,
+     "idle:36"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.062,
+     "skok:0"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon srodek",
+     0.061,
+     "chod:12"
+    ]
+   ],
+   "polbog": [
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.163,
+     "idle:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.135,
+     "idle:45"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "Head/Glowa",
+     0.101,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.072,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon koncowka",
+     0.065,
+     "skok:15"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.062,
+     "skok:0"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon srodek",
+     0.061,
+     "chod:12"
+    ]
+   ],
+   "goblin": [
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "TailTip/Ogon kepka 2",
+     0.19,
+     "atak:21"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon c",
+     0.156,
+     "idle:0"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon kepka 2",
+     0.153,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon kepka 0",
+     0.146,
+     "bieg:9"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon kepka 1",
+     0.142,
+     "idle:54"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "Head/Lata bok L1",
+     0.132,
+     "skok:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "TailTip/Ogon kepka 0",
+     0.122,
+     "atak:18"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "Head/Glowa",
+     0.101,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "Head/Lata bok L1",
+     0.096,
+     "skok:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "Head/Lata bok P1",
+     0.091,
+     "idle:9"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon b",
+     0.083,
+     "idle:45"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.08,
+     "chod:0"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon kepka 1",
+     0.08,
+     "skok:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon a",
+     0.079,
+     "idle:48"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon kepka 0",
+     0.077,
+     "skok:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon c",
+     0.076,
+     "skok:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Lata reka",
+     0.07,
+     "atak:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "LeftLowerArm/Lata reka",
+     0.063,
+     "atak:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon kepka 2",
+     0.063,
+     "skok:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Plomyk srodek",
+     0.154,
+     "idle:54"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Plomyk",
+     0.139,
+     "idle:24"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Plomyk jezyk 1",
+     0.125,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Runa 1",
+     0.11,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "Head/Glowa",
+     0.101,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "LeftLowerArm/Runa 1",
+     0.087,
+     "atak:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Plomyk jezyk 0",
+     0.086,
+     "atak:18"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon srodek",
+     0.081,
+     "bieg:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.072,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Plomyk jezyk 0",
+     0.063,
+     "skok:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "elf": [
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "TailTip/Kita czubek",
+     0.217,
+     "atak:18"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Kita",
+     0.149,
+     "idle:24"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Kita zabek 2",
+     0.139,
+     "bieg:9"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Kita czubek",
+     0.114,
+     "bieg:9"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Kita zabek",
+     0.105,
+     "atak:24"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "Head/Glowa",
+     0.101,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Kita zabek",
+     0.086,
+     "skok:9"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.064,
+     "bieg:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "ork": [
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.163,
+     "idle:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.135,
+     "idle:45"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "Head/Glowa",
+     0.101,
+     "bieg:3"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon pasek 0",
+     0.078,
+     "chod:15"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Ogon pasek 2",
+     0.073,
+     "idle:42"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.072,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon pasek 1",
+     0.07,
+     "bieg:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon koncowka",
+     0.065,
+     "skok:15"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon pasek",
+     0.064,
+     "idle:36"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.062,
+     "skok:0"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon srodek",
+     0.061,
+     "chod:12"
+    ]
+   ],
+   "demon": [
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "TailTip/Grot ogona",
+     0.102,
+     "atak:18"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.076,
+     "chod:0"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Ogon srodek",
+     0.076,
+     "idle:36"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata_Dol",
+     "TailTip/Grot ogona",
+     0.067,
+     "chod:15"
+    ]
+   ]
+  }
+ },
+ "warstwy": {
+  "czlowiek": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     0.289,
+     "atak:4"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     0.256,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     0.133,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     0.13,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "bagno_zarodnikarz_pas/Pas",
+     0.106,
+     "bieg:12"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "bagno_zarodnikarz_klata/Rekaw",
+     0.1,
+     "bieg:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw (P)",
+     "bagno_zarodnikarz_pas/Pas",
+     0.09,
+     "bieg:8"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "bagno_zarodnikarz_klata/Rekaw (P)",
+     0.08,
+     "bieg:8"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "bagno_zarodnikarz_buty/But_Stopa",
+     0.072,
+     "skok:16"
+    ],
+    [
+     "bagno_zarodnikarz_buty/But_Stopa",
+     "bagno_zarodnikarz_klata/Szata",
+     0.072,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.342,
+    "ręka przy boku": 0.286,
+    "pod spodem": 0.299
+   }
+  },
+  "polbog": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     0.289,
+     "atak:4"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     0.256,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     0.133,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     0.13,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "bagno_zarodnikarz_pas/Pas",
+     0.106,
+     "bieg:12"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "bagno_zarodnikarz_klata/Rekaw",
+     0.1,
+     "bieg:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw (P)",
+     "bagno_zarodnikarz_pas/Pas",
+     0.09,
+     "bieg:8"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "bagno_zarodnikarz_klata/Rekaw (P)",
+     0.08,
+     "bieg:8"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "bagno_zarodnikarz_buty/But_Stopa",
+     0.072,
+     "skok:16"
+    ],
+    [
+     "bagno_zarodnikarz_buty/But_Stopa",
+     "bagno_zarodnikarz_klata/Szata",
+     0.072,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.342,
+    "ręka przy boku": 0.286,
+    "pod spodem": 0.299
+   }
+  },
+  "goblin": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     0.289,
+     "atak:4"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     0.256,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     0.133,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     0.13,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "bagno_zarodnikarz_pas/Pas",
+     0.106,
+     "bieg:12"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "bagno_zarodnikarz_klata/Rekaw",
+     0.1,
+     "bieg:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw (P)",
+     "bagno_zarodnikarz_pas/Pas",
+     0.09,
+     "bieg:8"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "bagno_zarodnikarz_klata/Rekaw (P)",
+     0.08,
+     "bieg:8"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "bagno_zarodnikarz_buty/But_Stopa",
+     0.072,
+     "skok:16"
+    ],
+    [
+     "bagno_zarodnikarz_buty/But_Stopa",
+     "bagno_zarodnikarz_klata/Szata",
+     0.072,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.342,
+    "ręka przy boku": 0.286,
+    "pod spodem": 0.299
+   }
+  },
+  "mroczny_elf": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     0.289,
+     "atak:4"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     0.256,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     0.133,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     0.13,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "bagno_zarodnikarz_pas/Pas",
+     0.106,
+     "bieg:12"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "bagno_zarodnikarz_klata/Rekaw",
+     0.1,
+     "bieg:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw (P)",
+     "bagno_zarodnikarz_pas/Pas",
+     0.09,
+     "bieg:8"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "bagno_zarodnikarz_klata/Rekaw (P)",
+     0.08,
+     "bieg:8"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "bagno_zarodnikarz_buty/But_Stopa",
+     0.072,
+     "skok:16"
+    ],
+    [
+     "bagno_zarodnikarz_buty/But_Stopa",
+     "bagno_zarodnikarz_klata/Szata",
+     0.072,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.342,
+    "ręka przy boku": 0.286,
+    "pod spodem": 0.299
+   }
+  },
+  "elf": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     0.289,
+     "atak:4"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     0.256,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     0.133,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     0.13,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "bagno_zarodnikarz_pas/Pas",
+     0.106,
+     "bieg:12"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "bagno_zarodnikarz_klata/Rekaw",
+     0.1,
+     "bieg:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw (P)",
+     "bagno_zarodnikarz_pas/Pas",
+     0.09,
+     "bieg:8"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "bagno_zarodnikarz_klata/Rekaw (P)",
+     0.08,
+     "bieg:8"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "bagno_zarodnikarz_buty/But_Stopa",
+     0.072,
+     "skok:16"
+    ],
+    [
+     "bagno_zarodnikarz_buty/But_Stopa",
+     "bagno_zarodnikarz_klata/Szata",
+     0.072,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.342,
+    "ręka przy boku": 0.286,
+    "pod spodem": 0.299
+   }
+  },
+  "ork": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     0.289,
+     "atak:4"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     0.256,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     0.133,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     0.13,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "bagno_zarodnikarz_pas/Pas",
+     0.106,
+     "bieg:12"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "bagno_zarodnikarz_klata/Rekaw",
+     0.1,
+     "bieg:12"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw (P)",
+     "bagno_zarodnikarz_pas/Pas",
+     0.09,
+     "bieg:8"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "bagno_zarodnikarz_klata/Rekaw (P)",
+     0.08,
+     "bieg:8"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Szata",
+     "bagno_zarodnikarz_buty/But_Stopa",
+     0.072,
+     "skok:16"
+    ],
+    [
+     "bagno_zarodnikarz_buty/But_Stopa",
+     "bagno_zarodnikarz_klata/Szata",
+     0.072,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.342,
+    "ręka przy boku": 0.286,
+    "pod spodem": 0.299
+   }
+  },
+  "demon": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     0.289,
+     "atak:4"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora (P)",
+     "bagno_zarodnikarz_rekawice/Rekawica (P)",
+     0.256,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     0.133,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw_Gora",
+     "bagno_zarodnikarz_rekawice/Rekawica",
+     0.13,
+     "atak:6"
+    ],
+    [
+     "bagno_zarodnikarz_klata/Rekaw",
+     "bagno_zarodnikarz_pas/Pas",
+     0.084,
+     "chod:6"
+    ],
+    [
+     "bagno_zarodnikarz_pas/Pas",
+     "bagno_zarodnikarz_klata/Rekaw",
+     0.082,
+     "chod:6"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.342,
+    "ręka przy boku": 0.286,
+    "pod spodem": 0.299
+   }
+  }
+ }
+}

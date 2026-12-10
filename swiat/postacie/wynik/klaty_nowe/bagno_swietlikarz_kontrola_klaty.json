@@ -1,0 +1,2353 @@
+{
+ "cialo": {
+  "pokrycie": {
+   "czlowiek": [
+    [
+     "bagno_swietlikarz_helm",
+     "Head",
+     0.066
+    ],
+    [
+     "bagno_swietlikarz_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "polbog": [
+    [
+     "bagno_swietlikarz_helm",
+     "Head",
+     0.066
+    ],
+    [
+     "bagno_swietlikarz_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "goblin": [
+    [
+     "bagno_swietlikarz_helm",
+     "Head",
+     0.066
+    ],
+    [
+     "bagno_swietlikarz_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "bagno_swietlikarz_helm",
+     "Head",
+     0.066
+    ],
+    [
+     "bagno_swietlikarz_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "elf": [
+    [
+     "bagno_swietlikarz_helm",
+     "Head",
+     0.066
+    ],
+    [
+     "bagno_swietlikarz_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "ork": [
+    [
+     "bagno_swietlikarz_helm",
+     "Head",
+     0.066
+    ],
+    [
+     "bagno_swietlikarz_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "demon": [
+    [
+     "bagno_swietlikarz_helm",
+     "Head",
+     0.066
+    ],
+    [
+     "bagno_swietlikarz_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ]
+  },
+  "spoczynek": {
+   "czlowiek": [],
+   "polbog": [
+    [
+     "zamierzone",
+     "Head/Aureola 13",
+     "bagno_swietlikarz_helm/Helm",
+     0.083
+    ]
+   ],
+   "goblin": [],
+   "mroczny_elf": [],
+   "elf": [],
+   "ork": [],
+   "demon": [
+    [
+     "zamierzone",
+     "Head/Rog L2",
+     "bagno_swietlikarz_helm/Helm",
+     0.088
+    ],
+    [
+     "zamierzone",
+     "Head/Rog L3",
+     "bagno_swietlikarz_helm/Helm",
+     0.086
+    ]
+   ]
+  },
+  "ruch": {
+   "czlowiek": [
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "TailTip/Ogon koncowka",
+     0.2,
+     "idle:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "LeftLowerArm/Prega reka 1",
+     0.2,
+     "idle:21"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Was P1",
+     0.2,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon pasek 1",
+     0.2,
+     "skok:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Ogon srodek",
+     0.199,
+     "idle:48"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Ogon koncowka",
+     0.198,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon pasek 1",
+     0.197,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "LeftLowerArm/Futro przedramie",
+     0.197,
+     "skok:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "TailTip/Ogon srodek",
+     0.193,
+     "bieg:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon srodek",
+     0.191,
+     "bieg:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon koncowka",
+     0.18,
+     "skok:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Ogon pasek 2",
+     0.175,
+     "skok:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon pasek 2",
+     0.175,
+     "bieg:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "LeftLowerArm/Prega reka 0",
+     0.158,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "RightLowerArm/Prega reka 0",
+     0.134,
+     "atak:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "RightUpperLeg/Nogawka",
+     0.134,
+     "bieg:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "RightLowerArm/Prega reka 1",
+     0.131,
+     "atak:9"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     "Head/Prega bok P2",
+     0.123,
+     "bieg:9"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Ogon pasek 2",
+     0.117,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "RightLowerArm/Futro przedramie",
+     0.117,
+     "atak:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "TailTip/Ogon koncowka",
+     0.116,
+     "atak:18"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon koncowka",
+     0.113,
+     "skok:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon pasek 0",
+     0.111,
+     "atak:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon pasek 2",
+     0.108,
+     "bieg:6"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Ogon pasek 1",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Ogon pasek 2",
+     0.106,
+     "chod:15"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     "RightLowerArm/Prega reka 0",
+     0.101,
+     "atak:15"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon pasek 0",
+     0.1,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon srodek",
+     0.097,
+     "idle:48"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     "RightLowerArm/Prega reka 1",
+     0.095,
+     "atak:15"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "RightLowerArm/Futro przedramie",
+     0.086,
+     "idle:51"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Ogon pasek 0",
+     0.085,
+     "skok:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "RightUpperLeg/Nogawka",
+     0.084,
+     "atak:15"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "LeftLowerArm/Prega reka 1",
+     0.084,
+     "atak:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "Tail/Ogon nasada",
+     0.081,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Oko obrys P",
+     0.072,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "LeftLowerArm/Prega reka 0",
+     0.071,
+     "atak:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Prega reka 0",
+     0.068,
+     "atak:18"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Tail/Ogon nasada",
+     0.062,
+     "bieg:6"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.061,
+     "idle:51"
+    ]
+   ],
+   "polbog": [
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "TailTip/Ogon koncowka",
+     0.2,
+     "idle:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Was P2",
+     0.2,
+     "idle:30"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Was P1",
+     0.2,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Ogon srodek",
+     0.199,
+     "idle:48"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Ogon koncowka",
+     0.198,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "LeftLowerArm/Futro przedramie",
+     0.197,
+     "skok:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "TailTip/Ogon srodek",
+     0.193,
+     "bieg:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon srodek",
+     0.191,
+     "bieg:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon koncowka",
+     0.18,
+     "skok:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Prega policzek L0",
+     0.173,
+     "chod:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Prega policzek P0",
+     0.147,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "RightUpperLeg/Nogawka",
+     0.134,
+     "bieg:9"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "RightLowerArm/Futro przedramie",
+     0.117,
+     "atak:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "TailTip/Ogon koncowka",
+     0.116,
+     "atak:18"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon koncowka",
+     0.113,
+     "skok:12"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon srodek",
+     0.097,
+     "idle:48"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Oko P",
+     0.092,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "RightLowerArm/Futro przedramie",
+     0.086,
+     "idle:51"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "RightUpperLeg/Nogawka",
+     0.084,
+     "atak:15"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "Tail/Ogon nasada",
+     0.081,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Oko obrys P",
+     0.08,
+     "idle:3"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Tail/Ogon nasada",
+     0.062,
+     "bieg:6"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.061,
+     "idle:51"
+    ]
+   ],
+   "goblin": [
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "TailTip/Ogon kepka 2",
+     0.213,
+     "atak:21"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Ogon kepka 2",
+     0.2,
+     "idle:18"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Was L2a",
+     0.2,
+     "idle:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon kepka 1",
+     0.2,
+     "skok:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Lata przod 2",
+     0.2,
+     "idle:33"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Ogon kepka 0",
+     0.2,
+     "idle:36"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Lata bok P1",
+     0.199,
+     "spadanie:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon kepka 0",
+     0.199,
+     "skok:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Was P1a",
+     0.199,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Ogon c",
+     0.198,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Ogon kepka 1",
+     0.198,
+     "idle:42"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon kepka 2",
+     0.198,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "LeftLowerArm/Futro przedramie",
+     0.197,
+     "skok:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Was P0a",
+     0.196,
+     "atak:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "LeftLowerArm/Lata reka",
+     0.196,
+     "atak:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "Head/Lata tyl 1",
+     0.194,
+     "spadanie:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Was P2b",
+     0.192,
+     "idle:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "TailTip/Ogon kepka 0",
+     0.189,
+     "idle:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "TailTip/Ogon kepka 2",
+     0.177,
+     "chod:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "Head/Lata bok L1",
+     0.162,
+     "skok:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "RightLowerArm/Lata reka",
+     0.154,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Ogon kepka 2",
+     0.142,
+     "chod:18"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon c",
+     0.139,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Ogon kepka 0",
+     0.136,
+     "idle:48"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     "Head/Lata bok P1",
+     0.134,
+     "atak:24"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "RightUpperLeg/Nogawka",
+     0.134,
+     "bieg:9"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Ogon kepka 1",
+     0.126,
+     "atak:18"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon kepka 1",
+     0.125,
+     "skok:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon b",
+     0.122,
+     "skok:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "RightLowerArm/Futro przedramie",
+     0.117,
+     "atak:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "TailTip/Ogon b",
+     0.114,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon a",
+     0.111,
+     "skok:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "TailTip/Ogon kepka 1",
+     0.111,
+     "bieg:6"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Ogon c",
+     0.109,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "TailTip/Ogon c",
+     0.108,
+     "atak:21"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "Head/Lata bok L1",
+     0.108,
+     "skok:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon b",
+     0.107,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon c",
+     0.107,
+     "skok:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon kepka 0",
+     0.107,
+     "skok:12"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Ogon b",
+     0.103,
+     "chod:15"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Ogon b",
+     0.1,
+     "skok:15"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Oko P",
+     0.093,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "LeftLowerArm/Lata reka",
+     0.093,
+     "atak:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Oko obrys P",
+     0.09,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "RightLowerArm/Futro przedramie",
+     0.086,
+     "idle:51"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "RightUpperLeg/Nogawka",
+     0.084,
+     "atak:15"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Ogon c",
+     0.081,
+     "skok:9"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     "RightLowerArm/Lata reka",
+     0.074,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "LeftLowerArm/Lata reka",
+     0.073,
+     "atak:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Lata reka",
+     0.072,
+     "atak:3"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "Head/Lata bok L2",
+     0.071,
+     "skok:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Tail/Ogon nasada",
+     0.07,
+     "bieg:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon kepka 2",
+     0.07,
+     "skok:9"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.065,
+     "chod:3"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "TailTip/Plomyk",
+     0.2,
+     "idle:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Was P2",
+     0.2,
+     "idle:30"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Was P1",
+     0.2,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "TailTip/Plomyk jezyk 1",
+     0.2,
+     "idle:36"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Plomyk",
+     0.2,
+     "chod:15"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Plomyk srodek",
+     0.198,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon srodek",
+     0.197,
+     "chod:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "LeftLowerArm/Runa 0",
+     0.197,
+     "atak:15"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "LeftLowerArm/Futro przedramie",
+     0.197,
+     "skok:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "LeftLowerArm/Runa 1",
+     0.188,
+     "atak:15"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Plomyk",
+     0.186,
+     "bieg:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Plomyk jezyk 1",
+     0.179,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Plomyk jezyk 0",
+     0.175,
+     "idle:27"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Plomyk srodek",
+     0.175,
+     "bieg:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "TailTip/Plomyk jezyk 1",
+     0.17,
+     "idle:15"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon srodek",
+     0.161,
+     "bieg:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Plomyk jezyk 1",
+     0.146,
+     "bieg:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "RightLowerArm/Runa 0",
+     0.14,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Plomyk",
+     0.134,
+     "skok:15"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "RightUpperLeg/Nogawka",
+     0.134,
+     "bieg:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Runa 1",
+     0.132,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Plomyk",
+     0.125,
+     "idle:36"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Plomyk jezyk 0",
+     0.123,
+     "idle:33"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "LeftLowerArm/Runa 1",
+     0.122,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Plomyk srodek",
+     0.117,
+     "atak:21"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "RightLowerArm/Futro przedramie",
+     0.117,
+     "atak:9"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Plomyk srodek",
+     0.116,
+     "idle:36"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Plomyk jezyk 1",
+     0.113,
+     "skok:15"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Plomyk jezyk 0",
+     0.103,
+     "chod:18"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Plomyk srodek",
+     0.102,
+     "bieg:9"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Plomyk",
+     0.101,
+     "atak:24"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Plomyk jezyk 1",
+     0.095,
+     "chod:15"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Oko P",
+     0.091,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Oko obrys P",
+     0.088,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "RightLowerArm/Futro przedramie",
+     0.086,
+     "idle:51"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     "RightLowerArm/Runa 0",
+     0.086,
+     "atak:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "RightUpperLeg/Nogawka",
+     0.084,
+     "atak:15"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Pazur P0",
+     0.082,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "LeftLowerArm/Runa 1",
+     0.08,
+     "atak:9"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.078,
+     "chod:15"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     "RightLowerArm/Runa 1",
+     0.076,
+     "atak:9"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.062,
+     "atak:21"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "elf": [
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "TailTip/Kita czubek",
+     0.237,
+     "atak:18"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "TailTip/Kita",
+     0.2,
+     "idle:42"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "TailTip/Kita zabek 2",
+     0.2,
+     "idle:42"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Was P2",
+     0.2,
+     "idle:30"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Was P1",
+     0.2,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Kita czubek",
+     0.2,
+     "skok:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Kita",
+     0.199,
+     "bieg:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Kita czubek",
+     0.199,
+     "bieg:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "TailTip/Kita",
+     0.199,
+     "bieg:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Kita zabek",
+     0.199,
+     "atak:21"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "LeftLowerArm/Futro przedramie",
+     0.197,
+     "skok:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Kita zabek",
+     0.196,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Kita zabek 2",
+     0.178,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "TailTip/Kita zabek 2",
+     0.139,
+     "idle:27"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "RightUpperLeg/Nogawka",
+     0.134,
+     "bieg:9"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Kita zabek",
+     0.133,
+     "idle:48"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Kita czubek",
+     0.127,
+     "idle:36"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Kita zabek",
+     0.126,
+     "chod:15"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "RightLowerArm/Futro przedramie",
+     0.117,
+     "atak:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Kita czubek",
+     0.116,
+     "idle:27"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Kita",
+     0.11,
+     "chod:15"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Kita zabek 2",
+     0.109,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.095,
+     "chod:6"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.091,
+     "chod:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Kita zabek 2",
+     0.091,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "Tail/Ogon nasada",
+     0.091,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Kita",
+     0.088,
+     "bieg:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "RightLowerArm/Futro przedramie",
+     0.086,
+     "idle:51"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "RightUpperLeg/Nogawka",
+     0.084,
+     "atak:15"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:9"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Kita czubek",
+     0.078,
+     "skok:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "LowerTorso/Ogon u nasady",
+     0.074,
+     "atak:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Tail/Ogon nasada",
+     0.067,
+     "bieg:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Oko P",
+     0.065,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "ork": [
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "TailTip/Ogon koncowka",
+     0.2,
+     "idle:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Was P1",
+     0.2,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon pasek 1",
+     0.2,
+     "skok:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Ogon srodek",
+     0.199,
+     "idle:48"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Ogon koncowka",
+     0.198,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon pasek 1",
+     0.197,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "LeftLowerArm/Futro przedramie",
+     0.197,
+     "skok:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "TailTip/Ogon srodek",
+     0.193,
+     "bieg:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "LowerTorso/Pas",
+     0.192,
+     "bieg:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon srodek",
+     0.191,
+     "bieg:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon koncowka",
+     0.18,
+     "skok:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "TailTip/Ogon pasek 2",
+     0.175,
+     "skok:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon pasek 2",
+     0.175,
+     "bieg:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Prega policzek L0",
+     0.173,
+     "chod:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Prega policzek P0",
+     0.147,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna",
+     "RightUpperLeg/Nogawka",
+     0.134,
+     "bieg:9"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Ogon pasek 2",
+     0.117,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "RightLowerArm/Futro przedramie",
+     0.117,
+     "atak:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "TailTip/Ogon koncowka",
+     0.116,
+     "atak:18"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon koncowka",
+     0.113,
+     "skok:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon pasek 0",
+     0.111,
+     "atak:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon pasek 2",
+     0.108,
+     "bieg:6"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Ogon pasek 1",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Ogon pasek 2",
+     0.106,
+     "chod:15"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon pasek 0",
+     0.1,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon srodek",
+     0.097,
+     "idle:48"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Oko P",
+     0.089,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Oko obrys P",
+     0.087,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "RightLowerArm/Futro przedramie",
+     0.086,
+     "idle:51"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Ogon pasek 0",
+     0.085,
+     "skok:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "RightUpperLeg/Nogawka",
+     0.084,
+     "atak:15"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "Tail/Ogon nasada",
+     0.081,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "LowerTorso/Klamra srodek",
+     0.062,
+     "atak:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Tail/Ogon nasada",
+     0.062,
+     "bieg:6"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "Tail/Ogon nasada",
+     0.061,
+     "idle:51"
+    ]
+   ],
+   "demon": [
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Was P2",
+     0.2,
+     "idle:30"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Ogon srodek",
+     0.2,
+     "idle:42"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Was P1",
+     0.2,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "TailTip/Ogon srodek",
+     0.177,
+     "atak:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Prega policzek L0",
+     0.173,
+     "chod:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     "Head/Prega bok P2",
+     0.152,
+     "chod:15"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Prega policzek P0",
+     0.147,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "TailTip/Grot ogona",
+     0.14,
+     "idle:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "RightLowerArm/Futro przedramie",
+     0.117,
+     "atak:9"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "TailTip/Grot ogona",
+     0.101,
+     "chod:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Oko P",
+     0.088,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "RightLowerArm/Futro przedramie",
+     0.086,
+     "idle:51"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Oko obrys P",
+     0.086,
+     "idle:9"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata_Dol",
+     "RightUpperLeg/Nogawka",
+     0.084,
+     "atak:15"
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.068,
+     "atak:21"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "Head/Oko obrys L",
+     0.063,
+     "idle:39"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.062,
+     "chod:3"
+    ]
+   ]
+  },
+  "ruchome": {
+   "bagno_swietlikarz_klata/Peleryna": {
+    "cialo": [
+     0.063,
+     "ork",
+     "LowerTorso/Pas",
+     34.16
+    ],
+    "zbroja": [
+     0.037,
+     "bagno_swietlikarz_klata/Szata",
+     39.15
+    ],
+    "klipy": [
+     0.081,
+     "ork",
+     "LowerTorso/Pas",
+     "atak:6"
+    ]
+   },
+   "bagno_swietlikarz_klata/Peleryna_Dol": {
+    "cialo": [
+     0.079,
+     "ork",
+     "LowerTorso/Pas",
+     29.71
+    ],
+    "zbroja": [
+     0.057,
+     "bagno_swietlikarz_pas/Pas",
+     18.89
+    ],
+    "klipy": [
+     0.105,
+     "ork",
+     "TailTip/Ogon srodek",
+     "bieg:12"
+    ]
+   }
+  },
+  "ruch_potwierdzone": {
+   "czlowiek": [
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "LeftLowerArm/Prega reka 0",
+     0.071,
+     "atak:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Prega reka 0",
+     0.068,
+     "atak:18"
+    ]
+   ],
+   "polbog": [],
+   "goblin": [
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "TailTip/Ogon kepka 2",
+     0.213,
+     "atak:21"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "Head/Lata bok L1",
+     0.162,
+     "skok:12"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "LeftLowerArm/Lata reka",
+     0.073,
+     "atak:3"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Lata reka",
+     0.072,
+     "atak:3"
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Runa 1",
+     0.132,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "LeftLowerArm/Runa 1",
+     0.122,
+     "atak:6"
+    ]
+   ],
+   "elf": [
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "TailTip/Kita czubek",
+     0.237,
+     "atak:18"
+    ]
+   ],
+   "ork": [],
+   "demon": []
+  }
+ },
+ "warstwy": {
+  "czlowiek": {
+   "spoczynek": [
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "bagno_swietlikarz_pas/Pas",
+     0.127
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     0.1
+    ]
+   ],
+   "ruch": [
+    [
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     0.3,
+     "atak:10"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     0.253,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     0.164,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "bagno_swietlikarz_rekawice/Rekawica",
+     0.154,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "bagno_swietlikarz_buty/But_Stopa",
+     0.114,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     0.098,
+     "skok:16"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "bagno_swietlikarz_klata/Szata",
+     0.095,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "bagno_swietlikarz_buty/But_Stopa",
+     0.089,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.249,
+    "ręka przy boku": 0.246,
+    "pod spodem": 0.127
+   }
+  },
+  "polbog": {
+   "spoczynek": [
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "bagno_swietlikarz_pas/Pas",
+     0.127
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     0.1
+    ]
+   ],
+   "ruch": [
+    [
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     0.3,
+     "atak:10"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     0.253,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     0.164,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "bagno_swietlikarz_rekawice/Rekawica",
+     0.154,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "bagno_swietlikarz_buty/But_Stopa",
+     0.114,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     0.098,
+     "skok:16"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "bagno_swietlikarz_klata/Szata",
+     0.095,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "bagno_swietlikarz_buty/But_Stopa",
+     0.089,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.249,
+    "ręka przy boku": 0.246,
+    "pod spodem": 0.127
+   }
+  },
+  "goblin": {
+   "spoczynek": [
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "bagno_swietlikarz_pas/Pas",
+     0.127
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     0.1
+    ]
+   ],
+   "ruch": [
+    [
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     0.3,
+     "atak:10"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     0.253,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     0.164,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "bagno_swietlikarz_rekawice/Rekawica",
+     0.154,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "bagno_swietlikarz_buty/But_Stopa",
+     0.114,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     0.098,
+     "skok:16"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "bagno_swietlikarz_klata/Szata",
+     0.095,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "bagno_swietlikarz_buty/But_Stopa",
+     0.089,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.249,
+    "ręka przy boku": 0.246,
+    "pod spodem": 0.127
+   }
+  },
+  "mroczny_elf": {
+   "spoczynek": [
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "bagno_swietlikarz_pas/Pas",
+     0.127
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     0.1
+    ]
+   ],
+   "ruch": [
+    [
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     0.3,
+     "atak:10"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     0.253,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     0.164,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "bagno_swietlikarz_rekawice/Rekawica",
+     0.154,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "bagno_swietlikarz_buty/But_Stopa",
+     0.114,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     0.098,
+     "skok:16"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "bagno_swietlikarz_klata/Szata",
+     0.095,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "bagno_swietlikarz_buty/But_Stopa",
+     0.089,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.249,
+    "ręka przy boku": 0.246,
+    "pod spodem": 0.127
+   }
+  },
+  "elf": {
+   "spoczynek": [
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "bagno_swietlikarz_pas/Pas",
+     0.127
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     0.1
+    ]
+   ],
+   "ruch": [
+    [
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     0.3,
+     "atak:10"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     0.253,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     0.164,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "bagno_swietlikarz_rekawice/Rekawica",
+     0.154,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "bagno_swietlikarz_buty/But_Stopa",
+     0.114,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     0.098,
+     "skok:16"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "bagno_swietlikarz_klata/Szata",
+     0.095,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "bagno_swietlikarz_buty/But_Stopa",
+     0.089,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.249,
+    "ręka przy boku": 0.246,
+    "pod spodem": 0.127
+   }
+  },
+  "ork": {
+   "spoczynek": [
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "bagno_swietlikarz_pas/Pas",
+     0.127
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     0.1
+    ]
+   ],
+   "ruch": [
+    [
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     0.3,
+     "atak:10"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     0.253,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     0.164,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "bagno_swietlikarz_rekawice/Rekawica",
+     0.154,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "bagno_swietlikarz_buty/But_Stopa",
+     0.114,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     0.098,
+     "skok:16"
+    ],
+    [
+     "bagno_swietlikarz_buty/But_Stopa",
+     "bagno_swietlikarz_klata/Szata",
+     0.095,
+     "skok:0"
+    ],
+    [
+     "bagno_swietlikarz_klata/Szata",
+     "bagno_swietlikarz_buty/But_Stopa",
+     0.089,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.249,
+    "ręka przy boku": 0.246,
+    "pod spodem": 0.127
+   }
+  },
+  "demon": {
+   "spoczynek": [
+    [
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     "bagno_swietlikarz_pas/Pas",
+     0.127
+    ],
+    [
+     "bagno_swietlikarz_pas/Pas",
+     "bagno_swietlikarz_klata/Peleryna_Dol",
+     0.1
+    ]
+   ],
+   "ruch": [
+    [
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     0.3,
+     "atak:10"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora (P)",
+     "bagno_swietlikarz_rekawice/Rekawica (P)",
+     0.253,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_rekawice/Rekawica",
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     0.164,
+     "atak:6"
+    ],
+    [
+     "bagno_swietlikarz_klata/Rekaw_Gora",
+     "bagno_swietlikarz_rekawice/Rekawica",
+     0.154,
+     "atak:6"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.249,
+    "ręka przy boku": 0.246,
+    "pod spodem": 0.127
+   }
+  }
+ }
+}

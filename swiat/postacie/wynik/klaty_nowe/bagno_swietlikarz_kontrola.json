@@ -1,0 +1,158 @@
+{
+ "pokrycie": {
+  "czlowiek": [
+   [
+    "bagno_swietlikarz_helm",
+    "Head",
+    0.066
+   ],
+   [
+    "bagno_swietlikarz_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "polbog": [
+   [
+    "bagno_swietlikarz_helm",
+    "Head",
+    0.066
+   ],
+   [
+    "bagno_swietlikarz_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "goblin": [
+   [
+    "bagno_swietlikarz_helm",
+    "Head",
+    0.066
+   ],
+   [
+    "bagno_swietlikarz_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "bagno_swietlikarz_helm",
+    "Head",
+    0.066
+   ],
+   [
+    "bagno_swietlikarz_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "elf": [
+   [
+    "bagno_swietlikarz_helm",
+    "Head",
+    0.066
+   ],
+   [
+    "bagno_swietlikarz_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "ork": [
+   [
+    "bagno_swietlikarz_helm",
+    "Head",
+    0.066
+   ],
+   [
+    "bagno_swietlikarz_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "demon": [
+   [
+    "bagno_swietlikarz_helm",
+    "Head",
+    0.066
+   ],
+   [
+    "bagno_swietlikarz_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ]
+ },
+ "spoczynek": {
+  "czlowiek": [],
+  "polbog": [
+   [
+    "zamierzone",
+    "Head/Aureola 13",
+    "bagno_swietlikarz_helm/Helm",
+    0.083
+   ]
+  ],
+  "goblin": [],
+  "mroczny_elf": [],
+  "elf": [],
+  "ork": [],
+  "demon": [
+   [
+    "zamierzone",
+    "Head/Rog L2",
+    "bagno_swietlikarz_helm/Helm",
+    0.088
+   ],
+   [
+    "zamierzone",
+    "Head/Rog L3",
+    "bagno_swietlikarz_helm/Helm",
+    0.086
+   ]
+  ]
+ },
+ "ruch": {},
+ "ruchome": {
+  "bagno_swietlikarz_klata/Peleryna": {
+   "cialo": [
+    0.063,
+    "ork",
+    "LowerTorso/Pas",
+    34.16
+   ],
+   "zbroja": [
+    0.037,
+    "bagno_swietlikarz_klata/Szata",
+    39.15
+   ],
+   "klipy": [
+    -9.0,
+    "",
+    "",
+    ""
+   ]
+  },
+  "bagno_swietlikarz_klata/Peleryna_Dol": {
+   "cialo": [
+    0.079,
+    "ork",
+    "LowerTorso/Pas",
+    29.71
+   ],
+   "zbroja": [
+    0.057,
+    "bagno_swietlikarz_pas/Pas",
+    18.89
+   ],
+   "klipy": [
+    -9.0,
+    "",
+    "",
+    ""
+   ]
+  }
+ }
+}

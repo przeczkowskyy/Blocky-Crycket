@@ -1,0 +1,22 @@
+{
+ "bagno_swietlikarz_helm": {
+  "Helm": 1832
+ },
+ "bagno_swietlikarz_klata": {
+  "Szata": 2766,
+  "Szata_Dol": 1104,
+  "Rekaw_Gora": 450,
+  "Peleryna": 896,
+  "Peleryna_Dol": 988
+ },
+ "bagno_swietlikarz_rekawice": {
+  "Rekawica": 824
+ },
+ "bagno_swietlikarz_pas": {
+  "Pas": 1546
+ },
+ "bagno_swietlikarz_buty": {
+  "But_Golen": 912,
+  "But_Stopa": 640
+ }
+}

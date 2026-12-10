@@ -1,0 +1,18 @@
+{
+ "bagno_wedkarz_helm": {
+  "Helm": 1800
+ },
+ "bagno_wedkarz_klata": {
+  "Klata": 4680
+ },
+ "bagno_wedkarz_rekawice": {
+  "Rekawica": 984
+ },
+ "bagno_wedkarz_pas": {
+  "Pas": 1210
+ },
+ "bagno_wedkarz_buty": {
+  "But_Golen": 810,
+  "But_Stopa": 670
+ }
+}

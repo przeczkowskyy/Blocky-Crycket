@@ -552,12 +552,24 @@
   },
   "bagno_muchomor_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_muchomor_klata.glb",
-    "sha256": "f33c65119e7ade5cb1ad6cd3e511f3344f4cc36b96a19323646e3f4d0631cc60",
-    "czas": "2026-12-04 23:35",
-    "operacja": "fe4f9330-32a7-48ac-98e9-cc7a84d6fada",
-    "asset": "86143569028843",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/bagno_muchomor_klata.glb",
+    "sha256": "68a74c7e9b3510b7ecd0cc65c25baa56af24819d61941d54d590ceb53fe24629",
+    "czas": "2026-12-10 14:22",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_muchomor_klata.glb",
+        "sha256": "f33c65119e7ade5cb1ad6cd3e511f3344f4cc36b96a19323646e3f4d0631cc60",
+        "czas": "2026-12-04 23:35",
+        "operacja": "fe4f9330-32a7-48ac-98e9-cc7a84d6fada",
+        "asset": "86143569028843",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "98e22d68-794d-4098-b8eb-177a487c792c",
+    "asset": "139403110874977",
+    "moderacja": "Approved",
+    "use": true
   },
   "bagno_muchomor_rekawice": {
     "etap": "zasob",
@@ -597,12 +609,24 @@
   },
   "bagno_komarnik_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_komarnik_klata.glb",
-    "sha256": "69485803a20f05d4615257b57632a96e51e390049f31dc1e86fda7f3930c5c78",
-    "czas": "2026-12-04 23:36",
-    "operacja": "fc84ad7b-5db7-475c-a838-029e5b7ef477",
-    "asset": "109202406591327",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/bagno_komarnik_klata.glb",
+    "sha256": "d0d09aec779d7d3b1aa3d855d4f9e7cabbaf9df5d45957d21c4d944ecd63753b",
+    "czas": "2026-12-10 14:22",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_komarnik_klata.glb",
+        "sha256": "69485803a20f05d4615257b57632a96e51e390049f31dc1e86fda7f3930c5c78",
+        "czas": "2026-12-04 23:36",
+        "operacja": "fc84ad7b-5db7-475c-a838-029e5b7ef477",
+        "asset": "109202406591327",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "54885e4d-d291-4dd2-b121-72b998e53bff",
+    "asset": "90068665179994",
+    "moderacja": "Approved",
+    "use": true
   },
   "bagno_komarnik_rekawice": {
     "etap": "zasob",
@@ -653,12 +677,24 @@
   },
   "bagno_klodoklap_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_klodoklap_klata.glb",
-    "sha256": "9eee17a1f3310c7cdba0d821f3e3991c0d00cb9913087397ffd671a77e88af97",
-    "czas": "2026-12-04 23:38",
-    "operacja": "cc0a8c01-c872-4965-95b9-82307f4c6cb0",
-    "asset": "126875642005044",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/bagno_klodoklap_klata.glb",
+    "sha256": "913fdb2ec13c58721e6ce9d1aa8b9a0eb78ecba59b3d82cdb7c8d0e20b0ecb3d",
+    "czas": "2026-12-10 14:22",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_klodoklap_klata.glb",
+        "sha256": "9eee17a1f3310c7cdba0d821f3e3991c0d00cb9913087397ffd671a77e88af97",
+        "czas": "2026-12-04 23:38",
+        "operacja": "cc0a8c01-c872-4965-95b9-82307f4c6cb0",
+        "asset": "126875642005044",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "112fb084-724d-4b2c-82b4-695dc0883383",
+    "asset": "109165104535268",
+    "moderacja": "Approved",
+    "use": true
   },
   "bagno_klodoklap_rekawice": {
     "etap": "zasob",
@@ -710,12 +746,24 @@
   },
   "bagno_szperacz_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_szperacz_klata.glb",
-    "sha256": "048cb22065e93962a7a62a5eb0b5b98e0ebc027fe4f5e47ed6df311dc4398530",
-    "czas": "2026-12-04 23:39",
-    "operacja": "360a6b42-7e35-4419-8c05-73dccd5f9982",
-    "asset": "110067517475224",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/bagno_szperacz_klata.glb",
+    "sha256": "01555cb0769415ce2e10fd07758c38e2b5f9dc4ba37701d0992082491365e707",
+    "czas": "2026-12-10 14:22",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_szperacz_klata.glb",
+        "sha256": "048cb22065e93962a7a62a5eb0b5b98e0ebc027fe4f5e47ed6df311dc4398530",
+        "czas": "2026-12-04 23:39",
+        "operacja": "360a6b42-7e35-4419-8c05-73dccd5f9982",
+        "asset": "110067517475224",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "74c86f05-b772-4215-b1d0-7fb654587530",
+    "asset": "137729313856790",
+    "moderacja": "Approved",
+    "use": true
   },
   "bagno_szperacz_rekawice": {
     "etap": "zasob",
@@ -766,12 +814,24 @@
   },
   "bagno_trzcinowy_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_trzcinowy_klata.glb",
-    "sha256": "791a69bf34e3b28f08fbfdbf581b13fa87a04d4d93a398a1ad532169c42c8291",
-    "czas": "2026-12-04 23:40",
-    "operacja": "bb183f75-3d46-4f7f-9ca3-7112deb47da2",
-    "asset": "133718528870997",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/bagno_trzcinowy_klata.glb",
+    "sha256": "6e499905aba3365bf0f8acb9870c16727692707afad2e004d8a83cfad39a6311",
+    "czas": "2026-12-10 14:23",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_trzcinowy_klata.glb",
+        "sha256": "791a69bf34e3b28f08fbfdbf581b13fa87a04d4d93a398a1ad532169c42c8291",
+        "czas": "2026-12-04 23:40",
+        "operacja": "bb183f75-3d46-4f7f-9ca3-7112deb47da2",
+        "asset": "133718528870997",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "0e36f4de-6b78-401e-9728-cd57567b8cbd",
+    "asset": "96998289296589",
+    "moderacja": "Approved",
+    "use": true
   },
   "bagno_trzcinowy_rekawice": {
     "etap": "zasob",
@@ -822,12 +882,24 @@
   },
   "bagno_lowca_wazek_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_lowca_wazek_klata.glb",
-    "sha256": "63973cadd58a4872b311415281ad6454f685894f5ad1769a425ea0ddb386ab60",
-    "czas": "2026-12-04 23:41",
-    "operacja": "61909643-dc08-41d7-baae-38fded042410",
-    "asset": "84350890661856",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/bagno_lowca_wazek_klata.glb",
+    "sha256": "6049ae38ba776abac66ab32e99c4acf8ba3e3a8eb88a4a74a5e322b87ff3bb37",
+    "czas": "2026-12-10 14:23",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_lowca_wazek_klata.glb",
+        "sha256": "63973cadd58a4872b311415281ad6454f685894f5ad1769a425ea0ddb386ab60",
+        "czas": "2026-12-04 23:41",
+        "operacja": "61909643-dc08-41d7-baae-38fded042410",
+        "asset": "84350890661856",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "7ff6615f-5609-4ac1-a15f-4ecabd6072d8",
+    "asset": "126240275716343",
+    "moderacja": "Approved",
+    "use": true
   },
   "bagno_lowca_wazek_rekawice": {
     "etap": "zasob",
@@ -879,12 +951,24 @@
   },
   "bagno_rechotek_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_rechotek_klata.glb",
-    "sha256": "bee9c9246b9f4808c8e54f5cc7cdf3e7ecc2e9479c4934dec4e66c920c9364e2",
-    "czas": "2026-12-04 23:42",
-    "operacja": "43d3135d-4c87-40b5-be0f-46c1b54dc31a",
-    "asset": "125949340126310",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/bagno_rechotek_klata.glb",
+    "sha256": "5b565bc20e0a4472f45d95ee1e7445b00b122d755345338ebe981c1554c4fa03",
+    "czas": "2026-12-10 14:23",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_rechotek_klata.glb",
+        "sha256": "bee9c9246b9f4808c8e54f5cc7cdf3e7ecc2e9479c4934dec4e66c920c9364e2",
+        "czas": "2026-12-04 23:42",
+        "operacja": "43d3135d-4c87-40b5-be0f-46c1b54dc31a",
+        "asset": "125949340126310",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "52d6a88e-7557-46bf-82bd-e67df9c242c0",
+    "asset": "75381570427697",
+    "moderacja": "Approved",
+    "use": true
   },
   "bagno_rechotek_rekawice": {
     "etap": "zasob",
@@ -924,12 +1008,24 @@
   },
   "bagno_wedkarz_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_wedkarz_klata.glb",
-    "sha256": "d0aa65856dc943834e0f80a0186a22e9f8a3c8442db330927b190902f7a054f3",
-    "czas": "2026-12-04 23:43",
-    "operacja": "5d292704-7b1b-437f-abf0-f79514b1f188",
-    "asset": "110008078617340",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/bagno_wedkarz_klata.glb",
+    "sha256": "a453135037b3f7c4cd429809f5109760215bb75bef8737c331145a98bd621048",
+    "czas": "2026-12-10 14:09",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_wedkarz_klata.glb",
+        "sha256": "d0aa65856dc943834e0f80a0186a22e9f8a3c8442db330927b190902f7a054f3",
+        "czas": "2026-12-04 23:43",
+        "operacja": "5d292704-7b1b-437f-abf0-f79514b1f188",
+        "asset": "110008078617340",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "daa08ced-8501-4a35-8ebd-093b995ea118",
+    "asset": "88104940696829",
+    "moderacja": "Approved",
+    "use": true
   },
   "bagno_wedkarz_rekawice": {
     "etap": "zasob",
@@ -969,12 +1065,24 @@
   },
   "bagno_zarodnikarz_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_zarodnikarz_klata.glb",
-    "sha256": "468310b0eb46c50e1bbf55425bf79c52f24abc18c607007a49c35e24c0c7febd",
-    "czas": "2026-12-04 23:44",
-    "operacja": "11fc7241-6b01-4984-b816-9a0889a96763",
-    "asset": "85468562124602",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/bagno_zarodnikarz_klata.glb",
+    "sha256": "80d229af8a0fd253f9ad6bbcae98ea552ca62159fd86eaf94d0e11797989205e",
+    "czas": "2026-12-10 14:09",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_zarodnikarz_klata.glb",
+        "sha256": "468310b0eb46c50e1bbf55425bf79c52f24abc18c607007a49c35e24c0c7febd",
+        "czas": "2026-12-04 23:44",
+        "operacja": "11fc7241-6b01-4984-b816-9a0889a96763",
+        "asset": "85468562124602",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "7554c1f3-3f1f-4731-a3ff-3f4fa349dd1b",
+    "asset": "78230977014270",
+    "moderacja": "Approved",
+    "use": true
   },
   "bagno_zarodnikarz_rekawice": {
     "etap": "zasob",
@@ -1025,9 +1133,9 @@
   },
   "bagno_swietlikarz_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_swietlikarz_klata.glb",
-    "sha256": "5c96b43b00ccb520b15de5fc2743c50aa6fb46bcd33b505aabdb5360311fbdc6",
-    "czas": "2026-12-05 13:21",
+    "plik": "swiat/postacie/wynik/klaty_nowe/bagno_swietlikarz_klata.glb",
+    "sha256": "ceb374a630832c3b42756d0b419751582e39d575b632ce504f58fcd51963740c",
+    "czas": "2026-12-10 14:09",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1037,11 +1145,21 @@
         "operacja": "e00038b3-1c3f-4e0a-854b-de7c7b07c8b5",
         "asset": "92497365766878",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_swietlikarz_klata.glb",
+        "sha256": "5c96b43b00ccb520b15de5fc2743c50aa6fb46bcd33b505aabdb5360311fbdc6",
+        "czas": "2026-12-05 13:21",
+        "operacja": "bd252b47-fad1-4c4d-a1d5-e2f831e30b7e",
+        "asset": "122639045418099",
+        "moderacja": "Approved"
       }
     ],
-    "operacja": "bd252b47-fad1-4c4d-a1d5-e2f831e30b7e",
-    "asset": "122639045418099",
-    "moderacja": "Approved"
+    "operacja": "b7cb34dd-b89f-4b35-a061-3e2b9f51ff74",
+    "asset": "138287661867286",
+    "moderacja": "Approved",
+    "use": true
   },
   "bagno_swietlikarz_rekawice": {
     "etap": "zasob",
@@ -1081,12 +1199,24 @@
   },
   "bagno_bulgotnik_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_bulgotnik_klata.glb",
-    "sha256": "1271396666af647174ce58e9d8afba66a328cf419a52364a322f03ac2e1ad162",
-    "czas": "2026-12-04 23:46",
-    "operacja": "620cbdfa-20ca-46be-a155-91349e0a9f24",
-    "asset": "116568130741749",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/bagno_bulgotnik_klata.glb",
+    "sha256": "b80fde4d9d3d7c84182cf65eb42da3fc49197fffb3bf10b05f154a3463cd4121",
+    "czas": "2026-12-10 14:10",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/bagno_bulgotnik_klata.glb",
+        "sha256": "1271396666af647174ce58e9d8afba66a328cf419a52364a322f03ac2e1ad162",
+        "czas": "2026-12-04 23:46",
+        "operacja": "620cbdfa-20ca-46be-a155-91349e0a9f24",
+        "asset": "116568130741749",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "26a8a314-5c83-4070-a318-dfbb2313dd66",
+    "asset": "102293961834164",
+    "moderacja": "Approved",
+    "use": true
   },
   "bagno_bulgotnik_rekawice": {
     "etap": "zasob",

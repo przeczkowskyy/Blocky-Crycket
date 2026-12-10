@@ -1,0 +1,19 @@
+{
+ "bagno_muchomor_helm": {
+  "Helm": 3904
+ },
+ "bagno_muchomor_klata": {
+  "Klata": 4098,
+  "Naramiennik": 680
+ },
+ "bagno_muchomor_rekawice": {
+  "Rekawica": 1180
+ },
+ "bagno_muchomor_pas": {
+  "Pas": 1612
+ },
+ "bagno_muchomor_buty": {
+  "But_Golen": 720,
+  "But_Stopa": 1012
+ }
+}

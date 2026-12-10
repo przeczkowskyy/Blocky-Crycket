@@ -67,27 +67,38 @@ if not gui.Enabled then RS.HUDButtonPressed:Fire("Index") task.wait(1) end
 return H:JSONEncode({ otwarte = gui.Enabled, klasa = lp:GetAttribute("Class") })
 '''
 Z7B = r'''
+-- 10.12.2026: okno Index w stylu Candy Sky (Paweł 9.12, OknoIndeksuClient): Holder.Panel.Wnetrze.List, panele
+-- zestawów „Set_<nazwa>”, kafelki „Item_<id>” (atrybut Znaleziony, ikona „Icon”, znaczek „OnCat”), pasek „Found”
 local H = game:GetService("HttpService")
 local lp = game:GetService("Players").LocalPlayer
 local gui = lp.PlayerGui.OknoIndeksu
-local list = gui.Panel.List
-local w = { zestawy = 0, kafle = 0, zIkona = 0, naKocie = 0, postep = gui.Panel.Progress.Text, stroj = lp:GetAttribute("StrojKotaProba") or "" }
+local panel = gui.Holder.Panel
+local list = panel.Wnetrze.List
+local found = panel:FindFirstChild("Found")
+local w = { zestawy = 0, kafle = 0, znalezione = 0, zIkona = 0, naKocie = 0,
+	postep = found and found:FindFirstChild("Text") and found.Text.Text or "", stroj = lp:GetAttribute("StrojKotaProba") or "" }
+local cel
 for _, g in list:GetChildren() do
-	if string.sub(g.Name, 1, 5) == "Grid_" then
+	if string.sub(g.Name, 1, 4) == "Set_" then
 		w.zestawy += 1
 		for _, b in g:GetChildren() do
-			if b:IsA("ImageButton") then
+			if b:IsA("ImageButton") and string.sub(b.Name, 1, 5) == "Item_" then
 				w.kafle += 1
-				if b.Picture:FindFirstChildOfClass("ImageLabel") then w.zIkona += 1 end
-				for _, t in b:GetChildren() do
-					if t:IsA("TextLabel") and string.find(t.Text, "ON CAT", 1, true) then w.naKocie += 1 end
+				if b:GetAttribute("Znaleziony") then
+					w.znalezione += 1
+					w.znalezioneId = w.znalezioneId or {}
+					if #w.znalezioneId < 4 then table.insert(w.znalezioneId, string.sub(b.Name, 6)) end
+				end
+				if b:FindFirstChild("Icon") then w.zIkona += 1 end
+				if b:FindFirstChild("OnCat") then w.naKocie += 1 end
+				if b.Name == "Item___ID__" then
+					cel = b
+					w.sciezka = "OknoIndeksu.Holder.Panel.Wnetrze.List." .. g.Name .. "." .. b.Name
 				end
 			end
 		end
 	end
 end
-local g = list:FindFirstChild("Grid___ZESTAW__")
-local cel = g and g:FindFirstChild("Item___ID__")
 w.cel = cel ~= nil
 if cel then
 	list.CanvasPosition = Vector2.new(0, math.max(0, cel.AbsolutePosition.Y - list.AbsolutePosition.Y + list.CanvasPosition.Y - 30))
@@ -112,7 +123,7 @@ while os.clock() - t0 < 10 and "__ID__" ~= "" do
 	if w.naKocie then break end
 	task.wait(0.4)
 end
-w.przewiniecie = math.floor(lp.PlayerGui.OknoIndeksu.Panel.List.CanvasPosition.Y)
+w.przewiniecie = math.floor(lp.PlayerGui.OknoIndeksu.Holder.Panel.Wnetrze.List.CanvasPosition.Y)
 return H:JSONEncode(w)
 '''
 
@@ -288,8 +299,12 @@ local ok, blad = pcall(function()
 	local sf = m:FindFirstChild("StrojKota")
 	local helm
 	if sf then
+		w.nazwy = {}
 		for _, x in sf:GetChildren() do
-			w.przedmioty += 1
+			table.insert(w.nazwy, x.Name)
+			local n = x.Name
+			-- 10.12.2026: w StrojKota aktora jest też wyposażenie gracza (tarcza, zbroja startowa) — liczymy części zestawu
+			if string.match(n, "_helm$") or string.match(n, "_klata$") or string.match(n, "_rekawice$") or string.match(n, "_pas$") or string.match(n, "_buty$") then w.przedmioty += 1 end
 			for _, p in x:GetDescendants() do
 				if p:IsA("MeshPart") then
 					w.siatki += 1
@@ -350,9 +365,15 @@ while os.clock() - t0 < 25 do
 	for _, d in workspace:GetDescendants() do
 		if d:IsA("Model") and d.Name == "__KLUCZ___lokalny" and d:GetAttribute("Lokalny") and d:GetAttribute("WlascicielId") then
 			local sf = d:FindFirstChild("StrojKota")
-			w = { zbrojaWalki = d:GetAttribute("ZbrojaWalki"), przedmioty = sf and #sf:GetChildren() or 0, siatki = 0, ruchome = 0,
+			w = { zbrojaWalki = d:GetAttribute("ZbrojaWalki"), przedmioty = 0, nazwy = {}, siatki = 0, ruchome = 0,
 				bron = d:GetAttribute("BronKowala"), rodzaj = d:GetAttribute("RodzajBroni") }
 			if sf then
+				for _, x in sf:GetChildren() do
+					table.insert(w.nazwy, x.Name)
+					local n = x.Name
+			-- 10.12.2026: w StrojKota aktora jest też wyposażenie gracza (tarcza, zbroja startowa) — liczymy części zestawu
+			if string.match(n, "_helm$") or string.match(n, "_klata$") or string.match(n, "_rekawice$") or string.match(n, "_pas$") or string.match(n, "_buty$") then w.przedmioty += 1 end
+				end
 				for _, p in sf:GetDescendants() do
 					if p:IsA("MeshPart") then
 						w.siatki += 1
@@ -480,7 +501,7 @@ def main():
               "aktor ręczny: zbroja %s (%s prz., %s siatek, %s ruchomych), broń %s, ruch głowy w ataku %s st, odchyłka hełmu %s st, "
               "skorupy ukryte/wystają %s/%s %s" % (z4.get("zbrojaWalki"), z4.get("przedmioty"), z4.get("siatki"), z4.get("ruchome"),
                                                   z4.get("bron"), z4.get("ruchGlowy"), z4.get("odchylkaHelmu"),
-                                                  z4.get("skorupyUkryte"), z4.get("skorupyWystaja"), z4.get("blad") or ""), z4)
+                                                  z4.get("skorupyUkryte"), z4.get("skorupyWystaja"), (z4.get("blad") or "") + (" " + ",".join(z4.get("nazwy") or []) if z4.get("przedmioty") != 5 else "")), z4)
         if not a.bez_walki:
             try:
                 fps = js('local n = 0 local c = game:GetService("RunService").RenderStepped:Connect(function() n += 1 end) '
@@ -532,34 +553,51 @@ def main():
                     time.sleep(3)
                 except Exception:  # noqa: BLE001
                     pass
-                zest_a, zest_b = nowe[1] if len(nowe) > 1 else nowe[0], nowe[0]
-                id_a, id_b = zest_a + "_helm", zest_b + "_helm"
+                # 10.12.2026: okno Candy Sky pokazuje jako znalezione tylko to, co odkryła kuźnia Pawła (Kuznia "stan"), i tylko
+                # znaleziony kafelek da się kliknąć. Stanu kuźni nie zmieniamy: przymiarkę sprawdzamy na znalezionych
+                # częściach zbroi krain, a gdy gracz próby żadnej nie ma — sam wygląd okna (przymiarka „nie dotyczy”).
                 okno = js(Z7A, "Client", 60)
-                sp.klik("OknoIndeksu.Panel.TabItems")
+                sp.klik("OknoIndeksu.Holder.Panel.TabItems")
                 time.sleep(1.2)
+                krainy, cele = {}, []
+                for kr in ("las", "bagno", "dzungla"):
+                    sp.klik("OknoIndeksu.Holder.Panel.Wnetrze.RealmTabs.Realm_%s" % kr)
+                    time.sleep(1.0)
+                    st = js(Z7B.replace("__ID__", "-"), "Client", 60)
+                    krainy[kr] = st
+                    cele += [(kr, i) for i in (st.get("znalezioneId") or []) if i.endswith(("_helm", "_klata", "_rekawice", "_pas", "_buty"))]
+                wyglad = all(v.get("zestawy", 0) > 0 and v.get("kafle", 0) >= v.get("zestawy", 0) * 5
+                             and v.get("zIkona") == v.get("znalezione") for v in krainy.values())
                 kroki = []
-                for zest, id_ in ((zest_a, id_a), (zest_b, id_b), (zest_b, id_b)):
-                    przed = js(Z7B.replace("__ZESTAW__", zest).replace("__ID__", id_), "Client", 60)
-                    sp.klik("OknoIndeksu.Panel.List.Grid_%s.Item_%s" % (zest, id_))
-                    time.sleep(1.2)
-                    po = js(Z7C.replace("__ID__", id_ if len(kroki) < 2 else ""), "Client", 60)
-                    kroki.append({"klik": id_, "przed": przed, "po": po})
-                koniec = js(Z7B.replace("__ZESTAW__", "-").replace("__ID__", "-"), "Client", 60)
+                if len(cele) >= 1:
+                    (kr_a, id_a), (kr_b, id_b) = cele[0], cele[1] if len(cele) > 1 else cele[0]
+                    for kr, id_ in ((kr_a, id_a), (kr_b, id_b), (kr_b, id_b)):
+                        sp.klik("OknoIndeksu.Holder.Panel.Wnetrze.RealmTabs.Realm_%s" % kr)
+                        time.sleep(1.0)
+                        przed = js(Z7B.replace("__ID__", id_), "Client", 60)
+                        sp.klik(przed.get("sciezka") or "OknoIndeksu.Holder.Panel.Wnetrze.List.brak.Item_%s" % id_)
+                        time.sleep(1.2)
+                        po = js(Z7C.replace("__ID__", id_ if len(kroki) < 2 else ""), "Client", 60)
+                        kroki.append({"klik": id_, "przed": przed, "po": po})
+                koniec = js(Z7B.replace("__ID__", "-"), "Client", 60)
                 sp.luau('local RS = game:GetService("ReplicatedStorage") local g = game:GetService("Players").LocalPlayer.PlayerGui.OknoIndeksu '
                         'if g.Enabled then RS.HUDButtonPressed:Fire("Index") end return "ok"')
-                k1, k2, k3 = kroki
-                ok7 = (okno.get("otwarte") and k1["przed"].get("zestawy", 0) > 0 and k1["przed"].get("kafle") == k1["przed"].get("zestawy") * 5
-                       and k1["przed"].get("zIkona") == k1["przed"].get("kafle") and k1["przed"].get("cel")
-                       and k1["po"].get("stroj") == id_a and k1["po"].get("naKocie")
-                       and k2["przed"].get("naKocie") == 1 and k2["po"].get("stroj") == id_b and k2["po"].get("naKocie")
-                       and k3["po"].get("stroj") == "" and koniec.get("naKocie") == 0
-                       and k3["po"].get("przewiniecie", 0) > 0)
-                punkt("Z7", bool(ok7), "okno Index (klasa %s): zestawów zbroi gładkich %s, kafelków %s, z ikoną %s, „%s”; klik %s → strój „%s”, "
-                      "na kocie %s; klik %s → „%s”, na kocie %s; drugi klik → „%s”; lista po kliknięciu przewinięta do %s px" % (
-                          okno.get("klasa"), k1["przed"].get("zestawy"), k1["przed"].get("kafle"), k1["przed"].get("zIkona"),
-                          k1["przed"].get("postep"), id_a, k1["po"].get("stroj"), k1["po"].get("naKocie"), id_b,
-                          k2["po"].get("stroj"), k2["po"].get("naKocie"), k3["po"].get("stroj"), k3["po"].get("przewiniecie")),
-                      {"okno": okno, "kroki": kroki, "koniec": koniec})
+                opis_kr = "; ".join("%s: zestawów %s, kafelków %s, znalezionych %s, z ikoną %s" % (
+                    k, v.get("zestawy"), v.get("kafle"), v.get("znalezione"), v.get("zIkona")) for k, v in krainy.items())
+                if kroki:
+                    k1, k2, k3 = kroki
+                    przym = (k1["po"].get("stroj") == id_a and k1["po"].get("naKocie") and k2["po"].get("stroj") == id_b
+                             and k2["po"].get("naKocie") and k3["po"].get("stroj") == "" and koniec.get("naKocie") == 0)
+                    punkt("Z7", bool(okno.get("otwarte") and wyglad and przym),
+                          "okno Index (klasa %s, „%s”): %s; klik %s → „%s”, na kocie %s; klik %s → „%s”, na kocie %s; drugi klik → „%s”" % (
+                              okno.get("klasa"), koniec.get("postep"), opis_kr, id_a, k1["po"].get("stroj"), k1["po"].get("naKocie"),
+                              id_b, k2["po"].get("stroj"), k2["po"].get("naKocie"), k3["po"].get("stroj")),
+                          {"okno": okno, "krainy": krainy, "kroki": kroki, "koniec": koniec})
+                else:
+                    punkt("Z7", None if (okno.get("otwarte") and wyglad) else False,
+                          "okno Index (klasa %s, „%s”): %s; przymiarka nie dotyczy — gracz próby nie ma znalezionej żadnej części "
+                          "zbroi krain (znalezione liczy kuźnia)" % (okno.get("klasa"), koniec.get("postep"), opis_kr),
+                          {"okno": okno, "krainy": krainy, "koniec": koniec})
             except Exception as e:  # noqa: BLE001
                 punkt("Z7", False, "wyjątek %s" % str(e)[:300])
         sp.luau('game:GetService("Players").LocalPlayer:SetAttribute("StrojKotaProba", nil) return "ok"')

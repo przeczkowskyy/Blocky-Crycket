@@ -1,0 +1,18 @@
+{
+ "bagno_rechotek_helm": {
+  "Helm": 4200
+ },
+ "bagno_rechotek_klata": {
+  "Klata": 4746
+ },
+ "bagno_rechotek_rekawice": {
+  "Rekawica": 968
+ },
+ "bagno_rechotek_pas": {
+  "Pas": 1256
+ },
+ "bagno_rechotek_buty": {
+  "But_Golen": 720,
+  "But_Stopa": 972
+ }
+}
