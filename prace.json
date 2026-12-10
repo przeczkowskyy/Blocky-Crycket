@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-10T21:10:13+01:00",
+ "aktualizacja": "2026-12-10T21:39:22+01:00",
  "prace": [
   {
    "id": "balans-dlugosc-gry",
    "tytul": "Balans: dluzsza gra (tempo awansu, poziomy potworow do 45, pety)",
    "stan": "w_toku",
-   "etap": "liczby w danych, testy danych OK; wgranie do Studio i proby Play",
+   "etap": "Ponowne proby Bagna, Dzungli i zagrody; potem publikacja i raport",
    "start": "2026-12-10T20:45:52+01:00",
-   "koniec_szacowany": "2026-12-10T22:25:13+01:00",
-   "aktualizacja": "2026-12-10T21:10:13+01:00",
+   "koniec_szacowany": "2026-12-10T22:40:00+01:00",
+   "aktualizacja": "2026-12-10T21:39:21+01:00",
    "obszary": [
     "swiat/stan_gracza/*",
     "swiat/bagno_pas_gra/*",
