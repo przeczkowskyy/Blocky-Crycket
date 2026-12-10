@@ -1,0 +1,21 @@
+{
+ "id": "r-20261210-093850-b705",
+ "tytul": "Miasteczko jasne: tło z zielonymi pagórkami, okrągłe drzewa, próba w Play OK",
+ "opis_md": "**Co nowego (10.12, Karol: â€žLeÄ‡ wszystko automatycznieâ€ť):**\n- TĹ‚o jak na makiecie PawĹ‚a 04_v2: gĹ‚adkie zielone pagĂłrki zamiast kanciastych gĂłr i schodkowych wzgĂłrz, zamek na pagĂłrku, 80 okrÄ…gĹ‚ych drzew w kÄ™pach miÄ™dzy domami przedmieĹ›Ä‡.\n- Korony drzew w miasteczku i za murami okrÄ…gĹ‚e (Ĺ›wierki bez zmian).\n- Belki szachulca zostajÄ… miodowe i grube (Karol: â€žZostajÄ…â€ť).\n\n**Sprawdzone:**\n- `sprawdz.py`: 0 bĹ‚Ä™dĂłw (ostrzeĹĽenia te same co wczeĹ›niej). 9456 czÄ™Ĺ›ci (limit 12 000).\n- PrĂłba w Play (`proba_play.py`): 14 z 15 punktĂłw OK â€” kaĹĽdy punkt E otwiera swoje okno, portal â†’ chmury â†’ Las i powrĂłt, Brama LeĹ›na, dziaĹ‚ka, lochy z kĹ‚ĂłdkÄ…, niewidzialne Ĺ›ciany na 4 brzegach i przy murach (nigdzie nie da siÄ™ wyjĹ›Ä‡), 0 bĹ‚Ä™dĂłw w konsoli. Czas klatki 16,7 ms (60 kl./s) â€” ocenia czĹ‚owiek.\n\n**Zrzuty:** 1) podglÄ…d z klockĂłw przed i po, 2) Studio z lotu ptaka, 3) Studio: okrÄ…gĹ‚e drzewa za murem.\n\n**Uwaga:** w publikacji z 9:27 jest stan sprzed tĹ‚a i okrÄ…gĹ‚ych koron â€” wejdÄ… przy nastÄ™pnej publikacji.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-10T09:38:50+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Jasny świat — przebudowa miasteczka (zlecenie dla agenta Karola)",
+   "etykieta": "Jasny świat — przebudowa miasteczka (zlecenie dla agenta Karola)"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}
