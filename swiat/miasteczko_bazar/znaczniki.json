@@ -861,14 +861,15 @@
   "Niewidzialne": 8,
   "Start": 7,
   "Uliczka (kody)": 52,
-  "Zielsko (kępki, kwiatki)": 295,
+  "Rekwizyty sali (donice, rabaty, worki)": 225,
+  "Zielsko (kępki, kwiatki)": 291,
   "Tlo/Miasto/Ziemia": 13,
   "Tlo/Miasto/Przedmiescia": 217,
   "Tlo/Miasto/Dzielnice": 176,
   "Tlo/Miasto/Horyzont": 18,
   "Tlo/Miasto/Drzewa": 240,
-  "Zapory": 204,
-  "Zapory odcinki": 12
+  "Zapory": 212,
+  "Zapory odcinki": 9
  },
  "wszystkie": [
   {

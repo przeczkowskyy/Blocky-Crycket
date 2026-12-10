@@ -26,9 +26,9 @@ def dodaj(czesci, grupy, materialy, srodek, pole, flagi=1):
     nowe, n = [], 0
     k = 0
     for c in list(czesci):
-        if c[14] != "Kamień muru" or abs(c[5]) > 1 or abs(c[7]) > 1:
+        if c[14] != "Kamień muru" or abs(c[5]) > 0.02 or abs(c[7]) > 0.02:   # kąty w radianach
             continue
-        ry = math.radians(c[6])
+        ry = c[6]                                        # radiany (10.12.2026: było radians(radiany))
         nx, nz = math.sin(ry), math.cos(ry)              # lokalne +Z w świecie
         tx, tz = math.cos(ry), -math.sin(ry)             # lokalne +X w świecie
         L, H, T = c[8], c[9], c[10]

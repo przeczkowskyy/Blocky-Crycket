@@ -28,7 +28,9 @@ BUDYNEK = ("Piętro", "Ściana parteru", "Lukarna", "Komin", "Dach", "Kalenica",
 
 
 def _R(rx, ry, rz):
-    x, y, z = map(math.radians, (rx, ry, rz))
+    """Macierz obrotu części; kąty w czesci.json są w RADIANACH (10.12.2026: wcześniej liczone jak stopnie — listwy
+    narożne, gont i deski obróconych brył stały do 0,5 st obok)."""
+    x, y, z = rx, ry, rz
     cx, sx, cy, sy, cz, sz = math.cos(x), math.sin(x), math.cos(y), math.sin(y), math.cos(z), math.sin(z)
     return ((cy * cz + sy * sx * sz, -cy * sz + sy * sx * cz, sy * cx),
             (cx * sz, cx * cz, -sx),
@@ -59,7 +61,7 @@ def dodaj(czesci, grupy, materialy, kolor=TUSZ, granice=None):
             nowe.append([0, c[1], c[2], c[3], c[4], c[5], c[6], c[7], s[0], s[1], s[2], kolor, smooth, 0.0,
                          c[14] + " kontur", 3])
             n_pl += 1
-        elif c[14].startswith(BRYLY) and min(dims) >= 1.2 and abs(c[5]) < 1 and abs(c[7]) < 1:
+        elif c[14].startswith(BRYLY) and min(dims) >= 1.2 and abs(c[5]) < 0.02 and abs(c[7]) < 0.02:
             M = _R(c[5], c[6], c[7])
             for ux in (-1, 1):
                 for uz in (-1, 1):

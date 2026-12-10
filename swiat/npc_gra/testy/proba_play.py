@@ -568,7 +568,7 @@ def main():
                 im.save(os.path.join(KLATKI, nazwa), quality=88)
                 zapisane.append(nazwa)
 
-            kadry = [(klucz, st[klucz], D["npc"][st[klucz]["npc"]]["czubek"] * st[klucz]["skala"]) for klucz in KADRY]
+            kadry = [(klucz, st[klucz], D["npc"][st[klucz]["npc"]]["czubek"] * st[klucz]["skala"]) for klucz in KADRY if klucz in st]  # zbrojownia zniknęła 1.12 (kuźnia na jej miejscu)
             if kowal.get("jest"):
                 kadry.append(("kowal", {"poz": kowal["poz"], "kier": kowal["kier"]}, kowal["wys"]))
             try:

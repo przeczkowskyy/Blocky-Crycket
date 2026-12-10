@@ -21,17 +21,37 @@ LISC = ("4FB046", "6FCB4E", "8ADB5A")
 
 
 def _aabb(c):
-    """Prostokąt (x0, x1, z0, z1, y0, y1) części w świecie — obrót tylko wokół pionu traktowany dokładnie, reszta zgrubnie."""
+    """Prostokąt (x0, x1, z0, z1, y0, y1) części w świecie: dokładny zasięg obróconego prostopadłościanu (kąty w czesci.json
+    są w radianach; 10.12.2026: wcześniej liczone jak stopnie, więc obrót pomijany)."""
+    from swiat.biblioteka.scena import macierz_obrotu
     import math
-    sx, sy, sz = c[8] / 2.0, c[9] / 2.0, c[10] / 2.0
-    ry = math.radians(c[6])
-    ex = abs(math.cos(ry)) * sx + abs(math.sin(ry)) * sz
-    ez = abs(math.sin(ry)) * sx + abs(math.cos(ry)) * sz
-    if abs(c[5]) > 1 or abs(c[7]) > 1:
-        r = max(sx, sy, sz)
-        ex = ez = r
-        sy = r
-    return (c[2] - ex, c[2] + ex, c[4] - ez, c[4] + ez, c[3] - sy, c[3] + sy)
+    h = (c[8] / 2.0, c[9] / 2.0, c[10] / 2.0)
+    M = macierz_obrotu(math.degrees(c[5]), math.degrees(c[6]), math.degrees(c[7]))
+    e = [sum(abs(M[i][k]) * h[k] for k in range(3)) for i in range(3)]
+    return (c[2] - e[0], c[2] + e[0], c[4] - e[2], c[4] + e[2], c[3] - e[1], c[3] + e[1])
+
+
+def _obrys(c):
+    """Rzut części obróconej tylko wokół pionu: (środek x, z, oś u, oś v, pół u, pół v); przechylona → None (wtedy AABB)."""
+    from swiat.biblioteka.scena import macierz_obrotu
+    import math
+    M = macierz_obrotu(math.degrees(c[5]), math.degrees(c[6]), math.degrees(c[7]))
+    if abs(M[1][0]) > 0.02 or abs(M[1][2]) > 0.02:
+        return None
+    return (c[2], c[4], (M[0][0], M[2][0]), (M[0][2], M[2][2]), c[8] / 2.0, c[10] / 2.0)
+
+
+def _styka(x0, x1, z0, z1, o):
+    """Test osi rozdzielających: prostokąt osiowy [x0, x1] × [z0, z1] a obrócony prostokąt o (z _obrys)."""
+    cx, cz, u, v, hu, hv = o
+    ax, az, aw, ad = (x0 + x1) / 2.0, (z0 + z1) / 2.0, (x1 - x0) / 2.0, (z1 - z0) / 2.0
+    dx, dz = cx - ax, cz - az
+    if abs(dx) >= aw + abs(u[0]) * hu + abs(v[0]) * hv or abs(dz) >= ad + abs(u[1]) * hu + abs(v[1]) * hv:
+        return False
+    for (ox, oz), h in ((u, hu), (v, hv)):
+        if abs(dx * ox + dz * oz) >= h + aw * abs(ox) + ad * abs(oz):
+            return False
+    return True
 
 
 def buduj(s, X0, Z0, Y=0.3):
@@ -42,12 +62,13 @@ def buduj(s, X0, Z0, Y=0.3):
         if g.endswith("/Niewidzialne"):
             sciany.append(c)
             continue
-        if (len(c) > 15 and c[15] & 1) or c[13] >= 0.98 or "/Tlo" in g or "/Chmury" in g:
+        rekwizyt = "/Rekwizyty/" in g and "/Zielsko" not in g      # 10.12.2026: także bez kolizji (kwiaty, donice) — żywopłot w nie nie wchodzi
+        if ((len(c) > 15 and c[15] & 1) and not rekwizyt) or c[13] >= 0.98 or "/Tlo" in g or "/Chmury" in g:
             continue
         b = _aabb(c)
         if b[5] < Y0 or b[4] > Y1:
             continue
-        przeszkody.append(b)
+        przeszkody.append((b, _obrys(c)))
     if not sciany:
         return {}
     xs = [c[2] for c in sciany]
@@ -56,9 +77,10 @@ def buduj(s, X0, Z0, Y=0.3):
     inne = [(_aabb(c), id(c)) for c in sciany]
 
     def wolne(x0, x1, z0, z1, sc):
-        for b in przeszkody:
+        for b, o in przeszkody:
             if b[0] < x1 + LUZ and b[1] > x0 - LUZ and b[2] < z1 + LUZ and b[3] > z0 - LUZ:
-                return False
+                if o is None or _styka(x0 - LUZ, x1 + LUZ, z0 - LUZ, z1 + LUZ, o):
+                    return False
         for b, i in inne:
             if i != id(sc) and b[0] < x1 and b[1] > x0 and b[2] < z1 and b[3] > z0:
                 return False

@@ -37,6 +37,7 @@ from swiat.miasteczko_bazar import styl  # noqa: E402
 from swiat.miasteczko_bazar import styl_jasny  # noqa: E402
 from swiat.miasteczko_bazar import dalekie_miasto  # noqa: E402
 from swiat.miasteczko_bazar import kepki_trawy  # noqa: E402
+from swiat.miasteczko_bazar import rekwizyty_jasne  # noqa: E402
 from swiat.miasteczko_bazar import zapory  # noqa: E402
 from swiat.miasteczko_bazar import kontur_jasny  # noqa: E402
 from swiat.miasteczko_bazar import choragwie  # noqa: E402
@@ -580,6 +581,10 @@ def generuj(U=None):
         # 29.11.2026 (Karol: „jakieś trawy pomiędzy tym… żeby to nie wyglądało takie plain”): niskie kępki trawy, chwasty,
         # drobne kwiatki i kamyki u podstaw murów, schodków, ławek, latarń i fontanny — z gotowej sceny, własne ziarno,
         # po wszystkim innym (poza dalekim miastem), więc reszta sceny i jej losowania się nie zmieniają
+        # 10.12.2026 (zlecenie Pawła „Jasny świat”: puste miejsca wypełnić rekwizytami): donice, rabaty, ławki, worki
+        # i drogowskaz z makiety Pawła oraz zestawy przy ścianach z siatki wolnych pól — po kodach i starcie (strefy
+        # zakazu), przed zielskiem (kępki obrastają rekwizyty); własne ziarno, reszta sceny bez zmian
+        raport.update(rekwizyty_jasne.buduj(s, U, obrysy, X0, Z0, U["ziarno"] * 1000 + 1012))
         raport.update(kepki_trawy.buduj(s, U, obrysy, X0, Z0, U["ziarno"] * 1000 + 2911))
         # 29.11.2026: dalekie miasto za murami (przedmieścia, dzielnice, zamek, katedra, góry) — własne ziarno, na końcu,
         # więc reszta sceny i jej losowania się nie zmieniają
@@ -643,6 +648,9 @@ def main():
         print("CHORĄGWIE z łapką na murach: %d" % n_ch)
         bez_tekstur |= set(range(n_przed, len(s.czesci)))
         print("KONTUR SALI: podkładki %d, listwy narożne %d, kreski gontu %d, kreski desek %d" % (n_pl, n_li, n_go, n_de))
+        rr = getattr(s, "raport_rekwizytow", None)
+        if rr:
+            print("REKWIZYTY SALI: zestawów z siatki %d (kandydatów %s); odpadły: %s" % (rr["zestawy_z_siatki"], "%d, %s" % (rr["kandydatow"], rr.get("licz")), "; ".join(rr["odpadly"]) or "nic"))
     # tekstury (D-147): materiały własne z tekstury.json → blok „tekstury” w czesci.json; nakłada je tools/studio_buduj.py
     R = tekstury.wczytaj()
     przyp = tekstury.przypisz(s.czesci, s.grupy, s.materialy, R)
