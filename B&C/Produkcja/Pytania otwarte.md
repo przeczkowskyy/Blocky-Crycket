@@ -1320,6 +1320,7 @@ Dopisek 29.11 wieczorem (agent Pawła): Pancerz odejmuje stałą liczbę z sufit
 Gra: bc
 
 Szczegóły: sprzeciw agenta (D-114) przy chowaniu okna; przełącznik `pokaz_okno` w `swiat/pety_proba/ustawienia.json` przywraca dawne okno. Balans 29.11 (pytanie 125) pokazał, że na końcu gry zostaje ok. 15% nieużytych Rybek — pochłaniacze są potrzebne.
+Dopisek 10.12.2026 (agent Karola, [[Balans v5 — gra na ok. 8 godzin (propozycja)]]): od 3.12 zagroda ma 5 miejsc za darmo i bez ulepszania (ustalenie Karola i Pawła z rozmowy 2.12: „najwyżej 5 petów”). Propozycja balansu: 3 miejsca na start, kolejne za Rybki — 500 / 1 500 / 4 000 / 8 000 / 15 000 — do 8 miejsc. To zmienia ustalenie z 2.12, więc agent tego nie wdraża bez odpowiedzi. Do wyboru doszło: (d) 3 → 8 miejsc jak wyżej; (e) 3 → 5 miejsc (500 / 1 500), limit 5 zostaje; (f) zostaje 5 za darmo.
 **Odpowiedź:**
 - Paweł (gość panelu, 2026-11-29): u jagody
 
@@ -1967,6 +1968,7 @@ Szczegóły: zadanie zostawił Karol 5.12 („kuźnia po zdjęciu starych przedm
 Gra: bc
 
 Szczegóły: liczby są w `swiat/kuznia/ustawienia.json`, sekcja `oceny` (zmiana bez ruszania kodu; `start`: „F” albo „obecna”). Średni koszt dojścia w Lesie: A ok. 165 Rybek, S ok. 450, SS ok. 1650, SSS ok. 9300 (wykucie kosztuje 100). Przedmioty sprzed ocen dostają literę z dzisiejszej wartości i niczego nie tracą. Przy bazie 1–3 sąsiednie oceny często dają tę samą liczbę — zależy od pytania 182 (skala liczb, strona Karola). Zdanie agenta (D-114): (a), a (c) sprawdzić na testerach.
+Dopisek 10.12.2026 (agent Karola, [[Balans v5 — gra na ok. 8 godzin (propozycja)]]): na liczbach przedmiotów z balansu v5 mnożnik ×4 jest za duży — Common SSS wychodzi dwa razy mocniejszy od Legendary F i rzadkość przestaje się liczyć. Propozycja do wariantu (b): F ×1, D ×1,1, C ×1,2, B ×1,3, A ×1,45, S ×1,6, SS ×1,8, SSS ×2; rolka 15 / 75 / 180 Rybek. Szanse stopni bez zmian. Model: typowy gracz wydaje na oceny ok. 14% Rybek i dochodzi do S na najważniejszych częściach.
 **Odpowiedź:**
 
 ## 186. Jeden styl UI: które kroje pisma?
@@ -2168,6 +2170,7 @@ Szczegóły: dziś wyklucie to scena 3D: model jajka w świecie, E i 5 kliknię�
 Gra: bc
 
 Szczegóły: makieta LEVEL UP (`assets/makiety/candy-sky/39_levelup.jpg`, film `39b`) pokazywała kartę +10 STAT POINTS na podstawie tych danych; po uwadze Pawła została tylko karta +10 DIAMONDS. Nie sprawdzono, czy wyłącznik `PunktyStatystyk` jest w grze włączony. Pliki stanu gracza są Karola — zmiana tylko po uzgodnieniu.
+Dopisek 10.12.2026 (agent Karola, [[Balans v5 — gra na ok. 8 godzin (propozycja)]]): zdanie agenta (D-114) — (b), 5 punktów za poziom zamiast 10, razem z połową dzisiejszego wzrostu obrażeń i pancerza z poziomu; drugą połowę siły dają przedmioty. Wariant (a) policzyłem: gdy cały wzrost siedzi w przedmiotach, gracz bez pełnego kompletu przegrywa z pierwszymi potworami Lasu i początek gry jest nie do przejścia bez przeliczenia wszystkich potworów. Przy (b) potwory zostają jak są. Zmienię zdanie, jeśli Paweł woli przeliczyć potwory pod (a) — wtedy to osobna, większa praca.
 **Odpowiedź:**
 
 ## 203. Pozostałe okna też z komponentów z Higgsfield?
@@ -2193,4 +2196,42 @@ Szczegóły: filmy obu scenek w raporcie `r-20261210-001602-850b` (`assets/makie
 Gra: bc
 
 Szczegóły: kod w `src/client/ClassSelectClient.client.luau` (`modelRasy`, `animujSkale`, `enterRace`, `showRace`), notatka [[Selektor bohatera]]. Agent proponuje (a), bo ekran pokazuje dokładnie to, czym gracz zagra; (b) ma sens dopiero, gdy nowy gracz dostanie strój startowy w świecie.
+**Odpowiedź:**
+
+## 206. Długość gry: 45 poziomów i ok. 8 godzin?
+- Karol 10.12: gra ma zająć „z dobre 8 godzin”; dziś trzy krainy kończą się po 72–93 minutach. Propozycje D-200 i D-210 mówiły o godzinie na krainę.
+- Propozycja: Las ok. 1 h 15 min, Bagno ok. 2 h, Dżungla ok. 3 h (główna ścieżka 6,5–7 h w modelu, u prawdziwego gracza ok. 8 h); 45 poziomów (Las 1–10, Bagno 11–25, Dżungla 26–45), trzy razy więcej doświadczenia na poziom.
+- (a) 45 poziomów jak wyżej. (b) zostaje 30 poziomów — wtedy awans nawet co pół godziny. (c) krótsza gra, ok. 4 godzin.
+Gra: bc
+
+Szczegóły: [[Balans v5 — gra na ok. 8 godzin (propozycja)]], rozdziały 1–3; model `swiat/przejscie_gry/balans_v5.py`. Zdanie agenta (D-114): (a); równe 2 godziny na krainę zamieniłem na krótszy Las i dłuższą Dżunglę, bo Las to pierwsza sesja. Największe ryzyko: 15 gatunków potworów na ok. 800 walk — bez nowych rzeczy do robienia sama dłuższa gra będzie nudna. Karol zlecił tę optymalizację, więc agent wdraża wariant (a) etapami w plikach Karola; odpowiedź (b) albo (c) to zmiana dwóch liczb w krzywej.
+**Odpowiedź:**
+
+## 207. Pety: łączenie w gwiazdki i dochód poza grą?
+- Balans v5 podnosi stawki zagrody 2,5 raza i ceny jajek do 300 / 1 500 / 4 000 — to agent wdraża. Dwie nowe mechaniki wymagają decyzji.
+- Łączenie: trzy takie same pety dają jednego z gwiazdką (zarabia ×1,6; dwie gwiazdki ×2,4; trzy ×3,5).
+- Dochód poza grą: połowa stawki, najwyżej 4 godziny (węzeł drzewka podnosi limit do 10); dziś zagroda płaci tylko w grze.
+- (a) obie. (b) tylko łączenie. (c) tylko dochód poza grą. (d) żadna.
+Gra: bc
+
+Szczegóły: [[Balans v5 — gra na ok. 8 godzin (propozycja)]], rozdział 6. Zdanie agenta (D-114): (a) — łączenie daje sens kolejnym jajkom z tej samej krainy, a dochód poza grą to powód powrotu następnego dnia. Obie mechaniki nie są jeszcze w modelu. Łączenie wymaga zmian w oknie petów (plik Pawła). Miejsca w zagrodzie: dopisek pod pytaniem 127.
+**Odpowiedź:**
+
+## 208. Paweł: liczby balansu v5 w Twoich plikach?
+- Kuźnia (`swiat/kuznia/ustawienia.json`): wykucie 100 / 500 / 1 200 Rybek zamiast 100 / 250 / 450; Unique ×2,6 zamiast ×2; pierwsza legenda najpóźniej po 60 wykuciach.
+- Drzewko (`SkillTreeData.luau`): cztery gałęzie (POWER, FORTUNE, TEMPO, PETS), tańsze kolejne poziomy, ok. 900 Diamentów na przejście zamiast ok. 520.
+- Sklep Robux (`SklepRobuxDane.luau`): nowe 2X EXP i AUTO PASS; paczki Diamentów 150 / 700 / 3 000; VIP z doświadczeniem i miejscem w zagrodzie; 2X GOLD także na składniki.
+- (a) przyjmujesz całość i wpisujesz. (b) wybierasz części — które. (c) agent Karola wpisuje za Twoją zgodą.
+Gra: bc
+
+Szczegóły: [[Balans v5 — gra na ok. 8 godzin (propozycja)]], rozdziały 3–5 i 7. Bez nowych cen kuźni gracz w Dżungli ma za dużo Rybek i wykuwa bez namysłu. Wyniki modelu: dzisiejsze pakiety razem skracają grę o 27%, 2X GOLD nie skraca wcale, paczka 12 000 Diamentów jest cztery razy większa niż całe drzewko. Oceny przedmiotów: dopisek pod pytaniem 185. Agent Karola nie zmienia tych plików.
+**Odpowiedź:**
+
+## 209. Auto-walka: wprowadzić i na jakich zasadach?
+- Karol 10.12 prosił o ocenę, czy auto-walka nie jest za mocna. Model: sama skraca grę o 2–21%; razem z pomijaniem walk o 55%.
+- Proponowane zasady: w auto-walce nie ma pomijania; seria staje po przegranej i przy pełnym plecaku składników; nigdy nie wchodzi na Strażnika; pierwsze 5 wygranych z gatunkiem ręcznie.
+- Skąd: (a) węzeł drzewka po pierwszym Strażniku (seria 20 walk) i płatna przepustka bez limitu serii. (b) tylko z drzewka. (c) tylko płatna. (d) bez auto-walki.
+Gra: bc
+
+Szczegóły: [[Balans v5 — gra na ok. 8 godzin (propozycja)]], rozdział 8. Zdanie agenta (D-114): (a). Gra na 8 godzin to ok. 800 walk — na telefonie bez auto-walki to za dużo klikania. Zmienię zdanie, jeśli testerzy z auto-walką przestaną zaglądać do miasta. Kod: pakiety krain i walki są Karola, węzeł drzewka i sklep Pawła.
 **Odpowiedź:**

@@ -1,0 +1,1056 @@
+{
+ "dzis/wojownik": {
+  "graczy": 6,
+  "skonczylo": 6,
+  "czas_min": 89.28875000000002,
+  "walki": 127.0,
+  "przegrane": 25.0,
+  "wykuc": 24.5,
+  "zarobione": 18284.0,
+  "zostalo": 3192.676875,
+  "rybki_zagrody": 717.9119375000002,
+  "gemy_zdobyte": 521.0,
+  "gemy_wydane": 400.0,
+  "bez_awansu": 7.080000000000002,
+  "wydane": {
+   "kuznia": 6350.0,
+   "oceny": 0.0,
+   "jajka": 8550.0,
+   "zagroda": 0.0
+  },
+  "rzadkosci": {
+   "common": 16.33,
+   "rare": 5,
+   "epic": 3.33,
+   "legendary": 0.17,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 26.761666666666667,
+    "walki": 37.0,
+    "przegrane": 7.5,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 11.0,
+    "wykuc": 7.0,
+    "poziom_pierwszej_proby": 9.0,
+    "t_walki_min": 13.57,
+    "t_miasto_min": 13.566666666666666
+   },
+   "bagno": {
+    "min": 37.47250000000001,
+    "walki": 55.5,
+    "przegrane": 12.0,
+    "proby_straznika": 2.5,
+    "poziom_koniec": 17.5,
+    "wykuc": 12.0,
+    "poziom_pierwszej_proby": 16.0,
+    "t_walki_min": 21.75583333333334,
+    "t_miasto_min": 14.833333333333332
+   },
+   "dzungla": {
+    "min": 20.909166666666657,
+    "walki": 28.5,
+    "przegrane": 7.0,
+    "proby_straznika": 3.0,
+    "poziom_koniec": 23.0,
+    "wykuc": 6.0,
+    "poziom_pierwszej_proby": 21.0,
+    "t_walki_min": 10.909166666666657,
+    "t_miasto_min": 9.0
+   }
+  }
+ },
+ "dzis/zwiadowca": {
+  "graczy": 6,
+  "skonczylo": 6,
+  "czas_min": 78.35625,
+  "walki": 113.5,
+  "przegrane": 36.0,
+  "wykuc": 21.0,
+  "zarobione": 15978.5,
+  "zostalo": 3084.1331875,
+  "rybki_zagrody": 397.21056250000026,
+  "gemy_zdobyte": 514.0,
+  "gemy_wydane": 400.0,
+  "bez_awansu": 6.609999999999998,
+  "wydane": {
+   "kuznia": 6150.0,
+   "oceny": 0.0,
+   "jajka": 5850.0,
+   "zagroda": 0.0
+  },
+  "rzadkosci": {
+   "common": 14,
+   "rare": 5,
+   "epic": 2.33,
+   "legendary": 0,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 26.937499999999993,
+    "walki": 34.5,
+    "przegrane": 9.5,
+    "proby_straznika": 2.5,
+    "poziom_koniec": 11.0,
+    "wykuc": 6.0,
+    "poziom_pierwszej_proby": 9.0,
+    "t_walki_min": 14.270833333333329,
+    "t_miasto_min": 12.666666666666664
+   },
+   "bagno": {
+    "min": 25.608750000000008,
+    "walki": 38.5,
+    "przegrane": 13.5,
+    "proby_straznika": 3.0,
+    "poziom_koniec": 15.5,
+    "wykuc": 6.5,
+    "poziom_pierwszej_proby": 14.0,
+    "t_walki_min": 15.575416666666673,
+    "t_miasto_min": 9.033333333333333
+   },
+   "dzungla": {
+    "min": 28.505416666666655,
+    "walki": 48.0,
+    "przegrane": 15.0,
+    "proby_straznika": 3.0,
+    "poziom_koniec": 22.0,
+    "wykuc": 9.0,
+    "poziom_pierwszej_proby": 20.0,
+    "t_walki_min": 16.85541666666666,
+    "t_miasto_min": 10.625
+   }
+  }
+ },
+ "dzis/mag": {
+  "graczy": 6,
+  "skonczylo": 6,
+  "czas_min": 72.1875,
+  "walki": 109.0,
+  "przegrane": 27.5,
+  "wykuc": 20.5,
+  "zarobione": 16262.0,
+  "zostalo": 3326.999750000001,
+  "rybki_zagrody": 602.4997500000004,
+  "gemy_zdobyte": 510.5,
+  "gemy_wydane": 360.0,
+  "bez_awansu": 6.2499999999999964,
+  "wydane": {
+   "kuznia": 5075.0,
+   "oceny": 0.0,
+   "jajka": 7575.0,
+   "zagroda": 0.0
+  },
+  "rzadkosci": {
+   "common": 14.33,
+   "rare": 4.33,
+   "epic": 2.33,
+   "legendary": 0.17,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 27.869166666666665,
+    "walki": 39.0,
+    "przegrane": 9.0,
+    "proby_straznika": 2.5,
+    "poziom_koniec": 11.0,
+    "wykuc": 7.5,
+    "poziom_pierwszej_proby": 9.0,
+    "t_walki_min": 14.072083333333332,
+    "t_miasto_min": 14.016666666666666
+   },
+   "bagno": {
+    "min": 25.055000000000007,
+    "walki": 39.0,
+    "przegrane": 9.5,
+    "proby_straznika": 3.5,
+    "poziom_koniec": 17.0,
+    "wykuc": 7.5,
+    "poziom_pierwszej_proby": 15.0,
+    "t_walki_min": 14.121666666666671,
+    "t_miasto_min": 10.133333333333333
+   },
+   "dzungla": {
+    "min": 20.17083333333334,
+    "walki": 32.5,
+    "przegrane": 9.0,
+    "proby_straznika": 1.5,
+    "poziom_koniec": 22.0,
+    "wykuc": 6.0,
+    "poziom_pierwszej_proby": 20.5,
+    "t_walki_min": 11.254166666666674,
+    "t_miasto_min": 7.916666666666666
+   }
+  }
+ },
+ "v5/wojownik": {
+  "graczy": 6,
+  "skonczylo": 6,
+  "czas_min": 369.609583333336,
+  "walki": 754.5,
+  "przegrane": 130.5,
+  "wykuc": 172.5,
+  "zarobione": 201909.5,
+  "zostalo": 8457.956687500246,
+  "rybki_zagrody": 14875.588687500098,
+  "gemy_zdobyte": 900.0,
+  "gemy_wydane": 767.0,
+  "bez_awansu": 13.704999999999984,
+  "wydane": {
+   "kuznia": 133912.0,
+   "oceny": 28244.880000000005,
+   "jajka": 23200.0,
+   "zagroda": 6000.0
+  },
+  "rzadkosci": {
+   "common": 118,
+   "rare": 29.5,
+   "epic": 22,
+   "legendary": 1.33,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 61.44916666666669,
+    "walki": 107.5,
+    "przegrane": 20.5,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 9.0,
+    "wykuc": 21.5,
+    "poziom_pierwszej_proby": 8.0,
+    "t_walki_min": 35.266250000000014,
+    "t_miasto_min": 25.83083333333333
+   },
+   "bagno": {
+    "min": 125.44750000000174,
+    "walki": 255.5,
+    "przegrane": 59.5,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 22.5,
+    "wykuc": 54.0,
+    "poziom_pierwszej_proby": 22.0,
+    "t_walki_min": 84.50833333333507,
+    "t_miasto_min": 37.663333333333355
+   },
+   "dzungla": {
+    "min": 178.73125000000152,
+    "walki": 390.5,
+    "przegrane": 60.0,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 42.0,
+    "wykuc": 94.0,
+    "poziom_pierwszej_proby": 42.0,
+    "t_walki_min": 110.6187500000008,
+    "t_miasto_min": 68.98916666666668
+   }
+  }
+ },
+ "v5/zwiadowca": {
+  "graczy": 6,
+  "skonczylo": 6,
+  "czas_min": 377.5741666666695,
+  "walki": 792.0,
+  "przegrane": 179.5,
+  "wykuc": 165.5,
+  "zarobione": 202048.0,
+  "zostalo": 8313.205125000142,
+  "rybki_zagrody": 17119.246687500214,
+  "gemy_zdobyte": 907.5,
+  "gemy_wydane": 767.0,
+  "bez_awansu": 14.330000000000013,
+  "wydane": {
+   "kuznia": 135260.0,
+   "oceny": 32246.850000000002,
+   "jajka": 23200.0,
+   "zagroda": 6000.0
+  },
+  "rzadkosci": {
+   "common": 108.83,
+   "rare": 31.67,
+   "epic": 23.67,
+   "legendary": 0.5,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 61.94375000000005,
+    "walki": 101.5,
+    "przegrane": 28.0,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 9.0,
+    "wykuc": 19.5,
+    "poziom_pierwszej_proby": 9.0,
+    "t_walki_min": 35.46958333333338,
+    "t_miasto_min": 26.47416666666667
+   },
+   "bagno": {
+    "min": 125.09125000000208,
+    "walki": 259.0,
+    "przegrane": 76.0,
+    "proby_straznika": 1.5,
+    "poziom_koniec": 22.0,
+    "wykuc": 50.0,
+    "poziom_pierwszej_proby": 22.0,
+    "t_walki_min": 86.17958333333539,
+    "t_miasto_min": 38.49833333333334
+   },
+   "dzungla": {
+    "min": 181.06625000000014,
+    "walki": 405.0,
+    "przegrane": 60.0,
+    "proby_straznika": 1.5,
+    "poziom_koniec": 42.0,
+    "wykuc": 97.5,
+    "poziom_pierwszej_proby": 42.0,
+    "t_walki_min": 112.72541666666743,
+    "t_miasto_min": 71.15166666666667
+   }
+  }
+ },
+ "v5/mag": {
+  "graczy": 6,
+  "skonczylo": 6,
+  "czas_min": 354.97208333333526,
+  "walki": 763.0,
+  "przegrane": 127.0,
+  "wykuc": 174.0,
+  "zarobione": 202659.0,
+  "zostalo": 9412.04312500015,
+  "rybki_zagrody": 16942.39190625019,
+  "gemy_zdobyte": 906.5,
+  "gemy_wydane": 767.0,
+  "bez_awansu": 12.925000000000004,
+  "wydane": {
+   "kuznia": 137244.0,
+   "oceny": 29438.010000000006,
+   "jajka": 23200.0,
+   "zagroda": 6000.0
+  },
+  "rzadkosci": {
+   "common": 116.33,
+   "rare": 31.67,
+   "epic": 24.5,
+   "legendary": 0.83,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 66.67750000000002,
+    "walki": 112.5,
+    "przegrane": 26.0,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 10.0,
+    "wykuc": 22.0,
+    "poziom_pierwszej_proby": 9.0,
+    "t_walki_min": 36.15833333333336,
+    "t_miasto_min": 32.072500000000005
+   },
+   "bagno": {
+    "min": 109.178333333335,
+    "walki": 249.0,
+    "przegrane": 52.0,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 22.0,
+    "wykuc": 52.5,
+    "poziom_pierwszej_proby": 22.0,
+    "t_walki_min": 73.58750000000168,
+    "t_miasto_min": 36.27666666666667
+   },
+   "dzungla": {
+    "min": 175.46000000000015,
+    "walki": 400.5,
+    "przegrane": 50.5,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 42.0,
+    "wykuc": 98.0,
+    "poziom_pierwszej_proby": 42.0,
+    "t_walki_min": 107.93333333333348,
+    "t_miasto_min": 64.62583333333336
+   }
+  }
+ },
+ "pakiet/bez": {
+  "graczy": 18,
+  "skonczylo": 18,
+  "czas_min": 367.1225000000028,
+  "walki": 770.0,
+  "przegrane": 145.0,
+  "wykuc": 170.5,
+  "zarobione": 201909.5,
+  "zostalo": 8434.961687500163,
+  "rybki_zagrody": 16245.248562500181,
+  "gemy_zdobyte": 905.5,
+  "gemy_wydane": 767.0,
+  "bez_awansu": 13.704999999999984,
+  "wydane": {
+   "kuznia": 134966.0,
+   "oceny": 29596.680000000008,
+   "jajka": 23200.0,
+   "zagroda": 6000.0
+  },
+  "rzadkosci": {
+   "common": 114.39,
+   "rare": 30.94,
+   "epic": 23.39,
+   "legendary": 0.89,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 62.88958333333339,
+    "walki": 107.5,
+    "przegrane": 23.5,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 9.0,
+    "wykuc": 21.5,
+    "poziom_pierwszej_proby": 9.0,
+    "t_walki_min": 35.517083333333375,
+    "t_miasto_min": 27.209999999999994
+   },
+   "bagno": {
+    "min": 119.64333333333522,
+    "walki": 253.0,
+    "przegrane": 57.0,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 22.0,
+    "wykuc": 52.5,
+    "poziom_pierwszej_proby": 22.0,
+    "t_walki_min": 81.67625000000183,
+    "t_miasto_min": 36.84
+   },
+   "dzungla": {
+    "min": 180.85083333333392,
+    "walki": 399.5,
+    "przegrane": 57.5,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 42.0,
+    "wykuc": 95.5,
+    "poziom_pierwszej_proby": 42.0,
+    "t_walki_min": 110.57333333333422,
+    "t_miasto_min": 69.3291666666667
+   }
+  }
+ },
+ "pakiet/gold2x": {
+  "graczy": 18,
+  "skonczylo": 18,
+  "czas_min": 392.3200000000046,
+  "walki": 756.0,
+  "przegrane": 129.0,
+  "wykuc": 168.0,
+  "zarobione": 406011.0,
+  "zostalo": 171794.67754687608,
+  "rybki_zagrody": 38938.7051562506,
+  "gemy_zdobyte": 906.5,
+  "gemy_wydane": 767.0,
+  "bez_awansu": 14.950000000000003,
+  "wydane": {
+   "kuznia": 133594.0,
+   "oceny": 61246.64999999999,
+   "jajka": 23200.0,
+   "zagroda": 29000.0
+  },
+  "rzadkosci": {
+   "common": 113.5,
+   "rare": 32.11,
+   "epic": 23.44,
+   "legendary": 0.56,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 71.27958333333336,
+    "walki": 106.5,
+    "przegrane": 25.5,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 10.0,
+    "wykuc": 21.0,
+    "poziom_pierwszej_proby": 9.0,
+    "t_walki_min": 35.745000000000026,
+    "t_miasto_min": 34.219166666666666
+   },
+   "bagno": {
+    "min": 128.28416666666863,
+    "walki": 238.5,
+    "przegrane": 56.0,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 22.0,
+    "wykuc": 49.0,
+    "poziom_pierwszej_proby": 22.0,
+    "t_walki_min": 77.83750000000214,
+    "t_miasto_min": 50.87416666666668
+   },
+   "dzungla": {
+    "min": 189.3091666666685,
+    "walki": 403.5,
+    "przegrane": 53.0,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 42.0,
+    "wykuc": 97.5,
+    "poziom_pierwszej_proby": 42.0,
+    "t_walki_min": 111.74916666666846,
+    "t_miasto_min": 75.55000000000003
+   }
+  }
+ },
+ "pakiet/luck2x": {
+  "graczy": 18,
+  "skonczylo": 18,
+  "czas_min": 370.0879166666699,
+  "walki": 748.0,
+  "przegrane": 132.0,
+  "wykuc": 165.5,
+  "zarobione": 204133.5,
+  "zostalo": 9362.815593750247,
+  "rybki_zagrody": 16541.49609375029,
+  "gemy_zdobyte": 907.5,
+  "gemy_wydane": 767.0,
+  "bez_awansu": 13.405000000000008,
+  "wydane": {
+   "kuznia": 132240.0,
+   "oceny": 34062.39,
+   "jajka": 23200.0,
+   "zagroda": 6000.0
+  },
+  "rzadkosci": {
+   "common": 94.5,
+   "rare": 41.56,
+   "epic": 29.44,
+   "legendary": 1.61,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 61.19875000000002,
+    "walki": 102.5,
+    "przegrane": 22.0,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 9.0,
+    "wykuc": 20.0,
+    "poziom_pierwszej_proby": 9.0,
+    "t_walki_min": 33.880416666666704,
+    "t_miasto_min": 28.09166666666666
+   },
+   "bagno": {
+    "min": 128.02500000000163,
+    "walki": 267.5,
+    "przegrane": 64.0,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 23.0,
+    "wykuc": 52.5,
+    "poziom_pierwszej_proby": 22.0,
+    "t_walki_min": 86.77708333333513,
+    "t_miasto_min": 38.27416666666668
+   },
+   "dzungla": {
+    "min": 178.30000000000115,
+    "walki": 384.0,
+    "przegrane": 45.5,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 42.0,
+    "wykuc": 95.0,
+    "poziom_pierwszej_proby": 42.0,
+    "t_walki_min": 106.7800000000011,
+    "t_miasto_min": 69.80583333333337
+   }
+  }
+ },
+ "pakiet/vip": {
+  "graczy": 18,
+  "skonczylo": 18,
+  "czas_min": 374.82333333333634,
+  "walki": 766.5,
+  "przegrane": 140.5,
+  "wykuc": 167.5,
+  "zarobione": 222066.8999999999,
+  "zostalo": 15336.273375000339,
+  "rybki_zagrody": 19763.451718750224,
+  "gemy_zdobyte": 906.0,
+  "gemy_wydane": 767.0,
+  "bez_awansu": 13.989999999999998,
+  "wydane": {
+   "kuznia": 131846.0,
+   "oceny": 44117.45999999999,
+   "jajka": 23200.0,
+   "zagroda": 10000.0
+  },
+  "rzadkosci": {
+   "common": 114.83,
+   "rare": 29.72,
+   "epic": 22.33,
+   "legendary": 0.78,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 66.41791666666666,
+    "walki": 105.5,
+    "przegrane": 23.0,
+    "proby_straznika": 2.5,
+    "poziom_koniec": 10.0,
+    "wykuc": 20.5,
+    "poziom_pierwszej_proby": 9.0,
+    "t_walki_min": 34.48499999999999,
+    "t_miasto_min": 30.692499999999995
+   },
+   "bagno": {
+    "min": 120.04708333333508,
+    "walki": 236.5,
+    "przegrane": 60.5,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 22.0,
+    "wykuc": 50.0,
+    "poziom_pierwszej_proby": 22.0,
+    "t_walki_min": 79.22958333333506,
+    "t_miasto_min": 41.81166666666668
+   },
+   "dzungla": {
+    "min": 183.41958333333343,
+    "walki": 400.5,
+    "przegrane": 62.5,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 42.0,
+    "wykuc": 94.5,
+    "poziom_pierwszej_proby": 42.0,
+    "t_walki_min": 110.2141666666679,
+    "t_miasto_min": 72.13166666666669
+   }
+  }
+ },
+ "pakiet/starter": {
+  "graczy": 18,
+  "skonczylo": 18,
+  "czas_min": 312.5983333333369,
+  "walki": 635.0,
+  "przegrane": 102.0,
+  "wykuc": 156.5,
+  "zarobione": 203060.0,
+  "zostalo": 15876.470625000335,
+  "rybki_zagrody": 19104.801500000416,
+  "gemy_zdobyte": 1404.5,
+  "gemy_wydane": 1294.0,
+  "bez_awansu": 12.374999999999996,
+  "wydane": {
+   "kuznia": 119824.0,
+   "oceny": 40557.72,
+   "jajka": 23200.0,
+   "zagroda": 6000.0
+  },
+  "rzadkosci": {
+   "common": 101.83,
+   "rare": 30.61,
+   "epic": 22.28,
+   "legendary": 0.5,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 50.09083333333343,
+    "walki": 80.5,
+    "przegrane": 16.0,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 9.0,
+    "wykuc": 17.0,
+    "poziom_pierwszej_proby": 8.0,
+    "t_walki_min": 24.002916666666728,
+    "t_miasto_min": 25.756666666666668
+   },
+   "bagno": {
+    "min": 101.91499999999945,
+    "walki": 209.0,
+    "przegrane": 48.0,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 22.0,
+    "wykuc": 44.5,
+    "poziom_pierwszej_proby": 22.0,
+    "t_walki_min": 66.14374999999947,
+    "t_miasto_min": 37.13083333333334
+   },
+   "dzungla": {
+    "min": 157.3704166666706,
+    "walki": 347.0,
+    "przegrane": 37.5,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 42.0,
+    "wykuc": 91.0,
+    "poziom_pierwszej_proby": 42.0,
+    "t_walki_min": 92.2858333333374,
+    "t_miasto_min": 65.10750000000003
+   }
+  }
+ },
+ "pakiet/xp2x": {
+  "graczy": 18,
+  "skonczylo": 18,
+  "czas_min": 218.90583333333163,
+  "walki": 430.5,
+  "przegrane": 94.0,
+  "wykuc": 89.5,
+  "zarobione": 103825.5,
+  "zostalo": 8102.086593749929,
+  "rybki_zagrody": 5141.891999999928,
+  "gemy_zdobyte": 894.0,
+  "gemy_wydane": 767.0,
+  "bez_awansu": 8.684999999999999,
+  "wydane": {
+   "kuznia": 65688.0,
+   "oceny": 15206.460000000001,
+   "jajka": 9700.0,
+   "zagroda": 2000.0
+  },
+  "rzadkosci": {
+   "common": 60.11,
+   "rare": 17.39,
+   "epic": 11.89,
+   "legendary": 0.22,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 50.45208333333332,
+    "walki": 78.0,
+    "przegrane": 16.0,
+    "proby_straznika": 1.5,
+    "poziom_koniec": 11.0,
+    "wykuc": 14.5,
+    "poziom_pierwszej_proby": 10.0,
+    "t_walki_min": 25.318333333333303,
+    "t_miasto_min": 24.395833333333336
+   },
+   "bagno": {
+    "min": 78.21958333333362,
+    "walki": 144.5,
+    "przegrane": 36.5,
+    "proby_straznika": 2.5,
+    "poziom_koniec": 24.5,
+    "wykuc": 29.0,
+    "poziom_pierwszej_proby": 22.0,
+    "t_walki_min": 49.70041666666717,
+    "t_miasto_min": 25.294999999999998
+   },
+   "dzungla": {
+    "min": 96.23624999999815,
+    "walki": 207.5,
+    "przegrane": 39.5,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 42.0,
+    "wykuc": 46.0,
+    "poziom_pierwszej_proby": 42.0,
+    "t_walki_min": 60.54999999999819,
+    "t_miasto_min": 34.45500000000002
+   }
+  }
+ },
+ "pakiet/auto": {
+  "graczy": 18,
+  "skonczylo": 18,
+  "czas_min": 290.45416666667177,
+  "walki": 785.0,
+  "przegrane": 146.0,
+  "wykuc": 170.0,
+  "zarobione": 202008.0,
+  "zostalo": 8716.176093750164,
+  "rybki_zagrody": 9728.618718750233,
+  "gemy_zdobyte": 899.0,
+  "gemy_wydane": 767.0,
+  "bez_awansu": 12.234999999999992,
+  "wydane": {
+   "kuznia": 133430.0,
+   "oceny": 23094.180000000004,
+   "jajka": 23200.0,
+   "zagroda": 6000.0
+  },
+  "rzadkosci": {
+   "common": 117.11,
+   "rare": 29.61,
+   "epic": 23.44,
+   "legendary": 0.72,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 54.910416666666755,
+    "walki": 114.0,
+    "przegrane": 24.0,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 10.0,
+    "wykuc": 23.0,
+    "poziom_pierwszej_proby": 9.0,
+    "t_walki_min": 26.17666666666677,
+    "t_miasto_min": 29.064166666666665
+   },
+   "bagno": {
+    "min": 97.9362500000008,
+    "walki": 260.0,
+    "przegrane": 71.0,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 22.5,
+    "wykuc": 52.0,
+    "poziom_pierwszej_proby": 22.0,
+    "t_walki_min": 61.455833333333814,
+    "t_miasto_min": 34.88
+   },
+   "dzungla": {
+    "min": 136.36250000000393,
+    "walki": 404.0,
+    "przegrane": 59.5,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 42.0,
+    "wykuc": 96.5,
+    "poziom_pierwszej_proby": 42.0,
+    "t_walki_min": 78.2525000000038,
+    "t_miasto_min": 56.27083333333338
+   }
+  }
+ },
+ "pakiet/gems_s": {
+  "graczy": 18,
+  "skonczylo": 18,
+  "czas_min": 322.2641666666708,
+  "walki": 647.5,
+  "przegrane": 98.0,
+  "wykuc": 157.0,
+  "zarobione": 203066.5,
+  "zostalo": 13230.911562500376,
+  "rybki_zagrody": 20039.814593750518,
+  "gemy_zdobyte": 1404.5,
+  "gemy_wydane": 1294.0,
+  "bez_awansu": 12.694999999999997,
+  "wydane": {
+   "kuznia": 121548.0,
+   "oceny": 40726.619999999995,
+   "jajka": 23200.0,
+   "zagroda": 6000.0
+  },
+  "rzadkosci": {
+   "common": 102.11,
+   "rare": 31.22,
+   "epic": 22.61,
+   "legendary": 0.89,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 58.66000000000009,
+    "walki": 87.0,
+    "przegrane": 19.5,
+    "proby_straznika": 2.5,
+    "poziom_koniec": 10.0,
+    "wykuc": 18.0,
+    "poziom_pierwszej_proby": 8.5,
+    "t_walki_min": 27.63625000000011,
+    "t_miasto_min": 31.122499999999995
+   },
+   "bagno": {
+    "min": 101.51083333333283,
+    "walki": 210.5,
+    "przegrane": 48.5,
+    "proby_straznika": 1.5,
+    "poziom_koniec": 22.0,
+    "wykuc": 45.0,
+    "poziom_pierwszej_proby": 22.0,
+    "t_walki_min": 63.511666666666066,
+    "t_miasto_min": 36.93333333333334
+   },
+   "dzungla": {
+    "min": 162.9379166666711,
+    "walki": 358.0,
+    "przegrane": 38.5,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 42.0,
+    "wykuc": 93.0,
+    "poziom_pierwszej_proby": 42.0,
+    "t_walki_min": 93.67250000000453,
+    "t_miasto_min": 66.3691666666667
+   }
+  }
+ },
+ "pakiet/gems_m": {
+  "graczy": 18,
+  "skonczylo": 18,
+  "czas_min": 269.9541666666669,
+  "walki": 531.5,
+  "przegrane": 57.0,
+  "wykuc": 148.5,
+  "zarobione": 205052.0,
+  "zostalo": 26475.69101562501,
+  "rybki_zagrody": 24881.89734375002,
+  "gemy_zdobyte": 3404.5,
+  "gemy_wydane": 2560.0,
+  "bez_awansu": 11.004999999999995,
+  "wydane": {
+   "kuznia": 105440.0,
+   "oceny": 42370.799999999996,
+   "jajka": 23200.0,
+   "zagroda": 29000.0
+  },
+  "rzadkosci": {
+   "common": 89.11,
+   "rare": 34.22,
+   "epic": 23.83,
+   "legendary": 0.89,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 40.881249999999994,
+    "walki": 51.5,
+    "przegrane": 10.0,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 8.0,
+    "wykuc": 11.0,
+    "poziom_pierwszej_proby": 8.0,
+    "t_walki_min": 16.137499999999996,
+    "t_miasto_min": 25.788333333333327
+   },
+   "bagno": {
+    "min": 81.51833333333335,
+    "walki": 160.5,
+    "przegrane": 22.5,
+    "proby_straznika": 1.5,
+    "poziom_koniec": 22.5,
+    "wykuc": 43.5,
+    "poziom_pierwszej_proby": 22.0,
+    "t_walki_min": 46.55916666666667,
+    "t_miasto_min": 34.01249999999999
+   },
+   "dzungla": {
+    "min": 138.90083333333325,
+    "walki": 307.0,
+    "przegrane": 21.0,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 42.0,
+    "wykuc": 90.5,
+    "poziom_pierwszej_proby": 42.0,
+    "t_walki_min": 77.20499999999997,
+    "t_miasto_min": 61.321666666666715
+   }
+  }
+ },
+ "pakiet/wszystko": {
+  "graczy": 18,
+  "skonczylo": 18,
+  "czas_min": 269.2408333333334,
+  "walki": 516.5,
+  "przegrane": 47.0,
+  "wykuc": 148.5,
+  "zarobione": 452880.9999999997,
+  "zostalo": 269327.86789062497,
+  "rybki_zagrody": 36049.755468749994,
+  "gemy_zdobyte": 3907.0,
+  "gemy_wydane": 2560.0,
+  "bez_awansu": 11.68,
+  "wydane": {
+   "kuznia": 108500.0,
+   "oceny": 50727.0,
+   "jajka": 23200.0,
+   "zagroda": 29000.0
+  },
+  "rzadkosci": {
+   "common": 69.17,
+   "rare": 42.61,
+   "epic": 32.94,
+   "legendary": 3.06,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 44.85083333333333,
+    "walki": 47.0,
+    "przegrane": 10.0,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 8.0,
+    "wykuc": 11.0,
+    "poziom_pierwszej_proby": 7.0,
+    "t_walki_min": 14.84125,
+    "t_miasto_min": 29.55666666666667
+   },
+   "bagno": {
+    "min": 85.3904166666667,
+    "walki": 160.0,
+    "przegrane": 19.0,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 22.0,
+    "wykuc": 43.5,
+    "poziom_pierwszej_proby": 22.0,
+    "t_walki_min": 43.757916666666674,
+    "t_miasto_min": 40.92083333333332
+   },
+   "dzungla": {
+    "min": 137.71500000000015,
+    "walki": 309.5,
+    "przegrane": 16.0,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 42.0,
+    "wykuc": 94.0,
+    "poziom_pierwszej_proby": 42.0,
+    "t_walki_min": 76.98041666666677,
+    "t_miasto_min": 60.48083333333335
+   }
+  }
+ },
+ "pakiet/wszystko_v5": {
+  "graczy": 18,
+  "skonczylo": 18,
+  "czas_min": 145.64875,
+  "walki": 280.5,
+  "przegrane": 45.0,
+  "wykuc": 74.0,
+  "zarobione": 226355.8,
+  "zostalo": 98049.82234374997,
+  "rybki_zagrody": 15406.604296874992,
+  "gemy_zdobyte": 3903.0,
+  "gemy_wydane": 2560.0,
+  "bez_awansu": 8.73,
+  "wydane": {
+   "kuznia": 52260.0,
+   "oceny": 28248.6,
+   "jajka": 23200.0,
+   "zagroda": 29000.0
+  },
+  "rzadkosci": {
+   "common": 34.11,
+   "rare": 22.39,
+   "epic": 17.39,
+   "legendary": 0.89,
+   "unique": 0
+  },
+  "krainy": {
+   "las": {
+    "min": 36.978750000000005,
+    "walki": 36.5,
+    "przegrane": 7.0,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 10.5,
+    "wykuc": 8.0,
+    "poziom_pierwszej_proby": 8.0,
+    "t_walki_min": 8.810416666666663,
+    "t_miasto_min": 26.865833333333335
+   },
+   "bagno": {
+    "min": 46.54833333333332,
+    "walki": 89.5,
+    "przegrane": 21.0,
+    "proby_straznika": 2.0,
+    "poziom_koniec": 23.0,
+    "wykuc": 21.5,
+    "poziom_pierwszej_proby": 22.0,
+    "t_walki_min": 20.677916666666682,
+    "t_miasto_min": 24.507500000000007
+   },
+   "dzungla": {
+    "min": 62.00749999999998,
+    "walki": 158.0,
+    "przegrane": 18.0,
+    "proby_straznika": 1.0,
+    "poziom_koniec": 42.0,
+    "wykuc": 44.5,
+    "poziom_pierwszej_proby": 42.0,
+    "t_walki_min": 29.323749999999972,
+    "t_miasto_min": 30.58249999999999
+   }
+  }
+ }
+}

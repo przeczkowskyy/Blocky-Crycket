@@ -1,0 +1,216 @@
+---
+status: propozycja
+tags: [gra, balans, tempo, przedmioty, kuznia, pety, drzewko, monetyzacja, ekonomia]
+źródło: "Zlecenie Karola z 10.12.2026 (czat): balans broni i rzadkości, czas gry ok. 8 godzin, bloki drzewka za Diamenty, dochód petów, wycena płatnych pakietów, ocena auto-walki. Liczby dobrał i policzył agent Karola 10.12.2026 — do zmiany po próbie z graczami."
+---
+# Balans v5 — gra na ok. 8 godzin (propozycja)
+
+> [!info] Co to jest
+> Propozycja liczb dla całej gry: tempo, poziomy, siła przedmiotów, rzadkości i oceny, kuźnia, drzewko za Diamenty, pety, płatne pakiety i auto-walka. **Nic tu nie jest decyzją.** Wszystko policzył model `swiat/przejscie_gry/balans_v5.py` (ten sam silnik walki co w grze, do tego kuźnia, oceny, pety, drzewko i pakiety); wyniki w `swiat/przejscie_gry/balans_v5.json`. Spis dzisiejszych liczb gry: `swiat/przejscie_gry/STAN_GRY_1012.md`. Pytania do ludzi: 206–209 w [[Pytania otwarte]] oraz dopiski pod pytaniami 127, 185 i 202.
+
+## Wynik w skrócie
+- **Dziś gra kończy się po 72–93 minutach** (trzy krainy, gracz, który gra sprawnie). Karol chce „z dobre 8 godzin”.
+- **Po zmianie główna ścieżka trwa 6 h 25 min – 6 h 50 min**: Las ok. 1 h 15 min, Bagno ok. 2 h 10 min, Dżungla ok. 3 h 15 min. Gracz w modelu nie błądzi i nie czyta opisów, więc prawdziwy gracz dojdzie do ok. 8 godzin (założenie: 15–30% wolniej; do sprawdzenia na testerach).
+- **Jak:** 45 poziomów zamiast 30, trzy razy więcej doświadczenia na poziom, połowa siły bohatera z poziomu i połowa z przedmiotów (dziś przedmioty prawie nic nie znaczą), droższe wykuwanie w wyższych krainach.
+- **Auto-walka nie jest za mocna, o ile nie pomija walk.** Sama skraca grę o 2–21%, razem z pomijaniem o 55% — tego połączenia nie dajemy.
+- **Płatne pakiety:** dzisiejsze razem skracają grę o 27%. 2X GOLD nie skraca jej wcale, paczki Diamentów są nie w skali.
+
+## 1. Tempo — ile trwa gra
+Czas głównej ścieżki (od wejścia do pokonania Strażnika Dżungli), średnia z kilku przejść na klasę.
+
+| Wariant | Wojownik | Zwiadowca | Mag | Las / Bagno / Dżungla (min) | Walk | Przegranych | Najdłużej bez awansu |
+|---|---:|---:|---:|---|---:|---:|---:|
+| Dziś | 89 min | 78 min | 72 min | 27–28 / 25–37 / 20–29 | 109–127 | 20–32% | 6–7 min |
+| **v5 do wdrożenia** | **6,8 h** | **6,8 h** | **6,4 h** | 71–84 / 111–143 / 194–198 | ok. 815 | 17–24% | 14–16 min |
+| v5 z poziomem przedmiotu równym poziomowi gracza | 6,2 h | 6,3 h | 5,9 h | 61–67 / 109–125 / 175–181 | ok. 770 | 17–23% | 13–14 min |
+| v5 na 30 poziomach (dla porównania) | 7,7 h | 7,3 h | 7,0 h | 66–79 / 145–166 / 204–212 | ok. 970 | 19–22% | **28–30 min** |
+
+- **Podział czasu:** ok. 63% walki, 37% miasto (kuźnia, oceny, jajka, zagroda, drzewko). To odpowiada temu, co Karol opisał: w krainie krócej, w mieście czas na ulepszanie.
+- **Zdanie agenta o „2 godziny na krainę” (D-114): zgadzam się z poprawką.** Las krótszy (ok. 1 h 15 min), bo to pierwsza sesja i gracz musi szybko zobaczyć drugą krainę; Bagno ok. 2 h, Dżungla ok. 3 h. Razem wychodzi to samo. Zmienię zdanie, jeśli próba z prawdziwymi graczami pokaże, że dwugodzinny Las nie zwiększa odpływu w pierwszej sesji.
+- **Dlaczego 45 poziomów, a nie 30:** przy 30 poziomach i ośmiu godzinach gracz czeka na awans nawet pół godziny. Przy 45 najdłuższa przerwa to kwadrans, a zwykle 7–9 minut.
+
+## 2. Poziomy i doświadczenie
+| Kraina | Poziomy gracza | Zagrody (poziomy potworów) | Strażnik |
+|---|---|---|---:|
+| Las | 1–10 | Slime 1–3, Muchomornik 3–5, Wilk 6–8, Troll 8–9 (bez zmian) | 10 |
+| Bagno | 11–25 | pierwsza 11–15, druga 15–19, trzecia 19–23, rzadki 23–24 | 25 |
+| Dżungla | 26–45 | pierwsza 26–32, druga 32–38, trzecia 38–43, rzadki 43–44 | 45 |
+
+- **Doświadczenie na następny poziom:** `35 × poziom^1,6` (dziś `11,71 × poziom^1,6`).
+- **Doświadczenie z walk:** Bagno ×1,3, Dżungla ×1,35 względem dzisiejszych wzorów potworów.
+- Siła potworów na danym poziomie zostaje jak dziś (wzory `[baza, na poziom]`). Rosną tylko poziomy w Bagnie i Dżungli.
+
+## 3. Siła: poziom kontra przedmioty
+**Dziś** cała siła rośnie z poziomem (broń `8 + 4 × poziom`, pancerz `3 + 1,5 × poziom`, 10 punktów statystyk za poziom), a przedmioty mają bazę 1–3, więc rzadkość i ocena nic nie zmieniają. To kłóci się z odpowiedzią Karola na pytanie 182 (bronie mają mieć przedział obrażeń i statystyki rosnące z poziomem postaci, a różnice między rzadkościami mają rosnąć).
+
+**Propozycja: połowa z poziomu, połowa z przedmiotów.**
+
+| Skąd siła | Dziś | v5 |
+|---|---|---|
+| Obrażenia z poziomu | 8 + 4 × poziom | 8 + 2 × poziom |
+| Pancerz z poziomu | 3 + 1,5 × poziom | 3 + 0,75 × poziom |
+| Punkty statystyk | 30 + 10 za poziom | 30 + 5 za poziom |
+| Broń (wzorzec: Rare, ocena C, poziom = poziom gracza) | 1–3 | 2 × poziom przedmiotu |
+| Pancerz z pięciu części razem | 1–3 na część | 0,75 × poziom przedmiotu |
+| Statystyki z całego kompletu | pojedyncze punkty | 5 × poziom przedmiotu |
+
+- Gracz w komplecie wzorcowych przedmiotów na swoim poziomie jest dokładnie tak silny jak dzisiejszy bohater, więc **potworów nie trzeba przeliczać**. Kto ma lepsze przedmioty, wygrywa z silniejszymi; kto zaniedba kuźnię, staje.
+- **Samo zero punktów za poziom (wariant z pytania 202) nie działa:** gdy cały wzrost przeniosłem do przedmiotów, początek gry był nie do przejścia, bo gracz bez pełnego kompletu przegrywał z pierwszymi potworami. Stąd połowa.
+- **Poziom przedmiotu** w wariancie do wdrożenia pochodzi z katalogu, a katalog jest przeliczony na poziomy 1–45 (po 10 progów na krainę). Przedmiot wykuty powyżej poziomu gracza czeka w plecaku.
+- **Przedział obrażeń broni:** ±15% wokół wartości (rozrzut 0,85–1,15 już jest w kuźni) — na karcie jako „DMG 34–46”.
+
+### Rzadkości i oceny
+| Rzadkość | Dziś | v5 |
+|---|---:|---:|
+| Common | ×1 | ×1 |
+| Rare | ×1,25 | ×1,25 |
+| Epic | ×1,5 | ×1,55 |
+| Legendary | ×2 | ×2 |
+| Unique | ×2 | **×2,6** |
+
+| Ocena | F | D | C | B | A | S | SS | SSS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Dziś (pytanie 185) | ×1 | ×1,2 | ×1,4 | ×1,7 | ×2 | ×2,5 | ×3 | ×4 |
+| v5 | ×1 | ×1,1 | ×1,2 | ×1,3 | ×1,45 | ×1,6 | ×1,8 | ×2 |
+
+- **Unique ma być wyraźnie nad legendą** (Karol: „największy skok przy unikatach”); dziś obie mają ×2.
+- **Oceny ściśnięte do ×2**, bo przy ×4 zwykły przedmiot z oceną SSS jest dwa razy mocniejszy od legendy z oceną F i rzadkość przestaje się liczyć. Po zmianie najlepszy przedmiot (Unique SSS) jest 5,2 raza mocniejszy od Common F — dużo, ale do opanowania w balansie Strażników.
+- Mnożniki rzadkości i ocen są w `swiat/kuznia/ustawienia.json` (plik Pawła) — nie zmieniam ich sam.
+
+## 4. Kuźnia i Rybki
+Przez całą grę gracz zarabia ok. **200 tys. Rybek** i wydaje je tak:
+
+| Na co | Udział | Uwagi |
+|---|---:|---|
+| Wykuwanie | 67% | ok. 170 wykuć: 115 Common, 31 Rare, 23 Epic, ok. 1 Legendary, Unique poza główną ścieżką |
+| Podnoszenie ocen | 14% | typowy gracz dochodzi do oceny S na najważniejszych częściach |
+| Jajka | 11% | po 4 na krainę |
+| Miejsca w zagrodzie | 3% | |
+| Zostaje | 4% | |
+
+| Cena | Dziś (Las / Bagno / Dżungla) | v5 |
+|---|---|---|
+| Wykucie | 100 / 250 / 450 | 100 / 500 / 1 200 |
+| Rolka oceny | 15 / 40 / 75 | 15 / 75 / 180 |
+| Jajko | 300 / 750 / 1 350 | 300 / 1 500 / 4 000 |
+
+- Ceny wykucia i rolek są w pliku Pawła — to propozycja dla niego (pytanie 208). Ceny jajek są w pakiecie petów Karola.
+- **Legenda wypada raz na przejście** (z liczby wykuć i tabeli szczęścia). To dobry „wielki moment”, ale gracz bez szczęścia może jej nie zobaczyć — warto dodać gwarancję: pierwsza legenda najpóźniej po 60 wykuciach bez niej.
+
+## 5. Drzewko za Diamenty — proponowane bloki
+**Diamenty dziś:** gracz zdobywa ok. 520, a całe drzewko kosztuje ponad 6 tysięcy, więc kupi kilka węzłów i koniec. **Propozycja:** 10 na start, 10 za poziom, 100 za Strażnika, 15 za pierwszą wygraną w każdej zagrodzie — razem ok. 900 na przejście. Koszt poziomu węzła `(10 + 5 × głębokość) × (1 + 0,5 × (poziom − 1))` zamiast `(10 + 5 × głębokość) × poziom`. Darmowy gracz kupuje wtedy od jednej czwartej do jednej trzeciej drzewka — musi wybierać, a reszta jest powodem, żeby grać dalej albo kupić Diamenty.
+
+Lista Pawła w `src/shared/SkillTreeData.luau` była podglądowa. Proponuję cztery gałęzie; każdy węzeł ma 5 poziomów, chyba że napisano inaczej.
+
+| Gałąź | Węzeł (nazwa w grze) | Co daje na poziom | Głębokość |
+|---|---|---|---:|
+| POWER | Power I | wszystkie statystyki +2% | 1 |
+| | Power II | wszystkie statystyki +3% | 2 |
+| | Power III | wszystkie statystyki +3% | 3 |
+| | Skill Slot (1 poziom, dwa razy) | drugie i trzecie miejsce na umiejętność klasy | 2 i 3 |
+| FORTUNE | Gold I / Gold II | Rybki z walk +4% / +5% | 1 / 3 |
+| | Exp I / Exp II | doświadczenie +4% / +5% | 1 / 3 |
+| | Scavenger | składniki z walk +10% | 2 |
+| | Forge Luck | +2 do szczęścia każdego wykucia | 2 |
+| | Bargain | wykucie i rolki tańsze o 4% | 2 |
+| | Treasure | cały łup +3% | 2 |
+| TEMPO | Swift Paws | dojście do potwora i karta wyniku szybsze o 5% | 1 |
+| | Auto-Fight (1 poziom) | seria 20 walk bez klikania, po pierwszym Strażniku | 2 |
+| | Loot Magnet (1 poziom) | łup zbiera się sam, bez klikania karty | 2 |
+| PETS | Fish Feast | dochód zagrody +10% | 2 |
+| | Lucky Eggs | szansa na rzadszego peta +3% | 2 |
+| | Bigger Pen (3 poziomy) | +1 miejsce w zagrodzie | 2 |
+| | Long Nap (3 poziomy) | dochód zagrody poza grą: +2 godziny limitu | 3 |
+
+- Czternaście węzłów policzonych w modelu (bez Skill Slot, Auto-Fight, Loot Magnet, Lucky Eggs, Bigger Pen, Long Nap) kosztuje razem 2 560 Diamentów; z resztą ok. 3 000 (plus dzisiejsze węzły petów).
+- Dzisiejsze węzły petów Pawła, które już działają (Fast, Double, Triple, Bag), zostają — powyższe dochodzą do nich.
+- Plik drzewka jest Pawła: to propozycja (pytanie 208), nie zmiana.
+
+## 6. Pety i zagroda — dochód w czasie
+Rybki na godzinę z jednego peta stojącego w zagrodzie:
+
+| Rzadkość peta | Dziś: Las / Bagno / Dżungla | v5: Las / Bagno / Dżungla |
+|---|---|---|
+| Common | 54 / 135 / 243 | 135 / 540 / 1 148 |
+| Uncommon | 90 / 225 / 405 | 225 / 900 / 1 913 |
+| Rare | 144 / 360 / 648 | 360 / 1 440 / 3 060 |
+| Epic | 234 / 585 / 1 053 | 585 / 2 340 / 4 973 |
+| Legendary | 360 / 900 / 1 620 | 900 / 3 600 / 7 650 |
+
+- **Dziś zagroda to drobne** (ok. 4% zarobku). W v5 daje graczowi, który kupuje 4 jajka na krainę, ok. 8% wszystkich Rybek; pełna zagroda z ośmiu petów Dżungli nawet jedną trzecią dochodu z walk (szacunek ze stawek, nie z modelu) — to nagroda dla tych, którzy w pety inwestują.
+- **Jajko zwraca się po 1 h 15 min – 2 h** stania peta w zagrodzie.
+- **Miejsca w zagrodzie:** 3 na start, potem 4, 5, 6, 7, 8 za 500 / 1 500 / 4 000 / 8 000 / 15 000 Rybek. Dziś jest 5 za darmo, bez ulepszania — tak ustalili Karol i Paweł 2.12 („najwyżej 5 petów”), więc tej zmiany nie wdrażam bez odpowiedzi (dopisek pod pytaniem 127). Na czas gry prawie nie wpływa.
+- **Łączenie:** trzy takie same pety dają jednego z gwiazdką, który zarabia ×1,6; dwie gwiazdki ×2,4; trzy ×3,5. Daje sens kolejnym jajkom z tej samej krainy.
+- **Dochód poza grą:** połowa stawki, najwyżej 4 godziny (węzeł Long Nap podnosi limit do 10). Dziś zagroda płaci tylko, gdy gracz jest w grze. Powód powrotu następnego dnia; czas liczy wyłącznie serwer.
+- Łączenia i dochodu poza grą model jeszcze nie liczy — to nowe mechaniki, najpierw decyzja (pytanie 207).
+
+## 7. Płatne pakiety — ile przyspieszają
+Czas głównej ścieżki w v5 (wariant z poziomem przedmiotu równym poziomowi gracza), średnia z trzech klas; bez pakietu: 367 min. Różnice do ok. 5% to szum losowania.
+
+| Pakiet | Cena | Czas gry | Zmiana | Werdykt |
+|---|---:|---:|---:|---|
+| 2X GOLD | 149 R$ | 392 min | +7% | nie przyspiesza: grę hamuje doświadczenie, nie Rybki; więcej Rybek to więcej czasu w mieście, a gracz i tak kończy ze 170 tys. niewydanych |
+| 2X LUCK | 149 R$ | 370 min | +1% | lepsze przedmioty (prawie dwa razy częściej legenda), tempa nie zmienia — w porządku, sprzedaje emocje |
+| VIP (+10% Rybek) | 299 R$ | 375 min | +2% | za słaby na swoją cenę |
+| STARTER PACK | 99 R$ | 313 min | −15% | dobry: 500 Diamentów i broń Epic A na start |
+| 500 Diamentów | 49 R$ | 322 min | −12% | za dużo za tę cenę: ponad połowa tego, co darmowy gracz zdobywa przez całą grę |
+| 2 500 Diamentów | 199 R$ | 270 min | −26% | kupuje całe policzone drzewko |
+| 12 000 Diamentów | 799 R$ | — | — | nie ma na co wydać: drzewko kosztuje ok. 3 000 |
+| Dzisiejsze pakiety razem | | 269 min | −27% | |
+| *Propozycja:* 2X EXP | 199 R$ | 219 min | −40% | najmocniejszy pojedynczy przyspieszacz — stąd wyższa cena |
+| *Propozycja:* AUTO PASS | 249 R$ | 290 min | −21% | auto-walka bez limitu serii (rozdział 8) |
+| Wszystko razem z propozycjami | | 146 min | −60% | sufit: kto kupi wszystko, gra 2,5 raza szybciej |
+
+**Co proponuję zmienić w sklepie (plik Pawła, pytanie 208):**
+- 2X GOLD → niech działa także na składniki z walk albo niech kosztuje 99 R$.
+- VIP → +10% Rybek, +10% doświadczenia i jedno miejsce w zagrodzie; samo +10% Rybek nie jest warte 299 R$.
+- Paczki Diamentów 150 / 700 / 3 000 zamiast 500 / 2 500 / 12 000 przy tych samych cenach.
+- Dodać 2X EXP i AUTO PASS.
+- Sufit przyspieszenia całości trzymać w okolicy 2,5 raza — płacący mija grę szybciej, ale jej nie przeskakuje.
+
+## 8. Auto-walka — czy nie za mocna
+Punkt odniesienia: zwykły gracz, który znane walki ogląda w tempie ×2 i połowę z nich pomija — 6,1 h.
+
+| Jak gra | Czas | Zmiana |
+|---|---:|---:|
+| Ręcznie, niczego nie pomija | 7,6 h | +23% |
+| Ręcznie, pomija każdą znaną walkę | 4,9 h | −20% |
+| Auto-walka, walki w tempie ×2, bez pomijania | 6,0 h | −2% |
+| Auto-walka tylko z potworami na swoim poziomie | 5,6 h | −8% |
+| Auto-walka z krótszym dojściem i kartą wyniku | 4,8 h | −21% |
+| **Auto-walka i pomijanie każdej walki** | **2,8 h** | **−55%** |
+
+- **Werdykt: sama auto-walka nie jest za mocna.** Zamienia ok. 3,5 godziny klikania w oglądanie; miasto (ponad 2 godziny) i Strażnicy zostają ręczne. Pomijanie znanych walk gracz ma już dziś i daje ono więcej niż auto.
+- **Za mocne jest połączenie auto i pomijania** (ponad dwa razy krócej, gra gra się sama). Ograniczenie auto-walki do słabszych potworów prawie nic tu nie zmienia (−52%).
+- **Proponowane zasady:** w auto-walce nie ma pomijania; seria staje po przegranej, przy pełnym plecaku składników (np. 60) i nigdy nie wchodzi na Strażnika; pierwsze 5 wygranych z każdym gatunkiem ręcznie; doświadczenie maleje, gdy gracz jest 2 poziomy nad Strażnikiem krainy, którego jeszcze nie pokonał.
+- **Skąd:** wersja podstawowa z drzewka po pierwszym Strażniku (seria 20 walk), płatna przepustka bez limitu serii.
+- **Dla telefonu to ważne:** 800 walk klikanych ręcznie na małym ekranie to główny powód, żeby auto-walka w ogóle była.
+
+## 9. Ryzyka i czego model nie wie
+- **Mało treści na 8 godzin:** 15 gatunków potworów na ok. 800 walk, czyli ponad 50 walk z każdym. Samo wydłużenie liczb grozi nudą. Łagodzą to: mieszane zagrody, rzadkie odmiany, auto-walka, cele poboczne (kolekcja petów, komplety, oceny). To największe ryzyko całej propozycji.
+- **Co piąta walka przegrana** (17–24%). Gracz w modelu celowo bierze potwory do 3 poziomów nad sobą. Kara za przegraną to dziś 5% Rybek — przy tylu przegranych warto ją zostawić niską.
+- **Gracz w modelu jest sprawny:** nie błądzi, nie czyta, nie odchodzi od ekranu. Czas miasta to założenie (18 s na obieg walki, stałe czasy okien), nie pomiar.
+- **Łączenie petów, dochód poza grą, gwarancja legendy, Skill Slot i Loot Magnet** nie są w modelu.
+- **Sprawdzian:** trzy osoby spoza zespołu grają Las i początek Bagna; mierzymy czas do Strażnika Lasu (cel 60–85 min), liczbę przegranych i moment, w którym przestają grać.
+
+## 10. Co wdraża agent Karola, a co czeka na Pawła
+| Obszar | Plik | Czyj | Stan |
+|---|---|---|---|
+| Krzywa doświadczenia, 45 poziomów, punkty 10 → 5 | `swiat/stan_gracza`, `tools/walka` | Karol | do wdrożenia etapami z próbami |
+| Poziomy zagród i doświadczenie w Bagnie i Dżungli | `swiat/bagno_pas_gra`, `swiat/dzungla_pas_gra` | Karol | do wdrożenia |
+| Siła z poziomu (połowa) i liczby przedmiotów | `tools/walka/wzorcowe.py`, katalogi `swiat/postacie/*` | Karol | do wdrożenia |
+| Stawki petów i ceny jajek | `swiat/pety_proba/ustawienia.json` | Karol | do wdrożenia |
+| Miejsca w zagrodzie (3 → 8) | `swiat/pety_proba/ustawienia.json` | Karol | czeka: zmienia ustalenie z 2.12, pytanie 127 |
+| Ceny wykucia i rolek, mnożniki rzadkości i ocen | `swiat/kuznia/ustawienia.json` | Paweł | propozycja, pytanie 208 |
+| Bloki i koszt drzewka | `src/shared/SkillTreeData.luau` | Paweł | propozycja, pytanie 208 |
+| Sklep Robux | `src/shared/SklepRobuxDane.luau` | Paweł | propozycja, pytanie 208 |
+| Auto-walka, łączenie petów, dochód poza grą | nowe mechaniki | — | pytania 207 i 209 |
+
+Kolejność wdrożenia u Karola: najpierw pety (osobny pakiet, mały zasięg), potem poziomy i doświadczenie, na końcu siła bohatera i przedmiotów — razem, bo jedno bez drugiego psuje walki.
+
+## Powiązane
+- [[Pytania otwarte]] — 206 (długość gry i 45 poziomów), 207 (łączenie petów i dochód poza grą), 208 (liczby po stronie Pawła), 209 (auto-walka); dopiski pod 127 (miejsca w zagrodzie), 185 (oceny), 202 (punkty za poziom); odpowiedź Karola na 182
+- [[Rejestr decyzji]] — D-242 (widoczne rolki, wzrost z poziomem), D-200 i D-210 (ok. godziny na krainę — propozycje), D-076 (ok. 10 godzin gry)
+- [[Kuźnia i enchanter — dane i balans (propozycja)]], [[Balans v4 — Pancerz, trening i Strażnicy (propozycja)]], [[Tempo gry — trening, klucze i bossowie (propozycja)]]
+- [[Pety]], [[Drzewko umiejętności postaci]], [[Okno drzewka umiejętności]], [[Okno sklepu Robux (propozycja)]], [[Retencja i monetyzacja — co wolno i co działa]]
+- [[00 Start]]
