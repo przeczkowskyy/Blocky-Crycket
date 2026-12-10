@@ -2,23 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-10T11:03:17+01:00",
- "prace": [
-  {
-   "id": "miasteczko-jasne-detale",
-   "tytul": "Miasteczko jasne: kreski desek i rekwizyty",
-   "stan": "w_toku",
-   "etap": "Rekwizyty na placu i poprawka katow konturu: wdrozenie do Studio",
-   "start": "2026-12-10T10:49:24+01:00",
-   "koniec_szacowany": "2026-12-10T12:30:00+01:00",
-   "aktualizacja": "2026-12-10T11:03:17+01:00",
-   "obszary": [
-    "mapa:miasteczko_bazar",
-    "studio:MiasteczkoBazar",
-    "swiat/miasteczko_bazar/**"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-10T11:10:06+01:00",
+ "prace": []
 }
