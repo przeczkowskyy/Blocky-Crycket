@@ -347,6 +347,9 @@ def kamienie(P):
     P.czesci.extend(nowe)
 
 
+REFLEKSY = False
+
+
 def woda(P):
     """Jasne refleksy na wodzie: jedna para krótkich kresek na kawałek strumienia; bliki wody z mapy jasnoniebieskie."""
     gr = P.grupa("Detale/Woda")
@@ -360,6 +363,8 @@ def woda(P):
             continue
         if c[14] != "Woda" or c[0] not in (0, 2):
             continue
+        if not REFLEKSY:
+            continue                                    # Paweł po Play 10.12: refleksy na wodzie wyglądały dziwnie
         r = (c[9] if c[0] == 2 else min(c[8], c[10])) * 0.3
         for _ in range(1):
             p = _wierzch(c, rnd.uniform(-r, r), rnd.uniform(-r, r))
@@ -421,7 +426,10 @@ def grzyby(P):
             continue
         d = c[9]
         jasny = sum(int(c[11][i:i + 2], 16) for i in (0, 2, 4)) > 560
-        kol = ciemniej(c[11], 0.86) if jasny else "FFF6E8"
+        if jasny and n == "Grzybek kapelusz":           # Paweł: „grzybki szare, bez żadnej tekstury” → kolory Candy Sky
+            c[11] = rnd.choice(("FF8FC0", "FFB43C", "F2564A", "B48CFF"))
+            jasny = False
+        kol = "F2A65A" if jasny else "FFF6E8"
         ile = 3 if d < 2 else 6
         a0 = rnd.uniform(0, 2 * math.pi)
         for k in range(ile):
