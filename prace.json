@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-11T00:04:23+01:00",
+ "aktualizacja": "2026-12-11T00:04:57+01:00",
  "prace": [
   {
    "id": "arena-candy-podglad",
@@ -49,19 +49,6 @@
     "src/server/Walka/**",
     "swiat/postacie/zbroje_gladkie*",
     "studio:ZbrojeKota"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "troll-candy-podglad",
-   "tytul": "Troll w stylu Candy Sky - model pogladowy",
-   "stan": "w_toku",
-   "start": "2026-12-11T00:02:31+01:00",
-   "koniec_szacowany": "2026-12-11T01:02:31+01:00",
-   "aktualizacja": "2026-12-11T00:02:31+01:00",
-   "obszary": [
-    "swiat/troll_candy_podglad/**"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
