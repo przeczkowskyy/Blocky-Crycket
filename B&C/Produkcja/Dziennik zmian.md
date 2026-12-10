@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-10 wieczór (2) · Claude Code u Pawła (selektor rasy: te same koty co na wyborze klasy)
+- **Polecenie Pawła (czat, z uwagą z rozmowy):** „Trzeba poprawić właśnie jeszcze selektor ras, do selektora klasy, bo inne kotki się pokazują. W sensie inne modele i dziwnie ten przeskok wychodzi” — „Popraw selektor o te uwagi”.
+- **Przyczyna:** ekran klasy pokazywał koty klas z 24.11 (Koci Rycerz, Koci Zwiadowca, Kot-Mag z 13.11), a ekran rasy koty ras (te same co w świecie); przy przejściu na chwilę stawał goły ludzik `Base`, potem od razu kot rasy innej wielkości.
+- **Zmiana (`ClassSelectClient`):** na ekranie klasy trzy koty rasy z zapisu (albo Człowieka) z bronią swojej klasy; po PLAY kot z przodu zostaje, boczni maleją i znikają; zmiana rasy podmienia kota w miejscu z krótkim „pyknięciem”. Wdrożone do Studio (`deploy_gui.py`), test Play bez wysyłania wyboru do serwera (zapis bez zmian): ten sam model, przesunięcie 0, konsola bez błędów. Propozycja wyglądu — pytanie 205 w [[Pytania otwarte]].
+- Pliki: `src/client/ClassSelectClient.client.luau`; notatki [[Selektor bohatera]], [[Pytania otwarte]].
+
 ## 2026-12-10 wieczór (2) · Claude Code u Karola (pet wraca do zagrody z okna Pets, okna petów i jajek działają po publikacji, siódma publikacja)
 - **Polecenie Karola (czat, 18:35):** komponenty w stylu Candy Sky dla ekranu walki i tabliczek nad potworami, optymalizacja na telefon i „grand optymalizacja” (balans broni, rzadkości, przedmiotów względem poziomu, długość gry „z dobre 8 godzin”, ile przyspieszają płatne pakiety), propozycja bloków drzewka heksagonalnego za Diamenty, ulepszenia petów i ich dochód w czasie oraz błąd: „nie da się odłożyć peta do zagrody… chcę, żeby to zostało naprawione”. Sesja przełączona przez Karola na model Fable.
 - **Błąd petów naprawiony:** okno Pets przy zdejmowaniu jedynego peta odpowiadało „Put the pet away at the Pet Pen”, a w wydaniu okno w ogóle nie działało, bo cztery skrypty miały strażnika „tylko Studio”. Serwer petów dostał odstawienie bez zasięgu zagrody (`swiat/pety_proba/zrodla/SerwerPetow.server.luau`: haczyk `odstaw` z trzecim argumentem), a okno Pawła woła go przy „zdejmij” slotu 1 i „zdejmij wszystkie”.

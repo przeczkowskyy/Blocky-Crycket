@@ -307,12 +307,29 @@ local function makeHero(src: Model, angle: number): Hero
 	}
 end
 
+-- Paweł 10.12: „inne kotki się pokazują… dziwnie ten przeskok wychodzi” — na obu ekranach stoi ten sam kot rasy
+-- (WyborKlasyModele.Race_<id>, ten sam co w świecie), klasę na ekranie klasy odróżnia broń w łapce. Dawne koty klas
+-- (c.model: Warrior / Scout / Mage) zostają tylko na wypadek braku modelu rasy.
+local startRace = 1
+for i, r in ipairs(RaceData.Races) do
+	if r.id == player:GetAttribute("Race") then
+		startRace = i
+	end
+end
+local function modelRasy(i: number): Model?
+	local m = modelsFolder:FindFirstChild("Race_" .. RaceData.Races[i].id)
+	return if m and m:IsA("Model") then m else nil
+end
+
 local classHeroes: { [number]: { h: Hero, id: string } } = {}
+local heroOfClass: { [number]: Hero } = {}
 for i, c in ipairs(CLASSES) do
-	local src = modelsFolder:FindFirstChild(c.model)
+	local src = modelRasy(startRace) or modelsFolder:FindFirstChild(c.model)
 	if src and src:IsA("Model") then
 		-- 2. klasa (Zwiadowca) po lewej, 3. (Mag) po prawej
 		local h = makeHero(src, -(i - 1) * 2 * math.pi / N)
+		h.model:SetAttribute("RasaPokazu", if modelRasy(startRace) then RaceData.Races[startRace].id else nil)
+		heroOfClass[i] = h
 		table.insert(heroes, h)
 		-- koty klas (Paweł 24.11, D-145: Koci Rycerz i Koci Zwiadowca, atrybut BronDoGlowy) — broń startowa klasy
 		-- w łapce, dokładana niżej, gdy holdWeapon jest już zdefiniowane
@@ -322,6 +339,7 @@ for i, c in ipairs(CLASSES) do
 	end
 end
 
+local raceHero: Hero? = nil -- kot na podeście na ekranie rasy
 local rot, rotTarget, index = 0, 0, 1
 local hopAt = -10 -- chwila ostatniej zmiany klasy: wybrany bohater lekko podskakuje
 local mode = "class" -- "class" → "race" (ekran wyboru rasy w tej samej sali)
@@ -331,7 +349,8 @@ local function place(dt: number?)
 	for k, h in ipairs(heroes) do
 		local a = h.angle - rot
 		a = math.atan2(math.sin(a), math.cos(a)) -- do zakresu ±180° (inaczej po obrocie koła postać staje tyłem)
-		local hop = (k == (mode == "race" and 1 or index)) and math.sin(math.clamp((now - hopAt) / 0.34, 0, 1) * math.pi) * 0.45 or 0
+		local wybrany = if mode == "race" then h == raceHero else k == index
+		local hop = wybrany and math.sin(math.clamp((now - hopAt) / 0.34, 0, 1) * math.pi) * 0.45 or 0
 		local pos = SC.center + Vector3.new(SC.ringRadius * math.sin(a), h.offsetY + hop, SC.ringRadius * math.cos(a))
 		local front = math.abs(math.atan2(math.sin(a), math.cos(a))) < 0.3
 		local sway = front and math.sin(now * 1.6) * 0.1 or 0
@@ -433,7 +452,7 @@ local oldFov = cam.FieldOfView
 local renderConn
 local finished = false
 
-local raceIndex = 1
+local raceIndex = startRace
 local chooseRace = RS:WaitForChild("ChooseRace", 10) :: RemoteEvent
 local function finish()
 	if finished then
@@ -486,7 +505,6 @@ end
 
 ------------------------------------------------------------ ekran wyboru rasy (ta sama sala, D-079)
 local racePanel = gui:FindFirstChild("RacePanel")
-local raceHero: Hero? = nil
 local skinParts: { BasePart } = {}
 
 local function pickSkin(m: Model)
@@ -646,6 +664,32 @@ for _, ch in ipairs(classHeroes) do
 	holdWeapon(ch.h, ch.id)
 end
 
+-- płynna zmiana skali kota (stopy zostają na podeście: offsetY rośnie razem ze skalą); sprezyna = lekkie przeskalowanie
+local function animujSkale(h: Hero, s0: number, s1: number, czas: number, sprezyna: boolean, gotowe: (() -> ())?)
+	local m = h.model
+	local baza = m:GetScale()
+	local oy = h.offsetY
+	task.spawn(function()
+		local t0 = os.clock()
+		while m.Parent do
+			local k = math.clamp((os.clock() - t0) / czas, 0, 1)
+			local e = if sprezyna
+				then 1 + 2.2 * (k - 1) ^ 3 + 1.2 * (k - 1) ^ 2 -- jak Back Out
+				else k * k * (3 - 2 * k)
+			local s = math.max(s0 + (s1 - s0) * e, 0.01)
+			m:ScaleTo(baza * s)
+			h.offsetY = oy * s
+			if k >= 1 then
+				break
+			end
+			RunService.RenderStepped:Wait()
+		end
+		if gotowe then
+			gotowe()
+		end
+	end)
+end
+
 local function showRace(animate: boolean)
 	local r = RaceData.Races[raceIndex]
 	if not racePanel then
@@ -672,18 +716,30 @@ local function showRace(animate: boolean)
 			ring.Position = btn.Position
 		end
 	end
-	-- model rasy z wystawy Karola (WyborKlasyModele.Race_<id>); bez niego: goły model w kolorze skóry rasy
-	local raceModel = modelsFolder:FindFirstChild("Race_" .. r.id)
-	if raceModel and raceModel:IsA("Model") then
-		for _, h in ipairs(heroes) do
-			h.model:Destroy()
+	-- model rasy z wystawy Karola (WyborKlasyModele.Race_<id>) w miejscu poprzedniego kota, z bronią wybranej klasy;
+	-- bez niego: goły model w kolorze skóry rasy
+	local raceModel = modelRasy(raceIndex)
+	if raceModel then
+		local stary = raceHero
+		if not (stary and stary.model:GetAttribute("RasaPokazu") == r.id) then
+			local nowy = makeHero(raceModel, if stary then stary.angle else 0)
+			nowy.model:SetAttribute("RasaPokazu", r.id)
+			holdWeapon(nowy)
+			if stary then
+				stary.model:Destroy()
+				local k = table.find(heroes, stary)
+				if k then
+					table.remove(heroes, k)
+				end
+			end
+			table.clear(skinParts)
+			raceHero = nowy
+			table.insert(heroes, nowy)
+			place()
+			if animate then
+				animujSkale(nowy, 0.8, 1, 0.24, true)
+			end
 		end
-		table.clear(heroes)
-		table.clear(skinParts)
-		raceHero = makeHero(raceModel, 0)
-		holdWeapon(raceHero :: Hero)
-		table.insert(heroes, raceHero :: Hero)
-		place()
 	else
 		for _, p in ipairs(skinParts) do
 			if animate then
@@ -737,18 +793,37 @@ local function enterRace()
 			end
 		end)
 	end
-	local src = modelsFolder:FindFirstChild("Base") or modelsFolder:FindFirstChild(CLASSES[index].model)
+	-- Paweł 10.12: kot z przodu (wybrana klasa) zostaje na podeście bez przeskoku, boczni maleją i znikają
 	for _, h in ipairs(heroes) do
-		h.model:Destroy()
+		h.angle -= rot -- ten sam układ, licznik obrotu od zera (pozycje się nie zmieniają)
 	end
-	table.clear(heroes)
-	if src and src:IsA("Model") then
-		raceHero = makeHero(src, 0)
-		holdWeapon(raceHero :: Hero)
-		table.insert(heroes, raceHero :: Hero)
+	rotTarget -= rot
+	rot = 0
+	local front = heroOfClass[index]
+	for _, h in ipairs(table.clone(heroes)) do
+		if h ~= front then
+			animujSkale(h, 1, 0.02, 0.22, false, function()
+				h.model:Destroy()
+				local k = table.find(heroes, h)
+				if k then
+					table.remove(heroes, k)
+				end
+			end)
+		end
+	end
+	raceHero = front
+	if not front then
+		-- brak kota klasy: goły model (dawne zachowanie)
+		local src = modelsFolder:FindFirstChild("Base") or modelsFolder:FindFirstChild(CLASSES[index].model)
+		if src and src:IsA("Model") then
+			raceHero = makeHero(src, 0)
+			holdWeapon(raceHero :: Hero)
+			table.insert(heroes, raceHero :: Hero)
+		end
+	end
+	if raceHero and not modelRasy(raceIndex) then
 		pickSkin((raceHero :: Hero).model)
 	end
-	rot, rotTarget = 0, 0
 	local title = gui.TitlePlank:FindFirstChild("Title")
 	if title then
 		title.Text = "CHOOSE YOUR RACE"

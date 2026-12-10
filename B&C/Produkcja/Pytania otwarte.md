@@ -2186,3 +2186,11 @@ Gra: bc
 
 Szczegóły: filmy obu scenek w raporcie `r-20261210-001602-850b` (`assets/makiety/enchant-candy/06_film.mp4`, `assets/makiety/kucie-candy/06_film.mp4`). Przebieg obu scenek się nie zmienia, zmienia się wygląd. Plansze `assets/makiety/enchant-candy/01_plansza_4_kadry.jpg` i `assets/makiety/kucie-candy/01_plansza_4_kadry.jpg`, raporty `r-20261209-235320-de08` i `r-20261210-000901-b417`. Obejrzenie na żywo w Edit: `python -B swiat/enchant_candy/pokaz.py graj` i `python -B swiat/kucie_candy/pokaz.py graj`.
 **Odpowiedź:**
+
+## 205. Ekran klasy: goły kot rasy czy kot w stroju klasy?
+- Paweł 10.12 (uwaga z czatu): na ekranie rasy pokazywały się inne koty niż na ekranie klasy i był dziwny przeskok. Poprawione: na obu ekranach stoi ten sam kot rasy, klasę odróżnia tylko broń.
+- (a) zostaje tak: kot jak w świecie, sama broń klasy. (b) kot rasy w stroju startowym klasy (np. zestaw Ucznia dla Maga, Tropiciela dla Zwiadowcy) — wyraźniejsza klasa, ale gracz po wyborze chodzi bez stroju, więc obiecuje więcej niż daje. (c) wrócić do kotów klas z 24.11 (D-145) i pogodzić się z przeskokiem.
+Gra: bc
+
+Szczegóły: kod w `src/client/ClassSelectClient.client.luau` (`modelRasy`, `animujSkale`, `enterRace`, `showRace`), notatka [[Selektor bohatera]]. Agent proponuje (a), bo ekran pokazuje dokładnie to, czym gracz zagra; (b) ma sens dopiero, gdy nowy gracz dostanie strój startowy w świecie.
+**Odpowiedź:**
