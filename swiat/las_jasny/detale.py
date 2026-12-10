@@ -136,14 +136,110 @@ def kora(P, z_sr):
 
 
 def kwiatki(P):
-    """Płaskie kwiatki z mapy (klocki leżące w trawie) → okrągłe główki, lekko nad ziemią."""
+    """Kwiatki z mapy (płaskie klocki w trawie; jako kulki wyglądały jak kamyki): połowa wypada, reszta dostaje łodyżkę,
+    płatki w kolorze z mapy i żółty albo biały środek — jak kwiatki zielska w miasteczku (kepki_trawy.kwiatek)."""
+    rnd = random.Random(5)
+    gr = P.grupa("Detale/Kwiatki")
+    zostaja, nowe = [], []
     for c in P.czesci:
-        if c[14] in ("Kwiatek", "Kwiat") and c[0] == 0:
-            sr = round(min(max(c[8], c[10]) * 0.75, 0.9), 3)
-            c[0] = 1
-            c[5] = c[6] = c[7] = 0.0
-            c[8] = c[9] = c[10] = sr
-            c[3] = round(c[3] + sr * 0.3, 3)
+        if c[14] in ("Kwiatek", "Kwiat") and c[0] in (0, 1):
+            if rnd.random() < 0.5:
+                continue
+            x, z, y0 = c[2], c[4], 0.0
+            h = rnd.uniform(0.55, 0.9)
+            kol = c[11]
+            ry = rnd.uniform(0, math.pi / 2)
+            nowe.append([0, gr, x, round(y0 + h / 2, 3), z, 0.0, 0.0, 0.0, 0.12, round(h, 3), 0.12, "4F9A3F", 0, 0.0,
+                         "Łodyżka", 3])
+            nowe.append([0, gr, x, round(y0 + h + 0.07, 3), z, 0.0, round(ry, 3), 0.0, 0.5, 0.22, 0.5, kol, 0, 0.0,
+                         "Płatki", 3])
+            nowe.append([0, gr, x, round(y0 + h + 0.22, 3), z, 0.0, round(ry + 0.4, 3), 0.0, 0.22, 0.12, 0.22,
+                         "F7C93B" if kol.upper() != "F2C23C" else "FFFFFF", 0, 0.0, "Płatki środek", 3])
+            continue
+        zostaja.append(c)
+    P.czesci[:] = zostaja + nowe
+
+
+TRAWY = (("4F9A3F", "66AE50", "8ADB5A"), ("48893F", "6FCB4E", "95CC63"), ("3F8F45", "5DBA47", "8FD65C"))
+
+
+def kepa_trawy(gr, x, z, rnd, wys=1.0, n=None):
+    """Kępa trawy z 3–5 źdźbeł (kliny narożne, ostry czubek), najwyższe pośrodku, lekko pochylone; bez ciemnej
+    podkładki (Paweł: bez ciemnych obwódek). Zwraca listę części."""
+    pal = rnd.choice(TRAWY)
+    n = n or rnd.randint(3, 5)
+    wyn = []
+    kat0 = rnd.uniform(0, 2 * math.pi)
+    for i in range(n):
+        if i == 0:
+            px, pz, h = x, z, wys * rnd.uniform(0.95, 1.1)
+        else:
+            a = kat0 + 2 * math.pi * (i - 1) / max(1, n - 1) + rnd.uniform(-0.5, 0.5)
+            r = rnd.uniform(0.12, 0.26)
+            px, pz, h = x + r * math.cos(a), z + r * math.sin(a), wys * rnd.uniform(0.6, 0.85)
+        sz = rnd.uniform(0.24, 0.32)
+        kol = pal[2] if i == 0 else pal[i % 2]
+        wyn.append([4, gr, round(px, 3), round(h / 2, 3), round(pz, 3), round(rnd.uniform(-0.22, 0.22), 3),
+                    round(rnd.uniform(0, 2 * math.pi), 3), round(rnd.uniform(-0.22, 0.22), 3),
+                    round(sz, 3), round(h, 3), round(sz * 0.85, 3), kol, 0, 0.0, "Kępka trawy", 3])
+    return wyn
+
+
+def trawa(P):
+    """Kanciaste „kępki” z mapy (pojedyncze płaskie kliny) → kępy trawy w tych samych miejscach (ok. 70%); do tego
+    kępy przy pniach, palach płotu, latarniach i słupkach — tam, gdzie trawa naturalnie odrasta."""
+    rnd = random.Random(21)
+    gr = P.grupa("Detale/Trawa")
+    zostaja, nowe = [], []
+    for c in P.czesci:
+        if c[14] == "Kępka" and c[0] == 3:
+            if rnd.random() < 0.7:
+                nowe += kepa_trawy(gr, c[2], c[4], rnd, wys=rnd.uniform(0.8, 1.2))
+            continue
+        zostaja.append(c)
+    przy = [c for c in zostaja if c[0] == 0 and (c[14] in ("Pal", "Pień bramy", "Latarnia słup", "Słupek chorągiewek",
+                                                           "Drogowskaz słup") or c[14].startswith("Pień"))
+            and c[3] - c[9] / 2 < 1.0]
+    rnd.shuffle(przy)
+    for c in przy[:28]:
+        a = rnd.uniform(0, 2 * math.pi)
+        r = max(c[8], c[10]) / 2 + 0.3
+        nowe += kepa_trawy(gr, c[2] + r * math.cos(a), c[4] + r * math.sin(a), rnd, wys=rnd.uniform(0.7, 1.0))
+    P.czesci[:] = zostaja + nowe
+
+
+def drewno(P):
+    """Kreski na drewnie: deski skrzyń (wierzch i boki), słoje na końcach polan i stosu drewna, kreska na deskach
+    drogowskazu — kolor materiału × 0,72 jak kreski desek w sali."""
+    gr = P.grupa("Detale/Drewno")
+    nowe = []
+    for c in P.czesci:
+        n = c[14]
+        if c[0] == 0 and n in ("Skrzynia", "Skrzynia wieko"):
+            kreska = ciemniej(c[11], 0.72)
+            wzdl_x = c[8] >= c[10]
+            dl, szer = (c[8], c[10]) if wzdl_x else (c[10], c[8])
+            k = max(2, round(szer / 0.7))
+            for i in range(1, k):
+                t = -szer / 2 + i * szer / k
+                lok = (0, c[9] / 2 + 0.02, t) if wzdl_x else (t, c[9] / 2 + 0.02, 0)
+                roz = (dl * 0.96, 0.05, 0.08) if wzdl_x else (0.08, 0.05, dl * 0.96)
+                nowe.append(nowa(c, lok, roz, kreska, "Skrzynia deska", gr))
+            if n == "Skrzynia":
+                for sgn in (-1, 1):
+                    lok = (0, 0, sgn * (c[10] / 2 + 0.02)) if wzdl_x else (sgn * (c[8] / 2 + 0.02), 0, 0)
+                    roz = (dl * 0.96, 0.08, 0.05) if wzdl_x else (0.05, 0.08, dl * 0.96)
+                    nowe.append(nowa(c, lok, roz, kreska, "Skrzynia deska", gr))
+        elif c[0] == 2 and n in ("Polano", "Stos drewna"):
+            d = min(c[9], c[10])
+            for sgn in (-1, 1):                           # oś walca = lokalne X
+                nowe.append(nowa(c, (sgn * (c[8] / 2 + 0.01), 0, 0), (0.04, d * 0.8, d * 0.8), "F2C470", "Słoje", gr, ks=2))
+                nowe.append(nowa(c, (sgn * (c[8] / 2 + 0.03), 0, 0), (0.04, d * 0.42, d * 0.42), ciemniej(c[11], 0.8),
+                                 "Słoje środek", gr, ks=2))
+        elif c[0] == 0 and n.startswith("Drogowskaz deska"):
+            nowe.append(nowa(c, (0, 0, -c[10] / 2 - 0.02), (c[8] * 0.85, 0.07, 0.04), ciemniej(c[11], 0.7), "Deska kreska", gr))
+            nowe.append(nowa(c, (0, 0, c[10] / 2 + 0.02), (c[8] * 0.85, 0.07, 0.04), ciemniej(c[11], 0.7), "Deska kreska", gr))
+    P.czesci.extend(nowe)
 
 
 def kamyki(P):
@@ -153,7 +249,7 @@ def kamyki(P):
             c[11] = "B5C8DC" if "wierzch" in c[14] else rnd.choice(("8DB3D6", "A5C5E1"))
             continue
         if c[14] == "Kamyk" and c[0] in (0, 3):
-            c[14] = "Kamyk usuń" if rnd.random() < 0.5 else c[14]   # Paweł: „strasznie dużo tych kamyczków”
+            c[14] = "Kamyk usuń"     # Paweł po dwóch Play: „usuń jeszcze trochę kamyczków, dużo ich jest na trawie”
         if c[14] in ("Kamyk", "Kamień brodu", "Kamień") and c[0] in (0, 3):
             sr = round((c[8] + c[10]) / 2 * 0.9, 3)
             c[0] = 1
@@ -188,5 +284,6 @@ def wszystko(P, x0, x1, z_sr, pole):
     ploty(P)
     kora(P, z_sr)
     kwiatki(P)
+    trawa(P)
     kamyki(P)
-    obrzeze_sciezki(P, x0, x1, z_sr, pole)
+    # obrzeże ścieżki z kamyków wyłączone (Paweł: za dużo kamyczków na trawie)
