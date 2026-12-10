@@ -1,0 +1,14 @@
+{
+ "id": "r-20261210-220545-095d",
+ "tytul": "Stroje pokazowe sali wyboru klas — arkusz ikon do akceptacji",
+ "opis_md": "- 3 zestawy w barwach sali: niebieska stal, miód, krem, złota łapka cechu. Tylko na koła wyboru klas, nie do gry.\n- Model dał 6 kolumn zamiast 5. Ostatnia kolumna to warianty zapasowe (hełm z uszami, kapelusz, buty z zawiniętym czubkiem).\n- Po akceptacji: 15 gładkich modeli w Blenderze (najpierw jeden zestaw do oceny), kontrola na 7 rasach, wgranie, podmiana legend w ClassSelectClient.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-10T22:05:45+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Akceptujesz arkusz jako wzór do modeli 3D (wojownik / zwiadowca / mag)?",
+ "gra": "bc"
+}
