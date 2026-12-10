@@ -1,0 +1,14 @@
+{
+ "id": "r-20261210-233805-ac28",
+ "tytul": "Makieta: statystyki gracza i wroga na ekranie walki (do rozmowy z Karolem)",
+ "opis_md": "Pomysł Pawła (10.12): w walce panel Twoich statystyk w lewym dolnym rogu i wroga w prawym; wróg ma statystyki losowane w widełkach poziomu (kostka). Liczba wroga czerwona, gdy wyższa od Twojej. Liczby przykładowe, w grze nic nie zmienione. Pytanie 214 w Pytaniach otwartych; agent poleca panele schowane domyślnie na telefonie.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-10T23:38:05+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Karol: wchodzimy w to (a/b/c/d z pytania 214)?",
+ "gra": "bc"
+}

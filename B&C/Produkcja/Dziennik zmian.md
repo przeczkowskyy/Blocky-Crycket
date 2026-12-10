@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-10 noc · Claude Code u Pawła (makieta: statystyki w walce)
+- **Polecenie Pawła (czat):** „każdy przeciwnik ma też […] statystyki losowo wydzielane odpowiednio przebalansowane […] do levelu przeciwnika […] w lewej dolnej części ekranu były wyświetlane […] nasze statystyki, a po prawej […] pod przeciwnikiem jego statystyki […] żeby też gracz wiedział, skąd się […] wyliczyły dane rzeczy […] przygotować taką poglądową grafikę […] do dyskusji z Karolem”.
+- **Zrobione:** makieta `42_walka_statystyki.jpg` na kadrze makiety 36 (generator `kod/walka_staty_makieta.py`, bez generacji AI): panele z 6 statystykami i rzędem DMG / CRIT / DODGE, liczby wroga czerwone, gdy wyższe od Twoich, kostka przy nagłówku wroga. Pytanie **214** do Karola (zdanie agenta: panele schowane domyślnie na telefonie). W grze nic nie zmienione.
+- **Pliki:** `assets/makiety/candy-sky/42_walka_statystyki.jpg`, `assets/makiety/candy-sky/kod/walka_staty_makieta.py`, README makiet, [[Pytania otwarte]] (214).
+
 ## 2026-12-10 noc (3) · Claude Code u Karola (telefon: sześć podglądów z Workspace do ServerStorage, dwunasta publikacja)
 - **Zgoda:** Karol na czacie („Tak”) na pytanie agenta, czy przenieść sześć kontenerów podglądów Pawła z `Workspace` do `ServerStorage`. To cudze obiekty w Studio, stąd pytanie; nic nie zostało usunięte ani zmienione poza miejscem i atrybutem `PrzeniesionyZWorkspace` z datą.
 - **Co przeniesione** (do `ServerStorage/Podglady`, obok `TestPostaci`): `KotyZestawyPodglad` (11 569 obiektów), `LasLowPolyPodglad` (1 662), `MiasteczkoLowPolyPodglad` (1 360), `PetyDzungliPodglad` (948), `PetLasuPodglad` (726), `PetyBagnaPodglad` (472) — razem 16 737 obiektów, w tym 8 791 części. Stały 155–326 studów od środka miasta, w zasięgu wczytywania świata (1024 studów), więc dostawał je każdy gracz w mieście; cztery skrypty ruchu petów i slime'a chodziły na serwerze.

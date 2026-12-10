@@ -22,6 +22,7 @@ Potrzebne: Python 3 z Pillow i numpy, `ffmpeg` na PATH. Grafiki z `assets/proces
 | `bebny_candy_makieta.py` | 32, 34, 35 bębny na scenach maga i kowala |
 | `walka_candy_makieta.py` | 36 ekran walki, 37 części walki, 38 szuflada questów |
 | `okna3_candy_makieta.py` | 39 LEVEL UP (+ film 39b), 40 dymki, 41 wyklucie jajka (+ film 41b) |
+| `walka_staty_makieta.py` | 42 ekran walki z panelami statystyk (na kadrze 36) |
 
 Wszystkie skrypty biorą te same argumenty: `<wejscie/arkusz_czesci.png> <wejscie/okno_eq.png> <wejscie/tlo_miasteczko.jpg> <repo> <katalog_wyjścia> [nazwy…]`. Wspólne funkcje (ramki, pigułki, guziki, kafle, napisy) są w łańcuchu: `_dz_glowa.py` → `indeks_candy_makieta.py` → `pety_candy_makieta.py` → `okna2_candy_makieta.py` → `ench_candy_makieta.py` → reszta (każdy skrypt wczytuje początek poprzedniego przez `exec`).
 

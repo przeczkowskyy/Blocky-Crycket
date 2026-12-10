@@ -2280,3 +2280,14 @@ Gra: bc
 
 Szczegóły: procent od bazy statystyki zamieniany na płaskie punkty, co najmniej ±1 (jak drzewko, D-267), źródło „rasa” w stanie gracza; liczby w `src/shared/RaceData.luau` (`bonus`), serwer `src/server/RasyPremie.server.luau`, karta w `ClassSelectClient` (`pokazPremie`). Próba Play na zapisie próbnym: Demon poz. 29 — STR +8, CON +9, INT −2 w walce. Zasada D-069 (żadna para rasa–klasa obowiązkowa): premie małe, każda rasa ma minus. Półbóg (premium) bez premii — napis „COMING SOON”. Zmienię zdanie o liczbach, jeśli kalkulator balansu (pytania 206–209) pokaże, że któraś rasa wygrywa wyraźnie u jednej klasy.
 **Odpowiedź:**
+
+## 214. Karol: statystyki gracza i wroga na ekranie walki?
+- Pomysł Pawła 10.12: w walce panel Twoich statystyk w lewym dolnym rogu i statystyk wroga w prawym, żeby było widać, skąd biorą się obrażenia i życie; wróg ma statystyki losowane w widełkach swojego poziomu.
+- Makieta: `assets/makiety/candy-sky/42_walka_statystyki.jpg` (6 statystyk + DMG, CRIT, DODGE; liczba wroga czerwona, gdy wyższa od Twojej; kostka = wylosowane).
+- (a) tak, jak na makiecie; (b) panele schowane, otwierane dotknięciem karty życia; (c) statystyki tylko przed walką (karta wroga); (d) nie teraz.
+Gra: bc
+
+Szczegóły: ekran walki i silnik są Karola (`swiat/test_walki2/zrodla/InterfejsWalki2.luau`, `src/server/Walka/`), więc decyzja o wdrożeniu i o losowaniu statystyk wrogów należy do rozmowy z nim. Zdanie agenta (D-114): pomysł dobry — gracz rozumie, czemu przegrał, i widzi, którą statystykę podnieść (to prowadzi do kuźni i drzewka). Ryzyko: na telefonie dwa panele zasłaniają ok. 1/3 ekranu podczas animacji, dlatego polecam (b) — schowane domyślnie, z jednym rzędem DMG / CRIT / DODGE widocznym zawsze. Losowanie wrogów: widełki ok. ±10% wokół wartości poziomu, żeby ten sam wróg nie był raz banalny, raz nie do pokonania; liczby po balansie Karola (pytania 206–209). Zmienię zdanie, jeśli próba na telefonie pokaże, że pełne panele nie przeszkadzają.
+Szczegóły makiety: generator `assets/makiety/candy-sky/kod/walka_staty_makieta.py`, ikony statystyk z okna ekwipunku, liczby przykładowe.
+**Odpowiedź:**
+
