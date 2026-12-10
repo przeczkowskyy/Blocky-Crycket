@@ -1,0 +1,20 @@
+{
+ "id": "r-20261210-215842-f3a4",
+ "tytul": "Wybór klasy i rasy: bez migotania, karty poprawione, koty w legendarnych zbrojach",
+ "opis_md": "- Sala: 183 części rozsunięte o 0,012 studa, ściany już nie migają (narzędzie tools/zfighting.py).\n- Karta klasy: kafelki statystyk mieszczą się w karcie. Karta rasy: RACE BONUS mieści się w swoim miejscu.\n- Koty na kole: zbroje legendarne, tylko w tym menu (gracz ich nie dostaje). Wojownik ma Króla Topieli, Zwiadowca Pióra Jaguara Cienia, Mag Kapłana Zaćmienia.\n- Poprzednio zbroje źle siedziały, bo koty sali są w skali 1,4, a zbroje szły w skali 1. Teraz skala liczy się z tułowia.\n- Zrzut 1: zbroje na kopiach kotów sali (tryb edycji). Zrzut 2: karta rasy w grze.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-10T21:58:42+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace.WyborKlasy",
+   "etykieta": "Sala wyboru"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

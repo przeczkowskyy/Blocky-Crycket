@@ -1,0 +1,13 @@
+{
+ "id": "r-20261210-214744-3d04",
+ "tytul": "Tablica questów Candy Sky w grze + nowa rybka we wszystkich oknach",
+ "opis_md": "Tablica u karczmarza według makiety 25: zakładki DAILY/GOALS, medale, paski, nagrody, guziki TRACK/CLAIM/DONE (10 części z Higgsfield, wgrane po zgodzie Pawła). Nowa rybka CandyMenuRybka zamiast starej GoldFish w oknach Pawła i sklepie. Ekran walki Karola (InterfejsWalki2) ma jeszcze starą rybkę — do podmiany przez Karola. Próba Play bez odbierania questów.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-10T21:47:44+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
