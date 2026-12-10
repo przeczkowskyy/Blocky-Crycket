@@ -1256,12 +1256,24 @@
   },
   "dzungla_turysta_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_turysta_klata.glb",
-    "sha256": "579291043e2744c9233beecacd5775447e63f14c478940d47c0544b91eda0df4",
-    "czas": "2026-12-05 00:29",
-    "operacja": "33d3f0cc-8e43-4360-8ec9-af052748a4a6",
-    "asset": "117217201528570",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/dzungla_turysta_klata.glb",
+    "sha256": "f61ead51f8b2418e09eab8381c1f46431bcf5f52201f4bdd845ea87e06ef92f4",
+    "czas": "2026-12-10 18:22",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_turysta_klata.glb",
+        "sha256": "579291043e2744c9233beecacd5775447e63f14c478940d47c0544b91eda0df4",
+        "czas": "2026-12-05 00:29",
+        "operacja": "33d3f0cc-8e43-4360-8ec9-af052748a4a6",
+        "asset": "117217201528570",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "4d367564-40cc-4450-af6a-ddca829aaca2",
+    "asset": "92773950849863",
+    "moderacja": "Approved",
+    "use": true
   },
   "dzungla_turysta_rekawice": {
     "etap": "zasob",
@@ -1312,12 +1324,24 @@
   },
   "dzungla_ananas_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_ananas_klata.glb",
-    "sha256": "5fceb0a2806c0f020afddcbdb9f11b248d83c3c2b6815871998aeffa6470ed5d",
-    "czas": "2026-12-05 00:31",
-    "operacja": "bcc65c35-4e85-4438-b77b-3df19d54ab07",
-    "asset": "79894800604141",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/dzungla_ananas_klata.glb",
+    "sha256": "c76ba9dc224c1713444d8c9fa3372a42cbf60fcffeb388207198b137e5eb6b4d",
+    "czas": "2026-12-10 18:21",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_ananas_klata.glb",
+        "sha256": "5fceb0a2806c0f020afddcbdb9f11b248d83c3c2b6815871998aeffa6470ed5d",
+        "czas": "2026-12-05 00:31",
+        "operacja": "bcc65c35-4e85-4438-b77b-3df19d54ab07",
+        "asset": "79894800604141",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "8f7a6214-a146-4a4f-96bd-96f0a7825bed",
+    "asset": "116398423169236",
+    "moderacja": "Approved",
+    "use": true
   },
   "dzungla_ananas_rekawice": {
     "etap": "zasob",
@@ -1368,12 +1392,24 @@
   },
   "dzungla_poszukiwacz_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_poszukiwacz_klata.glb",
-    "sha256": "56513fd939a6c70d808b2c1f3c34fe35d6ce939128d34259f820ade498600277",
-    "czas": "2026-12-05 00:32",
-    "operacja": "b9fcb61d-9fc7-416c-bedd-e9a4e87133ed",
-    "asset": "117229994250165",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/dzungla_poszukiwacz_klata.glb",
+    "sha256": "4010a5ee2df3e5256b537c70969adea1b47eae97aebc2a979ed65ab63cf260ce",
+    "czas": "2026-12-10 18:23",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_poszukiwacz_klata.glb",
+        "sha256": "56513fd939a6c70d808b2c1f3c34fe35d6ce939128d34259f820ade498600277",
+        "czas": "2026-12-05 00:32",
+        "operacja": "b9fcb61d-9fc7-416c-bedd-e9a4e87133ed",
+        "asset": "117229994250165",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "a05d0f0d-8231-4359-ad0d-e052585ba87e",
+    "asset": "86732383403384",
+    "moderacja": "Approved",
+    "use": true
   },
   "dzungla_poszukiwacz_rekawice": {
     "etap": "zasob",
@@ -1413,12 +1449,24 @@
   },
   "dzungla_influencer_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_influencer_klata.glb",
-    "sha256": "df2f55eeacf9a59af0d52c6b4294d649f31b8808995c411eb295fccab1804aa8",
-    "czas": "2026-12-05 00:33",
-    "operacja": "e2d89f21-bc42-41b2-aa97-6bc7dc217da6",
-    "asset": "70553445961426",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/dzungla_influencer_klata.glb",
+    "sha256": "94762fbe9d35c86c2706d9804c20fc4c0763320e6d27ea0169a39dc8ebaf8a81",
+    "czas": "2026-12-10 18:23",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_influencer_klata.glb",
+        "sha256": "df2f55eeacf9a59af0d52c6b4294d649f31b8808995c411eb295fccab1804aa8",
+        "czas": "2026-12-05 00:33",
+        "operacja": "e2d89f21-bc42-41b2-aa97-6bc7dc217da6",
+        "asset": "70553445961426",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "6b0f046f-f9f6-465f-8eb6-5ca406e1e318",
+    "asset": "94639126553244",
+    "moderacja": "Approved",
+    "use": true
   },
   "dzungla_influencer_rekawice": {
     "etap": "zasob",
@@ -1480,9 +1528,9 @@
   },
   "dzungla_kokos_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_kokos_klata.glb",
-    "sha256": "3dde47b70cbc2b1089310c4c6c6ffd0f3c9a24b1f967da6459beaa53d354f8e1",
-    "czas": "2026-12-05 13:24",
+    "plik": "swiat/postacie/wynik/klaty_nowe/dzungla_kokos_klata.glb",
+    "sha256": "ed21771058a1562fddb0c4835a61a02a0961e29adb51a235152c701390db0804",
+    "czas": "2026-12-10 18:23",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1492,11 +1540,21 @@
         "operacja": "c58ec0d3-63d5-4f67-a476-fb8e8d291929",
         "asset": "96907129084006",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_kokos_klata.glb",
+        "sha256": "3dde47b70cbc2b1089310c4c6c6ffd0f3c9a24b1f967da6459beaa53d354f8e1",
+        "czas": "2026-12-05 13:24",
+        "operacja": "2773fcc6-4362-4ada-84d5-5d9d0669ba7d",
+        "asset": "114956300659223",
+        "moderacja": "Approved"
       }
     ],
-    "operacja": "2773fcc6-4362-4ada-84d5-5d9d0669ba7d",
-    "asset": "114956300659223",
-    "moderacja": "Approved"
+    "operacja": "7c16c059-36b3-4086-995a-3eed81b6582d",
+    "asset": "139613761484823",
+    "moderacja": "Approved",
+    "use": true
   },
   "dzungla_kokos_rekawice": {
     "etap": "zasob",
@@ -1558,12 +1616,24 @@
   },
   "dzungla_wrozbita_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_wrozbita_klata.glb",
-    "sha256": "c107e57cec7de74f66acf2226950aa6d1d8ce42cfaf3a30611c4a24d9e50957e",
-    "czas": "2026-12-05 00:36",
-    "operacja": "466ca5a1-449f-4120-ac21-cfdfcf3243cb",
-    "asset": "74672810717633",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/dzungla_wrozbita_klata.glb",
+    "sha256": "7c1b45a8050f6e58d51f496e91005cbe9eff669dc5695ad56872e5eb5a367735",
+    "czas": "2026-12-10 18:23",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_wrozbita_klata.glb",
+        "sha256": "c107e57cec7de74f66acf2226950aa6d1d8ce42cfaf3a30611c4a24d9e50957e",
+        "czas": "2026-12-05 00:36",
+        "operacja": "466ca5a1-449f-4120-ac21-cfdfcf3243cb",
+        "asset": "74672810717633",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "d535cce1-79cc-4d34-ad09-201d161b6069",
+    "asset": "102976135376373",
+    "moderacja": "Approved",
+    "use": true
   },
   "dzungla_wrozbita_rekawice": {
     "etap": "zasob",
@@ -1636,9 +1706,9 @@
   },
   "dzungla_kaplan_slonca_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_kaplan_slonca_klata.glb",
-    "sha256": "e6d4ba1fa7281372f12a6fe3ccd713826369f24378b4db7ac7e53a9a298beba7",
-    "czas": "2026-12-05 13:26",
+    "plik": "swiat/postacie/wynik/klaty_nowe/dzungla_kaplan_slonca_klata.glb",
+    "sha256": "9e3cc00480ab29892fc9c857a2b17aeabd66bf9d501c4c1bb720dbf8e5d27b84",
+    "czas": "2026-12-10 18:23",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1648,11 +1718,21 @@
         "operacja": "f62ed519-baa0-4cc5-8378-76515ce2b7c6",
         "asset": "76299005033523",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_kaplan_slonca_klata.glb",
+        "sha256": "e6d4ba1fa7281372f12a6fe3ccd713826369f24378b4db7ac7e53a9a298beba7",
+        "czas": "2026-12-05 13:26",
+        "operacja": "35b2c04d-d88f-4e82-a5a8-21d9472d987a",
+        "asset": "115899260424959",
+        "moderacja": "Approved"
       }
     ],
-    "operacja": "35b2c04d-d88f-4e82-a5a8-21d9472d987a",
-    "asset": "115899260424959",
-    "moderacja": "Approved"
+    "operacja": "4c383660-be53-4953-ae9f-b31cf08c2df4",
+    "asset": "85173376112508",
+    "moderacja": "Approved",
+    "use": true
   },
   "dzungla_kaplan_slonca_rekawice": {
     "etap": "zasob",
@@ -1692,12 +1772,24 @@
   },
   "dzungla_pirat_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_pirat_klata.glb",
-    "sha256": "0e9b60f5da7fa26454da86096d24b8f926cc281813648dd83ffb74b7294ed3cb",
-    "czas": "2026-12-05 00:39",
-    "operacja": "3cb181e4-e06a-4494-9884-739fd6d490bf",
-    "asset": "100317260984001",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/dzungla_pirat_klata.glb",
+    "sha256": "3a7b86b2374a19f8b8b3c922d7b8448906d12a20ce0bd27a2156478e3e281a9e",
+    "czas": "2026-12-10 18:22",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_pirat_klata.glb",
+        "sha256": "0e9b60f5da7fa26454da86096d24b8f926cc281813648dd83ffb74b7294ed3cb",
+        "czas": "2026-12-05 00:39",
+        "operacja": "3cb181e4-e06a-4494-9884-739fd6d490bf",
+        "asset": "100317260984001",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "1cce3ca2-d731-4aee-bfc9-fc2cb9a9c5e4",
+    "asset": "86220604665914",
+    "moderacja": "Approved",
+    "use": true
   },
   "dzungla_pirat_rekawice": {
     "etap": "zasob",
@@ -1759,12 +1851,24 @@
   },
   "dzungla_banan_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_banan_klata.glb",
-    "sha256": "f5796b9097e46a3f705ef57cbe123fe7db0a6997db7c8d63e25e79aa78619a86",
-    "czas": "2026-12-05 00:40",
-    "operacja": "ee9e5965-345d-42c9-a1f6-1309d718ec2e",
-    "asset": "124900010462712",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/dzungla_banan_klata.glb",
+    "sha256": "2f1f5401f59fcc05869738ad931b9b8d81cfeb07d8f3aa160a8df56418dbc6ca",
+    "czas": "2026-12-10 18:22",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_banan_klata.glb",
+        "sha256": "f5796b9097e46a3f705ef57cbe123fe7db0a6997db7c8d63e25e79aa78619a86",
+        "czas": "2026-12-05 00:40",
+        "operacja": "ee9e5965-345d-42c9-a1f6-1309d718ec2e",
+        "asset": "124900010462712",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "486f67b8-d820-43b2-a41d-6e72091e0703",
+    "asset": "128555046284947",
+    "moderacja": "Approved",
+    "use": true
   },
   "dzungla_banan_rekawice": {
     "etap": "zasob",
@@ -1836,9 +1940,9 @@
   },
   "dzungla_papuga_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_papuga_klata.glb",
-    "sha256": "7c398ea7c5fb8d8c83315fd676679abad08c1976b8efe82463f7321e9f304a66",
-    "czas": "2026-12-05 13:31",
+    "plik": "swiat/postacie/wynik/klaty_nowe/dzungla_papuga_klata.glb",
+    "sha256": "47225e8b9bec10a7983e8dd40b3f652e5568097327ced0701b386b711bbb0ec9",
+    "czas": "2026-12-10 18:22",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1848,11 +1952,21 @@
         "operacja": "43e68955-45e4-44f7-b45a-c0bd6f367c69",
         "asset": "134067218135931",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_papuga_klata.glb",
+        "sha256": "7c398ea7c5fb8d8c83315fd676679abad08c1976b8efe82463f7321e9f304a66",
+        "czas": "2026-12-05 13:31",
+        "operacja": "eae03f69-44c9-4eda-ace6-85b10c236586",
+        "asset": "109516361379280",
+        "moderacja": "Approved"
       }
     ],
-    "operacja": "eae03f69-44c9-4eda-ace6-85b10c236586",
-    "asset": "109516361379280",
-    "moderacja": "Approved"
+    "operacja": "9d591112-decb-4f16-9fd3-70b19b901d79",
+    "asset": "96546666907488",
+    "moderacja": "Approved",
+    "use": true
   },
   "dzungla_papuga_rekawice": {
     "etap": "zasob",

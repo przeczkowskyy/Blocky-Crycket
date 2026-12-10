@@ -1,0 +1,1557 @@
+{
+ "cialo": {
+  "pokrycie": {
+   "czlowiek": [
+    [
+     "dzungla_kaplan_slonca_helm",
+     "Head",
+     0.116
+    ],
+    [
+     "dzungla_kaplan_slonca_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "polbog": [
+    [
+     "dzungla_kaplan_slonca_helm",
+     "Head",
+     0.116
+    ],
+    [
+     "dzungla_kaplan_slonca_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "goblin": [
+    [
+     "dzungla_kaplan_slonca_helm",
+     "Head",
+     0.116
+    ],
+    [
+     "dzungla_kaplan_slonca_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "dzungla_kaplan_slonca_helm",
+     "Head",
+     0.116
+    ],
+    [
+     "dzungla_kaplan_slonca_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "elf": [
+    [
+     "dzungla_kaplan_slonca_helm",
+     "Head",
+     0.116
+    ],
+    [
+     "dzungla_kaplan_slonca_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "ork": [
+    [
+     "dzungla_kaplan_slonca_helm",
+     "Head",
+     0.116
+    ],
+    [
+     "dzungla_kaplan_slonca_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "demon": [
+    [
+     "dzungla_kaplan_slonca_helm",
+     "Head",
+     0.116
+    ],
+    [
+     "dzungla_kaplan_slonca_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ]
+  },
+  "spoczynek": {
+   "czlowiek": [],
+   "polbog": [
+    [
+     "spoczynek",
+     "Head/Blysk L0",
+     "dzungla_kaplan_slonca_helm/Helm",
+     0.074
+    ],
+    [
+     "spoczynek",
+     "Head/Blysk P0",
+     "dzungla_kaplan_slonca_helm/Helm",
+     0.062
+    ]
+   ],
+   "goblin": [
+    [
+     "spoczynek",
+     "Head/Nos nasada",
+     "dzungla_kaplan_slonca_helm/Helm",
+     0.066
+    ]
+   ],
+   "mroczny_elf": [],
+   "elf": [],
+   "ork": [],
+   "demon": [
+    [
+     "zamierzone",
+     "Head/Rog L1",
+     "dzungla_kaplan_slonca_helm/Helm",
+     0.075
+    ],
+    [
+     "zamierzone",
+     "Head/Rog L2",
+     "dzungla_kaplan_slonca_helm/Helm",
+     0.119
+    ],
+    [
+     "zamierzone",
+     "Head/Rog P1",
+     "dzungla_kaplan_slonca_helm/Helm",
+     0.075
+    ],
+    [
+     "zamierzone",
+     "Head/Rog P2",
+     "dzungla_kaplan_slonca_helm/Helm",
+     0.119
+    ]
+   ]
+  },
+  "ruch": {
+   "czlowiek": [
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "Tail/Ogon pasek",
+     0.2,
+     "idle:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "TailTip/Ogon pasek 0",
+     0.2,
+     "idle:48"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "RightLowerArm/Prega reka 0",
+     0.2,
+     "atak:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "RightLowerArm/Prega reka 1",
+     0.195,
+     "atak:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.183,
+     "idle:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "LeftLowerArm/Prega reka 0",
+     0.154,
+     "spadanie:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.144,
+     "idle:45"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "TailTip/Ogon pasek 1",
+     0.135,
+     "idle:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "TailTip/Ogon pasek 2",
+     0.133,
+     "bieg:0"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "LowerTorso/Ogon u nasady",
+     0.125,
+     "atak:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Ogon pasek 2",
+     0.117,
+     "chod:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "Head/Glowa",
+     0.115,
+     "bieg:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Ogon pasek 1",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Ogon pasek 2",
+     0.106,
+     "chod:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     "RightLowerArm/Prega reka 0",
+     0.101,
+     "atak:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     "RightLowerArm/Prega reka 1",
+     0.095,
+     "atak:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Prega reka 1",
+     0.094,
+     "atak:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Ogon pasek 0",
+     0.085,
+     "skok:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "LeftLowerArm/Prega reka 1",
+     0.084,
+     "atak:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "LeftLowerArm/Prega reka 1",
+     0.084,
+     "atak:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "LeftLowerArm/Prega reka 0",
+     0.068,
+     "atak:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Prega reka 0",
+     0.066,
+     "atak:18"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "polbog": [
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.183,
+     "idle:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.144,
+     "idle:45"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "LowerTorso/Ogon u nasady",
+     0.125,
+     "atak:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "Head/Glowa",
+     0.115,
+     "bieg:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "goblin": [
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "TailTip/Ogon b",
+     0.191,
+     "bieg:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "TailTip/Ogon kepka 2",
+     0.19,
+     "atak:21"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon c",
+     0.188,
+     "atak:0"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon kepka 2",
+     0.186,
+     "chod:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "LowerTorso/Ogon u nasady",
+     0.182,
+     "bieg:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "RightLowerArm/Lata reka",
+     0.168,
+     "atak:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon kepka 1",
+     0.167,
+     "idle:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon kepka 0",
+     0.161,
+     "bieg:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Ogon kepka 2",
+     0.142,
+     "chod:18"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Ogon kepka 0",
+     0.136,
+     "idle:48"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "Head/Lata bok L1",
+     0.132,
+     "skok:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "LeftLowerArm/Lata reka",
+     0.13,
+     "skok:0"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Ogon kepka 1",
+     0.126,
+     "atak:18"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "TailTip/Ogon kepka 0",
+     0.122,
+     "atak:18"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "TailTip/Ogon a",
+     0.12,
+     "idle:45"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "Head/Glowa",
+     0.115,
+     "bieg:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Ogon c",
+     0.109,
+     "chod:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "Head/Lata bok L1",
+     0.108,
+     "skok:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "Head/Lata bok L1",
+     0.107,
+     "skok:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Ogon b",
+     0.103,
+     "chod:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Ogon b",
+     0.1,
+     "skok:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "LeftLowerArm/Lata reka",
+     0.093,
+     "atak:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "Head/Lata bok P1",
+     0.092,
+     "idle:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Ogon c",
+     0.081,
+     "skok:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     "RightLowerArm/Lata reka",
+     0.074,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "Head/Lata bok L2",
+     0.071,
+     "skok:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Lata reka",
+     0.07,
+     "atak:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.065,
+     "chod:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "LeftLowerArm/Lata reka",
+     0.064,
+     "atak:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "TailTip/Plomyk jezyk 1",
+     0.199,
+     "chod:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "LeftLowerArm/Runa 0",
+     0.198,
+     "skok:0"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Plomyk srodek",
+     0.189,
+     "idle:57"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "LowerTorso/Ogon u nasady",
+     0.162,
+     "atak:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "RightLowerArm/Runa 1",
+     0.148,
+     "atak:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Plomyk",
+     0.145,
+     "idle:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "LeftLowerArm/Runa 2",
+     0.125,
+     "chod:18"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Plomyk",
+     0.125,
+     "idle:36"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Plomyk srodek",
+     0.117,
+     "atak:21"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Plomyk srodek",
+     0.116,
+     "idle:36"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "RightLowerArm/Runa 0",
+     0.116,
+     "atak:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "Head/Glowa",
+     0.115,
+     "bieg:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Plomyk jezyk 1",
+     0.113,
+     "skok:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Runa 1",
+     0.11,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Plomyk jezyk 0",
+     0.103,
+     "chod:18"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Plomyk",
+     0.101,
+     "atak:24"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Plomyk jezyk 1",
+     0.1,
+     "idle:45"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Plomyk jezyk 1",
+     0.095,
+     "chod:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "LeftLowerArm/Runa 1",
+     0.087,
+     "atak:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     "RightLowerArm/Runa 0",
+     0.086,
+     "atak:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Plomyk jezyk 0",
+     0.083,
+     "atak:18"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "LeftLowerArm/Runa 1",
+     0.08,
+     "atak:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.078,
+     "chod:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     "RightLowerArm/Runa 1",
+     0.076,
+     "atak:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.062,
+     "atak:21"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "elf": [
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "TailTip/Kita czubek",
+     0.217,
+     "atak:18"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Kita zabek",
+     0.185,
+     "atak:24"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Kita",
+     0.181,
+     "idle:24"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Kita czubek",
+     0.145,
+     "chod:0"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "TailTip/Kita zabek 2",
+     0.142,
+     "bieg:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Kita zabek 2",
+     0.14,
+     "bieg:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Kita zabek",
+     0.133,
+     "idle:48"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Kita czubek",
+     0.127,
+     "idle:36"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "Head/Glowa",
+     0.115,
+     "bieg:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Kita",
+     0.11,
+     "chod:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Kita zabek 2",
+     0.109,
+     "chod:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.095,
+     "chod:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.091,
+     "chod:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Kita",
+     0.088,
+     "bieg:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Kita czubek",
+     0.078,
+     "skok:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "LowerTorso/Ogon u nasady",
+     0.067,
+     "bieg:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "ork": [
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "Tail/Ogon pasek",
+     0.2,
+     "idle:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "TailTip/Ogon pasek 0",
+     0.2,
+     "idle:48"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.183,
+     "idle:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.144,
+     "idle:45"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "LowerTorso/Klamra srodek",
+     0.144,
+     "atak:18"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "TailTip/Ogon pasek 1",
+     0.135,
+     "idle:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "TailTip/Ogon pasek 2",
+     0.133,
+     "bieg:0"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "LowerTorso/Ogon u nasady",
+     0.125,
+     "atak:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Ogon pasek 2",
+     0.117,
+     "chod:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "Head/Glowa",
+     0.115,
+     "bieg:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Ogon pasek 1",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Ogon pasek 2",
+     0.106,
+     "chod:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Ogon pasek 0",
+     0.085,
+     "skok:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "demon": [
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "LowerTorso/Ogon u nasady",
+     0.143,
+     "atak:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Szata",
+     "TailTip/Grot ogona",
+     0.139,
+     "chod:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "TailTip/Grot ogona",
+     0.101,
+     "chod:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Grot ogona",
+     0.101,
+     "atak:18"
+    ],
+    [
+     "dzungla_kaplan_slonca_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.068,
+     "atak:21"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.062,
+     "chod:3"
+    ]
+   ]
+  },
+  "ruchome": {},
+  "ruch_potwierdzone": {
+   "czlowiek": [
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.183,
+     "idle:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.144,
+     "idle:45"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "Head/Glowa",
+     0.115,
+     "bieg:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Prega reka 1",
+     0.094,
+     "atak:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "LeftLowerArm/Prega reka 1",
+     0.084,
+     "atak:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "LeftLowerArm/Prega reka 0",
+     0.068,
+     "atak:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Prega reka 0",
+     0.066,
+     "atak:18"
+    ]
+   ],
+   "polbog": [
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.183,
+     "idle:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.144,
+     "idle:45"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "Head/Glowa",
+     0.115,
+     "bieg:3"
+    ]
+   ],
+   "goblin": [
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "TailTip/Ogon kepka 2",
+     0.19,
+     "atak:21"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon c",
+     0.188,
+     "atak:0"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon kepka 2",
+     0.186,
+     "chod:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon kepka 1",
+     0.167,
+     "idle:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon kepka 0",
+     0.161,
+     "bieg:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "Head/Lata bok L1",
+     0.132,
+     "skok:12"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "TailTip/Ogon kepka 0",
+     0.122,
+     "atak:18"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "Head/Glowa",
+     0.115,
+     "bieg:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "Head/Lata bok L1",
+     0.107,
+     "skok:15"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "Head/Lata bok P1",
+     0.092,
+     "idle:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Lata reka",
+     0.07,
+     "atak:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "LeftLowerArm/Lata reka",
+     0.064,
+     "atak:3"
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Plomyk srodek",
+     0.189,
+     "idle:57"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Plomyk",
+     0.145,
+     "idle:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "Head/Glowa",
+     0.115,
+     "bieg:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Runa 1",
+     0.11,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Plomyk jezyk 1",
+     0.1,
+     "idle:45"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "LeftLowerArm/Runa 1",
+     0.087,
+     "atak:3"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Plomyk jezyk 0",
+     0.083,
+     "atak:18"
+    ]
+   ],
+   "elf": [
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "TailTip/Kita czubek",
+     0.217,
+     "atak:18"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Kita zabek",
+     0.185,
+     "atak:24"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Kita",
+     0.181,
+     "idle:24"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Kita czubek",
+     0.145,
+     "chod:0"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Kita zabek 2",
+     0.14,
+     "bieg:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "Head/Glowa",
+     0.115,
+     "bieg:3"
+    ]
+   ],
+   "ork": [
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.183,
+     "idle:9"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.144,
+     "idle:45"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "Head/Glowa",
+     0.115,
+     "bieg:3"
+    ]
+   ],
+   "demon": [
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw",
+     "TailTip/Grot ogona",
+     0.101,
+     "atak:18"
+    ]
+   ]
+  }
+ },
+ "warstwy": {
+  "czlowiek": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     0.281,
+     "atak:14"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     0.254,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     0.133,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     0.131,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Stopa",
+     "dzungla_kaplan_slonca_klata/Szata",
+     0.085,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.341,
+    "ręka przy boku": 0.3,
+    "pod spodem": 0.286
+   }
+  },
+  "polbog": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     0.281,
+     "atak:14"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     0.254,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     0.133,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     0.131,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Stopa",
+     "dzungla_kaplan_slonca_klata/Szata",
+     0.085,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.341,
+    "ręka przy boku": 0.3,
+    "pod spodem": 0.286
+   }
+  },
+  "goblin": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     0.281,
+     "atak:14"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     0.254,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     0.133,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     0.131,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Stopa",
+     "dzungla_kaplan_slonca_klata/Szata",
+     0.085,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.341,
+    "ręka przy boku": 0.3,
+    "pod spodem": 0.286
+   }
+  },
+  "mroczny_elf": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     0.281,
+     "atak:14"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     0.254,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     0.133,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     0.131,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Stopa",
+     "dzungla_kaplan_slonca_klata/Szata",
+     0.085,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.341,
+    "ręka przy boku": 0.3,
+    "pod spodem": 0.286
+   }
+  },
+  "elf": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     0.281,
+     "atak:14"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     0.254,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     0.133,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     0.131,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Stopa",
+     "dzungla_kaplan_slonca_klata/Szata",
+     0.085,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.341,
+    "ręka przy boku": 0.3,
+    "pod spodem": 0.286
+   }
+  },
+  "ork": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     0.281,
+     "atak:14"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     0.254,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     0.133,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     0.131,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_buty/But_Stopa",
+     "dzungla_kaplan_slonca_klata/Szata",
+     0.085,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.341,
+    "ręka przy boku": 0.3,
+    "pod spodem": 0.286
+   }
+  },
+  "demon": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     0.281,
+     "atak:14"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora (P)",
+     "dzungla_kaplan_slonca_rekawice/Rekawica (P)",
+     0.254,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     0.133,
+     "atak:6"
+    ],
+    [
+     "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+     "dzungla_kaplan_slonca_rekawice/Rekawica",
+     0.131,
+     "atak:6"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.341,
+    "ręka przy boku": 0.3,
+    "pod spodem": 0.286
+   }
+  }
+ }
+}

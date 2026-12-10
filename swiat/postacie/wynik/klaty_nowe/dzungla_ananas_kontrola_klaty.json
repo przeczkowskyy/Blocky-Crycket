@@ -1,0 +1,1627 @@
+{
+ "cialo": {
+  "pokrycie": {
+   "czlowiek": [
+    [
+     "dzungla_ananas_helm",
+     "Head",
+     0.076
+    ],
+    [
+     "dzungla_ananas_helm",
+     "Head",
+     0.082
+    ],
+    [
+     "dzungla_ananas_klata",
+     "LeftUpperArm",
+     0.005
+    ],
+    [
+     "dzungla_ananas_klata",
+     "RightUpperArm",
+     0.005
+    ],
+    [
+     "dzungla_ananas_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "polbog": [
+    [
+     "dzungla_ananas_helm",
+     "Head",
+     0.076
+    ],
+    [
+     "dzungla_ananas_helm",
+     "Head",
+     0.082
+    ],
+    [
+     "dzungla_ananas_klata",
+     "LeftUpperArm",
+     0.005
+    ],
+    [
+     "dzungla_ananas_klata",
+     "RightUpperArm",
+     0.005
+    ],
+    [
+     "dzungla_ananas_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "goblin": [
+    [
+     "dzungla_ananas_helm",
+     "Head",
+     0.076
+    ],
+    [
+     "dzungla_ananas_helm",
+     "Head",
+     0.082
+    ],
+    [
+     "dzungla_ananas_klata",
+     "LeftUpperArm",
+     0.005
+    ],
+    [
+     "dzungla_ananas_klata",
+     "RightUpperArm",
+     0.005
+    ],
+    [
+     "dzungla_ananas_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "dzungla_ananas_helm",
+     "Head",
+     0.076
+    ],
+    [
+     "dzungla_ananas_helm",
+     "Head",
+     0.082
+    ],
+    [
+     "dzungla_ananas_klata",
+     "LeftUpperArm",
+     0.005
+    ],
+    [
+     "dzungla_ananas_klata",
+     "RightUpperArm",
+     0.005
+    ],
+    [
+     "dzungla_ananas_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "elf": [
+    [
+     "dzungla_ananas_helm",
+     "Head",
+     0.076
+    ],
+    [
+     "dzungla_ananas_helm",
+     "Head",
+     0.082
+    ],
+    [
+     "dzungla_ananas_klata",
+     "LeftUpperArm",
+     0.005
+    ],
+    [
+     "dzungla_ananas_klata",
+     "RightUpperArm",
+     0.005
+    ],
+    [
+     "dzungla_ananas_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "ork": [
+    [
+     "dzungla_ananas_helm",
+     "Head",
+     0.076
+    ],
+    [
+     "dzungla_ananas_helm",
+     "Head",
+     0.082
+    ],
+    [
+     "dzungla_ananas_klata",
+     "LeftUpperArm",
+     0.005
+    ],
+    [
+     "dzungla_ananas_klata",
+     "RightUpperArm",
+     0.005
+    ],
+    [
+     "dzungla_ananas_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "demon": [
+    [
+     "dzungla_ananas_helm",
+     "Head",
+     0.076
+    ],
+    [
+     "dzungla_ananas_helm",
+     "Head",
+     0.082
+    ],
+    [
+     "dzungla_ananas_klata",
+     "LeftUpperArm",
+     0.005
+    ],
+    [
+     "dzungla_ananas_klata",
+     "RightUpperArm",
+     0.005
+    ],
+    [
+     "dzungla_ananas_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ]
+  },
+  "spoczynek": {
+   "czlowiek": [],
+   "polbog": [],
+   "goblin": [],
+   "mroczny_elf": [],
+   "elf": [],
+   "ork": [],
+   "demon": [
+    [
+     "zamierzone",
+     "Head/Rog L3",
+     "dzungla_ananas_helm/Helm",
+     0.087
+    ],
+    [
+     "zamierzone",
+     "Head/Rog P3",
+     "dzungla_ananas_helm/Helm",
+     0.087
+    ]
+   ]
+  },
+  "ruch": {
+   "czlowiek": [
+    [
+     "dzungla_ananas_helm/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.234,
+     "skok:9"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "LeftLowerArm/Prega reka 1",
+     0.217,
+     "skok:9"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Ogon srodek",
+     0.2,
+     "idle:33"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Ogon pasek 2",
+     0.2,
+     "idle:3"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Ogon koncowka",
+     0.199,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Ogon pasek 1",
+     0.198,
+     "skok:12"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "LeftUpperLeg/Nogawka",
+     0.177,
+     "idle:48"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "LeftLowerArm/Prega reka 0",
+     0.167,
+     "skok:9"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "Head/Glowa",
+     0.152,
+     "skok:0"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Ogon pasek 2",
+     0.117,
+     "chod:12"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Ogon pasek 1",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Ogon pasek 2",
+     0.107,
+     "idle:3"
+    ],
+    [
+     "dzungla_ananas_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightLowerArm/Prega reka 0",
+     0.101,
+     "atak:15"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "Head/Glowa",
+     0.096,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightLowerArm/Prega reka 1",
+     0.095,
+     "atak:15"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "RightUpperArm/Rekaw",
+     0.085,
+     "atak:18"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Ogon pasek 0",
+     0.085,
+     "skok:12"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "LeftLowerArm/Prega reka 1",
+     0.084,
+     "atak:9"
+    ],
+    [
+     "dzungla_ananas_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ],
+    [
+     "dzungla_ananas_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "polbog": [
+    [
+     "dzungla_ananas_helm/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.234,
+     "skok:9"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Ogon srodek",
+     0.2,
+     "idle:33"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Ogon koncowka",
+     0.199,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "LeftUpperLeg/Nogawka",
+     0.177,
+     "idle:48"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "Head/Glowa",
+     0.152,
+     "skok:0"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "dzungla_ananas_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "Head/Glowa",
+     0.096,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "RightUpperArm/Rekaw",
+     0.085,
+     "atak:18"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "dzungla_ananas_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ],
+    [
+     "dzungla_ananas_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "goblin": [
+    [
+     "dzungla_ananas_helm/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.234,
+     "skok:9"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Ogon b",
+     0.2,
+     "idle:48"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Ogon c",
+     0.2,
+     "idle:3"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Ogon kepka 0",
+     0.2,
+     "idle:57"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Ogon kepka 1",
+     0.2,
+     "chod:6"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Ogon kepka 2",
+     0.2,
+     "idle:21"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "LeftUpperLeg/Nogawka",
+     0.177,
+     "idle:48"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "Head/Glowa",
+     0.152,
+     "skok:0"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik",
+     "Head/Lata bok L1",
+     0.148,
+     "spadanie:0"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Ogon kepka 2",
+     0.142,
+     "chod:18"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Ogon kepka 0",
+     0.136,
+     "idle:48"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik (P)",
+     "Head/Lata bok P1",
+     0.135,
+     "atak:9"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Ogon kepka 1",
+     0.126,
+     "atak:18"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "Head/Lata bok L2",
+     0.125,
+     "skok:12"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Ogon c",
+     0.109,
+     "chod:12"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "Head/Lata bok L1",
+     0.108,
+     "skok:9"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Ogon b",
+     0.103,
+     "chod:15"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Ogon b",
+     0.1,
+     "skok:15"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "Head/Glowa",
+     0.096,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "Head/Mordka",
+     0.095,
+     "skok:12"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "LeftLowerArm/Lata reka",
+     0.093,
+     "atak:12"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "RightUpperArm/Rekaw",
+     0.085,
+     "atak:18"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Ogon c",
+     0.081,
+     "skok:9"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "Head/Was L2a",
+     0.08,
+     "skok:12"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightLowerArm/Lata reka",
+     0.074,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.065,
+     "chod:3"
+    ],
+    [
+     "dzungla_ananas_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "dzungla_ananas_helm/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.234,
+     "skok:9"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Plomyk",
+     0.2,
+     "idle:9"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Plomyk srodek",
+     0.2,
+     "idle:0"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Plomyk jezyk 1",
+     0.2,
+     "idle:36"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "LeftUpperLeg/Nogawka",
+     0.177,
+     "idle:48"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "Head/Glowa",
+     0.152,
+     "skok:0"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Plomyk",
+     0.125,
+     "idle:36"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Plomyk srodek",
+     0.117,
+     "atak:21"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Plomyk srodek",
+     0.115,
+     "idle:36"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Plomyk jezyk 1",
+     0.113,
+     "skok:15"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Plomyk jezyk 0",
+     0.103,
+     "chod:18"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Plomyk",
+     0.101,
+     "atak:24"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "Head/Glowa",
+     0.096,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Plomyk jezyk 1",
+     0.095,
+     "chod:15"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightLowerArm/Runa 0",
+     0.086,
+     "atak:9"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "RightUpperArm/Rekaw",
+     0.085,
+     "atak:18"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "LeftLowerArm/Runa 1",
+     0.08,
+     "atak:9"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.078,
+     "chod:15"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightLowerArm/Runa 1",
+     0.076,
+     "atak:9"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.062,
+     "atak:21"
+    ],
+    [
+     "dzungla_ananas_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "elf": [
+    [
+     "dzungla_ananas_helm/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.234,
+     "skok:9"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Kita zabek",
+     0.2,
+     "atak:18"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Kita zabek 2",
+     0.2,
+     "bieg:9"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "LeftUpperLeg/Nogawka",
+     0.177,
+     "idle:48"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "Head/Glowa",
+     0.152,
+     "skok:0"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Kita zabek",
+     0.146,
+     "chod:15"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Kita czubek",
+     0.127,
+     "idle:36"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Kita",
+     0.113,
+     "atak:18"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Kita zabek 2",
+     0.109,
+     "chod:12"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "Head/Glowa",
+     0.096,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.095,
+     "chod:6"
+    ],
+    [
+     "dzungla_ananas_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.091,
+     "chod:3"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Kita",
+     0.088,
+     "bieg:6"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "RightUpperArm/Rekaw",
+     0.085,
+     "atak:18"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Kita czubek",
+     0.078,
+     "skok:3"
+    ],
+    [
+     "dzungla_ananas_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "ork": [
+    [
+     "dzungla_ananas_helm/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.234,
+     "skok:9"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Ogon srodek",
+     0.2,
+     "idle:33"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Ogon pasek 2",
+     0.2,
+     "idle:3"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Ogon koncowka",
+     0.199,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Ogon pasek 1",
+     0.198,
+     "skok:12"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "LeftUpperLeg/Nogawka",
+     0.177,
+     "idle:48"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "Head/Glowa",
+     0.152,
+     "skok:0"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Ogon pasek 2",
+     0.117,
+     "chod:12"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Ogon pasek 1",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "chod:15"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Ogon pasek 2",
+     0.107,
+     "idle:3"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "LowerTorso/Klamra",
+     0.105,
+     "spadanie:12"
+    ],
+    [
+     "dzungla_ananas_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "Head/Glowa",
+     0.096,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "RightUpperArm/Rekaw",
+     0.085,
+     "atak:18"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Ogon pasek 0",
+     0.085,
+     "skok:12"
+    ],
+    [
+     "dzungla_ananas_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ],
+    [
+     "dzungla_ananas_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "demon": [
+    [
+     "dzungla_ananas_klata/Klata",
+     "TailTip/Grot ogona",
+     0.2,
+     "atak:24"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "LeftUpperLeg/Nogawka",
+     0.177,
+     "idle:48"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica",
+     "TailTip/Grot ogona",
+     0.101,
+     "chod:12"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "Head/Glowa",
+     0.096,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "RightUpperArm/Rekaw",
+     0.085,
+     "atak:18"
+    ],
+    [
+     "dzungla_ananas_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.068,
+     "atak:21"
+    ],
+    [
+     "dzungla_ananas_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.062,
+     "chod:3"
+    ]
+   ]
+  },
+  "ruchome": {},
+  "ruch_potwierdzone": {
+   "czlowiek": [],
+   "polbog": [],
+   "goblin": [
+    [
+     "dzungla_ananas_klata/Naramiennik",
+     "Head/Lata bok L1",
+     0.148,
+     "spadanie:0"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik (P)",
+     "Head/Lata bok P1",
+     0.135,
+     "atak:9"
+    ]
+   ],
+   "mroczny_elf": [],
+   "elf": [],
+   "ork": [],
+   "demon": []
+  }
+ },
+ "warstwy": {
+  "czlowiek": {
+   "spoczynek": [
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_klata/Naramiennik",
+     0.067
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.065
+    ]
+   ],
+   "ruch": [
+    [
+     "dzungla_ananas_klata/Naramiennik",
+     "dzungla_ananas_helm/Helm",
+     0.217,
+     "spadanie:2"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik (P)",
+     "dzungla_ananas_helm/Helm",
+     0.201,
+     "atak:10"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.142,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.138,
+     "atak:8"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik",
+     "dzungla_ananas_klata/Klata",
+     0.136,
+     "atak:16"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "dzungla_ananas_klata/Naramiennik",
+     0.134,
+     "atak:4"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik (P)",
+     "dzungla_ananas_klata/Klata",
+     0.111,
+     "atak:4"
+    ],
+    [
+     "dzungla_ananas_buty/But_Stopa",
+     "dzungla_ananas_klata/Klata",
+     0.098,
+     "skok:16"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_buty/But_Stopa",
+     0.096,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.291
+   }
+  },
+  "polbog": {
+   "spoczynek": [
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_klata/Naramiennik",
+     0.067
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.065
+    ]
+   ],
+   "ruch": [
+    [
+     "dzungla_ananas_klata/Naramiennik",
+     "dzungla_ananas_helm/Helm",
+     0.217,
+     "spadanie:2"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik (P)",
+     "dzungla_ananas_helm/Helm",
+     0.201,
+     "atak:10"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.142,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.138,
+     "atak:8"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik",
+     "dzungla_ananas_klata/Klata",
+     0.136,
+     "atak:16"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "dzungla_ananas_klata/Naramiennik",
+     0.134,
+     "atak:4"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik (P)",
+     "dzungla_ananas_klata/Klata",
+     0.111,
+     "atak:4"
+    ],
+    [
+     "dzungla_ananas_buty/But_Stopa",
+     "dzungla_ananas_klata/Klata",
+     0.098,
+     "skok:16"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_buty/But_Stopa",
+     0.096,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.291
+   }
+  },
+  "goblin": {
+   "spoczynek": [
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_klata/Naramiennik",
+     0.067
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.065
+    ]
+   ],
+   "ruch": [
+    [
+     "dzungla_ananas_klata/Naramiennik",
+     "dzungla_ananas_helm/Helm",
+     0.217,
+     "spadanie:2"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik (P)",
+     "dzungla_ananas_helm/Helm",
+     0.201,
+     "atak:10"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.142,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.138,
+     "atak:8"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik",
+     "dzungla_ananas_klata/Klata",
+     0.136,
+     "atak:16"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "dzungla_ananas_klata/Naramiennik",
+     0.134,
+     "atak:4"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik (P)",
+     "dzungla_ananas_klata/Klata",
+     0.111,
+     "atak:4"
+    ],
+    [
+     "dzungla_ananas_buty/But_Stopa",
+     "dzungla_ananas_klata/Klata",
+     0.098,
+     "skok:16"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_buty/But_Stopa",
+     0.096,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.291
+   }
+  },
+  "mroczny_elf": {
+   "spoczynek": [
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_klata/Naramiennik",
+     0.067
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.065
+    ]
+   ],
+   "ruch": [
+    [
+     "dzungla_ananas_klata/Naramiennik",
+     "dzungla_ananas_helm/Helm",
+     0.217,
+     "spadanie:2"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik (P)",
+     "dzungla_ananas_helm/Helm",
+     0.201,
+     "atak:10"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.142,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.138,
+     "atak:8"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik",
+     "dzungla_ananas_klata/Klata",
+     0.136,
+     "atak:16"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "dzungla_ananas_klata/Naramiennik",
+     0.134,
+     "atak:4"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik (P)",
+     "dzungla_ananas_klata/Klata",
+     0.111,
+     "atak:4"
+    ],
+    [
+     "dzungla_ananas_buty/But_Stopa",
+     "dzungla_ananas_klata/Klata",
+     0.098,
+     "skok:16"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_buty/But_Stopa",
+     0.096,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.291
+   }
+  },
+  "elf": {
+   "spoczynek": [
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_klata/Naramiennik",
+     0.067
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.065
+    ]
+   ],
+   "ruch": [
+    [
+     "dzungla_ananas_klata/Naramiennik",
+     "dzungla_ananas_helm/Helm",
+     0.217,
+     "spadanie:2"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik (P)",
+     "dzungla_ananas_helm/Helm",
+     0.201,
+     "atak:10"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.142,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.138,
+     "atak:8"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik",
+     "dzungla_ananas_klata/Klata",
+     0.136,
+     "atak:16"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "dzungla_ananas_klata/Naramiennik",
+     0.134,
+     "atak:4"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik (P)",
+     "dzungla_ananas_klata/Klata",
+     0.111,
+     "atak:4"
+    ],
+    [
+     "dzungla_ananas_buty/But_Stopa",
+     "dzungla_ananas_klata/Klata",
+     0.098,
+     "skok:16"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_buty/But_Stopa",
+     0.096,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.291
+   }
+  },
+  "ork": {
+   "spoczynek": [
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_klata/Naramiennik",
+     0.067
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.065
+    ]
+   ],
+   "ruch": [
+    [
+     "dzungla_ananas_klata/Naramiennik",
+     "dzungla_ananas_helm/Helm",
+     0.217,
+     "spadanie:2"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik (P)",
+     "dzungla_ananas_helm/Helm",
+     0.201,
+     "atak:10"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.142,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.138,
+     "atak:8"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik",
+     "dzungla_ananas_klata/Klata",
+     0.136,
+     "atak:16"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "dzungla_ananas_klata/Naramiennik",
+     0.134,
+     "atak:4"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik (P)",
+     "dzungla_ananas_klata/Klata",
+     0.111,
+     "atak:4"
+    ],
+    [
+     "dzungla_ananas_buty/But_Stopa",
+     "dzungla_ananas_klata/Klata",
+     0.098,
+     "skok:16"
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_buty/But_Stopa",
+     0.096,
+     "skok:0"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.291
+   }
+  },
+  "demon": {
+   "spoczynek": [
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_klata/Naramiennik",
+     0.067
+    ],
+    [
+     "dzungla_ananas_klata/Klata",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.065
+    ]
+   ],
+   "ruch": [
+    [
+     "dzungla_ananas_klata/Naramiennik (P)",
+     "dzungla_ananas_helm/Helm",
+     0.201,
+     "atak:10"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik",
+     "dzungla_ananas_helm/Helm",
+     0.16,
+     "atak:4"
+    ],
+    [
+     "dzungla_ananas_rekawice/Rekawica (P)",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.142,
+     "atak:6"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "dzungla_ananas_klata/Naramiennik (P)",
+     0.138,
+     "atak:8"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik",
+     "dzungla_ananas_klata/Klata",
+     0.136,
+     "atak:16"
+    ],
+    [
+     "dzungla_ananas_helm/Helm",
+     "dzungla_ananas_klata/Naramiennik",
+     0.134,
+     "atak:4"
+    ],
+    [
+     "dzungla_ananas_klata/Naramiennik (P)",
+     "dzungla_ananas_klata/Klata",
+     0.111,
+     "atak:4"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.291
+   }
+  }
+ }
+}

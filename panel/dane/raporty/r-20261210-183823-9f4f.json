@@ -1,0 +1,20 @@
+{
+ "id": "r-20261210-183823-9f4f",
+ "tytul": "Klaty zbroi Dżungli od nowa — 10 sztuk w grze (36 z 44)",
+ "opis_md": "10 klat zbroi Dżungli zbudowanych od nowa, wierniej ikonom (D-251) — w grze od 18:35.\n\nNa planszach: ikona | stara klata | nowa z przodu | nowa w ataku | sama klata.\n\n- Wojownik i Zwiadowca (6): Zbroja z Łusek Ananasa, Kamizelka w Pióra, Koszula w Ananasy pod Kamizelką, Kurtka z Liści Bananowca, Pierzasta Peleryna, Kamizelka z Kieszeniami na Mapy.\n- Mag (4): Hawajska Koszula w Gwiazdki, Szata z Włókna Kokosa, Pierzasta Szata, Szata Kapłana Słońca.\n\nKontrola: w spoczynku nic nie przebija na żadnej z 7 ras; w ruchu żadna nie jest gorsza od starej. Próba zbroi w Play: wszystko OK.\n\nDo poprawki na koniec serii: Pierzasta Szata (pióra wyglądają jak łuski, tęcza w pionowych pasach) i Pierzasta Peleryna (peleryna w fałdy zamiast warstw piór).\n\nRazem nową metodą w grze 36 z 44. Zostają: 5 legend i 3 Unique.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-10T18:38:23+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/ZbrojeKota",
+   "etykieta": "Zbroje kota"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}
