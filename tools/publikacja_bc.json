@@ -74,7 +74,7 @@
     "ewolucja": "osobna gra (Monster Evolution, własny --publikacja); kontenera nie ma w miejscu B&C",
     "trening_proba": "odłożone do szuflady 30.11 (trening wypadł z gry)",
     "zabawki": "osobna gra",
-    "podglady": "kontenery *Podglad w Workspace (Paweł: LasLowPolyPodglad, MiasteczkoLowPolyPodglad, PetyBagnaPodglad, PetyDzungliPodglad, PetLasuPodglad, KotyZestawyPodglad; Karol: JajkaBiomowPodglad, JajkoKorowePodglad) — nie są częścią gry; trzy mają skrypty bez strażnika (ruch petów / slime), więc w wydaniu ruszą — przenieść do ServerStorage/Podglady przed publikacją (decyzja autorów)",
+    "podglady": "kontenery *Podglad — nie są częścią gry. 10.12.2026 (zgoda Karola): sześć podglądów Pawła (LasLowPolyPodglad, MiasteczkoLowPolyPodglad, PetyBagnaPodglad, PetyDzungliPodglad, PetLasuPodglad, KotyZestawyPodglad) leży w ServerStorage/Podglady — tam nie idą do graczy, a ich skrypty nie działają. W Workspace zostają: JajkaBiomowPodglad i JajkoKorowePodglad (mimo nazwy to jajka gry — czytają je skrypty jajek) oraz podglądy stojące ponad 5 000 studów od miasta (MiasteczkoJasnePodglad, EnchantCandyPodglad, KucieCandyPodglad). Nowy podgląd przed publikacją przenieść do ServerStorage/Podglady (decyzja autorów)",
     "mapy_bez_skryptow": "LasPas, BagnoPas, DzunglaPas, *Tlo, MiasteczkoBazar, OtoczenieMapy, WyborKlasy, WyborKlasyBaza — same części, bez strażnika"
   }
 }

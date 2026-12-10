@@ -1,0 +1,17 @@
+{
+ "id": "r-20261210-230009-2ef9",
+ "tytul": "Telefon: sześć podglądów schowane do ServerStorage (ok. 8 800 części mniej w mieście)",
+ "opis_md": "**Sześć kontenerów podglądów nie idzie już do graczy.** Stały przy mieście, w zasięgu wczytywania świata, więc każdy gracz w mieście dostawał ok. 8 800 zbędnych części, a cztery skrypty ruchu petów i slime'a chodziły na serwerze cały czas.\n\n- **Co przeniesione:** `KotyZestawyPodglad`, `LasLowPolyPodglad`, `MiasteczkoLowPolyPodglad`, `PetyDzungliPodglad`, `PetLasuPodglad`, `PetyBagnaPodglad` — do `ServerStorage/Podglady` (razem 16 737 obiektów). Nic nie zostało usunięte ani zmienione.\n- **Paweł:** to Twoje podglądy; przeniosłem je za zgodą Karola. Żeby któryś obejrzeć, przeciągnij go z `ServerStorage/Podglady` do `Workspace`, a potem z powrotem. Generatory z `tools/studio` stawiają podgląd znów w `Workspace`, więc po obejrzeniu warto go schować.\n- **Sprawdzone:** żaden skrypt gry z nich nie korzysta (kontury makiet w skrypcie kota pomijają kontener, którego nie ma); próba Play po zmianie bez błędów; w grze od publikacji 22:58.\n- **Zostaje w świecie:** dwa kontenery jajek z „Podglad” w nazwie (to jajka gry, nie podglądy) i podglądy stojące daleko od miasta (jasne miasteczko, scenki maga i kowala, nowy las), które przy mieście się nie wczytują.\n\nEfektu na telefonie nie mierzyłem — to rachunek części, nie pomiar klatek.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-10T23:00:09+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Pierwsza wersja — lista blokad wydania",
+   "etykieta": "Lista blokad (B2)"
+  }
+ ],
+ "zrzuty": [],
+ "gra": "bc"
+}
