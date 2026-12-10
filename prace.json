@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-10T22:16:50+01:00",
+ "aktualizacja": "2026-12-10T22:26:05+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -16,20 +16,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "las-candy-podglad",
-   "tytul": "Podglad odcinka lasu w stylu Candy Sky",
-   "stan": "w_toku",
-   "start": "2026-12-10T22:16:50+01:00",
-   "koniec_szacowany": "2026-12-11T00:16:50+01:00",
-   "aktualizacja": "2026-12-10T22:16:50+01:00",
-   "obszary": [
-    "studio:LasPasJasnyPodglad",
-    "swiat/las_jasny/**"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
