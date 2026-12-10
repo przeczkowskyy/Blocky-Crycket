@@ -2,8 +2,23 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-10T23:44:50+01:00",
+ "aktualizacja": "2026-12-10T23:46:37+01:00",
  "prace": [
+  {
+   "id": "arena-candy-podglad",
+   "tytul": "Podglad areny lesnej w stylu Candy Sky (kopia, makieta walki)",
+   "stan": "w_toku",
+   "start": "2026-12-10T23:46:37+01:00",
+   "koniec_szacowany": "2026-12-11T00:46:37+01:00",
+   "aktualizacja": "2026-12-10T23:46:37+01:00",
+   "obszary": [
+    "swiat/areny_jasne/**",
+    "studio:ArenaLasJasnaPodglad",
+    "assets/makiety/candy-sky/kod/walka_staty_makieta.py"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
