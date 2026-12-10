@@ -153,6 +153,11 @@ KOD = {
     # wejście do lasu i walka jak gracz — te same kawałki co swiat/kowal_proba/testy/proba_play.py (K06); cudze kontenery
     # (TeleportChmury, LasPasGra) tylko czytane, walkę rusza prawdziwe E przy slime'ie
     "chmury_trwa": ('local k = workspace:FindFirstChild("TeleportChmury") return tostring(k and k:GetAttribute("Trwa"))'),
+    # 10.12.2026: nowy gracz ma Teleport zablokowany do pierwszej Bramy Leśnej (D-205) — odblokowanie haczykiem serwera
+    # teleportu przed kliknięciem TELEPORT (jak kowal K06 i próba dymna D11b)
+    "odblokuj_teleport": (GR + 'local H = game:GetService("HttpService") local k = workspace:FindFirstChild("TeleportChmury") '
+                          'local w = k and k.Sygnaly.SterowanieSerwera:Invoke("portal", "ustaw", "odblokowany", g) '
+                          'return H:JSONEncode(w or {})'),
     "chmury_faza": ('local k = workspace:FindFirstChild("TeleportChmury") local s = k and '
                     'k.Sygnaly.SterowanieKlienta:Invoke("stan") return tostring(s and s.biezacy and s.biezacy.faza)'),
     "postac": H + J + ('local lp = game:GetService("Players").LocalPlayer local hrp = lp.Character and '
@@ -601,6 +606,8 @@ def main(argv):
             """TELEPORT → chmury → strzałka w prawo + Enter = Las, potem koniec przelotu (jak kowal K06 i proba_dymna D02)."""
             zamknij_okno_pawla()
             sp.luau(KOD["kamera_zwykla"])
+            sp.luau(KOD["odblokuj_teleport"], "Server")
+            time.sleep(4.0)  # stan Teleportu dochodzi do klienta (w próbie dymnej 1–6 s)
             sp.klik("HUD.LeftColumn.TeleportSlot.Teleport")
             if not czekaj(lambda: sp.luau(KOD["chmury_trwa"]).strip() == "true", 8, 0.5):
                 return {"blad": "chmury się nie otworzyły"}
