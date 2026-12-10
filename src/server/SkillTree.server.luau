@@ -78,6 +78,29 @@ local function sumy(levels: { [string]: number }): { [string]: number }
 	return sums
 end
 
+-- liczba kupionych rang na statystykę (węzły statystyki + „wszystkie statystyki”) — dolna granica premii (wariant b)
+local function rangiStatystyk(levels: { [string]: number }): { [string]: number }
+	local r: { [string]: number } = {}
+	local wszystkie = 0
+	for id, lvl in pairs(levels) do
+		local node = Data.Nodes[id]
+		if node and node.stat and not (node :: any).soon and type(lvl) == "number" and lvl > 0 then
+			local n = math.min(math.floor(lvl), node.max)
+			if node.stat == "AllStats" then
+				wszystkie += n
+			else
+				r[node.stat] = (r[node.stat] or 0) + n
+			end
+		end
+	end
+	for _, stat in ipairs(STATS) do
+		if wszystkie > 0 then
+			r[stat] = (r[stat] or 0) + wszystkie
+		end
+	end
+	return r
+end
+
 local function applyBonuses(player: Player, levels: { [string]: number })
 	local sums = sumy(levels)
 	local bylo = opublikowane[player] or {}
@@ -93,14 +116,22 @@ local function applyBonuses(player: Player, levels: { [string]: number })
 	end
 	opublikowane[player] = jest
 
-	-- walka: procent do statystyk i premia do łupu jako źródło "drzewko" w stanie gracza
+	-- walka: premia do statystyk i do łupu jako źródło "drzewko" w stanie gracza.
+	-- Paweł 10.12 (pytanie 211, wariant b): procent ginął w zaokrągleniu silnika (12 CON × 1,02 = 12,24 → 12), więc
+	-- drzewko liczy premię samo i wysyła ją jako płaskie punkty: max(liczba rang, zaokrąglone baza × procent).
+	-- Baza = atrybut statystyki gracza (stan gracza, bez modyfikatorów); zmiana bazy przelicza premię.
 	local procent, lup = {}, {}
 	local wszystkie = (sums.AllStats or 0) / 100
+	local rangi = rangiStatystyk(levels)
 	for _, stat in ipairs(STATS) do
-		local p = (sums[stat] or 0) / 100 + wszystkie
+		local p = math.min((sums[stat] or 0) / 100 + wszystkie, PROCENT_MAKS)
 		if p > 0 then
-			procent[stat] = math.min(p, PROCENT_MAKS)
+			local baza = player:GetAttribute(stat)
+			local zProcentu = if typeof(baza) == "number" then math.floor(baza * p + 0.5) else 0
+			procent[stat] = math.max(rangi[stat] or 0, zProcentu)
 		end
+		-- okno ekwipunku pokazuje tę samą premię co walka (atrybut STP_<stat> = płaskie punkty z drzewka)
+		player:SetAttribute("STP_" .. stat, procent[stat])
 	end
 	local zloto = ((sums.Gold or 0) + (sums.Loot or 0)) / 100
 	local exp = ((sums.Exp or 0) + (sums.Loot or 0)) / 100
@@ -112,7 +143,7 @@ local function applyBonuses(player: Player, levels: { [string]: number })
 	end
 	local mod: { [string]: any } = {}
 	if next(procent) then
-		mod.procent = procent
+		mod.statystyki = procent -- płaskie punkty (wariant b), nie procent
 	end
 	if next(lup) then
 		mod.lup = lup
@@ -232,10 +263,32 @@ buy.OnServerEvent:Connect(function(player: Player, id: unknown)
 	zapisz(player, levels)
 end)
 
+-- wariant b (10.12): premia zależy od bazy statystyki — zmiana bazy (poziom, punkty) przelicza premię (z opóźnieniem,
+-- żeby seria zmian po awansie dała jedno przeliczenie)
+local przeliczanie: { [Player]: boolean } = {}
+local function sledzBaze(p: Player)
+	for _, stat in ipairs(STATS) do
+		p:GetAttributeChangedSignal(stat):Connect(function()
+			if not loaded[p] or przeliczanie[p] then
+				return
+			end
+			przeliczanie[p] = true
+			task.delay(0.3, function()
+				przeliczanie[p] = nil
+				if loaded[p] and p.Parent then
+					applyBonuses(p, czyste(levelsOf(p)))
+				end
+			end)
+		end)
+	end
+end
+
 Players.PlayerAdded:Connect(function(p)
+	sledzBaze(p)
 	task.spawn(init, p)
 end)
 for _, p in ipairs(Players:GetPlayers()) do
+	sledzBaze(p)
 	task.spawn(init, p)
 end
 Players.PlayerRemoving:Connect(function(p)

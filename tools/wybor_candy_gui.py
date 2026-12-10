@@ -253,17 +253,23 @@ KONCE["LadTor"] = (None, None)
 KONCE["LadFill"] = (None, 0)
 KONCE["LadWskazowka"] = (300, None)
 TLO_LADOWANIA = "KeyArtKoty"
-LAD_TOR = (372, 956, 1176, 62)
+# 10.12 (Paweł: pasek z tipami „pogliczowany”): całość wyżej — dolna ramka paska wskazówek wychodziła poza ekran
+LAD_TOR = (372, 926, 1176, 62)
 
 
 def drzewo_ladowania():
     gui = wezel("LoadingScreen", "ScreenGui", (0, 0, SW, SH))
     gui["dz"].append(obraz("Background", TLO_LADOWANIA, (0, 0, SW, SH), manifest=True, crop=True, z=1, pelny=True))
-    # miejsce na logo (makieta: „GAME LOGO HERE”) zostaje puste, dopóki gra nie ma nazwy (Paweł 10.12)
+    # logo w miejscu „GAME LOGO HERE” z makiety: CATCRAFTIA + „FORGE • UPGRADE • FIGHT” (Paweł 10.12: „tak, upload logo”)
+    lw_, lh_ = 768, 768 * 317 / 1024
+    gui["dz"].append(obraz("Logo", "LogoCatcraftia", (SW / 2 - lw_ / 2, 18, lw_, lh_), manifest=True, z=3,
+                           kotwica=(0.5, 0)))
     gui["dz"].append(wezel("BottomShade", "Frame", (0, 860, SW, 220), tlo=("0B1030", 0.35), gradient=True, z=2,
                             pelny=True))
     x, y, w, h = LAD_TOR
-    pas = wezel("ProgressBar", "Frame", (x, y - 44, w, h + 44 + 74), z=3, kotwica=(0.5, 1))
+    tw, th, tgap = 900, 50, 12
+    # ramka paska kończy się na dolnej krawędzi paska wskazówek (wcześniej sięgała 12 px pod ekran)
+    pas = wezel("ProgressBar", "Frame", (x, y - 44, w, 44 + h + tgap + th), z=3, kotwica=(0.5, 1))
     pas["dz"].append(napis("Loading", "LOADING...", (x + 10, y - 40, 260, 34), obrys=3))
     tor = kawalki("Track", "LadTor", (x, y, w, h))
     fh = h * 0.74
@@ -275,10 +281,12 @@ def drzewo_ladowania():
     kx = x + h * 0.13 + (w - h * 0.26) * 0.64
     pas["dz"].append(obraz("Knob", "LadLapka", (kx - d / 2, y + h / 2 - d / 2, d, d), kotwica=(0.5, 0.5)))
     pas["dz"].append(napis("Percent", "64%", (x + w / 2 - 80, y + h * 0.18, 160, h * 0.64), obrys=3))
-    tw, th = 900, 46
-    tip = kawalki("TipBar", "LadWskazowka", (SW / 2 - tw / 2, y + h + 14, tw, th))
-    tip["dz"].append(napis("TipTag", "TIP", (SW / 2 - tw / 2 + 12, y + h + 22, 48, 30), kolor="1E2558", obrys=0))
-    tip["dz"].append(napis("Tip", "Pets in your team give bonuses in every fight", (SW / 2 - tw / 2 + 90, y + h + 23, tw - 120, 28),
+    tx, ty = SW / 2 - tw / 2, y + h + tgap
+    tip = kawalki("TipBar", "LadWskazowka", (tx, ty, tw, th))
+    # żółta etykieta w grafice: x 10–235 i y 32–160 z 1024×199 → napis TIP na jej środku (bez grotu)
+    k = th / 199
+    tip["dz"].append(napis("TipTag", "TIP", (tx + 14 * k, ty + 44 * k, 200 * k, 100 * k), kolor="1E2558", obrys=0))
+    tip["dz"].append(napis("Tip", "Pets in your team give bonuses in every fight", (tx + 76, ty + th * 0.24, tw - 112, th * 0.52),
                            font=FR, obrys=0))
     pas["dz"].append(tip)
     gui["dz"].append(pas)

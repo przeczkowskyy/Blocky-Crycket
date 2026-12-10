@@ -968,6 +968,7 @@ Dopisek z 2026-11-30 (sesja główna 19:28–19:30): Karol — pięć stopni: Co
 
 Szczegóły: tytuł „Blocky & Crycket” bez Blocky'ego traci sens — nowa nazwa dotknie ekranu ładowania ([[Ekran ładowania]]), strony gry i miniatur; repo i nazwy w kodzie mogą zostać. Uwaga agenta (D-114): zgoda — „Cat” w nazwie pomaga w wyszukiwaniu na Roblox, a kot jest jednym rozpoznawalnym bohaterem.
 Dopisek z 2026-11-25 (Karol): ekran ładowania trzeba poprawić już teraz, bo postaciami są tylko koty (D-145). Przy odpowiedzi do ustalenia: czy na nowym ekranie zostaje napis „BLOCKY & CRYCKET” do czasu nowej nazwy, czy ekran jest bez tytułu. Zdanie agenta: zostawić obecny tytuł i zmienić tylko grafikę na koty, bo nazwa gry w Roblox i ekran powinny mówić to samo, a zmiana nazwy to osobna sesja.
+Dopisek z 2026-12-10 (Paweł, czat z agentem): „zrobić pasujący do tego stylu banner. Tego loading screena o nazwie "Catcraftia". I tam pod tym taki mniejszy nagłówek Forge Upgrade Fight”, potem „Tak, upload logo” — logo CATCRAFTIA z wstęgą FORGE • UPGRADE • FIGHT stoi na ekranie ładowania (D-268). Czy to też nazwa gry w Roblox (strona gry, miniatury), agent nie wie — do potwierdzenia przy odpowiedzi. Uwaga agenta (D-114): sama nazwa nie mówi, o czym jest gra, wstęga to nadrabia — w tytule Roblox warto obie części, np. „Catcraftia: Forge, Upgrade, Fight”.
 Dopisek z 2026-12-08 (Paweł, czat z agentem): makieta nowego ekranu ładowania bez nazwy gry — koty, kuźnia, farmienie — czeka na ocenę w pytaniu 197; nazwa dalej otwarta („nie mam jeszcze pomysłu na nazwę”).
 **Odpowiedź:**
 - Claude Code (2026-11-25, z sesji głównej 21:54): Paweł i Karol: Blocky znika z tytułu — gra jest o kotach, a w nowej nazwie ma być „Cat”, słowo dobrze indeksujące się w Roblox (Paweł); warianty zaproponuje agent, wybiorą Karol i Paweł (propozycja D-148). O napisie na ekranie ładowania i o Blockym w lore nie rozmawiano. Zapis agenta z rozmowy.
@@ -2255,7 +2256,9 @@ Szczegóły: [[Pierwsza wersja — lista blokad wydania]], B4. Przy okazji serwe
 Gra: bc
 
 Szczegóły: `src/server/SkillTree.server.luau` (procent jako modyfikator „drzewko”), `swiat/stan_gracza/zrodla/LogikaStanu.luau` (`opisZModyfikatorami` → `pet`), `src/server/Walka/Statystyki.luau` (`wartosciPostaci`, `Los.zaokraglij`). Silnik walki i stan gracza są Karola, drzewko Pawła. Zdanie agenta (D-114): (b) z pokazaniem premii w oknie — gracz od razu widzi skutek zakupu za Diamenty, a balans procentowy zostaje na wysokie poziomy. Zmienię zdanie, jeśli kalkulator balansu pokaże, że +1 na randze psuje początek gry.
+Rozstrzyga: D-267
 **Odpowiedź:**
+- Paweł (2026-12-10, czat z agentem): „dobra wybioerzmy b” — wariant (b). Zrobione tego samego wieczoru: premia drzewka to płaskie punkty max(liczba rang, baza × procent), przeliczana po zmianie bazy (awans); okno ekwipunku pokazuje ją (atrybut `STP_<stat>`). Próba Play na zapisie próbnym: 3 rangi CON → +3 (wcześniej +0); po awansie CON 93 → +6, walka 94 → 100, karta EQ 100 na niebiesko.
 
 ## 212. Karol: las w stylu Candy Sky jak miasteczko?
 - Paweł 10.12 zlecił podgląd pierwszego odcinka lasu w stylu jasnego miasteczka: okrągłe korony, kolory z palety sali, bez ciemnych obwódek, więcej drobiazgów. Stoi w Studio jako `Workspace/LasPasJasnyPodglad` (Z −2000), mapa gry `LasPas` bez zmian. Raport z planszą „przed i po” na panelu.
@@ -2267,3 +2270,11 @@ Gra: bc
 Szczegóły: generator `swiat/las_jasny/generuj.py` (kopia odcinka x 1066–1282 z `swiat/las_pas/krotki/czesci.json`, kolory i reguła „auto” z `swiat/miasteczko_bazar/styl_jasny.json`, korony i krzaki na kule jak „na_kule” w miasteczku; 2413 części z mapy i 1131 detali: latarnie, chorągiewki, muchomory w kropki, kępy kwiatów, krzaki z owocami, donice, drogowskaz, kreski desek mostu i płotów, kora, poręcze, kamyki; `swiat/las_jasny/detale.py`). Na całej mapie dojdzie podobnie ok. 2000–2500 części na 4862 — trzeba sprawdzić na telefonie. Niesprawdzone: Play, telefon, obwódki w Play (podgląd leży poza kontenerami skryptu obrysu). Podgląd do usunięcia po decyzji: `python tools/studio_buduj.py swiat/las_jasny/czesci.json --usun`.
 **Odpowiedź:**
 
+## 213. Premie ras: liczby do zatwierdzenia
+- Paweł 10.12 chciał prawdziwych premii ras zamiast „MORE …” — są w grze (karta rasy: ikona statystyki, plus na zielono, minus na czerwono).
+- Liczby to propozycja agenta: Człowiek +3% wszystko; Demon +10% STR, +10% CON, −5% INT; Mroczny Elf +10% DEX, +10% LUCK, −5% CON; Elf +15% INT, +5% DEX, −5% STR; Ork +10% STR, +10% ARM, −5% LUCK; Goblin +10% LUCK, +10% rybek z walk, −5% STR.
+- (a) zostają; (b) inne liczby (podać); (c) bez minusów.
+Gra: bc
+
+Szczegóły: procent od bazy statystyki zamieniany na płaskie punkty, co najmniej ±1 (jak drzewko, D-267), źródło „rasa” w stanie gracza; liczby w `src/shared/RaceData.luau` (`bonus`), serwer `src/server/RasyPremie.server.luau`, karta w `ClassSelectClient` (`pokazPremie`). Próba Play na zapisie próbnym: Demon poz. 29 — STR +8, CON +9, INT −2 w walce. Zasada D-069 (żadna para rasa–klasa obowiązkowa): premie małe, każda rasa ma minus. Półbóg (premium) bez premii — napis „COMING SOON”. Zmienię zdanie o liczbach, jeśli kalkulator balansu (pytania 206–209) pokaże, że któraś rasa wygrywa wyraźnie u jednej klasy.
+**Odpowiedź:**

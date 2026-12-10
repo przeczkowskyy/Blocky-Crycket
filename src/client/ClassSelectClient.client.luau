@@ -747,13 +747,110 @@ local function animujSkale(h: Hero, s0: number, s1: number, czas: number, sprezy
 	end)
 end
 
+-- premie rasy na karcie (Paweł 10.12): ikona statystyki (te same co w oknie ekwipunku) + procent; plus zielony,
+-- minus czerwony, z ciemnym obrysem, żeby było je dobrze widać na jasnym kaflu. Rasa bez premii (Półbóg) → napis.
+local IKONY_STAT = "rbxassetid://129908412953196" -- arkusz 4×2 po 128 px, jak Card_<stat>.Icon w EquipmentPanel
+local KRATKA_STAT: { [string]: Vector2 } = {
+	Strength = Vector2.new(0, 0), Constitution = Vector2.new(128, 0), Intelligence = Vector2.new(256, 0),
+	Dexterity = Vector2.new(384, 0), Luck = Vector2.new(0, 128), Armor = Vector2.new(128, 128),
+}
+local IKONA_RYBKI = "rbxassetid://140692028894580" -- rybka (waluta, D-146) dla premii Gold
+local PLUS, MINUS, INK = Color3.fromRGB(88, 226, 96), Color3.fromRGB(255, 84, 84), Color3.fromRGB(26, 27, 58)
+
+local function napisPremii(rodzic: Instance, nazwa: string, tekst: string, kolor: Color3, proporcja: number, kol: number)
+	local t = Instance.new("TextLabel")
+	t.Name = nazwa
+	t.LayoutOrder = kol
+	t.BackgroundTransparency = 1
+	t.Size = UDim2.fromScale(1, 1)
+	t.Text = tekst
+	t.TextScaled = true
+	t.TextColor3 = kolor
+	t.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+	t.TextXAlignment = Enum.TextXAlignment.Left
+	local a = Instance.new("UIAspectRatioConstraint")
+	a.AspectRatio = proporcja
+	a.DominantAxis = Enum.DominantAxis.Height
+	a.Parent = t
+	local o = Instance.new("UIStroke")
+	o.Color = INK
+	o.LineJoinMode = Enum.LineJoinMode.Round
+	o:SetAttribute("BaseThickness", 2.2)
+	o.Thickness = 2.2 * gui.AbsoluteSize.X / 1920
+	o.Parent = t
+	t.Parent = rodzic
+end
+
+local function pokazPremie(r: any)
+	local trait = racePanel.RaceTrait :: TextLabel
+	local rzad = racePanel:FindFirstChild("BonusRow")
+	if rzad then
+		rzad:Destroy()
+	end
+	local b = r.bonus
+	if not b then
+		trait.Visible = true
+		trait.Text = r.trait
+		return
+	end
+	trait.Visible = false
+	local f = Instance.new("Frame")
+	f.Name = "BonusRow"
+	f.BackgroundTransparency = 1
+	-- rząd większy od napisu (316×27 px projektu): 330×33 px, w wolnym miejscu kafla pod „RACE BONUS”
+	local px, py = trait.Size.X.Scale / 316, trait.Size.Y.Scale / 27
+	f.AnchorPoint = trait.AnchorPoint
+	f.Position = UDim2.fromScale(trait.Position.X.Scale - 6 * px, trait.Position.Y.Scale - 4 * py)
+	f.Size = UDim2.fromScale(330 * px, 33 * py)
+	f.ZIndex = trait.ZIndex
+	local l = Instance.new("UIListLayout")
+	l.FillDirection = Enum.FillDirection.Horizontal
+	l.VerticalAlignment = Enum.VerticalAlignment.Center
+	l.SortOrder = Enum.SortOrder.LayoutOrder
+	l.Padding = UDim.new(0.015, 0)
+	l.Parent = f
+	local opis = RaceData.opis(r)
+	if string.find(opis, "ALL STATS", 1, true) then
+		napisPremii(f, "Wszystkie", opis, PLUS, 9, 1) -- człowiek: „+3% ALL STATS”
+	else
+		local kol = 0
+		for _, znak in ipairs({ 1, -1 }) do -- najpierw plusy, potem minusy
+			for _, k in ipairs(RaceData.Kolejnosc) do
+				local v = b[k]
+				if v and v * znak > 0 then
+					kol += 1
+					local ik = Instance.new("ImageLabel")
+					ik.Name = "Ikona" .. k
+					ik.LayoutOrder = kol * 2 - 1
+					ik.BackgroundTransparency = 1
+					ik.Size = UDim2.fromScale(1, 1)
+					if KRATKA_STAT[k] then
+						ik.Image = IKONY_STAT
+						ik.ImageRectOffset = KRATKA_STAT[k]
+						ik.ImageRectSize = Vector2.new(128, 128)
+					else
+						ik.Image = IKONA_RYBKI
+					end
+					local a = Instance.new("UIAspectRatioConstraint")
+					a.DominantAxis = Enum.DominantAxis.Height
+					a.Parent = ik
+					ik.Parent = f
+					napisPremii(f, "Procent" .. k, string.format("%s%d%%", if v > 0 then "+" else "-", math.abs(v)),
+						if v > 0 then PLUS else MINUS, 1.95, kol * 2)
+				end
+			end
+		end
+	end
+	f.Parent = racePanel
+end
+
 local function showRace(animate: boolean)
 	local r = RaceData.Races[raceIndex]
 	if not racePanel then
 		return
 	end
 	racePanel.RaceName.Text = r.name
-	racePanel.RaceTrait.Text = r.trait
+	pokazPremie(r) -- prawdziwe premie rasy (liczy je RasyPremie.server)
 	local nag = NAGLOWEK_RASY[r.id]
 	kawalki(racePanel.Header, Czesci[nag or "WybNaglowekBialy"], (not nag) and r.color or nil)
 	for _, rr in ipairs(RaceData.Races) do
@@ -778,10 +875,12 @@ local function showRace(animate: boolean)
 	local raceModel = modelRasy(raceIndex)
 	if raceModel then
 		local stary = raceHero
-		if not (stary and stary.model:GetAttribute("RasaPokazu") == r.id) then
+		-- kot w stroju pokazu (z ekranu klasy) też jest podmieniany na świeżą figurę: strój mówi o klasie, a ekran
+		-- rasy pokazuje samą rasę (Paweł 10.12: „żeby nie było widać tych kostiumów […] są tylko poglądowo dla klasy”)
+		local wStroju = stary ~= nil and stary.model:FindFirstChild("StrojKota") ~= nil
+		if wStroju or not (stary and stary.model:GetAttribute("RasaPokazu") == r.id) then
 			local nowy = makeHero(raceModel, if stary then stary.angle else 0)
 			nowy.model:SetAttribute("RasaPokazu", r.id)
-			ubierzPokaz(nowy)
 			holdWeapon(nowy)
 			if stary then
 				stary.model:Destroy()

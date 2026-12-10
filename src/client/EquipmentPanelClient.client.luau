@@ -228,17 +228,12 @@ for _, card in ipairs(panel.Stats:GetChildren()) do
 			if typeof(v) ~= "number" then
 				return
 			end
-			-- premia z drzewka (atrybuty ST_<stat> i ST_AllStats, w procentach — src/server/SkillTree.server.luau):
+			-- premia z drzewka: płaskie punkty STP_<stat> (Paweł 10.12, pytanie 211 wariant b — src/server/SkillTree.server.luau);
 			-- karta pokazuje statystykę już z premią, tak jak liczy ją walka; wartość z premią jest błękitna
-			local procent = 0
-			for _, a in ipairs({ "ST_" .. stat, "ST_AllStats" }) do
-				local p = player:GetAttribute(a)
-				if typeof(p) == "number" then
-					procent += p
-				end
-			end
+			local punkty = player:GetAttribute("STP_" .. stat)
+			local procent = if typeof(punkty) == "number" then punkty else 0
 			if procent > 0 then
-				v = math.floor(v * (1 + procent / 100) + 0.5)
+				v += procent
 			end
 			if bazowyKolor == nil then
 				bazowyKolor = valueLbl.TextColor3
@@ -266,7 +261,7 @@ for _, card in ipairs(panel.Stats:GetChildren()) do
 				end
 			end
 		end
-		for _, a in ipairs({ stat, "ST_" .. stat, "ST_AllStats" }) do
+		for _, a in ipairs({ stat, "STP_" .. stat }) do
 			player:GetAttributeChangedSignal(a):Connect(function()
 				refresh(gui.Enabled)
 			end)

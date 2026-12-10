@@ -45,6 +45,7 @@ Polecenie Pawła z 8.12 (czat z agentem): ekran ładowania pod nowy styl, tło �
 - **Jak powstała:** dwie generacje w Higgsfield, po jednym wariancie (Nano Banana 2.1, 2K, 1,5 kredytu, zadania `8b35238b-fe79-4d37-8dff-904bdb3e30ed` i poprawka `83df06fb-16ac-47ab-a5fb-dceb3a59ae58`, razem 3 kredyty), pasek i napisy dołożone programem (`ladowanie_candy_makieta.py` w `scratchpad` sesji).
 
 ## Stan implementacji
+- [x] 2026-12-10 noc (Paweł): logo CATCRAFTIA z wstęgą FORGE • UPGRADE • FIGHT na górze ekranu (D-268, `assets/processed/LogoCatcraftia.png`); pasek wskazówek nie wychodzi już pod dolną krawędź ekranu (był 1% niżej, ucięta ramka — „pogliczowany”), napis TIP na środku plakietki. Test Play na zapisie próbnym: cały pasek na ekranie, logo widać po wczytaniu
 - [x] 2026-12-10 (Paweł, D-266): ekran ładowania jak na makiecie 15 — tło `KeyArtKoty`, „LOADING...”, pasek z łapką i procentem, pasek wskazówki z plakietką TIP, miejsce na logo puste (nazwy gry jeszcze nie ma). Źródło: `tools/studio/build_loading_screen.luau` (generuje `python tools/wybor_candy_gui.py ladowanie`; klient: `tools/studio/ekran_ladowania_klient.luau`, ta sama logika postępu co wcześniej). Domyślny ekran Robloxa znika dopiero po wczytaniu grafik (w pierwszym teście przez chwilę było widać miasto z samymi napisami). Wskazówki po angielsku — propozycja agenta. Test Play 10.12: ok. 10 s do końca ładowania
 - [x] Ilustracja tła (key-art gotowy w Figmie)
 - [x] Logo (w key-arcie)

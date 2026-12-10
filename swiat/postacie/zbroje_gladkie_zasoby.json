@@ -2909,5 +2909,105 @@
     "asset": "139926500435737",
     "moderacja": "Approved",
     "use": true
+  },
+  "sala_zwiadowca_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/sala_zwiadowca_helm.glb",
+    "sha256": "d66667c788c1783218c51c9823d52d676bd4318125ec6523cf97bd6316cb16a2",
+    "czas": "2026-12-10 22:23",
+    "operacja": "6a02bb23-b7b4-4953-ad1b-e5dae8e90b14",
+    "asset": "138879142962975",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "sala_zwiadowca_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/sala_zwiadowca_klata.glb",
+    "sha256": "fecd306415e555543e6088859e3de18741fb0603e6670ebdc6148de03b8b884c",
+    "czas": "2026-12-10 22:24",
+    "operacja": "5ce07af1-05d3-4bd7-a565-195991a6cdd4",
+    "asset": "84879881721143",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "sala_zwiadowca_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/sala_zwiadowca_rekawice.glb",
+    "sha256": "5c7f81c73d1b595babd9ed6600bd99c578d2c9d41c65cc989dcfb90cf30fa8ca",
+    "czas": "2026-12-10 22:24",
+    "operacja": "e77b9853-113a-4cb7-ab41-c4aee4b6f9f4",
+    "asset": "90972570176901",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "sala_zwiadowca_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/sala_zwiadowca_pas.glb",
+    "sha256": "ddf169da2c28e403cc6cd954233c7d2cfd60e8594f4800f4f78b3a4d4c09e8fc",
+    "czas": "2026-12-10 22:25",
+    "operacja": "262edfc1-cc34-40c0-a298-bf0f481fae6a",
+    "asset": "100380719426503",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "sala_zwiadowca_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/sala_zwiadowca_buty.glb",
+    "sha256": "78f74ad05b467208c1f4ff78e8cb46b8a409e86d810dae74e6562642d9305915",
+    "czas": "2026-12-10 22:25",
+    "operacja": "846e812c-2da7-478a-a441-baf9b27a3cc4",
+    "asset": "95724359295122",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "sala_mag_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/sala_mag_helm.glb",
+    "sha256": "323066be381db77e519756afd8ca593868e79da3d827c468a5d5f0aa9dfb0a5a",
+    "czas": "2026-12-10 22:26",
+    "operacja": "d9dc3203-aa0d-49de-9790-e3432ac5b2fb",
+    "asset": "90875078080450",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "sala_mag_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/sala_mag_klata.glb",
+    "sha256": "b6677a6fee8cc9f8481aa3a42b7452bc5da2c83fc650c35960f54cd654dd49da",
+    "czas": "2026-12-10 22:26",
+    "operacja": "c9293919-676e-4693-983c-8a9ba43a9f29",
+    "asset": "139429028235876",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "sala_mag_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/sala_mag_rekawice.glb",
+    "sha256": "36fa4acd2d54ce7277a5c7b84c6520813faeac7c86800e5fb8cd68d04fe7dcef",
+    "czas": "2026-12-10 22:26",
+    "operacja": "a07442d6-d673-4e95-be39-71aff6781f2c",
+    "asset": "124729493456514",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "sala_mag_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/sala_mag_pas.glb",
+    "sha256": "ca5aa9a47ed592aa3894fe408b0f246483d44c9cafb9ce7037bbfb6c51d9687d",
+    "czas": "2026-12-10 22:26",
+    "operacja": "5f827716-f68b-4545-baca-4191ed7fa102",
+    "asset": "123569279239069",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "sala_mag_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/sala_mag_buty.glb",
+    "sha256": "a927427d45febf0fbaee8ae915f4741ae2960f51e4729bc8e619da7248934776",
+    "czas": "2026-12-10 22:26",
+    "operacja": "7f806078-85a6-4135-b358-80d83ad9c478",
+    "asset": "75734862033371",
+    "moderacja": "Approved",
+    "use": true
   }
 }

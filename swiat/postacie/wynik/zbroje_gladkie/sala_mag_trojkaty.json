@@ -1,0 +1,20 @@
+{
+ "sala_mag_helm": {
+  "Helm": 2600
+ },
+ "sala_mag_klata": {
+  "Szata": 3552,
+  "Szata_Dol": 768,
+  "Rekaw": 600,
+  "Rekaw_Gora": 504
+ },
+ "sala_mag_rekawice": {
+  "Rekawica": 680
+ },
+ "sala_mag_pas": {
+  "Pas": 1200
+ },
+ "sala_mag_buty": {
+  "But_Stopa": 876
+ }
+}

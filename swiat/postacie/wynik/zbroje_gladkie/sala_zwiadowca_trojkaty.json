@@ -1,0 +1,20 @@
+{
+ "sala_zwiadowca_helm": {
+  "Helm": 4212
+ },
+ "sala_zwiadowca_klata": {
+  "Klata": 2468,
+  "Peleryna": 1092,
+  "Peleryna_Dol": 1288
+ },
+ "sala_zwiadowca_rekawice": {
+  "Rekawica": 760
+ },
+ "sala_zwiadowca_pas": {
+  "Pas": 1548
+ },
+ "sala_zwiadowca_buty": {
+  "But_Golen": 720,
+  "But_Stopa": 640
+ }
+}

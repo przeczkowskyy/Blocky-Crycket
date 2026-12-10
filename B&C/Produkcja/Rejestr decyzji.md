@@ -1737,3 +1737,13 @@ Gra: bc
 - **Ekran ładowania** jak na makiecie `15`: tło `KeyArtKoty`, pasek z łapką, procent, „LOADING...”, pasek wskazówki z plakietką TIP; miejsce na logo puste, dopóki gra nie ma nazwy (pytanie 97, D-148). Źródło: `tools/studio/build_loading_screen.luau` (generowane przez `tools/wybor_candy_gui.py ladowanie`, klient w `tools/studio/ekran_ladowania_klient.luau`).
 - **Propozycja agenta (nie część decyzji):** wskazówki pod paskiem po angielsku według dzisiejszych systemów (pety, kuźnia, enchanter, jaja, oceny statystyk, wyspy) zamiast dawnych polskich o Twierdzy i dropperach — do zmiany w kliencie bez przebudowy GUI.
 
+### D-267 Drzewko daje co najmniej +1 punkt statystyki na randze
+✅ zatwierdzona · gra / balans · 2026-12-10 · źródło: Paweł na czacie z agentem 10.12: „dobra wybioerzmy b” — odpowiedź na pytanie 211 · zdecydował: Paweł 2026-12-10
+Gra: bc
+Premia drzewka do statystyki zostaje procentowa, ale gracz zawsze widzi skutek: drzewko wysyła do walki płaskie punkty max(liczba rang, baza × procent) i przelicza je, gdy baza rośnie (awans). Okno ekwipunku pokazuje statystykę z premią (atrybut `STP_<stat>`). Pliki: `src/server/SkillTree.server.luau`, `src/client/EquipmentPanelClient.client.luau`. Rozstrzyga pytanie 211.
+
+### D-268 Logo CATCRAFTIA na ekranie ładowania
+✅ zatwierdzona · UI · 2026-12-10 · źródło: Paweł na czacie z agentem 10.12: „zrobić pasujący do tego stylu banner. Tego loading screena o nazwie "Catcraftia". I tam pod tym taki mniejszy nagłówek Forge Upgrade Fight”; po podglądzie: „Tak, upload logo” · zdecydował: Paweł 2026-12-10
+Gra: bc
+Logo (Higgsfield, jedna generacja, `assets/processed/LogoCatcraftia.png`) stoi na górze ekranu ładowania w miejscu „GAME LOGO HERE” z makiety `15` (`tools/wybor_candy_gui.py ladowanie`). Czy „Catcraftia” to też nazwa gry w Roblox — otwarte w pytaniu 97.
+
