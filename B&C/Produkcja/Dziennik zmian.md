@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-10 noc · Claude Code u Pawła (wybór klasy i rasy: migotanie, karty, stroje pokazu)
+- **Polecenia Pawła (czat):** tekstury w sali „mrugają, prześwitują”; ramki statystyk wystają z karty klasy; pasek RACE BONUS za szeroki; koty na kole „też w stroju” klasy, tylko poglądowo; po pierwszej próbie: „te zbroje na nim […] mega fatalnie, musimy to zmienić”.
+- **Migotanie:** nowe narzędzie `tools/zfighting.py` szuka ścian w jednej płaszczyźnie o różnych kolorach i odsuwa mniejszą o 0,012 studa; `swiat/wybor_klasy_jasna/generuj.py` woła je przed zapisem (`czesci.json`: 192 części), w Studio przesunięte 183 części `Workspace.WyborKlasy` (punkt historii zmian).
+- **Karty:** w `tools/wybor_candy_gui.py` kafelki statystyk i RACE BONUS policzone od wnętrza karty (bez wchodzenia na dolny pasek), `src/gui/ClassSelect.model.json` wygenerowany na nowo, okno wdrożone do Studio.
+- **Stroje pokazu:** `ClassSelectClient` ubiera koty sali modułem `Shared.StrojeKotaSiatki` — tylko w menu, gracz ich nie dostaje. Pierwsza wersja (zestawy leśne) była zła z dwóch powodów: koty sali są w skali 1,4, a zbroje szły w skali 1 (chowały się w ciele), a leśne „podwórkowe” zestawy (garnek, tara) wyglądały słabo. Teraz skala liczona jak w kliencie walki (tułów figury / tułów wzoru `KotyRasSwiat`), a zestawy legendarne: Wojownik — Król Topieli, Zwiadowca — Pióra Jaguara Cienia, Mag — Kapłan Zaćmienia. Sprawdzone w trybie edycji na kopiach kotów sali (tymczasowy model usunięty) — w Play zapis Pawła ma już klasę, a PLAY w menu zapisuje wybór, więc menu nie było klikane.
+- Zadanie w `Zadania.md` odhaczone.
+
 ## 2026-12-10 noc · Claude Code u Pawła (tablica questów Candy Sky w grze, nowa rybka wszędzie)
 - **Polecenia Pawła (czat):** „musimy jeszcze zrobić tę kartę questów u karczmarza, bo dalej widzę starą”; „wgraj grafiki”; „mamy nową ikonkę rybki […] wszędzie, gdzie jest stara ikona rybki, musimy podmieniać na tą nową”.
 - **Tablica questów (makieta 25):** 10 części z Higgsfield (`assets/processed/CandyQuesty/`, cięcie `tools/questy_candy_czesci.py`, podgląd `tools/questy_candy_podglad.py`) wgrane przez Studio po zgodzie Pawła; sekcja `Questy` w `CandyKit` (`tools/candy_kit.py`). `OknoQuestowClient` przebudowany na `CandyRama`: zakładki DAILY / GOALS, medale, paski postępu, nagroda z ikoną waluty, guziki TRACK / UNTRACK / CLAIM / DONE; logika bez zmian. Stary wiersz `QuestWiersz` (25.11) przeniesiony do historii wpisu w manifeście.

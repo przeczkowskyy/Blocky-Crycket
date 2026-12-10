@@ -109,13 +109,15 @@ def drzewo():
     karta["dz"][-1]["dz"][0]["n"] = "EmblemClipInner"
     karta["dz"].append(napis("ClassTitle", "WARRIOR", (X + 132, Y + 50, 272, 50), obrys=3.5))
     karta["dz"].append(napis("Subtitle", "SHIELD & SWORD", (X + 132, Y + 104, 272, 26), font=FR, obrys=2.5))
+    # wnętrze karty (linia ramki w WybPanel): x X+40 … X+406, y Y+52 … Y+615 — kafle mieszczą się w nim z marginesem
+    # (Paweł 10.12: ramki statystyk wystawały za kartę, ostatnia wchodziła na dolny pasek)
     for i, st in enumerate(STATS, 1):
-        ty = Y + 163 + (i - 1) * 79.5
-        karta["dz"].append(kawalki("Tile%d" % i, "WybKafel", (X + 23, ty, 400, 69)))
-        karta["dz"].append(napis("Label%d" % i, st, (X + 42, ty + 9, 340, 22), font=FR, kolor="2D4C8C", obrys=0, xal="Left"))
-        bar = kawalki("Bar%d" % i, "WybPasekTor", (X + 40, ty + 37, 366, 23))
-        fill = kawalki("Fill", "WybPasekFillBialy", (X + 41, ty + 38.5, 366 * 0.6, 20))
-        fill["pelna"] = 364
+        ty = Y + 152 + (i - 1) * 76
+        karta["dz"].append(kawalki("Tile%d" % i, "WybKafel", (X + 48, ty, 350, 66)))
+        karta["dz"].append(napis("Label%d" % i, st, (X + 64, ty + 8, 310, 22), font=FR, kolor="2D4C8C", obrys=0, xal="Left"))
+        bar = kawalki("Bar%d" % i, "WybPasekTor", (X + 64, ty + 35, 318, 22))
+        fill = kawalki("Fill", "WybPasekFillBialy", (X + 65, ty + 36.5, 316 * 0.6, 19))
+        fill["pelna"] = 316
         bar["dz"].append(fill)
         karta["dz"].append(bar)
     gui["dz"].append(karta)
@@ -125,9 +127,10 @@ def drzewo():
     rp["dz"].append(kawalki("Header", "WybNaglowekCzerwony", (X + 23, Y + 33, 400, 110)))
     rp["dz"].append(napis("RaceName", "DEMON", (X + 40, Y + 50, 366, 50), obrys=3.5))
     rp["dz"].append(napis("RaceSub", "RACE", (X + 40, Y + 104, 366, 26), font=FR, obrys=2.5))
-    rp["dz"].append(kawalki("BonusTile", "WybKafel", (X + 23, Y + 156, 400, 70)))
-    rp["dz"].append(napis("BonusLabel", "RACE BONUS", (X + 42, Y + 165, 300, 18), font=FR, kolor="4F6FA8", obrys=0, xal="Left"))
-    rp["dz"].append(napis("RaceTrait", "MORE HEALTH & STRENGTH", (X + 42, Y + 187, 362, 27), font=FR, kolor="1E2F5C",
+    # pasek premii rasy we wnętrzu karty (Paweł 10.12: był za szeroki, wyjeżdżał za ramkę)
+    rp["dz"].append(kawalki("BonusTile", "WybKafel", (X + 48, Y + 154, 350, 68)))
+    rp["dz"].append(napis("BonusLabel", "RACE BONUS", (X + 66, Y + 163, 300, 18), font=FR, kolor="4F6FA8", obrys=0, xal="Left"))
+    rp["dz"].append(napis("RaceTrait", "MORE HEALTH & STRENGTH", (X + 66, Y + 185, 316, 27), font=FR, kolor="1E2F5C",
                           obrys=0, xal="Left"))
     srodki = [(91, 296), (223, 296), (354, 296), (91, 433), (223, 433), (354, 433), (223, 568)]
     D = 100

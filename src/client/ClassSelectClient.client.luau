@@ -660,7 +660,53 @@ local function holdWeapon(h: Hero, classId: string?)
 	c.Parent = m
 end
 
+-- strój klasy na kocie — TYLKO POGLĄDOWO w tym menu, gracz go nie dostaje (Paweł 10.12: „żeby kotki nie miały tylko
+-- broni do danej klasy, tylko też strój […] poglądowo”). Gładkie zbroje legendarne z ReplicatedStorage.ZbrojeKota
+-- (Paweł 10.12: leśne „wyglądają mega fatalnie” — zamiast nich legendy), zakłada je Shared.StrojeKotaSiatki (ten sam
+-- moduł co kot w świecie); części są przyspawane do kości, więc idą za figurą. Koty sali są większe od kotów świata
+-- (WyborKlasyModele w skali 1,4) — skalę zbroi liczymy jak klient walki: tułów figury / tułów wzoru KotyRasSwiat.
+local STROJ_POKAZU = {
+	Warrior = "legenda_krol_topieli_zbroja",
+	Scout = "legenda_jaguar_zbroja",
+	Mage = "legenda_kaplan_zacmienia_zbroja",
+}
+local function skalaZbroi(m: Model): number
+	local swiat = RS:FindFirstChild("KotyRasSwiat")
+	local rasa = string.match(m.Name, "^Race_(.+)$") or "Human"
+	local wz = swiat and (swiat:FindFirstChild("Race_" .. rasa) or swiat:FindFirstChild("Race_Human"))
+	local a, b = m:FindFirstChild("UpperTorso", true), wz and wz:FindFirstChild("UpperTorso", true)
+	if a and b and a:IsA("BasePart") and b:IsA("BasePart") and b.Size.Y > 0 then
+		return a.Size.Y / b.Size.Y
+	end
+	return m:GetScale()
+end
+local strojeSiatki: any = nil
+do
+	local ms = RS:WaitForChild("Shared"):FindFirstChild("StrojeKotaSiatki")
+	if ms and ms:IsA("ModuleScript") then
+		local ok, w = pcall(require, ms)
+		if ok and type(w) == "table" then
+			strojeSiatki = w
+		end
+	end
+end
+local function ubierzPokaz(h: Hero, classId: string?)
+	local zestaw = STROJ_POKAZU[classId or CLASSES[index].id]
+	local ids = strojeSiatki and zestaw and strojeSiatki.zestaw(zestaw)
+	if not ids then
+		return
+	end
+	local sk = skalaZbroi(h.model)
+	for _, id in ipairs(ids) do
+		local ok, blad = pcall(strojeSiatki.zaloz, h.model, id, sk)
+		if not ok then
+			warn("[ClassSelect] strój pokazu: " .. tostring(blad))
+		end
+	end
+end
+
 for _, ch in ipairs(classHeroes) do
+	ubierzPokaz(ch.h, ch.id)
 	holdWeapon(ch.h, ch.id)
 end
 
@@ -724,6 +770,7 @@ local function showRace(animate: boolean)
 		if not (stary and stary.model:GetAttribute("RasaPokazu") == r.id) then
 			local nowy = makeHero(raceModel, if stary then stary.angle else 0)
 			nowy.model:SetAttribute("RasaPokazu", r.id)
+			ubierzPokaz(nowy)
 			holdWeapon(nowy)
 			if stary then
 				stary.model:Destroy()

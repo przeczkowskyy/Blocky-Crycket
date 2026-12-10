@@ -595,6 +595,10 @@ def main():
     with s.uklad(pos=PRZESUNIECIE):
         buduj(s)
     s.obrysy = []                                                      # bez Highlightów (limit 31 w silniku; kontur z podkładek)
+    # migotanie (Paweł 10.12: „tekstury mrugają, prześwitują”): ściany w jednej płaszczyźnie rozsunięte o 0,012 studa
+    sys.path.insert(0, os.path.join(TU, "..", "..", "tools"))
+    from zfighting import rozsun
+    print("migotanie: przesunięto %d części" % rozsun(s.czesci))
     s.zapisz(os.path.join(TU, "czesci.json"))
     px, py, pz = PRZESUNIECIE
     (kx, ky, kz), (cx, cy, cz) = KAMERA
