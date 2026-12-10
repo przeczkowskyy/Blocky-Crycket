@@ -1,0 +1,19 @@
+{
+ "dzungla_banan_helm": {
+  "Helm": 2048
+ },
+ "dzungla_banan_klata": {
+  "Klata": 4258,
+  "Naramiennik": 700
+ },
+ "dzungla_banan_rekawice": {
+  "Rekawica": 1194
+ },
+ "dzungla_banan_pas": {
+  "Pas": 1520
+ },
+ "dzungla_banan_buty": {
+  "But_Golen": 720,
+  "But_Stopa": 820
+ }
+}
