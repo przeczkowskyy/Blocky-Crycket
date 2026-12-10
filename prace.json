@@ -2,23 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-10T09:33:30+01:00",
- "prace": [
-  {
-   "id": "miasteczko-jasne-calosc",
-   "tytul": "Miasteczko w stylu jasnej hali: cala mapa",
-   "stan": "w_toku",
-   "etap": "Proba w Play: obwod i punkty E",
-   "start": "2026-12-09T19:25:03+01:00",
-   "koniec_szacowany": "2026-12-10T10:33:30+01:00",
-   "aktualizacja": "2026-12-10T09:33:30+01:00",
-   "obszary": [
-    "mapa:miasteczko_bazar",
-    "studio:MiasteczkoBazar",
-    "swiat/miasteczko_bazar/**"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-10T09:39:31+01:00",
+ "prace": []
 }
