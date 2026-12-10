@@ -1,0 +1,31 @@
+{
+ "id": "r-20261210-190638-870c",
+ "tytul": "Nowa sala wyboru, okna klasy i rasy oraz ekran ładowania Candy Sky w grze",
+ "opis_md": "**Co jest w grze (D-266, Paweł 10.12):**\n- **Sala wyboru:** jasna sala z makiety zamiast starej (`Workspace/WyborKlasy`), światło dzienne, kominek, snop światła i pyłki.\n- **Okno wyboru klasy i rasy:** złożone z 25 części wygenerowanych jednym arkuszem (Higgsfield). Nagłówki i paski statystyk są w kolorze klasy lub rasy, portrety ras w kole, wybrana rasa ma żółty podpis, Demigod ma kłódkę.\n- **Ekran ładowania:** tło z kotami, pasek z łapką i procentem, wskazówki u dołu, **bez logo**, dopóki gra nie ma nazwy.\n- **Test Play:** ładowanie trwa ok. 10 s, przełączanie klas i ekran rasy działają, zapis gracza bez zmian.\n\nZrzuty to podgląd złożony z tych samych części i z tego samego układu co okno w grze.\n\n**Do zrobienia przez Karola:** wnętrza maga i kowala ze scenek w budynkach miasteczka (zlecenie w sejfie).\n**Do dopisania później:** logo, gdy gra będzie miała nazwę. Wskazówki po angielsku to propozycja.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-10T19:06:38+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/WyborKlasy",
+   "etykieta": "Sala wyboru"
+  },
+  {
+   "typ": "notatka",
+   "cel": "Selektor bohatera",
+   "etykieta": "Selektor bohatera"
+  },
+  {
+   "typ": "notatka",
+   "cel": "Ekran ładowania",
+   "etykieta": "Ekran ładowania"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}
