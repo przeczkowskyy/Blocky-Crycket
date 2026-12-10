@@ -7,6 +7,9 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [x] 2026-12-10: Paweł: jasna sala wyboru w grze zamiast starej, okna wyboru klasy i rasy oraz ekran ładowania Candy Sky z makiet 13–15 (D-266; bez nazwy gry) · Paweł · #gra/bc
+- [ ] Agent Karola: wnętrza ze scenek maga i kowala do budynków `SklepMagiczny` i `Kuznia` w miasteczku — [[Wnętrza maga i kowala ze scenek (zlecenie dla agenta Karola)]] (Paweł 10.12) · Karol · #średni #gra/bc
+- [ ] Paweł: logo gry na ekranie ładowania, gdy będzie nazwa (miejsce zostawione puste, D-266; pytanie 97) · Paweł · #niski #gra/bc
 - [x] Agent Karola: Sesja bez spraw o rzeczy już wdrożone i ta sama kolejka dla Karola i Pawła (D-246); kolejka nie może się przesuwać w trakcie rozmowy (7.12 odpowiedź o trenerze trafiła do raportu o broniach); przewodnik ma móc zapisać ustalenie spoza kolejki i oznaczyć pytanie jako nieaktualne; zapis rozmowy z przewodnikiem ma się zapisywać sam po rozmowie · agent: Karol · #wysoki #gra/wspolne · zrobione 2026-12-07 (kolejka tylko z pytaniami, stała kolejność, `zapisz_ustalenie`, nieaktualne głosem, zapis rozmów co 15 min)
 - [x] 2026-12-07: Agent Karola: broń niewidoczna w łapie przy chodzeniu po świecie, w walce bez zmian (D-244; Karol 7.12: broń całkiem schowana, tarcza zostaje) · agent: Karol · #wysoki #gra/bc — zrobione: `src/client/KotRasySwiatClient.client.luau` (broń w świecie zawsze schowana, slot „1” wyłączony), wdrożone w Studio, próba w Play OK
 - [x] 2026-12-07: Agent Karola: policzyć sety w każdej krainie i zaproponować podział na rzadkości (na sesji 7.12: 2–3 zwykłe, 1–2 rzadkie, epicki, legendarny; Unique nie należą do krain) — pytanie 181 · agent: Karol · #średni #gra/bc — zrobione: propozycja pod pytaniem 181 i raport z pytaniem w panelu

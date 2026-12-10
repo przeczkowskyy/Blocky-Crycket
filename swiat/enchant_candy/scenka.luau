@@ -37,6 +37,9 @@ local stary = kontener:FindFirstChild("Scenka")
 if stary then
 	stary:Destroy()
 end
+-- Roblox liczy światła tylko wokół Camera.Focus; zrzut ekranu przestawia kamerę, ale nie punkt skupienia — bez tego
+-- lampy scenki raz świeciły, raz nie, i film „mrugał” (Paweł 10.12)
+workspace.CurrentCamera.Focus = SRODEK
 local folder = Instance.new("Folder")
 folder.Name = "Scenka"
 folder.Parent = kontener
@@ -260,24 +263,34 @@ hlMiecz.Adornee = miecz
 hlMiecz.Parent = folder
 
 local KRAG = SRODEK * CFrame.new(1.7, 3.88, 0.25) -- środek kręgu run na blacie
-local swiatlo = blok(KRAG + Vector3.new(0, 2, 0), Vector3.new(0.1, 0.1, 0.1), BIEL, 1, folder)
-swiatlo.Name = "Swiatlo"
-local pl = Instance.new("PointLight")
-pl.Range = 16
-pl.Shadows = false
-pl.Parent = swiatlo
-
--- ciepłe światło sklepu (tylko w folderze scenki; Lighting gry bez zmian)
-for _, d in { { Vector3.new(-6, 9, 2), 0.35 }, { Vector3.new(6, 9, 2), 0.35 }, { Vector3.new(0, 7, 6), 0.25 } } do
-	local lampa = blok(SRODEK * CFrame.new(d[1]), Vector3.new(0.1, 0.1, 0.1), BIEL, 1, folder)
-	lampa.Name = "LampaSklepu"
-	local l = Instance.new("PointLight")
-	l.Color = Color3.fromHex("FFD49A")
-	l.Brightness = d[2]
-	l.Range = 22
-	l.Shadows = false
-	l.Parent = lampa
+-- Światła stoją na stałe w folderze „Swiatla” kontenera (nie w „Scenka”, którą każdy kadr stawia od nowa): silnik
+-- zapala nowe światło z opóźnieniem, więc odtwarzane w każdej klatce lampy dawały na filmie raz jasne, raz ciemne
+-- klatki (Paweł 10.12: „epilepsja ze światła”). Kadr zmienia tylko jasność i kolor. Lighting gry bez zmian.
+local swiatla = kontener:FindFirstChild("Swiatla")
+if not swiatla then
+	swiatla = Instance.new("Folder")
+	swiatla.Name = "Swiatla"
+	local swiatloCzaru = blok(KRAG + Vector3.new(0, 2, 0), Vector3.new(0.1, 0.1, 0.1), BIEL, 1, swiatla)
+	swiatloCzaru.Name = "Swiatlo"
+	local l0 = Instance.new("PointLight")
+	l0.Range = 10 -- mały zasięg: światło czaru ma muskać ladę, nie zalewać całej ściany
+	l0.Shadows = false
+	l0.Brightness = 0
+	l0.Parent = swiatloCzaru
+	-- ciepłe światło sklepu
+	for _, d in { { Vector3.new(-6, 9, 2), 0.35 }, { Vector3.new(6, 9, 2), 0.35 }, { Vector3.new(0, 7, 6), 0.25 } } do
+		local lampa = blok(SRODEK * CFrame.new(d[1]), Vector3.new(0.1, 0.1, 0.1), BIEL, 1, swiatla)
+		lampa.Name = "LampaSklepu"
+		local l = Instance.new("PointLight")
+		l.Color = Color3.fromHex("FFD49A")
+		l.Brightness = d[2]
+		l.Range = 22
+		l.Shadows = false
+		l.Parent = lampa
+	end
+	swiatla.Parent = kontener
 end
+local pl = swiatla.Swiatlo:FindFirstChildOfClass("PointLight") :: PointLight
 
 local function ramkaMiecza(t)
 	-- (pozycja środka, kąt ostrza w płaszczyźnie kamery: 0 = czubek w górę, obrót wokół pionu)
@@ -319,7 +332,7 @@ local function rysuj(t)
 	-- kryształ kostura: poświata i wir
 	local ladow = if t < T1 then odc(t, 0.1, T1) elseif t < T3 then 1 else math.max(0, 1 - (t - T3) * 2)
 	if ladow > 0 then
-		kula(kp, 0.55 + 0.35 * ladow + math.sin(t * 18) * 0.05, if t < T3 then TURKUS else ZLOTO_J)
+		kula(kp, 0.55 + 0.35 * ladow + math.sin(t * 6) * 0.04, if t < T3 then TURKUS else ZLOTO_J)
 		if t < T1 + 0.3 then
 			kula(kp, 0.9 + 0.7 * ladow, FIOLET_J, 0.8, poswiaty)
 		end
@@ -360,7 +373,7 @@ local function rysuj(t)
 			linia(pk[i], pk[(i + 2) % 5], 0.07, MAGENTA, 1 - jas)
 		end
 		if t > T1 and t < T3 + 0.4 then
-			pl.Brightness, pl.Color = 1.4 * jas, MAGENTA
+			pl.Brightness, pl.Color = 0.5 * jas, MAGENTA
 		end
 	end
 
@@ -376,7 +389,7 @@ local function rysuj(t)
 		a1.Parent = kot
 		a1.WorldCFrame = CFrame.fromMatrix(cel, Vector3.yAxis, Vector3.xAxis)
 		local c0, c1 = kp + a0.WorldAxis * 2.2, cel - a1.WorldAxis * -2.2
-		local puls = 1 + math.sin(t * 22) * 0.12
+		local puls = 1 + math.sin(t * 7) * 0.08
 		for i, d in { { CIEMNY, 0.5, 0, 0 }, { MAGENTA, 0.36, 1, 0.4 }, { FIOLET_J, 0.17, 2, 0.6 }, { BIEL, 0.06, 3, 0.9 } } do
 			local b = Instance.new("Beam")
 			b.Attachment0, b.Attachment1 = a0, a1
@@ -395,7 +408,7 @@ local function rysuj(t)
 			local u = ((t * 1.6) + i / 7) % 1
 			kula(bezier(kp, c0, c1, cel, u), 0.26 + 0.08 * math.sin(i + t * 9), if i % 2 == 0 then BIEL else FIOLET_J)
 		end
-		kula(cel, 1.0 + 0.25 * math.sin(t * 20), MAGENTA, 0.55, poswiaty)
+		kula(cel, 1.0 + 0.12 * math.sin(t * 6), MAGENTA, 0.6, poswiaty)
 		for i = 0, 7 do -- runy wznoszące się wokół miecza
 			local u = ((t - T1) * 0.55 + hasz(i)) % 1
 			local a = i * 0.785 + t * 0.4
@@ -416,12 +429,12 @@ local function rysuj(t)
 				end
 			end
 		end
-		pl.Brightness = math.max(pl.Brightness, 2.2 * kan)
+		pl.Brightness = math.max(pl.Brightness, 0.7 * kan)
 	end
 	do
 		if t > T1 and t < T3 then
 			hlMiecz.FillColor = MAGENTA
-			hlMiecz.FillTransparency = 0.72 + 0.18 * math.sin(t * (10 + 16 * odc(t, T1, T3)))
+			hlMiecz.FillTransparency = 0.78 + 0.08 * math.sin(t * (4 + 5 * odc(t, T1, T3)))
 		elseif t >= T3 then
 			hlMiecz.FillColor = ZLOTO
 			hlMiecz.FillTransparency = (if akc then 0.78 else 0.6) + 0.1 * math.sin(t * 4) -- prawdziwa broń: kolory modelu mają być widać
@@ -462,7 +475,7 @@ local function rysuj(t)
 				end
 			end
 		end
-		pl.Brightness, pl.Color = 2.5, FIOLET
+		pl.Brightness, pl.Color = 0.8, FIOLET
 	end
 
 	-- wynik: błysk, złoty rozbłysk, gwiazdki
@@ -506,7 +519,7 @@ local function rysuj(t)
 				gwiazdka(p, (0.45 + hasz(i + 60) * 0.5) * mig * math.min(1, u * 5), if i % 3 == 0 then BIEL else ZLOTO, math.rad(hasz(i + 80) * 40))
 			end
 		end
-		pl.Brightness, pl.Color = 3 * (1 - 0.4 * odc(tw, 0.3, 1.5)), ZLOTO
+		pl.Brightness, pl.Color = 1.4 * (1 - 0.5 * odc(tw, 0.3, 1.5)), ZLOTO
 	end
 end
 

@@ -7,7 +7,13 @@ wypełnia src/client/ClassSelectClient.client.luau. Grafiki: assets/processed/Cl
 ID z assets/manifest.json. Projekt: B&C/UI/Selektor bohatera.md.
 
 Użycie: python tools/classselect_build_gui.py
+
+ZASTĄPIONE 10.12.2026 (D-266): ekran wyboru w stylu Candy Sky buduje tools/wybor_candy_gui.py. Ten skrypt nadpisałby
+nowe okno starym, więc bez flagi --stare nic nie robi.
 """
+import sys as _sys
+if __name__ == "__main__" and "--stare" not in _sys.argv:
+    _sys.exit("Zastąpione przez tools/wybor_candy_gui.py (D-266, 10.12.2026). Stary wygląd tylko z flagą --stare.")
 import json
 from pathlib import Path
 from PIL import Image

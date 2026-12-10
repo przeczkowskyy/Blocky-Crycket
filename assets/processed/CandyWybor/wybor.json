@@ -1,0 +1,102 @@
+{
+ "WybPanel": {
+  "w": 718,
+  "h": 1024
+ },
+ "WybTytul": {
+  "w": 1024,
+  "h": 160
+ },
+ "WybPlay": {
+  "w": 1024,
+  "h": 290
+ },
+ "WybNaglowekNiebieski": {
+  "w": 769,
+  "h": 392
+ },
+ "WybNaglowekZielony": {
+  "w": 769,
+  "h": 392
+ },
+ "WybNaglowekFioletowy": {
+  "w": 769,
+  "h": 392
+ },
+ "WybNaglowekCzerwony": {
+  "w": 769,
+  "h": 392
+ },
+ "WybNaglowekSzary": {
+  "w": 769,
+  "h": 392
+ },
+ "WybKafel": {
+  "w": 1024,
+  "h": 336
+ },
+ "WybPasekTor": {
+  "w": 1024,
+  "h": 109
+ },
+ "WybStrzalkaL": {
+  "w": 454,
+  "h": 457
+ },
+ "WybStrzalkaP": {
+  "w": 454,
+  "h": 457
+ },
+ "WybPasekFill": {
+  "w": 1024,
+  "h": 107
+ },
+ "WybPierscien": {
+  "w": 708,
+  "h": 709
+ },
+ "WybPierscienWybrany": {
+  "w": 709,
+  "h": 709
+ },
+ "WybKlodka": {
+  "w": 409,
+  "h": 528
+ },
+ "WybPremium": {
+  "w": 762,
+  "h": 270
+ },
+ "WybKropka": {
+  "w": 209,
+  "h": 210
+ },
+ "WybKropkaPusta": {
+  "w": 204,
+  "h": 209
+ },
+ "LadTor": {
+  "w": 1024,
+  "h": 197
+ },
+ "LadLapka": {
+  "w": 391,
+  "h": 391
+ },
+ "LadFill": {
+  "w": 1024,
+  "h": 204
+ },
+ "LadWskazowka": {
+  "w": 1024,
+  "h": 199
+ },
+ "WybNaglowekBialy": {
+  "w": 769,
+  "h": 392
+ },
+ "WybPasekFillBialy": {
+  "w": 1024,
+  "h": 107
+ }
+}

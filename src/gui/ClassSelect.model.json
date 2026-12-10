@@ -12,15 +12,14 @@
    "Name": "Vignette",
    "ClassName": "Frame",
    "Properties": {
-    "BorderSizePixel": 0,
     "Position": {
      "UDim2": [
       [
-       0,
+       0.0,
        0
       ],
       [
-       0,
+       0.0,
        0
       ]
      ]
@@ -28,19 +27,20 @@
     "Size": {
      "UDim2": [
       [
-       1,
+       1.0,
        0
       ],
       [
-       1,
+       1.0,
        0
       ]
      ]
     },
+    "BorderSizePixel": 0,
     "BackgroundColor3": [
-     0,
-     0,
-     0
+     0.0,
+     0.0,
+     0.0
     ],
     "BackgroundTransparency": 1,
     "ZIndex": 1
@@ -50,11 +50,6 @@
    "Name": "TitlePlank",
    "ClassName": "ImageLabel",
    "Properties": {
-    "BorderSizePixel": 0,
-    "AnchorPoint": [
-     0.5,
-     0
-    ],
     "Position": {
      "UDim2": [
       [
@@ -62,7 +57,7 @@
        0
       ],
       [
-       0.012,
+       0.027777777777777776,
        0
       ]
      ]
@@ -70,43 +65,51 @@
     "Size": {
      "UDim2": [
       [
-       0.36,
+       0.3958333333333333,
        0
       ],
       [
-       0,
+       0.1099537037037037,
        0
       ]
      ]
     },
+    "BorderSizePixel": 0,
+    "AnchorPoint": [
+     0.5,
+     0
+    ],
+    "BackgroundColor3": [
+     1.0,
+     1.0,
+     1.0
+    ],
     "BackgroundTransparency": 1,
-    "Image": "rbxassetid://132054800753254",
-    "ScaleType": "Fit",
-    "ZIndex": 2
+    "ZIndex": 2,
+    "Image": "rbxassetid://110433741590034",
+    "ScaleType": "Stretch"
    },
    "Children": [
     {
      "Name": "UIAspectRatioConstraint",
      "ClassName": "UIAspectRatioConstraint",
      "Properties": {
-      "AspectRatio": 2.8132,
-      "AspectType": "ScaleWithParentSize",
-      "DominantAxis": "Width"
+      "AspectRatio": 6.4,
+      "AspectType": "FitWithinMaxSize"
      }
     },
     {
      "Name": "Title",
      "ClassName": "TextLabel",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.14,
+         0.07999999999999995,
          0
         ],
         [
-         0.3,
+         0.17,
          0
         ]
        ]
@@ -114,55 +117,53 @@
       "Size": {
        "UDim2": [
         [
-         0.72,
+         0.84,
          0
         ],
         [
-         0.4,
+         0.6,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
       "BackgroundTransparency": 1,
       "Text": "CHOOSE YOUR CLASS",
+      "TextScaled": true,
       "TextColor3": [
-       0.9882,
-       0.8902,
-       0.6902
+       1.0,
+       1.0,
+       1.0
       ],
+      "TextXAlignment": "Center",
       "FontFace": {
        "Font": {
         "family": "rbxasset://fonts/families/LuckiestGuy.json",
         "weight": "Regular",
         "style": "Normal"
        }
-      },
-      "TextScaled": true,
-      "TextXAlignment": "Center",
-      "TextYAlignment": "Center",
-      "ZIndex": 3
+      }
      },
      "Children": [
-      {
-       "Name": "UITextSizeConstraint",
-       "ClassName": "UITextSizeConstraint",
-       "Properties": {
-        "MaxTextSize": 46,
-        "MinTextSize": 6
-       }
-      },
       {
        "Name": "UIStroke",
        "ClassName": "UIStroke",
        "Properties": {
         "Color": [
          0.102,
-         0.0784,
-         0.0627
+         0.1059,
+         0.2275
         ],
-        "Thickness": 3,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Contextual"
+        "Thickness": 3.5,
+        "LineJoinMode": "Round"
+       },
+       "Attributes": {
+        "BaseThickness": 3.5
        }
       }
      ]
@@ -171,21 +172,16 @@
   },
   {
    "Name": "StatsCard",
-   "ClassName": "Frame",
+   "ClassName": "ImageLabel",
    "Properties": {
-    "BorderSizePixel": 0,
-    "AnchorPoint": [
-     0,
-     0.5
-    ],
     "Position": {
      "UDim2": [
       [
-       0.025,
+       0.024479166666666666,
        0
       ],
       [
-       0.53,
+       0.19166666666666668,
        0
       ]
      ]
@@ -193,26 +189,33 @@
     "Size": {
      "UDim2": [
       [
-       0.23,
+       0.23229166666666667,
        0
       ],
       [
-       0,
+       0.6138888888888889,
        0
       ]
      ]
     },
+    "BorderSizePixel": 0,
+    "BackgroundColor3": [
+     1.0,
+     1.0,
+     1.0
+    ],
     "BackgroundTransparency": 1,
-    "ZIndex": 2
+    "ZIndex": 2,
+    "Image": "rbxassetid://118628969821589",
+    "ScaleType": "Stretch"
    },
    "Children": [
     {
      "Name": "UIAspectRatioConstraint",
      "ClassName": "UIAspectRatioConstraint",
      "Properties": {
-      "AspectRatio": 0.7016,
-      "AspectType": "ScaleWithParentSize",
-      "DominantAxis": "Width"
+      "AspectRatio": 0.6727,
+      "AspectType": "FitWithinMaxSize"
      }
     },
     {
@@ -223,18 +226,17 @@
      }
     },
     {
-     "Name": "Back",
+     "Name": "Header",
      "ClassName": "Frame",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.05,
+         0.0515695067264574,
          0
         ],
         [
-         0.033,
+         0.049773755656108594,
          0
         ]
        ]
@@ -242,51 +244,183 @@
       "Size": {
        "UDim2": [
         [
-         0.9,
+         0.8968609865470852,
          0
         ],
         [
-         0.934,
+         0.16591251885369532,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
       "BackgroundColor3": [
-       0.0784,
-       0.102,
-       0.1804
+       1.0,
+       1.0,
+       1.0
       ],
-      "BackgroundTransparency": 0.4,
-      "ZIndex": 2
+      "BackgroundTransparency": 1
+     },
+     "Attributes": {
+      "KapL": 0.07717,
+      "KapP": 0.07717
      },
      "Children": [
       {
-       "Name": "UICorner",
-       "ClassName": "UICorner",
+       "Name": "L",
+       "ClassName": "ImageLabel",
        "Properties": {
-        "CornerRadius": {
-         "UDim": [
-          0.06,
-          0
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
          ]
-        }
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.07716836734693877,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://122735697592734",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         0,
+         0
+        ],
+        "ImageRectSize": [
+         110,
+         392
+        ]
+       }
+      },
+      {
+       "Name": "M",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.07716836734693878,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.8456632653061226,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://122735697592734",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         110,
+         0
+        ],
+        "ImageRectSize": [
+         549,
+         392
+        ]
+       }
+      },
+      {
+       "Name": "R",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.9228316326530613,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.07716836734693877,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://122735697592734",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         659,
+         0
+        ],
+        "ImageRectSize": [
+         110,
+         392
+        ]
        }
       }
      ]
     },
     {
-     "Name": "FrameArt",
-     "ClassName": "ImageLabel",
+     "Name": "EmblemClip",
+     "ClassName": "Frame",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0,
+         0.18161434977578475,
          0
         ],
         [
-         0,
+         0.13273001508295626,
          0
         ]
        ]
@@ -294,64 +428,141 @@
       "Size": {
        "UDim2": [
         [
-         1,
+         0.18834080717488788,
          0
         ],
         [
-         1,
+         0.12669683257918551,
          0
         ]
        ]
       },
-      "BackgroundTransparency": 1,
-      "Image": "rbxassetid://127667929543221",
-      "ScaleType": "Fit",
-      "ZIndex": 2
-     }
-    },
-    {
-     "Name": "Emblem",
-     "ClassName": "ImageLabel",
-     "Properties": {
       "BorderSizePixel": 0,
-      "Position": {
-       "UDim2": [
-        [
-         0.07,
-         0
-        ],
-        [
-         0.045,
-         0
-        ]
-       ]
-      },
-      "Size": {
-       "UDim2": [
-        [
-         0.25,
-         0
-        ],
-        [
-         0,
-         0
-        ]
-       ]
-      },
-      "BackgroundTransparency": 1,
-      "Image": "rbxassetid://139564319618339",
-      "ScaleType": "Fit",
-      "ZIndex": 3
+      "AnchorPoint": [
+       0.5,
+       0.5
+      ],
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "BackgroundTransparency": 1
      },
      "Children": [
       {
        "Name": "UIAspectRatioConstraint",
        "ClassName": "UIAspectRatioConstraint",
        "Properties": {
-        "AspectRatio": 1,
-        "AspectType": "ScaleWithParentSize",
-        "DominantAxis": "Width"
+        "AspectRatio": 1.0,
+        "AspectType": "FitWithinMaxSize"
        }
+      },
+      {
+       "Name": "EmblemClipInner",
+       "ClassName": "CanvasGroup",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1.0,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1
+       },
+       "Children": [
+        {
+         "Name": "UICorner",
+         "ClassName": "UICorner",
+         "Properties": {
+          "CornerRadius": {
+           "UDim": [
+            0.5,
+            0
+           ]
+          }
+         }
+        },
+        {
+         "Name": "UIStroke",
+         "ClassName": "UIStroke",
+         "Properties": {
+          "Color": [
+           0.102,
+           0.1059,
+           0.2275
+          ],
+          "Thickness": 3,
+          "ApplyStrokeMode": "Border"
+         },
+         "Attributes": {
+          "BaseThickness": 3
+         }
+        },
+        {
+         "Name": "Portrait",
+         "ClassName": "ImageLabel",
+         "Properties": {
+          "Position": {
+           "UDim2": [
+            [
+             -0.11000000000000011,
+             0
+            ],
+            [
+             -0.11000000000000011,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             1.22,
+             0
+            ],
+            [
+             1.22,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://139564319618339",
+          "ScaleType": "Stretch"
+         }
+        }
+       ]
       }
      ]
     },
@@ -359,15 +570,14 @@
      "Name": "ClassTitle",
      "ClassName": "TextLabel",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.36,
+         0.29596412556053814,
          0
         ],
         [
-         0.055,
+         0.07541478129713423,
          0
         ]
        ]
@@ -375,55 +585,53 @@
       "Size": {
        "UDim2": [
         [
-         0.6,
+         0.6098654708520179,
          0
         ],
         [
-         0.085,
+         0.07541478129713423,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
       "BackgroundTransparency": 1,
       "Text": "WARRIOR",
+      "TextScaled": true,
       "TextColor3": [
        1.0,
-       0.8235,
-       0.2471
+       1.0,
+       1.0
       ],
+      "TextXAlignment": "Center",
       "FontFace": {
        "Font": {
         "family": "rbxasset://fonts/families/LuckiestGuy.json",
         "weight": "Regular",
         "style": "Normal"
        }
-      },
-      "TextScaled": true,
-      "TextXAlignment": "Left",
-      "TextYAlignment": "Center",
-      "ZIndex": 3
+      }
      },
      "Children": [
-      {
-       "Name": "UITextSizeConstraint",
-       "ClassName": "UITextSizeConstraint",
-       "Properties": {
-        "MaxTextSize": 40,
-        "MinTextSize": 6
-       }
-      },
       {
        "Name": "UIStroke",
        "ClassName": "UIStroke",
        "Properties": {
         "Color": [
          0.102,
-         0.0784,
-         0.0627
+         0.1059,
+         0.2275
         ],
-        "Thickness": 3,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Contextual"
+        "Thickness": 3.5,
+        "LineJoinMode": "Round"
+       },
+       "Attributes": {
+        "BaseThickness": 3.5
        }
       }
      ]
@@ -432,15 +640,14 @@
      "Name": "Subtitle",
      "ClassName": "TextLabel",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.36,
+         0.29596412556053814,
          0
         ],
         [
-         0.14,
+         0.1568627450980392,
          0
         ]
        ]
@@ -448,55 +655,237 @@
       "Size": {
        "UDim2": [
         [
-         0.6,
+         0.6098654708520179,
          0
         ],
         [
-         0.045,
+         0.0392156862745098,
          0
         ]
        ]
       },
-      "BackgroundTransparency": 1,
-      "Text": "SHIELD & SWORD",
-      "TextColor3": [
-       0.5412,
-       0.9412,
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
        1.0
       ],
+      "BackgroundTransparency": 1,
+      "Text": "SHIELD & SWORD",
+      "TextScaled": true,
+      "TextColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "TextXAlignment": "Center",
       "FontFace": {
        "Font": {
-        "family": "rbxasset://fonts/families/LuckiestGuy.json",
+        "family": "rbxasset://fonts/families/FredokaOne.json",
         "weight": "Regular",
         "style": "Normal"
        }
-      },
-      "TextScaled": true,
-      "TextXAlignment": "Left",
-      "TextYAlignment": "Center",
-      "ZIndex": 3
+      }
      },
      "Children": [
-      {
-       "Name": "UITextSizeConstraint",
-       "ClassName": "UITextSizeConstraint",
-       "Properties": {
-        "MaxTextSize": 18,
-        "MinTextSize": 6
-       }
-      },
       {
        "Name": "UIStroke",
        "ClassName": "UIStroke",
        "Properties": {
         "Color": [
          0.102,
-         0.0784,
-         0.0627
+         0.1059,
+         0.2275
         ],
-        "Thickness": 2,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Contextual"
+        "Thickness": 2.5,
+        "LineJoinMode": "Round"
+       },
+       "Attributes": {
+        "BaseThickness": 2.5
+       }
+      }
+     ]
+    },
+    {
+     "Name": "Tile1",
+     "ClassName": "Frame",
+     "Properties": {
+      "Position": {
+       "UDim2": [
+        [
+         0.0515695067264574,
+         0
+        ],
+        [
+         0.2458521870286576,
+         0
+        ]
+       ]
+      },
+      "Size": {
+       "UDim2": [
+        [
+         0.8968609865470852,
+         0
+        ],
+        [
+         0.10407239819004525,
+         0
+        ]
+       ]
+      },
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "BackgroundTransparency": 1
+     },
+     "Attributes": {
+      "KapL": 0.04621,
+      "KapP": 0.04621
+     },
+     "Children": [
+      {
+       "Name": "L",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.046205357142857145,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         0,
+         0
+        ],
+        "ImageRectSize": [
+         90,
+         336
+        ]
+       }
+      },
+      {
+       "Name": "M",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.04620535714285715,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.9075892857142859,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         90,
+         0
+        ],
+        "ImageRectSize": [
+         844,
+         336
+        ]
+       }
+      },
+      {
+       "Name": "R",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.9537946428571429,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.046205357142857145,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         934,
+         0
+        ],
+        "ImageRectSize": [
+         90,
+         336
+        ]
        }
       }
      ]
@@ -505,15 +894,14 @@
      "Name": "Label1",
      "ClassName": "TextLabel",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.09,
+         0.09417040358744394,
          0
         ],
         [
-         0.25,
+         0.2594268476621418,
          0
         ]
        ]
@@ -521,72 +909,51 @@
       "Size": {
        "UDim2": [
         [
-         0.82,
+         0.7623318385650224,
          0
         ],
         [
-         0.048,
+         0.033182503770739065,
          0
         ]
        ]
       },
-      "BackgroundTransparency": 1,
-      "Text": "STRENGTH",
-      "TextColor3": [
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
        1.0,
        1.0,
        1.0
       ],
+      "BackgroundTransparency": 1,
+      "Text": "STRENGTH",
+      "TextScaled": true,
+      "TextColor3": [
+       0.1765,
+       0.298,
+       0.549
+      ],
+      "TextXAlignment": "Left",
       "FontFace": {
        "Font": {
-        "family": "rbxasset://fonts/families/LuckiestGuy.json",
+        "family": "rbxasset://fonts/families/FredokaOne.json",
         "weight": "Regular",
         "style": "Normal"
        }
-      },
-      "TextScaled": true,
-      "TextXAlignment": "Left",
-      "TextYAlignment": "Center",
-      "ZIndex": 3
-     },
-     "Children": [
-      {
-       "Name": "UITextSizeConstraint",
-       "ClassName": "UITextSizeConstraint",
-       "Properties": {
-        "MaxTextSize": 18,
-        "MinTextSize": 6
-       }
-      },
-      {
-       "Name": "UIStroke",
-       "ClassName": "UIStroke",
-       "Properties": {
-        "Color": [
-         0.102,
-         0.0784,
-         0.0627
-        ],
-        "Thickness": 2,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Contextual"
-       }
       }
-     ]
+     }
     },
     {
      "Name": "Bar1",
      "ClassName": "Frame",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.09,
+         0.08968609865470852,
          0
         ],
         [
-         0.302,
+         0.30165912518853694,
          0
         ]
        ]
@@ -594,62 +961,40 @@
       "Size": {
        "UDim2": [
         [
-         0.82,
+         0.820627802690583,
          0
         ],
         [
-         0.03,
+         0.03469079939668175,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
       "BackgroundColor3": [
-       0.0549,
-       0.0706,
-       0.1255
+       1.0,
+       1.0,
+       1.0
       ],
-      "ZIndex": 3
+      "BackgroundTransparency": 1
+     },
+     "Attributes": {
+      "KapL": 0.03056,
+      "KapP": 0.03056
      },
      "Children": [
       {
-       "Name": "UICorner",
-       "ClassName": "UICorner",
+       "Name": "L",
+       "ClassName": "ImageLabel",
        "Properties": {
-        "CornerRadius": {
-         "UDim": [
-          0.5,
-          0
-         ]
-        }
-       }
-      },
-      {
-       "Name": "UIStroke",
-       "ClassName": "UIStroke",
-       "Properties": {
-        "Color": [
-         0.102,
-         0.0784,
-         0.0627
-        ],
-        "Thickness": 2,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Border"
-       }
-      },
-      {
-       "Name": "Fill",
-       "ClassName": "Frame",
-       "Properties": {
-        "BorderSizePixel": 0,
         "Position": {
          "UDim2": [
           [
-           0,
+           0.0,
            0
           ],
           [
-           0,
+           0.0,
            0
           ]
          ]
@@ -657,65 +1002,496 @@
         "Size": {
          "UDim2": [
           [
-           0.5,
-           0
+           0.030555973329322705,
+           1
           ],
           [
-           1,
+           1.0,
            0
           ]
          ]
         },
+        "BorderSizePixel": 0,
         "BackgroundColor3": [
-         1,
-         1,
-         1
+         1.0,
+         1.0,
+         1.0
         ],
-        "ZIndex": 4
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         0,
+         0
+        ],
+        "ImageRectSize": [
+         53,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "M",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.030555973329322708,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.9388880533413546,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         53,
+         0
+        ],
+        "ImageRectSize": [
+         918,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "R",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.9694440266706773,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.030555973329322705,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         971,
+         0
+        ],
+        "ImageRectSize": [
+         53,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "Fill",
+       "ClassName": "Frame",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.00273224043715847,
+           0
+          ],
+          [
+           0.06521739130434782,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.6,
+           0
+          ],
+          [
+           0.8695652173913043,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1
+       },
+       "Attributes": {
+        "KapL": 0.0267,
+        "KapP": 0.0267,
+        "Pelna": 0.99454
        },
        "Children": [
         {
-         "Name": "UICorner",
-         "ClassName": "UICorner",
+         "Name": "L",
+         "ClassName": "ImageLabel",
          "Properties": {
-          "CornerRadius": {
-           "UDim": [
-            0.5,
-            0
+          "Position": {
+           "UDim2": [
+            [
+             0.0,
+             0
+            ],
+            [
+             0.0,
+             0
+            ]
            ]
-          }
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.04426059275147677,
+             1
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           0,
+           0
+          ],
+          "ImageRectSize": [
+           52,
+           107
+          ]
          }
         },
         {
-         "Name": "UIGradient",
-         "ClassName": "UIGradient",
+         "Name": "M",
+         "ClassName": "ImageLabel",
          "Properties": {
-          "Rotation": 90,
-          "Color": {
-           "ColorSequence": {
-            "keypoints": [
-             {
-              "time": 0,
-              "color": [
-               1,
-               0.94,
-               0.48
-              ]
-             },
-             {
-              "time": 1,
-              "color": [
-               0.95,
-               0.66,
-               0.12
-              ]
-             }
+          "Position": {
+           "UDim2": [
+            [
+             0.04426059275147675,
+             0
+            ],
+            [
+             0.0,
+             0
             ]
-           }
-          }
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.9114788144970465,
+             1
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           52,
+           0
+          ],
+          "ImageRectSize": [
+           920,
+           107
+          ]
+         }
+        },
+        {
+         "Name": "R",
+         "ClassName": "ImageLabel",
+         "Properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.9557394072485234,
+             0
+            ],
+            [
+             0.0,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.04426059275147677,
+             0
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           972,
+           0
+          ],
+          "ImageRectSize": [
+           52,
+           107
+          ]
          }
         }
        ]
+      }
+     ]
+    },
+    {
+     "Name": "Tile2",
+     "ClassName": "Frame",
+     "Properties": {
+      "Position": {
+       "UDim2": [
+        [
+         0.0515695067264574,
+         0
+        ],
+        [
+         0.36576168929110103,
+         0
+        ]
+       ]
+      },
+      "Size": {
+       "UDim2": [
+        [
+         0.8968609865470852,
+         0
+        ],
+        [
+         0.10407239819004525,
+         0
+        ]
+       ]
+      },
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "BackgroundTransparency": 1
+     },
+     "Attributes": {
+      "KapL": 0.04621,
+      "KapP": 0.04621
+     },
+     "Children": [
+      {
+       "Name": "L",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.046205357142857145,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         0,
+         0
+        ],
+        "ImageRectSize": [
+         90,
+         336
+        ]
+       }
+      },
+      {
+       "Name": "M",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.04620535714285715,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.9075892857142859,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         90,
+         0
+        ],
+        "ImageRectSize": [
+         844,
+         336
+        ]
+       }
+      },
+      {
+       "Name": "R",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.9537946428571429,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.046205357142857145,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         934,
+         0
+        ],
+        "ImageRectSize": [
+         90,
+         336
+        ]
+       }
       }
      ]
     },
@@ -723,15 +1499,14 @@
      "Name": "Label2",
      "ClassName": "TextLabel",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.09,
+         0.09417040358744394,
          0
         ],
         [
-         0.362,
+         0.3793363499245852,
          0
         ]
        ]
@@ -739,72 +1514,51 @@
       "Size": {
        "UDim2": [
         [
-         0.82,
+         0.7623318385650224,
          0
         ],
         [
-         0.048,
+         0.033182503770739065,
          0
         ]
        ]
       },
-      "BackgroundTransparency": 1,
-      "Text": "CONSTITUTION",
-      "TextColor3": [
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
        1.0,
        1.0,
        1.0
       ],
+      "BackgroundTransparency": 1,
+      "Text": "CONSTITUTION",
+      "TextScaled": true,
+      "TextColor3": [
+       0.1765,
+       0.298,
+       0.549
+      ],
+      "TextXAlignment": "Left",
       "FontFace": {
        "Font": {
-        "family": "rbxasset://fonts/families/LuckiestGuy.json",
+        "family": "rbxasset://fonts/families/FredokaOne.json",
         "weight": "Regular",
         "style": "Normal"
        }
-      },
-      "TextScaled": true,
-      "TextXAlignment": "Left",
-      "TextYAlignment": "Center",
-      "ZIndex": 3
-     },
-     "Children": [
-      {
-       "Name": "UITextSizeConstraint",
-       "ClassName": "UITextSizeConstraint",
-       "Properties": {
-        "MaxTextSize": 18,
-        "MinTextSize": 6
-       }
-      },
-      {
-       "Name": "UIStroke",
-       "ClassName": "UIStroke",
-       "Properties": {
-        "Color": [
-         0.102,
-         0.0784,
-         0.0627
-        ],
-        "Thickness": 2,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Contextual"
-       }
       }
-     ]
+     }
     },
     {
      "Name": "Bar2",
      "ClassName": "Frame",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.09,
+         0.08968609865470852,
          0
         ],
         [
-         0.414,
+         0.4215686274509804,
          0
         ]
        ]
@@ -812,62 +1566,40 @@
       "Size": {
        "UDim2": [
         [
-         0.82,
+         0.820627802690583,
          0
         ],
         [
-         0.03,
+         0.03469079939668175,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
       "BackgroundColor3": [
-       0.0549,
-       0.0706,
-       0.1255
+       1.0,
+       1.0,
+       1.0
       ],
-      "ZIndex": 3
+      "BackgroundTransparency": 1
+     },
+     "Attributes": {
+      "KapL": 0.03056,
+      "KapP": 0.03056
      },
      "Children": [
       {
-       "Name": "UICorner",
-       "ClassName": "UICorner",
+       "Name": "L",
+       "ClassName": "ImageLabel",
        "Properties": {
-        "CornerRadius": {
-         "UDim": [
-          0.5,
-          0
-         ]
-        }
-       }
-      },
-      {
-       "Name": "UIStroke",
-       "ClassName": "UIStroke",
-       "Properties": {
-        "Color": [
-         0.102,
-         0.0784,
-         0.0627
-        ],
-        "Thickness": 2,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Border"
-       }
-      },
-      {
-       "Name": "Fill",
-       "ClassName": "Frame",
-       "Properties": {
-        "BorderSizePixel": 0,
         "Position": {
          "UDim2": [
           [
-           0,
+           0.0,
            0
           ],
           [
-           0,
+           0.0,
            0
           ]
          ]
@@ -875,65 +1607,496 @@
         "Size": {
          "UDim2": [
           [
-           0.5,
-           0
+           0.030555973329322705,
+           1
           ],
           [
-           1,
+           1.0,
            0
           ]
          ]
         },
+        "BorderSizePixel": 0,
         "BackgroundColor3": [
-         1,
-         1,
-         1
+         1.0,
+         1.0,
+         1.0
         ],
-        "ZIndex": 4
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         0,
+         0
+        ],
+        "ImageRectSize": [
+         53,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "M",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.030555973329322708,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.9388880533413546,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         53,
+         0
+        ],
+        "ImageRectSize": [
+         918,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "R",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.9694440266706773,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.030555973329322705,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         971,
+         0
+        ],
+        "ImageRectSize": [
+         53,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "Fill",
+       "ClassName": "Frame",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.00273224043715847,
+           0
+          ],
+          [
+           0.06521739130434782,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.6,
+           0
+          ],
+          [
+           0.8695652173913043,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1
+       },
+       "Attributes": {
+        "KapL": 0.0267,
+        "KapP": 0.0267,
+        "Pelna": 0.99454
        },
        "Children": [
         {
-         "Name": "UICorner",
-         "ClassName": "UICorner",
+         "Name": "L",
+         "ClassName": "ImageLabel",
          "Properties": {
-          "CornerRadius": {
-           "UDim": [
-            0.5,
-            0
+          "Position": {
+           "UDim2": [
+            [
+             0.0,
+             0
+            ],
+            [
+             0.0,
+             0
+            ]
            ]
-          }
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.04426059275147677,
+             1
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           0,
+           0
+          ],
+          "ImageRectSize": [
+           52,
+           107
+          ]
          }
         },
         {
-         "Name": "UIGradient",
-         "ClassName": "UIGradient",
+         "Name": "M",
+         "ClassName": "ImageLabel",
          "Properties": {
-          "Rotation": 90,
-          "Color": {
-           "ColorSequence": {
-            "keypoints": [
-             {
-              "time": 0,
-              "color": [
-               1,
-               0.94,
-               0.48
-              ]
-             },
-             {
-              "time": 1,
-              "color": [
-               0.95,
-               0.66,
-               0.12
-              ]
-             }
+          "Position": {
+           "UDim2": [
+            [
+             0.04426059275147675,
+             0
+            ],
+            [
+             0.0,
+             0
             ]
-           }
-          }
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.9114788144970465,
+             1
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           52,
+           0
+          ],
+          "ImageRectSize": [
+           920,
+           107
+          ]
+         }
+        },
+        {
+         "Name": "R",
+         "ClassName": "ImageLabel",
+         "Properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.9557394072485234,
+             0
+            ],
+            [
+             0.0,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.04426059275147677,
+             0
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           972,
+           0
+          ],
+          "ImageRectSize": [
+           52,
+           107
+          ]
          }
         }
        ]
+      }
+     ]
+    },
+    {
+     "Name": "Tile3",
+     "ClassName": "Frame",
+     "Properties": {
+      "Position": {
+       "UDim2": [
+        [
+         0.0515695067264574,
+         0
+        ],
+        [
+         0.4856711915535445,
+         0
+        ]
+       ]
+      },
+      "Size": {
+       "UDim2": [
+        [
+         0.8968609865470852,
+         0
+        ],
+        [
+         0.10407239819004525,
+         0
+        ]
+       ]
+      },
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "BackgroundTransparency": 1
+     },
+     "Attributes": {
+      "KapL": 0.04621,
+      "KapP": 0.04621
+     },
+     "Children": [
+      {
+       "Name": "L",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.046205357142857145,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         0,
+         0
+        ],
+        "ImageRectSize": [
+         90,
+         336
+        ]
+       }
+      },
+      {
+       "Name": "M",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.04620535714285715,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.9075892857142859,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         90,
+         0
+        ],
+        "ImageRectSize": [
+         844,
+         336
+        ]
+       }
+      },
+      {
+       "Name": "R",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.9537946428571429,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.046205357142857145,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         934,
+         0
+        ],
+        "ImageRectSize": [
+         90,
+         336
+        ]
+       }
       }
      ]
     },
@@ -941,15 +2104,14 @@
      "Name": "Label3",
      "ClassName": "TextLabel",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.09,
+         0.09417040358744394,
          0
         ],
         [
-         0.474,
+         0.49924585218702866,
          0
         ]
        ]
@@ -957,72 +2119,51 @@
       "Size": {
        "UDim2": [
         [
-         0.82,
+         0.7623318385650224,
          0
         ],
         [
-         0.048,
+         0.033182503770739065,
          0
         ]
        ]
       },
-      "BackgroundTransparency": 1,
-      "Text": "INTELLIGENCE",
-      "TextColor3": [
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
        1.0,
        1.0,
        1.0
       ],
+      "BackgroundTransparency": 1,
+      "Text": "INTELLIGENCE",
+      "TextScaled": true,
+      "TextColor3": [
+       0.1765,
+       0.298,
+       0.549
+      ],
+      "TextXAlignment": "Left",
       "FontFace": {
        "Font": {
-        "family": "rbxasset://fonts/families/LuckiestGuy.json",
+        "family": "rbxasset://fonts/families/FredokaOne.json",
         "weight": "Regular",
         "style": "Normal"
        }
-      },
-      "TextScaled": true,
-      "TextXAlignment": "Left",
-      "TextYAlignment": "Center",
-      "ZIndex": 3
-     },
-     "Children": [
-      {
-       "Name": "UITextSizeConstraint",
-       "ClassName": "UITextSizeConstraint",
-       "Properties": {
-        "MaxTextSize": 18,
-        "MinTextSize": 6
-       }
-      },
-      {
-       "Name": "UIStroke",
-       "ClassName": "UIStroke",
-       "Properties": {
-        "Color": [
-         0.102,
-         0.0784,
-         0.0627
-        ],
-        "Thickness": 2,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Contextual"
-       }
       }
-     ]
+     }
     },
     {
      "Name": "Bar3",
      "ClassName": "Frame",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.09,
+         0.08968609865470852,
          0
         ],
         [
-         0.526,
+         0.5414781297134238,
          0
         ]
        ]
@@ -1030,62 +2171,40 @@
       "Size": {
        "UDim2": [
         [
-         0.82,
+         0.820627802690583,
          0
         ],
         [
-         0.03,
+         0.03469079939668175,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
       "BackgroundColor3": [
-       0.0549,
-       0.0706,
-       0.1255
+       1.0,
+       1.0,
+       1.0
       ],
-      "ZIndex": 3
+      "BackgroundTransparency": 1
+     },
+     "Attributes": {
+      "KapL": 0.03056,
+      "KapP": 0.03056
      },
      "Children": [
       {
-       "Name": "UICorner",
-       "ClassName": "UICorner",
+       "Name": "L",
+       "ClassName": "ImageLabel",
        "Properties": {
-        "CornerRadius": {
-         "UDim": [
-          0.5,
-          0
-         ]
-        }
-       }
-      },
-      {
-       "Name": "UIStroke",
-       "ClassName": "UIStroke",
-       "Properties": {
-        "Color": [
-         0.102,
-         0.0784,
-         0.0627
-        ],
-        "Thickness": 2,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Border"
-       }
-      },
-      {
-       "Name": "Fill",
-       "ClassName": "Frame",
-       "Properties": {
-        "BorderSizePixel": 0,
         "Position": {
          "UDim2": [
           [
-           0,
+           0.0,
            0
           ],
           [
-           0,
+           0.0,
            0
           ]
          ]
@@ -1093,65 +2212,496 @@
         "Size": {
          "UDim2": [
           [
-           0.5,
-           0
+           0.030555973329322705,
+           1
           ],
           [
-           1,
+           1.0,
            0
           ]
          ]
         },
+        "BorderSizePixel": 0,
         "BackgroundColor3": [
-         1,
-         1,
-         1
+         1.0,
+         1.0,
+         1.0
         ],
-        "ZIndex": 4
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         0,
+         0
+        ],
+        "ImageRectSize": [
+         53,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "M",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.030555973329322708,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.9388880533413546,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         53,
+         0
+        ],
+        "ImageRectSize": [
+         918,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "R",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.9694440266706773,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.030555973329322705,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         971,
+         0
+        ],
+        "ImageRectSize": [
+         53,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "Fill",
+       "ClassName": "Frame",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.00273224043715847,
+           0
+          ],
+          [
+           0.06521739130434782,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.6,
+           0
+          ],
+          [
+           0.8695652173913043,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1
+       },
+       "Attributes": {
+        "KapL": 0.0267,
+        "KapP": 0.0267,
+        "Pelna": 0.99454
        },
        "Children": [
         {
-         "Name": "UICorner",
-         "ClassName": "UICorner",
+         "Name": "L",
+         "ClassName": "ImageLabel",
          "Properties": {
-          "CornerRadius": {
-           "UDim": [
-            0.5,
-            0
+          "Position": {
+           "UDim2": [
+            [
+             0.0,
+             0
+            ],
+            [
+             0.0,
+             0
+            ]
            ]
-          }
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.04426059275147677,
+             1
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           0,
+           0
+          ],
+          "ImageRectSize": [
+           52,
+           107
+          ]
          }
         },
         {
-         "Name": "UIGradient",
-         "ClassName": "UIGradient",
+         "Name": "M",
+         "ClassName": "ImageLabel",
          "Properties": {
-          "Rotation": 90,
-          "Color": {
-           "ColorSequence": {
-            "keypoints": [
-             {
-              "time": 0,
-              "color": [
-               1,
-               0.94,
-               0.48
-              ]
-             },
-             {
-              "time": 1,
-              "color": [
-               0.95,
-               0.66,
-               0.12
-              ]
-             }
+          "Position": {
+           "UDim2": [
+            [
+             0.04426059275147675,
+             0
+            ],
+            [
+             0.0,
+             0
             ]
-           }
-          }
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.9114788144970465,
+             1
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           52,
+           0
+          ],
+          "ImageRectSize": [
+           920,
+           107
+          ]
+         }
+        },
+        {
+         "Name": "R",
+         "ClassName": "ImageLabel",
+         "Properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.9557394072485234,
+             0
+            ],
+            [
+             0.0,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.04426059275147677,
+             0
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           972,
+           0
+          ],
+          "ImageRectSize": [
+           52,
+           107
+          ]
          }
         }
        ]
+      }
+     ]
+    },
+    {
+     "Name": "Tile4",
+     "ClassName": "Frame",
+     "Properties": {
+      "Position": {
+       "UDim2": [
+        [
+         0.0515695067264574,
+         0
+        ],
+        [
+         0.6055806938159879,
+         0
+        ]
+       ]
+      },
+      "Size": {
+       "UDim2": [
+        [
+         0.8968609865470852,
+         0
+        ],
+        [
+         0.10407239819004525,
+         0
+        ]
+       ]
+      },
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "BackgroundTransparency": 1
+     },
+     "Attributes": {
+      "KapL": 0.04621,
+      "KapP": 0.04621
+     },
+     "Children": [
+      {
+       "Name": "L",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.046205357142857145,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         0,
+         0
+        ],
+        "ImageRectSize": [
+         90,
+         336
+        ]
+       }
+      },
+      {
+       "Name": "M",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.04620535714285715,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.9075892857142859,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         90,
+         0
+        ],
+        "ImageRectSize": [
+         844,
+         336
+        ]
+       }
+      },
+      {
+       "Name": "R",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.9537946428571429,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.046205357142857145,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         934,
+         0
+        ],
+        "ImageRectSize": [
+         90,
+         336
+        ]
+       }
       }
      ]
     },
@@ -1159,15 +2709,14 @@
      "Name": "Label4",
      "ClassName": "TextLabel",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.09,
+         0.09417040358744394,
          0
         ],
         [
-         0.5860000000000001,
+         0.6191553544494721,
          0
         ]
        ]
@@ -1175,72 +2724,51 @@
       "Size": {
        "UDim2": [
         [
-         0.82,
+         0.7623318385650224,
          0
         ],
         [
-         0.048,
+         0.033182503770739065,
          0
         ]
        ]
       },
-      "BackgroundTransparency": 1,
-      "Text": "DEXTERITY",
-      "TextColor3": [
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
        1.0,
        1.0,
        1.0
       ],
+      "BackgroundTransparency": 1,
+      "Text": "DEXTERITY",
+      "TextScaled": true,
+      "TextColor3": [
+       0.1765,
+       0.298,
+       0.549
+      ],
+      "TextXAlignment": "Left",
       "FontFace": {
        "Font": {
-        "family": "rbxasset://fonts/families/LuckiestGuy.json",
+        "family": "rbxasset://fonts/families/FredokaOne.json",
         "weight": "Regular",
         "style": "Normal"
        }
-      },
-      "TextScaled": true,
-      "TextXAlignment": "Left",
-      "TextYAlignment": "Center",
-      "ZIndex": 3
-     },
-     "Children": [
-      {
-       "Name": "UITextSizeConstraint",
-       "ClassName": "UITextSizeConstraint",
-       "Properties": {
-        "MaxTextSize": 18,
-        "MinTextSize": 6
-       }
-      },
-      {
-       "Name": "UIStroke",
-       "ClassName": "UIStroke",
-       "Properties": {
-        "Color": [
-         0.102,
-         0.0784,
-         0.0627
-        ],
-        "Thickness": 2,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Contextual"
-       }
       }
-     ]
+     }
     },
     {
      "Name": "Bar4",
      "ClassName": "Frame",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.09,
+         0.08968609865470852,
          0
         ],
         [
-         0.6380000000000001,
+         0.6613876319758673,
          0
         ]
        ]
@@ -1248,62 +2776,40 @@
       "Size": {
        "UDim2": [
         [
-         0.82,
+         0.820627802690583,
          0
         ],
         [
-         0.03,
+         0.03469079939668175,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
       "BackgroundColor3": [
-       0.0549,
-       0.0706,
-       0.1255
+       1.0,
+       1.0,
+       1.0
       ],
-      "ZIndex": 3
+      "BackgroundTransparency": 1
+     },
+     "Attributes": {
+      "KapL": 0.03056,
+      "KapP": 0.03056
      },
      "Children": [
       {
-       "Name": "UICorner",
-       "ClassName": "UICorner",
+       "Name": "L",
+       "ClassName": "ImageLabel",
        "Properties": {
-        "CornerRadius": {
-         "UDim": [
-          0.5,
-          0
-         ]
-        }
-       }
-      },
-      {
-       "Name": "UIStroke",
-       "ClassName": "UIStroke",
-       "Properties": {
-        "Color": [
-         0.102,
-         0.0784,
-         0.0627
-        ],
-        "Thickness": 2,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Border"
-       }
-      },
-      {
-       "Name": "Fill",
-       "ClassName": "Frame",
-       "Properties": {
-        "BorderSizePixel": 0,
         "Position": {
          "UDim2": [
           [
-           0,
+           0.0,
            0
           ],
           [
-           0,
+           0.0,
            0
           ]
          ]
@@ -1311,65 +2817,496 @@
         "Size": {
          "UDim2": [
           [
-           0.5,
-           0
+           0.030555973329322705,
+           1
           ],
           [
-           1,
+           1.0,
            0
           ]
          ]
         },
+        "BorderSizePixel": 0,
         "BackgroundColor3": [
-         1,
-         1,
-         1
+         1.0,
+         1.0,
+         1.0
         ],
-        "ZIndex": 4
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         0,
+         0
+        ],
+        "ImageRectSize": [
+         53,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "M",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.030555973329322708,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.9388880533413546,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         53,
+         0
+        ],
+        "ImageRectSize": [
+         918,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "R",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.9694440266706773,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.030555973329322705,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         971,
+         0
+        ],
+        "ImageRectSize": [
+         53,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "Fill",
+       "ClassName": "Frame",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.00273224043715847,
+           0
+          ],
+          [
+           0.06521739130434782,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.6,
+           0
+          ],
+          [
+           0.8695652173913043,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1
+       },
+       "Attributes": {
+        "KapL": 0.0267,
+        "KapP": 0.0267,
+        "Pelna": 0.99454
        },
        "Children": [
         {
-         "Name": "UICorner",
-         "ClassName": "UICorner",
+         "Name": "L",
+         "ClassName": "ImageLabel",
          "Properties": {
-          "CornerRadius": {
-           "UDim": [
-            0.5,
-            0
+          "Position": {
+           "UDim2": [
+            [
+             0.0,
+             0
+            ],
+            [
+             0.0,
+             0
+            ]
            ]
-          }
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.04426059275147677,
+             1
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           0,
+           0
+          ],
+          "ImageRectSize": [
+           52,
+           107
+          ]
          }
         },
         {
-         "Name": "UIGradient",
-         "ClassName": "UIGradient",
+         "Name": "M",
+         "ClassName": "ImageLabel",
          "Properties": {
-          "Rotation": 90,
-          "Color": {
-           "ColorSequence": {
-            "keypoints": [
-             {
-              "time": 0,
-              "color": [
-               1,
-               0.94,
-               0.48
-              ]
-             },
-             {
-              "time": 1,
-              "color": [
-               0.95,
-               0.66,
-               0.12
-              ]
-             }
+          "Position": {
+           "UDim2": [
+            [
+             0.04426059275147675,
+             0
+            ],
+            [
+             0.0,
+             0
             ]
-           }
-          }
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.9114788144970465,
+             1
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           52,
+           0
+          ],
+          "ImageRectSize": [
+           920,
+           107
+          ]
+         }
+        },
+        {
+         "Name": "R",
+         "ClassName": "ImageLabel",
+         "Properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.9557394072485234,
+             0
+            ],
+            [
+             0.0,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.04426059275147677,
+             0
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           972,
+           0
+          ],
+          "ImageRectSize": [
+           52,
+           107
+          ]
          }
         }
        ]
+      }
+     ]
+    },
+    {
+     "Name": "Tile5",
+     "ClassName": "Frame",
+     "Properties": {
+      "Position": {
+       "UDim2": [
+        [
+         0.0515695067264574,
+         0
+        ],
+        [
+         0.7254901960784313,
+         0
+        ]
+       ]
+      },
+      "Size": {
+       "UDim2": [
+        [
+         0.8968609865470852,
+         0
+        ],
+        [
+         0.10407239819004525,
+         0
+        ]
+       ]
+      },
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "BackgroundTransparency": 1
+     },
+     "Attributes": {
+      "KapL": 0.04621,
+      "KapP": 0.04621
+     },
+     "Children": [
+      {
+       "Name": "L",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.046205357142857145,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         0,
+         0
+        ],
+        "ImageRectSize": [
+         90,
+         336
+        ]
+       }
+      },
+      {
+       "Name": "M",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.04620535714285715,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.9075892857142859,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         90,
+         0
+        ],
+        "ImageRectSize": [
+         844,
+         336
+        ]
+       }
+      },
+      {
+       "Name": "R",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.9537946428571429,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.046205357142857145,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         934,
+         0
+        ],
+        "ImageRectSize": [
+         90,
+         336
+        ]
+       }
       }
      ]
     },
@@ -1377,15 +3314,14 @@
      "Name": "Label5",
      "ClassName": "TextLabel",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.09,
+         0.09417040358744394,
          0
         ],
         [
-         0.698,
+         0.7390648567119156,
          0
         ]
        ]
@@ -1393,72 +3329,51 @@
       "Size": {
        "UDim2": [
         [
-         0.82,
+         0.7623318385650224,
          0
         ],
         [
-         0.048,
+         0.033182503770739065,
          0
         ]
        ]
       },
-      "BackgroundTransparency": 1,
-      "Text": "LUCK",
-      "TextColor3": [
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
        1.0,
        1.0,
        1.0
       ],
+      "BackgroundTransparency": 1,
+      "Text": "LUCK",
+      "TextScaled": true,
+      "TextColor3": [
+       0.1765,
+       0.298,
+       0.549
+      ],
+      "TextXAlignment": "Left",
       "FontFace": {
        "Font": {
-        "family": "rbxasset://fonts/families/LuckiestGuy.json",
+        "family": "rbxasset://fonts/families/FredokaOne.json",
         "weight": "Regular",
         "style": "Normal"
        }
-      },
-      "TextScaled": true,
-      "TextXAlignment": "Left",
-      "TextYAlignment": "Center",
-      "ZIndex": 3
-     },
-     "Children": [
-      {
-       "Name": "UITextSizeConstraint",
-       "ClassName": "UITextSizeConstraint",
-       "Properties": {
-        "MaxTextSize": 18,
-        "MinTextSize": 6
-       }
-      },
-      {
-       "Name": "UIStroke",
-       "ClassName": "UIStroke",
-       "Properties": {
-        "Color": [
-         0.102,
-         0.0784,
-         0.0627
-        ],
-        "Thickness": 2,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Contextual"
-       }
       }
-     ]
+     }
     },
     {
      "Name": "Bar5",
      "ClassName": "Frame",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.09,
+         0.08968609865470852,
          0
         ],
         [
-         0.75,
+         0.7812971342383107,
          0
         ]
        ]
@@ -1466,62 +3381,40 @@
       "Size": {
        "UDim2": [
         [
-         0.82,
+         0.820627802690583,
          0
         ],
         [
-         0.03,
+         0.03469079939668175,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
       "BackgroundColor3": [
-       0.0549,
-       0.0706,
-       0.1255
+       1.0,
+       1.0,
+       1.0
       ],
-      "ZIndex": 3
+      "BackgroundTransparency": 1
+     },
+     "Attributes": {
+      "KapL": 0.03056,
+      "KapP": 0.03056
      },
      "Children": [
       {
-       "Name": "UICorner",
-       "ClassName": "UICorner",
+       "Name": "L",
+       "ClassName": "ImageLabel",
        "Properties": {
-        "CornerRadius": {
-         "UDim": [
-          0.5,
-          0
-         ]
-        }
-       }
-      },
-      {
-       "Name": "UIStroke",
-       "ClassName": "UIStroke",
-       "Properties": {
-        "Color": [
-         0.102,
-         0.0784,
-         0.0627
-        ],
-        "Thickness": 2,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Border"
-       }
-      },
-      {
-       "Name": "Fill",
-       "ClassName": "Frame",
-       "Properties": {
-        "BorderSizePixel": 0,
         "Position": {
          "UDim2": [
           [
-           0,
+           0.0,
            0
           ],
           [
-           0,
+           0.0,
            0
           ]
          ]
@@ -1529,65 +3422,496 @@
         "Size": {
          "UDim2": [
           [
-           0.5,
-           0
+           0.030555973329322705,
+           1
           ],
           [
-           1,
+           1.0,
            0
           ]
          ]
         },
+        "BorderSizePixel": 0,
         "BackgroundColor3": [
-         1,
-         1,
-         1
+         1.0,
+         1.0,
+         1.0
         ],
-        "ZIndex": 4
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         0,
+         0
+        ],
+        "ImageRectSize": [
+         53,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "M",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.030555973329322708,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.9388880533413546,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         53,
+         0
+        ],
+        "ImageRectSize": [
+         918,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "R",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.9694440266706773,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.030555973329322705,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         971,
+         0
+        ],
+        "ImageRectSize": [
+         53,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "Fill",
+       "ClassName": "Frame",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.00273224043715847,
+           0
+          ],
+          [
+           0.06521739130434782,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.6,
+           0
+          ],
+          [
+           0.8695652173913043,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1
+       },
+       "Attributes": {
+        "KapL": 0.0267,
+        "KapP": 0.0267,
+        "Pelna": 0.99454
        },
        "Children": [
         {
-         "Name": "UICorner",
-         "ClassName": "UICorner",
+         "Name": "L",
+         "ClassName": "ImageLabel",
          "Properties": {
-          "CornerRadius": {
-           "UDim": [
-            0.5,
-            0
+          "Position": {
+           "UDim2": [
+            [
+             0.0,
+             0
+            ],
+            [
+             0.0,
+             0
+            ]
            ]
-          }
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.04426059275147677,
+             1
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           0,
+           0
+          ],
+          "ImageRectSize": [
+           52,
+           107
+          ]
          }
         },
         {
-         "Name": "UIGradient",
-         "ClassName": "UIGradient",
+         "Name": "M",
+         "ClassName": "ImageLabel",
          "Properties": {
-          "Rotation": 90,
-          "Color": {
-           "ColorSequence": {
-            "keypoints": [
-             {
-              "time": 0,
-              "color": [
-               1,
-               0.94,
-               0.48
-              ]
-             },
-             {
-              "time": 1,
-              "color": [
-               0.95,
-               0.66,
-               0.12
-              ]
-             }
+          "Position": {
+           "UDim2": [
+            [
+             0.04426059275147675,
+             0
+            ],
+            [
+             0.0,
+             0
             ]
-           }
-          }
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.9114788144970465,
+             1
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           52,
+           0
+          ],
+          "ImageRectSize": [
+           920,
+           107
+          ]
+         }
+        },
+        {
+         "Name": "R",
+         "ClassName": "ImageLabel",
+         "Properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.9557394072485234,
+             0
+            ],
+            [
+             0.0,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.04426059275147677,
+             0
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           972,
+           0
+          ],
+          "ImageRectSize": [
+           52,
+           107
+          ]
          }
         }
        ]
+      }
+     ]
+    },
+    {
+     "Name": "Tile6",
+     "ClassName": "Frame",
+     "Properties": {
+      "Position": {
+       "UDim2": [
+        [
+         0.0515695067264574,
+         0
+        ],
+        [
+         0.8453996983408748,
+         0
+        ]
+       ]
+      },
+      "Size": {
+       "UDim2": [
+        [
+         0.8968609865470852,
+         0
+        ],
+        [
+         0.10407239819004525,
+         0
+        ]
+       ]
+      },
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "BackgroundTransparency": 1
+     },
+     "Attributes": {
+      "KapL": 0.04621,
+      "KapP": 0.04621
+     },
+     "Children": [
+      {
+       "Name": "L",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.046205357142857145,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         0,
+         0
+        ],
+        "ImageRectSize": [
+         90,
+         336
+        ]
+       }
+      },
+      {
+       "Name": "M",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.04620535714285715,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.9075892857142859,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         90,
+         0
+        ],
+        "ImageRectSize": [
+         844,
+         336
+        ]
+       }
+      },
+      {
+       "Name": "R",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.9537946428571429,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.046205357142857145,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         934,
+         0
+        ],
+        "ImageRectSize": [
+         90,
+         336
+        ]
+       }
       }
      ]
     },
@@ -1595,15 +3919,14 @@
      "Name": "Label6",
      "ClassName": "TextLabel",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.09,
+         0.09417040358744394,
          0
         ],
         [
-         0.81,
+         0.8589743589743589,
          0
         ]
        ]
@@ -1611,72 +3934,51 @@
       "Size": {
        "UDim2": [
         [
-         0.82,
+         0.7623318385650224,
          0
         ],
         [
-         0.048,
+         0.033182503770739065,
          0
         ]
        ]
       },
-      "BackgroundTransparency": 1,
-      "Text": "ARMOR",
-      "TextColor3": [
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
        1.0,
        1.0,
        1.0
       ],
+      "BackgroundTransparency": 1,
+      "Text": "ARMOR",
+      "TextScaled": true,
+      "TextColor3": [
+       0.1765,
+       0.298,
+       0.549
+      ],
+      "TextXAlignment": "Left",
       "FontFace": {
        "Font": {
-        "family": "rbxasset://fonts/families/LuckiestGuy.json",
+        "family": "rbxasset://fonts/families/FredokaOne.json",
         "weight": "Regular",
         "style": "Normal"
        }
-      },
-      "TextScaled": true,
-      "TextXAlignment": "Left",
-      "TextYAlignment": "Center",
-      "ZIndex": 3
-     },
-     "Children": [
-      {
-       "Name": "UITextSizeConstraint",
-       "ClassName": "UITextSizeConstraint",
-       "Properties": {
-        "MaxTextSize": 18,
-        "MinTextSize": 6
-       }
-      },
-      {
-       "Name": "UIStroke",
-       "ClassName": "UIStroke",
-       "Properties": {
-        "Color": [
-         0.102,
-         0.0784,
-         0.0627
-        ],
-        "Thickness": 2,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Contextual"
-       }
       }
-     ]
+     }
     },
     {
      "Name": "Bar6",
      "ClassName": "Frame",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.09,
+         0.08968609865470852,
          0
         ],
         [
-         0.8620000000000001,
+         0.9012066365007542,
          0
         ]
        ]
@@ -1684,62 +3986,40 @@
       "Size": {
        "UDim2": [
         [
-         0.82,
+         0.820627802690583,
          0
         ],
         [
-         0.03,
+         0.03469079939668175,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
       "BackgroundColor3": [
-       0.0549,
-       0.0706,
-       0.1255
+       1.0,
+       1.0,
+       1.0
       ],
-      "ZIndex": 3
+      "BackgroundTransparency": 1
+     },
+     "Attributes": {
+      "KapL": 0.03056,
+      "KapP": 0.03056
      },
      "Children": [
       {
-       "Name": "UICorner",
-       "ClassName": "UICorner",
+       "Name": "L",
+       "ClassName": "ImageLabel",
        "Properties": {
-        "CornerRadius": {
-         "UDim": [
-          0.5,
-          0
-         ]
-        }
-       }
-      },
-      {
-       "Name": "UIStroke",
-       "ClassName": "UIStroke",
-       "Properties": {
-        "Color": [
-         0.102,
-         0.0784,
-         0.0627
-        ],
-        "Thickness": 2,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Border"
-       }
-      },
-      {
-       "Name": "Fill",
-       "ClassName": "Frame",
-       "Properties": {
-        "BorderSizePixel": 0,
         "Position": {
          "UDim2": [
           [
-           0,
+           0.0,
            0
           ],
           [
-           0,
+           0.0,
            0
           ]
          ]
@@ -1747,62 +4027,309 @@
         "Size": {
          "UDim2": [
           [
-           0.5,
-           0
+           0.030555973329322705,
+           1
           ],
           [
-           1,
+           1.0,
            0
           ]
          ]
         },
+        "BorderSizePixel": 0,
         "BackgroundColor3": [
-         1,
-         1,
-         1
+         1.0,
+         1.0,
+         1.0
         ],
-        "ZIndex": 4
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         0,
+         0
+        ],
+        "ImageRectSize": [
+         53,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "M",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.030555973329322708,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.9388880533413546,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         53,
+         0
+        ],
+        "ImageRectSize": [
+         918,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "R",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.9694440266706773,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.030555973329322705,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://105132506734882",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         971,
+         0
+        ],
+        "ImageRectSize": [
+         53,
+         109
+        ]
+       }
+      },
+      {
+       "Name": "Fill",
+       "ClassName": "Frame",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.00273224043715847,
+           0
+          ],
+          [
+           0.06521739130434782,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.6,
+           0
+          ],
+          [
+           0.8695652173913043,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1
+       },
+       "Attributes": {
+        "KapL": 0.0267,
+        "KapP": 0.0267,
+        "Pelna": 0.99454
        },
        "Children": [
         {
-         "Name": "UICorner",
-         "ClassName": "UICorner",
+         "Name": "L",
+         "ClassName": "ImageLabel",
          "Properties": {
-          "CornerRadius": {
-           "UDim": [
-            0.5,
-            0
+          "Position": {
+           "UDim2": [
+            [
+             0.0,
+             0
+            ],
+            [
+             0.0,
+             0
+            ]
            ]
-          }
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.04426059275147677,
+             1
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           0,
+           0
+          ],
+          "ImageRectSize": [
+           52,
+           107
+          ]
          }
         },
         {
-         "Name": "UIGradient",
-         "ClassName": "UIGradient",
+         "Name": "M",
+         "ClassName": "ImageLabel",
          "Properties": {
-          "Rotation": 90,
-          "Color": {
-           "ColorSequence": {
-            "keypoints": [
-             {
-              "time": 0,
-              "color": [
-               1,
-               0.94,
-               0.48
-              ]
-             },
-             {
-              "time": 1,
-              "color": [
-               0.95,
-               0.66,
-               0.12
-              ]
-             }
+          "Position": {
+           "UDim2": [
+            [
+             0.04426059275147675,
+             0
+            ],
+            [
+             0.0,
+             0
             ]
-           }
-          }
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.9114788144970465,
+             1
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           52,
+           0
+          ],
+          "ImageRectSize": [
+           920,
+           107
+          ]
+         }
+        },
+        {
+         "Name": "R",
+         "ClassName": "ImageLabel",
+         "Properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.9557394072485234,
+             0
+            ],
+            [
+             0.0,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.04426059275147677,
+             0
+            ],
+            [
+             1.0,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://100875218979359",
+          "ScaleType": "Stretch",
+          "ImageRectOffset": [
+           972,
+           0
+          ],
+          "ImageRectSize": [
+           52,
+           107
+          ]
          }
         }
        ]
@@ -1813,21 +4340,16 @@
   },
   {
    "Name": "RacePanel",
-   "ClassName": "Frame",
+   "ClassName": "ImageLabel",
    "Properties": {
-    "BorderSizePixel": 0,
-    "AnchorPoint": [
-     1,
-     0.5
-    ],
     "Position": {
      "UDim2": [
       [
-       0.975,
+       0.9755208333333333,
        0
       ],
       [
-       0.53,
+       0.19166666666666668,
        0
       ]
      ]
@@ -1835,27 +4357,38 @@
     "Size": {
      "UDim2": [
       [
-       0.23,
+       0.23229166666666667,
        0
       ],
       [
-       0,
+       0.6138888888888889,
        0
       ]
      ]
     },
+    "BorderSizePixel": 0,
+    "AnchorPoint": [
+     1,
+     0
+    ],
+    "BackgroundColor3": [
+     1.0,
+     1.0,
+     1.0
+    ],
     "BackgroundTransparency": 1,
+    "ZIndex": 2,
     "Visible": false,
-    "ZIndex": 2
+    "Image": "rbxassetid://118628969821589",
+    "ScaleType": "Stretch"
    },
    "Children": [
     {
      "Name": "UIAspectRatioConstraint",
      "ClassName": "UIAspectRatioConstraint",
      "Properties": {
-      "AspectRatio": 0.7016,
-      "AspectType": "ScaleWithParentSize",
-      "DominantAxis": "Width"
+      "AspectRatio": 0.6727,
+      "AspectType": "FitWithinMaxSize"
      }
     },
     {
@@ -1866,18 +4399,17 @@
      }
     },
     {
-     "Name": "Back",
+     "Name": "Header",
      "ClassName": "Frame",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.05,
+         0.0515695067264574,
          0
         ],
         [
-         0.033,
+         0.049773755656108594,
          0
         ]
        ]
@@ -1885,86 +4417,183 @@
       "Size": {
        "UDim2": [
         [
-         0.9,
+         0.8968609865470852,
          0
         ],
         [
-         0.934,
+         0.16591251885369532,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
       "BackgroundColor3": [
-       0.0784,
-       0.102,
-       0.1804
+       1.0,
+       1.0,
+       1.0
       ],
-      "BackgroundTransparency": 0.4,
-      "ZIndex": 2
+      "BackgroundTransparency": 1
+     },
+     "Attributes": {
+      "KapL": 0.07717,
+      "KapP": 0.07717
      },
      "Children": [
       {
-       "Name": "UICorner",
-       "ClassName": "UICorner",
+       "Name": "L",
+       "ClassName": "ImageLabel",
        "Properties": {
-        "CornerRadius": {
-         "UDim": [
-          0.06,
-          0
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
          ]
-        }
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.07716836734693877,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://124382800130795",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         0,
+         0
+        ],
+        "ImageRectSize": [
+         110,
+         392
+        ]
+       }
+      },
+      {
+       "Name": "M",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.07716836734693856,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.8456632653061226,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://124382800130795",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         110,
+         0
+        ],
+        "ImageRectSize": [
+         549,
+         392
+        ]
+       }
+      },
+      {
+       "Name": "R",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.9228316326530615,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.07716836734693877,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://124382800130795",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         659,
+         0
+        ],
+        "ImageRectSize": [
+         110,
+         392
+        ]
        }
       }
      ]
-    },
-    {
-     "Name": "FrameArt",
-     "ClassName": "ImageLabel",
-     "Properties": {
-      "BorderSizePixel": 0,
-      "Position": {
-       "UDim2": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         0
-        ]
-       ]
-      },
-      "Size": {
-       "UDim2": [
-        [
-         1,
-         0
-        ],
-        [
-         1,
-         0
-        ]
-       ]
-      },
-      "BackgroundTransparency": 1,
-      "Image": "rbxassetid://127667929543221",
-      "ScaleType": "Fit",
-      "ZIndex": 2
-     }
     },
     {
      "Name": "RaceName",
      "ClassName": "TextLabel",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.0476,
+         0.08968609865470852,
          0
         ],
         [
-         0.045,
+         0.07541478129713423,
          0
         ]
        ]
@@ -1972,72 +4601,375 @@
       "Size": {
        "UDim2": [
         [
-         0.905,
+         0.820627802690583,
          0
         ],
         [
-         0.085,
+         0.07541478129713423,
          0
         ]
        ]
       },
-      "BackgroundTransparency": 1,
-      "Text": "HUMAN",
-      "TextColor3": [
-       0.4314,
-       0.7451,
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
        1.0
       ],
+      "BackgroundTransparency": 1,
+      "Text": "DEMON",
+      "TextScaled": true,
+      "TextColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "TextXAlignment": "Center",
       "FontFace": {
        "Font": {
         "family": "rbxasset://fonts/families/LuckiestGuy.json",
         "weight": "Regular",
         "style": "Normal"
        }
-      },
-      "TextScaled": true,
-      "TextXAlignment": "Center",
-      "TextYAlignment": "Center",
-      "ZIndex": 3
+      }
      },
      "Children": [
-      {
-       "Name": "UITextSizeConstraint",
-       "ClassName": "UITextSizeConstraint",
-       "Properties": {
-        "MaxTextSize": 40,
-        "MinTextSize": 6
-       }
-      },
       {
        "Name": "UIStroke",
        "ClassName": "UIStroke",
        "Properties": {
         "Color": [
          0.102,
-         0.0784,
-         0.0627
+         0.1059,
+         0.2275
         ],
-        "Thickness": 3,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Contextual"
+        "Thickness": 3.5,
+        "LineJoinMode": "Round"
+       },
+       "Attributes": {
+        "BaseThickness": 3.5
        }
       }
      ]
+    },
+    {
+     "Name": "RaceSub",
+     "ClassName": "TextLabel",
+     "Properties": {
+      "Position": {
+       "UDim2": [
+        [
+         0.08968609865470852,
+         0
+        ],
+        [
+         0.1568627450980392,
+         0
+        ]
+       ]
+      },
+      "Size": {
+       "UDim2": [
+        [
+         0.820627802690583,
+         0
+        ],
+        [
+         0.0392156862745098,
+         0
+        ]
+       ]
+      },
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "BackgroundTransparency": 1,
+      "Text": "RACE",
+      "TextScaled": true,
+      "TextColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "TextXAlignment": "Center",
+      "FontFace": {
+       "Font": {
+        "family": "rbxasset://fonts/families/FredokaOne.json",
+        "weight": "Regular",
+        "style": "Normal"
+       }
+      }
+     },
+     "Children": [
+      {
+       "Name": "UIStroke",
+       "ClassName": "UIStroke",
+       "Properties": {
+        "Color": [
+         0.102,
+         0.1059,
+         0.2275
+        ],
+        "Thickness": 2.5,
+        "LineJoinMode": "Round"
+       },
+       "Attributes": {
+        "BaseThickness": 2.5
+       }
+      }
+     ]
+    },
+    {
+     "Name": "BonusTile",
+     "ClassName": "Frame",
+     "Properties": {
+      "Position": {
+       "UDim2": [
+        [
+         0.0515695067264574,
+         0
+        ],
+        [
+         0.23529411764705882,
+         0
+        ]
+       ]
+      },
+      "Size": {
+       "UDim2": [
+        [
+         0.8968609865470852,
+         0
+        ],
+        [
+         0.10558069381598793,
+         0
+        ]
+       ]
+      },
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "BackgroundTransparency": 1
+     },
+     "Attributes": {
+      "KapL": 0.04688,
+      "KapP": 0.04688
+     },
+     "Children": [
+      {
+       "Name": "L",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.046875,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         0,
+         0
+        ],
+        "ImageRectSize": [
+         90,
+         336
+        ]
+       }
+      },
+      {
+       "Name": "M",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.046875,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.90625,
+           1
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         90,
+         0
+        ],
+        "ImageRectSize": [
+         844,
+         336
+        ]
+       }
+      },
+      {
+       "Name": "R",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.953125,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.046875,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://117331340650716",
+        "ScaleType": "Stretch",
+        "ImageRectOffset": [
+         934,
+         0
+        ],
+        "ImageRectSize": [
+         90,
+         336
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "Name": "BonusLabel",
+     "ClassName": "TextLabel",
+     "Properties": {
+      "Position": {
+       "UDim2": [
+        [
+         0.09417040358744394,
+         0
+        ],
+        [
+         0.248868778280543,
+         0
+        ]
+       ]
+      },
+      "Size": {
+       "UDim2": [
+        [
+         0.672645739910314,
+         0
+        ],
+        [
+         0.027149321266968326,
+         0
+        ]
+       ]
+      },
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "BackgroundTransparency": 1,
+      "Text": "RACE BONUS",
+      "TextScaled": true,
+      "TextColor3": [
+       0.3098,
+       0.4353,
+       0.6588
+      ],
+      "TextXAlignment": "Left",
+      "FontFace": {
+       "Font": {
+        "family": "rbxasset://fonts/families/FredokaOne.json",
+        "weight": "Regular",
+        "style": "Normal"
+       }
+      }
+     }
     },
     {
      "Name": "RaceTrait",
      "ClassName": "TextLabel",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.0476,
+         0.09417040358744394,
          0
         ],
         [
-         0.135,
+         0.28205128205128205,
          0
         ]
        ]
@@ -2045,150 +4977,51 @@
       "Size": {
        "UDim2": [
         [
-         0.905,
+         0.8116591928251121,
          0
         ],
         [
-         0.045,
+         0.04072398190045249,
          0
         ]
        ]
       },
-      "BackgroundTransparency": 1,
-      "Text": "BALANCED IN EVERYTHING",
-      "TextColor3": [
-       0.5412,
-       0.9412,
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
        1.0
       ],
+      "BackgroundTransparency": 1,
+      "Text": "MORE HEALTH & STRENGTH",
+      "TextScaled": true,
+      "TextColor3": [
+       0.1176,
+       0.1843,
+       0.3608
+      ],
+      "TextXAlignment": "Left",
       "FontFace": {
        "Font": {
-        "family": "rbxasset://fonts/families/LuckiestGuy.json",
+        "family": "rbxasset://fonts/families/FredokaOne.json",
         "weight": "Regular",
         "style": "Normal"
        }
-      },
-      "TextScaled": true,
-      "TextXAlignment": "Center",
-      "TextYAlignment": "Center",
-      "ZIndex": 3
-     },
-     "Children": [
-      {
-       "Name": "UITextSizeConstraint",
-       "ClassName": "UITextSizeConstraint",
-       "Properties": {
-        "MaxTextSize": 18,
-        "MinTextSize": 6
-       }
-      },
-      {
-       "Name": "UIStroke",
-       "ClassName": "UIStroke",
-       "Properties": {
-        "Color": [
-         0.102,
-         0.0784,
-         0.0627
-        ],
-        "Thickness": 2,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Contextual"
-       }
       }
-     ]
-    },
-    {
-     "Name": "SelectedRing",
-     "ClassName": "Frame",
-     "Properties": {
-      "BorderSizePixel": 0,
-      "AnchorPoint": [
-       0.5,
-       0.5
-      ],
-      "Position": {
-       "UDim2": [
-        [
-         0.1905,
-         0
-        ],
-        [
-         0.3167,
-         0
-        ]
-       ]
-      },
-      "Size": {
-       "UDim2": [
-        [
-         0.3476,
-         0
-        ],
-        [
-         0,
-         0
-        ]
-       ]
-      },
-      "BackgroundTransparency": 1,
-      "ZIndex": 3
-     },
-     "Children": [
-      {
-       "Name": "UIAspectRatioConstraint",
-       "ClassName": "UIAspectRatioConstraint",
-       "Properties": {
-        "AspectRatio": 1,
-        "AspectType": "ScaleWithParentSize",
-        "DominantAxis": "Width"
-       }
-      },
-      {
-       "Name": "UICorner",
-       "ClassName": "UICorner",
-       "Properties": {
-        "CornerRadius": {
-         "UDim": [
-          0.5,
-          0
-         ]
-        }
-       }
-      },
-      {
-       "Name": "UIStroke",
-       "ClassName": "UIStroke",
-       "Properties": {
-        "Color": [
-         1.0,
-         0.8627,
-         0.3529
-        ],
-        "Thickness": 5,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Border"
-       }
-      }
-     ]
+     }
     },
     {
      "Name": "RaceHuman",
      "ClassName": "ImageButton",
      "Properties": {
-      "BorderSizePixel": 0,
-      "AnchorPoint": [
-       0.5,
-       0.5
-      ],
       "Position": {
        "UDim2": [
         [
-         0.1905,
+         0.2040358744394619,
          0
         ],
         [
-         0.3167,
+         0.4464555052790347,
          0
         ]
        ]
@@ -2196,29 +5029,36 @@
       "Size": {
        "UDim2": [
         [
-         0.295,
+         0.2242152466367713,
          0
         ],
         [
-         0,
+         0.15082956259426847,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
+      "AnchorPoint": [
+       0.5,
+       0.5
+      ],
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
       "BackgroundTransparency": 1,
-      "Image": "rbxassetid://124750193963631",
-      "ScaleType": "Fit",
-      "AutoButtonColor": false,
-      "ZIndex": 4
+      "Image": "",
+      "AutoButtonColor": false
      },
      "Children": [
       {
        "Name": "UIAspectRatioConstraint",
        "ClassName": "UIAspectRatioConstraint",
        "Properties": {
-        "AspectRatio": 1,
-        "AspectType": "ScaleWithParentSize",
-        "DominantAxis": "Width"
+        "AspectRatio": 1.0,
+        "AspectType": "FitWithinMaxSize"
        }
       },
       {
@@ -2227,6 +5067,182 @@
        "Properties": {
         "Scale": 1
        }
+      },
+      {
+       "Name": "Clip",
+       "ClassName": "CanvasGroup",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1.0,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1
+       },
+       "Children": [
+        {
+         "Name": "UICorner",
+         "ClassName": "UICorner",
+         "Properties": {
+          "CornerRadius": {
+           "UDim": [
+            0.5,
+            0
+           ]
+          }
+         }
+        },
+        {
+         "Name": "UIStroke",
+         "ClassName": "UIStroke",
+         "Properties": {
+          "Color": [
+           0.102,
+           0.1059,
+           0.2275
+          ],
+          "Thickness": 3,
+          "ApplyStrokeMode": "Border"
+         },
+         "Attributes": {
+          "BaseThickness": 3
+         }
+        },
+        {
+         "Name": "Portrait",
+         "ClassName": "ImageLabel",
+         "Properties": {
+          "Position": {
+           "UDim2": [
+            [
+             -0.11,
+             0
+            ],
+            [
+             -0.11,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             1.22,
+             0
+            ],
+            [
+             1.22,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://135501003073642",
+          "ScaleType": "Stretch"
+         }
+        }
+       ]
+      },
+      {
+       "Name": "NameLabel",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           -0.14,
+           0
+          ],
+          [
+           1.08,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1.28,
+           0
+          ],
+          [
+           0.24,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Text": "HUMAN",
+        "TextScaled": true,
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextXAlignment": "Center",
+        "FontFace": {
+         "Font": {
+          "family": "rbxasset://fonts/families/LuckiestGuy.json",
+          "weight": "Regular",
+          "style": "Normal"
+         }
+        }
+       },
+       "Children": [
+        {
+         "Name": "UIStroke",
+         "ClassName": "UIStroke",
+         "Properties": {
+          "Color": [
+           0.102,
+           0.1059,
+           0.2275
+          ],
+          "Thickness": 2.5,
+          "LineJoinMode": "Round"
+         },
+         "Attributes": {
+          "BaseThickness": 2.5
+         }
+        }
+       ]
       }
      ]
     },
@@ -2234,11 +5250,6 @@
      "Name": "RaceDemon",
      "ClassName": "ImageButton",
      "Properties": {
-      "BorderSizePixel": 0,
-      "AnchorPoint": [
-       0.5,
-       0.5
-      ],
       "Position": {
        "UDim2": [
         [
@@ -2246,7 +5257,7 @@
          0
         ],
         [
-         0.3167,
+         0.4464555052790347,
          0
         ]
        ]
@@ -2254,29 +5265,36 @@
       "Size": {
        "UDim2": [
         [
-         0.295,
+         0.2242152466367713,
          0
         ],
         [
-         0,
+         0.15082956259426847,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
+      "AnchorPoint": [
+       0.5,
+       0.5
+      ],
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
       "BackgroundTransparency": 1,
-      "Image": "rbxassetid://77249681341623",
-      "ScaleType": "Fit",
-      "AutoButtonColor": false,
-      "ZIndex": 4
+      "Image": "",
+      "AutoButtonColor": false
      },
      "Children": [
       {
        "Name": "UIAspectRatioConstraint",
        "ClassName": "UIAspectRatioConstraint",
        "Properties": {
-        "AspectRatio": 1,
-        "AspectType": "ScaleWithParentSize",
-        "DominantAxis": "Width"
+        "AspectRatio": 1.0,
+        "AspectType": "FitWithinMaxSize"
        }
       },
       {
@@ -2285,6 +5303,182 @@
        "Properties": {
         "Scale": 1
        }
+      },
+      {
+       "Name": "Clip",
+       "ClassName": "CanvasGroup",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1.0,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1
+       },
+       "Children": [
+        {
+         "Name": "UICorner",
+         "ClassName": "UICorner",
+         "Properties": {
+          "CornerRadius": {
+           "UDim": [
+            0.5,
+            0
+           ]
+          }
+         }
+        },
+        {
+         "Name": "UIStroke",
+         "ClassName": "UIStroke",
+         "Properties": {
+          "Color": [
+           0.102,
+           0.1059,
+           0.2275
+          ],
+          "Thickness": 3,
+          "ApplyStrokeMode": "Border"
+         },
+         "Attributes": {
+          "BaseThickness": 3
+         }
+        },
+        {
+         "Name": "Portrait",
+         "ClassName": "ImageLabel",
+         "Properties": {
+          "Position": {
+           "UDim2": [
+            [
+             -0.11,
+             0
+            ],
+            [
+             -0.11,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             1.22,
+             0
+            ],
+            [
+             1.22,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://138392524742515",
+          "ScaleType": "Stretch"
+         }
+        }
+       ]
+      },
+      {
+       "Name": "NameLabel",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           -0.14,
+           0
+          ],
+          [
+           1.08,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1.28,
+           0
+          ],
+          [
+           0.24,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Text": "DEMON",
+        "TextScaled": true,
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextXAlignment": "Center",
+        "FontFace": {
+         "Font": {
+          "family": "rbxasset://fonts/families/LuckiestGuy.json",
+          "weight": "Regular",
+          "style": "Normal"
+         }
+        }
+       },
+       "Children": [
+        {
+         "Name": "UIStroke",
+         "ClassName": "UIStroke",
+         "Properties": {
+          "Color": [
+           0.102,
+           0.1059,
+           0.2275
+          ],
+          "Thickness": 2.5,
+          "LineJoinMode": "Round"
+         },
+         "Attributes": {
+          "BaseThickness": 2.5
+         }
+        }
+       ]
       }
      ]
     },
@@ -2292,19 +5486,14 @@
      "Name": "RaceDarkElf",
      "ClassName": "ImageButton",
      "Properties": {
-      "BorderSizePixel": 0,
-      "AnchorPoint": [
-       0.5,
-       0.5
-      ],
       "Position": {
        "UDim2": [
         [
-         0.8095,
+         0.7937219730941704,
          0
         ],
         [
-         0.3167,
+         0.4464555052790347,
          0
         ]
        ]
@@ -2312,29 +5501,36 @@
       "Size": {
        "UDim2": [
         [
-         0.295,
+         0.2242152466367713,
          0
         ],
         [
-         0,
+         0.15082956259426847,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
+      "AnchorPoint": [
+       0.5,
+       0.5
+      ],
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
       "BackgroundTransparency": 1,
-      "Image": "rbxassetid://110692506308033",
-      "ScaleType": "Fit",
-      "AutoButtonColor": false,
-      "ZIndex": 4
+      "Image": "",
+      "AutoButtonColor": false
      },
      "Children": [
       {
        "Name": "UIAspectRatioConstraint",
        "ClassName": "UIAspectRatioConstraint",
        "Properties": {
-        "AspectRatio": 1,
-        "AspectType": "ScaleWithParentSize",
-        "DominantAxis": "Width"
+        "AspectRatio": 1.0,
+        "AspectType": "FitWithinMaxSize"
        }
       },
       {
@@ -2343,6 +5539,182 @@
        "Properties": {
         "Scale": 1
        }
+      },
+      {
+       "Name": "Clip",
+       "ClassName": "CanvasGroup",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1.0,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1
+       },
+       "Children": [
+        {
+         "Name": "UICorner",
+         "ClassName": "UICorner",
+         "Properties": {
+          "CornerRadius": {
+           "UDim": [
+            0.5,
+            0
+           ]
+          }
+         }
+        },
+        {
+         "Name": "UIStroke",
+         "ClassName": "UIStroke",
+         "Properties": {
+          "Color": [
+           0.102,
+           0.1059,
+           0.2275
+          ],
+          "Thickness": 3,
+          "ApplyStrokeMode": "Border"
+         },
+         "Attributes": {
+          "BaseThickness": 3
+         }
+        },
+        {
+         "Name": "Portrait",
+         "ClassName": "ImageLabel",
+         "Properties": {
+          "Position": {
+           "UDim2": [
+            [
+             -0.11,
+             0
+            ],
+            [
+             -0.11,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             1.22,
+             0
+            ],
+            [
+             1.22,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://83869260235970",
+          "ScaleType": "Stretch"
+         }
+        }
+       ]
+      },
+      {
+       "Name": "NameLabel",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           -0.14,
+           0
+          ],
+          [
+           1.08,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1.28,
+           0
+          ],
+          [
+           0.24,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Text": "DARK ELF",
+        "TextScaled": true,
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextXAlignment": "Center",
+        "FontFace": {
+         "Font": {
+          "family": "rbxasset://fonts/families/LuckiestGuy.json",
+          "weight": "Regular",
+          "style": "Normal"
+         }
+        }
+       },
+       "Children": [
+        {
+         "Name": "UIStroke",
+         "ClassName": "UIStroke",
+         "Properties": {
+          "Color": [
+           0.102,
+           0.1059,
+           0.2275
+          ],
+          "Thickness": 2.5,
+          "LineJoinMode": "Round"
+         },
+         "Attributes": {
+          "BaseThickness": 2.5
+         }
+        }
+       ]
       }
      ]
     },
@@ -2350,19 +5722,14 @@
      "Name": "RaceElf",
      "ClassName": "ImageButton",
      "Properties": {
-      "BorderSizePixel": 0,
-      "AnchorPoint": [
-       0.5,
-       0.5
-      ],
       "Position": {
        "UDim2": [
         [
-         0.1905,
+         0.2040358744394619,
          0
         ],
         [
-         0.5567,
+         0.6530920060331825,
          0
         ]
        ]
@@ -2370,29 +5737,36 @@
       "Size": {
        "UDim2": [
         [
-         0.295,
+         0.2242152466367713,
          0
         ],
         [
-         0,
+         0.15082956259426847,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
+      "AnchorPoint": [
+       0.5,
+       0.5
+      ],
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
       "BackgroundTransparency": 1,
-      "Image": "rbxassetid://77672055326942",
-      "ScaleType": "Fit",
-      "AutoButtonColor": false,
-      "ZIndex": 4
+      "Image": "",
+      "AutoButtonColor": false
      },
      "Children": [
       {
        "Name": "UIAspectRatioConstraint",
        "ClassName": "UIAspectRatioConstraint",
        "Properties": {
-        "AspectRatio": 1,
-        "AspectType": "ScaleWithParentSize",
-        "DominantAxis": "Width"
+        "AspectRatio": 1.0,
+        "AspectType": "FitWithinMaxSize"
        }
       },
       {
@@ -2401,6 +5775,182 @@
        "Properties": {
         "Scale": 1
        }
+      },
+      {
+       "Name": "Clip",
+       "ClassName": "CanvasGroup",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1.0,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1
+       },
+       "Children": [
+        {
+         "Name": "UICorner",
+         "ClassName": "UICorner",
+         "Properties": {
+          "CornerRadius": {
+           "UDim": [
+            0.5,
+            0
+           ]
+          }
+         }
+        },
+        {
+         "Name": "UIStroke",
+         "ClassName": "UIStroke",
+         "Properties": {
+          "Color": [
+           0.102,
+           0.1059,
+           0.2275
+          ],
+          "Thickness": 3,
+          "ApplyStrokeMode": "Border"
+         },
+         "Attributes": {
+          "BaseThickness": 3
+         }
+        },
+        {
+         "Name": "Portrait",
+         "ClassName": "ImageLabel",
+         "Properties": {
+          "Position": {
+           "UDim2": [
+            [
+             -0.11,
+             0
+            ],
+            [
+             -0.11,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             1.22,
+             0
+            ],
+            [
+             1.22,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://95143745376940",
+          "ScaleType": "Stretch"
+         }
+        }
+       ]
+      },
+      {
+       "Name": "NameLabel",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           -0.14,
+           0
+          ],
+          [
+           1.08,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1.28,
+           0
+          ],
+          [
+           0.24,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Text": "ELF",
+        "TextScaled": true,
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextXAlignment": "Center",
+        "FontFace": {
+         "Font": {
+          "family": "rbxasset://fonts/families/LuckiestGuy.json",
+          "weight": "Regular",
+          "style": "Normal"
+         }
+        }
+       },
+       "Children": [
+        {
+         "Name": "UIStroke",
+         "ClassName": "UIStroke",
+         "Properties": {
+          "Color": [
+           0.102,
+           0.1059,
+           0.2275
+          ],
+          "Thickness": 2.5,
+          "LineJoinMode": "Round"
+         },
+         "Attributes": {
+          "BaseThickness": 2.5
+         }
+        }
+       ]
       }
      ]
     },
@@ -2408,11 +5958,6 @@
      "Name": "RaceOrc",
      "ClassName": "ImageButton",
      "Properties": {
-      "BorderSizePixel": 0,
-      "AnchorPoint": [
-       0.5,
-       0.5
-      ],
       "Position": {
        "UDim2": [
         [
@@ -2420,7 +5965,7 @@
          0
         ],
         [
-         0.5567,
+         0.6530920060331825,
          0
         ]
        ]
@@ -2428,29 +5973,36 @@
       "Size": {
        "UDim2": [
         [
-         0.295,
+         0.2242152466367713,
          0
         ],
         [
-         0,
+         0.15082956259426847,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
+      "AnchorPoint": [
+       0.5,
+       0.5
+      ],
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
       "BackgroundTransparency": 1,
-      "Image": "rbxassetid://92818431714100",
-      "ScaleType": "Fit",
-      "AutoButtonColor": false,
-      "ZIndex": 4
+      "Image": "",
+      "AutoButtonColor": false
      },
      "Children": [
       {
        "Name": "UIAspectRatioConstraint",
        "ClassName": "UIAspectRatioConstraint",
        "Properties": {
-        "AspectRatio": 1,
-        "AspectType": "ScaleWithParentSize",
-        "DominantAxis": "Width"
+        "AspectRatio": 1.0,
+        "AspectType": "FitWithinMaxSize"
        }
       },
       {
@@ -2459,6 +6011,182 @@
        "Properties": {
         "Scale": 1
        }
+      },
+      {
+       "Name": "Clip",
+       "ClassName": "CanvasGroup",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1.0,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1
+       },
+       "Children": [
+        {
+         "Name": "UICorner",
+         "ClassName": "UICorner",
+         "Properties": {
+          "CornerRadius": {
+           "UDim": [
+            0.5,
+            0
+           ]
+          }
+         }
+        },
+        {
+         "Name": "UIStroke",
+         "ClassName": "UIStroke",
+         "Properties": {
+          "Color": [
+           0.102,
+           0.1059,
+           0.2275
+          ],
+          "Thickness": 3,
+          "ApplyStrokeMode": "Border"
+         },
+         "Attributes": {
+          "BaseThickness": 3
+         }
+        },
+        {
+         "Name": "Portrait",
+         "ClassName": "ImageLabel",
+         "Properties": {
+          "Position": {
+           "UDim2": [
+            [
+             -0.11,
+             0
+            ],
+            [
+             -0.11,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             1.22,
+             0
+            ],
+            [
+             1.22,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://126272805471374",
+          "ScaleType": "Stretch"
+         }
+        }
+       ]
+      },
+      {
+       "Name": "NameLabel",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           -0.14,
+           0
+          ],
+          [
+           1.08,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1.28,
+           0
+          ],
+          [
+           0.24,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Text": "ORC",
+        "TextScaled": true,
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextXAlignment": "Center",
+        "FontFace": {
+         "Font": {
+          "family": "rbxasset://fonts/families/LuckiestGuy.json",
+          "weight": "Regular",
+          "style": "Normal"
+         }
+        }
+       },
+       "Children": [
+        {
+         "Name": "UIStroke",
+         "ClassName": "UIStroke",
+         "Properties": {
+          "Color": [
+           0.102,
+           0.1059,
+           0.2275
+          ],
+          "Thickness": 2.5,
+          "LineJoinMode": "Round"
+         },
+         "Attributes": {
+          "BaseThickness": 2.5
+         }
+        }
+       ]
       }
      ]
     },
@@ -2466,19 +6194,14 @@
      "Name": "RaceGoblin",
      "ClassName": "ImageButton",
      "Properties": {
-      "BorderSizePixel": 0,
-      "AnchorPoint": [
-       0.5,
-       0.5
-      ],
       "Position": {
        "UDim2": [
         [
-         0.8095,
+         0.7937219730941704,
          0
         ],
         [
-         0.5567,
+         0.6530920060331825,
          0
         ]
        ]
@@ -2486,29 +6209,36 @@
       "Size": {
        "UDim2": [
         [
-         0.295,
+         0.2242152466367713,
          0
         ],
         [
-         0,
+         0.15082956259426847,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
+      "AnchorPoint": [
+       0.5,
+       0.5
+      ],
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
       "BackgroundTransparency": 1,
-      "Image": "rbxassetid://134109692846702",
-      "ScaleType": "Fit",
-      "AutoButtonColor": false,
-      "ZIndex": 4
+      "Image": "",
+      "AutoButtonColor": false
      },
      "Children": [
       {
        "Name": "UIAspectRatioConstraint",
        "ClassName": "UIAspectRatioConstraint",
        "Properties": {
-        "AspectRatio": 1,
-        "AspectType": "ScaleWithParentSize",
-        "DominantAxis": "Width"
+        "AspectRatio": 1.0,
+        "AspectType": "FitWithinMaxSize"
        }
       },
       {
@@ -2517,6 +6247,182 @@
        "Properties": {
         "Scale": 1
        }
+      },
+      {
+       "Name": "Clip",
+       "ClassName": "CanvasGroup",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1.0,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1
+       },
+       "Children": [
+        {
+         "Name": "UICorner",
+         "ClassName": "UICorner",
+         "Properties": {
+          "CornerRadius": {
+           "UDim": [
+            0.5,
+            0
+           ]
+          }
+         }
+        },
+        {
+         "Name": "UIStroke",
+         "ClassName": "UIStroke",
+         "Properties": {
+          "Color": [
+           0.102,
+           0.1059,
+           0.2275
+          ],
+          "Thickness": 3,
+          "ApplyStrokeMode": "Border"
+         },
+         "Attributes": {
+          "BaseThickness": 3
+         }
+        },
+        {
+         "Name": "Portrait",
+         "ClassName": "ImageLabel",
+         "Properties": {
+          "Position": {
+           "UDim2": [
+            [
+             -0.11,
+             0
+            ],
+            [
+             -0.11,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             1.22,
+             0
+            ],
+            [
+             1.22,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://86847102484621",
+          "ScaleType": "Stretch"
+         }
+        }
+       ]
+      },
+      {
+       "Name": "NameLabel",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           -0.14,
+           0
+          ],
+          [
+           1.08,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1.28,
+           0
+          ],
+          [
+           0.24,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Text": "GOBLIN",
+        "TextScaled": true,
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextXAlignment": "Center",
+        "FontFace": {
+         "Font": {
+          "family": "rbxasset://fonts/families/LuckiestGuy.json",
+          "weight": "Regular",
+          "style": "Normal"
+         }
+        }
+       },
+       "Children": [
+        {
+         "Name": "UIStroke",
+         "ClassName": "UIStroke",
+         "Properties": {
+          "Color": [
+           0.102,
+           0.1059,
+           0.2275
+          ],
+          "Thickness": 2.5,
+          "LineJoinMode": "Round"
+         },
+         "Attributes": {
+          "BaseThickness": 2.5
+         }
+        }
+       ]
       }
      ]
     },
@@ -2524,11 +6430,6 @@
      "Name": "RaceDemigod",
      "ClassName": "ImageButton",
      "Properties": {
-      "BorderSizePixel": 0,
-      "AnchorPoint": [
-       0.5,
-       0.5
-      ],
       "Position": {
        "UDim2": [
         [
@@ -2536,7 +6437,7 @@
          0
         ],
         [
-         0.7967,
+         0.8567119155354449,
          0
         ]
        ]
@@ -2544,29 +6445,36 @@
       "Size": {
        "UDim2": [
         [
-         0.295,
+         0.2242152466367713,
          0
         ],
         [
-         0,
+         0.15082956259426847,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
+      "AnchorPoint": [
+       0.5,
+       0.5
+      ],
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
       "BackgroundTransparency": 1,
-      "Image": "rbxassetid://74172135014587",
-      "ScaleType": "Fit",
-      "AutoButtonColor": false,
-      "ZIndex": 4
+      "Image": "",
+      "AutoButtonColor": false
      },
      "Children": [
       {
        "Name": "UIAspectRatioConstraint",
        "ClassName": "UIAspectRatioConstraint",
        "Properties": {
-        "AspectRatio": 1,
-        "AspectType": "ScaleWithParentSize",
-        "DominantAxis": "Width"
+        "AspectRatio": 1.0,
+        "AspectType": "FitWithinMaxSize"
        }
       },
       {
@@ -2575,22 +6483,282 @@
        "Properties": {
         "Scale": 1
        }
+      },
+      {
+       "Name": "Clip",
+       "ClassName": "CanvasGroup",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1.0,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "GroupColor3": [
+         0.6039,
+         0.6039,
+         0.651
+        ]
+       },
+       "Children": [
+        {
+         "Name": "UICorner",
+         "ClassName": "UICorner",
+         "Properties": {
+          "CornerRadius": {
+           "UDim": [
+            0.5,
+            0
+           ]
+          }
+         }
+        },
+        {
+         "Name": "UIStroke",
+         "ClassName": "UIStroke",
+         "Properties": {
+          "Color": [
+           0.102,
+           0.1059,
+           0.2275
+          ],
+          "Thickness": 3,
+          "ApplyStrokeMode": "Border"
+         },
+         "Attributes": {
+          "BaseThickness": 3
+         }
+        },
+        {
+         "Name": "Portrait",
+         "ClassName": "ImageLabel",
+         "Properties": {
+          "Position": {
+           "UDim2": [
+            [
+             -0.11,
+             0
+            ],
+            [
+             -0.11,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             1.22,
+             0
+            ],
+            [
+             1.22,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Image": "rbxassetid://91733732651315",
+          "ScaleType": "Stretch"
+         }
+        }
+       ]
+      },
+      {
+       "Name": "Lock",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.31,
+           0
+          ],
+          [
+           0.26,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.38,
+           0
+          ],
+          [
+           0.49,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://79616650791058",
+        "ScaleType": "Stretch"
+       }
+      },
+      {
+       "Name": "PremiumBadge",
+       "ClassName": "ImageLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           -0.08,
+           0
+          ],
+          [
+           1.0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1.16,
+           0
+          ],
+          [
+           0.41,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "BackgroundTransparency": 1,
+        "Image": "rbxassetid://140377910709309",
+        "ScaleType": "Stretch"
+       },
+       "Children": [
+        {
+         "Name": "Text",
+         "ClassName": "TextLabel",
+         "Properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.10344827586206896,
+             0
+            ],
+            [
+             0.1951219512195122,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.7931034482758621,
+             0
+            ],
+            [
+             0.5853658536585366,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "BackgroundTransparency": 1,
+          "Text": "PREMIUM",
+          "TextScaled": true,
+          "TextColor3": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "TextXAlignment": "Center",
+          "FontFace": {
+           "Font": {
+            "family": "rbxasset://fonts/families/LuckiestGuy.json",
+            "weight": "Regular",
+            "style": "Normal"
+           }
+          }
+         },
+         "Children": [
+          {
+           "Name": "UIStroke",
+           "ClassName": "UIStroke",
+           "Properties": {
+            "Color": [
+             0.102,
+             0.1059,
+             0.2275
+            ],
+            "Thickness": 2,
+            "LineJoinMode": "Round"
+           },
+           "Attributes": {
+            "BaseThickness": 2
+           }
+          }
+         ]
+        }
+       ]
       }
      ]
     },
     {
-     "Name": "DemigodLock",
-     "ClassName": "TextLabel",
+     "Name": "SelectedRing",
+     "ClassName": "ImageLabel",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.3,
+         0.5,
          0
         ],
         [
-         0.885,
+         0.4464555052790347,
          0
         ]
        ]
@@ -2598,58 +6766,30 @@
       "Size": {
        "UDim2": [
         [
-         0.4,
+         0.2556053811659193,
          0
         ],
         [
-         0.05,
+         0.17194570135746606,
          0
         ]
        ]
       },
-      "BackgroundTransparency": 1,
-      "Text": "PREMIUM",
-      "TextColor3": [
-       1.0,
-       0.8235,
-       0.251
+      "BorderSizePixel": 0,
+      "AnchorPoint": [
+       0.5,
+       0.5
       ],
-      "FontFace": {
-       "Font": {
-        "family": "rbxasset://fonts/families/LuckiestGuy.json",
-        "weight": "Regular",
-        "style": "Normal"
-       }
-      },
-      "TextScaled": true,
-      "TextXAlignment": "Center",
-      "TextYAlignment": "Center",
-      "ZIndex": 5
-     },
-     "Children": [
-      {
-       "Name": "UITextSizeConstraint",
-       "ClassName": "UITextSizeConstraint",
-       "Properties": {
-        "MaxTextSize": 20,
-        "MinTextSize": 6
-       }
-      },
-      {
-       "Name": "UIStroke",
-       "ClassName": "UIStroke",
-       "Properties": {
-        "Color": [
-         0.102,
-         0.0784,
-         0.0627
-        ],
-        "Thickness": 2,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Contextual"
-       }
-      }
-     ]
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "BackgroundTransparency": 1,
+      "ZIndex": 2,
+      "Image": "rbxassetid://109564267833665",
+      "ScaleType": "Stretch"
+     }
     }
    ]
   },
@@ -2657,19 +6797,14 @@
    "Name": "ArrowLeft",
    "ClassName": "ImageButton",
    "Properties": {
-    "BorderSizePixel": 0,
-    "AnchorPoint": [
-     0.5,
-     0.5
-    ],
     "Position": {
      "UDim2": [
       [
-       0.335,
+       0.33958333333333335,
        0
       ],
       [
-       0.79,
+       0.7824074074074074,
        0
       ]
      ]
@@ -2677,29 +6812,37 @@
     "Size": {
      "UDim2": [
       [
-       0.075,
+       0.06041666666666667,
        0
       ],
       [
-       0,
+       0.10740740740740741,
        0
       ]
      ]
     },
+    "BorderSizePixel": 0,
+    "AnchorPoint": [
+     0.5,
+     0.5
+    ],
+    "BackgroundColor3": [
+     1.0,
+     1.0,
+     1.0
+    ],
     "BackgroundTransparency": 1,
-    "Image": "rbxassetid://115725386266416",
-    "ScaleType": "Fit",
-    "AutoButtonColor": false,
-    "ZIndex": 3
+    "ZIndex": 3,
+    "Image": "rbxassetid://95913901482379",
+    "ScaleType": "Stretch"
    },
    "Children": [
     {
      "Name": "UIAspectRatioConstraint",
      "ClassName": "UIAspectRatioConstraint",
      "Properties": {
-      "AspectRatio": 1.0492,
-      "AspectType": "ScaleWithParentSize",
-      "DominantAxis": "Width"
+      "AspectRatio": 1.0,
+      "AspectType": "FitWithinMaxSize"
      }
     },
     {
@@ -2715,19 +6858,14 @@
    "Name": "ArrowRight",
    "ClassName": "ImageButton",
    "Properties": {
-    "BorderSizePixel": 0,
-    "AnchorPoint": [
-     0.5,
-     0.5
-    ],
     "Position": {
      "UDim2": [
       [
-       0.665,
+       0.6604166666666667,
        0
       ],
       [
-       0.79,
+       0.7824074074074074,
        0
       ]
      ]
@@ -2735,29 +6873,37 @@
     "Size": {
      "UDim2": [
       [
-       0.075,
+       0.06041666666666667,
        0
       ],
       [
-       0,
+       0.10740740740740741,
        0
       ]
      ]
     },
+    "BorderSizePixel": 0,
+    "AnchorPoint": [
+     0.5,
+     0.5
+    ],
+    "BackgroundColor3": [
+     1.0,
+     1.0,
+     1.0
+    ],
     "BackgroundTransparency": 1,
-    "Image": "rbxassetid://82698382639390",
-    "ScaleType": "Fit",
-    "AutoButtonColor": false,
-    "ZIndex": 3
+    "ZIndex": 3,
+    "Image": "rbxassetid://129366436334289",
+    "ScaleType": "Stretch"
    },
    "Children": [
     {
      "Name": "UIAspectRatioConstraint",
      "ClassName": "UIAspectRatioConstraint",
      "Properties": {
-      "AspectRatio": 1.0492,
-      "AspectType": "ScaleWithParentSize",
-      "DominantAxis": "Width"
+      "AspectRatio": 1.0,
+      "AspectType": "FitWithinMaxSize"
      }
     },
     {
@@ -2770,22 +6916,17 @@
    ]
   },
   {
-   "Name": "PlayButton",
-   "ClassName": "ImageButton",
+   "Name": "Dots",
+   "ClassName": "Frame",
    "Properties": {
-    "BorderSizePixel": 0,
-    "AnchorPoint": [
-     0.5,
-     1
-    ],
     "Position": {
      "UDim2": [
       [
-       0.5,
+       0.49973958333333335,
        0
       ],
       [
-       0.975,
+       0.8175925925925925,
        0
       ]
      ]
@@ -2793,19 +6934,26 @@
     "Size": {
      "UDim2": [
       [
-       0.23,
+       0.06510416666666667,
        0
       ],
       [
-       0,
+       0.02962962962962963,
        0
       ]
      ]
     },
+    "BorderSizePixel": 0,
+    "AnchorPoint": [
+     0.5,
+     0.5
+    ],
+    "BackgroundColor3": [
+     1.0,
+     1.0,
+     1.0
+    ],
     "BackgroundTransparency": 1,
-    "Image": "rbxassetid://79657673395787",
-    "ScaleType": "Fit",
-    "AutoButtonColor": false,
     "ZIndex": 3
    },
    "Children": [
@@ -2813,9 +6961,179 @@
      "Name": "UIAspectRatioConstraint",
      "ClassName": "UIAspectRatioConstraint",
      "Properties": {
-      "AspectRatio": 2.8319,
-      "AspectType": "ScaleWithParentSize",
-      "DominantAxis": "Width"
+      "AspectRatio": 3.9062,
+      "AspectType": "FitWithinMaxSize"
+     }
+    },
+    {
+     "Name": "Dot1",
+     "ClassName": "ImageLabel",
+     "Properties": {
+      "Position": {
+       "UDim2": [
+        [
+         0.016,
+         0
+        ],
+        [
+         0.0625,
+         0
+        ]
+       ]
+      },
+      "Size": {
+       "UDim2": [
+        [
+         0.224,
+         0
+        ],
+        [
+         0.875,
+         0
+        ]
+       ]
+      },
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "BackgroundTransparency": 1,
+      "Image": "rbxassetid://105952585475456",
+      "ScaleType": "Stretch"
+     }
+    },
+    {
+     "Name": "Dot2",
+     "ClassName": "ImageLabel",
+     "Properties": {
+      "Position": {
+       "UDim2": [
+        [
+         0.392,
+         0
+        ],
+        [
+         0.0625,
+         0
+        ]
+       ]
+      },
+      "Size": {
+       "UDim2": [
+        [
+         0.224,
+         0
+        ],
+        [
+         0.875,
+         0
+        ]
+       ]
+      },
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "BackgroundTransparency": 1,
+      "Image": "rbxassetid://120788460562687",
+      "ScaleType": "Stretch"
+     }
+    },
+    {
+     "Name": "Dot3",
+     "ClassName": "ImageLabel",
+     "Properties": {
+      "Position": {
+       "UDim2": [
+        [
+         0.768,
+         0
+        ],
+        [
+         0.0625,
+         0
+        ]
+       ]
+      },
+      "Size": {
+       "UDim2": [
+        [
+         0.224,
+         0
+        ],
+        [
+         0.875,
+         0
+        ]
+       ]
+      },
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "BackgroundTransparency": 1,
+      "Image": "rbxassetid://120788460562687",
+      "ScaleType": "Stretch"
+     }
+    }
+   ]
+  },
+  {
+   "Name": "PlayButton",
+   "ClassName": "ImageButton",
+   "Properties": {
+    "Position": {
+     "UDim2": [
+      [
+       0.5,
+       0
+      ],
+      [
+       0.9648148148148148,
+       0
+      ]
+     ]
+    },
+    "Size": {
+     "UDim2": [
+      [
+       0.22916666666666666,
+       0
+      ],
+      [
+       0.11537905092592593,
+       0
+      ]
+     ]
+    },
+    "BorderSizePixel": 0,
+    "AnchorPoint": [
+     0.5,
+     1
+    ],
+    "BackgroundColor3": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "BackgroundTransparency": 1,
+    "ZIndex": 3,
+    "Image": "rbxassetid://82119801383062",
+    "ScaleType": "Stretch"
+   },
+   "Children": [
+    {
+     "Name": "UIAspectRatioConstraint",
+     "ClassName": "UIAspectRatioConstraint",
+     "Properties": {
+      "AspectRatio": 3.531,
+      "AspectType": "FitWithinMaxSize"
      }
     },
     {
@@ -2829,15 +7147,14 @@
      "Name": "Label",
      "ClassName": "TextLabel",
      "Properties": {
-      "BorderSizePixel": 0,
       "Position": {
        "UDim2": [
         [
-         0.1,
+         0.15,
          0
         ],
         [
-         0.18,
+         0.14,
          0
         ]
        ]
@@ -2845,55 +7162,53 @@
       "Size": {
        "UDim2": [
         [
-         0.8,
+         0.7,
          0
         ],
         [
-         0.56,
+         0.62,
          0
         ]
        ]
       },
+      "BorderSizePixel": 0,
+      "BackgroundColor3": [
+       1.0,
+       1.0,
+       1.0
+      ],
       "BackgroundTransparency": 1,
       "Text": "PLAY",
+      "TextScaled": true,
       "TextColor3": [
        1.0,
        1.0,
        1.0
       ],
+      "TextXAlignment": "Center",
       "FontFace": {
        "Font": {
         "family": "rbxasset://fonts/families/LuckiestGuy.json",
         "weight": "Regular",
         "style": "Normal"
        }
-      },
-      "TextScaled": true,
-      "TextXAlignment": "Center",
-      "TextYAlignment": "Center",
-      "ZIndex": 4
+      }
      },
      "Children": [
-      {
-       "Name": "UITextSizeConstraint",
-       "ClassName": "UITextSizeConstraint",
-       "Properties": {
-        "MaxTextSize": 60,
-        "MinTextSize": 6
-       }
-      },
       {
        "Name": "UIStroke",
        "ClassName": "UIStroke",
        "Properties": {
         "Color": [
          0.102,
-         0.0784,
-         0.0627
+         0.1059,
+         0.2275
         ],
         "Thickness": 4,
-        "LineJoinMode": "Round",
-        "ApplyStrokeMode": "Contextual"
+        "LineJoinMode": "Round"
+       },
+       "Attributes": {
+        "BaseThickness": 4
        }
       }
      ]

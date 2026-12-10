@@ -16,8 +16,10 @@ drewno, jasnoszara podłoga, szary kamień podestu i kominka), cienki brązowy k
 pierścienie przy podeście szare z jednym złotym paskiem (Paweł: bez kolorowych pasków). Girlanda, rośliny i ukośne
 belki z wersji 2 wypadły — nie ma ich na referencji.
 
-To OSOBNA makieta: kontener Workspace/WyborKlasyJasnaPodglad stoi 200 studów za prawdziwą salą (Workspace/WyborKlasy),
-której ani jej generatora (swiat/wybor_klasy) ten plik nie zmienia. Gra tej makiety nie używa.
+Od 10.12.2026 (Paweł: „zamieniamy starą salkę” na tę z makiety) to SALA W GRZE: kontener Workspace/WyborKlasy
+w (0, 400, 4000), w miejscu starej sali. Stara sala (swiat/wybor_klasy) zostaje w repo jako źródło rekwizytów i podestu
+(importowanych niżej) i da się ją odbudować: python tools/studio_buduj.py swiat/wybor_klasy/czesci.json --obrysy.
+Po budowie: python tools/studio/sala_jasna_swiatla.luau (światła, snop, pyłki, grupy trwałe przy streamingu).
 
 Co inaczej niż w dzisiejszej sali: dzień zamiast nocy (niebo z chmurami za oknem), sala na wprost kamery (bez obrotu
 22°), okno z trzema łukami na środku za podestem, kremowy tynk, miodowe drewno, błękitny kamień, jasna podłoga,
@@ -39,8 +41,8 @@ if REPO not in sys.path:
 from swiat.biblioteka.scena import Scena  # noqa: E402
 from swiat.wybor_klasy import generuj as stara  # noqa: E402  (rekwizyty i podest z dzisiejszej sali, bez zmian w niej)
 
-KONTENER = "Workspace/WyborKlasyJasnaPodglad"
-PRZESUNIECIE = (0.0, 400.0, 4200.0)          # 200 studów za prawdziwą salą (ta stoi w (0, 400, 4000))
+KONTENER = "Workspace/WyborKlasy"               # sala w grze od 10.12.2026 (wcześniej podgląd WyborKlasyJasnaPodglad)
+PRZESUNIECIE = (0.0, 400.0, 4000.0)          # środek podestu = ClassData.Scene.center (bez wysokości blatu)
 KAMERA = stara.KAMERA
 W, TYL, PRZOD, WYS = 20.0, 15.0, 26.0, 15.0
 COKOL = 2.2                                  # niski cokół z niebieskiego kamienia
@@ -592,7 +594,7 @@ def main():
     s = Scena(KONTENER, paleta=PALETA)
     with s.uklad(pos=PRZESUNIECIE):
         buduj(s)
-    s.obrysy = []                                                      # bez Highlightów w podglądzie (limit 31 w silniku)
+    s.obrysy = []                                                      # bez Highlightów (limit 31 w silniku; kontur z podkładek)
     s.zapisz(os.path.join(TU, "czesci.json"))
     px, py, pz = PRZESUNIECIE
     (kx, ky, kz), (cx, cy, cz) = KAMERA
