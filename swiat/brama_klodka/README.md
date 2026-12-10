@@ -104,7 +104,8 @@ Uwaga: zmiana modułu przesunęła wspólny los generatora, więc cztery kostki 
 | `zrodla/SerwerBramy.server.luau` | serwer: profil, klucz, walidacja i zapis otwarcia, atrybuty gracza, haczyki testowe |
 | `zrodla/KlientBramy.client.luau` | klient: łańcuchy i kłódka, podpowiedź „Unlock”, wyskok z kluczem, wyłączenie teleportu lokalnie, start scenki |
 | `zrodla/ScenkaBramy.luau` | scenka (kamera, dymek, klucz, kłódka, łańcuchy, skrzydła obracane na zawiasach; modele z Blendera, dźwięki, dalszy ciąg scenki króla od przekręcenia) |
-| `zrodla/KrolBramy.luau`, `zrodla/KotScenki.luau`, `zrodla/RigKrola.luau`, `dane_krola.py` | król przy bramie i scenka „król daje klucz”, kot gracza i klipy łap, rig króla (wygenerowany z `swiat/postacie/npc_krol.py`) |
+| `zrodla/KrolBramy.luau`, `zrodla/KotScenki.luau`, `zrodla/RigKrola.luau`, `dane_krola.py` | król przy bramie i scenka „król daje klucz”, kot gracza i klipy łap, rig króla (wygenerowany z `swiat/postacie/npc_krol.py`). Od 10.12.2026 klipy łap (`lapie`, `skok`, `wisi`, `machanie`) `KotScenki` liczy sam i wpisuje w stawy kota po symulacji — działa też w opublikowanej grze (dawniej sekwencje rejestrowane w Studio na awatarze) |
+| `testy/proba_klipow_kota.py` | próba w Play gestów kota w obu pakietach (`BramaKlodka`, `BramyKrain`): pozy z danych kontra prawdziwy Animator, gest na żywym kocie, wygaszenie (G01–G05) |
 | `testy/proba_krola.py` | próba scenki króla w Play z filmem (K01–K07) i — z `--bramy-krain` — bramy do Bagna (B01–B08; `--bez-okna` nie wysuwa okna Studio, zrzuty i film tylko gdy okno w tle rysuje) |
 | `zbuduj.py` | budowa kontenera `Workspace/BramaKlodka` w Studio: `--sucho`, `--skrypty`, `--usun`, `--publikacja`, `--studio` |
 | `przebuduj_brame.py` | przebudowa w Studio tylko modelu bramy z `swiat/miasteczko_bazar/czesci.json` (bez ruszania reszty miasteczka), punkty ChangeHistory |
@@ -126,6 +127,7 @@ python -B swiat/brama_klodka/przejscie_studio.py --sprawdz   # przejście do Las
 python -B swiat/brama_klodka/przejscie_studio.py            # łatka przejścia w Studio (Edit)
 python -B swiat/brama_klodka/testy/proba_przejscia.py <folder poza repo>   # próba przejścia w Play
 python -B swiat/brama_klodka/testy/proba_play.py <folder poza repo>   # próba w Play (magazyn próby)
+python -B swiat/brama_klodka/testy/proba_klipow_kota.py --studio <id>   # gesty kota w scenkach bram (po zmianie KotScenki)
 ```
 Haczyk próby: atrybut kontenera `ScenaPauza` (liczba) zatrzymuje zegar scenki w danej sekundzie (zrzuty powtarzalne); klient ustawia `ScenaCzas`.
 

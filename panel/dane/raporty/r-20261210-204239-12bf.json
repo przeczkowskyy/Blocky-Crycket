@@ -1,0 +1,27 @@
+{
+ "id": "r-20261210-204239-12bf",
+ "tytul": "Scenki bram: kot znów łapie klucz i macha królowi, także w opublikowanej grze",
+ "opis_md": "**W scence bramy kot znów łapie klucz, skacze, wisi na nim i macha królowi — także w opublikowanej grze.**\n\n- **Co było nie tak:** gesty kota w scenkach bram działały tylko w Studio. W opublikowanej grze kot przez całą scenkę stał sztywno.\n- **Co jest teraz:** gesty liczy sama gra i wpisuje je prosto w stawy kota. Gest płynnie przechodzi w zwykły ruch kota i z powrotem; ogon i uszy ruszają się dalej. Dotyczy scenki „król daje klucz” i bram do Bagna, Dżungli i Pustyni.\n- **Próby w Play:** gesty 9 z 9 (pozy zgodne z animatorem Roblox, różnica najwyżej 1,9° w połowie dużego wymachu); pełna scenka króla i bramy Bagna 16 z 16; konsola bez błędów.\n\n**Film:** scenka „król daje klucz” nagrana w Studio na nowych gestach (kot łapie klucz, skacze i wisi na nim, macha na pożegnanie).\n\nTo zamyka po mojej stronie blokadę „animacje kota w świecie”: ruch kota i gesty scenek grają z danych, wgrywanie animacji na konto nie jest potrzebne. **Zostaje sprawdzenie na telefonie** — czy kot chodzi płynnie i czy scenka bramy wygląda jak na filmie.\n\nPliku Pawła nie ruszałem; zmiana jest w pakiecie bramy (`KotScenki`).\n\nW opublikowanej grze od 20:40 (dziesiąta publikacja).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-10T20:42:39+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/brama_klodka/zrodla/KotScenki.luau",
+   "etykieta": "KotScenki.luau"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/brama_klodka/testy/proba_klipow_kota.py",
+   "etykieta": "proba_klipow_kota.py"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}
