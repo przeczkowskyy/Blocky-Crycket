@@ -314,6 +314,8 @@ def main():
     ile = rozsyp(P, rnd)
     zywoplot(P)
     detale.drewno(P)                 # po drogowskazie i rekwizytach: kreski na drewnie
+    kepy = detale.reszta(P, Z_SR + DZ)   # kreski na kamieniach, wodzie, ścieżce, lampionach, grzybach; więcej trawy
+    print("dodatkowe kępy trawy: %d" % kepy)
     wynik = {"wersja": 1, "generator": "biblioteka-v2", "grupy": P.grupy, "materialy": d["materialy"],
              "czesci": P.czesci}
     with open(WYJ, "w", encoding="utf-8") as f:

@@ -287,3 +287,231 @@ def wszystko(P, x0, x1, z_sr, pole):
     trawa(P)
     kamyki(P)
     # obrzeże ścieżki z kamyków wyłączone (Paweł: za dużo kamyczków na trawie)
+
+
+# ---------------------------------------------------------------- reszta obiektów (Paweł 10.12: „na reszcie obiektów,
+# nie tylko drewnie, porysować szczególiki i dodać trochę więcej kęp trawy”)
+def jasniej(kol, k=1.15):
+    return "%02X%02X%02X" % tuple(min(255, round(int(kol[i:i + 2], 16) * k + 18)) for i in (0, 2, 4))
+
+
+def _swiat(gr, poz, ry, roz, kol, nazwa, ks=0, cechy=3):
+    return [ks, gr, round(poz[0], 3), round(poz[1], 3), round(poz[2], 3), 0.0, round(ry, 3), 0.0,
+            round(roz[0], 3), round(roz[1], 3), round(roz[2], 3), kol, 0, 0.0, nazwa, cechy]
+
+
+def _wierzch(c, u, v, nad=0.02):
+    """Punkt na górnej ścianie części: blok → lokalne +Y, walec z rz≈90° → lokalne +X (oś walca pionowo)."""
+    if c[0] == 2:
+        return w_swiat(c, (c[8] / 2 + nad, u, v))
+    return w_swiat(c, (u, c[9] / 2 + nad, v))
+
+
+def kamienie(P):
+    """Skały muru i głaz: poziome warstwy i pionowe pęknięcia na ścianach; płyty kamienne: fugi (blok) albo pierścień
+    (krąg); okrągłe kamienie: jasny połysk u góry — jak kamień w miasteczku."""
+    gr = P.grupa("Detale/Kamienie")
+    rnd = random.Random(31)
+    nowe = []
+    for c in P.czesci:
+        n = c[14]
+        if c[0] == 0 and n in ("Skała muru", "Głaz"):
+            sx, sy, sz = c[8], c[9], c[10]
+            gr_l = 0.3 if sy > 10 else 0.16
+            kreska = ciemniej(c[11], 0.82)
+            for h in (-0.28, 0.12):
+                for s in (-1, 1):
+                    nowe.append(nowa(c, (rnd.uniform(-0.1, 0.1) * sx, h * sy, s * (sz / 2 + 0.03)),
+                                     (sx * rnd.uniform(0.45, 0.7), gr_l, 0.08), kreska, "Kamień warstwa", gr))
+                    nowe.append(nowa(c, (s * (sx / 2 + 0.03), h * sy, rnd.uniform(-0.1, 0.1) * sz),
+                                     (0.08, gr_l, sz * rnd.uniform(0.45, 0.7)), kreska, "Kamień warstwa", gr))
+            for s in (-1, 1):                               # pionowe pęknięcia
+                nowe.append(nowa(c, (rnd.uniform(-0.3, 0.3) * sx, -0.05 * sy, s * (sz / 2 + 0.04)),
+                                 (gr_l * 0.9, sy * 0.3, 0.08), kreska, "Kamień pęknięcie", gr))
+            if n == "Głaz":
+                nowe.append(nowa(c, (sx * 0.1, sy / 2 + 0.03, 0), (sx * 0.5, 0.06, 0.16), kreska, "Kamień pęknięcie", gr))
+        elif n == "Płyta kamienna" and c[0] == 0:
+            kreska = ciemniej(c[11], 0.8)
+            for t in (-1 / 6, 1 / 6):                       # fugi: płyta 3 × 3
+                nowe.append(nowa(c, (0, c[9] / 2 + 0.02, t * c[10] * 2), (c[8] * 0.96, 0.05, 0.14), kreska, "Fuga", gr))
+                nowe.append(nowa(c, (t * c[8] * 2, c[9] / 2 + 0.02, 0), (0.14, 0.05, c[10] * 0.96), kreska, "Fuga", gr))
+        elif n == "Płyta kamienna" and c[0] == 2:
+            d = c[9]
+            nowe.append(nowa(c, (c[8] / 2 + 0.02, 0, 0), (0.04, d * 0.66, d * 0.66), ciemniej(c[11], 0.8), "Płyta pierścień",
+                             gr, ks=2))
+            nowe.append(nowa(c, (c[8] / 2 + 0.04, 0, 0), (0.04, d * 0.6, d * 0.6), c[11], "Płyta środek", gr, ks=2))
+        elif c[0] == 1 and n in ("Kamień", "Kamień brodu"):
+            d = c[8]
+            nowe.append(_swiat(gr, (c[2] - d * 0.12, c[3] + d * 0.3, c[4] + d * 0.1), 0, (d * 0.36,) * 3,
+                               jasniej(c[11], 1.08), "Kamień połysk", ks=1))
+    P.czesci.extend(nowe)
+
+
+def woda(P):
+    """Jasne refleksy na wodzie: jedna para krótkich kresek na kawałek strumienia; bliki wody z mapy jasnoniebieskie."""
+    gr = P.grupa("Detale/Woda")
+    rnd = random.Random(41)
+    nowe = []
+    for c in P.czesci:
+        if c[14] == "Blik" and "/Woda" in P.grupy[c[1]]:
+            c[11] = "E8F8FF"                            # blik wody z mapy: po przekolorowaniu był beżowy
+        if c[14] == "Żwir" and "/Woda" in P.grupy[c[1]]:
+            c[14] = "Żwir usuń"                         # beżowe płaskie prostokąty w strumieniu (wyglądały jak deski)
+            continue
+        if c[14] != "Woda" or c[0] not in (0, 2):
+            continue
+        r = (c[9] if c[0] == 2 else min(c[8], c[10])) * 0.3
+        for _ in range(1):
+            p = _wierzch(c, rnd.uniform(-r, r), rnd.uniform(-r, r))
+            dl = rnd.uniform(1.2, 2.4)
+            nowe.append(_swiat(gr, p, c[6] + rnd.uniform(-0.4, 0.4), (dl, 0.04, 0.2), "E8F8FF", "Woda refleks"))
+            nowe.append(_swiat(gr, (p[0] + 0.5, p[1], p[2] + 0.45), c[6] + rnd.uniform(-0.4, 0.4), (dl * 0.45, 0.04, 0.16),
+                               "CFEFFF", "Woda refleks"))
+    P.czesci[:] = [c for c in P.czesci if c[14] != "Żwir usuń"] + nowe
+
+
+def sciezka(P):
+    """Ścieżka: krótkie ciemniejsze rysy i jaśniejsze plamki ubitej ziemi (płaskie, bez kamyków — Paweł: za dużo kamyczków)."""
+    gr = P.grupa("Detale/Sciezka")
+    rnd = random.Random(51)
+    nowe = []
+    for c in P.czesci:
+        if c[14] != "Ścieżka" or c[0] not in (0, 2):
+            continue
+        if c[0] == 2:
+            ru = rv = c[9] / 2 * 0.6
+        else:
+            ru, rv = c[8] / 2 * 0.7, c[10] / 2 * 0.8
+        for k in range(3):
+            p = _wierzch(c, rnd.uniform(-ru, ru), rnd.uniform(-rv, rv), nad=0.01)
+            if k < 2:
+                nowe.append(_swiat(gr, p, rnd.uniform(0, math.pi), (rnd.uniform(0.8, 1.4), 0.04, 0.13),
+                                   ciemniej(c[11], 0.84), "Ścieżka rysa"))
+            else:
+                nowe.append(_swiat(gr, p, rnd.uniform(0, math.pi), (rnd.uniform(0.6, 0.9), 0.04, rnd.uniform(0.35, 0.5)),
+                                   jasniej(c[11], 1.0), "Ścieżka plamka"))
+    P.czesci.extend(nowe)
+
+
+def lampiony(P):
+    """Lampiony i latarnie: ciemne narożne pręty i opaska w połowie — jak lampy w miasteczku."""
+    gr = P.grupa("Detale/Lampiony")
+    nowe = []
+    for c in P.czesci:
+        n = c[14]
+        if c[0] != 0 or n not in ("Lampion", "Latarnia światło"):
+            continue
+        sx, sy, sz = c[8], c[9], c[10]
+        kol = "B26B22" if n == "Latarnia światło" else ciemniej(c[11], 0.62)
+        for a in (-1, 1):
+            for b in (-1, 1):
+                nowe.append(nowa(c, (a * sx / 2, 0, b * sz / 2), (0.13, sy * 1.02, 0.13), kol, "Lampion pręt", gr))
+        nowe.append(nowa(c, (0, 0, 0), (sx + 0.06, 0.1, sz + 0.06), kol, "Lampion opaska", gr))
+    P.czesci.extend(nowe)
+
+
+def grzyby(P):
+    """Kropki na kapeluszach grzybów z mapy (walce z osią w górę): białe na czerwonych, ciemniejsze na jasnych."""
+    gr = P.grupa("Detale/Grzyby")
+    rnd = random.Random(61)
+    nowe = []
+    for c in P.czesci:
+        n = c[14]
+        if c[0] != 2 or n not in ("Kapelusz", "Grzybek kapelusz", "Chatka kapelusz") or not (1.2 < abs(c[7]) < 1.95):
+            continue
+        d = c[9]
+        jasny = sum(int(c[11][i:i + 2], 16) for i in (0, 2, 4)) > 560
+        kol = ciemniej(c[11], 0.86) if jasny else "FFF6E8"
+        ile = 3 if d < 2 else 6
+        a0 = rnd.uniform(0, 2 * math.pi)
+        for k in range(ile):
+            a = a0 + 2 * math.pi * k / ile
+            r = d / 2 * (0.62 if k % 2 == 0 else 0.78)
+            nowe.append(nowa(c, (c[8] / 2, r * math.cos(a), r * math.sin(a)), (d * (0.16 if d < 2 else 0.11),) * 3, kol,
+                             "Kapelusz kropka", gr, ks=1))
+    P.czesci.extend(nowe)
+
+
+def liscie(P, z_sr):
+    """Bujniejsze korony, krzaki i żywopłoty: jaśniejsze kulki liści na powierzchni (od strony ścieżki i od góry),
+    garby na prostych żywopłotach z mapy."""
+    gr = P.grupa("Detale/Liscie")
+    rnd = random.Random(71)
+    nowe = []
+    for c in P.czesci:
+        n = c[14]
+        if c[0] == 1 and n in ("Korona spód", "Korona boczna", "Krzak okrągły", "Żywopłot") and abs(c[4] - z_sr) < 48:
+            d = c[8]
+            do_sc = 1 if c[4] < z_sr else -1                 # kierunek do ścieżki (z)
+            ile = 2 if n.startswith("Korona") else (2 if n == "Krzak okrągły" else 1)
+            for k in range(ile):
+                if n == "Żywopłot":
+                    kier = (-0.8, 0.45, rnd.uniform(-0.3, 0.3))   # od strony gracza (żywopłot zamyka odcinek na +X)
+                else:
+                    kier = (rnd.uniform(-0.6, 0.6), rnd.uniform(0.25, 0.6), do_sc * rnd.uniform(0.5, 0.9))
+                dl = math.sqrt(sum(v * v for v in kier))
+                kier = tuple(v / dl for v in kier)
+                r = d / 2 * 0.86
+                p = (c[2] + kier[0] * r, c[3] + kier[1] * r, c[4] + kier[2] * r)
+                nowe.append(_swiat(gr, p, 0, (d * rnd.uniform(0.3, 0.38),) * 3, jasniej(c[11], 1.06), "Liście kępka", ks=1))
+        elif c[0] == 0 and n == "Żywopłot":
+            dl = max(c[8], c[10])
+            wzdl_x = c[8] >= c[10]
+            szer = min(c[8], c[10])
+            k = max(2, round(dl / 1.2))
+            for i in range(k):
+                t = -dl / 2 + (i + 0.5) * dl / k
+                lok = (t, c[9] / 2, 0) if wzdl_x else (0, c[9] / 2, t)
+                x, y, z = w_swiat(c, lok)
+                s = szer * rnd.uniform(0.85, 1.05)
+                nowe.append(_swiat(gr, (x, y, z), 0, (s, s * 0.8, s), c[11] if i % 2 else jasniej(c[11], 1.04),
+                                   "Żywopłot garb", ks=1))
+    P.czesci.extend(nowe)
+
+
+def wiecej_trawy(P, z_sr, ile=48):
+    """Dodatkowe kępy trawy na otwartej trawie (po 1–3 obok siebie), poza ścieżką, wodą i przeszkodami;
+    do tego kępy u stóp skał i głazu."""
+    gr = P.grupa("Detale/Trawa")
+    rnd = random.Random(81)
+    wody = []
+    for c in P.czesci:
+        if c[14] == "Woda":
+            r = max(c[8], c[9], c[10]) / 2 + 1.2
+            wody.append((c[2] - r, c[4] - r, c[2] + r, c[4] + r))
+
+    def w_wodzie(x, z):
+        return any(a < x < b2 and b < z < e for (a, b, b2, e) in wody)
+    nowe = []
+    postawione, proby = 0, 0
+    while postawione < ile and proby < 5000:
+        proby += 1
+        x = rnd.uniform(min(s[0] for s in P.sciezka), max(s[0] for s in P.sciezka))
+        z = z_sr + rnd.uniform(-26, 26)
+        if w_wodzie(x, z) or not P.wolne(x, z, 0.5, od_sciezki=4.4):
+            continue
+        for j in range(rnd.choice((1, 2, 2, 3))):
+            px, pz = (x, z) if j == 0 else (x + rnd.uniform(-0.9, 0.9), z + rnd.uniform(-0.9, 0.9))
+            nowe += kepa_trawy(gr, px, pz, rnd, wys=rnd.uniform(0.7, 1.15))
+        P.zajmij(x, z, 0.8)
+        postawione += 1
+    for c in P.czesci:                                      # u stóp skał muru i głazu
+        if c[0] == 0 and c[14] in ("Skała muru", "Głaz"):
+            r = min(c[8], c[10]) / 2 + 0.2
+            for _ in range(2):
+                a = rnd.uniform(-1.2, 1.2) + (math.pi / 2 if c[4] < z_sr else -math.pi / 2)
+                px, pz = c[2] + r * math.cos(a), c[4] + r * math.sin(a)
+                if not w_wodzie(px, pz):
+                    nowe += kepa_trawy(gr, px, pz, rnd, wys=rnd.uniform(0.8, 1.2))
+    P.czesci.extend(nowe)
+    return postawione
+
+
+def reszta(P, z_sr):
+    kamienie(P)
+    woda(P)
+    sciezka(P)
+    lampiony(P)
+    grzyby(P)
+    liscie(P, z_sr)
+    return wiecej_trawy(P, z_sr)
