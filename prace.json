@@ -2,22 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-10T20:11:24+01:00",
- "prace": [
-  {
-   "id": "koty-klipy-z-danych",
-   "tytul": "Telefon: animacje kota w swiecie z danych, mniej obiektow przy wejsciu",
-   "stan": "w_toku",
-   "etap": "proba 6/6, w repo; dziewiata publikacja",
-   "start": "2026-12-10T19:56:36+01:00",
-   "koniec_szacowany": "2026-12-10T20:46:24+01:00",
-   "aktualizacja": "2026-12-10T20:11:24+01:00",
-   "obszary": [
-    "src/client/KotRasySwiatClient.client.luau",
-    "studio:KlipyKotaSwiat"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-10T20:21:49+01:00",
+ "prace": []
 }
