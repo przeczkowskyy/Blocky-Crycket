@@ -1,0 +1,19 @@
+{
+ "id": "r-20261210-110931-4d59",
+ "tytul": "Miasteczko jasne: rekwizyty na placu i poprawka konturu dachów i rogów",
+ "opis_md": "**Co nowego w miasteczku (w Studio; do gry wejdzie przy następnej publikacji):**\n- **Rekwizyty w pustych miejscach:** donice z kwiatami, rabata, ławki i drogowskaz w miejscach z makiety Pawła oraz 10 zestawów przy ścianach (dwie donice, beczka ze skrzynią, worki). Środek placu, ścieżki-kody, punkty E, plac wozu handlarza, korytarz do Lasu i przedpole portalu oraz bram zostają wolne.\n- **Poprawka:** przy obróconych budynkach brązowe listwy na rogach stały obok rogu, a kreski gontu nie leżały na dachach (błąd agenta Karola z 9.12, jest w wersji opublikowanej o 10:47). Teraz wszystkie są na miejscu, chorągwie na murach nie migoczą.\n- **Żywopłoty** przy niewidzialnych ścianach są dłuższe i ciągłe, nie wchodzą w skrzynki z kwiatami.\n\n**Sprawdzone:** `sprawdz.py` bez błędów; próba w Play: wszystkie punkty E, portal → chmury → Las i powrót, Brama Leśna, działka, lochy, niewidzialne ściany na całym obwodzie — OK, czasy dojścia bez zmian. Postacie (karczmarz, mistrz gier i reszta) w grze bez zmian — 15 sprawdzeń OK.\n\nZostaje: pomiar na telefonie.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-10T11:09:31+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/MiasteczkoBazar",
+   "etykieta": "Miasteczko"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
