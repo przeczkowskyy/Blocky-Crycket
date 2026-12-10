@@ -21,7 +21,7 @@ local drawer = hud:WaitForChild("QuestDrawer") :: Frame
 local tab = drawer:WaitForChild("Tab") :: ImageButton
 local WYSUN = tab.Image
 local SCHOWAJ = (drawer:WaitForChild("TabOpenArt") :: ImageLabel).Image
-local IKONY = { fish = "rbxassetid://76704302626777", gems = "rbxassetid://130974323293639" }
+local IKONY = { fish = "rbxassetid://140692028894580", gems = "rbxassetid://130974323293639" }
 local MARGINES = 8
 local RUCH = TweenInfo.new(0.28, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
 

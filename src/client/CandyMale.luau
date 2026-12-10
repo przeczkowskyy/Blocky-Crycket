@@ -124,6 +124,35 @@ function M.pigulka(parent: Instance?, kolor: string, props: { [string]: any }, k
 	return o
 end
 
+-- pigułka z dowolnej części { obraz, szer, wys } (np. paski i guziki tablicy questów)
+function M.pigulkaCzesc(parent: Instance?, cz: any, props: { [string]: any }, klasa: string?): any
+	local p: { [string]: any } = { BackgroundTransparency = 1 }
+	if klasa == "ImageButton" then
+		p.AutoButtonColor = false
+	end
+	for k, v in pairs(props) do
+		p[k] = v
+	end
+	local o = Rama.new(klasa or "ImageLabel", p, nil)
+	local l, t, pr, b = kawalkiPigulki(cz)
+	pokroj(o, cz, l, t, pr, b)
+	if parent then
+		o.Parent = parent
+	end
+	return o
+end
+
+-- podmiana części pigułki z pigulkaCzesc
+function M.ustawCzesc(o: GuiObject, cz: any)
+	local s = plastry[o]
+	if not s or s.cz == cz then
+		return
+	end
+	s.cz = cz
+	s.l, s.t, s.p, s.b = kawalkiPigulki(cz)
+	uloz(s)
+end
+
 -- zmiana koloru pigułki (części mają różne wymiary, więc kawałki liczone od nowa)
 function M.ustawKolor(o: GuiObject, kolor: string)
 	local s = plastry[o]
@@ -134,6 +163,24 @@ function M.ustawKolor(o: GuiObject, kolor: string)
 	s.cz = Kit.Male.Pigulka[kolor] or Kit.Male.Pigulka.Biala
 	s.l, s.t, s.p, s.b = kawalkiPigulki(s.cz)
 	uloz(s)
+end
+
+-- płytka z dowolnej części z rogami `rog` px obrazu (zamiast Rama.plytka, gdy 9-slice ucina prawy i dolny brzeg,
+-- np. wiersze tablicy questów)
+function M.plytka(parent: Instance?, cz: any, props: { [string]: any }, rog: number, klasa: string?): any
+	local p: { [string]: any } = { BackgroundTransparency = 1 }
+	if klasa == "ImageButton" then
+		p.AutoButtonColor = false
+	end
+	for k, v in pairs(props) do
+		p[k] = v
+	end
+	local o = Rama.new(klasa or "ImageLabel", p, nil)
+	pokroj(o, cz, rog, rog, rog, rog)
+	if parent then
+		o.Parent = parent
+	end
+	return o
 end
 
 -- prostokąt dymka (rogi 34 px obrazu w skali wysokości)

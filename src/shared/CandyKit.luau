@@ -184,4 +184,19 @@ return {
 		Kostka = { "rbxassetid://129730616847113", 256, 269 },
 		Powrot = { "rbxassetid://112012127020783", 256, 257 },
 	},
+	-- tablica questów (makieta 25): { obraz, szer, wys }
+	Questy = {
+		Wiersz = { "rbxassetid://114994036111675", 1024, 185 },
+		Panel = { "rbxassetid://125736290300300", 330, 552 },
+		Medal = { "rbxassetid://115917971692497", 256, 264 },
+		Slonce = { "rbxassetid://70753349740622", 256, 255 },
+		Puchar = { "rbxassetid://118087072846563", 256, 242 },
+		PasekTor = { "rbxassetid://94123479433640", 540, 60 },
+		PasekZielony = { "rbxassetid://78767996509136", 540, 60 },
+		PasekZolty = { "rbxassetid://109899445380128", 540, 60 },
+		PigulkaSzara = { "rbxassetid://130324962298794", 603, 120 },
+		PigulkaNiebieska = { "rbxassetid://92063289635592", 602, 120 },
+		ZakladkaZolta = { "rbxassetid://107188908986624", 405, 120 },
+		ZakladkaNiebieska = { "rbxassetid://116012281434180", 405, 120 },
+	},
 }

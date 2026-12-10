@@ -59,7 +59,7 @@ def main():
               "\tstatystyki = {"]
     for k, _ in d["statystyki"]:
         linie.append(f"\t\t{{ id = {lua_str(k)}, nazwa = {lua_str(NAZWY_STAT.get(k, k))} }},")
-    linie += ["\t},", f"\tobrazy = {{ podpowiedz = {lua_str(obraz('PodpowiedzPeta'))}, rybka = {lua_str(obraz('GoldFish'))} }},",
+    linie += ["\t},", f"\tobrazy = {{ podpowiedz = {lua_str(obraz('PodpowiedzPeta'))}, rybka = {lua_str(obraz('CandyMenuRybka'))} }},",
               "\tprzedmioty = {"]
     for x in it:
         klasy = x.get("klasy") or [x["klasa"]]

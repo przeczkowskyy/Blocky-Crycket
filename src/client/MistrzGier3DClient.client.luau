@@ -49,9 +49,9 @@ local INK = hex("#1d1522")
 local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
 local FONT_PLANSZY = Font.fromEnum(Enum.Font.FredokaOne)
 local IKONY = {
-	rybki = "rbxassetid://76704302626777",
-	gwiazda = "rbxassetid://76704302626777",
-	skarb = "rbxassetid://76704302626777",
+	rybki = "rbxassetid://140692028894580",
+	gwiazda = "rbxassetid://140692028894580",
+	skarb = "rbxassetid://140692028894580",
 	diamenty = "rbxassetid://130974323293639",
 	przedmiot = "rbxassetid://71553702739963",
 }

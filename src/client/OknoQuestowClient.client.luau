@@ -1,13 +1,18 @@
 --!strict
 --[[
-	OknoQuestowClient — okno tablicy questów (Paweł 25.11: tablica w miasteczku zamiast rankingu). Grafika:
-	src/gui/OknoQuestow (tools/okno_questow_build_gui.py), serwer: src/server/Questy.server.luau (liczy postęp,
-	pilnuje limitu śledzonych i wypłaca nagrody — klient tylko pokazuje i wysyła „sledz” / „odbierz”).
+	OknoQuestowClient — okno tablicy questów (Paweł 25.11: tablica w miasteczku zamiast rankingu). Serwer:
+	src/server/Questy.server.luau (liczy postęp, pilnuje limitu śledzonych i wypłaca nagrody — klient tylko pokazuje
+	i wysyła „sledz” / „odbierz”).
 
-	Otwieranie: E przy tablicy ogłoszeń na bazarze (pakiet Karola woła ReplicatedStorage.OknoMiejsca:Fire("tablica");
-	atrybut tablica = true wyłącza jego dymek „ranking wkrótce”). Zamyka X, Esc, tło albo odejście.
-	Dwie karty po lewej: DAILY (dzienne) i GOALS (osiągnięcia). Wiersz: nazwa, postęp, nagroda, przycisk
-	TRACK / UNTRACK (przypina do szuflady po prawej, do 3) albo CLAIM (gotowy quest) / DONE.
+	Od 10.12.2026 wygląd Candy Sky według makiety 25 (Paweł: „musimy jeszcze zrobić tę kartę questów u karczmarza,
+	bo dalej widzę starą”): rama okna z CandyRama (baner QUEST BOARD, X), lewa kolumna z kaflami DAILY / GOALS,
+	TRACKED n/3 i czasem do nowych questów, wiersze questów z medalem, nazwą, opisem, paskiem postępu, nagrodą
+	i przyciskiem TRACK / UNTRACK / CLAIM / DONE. Części: Shared.CandyKit.Questy (tools/questy_candy_czesci.py),
+	podgląd złożenia tools/questy_candy_podglad.py (ten sam układ, ekran projektu 1920 × 1080). Okno buduje się
+	tutaj — zawartość src/gui/OknoQuestow jest zastępowana przy starcie.
+
+	Otwieranie: E przy karczmarzu (pakiet Karola woła ReplicatedStorage.OknoMiejsca:Fire("tablica"); atrybut
+	tablica = true wyłącza jego dymek „ranking wkrótce”). Zamyka X, Esc, tło albo odejście.
 
 	Ten skrypt karmi też szufladę (ReplicatedStorage.QuestyPanel "ustaw") — także gdy okno jest zamknięte:
 	serwer po zmianie postępu wysyła nowy stan przez QuestyZdarzenia.
@@ -20,27 +25,29 @@
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 local TS = game:GetService("TweenService")
-local UIS = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui"):WaitForChild("OknoQuestow") :: ScreenGui
-local panel = gui:WaitForChild("Panel") :: Frame
 local F = RS:WaitForChild("Questy") :: RemoteFunction
 local Z = RS:WaitForChild("QuestyZdarzenia") :: RemoteEvent
 
-local tabDaily = panel:WaitForChild("TabDaily") :: ImageButton
-local tabGoals = panel:WaitForChild("TabAchievements") :: ImageButton
-local trackedL = panel:WaitForChild("Tracked") :: TextLabel
-local resetL = panel:WaitForChild("Reset") :: TextLabel
-local msg = panel:WaitForChild("Message") :: TextLabel
+local Kit = require(RS:WaitForChild("Shared"):WaitForChild("CandyKit")) :: any
+local Liczby = require(RS:WaitForChild("Shared"):WaitForChild("Liczby")) :: any
+local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
+local C = require(script.Parent:WaitForChild("CandyMale")) :: any
+local Q = Kit.Questy
+local new = Rama.new
 
 local WIERSZY = 6
-local IKONY = { fish = "rbxassetid://76704302626777", gems = "rbxassetid://130974323293639" }
-local wzorWiersza = panel:WaitForChild("Row1") :: ImageLabel
-local ZIELONY = ((wzorWiersza:WaitForChild("Button") :: ImageButton).Image)
-local IKONA_DZIENNE = (tabDaily:WaitForChild("Icon") :: ImageLabel).Image
-local IKONA_CELE = (tabGoals:WaitForChild("Icon") :: ImageLabel).Image
-local ZLOTY = (panel:WaitForChild("GoldButtonArt") :: ImageLabel).Image -- ukryta etykieta niesie obraz złotego przycisku
+local IKONY = { fish = "rbxassetid://140692028894580", gems = Kit.Okna.Sklep.Diament[1] }
+local ZLOTY = Color3.fromRGB(255, 194, 61)
+local SRODEK = Vector2.new(0.5, 0.5)
+local PRZYCISK = {
+	track = { Kit.Male.Pigulka.Zielona, "TRACK" },
+	untrack = { Q.PigulkaNiebieska, "UNTRACK" },
+	claim = { Kit.Male.Pigulka.Zolta, "CLAIM" },
+	done = { Q.PigulkaSzara, "DONE" },
+}
 
 local stan: any = nil
 local karta = "dzienne" -- "dzienne" | "osiagniecia"
@@ -59,6 +66,86 @@ local function bindable(name: string): BindableEvent
 end
 local okna = bindable("OknoMiejsca")
 okna:SetAttribute("tablica", true)
+
+------------------------------------------------------------ okno (układ z makiety 25, piksele ekranu 1920 × 1080)
+local r = Rama.zbuduj(gui, {
+	tytul = "QUEST BOARD",
+	przyZamknieciu = function()
+		otwarte = false
+	end,
+})
+local panel, P = r.panel, r.P
+
+-- lewa kolumna: panel, kafle DAILY / GOALS, TRACKED, czas do nowych questów
+Rama.plytka(panel, Q.Panel, { Name = "LewaKolumna", Position = P(205, 245), Size = UDim2.fromOffset(300, 680), ZIndex = 3 }, 40, 0.7)
+local function kafel(nazwa: string, y: number, ikona: any, tekst: string): ImageButton
+	local b = Rama.plytka(panel, Q.ZakladkaNiebieska, { Name = nazwa, Position = P(225, y), Size = UDim2.fromOffset(260, 185), ZIndex = 4 },
+		55, 0.6, "ImageButton")
+	new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = ikona[1], ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
+		Position = UDim2.fromOffset(130, 74), Size = UDim2.fromOffset(112, 112), ZIndex = 5 }, b)
+	Rama.napis(b, tekst, { Name = "Label", AnchorPoint = SRODEK, Position = UDim2.fromOffset(130, 152), Size = UDim2.fromOffset(208, 44), ZIndex = 5 }, 42, 4)
+	Rama.sprezyna(b)
+	return b
+end
+local tabDaily = kafel("TabDaily", 265, Q.Slonce, "DAILY")
+local tabGoals = kafel("TabGoals", 470, Q.Puchar, "GOALS")
+local trackedP = C.pigulka(panel, "Biala", { Name = "Tracked", Position = P(225, 690), Size = UDim2.fromOffset(260, 60), ZIndex = 4 })
+local trackedL = Rama.napis(trackedP, "", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.86, 0.58), ZIndex = 5 }, 30, 3)
+local resetL = Rama.tresc(panel, "", { Name = "Reset", AnchorPoint = SRODEK, Position = P(355, 800), Size = UDim2.fromOffset(270, 34),
+	TextColor3 = Rama.NIEB_TXT, ZIndex = 4 }, 26)
+local msg = Rama.tresc(panel, "", { Name = "Message", AnchorPoint = SRODEK, Position = P(1122, 968), Size = UDim2.fromOffset(1100, 30), ZIndex = 4 }, 24)
+
+-- wiersze questów (wysokość dopasowana do liczby questów: 5 dziennych, 6 celów)
+type Wiersz = { ramka: ImageLabel, medal: ImageLabel, nazwa: TextLabel, opis: TextLabel, tor: ImageLabel, wypelnienie: ImageLabel,
+	liczba: TextLabel, nagroda: TextLabel, waluta: ImageLabel, przycisk: ImageButton, napisPrz: TextLabel, ptaszek: ImageLabel,
+	skala: UIScale, minWyp: UISizeConstraint }
+local WX, WY0, WW, WY_KONIEC = 530, 245, 1185, 933
+local wiersze: { Wiersz } = {}
+for i = 1, WIERSZY do
+	-- z kawałków (C.plytka): 9-slice ze skalą rogu < 1 ucinał wierszom prawy i dolny brzeg
+	local ramka = C.plytka(panel, Q.Wiersz, { Name = "Row" .. i, Position = P(WX, WY0), Size = UDim2.fromOffset(WW, 100), ZIndex = 3,
+		Visible = false }, 34)
+	local w: any = { ramka = ramka }
+	w.medal = new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = Q.Medal[1], ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
+		ZIndex = 4 }, ramka)
+	w.nazwa = Rama.napis(ramka, "", { Name = "QuestName", AnchorPoint = Vector2.new(0, 0.5), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 4 }, 36, 3)
+	w.opis = Rama.tresc(ramka, "", { Name = "Opis", AnchorPoint = Vector2.new(0, 0.5), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 4 }, 23)
+	w.tor = C.pigulkaCzesc(ramka, Q.PasekTor, { Name = "Bar", ZIndex = 4 })
+	w.wypelnienie = C.pigulkaCzesc(w.tor, Q.PasekZielony, { Name = "Fill", ZIndex = 5 })
+	w.minWyp = new("UISizeConstraint", {}, w.wypelnienie) -- wypełnienie nie węższe niż jego wysokość (okrągłe końce)
+	w.liczba = Rama.napis(ramka, "", { Name = "Progress", AnchorPoint = Vector2.new(0, 0.5), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 4 }, 26, 2)
+	w.nagroda = Rama.napis(ramka, "", { Name = "Reward", AnchorPoint = Vector2.new(1, 0.5), TextXAlignment = Enum.TextXAlignment.Right,
+		TextColor3 = ZLOTY, ZIndex = 4 }, 44, 4)
+	w.waluta = new("ImageLabel", { Name = "RewardIcon", BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK, ZIndex = 4 }, ramka)
+	w.przycisk = C.pigulkaCzesc(ramka, PRZYCISK.track[1], { Name = "Button", AnchorPoint = SRODEK, ZIndex = 4 }, "ImageButton")
+	w.skala = new("UIScale", {}, w.przycisk)
+	w.napisPrz = Rama.napis(w.przycisk, "", { Name = "Label", AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.46),
+		Size = UDim2.fromScale(0.74, 0.56), ZIndex = 5 }, 36, 3)
+	w.ptaszek = new("ImageLabel", { Name = "Check", BackgroundTransparency = 1, Image = Kit.Ikona.Ptaszek, ScaleType = Enum.ScaleType.Fit,
+		AnchorPoint = SRODEK, Position = UDim2.fromScale(0.2, 0.47), Size = UDim2.fromScale(0.16, 0.58), SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		ZIndex = 5, Visible = false }, w.przycisk)
+	wiersze[i] = w :: Wiersz
+end
+
+-- położenie elementów wiersza o wysokości h (te same proporcje co w podglądzie)
+local function ulozWiersz(w: Wiersz, i: number, h: number, krok: number)
+	w.ramka.Position = P(WX, WY0 + (i - 1) * krok)
+	w.ramka.Size = UDim2.fromOffset(WW, h)
+	local cy = h / 2
+	w.medal.Position, w.medal.Size = UDim2.fromOffset(64, cy), UDim2.fromOffset(h * 0.8, h * 0.8)
+	w.nazwa.Position, w.nazwa.Size = UDim2.fromOffset(124, h * 0.25), UDim2.fromOffset(560, 40)
+	w.opis.Position, w.opis.Size = UDim2.fromOffset(126, h * 0.53), UDim2.fromOffset(560, 28)
+	local bh = math.max(14, h * 0.19)
+	w.tor.Position, w.tor.Size = UDim2.fromOffset(124, h * 0.68), UDim2.fromOffset(330, bh)
+	w.minWyp.MinSize = Vector2.new(bh, 0)
+	w.liczba.Position, w.liczba.Size = UDim2.fromOffset(472, h * 0.68 + bh / 2), UDim2.fromOffset(150, 30)
+	w.nagroda.Position, w.nagroda.Size = UDim2.fromOffset(800, cy), UDim2.fromOffset(180, 52)
+	w.waluta.Position, w.waluta.Size = UDim2.fromOffset(842, cy), UDim2.fromOffset(60, 60)
+	local ph = math.min(72, h * 0.6)
+	w.przycisk.Position, w.przycisk.Size = UDim2.fromOffset(1031, cy), UDim2.fromOffset(262, ph)
+end
+
+------------------------------------------------------------ dane
 
 -- szuflada po prawej: śledzone questy w kolejności wyboru
 local function doSzuflady()
@@ -91,45 +178,42 @@ local function komunikat(t: string?)
 	msg.Text = t or ""
 end
 
-local function przygas(b: ImageButton, aktywna: boolean)
-	b.ImageColor3 = if aktywna then Color3.new(1, 1, 1) else Color3.fromRGB(150, 150, 150)
-	local l = b:FindFirstChild("Label")
-	if l and l:IsA("TextLabel") then
-		l.TextTransparency = if aktywna then 0 else 0.35
-	end
-end
-
 local function rysuj()
-	przygas(tabDaily, karta == "dzienne")
-	przygas(tabGoals, karta == "osiagniecia")
+	-- wybrana karta żółta, druga niebieska (makieta 25)
+	tabDaily.Image = (if karta == "dzienne" then Q.ZakladkaZolta else Q.ZakladkaNiebieska)[1]
+	tabGoals.Image = (if karta == "osiagniecia" then Q.ZakladkaZolta else Q.ZakladkaNiebieska)[1]
 	if not stan then
+		for _, w in ipairs(wiersze) do
+			w.ramka.Visible = false
+		end
 		return
 	end
 	local lista = if karta == "dzienne" then stan.dzienne else stan.osiagniecia
-	for i = 1, WIERSZY do
-		local w = panel:FindFirstChild("Row" .. i) :: ImageLabel
+	local krok = math.min(136, (WY_KONIEC - WY0) / math.max(1, #lista))
+	local h = krok - 9
+	for i, w in ipairs(wiersze) do
 		local q = lista[i]
-		w.Visible = q ~= nil
+		w.ramka.Visible = q ~= nil
 		if q then
-			local b = w:FindFirstChild("Button") :: ImageButton
-			local bl = b:FindFirstChild("Label") :: TextLabel;
-			(w:FindFirstChild("Icon") :: ImageLabel).Image = if karta == "dzienne" then IKONA_DZIENNE else IKONA_CELE;
-			(w:FindFirstChild("Icon") :: ImageLabel).ImageTransparency = if q.odebrane then 0.6 else 0;
-			(w:FindFirstChild("Check") :: TextLabel).Text = if q.odebrane then "✓" else "";
-			(w:FindFirstChild("QuestName") :: TextLabel).Text = q.nazwa;
-			(w:FindFirstChild("Progress") :: TextLabel).Text = string.format("%s  %d/%d", q.opis, q.postep, q.cel);
-			(w:FindFirstChild("Reward") :: TextLabel).Text = "+" .. q.nagroda;
-			(w:FindFirstChild("RewardIcon") :: ImageLabel).Image = IKONY[q.waluta] or ""
-			w.ImageTransparency = if q.odebrane then 0.35 else 0
-			if q.odebrane then
-				bl.Text, b.Image, b.ImageColor3, b.Active = "DONE", ZIELONY, Color3.fromRGB(140, 140, 140), false
-			elseif q.gotowe then
-				bl.Text, b.Image, b.ImageColor3, b.Active = "CLAIM", ZLOTY, Color3.new(1, 1, 1), true
-			elseif q.sledzone then
-				bl.Text, b.Image, b.ImageColor3, b.Active = "UNTRACK", ZIELONY, Color3.fromRGB(190, 190, 190), true
-			else
-				bl.Text, b.Image, b.ImageColor3, b.Active = "TRACK", ZIELONY, Color3.new(1, 1, 1), true
-			end
+			ulozWiersz(w, i, h, krok)
+			w.medal.Image = if karta == "dzienne" then Q.Medal[1] else Q.Puchar[1]
+			w.medal.ImageColor3 = if q.odebrane then Color3.fromRGB(175, 180, 190) else Color3.new(1, 1, 1)
+			w.ramka.ImageColor3 = if q.odebrane then Color3.fromRGB(232, 238, 246) else Color3.new(1, 1, 1)
+			w.nazwa.Text = string.upper(q.nazwa)
+			w.opis.Text = q.opis
+			local frac = if q.cel > 0 then math.clamp(q.postep / q.cel, 0, 1) else 0
+			C.ustawCzesc(w.wypelnienie, if frac >= 1 then Q.PasekZolty else Q.PasekZielony)
+			w.wypelnienie.Visible = frac > 0
+			w.wypelnienie.Size = UDim2.new(frac, 0, 1, 0)
+			w.liczba.Text = Liczby.ulamek(q.postep, q.cel)
+			w.nagroda.Text = "+" .. Liczby.skrot(q.nagroda)
+			w.waluta.Image = IKONY[q.waluta] or ""
+			local st = if q.odebrane then "done" elseif q.gotowe then "claim" elseif q.sledzone then "untrack" else "track"
+			C.ustawCzesc(w.przycisk, PRZYCISK[st][1])
+			w.napisPrz.Text = PRZYCISK[st][2]
+			w.przycisk.Active = st ~= "done"
+			w.ptaszek.Visible = st == "done"
+			w.napisPrz.Position = if st == "done" then UDim2.fromScale(0.56, 0.46) else UDim2.fromScale(0.5, 0.46)
 		end
 	end
 	trackedL.Text = string.format("TRACKED %d/%d", #stan.sledzone, stan.maks)
@@ -138,7 +222,7 @@ end
 local function rysujReset()
 	if karta == "dzienne" and resetO then
 		local s = math.max(0, math.floor(resetO - os.clock()))
-		resetL.Text = string.format("NEW IN %d:%02d:%02d", s // 3600, s % 3600 // 60, s % 60)
+		resetL.Text = string.format("New quests in %d:%02d:%02d", s // 3600, s % 3600 // 60, s % 60)
 	else
 		resetL.Text = ""
 	end
@@ -183,18 +267,15 @@ local function klik(i: number)
 	komunikat("")
 	local w = zapytaj(if q.gotowe then "odbierz" else "sledz", q.id)
 	if w and w.ok and q.gotowe then
-		local wiersz = panel:FindFirstChild("Row" .. i) :: ImageLabel
-		local sc = (wiersz:FindFirstChild("Button") :: ImageButton):FindFirstChildWhichIsA("UIScale")
-		if sc then
-			sc.Scale = 1.2
-			TS:Create(sc, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
-		end
+		local sc = wiersze[i].skala
+		sc.Scale = 1.2
+		TS:Create(sc, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 	end
 	czeka = false
 end
 
 local function otworz()
-	if otwarte then
+	if otwarte and gui.Enabled then
 		return
 	end
 	otwarte = true
@@ -202,22 +283,20 @@ local function otworz()
 	local root = char and char:FindFirstChild("HumanoidRootPart") :: BasePart?
 	miejsceOtwarcia = root and root.Position or nil
 	komunikat("")
-	gui.Enabled = true
 	rysuj()
+	rysujReset()
+	r.otworz()
 	zapytaj("stan")
 end
 
 local function zamknij()
-	if not otwarte then
-		return
+	if otwarte then
+		r.zamknij()
 	end
-	otwarte = false
-	gui.Enabled = false
 end
 
-for i = 1, WIERSZY do
-	local w = panel:WaitForChild("Row" .. i) :: ImageLabel
-	(w:WaitForChild("Button") :: ImageButton).Activated:Connect(function()
+for i, w in ipairs(wiersze) do
+	w.przycisk.Activated:Connect(function()
 		klik(i)
 	end)
 end
@@ -234,12 +313,11 @@ tabDaily.Activated:Connect(function()
 end)
 tabGoals.Activated:Connect(function()
 	ustawKarte("osiagniecia")
-end);
-(panel:WaitForChild("CloseButton") :: GuiButton).Activated:Connect(zamknij);
-(gui:WaitForChild("Backdrop") :: GuiButton).Activated:Connect(zamknij)
-UIS.InputBegan:Connect(function(input)
-	if otwarte and input.KeyCode == Enum.KeyCode.Escape then
-		zamknij()
+end)
+-- inne okno może wyłączyć ScreenGui z zewnątrz — wtedy tablica jest zamknięta (inaczej E nie otwierało jej ponownie)
+gui:GetPropertyChangedSignal("Enabled"):Connect(function()
+	if not gui.Enabled then
+		otwarte = false
 	end
 end)
 okna.Event:Connect(function(id)

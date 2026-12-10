@@ -18,7 +18,7 @@ return {
 		{ id = "Dexterity", nazwa = "Dexterity" },
 		{ id = "Luck", nazwa = "Luck" },
 	},
-	obrazy = { podpowiedz = "rbxassetid://112326933158150", rybka = "rbxassetid://76704302626777" },
+	obrazy = { podpowiedz = "rbxassetid://112326933158150", rybka = "rbxassetid://140692028894580" },
 	przedmioty = {
 		{ id = "rycerz_helm", nazwa = "Hełm Rycerza", klasy = { "Warrior" }, slot = "Helmet", stopien = "start", poziom = 1, cena = 75, sprzedawany = true, baza = { pancerz = 2, Constitution = 1 }, krok = { Constitution = 1 } },
 		{ id = "rycerz_zbroja", nazwa = "Zbroja Rycerza z tabardem", klasy = { "Warrior" }, slot = "Chest", stopien = "start", poziom = 1, cena = 0, sprzedawany = true, baza = {  }, krok = { pancerz = 3 } },

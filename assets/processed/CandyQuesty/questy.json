@@ -1,0 +1,42 @@
+{
+ "QuestWiersz": [
+  1200,
+  217
+ ],
+ "QuestPanel": [
+  330,
+  552
+ ],
+ "QuestMedal": [
+  256,
+  264
+ ],
+ "QuestSlonce": [
+  256,
+  255
+ ],
+ "QuestPuchar": [
+  256,
+  242
+ ],
+ "QuestPasekTor": [
+  540,
+  60
+ ],
+ "QuestPasekZielony": [
+  540,
+  60
+ ],
+ "QuestPasekZolty": [
+  540,
+  60
+ ],
+ "QuestPigulkaSzara": [
+  603,
+  120
+ ],
+ "QuestPigulkaNiebieska": [
+  602,
+  120
+ ]
+}

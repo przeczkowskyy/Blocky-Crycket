@@ -35,8 +35,8 @@ local rewardIcon = panel:WaitForChild("RewardIcon") :: ImageLabel
 
 -- ikony nagród pól (Paweł 24.11: „plus, liczba i ikonka — rybki, diamenty, przedmiot”) — ID z assets/manifest.json
 local IKONY = {
-	rybki = "rbxassetid://76704302626777", -- GoldFish
-	gwiazda = "rbxassetid://76704302626777",
+	rybki = "rbxassetid://140692028894580", -- CandyMenuRybka (Candy Sky)
+	gwiazda = "rbxassetid://140692028894580",
 	diamenty = "rbxassetid://130974323293639", -- Gem
 	przedmiot = "rbxassetid://71553702739963", -- NodeIncChest (skrzynka)
 }

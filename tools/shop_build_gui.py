@@ -114,7 +114,7 @@ def slot_sklepu(i, r):
                                                 "ZIndex": 6}, [
         ikona(),
         # Paweł 26.11: rybka przed ceną (waluta = Rybki, D-146); cena przesunięta w prawo od ikony
-        node("FishIcon", "ImageLabel", {**ud(0.02, 0.76, 0.3, 0.26), "BackgroundTransparency": 1, "Image": img("GoldFish"),
+        node("FishIcon", "ImageLabel", {**ud(0.02, 0.76, 0.3, 0.26), "BackgroundTransparency": 1, "Image": img("CandyMenuRybka"),
                                         "ScaleType": "Fit", "Visible": False, "ZIndex": 9}),
         text("Price", (0.3, 0.74, 0.7, 0.3), "", "FFD65A", 18, 2, 9),
         text("Lock", (0.0, 0.3, 1.0, 0.4), "", "FFFFFF", 20, 2.5, 10),
@@ -132,7 +132,7 @@ def karta():
         text("Tier", (0.06, 0.2, 0.88, 0.09), "", "FFFFFF", 16, 1.5, 21),
         text("Stats", (0.06, 0.31, 0.88, 0.2), "", "FFFFFF", 18, 1.5, 21),
         text("Req", (0.06, 0.52, 0.88, 0.09), "", "FFFFFF", 16, 1.5, 21),
-        node("FishIcon", "ImageLabel", {**ud(0.06, 0.615, 0.11, 0.11), "BackgroundTransparency": 1, "Image": img("GoldFish"),
+        node("FishIcon", "ImageLabel", {**ud(0.06, 0.615, 0.11, 0.11), "BackgroundTransparency": 1, "Image": img("CandyMenuRybka"),
                                         "ScaleType": "Fit", "Visible": False, "ZIndex": 21}),
         text("Price", (0.19, 0.62, 0.75, 0.1), "", "FFD65A", 22, 2, 21),
         node("BuyButton", "TextButton", {**ud(0.18, 0.76, 0.64, 0.18), "BackgroundColor3": c3("3F9B55"), "Text": "BUY",
@@ -222,7 +222,7 @@ def main():
                                           "ApplyStrokeMode": "Contextual"}),
             node("UIPadding", "UIPadding", {}),
             node("FishIcon", "ImageLabel", {"AnchorPoint": [0, 0.5], **ud(0, 0.5, 0, 0.92), "BackgroundTransparency": 1,
-                                            "Image": img("GoldFish"), "ScaleType": "Fit", "Visible": False, "ZIndex": 6},
+                                            "Image": img("CandyMenuRybka"), "ScaleType": "Fit", "Visible": False, "ZIndex": 6},
                  [node("UIAspectRatioConstraint", "UIAspectRatioConstraint", {"AspectRatio": 1, "DominantAxis": "Height"})]),
         ]),
         hit("CloseButton", L["zamknij"]),

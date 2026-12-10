@@ -5140,17 +5140,26 @@
     },
     "QuestWiersz": {
       "created_at": "2026-11-25T21:59:04+00:00",
-      "history": [],
+      "history": [
+        {
+          "version": 1,
+          "processed": "assets/processed/OknoQuestow/QuestWiersz.png",
+          "roblox_image": "72464100705899",
+          "approved_at": "2026-11-25T22:30:00+00:00",
+          "approved_sha256": "53fdc18c1340040c6a3eeffca292f639a5565011c0ed3fd07cc85d813f46f10a",
+          "uwaga": "stary wiersz tablicy (25.11); v2 = Candy Sky, makieta 25"
+        }
+      ],
       "category": "frame",
       "status": "in_roblox",
-      "processed": "assets/processed/OknoQuestow/QuestWiersz.png",
-      "raw": "assets/raw/OknoQuestow",
-      "usage": "Okno tablicy questów (src/gui/OknoQuestow)",
-      "updated_at": "2026-11-25T22:32:11+00:00",
+      "processed": "assets/processed/CandyQuesty/QuestWiersz.png",
+      "raw": "assets/raw/CandyQuesty",
+      "usage": "Okno tablicy questów Candy Sky (src/client/OknoQuestowClient, CandyKit.Questy.Wiersz)",
+      "updated_at": "2026-12-10T20:32:27+00:00",
       "approved_by_user": true,
-      "approved_at": "2026-11-25T22:30:00+00:00",
-      "approved_sha256": "53fdc18c1340040c6a3eeffca292f639a5565011c0ed3fd07cc85d813f46f10a",
-      "roblox_image": "72464100705899"
+      "approved_at": "2026-12-10T20:32:27+00:00",
+      "approved_sha256": "b6415c45463a4ae6e9fb2169456a93e7e9fa6bcdc58544521aa51e3d02197338",
+      "roblox_image": "114994036111675"
     },
     "QuestKartaDzienne": {
       "created_at": "2026-11-25T21:59:05+00:00",
@@ -12417,6 +12426,114 @@
       "approved_sha256": "1be8cc7095024ed1f696b53b07c93bbe668da104f0daf6c880d237a689aab44e",
       "roblox_image": "112012127020783"
     },
+    "QuestPanel": {
+      "created_at": "2026-12-10T16:53:43+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyQuesty/QuestPanel.png",
+      "updated_at": "2026-12-10T20:32:28+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-10T20:32:28+00:00",
+      "approved_sha256": "d190fd1d29aab1ffccf3517c61d55520f519bb22c4e7093cac82c45a113d0506",
+      "roblox_image": "125736290300300"
+    },
+    "QuestMedal": {
+      "created_at": "2026-12-10T16:53:43+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyQuesty/QuestMedal.png",
+      "updated_at": "2026-12-10T20:32:28+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-10T20:32:28+00:00",
+      "approved_sha256": "d404cae8dd6dc3c27f54b27969bef2ba1f6324f217eb2aff6054917a59ac4e09",
+      "roblox_image": "115917971692497"
+    },
+    "QuestSlonce": {
+      "created_at": "2026-12-10T16:53:43+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyQuesty/QuestSlonce.png",
+      "updated_at": "2026-12-10T20:32:28+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-10T20:32:28+00:00",
+      "approved_sha256": "a5341b1e9fa58468ced852b40e503ba95b9282c615a7e7d5c56f710bd0a54d5c",
+      "roblox_image": "70753349740622"
+    },
+    "QuestPuchar": {
+      "created_at": "2026-12-10T16:53:43+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyQuesty/QuestPuchar.png",
+      "updated_at": "2026-12-10T20:32:28+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-10T20:32:28+00:00",
+      "approved_sha256": "7641db8e517bc479689e08a8ac99e18fc9fd6c50d70a53fadd30b4620042f65b",
+      "roblox_image": "118087072846563"
+    },
+    "QuestPasekTor": {
+      "created_at": "2026-12-10T16:53:43+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyQuesty/QuestPasekTor.png",
+      "updated_at": "2026-12-10T20:32:28+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-10T20:32:28+00:00",
+      "approved_sha256": "7af24b2a6317e04169c01a3ef6bd28c896f86e86b450dfc78d801e8d8de4feda",
+      "roblox_image": "94123479433640"
+    },
+    "QuestPasekZielony": {
+      "created_at": "2026-12-10T16:53:43+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyQuesty/QuestPasekZielony.png",
+      "updated_at": "2026-12-10T20:32:28+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-10T20:32:28+00:00",
+      "approved_sha256": "5a9ed8084f3547872d5a77f2dc02fc92ef3abb6943159675ff4a96be33d1ffdc",
+      "roblox_image": "78767996509136"
+    },
+    "QuestPasekZolty": {
+      "created_at": "2026-12-10T16:53:43+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyQuesty/QuestPasekZolty.png",
+      "updated_at": "2026-12-10T20:32:28+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-10T20:32:28+00:00",
+      "approved_sha256": "28dc59fd166f52d690194494e964330b25c0f92f22601b88bc6e07f1b0c7f3b1",
+      "roblox_image": "109899445380128"
+    },
+    "QuestPigulkaSzara": {
+      "created_at": "2026-12-10T16:53:44+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyQuesty/QuestPigulkaSzara.png",
+      "updated_at": "2026-12-10T20:32:29+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-10T20:32:29+00:00",
+      "approved_sha256": "b7c4777d53130a607a3e78d6e99d720f86bbb3e716f161165d835f14452e8351",
+      "roblox_image": "130324962298794"
+    },
+    "QuestPigulkaNiebieska": {
+      "created_at": "2026-12-10T16:53:44+00:00",
+      "history": [],
+      "category": "frame",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyQuesty/QuestPigulkaNiebieska.png",
+      "updated_at": "2026-12-10T20:32:32+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-10T20:32:32+00:00",
+      "approved_sha256": "fdcd0eb0aea62dab2fae0c5cbd54ba11581646425281fff92fce78ce03787bac",
+      "roblox_image": "92063289635592"
+    },
     "WybKafel": {
       "created_at": "2026-12-10T17:53:46+00:00",
       "history": [],
@@ -12768,5 +12885,5 @@
       "roblox_image": "106698880426546"
     }
   },
-  "updated_at": "2026-12-09T23:09:43+00:00"
+  "updated_at": "2026-12-10T20:32:32+00:00"
 }

@@ -255,6 +255,25 @@ def luau():
         linie += [cm(k, "Male" + k) for k in ("Dymek", "StrzalkaDol", "Klawisz", "GuzikNiebieski", "GuzikZolty",
                                               "Pierscien", "Kostka", "Powrot")]
         linie += ["\t},"]
+    # tablica questów (makieta 25, tools/questy_candy_czesci.py) + zakładki z drzewka jako kafle DAILY / GOALS
+    qj = ROOT / "assets/processed/CandyQuesty/questy.json"
+    if qj.exists():
+        qd = json.loads(qj.read_text(encoding="utf-8"))
+        qd["DrzZakladkaZolta"] = qd["DrzZakladkaNiebieska"] = [405, 120]
+
+        def cq(klucz, nazwa):
+            w, h = qd[nazwa]
+            # Roblox zmniejsza wgrany obraz do najwyżej 1024 px na boku — ImageRect i SliceCenter liczą się
+            # w pikselach zapisanego obrazu (wiersz 1200 × 217 jest w Roblox 1024 × 185)
+            if max(w, h) > 1024:
+                s = 1024 / max(w, h)
+                w, h = round(w * s), round(h * s)
+            return f"\t\t{klucz} = {{ {rid(nazwa)}, {w}, {h} }},"
+        linie += ["\t-- tablica questów (makieta 25): { obraz, szer, wys }", "\tQuesty = {"]
+        linie += [cq(k, "Quest" + k) for k in ("Wiersz", "Panel", "Medal", "Slonce", "Puchar", "PasekTor",
+                                               "PasekZielony", "PasekZolty", "PigulkaSzara", "PigulkaNiebieska")]
+        linie += [cq("ZakladkaZolta", "DrzZakladkaZolta"), cq("ZakladkaNiebieska", "DrzZakladkaNiebieska")]
+        linie += ["\t},"]
     linie += ["}"]
     (ROOT / "src/shared/CandyKit.luau").write_text("\n".join(linie) + "\n", encoding="utf-8")
     print("ok src/shared/CandyKit.luau")
