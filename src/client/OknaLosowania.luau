@@ -134,7 +134,8 @@ end
 -- pola = { { tekst, kolor, ikona? } }; wynik = indeks pola, na którym bęben staje (podaje go dostawca danych).
 -- ramka: ignorowana (zgodność ze starym wywołaniem) — rama jest zawsze z CandyKit.
 -- opcje.scenka = true: bez przyciemnienia, bęben przy krawędzi ekranu (atrybuty BebenStrona, BebenWysokosc).
-local KROK, KAFEL = 0.74, 0.62 -- odstęp kolejnych pigułek i ich wysokość w ułamkach wysokości okna taśmy
+local OKNO_BEBNA = { 96 / 1024, 101 / 427, 928 / 1024, 305 / 427 } -- granatowe okno w ramie bębna (ułamki obrazu)
+local KROK, KAFEL = 0.9, 0.78 -- odstęp kolejnych pigułek i ich wysokość w ułamkach wysokości okna taśmy
 function M.beben(warstwa: GuiObject, _ramka: any, pola: { any }, wynik: number, onDone: () -> (), opcje: any?)
 	local scenka = opcje ~= nil and opcje.scenka == true
 	local B = Kit.Kuznia.Beben
@@ -161,12 +162,15 @@ function M.beben(warstwa: GuiObject, _ramka: any, pola: { any }, wynik: number, 
 	new("UIAspectRatioConstraint", { AspectRatio = B[2] / B[3] }, holder)
 	local hsc = new("UIScale", { Scale = 0.6 }, holder)
 	TS:Create(hsc, POP, { Scale = 1 }):Play()
-	local o = Kit.Kuznia.BebenOkno
-	local clip = new("Frame", { ClipsDescendants = true, Position = UDim2.fromScale(o[1], o[2]), Size = UDim2.fromScale(o[3] - o[1], o[4] - o[2]),
-		BackgroundColor3 = Color3.fromRGB(34, 40, 88), BorderSizePixel = 0, ZIndex = 41 }, holder)
-	new("UICorner", { CornerRadius = UDim.new(0.3, 0) }, clip)
+	-- Rama ma w środku pełne (nieprzezroczyste) granatowe okno, więc leży POD taśmą, a taśma jest przycięta dokładnie do
+	-- tego granatowego okna wewnątrz złotej ramki (zmierzone na EncBeben.png 1024 × 427: x 96–928, y 101–305).
+	-- Wcześniej rama leżała nad taśmą i bęben kręcił się pod spodem — gracz widział puste okno (Paweł 10.12).
+	local o = OKNO_BEBNA
 	new("ImageLabel", { Name = "Rama", BackgroundTransparency = 1, Image = B[1], ScaleType = Enum.ScaleType.Stretch, Size = UDim2.fromScale(1, 1),
-		ZIndex = 44 }, holder)
+		ZIndex = 41 }, holder)
+	local clip = new("Frame", { ClipsDescendants = true, Position = UDim2.fromScale(o[1], o[2]), Size = UDim2.fromScale(o[3] - o[1], o[4] - o[2]),
+		BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 42 }, holder)
+	new("UICorner", { CornerRadius = UDim.new(0.16, 0) }, clip)
 	local strip = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 42 }, clip)
 	local P = Kit.Okna.Indeks.Plakietka
 	local cells = {}
@@ -336,7 +340,7 @@ function M.okienko(warstwa: GuiObject, szer: number, wys: number, opcje: any?): 
 		BackgroundTransparency = 0.45, BorderSizePixel = 0, ZIndex = 50 }, warstwa)
 	dim:SetAttribute("BezDzwieku", true)
 	local plyta = Rama.plytka(dim, Kit.Kuznia.Okienko, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-		Size = UDim2.fromOffset(szer, wys), ZIndex = 51, Active = not (opcje and opcje.przezroczysta) }, 90, 1)
+		Size = UDim2.fromOffset(szer, wys), ZIndex = 51, Active = not (opcje and opcje.przezroczysta) }, 90, opcje and opcje.ramka or 1)
 	-- okienko żyje krótko: skala ekranu liczona raz (bez stałego podpięcia pod zmianę ekranu), z animacją pojawienia
 	local cel = CandyOkno.skala()
 	local pop = new("UIScale", { Scale = cel * 0.6 }, plyta)
@@ -352,8 +356,8 @@ function M.okienko(warstwa: GuiObject, szer: number, wys: number, opcje: any?): 
 end
 
 -- biała karta z cienką obwódką (wnętrze okienek) i niebieska pigułka nagłówka nad nią
-function M.bialaKarta(parent: Instance, props: { [string]: any }): any
-	return Rama.plytka(parent, Kit.Kuznia.Karta, props, 60, 0.5)
+function M.bialaKarta(parent: Instance, props: { [string]: any }, skalaRamki: number?): any
+	return Rama.plytka(parent, Kit.Kuznia.Karta, props, 60, skalaRamki or 0.5)
 end
 function M.pigulkaNaglowka(parent: Instance, tekst: string, props: { [string]: any }, px: number?): any
 	local P = Kit.Kuznia.Pigulka
@@ -429,8 +433,9 @@ local function wierszKarty(parent: GuiObject, l: any, y: number, h: number, z: n
 end
 
 function M.karta(warstwa: GuiObject, _plytaImg: any, dane: any, onClose: (() -> ())?)
-	local W, H = 600, 820
-	local dim, card = M.okienko(warstwa, W, H)
+	-- Paweł 10.12: karty wyniku „cieńsze lekko, nie takie grube” — węższa płyta (było 600) i cieńsze obwódki
+	local W, H = 560, 820
+	local dim, card = M.okienko(warstwa, W, H, { ramka = 0.62 })
 	local kolor: Color3 = dane.kolor or Color3.new(1, 1, 1)
 	local promienie = new("ImageLabel", { BackgroundTransparency = 1, Image = Kit.Kuznia.Promienie[1], ImageColor3 = kolor:Lerp(Color3.new(1, 1, 1), 0.3),
 		ImageTransparency = 0.35, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, 200), Size = UDim2.fromOffset(560, 560), ZIndex = 51 }, card)
@@ -455,7 +460,7 @@ function M.karta(warstwa: GuiObject, _plytaImg: any, dane: any, onClose: (() -> 
 		TextColor3 = kolor:Lerp(Color3.new(1, 1, 1), 0.2), ZIndex = 52 }, 58, 4.5)
 	M.pigulkaKolor(card, string.upper(dane.podtytul or ""), kolor, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, 466),
 		Size = UDim2.fromOffset(340, 42), ZIndex = 52 }, 24)
-	local pole = M.bialaKarta(card, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(W / 2, 500), Size = UDim2.fromOffset(W - 80, 188), ZIndex = 52 })
+	local pole = M.bialaKarta(card, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(W / 2, 500), Size = UDim2.fromOffset(W - 70, 188), ZIndex = 52 }, 0.32)
 	local n = #dane.linie
 	if n == 1 and type(dane.linie[1]) == "string" then
 		wierszKarty(pole, dane.linie[1], 30, 128, 53)

@@ -357,7 +357,8 @@ def woda(P):
     nowe = []
     for c in P.czesci:
         if c[14] == "Blik" and "/Woda" in P.grupy[c[1]]:
-            c[11] = "E8F8FF"                            # blik wody z mapy: po przekolorowaniu był beżowy
+            c[14] = "Żwir usuń"                         # bliki wody z mapy też (Paweł: refleksy na wodzie dziwne)
+            continue
         if c[14] == "Żwir" and "/Woda" in P.grupy[c[1]]:
             c[14] = "Żwir usuń"                         # beżowe płaskie prostokąty w strumieniu (wyglądały jak deski)
             continue
