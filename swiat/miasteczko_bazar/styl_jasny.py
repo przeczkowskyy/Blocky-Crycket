@@ -44,6 +44,8 @@ def auto(kolor, A):
     v = A.get("v0", 0.55) + A.get("v1", 0.42) * v
     if s > 0.12:
         s = min(A.get("s_max", 0.85), s * A.get("s_mnoz", 1.08))
+    if s > 0.04 and A.get("s_min"):
+        s = max(s, A["s_min"])                       # tło: bez mgiełki — odcień zostaje, kolor nie szarzeje
     r, g, b = colorsys.hsv_to_rgb(h, s, min(v, 0.98))
     return "%02X%02X%02X" % (round(r * 255), round(g * 255), round(b * 255))
 

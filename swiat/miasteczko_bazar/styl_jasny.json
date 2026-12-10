@@ -185,9 +185,10 @@
  "_opis_auto_grupy": "Grupa → nadpisane parametry auto. Tlo (dalekie miasto, wzgórza): bez mgiełki — mocniej nasycone, jak pagórki i kolorowe dachy w makiecie Pawła.",
  "auto_grupy": {
   "Tlo": {
-   "v0": 0.5,
-   "v1": 0.5,
-   "s_mnoz": 1.9,
+   "v0": 0.55,
+   "v1": 0.42,
+   "s_mnoz": 1.5,
+   "s_min": 0.42,
    "s_max": 0.7,
    "scisk_zieleni": 0.35
   }
