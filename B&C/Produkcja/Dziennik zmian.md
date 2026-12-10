@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-10 noc · Claude Code u Pawła (walka w Candy Sky: arena, chowane panele, troll)
+- **Polecenie Pawła (czat):** panele statystyk „na samym początku walki, a potem się ukrywają za boki ekranów i można to […] strzałeczką jak przy questach wysunąć”; „weź tą […] starą arenę Karola i po prostu nałóż na nią te efekty i Candy Sky”; „czy […] model tego trolla pasuje do tego stylu”; strzałka „od questów, bo ona ładnie wygląda”; zakładka „tym okrągłym do karty, a tym płaskim na zewnątrz”; Higgsfield tylko gdy niezbędny.
+- **Zrobione:** kopia areny leśnej Karola przemalowana na Candy Sky (`swiat/areny_jasne/generuj.py` → `czesci.json`, w Studio kontener `ArenaLasJasnaPodglad`; oryginał nietknięty). Makiety `44a`/`44b`/`44c` (start walki z panelami, panele schowane, animacja). Troll: kopia modelu przemalowana w Studio bez generowania — Paweł: „wygląda fatalnie”, więc model Karola zostaje, plansza nie trafiła do repo, kopia w Studio przywrócona. Usunięta wcześniejsza poglądówka `43` z Higgsfield (bez referencji, niewierna). Dopisek w pytaniu **214**, zadanie: ikony czarów pod Candy Sky (propozycja). W grze nic nie zmienione.
+- **Pliki:** `swiat/areny_jasne/`, `assets/makiety/candy-sky/44a_walka_start.jpg`, `44b_walka_schowane.jpg`, `44c_walka_panele.gif`, `kod/walka_candy_arena_makieta.py`, `kod/wejscie/kadr_arena_candy.jpg`, README makiet, [[Pytania otwarte]] (214), [[Zadania]].
+
 ## 2026-12-10 noc · Claude Code u Pawła (makieta: statystyki w walce)
 - **Polecenie Pawła (czat):** „każdy przeciwnik ma też […] statystyki losowo wydzielane odpowiednio przebalansowane […] do levelu przeciwnika […] w lewej dolnej części ekranu były wyświetlane […] nasze statystyki, a po prawej […] pod przeciwnikiem jego statystyki […] żeby też gracz wiedział, skąd się […] wyliczyły dane rzeczy […] przygotować taką poglądową grafikę […] do dyskusji z Karolem”.
 - **Zrobione:** makieta `42_walka_statystyki.jpg` na kadrze makiety 36 (generator `kod/walka_staty_makieta.py`, bez generacji AI): panele z 6 statystykami i rzędem DMG / CRIT / DODGE, liczby wroga czerwone, gdy wyższe od Twoich, kostka przy nagłówku wroga. Pytanie **214** do Karola (zdanie agenta: panele schowane domyślnie na telefonie). W grze nic nie zmienione.

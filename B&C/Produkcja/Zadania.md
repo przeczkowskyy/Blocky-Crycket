@@ -592,6 +592,7 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [x] Ikona Złota · [x] Ikona Kryształu (diament) · [x] Ikony przycisków HUD (6, z Figmy) · [x] Ramka portretu
 - [x] Ilustracja ekranu ładowania (`rbxassetid://129202798952612`) · [x] Logo z koroną (w key-arcie)
 - [ ] Budynek Karczmy · [ ] Beczka do rozbijania · [ ] Dropper Twierdzy (3D)
+- [ ] Ikony czarów i umiejętności w stylu Candy Sky — jeden arkusz Higgsfield (gruby granatowy obrys, połysk, jasne kolory; dziś np. Fireball malowany w ciemnej ramce odstaje) — propozycja agenta 10.12, czeka na zgodę Pawła albo Karola (pytanie 214) #gra/bc
 
 ## ✅ Zrobione
 - [x] 2026-12-05: Proce z gumką i koszyczkiem (Karol po pierwszym przejeździe: „lekko poprawić proce”) — Proca z Gałęzi gładka z ikony zamiast klockowego patyka, Proca z Wyrzuconego Drewna z siateczkowym koszyczkiem; chwyt ≥ +0,05 studa, w Studio w trybie Edit, próba Play w nocnej regresji · agent Karola · #gra/bc

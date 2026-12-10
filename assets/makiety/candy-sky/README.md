@@ -48,6 +48,7 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `40_dymki.jpg` | Wszystkie dymki z gry w stylu Candy Sky, z podpisem źródła | pytanie 199 | czeka na decyzję |
 | `41_jajko.jpg`, `41b_jajko_animacja.mp4` (`.gif`) | Wyklucie jajka, wersja robocza (nakładka 2D, karta peta) | pytanie 199 | czeka na decyzję |
 | `42_walka_statystyki.jpg` | Ekran walki z panelami statystyk: Twoje w lewym dolnym rogu, wroga w prawym (kostka = wylosowane dla poziomu; liczba wroga czerwona, gdy wyższa od Twojej) | pytanie 214 | do rozmowy z Karolem |
+| `44a_walka_start.jpg`, `44b_walka_schowane.jpg`, `44c_walka_panele.gif` | Ekran walki na arenie leśnej Karola przemalowanej na Candy Sky: panele statystyk na starcie walki, potem schowane za krawędzie ekranu; wysuwa je zakładka ze strzałką z szuflady questów (zaokrąglony bok przy karcie) | pytanie 214 | do rozmowy z Karolem |
 
 Uwagi:
 - Ikony statystyk w `02_ekwipunek.jpg` dorysował generator (księga z krzyżem, miecz przy STR). W grze wchodzi wspólny zestaw `assets/processed/StatIkony` (D-256).

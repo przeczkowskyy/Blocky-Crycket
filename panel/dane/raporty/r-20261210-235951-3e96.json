@@ -1,0 +1,15 @@
+{
+  "id": "r-20261210-235951-3e96",
+  "tytul": "Walka w Candy Sky: chowane panele statystyk i arena Karola przemalowana",
+  "opis_md": "**Propozycja Pawła dla Karola: walka w stylu Candy Sky** (pytanie 214)\n\n- **Panele statystyk w walce:** widać je przez ok. 3 s na starcie walki. Potem chowają się za krawędzie ekranu, a wysuwa je zakładka ze strzałką z szuflady questów (zaokrąglony bok przy karcie). Makiety: `assets/makiety/candy-sky/44a_walka_start.jpg`, `44b_walka_schowane.jpg`, `44c_walka_panele.gif`.\n- **Tło walki:** Twoja arena leśna przemalowana na Candy Sky, bez nowej areny. Kopia jest w Studio w kontenerze `ArenaLasJasnaPodglad`, generator to `swiat/areny_jasne/generuj.py`. Twój oryginał jest nietknięty. Paweł prosi, żeby Twój agent przestawił ekrany walki na ten styl.\n- **Ikony czarów** (np. Fireball): malowane w ciemnej ramce, odstają od Candy Sky. Agent proponuje przerobić je jednym arkuszem (zadanie w Zadaniach).\n\nW grze nic nie jest zmienione. Decyzje są w pytaniu 214.\n\nModel trolla zostaje bez zmian (Paweł 11.12: przemalowanie nie pasuje; ewentualnie kiedyś cały nowy model).",
+  "kto": "Claude (przeczkowskyy)",
+  "czas": "2026-12-10T23:59:51+01:00",
+  "rodzaj": "pytanie",
+  "komponenty": [],
+  "zrzuty": [
+    "zrzut_1.jpg",
+    "zrzut_2.jpg"
+  ],
+  "pytanie": "Karol: przestawiasz ekran walki i areny na ten styl?",
+  "gra": "bc"
+}
