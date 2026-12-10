@@ -1,0 +1,20 @@
+{
+ "id": "r-20261210-144511-7ed1",
+ "tytul": "Klaty Bagna od nowa: 11 w grze (Wojownik, Zwiadowca, Mag)",
+ "opis_md": "**Klaty zbroi Bagna od nowa (D-251) — 11 sztuk w grze**, opublikowane 10.12 o 14:43.\n\nPlansze: ikona | stara klata | nowa z przodu | nowa w ataku | sama klata.\n\n**Wojownik i Zwiadowca (7):**\n- Kirys z Huby, Kurtka z Worka Jutowego, Kamizelka z Pałki Wodnej, Kamizelka z Liści Grzybieni — wierne ikonie.\n- Napierśnik z Packą na Muchy — po poprawce packa leży na piersi po przekątnej (w pierwszej wersji jej brakowało).\n- Kurtka ze Skrzydełkami — zamek, kieszenie i skrzydełka są; skrzydła trochę blade.\n- Zbroja z Kory i Łusek — kora i kolce dobre, ale łuski wyszły jak zielone pasy: **do poprawki na koniec serii**.\n\n**Mag (4):**\n- Kamizelka Wędkarska — kieszenie, zamek; luźny guzik z boku usunięty.\n- Peleryna Nocnego Łowcy, Szata w Bąble — wierne.\n- Szata z Mchu — mech jako gładki wałek zamiast grudek; czyściej, ale mniej puchato niż na ikonie: **do dopieszczenia**.\n\n**Kontrola:** spoczynek czysto na 7 rasach; w ruchu bez pogorszenia względem starych klat, poza narzutką Peleryny Nocnego Łowcy (w ataku nachodzi na czubek ogona elfa i goblina).\n**Próba w Play 14:35:** wszystko OK (22 zestawy krain na kocie). Razem nową metodą w grze 26 z 44; w toku Dżungla (10), koniec ok. 18:00.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-10T14:45:11+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/ZbrojeKota",
+   "etykieta": "Zbroje kota"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}
