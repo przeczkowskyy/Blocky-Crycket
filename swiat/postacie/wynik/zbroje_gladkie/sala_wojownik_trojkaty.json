@@ -1,0 +1,19 @@
+{
+ "sala_wojownik_helm": {
+  "Helm": 3404
+ },
+ "sala_wojownik_klata": {
+  "Klata": 2072,
+  "Naramiennik": 600
+ },
+ "sala_wojownik_rekawice": {
+  "Rekawica": 740
+ },
+ "sala_wojownik_pas": {
+  "Pas": 1260
+ },
+ "sala_wojownik_buty": {
+  "But_Golen": 576,
+  "But_Stopa": 640
+ }
+}

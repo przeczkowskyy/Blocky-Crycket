@@ -2247,3 +2247,22 @@ Gra: bc
 
 Szczegóły: [[Pierwsza wersja — lista blokad wydania]], B4. Przy okazji serwer poza Studio usuwa foldery klatek animacji z `KotyRasSwiat` i `WyborKlasyModele` — 91 tys. obiektów mniej do pobrania na telefonie. Próba 6 z 6 (`tools/studio/klipy_kota_proba_play.py`). Zdanie agenta (D-114): (a) — wgrywanie zasobów czeka na nierozstrzygniętego właściciela (pytanie 31), a dane działają od razu. Zmienię zdanie, jeśli na telefonie ruch będzie szarpał.
 **Odpowiedź:**
+
+## 211. Drzewko: premia procentowa ginie w zaokrągleniu
+- Paweł 10.12: po ulepszeniu drzewka pod zdrowie miał to samo zdrowie.
+- Drzewko daje procent do statystyki tylko w walce, a silnik zaokrągla: 12 CON × 1,02 = 12,24 → 12. Okno ekwipunku premii nie pokazuje.
+- (a) drzewko daje płaskie punkty statystyk zamiast procentów; (b) procent, ale co najmniej +1 na randze; (c) bez zaokrąglania w walce i pokazać premię w oknie (np. „CON 12 +0,24”).
+Gra: bc
+
+Szczegóły: `src/server/SkillTree.server.luau` (procent jako modyfikator „drzewko”), `swiat/stan_gracza/zrodla/LogikaStanu.luau` (`opisZModyfikatorami` → `pet`), `src/server/Walka/Statystyki.luau` (`wartosciPostaci`, `Los.zaokraglij`). Silnik walki i stan gracza są Karola, drzewko Pawła. Zdanie agenta (D-114): (b) z pokazaniem premii w oknie — gracz od razu widzi skutek zakupu za Diamenty, a balans procentowy zostaje na wysokie poziomy. Zmienię zdanie, jeśli kalkulator balansu pokaże, że +1 na randze psuje początek gry.
+**Odpowiedź:**
+
+## 212. Karol: las w stylu Candy Sky jak miasteczko?
+- Paweł 10.12 zlecił podgląd pierwszego odcinka lasu w stylu jasnego miasteczka: okrągłe korony, kolory z palety sali, bez ciemnych obwódek, więcej drobiazgów. Stoi w Studio jako `Workspace/LasPasJasnyPodglad` (Z −2000), mapa gry `LasPas` bez zmian. Raport z planszą „przed i po” na panelu.
+- (a) przenieść styl na całą mapę lasu (agent Karola albo agent Pawła za Twoją zgodą), potem Bagno i Dżunglę. (b) tylko kolory i okrągłe drzewa, bez drobiazgów. (c) zostaje jak jest.
+- Ciemne obwódki w krainach rysuje wspólny `ObrysKlockowClient` (Las, Bagno, Dżungla) — ich wyłączenie albo brązowy kolor dotyczy wszystkich trzech krain.
+Gra: bc
+
+Szczegóły: generator `swiat/las_jasny/generuj.py` (kopia odcinka x 1066–1282 z `swiat/las_pas/krotki/czesci.json`, kolory i reguła „auto” z `swiat/miasteczko_bazar/styl_jasny.json`, korony i krzaki na kule jak „na_kule” w miasteczku; 2413 części z mapy i 545 drobiazgów: latarnie, chorągiewki, muchomory w kropki, kępy kwiatów, krzaki z owocami, donice, drogowskaz). Na całej mapie dojdzie podobnie ok. 1000–1200 części na 4862 — trzeba sprawdzić na telefonie. Niesprawdzone: Play, telefon, obwódki w Play (podgląd leży poza kontenerami skryptu obrysu). Podgląd do usunięcia po decyzji: `python tools/studio_buduj.py swiat/las_jasny/czesci.json --usun`.
+**Odpowiedź:**
+

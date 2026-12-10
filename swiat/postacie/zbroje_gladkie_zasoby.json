@@ -2859,5 +2859,55 @@
     "operacja": "3fe6707d-bde2-4c75-b26e-8b511edcba5a",
     "asset": "93929415384435",
     "moderacja": "Approved"
+  },
+  "sala_wojownik_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/sala_wojownik_helm.glb",
+    "sha256": "548e67e78f1a6e4bab7bc24007b44393d31ca74649504f9319a8e7323877458f",
+    "czas": "2026-12-10 22:17",
+    "operacja": "f5d3ea9a-afdd-46a9-96c5-0f3149d0bbb5",
+    "asset": "112289748883443",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "sala_wojownik_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/sala_wojownik_klata.glb",
+    "sha256": "6f2ad1f471cfa3fedfdc9e9c38967ab4991857556cb02af8b9843b8583bcb962",
+    "czas": "2026-12-10 22:17",
+    "operacja": "bedf0a75-1277-49b4-a887-206374fce657",
+    "asset": "89618757166871",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "sala_wojownik_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/sala_wojownik_rekawice.glb",
+    "sha256": "a535ea4ed5157b005c980ec2b7695888a32250015096ee87808c400f8cc9e376",
+    "czas": "2026-12-10 22:17",
+    "operacja": "4a4070df-4ab4-4fd5-9510-29e62266953d",
+    "asset": "131266184902825",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "sala_wojownik_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/sala_wojownik_pas.glb",
+    "sha256": "80ceacfe9945d8a2e6b28a7a37c458780b449b491c9aaf945a4d61ed6142a1dd",
+    "czas": "2026-12-10 22:18",
+    "operacja": "3d0f2e37-b245-4673-a2f8-1421faf5be7a",
+    "asset": "138779346154943",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "sala_wojownik_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/sala_wojownik_buty.glb",
+    "sha256": "1ba448082b2db52edd9653825c1f0233c86fff5230c9d86766746a91d15b35b9",
+    "czas": "2026-12-10 22:18",
+    "operacja": "2a313c9e-e8f9-429a-89e9-0a485dc22257",
+    "asset": "139926500435737",
+    "moderacja": "Approved",
+    "use": true
   }
 }

@@ -665,10 +665,13 @@ end
 -- (Paweł 10.12: leśne „wyglądają mega fatalnie” — zamiast nich legendy), zakłada je Shared.StrojeKotaSiatki (ten sam
 -- moduł co kot w świecie); części są przyspawane do kości, więc idą za figurą. Koty sali są większe od kotów świata
 -- (WyborKlasyModele w skali 1,4) — skalę zbroi liczymy jak klient walki: tułów figury / tułów wzoru KotyRasSwiat.
+-- Paweł 10.12 (później): własne stroje pokazowe sali w jej barwach (swiat/postacie/zbroje_gladkie_sala.py, arkusz
+-- assets/refs/stroje_pokazowe_sali_v1.jpg) — tylko tutaj, poza sklepem i kuźnią; legendy zostają jako zapas, gdy
+-- wzorów sali nie ma jeszcze w ReplicatedStorage.ZbrojeKota.
 local STROJ_POKAZU = {
-	Warrior = "legenda_krol_topieli_zbroja",
-	Scout = "legenda_jaguar_zbroja",
-	Mage = "legenda_kaplan_zacmienia_zbroja",
+	Warrior = { "sala_wojownik_zbroja", "legenda_krol_topieli_zbroja" },
+	Scout = { "sala_zwiadowca_zbroja", "legenda_jaguar_zbroja" },
+	Mage = { "sala_mag_zbroja", "legenda_kaplan_zacmienia_zbroja" },
 }
 local function skalaZbroi(m: Model): number
 	local swiat = RS:FindFirstChild("KotyRasSwiat")
@@ -692,7 +695,15 @@ do
 end
 local function ubierzPokaz(h: Hero, classId: string?)
 	local zestaw = STROJ_POKAZU[classId or CLASSES[index].id]
-	local ids = strojeSiatki and zestaw and strojeSiatki.zestaw(zestaw)
+	local ids = nil
+	if strojeSiatki and zestaw then
+		for _, nazwa in ipairs(zestaw) do
+			ids = strojeSiatki.zestaw(nazwa)
+			if ids then
+				break
+			end
+		end
+	end
 	if not ids then
 		return
 	end

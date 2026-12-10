@@ -1172,15 +1172,20 @@ function Interfejs:_przycisk(rodzic: Instance, nazwa: string, tekst: string, gra
 		SizeConstraint = wlasciwosci.SizeConstraint or Enum.SizeConstraint.RelativeXY, LayoutOrder = wlasciwosci.LayoutOrder or 0,
 		ZIndex = wlasciwosci.ZIndex,
 	}, rodzic)
-	local skala = self:_nowy("UIScale", { Scale = 1 }, uchwyt)
+	-- agent Pawła, 10.12 (Paweł: „przyciski skipowania się glitchują”): UIScale siedział na uchwycie, który jest dzieckiem
+	-- UIListLayout rzędu — powiększenie pod myszą przesuwało sąsiadów (×1 ×2 ×4, dźwięk), kursor zjeżdżał z przycisku
+	-- i całość skakała w pętli. Skala siedzi teraz na samym przycisku (wyśrodkowanym w uchwycie): układ widzi stały
+	-- rozmiar uchwytu, a hierarchia „…<nazwa>.Przycisk” (próby w Play) zostaje bez zmian.
+	local srodek = { Name = "Przycisk", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromScale(1, 1), ZIndex = wlasciwosci.ZIndex + 1 }
 	-- grafika "@Kolor" = pigułka Candy (10.12.2026), inaczej obraz z GRAFIKI
 	local p
 	if string.sub(grafika, 1, 1) == "@" then
-		p = self:_pigulka(uchwyt, string.sub(grafika, 2), { Name = "Przycisk", Size = UDim2.fromScale(1, 1), ZIndex = wlasciwosci.ZIndex + 1 },
-			"ImageButton")
+		p = self:_pigulka(uchwyt, string.sub(grafika, 2), srodek, "ImageButton")
 	else
-		p = self:_obraz(uchwyt, grafika, { Name = "Przycisk", Size = UDim2.fromScale(1, 1), ZIndex = wlasciwosci.ZIndex + 1 }, true)
+		p = self:_obraz(uchwyt, grafika, srodek, true)
 	end
+	local skala = self:_nowy("UIScale", { Scale = 1 }, p)
 	self:_tekst(p, {
 		Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47),
 		Size = wlasciwosci.RozmiarNapisu or UDim2.fromScale(0.74, 0.5), Font = NAGLOWKI, Text = tekst, TextColor3 = K.bialy,
