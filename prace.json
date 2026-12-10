@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-10T20:24:27+01:00",
+ "aktualizacja": "2026-12-10T20:34:19+01:00",
  "prace": [
   {
    "id": "brama-klipy-z-danych",
    "tytul": "Scenka bramy: gesty kota z danych (reszta blokady B4)",
    "stan": "w_toku",
+   "etap": "proby 9/9 i 16/16, w repo; dziesiata publikacja",
    "start": "2026-12-10T20:24:27+01:00",
-   "koniec_szacowany": "2026-12-10T22:04:27+01:00",
-   "aktualizacja": "2026-12-10T20:24:27+01:00",
+   "koniec_szacowany": "2026-12-10T20:59:19+01:00",
+   "aktualizacja": "2026-12-10T20:34:19+01:00",
    "obszary": [
     "swiat/brama_klodka/zrodla/KotScenki.luau",
     "studio:BramaKlodka",
