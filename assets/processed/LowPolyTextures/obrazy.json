@@ -766,9 +766,23 @@
       "wgrany_sha256": "56970bfe5be3acc07efacd6603de4e6bb7f107b464b17006653e969a7dd136d6",
       "uzycie_gry": true,
       "moderacja": "Approved"
+    },
+    "LpM04_KamienJasny": {
+      "plik": "assets/processed/LowPolyTextures/LpM04_KamienJasny.png",
+      "sha256": "b3791d01186fc1b23bcd69394cd34d7a5646f5cc7e66f6363870c57d40e8bb46",
+      "operacja": "a7b24b9c-8528-46f8-b6e6-634cba904e55",
+      "operacja_sha256": "b3791d01186fc1b23bcd69394cd34d7a5646f5cc7e66f6363870c57d40e8bb46",
+      "wgrano": "2026-12-10 09:01",
+      "zgoda": "Karol 9.12.2026 na czacie: tak na wgrywanie; 10.12 leć z kamieniami na murach",
+      "decal": "92169153302114",
+      "moderacja_decal": "Approved",
+      "obraz": "92832950738680",
+      "wgrany_sha256": "b3791d01186fc1b23bcd69394cd34d7a5646f5cc7e66f6363870c57d40e8bb46",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
     }
   },
-  "opis_zestawu": "Bruk placu w stylu jasnej sali (B&C)",
-  "zgoda": "Karol 29.11.2026: stała zgoda na tekstury i ikony do gry bez pytania; sesja główna 29.11 (Paweł: tekstury map „posklejane”, naprawić; Karol: „pogliczowane jest mocno”); 29.11 ok. 20:00: „Tak - zrób wszystko co konieczne” | Karol 9.12.2026 na czacie: tak na wgrywanie (bruk placu w stylu jasnej sali)",
+  "opis_zestawu": "Kamienie murów w stylu jasnej sali (B&C)",
+  "zgoda": "Karol 9.12.2026 na czacie: tak na wgrywanie; 10.12 leć z kamieniami na murach",
   "opis": "Obrazy wgrane do Roblox. Rejestr pisze tools/wgraj_obrazy.py — nie edytować ręcznie."
 }

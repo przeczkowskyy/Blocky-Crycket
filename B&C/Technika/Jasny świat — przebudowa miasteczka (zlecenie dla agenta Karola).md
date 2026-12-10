@@ -76,6 +76,7 @@ Makieta ma prawie 9 tys. części bez wnętrz, a dzisiejsze miasteczko ok. 7,2�
 ## Stan wykonania (agent Karola)
 - **9.12 wieczór — próbka:** karczma z wnętrzem i rekwizyty placu w kolorach sali (raport w panelu `r-20261209-183150-b85b`).
 - **9.12 noc — całe miasteczko** (Karol: „teraz lecimy z mapą”): gładkie kolory sali na wszystkich grupach poza postaciami i punktami E (`swiat/miasteczko_bazar/styl_jasny.json`, `styl_jasny.py`), kontur 6B4220 z podkładek pod płytami i listew na narożnikach brył (`kontur_jasny.py`), żywopłoty na cokole wszędzie tam, gdzie gracz dochodził do niewidzialnej ściany bez widocznej zapory (`zapory.py`), kreski gontu na dachach, rysowany kafel bruku placu (`bruk_jasny.py`, wgrany). Wgrane do Studio. 9206 części, `sprawdz.py` bez błędów.
+- **10.12 rano:** kamienie na murach, cokołach i kominach jednym kaflem w szarościach (`kamien_jasny.py`, kolor części go barwi), chorągwie ze złotą łapką na murach (`choragwie.py`), żywsze kolory tła. 9261 części.
 - **Do zrobienia:** kreski detalu (deski, fugi kamieni), zagęszczenie pustych miejsc domami tła i rekwizytami, wóz handlarza (D-202) w nowym stylu, obejście obwodu w Play i punkty E, pomiar na telefonie.
 
 ## Do ustalenia

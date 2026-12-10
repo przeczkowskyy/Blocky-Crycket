@@ -302,6 +302,12 @@
    "wzor": "Regular",
    "rozjasnij": 1.0,
    "_opis": "9.12.2026 (zlecenie Pawła, styl jasnej sali): płyty z palety sali (A3B9D2, 90A9C6, B5C8DC) z cienką fugą 5C7CAB, rysowane skryptem bruk_jasny.py bez szwów; kolory są w obrazie, więc kolor części wybielony (rozjasnij 1.0). Przypisuje go styl_jasny.json → tekstury. Bez wgranego obrazu bruk zostaje gładki A3B9D2."
+  },
+  "KamienJasny": {
+   "obraz_lp": "LpM04_KamienJasny",
+   "studs": 6,
+   "wzor": "Regular",
+   "_opis": "10.12.2026 (zlecenie Pawła, styl jasnej sali): kamienie murów, cokołów, kominów i filarów rysowane skryptem kamien_jasny.py w szarościach — kolor części barwi kafel (szary C2BCB4 na murach, niebieski A5C5E1/7BA4CB na cokołach), fuga wychodzi ciemniejszym odcieniem tego samego koloru. Przypisuje styl_jasny.json → tekstury."
   }
  },
  "_opis_reguly": "Kolejność ma znaczenie: pierwsza pasująca reguła wygrywa. nazwa: dokładnie, 'X*' = początek, '*X' = koniec, '*X*' = zawiera. grupa (opcjonalnie): człon ścieżki grupy (np. 'Mury', 'Kulisy'). kolor (opcjonalnie): lista RRGGBB. Część bez reguły dostaje wariant według materiału (sekcja materialy) albo zostaje gładka.",

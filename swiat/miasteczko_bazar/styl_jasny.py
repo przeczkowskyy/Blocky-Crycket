@@ -58,6 +58,7 @@ def zastosuj(czesci, grupy, materialy, K=None):
     gladkie = set(K.get("materialy_gladkie", []))
     A = K.get("auto")                                  # reguła dla kolorów spoza mapy (cała mapa, Karol 9.12)
     nazwy_gladkie = tuple(K.get("nazwy_gladkie", []))  # np. szyby: Neon → gładki kolor dnia
+    AG = list(K.get("auto_grupy", {}).items())          # osobne reguły auto dla grup (np. dalekie tło: żywiej)
     cele = set(mapa.values()) | {v.upper() for _, v in nazwy} | {x.upper() for x in K.get("paleta", [])}
     smooth = materialy.index("SmoothPlastic")
     w_stylu = [_w_stylu(g, K) for g in grupy]
@@ -73,7 +74,9 @@ def zastosuj(czesci, grupy, materialy, K=None):
         elif stary in mapa:
             c[11] = mapa[stary]
         elif A and materialy[c[12]] != "Neon" and stary not in cele:     # kolor już z palety sali zostaje
-            c[11] = auto(stary, A)
+            g = grupy[c[1]]
+            Ag = next((dict(A, **v) for k, v in AG if ("/" + k + "/") in (g + "/")), A)
+            c[11] = auto(stary, Ag)
         if materialy[c[12]] in gladkie or (nazwy_gladkie and c[14].startswith(nazwy_gladkie)):
             c[12] = smooth
     return bez
@@ -85,7 +88,10 @@ def warianty(czesci, bez, K=None):
     T = sorted(K.get("tekstury", {}).items(), key=lambda kv: -len(kv[0]))
     wyn = {}
     for i in bez:
-        w = next((v for k, v in T if czesci[i][14].startswith(k)), None)
+        nazwa = czesci[i][14]
+        if nazwa.endswith((" kontur", " gont", " fuga")):           # kontur, kreski i fugi zostają gładkie
+            continue
+        w = next((v for k, v in T if nazwa.startswith(k)), None)
         if w:
             wyn[i] = w
     return wyn
