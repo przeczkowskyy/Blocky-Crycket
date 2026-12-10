@@ -2,8 +2,22 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-10T11:51:15+01:00",
+ "aktualizacja": "2026-12-10T11:59:21+01:00",
  "prace": [
+  {
+   "id": "klaty-bagno",
+   "tytul": "Klaty zbroi od nowa: Bagno (11 sztuk)",
+   "stan": "w_toku",
+   "start": "2026-12-10T11:59:21+01:00",
+   "koniec_szacowany": "2026-12-10T15:59:21+01:00",
+   "aktualizacja": "2026-12-10T11:59:21+01:00",
+   "obszary": [
+    "swiat/postacie/klaty_nowe_bagno*.py",
+    "swiat/postacie/wynik/klaty_nowe/bagno_*"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
   {
    "id": "publikacja-1012-c",
    "tytul": "Publikacja gry: miasteczko jasne (rekwizyty, kontur)",
