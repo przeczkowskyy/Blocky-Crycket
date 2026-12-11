@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-11T00:05:00+01:00",
+ "aktualizacja": "2026-12-11T18:09:18+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -34,6 +34,20 @@
     "src/server/Walka/**",
     "swiat/postacie/zbroje_gladkie*",
     "studio:ZbrojeKota"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "ulepszanie-od-obecnej",
+   "tytul": "Kuznia: ulepszanie od obecnej oceny (D-270)",
+   "stan": "w_toku",
+   "start": "2026-12-11T18:09:18+01:00",
+   "koniec_szacowany": "2026-12-11T18:49:18+01:00",
+   "aktualizacja": "2026-12-11T18:09:18+01:00",
+   "obszary": [
+    "studio:Kuznia",
+    "swiat/kuznia/**"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
