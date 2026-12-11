@@ -2,8 +2,21 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-11T18:11:06+01:00",
+ "aktualizacja": "2026-12-11T18:31:34+01:00",
  "prace": [
+  {
+   "id": "bizuteria-scenka",
+   "tytul": "Biżuteria: modele szkatułki i woreczka, dwie scenki",
+   "stan": "w_toku",
+   "start": "2026-12-11T18:31:34+01:00",
+   "koniec_szacowany": "2026-12-11T20:01:34+01:00",
+   "aktualizacja": "2026-12-11T18:31:34+01:00",
+   "obszary": [
+    "swiat/bizuteria_scenka/**"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
