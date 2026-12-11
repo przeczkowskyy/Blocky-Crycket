@@ -1,0 +1,480 @@
+--[[ SerwerBizuterii — biżuteria z sakiew u maga (D-271, Paweł 11.12.2026). Serwer rozstrzyga wszystko.
+	Profil: StanGracza/Sygnaly/DanePakietu, pakiet D.stan.pakiet ("bizuteria") — egzemplarze, założone, odkryte, darmowe.
+	Rybki: Sygnaly/WydajZloto (źródło D.stan.zrodloWydatku, cel D.stan.celWydatku) PO losowaniu w pamięci, PRZED zapisem —
+	odmowa płatności = nic się nie zmienia. Duplikat po +5 obniża cenę otwarcia o połowę ceny swojej sakwy.
+	Walka: Sygnaly/Modyfikatory ("ustaw", gracz, D.stan.zrodloModyfikatorow) — statystyki założonych sztuk (z plusem)
+	i premie do łupu (Rybki, XP). Premie ⚙ (obrażenia, krytyk, unik, mana) czekają na silnik walki.
+	Strażnicy: Sygnaly/WynikWalki serwerów potworów — wygrana ze Strażnikiem krainy = darmowa sakwa tej krainy.
+
+	ReplicatedStorage/Bizuteria (RemoteFunction, tworzy ten skrypt):
+		InvokeServer("stan")                 → widok: katalog, kolekcja, egzemplarze, ceny, szanse, darmowe, rybki
+		InvokeServer("otworz", kraina, ile)  → { ok, wyniki = { {uid?, id, nazwa, typ, rzadkosc, kraina, plus, nowy,
+		                                        polaczono, zwrot, statystyki} }, koszt, zwrot, rybki, darmowe } | odmowa
+		                                        ile ∈ D.otwarcia.ile; tylko przy magu
+		InvokeServer("darmowa", kraina)      → jak "otworz" dla jednej darmowej sakwy (od Strażnika)
+		InvokeServer("zaloz", uid) / ("zdejmij", uid | slot) → { ok, zalozone, egzemplarze }
+		odmowa = { ok = false, powod, tekst } (tekst po angielsku). Limit 1 zapytanie na D.limity.odstepS s.
+]]
+if not game:GetService("RunService"):IsStudio() then
+	script.Parent:Destroy()
+	return
+end
+
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local HS = game:GetService("HttpService")
+
+local kontener = script.Parent
+local moduly = kontener:WaitForChild("Moduly")
+local D = require(moduly:WaitForChild("DaneBizuterii"))
+local L = require(moduly:WaitForChild("LogikaBizuterii"))
+local S = D.stan
+local T = D.teksty
+local P = D.prefiks
+local los = Random.new()
+
+local okL, nL, zleL = L.sprawdzPrzypadki(D)
+kontener:SetAttribute("ZgodnoscLogiki", if okL then string.format("ok %d", nL) else "BŁĄD: " .. table.concat(zleL, ", "))
+if not okL then
+	warn(P .. "logika ≠ przypadki wzorcowe: " .. table.concat(zleL, ", "))
+end
+
+local rf = RS:FindFirstChild(D.zdalna)
+if rf ~= nil and (not rf:IsA("RemoteFunction") or rf:GetAttribute("Wygenerowane") ~= true) then
+	warn(P .. "ReplicatedStorage/" .. D.zdalna .. " istnieje i nie jest nasze — biżuteria nieczynna")
+	kontener:SetAttribute("Stan", "konflikt nazwy w ReplicatedStorage")
+	return
+end
+if rf == nil then
+	rf = Instance.new("RemoteFunction")
+	rf.Name = D.zdalna
+	rf:SetAttribute("Wygenerowane", true)
+	rf:SetAttribute("Zrodlo", "swiat/bizuteria")
+	rf.Parent = RS
+end
+
+local stany = {} -- [gracz] = { dane, zajety, modNapis }
+local ostatnie = {}
+local liczniki = { LicznikOtwarc = 0, LicznikOdmow = 0, LicznikDarmowych = 0, LicznikPolaczen = 0 }
+
+local function dolicz(nazwa, ile)
+	liczniki[nazwa] = (liczniki[nazwa] or 0) + (ile or 1)
+	kontener:SetAttribute(nazwa, liczniki[nazwa])
+end
+
+------------------------------------------------------------------ styk ze stanem gracza
+local function sygnalStanu(nazwa)
+	local k = workspace:FindFirstChild(S.kontener)
+	if not k or k:GetAttribute(S.atrybutGotowosci) ~= true then
+		return nil
+	end
+	local s = k:FindFirstChild("Sygnaly")
+	local f = s and s:FindFirstChild(nazwa)
+	if f and f:IsA("BindableFunction") then
+		return f
+	end
+	return nil
+end
+
+local function wolaj(f, a, b, c, d)
+	if not f then
+		return false, nil
+	end
+	local ok, w = pcall(function()
+		return f:Invoke(a, b, c, d)
+	end)
+	if not ok then
+		warn(P .. "błąd sygnału " .. f.Name .. ": " .. tostring(w))
+		return false, nil
+	end
+	return true, w
+end
+
+local function zaladuj(gracz)
+	local st = stany[gracz]
+	if st then
+		return st
+	end
+	if gracz:GetAttribute(S.atrybutWczytania) == false or gracz.Parent ~= Players then
+		return nil
+	end
+	local ok, v = wolaj(sygnalStanu(S.danePakietu), "czytaj", gracz, S.pakiet)
+	if not ok then
+		return nil
+	end
+	st = { dane = L.czyste(D, v), zajety = false, modNapis = nil }
+	stany[gracz] = st
+	return st
+end
+
+local function zapisz(gracz, st, dane)
+	local ok, w = wolaj(sygnalStanu(S.danePakietu), "zapisz", gracz, S.pakiet, dane)
+	if ok and type(w) == "table" and w.ok == true then
+		st.dane = dane
+		return true
+	end
+	warn(P .. "zapis biżuterii odrzucony: " .. tostring(type(w) == "table" and w.powod or w))
+	return false
+end
+
+local function publikujMod(gracz)
+	local st = stany[gracz]
+	if not st then
+		return
+	end
+	local m = L.mod(D, st.dane)
+	local napis = if next(m) == nil then "" else HS:JSONEncode(m)
+	if napis == st.modNapis then
+		return
+	end
+	local f = sygnalStanu(S.modyfikatory)
+	if not f then
+		return
+	end
+	local ok, w
+	if napis == "" then
+		ok, w = wolaj(f, "usun", gracz, S.zrodloModyfikatorow)
+	else
+		ok, w = wolaj(f, "ustaw", gracz, S.zrodloModyfikatorow, m)
+	end
+	if ok and type(w) == "table" and w.ok == true then
+		st.modNapis = napis
+		kontener:SetAttribute("OstatnieModyfikatory", gracz.Name .. ":" .. napis)
+	else
+		warn(P .. "Modyfikatory odrzuciły wpis biżuterii: " .. tostring(type(w) == "table" and w.powod or w))
+	end
+end
+
+------------------------------------------------------------------ widoki dla okna
+local function widokPremii(Pz)
+	if Pz.premia == nil then
+		return nil
+	end
+	return { tekst = Pz.premia.tekst, aktywna = Pz.premia.silnik == nil }
+end
+
+local function widokEgzemplarza(st, e)
+	local Pz = D.przedmioty[e.id]
+	local zal = false
+	for _, uid in st.dane.zalozone do
+		if uid == e.uid then
+			zal = true
+		end
+	end
+	return { uid = e.uid, id = e.id, nazwa = Pz.nazwa, typ = Pz.typ, rzadkosc = Pz.rzadkosc, kraina = e.kraina,
+		plus = e.plus, statystyki = L.wartosci(D, e), zalozony = zal, premia = widokPremii(Pz), kiedy = e.kiedy }
+end
+
+local function rybki(gracz)
+	local v = gracz:GetAttribute(S.atrybutZlota)
+	return if type(v) == "number" then math.floor(v) else 0
+end
+
+local function widok(gracz, st)
+	local katalog = {}
+	for _, pid in D.kolejnoscPrzedmiotow do
+		local Pz = D.przedmioty[pid]
+		table.insert(katalog, { id = pid, nazwa = Pz.nazwa, typ = Pz.typ, rzadkosc = Pz.rzadkosc, stat = Pz.stat,
+			premia = widokPremii(Pz), odkryty = st.dane.odkryte[pid] == true })
+	end
+	local krainy = {}
+	for _, k in D.kolejnoscKrain do
+		local K = D.krainy[k]
+		table.insert(krainy, { id = k, nazwa = K.nazwa, cena = K.cena, darmowe = st.dane.darmowe[k] or 0 })
+	end
+	local egz = {}
+	for _, e in st.dane.egzemplarze do
+		table.insert(egz, widokEgzemplarza(st, e))
+	end
+	local szanse = {}
+	for _, r in D.rzadkosci.kolejnosc do
+		table.insert(szanse, { rzadkosc = r, procent = D.rzadkosci.szanse[r] })
+	end
+	return { ok = true, rybki = rybki(gracz), krainy = krainy, ile = D.otwarcia.ile, placone = D.otwarcia.placone,
+		gwarancja = D.otwarcia.gwarancja, szanse = szanse, katalog = katalog, egzemplarze = egz,
+		zalozone = st.dane.zalozone, laczenie = { maks = D.laczenie.maks, procent = D.laczenie.procentNaPoziom },
+		sloty = D.sloty, otwarc = st.dane.otwarc }
+end
+
+local function odmowa(powod, extra)
+	dolicz("LicznikOdmow")
+	local w = { ok = false, powod = powod, tekst = T[powod] or T.blad }
+	if extra then
+		for k, v in extra do
+			w[k] = v
+		end
+	end
+	return w
+end
+
+local function punktMaga()
+	local M = D.mag
+	local k = workspace:FindFirstChild(M.kontener)
+	local g = k and k:FindFirstChild(M.grupa)
+	local i = g and g:FindFirstChild("_Interakcja")
+	local c = i and i:FindFirstChild(M.czesc)
+	if c and c:IsA("BasePart") then
+		return c.Position
+	end
+	return Vector3.new(M.zapas[1], M.zapas[2], M.zapas[3])
+end
+
+local function przyMagu(gracz)
+	local postac = gracz.Character
+	local hrp = postac and postac:FindFirstChild("HumanoidRootPart")
+	if not hrp or not hrp:IsA("BasePart") then
+		return false
+	end
+	return (hrp.Position - punktMaga()).Magnitude <= D.mag.odlegloscSt
+end
+
+------------------------------------------------------------------ otwieranie sakiew
+local function otworz(gracz, st, kraina, ile, darmowa, ziarno)
+	if type(kraina) ~= "string" or D.krainy[kraina] == nil then
+		return odmowa("zle_argumenty")
+	end
+	local dozw = false
+	for _, n in D.otwarcia.ile do
+		if n == ile then
+			dozw = true
+		end
+	end
+	if not dozw or (darmowa and ile ~= 1) then
+		return odmowa("zle_argumenty")
+	end
+	local r = if ziarno ~= nil then Random.new(ziarno) else los
+	local losy = {}
+	for i = 1, 5 * ile do
+		losy[i] = r:NextNumber()
+	end
+	local dane = st.dane
+	if darmowa then
+		local okD, w = L.uzyjDarmowej(D, dane, kraina)
+		if not okD then
+			return odmowa("zle_argumenty")
+		end
+		dane = w
+	end
+	local nowe, wyniki, zwrot = L.otworz(D, dane, kraina, ile, losy, os.time())
+	local koszt = if darmowa then 0 else math.max(0, L.koszt(D, kraina, ile) - zwrot)
+	local zostalo = rybki(gracz)
+	if koszt > 0 then
+		local okW, w = wolaj(sygnalStanu(S.wydaj), gracz, { ile = koszt, zrodlo = S.zrodloWydatku, cel = S.celWydatku })
+		if not okW or type(w) ~= "table" then
+			return odmowa("nieczynna")
+		end
+		if w.ok ~= true then
+			if w.powod == "za_malo" then
+				local brak = if type(w.brakuje) == "number" then w.brakuje else koszt
+				return odmowa("za_malo_rybek", { brakuje = brak, koszt = koszt, tekst = string.format(T.za_malo_rybek, brak) })
+			end
+			return odmowa("blad", { powodStanu = w.powod })
+		end
+		zostalo = if type(w.zloto) == "number" then w.zloto else rybki(gracz)
+	end
+	if not zapisz(gracz, st, nowe) then
+		warn(P .. gracz.Name .. ": zapis po otwarciu nieudany (koszt " .. koszt .. ")")
+		return odmowa("blad")
+	end
+	local wid = {}
+	for _, x in wyniki do
+		local e = if x.uid ~= nil then L.egzemplarz(nowe, x.uid) else nil
+		local Pz = D.przedmioty[x.id]
+		local v = { uid = x.uid, id = x.id, nazwa = Pz.nazwa, typ = Pz.typ, rzadkosc = x.rzadkosc, kraina = x.kraina,
+			plus = x.plus or 0, nowy = x.nowy, polaczono = x.polaczono, zwrot = x.zwrot, premia = widokPremii(Pz) }
+		v.statystyki = if e ~= nil then L.wartosci(D, e) else L.wartosci(D, { id = x.id, kraina = x.kraina, oceny = x.oceny, plus = 0 })
+		if x.polaczono then
+			dolicz("LicznikPolaczen")
+		end
+		table.insert(wid, v)
+	end
+	dolicz(if darmowa then "LicznikDarmowych" else "LicznikOtwarc", ile)
+	kontener:SetAttribute("OstatnieOtwarcie", string.format("%s:%s:x%d:%d", gracz.Name, kraina, ile, koszt))
+	publikujMod(gracz)
+	return { ok = true, wyniki = wid, koszt = koszt, zwrot = zwrot, rybki = zostalo, darmowe = nowe.darmowe[kraina] or 0 }
+end
+
+local function napisOk(v, maks)
+	return type(v) == "string" and #v >= 1 and #v <= maks
+end
+
+local AKCJE = { stan = true, otworz = true, darmowa = true, zaloz = true, zdejmij = true }
+
+local function prosba(gracz, akcja, a, b, c)
+	local zegar = os.clock()
+	if ostatnie[gracz] and zegar - ostatnie[gracz] < D.limity.odstepS then
+		return odmowa("za_szybko")
+	end
+	ostatnie[gracz] = zegar
+	if not napisOk(akcja, 16) or not AKCJE[akcja] then
+		return odmowa("zla_akcja")
+	end
+	local st = zaladuj(gracz)
+	if not st then
+		return odmowa("nieczynna")
+	end
+	if akcja == "stan" then
+		if a ~= nil then
+			return odmowa("zle_argumenty")
+		end
+		return widok(gracz, st)
+	end
+	if st.zajety then
+		return odmowa("zajety")
+	end
+	st.zajety = true
+	local ok, w = pcall(function()
+		if akcja == "otworz" or akcja == "darmowa" then
+			if not napisOk(a, 16) or c ~= nil or (akcja == "darmowa" and b ~= nil) then
+				return odmowa("zle_argumenty")
+			end
+			if akcja == "otworz" and (type(b) ~= "number" or b ~= math.floor(b) or D.otwarcia.placone[tostring(b)] == nil) then
+				return odmowa("zle_argumenty")
+			end
+			if D.krainy[a] == nil then
+				return odmowa("zle_argumenty")
+			end
+			if not przyMagu(gracz) then
+				return odmowa("za_daleko_mag")
+			end
+			return otworz(gracz, st, a, if akcja == "darmowa" then 1 else b, akcja == "darmowa", nil)
+		end
+		if akcja == "zaloz" then
+			if not napisOk(a, 16) or b ~= nil then
+				return odmowa("zle_argumenty")
+			end
+			local okZ, nowe = L.zaloz(D, st.dane, a)
+			if not okZ then
+				return odmowa(nowe)
+			end
+			if not zapisz(gracz, st, nowe) then
+				return odmowa("blad")
+			end
+			publikujMod(gracz)
+			return { ok = true, zalozone = st.dane.zalozone }
+		end
+		-- zdejmij
+		if not napisOk(a, 16) or b ~= nil then
+			return odmowa("zle_argumenty")
+		end
+		local okZ, nowe = L.zdejmij(D, st.dane, a)
+		if not okZ then
+			return odmowa(nowe)
+		end
+		if not zapisz(gracz, st, nowe) then
+			return odmowa("blad")
+		end
+		publikujMod(gracz)
+		return { ok = true, zalozone = st.dane.zalozone }
+	end)
+	st.zajety = false
+	if not ok then
+		warn(P .. "błąd akcji " .. tostring(akcja) .. ": " .. tostring(w))
+		return odmowa("blad")
+	end
+	return w
+end
+
+rf.OnServerInvoke = function(gracz, akcja, a, b, c)
+	return prosba(gracz, akcja, a, b, c)
+end
+
+------------------------------------------------------------------ Strażnicy: darmowa sakwa krainy
+local function wygranaStraznika(gracz, info)
+	if typeof(gracz) ~= "Instance" or not gracz:IsA("Player") or type(info) ~= "table" then
+		return
+	end
+	if info.wynik ~= "wygrana" or type(info.gatunek) ~= "string" then
+		return
+	end
+	local kraina = D.straznicy.gatunki[info.gatunek]
+	if kraina == nil then
+		return
+	end
+	local st = zaladuj(gracz)
+	if not st then
+		return
+	end
+	for _ = 1, 50 do
+		if not st.zajety then
+			break
+		end
+		task.wait(0.1)
+	end
+	if zapisz(gracz, st, L.dodajDarmowa(D, st.dane, kraina)) then
+		kontener:SetAttribute("OstatniaDarmowa", gracz.Name .. ":" .. kraina)
+	end
+end
+
+local podlaczone = {}
+local function podlaczWalki()
+	for _, nazwa in D.straznicy.kontenery do
+		local k = workspace:FindFirstChild(nazwa)
+		local sy = k and k:FindFirstChild("Sygnaly")
+		local e = sy and sy:FindFirstChild(D.straznicy.sygnal)
+		if e and e:IsA("BindableEvent") and not podlaczone[e] then
+			podlaczone[e] = true
+			e.Destroying:Connect(function()
+				podlaczone[e] = nil
+			end)
+			e.Event:Connect(function(gracz, info)
+				local ok, blad = pcall(wygranaStraznika, gracz, info)
+				if not ok then
+					warn(P .. "sakwa od Strażnika: " .. tostring(blad))
+				end
+			end)
+		end
+	end
+end
+
+Players.PlayerRemoving:Connect(function(gracz)
+	stany[gracz] = nil
+	ostatnie[gracz] = nil
+end)
+
+-- @proby
+local sterowanie = kontener:FindFirstChild("Sygnaly") and kontener.Sygnaly:FindFirstChild("SterowanieSerwera")
+if sterowanie and sterowanie:IsA("BindableFunction") then
+	sterowanie.OnInvoke = function(polecenie, gracz, a, b, c)
+		if polecenie == "zgodnosc" then
+			local ok, n, zle = L.sprawdzPrzypadki(D)
+			return { ok = ok, n = n, zle = zle }
+		end
+		if typeof(gracz) ~= "Instance" or not gracz:IsA("Player") then
+			return { ok = false, powod = "zly_gracz" }
+		end
+		local st = zaladuj(gracz)
+		if not st then
+			return { ok = false, powod = "nieczynna" }
+		end
+		if polecenie == "stan" then
+			return widok(gracz, st)
+		elseif polecenie == "otworz_ziarno" then -- (gracz, ziarno, kraina, ile) bez sprawdzania odległości
+			if st.zajety then
+				return { ok = false, powod = "zajety" }
+			end
+			st.zajety = true
+			local ok, w = pcall(otworz, gracz, st, b, c, false, a)
+			st.zajety = false
+			return if ok then w else { ok = false, powod = tostring(w) }
+		elseif polecenie == "daj_darmowa" then
+			wygranaStraznika(gracz, { wynik = "wygrana", gatunek = a })
+			return { ok = true, darmowe = st.dane.darmowe }
+		elseif polecenie == "mod" then
+			return { ok = true, mod = L.mod(D, st.dane), napis = st.modNapis }
+		end
+		return { ok = false, powod = "zla_akcja" }
+	end
+end
+-- @/proby
+
+kontener:SetAttribute("Stan", "dziala")
+while true do
+	pcall(podlaczWalki)
+	for _, gracz in Players:GetPlayers() do
+		if zaladuj(gracz) then
+			pcall(publikujMod, gracz)
+		end
+	end
+	task.wait(2)
+end

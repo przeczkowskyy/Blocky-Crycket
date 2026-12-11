@@ -1,0 +1,43 @@
+# Biżuteria z sakiew u maga (D-271)
+
+Status: **serwer wdrożony w Studio 11.12.2026** (próba Play 7/7). Okno u maga i scenka sakwy w grze — w toku.
+Spec i lista 33 sztuk: `B&C/Gra/Biżuteria — szkatułki, lista i łączenie duplikatów.md`. Model i animacja sakwy:
+`swiat/bizuteria_scenka/` (`sakwa_blender.py`, klucze ruchu `wynik/sakwa_anim.json`).
+
+## Pliki
+| Plik | Co to |
+|---|---|
+| `ustawienia.json` | jedyne źródło liczb: ceny sakiew, szanse, wartości krain, łączenie, 33 sztuki (nazwy EN dla gracza), premie, Strażnicy |
+| `dane.py` | generator `zrodla/DaneBizuterii.luau` (+ przypadki wzorcowe); oceny F–SSS bierze z `swiat/kuznia/ustawienia.json` |
+| `logika_bizuterii.py` + `zrodla/LogikaBizuterii.luau` | czysta logika z lustrem (losowanie, gwarancja, łączenie, wartości, założenie, Modyfikatory) |
+| `zrodla/SerwerBizuterii.server.luau` | `ReplicatedStorage/Bizuteria`, profil (pakiet `bizuteria`), Rybki, Modyfikatory, sakwy od Strażników |
+| `zbuduj.py` | kontener `Workspace/Bizuteria` (`--sucho`, `--skrypty`, `--usun`, `--publikacja`) |
+| `testy/test_bizuterii.py` | testy bez Studio (dane, reguły, lustro Python ↔ Luau w luau_mini, źródła, wydanie) |
+| `testy/proba_play.py` | próba w Play B01–B07 (ze znacznikiem próby — prawdziwy zapis nietknięty) |
+
+## Styk — `ReplicatedStorage/Bizuteria` (RemoteFunction)
+| Wywołanie | Odpowiedź |
+|---|---|
+| `("stan")` | `{ ok, rybki, krainy = { {id, nazwa, cena, darmowe} }, ile, placone, gwarancja, szanse = { {rzadkosc, procent} }, katalog = { {id, nazwa, typ, rzadkosc, stat, premia, odkryty} }, egzemplarze = { {uid, id, nazwa, typ, rzadkosc, kraina, plus, statystyki = { {s, wartosc, plus, ocena} }, zalozony, premia} }, zalozone, laczenie, sloty }` |
+| `("otworz", kraina, ile)` | `{ ok, wyniki = { {uid?, id, nazwa, typ, rzadkosc, kraina, plus, nowy, polaczono, zwrot, statystyki, premia} }, koszt, zwrot, rybki, darmowe }` — tylko przy magu |
+| `("darmowa", kraina)` | jak wyżej, jedna darmowa sakwa (od Strażnika) |
+| `("zaloz", uid)` / `("zdejmij", uid \| slot)` | `{ ok, zalozone }` |
+
+Odmowa: `{ ok = false, powod, tekst }` — `za_daleko_mag`, `za_malo_rybek` (+ `brakuje`, `koszt`), `zle_argumenty`,
+`zla_akcja`, `za_szybko`, `zajety`, `nieczynna`, `nie_masz`, `blad`. Statystyki egzemplarza nie są zapisywane — liczy
+je logika z katalogu, krainy, ocen i plusa (zmiana balansu działa od razu na wszystkich).
+
+## Zasady
+- Rybki: `WydajZloto` (źródło `Bizuteria`, dopisane 11.12 w `swiat/stan_gracza/dane.py`) po losowaniu w pamięci, przed
+  zapisem; odmowa płatności = nic się nie zmienia. Duplikat po +5 obniża cenę otwarcia o połowę ceny sakwy.
+- Walka: wpis `Modyfikatory` źródła `bizuteria` — statystyki założonych sztuk (z plusem) i `lup` (Rybki, XP).
+  Premie ⚙ (obrażenia, krytyk, unik, pełna mana) czekają na silnik walki Karola — okno pokazuje je jako „soon”.
+- Do zrobienia: ulepszanie ocen biżuterii na kole kowala (dziś oceny losują się tylko przy otwarciu).
+
+## Polecenia
+```
+python -B swiat/bizuteria/dane.py
+python -B swiat/bizuteria/testy/test_bizuterii.py
+python -B swiat/bizuteria/zbuduj.py [--sucho | --skrypty | --usun] [--studio <id>]
+python -B swiat/bizuteria/testy/proba_play.py [--studio <id>]
+```

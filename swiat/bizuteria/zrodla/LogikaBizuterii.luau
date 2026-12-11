@@ -1,0 +1,385 @@
+--!strict
+--[[ LogikaBizuterii — czysta logika biżuterii z sakiew (D-271). Lustro swiat/bizuteria/logika_bizuterii.py:
+	te same wyniki dla tych samych losów (sprawdza to L.sprawdzPrzypadki z przypadkami wzorcowymi z DaneBizuterii).
+	Statystyk nie zapisujemy — liczy je L.wartosci z katalogu, krainy, ocen i plusa. ]]
+local L = {}
+
+local function liczba(v: any): boolean
+	return type(v) == "number" and v == v and v ~= math.huge and v ~= -math.huge
+end
+
+local function kopia(t: any): any
+	if type(t) ~= "table" then
+		return t
+	end
+	local w = {}
+	for k, v in t do
+		w[k] = kopia(v)
+	end
+	return w
+end
+L.kopia = kopia
+
+local function indeks(lista: { any }, v: any): number?
+	for i = 1, #lista do
+		if lista[i] == v then
+			return i
+		end
+	end
+	return nil
+end
+
+function L.nowe(D: any): any
+	return { egzemplarze = {}, zalozone = {}, odkryte = {}, darmowe = {}, otwarc = 0, nastepny = 1 }
+end
+
+function L.egzemplarz(dane: any, uid: any): any
+	for _, e in dane.egzemplarze do
+		if e.uid == uid then
+			return e
+		end
+	end
+	return nil
+end
+
+function L.egzemplarzId(dane: any, pid: string): any
+	for _, e in dane.egzemplarze do
+		if e.id == pid then
+			return e
+		end
+	end
+	return nil
+end
+
+function L.czyste(D: any, v: any): any
+	local w = L.nowe(D)
+	if type(v) ~= "table" then
+		return w
+	end
+	local uidy, ids = {}, {}
+	local lista = if type(v.egzemplarze) == "table" then v.egzemplarze else {}
+	for _, e in lista do
+		if type(e) ~= "table" then
+			continue
+		end
+		local uid, pid, k = e.uid, e.id, e.kraina
+		if type(uid) ~= "string" or #uid < 1 or #uid > 16 or uidy[uid] then
+			continue
+		end
+		if type(pid) ~= "string" or D.przedmioty[pid] == nil or ids[pid] then
+			continue
+		end
+		if type(k) ~= "string" or D.krainy[k] == nil then
+			continue
+		end
+		local P = D.przedmioty[pid]
+		local oc = {}
+		local src = if type(e.oceny) == "table" then e.oceny else {}
+		for _, s in P.stat do
+			local o = src[s]
+			oc[s] = if type(o) == "string" and D.oceny.mnoznik[o] ~= nil then o else D.oceny.kolejnosc[1]
+		end
+		local plus = e.plus
+		if not (liczba(plus) and plus == math.floor(plus) and plus >= 0 and plus <= D.laczenie.maks) then
+			plus = 0
+		end
+		local kiedy = if liczba(e.kiedy) then e.kiedy else 0
+		table.insert(w.egzemplarze, { uid = uid, id = pid, kraina = k, oceny = oc, plus = plus, kiedy = kiedy })
+		uidy[uid] = true
+		ids[pid] = true
+		if #w.egzemplarze >= D.limity.egzemplarzeMaks then
+			break
+		end
+	end
+	local zal = if type(v.zalozone) == "table" then v.zalozone else {}
+	for _, slot in D.sloty do
+		local uid = zal[slot]
+		local e = if type(uid) == "string" then L.egzemplarz(w, uid) else nil
+		if e ~= nil and D.przedmioty[e.id].typ == slot then
+			w.zalozone[slot] = uid
+		end
+	end
+	local odk = if type(v.odkryte) == "table" then v.odkryte else {}
+	for _, pid in D.kolejnoscPrzedmiotow do
+		if odk[pid] == true or ids[pid] then
+			w.odkryte[pid] = true
+		end
+	end
+	local dar = if type(v.darmowe) == "table" then v.darmowe else {}
+	for _, k in D.kolejnoscKrain do
+		local n = dar[k]
+		if liczba(n) and n == math.floor(n) and n > 0 then
+			w.darmowe[k] = math.min(n, D.limity.darmoweMaks)
+		end
+	end
+	for _, pole in { "otwarc", "nastepny" } do
+		local n = v[pole]
+		if liczba(n) and n == math.floor(n) and n >= 0 then
+			w[pole] = n
+		end
+	end
+	w.nastepny = math.max(1, w.nastepny)
+	return w
+end
+
+function L.ocenaZLosu(D: any, los: number): string
+	local K, W = D.oceny.kolejnosc, D.oceny.wagi
+	local suma = 0
+	for _, o in K do
+		suma = suma + W[o]
+	end
+	local x = los * suma
+	local dotad = 0
+	for _, o in K do
+		dotad = dotad + W[o]
+		if x < dotad then
+			return o
+		end
+	end
+	return K[#K]
+end
+
+function L.losujRzadkosc(D: any, los: number): string
+	local K, S = D.rzadkosci.kolejnosc, D.rzadkosci.szanse
+	local x = los * 100
+	local dotad = 0
+	for _, r in K do
+		dotad = dotad + S[r]
+		if x < dotad then
+			return r
+		end
+	end
+	return K[1]
+end
+
+function L.losujPrzedmiot(D: any, r: string, los: number): string
+	local lista = D.pule[r]
+	return lista[math.min(#lista, math.floor(los * #lista) + 1)]
+end
+
+function L.wartosci(D: any, e: any): { any }
+	local P = D.przedmioty[e.id]
+	local K = D.krainy[e.kraina]
+	local r = P.rzadkosc
+	local out = {}
+	for i, s in P.stat do
+		local v0
+		if i == 1 then
+			v0 = K.baza * D.rzadkosci.mnoznik[r]
+		else
+			v0 = K.dodatkowa * D.rzadkosci.mnoznikDodatkowej[r]
+		end
+		local o = e.oceny[s]
+		local v = math.max(1, math.floor(v0 * D.oceny.mnoznik[o] + 0.5))
+		local plus = 0
+		if e.plus > 0 then
+			plus = math.max(1, math.floor(v0 * (D.laczenie.procentNaPoziom * e.plus) + 0.5))
+		end
+		table.insert(out, { s = s, wartosc = v, plus = plus, ocena = o })
+	end
+	return out
+end
+
+function L.wynikEgzemplarza(D: any, e: any): number
+	local ki = indeks(D.kolejnoscKrain, e.kraina) or 0
+	local suma = 0
+	for _, s in D.przedmioty[e.id].stat do
+		suma = suma + (indeks(D.oceny.kolejnosc, e.oceny[s]) or 0)
+	end
+	return ki * 1000 + suma
+end
+
+function L.koszt(D: any, kraina: string, ile: number): number
+	return D.krainy[kraina].cena * D.otwarcia.placone[tostring(ile)]
+end
+
+-- otwiera `ile` sakiew krainy; losy: 5 liczb 0..1 na sakwę (rzadkość, przedmiot, 3 oceny) → nowe dane, wyniki, zwrot
+function L.otworz(D: any, dane: any, kraina: string, ile: number, losy: { number }, kiedy: number): (any, { any }, number)
+	local w = kopia(dane)
+	local rz = {}
+	for i = 1, ile do
+		rz[i] = L.losujRzadkosc(D, losy[5 * (i - 1) + 1])
+	end
+	local gw = D.otwarcia.gwarancja[tostring(ile)]
+	if gw ~= nil then
+		local prog = indeks(D.rzadkosci.kolejnosc, gw) or 1
+		local jest = false
+		for i = 1, ile do
+			if (indeks(D.rzadkosci.kolejnosc, rz[i]) or 0) >= prog then
+				jest = true
+			end
+		end
+		if not jest then
+			rz[ile] = gw
+		end
+	end
+	local wyniki = {}
+	local zwrot = 0
+	local LACZ = D.laczenie
+	for i = 1, ile do
+		local b = 5 * (i - 1)
+		local pid = L.losujPrzedmiot(D, rz[i], losy[b + 2])
+		local P = D.przedmioty[pid]
+		local oc = {}
+		for j, s in P.stat do
+			oc[s] = L.ocenaZLosu(D, losy[b + 2 + j])
+		end
+		local nowy = { uid = "b" .. tostring(w.nastepny), id = pid, kraina = kraina, oceny = oc, plus = 0, kiedy = kiedy }
+		local stary = L.egzemplarzId(w, pid)
+		local wyn: any = { id = pid, rzadkosc = rz[i], kraina = kraina, oceny = kopia(oc), nowy = stary == nil,
+			polaczono = false, zwrot = 0 }
+		if stary == nil then
+			if #w.egzemplarze >= D.limity.egzemplarzeMaks then
+				wyn.zwrot = math.floor(D.krainy[kraina].cena * LACZ.zwrotPoMaks)
+			else
+				table.insert(w.egzemplarze, nowy)
+				w.nastepny = w.nastepny + 1
+				wyn.uid = nowy.uid
+				wyn.plus = 0
+			end
+		elseif stary.plus >= LACZ.maks then
+			if L.wynikEgzemplarza(D, nowy) > L.wynikEgzemplarza(D, stary) then
+				stary.kraina, stary.oceny = nowy.kraina, nowy.oceny
+			end
+			wyn.zwrot = math.floor(D.krainy[kraina].cena * LACZ.zwrotPoMaks)
+			wyn.uid = stary.uid
+			wyn.plus = stary.plus
+		else
+			if L.wynikEgzemplarza(D, nowy) > L.wynikEgzemplarza(D, stary) then
+				stary.kraina, stary.oceny = nowy.kraina, nowy.oceny
+			end
+			stary.plus = stary.plus + 1
+			wyn.polaczono = true
+			wyn.uid = stary.uid
+			wyn.plus = stary.plus
+		end
+		zwrot = zwrot + wyn.zwrot
+		w.odkryte[pid] = true
+		table.insert(wyniki, wyn)
+	end
+	w.otwarc = w.otwarc + ile
+	return w, wyniki, zwrot
+end
+
+function L.uzyjDarmowej(D: any, dane: any, kraina: string): (boolean, any)
+	local n = dane.darmowe[kraina] or 0
+	if n < 1 then
+		return false, "brak_darmowej"
+	end
+	local w = kopia(dane)
+	if n == 1 then
+		w.darmowe[kraina] = nil
+	else
+		w.darmowe[kraina] = n - 1
+	end
+	return true, w
+end
+
+function L.dodajDarmowa(D: any, dane: any, kraina: string): any
+	local w = kopia(dane)
+	w.darmowe[kraina] = math.min(D.limity.darmoweMaks, (w.darmowe[kraina] or 0) + 1)
+	return w
+end
+
+function L.zaloz(D: any, dane: any, uid: any): (boolean, any)
+	local e = if type(uid) == "string" then L.egzemplarz(dane, uid) else nil
+	if e == nil then
+		return false, "nie_masz"
+	end
+	local w = kopia(dane)
+	w.zalozone[D.przedmioty[e.id].typ] = uid
+	return true, w
+end
+
+function L.zdejmij(D: any, dane: any, cel: any): (boolean, any)
+	local w = kopia(dane)
+	local bylo = false
+	for _, slot in D.sloty do
+		local uid = w.zalozone[slot]
+		if uid ~= nil and (uid == cel or slot == cel) then
+			w.zalozone[slot] = nil
+			bylo = true
+		end
+	end
+	if not bylo then
+		return false, "nie_zalozony"
+	end
+	return true, w
+end
+
+function L.mod(D: any, dane: any): any
+	local st, lup = {}, {}
+	local jestSt, jestLup = false, false
+	for _, slot in D.sloty do
+		local uid = dane.zalozone[slot]
+		local e = if uid ~= nil then L.egzemplarz(dane, uid) else nil
+		if e ~= nil and D.przedmioty[e.id].typ == slot then
+			for _, x in L.wartosci(D, e) do
+				local a = D.statystyki[x.s]
+				st[a] = (st[a] or 0) + x.wartosc + x.plus
+				jestSt = true
+			end
+			local pr = D.przedmioty[e.id].premia
+			if pr ~= nil and pr.lup ~= nil then
+				for _, k in { "zloto", "doswiadczenie" } do
+					if pr.lup[k] ~= nil then
+						lup[k] = (lup[k] or 0) + pr.lup[k]
+						jestLup = true
+					end
+				end
+			end
+		end
+	end
+	local w = {}
+	if jestSt then
+		w.statystyki = st
+	end
+	if jestLup then
+		w.lup = lup
+	end
+	return w
+end
+
+------------------------------------------------------------------ przypadki wzorcowe (lustro z Pythonem)
+local function rowne(a: any, b: any): boolean
+	if type(a) == "number" and type(b) == "number" then
+		return math.abs(a - b) < 1e-9
+	end
+	if type(a) ~= type(b) then
+		return false
+	end
+	if type(a) ~= "table" then
+		return a == b
+	end
+	for k, v in a do
+		if not rowne(v, b[k]) then
+			return false
+		end
+	end
+	for k, _ in b do
+		if a[k] == nil then
+			return false
+		end
+	end
+	return true
+end
+L.rowne = rowne
+
+function L.sprawdzPrzypadki(D: any, przypadki: { any }?): (boolean, number, { string })
+	local lista = przypadki or D.przypadki or {}
+	local zle = {}
+	for i, c in lista do
+		local LL: any = L
+		local fn = LL[c.f]
+		local ok, wynik = pcall(function()
+			local a = kopia(c.a)
+			return { fn(D, a[1], a[2], a[3], a[4], a[5], a[6]) }
+		end)
+		if not ok or not rowne(wynik, c.w) then
+			table.insert(zle, tostring(i) .. ":" .. tostring(c.f))
+		end
+	end
+	return #zle == 0, #lista, zle
+end
+
+return L

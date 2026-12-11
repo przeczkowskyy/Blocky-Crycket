@@ -1,0 +1,276 @@
+# -*- coding: utf-8 -*-
+"""Czysta logika biżuterii (D-271) — lustro zrodla/LogikaBizuterii.luau (te same wyniki dla tych samych losów).
+
+Dane gracza (pakiet `bizuteria` w profilu): {
+  egzemplarze = [ {uid, id, kraina, oceny = {STAT: ocena}, plus, kiedy} ],   # każda sztuka najwyżej raz (duplikaty łączą się)
+  zalozone = {Amulet: uid, Ring: uid, Trinket: uid}, odkryte = {id: true}, darmowe = {kraina: n}, otwarc, nastepny }
+Statystyki NIE są zapisywane — liczy je `wartosci` z katalogu, krainy, ocen i plusa (zmiana balansu działa od razu).
+"""
+import math
+
+
+def _floor(x):
+    return int(math.floor(x))
+
+
+def kopia(t):
+    if isinstance(t, dict):
+        return {k: kopia(v) for k, v in t.items()}
+    if isinstance(t, list):
+        return [kopia(v) for v in t]
+    return t
+
+
+def nowe(D):
+    return {"egzemplarze": [], "zalozone": {}, "odkryte": {}, "darmowe": {}, "otwarc": 0, "nastepny": 1}
+
+
+def _liczba(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and abs(v) != float("inf")
+
+
+def czyste(D, v):
+    """Profil z zapisu → poprawne dane (złe wpisy wypadają)."""
+    w = nowe(D)
+    if not isinstance(v, dict):
+        return w
+    uidy = {}
+    ids = {}
+    for e in v.get("egzemplarze") or []:
+        if not isinstance(e, dict):
+            continue
+        uid, pid, k = e.get("uid"), e.get("id"), e.get("kraina")
+        if not isinstance(uid, str) or not (1 <= len(uid) <= 16) or uid in uidy:
+            continue
+        if not isinstance(pid, str) or pid not in D["przedmioty"] or pid in ids:
+            continue
+        if not isinstance(k, str) or k not in D["krainy"]:
+            continue
+        P = D["przedmioty"][pid]
+        oc = {}
+        src = e.get("oceny") if isinstance(e.get("oceny"), dict) else {}
+        for s in P["stat"]:
+            o = src.get(s)
+            oc[s] = o if isinstance(o, str) and o in D["oceny"]["mnoznik"] else D["oceny"]["kolejnosc"][0]
+        plus = e.get("plus")
+        plus = int(plus) if _liczba(plus) and plus == math.floor(plus) and 0 <= plus <= D["laczenie"]["maks"] else 0
+        kiedy = e.get("kiedy") if _liczba(e.get("kiedy")) else 0
+        w["egzemplarze"].append({"uid": uid, "id": pid, "kraina": k, "oceny": oc, "plus": plus, "kiedy": kiedy})
+        uidy[uid] = True
+        ids[pid] = True
+        if len(w["egzemplarze"]) >= D["limity"]["egzemplarzeMaks"]:
+            break
+    zal = v.get("zalozone") if isinstance(v.get("zalozone"), dict) else {}
+    for slot in D["sloty"]:
+        uid = zal.get(slot)
+        e = egzemplarz(w, uid) if isinstance(uid, str) else None
+        if e is not None and D["przedmioty"][e["id"]]["typ"] == slot:
+            w["zalozone"][slot] = uid
+    odk = v.get("odkryte") if isinstance(v.get("odkryte"), dict) else {}
+    for pid in D["kolejnoscPrzedmiotow"]:
+        if odk.get(pid) is True or pid in ids:
+            w["odkryte"][pid] = True
+    dar = v.get("darmowe") if isinstance(v.get("darmowe"), dict) else {}
+    for k in D["kolejnoscKrain"]:
+        n = dar.get(k)
+        if _liczba(n) and n == math.floor(n) and n > 0:
+            w["darmowe"][k] = int(min(n, D["limity"]["darmoweMaks"]))
+    for pole in ("otwarc", "nastepny"):
+        n = v.get(pole)
+        if _liczba(n) and n == math.floor(n) and n >= 0:
+            w[pole] = int(n)
+    w["nastepny"] = max(1, w["nastepny"])
+    return w
+
+
+def egzemplarz(dane, uid):
+    for e in dane["egzemplarze"]:
+        if e["uid"] == uid:
+            return e
+    return None
+
+
+def egzemplarzId(dane, pid):
+    for e in dane["egzemplarze"]:
+        if e["id"] == pid:
+            return e
+    return None
+
+
+def ocenaZLosu(D, los):
+    K, W = D["oceny"]["kolejnosc"], D["oceny"]["wagi"]
+    suma = 0
+    for o in K:
+        suma = suma + W[o]
+    x = los * suma
+    dotad = 0
+    for o in K:
+        dotad = dotad + W[o]
+        if x < dotad:
+            return o
+    return K[-1]
+
+
+def losujRzadkosc(D, los):
+    K, S = D["rzadkosci"]["kolejnosc"], D["rzadkosci"]["szanse"]
+    x = los * 100
+    dotad = 0
+    for r in K:
+        dotad = dotad + S[r]
+        if x < dotad:
+            return r
+    return K[0]
+
+
+def losujPrzedmiot(D, r, los):
+    lista = D["pule"][r]
+    return lista[min(len(lista), _floor(los * len(lista)) + 1) - 1]
+
+
+def wartosci(D, e):
+    """→ [ {s, wartosc, plus, ocena} ] w kolejności statystyk przedmiotu."""
+    P = D["przedmioty"][e["id"]]
+    K = D["krainy"][e["kraina"]]
+    r = P["rzadkosc"]
+    out = []
+    for i, s in enumerate(P["stat"]):
+        if i == 0:
+            v0 = K["baza"] * D["rzadkosci"]["mnoznik"][r]
+        else:
+            v0 = K["dodatkowa"] * D["rzadkosci"]["mnoznikDodatkowej"][r]
+        o = e["oceny"][s]
+        v = max(1, _floor(v0 * D["oceny"]["mnoznik"][o] + 0.5))
+        plus = 0
+        if e["plus"] > 0:
+            plus = max(1, _floor(v0 * (D["laczenie"]["procentNaPoziom"] * e["plus"]) + 0.5))
+        out.append({"s": s, "wartosc": v, "plus": plus, "ocena": o})
+    return out
+
+
+def wynikEgzemplarza(D, e):
+    """Siła egzemplarza do porównania przy łączeniu: kraina, potem suma ocen."""
+    ki = D["kolejnoscKrain"].index(e["kraina"]) + 1
+    suma = 0
+    for s in D["przedmioty"][e["id"]]["stat"]:
+        suma = suma + D["oceny"]["kolejnosc"].index(e["oceny"][s]) + 1
+    return ki * 1000 + suma
+
+
+def koszt(D, kraina, ile):
+    return D["krainy"][kraina]["cena"] * D["otwarcia"]["placone"][str(ile)]
+
+
+def otworz(D, dane, kraina, ile, losy, kiedy):
+    """Otwiera `ile` sakiew krainy. losy: 5 liczb 0..1 na sakwę (rzadkość, przedmiot, 3 oceny).
+    → (nowe dane, wyniki, zwrot) — zwrot = Rybki za duplikaty po +5 (odejmowane od ceny)."""
+    w = kopia(dane)
+    rz = []
+    for i in range(ile):
+        rz.append(losujRzadkosc(D, losy[5 * i]))
+    gw = D["otwarcia"]["gwarancja"].get(str(ile))
+    if gw is not None:
+        prog = D["rzadkosci"]["kolejnosc"].index(gw)
+        if all(D["rzadkosci"]["kolejnosc"].index(r) < prog for r in rz):
+            rz[ile - 1] = gw
+    wyniki = []
+    zwrot = 0
+    LACZ = D["laczenie"]
+    for i in range(ile):
+        pid = losujPrzedmiot(D, rz[i], losy[5 * i + 1])
+        P = D["przedmioty"][pid]
+        oc = {}
+        for j, s in enumerate(P["stat"]):
+            oc[s] = ocenaZLosu(D, losy[5 * i + 2 + j])
+        nowy = {"uid": "b%d" % w["nastepny"], "id": pid, "kraina": kraina, "oceny": oc, "plus": 0, "kiedy": kiedy}
+        stary = egzemplarzId(w, pid)
+        wyn = {"id": pid, "rzadkosc": rz[i], "kraina": kraina, "oceny": dict(oc), "nowy": stary is None,
+               "polaczono": False, "zwrot": 0}
+        if stary is None:
+            if len(w["egzemplarze"]) >= D["limity"]["egzemplarzeMaks"]:
+                wyn["zwrot"] = _floor(D["krainy"][kraina]["cena"] * LACZ["zwrotPoMaks"])
+            else:
+                w["egzemplarze"].append(nowy)
+                w["nastepny"] = w["nastepny"] + 1
+                wyn["uid"] = nowy["uid"]
+                wyn["plus"] = 0
+        elif stary["plus"] >= LACZ["maks"]:
+            if wynikEgzemplarza(D, nowy) > wynikEgzemplarza(D, stary):
+                stary["kraina"], stary["oceny"] = nowy["kraina"], nowy["oceny"]
+            wyn["zwrot"] = _floor(D["krainy"][kraina]["cena"] * LACZ["zwrotPoMaks"])
+            wyn["uid"] = stary["uid"]
+            wyn["plus"] = stary["plus"]
+        else:
+            if wynikEgzemplarza(D, nowy) > wynikEgzemplarza(D, stary):
+                stary["kraina"], stary["oceny"] = nowy["kraina"], nowy["oceny"]
+            stary["plus"] = stary["plus"] + 1
+            wyn["polaczono"] = True
+            wyn["uid"] = stary["uid"]
+            wyn["plus"] = stary["plus"]
+        zwrot = zwrot + wyn["zwrot"]
+        w["odkryte"][pid] = True
+        wyniki.append(wyn)
+    w["otwarc"] = w["otwarc"] + ile
+    return w, wyniki, zwrot
+
+
+def uzyjDarmowej(D, dane, kraina):
+    n = dane["darmowe"].get(kraina, 0)
+    if n < 1:
+        return False, "brak_darmowej"
+    w = kopia(dane)
+    if n == 1:
+        del w["darmowe"][kraina]
+    else:
+        w["darmowe"][kraina] = n - 1
+    return True, w
+
+
+def dodajDarmowa(D, dane, kraina):
+    w = kopia(dane)
+    w["darmowe"][kraina] = min(D["limity"]["darmoweMaks"], w["darmowe"].get(kraina, 0) + 1)
+    return w
+
+
+def zaloz(D, dane, uid):
+    e = egzemplarz(dane, uid) if isinstance(uid, str) else None
+    if e is None:
+        return False, "nie_masz"
+    w = kopia(dane)
+    w["zalozone"][D["przedmioty"][e["id"]]["typ"]] = uid
+    return True, w
+
+
+def zdejmij(D, dane, cel):
+    w = kopia(dane)
+    bylo = False
+    for slot in D["sloty"]:
+        uid = w["zalozone"].get(slot)
+        if uid is not None and (uid == cel or slot == cel):
+            del w["zalozone"][slot]
+            bylo = True
+    if not bylo:
+        return False, "nie_zalozony"
+    return True, w
+
+
+def mod(D, dane):
+    """Wpis Modyfikatory źródła bizuteria: statystyki założonych sztuk (z plusem) + premie do łupu."""
+    st, lup = {}, {}
+    for slot in D["sloty"]:
+        uid = dane["zalozone"].get(slot)
+        e = egzemplarz(dane, uid) if uid is not None else None
+        if e is not None and D["przedmioty"][e["id"]]["typ"] == slot:
+            for x in wartosci(D, e):
+                a = D["statystyki"][x["s"]]
+                st[a] = st.get(a, 0) + x["wartosc"] + x["plus"]
+            pr = D["przedmioty"][e["id"]].get("premia")
+            if pr and pr.get("lup"):
+                for k in ("zloto", "doswiadczenie"):
+                    if k in pr["lup"]:
+                        lup[k] = lup.get(k, 0) + pr["lup"][k]
+    w = {}
+    if st:
+        w["statystyki"] = st
+    if lup:
+        w["lup"] = lup
+    return w

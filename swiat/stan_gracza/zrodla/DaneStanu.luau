@@ -67,7 +67,7 @@ return {
 	publikacja = { zapas_s = 6, min_s = 1.5, odstep_pokaz_s = 0.5 },
 	zrodla = { "LasPotwory", "LasPasGra", "BagnoPasGra", "DzunglaPasGra" },
 	nagrody = { zrodla = { "Questy", "MistrzGier" } },
-	wydatki = { zrodla = { "PetyProba", "KowalProba", "Kuznia", "MistrzGier" }, kwota_maks = 1000000 },
+	wydatki = { zrodla = { "PetyProba", "KowalProba", "Kuznia", "MistrzGier", "Bizuteria" }, kwota_maks = 1000000 },
 	przychody = { zrodla = { "PetyProba" }, kwota_maks = 100000 },
 	pety = {
 		rodzajow_maks = 100,
@@ -2590,5 +2590,5 @@ return {
 			{ znana = 9999, nowa = 10000, pula = 5, wynik = { 9999, 5, "ok" } },
 		},
 	},
-	skrot = "2e49174d3ec3",
+	skrot = "2bcd7ec484e9",
 }

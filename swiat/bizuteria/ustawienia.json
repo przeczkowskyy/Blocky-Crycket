@@ -1,0 +1,98 @@
+{
+  "_komentarz": "Biżuteria z sakiew u maga (D-271, Paweł 11.12.2026; wybór scenki: sakwa). Jedyne źródło liczb dla kodu: ten plik. Liczby robocze — do strojenia przy balansie. dane.py generuje zrodla/DaneBizuterii.luau. Nazwy i teksty dla gracza po angielsku (polskie w notatce sejfu).",
+  "kontener": "Bizuteria",
+  "zdalna": "Bizuteria",
+  "prefiks": "[Bizuteria] ",
+  "stan": {
+    "kontener": "StanGracza", "danePakietu": "DanePakietu", "wydaj": "WydajZloto", "modyfikatory": "Modyfikatory",
+    "pakiet": "bizuteria", "zrodloWydatku": "Bizuteria", "celWydatku": "sakwa", "zrodloModyfikatorow": "bizuteria",
+    "atrybutZlota": "Gold", "atrybutWczytania": "StanGraczaWczytany", "atrybutGotowosci": "SerwerStanuGotowy"
+  },
+  "mag": {"_komentarz": "jak enchanter w swiat/kuznia (punkt E sklepu magicznego z bazaru)", "kontener": "MiasteczkoBazar", "grupa": "SklepMagiczny", "czesc": "Podpowiedź E sklep_magiczny", "zapas": [1022.93, 5.1, -737.019], "odlegloscSt": 16},
+  "limity": {"odstepS": 0.3, "egzemplarzeMaks": 40, "darmoweMaks": 20},
+  "krainy": {
+    "_komentarz": "cena sakwy w Rybkach; baza = statystyka główna Common F; dodatkowa = statystyka dodatkowa (Epic i wyżej) przy ocenie F",
+    "kolejnosc": ["las", "bagno", "dzungla"],
+    "las": {"nazwa": "Forest Pouch", "cena": 120, "baza": 3, "dodatkowa": 2},
+    "bagno": {"nazwa": "Swamp Pouch", "cena": 300, "baza": 6, "dodatkowa": 4},
+    "dzungla": {"nazwa": "Jungle Pouch", "cena": 550, "baza": 9, "dodatkowa": 6}
+  },
+  "otwarcia": {
+    "_komentarz": "ile sakiew naraz i ile kosztują (w sztukach ceny): x10 w cenie 9 i gwarantuje co najmniej jeden Epic",
+    "ile": [1, 2, 5, 10],
+    "placone": {"1": 1, "2": 2, "5": 5, "10": 9},
+    "gwarancjaEpic": {"10": "epic"}
+  },
+  "rzadkosci": {
+    "kolejnosc": ["common", "rare", "epic", "legendary", "unique"],
+    "szanse": {"common": 55, "rare": 30, "epic": 11, "legendary": 3.5, "unique": 0.5},
+    "mnoznik": {"common": 1.0, "rare": 1.25, "epic": 1.5, "legendary": 2.0, "unique": 2.0},
+    "mnoznikDodatkowej": {"common": 1, "rare": 1, "epic": 1, "legendary": 2, "unique": 2}
+  },
+  "oceny": {"_komentarz": "kolejność, mnożniki i wagi przy losowaniu biorą się z swiat/kuznia/ustawienia.json (oceny) — jedno źródło z kuźnią"},
+  "laczenie": {
+    "_komentarz": "duplikat (ta sama sztuka) daje +1 do lepszego egzemplarza (wyższa kraina, potem suma ocen), najwyżej +5; każdy poziom +10% wartości bez oceny (co najmniej +1); po +5 duplikat = połowa ceny jego sakwy w Rybkach (odejmowana od ceny otwarcia)",
+    "maks": 5, "procentNaPoziom": 0.1, "zwrotPoMaks": 0.5
+  },
+  "statystyki": {"STR": "Strength", "CON": "Constitution", "INT": "Intelligence", "DEX": "Dexterity", "LUCK": "Luck", "ARM": "Armor"},
+  "typy": {
+    "Amulet": {"nazwa": "Necklace", "litera": "N"},
+    "Ring": {"nazwa": "Ring", "litera": "P"},
+    "Trinket": {"nazwa": "Trinket", "litera": "T"}
+  },
+  "_premie_komentarz": "premia: lup = ułamki łupu z walk (Modyfikatory: lup.zloto / lup.doswiadczenie — działa od razu); silnik = wymaga zmian w silniku walki Karola (⚙), dziś nieaktywna — okno pokazuje ją jako 'soon'",
+  "przedmioty": [
+    {"id": "BizN01", "typ": "Amulet", "rzadkosc": "common", "nazwa": "Bell Collar", "pl": "Obroża z Dzwoneczkiem", "stat": ["LUCK"]},
+    {"id": "BizN02", "typ": "Amulet", "rzadkosc": "common", "nazwa": "Yarn String", "pl": "Sznurek z Kłębka", "stat": ["DEX"]},
+    {"id": "BizN03", "typ": "Amulet", "rzadkosc": "common", "nazwa": "Rat Fang Cord", "pl": "Kieł Szczura na Rzemyku", "stat": ["STR"]},
+    {"id": "BizN04", "typ": "Amulet", "rzadkosc": "common", "nazwa": "Fish Scale Pendant", "pl": "Wisiorek z Rybiej Łuski", "stat": ["INT"]},
+    {"id": "BizN05", "typ": "Amulet", "rzadkosc": "rare", "nazwa": "Catnip Locket", "pl": "Medalik z Kocimiętką", "stat": ["INT"]},
+    {"id": "BizN06", "typ": "Amulet", "rzadkosc": "rare", "nazwa": "Dog Scare Chain", "pl": "Łańcuch Postrachu Psów", "stat": ["STR"]},
+    {"id": "BizN07", "typ": "Amulet", "rzadkosc": "rare", "nazwa": "Purring Stone", "pl": "Wisior Mruczącego Kamienia", "stat": ["CON"]},
+    {"id": "BizN08", "typ": "Amulet", "rzadkosc": "epic", "nazwa": "Moon Sardine Amulet", "pl": "Amulet Księżycowej Sardynki", "stat": ["INT", "LUCK"]},
+    {"id": "BizN09", "typ": "Amulet", "rzadkosc": "epic", "nazwa": "Attic Queen Necklace", "pl": "Kolia Królowej Strychu", "stat": ["DEX", "STR"]},
+    {"id": "BizN10", "typ": "Amulet", "rzadkosc": "legendary", "nazwa": "Heart of the Great Tuna", "pl": "Serce Wielkiego Tuńczyka", "stat": ["STR", "CON"], "premia": {"tekst": "+8% damage", "silnik": {"obrazenia": 0.08}}},
+    {"id": "BizN11", "typ": "Amulet", "rzadkosc": "unique", "nazwa": "Rainbow Collar of the First Cat", "pl": "Tęczowa Obroża Pierwszego Kota", "stat": ["INT", "LUCK", "STR"], "premia": {"tekst": "Full mana at battle start", "silnik": {"pelnaMana": 1}}},
+    {"id": "BizP01", "typ": "Ring", "rzadkosc": "common", "nazwa": "Can Tab Ring", "pl": "Kółko od Puszki", "stat": ["STR"]},
+    {"id": "BizP02", "typ": "Ring", "rzadkosc": "common", "nazwa": "Wire Band", "pl": "Obrączka z Drutu", "stat": ["CON"]},
+    {"id": "BizP03", "typ": "Ring", "rzadkosc": "common", "nazwa": "Rubber Band Ring", "pl": "Pierścionek z Gumki", "stat": ["DEX"]},
+    {"id": "BizP04", "typ": "Ring", "rzadkosc": "common", "nazwa": "Candy Ring", "pl": "Pierścionek z Cukierka", "stat": ["LUCK"]},
+    {"id": "BizP05", "typ": "Ring", "rzadkosc": "rare", "nazwa": "Nimble Paw Ring", "pl": "Pierścień Zwinnej Łapki", "stat": ["DEX"]},
+    {"id": "BizP06", "typ": "Ring", "rzadkosc": "rare", "nazwa": "Goldfish Signet", "pl": "Sygnet Złotej Rybki", "stat": ["LUCK"]},
+    {"id": "BizP07", "typ": "Ring", "rzadkosc": "rare", "nazwa": "Wise Purr Band", "pl": "Obrączka Mędrca Mruczka", "stat": ["INT"]},
+    {"id": "BizP08", "typ": "Ring", "rzadkosc": "epic", "nazwa": "Cat's Eye Ring", "pl": "Pierścień Kociego Oka", "stat": ["DEX", "LUCK"]},
+    {"id": "BizP09", "typ": "Ring", "rzadkosc": "epic", "nazwa": "Spark Ring", "pl": "Pierścień Iskry", "stat": ["INT", "DEX"]},
+    {"id": "BizP10", "typ": "Ring", "rzadkosc": "legendary", "nazwa": "Lionheart Claw", "pl": "Pazur Lwiego Serca", "stat": ["STR", "DEX"], "premia": {"tekst": "+6% critical chance", "silnik": {"kryt": 0.06}}},
+    {"id": "BizP11", "typ": "Ring", "rzadkosc": "unique", "nazwa": "Cat Fortune Ring", "pl": "Pierścień Kociej Fortuny", "stat": ["LUCK", "DEX", "INT"], "premia": {"tekst": "+8% critical chance, +8% dodge", "silnik": {"kryt": 0.08, "unik": 0.08}}},
+    {"id": "BizT01", "typ": "Trinket", "rzadkosc": "common", "nazwa": "Granny's Thimble", "pl": "Naparstek Babci", "stat": ["ARM"]},
+    {"id": "BizT02", "typ": "Trinket", "rzadkosc": "common", "nazwa": "Cat Food Can", "pl": "Puszka Karmy", "stat": ["CON"]},
+    {"id": "BizT03", "typ": "Trinket", "rzadkosc": "common", "nazwa": "Lucky Yarn Ball", "pl": "Kłębek Szczęścia", "stat": ["LUCK"]},
+    {"id": "BizT04", "typ": "Trinket", "rzadkosc": "common", "nazwa": "Wise Owl Feather", "pl": "Piórko Mądrej Sowy", "stat": ["INT"]},
+    {"id": "BizT05", "typ": "Trinket", "rzadkosc": "rare", "nazwa": "Guardian Bell", "pl": "Dzwonek Strażnika", "stat": ["ARM"]},
+    {"id": "BizT06", "typ": "Trinket", "rzadkosc": "rare", "nazwa": "Forest Spirit Totem", "pl": "Totem Leśnego Ducha", "stat": ["CON"]},
+    {"id": "BizT07", "typ": "Trinket", "rzadkosc": "rare", "nazwa": "Ginger Tom Horseshoe", "pl": "Podkowa Rudego Kocura", "stat": ["LUCK"]},
+    {"id": "BizT08", "typ": "Trinket", "rzadkosc": "epic", "nazwa": "Swamp Shaman Drum", "pl": "Bęben Bagiennego Szamana", "stat": ["CON", "ARM"]},
+    {"id": "BizT09", "typ": "Trinket", "rzadkosc": "epic", "nazwa": "Treasure Hunter Compass", "pl": "Kompas Łowcy Skarbów", "stat": ["LUCK", "DEX"]},
+    {"id": "BizT10", "typ": "Trinket", "rzadkosc": "legendary", "nazwa": "Golden Tuna Can", "pl": "Złota Puszka Tuńczyka", "stat": ["LUCK", "CON"], "premia": {"tekst": "+10% Fish from battles", "lup": {"zloto": 0.1}}},
+    {"id": "BizT11", "typ": "Trinket", "rzadkosc": "unique", "nazwa": "Royal Rattle", "pl": "Królewska Grzechotka", "stat": ["ARM", "CON", "LUCK"], "premia": {"tekst": "+10% Fish and +10% XP from battles", "lup": {"zloto": 0.1, "doswiadczenie": 0.1}}}
+  ],
+  "straznicy": {
+    "_komentarz": "wygrana ze Strażnikiem krainy = darmowa sakwa tej krainy (pytanie 216, D-271); serwer słucha Sygnaly/WynikWalki serwerów potworów jak kuźnia",
+    "kontenery": ["LasPasGra", "BagnoPasGra", "DzunglaPasGra", "LasPotwory"],
+    "sygnal": "WynikWalki",
+    "gatunki": {"straznik_lasu": "las", "straznik_topieli": "bagno", "waz_stu_lian": "dzungla"}
+  },
+  "teksty": {
+    "za_malo_rybek": "Not enough Fish (missing %d).",
+    "za_daleko_mag": "Come closer to the mage.",
+    "za_szybko": "Slow down a little.",
+    "zajety": "Please wait a moment.",
+    "nieczynna": "The mage is busy right now. Try again soon.",
+    "pelny_plecak": "Your jewelry box is full.",
+    "nie_masz": "You don't have that item.",
+    "zle_argumenty": "Something went wrong.",
+    "zla_akcja": "Something went wrong.",
+    "blad": "Something went wrong.",
+    "wkrotce": "soon"
+  }
+}

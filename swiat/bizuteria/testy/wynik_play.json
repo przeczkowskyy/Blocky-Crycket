@@ -1,0 +1,234 @@
+{
+ "kiedy": "2026-12-11 19:24",
+ "zaliczone": "7/7",
+ "oceny": [
+  {
+   "krok": "B01 start",
+   "ok": true,
+   "opis": "{\"ok\": true, \"zgodnosc\": \"ok 36\", \"rf\": \"RemoteFunction\"}"
+  },
+  {
+   "krok": "B02 stan",
+   "ok": true,
+   "opis": "{\"ok\": true, \"katalog\": 33, \"szanse\": 5, \"egz\": 0, \"rybki\": 0, \"krainy\": [{\"id\": \"las\", \"nazwa\": \"Forest Pouch\", \"darmowe\": 0, \"cena\": 120}, {\"id\": \"bagno\", \"nazwa\": \"Swamp Pouch\", \"darmowe\": 0, \"cena\": 300}, {\"id\": \"dzungla\", \"nazwa\": \"Jungle Pouch\", \"darmowe\": 0, \"cena\": 550}]}"
+  },
+  {
+   "krok": "B03 złe wejścia",
+   "ok": true,
+   "opis": "{\"daleko\": \"za_daleko_mag\", \"zlaKraina\": \"zle_argumenty\", \"zleIle\": \"zle_argumenty\", \"zlaAkcja\": \"zla_akcja\", \"nadmiar\": \"zle_argumenty\"}"
+  },
+  {
+   "krok": "B04 x10",
+   "ok": true,
+   "opis": "{\"koszt\": 1080, \"zwrot\": 0, \"przed\": 4000, \"po\": 2920, \"wyniki\": [\"epic:BizP09:+0\", \"common:BizT01:+0\", \"common:BizP01:+0\", \"common:BizN03:+0\", \"common:BizT03:+0\", \"common:BizP01:+1\", \"common:BizN02:+0\", \"rare:BizN06:+0\", \"common:BizN01:+0\", \"rare:BizP06:+0\"], \"powod\": null, \"tekst\": null} | rybki po nagrodzie: 4000"
+  },
+  {
+   "krok": "B05 zaloz + Modyfikatory",
+   "ok": true,
+   "opis": "{\"zaloz\": {\"ok\": true, \"uid\": \"b1\", \"statystyki\": [{\"wartosc\": 5, \"plus\": 0, \"s\": \"INT\", \"ocena\": \"D\"}, {\"wartosc\": 2, \"plus\": 0, \"s\": \"DEX\", \"ocena\": \"D\"}], \"typ\": \"Ring\", \"zalozone\": {\"Ring\": \"b1\"}}, \"mod\": {\"biz\": {\"ok\": true, \"mod\": {\"statystyki\": {\"Intelligence\": 5, \"Dexterity\": 2}}, \"napis\": \"{\\\"statystyki\\\":{\\\"Intelligence\\\":5,\\\"Dexterity\\\":2}}\"}, \"statystyki\": {\"Dexterity\": 2, \"Intelligence\": 5, \"Constitution\": 1}, \"zrodla\": [\"bizuteria\", \"kowal\", \"szczescie_poczatkujacego\"]}}"
+  },
+  {
+   "krok": "B06 darmowa sakwa",
+   "ok": true,
+   "opis": "{\"ok\": true, \"krainy\": [{\"id\": \"las\", \"nazwa\": \"Forest Pouch\", \"darmowe\": 0, \"cena\": 120}, {\"id\": \"bagno\", \"nazwa\": \"Swamp Pouch\", \"darmowe\": 0, \"cena\": 300}, {\"id\": \"dzungla\", \"nazwa\": \"Jungle Pouch\", \"darmowe\": 0, \"cena\": 550}], \"przed\": 2920, \"wynik\": \"BizT07\", \"darmowe\": 0, \"po\": 2920, \"koszt\": 0}"
+  },
+  {
+   "krok": "B07 konsola",
+   "ok": true,
+   "opis": ""
+  }
+ ],
+ "dane": {
+  "czekaj": {
+   "ok": true,
+   "zgodnosc": "ok 36",
+   "rf": "RemoteFunction"
+  },
+  "stan": {
+   "ok": true,
+   "katalog": 33,
+   "szanse": 5,
+   "egz": 0,
+   "rybki": 0,
+   "krainy": [
+    {
+     "id": "las",
+     "nazwa": "Forest Pouch",
+     "darmowe": 0,
+     "cena": 120
+    },
+    {
+     "id": "bagno",
+     "nazwa": "Swamp Pouch",
+     "darmowe": 0,
+     "cena": 300
+    },
+    {
+     "id": "dzungla",
+     "nazwa": "Jungle Pouch",
+     "darmowe": 0,
+     "cena": 550
+    }
+   ]
+  },
+  "zle": {
+   "zlaKraina": {
+    "ok": false,
+    "powod": "zle_argumenty",
+    "tekst": "Something went wrong."
+   },
+   "daleko": {
+    "ok": false,
+    "powod": "za_daleko_mag",
+    "tekst": "Come closer to the mage."
+   },
+   "nadmiar": {
+    "ok": false,
+    "powod": "zle_argumenty",
+    "tekst": "Something went wrong."
+   },
+   "zleIle": {
+    "ok": false,
+    "powod": "zle_argumenty",
+    "tekst": "Something went wrong."
+   },
+   "zlaAkcja": {
+    "ok": false,
+    "powod": "zla_akcja",
+    "tekst": "Something went wrong."
+   }
+  },
+  "przygotuj": {
+   "ok": true,
+   "nagroda": {
+    "ok": true
+   },
+   "punkt": "1022.9299926757812, 5.099999904632568, -737.0189819335938",
+   "rybki": 4000
+  },
+  "x10": {
+   "ok": true,
+   "pierwszy": {
+    "kraina": "las",
+    "statystyki": [
+     {
+      "wartosc": 5,
+      "plus": 0,
+      "s": "INT",
+      "ocena": "D"
+     },
+     {
+      "wartosc": 2,
+      "plus": 0,
+      "s": "DEX",
+      "ocena": "D"
+     }
+    ],
+    "id": "BizP09",
+    "typ": "Ring",
+    "uid": "b1",
+    "plus": 0,
+    "polaczono": false,
+    "nazwa": "Spark Ring",
+    "nowy": true,
+    "rzadkosc": "epic",
+    "zwrot": 0
+   },
+   "przed": 4000,
+   "rybkiOdp": 2920,
+   "wyniki": [
+    "epic:BizP09:+0",
+    "common:BizT01:+0",
+    "common:BizP01:+0",
+    "common:BizN03:+0",
+    "common:BizT03:+0",
+    "common:BizP01:+1",
+    "common:BizN02:+0",
+    "rare:BizN06:+0",
+    "common:BizN01:+0",
+    "rare:BizP06:+0"
+   ],
+   "po": 2920,
+   "koszt": 1080,
+   "zwrot": 0
+  },
+  "zaloz": {
+   "ok": true,
+   "uid": "b1",
+   "statystyki": [
+    {
+     "wartosc": 5,
+     "plus": 0,
+     "s": "INT",
+     "ocena": "D"
+    },
+    {
+     "wartosc": 2,
+     "plus": 0,
+     "s": "DEX",
+     "ocena": "D"
+    }
+   ],
+   "typ": "Ring",
+   "zalozone": {
+    "Ring": "b1"
+   }
+  },
+  "mod": {
+   "biz": {
+    "ok": true,
+    "mod": {
+     "statystyki": {
+      "Intelligence": 5,
+      "Dexterity": 2
+     }
+    },
+    "napis": "{\"statystyki\":{\"Intelligence\":5,\"Dexterity\":2}}"
+   },
+   "statystyki": {
+    "Dexterity": 2,
+    "Intelligence": 5,
+    "Constitution": 1
+   },
+   "zrodla": [
+    "bizuteria",
+    "kowal",
+    "szczescie_poczatkujacego"
+   ]
+  },
+  "darmowa_daj": {
+   "ok": true,
+   "darmowe": {
+    "las": 1
+   }
+  },
+  "darmowa": {
+   "ok": true,
+   "krainy": [
+    {
+     "id": "las",
+     "nazwa": "Forest Pouch",
+     "darmowe": 0,
+     "cena": 120
+    },
+    {
+     "id": "bagno",
+     "nazwa": "Swamp Pouch",
+     "darmowe": 0,
+     "cena": 300
+    },
+    {
+     "id": "dzungla",
+     "nazwa": "Jungle Pouch",
+     "darmowe": 0,
+     "cena": 550
+    }
+   ],
+   "przed": 2920,
+   "wynik": "BizT07",
+   "darmowe": 0,
+   "po": 2920,
+   "koszt": 0
+  }
+ }
+}

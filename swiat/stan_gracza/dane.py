@@ -52,7 +52,7 @@ RACE_DATA_LUAU = os.path.join(REPO, "src", "shared", "RaceData.luau")
 #  • PRZYCHODY — kontenery, które mogą DOPISAĆ Złoto (Rybki, D-146) poza walką (Sygnaly/Pety "przychod"; 25.11.2026:
 #    zagroda petów — pety stojące w zagrodzie dają Rybki na sekundę, kwotę liczy serwer petów).
 PAKIETY_BIOMOW = ["LasPotwory", "LasPasGra", "BagnoPasGra", "DzunglaPasGra"]   # 18.11: Dżungla (trzeci biom)
-PAKIETY_WYDATKOW = ["PetyProba", "KowalProba", "Kuznia", "MistrzGier"]   # 18.11: Kowal (D-102); 30.11.2026: bez sklepu trenera (TreningAFK — trening wypadł z gry); 1.12.2026: kuźnia (D-214, swiat/kuznia — wykucie za Rybki); 5.12.2026: płatne rzuty u mistrza gier (D-053, Karol: „jego gry nie powinny być darmowe”)
+PAKIETY_WYDATKOW = ["PetyProba", "KowalProba", "Kuznia", "MistrzGier", "Bizuteria"]   # 11.12.2026: sakwy z biżuterią u maga (D-271, swiat/bizuteria); 18.11: Kowal (D-102); 30.11.2026: bez sklepu trenera (TreningAFK — trening wypadł z gry); 1.12.2026: kuźnia (D-214, swiat/kuznia — wykucie za Rybki); 5.12.2026: płatne rzuty u mistrza gier (D-053, Karol: „jego gry nie powinny być darmowe”)
 PAKIETY_PRZYCHODOW = ["PetyProba"]                                            # 25.11: zagroda petów (Rybki/s)
 
 # punkty statystyk za poziom (D-097 ✅ 17.11: „5 punktów do rozdania za poziom”). PUNKTY_SAMO_NA_POZIOM = ile
