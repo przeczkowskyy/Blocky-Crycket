@@ -456,13 +456,35 @@ local function dajTarcze(s: any, klasa: string, gracz: Player?)
 	s.tarczaId = a.Name
 end
 
+-- agent Karola, 11.12.2026 (Karol: „po założeniu / odłożeniu itemu jest lag”): każda zmiana stroju buduje kota od
+-- nowa, a w Studio wzór rasy niesie AnimSaves (ok. 10 tys. obiektów Pose / Keyframe; w opublikowanej grze usuwa je
+-- serwer — KotyKlatkiPorzadki). Kopia takiego wzoru i natychmiastowe usunięcie klatek w KlipyKota.nowy dawały przy
+-- każdym założeniu i zdjęciu przedmiotu jedną klatkę ok. 200 ms zamiast 66 (pomiar 11.12; bez AnimSaves cała budowa
+-- z pełną zbroją to 6–10 ms). Gdy klipy grają z danych, kopiujemy z lekkiego wzoru bez AnimSaves — raz na rasę.
+local lekkieWzory: { [Model]: Model } = {}
+local function lekkiWzor(wzor: Model): Model
+	if not KlipyKota or not wzor:FindFirstChild("AnimSaves") then
+		return wzor
+	end
+	local lekki = lekkieWzory[wzor]
+	if not lekki then
+		lekki = wzor:Clone()
+		local klatki = lekki:FindFirstChild("AnimSaves")
+		if klatki then
+			klatki:Destroy()
+		end
+		lekkieWzory[wzor] = lekki
+	end
+	return lekki
+end
+
 local function zbuduj(gracz: Player, rasa: string, klasa: string, char: Model)
 	usun(gracz)
 	local wzor = folder:FindFirstChild("Race_" .. rasa)
 	if not (wzor and wzor:IsA("Model")) then
 		return nil
 	end
-	local m = wzor:Clone()
+	local m = lekkiWzor(wzor):Clone()
 	m.Name = gracz.Name
 	-- agent Karola, 3.12 (efekty broni Unique i legend, swiat/efekty_broni): czyj kot — pełne efekty tylko na własnym
 	m:SetAttribute("WlascicielId", gracz.UserId)

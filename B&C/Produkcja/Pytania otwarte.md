@@ -2295,3 +2295,12 @@ Szczegóły makiety: generator `assets/makiety/candy-sky/kod/walka_staty_makieta
 Dopisek 10.12 (prośba Pawła, nie decyzja): panele widać tylko na starcie walki (ok. 3 s), potem chowają się za krawędzie ekranu i wysuwa je zakładka ze strzałką z szuflady questów (zaokrąglony bok przy karcie, płaski na zewnątrz) — makiety `44a_walka_start.jpg`, `44b_walka_schowane.jpg`, `44c_walka_panele.gif`. Tło walki: arena leśna Karola przemalowana na Candy Sky (kopia w Studio `ArenaLasJasnaPodglad`, generator `swiat/areny_jasne/generuj.py`; oryginał nietknięty) — Paweł chce, żeby agent Karola przestawił ekrany walki na ten styl. Troll: model Karola zostaje bez zmian — próba samego przemalowania (11.12) według Pawła „wygląda fatalnie”; zmiana stylu trolla tylko jako cały nowy model. Propozycja takiego modelu (Paweł 11.12: „możesz dać nowego trolla jako propozycję”): `assets/makiety/candy-sky/45_troll_candy_model.jpg`, generator `swiat/troll_candy_podglad/troll_candy.py` — te same kości i klipy co troll Karola, nowe zaokrąglone bryły, turkusowa skóra (odcina się od lasu), duże oczy, różowe grzybki. Zdanie agenta: kierunek dobry, ale do gry potrzebna gładsza wersja (kule są kanciaste, kończyny jak segmenty). Ikony czarów (np. Fireball) są malowane w ciemnej ramce i odstają od Candy Sky — do przerobienia jednym arkuszem.
 **Odpowiedź:**
 
+
+## 215. Paweł: wczytywanie grafik okien przebudowane na polecenie Karola
+- Karol 11.12 zlecił naprawę: przy pierwszym otwarciu okna grafiki doczytywały się 0,4–0,5 s, połowa obrazków spóźniona. Agent Karola przebudował `PreloadUI` — Twój skrypt, a redesign okien prowadzisz Ty (D-251).
+- Po zmianie komplet obrazków jest na miejscu w jedną–dwie klatki; plików okien i `KuzniaSerwer` nie ruszałem.
+- (a) zostaje; (b) zostaje, ale dalsze zmiany w tym skrypcie robisz już tylko Ty; (c) cofnąć i zrobić po Twojemu.
+Gra: bc
+
+Szczegóły: przyczyny i pomiary we wpisie Dziennika z 11.12 (12:00). Skrypt sam łapie obrazki ustawiane z kodu (zmiana Image każdego obrazka GUI) i moduły `CandyKit`, `CandyWybor`, więc nowe okna nie wymagają dopisywania niczego. Dwie obserwacje dla Ciebie, bez zmian z mojej strony: (1) wymiana wykutego przedmiotu na inny wykuty to dwa zapytania do kuźni w odstępie 0,27 s — kot w świecie przebiera się wtedy dwa razy z rzędu; jedno zapytanie „załóż z podmianą” by to zamknęło; (2) w oknie drzewka pięć kafli pokazuje się 0,2 s po otwarciu także przy drugim otwarciu (wygląda na animację, nie na wczytywanie).
+**Odpowiedź:**
