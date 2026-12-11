@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-11 11:20 · Claude Code u Karola (zagroda petów: dwa pety w jednym miejscu)
+- **Skąd:** zaległy krok próby zagrody (pełna zagroda) był pisany pod osiem miejsc; po odświeżeniu pod pięć pokazał odstęp 0,0 st między dwoma petami.
+- **Przyczyna:** po każdej zmianie listy petów w zagrodzie (nowe jajko, wybór peta) kolejność miejsc się zmienia. Pet, który jeszcze nie ruszył, stał na swoim dawnym miejscu, a nowy pet dostawał to samo miejsce — przez kilka sekund dwa pety stały w sobie.
+- **Poprawka:** nowy pet staje na znaczniku najdalszym od petów, które zostają tam, gdzie były. Próba zagrody: 13 punktów bez błędów, najmniejszy odstęp 3,2 st (było 0,0); testy pakietu 56 bez błędów.
+- **Pliki:** `swiat/pety_proba/zrodla/KlientPetow.client.luau`, `swiat/pety_proba/testy/proba_play.py`. W grze po następnej publikacji (razem z poprawkami UI).
+
 ## 2026-12-11 przed południem · Claude Code u Karola (balans, etap 2: mocniejsza broń w grze)
 - **Polecenie:** Karol 11.12 „tak, leć dalej” (kolejka prac po sprawdzeniu ocen z kuźni). Kierunek: decyzja o przedmiotach z 6.12 (mocniejszy wzrost z poziomem, D-242). Liczby są robocze, żadnej decyzji nie oznaczałem.
 - **Zrobione:** premie broni w katalogu Karola ×5 (pula krain +5 do +45, legendy +35 i +50, Unique +60, startowa +5); bohater dostaje z samego poziomu połowę dawnego przyrostu broni i pancerza (`8 + 2 × poziom`, `3 + 0,75 × poziom`), resztę dają przedmioty. Postać wzorcowa, potwory, krzywa doświadczenia i tabele balansu bez zmian.

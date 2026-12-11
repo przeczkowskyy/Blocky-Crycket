@@ -816,6 +816,35 @@ local function ustawPetyZagrody()
 			return nrRz[a.pet] > nrRz[b.pet]
 		end)
 	end
+	-- 11.12.2026 (próba zagrody, punkt Z11: dwa pety w jednym punkcie): po odświeżeniu listy kolejność miejsc się zmienia,
+	-- a pet, który jeszcze nie ruszył, stoi dokładnie na swoim dawnym miejscu — nowy pet dostawał to samo miejsce. Nowy
+	-- pet staje teraz na znaczniku najdalszym od petów, które zostają tam, gdzie były (przy remisie: na swoim po kolei).
+	local zajete = {}
+	if Wybieg.czynny then
+		local n = 0
+		for _, w in kolejka do
+			if n < #miejsca then
+				n += 1
+				if poprzednie[w.pet] then
+					table.insert(zajete, poprzednie[w.pet].pos)
+				end
+			end
+		end
+	end
+	local function wolneMiejsce(nr: number): Vector3
+		local naj, najD = v3(miejsca[nr]), -1
+		for k = 0, #miejsca - 1 do
+			local kandydat = v3(miejsca[(nr - 1 + k) % #miejsca + 1])
+			local d = math.huge
+			for _, q in zajete do
+				d = math.min(d, Wybieg.poziomo(kandydat, q))
+			end
+			if d > najD then
+				naj, najD = kandydat, d
+			end
+		end
+		return naj
+	end
 	local i = 0
 	for _, w in kolejka do
 		if i < #miejsca then
@@ -824,7 +853,11 @@ local function ustawPetyZagrody()
 			if dane then
 				local m, u = Rig.zbuduj(dane, skalaPeta(w.pet), "Zagroda " .. w.pet)
 				m.Parent = lokalne
-				local poz = v3(miejsca[i])
+				local nowyNaWybiegu = Wybieg.czynny and poprzednie[w.pet] == nil
+				local poz = if nowyNaWybiegu then wolneMiejsce(i) else v3(miejsca[i])
+				if nowyNaWybiegu then
+					table.insert(zajete, poz)
+				end
 				local y = ziemia(poz) or poz.Y
 				local do_e = Vector3.new(e.X - poz.X, 0, e.Z - poz.Z)
 				local yaw = if do_e.Magnitude > 0.01 then math.atan2(-do_e.Unit.X, -do_e.Unit.Z) else 0

@@ -79,9 +79,10 @@ z poleceniem Pety("przychod") — swiat/stan_gracza/zbuduj.py --skrypty; zrzuty 
   Z09 pet za graczem nie stoi w zagrodzie: „Wybierz” Jelonka → Jelonek poza zagrodą, Żołędziak w zagrodzie
   Z10 (26.11.2026, po Z04) pety chodzą luzem po wybiegu: przez 14 s każdy pet zostaje w prostokącie wybiegu,
       model jest tam, gdzie liczy go spacer, któryś pet przeszedł co najmniej 2 study, w marszu gra klip chodu; zrzut
-  Z11 (26.11.2026, na końcu) pełna zagroda: dokupione pety lasu i Bagna (haczyk), 8 miejsc — osiem petów chodzi
-      luzem przez 36 s: nikt nie wychodzi z wybiegu, pety nie wchodzą w siebie (środki nie bliżej niż 1,5 st),
-      co najmniej sześć z ośmiu przeszło 2 study; trzy zrzuty z góry
+  Z11 (26.11.2026, na końcu) pełna zagroda: dokupione pety lasu i Bagna (haczyk), wszystkie miejsca najwyższego
+      poziomu zagrody zajęte (od 3.12.2026 pięć, wcześniej osiem — liczba z ustawień) — pety chodzą luzem przez 36 s:
+      nikt nie wychodzi z wybiegu, pety nie wchodzą w siebie (środki nie bliżej niż 1,5 st), co najmniej trzy
+      czwarte przeszło 2 study; trzy zrzuty z góry
   Z12 (26.11.2026) sprzedaż: kafelki okna Pets mają Rybki/s i cenę kopii (serwer Pawła „stan”: rybki, wZagrodzie,
       sprzedaz), Zdalne/SprzedajPety istnieje
   Z13 sprzedaż przez okno Pets (ReplicatedStorage.OknoPetow „sprzedaj”, jak przycisk SELL): nadmiar kopii peta za graczem
@@ -817,14 +818,15 @@ def main():
             punkt("Z09", a9.get("PetAktywny") == "jelonek_gaju" and "jelonek_gaju" not in (z9.get("stoja") or [])
                   and "zoledziak" in (z9.get("stoja") or []), "aktywny %s, w zagrodzie %s" % (a9.get("PetAktywny"),
                                                                                              z9.get("stoja")))
-            # ================================================================ Z11 pełna zagroda: osiem petów luzem
+            # ================================================================ Z11 pełna zagroda: pety luzem
+            MIEJSC = Z["poziomy"][-1]["miejsc"]              # 11.12.2026: pełna zagroda = miejsca z ustawień (dziś 5)
             luau(KOD["ustaw_atr"] % ("Gold", "90000"), "Server")
             for jajko, r in ((JL, 0.6), (JL, 0.8), (JB, 0.1), (JB, 0.6), (JB, 0.8), (JB, 0.9), (JB, 0.995)):
                 serwer('"zwolnij"')
                 serwer('"kup", nil, "%s", %f' % (jajko["id"], r))
                 time.sleep(0.6)
             serwer('"zwolnij"')
-            for _ in range(3):                                # do ośmiu miejsc (po Z07 są cztery)
+            for _ in range(max(0, len(Z["poziomy"]) - 1)):    # do najwyższego poziomu (przy jednym poziomie nic)
                 serwer('"ulepsz"')
                 time.sleep(0.6)
             klient('"najrzadsze"')
@@ -841,7 +843,7 @@ def main():
                 log("okno PETS po kliknięciu X otwarte:", luau(otwarte_pets, "Client"))
             z11 = (zagroda().get("stan") or {})
             n11 = len(z11.get("stoja") or [])
-            czekaj_na(lambda: (klient('"stan"') or {}).get("petyWZagrodzie") == min(n11, 8), 12, 0.5)
+            czekaj_na(lambda: (klient('"stan"') or {}).get("petyWZagrodzie") == min(n11, MIEJSC), 12, 0.5)
             sr = (G.get("wybieg") or {}).get("srodek") or ez
             kxz = (kz[2], 0.0, -kz[0])                        # w bok zagrody; ujęcie zza tylnego płotu, z ukosa (łapa-szyld
             # nad bramką zasłania wybieg od strony uliczki)
@@ -855,7 +857,8 @@ def main():
                     zrzut("z11_pelna_zagroda_%d" % zrzutow)
                 time.sleep(0.5)
             start, droga, poza, najblizej, marszow, chodow, w_marszu = {}, {}, 0, None, 0, 0, []
-            for k in probki:
+            para = None                                       # 11.12.2026: która para i w której próbce stała najbliżej
+            for nr_probki, k in enumerate(probki):
                 pety = k.get("petyWybiegu") or []
                 w_marszu.append(sum(1 for q in pety if q["idzie"]))
                 for q in pety:
@@ -869,14 +872,17 @@ def main():
                 for i in range(len(pety)):
                     for j in range(i + 1, len(pety)):
                         d = math.hypot(pety[i]["x"] - pety[j]["x"], pety[i]["z"] - pety[j]["z"])
-                        najblizej = d if najblizej is None else min(najblizej, d)
+                        if najblizej is None or d < najblizej:
+                            najblizej = d
+                            para = {"probka": nr_probki, "petow_w_probce": len(pety), "a": pety[i], "b": pety[j]}
             ruszylo = sum(1 for v in droga.values() if v >= 2.0)
             zapisz("Z11", {"stoja": z11.get("stoja"), "miejsc": z11.get("miejsc"), "probek": len(probki), "droga": droga,
-                           "poza": poza, "najblizej": najblizej, "marszow": marszow, "chodow": chodow,
+                           "poza": poza, "najblizej": najblizej, "para": para, "marszow": marszow, "chodow": chodow,
+                           "petow_w_probkach": [len(k.get("petyWybiegu") or []) for k in probki],
                            "w_marszu": w_marszu, "ostatnia": (probki[-1].get("petyWybiegu") if probki else None)})
             kamera_zwykla()
-            punkt("Z11", n11 == 8 and len(droga) == 8 and poza == 0 and najblizej is not None and najblizej >= 1.5
-                  and ruszylo >= 6 and marszow > 0 and chodow >= 0.9 * marszow,
+            punkt("Z11", n11 == MIEJSC and len(droga) == MIEJSC and poza == 0 and najblizej is not None and najblizej >= 1.5
+                  and ruszylo >= math.ceil(0.75 * MIEJSC) and marszow > 0 and chodow >= 0.9 * marszow,
                   "w zagrodzie %d (miejsc %s), modeli %d, ruszyło %d z %d, poza wybiegiem %d próbek, najbliżej siebie %s st, "
                   "naraz w marszu średnio %.1f (najwyżej %d), klip chodu w %d z %d próbek marszu" % (
                       n11, z11.get("miejsc"), len(droga), ruszylo, len(droga), poza,
