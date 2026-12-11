@@ -680,21 +680,24 @@ def wszystko(W=None, styl=True):
                   % (licz["odsuniete"], licz["usuniete_rzeczy"], licz["usuniete_bryly"]))
         pl["wymiary"]["uwagi"] = uw
         z = znaczniki_krotkie(zn, P, b, W, pl, cz)
-        rap_stylu = None
+        rap_stylu = rap_candy = None
         if styl:                                         # D-171: tekstury i kontur low poly na gotowej krótkiej mapie
             from swiat.biomy import styl_lowpoly as SL
+            from swiat.biomy import styl_candy as SC
             ZA_s, Z_s, plac_s = zasady_planu(pl)
             stary_plac, ZA_s.PLAC_R = ZA_s.PLAC_R, plac_s
             try:                                         # listwa konturu nie może złamać zasad pasa (plac, otwarcia, pętle, kamera)
-                rap_stylu = SL.zastosuj(cz, b["id"], dozwolone=lambda w, g: not Z_s.naruszenia(
-                    w, g, tylko=("plac", "otwarcie", "petla", "kamera")))
+                narusz = lambda w, g: Z_s.naruszenia(w, g, tylko=("plac", "otwarcie", "petla", "kamera"))  # noqa: E731
+                rap_stylu = SL.zastosuj(cz, b["id"], dozwolone=lambda w, g: not narusz(w, g))
+                # 11.12.2026: styl Candy Sky (Paweł) na krainach włączonych w styl_candy.json — te same zasady pasa
+                rap_candy = SC.zastosuj(cz, b["id"], naruszenia=narusz)
             finally:
                 ZA_s.PLAC_R = stary_plac
         wyj = b["wyj"]
         pliki[os.path.join(REPO, wyj, "czesci.json")] = tekst(cz, zwarty=True)
         pliki[os.path.join(REPO, wyj, "znaczniki.json")] = tekst(z)
         pliki[os.path.join(REPO, wyj, b["plik_planu"])] = tekst(pl)
-        raport.append({"biom": b["id"], "styl": rap_stylu, "czesci": licz, "f": o.f, "kotwica": o.T(o.kotwica), "brama": o.T(o.brama),
+        raport.append({"biom": b["id"], "styl": rap_stylu, "candy": rap_candy, "czesci": licz, "f": o.f, "kotwica": o.T(o.kotwica), "brama": o.T(o.brama),
                        "pas": (o.T(o.seg[0][0]), o.T(o.seg[-1][1])), "uwagi": uw,
                        "przed": (b["kotwica_u"], b["brama_u"]), "strefy": [(s["id"], s["poziomy"], s["naraz"], s["max"])
                                                                           for s in pl["strefy"]]})
@@ -720,6 +723,10 @@ def drukuj(P, raport, W):
             st = r["styl"]
             print("       styl low poly (D-171): części %d → %d (+%d), kontur %d listew, tekstury %d części w %d materiałach"
                   % (st["przed"], st["po"], st["po"] - st["przed"], st["kontur"]["listew"], st["tekstury"], st["materialow"]))
+        if r.get("candy"):
+            st = r["candy"]
+            print("       styl Candy Sky (Paweł 11.12): części %d → %d (+%d), kule %d, wypadły %d, kształty przywrócone %d"
+                  % (st["przed"], st["po"], st["po"] - st["przed"], st["kule"], sum(st["wypadly"].values()), st["wrocily"]))
     b_ost, o_ost = P.kolejnosc[-1]
     print("dalsze biomy przesunięte o %.0f st (brama ostatniego biomu, %s: X %.0f)" % (
         P.przesuniecie_dalej, b_ost["id"], X0 + o_ost.T(o_ost.brama)))

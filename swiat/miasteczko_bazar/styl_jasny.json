@@ -3,7 +3,7 @@
  "grupy": [
   "*"
  ],
- "_opis_grupy": "Człon ścieżki grupy pod Workspace/MiasteczkoBazar (grupa i jej podgrupy); \"*\" = całe miasteczko. Postacie (NPC), punkty E i niewidzialne ściany zostają bez zmian — bez_zmian.",
+ "_opis_grupy": "Człon ścieżki grupy pod Workspace/MiasteczkoBazar (grupa i jej podgrupy); \"*\" = całe miasteczko. Postacie (NPC), punkty E i niewidzialne ściany zostają bez zmian — bez_zmian; „Candy” (11.12.2026) = rekwizyty ze scenek Pawła we wnętrzach kuźni i sklepu maga (wnetrza_candy.py) zostają w kolorach scenek.",
  "bez_zmian": [
   "Barman",
   "MistrzGier",
@@ -15,7 +15,8 @@
   "_Interakcja",
   "Niewidzialne",
   "Chmury",
-  "Start"
+  "Start",
+  "Candy"
  ],
  "_opis_kolory": "stary kolor części (RRGGBB) → nowy; kolor spoza mapy zostaje, ale część i tak traci teksturę. Paleta: tusz 6B4220, drewno DB9336, drewno_ciemne B26B22, drewno2 E8AB4C, drewno_jasne F2C470, tynk F2D9AE, tynk2 EBD0A4, czerwien DC4A44, kamien3 A5C5E1, kamien2 7BA4CB, turkus 2FA896, deski C27F2C.",
  "kolory": {

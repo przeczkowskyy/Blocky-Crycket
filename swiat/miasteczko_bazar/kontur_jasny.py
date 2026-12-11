@@ -18,7 +18,7 @@ K_BUDYNEK, K_WNETRZE = 0.18, 0.12
 
 POMIN_GRUPY = ("/Niewidzialne", "/Chmury", "/Tlo", "/Rekwizyty/Zielsko", "/Uliczka", "/Teren", "_Interakcja", "/Barman",
                "/MistrzGier", "/Mag", "/Opiekunka", "/Trener", "/Zbrojmistrz", "/Pety", "/Start", "Wrota", "/Blokada",
-               "/Zapory")
+               "/Zapory", "/Candy")                # /Candy: rekwizyty scenek Pawła mają własny kontur (11.12.2026)
 POMIN_NAZWY = ("Okno szyba", "Bruk", "Posadzka", "Wybieg", "Kwiaty ziemia", "Kontur", "Drzewo", "Iglak", "Krzak",
                "Pagórek", "Grunt", "Woda", "Dym", "Szczeblina", "Rama okna", "Strop", "Kłoda")
 BRYLY = ("Piętro", "Ściana", "Lukarna", "Komin", "Cokół", "Kamień muru", "Filar", "Cembrowina", "Mur", "Stragan lada",

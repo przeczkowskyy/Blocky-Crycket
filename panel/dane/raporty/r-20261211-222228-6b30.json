@@ -1,0 +1,19 @@
+{
+ "id": "r-20261211-222228-6b30",
+ "tytul": "Las w stylu Candy Sky — w grze (przed i po obok referencji)",
+ "opis_md": "Las w grze ma już wygląd Candy Sky według wzoru Pawła (podgląd `LasPasJasnyPodglad`) i referencji `02_las`. **Układ krainy bez zmian**: odcinki, ścieżki, polany walki, bramy, przejścia, potwory i niewidzialne ściany są tam, gdzie były. Zmieniły się tylko kolory, kształty i detale.\n\n**Co się zmieniło**\n- korony drzew, krzaki i żywopłoty z kul, bez ciemnych obrysów;\n- trawa kępkami po 3–5 źdźbeł, kolory Candy, nic szarego;\n- na odcinek 7 grzybów, 18 kęp kwiatów, 6 krzaków, mniej kamyczków, bez odbić w wodzie, nic nie wisi w powietrzu;\n- usunięte belki „Most łuk”, beżowy żwir w wodzie i rekwizyty, które robiły się beżowe albo szare; most przeniesiony z podglądu Pawła;\n- beżowe głazy i ciepło-szare kamienie przemalowane na jasnoniebieskie, jak na referencji.\n\n**Sprawdzone**\n- kontrola map krótkich: 0 błędów, 0 ostrzeżeń; dane cutscenki i pasa bez zmian;\n- próba Play lasu: wszystkie kroki przechodzą; jeden błąd ładowania tekstury obrysu (skrypt obrysu klocków, nie mapa) — Las jest już wyłączony z obrysu, zostały tylko Bagno i Dżungla;\n- klatka na PC z oknem Studio na wierzchu: średnio 16,7 ms (60 kl./s), p95 18–20 ms przy wejściu, moście, lasku i arenie.\n\n**Do zrobienia**\n- pomiar na telefonie (odcinek urósł z ok. 2,4 tys. do ok. 4,8 tys. części; jeśli telefon nie da rady, najpierw przerzedzę trawę i kępy liści);\n- Bagno i Dżungla tą samą metodą, każda z własnym raportem.\n\nPlansza: u góry referencja, niżej „przed” i „po” w czterech miejscach (polana, most, lasek, arena).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-11T22:22:28+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/LasPas",
+   "etykieta": "Las w grze"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

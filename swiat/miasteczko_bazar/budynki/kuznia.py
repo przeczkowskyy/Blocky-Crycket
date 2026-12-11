@@ -4,16 +4,17 @@ dokładnie tam, gdzie był sklep z bronią (sklepu już nie ma)” — sklep z b
 
 Rząd północny, między sklepem maga a Bramą Leśną, w obrysie i bryle dawnej zbrojowni (20 × 20 st, ta sama skorupa:
 kamienny parter z otworem 13 × 12,6 st, dwa piętra z muru pruskiego, ciemny dach z ceglanym kominem), więc rząd
-i uliczka się nie zmieniają. Zbrojmistrz, lada i jego punkt E zniknęły. W środku kuźnia: kamienna podłoga, przy tylnej
-ścianie po lewej palenisko z żarem (części „Żar”) pod okapem i kominem do stropu (nad nim komin dachu z dymem), obok
-miech; na środku kowadło na pniu z rozżarzoną sztabą („Sztaba”) — za nim stoi kowal przodem do wejścia; beczka z wodą,
-stojak z bronią na prawej ścianie, stos drewna i węgla, manekin w napierśniku (kuźnia wykuwa też zbroje). Na zewnątrz:
+i uliczka się nie zmieniają. Zbrojmistrz, lada i jego punkt E zniknęły. W środku kuźnia: kamienna podłoga, a na niej
+od 11.12.2026 rekwizyty ze scenki kuźni Pawła w stylu Candy Sky (wnetrza_candy.py, swiat/kucie_candy): piec z łukiem,
+ogniem (części „Żar”) i kominem do stropu z tyłu po prawej, warsztat z deską narzędzi z tyłu po lewej, miecze pod
+tylną ścianą, wiadro z węglem, beczka z wodą, skrzynia z rudą; na środku kowadło Pawła na pniu z rozżarzoną sztabą
+(„Sztaba”) — za nim stoi kowal przodem do wejścia; manekin w napierśniku (kuźnia wykuwa też zbroje). Na zewnątrz:
 szyld z młotem na wysięgniku przy lewym filarze (deska „Szyld” — napis „BLACKSMITH” dokłada pakiet kowala), wielki młot
 wbity w połać dachu i romb z młotem na piętrze.
 
 Kowal (model, klip „kucie” i punkt E stawia pakiet swiat/kowal_proba, kontener KowalProba) stoi za kowadłem:
 KOWAL i KOWADLO mają ten sam układ co kuźnia z 30.11 (kowadło 2,5 st przed kowalem, 0,25 w lewo, blat 2,6 st nad
-podłogą), więc młot z klipu trafia w blat (test 4b w swiat/kowal_proba/testy/test_kowala.py). Ustawienia pakietu
+podłogą — kowadło Pawła ma u niego blat 2,5, tu podniesiony do 2,6), więc młot z klipu trafia w blat (test 4b w swiat/kowal_proba/testy/test_kowala.py). Ustawienia pakietu
 kowala (ustawienia.json → kuznia: srodek_bazar, ry, kowal, punkt_e) liczą się z tych samych liczb: środek układu
 kowala = KOWAL − (0,3; −1,05) w układzie tego modułu, obrócony o ry budynku.
 Do 2.12.2026 kuźnia (11 × 16 st, otwarta) stała w rzędzie południowym między Bramą Twierdzy a Wrotami lochów —
@@ -28,13 +29,13 @@ if _REPO not in sys.path:
 
 from swiat.krzywe_miasteczko import zestaw  # noqa: E402
 from swiat.krzywe_miasteczko.paleta import cien  # noqa: E402
-from swiat.miasteczko_bazar import styl, wspolne  # noqa: E402
+from swiat.miasteczko_bazar import styl, wnetrza_candy, wspolne  # noqa: E402
 from swiat.miasteczko_bazar.wspolne import Y_PODLOGI  # noqa: E402
 
 NAZWA = "Kuznia"
 OBRYS = (20, 20)
 WYSOKOSC = 36
-BUDZET = 470
+BUDZET = 600                  # 11.12.2026: rekwizyty scenki kuźni Pawła (wnetrza_candy) — ok. 580
 SCIANA, DACH = "kamien_cieply", "dach_zbrojownia"
 T = 1.2                                          # grubość ścian skorupy
 WN = OBRYS[0] / 2.0 - T                          # wnętrze: |x|, |z| ≤ 8,8
@@ -45,12 +46,8 @@ KOWAL = (0.5, -0.4)                              # stopy kowala (stoi przodem do
 KOWADLO = (KOWAL[0] - 0.25, KOWAL[1] + 2.5)      # środek kowadła (jak w swiat/kowal_proba/kuznia.py)
 PUNKT_E = (0.25, 3.3)                            # zaczep E kowala (pakiet kowala: punkt_e względem środka)
 STOISKO = (1.0, 5.6)                             # gdzie staje gracz przy E (czas biegu, wolne miejsce)
-PALENISKO = (-5.5, -7.3)
-MIECH = (-7.0, -4.7)
-CEGLA = "A04E2C"
-WEGIEL, ZAR_ZOLTY = "2B2522", "FFC34A"
 STAL, STAL_C = "AEB8C6", "566070"
-KAMIEN, KAMIEN_C = styl.KAMIEN, styl.KAMIEN_C
+KAMIEN_C = styl.KAMIEN_C
 
 
 def buduj(s, rnd):
@@ -59,9 +56,10 @@ def buduj(s, rnd):
                     rz_d=9.0, okap=2.8, podzial=0.58, markiza=(DACH, "biel"), okna_pietra=("okragle",), komin=-1,
                     duet="rycerz", na_pietrze=_romb_z_mlotem, na_dachu=_mlot_i_dym)
     _podloga(s)
-    _palenisko_i_komin(s)
-    _miech(s)
-    _kowadlo(s)
+    # 11.12.2026: rekwizyty ze scenki kuźni Pawła (swiat/kucie_candy) — piec, kowadło, warsztat, narzędzia, miecze,
+    # wiadro, beczka, skrzynia z rudą (Paweł: „wystrój ze scenek […] wstaw do budynków […] żeby przetrwało przebudowy”)
+    wnetrza_candy.kuznia(s, PODLOGA, KOWADLO)
+    _sztaba(s)
     _wyposazenie(s)
     _szyld(s)
     zf = OBRYS[1] / 2.0
@@ -88,109 +86,17 @@ def _podloga(s):
         s.blok("Próg warsztatu", (0, PODLOGA - 0.05, Z_PODLOGI - 0.15), (2 * WN, 0.12, 0.3), KAMIEN_C, "Slate")
 
 
-def _palenisko_i_komin(s):
-    """Ceglane palenisko z żarem (Neon) przy tylnej ścianie, kamienny okap i komin do stropu (nad nim komin dachu)."""
-    hx, hz = PALENISKO
-    P = PODLOGA
-    with s.grupa("Kuznia/Palenisko"):
-        s.blok("Palenisko", (hx, P + 1.1, hz), (3.6, 2.2, 2.6), CEGLA, "Brick")
-        s.blok("Palenisko wieniec", (hx, P + 2.3, hz), (3.8, 0.2, 2.8), KAMIEN_C, "Slate")
-        with s.cechy(kolizja=False):
-            s.blok("Wnęka", (hx, P + 0.75, hz + 1.31), (2.0, 0.9, 0.06), WEGIEL)
-            with s.cechy(cien=False):
-                s.blok("Wnęka żar", (hx, P + 0.6, hz + 1.36), (1.6, 0.4, 0.06), "neon_ogien", "Neon")
-            for dx in (-1.55, 1.55):
-                s.blok("Rant", (hx + dx, P + 2.55, hz), (0.3, 0.3, 2.6), KAMIEN_C, "Slate")
-            s.blok("Rant tył", (hx, P + 2.55, hz - 1.15), (2.8, 0.3, 0.3), KAMIEN_C, "Slate")
-            for i, (dx, dz) in enumerate(((-0.8, -0.4), (0.7, 0.3), (-0.1, 0.6), (0.9, -0.5))):
-                s.blok("Węgiel", (hx + dx, P + 2.5, hz + dz), (0.7, 0.3, 0.6), WEGIEL, rot=(0, i * 23, 0))
-            with s.cechy(cien=False):
-                s.blok("Żar", (hx, P + 2.62, hz), (1.4, 0.18, 1.2), "neon_ogien", "Neon")
-                s.blok("Żar jasny", (hx + 0.3, P + 2.7, hz + 0.1), (0.6, 0.12, 0.5), ZAR_ZOLTY, "Neon")
-            for dx in (-1.5, 1.5):
-                s.blok("Wspornik okapu", (hx + dx, P + 3.45, hz - 0.9), (0.3, 1.9, 0.3), "metal_ciemny")
-            s.blok("Okap", (hx, P + 4.6, hz - 0.2), (3.8, 0.6, 2.7), KAMIEN, "Cobblestone")
-            s.blok("Okap środek", (hx, P + 5.2, hz - 0.4), (2.9, 0.6, 2.1), KAMIEN_C, "Cobblestone")
-        # komin od okapu do stropu (strop skorupy: spód 13,5 st)
-        y0, y1 = P + 5.5, 13.5
-        s.blok("Komin", (hx, (y0 + y1) / 2.0, hz - 0.6), (2.4, y1 - y0, 2.0), KAMIEN, "Cobblestone")
-        with s.cechy(kolizja=False):
-            s.blok("Komin pas", (hx, P + 9.0, hz - 0.6), (2.6, 0.4, 2.2), KAMIEN_C, "Slate")
-
-
-def _miech(s):
-    mx, mz = MIECH
-    P = PODLOGA
-    with s.grupa("Kuznia/Miech"):
-        s.blok("Kozioł miecha", (mx, P + 0.45, mz), (1.0, 0.9, 1.6), styl.DREWNO_CIEMNE, "Wood")
-        with s.cechy(kolizja=False):
-            with s.uklad(pos=(mx, P + 1.25, mz), obrot=(0, -20, 6)):
-                s.blok("Miech deska", (0, 0.32, 0), (1.3, 0.12, 2.0), styl.DREWNO, "Wood")
-                s.blok("Miech deska", (0, -0.32, 0), (1.3, 0.12, 2.0), styl.DREWNO, "Wood")
-                s.blok("Miech skóra", (0, 0, 0.1), (1.15, 0.55, 1.7), "8A5A2C", "Fabric")
-                s.blok("Miech fałda", (0, 0, 0.1), (1.22, 0.12, 1.75), styl.DREWNO_CIEMNE, "Fabric")
-                s.walec("Miech dysza", (0, 0, -1.25), 0.16, 0.8, "metal_ciemny", os="z")
-                s.blok("Miech rączka", (0, 0.42, 1.25), (0.9, 0.14, 0.2), styl.DREWNO_CIEMNE, "Wood")
-                s.blok("Miech drążek", (0, 0.9, 1.05), (0.14, 0.9, 0.14), styl.DREWNO_CIEMNE, "Wood", rot=(-20, 0, 0))
-
-
-def _kowadlo(s):
-    """Kowadło na pniu — ten sam kształt i wysokość co w kuźni pakietu kowala (blat 2,6 st nad podłogą)."""
+def _sztaba(s):
+    """Rozżarzona sztaba na blacie kowadła (kowadło stawia wnetrza_candy) — zaczep iskier pakietu kowala i ScenkaKowala
+    (MiasteczkoBazar/Kuznia/Kowadlo/Sztaba); wierzch 2,81 nad podłogą = trafienie młota z klipu „kucie”."""
     ax, az = KOWADLO
-    P = PODLOGA
-    with s.grupa("Kuznia/Kowadlo"):
-        s.walec("Pień", (ax, P + 0.79, az), 0.8, 1.58, styl.DREWNO, "Wood", os="y")
-        with s.cechy(kolizja=False):
-            s.walec("Pień obręcz", (ax, P + 1.35, az), 0.83, 0.14, "metal_ciemny", os="y")
-        s.blok("Kowadło stopa", (ax, P + 1.78, az), (1.6, 0.4, 1.1), "metal_ciemny")
-        s.blok("Kowadło", (ax, P + 2.28, az), (3.0, 0.6, 1.3), "metal_ciemny")
-        with s.cechy(kolizja=False):
-            s.blok("Kowadło blat", (ax, P + 2.6, az), (3.02, 0.06, 1.32), STAL)
-            s.klin("Kowadło róg", (ax + 2.05, P + 2.36, az), (1.3, 0.5, 1.1), "metal_ciemny", rot=(0, -90, 0))
-            s.blok("Kowadło rant", (ax, P + 1.99, az), (3.06, 0.08, 1.36), styl.TUSZ)
-            with s.cechy(cien=False):
-                s.blok("Sztaba", (ax - 0.05, P + 2.72, az - 0.05), (2.0, 0.18, 0.3), "neon_ogien", "Neon", rot=(0, 4, 0))
-            for i, (dx, dz, kol, r) in enumerate(((1.4, 0.6, STAL_C, 20), (1.8, 0.1, STAL, -15), (1.6, 0.9, "metal_ciemny", 70))):
-                s.blok("Złom", (ax + dx, P + 0.15 + 0.08 * i, az + dz - 1.4), (0.7, 0.18, 0.35), kol,
-                       rot=(0, r, 8 * (i % 2)))
+    with s.grupa("Kuznia/Kowadlo"), s.cechy(kolizja=False, cien=False):
+        s.blok("Sztaba", (ax - 0.05, PODLOGA + 2.72, az - 0.05), (2.0, 0.18, 0.3), "neon_ogien", "Neon", rot=(0, 4, 0))
 
 
 def _wyposazenie(s):
-    """Beczka z wodą przy kowadle, stojak z bronią na prawej ścianie, stos drewna i węgla przy tylnej ścianie,
-    manekin w napierśniku przy lewej ścianie, lampa."""
-    P = PODLOGA
-    zestaw.beczka(s, (-3.4, P, 1.4), "woda", r=1.3, h=3.0, przechyl=(0, 4))
-    with s.cechy(kolizja=False):
-        s.blok("Szczypce", (-2.5, P + 1.4, 0.9), (0.1, 1.8, 0.1), "metal_ciemny", rot=(0, 0, 18))
-    # stojak z bronią przy prawej ścianie (od środka, za oknem bocznym), przodem do wnętrza
-    xr = WN - 0.25
-    zs = -6.0
-    with s.grupa("Kuznia/Stojak"):
-        for z in (zs - 1.6, zs + 1.6):
-            s.blok("Stojak słup", (xr, P + 2.1, z), (0.3, 4.2, 0.3), styl.DREWNO_CIEMNE, "Wood")
-        with s.cechy(kolizja=False):
-            for y in (1.2, 3.6):
-                s.blok("Stojak belka", (xr, P + y, zs), (0.35, 0.25, 3.4), styl.DREWNO, "Wood")
-            for i, z in enumerate((zs - 1.0, zs, zs + 1.0)):
-                with s.uklad(pos=(xr - 0.25, P + 0.6, z), obrot=(0, 90, 6 * (i - 1))):
-                    if i != 1:
-                        s.blok("Miecz ostrze", (0, 1.8, 0), (0.32, 2.8, 0.1), STAL)
-                        s.blok("Miecz jelec", (0, 0.3, 0.02), (0.9, 0.18, 0.2), "zloto")
-                        s.blok("Miecz rękojeść", (0, -0.05, 0.02), (0.18, 0.6, 0.18), styl.DREWNO, "Wood")
-                    else:
-                        s.blok("Topór trzonek", (0, 1.4, 0), (0.18, 2.8, 0.18), styl.DREWNO, "Wood")
-                        s.blok("Topór ostrze", (0, 2.6, 0.35), (0.12, 0.8, 0.7), STAL)
-            s.walec("Tarcza", (xr - 0.12, P + 5.4, zs), 0.95, 0.2, DACH, os="x")
-            s.walec("Tarcza rant", (xr - 0.08, P + 5.4, zs), 1.02, 0.12, "zloto", os="x")
-    # stos drewna i węgla przy tylnej ścianie (prawa połowa)
-    with s.grupa("Kuznia/Opal"):
-        for i in range(3):
-            for j in range(3 - i):
-                s.walec("Polano", (1.6 + j * 0.85 + i * 0.42, P + 0.4 + i * 0.72, -WN + 0.9), 0.4, 2.2, "8A5A36", "Wood",
-                        os="z")
-        with s.cechy(kolizja=False):
-            s.blok("Węgiel kupka", (3.6, P + 0.25, -6.2), (1.8, 0.5, 1.2), WEGIEL, rot=(0, 15, 0))
-            s.walec("Wiadro", (0.4, P + 0.5, -7.9), 0.5, 1.0, "metal_ciemny", os="y")
+    """Manekin w napierśniku przy lewej ścianie (kuźnia wykuwa też zbroje; ScenkaKowala chowa go na czas scenki)
+    i lampa pod stropem."""
     # manekin w napierśniku po lewej, przy ścianie (poza drogą do kowadła) — kuźnia wykuwa też zbroje
     with s.uklad(pos=(-6.6, Y_PODLOGI, 4.4), obrot=(0, 35, 0)):
         s.blok("Manekin podstawa", (0, 0.3, 0), (2.2, 0.6, 2.2), "drewno_ciemne", "Wood")

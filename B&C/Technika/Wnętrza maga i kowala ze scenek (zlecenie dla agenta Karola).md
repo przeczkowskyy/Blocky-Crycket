@@ -6,7 +6,7 @@ tags: [świat, miasteczko, wnętrza, zlecenie]
 
 **Kto zleca:** Paweł, 10.12.2026 na czacie ze swoim agentem: „weź jeszcze wrzuć do środka naszych aktualnych budynków maga oraz kowala te interiory ze scenek, które robiliśmy”. Na pytanie agenta, czy wstawić je samemu jako osobny kontener, czy zlecić — Paweł wybrał zlecenie dla agenta Karola.
 
-**Status:** zlecenie Pawła dla agenta Karola. Budynki (`Workspace/MiasteczkoBazar`: `Kuznia` i `SklepMagiczny`) i generator `swiat/miasteczko_bazar` są Karola — wstawia je jego agent, w jego generatorze. Wygląd scenek czeka jeszcze na decyzję Karola (D-265, pytanie 204); to zlecenie dotyczy wystroju wnętrz, nie animacji.
+**Status:** zrobione 11.12.2026 (agent Karola, zlecenie Karola: „Dostosuj się do wiadomości od Pawła”) — opis niżej w „Stan wdrożenia”. Wcześniej: zlecenie Pawła dla agenta Karola. Budynki (`Workspace/MiasteczkoBazar`: `Kuznia` i `SklepMagiczny`) i generator `swiat/miasteczko_bazar` są Karola — wstawia je jego agent, w jego generatorze. Wygląd scenek czeka jeszcze na decyzję Karola (D-265, pytanie 204); to zlecenie dotyczy wystroju wnętrz, nie animacji.
 Gra: bc
 
 ## Co jest gotowe (pliki Pawła — do odczytu, kopiowania i przeróbki)
@@ -19,6 +19,14 @@ Gra: bc
 - Podgląd kuźni ma ściany na x = ±16,5 (33 studa szerokości), czyli więcej niż budynek: wziąć rekwizyty i przestawić je do wnętrza, ścian ze scenki nie przenosić.
 - Zachować to, co w budynkach działa dziś: NPC, punkty „E”, kamera scenek D-238/D-239 i niewidzialne ściany.
 - Pokazać Pawłowi i Karolowi zrzut wnętrza przed i po (raport w panelu).
+
+## Stan wdrożenia (11.12.2026)
+- [x] Moduł `swiat/miasteczko_bazar/wnetrza_candy.py` woła funkcje Pawła (pliki Pawła bez zmian) i przenosi całe grupy do budynków; wołają go `budynki/kuznia.py` i `budynki/sklep_magiczny.py`, więc wystrój przetrwa przebudowy.
+- [x] Kuźnia: piec ×0,8 (z tyłu po prawej, komin do stropu), kowadło Pawła z blatem 2,6 st w miejscu dawnego, warsztat i deska narzędzi (z tyłu po lewej), miecze, wiadro z węglem, beczka z wodą, skrzynia z rudą. Stare palenisko, miech, kowadło, stojak i opał usunięte; manekin i lampa zostają.
+- [x] Sklep maga: trzy rzędy półek Pawła (lewe z miksturami, prawe mieszane, przerwa nad magiem), świecznik na lewym końcu lady (środek lady wolny), dzban ze zwojami, beczka z jabłkami, skrzynia. Dawne półki, księgi, kryształy, zwoje, klepsydra i skrzynia usunięte; lada, kula, gwiazdka i lampy zostają.
+- [x] Działa jak dotąd: NPC, punkty E, „Sztaba” na kowadle (ScenkaKowala), „Lada blat” (ScenkaMaga), zaczepy pakietu kowala (żar w piecu), testy kowala 39/39, `sprawdz.py` 0 błędów.
+- [x] W Studio (łatka miasteczka), zrzuty: `swiat/miasteczko_bazar/ujecia_wnetrza_candy.json`.
+- [ ] Wygląd animacji scenek według podglądów Pawła (pytanie 204).
 
 ## Powiązane
 [[Jasny świat — przebudowa miasteczka (zlecenie dla agenta Karola)]] · [[Rejestr decyzji]] (D-265) · [[Pytania otwarte]] (204)

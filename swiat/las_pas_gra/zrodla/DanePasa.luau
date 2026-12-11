@@ -10,7 +10,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "5f17df5eda42",
+	skrot = "cbe906728de2",
 	mapa = {
 		nazwa = "LasPas",
 		zrodlo = "znaczniki",

@@ -1,0 +1,28 @@
+{
+ "_opis": "Styl Candy Sky krain na mapach gry (Paweł 10–11.12.2026 przez Karola: „KRAINY W STYLU CANDY SKY — ZMIENIAMY TYLKO WYGLĄD”, Karol 11.12: „Dostosuj się do wiadomości od Pawła”). Czyta go swiat/biomy/styl_candy.py; przycinarka (swiat/biomy/przycinarka.py) woła go tuż po stylu płaskim, przed zapisem krotki/czesci.json. Wzór: podgląd Pawła swiat/las_jasny (generuj.py — kolory, kule, rekwizyty; detale.py — kreski, most, trawa). Żadna część mapy nie zmienia miejsca; nowe rekwizyty i kształty, które łamią zasady pasa (plac walki, otwarcia, pętle, przelot kamery), wypadają.",
+ "dlugosc_wzoru": 216,
+ "_opis_dlugosc_wzoru": "Długość odcinka podglądu Pawła (X 1066–1282). Limity grzybów, kwiatów, krzaków i dodatkowej trawy są „na odcinek” (Paweł: 7 grzybów, 18 kęp kwiatów, 6 krzaków) — kraina dostaje je razy (długość krainy / dlugosc_wzoru).",
+ "trawa_na_odcinek": 48,
+ "_opis_trawa_na_odcinek": "Dodatkowe skupiska trawy na odcinek (detale.wiecej_trawy). Paweł: gdy telefon nie daje rady, najpierw przerzedzić trawę i kępki liści — mniejsza liczba tutaj i ulamek_kepek niżej.",
+ "ulamek_kepek": 1.0,
+ "_opis_ulamek_kepek": "Ułamek kanciastych „Kępka” z mapy zamienianych na kępy trawy (1,0 = jak w podglądzie, ok. 70%; 0,5 = połowa tego).",
+ "poprawki_kolorow": [
+  {"nazwa": "Głaz", "kolor": "A9BDD6"},
+  {"nazwa": "Głaz wierzch", "kolor": "C4D6EA"},
+  {"nazwa": "Kamień", "z": ["C2BCB4"], "kolor": "B5C8DC"},
+  {"nazwa": "Kamień", "z": ["D6D1C9"], "kolor": "C4D6EA"}
+ ],
+ "_opis_poprawki_kolorow": "Po kolorach z palety jasnego miasteczka, przed kreskami detali (kreska = kolor × 0,75). Nazwa części dokładnie (nie przedrostek), „z” = tylko te dawne kolory. Paweł: „Kolory Candy Sky, nic szarego”, „rekwizyty, które po przekolorowaniu robią się beżowe albo szare” — głazy legowisk wychodziły beżowe, kamienie ciepło-szare; teraz jasnoniebieskie jak skały muru i kamienie w podglądzie Pawła i w referencji 02_las.",
+ "krainy": {
+  "las": {
+   "wlaczony": true,
+   "kontener": "LasPas",
+   "z_sr": -700.0,
+   "pole": 30.0,
+   "rekwizyty_wzoru": true,
+   "_opis_rekwizyty_wzoru": "Donice i drogowskaz przy wejściu — te same miejsca co w podglądzie Pawła (odcinek podglądu to dokładnie ten kawałek mapy gry). Sznury chorągiewek Pawła wisiały nad polanami walki, więc kraina dostaje własne (choragiewki_krainy: tylko tam, gdzie wszystkie części przechodzą zasady pasa)."
+  },
+  "bagno": {"wlaczony": false, "kontener": "BagnoPas", "z_sr": -700.0, "pole": 30.0, "rekwizyty_wzoru": false},
+  "dzungla": {"wlaczony": false, "kontener": "DzunglaPas", "z_sr": -700.0, "pole": 30.0, "rekwizyty_wzoru": false}
+ }
+}

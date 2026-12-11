@@ -3,8 +3,10 @@
 
 Lawendowa bryła z łamanym trzonem: parter z wnętrzem, przechylone piętro, węższa wieżyczka skręcona w drugą stronę i na
 niej dach-kapelusz z dzisiejszego sklepu magicznego (import _kapelusz, pomniejszony ×0,7) — sylwetka czytelna z daleka.
-W środku półki z księgami, kryształami i zwojami, gwiazdka nad ladą, fioletowe światło. Bez butelek i kotła
-(przykazania sklepu z dzisiejszego miasteczka).
+W środku gwiazdka nad ladą, kryształowa kula, fioletowe światło, a od 11.12.2026 rekwizyty ze scenki enchantu Pawła
+w stylu Candy Sky (wnetrza_candy.py): trzy rzędy półek z miksturami, księgami i zwojami, świecznik na ladzie, dzban
+ze zwojami, beczka z jabłkami, skrzynia. Dawne „bez butelek i kotła” (przykazania starego sklepu) zastąpiła prośba
+Pawła z 11.12: „Tylko rekwizyty: piec, kowadło, półki, mikstury, księgi, beczki”.
 """
 import os
 import sys
@@ -16,13 +18,13 @@ if _REPO not in sys.path:
 from swiat.krzywe_miasteczko import zestaw  # noqa: E402
 from swiat.krzywe_miasteczko.budynki import sklep_magiczny as stary_sklep  # noqa: E402
 from swiat.krzywe_miasteczko.paleta import cien  # noqa: E402
-from swiat.miasteczko_bazar import postacie, wspolne  # noqa: E402
-from swiat.miasteczko_bazar.wspolne import Y_PODLOGI  # noqa: E402
+from swiat.miasteczko_bazar import postacie, wnetrza_candy, wspolne  # noqa: E402
+from swiat.miasteczko_bazar.wspolne import H_LADY, Y_PODLOGI  # noqa: E402
 
 NAZWA = "SklepMagiczny"
 OBRYS = (18, 20)
 WYSOKOSC = 42
-BUDZET = 420  # 29.11.2026: drugie piętro i wyższy dach (budynki „strasznie nisko”)
+BUDZET = 700  # 29.11.2026: drugie piętro i wyższy dach (budynki „strasznie nisko”); 11.12: półki scenki enchantu Pawła
 SCIANA, DACH, SWIATLO = "tynk_lawenda", "dach_sklep", "neon_magia"
 SPRZEDAWCA = (-0.5, -6.6)
 ZB = -10.0 + 1.2
@@ -69,34 +71,10 @@ def _wnetrze(s, rnd):
         s.walec("Kula podstawka", (bx + 2.6, ly + 0.2, bz + 2.6), 0.75, 0.4, "zloto", os="y")
         with s.cechy(cien=False):
             s.kula("Kryształowa kula", (bx + 2.6, ly + 1.1, bz + 2.6), 1.5, SWIATLO, "Neon")
-        s.blok("Księga na ladzie", (bx - 2.6, ly + 0.3, bz + 2.8), (1.8, 0.5, 1.3), "dach_gildia", rot=(0, 18, 0))
         # gwiazdka nad ladą
         with s.uklad(pos=(bx + 1.0, 10.8, bz + 2.0)), s.cechy(cien=False):
             for k in (0, 45):
                 s.blok("Gwiazdka", (0, 0, 0), (1.6, 1.6, 0.4), "zloto", rot=(0, 20, k))
-        zb = ZB + 0.05
-        for y in (6.3, 9.3):
-            wspolne.polka(s, (bx, y, zb), 9.5, kolor="drewno_ciemne", wsporniki="zloto")
-        kolory = ("dach_karczma", "dach_gildia", "dach_twierdza", "zloto", "dach_wylegarnia")
-        x = bx - 4.2
-        # księgi i kryształy dolnej półki Z KOLIZJĄ (wysoko, nad głową gracza): kamera gracza zatrzymuje się tylko na
-        # częściach z kolizją — bez niej po obróceniu kamery przy ladzie wchodziła między ścianę a księgi (próba 17.11.2026)
-        with s.cechy(kolizja=True):
-            for i in range(6):                                 # księgi na dolnej półce
-                h = 1.6 + 0.3 * (i % 3)
-                s.blok("Księga", (x, 6.5 + h / 2.0, zb + 0.75), (0.7, h, 1.2), kolory[i % 5], rot=(0, 0, (0, 6, -4, 0, 10, 0)[i]))
-                x += 0.8
-            for i, xx in enumerate((1.3, 2.9)):                # kryształy
-                s.ostroslup("Kryształ", (bx + xx, 6.5, zb + 0.75), 0.5, 0.5, 1.8 + 0.5 * i, DACH)
-            with s.cechy(cien=False):
-                s.ostroslup("Kryształ", (bx + 2.1, 6.5, zb + 0.75), 0.6, 0.6, 2.6, SWIATLO, "Neon")
-        for i in range(3):                                     # zwoje na górnej półce
-            s.walec("Zwój", (bx - 3.0 + i * 1.6, 9.95, zb + 0.75), 0.4, 1.4, "biel", os="z", rot=(0, (8 * i) - 8, 0))
-            s.walec("Zwój pieczęć", (bx - 3.0 + i * 1.6, 9.95, zb + 1.5), 0.25, 0.15, "dach_karczma", os="z")
-        s.blok("Klepsydra", (bx + 2.4, 10.4, zb + 0.75), (0.9, 1.6, 0.9), "zloto", rot=(0, 45, 0))
-    # skrzynia z towarem i stos ksiąg przy lewej ścianie (poza drogą do lady)
-    zestaw.skrzynia(s, (-6.6, Y_PODLOGI, 2.5), ry=80, dl=3.2, a=2.6, przechyl=7, kolor="dach_sklep")
-    with s.cechy(kolizja=False):
-        for i in range(3):
-            s.blok("Stos ksiąg", (6.8, Y_PODLOGI + 0.35 + 0.6 * i, 1.8), (2.0, 0.6, 1.5), ("dach_twierdza", "zloto", "dach_karczma")[i],
-                   rot=(0, 12 * i - 8, 0))
+    # 11.12.2026: półki z miksturami, księgami i zwojami, świecznik na ladzie, dzban ze zwojami, beczka z jabłkami
+    # i skrzynia ze scenki enchantu Pawła (swiat/enchant_candy; wnetrza_candy.py) zamiast dawnych półek i rekwizytów
+    wnetrza_candy.sklep_maga(s, Y_PODLOGI, (bx, bz + 2.85, Y_PODLOGI + H_LADY + 0.15), ZB, OBRYS[0] / 2.0 - 1.2)

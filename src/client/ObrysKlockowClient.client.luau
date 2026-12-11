@@ -21,7 +21,9 @@
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
-local KONTENERY = { "LasPas", "BagnoPas", "DzunglaPas" }
+-- 11.12.2026: Las w stylu Candy Sky (Paweł: „Bez ciemnych obwódek”, swiat/biomy/styl_candy.py) — bez ramek; Bagno
+-- i Dżungla tracą je po swoim etapie, a gdy lista będzie pusta, ten skrypt do usunięcia
+local KONTENERY = { "BagnoPas", "DzunglaPas" }
 local POMIN_GRUPY = { Teren = true, Sciezka = true, Punkty = true, Piny = true }
 local POMIN_MATERIALY = { [Enum.Material.Neon] = true, [Enum.Material.Glass] = true, [Enum.Material.ForceField] = true }
 local KRESKA = 0.06 -- studów (30.11: Paweł — „znacznie cieńsze obrysy takie jak np na modelu gracza”; było 0,13)

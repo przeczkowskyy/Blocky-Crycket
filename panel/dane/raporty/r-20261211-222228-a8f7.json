@@ -1,0 +1,19 @@
+{
+ "id": "r-20261211-222228-a8f7",
+ "tytul": "Wnętrza kuźni i sklepu maga ze scenek Pawła — w grze",
+ "opis_md": "Wnętrza kuźni i sklepu maga w miasteczku mają teraz wystrój ze scenek Pawła (kucie i enchant w stylu Candy). Wystrój jest częścią generatora miasteczka, więc przetrwa każdą przebudowę.\n\n**Kuźnia**: piec z ogniem i kominem do sufitu, tablica z narzędziami, stół warsztatowy, beczka, wiadro, stojak z mieczami, skrzynia z rudą i kowadło ze scenki. Sztaba na kowadle, z której korzysta scenka kucia, została na miejscu.\n\n**Sklep maga**: półki z eliksirami i księgami po obu stronach lady, świece na ladzie, dzban ze zwojami, beczka z jabłkami i skrzynia.\n\n**Bez zmian**: ściany budynków, NPC, punkty E, kamery scenek i niewidzialne ściany. Przeniosłem tylko rekwizyty: scenka kuźni Pawła jest szersza niż budynek, więc rozstawiłem je w obrysie kuźni.\n\n**Sprawdzone**: kontrola miasteczka 0 błędów; dane NPC i miasteczka aktualne; próby kowala 39/39; łatka w Studio wstawiła 819 z 819 części.\n\n**Do zrobienia**: wygląd samych scenek (różowa chmurka ze znakiem zapytania, iskry gwiazdek, poświata rzadkości, promień) przenoszę teraz do scenek kowala i maga. Okien losowania i kina losowania nie ruszam, zostawiam miejsce na bęben.\n\nPlansza: u góry scenki Pawła jako wzór, niżej kuźnia i sklep w grze.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-11T22:22:28+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/MiasteczkoBazar",
+   "etykieta": "Miasteczko"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

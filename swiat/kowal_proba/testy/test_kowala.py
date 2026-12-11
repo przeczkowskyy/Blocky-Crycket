@@ -241,7 +241,9 @@ class TestDanych(unittest.TestCase):
         U = DANE.ustawienia()
         if U["kuznia"].get("model") == "mapa":
             nazwy = {c[14] for c in DANE._czesci_kuzni_mapy(U["kuznia"])}
-            for n in ("Palenisko", "Żar", "Kowadło", "Kowadło blat", "Sztaba", "Miech skóra", "Stojak słup", "Szyld",
+            # 11.12.2026: wnętrze ze scenki kuźni Pawła (swiat/miasteczko_bazar/wnetrza_candy.py) — piec z paleniskiem,
+            # żarem i kominem, warsztat z deską narzędzi zamiast miecha i stojaka
+            for n in ("Palenisko", "Żar", "Kowadło", "Kowadło blat", "Sztaba", "Blat warsztatu", "Deska narzędzi", "Szyld",
                       "Komin", "Beczka"):
                 self.assertTrue(any(x.startswith(n) for x in nazwy), n)
             zaczepy = [c for c in SCENA.czesci]
