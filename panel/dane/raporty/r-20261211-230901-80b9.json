@@ -1,0 +1,20 @@
+{
+ "id": "r-20261211-230901-80b9",
+ "tytul": "Biżuteria: efekty dropu w scenie sakwy (światło, konfetti, promienie)",
+ "opis_md": "Na prośbę Pawła wzmocniłem sam moment wypadnięcia przedmiotu.\n\nPrzy wybuchu przez ekran przechodzi smuga światła i rozchodzą się fale. Konfetti strzela z dwóch armatek w dolnych rogach, a od Legendary sypie się też z góry. Kawałki obracają się w locie, część to wstążki i błyszcząca folia. Za przedmiotem świeci aureola i kręcą się promienie w dwóch warstwach, wokół unoszą się gwiazdki, a na samym przedmiocie zapalają się błyski.\n\nŚwiatło jest słabsze niż w pierwszej próbie, bo zalewało cały pokój. Sprawdzone w Play, konsola czysta. W filmie nie ma dźwięku.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-11T23:09:01+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/ScenkaSakwy.luau",
+   "etykieta": "Scenka sakwy"
+  }
+ ],
+ "zrzuty": [],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}
