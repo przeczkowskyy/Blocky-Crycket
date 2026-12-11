@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-11T22:24:01+01:00",
+ "aktualizacja": "2026-12-11T22:27:39+01:00",
  "prace": [
   {
    "id": "krainy-candy-sky",
    "tytul": "Krainy w stylu Candy Sky: Las, potem Bagno i Dzungla; wnetrza maga i kowala; scenki",
    "stan": "w_toku",
+   "etap": "Bagno i Dzungla: budowa w Studio",
    "start": "2026-12-11T21:45:00+01:00",
-   "koniec_szacowany": "2026-12-12T07:45:00+01:00",
-   "aktualizacja": "2026-12-11T21:45:00+01:00",
+   "koniec_szacowany": "2026-12-11T23:27:38+01:00",
+   "aktualizacja": "2026-12-11T22:27:38+01:00",
    "obszary": [
     "mapa:las_pas",
     "mapa:bagno_pas",
