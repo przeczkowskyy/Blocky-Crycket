@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-11T11:19:56+01:00",
+ "aktualizacja": "2026-12-11T11:57:10+01:00",
  "prace": [
   {
    "id": "ui-bledy-okien",
    "tytul": "Bledy UI: doczytywanie okien i zaciecie po zalozeniu przedmiotu",
    "stan": "w_toku",
+   "etap": "poprawki wgrane, publikacja gry i raport",
    "start": "2026-12-11T11:19:56+01:00",
-   "koniec_szacowany": "2026-12-11T12:49:56+01:00",
-   "aktualizacja": "2026-12-11T11:19:56+01:00",
+   "koniec_szacowany": "2026-12-11T12:25:00+01:00",
+   "aktualizacja": "2026-12-11T11:57:10+01:00",
    "obszary": [
     "src/client/PreloadUI.client.luau",
     "src/client/KuzniaSerwer.luau",
