@@ -1,0 +1,110 @@
+---
+status: propozycja
+tags: [gra, przedmioty, biżuteria, kuźnia, mag]
+źródło: "Paweł na czacie z agentem 2026-12-11 (szkatułki albo woreczki u maga, 1/2/5/10 otwarć z szansami, 45 sztuk biżuterii, łączenie duplikatów +1…+5 także dla broni)"
+---
+# Biżuteria — szkatułki, lista i łączenie duplikatów (propozycja)
+
+> [!info] W skrócie
+> - **Skąd:** nowa zakładka w oknie maga. Z lewej lista biżuterii do zdobycia, w środku szkatułka (albo woreczek), przyciski **1 / 2 / 5 / 10** i tabela szans. Otwarcie odpala scenkę u maga: zamiast przedmiotu na stole pojawia się szkatułka (albo woreczek) i wylatuje z niej kula światła w kolorze rzadkości.
+> - **Co:** 45 sztuk — po 15 naszyjników (slot Amulet), pierścieni (Ring) i talizmanów (Trinket): 5 Common, 4 Rare, 3 Epic, 2 Legendary, 1 Unique. Tylko ikony, bez modeli 3D ([[Rejestr decyzji|D-250]]).
+> - **Statystyki liczbowo, nie procentowo.** Oceny F–SSS jak w kuźni, ulepszane tym samym kołem ([[Rejestr decyzji|D-247]], [[Rejestr decyzji|D-270]]). Procent mają tylko premie specjalne Legendary i Unique.
+> - **Duplikaty się łączą:** ta sama sztuka daje +1 (do +5). Premia stoi w nawiasie obok statystyki, np. `STR 12 (+2)`, a w prawym górnym rogu kafelka jest `+2`. To samo dla broni z kuźni.
+> - Stan: propozycja do akceptacji Pawła; źródło biżuterii jest w konflikcie z odpowiedzią Karola na pytanie 177 (łup ze Strażników) — [[Pytania otwarte]] 216.
+
+## 1. Okno szkatułek (u maga)
+- **Układ (Candy Sky):** lewa kolumna — siatka 45 ikon z ramką rzadkości (zdobyte w kolorze, niezdobyte jako sylwetka ze znakiem zapytania — działa jak Index); środek — duża szkatułka albo woreczek, pod nią przyciski `x1`, `x2`, `x5`, `x10` z ceną; pod spodem tabela szans.
+- **Kraina szkatułki:** zakładki Las / Bagno / Dżungla jak w kuźni — wyższa kraina = droższa szkatułka i większe liczby na przedmiotach (ta sama zasada co w kuźni).
+- **Cena (liczby robocze):** Las 120, Bagno 300, Dżungla 550 Rybek za sztukę; `x10` w cenie 9.
+- **Szanse (pokazane w oknie):** Common 55%, Rare 30%, Epic 11%, Legendary 3,5%, Unique 0,5%. `x10` gwarantuje co najmniej jeden Epic.
+- **Waluta:** propozycja — tylko Rybki. Jeśli kiedyś Diamenty albo Robux, to jest to płatny losowy przedmiot: obowiązkowe sprawdzenie `PolicyService` (kraje, w których płatne losowanie jest zakazane) i widoczne szanse.
+- **Scenka:** ta sama co u maga (D-238), zamiast przedmiotu szkatułka albo woreczek. Dwie wersje do wyboru przez Pawła:
+  - **Szkatułka:** kluczyk się przekręca, szkatułka kilka razy lekko podskakuje i trzęsie się, wieko odskakuje, bije światło i wylatuje kula w kolorze rzadkości.
+  - **Woreczek:** sznurek się rozwiązuje, woreczek śmiesznie opada i flaczeje, wylatuje kula w kolorze rzadkości i światło.
+  - Przy `x5` i `x10` po pierwszej pełnej scence reszta otwiera się szybko jedna po drugiej, a na końcu jest karta zbiorcza (jak przy jajkach petów).
+
+## 2. Statystyki — liczbowo czy procentowo
+**Wybór agenta: liczbowo** (Paweł zostawił decyzję agentowi: „możesz sobie decydować, jeśli chodzi o balans”).
+- Wszystkie przedmioty w grze dają punkty (STR 12, ARM 5), a drzewko daje procent od bazy ([[Rejestr decyzji|D-267]]). Procent z biżuterii mnożyłby się z procentem z drzewka i z ocenami, więc późna gra wymknęłaby się z balansu.
+- Liczby czyta się na karcie od razu i dają się porównać z bronią i zbroją.
+- **Wartości (liczby robocze):** statystyka główna = baza krainy × mnożnik rzadkości × mnożnik oceny. Baza: Las 3, Bagno 6, Dżungla 9; rzadkość: Common ×1, Rare ×1,25, Epic ×1,5, Legendary i Unique ×2; ocena F ×1 … SSS ×2 (jak w kuźni). Statystyka dodatkowa (Epic i wyżej) jak w kuźni: Las 2, Bagno 4, Dżungla 6, przy Legendary i Unique ×2.
+- **Premie specjalne w procentach** mają tylko Legendary i Unique — to one nadają biżuterii charakter. Część z nich wymaga wsparcia w silniku walki Karola (oznaczone ⚙).
+
+## 3. Lista (45 sztuk)
+Nazwy robocze po polsku, w humorze gry (kot, rybki, rupiecie na start, coraz bardziej „bohaterskie”). Każdy typ ma Common na każdą z pięciu statystyk, żeby każda klasa znalazła coś dla siebie.
+
+### Naszyjniki (slot Amulet) — obrażenia i mana
+| Rzadkość | Nazwa | Statystyki | Premia |
+|---|---|---|---|
+| Common | Obroża z Dzwoneczkiem | LUCK | — |
+| Common | Sznurek z Kłębka | DEX | — |
+| Common | Kieł Szczura na Rzemyku | STR | — |
+| Common | Kapsel na Łańcuszku | CON | — |
+| Common | Wisiorek z Rybiej Łuski | INT | — |
+| Rare | Medalik z Kocimiętką | INT | — |
+| Rare | Łańcuch Postrachu Psów | STR | — |
+| Rare | Perły Starego Karpia | LUCK | — |
+| Rare | Wisior Mruczącego Kamienia | CON | — |
+| Epic | Amulet Księżycowej Sardynki | INT + LUCK | — |
+| Epic | Kolia Królowej Strychu | DEX + STR | — |
+| Epic | Gwiezdny Dzwonek | CON + INT | — |
+| Legendary | Serce Wielkiego Tuńczyka | STR + CON | +8% obrażeń |
+| Legendary | Oko Nocnego Łowcy | INT + DEX | −10% many na umiejętność ⚙ |
+| Unique | Tęczowa Obroża Pierwszego Kota | INT + LUCK + STR | pasek many pełny na starcie walki ⚙ |
+
+### Pierścienie (slot Ring) — cios krytyczny i unik
+| Rzadkość | Nazwa | Statystyki | Premia |
+|---|---|---|---|
+| Common | Kółko od Puszki | STR | — |
+| Common | Obrączka z Drutu | CON | — |
+| Common | Pierścionek z Gumki | DEX | — |
+| Common | Sygnet z Guzika | INT | — |
+| Common | Pierścionek z Cukierka | LUCK | — |
+| Rare | Pierścień Zwinnej Łapki | DEX | — |
+| Rare | Sygnet Złotej Rybki | LUCK | — |
+| Rare | Pierścień Bagiennych Cierni | STR | — |
+| Rare | Obrączka Mędrca Mruczka | INT | — |
+| Epic | Pierścień Kociego Oka | DEX + LUCK | — |
+| Epic | Sygnet Bagiennego Króla | CON + STR | — |
+| Epic | Pierścień Iskry | INT + DEX | — |
+| Legendary | Pazur Lwiego Serca | STR + DEX | +6% szansy na cios krytyczny ⚙ |
+| Legendary | Pierścień Dziewięciu Żyć | CON + LUCK | +6% uniku ⚙ |
+| Unique | Pierścień Kociej Fortuny | LUCK + DEX + INT | +8% krytyka i +8% uniku ⚙ |
+
+### Talizmany (slot Trinket) — obrona, Rybki i doświadczenie
+| Rzadkość | Nazwa | Statystyki | Premia |
+|---|---|---|---|
+| Common | Naparstek Babci | ARM | — |
+| Common | Puszka Karmy | CON | — |
+| Common | Kłębek Szczęścia | LUCK | — |
+| Common | Piórko Mądrej Sowy | INT | — |
+| Common | Rybia Ość | STR | — |
+| Rare | Dzwonek Strażnika | ARM | — |
+| Rare | Totem Leśnego Ducha | CON | — |
+| Rare | Podkowa Rudego Kocura | LUCK | — |
+| Rare | Zwój Mruczących Run | INT | — |
+| Epic | Bęben Bagiennego Szamana | CON + ARM | — |
+| Epic | Kompas Łowcy Skarbów | LUCK + DEX | — |
+| Epic | Klepsydra Drzemki | INT + CON | — |
+| Legendary | Złota Puszka Tuńczyka | LUCK + CON | +10% Rybek z walk |
+| Legendary | Tarcza Starego Kocura | ARM + CON | −8% otrzymanych obrażeń ⚙ |
+| Unique | Królewska Grzechotka | ARM + CON + LUCK | +10% Rybek i +10% doświadczenia z walk |
+
+## 4. Łączenie duplikatów (+1 … +5)
+- **Biżuteria — samo:** gdy ze szkatułki wypadnie sztuka, którą gracz już ma (ta sama nazwa), nie ląduje w plecaku. Zostaje lepszy egzemplarz (wyższe oceny), a drugi daje mu +1. Po +5 kolejny duplikat zamienia się w Rybki (połowa ceny szkatułki).
+- **Broń z kuźni — przyciskiem:** wykuta broń ma losowe oceny i statystyki ([[Rejestr decyzji|D-269]]), więc gracz sam wybiera, którą zostawić: przycisk **MERGE** przy dwóch sztukach o tej samej nazwie i rzadkości. Propozycja: to samo dla zbroi.
+- **Siła:** każdy poziom +10% bazowych statystyk przedmiotu (co najmniej +1 na statystykę), czyli +5 = +50%. Liczy się od wartości bez oceny, więc ulepszanie ocen i łączenie się nie mnożą.
+- **Wygląd:** nazwa z przedrostkiem `+2 Kieł Szczura na Rzemyku`, premia w nawiasie przy każdej statystyce (`STR 12 (+2)`, bez sumowania w liczbie głównej), cyfra `+2` w prawym górnym rogu kafelka w EQ.
+
+## 5. Kolejność po akceptacji
+1. Ikony 45 sztuk w Higgsfield (`nano_banana_2_1`, trzy arkusze — po jednym na typ, jeden wariant) i części okna w Candy Sky (jeden arkusz).
+2. Modele szkatułki i woreczka oraz obie scenki w Blenderze (wzór ruchu z filmów referencyjnych z internetu, bez generowania), film porównawczy — Paweł wybiera jedną.
+3. Serwer: katalog biżuterii, losowanie z szansami, łączenie duplikatów, sloty Amulet / Ring / Trinket w EQ i w kuźni (koło ocen), wdrożenie, próba w Play.
+4. Łączenie broni (MERGE) w EQ i na karcie podpowiedzi.
+
+## Krytyka agenta (D-114)
+**Zgadzam się z poprawką.**
+- Szkatułki z widocznymi szansami i łączenie duplikatów to sprawdzony haczyk powrotu (każdy rzut ma wartość, bo duplikat też coś daje), a Index biżuterii daje cel kolekcjonerski.
+- **Poprawka 1:** Strażnicy krain (odpowiedź Karola na pytanie 177) niech dają darmową szkatułkę swojej krainy zamiast osobnego łupu — oba pomysły zostają, a gracz ma powód, żeby wracać do Strażników.
+- **Poprawka 2:** tylko Rybki. Szkatułki za Diamenty albo Robux to płatne losowanie i wymagają `PolicyService` oraz osobnej decyzji o monetyzacji.
+- **Ryzyko:** pięć premii oznaczonych ⚙ wymaga zmian w silniku walki Karola; bez nich Legendary i Unique mają same statystyki. Zmienię zdanie o procentach, jeśli kalkulator balansu pokaże, że liczbowa biżuteria w Dżungli jest niewidoczna przy broni (wtedy procent tylko dla statystyki głównej).

@@ -2304,3 +2304,12 @@ Gra: bc
 
 Szczegóły: przyczyny i pomiary we wpisie Dziennika z 11.12 (12:00). Skrypt sam łapie obrazki ustawiane z kodu (zmiana Image każdego obrazka GUI) i moduły `CandyKit`, `CandyWybor`, więc nowe okna nie wymagają dopisywania niczego. Dwie obserwacje dla Ciebie, bez zmian z mojej strony: (1) wymiana wykutego przedmiotu na inny wykuty to dwa zapytania do kuźni w odstępie 0,27 s — kot w świecie przebiera się wtedy dwa razy z rzędu; jedno zapytanie „załóż z podmianą” by to zamknęło; (2) w oknie drzewka pięć kafli pokazuje się 0,2 s po otwarciu także przy drugim otwarciu (wygląda na animację, nie na wczytywanie).
 **Odpowiedź:**
+
+## 216. Biżuteria: szkatułki u maga, a łup Strażników?
+- Paweł 11.12 chce biżuterię (naszyjniki, pierścienie, talizmany) ze szkatułek u maga: 1/2/5/10 otwarć, widoczne szanse, scenka.
+- Karol 7.12 przyjął w pytaniu 177 rekomendację z pytania 158: biżuteria jako łup ze Strażników krain.
+- (a) tylko szkatułki u maga; (b) szkatułki u maga, a Strażnicy dają darmową szkatułkę swojej krainy; (c) tylko łup ze Strażników.
+Gra: bc
+
+Szczegóły: cała propozycja (45 sztuk, liczby, łączenie duplikatów +1…+5 także dla broni, dwie wersje scenki) w [[Biżuteria — szkatułki, lista i łączenie duplikatów]]. Zdanie agenta (D-114): (b) — zostaje pomysł Pawła i powód Karola, żeby wracać do Strażników. Waluta szkatułek tylko Rybki; za Diamenty albo Robux to płatne losowanie (`PolicyService`, osobna decyzja). Zmienię zdanie, jeśli Strażnicy dostaną inny stały łup, który wystarczy jako powód powrotu.
+**Odpowiedź:**
