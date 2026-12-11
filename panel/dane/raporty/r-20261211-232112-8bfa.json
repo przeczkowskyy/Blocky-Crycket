@@ -1,0 +1,20 @@
+{
+ "id": "r-20261211-232112-8bfa",
+ "tytul": "Biżuteria: epicki słup światła i tło przedmiotu w scenie sakwy",
+ "opis_md": "Na prośbę Pawła zmieniłem słup światła i tło za przedmiotem.\n\n**Słup światła** to teraz miękki, świecący snop z jasnym rdzeniem, który rozszerza się ku górze. W środku lecą w górę iskry. Wcześniej był to płaski walec.\n\n**Za przedmiotem** zamiast kolczastej gwiazdy są miękkie, długie promienie światła i okrągła poświata. Do tego rozchodzą się kręgi światła, a wokół przedmiotu krążą gwiazdki. Przy Unique wszystko jest w tęczy.\n\nSmuga przez ekran przy wybuchu też jest miękka. Sprawdzone w Play: Legendary i Unique, konsola czysta. W filmie nie ma dźwięku.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-11T23:21:12+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/ScenkaSakwy.luau",
+   "etykieta": "Scenka sakwy"
+  }
+ ],
+ "zrzuty": [],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}
