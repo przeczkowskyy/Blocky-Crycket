@@ -1,16 +1,16 @@
 ---
-status: propozycja
+status: kanon
 tags: [gra, przedmioty, biżuteria, kuźnia, mag]
 źródło: "Paweł na czacie z agentem 2026-12-11 (szkatułki albo woreczki u maga, 1/2/5/10 otwarć z szansami, 33 sztuki biżuterii, łączenie duplikatów +1…+5 także dla broni)"
 ---
-# Biżuteria — szkatułki, lista i łączenie duplikatów (propozycja)
+# Biżuteria — szkatułki, lista i łączenie duplikatów
 
 > [!info] W skrócie
 > - **Skąd:** nowa zakładka w oknie maga. Z lewej lista biżuterii do zdobycia, w środku szkatułka (albo woreczek), przyciski **1 / 2 / 5 / 10** i tabela szans. Otwarcie odpala scenkę u maga: zamiast przedmiotu na stole pojawia się szkatułka (albo woreczek) i wylatuje z niej kula światła w kolorze rzadkości.
 > - **Co:** 33 sztuki — po 11 naszyjników (slot Amulet), pierścieni (Ring) i talizmanów (Trinket): 4 Common, 3 Rare, 2 Epic, 1 Legendary, 1 Unique. Tylko ikony, bez modeli 3D ([[Rejestr decyzji|D-250]]).
 > - **Statystyki liczbowo, nie procentowo.** Oceny F–SSS jak w kuźni, ulepszane tym samym kołem ([[Rejestr decyzji|D-247]], [[Rejestr decyzji|D-270]]). Procent mają tylko premie specjalne Legendary i Unique.
 > - **Duplikaty się łączą:** ta sama sztuka daje +1 (do +5). Premia stoi w nawiasie obok statystyki, np. `STR 12 (+2)`, a w prawym górnym rogu kafelka jest `+2`. To samo dla broni z kuźni.
-> - Stan: propozycja do akceptacji Pawła; źródło biżuterii jest w konflikcie z odpowiedzią Karola na pytanie 177 (łup ze Strażników) — [[Pytania otwarte]] 216.
+> - Stan: **zatwierdzone przez Pawła 11.12 ([[Rejestr decyzji|D-271]])**; Strażnicy dają darmową szkatułkę swojej krainy (poprawka agenta, [[Pytania otwarte]] 216).
 
 ## 1. Okno szkatułek (u maga)
 - **Układ (Candy Sky):** lewa kolumna — siatka 33 ikon z ramką rzadkości (zdobyte w kolorze, niezdobyte jako sylwetka ze znakiem zapytania — działa jak Index); środek — duża szkatułka albo woreczek, pod nią przyciski `x1`, `x2`, `x5`, `x10` z ceną; pod spodem tabela szans.

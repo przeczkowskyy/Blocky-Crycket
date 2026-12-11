@@ -2313,3 +2313,5 @@ Gra: bc
 
 Szczegóły: cała propozycja (33 sztuki, liczby, łączenie duplikatów +1…+5 także dla broni, dwie wersje scenki) w [[Biżuteria — szkatułki, lista i łączenie duplikatów]]. Zdanie agenta (D-114): (b) — zostaje pomysł Pawła i powód Karola, żeby wracać do Strażników. Waluta szkatułek tylko Rybki; za Diamenty albo Robux to płatne losowanie (`PolicyService`, osobna decyzja). Zmienię zdanie, jeśli Strażnicy dostaną inny stały łup, który wystarczy jako powód powrotu.
 **Odpowiedź:**
+- Paweł (czat z agentem, 2026-12-11): przyjął całą propozycję z poprawkami agenta („dobra akcpetuje to tak jak tez powyzsze”) — (b); zapisał agent. Karol może się nie zgodzić.
+Rozstrzyga: D-271

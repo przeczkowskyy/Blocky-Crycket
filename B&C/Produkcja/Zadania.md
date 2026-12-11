@@ -602,6 +602,9 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] [[Panel zespołu|Panel]]: podgląd tylko wybranej gry — po wyborze gry zakładka podglądu ma nie pokazywać starych gier; Karol na sesji 21.11 mówił o osobnym serwerze lokalnym na grę i dodał „nieistotne teraz” ([[Sesja główna 2026-11-21 — zapis ustaleń]]) · #niski
 
 ## 🎨 Assety do stworzenia
+- [ ] Biżuteria (D-271): 3 arkusze ikon (33 sztuki) i arkusz części okna szkatułek w Higgsfield · agent Pawła · #gra/bc
+- [ ] Biżuteria (D-271): modele szkatułki i woreczka, dwie scenki do wyboru (Blender) · agent Pawła · #gra/bc
+- [ ] Biżuteria (D-271): serwer (katalog, losowanie, łączenie), zakładka u maga, sloty Amulet / Ring / Trinket, koło ocen; łączenie broni MERGE · agent Pawła · #gra/bc
 - [x] Rycerz (3D) · [x] Kot-Mag (3D) · [ ] Karczmarz (3D)
 - [ ] Pies · [ ] Niebieski slime · [ ] Czerwony smok (3D)
 - [x] Ikona Złota · [x] Ikona Kryształu (diament) · [x] Ikony przycisków HUD (6, z Figmy) · [x] Ramka portretu
