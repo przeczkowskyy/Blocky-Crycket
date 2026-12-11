@@ -7,6 +7,16 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] Uwagi Karola po długiej grze 11.12 (czat; „animacje są super, optymalizacja zadziała fantastycznie… grało się całkiem przyjemnie, UI jest fajne”) — do rozdzielenia i zrobienia · Karol, Paweł · #wysoki #gra/bc
+  - [ ] Paweł (okna): pety — wyraźnie pokazać, którego peta wkładam do zagrody, a którego do ekwipunku (Karol: „bardzo niewygodne było odkładanie i zakładanie petów… chcę, żeby to było na pewno wyraźnie pokazane”); pety przeciągane jak przedmioty · Paweł · #wysoki #gra/bc
+  - [ ] Paweł (okna): sloty umiejętności w oknie ekwipunku — dziś 3 sloty wybiera się w drzewku (D-232); Karol: „brakuje mi w moim equipmencie slotów na skille… umówiliśmy się, że skille też są zakładane” · Paweł · #wysoki #gra/bc
+  - [ ] Paweł (okna): opis broni na karcie przedmiotu za mały i nieczytelny — zaakceptowana czcionka gry, większy rozmiar · Paweł · #wysoki #gra/bc
+  - [ ] Paweł: propozycja amuletów i pierścieni (Karol: „Paweł będzie szedł z propozycją… bo tego też do tej pory nie mamy”) · Paweł · #średni #gra/bc
+  - [ ] Paweł (kuźnia): ulepszanie losuje od obecnej oceny (D-270, Karol: „z A do S… roller powinien zaczynać się od A”) — `"start": "obecna"` w `swiat/kuznia/ustawienia.json` (kod już to obsługuje) i nowe szanse z propozycji w D-270 · Paweł · #wysoki #gra/bc
+  - [ ] Agent Karola (balans): podniesienie jakości broni, np. z B do SS, „bardzo mało daje” — za słaba nagroda za ulepszanie; przeliczyć mnożniki ocen (A ×1,45 → S ×1,6 to +10% jednej statystyki) i szanse z D-270 kalkulatorem balansu, pokazać propozycję liczb · Karol · #wysoki #gra/bc
+  - [ ] Agent Karola: dużo więcej questów, dopasowanych do postępu gracza (kraina, poziom, sprzęt) — lista questów jako propozycja do akceptacji · Karol · #wysoki #gra/bc
+  - [ ] Agent Karola: po zabiciu pierwszego bossa buty „zaczęły się bugować” — wyskakujące piksele na butach i „dziwna ściana”; odtworzyć w Play, znaleźć model i naprawić · Karol · #wysoki #gra/bc
+  - [ ] Do rozmowy (bez zmian teraz): kuźnia — wykuwanie osobno zbroi, butów i reszty jest niewygodne w nawigacji (Karol: „logika wykonania itemów wspaniała… ale tak się umówiliśmy, to tak jest”) · Karol, Paweł · #niski #gra/bc
 - [ ] Las w stylu Candy Sky: Karol decyduje po podglądzie pierwszego odcinka (pytanie 212, `Workspace/LasPasJasnyPodglad`, `swiat/las_jasny/`) · Karol, Paweł · #średni #gra/bc · 2026-12-10: podgląd gotowy (Paweł)
 - [x] 2026-12-10: Paweł: jasna sala wyboru w grze zamiast starej, okna wyboru klasy i rasy oraz ekran ładowania Candy Sky z makiet 13–15 (D-266; bez nazwy gry) · Paweł · #gra/bc
 - [ ] Agent Karola: wnętrza ze scenek maga i kowala do budynków `SklepMagiczny` i `Kuznia` w miasteczku — [[Wnętrza maga i kowala ze scenek (zlecenie dla agenta Karola)]] (Paweł 10.12) · Karol · #średni #gra/bc

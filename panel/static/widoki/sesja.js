@@ -130,7 +130,14 @@ export default {
     // Temat sesji (20.11): wybór z listy pod nagłówkiem — widzą go wszyscy, zapis przy sesji (bc/sesje.py), agent
     // sesji dostaje go jako kontekst. Stary serwer (bez pola `tematy` w stanie) — pasek ukryty.
     const tematPasek = el("section", { class: "karta sesja-temat", hidden: true, "aria-label": "Temat sesji" });
-    const korzen = el("div", { class: "widok sesja" }, naglowek, tematPasek, baner, komunikaty, kPokoj, pasekCzesci, czesci, audio);
+    // Dawne sesje (11.12.2026, Karol: „przywracamy stare sesje — transkrypcje”): zapisane rozmowy z pełną transkrypcją
+    // do przeczytania i pobrania — tylko na komputerze z panelem (zapisy rozmów nie wychodzą poza niego, /api/sesje/lista).
+    const dawneLista = el("div", { class: "sesja-dawne-lista" });
+    const kDawne = el("section", { class: "karta sesja-dawne", hidden: true, "aria-label": "Dawne sesje" },
+      el("h2", { class: "karta-tytul" }, ikona("glos"), el("span", null, "Dawne sesje i transkrypcje")),
+      el("p", { class: "cichy-tekst" }, "Pełne zapisy rozmów z zakładki Sesja. Widać je tylko na tym komputerze."),
+      dawneLista);
+    const korzen = el("div", { class: "widok sesja" }, naglowek, tematPasek, baner, komunikaty, kPokoj, pasekCzesci, czesci, kDawne, audio);
 
     function przewinDo(k) {
       k.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -714,6 +721,65 @@ export default {
       bez.addEventListener("click", () => zakoncz(false));
     }
 
+    // ------------------------------------------------------------------ dawne sesje
+    function opisDawnej(s) {
+      const a = new Date(s.start), b = new Date(s.koniec);
+      if (isNaN(a.getTime())) return s.id;
+      const dzien = String(a.getDate()).padStart(2, "0") + "." + String(a.getMonth() + 1).padStart(2, "0") + "." + a.getFullYear();
+      const g = (d) => String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+      const jedenDzien = !isNaN(b.getTime()) && b.toDateString() === a.toDateString();
+      return dzien + ", " + g(a) + (jedenDzien ? "–" + g(b) : "");
+    }
+    function tytulTematu(t) {
+      if (!t) return "";
+      if (typeof t === "string") return t;
+      return String(t.tytul || t.tekst || t.nazwa || "");
+    }
+    async function odswiezDawne() {
+      if (S.statyczny || !ctx.ja.lokalny) {
+        kDawne.hidden = true;
+        return;
+      }
+      let w;
+      try {
+        w = await ctx.api("/api/sesje/lista", { czas: 15000 });
+      } catch (e) {
+        kDawne.hidden = true;
+        return;
+      }
+      const lista = ((w && w.sesje) || []).filter((x) => x.koniec);
+      kDawne.hidden = !lista.length;
+      const klucz = lista.map((x) => x.id + ":" + (x.wpisy || 0)).join(",");
+      if (klucz === S.dawneKlucz) return;                     // bez przerysowania — otwarte zapisy zostają otwarte
+      S.dawneKlucz = klucz;
+      zamien(dawneLista, lista.map((x) => {
+        const adres = "/api/sesje/pobierz?sesja=" + encodeURIComponent(x.id);
+        const n = x.wpisy || 0;
+        const temat = tytulTematu(x.temat);
+        const tresc = el("div", { class: "sesja-dawna-tresc" }, el("p", { class: "cichy-tekst" }, "Wczytuję zapis…"));
+        const d = el("details", { class: "sesja-dawna", dataset: { id: x.id } },
+          el("summary", null,
+            el("strong", null, opisDawnej(x)),
+            el("span", { class: "cichy-tekst" }, " · " + n + " " + odmiana(n, ["wypowiedź", "wypowiedzi", "wypowiedzi"]) + (temat ? " · " + temat : "")),
+            el("a", { class: "przycisk cichy maly sesja-dawna-pobierz", href: adres, download: "", title: "Pobierz pełny zapis" }, ikona("pobierz"), "Pobierz")),
+          tresc);
+        let wczytane = false;
+        d.addEventListener("toggle", async () => {
+          if (!d.open || wczytane) return;
+          wczytane = true;
+          try {
+            const r = await fetch(adres, { credentials: "same-origin", cache: "no-store" });
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            zamien(tresc, el("div", { class: "md sesja-dawna-md", html: md(await r.text()) }));
+          } catch (e) {
+            wczytane = false;
+            zamien(tresc, el("p", { class: "cichy-tekst" }, "Nie udało się wczytać zapisu (" + e.message + ")."));
+          }
+        });
+        return d;
+      }));
+    }
+
     // ------------------------------------------------------------------ odświeżanie
     async function odswiezStan() {
       if (S.statyczny) return;
@@ -769,7 +835,7 @@ export default {
         requestAnimationFrame(() => dopasujWysokosc());
         await odswiezStan();
         if (S.niedostepne) return;
-        await Promise.all([odswiezAgende(), odswiezZapis()]);
+        await Promise.all([odswiezAgende(), odswiezZapis(), odswiezDawne()]);
         dopasujWysokosc();
       },
       ukryj() {

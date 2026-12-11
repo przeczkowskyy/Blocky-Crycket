@@ -195,6 +195,13 @@ Karol 26.11: „Wyślij wszystkie te zdjęcia opisane na Telegrama i zapytaj Paw
 - Wysyła agent, tylko na prośbę człowieka. Zdjęcia bez nazw kont, tekst bez linków z kodami.
 - To zmiana narzędzia (panelu), nie kanonu gry.
 
+## Powrót do dotychczasowego panelu (od 11.12.2026)
+Karol 11.12: „Przywracamy stary dashboard w 100% i przywracamy stare sesje — transkrypcje”. Głównym panelem znowu jest panel pod `/` z zakładkami Pulpit, Pytania, Wytwórnia, Marketing, Sesja, Podgląd, Agent, Sieć, Assety, Analityka i Ustawienia; nowy ekran (Panel v2, neon i przewodnik ElevenLabs — wyłączony od 8.12, D-253) zostaje w plikach pod `/v2.html` bez dalszego rozwoju.
+- **Sesja jak w listopadzie:** rozmowa w panelu, „Agent słucha” i transkrypcja na komputerze Karola (Whisper, bez kosztów usług). Paweł dołącza przez tunel (niżej) z linkiem z kodem dostępu i kluczem zatwierdzania.
+- **Dawne sesje i transkrypcje:** na dole zakładki Sesja lista zapisanych rozmów (12 sesji z 14–30.11) z pełną transkrypcją do przeczytania i pobrania — tylko na komputerze z panelem, bo zapisy rozmów nie wychodzą poza niego.
+- **Sprawdzone 11.12:** próby w przeglądarce bez okna — zakładka Pytania (72 kroki) i Sesja z dwiema osobami, WebRTC, „Agent słucha” i transkrypcją (34 kroki); dwie próby poprawione pod D-248 (jeden podpis) i zakładkę Marketing.
+- **Chmura:** dopóki nie przekieruje na tunel, pod stałym adresem w Cloudflare jest nadal nowy ekran (tylko do czytania i skrzynka decyzji).
+
 ## Wejście z telefonu spoza domu (tunel)
 Sprawdzone naprawdę 13.11.2026: przenośny `cloudflared` (bez instalatora i uprawnień administratora) wystawia panel pod losowym adresem https, a wejście wymaga kodu dostępu. Gość z tunelu nie dostaje uprawnień osoby przy komputerze — nie uruchomi agenta, gita ani nowej migawki — nawet jeśli zna klucz lokalny. Przed udostępnieniem adresu drugiej osobie trzeba wyjąć z konfiguracji lokalnej prywatne sejfy podpięte do panelu. Kroki: `panel/INSTALACJA.md`.
 

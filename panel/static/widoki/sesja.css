@@ -211,3 +211,11 @@
 .sesja-temat-inne { display: flex; gap: 8px; align-items: center; }
 .sesja-temat-tekst { flex: 1; min-width: 0; min-height: 44px; }
 .sesja-temat p { margin: 0; }
+
+/* Dawne sesje i transkrypcje (11.12.2026) */
+.sesja-dawne { margin-top: 16px; }
+.sesja-dawne-lista { display: flex; flex-direction: column; gap: 6px; }
+.sesja-dawna { border: 1px solid var(--linia, rgba(255,255,255,.12)); border-radius: 10px; padding: 0 12px; }
+.sesja-dawna > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; }
+.sesja-dawna-pobierz { margin-left: auto; }
+.sesja-dawna-tresc { max-height: 60vh; overflow: auto; padding: 4px 0 12px; overflow-wrap: anywhere; }
