@@ -97,6 +97,10 @@ Paweł 11.12 (poprawka): na każdy typ 4 Common, 3 Rare, 2 Epic, 1 Legendary i 1
   - część stuknięć awansuje rzadkość: napis nad sakwą COMMON → RARE! → EPIC! → LEGENDARY! z błyskiem ekranu w barwie rzadkości. Napis nigdy nie pokazuje więcej, niż wypadło (wynik jest z serwera, scenka go tylko odsłania); Unique wychodzi dopiero przy wybuchu jako niespodzianka;
   - ciemne brzegi ekranu w czasie napięcia; przy wybuchu stop-klatka (od Epic), wielki napis rzadkości na środku (Unique w tęczy), gwiazdki z sakwy na ekran, konfetti od Legendary. Dawny napis z okna (`rzadkieTrafienie`) zastąpiony przez ten.
   - Sprawdzone w Play: Legendary (kliknięcia i same stuknięcia, wybuch po ok. 5,6 s), Unique (8,1 s do karty), Epic (6,2 s); konsola czysta.
+- [x] Efekty samego dropu (11.12.2026; Paweł: „ulepsz jeszcze efekt samego dropienia, światło, te efekty obok, konfetti, poszukaj inspiracji”). Wzór „crescendo → pauza → echo” z poradnika o odsłanianiu nagród, promienie i poświata jak w zestawach efektów nagród, konfetti jak z armatek, z kawałkami obracającymi się w locie:
+  - przy wybuchu: pozioma (od Epic też pionowa) smuga światła przez ekran, pierścienie fali na ekranie (1–3 według rzadkości);
+  - konfetti z fizyką z dwóch armatek w dolnych rogach. Kawałki zwalniają, kołyszą się i obracają, część to wstążki i folia z błyskiem. Epic: lekkie salwy, Legendary: salwy i deszcz z góry, Unique: dwie salwy w tęczy i gęsty deszcz;
+  - za przedmiotem: aureola i dwie warstwy promieni kręcące się w przeciwne strony (każda rzadkość, Common ledwo widoczne), światło przedmiotu najpierw mocno błyska, potem zostaje spokojna poświata. Wokół unoszą się gwiazdki (echo), a na przedmiocie zapalają się błyski. Zawis przed kartą wydłużony o 0,25–0,3 s.
 - [ ] Sloty Amulet / Ring / Trinket w oknie EQ (dziś zakłada się w karcie sztuki u maga) i znak `+N` na kafelku w EQ.
 - [ ] Koło ocen biżuterii u kowala; łączenie broni MERGE.
 - [ ] Premie ⚙ (obrażenia, krytyk, unik, pełna mana) — czekają na silnik walki Karola, w oknie z dopiskiem „soon”.

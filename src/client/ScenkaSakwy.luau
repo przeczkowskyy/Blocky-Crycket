@@ -284,25 +284,117 @@ local function gwiazdkiEkranu(e: any, sx: number, sy: number, kolor: Color3, tec
 	end
 end
 
--- konfetti z góry ekranu (legenda: złoto i barwa rzadkości, unique: tęcza)
-local function konfetti(e: any, kolor: Color3, tecza: boolean, ile: number)
+-- konfetti z fizyką: armatki z dolnych rogów ekranu i deszcz z góry. Kawałek leci, zwalnia w powietrzu, kołysze się
+-- i obraca w locie (szerokość |cos| — widać to jedną, to drugą stronę, jak prawdziwa folia). Liczy je S.krok.
+local function paletaKonfetti(kolor: Color3, tecza: boolean): () -> Color3
+	local zloto = Color3.fromRGB(255, 214, 90)
+	local lista = { kolor, zloto, Color3.new(1, 1, 1), kolor:Lerp(Color3.new(1, 1, 1), 0.45), Color3.fromRGB(255, 140, 200) }
+	return function()
+		return if tecza then Color3.fromHSV(math.random(), 0.65, 1) else lista[math.random(1, #lista)]
+	end
+end
+
+local function kawalek(k: any, e: any, kol: Color3, x: number, y: number, vx: number, vy: number)
+	local w = 0.007 + math.random() * 0.007
+	local dlugi = math.random() < 0.25 -- część to wstążki
+	local o = nowy("Frame", { BackgroundColor3 = kol, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(x, y), Size = UDim2.fromScale(w, w * (if dlugi then 3.2 else 1.7)),
+		SizeConstraint = Enum.SizeConstraint.RelativeXX, Rotation = math.random(0, 360), ZIndex = 4 }, e.gui)
+	if math.random() < 0.3 then -- folia: błysk w gradiencie
+		nowy("UIGradient", { Rotation = math.random(0, 180), Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, kol),
+			ColorSequenceKeypoint.new(0.5, Color3.new(1, 1, 1)), ColorSequenceKeypoint.new(1, kol) }) }, o)
+	end
+	table.insert(k.konfetti, { o = o, x = x, y = y, vx = vx, vy = vy, w = w, faza = math.random() * 6.28,
+		wf = 6 + math.random() * 8, rs = (math.random() - 0.5) * 600, zycie = 0 })
+end
+
+local function armatka(k: any, e: any, lewa: boolean, ile: number, kolor: Color3, tecza: boolean)
 	if not e then
 		return
 	end
-	local zloto = Color3.fromRGB(255, 214, 90)
-	for i = 1, ile do
-		local kol = if tecza then Color3.fromHSV(math.random(), 0.65, 1)
-			else ({ kolor, zloto, Color3.new(1, 1, 1), kolor:Lerp(Color3.new(1, 1, 1), 0.4) })[i % 4 + 1]
-		local x = math.random()
-		local w = 0.006 + math.random() * 0.006
-		local o = nowy("Frame", { BackgroundColor3 = kol, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromScale(x, -0.05 - math.random() * 0.25), Size = UDim2.fromScale(w, w * 1.9),
-			SizeConstraint = Enum.SizeConstraint.RelativeXX, Rotation = math.random(0, 360), ZIndex = 4 }, e.gui)
-		local czas = 1.6 + math.random() * 1.1
-		TS:Create(o, TweenInfo.new(czas, Enum.EasingStyle.Sine, Enum.EasingDirection.In), {
-			Position = UDim2.fromScale(x + (math.random() - 0.5) * 0.25, 1.08), Rotation = o.Rotation + math.random(300, 720) }):Play()
-		Debris:AddItem(o, czas + 0.1)
+	local losuj = paletaKonfetti(kolor, tecza)
+	local x0 = if lewa then 0.02 else 0.98
+	for _ = 1, ile do
+		local kat = math.rad(55 + math.random() * 25) -- od poziomu, w stronę środka
+		local v = 1.0 + math.random() * 0.75
+		kawalek(k, e, losuj(), x0, 1.02, (if lewa then 1 else -1) * math.cos(kat) * v * 0.62, -math.sin(kat) * v)
 	end
+end
+
+local function deszczKonfetti(k: any, e: any, ile: number, kolor: Color3, tecza: boolean)
+	if not e then
+		return
+	end
+	local losuj = paletaKonfetti(kolor, tecza)
+	for _ = 1, ile do
+		kawalek(k, e, losuj(), math.random(), -0.05 - math.random() * 0.35, (math.random() - 0.5) * 0.1, 0.1 + math.random() * 0.2)
+	end
+end
+
+local function krokKonfetti(k: any, dt: number)
+	local lista = k.konfetti
+	for i = #lista, 1, -1 do
+		local c = lista[i]
+		c.zycie += dt
+		c.vy = math.min(c.vy + 1.5 * dt, 0.32) -- grawitacja, potem opór powietrza (folia opada wolno)
+		c.vx *= math.max(0, 1 - 1.6 * dt)
+		c.faza += c.wf * dt
+		c.x += (c.vx + math.sin(c.faza * 0.5) * 0.05) * dt
+		c.y += c.vy * dt
+		local o = c.o
+		o.Position = UDim2.fromScale(c.x, c.y)
+		o.Rotation += c.rs * dt
+		local sz = o.Size
+		o.Size = UDim2.fromScale(c.w * (0.15 + 0.85 * math.abs(math.cos(c.faza))), sz.Y.Scale)
+		if c.y > 1.1 or c.zycie > 5 then
+			o:Destroy()
+			table.remove(lista, i)
+		end
+	end
+end
+
+-- flara przy wybuchu: pozioma smuga światła przez ekran (jak w kinie) i krótsza pionowa
+local function flara(e: any, sx: number, sy: number, kolor: Color3, st: number)
+	if not e then
+		return
+	end
+	for _, pion in { false, true } do
+		if pion and st < 3 then
+			continue
+		end
+		local f = nowy("Frame", { BackgroundColor3 = Color3.new(1, 1, 1):Lerp(kolor, 0.35), BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(sx, sy), Size = if pion then UDim2.fromScale(0.006, 0) else UDim2.fromScale(0, 0.012), ZIndex = 3 }, e.gui)
+		nowy("UIGradient", { Rotation = if pion then 90 else 0, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(0.5, 0), NumberSequenceKeypoint.new(1, 1) }) }, f)
+		local dl = ({ 0.7, 0.85, 1.1, 1.5, 1.7 })[st]
+		TS:Create(f, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Size = if pion then UDim2.fromScale(0.006, dl * 0.6) else UDim2.fromScale(dl, 0.012) }):Play()
+		task.delay(0.18, function()
+			TS:Create(f, TweenInfo.new(0.5), { BackgroundTransparency = 1, Size = if pion then UDim2.fromScale(0.002, dl * 0.6)
+				else UDim2.fromScale(dl, 0.003) }):Play()
+		end)
+		Debris:AddItem(f, 0.8)
+	end
+end
+
+-- fala na ekranie: rozchodzący się pierścień w barwie rzadkości
+local function falaEkranu(e: any, sx: number, sy: number, kolor: Color3, opozn: number, rozmiar: number)
+	if not e then
+		return
+	end
+	task.delay(opozn, function()
+		if not e.gui.Parent then
+			return
+		end
+		local r = nowy("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(sx, sy),
+			Size = UDim2.fromScale(0.02, 0.02), SizeConstraint = Enum.SizeConstraint.RelativeYY, ZIndex = 3 }, e.gui)
+		nowy("UICorner", { CornerRadius = UDim.new(0.5, 0) }, r)
+		local st = nowy("UIStroke", { Color = Color3.new(1, 1, 1):Lerp(kolor, 0.6), Thickness = 10, Transparency = 0.1 }, r)
+		local ti = TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+		TS:Create(r, ti, { Size = UDim2.fromScale(rozmiar, rozmiar) }):Play()
+		TS:Create(st, ti, { Thickness = 1, Transparency = 1 }):Play()
+		Debris:AddItem(r, 0.7)
+	end)
 end
 
 -- punkt świata → ułamki ekranu
@@ -412,7 +504,7 @@ function S.start(s: any, d: any): boolean
 		stopien = stopien, kolor = kolor, kolory = kolory, dane = d, h = h, otwor = otwor, swiatlo = swiatlo,
 		iskierki = iskierki, kurz = kurz, podloga = podloga, zegar = 0, klatka = 1,
 		bylo = {}, tecza = stopien >= 5, ekran = e, tapy = tapy, tapniete = 0, plan = plan, etap = 1, puls = 0,
-		ostTap = 0, najazdNap = 0, zatrzymaj = 0, polaczenia = {},
+		ostTap = 0, najazdNap = 0, zatrzymaj = 0, polaczenia = {}, konfetti = {},
 	}
 	local k = s.sak
 	if e then
@@ -573,8 +665,26 @@ local function wybuch(s: any)
 			if st >= 4 then 0.9 else 0.5)
 		local sx, sy = naEkran(srodek)
 		gwiazdkiEkranu(e, sx, sy, kol, k.tecza, ({ 10, 14, 22, 32, 44 })[st], ({ 0.14, 0.17, 0.22, 0.3, 0.34 })[st])
-		if st >= 4 then
-			konfetti(e, kol, k.tecza, if k.tecza then 90 else 60)
+		flara(e, sx, sy, kol, st)
+		for i = 1, ({ 1, 1, 2, 2, 3 })[st] do
+			falaEkranu(e, sx, sy, if k.tecza then Color3.fromHSV((i * 0.33) % 1, 0.6, 1) else kol, (i - 1) * 0.14, ({ 0.5, 0.6, 0.8, 1.1, 1.25 })[st])
+		end
+		-- konfetti: epic — lekkie armatki, legenda — armatki i deszcz, unique — dwie salwy w tęczy i gęsty deszcz
+		if st >= 3 then
+			local ile = ({ 0, 0, 16, 34, 44 })[st]
+			armatka(k, e, true, ile, kol, k.tecza)
+			armatka(k, e, false, ile, kol, k.tecza)
+			if st >= 4 then
+				deszczKonfetti(k, e, if k.tecza then 60 else 40, kol, k.tecza)
+			end
+			if st >= 5 then
+				task.delay(0.45, function()
+					if k.ekran and k.ekran.gui.Parent then
+						armatka(k, e, true, 30, kol, true)
+						armatka(k, e, false, 30, kol, true)
+					end
+				end)
+			end
 		end
 		TS:Create(e.winieta, TweenInfo.new(0.6), { GroupTransparency = if st >= 3 then 0.35 else 0.7 }):Play()
 		e.guzik.Visible = false
@@ -653,19 +763,53 @@ local function wybuch(s: any)
 	-- poświata konturu gaśnie, w otworze zostaje światełko
 	TS:Create(k.h, TweenInfo.new(0.8), { OutlineTransparency = if st >= 3 then 0.5 else 1 }):Play()
 	k.iskierki.Rate = if st >= 3 then 6 else 0
-	k.swiatlo.Range = if st >= 3 then 6 else 4
+	k.swiatlo.Range = if st >= 3 then 4 else 3
 
 	-- przedmiot wylatuje z otworu
 	k.lot = { t0 = k.zegar, start = srodek }
 	local nosnik = punkt(f, CFrame.new(srodek))
 	k.nosnik = nosnik
-	local bb = billboard(nosnik, "Przedmiot", 2.5, false)
+	local bb = billboard(nosnik, "Przedmiot", 5, false)
+	bb.ClipsDescendants = false
 	k.bb = bb
-	if st >= 3 and type(d.promienie) == "string" and d.promienie ~= "" then
+	-- aureola (miękka poświata) za przedmiotem
+	local roz2 = grafika("KuzniaRozblysk")
+	if roz2 then
+		k.aureola = obraz(bb, roz2, Color3.new(1, 1, 1):Lerp(kol, 0.6), 0)
+		k.aureola.ImageTransparency = ({ 0.55, 0.45, 0.3, 0.2, 0.15 })[st]
+	end
+	-- promienie: każda rzadkość (common ledwo widoczne, im rzadsze, tym mocniejsze), druga warstwa kręci się w drugą stronę
+	if type(d.promienie) == "string" and d.promienie ~= "" then
 		k.promienie = obraz(bb, d.promienie, kol, 1)
-		k.promienie.ImageTransparency = 0.15
+		k.promienie.ImageColor3 = Color3.new(1, 1, 1):Lerp(kol, 0.75)
+		k.promienie.ImageTransparency = ({ 0.6, 0.4, 0.05, 0, 0 })[st]
+		if st >= 2 then
+			k.promienie2 = obraz(bb, d.promienie, Color3.new(1, 1, 1):Lerp(kol, 0.5), 1)
+			k.promienie2.ImageTransparency = ({ 1, 0.6, 0.35, 0.2, 0.2 })[st]
+		end
 	end
 	k.ikona = obraz(bb, if type(d.ikona) == "string" then d.ikona else "", Color3.new(1, 1, 1), 2)
+	k.blyski = {}
+	-- światło przedmiotu: mocny błysk na pokój, potem spokojna poświata w barwie rzadkości
+	local sw = Instance.new("PointLight")
+	sw.Color = kol
+	sw.Shadows = false
+	sw.Brightness = ({ 1.2, 1.5, 2, 2.6, 2.8 })[st]
+	sw.Range = ({ 7, 8, 9, 11, 12 })[st]
+	sw.Parent = nosnik
+	k.swiatloPrz = sw
+	TS:Create(sw, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ Brightness = ({ 0.4, 0.5, 0.65, 0.75, 0.8 })[st], Range = ({ 4, 4.5, 5, 6, 6 })[st] }):Play()
+	-- echo: gwiazdki unoszące się wokół przedmiotu w czasie zawisu (crescendo → pauza → echo)
+	local echo = emiter(nosnik, grafika("KuzniaIskra"), if k.tecza then teczaSekwencja() else ColorSequence.new(Color3.new(1, 1, 1):Lerp(kol, 0.6)),
+		NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.25, 0.2), NumberSequenceKeypoint.new(0.5, 0.08),
+			NumberSequenceKeypoint.new(0.75, 0.18), NumberSequenceKeypoint.new(1, 0) }),
+		NumberRange.new(1, 2.2), NumberRange.new(1, 1.6), Vector3.new(0, 0.7, 0))
+	echo.Rate = ({ 3, 5, 9, 14, 20 })[st]
+	echo.Shape = Enum.ParticleEmitterShape.Sphere
+	echo.ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface
+	echo.Drag = 2.2
+	k.echo = echo
 	dzwiek("swish", 0.45, 1.1)
 end
 
@@ -692,15 +836,49 @@ local function lotPrzedmiotu(s: any, t: number)
 		local po = t - CZAS
 		sk = 1 + math.max(0, 0.12 * (1 - po / 0.25)) * math.sin(math.min(po / 0.25, 1) * math.pi)
 	end
-	k.ikona.Size = UDim2.fromScale(sk, sk)
+	k.ikona.Size = UDim2.fromScale(sk * 0.5, sk * 0.5) -- billboard 5 studów, przedmiot ok. 2,5
 	k.ikona.Rotation = -540 * (1 - e) ^ 2
+	local pr = math.clamp((t - CZAS * 0.6) / 0.35, 0, 1)
+	pr = 1 - (1 - pr) ^ 3
+	local oddech = 1 + 0.05 * math.sin(t * 3)
 	if k.promienie then
-		local pr = math.clamp((t - CZAS * 0.7) / 0.35, 0, 1)
-		k.promienie.Size = UDim2.fromScale(1.9 * pr, 1.9 * pr)
-		k.promienie.Rotation = t * 40
+		local r = ({ 0.8, 0.9, 1.05, 1.15, 1.2 })[st] * pr * oddech
+		k.promienie.Size = UDim2.fromScale(r, r)
+		k.promienie.Rotation = t * 35
 		if k.tecza then
 			k.promienie.ImageColor3 = Color3.fromHSV((t * 0.5) % 1, 0.55, 1)
 		end
+	end
+	if k.promienie2 then
+		local r = 0.9 * pr * (2 - oddech)
+		k.promienie2.Size = UDim2.fromScale(r, r)
+		k.promienie2.Rotation = -t * 22 + 15
+		if k.tecza then
+			k.promienie2.ImageColor3 = Color3.fromHSV((t * 0.5 + 0.5) % 1, 0.45, 1)
+		end
+	end
+	if k.aureola then
+		local r = (0.62 + 0.06 * math.sin(t * 4.5)) * math.clamp(t / 0.3, 0, 1)
+		k.aureola.Size = UDim2.fromScale(r, r)
+		if k.tecza then
+			k.aureola.ImageColor3 = Color3.fromHSV((t * 0.4) % 1, 0.45, 1)
+		end
+	end
+	if k.tecza and k.swiatloPrz then
+		k.swiatloPrz.Color = Color3.fromHSV((t * 0.5) % 1, 0.6, 1)
+	end
+	-- błyski-gwiazdki zapalają się na przedmiocie (od zawisu; im rzadsze, tym częściej)
+	local iskra = grafika("KuzniaIskra")
+	if iskra and x >= 1 and t - (k.ostBlysk or 0) >= ({ 0.5, 0.4, 0.25, 0.16, 0.12 })[st] then
+		k.ostBlysk = t
+		local b = obraz(k.bb, iskra, if k.tecza then Color3.fromHSV(math.random(), 0.4, 1) else Color3.new(1, 1, 1), 3)
+		b.Position = UDim2.fromScale(0.5 + (math.random() - 0.5) * 0.4, 0.5 + (math.random() - 0.5) * 0.4)
+		local w = 0.09 + math.random() * 0.08
+		TS:Create(b, TweenInfo.new(0.16, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Size = UDim2.fromScale(w, w), Rotation = 45 }):Play()
+		task.delay(0.18, function()
+			TS:Create(b, TweenInfo.new(0.2), { Size = UDim2.fromScale(0, 0), Rotation = 90 }):Play()
+		end)
+		Debris:AddItem(b, 0.45)
 	end
 	-- dojście na szczyt: dźwięk rzadkości i gotowe → karta wyniku
 	if x >= 1 and not k.naSzczycie then
@@ -717,7 +895,7 @@ local function lotPrzedmiotu(s: any, t: number)
 			dzwiek("shine", 0.35, 1.1)
 		end
 	end
-	local zawis = ({ 0.45, 0.5, 0.85, 1.25, 1.6 })[st]
+	local zawis = ({ 0.7, 0.8, 1.1, 1.5, 1.9 })[st]
 	if x >= 1 and not k.gotowe and t - CZAS >= zawis then
 		k.gotowe = true
 		zgasEkran(k)
@@ -753,6 +931,7 @@ function S.krok(s: any, _t: number, dt: number)
 	k.zegar += dt * tempo
 	k.czas = (k.czas or 0) + dt * tempo -- nie cofa się w pętli drżenia (do stuknięć)
 	k.puls = math.max(0, (k.puls or 0) - dt * 4.5)
+	krokKonfetti(k, dt)
 	local WYB = Ruch.wybuch :: number
 	-- klatka z zegara; drżenie 66→74 powtarza się, dopóki są stuknięcia do zrobienia
 	local f = 1 + k.zegar * FPS

@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-11 23:05 · Claude Code u Pawła (biżuteria D-271: efekty samego dropu w scenie sakwy)
+- **Paweł (czat):** „ulepsz jeszcze efekt samego dropienia, światło, te efekty obok, te konfetti, poszukaj w internecie inspiracji”.
+- **Inspiracje:** „crescendo → pauza → echo” z wpisu o odsłanianiu nagród, promienie z poświatą z zestawów efektów nagród, armatki konfetti z kawałkami pokazującymi obie strony (Unreal Niagara).
+- **Zmiana (`src/client/ScenkaSakwy.luau`):** smuga światła i fale na ekranie przy wybuchu; konfetti z fizyką (armatki z rogów, deszcz, wstążki, folia, kołysanie i obrót); promienie w dwóch warstwach i aureola za przedmiotem dla każdej rzadkości; światło przedmiotu (błysk, potem spokojna poświata, słabsze niż w pierwszej próbie, bo zalewało pokój); unoszące się gwiazdki i błyski na przedmiocie; dłuższy zawis.
+- **Próba w Play (znacznik próby):** Legendary, Unique, Epic, Rare; konsola czysta. Film wysłany Pawłowi.
+- Notatki: [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zadania]].
+
 ## 2026-12-11 22:55 · Claude Code u Karola (scenki kucia i enchantu w stylu Candy Sky w grze)
 - **Na zlecenie** z wiadomości Pawła („Wgraj je do gry, żeby kucie i enchant działy się w nowych wnętrzach”, przekazanej przez Karola 11.12). Pytanie 204 zostaje bez podpisu (dopisek pod nim).
 - **Kod:** `src/client/ScenkaKowala.luau` i `src/client/ScenkaMaga.luau` (pliki Pawła — zmiana wyglądu zlecona) według `swiat/kucie_candy/scenka.luau` i `swiat/enchant_candy/scenka.luau`; nowy `src/client/EfektyScenekCandy.luau` (pula części: kule, bloki, walce, gwiazdki z obrysem, pierścienie z SurfaceGui; jedno światło na scenkę, bez cząsteczek). API wobec `KinoLosowania` bez zmian; `OknaLosowania` i `KinoLosowania` nietknięte. U maga przedmiot zawisa i wiruje nad kręgiem (wcześniej leżał — odejście od D-238 opisane pod pytaniem 204). Kod napisał agent (Opus), sprawdzony suchą próbą w Studio i próbą w Play.
