@@ -2,6 +2,21 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-11T11:11:44+01:00",
- "prace": []
+ "aktualizacja": "2026-12-11T11:11:48+01:00",
+ "prace": [
+  {
+   "id": "pety-zagroda-z11",
+   "tytul": "Proba zagrody petow: pelna zagroda na 5 miejsc",
+   "stan": "w_toku",
+   "start": "2026-12-11T11:11:48+01:00",
+   "koniec_szacowany": "2026-12-11T11:41:48+01:00",
+   "aktualizacja": "2026-12-11T11:11:48+01:00",
+   "obszary": [
+    "swiat/pety_proba/testy/*",
+    "studio:PetyProba"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
