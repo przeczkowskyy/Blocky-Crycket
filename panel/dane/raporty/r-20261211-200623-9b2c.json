@@ -1,0 +1,25 @@
+{
+ "id": "r-20261211-200623-9b2c",
+ "tytul": "Biżuteria: sakwa 3D na ladzie maga z efektami rzadkości i dźwiękami",
+ "opis_md": "Po otwarciu sakwy w zakĹ‚adce JEWELRY kamera najeĹĽdĹĽa na ladÄ™ maga, gdzie gra prawdziwa sakwa 3D (Las / Bagno / DĹĽungla):\n- spada, wÄ™zeĹ‚ puszcza, drĹĽy, a poĹ›wiata przechodzi przez kolory rzadkoĹ›ci; potem wybuch i przedmiot wylatuje z otworu, krÄ™ci siÄ™ i zawisa przed kamerÄ…; na koĹ„cu karta albo plansza YOU GOT;\n- **Epic:** lekki efekt (fioletowy sĹ‚up Ĺ›wiatĹ‚a, promienie, dzwoneczki);\n- **Legendary:** dĹ‚uĹĽsze napiÄ™cie, zĹ‚oty sĹ‚up, fala po ladzie, deszcz iskier, mocny wstrzÄ…s, fanfara;\n- **Unique:** tÄ™cza, podwĂłjna fala, chwila zwolnienia, chĂłr.\n\nDĹşwiÄ™ki: upadek, szelest, korek przy wÄ™Ĺşle, narastajÄ…ce napiÄ™cie, wybuch. Na filmie ich nie sĹ‚ychaÄ‡, bo nagranie ze Studio jest bez dĹşwiÄ™ku.\n\nSprawdzone w Play ze znacznikiem prĂłby. KoĹ›ci modelu w Roblox nie wyginajÄ… siatki, wiÄ™c szyjki nie widaÄ‡ przy otwarciu: zasĹ‚ania jÄ… bĹ‚ysk.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-11T20:06:23+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage.SakwyBizuterii",
+   "etykieta": "Modele sakiew"
+  },
+  {
+   "typ": "notatka",
+   "cel": "Biżuteria — szkatułki, lista i łączenie duplikatów",
+   "etykieta": "Biżuteria — szkatułki, lista i łączenie duplikatów"
+  }
+ ],
+ "zrzuty": [],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}
