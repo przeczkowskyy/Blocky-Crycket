@@ -103,6 +103,11 @@ LICZBY = {
     "dzungla_kostur_slonca": (28, 3200, {"bron": 9, "Intelligence": 7}, {"bron": 1, "Intelligence": 1}),
 }
 WAGA = {"mag": 1.75, "zwiadowca": 1, "wojownik": 1}
+# ETAP 2 balansu (11.12.2026, D-242 „przedmioty mają dawać dużo więcej z poziomem”): premia Broń każdej broni katalogu
+# (pula, legendy, Unique, broń startowa) × MNOZNIK_BRONI, a obrażenia z samego poziomu gracza o połowę mniejsze
+# (tools/walka/wzorcowe.bron_z_poziomu). Liczby w LICZBY i w plikach modeli zostają jak były — mnożenie jest tylko
+# tutaj (_mocniejsza_bron), po wszystkich kontrolach łańcucha. Tarcze (blok) bez zmian.
+MNOZNIK_BRONI = 5
 LAPA = {"luk": "lewa"}
 ZACZEP = {"prawa": "RightGripAttachment", "lewa": "LeftGripAttachment"}
 
@@ -114,6 +119,15 @@ class BladDanych(Exception):
 def _json(sciezka):
     with open(sciezka, encoding="utf-8") as f:
         return json.load(f)
+
+
+def _mocniejsza_bron(przedmioty):
+    """Premia Broń (baza i krok) broni × MNOZNIK_BRONI — na kopiach słowników, źródła zostają nietknięte."""
+    for p in przedmioty:
+        if p["slot"] == "Weapon":
+            for pole in ("baza", "krok"):
+                p[pole] = {k: (v * MNOZNIK_BRONI if k == "bron" else v) for k, v in p[pole].items()}
+    return przedmioty
 
 
 def _bronie():
@@ -233,6 +247,7 @@ def zbierz():
                 if not (b["poziom"] > a["poziom"] and b["cena"] > a["cena"] and moc_b > moc_a):
                     raise BladDanych("klasa %s: %s → %s — poziom, cena i statystyki mają rosnąć" % (klasa, a["id"],
                                                                                                  b["id"]))
+    _mocniejsza_bron(przedmioty)
     return {"opis": "Bronie Maga, Zwiadowcy i Wojownika (pula Lv 1-10, bronie setów Bagna i Dżungli i ich legendy) "
                     "jako przedmioty gry — drugi katalog obok "
                     "sklep_przedmioty.json, te same pola wpisu. WYGENEROWANE przez swiat/postacie/bronie_klas_sklep.py "
@@ -414,6 +429,7 @@ def zbierz_unique():
         if t["id"] in zajete or any(p["id"] == t["id"] for p in przedmioty):
             raise BladDanych("tarcza %s już jest w katalogu" % t["id"])
         przedmioty.append(_wpis_tarczy(t, {}, staty, None))
+    _mocniejsza_bron(przedmioty)
     return {"opis": "Bronie z efektami (Unique, później legendy) jako przedmioty gry — osobny katalog: kowal i kuźnia "
                     "go nie czytają (Unique: pula wspólna wszystkich krain, w kuźni wyłączona — szanse.unique.aktywne "
                     "= false), czyta przymierzalnia. WYGENEROWANE przez swiat/postacie/bronie_klas_sklep.py — nie "

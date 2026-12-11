@@ -19,10 +19,10 @@
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 1
+    "bron": 5
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Intelligence": 1
    },
    "kategoria": "Weapons",
@@ -58,11 +58,11 @@
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 1,
+    "bron": 5,
     "Intelligence": 1
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Intelligence": 1
    },
    "kategoria": "Weapons",
@@ -98,11 +98,11 @@
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 2,
+    "bron": 10,
     "Intelligence": 1
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Intelligence": 1
    },
    "kategoria": "Weapons",
@@ -138,11 +138,11 @@
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 2,
+    "bron": 10,
     "Intelligence": 2
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Intelligence": 1
    },
    "kategoria": "Weapons",
@@ -178,11 +178,11 @@
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 3,
+    "bron": 15,
     "Intelligence": 3
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Intelligence": 1
    },
    "kategoria": "Weapons",
@@ -218,10 +218,10 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 1
+    "bron": 5
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -256,11 +256,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 1,
+    "bron": 5,
     "Luck": 1
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -295,11 +295,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 2,
+    "bron": 10,
     "Luck": 1
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -334,11 +334,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 2,
+    "bron": 10,
     "Luck": 2
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -373,11 +373,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 3,
+    "bron": 15,
     "Luck": 2
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -412,10 +412,10 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 1
+    "bron": 5
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -463,11 +463,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 1,
+    "bron": 5,
     "Strength": 1
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -515,11 +515,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 2,
+    "bron": 10,
     "Strength": 1
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -567,11 +567,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 2,
+    "bron": 10,
     "Strength": 2
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -619,11 +619,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 3,
+    "bron": 15,
     "Strength": 2
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -671,11 +671,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 4,
+    "bron": 20,
     "Strength": 2
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -726,11 +726,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 4,
+    "bron": 20,
     "Strength": 3
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -781,11 +781,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 5,
+    "bron": 25,
     "Strength": 3
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -836,11 +836,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 6,
+    "bron": 30,
     "Strength": 4
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Strength": 1
    },
    "kategoria": "Weapons",
@@ -892,11 +892,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 4,
+    "bron": 20,
     "Luck": 2
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -947,11 +947,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 4,
+    "bron": 20,
     "Luck": 3
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -1002,11 +1002,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 5,
+    "bron": 25,
     "Luck": 3
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -1057,11 +1057,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 6,
+    "bron": 30,
     "Luck": 4
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Luck": 1
    },
    "kategoria": "Weapons",
@@ -1113,11 +1113,11 @@
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 4,
+    "bron": 20,
     "Intelligence": 3
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Intelligence": 1
    },
    "kategoria": "Weapons",
@@ -1169,11 +1169,11 @@
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 4,
+    "bron": 20,
     "Intelligence": 4
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Intelligence": 1
    },
    "kategoria": "Weapons",
@@ -1225,11 +1225,11 @@
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 5,
+    "bron": 25,
     "Intelligence": 4
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Intelligence": 1
    },
    "kategoria": "Weapons",
@@ -1281,11 +1281,11 @@
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 6,
+    "bron": 30,
     "Intelligence": 5
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Intelligence": 1
    },
    "kategoria": "Weapons",
@@ -1337,11 +1337,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 7,
+    "bron": 35,
     "Strength": 4
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -1392,11 +1392,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 7,
+    "bron": 35,
     "Strength": 5
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -1447,11 +1447,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 8,
+    "bron": 40,
     "Strength": 5
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -1502,11 +1502,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 9,
+    "bron": 45,
     "Strength": 6
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Strength": 1
    },
    "kategoria": "Weapons",
@@ -1558,11 +1558,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 7,
+    "bron": 35,
     "Luck": 4
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -1613,11 +1613,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 7,
+    "bron": 35,
     "Luck": 5
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -1668,11 +1668,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 8,
+    "bron": 40,
     "Luck": 5
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",
@@ -1723,11 +1723,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 9,
+    "bron": 45,
     "Luck": 6
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Luck": 1
    },
    "kategoria": "Weapons",
@@ -1779,11 +1779,11 @@
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 7,
+    "bron": 35,
     "Intelligence": 5
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Intelligence": 1
    },
    "kategoria": "Weapons",
@@ -1835,11 +1835,11 @@
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 7,
+    "bron": 35,
     "Intelligence": 6
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Intelligence": 1
    },
    "kategoria": "Weapons",
@@ -1891,11 +1891,11 @@
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 8,
+    "bron": 40,
     "Intelligence": 6
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Intelligence": 1
    },
    "kategoria": "Weapons",
@@ -1947,11 +1947,11 @@
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 9,
+    "bron": 45,
     "Intelligence": 7
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Intelligence": 1
    },
    "kategoria": "Weapons",
@@ -2003,11 +2003,11 @@
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 7,
+    "bron": 35,
     "Intelligence": 6
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Intelligence": 1
    },
    "kategoria": "Weapons",
@@ -2060,11 +2060,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 10,
+    "bron": 50,
     "Luck": 7
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Luck": 1
    },
    "kategoria": "Weapons",
@@ -2117,11 +2117,11 @@
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 10,
+    "bron": 50,
     "Intelligence": 8
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Intelligence": 1
    },
    "kategoria": "Weapons",
@@ -2174,11 +2174,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 7,
+    "bron": 35,
     "Strength": 5
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Strength": 1
    },
    "kategoria": "Weapons",
@@ -2231,11 +2231,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 7,
+    "bron": 35,
     "Luck": 5
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Luck": 1
    },
    "kategoria": "Weapons",
@@ -2288,11 +2288,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 10,
+    "bron": 50,
     "Strength": 7
    },
    "krok": {
-    "bron": 1,
+    "bron": 5,
     "Strength": 1
    },
    "kategoria": "Weapons",
@@ -2329,281 +2329,6 @@
    "set": "Pancernik Ruin",
    "kraina": "dzungla",
    "efekty": "puls,krytyk"
-  },
-  {
-   "id": "tarcza_pokrywka_garnka",
-   "nazwa": "Pokrywka od Garnka",
-   "nazwa_en": "Pot Lid",
-   "opis": "tarcza setu kuchenny (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
-   "klasa": "wojownik",
-   "stopien": "las",
-   "nr_stopnia": 1,
-   "slot": "OffHand",
-   "sprzedawany": true,
-   "cena": 200,
-   "poziom": 5,
-   "podstawowy": false,
-   "waga": 1,
-   "baza": {
-    "Constitution": 1,
-    "tarcza": 0.03
-   },
-   "krok": {
-    "tarcza": 0.005
-   },
-   "kategoria": "Weapons",
-   "cialo": "dowolne",
-   "klasy": [
-    "wojownik"
-   ],
-   "czesc_od": null,
-   "ukrywa": [],
-   "zestaw": null,
-   "czesci": [],
-   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_pokrywka_garnka_ikona.png",
-   "pula": "Lv 1-10",
-   "akcesorium": "tarcza_pokrywka_garnka",
-   "chwyt": "tarcza",
-   "lapa": "lewa",
-   "zaczep": "LeftGripAttachment",
-   "ikona_roblox": null,
-   "rodzaj": "tarcza",
-   "kot": {
-    "zaczep": "LeftGripAttachment",
-    "pos": [
-     0.0974,
-     -0.209,
-     0.3236
-    ],
-    "rot": [
-     58.39,
-     49.26,
-     -126.26
-    ]
-   },
-   "rzadkosc": "zwykly",
-   "set": "kuchenny",
-   "kraina": "las"
-  },
-  {
-   "id": "tarcza_wieko_beczki",
-   "nazwa": "Wieko Beczki",
-   "nazwa_en": "Barrel Lid",
-   "opis": "tarcza setu podworkowy (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
-   "klasa": "wojownik",
-   "stopien": "las",
-   "nr_stopnia": 1,
-   "slot": "OffHand",
-   "sprzedawany": true,
-   "cena": 30,
-   "poziom": 1,
-   "podstawowy": false,
-   "waga": 1,
-   "baza": {
-    "Constitution": 1,
-    "tarcza": 0.02
-   },
-   "krok": {
-    "tarcza": 0.005
-   },
-   "kategoria": "Weapons",
-   "cialo": "dowolne",
-   "klasy": [
-    "wojownik"
-   ],
-   "czesc_od": null,
-   "ukrywa": [],
-   "zestaw": null,
-   "czesci": [],
-   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_wieko_beczki_ikona.png",
-   "pula": "Lv 1-10",
-   "akcesorium": "tarcza_wieko_beczki",
-   "chwyt": "tarcza",
-   "lapa": "lewa",
-   "zaczep": "LeftGripAttachment",
-   "ikona_roblox": null,
-   "rodzaj": "tarcza",
-   "kot": {
-    "zaczep": "LeftGripAttachment",
-    "pos": [
-     0.0974,
-     -0.209,
-     0.3236
-    ],
-    "rot": [
-     58.39,
-     49.26,
-     -126.26
-    ]
-   },
-   "rzadkosc": "zwykly",
-   "set": "podworkowy",
-   "kraina": "las"
-  },
-  {
-   "id": "tarcza_dno_banki",
-   "nazwa": "Dno Bańki na Mleko",
-   "nazwa_en": "Milk Churn Shield",
-   "opis": "tarcza setu mleczarz (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
-   "klasa": "wojownik",
-   "stopien": "las",
-   "nr_stopnia": 1,
-   "slot": "OffHand",
-   "sprzedawany": true,
-   "cena": 320,
-   "poziom": 7,
-   "podstawowy": false,
-   "waga": 1,
-   "baza": {
-    "Constitution": 2,
-    "tarcza": 0.03
-   },
-   "krok": {
-    "tarcza": 0.005
-   },
-   "kategoria": "Weapons",
-   "cialo": "dowolne",
-   "klasy": [
-    "wojownik"
-   ],
-   "czesc_od": null,
-   "ukrywa": [],
-   "zestaw": null,
-   "czesci": [],
-   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_dno_banki_ikona.png",
-   "pula": "Lv 1-10",
-   "akcesorium": "tarcza_dno_banki",
-   "chwyt": "tarcza",
-   "lapa": "lewa",
-   "zaczep": "LeftGripAttachment",
-   "ikona_roblox": null,
-   "rodzaj": "tarcza",
-   "kot": {
-    "zaczep": "LeftGripAttachment",
-    "pos": [
-     0.0974,
-     -0.209,
-     0.3236
-    ],
-    "rot": [
-     58.39,
-     49.26,
-     -126.26
-    ]
-   },
-   "rzadkosc": "zwykly",
-   "set": "mleczarz",
-   "kraina": "las"
-  },
-  {
-   "id": "tarcza_szalka_wagi",
-   "nazwa": "Szalka Wagi",
-   "nazwa_en": "Scale Pan",
-   "opis": "tarcza setu targowy (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
-   "klasa": "wojownik",
-   "stopien": "las",
-   "nr_stopnia": 1,
-   "slot": "OffHand",
-   "sprzedawany": true,
-   "cena": 110,
-   "poziom": 3,
-   "podstawowy": false,
-   "waga": 1,
-   "baza": {
-    "Constitution": 1,
-    "tarcza": 0.025
-   },
-   "krok": {
-    "tarcza": 0.005
-   },
-   "kategoria": "Weapons",
-   "cialo": "dowolne",
-   "klasy": [
-    "wojownik"
-   ],
-   "czesc_od": null,
-   "ukrywa": [],
-   "zestaw": null,
-   "czesci": [],
-   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_szalka_wagi_ikona.png",
-   "pula": "Lv 1-10",
-   "akcesorium": "tarcza_szalka_wagi",
-   "chwyt": "tarcza",
-   "lapa": "lewa",
-   "zaczep": "LeftGripAttachment",
-   "ikona_roblox": null,
-   "rodzaj": "tarcza",
-   "kot": {
-    "zaczep": "LeftGripAttachment",
-    "pos": [
-     0.0974,
-     -0.209,
-     0.3236
-    ],
-    "rot": [
-     58.39,
-     49.26,
-     -126.26
-    ]
-   },
-   "rzadkosc": "zwykly",
-   "set": "targowy",
-   "kraina": "las"
-  },
-  {
-   "id": "tarcza_giermka",
-   "nazwa": "Tarcza Giermka",
-   "nazwa_en": "Squire's Shield",
-   "opis": "tarcza setu giermek (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
-   "klasa": "wojownik",
-   "stopien": "las",
-   "nr_stopnia": 1,
-   "slot": "OffHand",
-   "sprzedawany": true,
-   "cena": 490,
-   "poziom": 10,
-   "podstawowy": false,
-   "waga": 1,
-   "baza": {
-    "Constitution": 2,
-    "tarcza": 0.035
-   },
-   "krok": {
-    "tarcza": 0.005
-   },
-   "kategoria": "Weapons",
-   "cialo": "dowolne",
-   "klasy": [
-    "wojownik"
-   ],
-   "czesc_od": null,
-   "ukrywa": [],
-   "zestaw": null,
-   "czesci": [],
-   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_giermka_ikona.png",
-   "pula": "Lv 1-10",
-   "akcesorium": "tarcza_giermka",
-   "chwyt": "tarcza",
-   "lapa": "lewa",
-   "zaczep": "LeftGripAttachment",
-   "ikona_roblox": null,
-   "rodzaj": "tarcza",
-   "kot": {
-    "zaczep": "LeftGripAttachment",
-    "pos": [
-     0.0974,
-     -0.209,
-     0.3236
-    ],
-    "rot": [
-     58.39,
-     49.26,
-     -126.26
-    ]
-   },
-   "rzadkosc": "zwykly",
-   "set": "giermek",
-   "kraina": "las"
   },
   {
    "id": "tarcza_kolo_ratunkowe",
@@ -3106,6 +2831,281 @@
    "efekty": "puls,krytyk"
   },
   {
+   "id": "tarcza_pokrywka_garnka",
+   "nazwa": "Pokrywka od Garnka",
+   "nazwa_en": "Pot Lid",
+   "opis": "tarcza setu kuchenny (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 200,
+   "poziom": 5,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 1,
+    "tarcza": 0.03
+   },
+   "krok": {
+    "tarcza": 0.005
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_pokrywka_garnka_ikona.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "tarcza_pokrywka_garnka",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://96862498464041",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "kuchenny",
+   "kraina": "las"
+  },
+  {
+   "id": "tarcza_wieko_beczki",
+   "nazwa": "Wieko Beczki",
+   "nazwa_en": "Barrel Lid",
+   "opis": "tarcza setu podworkowy (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 30,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 1,
+    "tarcza": 0.02
+   },
+   "krok": {
+    "tarcza": 0.005
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_wieko_beczki_ikona.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "tarcza_wieko_beczki",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://79720626247157",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "podworkowy",
+   "kraina": "las"
+  },
+  {
+   "id": "tarcza_dno_banki",
+   "nazwa": "Dno Bańki na Mleko",
+   "nazwa_en": "Milk Churn Shield",
+   "opis": "tarcza setu mleczarz (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 320,
+   "poziom": 7,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 2,
+    "tarcza": 0.03
+   },
+   "krok": {
+    "tarcza": 0.005
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_dno_banki_ikona.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "tarcza_dno_banki",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://71784035259347",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "mleczarz",
+   "kraina": "las"
+  },
+  {
+   "id": "tarcza_szalka_wagi",
+   "nazwa": "Szalka Wagi",
+   "nazwa_en": "Scale Pan",
+   "opis": "tarcza setu targowy (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 110,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 1,
+    "tarcza": 0.025
+   },
+   "krok": {
+    "tarcza": 0.005
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_szalka_wagi_ikona.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "tarcza_szalka_wagi",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://96136533025949",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "targowy",
+   "kraina": "las"
+  },
+  {
+   "id": "tarcza_giermka",
+   "nazwa": "Tarcza Giermka",
+   "nazwa_en": "Squire's Shield",
+   "opis": "tarcza setu giermek (rzadka): model z ikony UI, w lewej łapie kota; premia setu jeszcze nie w grze",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 490,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 2,
+    "tarcza": 0.035
+   },
+   "krok": {
+    "tarcza": 0.005
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_giermka_ikona.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "tarcza_giermka",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://133253108933962",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "zwykly",
+   "set": "giermek",
+   "kraina": "las"
+  },
+  {
    "id": "kot_rycerz_kamien_na_kijku",
    "nazwa": "Kamień na Kijku",
    "nazwa_en": "Rock on a Stick",
@@ -3120,10 +3120,10 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 1
+    "bron": 5
    },
    "krok": {
-    "bron": 1
+    "bron": 5
    },
    "kategoria": "Weapons",
    "cialo": "dowolne",

@@ -600,6 +600,20 @@ ok. 19 min przy ×2. Gracz dochodzi do Strażnika na 10. poziomie i wygrywa z ni
 z ok. 8 przegranymi po drodze. Cel planu rosnącego z `tools/walka/tempo.py`: ok. 30 min na Las. Pełne tabele:
 `python -B swiat/stan_gracza/symulacja_lasu.py --md <plik>`.
 
+## Etap 2 balansu: co daje poziom, a co przedmioty (11.12.2026, liczby robocze)
+- `wzor` w `DaneStanu` to od 11.12 tylko to, co gracz ma z samego poziomu: broń `8 + 2 × poziom`, pancerz
+  `3 + 0,75 × poziom` (`tools/walka/wzorcowe.bron_z_poziomu`, `pancerz_z_poziomu`). Resztę dokładają przedmioty
+  przez modyfikatory (premie broni w katalogu ×5, `MNOZNIK_BRONI` w `swiat/postacie/bronie_klas_sklep.py`).
+- Postać wzorcowa zostaje (`wzorcowe.bron` = `8 + 4 × poziom`, `pancerz_przedmiotow` = `3 + 1,5 × poziom`): to gracz
+  w przedmiotach swojego poziomu, pod którego strojone są potwory i bohaterowie prób. `dane.py` pilnuje, że część
+  z poziomu jest liniowa i nie większa od wzorcowej; `test_3c` pilnuje, że różnica dodana jako modyfikator daje
+  dokładnie postać wzorcową.
+- Symulacje gracza (`symulacja_lasu.bohater`, `punkty_statystyk.py`, a przez nie ekonomia jajek i umiejętności
+  petów) liczą gracza w przedmiotach swojego poziomu: `symulacja_lasu.w_przedmiotach_poziomu`.
+- Wykute wcześniej przedmioty pamiętają swoje liczby z chwili wykucia, więc stara broń daje dalej starą, małą premię.
+- Powrót: `bron_z_poziomu` i `pancerz_z_poziomu` w `tools/walka/wzorcowe.py`, `MNOZNIK_BRONI` w katalogu broni,
+  potem generatory danych (stan gracza, kowal, kuźnia, okno Index).
+
 ## Pliki
 - `dane.py` → `zrodla/DaneStanu.luau` (wygenerowany; liczby z `tools/walka/wzorcowe.py`, `tempo.py`,
   `src/server/Walka/Statystyki.luau`), `logika_stanu.py` (lustro `zrodla/LogikaStanu.luau`).

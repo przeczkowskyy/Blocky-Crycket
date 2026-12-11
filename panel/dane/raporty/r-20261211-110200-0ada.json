@@ -1,0 +1,13 @@
+{
+ "id": "r-20261211-110200-0ada",
+ "tytul": "Balans, etap 2: broń daje pięć razy więcej (w grze)",
+ "opis_md": "**Co weszło do gry:** etap 2 balansu — broń ma wreszcie znaczenie. Karol: „tak, leć dalej”; kierunek z decyzji o przedmiotach z 6.12 (mocniejszy wzrost z poziomem). Liczby są robocze i cofa je jeden mnożnik.\n\n**Zmiana w dwóch zdaniach**\n- Premie broni w katalogu są pięć razy większe (pula krain +5 do +45, legendy +35 i +50, Unique +60, startowa +5).\n- Kot dostaje z samego poziomu połowę dawnego przyrostu obrażeń i pancerza; resztę dają przedmioty. Potwory, krzywa doświadczenia i zbroje Pawła bez zmian.\n\n**Co to daje (model, 18 graczy)**\n- Broń to teraz ok. jedna trzecia ciosu, wcześniej 5–6%.\n- Każdy gracz kończy krainę z bronią z tej krainy. Przed zmianą 4 z 18 kończyło Bagno z bronią z Lasu.\n- Gra trwa 376 minut zamiast 363; Las 65 minut zamiast 49, bo początkujący częściej wraca do kuźni.\n\n**Na co uważać przy graniu**\n- Wykute wcześniej bronie pamiętają stare liczby. Kot z dawną bronią bije o ok. 40–45% słabiej, dopóki nie wykuje nowej. Na postaci testowej najlepiej od razu wykuć nową broń.\n- Kot ze zwykłą bronią o najniższej ocenie bije o 10–25% słabiej niż przed zmianą; z oceną S wraca do dawnej siły.\n\n**Do Pawła (dopisek pod pytaniem o liczby balansu w Twoich plikach)**\n- Czy przeliczać stare wykute bronie przy wczytaniu zapisu?\n- Poziomy przedmiotów w katalogach kończą się na 30., a Dżungla sięga 45. — przesuwamy je pod nowe zakresy krain?\n- Dane kuźni i okna Index przegenerowałem Twoimi generatorami na Twoich niezmienionych ustawieniach; kodu nie ruszałem.\n\n**Sprawdzone:** testy pakietów bez nowych błędów; próby w Play: stan gracza 14 punktów bez błędów, kuźnia 13 z 13 (walka z wykutą bronią na 47. poziomie: cios 129,92 = (102 z poziomu + 10 z broni) × 1,16 za ocenę B), kowal — zestaw startowy daje na 1. poziomie cios 15. Trzy stare punkty próby kowala nie przechodzą tak samo jak 6.12 (dawne okno i ulepszanie zastąpiła kuźnia).\n\nSzczegóły i tabele: notatka „Balans v5 — gra na ok. 8 godzin (propozycja)”, rozdział „Etap 2 w grze”. To symulacja na silniku walki, nie pomiar na graczach.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-11T11:02:00+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

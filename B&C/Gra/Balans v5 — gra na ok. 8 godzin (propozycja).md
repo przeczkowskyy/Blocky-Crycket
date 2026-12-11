@@ -35,8 +35,7 @@ Policzone z prawdziwych katalogów (pula kuźni, 279 przedmiotów, rzadkość Co
 
 - **Zbroje Bagna i Dżungli (katalog Pawła) są dużo mocniejsze, niż zakładał model:** pancerz ok. 0,9 × poziom i statystyki ok. 2,2 × poziom, a model przyjmował 0,25 i 1,0. Pancerz z przedmiotów już dziś jest tam, gdzie chciała go propozycja.
 - **Słaba jest tylko broń:** +1 do +10, gdy sam poziom daje 12 do 128.
-- **Etap 2 (nie wdrożony):** broń ok. pięć razy mocniejsza (katalog broni jest Karola), obrażenia z poziomu `8 + 2 × poziom`, pancerz z poziomu `3 + 0,75 × poziom`. Katalogów zbroi Pawła nie trzeba ruszać. Punkty statystyk (5 do rozdania i 5 samo za poziom) zostają, bo to osobna decyzja.
-- **Dlaczego etap 2 czeka:** wykute już bronie graczy zostałyby przy małych liczbach, a dane kuźni generuje się z ustawień Pawła, który właśnie przerabia ulepszanie na oceny (dopisek pod pytaniem 208).
+- **Etap 2 (w grze od 11.12.2026, liczby robocze):** broń z katalogu Karola pięć razy mocniejsza, obrażenia z samego poziomu `8 + 2 × poziom`, pancerz z samego poziomu `3 + 0,75 × poziom`. Katalogi zbroi Pawła bez zmian. Punkty statystyk (5 do rozdania i 5 samo za poziom) zostają, bo to osobna decyzja. Tabela wyżej pokazuje stan sprzed tej zmiany; wynik i skutki w rozdziale „Etap 2 w grze”.
 - **Uwaga o ulepszaniu (z czytania kodu, bez próby w grze):** serwer kuźni na `main` przyjmuje dalej mnożniki ×2–×16 z utratą przedmiotu, a okno wysyła już statystykę i ocenę F–SSS. To praca Pawła w toku; zapisuję tylko, że wydawanie Rybek na ulepszenia od niej zależy.
 
 ### Oceny z kuźni w rachunku (11.12.2026, po decyzji Pawła D-269)
@@ -66,7 +65,37 @@ Model długości gry czyta teraz oceny prosto z ustawień kuźni: mnożniki stat
 - **Etap 2 to naprawia:** przy kole do S każdy z 18 graczy kończy krainę z bronią z tej krainy, przy kole do SSS 14 z 18 kończy tak Dżunglę. Długość gry zostaje (366 minut).
 - **Koło jako wydatek Rybek:** typowy gracz zostawia na nim 6% zarobku, łowca SSS 35% (ok. 1 300 rolek, czyli ponad godzinę kręcenia przy 3 sekundach na rolkę). Typowemu graczowi nadal zostaje ok. 120 tys. Rybek, więc droższe wykucie z pytania 208 jest dalej potrzebne.
 - **Uproszczenia modelu:** przedmiot ma jedną ocenę na wszystkie statystyki (średnio wychodzi to samo), zbroja to trzy statystyki do przekręcenia, gracz kręci najpierw to, co najtańsze, i wykuwa broń od nowa, gdy ta zostaje ponad dwa poziomy w tyle.
-- Narzędzie: `python -B swiat/przejscie_gry/dlugosc_z_plikow.py 6 --kolo S` (także `--kolo F`, `--kolo SSS`, `--bez-ocen`, `--etap2`).
+- Narzędzie: `python -B swiat/przejscie_gry/dlugosc_z_plikow.py 6 --kolo S` (także `--kolo F`, `--kolo SSS`, `--bez-ocen`; wiersze „Etap 2” policzone 11.12 rano na przybliżonej premii broni, dokładne liczby w następnym rozdziale).
+
+### Etap 2 w grze (11.12.2026)
+Karol 11.12: „tak, leć dalej”. Kierunek zatwierdza decyzja o przedmiotach z 6.12 (mocniejszy wzrost z poziomem, D-242). Same liczby są robocze: całość cofa jeden mnożnik i dwa wzory.
+
+- **Co się zmieniło:** bohater dostaje z samego poziomu połowę dawnego przyrostu broni i pancerza, resztę dają przedmioty. Postać wzorcowa, pod którą strojone są potwory, zostaje taka sama, więc potworów, krzywej doświadczenia i tabel balansu nie ruszałem.
+- **Broń:** premie w katalogu ×5: pula krain +5 do +45, legendy +35 i +50, Unique +60, broń startowa +5. Tarcze bez zmian.
+- **Broń to teraz ok. jedna trzecia ciosu** (było 5–6%):
+
+| Kot ze zwykłą bronią swojej krainy, ocena F | Cios przed zmianą | Cios po zmianie | Bez broni po zmianie |
+|---|---|---|---|
+| 10. poziom (Las) | 51, w tym broń 3 | 43, w tym broń 15 | 28 |
+| 20. poziom (Bagno) | 94, w tym broń 6 | 78, w tym broń 30 | 48 |
+| 40. poziom (Dżungla) | 177, w tym broń 9 | 133, w tym broń 45 | 88 |
+
+- **Kot z najsłabszą bronią bije o 10–25% słabiej niż przed zmianą, bez broni o połowę słabiej.** Ocena z kuźni mnoży cały cios (średnio ×1,11, S ×1,31), więc z oceną S kot wraca do dawnej siły.
+
+| Wariant (18 graczy, mediana) | Cała gra | Las | Bagno | Dżungla | Walki (przegrane) | Rolek koła | Rybki na koło | Rybek zostaje |
+|---|---|---|---|---|---|---|---|---|
+| Przed etapem 2, koło do S | 363 min | 49 | 122 | 184 | 657 (94) | 333 | 15 tys. | 116 tys. |
+| Etap 2, gracz nie kręci kołem | 365 min | 66 | 116 | 182 | 701 (106) | 0 | 0 | 132 tys. |
+| Etap 2, koło do S (typowy gracz) | 376 min | 65 | 128 | 187 | 683 (104) | 440 | 18 tys. | 116 tys. |
+| Etap 2, koło do SSS | 422 min | 59 | 145 | 223 | 670 (102) | 1 525 | 86 tys. | 45 tys. |
+
+- **Długość gry:** 376 minut zamiast 363. Najbardziej wydłuża się Las (65 minut zamiast 49): początkujący gracz częściej wraca do kuźni i stacza więcej walk. W Bagnie przybywa przegranych (54 na 220 walk zamiast 40 na 214).
+- **Nowa broń znów się opłaca:** przy kole do S każdy z 18 graczy kończy krainę z bronią z tej krainy (przed zmianą 4 kończyło Bagno z bronią z Lasu, a 3 Dżunglę z bronią z Bagna). Przy kole do SSS dalej 5 z 18 kończy Bagno z bronią z Lasu, a 4 Dżunglę z bronią z Bagna.
+- **Stare wykute bronie zostają przy małych liczbach.** Egzemplarz pamięta wartości z chwili wykucia, więc kot z dawną bronią bije o ok. 40–45% słabiej niż przed zmianą, dopóki nie wykuje nowej. Przeliczenie starych egzemplarzy to kod kuźni Pawła (dopisek pod pytaniem 208).
+- **Katalog kończy się na 30. poziomie przedmiotu, a Dżungla sięga 45.** W górnej połowie Dżungli gracz nie wykuje już mocniejszej zwykłej broni; siłę dają mu oceny i rzadkość. Model to uwzględnia (losuje poziomy przedmiotów z katalogu). Przesunięcie poziomów przedmiotów pod nowe zakresy krain dotyczy też zbroi Pawła, więc jest w tym samym dopisku.
+- **Sprawdzone:** testy pakietów bez nowych błędów (walka 73, stan gracza 61, zapis 30, kuźnia 17, kowal 39, sklep 28, stroje 31, pety 56, Las, Bagno, Dżungla, bohater w świecie). Próby w Play: stan gracza 14 punktów bez błędów; kuźnia 13 z 13, w tym walka z wykutą bronią na 47. poziomie — cios 129,92, czyli (102 z poziomu + 10 z broni) × 1,16 za ocenę B; kowal: zestaw startowy daje na 1. poziomie cios 15 (10 z poziomu + 5 z broni), a trzy stare punkty tej próby nie przechodzą tak samo jak 6.12 (dawne okno i ulepszanie zastąpiła kuźnia). Dwie próby miały wpisany stary wzór obrażeń z poziomu — poprawione (kowal, sklep).
+- **Powrót:** `MNOZNIK_BRONI` w `swiat/postacie/bronie_klas_sklep.py`, `bron_z_poziomu` i `pancerz_z_poziomu` w `tools/walka/wzorcowe.py`, potem generatory danych (stan gracza, kowal, kuźnia, okno Index).
+- Narzędzie: `python -B swiat/przejscie_gry/dlugosc_z_plikow.py 6 --kolo S` (stan sprzed zmiany: `--przed-etapem2`).
 
 ## Wynik w skrócie
 - **Dziś gra kończy się po 72–93 minutach** (trzy krainy, gracz, który gra sprawnie). Karol chce „z dobre 8 godzin”.

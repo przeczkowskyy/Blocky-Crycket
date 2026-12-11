@@ -64,7 +64,7 @@ def bohater(D, klasa, L):
             dod = {s: (pkt if s == cel else 0) for s in D["statystyki"]}
         for s in D["statystyki"]:
             st[s] += dod[s]
-    o = LS.opis_bohatera(D, klasa, L, st)
+    o = SL.w_przedmiotach_poziomu(LS.opis_bohatera(D, klasa, L, st))   # etap 2 balansu: gracz ubrany na swój poziom
     # „szczęście początkującego” (18.11.2026): do pierwszej wygranej gracza (zapis walk KP.ZAPIS w tej pętli)
     sz = USTAWIENIE.get("szczescie", 0)
     if sz > 0 and not USTAWIENIE.get("po_lesie") and not any(f["wygrana"] for f in KP.ZAPIS):

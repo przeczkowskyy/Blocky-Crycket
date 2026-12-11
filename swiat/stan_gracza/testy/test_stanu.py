@@ -213,7 +213,22 @@ class TestLustra(unittest.TestCase):
                 st = LS.rozdziel(D, D["rozklady"][k], LS.pula(D, L))
                 for s, v in dodatkowe.items():
                     st[s] += v
-                self.assertEqual(LS.opis_bohatera(D, k, L, st), wzorcowe.postac(k, L, dodatkowe=dodatkowe), (k, L))
+                # etap 2 balansu (11.12.2026): gracz ma z samego poziomu część broni i pancerza postaci wzorcowej
+                # (wzorcowe.bron_z_poziomu / pancerz_z_poziomu), resztę dokładają przedmioty — poza tym opis ten sam
+                wz = wzorcowe.postac(k, L, dodatkowe=dodatkowe)
+                wz["bron"]["obrazenia"] = wzorcowe.bron_z_poziomu(L)
+                wz["pancerz_przedmiotow"] = wzorcowe.pancerz_z_poziomu(L)
+                self.assertEqual(LS.opis_bohatera(D, k, L, st), wz, (k, L))
+                self.assertLessEqual(wz["bron"]["obrazenia"], wzorcowe.bron(L), (k, L))
+                self.assertLessEqual(wz["pancerz_przedmiotow"], wzorcowe.pancerz_przedmiotow(L), (k, L))
+                # przedmioty wzorcowe (różnica do postaci wzorcowej) jako modyfikator dają dokładnie postać wzorcową
+                mod = {"bron": wzorcowe.bron(L) - wzorcowe.bron_z_poziomu(L),
+                       "pancerz": wzorcowe.pancerz_przedmiotow(L) - wzorcowe.pancerz_z_poziomu(L)}
+                if L <= 120:
+                    zl = LS.zloz_modyfikatory(D, [LS.czysty_modyfikator(D, mod)[0]])
+                    pelny = LS.opis_z_modyfikatorami(D, LS.opis_bohatera(D, k, L, st), zl)
+                    self.assertEqual(pelny["bron"]["obrazenia"], wzorcowe.bron(L), (k, L))
+                    self.assertEqual(pelny["pancerz_przedmiotow"], wzorcowe.pancerz_przedmiotow(L), (k, L))
 
     def test_3d_awans(self):
         self.assertEqual(LS.awans(D, 1, 0, XP1 - 1), (1, XP1 - 1, 0))
@@ -458,7 +473,8 @@ class TestSilnika(unittest.TestCase):
             for ziarno in (1, 99):
                 wl = LM.z_luau(it.wywolaj(S.get("symuluj"), [opis, LM.do_luau({"potwor": potwor, "poziom": pz}),
                                                              float(ziarno)])[0])
-                wp = silnik.symuluj(wzorcowe.postac(klasa, L, dodatkowe=dodatkowe), {"potwor": potwor, "poziom": pz}, ziarno)
+                # ten sam bohater po stronie Pythona: lustro opisu (od etapu 2 to nie jest już postać wzorcowa)
+                wp = silnik.symuluj(LS.opis_bohatera(D, klasa, L, st), {"potwor": potwor, "poziom": pz}, ziarno)
                 self.assertEqual((wl["wynik"], wl["tury"], round(wl["czas"], 6), wl["lup"]),
                                  (wp["wynik"], wp["tury"], round(wp["czas"], 6), wp["lup"]), (klasa, L, potwor, ziarno))
 
@@ -1239,11 +1255,20 @@ class TestSerweraOffline(unittest.TestCase):
         # skuteczność (1. poziom, 600 walk, ziarna stałe): każda klasa wygrywa ze slime'em 1.–3. poziomu (po D-096
         # w pierwszej zagrodzie) w ≥ 95% walk przy rozkładach wzorcowych — 93% z zapasem na rozrzut; przy profilu
         # z ClassData (tryb „classdata”) 3. poziom daje Magowi tylko ok. 79%, więc tam sprawdzamy slime'a 1. poziomu
+        # Od etapu 2 balansu (11.12.2026) sam poziom to nie cały bohater: nowy gracz ma broń z podstawowego zestawu
+        # klasy (swiat/kowal_proba/ustawienia.json → podstawowe), więc liczymy go z jej premią Broń.
+        with open(os.path.join(REPO, "swiat", "kowal_proba", "ustawienia.json"), encoding="utf-8") as f:
+            podstawowe = json.load(f)["podstawowe"]
+        with open(os.path.join(REPO, "swiat", "postacie", "bronie_klas_sklep.json"), encoding="utf-8") as f:
+            bronie = {x["id"]: x for x in json.load(f)["przedmioty"] if x["slot"] == "Weapon"}
         los = random.Random(41)
         poziom_slime = 3 if TRYB == "wzorcowe" else 1
         for k in D["klasy"]:
             st = LS.rozdziel(D, ROZKLADY_GRY[k], 30)
             o = LS.opis_bohatera(D, k, 1, st)
+            startowa = [bronie[i] for i in podstawowe[k] if i in bronie]
+            self.assertEqual(len(startowa), 1, "klasa %s: jedna broń w podstawowym zestawie" % k)
+            o["bron"]["obrazenia"] += startowa[0]["baza"]["bron"]
             o["pet"] = {s: p for s in D["statystyki"]}
             wyg = sum(silnik.symuluj(o, {"potwor": "lesny_slime", "poziom": poziom_slime}, los.randrange(1, 2 ** 31 - 1))
                       ["wynik"] == "wygrana" for _ in range(600))

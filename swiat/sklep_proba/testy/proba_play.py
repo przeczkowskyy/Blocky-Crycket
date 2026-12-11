@@ -670,8 +670,11 @@ def main(argv):
             dane["S11"] = wynik
             wk = wynik.get("walka") or {}
             b, md = wk.get("bohater") or {}, wk.get("mod") or {}
-            bron_ok = abs((b.get("bron") or {}).get("obrazenia", -1) - (8 + 4 * L + (md.get("bron") or 0))) < 1e-6
-            panc_ok = abs((b.get("pancerz_przedmiotow") or -1) - (3 + 1.5 * L + (md.get("pancerz") or 0))) < 1e-6
+            # 11.12.2026 (etap 2 balansu): z samego poziomu gracz ma broń 8 + 2 × poziom i pancerz 3 + 0,75 × poziom
+            # (tools/walka/wzorcowe.bron_z_poziomu / pancerz_z_poziomu — te same liczby co „wzor” w DaneStanu)
+            bron_L, panc_L = 8 + 2 * L, 3 + 0.75 * L
+            bron_ok = abs((b.get("bron") or {}).get("obrazenia", -1) - (bron_L + (md.get("bron") or 0))) < 1e-6
+            panc_ok = abs((b.get("pancerz_przedmiotow") or -1) - (panc_L + (md.get("pancerz") or 0))) < 1e-6
             w_walce = any(all(pid in (x.get("stroj") or "").split(",") for pid in komplet) for x in wk.get("stroje") or [])
             ok = (wynik["w_stroju"] and (md.get("bron") or 0) > 0 and (md.get("pancerz") or 0) > 0 and bron_ok and panc_ok
                   and w_walce and wk.get("karta"))
@@ -679,7 +682,7 @@ def main(argv):
                   "komplet Dżungli %s na postaci %s; wpis kowala %s; las %s; w walce broń %s / pancerz %s (wzór L%d + wpis: "
                   "%s / %s), model w walce w komplecie %s, karta wyniku %s"
                   % (kl, wynik["w_stroju"], md or m0["mod"], wynik.get("las"), (b.get("bron") or {}).get("obrazenia"),
-                     b.get("pancerz_przedmiotow"), L, 8 + 4 * L + (md.get("bron") or 0), 3 + 1.5 * L + (md.get("pancerz") or 0),
+                     b.get("pancerz_przedmiotow"), L, bron_L + (md.get("bron") or 0), panc_L + (md.get("pancerz") or 0),
                      w_walce, wk.get("karta")))
         # ------------------------------------------------------------------ S10 konsola (na końcu)
         if chce("S10"):

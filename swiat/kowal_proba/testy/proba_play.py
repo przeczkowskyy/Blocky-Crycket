@@ -389,11 +389,14 @@ def main(argv):
             b = m["bohater"]
             # 5.12.2026: zestaw podstawowy to przedmioty puli Lv 1 — ich „bron” z katalogu dochodzi do wzoru poziomu
             extra = sum((D["przedmioty"][p].get("baza") or {}).get("bron", 0) for p in podst)
+            # 11.12.2026 (etap 2 balansu): z samego poziomu gracz ma broń 8 + 2 × poziom i pancerz 3 + 0,75 × poziom
+            # (tools/walka/wzorcowe.bron_z_poziomu / pancerz_z_poziomu — te same liczby co „wzor” w DaneStanu)
+            bron_L, panc_L = 8 + 2 * L, 3 + 0.75 * L
             ok = (g0.get("dostepne") == ",".join(podst) and g0.get("stroj") is not None and "kowal" in m["mod"].get("zrodla", [])
-                  and abs(b["bron"]["obrazenia"] - (8 + 4 * L + extra)) < 1e-6)
-            punkt("K02", bool(ok), "klasa %s, dostępne %s, strój %s, źródła %s, broń %s / pancerz %s (wzór L%d: %d + %d z zestawu / %.1f)"
+                  and abs(b["bron"]["obrazenia"] - (bron_L + extra)) < 1e-6)
+            punkt("K02", bool(ok), "klasa %s, dostępne %s, strój %s, źródła %s, broń %s / pancerz %s (z poziomu L%d: %d + %d z zestawu / %.2f)"
                   % (k, g0.get("dostepne"), g0.get("stroj"), m["mod"].get("zrodla"), b["bron"]["obrazenia"],
-                     b.get("pancerz_przedmiotow"), L, 8 + 4 * L, extra, 3 + 1.5 * L))
+                     b.get("pancerz_przedmiotow"), L, bron_L, extra, panc_L))
             dane["K02"] = {"gracz": g0, "mody": m}
         # ------------------------------------------------------------------ K03 kuźnia z kilku stron
         if chce("K03"):

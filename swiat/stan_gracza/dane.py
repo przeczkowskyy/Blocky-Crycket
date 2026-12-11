@@ -170,12 +170,21 @@ def progi_slotow():
 
 def podstawa():
     """Dane bez przypadków i skrótu."""
-    # broń i pancerz z przedmiotów: wzory liniowe od poziomu (baza = wartość dla 0, przyrost = różnica 1 − 0)
-    bron0, bron1 = wzorcowe.bron(0), wzorcowe.bron(1)
-    panc0, panc1 = wzorcowe.pancerz_przedmiotow(0), wzorcowe.pancerz_przedmiotow(1)
+    # broń i pancerz z samego poziomu: wzory liniowe od poziomu (baza = wartość dla 0, przyrost = różnica 1 − 0).
+    # Etap 2 balansu (11.12.2026): gracz dostaje z poziomu wzorcowe.bron_z_poziomu / pancerz_z_poziomu (część postaci
+    # wzorcowej); resztę dokładają założone przedmioty. Postać wzorcowa (wzorcowe.bron / pancerz_przedmiotow) zostaje
+    # miarą dla potworów (gra jej nie czyta — testowy bohater prób bierze ją z modułu Wzorcowe).
+    bron0, bron1 = wzorcowe.bron_z_poziomu(0), wzorcowe.bron_z_poziomu(1)
+    panc0, panc1 = wzorcowe.pancerz_z_poziomu(0), wzorcowe.pancerz_z_poziomu(1)
+    wb0, wb1 = wzorcowe.bron(0), wzorcowe.bron(1)
+    wp0, wp1 = wzorcowe.pancerz_przedmiotow(0), wzorcowe.pancerz_przedmiotow(1)
     for L in (2, 7, 33):
-        if wzorcowe.bron(L) != bron0 + (bron1 - bron0) * L or wzorcowe.pancerz_przedmiotow(L) != panc0 + (panc1 - panc0) * L:
-            raise BladDanych("wzorcowe.bron / pancerz_przedmiotow nie są liniowe — zmień dane.py")
+        if (wzorcowe.bron_z_poziomu(L) != bron0 + (bron1 - bron0) * L
+                or wzorcowe.pancerz_z_poziomu(L) != panc0 + (panc1 - panc0) * L
+                or wzorcowe.bron(L) != wb0 + (wb1 - wb0) * L or wzorcowe.pancerz_przedmiotow(L) != wp0 + (wp1 - wp0) * L):
+            raise BladDanych("wzorcowe: wzory broni / pancerza nie są liniowe — zmień dane.py")
+        if wzorcowe.bron_z_poziomu(L) > wzorcowe.bron(L) or wzorcowe.pancerz_z_poziomu(L) > wzorcowe.pancerz_przedmiotow(L):
+            raise BladDanych("wzorcowe: z samego poziomu wychodzi więcej niż u postaci wzorcowej")
     # tarcza: postać wzorcowa klasy ma pole tarcza
     tarcza = {k: True for k in wzorcowe.KLASY if "tarcza" in wzorcowe.postac(k, 1)}
     if inspect.signature(tempo.xp_do_nastepnego).parameters.keys() != {"L", "A", "B"}:

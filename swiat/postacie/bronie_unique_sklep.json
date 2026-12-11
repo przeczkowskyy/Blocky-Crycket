@@ -19,11 +19,11 @@
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 12,
+    "bron": 60,
     "Intelligence": 10
    },
    "krok": {
-    "bron": 2,
+    "bron": 10,
     "Intelligence": 1
    },
    "kategoria": "Weapons",
@@ -76,11 +76,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 12,
+    "bron": 60,
     "Luck": 8
    },
    "krok": {
-    "bron": 2,
+    "bron": 10,
     "Luck": 1
    },
    "kategoria": "Weapons",
@@ -133,11 +133,11 @@
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 12,
+    "bron": 60,
     "Strength": 8
    },
    "krok": {
-    "bron": 2,
+    "bron": 10,
     "Strength": 1
    },
    "kategoria": "Weapons",

@@ -7,8 +7,9 @@
     python -B swiat/stan_gracza/symulacja_lasu.py --tempo 2        # walki oglądane w tempie ×2
 
 Liczy pojedynczo (bez wielu procesów). Silnik: tools/walka/silnik.py (port w Pythonie, zgodny z Luau w Studio
-592/592 dzienników). Bohater: logika_stanu.opis_bohatera = to samo, co Sygnaly/Bohater w Studio przy włączonych
-StatystykiKlasy i bez treningu (rozkład klasy dla puli poziomu; test_stanu.py pilnuje równości z wzorcowe.postac).
+592/592 dzienników). Bohater: logika_stanu.opis_bohatera (to samo, co Sygnaly/Bohater w Studio przy włączonych
+StatystykiKlasy i bez treningu; rozkład klasy dla puli poziomu) w przedmiotach swojego poziomu — od etapu 2 balansu
+(11.12.2026) broń i pancerz jak wzorcowe.postac (funkcja w_przedmiotach_poziomu; test_stanu.py pilnuje zgodności).
 Przegrody: swiat/las_pas_gra/zrodla/DanePotworowPasa.luau (wczytane interpreterem luau_mini — jedno źródło).
 Krzywa doświadczenia i awans: zrodla/DaneStanu.luau (dane.py, = tools/walka/tempo.py).
 
@@ -40,6 +41,7 @@ import dane as DANE  # noqa: E402
 import logika_stanu as LS  # noqa: E402
 import luau_mini as LM  # noqa: E402
 import silnik  # noqa: E402
+import wzorcowe  # noqa: E402
 
 PLIK_PRZEGROD = os.path.join(REPO, "swiat", "las_pas_gra", "zrodla", "DanePotworowPasa.luau")
 PLIK_PASA = os.path.join(REPO, "swiat", "las_pas_gra", "zrodla", "DanePasa.luau")
@@ -79,9 +81,19 @@ def przybycie_i_przelot():
     return d["przybycie"]["punkt"][0], d["przelot"]["czas"]
 
 
+def w_przedmiotach_poziomu(o):
+    """Gracz w przedmiotach swojego poziomu. Od etapu 2 balansu (11.12.2026) sam poziom daje tylko część broni
+    i pancerza (wzorcowe.bron_z_poziomu / pancerz_z_poziomu), resztę dokładają przedmioty; symulacje liczą gracza
+    ubranego na swój poziom, czyli postać wzorcową (wzorcowe.bron / pancerz_przedmiotow), pod którą strojone są potwory."""
+    o = dict(o)
+    o["bron"] = dict(o["bron"], obrazenia=wzorcowe.bron(o["poziom"]))
+    o["pancerz_przedmiotow"] = wzorcowe.pancerz_przedmiotow(o["poziom"])
+    return o
+
+
 def bohater(D, klasa, L):
     st = LS.rozdziel(D, D["rozklady"][klasa], LS.pula(D, L))
-    return LS.opis_bohatera(D, klasa, L, st)
+    return w_przedmiotach_poziomu(LS.opis_bohatera(D, klasa, L, st))
 
 
 # ------------------------------------------------------------------------------------------------ część 1

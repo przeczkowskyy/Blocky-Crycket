@@ -328,12 +328,15 @@ class TestBalansu(unittest.TestCase):
         return self.LS.opis_z_modyfikatorami(self.Ds, o, self.LS.zloz_modyfikatory(self.Ds, [czysty]))
 
     def test_2a_podstawowy_zestaw_jak_dzis(self):
-        """5.12.2026: podstawowy zestaw to przedmioty puli Lv 1 — mała premia (broń +1, pancerz +2, u Wojownika blok
-        +2% i Kondycja +1) zamiast zera dawnego zestawu ludzkich bohaterów."""
+        """5.12.2026: podstawowy zestaw to przedmioty puli Lv 1 — mała premia (pancerz +2, u Wojownika blok
+        +2% i Kondycja +1) zamiast zera dawnego zestawu ludzkich bohaterów. Etap 2 balansu (11.12.2026): premia Broń
+        katalogu broni ×5, więc broń Lv 1 daje +5 (było +1), a obrażenia z samego poziomu są o połowę mniejsze."""
         for k in D["klasy"]:
             s = LK.podstawowe(D, LK.nowe(D), k)[0]
             m = LK.mod(D, k, s, LK.zalozone(D, k, s, None))
-            self.assertLessEqual(m.get("bron", 0), 1, k)
+            bron_zestawu = sum(D["przedmioty"][p]["baza"].get("bron", 0) for p in D["klasy"][k]["podstawowe"])
+            self.assertEqual(m.get("bron", 0), bron_zestawu, k)
+            self.assertLessEqual(bron_zestawu, 5, k)
             self.assertLessEqual(m.get("pancerz", 0), 2, k)
             self.assertLessEqual(m.get("tarcza", 0), 0.02, k)
             self.assertLessEqual(sum((m.get("statystyki") or {}).values()), 1, k)
@@ -822,8 +825,10 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
             self.assertIn(p, stroj.split(","))
         m = self.mody()
         self.assertIn("kowal", m["zrodla"])
-        # 5.12.2026: podstawowy zestaw z puli Lv 1 (Miecz ze Sztachety, Wieko Beczki, zbroja Podwórkowa)
-        self.assertEqual(m["bron"], 1)
+        # 5.12.2026: podstawowy zestaw z puli Lv 1 (Miecz ze Sztachety, Wieko Beczki, zbroja Podwórkowa);
+        # etap 2 balansu (11.12.2026): premia Broń katalogu ×5 — broń Lv 1 daje +5
+        self.assertEqual(m["bron"], sum(D["przedmioty"][p]["baza"].get("bron", 0) for p in podst))
+        self.assertEqual(m["bron"], 5)
         self.assertAlmostEqual(m["tarcza"], 0.02)
         self.assertAlmostEqual(self.bohater_stanu()["tarcza"]["blok"], D["blokTarczy"] + 0.02)
         self.assertEqual(self.sw.ostrzezenia, [])

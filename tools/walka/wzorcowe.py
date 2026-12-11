@@ -66,6 +66,19 @@ def pancerz_przedmiotow(poziom):
     return 3 + 1.5 * poziom
 
 
+# Etap 2 balansu (11.12.2026, D-242 „przedmioty mają dawać dużo więcej z poziomem”): bron(poziom) i
+# pancerz_przedmiotow(poziom) wyzej to nadal POSTAC WZORCOWA — bohater z przedmiotami na swoim poziomie; pod nia
+# strojone sa potwory, tabele balansu i proby, wiec sie nie zmienia. Gracz dostaje z samego poziomu tylko czesc
+# (funkcje nizej, swiat/stan_gracza: pole wzor); reszte dokladaja zalozone przedmioty: bron z katalogu
+# (swiat/postacie/bronie_klas_sklep.py, premia Bron ×5) i pancerz zbroi (katalogi zbroi: ok. 0,9 × poziom).
+def bron_z_poziomu(poziom):
+    return 8 + 2 * poziom
+
+
+def pancerz_z_poziomu(poziom):
+    return 3 + 0.75 * poziom
+
+
 def postac(klasa, poziom, rozklad=None, ile_slotow=None, zaklecie=None, tarcza=True, dodatkowe=None,
            pasywki=None, pet=None, umiejetnosci=None, premie=None, pasywka_broni=None, blok_tarczy=None,
            punkty=None):
