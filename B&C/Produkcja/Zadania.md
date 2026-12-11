@@ -611,6 +611,7 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [x] Biżuteria (D-271): scenka 3D sakwy na ladzie maga z efektami rzadkości (Epic lekki, Legendary, Unique) i dźwiękami (2026-12-11) · agent Pawła · #gra/bc
 - [x] Biżuteria (D-271): napięcie w scenie sakwy — stukanie TAP!, awans napisu rzadkości COMMON → LEGENDARY, wielki napis, konfetti, stop-klatka (2026-12-11) · agent Pawła · #gra/bc
 - [x] Biżuteria (D-271): efekty dropu w scenie sakwy — smuga światła, fale, armatki konfetti z fizyką, promienie, aureola i echo gwiazdek wokół przedmiotu (2026-12-11) · agent Pawła · #gra/bc
+- [x] Biżuteria (D-271): epicki słup światła (miękki snop z rdzeniem) i tło przedmiotu (miękkie promienie, okrągła poświata, kręgi, krążące gwiazdki) (2026-12-11) · agent Pawła · #gra/bc
 - [ ] Biżuteria (D-271): sloty Amulet / Ring / Trinket w EQ, koło ocen; łączenie broni MERGE · agent Pawła · #gra/bc
 - [x] Rycerz (3D) · [x] Kot-Mag (3D) · [ ] Karczmarz (3D)
 - [ ] Pies · [ ] Niebieski slime · [ ] Czerwony smok (3D)

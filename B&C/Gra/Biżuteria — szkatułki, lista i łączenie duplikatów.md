@@ -101,6 +101,10 @@ Paweł 11.12 (poprawka): na każdy typ 4 Common, 3 Rare, 2 Epic, 1 Legendary i 1
   - przy wybuchu: pozioma (od Epic też pionowa) smuga światła przez ekran, pierścienie fali na ekranie (1–3 według rzadkości);
   - konfetti z fizyką z dwóch armatek w dolnych rogach. Kawałki zwalniają, kołyszą się i obracają, część to wstążki i folia z błyskiem. Epic: lekkie salwy, Legendary: salwy i deszcz z góry, Unique: dwie salwy w tęczy i gęsty deszcz;
   - za przedmiotem: aureola i dwie warstwy promieni kręcące się w przeciwne strony (każda rzadkość, Common ledwo widoczne), światło przedmiotu najpierw mocno błyska, potem zostaje spokojna poświata. Wokół unoszą się gwiazdki (echo), a na przedmiocie zapalają się błyski. Zawis przed kartą wydłużony o 0,25–0,3 s.
+- [x] Smuga światła i tło przedmiotu „bardziej epickie” (11.12.2026; Paweł: „ulepsz jeszcze efekt tej smugi światła oraz tego tła, na którym się pojawia przedmiot, żeby były bardziej epickie, ładniejsze”):
+  - słup światła (od Rare) to teraz miękki snop z dwóch Beamów zwróconych do kamery: szeroka poświata w barwie rzadkości i jasny rdzeń, rozszerza się ku górze i zanika. Rośnie z uderzeniem, oddycha, potem zwęża się i gaśnie, a w środku lecą w górę iskry. Wcześniej był płaski walec z neonu;
+  - smuga na ekranie przy wybuchu: miękka poświata i jasny rdzeń (poziomo, od Epic też pionowo i ukośna gwiazda), rozciąga się i gaśnie zwężając się;
+  - tło przedmiotu: zamiast kolczastej gwiazdy miękkie, długie promienie światła (4–16, każdy innej długości, migoczą, powoli się obracają), miękka okrągła poświata z nałożonych kół, kręgi światła co ok. 0,5–0,9 s i gwiazdki krążące wokół przedmiotu od Epic. Unique ma to wszystko w tęczy.
 - [ ] Sloty Amulet / Ring / Trinket w oknie EQ (dziś zakłada się w karcie sztuki u maga) i znak `+N` na kafelku w EQ.
 - [ ] Koło ocen biżuterii u kowala; łączenie broni MERGE.
 - [ ] Premie ⚙ (obrażenia, krytyk, unik, pełna mana) — czekają na silnik walki Karola, w oknie z dopiskiem „soon”.

@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-11 23:45 · Claude Code u Pawła (biżuteria D-271: epicki słup światła i tło przedmiotu w scenie sakwy)
+- **Paweł (czat):** „ulepsz jeszcze efekt tej smugi światła oraz tego tła, na którym się pojawia przedmiot, żeby były bardziej epickie, ładniejsze”.
+- **Zmiana (`src/client/ScenkaSakwy.luau`):** słup światła z Beamów (poświata i rdzeń, iskry w górę, od Rare) zamiast walca z neonu; miękka smuga ekranowa (poświata i rdzeń, krzyż i gwiazda); tło przedmiotu z miękkich promieni (osobny billboard za przedmiotem), okrągłej poświaty z kół, pulsujących kręgów i krążących gwiazdek. Kolczasta grafika rozbłysku nie jest już tłem przedmiotu.
+- **Próba w Play (znacznik próby):** Legendary i Unique (3 rundy poprawek na nagraniach); konsola czysta.
+- Notatki: [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zadania]].
+
 ## 2026-12-11 23:05 · Claude Code u Pawła (biżuteria D-271: efekty samego dropu w scenie sakwy)
 - **Paweł (czat):** „ulepsz jeszcze efekt samego dropienia, światło, te efekty obok, te konfetti, poszukaj w internecie inspiracji”.
 - **Inspiracje:** „crescendo → pauza → echo” z wpisu o odsłanianiu nagród, promienie z poświatą z zestawów efektów nagród, armatki konfetti z kawałkami pokazującymi obie strony (Unreal Niagara).
