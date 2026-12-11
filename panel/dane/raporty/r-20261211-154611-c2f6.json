@@ -1,0 +1,17 @@
+{
+ "id": "r-20261211-154611-c2f6",
+ "tytul": "Pełna próba gry 11.12: 19 z 26 czystych, naprawiona kamera po teleporcie",
+ "opis_md": "**Pełna próba całej gry w Studio (11.12, 12:43–13:52, 26 prób).**\n\n- **19 prób czystych:** Las, Bagno, Dżungla, stan gracza, pety, stroje, przelot krainy, NPC, sklep, bazar, chmury, dźwięk, walki, zapis, niebo, brama z kłódką, kuźnia.\n- **Jeden prawdziwy błąd gry, naprawiony:** mniej więcej co drugie przejście chmurami do Lasu zostawiało zamrożoną kamerę. Kamera stała za kotem do pierwszej walki, przelot Lasu się nie zaczynał, a wskazówka celu znikała. Teleport pilnuje teraz kamery przez 3 s po przejściu i oddaje porzuconą kamerę postaci. Po poprawce 4 próby dymne po 13 z 13; w jednej zabezpieczenie zadziałało, a przelot Lasu ruszył zaraz po nim.\n- **Próby, które się myliły (gra działała):** jajka (stara cena jajka Dżungli, gracz za daleko od jajka Bagna przy E), pety Dżungli (sprawdzenie w trakcie przelotu), panel admina (dwa zapytania za szybko po sobie) — poprawione, wszystkie przechodzą bez błędu.\n- **Zostaje:** próba kowala pod nową kuźnię Pawła (trzy punkty, osobne zadanie) i znane małe napisy w panelu wyboru walki na telefonie.\n- **Okna UI:** po godzinie prób, przy małej ilości wolnej pamięci komputera, część obrazków w oknach znów doczytywała się z opóźnieniem. Rozstrzygnie próba na prawdziwym telefonie.\n\nSzczegóły: wpis „2026-12-11 15:30” w Dzienniku zmian.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-11T15:46:11+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/teleport_chmury/README.md",
+   "etykieta": "Strażnik kamery"
+  }
+ ],
+ "zrzuty": [],
+ "gra": "bc"
+}
