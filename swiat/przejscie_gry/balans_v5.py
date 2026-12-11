@@ -246,10 +246,22 @@ def moc(P, it):
     return P["rzadkosci"][it["rz"]] * P["oceny"][it["oc"]] / wzorzec(P)
 
 
-def wartosc(P, slot, it):
+def cios(P, it):
+    """D-269 (kuźnia, 10.12.2026): ocena obrażeń wykutej broni mnoży CAŁY cios broni (z poziomu i z przedmiotu).
+    1,0, gdy zestaw liczb nie ma „cios_oceny” (stan sprzed D-269)."""
+    C = P.get("cios_oceny")
+    return C[it["oc"]] if C else 1.0
+
+
+def wartosc(P, slot, it, L=None):
     I = P["przedmioty"]
     if slot == "Weapon":
-        return (I["bron"][0] + I["bron"][1] * it["K"]) * moc(P, it)
+        premia = (I["bron"][0] + I["bron"][1] * it["K"]) * moc(P, it)
+        if P.get("cios_oceny") and L is not None:
+            # gracz porównuje bronie po ciosie z karty: (cios z poziomu + premia przedmiotu) × ocena obrażeń
+            B = P["bohater"]
+            return (B["bron_baza"] + B["bron_na_poziom"] * L + premia) * cios(P, it)
+        return premia
     return it["K"] * moc(P, it)
 
 
@@ -341,6 +353,10 @@ def przejscie(G, P, klasa, ziarno, pakiet="bez", sledz=None):
         st = LS.rozdziel(Ds, Ds["rozklady"][klasa], int(round(staty)))
         o = LS.opis_bohatera(Ds, klasa, L, st)
         mody = [{"bron": round(bron, 2), "pancerz": round(pancerz, 2)}]
+        if it and P.get("cios_oceny"):
+            mody[0]["mnoznik_broni"] = cios(P, it)
+            if it.get("rozrzut") is not None:
+                mody[0]["rozrzut_broni"] = it["rozrzut"]
         proc = premie["staty"] + (P["komplet"] if komplet() else 0.0)
         if proc > 0:
             mody.append({"procent": {a: min(1.0, round(proc, 4)) for a in atrybuty}})
@@ -422,7 +438,9 @@ def przejscie(G, P, klasa, ziarno, pakiet="bez", sledz=None):
                 return      # za wysoki poziom przedmiotu — leży w plecaku (model go nie zakłada)
         oc = losuj_z(P["oceny_przy_wykuciu"], los.random())
         nowy = {"K": kp, "rz": rz, "oc": oc, "kraina": kraina}
-        if slot not in sprzet or wartosc(P, slot, nowy) > wartosc(P, slot, sprzet[slot]):
+        if slot == "Weapon" and P.get("rozrzut_broni"):
+            nowy["rozrzut"] = round(los.uniform(*P["rozrzut_broni"]), 3)      # D-269: każda wykuta broń ma własny rozrzut
+        if slot not in sprzet or wartosc(P, slot, nowy, L) > wartosc(P, slot, sprzet[slot], L):
             sprzet[slot] = nowy
             wersja[0] += 1
 
@@ -431,22 +449,31 @@ def przejscie(G, P, klasa, ziarno, pakiet="bez", sledz=None):
         Rd = P["rolki_do"]
         if not Rd:
             return
-        cena = P["rolka"][kraina] * (1 - premie["rabat"])
         zapas = K["koszt"][kraina] * STYL["zapas_rybek"] * 2
+        na_slot = P.get("rolek_na_slot") or {}      # ile statystyk przedmiotu trzeba przekręcić (D-269: każda ma swoją ocenę)
         while True:      # zachłannie: najtańszy następny stopień wśród założonych przedmiotów tej krainy (broń liczona podwójnie)
             naj = None
             for slot in ["Weapon"] + PANCERZE:
                 it = sprzet.get(slot)
-                if not it or it["kraina"] != kraina or OCENY.index(it["oc"]) >= OCENY.index(STYL["ocena_maks"]):
+                if not it or OCENY.index(it["oc"]) >= OCENY.index(STYL["ocena_maks"]):
+                    continue
+                # D-269: ocena obrażeń mnoży cały cios, więc opłaca się kręcić także starą broń z poprzedniej krainy
+                if it["kraina"] != kraina and not (slot == "Weapon" and P.get("cios_oceny")):
                     continue
                 nast = OCENY[OCENY.index(it["oc"]) + 1]
-                rolek = max(1.0, Rd[nast] - Rd[it["oc"]])
-                waga = rolek / (2.0 if slot == "Weapon" else 1.0)
+                # koło startujące od F (D-269): ocena z wykucia nic nie daje na kole — płaci się całą drogę od F,
+                # więc liczy się to, ile rolek gracz już w ten przedmiot włożył, a nie ocena, z którą go wykuł
+                juz = it.get("rolek", 0.0) if P.get("kolo_od_F") else Rd[it["oc"]]
+                rolek = max(1.0, Rd[nast] - juz) * na_slot.get(slot, 1.0)
+                cena = P["rolka"][it["kraina"]] * (1 - premie["rabat"])      # rolka kosztuje według krainy przedmiotu
+                waga = rolek * cena / (2.0 if slot == "Weapon" else 1.0)
                 if naj is None or waga < naj[0]:
-                    naj = (waga, rolek, it, nast)
-            if naj is None or zloto - naj[1] * cena < zapas:
+                    naj = (waga, rolek, it, nast, cena)
+            if naj is None or zloto - naj[1] * naj[4] < zapas:
                 return
-            _, rolek, it, nast = naj
+            _, rolek, it, nast, cena = naj
+            it["rolek"] = Rd[nast]
+            R["rolek"] = R.get("rolek", 0.0) + rolek
             zloto -= rolek * cena
             R["wydane"]["oceny"] += rolek * cena
             czas += rolek * CZAS["rolka_s"]
@@ -617,7 +644,7 @@ def przejscie(G, P, klasa, ziarno, pakiet="bez", sledz=None):
                 for wpis in [w for w in plecak if w[1]["K"] <= L]:
                     plecak.remove(wpis)
                     sl, it = wpis
-                    if sl not in sprzet or wartosc(P, sl, it) > wartosc(P, sl, sprzet[sl]):
+                    if sl not in sprzet or wartosc(P, sl, it, L) > wartosc(P, sl, sprzet[sl], L):
                         sprzet[sl] = it
             if wygrana:
                 zl = (lup["zloto"] + dod["zloto"]) * X.get("zloto_x", 1.0) * (1 + X.get("zloto_plus", 0.0))
@@ -663,6 +690,7 @@ def przejscie(G, P, klasa, ziarno, pakiet="bez", sledz=None):
         kr["min"] = (czas - kr["start"]) / 60.0
         kr["poziom_koniec"] = L
         kr["wykuc"] = R["wykuc"] - wyk0
+        kr["bron"] = "%s/%s" % (sprzet["Weapon"]["kraina"], sprzet["Weapon"]["oc"])      # skąd i z jaką oceną jest broń
         kr["zloto_po"] = zloto
     R["skonczyl"] = True
     R["czas_min"] = czas / 60.0
@@ -711,6 +739,7 @@ def podsumuj(W):
     S["gemy_wydane"] = med([r["gemy_wydane"] for r in ok])
     S["bez_awansu"] = med([r["najdluzej_bez_awansu_min"] for r in ok])
     S["wydane"] = {k: med([r["wydane"][k] for r in ok]) for k in ok[0]["wydane"]}
+    S["rolek"] = med([r.get("rolek", 0.0) for r in ok])
     S["rzadkosci"] = {k: round(statistics.mean([r["rzadkosci_wykuc"][k] for r in ok]), 2) for k in RZADKOSCI}
     S["krainy"] = {}
     for kr in KRAINY:
@@ -718,6 +747,8 @@ def podsumuj(W):
                           ("min", "walki", "przegrane", "proby_straznika", "poziom_koniec", "wykuc", "poziom_pierwszej_proby")}
         S["krainy"][kr]["t_walki_min"] = med([r["krainy"][kr]["t_walki"] / 60.0 for r in ok])
         S["krainy"][kr]["t_miasto_min"] = med([r["krainy"][kr]["t_miasto"] / 60.0 for r in ok])
+        bronie = [r["krainy"][kr].get("bron") for r in ok if r["krainy"][kr].get("bron")]
+        S["krainy"][kr]["bron"] = {b: bronie.count(b) for b in sorted(set(bronie))}
     return S
 
 

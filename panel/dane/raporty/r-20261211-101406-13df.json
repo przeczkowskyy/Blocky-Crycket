@@ -1,0 +1,13 @@
+{
+ "id": "r-20261211-101406-13df",
+ "tytul": "Balans: oceny z kuźni policzone — ocena broni waży więcej niż broń",
+ "opis_md": "**Co sprawdziłem:** nocną zmianę Pawła w kuźni (oceny F–SSS losowane przy wykuciu, ocena obrażeń mnoży całe obrażenia broni, losowy rozrzut, koło ocen) w rachunku długości gry. Agent Pawła prosił o to w decyzji.\n\n**Wynik w trzech zdaniach**\n- Długość gry się nie zmienia: typowy gracz kończy trzy krainy w 368 minut zamiast 372. Niczego nie trzeba stroić.\n- Ocena broni waży dziś około dziesięć razy więcej niż sama broń. Broń z Lasu z oceną SSS bije mocniej niż legendarna broń z Dżungli, a jej podkręcenie jest pięć razy tańsze.\n- W modelu 11 z 18 graczy, którzy kręcą kołem do SSS, kończy Dżunglę ze starą bronią z Lasu albo Bagna. Nowe bronie z kolejnych krain przestają być nagrodą.\n\n**Co z tym zrobić**\n- Etap 2 balansu (premia broni pięć razy większa, mniej obrażeń z samego poziomu) naprawia to bez zmiany długości gry: przy typowym kręceniu każdy gracz kończy krainę z bronią z tej krainy. To strona Karola — biorę się za to dziś.\n- Pawle, do rozważenia w kuźni: cena rolki według krainy, w której gracz jest, a nie krainy przedmiotu (dopisek pod pytaniem o liczby ocen).\n\n**Koło ocen a Rybki:** typowy gracz zostawia na kole 6% zarobku, łowca SSS 35% (ok. 1 300 rolek). Typowemu graczowi nadal zostaje ok. 120 tys. Rybek — droższe wykucie jest dalej potrzebne.\n\nSzczegóły i tabele: notatka „Balans v5 — gra na ok. 8 godzin (propozycja)”, rozdział „Oceny z kuźni w rachunku”. To symulacja na silniku walki, nie pomiar na graczach.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-11T10:14:06+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

@@ -39,6 +39,35 @@ Policzone z prawdziwych katalogów (pula kuźni, 279 przedmiotów, rzadkość Co
 - **Dlaczego etap 2 czeka:** wykute już bronie graczy zostałyby przy małych liczbach, a dane kuźni generuje się z ustawień Pawła, który właśnie przerabia ulepszanie na oceny (dopisek pod pytaniem 208).
 - **Uwaga o ulepszaniu (z czytania kodu, bez próby w grze):** serwer kuźni na `main` przyjmuje dalej mnożniki ×2–×16 z utratą przedmiotu, a okno wysyła już statystykę i ocenę F–SSS. To praca Pawła w toku; zapisuję tylko, że wydawanie Rybek na ulepszenia od niej zależy.
 
+### Oceny z kuźni w rachunku (11.12.2026, po decyzji Pawła D-269)
+Model długości gry czyta teraz oceny prosto z ustawień kuźni: mnożniki statystyk, mnożnik całych obrażeń broni, losowy rozrzut broni, szanse przy wykuciu, koło zaczynające od F i cenę rolki według krainy przedmiotu. Po 18 graczy na wariant (6 na klasę), mediana. To symulacja, nie pomiar na graczach.
+
+| Wariant | Cała gra | Las | Bagno | Dżungla | Walki (przegrane) | Rolek koła | Rybki na koło | Rybek zostaje |
+|---|---|---|---|---|---|---|---|---|
+| Bez ocen (stan z 10.12) | 372 min | 61 | 125 | 185 | 717 (130) | 0 | 0 | 124 tys. |
+| Oceny, gracz nie kręci kołem | 339 min | 51 | 112 | 171 | 670 (93) | 0 | 0 | 131 tys. |
+| Oceny, koło do S (typowy gracz) | 368 min | 54 | 119 | 185 | 676 (103) | 280 | 12 tys. | 123 tys. |
+| Oceny, koło do SSS | 400 min | 53 | 132 | 207 | 650 (80) | 1 324 | 69 tys. | 77 tys. |
+| Etap 2 + oceny, koło do S | 366 min | 57 | 125 | 177 | 670 (110) | 392 | 16 tys. | 114 tys. |
+| Etap 2 + oceny, koło do SSS | 420 min | 57 | 139 | 215 | 656 (88) | 1 662 | 99 tys. | 36 tys. |
+
+- **Długość gry się nie zmienia:** typowy gracz kończy w 368 minut zamiast 372. Mocniejsza broń skraca walki (o ok. 9%, gdy gracz koła nie rusza), a kręcenie kołem dokłada czas w mieście. Poziomów potworów i krzywej doświadczenia nie trzeba stroić.
+- **Ocena broni waży dziś około dziesięć razy więcej niż sama broń.** Na 40. poziomie obrażenia z samego poziomu to 168, a najlepsza broń Dżungli dokłada 9. Ocena SSS mnoży całość ×1,5.
+
+| Broń u kota na 40. poziomie | Obrażenia broni dziś | Po etapie 2 |
+|---|---|---|
+| Las (poziom 10), Common, ocena SSS | 261 | 177 |
+| Dżungla (poziom 28), Common, ocena F | 177 | 133 |
+| Dżungla (poziom 28), Common, ocena C | 197 | 156 |
+| Dżungla (poziom 28), Legendary, ocena F | 186 | 178 |
+| Dżungla (poziom 28), Common, ocena SS | 258 | 237 |
+
+- **Skutek: stara broń zostaje na całą grę.** Gdy gracz kręci do SSS, 13 z 18 kończy Bagno z bronią z Lasu, a 11 z 18 kończy Dżunglę z bronią z wcześniejszej krainy. Dochodzi cena: rolka broni z Lasu kosztuje 15 Rybek (do SSS średnio ok. 2,5 tys.), broni z Dżungli 75 (ok. 12,5 tys.), więc najtaniej jest podkręcić starą. Rzadkość broni prawie nie zmienia obrażeń: Legendary z oceną F bije słabiej niż Common z oceną C.
+- **Etap 2 to naprawia:** przy kole do S każdy z 18 graczy kończy krainę z bronią z tej krainy, przy kole do SSS 14 z 18 kończy tak Dżunglę. Długość gry zostaje (366 minut).
+- **Koło jako wydatek Rybek:** typowy gracz zostawia na nim 6% zarobku, łowca SSS 35% (ok. 1 300 rolek, czyli ponad godzinę kręcenia przy 3 sekundach na rolkę). Typowemu graczowi nadal zostaje ok. 120 tys. Rybek, więc droższe wykucie z pytania 208 jest dalej potrzebne.
+- **Uproszczenia modelu:** przedmiot ma jedną ocenę na wszystkie statystyki (średnio wychodzi to samo), zbroja to trzy statystyki do przekręcenia, gracz kręci najpierw to, co najtańsze, i wykuwa broń od nowa, gdy ta zostaje ponad dwa poziomy w tyle.
+- Narzędzie: `python -B swiat/przejscie_gry/dlugosc_z_plikow.py 6 --kolo S` (także `--kolo F`, `--kolo SSS`, `--bez-ocen`, `--etap2`).
+
 ## Wynik w skrócie
 - **Dziś gra kończy się po 72–93 minutach** (trzy krainy, gracz, który gra sprawnie). Karol chce „z dobre 8 godzin”.
 - **Po zmianie główna ścieżka trwa 6 h 25 min – 6 h 50 min**: Las ok. 1 h 15 min, Bagno ok. 2 h 10 min, Dżungla ok. 3 h 15 min. Gracz w modelu nie błądzi i nie czyta opisów, więc prawdziwy gracz dojdzie do ok. 8 godzin (założenie: 15–30% wolniej; do sprawdzenia na testerach).
