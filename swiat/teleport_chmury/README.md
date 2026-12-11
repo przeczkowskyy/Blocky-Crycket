@@ -47,6 +47,13 @@ skrypt serwera usuwa cały kontener, tak samo jak `LasTeleport` i `LasPotwory`.
    wzrok. Wtedy oddaje sterowanie modułowi kamery bez skoku obrazu. Nie wchodzi w dachy ani korony drzew: odsuwa ją
    promień od głowy gracza.
 
+**Strażnik kamery (11.12.2026).** Po przejściu klient przez 3 s pilnuje kamery. Gdy wróci ona na Scriptable, przez
+0,3 s stoi w jednym kadrze i nie trzyma jej żadna znana scenka (przelot krainy `CutscenkaBiomu` z `KlientTrwa`, przelot
+pasa z `KlientPrzelot`, scenka bramy z `PrzelotPoBramie`, walka), oddaje ją postaci i podbija licznik `StrazKamery` na
+kontenerze. Powód: w regresji 11.12 mniej więcej co drugi przebieg ok. 10 ms po oddaniu kamery coś przestawiało ją
+z powrotem na Scriptable. Sprawcy w skryptach miejsca nie znaleźliśmy. Kamera stała wtedy za kotem, a przelot Lasu
+odmawiał („kamera”). Po poprawce 4 próby dymne bez błędu, w jednej strażnik zadziałał.
+
 **Klient niczego nie przenosi.** Prosi serwer przez `Zdalne/Teleport` (RemoteFunction). Serwer sprawdza w tej
 kolejności:
 

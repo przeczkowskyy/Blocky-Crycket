@@ -645,7 +645,12 @@ def main():
             zrzut(PX + "17_okno_po_wyborze_bagna")
             klient('"zamknij"')
             time.sleep(1.5)
-            k9 = klient('"stan"')
+            # 11.12.2026 (regresja): w Dżungli w tym miejscu potrafi ruszyć przelot krainy (pierwsze wejście) — kamera
+            # Scriptable ponad 1000 st od kota, pety schowane na czas scenki; czekamy na koniec przelotu (do 40 s)
+            czekaj_na(lambda: luau('local cb = workspace:FindFirstChild("CutscenkaBiomu") return tostring(workspace.'
+                                   'CurrentCamera.CameraType == Enum.CameraType.Custom and not (cb and '
+                                   'cb:GetAttribute("KlientTrwa")))', "Client") == "true", 40, 0.5)
+            k9 = czekaj_na(lambda: (lambda k: k if k.get("mojPet") else None)(klient('"stan"')), 5, 0.5) or klient('"stan"')
             # 7.12.2026: diagnoza bez zmiany warunku — przy BŁĘDZIE widać, czemu klient nie pokazuje peta (ukryte, okno, kamera)
             k9d = {} if k9.get("mojPet") else js(KOD["diag_b09"], "Client")
             zapisz("B09", {"atrybut": a9, "klient": k9, "diagnoza": k9d})

@@ -59,6 +59,9 @@ PROBY = [
     ("brama klodka", ["swiat/brama_klodka/testy/proba_play.py", "{w}/brama_klodka", "--bez-zrzutow"], 1500),
     ("jajka", ["swiat/jajka_biomow/testy/proba_play.py", "{w}/jajka", "--bez-zrzutow"], 1500),
     ("kuznia", ["swiat/kuznia/testy/proba_play.py"], 1200),
+    # 11.12.2026: okna UI (komplet grafik przy otwarciu, zakładanie przedmiotu bez zacięcia); wynik sklepu i drzewka
+    # zależy od wolnej pamięci komputera (zapisana w ui_okna.json)
+    ("okna ui", ["tools/studio/ui_okna_proba_play.py", "{w}/okna_ui"], 600),
 ]
 
 

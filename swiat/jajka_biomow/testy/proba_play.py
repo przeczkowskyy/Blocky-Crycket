@@ -55,9 +55,10 @@ JAJKA = [
      "punkt": "Punkt Jajko Bagna", "tytul": "SWAMP EGG", "cena": 750, "zyl": None, "pas": "BagnoPasGra",
      "ozdoby": ["Reeds", "Bubbles", "Crystals", "MushroomSpots"]},
     {"tag": "D", "nazwa": "dzungla", "id": "jajko_dzungli", "kontener": "JajkaBiomowPodglad", "model": "Jajko Dżungli",
-     "punkt": "Punkt Jajko Dżungli", "tytul": "JUNGLE EGG", "cena": 1350, "zyl": None, "pas": "DzunglaPasGra",
+     "punkt": "Punkt Jajko Dżungli", "tytul": "JUNGLE EGG", "cena": 1700, "zyl": None, "pas": "DzunglaPasGra",
      "ozdoby": ["BigLeaves", "Flowers", "Crystals", "Shards"]},
 ]
+# 11.12.2026: jajko Dżungli kosztuje 1700 od balansu etapu 1 (10.12, DanePetow.luau, stała cena)
 ZNANE_W_KONSOLI = ("Requester does not have permission for Asset",)
 
 H = 'local H = game:GetService("HttpService") '
@@ -177,6 +178,28 @@ return H:JSONEncode(o)''',
                 'local p = k and k:FindFirstChild("Sygnaly") and (k.Sygnaly.SterowaniePasaKlienta:Invoke("stan") or {}).przelot '
                 'return tostring((p ~= nil and p ~= false) or (h ~= nil and h.Anchored) or '
                 'workspace.CurrentCamera.CameraType ~= Enum.CameraType.Custom)'),
+    # 11.12.2026: które podpowiedzi E są w zasięgu gracza przed naciśnięciem E (regresja: E przy jajku Bagna nic nie robiło)
+    "podpowiedzi_e": H + r'''
+local lp = game:GetService("Players").LocalPlayer
+local hrp = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")
+local o = {}
+if not hrp then return H:JSONEncode(o) end
+for _, d in ipairs(workspace:GetDescendants()) do
+	if d:IsA("ProximityPrompt") then
+		local r = d.Parent
+		local p = r and (r:IsA("BasePart") and r.Position or r:IsA("Attachment") and r.WorldPosition or (r:IsA("Model") and r:GetPivot().Position))
+		if p then
+			local odl = (p - hrp.Position).Magnitude
+			if odl <= math.max(d.MaxActivationDistance, 12) + 2 then
+				table.insert(o, { sciezka = d:GetFullName(), odl = math.floor(odl * 10) / 10, wlaczona = d.Enabled,
+					zasieg = d.MaxActivationDistance, klawisz = d.KeyboardKeyCode.Name, akcja = d.ActionText,
+					styl = d.Style.Name, widok = d.RequiresLineOfSight })
+			end
+		end
+	end
+end
+return H:JSONEncode({ lista = o, pps = game:GetService("ProximityPromptService").Enabled,
+	poz = { math.floor(hrp.Position.X), math.floor(hrp.Position.Y), math.floor(hrp.Position.Z) } })''',
     "klient_stan": H + r'''
 local pg = game:GetService("Players").LocalPlayer.PlayerGui
 local o = { karty = {}, jajko = false }
@@ -645,7 +668,15 @@ def main():
                     stan_p["czekanie_s"] = round(time.time() - t_p, 1)
                     zapisz(T + "_przelot" + ("" if proba_p == 0 else "2"), dict(stan_p))
                     if gotowe and stan_p["czekanie_s"] <= 3:
-                        break
+                        # 11.12.2026 (regresja): serwer potrafi zacząć przelot krainy chwilę po pierwszym „wolne” —
+                        # wtedy E przy jajku Bagna nic nie robiło (B2–BA); „wolne” musi utrzymać się jeszcze 2,5 s
+                        time.sleep(2.5)
+                        if wolny_do_e():
+                            break
+                        gotowe = czekaj_na(wolny_do_e, 30, 1.0)
+                        stan_p["czekanie_s"] = round(time.time() - t_p, 1)
+                        if gotowe:
+                            break
                     log("przelot krainy %s: czekałem %.0f s%s" % (
                         stan_p.get("serwer", {}).get("biom"), stan_p["czekanie_s"],
                         "" if gotowe else " — NIE skończył się (podpowiedzi E %s, kamera %s, faza %s)" % (
@@ -682,14 +713,18 @@ def main():
                           st_sp, r["zapisy"]["spoczynek"], r["klatki"]["spoczynek"], em[0], em[1]))
                 # ------------------------------------------------ x2 brak Złota
                 luau(podstaw(KOD["ustaw_gold"], N=0), "Server")
-                time.sleep(0.5)
+                # 11.12.2026 (regresja): po czekaniu na przelot gracz bywał już poza zasięgiem podpowiedzi jajka (lista
+                # podpowiedzi przy E pusta, B2) — przed E znów stawiamy go przy jajku i czekamy na podpowiedź w zasięgu
+                do_jajka()
+                pod = czekaj_na(lambda: (lambda w: w if w.get("lista") else None)(js(KOD["podpowiedzi_e"], "Client")),
+                                4, 0.5) or js(KOD["podpowiedzi_e"], "Client")
                 nacisnij("E")
                 time.sleep(1.8)
                 r = rejestr()
                 g2 = gold()
                 ks2 = js(podstaw(KOD["klient_stan"], K=J["kontener"], M=J["model"]), "Client")
                 kom = next((k.get("Komunikat") for k in ks2.get("karty", []) if k.get("adornee") == J["punkt"]), None)
-                zapisz(T + "2", {"rejestr": r, "gold": g2, "komunikat": kom})
+                zapisz(T + "2", {"rejestr": r, "gold": g2, "komunikat": kom, "podpowiedzi": pod})
                 punkt(T + "2", len(r["odmowy"]) >= 1 and not r["wyklucia"] and not r.get("tKino") and not r.get("tWyklucie")
                       and g2 is not None and g2 <= 10, "odmowy %s, komunikat na karcie %r, wykluć %d, kino %s, Gold %s (0 + ewentualne Rybki z zagrody)" % (
                           [o["tekst"] for o in r["odmowy"]], kom, len(r["wyklucia"]), r.get("tKino"), g2))

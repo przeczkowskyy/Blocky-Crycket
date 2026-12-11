@@ -299,6 +299,8 @@ def main():
             # 7.12.2026: dwa zapytania wysłane w tej samej klatce (task.spawn) — kolejne wywołania czekały na odpowiedź
             # pierwszego, a obieg zapytania w Studio bywa dłuższy niż limit 0,15 s (6.12: oba przeszły; Dziennik zmian 6.12
             # „progi czasu … (panel admina …)”); reguła serwera ta sama: jedno przechodzi, drugie „za_szybko”
+            # 11.12.2026 (regresja): oba dostały „za_szybko” — limit liczy się też od odmowy tuż wyżej (o4), więc przerwa
+            time.sleep(0.6)
             szybko = js(H + ZD + 'local a local b task.spawn(function() a = z:InvokeServer("stan") end) '
                         'b = z:InvokeServer("stan") local t0 = os.clock() while a == nil and os.clock() - t0 < 5 do task.wait() end '
                         'local function w(r) if type(r) ~= "table" then return tostring(r) end return r.ok and "ok" or tostring(r.powod) end '

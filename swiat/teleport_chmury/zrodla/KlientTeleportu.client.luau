@@ -1622,6 +1622,82 @@ local function mozna(): (boolean, string?)
 	return true, nil
 end
 
+-- 11.12.2026 (regresja całości): w Studio mniej więcej co drugi przebieg ok. 10 ms po oddaniu kamery (sprzątanie
+-- w przebiegu) typ kamery wracał na Scriptable — bez ruchu kadru i bez żadnej scenki. Kamera stała za kotem aż do
+-- pierwszej walki, a przelot krainy odmawiał („kamera”). Sprawcy nie znaleźliśmy (wszystkie przypisania CameraType
+-- w skryptach miejsca sprawdzone podglądem i wyłączaniem), więc strażnik: przez STRAZ_S po przejściu, gdy kamera jest
+-- Scriptable i przez CISZA_S stoi w jednym kadrze, a nie trzyma jej żadna znana scenka — oddajemy ją postaci.
+local STRAZ_S, CISZA_S = 3, 0.3
+local odtwarzaczWalki: any = nil
+
+local function scenkaTrzymaKamere(kam: Camera): boolean
+	if kam:GetAttribute("PrzelotPoBramie") ~= nil then
+		return true -- scenka bramy przekazuje kamerę przelotowi krainy
+	end
+	local cb = workspace:FindFirstChild("CutscenkaBiomu")
+	if cb and cb:GetAttribute("KlientTrwa") == true then
+		return true -- przelot krainy (także czekanie za zasłoną na start od serwera)
+	end
+	for _, n in { "LasPasGra", "BagnoPasGra", "DzunglaPasGra" } do
+		local k = workspace:FindFirstChild(n)
+		if k and k:GetAttribute("KlientPrzelot") == true then
+			return true
+		end
+	end
+	if odtwarzaczWalki == nil then
+		local tw = workspace:FindFirstChild("TestWalki2")
+		local m = tw and tw:FindFirstChild("Moduly")
+		local o = m and m:FindFirstChild("OdtwarzaczWalki2")
+		if o and o:IsA("ModuleScript") then
+			local ok, w = pcall(require, o)
+			odtwarzaczWalki = if ok and type(w) == "table" then w else false
+		end
+	end
+	if type(odtwarzaczWalki) == "table" and type(odtwarzaczWalki.czyTrwa) == "function" then
+		local ok, w = pcall(odtwarzaczWalki.czyTrwa)
+		if ok and w == true then
+			return true
+		end
+	end
+	return false
+end
+
+local function strazKamery()
+	local kam = workspace.CurrentCamera
+	if not kam or kam.CameraType ~= Enum.CameraType.Custom then
+		return
+	end
+	local koniec = os.clock() + STRAZ_S
+	local kadr: CFrame? = nil
+	local odKiedy = 0
+	while os.clock() < koniec and not trwa do
+		RunService.Heartbeat:Wait()
+		local k = workspace.CurrentCamera
+		if k ~= kam then
+			return
+		end
+		if k.CameraType == Enum.CameraType.Custom then
+			kadr = nil
+		elseif k.CameraType ~= Enum.CameraType.Scriptable or scenkaTrzymaKamere(k) then
+			return -- kamerę wziął ktoś znany: nie nasza sprawa
+		elseif kadr == nil then
+			kadr, odKiedy = k.CFrame, os.clock()
+		elseif (k.CFrame.Position - kadr.Position).Magnitude > 0.05 or k.CFrame.LookVector:Dot(kadr.LookVector) < 0.9999 then
+			return -- ktoś nią rusza, więc ją trzyma
+		elseif os.clock() - odKiedy >= CISZA_S then
+			local pc = gracz.Character
+			local h = pc and pc:FindFirstChildOfClass("Humanoid")
+			k.CameraType = Enum.CameraType.Custom
+			if h then
+				k.CameraSubject = h
+			end
+			kontener:SetAttribute("StrazKamery", (tonumber(kontener:GetAttribute("StrazKamery")) or 0) + 1)
+			print(PREFIKS .. "kamera bez właściciela po przejściu — oddana postaci")
+			return
+		end
+	end
+end
+
 local function otworz(zrodlo: string): (boolean, string?)
 	local ok, powod = mozna()
 	if not ok then
@@ -1657,6 +1733,7 @@ local function otworz(zrodlo: string): (boolean, string?)
 		ostatnie = stan
 		trwa = false
 		kontener:SetAttribute("Trwa", false)
+		strazKamery()
 	end)
 	return true, nil
 end

@@ -91,6 +91,85 @@ def odl_xz(a, b):
     return math.hypot(a[0] - b[0], a[2] - b[2])
 
 
+# 11.12.2026: dziennik kamery u klienta (tylko odczyt, D02) — każda zmiana typu i podmiotu kamery oraz co 2 s: stan chmur,
+# cutscenki krainy, przelotu pasa, kotwica postaci, włączone ekrany i atrybuty kamery
+# (straz = ile razy strażnik kamery teleportu oddał porzuconą kamerę postaci; zegar = os.clock klienta do porównań)
+KAMERA_DZIENNIK = r"""
+local RS = game:GetService("ReplicatedStorage")
+local HS = game:GetService("HttpService")
+local lp = game:GetService("Players").LocalPlayer
+local sv = RS:FindFirstChild("PomiarKamery") or Instance.new("StringValue")
+sv.Name = "PomiarKamery"
+sv.Value = "[]"
+sv.Parent = RS
+local cam = workspace.CurrentCamera
+local t0 = os.clock()
+local log = {}
+local function stan(co)
+	local tc = workspace:FindFirstChild("TeleportChmury")
+	local cb = workspace:FindFirstChild("CutscenkaBiomu")
+	local e = {}
+	for _, g in lp.PlayerGui:GetChildren() do
+		if g:IsA("ScreenGui") and g.Enabled then
+			table.insert(e, g.Name)
+		end
+	end
+	local ak = {}
+	for a, v in cam:GetAttributes() do
+		ak[a] = tostring(v)
+	end
+	local cut = "brak"
+	if cb then
+		local ok, st = pcall(function()
+			return cb.Sygnaly.SterowanieCutscenkiKlienta:Invoke("stan")
+		end)
+		cut = ok and type(st) == "table" and (tostring(st.trwa) .. "/" .. tostring(st.zajety)) or "?"
+		cut ..= "/" .. tostring(cb:GetAttribute("KlientOstatnia"))
+	end
+	local las = ""
+	for _, n in { "LasPasGra", "BagnoPasGra", "DzunglaPasGra" } do
+		local kp = workspace:FindFirstChild(n)
+		local w = "brak"
+		if kp then
+			local ok, st = pcall(function()
+				return kp.Sygnaly.SterowaniePasaKlienta:Invoke("stan")
+			end)
+			w = ok and type(st) == "table" and tostring(st.przelot ~= nil and st.przelot ~= false) or "?"
+		end
+		las ..= n:sub(1, 2) .. "=" .. w .. " "
+	end
+	local sp = workspace:FindFirstChild("StrojeProba")
+	if sp then
+		las ..= "SP.okno=" .. tostring(sp:GetAttribute("OknoOtwarte")) .. " "
+	end
+	local hrp = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")
+	table.insert(log, { t = math.floor((os.clock() - t0) * 100) / 100, zegar = math.floor(os.clock() * 100) / 100,
+		co = co, typ = cam.CameraType.Name, podmiot = cam.CameraSubject and cam.CameraSubject.Name or "nil",
+		chmury = tc and tc:GetAttribute("Trwa"), straz = tc and tc:GetAttribute("StrazKamery"),
+		cutscenka = cut, przelotLasu = las, kotwica = hrp and hrp.Anchored, x = hrp and math.floor(hrp.Position.X),
+		ekrany = table.concat(e, ","), atrybutyKamery = ak })
+	if #log > 90 then
+		table.remove(log, 1)
+	end
+	sv.Value = HS:JSONEncode(log)
+end
+stan("start")
+cam:GetPropertyChangedSignal("CameraType"):Connect(function()
+	stan("typ")
+end)
+cam:GetPropertyChangedSignal("CameraSubject"):Connect(function()
+	stan("podmiot")
+end)
+task.spawn(function()
+	for _ = 1, 30 do
+		task.wait(2)
+		stan("co2s")
+	end
+end)
+return "ok"
+"""
+
+
 def main():
     argv = sys.argv[1:]
     if not argv or argv[0].startswith("--"):
@@ -334,6 +413,9 @@ def main():
                           odbl.get("portal"), w11b.get("krok"), w11b.get("tekst"), w11b.get("strzalka")))
 
             # -------------------------------------------------------------- D02 teleport do lasu
+            # 11.12.2026: dziennik kamery u klienta (tylko odczyt) — kto zostawia kamerę Scriptable po przybyciu do lasu
+            # (D02 niestabilne od 7.12: raz na kilka przebiegów kamera nie wraca do Custom i przelot lasu się nie zaczyna)
+            luau(KAMERA_DZIENNIK, "Client")
             klik("HUD.LeftColumn.TeleportSlot.Teleport")
             chmury = czekaj_na(lambda: luau('local k = workspace:FindFirstChild("TeleportChmury") '
                                             'return tostring(k and k:GetAttribute("Trwa"))', "Client") == "true", 8, 0.5)
@@ -366,6 +448,11 @@ def main():
                                         'cam.CameraSubject:GetFullName() or "nil", cutscenka = st and { trwa = st.trwa, '
                                         'zajety = st.zajety, ostatnia = st.ostatnia, pasy = st.pasy } or "brak", ekrany = e, '
                                         'atrybutyKamery = ak, atrybutyGracza = ag })', "Client"))
+            try:
+                zapisz("D02_kamera_dziennik", json.loads(luau('local v = game:GetService("ReplicatedStorage"):FindFirstChild('
+                                                              '"PomiarKamery") return v and v.Value or "[]"', "Client") or "[]"))
+            except ValueError:
+                pass
             zapisz("D02", {"chmury": bool(chmury), "w_lesie": w_lesie, "po_przelocie": po_przelocie})
             punkt("D02", bool(chmury) and bool(w_lesie) and bool(po_przelocie),
                   "chmury %s, w lesie %s, po przelocie kamera %s" % (bool(chmury), (w_lesie or {}).get("poz"),
