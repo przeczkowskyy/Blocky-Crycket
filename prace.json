@@ -2,6 +2,27 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-11T17:14:12+01:00",
- "prace": []
+ "aktualizacja": "2026-12-11T21:45:00+01:00",
+ "prace": [
+  {
+   "id": "krainy-candy-sky",
+   "tytul": "Krainy w stylu Candy Sky: Las, potem Bagno i Dzungla; wnetrza maga i kowala; scenki",
+   "stan": "w_toku",
+   "start": "2026-12-11T21:45:00+01:00",
+   "koniec_szacowany": "2026-12-12T07:45:00+01:00",
+   "aktualizacja": "2026-12-11T21:45:00+01:00",
+   "obszary": [
+    "mapa:las_pas",
+    "mapa:bagno_pas",
+    "mapa:dzungla_pas",
+    "studio:LasPas",
+    "studio:MiasteczkoBazar",
+    "swiat/las_pas/**",
+    "swiat/las_jasny/**",
+    "swiat/miasteczko_bazar/**"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
