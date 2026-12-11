@@ -120,9 +120,14 @@ function M.scenka(etap: string, rodzaj: string, dane: any?)
 		end
 	end
 	local dalej = dane
-	if type(dane) == "table" and dane.gui ~= nil then
+	if type(dane) == "table" then -- do sygnału bez okna i bez funkcji (sakwa biżuterii podaje wywołania zwrotne)
 		dalej = table.clone(dane)
 		dalej.gui = nil
+		for k, v in dalej do
+			if type(v) == "function" then
+				dalej[k] = nil
+			end
+		end
 	end
 	(sygnalScenki :: BindableEvent):Fire(etap, rodzaj, dalej)
 end

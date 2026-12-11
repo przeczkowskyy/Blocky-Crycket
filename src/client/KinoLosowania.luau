@@ -44,6 +44,13 @@ end)
 if not okKowala or type(SKow) ~= "table" then
 	SKow = nil
 end
+-- sakwa biżuterii 3D na ladzie maga (D-271): osobny moduł obok
+local okSakwy, SSak = pcall(function()
+	return require(script.Parent:WaitForChild("ScenkaSakwy", 5)) :: any
+end)
+if not okSakwy or type(SSak) ~= "table" then
+	SSak = nil
+end
 
 local K = {}
 local gracz = Players.LocalPlayer
@@ -109,19 +116,21 @@ local function miejsce(rodzaj: string): (Vector3?, Vector3?)
 end
 
 ------------------------------------------------------------ kadr: kamera z boku-przodu, bez ścian między nią a celem
-local function kadr(cel: Vector3, akt: Vector3?, pomin: { Instance }, mag: boolean?, kowal: boolean?): (Vector3, Vector3)
+local function kadr(cel: Vector3, akt: Vector3?, pomin: { Instance }, mag: boolean?, kowal: boolean?, sakwa: boolean?): (Vector3, Vector3)
 	local d = if akt then (akt - cel) * Vector3.new(1, 0, 1) else Vector3.new(0, 0, -1)
 	d = if d.Magnitude > 0.1 then d.Unit else Vector3.new(0, 0, -1)
 	-- u maga kadr z przodu i wyżej, żeby zmieścił się uniesiony kostur i krąg na ladzie; u kowala szerzej i wyżej,
 	-- żeby zmieścił się młot nad głową
-	local patrz = (if akt then cel:Lerp(akt, 0.3) else cel) + Vector3.new(0, if mag then 1.5 elseif kowal then 1.4 else 0.9, 0)
+	local patrz = (if akt then cel:Lerp(akt, if sakwa then 0.15 else 0.3) else cel)
+		+ Vector3.new(0, if mag then 1.5 elseif kowal then 1.4 elseif sakwa then 1.3 else 0.9, 0)
 	local rp = RaycastParams.new()
 	rp.FilterType = Enum.RaycastFilterType.Exclude
 	rp.FilterDescendantsInstances = pomin
-	local DYST = if mag then 8.5 elseif kowal then 9 else 7.5
-	local WYS = if mag then 3.4 elseif kowal then 4.4 else 2.6
+	-- sakwa: bliżej i niżej, z przodu lady (mag w tle)
+	local DYST = if mag then 8.5 elseif kowal then 9 elseif sakwa then 7 else 7.5
+	local WYS = if mag then 3.4 elseif kowal then 4.4 elseif sakwa then 2.4 else 2.6
 	local najlepsza, najdalej = nil, -1
-	local katy = if mag then { 18, -18, 8, -8, 30, -30, 45, -45 }
+	local katy = if mag or sakwa then { 18, -18, 8, -8, 30, -30, 45, -45 }
 		elseif kowal then { -26, -34, -18, -42, -50, 22, 32, 12 } -- z przodu, z prawej i wyżej: głowa kowala nad chmurką
 		else { 35, -35, 55, -55, 15, -15, 80, -80 }
 	for _, kat in katy do
@@ -365,6 +374,9 @@ local function sprzataj(s: any)
 	if s.kowal then
 		pcall(SKow.sprzataj, s)
 	end
+	if s.sakwa then
+		pcall(SSak.sprzataj, s)
+	end
 	if s.polaczenie then
 		s.polaczenie:Disconnect()
 		s.polaczenie = nil
@@ -423,6 +435,9 @@ function K.start(rodzaj: string, dane: any)
 		stan = nil
 	end
 	local d = if type(dane) == "table" then dane else {}
+	if rodzaj == "bizuteria" and not SSak then
+		return -- okno gra wtedy scenkę 2D
+	end
 	local cel, akt = miejsce(rodzaj)
 	if not cel then
 		return
@@ -450,7 +465,7 @@ function K.start(rodzaj: string, dane: any)
 	if kow then
 		table.insert(pomin, kow)
 	end
-	local poz, patrz = kadr(cel, akt, pomin, rodzaj == "enchanter", rodzaj == "kuznia" and SKow ~= nil)
+	local poz, patrz = kadr(cel, akt, pomin, rodzaj == "enchanter", rodzaj == "kuznia" and SKow ~= nil, rodzaj == "bizuteria")
 	s.poz, s.patrz = poz, patrz
 	s.najazd = 0 -- 0 → 1 przy wyniku
 	s.wstrzas = 0
@@ -481,6 +496,25 @@ function K.start(rodzaj: string, dane: any)
 			dym.Rate = 0
 		elseif not ok then
 			warn("[KinoLosowania] scenka maga: " .. tostring(w))
+		end
+	end
+
+	-- biżuteria: sakwa 3D na ladzie maga (spadek, węzeł, drżenie w barwach rzadkości, wybuch, przedmiot wylatuje)
+	if rodzaj == "bizuteria" then
+		local ok, w = pcall(SSak.start, s, d)
+		if ok and w then
+			s.sakwa = true
+			dym.Rate = 0
+		else
+			if not ok then
+				warn("[KinoLosowania] scenka sakwy: " .. tostring(w))
+			end
+			d.dziala = false
+			pasy(s, false)
+			s.konczy = true
+			sprzataj(s)
+			kam.CFrame = s.kameraPrzed
+			return
 		end
 	end
 
@@ -544,6 +578,13 @@ function K.start(rodzaj: string, dane: any)
 				warn("[KinoLosowania] scenka maga: " .. tostring(blad))
 			end
 		end
+		if s.sakwa then
+			local ok, blad = pcall(SSak.krok, s, t, dt)
+			if not ok and not s.bladSakwy then
+				s.bladSakwy = true
+				warn("[KinoLosowania] scenka sakwy: " .. tostring(blad))
+			end
+		end
 		if s.kowal then
 			local ok, blad = pcall(SKow.krok, s, t, dt)
 			if not ok and not s.bladKowala then
@@ -566,7 +607,7 @@ function K.start(rodzaj: string, dane: any)
 				end
 			end
 			poprzY = y
-		elseif rodzaj ~= "kuznia" and not s.mag and t - ostatnie > 0.6 and not s.wynik then
+		elseif rodzaj ~= "kuznia" and not s.mag and not s.sakwa and t - ostatnie > 0.6 and not s.wynik then
 			ostatnie = t
 			iskry:Emit(5)
 		end

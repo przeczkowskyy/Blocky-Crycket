@@ -583,15 +583,46 @@ function M.zbuduj(ctx: any): any
 			ctx.pokazOkno(true)
 			M.odswiez()
 		end
+		local function wynik(poKoncu: (() -> ())?)
+			local function zamknij()
+				if poKoncu then
+					poKoncu()
+				end
+				koniec()
+			end
+			if #wyniki == 1 then
+				local x = wyniki[1]
+				L.karta(scena, nil, { ikona = Ikony.Przedmioty[x.id], nazwa = x.nazwa, podtytul = podtytul(x), kolor = kolorRz(x.rzadkosc),
+					rzadkosc = x.rzadkosc, nowy = x.nowy, linie = linieStatystyk(x) }, zamknij)
+			else
+				plansza(wyniki, zamknij)
+			end
+		end
+		-- scenka 3D na ladzie maga (ScenkaSakwy przez KinoLosowania); bez modelu albo lady — dawna scenka 2D
+		local kolory = {}
+		for i = 1, stopien do
+			kolory[i] = kolorRz(RZ[i])
+		end
+		local napis = ({ "", "", "EPIC!", "LEGENDARY!", "UNIQUE!" })[stopien] or ""
+		local d3: any = { kraina = kr, stopien = stopien, kolor = kolor, kolory = kolory, ikona = Ikony.Przedmioty[naj.id],
+			promienie = KZ.Promienie[1], gui = scena:FindFirstAncestorOfClass("ScreenGui") }
+		d3.naWybuch = function()
+			if stopien >= 3 then
+				L.rzadkieTrafienie(scena, kolor, napis, stopien, true)
+			end
+		end
+		d3.gotowe = function()
+			wynik(function()
+				L.scenka("koniec", "bizuteria")
+			end)
+		end
+		L.scenka("start", "bizuteria", d3)
+		if d3.dziala then
+			return
+		end
 		task.spawn(function()
 			scenkaSakwy(kr, kolor, stopien, function()
-				if #wyniki == 1 then
-					local x = wyniki[1]
-					L.karta(scena, nil, { ikona = Ikony.Przedmioty[x.id], nazwa = x.nazwa, podtytul = podtytul(x), kolor = kolorRz(x.rzadkosc),
-						rzadkosc = x.rzadkosc, nowy = x.nowy, linie = linieStatystyk(x) }, koniec)
-				else
-					plansza(wyniki, koniec)
-				end
+				wynik(nil)
 			end)
 		end)
 	end

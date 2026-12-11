@@ -1,0 +1,32 @@
+{
+ "Las": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/sakwa_gra/sakwa_Las.glb",
+  "sha256": "70440773f3d52ff54db1dc1740c273ba287d44e953aa1a42531f0d22b472ece1",
+  "czas": "2026-12-11 19:48",
+  "operacja": "0901de41-2bfd-41db-9212-6d545a2478ab",
+  "asset": "84358052608788",
+  "moderacja": "Approved",
+  "use": true
+ },
+ "Bagno": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/sakwa_gra/sakwa_Bagno.glb",
+  "sha256": "e29414539d9e32cd31f0e4c07a85e477d53656743e140356eb724acb742cec8b",
+  "czas": "2026-12-11 19:54",
+  "operacja": "b190e49d-6f7f-4328-afcc-d9c4315cd151",
+  "asset": "82959664994688",
+  "moderacja": "Approved",
+  "use": true
+ },
+ "Dzungla": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/sakwa_gra/sakwa_Dzungla.glb",
+  "sha256": "712716885f06d1df21a86cb207de6132c3242a966739486da0d425d46610f137",
+  "czas": "2026-12-11 19:54",
+  "operacja": "0f56c6ed-895b-4989-b640-d118cbc86127",
+  "asset": "77571113156522",
+  "moderacja": "Approved",
+  "use": true
+ }
+}

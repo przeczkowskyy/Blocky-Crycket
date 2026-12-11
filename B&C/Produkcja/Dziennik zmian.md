@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-11 20:05 · Claude Code u Pawła (biżuteria D-271: sakwa 3D u maga, efekty rzadkości, dźwięki)
+- **Paweł (czat):** „Model sakwy mega spoko, ulepszyłbym jeszcze lekko animacje wypadania przedmiotu oraz dodając jakieś specjalne efekty gdy legendarny unique i lekki efekt dla epika… Dodaj też jakieś dźwięki”, potem „Tak wgraj ale dostosuj się do porad o których pisałem wyżej”.
+- **Wgrane do Roblox (zgoda Pawła):** modele sakwy Las, Bagno, Dżungla jako zasoby Model z prawem „Use” dla gry; w Studio `ReplicatedStorage/SakwyBizuterii` (eksport z Blendera `sakwa.py --gra`, ułożenie `sakwa_roblox.py wstaw`).
+- **Scenka 3D:** `src/client/ScenkaSakwy.luau` + ruch `src/client/SakwaRuch.luau`, wpięte w `KinoLosowania` (rodzaj `bizuteria`); okno JEWELRY woła ją przy otwarciu, a bez modelu gra scenkę 2D. Przedmiot wylatuje z otworu z obrotem i zawisa przed kamerą. Epic: lekki efekt. Legendary i Unique: osobne, mocniejsze efekty i dłuższe napięcie. Dźwięki od upadku po chór.
+- **Próba w Play (znacznik próby, zapis gracza nietknięty):** Legendary, Unique, Epic i prawdziwe x1 z okna (120 Rybek, karta, powrót okna); konsola czysta. Film wysłany Pawłowi.
+- **Ograniczenie:** kości modelu w Roblox nie wyginają siatki, więc sakwa gra jako bryła; otwarcie szyjki zasłania błysk.
+- Pliki: `src/client/ScenkaSakwy.luau`, `src/client/SakwaRuch.luau`, `src/client/KinoLosowania.luau`, `src/client/StronaBizuterii.luau`, `src/client/OknaLosowania.luau` (sygnał scenki bez funkcji), `swiat/bizuteria_scenka/sakwa_blender.py`, `sakwa.py`, `sakwa_roblox.py`, `sakwa_zasoby.json`; notatki [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zadania]].
+
 ## 2026-12-11 22:30 · Claude Code u Pawła (biżuteria D-271: sakwa, serwer, zakładka JEWELRY u maga)
 - **Paweł (czat):** „wybieram sakwę… dopracujmy jej model w oparciu o te referencje… animacje też… i rób też resztę, okno szkatułek itp”. Wybór zapisany pod D-271 w [[Rejestr decyzji]].
 - **Sakwa:** nowy model (bryła z profilu, falbana, emblemat krainy, skręcony sznur z węzłem, moneta i klejnot), cieniowanie toon z obrysem, szkielet zgodny z Roblox, animacja 140 klatek z poświatą, falą i kulą; klucze ruchu w JSON (`swiat/bizuteria_scenka/sakwa_blender.py`, `sakwa.py`).

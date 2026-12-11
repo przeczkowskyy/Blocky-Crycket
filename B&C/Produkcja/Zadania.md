@@ -605,7 +605,8 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [x] Biżuteria (D-271): 3 arkusze ikon (33 sztuki) w Higgsfield, wgrane z sakwami krain; okno złożone z gotowych części Candy (2026-12-11) · agent Pawła · #gra/bc
 - [x] Biżuteria (D-271): modele szkatułki i woreczka, dwie scenki do wyboru (Blender); Paweł wybrał sakwę, model i animacja dopracowane (2026-12-11) · agent Pawła · #gra/bc
 - [x] Biżuteria (D-271): serwer (katalog, losowanie, łączenie) i zakładka JEWELRY u maga, próba w Play (2026-12-11) · agent Pawła · #gra/bc
-- [ ] Biżuteria (D-271): scenka 3D sakwy u maga, sloty Amulet / Ring / Trinket w EQ, koło ocen; łączenie broni MERGE · agent Pawła · #gra/bc
+- [x] Biżuteria (D-271): scenka 3D sakwy na ladzie maga z efektami rzadkości (Epic lekki, Legendary, Unique) i dźwiękami (2026-12-11) · agent Pawła · #gra/bc
+- [ ] Biżuteria (D-271): sloty Amulet / Ring / Trinket w EQ, koło ocen; łączenie broni MERGE · agent Pawła · #gra/bc
 - [x] Rycerz (3D) · [x] Kot-Mag (3D) · [ ] Karczmarz (3D)
 - [ ] Pies · [ ] Niebieski slime · [ ] Czerwony smok (3D)
 - [x] Ikona Złota · [x] Ikona Kryształu (diament) · [x] Ikony przycisków HUD (6, z Figmy) · [x] Ramka portretu

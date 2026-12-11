@@ -2,7 +2,11 @@
 """Sakwa z biżuterią (D-271, wybór Pawła 11.12: woreczek) — model, szkielet, animacja otwarcia, render. Uruchamia sakwa.py.
 
     blender -b --factory-startup --python sakwa_blender.py -- --kraina Las --kolor FFC23D --wyj <folder>
-        [--tylko 1,50,90]  [--fbx <plik.fbx>]  [--szer 1280 --wys 720]
+        [--tylko 1,50,90]  [--fbx <plik.fbx>]  [--szer 1280 --wys 720]  [--gra <folder>]
+
+--gra: zamiast renderu eksport do gry (Paweł 11.12: „tak, wgraj”): sakwa_<kraina>.glb (ciało ze szkieletem i obrysem
+wtopionym w siatkę + sztywne części: sznur, węzeł, pętla, końce, moneta, kryształ; jedna tekstura-atlas) i
+sakwa_ruch_<kraina>.json (pozycja, obrót i skala każdej części oraz obrót kości w każdej klatce, osie Roblox: x, z, -y).
 
 Wzór wyglądu: ikony BizWorekLas / Bagno / Dzungla (gruszkowa sakwa z płatami na dole, ściągnięta szyjka z falbaną,
 moneta i kryształ w otworze, skręcony sznur owinięty dwa razy z węzłem, pętlą i postrzępionymi końcami, emblemat krainy).
@@ -55,7 +59,11 @@ PALETY = {
                     e3="C4FFF8", lata="", szew="", gem="3FD6C9", gem2="C4FFF8"),
 }
 PAL = PALETY[KRAINA]
-KOMORKI = ["glowny", "falbana", "wnetrze", "linia", "e1", "e2", "e3", "lata", "szew"]
+# komórki 0–8: ciało; 9–15: atlas gry (sznur, złoto, kryształ, obrys) — w grze cały model ma jedną teksturę
+KOMORKI = ["glowny", "falbana", "wnetrze", "linia", "e1", "e2", "e3", "lata", "szew",
+           "linaA", "linaB", "zloto", "zlotoC", "gem", "gem2", "obrys"]
+for _p in PALETY.values():
+    _p.update(linaA="D9AE6E", linaB="A8763E", zloto="FFC83D", zlotoC="E39A1E", obrys=_p["linia"])
 
 
 def uv_komorki(nazwa):
@@ -669,6 +677,128 @@ bpy.context.view_layer.update()
 LOKAL = {ob.name: n.matrix_world.inverted() @ ob.matrix_world
          for ob, n in ((lina_zw, nosnik_liny), (moneta, nosnik_monety), (gem, nosnik_gemu))}
 
+# ------------------------------------------------------------------------------------------------ eksport do gry
+GRA = arg("--gra", "")
+C_RBX = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))  # Blender (x, y, z) → Roblox (x, z, -y)
+SZTYWNE = [("LinaZwoje", lina_zw), ("Wezel", wezel_ob), ("Petla", petla), ("Koniec1", koniec1), ("Koniec2", koniec2),
+           ("Moneta", moneta), ("Krysztal", gem)]
+KOMORKA_MAT = {"LinaA": "linaA", "LinaB": "linaB", "Moneta": "zloto", "MonetaC": "zlotoC", "Gem": "gem", "Gem2": "gem2",
+               "_Obrys": "obrys"}
+
+
+def do_rbx(m):
+    return C_RBX @ m @ C_RBX.inverted()
+
+
+def rozloz(m):
+    loc, q, sk = do_rbx(m).decompose()
+    return [round(loc.x, 4), round(loc.y, 4), round(loc.z, 4)], [round(q.w, 5), round(q.x, 5), round(q.y, 5), round(q.z, 5)], \
+        [round(sk.x, 4), round(sk.y, 4), round(sk.z, 4)]
+
+
+# budżet trójkątów na część (cały model ok. 20 tys.; sznur z dwóch skręconych włókien jest najcięższy)
+BUDZET = {"SakwaCialo": 12000, "LinaZwoje": 9000, "Petla": 3500, "Wezel": 2500, "Koniec1": 2000, "Koniec2": 1800,
+          "Moneta": 2000, "Krysztal": 200}
+
+
+def kopia_do_gry(ob, nazwa, mat_gry):
+    """Siatka po modyfikatorach (obrys z Solidify wtopiony), UV z komórek atlasu według materiału ściany."""
+    mods = [m for m in ob.modifiers if m.type == "ARMATURE"]
+    for m in mods:
+        m.show_viewport = False
+    # upraszczanie PRZED obrysem (Solidify), żeby obrys szedł za uproszczoną powierzchnią
+    dg = bpy.context.evaluated_depsgraph_get()
+    _m = ob.evaluated_get(dg).to_mesh()
+    pelne = sum(len(p.vertices) - 2 for p in _m.polygons)
+    ob.evaluated_get(dg).to_mesh_clear()
+    cel = BUDZET.get(nazwa, 2000)
+    d = None
+    if pelne > cel:
+        d = ob.modifiers.new("Budzet", "DECIMATE")
+        d.ratio = cel / pelne
+        i_obr = next((i for i, m in enumerate(ob.modifiers) if m.name == "_Obrys"), len(ob.modifiers) - 1)
+        ob.modifiers.move(len(ob.modifiers) - 1, i_obr)
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = ob.evaluated_get(dg)
+    me = bpy.data.meshes.new_from_object(ev, preserve_all_data_layers=True, depsgraph=dg)
+    if d is not None:
+        ob.modifiers.remove(d)
+    for m in mods:
+        m.show_viewport = True
+    nazwy = [ms.name if ms else "" for ms in me.materials]
+    if not me.uv_layers:
+        me.uv_layers.new(name="UVMap")
+    uvl = me.uv_layers.active
+    for p in me.polygons:
+        nm = nazwy[p.material_index] if p.material_index < len(nazwy) else ""
+        if nm in KOMORKA_MAT:
+            u, v = uv_komorki(KOMORKA_MAT[nm])
+            for li in p.loop_indices:
+                uvl.data[li].uv = (u, v)
+    for lay in [l for l in me.uv_layers if l != uvl]:
+        me.uv_layers.remove(lay)
+    me.materials.clear()
+    me.materials.append(mat_gry)
+    for p in me.polygons:
+        p.material_index = 0
+    me.name = "Gra" + nazwa
+    nowy = bpy.data.objects.new("Gra" + nazwa, me)
+    sc.collection.objects.link(nowy)
+    nowy.matrix_world = ob.matrix_world.copy()
+    return nowy
+
+
+SPOCZYNEK = {}
+DO_GLB = []
+if GRA:
+    os.makedirs(GRA, exist_ok=True)
+    MAT_GRY = bpy.data.materials.new("Sakwa%s" % KRAINA)
+    MAT_GRY.use_nodes = True
+    MAT_GRY.use_backface_culling = True  # glTF doubleSided = false: obrys (odwrócone ściany) widać tylko od tyłu
+    _bs = next(x for x in MAT_GRY.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
+    _tx = MAT_GRY.node_tree.nodes.new("ShaderNodeTexImage")
+    _tx.image, _tx.interpolation = PALETA, "Closest"
+    MAT_GRY.node_tree.links.new(_tx.outputs["Color"], _bs.inputs["Base Color"])
+    _bs.inputs["Roughness"].default_value = 0.7
+    bpy.context.view_layer.update()
+    # szkielet bez ruchu (kopia) i ciało w spoczynku z wagami kości
+    arm_g = bpy.data.objects.new("GraSakwa", arm.data.copy())
+    sc.collection.objects.link(arm_g)
+    cialo_g = kopia_do_gry(cialo, "SakwaCialo", MAT_GRY)
+    for g in cialo.vertex_groups:
+        if g.name not in cialo_g.vertex_groups:
+            cialo_g.vertex_groups.new(name=g.name)
+    cialo_g.parent = arm_g
+    mg = cialo_g.modifiers.new("Kosci", "ARMATURE")
+    mg.object = arm_g
+    DO_GLB += [arm_g, cialo_g]
+    SPOCZYNEK["Sakwa"] = rozloz(arm.matrix_world)
+    for nazwa, ob in SZTYWNE:
+        k = kopia_do_gry(ob, nazwa, MAT_GRY)
+        DO_GLB.append(k)
+        SPOCZYNEK[nazwa] = rozloz(ob.matrix_world)
+    # środki skrzynek w spoczynku (osie Roblox) — w Studio dopasowanie obrotu i skali importera
+    SRODKI = {}
+    for o in DO_GLB:
+        if o.type != "MESH":
+            continue
+        pts = [C_RBX @ (o.matrix_world @ v.co) for v in o.data.vertices]
+        mn = [min(p[i] for p in pts) for i in range(3)]
+        mx = [max(p[i] for p in pts) for i in range(3)]
+        SRODKI[o.name] = {"srodek": [round((mn[i] + mx[i]) / 2, 4) for i in range(3)],
+                          "rozmiar": [round(mx[i] - mn[i], 4) for i in range(3)]}
+    KOSCI_SPOCZ = {b.name: rozloz(b.matrix_local) for b in arm.data.bones}
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in DO_GLB:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = arm_g
+    bpy.ops.export_scene.gltf(filepath=os.path.join(GRA, "sakwa_%s.glb" % KRAINA), export_format="GLB",
+                              use_selection=True, export_yup=True, export_apply=True, export_animations=False,
+                              export_materials="EXPORT", export_normals=True, export_skins=True)
+    for o in DO_GLB:
+        o.hide_render = True
+
 # stół, światła, kamera
 bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=2.3, depth=0.2, location=(0, 0, -0.1))
 stol = bpy.context.object
@@ -1025,8 +1155,24 @@ moneta.rotation_euler = (0, 0, 0)
 gem.matrix_world = m_gem
 lot(gem, "Krysztal", ZWOLNIJ + 2, (0.9, -0.3, 0.12), 0.9, (0, 400, 120), (0.1, 0.05))
 
-for ob in [o for o in sc.objects if o.animation_data and o.animation_data.action]:
-    pass
+if GRA:
+    # ruch klatka po klatce: obiekt (pozycja, obrót, skala w osiach Roblox) i kości (macierz względem spoczynku kości,
+    # w układzie szkieletu) — gra składa z tego CFrame części i Bone.Transform
+    klatki = []
+    for f in range(1, KONIEC + 1):
+        sc.frame_set(f)
+        bpy.context.view_layer.update()
+        k = {"Sakwa": rozloz(arm.matrix_world)}
+        for nazwa, ob in SZTYWNE:
+            k[nazwa] = rozloz(ob.matrix_world)
+        for pb in arm.pose.bones:
+            k["Kosc_" + pb.name] = rozloz(pb.matrix @ pb.bone.matrix_local.inverted())[:2]
+        klatki.append(k)
+    with open(os.path.join(GRA, "sakwa_ruch_%s.json" % KRAINA), "w", encoding="utf-8") as f:
+        json.dump({"fps": 30, "koniec": KONIEC, "wybuch": B, "rozwiazanie": 47, "spoczynek": SPOCZYNEK,
+                   "srodki": SRODKI, "kosci": KOSCI_SPOCZ, "klatki": klatki}, f, ensure_ascii=False, separators=(",", ":"))
+    print("GOTOWE gra", KRAINA)
+    sys.exit(0)
 
 if "--fbx" in argv:
     for o in sc.objects:

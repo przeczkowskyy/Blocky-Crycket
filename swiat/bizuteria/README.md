@@ -2,7 +2,9 @@
 
 Status: **serwer i zakładka JEWELRY u maga wdrożone w Studio 11.12.2026** (próba Play 7/7, okno sprawdzone w Play —
 zrzuty w `testy/zrzuty/`). Klient: `src/client/StronaBizuterii.luau` (strona w `OknoEnchanteraClient`), ikony
-`src/shared/IkonyBizuterii.luau` (generuje `dane.py` z manifestu). Scenka 3D sakwy w świecie — w toku.
+`src/shared/IkonyBizuterii.luau` (generuje `dane.py` z manifestu). Scenka 3D sakwy na ladzie maga: `src/client/ScenkaSakwy.luau`
+(ruch `SakwaRuch.luau`, modele `ReplicatedStorage/SakwyBizuterii` z `swiat/bizuteria_scenka/sakwa_roblox.py`), wpięta
+w `KinoLosowania` jako rodzaj `bizuteria`; efekty rzadkości (Epic lekki, Legendary, Unique) i dźwięki — sprawdzone w Play.
 Spec i lista 33 sztuk: `B&C/Gra/Biżuteria — szkatułki, lista i łączenie duplikatów.md`. Model i animacja sakwy:
 `swiat/bizuteria_scenka/` (`sakwa_blender.py`, klucze ruchu `wynik/sakwa_anim.json`).
 
