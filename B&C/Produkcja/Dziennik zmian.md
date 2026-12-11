@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-11 22:05 · Claude Code u Pawła (biżuteria D-271: napięcie i napisy rzadkości w scenie sakwy)
+- **Paweł (czat):** „ulepszmy jeszcze animacje żeby była bardziej dopaminująca budująca napięcie z jakimiś napisami legendary unique epic itp, poszukaj w internecie jakiś animacji otwierania losowania i podododawaj jakieś fajne efekty”.
+- **Źródła wzorów:** Starr Drop (Brawl Stars: stukanie podnosi rzadkość), skrzynki Overwatch (drżenie, barwa światła), wątek DevForum „What makes a good loot box opening animation?”.
+- **Zmiana:** `src/client/ScenkaSakwy.luau` — TAP! i stuknięcia (same po ok. 0,8 s), napis rzadkości awansuje COMMON → RARE! → EPIC! → LEGENDARY! (nigdy ponad wynik z serwera; Unique jako niespodzianka przy wybuchu), ciemne brzegi ekranu, najazd kamery, rosnący dźwięk, stop-klatka, wielki napis rzadkości (Unique w tęczy), gwiazdki i konfetti. `src/client/StronaBizuterii.luau` nie woła już `rzadkieTrafienie` (napis robi scenka).
+- **Próba w Play (znacznik próby):** Legendary, Unique, Epic; konsola czysta. Film wysłany Pawłowi.
+- Notatki: [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zadania]].
+
 ## 2026-12-11 20:05 · Claude Code u Pawła (biżuteria D-271: sakwa 3D u maga, efekty rzadkości, dźwięki)
 - **Paweł (czat):** „Model sakwy mega spoko, ulepszyłbym jeszcze lekko animacje wypadania przedmiotu oraz dodając jakieś specjalne efekty gdy legendarny unique i lekki efekt dla epika… Dodaj też jakieś dźwięki”, potem „Tak wgraj ale dostosuj się do porad o których pisałem wyżej”.
 - **Wgrane do Roblox (zgoda Pawła):** modele sakwy Las, Bagno, Dżungla jako zasoby Model z prawem „Use” dla gry; w Studio `ReplicatedStorage/SakwyBizuterii` (eksport z Blendera `sakwa.py --gra`, ułożenie `sakwa_roblox.py wstaw`).

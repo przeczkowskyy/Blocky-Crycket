@@ -603,14 +603,9 @@ function M.zbuduj(ctx: any): any
 		for i = 1, stopien do
 			kolory[i] = kolorRz(RZ[i])
 		end
-		local napis = ({ "", "", "EPIC!", "LEGENDARY!", "UNIQUE!" })[stopien] or ""
+		-- napisy rzadkości, błyski ekranu i konfetti robi sama scenka (ScenkaSakwy, warstwa SakwaEkran)
 		local d3: any = { kraina = kr, stopien = stopien, kolor = kolor, kolory = kolory, ikona = Ikony.Przedmioty[naj.id],
 			promienie = KZ.Promienie[1], gui = scena:FindFirstAncestorOfClass("ScreenGui") }
-		d3.naWybuch = function()
-			if stopien >= 3 then
-				L.rzadkieTrafienie(scena, kolor, napis, stopien, true)
-			end
-		end
 		d3.gotowe = function()
 			wynik(function()
 				L.scenka("koniec", "bizuteria")

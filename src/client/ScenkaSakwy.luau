@@ -10,6 +10,14 @@
 
 	Przebieg: sakwa spada i się zgniata → węzeł puszcza (korek) → sakwa drży, poświata przechodzi przez barwy
 	rzadkości aż do wylosowanej → wybuch → przedmiot wylatuje z otworu, kręci się i zawisa przed kamerą → karta.
+
+	Napięcie (Paweł 11.12 wieczorem: „bardziej dopaminująca, budująca napięcie, z napisami legendary unique epic”):
+	  • gracz stuka w sakwę (TAP!) 3 razy, legendy i unique 4 razy; kto nie stuka, sakwa stuka sama co ok. 0,8 s;
+	  • część stuknięć podnosi rzadkość o jeden stopień (wzór Starr Drop z Brawl Stars): napis nad sakwą przeskakuje
+	    COMMON → RARE → EPIC → LEGENDARY, poświata, błysk ekranu i ton dźwięku rosną; napis nigdy nie pokazuje więcej,
+	    niż naprawdę wypadło (unique pokazuje się dopiero przy wybuchu jako niespodzianka);
+	  • ekran ciemnieje na brzegach, kamera przy każdym stuknięciu podjeżdża bliżej, szum napięcia rośnie;
+	  • wybuch: stop-klatka, wielki napis rzadkości na środku, błysk ekranu, gwiazdki z sakwy, konfetti od legendy.
 	  • common / rare: zwykły błysk i iskry;
 	  • epic (lekki efekt): fioletowy słup światła, iskierki, dzwoneczki;
 	  • legendary: dłuższe napięcie, złoty słup, fala uderzeniowa, deszcz złotych iskier, mocny wstrząs, fanfara;
@@ -21,6 +29,8 @@ local RS = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
 local TS = game:GetService("TweenService")
 local Debris = game:GetService("Debris")
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
 
 local okRuch, Ruch = pcall(function()
 	return require(script.Parent:WaitForChild("SakwaRuch", 5)) :: any
@@ -42,8 +52,14 @@ local SND = {
 	upadek = 9113246413, plecak = 9113242193, szelest = 9113837941, korek = 134633278315554,
 	napiecie = 9116420641, wybuch = 9125647212, boom = 94978851787238, opad = 9116418035,
 	dzwonki = 9113422418, chor = 108348404006308, fanfara = 9045751375, whoosh = 9120718279,
-	swish = 9126283592, tick = 106984966606682, shine = 130378474223829,
+	swish = 9126283592, tick = 106984966606682, shine = 130378474223829, charge = 94077390731779,
+	hit = 9113959343,
 }
+local NAZWY = { "COMMON", "RARE", "EPIC", "LEGENDARY", "UNIQUE" }
+local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+local INK = Color3.fromRGB(20, 14, 18)
+local POP = TweenInfo.new(0.36, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local AUTO_PIERWSZE, AUTO = 1.1, 0.8 -- po tylu sekundach bez stuknięcia sakwa stuka sama
 local function dzwiek(n: string, glosnosc: number, tempo: number?): Sound
 	local s = Instance.new("Sound")
 	s.SoundId = "rbxassetid://" .. SND[n]
@@ -158,6 +174,147 @@ local function obraz(rodzic: Instance, img: string, kolor: Color3, z: number): I
 	return il
 end
 
+------------------------------------------------------------ warstwa ekranu (winieta, napisy, TAP!, błyski, konfetti)
+local function nowy(klasa: string, wl: { [string]: any }, rodzic: Instance?): any
+	local o = Instance.new(klasa)
+	for k, v in wl do
+		(o :: any)[k] = v
+	end
+	o.Parent = rodzic
+	return o
+end
+
+local function napis(rodzic: Instance, tekst: string, wl: { [string]: any }, obrys: number): TextLabel
+	local t = nowy("TextLabel", { BackgroundTransparency = 1, FontFace = FONT, Text = tekst, TextScaled = true,
+		TextColor3 = Color3.new(1, 1, 1), AnchorPoint = Vector2.new(0.5, 0.5) }, nil)
+	for k, v in wl do
+		(t :: any)[k] = v
+	end
+	nowy("UIStroke", { Color = INK, Thickness = obrys, LineJoinMode = Enum.LineJoinMode.Round }, t)
+	t.Parent = rodzic
+	return t
+end
+
+local function ekran(): any
+	local pg = Players.LocalPlayer and Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
+	if not pg then
+		return nil
+	end
+	local g = nowy("ScreenGui", { Name = "SakwaEkran", IgnoreGuiInset = true, ResetOnSpawn = false, DisplayOrder = 4,
+		ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, pg)
+	-- winieta: cztery ciemne brzegi z gradientem (całość ściemnia GroupTransparency)
+	local win = nowy("CanvasGroup", { Name = "Winieta", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, GroupTransparency = 1,
+		ZIndex = 1 }, g)
+	for _, b in { { 0, 0, 1, 0.42, 90 }, { 0, 0.58, 1, 0.42, -90 }, { 0, 0, 0.36, 1, 0 }, { 0.64, 0, 0.36, 1, 180 } } do
+		local f = nowy("Frame", { Position = UDim2.fromScale(b[1], b[2]), Size = UDim2.fromScale(b[3], b[4]), BackgroundColor3 = Color3.new(0, 0, 0),
+			BorderSizePixel = 0 }, win)
+		nowy("UIGradient", { Rotation = b[5], Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.05),
+			NumberSequenceKeypoint.new(1, 1) }) }, f)
+	end
+	local blysk = nowy("Frame", { Name = "Blysk", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 2 }, g)
+	-- napis rzadkości nad sakwą (etapy) i wielki napis przy wybuchu
+	local baner = napis(g, "", { Name = "Baner", Position = UDim2.fromScale(0.5, 0.2), Size = UDim2.fromScale(0.62, 0.12), ZIndex = 6,
+		TextTransparency = 1 }, 5)
+	local banerSk = nowy("UIScale", { Scale = 1 }, baner)
+	local banerGrad = nowy("UIGradient", { Enabled = false }, baner)
+	-- podpowiedź TAP! pod sakwą i przycisk na cały ekran (stuknięcie gdziekolwiek)
+	local tap = napis(g, "TAP!", { Name = "Tap", Size = UDim2.fromScale(0.16, 0.075), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 7,
+		TextTransparency = 1, TextColor3 = Color3.fromRGB(255, 236, 120) }, 4)
+	local tapSk = nowy("UIScale", { Scale = 1 }, tap)
+	local guzik = nowy("TextButton", { Name = "Stuk", Text = "", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 8,
+		AutoButtonColor = false, Selectable = false }, g)
+	guzik:SetAttribute("BezDzwieku", true)
+	return { gui = g, winieta = win, blysk = blysk, baner = baner, banerSk = banerSk, banerGrad = banerGrad, tap = tap, tapSk = tapSk,
+		guzik = guzik }
+end
+
+local function blyskEkranu(e: any, kolor: Color3, od: number, czas: number)
+	if not e then
+		return
+	end
+	e.blysk.BackgroundColor3 = kolor
+	e.blysk.BackgroundTransparency = od
+	TS:Create(e.blysk, TweenInfo.new(czas, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
+end
+
+-- napis rzadkości: podskok skali (mocny przy awansie i wybuchu), kolor; unique — tęcza w gradiencie
+local function ustawBaner(e: any, tekst: string, kolor: Color3, skok: number, tecza: boolean)
+	if not e then
+		return
+	end
+	local b = e.baner :: TextLabel
+	b.Text = tekst
+	b.TextColor3 = if tecza then Color3.new(1, 1, 1) else Color3.new(1, 1, 1):Lerp(kolor, 0.85)
+	b.TextTransparency = 0
+	local st = b:FindFirstChildOfClass("UIStroke")
+	if st then
+		st.Transparency = 0
+	end
+	e.banerGrad.Enabled = tecza
+	if tecza then
+		e.banerGrad.Color = (function()
+			local k = {}
+			for i = 0, 6 do
+				table.insert(k, ColorSequenceKeypoint.new(i / 6, Color3.fromHSV(i / 6, 0.7, 1)))
+			end
+			return ColorSequence.new(k)
+		end)()
+	end
+	e.banerSk.Scale = skok
+	TS:Create(e.banerSk, POP, { Scale = 1 }):Play()
+end
+
+-- gwiazdki rozlatujące się po ekranie z punktu (ułamki ekranu)
+local function gwiazdkiEkranu(e: any, sx: number, sy: number, kolor: Color3, tecza: boolean, ile: number, zasieg: number)
+	local tekstura = grafika("KuzniaIskra")
+	if not (e and tekstura) then
+		return
+	end
+	for i = 1, ile do
+		local a = (i / ile) * math.pi * 2 + math.random() * 0.5
+		local r = zasieg * (0.55 + math.random() * 0.6)
+		local w = 0.018 + math.random() * 0.03
+		local kol = if tecza then Color3.fromHSV(math.random(), 0.6, 1) elseif i % 3 == 0 then Color3.new(1, 1, 1) else kolor
+		local o = nowy("ImageLabel", { BackgroundTransparency = 1, Image = tekstura, AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(sx, sy), Size = UDim2.fromScale(w, w), SizeConstraint = Enum.SizeConstraint.RelativeXX,
+			ImageColor3 = kol, Rotation = math.random(0, 90), ZIndex = 5 }, e.gui)
+		TS:Create(o, TweenInfo.new(0.6 + math.random() * 0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Position = UDim2.fromScale(sx + math.cos(a) * r, sy + math.sin(a) * r * 1.6), ImageTransparency = 1, Rotation = o.Rotation + 200 }):Play()
+		Debris:AddItem(o, 1.2)
+	end
+end
+
+-- konfetti z góry ekranu (legenda: złoto i barwa rzadkości, unique: tęcza)
+local function konfetti(e: any, kolor: Color3, tecza: boolean, ile: number)
+	if not e then
+		return
+	end
+	local zloto = Color3.fromRGB(255, 214, 90)
+	for i = 1, ile do
+		local kol = if tecza then Color3.fromHSV(math.random(), 0.65, 1)
+			else ({ kolor, zloto, Color3.new(1, 1, 1), kolor:Lerp(Color3.new(1, 1, 1), 0.4) })[i % 4 + 1]
+		local x = math.random()
+		local w = 0.006 + math.random() * 0.006
+		local o = nowy("Frame", { BackgroundColor3 = kol, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(x, -0.05 - math.random() * 0.25), Size = UDim2.fromScale(w, w * 1.9),
+			SizeConstraint = Enum.SizeConstraint.RelativeXX, Rotation = math.random(0, 360), ZIndex = 4 }, e.gui)
+		local czas = 1.6 + math.random() * 1.1
+		TS:Create(o, TweenInfo.new(czas, Enum.EasingStyle.Sine, Enum.EasingDirection.In), {
+			Position = UDim2.fromScale(x + (math.random() - 0.5) * 0.25, 1.08), Rotation = o.Rotation + math.random(300, 720) }):Play()
+		Debris:AddItem(o, czas + 0.1)
+	end
+end
+
+-- punkt świata → ułamki ekranu
+local function naEkran(p: Vector3): (number, number)
+	local kam = workspace.CurrentCamera
+	local v = kam:WorldToViewportPoint(p)
+	local r = kam.ViewportSize
+	return v.X / math.max(r.X, 1), v.Y / math.max(r.Y, 1)
+end
+
+local stuk: (s: any, auto: boolean) -> ()
+
 ------------------------------------------------------------ START
 function S.start(s: any, d: any): boolean
 	if not okRuch or type(Ruch) ~= "table" then
@@ -235,14 +392,39 @@ function S.start(s: any, d: any): boolean
 	kurz.LightEmission = 0
 	kurz.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.3), NumberSequenceKeypoint.new(1, 1) })
 
-	-- napięcie: legenda i unique dłużej (pętla drżenia 66–74 powtórzona), unique z chwilą zwolnienia przy wybuchu
-	local petle = ({ 0, 0, 0, 2, 3 })[stopien]
+	-- stuknięcia: 3 (legenda i unique 4); awanse rzadkości na losowych stuknięciach, napis przed wybuchem najwyżej
+	-- LEGENDARY (unique zostaje niespodzianką na wybuch)
+	local tapy = if stopien >= 4 then 4 else 3
+	local awanse = math.min(stopien, 4) - 1
+	local wolne = {}
+	for i = 1, tapy do
+		wolne[i] = i
+	end
+	local plan = {}
+	for _ = 1, awanse do
+		local j = math.random(1, #wolne)
+		plan[wolne[j]] = true
+		table.remove(wolne, j)
+	end
+	local e = ekran()
 	s.sak = {
 		model = m, czesci = czesci, korzen = korzen, cialo = cialo, ruchKorzenia = ruchKorzenia, kotw = kotw,
 		stopien = stopien, kolor = kolor, kolory = kolory, dane = d, h = h, otwor = otwor, swiatlo = swiatlo,
-		iskierki = iskierki, kurz = kurz, podloga = podloga, zegar = 0, petle = petle, petla = 0, klatka = 1,
-		bylo = {}, tecza = stopien >= 5,
+		iskierki = iskierki, kurz = kurz, podloga = podloga, zegar = 0, klatka = 1,
+		bylo = {}, tecza = stopien >= 5, ekran = e, tapy = tapy, tapniete = 0, plan = plan, etap = 1, puls = 0,
+		ostTap = 0, najazdNap = 0, zatrzymaj = 0, polaczenia = {},
 	}
+	local k = s.sak
+	if e then
+		table.insert(k.polaczenia, e.guzik.MouseButton1Down:Connect(function()
+			stuk(s, false)
+		end))
+		table.insert(k.polaczenia, UIS.InputBegan:Connect(function(io)
+			if io.KeyCode == Enum.KeyCode.Space or io.KeyCode == Enum.KeyCode.ButtonA or io.KeyCode == Enum.KeyCode.Return then
+				stuk(s, false)
+			end
+		end))
+	end
 	s.fokus = s.cel + Vector3.new(0, 0.3, 0)
 	S.ustaw(s, 1)
 	d.dziala = true
@@ -251,8 +433,19 @@ end
 
 function S.ustaw(s: any, f: number)
 	local k = s.sak
+	-- podskok przy stuknięciu: sakwa wyskakuje i rozciąga się w górę, potem siada (puls 1 → 0)
+	local u = math.sin(math.pi * (1 - math.clamp(k.puls or 0, 0, 1)))
+	if (k.puls or 0) <= 0 then
+		u = 0
+	end
+	local sy, sxz, skok = 1 + 0.16 * u, 1 - 0.06 * u, 0.32 * u
 	for _, c in k.czesci do
 		local cf, roz = pozaCzesci(c, f)
+		if u > 0 then
+			local p = cf.Position
+			cf = CFrame.new(p.X * sxz, p.Y * sy + skok, p.Z * sxz) * cf.Rotation
+			roz = if c.sciezka == "Sakwa" then roz * Vector3.new(sxz, sy, sxz) else roz * ((sy + sxz) / 2)
+		end
 		c.czesc.Size = roz
 		c.czesc.CFrame = k.kotw * cf
 		if c.sciezka == "Sakwa" and k.korzen and k.ruchKorzenia then
@@ -268,6 +461,83 @@ local function gora(k: any): Vector3
 		return (c.CFrame * CFrame.new(0, c.Size.Y * 0.36, 0)).Position
 	end
 	return k.otwor.Position
+end
+
+------------------------------------------------------------ stuknięcie (gracz albo samo)
+stuk = function(s: any, auto: boolean)
+	local k = s.sak
+	if not k or k.lot or not k.napieciePoszlo or k.tapniete >= k.tapy then
+		return
+	end
+	if not auto and k.czas - k.ostTap < 0.16 then
+		return
+	end
+	k.tapniete += 1
+	k.ostTap = k.czas
+	local i = k.tapniete
+	local awans = k.plan[i] == true
+	if awans then
+		k.etap = math.min(k.etap + 1, #k.kolory, 4)
+	end
+	local kol = k.kolory[k.etap] or k.kolor
+	k.puls = 1
+	s.wstrzas = math.max(s.wstrzas or 0, if awans then 0.13 + 0.02 * k.etap else 0.06 + 0.015 * i)
+	k.najazdNap = math.min(0.42, k.najazdNap + 0.1)
+	-- dźwięk: stuk coraz wyżej; awans — błysk dźwięku i dzwoneczki od epika
+	dzwiek("hit", 0.35, 0.85 + 0.1 * i)
+	dzwiek("tick", 0.3, 0.9 + 0.14 * i)
+	if awans then
+		dzwiek("shine", 0.5, 0.8 + 0.15 * k.etap)
+		if k.etap >= 3 then
+			dzwiek("dzwonki", 0.3 + 0.08 * k.etap, 0.9 + 0.08 * k.etap)
+		end
+	end
+	if k.napiecie then
+		TS:Create(k.napiecie, TweenInfo.new(0.3), { Volume = 0.25 + 0.07 * i, PlaybackSpeed = 1 + 0.06 * i }):Play()
+	end
+	-- iskry z otworu w barwie etapu, błysk ekranu, napis
+	k.iskierki.Color = ColorSequence.new(kol)
+	k.iskierki:Emit(if awans then 22 else 8)
+	local e = k.ekran
+	if e then
+		blyskEkranu(e, kol, if awans then 0.6 else 0.88, if awans then 0.45 else 0.2)
+		ustawBaner(e, NAZWY[k.etap] .. (if awans then "!" else ""), kol, if awans then 1.6 else 1.15, false)
+		if awans then
+			local sx, sy = naEkran(gora(k))
+			gwiazdkiEkranu(e, sx, sy, kol, false, 10 + 3 * k.etap, 0.12)
+		end
+		e.tapSk.Scale = 0.8
+		TS:Create(e.tapSk, POP, { Scale = 1 }):Play()
+		if k.tapniete >= k.tapy then
+			TS:Create(e.tap, TweenInfo.new(0.2), { TextTransparency = 1 }):Play()
+			local st = e.tap:FindFirstChildOfClass("UIStroke")
+			if st then
+				TS:Create(st, TweenInfo.new(0.2), { Transparency = 1 }):Play()
+			end
+		end
+	end
+	if k.tapniete >= k.tapy then
+		dzwiek("charge", 0.45, 1 + 0.05 * k.stopien) -- ostatnie stuknięcie: ładowanie przed wybuchem
+	end
+end
+
+-- napisy i winieta gasną (przed kartą wyniku)
+local function zgasEkran(k: any)
+	local e = k.ekran
+	if not e then
+		return
+	end
+	local ti = TweenInfo.new(0.35)
+	TS:Create(e.winieta, ti, { GroupTransparency = 1 }):Play()
+	TS:Create(e.baner, ti, { TextTransparency = 1 }):Play()
+	TS:Create(e.tap, ti, { TextTransparency = 1 }):Play()
+	for _, o in { e.baner, e.tap } do
+		local st = o:FindFirstChildOfClass("UIStroke")
+		if st then
+			TS:Create(st, ti, { Transparency = 1 }):Play()
+		end
+	end
+	e.guzik.Visible = false
 end
 
 ------------------------------------------------------------ wybuch i wylot przedmiotu
@@ -286,6 +556,28 @@ local function wybuch(s: any)
 	s.wstrzas = ({ 0.1, 0.12, 0.16, 0.3, 0.36 })[st]
 	if type(d.naWybuch) == "function" then
 		task.spawn(d.naWybuch)
+	end
+	-- stop-klatka (epic i wyżej), potem unique zwalnia
+	k.wybuchReal = os.clock()
+	k.zatrzymaj = os.clock() + ({ 0, 0, 0.07, 0.11, 0.14 })[st]
+	k.najazdBaza = s.najazd or 0
+	-- ekran: wielki napis rzadkości, błysk, gwiazdki z sakwy, konfetti od legendy; winieta zostaje jako reflektor
+	local e = k.ekran
+	if e then
+		ustawBaner(e, NAZWY[st] .. "!", kol, ({ 1.7, 1.9, 2.3, 2.8, 3.2 })[st], k.tecza)
+		e.baner.Size = UDim2.fromScale(({ 0.5, 0.55, 0.64, 0.74, 0.8 })[st], ({ 0.1, 0.11, 0.13, 0.15, 0.16 })[st])
+		if st >= 4 then
+			TS:Create(e.baner, TweenInfo.new(0.1, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, 5, true), { Rotation = 4 }):Play()
+		end
+		blyskEkranu(e, Color3.new(1, 1, 1):Lerp(kol, if st >= 3 then 0.5 else 0.25), ({ 0.75, 0.65, 0.4, 0.25, 0.3 })[st],
+			if st >= 4 then 0.9 else 0.5)
+		local sx, sy = naEkran(srodek)
+		gwiazdkiEkranu(e, sx, sy, kol, k.tecza, ({ 10, 14, 22, 32, 44 })[st], ({ 0.14, 0.17, 0.22, 0.3, 0.34 })[st])
+		if st >= 4 then
+			konfetti(e, kol, k.tecza, if k.tecza then 90 else 60)
+		end
+		TS:Create(e.winieta, TweenInfo.new(0.6), { GroupTransparency = if st >= 3 then 0.35 else 0.7 }):Play()
+		e.guzik.Visible = false
 	end
 
 	-- błysk w kolorze rzadkości
@@ -428,6 +720,7 @@ local function lotPrzedmiotu(s: any, t: number)
 	local zawis = ({ 0.45, 0.5, 0.85, 1.25, 1.6 })[st]
 	if x >= 1 and not k.gotowe and t - CZAS >= zawis then
 		k.gotowe = true
+		zgasEkran(k)
 		local d = k.dane
 		if type(d.gotowe) == "function" then
 			task.spawn(d.gotowe)
@@ -449,23 +742,53 @@ function S.krok(s: any, _t: number, dt: number)
 	if not k then
 		return
 	end
-	-- unique: chwila zwolnienia tuż po wybuchu
+	-- stop-klatka przy wybuchu, unique potem chwilę zwalnia
 	local tempo = 1
-	if k.tecza and k.lot and k.zegar - k.lot.t0 < 0.35 then
+	local teraz = os.clock()
+	if teraz < k.zatrzymaj then
+		tempo = 0
+	elseif k.tecza and k.wybuchReal and teraz - k.wybuchReal < 0.6 then
 		tempo = 0.35
 	end
 	k.zegar += dt * tempo
+	k.czas = (k.czas or 0) + dt * tempo -- nie cofa się w pętli drżenia (do stuknięć)
+	k.puls = math.max(0, (k.puls or 0) - dt * 4.5)
 	local WYB = Ruch.wybuch :: number
-	-- klatka z zegara; w pętli napięcia (66→74) zegar się cofa
+	-- klatka z zegara; drżenie 66→74 powtarza się, dopóki są stuknięcia do zrobienia
 	local f = 1 + k.zegar * FPS
-	if k.petla < k.petle and f >= 74 then
-		k.petla += 1
+	if k.tapniete < k.tapy and f >= 74 then
 		k.zegar -= 8 / FPS
 		f -= 8
-		dzwiek("tick", 0.22, 1 + k.petla * 0.12)
 	end
 	f = math.min(f, #Ruch.sciezki.Sakwa)
 	S.ustaw(s, f)
+
+	-- napięcie: od klatki 53 napis rzadkości, TAP!, ciemne brzegi; stuknięcie samo po chwili bez reakcji
+	if f >= 53 and not k.napieciePoszlo then
+		k.napieciePoszlo = true
+		k.ostTap = k.czas
+		local e = k.ekran
+		if e then
+			ustawBaner(e, NAZWY[1], k.kolory[1], 1.3, false)
+			e.tap.TextTransparency = 0
+			TS:Create(e.winieta, TweenInfo.new(0.8), { GroupTransparency = 0.25 }):Play()
+		end
+	end
+	if k.napieciePoszlo and not k.lot and k.tapniete < k.tapy then
+		if k.czas - k.ostTap >= (if k.tapniete == 0 then AUTO_PIERWSZE else AUTO) then
+			stuk(s, true)
+		end
+		local e = k.ekran
+		if e then
+			-- TAP! pod sakwą, pulsuje
+			local sx, sy = naEkran(k.kotw.Position - Vector3.new(0, 0.25, 0))
+			e.tap.Position = UDim2.fromScale(sx, math.min(sy + 0.03, 0.86))
+			e.tap.Rotation = math.sin(k.czas * 9) * 6
+		end
+	end
+	if not k.lot then
+		s.najazd = (s.najazd or 0) + (k.najazdNap - (s.najazd or 0)) * math.min(1, dt * 6)
+	end
 
 	-- zdarzenia z klatek
 	if zaszlo(k, "upadek", f, 9) then
@@ -482,29 +805,16 @@ function S.krok(s: any, _t: number, dt: number)
 	if zaszlo(k, "szelest", f, 52) then
 		dzwiek("szelest", 0.3, 1.2)
 		k.napiecie = dzwiek("napiecie", 0.2, 1 + 0.05 * k.stopien)
-		TS:Create(k.napiecie, TweenInfo.new(0.9 + 0.27 * k.petle), { Volume = 0.45 }):Play()
+		k.napiecie.Looped = true -- gra, dopóki gracz stuka (wybuch ją wycisza)
 	end
 	if zaszlo(k, "lina", f, 64) then
 		dzwiek("tick", 0.18, 0.7)
 	end
 
-	-- drżenie: poświata przechodzi przez barwy rzadkości do wylosowanej (unique potem tęcza)
+	-- drżenie: poświata w barwie obecnego etapu rzadkości, rośnie ze stuknięciami (unique: tęcza dopiero po wybuchu)
 	if f >= 53 and not k.lot then
-		local calosc = (WYB - 53) + 8 * k.petle
-		local przeszlo = (f - 53) + 8 * k.petla
-		local p = math.clamp(przeszlo / calosc, 0, 1)
-		local n = #k.kolory
-		local idx = math.clamp(math.floor(p * n) + 1, 1, n)
-		local kol = k.kolory[idx]
-		if k.tecza and idx >= n then
-			kol = Color3.fromHSV((k.zegar * 1.2) % 1, 0.6, 1)
-		end
-		if idx ~= k.idx then
-			k.idx = idx
-			if idx > 1 then
-				dzwiek("tick", 0.28, 0.9 + idx * 0.12)
-			end
-		end
+		local p = math.clamp((k.tapniete + (if k.tapniete >= k.tapy then 1 else 0.3 * k.puls)) / (k.tapy + 1), 0, 1)
+		local kol = k.kolory[k.etap] or k.kolor
 		k.h.OutlineColor = kol
 		k.h.OutlineTransparency = 0.7 - 0.6 * p
 		k.swiatlo.Color = kol
@@ -512,9 +822,7 @@ function S.krok(s: any, _t: number, dt: number)
 		k.iskierki.Color = ColorSequence.new(kol)
 		k.iskierki.Rate = 4 + 26 * p
 		k.otwor.CFrame = CFrame.new(gora(k))
-		if k.stopien >= 4 then
-			s.wstrzas = math.max(s.wstrzas or 0, 0.015 + 0.03 * p)
-		end
+		s.wstrzas = math.max(s.wstrzas or 0, 0.008 + 0.025 * p)
 	end
 
 	if zaszlo(k, "wybuch", f, WYB) then
@@ -525,7 +833,8 @@ function S.krok(s: any, _t: number, dt: number)
 		lotPrzedmiotu(s, t)
 		-- kamera najeżdża na wylatujący przedmiot
 		s.fokus = k.nosnik.Position - Vector3.new(0, 1.5, 0)
-		s.najazd = (1 - (1 - math.clamp(t / 0.7, 0, 1)) ^ 2) * 0.9
+		local baza = k.najazdBaza or 0
+		s.najazd = baza + (0.9 - baza) * (1 - (1 - math.clamp(t / 0.7, 0, 1)) ^ 2)
 		if k.tecza then
 			k.h.OutlineColor = Color3.fromHSV((k.zegar * 0.8) % 1, 0.6, 1)
 			k.swiatlo.Color = k.h.OutlineColor
@@ -538,8 +847,16 @@ end
 
 function S.sprzataj(s: any)
 	local k = s.sak
-	if k and k.napiecie then
-		k.napiecie:Stop()
+	if k then
+		if k.napiecie then
+			k.napiecie:Stop()
+		end
+		for _, c in k.polaczenia or {} do
+			c:Disconnect()
+		end
+		if k.ekran then
+			k.ekran.gui:Destroy()
+		end
 	end
 	s.sak = nil
 end
