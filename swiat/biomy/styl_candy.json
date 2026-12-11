@@ -10,9 +10,24 @@
   {"nazwa": "Głaz", "kolor": "A9BDD6"},
   {"nazwa": "Głaz wierzch", "kolor": "C4D6EA"},
   {"nazwa": "Kamień", "z": ["C2BCB4"], "kolor": "B5C8DC"},
-  {"nazwa": "Kamień", "z": ["D6D1C9"], "kolor": "C4D6EA"}
+  {"nazwa": "Kamień", "z": ["D6D1C9"], "kolor": "C4D6EA"},
+  {"krainy": ["bagno"], "nazwy": ["Toń", "Woda"], "odcien": 174, "nasycenie_min": 0.55, "jasnosc_min": 0.82},
+  {"krainy": ["bagno"], "nazwy": ["Korona", "Korona wierzch", "Korona spód", "Korona zwis", "Kulisa korona", "Mech zwis"], "odcien": 158, "nasycenie_min": 0.38},
+  {"krainy": ["bagno"], "z": ["B99970", "B99678", "C7BCAB"], "kolor": "A8743F"},
+  {"krainy": ["bagno"], "nazwa": "Płyta", "kolor": "9BD27F"},
+  {"krainy": ["bagno"], "nazwy": ["Kępa", "Kępa brzeg", "Plama kępy", "Bruzda", "Mech"], "odcien": 100, "nasycenie_min": 0.5},
+  {"krainy": ["bagno"], "nazwy": ["Plama błota", "Błoto", "Bruzda"], "odcien": 88, "nasycenie_min": 0.42},
+  {"krainy": ["bagno"], "nazwa": "Trzcina", "z": ["CAAA53", "CDAB53"], "kolor": "8FD35A"},
+  {"krainy": ["bagno"], "nazwa": "Trzcina", "z": ["D8B559"], "kolor": "9CDB63"},
+  {"krainy": ["dzungla"], "nazwa": "Skała kaskady", "z": ["A7BC9C"], "kolor": "A9BDD6"},
+  {"krainy": ["dzungla"], "nazwa": "Skała kaskady", "kolor": "C4D6EA"},
+  {"krainy": ["dzungla"], "z": ["D2DCBB"], "kolor": "EBC071"},
+  {"krainy": ["dzungla"], "z": ["BCCDAA", "B8CAA7"], "kolor": "E0B461"},
+  {"krainy": ["dzungla"], "z": ["A7BC9C"], "kolor": "CC9C4C"},
+  {"krainy": ["dzungla"], "z": ["B7C7A6", "B8C8A6", "B5C6A6"], "kolor": "DDB05E"},
+  {"krainy": ["dzungla"], "z": ["A5B999"], "kolor": "C29A58"}
  ],
- "_opis_poprawki_kolorow": "Po kolorach z palety jasnego miasteczka, przed kreskami detali (kreska = kolor × 0,75). Nazwa części dokładnie (nie przedrostek), „z” = tylko te dawne kolory. Paweł: „Kolory Candy Sky, nic szarego”, „rekwizyty, które po przekolorowaniu robią się beżowe albo szare” — głazy legowisk wychodziły beżowe, kamienie ciepło-szare; teraz jasnoniebieskie jak skały muru i kamienie w podglądzie Pawła i w referencji 02_las.",
+ "_opis_poprawki_kolorow": "Po kolorach z palety jasnego miasteczka, przed kreskami detali (kreska = kolor × 0,75). Kolejno: „nazwa”/„nazwy” = dokładne nazwy części (bez nich — każda część), „z” = tylko te kolory po palecie, „krainy” = tylko te krainy; „kolor” albo „odcien” (stopnie HSV, cienie zostają) z „nasycenie_min” i „jasnosc_min”. Bagno (referencja 03_bagno): turkusowa woda, morsko-zielone wierzby i mech, pnie i pale ciepłe brązowe, grunt i kępy zielone jak wysepki (było beżowe błoto), zielone trzciny. Dżungla (04_dzungla): ruiny, posadzki i płyty ścieżki z piaskowca, skały wodospadu jasnoniebieskie jak w Lesie. Paweł: „Kolory Candy Sky, nic szarego”, „rekwizyty, które po przekolorowaniu robią się beżowe albo szare” — głazy legowisk wychodziły beżowe, kamienie ciepło-szare; teraz jasnoniebieskie jak skały muru i kamienie w podglądzie Pawła i w referencji 02_las.",
  "krainy": {
   "las": {
    "wlaczony": true,
@@ -22,7 +37,7 @@
    "rekwizyty_wzoru": true,
    "_opis_rekwizyty_wzoru": "Donice i drogowskaz przy wejściu — te same miejsca co w podglądzie Pawła (odcinek podglądu to dokładnie ten kawałek mapy gry). Sznury chorągiewek Pawła wisiały nad polanami walki, więc kraina dostaje własne (choragiewki_krainy: tylko tam, gdzie wszystkie części przechodzą zasady pasa)."
   },
-  "bagno": {"wlaczony": false, "kontener": "BagnoPas", "z_sr": -700.0, "pole": 30.0, "rekwizyty_wzoru": false},
-  "dzungla": {"wlaczony": false, "kontener": "DzunglaPas", "z_sr": -700.0, "pole": 30.0, "rekwizyty_wzoru": false}
+  "bagno": {"wlaczony": true, "kontener": "BagnoPas", "z_sr": -700.0, "pole": 30.0, "rekwizyty_wzoru": false},
+  "dzungla": {"wlaczony": true, "kontener": "DzunglaPas", "z_sr": -700.0, "pole": 30.0, "rekwizyty_wzoru": false}
  }
 }

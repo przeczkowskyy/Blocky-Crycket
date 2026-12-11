@@ -252,7 +252,7 @@ Blocky&Crycket/
 │   ├── test_walki_roblox/     💡 prototyp walki v1 w Studio (Workspace/TestWalki): Rycerz kontra Zbir, 8–10 s
 │   ├── test_walki2/           💡 prototyp walki w Studio (Workspace/TestWalki2): nowe modele, umiejętności i efekty; od 17.11 silnik v3, ekran pod dziennik v3 i pomijanie walk — wdrożone w Studio
 │   ├── biom_las/  las_potwory/  💡 pierwszy las i jego potwory (do 26.11.2026 Workspace/BiomLas i Workspace/LasPotwory; usunięte z miejsca, D-159) i plan lasu jako pasa (biom_las/pas/)
-│   ├── las_pas/  las_pas_gra/   💡 las jako wąski pas: mapa (Workspace/LasPas) i skrypty gry (Workspace/LasPasGra); od 11.12.2026 las w stylu Candy Sky (`swiat/biomy/styl_candy.py` na kodzie podglądu Pawła `swiat/las_jasny`)
+│   ├── las_pas/  las_pas_gra/   💡 las jako wąski pas: mapa (Workspace/LasPas) i skrypty gry (Workspace/LasPasGra); od 11.12.2026 las, Bagno i Dżungla w stylu Candy Sky (`swiat/biomy/styl_candy.py` na kodzie podglądu Pawła `swiat/las_jasny`, kolory krain z referencji `assets/refs/swiat-jasny/` w `styl_candy.json`; bez ciemnych ramek obrysu — `ObrysKlockowClient` usunięty)
 │   ├── bagno_pas/  biomy/       💡 mapa Bagna jako odcinka pasa (zbudowana w Studio 17.11: Workspace/BagnoPas) i zarys biomów 2–8 — do akceptacji
 │   ├── dzwiek_gra/              💡 katalog dźwięków i muzyka stref (Workspace/DzwiekGra); od 18.11 własne utwory Bagna i Dżungli oraz muzyka walki, Strażnika i mini-gier; numery wgranych plików, część czeka na prawa gry i na wgranie
 │   ├── trening_proba/           🗃️ Training Center — ODŁOŻONE 30.11.2026 (D-192, sesja główna: trening wypada z gry, „szuflada na inną grę”); pakiet zostaje w repo, nie jest wdrażany ani sprawdzany w regresji; kod stanowisk AFK leży w `szuflada/trening_afk/` (poza Rojo)

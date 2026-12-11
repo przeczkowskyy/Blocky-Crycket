@@ -149,6 +149,18 @@ def _kolory_i_kule(cz, GJ):
     return dzielone                                      # id kuli z podziału → klocek, z którego powstała
 
 
+def _odcien(hexkol, p):
+    """Kolor z nowym odcieniem (p["odcien"] w stopniach), z najmniejszym nasyceniem i jasnością (HSV, 0–1) —
+    kraina dostaje barwę z referencji, a cienie i rozjaśnienia w obrębie części zostają."""
+    import colorsys
+    r, g, b = (int(hexkol[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
+    h, s, v = colorsys.rgb_to_hsv(r, g, b)
+    h = float(p.get("odcien", h * 360.0)) / 360.0
+    s = min(1.0, max(s, float(p.get("nasycenie_min", 0.0))))
+    v = min(1.0, max(v, float(p.get("jasnosc_min", 0.0))))
+    return "%02X%02X%02X" % tuple(int(round(x * 255)) for x in colorsys.hsv_to_rgb(h, s, v))
+
+
 def _granice(cz, kontener):
     """Odcinek krainy: od początku do końca ścieżki (z zapasem), oś pasa z płyty gruntu."""
     G = cz["grupy"]
@@ -248,11 +260,15 @@ def zastosuj(cz, biom, S=None, naruszenia=None):
     dawne = {id(c): copy.deepcopy(c) for c in cz["czesci"]}       # do sprawdzenia przerobionych kształtów
     kolejne = list(cz["czesci"])                                    # trzyma dawne wiersze (id bez powtórek)
     dzielone = _kolory_i_kule(cz, GJ)                               # wysokie korony kulis: klocek → dwie kule
-    for p in S.get("poprawki_kolorow", []):                         # beżowe głazy, ciepło-szare kamienie
+    for p in S.get("poprawki_kolorow", []):                         # beżowe głazy, szare kamienie, woda, ruiny
+        if p.get("krainy") and biom not in p["krainy"]:
+            continue
         z = {k.upper() for k in p.get("z", [])}
+        nazwy = set(p.get("nazwy", [])) | ({p["nazwa"]} if "nazwa" in p else set())
         for c in cz["czesci"]:
-            if c[14] == p["nazwa"] and (not z or c[11].upper() in z) and "/Candy/" not in cz["grupy"][c[1]]:
-                c[11] = p["kolor"]
+            if ((not nazwy or c[14] in nazwy) and (not z or c[11].upper() in z)
+                    and "/Candy/" not in cz["grupy"][c[1]]):
+                c[11] = p["kolor"] if "kolor" in p else _odcien(c[11], p)
     x0, x1 = _granice(cz, B["kontener"])
     z_sr, pole = float(B["z_sr"]), float(B["pole"])
     skala = (x1 - x0) / float(S["dlugosc_wzoru"])

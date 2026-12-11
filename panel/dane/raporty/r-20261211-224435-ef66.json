@@ -1,0 +1,19 @@
+{
+ "id": "r-20261211-224435-ef66",
+ "tytul": "Dżungla w stylu Candy Sky — w grze (przed i po obok referencji)",
+ "opis_md": "Dżungla w grze ma wygląd Candy Sky tą samą metodą co Las. **Układ krainy bez zmian**.\n\n**Co się zmieniło (porównanie z referencją `04_dzungla`)**\n- korony z kul, jasne zielenie, bez ciemnych obrysów;\n- ruiny, posadzki, świątynia i płyty ścieżki z piaskowca (wcześniej szare);\n- skały przy wodospadzie jasnoniebieskie jak w Lesie, woda turkusowa;\n- detale jak w Lesie: kępki trawy, kwiaty, grzyby, krzaki, latarnie, chorągiewki.\n\n**Sprawdzone**\n- kontrola map krótkich: 0 błędów, 0 ostrzeżeń;\n- próba Dżungli w Play: wszystkie punkty OK (brama, przelot, walki, efekty potworów, tempo ×2 i ×4, Wąż Stu Lian, Kamień Powrotu, odradzanie, 20 graczy);\n- klatka na PC przy Studio na wierzchu: średnio 16,7 ms (60 kl./s), p95 18,8 ms; z pełnym zestawem 26 potworów p95 18,2 ms.\n\n**Do zrobienia:** pomiar na telefonie (Dżungla ma 7981 części, wcześniej 5162).\n\nPlansza: u góry referencja, niżej „przed” i „po” w czterech miejscach.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-11T22:44:35+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/DzunglaPas",
+   "etykieta": "Dżungla w grze"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

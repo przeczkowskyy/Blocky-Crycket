@@ -1,0 +1,19 @@
+{
+ "id": "r-20261211-224435-d1cb",
+ "tytul": "Bagno w stylu Candy Sky — w grze (przed i po obok referencji)",
+ "opis_md": "Bagno w grze ma wygląd Candy Sky tą samą metodą co Las. **Układ krainy bez zmian**: kładki, polany walki, bramy, potwory i niewidzialne ściany są tam, gdzie były.\n\n**Co się zmieniło (porównanie z referencją `03_bagno`)**\n- korony i kulisy z kul, bez ciemnych obrysów; wierzby i mech morsko-zielone jak na referencji;\n- woda turkusowa;\n- grunt i kępy zielone jak wysepki (wcześniej duże beżowe błoto);\n- pnie i pale ciepłe brązowe (były szarawe), trzciny zielone;\n- detale jak w Lesie: kępki trawy, kwiaty, grzyby, krzaki, latarnie, chorągiewki.\n\n**Sprawdzone**\n- kontrola map krótkich: 0 błędów, 0 ostrzeżeń;\n- próba Bagna w Play: wszystkie punkty OK (brama, przelot, walki ze wszystkimi gatunkami, pomijanie, Strażnik Topieli, Kamień Powrotu, odradzanie, 20 graczy);\n- klatka na PC przy Studio na wierzchu: średnio 16,7 ms (60 kl./s), p95 18,1 ms; z pełnym zestawem 26 potworów p95 18,3 ms.\n\nCiemne ramki obrysu zniknęły ze wszystkich krain — stary skrypt obrysu jest usunięty.\n\n**Do zrobienia:** pomiar na telefonie (Bagno ma 8112 części, wcześniej 4887).\n\nPlansza: u góry referencja, niżej „przed” i „po” w czterech miejscach.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-11T22:44:35+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/BagnoPas",
+   "etykieta": "Bagno w grze"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
