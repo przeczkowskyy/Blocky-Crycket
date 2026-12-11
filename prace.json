@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-11T22:27:39+01:00",
+ "aktualizacja": "2026-12-11T22:36:14+01:00",
  "prace": [
   {
    "id": "krainy-candy-sky",
@@ -29,9 +29,10 @@
    "id": "scenki-candy",
    "tytul": "Scenki kowala i maga w stylu Candy",
    "stan": "w_toku",
+   "etap": "kod: pula efektow i obie scenki",
    "start": "2026-12-11T22:24:01+01:00",
-   "koniec_szacowany": "2026-12-11T23:24:01+01:00",
-   "aktualizacja": "2026-12-11T22:24:01+01:00",
+   "koniec_szacowany": "2026-12-11T23:31:14+01:00",
+   "aktualizacja": "2026-12-11T22:36:14+01:00",
    "obszary": [
     "src/client/ScenkaKowala.luau",
     "src/client/ScenkaMaga.luau"
