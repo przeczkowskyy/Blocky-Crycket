@@ -1,8 +1,9 @@
 {
  "czekaj": {
   "ok": true,
-  "zapis": "wyłączony (próba gry)",
+  "zapis": "włączony (magazyn próby)",
   "zgodnosc": "ok 435",
+  "klasa": "Warrior",
   "poziom": 1,
   "walki": 3,
   "rybki": 0,
@@ -12,10 +13,10 @@
  },
  "lup": {
   "przed": 0,
-  "profil": 3,
-  "poPrzegranej": 3,
-  "po": 3,
-  "ostatni": "gracz:lesny_slime:kula_slime+3"
+  "profil": 2,
+  "poPrzegranej": 2,
+  "po": 2,
+  "ostatni": "gracz:lesny_slime:kula_slime+2"
  },
  "haczyki": {
   "tokeny": {
@@ -29,7 +30,7 @@
    "mech_trolla": 4,
    "pecherz_rechotka": 4,
    "komin_ropuchy": 4,
-   "kula_slime": 13,
+   "kula_slime": 12,
    "kiel_wilka": 4,
    "grzybek_muchomornika": 4
   }
@@ -79,11 +80,12 @@
     "rare": 30
    }
   ],
+  "klasa": "Warrior",
   "skladniki": [
    {
     "kraina": "las",
     "szczescie": 1,
-    "ile": 13,
+    "ile": 12,
     "nazwa": "Kula slime'a",
     "id": "kula_slime",
     "ranga": "zwykly"
@@ -169,7 +171,7 @@
    {
     "kraina": "las",
     "szczescie": 1,
-    "ile": 13,
+    "ile": 12,
     "nazwa": "Kula slime'a",
     "id": "kula_slime",
     "ranga": "zwykly"
@@ -297,7 +299,7 @@
  },
  "blisko": {
   "rybki": 2000,
-  "odl": 5.530017375946045
+  "odl": 5.576549530029297
  },
  "wykuj": {
   "odkryty": true,
@@ -314,27 +316,29 @@
    "nowy": true,
    "koszt": 100,
    "przedmiot": {
-    "ikona": "rbxassetid://93998583205871",
+    "ikona": "rbxassetid://125177147648754",
     "kraina": "las",
     "statystyki": {
-     "bron": 4,
-     "Constitution": 3
+     "bron": 9,
+     "Strength": 2,
+     "Constitution": 2
     },
     "slot": "Weapon",
     "zalozony": false,
-    "mnoznikCiosu": 1.23,
-    "kiedy": 1796943701,
-    "poziom": 7,
-    "id": "kot_rycerz_mleczarz_miecz",
+    "mnoznikCiosu": 1.1,
+    "kiedy": 1797009035,
+    "poziom": 3,
+    "id": "kot_rycerz_targowy_miecz",
     "uid": "K1",
     "oceny": {
-     "bron": "A",
-     "Constitution": "B"
+     "bron": "C",
+     "Strength": "F",
+     "Constitution": "D"
     },
     "ulepszen": 0,
-    "rozrzut": 0.31,
-    "nazwa": "Zardzewiały Kordelas",
-    "rzadkosc": "rare",
+    "rozrzut": 0.22,
+    "nazwa": "Tasak Rzeźnika Bolka",
+    "rzadkosc": "epic",
     "mnoznik": 1
    }
   },
@@ -351,7 +355,7 @@
     {
      "kraina": "las",
      "szczescie": 1,
-     "ile": 9,
+     "ile": 8,
      "nazwa": "Kula slime'a",
      "id": "kula_slime",
      "ranga": "zwykly"
@@ -409,7 +413,7 @@
     {
      "kraina": "las",
      "szczescie": 1,
-     "ile": 13,
+     "ile": 12,
      "nazwa": "Kula slime'a",
      "id": "kula_slime",
      "ranga": "zwykly"
@@ -474,37 +478,44 @@
     "Weapon": "K1"
    },
    "przedmiot": {
-    "ikona": "rbxassetid://93998583205871",
+    "ikona": "rbxassetid://125177147648754",
     "kraina": "las",
     "statystyki": {
-     "bron": 4,
-     "Constitution": 3
+     "bron": 9,
+     "Strength": 2,
+     "Constitution": 2
     },
     "slot": "Weapon",
     "zalozony": true,
-    "mnoznikCiosu": 1.23,
-    "kiedy": 1796943701,
-    "poziom": 7,
-    "id": "kot_rycerz_mleczarz_miecz",
+    "mnoznikCiosu": 1.1,
+    "kiedy": 1797009035,
+    "poziom": 3,
+    "id": "kot_rycerz_targowy_miecz",
     "uid": "K1",
     "oceny": {
-     "bron": "A",
-     "Constitution": "B"
+     "bron": "C",
+     "Strength": "F",
+     "Constitution": "D"
     },
     "ulepszen": 0,
-    "rozrzut": 0.31,
-    "nazwa": "Zardzewiały Kordelas",
-    "rzadkosc": "rare",
+    "rozrzut": 0.22,
+    "nazwa": "Tasak Rzeźnika Bolka",
+    "rzadkosc": "epic",
     "mnoznik": 1
    }
   },
-  "poziom": 7
+  "poziom": 3
  },
  "awans": {
   "modPrzed": {
    "ok": true,
    "statystyki": {
-    "Constitution": 1
+    "Dexterity": 1,
+    "Luck": 1,
+    "Constitution": 2,
+    "Armor": 1,
+    "Strength": 1,
+    "Intelligence": 1
    },
    "mnoznik_broni": 1,
    "pasywki": [],
@@ -514,10 +525,11 @@
     "zloto": 0
    },
    "tarcza": 0.02,
-   "bron": 1,
+   "bron": 5,
    "pancerz": 2,
    "zrodla": [
-    "kowal"
+    "kowal",
+    "rasa"
    ]
   },
   "poziom": 47
@@ -531,27 +543,29 @@
     "Weapon": "K1"
    },
    "przedmiot": {
-    "ikona": "rbxassetid://93998583205871",
+    "ikona": "rbxassetid://125177147648754",
     "kraina": "las",
     "statystyki": {
-     "bron": 4,
-     "Constitution": 3
+     "bron": 9,
+     "Strength": 2,
+     "Constitution": 2
     },
     "slot": "Weapon",
     "zalozony": true,
-    "mnoznikCiosu": 1.23,
-    "kiedy": 1796943701,
-    "poziom": 7,
-    "id": "kot_rycerz_mleczarz_miecz",
+    "mnoznikCiosu": 1.1,
+    "kiedy": 1797009035,
+    "poziom": 3,
+    "id": "kot_rycerz_targowy_miecz",
     "uid": "K1",
     "oceny": {
-     "bron": "A",
-     "Constitution": "B"
+     "bron": "C",
+     "Strength": "F",
+     "Constitution": "D"
     },
     "ulepszen": 0,
-    "rozrzut": 0.31,
-    "nazwa": "Zardzewiały Kordelas",
-    "rzadkosc": "rare",
+    "rozrzut": 0.22,
+    "nazwa": "Tasak Rzeźnika Bolka",
+    "rzadkosc": "epic",
     "mnoznik": 1
    }
   },
@@ -560,14 +574,19 @@
   }
  },
  "modyfikatory": {
-  "ostatnie": "gracz:bron=3,Constitution=3",
+  "ostatnie": "gracz:bron=4,Strength=2,Constitution=2",
   "zlozenie": {
    "ok": true,
    "statystyki": {
-    "Constitution": 4
+    "Dexterity": 1,
+    "Luck": 1,
+    "Constitution": 7,
+    "Armor": 2,
+    "Strength": 6,
+    "Intelligence": 2
    },
-   "rozrzut_broni": 0.31,
-   "mnoznik_broni": 1.23,
+   "rozrzut_broni": 0.22,
+   "mnoznik_broni": 1.1,
    "pasywki": [],
    "procent": [],
    "lup": {
@@ -575,22 +594,24 @@
     "zloto": 0
    },
    "tarcza": 0.02,
-   "bron": 4,
+   "bron": 9,
    "pancerz": 2,
    "zrodla": [
     "kowal",
-    "kuznia"
+    "kuznia",
+    "rasa"
    ]
   },
   "kuznia": {
    "ok": true,
    "mod": {
-    "bron": 3,
-    "mnoznik_broni": 1.23,
+    "bron": 4,
+    "mnoznik_broni": 1.1,
     "statystyki": {
-     "Constitution": 3
+     "Strength": 2,
+     "Constitution": 2
     },
-    "rozrzut_broni": 0.31
+    "rozrzut_broni": 0.22
    },
    "kowal": {
     "Chest": {
@@ -601,17 +622,17 @@
      "Constitution": 1
     },
     "Weapon": {
-     "bron": 1
+     "bron": 5
     }
    },
-   "wyslany": "bron=3,Constitution=3",
+   "wyslany": "bron=4,Strength=2,Constitution=2",
    "kowalBezTarczy": false
   }
  },
  "walka": {
   "bron": {
-   "obrazenia": 246,
-   "rozrzut": 0.31
+   "obrazenia": 122.1,
+   "rozrzut": 0.22
   },
   "ok": true
  },
@@ -645,7 +666,7 @@
     "zalozony": false,
     "ikona": "rbxassetid://95738707845816",
     "poziom": 11,
-    "kiedy": 1796943708,
+    "kiedy": 1797009043,
     "uid": "K2",
     "oceny": {
      "pancerz": "C",
@@ -661,7 +682,12 @@
   "zlozenie": {
    "ok": true,
    "statystyki": {
-    "Constitution": 1
+    "Dexterity": 1,
+    "Luck": 1,
+    "Constitution": 5,
+    "Armor": 2,
+    "Strength": 4,
+    "Intelligence": 2
    },
    "mnoznik_broni": 1,
    "pasywki": [],
@@ -671,30 +697,31 @@
     "zloto": 0
    },
    "tarcza": 0.02,
-   "bron": 1,
+   "bron": 5,
    "pancerz": 2,
    "zrodla": [
-    "kowal"
+    "kowal",
+    "rasa"
    ]
   },
   "liczniki": {
    "wykuc": 2,
-   "skladnikow": 3,
+   "skladnikow": 2,
    "odmow": 7
   }
  },
  "konsola_kuznia": [],
- "po_stop": "- Current Studio Mode: Edit\n- Available DataModels: Edit\n- Focused DataModel in the viewport: Edit\n- Server memory usage: 1462MB.",
+ "po_stop": "- Current Studio Mode: Edit\n- Available DataModels: Edit\n- Focused DataModel in the viewport: Edit\n- Server memory usage: 1444MB.",
  "oceny": [
   [
    "K01 start",
    true,
-   "{\"ok\": true, \"zapis\": \"wyłączony (próba gry)\", \"zgodnosc\": \"ok 435\", \"poziom\": 1, \"walki\": 3, \"rybki\": 0, \"scenka\": true, \"gracz\": \"gracz\", \"rf\": \"RemoteFunction\"}"
+   "{\"ok\": true, \"zapis\": \"włączony (magazyn próby)\", \"zgodnosc\": \"ok 435\", \"klasa\": \"Warrior\", \"poziom\": 1, \"walki\": 3, \"rybki\": 0, \"scenka\": true, \"gracz\": \"gracz\", \"rf\": \"RemoteFunction\"}"
   ],
   [
    "K02 łup",
    true,
-   "{\"przed\": 0, \"profil\": 3, \"poPrzegranej\": 3, \"po\": 3, \"ostatni\": \"gracz:lesny_slime:kula_slime+3\"}"
+   "{\"przed\": 0, \"profil\": 2, \"poPrzegranej\": 2, \"po\": 2, \"ostatni\": \"gracz:lesny_slime:kula_slime+2\"}"
   ],
   [
    "K03 haczyki",
@@ -719,32 +746,32 @@
   [
    "K06 wykuj",
    true,
-   "{\"przedmiot\": {\"ikona\": \"rbxassetid://93998583205871\", \"kraina\": \"las\", \"statystyki\": {\"bron\": 4, \"Constitution\": 3}, \"slot\": \"Weapon\", \"zalozony\": false, \"mnoznikCiosu\": 1.23, \"kiedy\": 1796943701, \"poziom\": 7, \"id\": \"kot_rycerz_mleczarz_miecz\", \"uid\": \"K1\", \"oceny\": {\"bron\": \"A\", \"Constitution\": \"B\"}, \"ulepszen\": 0, \"rozrzut\": 0.31, \"nazwa\": \"Zardzewiały Kordelas\", \"rzadkosc\": \"rare\", \"mnoznik\": 1}, \"nowy\": true, \"rybki\": [2000, 1900], \"blisko\": {\"rybki\": 2000, \"odl\": 5.530017375946045}}"
+   "{\"przedmiot\": {\"ikona\": \"rbxassetid://125177147648754\", \"kraina\": \"las\", \"statystyki\": {\"bron\": 9, \"Strength\": 2, \"Constitution\": 2}, \"slot\": \"Weapon\", \"zalozony\": false, \"mnoznikCiosu\": 1.1, \"kiedy\": 1797009035, \"poziom\": 3, \"id\": \"kot_rycerz_targowy_miecz\", \"uid\": \"K1\", \"oceny\": {\"bron\": \"C\", \"Strength\": \"F\", \"Constitution\": \"D\"}, \"ulepszen\": 0, \"rozrzut\": 0.22, \"nazwa\": \"Tasak Rzeźnika Bolka\", \"rzadkosc\": \"epic\", \"mnoznik\": 1}, \"nowy\": true, \"rybki\": [2000, 1900], \"blisko\": {\"rybki\": 2000, \"odl\": 5.576549530029297}}"
   ],
   [
    "K07a bez wymogu poziomu",
    true,
-   "{\"uid\": \"K1\", \"wynik\": {\"ok\": true, \"zalozone\": {\"Weapon\": \"K1\"}, \"przedmiot\": {\"ikona\": \"rbxassetid://93998583205871\", \"kraina\": \"las\", \"statystyki\": {\"bron\": 4, \"Constitution\": 3}, \"slot\": \"Weapon\", \"zalozony\": true, \"mnoznikCiosu\": 1.23, \"kiedy\": 1796943701, \"poziom\": 7, \"id\": \"kot_rycerz_mleczarz_miecz\", \"uid\": \"K1\", \"oceny\": {\"bron\": \"A\", \"Constitution\": \"B\"}, \"ulepszen\": 0, \"rozrzut\": 0.31, \"nazwa\": \"Zardzewiały Kordelas\", \"rzadkosc\": \"rare\", \"mnoznik\": 1}}, \"poziom\": 7}"
+   "{\"uid\": \"K1\", \"wynik\": {\"ok\": true, \"zalozone\": {\"Weapon\": \"K1\"}, \"przedmiot\": {\"ikona\": \"rbxassetid://125177147648754\", \"kraina\": \"las\", \"statystyki\": {\"bron\": 9, \"Strength\": 2, \"Constitution\": 2}, \"slot\": \"Weapon\", \"zalozony\": true, \"mnoznikCiosu\": 1.1, \"kiedy\": 1797009035, \"poziom\": 3, \"id\": \"kot_rycerz_targowy_miecz\", \"uid\": \"K1\", \"oceny\": {\"bron\": \"C\", \"Strength\": \"F\", \"Constitution\": \"D\"}, \"ulepszen\": 0, \"rozrzut\": 0.22, \"nazwa\": \"Tasak Rzeźnika Bolka\", \"rzadkosc\": \"epic\", \"mnoznik\": 1}}, \"poziom\": 3}"
   ],
   [
    "K07 załóż → Modyfikatory",
    true,
-   "{\"poziom\": 47, \"modKuzni\": {\"bron\": 3, \"mnoznik_broni\": 1.23, \"statystyki\": {\"Constitution\": 3}, \"rozrzut_broni\": 0.31}, \"kowal\": {\"Chest\": {\"pancerz\": 2}, \"OffHand\": {\"tarcza\": 0.02, \"Constitution\": 1}, \"Weapon\": {\"bron\": 1}}, \"bronPrzed\": 1, \"bronPo\": 4, \"zrodla\": [\"kowal\", \"kuznia\"]}"
+   "{\"poziom\": 47, \"modKuzni\": {\"bron\": 4, \"mnoznik_broni\": 1.1, \"statystyki\": {\"Strength\": 2, \"Constitution\": 2}, \"rozrzut_broni\": 0.22}, \"kowal\": {\"Chest\": {\"pancerz\": 2}, \"OffHand\": {\"tarcza\": 0.02, \"Constitution\": 1}, \"Weapon\": {\"bron\": 5}}, \"bronPrzed\": 5, \"bronPo\": 9, \"zrodla\": [\"kowal\", \"kuznia\", \"rasa\"]}"
   ],
   [
    "K07c walka z bronią z kuźni",
    true,
-   "{\"bron\": {\"obrazenia\": 246, \"rozrzut\": 0.31}, \"ok\": true}"
+   "{\"bron\": {\"obrazenia\": 122.1, \"rozrzut\": 0.22}, \"ok\": true}"
   ],
   [
    "K07b zdejmij",
    true,
-   "{\"bron\": 1, \"zrodla\": [\"kowal\"]}"
+   "{\"bron\": 5, \"zrodla\": [\"kowal\", \"rasa\"]}"
   ],
   [
    "K08 wykuj z ziarnem",
    true,
-   "{\"przedmiot\": {\"kraina\": \"bagno\", \"statystyki\": {\"pancerz\": 5, \"Luck\": 5}, \"slot\": \"Helmet\", \"zalozony\": false, \"ikona\": \"rbxassetid://95738707845816\", \"poziom\": 11, \"kiedy\": 1796943708, \"uid\": \"K2\", \"oceny\": {\"pancerz\": \"C\", \"Luck\": \"B\"}, \"ulepszen\": 0, \"id\": \"bagno_komarnik_helm\", \"nazwa\": \"Hełm z Moskitierą\", \"rzadkosc\": \"common\", \"mnoznik\": 1}, \"liczniki\": {\"wykuc\": 2, \"skladnikow\": 3, \"odmow\": 7}}"
+   "{\"przedmiot\": {\"kraina\": \"bagno\", \"statystyki\": {\"pancerz\": 5, \"Luck\": 5}, \"slot\": \"Helmet\", \"zalozony\": false, \"ikona\": \"rbxassetid://95738707845816\", \"poziom\": 11, \"kiedy\": 1797009043, \"uid\": \"K2\", \"oceny\": {\"pancerz\": \"C\", \"Luck\": \"B\"}, \"ulepszen\": 0, \"id\": \"bagno_komarnik_helm\", \"nazwa\": \"Hełm z Moskitierą\", \"rzadkosc\": \"common\", \"mnoznik\": 1}, \"liczniki\": {\"wykuc\": 2, \"skladnikow\": 2, \"odmow\": 7}}"
   ],
   [
    "K09 konsola",

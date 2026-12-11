@@ -442,10 +442,10 @@ class TestRegul(unittest.TestCase):
                     self.assertGreater(LK.wartosc_oceny(D, pid, r, "dzungla", "bron", K[i], False), e["statystyki"]["bron"])
 
     def test_4h_ulepszanie_na_kole(self):
-        """D-245: losowanie od F po jednym stopniu, pudło niczego nie zabiera, komplet trafień daje ocenę docelową."""
+        """D-245, D-270: losowanie od obecnej oceny po jednym stopniu, pudło niczego nie zabiera, komplet trafień daje ocenę docelową."""
         G = D["oceny"]
         K = G["kolejnosc"]
-        self.assertEqual(G["start"], "F")
+        self.assertEqual(G["start"], "obecna")
         pid = "dzungla_kij_do_selfie"
         dane = LK.nowe(D)
         dane["egzemplarze"] = [
@@ -463,24 +463,24 @@ class TestRegul(unittest.TestCase):
         self.assertEqual(LK.plan_ulepszenia(D, dane, "K9", "bron", "A"), (False, "nie_masz"))
         ok, pl = LK.plan_ulepszenia(D, dane, "K1", "bron", "A")
         self.assertTrue(ok)
-        self.assertEqual(pl["kroki"], ["F", "D", "C", "B"])          # zawsze od F, choć statystyka ma już C
+        self.assertEqual(pl["kroki"], ["C", "B"])                    # D-270: od oceny, którą statystyka już ma (C)
         self.assertEqual(pl["szanse"], [G["szansaAwansu"][o] for o in pl["kroki"]])
-        self.assertAlmostEqual(pl["szansa"], math.prod(G["szansaAwansu"][o] for o in ["F", "D", "C", "B"]), places=4)
-        self.assertEqual(pl["kosztMaks"], 4 * G["kosztRolki"]["dzungla"])
+        self.assertAlmostEqual(pl["szansa"], math.prod(G["szansaAwansu"][o] for o in ["C", "B"]), places=4)
+        self.assertEqual(pl["kosztMaks"], 2 * G["kosztRolki"]["dzungla"])
         self.assertGreater(pl["potem"], pl["teraz"])
         # komplet trafień
-        w, sukces, prz = LK.ulepsz(D, dane, pl, [0.0, 0.5, 0.69, 0.5499])
+        w, sukces, prz = LK.ulepsz(D, dane, pl, [0.0, G["szansaAwansu"]["B"] - 0.0001])
         self.assertTrue(sukces)
         self.assertEqual([(p["z"], p["na"], p["trafiona"]) for p in prz],
-                         [("F", "D", True), ("D", "C", True), ("C", "B", True), ("B", "A", True)])
+                         [("C", "B", True), ("B", "A", True)])
         e = w["egzemplarze"][0]
         self.assertEqual((e["oceny"]["bron"], e["statystyki"]["bron"], e["ulepszen"]), ("A", pl["potem"], 1))
         self.assertEqual((e["oceny"]["Luck"], e["statystyki"]["Luck"]), ("F", 6))    # inne statystyki bez zmian
         self.assertEqual(w["zalozone"], {"Weapon": "K1"})
         self.assertEqual(dane["egzemplarze"][0]["oceny"]["bron"], "C")                # wejście nietknięte
         # pudło na każdej rolce: nic się nie zmienia, przebieg kończy się na pudle
-        for k in range(4):
-            losy = [0.0] * k + [0.9999] + [0.0] * (3 - k)
+        for k in range(2):
+            losy = [0.0] * k + [0.9999] + [0.0] * (1 - k)
             w, sukces, prz = LK.ulepsz(D, dane, pl, losy)
             self.assertFalse(sukces)
             self.assertEqual(len(prz), k + 1)
@@ -496,7 +496,7 @@ class TestRegul(unittest.TestCase):
         self.assertEqual(LK.plan_ulepszenia(D, w3, "K1", "Luck", "SSS"), (False, "ocena_maks"))
         # częstość kompletu trafień ≈ łączna szansa
         los = random.Random(77)
-        traf = sum(1 for _ in range(20000) if LK.ulepsz(D, dane, pl, [los.random() for _ in range(4)])[1])
+        traf = sum(1 for _ in range(20000) if LK.ulepsz(D, dane, pl, [los.random() for _ in range(2)])[1])
         self.assertAlmostEqual(traf / 20000, pl["szansa"], delta=0.012)
 
     def test_4f_enchanter(self):

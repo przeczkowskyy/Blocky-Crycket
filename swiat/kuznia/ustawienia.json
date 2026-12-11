@@ -165,7 +165,7 @@
     "wartosc": {"las": 2, "bagno": 4, "dzungla": 6}
   },
   "oceny": {
-    "_komentarz": "D-245 (Paweł 7.12.2026; liczby to propozycja agenta — pytanie 185). Każda statystyka egzemplarza ma ocenę z kolejnosc. Wartość = baza przedmiotu × mnożnik rzadkości × mnoznik[ocena], zaokrąglona (tarcza w punktach procentowych). Przy wykuciu ocenę każdej statystyki losuje serwer według wagiWykucia. Ulepszanie u kowala: gracz wybiera statystykę i ocenę docelową; koło losuje od oceny start („F” = zawsze od F, „obecna” = od obecnej oceny) po jednym stopniu, szansa stopnia = szansaAwansu[ocena, z której wychodzi]; każda rolka kosztuje kosztRolki[kraina] Rybek; pierwsze pudło kończy próbę i przedmiot zostaje bez zmian; komplet trafień daje ocenę docelową. Łączna szansa od F: D 92%, C 75%, B 53%, A 29%, S 12%, SS 3,3%, SSS 0,6%.",
+    "_komentarz": "D-245 (Paweł 7.12.2026; liczby to propozycja agenta — pytanie 185). Każda statystyka egzemplarza ma ocenę z kolejnosc. Wartość = baza przedmiotu × mnożnik rzadkości × mnoznik[ocena], zaokrąglona (tarcza w punktach procentowych). Przy wykuciu ocenę każdej statystyki losuje serwer według wagiWykucia. Ulepszanie u kowala: gracz wybiera statystykę i ocenę docelową; koło losuje od oceny start („F” = zawsze od F, „obecna” = od obecnej oceny) po jednym stopniu, szansa stopnia = szansaAwansu[ocena, z której wychodzi]; każda rolka kosztuje kosztRolki[kraina] Rybek; pierwsze pudło kończy próbę i przedmiot zostaje bez zmian; komplet trafień daje ocenę docelową. Od D-270 start = obecna ocena (szanse stopnia w szansaAwansu).",
     "kolejnosc": ["F", "D", "C", "B", "A", "S", "SS", "SSS"],
     "mnoznik": {"F": 1.0, "D": 1.1, "C": 1.2, "B": 1.3, "A": 1.45, "S": 1.6, "SS": 1.8, "SSS": 2.0},
     "mnoznikCiosu": {"F": 1.0, "D": 1.05, "C": 1.1, "B": 1.16, "A": 1.23, "S": 1.31, "SS": 1.4, "SSS": 1.5},
@@ -173,9 +173,10 @@
     "wagiWykucia": {"F": 18, "D": 24, "C": 23, "B": 17, "A": 10, "S": 5.5, "SS": 2, "SSS": 0.5},
     "losoweStatystyki": true,
     "_balans": "Paweł 10.12.2026 (D-269): szanse łagodniejsze (B lub lepiej 35% zamiast 22%); mnoznik jak w propozycji Karola (F ×1 — ocena F nigdy nie osłabia przedmiotu, każda wyższa go wzmacnia); losoweStatystyki = statystyki dodatkowe losowane przy wykuciu (bez powtórzeń, także ze statystyką dodatkową); mnoznikCiosu = ocena obrażeń broni mnoży cały cios w walce (łagodniej niż statystyki, średnio ok. ×1,1); rozrzutBroni = każda wykuta broń losuje własny rozrzut ciosu ±min…±max (średnia ta sama, wąski albo szeroki przedział).",
-    "szansaAwansu": {"F": 0.95, "D": 0.88, "C": 0.78, "B": 0.66, "A": 0.52, "S": 0.40, "SS": 0.28},
+    "szansaAwansu": {"F": 0.90, "D": 0.80, "C": 0.65, "B": 0.50, "A": 0.35, "S": 0.22, "SS": 0.12},
     "kosztRolki": {"las": 15, "bagno": 40, "dzungla": 75},
-    "start": "F",
+    "start": "obecna",
+    "_start": "D-270 (Karol 11.12.2026): koło zaczyna od oceny, którą statystyka już ma (A → S = jedna rolka z A), nie od F; szanse stopnia przeważone (propozycja agenta z D-270, wdrożona na prośbę Pawła 11.12): F 90%, D 80%, C 65%, B 50%, A 35%, S 22%, SS 12% — średnio rolek A→S ok. 3, S→SS ok. 4,5, SS→SSS ok. 8.",
     "celWydatku": "ulepszenie"
   },
   "enchanter": {
