@@ -1,0 +1,13 @@
+{
+ "id": "r-20261211-121032-ffbd",
+ "tytul": "Błędy UI: okna od razu z kompletem grafik, zakładanie przedmiotu bez zacięcia",
+ "opis_md": "**Co naprawione:** dwa błędy UI zgłoszone przez Karola 11.12 — okna nie pokazywały wszystkich elementów od razu, a po założeniu albo zdjęciu przedmiotu gra się zacinała.\n\n**Okna**\n- Przy pierwszym otwarciu okna część grafik (tła, zakładki, przycisk zamknięcia, sylwetki slotów) doczytywała się dopiero po 0,4–0,5 s. W ekwipunku spóźniało się 20 z 26 obrazków.\n- Przyczyna: wstępne wczytywanie grafik startowało, zanim okna trafiły do gracza, i nie widziało części Candy Sky ustawianych z kodu. Podgrzewało 696 obrazków, ale z widocznych w oknach najwyżej co piąty.\n- Po poprawce 927 obrazków jest gotowych, zanim gracz otworzy pierwsze okno; komplet grafik widać w jedną–dwie klatki.\n\n**Zakładanie i zdejmowanie przedmiotu**\n- Każda zmiana stroju buduje kota w świecie od nowa. W Studio wzór kota niósł ok. 10 tys. zbędnych obiektów animacji, więc każda budowa dawała zaciętą klatkę (ok. 0,23 s).\n- Kot jest teraz kopiowany z lekkiego wzoru. W opublikowanej grze serwer usuwa te obiekty od 10.12, więc tam budowa kota z pełną zbroją trwa 6–10 ms.\n\n**Na co uważać**\n- Pomiar jest ze Studio na komputerze. Na prawdziwym telefonie nie mierzyłem.\n- Gdy komputerowi brakuje wolnej pamięci (dziś 2,2 GB z 15,8), silnik po ok. 20 s zwalnia część rozgrzanych grafik. Sklep i drzewko otwarte dopiero po dłuższej chwili znów doczytały wtedy 6–12 obrazków (ok. 0,4 s). Nie trzymam grafik w pamięci na siłę, bo na słabym telefonie mogłoby to wyrzucić grę. Rozstrzygnie próba na telefonie.\n- Jeśli po tej publikacji przy zakładaniu nadal coś zacina w grze na telefonie albo komputerze, potrzebuję wiedzieć, na jakim przedmiocie (zwykły czy wykuty) — wymiana wykutego na wykuty przebiera kota dwa razy z rzędu.\n- W kuźni 30 obrazków leży poza widocznym obszarem listy i wczytuje się dopiero przy przewinięciu.\n\n**Do Pawła:** zmieniłem Twój skrypt wstępnego wczytywania grafik na wyraźne polecenie Karola; plików okien i synchronizacji z kuźnią nie ruszałem. Pytanie w panelu: „wczytywanie grafik okien przebudowane na polecenie Karola” (zostaje / zostaje, ale dalej tylko Ty / cofnąć).\n\n**Sprawdzone:** próby Play przed i po (osiem okien, pierwsze i drugie otwarcie, zdjęcie i założenie zbroi prawdziwym dwuklikiem), kontrola kota (animacja gra, strój się zmienia), konsola bez błędów. Gra opublikowana 11.12 o 12:00. Próbę można powtórzyć poleceniem `python -B tools/studio/ui_okna_proba_play.py <folder poza repo>`.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-11T12:10:32+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
