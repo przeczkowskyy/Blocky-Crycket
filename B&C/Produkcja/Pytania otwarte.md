@@ -2311,5 +2311,5 @@ Szczegóły: przyczyny i pomiary we wpisie Dziennika z 11.12 (12:00). Skrypt sam
 - (a) tylko szkatułki u maga; (b) szkatułki u maga, a Strażnicy dają darmową szkatułkę swojej krainy; (c) tylko łup ze Strażników.
 Gra: bc
 
-Szczegóły: cała propozycja (45 sztuk, liczby, łączenie duplikatów +1…+5 także dla broni, dwie wersje scenki) w [[Biżuteria — szkatułki, lista i łączenie duplikatów]]. Zdanie agenta (D-114): (b) — zostaje pomysł Pawła i powód Karola, żeby wracać do Strażników. Waluta szkatułek tylko Rybki; za Diamenty albo Robux to płatne losowanie (`PolicyService`, osobna decyzja). Zmienię zdanie, jeśli Strażnicy dostaną inny stały łup, który wystarczy jako powód powrotu.
+Szczegóły: cała propozycja (33 sztuki, liczby, łączenie duplikatów +1…+5 także dla broni, dwie wersje scenki) w [[Biżuteria — szkatułki, lista i łączenie duplikatów]]. Zdanie agenta (D-114): (b) — zostaje pomysł Pawła i powód Karola, żeby wracać do Strażników. Waluta szkatułek tylko Rybki; za Diamenty albo Robux to płatne losowanie (`PolicyService`, osobna decyzja). Zmienię zdanie, jeśli Strażnicy dostaną inny stały łup, który wystarczy jako powód powrotu.
 **Odpowiedź:**
