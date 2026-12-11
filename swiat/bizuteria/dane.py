@@ -17,6 +17,9 @@ import logika_bizuterii as L  # noqa: E402
 
 ZRODLA = os.path.join(TU, "zrodla")
 PLIK = os.path.join(ZRODLA, "DaneBizuterii.luau")
+# mapa ikon dla okna u maga (klient): id sztuki / sakwy krainy -> rbxassetid z assets/manifest.json
+PLIK_IKON = os.path.join(REPO, "src", "shared", "IkonyBizuterii.luau")
+WOREK = {"las": "BizWorekLas", "bagno": "BizWorekBagno", "dzungla": "BizWorekDzungla"}
 
 
 class BladDanych(Exception):
@@ -146,7 +149,39 @@ def tekst():
             % (skrot, tresc, skrot)), skrot, D
 
 
+def tekst_ikon():
+    m = _json(os.path.join(REPO, "assets", "manifest.json"))
+    a = m.get("assets", m)
+    ust = _json(os.path.join(TU, "ustawienia.json"))
+    brak = []
+
+    def id_(nazwa):
+        v = (a.get(nazwa) or {}).get("roblox_image")
+        if not v:
+            brak.append(nazwa)
+            return ""
+        return "rbxassetid://%s" % v
+
+    w = ["-- WYGENEROWANE przez swiat/bizuteria/dane.py z assets/manifest.json — nie edytuj ręcznie",
+         "-- Ikony biżuterii (D-271) i sakiew krain dla okna u maga.", "return {", "\tPrzedmioty = {"]
+    for p in ust["przedmioty"]:
+        w.append('\t\t%s = "%s",' % (p["id"], id_(p["id"])))
+    w.append("\t},")
+    w.append("\tSakwy = {")
+    for k in ust["krainy"]["kolejnosc"]:
+        w.append('\t\t%s = "%s",' % (k, id_(WOREK[k])))
+    w += ["\t},", "}", ""]
+    if brak:
+        raise BladDanych("brak roblox_image w manifeście: " + ", ".join(brak))
+    return "\n".join(w)
+
+
 def main(argv):
+    ti = tekst_ikon()
+    if "--sprawdz" not in argv:
+        with open(PLIK_IKON, "w", encoding="utf-8", newline="\n") as f:
+            f.write(ti)
+        print("IkonyBizuterii.luau zapisane")
     t, skrot, D = tekst()
     if "--sprawdz" in argv:
         stare = open(PLIK, encoding="utf-8").read() if os.path.isfile(PLIK) else ""

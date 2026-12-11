@@ -70,6 +70,11 @@ local toast = Rama.napis(panel, "", { AnchorPoint = SRODEK, Position = P(960, 98
 local toastStroke = toast:FindFirstChildOfClass("UIStroke") :: UIStroke
 toastStroke.Transparency = 1
 local toastId = 0
+-- części ramy i toast zostają na obu zakładkach; reszta dzieci panelu (zbudowana niżej) to strona ENCHANT
+local wspolne: { [Instance]: boolean } = {}
+for _, c in ipairs(panel:GetChildren()) do
+	wspolne[c] = true
+end
 local function say(s: string)
 	toastId += 1
 	local my = toastId
@@ -156,6 +161,68 @@ Rama.napis(pytajnik, "?", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5
 local ksiega = okraglyGuzik(1616, KZ.GuzikFioletowy, "SPELLS")
 new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.EnchanterKsiega or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
 	Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.64, 0.64), ZIndex = 6 }, ksiega)
+
+------------------------------------------------------------ zakładki ENCHANT | JEWELRY (biżuteria z sakiew, D-271)
+local stronaEnchant: { GuiObject } = {}
+for _, c in ipairs(panel:GetChildren()) do
+	if not wspolne[c] and c:IsA("GuiObject") then
+		table.insert(stronaEnchant, c)
+	end
+end
+local Bizu = require(script.Parent:WaitForChild("StronaBizuterii")) :: any
+local bizu = Bizu.zbuduj({ panel = panel, P = P, scena = scena, pokazOkno = pokazOkno, say = say,
+	zajete = function()
+		return zajete
+	end,
+	ustawZajete = function(v: boolean)
+		zajete = v
+	end })
+local function zakladkaGuzik(tekst: string, pos: UDim2): ImageButton
+	local b = new("ImageButton", { BackgroundTransparency = 1, Image = Kit.Drzewko.ZakladkaNiebieska, ScaleType = Enum.ScaleType.Fit, AutoButtonColor = false,
+		AnchorPoint = SRODEK, Position = pos, Size = rozm(214, 60), ZIndex = 6, Visible = false }, panel)
+	Rama.napis(b, tekst, { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.8, 0.6), ZIndex = 7 }, 32, 3)
+	Rama.sprezyna(b)
+	return b
+end
+local tabEnchant = zakladkaGuzik("ENCHANT", P(242, 143))
+local tabJewelry = zakladkaGuzik("JEWELRY", P(474, 143))
+local naBizuterii = false
+local tytulLbl = panel:FindFirstChild("Title") :: TextLabel?
+local function ustawStrone(bizuteria: boolean)
+	naBizuterii = bizuteria and Bizu.dostepna()
+	tabEnchant.Image = if naBizuterii then Kit.Drzewko.ZakladkaNiebieska else Kit.Drzewko.ZakladkaZolta
+	tabJewelry.Image = if naBizuterii then Kit.Drzewko.ZakladkaZolta else Kit.Drzewko.ZakladkaNiebieska
+	for _, c in ipairs(stronaEnchant) do
+		c.Visible = not naBizuterii
+	end
+	if tytulLbl then
+		tytulLbl.Text = if naBizuterii then "JEWELRY" else "ENCHANTER"
+	end
+	if naBizuterii then
+		bizu.pokaz()
+	else
+		bizu.ukryj()
+	end
+end
+tabEnchant.Activated:Connect(function()
+	if not zajete and naBizuterii then
+		L.sound("tick", 0.3, 1.1)
+		ustawStrone(false)
+	end
+end)
+tabJewelry.Activated:Connect(function()
+	if not zajete and not naBizuterii then
+		L.sound("tick", 0.3, 1.1)
+		ustawStrone(true)
+	end
+end)
+-- zakładki widać tylko, gdy serwer biżuterii działa (ReplicatedStorage/Bizuteria)
+task.spawn(function()
+	if RS:WaitForChild("Bizuteria", 60) then
+		tabEnchant.Visible, tabJewelry.Visible = true, true
+		ustawStrone(naBizuterii)
+	end
+end)
 
 ------------------------------------------------------------ rysowanie
 local function rysuj()
@@ -542,6 +609,9 @@ local function open()
 	pokazOkno(true)
 	r.otworz()
 	rysuj()
+	if naBizuterii then
+		bizu.pokaz()
+	end
 end
 local function przelaczOkno()
 	if r.otwarte() then
@@ -576,6 +646,9 @@ task.spawn(function()
 		okna.Event:Connect(function(id)
 			if id == "enchanter" then
 				open()
+			elseif id == "bizuteria" then
+				open()
+				ustawStrone(true)
 			end
 		end)
 	end

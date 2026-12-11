@@ -84,6 +84,17 @@ Paweł 11.12 (poprawka): na każdy typ 4 Common, 3 Rare, 2 Epic, 1 Legendary i 1
 - **Siła:** każdy poziom +10% bazowych statystyk przedmiotu (co najmniej +1 na statystykę), czyli +5 = +50%. Liczy się od wartości bez oceny, więc ulepszanie ocen i łączenie się nie mnożą.
 - **Wygląd:** nazwa z przedrostkiem `+2 Kieł Szczura na Rzemyku`, premia w nawiasie przy każdej statystyce (`STR 12 (+2)`, bez sumowania w liczbie głównej), cyfra `+2` w prawym górnym rogu kafelka w EQ.
 
+## Stan implementacji (11.12.2026, agent Pawła)
+- [x] 33 ikony i 3 sakwy krain wgrane do Roblox (manifest, `src/shared/IkonyBizuterii.luau`).
+- [x] Model i animacja sakwy w Blenderze (`swiat/bizuteria_scenka/sakwa_blender.py`, klucze `wynik/sakwa_anim.json`).
+- [x] Serwer `Workspace/Bizuteria` (losowanie, gwarancja Epic przy x10, łączenie +1…+5, Rybki, Modyfikatory walki, darmowa sakwa od Strażnika) — próba Play 7/7.
+- [x] Zakładka **JEWELRY** w oknie maga (`src/client/StronaBizuterii.luau`): kolekcja 33 sztuk z filtrami, sakwy Forest / Swamp / Jungle, x1 / x2 / x5 / x10 z ceną, OPEN FREE, CHANCES i RULES, karta sztuki z egzemplarzami i EQUIP / UNEQUIP. Sprawdzone w Play (x10 = 1080 Rybek, darmowa = 0).
+- [x] Scenka otwarcia w oknie (2D): sakwa spada, trzęsie się coraz mocniej, poświata przechodzi przez barwy rzadkości, wybuch, karta albo plansza YOU GOT. Na x5 i x10 sztuki pojawiają się po kolei na jednej planszy, bez osobnej scenki dla każdej sakwy.
+- [ ] Scenka 3D sakwy w świecie u maga (siatka sakwy ze szkieletem + klucze z Blendera; wymaga wgrania modelu).
+- [ ] Sloty Amulet / Ring / Trinket w oknie EQ (dziś zakłada się w karcie sztuki u maga) i znak `+N` na kafelku w EQ.
+- [ ] Koło ocen biżuterii u kowala; łączenie broni MERGE.
+- [ ] Premie ⚙ (obrażenia, krytyk, unik, pełna mana) — czekają na silnik walki Karola, w oknie z dopiskiem „soon”.
+
 ## 5. Kolejność po akceptacji
 1. Ikony 33 sztuk w Higgsfield (`nano_banana_2_1`, trzy arkusze — po jednym na typ, 11 ikon, jeden wariant) i części okna w Candy Sky (jeden arkusz).
 2. Modele szkatułki i woreczka oraz obie scenki w Blenderze (wzór ruchu z filmów referencyjnych z internetu, bez generowania), film porównawczy — Paweł wybiera jedną.

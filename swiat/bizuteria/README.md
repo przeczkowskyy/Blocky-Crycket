@@ -1,6 +1,8 @@
 # Biżuteria z sakiew u maga (D-271)
 
-Status: **serwer wdrożony w Studio 11.12.2026** (próba Play 7/7). Okno u maga i scenka sakwy w grze — w toku.
+Status: **serwer i zakładka JEWELRY u maga wdrożone w Studio 11.12.2026** (próba Play 7/7, okno sprawdzone w Play —
+zrzuty w `testy/zrzuty/`). Klient: `src/client/StronaBizuterii.luau` (strona w `OknoEnchanteraClient`), ikony
+`src/shared/IkonyBizuterii.luau` (generuje `dane.py` z manifestu). Scenka 3D sakwy w świecie — w toku.
 Spec i lista 33 sztuk: `B&C/Gra/Biżuteria — szkatułki, lista i łączenie duplikatów.md`. Model i animacja sakwy:
 `swiat/bizuteria_scenka/` (`sakwa_blender.py`, klucze ruchu `wynik/sakwa_anim.json`).
 

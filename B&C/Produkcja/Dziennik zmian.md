@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-11 22:30 · Claude Code u Pawła (biżuteria D-271: sakwa, serwer, zakładka JEWELRY u maga)
+- **Paweł (czat):** „wybieram sakwę… dopracujmy jej model w oparciu o te referencje… animacje też… i rób też resztę, okno szkatułek itp”. Wybór zapisany pod D-271 w [[Rejestr decyzji]].
+- **Sakwa:** nowy model (bryła z profilu, falbana, emblemat krainy, skręcony sznur z węzłem, moneta i klejnot), cieniowanie toon z obrysem, szkielet zgodny z Roblox, animacja 140 klatek z poświatą, falą i kulą; klucze ruchu w JSON (`swiat/bizuteria_scenka/sakwa_blender.py`, `sakwa.py`).
+- **Serwer `Workspace/Bizuteria`:** sakwy x1 / x2 / x5 / x10 (x10 w cenie 9 z gwarancją Epic), łączenie duplikatów +1…+5, Rybki przez `WydajZloto` (nowe źródło `Bizuteria` w `swiat/stan_gracza/dane.py`), statystyki założonych sztuk do walki przez `Modyfikatory`, darmowa sakwa od Strażnika. Próba Play 7/7.
+- **Zakładka JEWELRY w oknie maga:** kolekcja 33 sztuk (cienie ze znakiem zapytania), sakwy krain, ceny, OPEN FREE, szanse, zasady, scenka otwarcia 2D, karta wyniku albo plansza YOU GOT, karta sztuki z EQUIP. Wdrożone do Studio bez Rojo, sprawdzone w Play ze znacznikiem próby; zrzuty wysłane Pawłowi.
+- **Wgrane do Roblox (zgoda Pawła na grafiki biżuterii):** 33 ikony i 3 sakwy krain.
+- Do zrobienia: scenka 3D sakwy w świecie, sloty w EQ, koło ocen, MERGE broni; premie ⚙ czekają na silnik walki Karola.
+- Pliki: `swiat/bizuteria/**`, `swiat/bizuteria_scenka/**`, `src/client/StronaBizuterii.luau`, `src/client/OknoEnchanteraClient.client.luau`, `src/shared/IkonyBizuterii.luau`, `swiat/stan_gracza/dane.py`, `tools/publikacja_bc.json`, `assets/manifest.json`; notatki [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zadania]], [[Rejestr decyzji]].
+
 ## 2026-12-11 18:40 · Claude Code u Pawła (biżuteria D-271: dwie wersje scenki otwierania)
 - **Polecenie Pawła:** „zrób w 2 wersjach, żebym mógł sobie to porównać i wybrać jedną” — scenka u maga: szkatułka albo woreczek na stole, z którego wychodzi światło i kula w kolorze rzadkości.
 - **Zrobione (Blender, kodem, bez generacji):** A — szkatułka: spada ze zgnieceniem, kluczyk obraca się 3 razy (przy każdym podskok), szkatułka trzęsie się coraz mocniej, przez szparę bije światło, wieko odskakuje z nadmiarem, wylatuje kula z promieniami i iskrami. B — woreczek: spada, kokarda się rozwiązuje i sznurek zsuwa, woreczek drży, nadyma się i śmiesznie flaczeje na bok, z szyjki bije światło i wylatuje kula. Rytm wzorowany na dobrych otwarciach skrzynek (napięcie → podpowiedź koloru → wybuch światła → nagroda). Film porównawczy wysłany Pawłowi na telefon; czeka na wybór A/B.
