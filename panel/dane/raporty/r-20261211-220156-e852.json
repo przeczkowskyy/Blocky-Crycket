@@ -1,0 +1,25 @@
+{
+ "id": "r-20261211-220156-e852",
+ "tytul": "Biżuteria: napięcie w scenie sakwy (TAP!, napisy rzadkości, konfetti)",
+ "opis_md": "Na prośbę Pawła scenka sakwy buduje teraz napięcie. Pod sakwą jest napis **TAP!**: stuknięcie podbija sakwę, sypie iskry i przybliża kamerę, a dźwięk idzie coraz wyżej. Kto nie stuka, sakwa stuka sama.\n\nNapis rzadkości przeskakuje **COMMON → RARE! → EPIC! → LEGENDARY!**, z błyskiem ekranu w barwie rzadkości. Wzorem był Starr Drop z Brawl Stars. Napis nigdy nie pokazuje więcej, niż naprawdę wypadło. **Unique** wyskakuje dopiero przy wybuchu jako tęczowa niespodzianka.\n\nPrzy wybuchu: stop-klatka, wielki napis na środku, gwiazdki i konfetti od Legendary. Sprawdzone w Play: Legendary, Unique i Epic, konsola czysta. W filmie nie ma dźwięku.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-11T22:01:56+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/ScenkaSakwy.luau",
+   "etykieta": "Scenka sakwy"
+  },
+  {
+   "typ": "notatka",
+   "cel": "Biżuteria — szkatułki, lista i łączenie duplikatów",
+   "etykieta": "Biżuteria — szkatułki, lista i łączenie duplikatów"
+  }
+ ],
+ "zrzuty": [],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}
