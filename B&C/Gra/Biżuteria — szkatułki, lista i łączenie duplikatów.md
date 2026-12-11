@@ -18,7 +18,7 @@ tags: [gra, przedmioty, biżuteria, kuźnia, mag]
 - **Cena (liczby robocze):** Las 120, Bagno 300, Dżungla 550 Rybek za sztukę; `x10` w cenie 9.
 - **Szanse (pokazane w oknie):** Common 55%, Rare 30%, Epic 11%, Legendary 3,5%, Unique 0,5%. `x10` gwarantuje co najmniej jeden Epic.
 - **Waluta:** propozycja — tylko Rybki. Jeśli kiedyś Diamenty albo Robux, to jest to płatny losowy przedmiot: obowiązkowe sprawdzenie `PolicyService` (kraje, w których płatne losowanie jest zakazane) i widoczne szanse.
-- **Scenka:** ta sama co u maga (D-238), zamiast przedmiotu szkatułka albo woreczek. Dwie wersje do wyboru przez Pawła:
+- **Scenka — wybrana: woreczek (sakwa), Paweł 11.12.** Ta sama co u maga (D-238), zamiast przedmiotu sakwa. Porównywane wersje:
   - **Szkatułka:** kluczyk się przekręca, szkatułka kilka razy lekko podskakuje i trzęsie się, wieko odskakuje, bije światło i wylatuje kula w kolorze rzadkości.
   - **Woreczek:** sznurek się rozwiązuje, woreczek śmiesznie opada i flaczeje, wylatuje kula w kolorze rzadkości i światło.
   - Przy `x5` i `x10` po pierwszej pełnej scence reszta otwiera się szybko jedna po drugiej, a na końcu jest karta zbiorcza (jak przy jajkach petów).
