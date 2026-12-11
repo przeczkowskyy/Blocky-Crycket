@@ -26,7 +26,7 @@ Gra: bc
 - [x] Sklep maga: trzy rzędy półek Pawła (lewe z miksturami, prawe mieszane, przerwa nad magiem), świecznik na lewym końcu lady (środek lady wolny), dzban ze zwojami, beczka z jabłkami, skrzynia. Dawne półki, księgi, kryształy, zwoje, klepsydra i skrzynia usunięte; lada, kula, gwiazdka i lampy zostają.
 - [x] Działa jak dotąd: NPC, punkty E, „Sztaba” na kowadle (ScenkaKowala), „Lada blat” (ScenkaMaga), zaczepy pakietu kowala (żar w piecu), testy kowala 39/39, `sprawdz.py` 0 błędów.
 - [x] W Studio (łatka miasteczka), zrzuty: `swiat/miasteczko_bazar/ujecia_wnetrza_candy.json`.
-- [ ] Wygląd animacji scenek według podglądów Pawła (pytanie 204).
+- [x] Wygląd animacji scenek według podglądów Pawła (pytanie 204) — 11.12.2026: `ScenkaKowala`, `ScenkaMaga` i nowy `src/client/EfektyScenekCandy.luau` (różowa chmurka z „?”, iskry-gwiazdki, pierścienie, promienie i krążek w kolorze rzadkości; u maga krąg run magenta, promień, kule rzadkości, przedmiot zawisa i wiruje nad kręgiem). `OknaLosowania` i `KinoLosowania` bez zmian.
 
 ## Powiązane
 [[Jasny świat — przebudowa miasteczka (zlecenie dla agenta Karola)]] · [[Rejestr decyzji]] (D-265) · [[Pytania otwarte]] (204)

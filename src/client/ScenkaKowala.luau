@@ -2,18 +2,26 @@
 --[[
 	ScenkaKowala — kowal kuje przy FORGE (Paweł 5.12.2026: „tak jak ulepszaliśmy animację maga, ulepszmy animację
 	kowala”; wzór: ScenkaMaga, D-238). Woła ją KinoLosowania przy rodzaju "kuznia". Układ z D-236 zostaje (Paweł wolał
-	go od wersji „na kowadle”): chmurka z „?” nad kowadłem, po bębnie przedmiot obraca się nad kowadłem.
+	go od wersji „na kowadle”): chmurka z „?” na sztabie, po bębnie przedmiot obraca się nad kowadłem.
+
+	Wygląd w stylu Candy Sky (D-265; Paweł 11.12: „Wgraj je do gry, żeby kucie i enchant działy się w nowych
+	wnętrzach”) przeniesiony z jego podglądu swiat/kucie_candy/scenka.luau: różowa chmurka z kłębów z białym „?”
+	(zamiast obrazka chmurki z KinoLosowania), iskry-gwiazdki z ciemnym obrysem, biały pierścień uderzenia na kowadle,
+	błysk-gwiazdka, „CLANG!” na przemian z obu stron, w napięciu chmurka mieni się kolorami rzadkości i stoi w słupie
+	światła z liniami pędu; w wyniku chmurka pęka, biały błysk, promienie i krążek w kolorze rzadkości za przedmiotem,
+	fala na kowadle i gwiazdki krążące wokół przedmiotu. Efekty z puli części (EfektyScenekCandy) — bez tworzenia
+	części co klatkę, bez cząsteczek przy zwykłych uderzeniach, jedno światło (żar sztaby).
 
 	Fazy w rytm bębna (T = czas bębna, domyślnie 3,3 s):
-	  0–0,6 s    zamach — kowal unosi młot nad bark, sztaba na kowadle rozżarza się;
-	  0,6–T-0,5  kucie  — uderzenia coraz szybciej (od 0,52 s do 0,21 s odstępu): przy każdym kreskówkowe iskry z ciemnym
-	             obrysem, gwiazdka i pierścień uderzenia, „CLANG!”, sztaba się spłaszcza i jaśnieje, chmurka puchnie,
-	             kamera drży; młot zostawia smugę przy zamachu w dół;
-	  T-0,5–T    wielki zamach — młot wysoko nad głową, kowal drży z napięcia, sztaba mieni się kolorami rzadkości;
-	  wynik      finałowe uderzenie razem z zatrzymaniem bębna (rozbłysk i przedmiot robi KinoLosowania), kowal wznosi
-	             młot w górę; od Epic podskakuje.
-	Styl: kreskówkowy — kowal, sztaba i iskry mają cienki ciemny obrys (Highlight), pierścień uderzenia i napis mają
-	ciemną kreskę (UIStroke).
+	  0–0,6 s    zamach — kowal unosi młot nad bark, różowa chmurka z „?” wyrasta na sztabie;
+	  0,6–T-0,5  kucie  — uderzenia coraz szybciej (od 0,52 s do 0,21 s odstępu): gwiazdki-iskry, pierścień i błysk,
+	             „CLANG!”, sztaba się spłaszcza i jaśnieje, chmurka puchnie, kamera drży; młot zostawia smugę i linie
+	             pędu przy zamachu w dół;
+	  T-0,5–T    wielki zamach — młot wysoko nad głową, kowal drży z napięcia, chmurka mieni się kolorami rzadkości,
+	             słup światła;
+	  wynik      finałowe uderzenie razem z zatrzymaniem bębna („KA-BLANG!”, chmurka pęka; rozbłysk i przedmiot robi
+	             KinoLosowania), kowal wznosi młot w górę; od Epic podskakuje i dłużej trwają promienie.
+	Kadr: efekty siedzą na sztabie i nad nią — dół ekranu zostaje dla bębna z OknaLosowania.
 
 	Kowal: model Karola (Workspace/KowalProba/Kuznia/Kowal, klipy KlientKowala). Na czas scenki oryginał jest ukryty
 	(LocalTransparencyModifier), a kuje jego kopia w folderze scenki sterowana tu kodem — pliki i rig Karola zostają
@@ -23,25 +31,33 @@
 	uderzenie dobrane kinematyką tak, by twarz obucha siadała na wierzchu sztaby blisko jej środka.
 ]]
 local TS = game:GetService("TweenService")
-local RS = game:GetService("ReplicatedStorage")
+
+local okFx, Fx = pcall(function()
+	return require(script.Parent:WaitForChild("EfektyScenekCandy", 5))
+end)
+if not okFx or type(Fx) ~= "table" then
+	warn("[ScenkaKowala] brak modułu EfektyScenekCandy: " .. tostring(Fx))
+	Fx = nil
+end
 
 local SK = {}
 
-local CIEMNY = Color3.fromRGB(40, 20, 12) -- kreska obrysu
+local CIEMNY = Color3.fromHex("3A1E14") -- kreska obrysu (jak we wzorze Candy)
+local BIEL = Color3.new(1, 1, 1)
+local ZLOTO = Color3.fromHex("FFC93C")
+local ZLOTO_J = Color3.fromHex("FFF2B0")
+local ROZ = Color3.fromHex("F7A8F0") -- chmurka
+local ROZ_C = Color3.fromHex("D873E8")
+local GLADKI = Enum.Material.SmoothPlastic
 local SND_KLANG = "rbxassetid://9125594711" -- metaliczne „klang” (Pro Sound Effects, darmowe w Creator Store)
 local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
 local ZAR = { Color3.fromRGB(120, 24, 16), Color3.fromRGB(232, 84, 24), Color3.fromRGB(255, 170, 60),
 	Color3.fromRGB(255, 236, 170) }
 local ISKRY = { Color3.fromRGB(255, 246, 200), Color3.fromRGB(255, 206, 80), Color3.fromRGB(255, 140, 40) }
 local NAPISY = { "CLANG!", "CLINK!", "BANG!", "CLANG!" }
-
-local okIkon, Icons = pcall(function()
-	return require(RS:WaitForChild("Shared"):WaitForChild("SkillTreeIcons"))
-end)
-local function grafika(n: string): string?
-	local v = okIkon and type(Icons) == "table" and Icons[n] or nil
-	return if type(v) == "string" and v ~= "" then v else nil
-end
+-- kłęby chmurki: przesunięcie w bok, w górę, do kamery i średnica (jak we wzorze)
+local KLEBY = { { 0, 0.2, 0, 1.2 }, { -0.62, 0, 0.05, 0.9 }, { 0.62, 0, 0.05, 0.95 }, { -0.3, 0.42, 0.1, 0.85 },
+	{ 0.32, 0.44, 0.1, 0.8 }, { 0, -0.12, 0.25, 0.9 } }
 
 ------------------------------------------------------------ pozy kowala (stopnie; oś X: + = ręka w przód i w górę)
 local POZY = {
@@ -64,6 +80,20 @@ local TRAFIENIE = Vector3.new(0.58, 1.16, -2.4)
 local function gladko(x: number): number
 	x = math.clamp(x, 0, 1)
 	return x * x * (3 - 2 * x)
+end
+
+local function backOut(x: number): number
+	x = math.clamp(x, 0, 1)
+	return 1 + 2.7 * (x - 1) ^ 3 + 1.7 * (x - 1) ^ 2
+end
+
+local function odc(t: number, a: number, b: number): number
+	return math.clamp((t - a) / (b - a), 0, 1)
+end
+
+local function hasz(i: number): number
+	local x = math.sin(i * 12.9898 + 4.1414) * 43758.5453
+	return x - math.floor(x)
 end
 
 local function czesc(rodzic: Instance, nazwa: string, rozmiar: Vector3, kolor: Color3): Part
@@ -121,89 +151,27 @@ local function sztaba(): BasePart?
 	return if s and s:IsA("BasePart") then s else nil
 end
 
------------------------------------------------------------- efekty uderzenia
--- gwiazdka i pierścień uderzenia (BillboardGui, kreska ciemna)
-local function blyskUderzenia(m, poz: Vector3, wielki: boolean)
-	local kot = Instance.new("Attachment")
-	kot.Parent = m.kotwicaFx
-	kot.WorldPosition = poz
-	local b = Instance.new("BillboardGui")
-	b.Size = UDim2.fromScale(if wielki then 4.6 else 2.3, if wielki then 4.6 else 2.3)
-	b.LightInfluence = 0
-	b.AlwaysOnTop = false
-	b.MaxDistance = 200
-	b.Adornee = kot
-	b.Parent = kot
-	local pier = Instance.new("Frame")
-	pier.AnchorPoint = Vector2.new(0.5, 0.5)
-	pier.Position = UDim2.fromScale(0.5, 0.5)
-	pier.Size = UDim2.fromScale(0.15, 0.15)
-	pier.BackgroundTransparency = 1
-	pier.Parent = b
-	local rog = Instance.new("UICorner")
-	rog.CornerRadius = UDim.new(0.5, 0)
-	rog.Parent = pier
-	local kreska = Instance.new("UIStroke")
-	kreska.Thickness = if wielki then 7 else 5
-	kreska.Color = Color3.fromRGB(255, 226, 140)
-	kreska.Parent = pier
-	local pod = Instance.new("Frame") -- ciemna obwódka pierścienia
-	pod.AnchorPoint = Vector2.new(0.5, 0.5)
-	pod.Position = UDim2.fromScale(0.5, 0.5)
-	pod.Size = UDim2.new(1, 10, 1, 10)
-	pod.BackgroundTransparency = 1
-	pod.ZIndex = 0
-	pod.Parent = pier
-	local rog2 = rog:Clone()
-	rog2.Parent = pod
-	local kreska2 = Instance.new("UIStroke")
-	kreska2.Thickness = 2
-	kreska2.Color = CIEMNY
-	kreska2.Parent = pod
-	local gw: GuiObject
-	local obraz = grafika("KuzniaRozblysk")
-	if obraz then
-		local il = Instance.new("ImageLabel")
-		il.BackgroundTransparency = 1
-		il.Image = obraz
-		il.ImageColor3 = Color3.fromRGB(255, 236, 190)
-		gw = il
-	else
-		local f = Instance.new("Frame")
-		f.BackgroundColor3 = Color3.fromRGB(255, 240, 200)
-		f.Rotation = 45
-		gw = f
-	end
-	gw.AnchorPoint = Vector2.new(0.5, 0.5)
-	gw.Position = UDim2.fromScale(0.5, 0.5)
-	gw.Size = UDim2.fromScale(0.1, 0.1)
-	gw.Rotation = math.random(0, 90)
-	gw.ZIndex = 2
-	gw.Parent = b
-	local szybko = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-	TS:Create(pier, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = UDim2.fromScale(0.95, 0.95) }):Play()
-	TS:Create(kreska, TweenInfo.new(0.3), { Transparency = 1, Thickness = 1 }):Play()
-	TS:Create(kreska2, TweenInfo.new(0.3), { Transparency = 1 }):Play()
-	TS:Create(gw, szybko, { Size = UDim2.fromScale(if wielki then 1 else 0.7, if wielki then 1 else 0.7) }):Play()
-	task.delay(0.1, function()
-		if gw:IsA("ImageLabel") then
-			TS:Create(gw, TweenInfo.new(0.18), { ImageTransparency = 1 }):Play()
-		else
-			TS:Create(gw, TweenInfo.new(0.18), { BackgroundTransparency = 1 }):Play()
+-- „w bok” w kadrze (poziomo, prostopadle do kierunku kamery), jak RightVector ramki zwróconej do kamery
+local function wBok(poz: Vector3): Vector3
+	local kam = workspace.CurrentCamera
+	if kam then
+		local d = (kam.CFrame.Position - poz) * Vector3.new(1, 0, 1)
+		if d.Magnitude > 0.01 then
+			return d.Unit:Cross(Vector3.yAxis)
 		end
-	end)
-	task.delay(0.4, function()
-		kot:Destroy()
-	end)
+	end
+	return Vector3.xAxis
 end
 
--- komiksowy napis „CLANG!”
-local function napis(m, poz: Vector3, tekst: string, wielki: boolean)
+------------------------------------------------------------ komiksowy napis „CLANG!” (na przemian z obu stron sztaby)
+local function napis(m, P: Vector3, nr: number, wielki: boolean)
+	local strona = if wielki then -1 elseif nr % 2 == 0 then 1 else -1
+	local poz = P + wBok(P) * ((if wielki then 1.8 else 1.4) * strona) + Vector3.new(0, 1.1, 0)
 	local kot = Instance.new("Attachment")
 	kot.Parent = m.kotwicaFx
 	kot.WorldPosition = poz
 	local b = Instance.new("BillboardGui")
-	b.Size = UDim2.fromScale(if wielki then 4.2 else 2.8, if wielki then 1.6 else 1.05)
+	b.Size = UDim2.fromScale(if wielki then 4.9 else 2.4, if wielki then 1.6 else 0.8)
 	b.LightInfluence = 0
 	b.AlwaysOnTop = true
 	b.MaxDistance = 200
@@ -214,19 +182,18 @@ local function napis(m, poz: Vector3, tekst: string, wielki: boolean)
 	t.Position = UDim2.fromScale(0.5, 0.5)
 	t.Size = UDim2.fromScale(0.2, 0.2)
 	t.BackgroundTransparency = 1
-	t.Text = tekst
+	t.Text = if wielki then "KA-BLANG!" else NAPISY[(nr - 1) % #NAPISY + 1]
 	t.FontFace = FONT
 	t.TextScaled = true
-	t.TextColor3 = if wielki then Color3.fromRGB(255, 246, 210) else Color3.fromRGB(255, 214, 64)
-	t.Rotation = math.random(-14, 14)
+	t.TextColor3 = if wielki then ZLOTO else ZLOTO_J
+	t.Rotation = strona * 8
 	t.Parent = b
 	local k = Instance.new("UIStroke")
 	k.Thickness = if wielki then 4 else 3
 	k.Color = CIEMNY
 	k.Parent = t
-	TS:Create(t, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Size = UDim2.fromScale(1, 1) }):Play()
-	local t0 = os.clock()
-	table.insert(m.napisy, { kot = kot, t = t, k = k, t0 = t0, x0 = poz })
+	TS:Create(t, TweenInfo.new(0.16, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Size = UDim2.fromScale(1, 1) }):Play()
+	table.insert(m.napisy, { kot = kot, t = t, k = k, t0 = os.clock(), x0 = poz })
 end
 
 local function uderzenie(s, nr: number, wielki: boolean)
@@ -236,40 +203,13 @@ local function uderzenie(s, nr: number, wielki: boolean)
 	local poz = m.trafienie + Vector3.new(0, 0.1, 0)
 	dzwiek(m.zar or m.kotwicaFx, if wielki then 0.75 else 0.42 + 0.12 * x,
 		(if wielki then 0.78 else 0.92 + 0.22 * x) + (math.random() - 0.5) * 0.06)
-	-- iskry z KinoLosowania (cząsteczki) i kreskówkowe odłamki z obrysem
-	if s.iskry then
-		local kol = ISKRY[math.random(1, #ISKRY)]
-		if not wielki and x > 0.55 and m.kolory then -- pod koniec iskry „podpowiadają” kolory rzadkości
-			kol = m.kolory[math.random(1, #m.kolory)]
-		end
-		s.iskry.Color = ColorSequence.new(kol)
-		s.iskry:Emit(if wielki then 26 else 7)
-	end
-	local ile = if wielki then 16 else 7
-	local teraz = os.clock()
-	for _, o in m.odlamki do
-		if ile <= 0 then
-			break
-		end
-		if teraz - o.t0 > o.zycie then
-			ile -= 1
-			local a = math.random() * math.pi * 2
-			local poziom = 0.55 + math.random() * 0.6
-			local v = Vector3.new(math.cos(a) * poziom, 0.7 + math.random() * 0.5, math.sin(a) * poziom).Unit
-			o.t0, o.zycie = teraz, 0.32 + math.random() * 0.22
-			o.poz, o.v = poz, v * ((if wielki then 13 else 9) + math.random() * 5)
-			o.p.Color = if wielki and m.kol and math.random() < 0.5 then m.kol else ISKRY[math.random(1, #ISKRY)]
-			o.p.Transparency = 0
-		end
-	end
-	blyskUderzenia(m, poz, wielki)
-	if wielki then
-		napis(m, poz + Vector3.new(0, 1.2, 0), "KA-BLANG!", true)
-	elseif nr == 1 or nr == #m.uderzenia or nr % 3 == 0 then
-		napis(m, poz + Vector3.new((math.random() - 0.5) * 1.2, 0.9, 0), NAPISY[(nr - 1) % #NAPISY + 1], false)
-	end
+	-- gwiazdki-iskry, pierścień i błysk rysuje co klatkę rysujTrafienia; pod koniec część iskier „podpowiada”
+	-- kolory rzadkości
+	table.insert(m.hity, { t0 = os.clock(), nr = nr, wielkie = wielki, poz = poz, pozno = not wielki and x > 0.55 })
+	napis(m, poz, nr, wielki)
 	s.wstrzas = math.max(s.wstrzas or 0, if wielki then 0.26 else 0.06 + 0.05 * x)
 	s.dmuch = os.clock() - s.t0
+	local teraz = os.clock()
 	m.cieplo = math.min(1, m.cieplo + (if wielki then 1 else 1 / math.max(#m.uderzenia, 1)))
 	m.zgniot = teraz
 	m.przysiad = teraz
@@ -278,11 +218,11 @@ end
 ------------------------------------------------------------ START
 function SK.start(s, dane): boolean
 	local org = znajdzKowala()
-	if not org then
+	if not org or not Fx then
 		return false
 	end
 	local T = s.czas
-	local m: any = { ukryte = {}, guiUkryte = {}, poza = {}, odlamki = {}, napisy = {}, cieplo = 0, nast = 1,
+	local m: any = { ukryte = {}, guiUkryte = {}, poza = {}, napisy = {}, hity = {}, cieplo = 0, nast = 1,
 		zgniot = -10, przysiad = -10 }
 	s.k = m
 	local folder = s.folder
@@ -307,6 +247,7 @@ function SK.start(s, dane): boolean
 	local korzen = (kl:FindFirstChild("Korzen") or kl.PrimaryPart) :: BasePart
 	if not korzen then
 		kl:Destroy()
+		s.k = nil
 		return false
 	end
 	korzen.Anchored = true
@@ -314,7 +255,6 @@ function SK.start(s, dane): boolean
 	m.korzenCF = korzen.CFrame
 	m.kopia = kl
 	local rh = kl:FindFirstChild("RightHand")
-	m.twarz = rh and rh:FindFirstChild("Obuch twarz")
 	local obuch = rh and rh:FindFirstChild("Obuch")
 	kl.Parent = folder
 	obrys(kl)
@@ -364,14 +304,11 @@ function SK.start(s, dane): boolean
 		m.smuga = tr
 	end
 
-	-- efekty (wspólny obrys)
-	local fx = Instance.new("Model")
-	fx.Name = "EfektyKowala"
-	fx.Parent = folder
-	m.fx = fx
-	obrys(fx)
+	-- efekty Candy: warstwa z ciemnym obrysem (chmurka, gwiazdki, sztaba) i warstwa poświat (słup, promienie, błyski)
+	m.fx = Fx.warstwa(folder, "EfektyKowala", CIEMNY)
+	m.bl = Fx.warstwa(folder, "PoswiatyKowala", nil)
 	m.trafienie = m.korzenCF:PointToWorldSpace(TRAFIENIE)
-	local kf = czesc(fx, "KotwicaFx", Vector3.new(0.1, 0.1, 0.1), ZAR[3])
+	local kf = czesc(m.fx.model, "KotwicaFx", Vector3.new(0.1, 0.1, 0.1), ZAR[3])
 	kf.Transparency = 1
 	kf.CFrame = CFrame.new(m.trafienie)
 	m.kotwicaFx = kf
@@ -388,38 +325,42 @@ function SK.start(s, dane): boolean
 	end
 	m.cfZar = cfZar
 	m.trafienie = Vector3.new(m.trafienie.X, cfZar.Position.Y + 0.1, m.trafienie.Z)
-	local zar = czesc(fx, "Zar", Vector3.new(1.3, 0.2, 0.36), ZAR[1])
+	local zar = czesc(m.fx.model, "Zar", Vector3.new(1.3, 0.2, 0.36), ZAR[1])
 	zar.CFrame = cfZar
 	m.zar = zar
-	local sw = Instance.new("PointLight")
+	local sw = Instance.new("PointLight") -- jedyne światło scenki
 	sw.Color = Color3.fromRGB(255, 140, 50)
 	sw.Range = 7
 	sw.Brightness = 0.6
+	sw.Shadows = false
 	sw.Parent = zar
 	m.swiatlo = sw
-	local at = Instance.new("Attachment")
-	at.Parent = zar
-	local zarzy = Instance.new("ParticleEmitter") -- drobne żarzące się drobinki unoszą się ze sztaby
-	zarzy.Texture = grafika("KuzniaIskra") or "rbxasset://textures/particles/sparkles_main.dds"
-	zarzy.Rate = 5
-	zarzy.Lifetime = NumberRange.new(0.8, 1.3)
-	zarzy.Speed = NumberRange.new(0.6, 1.4)
-	zarzy.SpreadAngle = Vector2.new(25, 25)
-	zarzy.EmissionDirection = Enum.NormalId.Top
-	zarzy.Acceleration = Vector3.new(0, 0.8, 0)
-	zarzy.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.14), NumberSequenceKeypoint.new(1, 0) })
-	zarzy.Color = ColorSequence.new(Color3.fromRGB(255, 170, 60))
-	zarzy.LightEmission = 1
-	zarzy.LightInfluence = 0
-	zarzy.Parent = at
-	m.zarzy = zarzy
 
-	-- odłamki iskier (kreskówkowe, z obrysem)
-	for i = 1, 22 do
-		local p = czesc(fx, "Odlamek" .. i, Vector3.new(0.1, 0.1, 0.34), ISKRY[1])
-		p.Transparency = 1
-		table.insert(m.odlamki, { p = p, t0 = -10, zycie = 0, poz = Vector3.zero, v = Vector3.zero })
-	end
+	-- „?” na chmurce (biały, ciemna kreska); kłęby chmurki rysuje co klatkę rysujChmurke
+	local at = Instance.new("Attachment")
+	at.Parent = kf
+	local pyt = Instance.new("BillboardGui")
+	pyt.Name = "Pytajnik"
+	pyt.LightInfluence = 0
+	pyt.AlwaysOnTop = false
+	pyt.MaxDistance = 200
+	pyt.Size = UDim2.fromScale(0.1, 0.1)
+	pyt.Enabled = false
+	pyt.Adornee = at
+	pyt.Parent = at
+	local l = Instance.new("TextLabel")
+	l.Size = UDim2.fromScale(1, 1)
+	l.BackgroundTransparency = 1
+	l.FontFace = FONT
+	l.Text = "?"
+	l.TextScaled = true
+	l.TextColor3 = BIEL
+	l.Parent = pyt
+	local lk = Instance.new("UIStroke")
+	lk.Color = CIEMNY
+	lk.Thickness = 3
+	lk.Parent = l
+	m.pytajnik, m.pytAt = pyt, at
 
 	-- harmonogram uderzeń: coraz szybciej, ostatnie ok. 0,5 s przed końcem bębna
 	m.uderzenia = {}
@@ -492,7 +433,7 @@ local function cel(s, t: number)
 	return mieszaj(POZY.uderz, POZY.gora, 1 - (1 - math.clamp(x, 0, 1)) ^ 3), 40, false
 end
 
-local function ustawKowala(s, t: number, dt: number)
+local function ustawKowala(s, t: number, dt: number): boolean
 	local m = s.k
 	local docel, szyb, wDol = cel(s, t)
 	local w = 1 - math.exp(-szyb * dt)
@@ -541,6 +482,149 @@ local function ustawKowala(s, t: number, dt: number)
 		end
 	end
 	m.korzen.CFrame = m.korzenCF + Vector3.new(0, h, 0)
+	return wDol
+end
+
+-- różowa chmurka z kłębów na sztabie: wyrasta, puchnie przy trafieniu, w napięciu mieni się kolorami rzadkości
+-- i stoi w słupie światła z liniami pędu
+local function rysujChmurke(s, m, t: number, teraz: number)
+	local fx, bl = m.fx, m.bl
+	local wejscie = if m.wynikT then 0 else backOut(odc(t, 0.05, 0.5))
+	if wejscie <= 0.02 then
+		m.pytajnik.Enabled = false
+		return
+	end
+	local puch = 0
+	for _, h in m.hity do
+		local d = teraz - h.t0
+		if d >= 0 and d < 0.18 then
+			puch = math.max(puch, 1 - d / 0.18)
+		end
+	end
+	local n = m.nast - 1
+	local skala = wejscie * (0.75 + 0.05 * n + 0.18 * puch)
+	local kolor, kolor2 = ROZ, ROZ_C
+	local U = m.uderzenia
+	local napiecie = odc(t, U[#U] + 0.1, s.czas)
+	if napiecie > 0 then
+		local K = m.kolory
+		local c = (t * 7) % #K
+		local i0 = math.floor(c)
+		kolor = K[i0 + 1]:Lerp(K[(i0 + 1) % #K + 1], c - i0):Lerp(BIEL, 0.25)
+		kolor2 = kolor:Lerp(CIEMNY, 0.18)
+	end
+	local P = m.trafienie
+	local srodek = P + Vector3.new(0, 0.35 * skala, 0)
+	local prawo, doK = fx:osie(srodek)
+	for i, k in KLEBY do
+		local drz = math.sin(t * 5 + i) * 0.04
+		fx:kula(srodek + (prawo * k[1] + Vector3.new(0, k[2] + drz, 0) + doK * k[3]) * skala, k[4] * skala,
+			if i % 2 == 0 then kolor2 else kolor, 0.08, GLADKI)
+	end
+	-- żar sztaby prześwituje przez chmurkę
+	bl:kula(srodek + doK * (0.5 * skala) + Vector3.new(0, -0.15, 0), 0.6 * skala, ZAR[math.clamp(n, 1, 4)], 0.55)
+	local pyt = m.pytajnik
+	pyt.Enabled = true
+	m.pytAt.WorldPosition = srodek + doK * (0.9 * skala) + Vector3.new(0, 0.12, 0)
+	local r = 0.9 * skala + 0.15 * puch
+	pyt.Size = UDim2.fromScale(r * 1.1, r * 1.1)
+	if napiecie > 0 then -- słup światła i linie pędu
+		bl:slup(P, 7, 2 * (0.9 + 0.1 * math.sin(t * 20)), kolor, 1 - 0.22 * napiecie)
+		for i = 1, 6 do
+			local a = i * 1.05 + t * 2
+			local f = ((t * 2.2) + hasz(i)) % 1
+			bl:blok(CFrame.new(P + Vector3.new(math.cos(a) * 1.4, 0.4 + f * 4, math.sin(a) * 1.4)), Vector3.new(0.07, 0.9, 0.07),
+				BIEL, 0.15 + 0.6 * f)
+		end
+	end
+end
+
+-- trafienia: gwiazdki-iskry rozlatują się z grawitacją, biały pierścień na kowadle, błysk-gwiazdka
+local function rysujTrafienia(m, t: number, teraz: number)
+	local fx, bl = m.fx, m.bl
+	for i = #m.hity, 1, -1 do
+		local h = m.hity[i]
+		local d = teraz - h.t0
+		local dlugo = if h.wielkie then 0.8 else 0.42
+		if d > dlugo then
+			table.remove(m.hity, i)
+		elseif d >= 0 then
+			local x = d / dlugo
+			local P = h.poz
+			local prawo, doK = fx:osie(P)
+			local ile = if h.wielkie then 14 else 7
+			local nr = h.nr + (if h.wielkie then 90 else 0)
+			for j = 1, ile do
+				local a = (j / ile) * math.pi * 2 + hasz(nr * 31 + j) * 0.6
+				local v = (if h.wielkie then 7 else 4.2) * (0.6 + 0.6 * hasz(nr * 7 + j))
+				local p = P + prawo * (math.cos(a) * v * d) + doK * (math.sin(a) * v * d * 0.6)
+					+ Vector3.new(0, (2.6 + 2 * hasz(j + nr)) * d * 2.2 - 9 * d * d, 0)
+				local r = (if h.wielkie then 0.5 else 0.36) * (1 - x) + 0.08
+				local kol = ISKRY[(j % 3) + 1]
+				if h.wielkie and m.kol and j % 2 == 0 then
+					kol = m.kol:Lerp(BIEL, 0.3)
+				elseif h.pozno and j % 3 == 0 then
+					kol = m.kolory[(j + h.nr) % #m.kolory + 1]
+				end
+				fx:gwiazdka(p, r, kol, a + t * 6)
+			end
+			bl:pierscien(CFrame.new(P), 0.4 + (if h.wielkie then 3.0 else 1.6) * backOut(x), 0.12 * (1 - x) + 0.04, BIEL,
+				x * 0.9, true)
+			if d < 0.1 then
+				bl:gwiazdka(P + Vector3.new(0, 0.3, 0), (if h.wielkie then 2.6 else 1.5) * (1 - d / 0.1) + 0.3, ZLOTO_J, math.rad(45))
+			end
+		end
+	end
+end
+
+-- wynik: chmurka pęka, biały błysk, promienie i krążek w kolorze rzadkości za przedmiotem, fala na kowadle,
+-- gwiazdki krążące wokół przedmiotu (przedmiot i rozbłysk-obrazek robi KinoLosowania)
+local function rysujWynik(s, m, t: number, tw: number)
+	local fx, bl = m.fx, m.bl
+	local P = m.trafienie + Vector3.new(0, 0.2, 0)
+	local prawo, doK = fx:osie(P)
+	local x = odc(tw, 0, 0.6)
+	if x < 1 then
+		for i = 1, 8 do
+			local a = i / 8 * math.pi * 2
+			fx:kula(P + prawo * (math.cos(a) * 2.2 * x) + Vector3.new(0, 0.4 + math.sin(a) * 1.2 * x, 0) + doK * 0.3,
+				0.7 * (1 - x) + 0.1, ROZ, 0.2 + 0.7 * x, GLADKI)
+		end
+	end
+	local kol = m.kol or ZLOTO
+	local jas = kol:Lerp(BIEL, 0.55)
+	local mocna = m.mocna == true
+	local poz = (s.cel or m.trafienie) + Vector3.new(0, 1.55, 0) -- tu KinoLosowania kręci przedmiotem
+	local tlo = bl:doKamery(poz) * CFrame.new(0, 0, 1.0) -- tuż za przedmiotem
+	local blysk = 1 - odc(tw, 0, 0.25)
+	if blysk > 0 then
+		bl:kula(poz, 5 * blysk + 1, BIEL, 0.15 + 0.6 * (1 - blysk))
+	end
+	local zanik = if mocna then odc(tw, 1.6, 2.4) else odc(tw, 0.9, 1.5)
+	if zanik < 1 then
+		local e = backOut(odc(tw, 0, 0.35)) * (if mocna then 1 else 0.75)
+		for i = 0, 15 do
+			local a = i / 16 * math.pi * 2 + tw * 0.25
+			local dl = (if i % 2 == 0 then 4.2 else 2.8) * e
+			if dl > 0.15 then
+				local c = tlo * CFrame.Angles(0, 0, a)
+				bl:blok(c * CFrame.new(0, 0.6 + dl * 0.25, 0), Vector3.new(0.5, dl * 0.5 + 0.05, 0.05), jas, 0.15 + zanik * 0.8)
+				bl:blok(c * CFrame.new(0, 0.6 + dl * 0.75, 0), Vector3.new(0.28, dl * 0.5 + 0.05, 0.05), kol, 0.27 + zanik * 0.7)
+			end
+		end
+		bl:krazek(tlo * CFrame.Angles(math.rad(90), 0, 0), 1.1 + 0.15 * math.sin(t * 9), 0.05, jas, 0.5 + 0.45 * zanik)
+		bl:pierscien(CFrame.new(P - Vector3.new(0, 0.15, 0)), 1 + (if mocna then 2.2 else 1.6) * odc(tw, 0, 0.7), 0.18, jas,
+			odc(tw, 0.2, 0.8), true)
+	end
+	local ile = if mocna then 12 else 7
+	local wej = math.min(1, tw * 4)
+	local bok = bl:osie(poz)
+	for i = 1, ile do
+		local a = i / ile * math.pi * 2 + tw * (0.6 + 0.3 * hasz(i))
+		local r = 1.4 + 1.4 * hasz(i + 3) + 0.5 * odc(tw, 0, 0.5)
+		local p = poz + bok * (math.cos(a) * r) + Vector3.new(0, math.sin(a) * r * 0.8, 0)
+		bl:gwiazdka(p, (0.32 + 0.22 * math.abs(math.sin(t * 5 + i))) * wej, if i % 3 == 0 then BIEL else jas, t * 2 + i)
+	end
 end
 
 function SK.krok(s, t: number, dt: number)
@@ -578,13 +662,19 @@ function SK.krok(s, t: number, dt: number)
 			end
 		end
 	end
+	-- obrazek chmurki z KinoLosowania zastępuje chmurka z kłębów (styl Candy); KinoLosowania dalej nim steruje,
+	-- tylko go nie widać
+	local ch = s.chmurka
+	if ch and ch.Visible then
+		ch.Visible = false
+	end
 
 	-- uderzenia według harmonogramu
 	while not m.wynikT and m.nast <= #m.uderzenia and t >= m.uderzenia[m.nast] do
 		uderzenie(s, m.nast, false)
 		m.nast += 1
 	end
-	ustawKowala(s, t, dt)
+	local wDol = ustawKowala(s, t, dt)
 
 	local teraz = os.clock()
 	local wyn = m.wynikT ~= nil
@@ -614,25 +704,28 @@ function SK.krok(s, t: number, dt: number)
 		zar.Transparency = if zanik <= 0.02 then 1 else 0
 		m.swiatlo.Color = kol
 		m.swiatlo.Brightness = (0.5 + 2.2 * c + (if zg < 0.15 then 2 else 0)) * zanik
-		m.zarzy.Rate = if wyn then 0 else 4 + 8 * c
-		m.zarzy.Color = ColorSequence.new(kol)
 	end
 
-	-- odłamki iskier: lot z grawitacją, zwrócone wzdłuż prędkości
-	for _, o in m.odlamki do
-		local u = teraz - o.t0
-		if u <= o.zycie then
-			o.v += Vector3.new(0, -32 * dt, 0)
-			o.poz += o.v * dt
-			local kier = if o.v.Magnitude > 0.01 then o.v.Unit else Vector3.new(0, 1, 0)
-			local skala = 1 - u / o.zycie
-			o.p.Size = Vector3.new(0.1, 0.1, 0.18 + 0.28 * skala) * (0.5 + 0.5 * skala)
-			o.p.CFrame = CFrame.lookAt(o.poz, o.poz + kier)
-			o.p.Transparency = 0
-		elseif o.p.Transparency < 1 then
-			o.p.Transparency = 1
+	-- efekty Candy (pula części: każda klatka rysuje od nowa, nieużyte części się chowają)
+	local fx, bl = m.fx, m.bl
+	fx:klatka()
+	bl:klatka()
+	rysujChmurke(s, m, t, teraz)
+	rysujTrafienia(m, t, teraz)
+	if wDol and not wyn then -- linie pędu przy zamachu w dół
+		local P = m.trafienie
+		local prawo = fx:osie(P)
+		for i = 1, 4 do
+			bl:blok(CFrame.new(P + prawo * (-0.6 + i * 0.3) + Vector3.new(0, 1.6 + (i % 2) * 0.3, 0)), Vector3.new(0.06, 1.1, 0.06),
+				BIEL, 0.2)
 		end
 	end
+	if wyn then
+		rysujWynik(s, m, t, tw)
+	end
+	fx:koniec()
+	bl:koniec()
+
 	-- napisy unoszą się i znikają
 	for i = #m.napisy, 1, -1 do
 		local n = m.napisy[i]
@@ -641,7 +734,7 @@ function SK.krok(s, t: number, dt: number)
 			n.kot:Destroy()
 			table.remove(m.napisy, i)
 		else
-			n.kot.WorldPosition = n.x0 + Vector3.new(0, u * 0.7, 0)
+			n.kot.WorldPosition = n.x0 + Vector3.new(0, u * 0.9, 0)
 			if u > 0.55 then
 				local z = (u - 0.55) / 0.45
 				n.t.TextTransparency = z
@@ -649,13 +742,8 @@ function SK.krok(s, t: number, dt: number)
 			end
 		end
 	end
-	-- chmurka z „?” rośnie z każdym uderzeniem (KinoLosowania mnoży jej rozmiar)
+	-- skala chmurki dla KinoLosowania (jego obrazek jest schowany, ale zostaje zgodność)
 	s.chmurkaSkala = 0.62 + 0.14 * m.cieplo
-	-- chmurka prześwituje żarem sztaby (pod koniec kolorami rzadkości)
-	local ch = s.chmurka
-	if ch and ch:IsA("ImageLabel") and m.zar and not wyn then
-		ch.ImageColor3 = Color3.new(1, 1, 1):Lerp(m.zar.Color, 0.18 + 0.3 * m.cieplo)
-	end
 end
 
 ------------------------------------------------------------ WYNIK: finałowe uderzenie razem z zatrzymaniem bębna

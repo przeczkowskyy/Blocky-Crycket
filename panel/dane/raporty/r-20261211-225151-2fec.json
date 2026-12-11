@@ -1,0 +1,19 @@
+{
+ "id": "r-20261211-225151-2fec",
+ "tytul": "Scenki kucia i enchantu w stylu Candy Sky — w grze",
+ "opis_md": "Scenki kucia i enchantu w grze mają wygląd Twoich podglądów Candy Sky (`swiat/kucie_candy`, `swiat/enchant_candy`) i grają się w nowych wnętrzach kuźni i sklepu maga.\n\n**Kowal**: rytm bez zmian (7 uderzeń w takt bębna, finałowe uderzenie). Różowa chmurka z białym „?” puchnie przy trafieniach. Do tego iskry-gwiazdki z ciemnym obrysem, biały pierścień na kowadle, CLANG!/CLINK!/BANG!. W napięciu słup światła i chmurka mieniąca się kolorami rzadkości. Przy wyniku chmurka pęka, a za przedmiotem są promienie, krążek i gwiazdki w kolorze rzadkości (od Epic większe i dłuższe).\n\n**Mag**: turkusowa poświata i wir kulek, krąg run w magencie, promień z kulkami energii, kule w kolorach rzadkości wpadające w przedmiot, słup fioletu. Przy wyniku błysk, promienie i krążek w kolorze rzadkości, mag pokazuje kciuk w górę. **Zmiana ruchu:** przedmiot nie leży płasko w kręgu, tylko zawisa nad nim i wiruje jak miecz w Twoim wzorze — jeśli wolisz po staremu, to jedna funkcja.\n\n**Lżej na telefon niż we wzorze**: efekty biorą części z gotowej puli zamiast tworzyć je co klatkę, a cząsteczki zastąpiły gwiazdki. Zostało jedno światło na scenkę. Na dole kadru zostaje miejsce na bęben.\n\n**Bez zmian**: `OknaLosowania` i `KinoLosowania` (kamera, bęben, karta wyniku), zaczepienia na kowadle i ladzie, dźwięki, sprzątanie.\n\n**Sprawdzone w Play**: obie scenki od startu do zamknięcia, 0 błędów w konsoli, po zamknięciu nic nie zostaje, kamera wraca. Na ostatnim zrzucie maga widać HUD — to skutek próby (scenki odpalone jedna po drugiej), w grze okno go chowa.\n\nDo obejrzenia: kucie i zaklinanie w grze, najlepiej na telefonie (wynik Epic+ u kowala to chwilowo ok. 124 części efektów).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-11T22:51:51+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/ScenkaKowala.luau",
+   "etykieta": "Scenka kowala"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

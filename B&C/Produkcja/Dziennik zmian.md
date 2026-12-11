@@ -6,7 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2026-12-11 23:20 · Claude Code u Karola (krainy Candy Sky: Bagno i Dżungla w grze; koniec ramek obrysu)
+## 2026-12-11 22:55 · Claude Code u Karola (scenki kucia i enchantu w stylu Candy Sky w grze)
+- **Na zlecenie** z wiadomości Pawła („Wgraj je do gry, żeby kucie i enchant działy się w nowych wnętrzach”, przekazanej przez Karola 11.12). Pytanie 204 zostaje bez podpisu (dopisek pod nim).
+- **Kod:** `src/client/ScenkaKowala.luau` i `src/client/ScenkaMaga.luau` (pliki Pawła — zmiana wyglądu zlecona) według `swiat/kucie_candy/scenka.luau` i `swiat/enchant_candy/scenka.luau`; nowy `src/client/EfektyScenekCandy.luau` (pula części: kule, bloki, walce, gwiazdki z obrysem, pierścienie z SurfaceGui; jedno światło na scenkę, bez cząsteczek). API wobec `KinoLosowania` bez zmian; `OknaLosowania` i `KinoLosowania` nietknięte. U maga przedmiot zawisa i wiruje nad kręgiem (wcześniej leżał — odejście od D-238 opisane pod pytaniem 204). Kod napisał agent (Opus), sprawdzony suchą próbą w Studio i próbą w Play.
+- **Wdrożenie:** skrypty wgrane do Studio z kontrolą (nadpisane tylko, gdy Studio miało wersję z ostatniego commitu).
+- **Próba w Play:** kucie (Legendary) i zaklinanie (Epic) od startu do zamknięcia, 0 błędów w konsoli, po zamknięciu folder scenki znika, kamera wraca (`Custom`). Raport `r-20261211-225151-2fec` z planszą klatek.
+
+## 2026-12-11 22:45 · Claude Code u Karola (krainy Candy Sky: Bagno i Dżungla w grze; koniec ramek obrysu)
 - **Na zlecenie** z wiadomości Pawła (przez Karola, 11.12) i stałego polecenia Karola („Leć wszystko automatycznie”, „nigdy nie czekaj na decyzje”). Paweł chciał Bagno i Dżunglę po pomiarze Lasu na telefonie — telefonu nocą nie ma, więc zrobiłem je od razu (zmiana tylko w kolorach i detalach, wraca się jednym polem `wlaczony` w `swiat/biomy/styl_candy.json`); pomiar na telefonie obejmuje teraz wszystkie trzy krainy (zadanie w `Zadania.md`).
 - **Bagno i Dżungla w stylu Candy Sky (w Studio):** `styl_candy.json` → `wlaczony` dla obu; `poprawki_kolorow` mają teraz pola `krainy`, `nazwy` i `odcien` (`styl_candy.py`, funkcja `_odcien`). Bagno według `03_bagno.jpg`: turkusowa woda, morsko-zielone wierzby i mech, zielony grunt i kępy (było beżowe błoto), brązowe pnie i pale, zielone trzciny. Dżungla według `04_dzungla.jpg`: ruiny, posadzki i płyty ścieżki z piaskowca (były szare), skały wodospadu jasnoniebieskie. Układ krain bez zmian; Las bez zmian (ten sam plik mapy). Części: Bagno 4887 → 8112, Dżungla 5162 → 7981.
 - **Ramki obrysu usunięte:** `src/client/ObrysKlockowClient.client.luau` skasowany w repo i w Studio (żadna kraina już ich nie używa; Paweł: „Bez ciemnych obwódek”). Opisy w `swiat/bagno_pas/README.md`, `swiat/dzungla_pas/README.md`, `swiat/las_pas/README.md`, `swiat/biomy/styl_lowpoly.json`, `DOKUMENTACJA.md`.
