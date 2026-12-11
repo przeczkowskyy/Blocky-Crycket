@@ -2,6 +2,25 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-11T10:14:25+01:00",
- "prace": []
+ "aktualizacja": "2026-12-11T10:15:49+01:00",
+ "prace": [
+  {
+   "id": "balans-etap2-bron",
+   "tytul": "Balans, etap 2: mocniejsze premie broni, mniej z poziomu",
+   "stan": "w_toku",
+   "start": "2026-12-11T10:15:48+01:00",
+   "koniec_szacowany": "2026-12-11T14:15:48+01:00",
+   "aktualizacja": "2026-12-11T10:15:48+01:00",
+   "obszary": [
+    "swiat/postacie/bronie_klas_sklep*",
+    "tools/walka/wzorcowe.py",
+    "swiat/stan_gracza/*",
+    "swiat/kuznia/zrodla/DaneKuzni*",
+    "swiat/kowal_proba/*",
+    "studio:StanGracza"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
