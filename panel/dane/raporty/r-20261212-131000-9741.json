@@ -1,0 +1,20 @@
+{
+ "id": "r-20261212-131000-9741",
+ "tytul": "Biżuteria: bez gwiazdek, przedmiot wyłania się z torby",
+ "opis_md": "Na prośbę Pawła usunąłem gwiazdki i kolczasty rozbłysk.\n\nW ich miejsce wybuch to teraz miękka kula światła z otworu z białym rdzeniem, rozchodząca się miękka fala i iskry jak żar. Wokół przedmiotu krążą kulki światła.\n\n**Przedmiot wyłania się z torby.** Najpierw przez chwilę z otworu bije samo światło. Potem przedmiot powoli wysuwa się z wnętrza (torba zasłania jego dolną część) i dopiero wtedy leci ku kamerze. Kamera najpierw patrzy na otwór, a poświata za przedmiotem zapala się, gdy jest już nad torbą.\n\nSprawdzone w Play: Legendary i Unique, konsola czysta. W filmie nie ma dźwięku.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-12T13:10:00+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/ScenkaSakwy.luau",
+   "etykieta": "Scenka sakwy"
+  }
+ ],
+ "zrzuty": [],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}
