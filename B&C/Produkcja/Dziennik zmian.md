@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-12 · Claude Code u Pawła (biżuteria D-271: bez gwiazdek, przedmiot wyłania się z torby)
+- **Paweł (czat):** „zrezygnujmy z tego takiego rozbłysku śmiesznego, gwiazdki źle to wygląda, i może ulepsz trochę pojawianie się przedmiotu, żeby jakby przedmiot wyłaniał się z torby, plus jakieś nowe efekty zamiast tego rozbłysku gwiazdy”.
+- **Zmiana (`src/client/ScenkaSakwy.luau`):** gwiazdki i kolczasty rozbłysk zastąpione miękkim światłem z wbudowanych tekstur Roblox (kula światła z rdzeniem, fala-pierścień w świecie i na ekranie, iskry jak żar, krążące kulki światła); przedmiot wysuwa się z wnętrza torby (pauza ze światłem z otworu, powolne wysuwanie, łuk ku kamerze), kamera najpierw na otworze; promienie zapalają się dopiero nad torbą.
+- **Próba w Play (znacznik próby):** Legendary i Unique, położenie przedmiotu sprawdzone co 0,05 s; konsola czysta.
+- Notatki: [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zadania]].
+
 ## 2026-12-11 23:45 · Claude Code u Pawła (biżuteria D-271: epicki słup światła i tło przedmiotu w scenie sakwy)
 - **Paweł (czat):** „ulepsz jeszcze efekt tej smugi światła oraz tego tła, na którym się pojawia przedmiot, żeby były bardziej epickie, ładniejsze”.
 - **Zmiana (`src/client/ScenkaSakwy.luau`):** słup światła z Beamów (poświata i rdzeń, iskry w górę, od Rare) zamiast walca z neonu; miękka smuga ekranowa (poświata i rdzeń, krzyż i gwiazda); tło przedmiotu z miękkich promieni (osobny billboard za przedmiotem), okrągłej poświaty z kół, pulsujących kręgów i krążących gwiazdek. Kolczasta grafika rozbłysku nie jest już tłem przedmiotu.
