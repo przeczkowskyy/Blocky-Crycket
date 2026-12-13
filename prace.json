@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-13T19:19:17+01:00",
+ "aktualizacja": "2026-12-13T19:45:24+01:00",
  "prace": [
   {
    "id": "klaty-legendy",
    "tytul": "Klaty legend nowa metoda",
    "stan": "w_toku",
-   "etap": "5 klat zbudowanych, kontrola przenikania",
+   "etap": "Wdrozenie: wgrywanie i wstawianie klat",
    "start": "2026-12-13T18:39:27+01:00",
    "koniec_szacowany": "2026-12-13T22:00:00+01:00",
-   "aktualizacja": "2026-12-13T19:19:17+01:00",
+   "aktualizacja": "2026-12-13T19:45:23+01:00",
    "obszary": [
     "swiat/postacie/klaty_nowe_legendy.py",
     "model:legendy"
