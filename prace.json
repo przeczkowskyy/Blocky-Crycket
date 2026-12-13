@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-13T20:25:33+01:00",
+ "aktualizacja": "2026-12-13T20:37:32+01:00",
  "prace": [
   {
    "id": "klaty-unique",
    "tytul": "Klaty Unique nowa metoda",
    "stan": "w_toku",
-   "etap": "Smok: kontrola",
+   "etap": "Kontrola 3 klat",
    "start": "2026-12-13T20:14:00+01:00",
-   "koniec_szacowany": "2026-12-13T22:55:33+01:00",
-   "aktualizacja": "2026-12-13T20:25:33+01:00",
+   "koniec_szacowany": "2026-12-13T22:37:32+01:00",
+   "aktualizacja": "2026-12-13T20:37:32+01:00",
    "obszary": [
     "swiat/postacie/klaty_nowe_unique.py",
     "model:unique"
