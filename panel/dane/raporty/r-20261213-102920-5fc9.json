@@ -1,0 +1,19 @@
+{
+ "id": "r-20261213-102920-5fc9",
+ "tytul": "Zrzuty: biżuteria w EQ, plus za ikonką (D-271)",
+ "opis_md": "Na prośbę Pawła świeże zrzuty z Play: (1) zakładka z naszyjnikiem w EQ — ramki rzadkości, +N łączenia w rogu; (2) podpowiedź: plakietka oceny, skrót, liczba, ikonka, (+1) za ikonką; (3) karta sztuki u maga w tym samym układzie.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-13T10:29:20+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterPlayer/StarterPlayerScripts/Client/BizuteriaEkwipunek",
+   "etykieta": "Biżuteria w EQ"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
