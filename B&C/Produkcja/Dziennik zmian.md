@@ -32,6 +32,11 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Próba w Play (znacznik próby):** Legendary, Unique, Epic, Rare; konsola czysta. Film wysłany Pawłowi.
 - Notatki: [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zadania]].
 
+## 2026-12-13 20:20 · Claude Code u Karola (klaty legend nową metodą — 5/5 w grze)
+- **Na polecenie Karola** („Puść następne prace… leć dalej”, 13.12) i według zadania D-251 (Karol 7.12: „Jest super, kontynuuj”): agent (Opus) zbudował nowe klaty pięciu legend w `swiat/postacie/klaty_nowe_legendy.py` — Kirys Króla Topieli, Strój Łowcy Błędnych Ogników, Szata Arcydruida Pradawnej Ropuchy, Kirys Pancernika Ruin, Peleryna Jaguara Cienia. Pliki Pawła bez zmian.
+- **Kontrola:** spoczynek czysty na 7 rasach; w ruchu każda nie gorsza od starej klaty (Jaguar 0,06 zamiast 0,19, Łowca 0,10 zamiast 0,15). Naramienniki niższe — w spoczynku już nie wchodzą w hełmy. Efekty legend zachowane. Próba zbroi w Play (`zbroje_gladkie_proba_play.py`) OK.
+- **Do gry:** zasoby wgrane (numery w `swiat/postacie/zbroje_gladkie_zasoby.json`, prawo Use dla gry), wstawione do `ReplicatedStorage/ZbrojeKota` w Studio. Raport `r-20261213-201200-c9f1`. Razem nową metodą 41 z 44; zostają 3 Unique i poprawki końca serii (lista w [[Zadania]]).
+
 ## 2026-12-13 19:05 · Claude Code u Karola (scenka bramy potwierdzona; pomiar ReplicatedStorage)
 - **Bramy krain (zadanie Karola z 3.12):** próba `swiat/brama_klodka/testy/proba_krola.py --bramy-krain` przy oknie Studio na wierzchu (Karol poza komputerem, 10 min bez ruchu) — 16/16: strażnik leży przez całą scenkę, czarnych szczelin skrzydeł 0 z 2, pasy kinowe trzymają się w etapach wrota i przelot. Zadanie zamknięte.
 - **Telefon — ReplicatedStorage:** poza klatkami animacji (zdejmowanymi poza Studio) zostaje 12,4 tys. obiektów (10.12 było 20,5 tys.); największy jest `WyborKlasyModele` sali wyboru klasy Pawła — 7,5 tys. obiektów i 3 552 części potrzebne tylko nowemu graczowi. Propozycja dla Pawła dopisana w [[Zadania]] (jego kod, nie ruszam).

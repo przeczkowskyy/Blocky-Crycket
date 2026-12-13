@@ -123,12 +123,24 @@
   },
   "legenda_krol_topieli_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_krol_topieli_klata.glb",
-    "sha256": "fde3315b771425d513d2900873d77a9d3da88265afe457ef3e0c346611594f3f",
-    "czas": "2026-12-04 19:51",
-    "operacja": "458c4700-f10d-4fd2-a62e-f33e5c4b9cd7",
-    "asset": "107581783976205",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/legenda_krol_topieli_klata.glb",
+    "sha256": "b112b562f5ba4e533765a2d05dffc0e58750767c8547206e2d57acd08ee0a35b",
+    "czas": "2026-12-13 19:45",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_krol_topieli_klata.glb",
+        "sha256": "fde3315b771425d513d2900873d77a9d3da88265afe457ef3e0c346611594f3f",
+        "czas": "2026-12-04 19:51",
+        "operacja": "458c4700-f10d-4fd2-a62e-f33e5c4b9cd7",
+        "asset": "107581783976205",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "82cbf57a-19cd-4d87-bc3d-684087dfcef6",
+    "asset": "131781572211696",
+    "moderacja": "Approved",
+    "use": true
   },
   "legenda_krol_topieli_rekawice": {
     "etap": "zasob",
@@ -180,9 +192,9 @@
   },
   "legenda_lowca_ognikow_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_lowca_ognikow_klata.glb",
-    "sha256": "f7b5806115485941b4b062826d635bef8acafc69a97d91133be8866d4a9e9ec0",
-    "czas": "2026-12-05 13:28",
+    "plik": "swiat/postacie/wynik/klaty_nowe/legenda_lowca_ognikow_klata.glb",
+    "sha256": "59e67d67238b080020df592daf5b389af281fbc77e9b890b1478e231c6708dbe",
+    "czas": "2026-12-13 20:07",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -192,11 +204,21 @@
         "operacja": "4238f709-27f0-4b2d-ab02-74902f86f049",
         "asset": "75976606068597",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_lowca_ognikow_klata.glb",
+        "sha256": "f7b5806115485941b4b062826d635bef8acafc69a97d91133be8866d4a9e9ec0",
+        "czas": "2026-12-05 13:28",
+        "operacja": "19a87a2a-e081-443f-991e-4f1a5882410a",
+        "asset": "110191768487262",
+        "moderacja": "Approved"
       }
     ],
-    "operacja": "19a87a2a-e081-443f-991e-4f1a5882410a",
-    "asset": "110191768487262",
-    "moderacja": "Approved"
+    "operacja": "9ef65b8c-677c-4706-8ab9-a7e67d4484f9",
+    "asset": "123210431573749",
+    "moderacja": "Approved",
+    "use": true
   },
   "legenda_lowca_ognikow_rekawice": {
     "etap": "zasob",
@@ -236,12 +258,24 @@
   },
   "legenda_arcydruid_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_arcydruid_klata.glb",
-    "sha256": "12f59badffe908afc6fda85f8cc009fdf25c98c10d99e047069de4e61e69ed7f",
-    "czas": "2026-12-04 19:53",
-    "operacja": "8cde5111-5c6a-4328-8069-55ffa138821e",
-    "asset": "71066527877679",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/legenda_arcydruid_klata.glb",
+    "sha256": "303e382cc2e6e0494494efc5566857ec4a3dbe6961471a67c74ac3f489143938",
+    "czas": "2026-12-13 20:08",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_arcydruid_klata.glb",
+        "sha256": "12f59badffe908afc6fda85f8cc009fdf25c98c10d99e047069de4e61e69ed7f",
+        "czas": "2026-12-04 19:53",
+        "operacja": "8cde5111-5c6a-4328-8069-55ffa138821e",
+        "asset": "71066527877679",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "9e0d93fc-59bd-4b60-a797-ce22fd7f956f",
+    "asset": "92525597778696",
+    "moderacja": "Approved",
+    "use": true
   },
   "legenda_arcydruid_rekawice": {
     "etap": "zasob",
@@ -281,12 +315,24 @@
   },
   "legenda_pancernik_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_pancernik_klata.glb",
-    "sha256": "d10bca8f34cfe81c4061aeb2983bb37399f81d2fc8f719b908f054b45e151aa0",
-    "czas": "2026-12-04 19:54",
-    "operacja": "f09c3d4f-263e-4607-9f90-2009825bb0f9",
-    "asset": "104147930386987",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/legenda_pancernik_klata.glb",
+    "sha256": "1dd28d69a50afc21fb37cbbc7d87595c54da4ca8200c02e0d992f22a7b8ae5b1",
+    "czas": "2026-12-13 19:45",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_pancernik_klata.glb",
+        "sha256": "d10bca8f34cfe81c4061aeb2983bb37399f81d2fc8f719b908f054b45e151aa0",
+        "czas": "2026-12-04 19:54",
+        "operacja": "f09c3d4f-263e-4607-9f90-2009825bb0f9",
+        "asset": "104147930386987",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "920cd059-9f1e-43d9-bcdc-6fe2044c7adc",
+    "asset": "101861569246183",
+    "moderacja": "Approved",
+    "use": true
   },
   "legenda_pancernik_rekawice": {
     "etap": "zasob",
@@ -326,9 +372,9 @@
   },
   "legenda_jaguar_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_jaguar_klata.glb",
-    "sha256": "36f2e44dbc057ea572a6288153af2e2668ad5e0b4837fc23386aabfa270ea7b1",
-    "czas": "2026-12-05 13:28",
+    "plik": "swiat/postacie/wynik/klaty_nowe/legenda_jaguar_klata.glb",
+    "sha256": "52896e357db0cab1e14ce875ce746a636809dff8010ab8a4c2c7f9140c8a5dc8",
+    "czas": "2026-12-13 20:03",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -338,11 +384,21 @@
         "operacja": "a69d96c0-6078-472f-a21a-239c747010ea",
         "asset": "113923356397432",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/legenda_jaguar_klata.glb",
+        "sha256": "36f2e44dbc057ea572a6288153af2e2668ad5e0b4837fc23386aabfa270ea7b1",
+        "czas": "2026-12-05 13:28",
+        "operacja": "1a4231f0-0d90-42fb-8b8b-225f4d013da2",
+        "asset": "85053818892001",
+        "moderacja": "Approved"
       }
     ],
-    "operacja": "1a4231f0-0d90-42fb-8b8b-225f4d013da2",
-    "asset": "85053818892001",
-    "moderacja": "Approved"
+    "operacja": "3ea45a0f-8a9f-4d17-8641-c0672c4b6c33",
+    "asset": "121107896533517",
+    "moderacja": "Approved",
+    "use": true
   },
   "legenda_jaguar_rekawice": {
     "etap": "zasob",

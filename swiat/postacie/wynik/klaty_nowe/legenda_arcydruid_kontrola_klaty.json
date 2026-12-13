@@ -1,0 +1,2114 @@
+{
+ "cialo": {
+  "pokrycie": {
+   "czlowiek": [
+    [
+     "legenda_arcydruid_helm",
+     "Head",
+     0.066
+    ],
+    [
+     "legenda_arcydruid_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "polbog": [
+    [
+     "legenda_arcydruid_helm",
+     "Head",
+     0.066
+    ],
+    [
+     "legenda_arcydruid_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "goblin": [
+    [
+     "legenda_arcydruid_helm",
+     "Head",
+     0.066
+    ],
+    [
+     "legenda_arcydruid_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "legenda_arcydruid_helm",
+     "Head",
+     0.066
+    ],
+    [
+     "legenda_arcydruid_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "elf": [
+    [
+     "legenda_arcydruid_helm",
+     "Head",
+     0.066
+    ],
+    [
+     "legenda_arcydruid_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "ork": [
+    [
+     "legenda_arcydruid_helm",
+     "Head",
+     0.066
+    ],
+    [
+     "legenda_arcydruid_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "demon": [
+    [
+     "legenda_arcydruid_helm",
+     "Head",
+     0.066
+    ],
+    [
+     "legenda_arcydruid_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ]
+  },
+  "spoczynek": {
+   "czlowiek": [],
+   "polbog": [
+    [
+     "zamierzone",
+     "Head/Aureola 13",
+     "legenda_arcydruid_helm/Helm",
+     0.102
+    ]
+   ],
+   "goblin": [],
+   "mroczny_elf": [],
+   "elf": [],
+   "ork": [],
+   "demon": [
+    [
+     "zamierzone",
+     "Head/Rog L2",
+     "legenda_arcydruid_helm/Helm",
+     0.086
+    ],
+    [
+     "zamierzone",
+     "Head/Rog L3",
+     "legenda_arcydruid_helm/Helm",
+     0.083
+    ]
+   ]
+  },
+  "ruch": {
+   "czlowiek": [
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftLowerArm/Prega reka 1",
+     0.2,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was P0",
+     0.197,
+     "spadanie:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Prega tyl 0",
+     0.193,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon srodek",
+     0.192,
+     "chod:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon pasek 1",
+     0.19,
+     "atak:18"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftLowerArm/Prega reka 0",
+     0.186,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Prega bok L1",
+     0.184,
+     "spadanie:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon pasek 2",
+     0.18,
+     "idle:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.18,
+     "idle:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon pasek 0",
+     0.174,
+     "bieg:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.158,
+     "idle:45"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Tail/Ogon nasada",
+     0.157,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon koncowka",
+     0.142,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "RightLowerArm/Prega reka 1",
+     0.127,
+     "atak:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Swiec_Runy",
+     "Head/Glowa",
+     0.121,
+     "idle:33"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Ogon pasek 2",
+     0.117,
+     "chod:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "Head/Glowa",
+     0.117,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Ogon pasek 1",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "RightLowerArm/Prega reka 0",
+     0.108,
+     "atak:15"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.107,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was L0",
+     0.107,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Ogon pasek 2",
+     0.106,
+     "chod:15"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was L1",
+     0.1,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     "RightLowerArm/Prega reka 0",
+     0.1,
+     "atak:15"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Rumieniec P",
+     0.096,
+     "atak:12"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     "RightLowerArm/Prega reka 1",
+     0.094,
+     "atak:15"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftLowerArm/Futro przedramie",
+     0.093,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Prega reka 1",
+     0.092,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Prega bok L0",
+     0.086,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "LeftLowerArm/Prega reka 1",
+     0.085,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Ogon pasek 0",
+     0.085,
+     "skok:12"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "LeftLowerArm/Prega reka 1",
+     0.084,
+     "atak:9"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Prega bok L2",
+     0.078,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "LeftLowerArm/Prega reka 0",
+     0.068,
+     "atak:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Prega reka 0",
+     0.066,
+     "atak:15"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Tail/Ogon pasek",
+     0.065,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.064,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Prega bok P0",
+     0.061,
+     "idle:3"
+    ]
+   ],
+   "polbog": [
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was P0",
+     0.2,
+     "idle:33"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was P1",
+     0.2,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Prega tyl 0",
+     0.193,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon srodek",
+     0.192,
+     "chod:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.18,
+     "idle:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.158,
+     "idle:45"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Tail/Ogon nasada",
+     0.157,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Prega policzek P1",
+     0.149,
+     "atak:15"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon koncowka",
+     0.142,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "legenda_arcydruid_klata/Swiec_Runy",
+     "Head/Glowa",
+     0.121,
+     "idle:33"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "Head/Glowa",
+     0.117,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.107,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftLowerArm/Futro przedramie",
+     0.093,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was L0",
+     0.086,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.064,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Prega policzek P0",
+     0.062,
+     "idle:6"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "goblin": [
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was P0b",
+     0.199,
+     "spadanie:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was P1b",
+     0.199,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Tail/Ogon nasada",
+     0.199,
+     "bieg:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was P0a",
+     0.196,
+     "idle:51"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was P2b",
+     0.194,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon b",
+     0.193,
+     "idle:48"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was P1a",
+     0.191,
+     "spadanie:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "TailTip/Ogon kepka 2",
+     0.19,
+     "atak:21"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon a",
+     0.186,
+     "idle:54"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon c",
+     0.183,
+     "atak:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon kepka 2",
+     0.18,
+     "chod:15"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon c",
+     0.178,
+     "idle:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon kepka 1",
+     0.168,
+     "idle:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon kepka 0",
+     0.145,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Ogon kepka 2",
+     0.142,
+     "chod:18"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was L1a",
+     0.142,
+     "chod:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon kepka 2",
+     0.138,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Ogon kepka 0",
+     0.136,
+     "idle:48"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "Head/Lata bok L1",
+     0.132,
+     "skok:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Lata bok L0",
+     0.128,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Ogon kepka 1",
+     0.126,
+     "atak:18"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "TailTip/Ogon kepka 0",
+     0.122,
+     "atak:18"
+    ],
+    [
+     "legenda_arcydruid_klata/Swiec_Runy",
+     "Head/Glowa",
+     0.121,
+     "idle:33"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "Head/Glowa",
+     0.117,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "RightLowerArm/Lata reka",
+     0.114,
+     "atak:21"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Ogon c",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "Head/Lata bok L1",
+     0.108,
+     "skok:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was L0b",
+     0.107,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Ogon b",
+     0.103,
+     "chod:15"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Ogon b",
+     0.1,
+     "skok:15"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "Head/Lata bok L1",
+     0.099,
+     "skok:12"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Rumieniec P",
+     0.096,
+     "atak:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Lata bok L2",
+     0.094,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "LeftLowerArm/Lata reka",
+     0.093,
+     "atak:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftLowerArm/Futro przedramie",
+     0.093,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "Head/Lata bok P1",
+     0.091,
+     "idle:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Lata bok P0",
+     0.09,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Ogon c",
+     0.081,
+     "skok:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Kacik",
+     0.076,
+     "idle:39"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     "RightLowerArm/Lata reka",
+     0.074,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "Head/Lata bok L2",
+     0.071,
+     "skok:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Lata reka",
+     0.07,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Lata bok P1",
+     0.069,
+     "atak:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was L2b",
+     0.069,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Lata bok L1",
+     0.066,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.065,
+     "chod:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.064,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "LeftLowerArm/Lata reka",
+     0.063,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was P0",
+     0.2,
+     "idle:33"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was P1",
+     0.2,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon srodek",
+     0.192,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Plomyk",
+     0.184,
+     "idle:21"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Plomyk srodek",
+     0.183,
+     "chod:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Plomyk jezyk 1",
+     0.182,
+     "idle:15"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Plomyk srodek",
+     0.181,
+     "idle:24"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Plomyk",
+     0.153,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "RightLowerArm/Runa 2",
+     0.134,
+     "chod:18"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Plomyk",
+     0.125,
+     "idle:36"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Plomyk jezyk 0",
+     0.124,
+     "idle:15"
+    ],
+    [
+     "legenda_arcydruid_klata/Swiec_Runy",
+     "Head/Glowa",
+     0.121,
+     "idle:33"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Plomyk srodek",
+     0.117,
+     "atak:21"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "Head/Glowa",
+     0.117,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Plomyk srodek",
+     0.115,
+     "idle:36"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Plomyk jezyk 1",
+     0.113,
+     "skok:15"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Runa 1",
+     0.11,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Plomyk jezyk 0",
+     0.102,
+     "chod:18"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Plomyk",
+     0.101,
+     "atak:24"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "RightLowerArm/Runa 1",
+     0.1,
+     "chod:18"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Plomyk jezyk 1",
+     0.097,
+     "chod:18"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Plomyk jezyk 0",
+     0.096,
+     "atak:18"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Plomyk jezyk 1",
+     0.094,
+     "chod:15"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftLowerArm/Futro przedramie",
+     0.093,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "LeftLowerArm/Runa 1",
+     0.087,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was L0",
+     0.086,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     "RightLowerArm/Runa 0",
+     0.085,
+     "atak:12"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "LeftLowerArm/Runa 1",
+     0.08,
+     "atak:12"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.078,
+     "chod:15"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     "RightLowerArm/Runa 1",
+     0.076,
+     "atak:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Pazur P1",
+     0.067,
+     "atak:15"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.064,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.062,
+     "atak:21"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "elf": [
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "TailTip/Kita czubek",
+     0.217,
+     "atak:18"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was P0",
+     0.2,
+     "idle:33"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was P1",
+     0.2,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Kita zabek",
+     0.178,
+     "atak:24"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Kita",
+     0.177,
+     "idle:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Kita zabek 2",
+     0.153,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Tail/Ogon nasada",
+     0.146,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Kita czubek",
+     0.135,
+     "chod:0"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Kita zabek",
+     0.132,
+     "idle:48"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Kita czubek",
+     0.127,
+     "idle:36"
+    ],
+    [
+     "legenda_arcydruid_klata/Swiec_Runy",
+     "Head/Glowa",
+     0.121,
+     "idle:33"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "Head/Glowa",
+     0.117,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Kita",
+     0.11,
+     "chod:15"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Kita zabek 2",
+     0.109,
+     "chod:12"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.095,
+     "chod:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftLowerArm/Futro przedramie",
+     0.093,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.091,
+     "chod:3"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Kita",
+     0.088,
+     "bieg:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was L0",
+     0.086,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Kita czubek",
+     0.078,
+     "skok:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Ornament P",
+     0.068,
+     "atak:15"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Ornament srodek P",
+     0.064,
+     "atak:15"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.064,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "ork": [
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was P0",
+     0.197,
+     "spadanie:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon srodek",
+     0.192,
+     "chod:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon pasek 1",
+     0.19,
+     "atak:18"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon pasek 2",
+     0.18,
+     "idle:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.18,
+     "idle:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon pasek 0",
+     0.174,
+     "bieg:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.158,
+     "idle:45"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Tail/Ogon nasada",
+     0.157,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Prega policzek P1",
+     0.149,
+     "atak:15"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon koncowka",
+     0.142,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "legenda_arcydruid_klata/Swiec_Runy",
+     "Head/Glowa",
+     0.121,
+     "idle:33"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Ogon pasek 2",
+     0.117,
+     "chod:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "Head/Glowa",
+     0.117,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Ogon pasek 1",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.107,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was L0",
+     0.107,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Ogon pasek 2",
+     0.106,
+     "chod:15"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.101,
+     "chod:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was L1",
+     0.1,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftLowerArm/Futro przedramie",
+     0.093,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Ogon pasek 0",
+     0.085,
+     "skok:12"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.078,
+     "chod:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Tail/Ogon pasek",
+     0.065,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.064,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Prega policzek P0",
+     0.062,
+     "idle:6"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Golen",
+     "LowerTorso/Spodenki",
+     0.062,
+     "skok:0"
+    ]
+   ],
+   "demon": [
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was P0",
+     0.2,
+     "idle:33"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Grot ogona",
+     0.184,
+     "chod:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "TailTip/Ogon srodek",
+     0.181,
+     "idle:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Prega policzek P1",
+     0.149,
+     "atak:15"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Prega bok L1",
+     0.128,
+     "idle:39"
+    ],
+    [
+     "legenda_arcydruid_klata/Swiec_Runy",
+     "Head/Glowa",
+     0.121,
+     "idle:33"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Grot ogona",
+     0.112,
+     "atak:21"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "TailTip/Grot ogona",
+     0.102,
+     "chod:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Was L0",
+     0.086,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Prega bok L0",
+     0.083,
+     "atak:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Prega bok L2",
+     0.078,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.068,
+     "atak:21"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "Head/Prega policzek P0",
+     0.062,
+     "idle:6"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.062,
+     "chod:3"
+    ]
+   ]
+  },
+  "ruchome": {},
+  "ruch_potwierdzone": {
+   "czlowiek": [
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.18,
+     "idle:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.158,
+     "idle:45"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "Head/Glowa",
+     0.117,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Prega reka 1",
+     0.092,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "LeftLowerArm/Prega reka 1",
+     0.085,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "LeftLowerArm/Prega reka 0",
+     0.068,
+     "atak:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Prega reka 0",
+     0.066,
+     "atak:15"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.064,
+     "skok:0"
+    ]
+   ],
+   "polbog": [
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.18,
+     "idle:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.158,
+     "idle:45"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "Head/Glowa",
+     0.117,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.064,
+     "skok:0"
+    ]
+   ],
+   "goblin": [
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "TailTip/Ogon kepka 2",
+     0.19,
+     "atak:21"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon c",
+     0.183,
+     "atak:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon kepka 2",
+     0.18,
+     "chod:15"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon kepka 1",
+     0.168,
+     "idle:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon kepka 0",
+     0.145,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "Head/Lata bok L1",
+     0.132,
+     "skok:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "TailTip/Ogon kepka 0",
+     0.122,
+     "atak:18"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "Head/Glowa",
+     0.117,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "Head/Lata bok L1",
+     0.099,
+     "skok:12"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "Head/Lata bok P1",
+     0.091,
+     "idle:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Lata reka",
+     0.07,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.064,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "LeftLowerArm/Lata reka",
+     0.063,
+     "atak:3"
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Plomyk srodek",
+     0.183,
+     "chod:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Plomyk",
+     0.153,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "Head/Glowa",
+     0.117,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "RightLowerArm/Runa 1",
+     0.11,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Plomyk jezyk 1",
+     0.097,
+     "chod:18"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Plomyk jezyk 0",
+     0.096,
+     "atak:18"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "LeftLowerArm/Runa 1",
+     0.087,
+     "atak:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.064,
+     "skok:0"
+    ]
+   ],
+   "elf": [
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "TailTip/Kita czubek",
+     0.217,
+     "atak:18"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Kita zabek",
+     0.178,
+     "atak:24"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Kita",
+     0.177,
+     "idle:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Kita zabek 2",
+     0.153,
+     "bieg:9"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Kita czubek",
+     0.135,
+     "chod:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "Head/Glowa",
+     0.117,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.064,
+     "skok:0"
+    ]
+   ],
+   "ork": [
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon koncowka",
+     0.18,
+     "idle:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Ogon srodek",
+     0.158,
+     "idle:45"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "Head/Glowa",
+     0.117,
+     "bieg:3"
+    ],
+    [
+     "legenda_arcydruid_klata/Szata",
+     "LeftUpperLeg/Nogawka",
+     0.064,
+     "skok:0"
+    ]
+   ],
+   "demon": [
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "TailTip/Grot ogona",
+     0.112,
+     "atak:21"
+    ]
+   ]
+  }
+ },
+ "warstwy": {
+  "czlowiek": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     0.281,
+     "atak:14"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     0.254,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     0.134,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "legenda_arcydruid_rekawice/Rekawica",
+     0.131,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Stopa",
+     "legenda_arcydruid_klata/Szata",
+     0.085,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "legenda_arcydruid_pas/Pas",
+     0.072,
+     "bieg:0"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "legenda_arcydruid_klata/Rekaw",
+     0.072,
+     "bieg:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.345,
+    "ręka przy boku": 0.286,
+    "pod spodem": 0.292
+   }
+  },
+  "polbog": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     0.281,
+     "atak:14"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     0.254,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     0.134,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "legenda_arcydruid_rekawice/Rekawica",
+     0.131,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Stopa",
+     "legenda_arcydruid_klata/Szata",
+     0.085,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "legenda_arcydruid_pas/Pas",
+     0.072,
+     "bieg:0"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "legenda_arcydruid_klata/Rekaw",
+     0.072,
+     "bieg:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.345,
+    "ręka przy boku": 0.286,
+    "pod spodem": 0.292
+   }
+  },
+  "goblin": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     0.281,
+     "atak:14"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     0.254,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     0.134,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "legenda_arcydruid_rekawice/Rekawica",
+     0.131,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Stopa",
+     "legenda_arcydruid_klata/Szata",
+     0.085,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "legenda_arcydruid_pas/Pas",
+     0.072,
+     "bieg:0"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "legenda_arcydruid_klata/Rekaw",
+     0.072,
+     "bieg:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.345,
+    "ręka przy boku": 0.286,
+    "pod spodem": 0.292
+   }
+  },
+  "mroczny_elf": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     0.281,
+     "atak:14"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     0.254,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     0.134,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "legenda_arcydruid_rekawice/Rekawica",
+     0.131,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Stopa",
+     "legenda_arcydruid_klata/Szata",
+     0.085,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "legenda_arcydruid_pas/Pas",
+     0.072,
+     "bieg:0"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "legenda_arcydruid_klata/Rekaw",
+     0.072,
+     "bieg:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.345,
+    "ręka przy boku": 0.286,
+    "pod spodem": 0.292
+   }
+  },
+  "elf": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     0.281,
+     "atak:14"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     0.254,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     0.134,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "legenda_arcydruid_rekawice/Rekawica",
+     0.131,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Stopa",
+     "legenda_arcydruid_klata/Szata",
+     0.085,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "legenda_arcydruid_pas/Pas",
+     0.072,
+     "bieg:0"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "legenda_arcydruid_klata/Rekaw",
+     0.072,
+     "bieg:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.345,
+    "ręka przy boku": 0.286,
+    "pod spodem": 0.292
+   }
+  },
+  "ork": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     0.281,
+     "atak:14"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     0.254,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     0.134,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "legenda_arcydruid_rekawice/Rekawica",
+     0.131,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_buty/But_Stopa",
+     "legenda_arcydruid_klata/Szata",
+     0.085,
+     "skok:0"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "legenda_arcydruid_pas/Pas",
+     0.072,
+     "bieg:0"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "legenda_arcydruid_klata/Rekaw",
+     0.072,
+     "bieg:0"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.345,
+    "ręka przy boku": 0.286,
+    "pod spodem": 0.292
+   }
+  },
+  "demon": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     0.281,
+     "atak:14"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora (P)",
+     "legenda_arcydruid_rekawice/Rekawica (P)",
+     0.254,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_rekawice/Rekawica",
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     0.134,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw_Gora",
+     "legenda_arcydruid_rekawice/Rekawica",
+     0.131,
+     "atak:6"
+    ],
+    [
+     "legenda_arcydruid_klata/Rekaw",
+     "legenda_arcydruid_pas/Pas",
+     0.068,
+     "chod:4"
+    ],
+    [
+     "legenda_arcydruid_pas/Pas",
+     "legenda_arcydruid_klata/Rekaw",
+     0.068,
+     "chod:4"
+    ]
+   ],
+   "zamierzone": {
+    "szew": 0.345,
+    "ręka przy boku": 0.286,
+    "pod spodem": 0.292
+   }
+  }
+ }
+}

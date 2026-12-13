@@ -1,0 +1,1210 @@
+{
+ "pokrycie": {
+  "czlowiek": [
+   [
+    "legenda_pancernik_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "legenda_pancernik_helm",
+    "Head",
+    0.054
+   ],
+   [
+    "legenda_pancernik_klata",
+    "LeftUpperArm",
+    -0.1
+   ],
+   [
+    "legenda_pancernik_klata",
+    "RightUpperArm",
+    -0.1
+   ],
+   [
+    "legenda_pancernik_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "polbog": [
+   [
+    "legenda_pancernik_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "legenda_pancernik_helm",
+    "Head",
+    0.054
+   ],
+   [
+    "legenda_pancernik_klata",
+    "LeftUpperArm",
+    -0.1
+   ],
+   [
+    "legenda_pancernik_klata",
+    "RightUpperArm",
+    -0.1
+   ],
+   [
+    "legenda_pancernik_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "goblin": [
+   [
+    "legenda_pancernik_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "legenda_pancernik_helm",
+    "Head",
+    0.054
+   ],
+   [
+    "legenda_pancernik_klata",
+    "LeftUpperArm",
+    -0.1
+   ],
+   [
+    "legenda_pancernik_klata",
+    "RightUpperArm",
+    -0.1
+   ],
+   [
+    "legenda_pancernik_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "legenda_pancernik_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "legenda_pancernik_helm",
+    "Head",
+    0.054
+   ],
+   [
+    "legenda_pancernik_klata",
+    "LeftUpperArm",
+    -0.1
+   ],
+   [
+    "legenda_pancernik_klata",
+    "RightUpperArm",
+    -0.1
+   ],
+   [
+    "legenda_pancernik_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "elf": [
+   [
+    "legenda_pancernik_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "legenda_pancernik_helm",
+    "Head",
+    0.054
+   ],
+   [
+    "legenda_pancernik_klata",
+    "LeftUpperArm",
+    -0.1
+   ],
+   [
+    "legenda_pancernik_klata",
+    "RightUpperArm",
+    -0.1
+   ],
+   [
+    "legenda_pancernik_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "ork": [
+   [
+    "legenda_pancernik_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "legenda_pancernik_helm",
+    "Head",
+    0.054
+   ],
+   [
+    "legenda_pancernik_klata",
+    "LeftUpperArm",
+    -0.1
+   ],
+   [
+    "legenda_pancernik_klata",
+    "RightUpperArm",
+    -0.1
+   ],
+   [
+    "legenda_pancernik_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "demon": [
+   [
+    "legenda_pancernik_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "legenda_pancernik_helm",
+    "Head",
+    0.054
+   ],
+   [
+    "legenda_pancernik_klata",
+    "LeftUpperArm",
+    -0.1
+   ],
+   [
+    "legenda_pancernik_klata",
+    "RightUpperArm",
+    -0.1
+   ],
+   [
+    "legenda_pancernik_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ]
+ },
+ "spoczynek": {
+  "czlowiek": [],
+  "polbog": [],
+  "goblin": [],
+  "mroczny_elf": [],
+  "elf": [],
+  "ork": [],
+  "demon": [
+   [
+    "zamierzone",
+    "Head/Rog L3",
+    "legenda_pancernik_helm/Helm",
+    0.106
+   ],
+   [
+    "zamierzone",
+    "Head/Rog P3",
+    "legenda_pancernik_helm/Helm",
+    0.106
+   ]
+  ]
+ },
+ "ruch": {
+  "czlowiek": [
+   [
+    "legenda_pancernik_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.219,
+    "skok:12"
+   ],
+   [
+    "legenda_pancernik_helm/Helm",
+    "LeftLowerArm/Prega reka 1",
+    0.217,
+    "skok:9"
+   ],
+   [
+    "legenda_pancernik_klata/Swiec_Runy",
+    "TailTip/Ogon srodek",
+    0.2,
+    "chod:3"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "LeftLowerArm/Prega reka 1",
+    0.2,
+    "atak:15"
+   ],
+   [
+    "legenda_pancernik_klata/Swiec_Runy",
+    "TailTip/Ogon pasek 2",
+    0.199,
+    "chod:3"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "LowerTorso/Spodenki",
+    0.193,
+    "atak:6"
+   ],
+   [
+    "legenda_pancernik_klata/Swiec_Runy",
+    "TailTip/Ogon koncowka",
+    0.188,
+    "bieg:3"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "TailTip/Ogon koncowka",
+    0.184,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "TailTip/Ogon srodek",
+    0.176,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_helm/Helm",
+    "LeftLowerArm/Prega reka 0",
+    0.167,
+    "skok:9"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.13,
+    "idle:30"
+   ],
+   [
+    "legenda_pancernik_klata/Klata",
+    "LeftLowerArm/Prega reka 1",
+    0.123,
+    "idle:9"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.117,
+    "atak:3"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.117,
+    "chod:12"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.111,
+    "atak:6"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.108,
+    "chod:12"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.108,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.106,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 0",
+    0.101,
+    "atak:15"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.098,
+    "atak:3"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 1",
+    0.095,
+    "atak:15"
+   ],
+   [
+    "legenda_pancernik_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.085,
+    "chod:12"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.085,
+    "skok:12"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "LeftLowerArm/Prega reka 1",
+    0.084,
+    "atak:9"
+   ],
+   [
+    "legenda_pancernik_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.078,
+    "chod:3"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.074,
+    "atak:18"
+   ],
+   [
+    "legenda_pancernik_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ]
+  ],
+  "polbog": [
+   [
+    "legenda_pancernik_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.219,
+    "skok:12"
+   ],
+   [
+    "legenda_pancernik_klata/Swiec_Runy",
+    "TailTip/Ogon srodek",
+    0.2,
+    "chod:3"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "LowerTorso/Spodenki",
+    0.193,
+    "atak:6"
+   ],
+   [
+    "legenda_pancernik_klata/Swiec_Runy",
+    "TailTip/Ogon koncowka",
+    0.188,
+    "bieg:3"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "TailTip/Ogon koncowka",
+    0.184,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "TailTip/Ogon srodek",
+    0.176,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.13,
+    "idle:30"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.117,
+    "atak:3"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.111,
+    "atak:6"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.108,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.098,
+    "atak:3"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "legenda_pancernik_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.085,
+    "chod:12"
+   ],
+   [
+    "legenda_pancernik_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.078,
+    "chod:3"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.074,
+    "atak:18"
+   ],
+   [
+    "legenda_pancernik_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ]
+  ],
+  "goblin": [
+   [
+    "legenda_pancernik_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.219,
+    "skok:12"
+   ],
+   [
+    "legenda_pancernik_klata/Klata",
+    "TailTip/Ogon kepka 0",
+    0.199,
+    "idle:12"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "TailTip/Ogon kepka 0",
+    0.199,
+    "bieg:9"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "TailTip/Ogon c",
+    0.199,
+    "bieg:9"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "TailTip/Ogon kepka 2",
+    0.197,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_klata/Klata",
+    "LeftLowerArm/Lata reka",
+    0.197,
+    "atak:9"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "LowerTorso/Spodenki",
+    0.193,
+    "atak:6"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "TailTip/Ogon kepka 1",
+    0.192,
+    "bieg:9"
+   ],
+   [
+    "legenda_pancernik_klata/Klata",
+    "TailTip/Ogon kepka 2",
+    0.159,
+    "idle:36"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Ogon kepka 2",
+    0.142,
+    "chod:18"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Ogon kepka 0",
+    0.136,
+    "idle:48"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Ogon kepka 1",
+    0.126,
+    "atak:18"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.111,
+    "atak:6"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Ogon c",
+    0.109,
+    "chod:12"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "Head/Lata bok L1",
+    0.108,
+    "skok:9"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Ogon b",
+    0.103,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Ogon b",
+    0.1,
+    "skok:15"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.098,
+    "atak:3"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "LeftLowerArm/Lata reka",
+    0.093,
+    "atak:12"
+   ],
+   [
+    "legenda_pancernik_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "legenda_pancernik_klata/Klata",
+    "Head/Lata bok P1",
+    0.084,
+    "idle:3"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Ogon c",
+    0.081,
+    "skok:9"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightLowerArm/Lata reka",
+    0.074,
+    "atak:6"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.074,
+    "atak:18"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "Head/Lata bok L1",
+    0.072,
+    "spadanie:12"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "Head/Lata bok L2",
+    0.071,
+    "skok:6"
+   ],
+   [
+    "legenda_pancernik_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.065,
+    "chod:3"
+   ],
+   [
+    "legenda_pancernik_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "legenda_pancernik_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.219,
+    "skok:12"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "TailTip/Plomyk",
+    0.2,
+    "bieg:9"
+   ],
+   [
+    "legenda_pancernik_klata/Swiec_Runy",
+    "TailTip/Plomyk jezyk 1",
+    0.199,
+    "chod:3"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "LowerTorso/Spodenki",
+    0.193,
+    "atak:6"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "TailTip/Plomyk srodek",
+    0.189,
+    "bieg:9"
+   ],
+   [
+    "legenda_pancernik_klata/Swiec_Runy",
+    "TailTip/Plomyk",
+    0.188,
+    "chod:6"
+   ],
+   [
+    "legenda_pancernik_klata/Klata",
+    "TailTip/Plomyk",
+    0.152,
+    "idle:57"
+   ],
+   [
+    "legenda_pancernik_klata/Klata",
+    "LeftLowerArm/Runa 1",
+    0.143,
+    "atak:15"
+   ],
+   [
+    "legenda_pancernik_klata/Klata",
+    "LeftLowerArm/Runa 0",
+    0.142,
+    "atak:12"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "RightLowerArm/Runa 2",
+    0.127,
+    "atak:6"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Plomyk",
+    0.125,
+    "idle:36"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Plomyk srodek",
+    0.117,
+    "atak:21"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Plomyk srodek",
+    0.116,
+    "idle:36"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Plomyk jezyk 1",
+    0.113,
+    "skok:15"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.111,
+    "atak:6"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 0",
+    0.103,
+    "chod:18"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Plomyk",
+    0.101,
+    "atak:24"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.098,
+    "atak:3"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 1",
+    0.095,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 0",
+    0.086,
+    "atak:9"
+   ],
+   [
+    "legenda_pancernik_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "legenda_pancernik_klata/Swiec_Runy",
+    "Head/Mordka",
+    0.084,
+    "chod:6"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "LeftLowerArm/Runa 1",
+    0.08,
+    "atak:9"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.078,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 1",
+    0.076,
+    "atak:9"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.074,
+    "atak:18"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.062,
+    "atak:21"
+   ],
+   [
+    "legenda_pancernik_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ]
+  ],
+  "elf": [
+   [
+    "legenda_pancernik_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.219,
+    "skok:12"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "TailTip/Kita",
+    0.2,
+    "bieg:9"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "TailTip/Kita czubek",
+    0.199,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_klata/Swiec_Runy",
+    "TailTip/Kita",
+    0.199,
+    "bieg:3"
+   ],
+   [
+    "legenda_pancernik_klata/Klata",
+    "TailTip/Kita czubek",
+    0.199,
+    "bieg:9"
+   ],
+   [
+    "legenda_pancernik_klata/Swiec_Runy",
+    "TailTip/Kita czubek",
+    0.199,
+    "bieg:0"
+   ],
+   [
+    "legenda_pancernik_klata/Swiec_Runy",
+    "Tail/Ogon nasada",
+    0.197,
+    "skok:15"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "LowerTorso/Spodenki",
+    0.193,
+    "atak:6"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "TailTip/Kita zabek",
+    0.138,
+    "idle:27"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Kita zabek",
+    0.133,
+    "idle:48"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Kita czubek",
+    0.127,
+    "idle:36"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.111,
+    "atak:6"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Kita",
+    0.11,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Kita zabek 2",
+    0.109,
+    "chod:12"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.098,
+    "atak:3"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "legenda_pancernik_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.095,
+    "chod:6"
+   ],
+   [
+    "legenda_pancernik_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.091,
+    "chod:3"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Kita",
+    0.088,
+    "bieg:6"
+   ],
+   [
+    "legenda_pancernik_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "legenda_pancernik_klata/Swiec_Runy",
+    "Head/Mordka",
+    0.084,
+    "chod:6"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Kita czubek",
+    0.078,
+    "skok:3"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.074,
+    "atak:18"
+   ],
+   [
+    "legenda_pancernik_klata/Swiec_Runy",
+    "TailTip/Kita zabek 2",
+    0.063,
+    "bieg:0"
+   ],
+   [
+    "legenda_pancernik_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ]
+  ],
+  "ork": [
+   [
+    "legenda_pancernik_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.219,
+    "skok:12"
+   ],
+   [
+    "legenda_pancernik_klata/Swiec_Runy",
+    "TailTip/Ogon srodek",
+    0.2,
+    "chod:3"
+   ],
+   [
+    "legenda_pancernik_klata/Swiec_Runy",
+    "TailTip/Ogon pasek 2",
+    0.199,
+    "chod:3"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "LowerTorso/Spodenki",
+    0.193,
+    "atak:6"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "LowerTorso/Pas",
+    0.193,
+    "atak:3"
+   ],
+   [
+    "legenda_pancernik_klata/Swiec_Runy",
+    "TailTip/Ogon koncowka",
+    0.188,
+    "bieg:3"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "TailTip/Ogon koncowka",
+    0.184,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "TailTip/Ogon srodek",
+    0.176,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.13,
+    "idle:30"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.117,
+    "atak:3"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.117,
+    "chod:12"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.111,
+    "atak:6"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.108,
+    "chod:12"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.108,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.106,
+    "chod:15"
+   ],
+   [
+    "legenda_pancernik_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.098,
+    "atak:3"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.098,
+    "skok:0"
+   ],
+   [
+    "legenda_pancernik_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.085,
+    "chod:12"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.085,
+    "skok:12"
+   ],
+   [
+    "legenda_pancernik_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.078,
+    "chod:3"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.074,
+    "atak:18"
+   ],
+   [
+    "legenda_pancernik_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ]
+  ],
+  "demon": [
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "LowerTorso/Spodenki",
+    0.193,
+    "atak:6"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.111,
+    "atak:6"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica",
+    "TailTip/Grot ogona",
+    0.101,
+    "chod:12"
+   ],
+   [
+    "legenda_pancernik_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.098,
+    "atak:3"
+   ],
+   [
+    "legenda_pancernik_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.074,
+    "atak:18"
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.068,
+    "atak:21"
+   ],
+   [
+    "legenda_pancernik_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.062,
+    "chod:3"
+   ]
+  ]
+ },
+ "ruchome": {}
+}
