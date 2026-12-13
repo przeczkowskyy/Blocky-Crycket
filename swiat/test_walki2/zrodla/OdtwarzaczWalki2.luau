@@ -512,6 +512,36 @@ end
 ------------------------------------------------------------------ serwer
 local POWODY_CICHE = { za_daleko = true, walka_trwa = true, brak_postaci = true, za_szybko = true, zly_wybor = true }
 
+-- 13.12.2026 (przegląd 30.11, lista blokad wydania B3): InvokeServer nie ma własnego limitu czasu, a w chwili prośby
+-- sterowanie jest już zablokowane i obce GUI schowane — serwer, który nie odpowie, trzymał gracza bez wyjścia.
+-- Teraz po LIMIT_ODPOWIEDZI sekundach sesja kończy się odmową „brak_odpowiedzi” (KlientWalki2 pokazuje komunikat),
+-- a spóźniona odpowiedź przepada (serwer, który mimo to zaczął walkę, przy następnej prośbie odpowie „walka_trwa”).
+local LIMIT_ODPOWIEDZI = 15
+
+function Sesja:zapytaj(zdalna: RemoteFunction, dane: any): any
+	local gotowe, ok, odpowiedz = false, false, nil
+	task.spawn(function()
+		ok, odpowiedz = pcall(zdalna.InvokeServer, zdalna, dane)
+		gotowe = true
+	end)
+	local t0 = os.clock()
+	while not gotowe do
+		if self.zakonczona then
+			error("przerwano")
+		end
+		if os.clock() - t0 > LIMIT_ODPOWIEDZI then
+			self.odmowa = "brak_odpowiedzi"
+			self:atrybut("OstatniaOdmowa", "brak_odpowiedzi")
+			error("serwer nie odpowiedział w " .. LIMIT_ODPOWIEDZI .. " s")
+		end
+		task.wait(0.05)
+	end
+	if not ok then
+		error(odpowiedz, 0)
+	end
+	return odpowiedz
+end
+
 function Sesja:poprosSerwer()
 	local zdalna = self.kontener:WaitForChild("Zdalne"):WaitForChild("RozpocznijWalke2") :: RemoteFunction
 	for _ = 1, 3 do
@@ -520,10 +550,10 @@ function Sesja:poprosSerwer()
 		-- swiat/las_potwory); tablica prototypu (v3) — czwarty napis: zestaw postaci z zamkniętej listy
 		local odpowiedz
 		if type(self.wybor.zestaw) == "string" then
-			odpowiedz = zdalna:InvokeServer({ klasa = self.wybor.klasa, przeciwnik = self.wybor.przeciwnik, poziom = self.wybor.poziom,
+			odpowiedz = self:zapytaj(zdalna, { klasa = self.wybor.klasa, przeciwnik = self.wybor.przeciwnik, poziom = self.wybor.poziom,
 				zestaw = self.wybor.zestaw })
 		else
-			odpowiedz = zdalna:InvokeServer({ klasa = self.wybor.klasa, przeciwnik = self.wybor.przeciwnik, poziom = self.wybor.poziom })
+			odpowiedz = self:zapytaj(zdalna, { klasa = self.wybor.klasa, przeciwnik = self.wybor.przeciwnik, poziom = self.wybor.poziom })
 		end
 		self.czasSerwera = (os.clock() - t) * 1000
 		if self.zakonczona then

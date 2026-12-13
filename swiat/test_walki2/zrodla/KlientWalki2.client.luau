@@ -64,6 +64,7 @@ local KOMUNIKATY_ODMOWY = {
 	za_szybko = "Too fast — try again in a moment.",
 	zly_wybor = "The server didn't accept this choice — pick again.",
 	brak_postaci = "Wait until your character appears.",
+	brak_odpowiedzi = "The server didn't answer — try again in a moment.", -- 13.12.2026: limit czasu prośby o walkę
 }
 local function pokazOdmowe(powod: string)
 	local tekst = KOMUNIKATY_ODMOWY[powod] or "The server didn't start the fight — try again."

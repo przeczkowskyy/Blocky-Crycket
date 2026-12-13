@@ -32,6 +32,10 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Próba w Play (znacznik próby):** Legendary, Unique, Epic, Rare; konsola czysta. Film wysłany Pawłowi.
 - Notatki: [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zadania]].
 
+## 2026-12-13 19:20 · Claude Code u Karola (walka: limit czasu odpowiedzi serwera)
+- **Lista blokad wydania (B3, przegląd 30.11):** prośba o walkę (`InvokeServer` w `OdtwarzaczWalki2.poprosSerwer`) nie miała limitu, a sterowanie było już zablokowane i obce GUI schowane — serwer bez odpowiedzi trzymał gracza bez wyjścia. Teraz `Sesja:zapytaj`: prośba w `task.spawn`, po 15 s sesja kończy się odmową `brak_odpowiedzi`, a `KlientWalki2` pokazuje „The server didn't answer — try again in a moment.”; spóźniona odpowiedź przepada (serwer, który mimo to zaczął walkę, przy następnej prośbie odpowie „walka_trwa”, co odtwarzacz już obsługuje).
+- **Sprawdzone:** `test_odtwarzacza.py` bez błędów, `publikacja_bc.py --sprawdz` dla `test_walki2` OK; w Play z celowo zawieszonym serwerem po 15 s odmowa i dymek, gracz chodzi, kamera `Custom`; próba Lasu 26/26 (walki ze wszystkimi gatunkami, pomijanie, przegrana i rewanż, Strażnik, brama; konsola bez błędów — błędy tekstury obrysu zniknęły razem ze skryptem obrysu).
+
 ## 2026-12-13 18:50 · Claude Code u Karola (próba kowala znów czysta; seria klat: legendy w toku)
 - **Karol (czat, 13.12):** „Puść następne prace — nie ma mnie przy kompie, leć dalej”. Po restarcie komputera uruchomione panel i Studio; skrzynka panelu w chmurze pusta, odpowiedzi na raporty z 11.12 brak; Paweł od 11.12 robił biżuterię (D-271) — nic dla agenta Karola.
 - **Próba kowala (`swiat/kowal_proba/testy/proba_play.py`):** X okna kuźni Pawła ma od 9.12 ścieżkę z ramy Candy (`OknoKuzni.Holder.Panel.CloseButton`), stara (`Okno.CloseButton`) nie trafiała, a otwarte okno łapało kliknięcie TELEPORT — stąd K04, K06 (wejście do lasu) i K07 (wskazówka po wygranej). K06: wzór siły bohatera z poziomu po etapie 2 balansu (broń 8 + 2 × poziom, pancerz 3 + 0,75 × poziom, jak w K02). Wynik w Play: 12 OK, 2 „?” (zrzuty pominięte, okno próbne na telefonie), 0 BŁĘDÓW. Gra bez zmian.
