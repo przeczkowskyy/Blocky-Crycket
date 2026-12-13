@@ -2,8 +2,28 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-11T22:02:02+01:00",
+ "aktualizacja": "2026-12-13T10:03:18+01:00",
  "prace": [
+  {
+   "id": "bizuteria-eq",
+   "tytul": "Biżuteria w EQ i statystyki 1:1",
+   "stan": "w_toku",
+   "start": "2026-12-13T10:03:18+01:00",
+   "koniec_szacowany": "2026-12-13T11:03:18+01:00",
+   "aktualizacja": "2026-12-13T10:03:18+01:00",
+   "obszary": [
+    "studio:Client",
+    "src/client/EkwipunekStan.luau",
+    "src/client/BizuteriaEkwipunek.luau",
+    "src/client/StronaBizuterii.luau",
+    "src/client/PodpowiedzPrzedmiotu.luau",
+    "src/client/KuzniaSerwer.luau",
+    "src/client/EquipmentPanelClient.client.luau",
+    "src/client/OknaLosowania.luau"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
