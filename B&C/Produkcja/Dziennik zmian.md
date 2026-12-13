@@ -32,6 +32,10 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Próba w Play (znacznik próby):** Legendary, Unique, Epic, Rare; konsola czysta. Film wysłany Pawłowi.
 - Notatki: [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zadania]].
 
+## 2026-12-13 19:05 · Claude Code u Karola (scenka bramy potwierdzona; pomiar ReplicatedStorage)
+- **Bramy krain (zadanie Karola z 3.12):** próba `swiat/brama_klodka/testy/proba_krola.py --bramy-krain` przy oknie Studio na wierzchu (Karol poza komputerem, 10 min bez ruchu) — 16/16: strażnik leży przez całą scenkę, czarnych szczelin skrzydeł 0 z 2, pasy kinowe trzymają się w etapach wrota i przelot. Zadanie zamknięte.
+- **Telefon — ReplicatedStorage:** poza klatkami animacji (zdejmowanymi poza Studio) zostaje 12,4 tys. obiektów (10.12 było 20,5 tys.); największy jest `WyborKlasyModele` sali wyboru klasy Pawła — 7,5 tys. obiektów i 3 552 części potrzebne tylko nowemu graczowi. Propozycja dla Pawła dopisana w [[Zadania]] (jego kod, nie ruszam).
+
 ## 2026-12-13 19:20 · Claude Code u Karola (walka: limit czasu odpowiedzi serwera)
 - **Lista blokad wydania (B3, przegląd 30.11):** prośba o walkę (`InvokeServer` w `OdtwarzaczWalki2.poprosSerwer`) nie miała limitu, a sterowanie było już zablokowane i obce GUI schowane — serwer bez odpowiedzi trzymał gracza bez wyjścia. Teraz `Sesja:zapytaj`: prośba w `task.spawn`, po 15 s sesja kończy się odmową `brak_odpowiedzi`, a `KlientWalki2` pokazuje „The server didn't answer — try again in a moment.”; spóźniona odpowiedź przepada (serwer, który mimo to zaczął walkę, przy następnej prośbie odpowie „walka_trwa”, co odtwarzacz już obsługuje).
 - **Sprawdzone:** `test_odtwarzacza.py` bez błędów, `publikacja_bc.py --sprawdz` dla `test_walki2` OK; w Play z celowo zawieszonym serwerem po 15 s odmowa i dymek, gracz chodzi, kamera `Custom`; próba Lasu 26/26 (walki ze wszystkimi gatunkami, pomijanie, przegrana i rewanż, Strażnik, brama; konsola bez błędów — błędy tekstury obrysu zniknęły razem ze skryptem obrysu).
