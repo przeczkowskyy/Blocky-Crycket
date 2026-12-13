@@ -1,0 +1,13 @@
+{
+ "id": "r-20261213-225037-96bb",
+ "tytul": "Klaty Unique — nowa metoda w grze (3 sztuki)",
+ "opis_md": "3 klaty Unique zbudowane od nowa, wierniej ikonom (D-251) — wstawione do gry w Studio 13.12 wieczorem (bez publikacji). To ostatnie z serii: **nową metodą w grze 44 z 44**.\n\nNa planszy: ikona | stara klata | nowa z przodu | nowa w ataku | sama klata.\n\n- **Zbroja Smoczego Rycerza Burzy** (Wojownik) — kirys z dużych płyt łuski, między nimi świecące błękitne pęknięcia jak sieć piorunów, tarcza z grzbietem na środku, fartuch z dwóch lam ze złotym rąbkiem w szpic. Naramienniki to łby smoka pyskiem na zewnątrz: świecące oczy, łuki brwi, kolce, złota szczęka, kły. Skrzydła Pawła zostały bez zmian i dalej machają.\n- **Strój Ninja Księżycowego Cienia** (Zwiadowca) — granatowe gi na zakładkę z szeroką srebrną klapą, grafitowe obi ze świecącym sierpem księżyca, po bokach srebrne płytki kusazuri, na ramionach srebrne płyty z zawiniętym brzegiem.\n- **Szata Kosmicznego Arcykota** (Mag) — fioletowa szata w niebieskie i różowe mgławice, na piersi świecący gwiazdozbiór siedzącego kota z ikony i mniejsze gwiazdozbiory, gwiazdki, złote wyłogi w serek, kaptur-kołnierz za głową ze złotym rantem, poły ze złotym rąbkiem, szerokie rękawy ze złotym mankietem.\n\nEfekty Unique zostały jak u Pawła: części świecące, iskry, tęczowa obwódka (pryzmat), u Smoka także łuki elektryczne.\n\nKontrola: w spoczynku nic nie przebija ciała na żadnej z 7 ras. W ruchu żadna nie jest gorsza od starej:\n- Smok: 0,08 zamiast 0,19;\n- Ninja: 0,06 zamiast 0,14;\n- Arcykot: 0,22 — tak samo jak stara (rękaw w czubku ogona przy ataku, ten sam górny rękaw Pawła).\n\nPróba zbroi w Play (22:00): wszystko OK (Arcykot w wersji sprzed ostatniej drobnej poprawki rękawów — te same części). Wszystkie 3 Unique są na kocie w świecie (po 5 części), skrzydła Smoka i szal Ninja ruszają się szybciej w biegu, walka w zbroi działa, konsola bez błędów.\n\nDo poprawki:\n- mgławice Arcykota to plamy o ostrych brzegach, a w ikonie są miękkie jak dym; na połach ich nie ma, są same gwiazdy (cienkie plamy myliły kontrolę);\n- prawy łeb smoka w ataku wchodzi w hełm o 0,21, a naramienniki Ninja w rękawicę o 0,14 — jak naramienniki legend;\n- gi Ninja chowa się pod kołnierzem kaptura z hełmu, tak samo jak tunika Łowcy;\n- kolce łbów smoka: na prawym naramienniku pochylają się do przodu, na lewym do tyłu (prawy to obrócona kopia lewego).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-13T22:50:37+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
