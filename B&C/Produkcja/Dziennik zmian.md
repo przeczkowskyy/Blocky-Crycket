@@ -32,6 +32,11 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Próba w Play (znacznik próby):** Legendary, Unique, Epic, Rare; konsola czysta. Film wysłany Pawłowi.
 - Notatki: [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zadania]].
 
+## 2026-12-13 18:50 · Claude Code u Karola (próba kowala znów czysta; seria klat: legendy w toku)
+- **Karol (czat, 13.12):** „Puść następne prace — nie ma mnie przy kompie, leć dalej”. Po restarcie komputera uruchomione panel i Studio; skrzynka panelu w chmurze pusta, odpowiedzi na raporty z 11.12 brak; Paweł od 11.12 robił biżuterię (D-271) — nic dla agenta Karola.
+- **Próba kowala (`swiat/kowal_proba/testy/proba_play.py`):** X okna kuźni Pawła ma od 9.12 ścieżkę z ramy Candy (`OknoKuzni.Holder.Panel.CloseButton`), stara (`Okno.CloseButton`) nie trafiała, a otwarte okno łapało kliknięcie TELEPORT — stąd K04, K06 (wejście do lasu) i K07 (wskazówka po wygranej). K06: wzór siły bohatera z poziomu po etapie 2 balansu (broń 8 + 2 × poziom, pancerz 3 + 0,75 × poziom, jak w K02). Wynik w Play: 12 OK, 2 „?” (zrzuty pominięte, okno próbne na telefonie), 0 BŁĘDÓW. Gra bez zmian.
+- **Klaty zbroi:** agent (Opus) robi 5 legend (Arcydruid, Jaguar, Król Topieli, Łowca Ogników, Pancernik) w `swiat/postacie/klaty_nowe_legendy.py`; potem 3 Unique i poprawki końca serii.
+
 ## 2026-12-11 22:55 · Claude Code u Karola (scenki kucia i enchantu w stylu Candy Sky w grze)
 - **Na zlecenie** z wiadomości Pawła („Wgraj je do gry, żeby kucie i enchant działy się w nowych wnętrzach”, przekazanej przez Karola 11.12). Pytanie 204 zostaje bez podpisu (dopisek pod nim).
 - **Kod:** `src/client/ScenkaKowala.luau` i `src/client/ScenkaMaga.luau` (pliki Pawła — zmiana wyglądu zlecona) według `swiat/kucie_candy/scenka.luau` i `swiat/enchant_candy/scenka.luau`; nowy `src/client/EfektyScenekCandy.luau` (pula części: kule, bloki, walce, gwiazdki z obrysem, pierścienie z SurfaceGui; jedno światło na scenkę, bez cząsteczek). API wobec `KinoLosowania` bez zmian; `OknaLosowania` i `KinoLosowania` nietknięte. U maga przedmiot zawisa i wiruje nad kręgiem (wcześniej leżał — odejście od D-238 opisane pod pytaniem 204). Kod napisał agent (Opus), sprawdzony suchą próbą w Studio i próbą w Play.

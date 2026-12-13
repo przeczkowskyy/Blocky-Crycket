@@ -313,7 +313,9 @@ def main(argv):
             7.12.2026: to samo z oknem kuźni Pawła (OknoKuzni, od 2.12 otwiera je E przy kowalu; zamyka je tylko X)."""
             wynik = None
             if okno_kuzni().get("wlaczone"):
-                sp.klik("OknoKuzni.Okno.CloseButton")
+                # 13.12.2026: od 9.12 okno kuźni ma ramę Candy Sky (src/client/CandyRama.luau: Holder → Panel →
+                # CloseButton); dawne „Okno.CloseButton” zniknęło, więc X nie trafiał i okno blokowało TELEPORT w K06
+                sp.klik("OknoKuzni.Holder.Panel.CloseButton")
                 wynik = bool(czekaj(lambda: not okno_kuzni().get("wlaczone"), 3, 0.3))
             if okno_pawla().get("wlaczone"):
                 sp.klik("OknoKowala.Panel.CloseButton")
@@ -519,15 +521,16 @@ def main(argv):
             dane["K06"] = wynik
             wk = wynik.get("walka") or {}
             b = wk.get("bohater") or {}
-            bron_ok = abs((b.get("bron") or {}).get("obrazenia", -1) - (8 + 4 * L + oczek.get("bron", 0))) < 1e-6
-            panc_ok = abs((b.get("pancerz_przedmiotow") or -1) - (3 + 1.5 * L + oczek.get("pancerz", 0))) < 1e-6
+            # 13.12.2026: wzór z poziomu po etapie 2 balansu (11.12) — jak w K02: broń 8 + 2 × poziom, pancerz 3 + 0,75 × poziom
+            bron_ok = abs((b.get("bron") or {}).get("obrazenia", -1) - (8 + 2 * L + oczek.get("bron", 0))) < 1e-6
+            panc_ok = abs((b.get("pancerz_przedmiotow") or -1) - (3 + 0.75 * L + oczek.get("pancerz", 0))) < 1e-6
             w_stroju = any(all(p in (x.get("stroj") or "").split(",") for p in z_lupu) for x in wk.get("stroje") or [])
             ok = wpis_ok and bool(z_lupu) and bron_ok and panc_ok and w_stroju and wk.get("karta")
             punkt("K06", bool(ok) if edit.get("las") else (None if wpis_ok else False),
                   "wpis kowala %s (oczekiwany %s); przedmioty z łupu na sobie %s; las %s; w walce broń %s / pancerz %s "
                   "(wzór L%d + przedmioty: %s / %s), modele w stroju %s, karta wyniku %s"
                   % (m["mod"], oczek, z_lupu, wynik.get("las"), (b.get("bron") or {}).get("obrazenia"),
-                     b.get("pancerz_przedmiotow"), L, 8 + 4 * L + oczek.get("bron", 0), 3 + 1.5 * L + oczek.get("pancerz", 0),
+                     b.get("pancerz_przedmiotow"), L, 8 + 2 * L + oczek.get("bron", 0), 3 + 0.75 * L + oczek.get("pancerz", 0),
                      wk.get("stroje"), wk.get("karta")))
         # ------------------------------------------------------------------ K07 rozbiórka prawdziwym kliknięciem
         if chce("K07"):
