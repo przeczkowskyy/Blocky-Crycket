@@ -2,6 +2,21 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-13T20:12:06+01:00",
- "prace": []
+ "aktualizacja": "2026-12-13T20:14:00+01:00",
+ "prace": [
+  {
+   "id": "klaty-unique",
+   "tytul": "Klaty Unique nowa metoda",
+   "stan": "w_toku",
+   "start": "2026-12-13T20:14:00+01:00",
+   "koniec_szacowany": "2026-12-13T23:14:00+01:00",
+   "aktualizacja": "2026-12-13T20:14:00+01:00",
+   "obszary": [
+    "swiat/postacie/klaty_nowe_unique.py",
+    "model:unique"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
