@@ -21,6 +21,17 @@ local Shared = RS:WaitForChild("Shared")
 local Kit = require(Shared:WaitForChild("CandyKit")) :: any
 local Liczby = require(Shared:WaitForChild("Liczby")) :: any
 local Ikony = require(Shared:WaitForChild("IkonyBizuterii")) :: any
+local okBizEq, BizEqM = pcall(function()
+	return require(script.Parent:WaitForChild("BizuteriaEkwipunek", 5)) :: any
+end)
+local BizEq: any = if okBizEq and type(BizEqM) == "table" then BizEqM else nil
+local okPodp, PodpM = pcall(function()
+	return require(script.Parent:WaitForChild("PodpowiedzPrzedmiotu", 5)) :: any
+end)
+local Podp: any = if okPodp and type(PodpM) == "table" then PodpM else nil
+-- skróty statystyk biżuterii → id statystyk podpowiedzi (Shared.IndeksPrzedmioty.statystyki)
+local STAT_ID: { [string]: string } = { STR = "Strength", CON = "Constitution", INT = "Intelligence", DEX = "Dexterity",
+	LUCK = "Luck", ARM = "pancerz", DMG = "bron" }
 
 local new, Icons = L.new, L.Icons
 local KZ = Kit.Kuznia
@@ -337,6 +348,10 @@ function M.zbuduj(ctx: any): any
 		local w = wolaj("stan")
 		if w.ok then
 			stan = w
+			-- ta sama prawda w oknie EQ: nowa sztuka od razu w zakładce JEWELRY, EQUIP z karty — w slocie
+			if BizEq then
+				BizEq.zeStanu(w)
+			end
 		elseif w.tekst then
 			say(w.tekst)
 		end
@@ -346,11 +361,61 @@ function M.zbuduj(ctx: any): any
 	end
 
 	------------------------------------------------------------ karta sztuki: egzemplarze, statystyki, EQUIP
+	--[[
+		Paweł 12.12.2026: statystyki biżuterii „1:1 jak w przedmiotach” — plakietka oceny (F…SSS, arkusz kuźni) przed
+		skrótem, liczba, premia z łączenia w nawiasie (kanon notatki biżuterii: osobna premia, nie wyższa ocena) i ikonka
+		statystyki po liczbie (ten sam arkusz co podpowiedź EQ: PodpowiedzPrzedmiotu.wygladStatystyki).
+		grupaStatu(rodzic, st, px, kolejnosc) dokłada do rodzica z UIListLayout jedną grupę: [ocena] STR 12 [ikona] (+2)
+		(Paweł 13.12: „plusik za ikoną”).
+	]]
+	local function grupaStatu(rodzic: Instance, st: any, px: number, kolejnosc: number)
+		local g = new("Frame", { BackgroundTransparency = 1, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, px * 1.3),
+			LayoutOrder = kolejnosc, ZIndex = 56 }, rodzic)
+		new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, VerticalAlignment = Enum.VerticalAlignment.Center,
+			Padding = UDim.new(0, math.floor(px * 0.18)), SortOrder = Enum.SortOrder.LayoutOrder }, g)
+		local pl = KZ.Ocena and KZ.Ocena[st.ocena or ""]
+		if pl then
+			local h = px * 1.15
+			new("ImageLabel", { BackgroundTransparency = 1, Image = pl[1], ScaleType = Enum.ScaleType.Fit, LayoutOrder = 1,
+				Size = UDim2.fromOffset(math.floor(h * pl[2] / pl[3]), math.floor(h)), ZIndex = 56 }, g)
+		end
+		local function tekst(t: string, kolor: Color3, font: Font, obrys: number, nr: number)
+			local l = Rama.napis(g, t, { FontFace = font, TextScaled = false, TextSize = px, AutomaticSize = Enum.AutomaticSize.X,
+				Size = UDim2.fromOffset(0, px * 1.2), TextColor3 = kolor, LayoutOrder = nr, ZIndex = 56 }, px, obrys)
+			return l
+		end
+		tekst(tostring(st.s), GRANAT, Rama.FREDOKA, 0, 2)
+		tekst(Liczby.skrot(st.wartosc or 0), BIALY, Rama.LG, math.max(1.5, px * 0.08), 3)
+		if (st.plus or 0) > 0 then
+			tekst("(+" .. Liczby.skrot(st.plus) .. ")", Color3.fromRGB(98, 208, 110), Rama.LG, math.max(1.5, px * 0.08), 6) -- za ikonką
+		end
+		local wy = Podp and Podp.wygladStatystyki and Podp.wygladStatystyki(STAT_ID[st.s or ""] or "")
+		if wy and wy.obraz then
+			new("ImageLabel", { BackgroundTransparency = 1, Image = wy.obraz, ImageRectOffset = wy.wycinek, ImageRectSize = wy.rozmiar,
+				ScaleType = Enum.ScaleType.Fit, LayoutOrder = 5, Size = UDim2.fromOffset(math.floor(px * 1.1), math.floor(px * 1.1)), ZIndex = 56 }, g)
+		end
+	end
+	-- pasek grup statystyk (wiersz egzemplarza, plansza wyników): poziomo, z zawijaniem, gdy się nie mieści
+	local function pasekStatow(rodzic: Instance, staty: { any }, px: number, props: { [string]: any }, srodek: boolean?): Frame
+		local f = new("Frame", { BackgroundTransparency = 1, ZIndex = 55 }, rodzic)
+		for k, v in pairs(props) do
+			(f :: any)[k] = v
+		end
+		new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Wraps = true, VerticalAlignment = Enum.VerticalAlignment.Center,
+			HorizontalAlignment = if srodek then Enum.HorizontalAlignment.Center else Enum.HorizontalAlignment.Left,
+			Padding = UDim.new(0, math.floor(px * 0.7)), SortOrder = Enum.SortOrder.LayoutOrder }, f)
+		for i, st in ipairs(staty) do
+			grupaStatu(f, st, px, i)
+		end
+		return f
+	end
+	-- karta wyniku (OknaLosowania.karta): jeden wiersz na statystykę, zbudowany tak samo
 	local function linieStatystyk(e: any): { any }
 		local out = {}
-		for _, s in ipairs(e.statystyki or {}) do
-			local liczba = tostring(s.wartosc) .. (if (s.plus or 0) > 0 then "(+" .. s.plus .. ")" else "")
-			table.insert(out, { tekst = s.s .. " (" .. (s.ocena or "?") .. ")  " .. liczba })
+		for _, st in ipairs(e.statystyki or {}) do
+			table.insert(out, { zbuduj = function(row: Frame, h: number)
+				pasekStatow(row, { st }, math.floor(h * 0.8), { Size = UDim2.fromScale(1, 1) }, true)
+			end })
 		end
 		return out
 	end
@@ -399,13 +464,10 @@ function M.zbuduj(ctx: any): any
 				Rama.napis(rzad, "+" .. e.plus, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 164, 0, 30), Size = rozm(70, 34),
 					TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.fromRGB(90, 220, 110), ZIndex = 55 }, 32, 2.5)
 			end
-			local tx = {}
-			for _, st in ipairs(e.statystyki or {}) do
-				local plus = if (st.plus or 0) > 0 then " (+" .. st.plus .. ")" else ""
-				table.insert(tx, string.format("%s %d%s · %s", st.s, st.wartosc, plus, st.ocena or "?"))
-			end
-			Rama.napis(rzad, table.concat(tx, "   "), { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 24, 0, 78), Size = rozm(380, 34),
-				TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = GRANAT, ZIndex = 55 }, 28, 0)
+			local ileSt = #(e.statystyki or {})
+			local pxSt = if ileSt >= 3 then 22 elseif ileSt == 2 then 28 else 36
+			pasekStatow(rzad, e.statystyki or {}, pxSt, { AnchorPoint = Vector2.new(0, 0.5),
+				Position = UDim2.new(0, 22, 0, if ileSt >= 3 then 84 else 80), Size = rozm(392, if ileSt >= 3 then 68 else 48) })
 			local g = L.zielonyGuzik(rzad, if e.zalozony then "UNEQUIP" else "EQUIP", { AnchorPoint = SRODEK, Position = UDim2.new(1, -96, 0.5, 0),
 				Size = rozm(160, 64), ZIndex = 55 }, 28)
 			if e.zalozony then
@@ -543,12 +605,8 @@ function M.zbuduj(ctx: any): any
 				end
 				Rama.napis(plyta, x.nazwa, { AnchorPoint = SRODEK, Position = UDim2.fromOffset(cx, cy + K / 2 + 22), Size = rozm(K + 24, 30),
 					TextColor3 = if x.rzadkosc == "common" then BIALY else kolor:Lerp(BIALY, 0.15), ZIndex = 53 }, 24, 2.5)
-				local st = {}
-				for _, v in ipairs(x.statystyki or {}) do
-					table.insert(st, v.s .. " " .. (v.wartosc + (v.plus or 0)))
-				end
-				Rama.tresc(plyta, table.concat(st, "  "), { AnchorPoint = SRODEK, Position = UDim2.fromOffset(cx, cy + K / 2 + 50), Size = rozm(K + 24, 22),
-					TextColor3 = GRANAT, ZIndex = 53 }, 18)
+				pasekStatow(plyta, x.statystyki or {}, 16, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, cy + K / 2 + 40),
+					Size = rozm(K + 30, 46) }, true)
 			end)
 		end
 		local ok = L.zielonyGuzik(plyta, "OK", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(W / 2, H - 70), Size = rozm(250, 82), ZIndex = 55 }, 48)

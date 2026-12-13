@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-13 · Claude Code u Pawła (biżuteria D-271: sztuki w EQ, statystyki jak w przedmiotach)
+- **Paweł (czat):** „dodać, że te biżuterie też mają literki przed statystyką oraz ikonkę po liczbie 1:1 jak w przedmiotach, i żeby po zdobyciu trafiały do ekwipunku gracza w zakładkę z naszyjnikiem; i czy łączenie przedmiotów ulepsza ich oceny statystyk, czy działa jako osobny bonus dopisując w nawiasie (+x)?”, potem: „fajnie by było, jakbyśmy zrobili ten plusik za ikoną”.
+- **Odpowiedź (kanon notatki biżuterii, bez zmian):** łączenie to osobna premia w nawiasie, +10% wartości bazowej na poziom (min. +1), nie podnosi ocen; oceny poprawia koło ocen u kowala.
+- **Zmiana:** nowy `src/client/BizuteriaEkwipunek.luau` (stan serwera biżuterii → EQ, zakładanie i zdejmowanie w slotach Amulet / Ring / Trinket idzie do serwera, odmowa cofa); `EkwipunekStan.zBizuterii` (definicja z oceną, ikoną, premią i `+N`); `PodpowiedzPrzedmiotu` (premia z łączenia zielona za ikonką, nazwa rzadkości Unique); `StronaBizuterii` (wiersze: plakietka oceny, skrót, liczba, ikonka, `(+x)` — karta sztuki, YOU GOT, plansza); `OknaLosowania.karta` (wiersz budowany przez wołającego); `KuzniaSerwer` (biżuteria nie idzie do przymierzalni); `EquipmentPanelClient` (start modułu); `OknoEnchanteraClient` (napis „PUT A WEAPON HERE” nie wraca na stronę JEWELRY).
+- **Próba w Play (znacznik próby, 3 sesje):** 13 sztuk z sakiew w zakładce JEWELRY, legendarny pierścień przeciągnięty do slotu Ring — serwer ma go jako założony, STR i DEX bohatera wzrosły; podpowiedź `F STR 6`, `B DEX 5 (+1)`; karta sztuki i YOU GOT z plakietkami; konsola bez błędów z tych modułów.
+- Notatki: [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zadania]].
+
 ## 2026-12-12 · Claude Code u Pawła (biżuteria D-271: bez gwiazdek, przedmiot wyłania się z torby)
 - **Paweł (czat):** „zrezygnujmy z tego takiego rozbłysku śmiesznego, gwiazdki źle to wygląda, i może ulepsz trochę pojawianie się przedmiotu, żeby jakby przedmiot wyłaniał się z torby, plus jakieś nowe efekty zamiast tego rozbłysku gwiazdy”.
 - **Zmiana (`src/client/ScenkaSakwy.luau`):** gwiazdki i kolczasty rozbłysk zastąpione miękkim światłem z wbudowanych tekstur Roblox (kula światła z rdzeniem, fala-pierścień w świecie i na ekranie, iskry jak żar, krążące kulki światła); przedmiot wysuwa się z wnętrza torby (pauza ze światłem z otworu, powolne wysuwanie, łuk ku kamerze), kamera najpierw na otworze; promienie zapalają się dopiero nad torbą.

@@ -169,7 +169,7 @@ malejacy(tRzadkosc, 14, 9)
 
 -- wiersz statystyki: plakietka oceny, skrót nazwy, różnica (porównanie), liczba, ikonka
 type Wiersz = { ramka: Frame, ocena: ImageLabel, litera: TextLabel, nazwa: TextLabel, roznica: TextLabel, liczba: TextLabel,
-	ikona: ImageLabel, maOcene: boolean }
+	ikona: ImageLabel, plus: TextLabel, maOcene: boolean }
 local wiersze: { Wiersz } = {}
 -- linie zwykłego tekstu (opis umiejętności, „No bonus stats”)
 local linie: { TextLabel } = {}
@@ -311,8 +311,13 @@ local function wiersz(i: number): Wiersz
 	ikona.Size = UDim2.fromOffset(24, 24)
 	ikona.ZIndex = 3
 	ikona.Parent = r
+	-- premia z łączenia biżuterii „(+1)” na zielono ZA ikonką (Paweł 13.12: „plusik za ikoną”)
+	local plusT = etykieta("Plus", FONT, 17, Color3.fromRGB(98, 208, 110), 2, r)
+	plusT.TextXAlignment = Enum.TextXAlignment.Left
+	plusT.AnchorPoint = Vector2.new(0, 0.5)
+	plusT.Visible = false
 	local nowy: Wiersz = { ramka = r, ocena = ocena, litera = litera, nazwa = nazwa, roznica = roznica, liczba = liczbaT,
-		ikona = ikona, maOcene = false }
+		ikona = ikona, plus = plusT, maOcene = false }
 	wiersze[i] = nowy
 	return nowy
 end
@@ -388,8 +393,11 @@ local function ikonaWiersza(w: Wiersz, wycinek: { number }?)
 end
 
 -- wypełnia wiersz: skrót nazwy, liczba, ikonka, plakietka oceny (nil = bez plakietki), różnica przy porównaniu
-local function ustawWiersz(i: number, skrot: string, wartosc: string, wycinek: { number }?, ocena: string?, roznica: string?, kolorRoznicy: Color3?)
+local function ustawWiersz(i: number, skrot: string, wartosc: string, wycinek: { number }?, ocena: string?, roznica: string?, kolorRoznicy: Color3?,
+	plus: string?)
 	local w = wiersz(i)
+	w.plus.Visible = plus ~= nil
+	w.plus.Text = plus or ""
 	w.nazwa.Text = skrot
 	w.liczba.Text = wartosc
 	ikonaWiersza(w, wycinek)
@@ -424,8 +432,16 @@ local function ulozWiersze(n: number, y: number): number
 		zOcenami = zOcenami or wiersze[i].maOcene
 	end
 	local xNazwy = if zOcenami then X0 + 38 else X0
+	local zPlusem = false
+	for i = 1, n do
+		zPlusem = zPlusem or wiersze[i].plus.Visible
+	end
+	local dx = if zPlusem then 42 else 0
 	for i = 1, n do
 		local w = wiersze[i]
+		w.ikona.Position = UDim2.new(0, X1 - dx, 0.5, 0)
+		w.plus.Position = UDim2.new(0, X1 - dx + 3, 0.5, 1)
+		w.plus.Size = UDim2.fromOffset(dx + 14, 22)
 		w.ramka.Position = UDim2.fromOffset(0, y)
 		w.ramka.Size = UDim2.fromOffset(SZER, skok)
 		w.ocena.Visible = w.maOcene
@@ -436,8 +452,8 @@ local function ulozWiersze(n: number, y: number): number
 		w.roznica.Size = UDim2.fromOffset(90, 14)
 		local szerNazwy = TextService:GetTextSize(w.nazwa.Text, 16, Enum.Font.FredokaOne, Vector2.new(200, 40)).X
 		local lewa = xNazwy + szerNazwy + 8
-		w.liczba.Position = UDim2.new(0, X_LICZBY, 0.5, 1)
-		w.liczba.Size = UDim2.fromOffset(X_LICZBY - lewa, 26)
+		w.liczba.Position = UDim2.new(0, X_LICZBY - dx, 0.5, 1)
+		w.liczba.Size = UDim2.fromOffset(X_LICZBY - dx - lewa, 26)
 		y += skok
 	end
 	for i = n + 1, #wiersze do
@@ -622,7 +638,7 @@ function P.pokaz(id: string?, opcje: any?)
 	local stopien = p and p.stopien or (d and d.stopien) or nil
 	-- rzadkość egzemplarza z kuźni (D-194): nagłówek w jej kolorze; przedmioty bez rzadkości — COMMON
 	local rz = d and d.rzadkosc and RZADKOSCI[d.rzadkosc]
-	tRzadkosc.Text = (if rz then string.upper(rz.nazwa) else "COMMON")
+	tRzadkosc.Text = (if rz then string.upper(rz.nazwa) elseif d and d.rzadkosc then string.upper(d.rzadkosc) else "COMMON")
 		.. (if stopien and NAZWY_STOPNI[stopien] then " · " .. NAZWY_STOPNI[stopien] else "")
 	local klucz = if d and d.rzadkosc then string.lower(d.rzadkosc) else "common"
 	kolorNaglowka(Color3.fromHex(Kit.Kolor[klucz] or Kit.Kolor.common))
@@ -667,7 +683,12 @@ function P.pokaz(id: string?, opcje: any?)
 			if inny then
 				rt, rk = tekstRoznicy(v - inny, st.id)
 			end
-			ustawWiersz(n, SKROTY[st.id] or string.upper(st.nazwa), liczba(v, st.id), sw and sw.wycinek, oceny[st.id], rt, rk)
+			-- biżuteria (Paweł 12.12, kanon notatki biżuterii): premia z łączenia duplikatów osobno w nawiasie — „12 (+2)”
+			local plusL = if dd and type(dd.plusy) == "table" then dd.plusy[st.id] else nil
+			local maPlus = type(plusL) == "number" and plusL > 0
+			local tekstL = if maPlus then liczba(v - plusL, st.id) else liczba(v, st.id)
+			ustawWiersz(n, SKROTY[st.id] or string.upper(st.nazwa), tekstL, sw and sw.wycinek, oceny[st.id], rt, rk,
+				if maPlus then "(+" .. liczba(plusL, st.id) .. ")" else nil)
 		end
 	end
 	-- układ

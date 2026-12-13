@@ -429,6 +429,9 @@ function K.synchronizujEkwipunek(Stan: any, napis: ((string) -> ())?)
 		if d.kowal then
 			return id
 		end
+		if d.bizuteria then -- biżuterię zakłada serwer biżuterii (BizuteriaEkwipunek), nie przymierzalnia
+			return nil
+		end
 		-- broń startowa z Shared.Items → bazowa broń kowala; reszta Shared.Items ma te same id co katalog kowala
 		if d.slot == "Weapon" and Stan.bazowaBronKowala then
 			return Stan.bazowaBronKowala

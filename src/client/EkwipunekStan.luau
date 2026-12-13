@@ -46,6 +46,10 @@ export type Definicja = {
 	-- składnik kuźni z łupu (Stan.zeSkladnikow): stos w zakładce OTHERS, liczba sztuk na kafelku
 	ile: number?,
 	skladnik: boolean?,
+	-- biżuteria z sakiew (Stan.zBizuterii): oceny F…SSS i premie z łączenia duplikatów po id statystyki
+	oceny: { [string]: string }?,
+	plusy: { [string]: number }?,
+	bizuteria: boolean?,
 }
 
 local Stan = {}
@@ -98,6 +102,8 @@ local function katalogPoId(): { [string]: any }
 end
 
 local skladniki: { [string]: Definicja } = {}
+-- biżuteria z sakiew maga (Stan.zBizuterii): uid egzemplarza z serwera biżuterii -> definicja
+local bizuteria: { [string]: Definicja } = {}
 function Stan.definicja(id: string?): Definicja?
 	if id == nil then
 		return nil
@@ -114,7 +120,7 @@ function Stan.definicja(id: string?): Definicja?
 		end
 		return i
 	end
-	return zKowala[id] or wykute[id] or skladniki[id]
+	return zKowala[id] or wykute[id] or skladniki[id] or bizuteria[id]
 end
 
 --[[
@@ -689,6 +695,86 @@ function Stan.zeSkladnikow(lista: { any }): boolean
 		end
 	end
 	return zmiana
+end
+
+--[[
+	Paweł 12.12.2026: biżuteria z sakiew maga „po zdobyciu ma trafiać do ekwipunku gracza w zakładkę z naszyjnikiem”,
+	a jej statystyki mają wyglądać 1:1 jak w przedmiotach (plakietka oceny przed skrótem, ikonka po liczbie). Egzemplarz
+	z serwera biżuterii (BizuteriaEkwipunek → RemoteFunction ReplicatedStorage.Bizuteria "stan"):
+	{ uid, id, nazwa, typ = Amulet | Ring | Trinket, rzadkosc, kraina, plus, statystyki = { { s = "STR", wartosc, plus, ocena } } }.
+	Skróty statystyk przechodzą na id podpowiedzi (Shared.IndeksPrzedmioty.statystyki). staty = wartość razem z premią
+	z łączenia (tak liczy walka), plusy = sama premia — podpowiedź pisze ją w nawiasie „12 (+2)”, a kafelek ma „+N”
+	(poziom łączenia) w prawym górnym rogu. Zwraca true, gdy definicja jest nowa albo się zmieniła.
+]]
+local STAT_BIZUTERII: { [string]: string } = {
+	STR = "Strength", CON = "Constitution", INT = "Intelligence", DEX = "Dexterity", LUCK = "Luck",
+	ARM = "pancerz", DMG = "bron",
+}
+local okIkBiz, IkonyBiz = pcall(function()
+	return require(RS:WaitForChild("Shared"):WaitForChild("IkonyBizuterii", 5))
+end)
+
+function Stan.zBizuterii(e: any): boolean
+	if type(e) ~= "table" or type(e.uid) ~= "string" or type(e.id) ~= "string" then
+		return false
+	end
+	local staty, plusy, oceny = {}, {}, {}
+	local podpis = {}
+	for _, s in ipairs(e.statystyki or {}) do
+		local k = STAT_BIZUTERII[tostring(s.s)]
+		if k and type(s.wartosc) == "number" then
+			local p = if type(s.plus) == "number" then s.plus else 0
+			staty[k] = (staty[k] or 0) + s.wartosc + p
+			if p > 0 then
+				plusy[k] = (plusy[k] or 0) + p
+			end
+			if type(s.ocena) == "string" then
+				oceny[k] = s.ocena
+			end
+			table.insert(podpis, k .. "=" .. tostring(s.wartosc) .. "+" .. p .. tostring(s.ocena))
+		end
+	end
+	local r = tostring(e.rzadkosc or "common")
+	local rzadkosc = string.upper(string.sub(r, 1, 1)) .. string.lower(string.sub(r, 2))
+	local ikona = if okIkBiz and type(IkonyBiz) == "table" and IkonyBiz.Przedmioty then IkonyBiz.Przedmioty[e.id] else nil
+	table.sort(podpis)
+	local slad = table.concat(podpis, ",") .. "|" .. tostring(e.plus) .. "|" .. rzadkosc
+	local stary = bizuteria[e.uid]
+	bizuteria[e.uid] = {
+		name = tostring(e.nazwa or e.id),
+		slot = tostring(e.typ or "Amulet"),
+		category = "Jewelry",
+		icon = if type(ikona) == "string" then ikona else "",
+		stopien = e.kraina,
+		kolor = KOLORY_STOPNI[e.kraina or ""] or KOLORY_STOPNI.start,
+		poziom = tonumber(e.plus) or 0,
+		rzadkosc = rzadkosc,
+		staty = staty,
+		plusy = plusy,
+		oceny = oceny,
+		bazaId = e.id,
+		bizuteria = true,
+	}
+	;(bizuteria[e.uid] :: any).slad = slad
+	return stary == nil or (stary :: any).slad ~= slad
+end
+
+-- egzemplarz, którego serwer już nie ma (zniknął przy łączeniu albo z zapisu): wypada ze slotu i plecaka
+function Stan.usunBizuterie(uid: string): boolean
+	if bizuteria[uid] then
+		wyjmij(uid)
+		bizuteria[uid] = nil
+		return true
+	end
+	return false
+end
+
+function Stan.uidyBizuterii(): { string }
+	local w = {}
+	for uid in pairs(bizuteria) do
+		table.insert(w, uid)
+	end
+	return w
 end
 
 return Stan

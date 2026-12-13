@@ -613,7 +613,8 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [x] Biżuteria (D-271): efekty dropu w scenie sakwy — smuga światła, fale, armatki konfetti z fizyką, promienie, aureola i echo gwiazdek wokół przedmiotu (2026-12-11) · agent Pawła · #gra/bc
 - [x] Biżuteria (D-271): epicki słup światła (miękki snop z rdzeniem) i tło przedmiotu (miękkie promienie, okrągła poświata, kręgi, krążące gwiazdki) (2026-12-11) · agent Pawła · #gra/bc
 - [x] Biżuteria (D-271): bez gwiazdek (miękkie światło, żar, fala), przedmiot wyłania się z torby (2026-12-12) · agent Pawła · #gra/bc
-- [ ] Biżuteria (D-271): sloty Amulet / Ring / Trinket w EQ, koło ocen; łączenie broni MERGE · agent Pawła · #gra/bc
+- [x] Biżuteria (D-271): zdobyte sztuki w EQ (zakładka z naszyjnikiem, sloty Amulet / Ring / Trinket zsynchronizowane z serwerem, `+N` na kafelku), statystyki jak w przedmiotach: plakietka oceny, ikonka, premia `(+x)` za ikonką (2026-12-13) · agent Pawła · #gra/bc
+- [ ] Biżuteria (D-271): koło ocen biżuterii u kowala; łączenie broni MERGE · agent Pawła · #gra/bc
 - [x] Rycerz (3D) · [x] Kot-Mag (3D) · [ ] Karczmarz (3D)
 - [ ] Pies · [ ] Niebieski slime · [ ] Czerwony smok (3D)
 - [x] Ikona Złota · [x] Ikona Kryształu (diament) · [x] Ikony przycisków HUD (6, z Figmy) · [x] Ramka portretu

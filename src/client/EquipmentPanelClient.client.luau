@@ -281,6 +281,15 @@ end
 local GuiService = game:GetService("GuiService")
 -- stan ekwipunku jest wspólny z oknem sklepu (ShopClient): moduł EkwipunekStan obok tego skryptu
 local Stan = require(script.Parent:WaitForChild("EkwipunekStan"))
+-- biżuteria z sakiew maga (Paweł 12.12): egzemplarze z serwera biżuterii w zakładce JEWELRY i w slotach Amulet / Ring / Trinket
+task.spawn(function()
+	local ok, BizEq = pcall(function()
+		return require(script.Parent:WaitForChild("BizuteriaEkwipunek", 10)) :: any
+	end)
+	if ok and type(BizEq) == "table" then
+		BizEq.start(Stan)
+	end
+end)
 
 -- podgląd bohatera z serwera: przy otwarciu okna, po zmianie atrybutów i — NATYCHMIAST — gdy synchronizacja EQ ↔
 -- serwery (KuzniaSerwer) skończy wysyłać założenie / zdjęcie (Paweł 2.12: „przeliczanie strasznie opóźnione”).

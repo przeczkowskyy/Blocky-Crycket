@@ -412,7 +412,7 @@ function M.zielonyGuzik(parent: Instance, tekst: string, props: { [string]: any 
 end
 
 ------------------------------------------------------------ karta wyniku (makieta 33)
--- dane = { ikona, nazwa, podtytul, kolor, rzadkosc, nowy?, linie = { string | { tekst, kolor?, obraz?, wycinek?, rozmiar? } } }
+-- dane = { ikona, nazwa, podtytul, kolor, rzadkosc, nowy?, linie = { string | { tekst, kolor?, obraz?, wycinek?, rozmiar? } | { zbuduj = (row, h) -> () } } }
 -- Płyta okienka, promienie w barwie rzadkości za ramką przedmiotu, ramka rzadkości z ikoną, naklejka NEW!, nazwa,
 -- pigułka rzadkości, biała karta z opisem albo statystykami i zielony OK.
 local function wierszKarty(parent: GuiObject, l: any, y: number, h: number, z: number)
@@ -422,6 +422,10 @@ local function wierszKarty(parent: GuiObject, l: any, y: number, h: number, z: n
 		return
 	end
 	local row = new("Frame", { BackgroundTransparency = 1, Position = UDim2.new(0.06, 0, 0, y), Size = UDim2.new(0.88, 0, 0, h), ZIndex = z }, parent)
+	if type(l.zbuduj) == "function" then -- własny wiersz (biżuteria: plakietka oceny, skrót, liczba, ikonka)
+		l.zbuduj(row, h)
+		return
+	end
 	if l.obraz then
 		new("ImageLabel", { BackgroundTransparency = 1, Image = l.obraz, ImageRectOffset = l.wycinek or Vector2.zero, ImageRectSize = l.rozmiar or Vector2.zero,
 			ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0, 0.5), Size = UDim2.fromScale(1, 1),

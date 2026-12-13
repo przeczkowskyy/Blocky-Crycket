@@ -109,7 +109,11 @@ Paweł 11.12 (poprawka): na każdy typ 4 Common, 3 Rare, 2 Epic, 1 Legendary i 1
   - wszystkie gwiazdki i kolczasty rozbłysk usunięte; zamiast nich miękka kula światła z otworu z białym rdzeniem, miękka fala-pierścień (w świecie i na ekranie), iskry jak żar (miękkie świecące kropki, Unique w tęczy), kulki światła krążące wokół przedmiotu. Tekstury wbudowane w Roblox (`explosion01_implosion`, `explosion01_shockwave`), bez nowych grafik;
   - przedmiot startuje w środku torby, po chwili samego światła z otworu powoli wysuwa się pionowo z otworu (torba zasłania jego dół), potem łukiem leci ku kamerze i zawisa. Kamera najpierw patrzy na otwór, potem przechodzi na przedmiot. Promienie i poświata za przedmiotem zapalają się dopiero nad torbą, przez przezroczystość, bez rośnięcia z punktu;
   - scenka trwa przez to ok. 0,5 s dłużej (Legendary do karty ok. 8,7 s, Unique 9,4 s).
-- [ ] Sloty Amulet / Ring / Trinket w oknie EQ (dziś zakłada się w karcie sztuki u maga) i znak `+N` na kafelku w EQ.
+- [x] Biżuteria w oknie EQ i statystyki „1:1 jak w przedmiotach” (13.12.2026; Paweł: „dodać, że te biżuterie też mają literki przed statystyką oraz ikonkę po liczbie 1:1 jak w przedmiotach, i żeby po zdobyciu trafiały do ekwipunku gracza w zakładkę z naszyjnikiem”, potem: „fajnie by było, jakbyśmy zrobili ten plusik za ikoną”):
+  - każda zdobyta sztuka od razu leży w EQ w zakładce z naszyjnikiem (JEWELRY), w ramce swojej rzadkości, z `+N` łączenia w prawym górnym rogu kafelka; przeciągnięcie do slotu Amulet / Ring / Trinket zakłada ją na serwerze biżuterii (premie w walce), zdjęcie zdejmuje; EQUIP na karcie u maga przekłada ją w EQ. Moduł `src/client/BizuteriaEkwipunek.luau`, definicje w `EkwipunekStan` (`Stan.zBizuterii`);
+  - wiersz statystyki wszędzie ten sam: plakietka oceny (F…SSS) → skrót (STR, DEX…) → liczba → ikonka statystyki → premia z łączenia na zielono w nawiasie, np. `B DEX 4 👢 (+1)`. Podpowiedź EQ, karta sztuki u maga, karta YOU GOT i plansza kilku sakiew;
+  - odpowiedź na pytanie Pawła: łączenie **nie podnosi ocen**, to osobna premia w nawiasie (+10% wartości bazowej na poziom, co najmniej +1, liczone bez mnożnika oceny); oceny poprawia tylko koło ocen u kowala (niżej, jeszcze niezrobione dla biżuterii);
+  - przy okazji: napis „PUT A WEAPON HERE” nie prześwituje już na stronie JEWELRY po ponownym otwarciu okna maga.
 - [ ] Koło ocen biżuterii u kowala; łączenie broni MERGE.
 - [ ] Premie ⚙ (obrażenia, krytyk, unik, pełna mana) — czekają na silnik walki Karola, w oknie z dopiskiem „soon”.
 

@@ -315,7 +315,7 @@ local function rysuj()
 		local sc = new("UIScale", { Scale = 0.6 }, f)
 		TS:Create(sc, L.POP, { Scale = 1 }):Play()
 	end
-	slotHint.Visible = p == nil
+	slotHint.Visible = p == nil and not naBizuterii -- strona JEWELRY chowa elementy enchantu
 	nazwaLbl.Text = p and string.upper(p.nazwa) or ""
 	local rzp = p and Dane.RzadkoscPoId[p.rzadkosc]
 	nazwaLbl.TextColor3 = if rzp then rzp.kolor:Lerp(Color3.new(1, 1, 1), 0.2) else Color3.new(1, 1, 1)
