@@ -1,0 +1,19 @@
+{
+ "id": "r-20261213-101750-179d",
+ "tytul": "Biżuteria trafia do EQ, statystyki jak w przedmiotach (D-271)",
+ "opis_md": "Zdobyta biżuteria od razu leży w EQ w zakładce z naszyjnikiem (ramka rzadkości, +N łączenia w rogu). Przeciągnięcie do slotu Amulet / Ring / Trinket zakłada ją na serwerze — premie działają w walce. Wiersz statystyki wszędzie: plakietka oceny → skrót → liczba → ikonka → (+x) z łączenia na zielono (podpowiedź EQ, karta sztuki u maga, YOU GOT). Łączenie NIE podnosi ocen — to osobna premia +10% bazy na poziom; oceny poprawi koło ocen u kowala (jeszcze do zrobienia). Zrzuty: EQ, podpowiedź (plus już za ikoną), karta sztuki i YOU GOT (te dwa sprzed przeniesienia plusa za ikonę i powiększenia). Próba w Play ze znacznikiem testu.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-13T10:17:50+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterPlayer/StarterPlayerScripts/Client/BizuteriaEkwipunek",
+   "etykieta": "Biżuteria w EQ"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
