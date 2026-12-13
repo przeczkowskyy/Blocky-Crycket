@@ -1,0 +1,13 @@
+{
+ "id": "r-20261213-201200-c9f1",
+ "tytul": "Klaty legend — nowa metoda w grze (5 sztuk)",
+ "opis_md": "5 klat legend zbudowanych od nowa, wierniej ikonom (D-251) — wstawione do gry w Studio 13.12 wieczorem (bez publikacji).\n\nNa planszy: ikona | stara klata | nowa z przodu | nowa w ataku | sama klata.\n\n- **Kirys Króla Topieli** — brązowe płyty piersi z karczkiem i nitami, wielka perła, świecące turkusowe znaki, brzuch z łusek ryby, naramienniki z muszlą.\n- **Strój Łowcy Błędnych Ogników** — czarna tunika na zakładkę z szarą klapą, szarfa z ognikiem w węźle, fartuch i poły ze srebrnymi zawijasami, peleryna spod kaptura.\n- **Szata Arcydruida** — mszysta szata z kudłatym kołnierzem za głową, złote pasy ze świecącymi runami, zapinka-romb, złote mankiety z runą.\n- **Kirys Pancernika Ruin** — kamienne bloki ze świecącymi runami, płyty na naramiennikach.\n- **Peleryna Jaguara Cienia** — czarne poły w złote cętki, złoty łańcuszek z zapinkami, naramienniki ze złotą lamówką, peleryna z fioletowym wnętrzem.\n\nEfekty legend zostały jak u Pawła (części świecące, iskry, puls, aura).\n\nKontrola: w spoczynku nic nie przebija ciała na żadnej z 7 ras. W ruchu żadna nie jest gorsza od starej (Jaguar 0,06 zamiast 0,19, Łowca 0,10 zamiast 0,15, reszta tak jak stare albo lepiej).\n\nPróba zbroi w Play (20:11): wszystko OK. Wszystkie 5 legend na kocie w świecie (po 5 części), peleryny się ruszają, walka w zbroi działa, konsola bez błędów.\n\nDo poprawki:\n- dolne fałdy peleryny (Łowca, Jaguar) wchodzą w narożniki pasa — to samo co w starych pelerynach Pawła;\n- u Łowcy tunika chowa się pod kołnierzem kaptura z hełmu, a poły z tyłu lekko wchodzą w pelerynę;\n- naramienniki są niższe, bo stare wchodziły w hełmy. W ataku nadal lekko ocierają się o hełm;\n- Pancernik wygląda bardziej jak mur z cegieł niż wielkie płyty z ikony.\n\nRazem nową metodą w grze 41 z 44. Zostają 3 Unique.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-13T20:12:00+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
