@@ -2318,3 +2318,38 @@ Szczegóły: cała propozycja (33 sztuki, liczby, łączenie duplikatów +1…+5
 **Odpowiedź:**
 - Paweł (czat z agentem, 2026-12-11): przyjął całą propozycję z poprawkami agenta („dobra akcpetuje to tak jak tez powyzsze”) — (b); zapisał agent. Karol może się nie zgodzić.
 Rozstrzyga: D-271
+
+## 217. Sklep za Robuxy: co sprzedajemy i za ile?
+- Paweł 13.12 (playtest): „wiarygodny sklep za Robuxy, zgodny z grą, zamiast aktualnych atrap — do uzgodnienia z Karolem”. Wygląd okna przyjęty (D-260), produkty i ceny to dalej atrapy (D-036, D-086).
+- Do ustalenia: lista produktów (Rybki, Diamenty, gamepassy: x2 Rybek, auto-walka, sloty, VIP, kosmetyka) i ceny w Robuxach.
+- (a) agent rozpisuje propozycję listy i cen pod obecną ekonomię, Wy wybieracie; (b) najpierw sami ustalacie listę na sesji; (c) nie teraz.
+Gra: bc
+
+Szczegóły: punkt #10 w [[Playtest 2026-12-13 — uwagi Pawła]]. Granice z [[Rejestr decyzji]]: waluta za Robuxy dozwolona (Karol 13.11 przy D-021), losowania tylko za walutę z gry; jajka i szkatułki za Robux albo Diamenty to płatne losowanie (`PolicyService`, widoczne szanse — pytania 43 i 216). Zdanie agenta (D-114): (a) — konkretna lista z cenami szybciej da się ocenić niż pusta rozmowa; nic nie wgrywamy do Roblox przed decyzją.
+**Odpowiedź:**
+
+## 218. Karol: sekretny kamień i skrzynia za kamieniem powrotu?
+- Pomysł Pawła 13.12 (playtest): za kamieniem powrotu mały kamień; kto go obejdzie, widzi „???”, przytrzymanie E przenosi do sekretnego miejsca ze skrzynią z sekretnym przedmiotem.
+- Paweł chce ustalić z Karolem: gdzie to miejsce, jaki przedmiot, czy skrzynia jednorazowa na gracza.
+- (a) tak, Karol buduje miejsce, przedmiot ustalacie razem; (b) tak, ale później; (c) nie.
+Gra: bc
+
+Szczegóły: punkt #3b w [[Playtest 2026-12-13 — uwagi Pawła]]. Kamień powrotu i mapy pasów są Karola. Zdanie agenta (D-114): dobry „sekret do odkrycia”, o którym gracze mówią sobie nawzajem — tani w budowie i dobry na klipy. Skrzynia jednorazowa na gracza (zapis w stanie gracza), przedmiot kosmetyczny albo unikatowy, ale nie silniejszy od łupu Strażnika, żeby nie psuć postępu. Zmienię zdanie, jeśli sekret ma dawać przewagę w walce.
+**Odpowiedź:**
+
+## 219. Koło ocen: łagodniejsze szanse?
+- Paweł 13.12 (playtest): „zrobienie mniej ostrych procentów” w upgraderze (razem z opcją AUTO, punkt #16a).
+- Dziś szanse awansu na stopień z D-270: F 90%, D 80%, C 65%, B 50%, A 35%, S 22%, SS 12%.
+- (a) łagodniej o jeden stopień, np. A 45%, S 30%, SS 18%; (b) łagodniej tylko do A, wysokie zostają rzadkie; (c) zostaje.
+Gra: bc
+
+Szczegóły: punkt #16b w [[Playtest 2026-12-13 — uwagi Pawła]]. D-270 (Karol 11.12) przyjął te liczby jako propozycję do strojenia w zadaniu balansu Karola (`swiat/kuznia/ustawienia.json`, sekcja `oceny`). Zdanie agenta (D-114): (b) — oceny do A to codzienny postęp i nie powinny frustrować, SS i SSS mają zostać trofeum; przy AUTO (#16a) ostre szanse bolą mniej, bo gracz nie klika każdej rolki. Zmienię zdanie, jeśli kalkulator balansu pokaże, że A→S kosztuje więcej niż dzień grania.
+**Odpowiedź:**
+
+## 220. Karol: leśny troll odradza się długo — celowo?
+- Paweł 13.12 (playtest): „długi respawn leśnego trolla, czy tak powinno być?”.
+- (a) tak, celowo (elita); (b) skrócić — do ilu sekund?
+Gra: bc
+
+Szczegóły: punkt #11 w [[Playtest 2026-12-13 — uwagi Pawła]]. Pas Lasu i jego dane są Karola; agent sprawdzi czas odrodzenia w danych i porówna z innymi potworami, ale liczby nie zmieni bez odpowiedzi.
+**Odpowiedź:**

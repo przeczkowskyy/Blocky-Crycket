@@ -616,6 +616,7 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [x] Biżuteria (D-271): bez gwiazdek (miękkie światło, żar, fala), przedmiot wyłania się z torby (2026-12-12) · agent Pawła · #gra/bc
 - [x] Biżuteria (D-271): zdobyte sztuki w EQ (zakładka z naszyjnikiem, sloty Amulet / Ring / Trinket zsynchronizowane z serwerem, `+N` na kafelku), statystyki jak w przedmiotach: plakietka oceny, ikonka, premia `(+x)` za ikonką (2026-12-13) · agent Pawła · #gra/bc
 - [ ] Biżuteria (D-271): koło ocen biżuterii u kowala; łączenie broni MERGE · agent Pawła · #gra/bc
+- [ ] Playtest Pawła 13.12: 19 uwag z gry od zera (teleport po Grove Guardianie, wygląd postaci kontra EQ, kowal, okna, drzewko, sklep) — lista i kolejność w [[Playtest 2026-12-13 — uwagi Pawła]]; wracamy 14.12, nic jeszcze nie ruszone · agent Pawła · #gra/bc
 - [x] Rycerz (3D) · [x] Kot-Mag (3D) · [ ] Karczmarz (3D)
 - [ ] Pies · [ ] Niebieski slime · [ ] Czerwony smok (3D)
 - [x] Ikona Złota · [x] Ikona Kryształu (diament) · [x] Ikony przycisków HUD (6, z Figmy) · [x] Ramka portretu

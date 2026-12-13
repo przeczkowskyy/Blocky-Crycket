@@ -1,0 +1,64 @@
+---
+status: propozycja
+tags: [produkcja, playtest, uwagi]
+gra: bc
+źródło: "Paweł 2026-12-13, czat z agentem podczas gry od zera w Studio (Play ze znacznikiem próby — świeży gracz, prawdziwy zapis nietknięty): „zbieraj moje uwagi, które będę tutaj pisał podczas gameplayu”, na koniec: „zapisz mi postęp gry i pytania, żebym mógł do nich jutro wrócić; na razie nic nie rób z tych uwag, zajmiemy się tym jutro”"
+---
+# Playtest 2026-12-13 — uwagi Pawła
+
+> [!info] Dla kogo i jak czytać
+> Dla Pawła (powrót jutro) i Karola. 19 uwag z gry od zera, w kolejności zgłaszania, z planem agenta. **Nic z tej listy nie jest jeszcze zrobione** — Paweł: „na razie nic nie rób z tych uwag, zajmiemy się tym jutro”. Postęp samej rozgrywki nie został zapisany: próba szła na świeżym graczu bez zapisu (D-110), więc jutro gra znowu startuje od zera. Zrzuty Pawła były tylko w czacie, opisy niżej je zastępują.
+
+## Uwagi
+
+### Postać i ekwipunek
+- [ ] **1. Czerwone piksele w łapce.** Goblin-zwiadowca (może też inne rasy) ma w łapce coś czerwonego, czego nie powinno tam być. Plan: sprawdzić rasy × klasy, skąd ta część (broń, akcesorium rasy, resztka modelu).
+- [ ] **6. Hełm znikąd.** Po kilku walkach goblin dostał szary hełm z żółtymi oczami (i chyba strój na tułowiu), a w EQ go nie ma. Wygląd postaci rozjeżdża się ze stanem EQ. Plan: sprawdzić przymierzalnię kowala, łup i automatyczne zakładanie po walce; możliwe wspólne źródło z #1.
+- [ ] **14a. Karta statystyk w EQ.** Liczby STR, CON, INT, DEX, LUCK, ARM źle ułożone (dosunięte do prawej, przy obwódce), wszystkie w jednym kolorze zamiast turkusu.
+- [ ] **14b. Podpowiedź siły.** Pokazuje średni przedział obrażeń (za ile gracz uderza).
+- [ ] **19. Podpowiedzi statystyk z walki.** Po najechaniu na statystykę w karcie bohatera: prawdziwe HP w walce (CON), szansa na krytyk i unik w % (DEX, LUCK), % blokowanych obrażeń (ARM), przedział obrażeń (STR, razem z 14b). Liczby z tego samego wzoru co serwer walki (podgląd bohatera), nie z przybliżenia.
+
+### Kuźnia i kowal
+- [ ] **14c. Plakietki ocen na karcie YOU GOT po wykuciu.** Ten sam wiersz co biżuteria (plakietka, skrót, liczba, ikonka).
+- [ ] **15. Menu kołowe kuźni w stylu Candy Sky** (HELMS / CHESTS / GLOVES / BOOTS / BELTS — dziś ciemne, kamienno-lawowe). Z komponentów z Higgsfield, jeden arkusz, jeden wariant, pokazany przed wgraniem.
+- [ ] **16a. Upgrader (koło ocen): opcja AUTO** — kręci samo do oceny wybranej przez gracza; z przyciskiem STOP i zatrzymaniem, gdy kończą się Rybki albo materiały.
+- [ ] **16b. Łagodniejsze szanse koła ocen.** → [[Pytania otwarte]] #219.
+- [ ] **17. Kowal: 5 wykuć dało ten sam przedmiot.** Sprawdzić pulę losowania dla klasy i poziomu, czy losowanie nie jest stałe, i policzyć, czy to pech, czy błąd.
+
+### Biżuteria u maga (strona agenta Pawła)
+- [ ] **18. Nagłówek kolekcji** (COLLECTION + filtry ALL / NECK / RING / TRINKET) źle docięty: kafelki wchodzą pod filtry i są ucięte od góry.
+- [ ] **18.1. Całe okno JEWELRY do przejścia:** licznik „1” na zakładce FOREST wystaje i jest ucięty, naklejka EPIC+ wychodzi poza panel i nachodzi na ×10, napisy w RULES ściśnięte i różnej wielkości, pasek przewijania na kafelkach, zakładki ENCHANT / JEWELRY przyklejone do ramki. Sprawdzić na telefonie i PC.
+
+### Drzewko umiejętności
+- [ ] **7. Gold I / Gold II i Treasure** mówią o złocie, a w grze są Rybki — nowe nazwy, opisy i ikony (arkusz Higgsfield, pokazany przed wgraniem).
+- [ ] **7.1. Audyt całego drzewka** względem stanu gry: nazwy, opisy, ikony, czy premia działa, odwołania do rzeczy, których już nie ma, liczby w opisach kontra w kodzie. Wynik: lista rozjazdów z propozycją poprawki.
+- [ ] **7.2. Wypełnienie heksów** (pasek postępu, np. STR I, CON I, Poison Arrow 1/5) ma zaczynać się od samej dolnej krawędzi kafelka — dziś kończy się nad nią.
+- [ ] **9. Zakładka zakładania umiejętności w oknie drzewka** — odblokowane umiejętności zakładane według dotychczasowych zasad drzewka (sloty odblokowywane w drzewku). Dziś lista umiejętności siedzi tymczasowo w plecaku EQ. Plan: przeczytać zasady w sejfie, pokazać układ przed budową.
+
+### Świat i walka (teren Karola)
+- [ ] **3a. Napis „TOWN (E)” nad kamieniem powrotu** — usunąć; zostaje podpowiedź „RETURN STONE / Return to town”.
+- [ ] **3b. Sekretny kamień** za kamieniem powrotu: po obejściu „???”, przytrzymanie E → sekretne miejsce ze skrzynią z sekretnym przedmiotem. → [[Pytania otwarte]] #218.
+- [ ] **11. Długi respawn leśnego trolla** — celowo? → [[Pytania otwarte]] #220.
+- [ ] **12. Scenka otwierania bramy Lasu** — postać blokuje się o ścianę. Scenka to świeża robota Karola (13.12, próba 16/16) — poprawka w porozumieniu z nim.
+- [ ] **13. Teleport nie działa po pokonaniu Grove Guardiana** mimo przejścia do nowej krainy. **Wysoki priorytet** (blokuje postęp). Sprawdzić flagę pokonania i odczyt w teleporcie; wykluczyć wpływ trybu próby bez zapisu.
+
+### Okna i grafiki
+- [ ] **2. Karta podpowiedzi przy jajkach z petami** — dalej stara, do wygenerowania na nowo.
+- [ ] **4. Przyciski ×1 / ×2 / ×4** (prędkość) — przez środek każdego idzie pionowy pasek (źle pocięty obrazek).
+- [ ] **5a. Okno nagród po walce:** stara ikonka rybki → nowa z HUD.
+- [ ] **5b. Okno nagród po walce:** ikonka EXP i dropu z potwora krzywo w kafelku.
+- [ ] **8. Modele jaj** do przerysowania pod styl Candy Sky (dziś realistyczna kora z żyłkami). W repo leży niezapisany folder `swiat/jajko_dzungli_candy/` — przed pracą sprawdzić, czyj, żeby nie dublować.
+- [ ] **8a (obserwacja agenta).** Napisy przy jajku po polsku („JAJKO KOROWE”, „KUP JAJKO”), a reszta podpowiedzi po angielsku.
+
+### Sklep
+- [ ] **10. Prawdziwy sklep za Robuxy** zamiast atrap, zgodny z grą. Duża rzecz — nic nie budujemy przed decyzją. → [[Pytania otwarte]] #217.
+
+## Kolejność na jutro (propozycja agenta)
+1. Błędy blokujące: #13 (teleport), #6 i #1 (wygląd postaci kontra EQ), #17 (kowal).
+2. Szybkie poprawki okien: #3a, #4, #5, #14a, #18, #18.1, #7.2, #8a.
+3. Podpowiedzi z prawdziwymi liczbami: #14b, #19, #14c.
+4. Większe: #7 + #7.1 (drzewko), #16a, #9, #15, #2, #8.
+5. Po decyzjach: #3b, #10, #11, #12, #16b.
+
+## Powiązane
+- [[Zadania]] · [[Pytania otwarte]] · [[Biżuteria — szkatułki, lista i łączenie duplikatów]] · [[Przegląd gry 2026-11-30 — błędy, poprawki i ocena]]

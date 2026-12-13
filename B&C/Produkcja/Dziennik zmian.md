@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-13 · Claude Code u Pawła (playtest od zera: 19 uwag zapisanych, bez poprawek)
+- **Paweł (czat):** „daj mi zagrać w grę od zera, jakbym był nowym graczem”, „zbieraj moje uwagi […] jak skończę, to zajmiesz się ich poprawą”, na koniec: „zapisz mi postęp gry i pytania, żebym mógł do nich jutro wrócić; na razie nic nie rób z tych uwag, zajmiemy się tym jutro”.
+- **Gra:** Play w Studio ze znacznikiem próby (D-110) — świeży gracz, prawdziwy zapis nietknięty; znacznik zdjęty po grze. Postęp tej rozgrywki nie jest zapisywany z założenia.
+- **Zapisane:** nowa notatka [[Playtest 2026-12-13 — uwagi Pawła]] (19 uwag z planem i kolejnością), pytania 217 (sklep za Robuxy), 218 (sekretny kamień, Karol), 219 (szanse koła ocen), 220 (respawn trolla, Karol) w [[Pytania otwarte]], zadanie w [[Zadania]]. Kod i Studio bez zmian.
+
 ## 2026-12-13 · Claude Code u Pawła (biżuteria D-271: sztuki w EQ, statystyki jak w przedmiotach)
 - **Paweł (czat):** „dodać, że te biżuterie też mają literki przed statystyką oraz ikonkę po liczbie 1:1 jak w przedmiotach, i żeby po zdobyciu trafiały do ekwipunku gracza w zakładkę z naszyjnikiem; i czy łączenie przedmiotów ulepsza ich oceny statystyk, czy działa jako osobny bonus dopisując w nawiasie (+x)?”, potem: „fajnie by było, jakbyśmy zrobili ten plusik za ikoną”.
 - **Odpowiedź (kanon notatki biżuterii, bez zmian):** łączenie to osobna premia w nawiasie, +10% wartości bazowej na poziom (min. +1), nie podnosi ocen; oceny poprawia koło ocen u kowala.
