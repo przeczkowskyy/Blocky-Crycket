@@ -226,6 +226,7 @@ tags: [produkcja, zadania]
 - [ ] Marketing: licznik kredytów w panelu liczyć z historii konta Higgsfield (wydatki obu osób), nie z zapisów na jednym komputerze · agent: Karol · #mały #gra/wspolne
 - [x] 2026-12-03: Marketing: nagrania bram z gry (król z kluczem, brama do Bagna, brama do Dżungli; ok. 30 klatek na sekundę, tryb nagrania) i dwa klipy z rozgrywki w kolejce zakładki Marketing ([[Plan treści — pierwsze dwa tygodnie]]) · agent: Karol · #średni #gra/wspolne
 - [x] 2026-12-03: Marketing: wyklucie Leśnego Jajka nagrane i zmontowane (trzeci klip z rozgrywki w kolejce) · agent: Karol · #średni #gra/wspolne
+- [ ] Karol: opowiedzieć agentowi historię świata i pierwszą scenę serii (powrót do marketingu 14.12, D-273) — potem scenariusz i pierwsza rolka z nowego konta Higgsfield · Karol · #wysoki #gra/wspolne
 - [ ] Marketing: nagrać wyklucie rzadkiego peta z pokazem „ROAR… mew” (po haczyku na rzadkość od Pawła) i walkę ze Strażnikiem; zmontować klip z bramy do Dżungli · agent: Karol · #średni #gra/wspolne
 - [ ] Marketing: odcinek 2 serii i ocena klipów narzędziem „Virality Predictor” — po doładowaniu Higgsfield (1.12 wieczorem zostało 9,37 kr.; odcinek z trzech ujęć to ok. 32 kr.) · agent: Karol · #średni #gra/wspolne
 - [x] 2026-12-01: Karol: nowa rozmowa Claude Code o przebudowie panelu — polecenie startowe na końcu [[Panel v2 — przebudowa (brief)]] (D-217, pytanie 149) · Karol · #średni #gra/wspolne — rozmowa ruszyła, Karol odpowiedział na pytanie 149, makieta czeka na ocenę wyglądu

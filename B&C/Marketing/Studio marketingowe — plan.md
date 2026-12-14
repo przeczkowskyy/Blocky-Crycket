@@ -23,6 +23,14 @@ Po obejrzeniu podglądów Karol uznał je za mało profesjonalne („lagują”)
 - **Przyczyna „lagowania”:** stare nagranie walki z 15.11 miało 10 klatek na sekundę. Nagrania z gry muszą mieć co najmniej 30, najlepiej 60.
 - **Higgsfield w planie starter:** ruch z kadru robi model Kling 4.0 Flash (7,5 kr. za 5 s); modele Veo wymagają wyższego planu.
 
+## Powrót do marketingu (Karol 14.12.2026, D-273)
+- Gra jest na wykończeniu, marketing wraca. **Każda rolka jest generowana w AI i filmowa**; dwa nurty: odcinki z historią i śmieszne rolki; rozgrywka 1:1 tylko u influencera AI. Szczegóły: [[Formaty klipów]].
+- **Konta** na TikToku i Instagramie są ogólne (Roblox i wszystkie nasze gry). Notatka [[Konta — zestaw startowy]] opisuje jeszcze konto pod nazwą gry — do przepisania, gdy Karol poda nazwę kont.
+- **Higgsfield:** narzędzie w terminalu przełączone 14.12 na nowe konto w planie Plus (1131,75 kredytu; przestrzeń „Private”). Dane starego konta mają kopię obok pliku logowania. Ceny bez zmian: kadr 2, ujęcie 5 s 7,5 (Kling 4.0 Flash), lektor ok. 0,15 za kwestię; ujęcie 8 s z głosem (Veo 3.1 Lite) 12 — czy plan Plus je odblokowuje, okaże się przy pierwszej próbie.
+- **Lektor:** ten sam głos co w odcinku 1 („Arthur”, gotowy głos Higgsfield) — jest dostępny także na nowym koncie.
+- **Panel:** studio marketingowe to zakładka Marketing w panelu na komputerze Karola; adres w chmurze pokazuje zamrożony nowy ekran bez tej zakładki.
+- W kolejce: odcinek 1 czeka na wgranie; trzy klipy z czystej rozgrywki z 3.12 wstrzymane jako materiał dla influencera AI.
+
 ## Na razie bez Postiz — ręczne wgrywanie (Karol 1.12.2026 noc)
 Karol: „Na razie bez Postiz. Będziemy wgrywać ręcznie, ale za pośrednictwem twoich opisów i wskazówek.” Higgsfield: plan Plus.
 - Każdy klip ma w zakładce Marketing sekcję **„Wgraj ręcznie”**: przycisk pobrania pliku na telefon, gotowy opis osobno na TikToka i na Instagram z przyciskiem kopiowania, lista kroków do odhaczenia (dźwięk, okładka, etykieta AI, „Twoja marka”, pora) i pole na link po publikacji.

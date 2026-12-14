@@ -8,6 +8,14 @@ tags: [marketing, klipy, formaty, tiktok, instagram]
 > [!info] W skrócie
 > Wersja 2 (1.12.2026 wieczór). Trzy filary treści: **seria filmowa z historią**, **momenty z gry z reakcją streamera** i **trendy**. Konta zachowują się tak, jakby gra już była — bez „coming soon”, bez logo i planszy na początku. Każdy klip przechodzi poprzeczkę jakości z tej notatki. Wyniki trafiają do [[Wyniki klipów]]; format, który nie niesie, wylatuje.
 
+## Wersja 3 — powrót do marketingu (Karol 14.12.2026, D-273)
+- **Każda rolka jest generowana w AI i filmowa** — „na pewno nie czysto z gry”, z efektem „wow”, z tym samym lektorem co odcinek 1.
+- **Dwa nurty:** (1) **historia świata** odcinek po odcinku — fabułę opowiada Karol; (2) **śmieszne rolki** wokół tej historii i postaci.
+- **Rozgrywka 1:1 tylko u influencera AI:** wygenerowany twórca ogląda i ocenia naszą grę; nagrania z 3.12 (bramy, wyklucie) są do tego materiałem.
+- **Konta ogólne:** Roblox i wszystkie nasze gry, nie tylko BLOCKY & CRYCKET.
+- Tabela „Trzy filary” niżej jest przez to nieaktualna w wierszu „Momenty z gry” (samodzielne klipy z rozgrywki odpadają) — poprzeczka jakości i haki zostają.
+- Konkretnych rolek jeszcze nie planujemy: najpierw Karol opowiada historię i pierwszą scenę.
+
 ## Co zmienił Karol (1.12 wieczór)
 - Podglądy z 1.12 „bardzo lagują, mało profesjonalne” — przyczyna: stare nagranie walki miało 10 klatek na sekundę. Od teraz nagrania z gry co najmniej 30 klatek/s, najlepiej 60.
 - **Nie musi być 1:1 z gry** — mogą być ujęcia filmowe i mała seria z historią.

@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 wieczór · Claude Code u Karola (powrót do marketingu: zasada rolek generowanych, nowe konto Higgsfield)
+- **Skąd:** Karol na czacie: gra jest na wykończeniu, wracamy do marketingu; rolki „na pewno nie czysto z gry”, filmowe jak odcinek 1, z tym samym lektorem; dwa nurty (historia odcinek po odcinku i śmieszne rolki); rozgrywka 1:1 tylko u influencera AI; konta ogólne dla wszystkich naszych gier; nowe konto Higgsfield do generowania. Konkretnej rolki jeszcze nie planujemy — Karol opowie historię i pierwszą scenę.
+- **Decyzja:** D-273 ✅ (zdecydował: Karol 2026-12-14). Zmienia kierunek z 1.12 (D-216) w części o samodzielnych klipach z rozgrywki.
+- **Higgsfield:** narzędzie w terminalu przełączone na nowe konto (plan Plus, 1131,75 kredytu, przestrzeń „Private”); stare konto (starter, 4 kredyty) ma kopię danych logowania obok. Głos lektora z odcinka 1 jest dostępny na nowym koncie. Niczego nie generowano.
+- **Kolejka:** trzy klipy z czystej rozgrywki z 3.12 wstrzymane (stan „do poprawy” z dopiskiem) jako materiał dla influencera AI; odcinek 1 serii dalej czeka na wgranie.
+- **Panel:** zakładka Marketing otwarta Karolowi z panelu na jego komputerze; adres w chmurze pokazuje zamrożony nowy ekran bez tej zakładki.
+- **Pliki:** [[00 Marketing]], [[Formaty klipów]], [[Seria z historią — Zamknięte bramy (propozycja)]], [[Studio marketingowe — plan]], [[Plan treści — pierwsze dwa tygodnie]], [[Konta — zestaw startowy]], [[Obsada wirtualnych streamerów]], [[Rejestr decyzji]] (D-273), [[Zadania]]; `.claude/skills/marketing/SKILL.md`.
+
 ## 2026-12-13 · Claude Code u Pawła (playtest od zera: 19 uwag zapisanych, bez poprawek)
 - **Paweł (czat):** „daj mi zagrać w grę od zera, jakbym był nowym graczem”, „zbieraj moje uwagi […] jak skończę, to zajmiesz się ich poprawą”, na koniec: „zapisz mi postęp gry i pytania, żebym mógł do nich jutro wrócić; na razie nic nie rób z tych uwag, zajmiemy się tym jutro”.
 - **Gra:** Play w Studio ze znacznikiem próby (D-110) — świeży gracz, prawdziwy zapis nietknięty; znacznik zdjęty po grze. Postęp tej rozgrywki nie jest zapisywany z założenia.

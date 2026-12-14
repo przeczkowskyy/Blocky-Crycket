@@ -1783,3 +1783,14 @@ Gra: bc
 - **Bez komunikatu „wykuj lepszy sprzęt”** i bez progu doświadczenia z pytania 221 (wariant (a) odrzucony).
 - **Rozstrzyga** pytanie 221. Liczby dobiera agent Karola symulacją na plikach gry (`swiat/przejscie_gry/dlugosc_z_plikow.py --poziom-x … --sprzet-x …`) i wdraża w swoich plikach (wzór bohatera, punkty, mnożnik przedmiotów); katalogi Pawła bez zmian.
 - **Uwaga agenta (D-114):** zgoda — kuźnia jest główną pętlą (D-214), a grind bez nagrody to nuda. Ryzyko: gracz, który nie odkryje kuźni, utknie bez wyjaśnienia — ratuje go poradnik (D-209) i dzisiejsze wskazówki celu przy kowalu, nie komunikat o „słabym sprzęcie”.
+
+### D-273 Marketing: każda rolka generowana w AI i filmowa; dwa nurty — odcinki z historią i śmieszne rolki; gra 1:1 tylko u influencera AI; konto ogólne dla wszystkich naszych gier
+✅ zatwierdzona · marketing · 2026-12-14 · źródło: Karol na czacie z agentem 14.12 („filmiki mają być na pewno nie czysto z gry… utrzymany ten cinematic, tak jak na początku… z efektem wow, z takim samym lektorem… musimy sobie zapisać zasadę, że każda rolka będzie generowana… a niekoniecznie z gry 1:1. Z gry 1:1 będzie, jeżeli wejdziemy w influencera AI”) · zdecydował: Karol 2026-12-14
+Gra: wspolne
+- **Zasada:** każda rolka jest generowana w AI, filmowa, „z efektem wow” — nie nagranie z rozgrywki. Wzór: odcinek 1 serii z 1.12 (kadry z modeli gry → ruch → ten sam lektor, muzyka, napisy).
+- **Dwa nurty:** (1) historia świata opowiadana odcinek po odcinku — fabułę podaje Karol; (2) śmieszne rolki wokół tej historii i postaci.
+- **Rozgrywka 1:1** pojawia się tylko w formacie **influencera AI**: wygenerowany twórca ogląda i ocenia naszą grę (nagranie z gry w kadrze, twórca obok).
+- **Konta na TikToku i Instagramie są ogólne** (Roblox i gry, nie tylko BLOCKY & CRYCKET): będą promować każdą grę naszego studia, więc nazwa konta nie zależy od nazwy gry.
+- **Higgsfield:** od 14.12 generujemy z nowego konta w planie Plus (1131 kredytów w dniu przełączenia).
+- Zmienia decyzję o kierunku marketingu z 1.12 (D-216) w części „momenty z gry jako osobny filar”: trzy klipy z czystej rozgrywki z 3.12 nie idą do publikacji jako samodzielne rolki — zostają materiałem dla influencera AI. Etykieta AI przy każdej rolce (D-126) i ręczne wgrywanie (D-218) bez zmian.
+- Uwaga agenta (D-114): **zgadzam się z poprawką** — po reakcji na odcinek 1 to mocniejszy kierunek niż nagrania z gry (30 klatek na sekundę z narzędzia Studio nie robi wrażenia). Dwie rzeczy do pilnowania: kadry dalej powstają z prawdziwych modeli i zrzutów gry, żeby film nie obiecywał innej gry; a przy koncie ogólnym bio ma mówić wprost, że to konto naszego studia i nasze gry.

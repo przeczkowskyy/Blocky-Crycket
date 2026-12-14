@@ -8,6 +8,9 @@ tags: [marketing, seria, lore, klipy, ai]
 > [!info] W skrócie
 > Krótkie odcinki filmowe (12–25 s) o świecie gry: mały rudy kot, zamknięte bramy krain i Strażnicy, którzy ich pilnują. Poważny lektor, filmowa muzyka i puenta z humorem. Obraz powstaje z prawdziwych zrzutów i renderów gry, więc wygląda jak nasza gra. Tytuł roboczy serii: **THE LOCKED GATE**. Fabuła jest propozycją marketingową — **nie jest kanonem gry**, dopóki nie zatwierdzą jej Karol i Paweł.
 
+## Powrót do serii (Karol 14.12.2026)
+Seria wraca jako pierwszy z dwóch nurtów marketingu: historia świata opowiadana odcinek po odcinku, w pełni generowana, z tym samym lektorem co odcinek 1 (głos „Arthur”). Fabułę i pierwszą scenę poda Karol — do tego czasu agent nie pisze własnej. Generujemy z nowego konta Higgsfield (plan Plus).
+
 ## Założenia serii
 - **Bohater:** rudy pręgowany kot w białej koszuli i niebieskich spodenkach, z drewnianym mieczem (wygląd z gry). Mały, zadziorny, nie czyta tabliczek ostrzegawczych.
 - **Świat:** tylko to, co jest w grze: brama z kłódką i łańcuchami, Strażnik Gaju, potem Strażnik Topieli i Wąż Stu Lian, król z kluczem do pierwszej bramy (zob. niżej), krainy Las → Bagno → Dżungla → Pustynia.

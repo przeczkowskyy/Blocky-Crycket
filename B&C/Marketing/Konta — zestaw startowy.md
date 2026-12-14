@@ -5,6 +5,9 @@ tags: [marketing, konta, tiktok, instagram]
 ---
 # Konta — zestaw startowy
 
+> [!warning] Do przepisania od 14.12.2026
+> Konta na TikToku i Instagramie są ogólne — Roblox i wszystkie gry naszego studia, nie tylko BLOCKY & CRYCKET (decyzja Karola, D-273). Nazwa, uchwyt i bio niżej były pisane pod konto jednej gry; nowe teksty powstaną, gdy Karol poda nazwę kont. Zasady (limity znaków, rozgrzewanie, zdjęcie czytelne w małym kółku) zostają.
+
 > [!info] W skrócie
 > Gotowe teksty i obraz do założenia kont TikTok i Instagram pod nazwą BLOCKY & CRYCKET: nazwa, uchwyt, bio, zdjęcie profilowe, przypięte filmy i rozgrzewanie konta. Konta zakłada Karol; agent ich nie zakłada. Wszystko do wklejenia bez poprawek, mieści się w limitach znaków.
 

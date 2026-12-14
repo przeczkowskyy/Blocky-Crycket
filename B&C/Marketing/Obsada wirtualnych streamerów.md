@@ -8,6 +8,9 @@ tags: [marketing, obsada, ai, higgsfield]
 > [!info] W skrócie
 > Pula postaci AI, które reagują na nasze klipy. Bez stałego składu (Karol 1.12): realistyczni streamerzy różnych typów i koty-streamerzy; każdy klip dobiera postać do formatu ([[Formaty klipów]]). Każda postać jest wymyślona, nie przypomina prawdziwego streamera ani celebryty i zawsze ma etykietę AI (D-126).
 
+## Influencer AI (Karol 14.12.2026)
+Jedyny format, w którym pokazujemy rozgrywkę 1:1: wygenerowany twórca ogląda i ocenia naszą grę, a nagranie z gry jest w kadrze obok niego. Postacie z tej notatki są do tego obsadą; materiał z gry to nagrania z 3.12 (bramy, wyklucie) i kolejne. Zawsze z etykietą AI.
+
 ## Zasady
 - Postać = portret startowy (jeden wybrany obraz) + charakter + sposób mówienia. Ten sam portret jest punktem startu każdej jej reakcji, więc postać wygląda tak samo.
 - Mówi po angielsku, krótko, bez przekleństw, bez nakłaniania do wydawania pieniędzy.

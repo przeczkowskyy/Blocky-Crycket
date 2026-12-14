@@ -5,6 +5,9 @@ tags: [marketing, plan, klipy, tiktok, instagram]
 ---
 # Plan treści — pierwsze dwa tygodnie
 
+> [!warning] Częściowo nieaktualne od 14.12.2026
+> Karol zdecydował (D-273), że każda rolka jest generowana w AI, a rozgrywka 1:1 pojawia się tylko u influencera AI. Kalendarz niżej (klipy z czystej rozgrywki, dziennik twórców) wymaga przepisania po tym, jak Karol opowie historię i pierwszą scenę. Lista nagrań z gry zostaje jako materiał dla influencera AI.
+
 > [!info] W skrócie
 > Plan od dnia założenia kont: cztery dni rozgrzewania bez postów, potem jeden klip dziennie przez dziesięć dni. Każdy klip ma przypisany rodzaj treści, hak, dźwięk, to, czego potrzebuje, i koszt w kredytach Higgsfield. Mieści się w budżecie 100 kredytów na tydzień. Gotowy jest dziś jeden klip (odcinek 1 serii); reszta czeka na doładowanie Higgsfield, nagrania z gry i ocenę odcinka 1 przez Karola.
 
