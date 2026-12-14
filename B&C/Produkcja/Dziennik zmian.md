@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 noc · Claude Code u Pawła (miniatura strony gry „LVL 1 → LVL 999”)
+- **Polecenie Pawła:** miniatura gry „catchy”, która mówi, co się robi w grze, z naszymi postaciami; potem: „LVL 1 → LVL 999… kotek bez niczego i potem kotek w unique secie… zaprojektuj coś świetnego w Higgsfieldzie, korzystając z jednej generacji Nano Banana 2.1”.
+- **Wynik (propozycja, czeka na ocenę Pawła):** `assets/makiety/miniatura/miniatura_lvl1_lvl999_v1.jpg` (2752 × 1536) i `…_v1_1920.jpg` (1920 × 1080 do Creator Hub). Po lewej kot rasy Human z bronią startową („LVL 1”), w środku kowadło kuźni ze strzałką, po prawej ten sam kot w secie Unique Smoczy Rycerz Burzy z Mieczem Gromu, odznaka SSS, oszołomiony Leśny Troll, rybki i monety („LVL 999” — prawdziwy limit poziomu w `swiat/stan_gracza/dane.py`). Czytelne w podglądzie 480 × 270.
+- **Jak:** jedna generacja `nano_banana_2_1` (16:9, 2K, 2 kredyty; budżet tygodnia 2/100) z siedmioma referencjami z gry w `assets/makiety/miniatura/referencje/` (zrzuty ze Studio z modeli gry, render trolla, ikony UI). Wcześniej szkic z samego zrzutu Studio i grafik UI — nowe narzędzie `tools/marketing/miniatura.py` (składa tło, kafle rzadkości, odznaki i napis czcionką gry).
+- **Zastrzeżenie agenta (D-114):** D-273 (Karol) mówi, że na kafelek gry idzie prawdziwa rozgrywka; ta miniatura to render z AI na wzorach z gry, więc postacie i świat się zgadzają, ale światło i efekty są ładniejsze niż w grze. Bezpieczne wyjście: wgrać ją razem z wersją ze zrzutu i dać rozstrzygnąć testowi miniatur w Roblox (do 5 sztuk, mierzy granie, nie same kliknięcia).
+- **Do sprzątnięcia:** kontener `Workspace/MiniaturaZrzut` (scena ze zrzutu) — usunąć po wyjściu Pawła z Play. Nic nie wgrano do Roblox.
+
 ## 2026-12-14 noc · Claude Code u Pawła (sowa na próbę w naszym stylu, bez referencji)
 - **Polecenie Pawła:** „spróbuj na próbę zrobić nowy model peta sowy w naszym stylu, bez referencji, tylko w naszym stylu”.
 - **Co powstało:** `Workspace/PetSowaProbaPodglad` (x 1052, z −438, obok Acorny v2) — „Moon Owl”: 56 brył, głowa ok. połowy wysokości, kremowa maska w kształcie serca, duże złote oczy, grube piórka uszne i skrzydła, jeden akcent — złoty półksiężyc na obroży. Jedna paleta, SmoothPlastic, bez Neonu; grupy pod kości sowy z gry (Glowa, Tulow, SkrzydloL/P, PiorkoL/P). Źródło: `tools/studio/pet_sowa_proba.luau`.
