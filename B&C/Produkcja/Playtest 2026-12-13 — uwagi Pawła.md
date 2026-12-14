@@ -31,6 +31,9 @@ gra: bc
 - [ ] **16a. Upgrader (koło ocen): opcja AUTO** — kręci samo do oceny wybranej przez gracza; z przyciskiem STOP i zatrzymaniem, gdy kończą się Rybki albo materiały.
 - [ ] **16b. Łagodniejsze szanse koła ocen.** → [[Pytania otwarte]] #219.
 - [ ] **17. Kowal: 5 wykuć dało ten sam przedmiot.** Sprawdzić pulę losowania dla klasy i poziomu, czy losowanie nie jest stałe, i policzyć, czy to pech, czy błąd.
+- [ ] **34. Wskaźnik szczęścia (LUCK) kuźni — za trudne szanse** (Paweł 14.12: „popracować nad wskaźnikiem luck kuźni, na razie szanse są bardzo trudne, może jakoś, że więcej przedmiotów albo przedmioty z kolejnych krain dają więcej szczęścia”).
+  - **Dziś (kod):** szczęście wsadu = suma składników, tak samo w każdej krainie: zwykły 1, rzadki 4, strażnika 12 (`src/shared/KuzniaDane.luau` → `SzczescieRangi`, `swiat/kuznia/zrodla/DaneKuzni.luau`). Progi szans: 4 → Legendary 0,03%; 16 → 0,5%; 48 → 2%; 96 → 5%; 192 → 8% (Epic 52%). Żeby dojść do górnego progu, trzeba ok. 192 zwykłych składników albo 16 serc strażnika.
+  - **Warianty do decyzji:** (a) mnożnik krainy — składniki Bagna ×2, Dżungli ×4 (później krainy dają wyraźnie więcej); (b) wyższe wartości wszystkich składników albo niższe progi tabeli; (c) premia za liczbę sztuk we wsadzie; (d) połączenie (a) + łagodniejsza tabela. Przed wdrożeniem: symulacja „ile walk do pierwszego Epic i Legendary” przy każdym wariancie (kalkulator balansu) — żeby nie podciąć D-272 (sprzęt ma dużo dawać, ale ma być zdobywany).
 - [ ] **31. Cena w Rybkach na przyciskach kowala i maga** (Paweł 14.12: „u kowala nie pokazuje rybek oraz u maga tak samo, ile trzeba za wykucie, enchant”). Gracz nie widzi, ile kosztuje wykucie u kowala ani zaklęcie (ENCHANT) u maga. Plan: na przycisku akcji (i przy ×1 / ×5 / ×10, jeśli są) cena z ikonką Rybki z HUD i liczbą przez `Liczby.skrot`; cena czerwona albo przycisk wyszarzony, gdy Rybek brakuje; liczby brane z serwera (ta sama tabela, z której serwer pobiera opłatę), nie wpisane na sztywno. Sprawdzić też koło ocen i sakwy biżuterii, czy pokazują koszt tak samo.
 
 ### Biżuteria u maga (strona agenta Pawła)
@@ -85,7 +88,7 @@ gra: bc
 1. Błędy blokujące: #13 (teleport), #28 (premie petów), #6, #1, #24 i #30 (wygląd postaci kontra EQ, ikony w slotach, goła postać na start), #17 (kowal).
 2. Szybkie poprawki okien: #3a, #4, #5, #14a, #18, #18.1, #20, #22, #31, #7.2, #8a.
 3. Podpowiedzi z prawdziwymi liczbami: #14b, #19, #14c.
-4. Większe: #7 + #7.1 (drzewko), #16a, #23, #25 (razem z #13), #9, #15, #2, #8, #26 + #27 + #29 + #32 (cała scenka jajek).
+4. Większe: #7 + #7.1 (drzewko), #16a, #23, #25 (razem z #13), #9, #15, #34 (szczęście kuźni), #2, #8, #26 + #27 + #29 + #32 (cała scenka jajek).
 5. Po decyzjach: #3b, #10, #11, #12, #16b, #21 (liczby Diamentów z walk).
 
 ## Powiązane
