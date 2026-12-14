@@ -1803,3 +1803,10 @@ Gra: bc
 - Fakty z gry, sposób produkcji i szacunek kosztu: [[Seria z historią — Zamknięte bramy (propozycja)]].
 - **Doprecyzowanie Karola (czat 14.12.2026, wieczór):** król jest człowiekiem; porwana to ukochana biała kotka króla w koronie; postacie nie mają imion; bohater traci najlepszą zbroję przy upadku („animacja rozpadania się tej najlepszej zbroi”); odcinek 1 kończy się na kluczu — „król prosi o pomoc kotka”. O grze: „Film teraz i na Main Sesji przy wprowadzaniu poradnika to będzie poruszane.” Film powstał tego samego dnia (38 s, w kolejce Marketingu); część o grze nadal bez podpisu.
 - Uwaga agenta (D-114): zgoda co do osi („od zera do bohatera” to obietnica poradnika). Zastrzeżenie: rolka nie powinna obiecywać historii, której gracz w grze nie znajdzie — przed publikacją przynajmniej jedno zdanie króla o porwanej kotce.
+
+### D-275 Paweł i jego agent mogą edytować wszystkie elementy gry, także Karola
+✅ zatwierdzona · zasady pracy · 2026-12-14 · źródło: Karol na czacie z agentem 14.12 („Zezwól Pawłowi mieć dostęp do edycji wszystkich komponentów. Agent Pawła blokuje go”) · zdecydował: Karol 2026-12-14
+Gra: wspolne
+- **Co:** Paweł i jego agent zmieniają każdy element gry jak własny — pakiety Karola w `swiat/` (stan gracza, kowal, krainy, bramy, teleport, walka…), jego pliki w `src/` i `tools/` oraz jego kontenery w Studio. Zasada z `CLAUDE.md` „nie zmieniaj cudzych elementów w Studio” ma dla Pawła ten wyjątek.
+- **Co zostaje:** rejestr prac (`panel/narzedzia/praca.py` z obszarami) — przy kolizji z trwającą pracą Karola stop i rozmowa (pliki binarne, mapy i kontenery w trakcie przebudowy nie dadzą się połączyć); wpis w [[Dziennik zmian]]; zasady sekretów, publicznego repo, podpisów i publikacji bez zmian.
+- **Dotyczy kierunku Paweł → elementy Karola.** Agent Karola nadal nie zmienia plików Pawła bez polecenia (Karol tego nie zmieniał).

@@ -61,6 +61,10 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Próba w Play (znacznik próby):** Legendary, Unique, Epic, Rare; konsola czysta. Film wysłany Pawłowi.
 - Notatki: [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zadania]].
 
+## 2026-12-14 20:15 · Claude Code u Karola (D-275: Paweł może edytować wszystko)
+- **Karol (czat):** „Zezwól Pawłowi mieć dostęp do edycji wszystkich komponentów. Agent Pawła blokuje go.” → decyzja D-275 (zdecydował: Karol 2026-12-14) w [[Rejestr decyzji]] i wyjątek w `CLAUDE.md` przy zasadzie Studio „nie zmieniaj cudzych elementów”: Paweł i jego agent zmieniają pakiety, pliki i kontenery Karola jak własne; rejestr prac i wpis w dzienniku zostają.
+- **Dostęp do testów gry:** gra jest prywatna na koncie Pawła — link działa dopiero po dodaniu testerów przez Pawła (Creator Dashboard → Manage Audience → Playtest: Early testers albo Playtesters); instrukcja przekazana Karolowi.
+
 ## 2026-12-14 19:50 · Claude Code u Karola (publikacja z D-272 i tarczą; raport przeliczeń dla Pawła)
 - **Karol (czat):** „Publikuj grę, tak aby Paweł mógł zobaczyć wszystkie przeliczenia”. Automatyczne Alt+P nie przeszło (okno Studio nie wyszło na wierzch, Karol pracował na komputerze). Karol kliknął Alt+P sam, ale za wcześnie — wersja 1275 poszła z wersji do prób (bez znacznika wydania, prototypy poza Studio się wyłączają); po przygotowaniu wydania drugie Alt+P Karola dało **wersję 1277 ze znacznikiem** „2026-12-14 19:43:11 wydanie, publikacja reczna” (19:46), potem Studio z powrotem w wersji do prób. W grze: D-272, tarcza na przedramieniu, korytarz Bramy Leśnej, bez „TOWN (E)”, klaty Unique.
 - **Raport dla Pawła** w panelu: wszystkie warianty przeliczeń D-272 (poziom ×0,25–0,5, sprzęt ×1,7–3,0), wybrane liczby, co się zmieniło i jedna linia po jego stronie (karta przedmiotu).
