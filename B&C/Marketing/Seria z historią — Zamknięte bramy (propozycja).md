@@ -43,7 +43,42 @@ Seria wraca jako pierwszy z dwóch nurtów marketingu: historia świata opowiada
 - Ryzyko drugie: początek. Wstęp w rodzaju „dawno temu…” w krótkim filmie przegrywa z kciukiem. Pierwszy kadr komiksu musi uderzyć od pierwszej klatki, a cały komiks zmieścić się w ok. 9 sekundach.
 - „Typu Spider-Man” czytam jako rodzaj kreski (gruby tusz, czarne cienie, raster), bez cudzych postaci i znaków.
 
-**Pytania do Karola** (zadane na czacie 14.12; odpowiedzi dopisać tutaj): zbroja bohatera w sali tronowej, król człowiek czy kot, kim jest porwana kotka, imiona, gdzie kończy się odcinek, długość, kolory komiksu, ton, co z brakiem tej historii w grze, budżet.
+**Odpowiedzi Karola** (czat 14.12.2026, wieczór; jego słowa w cudzysłowie)
+1. Zbroja bohatera w sali tronowej: „Tak — animacja rozpadania się tej najlepszej zbroi, gdy upadamy.”
+2. „Król człowiek.”
+3. Porwana to ukochana biała kotka króla w koronie: „tak”.
+4. Wygląd czarnoksiężnika ze szkicu: „Ekstra”.
+5. Postacie w komiksie: „Kanciaste jak w grze, ale styl jest super. Komiks musi zawierać muzykę w tyle (cała historia musi zawierać dobrą muzykę w tle, lektora i bardzo dobry camera movement).”
+6. Ograniczona paleta kolorów komiksu: „tak, ograniczone jak podasz”.
+7. Imiona: „Nie mają imion.”
+8. Koniec odcinka: „Kończymy na podarowaniu klucza — król prosi o pomoc kotka.”
+9. Długość ok. 35–40 s: „Tak”.
+10. Ton według polecenia agenta (poważny lektor, humor w obrazie): „git”.
+11. Historia, której nie ma w grze: „Film teraz i na Main Sesji przy wprowadzaniu poradnika to będzie poruszane.”
+- Budżet: agent zapytał w tej samej wiadomości o zgodę na wydatek do 300 kredytów na ten odcinek; Karol odpowiedział na pytania i napisał „Leć. Tylko pospieszmy się trochę z czasem” — agent przyjął to jako zgodę na ten jeden odcinek.
+
+### Gotowy film — „Zero to Hero”, odcinek 1 (14.12.2026)
+Plik `gotowe/ep01n_zero_to_hero.mp4` w katalogu marketingu (poza repozytorium): 38 s, 1080 × 1920, 30 klatek na sekundę. W kolejce zakładki Marketing jako „Odcinek 1: Zero to Hero — porwana kotka króla” (`klip-20261214-201222-1fed`), **czeka na akceptację**. Plakietka „AI” w kadrze; przy wgrywaniu etykieta AI platformy.
+
+| Czas | Obraz | Lektor | Napis na ekranie |
+|---|---|---|---|
+| 0,0–11,9 | Komiks: trzy kadry wskakują po kolei (porwanie kotki, król przy pustej poduszce, zamek czarnoksiężnika), na końcu cały ekran: bohater w zbroi przed wrotami | „One night, a dark sorcerer stole the only thing the King truly loved.” · „His cat.” · „No one dared to go after her.” · „Except one.” | „ONE DARK NIGHT…”, „YOINK!”, „HOW THE GREATEST HERO LOST EVERYTHING.”, „MY CAT!!!”, „NO ONE DARED TO FOLLOW.”, „...EXCEPT ONE.” |
+| 11,9–15,2 | Ten sam kadr przechodzi z tuszu w 3D | „The greatest hero in the kingdom.” | „THE KINGDOM'S BEST HERO” |
+| 15,2–17,7 | Czarnoksiężnik wstaje z tronu, obok klatka z kotką | — | „THE DARK SORCERER” |
+| 17,7–20,3 | Bohater szarżuje po schodach | „Legendary armor. Legendary sword.” | „BEST ARMOR. BEST SWORD.” |
+| 20,3–24,7 | Jeden promień, turkusowy wir | — | „...ONE HIT.” |
+| 24,7–28,7 | Wylot z portalu w miasteczku, zbroja się rozsypuje, kot siedzi oszołomiony | „It did not go well.” | „BACK TO LEVEL 1” |
+| 28,7–33,6 | Król podaje klucz | „So the King gave him a key... and one more chance.” | „PLEASE... SAVE MY CAT!”, „TAKE THIS KEY!” |
+| 33,6–38,0 | Bohater z kluczem przed bramą | „This time... he starts from zero.” | „FROM ZERO... BACK TO HERO” |
+
+**Jak powstał (sprawdzone 14.12)**
+- Wzory postaci z gry (bohater, król, miasteczko, zbroja Smoczego Rycerza Burzy z zestawów Unique) → plansze postaci → dziesięć stopklatek i trzy kadry komiksu (generator obrazu, 2 kredyty za sztukę; trzy poprawiane) → siedem ujęć po 5 s (Kling 4.0 w 1080p, 18,75 kredytu za ujęcie; kadr początkowy i końcowy przy przejściu tusz → 3D i przy lądowaniu) → lektor „Arthur”, muzyka 36 s, efekty → montaż.
+- Komiks składa nowe narzędzie `tools/marketing/komiks.py`: kadry wskakują jeden po drugim z błyskiem i wstrząsem, kamera jedzie po stronie, litery dodaje skrypt czcionką gry (generator nie rysuje liter).
+- Napisy w części 3D także czcionką gry (`"czcionka_napisow": "gra"` w scenariuszu montażu).
+- Muzyka gra przez cały film bez przyciszania pod lektorem (ok. 10 dB pod głosem) — Karol chciał muzyki także w komiksie.
+- **Koszt:** 187 kredytów Higgsfield razem ze szkicami i dźwiękiem (saldo konta 1131,75 → 944,36), z zatwierdzonych 300.
+- **Czego agent nie sprawdził:** dźwięku nie słyszy — zmierzył tylko głośność (−13,9 LUFS, szczyt −0,5 dB) i miejsca efektów. Odsłuch i ocena należą do Karola.
+- Stary pilot („Didn't get the memo”) zostaje wzorem stylu i nie jest publikowany jako odcinek 1 — założenie agenta, do potwierdzenia przez Karola.
 
 ## Założenia serii
 - **Bohater:** rudy pręgowany kot w białej koszuli i niebieskich spodenkach, z drewnianym mieczem (wygląd z gry). Mały, zadziorny, nie czyta tabliczek ostrzegawczych.

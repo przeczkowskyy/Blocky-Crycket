@@ -2381,4 +2381,5 @@ Szczegóły: `swiat/teleport_chmury/testy/proba_portalu.py` 8/8 (gem, baner „F
 Gra: bc
 
 Szczegóły: [[Seria z historią — Zamknięte bramy (propozycja)]] (sekcja o nowej wersji odcinka 1), [[Poradnik — pierwsze minuty gracza (propozycja)]]. Król w grze jest człowiekiem — osobno do ustalenia, czy tak zostaje.
+Karol 14.12.2026 na czacie z agentem: „Film teraz i na Main Sesji przy wprowadzaniu poradnika to będzie poruszane.” oraz „Król człowiek.” Film jest gotowy i czeka na akceptację w zakładce Marketing; część o grze zostaje otwarta do sesji głównej.
 **Odpowiedź:**

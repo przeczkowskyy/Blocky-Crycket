@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 wieczór · Claude Code u Karola (marketing: gotowy odcinek 1 „Zero to Hero”)
+- **Skąd:** Karol odpowiedział na pytania do historii odcinka 1 i napisał „Leć. Tylko pospieszmy się trochę z czasem” (król człowiek, porwana biała kotka króla w koronie, bez imion, zbroja rozsypuje się przy upadku, koniec na kluczu od króla, muzyka przez cały film, lektor i mocny ruch kamery; o grze: „Film teraz i na Main Sesji przy wprowadzaniu poradnika to będzie poruszane”).
+- **Film:** 38 s, 1080 × 1920 — ruchomy komiks (trzy kadry i plansza z bohaterem), przejście tusz → 3D, czarnoksiężnik, szarża, jeden cios, lądowanie w miasteczku ze zbroją w kawałkach, król z kluczem, bohater przed bramą. Lektor „Arthur” (dziewięć kwestii), muzyka, efekty, napisy czcionką gry, plakietka „AI”. W kolejce zakładki Marketing jako `klip-20261214-201222-1fed`, czeka na akceptację. Pliki poza repozytorium (katalog marketingu).
+- **Koszt:** 187 kredytów Higgsfield razem ze szkicami i dźwiękiem (saldo 1131,75 → 944,36), z 300, o które agent zapytał przed startem.
+- **Narzędzia:** nowe `tools/marketing/komiks.py` (ruchomy komiks z kadrów: plansze wskakują po kolei, ruch kamery, napisy czcionką gry); `tools/marketing/montaz.py` — napisy czcionką gry (`czcionka_napisow`) i własne położenie napisu w poziomie (`x`). Testy zakładki Marketing: 11 z 11.
+- **Sejf:** odpowiedzi Karola, tabela filmu i sposób produkcji w [[Seria z historią — Zamknięte bramy (propozycja)]]; doprecyzowanie pod propozycją fabuły (D-274) w [[Rejestr decyzji]] — bez zmiany statusu; słowa Karola pod pytaniem o czarnoksiężnika w grze w [[Pytania otwarte]] (pytanie 223 zostaje otwarte do sesji głównej); zadanie odhaczone i nowe dla Karola w [[Zadania]]; skill `marketing` i `DOKUMENTACJA.md` uzupełnione o nowe narzędzie i ustawienia generatora.
+- **Niesprawdzone:** agent nie słyszy dźwięku — zmierzył głośność (−13,9 LUFS) i położenie efektów; odsłuch należy do Karola.
+- **Dalej:** Karol ogląda i akceptuje albo podaje numery ujęć do poprawy; publikacja ręczna, gdy będą konta.
+
 ## 2026-12-14 noc · Claude Code u Karola (marketing: historia odcinka 1 od Karola, fakty z gry, szkice koncepcyjne)
 - **Skąd:** Karol na czacie podał fabułę pierwszego odcinka serii i poprosił o pytania doprecyzowujące („ta scena musi nam wyjść za pierwszym razem”): kadry komiksu grubą czarną kreską (porwanie kotki króla przez złego czarnoksiężnika-kocura) → płynne przejście do stylu 3D z pilota → rudy bohater wbiega do sali tronowej, przegrywa od jednego ataku i ląduje w miasteczku → król daje klucz, dalej kraina po krainie.
 - **Fakty z gry** (odpowiedź sesji budującej grę): zbudowana jest tylko scenka króla z kluczem przy Bramie Leśnej; przegrana na starcie jest tylko opisana (D-209); czarnoksiężnika, sali tronowej i porwanej kotki w grze nie ma; król jest człowiekiem; miasteczko nie ma nazwy.

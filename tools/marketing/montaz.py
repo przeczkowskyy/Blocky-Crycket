@@ -20,12 +20,13 @@ Scenariusz (wymagane jest `gra` albo `ujecia`; reszta opcjonalna):
   "reakcja": {"plik": "reakcje/krzykacz/szok_01.mp4", "start": 6.5, "od": 0, "do": 8, "glosnosc": 1.0, "kadr_y": 0.25},
   "seria": "THE LOCKED GATE · EP 1",     # mała stała etykieta u góry (rozpoznawalność serii)
   "hak": {"tekst": "Nobody has opened this gate in 100 years", "do": 2.5},
-  "napisy": [{"od": 6.5, "do": 8.0, "tekst": "NO WAY!", "kolor": "zolty"}],   # wyskakują z animacją; kolor, rozmiar, y
+  "napisy": [{"od": 6.5, "do": 8.0, "tekst": "NO WAY!", "kolor": "zolty"}],   # wyskakują z animacją; kolor, rozmiar, y, x
   "lektor": {"plik": "lektor/ep01.mp3", "start": 0.2, "glosnosc": 1.0},
   "efekty": [{"plik": "efekty/whoosh.mp3", "start": 3.9, "glosnosc": 0.8, "czas": 2.5}],   # czas = utnij i wycisz
   "muzyka": {"plik": "muzyka/utwor.mp3", "start": 0, "glosnosc": 0.3, "sciszanie": true, "wejscie": 0.5, "wyjscie": 1.0},
   "znak_ai": "AI streamer",              # mała plakietka (domyślnie przy reakcji; przy filmach generowanych np. "AI")
   "koncowka": {"tekst": "BLOCKY & CRYCKET", "pod": "Play free on Roblox", "czas": 1.6},   # domyślnie BRAK planszy
+  "czcionka_napisow": "gra",             # napisy czcionką gry (Luckiest Guy) zamiast Impact — spójnie z `komiks.py`
   "fps": 30                              # wymuszenie; domyślnie 60 dla płynnych nagrań, 24 dla ujęć filmowych, inaczej 30
 }
 Zasady jakości (studio marketingowe v2): bez logo i planszy na początku, hak w pierwszej klatce, koniec przechodzi
@@ -86,6 +87,8 @@ def _katalogi_czcionek():
     return ["/usr/share/fonts/truetype/dejavu", "/usr/share/fonts", "/Library/Fonts", os.path.expanduser("~/.fonts")]
 
 
+CZCIONKA_GRY = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                            "assets", "fonts", "LuckiestGuy-Regular.ttf")
 RODZINY = {"impact.ttf": "Impact", "ariblk.ttf": "Arial Black", "arialbd.ttf": "Arial", "seguibl.ttf": "Segoe UI Black",
            "segoeuib.ttf": "Segoe UI"}
 
@@ -241,7 +244,7 @@ def _napisy_ass(napisy, y, rodzina, tmp, d):
         do = min(d, _liczba(n.get("do"), d) or d)
         if do <= od:
             continue
-        znaczniki = "\\an5\\pos(%d,%d)" % (SZER // 2, int(_liczba(n.get("y"), y)))
+        znaczniki = "\\an5\\pos(%d,%d)" % (int(_liczba(n.get("x"), SZER // 2)), int(_liczba(n.get("y"), y)))
         if n.get("kolor") in KOLORY_NAPISOW:
             znaczniki += "\\1c%s&" % KOLORY_NAPISOW[n["kolor"]].replace("&H00", "&H")
         if n.get("rozmiar"):
@@ -483,6 +486,9 @@ def zmontuj(scen, wyjscie, miniatura=None):
     tmp = tempfile.mkdtemp(prefix="bc_montaz_")
     try:
         rodziny = _kopiuj_czcionki(tmp)
+        if scen.get("czcionka_napisow") == "gra" and os.path.isfile(CZCIONKA_GRY):     # napisy czcionką gry (jak w komiksie)
+            shutil.copyfile(CZCIONKA_GRY, os.path.join(tmp, "napis.ttf"))
+            rodziny["napis.ttf"] = "Luckiest Guy"
         roboczy = os.path.join(tmp, "klip.mp4")
         args, d, fps = zbuduj_polecenie(scen, roboczy, tmp, rodziny)
         r = subprocess.run(args, cwd=tmp, capture_output=True, text=True, creationflags=CREATE_NO_WINDOW)
