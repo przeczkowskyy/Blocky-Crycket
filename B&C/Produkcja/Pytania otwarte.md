@@ -2402,7 +2402,7 @@ Szczegóły: punkt #34 w [[Playtest 2026-12-13 — uwagi Pawła]] (symulacja age
 Gra: bc
 
 Szczegóły: [[Sprzedaż przedmiotów — cennik (propozycja)]] (model ekonomii drugiej sesji, 15.12: sprzedaż w każdym wariancie traci Rybki względem kucia; przez całą grę daje ok. 4 / 7 / 12% zarobku z walk). Najpierw kuźnia, potem ewentualnie biżuteria; potwierdzenie przy Epic i wyżej sprawdza serwer.
-**Odpowiedź:**
+**Odpowiedź:** Paweł 15.12: „23 - B, dodaj odrazu tez mozliwosc sprzedazy bizuteri” + MULTI SELL w EQ. Rozstrzyga: D-277 (łup kowala — bez odpowiedzi).
 
 ## 226. Paweł: ile Diamentów z walk — który wariant?
 - Playtest #21: dziś ok. 810 Diamentów za całą grę (prawie tylko poziomy i Strażnicy), drzewko kosztuje 6,9–7,6 tys., czyli 11%.
@@ -2411,7 +2411,7 @@ Szczegóły: [[Sprzedaż przedmiotów — cennik (propozycja)]] (model ekonomii 
 Gra: bc
 
 Szczegóły: [[Diamenty z walk — liczby (propozycja)]] (model `dlugosc_z_plikow.py`, mediany 6 przejść; porównanie ze sklepem: W2 dokłada za grę mniej więcej jedną paczkę 500 / 49 R$, darmowy gracz po grze ma 17% drzewka). Zdanie agenta (D-114): W2 — Paweł prosił o Diamenty z walk, a nie z rzadkich wydarzeń, a drop rosnący z krainą nie opłaca się farmić w Lesie. Zmienię zdanie, jeśli wielkości paczek w sklepie (pytanie 217) spadną tak, że 1 300 darmowych Diamentów będzie warte więcej niż jedna mała paczka. Pliki danych potworów i silnika są Karola (D-275 pozwala agentowi Pawła). Wdrożenie: ok. 1–1,5 h.
-**Odpowiedź:**
+**Odpowiedź:** Paweł 15.12: „21 - W2”. Rozstrzyga: D-278
 
 ## 227. Paweł: zakładka SKILLS w drzewku — czy taki układ?
 - Playtest #9: trzecia zakładka SKILLS w oknie drzewka — 3 sloty (zajęty, pusty, zamknięty z ceną), siatka umiejętności klasy, karta z liczbami (D-276), EQUIP / UPGRADE, przeciąganie.
@@ -2420,4 +2420,4 @@ Szczegóły: [[Diamenty z walk — liczby (propozycja)]] (model `dlugosc_z_pliko
 Gra: bc
 
 Szczegóły: [[Zakładka umiejętności w drzewku (propozycja)]], makieta `assets/makiety/candy-sky/46_zakladka_umiejetnosci.jpg`. Od 9.12 (przebudowa EQ, D-255) listy umiejętności nie ma w grze, więc gracz prawdopodobnie nie może zmienić wyboru, choć kupuje poziomy — dlatego agent proponuje zbudować to przed balansem Diamentów (pytanie 226). Budowa: ok. 3–4 h, tylko klient, bez nowych grafik i bez zmian serwera.
-**Odpowiedź:**
+**Odpowiedź:** Paweł 15.12: buduj, z poprawkami ułożenia; zamknięty slot „SKILL TREE” zamiast ceny. Rozstrzyga: D-279

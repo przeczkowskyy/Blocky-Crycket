@@ -1821,3 +1821,25 @@ Gra: bc
 - **E (a):** ALL STATS zostaje bez zmian.
 - Pełny audyt: notatka [[Playtest 2026-12-13 — uwagi Pawła]] (#7.1).
 - Uwaga agenta (D-114): **zgadzam się** — (b) przy A dotrzymuje obietnicy węzłów, za które gracze już zapłacili, i zostawia Diamentom sens; ryzyko to balans (umiejętność na 5 poziomie może przeskoczyć potwory), więc liczby poziomów sprawdzam w symulatorze walki przed wydaniem. Nowy węzeł łupu dokłada przedmioty poza kuźnią — trzymać szansę małą, żeby nie podkopać kuźni (D-214, D-272).
+
+### D-277 Sprzedaż przedmiotów za Rybki: cennik B, od razu także biżuteria, MULTI SELL w EQ
+✅ zatwierdzona · gra / ekonomia i EQ · 2026-12-15 · źródło: Paweł na czacie z agentem 15.12, odpowiedź na pytanie 225 („23 - B, dodaj odrazu tez mozliwosc sprzedazy bizuteri dodajmi przycisk w eq multi sell…”) · zdecydował: Paweł 2026-12-15
+Gra: bc
+- **Cennik B:** koszt wykucia (u biżuterii cena sakwy) × udział rzadkości 15 / 25 / 50 / 120 / 200% (Common → Unique) × mnożnik ocen — średnio ok. 24% kosztu wykucia. Liczy tylko serwer. Liczby: [[Sprzedaż przedmiotów — cennik (propozycja)]].
+- **Od razu kuźnia i biżuteria** (zmienia rekomendację agenta „biżuteria później”).
+- **MULTI SELL w oknie EQ:** przycisk; po wciśnięciu gracz zaznacza przedmioty (czerwony X na kafelku), obok przycisku sumuje się liczba Rybek; drugie wciśnięcie sprzedaje, jest też CANCEL. Po sprzedaży Rybki lecą animacją do licznika Rybek w oknie EQ i dodają się płynnie (jak Diamenty w drzewku).
+- Blokady jak w propozycji: bez założonych przedmiotów; potwierdzenie przy Epic i wyżej.
+- Rozstrzyga: pytanie 225 (część o łupie kowala zostaje otwarta).
+
+### D-278 Diamenty z walk: wariant W2
+✅ zatwierdzona · gra / ekonomia · 2026-12-15 · źródło: Paweł na czacie z agentem 15.12, odpowiedź na pytanie 226 („21 - W2”) · zdecydował: Paweł 2026-12-15
+Gra: bc
+- Każda wygrana ze zwykłym potworem: 10% szansy na 2 / 4 / 6 Diamentów (Las / Bagno / Dżungla), dzisiejszy 1% znika; rzadkie potwory (elity) zawsze 5 / 8 / 12. Ok. 1 300 Diamentów za grę zamiast ok. 810. Liczby: [[Diamenty z walk — liczby (propozycja)]].
+- Rozstrzyga: pytanie 226.
+
+### D-279 Zakładka SKILLS w oknie drzewka według makiety 46, z poprawkami
+✅ zatwierdzona · UI / drzewko · 2026-12-15 · źródło: Paweł na czacie z agentem 15.12, odpowiedź na pytanie 227 („buduj zakladke skills tylko popra polozenie ikonek zeby byly na srodku kafelek oraz polozenie przyciskow oraz katy skilli… sloty ma sie oblokowywac w drzewku wiec zamiast diamentow tam powino byc moze np skill tree”) · zdecydował: Paweł 2026-12-15
+Gra: bc
+- Budować zakładkę SKILLS według [[Zakładka umiejętności w drzewku (propozycja)]] (makieta 46).
+- Poprawki: ikony na środku kafelków, lepsze położenie przycisków i karty umiejętności, wszystko dopasowane do siebie; zamknięty slot pokazuje, że otwiera się w drzewku (np. „SKILL TREE”), a nie cenę w Diamentach.
+- Rozstrzyga: pytanie 227 (warianty niekupionych umiejętności i resztek listy w EQ według rekomendacji agenta: niekupione szare z IN TREE, martwy kod w EQ do usunięcia).

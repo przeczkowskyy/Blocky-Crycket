@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 · Claude Code u Pawła (decyzje D-277, D-278, D-279 po odpowiedziach na 225–227)
+- Paweł 15.12: „23 - B, dodaj od razu też możliwość sprzedaży biżuterii… MULTI SELL… cancel… rybki lecą animacją”, „21 - W2”, „buduj zakładkę skills tylko popraw położenie ikonek… sloty mają się odblokowywać w drzewku, więc zamiast diamentów… SKILL TREE”.
+- [[Rejestr decyzji]]: D-277 (sprzedaż, cennik B, biżuteria od razu, MULTI SELL w EQ), D-278 (Diamenty z walk wariant W2), D-279 (zakładka SKILLS w drzewku z poprawkami), wszystkie ✅ zdecydował: Paweł 2026-12-15.
+- [[Pytania otwarte]] 225, 226, 227 z odpowiedziami i „Rozstrzyga”. Budowa w toku (SKILLS — druga sesja, sprzedaż i W2 — sesja główna).
+
 ## 2026-12-15 · Claude Code u Pawła (playtest #9 — zakładka SKILLS w drzewku, projekt bez budowy)
 - Nowa notatka [[Zakładka umiejętności w drzewku (propozycja)]] (status propozycja). Zawiera zasady slotów z D-055, D-088, D-232 i D-276 oraz kodu `SkillSloty.server`, a także projekt trzeciej zakładki SKILLS w oknie drzewka. U góry są trzy sloty (zajęty, pusty, zamknięty z ceną węzła), pod nimi siatka umiejętności klasy (niekupione jako IN TREE), po prawej karta z poziomem, maną, efektem i ceną kolejnego poziomu. Przyciski EQUIP i UPGRADE, do tego przeciąganie i zachowanie na telefonie. Budowa: ok. 3–4 h, tylko klient.
 - Ustalenie: od przebudowy EQ 9.12 (D-255) listy umiejętności nie ma w oknie ekwipunku. W `EquipmentPanelClient` został martwy kod pasa, więc gracz prawdopodobnie nie może dziś zmienić wyboru. Do sprawdzenia w Play.
